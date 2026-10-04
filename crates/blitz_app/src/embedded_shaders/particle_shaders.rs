@@ -3,19 +3,12 @@
 //! という1つの規約でだけ結ばれているためである。選ばない指定では1組も作らない。
 
 use blitz_render::粒子シェーダー一式;
+use blitz_shader_spirv::粒子の族::{
+    SPHコンピュートSPIRV, SPH画素段SPIRV, SPH頂点SPIRV, 粒子コンピュートSPIRV, 粒子画素段SPIRV, 粒子頂点SPIRV, 表面流コンピュートSPIRV, 表面流画素段SPIRV, 表面流頂点SPIRV
+};
 
 use crate::cli::粒子表示モード;
 use crate::error::起動エラー;
-
-const 粒子コンピュートSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/particle_compute.spv"));
-const 粒子頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/particle_vertex.spv"));
-const 粒子画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/particle_fragment.spv"));
-const 表面流コンピュートSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/surface_flow_compute.spv"));
-const 表面流頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/surface_flow_vertex.spv"));
-const 表面流画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/surface_flow_fragment.spv"));
-const SPHコンピュートSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/sph_compute.spv"));
-const SPH頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/sph_vertex.spv"));
-const SPH画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/sph_fragment.spv"));
 
 /// 表示モードが選んだ1組。`なし`では1組も作らない。
 pub(super) fn 表示モードから選ぶ(表示: 粒子表示モード) -> Result<Option<粒子シェーダー一式>, 起動エラー> {

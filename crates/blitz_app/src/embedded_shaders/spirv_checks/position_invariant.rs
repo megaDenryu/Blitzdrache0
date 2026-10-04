@@ -8,8 +8,8 @@
 //! 色パスの深度比較を等値にする条件を1つも満たさない。
 
 use blitz_render::位置の不変装飾を付ける;
+use blitz_shader_spirv::シーン描画::頂点SPIRV;
 
-use super::super::scene_shaders::頂点SPIRV;
 use super::spirv_module::{位置の組み込み出力のidを参照する, 命令へ読み解く, 装飾の付いたidを集める};
 
 /// SPIR-Vの装飾Invariantの値。

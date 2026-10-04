@@ -1,0 +1,8 @@
+[package]
+name = "blitz_shader_spirv"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+

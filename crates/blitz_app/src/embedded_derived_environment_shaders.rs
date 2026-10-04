@@ -1,17 +1,14 @@
 //! ビルド時に埋め込まれた派生表現の3本のSPIR-Vと、その組み立て。
 //!
 //! 遠方環境の1本と別に持つのは、遠方環境だけを焼く読み戻し検査が派生表現のシェーダーを抱えないためである。
-//! ファイル名は`build_support/atmosphere_spirv_compile.rs`の出力名と一致させる。
+//! バイト列は`blitz_shader_spirv::派生表現`が持つ。
 //! レンダラーへ渡す4本の束を組むのもここが持つ。3本の出どころがここであり、遠方環境の1本を足すだけで足りるためである。
 
 use blitz_render::distant_environment::遠方環境のシェーダー一式;
 use blitz_render::コンピュートシェーダー;
+use blitz_shader_spirv::派生表現::{反射率積分表SPIRV, 拡散照度SPIRV, 鏡面畳込みSPIRV};
 
 use crate::error::起動エラー;
-
-const 拡散照度SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/diffuse_irradiance.spv"));
-const 鏡面畳込みSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/specular_prefilter.spv"));
-const 反射率積分表SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/brdf_integration.spv"));
 
 /// 3本をまとめて所有する。読み戻し検査は3本すべてを同時に要る。
 pub(crate) struct 派生表現のシェーダー三点 {

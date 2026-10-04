@@ -1,6 +1,6 @@
 //! ビルド時に埋め込まれた初期シェーダー(SPIR-V)。シーンシェーダーはホットリロードで
-//! 置き換わるまでの起動直後の1回だけに使う。ファイル名は`build_support`配下の
-//! 各コンパイルモジュールの出力名と一致させる。
+//! 置き換わるまでの起動直後の1回だけに使う。バイト列は`blitz_shader_spirv`の
+//! 機能ごとのモジュールが持つ。
 //! 明るさの圧縮シェーダーのホットリロードは粒子と同様に非対応(ビルド時コンパイルのみ)。埋め込んだSPIR-Vそのものへ掛ける検査(材質テクスチャ表への参照の非一様の装飾と、自動露出の単精度の四則の融合禁止の装飾)は`spirv_checks`が持つ。
 
 mod particle_shaders;
@@ -9,34 +9,16 @@ mod scene_shaders;
 mod spirv_checks;
 
 use blitz_render::{コンピュートシェーダー, シェーダー一式, シェーダー束, 大気のベイク済み画像のシェーダー一式};
+use blitz_shader_spirv::eguiの描画::{UI画素段SPIRV, UI頂点SPIRV};
+use blitz_shader_spirv::シャドウ::{シャドウ画素段SPIRV, シャドウ頂点SPIRV};
+use blitz_shader_spirv::スキニング::スキニングSPIRV;
+use blitz_shader_spirv::光のにじみ::{光のにじみ前処理SPIRV, 光のにじみ拡大SPIRV, 光のにじみ拡大側頂点SPIRV, 光のにじみ縮小SPIRV, 光のにじみ縮小側頂点SPIRV};
+use blitz_shader_spirv::大気のベイク済み画像::{大気スカイビューSPIRV, 大気多重散乱SPIRV, 大気空中遠近SPIRV, 大気透過率SPIRV};
+use blitz_shader_spirv::明るさの圧縮::{明るさの圧縮画素段SPIRV, 明るさの圧縮頂点SPIRV};
+use blitz_shader_spirv::点光源の影::{点光源の影の画素段SPIRV, 点光源の影の頂点SPIRV};
 
 use crate::cli::{空中遠近合成指定, 粒子表示モード};
 use crate::error::起動エラー;
-
-const UI頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/ui_vertex.spv"));
-const UI画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/ui_fragment.spv"));
-
-const シャドウ頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/shadow_vertex.spv"));
-const シャドウ画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/shadow_fragment.spv"));
-
-const 点光源の影の頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/point_light_shadow_vertex.spv"));
-const 点光源の影の画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/point_light_shadow_fragment.spv"));
-
-const 明るさの圧縮頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/tonemap_vertex.spv"));
-const 明るさの圧縮画素段SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/tonemap_fragment.spv"));
-
-const 光のにじみ縮小側頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bloom_down_vertex.spv"));
-const 光のにじみ前処理SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bloom_prefilter.spv"));
-const 光のにじみ縮小SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bloom_downsample.spv"));
-const 光のにじみ拡大側頂点SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bloom_up_vertex.spv"));
-const 光のにじみ拡大SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bloom_upsample.spv"));
-
-const スキニングSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/skinning_compute.spv"));
-
-const 大気透過率SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/atmosphere_transmittance.spv"));
-const 大気多重散乱SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/atmosphere_multiscatter.spv"));
-const 大気スカイビューSPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/atmosphere_skyview.spv"));
-const 大気空中遠近SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/atmosphere_aerial.spv"));
 
 /// 大気のベイク済み画像のコンピュートシェーダーだけを組み立てる。読み戻し検査はレンダラーを作らないため、束の全部を要らない。
 pub(crate) fn 埋め込み大気のベイク済み画像シェーダーを生成する() -> Result<大気のベイク済み画像のシェーダー一式, 起動エラー> {

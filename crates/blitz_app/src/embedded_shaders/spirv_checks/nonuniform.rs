@@ -6,8 +6,9 @@
 //! 照明問い合わせ契約ごとに画素段が分かれるため、走査は両方の画素段へ掛ける。表を読む工程は
 //! `shaders/scene_surface.slang`の1つを共有するが、装飾が最終SPIR-Vまで残るかはエントリごとに確かめる。
 
+use blitz_shader_spirv::シーン描画::{画素段SPIRV, 遠方環境の画素段SPIRV};
+
 use super::nonuniform_scan::集計する;
-use crate::embedded_shaders::scene_shaders::{画素段SPIRV, 遠方環境の画素段SPIRV};
 
 /// 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
 const 材質テクスチャ表の変数名: &str = "materialTextures";

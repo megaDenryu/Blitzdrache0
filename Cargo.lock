@@ -190,6 +190,7 @@ dependencies = [
  "blitz_game",
  "blitz_math",
  "blitz_render",
+ "blitz_shader_spirv",
  "blitz_sim",
  "egui",
  "egui-winit",
@@ -297,6 +298,10 @@ dependencies = [
  "raw-window-handle",
  "thiserror 2.0.19",
 ]
+
+[[package]]
+name = "blitz_shader_spirv"
+version = "0.1.0"
 
 [[package]]
 name = "blitz_sim"

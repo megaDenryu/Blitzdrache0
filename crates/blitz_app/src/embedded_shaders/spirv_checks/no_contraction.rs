@@ -8,10 +8,9 @@
 //! 「全部の単精度の四則に付いていること」を条件にするのは、どの演算がCPU正本との一致契約に含まれるかを
 //! 検査側がもう1つの台帳として持たないためである。自動露出の2つのコンピュートの浮動小数の演算はすべて正本の写しである。
 
-use super::spirv_module::{命令へ読み解く, 装飾の付いたidを集める};
+use blitz_shader_spirv::自動露出::{導出と適応SPIRV, 集計SPIRV};
 
-const 集計SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/auto_exposure_histogram.spv"));
-const 導出と適応SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/auto_exposure_resolve.spv"));
+use super::spirv_module::{命令へ読み解く, 装飾の付いたidを集める};
 
 /// 融合しうる単精度の演算の命令コード。SPIR-VのOpFAdd・OpFSub・OpFMulである。
 const 融合しうる命令コード一覧: [u16; 3] = [129, 131, 133];
