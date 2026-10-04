@@ -11,7 +11,8 @@ use super::super::animation_state::アニメーション再生;
 use super::super::cloth_reference::布の参照比較;
 use super::super::cloth_setup::布プリセット;
 use super::super::scene_load;
-use crate::cli::{布モード, 描画対象の並べ方, 空中遠近合成指定, 粒子表示モード, 起動時シーン};
+use crate::app::見え方の描画入力の組み立て::空中遠近合成の有無;
+use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
 
@@ -29,7 +30,7 @@ pub(in crate::app) struct 読み込む世界の材料<'材料> {
 /// 起動時に決まり、以降は変わらない画面の作り方。世界の描画構成・天空配線・計測の要求が決めた値をここへ集める。
 pub(in crate::app) struct 画面の作り方 {
     pub(in crate::app) 粒子表示: 粒子表示モード,
-    pub(in crate::app) 空中遠近合成: 空中遠近合成指定,
+    pub(in crate::app) 空中遠近合成: 空中遠近合成の有無,
     pub(in crate::app) 開発ui初期有効: bool,
     pub(in crate::app) フレーム構成: blitz_render::フレーム構成,
     pub(in crate::app) 実表示計測要求: blitz_render::実表示計測要求,

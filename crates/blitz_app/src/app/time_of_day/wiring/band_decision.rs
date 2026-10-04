@@ -12,7 +12,7 @@
 //! 基準から導き直さなければ、最初のフレームだけ古い分け方の多段が組まれる。
 
 use super::天空配線;
-use crate::app::scene_lighting::大規模世界の距離区分の割り当てを作る;
+use crate::app::見え方の描画入力の組み立て::大規模世界の距離区分の割り当てを作る;
 
 impl 天空配線 {
     pub(in crate::app) fn 距離区分の分け方を確定する(&mut self, 世界級の遠景がある: bool) {

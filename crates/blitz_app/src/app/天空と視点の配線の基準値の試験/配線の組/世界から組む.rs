@@ -6,6 +6,7 @@ use super::super::試験の世界::試験の世界;
 use super::天空と視点の配線の組;
 use crate::app::scene_camera::シーン初期カメラを作る;
 use crate::app::scene_lighting::シーン初期ライティングを作る;
+use crate::app::time_of_day::scene_policy::見え方の方式の組を決める;
 use crate::app::time_of_day::{天空配線, 生成材料};
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;
@@ -19,8 +20,9 @@ impl 天空と視点の配線の組 {
         let 大域ずらし量 = 設定.平行移動.大域ずらし量;
         let 照明 = &設定.ライティング;
         let 基準ライティング = シーン初期ライティングを作る(&設定.シーン, 照明.有効, 大域ずらし量, &設定.シャドウ計測, 照明.局所光の件数, 照明.影を落とす灯の件数).unwrap();
+        let 見え方 = 見え方の方式の組を決める(&設定).unwrap();
         let 材料 = 生成材料 {
-            種別: 設定.シーン.種別(),
+            空と照明と露出: 見え方.空と照明と露出(),
             時間帯: &設定.時間帯,
             起動モード: モード,
             基準ライティング,
