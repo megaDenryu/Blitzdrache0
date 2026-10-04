@@ -10,7 +10,7 @@ use blitz_engine::temporal_reconstruction::{今のフレームの寄与率, 出�
 use blitz_render::local_visibility::{局所可視度の上書き, 局所可視性の描画設定, 局所可視性の設定};
 use blitz_render::temporal_reconstruction::時間再構成の描画設定;
 
-use crate::app::見え方の描画入力の組み立て::見え方の方式の組;
+use blitz_appearance::見え方の方式の組;
 
 /// 起動時に決まり、以降は変わらない世界の描画の組み立て方。
 pub(in crate::app) struct 世界の描画構成 {

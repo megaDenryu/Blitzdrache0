@@ -4,10 +4,10 @@
 //! 書き出しの工程と分けるのは、触れるものが違うためである。この工程が読むのは天空の再現条件と代表画素の指定であり、
 //! ダンプ先のパスにもファイル書き出しにも触れない。
 
+use blitz_appearance::空の再現条件;
 use blitz_render::読み戻し画像;
 
 use super::super::frame::フレーム視点;
-use super::super::time_of_day::空の再現条件;
 use crate::cli::画面画素位置;
 
 /// `--report-sky-pixel`が指定されていなければ何もしない。空を持たない世界や大気のベイク済み画像資源を持たない

@@ -1,7 +1,6 @@
 //! コンポジションルートが所有する `アプリ`(ApplicationHandler実装)。ウィンドウ生成・レンダラー生成・1フレーム実行の配線だけを行い、ロジックは書かない。
 //! `main.rs`が呼ぶ口は、生成する・起動時エラーを取り出す・検証カウンタを取得する・終了時報告を出す・据え付けを破棄する、の5つだけである。
 mod animation_state;
-mod aspect;
 pub(crate) mod cloth_reference;
 mod cloth_setup;
 mod cloth_wiring;
@@ -39,8 +38,6 @@ mod window_setup;
 #[cfg(test)]
 #[path = "天空と視点の配線の基準値の試験.rs"]
 mod 天空と視点の配線の基準値の試験;
-#[path = "見え方の描画入力の組み立て.rs"]
-pub(crate) mod 見え方の描画入力の組み立て;
 use crate::cli::{描画対象の並べ方, 起動モード};
 use crate::{error::起動エラー, input::入力状態};
 use blitz_render::クリアカラー;
@@ -52,7 +49,6 @@ use one_time_launch_settings::起動時に一度だけ使う設定;
 use resource_wiring::資源の配線;
 use screen_installation::画面の据え付け;
 use self_operation_wiring::自己操作の配線;
-pub(crate) use time_of_day::{太陽天頂区間の記録, 空の再現条件, 遠方環境の鍵の記録, 遠方環境更新判定};
 pub(crate) use time_step::{固定刻みの番号, 描画機会の番号, 描画補間の割合, 進める刻み数};
 use verification_launch_settings::検収の起動設定;
 use verification_observation::検収の観測;

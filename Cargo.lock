@@ -186,6 +186,7 @@ checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
 name = "blitz_app"
 version = "0.1.0"
 dependencies = [
+ "blitz_appearance",
  "blitz_engine",
  "blitz_game",
  "blitz_math",
@@ -197,6 +198,16 @@ dependencies = [
  "raw-window-handle",
  "thiserror 2.0.19",
  "winit",
+]
+
+[[package]]
+name = "blitz_appearance"
+version = "0.1.0"
+dependencies = [
+ "blitz_engine",
+ "blitz_math",
+ "blitz_render",
+ "thiserror 2.0.19",
 ]
 
 [[package]]

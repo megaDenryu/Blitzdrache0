@@ -6,9 +6,8 @@
 //! 下側に2つの選択肢があるのは、対照の実行が同じ下側の区間を上側を挟んで2度撮るためである。同じファイル名になると
 //! 1枚目が2枚目に上書きされ、持ち越しの検査が同じファイルどうしの比較になって必ず一致してしまう。
 
+use blitz_appearance::太陽天頂区間の上書き;
 use blitz_engine::sky::{太陽天頂区間, 跨ぎの方向};
-
-use super::super::interval_override::太陽天頂区間の上書き;
 
 /// 境界のどちら側の区間で焼いた撮影か。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

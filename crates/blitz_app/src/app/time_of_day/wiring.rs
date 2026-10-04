@@ -23,8 +23,7 @@ mod scan_override;
 
 use super::exposure_elapsed::自動露出の経過秒源;
 use super::step_scan::段差走査;
-use super::時間帯と大気の定義::時間帯と大気;
-use super::焼き上げの判定の定義::焼き上げの判定;
+use blitz_appearance::{時間帯と大気, 焼き上げの判定};
 use blitz_engine::auto_exposure::露出方式;
 use blitz_render::indirect_lighting::照明問い合わせ契約;
 use blitz_render::{ライティング入力, レンダラーエラー, 空入力};
@@ -62,7 +61,7 @@ impl 天空配線 {
     pub(in crate::app) fn 空入力(&self) -> Option<空入力> {
         self.空を描くか.then(|| self.時間帯と大気.as_ref().map(|空| 空.時間帯().空入力())).flatten()
     }
-    pub(in crate::app) fn 再現条件(&self) -> Option<super::空の再現条件> {
+    pub(in crate::app) fn 再現条件(&self) -> Option<blitz_appearance::空の再現条件> {
         self.空を描くか.then(|| self.時間帯と大気.as_ref().map(時間帯と大気::再現条件を組む)).flatten()
     }
     /// そのフレームで使っている天空状態。空の方針を持たない世界では無い。

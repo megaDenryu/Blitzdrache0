@@ -7,6 +7,7 @@ version.workspace = true
 workspace = true
 
 [dependencies]
+blitz_appearance = { path = "../blitz_appearance" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_game = { path = "../blitz_game" }
 blitz_math = { path = "../blitz_math" }

@@ -11,8 +11,6 @@ mod camera_occlusion;
 mod camera_update;
 mod clock_advance;
 mod draw_input;
-#[cfg(test)]
-mod draw_input_tests;
 mod game_steps;
 #[cfg(test)]
 mod game_steps_tests;

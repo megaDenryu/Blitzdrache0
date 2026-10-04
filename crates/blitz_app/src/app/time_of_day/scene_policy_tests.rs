@@ -12,9 +12,9 @@ use blitz_engine::auto_exposure::露出方式;
 use blitz_engine::sky::世界の空の宣言;
 
 use super::scene_policy;
-use crate::app::見え方の描画入力の組み立て::見え方の方式の組;
 use crate::cli::{引数を解析する, 起動要求};
 use crate::error::起動エラー;
+use blitz_appearance::見え方の方式の組;
 
 pub(super) fn 起動引数から見え方を決める(引数: &[&str]) -> Result<見え方の方式の組, 起動エラー> {
     let 引数一覧: Vec<String> = 引数.iter().map(|語| (*語).to_string()).collect();

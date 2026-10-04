@@ -1,0 +1,13 @@
+[package]
+name = "blitz_appearance"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_engine = { path = "../blitz_engine" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+thiserror = { workspace = true }

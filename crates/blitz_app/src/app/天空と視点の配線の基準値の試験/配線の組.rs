@@ -6,6 +6,7 @@
 //! 参照: `crates/blitz_app/src/app/frame.rs`の`描画機会を通す`、`crates/blitz_app/src/app/draw_dispatch.rs`の`描画まで進める`
 //! 時刻を据える描画機会で時計を進めないのは、撮影の条件が時計の時刻を据え直し、進めた分を上書きするためである。
 
+use blitz_appearance::焼き上げ入力の組;
 use blitz_engine::カメラの操作意図;
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置, 秒};
 use blitz_render::temporal_reconstruction::時間再構成方式;
@@ -14,7 +15,7 @@ use blitz_render::ウィンドウ寸法;
 use super::一描画の観測::{一描画の観測, 一描画の観測の材料, 天空の観測の材料, 視点の観測の材料, 露出の観測の材料};
 use super::描画の手順::{カメラの操作, 一描画の手順, 提示の有無, 時刻の操作};
 use crate::app::frame::フレーム視点;
-use crate::app::time_of_day::{天空配線, 焼き上げ入力の組};
+use crate::app::time_of_day::天空配線;
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;
 use crate::cli::露出倍率;

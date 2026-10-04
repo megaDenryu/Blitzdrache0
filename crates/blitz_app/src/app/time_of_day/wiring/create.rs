@@ -2,15 +2,13 @@
 //! 担当するのは「見え方の方式の組が決めた空と照明と露出の方式を受け取り、太陽円盤の起動指定を当てて時間帯と大気を組み、
 //! 間接照明の方式から照明問い合わせ契約を立て、初回のライティングを導く」ことである。
 
+use blitz_appearance::{時間帯と大気, 焼き上げの判定, 空と照明と露出の方式};
 use blitz_engine::sky::世界の空の宣言;
 use blitz_render::{ライティング入力, レンダラーエラー};
 
 use super::super::exposure_elapsed::自動露出の経過秒源;
 use super::super::sun_disk_override;
-use super::super::時間帯と大気の定義::時間帯と大気;
-use super::super::焼き上げの判定の定義::焼き上げの判定;
 use super::天空配線;
-use crate::app::見え方の描画入力の組み立て::空と照明と露出の方式;
 use crate::cli::{時間帯起動設定, 起動モード};
 
 /// 天空配線を組むのに要る材料。呼び出し元が起動設定から取り出して渡す。

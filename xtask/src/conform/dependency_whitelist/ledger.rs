@@ -43,8 +43,10 @@
 //! 「正本と写しで同じ値を持つべき定数の一致」の精神に反する二重の台帳になる(2026-09-22。Issue #174 のオーナー裁定)。
 //! blitz_shader_spirv はシェーダーをSPIR-Vへコンパイルするビルドスクリプトと、その結果のバイト列だけを持つ。実行時の処理を持たず、
 //! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
+//! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
+//! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
 
-pub(super) const 白リスト: [(&str, &[&str]); 16] = [
+pub(super) const 白リスト: [(&str, &[&str]); 17] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -56,14 +58,16 @@ pub(super) const 白リスト: [(&str, &[&str]); 16] = [
         &["blitz_assembly", "blitz_collision", "blitz_engine", "blitz_math", "gltf", "image", "rayon", "serde", "serde_json", "thiserror"],
     ),
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math"]),
-    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]), // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
-    ("blitz_ecs", &["thiserror"]),                                                  // 個体群の基盤。具体ゲームも物理も描画も知らない
-    ("blitz_game", &["blitz_design", "blitz_math"]),                                // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
-    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),       // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
-    ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),     // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
+    ("blitz_ecs", &["thiserror"]),                                                      // 個体群の基盤。具体ゲームも物理も描画も知らない
+    ("blitz_game", &["blitz_design", "blitz_math"]),                                    // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
+    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),           // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_shader_spirv", &[]),                                                        // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     (
         "blitz_app",
         &[
+            "blitz_appearance",
             "blitz_engine",
             "blitz_game",
             "blitz_math",

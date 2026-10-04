@@ -11,10 +11,10 @@ use super::super::animation_state::アニメーション再生;
 use super::super::cloth_reference::布の参照比較;
 use super::super::cloth_setup::布プリセット;
 use super::super::scene_load;
-use crate::app::見え方の描画入力の組み立て::空中遠近合成の有無;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
+use blitz_appearance::空中遠近合成の有無;
 
 /// 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。
 pub(in crate::app) struct 読み込む世界の材料<'材料> {

@@ -1,11 +1,8 @@
 //! 天空配線の終了時の観測。検収が終了時に読む4つ(天空状態・遠方環境の鍵の記録・空中遠近の最遠距離の記録・
 //! 太陽天頂区間の記録)を1回だけ借用で束ねた値である。束ねる工程は`bake_input`が持つ(記録を持つフィールドを触るのがそこだからである)。
 
+use blitz_appearance::{太陽天頂区間の記録, 空中遠近の最遠距離の記録, 遠方環境の鍵の記録};
 use blitz_engine::sky::天空状態;
-
-use super::super::aerial_distance_record::空中遠近の最遠距離の記録;
-use super::super::distant_environment_key_record::遠方環境の鍵の記録;
-use super::super::sun_zenith_interval_record::太陽天頂区間の記録;
 
 /// 終了時の報告が読む、天空配線の観測。
 pub(crate) struct 天空の終了時の観測<'a> {

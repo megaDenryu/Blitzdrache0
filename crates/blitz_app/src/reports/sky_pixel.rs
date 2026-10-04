@@ -22,8 +22,8 @@ use blitz_render::読み戻し画像;
 
 use report_error::空代表画素の照合エラー;
 
-use crate::app::空の再現条件;
 use crate::cli::画面画素位置;
+use blitz_appearance::空の再現条件;
 
 /// 照合に要る材料。1フレームぶんの視点と読み戻し画像、それに空の再現条件を束ねる。
 pub(crate) struct 照合の材料<'a> {

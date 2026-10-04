@@ -12,7 +12,7 @@ use blitz_engine::sky::{スカイビューキー, 空の描画設定, 遠方環�
 use blitz_render::atmosphere::スカイビュー観測条件;
 use blitz_render::distant_environment::input::遠方環境の生成指示;
 
-use crate::app::遠方環境更新判定;
+use blitz_appearance::遠方環境更新判定;
 
 pub(super) fn 鍵の判定を出す(空描画: 空の描画設定, 観測条件: スカイビュー観測条件) {
     let 太陽天頂余弦 = 観測条件.太陽天頂余弦().値();

@@ -34,7 +34,7 @@ impl 描画の計測つまみ {
 impl アプリ {
     pub(in crate::app) fn 描画入力を組み立てる<'a>(
         &self,
-        焼き上げ入力: crate::app::time_of_day::焼き上げ入力の組,
+        焼き上げ入力: blitz_appearance::焼き上げ入力の組,
         視点情報: &フレーム視点,
         地形詳細段選択一覧: &'a [blitz_render::地形詳細段選択],
         可視個体選択一覧: blitz_render::可視個体選択一覧<'a>,

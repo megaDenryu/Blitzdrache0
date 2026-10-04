@@ -9,11 +9,11 @@
 #[path = "scene_policy/世界の種別ごとの見え方.rs"]
 mod 世界の種別ごとの見え方;
 
-use crate::app::見え方の描画入力の組み立て::{フレームの組み立ての不整合, フレームの組み立ての方式, 空と照明と露出の方式, 見え方の方式の組};
 use crate::cli::local_visibility_settings::拡散間接方式の起動上書き;
 use crate::cli::temporal_reconstruction_settings::時間再構成方式の起動上書き;
 use crate::cli::{時間帯起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定, 起動引数エラー, 起動設定};
 use crate::error::起動エラー;
+use blitz_appearance::{フレームの組み立ての不整合, フレームの組み立ての方式, 空と照明と露出の方式, 見え方の方式の組};
 
 /// フレームの組み立ての方式が組み合わせられない選択を持つと、起動引数の誤りとして失敗する。
 pub(in crate::app) fn 見え方の方式の組を決める(起動設定: &起動設定) -> Result<見え方の方式の組, 起動エラー> {
