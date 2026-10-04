@@ -25,8 +25,8 @@ use crate::app::time_of_day::{天空配線, 自動露出の経過秒の作り方
 use crate::app::time_step::時間進行の構成値;
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;
-use crate::app::見え方の描画入力の組み立て::{レンダラーの生成に渡す見え方の値, 天空の生成条件};
 use crate::cli::{引数を解析する, 起動モード, 起動要求, 起動設定};
+use blitz_appearance::{レンダラーの生成に渡す見え方の値, 天空の生成条件};
 
 pub(super) struct ゲームの起動の組み立て {
     見え方: 見え方の方式の組,

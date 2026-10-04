@@ -7,7 +7,7 @@
 //! 名前の付いた既定値の側も、ゲームと同じ`天空の見え方::生成する`と`天空の見え方と見え方の方式の組から作る`を通る。そのため、
 //! ゲームの値と名前の付いた既定値の値が等しいことを見る試験は、両辺が同じ組み立てのコードを通り、そのコードの誤りを捕まえない。
 //! これは段階Bの後にエディターが同じ経路を通るための意図した形であり、組み立てのコードの値そのものは基準値の表が絶対値で守る。
-//! 参照: `crates/blitz_app/src/app/見え方の描画入力の組み立て/レンダラーの生成に渡す見え方の値の定義.rs`
+//! 参照: `crates/blitz_appearance/src/見え方の描画入力の組み立て/レンダラーの生成に渡す見え方の値の定義.rs`
 
 use blitz_appearance::{空中遠近合成の有無, 見え方の方式の組};
 use blitz_render::auto_exposure::自動露出の設定;
@@ -16,8 +16,8 @@ use blitz_render::local_visibility::{局所可視度の上書き, 局所可視�
 use blitz_render::temporal_reconstruction::時間再構成の描画設定;
 use blitz_render::フレーム構成;
 
-use crate::app::見え方の描画入力の組み立て::{レンダラーの生成に渡す見え方の値, 天空の生成条件, 天空の見え方};
 use crate::app::試験の共通::値の指紋::値の指紋;
+use blitz_appearance::{レンダラーの生成に渡す見え方の値, 天空の生成条件, 天空の見え方};
 
 pub(super) const 欄の数: usize = 7;
 

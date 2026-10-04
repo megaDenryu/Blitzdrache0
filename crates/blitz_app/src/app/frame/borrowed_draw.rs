@@ -11,9 +11,9 @@ use blitz_render::布フレーム入力;
 
 use super::super::draw_dispatch::フレーム材料;
 use super::super::アプリ;
-use super::super::見え方の描画入力の組み立て::視点を受けて焼き上げ入力を組んだ描画の手順;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
+use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の手順;
 
 impl アプリ {
     pub(super) fn 受け皿を預けて描画する(

@@ -17,9 +17,9 @@ use blitz_render::{UI描画データ, 布フレーム入力};
 use super::verification_launch_settings::検収の経路;
 use super::visibility::可視選択受け皿;
 use super::アプリ;
-use super::見え方の描画入力の組み立て::視点を受けて焼き上げ入力を組んだ描画の手順;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
+use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の手順;
 
 /// 1フレームの描画に要る、アプリの外へ預けてある値と組み立て済みの値の束。
 pub(super) struct フレーム材料<'a> {

@@ -3,12 +3,12 @@
 //! ゲームの型を知らないため、見え方の描画入力の組み立ての層へ移す工程でそのまま移せる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「残りの作業」
 
-use blitz_appearance::大規模世界の距離区分の割り当てを作る;
+use crate::大規模世界の距離区分の割り当てを作る;
 use blitz_render::cascade::距離区分の割り当て;
 
 /// 世界のデータが世界級の遠景を持つか。
 #[derive(Clone, Copy)]
-pub(in crate::app) enum 世界級の遠景の有無 {
+pub enum 世界級の遠景の有無 {
     /// 世界級の遠景を持つ。
     遠景がある,
     /// 世界級の遠景を持たない。
@@ -17,7 +17,7 @@ pub(in crate::app) enum 世界級の遠景の有無 {
 
 impl 世界級の遠景の有無 {
     /// 世界級の遠景があるかの真偽から作る。
-    pub(in crate::app) fn 生成する(世界級の遠景があるか: bool) -> Self {
+    pub fn 生成する(世界級の遠景があるか: bool) -> Self {
         if 世界級の遠景があるか { Self::遠景がある } else { Self::遠景が無い }
     }
 

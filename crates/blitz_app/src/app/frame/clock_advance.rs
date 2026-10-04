@@ -10,7 +10,7 @@
 
 use super::super::time_step::この描画の時間の進み;
 use super::super::アプリ;
-use super::super::見え方の描画入力の組み立て::時計と露出を進めた描画の手順;
+use blitz_appearance::時計と露出を進めた描画の手順;
 
 impl アプリ {
     pub(super) fn 時刻と天空をこの描画の刻み数へ追随させる(&mut self, 時間の進み: &この描画の時間の進み) -> 時計と露出を進めた描画の手順 {

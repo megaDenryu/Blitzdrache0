@@ -1,7 +1,7 @@
 //! 起動指定が抑止しなければ世界級の遠景があるとき距離区分の割り当てを差し替え、その結果を検収へ報告する。
 
 use super::天空配線;
-use crate::app::見え方の描画入力の組み立て::世界級の遠景の有無;
+use blitz_appearance::世界級の遠景の有無;
 
 impl 天空配線 {
     pub(in crate::app) fn 距離区分の分け方を確定する(&mut self, 世界級の遠景がある: bool) {

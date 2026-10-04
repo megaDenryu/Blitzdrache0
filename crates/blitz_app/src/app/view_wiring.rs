@@ -18,9 +18,9 @@ use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{ラジアン, ワールド, 位置, 大域ワールド位置, 秒};
 
-use crate::app::見え方の描画入力の組み立て::提示に届いた描画の視点;
 use crate::error::起動エラー;
 use crate::world_execution::contract::{この描画のカメラの入力, 表示距離の指示};
+use blitz_appearance::提示に届いた描画の視点;
 
 pub(in crate::app) struct 視点の配線 {
     カメラ: カメラ,

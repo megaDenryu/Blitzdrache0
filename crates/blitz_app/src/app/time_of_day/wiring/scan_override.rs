@@ -6,8 +6,8 @@ use blitz_math::大域秒;
 use super::super::step_scan::{撮影の有無, 撮影指定, 段差走査};
 use super::天空配線;
 use crate::app::time_step::描画機会の番号;
-use crate::app::見え方の描画入力の組み立て::時計と露出を進めた描画の手順;
 use crate::cli::{起動モード, 起動引数エラー};
+use blitz_appearance::時計と露出を進めた描画の手順;
 
 impl 天空配線 {
     /// 起動指定が段差の走査を選んでいれば組み立てる。空を持たない世界には太陽の軌道が無く、区間の境界も無い。

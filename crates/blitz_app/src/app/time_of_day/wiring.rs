@@ -14,7 +14,7 @@ use blitz_math::秒;
 use blitz_render::{レンダラーエラー, 描画結果};
 
 use super::step_scan::段差走査;
-use crate::app::見え方の描画入力の組み立て::{天空の生成条件, 天空の見え方, 提示に届いた描画の視点, 時計と露出を進めた描画の手順, 視点を受けて焼き上げ入力を組んだ描画の手順};
+use blitz_appearance::{天空の生成条件, 天空の見え方, 提示に届いた描画の視点, 時計と露出を進めた描画の手順, 視点を受けて焼き上げ入力を組んだ描画の手順};
 pub(crate) use exit_observation::天空の終了時の観測;
 
 pub(in crate::app) struct 天空配線 {

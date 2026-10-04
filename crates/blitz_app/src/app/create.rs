@@ -7,12 +7,12 @@ mod time_advance_policy;
 pub(in crate::app) use time_advance_policy::時間進行の構成値を組む;
 
 use super::scene_camera::シーン初期カメラを作る;
-use super::見え方の描画入力の組み立て::{レンダラーの生成に渡す見え方の値, 天空の生成条件};
 use super::{streaming, アプリ};
 use crate::cli::起動設定;
 use crate::error::起動エラー;
 use crate::hot_reload::ホットリローダー;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
+use blitz_appearance::{レンダラーの生成に渡す見え方の値, 天空の生成条件};
 use blitz_render::クリアカラー;
 
 impl アプリ {
