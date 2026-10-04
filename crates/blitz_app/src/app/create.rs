@@ -2,7 +2,7 @@
 //! 時間進行の構成値の組み立ては`time_advance_policy`が持つ。
 
 mod time_advance_policy;
-mod world_composition;
+pub(in crate::app) mod world_composition;
 
 pub(in crate::app) use world_composition::世界の描画構成;
 
