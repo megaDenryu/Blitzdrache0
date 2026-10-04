@@ -8,6 +8,17 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "コンピュートシェーダー.rs"]
+mod コンピュートシェーダー;
+#[path = "画素段.rs"]
+mod 画素段;
+#[path = "頂点段.rs"]
+mod 頂点段;
+
+pub use コンピュートシェーダー::コンピュートシェーダーのSPIRV;
+pub use 画素段::画素段のSPIRV;
+pub use 頂点段::頂点段のSPIRV;
+
 #[path = "eguiの描画.rs"]
 pub mod eguiの描画;
 #[path = "xpbdの並列方式の計測.rs"]

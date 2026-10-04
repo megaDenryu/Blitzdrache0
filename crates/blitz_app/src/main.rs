@@ -28,6 +28,8 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "埋め込みシェーダーの組み立て.rs"]
+mod 埋め込みシェーダーの組み立て;
 
 use std::process::ExitCode;
 
