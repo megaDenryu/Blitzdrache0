@@ -1,7 +1,6 @@
 //! 天空配線は天空の見え方を所有し、ゲーム専用の検収の命令を持つ。
 //! 段差の走査と距離区分の報告と終了時の観測は、起動引数と描画機会の番号を知るこの側に残す。
 
-mod bake_input;
 mod band_decision;
 mod exit_observation;
 mod scan_override;
