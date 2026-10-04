@@ -47,9 +47,6 @@ impl 天空配線 {
     pub(in crate::app) fn 生成する(材料: create::生成材料<'_>) -> Result<Self, レンダラーエラー> {
         create::天空配線を生成する(材料)
     }
-    pub(in crate::app) fn 空を描くか(&self) -> bool {
-        self.空を描くか
-    }
     /// レンダラーが起動時に構築する照明問い合わせ契約。世界の方針と1対1に対応する。
     pub(in crate::app) fn 照明問い合わせ契約(&self) -> 照明問い合わせ契約 {
         self.照明問い合わせ契約
