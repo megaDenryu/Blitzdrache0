@@ -17,6 +17,7 @@ mod 画素内ずらしの列を選ぶ描画機会の番号の定義;
 mod 視点の履歴の定義;
 
 pub(crate) use frame_view::フレーム視点;
+pub(in crate::app) use カメラ相対フレームの視点の定義::カメラ相対フレームの視点;
 pub(in crate::app) use 視点の履歴の定義::カメラ大域位置を組み立てる;
 
 use blitz_engine::{カメラ, カメラの操作意図};

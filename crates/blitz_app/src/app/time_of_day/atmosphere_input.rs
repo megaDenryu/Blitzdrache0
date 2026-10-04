@@ -7,14 +7,14 @@ use blitz_math::メートル;
 use blitz_render::atmosphere::{スカイビュー観測条件, 天頂余弦};
 
 use super::大気の物理定数と散乱媒体の定義::大気の物理定数と散乱媒体;
-use crate::app::frame::フレーム視点;
+use crate::app::view_wiring::カメラ相対フレームの視点;
 
 /// 入力を組むのに要る材料。引数の列が伸び続けるのを避けて1つに束ねる。
 pub(super) struct 大気入力の材料<'a> {
     pub(super) 大気: 大気の物理定数と散乱媒体,
     pub(super) 状態: &'a 天空状態,
     pub(super) 空描画: 空の描画設定,
-    pub(super) 視点: &'a フレーム視点,
+    pub(super) 視点: &'a カメラ相対フレームの視点,
 }
 
 /// 太陽の天頂余弦は、太陽方向の天頂成分(ワールドのY)そのものである。
