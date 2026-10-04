@@ -33,8 +33,13 @@ mod 大気の物理定数と散乱媒体の定義;
 mod 太陽天頂区間の記録の定義;
 #[path = "time_of_day/時間帯と大気の定義.rs"]
 mod 時間帯と大気の定義;
+#[path = "time_of_day/焼き上げの判定の世代の定義.rs"]
+mod 焼き上げの判定の世代の定義;
 #[path = "time_of_day/焼き上げの判定の定義.rs"]
 mod 焼き上げの判定の定義;
+#[cfg(test)]
+#[path = "time_of_day/焼き上げの判断の世代の試験.rs"]
+mod 焼き上げの判断の世代の試験;
 #[path = "time_of_day/焼き上げ入力の組の定義.rs"]
 mod 焼き上げ入力の組の定義;
 #[path = "time_of_day/確定を待つ焼き上げの判断の定義.rs"]
