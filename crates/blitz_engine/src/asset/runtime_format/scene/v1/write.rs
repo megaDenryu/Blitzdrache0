@@ -15,7 +15,7 @@ pub(in crate::asset::runtime_format::scene) fn シーン内容を書く(シー�
     if ジョイント数.is_none() && !シーン.アニメーション一覧.is_empty() {
         return Err(アセット実行時形式エラー::スキンなしアニメーション);
     }
-    let mut 出力 = 書込先::新規();
+    let mut 出力 = 書込先::生成する();
     出力.件数(シーン.描画対象一覧().len())?;
     let mut 識別子一覧 = HashSet::with_capacity(シーン.描画対象一覧().len());
     for 対象 in シーン.描画対象一覧() {

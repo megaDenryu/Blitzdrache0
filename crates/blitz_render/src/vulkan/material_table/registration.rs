@@ -28,9 +28,10 @@ pub(in crate::vulkan::material_table) struct 材質登録簿 {
 }
 
 impl 材質登録簿 {
-    pub(in crate::vulkan::material_table) fn 新規() -> Self {
+    pub(in crate::vulkan::material_table) fn 生成する() -> Self {
         Self {
-            束別: Vec::new(), 発番: 安定IDの発番::新規()
+            束別: Vec::new(),
+            発番: 安定IDの発番::生成する(),
         }
     }
 

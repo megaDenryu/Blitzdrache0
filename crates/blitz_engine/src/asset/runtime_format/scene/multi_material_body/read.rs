@@ -21,7 +21,7 @@ use crate::チャンク座標;
 const 描画対象最小長: usize = read_element::版4以降の形状以外の描画対象長 + 1 + read_element::版4以降のメッシュ最小長;
 
 pub(in crate::asset::runtime_format::scene) fn マルチマテリアル本体を読む(内容: &[u8], 読み方: 版ごとの要素の読み方) -> Result<シーンデータ, アセット実行時形式エラー> {
-    let mut 入力 = 読取位置::新規(内容);
+    let mut 入力 = 読取位置::生成する(内容);
     let 対象数 = 入力.件数(描画対象最小長)?;
     if 対象数 == 0 {
         return Err(アセット実行時形式エラー::描画対象なし);

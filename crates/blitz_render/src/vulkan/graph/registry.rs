@@ -19,7 +19,7 @@ pub(crate) struct 画像レジストリ {
 }
 
 impl 画像レジストリ {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self { エントリ一覧: Vec::new() }
     }
 

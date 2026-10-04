@@ -18,7 +18,7 @@ use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットコンパイルエラー;
 
-pub use bake_by_policy::方針と役割に従って原寸を格納済みテクスチャへ焼く;
+pub use bake_by_policy::格納方式と役割に従って原寸を格納済みテクスチャへ焼く;
 pub use block_compression::rgba8の縮小段をbc1のバイト列へ符号化する;
 pub use mip_chain::{srgbの色として縦横を半分に縮める, srgbの色として縮小段の連なりを作る};
 pub use storage_policy::{テクスチャ格納の方式, 材質テクスチャ役割};

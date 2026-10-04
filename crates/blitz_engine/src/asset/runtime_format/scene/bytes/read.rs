@@ -5,7 +5,7 @@ use super::super::super::アセット実行時形式エラー;
 pub(crate) struct 読取位置<'a>(&'a [u8]);
 
 impl<'a> 読取位置<'a> {
-    pub(crate) fn 新規(バイト列: &'a [u8]) -> Self {
+    pub(crate) fn 生成する(バイト列: &'a [u8]) -> Self {
         Self(バイト列)
     }
     pub(crate) fn u8(&mut self) -> Result<u8, アセット実行時形式エラー> {

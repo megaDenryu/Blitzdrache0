@@ -15,7 +15,7 @@ pub(super) struct テクスチャミラー {
 }
 
 impl テクスチャミラー {
-    pub(super) fn 新規() -> Self {
+    pub(super) fn 生成する() -> Self {
         Self { 表: HashMap::new() }
     }
 

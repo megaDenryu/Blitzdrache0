@@ -5,7 +5,7 @@ use super::super::super::アセット実行時形式エラー;
 pub(crate) struct 書込先(Vec<u8>);
 
 impl 書込先 {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self(Vec::new())
     }
     pub(crate) fn 完了する(self) -> Vec<u8> {
