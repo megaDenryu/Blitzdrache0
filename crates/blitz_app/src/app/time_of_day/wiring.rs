@@ -16,19 +16,13 @@ mod create;
 mod exit_observation;
 mod exposure;
 mod scan_override;
-#[path = "wiring/天空の時刻と照明の定義.rs"]
-mod 天空の時刻と照明の定義;
-#[path = "wiring/天空の見え方の構成の定義.rs"]
-mod 天空の見え方の構成の定義;
 
 use super::step_scan::段差走査;
-use blitz_appearance::{焼き上げの判定, 自動露出の経過秒源};
+use blitz_appearance::{天空の時刻と照明, 天空の見え方の構成, 焼き上げの判定, 自動露出の経過秒源};
 use blitz_render::indirect_lighting::照明問い合わせ契約;
 use blitz_render::{ライティング入力, レンダラーエラー, 空入力};
 pub(in crate::app) use create::生成材料;
 pub(crate) use exit_observation::天空の終了時の観測;
-use 天空の時刻と照明の定義::天空の時刻と照明;
-use 天空の見え方の構成の定義::天空の見え方の構成;
 pub(in crate::app) struct 天空配線 {
     構成: 天空の見え方の構成,               // 空を描くか・焼くか・露出の決め方。起動時に決まり、以降変わらない
     時刻と照明: 天空の時刻と照明,           // 時間帯と大気と、時刻から導くそのフレームのライティング
