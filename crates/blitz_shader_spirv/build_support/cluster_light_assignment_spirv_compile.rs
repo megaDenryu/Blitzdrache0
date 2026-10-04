@@ -1,17 +1,8 @@
-//! クラスタの選別のコンピュートエントリをSPIR-Vへコンパイルする。
-//! 全世界がこの選別を通るため、局所可視性補正や自動露出と同じく常時ビルドする。
+//! cluster_light_assignment.slangの入力とコンパイル入口と出力名の対応表。
 
-use std::path::Path;
+use super::{エントリ指定::エントリ指定, コンパイル対象::コンパイル対象, シェーダーのソースファイル名::シェーダーのソースファイル名};
 
-use super::slangc_entry_compile::{エントリ一覧をコンパイルする, エントリ指定};
-use super::slangc_locate::スラングコンパイラの所在;
-
-const 選別エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::クラスタ選別の選別,
-}];
-
-pub(super) fn クラスタ選別のエントリをコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("cluster_light_assignment.slang"), 出力先ディレクトリ, &選別エントリ)
-}
+pub(super) const コンパイル表: [コンパイル対象; 1] = [コンパイル対象::生成する(
+    シェーダーのソースファイル名::生成する("cluster_light_assignment.slang"),
+    &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::クラスタ選別の選別)],
+)];

@@ -1,24 +1,14 @@
-//! 局所可視性補正の2つのコンピュートエントリをSPIR-Vへコンパイルする。
-//! 拡散間接方式は実行時に世界が宣言するため、自動露出と同じく常時ビルドする。
+//! local_visibility_occlusion.slang・local_visibility_blur.slangの入力とコンパイル入口と出力名の対応表。
 
-use std::path::Path;
+use super::{エントリ指定::エントリ指定, コンパイル対象::コンパイル対象, シェーダーのソースファイル名::シェーダーのソースファイル名};
 
-use super::slangc_entry_compile::{エントリ一覧をコンパイルする, エントリ指定};
-use super::slangc_locate::スラングコンパイラの所在;
-
-const 遮蔽の標本化エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::局所可視性の遮蔽の標本化,
-}];
-
-const 両側ぼかしエントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::局所可視性の両側ぼかし,
-}];
-
-pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("local_visibility_occlusion.slang"), 出力先ディレクトリ, &遮蔽の標本化エントリ)?;
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("local_visibility_blur.slang"), 出力先ディレクトリ, &両側ぼかしエントリ)
-}
+pub(super) const コンパイル表: [コンパイル対象; 2] = [
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("local_visibility_occlusion.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::局所可視性の遮蔽の標本化)],
+    ),
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("local_visibility_blur.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::局所可視性の両側ぼかし)],
+    ),
+];

@@ -1,47 +1,26 @@
-//! 大気のベイク済み画像を焼くコンピュートエントリをSPIR-Vへコンパイルする。
-//! 空の処理位置の有無は実行時のフレーム構成で決まるため、常時ビルドする(空パスと同じ扱い)。
+//! atmosphere_transmittance.slang・atmosphere_multiscatter.slang・atmosphere_skyview.slang・atmosphere_aerial.slang・distant_environment.slangの入力とコンパイル入口と出力名の対応表。
 
-use std::path::Path;
+use super::{エントリ指定::エントリ指定, コンパイル対象::コンパイル対象, シェーダーのソースファイル名::シェーダーのソースファイル名};
 
-use super::slangc_entry_compile::{エントリ一覧をコンパイルする, エントリ指定};
-use super::slangc_locate::スラングコンパイラの所在;
-
-const 透過率エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気透過率,
-}];
-
-const 多重散乱エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気多重散乱,
-}];
-
-const スカイビューエントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気スカイビュー,
-}];
-
-const 空中遠近エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気空中遠近,
-}];
-
-/// 遠方環境は大気の表ではないが、スカイビューの表の上に立ち同じ空の処理位置でだけ使うため、同じ場所でコンパイルする。
-const 遠方環境エントリ: [エントリ指定; 1] = [エントリ指定 {
-    エントリ名: "computeMain",
-    ステージ: "compute",
-    出力ファイル名: super::埋め込みシェーダーの宣言::遠方環境,
-}];
-
-pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("atmosphere_transmittance.slang"), 出力先ディレクトリ, &透過率エントリ)?;
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("atmosphere_multiscatter.slang"), 出力先ディレクトリ, &多重散乱エントリ)?;
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("atmosphere_skyview.slang"), 出力先ディレクトリ, &スカイビューエントリ)?;
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("atmosphere_aerial.slang"), 出力先ディレクトリ, &空中遠近エントリ)?;
-    エントリ一覧をコンパイルする(slangc, &シェーダーディレクトリ.join("distant_environment.slang"), 出力先ディレクトリ, &遠方環境エントリ)?;
-    super::derived_environment_spirv_compile::全部をコンパイルする(slangc, シェーダーディレクトリ, 出力先ディレクトリ)
-}
+pub(super) const コンパイル表: [コンパイル対象; 5] = [
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("atmosphere_transmittance.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気透過率)],
+    ),
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("atmosphere_multiscatter.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気多重散乱)],
+    ),
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("atmosphere_skyview.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気スカイビュー)],
+    ),
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("atmosphere_aerial.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気空中遠近)],
+    ),
+    コンパイル対象::生成する(
+        シェーダーのソースファイル名::生成する("distant_environment.slang"),
+        &[エントリ指定::コンピュートを指定する("computeMain", super::埋め込みシェーダーの宣言::遠方環境)],
+    ),
+];
