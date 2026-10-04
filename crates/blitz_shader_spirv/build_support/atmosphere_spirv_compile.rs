@@ -9,32 +9,32 @@ use super::slangc_locate::スラングコンパイラの所在;
 const 透過率エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "atmosphere_transmittance.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気透過率,
 }];
 
 const 多重散乱エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "atmosphere_multiscatter.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気多重散乱,
 }];
 
 const スカイビューエントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "atmosphere_skyview.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気スカイビュー,
 }];
 
 const 空中遠近エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "atmosphere_aerial.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::大気のベイク済み画像の大気空中遠近,
 }];
 
 /// 遠方環境は大気の表ではないが、スカイビューの表の上に立ち同じ空の処理位置でだけ使うため、同じ場所でコンパイルする。
 const 遠方環境エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "distant_environment.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::遠方環境,
 }];
 
 pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {

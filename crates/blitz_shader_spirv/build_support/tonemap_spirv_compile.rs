@@ -10,12 +10,12 @@ const エントリ一覧: [エントリ指定; 2] = [
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "tonemap_vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::明るさの圧縮頂点,
     },
     エントリ指定 {
         エントリ名: "fragmentMain",
         ステージ: "fragment",
-        出力ファイル名: "tonemap_fragment.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::明るさの圧縮画素段,
     },
 ];
 

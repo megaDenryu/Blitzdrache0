@@ -3,49 +3,60 @@
 
 use super::super::slangc_entry_compile::エントリ指定;
 
-/// 出力ファイル名は`embedded_cloth_shaders`と一致させる。
 pub(super) const コンパイル表: [(&str, &[エントリ指定]); 11] = [
     (
         "cloth_step.slang",
         &[
-            コンピュートのエントリを組み立てる("interventionMain", "cloth_intervention.spv"),
-            コンピュートのエントリを組み立てる("integrateMain", "cloth_integrate.spv"),
+            コンピュートのエントリを組み立てる("interventionMain", super::super::埋め込みシェーダーの宣言::布の介入),
+            コンピュートのエントリを組み立てる("integrateMain", super::super::埋め込みシェーダーの宣言::布の積分),
         ],
     ),
     (
         "cloth_target.slang",
         &[
-            コンピュートのエントリを組み立てる("targetUpdateMain", "cloth_target_update.spv"),
-            コンピュートのエントリを組み立てる("targetConstraintMain", "cloth_target_constraint.spv"),
+            コンピュートのエントリを組み立てる("targetUpdateMain", super::super::埋め込みシェーダーの宣言::布の目標の確定),
+            コンピュートのエントリを組み立てる("targetConstraintMain", super::super::埋め込みシェーダーの宣言::布の目標拘束),
         ],
     ),
     (
         "cloth_constraint.slang",
         &[
-            コンピュートのエントリを組み立てる("lambdaClearMain", "cloth_lambda_clear.spv"),
-            コンピュートのエントリを組み立てる("constraintMain", "cloth_constraint.spv"),
+            コンピュートのエントリを組み立てる("lambdaClearMain", super::super::埋め込みシェーダーの宣言::布の乗数零化),
+            コンピュートのエントリを組み立てる("constraintMain", super::super::埋め込みシェーダーの宣言::布の拘束),
         ],
     ),
-    ("cloth_bending.slang", &[コンピュートのエントリを組み立てる("bendingConstraintMain", "cloth_bending_constraint.spv")]),
+    ("cloth_bending.slang", &[コンピュートのエントリを組み立てる("bendingConstraintMain", super::super::埋め込みシェーダーの宣言::布の曲げ拘束)]),
     (
         "cloth_hash.slang",
         &[
-            コンピュートのエントリを組み立てる("hashClearMain", "cloth_hash_clear.spv"),
-            コンピュートのエントリを組み立てる("hashStoreMain", "cloth_hash_store.spv"),
+            コンピュートのエントリを組み立てる("hashClearMain", super::super::埋め込みシェーダーの宣言::布のハッシュ消去),
+            コンピュートのエントリを組み立てる("hashStoreMain", super::super::埋め込みシェーダーの宣言::布のハッシュ格納),
         ],
     ),
-    ("cloth_separate.slang", &[コンピュートのエントリを組み立てる("separateMain", "cloth_separate.spv")]),
+    ("cloth_separate.slang", &[コンピュートのエントリを組み立てる("separateMain", super::super::埋め込みシェーダーの宣言::布の分離)]),
     (
         "cloth_finish.slang",
         &[
-            コンピュートのエントリを組み立てる("collisionPushOutMain", "cloth_collision_push_out.spv"),
-            コンピュートのエントリを組み立てる("finishMain", "cloth_finish.spv"),
+            コンピュートのエントリを組み立てる("collisionPushOutMain", super::super::埋め込みシェーダーの宣言::布の床とカプセルの押し出し),
+            コンピュートのエントリを組み立てる("finishMain", super::super::埋め込みシェーダーの宣言::布の仕上げ),
         ],
     ),
-    ("cloth_vertex.slang", &[コンピュートのエントリを組み立てる("vertexGenMain", "cloth_vertex_gen.spv")]),
-    ("cloth_draw.slang", &[頂点のエントリを組み立てる("cloth_draw_vertex.spv"), 画素段のエントリを組み立てる("cloth_draw_fragment.spv")]),
-    ("cloth_draw_distant_environment.slang", &[画素段のエントリを組み立てる("cloth_draw_distant_environment_fragment.spv")]),
-    ("cloth_shadow.slang", &[頂点のエントリを組み立てる("cloth_shadow_vertex.spv"), 画素段のエントリを組み立てる("cloth_shadow_fragment.spv")]),
+    ("cloth_vertex.slang", &[コンピュートのエントリを組み立てる("vertexGenMain", super::super::埋め込みシェーダーの宣言::布の頂点生成)]),
+    (
+        "cloth_draw.slang",
+        &[
+            頂点のエントリを組み立てる(super::super::埋め込みシェーダーの宣言::布の描画頂点),
+            画素段のエントリを組み立てる(super::super::埋め込みシェーダーの宣言::布の描画画素段),
+        ],
+    ),
+    ("cloth_draw_distant_environment.slang", &[画素段のエントリを組み立てる(super::super::埋め込みシェーダーの宣言::布の遠方環境の描画画素段)]),
+    (
+        "cloth_shadow.slang",
+        &[
+            頂点のエントリを組み立てる(super::super::埋め込みシェーダーの宣言::布のシャドウ頂点),
+            画素段のエントリを組み立てる(super::super::埋め込みシェーダーの宣言::布のシャドウ画素段),
+        ],
+    ),
 ];
 
 const fn コンピュートのエントリを組み立てる(エントリ名: &'static str, 出力ファイル名: &'static str) -> エントリ指定 {

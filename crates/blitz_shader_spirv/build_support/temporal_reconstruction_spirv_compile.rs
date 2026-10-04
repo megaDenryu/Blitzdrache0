@@ -10,12 +10,12 @@ const エントリ一覧: [エントリ指定; 2] = [
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "temporal_reconstruction_vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::時間再構成の頂点,
     },
     エントリ指定 {
         エントリ名: "fragmentMain",
         ステージ: "fragment",
-        出力ファイル名: "temporal_reconstruction_fragment.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::時間再構成の画素段,
     },
 ];
 

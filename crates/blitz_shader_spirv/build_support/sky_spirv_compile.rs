@@ -10,19 +10,19 @@ use super::slangc_locate::スラングコンパイラの所在;
 const 共通頂点エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "vertexMain",
     ステージ: "vertex",
-    出力ファイル名: "sky_vertex.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::空頂点,
 }];
 
 const 放射輝度画素段エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "fragmentMain",
     ステージ: "fragment",
-    出力ファイル名: "sky_atmosphere_fragment.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::空画素段,
 }];
 
 const 空中遠近合成画素段エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "fragmentMain",
     ステージ: "fragment",
-    出力ファイル名: "aerial_composite_fragment.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::空中遠近合成画素段,
 }];
 
 pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {

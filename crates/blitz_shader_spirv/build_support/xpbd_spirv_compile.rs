@@ -1,5 +1,5 @@
 //! XPBDの並列方式の計測(Issue #35)のコンピュート7エントリ(4ファイル)をSPIR-Vへコンパイルする。
-//! 計測の報告だけが使うが、実行時のCLIで選ぶため常時ビルドする(布と同じ扱い)。出力ファイル名は`embedded_xpbd_shaders`と一致させる。
+//! 計測の報告だけが使うが、実行時のCLIで選ぶため常時ビルドする(布と同じ扱い)。出力ファイル名は共通表から得る。
 
 use std::path::Path;
 
@@ -10,23 +10,23 @@ const コンパイル表: [(&str, &[エントリ指定]); 4] = [
     (
         "xpbd_step.slang",
         &[
-            コンピュートのエントリを組み立てる("integrateMain", "xpbd_integrate.spv"),
-            コンピュートのエントリを組み立てる("lambdaClearMain", "xpbd_lambda_clear.spv"),
+            コンピュートのエントリを組み立てる("integrateMain", super::埋め込みシェーダーの宣言::並列方式の計測の積分),
+            コンピュートのエントリを組み立てる("lambdaClearMain", super::埋め込みシェーダーの宣言::並列方式の計測の乗数零化),
         ],
     ),
     (
         "xpbd_atomic.slang",
         &[
-            コンピュートのエントリを組み立てる("constraintAtomicMain", "xpbd_atomic_constraint.spv"),
-            コンピュートのエントリを組み立てる("applyAtomicMain", "xpbd_atomic_apply.spv"),
+            コンピュートのエントリを組み立てる("constraintAtomicMain", super::埋め込みシェーダーの宣言::並列方式の計測の原子加算の拘束),
+            コンピュートのエントリを組み立てる("applyAtomicMain", super::埋め込みシェーダーの宣言::並列方式の計測の原子加算の適用),
         ],
     ),
-    ("xpbd_coloring.slang", &[コンピュートのエントリを組み立てる("constraintColoredMain", "xpbd_coloring_constraint.spv")]),
+    ("xpbd_coloring.slang", &[コンピュートのエントリを組み立てる("constraintColoredMain", super::埋め込みシェーダーの宣言::並列方式の計測の彩色の拘束)]),
     (
         "xpbd_two_stage.slang",
         &[
-            コンピュートのエントリを組み立てる("constraintCandidateMain", "xpbd_two_stage_constraint.spv"),
-            コンピュートのエントリを組み立てる("gatherMain", "xpbd_two_stage_gather.spv"),
+            コンピュートのエントリを組み立てる("constraintCandidateMain", super::埋め込みシェーダーの宣言::並列方式の計測の二段階の拘束),
+            コンピュートのエントリを組み立てる("gatherMain", super::埋め込みシェーダーの宣言::並列方式の計測の二段階の集約),
         ],
     ),
 ];

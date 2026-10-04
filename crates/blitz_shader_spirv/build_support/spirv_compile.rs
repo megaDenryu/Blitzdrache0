@@ -13,21 +13,21 @@ const エントリ一覧: [エントリ指定; 2] = [
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::シーン描画の頂点,
     },
     エントリ指定 {
         エントリ名: "fragmentMain",
         ステージ: "fragment",
-        出力ファイル名: "fragment.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::シーン描画の画素段,
     },
 ];
 
 /// `scene.slang`以外のシーンの画素段。ソースのファイル名と焼き上がりの名前の対応をここが正本として持つ。
 /// ホットリロードの側は同じ文字列を別に持つ(出力先が一時ディレクトリで別物であり、寄せると片方の意味が壊れる)。
 const 残りのシーンの画素段: [(&str, &str); 3] = [
-    ("scene_distant_environment.slang", "scene_distant_environment_fragment.spv"),
-    ("scene_surface_layer.slang", "scene_surface_layer_fragment.spv"),
-    ("scene_surface_layer_distant_environment.slang", "scene_surface_layer_distant_environment_fragment.spv"),
+    ("scene_distant_environment.slang", super::埋め込みシェーダーの宣言::シーン描画の遠方環境の画素段),
+    ("scene_surface_layer.slang", super::埋め込みシェーダーの宣言::シーン描画の地表の層の画素段),
+    ("scene_surface_layer_distant_environment.slang", super::埋め込みシェーダーの宣言::シーン描画の地表の層の遠方環境の画素段),
 ];
 
 /// 画素段1本ぶんのエントリ指定を作る。入口名とステージは4本とも同じであり、違うのは出力ファイル名だけである。

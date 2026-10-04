@@ -9,17 +9,17 @@ const エントリ一覧: [エントリ指定; 3] = [
     エントリ指定 {
         エントリ名: "computeMain",
         ステージ: "compute",
-        出力ファイル名: "sph_compute.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::粒子のSPHコンピュート,
     },
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "sph_vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::粒子のSPH頂点,
     },
     エントリ指定 {
         エントリ名: "fragmentMain",
         ステージ: "fragment",
-        出力ファイル名: "sph_fragment.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::粒子のSPH画素段,
     },
 ];
 

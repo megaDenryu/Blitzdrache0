@@ -25,6 +25,8 @@ mod temporal_reconstruction_spirv_compile;
 mod tonemap_spirv_compile;
 mod ui_spirv_compile;
 mod xpbd_spirv_compile;
+#[path = "埋め込みシェーダーの宣言.rs"]
+mod 埋め込みシェーダーの宣言;
 
 use std::env;
 use std::path::PathBuf;
@@ -92,5 +94,8 @@ pub(crate) fn シェーダーをビルドする() -> Result<(), String> {
     temporal_reconstruction_spirv_compile::頂点と画素段をコンパイルする(&slangc, &シェーダーディレクトリ絶対パス, &出力先ディレクトリ)?;
 
     cloth_spirv_compile::全部をコンパイルする(&slangc, &シェーダーディレクトリ絶対パス, &出力先ディレクトリ)?;
-    xpbd_spirv_compile::全部をコンパイルする(&slangc, &シェーダーディレクトリ絶対パス, &出力先ディレクトリ)
+    xpbd_spirv_compile::全部をコンパイルする(&slangc, &シェーダーディレクトリ絶対パス, &出力先ディレクトリ)?;
+    埋め込みシェーダーの宣言::静的値の宣言の出力先::生成する(出力先ディレクトリ)
+        .静的値の宣言を書き出す()
+        .map_err(|誤り| format!("埋め込みシェーダーの静的値の宣言を書き出せない: {誤り}"))
 }

@@ -9,13 +9,13 @@ use super::slangc_locate::スラングコンパイラの所在;
 const 遮蔽の標本化エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "local_visibility_occlusion.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::局所可視性の遮蔽の標本化,
 }];
 
 const 両側ぼかしエントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "local_visibility_blur.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::局所可視性の両側ぼかし,
 }];
 
 pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {

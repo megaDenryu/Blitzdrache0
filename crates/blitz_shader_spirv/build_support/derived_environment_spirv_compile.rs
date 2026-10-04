@@ -11,19 +11,19 @@ use super::slangc_locate::スラングコンパイラの所在;
 const 拡散照度エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "diffuse_irradiance.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::派生表現の拡散照度,
 }];
 
 const 鏡面畳込みエントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "specular_prefilter.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::派生表現の鏡面畳込み,
 }];
 
 const 反射率積分表エントリ: [エントリ指定; 1] = [エントリ指定 {
     エントリ名: "computeMain",
     ステージ: "compute",
-    出力ファイル名: "brdf_integration.spv",
+    出力ファイル名: super::埋め込みシェーダーの宣言::派生表現の反射率積分表,
 }];
 
 pub(super) fn 全部をコンパイルする(slangc: &スラングコンパイラの所在, シェーダーディレクトリ: &Path, 出力先ディレクトリ: &Path) -> Result<(), String> {

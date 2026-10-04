@@ -11,17 +11,17 @@ const 縮小側エントリ一覧: [エントリ指定; 3] = [
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "bloom_down_vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::光のにじみ縮小側頂点,
     },
     エントリ指定 {
         エントリ名: "prefilterMain",
         ステージ: "fragment",
-        出力ファイル名: "bloom_prefilter.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::光のにじみ前処理,
     },
     エントリ指定 {
         エントリ名: "downsampleMain",
         ステージ: "fragment",
-        出力ファイル名: "bloom_downsample.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::光のにじみ縮小,
     },
 ];
 
@@ -29,12 +29,12 @@ const 拡大側エントリ一覧: [エントリ指定; 2] = [
     エントリ指定 {
         エントリ名: "vertexMain",
         ステージ: "vertex",
-        出力ファイル名: "bloom_up_vertex.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::光のにじみ拡大側頂点,
     },
     エントリ指定 {
         エントリ名: "upsampleMain",
         ステージ: "fragment",
-        出力ファイル名: "bloom_upsample.spv",
+        出力ファイル名: super::埋め込みシェーダーの宣言::光のにじみ拡大,
     },
 ];
 
