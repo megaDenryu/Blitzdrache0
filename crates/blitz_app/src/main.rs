@@ -30,10 +30,10 @@ mod smoke;
 mod world_execution;
 #[path = "埋め込みシェーダーの組み立て.rs"]
 mod 埋め込みシェーダーの組み立て;
-#[path = "契約ごとの画素段のSPIRV.rs"]
-mod 契約ごとの画素段のSPIRV;
-#[path = "契約と材質変種ごとの画素段のSPIRV.rs"]
-mod 契約と材質変種ごとの画素段のSPIRV;
+#[path = "契約ごとの画素段のspirv.rs"]
+mod 契約ごとの画素段のspirv;
+#[path = "契約と材質変種ごとの画素段のspirv.rs"]
+mod 契約と材質変種ごとの画素段のspirv;
 
 use std::process::ExitCode;
 

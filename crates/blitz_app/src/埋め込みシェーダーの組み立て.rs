@@ -5,7 +5,7 @@ use blitz_render::{コンピュートシェーダー, シェーダー一式, 粒
 use blitz_shader_spirv::{コンピュートシェーダーのSPIRV, 画素段のSPIRV, 頂点段のSPIRV};
 
 use crate::error::起動エラー;
-use crate::{契約ごとの画素段のSPIRV::契約ごとの画素段のSPIRV, 契約と材質変種ごとの画素段のSPIRV::契約と材質変種ごとの画素段のSPIRV};
+use crate::{契約ごとの画素段のspirv::契約ごとの画素段のSPIRV, 契約と材質変種ごとの画素段のspirv::契約と材質変種ごとの画素段のSPIRV};
 
 pub(crate) fn コンピュートシェーダーを生成する(spirv: &コンピュートシェーダーのSPIRV) -> Result<コンピュートシェーダー, 起動エラー> {
     Ok(コンピュートシェーダー::生成する(spirv.バイト列().to_vec())?)
