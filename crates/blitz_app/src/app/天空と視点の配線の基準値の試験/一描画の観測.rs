@@ -9,7 +9,7 @@ use blitz_render::atmosphere_lut_input::大気のベイク済み画像の入力;
 use blitz_render::distant_environment::遠方環境の入力;
 use blitz_render::{ライティング入力, 空入力};
 
-use super::値の指紋::値の指紋;
+use crate::app::試験の共通::値の指紋::値の指紋;
 
 pub(super) const 列の数: usize = 11;
 

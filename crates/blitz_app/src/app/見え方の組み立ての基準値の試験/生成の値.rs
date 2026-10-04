@@ -12,7 +12,7 @@ use blitz_render::local_visibility::{局所可視度の上書き, 局所可視�
 use blitz_render::temporal_reconstruction::時間再構成の描画設定;
 use blitz_render::フレーム構成;
 
-use crate::app::天空と視点の配線の基準値の試験::値の指紋::値の指紋;
+use crate::app::試験の共通::値の指紋::値の指紋;
 
 pub(super) const 列の数: usize = 7;
 

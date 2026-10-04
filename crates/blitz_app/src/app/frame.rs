@@ -15,8 +15,6 @@ mod game_steps;
 #[cfg(test)]
 mod game_steps_tests;
 mod visible_selection;
-#[path = "frame/フレームの見え方の描画入力の定義.rs"]
-mod フレームの見え方の描画入力の定義;
 
 use winit::event_loop::ActiveEventLoop;
 
@@ -29,7 +27,6 @@ use crate::world_execution::contract::刻み結果;
 
 pub(crate) use super::view_wiring::フレーム視点;
 pub(super) use draw_input::描画の計測つまみ;
-pub(in crate::app) use フレームの見え方の描画入力の定義::フレームの見え方の描画入力;
 
 impl アプリ {
     /// RedrawRequestedのたびに1フレーム分の描画を実行する。

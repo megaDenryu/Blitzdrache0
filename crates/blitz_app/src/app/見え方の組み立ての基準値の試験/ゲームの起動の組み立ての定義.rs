@@ -17,11 +17,12 @@ use blitz_render::ライティング入力;
 
 use super::描画の手順::描画の手順の列;
 use super::生成の値::見え方から決まる生成の値;
-use crate::app::create::world_composition::{世界の描画構成, 決める};
+use crate::app::create::{世界の描画構成, 時間進行の構成値を組む, 決める};
 use crate::app::scene_camera::シーン初期カメラを作る;
 use crate::app::scene_lighting::シーン初期ライティングを作る;
 use crate::app::time_of_day::scene_policy::見え方の方式の組を決める;
 use crate::app::time_of_day::{天空配線, 生成材料};
+use crate::app::time_step::時間進行の構成値;
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;
 use crate::cli::{引数を解析する, 起動モード, 起動要求, 起動設定};
@@ -33,6 +34,7 @@ pub(super) struct ゲームの起動の組み立て {
     視点: 視点の配線,
     大域ずらし量: 大域ワールド位置,
     基準露出: 露出倍率,
+    時間進行: 時間進行の構成値,
     次の描画機会の番号: 描画機会の番号,
 }
 
@@ -63,6 +65,7 @@ impl ゲームの起動の組み立て {
             視点: 視点の配線::生成する(シーン初期カメラを作る(設定.シーン.種別(), &設定.平行移動)),
             大域ずらし量,
             基準露出: 設定.露出,
+            時間進行: 時間進行の構成値を組む(),
             次の描画機会の番号: 描画機会の番号::起動時の最初(),
         }
     }

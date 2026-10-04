@@ -2,9 +2,13 @@
 //! 時間進行の構成値の組み立ては`time_advance_policy`が持つ。
 
 mod time_advance_policy;
-pub(in crate::app) mod world_composition;
+mod world_composition;
 
+#[cfg(test)]
+pub(in crate::app) use time_advance_policy::時間進行の構成値を組む;
 pub(in crate::app) use world_composition::世界の描画構成;
+#[cfg(test)]
+pub(in crate::app) use world_composition::決める;
 
 use super::scene_camera::シーン初期カメラを作る;
 use super::{streaming, アプリ};
