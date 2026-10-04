@@ -11,7 +11,7 @@ const 埋め込みシェーダーの対応表: &str = "crates/blitz_shader_spirv
 const ホットリロードの入口: &str = "crates/blitz_app/src/hot_reload/compile/fragment_contract.rs";
 
 /// 注意: この一覧への追加は、正本を1箇所へ寄せられないと示せたときだけ許す。減らす方向にのみ動かす。
-pub(super) const 一覧: [寄せられない文字列; 9] = [
+pub(super) const 一覧: [寄せられない文字列; 10] = [
     寄せられない文字列 {
         文字列: "vertex.spv",
         現れてよい場所一覧: &[埋め込みシェーダーの対応表, "crates/blitz_app/src/hot_reload/compile.rs"],
@@ -56,5 +56,10 @@ pub(super) const 一覧: [寄せられない文字列; 9] = [
         文字列: "scene_surface_layer_distant_environment.slang",
         現れてよい場所一覧: &[埋め込みシェーダーの対応表, ホットリロードの入口],
         寄せられない理由: ビルドスクリプトとの契約,
+    },
+    寄せられない文字列 {
+        文字列: "埋め込みシェーダーの対応表.rs",
+        現れてよい場所一覧: &["crates/blitz_shader_spirv/src/lib.rs", "crates/blitz_shader_spirv/build_support/埋め込みシェーダーの対応表の展開.rs"],
+        寄せられない理由: "ライブラリとビルドスクリプトは別々にコンパイルされ、同じ1つの表をそれぞれinclude!で取り込むほかない。表の取り込みが実在しないファイルを指せばどちらの側もコンパイルに失敗するため、食い違いはコンパイラが捉える",
     },
 ];
