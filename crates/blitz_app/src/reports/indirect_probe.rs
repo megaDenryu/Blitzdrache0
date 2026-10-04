@@ -24,13 +24,13 @@ use blitz_render::読み戻し画像;
 
 pub(crate) use condition::遠方環境の検収条件;
 
-use crate::app::frame::フレーム視点;
+use blitz_appearance::カメラ相対フレームの視点;
 
 /// 照合に要る材料。1フレームぶんの視点と読み戻し画像、それに注入した条件と太陽方向を束ねる。
 pub(crate) struct 照合の材料<'a> {
     pub(crate) 条件: 遠方環境の検収条件,
     pub(crate) 画像: &'a 読み戻し画像,
-    pub(crate) 視点情報: &'a フレーム視点,
+    pub(crate) 視点情報: &'a カメラ相対フレームの視点,
     pub(crate) 大域ずらし量: 大域ワールド位置,
     pub(crate) 太陽方向: 太陽方向, // ワールドの向きを太陽相対座標へ写すフレームがこの向きから決まる
 }

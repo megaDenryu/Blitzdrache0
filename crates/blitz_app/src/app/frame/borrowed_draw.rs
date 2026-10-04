@@ -10,20 +10,26 @@ use blitz_render::UI描画データ;
 use blitz_render::布フレーム入力;
 
 use super::super::draw_dispatch::フレーム材料;
-use super::super::time_of_day::視点を受けて焼き上げ入力を組んだ描画の手順;
 use super::super::アプリ;
+use super::super::見え方の描画入力の組み立て::視点を受けて焼き上げ入力を組んだ描画の手順;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
 
 impl アプリ {
     pub(super) fn 受け皿を預けて描画する(
-        &mut self, アクション: スモークアクション, 見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順, 布入力: Option<布フレーム入力>, ui描画: Option<UI描画データ>
+        &mut self,
+        描画機会の番号: super::super::time_step::描画機会の番号,
+        アクション: スモークアクション,
+        見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順,
+        布入力: Option<布フレーム入力>,
+        ui描画: Option<UI描画データ>,
     ) -> Result<(), 起動エラー> {
         let 段選択受け皿 = self.資源の配線.地形詳細段選択を預かる();
         let mut 束の受け皿 = self.描画束の台帳.受け皿を預ける();
         let 動く個体の受け皿 = self.世界実行.動く個体の大域の位置と向きの指定一覧を預ける();
         let 結果 = self.描画束の台帳.預けた受け皿へ詰め直す(&mut 束の受け皿).and_then(|()| {
             self.描画まで進める(フレーム材料 {
+                描画機会の番号,
                 アクション,
                 見え方の手順,
                 地形詳細段選択一覧: &段選択受け皿,

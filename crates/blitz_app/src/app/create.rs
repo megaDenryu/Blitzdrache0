@@ -1,14 +1,10 @@
-//! CLI起動設定からアプリの初期状態を構築する。見え方の方式の組の決定は`time_of_day::scene_policy`が、世界の描画の組み立て方の決定は`world_composition`が持ち、
+//! CLI起動設定からアプリの初期状態を構築する。見え方の方式の組の決定は`time_of_day::scene_policy`が、世界の描画の組み立て方の決定は`見え方の描画入力の組み立て`が持ち、
 //! 時間進行の構成値の組み立ては`time_advance_policy`が持つ。
 
 mod time_advance_policy;
-mod world_composition;
 
 #[cfg(test)]
 pub(in crate::app) use time_advance_policy::時間進行の構成値を組む;
-pub(in crate::app) use world_composition::世界の描画構成;
-#[cfg(test)]
-pub(in crate::app) use world_composition::決める;
 
 use super::scene_camera::シーン初期カメラを作る;
 use super::{streaming, アプリ};
@@ -31,15 +27,18 @@ impl アプリ {
             起動設定.ライティング.影を落とす灯の件数,
         )?;
         let 見え方 = super::time_of_day::scene_policy::見え方の方式の組を決める(&起動設定)?;
-        let mut 天空 = super::time_of_day::天空配線::生成する(super::time_of_day::生成材料 {
-            空と照明と露出: 見え方.空と照明と露出(),
-            時間帯: &起動設定.時間帯,
-            起動モード: 起動設定.モード,
-            基準ライティング: シーン基準ライティング,
-            明示境界を使わないか: 起動設定.シャドウ計測.明示境界を使わない,
-        })?;
+        let (見え方の天空, 世界の描画構成) = super::見え方の描画入力の組み立て::天空と世界の描画構成を作る(
+            見え方,
+            super::見え方の描画入力の組み立て::天空の生成条件::生成する(
+                起動設定.時間帯.初期時刻の上書き(),
+                起動設定.時間帯.時間倍率,
+                シーン基準ライティング,
+                super::time_of_day::自動露出の経過秒の作り方を選ぶ(起動設定.モード),
+            ),
+            起動設定.局所可視性.可視度の固定,
+        )?;
+        let mut 天空 = super::time_of_day::天空配線::生成する(見え方の天空, 起動設定.シャドウ計測.明示境界を使わない);
         天空.段差走査を組む(起動設定.モード)?;
-        let 世界の描画構成 = world_composition::決める(&見え方, 起動設定.局所可視性.可視度の固定);
         let ストリーミング = streaming::ストリーミング配線を構築する(&起動設定)?;
         let 自己操作 = super::self_operation_wiring::自己操作の配線::起動設定から作る(&起動設定);
         let 報告要求 = super::report_requests::報告要求::起動設定から作る(&起動設定);

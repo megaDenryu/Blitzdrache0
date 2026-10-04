@@ -3,7 +3,6 @@
 //! 呼び出し元は預けと戻しだけを見ればよい。経路の判定は材料だけを読む純粋な判定であり、ここは経路ごとの実行の工程へ振り分けるだけである。
 
 mod execute;
-mod frame_reach;
 mod local_visibility_check;
 mod motion_vector_check;
 mod pixel_readback;
@@ -11,20 +10,20 @@ mod temporal_reconstruction_check;
 pub(crate) mod temporal_reconstruction_injection;
 
 use blitz_render::frame_input::プリミティブ発行受け皿;
-pub(super) use frame_reach::描画の到達;
 pub(crate) use temporal_reconstruction_injection::canon::突き合わせの要約 as 時間再構成の突き合わせの要約;
 
 use blitz_render::{UI描画データ, 布フレーム入力};
 
-use super::time_of_day::視点を受けて焼き上げ入力を組んだ描画の手順;
 use super::verification_launch_settings::検収の経路;
 use super::visibility::可視選択受け皿;
 use super::アプリ;
+use super::見え方の描画入力の組み立て::視点を受けて焼き上げ入力を組んだ描画の手順;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
 
 /// 1フレームの描画に要る、アプリの外へ預けてある値と組み立て済みの値の束。
 pub(super) struct フレーム材料<'a> {
+    pub(super) 描画機会の番号: super::time_step::描画機会の番号,
     pub(super) アクション: スモークアクション,
     pub(super) 見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順, // 視点を受けて焼き上げ入力を組んだ1描画の見え方の手順。描画の到達で閉じる
     pub(super) 地形詳細段選択一覧: &'a [blitz_render::地形詳細段選択],
@@ -40,10 +39,10 @@ impl アプリ {
         let 手順 = 材料.見え方の手順;
         let 視点情報 = 手順.視点();
         let 可視個体選択一覧 = blitz_render::可視個体選択一覧::生成する(材料.可視受け皿.選択一覧(), 材料.可視受け皿.id列(), 材料.可視受け皿.段範囲列())?;
-        let mut 描画入力 = self.描画入力を組み立てる(&手順, 材料.地形詳細段選択一覧, 可視個体選択一覧, 材料.プリミティブ発行, 材料.動く個体の大域の位置と向きの指定一覧)?;
+        let mut 描画入力 = self.描画入力を組み立てる(材料.描画機会の番号, &手順, 材料.地形詳細段選択一覧, 可視個体選択一覧, 材料.プリミティブ発行, 材料.動く個体の大域の位置と向きの指定一覧)?;
         描画入力.布 = 材料.布入力;
         描画入力.ui描画 = 材料.ui描画;
-        let 描画機会の番号 = 視点情報.描画機会の番号;
+        let 描画機会の番号 = 材料.描画機会の番号;
         let 撮影 = self.天空.この描画の撮影の有無(描画機会の番号);
         let 到達 = match self.検収の起動設定.この描画の検収の経路を選ぶ(描画機会の番号, self.起動モード, 材料.アクション, 撮影) {
             検収の経路::局所可視性 { 形 } => self.局所可視度を検収する(描画入力, 視点情報, 形)?,
@@ -58,10 +57,7 @@ impl アプリ {
         // 視点の履歴も同じ規律で確定する。履歴画像を最後に書いたのは提示まで到達したフレームであり、
         // 見送られたフレームの視点を記録すると、次のフレームの動きベクトルと棄却が誤った前フレーム対応を使う
         // (`参照: _doc/設計/時間再構成.md`「判断c: 履歴画像の持ち方と無効化の規律」)。
-        match 到達 {
-            描画の到達::提示した => 手順.提示に届いた描画として焼き上げを確定し視点を記録する(&mut self.天空, &mut self.視点),
-            描画の到達::届かなかった => 手順.見送った描画として閉じる(),
-        }
+        手順.描画結果を受けて閉じる(&到達, self.天空.見え方を借りる(), self.視点.視点の履歴を可変で借りる());
         Ok(())
     }
 }
