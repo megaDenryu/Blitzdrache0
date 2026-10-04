@@ -62,9 +62,7 @@ mod 自動露出の経過秒源の定義;
 mod 遠方環境の鍵の記録の定義;
 
 pub use aerial_distance_record::空中遠近の最遠距離の記録;
-pub(crate) use atmosphere_input::大気入力の材料;
 pub use clock::時間帯;
-pub(crate) use distant_environment_input::遠方環境入力の材料;
 pub use distant_environment_update::遠方環境更新判定;
 pub use interval_override::太陽天頂区間の上書き;
 pub use reproduction_condition::空の再現条件;

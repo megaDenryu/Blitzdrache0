@@ -12,7 +12,8 @@ use blitz_engine::カメラ;
 use blitz_math::大域ワールド位置;
 use blitz_render::ウィンドウ寸法;
 
-use super::{大気入力の材料, 時間帯と大気, 焼き上げの判定, 焼き上げ入力の組};
+use super::atmosphere_input::大気入力の材料;
+use super::{時間帯と大気, 焼き上げの判定, 焼き上げ入力の組};
 use crate::view_wiring::{画素内ずらしの列を選ぶ描画機会の番号, 視点の履歴};
 
 fn 一回判定する(判定: &mut 焼き上げの判定) -> 焼き上げ入力の組 {
