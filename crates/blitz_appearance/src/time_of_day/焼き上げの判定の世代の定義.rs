@@ -20,7 +20,7 @@ impl 焼き上げの判定の世代 {
     }
 
     // 次の判定の番号。u64を使い切ることは1秒に千回判定しても数億年かかるため、到達したらプログラムの誤りである。
-    pub(crate) fn 次へ進める(self) -> Self {
+    pub(crate) fn 次の世代(self) -> Self {
         Self {
             番号: self.番号.checked_add(1).unwrap_or_else(|| panic!("焼き上げの判定の世代がu64を使い切った(到達し得ない回数の判定をした)")),
             ..self
