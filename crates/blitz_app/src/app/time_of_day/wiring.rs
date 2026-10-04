@@ -20,7 +20,6 @@ mod scan_override;
 mod フレームの見え方の描画入力の定義;
 
 use super::step_scan::段差走査;
-use crate::影資源の一辺の読み取りの定義::影資源の一辺の読み取り;
 use blitz_appearance::{天空の時刻と照明, 天空の見え方の構成, 焼き上げの判定, 焼き上げ入力の組, 自動露出の経過秒源, 露出倍率, 露出倍率エラー};
 use blitz_render::indirect_lighting::照明問い合わせ契約;
 use blitz_render::{ライティング入力, レンダラーエラー};
@@ -47,7 +46,7 @@ impl 天空配線 {
     /// シャドウマップ資源を確保するときの一辺。シーンの基準ライティングが持つ多段設定から読むため、
     /// 資源の一辺と多段の構築が使う一辺が同じ1つの値から出る。
     pub(in crate::app) fn 影の一辺解像度(&self) -> blitz_render::cascade::影の一辺解像度 {
-        self.時刻と照明.基準ライティング().影の一辺解像度()
+        self.時刻と照明.基準ライティング().多段設定().解像度()
     }
     pub(in crate::app) fn ライティング(&self) -> ライティング入力 {
         self.時刻と照明.ライティング()
