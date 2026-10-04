@@ -36,6 +36,9 @@ mod verification_observation;
 mod view_wiring;
 mod visibility;
 mod window_setup;
+#[cfg(test)]
+#[path = "天空と視点の配線の基準値の試験.rs"]
+mod 天空と視点の配線の基準値の試験;
 use crate::cli::{描画対象の並べ方, 起動モード};
 use crate::{error::起動エラー, input::入力状態};
 use blitz_render::クリアカラー;
