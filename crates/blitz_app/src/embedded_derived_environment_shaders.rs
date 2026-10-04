@@ -6,7 +6,7 @@
 
 use blitz_render::distant_environment::遠方環境のシェーダー一式;
 use blitz_render::コンピュートシェーダー;
-use blitz_shader_spirv::派生表現::{反射率積分表SPIRV, 拡散照度SPIRV, 鏡面畳込みSPIRV};
+use blitz_shader_spirv::派生表現;
 
 use crate::error::起動エラー;
 
@@ -19,9 +19,9 @@ pub(crate) struct 派生表現のシェーダー三点 {
 
 pub(crate) fn 埋め込み派生表現シェーダーを生成する() -> Result<派生表現のシェーダー三点, 起動エラー> {
     Ok(派生表現のシェーダー三点 {
-        拡散照度: コンピュートシェーダー::生成する(拡散照度SPIRV.to_vec())?,
-        鏡面畳込み: コンピュートシェーダー::生成する(鏡面畳込みSPIRV.to_vec())?,
-        反射率積分表: コンピュートシェーダー::生成する(反射率積分表SPIRV.to_vec())?,
+        拡散照度: コンピュートシェーダー::生成する(派生表現::拡散照度SPIRV.to_vec())?,
+        鏡面畳込み: コンピュートシェーダー::生成する(派生表現::鏡面畳込みSPIRV.to_vec())?,
+        反射率積分表: コンピュートシェーダー::生成する(派生表現::反射率積分表SPIRV.to_vec())?,
     })
 }
 

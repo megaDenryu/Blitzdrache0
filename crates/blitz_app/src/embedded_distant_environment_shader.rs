@@ -5,10 +5,10 @@
 //! バイト列は`blitz_shader_spirv::遠方環境`が持つ。
 
 use blitz_render::コンピュートシェーダー;
-use blitz_shader_spirv::遠方環境::遠方環境SPIRV;
+use blitz_shader_spirv::遠方環境;
 
 use crate::error::起動エラー;
 
 pub(crate) fn 埋め込み遠方環境シェーダーを生成する() -> Result<コンピュートシェーダー, 起動エラー> {
-    Ok(コンピュートシェーダー::生成する(遠方環境SPIRV.to_vec())?)
+    Ok(コンピュートシェーダー::生成する(遠方環境::遠方環境SPIRV.to_vec())?)
 }

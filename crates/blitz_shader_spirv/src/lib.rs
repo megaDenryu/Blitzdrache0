@@ -38,8 +38,8 @@ pub mod 派生表現;
 pub mod 点光源の影;
 #[path = "空.rs"]
 pub mod 空;
-#[path = "粒子の族.rs"]
-pub mod 粒子の族;
+#[path = "粒子.rs"]
+pub mod 粒子;
 #[path = "自動露出.rs"]
 pub mod 自動露出;
 #[path = "遠方環境.rs"]

@@ -7,18 +7,18 @@
 //! バイト列は`blitz_shader_spirv::シーン描画`が持つ。
 
 use blitz_render::indirect_lighting::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー};
-use blitz_shader_spirv::シーン描画::{地表の層の画素段SPIRV, 地表の層の遠方環境の画素段SPIRV, 画素段SPIRV, 遠方環境の画素段SPIRV, 頂点SPIRV};
+use blitz_shader_spirv::シーン描画;
 
 use crate::error::起動エラー;
 
 pub(super) fn 組む() -> Result<契約別のシーン描画シェーダー, 起動エラー> {
     Ok(契約別のシーン描画シェーダー::生成する(
-        頂点SPIRV.to_vec(),
+        シーン描画::頂点SPIRV.to_vec(),
         契約と材質変種ごとの画素段 {
-            定数近似の標準金属粗さpbr: 画素段SPIRV.to_vec(),
-            定数近似の地表の層の重ね合わせ: 地表の層の画素段SPIRV.to_vec(),
-            遠方環境の標準金属粗さpbr: 遠方環境の画素段SPIRV.to_vec(),
-            遠方環境の地表の層の重ね合わせ: 地表の層の遠方環境の画素段SPIRV.to_vec(),
+            定数近似の標準金属粗さpbr: シーン描画::画素段SPIRV.to_vec(),
+            定数近似の地表の層の重ね合わせ: シーン描画::地表の層の画素段SPIRV.to_vec(),
+            遠方環境の標準金属粗さpbr: シーン描画::遠方環境の画素段SPIRV.to_vec(),
+            遠方環境の地表の層の重ね合わせ: シーン描画::地表の層の遠方環境の画素段SPIRV.to_vec(),
         },
     )?)
 }

@@ -3,10 +3,10 @@
 //! バイト列は`blitz_shader_spirv::クラスタ選別`が持つ。
 
 use blitz_render::コンピュートシェーダー;
-use blitz_shader_spirv::クラスタ選別::選別SPIRV;
+use blitz_shader_spirv::クラスタ選別;
 
 use crate::error::起動エラー;
 
 pub(crate) fn 埋め込みクラスタ選別シェーダーを生成する() -> Result<コンピュートシェーダー, 起動エラー> {
-    Ok(コンピュートシェーダー::生成する(選別SPIRV.to_vec())?)
+    Ok(コンピュートシェーダー::生成する(クラスタ選別::選別SPIRV.to_vec())?)
 }
