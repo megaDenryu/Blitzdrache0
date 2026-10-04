@@ -18,7 +18,7 @@ pub struct 空中遠近の最遠距離の記録 {
 }
 
 impl 空中遠近の最遠距離の記録 {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self { 組んだフレーム数: 0, 範囲: None }
     }
 

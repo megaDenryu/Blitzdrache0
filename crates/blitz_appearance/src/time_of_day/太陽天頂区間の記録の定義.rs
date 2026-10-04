@@ -22,7 +22,7 @@ pub struct 太陽天頂区間の記録 {
 }
 
 impl 太陽天頂区間の記録 {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self {
             提示へ到達したフレーム数: 0,
             区間が変わった回数: 0,

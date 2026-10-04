@@ -17,7 +17,7 @@ pub struct 遠方環境の鍵の記録 {
 }
 
 impl 遠方環境の鍵の記録 {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self {
             判定したフレーム数: 0,
             焼き直すと判断したフレーム数: 0,
