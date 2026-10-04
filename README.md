@@ -21,7 +21,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -36,6 +36,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_game` | ゲームロジック層。クソゲー1本目「キツネの場所巡り」の状態・進行・操作の意味付け | unsafe禁止。blitz_math と blitz_design 以外に依存しない |
 | `crates/blitz_math` | 座標系フレームと単位を区別する数学型 | unsafe禁止。glam型を公開APIへ露出しない |
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
+| `crates/blitz_shader_spirv` | ビルド時に `shaders/` の Slang を SPIR-V へコンパイルするビルドスクリプトと、そのバイト列。実行時の処理を持たない | unsafe禁止。依存ゼロ。blitz_renderを知らない |
 | `crates/blitz_sim` | 布・介入・表面流・SPHの数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
 
 ## ライブラリ採用方針
@@ -247,7 +248,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ## ビルドとツール
 
 ```
-cargo build             # 全クレート（build.rs が shaders/ を slangc で SPIR-V へコンパイル）
+cargo build             # 全クレート（blitz_shader_spirv の build.rs が shaders/ を slangc で SPIR-V へコンパイル）
 cargo xtask compile-assets  # glTF・画像・高さ格子からtarget/runtime_assets（板の世界）とtarget/terrain_assets（地形世界）へ実行時形式を生成
 cargo xtask watch-assets    # ソース依存を監視し、変更時に実行時アセットを再生成
 cargo run -p blitz_app  # 実行（--scene <id> / --dev-ui / --particles / --report-gpu-times 等はcli.rs参照）

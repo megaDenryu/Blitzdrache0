@@ -41,8 +41,10 @@
 //! 構造の検証は xtask が抽出したグラフの上で走り、振る舞いの有限全数の検証はドメイン側の試験が実物の状態遷移関数を呼んで走る。
 //! 2つが同じ `命題` の型を語らなければ、構造の原子と振る舞いの原子を1つの連言へ結べない。写しを置くと、この表が別の箇所で禁じている
 //! 「正本と写しで同じ値を持つべき定数の一致」の精神に反する二重の台帳になる(2026-09-22。Issue #174 のオーナー裁定)。
+//! blitz_shader_spirv はシェーダーをSPIR-Vへコンパイルするビルドスクリプトと、その結果のバイト列だけを持つ。実行時の処理を持たず、
+//! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
 
-pub(super) const 白リスト: [(&str, &[&str]); 15] = [
+pub(super) const 白リスト: [(&str, &[&str]); 16] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -58,9 +60,22 @@ pub(super) const 白リスト: [(&str, &[&str]); 15] = [
     ("blitz_ecs", &["thiserror"]),                                                  // 個体群の基盤。具体ゲームも物理も描画も知らない
     ("blitz_game", &["blitz_design", "blitz_math"]),                                // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
     ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),       // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     (
         "blitz_app",
-        &["blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_sim", "winit", "raw-window-handle", "thiserror", "egui", "egui-winit"],
+        &[
+            "blitz_engine",
+            "blitz_game",
+            "blitz_math",
+            "blitz_render",
+            "blitz_shader_spirv",
+            "blitz_sim",
+            "winit",
+            "raw-window-handle",
+            "thiserror",
+            "egui",
+            "egui-winit",
+        ],
     ),
     ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
     ("editor_server", &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_engine"]),

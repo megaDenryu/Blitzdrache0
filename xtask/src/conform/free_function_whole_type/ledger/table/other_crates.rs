@@ -5,7 +5,7 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 15] = [
+const 項目一覧: [未是正の自由関数; 16] = [
     未是正の自由関数::生成する("blitz_asset_compiler/src/loader/contract/archetype_fixture.rs", "原型の文書jsonを作る", "原型の文書の指定"),
     未是正の自由関数::生成する("blitz_asset_compiler/src/loader/contract/fixture_json.rs", "文書jsonを作る", "文書の指定"),
     未是正の自由関数::生成する("blitz_asset_compiler/src/runtime_compilation/source_location.rs", "ソースパスを参照する", "外部ソースルート"),
@@ -15,6 +15,7 @@ const 項目一覧: [未是正の自由関数; 15] = [
     未是正の自由関数::生成する("blitz_engine/src/streaming/chunk_ledger/eviction.rs", "退避を計画する", "チャンク台帳"),
     未是正の自由関数::生成する("blitz_engine/src/streaming/chunk_ledger/eviction_victim.rs", "次の犠牲を選ぶ", "チャンク台帳"),
     未是正の自由関数::生成する("blitz_engine/src/streaming/chunk_ledger/usage.rs", "記録から使用量を求める", "チャンク記録"),
+    未是正の自由関数::生成する("blitz_shader_spirv/build_support/slangc_entry_compile.rs", "エントリを1つコンパイルする", "エントリ指定"),
     未是正の自由関数::生成する("blitz_sim/src/constraint_graph/grid.rs", "規則格子の拘束グラフを作る", "規則格子の生成条件"),
     未是正の自由関数::生成する("blitz_sim/src/constraint_graph/irregular.rs", "不規則な拘束グラフを作る", "不規則グラフの生成条件"),
     未是正の自由関数::生成する("editor_server/src/building_grid_store/error.rs", "状態と種別を決める", "建物の格子の保存エラー"),
