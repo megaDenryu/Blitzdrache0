@@ -187,7 +187,6 @@ name = "blitz_app"
 version = "0.1.0"
 dependencies = [
  "blitz_appearance",
- "blitz_design",
  "blitz_engine",
  "blitz_game",
  "blitz_math",
