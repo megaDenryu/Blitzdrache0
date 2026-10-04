@@ -6,13 +6,17 @@
 use blitz_appearance::大規模世界の距離区分の割り当てを作る;
 use blitz_render::cascade::距離区分の割り当て;
 
+/// 世界のデータが世界級の遠景を持つか。
 #[derive(Clone, Copy)]
 pub(in crate::app) enum 世界級の遠景の有無 {
+    /// 世界級の遠景を持つ。
     遠景がある,
+    /// 世界級の遠景を持たない。
     遠景が無い,
 }
 
 impl 世界級の遠景の有無 {
+    /// 世界級の遠景があるかの真偽から作る。
     pub(in crate::app) fn 生成する(世界級の遠景があるか: bool) -> Self {
         if 世界級の遠景があるか { Self::遠景がある } else { Self::遠景が無い }
     }

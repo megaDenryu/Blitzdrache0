@@ -12,7 +12,6 @@ use blitz_render::{ウィンドウ寸法, レンダラー};
 use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 use winit::event_loop::ActiveEventLoop;
 
-pub(in crate::app) use super::見え方の描画入力の組み立て::レンダラーの生成に渡す見え方の値;
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
 
 use super::animation_state::アニメーション再生;
