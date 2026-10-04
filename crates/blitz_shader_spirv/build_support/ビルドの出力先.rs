@@ -18,6 +18,6 @@ impl ビルドの出力先 {
     }
 
     pub(super) fn 静的値の宣言を書き込む(&self, モジュール名: &str, 宣言: String) -> Result<(), シェーダービルドエラー> {
-        std::fs::write(self.0.join(format!("{モジュール名}.rs")), 宣言).map_err(シェーダービルドエラー::静的値の宣言を書けない)
+        std::fs::write(self.0.join(format!("{モジュール名}の静的値.rs")), 宣言).map_err(シェーダービルドエラー::静的値の宣言を書けない)
     }
 }
