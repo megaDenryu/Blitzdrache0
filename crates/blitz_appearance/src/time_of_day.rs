@@ -18,19 +18,19 @@ mod atmosphere_update_tests;
 mod bake_commit_tests;
 mod clock;
 mod distant_environment_input;
-mod distant_environment_key_record;
 mod distant_environment_update;
 #[cfg(test)]
 mod distant_environment_update_tests;
 mod interval_override;
 mod reproduction_condition;
 mod sky_input;
-mod sun_zenith_interval_record;
 mod thinning;
 #[cfg(test)]
 mod thinning_commit_tests;
 #[path = "time_of_day/大気の物理定数と散乱媒体の定義.rs"]
 mod 大気の物理定数と散乱媒体の定義;
+#[path = "time_of_day/太陽天頂区間の記録の定義.rs"]
+mod 太陽天頂区間の記録の定義;
 #[path = "time_of_day/時間帯と大気の定義.rs"]
 mod 時間帯と大気の定義;
 #[path = "time_of_day/焼き上げの判定の定義.rs"]
@@ -41,18 +41,20 @@ mod 焼き上げ入力の組の定義;
 mod 確定を待つ焼き上げの判断の定義;
 #[path = "time_of_day/確定を待つ遠方環境の判断の定義.rs"]
 mod 確定を待つ遠方環境の判断の定義;
+#[path = "time_of_day/遠方環境の鍵の記録の定義.rs"]
+mod 遠方環境の鍵の記録の定義;
 
 pub use aerial_distance_record::空中遠近の最遠距離の記録;
 pub use atmosphere_input::大気入力の材料;
 pub use clock::時間帯;
 pub use distant_environment_input::遠方環境入力の材料;
-pub use distant_environment_key_record::遠方環境の鍵の記録;
 pub use distant_environment_update::遠方環境更新判定;
 pub use interval_override::太陽天頂区間の上書き;
 pub use reproduction_condition::空の再現条件;
-pub use sun_zenith_interval_record::太陽天頂区間の記録;
 pub use 大気の物理定数と散乱媒体の定義::大気の物理定数と散乱媒体;
+pub use 太陽天頂区間の記録の定義::太陽天頂区間の記録;
 pub use 時間帯と大気の定義::時間帯と大気;
 pub use 焼き上げの判定の定義::焼き上げの判定;
 pub use 焼き上げ入力の組の定義::焼き上げ入力の組;
 pub use 確定を待つ焼き上げの判断の定義::確定を待つ焼き上げの判断;
+pub use 遠方環境の鍵の記録の定義::遠方環境の鍵の記録;

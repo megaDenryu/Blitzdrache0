@@ -20,7 +20,7 @@
 use blitz_engine::sky::遠方環境キー;
 use blitz_render::distant_environment::input::遠方環境の生成指示;
 
-use super::distant_environment_key_record::遠方環境の鍵の記録;
+use super::遠方環境の鍵の記録の定義::遠方環境の鍵の記録;
 
 /// 遠方環境キーを前回焼いた鍵と比べて、遠方環境を焼き直すかを答える判定。
 pub struct 遠方環境更新判定 {

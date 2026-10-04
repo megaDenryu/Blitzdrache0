@@ -17,7 +17,7 @@
 use blitz_engine::sky::{太陽天頂区間, 間引きの刻みの設定};
 
 use super::interval_override::太陽天頂区間の上書き;
-use super::sun_zenith_interval_record::太陽天頂区間の記録;
+use super::太陽天頂区間の記録の定義::太陽天頂区間の記録;
 
 pub(crate) struct 遠方環境の間引き {
     刻み: 間引きの刻みの設定,     // 起動時に決まり、以降変わらない刻み

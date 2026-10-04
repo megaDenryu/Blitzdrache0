@@ -17,14 +17,14 @@ use super::aerial_input;
 use super::atmosphere_input::{スカイビュー条件を組む, 大気入力の材料, 太陽天頂余弦を読む};
 use super::atmosphere_update::大気更新判定;
 use super::distant_environment_input::{太陽方向を写す, 尺度を組む, 遠方環境入力の材料};
-use super::distant_environment_key_record::遠方環境の鍵の記録;
 use super::distant_environment_update::遠方環境更新判定;
 use super::interval_override::太陽天頂区間の上書き;
-use super::sun_zenith_interval_record::太陽天頂区間の記録;
 use super::thinning::遠方環境の間引き;
+use super::太陽天頂区間の記録の定義::太陽天頂区間の記録;
 use super::焼き上げ入力の組の定義::焼き上げ入力の組;
 use super::確定を待つ焼き上げの判断の定義::確定を待つ焼き上げの判断;
 use super::確定を待つ遠方環境の判断の定義::確定を待つ遠方環境の判断;
+use super::遠方環境の鍵の記録の定義::遠方環境の鍵の記録;
 
 /// 大気のベイク済み画像と遠方環境をそのフレームで焼き直すかを決め、提示へ到達した描画だけでその判断を確定する操作サービス。
 pub struct 焼き上げの判定 {
