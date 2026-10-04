@@ -9,12 +9,16 @@ use super::確定を待つ焼き上げの判断の定義::確定を待つ焼き�
 
 /// 大気と遠方環境の入力は、どちらもその資源を作らない構成・契約では`None`である。
 pub(in crate::app) struct 焼き上げ入力の組 {
-    pub(in crate::app) 大気: Option<大気のベイク済み画像の入力>,
-    pub(in crate::app) 遠方環境: Option<遠方環境の入力>,
-    pub(in crate::app) 確定を待つ判断: 確定を待つ焼き上げの判断,
+    大気: Option<大気のベイク済み画像の入力>,
+    遠方環境: Option<遠方環境の入力>,
+    確定を待つ判断: 確定を待つ焼き上げの判断,
 }
 
 impl 焼き上げ入力の組 {
+    pub(super) fn 生成する(大気: Option<大気のベイク済み画像の入力>, 遠方環境: Option<遠方環境の入力>, 確定を待つ判断: 確定を待つ焼き上げの判断) -> Self {
+        Self { 大気, 遠方環境, 確定を待つ判断 }
+    }
+
     /// 大気も遠方環境も焼かないフレームの組。
     pub(super) fn 何も焼かない() -> Self {
         Self {
@@ -22,5 +26,17 @@ impl 焼き上げ入力の組 {
             遠方環境: None,
             確定を待つ判断: 確定を待つ焼き上げの判断::何も焼かない(),
         }
+    }
+
+    pub(in crate::app) fn 大気(&self) -> Option<大気のベイク済み画像の入力> {
+        self.大気
+    }
+
+    pub(in crate::app) fn 遠方環境(&self) -> Option<遠方環境の入力> {
+        self.遠方環境
+    }
+
+    pub(in crate::app) fn 確定を待つ判断(&self) -> 確定を待つ焼き上げの判断 {
+        self.確定を待つ判断
     }
 }

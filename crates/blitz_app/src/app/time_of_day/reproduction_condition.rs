@@ -7,7 +7,26 @@ use blitz_render::atmosphere::大気散乱媒体;
 
 #[derive(Clone, Copy)]
 pub(crate) struct 空の再現条件 {
-    pub(crate) 大気: 大気散乱媒体,
-    pub(crate) 太陽方向: [f32; 3], // 地表から太陽へ向かう単位ベクトル。Xが東、Yが天頂、Zが南である
-    pub(crate) 空描画: 空の描画設定,
+    大気: 大気散乱媒体,
+    太陽方向: [f32; 3], // 地表から太陽へ向かう単位ベクトル。Xが東、Yが天頂、Zが南である
+    空描画: 空の描画設定,
+}
+
+impl 空の再現条件 {
+    pub(super) fn 生成する(大気: 大気散乱媒体, 太陽方向: [f32; 3], 空描画: 空の描画設定) -> Self {
+        Self { 大気, 太陽方向, 空描画 }
+    }
+
+    pub(crate) fn 大気(&self) -> 大気散乱媒体 {
+        self.大気
+    }
+
+    /// 地表から太陽へ向かう単位ベクトル。Xが東、Yが天頂、Zが南である。
+    pub(crate) fn 太陽方向(&self) -> [f32; 3] {
+        self.太陽方向
+    }
+
+    pub(crate) fn 空描画(&self) -> 空の描画設定 {
+        self.空描画
+    }
 }
