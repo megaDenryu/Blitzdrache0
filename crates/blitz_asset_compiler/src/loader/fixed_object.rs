@@ -28,7 +28,7 @@ impl ソースアセットのコンパイル係<'_> {
         if 対象メッシュ.primitives().next().is_none() {
             return Err(アセットコンパイルエラー::プリミティブなし);
         }
-        let 材質スロット = material_slots::解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャの格納方針())?;
+        let 材質スロット = material_slots::解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式())?;
         let メッシュ実体 = mesh::メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
         let mut 参照ファイル一覧 = 開いた文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);
