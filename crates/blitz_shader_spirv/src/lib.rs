@@ -19,39 +19,20 @@ pub use コンピュートシェーダー::コンピュートシェーダーのS
 pub use 画素段::画素段のSPIRV;
 pub use 頂点段::頂点段のSPIRV;
 
-#[path = "eguiの描画.rs"]
-pub mod eguiの描画;
-#[path = "xpbdの並列方式の計測.rs"]
-pub mod xpbdの並列方式の計測;
-#[path = "クラスタ選別.rs"]
-pub mod クラスタ選別;
-#[path = "シャドウ.rs"]
-pub mod シャドウ;
-#[path = "シーン描画.rs"]
-pub mod シーン描画;
-#[path = "スキニング.rs"]
-pub mod スキニング;
-#[path = "光のにじみ.rs"]
-pub mod 光のにじみ;
-#[path = "大気のベイク済み画像.rs"]
-pub mod 大気のベイク済み画像;
-#[path = "局所可視性.rs"]
-pub mod 局所可視性;
-#[path = "布.rs"]
-pub mod 布;
-#[path = "明るさの圧縮.rs"]
-pub mod 明るさの圧縮;
-#[path = "時間再構成.rs"]
-pub mod 時間再構成;
-#[path = "派生表現.rs"]
-pub mod 派生表現;
-#[path = "点光源の影.rs"]
-pub mod 点光源の影;
-#[path = "空.rs"]
-pub mod 空;
-#[path = "粒子.rs"]
-pub mod 粒子;
-#[path = "自動露出.rs"]
-pub mod 自動露出;
-#[path = "遠方環境.rs"]
-pub mod 遠方環境;
+// 対応表の1分野を公開モジュール1つへ、1行を静的値1つへ展開する。ソースとエントリ関数はビルドスクリプトの側だけが使う。
+// 静的値の名前は対応表の字句がそのまま定義になるため、名前の変更と参照の検索が対応表の行まで届く。
+macro_rules! 埋め込みシェーダーの対応表を展開する {
+    ($($(#[$分野の説明:meta])* mod $分野:ident { $($(#[$説明:meta])* $名前:ident: $型:ident { ソース: $ソース:literal, エントリ: $エントリ:literal, 出力: $出力:literal }),* $(,)? })*) => {
+        $(
+            $(#[$分野の説明])*
+            pub mod $分野 {
+                $(
+                    $(#[$説明])*
+                    pub static $名前: crate::$型 = crate::$型::埋め込みバイト列から生成する(include_bytes!(concat!(env!("OUT_DIR"), "/", $出力)));
+                )*
+            }
+        )*
+    };
+}
+
+include!("../埋め込みシェーダーの対応表.rs");
