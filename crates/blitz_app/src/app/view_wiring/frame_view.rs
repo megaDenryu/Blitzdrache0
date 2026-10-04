@@ -6,7 +6,7 @@
 //! 作られるためである。描画入力はこの結果を借用するだけで、どう組み立てられたかを知らない。
 
 use blitz_appearance::{カメラ相対フレームの視点, 画素内ずらしの列を選ぶ描画機会の番号};
-use blitz_render::temporal_reconstruction::時間再構成方式;
+use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_render::ウィンドウ寸法;
 
 use super::視点の配線;

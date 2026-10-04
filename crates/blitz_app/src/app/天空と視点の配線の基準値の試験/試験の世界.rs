@@ -5,7 +5,7 @@
 //! 空の無い世界はフレーム数の決まったスモーク実行で組み、同じく固定の刻みを使う。
 //! 時間再構成方式を方針から導かずに世界ごとに書くのは、試験が確かめるのが方針でなく配線の計算だからである。
 
-use blitz_render::temporal_reconstruction::時間再構成方式;
+use blitz_engine::temporal_reconstruction::時間再構成方式;
 
 use super::描画の手順::描画の手順の列;
 use crate::app::time_of_day::段差走査の指定;

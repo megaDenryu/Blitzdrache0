@@ -8,11 +8,10 @@
 //! 注入をこれより下流へ置くと、どの用途がずらしを受けたかを追う手段が無くなる。
 //! 参照: `_doc/設計/時間再構成.md`「判断a」「判断b」
 
-use blitz_engine::temporal_reconstruction::{ずらしの列の添字, 画素を単位とするずらしを求める};
+use blitz_engine::temporal_reconstruction::{ずらしの列の添字, 時間再構成方式, 画素を単位とするずらしを求める};
 use blitz_engine::カメラ;
 use blitz_math::{クリップ, ワールド, 位置, 変換, 大域ワールド位置, 画素内ずらし};
 use blitz_render::local_visibility::射影の復元;
-use blitz_render::temporal_reconstruction::時間再構成方式;
 use blitz_render::{ウィンドウ寸法, ビュー射影の組};
 
 use super::カメラ相対フレームの視点の定義::カメラ相対フレームの視点;

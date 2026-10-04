@@ -7,9 +7,9 @@
 //! 時刻を据える描画機会で時計を進めないのは、撮影の条件が時計の時刻を据え直し、進めた分を上書きするためである。
 
 use blitz_appearance::焼き上げ入力の組;
+use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_engine::カメラの操作意図;
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置, 秒};
-use blitz_render::temporal_reconstruction::時間再構成方式;
 use blitz_render::ウィンドウ寸法;
 
 use super::一描画の観測::{一描画の観測, 一描画の観測の材料, 天空の観測の材料, 視点の観測の材料, 露出の観測の材料};
