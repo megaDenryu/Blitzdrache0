@@ -8,6 +8,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "spirvの形の検査.rs"]
+mod spirvの形の検査;
 #[path = "コンピュートシェーダー.rs"]
 mod コンピュートシェーダー;
 #[path = "画素段.rs"]
