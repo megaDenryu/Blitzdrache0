@@ -10,7 +10,7 @@
 
 use crate::atmosphere::mapping::distant_environment_resolution::遠方環境の解像度;
 use crate::atmosphere::supply::sky_radiance::天空放射輝度供給;
-use crate::atmosphere::{大気数学エラー, 天空放射輝度RGB};
+use crate::atmosphere::{単位方向, 大気数学エラー, 天空放射輝度RGB};
 use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, 面と面内位置から向きを求める};
 
 /// 1テクセルの値。テクセル中心の向きを1本だけ標本する。立体角の平均を取らないのは、遠方環境が
@@ -18,6 +18,7 @@ use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, �
 pub fn 遠方環境のテクセル値(供給: &天空放射輝度供給<'_>, 解像度: 遠方環境の解像度, 面: 立方体の面, 横: u32, 縦: u32) -> Result<天空放射輝度RGB, 大気数学エラー> {
     let 一辺 = 解像度.面の一辺();
     let 向き = 面と面内位置から向きを求める(面, テクセル中心の面内位置(横, 一辺), テクセル中心の面内位置(縦, 一辺));
+    let 向き = 単位方向::倍精度の成分をそのまま保持して生成する(向き)?;
     let 放射輝度 = 供給.太陽相対の視線の放射輝度を求める(向き)?;
     let 狭めた = 放射輝度.map(crate::atmosphere::narrowing::実数へ狭める);
     天空放射輝度RGB::生成する(狭めた[0], 狭めた[1], 狭めた[2])

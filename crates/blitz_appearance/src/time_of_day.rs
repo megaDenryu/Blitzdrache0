@@ -35,8 +35,13 @@ mod 大気の物理定数と散乱媒体の定義;
 mod 天空からの焼き上げ入力の組み立て;
 #[path = "time_of_day/天空の時刻と照明の定義.rs"]
 mod 天空の時刻と照明の定義;
+#[cfg(test)]
+#[path = "time_of_day/天空の構成と時刻の取り違えの試験.rs"]
+mod 天空の構成と時刻の取り違えの試験;
 #[path = "time_of_day/天空の見え方の構成の定義.rs"]
 mod 天空の見え方の構成の定義;
+#[path = "time_of_day/天空の見え方の構成の発行元の定義.rs"]
+mod 天空の見え方の構成の発行元の定義;
 #[path = "time_of_day/太陽天頂区間の記録の定義.rs"]
 mod 太陽天頂区間の記録の定義;
 #[path = "time_of_day/時間帯と大気の定義.rs"]
