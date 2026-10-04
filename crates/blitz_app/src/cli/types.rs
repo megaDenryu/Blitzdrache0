@@ -84,7 +84,7 @@ pub(crate) struct 起動設定 {
     pub(crate) 時間帯: 時間帯起動設定,                                   // 空を描くかどうかの世界方針への上書き
     pub(crate) シャドウ計測: シャドウ計測起動設定,                       // 多段シャドウの費用計測用の起動指定
     pub(crate) ポスト処理有効: bool,                                     // --no-post でfalse。既定true
-    pub(crate) 露出: super::露出倍率,                                    // --exposure <倍率>。既定1.0
+    pub(crate) 露出: blitz_appearance::露出倍率,                         // --exposure <倍率>。既定1.0
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布モード: 布モード,                                       // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
     pub(crate) 実表示時間報告: bool,                                     // --report-display-timing

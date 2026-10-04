@@ -2,8 +2,16 @@
 //! 露出スライダー(判断39)を1枚の小ウィンドウにまとめる。
 //! 英語表記(egui既定フォントはCJKグリフを持たないため)。
 
+use std::ops::RangeInclusive;
+
+use blitz_appearance::露出倍率;
+
 use super::stats::開発UI統計;
-use crate::cli::{アニメーションのブレンド係数, 露出倍率};
+use crate::cli::アニメーションのブレンド係数;
+
+// 露出のスライダーが動かせる下限と上限。上下2段の明暗を確認できる幅であり、どちらも露出倍率の受理範囲の内側にある。
+// UIの語彙であるため露出倍率の型(`blitz_appearance`)に置かず、スライダーを置くここが持つ。
+const 露出のスライダーの範囲: RangeInclusive<f32> = 0.25..=4.0;
 
 pub(super) fn 内容を描く(ctx: &egui::Context, 統計: &開発UI統計, 露出: &mut 露出倍率, ブレンド: &mut アニメーションのブレンド係数) {
     egui::Window::new("Blitzdrache0 dev").resizable(false).show(ctx, |ui| {
@@ -14,9 +22,7 @@ pub(super) fn 内容を描く(ctx: &egui::Context, 統計: &開発UI統計, 露�
         ui.label(format!("GPU合計: {gpu合計:.4} ms"));
         ui.label(format!("validation issues: {}", 統計.検証件数));
         ui.separator();
-        // 露出は倍率のため対数スケールで動かす。動かせる範囲は値オブジェクトが持つ。
-        let 露出の範囲 = 露出倍率::スライダーの範囲();
-        ui.add(egui::Slider::new(露出.スライダーへ貸す(), 露出の範囲).logarithmic(true).text("exposure"));
+        露出のスライダーを置く(ui, 露出);
         // アニメーションクリップ2本のブレンド係数(判断45)。スキン無しシーンでは効果を持たない。
         let ブレンドの範囲 = アニメーションのブレンド係数::スライダーの範囲();
         ui.add(egui::Slider::new(ブレンド.スライダーへ貸す(), ブレンドの範囲).text("blend"));
@@ -30,4 +36,26 @@ pub(super) fn 内容を描く(ctx: &egui::Context, 統計: &開発UI統計, 露�
             }
         }
     });
+}
+
+// 露出は倍率のため対数スケールで動かす。eguiが`&mut f32`しか受けないため生値を取り出して渡し、動かされたときだけ包み直す。
+fn 露出のスライダーを置く(ui: &mut egui::Ui, 露出: &mut 露出倍率) {
+    let mut 生値 = 露出.値();
+    if ui.add(egui::Slider::new(&mut 生値, 露出のスライダーの範囲).logarithmic(true).text("exposure")).changed() {
+        *露出 = 露出倍率::生成する(生値).unwrap_or_else(|誤り| panic!("露出のスライダーが露出倍率の受理範囲の外の値を返した(スライダーの範囲は受理範囲の内側にあるはずである): {誤り}"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use blitz_appearance::露出倍率;
+
+    use super::露出のスライダーの範囲;
+
+    // 範囲が露出倍率の受理範囲からはみ出すと、利用者がつまみを端まで動かしただけで包み直しが失敗する。
+    #[test]
+    fn 露出のスライダーの両端は受理範囲の内側にある() {
+        assert!(露出倍率::生成する(*露出のスライダーの範囲.start()).is_ok());
+        assert!(露出倍率::生成する(*露出のスライダーの範囲.end()).is_ok());
+    }
 }

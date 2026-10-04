@@ -18,7 +18,7 @@ use crate::app::frame::フレーム視点;
 use crate::app::time_of_day::天空配線;
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;
-use crate::cli::露出倍率;
+use blitz_appearance::露出倍率;
 
 #[path = "配線の組/世界から組む.rs"]
 mod 世界から組む;

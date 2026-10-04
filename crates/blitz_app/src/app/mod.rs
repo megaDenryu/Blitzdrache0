@@ -83,7 +83,7 @@ pub(crate) struct アプリ {
     検収の起動設定: 検収の起動設定,
     検収の観測: 検収の観測,
     計測つまみ: frame::描画の計測つまみ,
-    露出: crate::cli::露出倍率,
+    露出: blitz_appearance::露出倍率,
     ブレンド: crate::cli::アニメーションのブレンド係数,
     アニメーション: Option<animation_state::アニメーション再生>,
     布の配線: 布の配線,

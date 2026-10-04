@@ -96,7 +96,7 @@ impl 画面の据え付け {
 
     /// このフレームぶんのUI描画データを組む。`露出`と`ブレンド`はスライダーが書き換えるため可変で受ける。
     pub(in crate::app) fn ui描画データを作る(
-        &mut self, 内容: 画面へ重ねる内容, 露出: &mut crate::cli::露出倍率, ブレンド: &mut crate::cli::アニメーションのブレンド係数
+        &mut self, 内容: 画面へ重ねる内容, 露出: &mut blitz_appearance::露出倍率, ブレンド: &mut crate::cli::アニメーションのブレンド係数
     ) -> Result<Option<UI描画データ>, 起動エラー> {
         self.画面へ重ねるui.描画データを作る(&self.window, &mut self.レンダラー, 内容, 露出, ブレンド)
     }
