@@ -21,9 +21,8 @@ mod exit_observation;
 mod exposure;
 mod scan_override;
 
-use super::exposure_elapsed::自動露出の経過秒源;
 use super::step_scan::段差走査;
-use blitz_appearance::{時間帯と大気, 焼き上げの判定, 空と照明と露出の方式};
+use blitz_appearance::{時間帯と大気, 焼き上げの判定, 空と照明と露出の方式, 自動露出の経過秒源};
 use blitz_render::indirect_lighting::照明問い合わせ契約;
 use blitz_render::{ライティング入力, レンダラーエラー, 空入力};
 pub(in crate::app) use create::生成材料;
