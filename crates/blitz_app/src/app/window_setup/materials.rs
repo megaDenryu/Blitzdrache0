@@ -11,7 +11,7 @@ use super::super::animation_state::アニメーション再生;
 use super::super::cloth_reference::布の参照比較;
 use super::super::cloth_setup::布プリセット;
 use super::super::scene_load;
-use super::レンダラーの生成に渡す見え方の値の定義::レンダラーの生成に渡す見え方の値;
+use crate::app::見え方の描画入力の組み立て::レンダラーの生成に渡す見え方の値;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
