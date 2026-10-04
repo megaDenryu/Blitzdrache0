@@ -14,8 +14,14 @@ mod atmosphere_medium;
 mod atmosphere_medium_tests;
 mod time_of_day;
 mod view_wiring;
+#[cfg(test)]
+#[path = "天空の生成から確定までの試験.rs"]
+mod 天空の生成から確定までの試験;
 #[path = "見え方の描画入力の組み立て.rs"]
 mod 見え方の描画入力の組み立て;
+#[cfg(test)]
+#[path = "見え方の方式の組の完成の試験.rs"]
+mod 見え方の方式の組の完成の試験;
 
 pub use atmosphere_medium::大気散乱媒体へ写す;
 pub use time_of_day::{
