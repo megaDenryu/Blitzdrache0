@@ -64,7 +64,6 @@ fn 部分書き込みする(全体rgba8: &mut [u8], 全体幅: usize, x: usize, 
 fn 画像データをrgba8へ変換する(データ: &egui::ImageData) -> Vec<u8> {
     match データ {
         egui::ImageData::Color(画像) => 画像.pixels.iter().flat_map(|色| 色.to_array()).collect(),
-        egui::ImageData::Font(画像) => 画像.srgba_pixels(None).flat_map(|色| 色.to_array()).collect(),
     }
 }
 

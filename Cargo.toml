@@ -49,8 +49,8 @@ serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成の並列化専用、blitz_asset_compilerのみが依存
 rayon = "1"
 # 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用、blitz_appのみが依存
-egui = "0.31"
-egui-winit = { version = "0.31", default-features = false }
+egui = "0.32"
+egui-winit = { version = "0.32", default-features = false }
 # 参照: README「利用ライブラリ」crossterm の採用審査。`cargo xtask menu`の矢印キー入力専用、xtaskのみが依存
 crossterm = "0.28"
 # 参照: README「利用ライブラリ」ctrlc の採用審査。`cargo xtask editor`のCtrl+C捕捉専用、xtaskのみが依存
