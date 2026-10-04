@@ -29,7 +29,7 @@ pub(in crate::app) struct 読み込む世界の材料<'材料> {
 
 /// 起動時に決まり、以降は変わらない画面の作り方。見え方から決まる値の1つの組と、ゲームの起動指定と計測の要求が決めた値を持つ。
 pub(in crate::app) struct 画面の作り方 {
-    pub(in crate::app) 見え方の値: レンダラーの生成に渡す見え方の値, // 天空配線と世界の描画構成が決めた7つ
+    pub(in crate::app) 生成に渡す見え方: レンダラーの生成に渡す見え方の値, // 天空配線と世界の描画構成が決めた7つ
     pub(in crate::app) 粒子表示: 粒子表示モード,
     pub(in crate::app) 開発ui初期有効: bool,
     pub(in crate::app) 実表示計測要求: blitz_render::実表示計測要求,

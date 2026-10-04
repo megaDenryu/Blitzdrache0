@@ -19,4 +19,4 @@ pub(crate) use step_scan::段差走査の指定;
 pub(in crate::app) use wiring::フレームの見え方の描画入力;
 pub(crate) use wiring::天空の終了時の観測;
 pub(in crate::app) use wiring::{天空配線, 生成材料};
-pub(in crate::app) use wiring::{提示に届いた描画の視点, 時計と露出を進めた描画, 視点と焼き上げ入力を揃えた描画};
+pub(in crate::app) use wiring::{提示に届いた描画の視点, 時計と露出を進めた描画の手順, 視点を受けて焼き上げ入力を組んだ描画の手順};
