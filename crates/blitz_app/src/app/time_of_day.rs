@@ -12,7 +12,6 @@ pub(in crate::app) mod scene_policy;
 #[cfg(test)]
 mod scene_policy_tests;
 mod step_scan;
-mod sun_disk_override;
 mod wiring;
 
 pub(in crate::app) use step_scan::撮影の有無;
