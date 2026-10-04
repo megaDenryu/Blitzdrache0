@@ -78,6 +78,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 17] = [
         "blitz_app",
         &[
             "blitz_appearance",
+            "blitz_design",
             "blitz_engine",
             "blitz_game",
             "blitz_math",

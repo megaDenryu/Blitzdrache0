@@ -25,12 +25,21 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "世界級の遠景の有無の定義.rs"]
+mod 世界級の遠景の有無の定義;
 #[path = "埋め込みシェーダーの組み立て.rs"]
 mod 埋め込みシェーダーの組み立て;
 #[path = "契約ごとの画素段のspirv.rs"]
 mod 契約ごとの画素段のspirv;
 #[path = "契約と材質変種ごとの画素段のspirv.rs"]
 mod 契約と材質変種ごとの画素段のspirv;
+#[path = "影資源の一辺の読み取りの定義.rs"]
+mod 影資源の一辺の読み取りの定義;
+#[cfg(test)]
+#[path = "見え方と影の既定値の試験.rs"]
+mod 見え方と影の既定値の試験;
+#[path = "見え方の既定値の定義.rs"]
+mod 見え方の既定値の定義;
 
 use std::process::ExitCode;
 
