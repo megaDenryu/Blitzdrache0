@@ -45,6 +45,8 @@ mod 時間帯と大気の定義;
 mod 焼き上げの判定の世代の定義;
 #[path = "time_of_day/焼き上げの判定の定義.rs"]
 mod 焼き上げの判定の定義;
+#[path = "time_of_day/焼き上げの判定の発行元の定義.rs"]
+mod 焼き上げの判定の発行元の定義;
 #[cfg(test)]
 #[path = "time_of_day/焼き上げの判断の世代の試験.rs"]
 mod 焼き上げの判断の世代の試験;
