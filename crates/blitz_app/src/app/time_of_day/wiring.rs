@@ -25,7 +25,6 @@ use super::exposure_elapsed::自動露出の経過秒源;
 use super::step_scan::段差走査;
 use super::時間帯と大気の定義::時間帯と大気;
 use super::焼き上げの判定の定義::焼き上げの判定;
-pub(in crate::app) use bake_input::焼き上げ入力の組;
 use blitz_engine::auto_exposure::露出方式;
 use blitz_render::indirect_lighting::照明問い合わせ契約;
 use blitz_render::{ライティング入力, レンダラーエラー, 空入力};

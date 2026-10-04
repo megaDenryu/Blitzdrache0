@@ -43,6 +43,12 @@ mod 大気の物理定数と散乱媒体の定義;
 mod 時間帯と大気の定義;
 #[path = "time_of_day/焼き上げの判定の定義.rs"]
 mod 焼き上げの判定の定義;
+#[path = "time_of_day/焼き上げ入力の組の定義.rs"]
+mod 焼き上げ入力の組の定義;
+#[path = "time_of_day/確定を待つ焼き上げの判断の定義.rs"]
+mod 確定を待つ焼き上げの判断の定義;
+#[path = "time_of_day/確定を待つ遠方環境の判断の定義.rs"]
+mod 確定を待つ遠方環境の判断の定義;
 
 pub(crate) use aerial_distance_record::空中遠近の最遠距離の記録;
 pub(crate) use distant_environment_key_record::遠方環境の鍵の記録;
@@ -52,4 +58,5 @@ pub(in crate::app) use step_scan::撮影の有無;
 pub(crate) use step_scan::段差走査の指定;
 pub(crate) use sun_zenith_interval_record::太陽天頂区間の記録;
 pub(crate) use wiring::天空の終了時の観測;
-pub(in crate::app) use wiring::{天空配線, 焼き上げ入力の組, 生成材料};
+pub(in crate::app) use wiring::{天空配線, 生成材料};
+pub(in crate::app) use 焼き上げ入力の組の定義::焼き上げ入力の組;
