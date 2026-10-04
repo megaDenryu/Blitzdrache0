@@ -11,7 +11,7 @@ use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置, 秒
 use blitz_render::temporal_reconstruction::時間再構成方式;
 use winit::dpi::PhysicalSize;
 
-use super::一描画の観測::{一描画の観測, 一描画の観測の材料, 太陽天頂区間の記録の値, 露出の値};
+use super::一描画の観測::{一描画の観測, 一描画の観測の材料, 天空の観測の材料, 視点の観測の材料, 露出の観測の材料};
 use super::描画の手順::{カメラの操作, 一描画の手順, 提示の有無, 時刻の操作};
 use crate::app::frame::フレーム視点;
 use crate::app::time_of_day::{天空配線, 焼き上げ入力の組};
