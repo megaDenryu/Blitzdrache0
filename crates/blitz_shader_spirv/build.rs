@@ -2,9 +2,23 @@
 
 mod build_support;
 
+use std::process::ExitCode;
+
 use build_support::{シェーダーの置き場::シェーダーの置き場, シェーダービルドエラー::シェーダービルドエラー, ビルドの出力先::ビルドの出力先};
 
-fn main() -> Result<(), シェーダービルドエラー> {
+// mainがResultを返すとCargoには誤りのDebug形式だけが出て、slangcの標準エラー出力の複数行とVULKAN_SDKの案内が読めなくなる。
+// そのため誤りはDisplay形式で標準エラー出力へ書き、失敗の終了コードで終える。
+fn main() -> ExitCode {
+    match シェーダーをコンパイルする() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(誤り) => {
+            eprintln!("{誤り}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn シェーダーをコンパイルする() -> Result<(), シェーダービルドエラー> {
     let シェーダーの置き場 = シェーダーの置き場::環境変数から生成する()?;
     let 出力先 = ビルドの出力先::環境変数から生成する()?;
     let コンパイラ = build_support::スラングコンパイラの所在::実行ファイルを探す()?;
