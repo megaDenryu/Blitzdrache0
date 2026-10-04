@@ -4,7 +4,6 @@
 //! 1つの型へまとめる。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」、グローバルCLAUDE.md「不在・未設定・使用不可」。
 
-use winit::dpi::PhysicalSize;
 use winit::event::WindowEvent;
 use winit::window::Window;
 
@@ -59,8 +58,10 @@ impl 画面の据え付け {
         &self.window
     }
 
-    pub(in crate::app) fn ウィンドウの物理寸法(&self) -> PhysicalSize<u32> {
-        self.window.inner_size()
+    /// 毎描画で寸法を読む視点の履歴と布の配線にwinitの型を見せないため、ここでウィンドウ寸法へ写して渡す。
+    pub(in crate::app) fn ウィンドウの物理寸法(&self) -> ウィンドウ寸法 {
+        let 寸法 = self.window.inner_size();
+        ウィンドウ寸法::生成する(寸法.width, 寸法.height)
     }
 
     pub(in crate::app) fn 次の描画を要求する(&self) {

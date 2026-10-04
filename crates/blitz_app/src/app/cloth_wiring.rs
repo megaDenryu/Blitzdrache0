@@ -16,10 +16,8 @@ mod grab_intervention;
 #[cfg(test)]
 mod grab_intervention_tests;
 
-use winit::dpi::PhysicalSize;
-
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_render::{レンダラー, 布の進める刻み数, 布フレーム入力};
+use blitz_render::{ウィンドウ寸法, レンダラー, 布の進める刻み数, 布フレーム入力};
 
 use super::cloth_reference::布の参照比較;
 use super::cloth_setup::布プリセット;
@@ -51,7 +49,7 @@ impl 布の配線 {
         self.参照比較 = 参照比較;
     }
 
-    pub(in crate::app) fn この描画の入力を作る(&mut self, 掴み: Option<(f32, f32)>, 物理寸法: PhysicalSize<u32>, 刻み数: 進める刻み数) -> Result<Option<布フレーム入力>, 起動エラー> {
+    pub(in crate::app) fn この描画の入力を作る(&mut self, 掴み: Option<(f32, f32)>, 物理寸法: ウィンドウ寸法, 刻み数: 進める刻み数) -> Result<Option<布フレーム入力>, 起動エラー> {
         let Some(プリセット) = &self.プリセット else {
             return Ok(None);
         };
@@ -93,9 +91,9 @@ impl アプリ {
 }
 
 /// 掴んでいる描画だけ、カーソル位置(物理px)をプリセットの写像でワールドの目標位置へ写す。
-fn 掴みの目標位置を求める(掴み: Option<(f32, f32)>, 物理寸法: PhysicalSize<u32>, プリセット: &布プリセット) -> Option<位置<ワールド>> {
+fn 掴みの目標位置を求める(掴み: Option<(f32, f32)>, 物理寸法: ウィンドウ寸法, プリセット: &布プリセット) -> Option<位置<ワールド>> {
     let (px, py) = 掴み?;
-    Some(目標位置へ写す(プリセット, px, py, 物理寸法.width, 物理寸法.height))
+    Some(目標位置へ写す(プリセット, px, py, 物理寸法.幅(), 物理寸法.高さ()))
 }
 
 /// カーソル位置(物理px)をプリセットの写像(中心+横基底*x正規化座標+縦基底*y正規化座標)でワールドへ写す。
