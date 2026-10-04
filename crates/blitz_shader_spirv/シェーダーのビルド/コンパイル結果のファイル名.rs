@@ -8,7 +8,7 @@ impl コンパイル結果のファイル名 {
         Self(名前)
     }
 
-    pub(super) fn パスの成分(&self) -> &'static str {
+    pub(super) fn ファイル名を文字列で取り出す(&self) -> &'static str {
         self.0
     }
 }

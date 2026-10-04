@@ -8,7 +8,7 @@ pub(super) enum シェーダー段 {
 }
 
 impl シェーダー段 {
-    pub(super) fn slangcへ渡すシェーダー段の名前(self) -> &'static str {
+    pub(super) fn コンパイラへ渡すシェーダー段の名前(self) -> &'static str {
         match self {
             Self::コンピュートシェーダー => "compute",
             Self::頂点段 => "vertex",

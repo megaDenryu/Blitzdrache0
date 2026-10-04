@@ -28,7 +28,7 @@ impl コンパイル対象 {
     }
 
     pub(super) fn エントリとシェーダー段をコンパイル引数へ加える(&self, コマンド: &mut Command) {
-        コマンド.args(["-entry", self.エントリ名]).args(["-stage", self.シェーダー段.slangcへ渡すシェーダー段の名前()]);
+        コマンド.args(["-entry", self.エントリ名]).args(["-stage", self.シェーダー段.コンパイラへ渡すシェーダー段の名前()]);
     }
 
     pub(super) fn エントリ名(&self) -> &'static str {

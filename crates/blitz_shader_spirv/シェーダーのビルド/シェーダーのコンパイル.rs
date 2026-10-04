@@ -21,8 +21,8 @@ impl シェーダーのコンパイル {
     pub(crate) fn 変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダービルドエラー> {
         println!("cargo:rerun-if-changed=埋め込みシェーダーの対応表.rs");
         println!("cargo:rerun-if-changed=build.rs");
-        println!("cargo:rerun-if-changed=build_support");
-        self.シェーダーの置き場.変更監視をcargoへ登録する()
+        println!("cargo:rerun-if-changed=シェーダーのビルド");
+        self.シェーダーの置き場.変更を検知するファイルをビルドへ登録する()
     }
 
     pub(crate) fn 全てをコンパイルする(&self) -> Result<(), シェーダービルドエラー> {

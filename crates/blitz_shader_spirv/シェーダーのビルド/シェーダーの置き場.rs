@@ -13,11 +13,11 @@ impl シェーダーの置き場 {
     }
 
     pub(super) fn 入力ファイルを導く(&self, 名前: シェーダーのソースファイル名) -> シェーダーの入力ファイル {
-        シェーダーの入力ファイル::生成する(self.0.join(名前.パスの成分()))
+        シェーダーの入力ファイル::生成する(self.0.join(名前.ファイル名を文字列で取り出す()))
     }
 
     // Cargoはディレクトリ自体の変更でファイルの追加・削除も検知する。
-    pub(crate) fn 変更監視をcargoへ登録する(&self) -> Result<(), シェーダービルドエラー> {
+    pub(crate) fn 変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダービルドエラー> {
         println!("cargo:rerun-if-changed={}", self.0.display());
         let 読み取り結果 = std::fs::read_dir(&self.0).map_err(シェーダービルドエラー::シェーダーの置き場を読めない)?;
         for エントリ結果 in 読み取り結果 {
