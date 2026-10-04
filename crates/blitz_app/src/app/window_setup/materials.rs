@@ -11,10 +11,10 @@ use super::super::animation_state::アニメーション再生;
 use super::super::cloth_reference::布の参照比較;
 use super::super::cloth_setup::布プリセット;
 use super::super::scene_load;
+use super::レンダラーの生成に渡す見え方の値の定義::レンダラーの生成に渡す見え方の値;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
-use blitz_appearance::空中遠近合成の有無;
 
 /// 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。
 pub(in crate::app) struct 読み込む世界の材料<'材料> {
@@ -27,18 +27,12 @@ pub(in crate::app) struct 読み込む世界の材料<'材料> {
     pub(in crate::app) 基本刻み: blitz_math::秒, // 時間の規律の正本から注入した固定刻み1本の長さ。布の刻み幅はこの値から作る
 }
 
-/// 起動時に決まり、以降は変わらない画面の作り方。世界の描画構成・天空配線・計測の要求が決めた値をここへ集める。
+/// 起動時に決まり、以降は変わらない画面の作り方。見え方から決まる値の1つの組と、ゲームの起動指定と計測の要求が決めた値を持つ。
 pub(in crate::app) struct 画面の作り方 {
+    pub(in crate::app) 見え方の値: レンダラーの生成に渡す見え方の値, // 天空配線と世界の描画構成が決めた7つ
     pub(in crate::app) 粒子表示: 粒子表示モード,
-    pub(in crate::app) 空中遠近合成: 空中遠近合成の有無,
     pub(in crate::app) 開発ui初期有効: bool,
-    pub(in crate::app) フレーム構成: blitz_render::フレーム構成,
     pub(in crate::app) 実表示計測要求: blitz_render::実表示計測要求,
-    pub(in crate::app) 影の一辺解像度: blitz_render::cascade::影の一辺解像度,
-    pub(in crate::app) 照明問い合わせ契約: blitz_render::indirect_lighting::照明問い合わせ契約,
-    pub(in crate::app) 自動露出の設定: blitz_render::auto_exposure::自動露出の設定,
-    pub(in crate::app) 局所可視性の描画設定: blitz_render::local_visibility::局所可視性の描画設定,
-    pub(in crate::app) 時間再構成の描画設定: blitz_render::temporal_reconstruction::時間再構成の描画設定,
 }
 
 /// resumedで組み上げた一式。呼び出し元がアプリのフィールドへそのまま移す。

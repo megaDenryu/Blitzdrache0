@@ -7,12 +7,15 @@
 
 mod materials;
 mod window_create;
+#[path = "window_setup/レンダラーの生成に渡す見え方の値の定義.rs"]
+mod レンダラーの生成に渡す見え方の値の定義;
 
 use blitz_render::{ウィンドウ寸法, レンダラー};
 use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 use winit::event_loop::ActiveEventLoop;
 
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
+pub(in crate::app) use レンダラーの生成に渡す見え方の値の定義::レンダラーの生成に渡す見え方の値;
 
 use super::animation_state::アニメーション再生;
 use super::scene_load;
@@ -34,7 +37,8 @@ pub(super) fn ウィンドウとレンダラーを作る(
     let ウィンドウハンドル = window.window_handle()?.as_raw();
     let 物理寸法 = window.inner_size();
     let 寸法 = ウィンドウ寸法::生成する(物理寸法.width, 物理寸法.height);
-    let シェーダー束 = embedded_shaders::埋め込みシェーダー束を生成する(作り方.粒子表示, 作り方.空中遠近合成)?;
+    let 見え方の値 = &作り方.見え方の値;
+    let シェーダー束 = embedded_shaders::埋め込みシェーダー束を生成する(作り方.粒子表示, 見え方の値.空中遠近合成())?;
     let 粒子素材 = super::particle_setup::素材を作る(作り方.粒子表示)?;
 
     let カタログ = scene_load::カタログを構築して高さ場を据える(世界.アセットの置き場, 世界実行)?;
@@ -46,7 +50,7 @@ pub(super) fn ウィンドウとレンダラーを作る(
     世界実行.動く個体を描画束へ宣言する(scene_load::起動時シーンの束ID, &mut 描画入力.描画シーン)?;
     if 世界.描画対象の並べ方.件数.is_some() {
         crate::reports::composition::描画対象構成を表示する(描画入力.描画シーン.描画対象数());
-        crate::reports::composition::フレーム構成を表示する(&作り方.フレーム構成);
+        crate::reports::composition::フレーム構成を表示する(&見え方の値.フレーム構成());
     }
     let スキン素材 = scene_load::スキン素材へ変換する(&シーンデータ)?;
     let (布素材, 布プリセット, 布の参照比較) = match super::cloth_setup::布モードから構築する(世界.布モード, &描画入力.描画シーン, 世界.基本刻み)? {
@@ -63,13 +67,13 @@ pub(super) fn ウィンドウとレンダラーを作る(
         スキン素材,
         布素材,
         粒子素材,
-        作り方.フレーム構成,
+        見え方の値.フレーム構成(),
         作り方.実表示計測要求,
-        作り方.影の一辺解像度,
-        作り方.照明問い合わせ契約,
-        作り方.自動露出の設定,
-        作り方.局所可視性の描画設定,
-        作り方.時間再構成の描画設定,
+        見え方の値.影の一辺解像度(),
+        見え方の値.照明問い合わせ契約(),
+        見え方の値.自動露出の設定(),
+        見え方の値.局所可視性の描画設定(),
+        見え方の値.時間再構成の描画設定(),
     )?;
 
     ホットリローダー.アセット監視を設定する(世界.アセットの置き場.clone(), カタログ, 世界.シーン.安定id().clone());
