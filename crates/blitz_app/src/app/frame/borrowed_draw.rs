@@ -10,14 +10,14 @@ use blitz_render::UI描画データ;
 use blitz_render::布フレーム入力;
 
 use super::super::draw_dispatch::フレーム材料;
+use super::super::time_of_day::視点と焼き上げ入力を揃えた描画;
 use super::super::アプリ;
-use super::フレーム視点;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
 
 impl アプリ {
     pub(super) fn 受け皿を預けて描画する(
-        &mut self, アクション: スモークアクション, 視点情報: &フレーム視点, 布入力: Option<布フレーム入力>, ui描画: Option<UI描画データ>
+        &mut self, アクション: スモークアクション, 見え方の手順: 視点と焼き上げ入力を揃えた描画, 布入力: Option<布フレーム入力>, ui描画: Option<UI描画データ>
     ) -> Result<(), 起動エラー> {
         let 段選択受け皿 = self.資源の配線.地形詳細段選択を預かる();
         let mut 束の受け皿 = self.描画束の台帳.受け皿を預ける();
@@ -25,7 +25,7 @@ impl アプリ {
         let 結果 = self.描画束の台帳.預けた受け皿へ詰め直す(&mut 束の受け皿).and_then(|()| {
             self.描画まで進める(フレーム材料 {
                 アクション,
-                視点情報,
+                見え方の手順,
                 地形詳細段選択一覧: &段選択受け皿,
                 可視受け皿: 束の受け皿.可視選択を見る(),
                 プリミティブ発行: 束の受け皿.プリミティブ発行を見る(),

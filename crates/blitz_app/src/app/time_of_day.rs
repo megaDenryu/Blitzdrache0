@@ -13,10 +13,12 @@ pub(in crate::app) mod scene_policy;
 mod scene_policy_tests;
 mod step_scan;
 mod wiring;
+#[path = "time_of_day/描画ごとの見え方の手順.rs"]
+mod 描画ごとの見え方の手順;
 
 pub(in crate::app) use step_scan::撮影の有無;
 pub(crate) use step_scan::段差走査の指定;
-#[cfg(test)]
 pub(in crate::app) use wiring::フレームの見え方の描画入力;
 pub(crate) use wiring::天空の終了時の観測;
 pub(in crate::app) use wiring::{天空配線, 生成材料};
+pub(in crate::app) use 描画ごとの見え方の手順::{時計と露出を進めた描画, 視点と焼き上げ入力を揃えた描画};
