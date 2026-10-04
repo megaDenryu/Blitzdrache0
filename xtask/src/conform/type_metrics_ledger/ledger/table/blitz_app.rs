@@ -11,7 +11,7 @@ const モジュールの根: &str = "crates/blitz_app/src";
 const 行一覧: [台帳の行; 8] = [
     台帳の行::構造体("app/mod.rs", "アプリ", 26, 24, 36),
     台帳の行::構造体("app/streaming/measurement.rs", "ストリーミング要約", 0, 11, 0),
-    台帳の行::構造体("app/time_of_day/wiring.rs", "天空配線", 6, 13, 24),
+    台帳の行::構造体("app/time_of_day/wiring.rs", "天空配線", 6, 10, 24),
     台帳の行::列挙("cli/argument_error.rs", "起動引数エラー", 0, 39, 0),
     台帳の行::構造体("cli/types.rs", "起動設定", 1, 40, 1),
     台帳の行::列挙("error.rs", "起動エラー", 0, 46, 0),

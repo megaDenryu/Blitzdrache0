@@ -41,6 +41,8 @@ mod wiring;
 mod 大気の物理定数と散乱媒体の定義;
 #[path = "time_of_day/時間帯と大気の定義.rs"]
 mod 時間帯と大気の定義;
+#[path = "time_of_day/焼き上げの判定の定義.rs"]
+mod 焼き上げの判定の定義;
 
 pub(crate) use aerial_distance_record::空中遠近の最遠距離の記録;
 pub(crate) use distant_environment_key_record::遠方環境の鍵の記録;

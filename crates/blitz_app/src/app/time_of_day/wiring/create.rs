@@ -5,14 +5,11 @@
 use blitz_engine::sky::世界の空の宣言;
 use blitz_render::{ライティング入力, レンダラーエラー};
 
-use super::super::aerial_distance_record::空中遠近の最遠距離の記録;
-use super::super::atmosphere_update::大気更新判定;
-use super::super::distant_environment_update::遠方環境更新判定;
 use super::super::exposure_elapsed::自動露出の経過秒源;
 use super::super::scene_policy;
 use super::super::sun_disk_override;
-use super::super::thinning::遠方環境の間引き;
 use super::super::時間帯と大気の定義::時間帯と大気;
+use super::super::焼き上げの判定の定義::焼き上げの判定;
 use super::天空配線;
 use crate::cli::{世界の種別, 時間帯起動設定, 起動モード};
 
@@ -38,13 +35,10 @@ pub(super) fn 天空配線を生成する(材料: 生成材料<'_>) -> Result<�
     let mut 配線 = 天空配線 {
         時間帯と大気,
         空を描くか: scene_policy::空を描くか(方針, 設定.空),
-        大気更新判定: 大気更新判定::新規(),
-        空中遠近の最遠距離の記録: 空中遠近の最遠距離の記録::新規(),
+        焼き上げの判定: 焼き上げの判定::新規(),
         照明問い合わせ契約: scene_policy::世界の間接照明の方式を決める(種別).照明問い合わせ契約へ写す(大気媒体あり)?,
         露出方式: scene_policy::世界の露出方式を決める(種別, 設定.自動露出),
         自動露出の経過秒源: 自動露出の経過秒源::起動モードから決める(材料.起動モード),
-        遠方環境更新判定: 遠方環境更新判定::新規(),
-        間引き: 遠方環境の間引き::新規(),
         段差走査: None,
         基準ライティング: 基準,
         明示境界を使わないか: 明示境界を使わない,
