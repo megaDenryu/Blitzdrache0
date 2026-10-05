@@ -3,7 +3,7 @@
 use blitz_engine::{チャンク座標, メッシュ頂点属性};
 
 use super::super::skirt_depth::スカート深さを求める;
-use crate::height_grid::高さ格子;
+use crate::地形の焼きの定義::高さ格子;
 
 use super::fixture::{格子を切り出す, 検査用一辺メートル, 検査用辺分割数, 段の頂点一覧, 段一覧, 表面頂点数};
 

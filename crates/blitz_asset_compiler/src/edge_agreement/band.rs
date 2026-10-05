@@ -8,7 +8,7 @@
 use blitz_engine::チャンク座標;
 
 use super::error::縁の一致エラー;
-use crate::height_grid::高さ格子;
+use crate::地形の焼きの定義::高さ格子;
 
 /// 重なり帯の中の1点の位置。帯を横切る向きと帯に沿う向きは意味が違うため、2つの整数を並べた組でなく名前で区別する。
 #[derive(Clone, Copy)]

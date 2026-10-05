@@ -70,6 +70,12 @@ impl 高さ格子諸元 {
         self.保存辺長() * self.保存辺長()
     }
 
+    /// 保存する標本数を、配列の長さとして使える`usize`で求める。この処理系のusizeで表せない数は型付きエラーにする。
+    pub fn 標本数をusizeへ変換する(&self) -> Result<usize, 高さ格子エラー> {
+        let 標本数 = self.標本数();
+        usize::try_from(標本数).map_err(|_| 高さ格子エラー::標本数表現不能(標本数))
+    }
+
     /// 隣り合う格子点の距離。
     pub fn 刻みメートル(&self) -> f32 {
         self.一辺メートル / f32::from(self.辺分割数)

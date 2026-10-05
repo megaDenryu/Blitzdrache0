@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::weight_texture::重み格子をテクスチャへ写す;
-use super::weights::{地表層の数, 地表材質の重み格子, 地表材質の重み格子諸元};
+use super::{地表層の数, 地表材質の重み格子, 地表材質の重み格子諸元};
 
 const 一辺: u32 = 3;
 

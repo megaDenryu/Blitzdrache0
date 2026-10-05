@@ -5,7 +5,7 @@
 //! 隣り合うチャンクが共有する縁の格子点の値が一致していることであり、その一致はクレート共通の`edge_agreement`が
 //! 重なり帯の全体を突き合わせて確かめる。`高さ格子を切り出す`で作った格子は同じ大域サンプル添字から引かれるため
 //! これを満たすが、ファイルから読んだ格子は満たす保証が無いため、貼り合わせの前に値で確かめる。
-//! 参照: `crates/blitz_asset_compiler/src/height_grid/cutout.rs`
+//! 参照: `crates/blitz_asset_compiler/src/地形の焼きの定義/height_grid/cutout.rs`
 
 use std::collections::HashMap;
 
@@ -18,7 +18,7 @@ use super::error::高さ場コンパイルエラー;
 use super::sample_layout::貼り合わせた格子の並び;
 use crate::asset_layout::チャンクの高さ格子;
 use crate::edge_agreement::隣り合うチャンクの重なり帯が一致することを確かめる;
-use crate::height_grid::{高さ格子, 高さ格子諸元};
+use crate::地形の焼きの定義::{高さ格子, 高さ格子諸元};
 
 pub fn チャンクごとの高さ格子から高さ場を組み立てる(格子一覧: &[チャンクの高さ格子]) -> Result<高さ場, 高さ場コンパイルエラー> {
     let 先頭 = 格子一覧.first().ok_or(高さ場コンパイルエラー::高さ格子が1件も無い)?;

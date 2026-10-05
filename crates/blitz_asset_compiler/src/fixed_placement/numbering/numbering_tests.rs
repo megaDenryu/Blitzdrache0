@@ -10,8 +10,8 @@ use blitz_engine::{チャンク座標, 個体配置};
 
 use super::固定物を据えたシーンの採番;
 use crate::generation_ledger::種の由来;
-use crate::height_grid::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
 use crate::placement::{傾きの好み, 出現割合の範囲, 地表への据え方, 大きさの範囲, 密度場の指定, 密度場の散布, 配置の種, 配置列を作る, 配置様式};
+use crate::地形の焼きの定義::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
 
 const 地面の描画対象番号: u64 = 0;
 const 検査するチャンク: (i32, i32) = (2, -1);

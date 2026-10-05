@@ -4,9 +4,9 @@
 
 use blitz_engine::チャンク座標;
 
-use crate::height_grid::高さ格子;
-use crate::terrain::ground_height::地表高さを求める;
-use crate::terrain::surface::{地形メッシュ組み立て, 表面を組み立てる};
+use super::super::surface::{地形メッシュ組み立て, 表面を組み立てる};
+use crate::地形の焼きの定義::地表高さを求める;
+use crate::地形の焼きの定義::高さ格子;
 
 use super::fixture::{検査用諸元, 検査用辺分割数, 段一覧, 鞍型格子を切り出す};
 

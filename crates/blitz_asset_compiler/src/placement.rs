@@ -39,7 +39,7 @@ pub use seed::配置の種;
 use blitz_engine::{チャンク座標, 個体配置};
 
 use crate::error::アセットコンパイルエラー;
-use crate::height_grid::高さ格子;
+use crate::地形の焼きの定義::高さ格子;
 
 /// 混合関数の固定の種。世界を変えない限り同じ値を使い、同じ宣言から同じバイト列を得る。
 const 種: u64 = 0x5669_6C6C_6167_6531;

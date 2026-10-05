@@ -1,7 +1,7 @@
 //! 升目を2つに割る三角形のどちらか。対角は升目の左手前の格子点から右奥の格子点へ張る一本であり、
 //! これは地形メッシュを組み立てる工程が固定した張り方と同じ規約である。両者が同じ規約に従うことが、
 //! 見えている地形と物理の地形が一致することの根拠である。
-//! 参照: `crates/blitz_asset_compiler/src/terrain/surface.rs`
+//! 参照: `crates/blitz_asset_compiler/src/地形の焼きの定義/terrain/surface.rs`
 
 /// 升目を2つに割る三角形のどちらか。対角は升目の左手前の格子点から右奥の格子点へ張る一本である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -7,7 +7,7 @@
 use blitz_engine::チャンク座標;
 
 use super::error::高さ格子エラー;
-use super::grid::{標本数をusizeへ変換する, 高さ格子};
+use super::grid::高さ格子;
 use super::specification::高さ格子諸元;
 
 pub fn 高さ格子を切り出す(諸元: 高さ格子諸元, チャンク: チャンク座標, 大域高さを求める: impl Fn(i16, i16) -> f32) -> Result<高さ格子, 高さ格子エラー> {
@@ -15,7 +15,7 @@ pub fn 高さ格子を切り出す(諸元: 高さ格子諸元, チャンク: チ
     let 上限 = 諸元.格子添字上限();
     let 基点x = 大域基点を求める(チャンク.x(), 諸元.辺分割数())?;
     let 基点z = 大域基点を求める(チャンク.z(), 諸元.辺分割数())?;
-    let mut 高さ一覧 = Vec::with_capacity(標本数をusizeへ変換する(諸元)?);
+    let mut 高さ一覧 = Vec::with_capacity(諸元.標本数をusizeへ変換する()?);
     for 格子添字z in -重なり..=上限 {
         let 大域z = 大域添字を求める(基点z, 格子添字z, チャンク.z())?;
         for 格子添字x in -重なり..=上限 {

@@ -15,10 +15,10 @@ use blitz_engine::{チャンク座標, 描画対象データ};
 use super::archetype_placement::原型と置き方の指定;
 use super::mixing_serial::配置の混合の通し番号;
 use crate::error::アセットコンパイルエラー;
-use crate::height_grid::高さ格子;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
+use crate::地形の焼きの定義::高さ格子;
 
 /// 原型1つ分の群と、そこへ置いた個体の数と、その原型が読んだファイルの一覧。
 pub(crate) struct 原型1つ分の群 {

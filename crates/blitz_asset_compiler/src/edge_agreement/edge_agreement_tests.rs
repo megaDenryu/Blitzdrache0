@@ -9,7 +9,7 @@ use blitz_engine::チャンク座標;
 use super::error::縁の一致エラー;
 use super::pairwise::隣り合うチャンクの重なり帯が一致することを確かめる;
 use crate::asset_layout::チャンクの高さ格子;
-use crate::height_grid::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
+use crate::地形の焼きの定義::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
 
 const 辺分割数: u16 = 4;
 const 重なり幅: u8 = 1;

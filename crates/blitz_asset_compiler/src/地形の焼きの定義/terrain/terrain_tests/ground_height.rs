@@ -4,7 +4,7 @@
 
 use blitz_engine::チャンク座標;
 
-use crate::terrain::ground_height::地表高さを求める;
+use crate::地形の焼きの定義::地表高さを求める;
 
 use super::fixture::{格子を切り出す, 検査用一辺メートル, 検査用辺分割数};
 

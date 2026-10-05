@@ -18,11 +18,11 @@ use super::tally::部品で組んだ並びの勘定;
 use crate::assembled_scene::組み立てたシーン;
 use crate::assembly_parts::組み立てに使う部品一式;
 use crate::error::アセットコンパイルエラー;
-use crate::height_grid::高さ格子;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::terrain::lod_bake;
 use crate::vegetation::group_object;
+use crate::地形の焼きの定義::段別メッシュを焼く;
+use crate::地形の焼きの定義::高さ格子;
 
 /// 地面の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値であり、群はこの次から番号を取る。
 const 地面の描画対象番号: u64 = 0;
@@ -42,7 +42,7 @@ impl ソースアセットのコンパイル係<'_> {
             描画対象ID::生成する(地面の描画対象番号),
             所有チャンク,
             group_object::恒等変換を作る(),
-            描画形状::地形LODメッシュ群(lod_bake::段別メッシュを焼く(格子)?),
+            描画形状::地形LODメッシュ群(段別メッシュを焼く(格子)?),
             材質集合::単一材質から生成する(地面のマテリアルを作る()),
         );
         let mut 参照ファイル一覧 = vec![ソースパス];
