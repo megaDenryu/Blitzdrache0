@@ -4,8 +4,11 @@
 //! 区切りや`..`を含む名前を受け取ると、表が置き場の外へ書かれる。
 
 use std::fmt;
+use std::path::PathBuf;
 
 use super::照合のエラー::焼いた実行時形式の照合のエラー;
+
+const 表のファイルの拡張子: &str = "txt";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 照合のラベル(String);
@@ -22,8 +25,9 @@ impl 照合のラベル {
     }
 
     // 表を書くファイルの名前。拡張子をここが持つのは、ラベルからファイル名を導く規則がこの型の持ち物だからである。
-    pub(super) fn 表のファイル名(&self) -> String {
-        format!("{}.txt", self.0)
+    // ラベルは点を含まないため、拡張子を足す操作がラベルの一部を拡張子と取り違えることは無い。
+    pub(super) fn 表のファイル名(&self) -> PathBuf {
+        PathBuf::from(&self.0).with_extension(表のファイルの拡張子)
     }
 }
 
