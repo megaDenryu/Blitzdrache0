@@ -12,7 +12,7 @@ pub(super) trait UIへ描く画面 {
     /// 真なら、変換器はeguiを1度も実行しない(判断34)。
     fn 描くものが無いか(&self) -> bool;
     /// eguiが1回の実行の中で複数回呼ぶことがあるため、呼ばれるたびに同じ画面を描く。
-    fn UIを描く(&mut self, コンテキスト: &egui::Context);
+    fn uiを描く(&mut self, コンテキスト: &egui::Context);
 }
 
 pub(super) struct UI描画の変換器 {
@@ -21,9 +21,9 @@ pub(super) struct UI描画の変換器 {
 }
 
 pub(super) struct UI描画の変換の成果 {
-    pub(super) OSへの出力: egui::PlatformOutput,
+    pub(super) osへの出力: egui::PlatformOutput,
     pub(super) テクスチャの更新一覧: Vec<UIテクスチャの更新>, // eguiの差分の並びのまま、登録を先に削除を後に並べる
-    pub(super) UI描画データ: blitz_render::UI描画データ,
+    pub(super) ui描画データ: blitz_render::UI描画データ,
 }
 
 impl UI描画の変換器 {
@@ -41,13 +41,13 @@ impl UI描画の変換器 {
         if 画面.描くものが無いか() {
             return Ok(None);
         }
-        let 出力 = self.コンテキスト.run(入力を取り出す(), |コンテキスト| 画面.UIを描く(コンテキスト));
+        let 出力 = self.コンテキスト.run(入力を取り出す(), |コンテキスト| 画面.uiを描く(コンテキスト));
         let テクスチャの更新一覧 = self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta)?;
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);
         Ok(Some(UI描画の変換の成果 {
-            OSへの出力: 出力.platform_output,
+            osへの出力: 出力.platform_output,
             テクスチャの更新一覧,
-            UI描画データ: mesh_convert::図形一覧をui描画データへ変換する(&図形一覧, 出力.pixels_per_point),
+            ui描画データ: mesh_convert::図形一覧をui描画データへ変換する(&図形一覧, 出力.pixels_per_point),
         }))
     }
 }

@@ -4,10 +4,10 @@
 use blitz_appearance::露出倍率;
 use blitz_game::ゲームの進行段階;
 
-use super::super::UI描画の変換器の定義::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器};
 use super::super::game_screen::ゲーム画面の表示内容;
 use super::super::overlay_content::画面へ重ねる内容;
 use super::super::stats::開発UI統計;
+use super::super::ui描画の変換器の定義::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器};
 use crate::cli::アニメーションのブレンド係数;
 
 const 画面の論理寸法: egui::Vec2 = egui::vec2(800.0, 600.0);
@@ -55,7 +55,7 @@ impl UIへ描く画面 for 固定の画面 {
         false
     }
 
-    fn UIを描く(&mut self, コンテキスト: &egui::Context) {
+    fn uiを描く(&mut self, コンテキスト: &egui::Context) {
         let 内容 = 画面へ重ねる内容 {
             開発パネルの統計: Some(開発UI統計 {
                 パス別gpu時間: Vec::new(),
@@ -69,7 +69,7 @@ impl UIへ描く画面 for 固定の画面 {
             }),
             移動とカメラの計器: None,
         };
-        内容.描く画面にする(true, &mut self.露出, &mut self.ブレンド).UIを描く(コンテキスト);
+        内容.描く画面にする(true, &mut self.露出, &mut self.ブレンド).uiを描く(コンテキスト);
         画像の欄を描く(コンテキスト, self.画像.as_ref());
     }
 }

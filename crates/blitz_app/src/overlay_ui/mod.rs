@@ -3,11 +3,6 @@
 //! 開発パネルはF3で表示を切り替え、既定は非表示、`--dev-ui`で起動時から表示する。
 //! 重ねるものが1つも無いフレームはeguiを一切実行しない。
 
-#[cfg(test)]
-#[path = "UI描画の変換の基準値の試験.rs"]
-mod UI描画の変換の基準値の試験;
-#[path = "UI描画の変換器の定義.rs"]
-mod UI描画の変換器の定義;
 mod font_setup;
 mod frame_time;
 mod game_screen;
@@ -18,6 +13,11 @@ mod scissor_convert;
 mod texture_id_map;
 mod texture_mirror;
 mod texture_sync;
+#[cfg(test)]
+#[path = "ui描画の変換の基準値の試験.rs"]
+mod ui描画の変換の基準値の試験;
+#[path = "ui描画の変換器の定義.rs"]
+mod ui描画の変換器の定義;
 #[path = "ゲームの計器の面.rs"]
 mod ゲームの計器の面;
 
@@ -30,8 +30,8 @@ use winit::event::WindowEvent;
 use winit::window::Window;
 
 use crate::error::起動エラー;
-use UI描画の変換器の定義::UI描画の変換器;
 use frame_time::フレーム時間計測;
+use ui描画の変換器の定義::UI描画の変換器;
 
 pub(crate) struct 画面へ重ねるUI {
     変換器: UI描画の変換器,
@@ -88,11 +88,11 @@ impl 画面へ重ねるUI {
         let Some(成果) = self.変換器.画面を描いて変換する(&mut 画面, || winit統合.take_egui_input(window))? else {
             return Ok(None);
         };
-        self.winit統合.handle_platform_output(window, 成果.OSへの出力);
+        self.winit統合.handle_platform_output(window, 成果.osへの出力);
         for 更新 in 成果.テクスチャの更新一覧 {
             更新.レンダラーへ反映する(レンダラー)?;
         }
-        Ok(Some(成果.UI描画データ))
+        Ok(Some(成果.ui描画データ))
     }
 
     /// このフレームのCPU側経過時間を記録し、更新後の移動平均(ミリ秒)を返す。

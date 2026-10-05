@@ -3,9 +3,9 @@
 //!
 //! 2つを別々の引数で受け取らないのは、重ねるものが増えるたびに描画データの組み立ての引数が伸びるためである。
 
-use super::UI描画の変換器の定義::UIへ描く画面;
 use super::game_screen::ゲーム画面の表示内容;
 use super::stats::開発UI統計;
+use super::ui描画の変換器の定義::UIへ描く画面;
 use super::{game_screen, panel, ゲームの計器の面};
 use crate::world_execution::contract::移動とカメラの計器;
 
@@ -63,7 +63,7 @@ impl UIへ描く画面 for 重ねる内容を描く画面<'_> {
         self.内容.重ねるものが無いか(self.開発パネルを表示するか)
     }
 
-    fn UIを描く(&mut self, ctx: &egui::Context) {
+    fn uiを描く(&mut self, ctx: &egui::Context) {
         self.内容.順に描く(ctx, self.開発パネルを表示するか, self.露出, self.ブレンド);
     }
 }
