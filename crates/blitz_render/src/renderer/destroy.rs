@@ -30,7 +30,7 @@ impl レンダラー {
         self.材質資源表.破棄する(作業環境);
     }
 
-    fn 任意資源を破棄する(&self) {
+    fn 任意資源を破棄する(&mut self) {
         let device = self.環境.device();
         if let Some(バッファ) = &self.読み戻しバッファ {
             バッファ.破棄する(device);
