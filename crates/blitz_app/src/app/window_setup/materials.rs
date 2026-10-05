@@ -4,6 +4,8 @@
 //! 位置で並べた引数とタプルの戻り値をやめるのは、どちらも取り違えを型が止められないためである。引数側は同じ
 //! `bool`が3つ並び、戻り値側は`Option`が2つ並んでいて、順序を入れ替えてもコンパイルが通っていた。
 
+use std::sync::Arc;
+
 use blitz_render::レンダラー;
 use winit::window::Window;
 
@@ -37,10 +39,9 @@ pub(in crate::app) struct 画面の作り方 {
 
 /// resumedで組み上げた一式。呼び出し元がアプリのフィールドへそのまま移す。
 ///
-/// 前提: レンダラーがウィンドウより先に破棄されることは`アプリ`のフィールド宣言順が保証する。この型は名前で
-/// 受け渡すだけであり、フィールドの並びに意味を持たせない。
+/// レンダラーはウィンドウの複製を自分で所有し、描画面を破棄した後に手放すため、この型のフィールドの並びは破棄の順に意味を持たない。
 pub(in crate::app) struct 起動時に組み上げた一式 {
-    pub(in crate::app) window: Window,
+    pub(in crate::app) window: Arc<Window>,
     pub(in crate::app) レンダラー: レンダラー,
     pub(in crate::app) 画面へ重ねるui: 画面へ重ねるUI,
     pub(in crate::app) アニメーション: Option<アニメーション再生>,

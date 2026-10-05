@@ -4,6 +4,8 @@
 //! 1つの型へまとめる。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」、グローバルCLAUDE.md「不在・未設定・使用不可」。
 
+use std::sync::Arc;
+
 use winit::event::WindowEvent;
 use winit::window::Window;
 
@@ -13,16 +15,16 @@ use crate::error::起動エラー;
 use crate::overlay_ui::stats::開発UI統計;
 use crate::overlay_ui::{画面へ重ねるUI, 画面へ重ねる内容};
 
-/// 注意: フィールドはこの宣言順を保つ。Rustは構造体フィールドを宣言順にDropするため、この順序が
-/// レンダラー破棄(surface等)をウィンドウ破棄より必ず先に行うことを保証する(レンダラーの生成前提を満たす)。
+/// レンダラーはウィンドウの複製を自分で所有し、描画面(サーフェス)を破棄した後に手放す。ウィンドウは最後の複製が捨てられたときに消えるため、フィールドの宣言順に依らず、描画面の破棄はウィンドウの破棄より先に起こる。
+/// 宣言順は、レンダラーを先に捨てる今の順のまま保つ。
 pub(in crate::app) struct 画面の据え付け {
     レンダラー: レンダラー,
     画面へ重ねるui: 画面へ重ねるUI,
-    window: Window,
+    window: Arc<Window>,
 }
 
 impl 画面の据え付け {
-    pub(in crate::app) fn 据える(レンダラー: レンダラー, 画面へ重ねるui: 画面へ重ねるUI, window: Window) -> Self {
+    pub(in crate::app) fn 据える(レンダラー: レンダラー, 画面へ重ねるui: 画面へ重ねるUI, window: Arc<Window>) -> Self {
         Self { レンダラー, 画面へ重ねるui, window }
     }
 

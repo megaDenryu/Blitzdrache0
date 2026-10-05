@@ -1,5 +1,5 @@
 //! Vulkanの能力そのものを表す不変ハンドルの束: ローダー・インスタンス・検証層のメッセンジャー・
-//! サーフェス・物理デバイス・論理デバイス・グラフィックスキュー・スワップチェーンローダー。
+//! ウインドウに結び付く描画面(サーフェスとそのウインドウのハンドルの元)・物理デバイス・論理デバイス・グラフィックスキュー・スワップチェーンローダー。
 //! どのハンドルも生成後に変更されず、破棄はvkDestroyDevice→vkDestroySurfaceKHR→メッセンジャー→
 //! vkDestroyInstanceという1つの順序制約を共有するため、その順序をこの型の内部に閉じる。
 //! 生成と環境を材料にする資源の生成は`create`、破棄は`destroy`、物理デバイスへの問い合わせは`physical_query`が担う。
@@ -26,8 +26,10 @@ use crate::error::レンダラーエラー;
 use crate::present_display::実表示計測状況;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::debug_messenger::デバッグメッセンジャー;
+use crate::vulkan::surface::ウインドウに結び付く描画面;
 use crate::vulkan::tracked_device::GPUデバイス;
 
+pub(crate) use destroy::論理デバイスから作った資源;
 pub(crate) use physical_query::物理デバイス問い合わせ;
 
 pub(crate) struct GPU環境 {
@@ -35,8 +37,7 @@ pub(crate) struct GPU環境 {
     entry: ash::Entry, // 注意: instance/deviceより先に破棄してはならない
     instance: ash::Instance,
     デバッグメッセンジャー: Option<デバッグメッセンジャー>,
-    surface_loader: ash::khr::surface::Instance,
-    surface: vk::SurfaceKHR,
+    描画面: ウインドウに結び付く描画面, // 注意: 破棄の後もこの環境の値が捨てられるまで、ウインドウのハンドルの元を持ち続ける
     physical_device: vk::PhysicalDevice,
     device: GPUデバイス,
     queue: vk::Queue,

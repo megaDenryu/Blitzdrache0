@@ -34,7 +34,7 @@ const 行一覧: [台帳の行; 27] = [
     台帳の行::構造体("vulkan/frame/record/cloth_passes.rs", "布ハンドル", 0, 11, 0),
     台帳の行::構造体("vulkan/frame/shadow_types.rs", "シャドウ描画入力", 0, 11, 0),
     台帳の行::構造体("vulkan/frame/types.rs", "ジオメトリ入力", 0, 14, 0),
-    台帳の行::構造体("vulkan/gpu_environment/mod.rs", "GPU環境", 4, 12, 13),
+    台帳の行::構造体("vulkan/gpu_environment/mod.rs", "GPU環境", 4, 11, 13),
     台帳の行::構造体("vulkan/temporal_reconstruction.rs", "時間再構成一式", 6, 7, 12),
 ];
 

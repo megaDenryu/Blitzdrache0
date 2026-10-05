@@ -8,8 +8,9 @@
 mod materials;
 mod window_create;
 
+use std::sync::Arc;
+
 use blitz_render::{ウィンドウ寸法, レンダラー};
-use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 use winit::event_loop::ActiveEventLoop;
 
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
@@ -21,7 +22,7 @@ use crate::error::起動エラー;
 use crate::hot_reload::ホットリローダー;
 use crate::overlay_ui::画面へ重ねるUI;
 
-/// ウィンドウを生成し、そのハンドルからレンダラー・開発用UIを生成する。
+/// ウィンドウを生成し、その複製をレンダラーへ渡して所有させ、レンダラー・開発用UIを生成する。
 pub(super) fn ウィンドウとレンダラーを作る(
     event_loop: &ActiveEventLoop,
     世界: &読み込む世界の材料<'_>,
@@ -29,9 +30,7 @@ pub(super) fn ウィンドウとレンダラーを作る(
     ホットリローダー: &mut ホットリローダー,
     世界実行: &mut crate::world_execution::世界実行,
 ) -> Result<起動時に組み上げた一式, 起動エラー> {
-    let window = window_create::ウィンドウを生成する(event_loop)?;
-    let 表示ハンドル = window.display_handle()?.as_raw();
-    let ウィンドウハンドル = window.window_handle()?.as_raw();
+    let window = Arc::new(window_create::ウィンドウを生成する(event_loop)?);
     let 物理寸法 = window.inner_size();
     let 寸法 = ウィンドウ寸法::生成する(物理寸法.width, 物理寸法.height);
     let 生成に渡す見え方 = &作り方.生成に渡す見え方;
@@ -56,8 +55,7 @@ pub(super) fn ウィンドウとレンダラーを作る(
     };
 
     let レンダラー = レンダラー::生成する(
-        表示ハンドル,
-        ウィンドウハンドル,
+        Arc::clone(&window),
         寸法,
         シェーダー束,
         描画入力.描画シーン,

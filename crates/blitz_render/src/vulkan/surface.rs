@@ -1,22 +1,46 @@
-//! ウィンドウとVulkanの接続点であるサーフェスの生成。
+//! ウインドウとVulkanの接続点であるサーフェスと、そのサーフェスを作ったウインドウのハンドルの元を1つに持つ型。
+//! サーフェスとハンドルの元は同時に生まれ、サーフェスを破棄した後にだけハンドルの元を手放すという順を持つため、同じ型に置く。
+//!
+//! 注意: `破棄する`はハンドルの元を手放さない。ハンドルの元は、この型の値が捨てられるときに手放される。この型を持つGPU環境は破棄の後に値ごと捨てられるため、ハンドルの元を手放すのは常にサーフェスの破棄より後になる。
+
+use std::sync::Arc;
 
 use ash::vk;
-use raw_window_handle::{RawDisplayHandle, RawWindowHandle};
+use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 
-use crate::error::レンダラーエラー;
+use crate::error::{レンダラーエラー, 生成要求不一致エラー};
+use crate::renderer::ウインドウのハンドルの元;
 
-/// サーフェスローダーとサーフェスハンドルを生成する。
-///
-/// 前提: `表示ハンドル` と `ウィンドウハンドル` の指すウィンドウは、戻り値の
-/// サーフェスより長生きすることを呼び出し元が保証する。
-pub(in crate::vulkan) fn 生成する(
-    entry: &ash::Entry, instance: &ash::Instance, 表示ハンドル: RawDisplayHandle, ウィンドウハンドル: RawWindowHandle
-) -> Result<(ash::khr::surface::Instance, vk::SurfaceKHR), レンダラーエラー> {
-    let loader = ash::khr::surface::Instance::new(entry, instance);
+pub(crate) struct ウインドウに結び付く描画面 {
+    読み込み係: ash::khr::surface::Instance,
+    サーフェス: vk::SurfaceKHR,
+    #[allow(dead_code)]
+    ハンドルの元: Arc<dyn ウインドウのハンドルの元>, // 注意: 読まれないが、サーフェスより長く保持し続けることに意味がある
+}
 
-    // 安全性: 表示ハンドル・ウィンドウハンドルの生存は呼び出し元(前提コメント参照)が
-    // 保証する。entry・instanceはこの呼び出しの直前に生成済みで有効。
-    let surface = unsafe { ash_window::create_surface(entry, instance, 表示ハンドル, ウィンドウハンドル, None)? };
+impl ウインドウに結び付く描画面 {
+    pub(in crate::vulkan) fn 生成する(entry: &ash::Entry, instance: &ash::Instance, ハンドルの元: Arc<dyn ウインドウのハンドルの元>) -> Result<Self, レンダラーエラー> {
+        let 表示ハンドル = ハンドルの元.display_handle().map_err(生成要求不一致エラー::ハンドルの取り出しの失敗から作る)?.as_raw();
+        let ウインドウハンドル = ハンドルの元.window_handle().map_err(生成要求不一致エラー::ハンドルの取り出しの失敗から作る)?.as_raw();
+        let 読み込み係 = ash::khr::surface::Instance::new(entry, instance);
+        // 安全性: 2つのハンドルの指すウインドウは、ハンドルの元が生きているあいだ生きている。ハンドルの元はこの型が所有し、サーフェスを破棄するまで手放さない(冒頭の注意)。entry・instanceは呼び出し元が直前に生成済みで有効。
+        let サーフェス = unsafe { ash_window::create_surface(entry, instance, 表示ハンドル, ウインドウハンドル, None)? };
+        Ok(Self {
+            読み込み係, サーフェス, ハンドルの元
+        })
+    }
 
-    Ok((loader, surface))
+    pub(crate) fn 読み込み係(&self) -> &ash::khr::surface::Instance {
+        &self.読み込み係
+    }
+
+    pub(crate) fn サーフェス(&self) -> vk::SurfaceKHR {
+        self.サーフェス
+    }
+
+    /// 前提: このサーフェスから作ったスワップチェーンは、呼び出し元がすべて破棄済みである。サーフェスの属するinstanceはまだ破棄していない。
+    pub(crate) fn 破棄する(&self) {
+        // 安全性: サーフェスはSelfが唯一の所有者で、作ったスワップチェーンの破棄は呼び出し元が済ませている(前提)。
+        unsafe { self.読み込み係.destroy_surface(self.サーフェス, None) };
+    }
 }

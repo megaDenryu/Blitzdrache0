@@ -9,8 +9,6 @@ pub(crate) enum 起動エラー {
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
     ウィンドウ生成失敗(#[from] winit::error::OsError),
-    #[error("ウィンドウハンドルの取得に失敗した: {0}")]
-    ハンドル取得失敗(#[from] raw_window_handle::HandleError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     #[error("クリアカラーの生成に失敗した: {0}")]
