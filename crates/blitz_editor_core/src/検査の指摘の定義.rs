@@ -29,7 +29,7 @@ impl 指摘の内容 {
     }
 
     /// 指摘の内容の文。
-    pub fn 文(&self) -> &str {
+    pub fn 本文(&self) -> &str {
         &self.0
     }
 }
@@ -37,7 +37,7 @@ impl 指摘の内容 {
 /// 是正方法とは、検査の指摘の破れを直すために読み手が次にする操作を述べる文のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 是正方法 {
-    文: String,
+    本文: String,
 }
 
 impl M不変データ for 是正方法 {}
@@ -46,12 +46,12 @@ impl M値オブジェクト for 是正方法 {}
 impl 是正方法 {
     /// 文を是正方法として包む。
     pub fn 生成する(文: String) -> Self {
-        Self { 文 }
+        Self { 本文: 文 }
     }
 
     /// 是正方法の文。
-    pub fn 文(&self) -> &str {
-        &self.文
+    pub fn 本文(&self) -> &str {
+        &self.本文
     }
 }
 
