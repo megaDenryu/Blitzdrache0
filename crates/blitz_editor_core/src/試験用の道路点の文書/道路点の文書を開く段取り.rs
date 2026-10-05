@@ -11,8 +11,19 @@ fn 試験の置き場(試験の名前: &str) -> PathBuf {
     std::env::temp_dir().join(format!("blitz_editor_core_{}_{試験の名前}", std::process::id()))
 }
 
+pub(super) fn 試験の保存先のパス(試験の名前: &str) -> PathBuf {
+    試験の置き場(試験の名前).join("道路点の文書.bin")
+}
+
 pub(super) fn 試験の保存先(試験の名前: &str) -> 保存先 {
-    保存先::生成する(試験の置き場(試験の名前).join("道路点の文書.bin"))
+    保存先::生成する(試験の保存先のパス(試験の名前))
+}
+
+// 保存先へ一時ファイル経由で書き込むときの一時ファイルのパス。
+pub(super) fn 試験の保存先の一時ファイルのパス(試験の名前: &str) -> PathBuf {
+    let mut パス = 試験の保存先のパス(試験の名前).into_os_string();
+    パス.push(blitz_atomic_file_write::一時ファイル経由の書き込み::公開前の一時ファイル接尾辞());
+    PathBuf::from(パス)
 }
 
 // 前の実行が残した置き場を消してから、点の無い文書をその試験の保存先で開く。
