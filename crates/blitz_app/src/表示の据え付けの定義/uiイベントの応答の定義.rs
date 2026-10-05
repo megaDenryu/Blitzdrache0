@@ -9,7 +9,7 @@ pub struct UIイベントの応答 {
 
 impl UIイベントの応答 {
     pub(super) fn eguiの応答から作る(応答: egui_winit::EventResponse) -> Self {
-        let 再描画の要求 = if 応答.repaint { 再描画の要求::直ちに描画する } else { 再描画の要求::要求なし };
+        let 再描画の要求 = if 応答.repaint { 再描画の要求::直ちに } else { 再描画の要求::要求なし };
         Self {
             消費したか: 応答.consumed, 再描画の要求
         }

@@ -1,53 +1,52 @@
-//! eguiの1回の実行から、レンダラーへ送るUI描画データとUIテクスチャの更新の列までを、ウインドウにもGPUにも触らずに作る変換器。
-//! winitから入力を取り出すこと・OSへの出力を反映すること・更新の列をレンダラーへ反映することは、呼び出し側(`UI描画の入力と変換`)が受け持つ。
-//! 境界をGPUの手前に置くのは、基準値の試験が本番と同じ変換を、固定した入力と固定した画面で通せるようにするためである。
-//! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断12」。
+//! GPUにもウインドウにも触れないeguiの描画変換。固定入力の試験も本番と同じ変換を通す。
 
-use super::mesh_convert;
-use super::texture_mirror::テクスチャミラー;
-use super::texture_sync::UIテクスチャの更新;
+use super::super::{再描画の要求, 画面の応答, 画面の描画失敗};
+use super::ui描画の変換の成果の定義::UI描画の変換の成果;
+use super::テクスチャミラーの定義::テクスチャミラー;
+use super::図形一覧の描画データへの変換;
 
-/// eguiの`Context`を受けて1回ぶんの画面を描く、呼び出し側が実装するトレイト。描くものが無いかの判定は呼び出し側が変換器を呼ぶ前に行う。
+/// 呼び出し側が画面を描き、操作と再描画の要求を返す契約。
 pub trait UIへ描く画面 {
-    /// eguiが1回の実行の中で複数回呼ぶことがあるため、呼ばれるたびに同じ画面を描く。
-    fn uiを描く(&mut self, コンテキスト: &egui::Context);
+    /// 画面から呼び出し側へ渡す操作の型。
+    type 操作;
+    /// eguiが複数回呼ぶ場合も編集値を持ち続け、最後の実行の応答を返す。
+    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作>;
 }
 
-pub(crate) struct UI描画の変換器 {
+/// eguiの入力からUI描画データと画像の更新を作るGPU不要の変換器。
+pub struct UI描画の変換器 {
     コンテキスト: egui::Context,
     ミラー: テクスチャミラー,
 }
 
-pub(crate) struct UI描画の変換の成果 {
-    pub(super) osへの出力: egui::PlatformOutput,
-    pub(super) テクスチャの更新一覧: Vec<UIテクスチャの更新>, // eguiの差分の並びのまま、登録を先に削除を後に並べる
-    pub(super) ui描画データ: blitz_render::UI描画データ,
-    pub(super) 再描画までの待ち時間: std::time::Duration, // eguiの約束のまま。Duration::MAXが要求なし、ゼロが直ちにを表す
-}
-
 impl UI描画の変換器 {
-    pub(super) fn eguiの本体を見る(&self) -> &egui::Context {
-        &self.コンテキスト
-    }
-
-    // フォントとテーマは、呼び出し側が渡す前の`コンテキスト`へ設定しておく。
-    pub(crate) fn 生成する(コンテキスト: egui::Context) -> Self {
+    /// フォントとテーマを呼び出し側が設定したContextを受け取る。
+    pub fn 生成する(コンテキスト: egui::Context) -> Self {
         Self {
             コンテキスト,
             ミラー: テクスチャミラー::生成する(),
         }
     }
 
-    // 入力を値で受けてeguiを1回実行する。描くものが無いフレームで入力を取り出さないことは、呼び出し側が変換器を呼ぶ前に判定して守る(判断34)。
-    pub(super) fn 画面を描いて変換する(&mut self, 画面: &mut (impl UIへ描く画面 + ?Sized), 入力: egui::RawInput) -> Result<UI描画の変換の成果, blitz_render::UIテクスチャ素材エラー> {
-        let 出力 = self.コンテキスト.run(入力, |コンテキスト| 画面.uiを描く(コンテキスト));
-        let テクスチャの更新一覧 = self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta)?;
+    /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。
+    pub fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画失敗<画面::操作>> {
+        let mut 応答 = None;
+        let 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.uiを描く(コンテキスト)));
+        // egui::Context::runは少なくとも1回画面を実行する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
+        let 応答 = 応答.unwrap_or_else(|| panic!("eguiが画面を実行しなかった"));
+        let eguiの要求 = 出力.viewport_output.get(&egui::ViewportId::ROOT).map_or(再描画の要求::要求なし, |出力| 再描画の要求::eguiの待ち時間から作る(出力.repaint_delay));
+        let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
+        let テクスチャの更新一覧 = match self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta) {
+            Ok(更新) => 更新,
+            Err(原因) => return Err(画面の描画失敗::生成する(応答, 原因.into())),
+        };
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);
         Ok(UI描画の変換の成果 {
-            再描画までの待ち時間: 出力.viewport_output.get(&egui::ViewportId::ROOT).map_or(std::time::Duration::MAX, |出力| 出力.repaint_delay),
             osへの出力: 出力.platform_output,
             テクスチャの更新一覧,
-            ui描画データ: mesh_convert::図形一覧をui描画データへ変換する(&図形一覧, 出力.pixels_per_point),
+            ui描画データ: 図形一覧の描画データへの変換::図形一覧をui描画データへ変換する(&図形一覧, 出力.pixels_per_point),
+            再描画の要求,
+            画面の応答: 応答,
         })
     }
 }

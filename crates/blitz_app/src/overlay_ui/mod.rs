@@ -13,14 +13,19 @@ mod ゲームの計器の面;
 #[cfg(test)]
 #[path = "ゲーム画面の変換の基準値の試験.rs"]
 mod ゲーム画面の変換の基準値の試験;
+#[path = "表示設定の定義.rs"]
+mod 表示設定の定義;
+#[path = "表示設定の操作の定義.rs"]
+mod 表示設定の操作の定義;
 
 pub(crate) mod stats;
 
 pub(crate) use game_screen::ゲーム画面の表示内容;
-pub(crate) use overlay_content::画面へ重ねる内容;
+pub(crate) use overlay_content::{画面へ重ねる内容, 開発パネルの表示内容};
+pub(crate) use 表示設定の定義::表示設定;
+pub(crate) use 表示設定の操作の定義::表示設定の操作;
 
-use crate::error::起動エラー;
-use crate::表示の据え付けの定義::{UIの描画成果, UI入力の扱い, 表示の据え付け};
+use crate::表示の据え付けの定義::UI入力の扱い;
 use frame_time::フレーム時間計測;
 
 pub(crate) struct 画面へ重ねるUI {
@@ -51,19 +56,6 @@ impl 画面へ重ねるUI {
     // 操作は共通入力層が確定するため、この判定は開発パネルの表示だけで決まる。
     pub(crate) fn ui入力の扱い(&self) -> UI入力の扱い {
         if self.開発パネルを表示するか { UI入力の扱い::渡す } else { UI入力の扱い::渡さない }
-    }
-
-    // このフレームぶんの画面を表示の据え付けへ渡し、egui実行と、メッシュ変換・UIテクスチャ反映までを行わせる。
-    // 重ねるものが1つも無いフレームは画面を渡さないため、表示の据え付けはeguiを実行せず、winitの入力も取り出さない(判断34)。
-    // `露出`・`ブレンド`はスライダーが書き換えるため可変参照で受ける(判断39・45)。
-    pub(crate) fn 描画データを作る(
-        &mut self, 表示: &mut 表示の据え付け, 内容: 画面へ重ねる内容, 露出: &mut blitz_appearance::露出倍率, ブレンド: &mut crate::cli::アニメーションのブレンド係数
-    ) -> Result<UIの描画成果, 起動エラー> {
-        if 内容.重ねるものが無いか(self.開発パネルを表示するか) {
-            return 表示.ui描画データを作る(None).map_err(crate::error::表示の据え付けエラーを起動エラーへ写す);
-        }
-        let mut 画面 = 内容.描く画面にする(self.開発パネルを表示するか, 露出, ブレンド);
-        表示.ui描画データを作る(Some(&mut 画面)).map_err(crate::error::表示の据え付けエラーを起動エラーへ写す)
     }
 
     // このフレームのCPU側経過時間を記録し、更新後の移動平均(ミリ秒)を返す。

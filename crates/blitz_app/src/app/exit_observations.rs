@@ -13,7 +13,6 @@ use blitz_render::レンダラー;
 
 use super::draw_bundle_ledger::描画束の終了時の観測;
 use super::report_requests::報告要求;
-use super::screen_installation::画面の据え付け;
 use super::streaming::ストリーミング要約;
 use super::time_of_day::天空の終了時の観測;
 use super::verification_observation::検収の観測の統計;
@@ -34,7 +33,7 @@ pub(crate) struct 終了時の観測一式<'a> {
 impl アプリ {
     /// 各束から観測を1回だけ集める。レンダラーの破棄より前に呼ぶ。
     pub(super) fn 終了時の観測一式を集める(&self) -> 終了時の観測一式<'_> {
-        let レンダラー = self.据え付け.as_ref().map(画面の据え付け::レンダラーを見る);
+        let レンダラー = self.据え付け.as_ref().map(|据え付け| 据え付け.表示を見る().レンダラーを見る());
         let 見送りフレーム数 = レンダラー.map_or(0, レンダラー::見送りフレーム数を取得する);
         終了時の観測一式 {
             報告要求: self.検収の起動設定.報告要求(),

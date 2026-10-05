@@ -1,7 +1,7 @@
 //! 変換器だけの試験が描く文字とスライダー。この画面は、ゲームのタイトル(`game_screen`)と開発パネル(`panel`)が固定の値で描くものと同じ文字・配置・値を、ゲームの型も起動引数の型も使わずに描く。
 //! 同じものを描くのは、表示の据え付けを切り出す前に取った基準値をそのまま使うためである。本番の画面を変えたときは、この画面も同じに直さないと、アプリの側の`ゲーム画面の変換の基準値の試験`との一致が崩れる。
 
-use super::super::ui描画の変換器の定義::UIへ描く画面;
+use super::super::super::{UIへ描く画面, 再描画の要求, 画面の応答};
 
 pub(super) struct 固定の文字とスライダー {
     左のスライダー値: f32,
@@ -17,7 +17,8 @@ impl 固定の文字とスライダー {
 }
 
 impl UIへ描く画面 for 固定の文字とスライダー {
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) {
+    type 操作 = ();
+    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         固定の文字を描く(コンテキスト);
         egui::Window::new("Blitzdrache0 dev").resizable(false).show(コンテキスト, |ui| {
             ui.label("frame interval: 16.500 ms (vsync待ち込み。60Hzなら約16.7msが正常)");
@@ -30,6 +31,7 @@ impl UIへ描く画面 for 固定の文字とスライダー {
             ui.label("GPU time per pass (moving average):");
             ui.label("  (not available on this device)");
         });
+        画面の応答::生成する(Vec::new(), 再描画の要求::要求なし)
     }
 }
 

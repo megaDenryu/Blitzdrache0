@@ -78,6 +78,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 17] = [
         "blitz_app",
         &[
             "blitz_appearance",
+            "blitz_design", // UIの画像の位置と部分更新を不変の引数データとして宣言するために許す
             "blitz_engine",
             "blitz_game",
             "blitz_math",
