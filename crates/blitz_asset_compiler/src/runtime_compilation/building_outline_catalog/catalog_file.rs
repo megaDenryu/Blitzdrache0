@@ -29,7 +29,7 @@ impl 建物外形カタログのファイル {
             std::fs::create_dir_all(親).map_err(|原因| self.書き込みエラー(原因))?;
         }
         let 内容 = 整形済みのバイト列を作る(カタログ)?;
-        blitz_atomic_file_write::一時ファイル経由の書き込み::生成する(blitz_atomic_file_write::親のディレクトリの扱い::作らない)
+        blitz_atomic_file_write::一時ファイル経由の書き込み::親のディレクトリを作らない書き込み
             .書き込む(&self.パス, &内容)
             .map_err(|原因| self.書き込みエラー(原因))
     }

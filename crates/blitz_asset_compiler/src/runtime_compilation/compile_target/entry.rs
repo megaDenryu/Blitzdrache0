@@ -37,7 +37,7 @@ impl コンパイル対象 {
 
     /// この対象の生成物をファイルへ書く唯一の口。書いた先の名前を返すのは、カタログが実行時パスとして持つためである。
     pub(crate) fn 生成物を書き出す(&self, バイト列: &[u8]) -> Result<PathBuf, crate::実行時アセットのコンパイルエラー> {
-        blitz_atomic_file_write::一時ファイル経由の書き込み::生成する(blitz_atomic_file_write::親のディレクトリの扱い::作らない)
+        blitz_atomic_file_write::一時ファイル経由の書き込み::親のディレクトリを作らない書き込み
             .書き込む(&self.出力パス, バイト列)
             .map_err(|誤り| crate::実行時アセットのコンパイルエラー::入出力に失敗(format!("{}を書き出せない: {誤り}", self.出力パス.display())))?;
         let ファイル名 = self.出力パス.file_name().ok_or_else(|| crate::実行時アセットのコンパイルエラー::ソースが不正("生成物のファイル名が無い"))?;
