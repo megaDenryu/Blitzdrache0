@@ -86,7 +86,7 @@ impl レンダラーの作り方 {
         let 粒子の処理位置 = 粒子.as_ref().map(|_| フレームの処理位置::粒子);
         フレーム構成が素材の要る処理位置を持つか検査する(&条件.フレーム構成(), 粒子の処理位置)?;
         let コア = core_setup::コア資源を組み立てる(self.ハンドルの元, self.寸法, 実表示計測要求)?;
-        let 資源の生成結果 = generate_resources::組み立てる(generate_resources::生成要求 {
+        let 資源の生成結果 = generate_resources::フレーム資源を組み立てる(generate_resources::生成要求 {
             環境: &コア.環境,
             提示: &コア.提示,
             シェーダー: &self.シェーダー,

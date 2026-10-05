@@ -47,7 +47,7 @@ pub(super) fn 生成する(要求: 生成要求<'_>) -> Result<描画段階資�
             return Err(誤り);
         }
     };
-    let 任意 = match optional_stages::組み立てる(&要求) {
+    let 任意 = match optional_stages::任意段階の資源を組み立てる(&要求) {
         Ok(値) => 値,
         Err(誤り) => {
             点光源の影.破棄する(要求.確保係.論理デバイス());

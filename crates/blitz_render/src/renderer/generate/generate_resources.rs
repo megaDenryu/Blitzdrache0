@@ -20,7 +20,7 @@ use post_process_resources::描画先構成;
 
 pub(in crate::renderer::generate) use request::生成要求;
 
-pub(super) fn 組み立てる(要求: 生成要求<'_>) -> Result<フレーム資源, レンダラーエラー> {
+pub(super) fn フレーム資源を組み立てる(要求: 生成要求<'_>) -> Result<フレーム資源, レンダラーエラー> {
     let 条件 = 要求.生成条件;
     let 描画先 = 描画先構成::決める(条件.フレーム構成());
     let シーンカラー形式 = 描画先.シーンカラー形式(要求.提示.画像形式());
