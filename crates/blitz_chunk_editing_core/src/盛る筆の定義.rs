@@ -27,7 +27,9 @@ impl 筆の半径 {
 
 /// 一回に盛る高さとは、盛る筆が1つの通過点で筆の中心の格子点へ足す高さのことであり、有限値である。負なら削る。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 一回に盛る高さ(メートル);
+pub struct 一回に盛る高さ {
+    高さ: メートル,
+}
 
 impl M不変データ for 一回に盛る高さ {}
 impl M値オブジェクト for 一回に盛る高さ {}
@@ -38,12 +40,12 @@ impl 一回に盛る高さ {
         if !高さ.値().is_finite() {
             return Err(盛る筆の失敗::盛る高さが有限値でない { 高さ });
         }
-        Ok(Self(高さ))
+        Ok(Self { 高さ })
     }
 
     /// 盛る高さ。
     pub fn 高さ(&self) -> メートル {
-        self.0
+        self.高さ
     }
 }
 

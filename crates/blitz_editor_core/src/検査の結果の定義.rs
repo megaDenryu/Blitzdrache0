@@ -7,7 +7,9 @@ use crate::{検査の指摘, 重大度};
 
 /// 検査した件数とは、検査が見た項目(格子点・道路点など、数え方は道具が決める)の件数のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 検査した件数(usize);
+pub struct 検査した件数 {
+    件数: usize,
+}
 
 impl M不変データ for 検査した件数 {}
 impl M値オブジェクト for 検査した件数 {}
@@ -15,12 +17,12 @@ impl M値オブジェクト for 検査した件数 {}
 impl 検査した件数 {
     /// 件数を包む。
     pub fn 生成する(件数: usize) -> Self {
-        Self(件数)
+        Self { 件数 }
     }
 
     /// 件数の値。
     pub fn 値(&self) -> usize {
-        self.0
+        self.件数
     }
 }
 

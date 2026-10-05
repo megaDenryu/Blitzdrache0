@@ -1,4 +1,5 @@
 //! 試験用の利用者の試験が共有する段取り。試験ごとに別の保存先を、プロセスの番号を名前に入れてOSの一時ディレクトリの下に置く。
+#![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
 use std::path::PathBuf;
