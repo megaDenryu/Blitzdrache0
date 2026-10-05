@@ -4,7 +4,7 @@
 use blitz_appearance::露出倍率;
 use blitz_game::ゲームの進行段階;
 
-use super::super::UI描画の変換器::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器};
+use super::super::UI描画の変換器の定義::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器};
 use super::super::game_screen::ゲーム画面の表示内容;
 use super::super::overlay_content::画面へ重ねる内容;
 use super::super::stats::開発UI統計;

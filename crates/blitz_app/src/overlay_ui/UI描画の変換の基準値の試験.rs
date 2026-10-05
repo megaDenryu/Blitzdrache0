@@ -14,7 +14,7 @@ mod 基準値;
 #[path = "UI描画の変換の基準値の試験/成果の指紋.rs"]
 mod 成果の指紋;
 
-use super::UI描画の変換器::{UI描画の変換の成果, UI描画の変換器};
+use super::UI描画の変換器の定義::{UI描画の変換の成果, UI描画の変換器};
 use super::overlay_content::画面へ重ねる内容;
 use super::texture_id_map;
 use super::texture_sync::UIテクスチャの更新;

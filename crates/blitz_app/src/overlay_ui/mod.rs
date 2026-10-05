@@ -6,8 +6,8 @@
 #[cfg(test)]
 #[path = "UI描画の変換の基準値の試験.rs"]
 mod UI描画の変換の基準値の試験;
-#[path = "UI描画の変換器.rs"]
-mod UI描画の変換器;
+#[path = "UI描画の変換器の定義.rs"]
+mod UI描画の変換器の定義;
 mod font_setup;
 mod frame_time;
 mod game_screen;
@@ -30,7 +30,7 @@ use winit::event::WindowEvent;
 use winit::window::Window;
 
 use crate::error::起動エラー;
-use UI描画の変換器::UI描画の変換器;
+use UI描画の変換器の定義::UI描画の変換器;
 use frame_time::フレーム時間計測;
 
 pub(crate) struct 画面へ重ねるUI {

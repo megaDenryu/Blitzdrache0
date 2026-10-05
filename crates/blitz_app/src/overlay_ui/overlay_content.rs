@@ -3,7 +3,7 @@
 //!
 //! 2つを別々の引数で受け取らないのは、重ねるものが増えるたびに描画データの組み立ての引数が伸びるためである。
 
-use super::UI描画の変換器::UIへ描く画面;
+use super::UI描画の変換器の定義::UIへ描く画面;
 use super::game_screen::ゲーム画面の表示内容;
 use super::stats::開発UI統計;
 use super::{game_screen, panel, ゲームの計器の面};
