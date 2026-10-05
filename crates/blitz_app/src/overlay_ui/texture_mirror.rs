@@ -60,7 +60,7 @@ impl テクスチャミラー {
         let mut 更新の列 = Vec::with_capacity(差分.set.len() + 差分.free.len());
         for (id, パッチ) in &差分.set {
             let (幅, 高さ, rgba8) = self.反映して全体を得る(*id, パッチ);
-            let 素材 = blitz_render::UIテクスチャ素材::生成する(usize要素をu32へ変換する(幅), usize要素をu32へ変換する(高さ), rgba8)?;
+            let 素材 = blitz_render::UIテクスチャ素材::生成する(画像の寸法をテクスチャ素材の寸法へ変換する(幅), 画像の寸法をテクスチャ素材の寸法へ変換する(高さ), rgba8)?;
             更新の列.push(UIテクスチャの更新::登録(texture_id_map::eguiのテクスチャidをuiテクスチャidへ変換する(*id), 素材));
         }
         for id in &差分.free {
@@ -72,7 +72,7 @@ impl テクスチャミラー {
 }
 
 /// テクスチャ寸法(egui由来、実運用でu32に収まる)をu32へ変換する。
-fn usize要素をu32へ変換する(値: usize) -> u32 {
+fn 画像の寸法をテクスチャ素材の寸法へ変換する(値: usize) -> u32 {
     u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャ寸法がu32に収まらない: {値}"))
 }
 

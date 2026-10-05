@@ -18,8 +18,15 @@ mod texture_sync;
 mod ui描画の変換の基準値の試験;
 #[path = "ui描画の変換器の定義.rs"]
 mod ui描画の変換器の定義;
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+#[path = "ui描画の試験の共通.rs"]
+mod ui描画の試験の共通;
 #[path = "ゲームの計器の面.rs"]
 mod ゲームの計器の面;
+#[cfg(test)]
+#[path = "ゲーム画面の変換の基準値の試験.rs"]
+mod ゲーム画面の変換の基準値の試験;
 
 pub(crate) mod stats;
 
@@ -31,6 +38,7 @@ use winit::window::Window;
 
 use crate::error::起動エラー;
 use frame_time::フレーム時間計測;
+use texture_sync::UIテクスチャの更新;
 use ui描画の変換器の定義::UI描画の変換器;
 
 pub(crate) struct 画面へ重ねるUI {
@@ -73,7 +81,7 @@ impl 画面へ重ねるUI {
     }
 
     /// このフレームぶんのegui実行と、メッシュ変換・UIテクスチャ反映までを行う。
-    /// 重ねるものが1つも無いフレームはeguiを実行せず、winitの入力も取り出さずに`None`を返す(判断34)。
+    /// 重ねるものが1つも無いフレームはeguiを実行せず、winitの入力も取り出さずに`None`を返す(判断34)。この判定は入力を取り出す前に行う。
     /// `露出`・`ブレンド`はスライダーが書き換えるため可変参照で受ける(判断39・45)。
     pub(crate) fn 描画データを作る(
         &mut self,
@@ -83,14 +91,15 @@ impl 画面へ重ねるUI {
         露出: &mut blitz_appearance::露出倍率,
         ブレンド: &mut crate::cli::アニメーションのブレンド係数,
     ) -> Result<Option<blitz_render::UI描画データ>, 起動エラー> {
-        let mut 画面 = 内容.描く画面にする(self.開発パネルを表示するか, 露出, ブレンド);
-        let winit統合 = &mut self.winit統合;
-        let Some(成果) = self.変換器.画面を描いて変換する(&mut 画面, || winit統合.take_egui_input(window))? else {
+        if 内容.重ねるものが無いか(self.開発パネルを表示するか) {
             return Ok(None);
-        };
+        }
+        let mut 画面 = 内容.描く画面にする(self.開発パネルを表示するか, 露出, ブレンド);
+        let 入力 = self.winit統合.take_egui_input(window);
+        let 成果 = self.変換器.画面を描いて変換する(&mut 画面, 入力)?;
         self.winit統合.handle_platform_output(window, 成果.osへの出力);
         for 更新 in 成果.テクスチャの更新一覧 {
-            更新.レンダラーへ反映する(レンダラー)?;
+            テクスチャの更新をレンダラーへ反映する(更新, レンダラー)?;
         }
         Ok(Some(成果.ui描画データ))
     }
@@ -98,5 +107,16 @@ impl 画面へ重ねるUI {
     /// このフレームのCPU側経過時間を記録し、更新後の移動平均(ミリ秒)を返す。
     pub(crate) fn フレーム時間を記録する(&mut self) -> f64 {
         self.フレーム時間.記録する()
+    }
+}
+
+// 変換器はGPUに触らないため、変換器が作った更新の列をレンダラーへ反映するのはこの呼び出し側だけである。
+fn テクスチャの更新をレンダラーへ反映する(更新: UIテクスチャの更新, レンダラー: &mut blitz_render::レンダラー) -> Result<(), blitz_render::レンダラーエラー> {
+    match 更新 {
+        UIテクスチャの更新::登録(識別子, 素材) => レンダラー.uiテクスチャを登録する(識別子, 素材),
+        UIテクスチャの更新::削除(識別子) => {
+            レンダラー.uiテクスチャを削除する(識別子);
+            Ok(())
+        }
     }
 }

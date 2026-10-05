@@ -7,10 +7,8 @@ use super::mesh_convert;
 use super::texture_mirror::テクスチャミラー;
 use super::texture_sync::UIテクスチャの更新;
 
-/// eguiの`Context`を受けて1回ぶんの画面を描く、呼び出し側が実装するトレイト。
+/// eguiの`Context`を受けて1回ぶんの画面を描く、呼び出し側が実装するトレイト。描くものが無いかの判定は呼び出し側が変換器を呼ぶ前に行う。
 pub(super) trait UIへ描く画面 {
-    /// 真なら、変換器はeguiを1度も実行しない(判断34)。
-    fn 描くものが無いか(&self) -> bool;
     /// eguiが1回の実行の中で複数回呼ぶことがあるため、呼ばれるたびに同じ画面を描く。
     fn uiを描く(&mut self, コンテキスト: &egui::Context);
 }
@@ -35,19 +33,15 @@ impl UI描画の変換器 {
         }
     }
 
-    /// 描くものが無い画面ではeguiを実行せず、`入力を取り出す`も呼ばずに`None`を返す。
-    /// 入力を値でなく取り出す関数で受けるのは、描くものが無いフレームにwinitが溜めた入力を取り出させないためである。
-    pub(super) fn 画面を描いて変換する(&mut self, 画面: &mut impl UIへ描く画面, 入力を取り出す: impl FnOnce() -> egui::RawInput) -> Result<Option<UI描画の変換の成果>, blitz_render::UIテクスチャ素材エラー> {
-        if 画面.描くものが無いか() {
-            return Ok(None);
-        }
-        let 出力 = self.コンテキスト.run(入力を取り出す(), |コンテキスト| 画面.uiを描く(コンテキスト));
+    /// 入力を値で受けてeguiを1回実行する。描くものが無いフレームで入力を取り出さないことは、呼び出し側が変換器を呼ぶ前に判定して守る(判断34)。
+    pub(super) fn 画面を描いて変換する(&mut self, 画面: &mut impl UIへ描く画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果, blitz_render::UIテクスチャ素材エラー> {
+        let 出力 = self.コンテキスト.run(入力, |コンテキスト| 画面.uiを描く(コンテキスト));
         let テクスチャの更新一覧 = self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta)?;
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);
-        Ok(Some(UI描画の変換の成果 {
+        Ok(UI描画の変換の成果 {
             osへの出力: 出力.platform_output,
             テクスチャの更新一覧,
             ui描画データ: mesh_convert::図形一覧をui描画データへ変換する(&図形一覧, 出力.pixels_per_point),
-        }))
+        })
     }
 }
