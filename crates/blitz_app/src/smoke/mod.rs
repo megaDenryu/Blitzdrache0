@@ -10,12 +10,15 @@ mod pixel_judgment;
 mod plan;
 mod verification_plan;
 mod world_plan;
+#[path = "布の付け外しの期待の定義.rs"]
+mod 布の付け外しの期待の定義;
 #[path = "載せ直す束へのスキンと布の定義.rs"]
 mod 載せ直す束へのスキンと布の定義;
 
 pub(crate) use action_demand::求められた描画束の操作;
 pub(crate) use execution::スモーク実行;
 pub(crate) use pixel_judgment::{アニメーション差分を判定する, ピクセルを判定する};
+pub(crate) use 布の付け外しの期待の定義::布の付け外しの期待;
 pub(crate) use 載せ直す束へのスキンと布の定義::載せ直す束へのスキンと布;
 
 /// 描画機会の番号に応じて、このフレームで行う自己操作・検証を表す。
