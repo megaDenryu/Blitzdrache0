@@ -29,7 +29,9 @@ impl 建物外形カタログのファイル {
             std::fs::create_dir_all(親).map_err(|原因| self.書き込みエラー(原因))?;
         }
         let 内容 = 整形済みのバイト列を作る(カタログ)?;
-        crate::atomic_file_write::一時ファイル経由で書き込む(&self.パス, &内容).map_err(|原因| self.書き込みエラー(原因))
+        blitz_atomic_file_write::一時ファイル経由の書き込み::生成する(blitz_atomic_file_write::親のディレクトリの扱い::作らない)
+            .書き込む(&self.パス, &内容)
+            .map_err(|原因| self.書き込みエラー(原因))
     }
 
     fn 書き込みエラー(&self, 原因: std::io::Error) -> 建物外形カタログエラー {

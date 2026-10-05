@@ -2,7 +2,6 @@
 //! 統合テストがルーターを直接組み立てて使えるよう、状態とルーター構築だけを公開する。
 #![forbid(unsafe_code)]
 
-mod atomic_file_write;
 mod bake_editor_world;
 mod building_grid_store;
 mod chunk_height_supply;

@@ -21,7 +21,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -29,6 +29,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_appearance` | 見え方の描画入力の組み立て(裁定待ちの語)。空・大気・遠方環境・照明と露出の方式・視点の毎フレームの描画入力と、その継続状態(時刻・焼き直しの判断・視点の履歴)を作る。ゲームとエディターが共有する | unsafe禁止。blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない |
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
+| `crates/blitz_atomic_file_write` | アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。blitz_engine・資産のコンパイラ・editor_server が使う | unsafe禁止。依存ゼロ |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |

@@ -1,0 +1,7 @@
+[package]
+name = "blitz_atomic_file_write"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true

@@ -58,7 +58,9 @@ impl 建物の格子のファイル {
         if let Some(親) = self.パス.parent() {
             std::fs::create_dir_all(親).map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))?;
         }
-        crate::atomic_file_write::一時ファイル経由で書き込む(&self.パス, &バイト列).map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))
+        blitz_atomic_file_write::一時ファイル経由の書き込み::生成する(blitz_atomic_file_write::親のディレクトリの扱い::作らない)
+            .書き込む(&self.パス, &バイト列)
+            .map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))
     }
 
     fn パスの文字列(&self) -> String {

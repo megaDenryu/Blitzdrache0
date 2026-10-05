@@ -224,6 +224,7 @@ name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
  "blitz_assembly",
+ "blitz_atomic_file_write",
  "blitz_collision",
  "blitz_engine",
  "blitz_math",
@@ -234,6 +235,10 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.19",
 ]
+
+[[package]]
+name = "blitz_atomic_file_write"
+version = "0.1.0"
 
 [[package]]
 name = "blitz_collision"
@@ -265,6 +270,7 @@ dependencies = [
 name = "blitz_engine"
 version = "0.1.0"
 dependencies = [
+ "blitz_atomic_file_write",
  "blitz_collision",
  "blitz_math",
  "blitz_render",
@@ -647,6 +653,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "blitz_asset_compiler",
+ "blitz_atomic_file_write",
  "blitz_engine",
  "serde",
  "serde_json",

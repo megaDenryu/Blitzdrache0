@@ -7,7 +7,8 @@ impl 実行時アセットの公開完了印 {
         "generation_ledger.txt"
     }
 
+    // 接尾辞の正本はアトミック書き込みのクレートが持ち、書き手が付けた接尾辞と監視側が読む接尾辞を1つに保つ。
     pub const fn 公開前の一時ファイル接尾辞() -> &'static str {
-        ".tmp"
+        blitz_atomic_file_write::一時ファイル経由の書き込み::公開前の一時ファイル接尾辞()
     }
 }

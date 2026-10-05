@@ -45,6 +45,8 @@
 //! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
 //! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
 //! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
+//! blitz_atomic_file_write はアトミック書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。blitz_engine は公開完了印の接尾辞をここから返すために、
+//! 資産のコンパイラと editor_server は書き込みの写しを持たないために依存する(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」)。
 //! 共有の層のクレートは、下の `共有の層` の宣言で名指す。名指したクレートの行が blitz_app の行に含まれることは、その宣言が機械で確かめる。
 //! 表示の据え付けのクレートのように共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
 
@@ -56,16 +58,29 @@ pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whi
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 17] = [
+pub(super) const 白リスト: [(&str, &[&str]); 18] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
     ("blitz_collision", &["blitz_math", "thiserror"]), // 衝突数学層。世界もチャンクもアセットもGPUも知らない
-    ("blitz_engine", &["blitz_collision", "blitz_math", "blitz_render", "thiserror"]),
+    ("blitz_atomic_file_write", &[]),                  // アトミック書き込みの正本。依存ゼロ
+    ("blitz_engine", &["blitz_atomic_file_write", "blitz_collision", "blitz_math", "blitz_render", "thiserror"]),
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]), // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     (
         "blitz_asset_compiler",
-        &["blitz_assembly", "blitz_collision", "blitz_engine", "blitz_math", "gltf", "image", "rayon", "serde", "serde_json", "thiserror"],
+        &[
+            "blitz_assembly",
+            "blitz_atomic_file_write",
+            "blitz_collision",
+            "blitz_engine",
+            "blitz_math",
+            "gltf",
+            "image",
+            "rayon",
+            "serde",
+            "serde_json",
+            "thiserror",
+        ],
     ),
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math"]),
     ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),     // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
@@ -92,5 +107,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 17] = [
         ],
     ),
     ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
-    ("editor_server", &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_engine"]),
+    (
+        "editor_server",
+        &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_atomic_file_write", "blitz_engine"],
+    ),
 ];
