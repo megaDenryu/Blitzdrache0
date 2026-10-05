@@ -8,7 +8,7 @@ use super::super::{区画の一覧, 台帳の行};
 
 const モジュールの根: &str = "crates/blitz_render/src";
 
-const 行一覧: [台帳の行; 27] = [
+const 行一覧: [台帳の行; 26] = [
     台帳の行::構造体("cloth_material.rs", "布素材", 1, 16, 1),
     台帳の行::列挙("cloth_material/error.rs", "布素材エラー", 0, 29, 0),
     台帳の行::構造体("cloth_material/material_input.rs", "布素材の材料", 0, 12, 0),
@@ -18,7 +18,6 @@ const 行一覧: [台帳の行; 27] = [
     台帳の行::構造体("renderer/draw_stage_resources.rs", "描画段階資源", 7, 7, 20),
     台帳の行::構造体("renderer/generate/frame_resources.rs", "フレーム資源", 0, 19, 0),
     台帳の行::構造体("renderer/generate/generate_resources/bundle.rs", "段別資源", 0, 12, 0),
-    台帳の行::構造体("renderer/generate/generate_resources/request.rs", "生成要求", 0, 15, 0),
     台帳の行::構造体("renderer/mod.rs", "レンダラー", 38, 29, 88),
     台帳の行::構造体("renderer/optional_frame_inputs.rs", "任意入力の材料", 1, 12, 1),
     台帳の行::構造体("renderer/scene_draw_resources.rs", "シーン描画資源", 7, 8, 13),

@@ -6,6 +6,7 @@
 //! 注意: スキンと布は、描画シーン素材の先頭の描画対象へ付く。どの描画対象へ付けるかを指定できないのは、今のレンダラーの制約である。
 
 use crate::cloth_material::布素材;
+use crate::frame_composition::フレームの処理位置;
 use crate::render_scene_material::描画シーン素材;
 use crate::skin_mesh::スキンメッシュ素材;
 
@@ -32,5 +33,12 @@ impl 起動時に載せる描画シーン {
 
     pub(super) fn 布(&self) -> Option<&布素材> {
         self.布.as_ref()
+    }
+
+    /// 渡したスキンと布の素材が実行に要るフレームの処理位置。付けない素材の処理位置は含めない。
+    pub(super) fn 素材が要る処理位置(&self) -> impl Iterator<Item = フレームの処理位置> + use<> {
+        let スキン = self.スキン.as_ref().map(|_| フレームの処理位置::スキニング);
+        let 布 = self.布.as_ref().map(|_| フレームの処理位置::布シミュレーション);
+        スキン.into_iter().chain(布)
     }
 }
