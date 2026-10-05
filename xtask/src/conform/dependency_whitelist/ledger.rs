@@ -55,6 +55,7 @@
 //! 共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
 //! blitz_display は表示の据え付けのクレート(裁定待ちの語)であり、表示の据え付けと埋め込みシェーダーの組み立ての2つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
 //! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
+//! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -103,7 +104,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 21] = [
         &[
             "blitz_appearance",
             "blitz_atomic_file_write", // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
-            "blitz_design",            // 共有の層のblitz_displayがUIの画像の位置と部分更新を不変の引数データとして宣言するため、この行にも要る
+            "blitz_design",            // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
             "blitz_display",
             "blitz_engine",
             "blitz_game",
