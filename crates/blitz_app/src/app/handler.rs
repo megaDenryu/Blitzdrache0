@@ -18,7 +18,11 @@ impl ApplicationHandler for アプリ {
         self.起動時に組み上げて据える(event_loop);
     }
 
-    fn window_event(&mut self, event_loop: &ActiveEventLoop, _window_id: WindowId, event: WindowEvent) {
+    fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
+        // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らないため、今は届かない。
+        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.ウィンドウの識別子() != window_id) {
+            return;
+        }
         let egui消費済みか = self.据え付け.as_mut().is_some_and(|据え付け| 据え付け.uiがwinitイベントを消費したか(&event));
         self.f3押下を確認する(&event);
 

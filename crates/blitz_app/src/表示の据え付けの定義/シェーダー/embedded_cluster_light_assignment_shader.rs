@@ -5,8 +5,8 @@
 use blitz_render::コンピュートシェーダー;
 use blitz_shader_spirv::クラスタ選別;
 
-use crate::error::起動エラー;
+use super::super::表示の据え付けエラー;
 
-pub(crate) fn 埋め込みクラスタ選別シェーダーを生成する() -> Result<コンピュートシェーダー, 起動エラー> {
+pub(crate) fn 埋め込みクラスタ選別シェーダーを生成する() -> Result<コンピュートシェーダー, 表示の据え付けエラー> {
     super::埋め込みシェーダーの組み立て::コンピュートシェーダーを生成する(&クラスタ選別::選別SPIRV)
 }

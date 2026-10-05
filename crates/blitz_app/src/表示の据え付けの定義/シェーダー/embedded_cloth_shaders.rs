@@ -5,9 +5,9 @@
 use blitz_render::布シェーダー一式;
 use blitz_shader_spirv::布;
 
-use crate::error::起動エラー;
+use super::super::表示の据え付けエラー;
 
-pub(crate) fn 埋め込み布シェーダーを生成する() -> Result<布シェーダー一式, 起動エラー> {
+pub(crate) fn 埋め込み布シェーダーを生成する() -> Result<布シェーダー一式, 表示の据え付けエラー> {
     Ok(布シェーダー一式 {
         介入: super::埋め込みシェーダーの組み立て::コンピュートシェーダーを生成する(&布::介入SPIRV)?,
         積分: super::埋め込みシェーダーの組み立て::コンピュートシェーダーを生成する(&布::積分SPIRV)?,

@@ -10,15 +10,15 @@
 use blitz_render::{シェーダー一式, 空シェーダー};
 use blitz_shader_spirv::空;
 
-use crate::error::起動エラー;
+use super::super::表示の据え付けエラー;
 
-pub(crate) fn 埋め込み空シェーダーを生成する() -> Result<空シェーダー, 起動エラー> {
+pub(crate) fn 埋め込み空シェーダーを生成する() -> Result<空シェーダー, 表示の据え付けエラー> {
     Ok(空シェーダー {
         放射輝度: 画素段からシェーダー一式を生成する(&空::空画素段SPIRV)?,
         空中遠近合成: 画素段からシェーダー一式を生成する(&空::空中遠近合成画素段SPIRV)?,
     })
 }
 
-fn 画素段からシェーダー一式を生成する(画素段: &blitz_shader_spirv::画素段のSPIRV) -> Result<シェーダー一式, 起動エラー> {
+fn 画素段からシェーダー一式を生成する(画素段: &blitz_shader_spirv::画素段のSPIRV) -> Result<シェーダー一式, 表示の据え付けエラー> {
     super::埋め込みシェーダーの組み立て::シェーダー一式を生成する(&空::空頂点SPIRV, 画素段)
 }

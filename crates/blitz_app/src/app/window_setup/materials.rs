@@ -4,11 +4,6 @@
 //! 位置で並べた引数とタプルの戻り値をやめるのは、どちらも取り違えを型が止められないためである。引数側は同じ
 //! `bool`が3つ並び、戻り値側は`Option`が2つ並んでいて、順序を入れ替えてもコンパイルが通っていた。
 
-use std::sync::Arc;
-
-use blitz_render::レンダラー;
-use winit::window::Window;
-
 use super::super::animation_state::アニメーション再生;
 use super::super::cloth_reference::布の参照比較;
 use super::super::cloth_setup::布プリセット;
@@ -16,6 +11,7 @@ use super::super::scene_load;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
+use crate::表示の据え付けの定義::表示の据え付け;
 
 /// 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。
 pub(in crate::app) struct 読み込む世界の材料<'材料> {
@@ -38,10 +34,9 @@ pub(in crate::app) struct 画面の作り方 {
 
 /// resumedで組み上げた一式。呼び出し元がアプリのフィールドへそのまま移す。
 ///
-/// レンダラーはウィンドウの複製を自分で所有し、描画面を破棄した後に手放すため、この型のフィールドの並びは破棄の順に意味を持たない。
+/// 表示の据え付けのレンダラーはウィンドウの複製を自分で所有し、描画面を破棄した後に手放すため、この型のフィールドの並びは破棄の順に意味を持たない。
 pub(in crate::app) struct 起動時に組み上げた一式 {
-    pub(in crate::app) window: Arc<Window>,
-    pub(in crate::app) レンダラー: レンダラー,
+    pub(in crate::app) 表示: 表示の据え付け,
     pub(in crate::app) 画面へ重ねるui: 画面へ重ねるUI,
     pub(in crate::app) アニメーション: Option<アニメーション再生>,
     pub(in crate::app) 布プリセット: Option<布プリセット>,

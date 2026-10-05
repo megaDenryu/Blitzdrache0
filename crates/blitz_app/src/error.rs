@@ -2,6 +2,10 @@
 
 use thiserror::Error;
 
+#[path = "error/表示の据え付けエラーからの変換.rs"]
+mod 表示の据え付けエラーからの変換;
+pub(crate) use 表示の据え付けエラーからの変換::表示の据え付けエラーを起動エラーへ写す;
+
 /// 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
 pub(crate) enum 起動エラー {

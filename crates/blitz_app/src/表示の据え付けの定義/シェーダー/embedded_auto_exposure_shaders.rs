@@ -5,9 +5,9 @@
 use blitz_render::auto_exposure::自動露出のシェーダー一式;
 use blitz_shader_spirv::自動露出;
 
-use crate::error::起動エラー;
+use super::super::表示の据え付けエラー;
 
-pub(crate) fn 埋め込み自動露出シェーダーを生成する() -> Result<自動露出のシェーダー一式, 起動エラー> {
+pub(crate) fn 埋め込み自動露出シェーダーを生成する() -> Result<自動露出のシェーダー一式, 表示の据え付けエラー> {
     Ok(自動露出のシェーダー一式 {
         集計シェーダー: super::埋め込みシェーダーの組み立て::コンピュートシェーダーを生成する(&自動露出::集計SPIRV)?,
         導出と適応: super::埋め込みシェーダーの組み立て::コンピュートシェーダーを生成する(&自動露出::導出と適応SPIRV)?,

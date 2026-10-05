@@ -5,9 +5,9 @@
 use blitz_render::temporal_reconstruction::時間再構成のシェーダー一式;
 use blitz_shader_spirv::時間再構成;
 
-use crate::error::起動エラー;
+use super::super::表示の据え付けエラー;
 
-pub(crate) fn 埋め込み時間再構成シェーダーを生成する() -> Result<時間再構成のシェーダー一式, 起動エラー> {
+pub(crate) fn 埋め込み時間再構成シェーダーを生成する() -> Result<時間再構成のシェーダー一式, 表示の据え付けエラー> {
     Ok(時間再構成のシェーダー一式 {
         再構成: super::埋め込みシェーダーの組み立て::シェーダー一式を生成する(&時間再構成::頂点SPIRV, &時間再構成::画素段SPIRV)?,
     })

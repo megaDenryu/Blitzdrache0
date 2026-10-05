@@ -1,10 +1,8 @@
-//! 画面の据え付け。レンダラー・画面へ重ねるUI・ウィンドウの3つは、起動の途中(カタログを読んだ後)に
+//! 画面の据え付け。表示の据え付け(ウィンドウ・レンダラー・eguiの統合)とゲームの画面へ重ねるUIの2つは、起動の途中(カタログを読んだ後)に
 //! `resume`の同じ地点で揃って据わり、終了時に同じ地点で揃って消える。同時に生まれて同時に消える状態を
 //! 別々の`Option`で持つと「一部だけ据わっている」という起こり得ない組み合わせが型の上で表現可能になるため、
 //! 1つの型へまとめる。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」、グローバルCLAUDE.md「不在・未設定・使用不可」。
-
-use std::sync::Arc;
 
 use winit::event::WindowEvent;
 use winit::window::Window;
@@ -14,17 +12,17 @@ use blitz_render::{UI描画データ, ウィンドウ寸法, レンダラー};
 use crate::error::起動エラー;
 use crate::overlay_ui::stats::開発UI統計;
 use crate::overlay_ui::{画面へ重ねるUI, 画面へ重ねる内容};
+use crate::表示の据え付けの定義::{再描画の要求, 表示の据え付け};
 
-/// レンダラーはウィンドウの複製を自分で所有し、描画面(サーフェス)を破棄した後に手放す。ウィンドウは最後の複製が捨てられたときに消えるため、フィールドの宣言順に依らず、描画面の破棄はウィンドウの破棄より先に起こる。
+/// ゲームの画面の中身(開発パネルの表示とフレーム時間)を、表示の据え付けと同じ寿命で持つ。レンダラーとウィンドウは表示の据え付けが所有する。
 pub(in crate::app) struct 画面の据え付け {
-    レンダラー: レンダラー,
+    表示: 表示の据え付け,
     画面へ重ねるui: 画面へ重ねるUI,
-    window: Arc<Window>,
 }
 
 impl 画面の据え付け {
-    pub(in crate::app) fn 据える(レンダラー: レンダラー, 画面へ重ねるui: 画面へ重ねるUI, window: Arc<Window>) -> Self {
-        Self { レンダラー, 画面へ重ねるui, window }
+    pub(in crate::app) fn 据える(表示: 表示の据え付け, 画面へ重ねるui: 画面へ重ねるUI) -> Self {
+        Self { 表示, 画面へ重ねるui }
     }
 
     /// 描画の下流が据え付けを無条件に借りる口。
@@ -48,34 +46,40 @@ impl 画面の据え付け {
     }
 
     pub(in crate::app) fn レンダラーを借りる(&mut self) -> &mut レンダラー {
-        &mut self.レンダラー
+        self.表示.レンダラーを借りる()
     }
 
     pub(in crate::app) fn レンダラーを見る(&self) -> &レンダラー {
-        &self.レンダラー
+        self.表示.レンダラーを見る()
     }
 
     pub(in crate::app) fn ウィンドウを見る(&self) -> &Window {
-        &self.window
+        self.表示.ウインドウを見る()
+    }
+
+    pub(in crate::app) fn ウィンドウの識別子(&self) -> winit::window::WindowId {
+        self.表示.ウインドウの識別子()
     }
 
     /// 毎描画で寸法を読む視点の履歴と布の配線にwinitの型を見せないため、ここでウィンドウ寸法へ写して渡す。
     pub(in crate::app) fn ウィンドウの物理寸法(&self) -> ウィンドウ寸法 {
-        let 寸法 = self.window.inner_size();
+        let 寸法 = self.表示.ウインドウを見る().inner_size();
         ウィンドウ寸法::生成する(寸法.width, 寸法.height)
     }
 
     pub(in crate::app) fn 次の描画を要求する(&self) {
-        self.window.request_redraw();
+        self.表示.次の描画を要求する();
     }
 
     pub(in crate::app) fn 画面の寸法の変化をレンダラーへ通知する(&mut self, 寸法: ウィンドウ寸法) {
-        self.レンダラー.サイズ変更を通知する(寸法);
+        self.表示.提示寸法の変更を通知する(寸法);
     }
 
     /// eguiがこのwinitイベントを消費したかを返す。消費されたイベントは呼び出し元がカメラ入力へ流さない。
     pub(in crate::app) fn uiがwinitイベントを消費したか(&mut self, event: &WindowEvent) -> bool {
-        self.画面へ重ねるui.winitイベントを取り込む(&self.window, event)
+        let 応答 = self.表示.uiへイベントを渡す(event, self.画面へ重ねるui.ui入力の扱い());
+        self.uiの再描画の要求を受ける(応答.再描画の要求());
+        応答.消費したか()
     }
 
     pub(in crate::app) fn 開発パネルの表示を切り替える(&mut self) {
@@ -89,9 +93,9 @@ impl 画面の据え付け {
             return None;
         }
         Some(開発UI統計 {
-            パス別gpu時間: self.レンダラー.パス別gpu時間を取得する(),
+            パス別gpu時間: self.表示.レンダラーを借りる().パス別gpu時間を取得する(),
             フレーム時間ms,
-            検証件数: self.レンダラー.検証カウンタを取得する().件数を読む(),
+            検証件数: self.表示.レンダラーを見る().検証カウンタを取得する().件数を読む(),
         })
     }
 
@@ -99,6 +103,17 @@ impl 画面の据え付け {
     pub(in crate::app) fn ui描画データを作る(
         &mut self, 内容: 画面へ重ねる内容, 露出: &mut blitz_appearance::露出倍率, ブレンド: &mut crate::cli::アニメーションのブレンド係数
     ) -> Result<Option<UI描画データ>, 起動エラー> {
-        self.画面へ重ねるui.描画データを作る(&self.window, &mut self.レンダラー, 内容, 露出, ブレンド)
+        let 成果 = self.画面へ重ねるui.描画データを作る(&mut self.表示, 内容, 露出, ブレンド)?;
+        self.uiの再描画の要求を受ける(成果.再描画の要求());
+        Ok(成果.ui描画データを引き取る())
+    }
+
+    // ゲームはPollのイベントループで、待つ直前に毎回次の描画を求める(`about_to_wait`)。そのため、待ってからの描画の要求も要求なしも、次の反復の描画が引き受ける。
+    fn uiの再描画の要求を受ける(&self, 要求: 再描画の要求) {
+        match 要求 {
+            再描画の要求::直ちに描画する => self.表示.次の描画を要求する(),
+            再描画の要求::待ってから描画する(_待ち時間) => {}
+            再描画の要求::要求なし => {}
+        }
     }
 }
