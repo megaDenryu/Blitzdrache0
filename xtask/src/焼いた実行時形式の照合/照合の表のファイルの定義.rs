@@ -8,7 +8,7 @@
 use std::path::{Path, PathBuf};
 
 use super::照合のエラー::焼いた実行時形式の照合のエラー;
-use super::照合のラベル::照合のラベル;
+use super::照合のラベルの定義::照合のラベル;
 use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
 use crate::ファイルごとの内容ハッシュの表::ファイルごとの内容ハッシュの表;
 

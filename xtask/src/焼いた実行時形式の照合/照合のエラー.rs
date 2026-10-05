@@ -5,7 +5,7 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use super::照合のラベル::照合のラベル;
+use super::照合のラベルの定義::照合のラベル;
 use crate::asset_generator::{世界名, 生成器エラー};
 use crate::game_fox_tour::error::場所巡りの通しの検収エラー;
 use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表のエラー;
