@@ -45,8 +45,8 @@
 //! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
 //! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
 //! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
-//! blitz_atomic_file_write は一時ファイル経由の書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。blitz_engine は公開完了印の接尾辞をここから返すために、
-//! 資産のコンパイラと editor_server と blitz_app は書き込みの写しを持たないために依存する(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」)。
+//! blitz_atomic_file_write は一時ファイル経由の書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。資産のコンパイラと editor_server と blitz_app と
+//! エディター基盤のコアは、書き込みの写しを持たないために依存する(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」)。
 //! blitz_editor_core はネイティブ版エディターの層3であり、画面(egui・sengen_egui)も描画(blitz_render・blitz_engine)もゲームドメインも知らない。
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
@@ -68,7 +68,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 20] = [
     ("blitz_math", &["glam"]),
     ("blitz_collision", &["blitz_math", "thiserror"]), // 衝突数学層。世界もチャンクもアセットもGPUも知らない
     ("blitz_atomic_file_write", &[]),                  // 一時ファイル経由の書き込みの正本。依存ゼロ
-    ("blitz_engine", &["blitz_atomic_file_write", "blitz_collision", "blitz_math", "blitz_render", "thiserror"]),
+    ("blitz_engine", &["blitz_collision", "blitz_math", "blitz_render", "thiserror"]),
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]), // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     (
         "blitz_asset_compiler",

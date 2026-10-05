@@ -290,7 +290,6 @@ dependencies = [
 name = "blitz_engine"
 version = "0.1.0"
 dependencies = [
- "blitz_atomic_file_write",
  "blitz_collision",
  "blitz_math",
  "blitz_render",
