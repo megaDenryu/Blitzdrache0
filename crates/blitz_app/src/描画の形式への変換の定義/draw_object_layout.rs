@@ -6,14 +6,14 @@
 use super::{描画対象の走査順, 描画対象数};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 描画対象の並べ方 {
-    pub(crate) 件数: Option<描画対象数>, // --object-count指定でSome。指定があるときだけ、複製した描画対象を固定カメラ内の格子へ配置する変換を合成する
-    pub(crate) 走査順: 描画対象の走査順,
+pub struct 描画対象の並べ方 {
+    pub 件数: Option<描画対象数>, // --object-count指定でSome。指定があるときだけ、複製した描画対象を固定カメラ内の格子へ配置する変換を合成する
+    pub 走査順: 描画対象の走査順,
 }
 
 impl 描画対象の並べ方 {
     /// 複製も並べ替えもしない読み方。チャンク束はシーンの実体をそのまま載せるため、この並べ方だけを使う。
-    pub(crate) fn そのまま読む() -> Self {
+    pub fn そのまま読む() -> Self {
         Self {
             件数: None, 走査順: 描画対象の走査順::読込順
         }

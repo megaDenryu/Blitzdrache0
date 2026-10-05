@@ -8,12 +8,12 @@ use blitz_engine::{個体別段状態, 可視判定エラー, 描画形状, 群�
 use blitz_math::{ローカル, ワールド, 変換, 大域ワールド位置};
 use blitz_render::レンダラーエラー;
 
-use crate::app::visibility::群可視材料の登録;
-use crate::error::起動エラー;
+use super::super::群可視材料の登録の定義::群可視材料の登録;
+use super::描画入力エラー;
 
 pub(super) fn 群可視材料の登録を作る(
     形状: &描画形状, 対象添字: usize, 大域の基準原点: 大域ワールド位置, ローカルからワールド: 変換<ローカル, ワールド>
-) -> Result<Option<群可視材料の登録>, 起動エラー> {
+) -> Result<Option<群可視材料の登録>, 描画入力エラー> {
     let 描画形状::インスタンス群(群) = 形状 else {
         return Ok(None);
     };

@@ -12,14 +12,14 @@ use blitz_math::大域ワールド位置;
 use super::surface_layer_tiles::地表の層のタイル一式;
 
 #[derive(Clone, Copy)]
-pub(crate) struct シーンを描画入力へ写す材料<'借用> {
+pub struct シーンを描画入力へ写す材料<'借用> {
     大域平行移動: 大域ワールド位置,                   // `--global-offset`が世界全体へ加える平行移動
     チャンク一辺: Option<blitz_engine::チャンク一辺>, // 世界がチャンクを持つときの一辺
     地表の層のタイル: &'借用 地表の層のタイル一式,
 }
 
 impl<'借用> シーンを描画入力へ写す材料<'借用> {
-    pub(crate) const fn 生成する(大域平行移動: 大域ワールド位置, チャンク一辺: Option<blitz_engine::チャンク一辺>, 地表の層のタイル: &'借用 地表の層のタイル一式) -> Self {
+    pub const fn 生成する(大域平行移動: 大域ワールド位置, チャンク一辺: Option<blitz_engine::チャンク一辺>, 地表の層のタイル: &'借用 地表の層のタイル一式) -> Self {
         Self {
             大域平行移動, チャンク一辺, 地表の層のタイル
         }

@@ -15,9 +15,9 @@ mod placement;
 use blitz_render::{レンダラー, 描画束ID, 描画束の影の出し方};
 
 use super::primitive_draw_item_registry::プリミティブ描画項目台帳;
-use super::scene_load::{束の描画入力, 束の登録一式};
 use super::visibility::可視判定配線;
 use crate::error::起動エラー;
+use crate::描画の形式への変換の定義::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画入力エラー, 描画対象の並べ方, 束の描画入力, 束の登録一式};
 
 pub(super) const 遠景の束ID: 描画束ID = 描画束ID::生成する(1);
 
@@ -63,10 +63,10 @@ impl 永続束の状態 {
 
     /// ホットリロードでシーンを読み直すときに、預かってある遠景から新しい世代の描画入力を作る。自分の状態は書き換えない。
     /// 据え直しは`登録済みの遠景のまま束を据え直す`が、変換済みの遠景を受け取って行う。
-    pub(super) fn 遠景を写し直す(&self, 材料: super::scene_load::シーンを描画入力へ写す材料<'_>) -> Result<Option<束の描画入力>, 起動エラー> {
+    pub(super) fn 遠景を写し直す(&self, 材料: シーンを描画入力へ写す材料<'_>) -> Result<Option<束の描画入力>, 描画入力エラー> {
         self.遠景シーン
             .as_ref()
-            .map(|シーン| super::scene_load::シーンをレンダラー入力に変換する(シーン, crate::cli::描画対象の並べ方::そのまま読む(), super::scene_load::起動時シーンの所有チャンク, 材料))
+            .map(|シーン| シーンを束の描画入力へ変換する(シーン, 描画対象の並べ方::そのまま読む(), super::scene_load::起動時シーンの所有チャンク, 材料))
             .transpose()
     }
 }

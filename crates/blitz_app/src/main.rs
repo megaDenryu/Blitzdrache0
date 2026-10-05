@@ -16,6 +16,8 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "描画の形式への変換の定義.rs"]
+mod 描画の形式への変換の定義;
 
 use std::process::ExitCode;
 
