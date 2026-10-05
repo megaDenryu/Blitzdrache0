@@ -52,7 +52,9 @@
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
 //! チャンク座標を自分の型で持つ。数学の型に blitz_math を使う(blitz_math は glam だけに依存する)。
 //! 共有の層のクレートは、下の `共有の層` の宣言で名指す。名指したクレートの行が blitz_app の行に含まれることは、その宣言が機械で確かめる。
-//! 表示の据え付けのクレートのように共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
+//! 共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
+//! blitz_display は表示の据え付けのクレート(裁定待ちの語)であり、表示の据え付けと埋め込みシェーダーの組み立ての2つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
+//! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -60,9 +62,9 @@ use super::共有の層の包含の検査::共有の層の宣言;
 pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whitelist/ledger.rs";
 
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
-pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_shader_spirv"]);
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_display", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 20] = [
+pub(super) const 白リスト: [(&str, &[&str]); 21] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -95,12 +97,14 @@ pub(super) const 白リスト: [(&str, &[&str]); 20] = [
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
     ("blitz_shader_spirv", &[]),                                                      // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // 表示の据え付け。見え方もゲームもエディターもsengen_eguiも知らない
     (
         "blitz_app",
         &[
             "blitz_appearance",
             "blitz_atomic_file_write", // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
-            "blitz_design",            // UIの画像の位置と部分更新を不変の引数データとして宣言するために許す
+            "blitz_design",            // 共有の層のblitz_displayがUIの画像の位置と部分更新を不変の引数データとして宣言するため、この行にも要る
+            "blitz_display",
             "blitz_engine",
             "blitz_game",
             "blitz_math",

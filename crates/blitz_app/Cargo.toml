@@ -10,6 +10,7 @@ workspace = true
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
 blitz_design = { path = "../blitz_design" }
+blitz_display = { path = "../blitz_display" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_game = { path = "../blitz_game" }
 blitz_math = { path = "../blitz_math" }
@@ -20,3 +21,7 @@ winit = { workspace = true }
 thiserror = { workspace = true }
 egui = { workspace = true }
 egui-winit = { workspace = true }
+
+# 試験の部品は、アプリのゲーム画面の基準値の試験が表示の据え付けの固定入力と成果の指紋を使うために、試験のビルドでだけ有効にする。
+[dev-dependencies]
+blitz_display = { path = "../blitz_display", features = ["試験の部品"] }

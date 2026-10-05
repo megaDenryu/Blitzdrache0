@@ -18,6 +18,7 @@ members = [
     "crates/blitz_esca",
     "crates/blitz_shader_spirv",
     "crates/blitz_appearance",
+    "crates/blitz_display",
     "crates/blitz_app",
     "crates/editor_server",
     "xtask",
@@ -53,7 +54,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成の並列化専用、blitz_asset_compilerのみが依存
 rayon = "1"
-# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用、blitz_appのみが依存
+# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用、blitz_appとblitz_display(表示の据え付け)だけが依存
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false }
 # 参照: README「利用ライブラリ」crossterm の採用審査。`cargo xtask menu`の矢印キー入力専用、xtaskのみが依存
