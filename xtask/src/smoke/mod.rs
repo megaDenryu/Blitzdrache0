@@ -6,6 +6,8 @@ mod launch_setting;
 mod run_stage;
 mod stage_catalog;
 mod stages;
+#[path = "ステージが読むシーン.rs"]
+mod ステージが読むシーン;
 #[path = "ステージの入力.rs"]
 mod ステージの入力;
 #[path = "描画束の往復のステージ.rs"]
