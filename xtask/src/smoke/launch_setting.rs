@@ -9,11 +9,11 @@ pub(super) struct 起動設定 {
     pub(super) フレーム数: 描画フレーム数,
     pub(super) 世界の置き場: 読む世界の置き場,
     pub(super) シーン名: 検収シーン名,
-    照明なし: bool,
-    粒子あり: bool,
-    開発uiあり: bool,
-    ポストなし: bool,
-    布あり: bool,
+    照明を外すか: bool,
+    粒子を使うか: bool,
+    開発uiを出すか: bool,
+    ポスト処理を外すか: bool,
+    布を付けるか: bool,
     検証計画: 起動指定の検証計画,
 }
 
@@ -38,33 +38,33 @@ impl 起動設定 {
             フレーム数,
             世界の置き場,
             シーン名,
-            照明なし: false,
-            粒子あり: false,
-            開発uiあり: false,
-            ポストなし: false,
-            布あり: false,
+            照明を外すか: false,
+            粒子を使うか: false,
+            開発uiを出すか: false,
+            ポスト処理を外すか: false,
+            布を付けるか: false,
             検証計画: 起動指定の検証計画::指定なし,
         }
     }
 
     pub(super) fn 照明を外す(mut self) -> Self {
-        self.照明なし = true;
+        self.照明を外すか = true;
         self
     }
     pub(super) fn 粒子を使う(mut self) -> Self {
-        self.粒子あり = true;
+        self.粒子を使うか = true;
         self
     }
     pub(super) fn 開発uiを出す(mut self) -> Self {
-        self.開発uiあり = true;
+        self.開発uiを出すか = true;
         self
     }
     pub(super) fn ポスト処理を外す(mut self) -> Self {
-        self.ポストなし = true;
+        self.ポスト処理を外すか = true;
         self
     }
     pub(super) fn 布を付ける(mut self) -> Self {
-        self.布あり = true;
+        self.布を付けるか = true;
         self
     }
     /// ポスト処理を有効に保ったままリサイズ・最小化・復帰を踏み、ピクセル判定を行わない検証計画を選ばせる。
@@ -83,11 +83,11 @@ impl 起動設定 {
     /// 厳密ピクセル判定を使うステージはポストを外し、期待値を明るさの圧縮導入前のまま保つ(判断39)。
     pub(super) fn 起動指定へ写す(&self, 入力: &ステージの入力) -> アプリの起動指定 {
         let 有無と文字列 = [
-            (self.照明なし, "--unlit"),
-            (self.粒子あり, "--particles"),
-            (self.開発uiあり, "--dev-ui"),
-            (self.ポストなし, "--no-post"),
-            (self.布あり, "--cloth"),
+            (self.照明を外すか, "--unlit"),
+            (self.粒子を使うか, "--particles"),
+            (self.開発uiを出すか, "--dev-ui"),
+            (self.ポスト処理を外すか, "--no-post"),
+            (self.布を付けるか, "--cloth"),
             (self.検証計画 == 起動指定の検証計画::ウィンドウ再構築, "--window-rebuild"),
             (self.検証計画 == 起動指定の検証計画::描画束の往復, "--bundle-roundtrip"),
         ];
