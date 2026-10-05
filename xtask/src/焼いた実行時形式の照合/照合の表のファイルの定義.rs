@@ -34,9 +34,9 @@ impl 照合の表のファイル {
             本文.push_str(&format!("{} {}\n", 値.十六進の文字列を作る(), 斜線で区切った相対パス(相対パス)?));
         }
         if let Some(親) = self.0.parent() {
-            std::fs::create_dir_all(親).map_err(|誤り| self.書けなかった(誤り))?;
+            std::fs::create_dir_all(親).map_err(|誤り| self.表を書けなかったエラーにする(誤り))?;
         }
-        std::fs::write(&self.0, 本文).map_err(|誤り| self.書けなかった(誤り))
+        std::fs::write(&self.0, 本文).map_err(|誤り| self.表を書けなかったエラーにする(誤り))
     }
 
     pub(super) fn 読む(&self) -> Result<ファイルごとの内容ハッシュの表, 焼いた実行時形式の照合のエラー> {
@@ -44,22 +44,22 @@ impl 照合の表のファイル {
         let mut 行の並び = 本文.lines().enumerate();
         match 行の並び.next() {
             Some((_, 宣言)) if 宣言 == 書式の宣言 => {}
-            _ => return Err(self.書式が違う(1)),
+            _ => return Err(self.表の書式違反のエラーにする(1)),
         }
         let mut 項目の並び = Vec::new();
         for (位置, 行) in 行の並び {
-            let (値, 相対パス) = 行.split_once(' ').ok_or_else(|| self.書式が違う(位置 + 1))?;
-            let 値 = 内容ハッシュ::十六進の文字列から復元する(値).ok_or_else(|| self.書式が違う(位置 + 1))?;
+            let (値, 相対パス) = 行.split_once(' ').ok_or_else(|| self.表の書式違反のエラーにする(位置 + 1))?;
+            let 値 = 内容ハッシュ::十六進の文字列から復元する(値).ok_or_else(|| self.表の書式違反のエラーにする(位置 + 1))?;
             項目の並び.push((PathBuf::from(相対パス), 値));
         }
         Ok(ファイルごとの内容ハッシュの表::項目の並びから作る(項目の並び)?)
     }
 
-    fn 書けなかった(&self, 誤り: std::io::Error) -> 焼いた実行時形式の照合のエラー {
+    fn 表を書けなかったエラーにする(&self, 誤り: std::io::Error) -> 焼いた実行時形式の照合のエラー {
         焼いた実行時形式の照合のエラー::表を書けなかった { パス: self.0.clone(), 誤り }
     }
 
-    fn 書式が違う(&self, 行番号: usize) -> 焼いた実行時形式の照合のエラー {
+    fn 表の書式違反のエラーにする(&self, 行番号: usize) -> 焼いた実行時形式の照合のエラー {
         焼いた実行時形式の照合のエラー::表の書式が違う { パス: self.0.clone(), 行番号 }
     }
 }
