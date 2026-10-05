@@ -6,9 +6,15 @@
 //! シーンの頂点段の位置の組み込み出力が不変として装飾されること(`position_invariant`)である。
 //! どれもSPIR-Vの読み解き(`spirv_module`)を共有するため、1つの親の下に置く。
 
+#[path = "spirv_checks/no_contraction.rs"]
 mod no_contraction;
+#[path = "spirv_checks/nonuniform.rs"]
 mod nonuniform;
+#[path = "spirv_checks/nonuniform_scan.rs"]
 mod nonuniform_scan;
+#[path = "spirv_checks/position_invariant.rs"]
 mod position_invariant;
+#[path = "spirv_checks/spirv_error.rs"]
 mod spirv_error;
+#[path = "spirv_checks/spirv_module.rs"]
 mod spirv_module;

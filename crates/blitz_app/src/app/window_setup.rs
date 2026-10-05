@@ -16,10 +16,10 @@ pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材�
 
 use super::animation_state::アニメーション再生;
 use super::scene_load;
-use crate::embedded_shaders;
 use crate::error::起動エラー;
 use crate::hot_reload::ホットリローダー;
 use crate::overlay_ui::画面へ重ねるUI;
+use crate::表示の据え付けの定義::シェーダー::embedded_shaders;
 
 /// ウィンドウを生成し、その複製をレンダラーへ渡して所有させ、レンダラー・開発用UIを生成する。
 pub(super) fn ウィンドウとレンダラーを作る(

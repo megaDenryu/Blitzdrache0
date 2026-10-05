@@ -7,13 +7,13 @@ const 画面の論理寸法: egui::Vec2 = egui::vec2(800.0, 600.0);
 const 画面の倍率: f32 = 1.25; // 物理画素への丸めを通すため、整数でない倍率にする
 const 画像の一辺: usize = 4;
 
-pub(in crate::overlay_ui) struct 固定の画面<画面> {
+pub(crate) struct 固定の画面<画面> {
     画面: 画面,
     画像: Option<egui::TextureHandle>,
 }
 
 impl<画面: UIへ描く画面> 固定の画面<画面> {
-    pub(in crate::overlay_ui) fn 生成する(コンテキスト: &egui::Context, 画面: 画面) -> Self {
+    pub(crate) fn 生成する(コンテキスト: &egui::Context, 画面: 画面) -> Self {
         let 画素: Vec<u8> = (0..画像の一辺 * 画像の一辺 * 4).map(|添字| u8::try_from(添字 * 7 % 256).unwrap()).collect();
         let 画像 = egui::ColorImage::from_rgba_unmultiplied([画像の一辺, 画像の一辺], &画素);
         Self {
@@ -22,21 +22,21 @@ impl<画面: UIへ描く画面> 固定の画面<画面> {
         }
     }
 
-    pub(in crate::overlay_ui) fn 画像のeguiの識別子(&self) -> egui::TextureId {
+    pub(crate) fn 画像のeguiの識別子(&self) -> egui::TextureId {
         self.画像.as_ref().map(egui::TextureHandle::id).unwrap()
     }
 
-    pub(in crate::overlay_ui) fn 画像の一部を書き換える(&mut self) {
+    pub(crate) fn 画像の一部を書き換える(&mut self) {
         let 書き換える画像 = egui::ColorImage::from_rgba_unmultiplied([2, 2], &[255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 255, 255, 255, 128]);
         self.画像.as_mut().unwrap().set_partial([1, 1], 書き換える画像, egui::TextureOptions::NEAREST);
     }
 
     // eguiは、手放した画像を次の描画の差分で削除する。
-    pub(in crate::overlay_ui) fn 画像を手放す(&mut self) {
+    pub(crate) fn 画像を手放す(&mut self) {
         self.画像 = None;
     }
 
-    pub(in crate::overlay_ui) fn 描いて変換する(&mut self, 変換器: &mut UI描画の変換器, 描画の通し番号: u32) -> UI描画の変換の成果 {
+    pub(crate) fn 描いて変換する(&mut self, 変換器: &mut UI描画の変換器, 描画の通し番号: u32) -> UI描画の変換の成果 {
         変換器.画面を描いて変換する(self, 固定の入力(描画の通し番号)).unwrap()
     }
 }

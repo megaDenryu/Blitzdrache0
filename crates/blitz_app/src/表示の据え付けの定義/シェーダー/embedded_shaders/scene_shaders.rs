@@ -9,9 +9,9 @@
 use blitz_render::indirect_lighting::契約別のシーン描画シェーダー;
 use blitz_shader_spirv::シーン描画;
 
+use super::super::契約と材質変種ごとの画素段のspirv::契約と材質変種ごとの画素段のSPIRV;
 use crate::error::起動エラー;
-use crate::契約と材質変種ごとの画素段のspirv::契約と材質変種ごとの画素段のSPIRV;
 
 pub(super) fn 組む() -> Result<契約別のシーン描画シェーダー, 起動エラー> {
-    crate::埋め込みシェーダーの組み立て::契約別のシーン描画シェーダーを生成する(&シーン描画::頂点SPIRV, &契約と材質変種ごとの画素段のSPIRV::シーン描画の静的値から生成する())
+    super::super::埋め込みシェーダーの組み立て::契約別のシーン描画シェーダーを生成する(&シーン描画::頂点SPIRV, &契約と材質変種ごとの画素段のSPIRV::シーン描画の静的値から生成する())
 }

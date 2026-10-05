@@ -8,7 +8,7 @@
 //! 注意: 生成器の側では付けられないことを実測で確かめてある。slangc 2025.11は`[[vk::invariant]]`を未知の属性として警告し、
 //! `precise`は装飾を1つも残さない。SPIR-VのInvariantは変数にしか付けられないため、Slangのspirv_asmから値へ付けるとspirv-valが
 //! 「変数でなければならない」で落ちる。生成物の語の並びへ直に足すのが、この版のslangcで装飾を実在させる唯一の手立てである。
-//! 装飾が実在することは`crates/blitz_app/src/embedded_shaders/spirv_checks/position_invariant.rs`が機械的に見る。
+//! 装飾が実在することは`crates/blitz_app/src/表示の据え付けの定義/シェーダー/embedded_shaders/spirv_checks/position_invariant.rs`が機械的に見る。
 
 mod decoration_scan;
 mod error;

@@ -8,25 +8,25 @@ use super::texture_mirror::テクスチャミラー;
 use super::texture_sync::UIテクスチャの更新;
 
 /// eguiの`Context`を受けて1回ぶんの画面を描く、呼び出し側が実装するトレイト。描くものが無いかの判定は呼び出し側が変換器を呼ぶ前に行う。
-pub(super) trait UIへ描く画面 {
+pub(crate) trait UIへ描く画面 {
     /// eguiが1回の実行の中で複数回呼ぶことがあるため、呼ばれるたびに同じ画面を描く。
     fn uiを描く(&mut self, コンテキスト: &egui::Context);
 }
 
-pub(super) struct UI描画の変換器 {
+pub(crate) struct UI描画の変換器 {
     コンテキスト: egui::Context,
     ミラー: テクスチャミラー,
 }
 
-pub(super) struct UI描画の変換の成果 {
-    pub(super) osへの出力: egui::PlatformOutput,
-    pub(super) テクスチャの更新一覧: Vec<UIテクスチャの更新>, // eguiの差分の並びのまま、登録を先に削除を後に並べる
-    pub(super) ui描画データ: blitz_render::UI描画データ,
+pub(crate) struct UI描画の変換の成果 {
+    pub(crate) osへの出力: egui::PlatformOutput,
+    pub(crate) テクスチャの更新一覧: Vec<UIテクスチャの更新>, // eguiの差分の並びのまま、登録を先に削除を後に並べる
+    pub(crate) ui描画データ: blitz_render::UI描画データ,
 }
 
 impl UI描画の変換器 {
     /// フォントとテーマは、呼び出し側が渡す前の`コンテキスト`へ設定しておく。
-    pub(super) fn 生成する(コンテキスト: egui::Context) -> Self {
+    pub(crate) fn 生成する(コンテキスト: egui::Context) -> Self {
         Self {
             コンテキスト,
             ミラー: テクスチャミラー::生成する(),
@@ -34,7 +34,7 @@ impl UI描画の変換器 {
     }
 
     /// 入力を値で受けてeguiを1回実行する。描くものが無いフレームで入力を取り出さないことは、呼び出し側が変換器を呼ぶ前に判定して守る(判断34)。
-    pub(super) fn 画面を描いて変換する(&mut self, 画面: &mut impl UIへ描く画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果, blitz_render::UIテクスチャ素材エラー> {
+    pub(crate) fn 画面を描いて変換する(&mut self, 画面: &mut impl UIへ描く画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果, blitz_render::UIテクスチャ素材エラー> {
         let 出力 = self.コンテキスト.run(入力, |コンテキスト| 画面.uiを描く(コンテキスト));
         let テクスチャの更新一覧 = self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta)?;
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);

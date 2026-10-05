@@ -5,7 +5,7 @@
 /// レンダラーのUIテクスチャへ送る1件の更新。eguiの部分更新も、CPUの鏡で全体へ畳んだ登録として運ぶ。
 /// レンダラーのUIテクスチャの口が全体の登録だけを受けるためである(判断33)。
 #[derive(Debug)]
-pub(super) enum UIテクスチャの更新 {
+pub(crate) enum UIテクスチャの更新 {
     登録(blitz_render::UIテクスチャID, blitz_render::UIテクスチャ素材),
     削除(blitz_render::UIテクスチャID),
 }

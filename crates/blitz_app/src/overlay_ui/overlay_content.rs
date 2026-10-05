@@ -5,9 +5,9 @@
 
 use super::game_screen::ゲーム画面の表示内容;
 use super::stats::開発UI統計;
-use super::ui描画の変換器の定義::UIへ描く画面;
 use super::{game_screen, panel, ゲームの計器の面};
 use crate::world_execution::contract::移動とカメラの計器;
+use crate::表示の据え付けの定義::ui描画::ui描画の変換器の定義::UIへ描く画面;
 
 pub(crate) struct 画面へ重ねる内容 {
     pub(crate) 開発パネルの統計: Option<開発UI統計>,           // パネルを表示するフレームだけ分布を導出する

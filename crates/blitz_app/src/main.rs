@@ -7,15 +7,6 @@
 
 mod app;
 mod cli;
-mod embedded_auto_exposure_shaders;
-mod embedded_cloth_shaders;
-mod embedded_cluster_light_assignment_shader;
-mod embedded_derived_environment_shaders;
-mod embedded_distant_environment_shader;
-mod embedded_local_visibility_shaders;
-mod embedded_shaders;
-mod embedded_sky_shaders;
-mod embedded_temporal_reconstruction_shaders;
 mod embedded_xpbd_shaders;
 mod error;
 mod hot_reload;
@@ -25,12 +16,8 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
-#[path = "埋め込みシェーダーの組み立て.rs"]
-mod 埋め込みシェーダーの組み立て;
-#[path = "契約ごとの画素段のspirv.rs"]
-mod 契約ごとの画素段のspirv;
-#[path = "契約と材質変種ごとの画素段のspirv.rs"]
-mod 契約と材質変種ごとの画素段のspirv;
+#[path = "表示の据え付けの定義.rs"]
+mod 表示の据え付けの定義;
 
 use std::process::ExitCode;
 

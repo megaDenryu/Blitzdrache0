@@ -6,22 +6,8 @@
 mod font_setup;
 mod frame_time;
 mod game_screen;
-mod mesh_convert;
 mod overlay_content;
 mod panel;
-mod scissor_convert;
-mod texture_id_map;
-mod texture_mirror;
-mod texture_sync;
-#[cfg(test)]
-#[path = "ui描画の変換の基準値の試験.rs"]
-mod ui描画の変換の基準値の試験;
-#[path = "ui描画の変換器の定義.rs"]
-mod ui描画の変換器の定義;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "ui描画の試験の共通.rs"]
-mod ui描画の試験の共通;
 #[path = "ゲームの計器の面.rs"]
 mod ゲームの計器の面;
 #[cfg(test)]
@@ -37,9 +23,9 @@ use winit::event::WindowEvent;
 use winit::window::Window;
 
 use crate::error::起動エラー;
+use crate::表示の据え付けの定義::ui描画::texture_sync::UIテクスチャの更新;
+use crate::表示の据え付けの定義::ui描画::ui描画の変換器の定義::UI描画の変換器;
 use frame_time::フレーム時間計測;
-use texture_sync::UIテクスチャの更新;
-use ui描画の変換器の定義::UI描画の変換器;
 
 pub(crate) struct 画面へ重ねるUI {
     変換器: UI描画の変換器,

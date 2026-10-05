@@ -27,7 +27,7 @@ impl 検査する解像度 {
 }
 
 pub(super) fn 焼く(環境: &遠方環境の内容, 解像度: 検査する解像度) -> Result<派生表現の読み戻し, 派生表現報告エラー> {
-    let シェーダー = crate::embedded_derived_environment_shaders::埋め込み派生表現シェーダーを生成する()?;
+    let シェーダー = crate::表示の据え付けの定義::シェーダー::embedded_derived_environment_shaders::埋め込み派生表現シェーダーを生成する()?;
     Ok(派生表現をgpuで焼いて読み戻す(派生表現の焼き上げ条件 {
         遠方環境: 環境,
         拡散照度の解像度: 解像度.拡散照度,
