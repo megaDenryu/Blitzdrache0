@@ -10,7 +10,7 @@ use blitz_shader_spirv::シーン描画;
 
 use super::nonuniform_scan::集計する;
 
-/// 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
+// 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
 const 材質テクスチャ表の変数名: &str = "materialTextures";
 
 #[test]

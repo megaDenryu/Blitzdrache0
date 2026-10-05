@@ -22,7 +22,7 @@ impl テクスチャミラー {
         Self { 表: HashMap::new() }
     }
 
-    /// パッチを鏡へ反映し、更新後の全体(幅・高さ・rgba8)を返す。
+    // パッチを鏡へ反映し、更新後の全体(幅・高さ・rgba8)を返す。
     fn 反映して全体を得る(&mut self, id: egui::TextureId, delta: &egui::epaint::ImageDelta) -> (usize, usize, Vec<u8>) {
         let [パッチ幅, パッチ高さ] = delta.image.size();
         let パッチrgba8 = 画像データをrgba8へ変換する(&delta.image);
@@ -55,7 +55,7 @@ impl テクスチャミラー {
         self.表.remove(&id);
     }
 
-    /// 差分の登録(部分更新を含む)を鏡へ反映して全体の登録へ写し、続けて削除を写す。並びはeguiの差分の並びを保つ。
+    // 差分の登録(部分更新を含む)を鏡へ反映して全体の登録へ写し、続けて削除を写す。並びはeguiの差分の並びを保つ。
     pub(super) fn 差分を反映して更新の列を作る(&mut self, 差分: &egui::TexturesDelta) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材エラー> {
         let mut 更新の列 = Vec::with_capacity(差分.set.len() + 差分.free.len());
         for (id, パッチ) in &差分.set {
@@ -71,7 +71,7 @@ impl テクスチャミラー {
     }
 }
 
-/// テクスチャ寸法(egui由来、実運用でu32に収まる)をu32へ変換する。
+// テクスチャ寸法(egui由来、実運用でu32に収まる)をu32へ変換する。
 fn 画像の寸法をテクスチャ素材の寸法へ変換する(値: usize) -> u32 {
     u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャ寸法がu32に収まらない: {値}"))
 }

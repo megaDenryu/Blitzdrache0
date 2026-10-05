@@ -7,7 +7,7 @@ use blitz_shader_spirv::粒子;
 
 use super::super::super::{粒子のシェーダーの種類, 表示の据え付けエラー};
 
-/// 指定の種類の1組。種類を指定しないときは1組も作らない。
+// 指定の種類の1組。種類を指定しないときは1組も作らない。
 pub(super) fn 表示モードから選ぶ(種類: Option<粒子のシェーダーの種類>) -> Result<Option<粒子シェーダー一式>, 表示の据え付けエラー> {
     let 一式 = match 種類 {
         None => None,

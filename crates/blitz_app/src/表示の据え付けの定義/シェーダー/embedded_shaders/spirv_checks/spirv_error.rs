@@ -3,7 +3,7 @@
 
 use thiserror::Error;
 
-/// シェーダー中間表現(SPIR-V)を命令の並びへ読み解く途中で見つかった破れ。
+// シェーダー中間表現(SPIR-V)を命令の並びへ読み解く途中で見つかった破れ。
 #[derive(Debug, Error)]
 pub(super) enum シェーダー中間表現の読み解きエラー {
     #[error("SPIR-Vのバイト長が語の並びとして読めない: {バイト長}")]

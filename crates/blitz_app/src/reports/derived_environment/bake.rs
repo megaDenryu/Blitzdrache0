@@ -8,7 +8,7 @@ use blitz_render::distant_environment::derived_probe::{派生表現の焼き上�
 
 use super::report_error::派生表現報告エラー;
 
-/// 検査に使う3つの解像度。既定値をそのまま採るのは、本番が焼くのと同じ寸法で判定するためである。
+// 検査に使う3つの解像度。既定値をそのまま採るのは、本番が焼くのと同じ寸法で判定するためである。
 #[derive(Clone, Copy)]
 pub(super) struct 検査する解像度 {
     pub(super) 拡散照度: 拡散照度の解像度,

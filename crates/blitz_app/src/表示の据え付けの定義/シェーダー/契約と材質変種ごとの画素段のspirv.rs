@@ -3,7 +3,7 @@
 
 use blitz_shader_spirv::{シーン描画, 画素段のSPIRV};
 
-/// 照明問い合わせ契約と材質変種の組ごとの画素段のSPIR-V。フィールド名はblitz_renderの`契約と材質変種ごとの画素段`に揃える。
+// 照明問い合わせ契約と材質変種の組ごとの画素段のSPIR-V。フィールド名はblitz_renderの`契約と材質変種ごとの画素段`に揃える。
 pub(crate) struct 契約と材質変種ごとの画素段のSPIRV {
     定数近似の標準金属粗さpbr: &'static 画素段のSPIRV,
     定数近似の地表の層の重ね合わせ: &'static 画素段のSPIRV,

@@ -3,7 +3,7 @@
 
 use blitz_shader_spirv::{布, 画素段のSPIRV};
 
-/// 定数近似の契約と遠方環境の契約の画素段のSPIR-Vの組。
+// 定数近似の契約と遠方環境の契約の画素段のSPIR-Vの組。
 pub(crate) struct 契約ごとの画素段のSPIRV {
     定数近似の画素段: &'static 画素段のSPIRV,
     遠方環境の画素段: &'static 画素段のSPIRV,

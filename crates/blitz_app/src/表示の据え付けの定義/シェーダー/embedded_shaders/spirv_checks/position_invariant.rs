@@ -12,7 +12,7 @@ use blitz_shader_spirv::シーン描画;
 
 use super::spirv_module::{位置の組み込み出力のidを参照する, 命令へ読み解く, 装飾の付いたidを集める};
 
-/// SPIR-Vの装飾Invariantの値。
+// SPIR-Vの装飾Invariantの値。
 const 装飾_INVARIANT: u32 = 18;
 
 #[test]

@@ -12,10 +12,8 @@ use blitz_shader_spirv::自動露出;
 
 use super::spirv_module::{命令へ読み解く, 装飾の付いたidを集める};
 
-/// 融合しうる単精度の演算の命令コード。SPIR-VのOpFAdd・OpFSub・OpFMulである。
-const 融合しうる命令コード一覧: [u16; 3] = [129, 131, 133];
-/// SPIR-Vの装飾NoContractionの値。
-const 装飾_NO_CONTRACTION: u32 = 42;
+const 融合しうる命令コード一覧: [u16; 3] = [129, 131, 133]; // 融合しうる単精度の演算の命令コード。SPIR-VのOpFAdd・OpFSub・OpFMulである。
+const 装飾_NO_CONTRACTION: u32 = 42; // SPIR-Vの装飾NoContractionの値。
 
 #[test]
 fn 集計の単精度の四則はすべて融合しない装飾が付く() {
