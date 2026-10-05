@@ -349,7 +349,7 @@ set 3の直接光は最初から配列契約にする(固定フィールドに�
 
 | ゲート | 状態 | 実施の所在 |
 | --- | --- | --- |
-| (i) NonUniform装飾の最終SPIR-V検査 | 実施済み | `crates/blitz_app/src/埋め込みシェーダーの組み立ての定義/描画用シェーダーの組み立て/埋め込みシェーダーの装飾の試験/材質テクスチャ表の非一様な参照の試験.rs`。埋め込んだ画素段のSPIR-Vで、材質テクスチャ表を基点とするアクセス連鎖がすべてNonUniformで装飾されていることを見る |
+| (i) NonUniform装飾の最終SPIR-V検査 | 実施済み | `crates/blitz_display/src/埋め込みシェーダーの組み立ての定義/描画用シェーダーの組み立て/埋め込みシェーダーの装飾の試験/材質テクスチャ表の非一様な参照の試験.rs`。埋め込んだ画素段のSPIR-Vで、材質テクスチャ表を基点とするアクセス連鎖がすべてNonUniformで装飾されていることを見る |
 | (ii) 部分束縛の正例と正準の既定テクスチャの実在 | 実施済み | 狭い検査が`vulkan/material_table/tests/fallback_tests.rs`と`capacity_tests.rs`、実配線が`cargo xtask multi-material-draw`。テクスチャを持たない材質が1件でも2件でも常駐画像が正準の既定テクスチャの3枚に収まることを判定する。実機で未書込の要素を参照しない描画は既存検収入口の検証層の指摘0件が兼ねる |
 | (iii) set 2の束縛回数のセット番号別の計器 | 実施済み | 計器が`crates/blitz_render/src/vulkan/frame/bind_tally.rs`、判定が`cargo xtask multi-material-draw`。実測は2材質が[5, 10, 1, 1]・1材質が[5, 5, 1, 1](添字がセット番号)であり、材質のセットはどちらも1回、ジオメトリのセットだけがプリミティブの数で増える |
 | (iv) 無変更リロードの画素同一と変更リロードの混成画素なし | 実施済み | シェーダーの差し替えは`cargo xtask smoke`のホットリロード検証(定数近似の契約で色が変わる側)と`cargo xtask shader-reload-draw`(遠方環境の契約で契約別の束を完全交換しても絵が1画素も動かない側)。世代の切替は`vulkan/material_table/tests/reload_tests.rs`と`ledger_tests.rs`が、同じ材質IDが世代ごとに自分の係数を返すこと・旧世代で解決した参照を新世代が受け取らないこと・旧世代がフレームに保持されている間は退役しないことを狭い検査で固定する。アセットを差し替えた前後のGPU読み戻しによる画素判定は`cargo xtask material-reload-draw`が持つ(本文書「差し替えの前後を画素で見る検収」) |
