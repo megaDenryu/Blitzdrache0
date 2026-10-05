@@ -4,6 +4,7 @@ members = [
     "crates/blitz_design",
     "crates/blitz_design_verification",
     "crates/blitz_atomic_file_write",
+    "crates/blitz_editor_core",
     "crates/blitz_math",
     "crates/blitz_collision",
     "crates/blitz_render",

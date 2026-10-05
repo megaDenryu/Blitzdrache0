@@ -267,6 +267,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_editor_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_atomic_file_write",
+ "blitz_design",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_engine"
 version = "0.1.0"
 dependencies = [

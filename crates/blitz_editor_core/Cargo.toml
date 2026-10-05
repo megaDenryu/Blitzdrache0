@@ -1,0 +1,12 @@
+[package]
+name = "blitz_editor_core"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
+blitz_design = { path = "../blitz_design" }
+thiserror = { workspace = true }

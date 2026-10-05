@@ -21,7 +21,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -29,10 +29,11 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_appearance` | 見え方の描画入力の組み立て(裁定待ちの語)。空・大気・遠方環境・照明と露出の方式・視点の毎フレームの描画入力と、その継続状態(時刻・焼き直しの判断・視点の履歴)を作る。ゲームとエディターが共有する | unsafe禁止。blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない |
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
-| `crates/blitz_atomic_file_write` | アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。blitz_engine・資産のコンパイラ・editor_server が使う | unsafe禁止。依存ゼロ |
+| `crates/blitz_atomic_file_write` | アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。blitz_engine・資産のコンパイラ・editor_server・エディター基盤のコアが使う | unsafe禁止。依存ゼロ |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
+| `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集文書の開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_atomic_file_write・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
 | `crates/blitz_esca` | ゲーム『Esca』のロジック層。旅行者の居場所・意図・出来事・歩行の規則と、地点と経路(区域・通り口・経路の開閉)と、旅の1刻みの組み立て | unsafe禁止。blitz_design と blitz_math と thiserror と graphite 以外に依存しない |
 | `crates/blitz_game` | ゲームロジック層。クソゲー1本目「キツネの場所巡り」の状態・進行・操作の意味付け | unsafe禁止。blitz_math と blitz_design 以外に依存しない |
