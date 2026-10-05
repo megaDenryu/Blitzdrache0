@@ -12,7 +12,7 @@ pub(super) const 時刻の選択肢: &str = "--time-of-day";
 const 選択肢に続く値: 判定の名前 = 判定の名前::定数から生成する("--time-of-dayの後ろに置く一日内秒の値");
 const 選択肢へ渡された文字列: 判定の名前 = 判定の名前::定数から生成する("--time-of-dayへ渡された一日内秒の文字列");
 
-/// `--time-of-day <秒>`があればその値を返す。指定が無ければ世界の方針の既定時刻(11時)で走る。
+/// `--time-of-day <秒>`があればその値を返す。指定が無ければ世界の空の宣言の既定時刻(11時)で走る。
 pub(super) fn 一日内秒を読む(引数一覧: &[String]) -> Result<Option<String>, 判定の破れ> {
     let Some(位置) = 引数一覧.iter().position(|引数| 引数 == 時刻の選択肢) else {
         return Ok(None);

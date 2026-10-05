@@ -10,7 +10,7 @@ pub(super) fn アスペクト比を計算する(寸法: ウィンドウ寸法) -
 
 /// ウィンドウ寸法(u32、実運用では65535を超えない)をu16へ変換する。
 /// u32→f32はFrom/TryFromが無いため、u16を経由してasキャストを避ける
-/// （blitz_render::vulkan::frame::draw_commandsと同じ変換方針）。
+/// （blitz_render::vulkan::frame::draw_commandsと同じ変換の規則）。
 fn u32を丸めずu16へ変換する(値: u32) -> u16 {
     u16::try_from(値).unwrap_or_else(|_| panic!("ウィンドウ寸法がu16に収まらない: {値}"))
 }

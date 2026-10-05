@@ -10,7 +10,7 @@ use blitz_engine::texture_storage::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
 use crate::error::アセットコンパイルエラー;
-use crate::texture_storage::{テクスチャ格納の方式, 材質テクスチャ役割, 格納方式と役割に従って原寸を格納済みテクスチャへ焼く};
+use crate::texture_storage::{テクスチャ格納の方式, テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, 材質テクスチャ役割};
 
 use super::document::開いた文書;
 use super::texture_decode;
@@ -75,5 +75,5 @@ fn 焼いて参照を足す(
     if let Some(パス) = パス {
         参照ファイル一覧.push(パス);
     }
-    格納方式と役割に従って原寸を格納済みテクスチャへ焼く(格納の方式, 役割, &原寸)
+    テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く(格納の方式, 役割, &原寸)
 }
