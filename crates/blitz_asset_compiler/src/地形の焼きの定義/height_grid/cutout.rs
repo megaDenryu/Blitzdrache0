@@ -6,9 +6,9 @@
 
 use blitz_engine::チャンク座標;
 
-use super::error::高さ格子エラー;
-use super::grid::高さ格子;
-use super::specification::高さ格子諸元;
+use super::高さ格子の定義::高さ格子;
+use super::高さ格子エラーの定義::高さ格子エラー;
+use super::高さ格子諸元の定義::高さ格子諸元;
 
 pub fn 高さ格子を切り出す(諸元: 高さ格子諸元, チャンク: チャンク座標, 大域高さを求める: impl Fn(i16, i16) -> f32) -> Result<高さ格子, 高さ格子エラー> {
     let 重なり = i32::from(諸元.重なり幅());

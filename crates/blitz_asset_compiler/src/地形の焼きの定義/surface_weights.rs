@@ -3,22 +3,22 @@
 //! ここが持つのは値とテクスチャへの写しだけであり、ファイルのバイト列への格納と復元はアセットコンパイラの`surface_material::weights`が持つ。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`
 
-#[path = "surface_weights/error.rs"]
-mod error;
-#[path = "surface_weights/grid.rs"]
-mod grid;
-#[path = "surface_weights/specification.rs"]
-mod specification;
 #[path = "surface_weights/weight_texture.rs"]
 mod weight_texture;
 #[cfg(test)]
 #[path = "surface_weights/weight_texture_tests.rs"]
 mod weight_texture_tests;
+#[path = "surface_weights/地表材質の重み格子の定義.rs"]
+mod 地表材質の重み格子の定義;
+#[path = "surface_weights/地表材質の重み格子エラーの定義.rs"]
+mod 地表材質の重み格子エラーの定義;
+#[path = "surface_weights/地表材質の重み格子諸元の定義.rs"]
+mod 地表材質の重み格子諸元の定義;
 
-pub use error::地表材質の重み格子エラー;
-pub use grid::地表材質の重み格子;
-pub use specification::地表材質の重み格子諸元;
 pub use weight_texture::重み格子をテクスチャへ写す;
+pub use 地表材質の重み格子の定義::地表材質の重み格子;
+pub use 地表材質の重み格子エラーの定義::地表材質の重み格子エラー;
+pub use 地表材質の重み格子諸元の定義::地表材質の重み格子諸元;
 
 /// 塗り分けの層の数の正本はエンジンの`地表層の数`である。重みの成分の並びと層のタイルの並びが同じ数でなければ、
 /// 重みのどの成分がどのタイルに掛かるかがずれるため、写しを持たずに正本を見せ直す。

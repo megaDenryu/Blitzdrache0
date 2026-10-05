@@ -5,14 +5,14 @@
 
 #[path = "height_grid/cutout.rs"]
 mod cutout;
-#[path = "height_grid/error.rs"]
-mod error;
-#[path = "height_grid/grid.rs"]
-mod grid;
-#[path = "height_grid/specification.rs"]
-mod specification;
+#[path = "height_grid/高さ格子の定義.rs"]
+mod 高さ格子の定義;
+#[path = "height_grid/高さ格子エラーの定義.rs"]
+mod 高さ格子エラーの定義;
+#[path = "height_grid/高さ格子諸元の定義.rs"]
+mod 高さ格子諸元の定義;
 
 pub use cutout::高さ格子を切り出す;
-pub use error::高さ格子エラー;
-pub use grid::高さ格子;
-pub use specification::高さ格子諸元;
+pub use 高さ格子の定義::高さ格子;
+pub use 高さ格子エラーの定義::高さ格子エラー;
+pub use 高さ格子諸元の定義::高さ格子諸元;
