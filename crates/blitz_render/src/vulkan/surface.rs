@@ -6,7 +6,6 @@
 use std::sync::Arc;
 
 use ash::vk;
-use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 
 use crate::error::{レンダラーエラー, 生成要求不一致エラー};
 use crate::renderer::ウインドウのハンドルの元;

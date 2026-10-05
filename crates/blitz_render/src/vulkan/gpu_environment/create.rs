@@ -5,7 +5,6 @@
 use std::sync::Arc;
 
 use ash::vk;
-use raw_window_handle::HasDisplayHandle;
 
 use super::GPU環境;
 use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
