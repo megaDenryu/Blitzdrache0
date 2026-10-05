@@ -3,7 +3,7 @@
 mod building_bake_result;
 mod building_definitions;
 mod building_groups;
-mod ground_material;
+pub(crate) mod ground_material;
 mod identifier_seed;
 mod scatter_groups;
 mod scene;

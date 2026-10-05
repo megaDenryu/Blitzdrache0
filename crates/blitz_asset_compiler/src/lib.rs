@@ -38,6 +38,9 @@ mod uniform_scale;
 mod vegetation;
 mod village;
 mod visual_sample;
+#[cfg(test)]
+#[path = "地面の描画対象の往復の試験.rs"]
+mod 地面の描画対象の往復の試験;
 
 pub use assembly_reference::{正解の姿勢, 正解表, 正解表の読み込みエラー, 組み立ての正解表のファイル};
 pub use asset_layout::{

@@ -103,6 +103,10 @@ mod visual_sample_world;
 mod watch_assets;
 mod world_setup;
 mod xpbd_solver_bench;
+#[path = "ファイルごとの内容ハッシュの表.rs"]
+mod ファイルごとの内容ハッシュの表;
+#[path = "焼いた実行時形式の照合.rs"]
+mod 焼いた実行時形式の照合;
 #[path = "裁定待ちの語の短い版.rs"]
 mod 裁定待ちの語の短い版;
 #[path = "設計の検証.rs"]
