@@ -47,23 +47,23 @@ impl 起動設定 {
         }
     }
 
-    pub(super) fn 照明なし(mut self) -> Self {
+    pub(super) fn 照明を外す(mut self) -> Self {
         self.照明なし = true;
         self
     }
-    pub(super) fn 粒子あり(mut self) -> Self {
+    pub(super) fn 粒子を使う(mut self) -> Self {
         self.粒子あり = true;
         self
     }
-    pub(super) fn 開発uiあり(mut self) -> Self {
+    pub(super) fn 開発uiを出す(mut self) -> Self {
         self.開発uiあり = true;
         self
     }
-    pub(super) fn ポストなし(mut self) -> Self {
+    pub(super) fn ポスト処理を外す(mut self) -> Self {
         self.ポストなし = true;
         self
     }
-    pub(super) fn 布あり(mut self) -> Self {
+    pub(super) fn 布を付ける(mut self) -> Self {
         self.布あり = true;
         self
     }
