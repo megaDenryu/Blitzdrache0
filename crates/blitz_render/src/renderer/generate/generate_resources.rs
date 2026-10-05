@@ -4,17 +4,16 @@
 
 mod base_resources;
 mod bundle;
-mod cloth_resources;
 mod particle_resources;
 mod post_process_resources;
 mod request;
 mod screen_linked_resources;
-mod simulation_resources;
 
 use super::frame_resources::フレーム資源;
 use crate::error::レンダラーエラー;
 use crate::renderer::draw_stage_resources::{描画段階資源, 生成要求 as 描画段階資源生成要求};
 use crate::renderer::frame_progress::フレーム進行;
+use crate::renderer::描画対象に付けたスキンと布;
 use crate::vulkan;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use post_process_resources::描画先構成;
@@ -29,7 +28,7 @@ pub(super) fn 組み立てる(要求: 生成要求<'_>) -> Result<フレーム�
 
     let 確保係 = 要求.環境.資源の確保係を貸す();
     let 照明束縛 = vulkan::pipeline_ledger::照明束縛レイアウト::契約から選ぶ(条件.照明問い合わせ契約());
-    let 基礎 = base_resources::基礎資源を組み立てる(要求.環境, &確保係, 要求.描画シーン, 条件.影の一辺解像度(), 照明束縛)?;
+    let 基礎 = base_resources::基礎資源を組み立てる(要求.環境, &確保係, 要求.起動時の束id, 要求.描画シーン, 条件.影の一辺解像度(), 照明束縛)?;
 
     let フレーム進行 = フレーム進行::生成する(&確保係, 要求.環境.キューファミリ添字(), 要求.環境.queue())?;
     // 選別の生成側のセットは照明問い合わせ資源束が持つバッファを結ぶ。束が組み上がった後でなければ結べない。
@@ -53,7 +52,13 @@ pub(super) fn 組み立てる(要求: 生成要求<'_>) -> Result<フレーム�
     let ui一式 = vulkan::ui::UIリソース一式::生成する(&確保係, 要求.提示.画像形式(), &要求.シェーダー.ui)?;
     let 転送係 = ステージング経由の転送係::生成する(&確保係, &基礎.転送環境);
     let ポスト処理 = 描画先.組み立てる(転送係, 要求.提示, 要求.シェーダー, 条件.自動露出の設定())?;
-    let (スキニング, 布) = simulation_resources::スキニングと布の資源を組み立てる(転送係, シーンカラー形式, &基礎.セットレイアウト, 要求.描画シーン.先頭の描画対象().最詳細段の頂点一覧(), 要求.スキン, 要求.布, 要求.シェーダー)?;
+    let mut スキンと布 = 描画対象に付けたスキンと布::生成する(要求.シェーダー, シーンカラー形式);
+    let 材料 = crate::renderer::付ける資源の材料 {
+        転送係,
+        セットレイアウト: &基礎.セットレイアウト,
+        構成: &条件.フレーム構成(),
+    };
+    スキンと布.付ける(スキンと布.描画シーン素材から作る(材料, 要求.起動時の束id, 要求.描画シーン)?);
     let 画面連動 = screen_linked_resources::画面連動資源を組み立てる(&要求, &確保係, &基礎)?;
     // 局所可視度のぼかし後の画像は局所可視性一式が持つため、それが組み上がった後で照明問い合わせのセットへ結ぶ。
     基礎.照明問い合わせ.局所可視度の画像を結ぶ(device, 画面連動.局所可視性.ぼかし後のビュー());
@@ -70,8 +75,7 @@ pub(super) fn 組み立てる(要求: 生成要求<'_>) -> Result<フレーム�
         gpu計測,
         ui一式,
         ポスト処理,
-        スキニング,
-        布,
+        スキンと布,
         局所可視性: 画面連動.局所可視性,
         時間再構成: 画面連動.時間再構成,
     }))

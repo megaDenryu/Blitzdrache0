@@ -31,6 +31,7 @@ pub(super) struct 基礎資源 {
 pub(super) fn 基礎資源を組み立てる(
     環境: &GPU環境,
     確保係: &GPU資源の確保係<'_>,
+    起動時の束id: crate::draw_bundle_id::描画束ID,
     描画シーン: &描画シーン素材,
     影の一辺: crate::cascade::影の一辺解像度,
     照明束縛: crate::vulkan::pipeline_ledger::照明束縛レイアウト,
@@ -44,7 +45,7 @@ pub(super) fn 基礎資源を組み立てる(
         セットレイアウト: &共有.セットレイアウト,
     };
     let mut 登録状態 = 材質の登録状態::生成する(表容量);
-    let 束 = match scene_bundle::起動シーンの束を作る(確保係, &共有, &mut 登録状態, 描画シーン) {
+    let 束 = match scene_bundle::起動シーンの束を作る(確保係, &共有, &mut 登録状態, 起動時の束id, 描画シーン) {
         Ok(値) => 値,
         Err(誤り) => {
             共有.破棄する(device);

@@ -43,12 +43,7 @@ impl レンダラー {
             計測.破棄する(device);
         }
         self.描画段階資源.破棄する(device);
-        if let Some(スキニング) = &self.スキニング {
-            スキニング.破棄する(device);
-        }
-        if let Some(布) = &self.布 {
-            布.破棄する(device);
-        }
+        self.スキンと布.破棄する(device);
         if let Some(ポスト処理) = &self.ポスト処理 {
             ポスト処理.破棄する(device);
         }

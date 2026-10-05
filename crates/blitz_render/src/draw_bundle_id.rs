@@ -23,6 +23,29 @@ impl 描画束ID {
     }
 }
 
+/// 描画束の中の1つの描画対象を、束の番号と束の中での描画対象の並び順の組で名指す値。
+/// スキンを当てる対象を全部の束を通した走査順の先頭で決めず、この値で名指すために置く。
+/// 走査順で決めると、束の追加と解除の順でスキンの当たる対象が別の束の描画対象へ移る。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct 描画束の中の対象 {
+    束id: 描画束ID,
+    描画対象添字: usize, // 束の中での描画対象の並び順
+}
+
+impl 描画束の中の対象 {
+    pub(crate) const fn 生成する(束id: 描画束ID, 描画対象添字: usize) -> Self {
+        Self { 束id, 描画対象添字 }
+    }
+
+    pub(crate) const fn 束id(self) -> 描画束ID {
+        self.束id
+    }
+
+    pub(crate) const fn 描画対象添字(self) -> usize {
+        self.描画対象添字
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 描画束の影の出し方 {
     全距離区分,

@@ -12,9 +12,6 @@ use crate::vulkan::descriptor::シーンセットレイアウト一式;
 use crate::vulkan::material_table::描画対象別の材質ID;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-/// 起動時のシーン全体を1つの束として持つときの識別子。ストリーミングを使わない経路ではこの束だけが存在する。
-pub(in crate::renderer) const 起動シーンの束ID: 描画束ID = 描画束ID::生成する(0);
-
 /// 束1つぶんの資源を作るために束の外から与える材料。セットレイアウトと材質IDは束をまたぐ所有者から来るため、
 /// 描画対象素材だけでは足りない。束を1つ追加するときに与える材料も同じ中身であるため、`束追加材料`はこの型の別名である。
 pub(in crate::renderer) struct チャンク描画資源生成材料<'a> {
@@ -31,6 +28,7 @@ pub(in crate::renderer) type 束追加材料<'a> = チャンク描画資源生�
 pub(in crate::renderer) struct シーン描画資源生成要求<'a> {
     pub(in crate::renderer) 転送係: ステージング経由の転送係<'a>,
     pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト一式,
+    pub(in crate::renderer) 束id: 描画束ID, // 呼び出し側が決めた番号。レンダラーは番号を予約しない
     pub(in crate::renderer) 描画シーン: &'a 描画シーン素材,
     pub(in crate::renderer) 材質id一覧: &'a [描画対象別の材質ID],
 }
@@ -45,7 +43,7 @@ impl シーン描画資源 {
             動く個体一覧: 要求.描画シーン.動く個体一覧(),
             影の出し方: crate::描画束の影の出し方::全距離区分,
         };
-        let チャンク = チャンク描画資源::生成する(確保係, 材料, 起動シーンの束ID, 要求.描画シーン.描画対象一覧())?;
+        let チャンク = チャンク描画資源::生成する(確保係, 材料, 要求.束id, 要求.描画シーン.描画対象一覧())?;
         let チャンク一覧 = vec![チャンク];
         let 描画対象数: usize = チャンク一覧.iter().map(チャンク描画資源::描画対象数).sum();
         Ok(Self {

@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::{point_light_shadow_issue, stage_issue};
 use super::{作業領域更新入力, 描画発行受け皿};
-use crate::draw_bundle_id::描画束ID;
+use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 use crate::error::レンダラーエラー;
 use crate::frame_input::プリミティブ描画発行;
 use crate::renderer::scene_draw_resources::chunk_draw_resources::対象のディスクリプタ選択;
@@ -21,8 +21,7 @@ use blitz_math::カメラ相対位置;
 /// 描画対象1つを積む工程が受け取る材料一式。
 ///
 /// `プリミティブ発行`はこの描画対象が全詳細段にわたって描くプリミティブの並びであり、段ごとの絞り込みは
-/// 発行を積む工程が行う。`先頭対象か`はスキニングをシーンの先頭対象だけへ適用する(判断44の既存契約)ため
-/// の判定で、可視判定で先頭が描かれなくなっても差し替え先の判断は走査順の先頭で決まる。
+/// 発行を積む工程が行う。
 pub(super) struct 描画対象の材料<'a> {
     pub(super) 入力: &'a 作業領域更新入力<'a>,
     pub(super) 束id: 描画束ID,
@@ -32,7 +31,6 @@ pub(super) struct 描画対象の材料<'a> {
     pub(super) ディスクリプタ選択: 対象のディスクリプタ選択<'a>,
     pub(super) プリミティブ発行: &'a [プリミティブ描画発行],
     pub(super) 段: 地形詳細段,
-    pub(super) 先頭対象か: bool,
 }
 
 impl 描画対象の材料<'_> {
@@ -42,8 +40,10 @@ impl 描画対象の材料<'_> {
         Ok(self.資源.大域の基準原点.カメラ相対へ変換する(self.入力.カメラ大域原点)?)
     }
 
+    /// スキンを付けた描画対象がこの対象であるときだけ、スキン済み頂点バッファを返す(判断44)。
     pub(super) fn 頂点バッファ差し替え先(&self) -> Option<vk::Buffer> {
-        if self.先頭対象か { self.入力.スキン済み頂点バッファ } else { None }
+        let この対象 = 描画束の中の対象::生成する(self.束id, self.対象添字);
+        self.入力.スキン済み頂点の差し替え先.filter(|差し替え先| 差し替え先.対象 == この対象).map(|差し替え先| 差し替え先.バッファ)
     }
 }
 

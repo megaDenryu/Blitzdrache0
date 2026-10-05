@@ -13,6 +13,8 @@ mod pipeline_ledger;
 mod renderer_error;
 mod sky;
 mod texture_format;
+#[path = "error/シーンの差し替え.rs"]
+mod シーンの差し替え;
 
 pub use cascade::多段エラー;
 pub use cloth::布エラー;
@@ -25,3 +27,4 @@ pub use pipeline_ledger::パイプライン台帳エラー;
 pub use renderer_error::レンダラーエラー;
 pub use sky::空エラー;
 pub use texture_format::テクスチャ形式エラー;
+pub use シーンの差し替え::シーンの差し替えエラー;
