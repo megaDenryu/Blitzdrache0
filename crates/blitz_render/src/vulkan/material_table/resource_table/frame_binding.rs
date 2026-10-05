@@ -10,8 +10,10 @@
 use ash::vk;
 
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::texture::テクスチャ;
 
-use super::super::device_supplier::デバイス常駐供給元;
+use super::super::device_supplier::{デバイス常駐供給元, 世代束縛資源};
+use super::super::generation::資源表世代;
 use super::super::generation_id::資源表世代ID;
 use super::{最初の世代の公開, 材質資源の作業環境, 材質資源表, 退役させる};
 
@@ -23,17 +25,16 @@ pub(crate) struct 資源表世代の束縛 {
     pub(crate) 世代id: 資源表世代ID,
 }
 
-impl 材質資源表 {
-    /// 公開中の世代の束縛先を借りる。状態を1つも変えないため、この後の準備が失敗しても何も残らない。
-    /// 前提: 同じフレームで先に`世代を最新にする`を呼び、最初の世代を公開してある。
-    pub(crate) fn 公開中の束縛を借りる(&self) -> 資源表世代の束縛 {
-        let 世代 = self.台帳.公開した台帳().公開中();
-        資源表世代の束縛 {
+impl 資源表世代の束縛 {
+    pub(in crate::vulkan::material_table) fn 公開中の世代から作る(世代: &資源表世代<テクスチャ, 世代束縛資源>) -> Self {
+        Self {
             材質のセット: 世代.付属資源().材質のセット(),
             世代id: 世代.世代id(),
         }
     }
+}
 
+impl 材質資源表 {
     /// そのフレームが公開中の世代を束縛したことを記録する。
     /// 前提: 呼び出し元はコマンドをキューへ送り終えてから呼ぶ。送る前に記録すると、準備が失敗して送信へ到達しなかった
     /// スロットが世代を保持したままになり、次にそのスロットを使うフレームの束縛が呼び出し順の誤りとして落ちる。
