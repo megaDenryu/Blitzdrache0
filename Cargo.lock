@@ -241,6 +241,16 @@ name = "blitz_atomic_file_write"
 version = "0.1.0"
 
 [[package]]
+name = "blitz_chunk_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_collision"
 version = "0.1.0"
 dependencies = [
