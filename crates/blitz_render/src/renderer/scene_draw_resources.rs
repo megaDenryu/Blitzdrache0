@@ -24,7 +24,7 @@ use crate::vulkan::tracked_device::GPUデバイス;
 use bundle_lifecycle::破棄待ち束;
 use chunk_draw_resources::チャンク描画資源;
 
-pub(super) use create::{シーン描画資源生成要求, 束追加材料};
+pub(super) use create::束追加材料;
 pub(super) use work_area::作業領域更新入力;
 use work_area::描画計数集計;
 

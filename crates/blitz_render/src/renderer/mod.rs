@@ -43,7 +43,7 @@ use crate::{frame_composition::フレーム構成, validation_counter::検証カ
 
 pub use cpu_timing::CPU区間時間;
 pub use draw_issue_breakdown::{パス別描画発行, 描画発行内訳, 段別個体数, 点光源の影の記録内訳, 記録側の計数};
-pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無, 起動時に載せる描画シーン};
+pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無};
 pub use pass_tally::{大気のベイク済み画像生成パス数の記録, 間接照明生成パス数の記録};
 pub use ウインドウのハンドルの元の定義::ウインドウのハンドルの元;
 use 描画対象に付けたスキンと布の定義::{付ける資源の材料, 描画対象に付けたスキンと布};
