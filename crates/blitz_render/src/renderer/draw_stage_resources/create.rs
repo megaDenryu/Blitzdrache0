@@ -11,6 +11,7 @@ use super::描画段階資源;
 use crate::error::レンダラーエラー;
 use crate::frame_composition::フレーム構成;
 use crate::indirect_lighting::照明問い合わせ契約;
+use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -21,9 +22,9 @@ use crate::vulkan::descriptor::{シーンセットレイアウト一式, 照明�
 ///
 /// `シーンカラー形式`はシーンの処理位置の色アタッチメントの形式(ポスト処理があればHDR中間画像、無ければ
 /// スワップチェーン)であり、影の処理位置は深度だけへ書くため色形式を要らない。`照明問い合わせ契約`は世界の
-/// 間接照明方針から起動時に決まる契約で、遠方環境の選択肢だけが遠方環境と派生表現の資源を作る。
+/// 間接照明の方式から起動時に決まる契約で、遠方環境の選択肢だけが遠方環境と派生表現の資源を作る。
 /// `クラスタ選別が読むバッファ組一覧`は照明問い合わせ資源束が持つスロットごとのバッファの組であり、
-/// 選別の生成側のセットがこれを結ぶ。
+/// 選別の生成側のセットがこれを結ぶ。`空中遠近合成`はレンダラーの生成条件の値であり、空の処理位置の資源が合成の一式を作るかをこれだけが決める。
 pub(in crate::renderer) struct 生成要求<'a> {
     pub(in crate::renderer) 確保係: &'a GPU資源の確保係<'a>,
     pub(in crate::renderer) シーンカラー形式: vk::Format,
@@ -31,6 +32,7 @@ pub(in crate::renderer) struct 生成要求<'a> {
     pub(in crate::renderer) シェーダー: &'a シェーダー束,
     pub(in crate::renderer) 構成: フレーム構成,
     pub(in crate::renderer) 照明問い合わせ契約: 照明問い合わせ契約,
+    pub(in crate::renderer) 空中遠近合成: 空中遠近合成の有無,
     pub(in crate::renderer) クラスタ選別が読むバッファ組一覧: &'a [照明問い合わせのバッファ組],
 }
 
@@ -45,7 +47,7 @@ pub(super) fn 生成する(要求: 生成要求<'_>) -> Result<描画段階資�
             return Err(誤り);
         }
     };
-    let 任意 = match optional_stages::組み立てる(&要求) {
+    let 任意 = match optional_stages::任意段階の資源を組み立てる(&要求) {
         Ok(値) => 値,
         Err(誤り) => {
             点光源の影.破棄する(要求.確保係.論理デバイス());

@@ -49,6 +49,19 @@ pub(crate) struct 束の描画入力 {
     pub(crate) 登録一式: 束の登録一式,
 }
 
+impl 束の描画入力 {
+    /// ゲームが決めた描画対象(`スキンと布を付ける描画対象の添字`)へ、スキンと布を付ける。付けないものは`None`で渡す。
+    pub(in crate::app) fn スキンと布を付ける(&mut self, スキン: Option<blitz_render::スキンメッシュ素材>, 布: Option<blitz_render::布素材>) -> Result<(), 起動エラー> {
+        if let Some(スキン) = スキン {
+            self.描画シーン.スキンを付ける(super::スキンと布を付ける描画対象の添字, スキン)?;
+        }
+        if let Some(布) = 布 {
+            self.描画シーン.布を付ける(super::スキンと布を付ける描画対象の添字, 布)?;
+        }
+        Ok(())
+    }
+}
+
 /// レンダラーへ描画シーンを渡した後に、同じ束IDでアプリの台帳へ入れる2つ。束の解除では同じ束IDで2つとも消える。
 pub(crate) struct 束の登録一式 {
     pub(crate) 可視材料一覧: Vec<群可視材料の登録>,

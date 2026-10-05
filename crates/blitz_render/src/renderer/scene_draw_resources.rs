@@ -24,8 +24,7 @@ use crate::vulkan::tracked_device::GPUデバイス;
 use bundle_lifecycle::破棄待ち束;
 use chunk_draw_resources::チャンク描画資源;
 
-pub(in crate::renderer) use create::起動シーンの束ID;
-pub(super) use create::{シーン描画資源生成要求, 束追加材料};
+pub(super) use create::束追加材料;
 pub(super) use work_area::作業領域更新入力;
 use work_area::描画計数集計;
 
@@ -44,10 +43,8 @@ impl シーン描画資源 {
     /// 注意: セットレイアウトを破棄するのは束の外であり、その破棄はここの全束のディスクリプタプールの破棄より後に来る
     /// (レイアウトはプールが割り当てたセットの生存前提である)。
     /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この束はその1段として呼ばれる(GPU待機済み)。
-    pub(super) fn 破棄する(&self, device: &GPUデバイス) {
-        for 待ち in &self.破棄待ち {
-            待ち.束().破棄する(device);
-        }
+    pub(super) fn 破棄する(&mut self, device: &GPUデバイス) {
+        self.破棄待ちを全て破棄する(device);
         for チャンク in &self.チャンク一覧 {
             チャンク.破棄する(device);
         }

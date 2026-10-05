@@ -35,14 +35,28 @@
 //! シミュレーションもEsca世界もゲームロジック層も知らないことをこの表が課し、逆向きに blitz_sim と blitz_esca と blitz_game の行へ書くことがその利用を許す。
 //! blitz_esca はゲーム『Esca』のロジック層であり、blitz_design・blitz_math・thiserror・graphite 以外を知らない(参照: `_doc/設計/Esca/設計正本.md`)。
 //! blitz_esca の graphite は、Escaの地点と経路の表現を、Rustの型で検査される型付きのグラフで書くための依存である(2026-09-26。Issue #187 の作業C)。
-//! 許可を先に置き、依存そのものは作業Gで足す。ゲームエンジンの内側の基盤のクレートへは許可しない(Issue #187 のオーナーの方針)。
+//! 許可を先に置き、依存そのものは作業Gで足す。ゲームエンジンの内側の基盤のクレートへは許可しない(Issue #187 のオーナーの裁定)。
 //! blitz_design_verification は設計の命題と検証の共通語彙の正本であり、通常依存は blitz_design だけである。ドメインのクレートも xtask も知らない
 //! (参照: `_doc/設計/設計オントロジー.md` 第7節から第10節)。**xtask のこのクレートへの依存は、命題と証拠の正本を二重化しないための例外である。**
 //! 構造の検証は xtask が抽出したグラフの上で走り、振る舞いの有限全数の検証はドメイン側の試験が実物の状態遷移関数を呼んで走る。
 //! 2つが同じ `命題` の型を語らなければ、構造の原子と振る舞いの原子を1つの連言へ結べない。写しを置くと、この表が別の箇所で禁じている
 //! 「正本と写しで同じ値を持つべき定数の一致」の精神に反する二重の台帳になる(2026-09-22。Issue #174 のオーナー裁定)。
+//! blitz_shader_spirv はシェーダーをSPIR-Vへコンパイルするビルドスクリプトと、その結果のバイト列だけを持つ。実行時の処理を持たず、
+//! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
+//! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
+//! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
+//! 共有の層のクレートは、下の `共有の層` の宣言で名指す。名指したクレートの行が blitz_app の行に含まれることは、その宣言が機械で確かめる。
+//! 表示の据え付けのクレートのように共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
 
-pub(super) const 白リスト: [(&str, &[&str]); 15] = [
+use super::共有の層の包含の検査::共有の層の宣言;
+
+/// 共有の層の包含の検査が違反を指すファイル。この表そのものである。
+pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whitelist/ledger.rs";
+
+/// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_shader_spirv"]);
+
+pub(super) const 白リスト: [(&str, &[&str]); 17] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -54,13 +68,28 @@ pub(super) const 白リスト: [(&str, &[&str]); 15] = [
         &["blitz_assembly", "blitz_collision", "blitz_engine", "blitz_math", "gltf", "image", "rayon", "serde", "serde_json", "thiserror"],
     ),
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math"]),
-    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]), // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
-    ("blitz_ecs", &["thiserror"]),                                                  // 個体群の基盤。具体ゲームも物理も描画も知らない
-    ("blitz_game", &["blitz_design", "blitz_math"]),                                // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
-    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),       // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),     // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
+    ("blitz_ecs", &["thiserror"]),                                                      // 個体群の基盤。具体ゲームも物理も描画も知らない
+    ("blitz_game", &["blitz_design", "blitz_math"]),                                    // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
+    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),           // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_shader_spirv", &[]),                                                        // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     (
         "blitz_app",
-        &["blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_sim", "winit", "raw-window-handle", "thiserror", "egui", "egui-winit"],
+        &[
+            "blitz_appearance",
+            "blitz_design", // UIの画像の位置と部分更新を不変の引数データとして宣言するために許す
+            "blitz_engine",
+            "blitz_game",
+            "blitz_math",
+            "blitz_render",
+            "blitz_shader_spirv",
+            "blitz_sim",
+            "winit",
+            "thiserror",
+            "egui",
+            "egui-winit",
+        ],
     ),
     ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
     ("editor_server", &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_engine"]),

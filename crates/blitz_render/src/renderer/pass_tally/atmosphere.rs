@@ -19,7 +19,7 @@ pub struct 大気のベイク済み画像生成パス数の記録 {
 }
 
 impl 大気のベイク済み画像生成パス数の記録 {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self {
             先頭フレームの列: Vec::with_capacity(列の上限),
             数えたフレーム数: 0,

@@ -10,15 +10,15 @@ use std::path::Path;
 
 use blitz_render::{レンダラー, 深度読み戻し画像};
 
-use super::super::draw_dispatch::描画の到達;
 use super::寸法を書く;
 use crate::error::起動エラー;
+use blitz_render::描画結果;
 
-pub(super) fn 最終深度を読み戻して書き出す(レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &Path) -> Result<描画の到達, 起動エラー> {
+pub(super) fn 最終深度を読み戻して書き出す(レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &Path) -> Result<描画結果, 起動エラー> {
     match レンダラー.一フレーム描画して最終深度を読み戻す(描画入力)? {
         blitz_render::読み戻し結果::読み戻した(画像) => {
             書き出す(&画像, ダンプ先)?;
-            Ok(描画の到達::提示した)
+            Ok(描画結果::提示した)
         }
         blitz_render::読み戻し結果::見送った(理由) => Err(起動エラー::フレームダンプ失敗(format!("ダンプ対象フレームで描画が見送られた: {理由:?}"))),
     }

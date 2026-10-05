@@ -23,7 +23,7 @@ pub(super) struct 安定IDの発番 {
 }
 
 impl 安定IDの発番 {
-    pub(super) fn 新規() -> Self {
+    pub(super) fn 生成する() -> Self {
         Self {
             次の材質番号: 0,
             次のテクスチャ番号: 0,

@@ -15,7 +15,7 @@ pub(crate) struct バッファレジストリ {
 }
 
 impl バッファレジストリ {
-    pub(crate) fn 新規() -> Self {
+    pub(crate) fn 生成する() -> Self {
         Self { エントリ一覧: Vec::new() }
     }
 

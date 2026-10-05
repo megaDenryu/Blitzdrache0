@@ -1,7 +1,6 @@
 //! コンポジションルートが所有する `アプリ`(ApplicationHandler実装)。ウィンドウ生成・レンダラー生成・1フレーム実行の配線だけを行い、ロジックは書かない。
 //! `main.rs`が呼ぶ口は、生成する・起動時エラーを取り出す・検証カウンタを取得する・終了時報告を出す・据え付けを破棄する、の5つだけである。
 mod animation_state;
-mod aspect;
 pub(crate) mod cloth_reference;
 mod cloth_setup;
 mod cloth_wiring;
@@ -36,6 +35,15 @@ mod verification_observation;
 mod view_wiring;
 mod visibility;
 mod window_setup;
+#[cfg(test)]
+#[path = "天空と視点の配線の基準値の試験.rs"]
+mod 天空と視点の配線の基準値の試験;
+#[cfg(test)]
+#[path = "見え方の組み立ての基準値の試験.rs"]
+mod 見え方の組み立ての基準値の試験;
+#[cfg(test)]
+#[path = "試験の共通.rs"]
+mod 試験の共通;
 use crate::cli::{描画対象の並べ方, 起動モード};
 use crate::{error::起動エラー, input::入力状態};
 use blitz_render::クリアカラー;
@@ -47,7 +55,6 @@ use one_time_launch_settings::起動時に一度だけ使う設定;
 use resource_wiring::資源の配線;
 use screen_installation::画面の据え付け;
 use self_operation_wiring::自己操作の配線;
-pub(crate) use time_of_day::{太陽天頂区間の記録, 空の再現条件, 遠方環境の鍵の記録, 遠方環境更新判定};
 pub(crate) use time_step::{固定刻みの番号, 描画機会の番号, 描画補間の割合, 進める刻み数};
 use verification_launch_settings::検収の起動設定;
 use verification_observation::検収の観測;
@@ -77,13 +84,12 @@ pub(crate) struct アプリ {
     世界実行: crate::world_execution::世界実行, // ゲーム世界を進める時間意味ごとの入口と、2つのゲームが共有する状態
     時間進行: time_step::時間進行配線,          // その描画で固定刻みを何本進めるかと、この描画機会の番号と今から進める固定刻みの番号を持つ配線
     クリア色: クリアカラー,
-    天空: time_of_day::天空配線, // 空と時刻の配線
-    世界の描画構成: create::世界の描画構成,
+    天空: time_of_day::天空配線,                              // 空と時刻の配線
+    レンダラーの生成条件: blitz_render::レンダラーの生成条件, // 起動時に1度だけ作り、画面の作り方へ写す。局所可視性の検収も読む
     検収の起動設定: 検収の起動設定,
     検収の観測: 検収の観測,
     計測つまみ: frame::描画の計測つまみ,
-    露出: crate::cli::露出倍率,
-    ブレンド: crate::cli::アニメーションのブレンド係数,
+    表示設定: crate::overlay_ui::表示設定, // 露出とアニメーションのブレンド。開発パネルが編集し、描画入力が読む
     アニメーション: Option<animation_state::アニメーション再生>,
     布の配線: 布の配線,
     アニメ時刻: blitz_math::秒, // アニメーション時刻(その描画で進めた刻み数×基本刻みで歩進する)

@@ -1,20 +1,27 @@
-//! 描画シーン素材: 描画対象素材の非空の一覧と、その中で動く個体の宣言。
+//! 描画シーン素材: 描画対象素材の非空の一覧と、その中で動く個体の宣言と、描画対象へ付けるスキンと布。
 //!
 //! 動く個体の宣言をこの型が持つのは、束の読込より前に確定していなければならないためである。動く個体だけが
 //! フレームスロットごとのバッファを持ち、そのバッファをディスクリプタが束の読込時に結ぶ
-//! (参照: `moving_instance_declaration.rs`)。
+//! (参照: `moving_instance_declaration.rs`)。スキンと布を付ける操作は`描画対象へ付ける素材の定義`にある。
 
 mod moving_instance_declaration;
+#[path = "描画対象へ付ける素材の定義.rs"]
+mod 描画対象へ付ける素材の定義;
 
 pub use moving_instance_declaration::動く個体の宣言;
+pub(crate) use 描画対象へ付ける素材の定義::描画対象へ付ける素材;
 
+use crate::cloth_material::布素材;
 use crate::error::{レンダラーエラー, 生成要求不一致エラー};
 use crate::render_object_material::描画対象素材;
+use crate::skin_mesh::スキンメッシュ素材;
 
 /// 空シーンをVulkan生成境界へ渡せないようにする入力。
 pub struct 描画シーン素材 {
     描画対象一覧: Vec<描画対象素材>,
     動く個体一覧: Vec<動く個体の宣言>,
+    スキン: Option<描画対象へ付ける素材<スキンメッシュ素材>>, // スキンを付けた素材のときだけ`Some`
+    布: Option<描画対象へ付ける素材<布素材>>,                 // 布を付けた素材のときだけ`Some`
 }
 
 impl 描画シーン素材 {
@@ -23,7 +30,10 @@ impl 描画シーン素材 {
         描画対象一覧.push(先頭の描画対象);
         描画対象一覧.extend(残りの描画対象一覧);
         Self {
-            描画対象一覧, 動く個体一覧: Vec::new()
+            描画対象一覧,
+            動く個体一覧: Vec::new(),
+            スキン: None,
+            布: None,
         }
     }
 

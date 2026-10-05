@@ -5,7 +5,7 @@ use blitz_math::メートル;
 
 use super::band::距離区分の区間;
 use super::settings::多段設定;
-use super::split_policy::距離区分の分け方;
+use super::距離区分の分け方の定義::距離区分の分け方;
 use super::{距離区分の境界数, 距離区分数};
 
 /// 分割深度・距離区分の区間・ブレンド幅の3つは同じ計算から一度に出るため、1つの値として返す。

@@ -2,15 +2,18 @@
 
 use thiserror::Error;
 
-/// 起動から実行までで起こりうる失敗を表す。
+#[path = "error/埋め込みシェーダーの組み立てエラーからの変換.rs"]
+mod 埋め込みシェーダーの組み立てエラーからの変換;
+#[path = "error/表示の据え付けエラーからの変換.rs"]
+mod 表示の据え付けエラーからの変換;
+
+// 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
 pub(crate) enum 起動エラー {
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
     ウィンドウ生成失敗(#[from] winit::error::OsError),
-    #[error("ウィンドウハンドルの取得に失敗した: {0}")]
-    ハンドル取得失敗(#[from] raw_window_handle::HandleError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     #[error("クリアカラーの生成に失敗した: {0}")]
@@ -80,7 +83,7 @@ pub(crate) enum 起動エラー {
     #[error("スモークのピクセル判定に失敗した: {0}")]
     ピクセル判定失敗(String),
     #[error("そのフレームの露出倍率を組めない: {0}")]
-    露出倍率不正(#[from] crate::cli::露出倍率エラー),
+    露出倍率不正(#[from] blitz_appearance::露出倍率エラー),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
     世界の形を尋ねる口の失敗(#[from] crate::world_execution::contract::世界の形を尋ねる口の実装エラー),
     #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]

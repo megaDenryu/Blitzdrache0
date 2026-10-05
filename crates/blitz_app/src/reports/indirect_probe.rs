@@ -17,21 +17,22 @@ mod report_error;
 mod row;
 mod specular_lookup;
 
+use blitz_engine::sky::太陽方向;
 use blitz_math::大域ワールド位置;
 use blitz_render::distant_environment::derived::鏡面畳込みの解像度;
 use blitz_render::読み戻し画像;
 
 pub(crate) use condition::遠方環境の検収条件;
 
-use crate::app::frame::フレーム視点;
+use blitz_appearance::カメラ相対フレームの視点;
 
 /// 照合に要る材料。1フレームぶんの視点と読み戻し画像、それに注入した条件と太陽方向を束ねる。
 pub(crate) struct 照合の材料<'a> {
     pub(crate) 条件: 遠方環境の検収条件,
     pub(crate) 画像: &'a 読み戻し画像,
-    pub(crate) 視点情報: &'a フレーム視点,
+    pub(crate) 視点情報: &'a カメラ相対フレームの視点,
     pub(crate) 大域ずらし量: 大域ワールド位置,
-    pub(crate) 太陽方向: [f32; 3], // 太陽から見た向き。ワールドの向きを太陽相対座標へ写すフレームがこの向きから決まる
+    pub(crate) 太陽方向: 太陽方向, // ワールドの向きを太陽相対座標へ写すフレームがこの向きから決まる
 }
 
 pub(crate) fn 代表板を照合する(材料: &照合の材料<'_>) {
@@ -39,7 +40,7 @@ pub(crate) fn 代表板を照合する(材料: &照合の材料<'_>) {
     let 期待の材料 = expected_color::期待の材料 {
         解析入力: &解析入力,
         鏡面の解像度: 鏡面畳込みの解像度::既定値(),
-        太陽方向: 材料.太陽方向.map(f64::from),
+        太陽方向: 材料.太陽方向.単精度の成分をそのまま倍精度にした単位方向(),
     };
     for (番号, 板) in plates::一覧().iter().enumerate() {
         match 板1枚を照合する(材料, &期待の材料, 板, 番号) {

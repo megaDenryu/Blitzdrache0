@@ -35,7 +35,7 @@ pub(crate) struct テクスチャ台帳 {
 }
 
 impl テクスチャ台帳 {
-    pub(in crate::vulkan::material_table) fn 新規() -> Self {
+    pub(in crate::vulkan::material_table) fn 生成する() -> Self {
         Self {
             id別: HashMap::new(),
             画像別: HashMap::new(),

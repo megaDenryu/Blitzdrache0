@@ -28,7 +28,7 @@ impl ソースアセットのコンパイル係<'_> {
         if 文書.document.meshes().next().is_none() {
             return Err(アセットコンパイルエラー::部品にメッシュが1つも無い);
         }
-        let 材質スロット = material_slots::解決する(&文書, 文書.document.meshes(), self.テクスチャの格納方針())?;
+        let 材質スロット = material_slots::解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
         let mut 段一覧 = Vec::new();
         for メッシュ in 文書.document.meshes() {
             段一覧.push(mesh::メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);

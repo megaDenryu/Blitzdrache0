@@ -17,7 +17,7 @@ use crate::acceptance::{判定の名前, 判定の破れ};
 const 立方体の面の数: u64 = 6;
 
 /// 影を持てる灯の上限件数。正本は`crates/blitz_render/src/point_light_shadow/capacity.rs`であり、
-/// xtaskが外部クレートへ依存しない方針のため値を持ち直している。この二重定義は`cargo xtask conform`の定数一致検査へ登録してある。
+/// xtaskが外部クレートへ依存しない決まりのため値を持ち直している。この二重定義は`cargo xtask conform`の定数一致検査へ登録してある。
 const 影を持てる灯の上限件数: u64 = 4;
 
 /// 立方体の1つの面の一辺のテクセル数。正本は上限件数と同じファイルであり、二重定義の扱いも同じである。

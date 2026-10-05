@@ -2,6 +2,7 @@
 //! 生成の逆順で全Vulkanリソースを破棄する:
 //! device_wait_idle → 読み戻しバッファ・パイプライン・コマンド・ジオメトリ → 提示資源
 //! → GPU環境(デバイス → サーフェス → メッセンジャー → インスタンス)。
+//! 注意: ウインドウのハンドルの元は、この破棄の後に、レンダラーのフィールドが捨てられるときGPU環境の描画面と一緒に手放される。Dropの本体が終わってからフィールドが捨てられるため、サーフェスの破棄より先にウインドウが消えることは無い。
 
 use super::レンダラー;
 use crate::vulkan::material_table::材質資源の作業環境;
@@ -29,7 +30,7 @@ impl レンダラー {
         self.材質資源表.破棄する(作業環境);
     }
 
-    fn 任意資源を破棄する(&self) {
+    fn 任意資源を破棄する(&mut self) {
         let device = self.環境.device();
         if let Some(バッファ) = &self.読み戻しバッファ {
             バッファ.破棄する(device);
@@ -42,12 +43,7 @@ impl レンダラー {
             計測.破棄する(device);
         }
         self.描画段階資源.破棄する(device);
-        if let Some(スキニング) = &self.スキニング {
-            スキニング.破棄する(device);
-        }
-        if let Some(布) = &self.布 {
-            布.破棄する(device);
-        }
+        self.スキンと布.破棄する(device);
         if let Some(ポスト処理) = &self.ポスト処理 {
             ポスト処理.破棄する(device);
         }

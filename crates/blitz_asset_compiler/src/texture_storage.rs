@@ -2,26 +2,29 @@
 //! どちらもGPUに1度も触れない純関数の層であり、実行時形式への配線は持たない。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`
 
-mod bake_by_policy;
 mod block_compression;
 mod level_pixels;
 mod mip_chain;
 mod pixel_color;
-mod storage_policy;
+#[path = "texture_storage/テクスチャ格納の方式の定義.rs"]
+mod テクスチャ格納の方式の定義;
+#[path = "texture_storage/格納の方式に従う焼き込み.rs"]
+mod 格納の方式に従う焼き込み;
 
 #[cfg(test)]
 mod all_levels_tests;
 #[cfg(test)]
-mod bake_by_policy_tests;
+#[path = "texture_storage/格納の方式に従う焼き込みの試験.rs"]
+mod 格納の方式に従う焼き込みの試験;
 
 use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットコンパイルエラー;
 
-pub use bake_by_policy::方針と役割に従って原寸を格納済みテクスチャへ焼く;
 pub use block_compression::rgba8の縮小段をbc1のバイト列へ符号化する;
 pub use mip_chain::{srgbの色として縦横を半分に縮める, srgbの色として縮小段の連なりを作る};
-pub use storage_policy::{テクスチャ格納の方式, 材質テクスチャ役割};
+pub use テクスチャ格納の方式の定義::{テクスチャ格納の方式, 材質テクスチャ役割};
+pub use 格納の方式に従う焼き込み::テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;
 
 /// 原寸のsRGBの色から全ての縮小段を焼き、段0から順に各段をBC1のバイト列へ符号化する。
 /// ブロック圧縮の格納は全段をファイルが持つため、実行時の縮小段の生成を1度も通らない。

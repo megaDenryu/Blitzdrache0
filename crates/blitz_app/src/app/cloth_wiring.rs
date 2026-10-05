@@ -16,10 +16,8 @@ mod grab_intervention;
 #[cfg(test)]
 mod grab_intervention_tests;
 
-use winit::dpi::PhysicalSize;
-
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_render::{レンダラー, 布の進める刻み数, 布フレーム入力};
+use blitz_render::{ウィンドウ寸法, レンダラー, 布の進める刻み数, 布フレーム入力};
 
 use super::cloth_reference::布の参照比較;
 use super::cloth_setup::布プリセット;
@@ -51,7 +49,19 @@ impl 布の配線 {
         self.参照比較 = 参照比較;
     }
 
-    pub(in crate::app) fn この描画の入力を作る(&mut self, 掴み: Option<(f32, f32)>, 物理寸法: PhysicalSize<u32>, 刻み数: 進める刻み数) -> Result<Option<布フレーム入力>, 起動エラー> {
+    // 布を付けた描画束を外したときに、布を持たない起動と同じ状態へ戻す。束と一緒に布もレンダラーから外れるため、
+    // 外したフレームから布の入力を作らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断16」のA)。
+    pub(in crate::app) fn 描画束と一緒に布を外す(&mut self) {
+        *self = Self::布を持たない状態から始める();
+    }
+
+    // 布を付けて載せ直した描画束の布の入力の出どころを据える。束を足し終えた後に呼ぶ。
+    pub(in crate::app) fn 載せ直した束の布を据える(&mut self, プリセット: 布プリセット, 参照比較: Option<布の参照比較>) {
+        self.プリセット = Some(プリセット);
+        self.参照比較 = 参照比較;
+    }
+
+    pub(in crate::app) fn この描画の入力を作る(&mut self, 掴み: Option<(f32, f32)>, 物理寸法: ウィンドウ寸法, 刻み数: 進める刻み数) -> Result<Option<布フレーム入力>, 起動エラー> {
         let Some(プリセット) = &self.プリセット else {
             return Ok(None);
         };
@@ -87,15 +97,15 @@ impl 布の配線 {
 impl アプリ {
     /// 毎描画の布の入力。`アプリ`が持つ入力状態とウィンドウの寸法を集めて布の配線へ渡す。
     pub(super) fn この描画の布入力を作る(&mut self, 刻み数: 進める刻み数) -> Result<Option<布フレーム入力>, 起動エラー> {
-        let 物理寸法 = 画面の据え付け::描画の最中に見る(&self.据え付け).ウィンドウの物理寸法();
+        let 物理寸法 = 画面の据え付け::描画の最中に見る(&self.据え付け).表示を見る().物理寸法();
         self.布の配線.この描画の入力を作る(self.入力状態.掴み操作(), 物理寸法, 刻み数)
     }
 }
 
 /// 掴んでいる描画だけ、カーソル位置(物理px)をプリセットの写像でワールドの目標位置へ写す。
-fn 掴みの目標位置を求める(掴み: Option<(f32, f32)>, 物理寸法: PhysicalSize<u32>, プリセット: &布プリセット) -> Option<位置<ワールド>> {
+fn 掴みの目標位置を求める(掴み: Option<(f32, f32)>, 物理寸法: ウィンドウ寸法, プリセット: &布プリセット) -> Option<位置<ワールド>> {
     let (px, py) = 掴み?;
-    Some(目標位置へ写す(プリセット, px, py, 物理寸法.width, 物理寸法.height))
+    Some(目標位置へ写す(プリセット, px, py, 物理寸法.幅(), 物理寸法.高さ()))
 }
 
 /// カーソル位置(物理px)をプリセットの写像(中心+横基底*x正規化座標+縦基底*y正規化座標)でワールドへ写す。

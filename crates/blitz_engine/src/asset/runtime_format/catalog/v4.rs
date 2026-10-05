@@ -12,7 +12,7 @@ const 種から生成: u32 = 1;
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 40;
 
 pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ, アセット実行時形式エラー> {
-    let mut 入力 = 読取位置::新規(内容);
+    let mut 入力 = 読取位置::生成する(内容);
     let 世界の由来 = 由来を読む(&mut 入力)?;
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
@@ -37,7 +37,7 @@ pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ,
 }
 
 pub(super) fn カタログ内容を書く(カタログ: &カタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
-    let mut 出力 = 書込先::新規();
+    let mut 出力 = 書込先::生成する();
     由来を書く(&mut 出力, カタログ.世界の由来());
     let 一覧 = bytes::安定id順に並べる(カタログ);
     出力.件数(一覧.len())?;

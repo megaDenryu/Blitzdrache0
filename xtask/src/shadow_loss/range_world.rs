@@ -2,7 +2,7 @@
 //! 写しを持つのはxtaskが他クレートへ依存しない規律のためであり、正本は
 //! `crates/blitz_asset_compiler/src/vegetation/shadow_range_placement.rs`の配置と、
 //! `crates/blitz_app/src/app/scene_camera.rs`の植生シーンの初期カメラと、
-//! `crates/blitz_app/src/app/scene_lighting.rs`の検収用ライト方針である。
+//! `crates/blitz_app/src/app/scene_lighting.rs`の検収用ライティングの設定である。
 //!
 //! カメラは注視点(50, 0, 50)を距離45メートル・俯角60度で見下ろすため、視点は(50, 38.97, 72.5)にある。
 //! 可視判定が読む距離は個体の境界球の中心までであり、その中心は原型の直方体(水平半辺0.8メートル・高さ3メートル)の

@@ -6,19 +6,7 @@
 #![forbid(unsafe_code)]
 
 mod app;
-mod atmosphere_medium;
-#[cfg(test)]
-mod atmosphere_medium_tests;
 mod cli;
-mod embedded_auto_exposure_shaders;
-mod embedded_cloth_shaders;
-mod embedded_cluster_light_assignment_shader;
-mod embedded_derived_environment_shaders;
-mod embedded_distant_environment_shader;
-mod embedded_local_visibility_shaders;
-mod embedded_shaders;
-mod embedded_sky_shaders;
-mod embedded_temporal_reconstruction_shaders;
 mod embedded_xpbd_shaders;
 mod error;
 mod hot_reload;
@@ -28,6 +16,10 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "埋め込みシェーダーの組み立ての定義.rs"]
+mod 埋め込みシェーダーの組み立ての定義;
+#[path = "表示の据え付けの定義.rs"]
+mod 表示の据え付けの定義;
 
 use std::process::ExitCode;
 
@@ -80,8 +72,8 @@ fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動エ�
     終了処理する(アプリ)
 }
 
-/// 検収が検証層の件数を読むための見出し。文字列は`xtask/src/validation_count.rs`の写しと一致していなければならず、
-/// 食い違いは`cargo xtask conform`の文言の契約の検査が拒む。
+// 検収が検証層の件数を読むための見出し。文字列は`xtask/src/validation_count.rs`の写しと一致していなければならず、
+// 食い違いは`cargo xtask conform`の文言の契約の検査が拒む。
 const 検証層の指摘件数の見出し: &str = "検証層のエラー・警告合計件数:";
 
 fn 終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動エラー> {

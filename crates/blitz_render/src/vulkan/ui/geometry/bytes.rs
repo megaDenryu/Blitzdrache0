@@ -1,5 +1,5 @@
 //! UI頂点・インデックス列をGPU境界のバイト列へ変換する。成分ごとの`to_le_bytes`で
-//! 組み立て、構造体パディングの前提に依存しない(`vulkan::geometry::bytes`と同じ方針)。
+//! 組み立て、構造体パディングの前提に依存しない(`vulkan::geometry::bytes`と同じ書き方)。
 
 use crate::ui_vertex::UI頂点;
 

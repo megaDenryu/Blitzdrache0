@@ -17,7 +17,7 @@ pub(super) enum フレーム別の記録 {
 }
 
 impl フレーム別の記録 {
-    pub(super) const fn 新規() -> Self {
+    pub(super) const fn 生成する() -> Self {
         Self::採らない
     }
 
