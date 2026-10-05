@@ -195,7 +195,6 @@ dependencies = [
  "blitz_sim",
  "egui",
  "egui-winit",
- "raw-window-handle",
  "thiserror 2.0.19",
  "winit",
 ]

@@ -85,7 +85,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 17] = [
             "blitz_shader_spirv",
             "blitz_sim",
             "winit",
-            "raw-window-handle",
             "thiserror",
             "egui",
             "egui-winit",
