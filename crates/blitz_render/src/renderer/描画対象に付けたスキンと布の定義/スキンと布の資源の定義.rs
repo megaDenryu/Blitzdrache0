@@ -46,10 +46,10 @@ impl スキンと布の資源 {
     }
 
     // その描画束の描画対象へ付けたスキンと布を取り出す。残るのは別の描画束へ付けたものだけである。
-    pub(in crate::renderer) fn 描画束の分を取り出す(&mut self, 束id: 描画束ID) -> Self {
+    pub(in crate::renderer) fn 描画束の分を取り出す(&mut self, 描画束の番号: 描画束ID) -> Self {
         Self {
-            スキン: self.スキン.take_if(|スキン| スキン.対象().束id() == 束id),
-            布: self.布.take_if(|布| 布.対象().束id() == 束id),
+            スキン: self.スキン.take_if(|スキン| スキン.対象().描画束の番号() == 描画束の番号),
+            布: self.布.take_if(|布| 布.対象().描画束の番号() == 描画束の番号),
         }
     }
 

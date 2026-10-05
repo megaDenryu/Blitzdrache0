@@ -7,12 +7,12 @@ use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::renderer) struct 付けたスキン {
     対象: 描画束の中の対象,
-    一式: スキニング一式,
+    スキニング資源: スキニング一式,
 }
 
 impl 付けたスキン {
-    pub(in crate::renderer) fn 生成する(対象: 描画束の中の対象, 一式: スキニング一式) -> Self {
-        Self { 対象, 一式 }
+    pub(in crate::renderer) fn 生成する(対象: 描画束の中の対象, スキニング資源: スキニング一式) -> Self {
+        Self { 対象, スキニング資源 }
     }
 
     pub(in crate::renderer) fn 対象(&self) -> 描画束の中の対象 {
@@ -20,11 +20,11 @@ impl 付けたスキン {
     }
 
     pub(in crate::renderer) fn スキニング(&self) -> &スキニング一式 {
-        &self.一式
+        &self.スキニング資源
     }
 
     // 前提: GPUがこの資源を使い終えている(まだ1度も描いていないか、破棄待ちを経た)。
     pub(in crate::renderer) fn 破棄する(self, device: &GPUデバイス) {
-        self.一式.破棄する(device);
+        self.スキニング資源.破棄する(device);
     }
 }
