@@ -15,7 +15,7 @@ const 項目一覧: [未是正の自由関数; 20] = [
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages.rs", "大気の上へ積む", "任意段階の資源"),
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages.rs", "大気の上へ積む", "生成要求"),
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages.rs", "布シャドウを生成する", "生成要求"),
-    未是正の自由関数::生成する("draw_stage_resources/create/optional_stages.rs", "組み立てる", "生成要求"),
+    未是正の自由関数::生成する("draw_stage_resources/create/optional_stages.rs", "任意段階の資源を組み立てる", "生成要求"),
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages/distant_environment.rs", "生成する", "生成要求"),
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages/sky_stage.rs", "大気のベイク済み画像を生成する", "生成要求"),
     未是正の自由関数::生成する("draw_stage_resources/create/optional_stages/sky_stage.rs", "空を生成する", "生成要求"),
@@ -25,7 +25,7 @@ const 項目一覧: [未是正の自由関数; 20] = [
     未是正の自由関数::生成する("scene_draw_resources/work_area/object_entry.rs", "積む", "描画対象の材料"),
     未是正の自由関数::生成する("scene_draw_resources/work_area/object_entry.rs", "積む", "描画発行受け皿"),
     未是正の自由関数::生成する("scene_draw_resources/work_area/stage_issue.rs", "積む", "描画発行受け皿"),
-    未是正の自由関数::生成する("view_uniform_write.rs", "組み立てる", "ビュー射影の行列一式"),
+    未是正の自由関数::生成する("view_uniform_write.rs", "ビュー定数内容を組み立てる", "ビュー射影の行列一式"),
 ];
 
 pub fn 一覧() -> 区画の一覧 {
