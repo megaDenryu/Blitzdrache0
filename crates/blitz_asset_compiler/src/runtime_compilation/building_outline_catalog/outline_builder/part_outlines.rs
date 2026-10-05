@@ -6,23 +6,29 @@ use blitz_assembly::{部品ID, 部品の境界箱};
 
 use super::super::definition_material::建物定義の材料;
 use super::super::error::建物外形カタログエラー;
+use crate::asset_layout::ソースルート;
 use crate::loader::部品のglTFのファイル;
-use crate::runtime_compilation::source_location::外部ソースルート;
 
 pub(super) struct 部品の外形 {
     pub(super) 識別子: 部品ID,
     pub(super) 境界箱: 部品の境界箱,
 }
 
-pub(super) fn 部品のパス一覧を参照する(外部ルート: &外部ソースルート, 材料: &建物定義の材料) -> Result<Vec<PathBuf>, 建物外形カタログエラー> {
+/// 宣言した部品のソースがファイルとして無ければ、どの建物定義のどのパスかを名指して失敗させる。
+/// glTFの読み取りの失敗へ任せないのは、宣言の破れと部品の中身の破れを受け手が区別できるようにするためである。
+pub(super) fn 部品のパス一覧を参照する(部品のソースルート: &ソースルート, 材料: &建物定義の材料) -> Result<Vec<PathBuf>, 建物外形カタログエラー> {
     材料
         .由来
         .部品一覧()
         .iter()
         .map(|部品| {
-            外部ルート.相対パスが指すソースを参照する(部品.ソース相対パス()).map_err(|原因| 建物外形カタログエラー::部品ソースを参照できない {
+            let パス = 部品のソースルート.宣言の相対パスが指すソース(部品.ソース相対パス());
+            if パス.is_file() {
+                return Ok(パス);
+            }
+            Err(建物外形カタログエラー::部品ソースが無い {
                 建物定義: 材料.識別子の文字列().to_string(),
-                原因,
+                パス,
             })
         })
         .collect()

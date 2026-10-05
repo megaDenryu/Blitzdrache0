@@ -47,7 +47,7 @@ export class 置ける建物の棚 extends LV2HtmlComponentBase implements I配�
     public 建物定義一覧を更新する(定義一覧: ReadonlyArray<建物外形定義>): void {
         this._建物の並び.clearChildren()
         this._カタログの断り = 定義一覧.length === 0
-            ? '置ける建物の定義がありません(外部アセットの置き場が無い環境では定義0件になります)'
+            ? '置ける建物の定義がありません(建物外形カタログが定義を1件も持っていません)'
             : ''
         this._断りの札.文言を設定する(this._カタログの断り)
         for (const 定義 of 定義一覧.filter((候補) => 候補.用途 === '家屋')) {
