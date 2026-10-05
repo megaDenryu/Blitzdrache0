@@ -7,8 +7,9 @@ use std::sync::Arc;
 use ash::vk;
 
 use super::GPU環境;
+use super::組み立て途中のgpu環境の定義::組み立て途中のGPU環境;
 use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
-use crate::error::{レンダラーエラー, 生成要求不一致エラー};
+use crate::error::レンダラーエラー;
 use crate::extent::ウィンドウ寸法;
 use crate::present_display::{実表示計測状況, 実表示計測要求};
 use crate::renderer::ウインドウのハンドルの元;
@@ -20,45 +21,16 @@ use crate::vulkan::swapchain::スワップチェーン;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 impl GPU環境 {
-    /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。描画面を作った後で生成が失敗したときは、描画面とメッセンジャーとinstanceを破棄してから、ハンドルの元を手放す。
+    /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。
     pub(crate) fn 生成する(ハンドルの元: Arc<dyn ウインドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
         let デバッグ有効か = cfg!(debug_assertions);
         // 安全性: プロセス内で他にVulkanローダーを読み込んでいないことは
         // blitz_appがコンポジションルートとして唯一のレンダラーのみ生成することで保証する。
         let entry = unsafe { ash::Entry::load()? };
 
-        let 表示ハンドル = ハンドルの元.display_handle().map_err(生成要求不一致エラー::ハンドルの取り出しの失敗から作る)?.as_raw();
+        let 表示ハンドル = ハンドルの元.display_handle()?.as_raw();
         let instance = vulkan::instance::生成する(&entry, 表示ハンドル, デバッグ有効か)?;
-        let デバッグメッセンジャー = デバッグ有効か.then(|| vulkan::debug_messenger::デバッグメッセンジャー::生成する(&entry, &instance, 検証カウンタ)).transpose()?;
-
-        let 描画面 = ウインドウに結び付く描画面::生成する(&entry, &instance, ハンドルの元)?;
-        let デバイス = match 選んだ物理デバイスと作った論理デバイス::選んで作る(&instance, &描画面, 実表示計測要求) {
-            Ok(値) => 値,
-            Err(誤り) => {
-                描画面.破棄する();
-                if let Some(メッセンジャー) = &デバッグメッセンジャー {
-                    メッセンジャー.破棄する();
-                }
-                // 安全性: instanceはこの関数だけが持ち、論理デバイスは作られておらず、子のサーフェスとメッセンジャーは直前に破棄した。
-                unsafe { instance.destroy_instance(None) };
-                return Err(誤り);
-            }
-        };
-        let swapchain_loader = ash::khr::swapchain::Device::new(&instance, &デバイス.device);
-
-        Ok(Self {
-            entry,
-            instance,
-            デバッグメッセンジャー,
-            描画面,
-            physical_device: デバイス.physical_device,
-            device: デバイス.device,
-            queue: デバイス.queue,
-            キューファミリ添字: デバイス.キューファミリ添字,
-            swapchain_loader,
-            実表示計測状況: デバイス.実表示計測状況,
-            ディスクリプタ索引上限: デバイス.ディスクリプタ索引上限,
-        })
+        組み立て途中のGPU環境::生成する(entry, instance).環境を完成させる(デバッグ有効か, 表示ハンドル, ハンドルの元, 検証カウンタ, 実表示計測要求)
     }
 
     /// 論理デバイスで実際に有効化した拡張と一致する実表示計測を作る。
@@ -81,18 +53,18 @@ impl GPU環境 {
     }
 }
 
-// 描画面へ提示できる物理デバイスを選び、その上に論理デバイスを作った結果。論理デバイスを作るまでの手順を1つの失敗の経路にまとめ、失敗したときに片付けるものを描画面・メッセンジャー・instanceの3つに限る。
-struct 選んだ物理デバイスと作った論理デバイス {
-    physical_device: vk::PhysicalDevice,
-    キューファミリ添字: u32,
-    ディスクリプタ索引上限: ディスクリプタ索引上限,
-    device: GPUデバイス,
-    queue: vk::Queue,
-    実表示計測状況: 実表示計測状況,
+// 描画面へ提示できる物理デバイスを選び、その上に論理デバイスを作った結果。論理デバイスの生成はこの手順の最後の段であり、この手順が失敗したときに論理デバイスは残っていない。そのため失敗したときに片付けるものは、組み立て途中のGPU環境が持つ描画面・メッセンジャー・instanceの3つに限る。
+pub(super) struct 選んだ物理デバイスと作った論理デバイス {
+    pub(super) physical_device: vk::PhysicalDevice,
+    pub(super) キューファミリ添字: u32,
+    pub(super) ディスクリプタ索引上限: ディスクリプタ索引上限,
+    pub(super) device: GPUデバイス,
+    pub(super) queue: vk::Queue,
+    pub(super) 実表示計測状況: 実表示計測状況,
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
-    fn 選んで作る(instance: &ash::Instance, 描画面: &ウインドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウインドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
         let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
         // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
         // ここで読むのは、その1台の表容量に効く上限だけである。

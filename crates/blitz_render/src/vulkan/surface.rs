@@ -7,25 +7,27 @@ use std::sync::Arc;
 
 use ash::vk;
 
-use crate::error::{レンダラーエラー, 生成要求不一致エラー};
+use crate::error::レンダラーエラー;
 use crate::renderer::ウインドウのハンドルの元;
 
 pub(crate) struct ウインドウに結び付く描画面 {
     読み込み係: ash::khr::surface::Instance,
     サーフェス: vk::SurfaceKHR,
-    #[allow(dead_code)]
-    ハンドルの元: Arc<dyn ウインドウのハンドルの元>, // 注意: 読まれないが、サーフェスより長く保持し続けることに意味がある
+    _ハンドルの元: Arc<dyn ウインドウのハンドルの元>, // 注意: 値は読まれないが、サーフェスより長く保持し続けることに意味がある
 }
 
 impl ウインドウに結び付く描画面 {
-    pub(in crate::vulkan) fn 生成する(entry: &ash::Entry, instance: &ash::Instance, ハンドルの元: Arc<dyn ウインドウのハンドルの元>) -> Result<Self, レンダラーエラー> {
-        let 表示ハンドル = ハンドルの元.display_handle().map_err(生成要求不一致エラー::ハンドルの取り出しの失敗から作る)?.as_raw();
-        let ウインドウハンドル = ハンドルの元.window_handle().map_err(生成要求不一致エラー::ハンドルの取り出しの失敗から作る)?.as_raw();
+    pub(in crate::vulkan) fn 生成する(
+        entry: &ash::Entry, instance: &ash::Instance, 表示ハンドル: raw_window_handle::RawDisplayHandle, ハンドルの元: Arc<dyn ウインドウのハンドルの元>
+    ) -> Result<Self, レンダラーエラー> {
+        let ウインドウハンドル = ハンドルの元.window_handle()?.as_raw();
         let 読み込み係 = ash::khr::surface::Instance::new(entry, instance);
-        // 安全性: 2つのハンドルの指すウインドウは、ハンドルの元が生きているあいだ生きている。ハンドルの元はこの型が所有し、サーフェスを破棄するまで手放さない(冒頭の注意)。entry・instanceは呼び出し元が直前に生成済みで有効。
+        // 安全性: raw-window-handleの契約が保証するのは、生のハンドルが取り出した`&self`の借用のあいだ有効であることだけであり、サーフェスの寿命まで有効であることは保証しない。この型はwgpuと同じ考え方に立ち、ハンドルを返せる値(ハンドルの元)を所有し続けて、その値が生きているあいだネイティブのウインドウも生きていることに寿命を頼る。ハンドルの元は`破棄する`の後まで手放さない(冒頭の注意)。今想定するのはWindowsの`winit::window::Window`(を`Arc`で共有したもの)だけであり、値が生きていてもネイティブのウインドウが先に消える環境(Androidなど)はこの前提の外である。表示ハンドルは、呼び出し元が同じハンドルの元から取り出したものである。entry・instanceは呼び出し元が直前に生成済みで有効。
         let サーフェス = unsafe { ash_window::create_surface(entry, instance, 表示ハンドル, ウインドウハンドル, None)? };
         Ok(Self {
-            読み込み係, サーフェス, ハンドルの元
+            読み込み係,
+            サーフェス,
+            _ハンドルの元: ハンドルの元,
         })
     }
 
