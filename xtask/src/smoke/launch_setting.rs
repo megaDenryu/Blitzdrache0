@@ -71,7 +71,7 @@ impl 起動設定 {
         self.ポスト処理を外すか = true;
         self
     }
-    pub(super) fn 布を付ける(mut self) -> Self {
+    pub(super) fn 吊るし布を付ける(mut self) -> Self {
         self.付ける布 = 起動指定の布::吊るし布;
         self
     }
