@@ -1,0 +1,13 @@
+[package]
+name = "blitz_chunk_editing_core"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_math = { path = "../blitz_math" }
+thiserror = { workspace = true }

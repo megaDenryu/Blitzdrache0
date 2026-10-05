@@ -6,8 +6,8 @@ use std::path::Path;
 
 use serde::{Serialize, de::DeserializeOwned};
 
-use crate::atomic_file_write::一時ファイル経由で書き込む;
 use crate::storage::{保存要求エラー, 読み込みエラー};
+use blitz_atomic_file_write::一時ファイル経由の書き込み;
 
 pub(super) fn json構造体を読む<T: DeserializeOwned>(パス: &Path) -> Result<Option<T>, 読み込みエラー> {
     if !パス.is_file() {
@@ -20,7 +20,7 @@ pub(super) fn json構造体を読む<T: DeserializeOwned>(パス: &Path) -> Resu
 
 pub(super) fn json構造体を保存する<T: Serialize>(パス: &Path, データ: &T) -> Result<(), 保存要求エラー> {
     let 本文 = serde_json::to_string_pretty(データ)?;
-    一時ファイル経由で書き込む(パス, 本文.as_bytes())?;
+    一時ファイル経由の書き込み::親のディレクトリを作る書き込み.書き込む(パス, 本文.as_bytes())?;
     Ok(())
 }
 
@@ -32,6 +32,6 @@ pub(super) fn バイナリを読む(パス: &Path) -> Result<Option<Vec<u8>>, �
 }
 
 pub(super) fn バイナリを保存する(パス: &Path, バイト列: &[u8]) -> Result<(), 保存要求エラー> {
-    一時ファイル経由で書き込む(パス, バイト列)?;
+    一時ファイル経由の書き込み::親のディレクトリを作る書き込み.書き込む(パス, バイト列)?;
     Ok(())
 }

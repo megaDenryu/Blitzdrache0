@@ -8,7 +8,6 @@ mod assembled_scene;
 mod assembly_parts;
 mod assembly_reference;
 mod asset_layout;
-mod atomic_file_write;
 mod building_grid_source;
 mod chunk_directory_source;
 mod compile;

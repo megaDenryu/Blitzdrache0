@@ -19,6 +19,9 @@ mod source_root;
 mod world_directory_name;
 mod world_extent;
 mod world_source_directory;
+#[cfg(test)]
+#[path = "asset_layout/実行時形式の出力ルートの書き出しの試験.rs"]
+mod 実行時形式の出力ルートの書き出しの試験;
 
 pub use chunk_height_grid::{チャンクの高さ格子, チャンクの高さ格子ソース};
 pub use error::アセット配置エラー;
