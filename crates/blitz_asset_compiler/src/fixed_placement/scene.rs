@@ -16,8 +16,8 @@ use crate::error::アセットコンパイルエラー;
 use crate::placed_instance_count::{散らした種類の名前, 種類ごとの置いた個体の数, 置いた個体の数};
 use crate::placement::{原型と置き方の指定, 部品で組む散布の指定};
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::地形の焼きの定義::高さ格子;
-use crate::地形の焼きの定義::{地形の単色材質を作る, 高さ格子から地面の描画対象を作る};
+use blitz_terrain_bake::高さ格子;
+use blitz_terrain_bake::{地形の単色材質を作る, 高さ格子から地面の描画対象を作る};
 
 /// 地面の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値であり、固定物はこの次から番号を取る。
 /// 固定物と散布へ番号を配るのは`numbering`の採番である。

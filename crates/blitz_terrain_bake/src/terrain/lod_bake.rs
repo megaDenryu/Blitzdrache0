@@ -3,7 +3,7 @@
 
 use blitz_engine::{メッシュデータ, 地形LODメッシュ群};
 
-use crate::地形の焼きの定義::{地形の焼きのエラー, 高さ格子, 高さ格子エラー};
+use crate::{地形の焼きのエラー, 高さ格子, 高さ格子エラー};
 
 use super::lod_level::地形段諸元;
 use super::{skirt, skirt_depth, surface};

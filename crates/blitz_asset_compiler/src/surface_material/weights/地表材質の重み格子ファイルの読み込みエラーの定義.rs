@@ -5,7 +5,7 @@
 
 use thiserror::Error;
 
-use crate::地形の焼きの定義::地表材質の重み格子エラー;
+use blitz_terrain_bake::地表材質の重み格子エラー;
 
 #[derive(Debug, Error)]
 pub enum 地表材質の重み格子ファイルの読み込みエラー {

@@ -25,7 +25,7 @@ use self::manifest_file::エディターチャンクソースのファイル;
 use crate::building_grid_source::{建物の格子ソース, 格子由来の建物定義};
 use crate::error::アセットコンパイルエラー;
 use crate::runtime_compilation::建物定義ID;
-use crate::地形の焼きの定義::地表材質の重み格子;
+use blitz_terrain_bake::地表材質の重み格子;
 pub(crate) use placement::建物配置ソース;
 pub(crate) use scatter::散布の群ソース;
 pub(crate) use weight_source::地表材質の重みのソース;

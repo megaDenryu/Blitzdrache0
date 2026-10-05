@@ -4,7 +4,7 @@
 use std::path::Path;
 
 use super::{ヘッダー長, 固定識別値, 形式版, 高さ格子ファイルの読み込みエラー};
-use crate::地形の焼きの定義::{高さ格子, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 pub fn 高さ格子を読み込む(パス: &Path) -> Result<高さ格子, 高さ格子ファイルの読み込みエラー> {
     let バイト列 = std::fs::read(パス).map_err(|誤り| 高さ格子ファイルの読み込みエラー::ファイル読込失敗(format!("{}: {誤り}", パス.display())))?;

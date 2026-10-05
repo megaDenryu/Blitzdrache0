@@ -12,7 +12,7 @@ use super::super::scatter_specification::{密度場の指定, 密度場の散布
 use super::super::seed::配置の種;
 use super::super::{配置列を作る, 配置様式};
 use crate::generation_ledger::{マップ生成の乱数の種, 種の由来};
-use crate::地形の焼きの定義::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
 
 pub(super) const 検査用辺分割数: u16 = 64;
 pub(super) const 検査用一辺メートル: f32 = 100.0;

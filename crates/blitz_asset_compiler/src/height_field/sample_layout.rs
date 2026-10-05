@@ -11,7 +11,7 @@ use blitz_math::メートル;
 use super::axis_split::大域の格子添字をチャンクと格子内へ分ける;
 use super::chunk_rectangle::チャンクの矩形;
 use super::error::高さ場コンパイルエラー;
-use crate::地形の焼きの定義::{高さ格子, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 pub(super) struct 貼り合わせた格子の並び<'格子> {
     矩形: チャンクの矩形,

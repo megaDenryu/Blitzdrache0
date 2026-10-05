@@ -7,7 +7,7 @@ use blitz_collision::height_field::升目の値の生成エラー;
 use blitz_engine::{地形LODメッシュ群エラー, 地表の層の重ね合わせデータエラー};
 use thiserror::Error;
 
-use crate::地形の焼きの定義::{地表材質の重み格子エラー, 高さ格子エラー};
+use crate::{地表材質の重み格子エラー, 高さ格子エラー};
 
 #[derive(Debug, Error)]
 pub enum 地形の焼きのエラー {

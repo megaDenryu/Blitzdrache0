@@ -23,7 +23,7 @@ use crate::error::アセットコンパイルエラー;
 use crate::placed_instance_count::散らした種類の名前;
 use crate::placement::{根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 pub use error::部品で組んだ散布のコンパイルエラー;
 use expansion_run::部品で組む散布の展開係;

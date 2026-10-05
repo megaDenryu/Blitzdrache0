@@ -12,7 +12,7 @@ use crate::height_grid::高さ格子を読み込む;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::同居植生の指定;
-use crate::地形の焼きの定義::{地形の単色材質を作る, 高さ格子, 高さ格子から地面の描画対象を作る};
+use blitz_terrain_bake::{地形の単色材質を作る, 高さ格子, 高さ格子から地面の描画対象を作る};
 
 /// 地形の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値である。
 const 地形描画対象番号: u64 = 0;

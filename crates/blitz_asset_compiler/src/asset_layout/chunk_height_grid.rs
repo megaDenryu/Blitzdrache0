@@ -10,7 +10,7 @@ use blitz_engine::チャンク座標;
 
 use super::height_grid_file::高さ格子のファイル;
 use crate::height_grid::高さ格子ファイルの読み込みエラー;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 /// 焼く前のチャンク1つ。どの座標のどのファイルかを持ち、読み込むと中身を持つ形へ変わる。
 pub struct チャンクの高さ格子ソース {

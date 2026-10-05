@@ -4,7 +4,7 @@
 
 use blitz_engine::メッシュ頂点属性;
 
-use crate::地形の焼きの定義::{高さ格子, 高さ格子エラー};
+use crate::{高さ格子, 高さ格子エラー};
 
 use super::lod_level::地形段諸元;
 use super::vertex;

@@ -16,8 +16,8 @@ use crate::placed_instance_count::置いた個体の数;
 use crate::placement::配置の混合の通し番号;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
-use crate::地形の焼きの定義::段別メッシュを焼く;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::段別メッシュを焼く;
+use blitz_terrain_bake::高さ格子;
 
 /// 庭の地面の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値であり、固定物と群はこの次から番号を取る。
 const 庭の地面の描画対象番号: u64 = 0;

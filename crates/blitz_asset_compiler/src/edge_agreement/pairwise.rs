@@ -17,7 +17,7 @@ use blitz_engine::チャンク座標;
 use super::band::{一組の重なり帯を突き合わせる, 隣り合う向き};
 use super::error::縁の一致エラー;
 use crate::asset_layout::チャンクの高さ格子;
-use crate::地形の焼きの定義::{高さ格子, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 pub fn 隣り合うチャンクの重なり帯が一致することを確かめる(格子一覧: &[チャンクの高さ格子]) -> Result<(), 縁の一致エラー> {
     let Some(先頭) = 格子一覧.first() else {

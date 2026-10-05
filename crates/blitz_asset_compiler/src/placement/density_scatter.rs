@@ -18,8 +18,8 @@ use super::scatter_specification::密度場の散布;
 use super::seed::配置の種;
 use crate::error::{アセットコンパイルエラー, 散布コンパイルエラー};
 use crate::lattice_noise::格子雑音の値;
-use crate::地形の焼きの定義::負でない床をu16にする;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::負でない床をu16にする;
+use blitz_terrain_bake::高さ格子;
 
 /// 走査の区画の一辺に対する揺らぎの比率。区画の中心から動かせる幅は半分であるため、1未満なら区画の外へ出ない。
 /// 区画の外へ出さないのは、チャンクの縁を越えた個体が隣のチャンクの地面へめり込むためである。

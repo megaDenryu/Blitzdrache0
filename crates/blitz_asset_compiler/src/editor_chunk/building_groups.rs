@@ -24,7 +24,7 @@ use crate::placement::天頂まわりの回転を作る;
 use crate::runtime_compilation::骨格方式の役割ごとの部品の識別子を組む;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::static_physics::{建物の静的物理形状の組み手, 部品ごとの境界箱の表, 静的物理形状のコンパイルエラー};
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 impl ソースアセットのコンパイル係<'_> {
     pub(super) fn エディター建物の群と静的物理形状を作る(

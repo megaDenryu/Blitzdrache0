@@ -22,7 +22,7 @@ use crate::placement::deterministic_value::{用途, 零以上一未満};
 use crate::placement::{大きさの範囲, 天頂まわりの回転を作る};
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 /// 散布の群一覧を焼いた結果。
 pub(super) struct 焼いた散布の群一覧 {

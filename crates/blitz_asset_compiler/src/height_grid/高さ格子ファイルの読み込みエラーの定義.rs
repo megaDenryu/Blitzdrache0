@@ -5,7 +5,7 @@
 
 use thiserror::Error;
 
-use crate::地形の焼きの定義::高さ格子エラー;
+use blitz_terrain_bake::高さ格子エラー;
 
 #[derive(Debug, Error)]
 pub enum 高さ格子ファイルの読み込みエラー {

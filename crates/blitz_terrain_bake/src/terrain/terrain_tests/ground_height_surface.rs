@@ -5,7 +5,7 @@
 use blitz_engine::チャンク座標;
 
 use super::super::surface::{地形メッシュ組み立て, 表面を組み立てる};
-use crate::地形の焼きの定義::高さ格子;
+use crate::高さ格子;
 
 use super::fixture::{検査用諸元, 検査用辺分割数, 段一覧, 鞍型格子を切り出す};
 

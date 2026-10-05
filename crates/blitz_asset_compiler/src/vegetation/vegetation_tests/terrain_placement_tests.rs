@@ -5,7 +5,7 @@ use blitz_engine::チャンク座標;
 
 use crate::error::アセットコンパイルエラー;
 use crate::vegetation::terrain_placement;
-use crate::地形の焼きの定義::地形の焼きのエラー;
+use blitz_terrain_bake::地形の焼きのエラー;
 
 /// 座標から一意に決まる検査用の地表高さ。配置のYがこの値をそのまま運ぶことを見るため、XとZの両方に依存させる。
 fn 検査用の高さ(x: f32, z: f32) -> Result<f32, アセットコンパイルエラー> {

@@ -18,7 +18,7 @@ use crate::error::アセットコンパイルエラー;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 /// 原型1つ分の群と、そこへ置いた個体の数と、その原型が読んだファイルの一覧。
 pub(crate) struct 原型1つ分の群 {

@@ -11,12 +11,12 @@
 //!
 //! 型の定義(`height_grid`)と別のファイルに置くのは、この問い合わせが地形の焼きの部分木で衝突数学(blitz_collision)の計算を呼ぶ唯一の工程であり、
 //! 値と切り出しだけを持つ定義の側へ衝突数学の依存を入れないためである(切り出しの根拠の条3: 触れるのは諸元と標本の読み出しだけ)。
-//! 参照: `crates/blitz_asset_compiler/src/地形の焼きの定義/terrain/surface.rs`
+//! 参照: `crates/blitz_terrain_bake/src/terrain/surface.rs`
 
 use blitz_collision::height_field::{升目の一辺, 升目の中の比, 升目の四隅の高さ, 升目の地表の面};
 
-use crate::地形の焼きの定義::高さ格子;
-use crate::地形の焼きの定義::{地形の焼きのエラー, 負でない床をu16にする};
+use crate::高さ格子;
+use crate::{地形の焼きのエラー, 負でない床をu16にする};
 
 impl 高さ格子 {
     pub fn 地表高さを求める(&self, 局所x: f32, 局所z: f32) -> Result<f32, 地形の焼きのエラー> {

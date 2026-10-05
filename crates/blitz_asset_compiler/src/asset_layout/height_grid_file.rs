@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use super::error::アセット配置エラー;
 use crate::generation_ledger::{内容ハッシュ, 生成台帳エラー};
 use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みエラー};
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 #[repr(transparent)]
 pub struct 高さ格子のファイル(PathBuf);

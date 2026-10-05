@@ -13,7 +13,7 @@ use super::layout;
 use super::layout::水平配置;
 use super::orientation::天頂まわりの回転を作る;
 use crate::error::アセットコンパイルエラー;
-use crate::地形の焼きの定義::高さ格子;
+use blitz_terrain_bake::高さ格子;
 
 /// 個体の大きさの範囲。小物はすでに実測寸法で作られているため、倍率は個体差を作るぶんだけに留める。
 const 大きさの下限: f32 = 0.9;

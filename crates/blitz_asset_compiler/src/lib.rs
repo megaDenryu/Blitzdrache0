@@ -37,8 +37,6 @@ mod uniform_scale;
 mod vegetation;
 mod village;
 mod visual_sample;
-#[path = "地形の焼きの定義.rs"]
-mod 地形の焼きの定義;
 #[cfg(test)]
 #[path = "地面の描画対象の往復の試験.rs"]
 mod 地面の描画対象の往復の試験;
@@ -47,6 +45,9 @@ pub use assembly_reference::{正解の姿勢, 正解表, 正解表の読み込�
 pub use asset_layout::{
     アセット配置エラー, ソースルート, チャンクの高さ格子, チャンクの高さ格子ソース, チャンク目録ソースの置き場, 世界のディレクトリ名, 世界の広がり, 世界の広がりエラー, 場所巡りの世界のソースディレクトリ, 実行時形式のアセットの拡張子,
     実行時形式の出力ルート, 高さ格子のファイル,
+};
+pub use blitz_terrain_bake::{
+    地形の焼きのエラー, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元
 };
 pub use building_grid_source::*;
 pub use chunk_directory_source::{チャンク目録ソース, チャンク目録ソースを読み込む, チャンク目録ソース項目};
@@ -90,6 +91,3 @@ pub use texture_storage::{
 pub use uniform_scale::寸法を合わせる一様倍率;
 pub use vegetation::同居植生の指定;
 pub use visual_sample::目視見本の指定;
-pub use 地形の焼きの定義::{
-    地形の焼きのエラー, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元
-};

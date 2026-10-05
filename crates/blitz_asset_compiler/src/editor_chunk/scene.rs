@@ -15,7 +15,7 @@ use crate::error::アセットコンパイルエラー;
 use crate::height_grid::高さ格子を読み込む;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::地形の焼きの定義::{地表の層の重ね合わせの材質を作る, 高さ格子から地面の描画対象を作る};
+use blitz_terrain_bake::{地表の層の重ね合わせの材質を作る, 高さ格子から地面の描画対象を作る};
 
 const 地面の描画対象番号: u64 = 0;
 
