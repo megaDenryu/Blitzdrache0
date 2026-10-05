@@ -2,7 +2,7 @@
 //! `main.rs`が呼ぶ口は、生成する・起動時エラーを取り出す・検証カウンタを取得する・終了時報告を出す・据え付けを破棄する、の5つだけである。
 mod animation_state;
 pub(crate) mod cloth_reference;
-mod cloth_setup;
+pub(crate) mod cloth_setup;
 mod cloth_wiring;
 mod create;
 mod draw_bundle_ledger;

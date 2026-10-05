@@ -68,10 +68,8 @@ pub(crate) enum 起動エラー {
     描画入力不正(#[from] crate::app::scene_load::描画入力エラー),
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材エラー),
-    #[error("布の生成に失敗した: {0}")]
-    布生成失敗(#[from] blitz_sim::布生成エラー),
-    #[error("布素材の生成に失敗した: {0}")]
-    布素材不正(#[from] blitz_render::布素材エラー),
+    #[error("布の構築に失敗した: {0}")]
+    布の構築失敗(#[from] crate::app::cloth_setup::布の構築エラー),
     #[error("シーンのスキン情報が不整合だった: {0}")]
     スキン整合性不正(String),
     #[error("フレームダンプに失敗した: {0}")]
@@ -98,8 +96,6 @@ pub(crate) enum 起動エラー {
     XPBD計測の刻み幅不正(#[from] blitz_sim::刻み幅エラー),
     #[error("XPBDの計測のコンプライアンスを作れない: {0}")]
     XPBD計測のコンプライアンス不正(#[from] blitz_sim::コンプライアンスエラー),
-    #[error("布の曲げのコンプライアンスを作れない: {0}")]
-    布の曲げのコンプライアンス不正(#[from] blitz_sim::曲げのコンプライアンスエラー),
     #[error("XPBDの計測の逆質量を作れない: {0}")]
     XPBD計測の逆質量不正(#[from] blitz_math::質量エラー),
 }
