@@ -55,7 +55,7 @@ pub(super) fn ウィンドウとレンダラーを作る(
     };
 
     let レンダラー = レンダラー::生成する(
-        Arc::clone(&window),
+        Arc::<winit::window::Window>::clone(&window),
         寸法,
         シェーダー束,
         描画入力.描画シーン,
