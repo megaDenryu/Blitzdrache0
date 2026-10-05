@@ -4,6 +4,9 @@
 
 use std::collections::HashMap;
 
+use super::texture_id_map;
+use super::texture_sync::UIテクスチャの更新;
+
 struct 鏡像 {
     幅: usize,
     高さ: usize,
@@ -20,7 +23,7 @@ impl テクスチャミラー {
     }
 
     /// パッチを鏡へ反映し、更新後の全体(幅・高さ・rgba8)を返す。
-    pub(super) fn 反映して全体を得る(&mut self, id: egui::TextureId, delta: &egui::epaint::ImageDelta) -> (usize, usize, Vec<u8>) {
+    fn 反映して全体を得る(&mut self, id: egui::TextureId, delta: &egui::epaint::ImageDelta) -> (usize, usize, Vec<u8>) {
         let [パッチ幅, パッチ高さ] = delta.image.size();
         let パッチrgba8 = 画像データをrgba8へ変換する(&delta.image);
 
@@ -48,9 +51,29 @@ impl テクスチャミラー {
         }
     }
 
-    pub(super) fn 削除する(&mut self, id: egui::TextureId) {
+    fn 削除する(&mut self, id: egui::TextureId) {
         self.表.remove(&id);
     }
+
+    /// 差分の登録(部分更新を含む)を鏡へ反映して全体の登録へ写し、続けて削除を写す。並びはeguiの差分の並びを保つ。
+    pub(super) fn 差分を反映して更新の列を作る(&mut self, 差分: &egui::TexturesDelta) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材エラー> {
+        let mut 更新の列 = Vec::with_capacity(差分.set.len() + 差分.free.len());
+        for (id, パッチ) in &差分.set {
+            let (幅, 高さ, rgba8) = self.反映して全体を得る(*id, パッチ);
+            let 素材 = blitz_render::UIテクスチャ素材::生成する(usize要素をu32へ変換する(幅), usize要素をu32へ変換する(高さ), rgba8)?;
+            更新の列.push(UIテクスチャの更新::登録(texture_id_map::eguiのテクスチャidをuiテクスチャidへ変換する(*id), 素材));
+        }
+        for id in &差分.free {
+            self.削除する(*id);
+            更新の列.push(UIテクスチャの更新::削除(texture_id_map::eguiのテクスチャidをuiテクスチャidへ変換する(*id)));
+        }
+        Ok(更新の列)
+    }
+}
+
+/// テクスチャ寸法(egui由来、実運用でu32に収まる)をu32へ変換する。
+fn usize要素をu32へ変換する(値: usize) -> u32 {
+    u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャ寸法がu32に収まらない: {値}"))
 }
 
 fn 部分書き込みする(全体rgba8: &mut [u8], 全体幅: usize, x: usize, y: usize, パッチ幅: usize, パッチ高さ: usize, パッチrgba8: &[u8]) {

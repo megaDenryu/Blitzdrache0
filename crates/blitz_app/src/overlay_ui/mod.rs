@@ -3,6 +3,11 @@
 //! 開発パネルはF3で表示を切り替え、既定は非表示、`--dev-ui`で起動時から表示する。
 //! 重ねるものが1つも無いフレームはeguiを一切実行しない。
 
+#[cfg(test)]
+#[path = "UI描画の変換の基準値の試験.rs"]
+mod UI描画の変換の基準値の試験;
+#[path = "UI描画の変換器.rs"]
+mod UI描画の変換器;
 mod font_setup;
 mod frame_time;
 mod game_screen;
@@ -25,13 +30,12 @@ use winit::event::WindowEvent;
 use winit::window::Window;
 
 use crate::error::起動エラー;
+use UI描画の変換器::UI描画の変換器;
 use frame_time::フレーム時間計測;
-use texture_mirror::テクスチャミラー;
 
 pub(crate) struct 画面へ重ねるUI {
-    コンテキスト: egui::Context,
+    変換器: UI描画の変換器,
     winit統合: egui_winit::State,
-    ミラー: テクスチャミラー,
     フレーム時間: フレーム時間計測,
     開発パネルを表示するか: bool,
 }
@@ -43,9 +47,8 @@ impl 画面へ重ねるUI {
         let 初期ppp = egui_winit::pixels_per_point(&コンテキスト, window);
         let winit統合 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, window, Some(初期ppp), window.theme(), None);
         Self {
-            コンテキスト,
+            変換器: UI描画の変換器::生成する(コンテキスト),
             winit統合,
-            ミラー: テクスチャミラー::生成する(),
             フレーム時間: フレーム時間計測::生成する(),
             開発パネルを表示するか: 開発パネルの初期表示,
         }
@@ -69,8 +72,8 @@ impl 画面へ重ねるUI {
         self.winit統合.on_window_event(window, event).consumed
     }
 
-    /// このフレームぶんのegui実行と、UIテクスチャ反映・メッシュ変換までを行う。
-    /// 重ねるものが1つも無いフレームはeguiを実行せず`None`を返す(判断34)。
+    /// このフレームぶんのegui実行と、メッシュ変換・UIテクスチャ反映までを行う。
+    /// 重ねるものが1つも無いフレームはeguiを実行せず、winitの入力も取り出さずに`None`を返す(判断34)。
     /// `露出`・`ブレンド`はスライダーが書き換えるため可変参照で受ける(判断39・45)。
     pub(crate) fn 描画データを作る(
         &mut self,
@@ -80,18 +83,16 @@ impl 画面へ重ねるUI {
         露出: &mut blitz_appearance::露出倍率,
         ブレンド: &mut crate::cli::アニメーションのブレンド係数,
     ) -> Result<Option<blitz_render::UI描画データ>, 起動エラー> {
-        if 内容.重ねるものが無いか(self.開発パネルを表示するか) {
+        let mut 画面 = 内容.描く画面にする(self.開発パネルを表示するか, 露出, ブレンド);
+        let winit統合 = &mut self.winit統合;
+        let Some(成果) = self.変換器.画面を描いて変換する(&mut 画面, || winit統合.take_egui_input(window))? else {
             return Ok(None);
+        };
+        self.winit統合.handle_platform_output(window, 成果.OSへの出力);
+        for 更新 in 成果.テクスチャの更新一覧 {
+            更新.レンダラーへ反映する(レンダラー)?;
         }
-        let 開発パネルを表示するか = self.開発パネルを表示するか;
-        let raw_input = self.winit統合.take_egui_input(window);
-        let full_output = self.コンテキスト.run(raw_input, |ctx| 内容.順に描く(ctx, 開発パネルを表示するか, 露出, ブレンド));
-        self.winit統合.handle_platform_output(window, full_output.platform_output);
-
-        texture_sync::テクスチャ差分をレンダラーへ反映する(レンダラー, &full_output.textures_delta, &mut self.ミラー)?;
-
-        let 図形一覧 = self.コンテキスト.tessellate(full_output.shapes, full_output.pixels_per_point);
-        Ok(Some(mesh_convert::図形一覧をui描画データへ変換する(&図形一覧, full_output.pixels_per_point)))
+        Ok(Some(成果.UI描画データ))
     }
 
     /// このフレームのCPU側経過時間を記録し、更新後の移動平均(ミリ秒)を返す。
