@@ -11,7 +11,7 @@ use blitz_render::UI描画データ;
 use crate::error::起動エラー;
 use crate::overlay_ui::stats::開発UI統計;
 use crate::overlay_ui::{画面へ重ねるUI, 画面へ重ねる内容, 表示設定};
-use crate::表示の据え付けの定義::{再描画の要求, 表示の据え付け};
+use blitz_display::表示の据え付けの定義::{再描画の要求, 表示の据え付け};
 
 // ゲームの画面の中身(開発パネルの表示とフレーム時間)を、表示の据え付けと同じ寿命で持つ。レンダラーとウィンドウは表示の据え付けが所有する。
 pub(in crate::app) struct 画面の据え付け {

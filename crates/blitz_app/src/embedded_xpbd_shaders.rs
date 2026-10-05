@@ -4,7 +4,7 @@ use blitz_render::xpbd_solver_bench_probe::XPBDシェーダー一式;
 use blitz_shader_spirv::xpbdの並列方式の計測;
 
 use crate::error::起動エラー;
-use crate::埋め込みシェーダーの組み立ての定義;
+use blitz_display::埋め込みシェーダーの組み立ての定義;
 
 pub(crate) fn 埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー一式, 起動エラー> {
     Ok(XPBDシェーダー一式 {

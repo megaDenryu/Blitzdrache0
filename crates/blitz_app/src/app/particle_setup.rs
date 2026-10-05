@@ -4,7 +4,7 @@ use blitz_render::粒子素材;
 
 use crate::cli::粒子表示モード;
 use crate::error::起動エラー;
-use crate::表示の据え付けの定義::{粒子のシェーダーの種類, 粒子の描画の指定};
+use blitz_display::表示の据え付けの定義::{粒子のシェーダーの種類, 粒子の描画の指定};
 
 const 粒子トイ要素数: u32 = 4096;
 const 表面流一辺セル数: u32 = 128;
