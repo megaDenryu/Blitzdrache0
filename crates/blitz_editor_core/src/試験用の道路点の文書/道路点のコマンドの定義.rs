@@ -9,12 +9,16 @@ pub(super) enum 道路点のコマンド {
     移動 { 添字: usize, 升: usize },
 }
 
+// 適用・取り消し・やり直しが点を置いた升か、点を外した升。順序と件数を試験で見分けられるよう、層3が返す変更の範囲にする。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct 触った升(pub(super) usize);
+
 pub(super) struct 確かめた道路点のコマンド(pub(super) 道路点のコマンド);
 
-// 点の列を適用の前へ戻す操作。挿入と削除は互いに戻し合い、添字のずれを試験で確かめる。
+// 点の列を適用の前へ戻す操作。挿入と削除は互いに戻し合い、添字のずれを試験で確かめる。升は戻しが触る升であり、変更の範囲として返す。
 pub(super) enum 点の列の戻し {
-    末尾を削除,
-    添字を削除 { 添字: usize },
+    末尾を削除 { 升: usize },
+    添字を削除 { 添字: usize, 升: usize },
     挿入 { 添字: usize, 升: usize },
     移動 { 添字: usize, 升: usize },
 }

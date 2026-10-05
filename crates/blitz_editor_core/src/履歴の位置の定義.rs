@@ -1,13 +1,15 @@
 //! 操作の履歴の中の位置。位置は添字でなく履歴の項目の通し番号で持つ。添字は上限で古い項目を捨てるたびにずれるためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{Mエンティティ識別子, M不変データ, M値オブジェクト};
 
 /// 履歴の通し番号とは、開いた編集文書が履歴の項目を積むたびに1つずつ進めて項目へ付ける番号のことである。やり直しは項目の番号を変えない。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// 履歴の項目は取り消しとやり直しで別の型へ移りながらこの番号で同じ項目として追跡されるため、番号は項目の識別子である。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct 履歴の通し番号(u64);
 
 impl M不変データ for 履歴の通し番号 {}
 impl M値オブジェクト for 履歴の通し番号 {}
+impl Mエンティティ識別子 for 履歴の通し番号 {}
 
 impl 履歴の通し番号 {
     pub(crate) const fn 最初の番号() -> Self {
