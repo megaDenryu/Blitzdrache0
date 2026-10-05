@@ -51,6 +51,8 @@
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
 //! チャンク座標を自分の型で持つ。数学の型に blitz_math を使う(blitz_math は glam だけに依存する)。
+//! blitz_terrain_bake は地形の焼き(裁定待ちの語)の層であり、blitz_collision・blitz_engine・blitz_math・thiserror だけを知る。アセットコンパイラとエディターが使い、
+//! ゲームの実行ファイルは使わないため、共有の層には名指さない(blitz_app の行に blitz_collision が無い。参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断15」)。
 //! 共有の層のクレートは、下の `共有の層` の宣言で名指す。名指したクレートの行が blitz_app の行に含まれることは、その宣言が機械で確かめる。
 //! 共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
 //! blitz_display は表示の据え付けのクレート(裁定待ちの語)であり、表示の据え付けと埋め込みシェーダーの組み立ての2つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
@@ -65,7 +67,7 @@ pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whi
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_display", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 21] = [
+pub(super) const 白リスト: [(&str, &[&str]); 22] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -81,6 +83,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 21] = [
             "blitz_collision",
             "blitz_engine",
             "blitz_math",
+            "blitz_terrain_bake",
             "gltf",
             "image",
             "rayon",
@@ -89,6 +92,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 21] = [
             "thiserror",
         ],
     ),
+    ("blitz_terrain_bake", &["blitz_collision", "blitz_engine", "blitz_math", "thiserror"]), // 地形の焼き。ファイルも安定IDもコンパイル係も知らない
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math"]),
     ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),   // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
     ("blitz_ecs", &["thiserror"]),                                                    // 個体群の基盤。具体ゲームも物理も描画も知らない

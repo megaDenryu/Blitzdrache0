@@ -12,6 +12,7 @@ blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
 blitz_collision = { path = "../blitz_collision" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
+blitz_terrain_bake = { path = "../blitz_terrain_bake" }
 thiserror = { workspace = true }
 gltf = { workspace = true }
 image = { workspace = true }
