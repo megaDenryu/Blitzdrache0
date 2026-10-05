@@ -7,9 +7,9 @@ use blitz_math::{キログラム, メートル, ワールド, 位置, 秒};
 
 use super::pipeline_def::剛体の接触の一刻みの工程;
 use super::pipeline_history::接触履歴の保持;
-use super::pipeline_policy::接触の品質と時間の構成値;
 use super::pipeline_solver::接触の解法ソルバー;
 use super::pipeline_space::接触の空間と世界;
+use super::接触の品質と時間の構成値の定義::接触の品質と時間の構成値;
 use crate::constraint_graph::一様な加速度;
 use crate::contact::friction_coefficient::摩擦係数;
 use crate::contact::material_id::材質の識別子;

@@ -5,7 +5,7 @@
 //! 起こし方と引数の組み立ては`asset_generator`の器が持ち、焼く指定の組み立ては`bake_specification`が持つ。
 
 use super::bake_specification::実行時形式を焼く指定;
-use super::texture_policy_name::テクスチャ格納の方式の呼び名;
+use super::テクスチャ格納の方式の呼び名の表::テクスチャ格納の方式の呼び名;
 use crate::asset_generator::{アセット生成器の起動, 生成器エラー};
 
 /// 標準出力を取り込んで返す形で焼く。増分が効いたかを外から見る材料が、コンパイラの報告の行だけであるためである。

@@ -4,8 +4,8 @@ use blitz_math::秒;
 
 use super::advance::固定刻みの進め方;
 use super::interpolation_ratio::描画補間の割合;
-use super::policy::時間進行の構成値;
 use super::tick_count::進める刻み数;
+use super::時間進行の構成値の定義::時間進行の構成値;
 use crate::cli::起動モード;
 
 fn 検証用の時間進行の構成値を作る() -> 時間進行の構成値 {

@@ -5,8 +5,8 @@
 use blitz_engine::texture_storage::テクスチャ格納形式;
 use blitz_engine::テクスチャデータ;
 
-use super::storage_policy::{テクスチャ格納の方式, 材質テクスチャ役割};
 use super::テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;
+use super::テクスチャ格納の方式の定義::{テクスチャ格納の方式, 材質テクスチャ役割};
 use crate::error::アセットコンパイルエラー;
 
 fn 一様な原寸を作る(画素: [u8; 4]) -> テクスチャデータ {

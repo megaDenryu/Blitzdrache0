@@ -6,9 +6,9 @@ use blitz_collision::contact_set::二つの直方体の重なりの接触点集�
 use blitz_collision::shape::任意姿勢の直方体;
 
 use super::pipeline_error::接触の工程エラー;
-use super::pipeline_policy::接触の品質と時間の構成値;
 use super::pipeline_space::接触の空間と世界;
 use super::substep_placement::接触点集合を作る配置;
+use super::接触の品質と時間の構成値の定義::接触の品質と時間の構成値;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
 use crate::contact::broad_phase::剛体どうしの候補対;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;

@@ -24,16 +24,17 @@ mod fixed_tick_number_tests;
 mod interpolation_ratio;
 #[cfg(test)]
 mod interpolation_ratio_tests;
-mod policy;
 mod tick_count;
+#[path = "time_step/時間進行の構成値の定義.rs"]
+mod 時間進行の構成値の定義;
 
 pub(in crate::app) use continuation::描画機会の続き;
 pub(in crate::app) use draw_advance::この描画の時間の進み;
 pub(crate) use draw_opportunity_number::描画機会の番号;
 pub(crate) use fixed_tick_number::固定刻みの番号;
 pub(crate) use interpolation_ratio::描画補間の割合;
-pub(in crate::app) use policy::時間進行の構成値;
 pub(crate) use tick_count::進める刻み数;
+pub(in crate::app) use 時間進行の構成値の定義::時間進行の構成値;
 
 use blitz_math::秒;
 

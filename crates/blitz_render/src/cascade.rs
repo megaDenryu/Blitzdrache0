@@ -19,8 +19,9 @@ mod resolution;
 mod settings;
 mod snap;
 mod split;
-mod split_policy;
 mod texel_density;
+#[path = "cascade/距離区分の分け方の定義.rs"]
+mod 距離区分の分け方の定義;
 
 #[cfg(test)]
 mod cascade_tests;
@@ -40,7 +41,7 @@ pub use explicit_boundaries::明示の距離区分境界;
 pub use ratio::{実用分割混合率, 距離区分の重なり率};
 pub use resolution::影の一辺解像度;
 pub use settings::多段設定;
-pub use split_policy::距離区分の分け方;
 pub use texel_density::影の解像度密度;
+pub use 距離区分の分け方の定義::距離区分の分け方;
 
 pub(crate) use build::多段一式を組み立てる;

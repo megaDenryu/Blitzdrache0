@@ -9,7 +9,7 @@ use blitz_math::メートル;
 use super::band_assignment::距離区分の割り当て;
 use super::ratio::距離区分の重なり率;
 use super::resolution::影の一辺解像度;
-use super::split_policy::距離区分の分け方;
+use super::距離区分の分け方の定義::距離区分の分け方;
 use crate::lighting_input::ライティング入力エラー;
 
 #[derive(Debug, Clone, Copy)]

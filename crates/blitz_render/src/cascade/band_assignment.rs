@@ -11,7 +11,7 @@ use blitz_math::メートル;
 
 use super::explicit_boundaries::明示の距離区分境界;
 use super::ratio::実用分割混合率;
-use super::split_policy::距離区分の分け方;
+use super::距離区分の分け方の定義::距離区分の分け方;
 use crate::lighting_input::ライティング入力エラー;
 
 /// 不変条件: 最大影距離は有限かつ正であり、明示の境界を選んだときは最も遠い境界が最大影距離より手前にある。

@@ -6,11 +6,12 @@
 
 #[cfg(test)]
 mod camera_distance_tests;
-mod camera_intent_policy;
 #[cfg(test)]
 mod camera_intent_tests;
 mod confirm;
 mod ingest;
+#[path = "カメラ操作の適用の方式の定義.rs"]
+mod カメラ操作の適用の方式の定義;
 #[path = "ゲーム操作のキー.rs"]
 mod ゲーム操作のキー;
 #[cfg(test)]
@@ -27,7 +28,7 @@ mod 操作入力の配り;
 #[path = "操作入力の配りの試験.rs"]
 mod 操作入力の配りの試験;
 
-pub(crate) use camera_intent_policy::カメラ操作の適用の方式;
+pub(crate) use カメラ操作の適用の方式の定義::カメラ操作の適用の方式;
 pub(crate) use ゲーム操作の適用::ゲーム操作の適用の方式;
 pub(crate) use 操作入力の配り::刻みごとの操作入力;
 

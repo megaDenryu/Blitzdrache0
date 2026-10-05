@@ -31,7 +31,7 @@ const 辺分割数: u16 = 64;
 const 重なり幅: u8 = 1;
 
 /// 夜の多光源のシーンを指す安定ID。`terrain`で始めることが、この世界の空の宣言と間接照明の方式を天空の遠方環境にし、
-/// 一日内秒から方向光と環境光を導く経路へ載せる。参照: `crates/blitz_app/src/app/time_of_day/scene_policy.rs`
+/// 一日内秒から方向光と環境光を導く経路へ載せる。参照: `crates/blitz_app/src/app/time_of_day/見え方の方式の組の決定.rs`
 const シーン名: &str = "terrain_night_lights";
 
 const 格子ファイル名: &str = "terrain_night_lights.heightgrid";

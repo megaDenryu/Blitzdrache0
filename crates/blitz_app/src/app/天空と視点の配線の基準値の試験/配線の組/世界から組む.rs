@@ -6,7 +6,7 @@ use super::super::試験の世界::試験の世界;
 use super::天空と視点の配線の組;
 use crate::app::scene_camera::シーン初期カメラを作る;
 use crate::app::scene_lighting::シーン初期ライティングを作る;
-use crate::app::time_of_day::scene_policy::見え方の方式の組を決める;
+use crate::app::time_of_day::見え方の方式の組の決定::見え方の方式の組を決める;
 use crate::app::time_of_day::{天空配線, 自動露出の経過秒の作り方を選ぶ};
 use crate::app::view_wiring::視点の配線;
 use crate::app::描画機会の番号;

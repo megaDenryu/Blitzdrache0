@@ -8,7 +8,7 @@ use std::path::PathBuf;
 
 use super::error::ブロック圧縮の検収エラー;
 use crate::asset_generator::世界名;
-use crate::compile_assets::texture_policy_name::テクスチャ格納の方式の呼び名;
+use crate::compile_assets::テクスチャ格納の方式の呼び名の表::テクスチャ格納の方式の呼び名;
 use crate::compile_assets::テクスチャ格納の方式を名指しして実行時形式を生成する;
 use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
 use blitz_asset_compiler::テクスチャ格納の方式;

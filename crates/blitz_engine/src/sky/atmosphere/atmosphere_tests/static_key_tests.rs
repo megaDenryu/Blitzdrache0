@@ -1,6 +1,6 @@
 //! 大気静的キーの検査。同じ物理定数が同じ鍵へ写ること、物理定数のどの値の違いも鍵の違いへ出ることを見る。
 
-use super::policy_variants::一つだけ替えた大気媒体の物理定数の一覧;
+use super::一つだけ替えた大気媒体の物理定数の作成::一つだけ替えた大気媒体の物理定数の一覧;
 use crate::sky::atmosphere::key_digest::大気パラメータ数;
 use crate::sky::atmosphere::{レイリー成分, 大気媒体の物理定数, 消散係数RGB};
 

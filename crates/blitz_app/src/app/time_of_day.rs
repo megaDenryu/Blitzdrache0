@@ -8,11 +8,13 @@
 mod exposure_elapsed;
 #[cfg(test)]
 mod indirect_lighting_chain_tests;
-pub(in crate::app) mod scene_policy;
-#[cfg(test)]
-mod scene_policy_tests;
 mod step_scan;
 mod wiring;
+#[path = "time_of_day/見え方の方式の組の決定.rs"]
+pub(in crate::app) mod 見え方の方式の組の決定;
+#[cfg(test)]
+#[path = "time_of_day/見え方の方式の組の決定の試験.rs"]
+mod 見え方の方式の組の決定の試験;
 
 pub(in crate::app) use exposure_elapsed::自動露出の経過秒の作り方を選ぶ;
 pub(in crate::app) use step_scan::撮影の有無;

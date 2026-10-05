@@ -7,7 +7,7 @@ use blitz_engine::texture_storage::{テクスチャ格納形式, 格納済みテ
 use blitz_engine::テクスチャデータ;
 
 use super::srgbの色の全段をbc1のバイト列へ符号化する;
-use super::storage_policy::{テクスチャ格納の方式, 材質テクスチャ役割};
+use super::テクスチャ格納の方式の定義::{テクスチャ格納の方式, 材質テクスチャ役割};
 use crate::error::アセットコンパイルエラー;
 
 /// 不透明である画素の不透明度。BC1は不透明度を運ばないため、これ以外の値を持つ画像は焼けない。

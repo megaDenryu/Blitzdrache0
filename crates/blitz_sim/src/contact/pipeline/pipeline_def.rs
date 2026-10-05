@@ -6,9 +6,9 @@ use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの�
 
 use super::pipeline_error::接触の工程エラー;
 use super::pipeline_history::接触履歴の保持;
-use super::pipeline_policy::接触の品質と時間の構成値;
 use super::pipeline_solver::接触の解法ソルバー;
 use super::pipeline_space::接触の空間と世界;
+use super::接触の品質と時間の構成値の定義::接触の品質と時間の構成値;
 use crate::contact::island::直前の細分の接触島の一覧;
 use crate::contact::material_id::材質の識別子;
 use crate::contact::static_world_partner::静的世界の接触相手;
