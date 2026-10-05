@@ -18,7 +18,6 @@ use super::scatter_specification::密度場の散布;
 use super::seed::配置の種;
 use crate::error::{アセットコンパイルエラー, 散布コンパイルエラー};
 use crate::lattice_noise::格子雑音の値;
-use crate::地形の焼きの定義::地表の面を求める;
 use crate::地形の焼きの定義::負でない床をu16にする;
 use crate::地形の焼きの定義::高さ格子;
 
@@ -48,7 +47,7 @@ pub(super) fn 密度場で散らした配置列を作る(
             }
             let x = 中心x + 揺らぎ(群の種, 添字, 用途::X方向の揺らぎ, 区画のメートル);
             let z = 中心z + 揺らぎ(群の種, 添字, 用途::Z方向の揺らぎ, 区画のメートル);
-            let 面 = 地表の面を求める(格子, x, z)?;
+            let 面 = 格子.地表の面を求める(x, z)?;
             if !指定.傾きの好み.受け入れるか(面.傾き()) {
                 continue;
             }
