@@ -12,9 +12,7 @@ mod 整合を確かめる前のフレームの組み立ての方式の定義;
 
 use blitz_engine::local_visibility::拡散間接方式;
 use blitz_engine::temporal_reconstruction::時間再構成方式;
-use blitz_render::深度プリパス方式;
-
-use super::空中遠近合成の有無;
+use blitz_render::{深度プリパス方式, 空中遠近合成の有無};
 
 pub use 整合を確かめる前のフレームの組み立ての方式の定義::整合を確かめる前のフレームの組み立ての方式;
 

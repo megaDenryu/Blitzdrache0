@@ -4,11 +4,10 @@
 //! 頂点は段で変わらないため、空パスと合成が同じSPIR-Vを使う。バイト列は
 //! `blitz_shader_spirv::空`が持つ。
 
-use blitz_render::{シェーダー一式, 空シェーダー};
+use blitz_render::{シェーダー一式, 空シェーダー, 空中遠近合成の有無};
 use blitz_shader_spirv::空;
 
 use crate::error::起動エラー;
-use blitz_appearance::空中遠近合成の有無;
 
 pub(crate) fn 埋め込み空シェーダーを生成する(合成: 空中遠近合成の有無) -> Result<空シェーダー, 起動エラー> {
     Ok(空シェーダー {

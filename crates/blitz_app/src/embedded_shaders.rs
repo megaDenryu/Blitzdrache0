@@ -19,7 +19,7 @@ use blitz_shader_spirv::点光源の影;
 
 use crate::cli::粒子表示モード;
 use crate::error::起動エラー;
-use blitz_appearance::空中遠近合成の有無;
+use blitz_render::空中遠近合成の有無;
 
 /// 大気のベイク済み画像のコンピュートシェーダーだけを組み立てる。読み戻し検査はレンダラーを作らないため、束の全部を要らない。
 pub(crate) fn 埋め込み大気のベイク済み画像シェーダーを生成する() -> Result<大気のベイク済み画像のシェーダー一式, 起動エラー> {

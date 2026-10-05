@@ -8,10 +8,10 @@
 
 use blitz_engine::local_visibility::拡散間接方式;
 use blitz_engine::temporal_reconstruction::時間再構成方式;
-use blitz_render::深度プリパス方式;
+use blitz_render::{深度プリパス方式, 空中遠近合成の有無};
 
 use super::フレームの組み立ての方式;
-use crate::見え方の描画入力の組み立て::{フレームの組み立ての不整合, 空中遠近合成の有無};
+use crate::見え方の描画入力の組み立て::フレームの組み立ての不整合;
 
 /// 上書きを受けるあいだの、整合を確かめる前のフレームの組み立ての5つの選択。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

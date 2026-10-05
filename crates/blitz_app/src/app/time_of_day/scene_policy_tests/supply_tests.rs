@@ -14,7 +14,7 @@ use blitz_render::深度プリパス方式;
 use super::{世界の見え方, 起動引数から見え方を決める};
 use crate::cli::起動引数エラー;
 use crate::error::起動エラー;
-use blitz_appearance::空中遠近合成の有無;
+use blitz_render::空中遠近合成の有無;
 
 /// 定数近似のままである世界の文字列。天空の遠方環境を選ぶ2つの世界の裏返しである。
 const 定数近似の世界の名前一覧: [&str; 10] = [
