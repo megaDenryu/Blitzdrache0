@@ -11,7 +11,7 @@ use blitz_math::大域ワールド位置;
 use blitz_render::{レンダラー, 描画束ID};
 
 use super::ストリーミング配線;
-use crate::app::draw_bundle_ledger::描画束の台帳;
+use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::app::persistent_bundles::遠景の束ID;
 use crate::app::scene_load::起動時シーンの束ID;
 use crate::error::起動エラー;
@@ -53,10 +53,9 @@ impl ストリーミング配線 {
         // 解除の予約だけを行い、台帳への報告は実破棄の引き取りまで遅らせる。予約の時点で報告すると、
         // 台帳が数えるVRAMが実確保より先に減り、空いた分へ新束を収容して実VRAMが上限を超える。
         // 可視材料は予約の時点で捨てる。レンダラーがその束を描かなくなった後も残ると、存在しない束の選択を毎フレーム作り続ける。
+        let mut 出し入れ = 描画束の出し入れ::生成する(レンダラー, 台帳);
         for 座標 in 進行.gpu資源解除待ち一覧() {
-            let 束id = 束idを作る(*座標)?;
-            レンダラー.描画束を解除する(束id);
-            台帳.束を解除する(束id);
+            出し入れ.解除する(束idを作る(*座標)?);
         }
         レンダラー.実破棄済み描画束を引き取る(&mut self.実破棄受け皿);
         差し替え前の実破棄を処理する(&mut self.調停, &self.実破棄受け皿, &mut self.差し替え前の実破棄待ち束)?;
