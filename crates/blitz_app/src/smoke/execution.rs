@@ -9,6 +9,8 @@ mod construction;
 mod frame_action;
 mod rewrite;
 mod window_operation;
+#[path = "execution/起動時シーンの読み直し.rs"]
+mod 起動時シーンの読み直し;
 
 use crate::cli::{世界の種別, 差し替える生成物の対, 描画対象数, 検証計画指定, 粒子表示モード};
 use crate::hot_reload::監視するシェーダーの入口ファイル;
@@ -19,6 +21,7 @@ pub(crate) struct スモーク実行 {
     シェーダーの入口ファイル: 監視するシェーダーの入口ファイル,
     アセットの置き場: 実行時アセットの置き場,
     差し替える生成物の対: 差し替える生成物の対,
+    起動時シーンの安定id: blitz_engine::アセットID, // 描画束の往復が起動時の描画束を載せ直すときに読み直すシーン
     計画の材料: 計画の材料,
 }
 
