@@ -29,7 +29,7 @@ pub fn スモークを実行する() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    if !stages::すべてを実行する(&ステージの入力::ステージの入力の原本::生成する(実行時アセットルート)) {
+    if !stages::すべてのステージを実行する(&ステージの入力::ステージの入力の原本::生成する(実行時アセットルート)) {
         return ExitCode::FAILURE;
     }
 
