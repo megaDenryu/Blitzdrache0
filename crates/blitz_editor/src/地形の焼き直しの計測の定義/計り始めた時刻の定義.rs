@@ -4,8 +4,14 @@
 
 use std::time::{Duration, Instant};
 
+use blitz_design::{M不変データ, M値オブジェクト};
+
 /// 計り始めた時刻とは、1つの区間の所要時間を測るために、区間の始めに読んだ時計の値のことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 計り始めた時刻(Instant);
+
+impl M不変データ for 計り始めた時刻 {}
+impl M値オブジェクト for 計り始めた時刻 {}
 
 impl 計り始めた時刻 {
     /// 今の時刻を読んで区間を測り始める。

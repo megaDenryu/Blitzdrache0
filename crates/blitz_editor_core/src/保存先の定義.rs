@@ -45,9 +45,14 @@ impl 保存先 {
         self.パス.file_name().map_or_else(|| self.パス.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
     }
 
+    /// ファイルの名前が、点と拡張子で終わっているか。
+    pub fn 拡張子で終わるか(&self, 拡張子: &文書の拡張子) -> bool {
+        self.パス.extension().is_some_and(|今の拡張子| 今の拡張子 == 拡張子.点を除いた表記())
+    }
+
     /// ファイルの名前が拡張子で終わっていなければ、点と拡張子を後ろへ足した保存先を返す。別の拡張子が付いていても置き換えず、後ろへ足す。
     pub fn 拡張子を補った保存先(self, 拡張子: &文書の拡張子) -> Self {
-        if self.パス.extension().is_some_and(|今の拡張子| 今の拡張子 == 拡張子.点を除いた表記()) {
+        if self.拡張子で終わるか(拡張子) {
             return self;
         }
         let mut パス = self.パス.into_os_string();
@@ -111,5 +116,16 @@ mod tests {
         assert_eq!(補う("丘"), "丘.blitzchunk");
         assert_eq!(補う("丘.blitzchunk"), "丘.blitzchunk");
         assert_eq!(補う("丘.txt"), "丘.txt.blitzchunk");
+    }
+
+    #[test]
+    fn 拡張子で終わるかは最後の拡張子だけを比べる() {
+        let 試験の拡張子 = 文書の拡張子::生成する("blitzchunk");
+        let 終わるか = |名前: &str| 保存先::生成する(PathBuf::from(名前)).拡張子で終わるか(&試験の拡張子);
+        assert!(終わるか("丘.blitzchunk"));
+        assert!(終わるか("丘.txt.blitzchunk"));
+        assert!(!終わるか("丘"));
+        assert!(!終わるか("丘.blitzchunk.txt"));
+        assert!(!終わるか("丘blitzchunk"));
     }
 }
