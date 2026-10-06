@@ -45,6 +45,8 @@ mod violation;
 mod warning;
 mod wording_contract;
 mod workspace_dependency_features;
+#[path = "エディターがリポジトリを読まないことの検査.rs"]
+mod エディターがリポジトリを読まないことの検査;
 #[path = "射影関数の宣言の検査.rs"]
 mod 射影関数の宣言の検査;
 #[cfg(test)]
