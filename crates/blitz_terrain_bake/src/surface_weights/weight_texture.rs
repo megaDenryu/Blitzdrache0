@@ -15,6 +15,7 @@ use blitz_engine::texture_storage::{テクスチャ格納形式, 格納済みテ
 use super::{地表材質の重み格子, 地表材質の重み格子エラー};
 
 impl 地表材質の重み格子 {
+    /// 重み格子を、行を南北で逆順に並べたRGBA8の原寸1枚の格納済みテクスチャへ写す。
     pub fn テクスチャへ写す(&self) -> Result<格納済みテクスチャ, 地表材質の重み格子エラー> {
         let 一辺 = self.諸元().一辺の標本数();
         let mut 画素列 = Vec::with_capacity(self.諸元().本体のバイト数()?);
