@@ -32,3 +32,9 @@ impl 全順序で比べられる値 for メートル {
         self.値().total_cmp(&右辺.値())
     }
 }
+
+impl 全順序で比べられる値 for std::time::Duration {
+    fn 全順序で比べる(&self, 右辺: &Self) -> Ordering {
+        self.cmp(右辺)
+    }
+}
