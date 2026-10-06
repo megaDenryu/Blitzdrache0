@@ -5,17 +5,17 @@ use std::time::Duration;
 use blitz_design::{M不変データ, M観測};
 use blitz_engine::sky::露出補正段;
 
-/// 落ち着くまでとは、区間の始まりの観測から数えて補正段が落ち着いた最初の観測までの、描画の数と経過時間のことである。
+/// 落ち着くまでの経過とは、区間の始まりの観測から数えて補正段が落ち着いた最初の観測までの、描画の数と経過時間のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct 落ち着くまで {
+pub(crate) struct 落ち着くまでの経過 {
     描画の数: usize,
     経過時間: Duration,
 }
 
-impl M不変データ for 落ち着くまで {}
-impl M観測 for 落ち着くまで {}
+impl M不変データ for 落ち着くまでの経過 {}
+impl M観測 for 落ち着くまでの経過 {}
 
-impl 落ち着くまで {
+impl 落ち着くまでの経過 {
     /// 区間の始まりから数えた描画の数と経過時間から作る。
     pub(crate) fn 生成する(描画の数: usize, 経過時間: Duration) -> Self {
         Self { 描画の数, 経過時間 }

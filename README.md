@@ -276,7 +276,7 @@ cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編�
 cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ据えた検証世界を焼き、歩行の器で開く(--bake-onlyで焼きまでで止める)
 cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直す
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)
-cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(--screen-check 1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の左のパネルのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたことをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
+cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(--screen-check。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の左のパネルのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたことをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
 cargo xtask verify      # 検証の標準列 (conform -> supply-source-assets -> fmt --check -> check -> clippy -D warnings -> test)。全段の出力を1文字も落とさず<出力の木>/verify-logs/<ブランチ>_<先端の短いハッシュ>_<時刻>.logへ書き、その絶対パスを端末の最初と最後に表示する。ログが一次の記録であり端末はその複製先であるため、端末へ書けなくなっても流れは最後までログへ残る(その場合は段が全部通っていても検証を失敗にする)
 cargo xtask conform     # 規約適合の機械検査（行数・禁止文字列・依存白リスト・参照パス実在・文書内の節参照実在・vulkan配下のDrop実装禁止）
 cargo xtask type-metrics  # 型ごとの宣言の件数（構造体はフィールド数、列挙は枝数）・impl分散ファイル数・メソッド数を多い順に表示（違反判定はしない計測専用）

@@ -54,54 +54,54 @@ impl エディターのウィンドウ {
     }
 
     // 描画を1回通す。画面の確かめを描き終えたか描画が失敗したら、次の状態を返してイベントループを終える。エディターは次の状態へ置き換えたときに手放す。
-    fn 描画を通す(エディター: &mut エディター, event_loop: &ActiveEventLoop, 今: Instant) -> Option<Self> {
-        let 次の状態 = match エディター.一描画を通す(今) {
+    fn 描画を通す(エディター: &mut エディター, イベントループ: &ActiveEventLoop, 今: Instant) -> Option<Self> {
+        let 次の状態 = match エディター.描画を1回行う(今) {
             Ok(None) => return None,
             Ok(Some(結果)) => Self::閉じた(閉じた後の終わり方::確かめを描き終えた(結果, エディター.検証カウンタを取得する())),
             Err(誤り) => Self::止まった(誤り.into()),
         };
-        event_loop.exit();
+        イベントループ.exit();
         Some(次の状態)
     }
 }
 
 impl ApplicationHandler for エディターのウィンドウ {
-    fn resumed(&mut self, event_loop: &ActiveEventLoop) {
+    fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
         let Self::開く前(指定) = self else {
             return;
         };
-        *self = match エディター::開く(event_loop, *指定, Instant::now()) {
+        *self = match エディター::開く(イベントループ, *指定, Instant::now()) {
             Ok(エディター) => Self::開いている(Box::new(エディター)),
             Err(誤り) => {
-                event_loop.exit();
+                イベントループ.exit();
                 Self::止まった(誤り.into())
             }
         };
     }
 
     // ウィンドウの出来事は winit の列挙であり、版を上げると選択肢が増えうるため、描画と閉じる要求のほかはエディターへまとめて配る。
-    fn window_event(&mut self, event_loop: &ActiveEventLoop, _ウィンドウの識別子: WindowId, event: WindowEvent) {
+    fn window_event(&mut self, イベントループ: &ActiveEventLoop, _ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
         let Self::開いている(エディター) = self else {
             return;
         };
         let 今 = Instant::now();
-        match event {
+        match ウィンドウの出来事 {
             WindowEvent::CloseRequested => {
                 *self = Self::閉じた(閉じた後の終わり方::閉じられた);
-                event_loop.exit();
+                イベントループ.exit();
             }
             WindowEvent::RedrawRequested => {
-                if let Some(次の状態) = Self::描画を通す(エディター, event_loop, 今) {
+                if let Some(次の状態) = Self::描画を通す(エディター, イベントループ, 今) {
                     *self = 次の状態;
                 }
             }
-            _ => エディター.ウィンドウの出来事を受ける(&event, 今),
+            _ => エディター.ウィンドウの出来事を受ける(&ウィンドウの出来事, 今),
         }
     }
 
-    fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
+    fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {
         if let Self::開いている(エディター) = self {
-            エディター.次の描画を予約する(event_loop, Instant::now());
+            エディター.次の描画を予約する(イベントループ, Instant::now());
         }
     }
 }
