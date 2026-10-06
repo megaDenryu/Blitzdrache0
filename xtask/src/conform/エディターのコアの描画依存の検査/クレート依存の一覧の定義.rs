@@ -1,6 +1,6 @@
 //! この一覧は、宣言の解析結果と解析の違反を持ち、循環を打ち切って依存経路を探す。
 
-#[path = "クレート依存の一覧/宣言の解析.rs"]
+#[path = "クレート依存の一覧の定義/宣言の解析.rs"]
 mod 宣言の解析;
 
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
