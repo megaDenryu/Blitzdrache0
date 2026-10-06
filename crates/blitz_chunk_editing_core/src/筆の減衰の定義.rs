@@ -1,21 +1,8 @@
 //! 格子点の距離を倍精度で求め、半径の境界を除いたコサイン減衰を返す。
+use crate::格子点の番号の定義::格子点の番号;
 use crate::{筆の半径, 筆の通過点, 高さ場の格子の寸法};
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_math::大域メートル;
-
-#[derive(Debug, Clone, Copy, PartialEq)]
-#[repr(transparent)]
-pub(crate) struct 格子点の番号(usize);
-impl M不変データ for 格子点の番号 {}
-impl M値オブジェクト for 格子点の番号 {}
-impl 格子点の番号 {
-    pub(crate) fn 生成する(番号: usize) -> Self {
-        Self(番号)
-    }
-    pub(crate) fn 添字(&self) -> usize {
-        self.0
-    }
-}
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
