@@ -6,6 +6,8 @@
 
 use std::time::Instant;
 
+use blitz_chunk_editing_view::地形の筆;
+use blitz_editor_view::キーで求められた操作;
 use winit::event::{ElementState, KeyEvent};
 use winit::keyboard::{Key, NamedKey};
 
@@ -64,7 +66,16 @@ impl エディター {
     }
 }
 
+// 筆のドラッグの途中なら、キーで求められた操作の列を捨てる(操作と保存の約束の筆の契約6)。途中で文書が替わるか地面が戻ると、離したときのコマンドが見込みと食い違うためである。
+pub(super) fn 筆のドラッグの途中なら捨てる(筆: &地形の筆, 操作の列: Vec<キーで求められた操作>) -> Vec<キーで求められた操作> {
+    if 筆.押しているか() { Vec::new() } else { 操作の列 }
+}
+
 // キーの出来事が Esc キーの押し下げか。
 fn エスケープキーを押したか(キー: &KeyEvent) -> bool {
     キー.state == ElementState::Pressed && キー.logical_key == Key::Named(NamedKey::Escape)
 }
+
+#[cfg(test)]
+#[path = "筆の操作の流れ/筆の契約の試験.rs"]
+mod 筆の契約の試験;
