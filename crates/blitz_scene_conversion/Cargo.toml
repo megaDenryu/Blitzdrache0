@@ -12,6 +12,7 @@ workspace = true
 "変換の試験の材料" = []
 
 [dependencies]
+blitz_design = { path = "../blitz_design" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
