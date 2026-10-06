@@ -14,6 +14,7 @@ use super::super::dependency_whitelist::クレートの依存の白リスト;
 use super::super::source_lexing::コードだけの行一覧;
 use super::super::violation::違反;
 use super::super::ソースごとの判定::原文から違反を見つける判定;
+use super::super::設計オントロジーの規約検査::identifier_boundary::識別子の文字か;
 use super::super::設計オントロジーの規約検査::module_path::モジュールパス;
 use super::部分木の名前;
 
@@ -99,10 +100,6 @@ fn パスの先頭の位置を見つける(コード: &str) -> Vec<usize> {
 // 名前より前の原文が、パスの途中の区切りの `::` で終わるか。`::` の前が識別子の文字か型引数の閉じ括弧 `>` なら途中の区切りであり、それ以外(行頭・空白・`<`・`(` など)なら絶対パスの先頭の `::` である。
 fn パスの途中の区切りで終わるか(名前より前: &str) -> bool {
     名前より前.strip_suffix("::").is_some_and(|区切りより前| 区切りより前.chars().next_back().is_some_and(|文字| 識別子の文字か(文字) || 文字 == '>'))
-}
-
-fn 識別子の文字か(文字: char) -> bool {
-    文字.is_alphanumeric() || 文字 == '_'
 }
 
 // パスの先頭から、識別子の文字と区切りの `::` が続く限りを切り出し、末尾の `::` を落とす。波括弧の群はその手前までになる。

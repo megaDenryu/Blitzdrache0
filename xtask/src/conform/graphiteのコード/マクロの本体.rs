@@ -13,6 +13,7 @@
 use std::ops::RangeInclusive;
 
 use super::super::source_lexing::コードだけの行一覧;
+use super::super::設計オントロジーの規約検査::identifier_boundary::識別子の文字か;
 use super::手書きの宣言::生成先の項の行番号一覧;
 
 /// 名前で見分けるGraphiteのマクロ。`!` の直前の識別子と比べる。
@@ -85,10 +86,6 @@ fn マクロの呼び出しを集める(原文: &str) -> Vec<マクロの呼び�
         }
     }
     呼び出し一覧
-}
-
-fn 識別子の文字か(文字: char) -> bool {
-    文字.is_alphanumeric() || 文字 == '_'
 }
 
 #[cfg(test)]
