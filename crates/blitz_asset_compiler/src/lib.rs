@@ -22,7 +22,6 @@ mod height_field;
 mod height_grid;
 mod lattice_noise;
 mod loader;
-mod nonnegative_floor;
 mod part_row;
 mod placed_instance_count;
 mod placement;
@@ -38,11 +37,17 @@ mod uniform_scale;
 mod vegetation;
 mod village;
 mod visual_sample;
+#[cfg(test)]
+#[path = "地面の描画対象の往復の試験.rs"]
+mod 地面の描画対象の往復の試験;
 
 pub use assembly_reference::{正解の姿勢, 正解表, 正解表の読み込みエラー, 組み立ての正解表のファイル};
 pub use asset_layout::{
     アセット配置エラー, ソースルート, チャンクの高さ格子, チャンクの高さ格子ソース, チャンク目録ソースの置き場, 世界のディレクトリ名, 世界の広がり, 世界の広がりエラー, 場所巡りの世界のソースディレクトリ, 実行時形式のアセットの拡張子,
     実行時形式の出力ルート, 高さ格子のファイル,
+};
+pub use blitz_terrain_bake::{
+    地形の焼きのエラー, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元
 };
 pub use building_grid_source::*;
 pub use chunk_directory_source::{チャンク目録ソース, チャンク目録ソースを読み込む, チャンク目録ソース項目};
@@ -56,7 +61,7 @@ pub use generation_ledger::{
     チャンクの焼き直し判定, マップ生成の乱数の種, 今回の宣言と依存一式の内容ハッシュを求める, 内容ハッシュ, 焼き直しの勘定, 生成の出力ルート, 生成台帳, 生成台帳の見出し, 生成台帳の読み込み結果, 生成台帳エラー, 種の由来
 };
 pub use height_field::{コンパイル済み高さ場, チャンクごとの高さ格子から高さ場を組み立てる, 高さ場アセットをコンパイルする, 高さ場コンパイルエラー};
-pub use height_grid::{高さ格子, 高さ格子を切り出す, 高さ格子を格納する, 高さ格子を読み込む, 高さ格子エラー, 高さ格子諸元};
+pub use height_grid::{高さ格子を格納する, 高さ格子を読み込む, 高さ格子ファイルの読み込みエラー};
 pub use lattice_noise::格子雑音の値;
 pub use loader::{
     入力契約を検査するglTFのファイル, 原型ソース, 契約指摘, 契約検査概要, 契約検査結果, 接合点の読み取りの成否, 接合点読み取りエラー, 検査する契約, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りエラー, 部品カタログの読み込みエラー,
@@ -78,7 +83,7 @@ pub use static_physics::静的物理形状のコンパイルエラー;
 pub use surface_material::layer_texture_set::{
     コンパイル済み地表層テクスチャ集, 地表層タイルの置き場, 地表層テクスチャ集の焼き方, 地表層テクスチャ集アセットをコンパイルする, 地表層テクスチャ集コンパイルエラー, 地表材質の層割当
 };
-pub use surface_material::weights::{地表層の数, 地表材質の重み格子, 地表材質の重み格子を格納する, 地表材質の重み格子を読み込む, 地表材質の重み格子エラー, 地表材質の重み格子諸元};
+pub use surface_material::weights::{地表材質の重み格子を格納する, 地表材質の重み格子を読み込む, 地表材質の重み格子ファイルの読み込みエラー};
 pub use texture_storage::{
     rgba8の縮小段をbc1のバイト列へ符号化する, srgbの色として縦横を半分に縮める, srgbの色として縮小段の連なりを作る, srgbの色の全段をbc1のバイト列へ符号化する, テクスチャ格納の方式, テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く,
     材質テクスチャ役割,

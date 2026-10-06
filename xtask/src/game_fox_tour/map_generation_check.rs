@@ -1,6 +1,6 @@
 //! 種からのマップ生成が満たすべき2つの性質の検収。受け取るのは種、返すのは要約である。
 //! クリーンな2つの生成がバイト一致することは`determinism`が、同じ種での再実行が1本も焼き直さないことは
-//! `incremental`が確かめる。ファイルの畳み込みは`file_digest`、焼き直した本数の読み取りは`tally_line`が、
+//! `incremental`が確かめる。ファイルの畳み込みは共有の`ファイルごとの内容ハッシュの表`、焼き直した本数の読み取りは`tally_line`が、
 //! コンパイラの標準出力から検収が読む行の取り出しは`compile_report`が、焼く工程が置いた個体とカタログの個体数の
 //! 突き合わせは`tally_agreement`が持つ。
 //!
@@ -11,8 +11,6 @@ mod capacity;
 mod check_root;
 mod compile_report;
 mod determinism;
-mod digest_compare;
-mod file_digest;
 mod incremental;
 mod scatter_reference;
 mod tally_agreement;

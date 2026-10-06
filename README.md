@@ -17,11 +17,12 @@ blitz_render: レンダーグラフ + リソースシステム ← 自作の型�
 ash（unsafe は blitz_render の実装内部に封じ込め）
 
 glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz_engine
+高さ格子・地表材質の重み格子 → blitz_asset_compiler（blitz_terrain_bake で地面を焼く） → アセット実行時形式
 部品のglTF → blitz_asset_compiler（接合点の読み） → blitz_assembly（カタログと組み立て） → 配置列
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -43,6 +44,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_shader_spirv` | ビルド時に `shaders/` の Slang を SPIR-V へコンパイルするビルドスクリプトと、そのバイト列。実行時の処理を持たない | unsafe禁止。依存ゼロ。blitz_renderを知らない |
 | `crates/blitz_sim` | 布・介入・表面流・SPHの数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
+| `crates/blitz_terrain_bake` | 地形の焼き(裁定待ちの語)。高さ格子と地表材質の重み格子から、詳細段つきの地面の描画対象と地表の面の問い合わせを作る。アセットコンパイラとエディターが同じ焼きの関数を呼ぶ | unsafe禁止。blitz_collision・blitz_engine・blitz_math・thiserror 以外に依存しない。ファイルも安定IDもアセットコンパイラのコンパイル係も知らない |
 
 ## ライブラリ採用方針
 

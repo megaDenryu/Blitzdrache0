@@ -7,7 +7,7 @@ use blitz_engine::{チャンク一辺, チャンク座標};
 use super::error::縁の一致エラー;
 use super::source_check::目録と高さ格子の一辺が一致することを確かめる;
 use crate::asset_layout::チャンクの高さ格子;
-use crate::height_grid::{高さ格子, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 fn 高さ格子を作る(一辺メートル: f32) -> チャンクの高さ格子 {
     let 諸元 = 高さ格子諸元::生成する(2, 1, 一辺メートル).unwrap();

@@ -20,12 +20,11 @@ use super::source::{エディターチャンクソース, 建物配置ソース}
 use crate::assembled_scatter::groups;
 use crate::assembly_parts::組み立てに使う部品一式;
 use crate::error::アセットコンパイルエラー;
-use crate::height_grid::高さ格子;
 use crate::placement::天頂まわりの回転を作る;
 use crate::runtime_compilation::骨格方式の役割ごとの部品の識別子を組む;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::static_physics::{建物の静的物理形状の組み手, 部品ごとの境界箱の表, 静的物理形状のコンパイルエラー};
-use crate::terrain::ground_height;
+use blitz_terrain_bake::高さ格子;
 
 impl ソースアセットのコンパイル係<'_> {
     pub(super) fn エディター建物の群と静的物理形状を作る(
@@ -56,7 +55,7 @@ impl ソースアセットのコンパイル係<'_> {
 }
 
 fn 建物の根の配置を求める(配置: &建物配置ソース, 格子: &高さ格子) -> Result<個体配置, アセットコンパイルエラー> {
-    let 高さ = ground_height::地表高さを求める(格子, 配置.チャンク原点からの東メートル, 配置.チャンク原点からの南メートル)?;
+    let 高さ = 格子.地表高さを求める(配置.チャンク原点からの東メートル, 配置.チャンク原点からの南メートル)?;
     Ok(個体配置::生成する(
         [配置.チャンク原点からの東メートル, 高さ, 配置.チャンク原点からの南メートル],
         天頂まわりの回転を作る(配置.向きラジアン),

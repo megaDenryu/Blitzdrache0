@@ -18,10 +18,6 @@ pub(crate) enum 起動エラー {
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     #[error("クリアカラーの生成に失敗した: {0}")]
     クリアカラー不正(#[from] blitz_render::クリアカラーエラー),
-    #[error("地表層テクスチャ集を持たない世界のシーンに、地表の層の重ね合わせの材質があった")]
-    地表層テクスチャ集を持たない世界の地表材質,
-    #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集読込エラー),
     #[error("シェーダー一式の生成に失敗した: {0}")]
     シェーダー一式不正(#[from] blitz_render::シェーダー一式エラー),
     #[error("粒子シェーダー一式の生成に失敗した: {0}")]
@@ -30,12 +26,8 @@ pub(crate) enum 起動エラー {
     粒子素材不正(#[from] blitz_render::粒子素材エラー),
     #[error("表面流初期状態の生成に失敗した: {0}")]
     表面流の計算条件不正(#[from] blitz_sim::表面流の計算条件エラー),
-    #[error("テクスチャ素材の生成に失敗した: {0}")]
-    テクスチャ素材不正(#[from] blitz_render::テクスチャ素材エラー),
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材エラー),
-    #[error("マテリアル素材の生成に失敗した: {0}")]
-    マテリアル素材不正(#[from] blitz_render::マテリアル素材エラー),
     #[error("シーン名の生成に失敗した: {0}")]
     シーン名不正(#[from] blitz_engine::アセットIDエラー),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
@@ -48,6 +40,8 @@ pub(crate) enum 起動エラー {
     局所光の件数の上書きを読まない世界(String),
     #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     高さ場読込失敗(#[from] blitz_engine::height_field::高さ場読込エラー),
+    #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
+    地表層テクスチャ集読込失敗(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集読込エラー),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     チャンク目録読込失敗(blitz_engine::実行時チャンク目録読込エラー),
     #[error("チャンクストリーミングの進行に失敗した: {0}")]
@@ -65,7 +59,7 @@ pub(crate) enum 起動エラー {
     #[error("チャンク座標(x={}, z={})の描画束IDが起動時シーンまたは遠景の予約束IDと衝突する", .0.x(), .0.z())]
     ストリーミング束ID衝突(blitz_engine::チャンク座標),
     #[error("束の描画入力を組み立てられない: {0}")]
-    描画入力不正(#[from] crate::app::scene_load::描画入力エラー),
+    描画入力不正(#[from] crate::描画の形式への変換の定義::描画入力エラー),
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材エラー),
     #[error("布の構築に失敗した: {0}")]

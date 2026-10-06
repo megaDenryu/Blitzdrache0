@@ -8,7 +8,8 @@
 use std::path::PathBuf;
 
 use crate::error::アセットコンパイルエラー;
-use crate::surface_material::weights::{地表材質の重み格子, 地表材質の重み格子を読み込む, 地表材質の重み格子諸元};
+use crate::surface_material::weights::地表材質の重み格子を読み込む;
+use blitz_terrain_bake::{地表材質の重み格子, 地表材質の重み格子諸元};
 
 pub(crate) enum 地表材質の重みのソース {
     重みを持たない, // 形式版1のチャンク。先頭の層だけの重みとして扱う

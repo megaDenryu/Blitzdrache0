@@ -17,10 +17,9 @@ use super::orientation::{地表法線へ倒した回転を作る, 天頂まわ�
 use super::scatter_specification::密度場の散布;
 use super::seed::配置の種;
 use crate::error::{アセットコンパイルエラー, 散布コンパイルエラー};
-use crate::height_grid::高さ格子;
 use crate::lattice_noise::格子雑音の値;
-use crate::nonnegative_floor::負でない床をu16にする;
-use crate::terrain::ground_height;
+use blitz_terrain_bake::負でない床をu16にする;
+use blitz_terrain_bake::高さ格子;
 
 /// 走査の区画の一辺に対する揺らぎの比率。区画の中心から動かせる幅は半分であるため、1未満なら区画の外へ出ない。
 /// 区画の外へ出さないのは、チャンクの縁を越えた個体が隣のチャンクの地面へめり込むためである。
@@ -48,7 +47,7 @@ pub(super) fn 密度場で散らした配置列を作る(
             }
             let x = 中心x + 揺らぎ(群の種, 添字, 用途::X方向の揺らぎ, 区画のメートル);
             let z = 中心z + 揺らぎ(群の種, 添字, 用途::Z方向の揺らぎ, 区画のメートル);
-            let 面 = ground_height::地表の面を求める(格子, x, z)?;
+            let 面 = 格子.地表の面を求める(x, z)?;
             if !指定.傾きの好み.受け入れるか(面.傾き()) {
                 continue;
             }
@@ -74,7 +73,10 @@ fn 揺らぎ(群の種: u64, 添字: u64, 用途: 用途, 区画のメートル:
 fn 大域サンプル添字を求める(チャンク成分: i32, 辺分割数: u16, 局所の格子添字: f32) -> Result<i16, アセットコンパイルエラー> {
     let 床 = 局所の格子添字.floor();
     let 収まる = 床 < f32::from(辺分割数);
-    let 局所 = 負でない床をu16にする(床).filter(|_| 収まる).map(i32::from).ok_or(アセットコンパイルエラー::地表高さの座標範囲外(局所の格子添字))?;
+    let 局所 = 負でない床をu16にする(床)
+        .filter(|_| 収まる)
+        .map(i32::from)
+        .ok_or_else(|| アセットコンパイルエラー::from(散布コンパイルエラー::密度場を参照する局所の格子添字が範囲外(局所の格子添字)))?;
     let 合計 = チャンク成分
         .checked_mul(i32::from(辺分割数))
         .and_then(|基点| 基点.checked_add(局所))
