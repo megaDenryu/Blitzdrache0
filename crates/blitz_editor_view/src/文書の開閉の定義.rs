@@ -7,6 +7,9 @@
 
 #[path = "文書の開閉の定義/文書の操作の結果の定義.rs"]
 mod 文書の操作の結果の定義;
+#[cfg(test)]
+#[path = "文書の開閉の定義/文書の開閉の試験.rs"]
+mod 文書の開閉の試験;
 
 use std::ops::ControlFlow;
 
