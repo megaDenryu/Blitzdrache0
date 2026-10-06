@@ -86,9 +86,12 @@ impl ApplicationHandler for エディターのウィンドウ {
         };
         let 今 = Instant::now();
         match ウィンドウの出来事 {
+            // 閉じるボタンと Alt+F4 は、文書を閉じる手順(未保存なら確認)を通し、文書が無くなったときだけエディターを閉じる。
             WindowEvent::CloseRequested => {
-                *self = Self::閉じた(閉じた後の終わり方::閉じられた);
-                イベントループ.exit();
+                if エディター.ウィンドウを閉じる前に文書を閉じる() {
+                    *self = Self::閉じた(閉じた後の終わり方::閉じられた);
+                    イベントループ.exit();
+                }
             }
             WindowEvent::RedrawRequested => {
                 if let Some(次の状態) = Self::描画を通す(エディター, イベントループ, 今) {
