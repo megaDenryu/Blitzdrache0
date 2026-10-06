@@ -16,7 +16,7 @@ use super::violation::違反;
 use ledger::{共有の層, 台帳のファイル, 白リスト};
 
 /// クレートが並ぶ置き場。ここを開いて対象のパッケージ宣言を集める。
-const クレートの置き場: &str = "crates";
+pub(super) const クレートの置き場: &str = "crates";
 
 /// ツールの唯一の入口が住む置き場。クレートの置き場の外にあるため、走査でなく名指しで足す。
 const ツールの入口の置き場: &str = "xtask";
