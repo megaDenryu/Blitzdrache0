@@ -6,15 +6,15 @@
 //! 局所可視性補正と時間再構成は深度のビューを束縛するため、深度もここに置き、深度と2つの束縛が同じ世代であることをこの型が保つ。
 //! 寸法を値として一緒に持つのは、即時定数と検収の寸法の照合が、確保した画像と同じ寸法を読むためである。
 //!
-//! 確保と作り直しと破棄は`確保と作り直し`、毎フレームの描画入力の組み立ては`描画入力の組み立て`にある。
+//! 確保と作り直しと破棄は`確保と作り直し`、毎フレームの描画入力の組み立ては`描画入力の組み立て`にある。確保と作り直しの後に照明問い合わせのセットへ局所可視度のビューを結ばせる型は`局所可視度のビューの結び直しの定義`にある。
 //! 参照: `_doc/検査報告/blitz_render_renderer_まとまりとつながり_2026-10-05.md`(概念1)、`_doc/設計/ネイティブ版エディター基盤.md`の残りの作業の手順(8)
 
+#[path = "シーンの描画寸法の中間画像の定義/局所可視度のビューの結び直しの定義.rs"]
+mod 局所可視度のビューの結び直しの定義;
 #[path = "シーンの描画寸法の中間画像の定義/描画入力の組み立て.rs"]
 mod 描画入力の組み立て;
 #[path = "シーンの描画寸法の中間画像の定義/確保と作り直し.rs"]
 mod 確保と作り直し;
-
-use ash::vk;
 
 use crate::auto_exposure::自動露出の観測;
 use crate::error::レンダラーエラー;
@@ -22,11 +22,13 @@ use crate::extent::シーンの描画寸法;
 use crate::temporal_reconstruction::時間再構成の合成入力;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度バッファ;
-use crate::vulkan::frame::光のにじみ画像;
+use crate::vulkan::frame::{フレームへ貸す中間画像, 画像とビュー};
 use crate::vulkan::local_visibility::局所可視性一式;
 use crate::vulkan::post_process::ポスト処理一式;
 use crate::vulkan::temporal_reconstruction::時間再構成一式;
 use crate::vulkan::transfer::ステージング経由の転送係;
+
+pub(in crate::renderer) use 局所可視度のビューの結び直しの定義::シーンの描画寸法への追従;
 
 /// `ポスト処理`はフレーム構成にポスト処理の処理位置があるときだけ`Some`であり、HDR中間画像・光のにじみ・明るさの圧縮・自動露出の有無を1つの`Option`で束ねる。
 pub(in crate::renderer) struct シーンの描画寸法の中間画像 {
@@ -37,45 +39,19 @@ pub(in crate::renderer) struct シーンの描画寸法の中間画像 {
     時間再構成: 時間再構成一式, // 方式に依らず動きベクトル1枚と履歴2枚を持つ(参照: `_doc/設計/時間再構成.md`「判断e」)
 }
 
-/// そのフレームの記録へ貸す中間画像のハンドル。`hdr`と`光のにじみ`はポスト処理を組む構成だけが`Some`である。
-pub(in crate::renderer) struct フレームへ貸す中間画像 {
-    pub(in crate::renderer) 深度画像: vk::Image,
-    pub(in crate::renderer) 深度ビュー: vk::ImageView,
-    pub(in crate::renderer) 動きベクトル画像: vk::Image,
-    pub(in crate::renderer) 動きベクトルビュー: vk::ImageView,
-    pub(in crate::renderer) hdr: Option<(vk::Image, vk::ImageView)>,
-    pub(in crate::renderer) 光のにじみ: Option<光のにじみ画像>,
-}
-
 impl シーンの描画寸法の中間画像 {
     /// 中間画像を確保したシーンの描画寸法。
     pub(in crate::renderer) fn 寸法(&self) -> シーンの描画寸法 {
         self.寸法
     }
 
-    /// シーン・粒子・空の合成が書いて読む深度の画像とビュー。進行中フレームのあいだで1枚を共有する。
-    pub(in crate::renderer) fn 深度画像組(&self) -> (vk::Image, vk::ImageView) {
-        (self.深度バッファ.画像, self.深度バッファ.画像ビュー)
-    }
-
     /// そのフレームの記録へ貸す深度・動きベクトル・HDR中間画像・光のにじみの画像。
     pub(in crate::renderer) fn フレームへ貸す中間画像(&self) -> フレームへ貸す中間画像 {
-        let (深度画像, 深度ビュー) = self.深度画像組();
-        let (動きベクトル画像, 動きベクトルビュー) = self.時間再構成.動きベクトル画像組();
-        フレームへ貸す中間画像 {
-            深度画像,
-            深度ビュー,
-            動きベクトル画像,
-            動きベクトルビュー,
-            // 同じ`Option`から2つを取り出すため、片方だけが`Some`になる組み合わせを作れない。
-            hdr: self.ポスト処理.as_ref().map(ポスト処理一式::hdr画像組),
-            光のにじみ: self.ポスト処理.as_ref().map(ポスト処理一式::光のにじみ画像を作る),
-        }
-    }
-
-    /// 照明問い合わせのセット(set3)が結ぶ、ぼかし後の局所可視度のビュー。作り直した後は結び直さないと破棄済みのビューを指す。
-    pub(in crate::renderer) fn 局所可視度のぼかし後のビュー(&self) -> vk::ImageView {
-        self.局所可視性.ぼかし後のビュー()
+        フレームへ貸す中間画像::生成する(
+            画像とビュー::生成する(self.深度バッファ.画像, self.深度バッファ.画像ビュー),
+            self.時間再構成.動きベクトル画像組(),
+            self.ポスト処理.as_ref().map(ポスト処理一式::hdr中間画像と光のにじみ画像を作る),
+        )
     }
 
     /// 履歴画像へ書き込みが届いた(提示まで到達した)フレームの後で、履歴の読み側と書き側を交代させる。
