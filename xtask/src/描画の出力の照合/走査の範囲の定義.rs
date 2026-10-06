@@ -6,11 +6,12 @@
 
 use std::path::{Path, PathBuf};
 
+use super::照合の置き場の定義::照合の置き場;
 use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
 
 pub(super) struct 走査の範囲 {
     木の根: PathBuf,
-    照合の置き場: PathBuf,
+    照合の置き場: 照合の置き場,
 }
 
 impl 走査の範囲 {
@@ -18,7 +19,7 @@ impl 走査の範囲 {
         let ルート = 検証の出力ルート::既定();
         Self {
             木の根: PathBuf::from(ルート.木の名前()),
-            照合の置き場: ルート.名前が指す置き場(照合の置き場の名前),
+            照合の置き場: 照合の置き場::パスから作る(ルート.名前が指す置き場(照合の置き場の名前)),
         }
     }
 
@@ -27,7 +28,13 @@ impl 走査の範囲 {
     }
 
     // 基準の表と入口のログを置く場所。走査はここを辿らない。
-    pub(super) fn 照合の置き場(&self) -> &Path {
+    pub(super) fn 照合の置き場(&self) -> &照合の置き場 {
         &self.照合の置き場
+    }
+
+    #[cfg(test)]
+    pub(super) fn 木の根を指して作る(木の根: PathBuf) -> Self {
+        let 照合の置き場 = 照合の置き場::パスから作る(木の根.join("render_digest"));
+        Self { 木の根, 照合の置き場 }
     }
 }

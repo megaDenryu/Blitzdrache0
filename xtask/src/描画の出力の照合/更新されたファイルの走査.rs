@@ -16,6 +16,9 @@ use blitz_asset_compiler::{内容ハッシュ, 生成の出力ルート};
 use super::出力の相対パスの定義::出力の相対パス;
 use super::照合のエラーの定義::描画の出力の照合のエラー;
 use super::走査の範囲の定義::走査の範囲;
+#[cfg(test)]
+#[path = "更新されたファイルの走査/走査の試験.rs"]
+mod 走査の試験;
 
 const 照合する拡張子: [&str; 8] = ["raw", "size", "hdr32", "depth32", "bin", "tsv", "csv", "txt"];
 const 辿らないビルドの中間データの置き場: [&str; 4] = ["deps", "build", "incremental", ".fingerprint"];
@@ -66,7 +69,7 @@ impl<'範囲> 更新されたファイルの走査<'範囲> {
 
     fn 辿るディレクトリか(&self, パス: &Path) -> bool {
         let ビルドの中間データか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(|名前| 辿らないビルドの中間データの置き場.contains(&名前));
-        !ビルドの中間データか && パス != self.範囲.照合の置き場()
+        !ビルドの中間データか && パス != self.範囲.照合の置き場().パス()
     }
 
     fn ファイルを調べる(&mut self, パス: &Path) -> Result<(), 描画の出力の照合のエラー> {

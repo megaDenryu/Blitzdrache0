@@ -1,58 +1,55 @@
 //! この試験は、エディターだけが使うクレートの集め方と、検査するものが無いときに素通りさせない契約を確かめる。
 
-#![allow(clippy::unwrap_used)]
+use std::error::Error;
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
 use super::super::dependency_whitelist;
-use super::super::クレート依存の一覧の定義::クレート依存の一覧;
+use super::super::クレート依存の一覧の定義::{クレート依存の一覧, クレート名};
 use super::super::ソースごとの判定::集めたソース;
 use super::検査するエディターのクレートの定義::検査するエディターのクレート;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 
-/// 試験が一時ディレクトリの下に作るディレクトリ。試験が途中で落ちても、値を捨てるときに消す。
-struct 使い捨てのディレクトリ(PathBuf);
+use super::super::クレート依存の一覧の定義::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 
-impl Drop for 使い捨てのディレクトリ {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
+fn 集める(作る: fn(&Path) -> std::io::Result<()>) -> Result<集めたソース, Box<dyn Error>> {
+    let ディレクトリ = 試験の一時ディレクトリ::作る()?;
+    作る(ディレクトリ.パス())?;
+    let 名前 = クレート名::宣言の名前から作る("test_editor");
+    Ok(検査するエディターのクレート::置き場所を指して作る(名前, ディレクトリ.パス().to_path_buf()).ソースを集める()?)
 }
 
-fn 集める(名前: &str, 作る: fn(&Path)) -> 集めたソース {
-    let ディレクトリ = 使い捨てのディレクトリ(std::env::temp_dir().join(format!("blitzdrache0-{名前}-{}", std::process::id())));
-    std::fs::create_dir_all(&ディレクトリ.0).unwrap();
-    作る(&ディレクトリ.0);
-    検査するエディターのクレート::置き場所を指して作る("試験のエディター".to_string(), ディレクトリ.0.clone()).ソースを集める().unwrap()
+fn 宣言を書く(場所: &Path) -> std::io::Result<()> {
+    std::fs::write(場所.join(パッケージ宣言のファイル名), "[package]\nname = \"test_editor\"\n")
 }
 
-fn 宣言を書く(場所: &Path) {
-    std::fs::write(場所.join(パッケージ宣言のファイル名), "[package]\nname = \"試験のエディター\"\n").unwrap();
+fn 宣言とソースを書く(場所: &Path) -> std::io::Result<()> {
+    宣言を書く(場所)?;
+    std::fs::create_dir_all(場所.join("src"))?;
+    std::fs::write(場所.join("src").join("main.rs"), "fn main() {}\n")
 }
 
 #[test]
-fn クレートの宣言が無ければ素通りさせずに判定できないとする() {
-    let 集めた = 集める("宣言の無いエディターのクレート", |_| {});
+fn クレートの宣言が無ければ素通りさせずに判定できないとする() -> Result<(), Box<dyn Error>> {
+    let 集めた = 集める(|_| Ok(()))?;
     assert!(matches!(集めた, 集めたソース::判定できない(違反) if 違反.パス.ends_with(パッケージ宣言のファイル名)));
+    Ok(())
 }
 
 #[test]
-fn ソースが1つも無ければ素通りさせずに判定できないとする() {
-    let 集めた = 集める("ソースの無いエディターのクレート", 宣言を書く);
+fn ソースが1つも無ければ素通りさせずに判定できないとする() -> Result<(), Box<dyn Error>> {
+    let 集めた = 集める(宣言を書く)?;
     assert!(matches!(集めた, 集めたソース::判定できない(違反) if 違反.パス.ends_with("src")));
+    Ok(())
 }
 
 #[test]
-fn 宣言とソースがあればソースを集める() {
-    let 集めた = 集める("ソースの在るエディターのクレート", |場所| {
-        宣言を書く(場所);
-        std::fs::create_dir_all(場所.join("src")).unwrap();
-        std::fs::write(場所.join("src").join("main.rs"), "fn main() {}\n").unwrap();
-    });
+fn 宣言とソースがあればソースを集める() -> Result<(), Box<dyn Error>> {
+    let 集めた = 集める(宣言とソースを書く)?;
     assert!(matches!(集めた, 集めたソース::判定できる { ファイル一覧, .. } if ファイル一覧.len() == 1));
+    Ok(())
 }
-
 fn 宣言を足す(一覧: &mut クレート依存の一覧, 名前: &str, 依存一覧: &[&str]) {
     let 依存節: String = 依存一覧.iter().map(|依存| format!("{依存} = {{ path = \"../{依存}\" }}\n")).collect();
     let パス = Path::new("crates").join(名前).join(パッケージ宣言のファイル名);

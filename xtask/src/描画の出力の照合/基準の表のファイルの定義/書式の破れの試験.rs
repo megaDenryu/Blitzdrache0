@@ -1,0 +1,52 @@
+use super::super::基準のラベルの定義::基準のラベル;
+use super::super::照合のエラーの定義::描画の出力の照合のエラー;
+use super::super::照合の置き場の定義::照合の置き場;
+use super::super::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
+use super::基準の表のファイル;
+use std::error::Error;
+
+fn 破れを確かめる(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
+    let 一時 = 試験の一時ディレクトリ::作る()?;
+    let 置き場 = 照合の置き場::パスから作る(一時.パス().to_path_buf());
+    let ラベル = 基準のラベル::生成する("broken")?;
+    let パス = 置き場.基準の表のパス(&ラベル);
+    std::fs::write(&パス, 本文)?;
+    let 表 = 基準の表のファイル::ラベルから指す(&置き場, &ラベル);
+    assert!(matches!(表.読む(), Err(描画の出力の照合のエラー::表の書式が違う { パス: 実際のパス, 行番号 }) if 実際のパス == パス && 行番号 == 期待する行番号));
+    Ok(())
+}
+
+#[test]
+fn 未知の入口を行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 unknown\n報告 成功\n", 2)
+}
+
+#[test]
+fn 二重の入口を行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 smoke\n報告 成功\n入口 smoke\n報告 成功\n", 4)
+}
+
+#[test]
+fn 二重のファイルを行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 smoke\nファイル 0000000000000001 a.raw\nファイル 0000000000000002 a.raw\n", 4)
+}
+
+#[test]
+fn どの形にも当たらない行を破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 smoke\n知らない行\n", 3)
+}
+
+#[test]
+fn 項目の無い区画を破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 smoke\n", 2)
+}
+
+#[test]
+fn 二重の報告を破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("render-digest-table 1\n入口 smoke\n報告 成功\n報告 成功\n", 4)
+}
+
+#[test]
+fn 書式の宣言が無い表を破れにする() -> Result<(), Box<dyn Error>> {
+    破れを確かめる("入口 smoke\n報告 成功\n", 1)
+}

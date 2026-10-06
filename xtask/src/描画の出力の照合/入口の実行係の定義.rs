@@ -6,7 +6,7 @@
 //! どの入口が何を書いたかを後から読むためである。出力を溜めてから書くため、入口が走っているあいだ端末は無音になる。
 //! そのため走らせる前に、どの入口の何回目を走らせるかを端末へ告げる。
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::SystemTime;
 
@@ -15,25 +15,25 @@ use super::報告の項目の定義::報告の項目;
 use super::更新されたファイルの走査::更新されたファイルの走査;
 use super::検収の入口の定義::検収の入口;
 use super::照合のエラーの定義::描画の出力の照合のエラー;
+use super::照合の置き場の定義::照合の置き場;
 use super::走査の範囲の定義::走査の範囲;
 use crate::verify::検証の出力の置き場名;
 
 const 照合の置き場の名前: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("render_digest");
-const ログのファイルの拡張子: &str = "log";
 
-// 入口を何のために走らせるか。ログのファイル名を回ごとに分け、記録の2回のログが互いを上書きしないようにする。
+// 入口を何のために走らせるか。ログのファイル名を回ごとに分け、基準を採る2回のログが互いを上書きしないようにする。
 #[derive(Debug, Clone, Copy)]
 pub(super) enum 実行の回 {
-    記録の一回目,
-    記録の二回目,
+    基準を採る一回目,
+    基準を採る二回目,
     照合,
 }
 
 impl 実行の回 {
-    fn ログの名前の接尾辞(self) -> &'static str {
+    pub(super) fn ログの名前の接尾辞(self) -> &'static str {
         match self {
-            Self::記録の一回目 => "record_1",
-            Self::記録の二回目 => "record_2",
+            Self::基準を採る一回目 => "record_1",
+            Self::基準を採る二回目 => "record_2",
             Self::照合 => "compare",
         }
     }
@@ -45,6 +45,14 @@ pub(super) struct 入口の実行係 {
 }
 
 impl 入口の実行係 {
+    #[cfg(test)]
+    pub(super) fn 起動しない試験の範囲で作る(範囲: 走査の範囲) -> Self {
+        Self {
+            自分の実行ファイル: 範囲.木の根().join("存在しない実行ファイル"),
+            範囲,
+        }
+    }
+
     pub(super) fn 生成する() -> Result<Self, 描画の出力の照合のエラー> {
         let 自分の実行ファイル = std::env::current_exe().map_err(描画の出力の照合のエラー::自分の実行ファイルの場所を読めなかった)?;
         Ok(Self {
@@ -54,7 +62,7 @@ impl 入口の実行係 {
     }
 
     // 基準の表を置く場所。入口の走査はここを辿らない。
-    pub(super) fn 照合の置き場(&self) -> &Path {
+    pub(super) fn 照合の置き場(&self) -> &照合の置き場 {
         self.範囲.照合の置き場()
     }
 
@@ -79,9 +87,9 @@ impl 入口の実行係 {
     }
 
     fn ログを残す(&self, 入口: 検収の入口, 回: 実行の回, 本文: &[u8]) -> Result<PathBuf, 描画の出力の照合のエラー> {
-        let パス = self.照合の置き場().join(format!("{}_{}", 入口.コマンド名(), 回.ログの名前の接尾辞())).with_extension(ログのファイルの拡張子);
+        let パス = self.照合の置き場().ログのパス(入口, 回);
         let 書けなかった = |誤り| 描画の出力の照合のエラー::ログを書けなかった { パス: パス.clone(), 誤り };
-        std::fs::create_dir_all(self.照合の置き場()).map_err(書けなかった)?;
+        std::fs::create_dir_all(self.照合の置き場().パス()).map_err(書けなかった)?;
         std::fs::write(&パス, 本文).map_err(書けなかった)?;
         Ok(パス)
     }

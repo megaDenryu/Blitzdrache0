@@ -14,7 +14,7 @@ pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &
         "design-verify" => Some(設計の検証::設計の命題を検証する()),
         "type-metrics" => Some(type_metrics::型ごとの分量を計測する()),
         "smoke" => Some(smoke::スモークを実行する()),
-        "render-digest" => Some(描画の出力の照合::描画の出力を記録または照合する(引数一覧)),
+        "render-digest" => Some(描画の出力の照合::描画の出力の基準の表を書き出すか照合する(引数一覧)),
         "clean-build-cache" => Some(verify::ビルドの中間データを掃除する(引数一覧)),
         "menu" => Some(menu::対話メニューを起動する()),
         "gen-pending-short-definitions" => Some(裁定待ちの語の短い版::短い版を生成する()),

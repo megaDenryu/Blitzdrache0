@@ -10,7 +10,7 @@ use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
 use super::super::dependency_whitelist::{self, クレートの置き場};
 use super::super::error::規約検査の破れ;
 use super::super::violation::違反;
-use super::super::クレート依存の一覧の定義::クレート依存の一覧;
+use super::super::クレート依存の一覧の定義::{クレート依存の一覧, クレート名};
 use super::super::ソースごとの判定::集めたソース;
 use crate::file_scan;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
@@ -20,7 +20,7 @@ const ソースの置き場の名前: &str = "src";
 
 /// 検査するエディターのクレートとは、エディターの実行ファイルのクレートの名前と、そのクレートが置かれたディレクトリの組のことである。
 pub(super) struct 検査するエディターのクレート {
-    クレート名: String,
+    クレート名: クレート名,
     置き場所: PathBuf,
 }
 
@@ -29,19 +29,22 @@ impl 検査するエディターのクレート {
     /// そのクレートを置き場所の名指しで返し、ソースを集める段で判定できない理由の違反にする。
     /// エディターの名前をインストーラーの定数から読むのは、名前を2か所に持つと、片方だけを改めたときに検査が別のクレートを見るためである。
     pub(super) fn エディターだけが使うものを集める(一覧: &クレート依存の一覧) -> Vec<Self> {
-        let エディター = エディターの実行ファイルのクレート::クレート名().to_string();
-        let ゲームから辿れるクレート = 一覧.辿れるクレートを集める(dependency_whitelist::ゲームの実行ファイルのクレート名());
+        let エディター = クレート名::宣言の名前から作る(エディターの実行ファイルのクレート::クレート名());
+        let ゲームから辿れるクレート = 一覧.辿れるクレートを集める(&クレート名::宣言の名前から作る(dependency_whitelist::ゲームの実行ファイルのクレート名()));
         let 集めた: Vec<Self> = 一覧
             .辿れるクレートを集める(&エディター)
             .into_iter()
             .filter(|名前| !ゲームから辿れるクレート.contains(名前))
-            .filter_map(|クレート名| {
-                let 置き場所 = 一覧.宣言のパス(&クレート名)?.parent()?.to_path_buf();
-                Some(Self { クレート名, 置き場所 })
+            .map(|クレート名| {
+                let 置き場所 = match 一覧.宣言のパス(&クレート名).and_then(Path::parent) {
+                    Some(親) => 親.to_path_buf(),
+                    None => panic!("辿れるクレート {クレート名} には置き場所を求められる宣言のパスが登録されていなければならない"),
+                };
+                Self { クレート名, 置き場所 }
             })
             .collect();
         if 集めた.is_empty() {
-            let 置き場所 = Path::new(クレートの置き場).join(&エディター);
+            let 置き場所 = Path::new(クレートの置き場).join(エディター.文字列());
             return vec![Self {
                 クレート名: エディター, 置き場所
             }];
@@ -50,13 +53,13 @@ impl 検査するエディターのクレート {
     }
 
     #[cfg(test)]
-    pub(super) fn 置き場所を指して作る(クレート名: String, 置き場所: PathBuf) -> Self {
+    pub(super) fn 置き場所を指して作る(クレート名: クレート名, 置き場所: PathBuf) -> Self {
         Self { クレート名, 置き場所 }
     }
 
     #[cfg(test)]
     pub(super) fn クレート名(&self) -> &str {
-        &self.クレート名
+        self.クレート名.文字列()
     }
 
     /// クレートの宣言とソースの置き場の下の `.rs` を集める。どちらかが無ければ判定できない。
