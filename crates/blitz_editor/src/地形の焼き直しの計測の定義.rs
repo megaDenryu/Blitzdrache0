@@ -88,7 +88,7 @@ impl 地形の焼き直しの計測 {
             self.所要時間.描画の間隔を足す(今.saturating_duration_since(直前));
         }
         self.済んだ描画の数 += 1;
-        if self.済んだ描画の数 < self.計画.描く回数() {
+        if !self.計画.描く回数().描き終えたか(self.済んだ描画の数) {
             return None;
         }
         let 所要時間 = std::mem::take(&mut self.所要時間);
