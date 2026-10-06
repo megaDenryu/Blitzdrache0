@@ -5,11 +5,12 @@ use super::super::レンダラー;
 use super::prepare::描画準備;
 use crate::draw_result::描画結果;
 use crate::error::レンダラーエラー;
+use crate::extent::シーンを描く矩形;
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::readback::読み戻し対象;
 
 pub(super) fn 実行する(
-    レンダラー: &mut レンダラー, 入力: フレーム描画入力<'_>, 読み戻し要求: Option<読み戻し対象>, 準備: 描画準備, 取得済み: 取得済み提示
+    レンダラー: &mut レンダラー, 入力: フレーム描画入力<'_>, 読み戻し要求: Option<読み戻し対象>, 準備: 描画準備, 取得済み: 取得済み提示, 矩形: シーンを描く矩形
 ) -> Result<描画結果, レンダラーエラー> {
     let 描画準備 { mut cpu区間時計, スロット資源 } = 準備;
     if 読み戻し要求.is_some() && !レンダラー.提示.読み戻し対応() {
@@ -28,6 +29,7 @@ pub(super) fn 実行する(
         入力.クリア色,
         入力.露出,
         読み戻し要求,
+        矩形,
         ui入力.as_ref(),
         カメラ大域原点,
         入力.地形詳細段選択一覧,

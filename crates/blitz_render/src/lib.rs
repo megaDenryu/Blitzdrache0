@@ -66,7 +66,7 @@ pub use descriptor_indexing_limits::ディスクリプタ索引上限;
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
 pub use draw_result::{描画結果, 見送り理由};
 pub use error::{レンダラーエラー, 布エラー};
-pub use extent::{ウィンドウ寸法, シーンの描画寸法};
+pub use extent::{ウィンドウ寸法, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成エラー, 提示画像の中の物理画素の位置};
 pub use frame_composition::{フレームの処理位置, フレーム構成, フレーム構成エラー, 深度プリパス方式};
 pub use frame_input::{フレーム描画入力, 布の進める刻み数, 布フレーム入力, 空入力, 空入力の材料, 空入力エラー};
 pub use gpu_memory_stats::{GPUメモリ用途, GPUメモリ用途別確保量, GPUメモリ統計};

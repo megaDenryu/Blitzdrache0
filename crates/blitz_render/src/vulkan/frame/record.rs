@@ -35,7 +35,7 @@ pub(crate) use cloth_passes::一刻みのパス数 as 布シミュレーショ�
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use super::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
 use crate::clear_color::クリアカラー;
-use crate::extent::{シーンの描画寸法, 提示の寸法};
+use crate::extent::{シーンを描く矩形, 提示の寸法};
 use crate::frame_composition::フレーム構成;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph;
@@ -48,7 +48,7 @@ pub(crate) struct フレームの記録の材料<'材料> {
     pub(crate) フレーム構成: &'材料 フレーム構成,
     pub(crate) 画像一式: &'材料 フレーム画像一式<'材料>,
     pub(crate) 提示の寸法: 提示の寸法,             // スワップチェーンとUIのパスと明るさの圧縮の出力先が読む
-    pub(crate) シーンの描画寸法: シーンの描画寸法, // 3Dの中間画像とそれを描くパスが読む
+    pub(crate) シーンを描く矩形: シーンを描く矩形, // 寸法は3Dの中間画像とそれを描くパスが、原点と寸法は明るさの圧縮の出力先が読む
     pub(crate) クリア色: クリアカラー,
     pub(crate) 描画対象: 描画対象入力<'材料>,
     pub(crate) 任意入力: 任意描画入力<'材料>,

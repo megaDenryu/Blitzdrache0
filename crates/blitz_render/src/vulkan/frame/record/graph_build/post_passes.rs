@@ -15,7 +15,7 @@ use super::super::{auto_exposure_passes, bloom_down_pass, bloom_up_pass, tonemap
 use super::base_images::基本画像ハンドル;
 use super::post_setup::ポスト構成;
 use super::stages;
-use crate::extent::{シーンの描画寸法, 提示の寸法};
+use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph;
 use crate::vulkan::temporal_reconstruction::{合成入力の注入入力, 時間再構成描画入力};
 
@@ -25,9 +25,9 @@ pub(super) fn ポストプロセスパス列を積む<'a>(
     基本: &基本画像ハンドル,
     時間再構成: Option<&'a 時間再構成描画入力>,
     合成入力: Option<合成入力の注入入力>,
-    提示の寸法: 提示の寸法,
-    シーンの描画寸法: シーンの描画寸法,
+    シーンを描く矩形: シーンを描く矩形,
 ) {
+    let シーンの描画寸法 = シーンを描く矩形.寸法();
     stages::時間再構成を積む(グラフ, 構成.hdrハンドル, 基本, 時間再構成, 合成入力, シーンの描画寸法);
     if let Some(自動露出) = &構成.自動露出 {
         グラフ.パスを積む(auto_exposure_passes::ヒストグラム消去パスを宣言する(自動露出.ヒストグラム));
@@ -62,6 +62,6 @@ pub(super) fn ポストプロセスパス列を積む<'a>(
         基本.スワップチェーン,
         構成.自動露出.as_ref().map(|自動露出| 自動露出.露出状態),
         構成.明るさの圧縮,
-        提示の寸法,
+        シーンを描く矩形,
     ));
 }
