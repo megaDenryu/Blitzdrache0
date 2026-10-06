@@ -8,6 +8,8 @@ mod execution;
 mod material_reload;
 mod pixel_judgment;
 mod plan;
+#[path = "uiだけの描画との交互の検証の経過の定義.rs"]
+mod uiだけの描画との交互の検証の経過の定義;
 #[path = "uiだけの描画との交互の計画.rs"]
 pub(crate) mod uiだけの描画との交互の計画;
 mod verification_plan;
@@ -26,6 +28,7 @@ mod 載せ直す束へのスキンと布の定義;
 pub(crate) use action_demand::求められた描画束の操作;
 pub(crate) use execution::スモーク実行;
 pub(crate) use pixel_judgment::{uiだけの描画の画素の判定, アニメーション差分を判定する, シーンの矩形の画素の判定, ピクセルを判定する};
+pub(crate) use uiだけの描画との交互の検証の経過の定義::UIだけの描画との交互の検証の経過;
 pub(crate) use uiだけの描画との交互の計画::{UIだけの描画との交互の動作, UIだけの描画の読み戻し};
 pub(crate) use シーンの矩形の判定の定義::シーンの矩形の判定;
 pub(crate) use シーンの矩形の検証の経過の定義::シーンの矩形の検証の経過;
