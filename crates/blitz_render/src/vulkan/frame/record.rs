@@ -4,6 +4,7 @@
 //! 組み立て自体は`graph_build`に委ねる。
 //!
 //! セッション型のうち「積む」局面だけをここが持つ。積み始めは`session`、閉じて送信し提示する局面は`submit_present`にある。
+//! 3Dのパスを積まずにUIだけを描くフレームのグラフは`uiだけのフレームのグラフ`が組んで積む。
 
 mod aerial_composite_pass;
 mod auto_exposure_passes;
@@ -29,8 +30,11 @@ mod sky_pass;
 mod temporal_reconstruction_pass;
 mod tonemap_pass;
 mod ui_pass;
+#[path = "record/uiだけのフレームのグラフ.rs"]
+mod uiだけのフレームのグラフ;
 
 pub(crate) use cloth_passes::一刻みのパス数 as 布シミュレーションの一刻みのパス数;
+pub(crate) use uiだけのフレームのグラフ::UIだけのフレームの記録の材料;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use super::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
