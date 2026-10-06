@@ -11,6 +11,7 @@ use crate::vulkan::command_sink::積み込みを開始したコマンドバッ�
 use crate::vulkan::frame::session::フレームのGPU命令を積むコマンドバッファ;
 use crate::vulkan::frame::types::読み戻しの待機;
 use crate::vulkan::frame::{UI描画入力, 画像とビュー};
+use crate::vulkan::gpu_timing::パスのクエリの対応;
 use crate::vulkan::graph;
 use crate::vulkan::readback::{読み戻しの書き込み先, 読み戻し対象};
 
@@ -65,8 +66,8 @@ pub(crate) struct 組んだUIだけのフレームのグラフ<'a> {
 }
 
 impl フレームのGPU命令を積むコマンドバッファ<'_> {
-    /// 組んだUIだけのフレームのグラフのパス列を宣言順に積み、パス名とクエリ開始添字の対応を返す。閉じるのは`記録を閉じて送信し提示する`である。
-    pub(crate) fn uiだけのフレームのgpu命令を積む(&self, 組んだグラフ: 組んだUIだけのフレームのグラフ<'_>) -> Vec<(&'static str, u32)> {
+    /// 組んだUIだけのフレームのグラフのパス列を宣言順に積み、パスのクエリの対応の並びを返す。閉じるのは`記録を閉じて送信し提示する`である。
+    pub(crate) fn uiだけのフレームのgpu命令を積む(&self, 組んだグラフ: 組んだUIだけのフレームのグラフ<'_>) -> Vec<パスのクエリの対応> {
         graph::グラフ実行器::生成する(self.積み先(), self.計測のクエリプール()).グラフを積む(組んだグラフ.グラフ)
     }
 }

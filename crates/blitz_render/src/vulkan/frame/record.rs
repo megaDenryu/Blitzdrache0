@@ -42,6 +42,7 @@ use crate::clear_color::クリアカラー;
 use crate::extent::提示の寸法とシーンを描く矩形;
 use crate::frame_composition::フレーム構成;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpu_timing::パスのクエリの対応;
 use crate::vulkan::graph;
 use graph_build::組んだフレームのグラフ;
 
@@ -60,7 +61,7 @@ pub(crate) struct フレームの記録の材料<'材料> {
 
 /// 1フレームぶんの記録の実績。GPU計測のマッピングと、計器が数える大気のベイク済み画像生成パスの本数を返す。
 pub(crate) struct 記録の実績 {
-    pub(crate) 計測マッピング: Vec<(&'static str, u32)>,
+    pub(crate) 計測マッピング: Vec<パスのクエリの対応>,
     pub(crate) 大気のベイク済み画像生成パス数: u32,
     pub(crate) 間接照明生成パス数: crate::distant_environment::間接照明生成パス数,
 }

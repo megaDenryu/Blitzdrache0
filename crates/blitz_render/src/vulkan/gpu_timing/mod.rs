@@ -11,10 +11,13 @@ mod frame_samples;
 mod pass_time_window;
 mod query_pool;
 mod readback;
+#[path = "パスのクエリの対応の定義.rs"]
+mod パスのクエリの対応の定義;
 #[path = "読み取り待ちのクエリ対応表の定義.rs"]
 mod 読み取り待ちのクエリ対応表の定義;
 
 pub(crate) use composite_interval::合成区間の宣言;
+pub(crate) use パスのクエリの対応の定義::パスのクエリの対応;
 
 use std::collections::HashMap;
 
@@ -66,9 +69,9 @@ impl パス別GPU計測 {
         readback::読み取る(device, self.プール一覧[フレーム添字.配列添字()], &対応, self.タイムスタンプ周期ns, &self.合成区間一覧, &mut self.窓表, &mut self.フレーム別);
     }
 
-    /// 今回このスロットへ書いたパス名→クエリ開始添字のマッピングを記録する
+    /// 今回このスロットへ書いたパスのクエリの対応を据える
     /// (次にこのスロットが巡ってきたとき`読み取る`が使う)。
-    pub(crate) fn 直近マッピングを記録する(&mut self, フレーム添字: フレームスロット添字, マッピング: Vec<(&'static str, u32)>) {
+    pub(crate) fn 直近マッピングを記録する(&mut self, フレーム添字: フレームスロット添字, マッピング: Vec<パスのクエリの対応>) {
         self.読み取り待ちの対応表.書いた対応を据える(フレーム添字, マッピング);
     }
 
