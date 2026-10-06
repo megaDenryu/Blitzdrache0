@@ -1,6 +1,6 @@
 //! 焼いた実行時形式の照合が返す型付きエラー。引数・焼き付け・表の読み書き・照合のどこで何が破れたかを選択肢で言う。
 //!
-//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く(`acceptance/error.rs`の様式)。
+//! xtaskはthiserrorへ依存していないため、手書きのenumと`Display`で書く(`acceptance/error.rs`の様式)。
 
 use std::fmt;
 use std::path::PathBuf;

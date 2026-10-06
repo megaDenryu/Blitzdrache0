@@ -7,14 +7,24 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::path::PathBuf;
 
+use blitz_asset_compiler::内容ハッシュ;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 内容ハッシュの食い違い {
-    基準にしか無い { 相対パス: PathBuf },
-    候補にしか無い { 相対パス: PathBuf },
-    中身が違う { 相対パス: PathBuf, 基準の値: u64, 候補の値: u64 },
+    基準にしか無い {
+        相対パス: PathBuf,
+    },
+    候補にしか無い {
+        相対パス: PathBuf,
+    },
+    中身が違う {
+        相対パス: PathBuf,
+        基準の値: 内容ハッシュ,
+        候補の値: 内容ハッシュ,
+    },
 }
 
-pub(super) fn 全部並べる(基準: &BTreeMap<PathBuf, u64>, 候補: &BTreeMap<PathBuf, u64>) -> Vec<内容ハッシュの食い違い> {
+pub(super) fn 全部並べる(基準: &BTreeMap<PathBuf, 内容ハッシュ>, 候補: &BTreeMap<PathBuf, 内容ハッシュ>) -> Vec<内容ハッシュの食い違い> {
     let mut 並び = Vec::new();
     for (相対パス, 基準の値) in 基準 {
         match 候補.get(相対パス) {
@@ -47,7 +57,7 @@ impl fmt::Display for 内容ハッシュの食い違い {
         match self {
             Self::基準にしか無い { 相対パス } => write!(書き手, "{}は基準の表にしか無い", 相対パス.display()),
             Self::候補にしか無い { 相対パス } => write!(書き手, "{}は候補の表にしか無い", 相対パス.display()),
-            Self::中身が違う { 相対パス, 基準の値, 候補の値 } => write!(書き手, "{}の中身が違う(基準{基準の値:016x}、候補{候補の値:016x})", 相対パス.display()),
+            Self::中身が違う { 相対パス, 基準の値, 候補の値 } => write!(書き手, "{}の中身が違う(基準{}、候補{})", 相対パス.display(), 基準の値.十六進の文字列を作る(), 候補の値.十六進の文字列を作る()),
         }
     }
 }
@@ -56,8 +66,8 @@ impl fmt::Display for 内容ハッシュの食い違い {
 mod tests {
     use super::*;
 
-    fn 表(項目: &[(&str, u64)]) -> BTreeMap<PathBuf, u64> {
-        項目.iter().map(|(パス, 値)| (PathBuf::from(パス), *値)).collect()
+    fn 表(項目: &[(&str, u8)]) -> BTreeMap<PathBuf, 内容ハッシュ> {
+        項目.iter().map(|(パス, 中身)| (PathBuf::from(パス), 内容ハッシュ::バイト列から求める(&[*中身]))).collect()
     }
 
     #[test]
@@ -77,8 +87,8 @@ mod tests {
                 内容ハッシュの食い違い::基準にしか無い { 相対パス: PathBuf::from("a") },
                 内容ハッシュの食い違い::中身が違う {
                     相対パス: PathBuf::from("b"),
-                    基準の値: 2,
-                    候補の値: 3
+                    基準の値: 内容ハッシュ::バイト列から求める(&[2]),
+                    候補の値: 内容ハッシュ::バイト列から求める(&[3])
                 },
                 内容ハッシュの食い違い::候補にしか無い { 相対パス: PathBuf::from("c") },
             ]

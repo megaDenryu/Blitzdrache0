@@ -1,26 +1,24 @@
 //! ルートの下の全ファイルを辿り、1本ずつ内容ハッシュへ畳む工程。受け取るのはルート、返すのは相対パスから内容ハッシュへの対応表である。
-//! 担当するのはファイルシステムを読むことだけであり、何を表から外すか・表をどう比べるかは親の型が持つ。
+//! 担当するのはファイルシステムを辿ることだけであり、1本の畳み方はアセットコンパイラの`内容ハッシュ`が、
+//! 何を表から外すか・表をどう比べるかは親の型が持つ。
 //!
 //! 辿っている途中の対応表を型で持つのは、可変の対応表を参照で自由関数の連鎖へ通さないためである。
 
 use std::collections::BTreeMap;
-use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use super::表のエラー::内容ハッシュの表のエラー;
+use blitz_asset_compiler::内容ハッシュ;
 
-const 畳み込みの開始値: u64 = 0xcbf2_9ce4_8422_2325;
-const 畳み込みに掛ける値: u64 = 0x0000_0100_0000_01b3;
-const 読み取りの一区切りのバイト数: usize = 1 << 20;
+use super::表のエラー::内容ハッシュの表のエラー;
 
 // 辿っている途中の対応表。ルートを保持し、相対パスはこのルートから求める。
 pub(super) struct 畳み込み途中の対応表 {
     ルート: PathBuf,
-    対応表: BTreeMap<PathBuf, u64>,
+    対応表: BTreeMap<PathBuf, 内容ハッシュ>,
 }
 
 impl 畳み込み途中の対応表 {
-    pub(super) fn ルートの下を全部畳む(ルート: &Path) -> Result<BTreeMap<PathBuf, u64>, 内容ハッシュの表のエラー> {
+    pub(super) fn ルートの下を全部畳む(ルート: &Path) -> Result<BTreeMap<PathBuf, 内容ハッシュ>, 内容ハッシュの表のエラー> {
         let mut 途中 = Self {
             ルート: ルート.to_path_buf(),
             対応表: BTreeMap::new(),
@@ -50,19 +48,7 @@ impl 畳み込み途中の対応表 {
 
     fn ファイルの中身を畳んで足す(&mut self, パス: &Path) -> Result<(), 内容ハッシュの表のエラー> {
         let 相対パス = パス.strip_prefix(&self.ルート).map_err(|_| 内容ハッシュの表のエラー::相対パスを求められなかった { パス: パス.to_path_buf() })?.to_path_buf();
-        let mut ファイル = std::fs::File::open(パス).map_err(|誤り| 内容ハッシュの表のエラー::ファイルを開けなかった { パス: パス.to_path_buf(), 誤り })?;
-        let mut 区切り = vec![0_u8; 読み取りの一区切りのバイト数];
-        let mut 畳んだ値 = 畳み込みの開始値;
-        loop {
-            let 読み取ったバイト数 = ファイル.read(&mut 区切り).map_err(|誤り| 内容ハッシュの表のエラー::ファイルを読めなかった { パス: パス.to_path_buf(), 誤り })?;
-            if 読み取ったバイト数 == 0 {
-                break;
-            }
-            for バイト in 区切り.iter().copied().take(読み取ったバイト数) {
-                畳んだ値 ^= u64::from(バイト);
-                畳んだ値 = 畳んだ値.wrapping_mul(畳み込みに掛ける値);
-            }
-        }
+        let 畳んだ値 = 内容ハッシュ::ファイルの中身から求める(パス).map_err(内容ハッシュの表のエラー::ファイルを畳めなかった)?;
         self.対応表.insert(相対パス, 畳んだ値);
         Ok(())
     }
