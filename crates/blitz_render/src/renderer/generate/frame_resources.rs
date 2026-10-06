@@ -22,7 +22,5 @@ pub(super) struct フレーム資源 {
     pub(super) gpu計測: Option<vulkan::gpu_timing::パス別GPU計測>,
     pub(super) ui一式: vulkan::ui::UIリソース一式,
     pub(super) スキンと布: crate::renderer::描画対象に付けたスキンと布,
-    pub(super) ポスト処理: Option<vulkan::post_process::ポスト処理一式>,
-    pub(super) 局所可視性: vulkan::local_visibility::局所可視性一式,
-    pub(super) 時間再構成: vulkan::temporal_reconstruction::時間再構成一式,
+    pub(super) シーンの描画寸法の中間画像: crate::renderer::シーンの描画寸法の中間画像,
 }

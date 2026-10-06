@@ -21,6 +21,7 @@ use ash::vk;
 use crate::error::レンダラーエラー;
 use crate::temporal_reconstruction::{時間再構成のシェーダー一式, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
 
@@ -69,8 +70,8 @@ impl 時間再構成一式 {
     }
 
     /// シーン描画と空のパスが第2のカラー添付として書く動きベクトル画像。方式に依らず毎フレーム書くため、有無を`Option`で表さない。
-    pub(crate) fn 動きベクトル画像組(&self) -> (vk::Image, vk::ImageView) {
-        (self.画像組.動きベクトル.画像, self.画像組.動きベクトル.画像ビュー)
+    pub(crate) fn 動きベクトル画像組(&self) -> 画像とビュー {
+        画像とビュー::生成する(self.画像組.動きベクトル.画像, self.画像組.動きベクトル.画像ビュー)
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
