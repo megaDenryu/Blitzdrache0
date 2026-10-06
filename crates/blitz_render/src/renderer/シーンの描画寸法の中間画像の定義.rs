@@ -37,6 +37,16 @@ pub(in crate::renderer) struct シーンの描画寸法の中間画像 {
     時間再構成: 時間再構成一式, // 方式に依らず動きベクトル1枚と履歴2枚を持つ(参照: `_doc/設計/時間再構成.md`「判断e」)
 }
 
+/// そのフレームの記録へ貸す中間画像のハンドル。`hdr`と`光のにじみ`はポスト処理を組む構成だけが`Some`である。
+pub(in crate::renderer) struct フレームへ貸す中間画像 {
+    pub(in crate::renderer) 深度画像: vk::Image,
+    pub(in crate::renderer) 深度ビュー: vk::ImageView,
+    pub(in crate::renderer) 動きベクトル画像: vk::Image,
+    pub(in crate::renderer) 動きベクトルビュー: vk::ImageView,
+    pub(in crate::renderer) hdr: Option<(vk::Image, vk::ImageView)>,
+    pub(in crate::renderer) 光のにじみ: Option<光のにじみ画像>,
+}
+
 impl シーンの描画寸法の中間画像 {
     /// 中間画像を確保したシーンの描画寸法。
     pub(in crate::renderer) fn 寸法(&self) -> シーンの描画寸法 {
@@ -48,19 +58,19 @@ impl シーンの描画寸法の中間画像 {
         (self.深度バッファ.画像, self.深度バッファ.画像ビュー)
     }
 
-    /// シーン描画と空のパスが書く動きベクトルの画像とビュー。
-    pub(in crate::renderer) fn 動きベクトル画像組(&self) -> (vk::Image, vk::ImageView) {
-        self.時間再構成.動きベクトル画像組()
-    }
-
-    /// ポスト処理を組む構成だけが持つ、HDR中間画像の画像とビュー。
-    pub(in crate::renderer) fn hdr画像組(&self) -> Option<(vk::Image, vk::ImageView)> {
-        self.ポスト処理.as_ref().map(ポスト処理一式::hdr画像組)
-    }
-
-    /// ポスト処理を組む構成だけが持つ、光のにじみピラミッドの画像の並び。HDR中間画像と同じ`Option`から取り出すため、片方だけが`Some`になる組み合わせを作れない。
-    pub(in crate::renderer) fn 光のにじみ画像(&self) -> Option<光のにじみ画像> {
-        self.ポスト処理.as_ref().map(ポスト処理一式::光のにじみ画像を作る)
+    /// そのフレームの記録へ貸す深度・動きベクトル・HDR中間画像・光のにじみの画像。
+    pub(in crate::renderer) fn フレームへ貸す中間画像(&self) -> フレームへ貸す中間画像 {
+        let (深度画像, 深度ビュー) = self.深度画像組();
+        let (動きベクトル画像, 動きベクトルビュー) = self.時間再構成.動きベクトル画像組();
+        フレームへ貸す中間画像 {
+            深度画像,
+            深度ビュー,
+            動きベクトル画像,
+            動きベクトルビュー,
+            // 同じ`Option`から2つを取り出すため、片方だけが`Some`になる組み合わせを作れない。
+            hdr: self.ポスト処理.as_ref().map(ポスト処理一式::hdr画像組),
+            光のにじみ: self.ポスト処理.as_ref().map(ポスト処理一式::光のにじみ画像を作る),
+        }
     }
 
     /// 照明問い合わせのセット(set3)が結ぶ、ぼかし後の局所可視度のビュー。作り直した後は結び直さないと破棄済みのビューを指す。
