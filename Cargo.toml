@@ -22,6 +22,7 @@ members = [
     "crates/blitz_display",
     "crates/blitz_scene_conversion",
     "crates/blitz_app",
+    "crates/blitz_editor",
     "crates/editor_server",
     "xtask",
 ]
@@ -56,9 +57,12 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成の並列化専用、blitz_asset_compilerのみが依存
 rayon = "1"
-# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(表示の据え付け)だけが依存し、egui-winitにはblitz_displayだけが依存する
+# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(表示の据え付け)とblitz_editor(エディターの実行ファイル)だけが依存し、egui-winitにはblitz_displayだけが依存する
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false }
+# 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editorのみが依存する
+# crates.ioへ未公開のためgit依存であり、rev を固定する。eguiのマイナー版は上の egui と揃える(揃わないとeguiが2つ入る)
+sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "6be3cd5e4511dec66e2f4fa4caec1f4e76823ef9" }
 # 参照: README「利用ライブラリ」crossterm の採用審査。`cargo xtask menu`の矢印キー入力専用、xtaskのみが依存
 crossterm = "0.28"
 # 参照: README「利用ライブラリ」ctrlc の採用審査。`cargo xtask editor`のCtrl+C捕捉専用、xtaskのみが依存
