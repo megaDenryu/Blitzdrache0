@@ -14,7 +14,7 @@ use std::time::SystemTime;
 use blitz_asset_compiler::{内容ハッシュ, 生成の出力ルート};
 
 use super::出力の相対パスの定義::出力の相対パス;
-use super::照合のエラー::描画の出力の照合のエラー;
+use super::照合のエラーの定義::描画の出力の照合のエラー;
 use super::走査の範囲の定義::走査の範囲;
 
 const 照合する拡張子: [&str; 8] = ["raw", "size", "hdr32", "depth32", "bin", "tsv", "csv", "txt"];

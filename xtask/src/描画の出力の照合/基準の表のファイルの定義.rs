@@ -17,7 +17,7 @@ use super::基準のラベルの定義::基準のラベル;
 use super::基準の表の定義::基準の表;
 use super::報告の項目の定義::報告の項目;
 use super::検収の入口の定義::検収の入口;
-use super::照合のエラー::描画の出力の照合のエラー;
+use super::照合のエラーの定義::描画の出力の照合のエラー;
 
 const 書式の宣言: &str = "render-digest-table 1";
 const 入口の印: &str = "入口 ";

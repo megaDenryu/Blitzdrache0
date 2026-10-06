@@ -6,7 +6,7 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use super::照合のエラー::描画の出力の照合のエラー;
+use super::照合のエラーの定義::描画の出力の照合のエラー;
 
 const 表のファイルの拡張子: &str = "txt";
 

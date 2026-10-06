@@ -6,7 +6,7 @@
 use super::入口の照合の結果の定義::入口の照合の結果;
 use super::基準のラベルの定義::基準のラベル;
 use super::検収の入口の定義::検収の入口;
-use super::照合のエラー::描画の出力の照合のエラー;
+use super::照合のエラーの定義::描画の出力の照合のエラー;
 
 #[derive(Debug, Default)]
 pub(super) struct 照合の集計 {
