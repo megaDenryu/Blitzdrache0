@@ -253,6 +253,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_chunk_editing_view"
+version = "0.1.0"
+dependencies = [
+ "blitz_chunk_editing_core",
+ "blitz_design",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_render",
+ "blitz_scene_conversion",
+ "blitz_terrain_bake",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_collision"
 version = "0.1.0"
 dependencies = [
@@ -297,14 +311,14 @@ version = "0.1.0"
 dependencies = [
  "blitz_appearance",
  "blitz_chunk_editing_core",
+ "blitz_chunk_editing_view",
  "blitz_design",
  "blitz_display",
+ "blitz_editor_view",
  "blitz_engine",
  "blitz_math",
  "blitz_render",
  "blitz_scene_conversion",
- "blitz_terrain_bake",
- "egui",
  "sengen_egui",
  "thiserror 2.0.19",
  "winit",
@@ -317,6 +331,16 @@ dependencies = [
  "blitz_atomic_file_write",
  "blitz_design",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_editor_view"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_display",
+ "egui",
+ "sengen_egui",
 ]
 
 [[package]]

@@ -22,10 +22,10 @@ mod 計測が盛る丘の定義;
 
 use std::time::Instant;
 
+use blitz_chunk_editing_view::{空の地形, 空の地形を載せられない理由};
 use blitz_render::レンダラー;
 
 use crate::シーンビューの定義::シーンビュー;
-use crate::空の地形の定義::{空の地形, 空の地形を載せられない理由};
 use gpuメモリの標本の並びの定義::{GPUメモリの標本, GPUメモリの標本の並び};
 use 所要時間の記録の定義::所要時間の記録;
 use 計り始めた時刻の定義::計り始めた時刻;

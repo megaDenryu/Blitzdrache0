@@ -1,12 +1,11 @@
 //! エディターの描画エラー: ウィンドウを開いた後の1回の描画の途中で起こる失敗。
 
 use blitz_appearance::露出倍率エラー;
+use blitz_chunk_editing_view::空の地形を載せられない理由;
 use blitz_display::表示の据え付けの定義::{表示の据え付けエラー, 論理座標の矩形エラー};
 use blitz_render::レンダラーエラー;
 use blitz_scene_conversion::描画入力エラー;
 use thiserror::Error;
-
-use crate::空の地形の定義::空の地形を載せられない理由;
 
 /// エディターの描画エラーとは、UIの変換とGPUへの反映・シーンビューの欄の矩形の読み取り・描画項目の詰め直し・見え方の露出・レンダラーの描画・地形の焼き直しの計測の焼き直しと差し替えのどれかが失敗したことである。
 #[derive(Debug, Error)]

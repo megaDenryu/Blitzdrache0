@@ -1,0 +1,15 @@
+[package]
+name = "blitz_editor_view"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# エディター基盤の画面(層4)。クレート名は裁定待ちの語である。エンジン・見え方・地形・winit・ゲームドメインを知らない。
+# 参照: _doc/設計/ネイティブ版エディター基盤.md の層の表と段階Dの手順(9)の契約の7
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_display = { path = "../blitz_display" }
+egui = { workspace = true }
+sengen_egui = { workspace = true }

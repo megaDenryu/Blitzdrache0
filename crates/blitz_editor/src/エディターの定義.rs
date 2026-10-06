@@ -13,6 +13,7 @@ mod 描画を1回行う流れ;
 use std::time::Instant;
 
 use blitz_display::表示の据え付けの定義::表示の据え付け;
+use blitz_editor_view::{エディターの画面, 画面のテーマ};
 use blitz_render::検証カウンタ;
 use sengen_egui::日本語フォントの候補;
 use winit::event_loop::ActiveEventLoop;
@@ -20,7 +21,6 @@ use winit::window::Window;
 
 use crate::エディターの動作の種類の定義::エディターの動作の種類;
 use crate::エディターの起動エラーの定義::エディターの起動エラー;
-use crate::エディター基盤の画面::{エディターの画面, 画面のテーマ};
 use crate::シーンビューの定義::{シーンビュー, シーンビューの見え方};
 use crate::再描画の予定の定義::{再描画の予定, 自動露出の収束を待つ時間};
 use crate::起動の指定の定義::起動の指定;
