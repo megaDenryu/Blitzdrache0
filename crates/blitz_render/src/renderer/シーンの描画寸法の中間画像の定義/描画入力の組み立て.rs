@@ -4,6 +4,8 @@
 //! 即時定数の寸法を外から受けず、確保したときの寸法を読むのは、画素の絶対座標を使う2つのコンピュートが、自分の書く画像と違う寸法で画素を数える食い違いを作らないためである。
 
 use super::シーンの描画寸法の中間画像;
+use blitz_math::秒;
+
 use crate::local_visibility::射影の復元;
 use crate::vulkan::local_visibility::局所可視性描画入力;
 use crate::vulkan::post_process::ポスト描画入力;
@@ -11,7 +13,7 @@ use crate::vulkan::temporal_reconstruction::{合成入力の注入入力, 時間
 
 impl シーンの描画寸法の中間画像 {
     /// 光のにじみ・明るさの圧縮・自動露出のそのフレームの入力。ポスト処理を組まない構成では`None`である。
-    pub(in crate::renderer) fn ポスト描画入力を作る(&self, 露出: f32, 自動露出の経過秒: f32) -> Option<ポスト描画入力> {
+    pub(in crate::renderer) fn ポスト描画入力を作る(&self, 露出: f32, 自動露出の経過秒: 秒) -> Option<ポスト描画入力> {
         self.ポスト処理.as_ref().map(|一式| 一式.描画入力を作る(露出, 自動露出の経過秒))
     }
 
