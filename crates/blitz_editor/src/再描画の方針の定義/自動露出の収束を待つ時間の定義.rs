@@ -6,6 +6,7 @@
 
 use std::time::{Duration, Instant};
 
+use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_engine::auto_exposure::{自動補正段の上下限, 露出の適応速度};
 
 /// 自動露出の収束を待つ時間とは、自動露出が帯の端から端まで動くのにかかる時間のことである。
@@ -13,6 +14,9 @@ use blitz_engine::auto_exposure::{自動補正段の上下限, 露出の適応�
 pub(crate) struct 自動露出の収束を待つ時間 {
     長さ: Duration,
 }
+
+impl M不変データ for 自動露出の収束を待つ時間 {}
+impl M値オブジェクト for 自動露出の収束を待つ時間 {}
 
 impl 自動露出の収束を待つ時間 {
     /// エンジンの自動補正段の上下限と露出の適応速度の既定値から導く。ゲームとエディターの見え方の層が、同じ既定値で自動露出の設定を作るためである。

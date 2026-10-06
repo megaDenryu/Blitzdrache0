@@ -6,6 +6,7 @@
 use std::ops::Range;
 use std::time::Duration;
 
+use blitz_design::{M不変データ, M観測};
 use blitz_render::auto_exposure::自動露出の観測;
 
 /// 補正段が目標に届いたとみなす差(EV)。
@@ -23,8 +24,23 @@ struct 観測の記録 {
 /// 落ち着くまでとは、区間の始まりの観測から数えて補正段が落ち着いた最初の観測までの、描画の数と経過時間のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 落ち着くまで {
-    pub(crate) 描画の数: usize,
-    pub(crate) 経過時間: Duration,
+    描画の数: usize,
+    経過時間: Duration,
+}
+
+impl M不変データ for 落ち着くまで {}
+impl M観測 for 落ち着くまで {}
+
+impl 落ち着くまで {
+    /// 区間の始まりの観測から、落ち着いた最初の観測までの描画の数。
+    pub(crate) fn 描画の数(&self) -> usize {
+        self.描画の数
+    }
+
+    /// 区間の始まりの観測から、落ち着いた最初の観測までの経過時間。
+    pub(crate) fn 経過時間(&self) -> Duration {
+        self.経過時間
+    }
 }
 
 /// 自動露出の一次計測とは、描画ごとの自動露出の観測の記録の並びのことである。
