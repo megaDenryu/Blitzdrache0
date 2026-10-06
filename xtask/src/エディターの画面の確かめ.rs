@@ -10,19 +10,19 @@ use std::process::{Command, ExitCode};
 
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 
-/// エディターへ渡す、画面の確かめを選ぶ引数の語。エディターの起動の指定と同じ語でなければならない。
-const 画面の確かめの語: &str = "--screen-check";
+/// エディターへ渡す、画面の確かめを選ぶ引数。エディターの起動の指定と同じ語であることを、conform の正本と写しの定数の一致の検査が確かめる。
+const 画面の確かめの引数: &str = "--screen-check";
 /// 描く回数。起動から3分の1でカメラを倒し、その後に自動露出の収束を待つ時間(10秒)より長く描き続ける回数である。
 const 描く回数: &str = "1200";
 
 pub(crate) fn エディターの画面を確かめる() -> ExitCode {
     let クレート名 = エディターの実行ファイルのクレート::クレート名();
-    println!("> cargo run --package {クレート名} -- {画面の確かめの語} {描く回数}");
+    println!("> cargo run --package {クレート名} -- {画面の確かめの引数} {描く回数}");
     let 終了状態 = Command::new("cargo")
         .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join(".."))
         .args(["run", "--package"])
         .arg(&クレート名)
-        .args(["--", 画面の確かめの語, 描く回数])
+        .args(["--", 画面の確かめの引数, 描く回数])
         .status();
     match 終了状態 {
         Ok(状態) if 状態.success() => {
