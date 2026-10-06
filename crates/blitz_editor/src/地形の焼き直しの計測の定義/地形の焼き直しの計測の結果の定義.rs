@@ -6,7 +6,7 @@
 use blitz_design::{M不変データ, M観測};
 
 use super::gpuメモリの標本の並びの定義::{GPUメモリの標本の並び, 前半と後半のGPUメモリ};
-use super::所要時間の並びの定義::{所要時間の記録, 所要時間の集計};
+use super::所要時間の記録の定義::{所要時間の記録, 所要時間の集計};
 
 /// 地形の焼き直しの計測の結果とは、計画の回数・所要時間の集計・前半と後半のGPUメモリのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
