@@ -4,7 +4,7 @@
 //! 前提: 作り直しと破棄は、GPU上の全作業の完了待ちを呼び出し元が済ませてから呼ぶ(旧資源の破棄を含むため)。
 //! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
 
-use super::{提示, 提示状態};
+use super::{作り直しても揃わない描画の連続, 提示, 提示状態};
 use crate::error::レンダラーエラー;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::present_resources::提示資源;
@@ -16,6 +16,7 @@ impl 提示 {
         Ok(Self {
             資源: 提示資源::生成する(環境, 要求寸法)?,
             状態: 提示状態::生成直後(要求寸法),
+            揃わない描画: 作り直しても揃わない描画の連続::続いていない,
         })
     }
 

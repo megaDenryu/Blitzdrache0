@@ -1,5 +1,5 @@
-//! UIの入力とUI描画データへの変換。eguiとwinitの統合を持ち、ウインドウから入力を取り出し、OSへの出力を反映する。UIテクスチャの更新をレンダラーへ反映するのは表示の据え付けである。
-//! 変換器(`ui描画の変換器の定義`)自体はウインドウにもGPUにも触らない。
+//! UIの入力とUI描画データへの変換。eguiとwinitの統合を持ち、ウィンドウから入力を取り出し、OSへの出力を反映する。UIテクスチャの更新をレンダラーへ反映するのは表示の据え付けである。
+//! 変換器(`ui描画の変換器の定義`)自体はウィンドウにもGPUにも触らない。
 
 #[path = "ui描画/uiテクスチャの更新の定義.rs"]
 mod uiテクスチャの更新の定義;
@@ -34,22 +34,22 @@ use winit::window::Window;
 
 use super::{UIイベントの応答, UI入力の扱い, 画面の描画失敗};
 
-// UIの入力と変換は、egui-winitが入力とOSへの出力に使うウインドウの複製を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つ表示の据え付けである。
+// UIの入力と変換は、egui-winitが入力とOSへの出力に使うウィンドウの複製を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つ表示の据え付けである。
 pub(super) struct UI描画の入力と変換 {
     変換器: UI描画の変換器,
     winit統合: egui_winit::State,
-    ウインドウ: Arc<Window>,
+    ウィンドウ: Arc<Window>,
 }
 
 impl UI描画の入力と変換 {
-    pub(super) fn 生成する(ウインドウ: Arc<Window>) -> Self {
+    pub(super) fn 生成する(ウィンドウ: Arc<Window>) -> Self {
         let コンテキスト = egui::Context::default();
-        let 初期の点あたり画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウインドウ);
-        let winit統合 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウインドウ.as_ref(), Some(初期の点あたり画素数), ウインドウ.theme(), None);
+        let 初期の点あたり画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウィンドウ);
+        let winit統合 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウィンドウ.as_ref(), Some(初期の点あたり画素数), ウィンドウ.theme(), None);
         Self {
             変換器: UI描画の変換器::生成する(コンテキスト),
             winit統合,
-            ウインドウ,
+            ウィンドウ,
         }
     }
 
@@ -59,16 +59,16 @@ impl UI描画の入力と変換 {
 
     pub(super) fn uiへイベントを渡す(&mut self, event: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
         match 扱い {
-            UI入力の扱い::渡す => UIイベントの応答::eguiの応答から作る(self.winit統合.on_window_event(&self.ウインドウ, event)),
+            UI入力の扱い::渡す => UIイベントの応答::eguiの応答から作る(self.winit統合.on_window_event(&self.ウィンドウ, event)),
             UI入力の扱い::渡さない => UIイベントの応答::渡さなかった(),
         }
     }
 
-    // winitの入力を取り出して画面を描き、OSへの出力をウインドウへ反映して、GPUへ反映する前の成果を返す。
+    // winitの入力を取り出して画面を描き、OSへの出力をウィンドウへ反映して、GPUへ反映する前の成果を返す。
     pub(super) fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画失敗<画面::操作>> {
-        let 入力 = self.winit統合.take_egui_input(&self.ウインドウ);
+        let 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
         let mut 成果 = self.変換器.画面を描いて変換する(画面, 入力)?;
-        self.winit統合.handle_platform_output(&self.ウインドウ, 成果.osへの出力を引き取る());
+        self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.osへの出力を引き取る());
         Ok(成果)
     }
 }

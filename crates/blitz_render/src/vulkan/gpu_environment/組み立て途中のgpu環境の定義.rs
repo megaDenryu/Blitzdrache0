@@ -9,10 +9,10 @@ use super::create::選んだ物理デバイスと作った論理デバイス;
 use super::destroy::インスタンスの子とインスタンスを破棄する;
 use crate::error::レンダラーエラー;
 use crate::present_display::実表示計測要求;
-use crate::renderer::ウインドウのハンドルの元;
+use crate::renderer::ウィンドウのハンドルの元;
 use crate::validation_counter::検証カウンタ;
 use crate::vulkan::debug_messenger::デバッグメッセンジャー;
-use crate::vulkan::surface::ウインドウに結び付く描画面;
+use crate::vulkan::surface::ウィンドウに結び付く描画面;
 
 pub(super) struct 組み立て途中のGPU環境 {
     entry: ash::Entry,
@@ -30,7 +30,7 @@ impl 組み立て途中のGPU環境 {
         mut self,
         デバッグ有効か: bool,
         表示ハンドル: raw_window_handle::RawDisplayHandle,
-        ハンドルの元: Arc<dyn ウインドウのハンドルの元>,
+        ハンドルの元: Arc<dyn ウィンドウのハンドルの元>,
         検証カウンタ: &検証カウンタ,
         実表示計測要求: 実表示計測要求,
     ) -> Result<GPU環境, レンダラーエラー> {
@@ -38,20 +38,20 @@ impl 組み立て途中のGPU環境 {
             let メッセンジャー = self.失敗したら片付ける(デバッグメッセンジャー::生成する(&self.entry, &self.instance, 検証カウンタ), None)?;
             self.メッセンジャー = Some(メッセンジャー);
         }
-        let 描画面 = self.失敗したら片付ける(ウインドウに結び付く描画面::生成する(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
+        let 描画面 = self.失敗したら片付ける(ウィンドウに結び付く描画面::生成する(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
         let デバイス = self.失敗したら片付ける(選んだ物理デバイスと作った論理デバイス::選んで作る(&self.instance, &描画面, 実表示計測要求), Some(&描画面))?;
         Ok(self.完成した環境にする(描画面, デバイス))
     }
 
     // 失敗のときだけ、作った子とinstanceを破棄する。破棄した後のこの値は捨てられるだけであり、ash::Instanceは捨てられても何も呼ばない。
-    fn 失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーエラー>, 作った描画面: Option<&ウインドウに結び付く描画面>) -> Result<値, レンダラーエラー> {
+    fn 失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーエラー>, 作った描画面: Option<&ウィンドウに結び付く描画面>) -> Result<値, レンダラーエラー> {
         if 結果.is_err() {
             インスタンスの子とインスタンスを破棄する(&self.instance, self.メッセンジャー.as_ref(), 作った描画面);
         }
         結果
     }
 
-    fn 完成した環境にする(self, 描画面: ウインドウに結び付く描画面, デバイス: 選んだ物理デバイスと作った論理デバイス) -> GPU環境 {
+    fn 完成した環境にする(self, 描画面: ウィンドウに結び付く描画面, デバイス: 選んだ物理デバイスと作った論理デバイス) -> GPU環境 {
         let swapchain_loader = ash::khr::swapchain::Device::new(&self.instance, &デバイス.device);
         GPU環境 {
             entry: self.entry,
