@@ -14,7 +14,8 @@ enum 取得結末 {
     再構築へ,
 }
 
-pub(super) fn 実行する(レンダラー: &mut レンダラー, 取得セマフォ: vk::Semaphore, cpu区間時計: &mut Option<CPU区間時計>) -> Result<Option<取得済み提示>, レンダラーエラー> {
+/// `cpu区間時計`は、CPU区間を計る3Dの描画だけが渡す。UIだけの描画は時計を持たない。
+pub(super) fn 実行する(レンダラー: &mut レンダラー, 取得セマフォ: vk::Semaphore, cpu区間時計: Option<&mut CPU区間時計>) -> Result<Option<取得済み提示>, レンダラーエラー> {
     let 結末 = 取得して束ねる(レンダラー, 取得セマフォ)?;
     if let Some(時計) = cpu区間時計 {
         時計.画像取得を終了する();
