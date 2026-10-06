@@ -39,7 +39,7 @@ pub(crate) use environment::フレームの記録の実行環境;
 pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
 pub(crate) use point_light_shadow_types::{点光源の影の描画発行, 点光源の影の束縛};
 pub(crate) use post_types::{光のにじみ描画入力, 明るさの圧縮描画入力};
-pub(crate) use record::{フレームの記録の材料, 記録の実績};
+pub(crate) use record::{UIだけのフレームの記録の材料, フレームの記録の材料, 記録の実績};
 pub use record_counts::記録側の計数;
 pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;

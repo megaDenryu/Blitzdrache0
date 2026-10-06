@@ -8,6 +8,8 @@ mod expected_color;
 mod multiple_objects;
 mod shadow_luminance;
 mod srgb_convert;
+#[path = "pixel_judgment/uiだけの描画の画素の判定.rs"]
+pub(crate) mod uiだけの描画の画素の判定;
 #[path = "pixel_judgment/シーンの矩形の画素の判定.rs"]
 pub(crate) mod シーンの矩形の画素の判定;
 
@@ -15,7 +17,7 @@ pub(crate) use animation_diff::判定する as アニメーション差分を判
 
 use blitz_render::読み戻し画像;
 
-use super::スモークアクション;
+use super::{UIだけの描画との交互の動作, スモークアクション};
 use crate::error::起動エラー;
 use compare::比較する;
 use expected_color::{アセット反映後中央色線形値, クリアカラー線形値, 初期中央色線形値, 書き換え後中央色線形値, 許容誤差, 隅座標};
@@ -29,6 +31,7 @@ pub(crate) fn ピクセルを判定する(画像: &読み戻し画像, アクシ
         スモークアクション::シャドウ判定 => shadow_luminance::影の相対輝度を判定する(画像),
         スモークアクション::複数描画対象判定 => multiple_objects::判定する(画像),
         スモークアクション::描画束の無い絵の判定 => 中央と隅がクリア色であることを判定する(画像),
+        スモークアクション::UIだけの描画との交互(UIだけの描画との交互の動作::シーンを描いて判定する) => uiだけの描画の画素の判定::右下の区域にシーンが描かれたかを判定する(画像),
         _ => 期待色を判定する(画像, アクション),
     }
 }
