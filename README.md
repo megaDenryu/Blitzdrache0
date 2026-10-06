@@ -31,13 +31,13 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
 | `crates/blitz_atomic_file_write` | アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。資産のコンパイラ・editor_server・エディター基盤のコア・blitz_app が使う | unsafe禁止。依存ゼロ |
-| `crates/blitz_chunk_editing_core` | チャンク編集の道具のコア(ネイティブ版エディターの層5のうち画面を持たない側)の最小の縦切り。チャンク1つの高さ場の編集文書・盛る筆の造成のコマンド・筆の動きの見込み・保存の形。チャンク座標を自分の型で持つ | unsafe禁止。blitz_design・blitz_editor_core・blitz_math・thiserror 以外に依存しない。blitz_engine と画面と描画を推移的にも知らない |
+| `crates/blitz_chunk_editing_core` | チャンク編集の道具のコア(ネイティブ版エディターの層5のうち画面を持たない側)の最小の縦切り。チャンク1つの高さ場の編集文書・盛る・削る・平す・水平にするの4つの当てと、当ての列を持つ造成のコマンド・筆の動きの見込み・保存の形。チャンク座標を自分の型で持つ | unsafe禁止。blitz_design・blitz_editor_core・blitz_math・thiserror 以外に依存しない。blitz_engine と画面と描画を推移的にも知らない |
 | `crates/blitz_chunk_editing_view` | チャンク編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。道具のコアの文書を、地形の焼きと描画の形式への変換を通してレンダラーの描画束と描画項目の台帳へ載せるか差し替える(文書を絵へ変える処理。判断18)。あわせて筆の入力(カーソルが指す地面の点の求め方・筆の設定のパネル・筆のドラッグ・筆の範囲の輪)を持つ | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_editor_core・blitz_editor_view・blitz_engine・blitz_math・blitz_render・blitz_scene_conversion・blitz_terrain_bake・sengen_egui・thiserror 以外に依存しない |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_display` | 表示の据え付け(裁定待ちの語)。1つのウィンドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
-| `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今は、ウィンドウ1つに層4の画面(blitz_editor_view)を組み、起動直後は文書の無い状態(地面を描かない)で始まる。Ctrl+N で保存先を選んで高さ0の1チャンクの文書を作り、Ctrl+O・Ctrl+S・Ctrl+W で開く・保存する・閉じる(拡張子 `.blitzchunk`)。開いた文書は層5の道具の画面(blitz_chunk_editing_view)が焼いて、欄の矩形へゲームと同じ見え方で描く。待機型のイベントループは、描画を続ける理由が無いあいだ眠る。起動の引数 `--screen-check` で、決まった回数だけ描き、新しく作る・筆で盛る・取り消す・やり直す・保存する・閉じる・開き直すの一仕事を通して、画面が出たことと開き直した高さ場が保存前と一致することを自分で判定する(`cargo xtask editor-smoke`) | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートと blitz_editor_view だけである |
+| `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今は、ウィンドウ1つに層4の画面(blitz_editor_view)を組み、起動直後は文書の無い状態(地面を描かない)で始まる。Ctrl+N で保存先を選んで高さ0の1チャンクの文書を作り、Ctrl+O・Ctrl+S・Ctrl+W で開く・保存する・閉じる(拡張子 `.blitzchunk`)。開いた文書は層5の道具の画面(blitz_chunk_editing_view)が焼いて、欄の矩形へゲームと同じ見え方で描く。待機型のイベントループは、描画を続ける理由が無いあいだ眠る。起動の引数 `--screen-check` で、決まった回数だけ描き、新しく作る・筆で盛る・取り消す・やり直す・保存する・閉じる・開き直すの一仕事を通して、画面が出たことと開き直した高さ場が保存前と一致することを自分で判定する(`cargo xtask editor-smoke`) | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートと blitz_editor_view と blitz_chunk_editing_view だけである |
 | `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集文書の開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_atomic_file_write・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_editor_view` | エディター基盤の画面(ネイティブ版エディターの層4。クレート名は裁定待ちの語)。SengenEgui で組む左のパネルとシーンビューの欄と、欄が知らせた直近の様子から答える入力の振り分けとシーンビューの配置。文書の開閉(新しく作る・開く・保存する・閉じると未保存の文書の確認)と Ctrl+N/O/S/W の受け取りと、未保存の印 `*` を付けたウィンドウの題名 | unsafe禁止。blitz_design・blitz_display・blitz_editor_core・egui・rfd・sengen_egui・thiserror 以外に依存しない。rfd に依存してよいのはこのクレートだけである。エンジン・見え方・地形・winit・ゲームドメインを知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
@@ -254,7 +254,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: ネイティブ版エディターの画面を、エンジンのウィンドウとVulkanの描画の上に宣言的に組むため（`_doc/設計/ゲーム制作アーキテクチャ.md` の判断8）。導入の手順は SengenEgui の `docs/他のリポジトリで使う.md` に従う
 - 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てる宣言的UIの部品集そのものであり、Blitzdrache0の中へ写す利益が無い
 - 差し替えコスト: 低〜中。使うのはエディターの実行ファイルとエディター基盤の画面のクレート(blitz_editor_view)であり、道具の画面がパネルを持つときに道具の画面も使う。ゲームの実行ファイルと共有の層は知らない
-- 制約: 依存の白リストは`blitz_editor`だけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
+- 制約: 依存の白リストは`blitz_editor`・`blitz_editor_view`・`blitz_chunk_editing_view`の3つだけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
 
 ### rfd — OS 標準のファイル選択と確認の画面（ネイティブ版エディターの PR #223 のタスク3で採用）
 
