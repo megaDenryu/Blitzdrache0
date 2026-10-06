@@ -49,6 +49,8 @@ mod workspace_dependency_features;
 mod エディターがリポジトリを読まないことの検査;
 #[path = "エディター基盤の画面の依存の検査.rs"]
 mod エディター基盤の画面の依存の検査;
+#[path = "ソースごとの判定.rs"]
+mod ソースごとの判定;
 #[path = "射影関数の宣言の検査.rs"]
 mod 射影関数の宣言の検査;
 #[cfg(test)]
