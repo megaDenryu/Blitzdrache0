@@ -18,7 +18,7 @@ pub(super) use store::CPU区間計測;
 #[derive(Clone, Copy)]
 pub struct CPU区間時間 {
     pub フェンス待機ms: f64,
-    pub フレームデータ準備ms: f64,
+    pub フレームデータ準備ms: f64, // フェンス待機の後の、シーンを描く矩形の確定・中間画像の合わせ込み・フレーム固有バッファの書き込み
     pub 画像取得ms: f64,
     pub 記録送信提示ms: f64,     // 画像取得の終わりから提示までの合計
     pub 作業領域更新ms: f64,     // 描画入力の作業領域を積み直した時間

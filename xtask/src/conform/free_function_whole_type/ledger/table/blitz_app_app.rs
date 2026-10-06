@@ -5,10 +5,9 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 4] = [
+const 項目一覧: [未是正の自由関数; 3] = [
     未是正の自由関数::生成する("draw_dispatch/temporal_reconstruction_injection/canon.rs", "差を取り込む", "突き合わせの要約"),
     未是正の自由関数::生成する("draw_dispatch/temporal_reconstruction_injection/synthesis.rs", "一画素を積む", "合成入力の材料"),
-    未是正の自由関数::生成する("primitive_draw_item_registry/refill.rs", "詰め直す", "プリミティブ描画項目台帳"),
     未是正の自由関数::生成する("visibility/frame_select.rs", "一フレーム分を選ぶ", "選択の条件"),
 ];
 

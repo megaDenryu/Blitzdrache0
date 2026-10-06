@@ -22,7 +22,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -36,6 +36,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_display` | 表示の据え付け(裁定待ちの語)。1つのウィンドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
+| `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今は、ウィンドウ1つに SengenEgui の左のパネルとシーンビューの欄を組み、空の地形(高さ0の1チャンク)を欄の矩形へゲームと同じ見え方で描く。待機型のイベントループは、描画を続ける理由が無いあいだ眠る。起動の引数 `--screen-check` で、決まった回数だけ描いて画面が出たことを自分で判定する(`cargo xtask editor-smoke`) | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートだけである |
 | `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集文書の開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_atomic_file_write・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
 | `crates/blitz_esca` | ゲーム『Esca』のロジック層。旅行者の居場所・意図・出来事・歩行の規則と、地点と経路(区域・通り口・経路の開閉)と、旅の1刻みの組み立て | unsafe禁止。blitz_design と blitz_math と thiserror と graphite 以外に依存しない |
@@ -132,7 +133,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: 即時モードUIライブラリ（egui）と winit イベント統合（egui-winit）
 - メリット: 計測表示・デバッグ操作のUIを数行で作れる。Rustの開発用UIの事実上の標準
 - デメリット: 見た目・レイアウトの自由度は低い（開発用途では問題にならない）
-- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有する表示の据え付けのクレート blitz_display に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display の表示の据え付けが行う
+- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有する表示の据え付けのクレート blitz_display と、エディターの実行ファイル blitz_editor に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display の表示の据え付けが行う
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display の表示の据え付けの変換層のみ
 
@@ -243,6 +244,16 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 差し替えコスト: 低〜中。使うのはゲームのロジック層（最初は`blitz_esca`）だけであり、ゲームエンジンの内側の基盤には積極的には適用しない（Issue #187 のオーナーの方針）
 - 制約: 依存の白リストは`blitz_esca`だけに許す
 
+### sengen_egui — エディターの画面を宣言的に組む（ネイティブ版エディターの手順(9)で採用）
+
+- 何か: eguiの上で、画面の構造を毎フレーム組み直す値（ノード）として宣言的に書くためのRustのライブラリ。操作は応答として集めて描画の後でまとめて状態へ適用し、装飾はスタイルの名前付き定数として構造から分ける。テーマの適用と、OSに入っている日本語フォントの設定も持つ。オーナーのリポジトリ（`megaDenryu/SengenEgui`）であり、crates.ioへは未公開のためgit依存として `rev` でコミットを固定して取り込む
+- メリット: 画面のコードが素のeguiを呼ばずに済み、画面の書き方がリポジトリをまたいで揃う。足りない部品はSengenEguiの側へ足して直せる（`_doc/設計/ネイティブ版エディター基盤.md`「判断7」）。依存はeguiだけであり、依存の木に増える外部のクレートは無い
+- デメリット: eguiのマイナー版をSengenEguiの版と揃え続ける必要がある。揃わないとeguiが2つ入り、型が合わずにビルドが落ちる。版を上げるときは、SengenEguiの側を先に上げてから、このリポジトリの egui と `rev` を同じコミットで上げる
+- 採用理由: ネイティブ版エディターの画面を、エンジンのウィンドウとVulkanの描画の上に宣言的に組むため（`_doc/設計/ゲーム制作アーキテクチャ.md` の判断8）。導入の手順は SengenEgui の `docs/他のリポジトリで使う.md` に従う
+- 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てる宣言的UIの部品集そのものであり、Blitzdrache0の中へ写す利益が無い
+- 差し替えコスト: 低〜中。使うのはエディターの実行ファイルと、これから作るエディター基盤の画面・道具の画面だけである。ゲームの実行ファイルと共有の層は知らない
+- 制約: 依存の白リストは`blitz_editor`だけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
+
 ## 候補ライブラリ（未採用。採用時に上記方針の審査を通す）
 
 以下は計画上の候補であり、**まだ採用していない**。各節目の着手時に説明責任テストを通し、本節へ移してから使う。
@@ -265,6 +276,7 @@ cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編�
 cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ据えた検証世界を焼き、歩行の器で開く(--bake-onlyで焼きまでで止める)
 cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直す
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)
+cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(--screen-check。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の左のパネルのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたことをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
 cargo xtask verify      # 検証の標準列 (conform -> supply-source-assets -> fmt --check -> check -> clippy -D warnings -> test)。全段の出力を1文字も落とさず<出力の木>/verify-logs/<ブランチ>_<先端の短いハッシュ>_<時刻>.logへ書き、その絶対パスを端末の最初と最後に表示する。ログが一次の記録であり端末はその複製先であるため、端末へ書けなくなっても流れは最後までログへ残る(その場合は段が全部通っていても検証を失敗にする)
 cargo xtask conform     # 規約適合の機械検査（行数・禁止文字列・依存白リスト・参照パス実在・文書内の節参照実在・vulkan配下のDrop実装禁止）
 cargo xtask type-metrics  # 型ごとの宣言の件数（構造体はフィールド数、列挙は枝数）・impl分散ファイル数・メソッド数を多い順に表示（違反判定はしない計測専用）

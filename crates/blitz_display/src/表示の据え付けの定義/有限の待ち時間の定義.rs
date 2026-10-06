@@ -1,10 +1,15 @@
 use std::time::Duration;
 
+use blitz_design::{M不変データ, M値オブジェクト};
+
 /// 再描画の要求が待つ、ゼロより長くDuration::MAXより短い時間。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 有限の待ち時間 {
     長さ: Duration,
 }
+
+impl M不変データ for 有限の待ち時間 {}
+impl M値オブジェクト for 有限の待ち時間 {}
 
 /// 有限の待ち時間に当たらない長さ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -17,6 +22,9 @@ pub enum 有限の待ち時間エラー {
     最大の待ち時間,
 }
 
+impl M不変データ for 有限の待ち時間エラー {}
+impl M値オブジェクト for 有限の待ち時間エラー {}
+
 impl 有限の待ち時間 {
     /// ゼロとDuration::MAXを拒んで有限の待ち時間を作る。
     pub fn 生成する(長さ: Duration) -> Result<Self, 有限の待ち時間エラー> {
@@ -27,6 +35,11 @@ impl 有限の待ち時間 {
             return Err(有限の待ち時間エラー::最大の待ち時間);
         }
         Ok(Self { 長さ })
+    }
+
+    /// 待つ長さを返す。待機型のイベントループが次に起きる時刻を決めるために読む。
+    pub fn 長さ(self) -> Duration {
+        self.長さ
     }
 
     /// 2つの待ち時間のうち短い方を返す。

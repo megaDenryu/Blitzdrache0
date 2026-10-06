@@ -17,7 +17,6 @@ mod handler;
 mod one_time_launch_settings;
 mod particle_setup;
 mod persistent_bundles;
-mod primitive_draw_item_registry;
 mod report_requests;
 mod resource_wiring;
 mod scene_camera;

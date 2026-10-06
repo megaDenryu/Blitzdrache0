@@ -60,6 +60,8 @@
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
+//! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui はこの行にだけ書く。
+//! ゲームの実行ファイルとゲームドメインの行に blitz_editor を書かないことが、ゲームがエディターを知らないことの強制である(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断1」「判断9」「判断10」)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -69,7 +71,7 @@ pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whi
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 23] = [
+pub(super) const 白リスト: [(&str, &[&str]); 24] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -124,6 +126,24 @@ pub(super) const 白リスト: [(&str, &[&str]); 23] = [
             "thiserror",
             "egui",
             "egui-winit", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
+        ],
+    ),
+    (
+        "blitz_editor",
+        &[
+            "blitz_appearance",
+            "blitz_chunk_editing_core", // 空の地形の寸法と高さを、層5のチャンクの高さの文書から取る
+            "blitz_design",
+            "blitz_display",
+            "blitz_engine",
+            "blitz_math",
+            "blitz_render",
+            "blitz_scene_conversion",
+            "blitz_terrain_bake",
+            "egui",
+            "sengen_egui", // エディターの画面を宣言的に組む。共有の層の行へは書かない
+            "thiserror",
+            "winit",
         ],
     ),
     ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外

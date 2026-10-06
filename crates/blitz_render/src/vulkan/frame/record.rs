@@ -4,6 +4,7 @@
 //! 組み立て自体は`graph_build`に委ねる。
 //!
 //! セッション型のうち「積む」局面だけをここが持つ。積み始めは`session`、閉じて送信し提示する局面は`submit_present`にある。
+//! 3Dのパスを積まずにUIだけを描くフレームのグラフは`uiだけのフレームのグラフ`が組んで積む。
 
 mod aerial_composite_pass;
 mod auto_exposure_passes;
@@ -29,8 +30,11 @@ mod sky_pass;
 mod temporal_reconstruction_pass;
 mod tonemap_pass;
 mod ui_pass;
+#[path = "record/uiだけのフレームのグラフ.rs"]
+mod uiだけのフレームのグラフ;
 
 pub(crate) use cloth_passes::一刻みのパス数 as 布シミュレーションの一刻みのパス数;
+pub(crate) use uiだけのフレームのグラフ::UIだけのフレームの記録の材料;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use super::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
@@ -38,6 +42,7 @@ use crate::clear_color::クリアカラー;
 use crate::extent::提示の寸法とシーンを描く矩形;
 use crate::frame_composition::フレーム構成;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpu_timing::パスのクエリの対応;
 use crate::vulkan::graph;
 use graph_build::組んだフレームのグラフ;
 
@@ -56,7 +61,7 @@ pub(crate) struct フレームの記録の材料<'材料> {
 
 /// 1フレームぶんの記録の実績。GPU計測のマッピングと、計器が数える大気のベイク済み画像生成パスの本数を返す。
 pub(crate) struct 記録の実績 {
-    pub(crate) 計測マッピング: Vec<(&'static str, u32)>,
+    pub(crate) 計測マッピング: Vec<パスのクエリの対応>,
     pub(crate) 大気のベイク済み画像生成パス数: u32,
     pub(crate) 間接照明生成パス数: crate::distant_environment::間接照明生成パス数,
 }

@@ -5,9 +5,11 @@
 //! 正本と写しはコメントでしか結ばれておらず、片方だけを直した食い違いは走らせても絵に出ない。
 //! とりわけ「CPUは型付きエラー、GPUは異常値」という同じ境界を両側が持つ定数は、値がずれると
 //! 検出の境界そのものがずれるため、GPUとCPUの一致検査でも捉えられない。ここが機械的に見る。
+//! 値は数か文字列のどちらかとして読む。文字列は、xtask が別のプログラムへ渡す起動の引数の語のように、読む側と渡す側が同じ字の並びを約束している定数に使う。
 
 mod table;
 
+use std::fmt;
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査の破れ;
@@ -28,13 +30,35 @@ pub fn 全定数を検査する() -> Result<Vec<違反>, 規約検査の破れ> 
     Ok(違反一覧)
 }
 
-/// 前置きで始まる行を1本見つけ、そのセミコロンまでを数として読む。
+/// 正本と写しから読んだ定数の値。数と文字列を比べた組は、値が食い違ったものとして報告する。
+#[derive(Debug, PartialEq)]
+enum 定数の値 {
+    数(f64),
+    文字列(String),
+}
+
+impl fmt::Display for 定数の値 {
+    fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::数(数) => write!(書き手, "{数}"),
+            Self::文字列(文字列) => write!(書き手, "\"{文字列}\""),
+        }
+    }
+}
+
+/// 前置きで始まる行を1本見つけ、引用符で始まるなら次の引用符までを文字列として、そうでなければセミコロンまでを数として読む。
 /// 見つからない場合を違反でなく失敗として扱うのは、宣言の消失を「一致した」と読み替えないためである。
-fn 値を読む(パス: &'static str, 前置き: &'static str) -> Result<f64, 規約検査の破れ> {
+/// 文字列は逃がし記号を解かずに読む。突き合わせる文字列の定数が、逃がし記号も引用符も含まない語だけであるためである。
+fn 値を読む(パス: &'static str, 前置き: &'static str) -> Result<定数の値, 規約検査の破れ> {
     let 内容 = std::fs::read_to_string(Path::new(パス)).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(Path::new(パス), 誤り))?;
     let 行 = 内容.lines().find(|行| 行.trim_start().starts_with(前置き)).ok_or(規約検査の破れ::定数の宣言が無い { パス, 前置き })?;
-    let 数値 = 行.trim_start().trim_start_matches(前置き).split(';').next().unwrap_or("").trim();
-    数値を読む(数値).map_err(|誤り| 規約検査の破れ::定数の値を数として読めない {
+    let 値の表記 = 行.trim_start().trim_start_matches(前置き).trim_start();
+    if let Some(引用符の後) = 値の表記.strip_prefix('"') {
+        let 文字列 = 引用符の後.split_once('"').map(|(中身, _)| 中身).ok_or(規約検査の破れ::定数の文字列が閉じていない { パス, 前置き })?;
+        return Ok(定数の値::文字列(文字列.to_string()));
+    }
+    let 数値 = 値の表記.split(';').next().unwrap_or("").trim();
+    数値を読む(数値).map(定数の値::数).map_err(|誤り| 規約検査の破れ::定数の値を数として読めない {
         パス, 前置き, 文字列: 数値.to_string(), 誤り
     })
 }

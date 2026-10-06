@@ -105,6 +105,8 @@ mod world_setup;
 mod xpbd_solver_bench;
 #[path = "インストーラーの組み立て.rs"]
 mod インストーラーの組み立て;
+#[path = "エディターの画面の確かめ.rs"]
+mod エディターの画面の確かめ;
 #[path = "ファイルごとの内容ハッシュの表.rs"]
 mod ファイルごとの内容ハッシュの表;
 #[path = "焼いた実行時形式の照合.rs"]

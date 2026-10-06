@@ -8,7 +8,7 @@ use super::pass_names;
 use crate::error::レンダラーエラー;
 use crate::gpu_pass_timing::{パス時間の分布, フレーム別の標本};
 use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::gpu_timing::{パス別GPU計測, パス数上限};
+use crate::vulkan::gpu_timing::{パスのクエリの対応, パス別GPU計測, パス数上限};
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::xpbd_solver_bench_probe::XPBD並列方式;
@@ -36,7 +36,7 @@ impl 刻みごとのGPU計測 {
     }
 
     /// 送信の完了後に呼び、この刻みのクエリを読んで標本にする。
-    pub(super) fn 刻みを読み取る(&mut self, device: &ash::Device, マッピング: Vec<(&'static str, u32)>) {
+    pub(super) fn 刻みを読み取る(&mut self, device: &ash::Device, マッピング: Vec<パスのクエリの対応>) {
         if let Some(計測) = self.計測.as_mut() {
             計測.直近マッピングを記録する(フレームスロット添字::先頭(), マッピング);
             計測.読み取る(device, フレームスロット添字::先頭());
