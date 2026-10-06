@@ -12,6 +12,8 @@ mod verification_plan;
 mod world_plan;
 #[path = "シーンの矩形の判定の定義.rs"]
 mod シーンの矩形の判定の定義;
+#[path = "シーンの矩形の検証の経過の定義.rs"]
+mod シーンの矩形の検証の経過の定義;
 #[path = "シーンの矩形の計画.rs"]
 mod シーンの矩形の計画;
 #[path = "布の付け外しの期待の定義.rs"]
@@ -23,6 +25,7 @@ pub(crate) use action_demand::求められた描画束の操作;
 pub(crate) use execution::スモーク実行;
 pub(crate) use pixel_judgment::{アニメーション差分を判定する, シーンの矩形の画素の判定, ピクセルを判定する};
 pub(crate) use シーンの矩形の判定の定義::シーンの矩形の判定;
+pub(crate) use シーンの矩形の検証の経過の定義::シーンの矩形の検証の経過;
 pub(crate) use 布の付け外しの期待の定義::布の付け外しの期待;
 pub(crate) use 載せ直す束へのスキンと布の定義::載せ直す束へのスキンと布;
 
