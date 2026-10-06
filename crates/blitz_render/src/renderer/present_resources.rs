@@ -13,6 +13,7 @@ mod destroy;
 
 use ash::vk;
 
+use crate::extent::提示の寸法;
 use crate::vulkan;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
@@ -37,9 +38,9 @@ impl 提示資源 {
         self.swapchain.handle
     }
 
-    /// スワップチェーンが実際に決めた寸法。深度画像とポスト処理の中間画像はこの寸法に従う。
-    pub(super) fn 寸法(&self) -> vk::Extent2D {
-        self.swapchain.寸法
+    /// スワップチェーンが実際に決めた寸法。
+    pub(super) fn 寸法(&self) -> 提示の寸法 {
+        提示の寸法::スワップチェーンが決めた範囲から作る(self.swapchain.寸法)
     }
 
     /// 全画像が共有する深度画像のビュー。局所可視性補正のコンピュートがこのビューを束縛して深度を読む。
