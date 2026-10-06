@@ -12,7 +12,7 @@
 #[path = "ゲームとエディターの見え方の一致の試験/経路が作る描画入力の定義.rs"]
 mod 経路が作る描画入力の定義;
 
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_render::temporal_reconstruction::時間再構成方式;
 
 use crate::見え方の方式の組;
 use 経路が作る描画入力の定義::経路が作る描画入力;
