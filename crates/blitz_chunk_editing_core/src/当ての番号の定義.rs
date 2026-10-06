@@ -1,0 +1,19 @@
+//! 当ての列の番号を、格子点の番号と別の値で持つ。
+use blitz_design::{M不変データ, M値オブジェクト};
+
+/// 当ての番号とは、ドラッグで受け付けた当てを、最初を0として数える番号である。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(transparent)]
+pub struct 当ての番号(usize);
+impl M不変データ for 当ての番号 {}
+impl M値オブジェクト for 当ての番号 {}
+impl 当ての番号 {
+    /// 当ての列の番号から作る。
+    pub fn 生成する(番号: usize) -> Self {
+        Self(番号)
+    }
+    /// 当ての列の中の添字。
+    pub fn 添字(&self) -> usize {
+        self.0
+    }
+}
