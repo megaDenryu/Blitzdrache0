@@ -61,7 +61,7 @@ pub mod xpbd_solver_bench_probe;
 pub use clear_color::{クリアカラー, クリアカラーエラー};
 pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材エラー};
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
-pub use draw_result::{描画結果, 見送り理由};
+pub use draw_result::{UIだけの描画の結果, 描画結果, 見送り理由};
 pub use error::{レンダラーエラー, 布エラー};
 pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成エラー};
 pub use extent::{寸法を決めたシーンを描く場所, 提示の寸法, 提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置, 正規化装置座標でのカーソルの位置};
