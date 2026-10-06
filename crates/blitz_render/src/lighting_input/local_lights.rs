@@ -31,7 +31,7 @@ mod shadow_assignment_tests;
 const 局所光源の上限件数: usize = 64;
 
 /// 1件の宣言された局所光と、その灯へ割り当てた影の資源。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 struct 宣言された局所光 {
     点光源: 点光源入力,
     影の割り当て: Option<影を落とす灯の割り当て>,
@@ -41,7 +41,7 @@ struct 宣言された局所光 {
 ///
 /// 注意: 枠の先頭から件数ぶんが`Some`であり、その後ろは必ず`None`である。この並びを作れるのは`生成する`だけであり、
 /// 途中に穴の空いた列は外から作れない。影資源添字も同じ`生成する`だけが決める。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 局所光源列 {
     枠: [Option<宣言された局所光>; 局所光源の上限件数],
 }

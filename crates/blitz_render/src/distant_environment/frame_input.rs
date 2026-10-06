@@ -13,7 +13,7 @@ use super::sun_direction::ワールドの太陽方向;
 use crate::atmosphere::{スカイビュー観測条件, 天空放射輝度の尺度};
 
 /// 照明問い合わせ契約が遠方環境の選択肢である世界のフレームが毎フレーム渡す入力。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 遠方環境の入力 {
     尺度: 天空放射輝度の尺度,
     太陽方向: ワールドの太陽方向,

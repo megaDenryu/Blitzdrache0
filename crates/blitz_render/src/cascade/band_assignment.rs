@@ -15,7 +15,7 @@ use super::距離区分の分け方の定義::距離区分の分け方;
 use crate::lighting_input::ライティング入力エラー;
 
 /// 不変条件: 最大影距離は有限かつ正であり、明示の境界を選んだときは最も遠い境界が最大影距離より手前にある。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 距離区分の割り当て {
     最大影距離: メートル,
     分け方: 距離区分の分け方,

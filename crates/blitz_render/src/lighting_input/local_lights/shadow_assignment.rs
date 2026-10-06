@@ -9,7 +9,7 @@ use super::super::{ライティング入力エラー, 点光源入力};
 use crate::point_light_shadow::{影を持てる灯の上限件数, 影資源添字, 投影の契約};
 
 /// 影を落とす灯1件への、立方体の番号と投影の契約の割り当て。影を落とさない灯はこの値を持たない。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 影を落とす灯の割り当て {
     pub(crate) 影資源添字: 影資源添字,
     pub(crate) 投影の契約: 投影の契約,
