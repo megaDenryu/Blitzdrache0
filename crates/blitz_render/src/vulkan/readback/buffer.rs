@@ -5,6 +5,7 @@
 use ash::vk;
 
 use super::target::読み戻し対象;
+use super::読み戻しの書き込み先;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -30,8 +31,9 @@ impl 読み戻しバッファ {
         true
     }
 
-    pub(crate) fn バッファのハンドル(&self) -> vk::Buffer {
-        self.バッファ.バッファのハンドル()
+    /// 次のコピーの書き込み先。バッファのハンドルと記録した寸法を対で渡す。
+    pub(crate) fn 書き込み先(&self) -> 読み戻しの書き込み先 {
+        読み戻しの書き込み先::生成する(self.バッファ.バッファのハンドル(), self.寸法)
     }
 
     /// 次のコピーが写す転送元の画像の寸法。

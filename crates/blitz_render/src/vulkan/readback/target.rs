@@ -11,6 +11,8 @@
 
 use ash::vk;
 
+use crate::extent::{シーンの描画寸法, 提示の寸法};
+
 /// 読み戻しの対象。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 読み戻し対象 {
@@ -29,6 +31,15 @@ impl 読み戻し対象 {
         match self {
             Self::提示画像 | Self::最終深度 | Self::局所可視度 | Self::動きベクトル => 4,
             Self::圧縮前のHDR | Self::今のフレームの色 => 8,
+        }
+    }
+
+    /// この対象の転送元の画像の寸法。提示画像は提示の寸法、ほかの5つはシーンの描画寸法で確保した3Dの中間画像である。
+    /// 読み戻しバッファをグラフを組む前に用意できるのは、転送元の寸法がこの2つの寸法だけから決まるためである。
+    pub(crate) fn 転送元の寸法(self, 提示: 提示の寸法, シーン: シーンの描画寸法) -> vk::Extent2D {
+        match self {
+            Self::提示画像 => 提示.vulkanの範囲へ写す(),
+            Self::圧縮前のHDR | Self::最終深度 | Self::局所可視度 | Self::動きベクトル | Self::今のフレームの色 => シーン.vulkanの範囲へ写す(),
         }
     }
 

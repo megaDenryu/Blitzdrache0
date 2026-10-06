@@ -6,41 +6,7 @@
 use ash::vk;
 use thiserror::Error;
 
-use super::{シーンの描画寸法, 提示の寸法};
-
-/// 提示画像の中の物理画素の位置。左上の角を(0, 0)とし、横は右へ、縦は下へ増える。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 提示画像の中の物理画素の位置 {
-    横: u32,
-    縦: u32,
-}
-
-impl 提示画像の中の物理画素の位置 {
-    /// 提示画像の左上の角。
-    pub fn 左上の角() -> Self {
-        Self { 横: 0, 縦: 0 }
-    }
-
-    /// 横の位置だけを置き換えた位置。横と縦を位置の引数で並べて受けないのは、同じ型の2つを取り違えても型が通るためである。
-    pub fn 横の位置を置き換える(self, 横: u32) -> Self {
-        Self { 横, ..self }
-    }
-
-    /// 縦の位置だけを置き換えた位置。
-    pub fn 縦の位置を置き換える(self, 縦: u32) -> Self {
-        Self { 縦, ..self }
-    }
-
-    /// 左端から右へ数えた物理画素の数。
-    pub fn 横(&self) -> u32 {
-        self.横
-    }
-
-    /// 上端から下へ数えた物理画素の数。
-    pub fn 縦(&self) -> u32 {
-        self.縦
-    }
-}
+use super::{シーンの描画寸法, 提示の寸法, 提示画像の中の物理画素の位置};
 
 /// シーンを描く矩形を作れなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
@@ -87,8 +53,8 @@ impl シーンを描く矩形 {
 
     /// 矩形の右端と下端が提示画像の内側にあるか。和が桁あふれする矩形は収まらないものとして扱う。
     pub(crate) fn 提示画像に収まるか(&self, 提示: 提示の寸法) -> bool {
-        let 横に収まる = self.原点.横.checked_add(self.寸法.幅()).is_some_and(|右端| 右端 <= 提示.幅());
-        let 縦に収まる = self.原点.縦.checked_add(self.寸法.高さ()).is_some_and(|下端| 下端 <= 提示.高さ());
+        let 横に収まる = self.原点.横().checked_add(self.寸法.幅()).is_some_and(|右端| 右端 <= 提示.幅());
+        let 縦に収まる = self.原点.縦().checked_add(self.寸法.高さ()).is_some_and(|下端| 下端 <= 提示.高さ());
         横に収まる && 縦に収まる
     }
 
@@ -98,8 +64,8 @@ impl シーンを描く矩形 {
     pub(crate) fn vulkanの矩形へ写す(self) -> vk::Rect2D {
         vk::Rect2D {
             offset: vk::Offset2D {
-                x: 符号付きへ変換する(self.原点.横),
-                y: 符号付きへ変換する(self.原点.縦),
+                x: 符号付きへ変換する(self.原点.横()),
+                y: 符号付きへ変換する(self.原点.縦()),
             },
             extent: self.寸法.vulkanの範囲へ写す(),
         }
