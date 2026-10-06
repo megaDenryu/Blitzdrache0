@@ -1,7 +1,7 @@
 //! この解析は白リストと同じ読み取りを使い、読み取りが対応しない依存宣言を明示的な失敗にする。
 //! TOML全体の構文検証は行わない。名前は二重引用符、依存は1行の文字列かインラインテーブルに限る。
 
-use super::super::super::cargo_toml_parse::{クレート名を取り出す, 依存名一覧を取り出す, 依存節の見出しか};
+use super::super::cargo_toml_parse::{クレート名を取り出す, 依存名一覧を取り出す, 依存節の見出しか};
 
 pub(super) fn 名前と依存を取り出す(内容: &str) -> Result<(String, Vec<String>), String> {
     let mut 依存節か = false;
