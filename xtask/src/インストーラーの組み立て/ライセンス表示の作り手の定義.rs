@@ -24,7 +24,7 @@ pub(super) struct ライセンス表示の作り手 {
 impl ライセンス表示の作り手 {
     /// cargo-about が使えるかを確かめる。インストーラーの組み立ては長い release のビルドの前にこれを呼び、無いと分かっている状態で待たせない。
     pub(super) fn 探す(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
-        let 使えるか = ルート.根で起動するcargoの命令().args(["about", "--version"]).output().is_ok_and(|結果| 結果.status.success());
+        let 使えるか = ルート.リポジトリルートで起動するcargoのコマンド().args(["about", "--version"]).output().is_ok_and(|結果| 結果.status.success());
         if !使えるか {
             return Err(インストーラーの組み立てのエラー::ライセンス表示を作る道具が無い);
         }
@@ -51,7 +51,7 @@ impl ライセンス表示の作り手 {
 
     fn cargo_aboutを走らせる(&self, ルート: &リポジトリルート, クレート: &エディターの実行ファイルのクレート, 書き出す先: &Path) -> Result<Output, インストーラーの組み立てのエラー> {
         ルート
-            .根で起動するcargoの命令()
+            .リポジトリルートで起動するcargoのコマンド()
             .args(["about", "generate", "-c"])
             .arg(self.設定の置き場.join(設定のファイル名))
             .arg("-m")

@@ -17,29 +17,29 @@ const 定義ファイルの名前: &str = "blitz_editor.iss";
 /// 探すときに試す、Inno Setup 6 の既定のインストール先。全利用者向けに入れると前の2つ、利用者ごとに入れる(winget の既定)と最後の1つに入る。
 const 既定のインストール先の候補: [インストール先の候補; 3] = [
     インストール先の候補 {
-        上のフォルダの環境変数: "ProgramFiles(x86)",
-        下のフォルダ: "Inno Setup 6",
+        基点のフォルダの環境変数: "ProgramFiles(x86)",
+        基点からの相対フォルダ: "Inno Setup 6",
     },
     インストール先の候補 {
-        上のフォルダの環境変数: "ProgramFiles",
-        下のフォルダ: "Inno Setup 6",
+        基点のフォルダの環境変数: "ProgramFiles",
+        基点からの相対フォルダ: "Inno Setup 6",
     },
     インストール先の候補 {
-        上のフォルダの環境変数: "LOCALAPPDATA",
-        下のフォルダ: r"Programs\Inno Setup 6",
+        基点のフォルダの環境変数: "LOCALAPPDATA",
+        基点からの相対フォルダ: r"Programs\Inno Setup 6",
     },
 ];
 
-/// インストール先の候補とは、環境変数が指すフォルダと、その下のフォルダの組で表した、ISCC.exe を探すフォルダ1つのことである。
+/// インストール先の候補とは、環境変数が指す基点のフォルダと、基点からの相対フォルダの組で表した、ISCC.exe を探すフォルダ1つのことである。
 struct インストール先の候補 {
-    上のフォルダの環境変数: &'static str,
-    下のフォルダ: &'static str,
+    基点のフォルダの環境変数: &'static str,
+    基点からの相対フォルダ: &'static str,
 }
 
 impl インストール先の候補 {
-    /// 環境変数が設定されていれば、その下のフォルダを返す。
+    /// 基点のフォルダの環境変数が設定されていれば、基点に相対フォルダを付けたフォルダを返す。
     fn 環境から決める(&self) -> Option<PathBuf> {
-        std::env::var_os(self.上のフォルダの環境変数).map(|上| PathBuf::from(上).join(self.下のフォルダ))
+        std::env::var_os(self.基点のフォルダの環境変数).map(|基点| PathBuf::from(基点).join(self.基点からの相対フォルダ))
     }
 }
 

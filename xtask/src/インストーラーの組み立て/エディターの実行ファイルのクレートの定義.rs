@@ -41,7 +41,7 @@ impl エディターの実行ファイルのクレート {
     ) -> Result<組んだエディターの実行ファイル, インストーラーの組み立てのエラー> {
         println!("> cargo build --release --package {クレート名}");
         let 終了状態 = ルート
-            .根で起動するcargoの命令()
+            .リポジトリルートで起動するcargoのコマンド()
             .args(["build", "--release", "--package"])
             .arg(&クレート名)
             .env(指定を渡す環境変数, 指定.環境変数へ渡す値())
