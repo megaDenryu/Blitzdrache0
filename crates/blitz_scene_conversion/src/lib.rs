@@ -3,6 +3,7 @@
 //!
 //! 走査と束の描画入力は`render_input`が、エンジンの形状・テクスチャ・材質の写しは`convert`が、シーンの外から要る材料は`conversion_materials`と`surface_layer_tiles`が、
 //! 描画対象の並べ方は`draw_object_layout`・`draw_object_order`・`object_count`が、可視判定へ渡す登録は`群可視材料の登録の定義`が持つ。
+//! 束ごとのプリミティブ描画項目を持ち、毎フレームの発行の受け皿へ詰め直す台帳は`primitive_draw_item_registry`が持つ。
 //!
 //! 注意: このクレートは blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知る。blitz_design は、値の型へ設計解釈マーカーを付けるために使う。カタログ・ファイルの読み込み・起動引数・ゲーム・エディターを知らないことを、依存の白リストが課す。
 //! このクレートの依存はゲームの実行ファイルへそのまま入るため、白リストの行は blitz_app の行に含まれる依存だけを書く。
@@ -15,6 +16,7 @@ mod convert;
 mod draw_object_layout;
 mod draw_object_order;
 mod object_count;
+mod primitive_draw_item_registry;
 mod render_input;
 #[cfg(test)]
 mod storage_byte_agreement_tests;
@@ -30,6 +32,7 @@ pub use conversion_materials::シーンを描画入力へ写す材料;
 pub use draw_object_layout::描画対象の並べ方;
 pub use draw_object_order::描画対象の走査順;
 pub use object_count::{描画対象数, 描画対象数エラー};
+pub use primitive_draw_item_registry::プリミティブ描画項目台帳;
 pub use render_input::{シーンを束の描画入力へ変換する, 描画入力エラー, 束の描画入力, 束の登録一式};
 pub use surface_layer_tiles::地表の層のタイル一式;
 pub use 群可視材料の登録の定義::群可視材料の登録;
