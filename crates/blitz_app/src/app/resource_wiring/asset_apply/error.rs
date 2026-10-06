@@ -2,7 +2,7 @@
 //! 拒んだ)を選択肢で区別し、呼び出し側が続けるかどうかと何を出力するかを決められるようにする。
 
 use crate::error::起動エラー;
-use crate::描画の形式への変換の定義::描画入力エラー;
+use blitz_scene_conversion::描画入力エラー;
 
 #[derive(Debug, thiserror::Error)]
 pub(in crate::app) enum 実行時アセット一式の反映エラー {

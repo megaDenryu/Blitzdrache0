@@ -7,7 +7,7 @@ use blitz_render::{レンダラー, 描画束ID};
 
 use super::描画束の台帳;
 use crate::error::起動エラー;
-use crate::描画の形式への変換の定義::束の描画入力;
+use blitz_scene_conversion::束の描画入力;
 
 pub(in crate::app) struct 描画束の出し入れ<'a> {
     レンダラー: &'a mut レンダラー,

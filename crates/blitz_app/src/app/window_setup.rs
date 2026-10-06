@@ -17,8 +17,8 @@ use super::scene_load;
 use crate::error::起動エラー;
 use crate::hot_reload::ホットリローダー;
 use crate::overlay_ui::画面へ重ねるUI;
-use crate::描画の形式への変換の定義::{シーンを描画入力へ写す材料, 地表の層のタイル一式};
 use blitz_display::表示の据え付けの定義::{表示の据え付け, 表示の生成条件};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層のタイル一式};
 
 // 表示の据え付けにウィンドウとレンダラーを作らせ、起動時の世界を描画束として載せ、開発用UIを生成する。
 pub(super) fn ウィンドウとレンダラーを作る(

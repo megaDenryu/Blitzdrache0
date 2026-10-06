@@ -10,7 +10,7 @@ use crate::app::draw_bundle_ledger::描画束の台帳;
 use crate::app::scene_load::{起動時シーンの所有チャンク, 起動時シーンの束ID};
 use crate::hot_reload::起動時シーンの更新;
 use crate::world_execution::世界実行;
-use crate::描画の形式への変換の定義::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画対象の並べ方, 束の描画入力, 束の登録一式};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画対象の並べ方, 束の描画入力, 束の登録一式};
 
 pub(super) enum 起動時シーンの反映準備 {
     同じ内容 {

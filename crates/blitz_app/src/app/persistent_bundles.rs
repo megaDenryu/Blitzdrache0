@@ -17,7 +17,7 @@ use blitz_render::{レンダラー, 描画束ID, 描画束の影の出し方};
 use super::primitive_draw_item_registry::プリミティブ描画項目台帳;
 use super::visibility::可視判定配線;
 use crate::error::起動エラー;
-use crate::描画の形式への変換の定義::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画入力エラー, 描画対象の並べ方, 束の描画入力, 束の登録一式};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画入力エラー, 描画対象の並べ方, 束の描画入力, 束の登録一式};
 
 pub(super) const 遠景の束ID: 描画束ID = 描画束ID::生成する(1);
 

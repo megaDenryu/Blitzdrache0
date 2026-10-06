@@ -20,7 +20,7 @@ use super::persistent_bundles::永続束の状態;
 use super::primitive_draw_item_registry::プリミティブ描画項目台帳;
 use super::visibility::{可視判定配線, 選別のつまみ};
 use crate::error::起動エラー;
-use crate::描画の形式への変換の定義::{シーンを描画入力へ写す材料, 地表の層のタイル一式, 束の登録一式};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層のタイル一式, 束の登録一式};
 
 pub(crate) use exit_observation::描画束の終了時の観測;
 pub(in crate::app) use 描画束の出し入れの定義::描画束の出し入れ;
