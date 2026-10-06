@@ -5,13 +5,15 @@
 //!
 //! レンダラーはこの型が保持しない。破棄順の不変条件を`画面の据え付け`が持つためである。`大域ずらし量`も保持しない。
 //! 起動時に決まる写せる定数であり、私有にすると取り出す口が生えるためである。どちらも引数で受ける。
-//! 起動時とホットリロードの据え付けは`installation`、描画入力が借りる受け皿は`tray`、レンダラーと一緒に行う出し入れは`描画束の出し入れの定義`が持つ。
+//! 起動時とホットリロードの据え付けは`installation`、描画入力が借りる受け皿は`預けた受け皿の定義`、終了時の観測は`描画束の終了時の観測の定義`、レンダラーと一緒に行う出し入れは`描画束の出し入れの定義`が持つ。
 
-mod exit_observation;
 mod installation;
-mod tray;
 #[path = "draw_bundle_ledger/描画束の出し入れの定義.rs"]
 mod 描画束の出し入れの定義;
+#[path = "draw_bundle_ledger/描画束の終了時の観測の定義.rs"]
+mod 描画束の終了時の観測の定義;
+#[path = "draw_bundle_ledger/預けた受け皿の定義.rs"]
+mod 預けた受け皿の定義;
 
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
@@ -22,8 +24,8 @@ use super::visibility::{可視判定配線, 選別のつまみ};
 use crate::error::起動エラー;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層のタイル一式, 束の登録一式};
 
-pub(crate) use exit_observation::描画束の終了時の観測;
 pub(in crate::app) use 描画束の出し入れの定義::描画束の出し入れ;
+pub(crate) use 描画束の終了時の観測の定義::描画束の終了時の観測;
 
 pub(in crate::app) struct 描画束の台帳 {
     可視判定: 可視判定配線,
