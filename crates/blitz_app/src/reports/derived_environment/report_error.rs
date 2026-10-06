@@ -9,5 +9,5 @@ pub(super) enum 派生表現報告エラー {
     #[error("CPU正本の派生表現の計算に失敗した: {0}")]
     CPU計算失敗(#[from] blitz_render::distant_environment::derived::派生表現エラー),
     #[error("埋め込みシェーダーの読み込みに失敗した: {0}")]
-    シェーダー読み込み失敗(#[from] crate::error::起動エラー),
+    シェーダー読み込み失敗(#[from] blitz_display::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てエラー),
 }

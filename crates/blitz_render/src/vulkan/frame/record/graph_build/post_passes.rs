@@ -11,22 +11,27 @@
 //! 集計と光のにじみの前処理はどちらもHDR中間画像を読むだけであり、順を入れ替えても絵は変わらない。
 //! 明るさの圧縮だけが、更新した露出状態と完成した光のにじみの両方を待つ。
 
-use ash::vk;
-
 use super::super::{auto_exposure_passes, bloom_down_pass, bloom_up_pass, tonemap_pass};
 use super::base_images::基本画像ハンドル;
 use super::post_setup::ポスト構成;
 use super::stages;
+use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph;
 use crate::vulkan::temporal_reconstruction::{合成入力の注入入力, 時間再構成描画入力};
 
 pub(super) fn ポストプロセスパス列を積む<'a>(
-    グラフ: &mut graph::グラフ<'a>, 構成: &ポスト構成<'a>, 基本: &基本画像ハンドル, 時間再構成: Option<&'a 時間再構成描画入力>, 合成入力: Option<合成入力の注入入力>, 寸法: vk::Extent2D
+    グラフ: &mut graph::グラフ<'a>,
+    構成: &ポスト構成<'a>,
+    基本: &基本画像ハンドル,
+    時間再構成: Option<&'a 時間再構成描画入力>,
+    合成入力: Option<合成入力の注入入力>,
+    シーンを描く矩形: シーンを描く矩形,
 ) {
-    stages::時間再構成を積む(グラフ, 構成.hdrハンドル, 基本, 時間再構成, 合成入力, 寸法);
+    let シーンの描画寸法 = シーンを描く矩形.寸法();
+    stages::時間再構成を積む(グラフ, 構成.hdrハンドル, 基本, 時間再構成, 合成入力, シーンの描画寸法);
     if let Some(自動露出) = &構成.自動露出 {
         グラフ.パスを積む(auto_exposure_passes::ヒストグラム消去パスを宣言する(自動露出.ヒストグラム));
-        グラフ.パスを積む(auto_exposure_passes::hdr集計パスを宣言する(構成.hdrハンドル, 自動露出.ヒストグラム, 自動露出.入力, 寸法));
+        グラフ.パスを積む(auto_exposure_passes::hdr集計パスを宣言する(構成.hdrハンドル, 自動露出.ヒストグラム, 自動露出.入力, シーンの描画寸法));
         グラフ.パスを積む(auto_exposure_passes::露出導出と適応パスを宣言する(自動露出.ヒストグラム, 自動露出.露出状態, 自動露出.入力));
     }
     let 段数 = 構成.縮小ハンドル一覧.len();
@@ -57,6 +62,6 @@ pub(super) fn ポストプロセスパス列を積む<'a>(
         基本.スワップチェーン,
         構成.自動露出.as_ref().map(|自動露出| 自動露出.露出状態),
         構成.明るさの圧縮,
-        寸法,
+        シーンを描く矩形,
     ));
 }

@@ -26,9 +26,9 @@ fn 資源表世代のフェンス通過を記録する(レンダラー: &mut レ
     レンダラー.材質資源表.フェンス通過を記録して退役させる(作業環境, スロット);
 }
 
-pub(super) struct 描画準備 {
-    pub(super) cpu区間時計: Option<CPU区間時計>,
-    pub(super) スロット資源: フレームスロット資源,
+pub(in crate::renderer) struct 描画準備 {
+    pub(in crate::renderer) cpu区間時計: Option<CPU区間時計>,
+    pub(in crate::renderer) スロット資源: フレームスロット資源,
 }
 
 pub(super) fn 実行する(レンダラー: &mut レンダラー, 入力: &フレーム描画入力<'_>, 視点: &描画視点, 行列一式: &ビュー射影の行列一式) -> Result<描画準備, レンダラーエラー> {

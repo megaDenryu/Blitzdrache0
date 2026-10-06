@@ -11,7 +11,6 @@ use blitz_engine::{アセットID, チャンク座標};
 use super::chunk_ledger::台帳での扱い;
 use super::compilation::実行時アセットのコンパイル;
 use super::compile_target::コンパイル対象;
-use super::source_location::{self, ソースの基準};
 use crate::source_asset_paths::ソースアセットの相対パス;
 
 /// ストリーミング対象でないアセットは世界の原点チャンクへ帰属させる。
@@ -23,11 +22,10 @@ pub(super) use super::source_kind::{ソース種別, 同居植生宣言};
 
 /// 世界へ焼くアセット1件の宣言。`必須`はソースが無いときに失敗させるかどうかである。
 /// `実行時へ焼く`が偽の定義は、他のアセットが素材として読むだけのソースであり、コンパイル時カタログへは載るが実行時形式は作らない。
-/// `基準`は`相対パス`をどのルートから参照するかであり、宣言側は起点の実パスを持たない。
+/// `相対パス`はソースルートからの相対であり、宣言側は起点の実パスを持たない。
 pub(super) struct アセット定義 {
     pub(super) 名前: &'static str,
     pub(super) 相対パス: ソースアセットの相対パス,
-    pub(super) 基準: ソースの基準,
     pub(super) 必須: bool,
     pub(super) 実行時へ焼く: bool,
     pub(super) 種別: ソース種別,
@@ -36,10 +34,9 @@ pub(super) struct アセット定義 {
 impl 実行時アセットのコンパイル {
     /// チャンク以外に焼く宣言をコンパイル時カタログへ写し、実行時形式を作る対象を並べる。
     pub(super) fn アセット宣言をカタログへ写す(&mut self) -> Result<Vec<コンパイル対象>, String> {
-        let 外部ルート = source_location::外部ソースルート::解決する();
         let mut 対象一覧 = Vec::new();
         for 定義 in self.世界.アセット定義一覧() {
-            let Some(ソースパス) = self.宣言のソースを開ける形で参照する(&定義, &外部ルート)? else {
+            let Some(ソースパス) = self.宣言のソースを開ける形で参照する(&定義)? else {
                 continue;
             };
             let id = アセットID::生成する(定義.名前).map_err(|誤り| 誤り.to_string())?;
@@ -51,16 +48,9 @@ impl 実行時アセットのコンパイル {
         Ok(対象一覧)
     }
 
-    /// 置き場が無いか未取得の宣言は値なしを返して飛ばす。必須の宣言だけは失敗にする。
-    fn 宣言のソースを開ける形で参照する(&self, 定義: &アセット定義, 外部ルート: &source_location::外部ソースルート) -> Result<Option<PathBuf>, String> {
-        let 参照結果 = source_location::ソースパスを参照する(定義.基準, 定義.相対パス, &self.ソースルート, 外部ルート);
-        let ソースパス = match 参照結果 {
-            Ok(パス) => パス,
-            Err(診断) => {
-                println!("[compile_assets] 置き場が無いため{}をスキップ: {診断}", 定義.名前);
-                return Ok(None);
-            }
-        };
+    /// 未取得の任意の宣言は値なしを返して飛ばす。必須の宣言のソースが無ければ失敗にする。
+    fn 宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<PathBuf>, String> {
+        let ソースパス = self.ソースルート.宣言の相対パスが指すソース(定義.相対パス);
         if ソースパス.is_file() {
             return Ok(Some(ソースパス));
         }

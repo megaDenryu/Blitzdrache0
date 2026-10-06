@@ -6,7 +6,7 @@
 //! 面の軸と外積の軸で入れ替えの決まりが違う。面の軸は厳密な比較で入れ替え、外積の軸は渡された余地だけ小さく
 //! なければ入れ替えない。並びが面の軸を先に置くため、深さが等しい面の軸と外積の軸では面の軸が残る。
 //! 余地の中身は走査の側が決める。倍精度の丸めが作る偽の最小を退ける幾何の誤差の上界
-//! (`crates/blitz_collision/src/contact_set/cross_axis_margin.rs`)と、接触解法向けの選択の方針である
+//! (`crates/blitz_collision/src/contact_set/cross_axis_margin.rs`)と、接触解法向けの選択の規則である
 //! 外積の軸へ切り替える優位幅(`crates/blitz_collision/src/contact_set/cross_axis_preference.rs`)の和である。
 //! この器が覚える軸は幾何の最小そのものではなく、参照面として使う軸である。
 //!

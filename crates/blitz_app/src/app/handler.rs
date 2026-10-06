@@ -6,7 +6,7 @@ mod dev_ui_toggle;
 mod resume;
 
 use super::アプリ;
-use blitz_render::ウィンドウ寸法;
+
 use winit::application::ApplicationHandler;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
@@ -18,7 +18,11 @@ impl ApplicationHandler for アプリ {
         self.起動時に組み上げて据える(event_loop);
     }
 
-    fn window_event(&mut self, event_loop: &ActiveEventLoop, _window_id: WindowId, event: WindowEvent) {
+    fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
+        // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らないため、今は届かない。
+        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示を見る().ウィンドウを見る().id() != window_id) {
+            return;
+        }
         let egui消費済みか = self.据え付け.as_mut().is_some_and(|据え付け| 据え付け.uiがwinitイベントを消費したか(&event));
         self.f3押下を確認する(&event);
 
@@ -29,9 +33,9 @@ impl ApplicationHandler for アプリ {
 
         match event {
             WindowEvent::RedrawRequested => self.一フレーム実行する(event_loop),
-            WindowEvent::Resized(寸法) => {
+            WindowEvent::Resized(_) => {
                 if let Some(据え付け) = &mut self.据え付け {
-                    据え付け.画面の寸法の変化をレンダラーへ通知する(ウィンドウ寸法::生成する(寸法.width, 寸法.height));
+                    据え付け.表示を借りる().提示寸法の変更を通知する();
                 }
             }
             WindowEvent::CloseRequested => event_loop.exit(),
@@ -41,7 +45,7 @@ impl ApplicationHandler for アプリ {
 
     fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
         if let Some(据え付け) = &self.据え付け {
-            据え付け.次の描画を要求する();
+            据え付け.表示を見る().ウィンドウを見る().request_redraw();
         }
     }
 }

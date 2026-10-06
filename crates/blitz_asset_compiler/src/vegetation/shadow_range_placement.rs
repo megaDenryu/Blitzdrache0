@@ -8,7 +8,7 @@
 //! 注意: 将来、保護契約を持つ実装(光の方向へ伸ばしたキャスターの境界と保護したい受光領域の交差で残す形)を入れたときは、
 //! この世界の期待値は「遠方キャスターの影が消える」から「消えない」へ反転する。世界そのものは作り直さない。
 //! 座標は`crates/blitz_app/src/app/scene_camera.rs`の植生シーンの初期カメラと
-//! `crates/blitz_app/src/app/scene_lighting.rs`の検収用ライト方針を前提に固定している。
+//! `crates/blitz_app/src/app/scene_lighting.rs`の検収用ライティングの設定を前提に固定している。
 
 use blitz_engine::個体配置;
 

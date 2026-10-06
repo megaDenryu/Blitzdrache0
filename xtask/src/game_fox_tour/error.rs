@@ -16,6 +16,7 @@ use std::path::PathBuf;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
 use crate::asset_generator::生成器エラー;
+use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表のエラー;
 
 #[derive(Debug)]
 pub(crate) enum 場所巡りの通しの検収エラー {
@@ -29,9 +30,7 @@ pub(crate) enum 場所巡りの通しの検収エラー {
     検収用のルートを消せなかった { パス: PathBuf, 誤り: std::io::Error },
     ディレクトリを開けなかった { パス: PathBuf, 誤り: std::io::Error },
     ディレクトリの走査に失敗した { パス: PathBuf, 誤り: std::io::Error },
-    相対パスを求められなかった { パス: PathBuf }, // ルートの下にあるはずのパスがルートから始まっていない。到達すれば走査の起点が食い違っている
-    ファイルを開けなかった { パス: PathBuf, 誤り: std::io::Error },
-    ファイルを読めなかった { パス: PathBuf, 誤り: std::io::Error },
+    内容ハッシュの表を作れなかった(内容ハッシュの表のエラー),
 }
 
 impl std::error::Error for 場所巡りの通しの検収エラー {}
@@ -45,5 +44,11 @@ impl From<検収エラー> for 場所巡りの通しの検収エラー {
 impl From<判定の破れ> for 場所巡りの通しの検収エラー {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
+    }
+}
+
+impl From<内容ハッシュの表のエラー> for 場所巡りの通しの検収エラー {
+    fn from(破れ: 内容ハッシュの表のエラー) -> Self {
+        Self::内容ハッシュの表を作れなかった(破れ)
     }
 }

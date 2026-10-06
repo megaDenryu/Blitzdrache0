@@ -22,7 +22,7 @@ pub(in crate::vulkan::material_table) struct フレーム保持状況 {
 }
 
 impl フレーム保持状況 {
-    pub(in crate::vulkan::material_table) fn 新規() -> Self {
+    pub(in crate::vulkan::material_table) fn 生成する() -> Self {
         Self {
             スロット別: [フレーム保持::保持なし; 進行中フレーム数],
         }

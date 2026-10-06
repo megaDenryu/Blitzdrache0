@@ -7,7 +7,7 @@ use crate::asset::カタログ;
 
 pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &カタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
     let 一覧 = bytes::安定id順に並べる(カタログ);
-    let mut 出力 = 書込先::新規();
+    let mut 出力 = 書込先::生成する();
     出力.件数(一覧.len())?;
     for (id, 項目) in 一覧 {
         bytes::項目本体を書く(&mut 出力, id, 項目)?;

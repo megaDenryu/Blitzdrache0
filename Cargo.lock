@@ -186,16 +186,29 @@ checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
 name = "blitz_app"
 version = "0.1.0"
 dependencies = [
+ "blitz_appearance",
+ "blitz_atomic_file_write",
+ "blitz_display",
  "blitz_engine",
  "blitz_game",
  "blitz_math",
  "blitz_render",
+ "blitz_scene_conversion",
+ "blitz_shader_spirv",
  "blitz_sim",
  "egui",
- "egui-winit",
- "raw-window-handle",
  "thiserror 2.0.19",
  "winit",
+]
+
+[[package]]
+name = "blitz_appearance"
+version = "0.1.0"
+dependencies = [
+ "blitz_engine",
+ "blitz_math",
+ "blitz_render",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -212,14 +225,30 @@ name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
  "blitz_assembly",
+ "blitz_atomic_file_write",
  "blitz_collision",
  "blitz_engine",
  "blitz_math",
+ "blitz_terrain_bake",
  "gltf",
  "image",
  "rayon",
  "serde",
  "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_atomic_file_write"
+version = "0.1.0"
+
+[[package]]
+name = "blitz_chunk_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_math",
  "thiserror 2.0.19",
 ]
 
@@ -243,9 +272,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_display"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_render",
+ "blitz_shader_spirv",
+ "egui",
+ "egui-winit",
+ "thiserror 2.0.19",
+ "winit",
+]
+
+[[package]]
 name = "blitz_ecs"
 version = "0.1.0"
 dependencies = [
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_editor_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_atomic_file_write",
+ "blitz_design",
  "thiserror 2.0.19",
 ]
 
@@ -299,11 +350,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_scene_conversion"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_render",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_shader_spirv"
+version = "0.1.0"
+
+[[package]]
 name = "blitz_sim"
 version = "0.1.0"
 dependencies = [
  "blitz_collision",
  "blitz_design",
+ "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_terrain_bake"
+version = "0.1.0"
+dependencies = [
+ "blitz_collision",
+ "blitz_engine",
  "blitz_math",
  "thiserror 2.0.19",
 ]
@@ -618,9 +694,9 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
 name = "ecolor"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc4feb366740ded31a004a0e4452fbf84e80ef432ecf8314c485210229672fd1"
+checksum = "94bdf37f8d5bd9aa7f753573fdda9cf7343afa73dd28d7bfe9593bd9798fc07e"
 dependencies = [
  "emath",
 ]
@@ -631,6 +707,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "blitz_asset_compiler",
+ "blitz_atomic_file_write",
  "blitz_engine",
  "serde",
  "serde_json",
@@ -643,9 +720,9 @@ dependencies = [
 
 [[package]]
 name = "egui"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25dd34cec49ab55d85ebf70139cb1ccd29c977ef6b6ba4fe85489d6877ee9ef3"
+checksum = "5d5d0306cd61ca75e29682926d71f2390160247f135965242e904a636f51c0dc"
 dependencies = [
  "ahash",
  "bitflags 2.13.1",
@@ -654,13 +731,15 @@ dependencies = [
  "log",
  "nohash-hasher",
  "profiling",
+ "smallvec",
+ "unicode-segmentation",
 ]
 
 [[package]]
 name = "egui-winit"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d9dfbb78fe4eb9c3a39ad528b90ee5915c252e77bbab9d4ebc576541ab67e13"
+checksum = "f95d0a91f9cb0dc2e732d49c2d521ac8948e1f0b758f306fb7b14d6f5db3927f"
 dependencies = [
  "ahash",
  "egui",
@@ -679,15 +758,15 @@ checksum = "9e5e8f6c15a24b9a3ee5efec809ccd006d3b30e8b3bb63c39af737c7f87daa1d"
 
 [[package]]
 name = "emath"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e4cadcff7a5353ba72b7fea76bf2122b5ebdbc68e8155aa56dfdea90083fe1b"
+checksum = "45fd7bc25f769a3c198fe1cf183124bf4de3bd62ef7b4f1eaf6b08711a3af8db"
 
 [[package]]
 name = "epaint"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41fcc0f5a7c613afd2dee5e4b30c3e6acafb8ad6f0edb06068811f708a67c562"
+checksum = "63adcea970b7a13094fe97a36ab9307c35a750f9e24bf00bb7ef3de573e0fddb"
 dependencies = [
  "ab_glyph",
  "ahash",
@@ -702,9 +781,9 @@ dependencies = [
 
 [[package]]
 name = "epaint_default_fonts"
-version = "0.31.1"
+version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc7e7a64c02cf7a5b51e745a9e45f60660a286f151c238b9d397b3e923f5082f"
+checksum = "1537accc50c9cab5a272c39300bdd0dd5dca210f6e5e8d70be048df9596e7ca2"
 
 [[package]]
 name = "equivalent"

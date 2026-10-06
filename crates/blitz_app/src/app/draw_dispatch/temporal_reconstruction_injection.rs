@@ -16,41 +16,42 @@ mod synthesis;
 use blitz_render::temporal_reconstruction::時間再構成の合成入力;
 use blitz_render::{フレーム描画入力, 読み戻し結果};
 
-use super::frame_reach::描画の到達;
-use crate::app::frame::フレーム視点;
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::アプリ;
 use crate::error::起動エラー;
 use crate::reports::temporal_reconstruction;
+use blitz_appearance::カメラ相対フレームの視点;
+use blitz_render::描画結果;
 
 impl アプリ {
     /// 検収の経路の判定が突き合わせを選んだ描画で呼ぶ。どのフレームで行うかは`検収の起動設定`が決める。
-    pub(in crate::app) fn 時間再構成の合成入力を突き合わせる(&mut self, 描画入力: フレーム描画入力<'_>, 視点情報: &フレーム視点) -> Result<描画の到達, 起動エラー> {
-        let 射影 = 視点情報.射影の復元;
-        let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).レンダラーを借りる();
+    pub(in crate::app) fn 時間再構成の合成入力を突き合わせる(&mut self, 描画入力: フレーム描画入力<'_>, 視点情報: &カメラ相対フレームの視点) -> Result<描画結果, 起動エラー> {
+        let 射影 = 視点情報.射影の復元();
+        let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる();
         let 寸法 = レンダラー.画面の寸法().map_err(描画側の失敗へ写す)?;
         let 材料 = synthesis::焼く(寸法, 射影);
         let 合成入力 = 時間再構成の合成入力::生成する(寸法, 材料.今のフレームの色.clone(), 材料.履歴.clone(), 材料.動きベクトル.clone(), 材料.深度.clone()).map_err(|誤り| 起動エラー::from(blitz_render::レンダラーエラー::from(誤り)))?;
         レンダラー.時間再構成の合成入力を注入する(&合成入力)?;
         // 1枚目は履歴を有効にするためだけに描く。読み戻すのは、見送られたフレームを行に残す経路を2枚で揃えるためである。
-        if 読み戻す(レンダラー, 描画入力.clone())?.is_none() {
-            return Ok(描画の到達::届かなかった);
+        if let 読み戻し結果::見送った(理由) = 読み戻す(レンダラー, 描画入力.clone())? {
+            return Ok(描画結果::見送った(理由));
         }
-        let Some(結果) = 読み戻す(レンダラー, 描画入力)? else {
-            return Ok(描画の到達::届かなかった);
+        let 結果 = match 読み戻す(レンダラー, 描画入力)? {
+            読み戻し結果::読み戻した(画像) => 画像,
+            読み戻し結果::見送った(理由) => return Ok(描画結果::見送った(理由)),
         };
         let 要約 = canon::突き合わせる(&材料, 寸法, 射影, &結果);
         temporal_reconstruction::注入の突き合わせを報告する(&要約);
-        Ok(描画の到達::提示した)
+        Ok(描画結果::提示した)
     }
 }
 
-fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入力: フレーム描画入力<'_>) -> Result<Option<blitz_render::HDR読み戻し画像>, 起動エラー> {
+fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入力: フレーム描画入力<'_>) -> Result<読み戻し結果<blitz_render::HDR読み戻し画像>, 起動エラー> {
     match レンダラー.一フレーム描画して圧縮前のhdrを読み戻す(描画入力)? {
-        読み戻し結果::読み戻した(画像) => Ok(Some(画像)),
+        読み戻し結果::読み戻した(画像) => Ok(読み戻し結果::読み戻した(画像)),
         読み戻し結果::見送った(理由) => {
             temporal_reconstruction::見送りを報告する("合成入力の突き合わせ", &format!("{理由:?}"));
-            Ok(None)
+            Ok(読み戻し結果::見送った(理由))
         }
     }
 }

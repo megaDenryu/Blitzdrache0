@@ -1,0 +1,13 @@
+[package]
+name = "blitz_terrain_bake"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_collision = { path = "../blitz_collision" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_math = { path = "../blitz_math" }
+thiserror = { workspace = true }

@@ -18,6 +18,7 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::マザーを一意な値で保存する(&保管庫, 区画割り);
     crate::common::フォックスのソースを配置する(&一時);
+    crate::common::部品と小物の原型を配置する(&一時);
     crate::common::地表層のタイルを配置する(&一時);
 
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::post("/api/書き出し/ソースアセット").body(Body::empty()).unwrap()).await.unwrap();
@@ -61,6 +62,7 @@ async fn 次回書き出す目録は既存のエディター世界の更新済�
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::零のマザーを保存する(&保管庫, 区画割り);
     crate::common::フォックスのソースを配置する(&一時);
+    crate::common::部品と小物の原型を配置する(&一時);
     crate::common::地表層のタイルを配置する(&一時);
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::post("/api/書き出し/ソースアセット").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::OK);

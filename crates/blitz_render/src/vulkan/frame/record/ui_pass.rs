@@ -5,11 +5,13 @@
 
 use ash::vk;
 
+use crate::extent::提示の寸法;
 use crate::vulkan::command_sink::GPU命令の積み先;
 use crate::vulkan::frame::UI描画入力;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 
-pub(super) fn ui描画パスを宣言する<'a>(カラー: 画像ハンドル, ui入力: &'a UI描画入力, 寸法: vk::Extent2D) -> パス宣言<'a> {
+pub(super) fn ui描画パスを宣言する<'a>(カラー: 画像ハンドル, ui入力: &'a UI描画入力, 寸法: 提示の寸法) -> パス宣言<'a> {
+    let 寸法 = 寸法.vulkanの範囲へ写す();
     パス宣言::生成する(
         "UI描画",
         Vec::new(),
@@ -77,7 +79,7 @@ fn 画面寸法プッシュ定数バイト列を作る(寸法: vk::Extent2D) -> 
 
 /// ウィンドウ寸法(u32、実運用では65535を超えない)をf32へ変換する。
 /// u32→f32はFrom/TryFromが無いため、u16を経由してasキャストを避ける
-/// (`vulkan::frame::draw_commands`と同じ変換方針)。
+/// (`vulkan::frame::draw_commands`と同じ変換の規則)。
 fn 寸法幅をf32へ変換する(値: u32) -> f32 {
     let 値u16 = u16::try_from(値).unwrap_or_else(|_| panic!("ウィンドウ寸法がu16に収まらない: {値}"));
     f32::from(値u16)

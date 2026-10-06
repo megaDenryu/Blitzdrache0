@@ -2,48 +2,22 @@
 //! 露出倍率を作る」ことである。
 //!
 //! 空を持つ世界だけが時刻を読む。空を持たない世界はこの配線を1度も通らず、絵は世界が決めた固定の光のままである。
+//! 時刻と大気の継続状態と焼き上げの判定は`blitz_appearance`が持ち、ここはそれを起動引数と組んで天空配線へ束ねる。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「段階導入」
 
-mod aerial_distance_record;
-mod aerial_frustum;
-#[cfg(test)]
-mod aerial_frustum_tests;
-mod aerial_input;
-mod atmosphere_input;
-mod atmosphere_update;
-#[cfg(test)]
-mod atmosphere_update_tests;
-#[cfg(test)]
-mod bake_commit_tests;
-mod clock;
-mod distant_environment_input;
-mod distant_environment_key_record;
-mod distant_environment_update;
-#[cfg(test)]
-mod distant_environment_update_tests;
 mod exposure_elapsed;
 #[cfg(test)]
 mod indirect_lighting_chain_tests;
-mod interval_override;
-mod reproduction_condition;
-pub(in crate::app) mod scene_policy;
-#[cfg(test)]
-mod scene_policy_tests;
-mod sky_input;
 mod step_scan;
-mod sun_disk_override;
-mod sun_zenith_interval_record;
-mod thinning;
-#[cfg(test)]
-mod thinning_commit_tests;
 mod wiring;
+#[path = "time_of_day/見え方の方式の組の決定.rs"]
+pub(in crate::app) mod 見え方の方式の組の決定;
+#[cfg(test)]
+#[path = "time_of_day/見え方の方式の組の決定の試験.rs"]
+mod 見え方の方式の組の決定の試験;
 
-pub(crate) use aerial_distance_record::空中遠近の最遠距離の記録;
-pub(crate) use distant_environment_key_record::遠方環境の鍵の記録;
-pub(crate) use distant_environment_update::遠方環境更新判定;
-pub(crate) use reproduction_condition::空の再現条件;
+pub(in crate::app) use exposure_elapsed::自動露出の経過秒の作り方を選ぶ;
 pub(in crate::app) use step_scan::撮影の有無;
 pub(crate) use step_scan::段差走査の指定;
-pub(crate) use sun_zenith_interval_record::太陽天頂区間の記録;
 pub(crate) use wiring::天空の終了時の観測;
-pub(in crate::app) use wiring::{天空配線, 焼き上げ入力の組, 生成材料};
+pub(in crate::app) use wiring::天空配線;

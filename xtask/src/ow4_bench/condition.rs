@@ -25,7 +25,7 @@ pub(super) enum 描画条件 {
 
 pub(super) struct 計測条件 {
     pub(super) 描画: 描画条件,
-    pub(super) 一日内時刻の秒: Option<u32>,                         // `--time-of-day <秒>`へ渡す。`None`なら世界の方針の既定時刻のまま
+    pub(super) 一日内時刻の秒: Option<u32>,                         // `--time-of-day <秒>`へ渡す。`None`なら世界の空の宣言の既定時刻のまま
     pub(super) シャドウ: super::shadow_condition::シャドウ計測指定, // 律速切り分けで振る軸。指定が無ければ起動指定の語を1つも足さない
 }
 
@@ -58,7 +58,7 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<引数の読み
     })
 }
 
-/// 描画条件を起動指定へ写す。地形世界は空を持つ方針であるため、従来条件を保つには空とライティングとポスト処理を明示的に外す。
+/// 描画条件を起動指定へ写す。地形世界は空を持つ設定であるため、従来条件を保つには空とライティングとポスト処理を明示的に外す。
 pub(super) fn 描画の起動指定(描画: 描画条件) -> &'static [&'static str] {
     match 描画 {
         描画条件::素の描画 => &["--unlit", "--no-post", "--no-sky"],

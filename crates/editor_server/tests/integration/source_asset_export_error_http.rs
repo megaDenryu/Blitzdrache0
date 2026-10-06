@@ -35,6 +35,7 @@ async fn 実行時出力先を作れない場合は500を返す() {
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::マザーを一意な値で保存する(&保管庫, 区画割り);
     crate::common::フォックスのソースを配置する(&一時);
+    crate::common::部品と小物の原型を配置する(&一時);
     crate::common::地表層のタイルを配置する(&一時);
     let 出力先 = 一時.ルート().join("target/editor_world_assets");
     std::fs::create_dir_all(出力先.parent().unwrap()).unwrap();

@@ -14,7 +14,7 @@ use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 const 見出し: 報告の見出し = 報告の見出し::定数から生成する("パス別GPU時間");
 
 /// 分布を求める窓が保つ標本の数。正本は`crates/blitz_render/src/gpu_pass_timing.rs`の`窓の標本数`であり、
-/// xtaskが外部クレートへ依存しない方針のため値を持ち直している。この二重定義は`cargo xtask conform`の定数一致検査へ登録してある。
+/// xtaskが外部クレートへ依存しない決まりのため値を持ち直している。この二重定義は`cargo xtask conform`の定数一致検査へ登録してある。
 const 窓の標本数: usize = 60;
 const 選別の区間名: &str = "クラスタの選別";
 const シーン描画の区間名: &str = "シーン描画";

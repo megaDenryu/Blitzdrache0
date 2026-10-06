@@ -17,6 +17,7 @@ use ash::vk;
 pub(crate) use aerial_composite::空中遠近合成資源;
 
 use crate::error::レンダラーエラー;
+use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::空シェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::{大気のベイク済み画像一式, 大気のベイク済み画像標本ディスクリプタ};
@@ -25,18 +26,20 @@ use crate::vulkan::pipeline::空パイプライン;
 pub(crate) struct 空の処理位置の資源 {
     パイプライン: 空パイプライン,
     標本: 大気のベイク済み画像標本ディスクリプタ, // set1が結ぶベイク済み画像とシェーダー定数
-    合成: Option<空中遠近合成資源>,               // 空中遠近の全画面合成。`None`は起動指定で合成を切った状態
+    合成: Option<空中遠近合成資源>,               // 空中遠近の全画面合成。`None`は生成条件が合成しないと決めた状態
 }
 
 /// 空の処理位置の資源を組み立てるのに要る材料。
 /// `ビューとパスのセットのレイアウト`が結ぶset0からは、空パス定数とビュー定数を読む。
 /// `大気のベイク済み画像`は、フレーム構成に空の処理位置があるときは必ず作られている。
+/// `空中遠近合成`は合成の一式を作るかを決める唯一の値であり、レンダラーの生成条件から運ばれる。シェーダーは合成しない世界でも束にある。
 pub(crate) struct 空の処理位置の生成要求<'a> {
     pub(crate) カラー形式: vk::Format,
     pub(crate) 深度形式: vk::Format,
     pub(crate) ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, // set0に結ぶビューとパスのセットのレイアウト
     pub(crate) シェーダー: &'a 空シェーダー,
     pub(crate) 大気のベイク済み画像: &'a 大気のベイク済み画像一式, // set1から参照するベイク済み画像の持ち主
+    pub(crate) 空中遠近合成: 空中遠近合成の有無,
 }
 
 impl 空の処理位置の資源 {

@@ -41,7 +41,7 @@ impl メタデータV2 {
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 32;
 
 pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ, アセット実行時形式エラー> {
-    let mut 入力 = 読取位置::新規(内容);
+    let mut 入力 = 読取位置::生成する(内容);
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
     let mut カタログ = カタログ::空を作る();

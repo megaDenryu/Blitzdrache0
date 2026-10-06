@@ -8,7 +8,8 @@
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`第5段階の検査点5
 
 mod asset_preparation;
-mod judgment_policy;
+#[path = "composition/継ぎ目を見る構図が課す判定の強さ.rs"]
+mod 継ぎ目を見る構図が課す判定の強さ;
 
 use std::path::PathBuf;
 

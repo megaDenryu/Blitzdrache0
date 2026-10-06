@@ -20,8 +20,8 @@ fn コピーを積む(積み先と取り出し口: &GPU命令の積み先と宣�
     let 領域 = vk::BufferImageCopy::default()
         .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::DEPTH).mip_level(0).base_array_layer(0).layer_count(1))
         .image_extent(vk::Extent3D {
-            width: 入力.寸法.width,
-            height: 入力.寸法.height,
+            width: 入力.寸法.幅(),
+            height: 入力.寸法.高さ(),
             depth: 1,
         });
     let 領域一覧 = [領域];

@@ -9,7 +9,7 @@ use blitz_math::大域ワールド位置;
 use blitz_render::レンダラー;
 
 use super::束idを作る;
-use crate::app::draw_bundle_ledger::描画束の台帳;
+use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::app::streaming::ストリーミング配線;
 use crate::error::起動エラー;
 
@@ -23,10 +23,9 @@ impl ストリーミング配線 {
         };
         let 描画入力 = {
             let 材料 = 台帳.シーンを写す材料を組む(大域ずらし量, Some(self.チャンク一辺));
-            crate::app::scene_load::シーンをレンダラー入力に変換する(&シーン, crate::cli::描画対象の並べ方::そのまま読む(), 座標, 材料)?
+            blitz_scene_conversion::シーンを束の描画入力へ変換する(&シーン, blitz_scene_conversion::描画対象の並べ方::そのまま読む(), 座標, 材料)?
         };
-        レンダラー.描画束を追加する(束id, &描画入力.描画シーン)?;
-        台帳.束を登録する(束id, 描画入力.登録一式);
+        描画束の出し入れ::生成する(レンダラー, 台帳).追加する(束id, 描画入力)?;
         self.調停.gpu転送の完了を報告する(座標)?;
         Ok(())
     }

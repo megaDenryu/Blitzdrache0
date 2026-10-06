@@ -8,7 +8,7 @@ mod create;
 mod descriptor_pick;
 
 use super::render_object_resources::描画対象資源;
-use crate::draw_bundle_id::描画束ID;
+use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 use crate::vulkan::descriptor::描画対象ディスクリプタプール;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -18,7 +18,7 @@ pub(in crate::renderer::scene_draw_resources) use descriptor_pick::対象のデ�
 
 pub(super) struct チャンク描画資源 {
     id: 描画束ID, // 呼び出し元が与えた識別子。解除するときはこの値で対象を特定する
-    影方針: crate::描画束の影の出し方,
+    影の出し方: crate::描画束の影の出し方,
     描画対象資源一覧: Vec<描画対象資源>,
     単一個体用可視id列: 可視ID列バッファ, // 値0だけの可視ID列。内容は生成後に変えない
     ディスクリプタ: 描画対象ディスクリプタプール,
@@ -29,12 +29,13 @@ impl チャンク描画資源 {
         self.id
     }
 
-    pub(super) fn 描画対象数(&self) -> usize {
-        self.描画対象資源一覧.len()
+    // 名指した描画対象がこの束にあるか。束の番号が違うか、添字が束の描画対象の範囲を外れていれば無い。
+    pub(super) fn 描画対象を持つか(&self, 対象: 描画束の中の対象) -> bool {
+        対象.描画束の番号() == self.id && 対象.描画対象の添字().並び順を返す() < self.描画対象資源一覧.len()
     }
 
-    pub(super) fn 影方針(&self) -> crate::描画束の影の出し方 {
-        self.影方針
+    pub(super) fn 影の出し方(&self) -> crate::描画束の影の出し方 {
+        self.影の出し方
     }
 
     /// 描画発行の作業領域を積むための走査。束の中での描画対象添字と、描画対象資源と、材質スロットを選べばセットが決まる状態を組で返す。

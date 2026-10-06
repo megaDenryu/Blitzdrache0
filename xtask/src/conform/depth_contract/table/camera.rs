@@ -42,7 +42,7 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "空中遠近の視錐台の端点",
-        パス: "crates/blitz_app/src/app/time_of_day/aerial_frustum.rs",
+        パス: "crates/blitz_appearance/src/time_of_day/aerial_frustum.rs",
         期待する文字列: "const 遠面の深度: f32 = 0.0; const 近面の深度: f32 = 1.0;",
     },
     接点 {

@@ -7,7 +7,8 @@
 use std::path::{Path, PathBuf};
 
 use super::エディターチャンクソース;
-use crate::surface_material::weights::{地表材質の重み格子, 地表材質の重み格子を格納する, 地表材質の重み格子諸元};
+use crate::surface_material::weights::地表材質の重み格子を格納する;
+use blitz_terrain_bake::{地表材質の重み格子, 地表材質の重み格子諸元};
 
 pub(super) const 一辺の標本数: u32 = 3;
 
@@ -20,9 +21,9 @@ pub(super) fn 検査の置き場を用意する(名前: &str) -> PathBuf {
 }
 
 pub(super) fn 高さ格子を置く(置き場: &Path) {
-    let 諸元 = crate::height_grid::高さ格子諸元::生成する(2, 1, 4.0).unwrap();
+    let 諸元 = blitz_terrain_bake::高さ格子諸元::生成する(2, 1, 4.0).unwrap();
     let 標本数 = usize::try_from(諸元.標本数()).unwrap();
-    let 格子 = crate::height_grid::高さ格子::生成する(諸元, vec![0.0; 標本数]).unwrap();
+    let 格子 = blitz_terrain_bake::高さ格子::生成する(諸元, vec![0.0; 標本数]).unwrap();
     std::fs::write(置き場.join("地形.heightgrid"), crate::height_grid::高さ格子を格納する(&格子)).unwrap();
 }
 

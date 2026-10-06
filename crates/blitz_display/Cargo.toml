@@ -1,0 +1,21 @@
+[package]
+name = "blitz_display"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 試験の部品は、GPU不要のUI描画の変換を観測する固定入力・固定画像・成果の指紋を、このクレートの外の試験へ開く。
+# 有効にするのはゲームの実行ファイルの dev-dependencies だけであり、通常のビルドには入らない。
+[features]
+"試験の部品" = []
+
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_render = { path = "../blitz_render" }
+blitz_shader_spirv = { path = "../blitz_shader_spirv" }
+winit = { workspace = true }
+thiserror = { workspace = true }
+egui = { workspace = true }
+egui-winit = { workspace = true }

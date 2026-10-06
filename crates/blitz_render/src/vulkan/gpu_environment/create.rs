@@ -2,53 +2,35 @@
 //! (実表示計測・スワップチェーン)の生成。実表示計測の対応判定は論理デバイス生成より前に行う。
 //! 有効化していない拡張の機能構造体を連結するとデバイス生成が失敗するため、判定と有効化を離せない。
 
+use std::sync::Arc;
+
 use ash::vk;
-use raw_window_handle::{RawDisplayHandle, RawWindowHandle};
 
 use super::GPU環境;
+use super::組み立て途中のgpu環境の定義::組み立て途中のGPU環境;
+use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
 use crate::error::レンダラーエラー;
 use crate::extent::ウィンドウ寸法;
-use crate::present_display::実表示計測要求;
+use crate::present_display::{実表示計測状況, 実表示計測要求};
+use crate::renderer::ウィンドウのハンドルの元;
 use crate::validation_counter::検証カウンタ;
 use crate::vulkan;
 use crate::vulkan::present_timing::実表示計測;
+use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::swapchain::スワップチェーン;
+use crate::vulkan::tracked_device::GPUデバイス;
 
 impl GPU環境 {
-    /// 前提: `表示ハンドル`と`ウィンドウハンドル`の指すウィンドウは、この環境より長生きすることを呼び出し元が保証する。
-    pub(crate) fn 生成する(表示ハンドル: RawDisplayHandle, ウィンドウハンドル: RawWindowHandle, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。
+    pub(crate) fn 生成する(ハンドルの元: Arc<dyn ウィンドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
         let デバッグ有効か = cfg!(debug_assertions);
         // 安全性: プロセス内で他にVulkanローダーを読み込んでいないことは
         // blitz_appがコンポジションルートとして唯一のレンダラーのみ生成することで保証する。
         let entry = unsafe { ash::Entry::load()? };
 
+        let 表示ハンドル = ハンドルの元.display_handle()?.as_raw();
         let instance = vulkan::instance::生成する(&entry, 表示ハンドル, デバッグ有効か)?;
-        let デバッグメッセンジャー = デバッグ有効か.then(|| vulkan::debug_messenger::デバッグメッセンジャー::生成する(&entry, &instance, 検証カウンタ)).transpose()?;
-
-        let (surface_loader, surface) = vulkan::surface::生成する(&entry, &instance, 表示ハンドル, ウィンドウハンドル)?;
-        let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(&instance, &surface_loader, surface)?;
-        // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
-        // ここで読むのは、その1台の表容量に効く上限だけである。
-        let ディスクリプタ索引上限 = vulkan::descriptor_indexing::上限を採取する(&instance, physical_device);
-        let 大点描画対応 = vulkan::physical_device::大きな点描画に対応するか(&instance, physical_device);
-        let 実表示計測状況 = vulkan::present_timing::調べる(&instance, physical_device, 実表示計測要求);
-        let (device, queue) = vulkan::device::生成する(&instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
-        let swapchain_loader = ash::khr::swapchain::Device::new(&instance, &device);
-
-        Ok(Self {
-            entry,
-            instance,
-            デバッグメッセンジャー,
-            surface_loader,
-            surface,
-            physical_device,
-            device,
-            queue,
-            キューファミリ添字,
-            swapchain_loader,
-            実表示計測状況,
-            ディスクリプタ索引上限,
-        })
+        組み立て途中のGPU環境::生成する(entry, instance).環境を完成させる(デバッグ有効か, 表示ハンドル, ハンドルの元, 検証カウンタ, 実表示計測要求)
     }
 
     /// 論理デバイスで実際に有効化した拡張と一致する実表示計測を作る。
@@ -62,11 +44,41 @@ impl GPU環境 {
         スワップチェーン::生成する(
             self.physical_device,
             &self.device,
-            &self.surface_loader,
-            self.surface,
+            self.描画面.読み込み係(),
+            self.描画面.サーフェス(),
             &self.swapchain_loader,
             要求寸法,
             旧スワップチェーン.map_or(vk::SwapchainKHR::null(), |前の| 前の.handle),
         )
+    }
+}
+
+// 描画面へ提示できる物理デバイスを選び、その上に論理デバイスを作った結果。論理デバイスの生成はこの手順の最後の段であり、この手順が失敗したときに論理デバイスは残っていない。そのため失敗したときに片付けるものは、組み立て途中のGPU環境が持つ描画面・メッセンジャー・instanceの3つに限る。
+pub(super) struct 選んだ物理デバイスと作った論理デバイス {
+    pub(super) physical_device: vk::PhysicalDevice,
+    pub(super) キューファミリ添字: u32,
+    pub(super) ディスクリプタ索引上限: ディスクリプタ索引上限,
+    pub(super) device: GPUデバイス,
+    pub(super) queue: vk::Queue,
+    pub(super) 実表示計測状況: 実表示計測状況,
+}
+
+impl 選んだ物理デバイスと作った論理デバイス {
+    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+        let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
+        // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
+        // ここで読むのは、その1台の表容量に効く上限だけである。
+        let ディスクリプタ索引上限 = vulkan::descriptor_indexing::上限を採取する(instance, physical_device);
+        let 大点描画対応 = vulkan::physical_device::大きな点描画に対応するか(instance, physical_device);
+        let 実表示計測状況 = vulkan::present_timing::調べる(instance, physical_device, 実表示計測要求);
+        let (device, queue) = vulkan::device::生成する(instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
+        Ok(Self {
+            physical_device,
+            キューファミリ添字,
+            ディスクリプタ索引上限,
+            device,
+            queue,
+            実表示計測状況,
+        })
     }
 }

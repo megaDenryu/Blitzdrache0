@@ -11,7 +11,7 @@ use blitz_engine::アセットID;
 
 use super::super::catalog::アセット定義;
 use super::super::source_kind::原型と置き方の宣言;
-use super::definition_kind::{ソース専用定義, 外部ソース専用定義};
+use super::definition_kind::ソース専用定義;
 use super::prop_group_declaration::{原型と置き方の指定一覧を作る, 小物, 輪, 集まり};
 
 /// 材質見本の立体を指す安定ID。庭の地面のチャンクが素材として読むだけであり、実行時形式は作らない。
@@ -22,7 +22,7 @@ const 材質見本の立体のソース: ソースアセットの相対パス = 
 pub(super) const 遠景地面: &str = "terrain_visual_distant_ground";
 const 遠景地面のソース: ソースアセットの相対パス = ソースアセットの相対パス::生成する("terrain_visual_world/distant_ground.gltf");
 
-/// 庭を作る小物の一覧。原型はすべて外部のアセットリポジトリの`props/`から引く。
+/// 庭を作る小物の一覧。原型はすべてソースルートの`props/`から引く。
 pub(super) const 庭の小物一覧: &[原型と置き方の宣言] = &[
     小物("terrain_visual_fence_section", ソースアセットの相対パス::小物の柵, 輪(40, 14.0, 0.5)),
     小物("terrain_visual_barrel", ソースアセットの相対パス::小物の樽, 集まり(5, 43.5, 55.5, 1.8)),
@@ -34,7 +34,7 @@ pub(super) const 庭の小物一覧: &[原型と置き方の宣言] = &[
 /// この世界がチャンク以外に焼くもの。材質見本の立体も遠景地面も小物の原型も、庭の地面のチャンクが素材として読むだけである。
 pub(super) fn 目視見本の世界のアセット定義一覧を組む() -> Vec<アセット定義> {
     let mut 定義一覧 = vec![ソース専用定義(材質見本の立体, 材質見本の立体のソース), ソース専用定義(遠景地面, 遠景地面のソース)];
-    定義一覧.extend(庭の小物一覧.iter().map(|宣言| 外部ソース専用定義(宣言.原型の識別.安定id(), 宣言.原型の識別.ソース相対パス())));
+    定義一覧.extend(庭の小物一覧.iter().map(|宣言| ソース専用定義(宣言.原型の識別.安定id(), 宣言.原型の識別.ソース相対パス())));
     定義一覧
 }
 

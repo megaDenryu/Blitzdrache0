@@ -1,26 +1,19 @@
-//! ビルド時に埋め込まれたXPBDの並列方式の計測のシェーダー。ファイル名は`build_support::xpbd_spirv_compile`の出力名と一致させる。
+//! ビルド時に埋め込まれたxpbdの並列方式の計測のシェーダー。バイト列は`blitz_shader_spirv::xpbdの並列方式の計測`が持つ。
 
 use blitz_render::xpbd_solver_bench_probe::XPBDシェーダー一式;
-use blitz_render::コンピュートシェーダー;
+use blitz_shader_spirv::xpbdの並列方式の計測;
 
 use crate::error::起動エラー;
-
-const 積分SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_integrate.spv"));
-const 乗数零化SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_lambda_clear.spv"));
-const 原子加算の拘束SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_atomic_constraint.spv"));
-const 原子加算の適用SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_atomic_apply.spv"));
-const 彩色の拘束SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_coloring_constraint.spv"));
-const 二段階の拘束SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_two_stage_constraint.spv"));
-const 二段階の集約SPIRV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/xpbd_two_stage_gather.spv"));
+use blitz_display::埋め込みシェーダーの組み立ての定義;
 
 pub(crate) fn 埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー一式, 起動エラー> {
     Ok(XPBDシェーダー一式 {
-        積分: コンピュートシェーダー::生成する(積分SPIRV.to_vec())?,
-        乗数零化: コンピュートシェーダー::生成する(乗数零化SPIRV.to_vec())?,
-        原子加算の拘束: コンピュートシェーダー::生成する(原子加算の拘束SPIRV.to_vec())?,
-        原子加算の適用: コンピュートシェーダー::生成する(原子加算の適用SPIRV.to_vec())?,
-        彩色の拘束: コンピュートシェーダー::生成する(彩色の拘束SPIRV.to_vec())?,
-        二段階の拘束: コンピュートシェーダー::生成する(二段階の拘束SPIRV.to_vec())?,
-        二段階の集約: コンピュートシェーダー::生成する(二段階の集約SPIRV.to_vec())?,
+        積分: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::積分SPIRV)?,
+        乗数零化: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::乗数零化SPIRV)?,
+        原子加算の拘束: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::原子加算の拘束SPIRV)?,
+        原子加算の適用: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::原子加算の適用SPIRV)?,
+        彩色の拘束: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::彩色の拘束SPIRV)?,
+        二段階の拘束: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::二段階の拘束SPIRV)?,
+        二段階の集約: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::二段階の集約SPIRV)?,
     })
 }

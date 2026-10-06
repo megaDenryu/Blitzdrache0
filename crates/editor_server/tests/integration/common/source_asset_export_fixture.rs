@@ -81,6 +81,22 @@ pub fn 地表層のタイルを配置する(一時: &super::一時プロジェ�
     }
 }
 
+/// 建物の部品(`parts/`)と植生の原型(`props/`)をリポジトリの`assets/`から一時プロジェクトへ複製する。
+/// エディターの世界は全建物の部品と全植生の原型を必須の素材として読むため、無い一時プロジェクトでは書き出しが拒まれる。
+pub fn 部品と小物の原型を配置する(一時: &super::一時プロジェクト) {
+    for ディレクトリ名 in ["parts", "props"] {
+        let 元ディレクトリ = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets").join(ディレクトリ名);
+        let 先ディレクトリ = 一時.ルート().join("assets").join(ディレクトリ名);
+        std::fs::create_dir_all(&先ディレクトリ).unwrap();
+        let 一覧 = std::fs::read_dir(&元ディレクトリ).unwrap_or_else(|誤り| panic!("{}を読めない: {誤り}", 元ディレクトリ.display()));
+        for 項目 in 一覧 {
+            let 元 = 項目.unwrap().path();
+            let 名前 = 元.file_name().unwrap_or_else(|| panic!("ファイル名が無い: {}", 元.display()));
+            std::fs::copy(&元, 先ディレクトリ.join(名前)).unwrap();
+        }
+    }
+}
+
 pub fn フォックスのソースを配置する(一時: &super::一時プロジェクト) {
     let 元のソースルート = ソースルート::生成する(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets"));
     let 先のソースルート = ソースルート::生成する(一時.ルート().join("assets"));

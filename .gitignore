@@ -28,3 +28,6 @@ target-agent*/
 
 # vscode-lsp-mcpのポート番号もワークツリーごとに異なるローカル環境設定であり、コミットしない
 .vscode/settings.json
+
+# Blender が生成スクリプトの共通モジュールを読むときに作るバイトコード置き場。成果物ではない。
+__pycache__/

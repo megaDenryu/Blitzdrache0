@@ -5,7 +5,7 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 53] = [
+const 項目一覧: [未是正の自由関数; 52] = [
     未是正の自由関数::生成する("auto_exposure/run.rs", "描画して報告を読む", "探り色の扱い"),
     未是正の自由関数::生成する("auto_exposure/run.rs", "起動指定を組み立てる", "探り色の扱い"),
     未是正の自由関数::生成する("cloth_night/judgment.rs", "明るさの時刻への追従を判定する", "布領域"),
@@ -51,7 +51,6 @@ const 項目一覧: [未是正の自由関数; 53] = [
     未是正の自由関数::生成する("shadow_probe/run.rs", "引数を作る", "実行の材料"),
     未是正の自由関数::生成する("sky_time/run.rs", "条件別の選択肢を足す", "条件"),
     未是正の自由関数::生成する("sky_time/run.rs", "起動指定を組み立てる", "条件"),
-    未是正の自由関数::生成する("smoke/launch_setting.rs", "基本の指定", "起動設定"),
     未是正の自由関数::生成する("streaming_bench/order_compare.rs", "一件を表示する", "順序比較"),
     未是正の自由関数::生成する("temporal_reconstruction/injection.rs", "要約を組む", "注入の観測"),
     未是正の自由関数::生成する("temporal_reconstruction/injection/judgment.rs", "判定する", "注入の観測"),

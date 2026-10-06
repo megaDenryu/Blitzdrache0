@@ -7,13 +7,22 @@ version.workspace = true
 workspace = true
 
 [dependencies]
+blitz_appearance = { path = "../blitz_appearance" }
+blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
+blitz_display = { path = "../blitz_display" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_game = { path = "../blitz_game" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+blitz_shader_spirv = { path = "../blitz_shader_spirv" }
 blitz_sim = { path = "../blitz_sim" }
 winit = { workspace = true }
-raw-window-handle = { workspace = true }
 thiserror = { workspace = true }
 egui = { workspace = true }
-egui-winit = { workspace = true }
+
+# 試験の部品は、アプリのゲーム画面の基準値の試験が表示の据え付けの固定入力と成果の指紋を使うために、試験のビルドでだけ有効にする。
+# 変換の試験の材料は、変換の結果を台帳へ入れるアプリの試験が検査用のシーンと写す材料を使うために、試験のビルドでだけ有効にする。
+[dev-dependencies]
+blitz_display = { path = "../blitz_display", features = ["試験の部品"] }
+blitz_scene_conversion = { path = "../blitz_scene_conversion", features = ["変換の試験の材料"] }

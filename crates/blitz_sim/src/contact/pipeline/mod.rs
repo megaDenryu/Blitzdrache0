@@ -11,7 +11,6 @@ mod pipeline_def;
 mod pipeline_error;
 mod pipeline_handover;
 mod pipeline_history;
-mod pipeline_policy;
 mod pipeline_solve_body;
 mod pipeline_solve_static;
 mod pipeline_solver;
@@ -30,6 +29,8 @@ mod substep_placement;
 mod substep_predict;
 mod substep_rest_judgment;
 mod tentative_multipliers;
+#[path = "接触の品質と時間の構成値の定義.rs"]
+mod 接触の品質と時間の構成値の定義;
 
 #[cfg(test)]
 mod contact_test_pipeline_scene;
@@ -99,6 +100,6 @@ mod transition_history_probe;
 pub use pipeline_def::剛体の接触の一刻みの工程;
 pub use pipeline_error::接触の工程エラー;
 pub use pipeline_history::接触履歴の保持;
-pub use pipeline_policy::接触の品質と時間の構成値;
 pub use pipeline_solver::接触の解法ソルバー;
 pub use pipeline_space::接触の空間と世界;
+pub use 接触の品質と時間の構成値の定義::接触の品質と時間の構成値;

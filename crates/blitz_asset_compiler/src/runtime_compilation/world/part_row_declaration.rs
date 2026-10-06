@@ -15,7 +15,7 @@ use blitz_engine::アセットID;
 use super::super::archetype_identity::原型の識別;
 use super::super::catalog::アセット定義;
 use super::assembly_rule_choice::部品の組み立て規則の種類;
-use super::definition_kind::外部ソース専用定義;
+use super::definition_kind::ソース専用定義;
 
 /// 部品で組んだ並び1つの宣言。何の部品で何件をどの規則で組むかを1つの値で持つ。
 /// `ソース種別`を`Copy`のまま保つため、部品を静的な並びで指す。
@@ -39,7 +39,7 @@ impl 部品で組んだ並びの宣言 {
 
 /// 部品の原型のアセット定義一覧。部品は並びが素材として読むだけであり、実行時形式は作らない。
 pub(super) fn 部品のアセット定義一覧を作る(部品一覧: &[原型の識別]) -> Vec<アセット定義> {
-    部品一覧.iter().map(|識別| 外部ソース専用定義(識別.安定id(), 識別.ソース相対パス())).collect()
+    部品一覧.iter().map(|識別| ソース専用定義(識別.安定id(), 識別.ソース相対パス())).collect()
 }
 
 /// 宣言が持つ安定IDの文字列を検証済みのアセットIDへ写し、規則と件数を添えて指定を組む。

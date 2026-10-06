@@ -6,7 +6,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use crate::common::{初期の格子のjson, 外部アセットの置き場があるか, 試験の建物定義の識別子};
+use crate::common::{初期の格子のjson, 試験の建物定義の識別子, 部品のソースルート};
 use editor_server::建物の格子;
 
 fn 書き込めないカタログのファイルを構える(一時: &crate::common::一時プロジェクト) -> blitz_asset_compiler::建物外形カタログのファイル {
@@ -17,13 +17,9 @@ fn 書き込めないカタログのファイルを構える(一時: &crate::com
 
 #[test]
 fn カタログを書けなかった保存は台帳を汚さない() {
-    if !外部アセットの置き場があるか() {
-        println!("外部アセットの置き場が無いため、書き込み失敗の反証をスキップする");
-        return;
-    }
     let 一時 = crate::common::一時プロジェクト::生成する("building_grid_write_failure");
     let ファイル = 書き込めないカタログのファイルを構える(&一時);
-    let mut 保存係 = editor_server::建物の格子の保存係::起動時の材料から生成する(&一時.プロジェクトルート(), ファイル, crate::common::建物外形カタログを作る()).unwrap();
+    let mut 保存係 = editor_server::建物の格子の保存係::起動時の材料から生成する(&一時.プロジェクトルート(), 部品のソースルート(), ファイル, crate::common::建物外形カタログを作る()).unwrap();
     let 格子: 建物の格子 = serde_json::from_value(初期の格子のjson()).unwrap();
 
     let 結果 = 保存係.検査して保存する(&格子);

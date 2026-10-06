@@ -7,10 +7,9 @@
 //! 注意: 呼び出し元はこの工程をポストプロセスの処理位置の先頭へ置く。後ろへ置くと、光のにじみと自動露出の集計が
 //! 再構成前の色を読む(`参照: _doc/設計/時間再構成.md`「判断d: 時間再構成パスの挿入位置」)。
 
-use ash::vk;
-
 use super::super::super::temporal_reconstruction_pass;
 use super::super::base_images::基本画像ハンドル;
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph;
 use crate::vulkan::temporal_reconstruction::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力, 時間再構成描画入力};
 
@@ -22,7 +21,7 @@ pub(in crate::vulkan::frame::record::graph_build) fn 時間再構成を積む<'a
     基本: &基本画像ハンドル,
     入力: Option<&'a 時間再構成描画入力>,
     合成入力: Option<合成入力の注入入力>,
-    寸法: vk::Extent2D,
+    寸法: シーンの描画寸法,
 ) {
     match (入力, &基本.時間再構成) {
         (Some(入力), Some(登録)) => {

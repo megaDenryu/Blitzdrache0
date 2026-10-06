@@ -3,7 +3,8 @@
 //! この入口が担うのは起動引数の受け取りだけであり、焼く工程は`compilation`の実行時アセットのコンパイルが持つ。
 
 mod arguments;
-mod texture_policy_argument;
+#[path = "テクスチャ格納の方式の引数.rs"]
+mod テクスチャ格納の方式の引数;
 
 use blitz_asset_compiler::実行時アセットのコンパイル;
 

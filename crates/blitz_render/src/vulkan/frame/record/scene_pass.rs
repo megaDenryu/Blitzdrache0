@@ -4,6 +4,7 @@
 use ash::vk;
 
 use super::pass_names;
+use crate::extent::シーンの描画寸法;
 use crate::visible_instance_selection::可視パス;
 use crate::vulkan::command_sink::GPU命令の積み先;
 use crate::vulkan::frame::{draw_commands, shared_set_bind, ジオメトリ入力, 共有セット束縛, 布描画入力};
@@ -31,8 +32,9 @@ pub(super) fn シーン描画パスを宣言する<'a>(
     ジオメトリ一覧: &'a [ジオメトリ入力],
     共有: 共有セット束縛<'a>,
     クラスタの読み: [バッファハンドル; 2],
-    寸法: vk::Extent2D,
+    寸法: シーンの描画寸法,
 ) -> パス宣言<'a> {
+    let 寸法 = 寸法.vulkanの範囲へ写す();
     // スキン付きシーンでは頂点バッファがスキニングパスの出力のため、依存を読み宣言で表す(判断44)。
     // 布があれば布頂点(布頂点生成パスの出力)への依存も同様に宣言する(判断54)。
     let mut 読みバッファ一覧ローカル = スキン済み頂点.map_or(Vec::new(), |ハンドル| vec![(ハンドル, バッファ用途::頂点読み)]);

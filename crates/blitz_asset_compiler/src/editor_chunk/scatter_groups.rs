@@ -17,13 +17,12 @@ use self::archetype_choice::植生定義の識別子から焼く原型を引く;
 use super::identifier_seed::配置識別子から混合の種を作る;
 use super::source::散布の群ソース;
 use crate::error::アセットコンパイルエラー;
-use crate::height_grid::高さ格子;
 use crate::placed_instance_count::置いた個体の数;
 use crate::placement::deterministic_value::{用途, 零以上一未満};
 use crate::placement::{大きさの範囲, 天頂まわりの回転を作る};
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::terrain::ground_height;
 use crate::vegetation::group_object;
+use blitz_terrain_bake::高さ格子;
 
 /// 散布の群一覧を焼いた結果。
 pub(super) struct 焼いた散布の群一覧 {
@@ -69,7 +68,7 @@ fn 配置列を作る(群ソース: &散布の群ソース, 格子: &高さ格�
     for 個体 in &群ソース.個体一覧 {
         let 東 = 個体.チャンク原点からの東メートル;
         let 南 = 個体.チャンク原点からの南メートル;
-        let 高さ = ground_height::地表高さを求める(格子, 東, 南)?;
+        let 高さ = 格子.地表高さを求める(東, 南)?;
         let 種 = 配置識別子から混合の種を作る(個体.配置識別子.文字列());
         let 角度 = 零以上一未満(種, 0, 用途::向き) * std::f32::consts::TAU;
         let 倍率 = 大きさの範囲.零以上一未満の値から求める(零以上一未満(種, 0, 用途::大きさ));

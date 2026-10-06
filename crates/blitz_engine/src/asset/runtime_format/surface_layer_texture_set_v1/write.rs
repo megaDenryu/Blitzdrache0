@@ -9,7 +9,7 @@ use super::super::アセット実行時形式エラー;
 use crate::surface_layer_textures::地表層テクスチャ集;
 
 pub(super) fn 地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセット実行時形式エラー> {
-    let mut 出力 = 書込先::新規();
+    let mut 出力 = 書込先::生成する();
     出力.件数(テクスチャ集.材質ごとのタイル().len())?;
     for タイル in テクスチャ集.材質ごとのタイル() {
         let 材質名 = タイル.材質名().文字列().as_bytes();

@@ -5,7 +5,6 @@
 
 mod frame_select;
 mod judgment_range;
-mod registration;
 mod registry;
 mod settings;
 mod tray;
@@ -15,7 +14,7 @@ use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
 
 use crate::error::起動エラー;
-pub(crate) use registration::群可視材料の登録;
+use blitz_scene_conversion::群可視材料の登録;
 pub(in crate::app) use settings::選別のつまみ;
 pub(super) use tray::可視選択受け皿;
 pub(crate) use tray::選別の計器;
@@ -51,7 +50,7 @@ impl 可視判定配線 {
 
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。カメラ視錐台と距離区分ごとの直方体はすべてカメラ相対フレームで導く(`judgment_range`)。
     pub(super) fn 判定する(&mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置) -> Result<(), 起動エラー> {
-        let 判定範囲 = judgment_range::組み立てる(ビュー射影, ライティング, カメラ大域原点)?;
+        let 判定範囲 = judgment_range::判定範囲の組を組み立てる(ビュー射影, ライティング, カメラ大域原点)?;
         self.受け皿.空にする();
         self.受け皿.解像度密度を据える(判定範囲.解像度密度);
         let 計数 = frame_select::一フレーム分を選ぶ(&mut frame_select::選択の条件 {

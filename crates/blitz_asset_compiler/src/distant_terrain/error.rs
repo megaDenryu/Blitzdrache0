@@ -2,8 +2,8 @@
 
 #[derive(Debug, thiserror::Error)]
 pub enum 遠景コンパイルエラー {
-    #[error("高さ格子の読み出しに失敗した: {0}")]
-    高さ格子(#[from] crate::height_grid::高さ格子エラー),
+    #[error("高さ格子ファイルを読めなかった: {0}")]
+    高さ格子ファイル(#[from] crate::height_grid::高さ格子ファイルの読み込みエラー),
     #[error("高さ場の組み立てに失敗した: {0}")]
     高さ場(#[from] crate::height_field::高さ場コンパイルエラー),
     #[error("高さ場の参照に失敗した: {0}")]

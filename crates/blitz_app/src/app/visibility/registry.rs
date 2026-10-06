@@ -4,7 +4,7 @@
 
 use blitz_render::描画束ID;
 
-use super::registration::群可視材料の登録;
+use blitz_scene_conversion::群可視材料の登録;
 
 #[derive(Default)]
 pub(super) struct 群可視材料台帳 {

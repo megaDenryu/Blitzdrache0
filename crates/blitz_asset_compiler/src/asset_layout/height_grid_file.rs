@@ -8,7 +8,8 @@ use std::path::PathBuf;
 
 use super::error::アセット配置エラー;
 use crate::generation_ledger::{内容ハッシュ, 生成台帳エラー};
-use crate::height_grid::{高さ格子, 高さ格子を読み込む, 高さ格子エラー};
+use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みエラー};
+use blitz_terrain_bake::高さ格子;
 
 #[repr(transparent)]
 pub struct 高さ格子のファイル(PathBuf);
@@ -27,7 +28,7 @@ impl 高さ格子のファイル {
         内容ハッシュ::ファイルがあれば中身から求める(&self.0)
     }
 
-    pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子エラー> {
+    pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みエラー> {
         高さ格子を読み込む(&self.0)
     }
 

@@ -15,11 +15,8 @@ pub(super) struct 段別資源 {
     pub(super) 粒子: Option<vulkan::particles::粒子リソース一式>,
     pub(super) gpu計測: Option<vulkan::gpu_timing::パス別GPU計測>,
     pub(super) ui一式: vulkan::ui::UIリソース一式,
-    pub(super) ポスト処理: Option<vulkan::post_process::ポスト処理一式>,
-    pub(super) スキニング: Option<vulkan::skinning::スキニング一式>,
-    pub(super) 布: Option<vulkan::cloth::布一式>,
-    pub(super) 局所可視性: vulkan::local_visibility::局所可視性一式,
-    pub(super) 時間再構成: vulkan::temporal_reconstruction::時間再構成一式,
+    pub(super) スキンと布: crate::renderer::描画対象に付けたスキンと布,
+    pub(super) シーンの描画寸法の中間画像: crate::renderer::シーンの描画寸法の中間画像,
 }
 
 pub(super) fn 段別資源をフレーム資源へ束ねる(段別: 段別資源) -> フレーム資源 {
@@ -38,10 +35,7 @@ pub(super) fn 段別資源をフレーム資源へ束ねる(段別: 段別資源
         粒子: 段別.粒子,
         gpu計測: 段別.gpu計測,
         ui一式: 段別.ui一式,
-        スキニング: 段別.スキニング,
-        布: 段別.布,
-        ポスト処理: 段別.ポスト処理,
-        局所可視性: 段別.局所可視性,
-        時間再構成: 段別.時間再構成,
+        スキンと布: 段別.スキンと布,
+        シーンの描画寸法の中間画像: 段別.シーンの描画寸法の中間画像,
     }
 }
