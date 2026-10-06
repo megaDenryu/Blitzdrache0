@@ -45,7 +45,7 @@ impl ライセンス表示の作り手 {
         std::fs::create_dir_all(&置き場所).map_err(|誤り| インストーラーの組み立てのエラー::置き場所を作れなかった { パス: 置き場所.clone(), 誤り })?;
         let 書き出す先 = 出力先.ライセンス表示のファイル();
         println!("> cargo about generate (書き出す先: {})", 書き出す先.display());
-        let 結果 = self.cargo_aboutを走らせる(クレート.マニフェスト(), &書き出す先)?;
+        let 結果 = self.cargo_aboutを走らせる(クレート.クレートのマニフェストのパス(), &書き出す先)?;
         let 警告 = ライセンス表示の生成の警告::標準エラーから読む(&結果.stderr);
         if !結果.status.success() {
             return Err(インストーラーの組み立てのエラー::ライセンス表示の生成が失敗した {
@@ -57,13 +57,13 @@ impl ライセンス表示の作り手 {
         Ok(作ったライセンス表示(書き出す先))
     }
 
-    fn cargo_aboutを走らせる(&self, マニフェスト: &Path, 書き出す先: &Path) -> Result<std::process::Output, インストーラーの組み立てのエラー> {
+    fn cargo_aboutを走らせる(&self, クレートのマニフェストのパス: &Path, 書き出す先: &Path) -> Result<std::process::Output, インストーラーの組み立てのエラー> {
         self.リポジトリルート
             .根で起動するcargoの命令()
             .args(["about", "generate", "-c"])
             .arg(self.設定の置き場.join(設定のファイル名))
             .arg("-m")
-            .arg(マニフェスト)
+            .arg(クレートのマニフェストのパス)
             .arg("-o")
             .arg(書き出す先)
             .arg(self.設定の置き場.join(雛形のファイル名))

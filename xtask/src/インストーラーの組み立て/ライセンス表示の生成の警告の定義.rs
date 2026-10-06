@@ -7,7 +7,7 @@ use super::インストーラーの組み立てのエラーの定義::インス�
 use super::ワークスペースのクレート名の一覧の定義::ワークスペースのクレート名の一覧;
 
 /// cargo-about がライセンスを決められなかったクレートを知らせる警告の文言。この後に `'<名前> <版>'` が続く。
-const 決められなかった印: &str = "unable to synthesize license expression for '";
+const 決められなかった警告の見出し: &str = "unable to synthesize license expression for '";
 
 pub(super) struct ライセンス表示の生成の警告(String);
 
@@ -28,7 +28,7 @@ impl ライセンス表示の生成の警告 {
 
     /// 警告の行から、ライセンスを決められなかったクレートの名前を取り出す。
     fn 決められなかったクレートの名前(&self) -> impl Iterator<Item = &str> {
-        self.0.lines().filter_map(|行| 行.split_once(決められなかった印)).filter_map(|(_, 残り)| 残り.split(' ').next())
+        self.0.lines().filter_map(|行| 行.split_once(決められなかった警告の見出し)).filter_map(|(_, 残り)| 残り.split(' ').next())
     }
 
     /// 生成が失敗したときにエラーへ載せる、標準エラーの全文。

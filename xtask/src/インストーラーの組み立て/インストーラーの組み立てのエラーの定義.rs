@@ -9,7 +9,7 @@ use std::process::ExitStatus;
 #[derive(Debug)]
 pub(crate) enum インストーラーの組み立てのエラー {
     リポジトリルートを求められなかった { 誤り: std::io::Error },
-    エディターの実行ファイルのクレートが無い { クレート名: &'static str, 探したマニフェスト: PathBuf },
+    エディターの実行ファイルのクレートが無い { クレート名: &'static str, 探したマニフェストのパス: PathBuf },
     InnoSetupのコンパイラが無い,
     ライセンス表示を作る道具が無い,
     ワークスペースのクレートを読めなかった { パス: PathBuf, 誤り: std::io::Error },
@@ -30,10 +30,12 @@ impl std::fmt::Display for インストーラーの組み立てのエラー {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::リポジトリルートを求められなかった { 誤り } => write!(書き手, "リポジトリのルートの絶対パスを求められなかった: {誤り}"),
-            Self::エディターの実行ファイルのクレートが無い { クレート名, 探したマニフェスト } => write!(
+            Self::エディターの実行ファイルのクレートが無い {
+                クレート名, 探したマニフェストのパス
+            } => write!(
                 書き手,
                 "エディターの実行ファイルのクレート {クレート名} が無い({} が見つからない)。インストーラーが組む対象がまだ作られていない",
-                探したマニフェスト.display()
+                探したマニフェストのパス.display()
             ),
             Self::InnoSetupのコンパイラが無い => write!(書き手, "Inno Setup 6 のコンパイラ(ISCC.exe)が PATH にも既定のインストール先にも無い。`winget install JRSoftware.InnoSetup` で入れてから実行し直す"),
             Self::ライセンス表示を作る道具が無い => write!(書き手, "第三者のライセンス表示を作る cargo-about が無い。`cargo install cargo-about --locked --features cli` で入れてから実行し直す"),

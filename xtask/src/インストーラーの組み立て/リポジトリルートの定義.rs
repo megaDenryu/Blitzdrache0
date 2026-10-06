@@ -32,7 +32,7 @@ impl リポジトリルート {
     }
 
     /// クレートの置き場の下の、名前1つのクレートのパッケージの宣言。
-    pub(super) fn クレートのマニフェスト(&self, クレート名: &str) -> PathBuf {
+    pub(super) fn クレートのマニフェストのパス(&self, クレート名: &str) -> PathBuf {
         self.クレートの置き場().join(クレート名).join(パッケージ宣言のファイル名)
     }
 
@@ -40,8 +40,8 @@ impl リポジトリルート {
         self.0.join(インストーラーの材料の置き場の名前)
     }
 
-    /// 相対のパスをこの根から解く。絶対のパスはそのまま返す。cargo を根で起動するため、cargo が解く場所と同じになる。
-    pub(super) fn 根から解く(&self, パス: PathBuf) -> PathBuf {
+    /// 相対のパスをこの根からの絶対パスにする。絶対のパスはそのまま返す。cargo を根で起動するため、cargo が解く場所と同じになる。
+    pub(super) fn 根からの絶対パスにする(&self, パス: PathBuf) -> PathBuf {
         if パス.is_absolute() { パス } else { self.0.join(パス) }
     }
 

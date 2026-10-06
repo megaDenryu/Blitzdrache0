@@ -15,7 +15,7 @@ const コンパイラのファイル名: &str = "ISCC.exe";
 /// エディターのインストーラーの定義ファイルの名前。インストーラーの材料の置き場の直下にある。
 const 定義ファイルの名前: &str = "blitz_editor.iss";
 /// 探すときに試す、Inno Setup 6 の既定のインストール先。全利用者向けに入れると前の2つ、利用者ごとに入れる(winget の既定)と最後の1つに入る。
-const 入れた先の環境変数: [インストール先の候補; 3] = [
+const 既定のインストール先の候補: [インストール先の候補; 3] = [
     インストール先の候補 {
         上のフォルダの環境変数: "ProgramFiles(x86)",
         下のフォルダ: "Inno Setup 6",
@@ -53,9 +53,9 @@ impl InnoSetupのコンパイラ {
     /// PATH、Inno Setup 6 の既定のインストール先の順に ISCC.exe を探す。見つからなければ入れる手順を持つエラーを返す。
     pub(super) fn 探す(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
         let 検索パス = std::env::var_os("PATH").unwrap_or_default();
-        let 既定の入れた先 = 入れた先の環境変数.iter().filter_map(インストール先の候補::環境から決める);
+        let 既定のインストール先 = 既定のインストール先の候補.iter().filter_map(インストール先の候補::環境から決める);
         let コンパイラ = std::env::split_paths(&検索パス)
-            .chain(既定の入れた先)
+            .chain(既定のインストール先)
             .map(|フォルダ| フォルダ.join(コンパイラのファイル名))
             .find(|候補| 候補.is_file())
             .ok_or(インストーラーの組み立てのエラー::InnoSetupのコンパイラが無い)?;
