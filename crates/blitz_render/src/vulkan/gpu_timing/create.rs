@@ -9,6 +9,7 @@ use super::composite_interval::合成区間の宣言;
 use super::frame_samples::フレーム別の記録;
 use super::query_pool;
 use super::パス別GPU計測;
+use super::読み取り待ちのクエリ対応表の定義::読み取り待ちのクエリ対応表;
 use crate::error::レンダラーエラー;
 
 impl パス別GPU計測 {
@@ -22,7 +23,7 @@ impl パス別GPU計測 {
         Ok(Some(Self {
             プール一覧,
             タイムスタンプ周期ns,
-            直近マッピング一覧: std::array::from_fn(|_| Vec::new()),
+            読み取り待ちの対応表: 読み取り待ちのクエリ対応表::空で作る(),
             合成区間一覧,
             窓表: HashMap::new(),
             フレーム別: フレーム別の記録::生成する(),
