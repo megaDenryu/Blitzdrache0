@@ -59,10 +59,10 @@ impl<文書: 編集できる文書 + 保存できる文書> 文書の開閉<文�
         if let ControlFlow::Break(結果) = self.未保存なら確かめる() {
             return 結果;
         }
-        let Some(保存先) = self.選び方.新しく作る保存先を選ぶ(self.拡張子) else {
+        let Some(保存先) = self.選び方.新しく作る保存先を選ぶ(&self.拡張子) else {
             return 文書の操作の結果::何も変えなかった;
         };
-        let 開いた = 開いた編集文書::新しい文書を開く(新しい文書, 保存先.拡張子を補った保存先(self.拡張子), self.上限, &mut self.発行元);
+        let 開いた = 開いた編集文書::新しい文書を開く(新しい文書, 保存先.拡張子を補った保存先(&self.拡張子), self.上限, &mut self.発行元);
         self.開いている文書 = Some(開いた);
         文書の操作の結果::文書を開いた
     }
@@ -72,7 +72,7 @@ impl<文書: 編集できる文書 + 保存できる文書> 文書の開閉<文�
         if let ControlFlow::Break(結果) = self.未保存なら確かめる() {
             return 結果;
         }
-        let Some(保存先) = self.選び方.開く保存先を選ぶ(self.拡張子) else {
+        let Some(保存先) = self.選び方.開く保存先を選ぶ(&self.拡張子) else {
             return 文書の操作の結果::何も変えなかった;
         };
         match 開いた編集文書::保存先から開く(保存先.clone(), self.上限, &mut self.発行元) {

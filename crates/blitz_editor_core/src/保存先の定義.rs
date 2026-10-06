@@ -46,7 +46,7 @@ impl 保存先 {
     }
 
     /// ファイルの名前が拡張子で終わっていなければ、点と拡張子を後ろへ足した保存先を返す。別の拡張子が付いていても置き換えず、後ろへ足す。
-    pub fn 拡張子を補った保存先(self, 拡張子: 文書の拡張子) -> Self {
+    pub fn 拡張子を補った保存先(self, 拡張子: &文書の拡張子) -> Self {
         if self.パス.extension().is_some_and(|今の拡張子| 今の拡張子 == 拡張子.点を除いた表記()) {
             return self;
         }
@@ -104,11 +104,10 @@ mod tests {
     use super::保存先;
     use crate::文書の拡張子;
 
-    const 試験の拡張子: 文書の拡張子 = 文書の拡張子::生成する("blitzchunk");
-
     #[test]
     fn 拡張子の無い名前には拡張子を足し同じ拡張子の名前はそのままにし別の拡張子の名前には後ろへ足す() {
-        let 補う = |名前: &str| 保存先::生成する(PathBuf::from(名前)).拡張子を補った保存先(試験の拡張子).ファイルの名前の表記();
+        let 試験の拡張子 = 文書の拡張子::生成する("blitzchunk");
+        let 補う = |名前: &str| 保存先::生成する(PathBuf::from(名前)).拡張子を補った保存先(&試験の拡張子).ファイルの名前の表記();
         assert_eq!(補う("丘"), "丘.blitzchunk");
         assert_eq!(補う("丘.blitzchunk"), "丘.blitzchunk");
         assert_eq!(補う("丘.txt"), "丘.txt.blitzchunk");
