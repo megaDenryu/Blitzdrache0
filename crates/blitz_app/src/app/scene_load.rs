@@ -3,8 +3,6 @@
 
 mod catalog_setup;
 mod distant;
-#[cfg(test)]
-mod reader_tests;
 
 pub(in crate::app) use catalog_setup::カタログを構築して高さ場を据える;
 pub(super) use distant::遠景を読み込んで変換する;

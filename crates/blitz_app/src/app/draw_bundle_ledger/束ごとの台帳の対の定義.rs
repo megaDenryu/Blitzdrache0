@@ -12,10 +12,9 @@ mod 預けた受け皿の定義;
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
 
-use crate::app::primitive_draw_item_registry::プリミティブ描画項目台帳;
 use crate::app::visibility::{可視判定配線, 選別のつまみ};
 use crate::error::起動エラー;
-use blitz_scene_conversion::束の登録一式;
+use blitz_scene_conversion::{プリミティブ描画項目台帳, 束の登録一式};
 
 pub(crate) use 描画束の終了時の観測の定義::描画束の終了時の観測;
 pub(in crate::app) use 預けた受け皿の定義::預けた受け皿;
