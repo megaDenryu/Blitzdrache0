@@ -21,7 +21,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_shader_spirv` / `blitz_sim`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -33,6 +33,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_chunk_editing_core` | チャンク編集の道具のコア(ネイティブ版エディターの層5のうち画面を持たない側)の最小の縦切り。チャンク1つの高さ場の編集文書・盛る筆の造成のコマンド・筆の動きの見込み・保存の形。チャンク座標を自分の型で持つ | unsafe禁止。blitz_design・blitz_editor_core・blitz_math・thiserror 以外に依存しない。blitz_engine と画面と描画を推移的にも知らない |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
+| `crates/blitz_display` | 表示の据え付け(裁定待ちの語)。1つのウインドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
 | `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集文書の開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_atomic_file_write・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
@@ -128,9 +129,9 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: 即時モードUIライブラリ（egui）と winit イベント統合（egui-winit）
 - メリット: 計測表示・デバッグ操作のUIを数行で作れる。Rustの開発用UIの事実上の標準
 - デメリット: 見た目・レイアウトの自由度は低い（開発用途では問題にならない）
-- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**依存は blitz_app のみに閉じ、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_app（配線層）が行う
+- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有する表示の据え付けのクレート blitz_display に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display の表示の据え付けが行う
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
-- 差し替えコスト: 低。blitz_app の変換層のみ
+- 差し替えコスト: 低。blitz_display の表示の据え付けの変換層のみ
 
 ### thiserror — 型付きエラー定義
 - 何か: エラー enum に Display / Error 実装を導出する proc-macro。作者は dtolnay（serde / syn の作者。Rust で最も信頼される保守者の一人）

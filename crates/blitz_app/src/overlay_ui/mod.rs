@@ -1,5 +1,5 @@
 //! 画面へ重ねるUI(egui)のゲームの側(判断31〜34)。ゲームの画面と開発パネルの中身・表示の有無・フレーム時間を持つ。
-//! eguiとwinitの統合とUI描画データへの変換は表示の据え付け(`crate::表示の据え付けの定義`)が持ち、blitz_renderは自前のUI描画語彙のみを知る(判断32)。
+//! eguiとwinitの統合とUI描画データへの変換は表示の据え付け(`blitz_display::表示の据え付けの定義`)が持ち、blitz_renderは自前のUI描画語彙のみを知る(判断32)。
 //! 重ねる中身は開発パネルが`panel`にある。開発パネルはF3で表示を切り替え、既定は非表示、`--dev-ui`で起動時から表示する。
 //! 重ねるものが1つも無いフレームはeguiを一切実行しない。
 
@@ -25,7 +25,7 @@ pub(crate) use overlay_content::{画面へ重ねる内容, 開発パネルの表
 pub(crate) use 表示設定の定義::表示設定;
 pub(crate) use 表示設定の操作の定義::表示設定の操作;
 
-use crate::表示の据え付けの定義::UI入力の扱い;
+use blitz_display::表示の据え付けの定義::UI入力の扱い;
 use frame_time::フレーム時間計測;
 
 pub(crate) struct 画面へ重ねるUI {

@@ -11,7 +11,7 @@ use super::super::scene_load;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
-use crate::表示の据え付けの定義::表示の据え付け;
+use blitz_display::表示の据え付けの定義::表示の据え付け;
 
 // 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。
 pub(in crate::app) struct 読み込む世界の材料<'材料> {

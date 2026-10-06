@@ -188,7 +188,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_appearance",
  "blitz_atomic_file_write",
- "blitz_design",
+ "blitz_display",
  "blitz_engine",
  "blitz_game",
  "blitz_math",
@@ -196,7 +196,6 @@ dependencies = [
  "blitz_shader_spirv",
  "blitz_sim",
  "egui",
- "egui-winit",
  "thiserror 2.0.19",
  "winit",
 ]
@@ -268,6 +267,19 @@ name = "blitz_design_verification"
 version = "0.1.0"
 dependencies = [
  "blitz_design",
+]
+
+[[package]]
+name = "blitz_display"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_render",
+ "blitz_shader_spirv",
+ "egui",
+ "egui-winit",
+ "thiserror 2.0.19",
+ "winit",
 ]
 
 [[package]]

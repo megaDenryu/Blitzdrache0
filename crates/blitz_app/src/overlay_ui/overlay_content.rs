@@ -8,7 +8,7 @@ use super::game_screen::ゲーム画面の表示内容;
 use super::stats::開発UI統計;
 use super::{game_screen, panel, ゲームの計器の面, 表示設定, 表示設定の操作};
 use crate::world_execution::contract::移動とカメラの計器;
-use crate::表示の据え付けの定義::{UIへ描く画面, 再描画の要求, 画面の応答};
+use blitz_display::表示の据え付けの定義::{UIへ描く画面, 再描画の要求, 画面の応答};
 
 // 開発パネルを表示するフレームだけ作る中身。統計・計器・編集用の表示設定は、パネルの表示と同時に生まれて同時に消える。
 pub(crate) struct 開発パネルの表示内容 {
