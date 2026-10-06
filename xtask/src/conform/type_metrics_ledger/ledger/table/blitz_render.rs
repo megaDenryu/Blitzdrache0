@@ -14,7 +14,7 @@ const 行一覧: [台帳の行; 26] = [
     台帳の行::構造体("cloth_material/material_input.rs", "布素材の材料", 0, 12, 0),
     台帳の行::構造体("cloth_shader_set.rs", "布シェーダー一式", 0, 15, 0),
     台帳の行::列挙("error/renderer_error.rs", "レンダラーエラー", 1, 27, 6),
-    台帳の行::構造体("frame_input.rs", "フレーム描画入力", 0, 18, 0),
+    台帳の行::構造体("frame_input.rs", "フレーム描画入力", 0, 17, 0),
     台帳の行::構造体("renderer/draw_stage_resources.rs", "描画段階資源", 7, 7, 20),
     台帳の行::構造体("renderer/generate/frame_resources.rs", "フレーム資源", 0, 16, 0),
     台帳の行::構造体("renderer/generate/generate_resources/bundle.rs", "段別資源", 0, 9, 0),
