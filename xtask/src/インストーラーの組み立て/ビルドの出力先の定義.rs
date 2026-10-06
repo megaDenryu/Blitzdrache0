@@ -4,6 +4,7 @@
 
 use std::path::PathBuf;
 
+use super::パッケージ名の定義::パッケージ名;
 use super::リポジトリルートの定義::リポジトリルート;
 use crate::verify::検証の出力ルート;
 
@@ -23,8 +24,8 @@ impl ビルドの出力先 {
     }
 
     /// release のビルドが作る、パッケージ名1つの実行ファイル。
-    pub(super) fn リリースの実行ファイル(&self, パッケージ名: &str) -> PathBuf {
-        self.0.join(リリースの成果物の場所).join(format!("{パッケージ名}{}", std::env::consts::EXE_SUFFIX))
+    pub(super) fn リリースの実行ファイル(&self, 名前: &パッケージ名) -> PathBuf {
+        self.0.join(リリースの成果物の場所).join(format!("{名前}{}", std::env::consts::EXE_SUFFIX))
     }
 
     /// 組み立てたインストーラー(setup.exe)と、その材料のライセンス表示を置くフォルダ。

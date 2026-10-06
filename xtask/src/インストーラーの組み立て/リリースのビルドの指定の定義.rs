@@ -1,51 +1,16 @@
 //! インストーラーへ入れる release のビルドに渡す rustc の指定。
 //! (1) C の実行時ライブラリを実行ファイルへ静的に取り込む。Visual C++ の再頒布パッケージ(vcruntime140.dll)が入っていない PC でも起動できるようにするためである。
-//! (2) 実行ファイルに埋まるソースのパス(panic の位置情報)から、ビルドした計算機の利用者のフォルダとリポジトリの置き場所を消す。
-//! 利用者の名前などの開発機の情報と、リポジトリの置き場所を、配る実行ファイルへ書き込まないためである(判断9)。
+//! (2) 実行ファイルに埋まるソースのパス(panic の位置情報)から、置き換えるフォルダを消す。置き換えの並びは置き換えるフォルダの型が決める。
 //! 参照: megaDenryu/ClipViewer の xtask/src/installer/release_flags.rs(同じ形の写しである)。
 
 use std::ffi::OsString;
-use std::path::PathBuf;
 
-use super::パスの置き換えの定義::{パスの置き換え, 置き換え後の表記};
-use super::リポジトリルートの定義::リポジトリルート;
+use super::置き換えるフォルダの定義::置き換えるフォルダ;
 
 /// rustc の指定を渡す環境変数。区切りに 0x1f を使うため、空白を含むパスもそのまま渡せる(RUSTFLAGS は空白で区切る)。
 pub(super) const 指定を渡す環境変数: &str = "CARGO_ENCODED_RUSTFLAGS";
 /// CARGO_ENCODED_RUSTFLAGS が指定どうしの区切りに使う文字。
 const 指定の区切り: &str = "\u{1f}";
-
-/// 置き換えるフォルダとは、ビルドした計算機の上で、実行ファイルへ埋めたくないフォルダの組のことである。
-pub(super) struct 置き換えるフォルダ {
-    利用者のフォルダ: Option<パスの置き換え>,
-    cargoのフォルダ: Option<パスの置き換え>,
-    リポジトリルート: リポジトリルート,
-}
-
-impl 置き換えるフォルダ {
-    /// 環境変数 USERPROFILE と CARGO_HOME から読む。
-    pub(super) fn 環境から読む(ルート: &リポジトリルート) -> Self {
-        let 環境のフォルダ = |変数: &str, 置き換え後| std::env::var_os(変数).map(|フォルダ| パスの置き換え::生成する(PathBuf::from(フォルダ), 置き換え後));
-        Self {
-            利用者のフォルダ: 環境のフォルダ("USERPROFILE", 置き換え後の表記::利用者のフォルダ),
-            cargoのフォルダ: 環境のフォルダ("CARGO_HOME", 置き換え後の表記::Cargoのフォルダ),
-            リポジトリルート: ルート.clone(),
-        }
-    }
-
-    /// 置き換えの並び。rustc は最後に一致した置き換えを使うため、広い範囲(利用者のフォルダ)を先に、狭い範囲(リポジトリのルート)を後に並べる。
-    /// リポジトリの1つ上のフォルダを置き換えるのは、隣のフォルダに置いた依存(手元の SengenEgui など)でビルドしたときにも開発機のパスを残さないためである。
-    /// ただしそのフォルダが利用者のフォルダか cargo のフォルダを含む(同じか上位の)ときは置き換えない。含むときに置き換えると、
-    /// 後に書いた置き換えが勝ち、`C:\Users\<名前>\.cargo` が `..\Users\<名前>\.cargo` になって利用者の名前が残るためである。
-    fn 置き換えの並び(self) -> Vec<パスの置き換え> {
-        let 私的なフォルダ: Vec<パスの置き換え> = [self.利用者のフォルダ, self.cargoのフォルダ].into_iter().flatten().collect();
-        let 一つ上 = self
-            .リポジトリルート
-            .一つ上のフォルダの置き換え()
-            .filter(|上| !私的なフォルダ.iter().any(|私的| 私的.元のフォルダが外側の元のフォルダの中にあるか(上)));
-        私的なフォルダ.into_iter().chain(一つ上).chain([self.リポジトリルート.根の置き換え()]).collect()
-    }
-}
 
 /// リリースのビルドの指定とは、release のビルドで rustc へ渡す指定の並びのことである。
 pub(super) struct リリースのビルドの指定(Vec<String>);
@@ -64,5 +29,26 @@ impl リリースのビルドの指定 {
 }
 
 #[cfg(test)]
-#[path = "リリースのビルドの指定の定義/リリースのビルドの指定の試験.rs"]
-mod リリースのビルドの指定の試験;
+mod tests {
+    use std::ffi::OsString;
+    use std::path::PathBuf;
+
+    use super::リリースのビルドの指定;
+    use crate::インストーラーの組み立て::リポジトリルートの定義::リポジトリルート;
+    use crate::インストーラーの組み立て::置き換えるフォルダの定義::置き換えるフォルダ;
+
+    #[test]
+    fn 指定は静的な実行時ライブラリを先頭に持ち空白を含むパスを0x1fで区切って渡す() {
+        let 環境変数の値 = |名前: &str| (名前 == "USERPROFILE").then(|| OsString::from(r"C:\Users\a b"));
+        let ルート = リポジトリルート::試験のために絶対パスから作る(PathBuf::from(r"C:\devs\Blitz drache"));
+        let 指定 = リリースのビルドの指定::生成する(置き換えるフォルダ::環境変数の値から作る(環境変数の値, &ルート));
+        let 期待 = [
+            "-C",
+            "target-feature=+crt-static",
+            r"--remap-path-prefix=C:\Users\a b=~",
+            r"--remap-path-prefix=C:\devs=..",
+            r"--remap-path-prefix=C:\devs\Blitz drache=.",
+        ];
+        assert_eq!(指定.環境変数へ渡す値().into_string().ok(), Some(期待.join("\u{1f}")));
+    }
+}

@@ -9,6 +9,7 @@ use std::process::Command;
 
 use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
 use super::パスの置き換えの定義::{パスの置き換え, 置き換え後の表記};
+use super::パッケージ名の定義::パッケージ名;
 use crate::conform::cargo_toml_parse::パッケージ宣言のファイル名;
 
 /// クレートが並ぶ置き場の名前。リポジトリルートの直下にある。
@@ -16,7 +17,6 @@ const クレートの置き場の名前: &str = "crates";
 /// インストーラーの定義とライセンス表示の設定を置く場所の名前。リポジトリルートの直下にある。
 const インストーラーの材料の置き場の名前: &str = "installer";
 
-#[derive(Clone)]
 pub(super) struct リポジトリルート(PathBuf);
 
 impl リポジトリルート {
@@ -32,8 +32,8 @@ impl リポジトリルート {
     }
 
     /// クレートの置き場の下の、名前1つのクレートのパッケージの宣言。
-    pub(super) fn クレートのマニフェストのパス(&self, クレート名: &str) -> PathBuf {
-        self.クレートの置き場().join(クレート名).join(パッケージ宣言のファイル名)
+    pub(super) fn クレートのマニフェストのパス(&self, クレート名: &パッケージ名) -> PathBuf {
+        self.クレートの置き場().join(Path::new(クレート名)).join(パッケージ宣言のファイル名)
     }
 
     pub(super) fn インストーラーの材料の置き場(&self) -> PathBuf {
