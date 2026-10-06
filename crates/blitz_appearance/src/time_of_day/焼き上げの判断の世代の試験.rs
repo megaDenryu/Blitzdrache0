@@ -11,7 +11,7 @@ use blitz_engine::sky::世界の空の宣言;
 use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_engine::カメラ;
 use blitz_math::大域ワールド位置;
-use blitz_render::ウィンドウ寸法;
+use blitz_render::シーンの描画寸法;
 
 use super::atmosphere_input::大気入力の材料;
 use super::時間帯と大気の定義::時間帯と大気;
@@ -25,7 +25,7 @@ fn 一回判定する(判定: &mut 焼き上げの判定) -> 焼き上げ入力�
     let 空 = 時間帯と大気::生成する(空と太陽, 既定時刻, None);
     let 視点 = 視点の履歴::記録なしで生成する().この描画の視点を求める(
         &カメラ::生成する(),
-        ウィンドウ寸法::生成する(1280, 720),
+        シーンの描画寸法::生成する(1280, 720),
         大域ワールド位置::原点(),
         時間再構成方式::使わない,
         画素内ずらしの列を選ぶ描画機会の番号::生成する(0),

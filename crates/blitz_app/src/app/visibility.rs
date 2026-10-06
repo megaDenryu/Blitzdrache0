@@ -14,7 +14,7 @@ use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
 
 use crate::error::起動エラー;
-use crate::描画の形式への変換の定義::群可視材料の登録;
+use blitz_scene_conversion::群可視材料の登録;
 pub(in crate::app) use settings::選別のつまみ;
 pub(super) use tray::可視選択受け皿;
 pub(crate) use tray::選別の計器;

@@ -36,7 +36,7 @@ pub(crate) use cloth_types::{布シャドウ描画入力, 布描画の外部資�
 pub(crate) use dispatch::{任意描画入力, 同期入力, 描画対象入力, 提示先};
 pub(crate) use draw_switch_tally::記録側切替計数;
 pub(crate) use environment::フレームの記録の実行環境;
-pub(crate) use images::{フレーム画像一式, 光のにじみ画像};
+pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
 pub(crate) use point_light_shadow_types::{点光源の影の描画発行, 点光源の影の束縛};
 pub(crate) use post_types::{光のにじみ描画入力, 明るさの圧縮描画入力};
 pub(crate) use record::{フレームの記録の材料, 記録の実績};

@@ -38,7 +38,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-mod aspect;
 mod atmosphere_medium;
 #[cfg(test)]
 mod atmosphere_medium_tests;

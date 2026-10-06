@@ -29,5 +29,5 @@ mod terrain_tests;
 mod vertex;
 
 pub use ground_material::地表の層の重ね合わせの材質を作る;
-pub use ground_object::{単位変換を作る, 地形の単色材質を作る, 高さ格子から地面の描画対象を作る};
+pub use ground_object::{地形の単色材質を作る, 高さ格子から地面の描画対象を作る};
 pub use lod_bake::段別メッシュを焼く;
