@@ -193,6 +193,7 @@ dependencies = [
  "blitz_game",
  "blitz_math",
  "blitz_render",
+ "blitz_scene_conversion",
  "blitz_shader_spirv",
  "blitz_sim",
  "egui",
@@ -345,6 +346,17 @@ dependencies = [
  "blitz_math",
  "glam",
  "raw-window-handle",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_scene_conversion"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_render",
  "thiserror 2.0.19",
 ]
 

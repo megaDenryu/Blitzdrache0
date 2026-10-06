@@ -5,7 +5,7 @@ use super::error::実行時アセット一式の反映エラー;
 use crate::app::streaming::{ストリーミングの有無, ストリーミング配線};
 use crate::hot_reload::公開済みの実行時アセット一式;
 use crate::world_execution::世界実行;
-use crate::描画の形式への変換の定義::地表の層のタイル一式;
+use blitz_scene_conversion::地表の層のタイル一式;
 
 pub(super) struct 検査を通った材料 {
     pub(super) 高さ場: crate::world_execution::contract::ゲーム用高さ場,

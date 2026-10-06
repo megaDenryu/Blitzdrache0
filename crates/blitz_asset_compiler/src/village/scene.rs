@@ -13,7 +13,6 @@ use crate::error::アセットコンパイルエラー;
 use crate::placed_instance_count::置いた個体の数;
 use crate::placement::{原型と置き方の指定, 配置の混合の通し番号};
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::vegetation::group_object;
 use blitz_terrain_bake::段別メッシュを焼く;
 use blitz_terrain_bake::高さ格子;
 
@@ -30,7 +29,7 @@ impl ソースアセットのコンパイル係<'_> {
         let 地面 = 描画対象データ::生成する(
             描画対象ID::生成する(地面の描画対象番号),
             所有チャンク,
-            group_object::恒等変換を作る(),
+            blitz_math::変換::原点と軸が一致する変換(),
             描画形状::地形LODメッシュ群(段別メッシュを焼く(格子)?),
             材質集合::単一材質から生成する(地面のマテリアルを作る()),
         );

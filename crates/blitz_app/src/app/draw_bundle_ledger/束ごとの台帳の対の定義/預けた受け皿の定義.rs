@@ -7,7 +7,7 @@
 
 use blitz_render::frame_input::プリミティブ発行受け皿;
 
-use super::描画束の台帳;
+use super::束ごとの台帳の対;
 use crate::app::visibility::可視選択受け皿;
 use crate::error::起動エラー;
 
@@ -27,7 +27,7 @@ impl 預けた受け皿 {
     }
 }
 
-impl 描画束の台帳 {
+impl 束ごとの台帳の対 {
     pub(in crate::app) fn 受け皿を預ける(&mut self) -> 預けた受け皿 {
         預けた受け皿 {
             可視選択: self.可視判定.受け皿を預ける(),

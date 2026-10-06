@@ -66,9 +66,9 @@ mod verification_plan;
 mod xpbd_solver_bench_request;
 #[cfg(test)]
 mod xpbd_solver_bench_request_tests;
-pub(crate) use crate::描画の形式への変換の定義::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use animation_blend::アニメーションのブレンド係数;
 pub(crate) use argument_error::起動引数エラー;
+pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use cloth_bending_compliance::布の曲げのコンプライアンス指定;
 pub(crate) use cloth_compliance::布のコンプライアンス指定;
 pub(crate) use cloth_reference_shape::参照比較の題材の形;

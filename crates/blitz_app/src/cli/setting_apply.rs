@@ -19,7 +19,7 @@ pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &
         "--scene" => 設定.シーン = value_args::scene引数を処理する(残り)?,
         "--game" => 設定.遊ぶゲーム = game_selection::遊ぶゲームの指定の引数を処理する(残り)?,
         "--asset-root" => 設定.アセットの置き場 = path_args::アセットルートの指定の引数を処理する(残り)?,
-        "--object-count" => 設定.描画対象の並べ方.件数 = Some(value_args::object_count引数を処理する(残り)?),
+        "--object-count" => 設定.描画対象の並べ方 = 設定.描画対象の並べ方.件数を置き換えた並べ方を返す(value_args::object_count引数を処理する(残り)?),
         "--dump-frame" | "--dump-hdr-frame" | "--dump-depth-frame" => value_args::フレームダンプ引数を反映する(&mut 設定.フレームダンプ先, 残り, 引数値)?,
         "--report-sky-pixel" => 設定.読み戻し検収.空の代表画素 = screen_pixel_args::report_sky_pixel引数を処理する(残り)?,
         "--auto-exposure-probe" => 設定.読み戻し検収.自動露出の探り色 = Some(auto_exposure_probe_args::引数を処理する(残り)?),

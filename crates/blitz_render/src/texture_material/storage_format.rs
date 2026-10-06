@@ -26,7 +26,7 @@ impl テクスチャ格納形式 {
     ///
     /// クレートの外へ公開するのは、この算術がCPU正本の写しであり、両者が同じ値を出すことを機械が検出できるようにするためである。
     /// 両クレートへ依存するのはコンポジションルート(blitz_app)だけであるため、突き合わせの検査をそこへ置くにはこの口が要る。
-    /// 参照: `crates/blitz_app/src/描画の形式への変換の定義/storage_byte_agreement_tests.rs`
+    /// 参照: `crates/blitz_scene_conversion/src/storage_byte_agreement_tests.rs`
     pub fn 縮小段の格納バイト数を求める(self, 段の幅: u32, 段の高さ: u32) -> u128 {
         match self {
             Self::RGBA8 => u128::from(段の幅) * u128::from(段の高さ) * RGBA8の1画素のバイト数,
