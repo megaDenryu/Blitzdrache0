@@ -22,7 +22,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_atomic_file_write` / `blitz_chunk_editing_core` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_engine` / `blitz_esca` / `blitz_game` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -36,6 +36,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。処理の役割: 工程。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_display` | 表示の据え付け(裁定待ちの語)。1つのウィンドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素の置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
+| `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今はウィンドウを開き、表示の据え付けにレンダラーとeguiを据えて、閉じられるまで待つだけである | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートだけである |
 | `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集文書の開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_atomic_file_write・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
 | `crates/blitz_esca` | ゲーム『Esca』のロジック層。旅行者の居場所・意図・出来事・歩行の規則と、地点と経路(区域・通り口・経路の開閉)と、旅の1刻みの組み立て | unsafe禁止。blitz_design と blitz_math と thiserror と graphite 以外に依存しない |
@@ -132,7 +133,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: 即時モードUIライブラリ（egui）と winit イベント統合（egui-winit）
 - メリット: 計測表示・デバッグ操作のUIを数行で作れる。Rustの開発用UIの事実上の標準
 - デメリット: 見た目・レイアウトの自由度は低い（開発用途では問題にならない）
-- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有する表示の据え付けのクレート blitz_display に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display の表示の据え付けが行う
+- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有する表示の据え付けのクレート blitz_display と、エディターの実行ファイル blitz_editor に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display の表示の据え付けが行う
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display の表示の据え付けの変換層のみ
 
@@ -242,6 +243,16 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てるDSLそのものであり、Blitzdrache0の中へ写す利益が無い
 - 差し替えコスト: 低〜中。使うのはゲームのロジック層（最初は`blitz_esca`）だけであり、ゲームエンジンの内側の基盤には積極的には適用しない（Issue #187 のオーナーの方針）
 - 制約: 依存の白リストは`blitz_esca`だけに許す
+
+### sengen_egui — エディターの画面を宣言的に組む（ネイティブ版エディターの手順(9)で採用）
+
+- 何か: eguiの上で、画面の構造を毎フレーム組み直す値（ノード）として宣言的に書くためのRustのライブラリ。操作は応答として集めて描画の後でまとめて状態へ適用し、装飾はスタイルの名前付き定数として構造から分ける。テーマの適用と、OSに入っている日本語フォントの設定も持つ。オーナーのリポジトリ（`megaDenryu/SengenEgui`）であり、crates.ioへは未公開のためgit依存として `rev` でコミットを固定して取り込む
+- メリット: 画面のコードが素のeguiを呼ばずに済み、画面の書き方がリポジトリをまたいで揃う。足りない部品はSengenEguiの側へ足して直せる（`_doc/設計/ネイティブ版エディター基盤.md`「判断7」）。依存はeguiだけであり、依存の木に増える外部のクレートは無い
+- デメリット: eguiのマイナー版をSengenEguiの版と揃え続ける必要がある。揃わないとeguiが2つ入り、型が合わずにビルドが落ちる。版を上げるときは、SengenEguiの側を先に上げてから、このリポジトリの egui と `rev` を同じコミットで上げる
+- 採用理由: ネイティブ版エディターの画面を、エンジンのウィンドウとVulkanの描画の上に宣言的に組むため（`_doc/設計/ゲーム制作アーキテクチャ.md` の判断8）。導入の手順は SengenEgui の `docs/他のリポジトリで使う.md` に従う
+- 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てる宣言的UIの部品集そのものであり、Blitzdrache0の中へ写す利益が無い
+- 差し替えコスト: 低〜中。使うのはエディターの実行ファイルと、これから作るエディター基盤の画面・道具の画面だけである。ゲームの実行ファイルと共有の層は知らない
+- 制約: 依存の白リストは`blitz_editor`だけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
 
 ## 候補ライブラリ（未採用。採用時に上記方針の審査を通す）
 
