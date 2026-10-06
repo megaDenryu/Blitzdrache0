@@ -61,7 +61,7 @@
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui はこの行と blitz_editor_view の行にだけ書く。
-//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design だけを知る。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
+//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアの文書を地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! ゲームの実行ファイルとゲームドメインの行に blitz_editor を書かないことが、ゲームがエディターを知らないことの強制である(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断1」「判断9」「判断10」)。
@@ -131,7 +131,18 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "egui-winit", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
         ],
     ),
-    ("blitz_editor_view", &["blitz_design", "blitz_display", "egui", "sengen_egui"]), // エディター基盤の画面(層4)。エンジンも見え方も地形もwinitもゲームドメインも知らない
+    (
+        "blitz_editor_view",
+        &[
+            "blitz_design",
+            "blitz_display",
+            "blitz_editor_core", // 文書の開閉が層3の開いた編集文書を持つ
+            "egui",
+            "rfd", // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
+            "sengen_egui",
+            "thiserror",
+        ],
+    ), // エディター基盤の画面(層4)。エンジンも見え方も地形もwinitもゲームドメインも知らない
     (
         "blitz_chunk_editing_view",
         &[
@@ -153,6 +164,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
+            "blitz_editor_core", // 開く文書の履歴の上限の件数と、画面の確かめの保存先を層3の型で作る
             "blitz_editor_view",
             "blitz_engine",
             "blitz_math",
