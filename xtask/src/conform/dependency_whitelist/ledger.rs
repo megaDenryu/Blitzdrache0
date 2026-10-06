@@ -149,6 +149,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         &[
             "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアの文書を絵へ変える(判断18)
             "blitz_design",
+            "blitz_display", // シーンビューの中の画素の位置を、表示の据え付けが公開する物理画素の実数で測る
             "blitz_editor_core", // 筆のドラッグが層3の開いた編集文書から見込みを始める
             "blitz_editor_view", // 筆の設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
