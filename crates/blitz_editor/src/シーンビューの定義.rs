@@ -23,7 +23,7 @@ mod シーンビューの見え方の定義;
 mod 描画項目と筆への受け渡し;
 
 use blitz_chunk_editing_core::チャンクの高さの文書;
-use blitz_chunk_editing_view::{レンダラーへ載せた地形, 焼く前のチャンクの地面, チャンクの地面を載せられない理由};
+use blitz_chunk_editing_view::{チャンクの地面を載せられない理由, レンダラーへ載せた地形, 焼く前のチャンクの地面};
 use blitz_editor_view::シーンビューの欄の直近の様子;
 use blitz_render::{UIだけの描画の結果, UI描画データ, ウィンドウ寸法, シーンを描く場所, シーンを描く矩形, レンダラー};
 

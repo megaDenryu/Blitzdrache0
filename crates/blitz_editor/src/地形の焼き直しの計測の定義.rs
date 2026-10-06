@@ -22,7 +22,7 @@ mod 計測が盛る丘の定義;
 
 use std::time::Instant;
 
-use blitz_chunk_editing_view::{焼く前のチャンクの地面, チャンクの地面を載せられない理由};
+use blitz_chunk_editing_view::{チャンクの地面を載せられない理由, 焼く前のチャンクの地面};
 use blitz_render::レンダラー;
 
 use crate::シーンビューの定義::シーンビュー;
