@@ -40,6 +40,8 @@ mod ウインドウのハンドルの元の定義;
 mod シーンの描画寸法の中間画像の定義;
 #[path = "描画対象に付けたスキンと布の定義.rs"]
 mod 描画対象に付けたスキンと布の定義;
+#[path = "読み戻す画像の種類の定義.rs"]
+mod 読み戻す画像の種類の定義;
 
 use crate::{frame_composition::フレーム構成, validation_counter::検証カウンタ, vulkan};
 
