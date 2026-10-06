@@ -6,20 +6,22 @@ use std::process::ExitCode;
 use crate::bake_building;
 use crate::contract_export;
 use crate::editor::{self, building_outline_catalog};
-use crate::インストーラーの組み立て::インストーラーの組み立て;
+use crate::インストーラーの組み立て::インストーラーの組み立ての材料;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
-        "editor" => Some(実行結果をコードへ変換する(editor::エディターサーバーを起動する(引数一覧))),
-        "building-outline-catalog" => Some(実行結果をコードへ変換する(building_outline_catalog::建物外形カタログを書き出す(引数一覧))),
+        "editor" => Some(実行結果を終了コードへ変換する(editor::エディターサーバーを起動する(引数一覧))),
+        "building-outline-catalog" => Some(実行結果を終了コードへ変換する(building_outline_catalog::建物外形カタログを書き出す(引数一覧))),
         "bake-building" => Some(bake_building::建物1棟を焼いて起動する(引数一覧)),
-        "contract-export" => Some(実行結果をコードへ変換する(contract_export::型契約を書き出す())),
-        "installer" => Some(実行結果をコードへ変換する(インストーラーの組み立て::材料と道具を確かめる().and_then(|組み立て| 組み立て.組み立てる()))),
+        "contract-export" => Some(実行結果を終了コードへ変換する(contract_export::型契約を書き出す())),
+        "installer" => Some(実行結果を終了コードへ変換する(
+            インストーラーの組み立ての材料::揃っていることを確かめる().and_then(|材料| 材料.インストーラーを組み立てる()),
+        )),
         _ => None,
     }
 }
 
-fn 実行結果をコードへ変換する<誤りの型: std::fmt::Display>(結果: Result<(), 誤りの型>) -> ExitCode {
+fn 実行結果を終了コードへ変換する<誤りの型: std::fmt::Display>(結果: Result<(), 誤りの型>) -> ExitCode {
     match 結果 {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
