@@ -23,6 +23,10 @@ impl 保存先と保存した時点 {
         }
     }
 
+    pub(crate) fn 保存先(&self) -> &保存先 {
+        &self.保存先
+    }
+
     pub(crate) fn 保存済みか(&self, 今の位置: 履歴の位置) -> bool {
         self.保存した時点.保存済みか(今の位置)
     }

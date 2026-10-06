@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use blitz_atomic_file_write::一時ファイル経由の書き込み;
 use blitz_design::{M不変データ, M値オブジェクト};
 
-use crate::{保存の内容, 入出力の向き};
+use crate::{保存の内容, 入出力の向き, 文書の拡張子};
 
 /// 保存先とは、開いた編集文書を書き込み、読み直すファイルの場所のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -38,6 +38,22 @@ impl 保存先 {
     /// 人へ見せるためのパスの表記。失敗の文がこのメソッドを通る。
     pub fn 表示用の表記(&self) -> std::path::Display<'_> {
         self.パス.display()
+    }
+
+    /// 人へ見せるための、ディレクトリを除いたファイルの名前の表記。ウィンドウの題名が文書名としてこのメソッドを通る。
+    pub fn ファイルの名前の表記(&self) -> String {
+        self.パス.file_name().map_or_else(|| self.パス.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
+    }
+
+    /// ファイルの名前が拡張子で終わっていなければ、点と拡張子を後ろへ足した保存先を返す。別の拡張子が付いていても置き換えず、後ろへ足す。
+    pub fn 拡張子を補った保存先(self, 拡張子: 文書の拡張子) -> Self {
+        if self.パス.extension().is_some_and(|今の拡張子| 今の拡張子 == 拡張子.点を除いた表記()) {
+            return self;
+        }
+        let mut パス = self.パス.into_os_string();
+        パス.push(".");
+        パス.push(拡張子.点を除いた表記());
+        Self { パス: PathBuf::from(パス) }
     }
 }
 
@@ -77,5 +93,24 @@ impl 保存先の入出力の失敗 {
     /// OSが返した入出力の失敗の種類。
     pub fn 種類(&self) -> std::io::ErrorKind {
         self.種類
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::保存先;
+    use crate::文書の拡張子;
+
+    const 試験の拡張子: 文書の拡張子 = 文書の拡張子::生成する("blitzchunk");
+
+    #[test]
+    fn 拡張子の無い名前には拡張子を足し同じ拡張子の名前はそのままにし別の拡張子の名前には後ろへ足す() {
+        let 補う = |名前: &str| 保存先::生成する(PathBuf::from(名前)).拡張子を補った保存先(試験の拡張子).ファイルの名前の表記();
+        assert_eq!(補う("丘"), "丘.blitzchunk");
+        assert_eq!(補う("丘.blitzchunk"), "丘.blitzchunk");
+        assert_eq!(補う("丘.txt"), "丘.txt.blitzchunk");
     }
 }
