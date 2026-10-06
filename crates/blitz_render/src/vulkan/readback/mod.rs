@@ -5,7 +5,10 @@
 mod buffer;
 mod read;
 mod target;
+#[path = "読み戻しバッファの置き場の定義.rs"]
+mod 読み戻しバッファの置き場の定義;
 
 pub(crate) use buffer::読み戻しバッファ;
 pub(crate) use read::読み戻し画像の読み出し元;
 pub(crate) use target::読み戻し対象;
+pub(crate) use 読み戻しバッファの置き場の定義::読み戻しバッファの置き場;

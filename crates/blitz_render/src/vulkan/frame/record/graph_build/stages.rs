@@ -1,7 +1,5 @@
 //! 高水準なフレームの処理位置をレンダーグラフの具体的なパスへ展開する。
 
-use ash::vk;
-
 mod atmosphere_lut_stage;
 mod cluster_light_assignment_stage;
 mod depth_prepass_stage;
@@ -22,6 +20,7 @@ pub(super) use sky_stage::{空を積む, 空パスがベイク済み画像を参
 pub(super) use temporal_reconstruction_stage::時間再構成を積む;
 
 use super::base_images::基本画像ハンドル;
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::frame::record::{cloth_passes, particle_draw_pass, particle_update_pass, scene_pass, skinning_pass};
 use crate::vulkan::frame::{スキニング描画入力, 布描画入力, 粒子描画入力};
 use crate::vulkan::graph;
@@ -44,7 +43,7 @@ pub(super) fn 布を積む<'a>(グラフ: &mut graph::グラフ<'a>, 入力: Opt
     })
 }
 
-pub(super) fn 粒子を積む<'a>(グラフ: &mut graph::グラフ<'a>, 基本: &基本画像ハンドル, カラー: graph::画像ハンドル, 入力: Option<&'a 粒子描画入力>, 寸法: vk::Extent2D) {
+pub(super) fn 粒子を積む<'a>(グラフ: &mut graph::グラフ<'a>, 基本: &基本画像ハンドル, カラー: graph::画像ハンドル, 入力: Option<&'a 粒子描画入力>, 寸法: シーンの描画寸法) {
     if let Some(入力) = 入力 {
         let ハンドル = グラフ.バッファを登録する(入力.バッファ, graph::前フレーム粒子読み直後状態());
         グラフ.パスを積む(particle_update_pass::粒子更新パスを宣言する(ハンドル, 入力));

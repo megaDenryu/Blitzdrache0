@@ -6,9 +6,8 @@
 //! 標本で読みながらカラー添付として書くことになり、Vulkanが結果を定めない。読み書きの分離は
 //! `vulkan/temporal_reconstruction/history_state.rs`が保つ。
 
-use ash::vk;
-
 use super::fullscreen_draw;
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph::{カラー添付列, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::temporal_reconstruction::時間再構成描画入力;
 
@@ -23,7 +22,8 @@ pub(super) struct 時間再構成のハンドル組 {
     pub(super) 再構成後の色: 画像ハンドル,
 }
 
-pub(super) fn 時間再構成パスを宣言する<'a>(ハンドル: 時間再構成のハンドル組, 入力: &'a 時間再構成描画入力, 寸法: vk::Extent2D) -> パス宣言<'a> {
+pub(super) fn 時間再構成パスを宣言する<'a>(ハンドル: 時間再構成のハンドル組, 入力: &'a 時間再構成描画入力, 寸法: シーンの描画寸法) -> パス宣言<'a> {
+    let 寸法 = 寸法.vulkanの範囲へ写す();
     パス宣言::生成する(
         "時間再構成",
         vec![

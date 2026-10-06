@@ -9,10 +9,9 @@
 //! あるためであり、通常の`シェーダー読み画素段`を使ってはならない
 //! (参照: `graph/initial_state/atmosphere_lut.rs`)。
 
-use ash::vk;
-
 use super::super::base_images::基本画像ハンドル;
 use super::atmosphere_lut_stage::{大気のベイク済み画像読みハンドル, 空の処理位置の読み先};
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::frame::record::{aerial_composite_pass, sky_pass};
 use crate::vulkan::frame::{空中遠近合成描画入力, 空描画入力};
 use crate::vulkan::graph;
@@ -30,7 +29,7 @@ pub(in crate::vulkan::frame::record::graph_build) fn 空を積む<'a>(
     入力: Option<&'a 空描画入力>,
     合成入力: Option<&'a 空中遠近合成描画入力>,
     読み先: 空の処理位置の読み先,
-    寸法: vk::Extent2D,
+    寸法: シーンの描画寸法,
 ) {
     // 合成パスとそれが読むボリュームは同じ1つの条件(合成があるか)から決まるため、対で取り出す。
     if let Some((合成入力, 空中遠近)) = 合成入力.zip(読み先.合成のボリューム) {

@@ -6,12 +6,11 @@
 //! 合成深度の注入も同じ理由でここに置く。プリパスより前へ出ればプリパスに上書きされ、遮蔽の標本化より後ろへ出れば
 //! 本番のジオメトリの深度が読まれる。局所可視性補正の書き込みとシーン描画の画素段の読みが対であることも同じである。
 
-use ash::vk;
-
 use super::super::base_images::基本画像ハンドル;
 use super::indirect_lighting_stage::遠方環境の消費画像;
 use super::{cluster_light_assignment_stage, depth_prepass_stage, local_visibility_stage};
 use crate::clear_color::クリアカラー;
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::depth_injection;
 use crate::vulkan::frame::record::scene_pass;
 use crate::vulkan::frame::{任意描画入力, 描画対象入力};
@@ -32,7 +31,7 @@ pub(in crate::vulkan::frame::record::graph_build) fn シーンを積む<'a>(
     描画対象: 描画対象入力<'a>,
     遠方環境: Option<遠方環境の消費画像>,
     任意: 任意描画入力<'a>,
-    寸法: vk::Extent2D,
+    寸法: シーンの描画寸法,
 ) -> Option<graph::画像ハンドル> {
     // 選別を処理位置の先頭へ置く。シーン描画と布描画がその結果を画素段で読むため、この順が保たれることで
     // 書き込みと読みの間にバリアが立つ。

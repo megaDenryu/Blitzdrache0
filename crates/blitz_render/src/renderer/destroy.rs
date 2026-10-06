@@ -32,9 +32,7 @@ impl レンダラー {
 
     fn 任意資源を破棄する(&mut self) {
         let device = self.環境.device();
-        if let Some(バッファ) = &self.読み戻しバッファ {
-            バッファ.破棄する(device);
-        }
+        self.読み戻しバッファの置き場.破棄する(device);
         self.ui一式.破棄する(device);
         if let Some(粒子) = &self.粒子 {
             粒子.破棄する(device);

@@ -32,6 +32,11 @@ impl 読み戻し対象 {
         }
     }
 
+    /// 寸法の画像をこの対象の画素の形式で写すのに要るバイト数。
+    pub(crate) fn 寸法の画像を写すのに要るバイト数(self, 寸法: vk::Extent2D) -> u64 {
+        u64::from(寸法.width) * u64::from(寸法.height) * self.画素あたりバイト数()
+    }
+
     /// 転送元の画像から写す面。深度画像は色の面を持たない。
     pub(crate) const fn 画像の面(self) -> vk::ImageAspectFlags {
         match self {
