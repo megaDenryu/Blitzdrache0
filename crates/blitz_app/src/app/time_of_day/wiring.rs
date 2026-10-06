@@ -8,6 +8,9 @@
 mod band_decision;
 mod exit_observation;
 mod scan_override;
+#[cfg(test)]
+#[path = "wiring/影の距離区分の割り当ての上書きの試験.rs"]
+mod 影の距離区分の割り当ての上書きの試験;
 
 use blitz_appearance::{カメラ相対フレームの視点, 見え方の方式の組};
 use blitz_math::秒;

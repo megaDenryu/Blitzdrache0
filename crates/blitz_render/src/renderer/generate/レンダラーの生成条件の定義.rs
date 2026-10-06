@@ -20,7 +20,7 @@ use crate::local_visibility::{局所可視性の描画設定, 拡散間接方式
 use crate::temporal_reconstruction::{時間再構成の描画設定, 時間再構成方式};
 
 /// レンダラーの生成に渡す、見え方から決まる7つの値。
-#[derive(Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct レンダラーの生成条件 {
     照明問い合わせ契約: 照明問い合わせ契約,
     影の一辺解像度: 影の一辺解像度, // シャドウマップ資源の一辺。多段の構築が使う一辺と同じ多段設定から出る

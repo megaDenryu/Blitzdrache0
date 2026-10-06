@@ -8,6 +8,9 @@
 mod exposure_elapsed;
 #[cfg(test)]
 mod indirect_lighting_chain_tests;
+#[cfg(test)]
+#[path = "time_of_day/ゲームの起動の組み立ての定義.rs"]
+mod ゲームの起動の組み立ての定義;
 mod step_scan;
 mod wiring;
 #[path = "time_of_day/見え方の方式の組の決定.rs"]

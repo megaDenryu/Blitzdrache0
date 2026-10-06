@@ -5,6 +5,9 @@
 
 #[cfg(test)]
 mod light_count_tests;
+#[cfg(test)]
+#[path = "scene_lighting/地形の世界の基準ライティングの試験.rs"]
+mod 地形の世界の基準ライティングの試験;
 
 mod indirect_probe;
 mod night_lights;

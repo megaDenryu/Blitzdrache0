@@ -2,21 +2,20 @@
 //! 影の一辺とキャスター余白と重なり率は確定の前も後も起動引数で上書きした値のまま保たれることを、ゲームの起動の組み立てで確かめる試験。
 //! 確定後は多段設定の全体を比べる。割り当てと一辺だけを比べると、確定がキャスター余白や重なり率を落としても気づけないためである。
 
+#![allow(clippy::unwrap_used)]
+
 use blitz_math::メートル;
 use blitz_render::cascade::{多段設定, 影の一辺解像度};
 
-use super::ゲームの起動の組み立ての定義::ゲームの起動の組み立て;
+use super::super::ゲームの起動の組み立ての定義::ゲームの起動の組み立て;
 
 #[test]
 fn 遠景の有無と明示境界を使わない起動引数の組み合わせで距離区分の割り当てだけが変わる() {
     for 世界級の遠景があるか in [false, true] {
         for 明示境界を使わないか in [false, true] {
-            let mut 引数: Vec<String> = ["--scene", "terrain_origin", "--shadow-resolution", "512", "--caster-margin", "12", "--max-shadow-distance", "80"]
-                .iter()
-                .map(|文字列| (*文字列).to_string())
-                .collect();
+            let mut 引数 = vec!["--scene", "terrain_origin", "--shadow-resolution", "512", "--caster-margin", "12", "--max-shadow-distance", "80"];
             if 明示境界を使わないか {
-                引数.push("--no-explicit-shadow-bands".to_string());
+                引数.push("--no-explicit-shadow-bands");
             }
             let mut 組 = ゲームの起動の組み立て::起動引数から組む(&引数);
             let 確定前 = 組.ライティング().多段設定();

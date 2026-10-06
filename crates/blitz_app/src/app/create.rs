@@ -4,9 +4,6 @@
 #[path = "create/時間進行の構成値の組み立て.rs"]
 mod 時間進行の構成値の組み立て;
 
-#[cfg(test)]
-pub(in crate::app) use 時間進行の構成値の組み立て::時間進行の構成値を組む;
-
 use super::scene_camera::シーン初期カメラを作る;
 use super::{streaming, アプリ};
 use crate::cli::起動設定;

@@ -16,7 +16,7 @@ use validation::フレームの処理位置の列を検証する;
 
 const フレームの処理位置の数の上限: usize = 9;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct フレーム構成 {
     処理位置の一覧: [Option<フレームの処理位置>; フレームの処理位置の数の上限],
     深度プリパス方式: 深度プリパス方式,
