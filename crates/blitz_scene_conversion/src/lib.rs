@@ -8,6 +8,7 @@
 //! このクレートの依存はゲームの実行ファイルへそのまま入るため、白リストの行は blitz_app の行に含まれる依存だけを書く。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」。
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 mod conversion_materials;
 mod convert;
