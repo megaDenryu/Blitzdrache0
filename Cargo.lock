@@ -433,6 +433,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_chunk_editing_core",
  "blitz_design",
+ "blitz_display",
  "blitz_editor_core",
  "blitz_editor_view",
  "blitz_engine",
