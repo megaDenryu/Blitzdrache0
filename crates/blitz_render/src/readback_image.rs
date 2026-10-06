@@ -16,6 +16,8 @@ pub use local_visibility::局所可視度読み戻し画像;
 pub use motion_vector::動きベクトル読み戻し画像;
 pub use result::読み戻し結果;
 
+use crate::extent::提示の寸法;
+
 /// 読み戻した1フレームぶんの提示画像。幅・高さとRGBA8バイト列を保持する。
 #[derive(Debug, Clone)]
 pub struct 読み戻し画像 {
@@ -37,6 +39,11 @@ impl 読み戻し画像 {
 
     pub fn 高さ(&self) -> u32 {
         self.高さ
+    }
+
+    /// 読み戻した提示画像の物理画素の幅と高さ。提示画像を写したため、描画したときの提示の寸法と同じ値である。
+    pub fn 提示の寸法(&self) -> 提示の寸法 {
+        提示の寸法::一画素四方().幅を置き換える(self.幅).高さを置き換える(self.高さ)
     }
 
     /// 指定座標のRGBA8成分を返す。範囲外なら`None`。
