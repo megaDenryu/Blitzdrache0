@@ -3,6 +3,7 @@
 //!
 //! 走査と束の描画入力は`render_input`が、エンジンの形状・テクスチャ・材質の写しは`convert`が、シーンの外から要る材料は`conversion_materials`と`surface_layer_tiles`が、
 //! 描画対象の並べ方は`draw_object_layout`・`draw_object_order`・`object_count`が、可視判定へ渡す登録は`群可視材料の登録の定義`が持つ。
+//! 束ごとのプリミティブ描画項目を持ち、毎フレームの発行の受け皿へ詰め直す台帳は`primitive_draw_item_registry`が持つ。
 //!
 //! 注意: このクレートは blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知る。blitz_design は、値の型へ設計解釈マーカーを付けるために使う。カタログ・ファイルの読み込み・起動引数・ゲーム・エディターを知らないことを、依存の白リストが課す。
 //! このクレートの依存はゲームの実行ファイルへそのまま入るため、白リストの行は blitz_app の行に含まれる依存だけを書く。
