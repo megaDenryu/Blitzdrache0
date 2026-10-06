@@ -1,6 +1,6 @@
 use blitz_design::M不変データ;
 
-// eguiの画像内の画素で表す書き込み位置。ウインドウの座標とは別の値である。
+// eguiの画像内の画素で表す書き込み位置。ウィンドウの座標とは別の値である。
 #[derive(Clone, Copy)]
 pub(super) struct 画像の書き込み位置 {
     位置: [usize; 2],
