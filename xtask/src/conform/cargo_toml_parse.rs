@@ -32,7 +32,7 @@ const 対象を絞った依存節の見出しの終わり: &str = ".dependencies
 
 /// 依存節かどうかを見出しの行から判定する。対象を絞らない`[dependencies]`と、対象を絞った依存節の両方を数える。
 /// 開発用の依存(`[dev-dependencies]`)と組み立て用の依存(`[build-dependencies]`)は成果物へ入らないため数えない。
-fn 依存節の見出しか(行: &str) -> bool {
+pub(super) fn 依存節の見出しか(行: &str) -> bool {
     行 == "[dependencies]" || (行.starts_with(対象を絞った依存節の見出しの始まり) && 行.ends_with(対象を絞った依存節の見出しの終わり))
 }
 
