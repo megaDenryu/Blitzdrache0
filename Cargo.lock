@@ -296,6 +296,8 @@ name = "blitz_editor"
 version = "0.1.0"
 dependencies = [
  "blitz_appearance",
+ "blitz_chunk_editing_core",
+ "blitz_design",
  "blitz_display",
  "blitz_engine",
  "blitz_math",
