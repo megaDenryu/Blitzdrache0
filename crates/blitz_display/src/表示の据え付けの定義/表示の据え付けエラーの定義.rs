@@ -3,9 +3,9 @@ use thiserror::Error;
 /// 表示の据え付けの生成とUI描画で起こる失敗。
 #[derive(Debug, Error)]
 pub enum 表示の据え付けエラー {
-    /// OSがウインドウを作れなかった。
-    #[error("ウインドウの生成に失敗した: {0}")]
-    ウインドウ生成失敗(#[from] winit::error::OsError),
+    /// OSがウィンドウを作れなかった。
+    #[error("ウィンドウの生成に失敗した: {0}")]
+    ウィンドウ生成失敗(#[from] winit::error::OsError),
     /// レンダラーが生成またはUIテクスチャの反映に失敗した。
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),

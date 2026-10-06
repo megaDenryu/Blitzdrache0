@@ -4,7 +4,7 @@
 //! 前提: 作り直しと破棄は、GPU上の全作業の完了待ちを呼び出し元が済ませてから呼ぶ(旧資源の破棄を含むため)。
 //! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
 
-use super::{提示, 提示状態};
+use super::{提示, 要求寸法への追従の状況};
 use crate::error::レンダラーエラー;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::present_resources::提示資源;
@@ -15,7 +15,7 @@ impl 提示 {
     pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法) -> Result<Self, レンダラーエラー> {
         Ok(Self {
             資源: 提示資源::生成する(環境, 要求寸法)?,
-            状態: 提示状態::生成直後(要求寸法),
+            追従の状況: 要求寸法への追従の状況::生成直後(要求寸法),
         })
     }
 
@@ -25,7 +25,7 @@ impl 提示 {
     /// 注意: 作り直しが失敗したときは状態を動かさない。資源は使用不能なまま陳腐化として残り、呼び出し元がエラーを上位へ伝える。
     pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーエラー> {
         self.資源.作り直す(環境, 要求寸法)?;
-        self.状態 = self.状態.再構築を終えた();
+        self.追従の状況 = self.追従の状況.再構築を終えた();
         Ok(())
     }
 

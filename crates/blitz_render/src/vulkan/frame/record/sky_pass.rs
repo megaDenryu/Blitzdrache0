@@ -8,14 +8,16 @@
 
 use ash::vk;
 
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::command_sink::GPU命令の積み先;
 use crate::vulkan::frame::draw_commands::u32を丸めずf32へ変換する;
 use crate::vulkan::frame::空描画入力;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
 
 pub(super) fn 空パスを宣言する<'a>(
-    カラー: 画像ハンドル, 動きベクトル: 画像ハンドル, 深度: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>, 入力: &'a 空描画入力, 寸法: vk::Extent2D
+    カラー: 画像ハンドル, 動きベクトル: 画像ハンドル, 深度: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>, 入力: &'a 空描画入力, 寸法: シーンの描画寸法
 ) -> パス宣言<'a> {
+    let 寸法 = 寸法.vulkanの範囲へ写す();
     パス宣言::生成する(
         "空",
         読み画像,

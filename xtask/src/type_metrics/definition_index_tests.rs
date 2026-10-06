@@ -85,3 +85,24 @@ fn 実装ブロックと同じファイルの定義は自己型も取り込み�
     let 引き当て = 実装ブロック1件を引き当てる(&索引, "a/src/near/def.rs", "設定", "");
     assert_eq!(決まった所在の文字列(引き当て), "a/src/near/def.rs::設定");
 }
+
+#[test]
+fn xtaskの外のimplはxtaskの中の同名の定義を候補にしない() {
+    let 索引 = 設定を定義したファイル一覧から索引を組む(&["crates/a/src/def.rs", "xtask/src/def.rs"]);
+    let 引き当て = 実装ブロック1件を引き当てる(
+        &索引,
+        "crates/b/src/impl.rs",
+        "設定",
+        "use a::設定;
+",
+    );
+    assert_eq!(決まった所在の文字列(引き当て), "crates/a/src/def.rs::設定");
+    let xtaskの中の引き当て = 実装ブロック1件を引き当てる(
+        &索引,
+        "xtask/src/impl.rs",
+        "設定",
+        "use a::設定;
+",
+    );
+    assert!(matches!(xtaskの中の引き当て, 実装ブロックの引き当て::定義の候補を1つに絞れない(_)));
+}

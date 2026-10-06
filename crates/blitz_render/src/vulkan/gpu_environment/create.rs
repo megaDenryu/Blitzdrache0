@@ -12,17 +12,17 @@ use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
 use crate::error::レンダラーエラー;
 use crate::extent::ウィンドウ寸法;
 use crate::present_display::{実表示計測状況, 実表示計測要求};
-use crate::renderer::ウインドウのハンドルの元;
+use crate::renderer::ウィンドウのハンドルの元;
 use crate::validation_counter::検証カウンタ;
 use crate::vulkan;
 use crate::vulkan::present_timing::実表示計測;
-use crate::vulkan::surface::ウインドウに結び付く描画面;
+use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::swapchain::スワップチェーン;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 impl GPU環境 {
     /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。
-    pub(crate) fn 生成する(ハンドルの元: Arc<dyn ウインドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 生成する(ハンドルの元: Arc<dyn ウィンドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
         let デバッグ有効か = cfg!(debug_assertions);
         // 安全性: プロセス内で他にVulkanローダーを読み込んでいないことは
         // blitz_appがコンポジションルートとして唯一のレンダラーのみ生成することで保証する。
@@ -64,7 +64,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
-    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウインドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
         let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
         // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
         // ここで読むのは、その1台の表容量に効く上限だけである。

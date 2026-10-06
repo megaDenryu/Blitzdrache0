@@ -33,7 +33,7 @@ fn 縮小ステップパスを宣言する<'a>(パス名: &'static str, 読み: 
             クリア指定: fullscreen_draw::黒クリア(),
         },
         move |積み先と取り出し口| {
-            fullscreen_draw::コマンドを積む(積み先と取り出し口.積み先(), pipeline, layout, set, 寸法, None);
+            fullscreen_draw::コマンドを積む(積み先と取り出し口.積み先(), pipeline, layout, set, fullscreen_draw::画像の全体(寸法), None);
         },
     )
 }

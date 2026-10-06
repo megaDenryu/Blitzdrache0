@@ -8,12 +8,14 @@
 
 use ash::vk;
 
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::command_sink::GPU命令の積み先;
 use crate::vulkan::frame::draw_commands::u32を丸めずf32へ変換する;
 use crate::vulkan::frame::空中遠近合成描画入力;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 
-pub(super) fn 空中遠近合成パスを宣言する<'a>(カラー: 画像ハンドル, 深度: 画像ハンドル, 空中遠近: 画像ハンドル, 入力: &'a 空中遠近合成描画入力, 寸法: vk::Extent2D) -> パス宣言<'a> {
+pub(super) fn 空中遠近合成パスを宣言する<'a>(カラー: 画像ハンドル, 深度: 画像ハンドル, 空中遠近: 画像ハンドル, 入力: &'a 空中遠近合成描画入力, 寸法: シーンの描画寸法) -> パス宣言<'a> {
+    let 寸法 = 寸法.vulkanの範囲へ写す();
     パス宣言::生成する(
         "空中遠近合成",
         vec![(深度, 画像用途::深度シェーダー読み), (空中遠近, 画像用途::焼いた画像の画素段参照)],

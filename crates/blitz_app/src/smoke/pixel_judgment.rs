@@ -8,6 +8,8 @@ mod expected_color;
 mod multiple_objects;
 mod shadow_luminance;
 mod srgb_convert;
+#[path = "pixel_judgment/シーンの矩形の画素の判定.rs"]
+pub(crate) mod シーンの矩形の画素の判定;
 
 pub(crate) use animation_diff::判定する as アニメーション差分を判定する;
 

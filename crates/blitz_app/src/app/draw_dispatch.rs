@@ -9,13 +9,12 @@ mod pixel_readback;
 mod temporal_reconstruction_check;
 pub(crate) mod temporal_reconstruction_injection;
 
-use blitz_render::frame_input::プリミティブ発行受け皿;
 pub(crate) use temporal_reconstruction_injection::canon::突き合わせの要約 as 時間再構成の突き合わせの要約;
 
 use blitz_render::{UI描画データ, 布フレーム入力};
 
+use super::frame::描画入力が借りる受け皿;
 use super::verification_launch_settings::検収の経路;
-use super::visibility::可視選択受け皿;
 use super::アプリ;
 use crate::error::起動エラー;
 use crate::smoke::スモークアクション;
@@ -26,10 +25,7 @@ pub(super) struct フレーム材料<'a> {
     pub(super) 描画機会の番号: super::time_step::描画機会の番号,
     pub(super) アクション: スモークアクション,
     pub(super) 見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順, // 視点を受けて焼き上げ入力を組んだ1描画の見え方の手順。描画結果を受けて閉じる
-    pub(super) 地形詳細段選択一覧: &'a [blitz_render::地形詳細段選択],
-    pub(super) 可視受け皿: &'a 可視選択受け皿,
-    pub(super) プリミティブ発行: &'a プリミティブ発行受け皿,
-    pub(super) 動く個体の大域の位置と向きの指定一覧: &'a [blitz_render::frame_input::動く個体の大域の位置と向きの指定],
+    pub(super) 受け皿: 描画入力が借りる受け皿<'a>,                       // 描画入力が借用する、アプリの外へ預けた受け皿の組
     pub(super) 布入力: Option<布フレーム入力>,
     pub(super) ui描画: Option<UI描画データ>,
 }
@@ -38,10 +34,7 @@ impl アプリ {
     pub(super) fn 描画まで進める(&mut self, 材料: フレーム材料<'_>) -> Result<(), 起動エラー> {
         let 手順 = 材料.見え方の手順;
         let 視点情報 = 手順.視点();
-        let 可視個体選択一覧 = blitz_render::可視個体選択一覧::生成する(材料.可視受け皿.選択一覧(), 材料.可視受け皿.id列(), 材料.可視受け皿.段範囲列())?;
-        let mut 描画入力 = self.描画入力を組み立てる(材料.描画機会の番号, &手順, 材料.地形詳細段選択一覧, 可視個体選択一覧, 材料.プリミティブ発行, 材料.動く個体の大域の位置と向きの指定一覧)?;
-        描画入力.布 = 材料.布入力;
-        描画入力.ui描画 = 材料.ui描画;
+        let 描画入力 = self.描画入力を組み立てる(材料.描画機会の番号, &手順, 材料.受け皿, 材料.布入力, 材料.ui描画)?;
         let 描画機会の番号 = 材料.描画機会の番号;
         let 撮影 = self.天空.この描画の撮影の有無(描画機会の番号);
         let 到達 = match self.検収の起動設定.この描画の検収の経路を選ぶ(描画機会の番号, self.起動モード, 材料.アクション, 撮影) {

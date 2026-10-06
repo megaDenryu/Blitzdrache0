@@ -20,7 +20,7 @@ impl ApplicationHandler for アプリ {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
         // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らないため、今は届かない。
-        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示を見る().ウインドウを見る().id() != window_id) {
+        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示を見る().ウィンドウを見る().id() != window_id) {
             return;
         }
         let egui消費済みか = self.据え付け.as_mut().is_some_and(|据え付け| 据え付け.uiがwinitイベントを消費したか(&event));
@@ -45,7 +45,7 @@ impl ApplicationHandler for アプリ {
 
     fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
         if let Some(据え付け) = &self.据え付け {
-            据え付け.表示を見る().ウインドウを見る().request_redraw();
+            据え付け.表示を見る().ウィンドウを見る().request_redraw();
         }
     }
 }

@@ -1,14 +1,16 @@
 //! 検収の観測。フレーム間隔の計測・可視個体の選別の計測・シーン読込の計数・時間再構成の前フレームの結果・
-//! スモークの基準画像の5つは、実行を通して積み上がる観測であり、1つの型が持つ。命令は記録する系と
+//! スモークの基準画像・シーンの矩形の検証の経過の6つは、実行を通して積み上がる観測であり、1つの型が持つ。命令は記録する系と
 //! 終了時の統計を作ることであり、どれも検収の実行だけが読む。本番のフレーム経路が変えるのはフレーム間隔の記録だけである。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」。
 //!
-//! 起動時にレンダラーの計測を有効にする局面は`renderer_measurement`、終了時の統計は`summary`が持つ。
+//! 起動時にレンダラーの計測を有効にする局面は`renderer_measurement`、終了時の統計は`summary`、シーンの矩形の検証計画の判定は`シーンの矩形の判定`が持つ。
 
 mod renderer_measurement;
 mod scene_read_count;
 mod section_timing;
 mod summary;
+#[path = "verification_observation/シーンの矩形の判定.rs"]
+mod シーンの矩形の判定;
 
 pub(in crate::app) use scene_read_count::シーン読込の契機;
 pub(crate) use summary::検収の観測の統計;
@@ -19,6 +21,7 @@ use blitz_render::{HDR読み戻し画像, 読み戻し画像};
 
 use super::frame_timing::フレーム間隔計測;
 use crate::cli::起動設定;
+use crate::smoke::シーンの矩形の検証の経過;
 use scene_read_count::シーン読込計数;
 use section_timing::区間計測;
 
@@ -28,6 +31,7 @@ pub(in crate::app) struct 検収の観測 {
     シーン読込計数: シーン読込計数,                        // ディスクから実行時シーンを読んだ回数
     時間再構成の前フレームの結果: Option<HDR読み戻し画像>, // `--report-temporal-reconstruction`指定の実行だけが使う、前のフレームの再構成結果1枚
     スモーク基準画像: Option<読み戻し画像>,                // foxステージの差分判定が比べる基準フレームの読み戻し
+    シーンの矩形の検証の経過: シーンの矩形の検証の経過,    // シーンの矩形の検証計画が据えた基準と合格した判定
 }
 
 impl 検収の観測 {
@@ -38,6 +42,7 @@ impl 検収の観測 {
             シーン読込計数: シーン読込計数::default(),
             時間再構成の前フレームの結果: None,
             スモーク基準画像: None,
+            シーンの矩形の検証の経過: シーンの矩形の検証の経過::生成する(),
         }
     }
 

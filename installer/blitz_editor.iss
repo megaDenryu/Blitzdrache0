@@ -1,0 +1,71 @@
+﻿; Blitzdrache0 のエディターの Windows のインストーラーの定義(Inno Setup 6)。
+; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・NoticesFile・OutputDir の5つを /D で渡して組み立てる。
+; AppVersion は版の文字列(先行版の印を含みうる)であり、NumericVersion はそこから先行版の印を除いた数字だけの版である。
+; 実行ファイルの版の情報(VersionInfoVersion)は数字とピリオドだけを受けるため NumericVersion を渡し、利用者に見える版には AppVersion を使う。
+; 実行ファイルの名前は SourceExe のファイル名から取る。クレート名を持つのは xtask の1か所だけにするためである。
+; 既定は利用者ごとのインストール(管理者の権限が要らない。%LOCALAPPDATA%\Programs\Blitzdrache0Editor)であり、開始時の問いで全利用者向け(Program Files)も選べる。
+; 入れるものは、エディターの実行ファイル・第三者のライセンス表示(THIRD-PARTY-NOTICES.html)・スタートメニューのショートカット・選んだときだけデスクトップのショートカット・アンインストーラーである。
+; 前提: エディターは実行時にリポジトリの中のファイルを読まない(設計正本 _doc/設計/ネイティブ版エディター基盤.md の判断9)。この定義はリポジトリのパスをインストール先へ書き込まない。
+; 注意: AppId はアップグレードとアンインストールで同じアプリだと見分ける鍵であり、インストールした後に変えてはならない。
+
+#ifndef AppVersion
+  #error AppVersion が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef NumericVersion
+  #error NumericVersion が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef SourceExe
+  #error SourceExe が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef NoticesFile
+  #error NoticesFile が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef OutputDir
+  #error OutputDir が渡されていない。cargo xtask installer から組み立てる
+#endif
+
+#define ExeName ExtractFileName(SourceExe)
+
+[Setup]
+AppId={{AFDBC544-A4F3-4154-AE1D-3E62B48E7B0C}
+AppName=Blitzdrache0 エディター
+AppVersion={#AppVersion}
+AppVerName=Blitzdrache0 エディター {#AppVersion}
+AppPublisher=megaDenryu
+AppPublisherURL=https://github.com/megaDenryu/Blitzdrache0
+VersionInfoVersion={#NumericVersion}
+VersionInfoTextVersion={#AppVersion}
+DefaultDirName={autopf}\Blitzdrache0Editor
+DefaultGroupName=Blitzdrache0 エディター
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=dialog
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+; Windows 10 より前の Windows では入れさせない。Vulkan の描画を確かめているのは Windows 10 と 11 だけである。
+MinVersion=10.0
+OutputDir={#OutputDir}
+OutputBaseFilename=Blitzdrache0Editor-{#AppVersion}-setup
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+UninstallDisplayName=Blitzdrache0 エディター
+UninstallDisplayIcon={app}\{#ExeName}
+
+[Languages]
+Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
+[Files]
+Source: "{#SourceExe}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#NoticesFile}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.html"; Flags: ignoreversion
+
+[Icons]
+Name: "{autoprograms}\Blitzdrache0 エディター"; Filename: "{app}\{#ExeName}"
+Name: "{autodesktop}\Blitzdrache0 エディター"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,Blitzdrache0 エディター}"; Flags: nowait postinstall skipifsilent

@@ -3,9 +3,8 @@
 //! 積むかどうかの判断をここが持つのは、方式がフレームの組み立て方を決める値であり、パスの宣言そのものは判断を持たないためである。
 //! 積まない方式では1本も積まないため、パス別GPU計測にも深度プリパスの区間が現れない。
 
-use ash::vk;
-
 use super::super::base_images::基本画像ハンドル;
+use crate::extent::シーンの描画寸法;
 use crate::frame_composition::深度プリパス方式;
 use crate::vulkan::frame::record::depth_prepass_pass;
 use crate::vulkan::frame::描画対象入力;
@@ -17,7 +16,7 @@ pub(in crate::vulkan::frame::record::graph_build) fn 深度プリパスを積む
     スキン済み: Option<graph::バッファハンドル>,
     描画対象: 描画対象入力<'a>,
     方式: 深度プリパス方式,
-    寸法: vk::Extent2D,
+    寸法: シーンの描画寸法,
 ) {
     if !方式.深度プリパスを積むか() {
         return;
