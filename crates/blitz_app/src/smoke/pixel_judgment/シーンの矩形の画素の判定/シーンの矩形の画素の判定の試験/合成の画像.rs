@@ -38,12 +38,8 @@ impl 合成の提示画像 {
 }
 
 impl 画素を読める提示画像 for 合成の提示画像 {
-    fn 提示画像の幅(&self) -> u32 {
-        self.寸法.幅()
-    }
-
-    fn 提示画像の高さ(&self) -> u32 {
-        self.寸法.高さ()
+    fn 寸法(&self) -> シーンの描画寸法 {
+        self.寸法
     }
 
     fn 画素(&self, 位置: 提示画像の中の物理画素の位置) -> Option<[u8; 4]> {
@@ -81,15 +77,11 @@ impl 合成の圧縮前のhdr {
 }
 
 impl 成分を読める圧縮前のhdr for 合成の圧縮前のhdr {
-    fn 圧縮前のhdrの幅(&self) -> u32 {
-        self.寸法.幅()
+    fn 寸法(&self) -> シーンの描画寸法 {
+        self.寸法
     }
 
-    fn 圧縮前のhdrの高さ(&self) -> u32 {
-        self.寸法.高さ()
-    }
-
-    fn 圧縮前のhdrの成分の並び(&self) -> &[f32] {
+    fn 成分の並び(&self) -> &[f32] {
         &self.成分の並び
     }
 }
