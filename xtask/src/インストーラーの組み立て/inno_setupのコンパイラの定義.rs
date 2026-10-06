@@ -14,8 +14,34 @@ use super::リポジトリルートの定義::リポジトリルート;
 const コンパイラのファイル名: &str = "ISCC.exe";
 /// エディターのインストーラーの定義ファイルの名前。インストーラーの材料の置き場の直下にある。
 const 定義ファイルの名前: &str = "blitz_editor.iss";
-/// 探すときに試す、インストール先のフォルダの環境変数。Inno Setup 6 を全利用者向けに入れると前の2つ、利用者ごとに入れる(winget の既定)と最後の1つの下の `Inno Setup 6` に入る。
-const 入れた先の環境変数: [(&str, &str); 3] = [("ProgramFiles(x86)", "Inno Setup 6"), ("ProgramFiles", "Inno Setup 6"), ("LOCALAPPDATA", r"Programs\Inno Setup 6")];
+/// 探すときに試す、Inno Setup 6 の既定のインストール先。全利用者向けに入れると前の2つ、利用者ごとに入れる(winget の既定)と最後の1つに入る。
+const 入れた先の環境変数: [インストール先の候補; 3] = [
+    インストール先の候補 {
+        上のフォルダの環境変数: "ProgramFiles(x86)",
+        下のフォルダ: "Inno Setup 6",
+    },
+    インストール先の候補 {
+        上のフォルダの環境変数: "ProgramFiles",
+        下のフォルダ: "Inno Setup 6",
+    },
+    インストール先の候補 {
+        上のフォルダの環境変数: "LOCALAPPDATA",
+        下のフォルダ: r"Programs\Inno Setup 6",
+    },
+];
+
+/// インストール先の候補とは、環境変数が指すフォルダと、その下のフォルダの組で表した、ISCC.exe を探すフォルダ1つのことである。
+struct インストール先の候補 {
+    上のフォルダの環境変数: &'static str,
+    下のフォルダ: &'static str,
+}
+
+impl インストール先の候補 {
+    /// 環境変数が設定されていれば、その下のフォルダを返す。
+    fn 環境から決める(&self) -> Option<PathBuf> {
+        std::env::var_os(self.上のフォルダの環境変数).map(|上| PathBuf::from(上).join(self.下のフォルダ))
+    }
+}
 
 /// InnoSetupのコンパイラとは、見つかった ISCC.exe(Inno Setup のコマンド行のコンパイラ)の場所と、組み立てる定義ファイルの組のことである。
 pub(super) struct InnoSetupのコンパイラ {
@@ -27,7 +53,7 @@ impl InnoSetupのコンパイラ {
     /// PATH、Inno Setup 6 の既定のインストール先の順に ISCC.exe を探す。見つからなければ入れる手順を持つエラーを返す。
     pub(super) fn 探す(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
         let 検索パス = std::env::var_os("PATH").unwrap_or_default();
-        let 既定の入れた先 = 入れた先の環境変数.iter().filter_map(|(変数, 下のフォルダ)| std::env::var_os(変数).map(|上| PathBuf::from(上).join(下のフォルダ)));
+        let 既定の入れた先 = 入れた先の環境変数.iter().filter_map(インストール先の候補::環境から決める);
         let コンパイラ = std::env::split_paths(&検索パス)
             .chain(既定の入れた先)
             .map(|フォルダ| フォルダ.join(コンパイラのファイル名))
@@ -51,7 +77,7 @@ impl InnoSetupのコンパイラ {
         println!("> {} {}", self.コンパイラ.display(), self.定義ファイル.display());
         let 終了状態 = Command::new(&self.コンパイラ)
             .arg(format!("/DAppVersion={}", 版.文字列()))
-            .arg(format!("/DNumericVersion={}", 版.数字だけの版()?))
+            .arg(format!("/DNumericVersion={}", 版.数字だけの版()))
             .arg(format!("/DSourceExe={}", 実行ファイル.パス().display()))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス().display()))
             .arg(format!("/DOutputDir={}", 置き場所.display()))
