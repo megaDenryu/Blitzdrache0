@@ -9,7 +9,7 @@ use super::composite_interval::合成区間の宣言;
 use super::frame_samples::フレーム別の記録;
 use super::query_pool;
 use super::パス別GPU計測;
-use super::読み取り待ちのクエリ対応表::読み取り待ちのクエリ対応表;
+use super::読み取り待ちのクエリ対応表の定義::読み取り待ちのクエリ対応表;
 use crate::error::レンダラーエラー;
 
 impl パス別GPU計測 {

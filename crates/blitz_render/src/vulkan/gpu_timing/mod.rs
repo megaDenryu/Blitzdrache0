@@ -11,8 +11,8 @@ mod frame_samples;
 mod pass_time_window;
 mod query_pool;
 mod readback;
-#[path = "読み取り待ちのクエリ対応表.rs"]
-mod 読み取り待ちのクエリ対応表;
+#[path = "読み取り待ちのクエリ対応表の定義.rs"]
+mod 読み取り待ちのクエリ対応表の定義;
 
 pub(crate) use composite_interval::合成区間の宣言;
 
@@ -22,7 +22,7 @@ use ash::vk;
 
 use frame_samples::フレーム別の記録;
 use pass_time_window::パス時間の窓;
-use 読み取り待ちのクエリ対応表::読み取り待ちのクエリ対応表;
+use 読み取り待ちのクエリ対応表の定義::読み取り待ちのクエリ対応表;
 
 use crate::frame_input::布の進める刻み数;
 use crate::gpu_pass_timing::{パス時間の分布, フレーム別の標本};
