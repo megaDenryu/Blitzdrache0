@@ -11,9 +11,12 @@ workspace = true
 [dependencies]
 blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
 blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_terrain_bake = { path = "../blitz_terrain_bake" }
+sengen_egui = { workspace = true }
 thiserror = { workspace = true }

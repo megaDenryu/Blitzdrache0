@@ -3,21 +3,32 @@
 //! 1つの出来事について、どの種類かを読むのはこの型の `分類する` の1か所であり、カメラの操作・欄への入力・寸法の変更の判定はどれも分けた後の値を読む。
 //! 層4が winit を知らないため、分けた値を層4の `シーンビューが受け取りうる入力` へ写すのもこの型である。
 //! winit の出来事の列挙は版を上げると選択肢が増えうるため、知らない出来事は `読まない出来事` へ分ける。
+//! シフトキーの変化は、筆が動かすたびに削るか盛るかを決めるために読む。欄の焦点に関係なく読むため、入力でない出来事として扱う。
 //! 出来事の中身(ホイールの差分とキーの出来事)を借りて持つため、設計解釈マーカーを付けない(`M不変データ` は参照を持たない)。
 
+use blitz_chunk_editing_view::シフトキーの状態;
 use blitz_editor_view::シーンビューが受け取りうる入力;
 use winit::event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, WindowEvent};
 
 use super::ウィンドウの中のカーソルの位置;
+use super::シーンビューのカメラの定義::視点のドラッグ;
 
-/// シーンビューが読む出来事とは、カーソルの移動・左ボタンの押し下げ・左ボタンを放した・ほかのボタン・ホイール・キー・寸法か倍率の変更・読まない出来事のどれに当たるかの区別のことである。
+/// 押したボタンとは、マウスのボタンが、筆に使う左ボタンか、視点を動かすボタン(右で回し、中で平行に動かす)か、どちらでもないボタンかの区別のことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum 押したボタン {
+    左,
+    視点(視点のドラッグ),
+    ほか,
+}
+
+/// シーンビューが読む出来事とは、カーソルの移動・ボタンの押し下げ・ボタンを放した・ホイール・キー・シフトキーの変化・寸法か倍率の変更・読まない出来事のどれに当たるかの区別のことである。
 pub(crate) enum シーンビューが読む出来事<'出来事> {
     カーソルの移動(ウィンドウの中のカーソルの位置),
-    左ボタンの押し下げ,
-    左ボタンを放した,
-    ほかのボタン,
+    ボタンの押し下げ(押したボタン),
+    ボタンを放した(押したボタン),
     ホイール(&'出来事 MouseScrollDelta),
     キー(&'出来事 KeyEvent),
+    シフトキーの変化(シフトキーの状態),
     寸法か倍率の変更,
     読まない出来事,
 }
@@ -27,17 +38,13 @@ impl<'出来事> シーンビューが読む出来事<'出来事> {
     pub(crate) fn 分類する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
         match ウィンドウの出来事 {
             WindowEvent::CursorMoved { position, .. } => Self::カーソルの移動(ウィンドウの中のカーソルの位置::winitの位置から作る(*position)),
-            WindowEvent::MouseInput {
-                state: ElementState::Pressed,
-                button: MouseButton::Left,
-                ..
-            } => Self::左ボタンの押し下げ,
-            WindowEvent::MouseInput {
-                state: ElementState::Released,
-                button: MouseButton::Left,
-                ..
-            } => Self::左ボタンを放した,
-            WindowEvent::MouseInput { .. } => Self::ほかのボタン,
+            WindowEvent::MouseInput { state: ElementState::Pressed, button, .. } => Self::ボタンの押し下げ(ボタンを分ける(*button)),
+            WindowEvent::MouseInput { state: ElementState::Released, button, .. } => Self::ボタンを放した(ボタンを分ける(*button)),
+            WindowEvent::ModifiersChanged(修飾キー) => Self::シフトキーの変化(if 修飾キー.state().shift_key() {
+                シフトキーの状態::押している
+            } else {
+                シフトキーの状態::押していない
+            }),
             WindowEvent::MouseWheel { delta, .. } => Self::ホイール(delta),
             WindowEvent::KeyboardInput { event, .. } => Self::キー(event),
             WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } => Self::寸法か倍率の変更,
@@ -49,9 +56,19 @@ impl<'出来事> シーンビューが読む出来事<'出来事> {
     pub(crate) fn 入力の種類(&self) -> シーンビューが受け取りうる入力 {
         match self {
             Self::カーソルの移動(_) => シーンビューが受け取りうる入力::ポインタの移動,
-            Self::左ボタンの押し下げ | Self::左ボタンを放した | Self::ほかのボタン | Self::ホイール(_) => シーンビューが受け取りうる入力::ポインタのボタンかホイール,
+            Self::ボタンの押し下げ(_) | Self::ボタンを放した(_) | Self::ホイール(_) => シーンビューが受け取りうる入力::ポインタのボタンかホイール,
             Self::キー(_) => シーンビューが受け取りうる入力::キーの入力,
-            Self::寸法か倍率の変更 | Self::読まない出来事 => シーンビューが受け取りうる入力::入力でない出来事,
+            Self::シフトキーの変化(_) | Self::寸法か倍率の変更 | Self::読まない出来事 => シーンビューが受け取りうる入力::入力でない出来事,
         }
+    }
+}
+
+// winit のマウスのボタンを、筆と視点のどちらに使うかへ分ける。右で回し、中で平行に動かす(操作と保存の約束の操作の対応表)。
+fn ボタンを分ける(ボタン: MouseButton) -> 押したボタン {
+    match ボタン {
+        MouseButton::Left => 押したボタン::左,
+        MouseButton::Right => 押したボタン::視点(視点のドラッグ::回す),
+        MouseButton::Middle => 押したボタン::視点(視点のドラッグ::平行に動かす),
+        MouseButton::Back | MouseButton::Forward | MouseButton::Other(_) => 押したボタン::ほか,
     }
 }
