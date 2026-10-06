@@ -7,6 +7,7 @@
 mod materials;
 mod window_create;
 
+use blitz_engine::surface_layer_textures::地表層テクスチャ集の読み口;
 use winit::event_loop::ActiveEventLoop;
 
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
@@ -33,7 +34,8 @@ pub(super) fn ウィンドウとレンダラーを作る(
     let mut 表示 = 表示の据え付け::生成する(event_loop, window_create::ウィンドウの属性を作る(), 条件)?;
 
     let カタログ = scene_load::カタログを構築して高さ場を据える(世界.アセットの置き場, 世界実行)?;
-    let 地表の層のタイル = 地表の層のタイル一式::カタログから読み込む(&カタログ)?;
+    let 地表層テクスチャ集 = 地表層テクスチャ集の読み口::カタログから読み込む(&カタログ)?;
+    let 地表の層のタイル = 地表の層のタイル一式::読み口から作る(&地表層テクスチャ集)?;
     let 材料 = シーンを描画入力へ写す材料::生成する(世界.大域平行移動, 世界.チャンク一辺, &地表の層のタイル);
     let (シーンデータ, mut 描画入力) = scene_load::シーンを読み込んで変換する(&カタログ, 世界.シーン.安定id(), 世界.描画対象の並べ方, 材料)?;
     let 遠景 = scene_load::遠景を読み込んで変換する(&カタログ, 材料)?;

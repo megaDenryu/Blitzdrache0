@@ -4,7 +4,6 @@
 //! 起動全体の失敗型へ直接足さないのは、層ごとの語彙を1つの列挙へ集めると、どの層が何を拒むのかが読めなくなるためである。
 
 use blitz_engine::primitive_draw_item::プリミティブ描画項目エラー;
-use blitz_engine::surface_layer_textures::地表層テクスチャ集読込エラー;
 use blitz_engine::チャンク座標;
 
 #[derive(Debug, thiserror::Error)]
@@ -23,6 +22,4 @@ pub enum 描画入力エラー {
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     #[error("地表層テクスチャ集を持たない世界のシーンに、地表の層の重ね合わせの材質があった")]
     地表層テクスチャ集を持たない世界の地表材質,
-    #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] 地表層テクスチャ集読込エラー),
 }
