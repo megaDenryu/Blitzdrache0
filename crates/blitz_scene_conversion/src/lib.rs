@@ -28,7 +28,7 @@ pub mod 変換の試験の材料;
 pub use conversion_materials::シーンを描画入力へ写す材料;
 pub use draw_object_layout::描画対象の並べ方;
 pub use draw_object_order::描画対象の走査順;
-pub use object_count::描画対象数;
+pub use object_count::{描画対象数, 描画対象数エラー};
 pub use render_input::{シーンを束の描画入力へ変換する, 描画入力エラー, 束の描画入力, 束の登録一式};
 pub use surface_layer_tiles::地表の層のタイル一式;
 pub use 群可視材料の登録の定義::群可視材料の登録;
