@@ -30,7 +30,7 @@ pub(super) fn 二十個の通過点() -> Vec<筆の通過点> {
         .collect()
 }
 
-pub(super) fn 高さのビット列(高さ場: &高さ場) -> Vec<u32> {
+pub(super) fn 高さのビット列(高さ場: &高さ場) -> crate::高さのビット列 {
     高さ場.高さのビット列()
 }
 
