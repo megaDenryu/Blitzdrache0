@@ -1,4 +1,4 @@
-//! DoD自動検証: assets/smoke/を一時コピーへ複製して実行時形式へ1度だけ焼き、シェーダーと焼いた実行時形式をステージごとに複製して、quad(ホットリロード+厳密判定)→bundle-roundtrip(描画束0個と載せ直し)→helmet→particles→dev-ui→shadow(輝度相対比較)→fox(アニメ差分)→fox-bundle-roundtrip(スキンを付けた束の往復)→cloth(布込み差分)→cloth-bundle-roundtrip(布を付けた束の往復)→cloth-then-skin-bundle-roundtrip(布を付けた束を外した直後にスキンを付けた束を足す)→fox-cape-bundle-roundtrip(スキンとマントを付けたキツネの束の往復)→post-resize(ポスト有効のままウィンドウ再構築)→scene-rect(シーンを提示画像の中の矩形へ描く)の各ステージを順に実行する。
+//! DoD自動検証: assets/smoke/を一時コピーへ複製して実行時形式へ1度だけ焼き、シェーダーと焼いた実行時形式をステージごとに複製して、quad(ホットリロード+厳密判定)→bundle-roundtrip(描画束0個と載せ直し)→helmet→particles→dev-ui→shadow(輝度相対比較)→fox(アニメ差分)→fox-bundle-roundtrip(スキンを付けた束の往復)→cloth(布込み差分)→cloth-bundle-roundtrip(布を付けた束の往復)→cloth-then-skin-bundle-roundtrip(布を付けた束を外した直後にスキンを付けた束を足す)→fox-cape-bundle-roundtrip(スキンとマントを付けたキツネの束の往復)→post-resize(ポスト有効のままウィンドウ再構築)→scene-rect(シーンを提示画像の中の矩形へ描く)→ui-only-alternation(3Dの描画とUIだけの描画を交互に行う)の各ステージを順に実行する。
 //! 参照: `_doc/開発スレッド/開発スレッド_2026-07-20_M0実装.md`「判断22」「判断29」「判断37」「判断45」「判断55」。
 
 mod copy_setup;

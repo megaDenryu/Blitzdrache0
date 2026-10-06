@@ -10,7 +10,7 @@ use super::pixel_readback;
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::アプリ;
 use crate::error::起動エラー;
-use crate::smoke::{self, スモークアクション};
+use crate::smoke::{self, UIだけの描画との交互の動作, スモークアクション};
 
 impl アプリ {
     pub(in crate::app) fn 実行して判定する(&mut self, アクション: スモークアクション, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動エラー> {
@@ -27,7 +27,8 @@ impl アプリ {
             | スモークアクション::開発UI判定
             | スモークアクション::シャドウ判定
             | スモークアクション::複数描画対象判定
-            | スモークアクション::描画束の無い絵の判定 => {
+            | スモークアクション::描画束の無い絵の判定
+            | スモークアクション::UIだけの描画との交互(UIだけの描画との交互の動作::シーンを描いて判定する) => {
                 pixel_readback::画素を判定する(レンダラー, 描画入力, アクション)?;
                 Ok(描画結果::提示した)
             }
