@@ -115,7 +115,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 21] = [
             "winit",
             "thiserror",
             "egui",
-            "egui-winit",
+            "egui-winit", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
         ],
     ),
     ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
