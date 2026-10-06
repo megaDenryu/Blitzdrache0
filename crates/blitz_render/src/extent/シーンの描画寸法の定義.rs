@@ -55,7 +55,7 @@ impl シーンの描画寸法 {
         Self::生成する(寸法.幅(), 寸法.高さ())
     }
 
-    /// GPU境界: 中間画像の確保と即時定数の梱包へ渡すVulkanの寸法へ戻す。
+    /// GPU境界: 中間画像の確保と即時定数の梱包と、3Dの中間画像を描くパスの宣言とグラフへの登録へ渡すVulkanの寸法へ戻す。
     pub(crate) fn vulkanの範囲へ写す(self) -> vk::Extent2D {
         vk::Extent2D { width: self.幅, height: self.高さ }
     }

@@ -24,7 +24,7 @@ impl 提示の寸法 {
         self.0.height
     }
 
-    /// GPU境界: UIのパスと読み戻しへ渡すVulkanの寸法へ戻す。
+    /// GPU境界: スワップチェーンのグラフへの登録と、UIのパスと明るさの圧縮のパスの宣言へ渡すVulkanの寸法へ戻す。
     pub(crate) fn vulkanの範囲へ写す(self) -> vk::Extent2D {
         self.0
     }
