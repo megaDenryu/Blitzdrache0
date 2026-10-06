@@ -132,6 +132,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 24] = [
         "blitz_editor",
         &[
             "blitz_appearance",
+            "blitz_chunk_editing_core", // 空の地形の寸法と高さを、層5のチャンクの高さの文書から取る
+            "blitz_design",
             "blitz_display",
             "blitz_engine",
             "blitz_math",

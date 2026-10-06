@@ -7,10 +7,11 @@ version.workspace = true
 workspace = true
 
 # エディターの実行ファイル(層6。コンポジションルート)。クレート名は仮の名前であり、xtask のインストーラーの定数1つが持つ。
-# 依存は手順(9)で最終的に要るものを先に書き、依存の木とインストーラーの経路を先に確かめる。
 # 参照: _doc/設計/ネイティブ版エディター基盤.md の判断9と段階Dの手順(9)
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }
+blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
+blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }

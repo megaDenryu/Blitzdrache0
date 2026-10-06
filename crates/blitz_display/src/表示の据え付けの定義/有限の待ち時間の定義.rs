@@ -29,6 +29,11 @@ impl 有限の待ち時間 {
         Ok(Self { 長さ })
     }
 
+    /// 待つ長さを返す。待機型のイベントループが次に起きる時刻を決めるために読む。
+    pub fn 長さ(self) -> Duration {
+        self.長さ
+    }
+
     /// 2つの待ち時間のうち短い方を返す。
     pub fn 短い方を選ぶ(self, 他方: Self) -> Self {
         if 他方.長さ < self.長さ { 他方 } else { self }
