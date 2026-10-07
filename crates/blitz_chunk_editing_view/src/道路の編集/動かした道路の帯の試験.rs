@@ -5,7 +5,7 @@ use blitz_chunk_editing_core::道路::{チャンクの道路, 道路のコマン
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 編集中のチャンク};
 use blitz_editor_core::編集できるファイル;
 
-use super::道路の編集の試験::{一チャンクの世界, 点, 画素から真上で指す, 真上から指す};
+use super::道路の編集の試験の段取り::{一チャンクの世界, 点, 画素から真上で指す, 真上から指す};
 use super::{編集中のチャンクの道路, 道路の編集};
 use crate::編集モード;
 
