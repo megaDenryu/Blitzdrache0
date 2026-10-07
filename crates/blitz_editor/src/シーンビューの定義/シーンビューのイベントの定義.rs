@@ -16,6 +16,7 @@ use blitz_chunk_editing_view::シフトキーの状態;
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_editor_view::シーンビューが受け取りうる入力;
 use winit::event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, WindowEvent};
+use winit::keyboard::{Key, NamedKey};
 
 use super::ウィンドウの中のカーソルの位置;
 use super::シーンビューのカメラの定義::視点のドラッグ;
@@ -72,6 +73,11 @@ impl<'出来事> シーンビューのイベント<'出来事> {
             Self::キー(_) => シーンビューが受け取りうる入力::キーの入力,
             Self::シフトキーの変化(_) | Self::フォーカスを失った | Self::寸法か倍率の変更 | Self::読まない出来事 => シーンビューが受け取りうる入力::入力でない出来事,
         }
+    }
+
+    /// Esc キーの押し下げか。筆の中止と道路の点のドラッグの中止が読む。
+    pub(crate) fn エスケープキーの押し下げか(&self) -> bool {
+        matches!(self, Self::キー(キー) if キー.state == ElementState::Pressed && キー.logical_key == Key::Named(NamedKey::Escape))
     }
 }
 
