@@ -13,10 +13,8 @@ use error::描画入力が空のフレームの布の検収エラー;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
 use crate::vegetation_run;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("cloth_empty");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("cloth_empty_shaders");
 /// 群がどちらの視錐台にも入らないシーン。中身は`vegetation_4`と同じ4個体の群であり、名前だけが違う。
 /// 名前が`vegetation`で始まらないため、初期カメラは既定の「原点を+Z側3メートルから見る」姿勢になり、
 /// 影の範囲も既定の「世界原点を中心とした半幅4メートル」になる(`crates/blitz_app/src/app/scene_camera.rs`・
@@ -29,7 +27,7 @@ const 布ありの引数: [&str; 4] = ["--no-post", "--report-draw-issue", "--re
 const 布なしの引数: [&str; 3] = ["--no-post", "--report-draw-issue", "--report-memory"];
 
 pub fn 視錐台外の布描画を確認する() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] cloth-empty成功: {要約}");
             ExitCode::SUCCESS
@@ -41,12 +39,12 @@ pub fn 視錐台外の布描画を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 描画入力が空のフレームの布の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 描画入力が空のフレームの布の検収エラー> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(描画入力が空のフレームの布の検収エラー::検証用アセットを生成できなかった);
     }
-    let 実行環境 = vegetation_run::植生世界の実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ))?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&検証の出力ルート::既定().名前が指す置き場(シェーダーコピー先)).map_err(描画入力が空のフレームの布の検収エラー::シェーダーの一時コピーを作れなかった)?;
+    let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート.置き場().視錐台外の布の検収().このディレクトリ().外部の道具へ渡すパス().to_path_buf())?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&出力ルート.置き場().視錐台外の布の検収のシェーダー().このディレクトリ().外部の道具へ渡すパス().to_path_buf()).map_err(描画入力が空のフレームの布の検収エラー::シェーダーの一時コピーを作れなかった)?;
 
     let 布あり = 描く(&実行環境, "cloth", &シェーダー入口, &布ありの引数)?;
     let 布なし = 描く(&実行環境, "no_cloth", &シェーダー入口, &布なしの引数)?;

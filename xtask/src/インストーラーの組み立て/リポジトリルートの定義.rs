@@ -38,11 +38,6 @@ impl リポジトリルート {
         self.0.join(インストーラーの材料の置き場の名前)
     }
 
-    /// 相対のパスをこのリポジトリルートからの絶対パスにする。絶対のパスはそのまま返す。cargo をリポジトリルートで起動するため、cargo が解く場所と同じになる。
-    pub(super) fn リポジトリルートからの絶対パスにする(&self, パス: PathBuf) -> PathBuf {
-        if パス.is_absolute() { パス } else { self.0.join(パス) }
-    }
-
     /// 作業ディレクトリをこのリポジトリルートにした cargo の起動のコマンド。引数は呼び出し側が足す。
     pub(super) fn リポジトリルートで起動するcargoのコマンド(&self) -> Command {
         let mut コマンド = Command::new("cargo");

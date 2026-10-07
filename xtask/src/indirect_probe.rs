@@ -29,10 +29,9 @@ mod summary;
 
 use std::process::ExitCode;
 
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 use error::間接照明の探りの検収エラー;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("indirect_probe");
 
 /// 夜の一日内秒。太陽高度が地平線より十分下にあり、方向光の強度が0になる時刻である。間接光だけが板の画素に出る。
 const 夜の一日内秒: &str = "0";
@@ -43,7 +42,7 @@ const 方位の違う夜の一日内秒: &str = "68277";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] indirect-probe成功: {要約}");
             ExitCode::SUCCESS
@@ -55,11 +54,11 @@ pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 間接照明の探りの検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収エラー> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return Err(間接照明の探りの検収エラー::検証用アセットを生成できなかった);
     }
-    let 実行環境 = run::実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ))?;
+    let 実行環境 = run::実行環境を作る(出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().外部の道具へ渡すパス().to_path_buf())?;
 
     let 拡散 = conditions::条件を判定する(&実行環境, "diffuse", "diffuse", 夜の一日内秒)?;
     let 段別 = conditions::条件を判定する(&実行環境, "specular_level", "specular-level", 夜の一日内秒)?;

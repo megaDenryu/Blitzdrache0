@@ -32,13 +32,11 @@ use std::process::ExitCode;
 use error::深度プリパスの費用計測エラー;
 
 use crate::release_build::{計測の生値のファイル, 計測の窓の集約のファイル};
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("depth_prepass_cost");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("depth_prepass_cost_shaders");
 
 pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -> ExitCode {
-    match 計測する(引数一覧) {
+    match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] depth-prepass-cost成功: {要約}");
             ExitCode::SUCCESS
@@ -50,15 +48,15 @@ pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -
     }
 }
 
-fn 計測する(引数一覧: &[String]) -> Result<String, 深度プリパスの費用計測エラー> {
+fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 深度プリパスの費用計測エラー> {
     let 指定 = plan::引数を読む(引数一覧)?;
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return Err(深度プリパスの費用計測エラー::検証用アセットを生成できなかった);
     }
     let 由来 = crate::release_build::計測用に構築する("depth-prepass-cost").map_err(深度プリパスの費用計測エラー::計測用の構築が失敗した)?;
-    let 出力先 = 検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ);
+    let 出力先 = 出力ルート.置き場().深度プリパスの費用の計測().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
     std::fs::create_dir_all(&出力先).map_err(|誤り| 深度プリパスの費用計測エラー::出力先を作れなかった { 誤り })?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&検証の出力ルート::既定().名前が指す置き場(シェーダーコピー先)).map_err(深度プリパスの費用計測エラー::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&出力ルート.置き場().深度プリパスの費用の計測のシェーダー().このディレクトリ().外部の道具へ渡すパス().to_path_buf()).map_err(深度プリパスの費用計測エラー::シェーダーの一時コピーを作れなかった)?;
 
     let 標本一覧 = 周回する(&出力先, &シェーダー入口, &指定)?;
     judgment::値が有限であることを確かめる(&標本一覧)?;

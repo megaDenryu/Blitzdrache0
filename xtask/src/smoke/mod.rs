@@ -15,12 +15,12 @@ mod 描画束の往復のステージ;
 
 use std::process::ExitCode;
 
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
 /// スモークが焼く実行時形式の原本の置き場。一時コピーしたソースから焼く先であり、既定の置き場を汚さない。ステージはここを直に読まない。
-const スモークの実行時形式の置き場: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("smoke_runtime_assets");
 
 pub fn スモークを実行する() -> ExitCode {
+    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
     let アセットルート = match copy_setup::アセットを一時コピーする() {
         Ok(パス) => パス,
         Err(誤り) => {
@@ -28,7 +28,7 @@ pub fn スモークを実行する() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let 実行時アセットルート = 検証の出力ルート::既定().名前が指す置き場(スモークの実行時形式の置き場);
+    let 実行時アセットルート = 出力ルート.置き場().スモークの実行時形式().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
     if !crate::compile_assets::既定を生成する() || !crate::compile_assets::実行時形式を生成する(&アセットルート, &実行時アセットルート, crate::asset_generator::世界名::板の世界) {
         return ExitCode::FAILURE;
     }

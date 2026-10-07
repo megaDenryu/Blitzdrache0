@@ -24,13 +24,11 @@ use std::process::ExitCode;
 use error::律速切り分けの計測エラー;
 
 use crate::release_build::計測の生値のファイル;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("shadow_probe");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("shadow_probe_shaders");
 
 pub(crate) fn 影の律速切り分けを計測する(引数一覧: &[String]) -> ExitCode {
-    match 走らせる(引数一覧) {
+    match 走らせる(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(標本一覧) => {
             table::表示する(&標本一覧);
             println!("[xtask] shadow-probe成功: 標本{}件", 標本一覧.len());
@@ -43,7 +41,7 @@ pub(crate) fn 影の律速切り分けを計測する(引数一覧: &[String]) -
     }
 }
 
-fn 走らせる(引数一覧: &[String]) -> Result<Vec<record::一標本>, 律速切り分けの計測エラー> {
+fn 走らせる(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<Vec<record::一標本>, 律速切り分けの計測エラー> {
     let 指定 = plan::引数を読む(引数一覧)?;
     let 条件一覧 = plan::軸の条件一覧(指定.軸);
     let 周回数 = plan::周回数を決める(指定.指定された周回数, 条件一覧.len());
@@ -54,10 +52,10 @@ fn 走らせる(引数一覧: &[String]) -> Result<Vec<record::一標本>, 律�
         return Err(律速切り分けの計測エラー::検証用ソースアセットを生成できなかった);
     }
     crate::release_build::計測用に構築する("shadow-probe").map_err(律速切り分けの計測エラー::計測用の構築が失敗した)?;
-    let ルート = 検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ);
+    let ルート = 出力ルート.置き場().影の律速切り分けの計測().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
     let 出力先 = ルート.join(指定.軸.文字列());
     std::fs::create_dir_all(&出力先).map_err(|誤り| 律速切り分けの計測エラー::出力先を作れなかった { パス: 出力先.clone(), 誤り })?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&検証の出力ルート::既定().名前が指す置き場(シェーダーコピー先)).map_err(律速切り分けの計測エラー::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&出力ルート.置き場().影の律速切り分けの計測のシェーダー().このディレクトリ().外部の道具へ渡すパス().to_path_buf()).map_err(律速切り分けの計測エラー::シェーダーの一時コピーを作れなかった)?;
     let 置き場 = assets::アセットの置き場::焼く(&ルート, &条件一覧, 指定.チャンクあたり個体数)?;
     let 順序 = schedule::交互の順序(条件一覧.len(), 周回数);
     let mut 標本一覧 = Vec::with_capacity(順序.len());

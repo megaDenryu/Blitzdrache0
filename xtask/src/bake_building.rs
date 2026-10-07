@@ -16,17 +16,16 @@ use crate::asset_generator::世界名;
 use crate::compile_assets;
 use crate::editor::building_outline_catalog;
 use crate::editor::project_root::プロジェクトルート;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 use crate::リポジトリのパス::リポジトリのルート;
 
 /// 建物1棟だけの検証世界の実行時アセットの置き場。焼く側と開く側が同じ文字列を見る。
-const 検証世界の出力ルート: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("one_building_assets");
 
 /// 焼きまでで止めて窓を開かない選択肢。機械の検収がこれを付けて呼ぶ。
 const 焼きまでで止める選択肢: &str = "--bake-only";
 
 pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
-    match 焼いて開く(引数一覧) {
+    match 焼いて開く(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(コード) => コード,
         Err(誤り) => {
             eprintln!("[xtask] {誤り}");
@@ -35,7 +34,7 @@ pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 焼いて開く(引数一覧: &[String]) -> Result<ExitCode, String> {
+fn 焼いて開く(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<ExitCode, String> {
     let 建物定義の識別子 = 建物定義の識別子を引数から取り出す(引数一覧)?;
     let ルート = リポジトリのルート();
     let リポジトリルート = ルート.外部の道具へ渡すパス();
@@ -45,7 +44,7 @@ fn 焼いて開く(引数一覧: &[String]) -> Result<ExitCode, String> {
     println!("建物外形カタログ: {}", カタログ.display());
 
     source_export::編集サーバーのビンで書き出す(リポジトリルート, 建物定義の識別子, 引数一覧)?;
-    let 出力ルート = 検証の出力ルート::既定().名前が指す置き場(検証世界の出力ルート);
+    let 出力ルート = 出力ルート.置き場().建物一棟の検証世界の実行時形式().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
     let 焼けたか = compile_assets::実行時形式を生成する(compile_assets::ソースルート(), &出力ルート, 世界名::建物一棟の検証世界);
     if !焼けたか {
         return Err(format!("建物{建物定義の識別子}の検証世界を焼けなかった"));

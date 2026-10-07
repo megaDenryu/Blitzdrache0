@@ -11,17 +11,16 @@ use blitz_asset_compiler::内容ハッシュ;
 
 use super::照合のエラー::焼いた実行時形式の照合のエラー;
 use super::照合のラベルの定義::照合のラベル;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 use crate::ファイルごとの内容ハッシュの表::ファイルごとの内容ハッシュの表;
 
-const 表の置き場: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("bake_digest_tables");
 const 書式の宣言: &str = "bake-digest-table 1";
 
 pub(super) struct 照合の表のファイル(PathBuf);
 
 impl 照合の表のファイル {
-    pub(super) fn ラベルから指す(ラベル: &照合のラベル) -> Self {
-        Self(検証の出力ルート::既定().名前が指す置き場(表の置き場).join(ラベル.表のファイル名()))
+    pub(super) fn ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Self {
+        Self(出力ルート.置き場().焼いた実行時形式の照合の表().このディレクトリ().外部の道具へ渡すパス().to_path_buf().join(ラベル.表のファイル名()))
     }
 
     pub(super) fn 表示用の表記(&self) -> String {
