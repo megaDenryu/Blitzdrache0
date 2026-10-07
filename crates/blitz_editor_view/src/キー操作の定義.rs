@@ -1,20 +1,20 @@
-//! キー操作: 利用者がキーで求めた、文書の操作(新しく作る・開く・保存する・閉じる)か履歴の操作(取り消す・やり直す)のどちらかと、その2種類のキーをまとめて押された順に受け取る工程。
+//! キー操作: 利用者がキーで求めた、ファイルの操作(新しく作る・開く・保存する・閉じる)か履歴の操作(取り消す・やり直す)のどちらかと、その2種類のキーをまとめて押された順に受け取る工程。
 //!
 //! 2種類を1つの列挙にまとめるのは、同じ描画に Ctrl+Z と Ctrl+S が届いたとき、押された順(取り消してから保存する)で行うためである。種類ごとの列に分けると、片方を全部行ってからもう片方を行うことになり、順が入れ替わる。
-//! キーは egui の入力から読む。層4は winit を知らないが、ウィンドウの出来事はすべて egui へ渡っており、egui はどの欄に焦点があってもキーの出来事を持つためである。入力欄に焦点があっても、取り消しは文書の取り消しとして効く(操作と保存の約束の「取り消しとやり直し」)。
-//! 参照: `_doc/設計/ネイティブ版エディターの操作と保存.md`「操作の対応表」「文書の開閉の手順」「取り消しとやり直し」。
+//! キーは egui の入力から読む。層4は winit を知らないが、ウィンドウの出来事はすべて egui へ渡っており、egui はどの欄に焦点があってもキーの出来事を持つためである。入力欄に焦点があっても、取り消しはファイルの取り消しとして効く(操作と保存の約束の「取り消しとやり直し」)。
+//! 参照: `_doc/設計/ネイティブ版エディターの操作と保存.md`「操作の対応表」「ファイルの開閉の手順」「取り消しとやり直し」。
 
 use blitz_design::{M不変データ, M値オブジェクト};
 use egui::{Key, KeyboardShortcut, Modifiers};
 
-use super::{履歴の操作, 文書の操作};
+use super::{ファイルの操作, 履歴の操作};
 
-/// キー操作とは、利用者がキーで求めた、文書の操作か履歴の操作のどちらかのことである。
+/// キー操作とは、利用者がキーで求めた、ファイルの操作か履歴の操作のどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum キー操作 {
-    /// 文書を新しく作る・開く・保存する・閉じるのどれか。
-    文書(文書の操作),
-    /// 開いている文書の直前の操作を取り消すか、取り消した操作をやり直すか。
+    /// ファイルを新しく作る・開く・保存する・閉じるのどれか。
+    ファイル(ファイルの操作),
+    /// 開いているファイルの直前の操作を取り消すか、取り消した操作をやり直すか。
     履歴(履歴の操作),
 }
 
@@ -24,10 +24,10 @@ impl M値オブジェクト for キー操作 {}
 /// 操作と、それを求めるキーの組み合わせ。Ctrl は macOS では Command に当たる。
 /// 注意: egui は Shift と Alt を余分に押していても組み合わせに当たると判定するため、Ctrl+Shift+Z を Ctrl+Z より先に置く。後ろへ置くと Ctrl+Shift+Z が取り消しになる。
 const 操作とキーの対応: [(キー操作, KeyboardShortcut); 7] = [
-    (キー操作::文書(文書の操作::新しく作る), KeyboardShortcut::new(Modifiers::COMMAND, Key::N)),
-    (キー操作::文書(文書の操作::開く), KeyboardShortcut::new(Modifiers::COMMAND, Key::O)),
-    (キー操作::文書(文書の操作::保存する), KeyboardShortcut::new(Modifiers::COMMAND, Key::S)),
-    (キー操作::文書(文書の操作::閉じる), KeyboardShortcut::new(Modifiers::COMMAND, Key::W)),
+    (キー操作::ファイル(ファイルの操作::新しく作る), KeyboardShortcut::new(Modifiers::COMMAND, Key::N)),
+    (キー操作::ファイル(ファイルの操作::開く), KeyboardShortcut::new(Modifiers::COMMAND, Key::O)),
+    (キー操作::ファイル(ファイルの操作::保存する), KeyboardShortcut::new(Modifiers::COMMAND, Key::S)),
+    (キー操作::ファイル(ファイルの操作::閉じる), KeyboardShortcut::new(Modifiers::COMMAND, Key::W)),
     (キー操作::履歴(履歴の操作::やり直す), KeyboardShortcut::new(Modifiers::COMMAND.plus(Modifiers::SHIFT), Key::Z)),
     (キー操作::履歴(履歴の操作::やり直す), KeyboardShortcut::new(Modifiers::COMMAND, Key::Y)),
     (キー操作::履歴(履歴の操作::取り消す), KeyboardShortcut::new(Modifiers::COMMAND, Key::Z)),
