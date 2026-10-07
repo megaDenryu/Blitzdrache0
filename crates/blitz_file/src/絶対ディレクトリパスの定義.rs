@@ -5,6 +5,8 @@
 
 #[path = "絶対ディレクトリパスの定義/ルートの作り方.rs"]
 mod ルートの作り方;
+#[path = "絶対ディレクトリパスの定義/直下の項目の削除.rs"]
+mod 直下の項目の削除;
 
 use std::fmt;
 use std::path::{Path, PathBuf};
