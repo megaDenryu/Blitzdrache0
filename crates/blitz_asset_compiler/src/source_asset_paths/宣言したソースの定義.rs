@@ -10,8 +10,8 @@ use blitz_file::{名前を作れない理由, 絶対ファイルパス};
 
 pub use 原型のソースの選択肢の定義::{世界に置くソース, 動作確認のソース, 小物のソース};
 
-use super::部品の名前の定義::部品の名前;
 use super::ソースアセットのパス;
+use super::部品の名前の定義::部品の名前;
 
 /// 宣言の表が読むソースファイル1つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

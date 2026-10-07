@@ -29,7 +29,11 @@ pub(crate) fn エディターの地形の焼き直しを計測する(引数一�
         eprintln!("[xtask] editor-terrain-rebake失敗: 受け付ける引数は {デバッグ版の旗} と {四つのチャンクの角の引数} だけである(受け取った: {知らない旗})");
         return ExitCode::FAILURE;
     }
-    let 構築 = if 引数一覧.iter().any(|旗| 旗 == デバッグ版の旗) { 構築の種類::デバッグ版 } else { 構築の種類::リリース版 };
+    let 構築 = if 引数一覧.iter().any(|旗| 旗 == デバッグ版の旗) {
+        構築の種類::デバッグ版
+    } else {
+        構築の種類::リリース版
+    };
     let クレート名 = エディターの実行ファイルのクレート::クレート名();
     let mut 命令 = Command::new("cargo");
     命令.current_dir(crate::リポジトリのパス::リポジトリのルート().外部の道具へ渡すパス()).arg("run");

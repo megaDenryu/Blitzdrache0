@@ -7,8 +7,8 @@ use std::path::Path;
 use crate::asset_generator::同居植生の個体数;
 
 use super::error::物量計測エラー;
-use super::{condition, point, run, validation};
 use super::反復回数;
+use super::{condition, point, run, validation};
 use crate::verify::検証の出力ルート;
 
 pub(super) fn 測る(出力ルート: &検証の出力ルート, 物量点一覧: &[usize], 条件: &condition::計測条件) -> Result<Vec<point::物量点の結果>, 物量計測エラー> {

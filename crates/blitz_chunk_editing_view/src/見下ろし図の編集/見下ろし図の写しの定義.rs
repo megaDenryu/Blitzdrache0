@@ -3,7 +3,7 @@
 //! パネルは描画ごとに値として作り直されるため、写しは複製せず `Arc` で共有して持つ(設計オントロジー 2.5.3 の共通の法則3)。
 //! 注意: 等しさは窓と下書きと揃いと升内平均で決め、下地のテクスチャは比べない。テクスチャの参照は中身を差し替えても同じものを指し、egui の参照が等しさを持たないためである。
 
-use blitz_chunk_editing_core::見下ろし図::{下書きと正本の揃い, 粗マスの塗り, 粗マスの位置, 粗マスの塗りの一覧, 見下ろし図の下書き};
+use blitz_chunk_editing_core::見下ろし図::{下書きと正本の揃い, 粗マスの位置, 粗マスの塗り, 粗マスの塗りの一覧, 見下ろし図の下書き};
 use blitz_chunk_editing_core::{チャンクの窓, 世界のファイル, 編集中のチャンク};
 use blitz_design::M共有される不変データ;
 use sengen_egui::登録したテクスチャの参照;
@@ -84,6 +84,12 @@ impl PartialEq for 見下ろし図の写し {
 
 impl std::fmt::Debug for 見下ろし図の写し {
     fn fmt(&self, 出力: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        出力.debug_struct("見下ろし図の写し").field("窓", &self.窓).field("下書き", &self.下書き).field("揃い", &self.揃い).field("下地を作ったか", &self.下地.is_some()).finish()
+        出力
+            .debug_struct("見下ろし図の写し")
+            .field("窓", &self.窓)
+            .field("下書き", &self.下書き)
+            .field("揃い", &self.揃い)
+            .field("下地を作ったか", &self.下地.is_some())
+            .finish()
     }
 }

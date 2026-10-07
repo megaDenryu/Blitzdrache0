@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_chunk_editing_view::見下ろし図の編集::{見下ろし図の下地の画素, 見下ろし図の写し, 表示面};
+use blitz_chunk_editing_view::見下ろし図の編集::{表示面, 見下ろし図の下地の画素, 見下ろし図の写し};
 use blitz_display::表示の据え付けの定義::表示の据え付け;
 use sengen_egui::{差し替えられるテクスチャ, 拡大縮小の仕方, 画素の並び, 画素数の寸法};
 

@@ -9,7 +9,7 @@
 use super::super::catalog::{アセット定義, ソース種別, 同居植生宣言};
 use super::asset_declaration::地形世界の起動時シーン;
 use super::definition_kind::{ソース専用定義, 必須定義};
-use crate::{宣言したソース, 世界に置くソース};
+use crate::{世界に置くソース, 宣言したソース};
 
 /// 診断世界が同居させる原型1件。安定IDとソースの対応をここで結ぶ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

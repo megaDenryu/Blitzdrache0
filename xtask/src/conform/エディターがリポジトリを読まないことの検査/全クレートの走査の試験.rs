@@ -1,7 +1,7 @@
 use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
 use super::super::クレート依存の一覧の定義::クレート名;
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::{リポジトリに頼る書き方の判定, 指定したクレートのソースを検査する, 検査するエディターのクレート};
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use std::error::Error;
 
 #[test]

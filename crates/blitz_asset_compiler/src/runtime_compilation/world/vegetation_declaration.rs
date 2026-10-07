@@ -5,7 +5,7 @@
 use super::super::catalog::{アセット定義, ソース種別};
 use super::asset_declaration::植生詳細段原型ソース;
 use super::definition_kind::必須定義;
-use crate::{宣言したソース, 世界に置くソース};
+use crate::{世界に置くソース, 宣言したソース};
 
 /// 植生世界の原型ソース。起動時シーンもチャンクもこの1つのglTFを原型として読む。
 const 植生原型ソース: 宣言したソース = 宣言したソース::世界に置く(世界に置くソース::植生の原型);

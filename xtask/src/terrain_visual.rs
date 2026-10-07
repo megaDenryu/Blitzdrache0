@@ -19,7 +19,6 @@ use crate::acceptance::検収の実行名;
 use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
-
 pub fn 目視見本の世界を目視確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

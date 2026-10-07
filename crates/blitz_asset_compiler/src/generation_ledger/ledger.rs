@@ -13,8 +13,8 @@ use super::content_hash::内容ハッシュ;
 use super::error::生成台帳エラー;
 use super::heading::生成台帳の見出し;
 use super::ledger_text::生成台帳の本文;
-use super::生成台帳のファイルの定義::生成台帳のファイル;
 use super::read_result::生成台帳の読み込み結果;
+use super::生成台帳のファイルの定義::生成台帳のファイル;
 
 /// チャンク1つを焼き直すか据え置くかの判定。据え置く選択肢が内容ハッシュを持つのは、
 /// 次の台帳へそのまま記録し直すためである。

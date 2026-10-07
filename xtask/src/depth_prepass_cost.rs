@@ -34,7 +34,6 @@ use error::深度プリパスの費用計測エラー;
 use crate::release_build::{計測の生値のファイル, 計測の窓の集約のファイル};
 use crate::verify::検証の出力ルート;
 
-
 pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -> ExitCode {
     match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(要約) => {

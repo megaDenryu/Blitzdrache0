@@ -12,11 +12,11 @@ use super::{cluster_light_assignment_stage, depth_prepass_stage, local_visibilit
 use crate::clear_color::クリアカラー;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::depth_injection;
-use crate::vulkan::重みの画像の書き換え;
 use crate::vulkan::frame::record::scene_pass;
 use crate::vulkan::frame::{任意描画入力, 描画対象入力};
 use crate::vulkan::graph;
 use crate::vulkan::graph::クリア指定;
+use crate::vulkan::重みの画像の書き換え;
 
 /// 局所可視性補正を積んだフレームだけ、両側ぼかしが書いた画像のハンドルを返す。読み戻しの処理位置がこの画像を転送元に選べるのは、
 /// 同じグラフの中で状態を追われているハンドルを受け取ったときだけである。同じ画像をもう一度登録すると2本の状態の追跡が並び、

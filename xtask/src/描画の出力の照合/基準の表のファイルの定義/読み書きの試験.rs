@@ -9,8 +9,8 @@ use super::super::基準の表の定義::基準の表;
 use super::super::報告の項目の定義::報告の項目;
 use super::super::検収の入口の定義::検収の入口;
 use super::super::照合の置き場の定義::照合の置き場;
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::基準の表のファイル;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use blitz_asset_compiler::内容ハッシュ;
 
 #[test]

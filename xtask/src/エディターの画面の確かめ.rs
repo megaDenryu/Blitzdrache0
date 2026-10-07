@@ -13,8 +13,8 @@ use std::process::{Command, ExitCode};
 use blitz_file::絶対ディレクトリパス;
 
 use crate::verify::検証の出力ルート;
-use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
+use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
 /// エディターへ渡す、画面の確かめを選ぶ引数。エディターの起動の指定と同じ語であることを、conform の正本と写しの定数の一致の検査が確かめる。
 const 画面の確かめの引数: &str = "--screen-check";

@@ -14,7 +14,6 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 use error::板の材質境界の検収エラー;
 
-
 pub fn 多材質シーンの描画を確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

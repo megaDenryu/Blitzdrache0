@@ -3,7 +3,6 @@
 //! 文面が実行すべき命令を名指すのは、揃わなかったときに別の道へ倒さず人の手へ返すためである。
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
 
-
 use blitz_asset_compiler::{アセット配置エラー, 生成台帳エラー};
 use blitz_file::絶対ファイルパス;
 

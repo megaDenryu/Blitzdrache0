@@ -25,7 +25,6 @@ use crate::release_build::計測の生値のファイル;
 use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
-
 pub(crate) fn hdr輝度を実測する() -> ExitCode {
     match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

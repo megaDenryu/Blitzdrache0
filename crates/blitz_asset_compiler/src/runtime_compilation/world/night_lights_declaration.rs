@@ -13,7 +13,7 @@
 use super::super::catalog::アセット定義;
 use super::super::source_kind::{ソース種別, 固定物の据え付け宣言};
 use super::definition_kind::ソース専用定義;
-use crate::{宣言したソース, 世界に置くソース};
+use crate::{世界に置くソース, 宣言したソース};
 
 /// 影付きの1件目の灯の傍らに立てる、細く高い角柱の原型を指す安定ID。実行時形式は焼かず、地面のチャンクが素材として読むだけである。
 const 細く高い角柱: (&str, 宣言したソース) = ("night_lights_tall_pillar", 宣言したソース::世界に置く(世界に置くソース::夜の高い柱));

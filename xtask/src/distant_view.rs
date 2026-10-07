@@ -14,7 +14,6 @@ use crate::verify::検証の出力ルート;
 use error::遠景構図の検収エラー;
 use plan::実行の別;
 
-
 pub(crate) fn 遠景を撮影して判定する(引数一覧: &[String]) -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(要約) => {

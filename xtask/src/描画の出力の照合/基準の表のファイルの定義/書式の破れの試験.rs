@@ -1,8 +1,8 @@
 use super::super::基準のラベルの定義::基準のラベル;
 use super::super::照合のエラーの定義::描画の出力の照合のエラー;
 use super::super::照合の置き場の定義::照合の置き場;
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::基準の表のファイル;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use std::error::Error;
 
 fn 破れを確かめる(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {

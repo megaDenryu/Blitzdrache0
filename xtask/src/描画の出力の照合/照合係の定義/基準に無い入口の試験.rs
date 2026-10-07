@@ -3,9 +3,9 @@ use super::super::基準のラベルの定義::基準のラベル;
 use super::super::基準の表のファイルの定義::基準の表のファイル;
 use super::super::基準の表の定義::基準の表;
 use super::super::照合のエラーの定義::描画の出力の照合のエラー;
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::super::走査の範囲の定義::走査の範囲;
 use super::描画の出力の照合係;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use std::collections::BTreeMap;
 use std::error::Error;
 

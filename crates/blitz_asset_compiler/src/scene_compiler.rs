@@ -13,9 +13,9 @@ use blitz_engine::アセットID;
 use blitz_file::絶対ファイルパス;
 
 use crate::error::アセットコンパイルエラー;
-use crate::コンパイル時カタログの定義::コンパイル時カタログ;
 use crate::placement::配置の種;
 use crate::texture_storage::テクスチャ格納の方式;
+use crate::コンパイル時カタログの定義::コンパイル時カタログ;
 
 pub struct ソースアセットのコンパイル係<'カタログ> {
     カタログ: &'カタログ コンパイル時カタログ,

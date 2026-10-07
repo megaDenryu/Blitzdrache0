@@ -26,7 +26,6 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 use error::ブロック圧縮の検収エラー;
 
-
 pub fn テクスチャ圧縮を確認する() -> ExitCode {
     match ブロック圧縮の絵を撮って判定する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

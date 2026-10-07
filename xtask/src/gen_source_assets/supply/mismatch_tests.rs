@@ -4,7 +4,6 @@
 
 #![allow(clippy::unwrap_used)]
 
-
 use super::buffer_group::検証用の世界一式の共有バッファ;
 use super::counting_launch::起こされた回数を数える偽の起こし係;
 use super::test_scene::{使い捨ての場面, 偽の生成器の振る舞い};

@@ -4,8 +4,8 @@
 
 use std::path::PathBuf;
 
-use super::パッケージ名の定義::パッケージ名;
 use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
+use super::パッケージ名の定義::パッケージ名;
 use crate::verify::検証の出力ルート;
 
 /// release のビルドの成果物を cargo が置く場所。出力の木の直下である。

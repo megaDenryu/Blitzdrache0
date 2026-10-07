@@ -16,14 +16,14 @@ mod builtin_include_bytes;
 mod builtin_include_bytes_tests;
 mod extract;
 mod include_bytes_argument;
-#[path = "duplicate_file_literal/モジュールのファイルを指す属性.rs"]
-mod モジュールのファイルを指す属性;
 mod scan_scope;
 mod self_reference;
 mod tally;
 mod test_item_skip;
 #[cfg(test)]
 mod tests;
+#[path = "duplicate_file_literal/モジュールのファイルを指す属性.rs"]
+mod モジュールのファイルを指す属性;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -50,7 +50,7 @@ pub fn 全ファイルを検査する(リポジトリ: &リポジトリの中の
 pub(super) struct 出現箇所 {
     pub(super) パス: PathBuf,
     pub(super) 行番号: usize,
-    pub(super) 取り込みの引数か: bool, // `include_bytes!`の引数の中に在るか。ビルド時に焼いた成果物の取り込みかの判定に使う
+    pub(super) 取り込みの引数か: bool,                          // `include_bytes!`の引数の中に在るか。ビルド時に焼いた成果物の取り込みかの判定に使う
     pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元の置き場から解いたファイル
 }
 

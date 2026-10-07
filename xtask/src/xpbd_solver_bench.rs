@@ -34,7 +34,6 @@ use error::XPBDの並列方式の計測エラー;
 use crate::release_build::{計測の生値のファイル, 計測の窓の集約のファイル};
 use crate::verify::検証の出力ルート;
 
-
 pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCode {
     match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(要約) => {

@@ -33,7 +33,6 @@ use error::影の欠落計器のエラー;
 use crate::acceptance::検収エラー;
 use crate::verify::検証の出力ルート;
 
-
 pub fn 影の欠落を計測する(引数一覧: &[String]) -> ExitCode {
     match 測る(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(要約) => {

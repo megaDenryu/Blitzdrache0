@@ -16,7 +16,6 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 use error::資源表世代の差し替えの検収エラー;
 
-
 pub fn 材質差し替えの描画を確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

@@ -2,8 +2,8 @@ use std::error::Error;
 use std::path::Path;
 
 use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::{クレート依存の一覧, クレート名};
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 
 fn 宣言を足す(一覧: &mut クレート依存の一覧, 名前: &str, 依存節: &str) {
     一覧.宣言を足す(&Path::new(名前).join(パッケージ宣言のファイル名), &format!("[package]\nname = \"{名前}\"\n{依存節}"));

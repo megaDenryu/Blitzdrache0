@@ -35,7 +35,6 @@ use error::空のベイク済み画像の生成の検収エラー;
 use crate::verify::検証の出力ルート;
 use time_of_day_argument::一日内秒を読む;
 
-
 pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[String]) -> ExitCode {
     let 時刻 = match 一日内秒を読む(引数一覧) {
         Ok(時刻) => 時刻,

@@ -26,7 +26,6 @@ use error::律速切り分けの計測エラー;
 use crate::release_build::計測の生値のファイル;
 use crate::verify::検証の出力ルート;
 
-
 pub(crate) fn 影の律速切り分けを計測する(引数一覧: &[String]) -> ExitCode {
     match 走らせる(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(標本一覧) => {

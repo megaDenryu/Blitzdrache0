@@ -2,9 +2,9 @@ use std::error::Error;
 use std::fs::{File, FileTimes};
 use std::time::{Duration, SystemTime};
 
-use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::super::走査の範囲の定義::走査の範囲;
 use super::更新されたファイルの走査;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 
 #[test]
 fn 起点より古いファイルを外し起点と同じ時刻のファイルを含める() -> Result<(), Box<dyn Error>> {

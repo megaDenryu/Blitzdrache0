@@ -46,7 +46,12 @@ mod tests {
 
     fn 値の判定一覧(原文: &str) -> Vec<(String, bool)> {
         let 断片一覧 = 字句へ分ける(原文);
-        断片一覧.iter().enumerate().filter(|(_, 断片)| 断片.区分 == 字句の区分::文字列リテラル).map(|(添字, 断片)| (断片.中身.clone(), 属性の値か(&断片一覧, 添字))).collect()
+        断片一覧
+            .iter()
+            .enumerate()
+            .filter(|(_, 断片)| 断片.区分 == 字句の区分::文字列リテラル)
+            .map(|(添字, 断片)| (断片.中身.clone(), 属性の値か(&断片一覧, 添字)))
+            .collect()
     }
 
     #[test]

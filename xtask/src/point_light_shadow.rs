@@ -29,7 +29,6 @@ use error::点光源の影の検収エラー;
 use crate::multi_light_world::world;
 use crate::verify::検証の出力ルート;
 
-
 pub fn 点光源の影を確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

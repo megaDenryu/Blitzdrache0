@@ -10,8 +10,8 @@ mod material_board;
 mod music;
 mod world;
 
-pub use data_directory::{チャンクのパス, プロジェクトの中のパス};
 use data_directory::編集データディレクトリ;
+pub use data_directory::{チャンクのパス, プロジェクトの中のパス};
 
 use crate::project_root::プロジェクトルート;
 use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, マザーハイトマップ, マテリアル台帳, 地表材質の重み, 大域世界構造, 楽曲, 楽曲ID};

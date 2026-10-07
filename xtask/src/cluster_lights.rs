@@ -27,7 +27,6 @@ use error::クラスタ多光源の検収エラー;
 use crate::multi_light_world::world;
 use crate::verify::検証の出力ルート;
 
-
 pub fn 多光源クラスタを確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

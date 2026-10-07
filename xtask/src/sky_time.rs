@@ -32,7 +32,6 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 use error::時刻帯ごとの空の検収エラー;
 
-
 pub fn 時刻別の空を確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {

@@ -35,7 +35,6 @@ use error::局所可視性補正の検収エラー;
 use crate::acceptance::{圧縮前のHDR画像, 描画検収の実行環境, 検収の実行名, 検収エラー};
 use crate::verify::検証の出力ルート;
 
-
 /// 起動指定へ渡す形の語。並びは平面・段差・球・凹面であり、遮蔽が出ない形から出る形へ向かう。
 const 形の一覧: [&str; 4] = ["plane", "step", "sphere", "concave"];
 

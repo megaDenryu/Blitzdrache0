@@ -5,7 +5,7 @@
 //! 見本の集落の小物の表を`village_declaration`が持つのと同じ分け方である。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
-use crate::{宣言したソース, 小物のソース, 傾きの好み, 出現割合の範囲, 地表への据え方, 大きさの範囲};
+use crate::{傾きの好み, 出現割合の範囲, 地表への据え方, 大きさの範囲, 宣言したソース, 小物のソース};
 
 use super::super::archetype_identity::原型の識別;
 use super::super::source_kind::原型と置き方の宣言;

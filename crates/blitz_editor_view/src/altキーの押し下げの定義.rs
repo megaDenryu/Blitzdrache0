@@ -29,6 +29,10 @@ impl Altキーの押し下げ {
         if !押した瞬間 || 修飾キー.command || 修飾キー.ctrl {
             return None;
         }
-        Some(if 修飾キー.shift { 道具へ渡すキー::シフトキーを押しながらAltキーを押した } else { 道具へ渡すキー::Altキーを押した })
+        Some(if 修飾キー.shift {
+            道具へ渡すキー::シフトキーを押しながらAltキーを押した
+        } else {
+            道具へ渡すキー::Altキーを押した
+        })
     }
 }
