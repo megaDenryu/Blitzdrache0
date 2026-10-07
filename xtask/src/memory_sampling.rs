@@ -3,7 +3,6 @@
 
 mod sample;
 
-use std::path::Path;
 use std::process::{Child, ExitStatus, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -16,8 +15,8 @@ pub(crate) struct 採取条件<'a> {
     pub(crate) 起こし方: crate::acceptance::アプリの起こし方,
     pub(crate) 引数一覧: &'a [&'a str],
     pub(crate) 採取間隔: Duration,
-    pub(crate) 制限時間: Duration,           // これを超えても子プロセスが終わらなければ失敗として打ち切る
-    pub(crate) 標準出力先: Option<&'a Path>, // `None`なら画面へ継承。パスを渡すと同じ実行の終了時報告を後から読める
+    pub(crate) 制限時間: Duration,                                   // これを超えても子プロセスが終わらなければ失敗として打ち切る
+    pub(crate) 標準出力先: Option<&'a blitz_file::絶対ファイルパス>, // `None`なら画面へ継承。パスを渡すと同じ実行の終了時報告を後から読める
 }
 
 enum 一巡結果 {
@@ -57,7 +56,7 @@ fn 起動する(条件: &採取条件<'_>) -> std::io::Result<Child> {
     let mut コマンド = 条件.起こし方.コマンドを作る();
     コマンド.args(条件.引数一覧);
     if let Some(出力先) = 条件.標準出力先 {
-        コマンド.stdout(Stdio::from(std::fs::File::create(出力先)?));
+        コマンド.stdout(Stdio::from(出力先.空にして書く形で開く()?));
     }
     コマンド.spawn()
 }

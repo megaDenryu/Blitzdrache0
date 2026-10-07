@@ -17,15 +17,15 @@ use crate::設計関係のモデル::設計概念の識別用情報;
 fn 実物のcratesから結果を組む() -> 抽出した設計関係グラフと抽出の欠け {
     let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();
     let ルート = リポジトリ.クレートの置き場().このディレクトリ();
-    let パス一覧 = match file_scan::宣言したディレクトリの下を集める(&[ルート], &["rs"]) {
+    let パス一覧 = match file_scan::リポジトリの中の木の下のファイルを集める(&リポジトリ, &[ルート], &["rs"]) {
         Ok(パス一覧) => パス一覧,
         Err(破れ) => panic!("実物のcratesを走査できなかった: {破れ}"),
     };
     let mut 原文一覧 = Vec::new();
-    for パス in パス一覧.into_iter().filter(|パス| パス.components().any(|部品| 部品.as_os_str() == "src")) {
-        match std::fs::read_to_string(&パス) {
-            Ok(原文) => 原文一覧.push((パス, 原文)),
-            Err(誤り) => panic!("実物のソースを読めなかった: {} {誤り}", パス.display()),
+    for (相対, ファイル) in パス一覧.into_iter().filter(|(相対, _)| 相対.components().any(|部品| 部品.as_os_str() == "src")) {
+        match ファイル.文字列として読む() {
+            Ok(原文) => 原文一覧.push((相対, 原文)),
+            Err(誤り) => panic!("実物のソースを読めなかった: {ファイル} {誤り}"),
         }
     }
     assert!(!原文一覧.is_empty(), "実物のcratesのソースが1件も集まらなかった: {ルート}");

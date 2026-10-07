@@ -62,7 +62,8 @@ impl Graphiteの生成物の照合 {
 
     fn 全部のパッケージを照合する(&self) -> Result<(), Graphiteの生成物の照合の失敗> {
         let パッケージ一覧 = self.graphiteに依存するパッケージ一覧()?;
-        let 原文一覧 = 走査対象の原文を集める().map_err(|破れ| Graphiteの生成物の照合の失敗::原文を読めなかった { 破れ: 破れ.to_string() })?;
+        let 原文一覧 = 走査対象の原文を集める(&crate::リポジトリのパス::リポジトリの中のパス::ルートから組み立てる(self.リポジトリのルート.clone()))
+            .map_err(|破れ| Graphiteの生成物の照合の失敗::原文を読めなかった { 破れ: 破れ.to_string() })?;
         let 生成物を持つ = 生成物を持つパッケージの一覧::原文一覧から組む(&走査した原文の一覧::生成する(原文一覧));
         println!(
             "[xtask] graphite-check: Graphiteに依存するパッケージ{}件を照合する(Graphiteの生成物を持つパッケージは{}件)",

@@ -59,9 +59,9 @@ impl フレーム型の定義の置き場 {
         };
         let mut 型一覧 = Vec::new();
         for パス in パス一覧 {
-            match std::fs::read_to_string(&パス) {
+            match パス.文字列として読む() {
                 Ok(原文) => 型一覧.extend(フレーム型の定義の原文(&原文).座標系を型引数に取る型を集める()),
-                Err(誤り) => panic!("blitz_mathのソースを読めなかった: {} {誤り}", パス.display()),
+                Err(誤り) => panic!("blitz_mathのソースを読めなかった: {パス} {誤り}"),
             }
         }
         型一覧
