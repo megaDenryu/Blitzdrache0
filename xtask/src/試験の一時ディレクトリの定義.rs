@@ -33,7 +33,7 @@ impl 試験の一時ディレクトリ {
 
 impl Drop for 試験の一時ディレクトリ {
     fn drop(&mut self) {
-        if let Err(誤り) = std::fs::remove_dir_all(self.0.外部の道具へ渡すパス()) {
+        if let Err(誤り) = self.0.中身ごと消す() {
             eprintln!("試験の一時ディレクトリ{}を消せなかった: {誤り}", self.0);
         }
     }
