@@ -63,7 +63,7 @@
 //! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
-//! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアの文書を地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
+//! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! ゲームの実行ファイルとゲームドメインの行に blitz_editor を書かないことが、ゲームがエディターを知らないことの強制である(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断1」「判断9」「判断10」)。
 
@@ -137,7 +137,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         &[
             "blitz_design",
             "blitz_display",
-            "blitz_editor_core", // 文書の開閉が層3の開いた編集文書を持つ
+            "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
             "egui",
             "rfd", // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
             "sengen_egui",
@@ -147,10 +147,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     (
         "blitz_chunk_editing_view",
         &[
-            "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアの文書を絵へ変える(判断18)
+            "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアのファイルを絵へ変える(判断18)
             "blitz_design",
             "blitz_display",     // シーンビューの中の画素の位置を、表示の据え付けが公開する物理画素の実数で測る
-            "blitz_editor_core", // 筆のドラッグが層3の開いた編集文書から見込みを始める
+            "blitz_editor_core", // 筆のドラッグが層3の開いている編集ファイルから見込みを始める
             "blitz_editor_view", // 筆の設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
@@ -165,11 +165,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         "blitz_editor",
         &[
             "blitz_appearance",
-            "blitz_chunk_editing_core", // 地形の焼き直しの計測が焼く高さ場を、層5のチャンクの高さの文書の型で作る
+            "blitz_chunk_editing_core", // 地形の焼き直しの計測が焼く高さ場を、層5のチャンクの高さのファイルの型で作る
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
-            "blitz_editor_core", // 開く文書の履歴の上限の件数と、画面の確かめの保存先を層3の型で作る
+            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の確かめの保存先を層3の型で作る
             "blitz_editor_view",
             "blitz_engine",
             "blitz_math",
