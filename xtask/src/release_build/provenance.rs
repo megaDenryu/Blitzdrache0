@@ -31,7 +31,7 @@ mod diff_presence;
 #[cfg(test)]
 mod notes_tests;
 
-use std::path::Path;
+use blitz_file::絶対ファイルパス;
 
 use diff_presence::差分の有無;
 
@@ -48,7 +48,7 @@ pub struct 構築の由来 {
 
 impl 構築の由来 {
     /// 構築の直後に採る。gitが読めない環境でも計測は止めず、読めなかったことを値として残す。
-    pub fn 採る(実行ファイル: &Path) -> Self {
+    pub fn 採る(実行ファイル: &絶対ファイルパス) -> Self {
         let (更新時刻, バイト数) = capture::実行ファイルの状態(実行ファイル);
         let 未追跡の出力 = capture::gitの出力("ls-files", &["--others", "--exclude-standard"]);
         Self {

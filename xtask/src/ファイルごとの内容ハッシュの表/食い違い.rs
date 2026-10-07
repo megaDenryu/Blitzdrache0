@@ -5,26 +5,26 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
-use std::path::PathBuf;
 
 use blitz_asset_compiler::内容ハッシュ;
+use blitz_file::相対ファイルパス;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 内容ハッシュの食い違い {
     基準にしか無い {
-        相対パス: PathBuf,
+        相対パス: 相対ファイルパス,
     },
     候補にしか無い {
-        相対パス: PathBuf,
+        相対パス: 相対ファイルパス,
     },
     中身が違う {
-        相対パス: PathBuf,
+        相対パス: 相対ファイルパス,
         基準の値: 内容ハッシュ,
         候補の値: 内容ハッシュ,
     },
 }
 
-pub(super) fn 全部並べる(基準: &BTreeMap<PathBuf, 内容ハッシュ>, 候補: &BTreeMap<PathBuf, 内容ハッシュ>) -> Vec<内容ハッシュの食い違い> {
+pub(super) fn 全部並べる(基準: &BTreeMap<相対ファイルパス, 内容ハッシュ>, 候補: &BTreeMap<相対ファイルパス, 内容ハッシュ>) -> Vec<内容ハッシュの食い違い> {
     let mut 並び = Vec::new();
     for (相対パス, 基準の値) in 基準 {
         match 候補.get(相対パス) {
@@ -45,7 +45,7 @@ pub(super) fn 全部並べる(基準: &BTreeMap<PathBuf, 内容ハッシュ>, �
 }
 
 impl 内容ハッシュの食い違い {
-    fn 相対パス(&self) -> &PathBuf {
+    fn 相対パス(&self) -> &相対ファイルパス {
         match self {
             Self::基準にしか無い { 相対パス } | Self::候補にしか無い { 相対パス } | Self::中身が違う { 相対パス, .. } => 相対パス,
         }
@@ -55,19 +55,24 @@ impl 内容ハッシュの食い違い {
 impl fmt::Display for 内容ハッシュの食い違い {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::基準にしか無い { 相対パス } => write!(書き手, "{}は基準の表にしか無い", 相対パス.display()),
-            Self::候補にしか無い { 相対パス } => write!(書き手, "{}は候補の表にしか無い", 相対パス.display()),
-            Self::中身が違う { 相対パス, 基準の値, 候補の値 } => write!(書き手, "{}の中身が違う(基準{}、候補{})", 相対パス.display(), 基準の値.十六進の文字列を作る(), 候補の値.十六進の文字列を作る()),
+            Self::基準にしか無い { 相対パス } => write!(書き手, "{相対パス}は基準の表にしか無い"),
+            Self::候補にしか無い { 相対パス } => write!(書き手, "{相対パス}は候補の表にしか無い"),
+            Self::中身が違う { 相対パス, 基準の値, 候補の値 } => write!(書き手, "{相対パス}の中身が違う(基準{}、候補{})", 基準の値.十六進の文字列を作る(), 候補の値.十六進の文字列を作る()),
         }
     }
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
-    fn 項目の並びから表を組む(項目: &[(&str, u8)]) -> BTreeMap<PathBuf, 内容ハッシュ> {
-        項目.iter().map(|(パス, 中身)| (PathBuf::from(パス), 内容ハッシュ::バイト列から求める(&[*中身]))).collect()
+    fn 相対(表記: &str) -> 相対ファイルパス {
+        相対ファイルパス::斜線で区切った表記から確かめて作る(表記).unwrap()
+    }
+
+    fn 項目の並びから表を組む(項目: &[(&str, u8)]) -> BTreeMap<相対ファイルパス, 内容ハッシュ> {
+        項目.iter().map(|(パス, 中身)| (相対(パス), 内容ハッシュ::バイト列から求める(&[*中身]))).collect()
     }
 
     #[test]
@@ -84,13 +89,13 @@ mod tests {
         assert_eq!(
             並び,
             vec![
-                内容ハッシュの食い違い::基準にしか無い { 相対パス: PathBuf::from("a") },
+                内容ハッシュの食い違い::基準にしか無い { 相対パス: 相対("a") },
                 内容ハッシュの食い違い::中身が違う {
-                    相対パス: PathBuf::from("b"),
+                    相対パス: 相対("b"),
                     基準の値: 内容ハッシュ::バイト列から求める(&[2]),
                     候補の値: 内容ハッシュ::バイト列から求める(&[3])
                 },
-                内容ハッシュの食い違い::候補にしか無い { 相対パス: PathBuf::from("c") },
+                内容ハッシュの食い違い::候補にしか無い { 相対パス: 相対("c") },
             ]
         );
     }

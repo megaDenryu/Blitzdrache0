@@ -8,8 +8,9 @@ mod plan;
 mod precision_counterexample;
 mod run;
 
-use std::path::Path;
 use std::process::ExitCode;
+
+use blitz_file::絶対ファイルパス;
 
 use crate::verify::検証の出力ルート;
 use error::逆Z検収エラー;
@@ -44,12 +45,12 @@ fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
     match 別 {
         実行の別::対照を採る => {
             run::対照を採る(&実行環境)?;
-            由来を書く(置き場.対照の由来().外部の道具へ渡すパス(), &由来, "standard-z far=10000")?;
+            由来を書く(&置き場.対照の由来(), &由来, "standard-z far=10000")?;
             Ok(format!("標準Zの対照を{}へ保存した", 出力先))
         }
         実行の別::候補を比較する => {
             run::候補を採る(&実行環境)?;
-            由来を書く(置き場.候補の由来().外部の道具へ渡すパス(), &由来, "reverse-z far=10000")?;
+            由来を書く(&置き場.候補の由来(), &由来, "reverse-z far=10000")?;
             let 実景 = compare::対照と候補を比べる(出力ルート, &実行環境)?;
             let 精度 = precision_counterexample::奥行き精度を反証する()?;
             let 重なり = overlap_counterexample::前面色の保持を反証する()?;
@@ -59,8 +60,8 @@ fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
     }
 }
 
-fn 由来を書く(パス: &Path, 由来: &crate::release_build::構築の由来, 規約: &str) -> Result<(), 逆Z検収エラー> {
+fn 由来を書く(パス: &絶対ファイルパス, 由来: &crate::release_build::構築の由来, 規約: &str) -> Result<(), 逆Z検収エラー> {
     let mut 行一覧 = vec![format!("depth-contract={規約}")];
     行一覧.extend(由来.注記一覧());
-    std::fs::write(パス, 行一覧.join("\n")).map_err(|誤り| 逆Z検収エラー::由来を書けなかった { パス: パス.to_path_buf(), 誤り })
+    パス.一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 逆Z検収エラー::由来を書けなかった { パス: パス.clone(), 誤り })
 }

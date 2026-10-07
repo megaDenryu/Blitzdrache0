@@ -1,6 +1,6 @@
 //! 保存済み対照の先頭行を読み、比較対象の深度契約と遠クリップが一致することを確かめる工程。
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use super::super::error::逆Z検収エラー;
 use crate::verify::検証の出力ルート;
@@ -8,8 +8,8 @@ use crate::verify::検証の出力ルート;
 const 期待する対照の深度契約: &str = "depth-contract=standard-z far=10000";
 
 pub(super) fn 対照の深度契約を検査する(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収エラー> {
-    let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来().外部の道具へ渡すパス().to_path_buf();
-    let 内容 = std::fs::read_to_string(&パス).map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
+    let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来();
+    let 内容 = パス.文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
     対照の深度契約の先頭行を検査する(&内容)
 }
 
@@ -24,7 +24,7 @@ fn 対照の深度契約の先頭行を検査する(内容: &str) -> Result<(), 
     Ok(())
 }
 
-fn 由来を読めない誤りへ写す(パス: PathBuf, 誤り: std::io::Error) -> 逆Z検収エラー {
+fn 由来を読めない誤りへ写す(パス: 絶対ファイルパス, 誤り: std::io::Error) -> 逆Z検収エラー {
     if 誤り.kind() == std::io::ErrorKind::NotFound {
         逆Z検収エラー::対照の由来が無い(パス)
     } else {
