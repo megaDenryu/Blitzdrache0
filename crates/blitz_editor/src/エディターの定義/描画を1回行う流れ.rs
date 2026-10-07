@@ -11,6 +11,7 @@
 
 use std::time::Instant;
 
+use blitz_chunk_editing_core::散布の個体の求め直し方;
 use blitz_editor_core::開いている編集ファイル;
 use blitz_render::{UI描画データ, シーンを描く矩形};
 
@@ -72,7 +73,7 @@ impl エディター {
         }
         self.シーンビュー.筆の映し直しを行う(&mut self.筆, self.表示.レンダラーを借りる(), ファイル, self.画面.道具())?;
         if 替えた {
-            self.建物と散布をファイルへ揃える()?;
+            self.建物と散布をファイルへ揃える(散布の個体の求め直し方::位置から求め直す)?;
         }
         self.この描画の地面の絵を通しの確かめへ渡す()?;
         let 倒す = self.動作の種類.この描画でカメラを倒すか();
