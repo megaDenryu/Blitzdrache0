@@ -52,5 +52,5 @@ pub fn 書き出したチャンクソースを読む(一時: &super::一時プ�
 }
 
 pub fn 焼いたチャンクのバイト列を読む(一時: &super::一時プロジェクト) -> Vec<u8> {
-    std::fs::read(一時.ルート().join("target/editor_world_assets/editor_terrain_x0_z0.blitzasset")).unwrap()
+    一時.焼いた生成物("editor_terrain_x0_z0").読む().unwrap()
 }

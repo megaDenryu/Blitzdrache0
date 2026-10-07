@@ -43,10 +43,8 @@ fn 検証に落ちる楽曲は保存せず正本も作らない() {
 #[test]
 fn ファイル名と中の名乗りが食い違う正本は読みが拒む() {
     let (一時, 保管庫) = crate::common::保管庫を作る("music_name_mismatch");
-    let 置き場 = 一時.ルート().join("editor_data").join("楽曲");
-    std::fs::create_dir_all(&置き場).unwrap();
     let 本文 = serde_json::to_string_pretty(&crate::common::楽曲の例()).unwrap();
-    std::fs::write(置き場.join("別の名乗り.json"), 本文).unwrap();
+    一時.楽曲の正本を置く("別の名乗り", &本文);
     assert!(保管庫.楽曲を読む(&crate::common::名乗りを作る("別の名乗り")).is_err());
 }
 
@@ -73,7 +71,6 @@ fn 打楽器の行を持つトラックへグランドピアノを置いた楽�
 fn 一覧はjson以外のファイルを飛ばす() {
     let (一時, 保管庫) = crate::common::保管庫を作る("music_list_skip");
     保管庫.楽曲を検証して保存する(crate::common::楽曲の例()).unwrap();
-    let 置き場 = 一時.ルート().join("editor_data").join("楽曲");
-    std::fs::write(置き場.join("覚え書き.txt"), "楽曲ではない").unwrap();
+    一時.楽曲の置き場へ覚え書きを置く();
     assert_eq!(保管庫.楽曲の一覧を読む().unwrap(), vec![crate::common::名乗りを作る("試験の楽曲")]);
 }

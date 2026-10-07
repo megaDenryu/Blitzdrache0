@@ -47,9 +47,10 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
         // 一度も塗っていないチャンクは先頭の層(草)だけが満量である。
         assert_eq!(重み格子.標本の重み(0, 0).unwrap(), [255, 0, 0, 0]);
     }
-    assert!(一時.ルート().join("target/editor_world_assets/catalog.blitzcatalog").is_file());
-    assert!(一時.ルート().join("target/editor_world_assets/chunk_directory.blitzchunks").is_file());
-    assert!(一時.ルート().join("target/editor_world_assets/generation_ledger.txt").is_file());
+    let 焼いた実行時形式 = 一時.エディターの世界の実行時形式();
+    assert!(焼いた実行時形式.カタログ().在るか());
+    assert!(焼いた実行時形式.チャンク目録().在るか());
+    assert!(焼いた実行時形式.生成台帳().在るか());
     let 再書き出し = crate::common::ルーターを作る(&一時).oneshot(Request::post("/api/書き出し/ソースアセット").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(再書き出し.status(), StatusCode::OK);
 }

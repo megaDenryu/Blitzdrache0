@@ -62,7 +62,7 @@ fn 書き出したチャンクソースを確かめる(一時: &crate::common::�
 }
 
 fn 焼いた部品群を確かめる(一時: &crate::common::一時プロジェクト) {
-    let バイト列 = std::fs::read(一時.ルート().join("target/editor_world_assets/editor_terrain_x0_z0.blitzasset")).unwrap();
+    let バイト列 = 一時.焼いた生成物("editor_terrain_x0_z0").読む().unwrap();
     let シーン = 実行時形式からシーンを読む(&バイト列).unwrap();
     let 個体の総数: usize = シーン
         .描画対象一覧()
