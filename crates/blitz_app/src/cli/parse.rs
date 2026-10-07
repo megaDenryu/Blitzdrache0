@@ -6,6 +6,7 @@
 
 use super::{local_visibility_settings, report_only_request, setting_apply, types, xpbd_solver_bench_request, 起動要求, 起動設定};
 use crate::error::起動エラー;
+use crate::ゲームの既定の置き場の定義::ゲームの既定の置き場;
 
 /// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`または`--surface-flow`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
@@ -23,7 +24,7 @@ pub(crate) fn 引数を解析する(引数一覧: &[String]) -> Result<起動要
 /// 「後から来る引数が無いこと」を条件に含むためである。指定の順序で結果が変わる検査は、利用者が並べ方を
 /// 覚えていなければならない仕様になる。
 fn 起動設定を解析する(引数一覧: &[String]) -> Result<起動設定, 起動エラー> {
-    let mut 起動設定 = 起動設定::既定値()?;
+    let mut 起動設定 = 起動設定::既定値(引数一覧, &ゲームの既定の置き場::実行ファイルの置き場から導く())?;
 
     let mut 引数 = 引数一覧.iter();
     while let Some(引数値) = 引数.next() {
