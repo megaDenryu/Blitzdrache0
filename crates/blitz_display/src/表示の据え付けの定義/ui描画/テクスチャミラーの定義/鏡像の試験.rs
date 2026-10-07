@@ -24,9 +24,9 @@ fn 画素の長さが寸法と合わない部分更新は作れない() {
     assert!(画像の部分更新::生成する([2, 2], vec![0u8; 15]).is_err());
 }
 
-// 1辺の画素数が`一辺`の正方形を`値`で塗ったeguiの画像。
+// 1辺の画素数が`一辺`の正方形を、赤・緑・青・不透明度がどれも`値`の画素で塗ったeguiの画像。乗算済みの形で渡すのは、乗算していない形で渡すとeguiが色を不透明度で掛けて、画素の列が`値`の並びでなくなるためである。
 fn 塗った画像(一辺: usize, 値: u8) -> egui::ColorImage {
-    egui::ColorImage::from_rgba_unmultiplied([一辺, 一辺], &vec![値; 一辺 * 一辺 * 4])
+    egui::ColorImage::from_rgba_premultiplied([一辺, 一辺], &vec![値; 一辺 * 一辺 * 4])
 }
 
 // 差分1件だけを持つeguiのテクスチャの差分を、ミラーへ反映して更新の列を作る。
@@ -42,7 +42,8 @@ fn 差分1件を反映する(ミラー: &mut テクスチャミラー, 差分: e
 fn 部分の差分は全体の登録へ畳まず部分の書き換えのまま渡す() {
     let mut ミラー = テクスチャミラー::生成する();
     let 初回 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
-    assert!(matches!(初回.as_slice(), [UIテクスチャの更新::登録(..)]), "初めての画像を登録しなかった");
+    let 最近傍 = blitz_render::UIテクスチャの補間::生成する(blitz_render::画素の補間::最近傍, blitz_render::画素の補間::最近傍);
+    assert!(matches!(初回.as_slice(), [UIテクスチャの更新::登録(_, _, 補間)] if *補間 == 最近傍), "初めての画像をeguiが指定した最近傍の補間で登録しなかった");
     let 部分 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::partial([1, 2], 塗った画像(2, 9), egui::TextureOptions::NEAREST));
     let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 部分.as_slice() else {
         panic!("部分の差分を部分の書き換えのまま渡さなかった: {部分:?}");

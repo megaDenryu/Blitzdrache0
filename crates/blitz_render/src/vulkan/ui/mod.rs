@@ -17,6 +17,7 @@ use crate::shader_set::シェーダー一式;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材};
 use crate::ui_vertex::UI頂点;
+use crate::uiテクスチャの補間の定義::UIテクスチャの補間;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -49,12 +50,14 @@ impl UIリソース一式 {
         })
     }
 
-    pub(crate) fn テクスチャを反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材) -> Result<(), レンダラーエラー> {
-        self.テクスチャ台帳.反映する(転送係, id, 素材)
+    pub(crate) fn テクスチャを反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーエラー> {
+        self.テクスチャ台帳.反映する(転送係, id, 素材, 補間)
     }
 
     /// 登録したテクスチャの一部を、作り直さずに書き換える。次にUIを描くフレームで写す(容量を超えたときだけその場で写す)。
-    pub(crate) fn テクスチャの一部を書き換える(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材) -> Result<(), レンダラーエラー> {
+    pub(crate) fn テクスチャの一部を書き換える(
+        &mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材
+    ) -> Result<(), レンダラーエラー> {
         self.テクスチャ台帳.一部を書き換える(転送係, 部分の書き換え::待っている部分の書き換え::生成する(id, 位置, 素材))
     }
 
@@ -63,7 +66,9 @@ impl UIリソース一式 {
     }
 
     /// 待っている部分の書き換えをこのスロットの書き込み元へ写し、UIの描画パスより前に積む転送を返す。前提: このスロットの描画完了フェンスは待機済みである。
-    pub(crate) fn 待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, フレーム添字: フレームスロット添字) -> Result<Vec<部分の書き換え::UIテクスチャの部分の転送>, レンダラーエラー> {
+    pub(crate) fn 待っている書き換えをスロットへ写す(
+        &mut self, device: &ash::Device, フレーム添字: フレームスロット添字
+    ) -> Result<Vec<部分の書き換え::UIテクスチャの部分の転送>, レンダラーエラー> {
         self.テクスチャ台帳.待っている書き換えをスロットへ写す(device, フレーム添字)
     }
 
