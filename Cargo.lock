@@ -590,6 +590,9 @@ dependencies = [
 [[package]]
 name = "blitz_shader_spirv"
 version = "0.1.0"
+dependencies = [
+ "blitz_file",
+]
 
 [[package]]
 name = "blitz_sim"

@@ -1,14 +1,16 @@
 //! 出力の名前は埋め込みシェーダーの対応表だけが宣言する。
 
-#[derive(Clone, Copy)]
-pub(super) struct コンパイル結果のファイル名(&'static str);
+use blitz_file::ファイル名;
+
+pub(super) struct コンパイル結果のファイル名(ファイル名);
 
 impl コンパイル結果のファイル名 {
+    /// 対応表の定数から作る。名前がファイル名の規則を破ると、対応表を展開した定数の評価でコンパイルが止まる。
     pub(super) const fn 生成する(名前: &'static str) -> Self {
-        Self(名前)
+        Self(ファイル名::生成する(名前))
     }
 
-    pub(super) fn ファイル名を文字列で取り出す(&self) -> &'static str {
-        self.0
+    pub(super) fn ファイル名(&self) -> &ファイル名 {
+        &self.0
     }
 }
