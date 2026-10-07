@@ -158,6 +158,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",
+            "rayon",       // 筆が触ったチャンクが2つ以上のとき、チャンクごとの頂点の焼き直しを別のスレッドで並べて行う
             "sengen_egui", // 筆の設定のパネルの木を組む
             "thiserror",
         ],

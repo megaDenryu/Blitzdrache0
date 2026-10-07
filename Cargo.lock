@@ -437,6 +437,7 @@ dependencies = [
  "blitz_render",
  "blitz_scene_conversion",
  "blitz_terrain_bake",
+ "rayon",
  "sengen_egui",
  "thiserror 2.0.19",
 ]
