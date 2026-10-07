@@ -10,6 +10,13 @@
         /// UIの画素段。
         UI画素段SPIRV: 画素段のSPIRV { ソース: "ui.slang", エントリ: "fragmentMain", 出力: "ui_fragment.spv" },
     }
+    /// エディター用の重ね描きの層の線と三角形の頂点段と画素段のSPIR-V。
+    mod 重ね描き {
+        /// 重ね描きの頂点段。
+        重ね描きの頂点SPIRV: 頂点段のSPIRV { ソース: "overlay.slang", エントリ: "vertexMain", 出力: "overlay_vertex.spv" },
+        /// 重ね描きの画素段。
+        重ね描きの画素段SPIRV: 画素段のSPIRV { ソース: "overlay.slang", エントリ: "fragmentMain", 出力: "overlay_fragment.spv" },
+    }
     /// XPBDの並列方式の計測に使うコンピュートのSPIR-V。
     mod xpbdの並列方式の計測 {
         /// 積分のコンピュート。

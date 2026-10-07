@@ -70,3 +70,5 @@ pub(crate) mod uniform;
 pub(crate) mod unsent_command_buffers;
 pub(crate) mod visible_id;
 pub(crate) mod xpbd_bench;
+#[path = "重ね描き.rs"]
+pub(crate) mod 重ね描き;

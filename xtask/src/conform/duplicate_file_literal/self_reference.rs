@@ -17,7 +17,7 @@ use crate::conform::source_lexing;
 use crate::conform::violation::違反;
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
+const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/depth_contract/table/camera.rs",
     "xtask/src/conform/depth_contract/table/camera_compare.rs",
     "xtask/src/conform/depth_contract/table/shadow.rs",
@@ -42,6 +42,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
     "xtask/src/conform/shader_binding/table/material_set.rs",
     "xtask/src/conform/shader_binding/table/view_pass_set.rs",
     "xtask/src/conform/shader_binding/table/xpbd_bench_set.rs",
+    "xtask/src/conform/shader_binding/table/重ね描きのセット.rs",
     "xtask/src/conform/shader_constant/table/atmosphere.rs",
     "xtask/src/conform/shader_constant/table/building_grid_source.rs",
     "xtask/src/conform/shader_constant/table/building_outline_catalog.rs",

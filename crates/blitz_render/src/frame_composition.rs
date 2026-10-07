@@ -14,7 +14,7 @@ pub use depth_prepass::深度プリパス方式;
 pub use stage::フレームの処理位置;
 use validation::フレームの処理位置の列を検証する;
 
-const フレームの処理位置の数の上限: usize = 9;
+const フレームの処理位置の数の上限: usize = 10;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct フレーム構成 {
@@ -62,7 +62,7 @@ impl フレーム構成 {
 pub enum フレーム構成エラー {
     #[error("フレーム構成は処理位置を1つ以上持たなければならない")]
     空,
-    #[error("フレーム構成が持てる処理位置は9つ以下である")]
+    #[error("フレーム構成が持てる処理位置は10以下である")]
     処理位置の数の超過,
     #[error("フレームの処理位置が重複しているか依存順序に反している")]
     重複または順序不正,

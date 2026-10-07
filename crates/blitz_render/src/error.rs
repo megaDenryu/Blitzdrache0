@@ -15,6 +15,8 @@ mod sky;
 mod texture_format;
 #[path = "error/シーンの差し替え.rs"]
 mod シーンの差し替え;
+#[path = "error/重ね描きの失敗.rs"]
+mod 重ね描きの失敗;
 #[path = "error/頂点の書き換え.rs"]
 mod 頂点の書き換え;
 
@@ -30,4 +32,5 @@ pub use renderer_error::レンダラーエラー;
 pub use sky::空エラー;
 pub use texture_format::テクスチャ形式エラー;
 pub use シーンの差し替え::シーンの差し替えエラー;
+pub use 重ね描きの失敗::重ね描きエラー;
 pub use 頂点の書き換え::頂点の書き換えエラー;
