@@ -29,6 +29,27 @@ impl 重みの画像の転送 {
     pub(crate) fn 生成する(元のバッファ: vk::Buffer, 書き込む画像: 書き換える重みの画像, 寸法: vk::Extent2D) -> Self {
         Self { 元のバッファ, 書き込む画像, 寸法 }
     }
+
+    // グラフが登録したこの転送の画像へ、元のバッファの重みを写すコピーを積む。
+    fn コピーを積む(&self, 積み先と取り出し口: &graph::GPU命令の積み先と宣言済み資源の取り出し口, ハンドル: graph::画像ハンドル) {
+        let 画像 = 積み先と取り出し口.宣言済みの画像を参照する(ハンドル);
+        let 領域 = vk::BufferImageCopy::default()
+            .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(1))
+            .image_extent(vk::Extent3D {
+                width: self.寸法.width,
+                height: self.寸法.height,
+                depth: 1,
+            });
+        let 領域一覧 = [領域];
+        // 安全性: command_bufferは記録中、画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済みであり、縮小段を持たない原寸の1段だけの画像である。
+        // 元のバッファは寸法ぶんのRGBA8を書き終えたフレームスロットのバッファであり、そのスロットのフェンスを待った後に書いた(`重みの画像の転送::生成する`の前提)。
+        unsafe {
+            積み先と取り出し口
+                .積み先()
+                .論理デバイス()
+                .cmd_copy_buffer_to_image(積み先と取り出し口.積み先().コマンドバッファ(), self.元のバッファ, 画像, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &領域一覧);
+        }
+    }
 }
 
 /// そのフレームに写す重みがあれば、画像を登録して転送パスを1本積み、シーン描画が読む画像として読み画像一覧へ足す。
@@ -47,27 +68,8 @@ pub(crate) fn 重みの画像の転送を積む<'a>(グラフ: &mut graph::グ�
     シーン描画の読み画像一覧.extend(登録した転送一覧.iter().map(|(ハンドル, _)| (*ハンドル, graph::画像用途::シェーダー読み画素段)));
     グラフ.パスを積む(graph::パス宣言::生成する(パス名, Vec::new(), 書き画像, Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         for (ハンドル, 転送) in &登録した転送一覧 {
-            コピーを積む(積み先と取り出し口, *ハンドル, 転送);
+            転送.コピーを積む(積み先と取り出し口, *ハンドル);
         }
     }));
 }
 
-fn コピーを積む(積み先と取り出し口: &graph::GPU命令の積み先と宣言済み資源の取り出し口, ハンドル: graph::画像ハンドル, 転送: &重みの画像の転送) {
-    let 画像 = 積み先と取り出し口.宣言済みの画像を参照する(ハンドル);
-    let 領域 = vk::BufferImageCopy::default()
-        .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(1))
-        .image_extent(vk::Extent3D {
-            width: 転送.寸法.width,
-            height: 転送.寸法.height,
-            depth: 1,
-        });
-    let 領域一覧 = [領域];
-    // 安全性: command_bufferは記録中、画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済みであり、縮小段を持たない原寸の1段だけの画像である。
-    // 元のバッファは寸法ぶんのRGBA8を書き終えたフレームスロットのバッファであり、そのスロットのフェンスを待った後に書いた(`重みの画像の転送::生成する`の前提)。
-    unsafe {
-        積み先と取り出し口
-            .積み先()
-            .論理デバイス()
-            .cmd_copy_buffer_to_image(積み先と取り出し口.積み先().コマンドバッファ(), 転送.元のバッファ, 画像, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &領域一覧);
-    }
-}
