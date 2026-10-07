@@ -9,7 +9,7 @@ use super::super::{区画の一覧, 台帳の行};
 const モジュールの根: &str = "crates";
 
 const 行一覧: [台帳の行; 8] = [
-    台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界のファイルの定義.rs", "世界のファイル", 6, 6, 33),
+    台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界のファイルの定義.rs", "世界のファイル", 7, 5, 37),
     台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界の高さの格子の定義.rs", "世界の高さの格子", 1, 0, 16),
     台帳の行::列挙("blitz_chunk_editing_core/src/保存の形の定義/世界のファイルを読めない理由の定義.rs", "世界のファイルを読めない理由", 1, 27, 0),
     台帳の行::構造体("blitz_chunk_editing_view/src/チャンク編集のパネルの定義.rs", "チャンク編集のパネル", 5, 7, 28),
