@@ -4,8 +4,11 @@ mod default;
 mod frame_dump_setting;
 mod launch_mode;
 mod readback_verification;
+#[path = "types/フレームダンプの書き出し先の定義.rs"]
+mod フレームダンプの書き出し先の定義;
 pub(in crate::cli) use frame_dump_setting::走査の書き出し先を確かめる;
 pub(crate) use readback_verification::読み戻し検収起動設定;
+pub(crate) use フレームダンプの書き出し先の定義::フレームダンプの書き出し先;
 pub(crate) use {frame_dump_setting::フレームダンプ指定, frame_dump_setting::書き出す画像, launch_mode::起動モード};
 
 use super::{シャドウ計測起動設定, ストリーミング起動設定, 布モード, 平行移動起動設定, 遊ぶゲームの指定};

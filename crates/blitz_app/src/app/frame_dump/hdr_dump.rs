@@ -5,17 +5,16 @@
 //!
 //! 代表画素の照合を呼ばないのは、どの照合も提示画像の8ビット値をCPU正本と突き合わせる工程であり、圧縮前の値に対する期待を1つも持たないためである。
 
-use std::path::Path;
-
 use blitz_render::{HDR読み戻し画像, レンダラー};
 
-use super::寸法を書く;
+use super::{ファイルへ書く, 寸法を書く};
+use crate::cli::フレームダンプの書き出し先;
 use crate::cli::読み戻し検収起動設定;
 use crate::error::起動エラー;
 use blitz_render::描画結果;
 
 pub(super) fn 明るさ圧縮前画像を読み戻して書き出す(
-    レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &Path, 読み戻し検収: &読み戻し検収起動設定
+    レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &フレームダンプの書き出し先, 読み戻し検収: &読み戻し検収起動設定
 ) -> Result<描画結果, 起動エラー> {
     let 自動露出を報告するか = 読み戻し検収.自動露出を報告するか;
     let 探り色 = 読み戻し検収.自動露出の探り色;
@@ -41,16 +40,16 @@ fn 自動露出を報告する(レンダラー: &blitz_render::レンダラー, 
     Ok(())
 }
 
-fn 書き出す(画像: &HDR読み戻し画像, ベース名: &Path) -> Result<(), 起動エラー> {
+fn 書き出す(画像: &HDR読み戻し画像, 書き出し先: &フレームダンプの書き出し先) -> Result<(), 起動エラー> {
     let 成分列 = 画像.成分列();
     let mut バイト列 = Vec::with_capacity(成分列.len() * 4);
     for 成分 in 成分列 {
         バイト列.extend_from_slice(&成分.to_le_bytes());
     }
 
-    let hdrパス = ベース名.with_extension("hdr32");
-    std::fs::write(&hdrパス, バイト列).map_err(|誤り| 起動エラー::フレームダンプ失敗(format!("{}: {誤り}", hdrパス.display())))?;
-    寸法を書く(画像.幅(), 画像.高さ(), ベース名)?;
-    println!("[dump-hdr-frame] 書き出した: {}", hdrパス.display());
+    let hdrパス = 書き出し先.圧縮前のhdr画像().map_err(|理由| 起動エラー::フレームダンプ失敗(理由.to_string()))?;
+    ファイルへ書く(&hdrパス, &バイト列)?;
+    寸法を書く(画像.幅(), 画像.高さ(), 書き出し先)?;
+    println!("[dump-hdr-frame] 書き出した: {}", hdrパス);
     Ok(())
 }
