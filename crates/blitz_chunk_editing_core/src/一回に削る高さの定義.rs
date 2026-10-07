@@ -2,7 +2,7 @@
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_math::メートル;
 
-/// 一回に削る高さとは、削る当てが中心で引く、0以上の有限の高さである。
+/// 一回に削る高さとは、削る押し当てが中心で引く、0以上の有限の高さである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 一回に削る高さ(メートル);

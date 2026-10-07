@@ -2,7 +2,7 @@
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_math::メートル;
 
-/// 水平にする高さとは、水平にする当てが近づける、負値も許す有限の目標高さである。
+/// 水平にする高さとは、水平にする押し当てが近づける、負値も許す有限の目標高さである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 水平にする高さ(メートル);
