@@ -5,8 +5,6 @@ use std::process::ExitCode;
 use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 実行時アセットルート, 検収の実行名, 検収シーン名};
 use crate::verify::検証の出力ルート;
 
-/// エディターが焼いた実行時形式の置き場。編集サーバーが同じ場所へ書き出す。
-
 const 実行名: 検収の実行名 = 検収の実行名::定数から生成する("editor_world_play");
 const シーン名: 検収シーン名 = 検収シーン名::生成する("terrain_editor_world");
 const 容量上限バイト: &str = "67108864";
