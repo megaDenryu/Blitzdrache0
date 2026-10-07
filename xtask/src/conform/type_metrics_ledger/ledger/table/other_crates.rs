@@ -11,7 +11,7 @@ const モジュールの根: &str = "crates";
 const 行一覧: [台帳の行; 5] = [
     台帳の行::列挙("blitz_assembly/src/joint/joint_kind.rs", "接合種別", 4, 21, 7),
     台帳の行::構造体("blitz_design_verification/src/verifier/構造の検証.rs", "構造の検証器", 4, 2, 19),
-    台帳の行::構造体("blitz_file/src/絶対ディレクトリパスの定義.rs", "絶対ディレクトリパス", 4, 0, 24),
+    台帳の行::構造体("blitz_file/src/絶対ディレクトリパスの定義.rs", "絶対ディレクトリパス", 3, 0, 24),
     台帳の行::構造体("blitz_file/src/絶対ファイルパスの定義.rs", "絶対ファイルパス", 3, 0, 19),
     台帳の行::構造体("blitz_game/src/検査用の世界.rs", "平面と段と壁の世界", 3, 3, 19),
 ];
