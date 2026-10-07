@@ -62,3 +62,8 @@ fn ビルド時に埋め込んだパスはそのクレートのマニフェス�
     assert!(ディレクトリ.在るか());
     assert!(ディレクトリ.外部の道具へ渡すパス().ends_with("blitz_file"));
 }
+
+#[test]
+fn 無い環境変数の並びは空である() {
+    assert!(絶対ディレクトリパス::環境変数の並びから作る("BLITZ_FILE_TEST_UNSET_VARIABLE_FOR_SEARCH_PATHS").is_empty());
+}
