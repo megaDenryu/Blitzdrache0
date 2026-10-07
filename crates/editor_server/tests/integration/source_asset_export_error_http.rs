@@ -37,9 +37,10 @@ async fn 実行時出力先を作れない場合は500を返す() {
     crate::common::フォックスのソースを配置する(&一時);
     crate::common::部品と小物の原型を配置する(&一時);
     crate::common::地表層のタイルを配置する(&一時);
-    let 出力先 = 一時.ルート().join("target/editor_world_assets");
-    std::fs::create_dir_all(出力先.parent().unwrap()).unwrap();
-    std::fs::write(出力先, b"directory creation must fail").unwrap();
+    // ディレクトリを作るはずの場所へファイルを置き、書き出しの入出力を失敗させる。ディレクトリの宣言の場所へファイルを書く口は blitz_file に無いため、標準ライブラリへ渡す。
+    let 出力先 = 一時.リポジトリルート().エディター実行時形式の出力先();
+    出力先.親のディレクトリ().unwrap().ディレクトリを作る().unwrap();
+    std::fs::write(出力先.外部の道具へ渡すパス(), b"directory creation must fail").unwrap();
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::post("/api/書き出し/ソースアセット").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::INTERNAL_SERVER_ERROR);
 }

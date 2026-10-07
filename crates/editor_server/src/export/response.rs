@@ -30,6 +30,7 @@ fn 状態と種別を決める(エラー: &書き出しエラー) -> (StatusCode
         書き出しエラー::建物の格子が台帳に無い { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "前提条件エラー"),
         書き出しエラー::建物の格子を読めない(_) => (StatusCode::INTERNAL_SERVER_ERROR, "読み込みエラー"),
         書き出しエラー::アセットIDが不正(_) => (StatusCode::INTERNAL_SERVER_ERROR, "内部エラー"),
+        書き出しエラー::素材のファイル名を作れない(_) => (StatusCode::INTERNAL_SERVER_ERROR, "内部エラー"),
         書き出しエラー::読み込みに失敗(_) => (StatusCode::INTERNAL_SERVER_ERROR, "読み込みエラー"),
         書き出しエラー::書き込みに失敗(_) => (StatusCode::INTERNAL_SERVER_ERROR, "保存エラー"),
         書き出しエラー::JSON組み立てに失敗(_) => (StatusCode::INTERNAL_SERVER_ERROR, "内部エラー"),

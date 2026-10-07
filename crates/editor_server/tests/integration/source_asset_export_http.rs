@@ -73,7 +73,7 @@ async fn 次回書き出す目録は既存のエディター世界の更新済�
     let 項目一覧 = 目録.項目一覧();
     assert_eq!(項目一覧.len(), 16);
     for 項目 in 項目一覧 {
-        assert!(項目.ソース相対パス().to_string_lossy().ends_with(".json"));
+        assert!(項目.ソース相対パス().to_string().ends_with(".json"));
         assert!(目録の置き場.目録が指すチャンクのソース(項目.ソース相対パス()).is_ok());
     }
 
