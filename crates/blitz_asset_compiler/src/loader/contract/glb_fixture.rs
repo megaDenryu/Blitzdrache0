@@ -2,7 +2,7 @@
 //! Blenderの書き出しに依存しないのは、三角形の並び順が実行ごとに変わり試験材料として固定できないためである(参照: `_doc/設計/Blenderアセット運用.md`)。
 //! 生成物は実行環境の一時ディレクトリへ置く。作業ディレクトリの下へ書くと、`cargo test`の作業ディレクトリがクレート直下であるためリポジトリの中に生成物が残る。
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 const JSONチャンク種別: u32 = 0x4E4F_534A;
 const BINチャンク種別: u32 = 0x004E_4942;
@@ -25,13 +25,11 @@ pub(super) fn 三角形のバイナリ() -> Vec<u8> {
     バイト列
 }
 
-pub(super) fn glbを書き出す(名前: &str, 文書json: &str, バイナリ: &[u8]) -> Result<PathBuf, String> {
+pub(super) fn glbを書き出す(名前: &str, 文書json: &str, バイナリ: &[u8]) -> Result<絶対ファイルパス, String> {
     let バイト列 = glbバイト列を組み立てる(文書json, バイナリ)?;
-    let ディレクトリ = std::env::temp_dir().join("blitzdrache0_contract_fixture");
-    std::fs::create_dir_all(&ディレクトリ).map_err(|誤り| 誤り.to_string())?;
-    let パス = ディレクトリ.join(format!("{名前}.glb"));
-    std::fs::write(&パス, バイト列).map_err(|誤り| 誤り.to_string())?;
-    Ok(パス)
+    let ファイル = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("contract_fixture"), &format!("{名前}.glb"));
+    ファイル.一時ファイル経由で書き込む(&バイト列).map_err(|誤り| 誤り.to_string())?;
+    Ok(ファイル)
 }
 
 fn glbバイト列を組み立てる(文書json: &str, バイナリ: &[u8]) -> Result<Vec<u8>, String> {

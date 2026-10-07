@@ -6,8 +6,7 @@
 //! 座標系の文字列を確かめるのは、Blender側が座標系を変えた表を渡してきたときに黙って読むと、
 //! 突き合わせの不一致が「接合の計算が誤っている」という別の結論に化けるためである。
 
-use std::path::{Path, PathBuf};
-
+use blitz_file::絶対ファイルパス;
 use serde_json::Value;
 
 use super::entry::{正解の姿勢, 正解表};
@@ -32,17 +31,17 @@ const 倍率のキー: &str = "倍率";
 const 受け取る座標系: &str = "glTF";
 
 pub struct 組み立ての正解表のファイル {
-    パス: PathBuf,
+    ファイル: 絶対ファイルパス,
 }
 
 impl 組み立ての正解表のファイル {
-    pub fn 生成する(パス: &Path) -> Self {
-        Self { パス: パス.to_path_buf() }
+    pub fn 生成する(ファイル: &絶対ファイルパス) -> Self {
+        Self { ファイル: ファイル.clone() }
     }
 
     pub fn 正解表を読み取る(&self) -> Result<正解表, 正解表の読み込みエラー> {
-        let 文字列 = std::fs::read_to_string(&self.パス).map_err(|誤り| 正解表の読み込みエラー::ファイルを読めない {
-            パス: self.パス.display().to_string(), 誤り
+        let 文字列 = self.ファイル.文字列として読む().map_err(|誤り| 正解表の読み込みエラー::ファイルを読めない {
+            パス: self.ファイル.to_string(), 誤り
         })?;
         let 本体: Value = serde_json::from_str(&文字列).map_err(|誤り| 正解表の読み込みエラー::正解表のJSONを解けない(誤り.to_string()))?;
         座標系を確かめる(&本体)?;

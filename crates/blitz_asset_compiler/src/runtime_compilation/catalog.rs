@@ -4,14 +4,13 @@
 //!
 //! 置き場と世界と2つのカタログはコンパイルのサービス型が保持しているため、この工程は何も持参されない。
 
-use std::path::PathBuf;
-
 use blitz_engine::{アセットID, チャンク座標};
+use blitz_file::絶対ファイルパス;
 
 use super::chunk_ledger::台帳での扱い;
 use super::compilation::実行時アセットのコンパイル;
 use super::compile_target::コンパイル対象;
-use crate::source_asset_paths::ソースアセットの相対パス;
+use crate::source_asset_paths::宣言したソース;
 
 /// ストリーミング対象でないアセットは世界の原点チャンクへ帰属させる。
 /// 参照: `_doc/計画/ユビキタス言語.md`「所有チャンク」
@@ -22,10 +21,10 @@ pub(super) use super::source_kind::{ソース種別, 同居植生宣言};
 
 /// 世界へ焼くアセット1件の宣言。`必須`はソースが無いときに失敗させるかどうかである。
 /// `実行時へ焼く`が偽の定義は、他のアセットが素材として読むだけのソースであり、コンパイル時カタログへは載るが実行時形式は作らない。
-/// `相対パス`はソースルートからの相対であり、宣言側は起点の実パスを持たない。
+/// `ソース`はソースルートの下の宣言したファイルを選ぶ値であり、宣言側は起点の実パスを持たない。
 pub(super) struct アセット定義 {
     pub(super) 名前: &'static str,
-    pub(super) 相対パス: ソースアセットの相対パス,
+    pub(super) ソース: 宣言したソース,
     pub(super) 必須: bool,
     pub(super) 実行時へ焼く: bool,
     pub(super) 種別: ソース種別,
@@ -36,28 +35,28 @@ impl 実行時アセットのコンパイル {
     pub(super) fn アセット宣言をカタログへ写す(&mut self) -> Result<Vec<コンパイル対象>, String> {
         let mut 対象一覧 = Vec::new();
         for 定義 in self.世界.アセット定義一覧() {
-            let Some(ソースパス) = self.宣言のソースを開ける形で参照する(&定義)? else {
+            let Some(ソースのファイル) = self.宣言のソースを開ける形で参照する(&定義)? else {
                 continue;
             };
             let id = アセットID::生成する(定義.名前).map_err(|誤り| 誤り.to_string())?;
-            self.コンパイル時カタログ.登録する(id.clone(), ソースパス);
+            self.コンパイル時カタログ.登録する(id.clone(), ソースのファイル);
             if 定義.実行時へ焼く {
-                対象一覧.push(コンパイル対象::生成する(id, 原点チャンク, 定義.種別, &self.出力ルート, 台帳での扱い::毎回焼く));
+                対象一覧.push(コンパイル対象::生成する(id, 原点チャンク, 定義.種別, &self.出力ルート, 台帳での扱い::毎回焼く).map_err(|誤り| 誤り.to_string())?);
             }
         }
         Ok(対象一覧)
     }
 
     /// 未取得の任意の宣言は値なしを返して飛ばす。必須の宣言のソースが無ければ失敗にする。
-    fn 宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<PathBuf>, String> {
-        let ソースパス = self.ソースルート.宣言の相対パスが指すソース(定義.相対パス);
-        if ソースパス.is_file() {
-            return Ok(Some(ソースパス));
+    fn 宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<絶対ファイルパス>, String> {
+        let ソースのファイル = self.ソースルート.宣言したソースのファイル(定義.ソース).map_err(|誤り| 誤り.to_string())?;
+        if ソースのファイル.在るか() {
+            return Ok(Some(ソースのファイル));
         }
         if 定義.必須 {
-            return Err(format!("必須ソースアセットが存在しない: {}", ソースパス.display()));
+            return Err(format!("必須ソースアセットが存在しない: {ソースのファイル}"));
         }
-        println!("[compile_assets] 未取得のためスキップ: {}", ソースパス.display());
+        println!("[compile_assets] 未取得のためスキップ: {ソースのファイル}");
         Ok(None)
     }
 }

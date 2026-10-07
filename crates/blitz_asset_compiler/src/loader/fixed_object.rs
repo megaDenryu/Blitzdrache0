@@ -22,7 +22,7 @@ impl ソースアセットのコンパイル係<'_> {
         描画対象番号: u64,
         ローカルからワールド: 変換<ローカル, ワールド>,
     ) -> Result<(描画対象データ, Vec<PathBuf>), アセットコンパイルエラー> {
-        let パス = self.安定idが指すソースのパスを参照する(id)?;
+        let パス = self.安定idが指すソースのファイルを参照する(id)?;
         let 開いた文書 = document::文書を開く(パス)?;
         let 対象メッシュ = 開いた文書.document.meshes().next().ok_or(アセットコンパイルエラー::メッシュなし)?;
         if 対象メッシュ.primitives().next().is_none() {

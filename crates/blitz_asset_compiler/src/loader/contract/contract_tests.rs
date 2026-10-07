@@ -83,7 +83,7 @@ fn 三角形以外の並び方は違反になる() {
 
 #[test]
 fn 開けないパスは違反として報告する() {
-    let 存在しないパス = std::env::temp_dir().join("blitzdrache0_contract_fixture").join("存在しない.glb");
+    let 存在しないパス = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("contract_fixture"), "存在しない.glb");
     let 結果 = 入力契約を検査するglTFのファイル::生成する(&存在しないパス).契約を選んで全項目を検査する(検査する契約::静的シーン);
     assert!(!結果.合格か());
     assert!(結果.概要().is_none());

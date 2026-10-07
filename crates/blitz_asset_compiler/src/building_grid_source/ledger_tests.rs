@@ -6,21 +6,17 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use std::path::PathBuf;
-
 use super::directory::建物の格子の置き場;
 use super::ledger::建物の格子の台帳;
 use super::source_fixture::{識別子を作る, 道具が作る初期の格子};
 
 fn 試験の置き場を用意する(名前: &str) -> 建物の格子の置き場 {
-    let ルート: PathBuf = std::env::temp_dir().join("blitzdrache0_building_grid_ledger").join(名前);
-    std::fs::remove_dir_all(&ルート).ok();
-    std::fs::create_dir_all(&ルート).unwrap();
+    let ルート = crate::試験の置き場::作り直す(&format!("building_grid_ledger_{名前}"));
     建物の格子の置き場::プロジェクトルートから生成する(&ルート)
 }
 
 fn 格子を1件置く(置き場: &建物の格子の置き場, 文字列: &str) {
-    置き場.建物定義の格子ファイル(&識別子を作る(文字列)).書き出す(&道具が作る初期の格子(文字列)).unwrap();
+    置き場.建物定義の格子ファイル(&識別子を作る(文字列)).unwrap().書き出す(&道具が作る初期の格子(文字列)).unwrap();
 }
 
 #[test]

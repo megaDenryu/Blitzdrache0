@@ -29,7 +29,7 @@ const 頂点診断の細かい世界: &str = "vertex_diag_fine_world";
 const ブロック圧縮の対照世界: &str = "texture_compression_world";
 const 夜の多光源の世界: &str = "night_lights_world";
 const 屋内の多光源の世界: &str = "stone_hut_world";
-const 場所巡りの世界: &str = "fox_tour_world";
+pub(super) const 場所巡りの世界: &str = "fox_tour_world";
 
 const 有効な文字列: [&str; 23] = [
     板の世界,

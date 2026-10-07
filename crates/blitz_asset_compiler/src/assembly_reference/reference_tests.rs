@@ -5,17 +5,15 @@
 
 #![allow(clippy::unwrap_used)]
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use super::error::正解表の読み込みエラー;
 use super::reference_file::組み立ての正解表のファイル;
 
-fn 一時ファイルへ書く(名前: &str, 中身: &str) -> PathBuf {
-    let ディレクトリ = std::env::temp_dir().join("blitzdrache0_assembly_reference");
-    std::fs::create_dir_all(&ディレクトリ).unwrap();
-    let パス = ディレクトリ.join(名前);
-    std::fs::write(&パス, 中身).unwrap();
-    パス
+fn 一時ファイルへ書く(名前: &str, 中身: &str) -> 絶対ファイルパス {
+    let ファイル = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("assembly_reference"), 名前);
+    ファイル.一時ファイル経由で書き込む(中身.as_bytes()).unwrap();
+    ファイル
 }
 
 const 実物の文字列: &str = r#"{

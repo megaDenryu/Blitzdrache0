@@ -19,7 +19,9 @@ mod version_dispatch;
 mod version_tests;
 mod weight_source;
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
+
+use blitz_file::絶対ファイルパス;
 
 use self::manifest_file::エディターチャンクソースのファイル;
 use crate::building_grid_source::{建物の格子ソース, 格子由来の建物定義};
@@ -35,7 +37,7 @@ pub(crate) use weight_source::地表材質の重みのソース;
 pub(super) const エディターチャンクソースの現在の形式版: u32 = 4;
 
 pub(crate) struct エディターチャンクソース {
-    高さ格子パス: PathBuf,
+    高さ格子のファイル: 絶対ファイルパス,
     地表材質の重み: 地表材質の重みのソース,
     pub(crate) 建物配置一覧: Vec<建物配置ソース>,
     pub(crate) 建物の格子一覧: Vec<格子由来の建物定義>,
@@ -43,15 +45,15 @@ pub(crate) struct エディターチャンクソース {
 }
 
 impl エディターチャンクソース {
-    pub(crate) fn ファイルから読む(パス: &Path) -> Result<Self, アセットコンパイルエラー> {
-        let ファイル = エディターチャンクソースのファイル::生成する(パス);
+    pub(crate) fn ファイルから読む(マニフェスト: &絶対ファイルパス) -> Result<Self, アセットコンパイルエラー> {
+        let ファイル = エディターチャンクソースのファイル::生成する(マニフェスト);
         let 本文 = ファイル.本文を読む()?;
         version_dispatch::版を判別して最新の形へ変換する(&ファイル, &本文)
     }
 
     /// 版ごとの変換だけが呼ぶ組み立て。検証をここへ集めるため、版の側は欄の並びと写し方だけを持つ。
     fn 組み立てる(
-        高さ格子パス: PathBuf,
+        高さ格子のファイル: 絶対ファイルパス,
         地表材質の重み: 地表材質の重みのソース,
         建物配置一覧: Vec<建物配置ソース>,
         建物の格子ソース一覧: Vec<建物の格子ソース>,
@@ -62,7 +64,7 @@ impl エディターチャンクソース {
         scatter::散布の群一覧を検証する(&散布の群一覧, ファイル)?;
         let 建物の格子一覧 = grid_resolution::格子のソース一覧を解く(&建物の格子ソース一覧, ファイル)?;
         Ok(Self {
-            高さ格子パス,
+            高さ格子のファイル,
             地表材質の重み,
             建物配置一覧,
             建物の格子一覧,
@@ -75,13 +77,13 @@ impl エディターチャンクソース {
         self.建物の格子一覧.iter().find(|定義| 定義.識別子() == 識別子)
     }
 
-    pub(crate) fn 高さ格子パス(&self) -> &Path {
-        &self.高さ格子パス
+    pub(crate) fn 高さ格子のファイル(&self) -> &絶対ファイルパス {
+        &self.高さ格子のファイル
     }
 
-    /// 増分の鍵が読む、このチャンクが素材として開くファイルの一覧。
+    /// 増分の鍵が読む、このチャンクが素材として開くファイルの一覧。カタログの依存一覧は生のパスを持つため、その境界でだけ生値へ戻す。
     pub(crate) fn 素材ファイルのパス一覧(&self) -> Vec<PathBuf> {
-        let mut 一覧 = vec![self.高さ格子パス.clone()];
+        let mut 一覧 = vec![self.高さ格子のファイル.外部の道具へ渡すパス().to_path_buf()];
         一覧.extend(self.地表材質の重み.開くファイルのパス());
         一覧
     }
