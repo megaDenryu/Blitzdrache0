@@ -9,12 +9,15 @@
 
 mod build_output;
 mod table;
+#[path = "allowance/別々のモジュールのファイル.rs"]
+mod 別々のモジュールのファイル;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use build_output::焼いてそのまま取り込む対か;
 use table::{台帳のファイル, 寄せられない文字列, 領域一覧};
+use 別々のモジュールのファイル::別々のモジュールのファイルを指す宣言だけか;
 
 use super::出現箇所;
 use crate::conform::violation::違反;
@@ -32,7 +35,7 @@ fn 台帳の表記へ揃える(パス: &Path) -> String {
 
 pub(super) fn 既知の寄せられない文字列か(文字列: &str, 出現一覧: &[&出現箇所]) -> bool {
     let 台帳が許す = 領域一覧.iter().copied().flatten().any(|許容| 許容.文字列 == 文字列 && 出現一覧.iter().all(|出現| 許容.現れてよい場所か(&出現.パス)));
-    台帳が許す || 焼いてそのまま取り込む対か(文字列, 出現一覧)
+    台帳が許す || 焼いてそのまま取り込む対か(文字列, 出現一覧) || 別々のモジュールのファイルを指す宣言だけか(出現一覧)
 }
 
 /// 台帳が挙げた場所から文字列が消えていたら違反として報告し、台帳からの削除を強制する。

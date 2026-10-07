@@ -16,6 +16,8 @@ mod builtin_include_bytes;
 mod builtin_include_bytes_tests;
 mod extract;
 mod include_bytes_argument;
+#[path = "duplicate_file_literal/モジュールのファイルを指す属性.rs"]
+mod モジュールのファイルを指す属性;
 mod scan_scope;
 mod self_reference;
 mod tally;
@@ -49,17 +51,19 @@ pub(super) struct 出現箇所 {
     pub(super) パス: PathBuf,
     pub(super) 行番号: usize,
     pub(super) 取り込みの引数か: bool, // `include_bytes!`の引数の中に在るか。ビルド時に焼いた成果物の取り込みかの判定に使う
+    pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元の置き場から解いたファイル
 }
 
 fn 出現箇所を集める(ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査の破れ> {
     let mut 出現表: BTreeMap<String, Vec<出現箇所>> = BTreeMap::new();
     for パス in ファイル一覧 {
         let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;
-        for (文字列, 行番号, 取り込みの引数か) in ファイル内の出現を集める(&内容) {
+        for (文字列, 行番号, 取り込みの引数か, 属性の値) in ファイル内の出現を集める(&内容) {
             出現表.entry(文字列).or_default().push(出現箇所 {
                 パス: パス.to_path_buf(),
                 行番号,
                 取り込みの引数か,
+                モジュールの宣言が指すファイル: 属性の値.map(|値| モジュールのファイルを指す属性::指すファイルを解く(パス, &値)),
             });
         }
     }
@@ -67,15 +71,19 @@ fn 出現箇所を集める(ファイル一覧: &[PathBuf]) -> Result<BTreeMap<S
 }
 
 /// 1ファイルの中のファイル名らしい文字列を、1つ残らず集める。`#[cfg(test)]`の付いた項目の中は数えない。
-/// 試験の入力として作る名前が正本を持たないためである。
-fn ファイル内の出現を集める(内容: &str) -> Vec<(String, usize, bool)> {
+/// 試験の入力として作る名前が正本を持たないためである。4つ目は、モジュールの宣言の`#[path]`の値なら、その値である。
+fn ファイル内の出現を集める(内容: &str) -> Vec<(String, usize, bool, Option<String>)> {
     let 試験の範囲一覧 = test_item_skip::試験の項目の行範囲一覧(内容);
     let 断片一覧 = source_lexing::字句へ分ける(内容);
     let 取り込みの区間一覧 = include_bytes_argument::取り込みの引数の区間一覧(&断片一覧);
     断片一覧
         .iter()
-        .filter(|断片| 断片.区分 == source_lexing::字句の区分::文字列リテラル)
-        .filter(|断片| !test_item_skip::範囲の中の行か(&試験の範囲一覧, 断片.開始行) && extract::拡張子を含むか(&断片.中身))
-        .map(|断片| (extract::ファイル名の部分(&断片.中身), 断片.開始行, include_bytes_argument::区間の中か(&取り込みの区間一覧, 断片.開始位置)))
+        .enumerate()
+        .filter(|(_, 断片)| 断片.区分 == source_lexing::字句の区分::文字列リテラル)
+        .filter(|(_, 断片)| !test_item_skip::範囲の中の行か(&試験の範囲一覧, 断片.開始行) && extract::拡張子を含むか(&断片.中身))
+        .map(|(添字, 断片)| {
+            let 属性の値 = モジュールのファイルを指す属性::属性の値か(&断片一覧, 添字).then(|| 断片.中身.clone());
+            (extract::ファイル名の部分(&断片.中身), 断片.開始行, include_bytes_argument::区間の中か(&取り込みの区間一覧, 断片.開始位置), 属性の値)
+        })
         .collect()
 }
