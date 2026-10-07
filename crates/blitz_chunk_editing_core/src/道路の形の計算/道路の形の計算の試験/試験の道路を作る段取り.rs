@@ -1,4 +1,5 @@
 //! 道路の形の計算の試験が共通に使う、数の組から道路の値を作る段取り。
+#![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
 use blitz_math::メートル;

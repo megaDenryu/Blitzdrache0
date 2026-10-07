@@ -1,4 +1,5 @@
 //! 見下ろし図の試験が使う格子と等高線。ブラウザ版の試験と同じ式で高さを並べ、倍精度で求めてから単精度へ丸める(ブラウザ版の Float32Array へ書く丸めと同じ)。
+#![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
 use blitz_math::{メートル, 倍精度の無次元量を単精度へ狭める};
@@ -42,7 +43,11 @@ pub(super) fn 等高線の一覧の照合の値(一覧: &等高線の一覧) -> 
         let 頂点の数 = f64::from(u32::try_from(線.頂点の並び().len()).unwrap());
         let 見出し = 線.高さ().値().to_le_bytes().into_iter().chain([閉じているか]).chain(倍精度の無次元量を単精度へ狭める(頂点の数).unwrap().to_le_bytes());
         見出し
-            .chain(線.頂点の並び().iter().flat_map(|頂点| 頂点.東へ測った長さ().値().to_le_bytes().into_iter().chain(頂点.南へ測った長さ().値().to_le_bytes())))
+            .chain(
+                線.頂点の並び()
+                    .iter()
+                    .flat_map(|頂点: &チャンク中心から測った水平の位置| 頂点.東へ測った長さ().値().to_le_bytes().into_iter().chain(頂点.南へ測った長さ().値().to_le_bytes())),
+            )
             .collect::<Vec<u8>>()
     }))
 }
