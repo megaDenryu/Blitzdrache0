@@ -7,7 +7,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use blitz_asset_compiler::{チャンク目録ソースを読み込む, 地表材質の重み格子を読み込む, 高さ格子を読み込む};
+use blitz_asset_compiler::{地表材質の重み格子を読み込む, 高さ格子を読み込む};
 use tower::ServiceExt;
 
 #[tokio::test]
@@ -27,22 +27,22 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
     let 本体: serde_json::Value = serde_json::from_slice(&本体).unwrap();
     assert_eq!(本体["書いたファイル数"], 13); // 高さ格子4 + 地表材質の重み格子4 + 版付きチャンクソース4 + 目録1
 
-    let 目録パス = 一時.ルート().join("assets/editor_world/chunk_directory.txt");
-    let 目録ソース = チャンク目録ソースを読み込む(&目録パス).unwrap();
+    let 目録の置き場 = crate::common::エディターの世界の目録ソースの置き場(&一時);
+    let 目録ソース = 目録の置き場.目録を読み込む().unwrap();
     assert_eq!(目録ソース.一辺().f32値(), 4.0);
     let 項目一覧 = 目録ソース.項目一覧();
     assert_eq!(項目一覧.len(), 4);
     for 項目 in &項目一覧 {
-        let ソースパス = 目録パス.parent().unwrap().join(項目.ソース相対パス());
-        let ソース: serde_json::Value = serde_json::from_slice(&std::fs::read(&ソースパス).unwrap()).unwrap();
+        let ソースのファイル = 目録の置き場.目録が指すチャンクのソース(項目.ソース相対パス()).unwrap();
+        let ソース: serde_json::Value = serde_json::from_slice(&ソースのファイル.読む().unwrap()).unwrap();
         assert_eq!(ソース["形式版"], 4);
         assert_eq!(ソース["建物配置一覧"], serde_json::json!([]));
         assert_eq!(ソース["建物の格子一覧"], serde_json::json!([]));
         assert_eq!(ソース["散布の群一覧"], serde_json::json!([]));
-        let 素材の置き場 = ソースパス.parent().unwrap();
-        let 格子 = 高さ格子を読み込む(&素材の置き場.join(ソース["高さ格子"].as_str().unwrap())).unwrap();
+        let 素材の置き場 = ソースのファイル.入っているディレクトリ();
+        let 格子 = 高さ格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["高さ格子"].as_str().unwrap())).unwrap();
         assert_eq!(格子.諸元().格子点数(), 3);
-        let 重み格子 = 地表材質の重み格子を読み込む(&素材の置き場.join(ソース["地表材質の重み格子"].as_str().unwrap())).unwrap();
+        let 重み格子 = 地表材質の重み格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["地表材質の重み格子"].as_str().unwrap())).unwrap();
         assert_eq!(重み格子.諸元().一辺の標本数(), 格子.諸元().格子点数());
         // 一度も塗っていないチャンクは先頭の層(草)だけが満量である。
         assert_eq!(重み格子.標本の重み(0, 0).unwrap(), [255, 0, 0, 0]);
@@ -68,16 +68,16 @@ async fn 次回書き出す目録は既存のエディター世界の更新済�
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::post("/api/書き出し/ソースアセット").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::OK);
 
-    let 目録パス = 一時.ルート().join("assets/editor_world/chunk_directory.txt");
-    let 目録 = チャンク目録ソースを読み込む(&目録パス).unwrap();
+    let 目録の置き場 = crate::common::エディターの世界の目録ソースの置き場(&一時);
+    let 目録 = 目録の置き場.目録を読み込む().unwrap();
     let 項目一覧 = 目録.項目一覧();
     assert_eq!(項目一覧.len(), 16);
     for 項目 in 項目一覧 {
         assert!(項目.ソース相対パス().to_string_lossy().ends_with(".json"));
-        assert!(目録パス.parent().unwrap().join(項目.ソース相対パス()).is_file());
+        assert!(目録の置き場.目録が指すチャンクのソース(項目.ソース相対パス()).is_ok());
     }
 
-    let 書き出した目録 = std::fs::read(&目録パス).unwrap();
-    let 既存目録 = std::fs::read(std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets/editor_world/chunk_directory.txt")).unwrap();
+    let 書き出した目録 = 目録の置き場.目録ソース().読む().unwrap();
+    let 既存目録 = editor_server::リポジトリルート::解決する().ソースルート().宣言したパス().エディターの世界().チャンク目録ソース().読む().unwrap();
     assert_eq!(書き出した目録, 既存目録, "次回の書き出しがリポジトリの目録と食い違う");
 }

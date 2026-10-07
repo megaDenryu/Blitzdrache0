@@ -20,7 +20,7 @@ fn 書き出す(一時: &crate::common::一時プロジェクト) {
 
 fn チャンクを読み込む(一時: &crate::common::一時プロジェクト, x: i32, z: i32) -> blitz_asset_compiler::高さ格子 {
     let ファイル名 = format!("editor_terrain_x{x}_z{z}.heightgrid");
-    高さ格子を読み込む(&一時.ルート().join("assets/editor_world").join(ファイル名)).unwrap()
+    高さ格子を読み込む(&crate::common::直下のファイル(一時.リポジトリルート().ソースルート().宣言したパス().エディターの世界().このディレクトリ(), &ファイル名)).unwrap()
 }
 
 #[test]

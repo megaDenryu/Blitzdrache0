@@ -21,7 +21,7 @@ mod 食い違い;
 use std::collections::BTreeMap;
 use std::path::{Component, Path, PathBuf};
 
-use blitz_asset_compiler::{内容ハッシュ, 生成の出力ルート};
+use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 
 use crate::acceptance::{判定の名前, 判定の破れ};
 
@@ -84,7 +84,7 @@ impl ファイルごとの内容ハッシュの表 {
     // 生成物ではなく増分の途中状態であるため、別のルートへの生成どうしでもコードの変更の前後でも一致しない。
     // 台帳かどうかの判定はアセットコンパイラの側が持つため、ここは台帳のファイル名の文字列を1文字も持たない。
     pub(crate) fn 生成台帳を除く(mut self) -> Self {
-        self.0.retain(|相対パス, _| !生成の出力ルート::生成台帳を指すパスか(相対パス));
+        self.0.retain(|相対パス, _| !生成台帳のファイル::生成台帳を指すパスか(相対パス));
         self
     }
 

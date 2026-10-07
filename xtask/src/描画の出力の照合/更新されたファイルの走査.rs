@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 use std::time::SystemTime;
 
-use blitz_asset_compiler::{内容ハッシュ, 生成の出力ルート};
+use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 
 use super::出力の相対パスの定義::出力の相対パス;
 use super::照合のエラーの定義::描画の出力の照合のエラー;
@@ -80,7 +80,7 @@ impl<'範囲> 更新されたファイルの走査<'範囲> {
             return Ok(());
         }
         let 対象の拡張子か = パス.extension().and_then(|拡張子| 拡張子.to_str()).is_some_and(|拡張子| 照合する拡張子.contains(&拡張子));
-        if !対象の拡張子か || 生成の出力ルート::生成台帳を指すパスか(パス) {
+        if !対象の拡張子か || 生成台帳のファイル::生成台帳を指すパスか(パス) {
             self.対象外にした本数 += 1;
             return Ok(());
         }
