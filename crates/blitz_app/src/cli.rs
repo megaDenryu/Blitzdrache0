@@ -23,6 +23,9 @@ mod local_visibility_args_tests;
 mod report_only_request_tests;
 #[cfg(test)]
 mod time_args_tests;
+#[cfg(test)]
+#[path = "cli/既定と渡した置き場の試験.rs"]
+mod 既定と渡した置き場の試験;
 
 mod animation_blend;
 mod argument_error;
