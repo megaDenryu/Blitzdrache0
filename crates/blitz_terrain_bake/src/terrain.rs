@@ -3,7 +3,7 @@
 //!
 //! 詳細段のメッシュは`lod_bake`(と子の工程の`lod_level`・`surface`・`skirt`・`skirt_depth`・`vertex`)が、
 //! 地面の描画対象は`ground_object`が、地表材質の重みから地面の材質を作る工程は`ground_material`が、
-//! 地表の面の問い合わせは`ground_height`が持つ。
+//! 地表の面の問い合わせは`ground_height`が持つ。高さだけが変わったときに全詳細段の頂点だけを焼き直す工程は`頂点だけの焼きの定義`が持つ。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」
 
 #[path = "terrain/ground_height.rs"]
@@ -27,7 +27,10 @@ mod surface;
 mod terrain_tests;
 #[path = "terrain/vertex.rs"]
 mod vertex;
+#[path = "terrain/頂点だけの焼きの定義.rs"]
+mod 頂点だけの焼きの定義;
 
 pub use ground_material::地表の層の重ね合わせの材質を作る;
 pub use ground_object::{地形の単色材質を作る, 草地のベースカラー係数, 高さ格子から地面の描画対象を作る};
 pub use lod_bake::段別メッシュを焼く;
+pub use 頂点だけの焼きの定義::頂点だけの焼き;

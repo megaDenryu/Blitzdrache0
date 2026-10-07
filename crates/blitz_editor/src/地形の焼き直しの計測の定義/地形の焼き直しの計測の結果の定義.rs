@@ -53,7 +53,7 @@ impl 地形の焼き直しの計測の結果 {
         };
         let mut 行 = vec![format!("[blitz_editor] 地形の焼き直しの計測: 計画{}回のうち焼き直して映した回数 {}", self.計画.描く回数().数(), self.所要時間.焼き直した回数())];
         行.push(format!("[blitz_editor] 丘を置いた場所: {丘の場所}・描画1回に焼き直したチャンク: {}つ", self.焼き直したチャンクの数));
-        行.extend(self.所要時間.報告の行());
+        行.extend(self.所要時間.報告の行(self.焼き直したチャンクの数));
         行.push(match self.gpuメモリ {
             Some(メモリ) => format!("[blitz_editor] GPUメモリ: {}", メモリ.表記()),
             None => "[blitz_editor] GPUメモリ: 標本が2件に満たず、前半と後半を比べられなかった".to_string(),

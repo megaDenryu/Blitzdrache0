@@ -16,3 +16,5 @@ mod ground_height_surface;
 mod skirt;
 #[path = "terrain_tests/structure.rs"]
 mod structure;
+#[path = "terrain_tests/頂点だけの焼きの試験.rs"]
+mod 頂点だけの焼きの試験;

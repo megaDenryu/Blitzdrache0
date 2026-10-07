@@ -42,6 +42,12 @@ impl M不変データ for 中央値と最大 {}
 impl M観測 for 中央値と最大 {}
 
 impl 中央値と最大 {
+    /// 中央値と最大を、1回の焼き直しで焼いたチャンクの数で割った値。1チャンクあたりの費用を報告するために使う。数が0か u32 に収まらなければ無い。
+    pub(crate) fn チャンクの数で割った値(&self, チャンクの数: usize) -> Option<Self> {
+        let 数 = u32::try_from(チャンクの数).ok()?;
+        Some(Self { 中央値: self.中央値.checked_div(数)?, 最大: self.最大.checked_div(数)? })
+    }
+
     /// 報告の行に出す表記。ミリ秒で小数第3位まで出す。
     pub(crate) fn 表記(&self) -> String {
         format!("中央値{:.3}ミリ秒・最大{:.3}ミリ秒", ミリ秒(self.中央値), ミリ秒(self.最大))
