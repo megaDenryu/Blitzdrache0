@@ -4,15 +4,17 @@
 
 use std::path::PathBuf;
 
+use blitz_file::相対ファイルパス;
+
 use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
 use crate::asset::runtime_format::実行時形式からカタログを読む;
-use crate::asset::{アセットID, アセットメタデータ, カタログ};
+use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
-fn カタログを作る(個体数: u64) -> カタログ {
-    let mut カタログ = カタログ::空を作る();
+fn カタログを作る(個体数: u64) -> ファイルに書くカタログ {
+    let mut カタログ = ファイルに書くカタログ::空を作る();
     カタログ.詳細を登録する(
         アセットID::生成する("vegetation_chunk").unwrap(),
-        PathBuf::from("vegetation_chunk.blitzasset"),
+        相対ファイルパス::斜線で区切った表記から確かめて作る("vegetation_chunk.blitzasset").unwrap(),
         vec![PathBuf::from("assets/vegetation_world/archetype.gltf")],
         アセットメタデータ {
             頂点数: 24,

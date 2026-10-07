@@ -3,17 +3,17 @@
 //! 種別ごとの読込エラー(カタログ・シーン・チャンク目録・高さ場)がこの1つを選択肢で内包するのは、
 //! 「ファイルが読めなかった」という同じ破れを4つの表し方で書き分けないためである。
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 #[derive(Debug, thiserror::Error)]
-#[error("{}: {事由}", パス.display())]
+#[error("{ファイル}: {事由}")]
 pub struct 実行時形式のファイルの読み取りの破れ {
-    パス: PathBuf,
+    ファイル: 絶対ファイルパス,
     事由: std::io::Error,
 }
 
 impl 実行時形式のファイルの読み取りの破れ {
-    pub(super) fn 生成する(パス: PathBuf, 事由: std::io::Error) -> Self {
-        Self { パス, 事由 }
+    pub(super) fn 生成する(ファイル: 絶対ファイルパス, 事由: std::io::Error) -> Self {
+        Self { ファイル, 事由 }
     }
 }

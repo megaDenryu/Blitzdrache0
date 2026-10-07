@@ -1,6 +1,8 @@
-use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+use blitz_file::絶対ファイルパス;
+
+use crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス;
 use crate::{
     asset::runtime_scene_tests::静的シーンを作る, streaming_ledger_tests::候補集合を作る, アセットID, カタログ, シーンを実行時形式へ格納する, チャンク台帳, チャンク読込エラー, チャンク読込器, チャンク読込完了, チャンク読込設定, リセット世代,
     実行時シーン読込エラー, 準備完了結果,
@@ -36,7 +38,7 @@ fn 版付きシーンをワーカーで読み台帳へ完了を接続する() {
         panic!("読込バイト数をu64へ変換できなかった");
     };
     assert_eq!(台帳.準備完了を反映する(チャンク, ram実測バイト数), Ok(準備完了結果::GPU転送待ち));
-    assert!(std::fs::remove_file(パス).is_ok());
+    assert!(パス.消す().is_ok());
 }
 
 #[test]
@@ -50,7 +52,7 @@ fn 壊れた生成物と未登録idを型付きエラーにする() {
         panic!("未登録試験IDを作れなかった");
     };
     assert!(matches!(読込器.読込を要求する(crate::チャンク座標::生成する(8, 0), &未登録, &カタログ, 世代), Err(チャンク読込エラー::カタログ未登録(_))));
-    assert!(std::fs::remove_file(パス).is_ok());
+    assert!(パス.消す().is_ok());
 }
 
 fn 起動する() -> チャンク読込器 {
@@ -76,9 +78,9 @@ fn 完了を待つ(読込器: &チャンク読込器) -> チャンク読込完�
     }
 }
 
-fn 試験ファイルを作る(名前: &str, バイト列: &[u8]) -> (PathBuf, アセットID, カタログ) {
-    let パス = PathBuf::from("target").join(format!("chunk_loader_{名前}_{}.blitzasset", std::process::id()));
-    if let Err(誤り) = std::fs::write(&パス, バイト列) {
+fn 試験ファイルを作る(名前: &str, バイト列: &[u8]) -> (絶対ファイルパス, アセットID, カタログ) {
+    let パス = 試験の一時ファイルのパス::osの一時ディレクトリから組み立てる().試験の生成物(&format!("chunk_loader_{名前}"));
+    if let Err(誤り) = パス.一時ファイル経由で書き込む(バイト列) {
         panic!("試験用生成物を書けなかった: {誤り}");
     }
     let id = match アセットID::生成する(名前) {

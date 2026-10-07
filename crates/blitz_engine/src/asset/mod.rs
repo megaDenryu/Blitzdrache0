@@ -59,7 +59,7 @@ mod world_provenance;
 mod 実行時アセットのパスの宣言;
 pub use animation_clip::アニメーションクリップ;
 pub use asset_metadata::アセットメタデータ;
-pub use catalog::カタログ;
+pub use catalog::{カタログ, ファイルに書くカタログ};
 pub use catalog_entry::カタログ項目;
 pub use catalog_file::実行時カタログのファイル;
 pub use catalog_load_error::実行時カタログ読込エラー;
