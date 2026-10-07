@@ -9,7 +9,7 @@ use blitz_asset_compiler::建物の格子ソース;
 use blitz_engine::アセットID;
 
 use super::super::chunk_asset_file_names::チャンクの素材のファイル名;
-use super::super::chunk_directory_text::{ファイル名 as 目録ファイル名, 目録本文を組み立てる, 目録項目};
+use super::super::chunk_directory_text::{目録本文を組み立てる, 目録項目};
 use super::super::editor_chunk_source::エディターチャンクソース;
 use super::super::error::書き出しエラー;
 use super::command::一棟だけの検証世界を書き出すコマンド;
@@ -35,7 +35,7 @@ impl 一棟だけの検証世界を書き出すコマンド {
         )?;
         self.出力先().直下へ書き込む(&素材のファイル名.版付きチャンクソース(), &ソース.整形済みjsonを作る()?)?;
         let 目録本文 = 目録の本文を組み立てる(地面, 素材のファイル名)?;
-        self.出力先().直下へ書き込む(目録ファイル名, 目録本文.as_bytes())?;
+        self.出力先().チャンク目録ソースへ書き込む(目録本文.as_bytes())?;
         Ok(2)
     }
 }
