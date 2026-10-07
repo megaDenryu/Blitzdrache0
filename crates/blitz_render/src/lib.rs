@@ -58,6 +58,8 @@ mod visible_instance_selection;
 mod vulkan;
 mod vulkan_failure;
 pub mod xpbd_solver_bench_probe;
+#[path = "提示の方式の定義.rs"]
+mod 提示の方式の定義;
 pub use clear_color::{クリアカラー, クリアカラーエラー};
 pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材エラー};
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
@@ -99,3 +101,4 @@ pub use visible_instance_selection::{可視個体選択, 可視個体選択一�
 pub use vulkan_failure::Vulkan失敗コード;
 pub use {cloth_shader_set::布シェーダー一式, compute_shader::コンピュートシェーダー, descriptor_indexing_limits::ディスクリプタ索引上限};
 pub use {ui_draw_data::UI描画データ, ui_mesh::UIメッシュ, ui_texture_id::UIテクスチャID, ui_vertex::UI頂点};
+pub use 提示の方式の定義::提示の方式;

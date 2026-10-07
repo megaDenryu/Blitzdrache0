@@ -19,6 +19,7 @@ use crate::vulkan::present_timing::実表示計測;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::swapchain::スワップチェーン;
 use crate::vulkan::tracked_device::GPUデバイス;
+use crate::提示の方式の定義::提示の方式;
 
 impl GPU環境 {
     /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。
@@ -38,9 +39,9 @@ impl GPU環境 {
         実表示計測::生成する(&self.instance, &self.device, self.実表示計測状況)
     }
 
-    /// 物理デバイス・サーフェス・両ローダーをスワップチェーン生成へ貸す。呼び出し側は寸法と旧スワップチェーンだけを決める。
+    /// 物理デバイス・サーフェス・両ローダーをスワップチェーン生成へ貸す。呼び出し側は寸法と旧スワップチェーンと提示の方式だけを決める。
     /// 旧スワップチェーンを渡すとVulkanのoldSwapchain経路で作り直す。破棄を先に済ませる呼び出し元は`None`を渡す。
-    pub(crate) fn スワップチェーンを作る(&self, 要求寸法: ウィンドウ寸法, 旧スワップチェーン: Option<&スワップチェーン>) -> Result<スワップチェーン, レンダラーエラー> {
+    pub(crate) fn スワップチェーンを作る(&self, 要求寸法: ウィンドウ寸法, 旧スワップチェーン: Option<&スワップチェーン>, 提示の方式: 提示の方式) -> Result<スワップチェーン, レンダラーエラー> {
         スワップチェーン::生成する(
             self.physical_device,
             &self.device,
@@ -49,6 +50,7 @@ impl GPU環境 {
             &self.swapchain_loader,
             要求寸法,
             旧スワップチェーン.map_or(vk::SwapchainKHR::null(), |前の| 前の.handle),
+            提示の方式,
         )
     }
 }

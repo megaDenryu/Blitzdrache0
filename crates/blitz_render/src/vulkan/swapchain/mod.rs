@@ -10,6 +10,7 @@ pub(crate) use image_index::スワップチェーン画像添字;
 
 use crate::error::レンダラーエラー;
 use crate::extent::ウィンドウ寸法;
+use crate::提示の方式の定義::提示の方式;
 
 pub(crate) struct スワップチェーン {
     pub(crate) handle: vk::SwapchainKHR,
@@ -30,8 +31,9 @@ impl スワップチェーン {
         swapchain_loader: &ash::khr::swapchain::Device,
         要求寸法: ウィンドウ寸法,
         旧スワップチェーン: vk::SwapchainKHR,
+        提示の方式: 提示の方式,
     ) -> Result<Self, レンダラーエラー> {
-        create::スワップチェーンを確保する(物理デバイス, device, surface_loader, surface, swapchain_loader, 要求寸法, 旧スワップチェーン)
+        create::スワップチェーンを確保する(物理デバイス, device, surface_loader, surface, swapchain_loader, 要求寸法, 旧スワップチェーン, 提示の方式)
     }
 
     pub(crate) fn 画像数(&self) -> usize {

@@ -5,6 +5,7 @@ use ash::vk;
 use super::{select, スワップチェーン};
 use crate::error::レンダラーエラー;
 use crate::extent::ウィンドウ寸法;
+use crate::提示の方式の定義::提示の方式;
 
 #[allow(clippy::too_many_arguments)]
 pub(super) fn スワップチェーンを確保する(
@@ -15,6 +16,7 @@ pub(super) fn スワップチェーンを確保する(
     swapchain_loader: &ash::khr::swapchain::Device,
     要求寸法: ウィンドウ寸法,
     旧スワップチェーン: vk::SwapchainKHR,
+    提示の方式: 提示の方式,
 ) -> Result<スワップチェーン, レンダラーエラー> {
     // 安全性: 物理デバイス・surfaceはいずれも生成・選定済みで有効。
     let 能力 = unsafe { surface_loader.get_physical_device_surface_capabilities(物理デバイス, surface)? };
@@ -23,6 +25,9 @@ pub(super) fn スワップチェーンを確保する(
     let 形式 = select::形式を選ぶ(&形式候補一覧)?;
     let 寸法 = select::寸法を決める(&能力, 要求寸法);
     let 画像数 = select::画像数を決める(&能力);
+    // 安全性: 同上。
+    let 対応する提示モード = unsafe { surface_loader.get_physical_device_surface_present_modes(物理デバイス, surface)? };
+    let 提示モード = select::提示モードを選ぶ(提示の方式, &対応する提示モード);
     // 読み戻し(判断9)のため、対応していればTRANSFER_SRCを追加する。
     // 非対応環境では`一フレーム描画して読み戻す`のコピーコマンドが検証エラーになりうるが、
     // 通常描画(`一フレーム描画する`)には影響しない。
@@ -43,7 +48,7 @@ pub(super) fn スワップチェーンを確保する(
         .image_sharing_mode(vk::SharingMode::EXCLUSIVE)
         .pre_transform(能力.current_transform)
         .composite_alpha(vk::CompositeAlphaFlagsKHR::OPAQUE)
-        .present_mode(vk::PresentModeKHR::FIFO)
+        .present_mode(提示モード)
         .clipped(true)
         .old_swapchain(旧スワップチェーン);
 

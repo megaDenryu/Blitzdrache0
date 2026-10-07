@@ -9,12 +9,13 @@ use crate::error::レンダラーエラー;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::present_resources::提示資源;
 use crate::vulkan::gpu_environment::GPU環境;
+use crate::提示の方式の定義::提示の方式;
 
 impl 提示 {
-    /// 要求寸法で資源を作る。作った直後の資源はその寸法に追従しているため、非ゼロ寸法なら描画可能から始まる。
-    pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法) -> Result<Self, レンダラーエラー> {
+    /// 要求寸法と提示の方式で資源を作る。作った直後の資源はその寸法に追従しているため、非ゼロ寸法なら描画可能から始まる。
+    pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーエラー> {
         Ok(Self {
-            資源: 提示資源::生成する(環境, 要求寸法)?,
+            資源: 提示資源::生成する(環境, 要求寸法, 提示の方式)?,
             追従の状況: 要求寸法への追従の状況::生成直後(要求寸法),
         })
     }

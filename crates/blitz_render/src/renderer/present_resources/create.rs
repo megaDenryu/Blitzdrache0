@@ -9,11 +9,12 @@ use crate::error::レンダラーエラー;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::vulkan;
 use crate::vulkan::gpu_environment::GPU環境;
+use crate::提示の方式の定義::提示の方式;
 
 impl 提示資源 {
-    pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法) -> Result<Self, レンダラーエラー> {
+    pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーエラー> {
         let device = 環境.device();
-        let swapchain = 環境.スワップチェーンを作る(要求寸法, None)?;
+        let swapchain = 環境.スワップチェーンを作る(要求寸法, None, 提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::生成する(device, swapchain.画像数()) {
             Ok(値) => 値,
             Err(誤り) => {
@@ -21,16 +22,16 @@ impl 提示資源 {
                 return Err(誤り);
             }
         };
-        Ok(Self { swapchain, 提示同期 })
+        Ok(Self { swapchain, 提示同期, 提示の方式 })
     }
 
-    /// 旧資源を破棄してから作り直す。Vulkanのold_swapchain経路は使わない(破棄済みハンドルを渡せない)。
+    /// 旧資源を破棄してから、生成のときと同じ提示の方式で作り直す。Vulkanのold_swapchain経路は使わない(破棄済みハンドルを渡せない)。
     ///
     /// 注意: 破棄を先に行うため、生成の失敗はこの束を使用不能な状態のまま残す。呼び出し元は
     /// このエラーをレンダラー全体の続行不能として扱う(blitz_appはフレームループを終了させる)。
     pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーエラー> {
         self.破棄する(環境);
-        *self = Self::生成する(環境, 要求寸法.ウィンドウ寸法へ())?;
+        *self = Self::生成する(環境, 要求寸法.ウィンドウ寸法へ(), self.提示の方式)?;
         Ok(())
     }
 }
