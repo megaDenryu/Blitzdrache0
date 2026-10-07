@@ -13,7 +13,6 @@ mod copy_from_assets;
 mod write_chunk;
 
 use blitz_asset_compiler::{ソースアセットのパス, 世界のソースのパス, 高さ格子諸元};
-use blitz_file::絶対ディレクトリパス;
 
 use super::error::地表の層の検収エラー;
 use super::weight_pattern::塗り分けの形;
@@ -50,8 +49,8 @@ impl 検収用の世界のソース {
         Ok(世界)
     }
 
-    pub(super) fn ソースルート(&self) -> &絶対ディレクトリパス {
-        self.ソース.このディレクトリ()
+    pub(super) fn ソースルート(&self) -> blitz_asset_compiler::ソースルート {
+        blitz_asset_compiler::ソースルート::ルートから組み立てる(self.ソース.このディレクトリ().clone())
     }
 
     /// 前の条件が書いた重みが残らないよう、書く前に消してから作る。

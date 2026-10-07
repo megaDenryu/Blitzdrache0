@@ -20,13 +20,13 @@ use crate::verify::検証の出力ルート;
 pub fn スモークを実行する() -> ExitCode {
     let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
     let アセットルート = match copy_setup::アセットを一時コピーする() {
-        Ok(パス) => パス,
+        Ok(ソースルート) => ソースルート,
         Err(誤り) => {
             eprintln!("[xtask] アセットの一時コピーに失敗した: {誤り}");
             return ExitCode::FAILURE;
         }
     };
-    let 実行時アセットルート = 出力ルート.置き場().スモークの実行時形式().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
+    let 実行時アセットルート = 出力ルート.置き場().スモークの実行時形式().このディレクトリ().clone();
     if !crate::compile_assets::既定を生成する() || !crate::compile_assets::実行時形式を生成する(&アセットルート, &実行時アセットルート, crate::asset_generator::世界名::板の世界) {
         return ExitCode::FAILURE;
     }

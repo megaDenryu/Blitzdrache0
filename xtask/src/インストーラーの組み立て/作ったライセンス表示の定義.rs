@@ -3,18 +3,21 @@
 //! cargo-about を起動する側(ライセンス表示の作り手)と、その出力から成否を判断する側(この型を作る関数)を分けてある。
 //! 判断の側は起動を含まないため、失敗したときの扱いと、成功した後に警告を確かめることを、cargo-about の無い PC でも試験で固定できる。
 
-use std::path::{Path, PathBuf};
 use std::process::Output;
+
+use blitz_file::絶対ファイルパス;
 
 use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
 use super::ライセンス表示の生成の警告の定義::ライセンス表示の生成の警告;
 use super::ワークスペースのクレート名の一覧の定義::ワークスペースのクレート名の一覧;
 
-pub(super) struct 作ったライセンス表示(PathBuf);
+pub(super) struct 作ったライセンス表示(絶対ファイルパス);
 
 impl 作ったライセンス表示 {
     /// cargo about generate の出力から成否を判断する。失敗なら標準エラーの全文を持つエラーを、成功でもライセンスを決められなかった第三者のクレートがあればそのエラーを返す。
-    pub(super) fn cargo_aboutの出力から作る(出力: Output, 自身のクレート: &ワークスペースのクレート名の一覧, 書き出した先: PathBuf) -> Result<Self, インストーラーの組み立てのエラー> {
+    pub(super) fn cargo_aboutの出力から作る(
+        出力: Output, 自身のクレート: &ワークスペースのクレート名の一覧, 書き出した先: 絶対ファイルパス
+    ) -> Result<Self, インストーラーの組み立てのエラー> {
         let 警告 = ライセンス表示の生成の警告::標準エラーから読む(&出力.stderr);
         if !出力.status.success() {
             return Err(インストーラーの組み立てのエラー::ライセンス表示の生成が失敗した {
@@ -26,16 +29,17 @@ impl 作ったライセンス表示 {
         Ok(Self(書き出した先))
     }
 
-    /// ISCC.exe へ渡す生のパス。
-    pub(super) fn パス(&self) -> &Path {
+    /// ISCC.exe へ渡すファイル。
+    pub(super) fn パス(&self) -> &絶対ファイルパス {
         &self.0
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use std::path::{Path, PathBuf};
     use std::process::{ExitStatus, Output};
+
+    use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
     use super::作ったライセンス表示;
     use crate::インストーラーの組み立て::インストーラーの組み立てのエラー;
@@ -56,9 +60,14 @@ mod tests {
         }
     }
 
-    fn 判断する(出力: Output) -> Result<PathBuf, インストーラーの組み立てのエラー> {
+    fn 書き出した先() -> 絶対ファイルパス {
+        let 置き場 = 絶対ディレクトリパス::osの一時ディレクトリ().unwrap_or_else(|理由| panic!("OSの一時ディレクトリを決められない: {理由}"));
+        置き場.相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(ファイル名::生成する("notices.html")))
+    }
+
+    fn 判断する(出力: Output) -> Result<絶対ファイルパス, インストーラーの組み立てのエラー> {
         let 自身 = ワークスペースのクレート名の一覧::試験のために名前から作る(&["blitz_math"]);
-        作ったライセンス表示::cargo_aboutの出力から作る(出力, &自身, PathBuf::from("notices.html")).map(|表示| 表示.パス().to_path_buf())
+        作ったライセンス表示::cargo_aboutの出力から作る(出力, &自身, 書き出した先()).map(|表示| 表示.パス().clone())
     }
 
     #[test]
@@ -81,6 +90,6 @@ mod tests {
     #[test]
     fn 成功して第三者の警告が無ければ書き出した先を持つ() {
         let 結果 = 判断する(出力(0, "warning: unable to synthesize license expression for 'blitz_math 0.1.0': x\n"));
-        assert_eq!(結果.ok().as_deref(), Some(Path::new("notices.html")));
+        assert_eq!(結果.ok(), Some(書き出した先()));
     }
 }

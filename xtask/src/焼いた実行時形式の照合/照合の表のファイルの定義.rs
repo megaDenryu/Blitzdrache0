@@ -8,6 +8,7 @@
 use std::path::{Path, PathBuf};
 
 use blitz_asset_compiler::内容ハッシュ;
+use blitz_file::絶対ファイルパス;
 
 use super::照合のエラー::焼いた実行時形式の照合のエラー;
 use super::照合のラベルの定義::照合のラベル;
@@ -16,15 +17,20 @@ use crate::ファイルごとの内容ハッシュの表::ファイルごとの�
 
 const 書式の宣言: &str = "bake-digest-table 1";
 
-pub(super) struct 照合の表のファイル(PathBuf);
+pub(super) struct 照合の表のファイル(絶対ファイルパス);
 
 impl 照合の表のファイル {
-    pub(super) fn ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Self {
-        Self(出力ルート.置き場().焼いた実行時形式の照合の表().このディレクトリ().外部の道具へ渡すパス().to_path_buf().join(ラベル.表のファイル名()))
+    pub(super) fn ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Result<Self, 焼いた実行時形式の照合のエラー> {
+        let ファイル = 出力ルート
+            .置き場()
+            .焼いた実行時形式の照合の表()
+            .表(ラベル)
+            .map_err(|理由| 焼いた実行時形式の照合のエラー::ラベルを名前にできない { ラベル: ラベル.to_string(), 理由 })?;
+        Ok(Self(ファイル))
     }
 
     pub(super) fn 表示用の表記(&self) -> String {
-        self.0.display().to_string()
+        self.0.to_string()
     }
 
     pub(super) fn 書く(&self, 表: &ファイルごとの内容ハッシュの表) -> Result<(), 焼いた実行時形式の照合のエラー> {
@@ -32,14 +38,11 @@ impl 照合の表のファイル {
         for (相対パス, 値) in 表.項目を並べる() {
             本文.push_str(&format!("{} {}\n", 値.十六進の文字列を作る(), 斜線で区切った相対パス(相対パス)?));
         }
-        if let Some(親) = self.0.parent() {
-            std::fs::create_dir_all(親).map_err(|誤り| self.表を書けなかったエラーにする(誤り))?;
-        }
-        std::fs::write(&self.0, 本文).map_err(|誤り| self.表を書けなかったエラーにする(誤り))
+        self.0.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.表を書けなかったエラーにする(誤り))
     }
 
     pub(super) fn 読む(&self) -> Result<ファイルごとの内容ハッシュの表, 焼いた実行時形式の照合のエラー> {
-        let 本文 = std::fs::read_to_string(&self.0).map_err(|誤り| 焼いた実行時形式の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
+        let 本文 = self.0.文字列として読む().map_err(|誤り| 焼いた実行時形式の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
         let mut 行の並び = 本文.lines().enumerate();
         match 行の並び.next() {
             Some((_, 宣言)) if 宣言 == 書式の宣言 => {}

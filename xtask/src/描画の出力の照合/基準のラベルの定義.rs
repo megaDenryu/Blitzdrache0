@@ -4,11 +4,8 @@
 //! 区切りや`..`を含む名前を受け取ると、表が置き場の外へ書かれる。変更の前のコミットのハッシュをラベルにする使い方を想定する。
 
 use std::fmt;
-use std::path::PathBuf;
 
 use super::照合のエラーの定義::描画の出力の照合のエラー;
-
-const 表のファイルの拡張子: &str = "txt";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 基準のラベル(String);
@@ -22,11 +19,6 @@ impl 基準のラベル {
             return Err(描画の出力の照合のエラー::ラベルが使えない文字を含む { ラベル: 文字列.to_string(), 文字 });
         }
         Ok(Self(文字列.to_string()))
-    }
-
-    // 表を書くファイルの名前。ラベルは点を含まないため、拡張子を足す操作がラベルの一部を拡張子と取り違えることは無い。
-    pub(super) fn 表のファイル名(&self) -> PathBuf {
-        PathBuf::from(&self.0).with_extension(表のファイルの拡張子)
     }
 }
 

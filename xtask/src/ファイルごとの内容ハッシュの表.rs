@@ -22,6 +22,7 @@ use std::collections::BTreeMap;
 use std::path::{Component, Path, PathBuf};
 
 use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
+use blitz_file::絶対ディレクトリパス;
 
 use crate::acceptance::{判定の名前, 判定の破れ};
 
@@ -35,10 +36,10 @@ pub(crate) struct ファイルごとの内容ハッシュの表(BTreeMap<PathBuf
 impl ファイルごとの内容ハッシュの表 {
     // ルートの下の全ファイルを畳む。何を突き合わせから外すかはここで決めず、呼び出し側が`生成台帳を除く`で外す。
     // 1本も無いルートは失敗にする。空の表どうしは常に一致し、焼き付けが何も書かなかった実行が緑で通るためである。
-    pub(crate) fn ディレクトリの全ファイルから作る(ルート: &Path) -> Result<Self, 内容ハッシュの表のエラー> {
+    pub(crate) fn ディレクトリの全ファイルから作る(ルート: &絶対ディレクトリパス) -> Result<Self, 内容ハッシュの表のエラー> {
         let 対応表 = 走査::畳み込み途中の対応表::ルートの下を全部畳む(ルート)?;
         if 対応表.is_empty() {
-            return Err(内容ハッシュの表のエラー::畳む対象のファイルが1本も無い { ルート: ルート.to_path_buf() });
+            return Err(内容ハッシュの表のエラー::畳む対象のファイルが1本も無い { ルート: ルート.clone() });
         }
         Ok(Self(対応表))
     }

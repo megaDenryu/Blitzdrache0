@@ -5,40 +5,63 @@
 //! `CARGO_INSTALL_ROOT` で別の置き場へ入れた生成器は記録が見つからず、食い違いとして落ちる。実際に走る実行ファイルそのものは確かめていない。
 //! 前の2つは正しい生成器を落とす向きに働く。3つ目は、cargo を通さずに実行ファイルを置き換えた場合に限り、記録と違う生成器を通しうる。
 
-use std::path::{Path, PathBuf};
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::照合の失敗::Graphiteの生成物の照合の失敗;
-use super::生成器の版::{Graphiteの固定の版, 依存の版を固定したファイルの名前, 入れた道具の記録のファイル名};
+use super::生成器の版::Graphiteの固定の版;
+use crate::リポジトリのパス::リポジトリの中のパス;
+
+blitz_file::パスの木! {
+    /// cargo が入れた道具を置く cargo の置き場の中身。
+    Cargoの置き場のパス {
+        /// cargo が入れた道具の出どころを書き残すファイル。
+        入れた道具の記録: ファイル = ".crates.toml",
+    }
+}
+
+blitz_file::パスの木! {
+    /// 利用者のホームの中で、cargo が既定の置き場にするもの。
+    利用者のホームのパス {
+        /// 環境変数 `CARGO_HOME` が無いときの cargo の置き場。
+        cargoの置き場: ディレクトリ(Cargoの置き場のパス) = ".cargo",
+    }
+}
 
 pub(super) struct 入れた生成器の確かめ {
-    依存の版を固定したファイル: PathBuf,
-    入れた道具の記録: PathBuf,
+    依存の版を固定したファイル: 絶対ファイルパス,
+    入れた道具の記録: 絶対ファイルパス,
 }
 
 impl 入れた生成器の確かめ {
-    pub(super) fn 環境から組む() -> Result<Self, Graphiteの生成物の照合の失敗> {
-        let ホームのcargoの置き場 = || std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(|ホーム| Path::new(&ホーム).join(".cargo"));
-        let cargoの置き場 = std::env::var_os("CARGO_HOME").map(PathBuf::from).or_else(ホームのcargoの置き場).ok_or(Graphiteの生成物の照合の失敗::Cargoの置き場が分からない)?;
+    pub(super) fn リポジトリと環境から組む(リポジトリ: &リポジトリの中のパス) -> Result<Self, Graphiteの生成物の照合の失敗> {
+        let ホームのcargoの置き場 = || {
+            let ホーム = 絶対ディレクトリパス::環境変数から作る("USERPROFILE").or_else(|_| 絶対ディレクトリパス::環境変数から作る("HOME")).ok()?;
+            Some(利用者のホームのパス::ルートから組み立てる(ホーム).cargoの置き場().clone())
+        };
+        let cargoの置き場 = 絶対ディレクトリパス::環境変数から作る("CARGO_HOME")
+            .ok()
+            .map(Cargoの置き場のパス::ルートから組み立てる)
+            .or_else(ホームのcargoの置き場)
+            .ok_or(Graphiteの生成物の照合の失敗::Cargoの置き場が分からない)?;
         Ok(Self {
-            依存の版を固定したファイル: PathBuf::from(依存の版を固定したファイルの名前),
-            入れた道具の記録: cargoの置き場.join(入れた道具の記録のファイル名),
+            依存の版を固定したファイル: リポジトリ.依存の版を固定したファイル().clone(),
+            入れた道具の記録: cargoの置き場.入れた道具の記録().clone(),
         })
     }
 
     // Cargo.lock の固定の版と、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
     pub(super) fn 固定の版と照らす(&self) -> Result<(), Graphiteの生成物の照合の失敗> {
-        let 本文 = std::fs::read_to_string(&self.依存の版を固定したファイル).map_err(|誤り| Graphiteの生成物の照合の失敗::ファイルを読めなかった {
-            パス: self.依存の版を固定したファイル.display().to_string(),
+        let 本文 = self.依存の版を固定したファイル.文字列として読む().map_err(|誤り| Graphiteの生成物の照合の失敗::ファイルを読めなかった {
+            パス: self.依存の版を固定したファイル.to_string(),
             誤り,
         })?;
         let 固定の版 = Graphiteの固定の版::依存の版を固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合の失敗::固定の版が無い)?;
-        let 記録 = match std::fs::read_to_string(&self.入れた道具の記録) {
+        let 記録 = match self.入れた道具の記録.文字列として読む() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),
             Err(誤り) => {
                 return Err(Graphiteの生成物の照合の失敗::ファイルを読めなかった {
-                    パス: self.入れた道具の記録.display().to_string(),
-                    誤り,
+                    パス: self.入れた道具の記録.to_string(), 誤り
                 });
             }
         };

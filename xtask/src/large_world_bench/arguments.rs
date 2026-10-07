@@ -1,6 +1,6 @@
 //! 大規模世界計測の条件をCLIから読む。全値の既定は最初の公式実測条件である。
 
-use std::path::PathBuf;
+use blitz_file::絶対ディレクトリパス;
 
 use crate::acceptance::検収シーン名;
 
@@ -10,7 +10,7 @@ use value_read::{シーンを読む, 数が読めない誤り文を組み立て�
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 大規模世界の計測指定 {
-    pub(crate) アセットルート: PathBuf,
+    pub(crate) アセットルート: 絶対ディレクトリパス,
     pub(crate) シーン: 検収シーン名,
     pub(crate) フレーム数: u32,
     pub(crate) 先読み半径: u8,
@@ -59,7 +59,7 @@ pub(crate) fn 引数を読む(引数一覧: &[String]) -> Result<大規模世界
         }
         let 値 = 残り.next().ok_or_else(|| format!("{名前}の次に値が無い"))?;
         match 名前.as_str() {
-            "--asset-root" => 指定.アセットルート = PathBuf::from(値),
+            "--asset-root" => 指定.アセットルート = 絶対ディレクトリパス::起動引数から作る(値.as_str()).map_err(|理由| format!("{名前}の値{値}を絶対パスにできない: {理由}"))?,
             "--scene" => 指定.シーン = シーンを読む(値)?,
             "--frames" => 指定.フレーム数 = 正の数を読む(名前, 値)?,
             "--preload-radius" => 指定.先読み半径 = 値.parse().map_err(|_| 数が読めない誤り文を組み立てる(名前, 値))?,

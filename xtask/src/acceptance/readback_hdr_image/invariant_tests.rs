@@ -10,7 +10,7 @@
 
 use super::load::単精度へ開く;
 use super::圧縮前のHDR画像;
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use crate::acceptance::test_output_place::試験の出力の置き場を組み立てる;
 
@@ -19,8 +19,8 @@ fn 二画素ぶんの成分列() -> Vec<f32> {
     vec![0.0; 8]
 }
 
-fn 検査のパス() -> PathBuf {
-    試験の出力の置き場を組み立てる().試験が書き出す置き場().hdr画像の境界の検査の絵().外部の道具へ渡すパス().to_path_buf()
+fn 検査のパス() -> 絶対ファイルパス {
+    試験の出力の置き場を組み立てる().試験が書き出す置き場().hdr画像の境界の検査の絵().clone()
 }
 
 #[test]

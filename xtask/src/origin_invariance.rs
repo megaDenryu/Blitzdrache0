@@ -29,7 +29,7 @@ pub fn 原点移動の不変性を確認する() -> ExitCode {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return ExitCode::FAILURE;
     }
-    let 実行環境 = match run::実行環境を作る(出力ルート.置き場().原点移動の不変性の検収().このディレクトリ().外部の道具へ渡すパス().to_path_buf()) {
+    let 実行環境 = match run::実行環境を作る(出力ルート.置き場().原点移動の不変性の検収().このディレクトリ().clone()) {
         Ok(実行環境) => 実行環境,
         Err(誤り) => {
             eprintln!("[xtask] 出力ディレクトリの作成に失敗した: {誤り}");

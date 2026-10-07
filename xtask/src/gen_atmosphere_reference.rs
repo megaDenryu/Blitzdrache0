@@ -22,17 +22,52 @@ mod emit;
 mod error;
 mod revision;
 
-use std::path::Path;
 use std::process::ExitCode;
 
+use blitz_file::絶対ディレクトリパス;
+
 use error::大気の期待値の焼き出しエラー;
+
+blitz_file::パスの木! {
+    /// 大気の参照実装(`precomputed_atmospheric_scattering`)の作業コピーの中で、焼き出しが読むもの。
+    参照実装の作業コピーのパス {
+        /// 大気の数学。
+        大気: ディレクトリ(参照実装の大気のパス) = "atmosphere" {
+            /// GLSL の関数。
+            関数: ファイル = "functions.glsl",
+            /// 参照の C++ の実装。
+            参照: ディレクトリ(参照実装の参照のパス) = "reference" {
+                /// GLSL を C++ として取り込む関数。
+                関数: ファイル = "functions.cc",
+            },
+        },
+        /// 外部の部分モジュール。
+        外部: ディレクトリ(参照実装の外部のパス) = "external" {
+            /// 単位付き数値ライブラリの部分モジュール。
+            単位付き数値: ディレクトリ(単位付き数値の部分モジュールのパス) = "dimensional_types" {
+                /// 数学の型。
+                数学: ディレクトリ(単位付き数値の数学のパス) = "math" {
+                    /// スカラーの型。
+                    スカラー: ファイル = "scalar.h",
+                },
+            },
+        },
+    }
+}
 
 pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
     let Some(参照パス) = 引数一覧.first() else {
         eprintln!("[xtask] gen-atmosphere-reference失敗: precomputed_atmospheric_scatteringの作業コピーのパスを引数に渡すこと");
         return ExitCode::FAILURE;
     };
-    match 焼く(Path::new(参照パス)) {
+    let 作業コピー = match 絶対ディレクトリパス::起動引数から作る(参照パス.as_str()) {
+        Ok(ディレクトリ) => 参照実装の作業コピーのパス::ルートから組み立てる(ディレクトリ),
+        Err(理由) => {
+            eprintln!("[xtask] gen-atmosphere-reference失敗: 作業コピーのパス{参照パス}を絶対パスにできない: {理由}");
+            return ExitCode::FAILURE;
+        }
+    };
+    match 焼く(&作業コピー) {
         Ok(要約) => {
             println!("[xtask] gen-atmosphere-reference成功: {要約}");
             ExitCode::SUCCESS
@@ -44,9 +79,9 @@ pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 焼く(参照パス: &Path) -> Result<String, 大気の期待値の焼き出しエラー> {
-    let リビジョン = revision::焼き出しの出自を確かめる(参照パス)?;
-    let 実行ファイル = build::焼き出しを構築する(参照パス)?;
+fn 焼く(作業コピー: &参照実装の作業コピーのパス) -> Result<String, 大気の期待値の焼き出しエラー> {
+    let リビジョン = revision::焼き出しの出自を確かめる(作業コピー)?;
+    let 実行ファイル = build::焼き出しを構築する(作業コピー)?;
     let 本文 = build::焼き出しを実行する(&実行ファイル)?;
     emit::書き出す(&本文, &リビジョン)
 }

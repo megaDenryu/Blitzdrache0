@@ -12,12 +12,10 @@
 //! `scale_pair`と共有する。
 
 mod bake_root;
-mod baked_asset_file;
 mod frame_bay_scene;
 mod frame_chain;
 mod frame_row;
 mod house_row;
-mod row_path_rule;
 mod row_target;
 mod scale_pair;
 mod tally_line;

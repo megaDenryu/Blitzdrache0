@@ -8,36 +8,46 @@
 //! ここへ同じ役割の型を1つ置く。引数の解決の規則の正本はあちらであり、こちらは規則を写している。
 //! 参照: `crates/editor_server/src/project_root.rs`
 
-use std::path::{Path, PathBuf};
+use blitz_file::{ルートを作れない理由, 絶対ディレクトリパス};
 
 /// プロジェクトルートとは、いま開いている1つのゲームプロジェクトのルートディレクトリのことである。
-pub(crate) struct プロジェクトルート(PathBuf);
+pub(crate) struct プロジェクトルート(絶対ディレクトリパス);
 
 impl プロジェクトルート {
-    /// `--project <ルート>`の次の引数を開くルートにする。指定が無ければ既定ルート(リポジトリルート)を使う。
-    pub(crate) fn 引数から解く(引数一覧: &[String], 既定ルート: &Path) -> Self {
-        let 指定パス = 引数一覧.iter().position(|引数| 引数 == "--project").and_then(|添字| 引数一覧.get(添字 + 1));
-        Self(指定パス.map_or_else(|| 既定ルート.to_path_buf(), PathBuf::from))
+    /// `--project <ルート>`の次の引数を開くルートにする。指定が無ければ既定ルート(リポジトリルート)を使う。指定は起動引数として、作る時点で絶対パスへ直す。
+    pub(crate) fn 引数から解く(引数一覧: &[String], 既定ルート: &絶対ディレクトリパス) -> Result<Self, ルートを作れない理由> {
+        let 指定 = 引数一覧.iter().position(|引数| 引数 == "--project").and_then(|添字| 引数一覧.get(添字 + 1));
+        match 指定 {
+            Some(指定) => Ok(Self(絶対ディレクトリパス::起動引数から作る(指定.as_str())?)),
+            None => Ok(Self(既定ルート.clone())),
+        }
     }
 
-    /// 境界: 建物の格子の置き場を組み立てるためにパスを貸す。生のパスへ戻るのはこの1箇所である。
-    pub(crate) fn パス(&self) -> &Path {
+    /// 建物の格子の置き場を組み立てるために貸すルート。
+    pub(crate) fn ディレクトリ(&self) -> &絶対ディレクトリパス {
         &self.0
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use blitz_file::絶対ディレクトリパス;
+
     use super::*;
+
+    fn ディレクトリ(引数: &str) -> 絶対ディレクトリパス {
+        絶対ディレクトリパス::起動引数から作る(引数).unwrap_or_else(|理由| panic!("{引数} を絶対パスにできない: {理由}"))
+    }
 
     #[test]
     fn projectの指定が無ければ既定ルートを使う() {
-        assert_eq!(プロジェクトルート::引数から解く(&[], Path::new("/repo")).パス(), Path::new("/repo"));
+        let 既定 = ディレクトリ("/repo");
+        assert!(matches!(プロジェクトルート::引数から解く(&[], &既定), Ok(ルート) if ルート.ディレクトリ() == &既定));
     }
 
     #[test]
     fn projectの次の引数をプロジェクトルートにする() {
         let 引数一覧 = vec!["--project".to_string(), "/game".to_string()];
-        assert_eq!(プロジェクトルート::引数から解く(&引数一覧, Path::new("/repo")).パス(), Path::new("/game"));
+        assert!(matches!(プロジェクトルート::引数から解く(&引数一覧, &ディレクトリ("/repo")), Ok(ルート) if ルート.ディレクトリ() == &ディレクトリ("/game")));
     }
 }

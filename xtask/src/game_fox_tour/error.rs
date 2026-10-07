@@ -12,7 +12,7 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::絶対ディレクトリパス;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
 use crate::asset_generator::生成器エラー;
@@ -24,12 +24,16 @@ pub(crate) enum 場所巡りの通しの検収エラー {
     判定が破れた(判定の破れ),
     ソースの生成が失敗した(生成器エラー),
     実行時形式の焼き付けが失敗した(生成器エラー),
-    ソースの置き場を作れなかった(String),
     遠景容量検収が失敗した(String),
-    ファイルを複写できなかった { 元: PathBuf, 先: PathBuf, 誤り: std::io::Error },
-    検収用のルートを消せなかった { パス: PathBuf, 誤り: std::io::Error },
-    ディレクトリを開けなかった { パス: PathBuf, 誤り: std::io::Error },
-    ディレクトリの走査に失敗した { パス: PathBuf, 誤り: std::io::Error },
+    ソースを複写できなかった {
+        元: 絶対ディレクトリパス,
+        先: 絶対ディレクトリパス,
+        誤り: std::io::Error,
+    },
+    検収用のルートを消せなかった {
+        パス: 絶対ディレクトリパス,
+        誤り: std::io::Error,
+    },
     内容ハッシュの表を作れなかった(内容ハッシュの表のエラー),
 }
 

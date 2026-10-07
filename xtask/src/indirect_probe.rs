@@ -57,7 +57,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return Err(間接照明の探りの検収エラー::検証用アセットを生成できなかった);
     }
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().外部の道具へ渡すパス().to_path_buf())?;
+    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().clone())?;
 
     let 拡散 = conditions::条件を判定する(&実行環境, "diffuse", "diffuse", 夜の一日内秒)?;
     let 段別 = conditions::条件を判定する(&実行環境, "specular_level", "specular-level", 夜の一日内秒)?;

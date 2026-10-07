@@ -12,8 +12,8 @@ mod terminal_copy;
 #[allow(clippy::unwrap_used)]
 mod terminal_failure_tests;
 
+use blitz_file::絶対ファイルパス;
 use std::io::{Read, Write};
-use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
 
@@ -28,12 +28,8 @@ pub struct 端末とログの両方へ流す出力係 {
 impl 端末とログの両方へ流す出力係 {
     /// 書き足す形で開き、切り詰めないのは、このパスを`検証のログの置き場`が空のファイルを作って既に押さえているためである。
     /// 切り詰める形で開くと、押さえた側が一意にした意味が失われ、押さえの後に何かが書いた中身を消す経路が残る。
-    pub fn ログのファイルを開く(パス: &Path) -> Result<Self, 検証列の破れ> {
-        let ファイル = std::fs::OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(パス)
-            .map_err(|誤り| 検証列の破れ::ログのファイルを開けなかった { パス: パス.to_path_buf(), 誤り })?;
+    pub fn ログのファイルを開く(パス: &絶対ファイルパス) -> Result<Self, 検証列の破れ> {
+        let ファイル = パス.書き足す形で開く().map_err(|誤り| 検証列の破れ::ログのファイルを開けなかった { パス: パス.clone(), 誤り })?;
         Ok(Self::書き込み先を指定して作る(Box::new(ファイル), 端末への複製係::本物の端末へ複製する()))
     }
 

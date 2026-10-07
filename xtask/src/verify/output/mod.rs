@@ -7,14 +7,9 @@
 //! 現れることを違反として止める。
 //! 参照: CLAUDE.md「ツールとドキュメントの配置」「パスの宣言」。
 
-mod file_name;
-mod name;
 mod root;
-mod spelling;
 #[path = "置き場の宣言.rs"]
 mod 置き場の宣言;
 
-pub(crate) use file_name::検証の出力のファイル名;
-pub(crate) use name::検証の出力の置き場名;
 pub(crate) use root::検証の出力ルート;
 pub(crate) use 置き場の宣言::*;

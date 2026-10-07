@@ -48,7 +48,7 @@ pub fn 原点移動と地形段を一括計測する() -> ExitCode {
         }
     };
     println!("[xtask] ow3-dod成功: {}", 計測.要約文());
-    println!("[xtask] 複数LOD画像: {}", png絶対パス.display());
+    println!("[xtask] 複数LOD画像: {}", png絶対パス);
     ExitCode::SUCCESS
 }
 

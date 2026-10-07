@@ -13,7 +13,7 @@ mod 書式の破れの試験;
 #[cfg(test)]
 #[path = "基準の表のファイルの定義/読み書きの試験.rs"]
 mod 読み書きの試験;
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 use 基準の表の読み取りの定義::基準の表の読み取り;
 
 use super::照合の置き場の定義::照合の置き場;
@@ -28,7 +28,7 @@ const 入口の行の見出し語: &str = "入口 ";
 const ファイルの行の見出し語: &str = "ファイル ";
 const 報告の行の見出し語: &str = "報告 ";
 
-pub(super) struct 基準の表のファイル(PathBuf);
+pub(super) struct 基準の表のファイル(絶対ファイルパス);
 
 impl 基準の表のファイル {
     pub(super) fn ラベルから指す(置き場: &照合の置き場, ラベル: &基準のラベル) -> Self {
@@ -36,7 +36,7 @@ impl 基準の表のファイル {
     }
 
     pub(super) fn 表示用の表記(&self) -> String {
-        self.0.display().to_string()
+        self.0.to_string()
     }
 
     pub(super) fn 書く(&self, 表: &基準の表) -> Result<(), 描画の出力の照合のエラー> {
@@ -50,15 +50,13 @@ impl 基準の表のファイル {
                 本文.push_str(&format!("{報告の行の見出し語}{}\n", 項目.文字列()));
             }
         }
-        let 書けなかった = |誤り| 描画の出力の照合のエラー::表を書けなかった { パス: self.0.clone(), 誤り };
-        if let Some(親) = self.0.parent() {
-            std::fs::create_dir_all(親).map_err(書けなかった)?;
-        }
-        std::fs::write(&self.0, 本文).map_err(書けなかった)
+        self.0
+            .親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes())
+            .map_err(|誤り| 描画の出力の照合のエラー::表を書けなかった { パス: self.0.clone(), 誤り })
     }
 
     pub(super) fn 読む(&self) -> Result<基準の表, 描画の出力の照合のエラー> {
-        let 本文 = std::fs::read_to_string(&self.0).map_err(|誤り| 描画の出力の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
+        let 本文 = self.0.文字列として読む().map_err(|誤り| 描画の出力の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
         基準の表の読み取り::ファイルを指して作る(&self.0).本文を読む(&本文)
     }
 }
