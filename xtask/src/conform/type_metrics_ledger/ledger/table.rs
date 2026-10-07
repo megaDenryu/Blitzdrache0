@@ -13,6 +13,8 @@ mod blitz_sim;
 mod editor_server;
 mod other_crates;
 mod xtask;
+#[path = "table/ネイティブ版エディター.rs"]
+mod ネイティブ版エディター;
 
 use super::区画の一覧;
 
@@ -28,5 +30,6 @@ pub fn 全区画() -> Vec<区画の一覧> {
         editor_server::一覧(),
         other_crates::一覧(),
         xtask::一覧(),
+        ネイティブ版エディター::一覧(),
     ]
 }
