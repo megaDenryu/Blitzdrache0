@@ -35,7 +35,7 @@ const シーン名: &str = "terrain_night_lights";
 /// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。
 const 格子の名前: &str = "terrain_night_lights";
 
-pub(crate) fn 夜の多光源世界のソース一式を書き出す(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
+pub(crate) fn 夜の多光源世界のソースを書き出す(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
     地面を書き出す(世界)?;
     obstacle::遮蔽物2件を書き出す(世界)
 }

@@ -25,7 +25,7 @@ const 一辺メートル: f32 = 100.0;
 /// 参照: `crates/blitz_app/src/smoke/mod.rs`
 const 対照の板のアセット識別子: &str = "texture_compression";
 
-pub(crate) fn 対照素材のソース一式を書き出す(世界: &ブロック圧縮の対照世界のソースのパス) -> Result<(), String> {
+pub(crate) fn 対照素材のソースを書き出す(世界: &ブロック圧縮の対照世界のソースのパス) -> Result<(), String> {
     対照の素材を書き出す(世界)?;
     板を書き出す(世界)?;
     目録を書き出す(世界)

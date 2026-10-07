@@ -1,6 +1,6 @@
 //! ソースアセットの生成器。決定的・ネット不要。書き出すものは起動引数で2つに分かれる。
 //!
-//! 引数なし(`cargo xtask gen-source-assets`)では検証用の世界一式を書き出す。行き先は
+//! 引数なし(`cargo xtask gen-source-assets`)では検証用の世界のソースを書き出す。行き先は
 //! assets/smoke/ へ quad.gltf・quad_alt.gltf・quad.bin・2色のテクスチャと、
 //! shadow_scene.gltf・shadow_scene.bin・shadow_scene_white.png(判断37)と、
 //! 材質境界の検収用のmulti_material.bin・multi_material_two.gltf・multi_material_one.gltfと、
@@ -68,8 +68,8 @@ fn main() {
 fn 起動引数から書き出しを実行する() -> Result<(), String> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
     match generation_arguments::引数一覧から書き出す対象を読む(&引数一覧)? {
-        書き出す対象::場所巡りの世界 { 種, ソースルート, 広がり } => fox_tour_world::場所巡りの世界のソース一式を書き出す(&ソースルート, 種, 広がり).map(|_| ()),
-        書き出す対象::検証用の世界一式 { ソースルート } => verification_worlds::一式を書き出す(&ソースルート),
+        書き出す対象::場所巡りの世界 { 種, ソースルート, 広がり } => fox_tour_world::場所巡りの世界のソースを書き出す(&ソースルート, 種, 広がり).map(|_| ()),
+        書き出す対象::検証用の世界 { ソースルート } => verification_worlds::検証用の世界のソースを書き出す(&ソースルート),
     }
 }
 

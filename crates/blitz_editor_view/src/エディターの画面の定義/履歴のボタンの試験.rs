@@ -26,7 +26,7 @@ impl 道具のパネル for 何も置かない道具 {
         ノード::無し
     }
 
-    fn 案内札の文(&self) -> String {
+    fn 操作の案内文(&self) -> String {
         String::new()
     }
 
