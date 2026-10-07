@@ -97,4 +97,4 @@ pub use terrain_lod_meshes::{地形LODメッシュ群, 地形LODメッシュ群�
 pub use texture_data::テクスチャデータ;
 pub use vertex_attribute::メッシュ頂点属性;
 pub use world_provenance::{世界の乱数の種, 世界の生成器の版, 世界の由来};
-pub use 実行時アセットのパスの宣言::実行時アセットのパス;
+pub use 実行時アセットのパスの宣言::{実行時アセットのパス, 生成物のファイル名の雛形};
