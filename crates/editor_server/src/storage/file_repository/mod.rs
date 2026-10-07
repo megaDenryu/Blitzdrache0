@@ -5,12 +5,12 @@
 
 mod chunk;
 mod data_directory;
-mod file_names;
 mod json_io;
 mod material_board;
 mod music;
 mod world;
 
+pub use data_directory::{チャンクのパス, プロジェクトの中のパス};
 use data_directory::編集データディレクトリ;
 
 use crate::project_root::プロジェクトルート;
@@ -19,7 +19,7 @@ use crate::storage::{プロジェクト保管庫, 保存要求エラー, 読み�
 
 /// ファイル保管庫とは、`プロジェクト保管庫`をプロジェクトルート配下のファイルへ読み書きする
 /// 実装のことである。保持するのは編集データディレクトリという役割を持つパスの型1つだけであり、
-/// 各資源のファイル名の文字列は`編集データディレクトリ`のメソッドと`file_names`だけが知る。
+/// 各資源のファイル名の文字列は`data_directory`のパスの宣言だけが知る。
 #[derive(Clone)]
 pub struct ファイル保管庫 {
     編集データディレクトリ: 編集データディレクトリ,

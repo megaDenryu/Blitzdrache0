@@ -5,24 +5,23 @@
 #![cfg(feature = "typescript")]
 #![allow(clippy::unwrap_used)]
 
-use std::path::Path;
+use blitz_file::絶対ファイルパス;
+use editor_server::リポジトリルート;
 
 #[test]
 fn 生存確認契約のTSファイルは組み立てた本文と一致する() {
-    最新であることを確かめる("生存確認契約.ts", editor_server::契約ファイルの本文を組み立てる());
+    最新であることを確かめる(リポジトリルート::解決する().生成した型契約().生存確認契約(), editor_server::契約ファイルの本文を組み立てる());
 }
 
 #[test]
 fn 編集資源契約のTSファイルは組み立てた本文と一致する() {
-    最新であることを確かめる("編集資源契約.ts", editor_server::編集資源契約の本文を組み立てる());
+    最新であることを確かめる(リポジトリルート::解決する().生成した型契約().編集資源契約(), editor_server::編集資源契約の本文を組み立てる());
 }
 
-fn 最新であることを確かめる(ファイル名: &str, 組み立てた本文: String) {
-    let 出力先 = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../editor_web/src/生成").join(ファイル名);
-    let ディスクの内容 = std::fs::read_to_string(&出力先).unwrap();
+fn 最新であることを確かめる(出力先: &絶対ファイルパス, 組み立てた本文: String) {
+    let ディスクの内容 = 出力先.文字列として読む().unwrap();
     assert_eq!(
         ディスクの内容, 組み立てた本文,
-        "editor_web/src/生成/{ファイル名} が最新でない。リポジトリルートで \
-         `cargo xtask contract-export` を実行して再生成する"
+        "{出力先} が最新でない。リポジトリルートで `cargo xtask contract-export` を実行して再生成する"
     );
 }

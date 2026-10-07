@@ -19,6 +19,8 @@ mod resource;
 mod routes;
 mod server_state;
 mod storage;
+#[path = "リポジトリの中のパスの宣言.rs"]
+mod リポジトリの中のパスの宣言;
 
 pub use building_grid_store::{建物の格子の保存エラー, 建物の格子の保存係};
 #[cfg(feature = "typescript")]
@@ -44,4 +46,5 @@ pub use resource::{
 };
 pub use routes::ルーターを組み立てる;
 pub use server_state::サーバー状態;
-pub use storage::{ファイル保管庫, プロジェクト保管庫};
+pub use storage::{チャンクのパス, ファイル保管庫, プロジェクトの中のパス, プロジェクト保管庫};
+pub use リポジトリの中のパスの宣言::リポジトリの中のパス;

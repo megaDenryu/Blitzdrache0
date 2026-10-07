@@ -4,12 +4,10 @@
 //! 実行時形式へ焼く局面は`bake_editor_world`が持つ(この型はその局面へ依存を貸すだけである)。
 //! 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 
-use std::{
-    path::{Path, PathBuf},
-    sync::{Arc, Mutex, MutexGuard},
-};
+use std::sync::{Arc, Mutex, MutexGuard};
 
 use axum::{http::StatusCode, response::Response};
+use blitz_file::絶対ディレクトリパス;
 
 use crate::building_grid_store::建物の格子の保存係;
 use crate::failure_response::失敗応答を組み立てる;
@@ -24,7 +22,7 @@ use crate::storage::ファイル保管庫;
 pub struct サーバー状態 {
     保管庫: ファイル保管庫,
     プロジェクト情報: プロジェクト情報応答,
-    静的配信ディレクトリ: PathBuf,
+    静的配信ディレクトリ: 絶対ディレクトリパス,
     リポジトリルート: リポジトリルート,
     建物の格子の保存係: Arc<Mutex<建物の格子の保存係>>,
     ソースアセット書き出しの排他権: Arc<Mutex<()>>,
@@ -35,7 +33,7 @@ impl サーバー状態 {
         Self {
             保管庫: ファイル保管庫::生成する(プロジェクトルート),
             プロジェクト情報: プロジェクト情報応答::生成する(プロジェクトルート.パス文字列(), プロジェクトルート.プロジェクト名()),
-            静的配信ディレクトリ: リポジトリルート.静的配信ディレクトリ(),
+            静的配信ディレクトリ: リポジトリルート.静的配信ディレクトリ().clone(),
             リポジトリルート: リポジトリルート.clone(),
             建物の格子の保存係: Arc::new(Mutex::new(建物の格子の保存係)),
             ソースアセット書き出しの排他権: Arc::new(Mutex::new(())),
@@ -50,7 +48,7 @@ impl サーバー状態 {
         &self.プロジェクト情報
     }
 
-    pub fn 静的配信ディレクトリ(&self) -> &Path {
+    pub fn 静的配信ディレクトリ(&self) -> &絶対ディレクトリパス {
         &self.静的配信ディレクトリ
     }
 

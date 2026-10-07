@@ -15,10 +15,11 @@ mod source_asset_export_fixture;
 mod world_layout;
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Mutex;
 
-use editor_server::{ファイル保管庫, プロジェクトルート, リポジトリルート};
+use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 絶対ディレクトリパス};
+use editor_server::{ファイル保管庫, プロジェクトの中のパス, プロジェクトルート, リポジトリの中のパス, リポジトリルート};
 
 pub use building_grid_fixture::{初期の格子のjson, 升目を空にした格子のjson, 格子の台帳を読む, 格子の建物を1件置いた構造, 試験の建物定義の識別子, 部品のソースルート};
 pub use building_outline_catalog_fixture::{カタログに無い識別子, 一間四方の家の識別子, 建物外形カタログを作る};
@@ -36,7 +37,15 @@ pub use world_layout::{区画割りJson, 区画割りを保存する};
 /// 一時プロジェクトとは、実リポジトリ(`editor_data/`)を汚さずに
 /// サーバー状態を組み立てるための使い捨てディレクトリのことである。ドロップ時に自身を削除する。
 pub struct 一時プロジェクト {
-    ルート: PathBuf,
+    ルート: 絶対ディレクトリパス,
+}
+
+blitz_file::パスの木! {
+    /// OSの一時ディレクトリの中の、編集サーバーの統合試験の一時プロジェクトを並べる置き場。
+    一時ディレクトリの中の試験の置き場 {
+        /// 一時プロジェクトを並べるディレクトリ。
+        一時プロジェクトの親: ディレクトリ(一時プロジェクトの並び) = "editor_server_tests" {},
+    }
 }
 
 impl 一時プロジェクト {
@@ -46,14 +55,18 @@ impl 一時プロジェクト {
     pub fn 生成する(識別子: &str) -> Self {
         static 使った識別子: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
         assert!(使った識別子.lock().unwrap().insert(識別子.to_string()), "一時プロジェクトの識別子{識別子}を2箇所が使っている。試験の実行ファイルの中で1つに定める");
-        let ルート = std::env::temp_dir().join(format!("editor_server_test_{識別子}_{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&ルート);
-        std::fs::create_dir_all(ルート.join("editor_data")).unwrap();
-        Self { ルート }
+        let 並び = 一時ディレクトリの中の試験の置き場::ルートから組み立てる(絶対ディレクトリパス::osの一時ディレクトリ().unwrap());
+        let 名前 = ディレクトリ名::確かめて作る(format!("{識別子}_{}", std::process::id())).unwrap();
+        let ルート = 並び.一時プロジェクトの親().このディレクトリ().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前));
+        ルート.中身ごと消す().unwrap();
+        let 一時プロジェクト = Self { ルート };
+        一時プロジェクト.プロジェクトの中のパス().編集データ().このディレクトリ().ディレクトリを作る().unwrap();
+        一時プロジェクト
     }
 
+    /// 生の`Path`しか受け取らない資産のコンパイラの口へ渡すためのパス。パスを組み立てるために使ってはならない。
     pub fn ルート(&self) -> &Path {
-        &self.ルート
+        self.ルート.外部の道具へ渡すパス()
     }
 
     pub fn プロジェクトルート(&self) -> プロジェクトルート {
@@ -63,11 +76,21 @@ impl 一時プロジェクト {
     pub fn リポジトリルート(&self) -> リポジトリルート {
         リポジトリルート::生成する(self.ルート.clone())
     }
+
+    /// 一時プロジェクトの中の編集データの宣言。
+    pub fn プロジェクトの中のパス(&self) -> プロジェクトの中のパス {
+        プロジェクトの中のパス::ルートから組み立てる(self.ルート.clone())
+    }
+
+    /// 一時プロジェクトをリポジトリルートとしたときの、編集サーバーが使う場所の宣言。
+    pub fn リポジトリの中のパス(&self) -> リポジトリの中のパス {
+        リポジトリの中のパス::ルートから組み立てる(self.ルート.clone())
+    }
 }
 
 impl Drop for 一時プロジェクト {
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.ルート);
+        let _ = self.ルート.中身ごと消す();
     }
 }
 

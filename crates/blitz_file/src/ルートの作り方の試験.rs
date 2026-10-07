@@ -55,3 +55,10 @@ fn 無い環境変数はルートにならない() {
     let 変数名 = "BLITZ_FILE_ROOT_TEST_VARIABLE_THAT_IS_NEVER_SET";
     assert_eq!(絶対ディレクトリパス::環境変数から作る(変数名).err(), Some(ルートを作れない理由::環境変数が無い { 変数名: 変数名.to_string() }));
 }
+
+#[test]
+fn ビルド時に埋め込んだパスはそのクレートのマニフェストのディレクトリになる() {
+    let ディレクトリ = 絶対ディレクトリパス::ビルド時に埋め込んだパスから作る(env!("CARGO_MANIFEST_DIR")).unwrap();
+    assert!(ディレクトリ.在るか());
+    assert!(ディレクトリ.外部の道具へ渡すパス().ends_with("blitz_file"));
+}
