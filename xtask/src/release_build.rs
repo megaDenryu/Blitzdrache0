@@ -20,7 +20,7 @@ use crate::acceptance::アプリの起こし方;
 
 pub use error::計測用の構築の破れ;
 pub use provenance::構築の由来;
-pub use raw_value_file::{計測の生値のファイル, 計測の窓の集約のファイル};
+pub use raw_value_file::計測の出力のパス;
 pub use tsv_prefix::tsvの前置き;
 
 /// 計測を始める前の構築。成功したら構築したバイナリの由来を返す。

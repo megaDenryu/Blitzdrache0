@@ -3,9 +3,10 @@
 //! 標準出力をファイルへ落とすのは、`ow4-bench`と同じく誰も読まないパイプが埋まると子プロセスが書き込みで止まるためである。
 //! 時間再構成は`--no-taa`で外す。段3b以前に採った値と並べて読むため、パスを1本足した条件へ計測窓を変えない。
 
-use std::path::{Path, PathBuf};
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::{アプリの起こし方, 検収の実行名, 終了時報告};
+use crate::release_build::計測の出力のパス;
 
 use super::error::律速切り分けの計測エラー;
 use super::parse;
@@ -19,16 +20,16 @@ const フレーム数: &str = "320";
 const 上限バイト数: u64 = 512 * 1024 * 1024;
 
 pub(super) struct 実行の材料<'a> {
-    pub(super) 出力先: &'a Path,
-    pub(super) アセットルート: &'a Path,
-    pub(super) シェーダー入口: &'a Path,
+    pub(super) 出力先: &'a 計測の出力のパス,
+    pub(super) アセットルート: &'a 絶対ディレクトリパス,
+    pub(super) シェーダー入口: &'a 絶対ファイルパス,
     pub(super) 指定: &'a 実行の指定,
     pub(super) 条件: &'a 計測条件,
     pub(super) 実行番号: usize,
 }
 
 pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標本, 律速切り分けの計測エラー> {
-    let 標準出力先 = PathBuf::from(材料.出力先).join(format!("{}.log", 実行名の文字列を組む(材料.実行番号)));
+    let 標準出力先 = 材料.出力先.実行のログのファイル(実行名の文字列を組む(材料.実行番号));
     let 引数一覧 = 引数を作る(材料);
     println!("[xtask] shadow-probe実行{}: {}", 材料.実行番号, 材料.条件.名前);
     let 起こし方 = アプリの起こし方::構築済みのリリース版を直に起動する;
@@ -36,7 +37,9 @@ pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標�
         起こし方: 起こし方.表示用の表記(), 誤り
     })?;
     let 標準出力 = String::from_utf8_lossy(&出力.stdout).into_owned();
-    std::fs::write(&標準出力先, &標準出力).map_err(|誤り| 律速切り分けの計測エラー::実行の標準出力を書けなかった { パス: 標準出力先.clone(), 誤り })?;
+    標準出力先
+        .一時ファイル経由で書き込む(標準出力.as_bytes())
+        .map_err(|誤り| 律速切り分けの計測エラー::実行の標準出力を書けなかった { パス: 標準出力先.clone(), 誤り })?;
     if !出力.status.success() {
         return Err(律速切り分けの計測エラー::実行が失敗して終わった {
             実行番号: 材料.実行番号,
@@ -80,8 +83,8 @@ fn 引数を作る(材料: &実行の材料<'_>) -> Vec<String> {
     let mut 引数一覧: Vec<String> = 固定.iter().map(|語| (*語).to_string()).collect();
     引数一覧.extend(["--time-of-day".to_string(), 一日内時刻の秒(材料).to_string()]);
     引数一覧.extend(材料.条件.起動指定.iter().map(|語| (*語).to_string()));
-    引数一覧.extend(["--asset-root".to_string(), 材料.アセットルート.display().to_string()]);
-    引数一覧.extend(["--shader-source".to_string(), 材料.シェーダー入口.display().to_string()]);
+    引数一覧.extend(["--asset-root".to_string(), 材料.アセットルート.to_string()]);
+    引数一覧.extend(["--shader-source".to_string(), 材料.シェーダー入口.to_string()]);
     let 上限 = 上限バイト数.to_string();
     引数一覧.extend(["--streaming-ram-limit".to_string(), 上限.clone()]);
     引数一覧.extend(["--streaming-vram-limit".to_string(), 上限]);

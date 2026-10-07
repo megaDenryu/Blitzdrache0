@@ -2,12 +2,12 @@
 //!
 //! 判定も表示も持たないのは、この工程が「実測をどう言葉にするか」だけを担うためである。
 
-use std::path::Path;
+use blitz_file::絶対ディレクトリパス;
 
 use super::{equality, schedule};
 use crate::acceptance::描画フレーム数;
 
-pub(super) fn 要約を組む(観測一覧: &[equality::観測], 出力先: &Path, フレーム数: 描画フレーム数, 由来: &crate::release_build::構築の由来) -> String {
+pub(super) fn 要約を組む(観測一覧: &[equality::観測], 出力先: &絶対ディレクトリパス, フレーム数: 描画フレーム数, 由来: &crate::release_build::構築の由来) -> String {
     let 一致した数 = 観測一覧.iter().filter(|観測| 観測.一致するか).count();
     format!(
         "1実行{}フレームのA・B・Cを回転順で{}周した。報告した分位はフレーム別の生標本から再現された。同値性の突き合わせ{}件のうち{}件がバイト一致した。区間別の表とフレーム別の生値と撮った画像は{}にある。計測に使ったバイナリの由来は{}",
@@ -15,7 +15,7 @@ pub(super) fn 要約を組む(観測一覧: &[equality::観測], 出力先: &Pat
         schedule::周回数,
         観測一覧.len(),
         一致した数,
-        出力先.display(),
+        出力先,
         由来.一行にする()
     )
 }

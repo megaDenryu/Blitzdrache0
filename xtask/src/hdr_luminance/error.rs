@@ -13,7 +13,7 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
 
@@ -24,7 +24,7 @@ pub(super) enum 圧縮前の輝度分布の計測エラー {
     目視見本世界を用意できなかった(crate::world_setup::検収世界の用意の破れ),
     画素数が数へ収まらない { 呼び名: &'static str, 画素数: usize },
     パーセンタイル値を採れなかった { 順位: f32, 件数: usize }, // 件数を確かめた後で値なしが返った。到達すれば件数の数え方と標本列の長さが食い違っている
-    生値を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    生値を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
 }
 
 impl std::error::Error for 圧縮前の輝度分布の計測エラー {}

@@ -11,7 +11,7 @@ mod compare;
 mod dump_run;
 
 use crate::verify::検証の出力ルート;
-use std::path::PathBuf;
+use blitz_file::絶対ディレクトリパス;
 
 use dump_run::ダンプの別;
 
@@ -33,7 +33,7 @@ pub(super) struct 観測 {
     pub(super) 全バイト数: usize,
 }
 
-pub(super) fn 検収する(出力ルート: &検証の出力ルート, 出力先: PathBuf, 指定: &実行の指定) -> Result<Vec<観測>, 検収エラー> {
+pub(super) fn 検収する(出力ルート: &検証の出力ルート, 出力先: 絶対ディレクトリパス, 指定: &実行の指定) -> Result<Vec<観測>, 検収エラー> {
     let 実行環境 = world::撮影の実行環境を作る(出力ルート, 出力先)?;
     let mut 観測一覧 = Vec::new();
     for 別 in [ダンプの別::最終深度, ダンプの別::圧縮前のHDR] {

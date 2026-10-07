@@ -12,7 +12,7 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
 
@@ -26,8 +26,8 @@ pub(super) enum 間接照明の費用計測エラー {
     フレーム数が零である, // 1フレームも描かない実行は計器の窓を1つも埋めず、分位が定義できない
     検証用アセットを生成できなかった,
     出力先を作れなかった { 誤り: std::io::Error },
-    実行の標準出力を書けなかった { パス: PathBuf, 誤り: std::io::Error },
-    生値を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    実行の標準出力を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
+    生値を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     計測用の構築が失敗した(crate::release_build::計測用の構築の破れ),
     シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの破れ),
 }

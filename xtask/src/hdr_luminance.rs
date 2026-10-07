@@ -20,7 +20,6 @@ use std::process::ExitCode;
 use error::圧縮前の輝度分布の計測エラー;
 
 use crate::acceptance::検収の実行名;
-use crate::release_build::計測の生値のファイル;
 
 use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
@@ -40,8 +39,8 @@ pub(crate) fn hdr輝度を実測する() -> ExitCode {
 
 fn 計測する(出力ルート: &検証の出力ルート) -> Result<String, 圧縮前の輝度分布の計測エラー> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(圧縮前の輝度分布の計測エラー::目視見本世界を用意できなかった)?;
-    let 出力先 = 出力ルート.置き場().明るさの圧縮前の輝度の検収().このディレクトリ().外部の道具へ渡すパス().to_path_buf();
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力先.clone())?;
+    let 出力先 = 出力ルート.置き場().明るさの圧縮前の輝度の検収();
+    let 実行環境 = run::実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
 
     let mut 標本一覧 = Vec::with_capacity(代表時刻一覧.len());
     for 時刻 in &代表時刻一覧 {
@@ -51,12 +50,12 @@ fn 計測する(出力ルート: &検証の出力ルート) -> Result<String, �
         judgment::値が有限であることを確かめる(&統計, 時刻.名前)?;
         標本一覧.push((時刻.名前, 統計));
     }
-    record::生値を書く(&計測の生値のファイル::出力ディレクトリの中の場所(&出力先), &標本一覧)?;
+    record::生値を書く(出力先.生値(), &標本一覧)?;
     table::表示する(&標本一覧);
-    Ok(要約を組む(&標本一覧, &出力先))
+    Ok(要約を組む(&標本一覧, 出力先.このディレクトリ()))
 }
 
-fn 要約を組む(標本一覧: &[(&'static str, statistics::輝度統計)], 出力先: &std::path::Path) -> String {
+fn 要約を組む(標本一覧: &[(&'static str, statistics::輝度統計)], 出力先: &blitz_file::絶対ディレクトリパス) -> String {
     let 行一覧: Vec<String> = 標本一覧.iter().map(|(名前, 統計)| table::要約の行(名前, 統計)).collect();
-    format!("{}。時刻別の表と生値は{}にある", 行一覧.join("、"), 出力先.display())
+    format!("{}。時刻別の表と生値は{出力先}にある", 行一覧.join("、"))
 }
