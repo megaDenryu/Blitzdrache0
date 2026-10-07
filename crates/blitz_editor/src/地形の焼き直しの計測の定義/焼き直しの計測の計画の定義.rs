@@ -13,6 +13,9 @@ pub(crate) enum 丘を置く場所 {
     四つのチャンクの角,
 }
 
+impl M不変データ for 丘を置く場所 {}
+impl M値オブジェクト for 丘を置く場所 {}
+
 /// 焼き直しの計測の計画とは、地形の焼き直しの計測が描く回数(焼き直して差し替える回数)と、丘を置く場所の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 焼き直しの計測の計画 {

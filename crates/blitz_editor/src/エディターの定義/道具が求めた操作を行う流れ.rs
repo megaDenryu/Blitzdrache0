@@ -8,7 +8,7 @@
 use std::time::Instant;
 
 use blitz_chunk_editing_core::{世界のファイルのコマンド, 建物のコマンド, 建物の識別子};
-use blitz_chunk_editing_view::求める操作をコマンドにする材料;
+use blitz_chunk_editing_view::{求める操作をコマンドにする材料, 選んでいる建物の有無};
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::お知らせ;
 
@@ -24,7 +24,11 @@ impl エディター {
             let (Some(開いた), Some(編集中)) = (self.ファイル.開いているファイルを借りる(), self.シーンビュー.編集中のチャンク()) else {
                 return Ok(());
             };
-            let 材料 = 求める操作をコマンドにする材料::生成する(編集中, self.シーンビュー.視野の中心の地面(), self.ファイルに揃える表示.選んでいる建物().cloned());
+            let 選んでいる建物 = match self.ファイルに揃える表示.選んでいる建物() {
+                Some(識別子) => 選んでいる建物の有無::選んでいる(識別子.clone()),
+                None => 選んでいる建物の有無::選んでいない,
+            };
+            let 材料 = 求める操作をコマンドにする材料::生成する(編集中, self.シーンビュー.視野の中心が指す地面(), 選んでいる建物);
             let コマンド = match 操作.世界のファイルのコマンドにする(開いた.ファイル(), &材料) {
                 Ok(Some(コマンド)) => コマンド,
                 Ok(None) => continue,

@@ -6,7 +6,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_design::M不変データ;
+use blitz_design::{M不変データ, M値オブジェクト};
 
 #[path = "移動キーの押し下げの定義/移動キーの定義.rs"]
 mod 移動キーの定義;
@@ -21,6 +21,7 @@ pub(crate) struct キーで進める移動 {
 }
 
 impl M不変データ for キーで進める移動 {}
+impl M値オブジェクト for キーで進める移動 {}
 
 impl キーで進める移動 {
     /// 押している移動キーが求める移動の向き。

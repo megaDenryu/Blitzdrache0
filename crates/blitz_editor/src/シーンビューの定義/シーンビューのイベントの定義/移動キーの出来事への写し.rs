@@ -2,6 +2,7 @@
 //! 呼ばれるのは出来事が届くたびであり、欄がキーを受け取っているかは読まない。押したことを書き留めるかは受け取った側(移動キーの押し下げ)が欄の状態で決める。
 //! キーはキーボードの上の位置(物理キー)で読む。日本語の入力を有効にしたままでも、配列が違っても、同じ位置のキーで動かすためである。ブラウザ版は文字(`KeyboardEvent.key`)で読む。
 
+use blitz_design::{M不変データ, M値オブジェクト};
 use winit::event::ElementState;
 use winit::keyboard::{KeyCode, PhysicalKey};
 
@@ -25,10 +26,14 @@ impl シーンビューのイベント<'_> {
 }
 
 // 移動か修飾キーとは、読んだ物理キーが移動キーか、Ctrl・Alt・Windows の修飾キーかの区別のことである。
+#[derive(Debug, Clone, Copy, PartialEq)]
 enum 移動か修飾キー {
     移動(移動キー),
     修飾キー,
 }
+
+impl M不変データ for 移動か修飾キー {}
+impl M値オブジェクト for 移動か修飾キー {}
 
 // W で前、S で後ろ、D で右、A で左、E で上、Q で下(ブラウザ版の `キー移動割り当て.ts` と同じ割り当て)。左右どちらの Ctrl・Alt・Windows のキーも修飾キーとして読む。
 fn 物理キーを読む(キー: PhysicalKey) -> Option<移動か修飾キー> {

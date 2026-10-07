@@ -13,6 +13,8 @@
 #[path = "エディターの画面の定義/画面の描き方.rs"]
 mod 画面の描き方;
 
+pub use 画面の描き方::借りた資源で描く画面;
+
 use std::time::Instant;
 
 use blitz_design::M不変データ;
