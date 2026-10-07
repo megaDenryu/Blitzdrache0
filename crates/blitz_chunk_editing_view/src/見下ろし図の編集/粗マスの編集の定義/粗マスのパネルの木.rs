@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::見下ろし図::粗マスの一辺;
 use blitz_math::メートル;
-use sengen_egui::{チェックボックス, ノード, ボタン, 子, 数値入力, 文字表示, 選択欄, 選択肢};
+use sengen_egui::{チェックボックス, ノード, ボタン, 付け足せる, 子, 数値入力, 文字表示, 選択欄, 選択肢};
 
 use super::粗マスの編集;
 use crate::見下ろし図の編集::見下ろし図の設定の定義::打てる高さの範囲;

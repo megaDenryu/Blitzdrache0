@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の形, 等高線の間隔};
 use blitz_math::メートル;
-use sengen_egui::{ノード, ボタン, 子, 数値入力, 文字表示};
+use sengen_egui::{ノード, ボタン, 付け足せる, 子, 数値入力, 文字表示};
 
 use super::等高線の編集;
 use crate::見下ろし図の編集::見下ろし図の座標の定義::{二点の距離, 図の点へ写す};
