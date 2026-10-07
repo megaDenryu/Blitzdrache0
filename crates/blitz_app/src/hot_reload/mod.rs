@@ -4,7 +4,6 @@ mod asset_watch;
 mod compile;
 mod compile_error;
 mod dir_mtime;
-mod mtime;
 mod reload_result;
 mod shader_watch;
 mod slangc;
@@ -32,7 +31,7 @@ pub(crate) struct ホットリローダー {
 impl ホットリローダー {
     pub(crate) fn 生成する(入口ファイル: &監視するシェーダーの入口ファイル) -> Self {
         Self {
-            シェーダー監視: shader_watch::シェーダー監視状態を構築する(入口ファイル.パス().to_path_buf()),
+            シェーダー監視: shader_watch::シェーダー監視状態を構築する(入口ファイル),
             アセット監視: None,
             前回確認時刻: Instant::now(),
         }

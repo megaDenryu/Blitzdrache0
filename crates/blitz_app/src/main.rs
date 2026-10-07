@@ -16,6 +16,8 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "チェックアウトのパスの宣言.rs"]
+mod チェックアウトのパスの宣言;
 
 use std::process::ExitCode;
 

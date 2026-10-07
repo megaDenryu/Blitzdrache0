@@ -3,20 +3,24 @@
 //! 全.slangファイル」へ拡張するための走査ロジック(importでpbr.slang等へ
 //! 分割された関数群の変更も検知する必要があるため)。
 
-use std::path::Path;
 use std::time::SystemTime;
 
-use super::mtime;
+use blitz_file::{ディレクトリの中の項目, 拡張子, 絶対ディレクトリパス};
+
+/// 監視するシェーダーのソースの拡張子。
+const シェーダーのソースの拡張子: 拡張子 = 拡張子::生成する("slang");
 
 /// ディレクトリ直下の.slangファイルを走査し、最新の更新時刻を返す。
 /// ディレクトリが読めない・対象ファイルが1つも無い場合は`None`。
-pub(super) fn 最新更新時刻を取得する(ディレクトリ: &Path) -> Option<SystemTime> {
-    let 読み取り結果 = std::fs::read_dir(ディレクトリ).ok()?;
-    let 時刻一覧: Vec<SystemTime> = 読み取り結果
-        .filter_map(|エントリ結果| エントリ結果.ok())
-        .map(|エントリ| エントリ.path())
-        .filter(|パス| パス.extension().and_then(|拡張子| 拡張子.to_str()) == Some("slang"))
-        .filter_map(|パス| mtime::最終更新時刻を取得する(&パス).ok())
+pub(super) fn 最新更新時刻を取得する(ディレクトリ: &絶対ディレクトリパス) -> Option<SystemTime> {
+    let 時刻一覧: Vec<SystemTime> = ディレクトリ
+        .中身を並べる()
+        .ok()?
+        .into_iter()
+        .filter_map(|項目| match 項目 {
+            ディレクトリの中の項目::ファイル(ファイル) if ファイル.拡張子を持つか(シェーダーのソースの拡張子) => ファイル.最終更新時刻().ok(),
+            ディレクトリの中の項目::ファイル(_) | ディレクトリの中の項目::ディレクトリ(_) => None,
+        })
         .collect();
     最大値を求める(&時刻一覧)
 }
