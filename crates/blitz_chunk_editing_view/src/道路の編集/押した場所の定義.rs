@@ -10,7 +10,7 @@ use crate::シーンビューの中の画素の位置;
 pub(super) const クリックとみなす画素の数: f32 = 4.0; // 押した位置からこの距離以内で放せばクリックである
 
 /// 押した場所とは、左ボタンを押した画素の位置と、道編集で目印をつかんでいればその道路点(つかんでいなければ無い)の組のことである。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 押した場所 {
     画素: シーンビューの中の画素の位置,
     つかんでいる点: Option<つかんでいる道路点>,

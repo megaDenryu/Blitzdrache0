@@ -10,7 +10,7 @@ use crate::シーンビューの中の画素の位置;
 const ダブルクリックの間隔: Duration = Duration::from_millis(500); // 前のクリックからこの時間以内の同じ場所のクリックはダブルクリックの2回目である
 
 /// 前のクリックとは、道作成のモードの直前のクリックの時刻と、そのときのシーンビューの中の画素の位置の組のことである。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 前のクリック {
     時刻: Instant,
     画素: シーンビューの中の画素の位置,
