@@ -11,7 +11,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::地形の筆;
 use blitz_display::表示の据え付けの定義::UI入力の扱い;
-use blitz_editor_view::キー操作;
+use blitz_editor_view::{お知らせ, キー操作};
 use winit::event::{ElementState, KeyEvent, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow};
 use winit::keyboard::{Key, NamedKey};
@@ -82,7 +82,7 @@ impl エディター {
     }
 
     /// 左ボタンを離して、地形の筆が返した造成のコマンドを開いているファイルへ適用し、絵と題名を揃える。ファイルが無ければ筆を中止する。
-    /// 適用と確定の失敗は、仮の地形が確かめを通る押し当てだけを持つため起きない仮の地形であり、起きたらファイルを変えずに理由を標準エラー出力へ書く。
+    /// 適用と確定の失敗は、仮の地形が確かめを通る押し当てだけを持つため起きないはずであり、起きたらファイルを変えずに理由をお知らせの帯と標準エラー出力へ出す。適用できたら、前の操作の失敗のお知らせを消す。
     pub(super) fn 筆を離して適用する(&mut self, 今: Instant) -> Result<(), エディターの描画エラー> {
         let Some(開いた) = self.ファイル.開いているファイルを借りる() else {
             let 変わり方 = if self.筆.中止する() {
@@ -92,14 +92,18 @@ impl エディター {
             };
             return self.ファイルを変えた後に絵と題名を揃える(変わり方, 今);
         };
-        match self.筆.離す(開いた) {
-            Ok(Some(コマンド)) => {
-                if let Err(理由) = 開いた.適用する(コマンド) {
-                    eprintln!("[blitz_editor] 筆のドラッグをファイルへ適用できなかった: {理由}");
-                }
+        let 適用したか = match self.筆.離す(開いた) {
+            Ok(Some(コマンド)) => 開いた.適用する(コマンド).map(|_| true).map_err(|理由| format!("筆のドラッグをファイルへ適用できなかった: {理由}")),
+            Ok(None) => Ok(false),
+            Err(理由) => Err(format!("筆のドラッグを確定できなかった: {理由}")),
+        };
+        match 適用したか {
+            Ok(true) => self.画面.失敗のお知らせを消す(),
+            Ok(false) => {}
+            Err(文) => {
+                eprintln!("[blitz_editor] {文}");
+                self.画面.お知らせを出す(お知らせ::失敗を知らせる(文, 今));
             }
-            Ok(None) => {}
-            Err(理由) => eprintln!("[blitz_editor] 筆のドラッグを確定できなかった: {理由}"),
         }
         self.ファイルを変えた後に絵と題名を揃える(ファイルの変わり方::筆の仮の地形どおりに変わった, 今)
     }
