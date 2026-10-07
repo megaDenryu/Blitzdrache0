@@ -72,3 +72,5 @@ pub(crate) mod visible_id;
 pub(crate) mod xpbd_bench;
 #[path = "重ね描き.rs"]
 pub(crate) mod 重ね描き;
+#[path = "重みの画像の書き換え.rs"]
+pub(crate) mod 重みの画像の書き換え;

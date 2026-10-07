@@ -46,6 +46,8 @@ mod 描画対象に付けたスキンと布の定義;
 mod 読み戻す画像の種類の定義;
 #[path = "頂点の書き換えの受け取り.rs"]
 mod 頂点の書き換えの受け取り;
+#[path = "重みの画像の書き換えの受け取り.rs"]
+mod 重みの画像の書き換えの受け取り;
 
 use crate::{frame_composition::フレーム構成, validation_counter::検証カウンタ, vulkan};
 

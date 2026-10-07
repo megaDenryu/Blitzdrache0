@@ -14,6 +14,7 @@ use crate::vulkan::local_visibility::局所可視性描画入力;
 use crate::vulkan::point_light_shadow_plan::点光源の影の描画計画;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 use crate::vulkan::temporal_reconstruction::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 
 pub(crate) struct 提示先<'a> {
     pub(crate) loader: &'a ash::khr::swapchain::Device,
@@ -26,6 +27,7 @@ pub(crate) struct 提示先<'a> {
 /// 側では外せない)。`共有`はset0とset3を束縛し、シーンパスとシャドウパスの各局面が自分のパイプラインレイアウト
 /// で束縛する。`深度プリパス方式`は起動時の計測条件が選んだ方式で、パイプライン台帳が唯一の持ち主であり
 /// フレームの組み立てはここから読む。`クラスタ選別`は全世界がこの経路を通るため`Option`にしない。
+/// `重みの画像の転送`は、重みの画像を書き換えると宣言した描画対象のうち、そのフレームで画像へ写す重みだけを持つ。書き換えないフレームは空である。
 #[derive(Clone, Copy)]
 pub(crate) struct 描画対象入力<'a> {
     pub(crate) ジオメトリ: &'a [ジオメトリ入力],
@@ -37,6 +39,7 @@ pub(crate) struct 描画対象入力<'a> {
     pub(crate) 点光源の影の発行: &'a [点光源の影の描画発行], // 灯を1件も持たないフレームでは空である
     pub(crate) 点光源の影の計画: 点光源の影の描画計画,       // そのフレームに影を落とす灯の並び。パスの本数はこの件数の6倍
     pub(crate) 点光源の影の束縛: 点光源の影の束縛,
+    pub(crate) 重みの画像の転送: &'a [重みの画像の転送],
 }
 
 /// フレームが構成に応じて積む任意の描画発行をまとめる。`Option`は機能・構成の有無で存在が決まる。

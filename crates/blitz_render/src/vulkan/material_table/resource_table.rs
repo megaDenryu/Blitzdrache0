@@ -3,7 +3,8 @@
 //! 生成のときに公開しないのは、描画束が1つも無い状態でレンダラーを生成し、その後で束を追加するためである。生成のときに空の世代を
 //! 公開すると、生成の直後に束を追加した起動では最初の描画で作り直しが起き、新旧2つの世代が同時に生きる(参照: `registration_state`)。
 //! 束の材質の出し入れと世代の作り直しは`publish`、材質IDからレコード添字への解決は`resolve`、
-//! フレームごとの束縛とフェンス通過は`frame_binding`、供給元が要る借り物の束は`work_environment`が持つ。
+//! フレームごとの束縛とフェンス通過は`frame_binding`、供給元が要る借り物の束は`work_environment`、
+//! 毎フレーム書き換える地表の層の重みから公開中の世代の画像への解決は`書き換える重みの画像の解決`が持つ。
 //!
 //! 注意: レイアウト容量は起動時に1度だけ決めて動かさない。世代ごとに要素数を変えるとセットレイアウトから作り直すことになり、
 //! 「同じレイアウトの上で資源表世代だけを差し替える」設計の根幹に反する。
@@ -13,6 +14,8 @@ mod frame_binding;
 mod publish;
 mod resolve;
 mod work_environment;
+#[path = "resource_table/書き換える重みの画像の解決.rs"]
+mod 書き換える重みの画像の解決;
 
 use crate::material_table_summary::材質資源表の要約;
 use crate::vulkan::texture::テクスチャ;
@@ -25,6 +28,7 @@ use super::supplier::常駐テクスチャ供給元;
 
 pub(crate) use frame_binding::資源表世代の束縛;
 pub(crate) use work_environment::材質資源の作業環境;
+pub(crate) use 書き換える重みの画像の解決::書き換える重みの画像;
 
 pub(crate) struct 材質資源表 {
     登録状態: 材質の登録状態,

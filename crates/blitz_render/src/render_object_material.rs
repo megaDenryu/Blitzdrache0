@@ -15,7 +15,9 @@ pub use material_slot_list::材質スロット素材一覧;
 
 use crate::lod_mesh::メッシュ素材;
 use crate::lod_mesh::詳細段メッシュ列;
+use crate::texture_material::テクスチャ素材;
 use crate::vertex::頂点;
+use crate::vulkan::material_table::材質テクスチャ役割;
 
 /// Vulkan型を露出せずに1つの描画対象をレンダラーへ渡す入力。
 pub struct 描画対象素材 {
@@ -61,5 +63,11 @@ impl 描画対象素材 {
 
     pub(crate) fn 材質スロット素材一覧(&self) -> &材質スロット素材一覧 {
         &self.材質スロット素材一覧
+    }
+
+    /// 地表の層の重ね合わせの材質が持つ重みの画像を、材質スロットの並び順に返す。ほかのシェーディングモデルの材質は重みを持たないため現れない。
+    /// 材質資源表が毎フレーム書き換える重みのテクスチャを並べる順も同じであり、宣言の受け付けと書き込み元の確保がこの順を読む。
+    pub(crate) fn 地表の層の重みの一覧(&self) -> impl Iterator<Item = &テクスチャ素材> {
+        self.材質スロット素材一覧.一覧().iter().filter_map(|スロット素材| スロット素材.マテリアル().役割のテクスチャ(材質テクスチャ役割::地表の層の重み))
     }
 }

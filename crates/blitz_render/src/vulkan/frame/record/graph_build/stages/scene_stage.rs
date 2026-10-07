@@ -12,6 +12,7 @@ use super::{cluster_light_assignment_stage, depth_prepass_stage, local_visibilit
 use crate::clear_color::クリアカラー;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::depth_injection;
+use crate::vulkan::重みの画像の書き換え;
 use crate::vulkan::frame::record::scene_pass;
 use crate::vulkan::frame::{任意描画入力, 描画対象入力};
 use crate::vulkan::graph;
@@ -43,6 +44,8 @@ pub(in crate::vulkan::frame::record::graph_build) fn シーンを積む<'a>(
     }
     let 局所可視度 = local_visibility_stage::局所可視性を積む(グラフ, 基本.深度, 任意.局所可視性, 寸法);
     let mut 読み画像一覧 = vec![(基本.シャドウマップ, graph::画像用途::深度シェーダー読み)];
+    // 書き換えた地表の層の重みをシーン描画より前に画像へ写し、シーン描画の読みとして宣言してバリアを立てさせる。
+    重みの画像の書き換え::重みの画像の転送を積む(グラフ, 描画対象.重みの画像の転送, &mut 読み画像一覧);
     if let Some(遠方環境) = 遠方環境 {
         読み画像一覧.extend(遠方環境.読み宣言());
     }

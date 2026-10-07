@@ -13,6 +13,10 @@ mod mip_chain;
 pub(crate) mod table_sampler;
 mod upload;
 mod view;
+#[path = "縮小段の持ち方の定義.rs"]
+mod 縮小段の持ち方の定義;
+
+pub(crate) use 縮小段の持ち方の定義::縮小段の持ち方;
 
 use ash::vk;
 
@@ -29,12 +33,17 @@ pub(crate) struct テクスチャ {
 }
 
 impl テクスチャ {
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材) -> Result<Self, レンダラーエラー> {
-        create::テクスチャを生成する(転送係, 問い合わせ, 素材)
+    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 持ち方: 縮小段の持ち方) -> Result<Self, レンダラーエラー> {
+        create::テクスチャを生成する(転送係, 問い合わせ, 素材, 持ち方)
     }
 
     fn 部品から組み立てる(image: vk::Image, memory: vk::DeviceMemory, image_view: vk::ImageView) -> Self {
         Self { image, memory, image_view }
+    }
+
+    /// 毎フレームの転送パスが書き込み先として名指す画像。
+    pub(crate) fn 画像のハンドル(&self) -> vk::Image {
+        self.image
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
