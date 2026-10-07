@@ -12,8 +12,8 @@ use blitz_asset_compiler::夜の多光源の世界のソースのパス;
 use blitz_file::絶対ファイルパス;
 
 use super::obstacle_gltf_json::遮蔽物のgltf文書を組み立てる;
-use crate::ファイルへ書き込む;
 use super::obstacle_shape::{遮蔽物のバッファバイト列を作る, 遮蔽物の直方体の寸法};
+use crate::ファイルへ書き込む;
 
 /// 遮蔽物1件の宣言。形と色と宣言のどのファイルかを1つにまとめて持つのは、3つを別の表に分けると1件を足すときに
 /// 3箇所を揃えて触ることになるためである。

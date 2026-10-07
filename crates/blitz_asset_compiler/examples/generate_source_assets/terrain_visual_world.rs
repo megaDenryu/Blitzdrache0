@@ -13,7 +13,7 @@ mod sample_bodies;
 mod solid_grid;
 mod sphere_mesh;
 
-use blitz_asset_compiler::{高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元, 目視見本の世界のソースのパス};
+use blitz_asset_compiler::{目視見本の世界のソースのパス, 高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元};
 use blitz_engine::チャンク座標;
 
 use crate::directory_source::{目録ソースを作る, 目録項目};

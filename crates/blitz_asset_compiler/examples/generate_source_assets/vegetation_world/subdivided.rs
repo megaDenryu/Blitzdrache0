@@ -10,8 +10,8 @@ mod geometry;
 
 use super::geometry::直方体諸元;
 use super::gltf_json;
-use blitz_asset_compiler::植生の世界のソースのパス;
 use crate::ファイルへ書き込む;
+use blitz_asset_compiler::植生の世界のソースのパス;
 
 pub(super) fn 書き出す(世界: &植生の世界のソースのパス, 諸元一覧: &[直方体諸元]) -> Result<(), String> {
     let 共有バッファ = 世界.面を細分化した原型の共有バッファ();

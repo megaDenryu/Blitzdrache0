@@ -35,7 +35,7 @@ pub(crate) enum 書き出す対象 {
 pub(crate) fn 引数一覧から書き出す対象を読む(引数一覧: &[String]) -> Result<書き出す対象, String> {
     if 引数一覧.is_empty() {
         return Ok(書き出す対象::検証用の世界一式 {
-            ソースルート: ソースルートを組み立てる(None)?,
+            ソースルート: ソースルートを組み立てる(None)?
         });
     }
     let mut 読んだ種 = None;

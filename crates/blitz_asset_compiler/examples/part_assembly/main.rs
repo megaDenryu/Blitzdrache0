@@ -23,11 +23,11 @@ mod tavern_recipe;
 mod tolerance;
 mod tree_recipe;
 
-use std::collections::BTreeMap;
 use blitz_assembly::{展開器, 部品の境界箱};
 use blitz_asset_compiler::{組み立ての正解表のファイル, 部品のglTFのファイル, 部品カタログの読み込み係};
-use blitz_file::絶対ファイルパス;
 use blitz_engine::個体配置;
+use blitz_file::絶対ファイルパス;
+use std::collections::BTreeMap;
 
 use comparison::突き合わせの結果;
 use contact_check::接触の検査結果;
