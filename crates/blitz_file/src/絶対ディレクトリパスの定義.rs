@@ -7,6 +7,8 @@
 mod ビルドの出力先の探し方;
 #[path = "絶対ディレクトリパスの定義/ルートの作り方.rs"]
 mod ルートの作り方;
+#[path = "絶対ディレクトリパスの定義/中身の写し方.rs"]
+mod 中身の写し方;
 
 use std::fmt;
 use std::path::{Path, PathBuf};
