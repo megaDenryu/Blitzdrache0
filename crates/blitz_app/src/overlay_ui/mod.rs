@@ -10,9 +10,6 @@ mod overlay_content;
 mod panel;
 #[path = "ゲームの計器の面.rs"]
 mod ゲームの計器の面;
-#[cfg(test)]
-#[path = "ゲーム画面の変換の基準値の試験.rs"]
-mod ゲーム画面の変換の基準値の試験;
 #[path = "表示設定の定義.rs"]
 mod 表示設定の定義;
 #[path = "表示設定の操作の定義.rs"]

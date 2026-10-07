@@ -5,7 +5,7 @@ use blitz_math::{メートル, ワールド, 位置};
 
 use super::{ライティング入力エラー, 光強度, 光色};
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 方向光入力 {
     方向: [f32; 3],
     色: 光色,

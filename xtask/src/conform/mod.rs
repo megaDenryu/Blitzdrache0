@@ -47,8 +47,10 @@ mod wording_contract;
 mod workspace_dependency_features;
 #[path = "エディターがリポジトリを読まないことの検査.rs"]
 mod エディターがリポジトリを読まないことの検査;
-#[path = "エディター基盤の画面の依存の検査.rs"]
-mod エディター基盤の画面の依存の検査;
+#[path = "エディターのコアの描画依存の検査.rs"]
+mod エディターのコアの描画依存の検査;
+#[path = "クレート依存の一覧の定義.rs"]
+mod クレート依存の一覧の定義;
 #[path = "ソースごとの判定.rs"]
 mod ソースごとの判定;
 #[path = "射影関数の宣言の検査.rs"]

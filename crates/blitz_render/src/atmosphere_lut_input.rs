@@ -27,7 +27,7 @@ pub enum 大気のベイク済み画像の生成指示 {
 }
 
 /// 空を持つ世界のフレームが毎フレーム渡す大気の入力。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 大気のベイク済み画像の入力 {
     媒体: 大気散乱媒体,
     スカイビュー条件: スカイビュー観測条件,

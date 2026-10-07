@@ -43,6 +43,7 @@ impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境>
     /// 積み込みを閉じてグラフィックスキューへ送信し、fence待ちで完了を保証する。
     pub(crate) fn 送信して完了を待つ(self) -> Result<(), レンダラーエラー> {
         let 送信結果 = self.積み込みを閉じて送信し待つ();
+        self.環境.完了を待った回数を1つ加える();
         // 安全性: command_bufferはこの値が唯一の所有者で、fence待ちの後か送信前の失敗のいずれでも以降使用しない。
         unsafe { self.環境.device.free_command_buffers(self.環境.command_pool, &[self.command_buffer]) };
         self.環境.未送信のコマンドバッファ数.送信し終えた1本を差し引く();

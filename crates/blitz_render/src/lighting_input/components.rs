@@ -4,7 +4,7 @@ use thiserror::Error;
 
 use crate::point_light_shadow::点光源の影の入力エラー;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 光色([f32; 3]);
 
 impl 光色 {
@@ -21,7 +21,7 @@ impl 光色 {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 光強度(f32);
 
 impl 光強度 {
@@ -37,7 +37,7 @@ impl 光強度 {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 環境光係数(f32);
 
 impl 環境光係数 {

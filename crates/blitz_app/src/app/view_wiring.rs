@@ -18,6 +18,8 @@ use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{ラジアン, ワールド, 位置, 大域ワールド位置, 秒};
 
+use super::scene_camera::シーン初期カメラを作る;
+use crate::cli::起動設定;
 use crate::error::起動エラー;
 use crate::world_execution::contract::{この描画のカメラの入力, 表示距離の指示};
 use blitz_appearance::提示に届いた描画の視点;
@@ -29,9 +31,10 @@ pub(in crate::app) struct 視点の配線 {
 }
 
 impl 視点の配線 {
-    pub(in crate::app) fn 生成する(カメラ: カメラ, 時間再構成方式: 時間再構成方式) -> Self {
+    /// 起動設定の世界の初期カメラから作る。時間再構成方式は天空配線が見え方の方式の組から答える値を受ける。
+    pub(in crate::app) fn 起動設定から作る(起動設定: &起動設定, 時間再構成方式: 時間再構成方式) -> Self {
         Self {
-            カメラ,
+            カメラ: シーン初期カメラを作る(起動設定.シーン.種別(), &起動設定.平行移動),
             視点の履歴: 視点の履歴::記録なしで生成する(),
             時間再構成方式,
         }

@@ -2,6 +2,7 @@
 //!
 //! 検査の工程から分けているのは、クレートや依存を足すときに触るのがこの表だけであり、工程の側は触らないためである。
 //! 触れる対象と変わる理由が別であることが分ける根拠である。
+//! このファイルは100行を超えることを、宣言的データリテラルの区分で許している(`xtask/src/conform/行数の超過を許す台帳.rs`)。中身は手続きを持たない3つの定数の宣言だけであり、白リストはクレート1つにつき1つの行を並べた表である。クレートや依存を足すたびに伸び、表を行数で切ると、どのクレートが何を知ってよいかを1か所で見渡せなくなる。
 //!
 //! 表の並びを分断しないため、行末に収まらない採用の経緯はここへ集める。blitz_collision は衝突数学層であり、
 //! 世界もチャンクもアセットもGPUも知らない純粋な数学であることを、文書でなくこの表で守る
@@ -60,7 +61,10 @@
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
-//! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui はこの行にだけ書く。
+//! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
+//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
+//! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
+//! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! ゲームの実行ファイルとゲームドメインの行に blitz_editor を書かないことが、ゲームがエディターを知らないことの強制である(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断1」「判断9」「判断10」)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
@@ -71,7 +75,7 @@ pub(super) const 台帳のファイル: &str = "xtask/src/conform/dependency_whi
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::生成する("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 24] = [
+pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -129,19 +133,49 @@ pub(super) const 白リスト: [(&str, &[&str]); 24] = [
         ],
     ),
     (
-        "blitz_editor",
+        "blitz_editor_view",
         &[
-            "blitz_appearance",
-            "blitz_chunk_editing_core", // 空の地形の寸法と高さを、層5のチャンクの高さの文書から取る
             "blitz_design",
             "blitz_display",
+            "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
+            "egui",
+            "rfd", // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
+            "sengen_egui",
+            "thiserror",
+        ],
+    ), // エディター基盤の画面(層4)。エンジンも見え方も地形もwinitもゲームドメインも知らない
+    (
+        "blitz_chunk_editing_view",
+        &[
+            "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアのファイルを絵へ変える(判断18)
+            "blitz_design",
+            "blitz_display",     // シーンビューの中の画素の位置を、表示の据え付けが公開する物理画素の実数で測る
+            "blitz_editor_core", // 筆のドラッグが層3の開いている編集ファイルから見込みを始める
+            "blitz_editor_view", // 筆の設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",
-            "egui",
-            "sengen_egui", // エディターの画面を宣言的に組む。共有の層の行へは書かない
+            "sengen_egui", // 筆の設定のパネルの木を組む
+            "thiserror",
+        ],
+    ),
+    (
+        "blitz_editor",
+        &[
+            "blitz_appearance",
+            "blitz_chunk_editing_core", // 地形の焼き直しの計測が焼く高さ場を、層5のチャンクの高さのファイルの型で作る
+            "blitz_chunk_editing_view",
+            "blitz_design",
+            "blitz_display",
+            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の確かめの保存先を層3の型で作る
+            "blitz_editor_view",
+            "blitz_engine",
+            "blitz_math",
+            "blitz_render",
+            "blitz_scene_conversion",
+            "sengen_egui", // 日本語フォントの候補を表示の据え付けへ渡す。共有の層の行へは書かない
             "thiserror",
             "winit",
         ],

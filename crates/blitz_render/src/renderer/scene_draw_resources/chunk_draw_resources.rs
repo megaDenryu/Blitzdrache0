@@ -9,6 +9,7 @@ mod descriptor_pick;
 
 use super::render_object_resources::描画対象資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
+use crate::error::レンダラーエラー;
 use crate::vulkan::descriptor::描画対象ディスクリプタプール;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -45,6 +46,23 @@ impl チャンク描画資源 {
             .iter()
             .enumerate()
             .map(move |(添字, 資源)| (添字, 資源, 対象のディスクリプタ選択::生成する(&self.ディスクリプタ, 添字, フレーム添字)))
+    }
+
+    /// 名指した描画対象をこの束が持てば、その資源を可変で返す。頂点の受け取りが書き換える先を引くために使う。
+    pub(super) fn 描画対象を可変で借りる(&mut self, 対象: 描画束の中の対象) -> Option<&mut 描画対象資源> {
+        if 対象.描画束の番号() != self.id {
+            return None;
+        }
+        self.描画対象資源一覧.get_mut(対象.描画対象の添字().並び順を返す())
+    }
+
+    /// この束の描画対象のうち、最後に受け取った頂点をこのスロットへまだ写していないものだけへ写す。
+    /// 前提: このスロットの描画完了フェンスは待機済みである。
+    pub(super) fn 要なら書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーエラー> {
+        for 資源 in &mut self.描画対象資源一覧 {
+            資源.要なら頂点をスロットへ写す(device, スロット)?;
+        }
+        Ok(())
     }
 
     /// 注意: ディスクリプタセットが指すテクスチャとシェーダー定数より先にディスクリプタプールを破棄する。

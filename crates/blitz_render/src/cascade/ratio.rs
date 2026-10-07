@@ -4,7 +4,7 @@
 use crate::lighting_input::ライティング入力エラー;
 
 /// 一様分割と対数分割の混ぜ方。0で一様分割、1で対数分割になる。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 実用分割混合率(f32);
 
 impl 実用分割混合率 {
@@ -21,7 +21,7 @@ impl 実用分割混合率 {
 }
 
 /// 隣り合う距離区分が重なる割合。手前の距離区分の深度幅に対する比で表し、その幅ぶん次の距離区分が近側へ伸びる。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 距離区分の重なり率(f32);
 
 impl 距離区分の重なり率 {

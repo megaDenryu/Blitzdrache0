@@ -15,7 +15,7 @@ use crate::lighting_input::ライティング入力エラー;
 ///
 /// 不変条件: すべて有限かつ正であり、近い順に狭義単調増加である。等しい隣り合いを許さないのは、
 /// 幅0の距離区分がシャドウマップを1枚まるごと無駄にし、ブレンド域の重みも定義できなくなるためである。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 明示の距離区分境界([メートル; 距離区分の境界数]);
 
 impl 明示の距離区分境界 {

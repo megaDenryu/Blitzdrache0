@@ -2,7 +2,8 @@
 //! 作業領域はシーン1本と距離区分ごとに1本であり、毎フレーム空にしてから束一覧を先頭から走査して積み直す。
 //! ディスクリプタセット添字は束の内側で閉じるため、ある束の追加・解除が他の束の添字をずらさない。
 //! セットレイアウトと、描画対象で変わらないset0・set3のセットは束の外(レンダラー直下)が所有する(参照: `vulkan::descriptor`)。
-//! 生成は`create`、束1つぶんの資源は`chunk_draw_resources`、束の追加と解除は`bundle_lifecycle`、毎フレームの作業領域更新は`work_area`、描画対象1つぶんの資源は`render_object_resources`にある。
+//! 生成は`create`、束1つぶんの資源は`chunk_draw_resources`、束の追加と解除は`bundle_lifecycle`、毎フレームの作業領域更新は`work_area`、描画対象1つぶんの資源は`render_object_resources`、
+//! 頂点を書き換える描画対象への頂点の受け取りとスロットへの写しは`描画対象の頂点の書き換え`にある。
 //! `距離区分別のシャドウ入力作業領域`が1本の列を4距離区分で共有できないのは、距離区分別の可視個体の選別では距離区分ごとに描く個体が違うためである。
 //! `点光源の影の作業領域`が面の数だけ列を持たないのは、面ごとの絞りを記録の地点が球の判定で行うためである(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断n」)。
 //! `破棄待ち`はGPUが使い終わるまでフレームを数えてから破棄する(規律は`bundle_lifecycle`が持つ)。
@@ -15,6 +16,8 @@ mod chunk_draw_resources;
 mod create;
 mod render_object_resources;
 mod work_area;
+#[path = "scene_draw_resources/描画対象の頂点の書き換え.rs"]
+mod 描画対象の頂点の書き換え;
 
 use crate::cascade::距離区分数;
 use crate::draw_bundle_id::描画束ID;

@@ -12,7 +12,7 @@ use super::resolution::影の一辺解像度;
 use super::距離区分の分け方の定義::距離区分の分け方;
 use crate::lighting_input::ライティング入力エラー;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 多段設定 {
     割り当て: 距離区分の割り当て,
     重なり率: 距離区分の重なり率,

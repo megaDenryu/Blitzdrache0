@@ -7,7 +7,7 @@ use blitz_math::{ビュー, メートル, ワールド, 位置, 光源クリッ�
 use super::{ライティング入力エラー, 方向光入力};
 
 /// 正射影の見える範囲。半幅2つと前後クリップ2つは常に一組で意味を持つため、1つの値として渡す。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 影正射影範囲 {
     横半幅: メートル,
     縦半幅: メートル,
@@ -30,7 +30,7 @@ impl 影正射影範囲 {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 影入力 {
     注視点: 大域ワールド位置,
     光源距離: メートル,

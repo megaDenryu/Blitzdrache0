@@ -8,6 +8,7 @@ use blitz_render::distant_environment::遠方環境の入力;
 use blitz_render::{ライティング入力, 空入力};
 
 /// 同じ描画で集めた、ライティング・空・大気・遠方環境・露出・自動露出の経過秒。
+#[derive(Debug, PartialEq)]
 pub struct フレームの見え方の描画入力 {
     ライティング: ライティング入力,
     空: Option<空入力>,

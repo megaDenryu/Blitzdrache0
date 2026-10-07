@@ -12,7 +12,7 @@ use crate::clustered_lighting::影響半径;
 /// (参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断a: 影響半径は点光源入力の必須フィールドとし、強度からの導出値にしない」)。
 ///
 /// 可視性も必須で持つ。既定値を置かない理由は`点光源の可視性`が持つ(判断k)。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 点光源入力 {
     位置: 大域ワールド位置,
     色: 光色,
