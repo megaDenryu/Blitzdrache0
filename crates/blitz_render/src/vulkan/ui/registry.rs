@@ -1,24 +1,36 @@
-//! UIテクスチャの登録/更新/削除を管理する台帳(判断33)。IDごとにテクスチャとディスクリプタセットを対にして保持する。
+//! UIテクスチャの登録・部分の書き換え・削除を管理する台帳(判断33)。IDごとに登録したテクスチャ(画像とセットと寸法)を保持する。
 //!
-//! 注意: 登録・削除は`device_wait_idle`を伴う。開発用UIのテクスチャ変化はフォントアトラス初期化時のごく少数回のみのため、この単純さを優先する設計判断。
+//! 部分の書き換えはテクスチャを作り直さず、書き込み元へ預けて次にUIを描くフレームで画像の領域だけへ写す(`部分の書き換え`)。
+//! 作り直し(寸法の違う登録)と削除で外したテクスチャは、`device_wait_idle`で待たずに破棄待ちへ預け、進行中のフレームが使い終えてから捨てる。
+//! 外したテクスチャへの待っている書き換えは同時に捨てる。作り直した画像は登録の素材の全体から始まり、削除した画像はもう描かれないためである。
 
 mod create;
+#[path = "registry/uiテクスチャの破棄待ちの定義.rs"]
+mod uiテクスチャの破棄待ちの定義;
+#[path = "registry/登録したuiテクスチャの定義.rs"]
+mod 登録したuiテクスチャの定義;
 
 use std::collections::HashMap;
 
 use ash::vk;
 
 use super::descriptor::UIテクスチャのディスクリプタ資源;
-use super::texture::UIテクスチャ;
-use crate::error::レンダラーエラー;
+use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
+use crate::error::{UIテクスチャの部分の書き換えエラー, レンダラーエラー};
 use crate::ui_texture_id::UIテクスチャID;
 use crate::ui_texture_material::UIテクスチャ素材;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use uiテクスチャの破棄待ちの定義::UIテクスチャの破棄待ち;
+
+pub(crate) use 登録したuiテクスチャの定義::登録したUIテクスチャ;
 
 pub(crate) struct UIテクスチャレジストリ {
     ディスクリプタ資源: UIテクスチャのディスクリプタ資源,
-    表: HashMap<UIテクスチャID, (UIテクスチャ, vk::DescriptorSet)>,
+    表: HashMap<UIテクスチャID, 登録したUIテクスチャ>,
+    破棄待ち: UIテクスチャの破棄待ち,
+    書き込み元: 部分の書き換えの書き込み元,
 }
 
 impl UIテクスチャレジストリ {
@@ -26,49 +38,70 @@ impl UIテクスチャレジストリ {
         self.ディスクリプタ資源.レイアウトのハンドル()
     }
 
-    /// テクスチャを新規登録、または既存IDを新しい内容で置き換える。
+    /// テクスチャを新規登録、または既存IDを新しい内容で作り直す。作り直したときの古いテクスチャは破棄待ちへ預ける。
     pub(crate) fn 反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材) -> Result<(), レンダラーエラー> {
-        let device = 転送係.論理デバイス();
-        let 新テクスチャ = UIテクスチャ::生成する(転送係, 素材)?;
-        let 新set = match self.ディスクリプタ資源.テクスチャのセットを割り当てて書き込む(device, &新テクスチャ) {
-            Ok(set) => set,
-            Err(誤り) => {
-                新テクスチャ.破棄する(device);
-                return Err(誤り);
-            }
-        };
-
-        if let Some((旧テクスチャ, 旧set)) = self.表.remove(&id) {
-            // 安全性: 旧テクスチャ・旧セットの破棄前にGPU使用完了を待つ。
-            let _ = unsafe { device.device_wait_idle() };
-            旧テクスチャ.破棄する(device);
-            self.ディスクリプタ資源.セットを解放する(device, 旧set);
+        let 新しいテクスチャ = 登録したUIテクスチャ::素材から作る(転送係, &self.ディスクリプタ資源, 素材)?;
+        self.書き込み元.テクスチャの書き換えを捨てる(id);
+        if let Some(古いテクスチャ) = self.表.insert(id, 新しいテクスチャ) {
+            self.破棄待ち.預ける(古いテクスチャ);
         }
-        self.表.insert(id, (新テクスチャ, 新set));
         Ok(())
     }
 
-    pub(crate) fn 削除する(&mut self, device: &GPUデバイス, id: UIテクスチャID) {
-        let Some((テクスチャ, set)) = self.表.remove(&id) else {
-            return;
+    /// 登録したテクスチャの一部を書き換える。積めたら次にUIを描くフレームで写し、書き込み元の容量を超えたらその場で写す。
+    pub(crate) fn 一部を書き換える(&mut self, 転送係: ステージング経由の転送係<'_>, 書き換え: 待っている部分の書き換え) -> Result<(), レンダラーエラー> {
+        let Some(登録) = self.表.get(&書き換え.テクスチャ()) else {
+            return Err(UIテクスチャの部分の書き換えエラー::登録の無いテクスチャへの書き換え(書き換え.テクスチャ()).into());
         };
-        // 安全性: 破棄前にGPU使用完了を待つ。
-        let _ = unsafe { device.device_wait_idle() };
-        テクスチャ.破棄する(device);
-        self.ディスクリプタ資源.セットを解放する(device, set);
+        書き換え.テクスチャの内側か確かめる(登録.寸法())?;
+        match self.書き込み元.受け取る(書き換え) {
+            部分の書き換えを受けた結果::積んだ => Ok(()),
+            部分の書き換えを受けた結果::容量を超えるので即時に写す(一覧) => 部分の書き換え::書き換えの並びをその場で写す(転送係, &一覧, &self.表),
+        }
+    }
+
+    /// 未登録IDへの呼び出しは無視する。外したテクスチャは破棄待ちへ預ける。
+    pub(crate) fn 削除する(&mut self, id: UIテクスチャID) {
+        self.書き込み元.テクスチャの書き換えを捨てる(id);
+        if let Some(テクスチャ) = self.表.remove(&id) {
+            self.破棄待ち.預ける(テクスチャ);
+        }
+    }
+
+    /// 待っている部分の書き換えをこのスロットの書き込み元へ写し、そのフレームのUIの描画パスより前に積む転送を返す。
+    /// 前提: このスロットの描画完了フェンスは待機済みである。返した転送は同じフレームで必ず積む。
+    pub(crate) fn 待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーエラー> {
+        self.書き込み元.スロットへ写す(device, スロット, &self.表)
     }
 
     /// `id`に対応するディスクリプタセットを返す。未登録IDの解決は呼び出し側
     /// (blitz_app)がテクスチャデルタを描画データより先に反映する契約に反しており、
     /// プログラムのバグとしてpanicする。
     pub(crate) fn ディスクリプタセットを取得する(&self, id: UIテクスチャID) -> vk::DescriptorSet {
-        self.表.get(&id).map(|(_, set)| *set).unwrap_or_else(|| panic!("UIメッシュが未登録のUIテクスチャIDを参照した(テクスチャデルタの反映漏れ)"))
+        self.表.get(&id).map(登録したUIテクスチャ::セット).unwrap_or_else(|| panic!("UIメッシュが未登録のUIテクスチャIDを参照した(テクスチャデルタの反映漏れ)"))
     }
 
-    pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        for (テクスチャ, _) in self.表.values() {
-            テクスチャ.破棄する(device);
+    /// 前提: 提示したフレーム1つにつきちょうど1回呼ぶ。
+    pub(crate) fn 破棄待ちを一フレーム進める(&mut self, device: &GPUデバイス) {
+        self.破棄待ち.一フレーム進める(device, &self.ディスクリプタ資源);
+    }
+
+    pub(crate) fn 破棄待ちの件数(&self) -> usize {
+        self.破棄待ち.件数()
+    }
+
+    /// 前提: 呼び出し元がGPUの全作業の完了を待っている。
+    pub(crate) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
+        self.破棄待ち.全て破棄する(device, &self.ディスクリプタ資源);
+    }
+
+    /// 前提: 呼び出し元がGPUの全作業の完了を待っている。
+    pub(crate) fn 破棄する(&mut self, device: &GPUデバイス) {
+        self.破棄待ちを全て破棄する(device);
+        for テクスチャ in self.表.values() {
+            テクスチャ.破棄する(device, &self.ディスクリプタ資源);
         }
+        self.書き込み元.破棄する(device);
         self.ディスクリプタ資源.破棄する(device);
     }
 }

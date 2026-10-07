@@ -13,6 +13,8 @@ mod pipeline_ledger;
 mod renderer_error;
 mod sky;
 mod texture_format;
+#[path = "error/uiテクスチャの部分の書き換え.rs"]
+mod uiテクスチャの部分の書き換え;
 #[path = "error/シーンの差し替え.rs"]
 mod シーンの差し替え;
 #[path = "error/重ね描きの失敗.rs"]
@@ -33,6 +35,7 @@ pub use pipeline_ledger::パイプライン台帳エラー;
 pub use renderer_error::レンダラーエラー;
 pub use sky::空エラー;
 pub use texture_format::テクスチャ形式エラー;
+pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えエラー;
 pub use シーンの差し替え::シーンの差し替えエラー;
 pub use 重ね描きの失敗::重ね描きエラー;
 pub use 重みの画像の書き換え::重みの画像の書き換えエラー;

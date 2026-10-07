@@ -64,7 +64,7 @@ pub use clear_color::{クリアカラー, クリアカラーエラー};
 pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材エラー};
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
 pub use draw_result::{UIだけの描画の結果, 描画結果, 見送り理由};
-pub use error::{レンダラーエラー, 布エラー, 重ね描きエラー, 重みの画像の書き換えエラー, 頂点の書き換えエラー};
+pub use error::{UIテクスチャの部分の書き換えエラー, レンダラーエラー, 布エラー, 重ね描きエラー, 重みの画像の書き換えエラー, 頂点の書き換えエラー};
 pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成エラー};
 pub use extent::{寸法を決めたシーンを描く場所, 提示の寸法, 提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置, 正規化装置座標でのカーソルの位置};
 pub use frame_composition::{フレームの処理位置, フレーム構成, フレーム構成エラー, 深度プリパス方式};
@@ -92,7 +92,7 @@ pub use skin_mesh::{スキンメッシュ素材, スキンメッシュ素材エ�
 pub use terrain_detail::{地形詳細段, 地形詳細段選択};
 pub use texture_material::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材エラー};
 pub use ui_scissor::UIシザー矩形px;
-pub use ui_texture_material::{UIテクスチャ素材, UIテクスチャ素材エラー};
+pub use ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材エラー};
 pub use validation_counter::{検証カウンタ, 検証層の状況};
 pub use vertex::頂点;
 pub use view_input::{ビュー射影の組, 描画視点, 描画視点一覧};

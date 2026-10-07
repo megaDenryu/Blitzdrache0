@@ -49,9 +49,13 @@ impl UIテクスチャ {
         Ok(Self { image, memory, image_view, sampler })
     }
 
+    /// 部分の書き換えの転送が書き込む先として、グラフへ登録する画像を貸す。
+    pub(crate) fn 画像(&self) -> vk::Image {
+        self.image
+    }
+
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
-        // 完了していることを呼び出し元(device_wait_idle)が保証する。
+        // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了していることを呼び出し元(進行中フレーム数ぶんの破棄待ちを経た台帳か、GPUの全作業の完了を待った破棄)が保証する。
         unsafe {
             device.destroy_sampler(self.sampler, None);
             device.destroy_image_view(self.image_view, None);

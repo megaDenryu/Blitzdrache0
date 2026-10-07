@@ -22,7 +22,7 @@ impl UIテクスチャのディスクリプタ資源 {
         Ok(セット.セットのハンドル())
     }
 
-    /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元(device_wait_idle)が保証する。
+    /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元(進行中フレーム数ぶんの破棄待ちか、GPUの全作業の完了を待った破棄)が保証する。
     pub(crate) fn セットを解放する(&self, device: &ash::Device, set: vk::DescriptorSet) {
         // 安全性: setはこのプールから割当済みで、プールはFREE_DESCRIPTOR_SETフラグ付きで生成済みである。
         unsafe {

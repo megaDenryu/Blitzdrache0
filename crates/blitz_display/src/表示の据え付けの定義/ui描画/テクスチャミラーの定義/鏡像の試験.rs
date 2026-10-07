@@ -1,6 +1,7 @@
-//! 鏡像の部分書き込みと、画像の部分更新の生成時の検証を確かめる試験。
+//! 鏡像の部分書き込みと、画像の部分更新の生成時の検証と、テクスチャミラーが部分の差分を部分の書き換えのまま渡すことを確かめる試験。
 
-use super::{画像の書き込み位置, 画像の部分更新, 鏡像};
+use super::super::uiテクスチャの更新の定義::UIテクスチャの更新;
+use super::{テクスチャミラー, 画像の書き込み位置, 画像の部分更新, 鏡像};
 
 #[test]
 fn 指定位置にだけパッチが書き込まれる() {
@@ -21,4 +22,45 @@ fn 指定位置にだけパッチが書き込まれる() {
 #[test]
 fn 画素の長さが寸法と合わない部分更新は作れない() {
     assert!(画像の部分更新::生成する([2, 2], vec![0u8; 15]).is_err());
+}
+
+// 1辺の画素数が`一辺`の正方形を`値`で塗ったeguiの画像。
+fn 塗った画像(一辺: usize, 値: u8) -> egui::ColorImage {
+    egui::ColorImage::from_rgba_unmultiplied([一辺, 一辺], &vec![値; 一辺 * 一辺 * 4])
+}
+
+// 差分1件だけを持つeguiのテクスチャの差分を、ミラーへ反映して更新の列を作る。
+fn 差分1件を反映する(ミラー: &mut テクスチャミラー, 差分: egui::epaint::ImageDelta) -> Vec<UIテクスチャの更新> {
+    let 差分の列 = egui::TexturesDelta {
+        set: vec![(egui::TextureId::Managed(3), 差分)],
+        free: Vec::new(),
+    };
+    ミラー.差分を反映して更新の列を作る(&差分の列).unwrap_or_else(|誤り| panic!("{誤り}"))
+}
+
+#[test]
+fn 部分の差分は全体の登録へ畳まず部分の書き換えのまま渡す() {
+    let mut ミラー = テクスチャミラー::生成する();
+    let 初回 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
+    assert!(matches!(初回.as_slice(), [UIテクスチャの更新::登録(..)]), "初めての画像を登録しなかった");
+    let 部分 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::partial([1, 2], 塗った画像(2, 9), egui::TextureOptions::NEAREST));
+    let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 部分.as_slice() else {
+        panic!("部分の差分を部分の書き換えのまま渡さなかった: {部分:?}");
+    };
+    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::生成する(1, 2));
+    assert_eq!(*素材, blitz_render::UIテクスチャ素材::生成する(2, 2, vec![9; 16]).unwrap_or_else(|誤り| panic!("{誤り}")));
+}
+
+#[test]
+fn 寸法の変わらない全体の差分は全体を覆う部分の書き換えにし寸法の変わる差分は登録し直す() {
+    let mut ミラー = テクスチャミラー::生成する();
+    差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
+    let 同じ寸法 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 5), egui::TextureOptions::NEAREST));
+    let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 同じ寸法.as_slice() else {
+        panic!("寸法の変わらない全体の差分を部分の書き換えにしなかった: {同じ寸法:?}");
+    };
+    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::生成する(0, 0));
+    assert_eq!(*素材, blitz_render::UIテクスチャ素材::生成する(4, 4, vec![5; 64]).unwrap_or_else(|誤り| panic!("{誤り}")));
+    let 違う寸法 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(8, 1), egui::TextureOptions::NEAREST));
+    assert!(matches!(違う寸法.as_slice(), [UIテクスチャの更新::登録(..)]), "寸法の変わる全体の差分を登録し直さなかった");
 }
