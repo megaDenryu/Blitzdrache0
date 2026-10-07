@@ -1,0 +1,56 @@
+//! ルートの作り方: 絶対ディレクトリパスを外の世界(起動引数・ダイアログ・OS)から作る4つの口。呼ばれるのは、ルートが決まった時点(起動・ダイアログで選んだ時点)の1回だけである。
+//!
+//! どの口も作る時点で `std::path::absolute` で絶対パスへ直す。作業ディレクトリへの依存は、この1回に閉じる。
+//! OSのフォントのディレクトリは、Windowsでは環境変数 `WINDIR` の下の `Fonts` を、それ以外ではOSが決めた場所を指す。
+
+use std::path::PathBuf;
+
+use super::super::ルートを作れない理由の定義::ルートを作れない理由;
+use super::絶対ディレクトリパス;
+
+#[cfg(windows)]
+const フォントを置くディレクトリの名前: &str = "Fonts";
+#[cfg(target_os = "macos")]
+const フォントのディレクトリ: &str = "/System/Library/Fonts";
+#[cfg(all(unix, not(target_os = "macos")))]
+const フォントのディレクトリ: &str = "/usr/share/fonts";
+
+impl 絶対ディレクトリパス {
+    /// 起動引数が名指したディレクトリ。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
+    pub fn 起動引数から作る(引数: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
+        Self::絶対パスへ直す(引数.into())
+    }
+
+    /// OS標準のダイアログで選ばれたディレクトリ。
+    pub fn ダイアログで選ばれたものから作る(選ばれたもの: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
+        Self::絶対パスへ直す(選ばれたもの.into())
+    }
+
+    /// OSの一時ディレクトリ。
+    pub fn osの一時ディレクトリ() -> Result<Self, ルートを作れない理由> {
+        Self::絶対パスへ直す(std::env::temp_dir())
+    }
+
+    /// OSのフォントのディレクトリ。
+    #[cfg(windows)]
+    pub fn osのフォントのディレクトリ() -> Result<Self, ルートを作れない理由> {
+        let windowsのディレクトリ = std::env::var_os("WINDIR").ok_or(ルートを作れない理由::フォントのディレクトリが分からない)?;
+        Self::絶対パスへ直す(PathBuf::from(windowsのディレクトリ).join(フォントを置くディレクトリの名前))
+    }
+
+    /// OSのフォントのディレクトリ。
+    #[cfg(not(windows))]
+    pub fn osのフォントのディレクトリ() -> Result<Self, ルートを作れない理由> {
+        Self::絶対パスへ直す(PathBuf::from(フォントのディレクトリ))
+    }
+
+    fn 絶対パスへ直す(パス: PathBuf) -> Result<Self, ルートを作れない理由> {
+        if パス.as_os_str().is_empty() {
+            return Err(ルートを作れない理由::空である);
+        }
+        std::path::absolute(&パス).map(Self::絶対のパスから作る).map_err(|誤り| ルートを作れない理由::絶対パスにできない {
+            元のパス: パス.display().to_string(),
+            事由: 誤り.to_string(),
+        })
+    }
+}

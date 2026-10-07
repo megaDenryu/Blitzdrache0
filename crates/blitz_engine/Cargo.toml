@@ -8,6 +8,7 @@ workspace = true
 
 [dependencies]
 blitz_collision = { path = "../blitz_collision" }
+blitz_file = { path = "../blitz_file" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 thiserror = { workspace = true }

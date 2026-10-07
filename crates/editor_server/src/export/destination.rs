@@ -2,13 +2,13 @@
 //! 役割を持つパスの型。配下のファイルパスの導出と、一時ファイル経由での原子的な書き込みを
 //! この型のメソッドの1箇所へ閉じる(参照: グローバルCLAUDE.md「役割の型は自分の配置を知る」)。
 //! 書き込みの技法自体(一時ファイルへ書いてから改名)は`storage::file_repository`の保存規律と
-//! 同じであり、文字列(".tmp")を2箇所へ書かないよう`blitz_atomic_file_write`へ寄せてある。
+//! 同じであり、文字列(".tmp")を2箇所へ書かないよう`blitz_file`へ寄せてある。
 
 use std::path::PathBuf;
 
 use super::world_name::出力世界名;
 use crate::repository_root::リポジトリルート;
-use blitz_atomic_file_write::一時ファイル経由の書き込み;
+use blitz_file::一時ファイル経由の書き込み;
 
 const アセットの親ディレクトリ名: &str = "assets";
 

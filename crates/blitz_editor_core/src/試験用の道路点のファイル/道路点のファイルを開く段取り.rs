@@ -22,7 +22,7 @@ pub(super) fn 試験の保存先(試験の名前: &str) -> 保存先 {
 // 保存先へ一時ファイル経由で書き込むときの一時ファイルのパス。
 pub(super) fn 試験の保存先の一時ファイルのパス(試験の名前: &str) -> PathBuf {
     let mut パス = 試験の保存先のパス(試験の名前).into_os_string();
-    パス.push(blitz_atomic_file_write::一時ファイル経由の書き込み::公開前の一時ファイル接尾辞());
+    パス.push(blitz_file::一時ファイル経由の書き込み::公開前の一時ファイル接尾辞());
     PathBuf::from(パス)
 }
 

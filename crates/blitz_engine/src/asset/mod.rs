@@ -55,6 +55,8 @@ mod texture_data;
 pub mod texture_storage;
 mod vertex_attribute;
 mod world_provenance;
+#[path = "実行時アセットのパスの宣言.rs"]
+mod 実行時アセットのパスの宣言;
 pub use animation_clip::アニメーションクリップ;
 pub use asset_metadata::アセットメタデータ;
 pub use catalog::カタログ;
@@ -95,3 +97,4 @@ pub use terrain_lod_meshes::{地形LODメッシュ群, 地形LODメッシュ群�
 pub use texture_data::テクスチャデータ;
 pub use vertex_attribute::メッシュ頂点属性;
 pub use world_provenance::{世界の乱数の種, 世界の生成器の版, 世界の由来};
+pub use 実行時アセットのパスの宣言::実行時アセットのパス;

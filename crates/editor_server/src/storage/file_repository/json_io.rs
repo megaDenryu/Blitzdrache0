@@ -7,7 +7,7 @@ use std::path::Path;
 use serde::{Serialize, de::DeserializeOwned};
 
 use crate::storage::{保存要求エラー, 読み込みエラー};
-use blitz_atomic_file_write::一時ファイル経由の書き込み;
+use blitz_file::一時ファイル経由の書き込み;
 
 pub(super) fn json構造体を読む<T: DeserializeOwned>(パス: &Path) -> Result<Option<T>, 読み込みエラー> {
     if !パス.is_file() {

@@ -3,8 +3,8 @@
 
 use std::path::PathBuf;
 
-use blitz_atomic_file_write::一時ファイル経由の書き込み;
 use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_file::一時ファイル経由の書き込み;
 
 use crate::{ファイルの拡張子, 保存の内容, 入出力の向き};
 

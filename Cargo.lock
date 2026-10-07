@@ -362,9 +362,9 @@ name = "blitz_app"
 version = "0.1.0"
 dependencies = [
  "blitz_appearance",
- "blitz_atomic_file_write",
  "blitz_display",
  "blitz_engine",
+ "blitz_file",
  "blitz_game",
  "blitz_math",
  "blitz_render",
@@ -400,9 +400,9 @@ name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
  "blitz_assembly",
- "blitz_atomic_file_write",
  "blitz_collision",
  "blitz_engine",
+ "blitz_file",
  "blitz_math",
  "blitz_terrain_bake",
  "gltf",
@@ -412,10 +412,6 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.19",
 ]
-
-[[package]]
-name = "blitz_atomic_file_write"
-version = "0.1.0"
 
 [[package]]
 name = "blitz_chunk_editing_core"
@@ -508,8 +504,8 @@ dependencies = [
 name = "blitz_editor_core"
 version = "0.1.0"
 dependencies = [
- "blitz_atomic_file_write",
  "blitz_design",
+ "blitz_file",
  "thiserror 2.0.19",
 ]
 
@@ -531,6 +527,7 @@ name = "blitz_engine"
 version = "0.1.0"
 dependencies = [
  "blitz_collision",
+ "blitz_file",
  "blitz_math",
  "blitz_render",
  "thiserror 2.0.19",
@@ -546,6 +543,10 @@ dependencies = [
  "graphite",
  "thiserror 2.0.19",
 ]
+
+[[package]]
+name = "blitz_file"
+version = "0.1.0"
 
 [[package]]
 name = "blitz_game"
@@ -957,8 +958,8 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "blitz_asset_compiler",
- "blitz_atomic_file_write",
  "blitz_engine",
+ "blitz_file",
  "serde",
  "serde_json",
  "thiserror 2.0.19",

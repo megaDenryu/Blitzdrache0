@@ -8,7 +8,7 @@ use crate::親のディレクトリの扱いの定義::親のディレクトリ�
 
 // 試験ごとに別の置き場を、プロセスの番号を名前に入れてOSの一時ディレクトリの下へ作り直す。
 fn 試験の置き場を作り直す(試験の名前: &str) -> PathBuf {
-    let 置き場 = std::env::temp_dir().join(format!("blitz_atomic_file_write_{}_{試験の名前}", std::process::id()));
+    let 置き場 = std::env::temp_dir().join(format!("blitz_file_{}_{試験の名前}", std::process::id()));
     if 置き場.exists() {
         std::fs::remove_dir_all(&置き場).unwrap();
     }

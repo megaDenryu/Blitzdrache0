@@ -1,5 +1,5 @@
 [package]
-name = "blitz_atomic_file_write"
+name = "blitz_file"
 edition.workspace = true
 version.workspace = true
 
