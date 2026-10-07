@@ -1,6 +1,6 @@
 use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
 use super::super::クレート依存の一覧の定義::クレート名;
-use super::super::クレート依存の一覧の定義::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::{リポジトリに頼る書き方の判定, 指定したクレートのソースを検査する, 検査するエディターのクレート};
 use std::error::Error;
 
@@ -10,7 +10,7 @@ fn 入口は指定した全てのクレートの全てのソースを走査す�
     let mut クレート一覧 = Vec::new();
     let mut 期待する違反のパス = Vec::new();
     for 名前 in ["editor", "moved_view", "parts"] {
-        let 置き場 = 一時.パス().join(名前);
+        let 置き場 = 一時.外部の道具へ渡すパス().join(名前);
         std::fs::create_dir_all(置き場.join("src/nested"))?;
         std::fs::write(置き場.join(パッケージ宣言のファイル名), format!("[package]\nname = \"{名前}\"\n"))?;
         let 違反のパス = 置き場.join("src/nested/part.rs");

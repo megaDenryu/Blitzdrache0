@@ -9,14 +9,14 @@ use super::super::基準の表の定義::基準の表;
 use super::super::報告の項目の定義::報告の項目;
 use super::super::検収の入口の定義::検収の入口;
 use super::super::照合の置き場の定義::照合の置き場;
-use super::super::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::基準の表のファイル;
 use blitz_asset_compiler::内容ハッシュ;
 
 #[test]
 fn 基準の表を書いて読むと全ての入口とファイルと報告が戻る() -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::作る()?;
-    let 置き場 = 照合の置き場::パスから作る(一時.パス().join("tables"));
+    let 置き場 = 照合の置き場::パスから作る(一時.外部の道具へ渡すパス().join("tables"));
     let ラベル = 基準のラベル::生成する("before")?;
     let ファイル = 基準の表のファイル::ラベルから指す(&置き場, &ラベル);
     let mut 入口ごとの出力 = BTreeMap::new();
@@ -29,6 +29,6 @@ fn 基準の表を書いて読むと全ての入口とファイルと報告が�
     let 表 = 基準の表::生成する(入口ごとの出力);
     ファイル.書く(&表)?;
     assert_eq!(ファイル.読む()?, 表);
-    assert_eq!(置き場.基準の表のパス(&ラベル), 一時.パス().join("tables/before.txt"));
+    assert_eq!(置き場.基準の表のパス(&ラベル), 一時.外部の道具へ渡すパス().join("tables/before.txt"));
     Ok(())
 }

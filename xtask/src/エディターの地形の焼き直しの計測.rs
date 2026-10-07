@@ -6,7 +6,6 @@
 //! レンダラーはウィンドウを持たない生成の口を持たないため、この計測はウィンドウを1つ開く。GPUとウィンドウを使うため、ほかのGPUの実行と重ねずに走らせる。
 //! 参照: `_doc/計測/地形の焼き直しの一次計測_2026-10-07.md`・`_doc/計測/地形の頂点の書き換えの計測_2026-10-07.md`。
 
-use std::path::Path;
 use std::process::{Command, ExitCode};
 
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
@@ -33,7 +32,7 @@ pub(crate) fn エディターの地形の焼き直しを計測する(引数一�
     };
     let クレート名 = エディターの実行ファイルのクレート::クレート名();
     let mut 命令 = Command::new("cargo");
-    命令.current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("..")).arg("run");
+    命令.current_dir(crate::リポジトリのパス::リポジトリのルート().外部の道具へ渡すパス()).arg("run");
     match 構築 {
         構築の種類::リリース版 => {
             命令.arg("--release");

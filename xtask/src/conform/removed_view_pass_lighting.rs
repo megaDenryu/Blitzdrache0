@@ -13,8 +13,8 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査の破れ;
 use super::violation::違反;
 use crate::file_scan;
+use crate::リポジトリのパス::リポジトリの中のパス;
 
-const 走査対象ディレクトリ一覧: [&str; 2] = ["crates", "shaders"];
 const 走査対象拡張子一覧: [&str; 2] = ["rs", "slang"];
 
 /// 書き戻しを禁じる語。GPU側の構造体名と変数名とフィールド名、CPU側のモジュール名と型名である。
@@ -32,8 +32,9 @@ const 廃止語一覧: [&str; 11] = [
     "shadowFlagsAndTexelSize",
 ];
 
-pub fn 全ファイルを検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let ファイル一覧 = file_scan::対象ファイル一覧を集める(&走査対象ディレクトリ一覧, &走査対象拡張子一覧)?;
+pub fn 全ファイルを検査する(リポジトリ: &リポジトリの中のパス) -> Result<Vec<違反>, 規約検査の破れ> {
+    let 走査する木 = [リポジトリ.クレートの置き場().このディレクトリ(), リポジトリ.シェーダーの置き場().このディレクトリ()];
+    let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &走査する木, &走査対象拡張子一覧)?;
     let mut 違反一覧 = Vec::new();
     for パス in &ファイル一覧 {
         let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;

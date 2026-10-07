@@ -7,7 +7,6 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
 use super::パスの置き換えの定義::{パスの置き換え, 置き換え後の表記};
 use super::パッケージ名の定義::パッケージ名;
 use crate::conform::cargo_toml_parse::パッケージ宣言のファイル名;
@@ -20,10 +19,9 @@ const インストーラーの材料の置き場の名前: &str = "installer";
 pub(super) struct リポジトリルート(PathBuf);
 
 impl リポジトリルート {
-    /// xtask のパッケージの1つ上がリポジトリルートである。
-    pub(super) fn xtaskの置き場から求める() -> Result<Self, インストーラーの組み立てのエラー> {
-        let 相対を含む = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        std::path::absolute(相対を含む).map(Self).map_err(|誤り| インストーラーの組み立てのエラー::リポジトリルートを求められなかった { 誤り })
+    /// xtask のリポジトリのルート。ルートを作る口は `crate::リポジトリのパス::リポジトリのルート` の1つだけである。
+    pub(super) fn xtaskの置き場から求める() -> Self {
+        Self(crate::リポジトリのパス::リポジトリのルート().外部の道具へ渡すパス().to_path_buf())
     }
 
     /// クレートが並ぶ置き場。ワークスペースのクレートの宣言とエディターの実行ファイルのクレートを探すのに使う。

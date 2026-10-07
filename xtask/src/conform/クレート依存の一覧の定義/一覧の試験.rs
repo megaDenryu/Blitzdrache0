@@ -2,7 +2,7 @@ use std::error::Error;
 use std::path::Path;
 
 use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
-use super::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::{クレート依存の一覧, クレート名};
 
 fn 宣言を足す(一覧: &mut クレート依存の一覧, 名前: &str, 依存節: &str) {
@@ -37,8 +37,8 @@ fn 置き場所を求められない宣言のパスを解析違反にする() {
 #[test]
 fn 宣言を読めない入力を違反と件数に載せ残りも読む() -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::作る()?;
-    let 読めない = 一時.パス().join("missing").join(パッケージ宣言のファイル名);
-    let 読める = 一時.パス().join(パッケージ宣言のファイル名);
+    let 読めない = 一時.外部の道具へ渡すパス().join("missing").join(パッケージ宣言のファイル名);
+    let 読める = 一時.外部の道具へ渡すパス().join(パッケージ宣言のファイル名);
     std::fs::write(&読める, "[package]\nname = \"readable\"\n")?;
     let 一覧 = クレート依存の一覧::宣言のパス一覧から読む(vec![読めない.clone(), 読める.clone()]);
     assert_eq!(一覧.宣言の件数(), 2);

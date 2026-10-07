@@ -8,16 +8,17 @@
 //! 検査員が他の文書の節の名前や検査した識別子の文字列を鉤括弧のまま引くため、
 //! どちらも同一文書内の参照として判定できない。
 
-use std::path::{Component, Path, PathBuf};
+use std::path::{Component, Path};
 
 use super::error::規約検査の破れ;
 use super::section_reference::節名を抽出する;
 use super::violation::違反;
 use crate::file_scan;
+use crate::リポジトリのパス::リポジトリの中のパス;
 
-pub fn 全文書を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let mut 対象一覧 = file_scan::対象ファイル一覧を集める(&["_doc"], &["md"])?;
-    対象一覧.push(PathBuf::from("README.md"));
+pub fn 全文書を検査する(リポジトリ: &リポジトリの中のパス) -> Result<Vec<違反>, 規約検査の破れ> {
+    let mut 対象一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.文書の置き場().このディレクトリ()], &["md"])?;
+    対象一覧.push(file_scan::リポジトリの中のファイルの相対のパス(リポジトリ, リポジトリ.説明書()));
     let mut 違反一覧 = Vec::new();
     for パス in 対象一覧.iter().filter(|パス| 対象文書か(パス)) {
         let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;

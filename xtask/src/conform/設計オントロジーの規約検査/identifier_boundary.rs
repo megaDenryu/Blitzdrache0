@@ -59,29 +59,51 @@ mod tests {
         }
     }
 
+    blitz_file::パスの木! {
+        /// 識別子の文字の判定がこの関数の外に無いことを調べる試験が読む、xtask のソースの中の木。
+        識別子の判定を調べるソースの木 {
+            /// 規約検査のモジュール。
+            規約検査: ディレクトリ(規約検査のディレクトリ) = "conform" {
+                /// 設計オントロジーの規約検査の親のモジュール。
+                設計オントロジーの規約検査の親: ファイル = "設計オントロジーの規約検査.rs",
+                /// 設計オントロジーの規約検査の子のモジュール。
+                設計オントロジーの規約検査: ディレクトリ(設計オントロジーの規約検査のディレクトリ) = "設計オントロジーの規約検査" {},
+            },
+            /// 設計関係のモデルの親のモジュール。
+            設計関係のモデルの親: ファイル = "設計関係のモデル.rs",
+            /// 設計関係のモデルの子のモジュール。
+            設計関係のモデル: ディレクトリ(設計関係のモデルのディレクトリ) = "設計関係のモデル" {},
+        }
+    }
+
     #[test]
     #[allow(clippy::expect_used)]
     fn 設計オントロジーの検査器と設計関係の抽出器は識別子の文字をこの関数の外で判定しない() {
-        let 根一覧 = ["src/conform/設計オントロジーの規約検査", "src/設計関係のモデル"].map(|根| std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(根));
-        let mut 原文一覧: Vec<_> = 根一覧.iter().map(|根| (根.with_extension("rs"), std::fs::read_to_string(根.with_extension("rs")).expect("親のモジュールを読む"))).collect();
-        let mut 未読 = 根一覧.to_vec();
+        let ソース = crate::リポジトリのパス::リポジトリの中の木を組み立てる().開発ツールのパッケージ().ソース().このディレクトリ().clone();
+        let 木 = 識別子の判定を調べるソースの木::ルートから組み立てる(ソース);
+        let 親一覧 = [木.規約検査().設計オントロジーの規約検査の親().clone(), 木.設計関係のモデルの親().clone()];
+        let mut 原文一覧: Vec<_> = 親一覧.into_iter().map(|親| { let 原文 = 親.文字列として読む().expect("親のモジュールを読む"); (親, 原文) }).collect();
+        let mut 未読 = vec![木.規約検査().設計オントロジーの規約検査().このディレクトリ().clone(), 木.設計関係のモデル().このディレクトリ().clone()];
         while let Some(ディレクトリ) = 未読.pop() {
-            for 項目 in std::fs::read_dir(&ディレクトリ).expect("ディレクトリを読む") {
-                let パス = 項目.expect("項目を読む").path();
-                match パス.extension() {
-                    None => 未読.push(パス),
-                    Some(拡張子) if 拡張子 == "rs" => 原文一覧.push((パス.clone(), std::fs::read_to_string(&パス).expect("ソースを読む"))),
-                    Some(_) => {}
+            for 項目 in ディレクトリ.中身を並べる().expect("ディレクトリを読む") {
+                match 項目 {
+                    blitz_file::ディレクトリの中の項目::ディレクトリ(子) => 未読.push(子),
+                    blitz_file::ディレクトリの中の項目::ファイル(ファイル) => {
+                        if ファイル.外部の道具へ渡すパス().extension().is_some_and(|拡張子| 拡張子 == "rs") {
+                            let 原文 = ファイル.文字列として読む().expect("ソースを読む");
+                            原文一覧.push((ファイル, 原文));
+                        }
+                    }
                 }
             }
         }
         let 判定の名前 = concat!("is_ascii", "_alphanumeric");
         for (パス, 原文) in &原文一覧 {
             for 使ってはならない名前 in [concat!("is", "_alphanumeric"), concat!("is", "_alphabetic")] {
-                assert!(!原文.contains(使ってはならない名前), "{}", パス.display());
+                assert!(!原文.contains(使ってはならない名前), "{パス}");
             }
-            let 許す件数 = usize::from(パス.ends_with("identifier_boundary.rs"));
-            assert_eq!(原文.matches(判定の名前).count(), 許す件数, "{}", パス.display());
+            let 許す件数 = usize::from(パス.外部の道具へ渡すパス().ends_with("identifier_boundary.rs"));
+            assert_eq!(原文.matches(判定の名前).count(), 許す件数, "{パス}");
         }
     }
 

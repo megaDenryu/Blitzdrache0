@@ -10,7 +10,6 @@ use super::パッケージ名の定義::パッケージ名;
 
 #[derive(Debug)]
 pub(crate) enum インストーラーの組み立てのエラー {
-    リポジトリルートを求められなかった { 誤り: std::io::Error },
     エディターの実行ファイルのクレートが無い { クレート名: パッケージ名, 探したマニフェストのパス: PathBuf },
     InnoSetupのコンパイラが無い,
     ライセンス表示を作る道具が無い,
@@ -32,7 +31,6 @@ impl std::error::Error for インストーラーの組み立てのエラー {}
 impl std::fmt::Display for インストーラーの組み立てのエラー {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::リポジトリルートを求められなかった { 誤り } => write!(書き手, "リポジトリのルートの絶対パスを求められなかった: {誤り}"),
             Self::エディターの実行ファイルのクレートが無い {
                 クレート名, 探したマニフェストのパス
             } => write!(

@@ -11,8 +11,8 @@ use std::path::PathBuf;
 use super::error::規約検査の破れ;
 use super::violation::違反;
 use crate::file_scan;
+use crate::リポジトリのパス::リポジトリの中のパス;
 
-const 走査対象ディレクトリ一覧: [&str; 1] = ["crates"];
 const 走査対象拡張子一覧: [&str; 1] = ["rs"];
 /// 書き込みのメソッド名。定義と呼び出しの両方がこの文字列を持つ。
 const 書き込みの名前: &str = "スロットへ書き込む";
@@ -21,8 +21,8 @@ const 定義ファイル: &str = "lighting_query/mod.rs";
 /// 唯一の呼び出し元。フェンス待ちの後に呼ばれることをこのファイルの冒頭が述べる。
 const 唯一の呼び出し元: &str = "renderer/uniform_write.rs";
 
-pub fn 照明問い合わせスロットへの書き込み元を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let ファイル一覧 = file_scan::対象ファイル一覧を集める(&走査対象ディレクトリ一覧, &走査対象拡張子一覧)?;
+pub fn 照明問い合わせスロットへの書き込み元を検査する(リポジトリ: &リポジトリの中のパス) -> Result<Vec<違反>, 規約検査の破れ> {
+    let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &走査対象拡張子一覧)?;
     let mut 違反一覧 = Vec::new();
     let mut 呼び出し元を見たか = false;
     for パス in &ファイル一覧 {

@@ -1,13 +1,13 @@
 use super::super::基準のラベルの定義::基準のラベル;
 use super::super::照合のエラーの定義::描画の出力の照合のエラー;
 use super::super::照合の置き場の定義::照合の置き場;
-use super::super::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
+use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use super::基準の表のファイル;
 use std::error::Error;
 
 fn 破れを確かめる(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::作る()?;
-    let 置き場 = 照合の置き場::パスから作る(一時.パス().to_path_buf());
+    let 置き場 = 照合の置き場::パスから作る(一時.外部の道具へ渡すパス().to_path_buf());
     let ラベル = 基準のラベル::生成する("broken")?;
     let パス = 置き場.基準の表のパス(&ラベル);
     std::fs::write(&パス, 本文)?;
