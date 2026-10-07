@@ -12,7 +12,7 @@ use super::相対ファイルパスの定義::相対ファイルパス;
 use super::相対ファイルパスの雛形の定義::相対ファイルパスの雛形;
 
 /// ルートからの相対のディレクトリ。
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, PartialOrd, Ord)]
 pub struct 相対ディレクトリパス(Vec<ディレクトリ名>);
 
 impl 相対ディレクトリパス {
@@ -35,6 +35,11 @@ impl 相対ディレクトリパス {
     /// このディレクトリの直下に、鍵を入れて名前を決めるファイル。
     pub fn ファイルの雛形(self, 雛形: ファイル名の雛形) -> 相対ファイルパスの雛形 {
         相対ファイルパスの雛形::ディレクトリと雛形から作る(self, 雛形)
+    }
+
+    pub(crate) fn 前にディレクトリを足す(mut self, 名前: ディレクトリ名) -> Self {
+        self.0.insert(0, 名前);
+        self
     }
 
     pub(crate) fn ディレクトリ名の並び(&self) -> &[ディレクトリ名] {

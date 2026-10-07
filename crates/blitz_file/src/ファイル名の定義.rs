@@ -11,7 +11,7 @@ use super::名前を作れない理由の定義::名前を作れない理由;
 use super::拡張子の定義::拡張子;
 
 /// ファイル1つの名前。
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ファイル名(Cow<'static, str>);
 
 impl ファイル名 {

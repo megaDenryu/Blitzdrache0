@@ -11,7 +11,7 @@ use super::名前の字の検査;
 use super::名前を作れない理由の定義::名前を作れない理由;
 
 /// ディレクトリの名前1つ。
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ディレクトリ名(Cow<'static, str>);
 
 impl ディレクトリ名 {

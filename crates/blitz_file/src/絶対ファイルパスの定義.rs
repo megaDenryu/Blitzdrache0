@@ -63,6 +63,11 @@ impl 絶対ファイルパス {
         std::fs::metadata(&self.0)?.modified()
     }
 
+    /// このファイルのバイト数。中身を読まずに測るため、大きなファイルでも費用は変わらない。
+    pub fn バイト数(&self) -> std::io::Result<u64> {
+        Ok(std::fs::metadata(&self.0)?.len())
+    }
+
     /// このファイルを消す。
     pub fn 消す(&self) -> std::io::Result<()> {
         std::fs::remove_file(&self.0)
