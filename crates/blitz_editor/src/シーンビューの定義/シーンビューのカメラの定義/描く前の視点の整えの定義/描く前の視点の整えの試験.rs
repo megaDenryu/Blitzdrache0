@@ -5,7 +5,8 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界のファイル, 世界の区画割り, 世界の高さの格子, 編集中のチャンク, ファイルの中の編集中のチャンク};
+use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り, 世界の高さの格子};
+use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 編集中のチャンク};
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{メートル, ラジアン, 位置};
 

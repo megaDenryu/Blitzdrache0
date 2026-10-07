@@ -26,33 +26,36 @@ const コピーで書く: 画像の使われ方 = 画像の使われ方 {
 };
 
 pub(super) fn 読み取り専用から転送先へ配置を切り替える(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
-    バリアを積む(積み先, 画像, &画素段で読む, &コピーで書く);
+    画素段で読む.次の使われ方へ移すバリアを積む(&コピーで書く, 積み先, 画像);
 }
 
 pub(super) fn 転送先から読み取り専用へ配置を切り替える(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
-    バリアを積む(積み先, 画像, &コピーで書く, &画素段で読む);
+    コピーで書く.次の使われ方へ移すバリアを積む(&画素段で読む, 積み先, 画像);
 }
 
 /// 同じ画像への前のコピーの書き込みが終わってから次のコピーが書くようにする。2つの領域が重なっても後に受けた書き換えが残る。
 pub(super) fn 同じ画像への書き込みを順に並べる(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
-    バリアを積む(積み先, 画像, &コピーで書く, &コピーで書く);
+    コピーで書く.次の使われ方へ移すバリアを積む(&コピーで書く, 積み先, 画像);
 }
 
-fn バリアを積む(積み先: GPU命令の積み先<'_>, 画像: vk::Image, 前: &画像の使われ方, 後: &画像の使われ方) {
-    let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
-    let バリア = vk::ImageMemoryBarrier2::default()
-        .src_stage_mask(前.パイプラインの段階)
-        .src_access_mask(前.読み書き)
-        .dst_stage_mask(後.パイプラインの段階)
-        .dst_access_mask(後.読み書き)
-        .old_layout(前.配置)
-        .new_layout(後.配置)
-        .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .image(画像)
-        .subresource_range(部分範囲);
-    let バリア一覧 = [バリア];
-    let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは積み込み中である。画像は縮小段を持たない原寸1段のUIテクスチャであり、`前`の配置にあることを呼び出し元の手順(即時の転送の並びか、グラフが導いた転送先のバリア)が保証する。
-    unsafe { 積み先.論理デバイス().cmd_pipeline_barrier2(積み先.コマンドバッファ(), &依存情報) };
+impl 画像の使われ方 {
+    // この使われ方の書き込みと読み取りが終わってから、次の使われ方で画像を使うようにするバリアを積む。
+    fn 次の使われ方へ移すバリアを積む(&self, 後: &Self, 積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
+        let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
+        let バリア = vk::ImageMemoryBarrier2::default()
+            .src_stage_mask(self.パイプラインの段階)
+            .src_access_mask(self.読み書き)
+            .dst_stage_mask(後.パイプラインの段階)
+            .dst_access_mask(後.読み書き)
+            .old_layout(self.配置)
+            .new_layout(後.配置)
+            .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .image(画像)
+            .subresource_range(部分範囲);
+        let バリア一覧 = [バリア];
+        let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
+        // 安全性: command_bufferは積み込み中である。画像は縮小段を持たない原寸1段のUIテクスチャであり、この使われ方の配置にあることを呼び出し元の手順(即時の転送の並びか、グラフが導いた転送先のバリア)が保証する。
+        unsafe { 積み先.論理デバイス().cmd_pipeline_barrier2(積み先.コマンドバッファ(), &依存情報) };
+    }
 }
