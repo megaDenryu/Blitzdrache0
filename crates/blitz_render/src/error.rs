@@ -15,6 +15,8 @@ mod sky;
 mod texture_format;
 #[path = "error/シーンの差し替え.rs"]
 mod シーンの差し替え;
+#[path = "error/頂点の書き換え.rs"]
+mod 頂点の書き換え;
 
 pub use cascade::多段エラー;
 pub use cloth::布エラー;
@@ -28,3 +30,4 @@ pub use renderer_error::レンダラーエラー;
 pub use sky::空エラー;
 pub use texture_format::テクスチャ形式エラー;
 pub use シーンの差し替え::シーンの差し替えエラー;
+pub use 頂点の書き換え::頂点の書き換えエラー;
