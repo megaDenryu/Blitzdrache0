@@ -2,7 +2,7 @@
 //! 返すのは違反と対象から外した生成物の報告か、原文を読めなかった理由である。
 //!
 //! ここに集めるのは、行数の上限・禁止語と絵文字・宣言の間のコメント行・試験ファイルの直置き・取り込みの境界・
-//! 不正なallowの緩和・Drop実装の配置・個体群の基盤の抽象名・剛体の単精度3つ組の宣言・二段の位置の口・参照パスの実在である。
+//! 不正なallowの緩和・Drop実装の配置・個体群の基盤の抽象名・剛体の単精度3つ組の宣言・二段の位置の口・文字列リテラルでのパスの組み立て・参照パスの実在である。
 //! どれもそのファイルの原文と置き場だけで答えが出るため、拡張子ごとの呼び分けもここで閉じる。
 //! 複数のファイルを突き合わせて初めて判定できる検査は `複数のファイルを横断する検査.rs` が持つ。
 //!
@@ -17,6 +17,7 @@ use super::error::規約検査の破れ;
 use super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
 use super::report::検査の報告;
 use super::violation::違反;
+use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use super::走査した原文の一覧::走査した原文の一覧;
 use super::{allow_lint, declaration_comment_line, doc_reference, drop_impl, ecs_abstract_name, forbidden_strings, line_count, module_import_boundary, rigid_raw_triplet, test_directory_layout, two_tier_fold_boundary};
@@ -69,6 +70,7 @@ fn 一ファイルの違反を集める(読み手: &リポジトリの中のソ�
         違反一覧.extend(ecs_abstract_name::個体群の基盤の抽象名を検査する(パス, 内容));
         違反一覧.extend(rigid_raw_triplet::剛体の単精度3つ組宣言を検査する(パス, 内容));
         違反一覧.extend(two_tier_fold_boundary::二段の位置の口を検査する(パス, 内容));
+        違反一覧.extend(パスの組み立ての検査::パスの組み立てを検査する(パス, 内容));
     }
     if !graphiteの生成物か {
         違反一覧.extend(doc_reference::参照パスの実在を検査する(読み手, パス, 内容));
