@@ -34,8 +34,8 @@ pub fn 目視見本の世界を目視確認する() -> ExitCode {
 }
 
 fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 目視見本の絵の撮影エラー> {
-    crate::visual_sample_world::目視見本世界を用意する().map_err(目視見本の絵の撮影エラー::目視見本世界を用意できなかった)?;
-    let 実行環境 = run::実行環境を作る(出力ルート.置き場().地形の目視().このディレクトリ().外部の道具へ渡すパス().to_path_buf())?;
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(目視見本の絵の撮影エラー::目視見本世界を用意できなかった)?;
+    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().外部の道具へ渡すパス().to_path_buf())?;
 
     let マスクの実行 = 実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
     let マスク = crate::sample_world_region::地面マスク::作る(マスクの実行.画像())?;

@@ -11,16 +11,14 @@ mod run;
 use std::path::Path;
 use std::process::ExitCode;
 
-use crate::verify::{検証の出力のファイル名, 検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 use error::逆Z検収エラー;
 use plan::実行の別;
 
-pub(super) const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("reverse_depth");
-pub(super) const 対照の由来ファイル名: 検証の出力のファイル名 = 検証の出力のファイル名::生成する("reference.txt");
-const 候補の由来ファイル名: 検証の出力のファイル名 = 検証の出力のファイル名::生成する("candidate.txt");
 
 pub(crate) fn 反転深度を撮影して判定する(引数一覧: &[String]) -> ExitCode {
-    match 検収する(引数一覧) {
+    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    match 検収する(&出力ルート, 引数一覧) {
         Ok(要約) => {
             println!("[xtask] reverse-depth成功: {要約}");
             ExitCode::SUCCESS
@@ -32,7 +30,7 @@ pub(crate) fn 反転深度を撮影して判定する(引数一覧: &[String]) -
     }
 }
 
-fn 検収する(引数一覧: &[String]) -> Result<String, 逆Z検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 逆Z検収エラー> {
     let 別 = plan::引数を読む(引数一覧)?;
     if 別 == 実行の別::計画を表示する {
         return Ok(plan::計画を表示する());
@@ -41,18 +39,19 @@ fn 検収する(引数一覧: &[String]) -> Result<String, 逆Z検収エラー> 
         return Err(逆Z検収エラー::検証用アセットを生成できなかった);
     }
     let 由来 = crate::release_build::計測用に構築する("reverse-depth")?;
-    let 出力先 = 検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ);
-    let 実行環境 = run::実行環境を作る(出力先.clone())?;
+    let 置き場 = 出力ルート.置き場().逆向き深度の検収();
+    let 出力先 = 置き場.このディレクトリ().外部の道具へ渡すパス().to_path_buf();
+    let 実行環境 = run::実行環境を作る(出力ルート, 出力先.clone())?;
     match 別 {
         実行の別::対照を採る => {
             run::対照を採る(&実行環境)?;
-            由来を書く(&検証の出力ルート::既定().置き場の中のファイル(出力ディレクトリ, 対照の由来ファイル名), &由来, "standard-z far=10000")?;
+            由来を書く(置き場.対照の由来().外部の道具へ渡すパス(), &由来, "standard-z far=10000")?;
             Ok(format!("標準Zの対照を{}へ保存した", 出力先.display()))
         }
         実行の別::候補を比較する => {
             run::候補を採る(&実行環境)?;
-            由来を書く(&検証の出力ルート::既定().置き場の中のファイル(出力ディレクトリ, 候補の由来ファイル名), &由来, "reverse-z far=10000")?;
-            let 実景 = compare::対照と候補を比べる(&実行環境)?;
+            由来を書く(置き場.候補の由来().外部の道具へ渡すパス(), &由来, "reverse-z far=10000")?;
+            let 実景 = compare::対照と候補を比べる(出力ルート, &実行環境)?;
             let 精度 = precision_counterexample::奥行き精度を反証する()?;
             let 重なり = overlap_counterexample::前面色の保持を反証する()?;
             Ok(format!("{実景}、{精度}、{重なり}"))

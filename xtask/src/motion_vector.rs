@@ -14,13 +14,15 @@ mod judgment;
 mod observation;
 mod run;
 
+use crate::verify::検証の出力ルート;
 use std::process::ExitCode;
 
 use condition::条件;
 use error::動きベクトルの検収エラー;
 
 pub fn 動きベクトルを確認する() -> ExitCode {
-    match 検収する() {
+    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    match 検収する(&出力ルート) {
         Ok(要約) => {
             println!("[xtask] motion-vector成功: {要約}");
             ExitCode::SUCCESS
@@ -32,9 +34,9 @@ pub fn 動きベクトルを確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 動きベクトルの検収エラー> {
-    crate::visual_sample_world::目視見本世界を用意する().map_err(動きベクトルの検収エラー::目視見本世界を用意できなかった)?;
-    let 実行環境 = run::実行環境を作る();
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 動きベクトルの検収エラー> {
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(動きベクトルの検収エラー::目視見本世界を用意できなかった)?;
+    let 実行環境 = run::実行環境を作る(出力ルート);
     let 静止 = run::観測を採る(&実行環境, 条件::カメラを止める)?;
     let 移動 = run::観測を採る(&実行環境, 条件::カメラを動かす)?;
     judgment::判定する(&静止, &移動)?;

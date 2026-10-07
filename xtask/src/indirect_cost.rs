@@ -59,7 +59,7 @@ fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
     std::fs::create_dir_all(&出力先).map_err(|誤り| 間接照明の費用計測エラー::出力先を作れなかった { 誤り })?;
     let シェーダー入口 = crate::shader_copy::一時コピーを作る(&出力ルート.置き場().間接照明の費用の計測のシェーダー().このディレクトリ().外部の道具へ渡すパス().to_path_buf()).map_err(間接照明の費用計測エラー::シェーダーの一時コピーを作れなかった)?;
 
-    let 実行環境 = run::実行環境を作る();
+    let 実行環境 = run::実行環境を作る(出力ルート);
     let mut 標本一覧 = Vec::with_capacity(schedule::交互の並び.len());
     for (実行番号, 条件) in schedule::交互の並び.iter().enumerate() {
         let 材料 = run::実行の材料 {
