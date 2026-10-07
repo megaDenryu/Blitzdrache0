@@ -5,12 +5,11 @@
 
 mod height;
 
-use std::path::Path;
-
-use blitz_asset_compiler::{高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元};
+use blitz_asset_compiler::{高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元, 高さ格子の世界のソースのパス};
 use blitz_engine::チャンク座標;
 
 use crate::directory_source::{目録ソースを作る, 目録項目};
+use crate::ファイルへ書き込む;
 
 /// 集落は1チャンクの内側へ収まるため、世界は原点チャンク1つだけを持つ。広げないのは、この世界の目的が
 /// 実アセットの絵と描画費用を見ることであり、チャンクの出入りは地形の世界と植生の世界がすでに検収しているためである。
@@ -28,22 +27,19 @@ const 重なり幅: u8 = 1;
 /// 参照: `crates/blitz_app/src/smoke/mod.rs`
 const シーン名: &str = "prop_village";
 
-const 格子ファイル名: &str = "village_x0_z0.heightgrid";
-const 目録ソースファイル名: &str = "chunk_directory.txt";
+/// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。
+const 格子の名前: &str = "village_x0_z0";
 
-pub(crate) fn 見本の集落の地面のソース一式を書き出す(出力先ディレクトリ: &Path) -> Result<(), String> {
+pub(crate) fn 見本の集落の地面のソース一式を書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
     let 諸元 = 高さ格子諸元::生成する(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let 座標 = チャンク座標::生成する(チャンクのX, チャンクのZ);
     let 格子 = 高さ格子を切り出す(諸元, 座標, height::大域高さを求める).map_err(|誤り| 誤り.to_string())?;
-    書き込む(&出力先ディレクトリ.join(格子ファイル名), &高さ格子を格納する(&格子))?;
+    let 格子のファイル = 世界.高さ格子(&格子の名前.to_string()).map_err(|誤り| 誤り.to_string())?;
+    ファイルへ書き込む(&格子のファイル, &高さ格子を格納する(&格子))?;
     let 項目一覧 = vec![目録項目 {
         座標,
         アセット識別子: シーン名.to_string(),
-        ソース相対パス: 格子ファイル名.to_string(),
+        ソース相対パス: 格子のファイル.名前の表記(),
     }];
-    書き込む(&出力先ディレクトリ.join(目録ソースファイル名), 目録ソースを作る(一辺メートル, &項目一覧).as_bytes())
-}
-
-fn 書き込む(パス: &Path, バイト列: &[u8]) -> Result<(), String> {
-    std::fs::write(パス, バイト列).map_err(|誤り| format!("{}: {誤り}", パス.display()))
+    ファイルへ書き込む(世界.チャンク目録ソース(), 目録ソースを作る(一辺メートル, &項目一覧).as_bytes())
 }

@@ -3815,6 +3815,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_asset_compiler",
  "blitz_design_verification",
+ "blitz_file",
  "blitz_math",
  "crossterm",
  "ctrlc",

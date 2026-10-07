@@ -8,15 +8,13 @@
 mod faces;
 mod geometry;
 
-use std::path::Path;
-
 use super::geometry::直方体諸元;
 use super::gltf_json;
+use blitz_asset_compiler::植生の世界のソースのパス;
+use crate::ファイルへ書き込む;
 
-const 共有バッファファイル名: &str = "archetype_lod_subdivided.bin";
-const 文書ファイル名: &str = "archetype_lod_subdivided.gltf";
-
-pub(super) fn 書き出す(出力先ディレクトリ: &Path, 諸元一覧: &[直方体諸元]) -> Result<(), String> {
-    super::書き込む(&出力先ディレクトリ.join(共有バッファファイル名), &geometry::バッファバイト列を作る(諸元一覧))?;
-    super::書き込む(&出力先ディレクトリ.join(文書ファイル名), gltf_json::文書を作る(諸元一覧, 共有バッファファイル名, geometry::直方体の量).as_bytes())
+pub(super) fn 書き出す(世界: &植生の世界のソースのパス, 諸元一覧: &[直方体諸元]) -> Result<(), String> {
+    let 共有バッファ = 世界.面を細分化した原型の共有バッファ();
+    ファイルへ書き込む(共有バッファ, &geometry::バッファバイト列を作る(諸元一覧))?;
+    ファイルへ書き込む(世界.面を細分化した原型(), gltf_json::文書を作る(諸元一覧, &共有バッファ.名前の表記(), geometry::直方体の量).as_bytes())
 }
