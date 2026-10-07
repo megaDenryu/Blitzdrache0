@@ -9,7 +9,6 @@ use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_math::ワールド;
-use blitz_render::重ね描きで1フレームに描ける頂点の数;
 
 use super::{編集中のチャンクの道路, 道路の選択, 道路を置くチャンク, 道路点の在り処};
 use crate::{倍精度の位置, 重ね描きの集め先};
@@ -110,5 +109,5 @@ impl 目印の出し方 {
 
 // 道路が使ってよい、重ね描きの頂点の容量の残り。
 fn 残りの頂点の数(集め先: &重ね描きの集め先) -> usize {
-    重ね描きで1フレームに描ける頂点の数.saturating_sub(ほかの重ね描きに残す頂点の数 + 集め先.頂点の数())
+    集め先.容量の残りの頂点の数().saturating_sub(ほかの重ね描きに残す頂点の数)
 }
