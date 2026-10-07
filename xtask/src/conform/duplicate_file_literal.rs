@@ -25,6 +25,7 @@ mod tests;
 #[path = "duplicate_file_literal/モジュールのファイルを指す属性.rs"]
 mod モジュールのファイルを指す属性;
 
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
@@ -33,17 +34,16 @@ use super::source_lexing;
 use super::violation::違反;
 use tally::検査の集計;
 
-use crate::リポジトリのパス::リポジトリの中のパス;
-
-pub fn 全ファイルを検査する(リポジトリ: &リポジトリの中のパス) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+    let リポジトリ = 読み手.リポジトリ();
     let ファイル一覧 = scan_scope::走査するファイル一覧を集める(リポジトリ)?;
     let mut 集計 = 検査の集計::新しく作る();
-    for (文字列, 出現箇所一覧) in 出現箇所を集める(&ファイル一覧)? {
+    for (文字列, 出現箇所一覧) in 出現箇所を集める(読み手, &ファイル一覧)? {
         集計.文字列1つを見る(&文字列, &出現箇所一覧);
     }
     let mut 違反一覧 = 集計.違反一覧にする();
-    違反一覧.extend(builtin_include_bytes::全ファイルを検査する(&ファイル一覧)?);
-    違反一覧.extend(self_reference::一覧の陳腐化を検査する()?);
+    違反一覧.extend(builtin_include_bytes::全ファイルを検査する(読み手, &ファイル一覧)?);
+    違反一覧.extend(self_reference::一覧の陳腐化を検査する(読み手)?);
     Ok(違反一覧)
 }
 
@@ -54,10 +54,10 @@ pub(super) struct 出現箇所 {
     pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元の置き場から解いたファイル
 }
 
-fn 出現箇所を集める(ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査の破れ> {
+fn 出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査の破れ> {
     let mut 出現表: BTreeMap<String, Vec<出現箇所>> = BTreeMap::new();
     for パス in ファイル一覧 {
-        let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;
+        let 内容 = 読み手.読む(パス)?;
         for (文字列, 行番号, 取り込みの引数か, 属性の値) in ファイル内の出現を集める(&内容) {
             出現表.entry(文字列).or_default().push(出現箇所 {
                 パス: パス.to_path_buf(),

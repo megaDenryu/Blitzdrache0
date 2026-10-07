@@ -4,6 +4,7 @@
 use std::path::Path;
 
 use super::violation::違反;
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 
 pub fn バッククォート内パスを抽出する(行: &str) -> Vec<String> {
     let mut 結果 = Vec::new();
@@ -20,11 +21,11 @@ pub fn バッククォート内パスを抽出する(行: &str) -> Vec<String> {
     結果
 }
 
-pub fn 参照パスの実在を検査する(パス: &Path, 内容: &str) -> Vec<違反> {
+pub fn 参照パスの実在を検査する(読み手: &リポジトリの中のソースの読み手, パス: &Path, 内容: &str) -> Vec<違反> {
     let mut 違反一覧 = Vec::new();
     for (行番号, 行) in 内容.lines().enumerate() {
         for 参照パス in バッククォート内パスを抽出する(行) {
-            if !Path::new(&参照パス).exists() {
+            if !読み手.在るか(Path::new(&参照パス)) {
                 違反一覧.push(違反::行単位(パス.to_path_buf(), 行番号 + 1, format!("参照パスが存在しない: {参照パス}")));
             }
         }

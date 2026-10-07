@@ -11,6 +11,7 @@
 #[cfg(test)]
 mod attribute_tests;
 
+use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::Path;
 
 use crate::conform::error::規約検査の破れ;
@@ -23,8 +24,8 @@ pub(super) struct 束縛の属性 {
     pub(super) セット番号: u32,
 }
 
-pub(super) fn 写しの束縛の属性を読む(パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査の破れ> {
-    let 内容 = std::fs::read_to_string(Path::new(パス)).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(Path::new(パス), 誤り))?;
+pub(super) fn 写しの束縛の属性を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査の破れ> {
+    let 内容 = 読み手.読む(Path::new(パス))?;
     属性を探す(&内容, 変数名).ok_or(規約検査の破れ::束縛の属性が無い { パス, 変数名 })
 }
 

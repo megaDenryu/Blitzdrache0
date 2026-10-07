@@ -5,16 +5,17 @@ mod table;
 #[cfg(test)]
 mod tests;
 
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査の破れ;
 use super::violation::違反;
 
-pub(super) fn 全接点を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
+pub(super) fn 全接点を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
     let mut 違反一覧 = Vec::new();
     for 接点 in table::全接点() {
         let パス = Path::new(接点.パス);
-        let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;
+        let 内容 = 読み手.読む(パス)?;
         if !指定の文字列があるか(&内容, 接点.期待する文字列) {
             違反一覧.push(違反::ファイル単位(
                 PathBuf::from(接点.パス),

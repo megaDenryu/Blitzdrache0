@@ -14,24 +14,25 @@ mod table;
 mod tests;
 mod unregistered_key;
 
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査の破れ;
 use super::source_lexing;
 use super::violation::違反;
 
-pub fn 全文言を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let mut 違反一覧 = 登録した文言が両側に在るかを検査する()?;
-    違反一覧.extend(unregistered_key::登録の無い鍵を探す(&登録済みの文言一覧(), &台帳に載る全ファイル())?);
+pub fn 全文言を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+    let mut 違反一覧 = 登録した文言が両側に在るかを検査する(読み手)?;
+    違反一覧.extend(unregistered_key::登録の無い鍵を探す(読み手, &登録済みの文言一覧(), &台帳に載る全ファイル())?);
     Ok(違反一覧)
 }
 
 /// 台帳が登録した文言が、並べたファイルのすべてに文字列リテラルとして在るか。
-fn 登録した文言が両側に在るかを検査する() -> Result<Vec<違反>, 規約検査の破れ> {
+fn 登録した文言が両側に在るかを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
     let mut 違反一覧 = Vec::new();
     for 契約 in table::領域一覧.iter().copied().flatten() {
         for パス in 契約.現れるファイル一覧 {
-            let 内容 = std::fs::read_to_string(Path::new(パス)).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(Path::new(パス), 誤り))?;
+            let 内容 = 読み手.読む(Path::new(パス))?;
             if !文字列リテラルの中に現れるか(&内容, 契約.文言) {
                 違反一覧.push(違反::ファイル単位(
                     PathBuf::from(*パス),
