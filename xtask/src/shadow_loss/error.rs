@@ -11,7 +11,7 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use super::argument_error::影の欠落計器の引数の破れ;
 use crate::acceptance::{判定の破れ, 検収エラー};
@@ -22,9 +22,9 @@ pub(super) enum 影の欠落計器のエラー {
     判定が破れた(判定の破れ),
     引数が破れた(影の欠落計器の引数の破れ),
     検証用アセットを生成できなかった,
-    前の実行の差分画像を消せなかった { パス: PathBuf, 誤り: std::io::Error }, // 残ったままだと、書き出しに至らなかった実行の裁定材料に見える
-    差分画像を書けなかった { パス: PathBuf, 誤り: std::io::Error },
-    差分画像の寸法を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    前の実行の差分画像を消せなかった { パス: 絶対ファイルパス, 誤り: std::io::Error }, // 残ったままだと、書き出しに至らなかった実行の裁定材料に見える
+    差分画像を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
+    差分画像の寸法を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
 }
 
 impl std::error::Error for 影の欠落計器のエラー {}

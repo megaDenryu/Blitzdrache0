@@ -6,7 +6,7 @@
 //! 拡大すると量子化の段差が補間に埋もれる。道具をImageMagickに揃えるのは`raw_png`と同じ理由である。
 //! 参照: `xtask/src/temporal_visual/crop.rs`(同じ様式の先例)
 
-use std::path::{Path, PathBuf};
+use blitz_file::絶対ファイルパス;
 use std::process::Command;
 
 use super::error::ブロック圧縮の検収エラー;
@@ -31,18 +31,20 @@ pub(super) fn 区画が絵に収まるか確かめる(幅: usize, 高さ: usize)
     切り取る区画の下端.上限を課す(起点縦 + 区画の縦, 高さ)
 }
 
-pub(super) fn ヘルメットの区画を切り取って拡大する(元の絵: &Path, 出力先: &Path) -> Result<PathBuf, ブロック圧縮の検収エラー> {
+pub(super) fn ヘルメットの区画を切り取って拡大する(元の絵: &絶対ファイルパス, 出力先: &絶対ファイルパス) -> Result<絶対ファイルパス, ブロック圧縮の検収エラー> {
     let 区画 = format!("{区画の横}x{区画の縦}+{起点横}+{起点縦}");
     let 状態 = Command::new("magick")
-        .arg(元の絵)
+        .arg(元の絵.外部の道具へ渡すパス())
         .args(["-crop", &区画, "+repage"])
         .args(["-filter", "point", "-resize", &format!("{拡大率}%")])
-        .arg(出力先)
+        .arg(出力先.外部の道具へ渡すパス())
         .status()
         .map_err(|誤り| ブロック圧縮の検収エラー::区画を拡大する道具を起こせなかった { 誤り })?;
     if !状態.success() {
         return Err(ブロック圧縮の検収エラー::区画を拡大する道具が失敗して終わった { 終了状態: 状態.to_string() });
     }
-    let 絶対パス = std::fs::canonicalize(出力先);
-    絶対パス.map_err(|誤り| ブロック圧縮の検収エラー::拡大した絵の絶対パスを取れなかった { パス: 出力先.to_path_buf(), 誤り })
+    if !出力先.在るか() {
+        return Err(ブロック圧縮の検収エラー::拡大した絵が書かれていない { パス: 出力先.clone() });
+    }
+    Ok(出力先.clone())
 }
