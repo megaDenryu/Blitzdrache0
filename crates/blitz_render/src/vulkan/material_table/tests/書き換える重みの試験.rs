@@ -16,7 +16,7 @@ use crate::vulkan::material_table::generation_build::資源表世代を構築す
 use crate::vulkan::material_table::generation_id::資源表世代ID;
 use crate::vulkan::material_table::registration::材質登録簿;
 use crate::vulkan::material_table::texture_role::材質テクスチャ役割;
-use crate::vulkan::texture::縮小段の持ち方;
+use crate::vulkan::texture::縮小段の有無;
 
 use super::fixture::検査用供給元;
 use super::material_fixture::余裕のあるレイアウト容量;
@@ -57,8 +57,8 @@ fn 宣言した描画対象の重みだけが共有から外れて原寸の1段�
     let 重みの指定: Vec<_> = 材質一覧.iter().map(|材質| 材質.役割の指定(材質テクスチャ役割::地表の層の重み).unwrap()).collect();
     assert_ne!(重みの指定[0].画像id(), 重みの指定[1].画像id(), "宣言した重みは中身が同じでも別の画像になる");
     assert_eq!(重みの指定[1].画像id(), 重みの指定[2].画像id(), "宣言していない重みは今までどおり中身で重複除去される");
-    assert_eq!(重みの指定[0].縮小段の持ち方(), 縮小段の持ち方::原寸の1段だけ);
-    assert_eq!(重みの指定[1].縮小段の持ち方(), 縮小段の持ち方::全段を揃える);
+    assert_eq!(重みの指定[0].縮小段の有無(), 縮小段の有無::原寸の1段だけ);
+    assert_eq!(重みの指定[1].縮小段の有無(), 縮小段の有無::全段を揃える);
 }
 
 #[test]

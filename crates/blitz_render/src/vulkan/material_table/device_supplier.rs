@@ -9,7 +9,7 @@ mod generation_binding;
 
 use crate::error::レンダラーエラー;
 use crate::texture_material::テクスチャ素材;
-use crate::vulkan::texture::{テクスチャ, 縮小段の持ち方};
+use crate::vulkan::texture::{テクスチャ, 縮小段の有無};
 
 use super::generation_record::世代内材質レコード;
 use super::resource_table::材質資源の作業環境;
@@ -31,7 +31,7 @@ impl 常駐テクスチャ供給元 for デバイス常駐供給元<'_> {
     type 常駐画像 = テクスチャ;
     type 世代付属資源 = 世代束縛資源;
 
-    fn 常駐させる(&mut self, 素材: &テクスチャ素材, 持ち方: 縮小段の持ち方) -> Result<テクスチャ, レンダラーエラー> {
+    fn 常駐させる(&mut self, 素材: &テクスチャ素材, 持ち方: 縮小段の有無) -> Result<テクスチャ, レンダラーエラー> {
         テクスチャ::生成する(self.環境.転送係, self.環境.問い合わせ, 素材, 持ち方)
     }
 

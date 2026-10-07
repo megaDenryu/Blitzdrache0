@@ -7,7 +7,7 @@
 
 use crate::error::レンダラーエラー;
 use crate::texture_material::テクスチャ素材;
-use crate::vulkan::texture::縮小段の持ち方;
+use crate::vulkan::texture::縮小段の有無;
 
 use super::generation_record::世代内材質レコード;
 
@@ -16,7 +16,7 @@ pub(crate) trait 常駐テクスチャ供給元 {
     /// 世代1つぶんの、画像とレコード列を束ねた束縛先。材質のセットと材質レコードのストレージバッファがこれに当たる。
     type 世代付属資源;
 
-    fn 常駐させる(&mut self, 素材: &テクスチャ素材, 持ち方: 縮小段の持ち方) -> Result<Self::常駐画像, レンダラーエラー>;
+    fn 常駐させる(&mut self, 素材: &テクスチャ素材, 持ち方: 縮小段の有無) -> Result<Self::常駐画像, レンダラーエラー>;
 
     /// 画像を積み終えレコード列が確定した後に1度だけ呼び、その世代を束縛できる状態にする。
     /// 前提: `画像集合`の並びはテクスチャスロットの番号順である。

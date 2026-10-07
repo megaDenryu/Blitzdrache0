@@ -44,7 +44,7 @@ pub(super) struct 描画段階資源 {
     合成深度の注入: Option<vulkan::depth_injection::合成深度の注入一式>,            // 検収が合成深度を据えた実行だけ`Some`
     クラスタ選別: vulkan::cluster_light_assignment::クラスタ選別一式,               // クラスタの選別のコンピュートと、その生成側のセット
     点光源の影: vulkan::pipeline::点光源の影のパイプライン,                         // 点光源の影の面ごとの記録パイプライン
-    重ね描き: Option<vulkan::重ね描き::重ね描きの資源一式>,                         // フレーム構成に重ね描きの処理位置があるときだけ`Some`
+    重ね描き: Option<vulkan::重ね描き::重ね描きの資源>,                             // フレーム構成に重ね描きの処理位置があるときだけ`Some`
 }
 
 impl 描画段階資源 {

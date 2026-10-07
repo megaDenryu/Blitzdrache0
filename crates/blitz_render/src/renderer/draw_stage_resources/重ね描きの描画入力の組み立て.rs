@@ -7,13 +7,13 @@
 use super::描画段階資源;
 use crate::error::{レンダラーエラー, 重ね描きエラー};
 use crate::frame_input::重ね描きの線と面;
-use crate::vulkan::重ね描き::{重ね描きの描画の材料, 重ね描き描画入力};
+use crate::vulkan::重ね描き::{重ね描きの1フレームの入力, 重ね描き描画入力};
 
 impl 描画段階資源 {
     /// そのフレームの線と三角形を写し、重ね描きのパスが記録に使う値を返す。何も渡さないフレームは`None`を返す。
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
     pub(in crate::renderer) fn 重ね描き描画入力を作る(
-        &mut self, device: &ash::Device, 線と面: &重ね描きの線と面<'_>, 材料: 重ね描きの描画の材料
+        &mut self, device: &ash::Device, 線と面: &重ね描きの線と面<'_>, 材料: 重ね描きの1フレームの入力
     ) -> Result<Option<重ね描き描画入力>, レンダラーエラー> {
         if 線と面.何も描かないか() {
             return Ok(None);

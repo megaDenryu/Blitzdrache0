@@ -13,10 +13,10 @@ mod mip_chain;
 pub(crate) mod table_sampler;
 mod upload;
 mod view;
-#[path = "縮小段の持ち方の定義.rs"]
-mod 縮小段の持ち方の定義;
+#[path = "縮小段の有無の定義.rs"]
+mod 縮小段の有無の定義;
 
-pub(crate) use 縮小段の持ち方の定義::縮小段の持ち方;
+pub(crate) use 縮小段の有無の定義::縮小段の有無;
 
 use ash::vk;
 
@@ -33,7 +33,7 @@ pub(crate) struct テクスチャ {
 }
 
 impl テクスチャ {
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 持ち方: 縮小段の持ち方) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 持ち方: 縮小段の有無) -> Result<Self, レンダラーエラー> {
         create::テクスチャを生成する(転送係, 問い合わせ, 素材, 持ち方)
     }
 

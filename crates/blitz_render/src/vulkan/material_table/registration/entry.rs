@@ -9,7 +9,7 @@ use crate::vulkan::material_table::material_id::大域材質ID;
 use crate::vulkan::material_table::pack_input::梱包対象材質;
 use crate::vulkan::material_table::texture_id::テクスチャID;
 
-use super::held_material::{テクスチャの書き換え方, 保持材質};
+use super::held_material::{テクスチャの書き換えの頻度, 保持材質};
 use super::minting::安定IDの発番;
 
 /// 1つの描画対象が持つ材質の、材質スロット素材一覧と同じ並びの大域材質ID。
@@ -28,9 +28,9 @@ impl 束の保持材質 {
             .map(|(添字, 描画対象)| {
                 let 宣言してあるか = 書き換える重みの宣言一覧.iter().any(|宣言| 宣言.描画対象の添字().並び順を返す() == 添字);
                 let 重みの書き換え方 = if 宣言してあるか {
-                    テクスチャの書き換え方::毎フレーム書き換える
+                    テクスチャの書き換えの頻度::毎フレーム書き換える
                 } else {
-                    テクスチャの書き換え方::読込時のまま
+                    テクスチャの書き換えの頻度::読込時のまま
                 };
                 描画対象
                     .材質スロット素材一覧()
