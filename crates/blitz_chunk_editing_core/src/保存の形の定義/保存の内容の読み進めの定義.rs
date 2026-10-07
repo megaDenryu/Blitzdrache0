@@ -32,4 +32,9 @@ impl<'内容> 保存の内容の読み進め<'内容> {
     pub(super) fn 読み終えたか(&self) -> bool {
         self.残り.is_empty()
     }
+
+    // まだ読んでいない残りのバイト数。
+    pub(super) fn 残りの長さ(&self) -> usize {
+        self.残り.len()
+    }
 }
