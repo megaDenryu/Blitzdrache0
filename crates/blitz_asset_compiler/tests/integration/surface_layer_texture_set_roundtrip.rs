@@ -2,14 +2,12 @@
 //! `cargo xtask gen-source-assets`で生成済みのassets/surface_layer_textures/の4枚のタイルを読む。
 //!
 //! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして実行されるため、
-//! `CARGO_MANIFEST_DIR`からの相対パスでリポジトリルート直下のassets/を参照する。
+//! リポジトリのソースルートは作業ディレクトリでなく`試験の置き場`が導く。
 
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use std::path::PathBuf;
-
-use blitz_asset_compiler::{ソースルート, テクスチャ格納の方式, 地表層タイルの置き場, 地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
+use blitz_asset_compiler::{テクスチャ格納の方式, 地表層タイルの置き場, 地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
 use blitz_engine::surface_layer_textures::実行時形式から地表層テクスチャ集を読む;
 
 /// 生成器が書き出す4層の純色。`examples/generate_source_assets/surface_layer_tiles.rs`の写しであり、
@@ -17,8 +15,7 @@ use blitz_engine::surface_layer_textures::実行時形式から地表層テク�
 const 層ごとの純色: [[u8; 4]; 4] = [[60, 140, 60, 255], [130, 90, 50, 255], [140, 140, 140, 255], [200, 180, 110, 255]];
 
 fn タイルの置き場を作る() -> 地表層タイルの置き場 {
-    let ソースルート = ソースルート::生成する(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets"));
-    地表層タイルの置き場::ソースルートの下に作る(&ソースルート)
+    地表層タイルの置き場::ソースルートの下に作る(&crate::試験の置き場::リポジトリのソースルート())
 }
 
 fn 焼く(層割当: &地表材質の層割当) -> Result<Vec<u8>, String> {

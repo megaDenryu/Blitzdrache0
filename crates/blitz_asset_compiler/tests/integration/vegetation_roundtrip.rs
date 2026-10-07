@@ -1,28 +1,21 @@
 //! 植生の原型glTF→コンパイル→実行時形式の往復テスト: `cargo xtask gen-source-assets`で生成済みの
 //! assets/vegetation_world/ を実際に読み、同一入力から同一バイト列が出ることと、焼いた群の構造を検証する。
 //!
-//! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして
-//! 実行される（リポジトリルートではない）ため、`CARGO_MANIFEST_DIR`からの相対パスで
-//! リポジトリルート直下のassets/を参照する。
+//! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして実行されるため、
+//! リポジトリのソースルートは作業ディレクトリでなく`試験の置き場`が導く。
 
-use std::path::PathBuf;
-
-use blitz_asset_compiler::{ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
-use blitz_engine::{アセットID, カタログ, チャンク座標, 実行時形式からシーンを読む, 描画形状};
+use blitz_asset_compiler::{コンパイル時カタログ, 世界に置くソース, 宣言したソース, ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
+use blitz_engine::{アセットID, チャンク座標, 実行時形式からシーンを読む, 描画形状};
 
 const 個体数: usize = 64;
 const 原型の頂点数: usize = 24;
 
-fn リポジトリルートからのパス(相対パス: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").join(相対パス)
-}
-
-fn カタログを作る() -> (カタログ, アセットID) {
+fn カタログを作る() -> (コンパイル時カタログ, アセットID) {
     let Ok(id) = アセットID::生成する("vegetation_chunk") else {
         panic!("検証用アセットIDを生成できなかった");
     };
-    let mut カタログ = カタログ::空を作る();
-    カタログ.登録する(id.clone(), リポジトリルートからのパス("assets/vegetation_world/archetype.gltf"));
+    let mut カタログ = コンパイル時カタログ::空を作る();
+    カタログ.登録する(id.clone(), crate::試験の置き場::リポジトリの宣言したソース(宣言したソース::世界に置く(世界に置くソース::植生の原型)));
     (カタログ, id)
 }
 

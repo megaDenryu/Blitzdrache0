@@ -29,3 +29,5 @@ mod smoke_asset_roundtrip;
 mod surface_layer_texture_set_catalog_lookup;
 mod surface_layer_texture_set_roundtrip;
 mod vegetation_roundtrip;
+#[path = "試験の置き場.rs"]
+mod 試験の置き場;
