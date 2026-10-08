@@ -15,6 +15,8 @@ mod height_grid_file;
 mod runtime_output_root;
 mod source_root;
 mod world_extent;
+#[path = "asset_layout/アセットの書き出し先の定義.rs"]
+mod アセットの書き出し先の定義;
 #[cfg(test)]
 #[path = "asset_layout/実行時形式の出力ルートの書き出しの試験.rs"]
 mod 実行時形式の出力ルートの書き出しの試験;
@@ -26,3 +28,4 @@ pub use height_grid_file::高さ格子のファイル;
 pub use runtime_output_root::実行時形式の出力ルート;
 pub use source_root::{ソースルート, チャンク目録ソースの置き場};
 pub use world_extent::{世界の広がり, 世界の広がりエラー};
+pub(crate) use アセットの書き出し先の定義::アセットの書き出し先;

@@ -19,7 +19,7 @@ impl 実行時形式の出力ルート {
     pub fn 現行対象外を削除する(&self, id一覧: &[アセットID]) -> Result<(), アセット配置エラー> {
         let mut 残すファイル: Vec<絶対ファイルパス> = vec![self.パス.カタログ().clone(), self.パス.チャンク目録().clone(), self.パス.生成台帳().clone()];
         for id in id一覧 {
-            残すファイル.push(self.アセットのファイル(id)?);
+            残すファイル.push(self.アセットの書き出し先(id)?.ファイル().clone());
         }
         self.直下の項目のうち次を消す(|項目| !matches!(項目, ディレクトリの中の項目::ファイル(ファイル) if 残すファイル.contains(ファイル)))
     }
