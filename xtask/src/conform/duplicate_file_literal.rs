@@ -80,7 +80,7 @@ fn ファイル内の出現を集める(内容: &str) -> Vec<(String, usize, boo
         .iter()
         .enumerate()
         .filter(|(_, 断片)| 断片.区分 == source_lexing::字句の区分::文字列リテラル)
-        .filter(|(_, 断片)| !test_item_skip::範囲の中の行か(&試験の範囲一覧, 断片.開始行) && extract::拡張子を含むか(&断片.中身))
+        .filter(|(_, 断片)| !test_item_skip::範囲の中の行か(&試験の範囲一覧, 断片.開始行) && extract::特定のファイルを指すか(&断片.中身))
         .map(|(添字, 断片)| {
             let 属性の値 = モジュールのファイルを指す属性::属性の値か(&断片一覧, 添字).then(|| 断片.中身.clone());
             (extract::ファイル名の部分(&断片.中身), 断片.開始行, include_bytes_argument::区間の中か(&取り込みの区間一覧, 断片.開始位置), 属性の値)
