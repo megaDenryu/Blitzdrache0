@@ -22,6 +22,9 @@ impl crate::道具の操作の表示 for 何も置かない道具 {
     fn 操作を受け付けるか(&self, _操作: 道具へ渡す操作) -> bool {
         true
     }
+    fn シーンビューを映しているか(&self) -> bool {
+        true
+    }
 }
 
 impl 道具のパネル for 何も置かない道具 {
