@@ -7,11 +7,11 @@ use super::super::検収の入口の定義::検収の入口;
 use super::super::照合のエラーの定義::描画の出力の照合のエラー;
 use super::{ファイルの行の見出し語, 入口の行の見出し語, 報告の行の見出し語, 書式の宣言};
 use blitz_asset_compiler::内容ハッシュ;
+use blitz_file::絶対ファイルパス;
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
 pub(super) struct 基準の表の読み取り<'パス> {
-    パス: &'パス Path,
+    パス: &'パス 絶対ファイルパス,
 }
 
 struct 表の行<'本文> {
@@ -27,7 +27,7 @@ struct 入口の区画<'本文> {
 }
 
 impl<'パス> 基準の表の読み取り<'パス> {
-    pub(super) fn ファイルを指して作る(パス: &'パス Path) -> Self {
+    pub(super) fn ファイルを指して作る(パス: &'パス 絶対ファイルパス) -> Self {
         Self { パス }
     }
     pub(super) fn 本文を読む(&self, 本文: &str) -> Result<基準の表, 描画の出力の照合のエラー> {
@@ -86,6 +86,6 @@ impl<'パス> 基準の表の読み取り<'パス> {
     }
 
     fn 書式の破れ(&self, 行番号: usize) -> 描画の出力の照合のエラー {
-        描画の出力の照合のエラー::表の書式が違う { パス: self.パス.to_path_buf(), 行番号 }
+        描画の出力の照合のエラー::表の書式が違う { パス: self.パス.clone(), 行番号 }
     }
 }

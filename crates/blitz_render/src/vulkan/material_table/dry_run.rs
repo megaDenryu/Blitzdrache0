@@ -7,6 +7,7 @@
 
 use crate::error::レンダラーエラー;
 use crate::texture_material::テクスチャ素材;
+use crate::vulkan::texture::縮小段の有無;
 
 use super::generation_record::世代内材質レコード;
 use super::supplier::常駐テクスチャ供給元;
@@ -18,7 +19,7 @@ impl 常駐テクスチャ供給元 for 検査専用供給元 {
     type 常駐画像 = ();
     type 世代付属資源 = ();
 
-    fn 常駐させる(&mut self, _素材: &テクスチャ素材) -> Result<(), レンダラーエラー> {
+    fn 常駐させる(&mut self, _素材: &テクスチャ素材, _縮小段の有無: 縮小段の有無) -> Result<(), レンダラーエラー> {
         Ok(())
     }
 

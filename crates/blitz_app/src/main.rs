@@ -16,6 +16,10 @@ mod reports;
 mod runtime_assets;
 mod smoke;
 mod world_execution;
+#[path = "ゲームの既定の置き場の定義.rs"]
+mod ゲームの既定の置き場の定義;
+#[path = "チェックアウトのパスの宣言.rs"]
+mod チェックアウトのパスの宣言;
 
 use std::process::ExitCode;
 

@@ -4,7 +4,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use std::path::{Path, PathBuf};
+use blitz_file::絶対ディレクトリパス;
 
 use super::エディターチャンクソース;
 use crate::surface_material::weights::地表材質の重み格子を格納する;
@@ -13,21 +13,18 @@ use blitz_terrain_bake::{地表材質の重み格子, 地表材質の重み格�
 pub(super) const 一辺の標本数: u32 = 3;
 
 /// 検査ごとに別の場所へ書くのは、同じ名前のファイルを並行実行の検査どうしが上書きし合わないためである。
-pub(super) fn 検査の置き場を用意する(名前: &str) -> PathBuf {
-    let 置き場 = std::env::temp_dir().join("blitzdrache0_editor_chunk_source").join(名前);
-    std::fs::remove_dir_all(&置き場).ok();
-    std::fs::create_dir_all(&置き場).unwrap();
-    置き場
+pub(super) fn 検査の置き場を用意する(名前: &str) -> 絶対ディレクトリパス {
+    crate::試験の置き場::作り直す(&format!("editor_chunk_source_{名前}"))
 }
 
-pub(super) fn 高さ格子を置く(置き場: &Path) {
+pub(super) fn 高さ格子を置く(置き場: &絶対ディレクトリパス) {
     let 諸元 = blitz_terrain_bake::高さ格子諸元::生成する(2, 1, 4.0).unwrap();
     let 標本数 = usize::try_from(諸元.標本数()).unwrap();
     let 格子 = blitz_terrain_bake::高さ格子::生成する(諸元, vec![0.0; 標本数]).unwrap();
-    std::fs::write(置き場.join("地形.heightgrid"), crate::height_grid::高さ格子を格納する(&格子)).unwrap();
+    crate::試験の置き場::直下のファイル(置き場, "地形.heightgrid").一時ファイル経由で書き込む(&crate::height_grid::高さ格子を格納する(&格子)).unwrap();
 }
 
-pub(super) fn 重み格子を置く(置き場: &Path) {
+pub(super) fn 重み格子を置く(置き場: &絶対ディレクトリパス) {
     let 諸元 = 地表材質の重み格子諸元::生成する(一辺の標本数).unwrap();
     let 標本数 = usize::try_from(一辺の標本数 * 一辺の標本数).unwrap();
     let mut 重み一覧 = Vec::new();
@@ -35,7 +32,7 @@ pub(super) fn 重み格子を置く(置き場: &Path) {
         重み一覧.extend_from_slice(&[0, 0, 255, 0]);
     }
     let 格子 = 地表材質の重み格子::生成する(諸元, 重み一覧).unwrap();
-    std::fs::write(置き場.join("材質.surfaceweights"), 地表材質の重み格子を格納する(&格子)).unwrap();
+    crate::試験の置き場::直下のファイル(置き場, "材質.surfaceweights").一時ファイル経由で書き込む(&地表材質の重み格子を格納する(&格子)).unwrap();
 }
 
 pub(super) fn ソースを置いて読む(名前: &str, 本文: &str, 重みを置くか: bool) -> エディターチャンクソース {
@@ -44,8 +41,8 @@ pub(super) fn ソースを置いて読む(名前: &str, 本文: &str, 重みを�
     if 重みを置くか {
         重み格子を置く(&置き場);
     }
-    let ソースパス = 置き場.join("チャンク.json");
-    std::fs::write(&ソースパス, 本文).unwrap();
+    let ソースパス = crate::試験の置き場::直下のファイル(&置き場, "チャンク.json");
+    ソースパス.一時ファイル経由で書き込む(本文.as_bytes()).unwrap();
     エディターチャンクソース::ファイルから読む(&ソースパス).unwrap()
 }
 
@@ -68,15 +65,17 @@ fn 形式版2は隣の重み格子を読む() {
 #[test]
 fn 対応しない形式版は型付きエラーで拒む() {
     let 置き場 = 検査の置き場を用意する("version_unknown");
-    let ソースパス = 置き場.join("チャンク.json");
-    std::fs::write(&ソースパス, r#"{"形式版":99,"高さ格子":"地形.heightgrid","建物配置一覧":[]}"#).unwrap();
+    let ソースパス = crate::試験の置き場::直下のファイル(&置き場, "チャンク.json");
+    ソースパス.一時ファイル経由で書き込む(r#"{"形式版":99,"高さ格子":"地形.heightgrid","建物配置一覧":[]}"#.as_bytes()).unwrap();
     assert!(エディターチャンクソース::ファイルから読む(&ソースパス).is_err());
 }
 
 #[test]
 fn 素材の相対パスが置き場の外を指すと拒む() {
     let 置き場 = 検査の置き場を用意する("version2_escape");
-    let ソースパス = 置き場.join("チャンク.json");
-    std::fs::write(&ソースパス, r#"{"形式版":2,"高さ格子":"地形.heightgrid","地表材質の重み格子":"../外.surfaceweights","建物配置一覧":[]}"#).unwrap();
+    let ソースパス = crate::試験の置き場::直下のファイル(&置き場, "チャンク.json");
+    ソースパス
+        .一時ファイル経由で書き込む(r#"{"形式版":2,"高さ格子":"地形.heightgrid","地表材質の重み格子":"../外.surfaceweights","建物配置一覧":[]}"#.as_bytes())
+        .unwrap();
     assert!(エディターチャンクソース::ファイルから読む(&ソースパス).is_err());
 }

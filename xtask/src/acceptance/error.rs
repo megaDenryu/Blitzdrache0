@@ -15,7 +15,7 @@ mod ratio_break;
 mod readback_break;
 mod report_read_break;
 
-use std::path::PathBuf;
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 pub use judgment_break::{判定の破れ, 判定の破れの種類};
 pub use ratio_break::割合の破れ;
@@ -27,7 +27,7 @@ use crate::raw_png::目視用の絵への変換の破れ;
 
 #[derive(Debug)]
 pub enum 検収エラー {
-    出力ディレクトリを作れなかった { パス: PathBuf, 誤り: std::io::Error },
+    出力ディレクトリを作れなかった { パス: 絶対ディレクトリパス, 誤り: std::io::Error },
     アプリを起こせなかった { 実行名: 検収の実行名, 起こし方: &'static str, 誤り: std::io::Error },
     アプリが失敗して終わった { 実行名: 検収の実行名, 終了状態: String },
     検証層の指摘が残った { 実行名: 検収の実行名, 件数: u64 },
@@ -39,7 +39,7 @@ pub enum 検収エラー {
     検収の実行名が空である,
     検収の実行名が使えない文字を含む { 名前: String, 文字: char },
     検収の実行名が予約された装置の名前である { 名前: String },
-    目視用の絵へ変換できなかった { 書き出し先: PathBuf, 破れ: 目視用の絵への変換の破れ }, // 生バイト列をPNGへ写す段の破れ
+    目視用の絵へ変換できなかった { 書き出し先: 絶対ファイルパス, 破れ: 目視用の絵への変換の破れ }, // 生バイト列をPNGへ写す段の破れ
 }
 
 impl std::error::Error for 検収エラー {}

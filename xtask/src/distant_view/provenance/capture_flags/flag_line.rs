@@ -4,21 +4,22 @@
 //! パスを本文と一緒に持つのは、欄が読めなかったときに「どのファイルを採り直せばよいか」を破れが名指すためである。
 //! 本文だけを自由関数へ配ると、破れの文面がどの採取の話なのかを言えなくなる。
 
-use std::path::{Path, PathBuf};
+use blitz_file::絶対ファイルパス;
 
 use super::on_off::入切の文字列を読む;
 use super::旗の行の前置き;
 use crate::distant_view::error::採取の読み取りの破れ;
+use crate::verify::遠景の検収のパス;
 
 pub(super) struct 採取の旗の行 {
-    パス: PathBuf,
+    パス: 絶対ファイルパス,
     本文: String,
 }
 
 impl 採取の旗の行 {
-    pub(super) fn 由来ファイルから読み出す(置き場: &Path, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
-        let パス = 置き場.join(format!("{名前}.txt"));
-        let 内容 = std::fs::read_to_string(&パス).map_err(|誤り| 採取の読み取りの破れ::ファイルを読めなかった { パス: パス.clone(), 誤り })?;
+    pub(super) fn 由来ファイルから読み出す(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
+        let パス = 置き場.由来(&名前.to_string()).map_err(|理由| 採取の読み取りの破れ::名前をファイル名にできない { 名前: 名前.to_string(), 理由 })?;
+        let 内容 = パス.文字列として読む().map_err(|誤り| 採取の読み取りの破れ::ファイルを読めなかった { パス: パス.clone(), 誤り })?;
         let 本文 = 内容
             .lines()
             .find_map(|行| 行.strip_prefix(旗の行の前置き))

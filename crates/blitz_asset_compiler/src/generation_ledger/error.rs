@@ -9,12 +9,8 @@ use thiserror::Error;
 pub enum 生成台帳エラー {
     #[error("{}を読めない: {事由}", パス.display())]
     ファイルの読み取りに失敗した { パス: PathBuf, 事由: String },
-    #[error("{}へ書き出せない: {事由}", パス.display())]
-    ファイルの書き出しに失敗した { パス: PathBuf, 事由: String },
-    #[error("{}を作れない: {事由}", パス.display())]
-    ディレクトリを作れなかった { パス: PathBuf, 事由: String },
-    #[error("{}を削除できない: {事由}", パス.display())]
-    出力の削除に失敗した { パス: PathBuf, 事由: String },
+    #[error("{ファイル}へ書き出せない: {事由}")]
+    ファイルの書き出しに失敗した { ファイル: blitz_file::絶対ファイルパス, 事由: String },
     #[error("実行中の生成器の実行ファイルの場所が分からない: {0}")]
     生成器の実行ファイルを特定できない(String),
     #[error("生成台帳の形式宣言が違う: {0}")]

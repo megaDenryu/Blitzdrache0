@@ -13,13 +13,13 @@
 use super::super::catalog::アセット定義;
 use super::super::source_kind::{ソース種別, 固定物の据え付け宣言};
 use super::definition_kind::ソース専用定義;
-use crate::ソースアセットの相対パス;
+use crate::{世界に置くソース, 宣言したソース};
 
 /// 影付きの1件目の灯の傍らに立てる、細く高い角柱の原型を指す安定ID。実行時形式は焼かず、地面のチャンクが素材として読むだけである。
-const 細く高い角柱: (&str, ソースアセットの相対パス) = ("night_lights_tall_pillar", ソースアセットの相対パス::生成する("night_lights_world/tall_pillar.gltf"));
+const 細く高い角柱: (&str, 宣言したソース) = ("night_lights_tall_pillar", 宣言したソース::世界に置く(世界に置くソース::夜の高い柱));
 
 /// 影付きの2件目の灯の傍らに立てる、幅広く低い壁の原型を指す安定ID。
-const 幅広く低い壁: (&str, ソースアセットの相対パス) = ("night_lights_wide_wall", ソースアセットの相対パス::生成する("night_lights_world/wide_wall.gltf"));
+const 幅広く低い壁: (&str, 宣言したソース) = ("night_lights_wide_wall", 宣言したソース::世界に置く(世界に置くソース::夜の広い壁));
 
 /// 遮蔽物を据える大域の水平位置。整数のメートルでしか据えられないため、灯の東西位置(46.25と53.75)を挟む46と54へ置く。
 /// 南北は灯の46.25からカメラ側へ2.75メートル離した49である。

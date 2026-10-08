@@ -13,7 +13,7 @@ use std::collections::HashSet;
 use super::super::scene::bytes::読取位置;
 use super::super::アセット実行時形式エラー;
 use super::bytes;
-use crate::asset::{asset_metadata::アセットメタデータ, catalog::カタログ, 高さ場の標本数};
+use crate::asset::{asset_metadata::アセットメタデータ, catalog::ファイルに書くカタログ, 高さ場の標本数};
 
 /// 版2の容量メタデータ。テクスチャの欄が展開済みで数えた値である点だけが最新版と違う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -40,11 +40,11 @@ impl メタデータV2 {
 /// 版2の項目1件の最小バイト数。メタデータ以外の最小長へu64を4つ足した値である。
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 32;
 
-pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ, アセット実行時形式エラー> {
+pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセット実行時形式エラー> {
     let mut 入力 = 読取位置::生成する(内容);
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
-    let mut カタログ = カタログ::空を作る();
+    let mut カタログ = ファイルに書くカタログ::空を作る();
     for _ in 0..項目数 {
         let (id文字列, id, 実行時パス, 依存一覧) = bytes::項目本体を読む(&mut 入力)?;
         if !id一覧.insert(id文字列) {

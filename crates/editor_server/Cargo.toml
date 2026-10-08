@@ -10,7 +10,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 # 一時ファイル経由の書き込みの正本。保管庫の保存と世界ソースの書き出しが同じ書き込みを使う
-blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
+blitz_file = { path = "../blitz_file" }
 axum = { workspace = true }
 tokio = { workspace = true }
 tower = { workspace = true }

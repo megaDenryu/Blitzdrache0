@@ -1,0 +1,48 @@
+//! ファイル名: ファイル1つの名前を表す値。最後の点より前の本体はディレクトリ名と同じ規則に従い、最後の点より後の拡張子は空でない。
+//!
+//! 本体と拡張子を別のフィールドへ分けず1つの文字列で持つのは、ディスク上の名前が1つの文字列であり、分けて持つと組み直す箇所が増えるためである。
+//! 本体と拡張子の規則は作るときに確かめ終えている。
+
+use std::borrow::Cow;
+use std::fmt;
+
+use super::名前の字の検査;
+use super::名前を作れない理由の定義::名前を作れない理由;
+use super::拡張子の定義::拡張子;
+
+/// ファイル1つの名前。
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct ファイル名(Cow<'static, str>);
+
+impl ファイル名 {
+    /// 定数の名前から作る。名前が規則を破ると、定数の文脈ではコンパイルが止まる。
+    ///
+    /// 注意: 破れたときに `panic!` へ落ちるのは、この口がコンパイル時の定数にしか使われず、破れが到達したらプログラムのバグだからである。
+    pub const fn 生成する(名前: &'static str) -> Self {
+        match 名前の字の検査::ファイル名として確かめる(名前) {
+            Ok(()) => Self(Cow::Borrowed(名前)),
+            Err(理由) => panic!("{}", 理由.説明()),
+        }
+    }
+
+    /// 実行時に決まった名前から作る。規則を破れば作れない理由を返す。
+    pub fn 確かめて作る(名前: String) -> Result<Self, 名前を作れない理由> {
+        名前の字の検査::ファイル名として確かめる(&名前)?;
+        Ok(Self(Cow::Owned(名前)))
+    }
+
+    /// 最後の点より後ろがこの拡張子か。
+    pub fn 拡張子を持つか(&self, 期待する拡張子: 拡張子) -> bool {
+        self.0.rsplit_once('.').is_some_and(|(_, 後ろ)| 後ろ == 期待する拡張子.文字列())
+    }
+
+    pub(crate) fn 文字列(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for ファイル名 {
+    fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
+        フォーマッタ.write_str(&self.0)
+    }
+}

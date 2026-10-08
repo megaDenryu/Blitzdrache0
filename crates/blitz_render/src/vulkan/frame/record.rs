@@ -32,6 +32,8 @@ mod tonemap_pass;
 mod ui_pass;
 #[path = "record/uiだけのフレームのグラフ.rs"]
 mod uiだけのフレームのグラフ;
+#[path = "record/重ね描きのパス.rs"]
+mod 重ね描きのパス;
 
 pub(crate) use cloth_passes::一刻みのパス数 as 布シミュレーションの一刻みのパス数;
 pub(crate) use uiだけのフレームのグラフ::UIだけのフレームの記録の材料;

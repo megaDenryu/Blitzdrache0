@@ -10,8 +10,8 @@ use crate::common::{初期の格子のjson, 試験の建物定義の識別子, �
 use editor_server::建物の格子;
 
 fn 書き込めないカタログのファイルを構える(一時: &crate::common::一時プロジェクト) -> blitz_asset_compiler::建物外形カタログのファイル {
-    let ファイル = blitz_asset_compiler::建物外形カタログのファイル::リポジトリルートから生成する(一時.リポジトリルート().パス());
-    std::fs::create_dir_all(ファイル.パス()).unwrap();
+    let ファイル = blitz_asset_compiler::建物外形カタログのファイル::リポジトリルートから生成する(一時.リポジトリルート().ディレクトリ());
+    std::fs::create_dir_all(ファイル.ファイル().外部の道具へ渡すパス()).unwrap();
     ファイル
 }
 

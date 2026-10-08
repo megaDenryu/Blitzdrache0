@@ -10,21 +10,17 @@
 
 use super::load::単精度へ開く;
 use super::圧縮前のHDR画像;
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::test_output_place::試験が書き出す置き場;
-use crate::verify::{検証の出力のファイル名, 検証の出力ルート};
-
-/// 境界の検査が書き出す絵のファイル名。
-const 検査のファイル名: 検証の出力のファイル名 = 検証の出力のファイル名::生成する("hdr_boundary_check.hdr32");
+use crate::acceptance::test_output_place::試験の出力の置き場を組み立てる;
 
 /// 幅2・高さ1の絵ちょうどの成分列。RGBAの4成分であるため1画素あたり4つである。
 fn 二画素ぶんの成分列() -> Vec<f32> {
     vec![0.0; 8]
 }
 
-fn 検査のパス() -> PathBuf {
-    検証の出力ルート::既定().置き場の中のファイル(試験が書き出す置き場, 検査のファイル名)
+fn 検査のパス() -> 絶対ファイルパス {
+    試験の出力の置き場を組み立てる().試験が書き出す置き場().hdr画像の境界の検査の絵().clone()
 }
 
 #[test]

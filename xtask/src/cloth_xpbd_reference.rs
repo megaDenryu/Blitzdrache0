@@ -17,17 +17,15 @@ mod gpu_time;
 mod judgment;
 mod parse;
 
-use std::path::Path;
+use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
 
 use error::布のXPBD参照比較の検収エラー;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
 use crate::vegetation_run;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("cloth_xpbd_reference");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("cloth_xpbd_reference_shaders");
 const シーン: 検収シーン名 = 検収シーン名::生成する("instance_all_culled");
 /// 突き合わせる刻み数。長い実行では単精度の演算順の差が力学で増幅されるため短くする(`xpbd-solver-bench`の比較の刻み数10と同じ桁)。
 const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::生成する(12);
@@ -35,7 +33,7 @@ const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::�
 const 計測のフレーム数: 描画フレーム数 = 描画フレーム数::生成する(120);
 const 共通の引数: [&str; 1] = ["--no-post"];
 pub fn 布のxpbd参照比較を確認する() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] cloth-xpbd-reference成功: {要約}");
             ExitCode::SUCCESS
@@ -47,12 +45,12 @@ pub fn 布のxpbd参照比較を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 布のXPBD参照比較の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 布のXPBD参照比較の検収エラー> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(布のXPBD参照比較の検収エラー::検証用アセットを生成できなかった);
     }
-    let 実行環境 = vegetation_run::植生世界の実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ))?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&検証の出力ルート::既定().名前が指す置き場(シェーダーコピー先)).map_err(布のXPBD参照比較の検収エラー::シェーダーの一時コピーを作れなかった)?;
+    let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().布の拘束の基準解の検収().このディレクトリ().clone())?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().布の拘束の基準解の検収のシェーダー().このディレクトリ()).map_err(布のXPBD参照比較の検収エラー::シェーダーの一時コピーを作れなかった)?;
 
     let mut 要約 = Vec::new();
     for (名前, 引数) in conditions::参照比較の条件一覧 {
@@ -68,7 +66,9 @@ fn 検収する() -> Result<String, 布のXPBD参照比較の検収エラー> {
     Ok(要約.join("。"))
 }
 
-fn 報告を採る(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &Path, フレーム数: 描画フレーム数, 追加引数: &[&str]) -> Result<検収の1回の実行, 布のXPBD参照比較の検収エラー> {
+fn 報告を採る(
+    実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, フレーム数: 描画フレーム数, 追加引数: &[&str]
+) -> Result<検収の1回の実行, 布のXPBD参照比較の検収エラー> {
     let mut 引数 = 共通の引数.to_vec();
     引数.extend_from_slice(追加引数);
     let 実行 = 実行環境.描いて読み戻す(検収の実行名::生成する(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(シーン, フレーム数, シェーダー入口, &引数))?;

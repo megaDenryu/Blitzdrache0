@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス;
 
 use super::{runtime_scene_tests::静的シーンを作る, アセットID, カタログ, シーンを実行時形式へ格納する, 実行時シーンのファイル};
 
@@ -8,11 +8,8 @@ fn カタログの実行時形式を読み生成物だけを監視対象にす�
     let Ok(バイト列) = シーンを実行時形式へ格納する(&期待) else {
         panic!("試験用シーンを実行時形式へ格納できなかった");
     };
-    let パス = PathBuf::from("target").join(format!("runtime_loader_test_{}.blitzasset", std::process::id()));
-    if let Err(誤り) = std::fs::create_dir_all("target") {
-        panic!("試験用ディレクトリを作れなかった: {誤り}");
-    }
-    if let Err(誤り) = std::fs::write(&パス, バイト列) {
+    let パス = 試験の一時ファイルのパス::osの一時ディレクトリから組み立てる().試験の生成物("runtime_loader_test");
+    if let Err(誤り) = パス.一時ファイル経由で書き込む(&バイト列) {
         panic!("試験用実行時アセットを書けなかった: {誤り}");
     }
     let Ok(id) = アセットID::生成する("runtime_loader_test") else {
@@ -24,10 +21,10 @@ fn カタログの実行時形式を読み生成物だけを監視対象にす�
         panic!("カタログへ登録した安定IDからファイルを作れなかった");
     };
     let 結果 = ファイル.読み込む();
-    let 削除結果 = std::fs::remove_file(&パス);
+    let 削除結果 = パス.消す();
     assert!(削除結果.is_ok(), "試験用実行時アセットを削除できなかった");
 
-    期待.参照ファイル一覧.push(パス);
+    期待.参照ファイル一覧.push(パス.外部の道具へ渡すパス().to_path_buf());
     assert_eq!(結果.map_err(|誤り| 誤り.to_string()), Ok(期待));
 }
 

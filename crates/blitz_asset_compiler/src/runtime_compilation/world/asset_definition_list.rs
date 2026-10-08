@@ -37,6 +37,6 @@ fn エディター由来の世界の一覧() -> Vec<アセット定義> {
     let 素材の識別一覧 = crate::runtime_compilation::building_outline_catalog::全建物の部品識別一覧()
         .into_iter()
         .chain(crate::runtime_compilation::vegetation_definition::全植生の原型識別一覧());
-    一覧.extend(素材の識別一覧.map(|識別| super::definition_kind::ソース専用定義(識別.安定id(), 識別.ソース相対パス())));
+    一覧.extend(素材の識別一覧.map(|識別| super::definition_kind::ソース専用定義(識別.安定id(), 識別.ソース())));
     一覧
 }

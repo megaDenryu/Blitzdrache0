@@ -7,6 +7,7 @@ use std::path::PathBuf;
 pub(crate) enum 掃除の破れ {
     ディレクトリを読めなかった { ディレクトリ: PathBuf, 誤り: std::io::Error },
     ディレクトリを消せなかった { ディレクトリ: PathBuf, 誤り: std::io::Error },
+    出力の木を決められなかった(blitz_file::ルートを作れない理由),
 }
 
 impl std::error::Error for 掃除の破れ {}
@@ -20,6 +21,7 @@ impl std::fmt::Display for 掃除の破れ {
             Self::ディレクトリを消せなかった { ディレクトリ, 誤り } => {
                 write!(書き手, "{}の削除に失敗した: {誤り}", ディレクトリ.display())
             }
+            Self::出力の木を決められなかった(理由) => write!(書き手, "いまのビルドが使っている出力の木を決められなかった: {理由}"),
         }
     }
 }

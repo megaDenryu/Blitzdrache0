@@ -5,42 +5,42 @@
 //! 相対パスの区切りを斜線へ揃えるのは、同じ表を別のPCで読んでも同じ相対パスになるためである。
 //! 表は焼き先の置き場と別の置き場へ置く。焼き先は照合のたびに空にするため、そこへ置くと基準の表が消える。
 
-use std::path::{Path, PathBuf};
-
 use blitz_asset_compiler::内容ハッシュ;
+use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
 use super::照合のエラー::焼いた実行時形式の照合のエラー;
 use super::照合のラベルの定義::照合のラベル;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 use crate::ファイルごとの内容ハッシュの表::ファイルごとの内容ハッシュの表;
 
-const 表の置き場: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("bake_digest_tables");
 const 書式の宣言: &str = "bake-digest-table 1";
 
-pub(super) struct 照合の表のファイル(PathBuf);
+pub(super) struct 照合の表のファイル(絶対ファイルパス);
 
 impl 照合の表のファイル {
-    pub(super) fn ラベルから指す(ラベル: &照合のラベル) -> Self {
-        Self(検証の出力ルート::既定().名前が指す置き場(表の置き場).join(ラベル.表のファイル名()))
+    pub(super) fn ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Result<Self, 焼いた実行時形式の照合のエラー> {
+        let ファイル = 出力ルート
+            .置き場()
+            .焼いた実行時形式の照合の表()
+            .表(ラベル)
+            .map_err(|理由| 焼いた実行時形式の照合のエラー::ラベルを名前にできない { ラベル: ラベル.to_string(), 理由 })?;
+        Ok(Self(ファイル))
     }
 
     pub(super) fn 表示用の表記(&self) -> String {
-        self.0.display().to_string()
+        self.0.to_string()
     }
 
     pub(super) fn 書く(&self, 表: &ファイルごとの内容ハッシュの表) -> Result<(), 焼いた実行時形式の照合のエラー> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (相対パス, 値) in 表.項目を並べる() {
-            本文.push_str(&format!("{} {}\n", 値.十六進の文字列を作る(), 斜線で区切った相対パス(相対パス)?));
+            本文.push_str(&format!("{} {相対パス}\n", 値.十六進の文字列を作る()));
         }
-        if let Some(親) = self.0.parent() {
-            std::fs::create_dir_all(親).map_err(|誤り| self.表を書けなかったエラーにする(誤り))?;
-        }
-        std::fs::write(&self.0, 本文).map_err(|誤り| self.表を書けなかったエラーにする(誤り))
+        self.0.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.表を書けなかったエラーにする(誤り))
     }
 
     pub(super) fn 読む(&self) -> Result<ファイルごとの内容ハッシュの表, 焼いた実行時形式の照合のエラー> {
-        let 本文 = std::fs::read_to_string(&self.0).map_err(|誤り| 焼いた実行時形式の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
+        let 本文 = self.0.文字列として読む().map_err(|誤り| 焼いた実行時形式の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
         let mut 行の並び = 本文.lines().enumerate();
         match 行の並び.next() {
             Some((_, 宣言)) if 宣言 == 書式の宣言 => {}
@@ -50,7 +50,8 @@ impl 照合の表のファイル {
         for (位置, 行) in 行の並び {
             let (値, 相対パス) = 行.split_once(' ').ok_or_else(|| self.表の書式違反のエラーにする(位置 + 1))?;
             let 値 = 内容ハッシュ::十六進の文字列から復元する(値).ok_or_else(|| self.表の書式違反のエラーにする(位置 + 1))?;
-            項目の並び.push((PathBuf::from(相対パス), 値));
+            let 相対パス = 相対ファイルパス::斜線で区切った表記から確かめて作る(相対パス).map_err(|_| self.表の書式違反のエラーにする(位置 + 1))?;
+            項目の並び.push((相対パス, 値));
         }
         Ok(ファイルごとの内容ハッシュの表::項目の並びから作る(項目の並び)?)
     }
@@ -62,14 +63,4 @@ impl 照合の表のファイル {
     fn 表の書式違反のエラーにする(&self, 行番号: usize) -> 焼いた実行時形式の照合のエラー {
         焼いた実行時形式の照合のエラー::表の書式が違う { パス: self.0.clone(), 行番号 }
     }
-}
-
-// 相対パスを斜線で区切った文字列にする。UTF-8で表せない成分を持つパスは表の行に書けないため破れにする。
-fn 斜線で区切った相対パス(相対パス: &Path) -> Result<String, 焼いた実行時形式の照合のエラー> {
-    let mut 成分の並び = Vec::new();
-    for 成分 in 相対パス.components() {
-        let 文字列 = 成分.as_os_str().to_str().ok_or_else(|| 焼いた実行時形式の照合のエラー::表へ書けないパス { パス: 相対パス.to_path_buf() })?;
-        成分の並び.push(文字列);
-    }
-    Ok(成分の並び.join("/"))
 }

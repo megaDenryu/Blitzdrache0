@@ -28,6 +28,7 @@ use crate::vulkan::descriptor::{シーンセットレイアウト一式, 照明�
 pub(in crate::renderer) struct 生成要求<'a> {
     pub(in crate::renderer) 確保係: &'a GPU資源の確保係<'a>,
     pub(in crate::renderer) シーンカラー形式: vk::Format,
+    pub(in crate::renderer) 提示の色形式: vk::Format, // 提示画像の形式。重ね描きは明るさの圧縮の後の提示画像へ描く
     pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト一式,
     pub(in crate::renderer) シェーダー: &'a シェーダー束,
     pub(in crate::renderer) 構成: フレーム構成,
@@ -47,9 +48,20 @@ pub(super) fn 生成する(要求: 生成要求<'_>) -> Result<描画段階資�
             return Err(誤り);
         }
     };
+    let 重ね描き = match 重ね描きを生成する(要求.確保係, 要求.構成, 要求.提示の色形式, &要求.シェーダー.重ね描き) {
+        Ok(値) => 値,
+        Err(誤り) => {
+            点光源の影.破棄する(要求.確保係.論理デバイス());
+            クラスタ選別.破棄する(要求.確保係.論理デバイス());
+            return Err(誤り);
+        }
+    };
     let 任意 = match optional_stages::任意段階の資源を組み立てる(&要求) {
         Ok(値) => 値,
         Err(誤り) => {
+            if let Some(重ね描き) = &重ね描き {
+                重ね描き.破棄する(要求.確保係.論理デバイス());
+            }
             点光源の影.破棄する(要求.確保係.論理デバイス());
             クラスタ選別.破棄する(要求.確保係.論理デバイス());
             return Err(誤り);
@@ -63,5 +75,16 @@ pub(super) fn 生成する(要求: 生成要求<'_>) -> Result<描画段階資�
         合成深度の注入: None,
         クラスタ選別,
         点光源の影,
+        重ね描き,
     })
+}
+
+/// 重ね描きの資源はフレーム構成に重ね描きの処理位置があるときだけ作る。無い構成では`None`が「重ね描きのパスを積まない」ことを型で表す。
+fn 重ね描きを生成する(
+    確保係: &GPU資源の確保係<'_>, 構成: フレーム構成, 提示の色形式: vk::Format, シェーダー: &crate::shader_set::シェーダー一式
+) -> Result<Option<vulkan::重ね描き::重ね描きの資源>, レンダラーエラー> {
+    if !構成.含むか(crate::frame_composition::フレームの処理位置::重ね描き) {
+        return Ok(None);
+    }
+    Ok(Some(vulkan::重ね描き::重ね描きの資源::生成する(確保係, 提示の色形式, シェーダー)?))
 }

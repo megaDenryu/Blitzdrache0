@@ -51,7 +51,7 @@ pub(crate) use 生成した結果::短い定義一覧を書けない理由;
 pub(crate) const 生成のコマンド: &str = "cargo xtask gen-pending-short-definitions";
 
 pub fn 短い版を生成する() -> ExitCode {
-    let ファイル = 裁定待ちの語のファイル::裁定待ちの語のファイル::リポジトリの根からの既定();
+    let ファイル = 裁定待ちの語のファイル::裁定待ちの語のファイル::リポジトリの中から作る(&crate::リポジトリのパス::リポジトリの中の木を組み立てる());
     let 元の一覧 = match ファイル.元の一覧を読む() {
         Ok(元の一覧) => 元の一覧,
         Err(誤り) => {

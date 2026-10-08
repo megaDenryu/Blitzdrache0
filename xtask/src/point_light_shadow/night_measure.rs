@@ -4,7 +4,7 @@
 //! 件数を0から2へ1件ずつ足すのは、どの領域がどの灯で暗くなるかを分けて読むためである。2件を一度に足すと、
 //! 2つの影が同時に現れ、どちらの灯がどちらの領域を暗くしたのかを絵から決められない。
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use crate::acceptance::{判定の破れ, 描画検収の実行環境, 検収の実行名, 検収エラー};
 use crate::multi_light_world::{run, world};
@@ -23,7 +23,7 @@ pub(super) struct 夜の領域ごとの平均輝度 {
 pub(super) struct 夜の測り {
     pub(super) 領域一覧: Vec<夜の領域ごとの平均輝度>,
     pub(super) 影付き2件の計器: 点光源の影の計器,
-    pub(super) 絵: PathBuf,
+    pub(super) 絵: 絶対ファイルパス,
 }
 
 pub(super) fn 夜の世界を影付きの件数3つで撮る(実行環境: &描画検収の実行環境) -> Result<夜の測り, 検収エラー> {
@@ -46,7 +46,7 @@ pub(super) fn 夜の世界を影付きの件数3つで撮る(実行環境: &描�
     })
 }
 
-fn 夜を一条件で撮る(実行環境: &描画検収の実行環境, 影付きの件数: u64) -> Result<(Vec<f64>, 点光源の影の計器, PathBuf), 検収エラー> {
+fn 夜を一条件で撮る(実行環境: &描画検収の実行環境, 影付きの件数: u64) -> Result<(Vec<f64>, 点光源の影の計器, 絶対ファイルパス), 検収エラー> {
     let 件数文字列 = 影付きの件数.to_string();
     let 実行名の文字列 = format!("night_shadow_x{影付きの件数}");
     let 結果 = 実行環境.描いて読み戻す(

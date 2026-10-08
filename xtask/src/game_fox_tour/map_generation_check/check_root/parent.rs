@@ -1,12 +1,7 @@
 //! 生成検収が使い捨てるルートの親ディレクトリ。通常の場所巡りと大規模世界を互いに隔離する。
 
-use std::path::PathBuf;
-
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::{検証の出力ルート, 生成の検収の使い捨てのルートのパス};
 use blitz_asset_compiler::遠景地形の焼き方;
-
-const 場所巡りの検収用ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("fox_tour_generation_check");
-const 大規模世界の検収用ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("large_world_generation_check");
 
 #[derive(Clone, Copy)]
 pub(in crate::game_fox_tour::map_generation_check) enum 生成検収の親ディレクトリ {
@@ -26,10 +21,14 @@ impl 生成検収の親ディレクトリ {
         }
     }
 
-    pub(super) fn ディレクトリ(self) -> PathBuf {
-        検証の出力ルート::既定().名前が指す置き場(match self {
-            Self::場所巡り => 場所巡りの検収用ディレクトリ,
-            Self::大規模世界 => 大規模世界の検収用ディレクトリ,
-        })
+    /// 置き場の名前は検証の出力の置き場の宣言が持つ。
+    ///
+    /// 呼び出し側の生成検収のルートが検証の出力ルートを受け取る形になっていないため、ここで組み立てる。
+    pub(super) fn 使い捨てのルート(self) -> 生成の検収の使い捨てのルートのパス {
+        let 出力ルート = 検証の出力ルート::既定();
+        match self {
+            Self::場所巡り => 出力ルート.置き場().場所巡りの地図の生成の検収().clone(),
+            Self::大規模世界 => 出力ルート.置き場().大規模世界の生成の検収().clone(),
+        }
     }
 }

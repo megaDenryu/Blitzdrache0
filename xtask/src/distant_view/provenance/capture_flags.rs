@@ -16,7 +16,7 @@ mod on_off;
 use flag_line::採取の旗の行;
 use on_off::入切;
 
-use std::path::Path;
+use crate::verify::遠景の検収のパス;
 
 use super::super::plan::採取条件;
 use crate::distant_view::error::採取の読み取りの破れ;
@@ -84,7 +84,7 @@ impl 採取の旗 {
 
     /// 名前の由来ファイルから旗の行を1本読む。行が無いのは古い採取であり、判定が
     /// 条件を確かめられないまま通ることを防ぐため、読めない文字列と同じく採取の読み取りの破れにする。
-    pub(in crate::distant_view) fn 由来ファイルから読む(置き場: &Path, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
+    pub(in crate::distant_view) fn 由来ファイルから読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
         let 行 = 採取の旗の行::由来ファイルから読み出す(置き場, 名前)?;
         Ok(Self {
             局所可視性を使うか: 行.入切を読む("ssao=")?,

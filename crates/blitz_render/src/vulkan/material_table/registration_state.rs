@@ -11,12 +11,13 @@
 
 mod draft;
 
-use crate::draw_bundle_id::描画束ID;
+use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 
 use super::capacity::テクスチャ表レイアウト容量;
 use super::material_id::大域材質ID;
 use super::pack_input::梱包対象材質;
 use super::registration::材質登録簿;
+use super::texture_id::テクスチャID;
 
 pub(crate) use draft::材質登録の下書き;
 
@@ -52,6 +53,11 @@ impl 材質の登録状態 {
     /// 保持中の全材質を、世代の構築が受け取る梱包対象材質の並びとして借りる。
     pub(in crate::vulkan::material_table) fn 梱包対象を並べる(&self) -> Vec<梱包対象材質<'_>> {
         self.登録簿.梱包対象を並べる()
+    }
+
+    /// 名指した描画対象が毎フレーム書き換える地表の層の重みのテクスチャIDを、材質スロットの並び順に返す。
+    pub(in crate::vulkan::material_table) fn 書き換える重みのテクスチャid一覧(&self, 対象: 描画束の中の対象) -> impl Iterator<Item = テクスチャID> + '_ {
+        self.登録簿.書き換える重みのテクスチャid一覧(対象)
     }
 
     pub(in crate::vulkan::material_table) const fn 世代の作り直しが要るか(&self) -> bool {

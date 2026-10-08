@@ -44,6 +44,16 @@ pub(super) fn ブロック圧縮の標本化と転送先の対応を確認する
     }
 }
 
+/// 原寸の1段だけを転送する経路が要る対応。縮小段を作らないためblitの機能を要求せず、転送先になれることと線形に標本化できることだけを確かめる。
+pub(super) fn 原寸だけの画像の標本化と転送先の対応を確認する(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
+    let 必須機能 = vk::FormatFeatureFlags::TRANSFER_DST | vk::FormatFeatureFlags::SAMPLED_IMAGE | vk::FormatFeatureFlags::SAMPLED_IMAGE_FILTER_LINEAR;
+    if 対応しているか(問い合わせ, 形式, 必須機能) {
+        Ok(())
+    } else {
+        Err(テクスチャ形式エラー::原寸だけの画像の標本化非対応.into())
+    }
+}
+
 fn 対応しているか(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format, 必須機能: vk::FormatFeatureFlags) -> bool {
     問い合わせ.形式の性質を取得する(形式).optimal_tiling_features.contains(必須機能)
 }

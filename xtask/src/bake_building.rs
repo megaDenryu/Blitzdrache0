@@ -10,23 +10,20 @@
 mod launch;
 mod source_export;
 
-use std::path::Path;
 use std::process::ExitCode;
 
 use crate::asset_generator::世界名;
 use crate::compile_assets;
 use crate::editor::building_outline_catalog;
 use crate::editor::project_root::プロジェクトルート;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
-
-/// 建物1棟だけの検証世界の実行時アセットの置き場。焼く側と開く側が同じ文字列を見る。
-const 検証世界の出力ルート: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("one_building_assets");
+use crate::verify::検証の出力ルート;
+use crate::リポジトリのパス::リポジトリのルート;
 
 /// 焼きまでで止めて窓を開かない選択肢。機械の検収がこれを付けて呼ぶ。
 const 焼きまでで止める選択肢: &str = "--bake-only";
 
 pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
-    match 焼いて開く(引数一覧) {
+    match 焼いて開く(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
         Ok(コード) => コード,
         Err(誤り) => {
             eprintln!("[xtask] {誤り}");
@@ -35,22 +32,22 @@ pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 焼いて開く(引数一覧: &[String]) -> Result<ExitCode, String> {
+fn 焼いて開く(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<ExitCode, String> {
     let 建物定義の識別子 = 建物定義の識別子を引数から取り出す(引数一覧)?;
-    let リポジトリルート = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let プロジェクトルート = プロジェクトルート::引数から解く(引数一覧, &リポジトリルート);
+    let リポジトリルート = リポジトリのルート();
+    let プロジェクトルート = プロジェクトルート::引数から解く(引数一覧, &リポジトリルート).map_err(|原因| 原因.to_string())?;
 
     let カタログ = building_outline_catalog::既定のファイルへ書き出す(&リポジトリルート, &プロジェクトルート)?;
-    println!("建物外形カタログ: {}", カタログ.display());
+    println!("建物外形カタログ: {カタログ}");
 
     source_export::編集サーバーのビンで書き出す(&リポジトリルート, 建物定義の識別子, 引数一覧)?;
-    let 出力ルート = 検証の出力ルート::既定().名前が指す置き場(検証世界の出力ルート);
-    let 焼けたか = compile_assets::実行時形式を生成する(compile_assets::ソースルート(), &出力ルート, 世界名::建物一棟の検証世界);
+    let 出力ルート = 出力ルート.置き場().建物一棟の検証世界の実行時形式().このディレクトリ().clone();
+    let 焼けたか = compile_assets::実行時形式を生成する(&compile_assets::リポジトリのソースルート(), &出力ルート, 世界名::建物一棟の検証世界);
     if !焼けたか {
         return Err(format!("建物{建物定義の識別子}の検証世界を焼けなかった"));
     }
     if 引数一覧.iter().any(|引数| 引数 == 焼きまでで止める選択肢) {
-        println!("[xtask] {焼きまでで止める選択肢}が付いているため、窓を開かずに終える: {}", 出力ルート.display());
+        println!("[xtask] {焼きまでで止める選択肢}が付いているため、窓を開かずに終える: {出力ルート}");
         return Ok(ExitCode::SUCCESS);
     }
     Ok(launch::歩行の器で開く(出力ルート))

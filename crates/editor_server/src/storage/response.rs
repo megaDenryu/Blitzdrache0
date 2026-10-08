@@ -17,6 +17,7 @@ impl IntoResponse for 読み込みエラー {
             読み込みエラー::楽曲の版を移行できない(_) => "楽曲の版エラー",
             読み込みエラー::ファイル名を名乗りとして読めない { .. } => "置き場の名前エラー",
             読み込みエラー::名乗りとファイル名が食い違う { .. } => "名乗り不一致エラー",
+            読み込みエラー::名乗りからファイル名を作れない(_) => "置き場の名前エラー",
         };
         失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, 種別, self.to_string())
     }
@@ -35,5 +36,6 @@ fn 状態と種別を決める(エラー: &保存要求エラー) -> (StatusCode
         保存要求エラー::検証に失敗(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),
         保存要求エラー::Json処理に失敗(_) => (StatusCode::BAD_REQUEST, "JSON解析エラー"),
         保存要求エラー::書き込みに失敗(_) => (StatusCode::INTERNAL_SERVER_ERROR, "保存エラー"),
+        保存要求エラー::名乗りからファイル名を作れない(_) => (StatusCode::UNPROCESSABLE_ENTITY, "置き場の名前エラー"),
     }
 }

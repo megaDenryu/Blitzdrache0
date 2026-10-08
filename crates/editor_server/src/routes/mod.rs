@@ -30,7 +30,7 @@ use axum::{Router, routing::get, routing::post};
 use crate::{normalized_app::経路正規化アプリ, server_state::サーバー状態};
 
 pub fn ルーターを組み立てる(状態: サーバー状態) -> 経路正規化アプリ {
-    let 静的配信ディレクトリ = 状態.静的配信ディレクトリ().to_path_buf();
+    let 静的配信ディレクトリ = 状態.静的配信ディレクトリ().clone();
     let ルーター = Router::new()
         .route("/api/生存確認", get(health_get::生存確認を返す))
         .route("/api/建物外形カタログ", get(building_outline_catalog_get::建物外形カタログを返す))

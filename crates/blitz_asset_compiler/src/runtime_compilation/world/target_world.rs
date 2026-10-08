@@ -3,7 +3,7 @@
 //! 1つの出力ルートは1つのカタログと1つのチャンク目録を持つため、同じ座標を持つ2つの世界は同じ出力ルートへ
 //! 同居できない。世界の選択がそのまま出力ルートの選択になる。
 //!
-//! 台帳そのものは持たない。プロセス境界の文字列は`argument_name`が、ソースディレクトリ名は`directory_source_path`が、
+//! 台帳そのものは持たない。プロセス境界の文字列は`argument_name`が、チャンク目録ソースの引き当ては`directory_source_path`が、
 //! チャンクのソース形式は`chunk_source_kind`が、チャンク以外に焼くアセットは`asset_definition_list`が、
 //! 地面へ散らす原型は`scatter_declaration`が持つ。ここが持つのは選択肢の定義と、どの台帳へ問い合わせるかだけである。
 //! モジュールの木は親の`world`が持つ。
@@ -21,7 +21,7 @@
 //! `夜の多光源の世界`は起伏のある地面1チャンクと、影の形で灯を見分けるための遮蔽物2件を持つ。点光源はblitz_appの世界の宣言が置く(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「検収戦略(判断i)」)。
 //! `場所巡りの世界`は乱数の種から生成した9チャンクの地面へ目的地の目印を立て、起動時に読むキツネのシーンを一緒に焼く(参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「第1段階の定義」)。
 
-use crate::{アセット配置エラー, 世界のディレクトリ名, 地表層テクスチャ集の焼き方, 散布の焼き方};
+use crate::{地表層テクスチャ集の焼き方, 散布の焼き方};
 
 use super::super::catalog::{アセット定義, ソース種別};
 use super::part_frame_row_declaration::一間四方の骨格の並びの種類;
@@ -56,12 +56,13 @@ impl 対象世界 {
         super::argument_name::建物一棟の検証世界
     }
 
-    pub fn 引数名から解析する(引数名: &str) -> Result<Self, String> {
-        super::argument_name::解析する(引数名)
+    /// 場所巡りの世界を名指す引数の名前。生成台帳の見出しへ焼き方の指定として載る。
+    pub const fn 場所巡りの世界名() -> &'static str {
+        super::argument_name::場所巡りの世界
     }
 
-    pub(crate) fn 世界のソースディレクトリ名(self) -> Result<世界のディレクトリ名, アセット配置エラー> {
-        super::directory_source_path::世界のソースディレクトリ名を選ぶ(self)
+    pub fn 引数名から解析する(引数名: &str) -> Result<Self, String> {
+        super::argument_name::解析する(引数名)
     }
 
     /// その世界のチャンクがどのソース形式で書かれているか。台帳は`chunk_source_kind`が持つ。

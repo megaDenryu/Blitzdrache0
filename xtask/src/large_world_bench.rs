@@ -3,7 +3,6 @@
 mod arguments;
 pub(crate) mod launch;
 
-use std::path::Path;
 use std::process::ExitCode;
 
 pub(crate) use arguments::大規模世界の計測指定;
@@ -17,8 +16,9 @@ pub(crate) fn 大規模世界の固定経路を計測する(引数一覧: &[Stri
         }
     };
     if 指定.計画だけを表示するか {
-        let シェーダー = crate::shader_copy::シェーダーの入口のファイル::コピー先の中の場所(Path::new("shaders"));
-        let 引数 = launch::起動引数を作る(&指定, &シェーダー);
+        let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();
+        let シェーダー = crate::shader_copy::シェーダーの一時コピーのパス::ルートから組み立てる(リポジトリ.シェーダーの置き場().このディレクトリ().clone());
+        let 引数 = launch::起動引数を作る(&指定, シェーダー.入口());
         println!("[xtask] large-world-bench計画: {}", 引数.join(" "));
         return ExitCode::SUCCESS;
     }

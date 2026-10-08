@@ -8,25 +8,24 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 #[derive(Debug)]
 pub(super) enum 大気の期待値の焼き出しエラー {
     固定したリビジョンと食い違う { 名前: &'static str, 実測: String, 固定: String },
     作業コピーに未コミットの変更がある { 名前: &'static str, 変更一覧: String },
-    作業コピーでgitを起こせなかった { 作業コピー: PathBuf, 誤り: std::io::Error },
-    作業コピーでgitが失敗して終わった { 作業コピー: PathBuf, 引数の並び: String },
+    作業コピーでgitを起こせなかった { 作業コピー: 絶対ディレクトリパス, 誤り: std::io::Error },
+    作業コピーでgitが失敗して終わった { 作業コピー: 絶対ディレクトリパス, 引数の並び: String },
     作業コピーの照合の標準出力がUTF8でない { 誤り: std::string::FromUtf8Error },
-    参照実装の必要ファイルが無い { パス: PathBuf },
-    出力先を作れなかった { パス: PathBuf, 誤り: std::io::Error },
-    現在のディレクトリを読めなかった { 誤り: std::io::Error },
-    構築手順を起こせなかった { 構築手順: PathBuf, 誤り: std::io::Error },
-    構築手順が失敗して終わった { 構築手順: PathBuf },
-    焼き出しを起こせなかった { 実行ファイル: PathBuf, 誤り: std::io::Error },
-    焼き出しが異常終了した { 実行ファイル: PathBuf },
+    参照実装の必要ファイルが無い { パス: 絶対ファイルパス },
+    出力先を作れなかった { パス: String, 誤り: std::io::Error },
+    構築手順を起こせなかった { 構築手順: 絶対ファイルパス, 誤り: std::io::Error },
+    構築手順が失敗して終わった { 構築手順: 絶対ファイルパス },
+    焼き出しを起こせなかった { 実行ファイル: 絶対ファイルパス, 誤り: std::io::Error },
+    焼き出しが異常終了した { 実行ファイル: 絶対ファイルパス },
     焼き出しの出力がUTF8でない { 誤り: std::string::FromUtf8Error },
     焼き出しが1行も出さなかった, // 参照実装が何も計算していないか出力先が変わっている
-    生成物を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    生成物を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
 }
 
 impl std::error::Error for 大気の期待値の焼き出しエラー {}

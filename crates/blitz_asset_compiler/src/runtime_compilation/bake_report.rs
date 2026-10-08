@@ -6,13 +6,13 @@
 //!
 //! 行の文言そのものは勘定の型が持つ。ここは並べて出すだけであり、文字列の写しを持たない。
 
-use blitz_engine::カタログ;
+use blitz_engine::ファイルに書くカタログ;
 
 use super::instance_tally::個体数の勘定;
 use super::placed_instance_tally::置いた個体の勘定;
 use crate::焼き直しの勘定;
 
-pub(super) fn 焼き上がりの4行を出す(焼き直しの勘定: &焼き直しの勘定, 置いた個体の勘定: &置いた個体の勘定, 実行時カタログ: &カタログ) {
+pub(super) fn 焼き上がりの4行を出す(焼き直しの勘定: &焼き直しの勘定, 置いた個体の勘定: &置いた個体の勘定, 実行時カタログ: &ファイルに書くカタログ) {
     println!("[compile_assets] {}", 焼き直しの勘定.報告の行を作る());
     println!("[compile_assets] {}", 置いた個体の勘定.報告の行を作る());
     println!("[compile_assets] {}", 置いた個体の勘定.内訳の行を作る());

@@ -7,12 +7,12 @@ use std::process::Command;
 const 契約を持つクレート一覧: [&str; 1] = ["editor_server"];
 
 pub fn 型契約を書き出す() -> Result<(), String> {
-    let リポジトリルート = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let リポジトリルート = crate::リポジトリのパス::リポジトリのルート();
     for クレート名 in 契約を持つクレート一覧 {
         println!("== 契約書き出し: {クレート名} ==");
         let 終了状態 = Command::new("cargo")
             .args(["run", "-p", クレート名, "--features", "typescript", "--bin", "contract_export"])
-            .current_dir(&リポジトリルート)
+            .current_dir(リポジトリルート.外部の道具へ渡すパス())
             .status()
             .map_err(|原因| format!("{クレート名}の契約書き出しコマンドの起動に失敗した: {原因}"))?;
         if !終了状態.success() {

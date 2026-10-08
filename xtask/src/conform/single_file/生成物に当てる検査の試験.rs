@@ -4,8 +4,10 @@
 use std::path::{Path, PathBuf};
 
 use super::super::graphiteのコード::Graphiteの生成物の一覧;
+use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use super::super::走査した原文の一覧::走査した原文の一覧;
 use super::一ファイルの違反を集める;
+use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
 const 生成元のパス: &str = "crates/blitz_esca/src/仮の区域網の宣言.rs";
 const 生成物のパス: &str = "crates/blitz_esca/src/generated/区域網.rs";
@@ -23,7 +25,9 @@ fn 本文() -> String {
 }
 
 fn 違反を集める(パス: &str, 原文: &str, 生成物: &Graphiteの生成物の一覧) -> Vec<(Option<usize>, String)> {
-    一ファイルの違反を集める(Path::new(パス), 原文, 生成物).into_iter().map(|違反| (違反.行番号, 違反.説明)).collect()
+    let リポジトリ = リポジトリの中の木を組み立てる();
+    let 読み手 = リポジトリの中のソースの読み手::生成する(&リポジトリ);
+    一ファイルの違反を集める(&読み手, Path::new(パス), 原文, 生成物).into_iter().map(|違反| (違反.行番号, 違反.説明)).collect()
 }
 
 #[test]

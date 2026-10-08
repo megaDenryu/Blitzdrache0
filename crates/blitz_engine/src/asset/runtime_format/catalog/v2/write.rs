@@ -4,9 +4,9 @@
 use super::super::super::scene::bytes::書込先;
 use super::super::super::アセット実行時形式エラー;
 use super::super::bytes;
-use crate::asset::catalog::カタログ;
+use crate::asset::catalog::ファイルに書くカタログ;
 
-pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &カタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
     let 一覧 = bytes::安定id順に並べる(カタログ);
     let mut 出力 = 書込先::生成する();
     出力.件数(一覧.len())?;

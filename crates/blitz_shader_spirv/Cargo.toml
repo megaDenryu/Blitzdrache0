@@ -6,3 +6,6 @@ version.workspace = true
 [lints]
 workspace = true
 
+
+[build-dependencies]
+blitz_file = { path = "../blitz_file" }

@@ -12,10 +12,12 @@ mod entry;
 mod held_material;
 mod minting;
 
-use crate::draw_bundle_id::描画束ID;
+use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 use crate::render_object_material::描画対象素材;
+use crate::render_scene_material::重みの画像を書き換える描画対象の宣言;
 
 use super::pack_input::梱包対象材質;
+use super::texture_id::テクスチャID;
 
 use minting::安定IDの発番;
 
@@ -37,9 +39,11 @@ impl 材質登録簿 {
 
     /// 束1つぶんの材質を保持し、描画対象ごと材質スロットごとに発番した大域材質IDを返す。
     /// 注意: 同じ束IDを解除せずに登録するのは呼び出し元のバグである。通すと解除で片方だけが消える。
-    pub(in crate::vulkan::material_table) fn 束を登録する(&mut self, 束id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Vec<描画対象別の材質ID> {
+    pub(in crate::vulkan::material_table) fn 束を登録する(
+        &mut self, 束id: 描画束ID, 描画対象一覧: &[描画対象素材], 書き換える重みの宣言一覧: &[重みの画像を書き換える描画対象の宣言]
+    ) -> Vec<描画対象別の材質ID> {
         assert!(!self.束別.iter().any(|(既存, _)| *既存 == 束id), "同じ描画束{}の材質を解除せずに二重登録した", 束id.番号を返す());
-        let 保持 = 束の保持材質::取り込む(&mut self.発番, 描画対象一覧);
+        let 保持 = 束の保持材質::取り込む(&mut self.発番, 描画対象一覧, 書き換える重みの宣言一覧);
         let 材質id一覧 = 保持.描画対象別の材質id一覧();
         self.束別.push((束id, 保持));
         材質id一覧
@@ -68,6 +72,15 @@ impl 材質登録簿 {
     #[cfg(test)]
     pub(in crate::vulkan::material_table) fn 束idの並び(&self) -> Vec<描画束ID> {
         self.束別.iter().map(|(束id, _)| *束id).collect()
+    }
+
+    /// 名指した描画対象が毎フレーム書き換える地表の層の重みのテクスチャIDを、材質スロットの並び順に返す。
+    /// 登録の無い束か、束に無い描画対象なら1件も返さない。
+    pub(in crate::vulkan::material_table) fn 書き換える重みのテクスチャid一覧(&self, 対象: 描画束の中の対象) -> impl Iterator<Item = テクスチャID> + '_ {
+        self.束別
+            .iter()
+            .filter(move |(束id, _)| *束id == 対象.描画束の番号())
+            .flat_map(move |(_, 保持)| 保持.書き換える重みのテクスチャid一覧(対象.描画対象の添字().並び順を返す()))
     }
 
     pub(in crate::vulkan::material_table) fn 全て解除する(&mut self) {

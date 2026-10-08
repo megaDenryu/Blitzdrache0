@@ -64,6 +64,6 @@ pub(super) fn 撮影用の実行時アセットルート() -> crate::acceptance:
 
 pub(crate) use scatter_reference::{散布なしの対照を焼く, 散布対照の実行時形式パス};
 
-pub(crate) fn 大規模世界の計測入力パス() -> std::path::PathBuf {
+pub(crate) fn 大規模世界の計測入力パス() -> blitz_file::絶対ディレクトリパス {
     check_root::大規模世界の計測入力パス()
 }

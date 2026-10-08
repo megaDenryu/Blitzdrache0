@@ -6,9 +6,10 @@ mod provenance;
 use super::depth_image::深度画像;
 use super::error::逆Z検収エラー;
 use crate::acceptance::{描画検収の実行環境, 書き出しの形式, 検収の実行名};
+use crate::verify::検証の出力ルート;
 
-pub(super) fn 対照と候補を比べる(環境: &描画検収の実行環境) -> Result<String, 逆Z検収エラー> {
-    provenance::対照の深度契約を検査する()?;
+pub(super) fn 対照と候補を比べる(出力ルート: &検証の出力ルート, 環境: &描画検収の実行環境) -> Result<String, 逆Z検収エラー> {
+    provenance::対照の深度契約を検査する(出力ルート)?;
     let 対照色 = 環境.同じ置き場の書き出しを読み戻す(実行名を作る("reference_color")?)?;
     let 候補色 = 環境.同じ置き場の書き出しを読み戻す(実行名を作る("candidate_color")?)?;
     if !対照色.寸法が同じか(&候補色) {

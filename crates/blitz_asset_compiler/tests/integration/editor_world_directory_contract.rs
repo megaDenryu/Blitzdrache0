@@ -1,18 +1,17 @@
 //! エディター世界の16チャンクが、版2の実行時目録に保持した256メートルの一辺から大域原点を導くことを検査する。
 #![allow(clippy::unwrap_used)]
 
-use std::path::PathBuf;
-
-use blitz_asset_compiler::チャンク目録ソースを読み込む;
+use blitz_asset_compiler::チャンク目録ソースの置き場;
 use blitz_engine::{チャンク目録, チャンク目録を実行時形式へ格納する, 実行時形式からチャンク目録を読む};
 
 #[test]
 fn 十六チャンクの原点を実行時目録の一辺から導出する() {
-    let パス = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets/editor_world/chunk_directory.txt");
-    let ソース = チャンク目録ソースを読み込む(&パス).unwrap();
+    let ソースルート = crate::試験の置き場::リポジトリのソースルート();
+    let 置き場 = チャンク目録ソースの置き場::目録ソースから作る(ソースルート.宣言したパス().エディターの世界().チャンク目録ソース());
+    let ソース = 置き場.目録を読み込む().unwrap();
     let mut 目録 = チャンク目録::空を作る(ソース.一辺());
     for 項目 in ソース.項目一覧() {
-        assert!(パス.parent().unwrap().join(項目.ソース相対パス()).is_file());
+        assert!(置き場.目録が指すチャンクのソース(項目.ソース相対パス()).is_ok());
         目録.登録する(項目.チャンク(), 項目.アセット().clone()).unwrap();
     }
     let バイト列 = チャンク目録を実行時形式へ格納する(&目録).unwrap();

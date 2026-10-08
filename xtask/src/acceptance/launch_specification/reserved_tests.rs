@@ -7,9 +7,8 @@
 #![allow(clippy::unwrap_used)]
 
 use super::アプリの起動指定;
-use crate::acceptance::test_output_place::試験が書き出す置き場;
+use crate::acceptance::test_output_place::試験の出力の置き場を組み立てる;
 use crate::acceptance::{描画フレーム数, 検収シーン名};
-use crate::verify::検証の出力ルート;
 
 const 検査のシーン: 検収シーン名 = 検収シーン名::生成する("quad");
 const 検査の枚数: 描画フレーム数 = 描画フレーム数::生成する(1);
@@ -45,7 +44,8 @@ fn 枚数を汎用の口から積むと落ちる() {
 #[test]
 fn 世界の置き場と書き出し先を汎用の口から積むと落ちる() {
     for 文字列 in ["--asset-root", "--dump-frame", "--dump-hdr-frame", "--dump-depth-frame"] {
-        let 指定 = 指定を始める().パスを値に持つ選択肢を足す(文字列, &検証の出力ルート::既定().名前が指す置き場(試験が書き出す置き場));
+        let 書き出し先 = 試験の出力の置き場を組み立てる().試験が書き出す置き場().hdr画像の境界の検査の絵().clone();
+        let 指定 = 指定を始める().ファイルを値に持つ選択肢を足す(文字列, &書き出し先);
         assert!(並べてみる(&指定).is_err(), "型が組み立てる{文字列}を汎用の口から上書きできた");
     }
 }

@@ -31,6 +31,10 @@ pub fn 識別子の文字か(文字: char) -> bool {
 }
 
 #[cfg(test)]
+#[path = "identifier_boundary/識別子の文字の判定がこの関数だけにあることの試験.rs"]
+mod 識別子の文字の判定がこの関数だけにあることの試験;
+
+#[cfg(test)]
 mod tests {
     use super::識別子として現れる位置一覧;
 
@@ -56,32 +60,6 @@ mod tests {
     fn 英数字でない記号の文字も名前の途中なら識別子の文字として続ける() {
         for 表記 in ["T·x", "型·for", "名・前"] {
             assert!(!識別子として現れるか(表記, "T") && !識別子として現れるか(表記, "for") && !識別子として現れるか(表記, "名"), "{表記}");
-        }
-    }
-
-    #[test]
-    #[allow(clippy::expect_used)]
-    fn 設計オントロジーの検査器と設計関係の抽出器は識別子の文字をこの関数の外で判定しない() {
-        let 根一覧 = ["src/conform/設計オントロジーの規約検査", "src/設計関係のモデル"].map(|根| std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(根));
-        let mut 原文一覧: Vec<_> = 根一覧.iter().map(|根| (根.with_extension("rs"), std::fs::read_to_string(根.with_extension("rs")).expect("親のモジュールを読む"))).collect();
-        let mut 未読 = 根一覧.to_vec();
-        while let Some(ディレクトリ) = 未読.pop() {
-            for 項目 in std::fs::read_dir(&ディレクトリ).expect("ディレクトリを読む") {
-                let パス = 項目.expect("項目を読む").path();
-                match パス.extension() {
-                    None => 未読.push(パス),
-                    Some(拡張子) if 拡張子 == "rs" => 原文一覧.push((パス.clone(), std::fs::read_to_string(&パス).expect("ソースを読む"))),
-                    Some(_) => {}
-                }
-            }
-        }
-        let 判定の名前 = concat!("is_ascii", "_alphanumeric");
-        for (パス, 原文) in &原文一覧 {
-            for 使ってはならない名前 in [concat!("is", "_alphanumeric"), concat!("is", "_alphabetic")] {
-                assert!(!原文.contains(使ってはならない名前), "{}", パス.display());
-            }
-            let 許す件数 = usize::from(パス.ends_with("identifier_boundary.rs"));
-            assert_eq!(原文.matches(判定の名前).count(), 許す件数, "{}", パス.display());
         }
     }
 

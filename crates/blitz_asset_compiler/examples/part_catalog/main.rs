@@ -9,19 +9,25 @@
 
 mod report;
 
-use std::path::PathBuf;
-
 use blitz_asset_compiler::部品カタログの読み込み係;
+use blitz_file::絶対ファイルパス;
 
 use report::カタログの報告;
 
 fn main() {
-    let パス一覧: Vec<PathBuf> = std::env::args().skip(1).map(PathBuf::from).collect();
-    if パス一覧.is_empty() {
+    let ファイル一覧: Result<Vec<絶対ファイルパス>, _> = std::env::args().skip(1).map(絶対ファイルパス::起動引数から作る).collect();
+    let ファイル一覧 = match ファイル一覧 {
+        Ok(一覧) => 一覧,
+        Err(誤り) => {
+            eprintln!("[part_catalog] 部品のパスを絶対パスにできない: {誤り}");
+            std::process::exit(2);
+        }
+    };
+    if ファイル一覧.is_empty() {
         eprintln!("[part_catalog] 使い方: part_catalog <部品のglbまたはgltfのパス> ...");
         std::process::exit(2);
     }
-    match 部品カタログの読み込み係::パスの並びから生成する(&パス一覧).組み上げる() {
+    match 部品カタログの読み込み係::ファイルの並びから生成する(&ファイル一覧).組み上げる() {
         Ok(カタログ) => {
             print!("{}", カタログの報告::カタログから作る(&カタログ));
             println!("判定: 組み上げ成功");

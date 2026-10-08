@@ -6,15 +6,16 @@
 //!
 //! 代表画素の照合を呼ばないのは、深度に対する期待値をこの工程が1つも持たないためである。
 
-use std::path::Path;
-
 use blitz_render::{レンダラー, 深度読み戻し画像};
 
-use super::寸法を書く;
+use super::{ファイルへ書く, 寸法を書く};
+use crate::cli::フレームダンプの書き出し先;
 use crate::error::起動エラー;
 use blitz_render::描画結果;
 
-pub(super) fn 最終深度を読み戻して書き出す(レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &Path) -> Result<描画結果, 起動エラー> {
+pub(super) fn 最終深度を読み戻して書き出す(
+    レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &フレームダンプの書き出し先
+) -> Result<描画結果, 起動エラー> {
     match レンダラー.一フレーム描画して最終深度を読み戻す(描画入力)? {
         blitz_render::読み戻し結果::読み戻した(画像) => {
             書き出す(&画像, ダンプ先)?;
@@ -24,16 +25,16 @@ pub(super) fn 最終深度を読み戻して書き出す(レンダラー: &mut �
     }
 }
 
-fn 書き出す(画像: &深度読み戻し画像, ベース名: &Path) -> Result<(), 起動エラー> {
+fn 書き出す(画像: &深度読み戻し画像, 書き出し先: &フレームダンプの書き出し先) -> Result<(), 起動エラー> {
     let 深度列 = 画像.深度列();
     let mut バイト列 = Vec::with_capacity(深度列.len() * 4);
     for 深度 in 深度列.iter().copied() {
         バイト列.extend_from_slice(&深度.to_le_bytes());
     }
 
-    let 深度パス = ベース名.with_extension("depth32");
-    std::fs::write(&深度パス, バイト列).map_err(|誤り| 起動エラー::フレームダンプ失敗(format!("{}: {誤り}", 深度パス.display())))?;
-    寸法を書く(画像.幅(), 画像.高さ(), ベース名)?;
-    println!("[dump-depth-frame] 書き出した: {}", 深度パス.display());
+    let 深度パス = 書き出し先.最終深度().map_err(|理由| 起動エラー::フレームダンプ失敗(理由.to_string()))?;
+    ファイルへ書く(&深度パス, &バイト列)?;
+    寸法を書く(画像.幅(), 画像.高さ(), 書き出し先)?;
+    println!("[dump-depth-frame] 書き出した: {}", 深度パス);
     Ok(())
 }

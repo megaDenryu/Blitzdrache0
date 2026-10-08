@@ -16,6 +16,8 @@ mod ledger;
 mod ledger_entry;
 mod opening_source;
 mod source;
+#[path = "building_grid_source/建物の格子のパスの宣言.rs"]
+mod 建物の格子のパスの宣言;
 
 #[cfg(test)]
 mod initial_grid_tests;
@@ -35,3 +37,6 @@ pub use ledger::建物の格子の台帳;
 pub use ledger_entry::台帳に載る建物;
 pub use opening_source::{はめ口ソース, 壁の外面の飾りソース, 壁の種類ソース};
 pub use source::{升目の複体ソース, 建物の入口方向ソース, 建物の格子ソース, 建物の格子ソースの現在の形式版, 建物の装飾ソース};
+pub use 建物の格子のパスの宣言::{
+    建物1件のパス, 建物のディレクトリが並ぶパス, 建物の格子が並ぶプロジェクトのパス, 建物の格子が並ぶ編集データのパス, 編集データのディレクトリ名
+};

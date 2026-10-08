@@ -1,0 +1,7 @@
+[package]
+name = "blitz_file"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true

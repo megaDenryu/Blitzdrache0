@@ -32,12 +32,12 @@ fn 実行時目録をファイル経由で復元する() {
     let Ok(バイト列) = チャンク目録を実行時形式へ格納する(&試験用目録()) else {
         panic!("試験用目録を格納できなかった");
     };
-    let パス = std::env::temp_dir().join("blitz_chunk_directory_file_roundtrip.blitzchunks");
-    if let Err(誤り) = std::fs::write(&パス, &バイト列) {
+    let パス = crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス::osの一時ディレクトリから組み立てる().試験のチャンク目録("chunk_directory_file_roundtrip");
+    if let Err(誤り) = パス.一時ファイル経由で書き込む(&バイト列) {
         panic!("試験用ファイルを書けなかった: {誤り}");
     }
-    let 読込結果 = 実行時チャンク目録のファイル::パスから作る(パス.clone()).読み込む();
-    let _削除結果 = std::fs::remove_file(&パス);
+    let 読込結果 = 実行時チャンク目録のファイル::宣言したファイルから作る(&パス).読み込む();
+    let _削除結果 = パス.消す();
     let Ok(目録) = 読込結果 else {
         panic!("実行時チャンク目録をファイルから読めなかった");
     };

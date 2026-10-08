@@ -1,13 +1,20 @@
 //! 外部持ち込み画像・バッファをグラフへ登録する際の初期状態。用途写像(`usage::image_usage_mapping`等)とは別に扱う: どちらも「取得直後・前フレーム直後で今何も起きていない」状態であり、パス内で実際に使われる用途(カラー出力・提示等)とは異なる固有の値だから。
 //! 焼いた画像(大気のベイク済み画像・遠方環境とその派生表現)の初期状態だけは、焼き直す場合と参照するだけの場合で1つの不変条件の表裏になるため`baked_image`が持つ。局所可視度の2枚は記憶画像としても読まれるため`local_visibility`が別に持つ。
+//! 材質テクスチャ表の画像はレイアウトを常駐の転送が決めるため`材質テクスチャの初期状態`が別に持つ。UIテクスチャの画像も同じ理由で`uiテクスチャの初期状態`が別に持つ。
 
 mod baked_image;
 mod local_visibility;
 mod temporal_reconstruction;
+#[path = "initial_state/uiテクスチャの初期状態.rs"]
+mod uiテクスチャの初期状態;
+#[path = "initial_state/材質テクスチャの初期状態.rs"]
+mod 材質テクスチャの初期状態;
 
 pub(crate) use baked_image::{焼いた画像を参照するだけのときの初期状態, 焼いた画像を焼き直すときの初期状態};
 pub(crate) use local_visibility::局所可視度の画像の前フレーム直後状態;
 pub(crate) use temporal_reconstruction::{前フレーム今のフレームの色読み直後状態, 前フレーム動きベクトル書き込み直後状態, 履歴画像の前フレーム直後状態};
+pub(crate) use uiテクスチャの初期状態::uiテクスチャの画素段読み直後状態;
+pub(crate) use 材質テクスチャの初期状態::材質テクスチャの画素段読み直後状態;
 
 use ash::vk;
 

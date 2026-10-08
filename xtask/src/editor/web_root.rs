@@ -1,31 +1,31 @@
 //! ブラウザ側のエディター画面(`editor_web`)が住む置き場。担当するのは、この置き場に何が在るか
 //! (viteの設定・依存の導入先)と、ここで開発サーバーをどう起動するかである。
-//! 置き場の中の文字列を型の中へ閉じ、呼び出し側へ散らさない。
+//! 置き場の中の名前はリポジトリの中のパスの宣言(`xtask/src/リポジトリのパス/リポジトリの中のパスの宣言.rs`)が持ち、この型は宣言から組み立てた絶対パスだけを受け取る。
 
-use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use blitz_file::絶対ファイルパス;
+
 use super::process_tree::子プロセスの木;
+use crate::リポジトリのパス::エディター画面のパッケージのパス;
 
 pub(crate) struct エディター画面の置き場 {
-    パス: PathBuf,
+    パッケージ: エディター画面のパッケージのパス,
 }
 
 impl エディター画面の置き場 {
-    pub(crate) fn リポジトリルートから求める(リポジトリルート: &Path) -> Self {
-        Self {
-            パス: リポジトリルート.join("editor_web")
-        }
+    pub(crate) fn 宣言したパッケージから作る(パッケージ: エディター画面のパッケージのパス) -> Self {
+        Self { パッケージ }
     }
 
     /// viteの設定ファイル。開発サーバーの待ち受け口の番号の正本がここに在る。
-    pub(crate) fn vite設定のパス(&self) -> PathBuf {
-        self.パス.join("vite.config.ts")
+    pub(crate) fn vite設定のパス(&self) -> &絶対ファイルパス {
+        self.パッケージ.vite設定()
     }
 
     /// 依存の導入が済んでいなければ開発サーバーは起動できないため、起動を試みる前に見る。
     fn 依存の導入が済んでいるか(&self) -> bool {
-        self.パス.join("node_modules").is_dir()
+        self.パッケージ.依存の導入先().このディレクトリ().在るか()
     }
 
     pub(crate) fn 開発サーバーの起動を試みる(&self) -> Option<子プロセスの木> {
@@ -35,7 +35,7 @@ impl エディター画面の置き場 {
             return None;
         }
         let npmプログラム名 = if cfg!(windows) { "npm.cmd" } else { "npm" };
-        match Command::new(npmプログラム名).args(["run", "dev"]).current_dir(&self.パス).spawn() {
+        match Command::new(npmプログラム名).args(["run", "dev"]).current_dir(self.パッケージ.このディレクトリ().外部の道具へ渡すパス()).spawn() {
             Ok(子) => Some(子プロセスの木::起動済みの子から作る(子)),
             Err(原因) => {
                 println!("editor_webの開発サーバーを起動できない: {原因}");

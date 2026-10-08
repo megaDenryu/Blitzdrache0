@@ -35,6 +35,6 @@ fn 変更した本数と容量で二件を読み終える() {
     assert!(完了を待つ(&読込器).結果().is_ok());
     assert!(完了を待つ(&読込器).結果().is_ok());
     for パス in パス一覧 {
-        assert!(std::fs::remove_file(パス).is_ok());
+        assert!(パス.消す().is_ok());
     }
 }

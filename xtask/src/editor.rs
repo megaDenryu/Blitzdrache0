@@ -8,7 +8,9 @@
 //! (参照: `crates/editor_server/src/project_root.rs`)。検証用の使い捨てルートを渡すことで、
 //! E2Eや検証が本物の`editor_data`を汚さずに済む。
 
-use std::{path::Path, process::Command, sync::Arc, time::Duration};
+use std::{process::Command, sync::Arc, time::Duration};
+
+use blitz_file::絶対ディレクトリパス;
 
 use self::{
     dev_server_port::開発サーバーの待ち受け口, kill_with_parent::親と道連れに終わる子孫の束, process_tree::子プロセスの木, project_root::プロジェクトルート, shutdown_registry::停止台帳, web_root::エディター画面の置き場
@@ -25,12 +27,13 @@ mod shutdown_registry;
 mod web_root;
 
 pub fn エディターサーバーを起動する(追加引数: &[String]) -> Result<(), String> {
-    let リポジトリルート = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let 画面の置き場 = エディター画面の置き場::リポジトリルートから求める(&リポジトリルート);
-    let プロジェクトルート = プロジェクトルート::引数から解く(追加引数, &リポジトリルート);
+    let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();
+    let 画面の置き場 = エディター画面の置き場::宣言したパッケージから作る(リポジトリ.エディター画面のパッケージ().clone());
+    let リポジトリルート = リポジトリ.このディレクトリ();
+    let プロジェクトルート = プロジェクトルート::引数から解く(追加引数, リポジトリルート).map_err(|原因| 原因.to_string())?;
 
-    let カタログ = building_outline_catalog::既定のファイルへ書き出す(&リポジトリルート, &プロジェクトルート)?;
-    println!("建物外形カタログ: {}", カタログ.display());
+    let カタログ = building_outline_catalog::既定のファイルへ書き出す(リポジトリルート, &プロジェクトルート)?;
+    println!("建物外形カタログ: {カタログ}");
     if let Some(待ち受け口) = 開発サーバーの待ち受け口::vite設定から読み取る(&画面の置き場) {
         待ち受け口.塞がっているなら残りの掃除を案内する();
     }
@@ -39,7 +42,7 @@ pub fn エディターサーバーを起動する(追加引数: &[String]) -> Re
     interrupt::割り込みを捕らえて台帳の木を終わらせるようにする(Arc::clone(&台帳));
     let 道連れの束 = 親と道連れに終わる子孫の束::親が消えたら道連れにする設定で作る();
 
-    let mut サーバー = 編集サーバーを起動する(&リポジトリルート, 追加引数)?;
+    let mut サーバー = 編集サーバーを起動する(リポジトリルート, 追加引数)?;
     道連れの束.木を道連れに加える(&サーバー);
     台帳.木を登録する(サーバー.番号());
     let mut web開発サーバー = 画面の置き場.開発サーバーの起動を試みる();
@@ -53,11 +56,11 @@ pub fn エディターサーバーを起動する(追加引数: &[String]) -> Re
     Ok(())
 }
 
-fn 編集サーバーを起動する(リポジトリルート: &Path, 追加引数: &[String]) -> Result<子プロセスの木, String> {
+fn 編集サーバーを起動する(リポジトリルート: &絶対ディレクトリパス, 追加引数: &[String]) -> Result<子プロセスの木, String> {
     Command::new("cargo")
         .args(["run", "-p", "editor_server"])
         .args(editor_serverへ渡す引数を組み立てる(追加引数))
-        .current_dir(リポジトリルート)
+        .current_dir(リポジトリルート.外部の道具へ渡すパス())
         .spawn()
         .map(子プロセスの木::起動済みの子から作る)
         .map_err(|原因| format!("編集サーバーの起動に失敗した: {原因}"))

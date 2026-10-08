@@ -46,8 +46,9 @@
 //! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
 //! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
 //! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
-//! blitz_atomic_file_write は一時ファイル経由の書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。資産のコンパイラと editor_server と blitz_app と
+//! blitz_file は一時ファイル経由の書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。資産のコンパイラと editor_server と blitz_app と
 //! エディター基盤のコアは、書き込みの写しを持たないために依存する(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」)。
+//! xtask の blitz_file は、リポジトリの中の木と検証の出力の置き場をパスの木で宣言するための依存である(参照: `_doc/設計/パスの宣言.md`)。
 //! blitz_editor_core はネイティブ版エディターの層3であり、画面(egui・sengen_egui)も描画(blitz_render・blitz_engine)もゲームドメインも知らない。
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
@@ -60,7 +61,7 @@
 //! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
-//! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
+//! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
@@ -79,15 +80,15 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
-    ("blitz_collision", &["blitz_math", "thiserror"]), // 衝突数学層。世界もチャンクもアセットもGPUも知らない
-    ("blitz_atomic_file_write", &[]),                  // 一時ファイル経由の書き込みの正本。依存ゼロ
-    ("blitz_engine", &["blitz_collision", "blitz_math", "blitz_render", "thiserror"]),
-    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]), // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
+    ("blitz_collision", &["blitz_math", "thiserror"]),                                               // 衝突数学層。世界もチャンクもアセットもGPUも知らない
+    ("blitz_file", &[]),                                                                             // 一時ファイル経由の書き込みの正本。依存ゼロ
+    ("blitz_engine", &["blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため
+    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     (
         "blitz_asset_compiler",
         &[
             "blitz_assembly",
-            "blitz_atomic_file_write",
+            "blitz_file",
             "blitz_collision",
             "blitz_engine",
             "blitz_math",
@@ -102,13 +103,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     ),
     ("blitz_terrain_bake", &["blitz_collision", "blitz_engine", "blitz_math", "thiserror"]), // 地形の焼き。ファイルも安定IDもコンパイル係も知らない
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math"]),
-    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),   // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
-    ("blitz_ecs", &["thiserror"]),                                                    // 個体群の基盤。具体ゲームも物理も描画も知らない
-    ("blitz_game", &["blitz_design", "blitz_math"]),                                  // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
-    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),         // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
-    ("blitz_editor_core", &["blitz_atomic_file_write", "blitz_design", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない
+    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]), // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
+    ("blitz_ecs", &["thiserror"]),                                                  // 個体群の基盤。具体ゲームも物理も描画も知らない
+    ("blitz_game", &["blitz_design", "blitz_math"]),                                // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
+    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),       // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_editor_core", &["blitz_file", "blitz_design", "thiserror"]),            // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
-    ("blitz_shader_spirv", &[]),                                                      // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // 表示の据え付け。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
@@ -116,8 +117,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         "blitz_app",
         &[
             "blitz_appearance",
-            "blitz_atomic_file_write", // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
-            "blitz_design",            // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
+            "blitz_file",   // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
+            "blitz_design", // 設計解釈マーカーを付けるため。共有の層のblitz_displayの行を包むためにも要る
             "blitz_display",
             "blitz_engine",
             "blitz_game",
@@ -157,6 +158,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",
+            "rayon",       // 筆が触ったチャンクが2つ以上のとき、チャンクごとの頂点の焼き直しを別のスレッドで並べて行う
             "sengen_egui", // 筆の設定のパネルの木を組む
             "thiserror",
         ],
@@ -165,7 +167,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         "blitz_editor",
         &[
             "blitz_appearance",
-            "blitz_chunk_editing_core", // 地形の焼き直しの計測が焼く高さ場を、層5のチャンクの高さのファイルの型で作る
+            "blitz_chunk_editing_core", // 開いている世界のファイルと編集中のチャンクを層5の型で扱い、地形の焼き直しの計測が焼く高さの格子を世界の高さの格子で作る
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
@@ -180,9 +182,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "winit",
         ],
     ),
-    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
+    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
     (
         "editor_server",
-        &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_atomic_file_write", "blitz_engine"],
+        &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_file", "blitz_engine"],
     ),
 ];

@@ -15,12 +15,11 @@ const 家屋の件数: usize = 3;
 #[test]
 fn 生成したカタログを編集サーバーの型で読み戻すと定義5件と家屋3件になる() {
     let 生成したカタログ = 実体から組み立てる();
-    let 一時ディレクトリ = std::env::temp_dir().join(format!("editor_server_catalog_contract_{}", std::process::id()));
-    let ファイル = 建物外形カタログのファイル::生成する(一時ディレクトリ.join("building_outline_catalog.json"));
+    let 一時 = crate::common::一時プロジェクト::生成する("building_outline_catalog_contract");
+    let ファイル = 建物外形カタログのファイル::リポジトリルートから生成する(一時.リポジトリルート().ディレクトリ());
     ファイル.書き出す(&生成したカタログ).unwrap();
 
-    let 読み戻したカタログ = 建物外形カタログ::ファイルから読み取る(ファイル.パス()).unwrap();
-    let _ = std::fs::remove_dir_all(&一時ディレクトリ);
+    let 読み戻したカタログ = 建物外形カタログ::ファイルから読み取る(ファイル.ファイル()).unwrap();
 
     assert_eq!(読み戻したカタログ.建物定義一覧.len(), 定義の件数);
     let 家屋 = 読み戻したカタログ.建物定義一覧.iter().filter(|定義| 定義.用途 == 建物定義の用途::家屋).count();

@@ -4,25 +4,24 @@
 
 #![allow(clippy::unwrap_used)]
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
+
+use blitz_file::絶対ディレクトリパス;
 
 use super::dependency_digest::今回の宣言と依存一式の内容ハッシュを求める;
 
 const 同じ中身: &[u8] = b"height grid bytes";
 
 /// 検査ごとに専用のディレクトリを作り直す。同時に走る他の検査とファイルを取り合わないためである。
-fn 作り直した検査用ディレクトリ(検査名: &str) -> PathBuf {
-    let ディレクトリ = std::env::temp_dir().join("blitz_generation_ledger_digest").join(検査名);
-    let _ = std::fs::remove_dir_all(&ディレクトリ);
-    std::fs::create_dir_all(&ディレクトリ).unwrap();
-    ディレクトリ
+fn 作り直した検査用ディレクトリ(検査名: &str) -> 絶対ディレクトリパス {
+    crate::試験の置き場::作り直す(&format!("generation_ledger_digest_{検査名}"))
 }
 
-fn ファイルを置く(パス: &Path, 中身: &[u8]) {
-    if let Some(親) = パス.parent() {
-        std::fs::create_dir_all(親).unwrap();
-    }
-    std::fs::write(パス, 中身).unwrap();
+/// ディレクトリの直下へファイルを置き、カタログの依存一覧が持つ形(生のパス)で返す。
+fn ファイルを置く(ディレクトリ: &絶対ディレクトリパス, 名前: &str, 中身: &[u8]) -> PathBuf {
+    let ファイル = crate::試験の置き場::直下のファイル(ディレクトリ, 名前);
+    ファイル.親のディレクトリを作って一時ファイル経由で書き込む(中身).unwrap();
+    ファイル.外部の道具へ渡すパス().to_path_buf()
 }
 
 /// ソースルートを切り替えた実行は焼き直す。前回の依存一覧は古いルートのファイルを指したままであり、
@@ -30,10 +29,8 @@ fn ファイルを置く(パス: &Path, 中身: &[u8]) {
 #[test]
 fn ソースルートを切り替えたら鍵が変わる() {
     let 検査用 = 作り直した検査用ディレクトリ("source_root_switch");
-    let 古いルートのソース = 検査用.join("a").join("chunk.heightgrid");
-    let 新しいルートのソース = 検査用.join("b").join("chunk.heightgrid");
-    ファイルを置く(&古いルートのソース, 同じ中身);
-    ファイルを置く(&新しいルートのソース, 同じ中身);
+    let 古いルートのソース = ファイルを置く(&crate::試験の置き場::作らない子のディレクトリ(&検査用, "a"), "chunk.heightgrid", 同じ中身);
+    let 新しいルートのソース = ファイルを置く(&crate::試験の置き場::作らない子のディレクトリ(&検査用, "b"), "chunk.heightgrid", 同じ中身);
 
     let 前回の依存一覧 = vec![古いルートのソース.clone()];
     let 前回の鍵 = 今回の宣言と依存一式の内容ハッシュを求める(&古いルートのソース, &前回の依存一覧).unwrap();
@@ -45,10 +42,8 @@ fn ソースルートを切り替えたら鍵が変わる() {
 #[test]
 fn 同じ安定idの参照先を付け替えたら鍵が変わる() {
     let 検査用 = 作り直した検査用ディレクトリ("declaration_repoint");
-    let 元の参照先 = 検査用.join("chunk.heightgrid");
-    let 付け替えた参照先 = 検査用.join("chunk_renamed.heightgrid");
-    ファイルを置く(&元の参照先, 同じ中身);
-    ファイルを置く(&付け替えた参照先, 同じ中身);
+    let 元の参照先 = ファイルを置く(&検査用, "chunk.heightgrid", 同じ中身);
+    let 付け替えた参照先 = ファイルを置く(&検査用, "chunk_renamed.heightgrid", 同じ中身);
 
     let 前回の依存一覧 = vec![元の参照先.clone()];
     let 前回の鍵 = 今回の宣言と依存一式の内容ハッシュを求める(&元の参照先, &前回の依存一覧).unwrap();
@@ -60,8 +55,7 @@ fn 同じ安定idの参照先を付け替えたら鍵が変わる() {
 #[test]
 fn 宣言も依存も動かなければ鍵は同じ() {
     let 検査用 = 作り直した検査用ディレクトリ("no_change");
-    let ソース = 検査用.join("chunk.heightgrid");
-    ファイルを置く(&ソース, 同じ中身);
+    let ソース = ファイルを置く(&検査用, "chunk.heightgrid", 同じ中身);
 
     let 依存一覧 = vec![ソース.clone()];
     let 一度目 = 今回の宣言と依存一式の内容ハッシュを求める(&ソース, &依存一覧).unwrap();
@@ -73,13 +67,11 @@ fn 宣言も依存も動かなければ鍵は同じ() {
 #[test]
 fn 宣言以外の依存の中身が変われば鍵が変わる() {
     let 検査用 = 作り直した検査用ディレクトリ("dependency_content_change");
-    let 宣言のソース = 検査用.join("chunk.heightgrid");
-    let 原型 = 検査用.join("prototype.gltf");
-    ファイルを置く(&宣言のソース, 同じ中身);
-    ファイルを置く(&原型, b"prototype");
+    let 宣言のソース = ファイルを置く(&検査用, "chunk.heightgrid", 同じ中身);
+    let 原型 = ファイルを置く(&検査用, "prototype.gltf", b"prototype");
     let 依存一覧 = vec![宣言のソース.clone(), 原型.clone()];
     let 変える前 = 今回の宣言と依存一式の内容ハッシュを求める(&宣言のソース, &依存一覧).unwrap();
-    ファイルを置く(&原型, b"prototype changed");
+    ファイルを置く(&検査用, "prototype.gltf", b"prototype changed");
     let 変えた後 = 今回の宣言と依存一式の内容ハッシュを求める(&宣言のソース, &依存一覧).unwrap();
     assert_ne!(変える前, 変えた後);
 }

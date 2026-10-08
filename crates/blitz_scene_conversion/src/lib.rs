@@ -29,6 +29,7 @@ mod 群可視材料の登録の定義;
 pub mod 変換の試験の材料;
 
 pub use conversion_materials::シーンを描画入力へ写す材料;
+pub use convert::メッシュ頂点属性をレンダラーの頂点へ写す;
 pub use draw_object_layout::描画対象の並べ方;
 pub use draw_object_order::描画対象の走査順;
 pub use object_count::{描画対象数, 描画対象数エラー};

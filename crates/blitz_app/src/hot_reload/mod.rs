@@ -4,11 +4,12 @@ mod asset_watch;
 mod compile;
 mod compile_error;
 mod dir_mtime;
-mod mtime;
 mod reload_result;
 mod shader_watch;
 mod slangc;
 mod watched_shader;
+#[path = "ホットリロードの確認で起きたことの定義.rs"]
+mod ホットリロードの確認で起きたことの定義;
 use std::time::{Duration, Instant};
 
 pub(crate) use asset_reload_error::実行時アセット一式の再読込エラー;
@@ -18,6 +19,7 @@ pub(crate) use compile_error::シェーダー再コンパイルエラー;
 pub(crate) use reload_result::{ホットリロード結果, 公開済みの実行時アセット一式, 起動時シーンの更新};
 use shader_watch::{シェーダー変化結果, シェーダー監視状態};
 pub(crate) use watched_shader::監視するシェーダーの入口ファイル;
+pub(crate) use ホットリロードの確認で起きたことの定義::ホットリロードの確認で起きたこと;
 
 const 確認間隔: Duration = Duration::from_millis(500);
 
@@ -32,7 +34,7 @@ pub(crate) struct ホットリローダー {
 impl ホットリローダー {
     pub(crate) fn 生成する(入口ファイル: &監視するシェーダーの入口ファイル) -> Self {
         Self {
-            シェーダー監視: shader_watch::シェーダー監視状態を構築する(入口ファイル.パス().to_path_buf()),
+            シェーダー監視: shader_watch::シェーダー監視状態を構築する(入口ファイル),
             アセット監視: None,
             前回確認時刻: Instant::now(),
         }

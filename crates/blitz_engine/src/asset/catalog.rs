@@ -1,21 +1,30 @@
-//! カタログ: 安定IDとファイルパスの対応表。パス直接参照を禁じる要石であり、
+//! カタログ: 安定IDと生成物のファイルの対応表。パス直接参照を禁じる要石であり、
 //! ロードAPIはカタログとIDのみを受ける。
-//! 参照: `_doc/計画/ユビキタス言語.md`「カタログ」。
+//!
+//! 生成物の指し方を型の引数に持つ。`カタログ`(既定の引数)は生成物を絶対ファイルパスで指す読んだ後の形であり、ゲームの読み口はこれだけを受け取る。
+//! `ファイルに書くカタログ` は生成物をカタログの並ぶディレクトリからの相対ファイルパスで指す、ファイルの中身の形である。資産のコンパイラが組み立てて書き、`実行時カタログのファイル` が読むときに絶対ファイルパスへ繋ぐ。
+//! 2つを型で分けるのは、相対のまま読み口へ渡すと作業ディレクトリを基準に開いてしまい、置き場を移した実行で生成物が見つからないためである。
+//! 参照: `_doc/計画/ユビキタス言語.md`「カタログ」、`_doc/設計/パスの宣言.md`。
 
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
+
+use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
 use super::id::アセットID;
 use super::{asset_metadata::アセットメタデータ, catalog_entry::カタログ項目, world_provenance::世界の由来};
 
-/// アセットID → ファイルパスの対応表。
+/// アセットID → 生成物の対応表。
 #[derive(Debug)]
-pub struct カタログ {
-    登録一覧: HashMap<アセットID, カタログ項目>,
+pub struct カタログ<生成物の指し方 = 絶対ファイルパス> {
+    登録一覧: HashMap<アセットID, カタログ項目<生成物の指し方>>,
     世界の由来: 世界の由来,
 }
 
-impl カタログ {
+/// 生成物をカタログの並ぶディレクトリからの相対ファイルパスで指す、ファイルに書く形のカタログ。
+pub type ファイルに書くカタログ = カタログ<相対ファイルパス>;
+
+impl<生成物の指し方> カタログ<生成物の指し方> {
     /// 空のカタログを作る。
     pub fn 空を作る() -> Self {
         Self {
@@ -32,35 +41,35 @@ impl カタログ {
         self.世界の由来
     }
 
-    /// アセットIDにファイルパスを対応付ける。
-    pub fn 登録する(&mut self, id: アセットID, パス: PathBuf) {
-        self.詳細を登録する(id, パス, Vec::new(), アセットメタデータ::default());
+    /// アセットIDに生成物を対応付ける。
+    pub fn 登録する(&mut self, id: アセットID, 生成物: 生成物の指し方) {
+        self.詳細を登録する(id, 生成物, Vec::new(), アセットメタデータ::default());
     }
 
-    pub fn 詳細を登録する(&mut self, id: アセットID, 実行時パス: PathBuf, ソース依存一覧: Vec<PathBuf>, メタデータ: アセットメタデータ) {
+    pub fn 詳細を登録する(&mut self, id: アセットID, 実行時パス: 生成物の指し方, ソース依存一覧: Vec<PathBuf>, メタデータ: アセットメタデータ) {
         self.登録一覧.insert(id, カタログ項目::生成する(実行時パス, ソース依存一覧, メタデータ));
     }
 
-    /// アセットIDからファイルパスを参照する。未登録なら`None`。
-    pub fn パスを参照する(&self, id: &アセットID) -> Option<&Path> {
+    /// アセットIDから生成物を参照する。未登録なら`None`。
+    pub fn パスを参照する(&self, id: &アセットID) -> Option<&生成物の指し方> {
         self.登録一覧.get(id).map(カタログ項目::実行時パス)
     }
 
-    pub fn 項目を参照する(&self, id: &アセットID) -> Option<&カタログ項目> {
+    pub fn 項目を参照する(&self, id: &アセットID) -> Option<&カタログ項目<生成物の指し方>> {
         self.登録一覧.get(id)
     }
 
-    /// ホットリロード監視用にID・パスの組を列挙する。
-    pub fn 全登録を走査する(&self) -> impl Iterator<Item = (&アセットID, &Path)> {
+    /// ホットリロード監視用にID・生成物の組を列挙する。
+    pub fn 全登録を走査する(&self) -> impl Iterator<Item = (&アセットID, &生成物の指し方)> {
         self.登録一覧.iter().map(|(id, 項目)| (id, 項目.実行時パス()))
     }
 
-    pub fn 全項目を走査する(&self) -> impl Iterator<Item = (&アセットID, &カタログ項目)> {
+    pub fn 全項目を走査する(&self) -> impl Iterator<Item = (&アセットID, &カタログ項目<生成物の指し方>)> {
         self.登録一覧.iter()
     }
 }
 
-impl Default for カタログ {
+impl<生成物の指し方> Default for カタログ<生成物の指し方> {
     fn default() -> Self {
         Self::空を作る()
     }
@@ -68,10 +77,10 @@ impl Default for カタログ {
 
 #[cfg(test)]
 mod tests {
-    use std::path::{Path, PathBuf};
+    use blitz_file::相対ファイルパス;
 
     use super::super::id::アセットID;
-    use super::カタログ;
+    use super::ファイルに書くカタログ;
 
     fn 試験用id(名前: &str) -> アセットID {
         match アセットID::生成する(名前) {
@@ -80,34 +89,37 @@ mod tests {
         }
     }
 
+    fn 試験用の生成物() -> 相対ファイルパス {
+        match 相対ファイルパス::斜線で区切った表記から確かめて作る("smoke/quad.blitzasset") {
+            Ok(パス) => パス,
+            Err(誤り) => panic!("試験用の相対ファイルパスを作れない: {誤り}"),
+        }
+    }
+
     #[test]
     fn 登録したパスを参照できる() {
         let id = 試験用id("quad");
-        let パス = PathBuf::from("assets/smoke/quad.gltf");
+        let mut カタログ = ファイルに書くカタログ::空を作る();
+        カタログ.登録する(id.clone(), 試験用の生成物());
 
-        let mut カタログ = カタログ::空を作る();
-        カタログ.登録する(id.clone(), パス.clone());
-
-        assert_eq!(カタログ.パスを参照する(&id), Some(パス.as_path()));
+        assert_eq!(カタログ.パスを参照する(&id), Some(&試験用の生成物()));
     }
 
     #[test]
     fn 未登録のidはnoneを返す() {
-        let id = 試験用id("未登録");
-        let カタログ = カタログ::空を作る();
+        let カタログ = ファイルに書くカタログ::空を作る();
 
-        assert_eq!(カタログ.パスを参照する(&id), None);
+        assert_eq!(カタログ.パスを参照する(&試験用id("未登録")), None);
     }
 
     #[test]
     fn 全登録を走査できる() {
         let id = 試験用id("quad");
-        let パス = PathBuf::from("assets/smoke/quad.gltf");
+        let mut カタログ = ファイルに書くカタログ::空を作る();
+        カタログ.登録する(id.clone(), 試験用の生成物());
 
-        let mut カタログ = カタログ::空を作る();
-        カタログ.登録する(id.clone(), パス.clone());
-
-        let 走査結果: Vec<(&アセットID, &Path)> = カタログ.全登録を走査する().collect();
-        assert_eq!(走査結果, vec![(&id, パス.as_path())]);
+        let 生成物 = 試験用の生成物();
+        let 走査結果: Vec<_> = カタログ.全登録を走査する().collect();
+        assert_eq!(走査結果, vec![(&id, &生成物)]);
     }
 }

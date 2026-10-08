@@ -7,6 +7,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
+use editor_server::チャンク座標;
 use tower::ServiceExt;
 
 fn 塔を持つ旧版のチャンク構造のjson() -> serde_json::Value {
@@ -37,10 +38,9 @@ fn 建物を持たない最新のチャンク構造のjson() -> serde_json::Valu
 #[tokio::test]
 async fn 移行できない旧版が残るチャンクへの保存は拒まれ正本は残る() {
     let 一時 = crate::common::一時プロジェクト::生成する("legacy_overwrite_guard");
-    let 構造パス = 一時.ルート().join("editor_data/チャンク/0_0/構造.json");
-    std::fs::create_dir_all(構造パス.parent().unwrap()).unwrap();
+    let 構造パス = 一時.チャンクのパス(チャンク座標::生成する(0, 0)).構造().clone();
     let 旧版のバイト列 = serde_json::to_vec_pretty(&塔を持つ旧版のチャンク構造のjson()).unwrap();
-    std::fs::write(&構造パス, &旧版のバイト列).unwrap();
+    構造パス.親のディレクトリを作って一時ファイル経由で書き込む(&旧版のバイト列).unwrap();
 
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(
@@ -52,5 +52,5 @@ async fn 移行できない旧版が残るチャンクへの保存は拒まれ�
         .await
         .unwrap();
     assert_eq!(応答.status(), StatusCode::CONFLICT);
-    assert_eq!(std::fs::read(&構造パス).unwrap(), 旧版のバイト列, "拒んだ保存が旧版の正本を書き換えている");
+    assert_eq!(構造パス.読む().unwrap(), 旧版のバイト列, "拒んだ保存が旧版の正本を書き換えている");
 }

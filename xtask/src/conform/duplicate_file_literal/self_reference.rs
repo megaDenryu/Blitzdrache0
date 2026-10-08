@@ -9,6 +9,7 @@
 //! 判定に使うのは今の衝突の有無ではなく役割である。衝突で判定すると、対象の文字列を列挙しているのに
 //! たまたま同名が他所に無い台帳を「載せてはいけない」ことになり、同名が現れた日に偽の違反へ変わる。
 
+use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
 use super::extract;
@@ -17,7 +18,7 @@ use crate::conform::source_lexing;
 use crate::conform::violation::違反;
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
+const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/depth_contract/table/camera.rs",
     "xtask/src/conform/depth_contract/table/camera_compare.rs",
     "xtask/src/conform/depth_contract/table/shadow.rs",
@@ -42,6 +43,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
     "xtask/src/conform/shader_binding/table/material_set.rs",
     "xtask/src/conform/shader_binding/table/view_pass_set.rs",
     "xtask/src/conform/shader_binding/table/xpbd_bench_set.rs",
+    "xtask/src/conform/shader_binding/table/重ね描きのセット.rs",
     "xtask/src/conform/shader_constant/table/atmosphere.rs",
     "xtask/src/conform/shader_constant/table/building_grid_source.rs",
     "xtask/src/conform/shader_constant/table/building_outline_catalog.rs",
@@ -61,7 +63,6 @@ const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
     "xtask/src/conform/shader_form/table.rs",
     "xtask/src/conform/shader_uniform_alias/table.rs",
     "xtask/src/conform/single_lighting_slot_write.rs",
-    "xtask/src/conform/verify_output_place.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_app.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_asset_compiler.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_collision.rs",
@@ -72,6 +73,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 59] = [
     "xtask/src/conform/type_metrics_ledger/ledger/table/editor_server.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/other_crates.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/xtask.rs",
+    "xtask/src/conform/type_metrics_ledger/ledger/table/ネイティブ版エディター.rs",
     "xtask/src/conform/wording_contract/table/atmosphere_readback.rs",
     "xtask/src/conform/wording_contract/table/cloth_xpbd_reference.rs",
     "xtask/src/conform/wording_contract/table/exit_report.rs",
@@ -90,10 +92,10 @@ pub(super) fn 台帳のファイルか(パス: &Path) -> bool {
 
 /// 一覧に載っているのに台帳でなくなったファイルを違反として報告し、一覧からの削除を強制する。
 /// 台帳であることの印は、対象の文字列(ファイル名らしい文字列リテラル)を1つ以上列挙していることである。
-pub(super) fn 一覧の陳腐化を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
+pub(super) fn 一覧の陳腐化を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
     let mut 違反一覧 = Vec::new();
     for 台帳 in 対象の文字列を列挙する台帳一覧 {
-        let 内容 = std::fs::read_to_string(Path::new(台帳)).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(Path::new(台帳), 誤り))?;
+        let 内容 = 読み手.読む(Path::new(台帳))?;
         if !対象の文字列を列挙しているか(&内容) {
             違反一覧.push(違反::ファイル単位(
                 PathBuf::from(台帳),

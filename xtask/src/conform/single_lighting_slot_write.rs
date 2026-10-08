@@ -6,13 +6,13 @@
 //! 1つであれば、その1つがフェンス待ちの後にあることの確認で規律が閉じる
 //! (参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」の段5の検収ゲート(i))。
 
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::PathBuf;
 
 use super::error::規約検査の破れ;
 use super::violation::違反;
 use crate::file_scan;
 
-const 走査対象ディレクトリ一覧: [&str; 1] = ["crates"];
 const 走査対象拡張子一覧: [&str; 1] = ["rs"];
 /// 書き込みのメソッド名。定義と呼び出しの両方がこの文字列を持つ。
 const 書き込みの名前: &str = "スロットへ書き込む";
@@ -21,13 +21,14 @@ const 定義ファイル: &str = "lighting_query/mod.rs";
 /// 唯一の呼び出し元。フェンス待ちの後に呼ばれることをこのファイルの冒頭が述べる。
 const 唯一の呼び出し元: &str = "renderer/uniform_write.rs";
 
-pub fn 照明問い合わせスロットへの書き込み元を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let ファイル一覧 = file_scan::対象ファイル一覧を集める(&走査対象ディレクトリ一覧, &走査対象拡張子一覧)?;
+pub fn 照明問い合わせスロットへの書き込み元を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+    let リポジトリ = 読み手.リポジトリ();
+    let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &走査対象拡張子一覧)?;
     let mut 違反一覧 = Vec::new();
     let mut 呼び出し元を見たか = false;
     for パス in &ファイル一覧 {
         let 表示 = パス.display().to_string().replace(std::path::MAIN_SEPARATOR, "/");
-        let 内容 = std::fs::read_to_string(パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(パス, 誤り))?;
+        let 内容 = 読み手.読む(パス)?;
         if !内容.contains(書き込みの名前) || 表示.ends_with(定義ファイル) {
             continue;
         }

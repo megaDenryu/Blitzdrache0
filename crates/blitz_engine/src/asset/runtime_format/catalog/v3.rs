@@ -8,14 +8,16 @@ mod write;
 use std::collections::HashSet;
 use std::path::PathBuf;
 
+use blitz_file::相対ファイルパス;
+
 use super::super::scene::bytes::読取位置;
 use super::super::アセット実行時形式エラー;
 use super::bytes;
-use crate::asset::{アセットID, アセットメタデータ, カタログ, 高さ場の標本数};
+use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ, 高さ場の標本数};
 
 struct カタログ項目V3 {
     id: アセットID,
-    実行時パス: PathBuf,
+    実行時パス: 相対ファイルパス,
     依存一覧: Vec<PathBuf>,
     メタデータ: アセットメタデータ,
 }
@@ -23,8 +25,8 @@ struct カタログ項目V3 {
 struct カタログV3(Vec<カタログ項目V3>);
 
 impl カタログV3 {
-    fn 最新へ変換する(self) -> カタログ {
-        let mut 最新 = カタログ::空を作る();
+    fn 最新へ変換する(self) -> ファイルに書くカタログ {
+        let mut 最新 = ファイルに書くカタログ::空を作る();
         for 項目 in self.0 {
             最新.詳細を登録する(項目.id, 項目.実行時パス, 項目.依存一覧, 項目.メタデータ);
         }
@@ -34,7 +36,7 @@ impl カタログV3 {
 
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 32;
 
-pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ, アセット実行時形式エラー> {
+pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセット実行時形式エラー> {
     let mut 入力 = 読取位置::生成する(内容);
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);

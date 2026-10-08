@@ -47,10 +47,9 @@ pub async fn 散布を載せて書き出す(識別子: &str) -> super::一時プ
 }
 
 pub fn 書き出したチャンクソースを読む(一時: &super::一時プロジェクト) -> 読み取るチャンクソース {
-    let パス = 一時.ルート().join("assets/editor_world/editor_chunk_x0_z0.json");
-    serde_json::from_slice(&std::fs::read(&パス).unwrap()).unwrap()
+    serde_json::from_slice(&super::原点のチャンクの版付きチャンクソース(一時).読む().unwrap()).unwrap()
 }
 
 pub fn 焼いたチャンクのバイト列を読む(一時: &super::一時プロジェクト) -> Vec<u8> {
-    std::fs::read(一時.ルート().join("target/editor_world_assets/editor_terrain_x0_z0.blitzasset")).unwrap()
+    一時.焼いた生成物("editor_terrain_x0_z0").読む().unwrap()
 }

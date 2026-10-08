@@ -2,26 +2,19 @@
 //! 確認する。Fox.glbの唯一のプリミティブはPOSITION/TEXCOORD_0/JOINTS_0/WEIGHTS_0のみを
 //! 持ちNORMAL/TANGENTが無いため、全頂点が計算充填の対象になる。
 //!
-//! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして
-//! 実行される（リポジトリルートではない）ため、`CARGO_MANIFEST_DIR`からの相対パスで
-//! リポジトリルート直下のassets/を参照する。`cargo xtask fetch-assets`で取得済みが前提。
+//! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして実行されるため、
+//! リポジトリのソースルートは作業ディレクトリでなく`試験の置き場`が導く。`cargo xtask fetch-assets`で取得済みが前提。
 
-use std::path::PathBuf;
+use blitz_asset_compiler::{コンパイル時カタログ, ソースアセットのコンパイル係, テクスチャ格納の方式, 宣言したソース, 種の由来, 配置の種};
+use blitz_engine::{アセットID, チャンク座標};
 
-use blitz_asset_compiler::{ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
-use blitz_engine::{アセットID, カタログ, チャンク座標};
-
-fn リポジトリルートからのパス(相対パス: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").join(相対パス)
-}
-
-fn 試験用カタログ() -> (カタログ, アセットID) {
+fn 試験用カタログ() -> (コンパイル時カタログ, アセットID) {
     let id = match アセットID::生成する("fox") {
         Ok(id) => id,
         Err(誤り) => panic!("試験用IDの生成に失敗した: {誤り}"),
     };
-    let mut カタログ = カタログ::空を作る();
-    カタログ.登録する(id.clone(), リポジトリルートからのパス("assets/samples/Fox/Fox.glb"));
+    let mut カタログ = コンパイル時カタログ::空を作る();
+    カタログ.登録する(id.clone(), crate::試験の置き場::リポジトリの宣言したソース(宣言したソース::キツネの見本));
     (カタログ, id)
 }
 

@@ -11,7 +11,7 @@
 
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::検収エラー;
 use crate::asset_generator::世界名;
@@ -32,9 +32,9 @@ pub(super) enum 律速切り分けの計測エラー {
     検証用ソースアセットを生成できなかった,
     計測世界の実行時アセットを生成できなかった { 世界: 世界名 },
     計測世界のアセットが焼かれていない { 世界: 世界名 }, // 到達すれば焼く工程と参照する工程で世界の並びが食い違っている
-    出力先を作れなかった { パス: PathBuf, 誤り: std::io::Error },
-    実行の標準出力を書けなかった { パス: PathBuf, 誤り: std::io::Error },
-    生値を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    出力先を作れなかった { パス: 絶対ディレクトリパス, 誤り: std::io::Error },
+    実行の標準出力を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
+    生値を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     アプリを起こせなかった { 起こし方: &'static str, 誤り: std::io::Error },
     実行が失敗して終わった { 実行番号: usize, 終了状態: String },
 }

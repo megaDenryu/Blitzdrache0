@@ -7,6 +7,6 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-blitz_atomic_file_write = { path = "../blitz_atomic_file_write" }
+blitz_file = { path = "../blitz_file" }
 blitz_design = { path = "../blitz_design" }
 thiserror = { workspace = true }

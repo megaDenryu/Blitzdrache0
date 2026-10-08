@@ -9,17 +9,18 @@
 
 mod table;
 
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::fmt;
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査の破れ;
 use super::violation::違反;
 
-pub fn 全定数を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全定数を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
     let mut 違反一覧 = Vec::new();
     for 組 in table::領域一覧.iter().copied().flatten() {
-        let 正本 = 値を読む(組.正本パス, 組.正本の前置き)?;
-        let 写し = 値を読む(組.写しパス, 組.写しの前置き)?;
+        let 正本 = 値を読む(読み手, 組.正本パス, 組.正本の前置き)?;
+        let 写し = 値を読む(読み手, 組.写しパス, 組.写しの前置き)?;
         if 正本 != 写し {
             違反一覧.push(違反::ファイル単位(
                 PathBuf::from(組.写しパス),
@@ -49,8 +50,8 @@ impl fmt::Display for 定数の値 {
 /// 前置きで始まる行を1本見つけ、引用符で始まるなら次の引用符までを文字列として、そうでなければセミコロンまでを数として読む。
 /// 見つからない場合を違反でなく失敗として扱うのは、宣言の消失を「一致した」と読み替えないためである。
 /// 文字列は逃がし記号を解かずに読む。突き合わせる文字列の定数が、逃がし記号も引用符も含まない語だけであるためである。
-fn 値を読む(パス: &'static str, 前置き: &'static str) -> Result<定数の値, 規約検査の破れ> {
-    let 内容 = std::fs::read_to_string(Path::new(パス)).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(Path::new(パス), 誤り))?;
+fn 値を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<定数の値, 規約検査の破れ> {
+    let 内容 = 読み手.読む(Path::new(パス))?;
     let 行 = 内容.lines().find(|行| 行.trim_start().starts_with(前置き)).ok_or(規約検査の破れ::定数の宣言が無い { パス, 前置き })?;
     let 値の表記 = 行.trim_start().trim_start_matches(前置き).trim_start();
     if let Some(引用符の後) = 値の表記.strip_prefix('"') {

@@ -1,5 +1,5 @@
 //! 試験用の利用者のコマンドと、確かめた適用と、取り消しの材料と、確かめの失敗。
-//! 取り消しの材料は、点の列については変更前の情報(戻す操作1つ)だけを持ち、導かれる変更については塗りと被覆の記録の変更前の値を持つ。
+//! 取り消しの材料は、点の列については変更前の情報(戻す操作1つ)だけを持ち、導かれる変更については塗りと泥の被覆の変更前の値を持つ。
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum 道路点のコマンド {
@@ -26,7 +26,7 @@ pub(super) enum 点の列の戻し {
 pub(super) struct 道路点の取り消しの材料 {
     pub(super) 点の列の戻し: 点の列の戻し,
     pub(super) 塗り: Vec<u8>,
-    pub(super) 被覆の記録: Vec<Option<u8>>,
+    pub(super) 泥の被覆: Vec<Option<u8>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

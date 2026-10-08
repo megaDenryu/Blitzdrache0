@@ -1,20 +1,20 @@
 //! 計測条件をblitz_appの起動引数へ写す、実計測と非GPU計画表示の共通境界。
 
-use std::path::Path;
+use blitz_file::絶対ファイルパス;
 
 use super::大規模世界の計測指定;
 
 #[cfg(test)]
 mod tests;
 
-pub(crate) fn 起動引数を作る(指定: &大規模世界の計測指定, シェーダー入口: &Path) -> Vec<String> {
+pub(crate) fn 起動引数を作る(指定: &大規模世界の計測指定, シェーダー入口: &絶対ファイルパス) -> Vec<String> {
     let mut 引数 = vec!["--scene".to_string(), 指定.シーン.文字列().to_string(), "--benchmark-frames".to_string(), 指定.フレーム数.to_string()];
     引数.extend(ストリーミング計測の起動引数を作る(指定, シェーダー入口));
-    引数.extend(["--asset-root".to_string(), 指定.アセットルート.display().to_string()]);
+    引数.extend(["--asset-root".to_string(), 指定.アセットルート.to_string()]);
     引数
 }
 
-pub(crate) fn ストリーミング計測の起動引数を作る(指定: &大規模世界の計測指定, シェーダー入口: &Path) -> Vec<String> {
+pub(crate) fn ストリーミング計測の起動引数を作る(指定: &大規模世界の計測指定, シェーダー入口: &絶対ファイルパス) -> Vec<String> {
     let mut 引数 = vec!["--streaming".to_string(), "--streaming-route".to_string()];
     値を足す(&mut 引数, "--streaming-preload-radius", 指定.先読み半径);
     値を足す(&mut 引数, "--streaming-ram-limit", 指定.ramの上限バイト数);
@@ -39,7 +39,7 @@ pub(crate) fn ストリーミング計測の起動引数を作る(指定: &大�
         ]
         .map(str::to_string),
     );
-    引数.extend(["--shader-source".to_string(), シェーダー入口.display().to_string()]);
+    引数.extend(["--shader-source".to_string(), シェーダー入口.to_string()]);
     引数
 }
 

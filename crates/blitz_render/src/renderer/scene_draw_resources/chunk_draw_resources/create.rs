@@ -3,12 +3,12 @@
 
 use super::super::create::チャンク描画資源生成材料;
 use super::super::render_object_resources::{self, 描画対象資源};
-use super::{チャンク描画資源, 資源一覧を破棄する};
+use super::{チャンク描画資源, 資源一覧を破棄する, 重みの画像を書き換える資源};
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーエラー;
 use crate::render_object_material::描画対象素材;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{ジオメトリセット参照, 描画対象ディスクリプタプール};
+use crate::vulkan::descriptor::{シーンセットレイアウト一式, ジオメトリセット参照, 描画対象ディスクリプタプール};
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::visible_id::可視ID列バッファ;
 
@@ -27,9 +27,18 @@ impl チャンク描画資源 {
                 return Err(誤り);
             }
         };
-        let ディスクリプタ = match ディスクリプタを生成する(device, 材料, &描画対象資源一覧, &単一個体用可視id列) {
+        let ディスクリプタ = match ディスクリプタを生成する(device, 材料.セットレイアウト, &描画対象資源一覧, &単一個体用可視id列) {
             Ok(値) => 値,
             Err(誤り) => {
+                単一個体用可視id列.破棄する(device);
+                資源一覧を破棄する(device, &描画対象資源一覧);
+                return Err(誤り);
+            }
+        };
+        let 重みの画像を書き換える資源一覧 = match 重みの画像を書き換える資源::宣言ごとに生成する(確保係, 材料.重みの画像を書き換える描画対象一覧, 描画対象一覧) {
+            Ok(値) => 値,
+            Err(誤り) => {
+                ディスクリプタ.破棄する(device);
                 単一個体用可視id列.破棄する(device);
                 資源一覧を破棄する(device, &描画対象資源一覧);
                 return Err(誤り);
@@ -41,16 +50,17 @@ impl チャンク描画資源 {
             描画対象資源一覧,
             単一個体用可視id列,
             ディスクリプタ,
+            重みの画像を書き換える資源一覧,
         })
     }
 }
 
 fn ディスクリプタを生成する(
     device: &GPUデバイス,
-    材料: チャンク描画資源生成材料<'_>,
+    セットレイアウト: &シーンセットレイアウト一式,
     描画対象資源一覧: &[描画対象資源],
     単一個体用可視id列: &可視ID列バッファ,
 ) -> Result<描画対象ディスクリプタプール, レンダラーエラー> {
     let ジオメトリ参照一覧 = 描画対象資源一覧.iter().map(|資源| 資源.ジオメトリセット参照を作る(単一個体用可視id列)).collect::<Vec<ジオメトリセット参照>>();
-    描画対象ディスクリプタプール::生成する(device, 材料.セットレイアウト, &ジオメトリ参照一覧)
+    描画対象ディスクリプタプール::生成する(device, セットレイアウト, &ジオメトリ参照一覧)
 }

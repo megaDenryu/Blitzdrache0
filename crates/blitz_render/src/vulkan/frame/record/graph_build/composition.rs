@@ -4,7 +4,7 @@ use super::{base_images, post_passes, post_setup, readback_stage, stages};
 use crate::clear_color::クリアカラー;
 use crate::extent::{シーンを描く矩形, 提示の寸法};
 use crate::frame_composition::{フレームの処理位置, フレーム構成};
-use crate::vulkan::frame::record::ui_pass;
+use crate::vulkan::frame::record::{ui_pass, 重ね描きのパス};
 use crate::vulkan::frame::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
 use crate::vulkan::graph;
 
@@ -61,9 +61,15 @@ pub(super) fn フレームの処理位置の列を展開して積む<'a>(
                 let ポスト = ポスト.unwrap_or_else(|| panic!("フレーム構成にポスト処理があるが資源が無い"));
                 post_passes::ポストプロセスパス列を積む(グラフ, ポスト, 基本, 任意.時間再構成, 任意.時間再構成の合成入力, シーンを描く矩形);
             }
+            フレームの処理位置::重ね描き => {
+                // 線も三角形も渡さないフレームはパスを積まない。ゲームのフレームはすべてこちらであり、グラフもバリアも増えない。
+                if let Some(入力) = 任意.重ね描き {
+                    グラフ.パスを積む(重ね描きのパス::重ね描きのパスを宣言する(基本.スワップチェーン, 基本.深度, 入力, シーンを描く矩形));
+                }
+            }
             フレームの処理位置::UI => {
                 if let Some(入力) = 任意.ui {
-                    グラフ.パスを積む(ui_pass::ui描画パスを宣言する(基本.スワップチェーン, 入力, 提示の寸法));
+                    ui_pass::ui描画パスを積む(グラフ, 基本.スワップチェーン, 入力, 提示の寸法);
                 }
             }
             フレームの処理位置::読み戻し => readback_stage::読み戻しを積む(グラフ, 描画方式, 基本, ポスト, 局所可視度),

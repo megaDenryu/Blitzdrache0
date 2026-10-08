@@ -11,17 +11,15 @@
 //! 利用者のディレクトリの外のドライブ文字の無い絶対パス(`/tmp/` など)である。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use super::super::error::規約検査の破れ;
 use super::super::source_lexing::{字句の区分, 字句の断片, 字句へ分ける};
 use super::super::violation::違反;
 use super::super::ソースごとの判定::原文から違反を見つける判定;
 use super::コードの語の判定;
-use crate::verify::検証の出力ルート;
+use crate::リポジトリのパス::{リポジトリの中のパス, 出力の木の名前};
 
-/// conform を起動する場所。リポジトリルートである。
-const リポジトリルート: &str = ".";
 /// ビルド時に cargo が渡す、開発機のパスを持つ環境変数の名前。
 const ビルド時のパスの環境変数一覧: [&str; 5] = ["CARGO_MANIFEST_DIR", "CARGO_MANIFEST_PATH", "OUT_DIR", "CARGO_TARGET_DIR", "CARGO_TARGET_TMPDIR"];
 /// パスの区切り。Windows の区切りでも書けるため両方を見る。
@@ -43,14 +41,19 @@ pub(super) struct リポジトリに頼る書き方の判定 {
 impl リポジトリに頼る書き方の判定 {
     /// リポジトリルートを開き、直下のファイルとディレクトリの名前に出力の木の名前を足して持つ。検査のたびに読むのは、名前を写して持つと直下にディレクトリを足したときに古びるためである。
     /// 出力の木は CARGO_TARGET_DIR でよそへ移せるため、直下に無くても足す。
-    pub(super) fn リポジトリルートを読んで作る() -> Result<Self, 規約検査の破れ> {
+    pub(super) fn リポジトリルートを読んで作る(リポジトリ: &リポジトリの中のパス) -> Result<Self, 規約検査の破れ> {
+        let リポジトリルート = リポジトリ.このディレクトリ();
         let 読めなかった = |誤り| 規約検査の破れ::検査対象のディレクトリを読めなかった {
-            ディレクトリ: PathBuf::from(リポジトリルート),
+            ディレクトリ: リポジトリルート.外部の道具へ渡すパス().to_path_buf(),
             誤り,
         };
-        let mut 名前一覧 = vec![検証の出力ルート::既定().木の名前().to_string()];
-        for エントリ in std::fs::read_dir(リポジトリルート).map_err(読めなかった)? {
-            名前一覧.push(エントリ.map_err(読めなかった)?.file_name().to_string_lossy().into_owned());
+        let mut 名前一覧 = vec![出力の木の名前.to_string()];
+        for 項目 in リポジトリルート.中身を並べる().map_err(読めなかった)? {
+            let パス = match &項目 {
+                blitz_file::ディレクトリの中の項目::ディレクトリ(ディレクトリ) => ディレクトリ.外部の道具へ渡すパス(),
+                blitz_file::ディレクトリの中の項目::ファイル(ファイル) => ファイル.外部の道具へ渡すパス(),
+            };
+            名前一覧.extend(パス.file_name().map(|名前| 名前.to_string_lossy().into_owned()));
         }
         Ok(Self::最上位の名前一覧から作る(名前一覧))
     }

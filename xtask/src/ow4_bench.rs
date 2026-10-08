@@ -18,10 +18,8 @@ mod validation;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力の置き場名;
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("ow4_bench");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("ow4_bench_shaders");
 const 起動時シーンの名前: &str = "terrain_origin";
 const 起動時シーン: crate::acceptance::検収シーン名 = crate::acceptance::検収シーン名::生成する(起動時シーンの名前);
 const 先読み半径: &str = "2";
@@ -40,7 +38,7 @@ const 既定の物量点: [usize; 3] = [400, 4_000, 40_000];
 const 反復回数: usize = 3;
 
 pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitCode {
-    match condition::引数を読む(引数一覧).and_then(|読み| sweep::測る(&物量点を決める(読み.物量点一覧), &読み.条件)) {
+    match condition::引数を読む(引数一覧).and_then(|読み| sweep::測る(&検証の出力ルート::リポジトリのルートから組み立てる(), &物量点を決める(読み.物量点一覧), &読み.条件)) {
         Ok(結果一覧) => {
             table::表示する(&結果一覧);
             budget::表示する(&結果一覧);

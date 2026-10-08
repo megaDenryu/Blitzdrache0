@@ -6,19 +6,24 @@
 //! 全部入っていること(`xtask/src/graphiteの生成物の照合/生成物を持つパッケージ.rs`)。もう1つは、入れた生成器が Cargo.lock の固定した graphite のコミットから
 //! 作られていること(`xtask/src/graphiteの生成物の照合/生成器の版のファイル.rs`)。生成器はこのリポジトリの外の道具(`cargo install` で入れる `cargo-graphite`)であり、
 //! 入っていないとき・別のコミットから入れたとき・パスから入れたときは、Cargo.lock の版を `--rev` に含む入れ直しのコマンドを表示して失敗で終わる。
-//! 対象が0件で生成物も無いなら、照合するものが無いことを表示して成功で終わる。パスはリポジトリの根からの相対で扱う(conform の走査と同じ前提である)。
+//! 対象が0件で生成物も無いなら、照合するものが無いことを表示して成功で終わる。パッケージはリポジトリの中のパスの宣言から組み立てた絶対パスで探し、
+//! conform の走査が持つリポジトリの根からの相対の表記と突き合わせるときだけ、相対の表記へ写す。
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::process::{Command, ExitCode};
 
-use crate::conform::cargo_toml_parse::パッケージ宣言のファイル名;
+use blitz_file::絶対ディレクトリパス;
+
 use crate::conform::走査した原文の一覧::走査した原文の一覧;
 use crate::type_metrics::走査対象の原文を集める;
-use graphiteへの依存::graphiteに依存するか;
+use crate::リポジトリのパス::{リポジトリの中のパス, リポジトリの中の木を組み立てる};
+use graphiteに依存するパッケージ::Graphiteに依存するパッケージ;
 use 照合の失敗::Graphiteの生成物の照合の失敗;
 use 生成器の版のファイル::入れた生成器の確かめ;
 use 生成物を持つパッケージ::生成物を持つパッケージの一覧;
 
+#[path = "graphiteの生成物の照合/graphiteに依存するパッケージ.rs"]
+mod graphiteに依存するパッケージ;
 #[path = "graphiteの生成物の照合/graphiteへの依存.rs"]
 mod graphiteへの依存;
 #[path = "graphiteの生成物の照合/照合の失敗.rs"]
@@ -40,30 +45,30 @@ pub fn 生成物を宣言から生成し直した結果と照合する() -> Exit
     }
 }
 
-/// Graphiteの宣言を持つパッケージを探し、生成器で照合する係。探す起点の `crates` の置き場と、入れた生成器の版の確かめを保持する。
+/// Graphiteの宣言を持つパッケージを探し、生成器で照合する係。リポジトリの中の木と、入れた生成器の版の確かめを保持する。
 struct Graphiteの生成物の照合 {
-    パッケージの置き場: PathBuf,
+    リポジトリ: リポジトリの中のパス,
     入れた生成器: 入れた生成器の確かめ,
 }
 
 impl Graphiteの生成物の照合 {
     fn リポジトリから組む() -> Result<Self, Graphiteの生成物の照合の失敗> {
-        Ok(Self {
-            パッケージの置き場: PathBuf::from("crates"),
-            入れた生成器: 入れた生成器の確かめ::環境から組む()?,
-        })
+        let リポジトリ = リポジトリの中の木を組み立てる();
+        let 入れた生成器 = 入れた生成器の確かめ::リポジトリと環境から組む(&リポジトリ)?;
+        Ok(Self { リポジトリ, 入れた生成器 })
     }
 
     fn 全部のパッケージを照合する(&self) -> Result<(), Graphiteの生成物の照合の失敗> {
-        let パッケージ一覧 = self.graphiteに依存するパッケージ一覧()?;
-        let 原文一覧 = 走査対象の原文を集める().map_err(|破れ| Graphiteの生成物の照合の失敗::原文を読めなかった { 破れ: 破れ.to_string() })?;
+        let パッケージ一覧 = Graphiteに依存するパッケージ::クレートの置き場から集める(&self.リポジトリ)?;
+        let 原文一覧 = 走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合の失敗::原文を読めなかった { 破れ: 破れ.to_string() })?;
         let 生成物を持つ = 生成物を持つパッケージの一覧::原文一覧から組む(&走査した原文の一覧::生成する(原文一覧));
         println!(
             "[xtask] graphite-check: Graphiteに依存するパッケージ{}件を照合する(Graphiteの生成物を持つパッケージは{}件)",
             パッケージ一覧.len(),
             生成物を持つ.件数()
         );
-        let 対象に無い = 生成物を持つ.照合の対象に無いパッケージ一覧(&パッケージ一覧);
+        let 対象の表記一覧: Vec<PathBuf> = パッケージ一覧.iter().map(|パッケージ| パッケージ.表記().to_path_buf()).collect();
+        let 対象に無い = 生成物を持つ.照合の対象に無いパッケージ一覧(&対象の表記一覧);
         if !対象に無い.is_empty() {
             return Err(Graphiteの生成物の照合の失敗::生成物を持つパッケージが照合の対象に無い { パッケージ一覧: 対象に無い });
         }
@@ -72,37 +77,18 @@ impl Graphiteの生成物の照合 {
         }
         self.入れた生成器.固定の版と照らす()?;
         for パッケージ in &パッケージ一覧 {
-            self.パッケージを1つ照合する(パッケージ)?;
+            self.パッケージを1つ照合する(パッケージ.ディレクトリ())?;
         }
         println!("[xtask] graphite-check: 成功(照合したパッケージ{}件)", パッケージ一覧.len());
         Ok(())
     }
 
-    fn graphiteに依存するパッケージ一覧(&self) -> Result<Vec<PathBuf>, Graphiteの生成物の照合の失敗> {
-        let 読めない = |誤り: std::io::Error| Graphiteの生成物の照合の失敗::ファイルを読めなかった {
-            パス: self.パッケージの置き場.display().to_string(),
-            誤り,
-        };
-        let mut 一覧 = Vec::new();
-        for 項目 in std::fs::read_dir(&self.パッケージの置き場).map_err(読めない)? {
-            let パッケージ = 項目.map_err(読めない)?.path();
-            let Ok(マニフェスト) = std::fs::read_to_string(パッケージ.join(パッケージ宣言のファイル名)) else {
-                continue;
-            };
-            if graphiteに依存するか(&マニフェスト) {
-                一覧.push(パッケージ);
-            }
-        }
-        一覧.sort();
-        Ok(一覧)
-    }
-
     // パッケージの置き場で生成器の照合を1回走らせる。
-    fn パッケージを1つ照合する(&self, パッケージ: &Path) -> Result<(), Graphiteの生成物の照合の失敗> {
-        println!("[xtask] graphite-check: {} で cargo graphite generate --check を実行", パッケージ.display());
+    fn パッケージを1つ照合する(&self, パッケージ: &絶対ディレクトリパス) -> Result<(), Graphiteの生成物の照合の失敗> {
+        println!("[xtask] graphite-check: {パッケージ} で cargo graphite generate --check を実行");
         let 終了状態 = Command::new("cargo")
             .args(["graphite", "generate", "--check"])
-            .current_dir(パッケージ)
+            .current_dir(パッケージ.外部の道具へ渡すパス())
             .status()
             .map_err(|誤り| Graphiteの生成物の照合の失敗::コマンドを起動できなかった {
                 コマンド: "cargo graphite generate --check",
@@ -110,8 +96,7 @@ impl Graphiteの生成物の照合 {
             })?;
         if !終了状態.success() {
             return Err(Graphiteの生成物の照合の失敗::生成物が宣言と一致しない {
-                パッケージ: パッケージ.display().to_string(),
-                終了状態,
+                パッケージ: パッケージ.to_string(), 終了状態
             });
         }
         Ok(())

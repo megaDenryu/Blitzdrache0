@@ -19,7 +19,7 @@ mod replacement_candidate;
 pub use building_definition_id::建物定義ID;
 pub use catalog::{ベイ構造, 建物の入口方向, 建物の外接箱, 建物外形カタログ, 建物定義, 建物定義の用途};
 pub use catalog_builder::建物外形カタログの組み立て係;
-pub use catalog_file::建物外形カタログのファイル;
+pub use catalog_file::{エディターの生成物のパス, 建物外形カタログのファイル, 建物外形カタログを置くリポジトリのパス, 建物外形カタログを置く出力の木のパス};
 pub(crate) use definition_source::{全建物の部品識別一覧, 建物定義の正本, 識別子から建物定義を参照する};
 pub use error::建物外形カタログエラー;
 pub use replacement_candidate::差し替えの候補;

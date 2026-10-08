@@ -13,12 +13,10 @@ mod scatter_export_fixture;
 mod scatter_fixture;
 mod source_asset_export_fixture;
 mod world_layout;
+#[path = "一時プロジェクトの定義.rs"]
+mod 一時プロジェクトの定義;
 
-use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
-use std::sync::Mutex;
-
-use editor_server::{ファイル保管庫, プロジェクトルート, リポジトリルート};
+use editor_server::ファイル保管庫;
 
 pub use building_grid_fixture::{初期の格子のjson, 升目を空にした格子のjson, 格子の台帳を読む, 格子の建物を1件置いた構造, 試験の建物定義の識別子, 部品のソースルート};
 pub use building_outline_catalog_fixture::{カタログに無い識別子, 一間四方の家の識別子, 建物外形カタログを作る};
@@ -29,53 +27,17 @@ pub use scatter_fixture::{
     個体の水平位置一覧, 建物が散布を避ける距離メートル, 建物までの距離, 散布の個体一覧を作る, 散布を載せたチャンク構造を保存する, 検査のチャンク一辺メートル, 道路の中心線までの距離, 道路の散布除外バッファメートル
 };
 pub use source_asset_export_fixture::{
-    エディターの区画割り, フォックスのソースを配置する, マザーを一意な値で保存する, 地表層のタイルを配置する, 大域世界を保存する, 小さな区画割り, 建物を据えられる区画割り, 部品と小物の原型を配置する, 零のマザーを保存する,
+    エディターの世界の目録ソースの置き場, エディターの区画割り, フォックスのソースを配置する, マザーを一意な値で保存する, 原点のチャンクの版付きチャンクソース, 地表層のタイルを配置する, 大域世界を保存する, 小さな区画割り, 建物を据えられる区画割り,
+    直下のファイル, 部品と小物の原型を配置する, 零のマザーを保存する,
 };
 pub use world_layout::{区画割りJson, 区画割りを保存する};
-
-/// 一時プロジェクトとは、実リポジトリ(`editor_data/`)を汚さずに
-/// サーバー状態を組み立てるための使い捨てディレクトリのことである。ドロップ時に自身を削除する。
-pub struct 一時プロジェクト {
-    ルート: PathBuf,
-}
-
-impl 一時プロジェクト {
-    /// 注意: 識別子は試験の実行ファイル全体で1つに定める。40個の試験ファイルが1本の実行ファイルへ束ねられているため、
-    /// 同じ識別子を2箇所が使うと、一方が使っている最中のディレクトリをもう一方が作り直し、保存が失敗する。
-    /// 文字列が1つであることを呼び出し側の規律へ任せず、ここで落とす。
-    pub fn 生成する(識別子: &str) -> Self {
-        static 使った識別子: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
-        assert!(使った識別子.lock().unwrap().insert(識別子.to_string()), "一時プロジェクトの識別子{識別子}を2箇所が使っている。試験の実行ファイルの中で1つに定める");
-        let ルート = std::env::temp_dir().join(format!("editor_server_test_{識別子}_{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&ルート);
-        std::fs::create_dir_all(ルート.join("editor_data")).unwrap();
-        Self { ルート }
-    }
-
-    pub fn ルート(&self) -> &Path {
-        &self.ルート
-    }
-
-    pub fn プロジェクトルート(&self) -> プロジェクトルート {
-        プロジェクトルート::生成する(self.ルート.clone())
-    }
-
-    pub fn リポジトリルート(&self) -> リポジトリルート {
-        リポジトリルート::生成する(self.ルート.clone())
-    }
-}
-
-impl Drop for 一時プロジェクト {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.ルート);
-    }
-}
+pub use 一時プロジェクトの定義::一時プロジェクト;
 
 /// 一時プロジェクトを起点にルーターを組み立てる。リポジトリルートも同じ一時ディレクトリを
 /// 使うため、静的配信ディレクトリ(editor_web/dist)は存在せず代替応答になるが、
 /// API経路のテストには影響しない。
 pub fn ルーターを作る(一時プロジェクト: &一時プロジェクト) -> editor_server::経路正規化アプリ {
-    let カタログのファイル = blitz_asset_compiler::建物外形カタログのファイル::リポジトリルートから生成する(一時プロジェクト.リポジトリルート().パス());
+    let カタログのファイル = blitz_asset_compiler::建物外形カタログのファイル::リポジトリルートから生成する(一時プロジェクト.リポジトリルート().ディレクトリ());
     let 保存係 = match editor_server::建物の格子の保存係::起動時の材料から生成する(&一時プロジェクト.プロジェクトルート(), 部品のソースルート(), カタログのファイル, 建物外形カタログを作る())
     {
         Ok(保存係) => 保存係,

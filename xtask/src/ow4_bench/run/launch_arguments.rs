@@ -5,12 +5,12 @@
 //! 採取は子プロセスの生存中に標本を採るため、起動のセッション型が持つ「走らせて終わりを待つ」の形に収まらない。
 //! 採取の器が起動の器へ寄るまで、この並びはここが持つ。
 
-use std::path::Path;
+use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::super::condition::計測条件;
 use super::super::{フレーム数, 上限バイト数, 先読み半径, 起動時シーンの名前};
 
-pub(super) fn 引数を作る(アセットルート: &Path, シェーダー入口: &Path, 上限: &str, 条件: &計測条件) -> Vec<String> {
+pub(super) fn 引数を作る(アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 上限: &str, 条件: &計測条件) -> Vec<String> {
     let 固定 = [
         "--scene",
         起動時シーンの名前,
@@ -32,8 +32,8 @@ pub(super) fn 引数を作る(アセットルート: &Path, シェーダー入�
     引数一覧.extend(super::super::condition::描画の起動指定(条件.描画).iter().map(|語| (*語).to_string()));
     引数一覧.extend(super::super::condition::時刻の起動指定(条件));
     引数一覧.extend(条件.シャドウ.起動指定());
-    引数一覧.extend(["--asset-root".to_string(), アセットルート.display().to_string()]);
-    引数一覧.extend(["--shader-source".to_string(), シェーダー入口.display().to_string()]);
+    引数一覧.extend(["--asset-root".to_string(), アセットルート.to_string()]);
+    引数一覧.extend(["--shader-source".to_string(), シェーダー入口.to_string()]);
     引数一覧.extend(["--streaming-ram-limit".to_string(), 上限.to_string()]);
     引数一覧.extend(["--streaming-vram-limit".to_string(), 上限.to_string()]);
     引数一覧

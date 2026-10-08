@@ -3,7 +3,7 @@
 //! 4つを1つの型が持つのは、どれも同じ1つの並びのものであることを判定が前提にするためである。別々に返すと、
 //! 件数の少ないほうの勘定と多いほうの計数を突き合わせる呼び方が書ける。
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 use super::super::row_target::検収する並び1つ;
 use crate::part_row_draw::tally_line::焼いた並びの勘定;
@@ -13,7 +13,7 @@ pub(in crate::part_row_draw) struct 並び1つの実測 {
     pub(super) 並び: 検収する並び1つ,
     pub(super) 勘定: 焼いた並びの勘定,
     pub(super) 計数: 計数報告,
-    pub(super) 絵: PathBuf,
+    pub(super) 絵: 絶対ファイルパス,
 }
 
 impl 並び1つの実測 {
@@ -40,7 +40,7 @@ impl 並び1つの実測 {
             self.勘定.部品の種類数,
             self.勘定.材質スロット数の総和,
             self.群の個体の候補数(),
-            self.絵.display()
+            self.絵
         )
     }
 }

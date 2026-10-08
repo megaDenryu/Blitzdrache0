@@ -4,17 +4,18 @@
 //! 編集サーバーのビンを子プロセスとして起こすのは、xtaskが依存の白リストで`editor_server`へ依存できないためである
 //! (契約の書き出しが`contract_export`のビンを起こすのと同じ形である)。
 
-use std::path::Path;
 use std::process::Command;
+
+use blitz_file::絶対ディレクトリパス;
 
 const ビン名: &str = "bake_one_building";
 
-pub(super) fn 編集サーバーのビンで書き出す(リポジトリルート: &Path, 建物定義の識別子: &str, 引数一覧: &[String]) -> Result<(), String> {
+pub(super) fn 編集サーバーのビンで書き出す(リポジトリルート: &絶対ディレクトリパス, 建物定義の識別子: &str, 引数一覧: &[String]) -> Result<(), String> {
     let 終了状態 = Command::new("cargo")
         .args(["run", "-p", "editor_server", "--bin", ビン名, "--"])
         .arg(建物定義の識別子)
         .args(プロジェクトの指定を引き継ぐ(引数一覧))
-        .current_dir(リポジトリルート)
+        .current_dir(リポジトリルート.外部の道具へ渡すパス())
         .status()
         .map_err(|原因| format!("{ビン名}の起動に失敗した: {原因}"))?;
     if 終了状態.success() {

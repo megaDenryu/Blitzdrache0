@@ -23,8 +23,9 @@ fn 格子を保存する要求(識別子: &str, 本文: String) -> Request<Body>
     Request::put(format!("/api/建物/{識別子}/格子")).header("content-type", "application/json").body(Body::from(本文)).unwrap()
 }
 
-fn 格子のパス(一時: &crate::common::一時プロジェクト) -> std::path::PathBuf {
-    一時.ルート().join("editor_data").join("建物").join(試験の建物定義の識別子).join("格子.json")
+fn 格子のパス(一時: &crate::common::一時プロジェクト) -> blitz_asset_compiler::建物の格子のファイル {
+    let 置き場 = blitz_asset_compiler::建物の格子の置き場::プロジェクトルートから生成する(一時.プロジェクトルート().ディレクトリ());
+    置き場.建物定義の格子ファイル(&blitz_asset_compiler::建物定義ID::生成する(試験の建物定義の識別子).unwrap()).unwrap()
 }
 
 #[tokio::test]
@@ -34,7 +35,7 @@ async fn 升目を1つも持たない格子は拒まれ正本が作られない(
     let 要求 = 格子を保存する要求(試験の建物定義の識別子, 升目を空にした格子のjson().to_string());
     let (状態, 本文) = 要求を送る(&ルーター, 要求).await;
     assert_eq!(状態, StatusCode::UNPROCESSABLE_ENTITY, "本文: {本文}");
-    assert!(!格子のパス(&一時).is_file(), "拒まれた格子の正本が作られている");
+    assert!(!格子のパス(&一時).在るか(), "拒まれた格子の正本が作られている");
 }
 
 #[tokio::test]
@@ -67,7 +68,7 @@ async fn 初期の格子は保存されて一覧とカタログに載る() {
     let 要求 = 格子を保存する要求(試験の建物定義の識別子, 初期の格子のjson().to_string());
     let (状態, 本文) = 要求を送る(&ルーター, 要求).await;
     assert_eq!(状態, StatusCode::NO_CONTENT, "本文: {本文}");
-    assert!(格子のパス(&一時).is_file(), "受理された格子の正本が書かれていない");
+    assert!(格子のパス(&一時).在るか(), "受理された格子の正本が書かれていない");
 
     let (_, 一覧) = 要求を送る(&ルーター, Request::get("/api/建物一覧").body(Body::empty()).unwrap()).await;
     assert!(一覧.contains(試験の建物定義の識別子), "一覧に載っていない: {一覧}");

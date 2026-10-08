@@ -47,7 +47,7 @@ async fn 保存した家屋は中心基準座標を変換して高さ格子上�
 }
 
 fn 焼いた建物を確かめる(一時: &crate::common::一時プロジェクト) {
-    let バイト列 = std::fs::read(一時.ルート().join("target/editor_world_assets/editor_terrain_x0_z0.blitzasset")).unwrap();
+    let バイト列 = 一時.焼いた生成物("editor_terrain_x0_z0").読む().unwrap();
     let シーン = 実行時形式からシーンを読む(&バイト列).unwrap();
     let 群一覧 = シーン
         .描画対象一覧()

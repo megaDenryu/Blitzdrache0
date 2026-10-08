@@ -49,15 +49,14 @@ fn 下書きを持つチャンク構造を保存して読み戻すと一致す�
 fn 下書きを持たない旧版は空の下書きとして読める() {
     let (一時, 保管庫) = crate::common::保管庫を作る("plan_view_draft_legacy");
     let 座標 = チャンク座標::生成する(0, 0);
-    let 構造パス = 一時.ルート().join("editor_data/チャンク/0_0/構造.json");
-    std::fs::create_dir_all(構造パス.parent().unwrap()).unwrap();
+    let 構造パス = 一時.チャンクのパス(チャンク座標::生成する(0, 0)).構造().clone();
     let 旧版 = serde_json::json!({
         "道路一覧": [],
         "建物一覧": [],
         "散布": { "最小間隔メートル": 5.5, "乱数の種": 9 },
         "散布の個体一覧": [{ "安定識別子": "散布-x0z0-0", "チャンク中心からの東メートル": 1.0, "チャンク中心からの南メートル": 2.0 }]
     });
-    std::fs::write(&構造パス, serde_json::to_vec_pretty(&旧版).unwrap()).unwrap();
+    構造パス.親のディレクトリを作って一時ファイル経由で書き込む(&serde_json::to_vec_pretty(&旧版).unwrap()).unwrap();
 
     let 読み込み結果 = 保管庫.チャンクの構造を読む(座標).unwrap().unwrap();
     assert_eq!(読み込み結果.散布の個体一覧.len(), 1);

@@ -12,20 +12,18 @@ mod declaration_tests;
 mod feature_list;
 mod ledger;
 
-use std::path::PathBuf;
-
-use super::cargo_toml_parse::パッケージ宣言のファイル名;
 use super::error::規約検査の破れ;
 use super::violation::違反;
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use declaration::依存節の行;
 use ledger::機能台帳;
 
 const 依存節の見出し: &str = "[workspace.dependencies]";
 
-pub fn 全依存を検査する() -> Result<Vec<違反>, 規約検査の破れ> {
-    let パス = PathBuf::from(パッケージ宣言のファイル名);
-    let 内容 = std::fs::read_to_string(&パス).map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(&パス, 誤り))?;
-    Ok(内容から違反を集める(&パス, &内容))
+pub fn 全依存を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+    let 宣言 = 読み手.リポジトリ().ワークスペースの宣言();
+    let 内容 = 読み手.宣言したファイルを読む(宣言)?;
+    Ok(内容から違反を集める(&読み手.表記(宣言), &内容))
 }
 
 /// 台帳に無い依存と、台帳にあるのに宣言が無い依存の両方を違反にする。片方だけだと、依存を消したときに台帳が腐る。

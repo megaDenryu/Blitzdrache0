@@ -17,14 +17,12 @@ use std::process::ExitCode;
 use error::場所巡りの通しの検収エラー;
 
 use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収エラー};
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
 use shot_plan::{タイトルの撮影, プレイ中の撮影, 台本なしの実行, 撮影の条件, 目的地付近の二度目の撮影, 目的地付近の撮影, 終了までの実行, 終了確認の撮影};
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("game_fox_tour");
-
 pub fn 決定的実行を確認する() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] game-fox-tour成功: {要約}");
             ExitCode::SUCCESS
@@ -36,9 +34,9 @@ pub fn 決定的実行を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 場所巡りの通しの検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 場所巡りの通しの検収エラー> {
     let マップの要約 = map_generation_check::種からの生成を確かめる(crate::fox_tour_map_seed::決定性検収の乱数の種)?;
-    let 実行環境 = crate::fox_tour_launch::場所巡りの世界の検収の実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ), map_generation_check::撮影用の実行時アセットルート())?;
+    let 実行環境 = crate::fox_tour_launch::場所巡りの世界の検収の実行環境を作る(出力ルート.置き場().場所巡りのゲームの検収().このディレクトリ().clone(), map_generation_check::撮影用の実行時アセットルート())?;
 
     let タイトル = 台本の操作でその条件の絵を撮る(&実行環境, &タイトルの撮影)?;
     let プレイ中 = 台本の操作でその条件の絵を撮る(&実行環境, &プレイ中の撮影)?;
@@ -69,7 +67,7 @@ fn 目視材料のパスを並べる(実行環境: &描画検収の実行環境,
     let mut パス一覧 = Vec::with_capacity(条件一覧.len());
     for 条件 in 条件一覧 {
         let 実行名 = 検収の実行名::生成する(条件.出力名)?;
-        パス一覧.push(実行環境.同じ置き場の書き出しを目視用の絵へ変換する(実行名)?.display().to_string());
+        パス一覧.push(実行環境.同じ置き場の書き出しを目視用の絵へ変換する(実行名)?.to_string());
     }
     Ok(パス一覧.join("、"))
 }

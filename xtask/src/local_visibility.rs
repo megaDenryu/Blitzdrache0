@@ -33,9 +33,7 @@ use std::process::ExitCode;
 use error::局所可視性補正の検収エラー;
 
 use crate::acceptance::{圧縮前のHDR画像, 描画検収の実行環境, 検収の実行名, 検収エラー};
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
-
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("local_visibility");
+use crate::verify::検証の出力ルート;
 
 /// 起動指定へ渡す形の語。並びは平面・段差・球・凹面であり、遮蔽が出ない形から出る形へ向かう。
 const 形の一覧: [&str; 4] = ["plane", "step", "sphere", "concave"];
@@ -46,7 +44,7 @@ const 中間の符号値: u8 = 128;
 const 遮蔽なしの符号値: u8 = 255;
 
 pub fn 局所可視度を突き合わせる() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] local-visibility成功: {要約}");
             ExitCode::SUCCESS
@@ -58,13 +56,13 @@ pub fn 局所可視度を突き合わせる() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 局所可視性補正の検収エラー> {
-    crate::visual_sample_world::目視見本世界を用意する().map_err(局所可視性補正の検収エラー::目視見本世界を用意できなかった)?;
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 局所可視性補正の検収エラー> {
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収エラー::目視見本世界を用意できなかった)?;
     if !crate::compile_assets::既定を生成する() {
         return Err(局所可視性補正の検収エラー::間接照明の検収世界のアセットを生成できなかった);
     }
-    let 形の実行環境 = run::実行環境を作る();
-    let 項別の実行環境 = term_run::実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ))?;
+    let 形の実行環境 = run::実行環境を作る(出力ルート);
+    let 項別の実行環境 = term_run::実行環境を作る(出力ルート, 出力ルート.置き場().局所可視性補正の検収().このディレクトリ().clone())?;
 
     let mut 行一覧 = Vec::new();
     for 形 in 形の一覧 {

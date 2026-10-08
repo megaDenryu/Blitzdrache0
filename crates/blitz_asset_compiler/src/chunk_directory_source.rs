@@ -5,9 +5,8 @@
 mod entry;
 mod version;
 
-use std::path::Path;
-
 use blitz_engine::チャンク一辺;
+use blitz_file::絶対ファイルパス;
 pub use entry::チャンク目録ソース項目;
 
 use crate::error::{アセットコンパイルエラー, チャンク目録コンパイルエラー};
@@ -28,8 +27,8 @@ impl チャンク目録ソース {
     }
 }
 
-pub fn チャンク目録ソースを読み込む(パス: &Path) -> Result<チャンク目録ソース, アセットコンパイルエラー> {
-    let 内容 = std::fs::read_to_string(パス).map_err(|誤り| アセットコンパイルエラー::ファイル読込失敗(format!("{}: {誤り}", パス.display())))?;
+pub fn チャンク目録ソースを読み込む(ファイル: &絶対ファイルパス) -> Result<チャンク目録ソース, アセットコンパイルエラー> {
+    let 内容 = ファイル.文字列として読む().map_err(|誤り| アセットコンパイルエラー::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
     let mut 行一覧 = 内容.lines().enumerate();
     let (_, 宣言行) = 行一覧.next().ok_or_else(|| チャンク目録コンパイルエラー::形式宣言不正("形式宣言の行が無い".to_string()))?;
     let チャンク一辺 = version::宣言行を最新の一辺へ変換する(宣言行)?;

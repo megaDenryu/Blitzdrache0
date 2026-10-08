@@ -6,12 +6,6 @@
 //! パスから入れた生成器(`path+file://...`)は、どのコミットから作ったかが記録に残らず確かめられないため、食い違いとして扱う。
 //! 生成器の版と宣言を展開するマクロの版が違うと、`cargo graphite generate --check` の照合の相手が別の生成規則になり、照合の意味が崩れるためである。
 
-/// 依存の版を固定したファイル(Cargo.lock)の名前。リポジトリの根に置かれる。
-pub(super) const 依存の版を固定したファイルの名前: &str = "Cargo.lock";
-
-/// cargo が入れた道具の出どころを書き残すファイルの名前。cargo の置き場の直下に置かれる。
-pub(super) const 入れた道具の記録のファイル名: &str = ".crates.toml";
-
 const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphite";
 
 /// Cargo.lock が固定した graphite のコミット(40桁の16進)。

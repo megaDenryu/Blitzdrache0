@@ -3,15 +3,15 @@
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「段階導入」A段
 
 use crate::multi_material_fixture as fixture;
-use blitz_asset_compiler::{ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
-use blitz_engine::{アセットID, カタログ, チャンク座標, 実行時形式からシーンを読む, 描画形状};
+use blitz_asset_compiler::{コンパイル時カタログ, ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
+use blitz_engine::{アセットID, チャンク座標, 実行時形式からシーンを読む, 描画形状};
 
-fn 試験用カタログ() -> (カタログ, アセットID) {
+fn 試験用カタログ() -> (コンパイル時カタログ, アセットID) {
     let id = match アセットID::生成する("multi_material") {
         Ok(id) => id,
         Err(誤り) => panic!("試験用IDの生成に失敗した: {誤り}"),
     };
-    let mut カタログ = カタログ::空を作る();
+    let mut カタログ = コンパイル時カタログ::空を作る();
     カタログ.登録する(id.clone(), fixture::glbを書き出す("multi_material"));
     (カタログ, id)
 }

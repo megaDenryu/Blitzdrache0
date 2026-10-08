@@ -54,15 +54,14 @@ async fn 格子から作った建物は配置されて実行時の部品群ま�
 
 /// 書き出したマニフェストが形式版4で、そのチャンクが使う格子を1件だけ抱えていることを見る。
 fn 書き出したチャンクソースを確かめる(一時: &crate::common::一時プロジェクト) {
-    let パス = 一時.ルート().join("assets/editor_world/editor_chunk_x0_z0.json");
-    let ソース: 読み取るチャンクソース = serde_json::from_slice(&std::fs::read(&パス).unwrap()).unwrap();
+    let ソース: 読み取るチャンクソース = serde_json::from_slice(&crate::common::原点のチャンクの版付きチャンクソース(一時).読む().unwrap()).unwrap();
     assert_eq!(ソース.形式版, 4);
     assert_eq!(ソース.建物配置一覧.len(), 1);
     assert_eq!(ソース.建物の格子一覧.len(), 1, "チャンクが使う格子を抱えていない");
 }
 
 fn 焼いた部品群を確かめる(一時: &crate::common::一時プロジェクト) {
-    let バイト列 = std::fs::read(一時.ルート().join("target/editor_world_assets/editor_terrain_x0_z0.blitzasset")).unwrap();
+    let バイト列 = 一時.焼いた生成物("editor_terrain_x0_z0").読む().unwrap();
     let シーン = 実行時形式からシーンを読む(&バイト列).unwrap();
     let 個体の総数: usize = シーン
         .描画対象一覧()

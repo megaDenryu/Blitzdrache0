@@ -13,9 +13,6 @@ mod クレート名の定義;
 #[cfg(test)]
 #[path = "クレート依存の一覧の定義/一覧の試験.rs"]
 mod 一覧の試験;
-#[cfg(test)]
-#[path = "クレート依存の一覧の定義/試験の一時ディレクトリの定義.rs"]
-pub(super) mod 試験の一時ディレクトリの定義;
 #[path = "クレート依存の一覧の定義/起点からの依存経路の定義.rs"]
 mod 起点からの依存経路の定義;
 use クレートの依存宣言の定義::クレートの依存宣言;
@@ -23,11 +20,14 @@ pub(super) use クレート名の定義::クレート名;
 use 起点からの依存経路の定義::起点からの依存経路;
 
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
-use std::path::{Path, PathBuf};
+use std::path::Path;
+
+use blitz_file::絶対ファイルパス;
 
 use super::dependency_whitelist;
 use super::error::規約検査の破れ;
 use super::violation::違反;
+use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 
 pub(super) struct クレート依存の一覧 {
     宣言一覧: BTreeMap<クレート名, クレートの依存宣言>,
@@ -45,16 +45,18 @@ impl クレート依存の一覧 {
     }
 
     /// クレートの置き場とツールの入口のパッケージ宣言を全部読む。読めない宣言と解析できない宣言は、解析の違反として持つ。
-    pub(super) fn ワークスペースから読む() -> Result<Self, 規約検査の破れ> {
-        Ok(Self::宣言のパス一覧から読む(dependency_whitelist::パッケージ宣言のパス一覧を集める()?))
+    pub(super) fn ワークスペースから読む(読み手: &リポジトリの中のソースの読み手) -> Result<Self, 規約検査の破れ> {
+        Ok(Self::宣言の一覧から読む(読み手, dependency_whitelist::パッケージ宣言の一覧を集める(読み手)?))
     }
 
-    pub(super) fn 宣言のパス一覧から読む(パス一覧: Vec<PathBuf>) -> Self {
+    /// 宣言を1つずつ読む。宣言の表記(違反が指す場所と、クレートの置き場所の求め方)は読み手が作る。
+    pub(super) fn 宣言の一覧から読む(読み手: &リポジトリの中のソースの読み手, 宣言一覧: Vec<絶対ファイルパス>) -> Self {
         let mut 一覧 = Self::生成する();
-        for パス in パス一覧 {
-            match std::fs::read_to_string(&パス) {
-                Ok(内容) => 一覧.宣言を足す(&パス, &内容),
-                Err(誤り) => 一覧.読めなかった宣言を足す(&パス, 誤り),
+        for 宣言 in 宣言一覧 {
+            let 表記 = 読み手.表記(&宣言);
+            match 宣言.文字列として読む() {
+                Ok(内容) => 一覧.宣言を足す(&表記, &内容),
+                Err(誤り) => 一覧.読めなかった宣言を足す(&表記, 誤り),
             }
         }
         一覧

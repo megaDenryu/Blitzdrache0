@@ -17,3 +17,5 @@ mod publication_tests;
 mod registration_tests;
 mod registry_tests;
 mod reload_tests;
+#[path = "tests/書き換える重みの試験.rs"]
+mod 書き換える重みの試験;

@@ -23,12 +23,11 @@ mod tavern_recipe;
 mod tolerance;
 mod tree_recipe;
 
-use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
-
 use blitz_assembly::{展開器, 部品の境界箱};
 use blitz_asset_compiler::{組み立ての正解表のファイル, 部品のglTFのファイル, 部品カタログの読み込み係};
 use blitz_engine::個体配置;
+use blitz_file::絶対ファイルパス;
+use std::collections::BTreeMap;
 
 use comparison::突き合わせの結果;
 use contact_check::接触の検査結果;
@@ -46,7 +45,7 @@ fn main() {
         eprintln!("[part_assembly] 部品のパスが1つも無い");
         std::process::exit(2);
     }
-    match 突き合わせを走らせる(Path::new(正解表のパス), 部品のパス一覧) {
+    match 突き合わせを走らせる(正解表のパス, 部品のパス一覧) {
         Ok(true) => {}
         Ok(false) => std::process::exit(1),
         Err(理由) => {
@@ -56,10 +55,12 @@ fn main() {
     }
 }
 
-fn 突き合わせを走らせる(正解表のパス: &Path, 部品のパス一覧: &[String]) -> Result<bool, String> {
-    let 正解表 = 組み立ての正解表のファイル::生成する(正解表のパス).正解表を読み取る().map_err(|誤り| 誤り.to_string())?;
-    let パス一覧: Vec<PathBuf> = 部品のパス一覧.iter().map(PathBuf::from).collect();
-    let カタログ = 部品カタログの読み込み係::パスの並びから生成する(&パス一覧).組み上げる().map_err(|誤り| 誤り.to_string())?;
+fn 突き合わせを走らせる(正解表のパス: &str, 部品のパス一覧: &[String]) -> Result<bool, String> {
+    // 前提: 正解表と部品のパスは起動引数が名指す。絶対パスへ直すのはこの1回である。
+    let 正解表のファイル = 絶対ファイルパス::起動引数から作る(正解表のパス).map_err(|誤り| 誤り.to_string())?;
+    let 正解表 = 組み立ての正解表のファイル::生成する(&正解表のファイル).正解表を読み取る().map_err(|誤り| 誤り.to_string())?;
+    let パス一覧 = 部品のパス一覧.iter().map(絶対ファイルパス::起動引数から作る).collect::<Result<Vec<_>, _>>().map_err(|誤り| 誤り.to_string())?;
+    let カタログ = 部品カタログの読み込み係::ファイルの並びから生成する(&パス一覧).組み上げる().map_err(|誤り| 誤り.to_string())?;
     let 手順 = 正解表の識別子から手順を選ぶ(正解表.組み立ての識別子())?;
     let 根の配置 = 個体配置::生成する([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).map_err(|誤り| 誤り.to_string())?;
     let 配置表 = 展開器::カタログを持たせて生成する(カタログ).手順を展開する(&手順, 根の配置).map_err(|誤り| 誤り.to_string())?;
@@ -72,7 +73,7 @@ fn 突き合わせを走らせる(正解表のパス: &Path, 部品のパス一�
     Ok(突き合わせは合格か && 接触は合格か)
 }
 
-fn 境界箱を全件読む(パス一覧: &[PathBuf]) -> Result<BTreeMap<String, 部品の境界箱>, String> {
+fn 境界箱を全件読む(パス一覧: &[絶対ファイルパス]) -> Result<BTreeMap<String, 部品の境界箱>, String> {
     let mut 表 = BTreeMap::new();
     for パス in パス一覧 {
         let ファイル = 部品のglTFのファイル::生成する(パス);

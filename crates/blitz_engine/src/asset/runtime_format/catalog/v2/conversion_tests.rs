@@ -5,15 +5,17 @@
 
 use std::path::PathBuf;
 
+use blitz_file::相対ファイルパス;
+
 use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
 use crate::asset::runtime_format::実行時形式からカタログを読む;
-use crate::asset::{アセットID, アセットメタデータ, カタログ};
+use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
-fn カタログを作る() -> カタログ {
-    let mut カタログ = カタログ::空を作る();
+fn カタログを作る() -> ファイルに書くカタログ {
+    let mut カタログ = ファイルに書くカタログ::空を作る();
     カタログ.詳細を登録する(
         アセットID::生成する("village_chunk").unwrap(),
-        PathBuf::from("village_chunk.blitzasset"),
+        相対ファイルパス::斜線で区切った表記から確かめて作る("village_chunk.blitzasset").unwrap(),
         vec![PathBuf::from("assets/village/prop.gltf")],
         アセットメタデータ {
             頂点数: 24,

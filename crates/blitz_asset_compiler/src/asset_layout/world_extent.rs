@@ -2,8 +2,6 @@
 
 use thiserror::Error;
 
-use super::世界のディレクトリ名;
-
 #[cfg(test)]
 mod tests;
 
@@ -74,7 +72,8 @@ impl 世界の広がり {
         self.南の最小座標() + i32::from(self.南北チャンク数) - 1
     }
 
-    pub fn 焼き方の指定を組み立てる(self, 世界名: 世界のディレクトリ名) -> String {
-        format!("{} east_chunks={} south_chunks={}", 世界名.文字列を見せる(), self.東西チャンク数, self.南北チャンク数)
+    /// 生成台帳の見出しへ焼き方の指定として載せる文字列。世界名は焼く世界を名指す引数の名前である。
+    pub fn 焼き方の指定を組み立てる(self, 世界名: &str) -> String {
+        format!("{世界名} east_chunks={} south_chunks={}", self.東西チャンク数, self.南北チャンク数)
     }
 }

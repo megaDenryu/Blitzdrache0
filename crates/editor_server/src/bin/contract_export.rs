@@ -1,21 +1,24 @@
 //! editor_serverの素データ型からTypeScriptの型契約を書き出す開発用コマンド。
 //! 実行(リポジトリルートで): `cargo xtask contract-export`
+//! 書き出す先の名前は `リポジトリの中のパス` の宣言が持つ。
 
 #![forbid(unsafe_code)]
 
-use std::path::{Path, PathBuf};
+use blitz_file::絶対ファイルパス;
+use editor_server::リポジトリルート;
 
 fn main() -> std::io::Result<()> {
-    let 生成先ディレクトリ = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../editor_web/src/生成");
-    std::fs::create_dir_all(&生成先ディレクトリ)?;
+    let リポジトリルート = リポジトリルート::解決する();
+    let 生成先 = リポジトリルート.生成した型契約();
+    生成先.このディレクトリ().ディレクトリを作る()?;
 
-    本文をファイルへ書き出す(&生成先ディレクトリ.join("生存確認契約.ts"), editor_server::契約ファイルの本文を組み立てる())?;
-    本文をファイルへ書き出す(&生成先ディレクトリ.join("編集資源契約.ts"), editor_server::編集資源契約の本文を組み立てる())?;
+    本文をファイルへ書き出す(生成先.生存確認契約(), editor_server::契約ファイルの本文を組み立てる())?;
+    本文をファイルへ書き出す(生成先.編集資源契約(), editor_server::編集資源契約の本文を組み立てる())?;
     Ok(())
 }
 
-fn 本文をファイルへ書き出す(出力先: &PathBuf, 本文: String) -> std::io::Result<()> {
-    std::fs::write(出力先, &本文)?;
-    println!("{}", 出力先.display());
+fn 本文をファイルへ書き出す(出力先: &絶対ファイルパス, 本文: String) -> std::io::Result<()> {
+    出力先.一時ファイル経由で書き込む(本文.as_bytes())?;
+    println!("{出力先}");
     Ok(())
 }

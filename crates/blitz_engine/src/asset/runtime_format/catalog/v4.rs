@@ -5,18 +5,18 @@ use std::collections::HashSet;
 use super::super::scene::bytes::{書込先, 読取位置};
 use super::super::アセット実行時形式エラー;
 use super::bytes;
-use crate::asset::{アセットメタデータ, カタログ, 世界の乱数の種, 世界の生成器の版, 世界の由来, 高さ場の標本数};
+use crate::asset::{アセットメタデータ, ファイルに書くカタログ, 世界の乱数の種, 世界の生成器の版, 世界の由来, 高さ場の標本数};
 
 const 由来なし: u32 = 0;
 const 種から生成: u32 = 1;
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 40;
 
-pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ, アセット実行時形式エラー> {
+pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセット実行時形式エラー> {
     let mut 入力 = 読取位置::生成する(内容);
     let 世界の由来 = 由来を読む(&mut 入力)?;
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
-    let mut カタログ = カタログ::空を作る();
+    let mut カタログ = ファイルに書くカタログ::空を作る();
     カタログ.世界の由来を記録する(世界の由来);
     for _ in 0..項目数 {
         let (id文字列, id, 実行時パス, 依存一覧) = bytes::項目本体を読む(&mut 入力)?;
@@ -36,7 +36,7 @@ pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<カタログ,
     Ok(カタログ)
 }
 
-pub(super) fn カタログ内容を書く(カタログ: &カタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(super) fn カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
     let mut 出力 = 書込先::生成する();
     由来を書く(&mut 出力, カタログ.世界の由来());
     let 一覧 = bytes::安定id順に並べる(カタログ);

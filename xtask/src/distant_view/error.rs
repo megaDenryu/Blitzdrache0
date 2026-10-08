@@ -9,7 +9,7 @@
 mod artifact_read_break;
 mod display;
 
-use std::path::PathBuf;
+use blitz_file::絶対ファイルパス;
 
 pub(in crate::distant_view) use artifact_read_break::採取の読み取りの破れ;
 
@@ -20,11 +20,11 @@ pub(super) enum 遠景構図の検収エラー {
     引数が不正(String),
     構築が失敗した(crate::release_build::計測用の構築の破れ),
     描画検収が失敗した(crate::acceptance::検収エラー),
-    由来を書けなかった { パス: PathBuf, 誤り: std::io::Error },
+    由来を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     再撮影が一致しない(&'static str),
     構図契約が失敗した(String),
     対照の焼き付けが失敗した(crate::game_fox_tour::error::場所巡りの通しの検収エラー), // 絵を採る前、散布の対照を焼く工程の破れ
-    採取を読めなかった(採取の読み取りの破れ),                                          // 採った絵と由来のファイルを読む段の破れ。9つの前提を`採取の読み取りの破れ`が数え上げる
+    採取を読めなかった(採取の読み取りの破れ),                                          // 採った絵と由来のファイルを読む段の破れ。10の前提を`採取の読み取りの破れ`が数え上げる
     判定が破れた(判定の破れ),                                                          // 絵から採った数へ課した判定の破れ。破れの形を`判定の破れ`が数え上げる
 }
 

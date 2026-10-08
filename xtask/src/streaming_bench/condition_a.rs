@@ -15,11 +15,11 @@ const 採取間隔: Duration = Duration::from_secs(5);
 /// 60fpsで進む想定のフレーム数に、起動・アセット読込・終了処理ぶんの余裕を足す。
 const 余裕秒: u64 = 120;
 
-pub(super) fn 固定経路を反復実行しながら資源を採取する(フレーム数: &str) -> bool {
+pub(super) fn 固定経路を反復実行しながら資源を採取する(出力ルート: &検証の出力ルート, フレーム数: &str) -> bool {
     if !crate::release_build::構築して合否を返す("streaming-bench条件A") {
         return false;
     }
-    let アセットルート = 検証の出力ルート::既定().名前が指す置き場(crate::compile_assets::板の世界の実行時形式の置き場).to_string_lossy().into_owned();
+    let アセットルート = 出力ルート.置き場().板の世界の実行時形式().このディレクトリ().to_string();
     let 引数一覧 = 引数を作る(フレーム数, &アセットルート);
     println!("[xtask] 条件A: 固定経路を{フレーム数}フレーム、RAM上限{RAM上限}・VRAM上限{VRAM上限}バイトで実行");
     let 条件 = 採取条件 {

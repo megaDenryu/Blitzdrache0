@@ -23,9 +23,9 @@ pub(super) struct 描画の出力の照合係 {
 }
 
 impl 描画の出力の照合係 {
-    pub(super) fn 生成する() -> Result<Self, 描画の出力の照合のエラー> {
+    pub(super) fn 生成する(出力ルート: &crate::verify::検証の出力ルート) -> Result<Self, 描画の出力の照合のエラー> {
         Ok(Self {
-            実行係: 入口の実行係::生成する()?
+            実行係: 入口の実行係::生成する(出力ルート)?
         })
     }
 

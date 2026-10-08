@@ -48,7 +48,7 @@ async fn 配られた初期値を保存してから書き出すと縁の一致�
 
     let (状態, 説明) = 書き出して焼く(&一時).await;
     assert_eq!(状態, StatusCode::OK, "縁の一致検査が落ちた: {説明}");
-    assert!(一時.ルート().join("target/editor_world_assets/chunk_directory.blitzchunks").is_file());
+    assert!(一時.エディターの世界の実行時形式().チャンク目録().在るか());
 }
 
 #[tokio::test]

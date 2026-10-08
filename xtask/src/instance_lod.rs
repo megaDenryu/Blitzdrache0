@@ -7,17 +7,15 @@ mod error;
 mod judgment;
 mod pixel_check;
 
-use std::path::Path;
+use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
 
 use error::植生個体別段選択の検収エラー;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
 use crate::vegetation_run;
-use crate::verify::{検証の出力の置き場名, 検証の出力ルート};
+use crate::verify::検証の出力ルート;
 
-const 出力ディレクトリ: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("instance_lod");
-const シェーダーコピー先: 検証の出力の置き場名 = 検証の出力の置き場名::生成する("instance_lod_shaders");
 /// 段を2つ持つ原型を等距離の弧へ並べた世界。
 const 検収シーン: 検収シーン名 = 検収シーン名::生成する("vegetation_lod");
 const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(12);
@@ -34,7 +32,7 @@ const 帯の内側の刻み: &str = "3";
 const 帯の外側の刻み: &str = "12";
 
 pub fn 植生段の切替を確認する() -> ExitCode {
-    match 検収する() {
+    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
         Ok(要約) => {
             println!("[xtask] instance-lod成功: {要約}");
             ExitCode::SUCCESS
@@ -46,12 +44,12 @@ pub fn 植生段の切替を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 植生個体別段選択の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収エラー> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(植生個体別段選択の検収エラー::検証用アセットを生成できなかった);
     }
-    let 実行環境 = vegetation_run::植生世界の実行環境を作る(検証の出力ルート::既定().名前が指す置き場(出力ディレクトリ))?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(&検証の出力ルート::既定().名前が指す置き場(シェーダーコピー先)).map_err(植生個体別段選択の検収エラー::シェーダーの一時コピーを作れなかった)?;
+    let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().個体の詳細度の検収().このディレクトリ().clone())?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の詳細度の検収のシェーダー().このディレクトリ()).map_err(植生個体別段選択の検収エラー::シェーダーの一時コピーを作れなかった)?;
 
     let 段あり = 描く(&実行環境, "on", &シェーダー入口, &[])?;
     let 段なし = 描く(&実行環境, "off", &シェーダー入口, &["--no-instance-lod"])?;
@@ -68,7 +66,7 @@ fn 検収する() -> Result<String, 植生個体別段選択の検収エラー> 
     ))
 }
 
-fn 描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &Path, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収エラー> {
+fn 描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収エラー> {
     let mut 引数: Vec<&str> = 共通引数.to_vec();
     引数.extend_from_slice(追加引数);
     let 結果 = 実行環境.描いて読み戻す(検収の実行名::生成する(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(検収シーン, フレーム数, シェーダー入口, &引数))?;

@@ -19,5 +19,6 @@ blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_terrain_bake = { path = "../blitz_terrain_bake" }
+rayon = { workspace = true }
 sengen_egui = { workspace = true }
 thiserror = { workspace = true }

@@ -6,7 +6,7 @@
 //! ファイル名の文字列を置き場(`directory`)でなくここが持たないのは、置き場が建物ごとのディレクトリを
 //! 数え上げる責務も持ち、文字列が2つの導出に要るためである。文字列の正本は置き場にある。
 
-use std::path::{Path, PathBuf};
+use blitz_file::絶対ファイルパス;
 
 use super::error::建物の格子のソースエラー;
 use super::grid_definition::格子由来の建物定義;
@@ -19,16 +19,20 @@ struct 形式版の名乗り {
 }
 
 pub struct 建物の格子のファイル {
-    パス: PathBuf,
+    ファイル: 絶対ファイルパス,
 }
 
 impl 建物の格子のファイル {
-    pub(super) fn 生成する(パス: PathBuf) -> Self {
-        Self { パス }
+    pub(super) fn 生成する(ファイル: 絶対ファイルパス) -> Self {
+        Self { ファイル }
     }
 
-    pub fn パス(&self) -> &Path {
-        &self.パス
+    pub fn ファイル(&self) -> &絶対ファイルパス {
+        &self.ファイル
+    }
+
+    pub fn 在るか(&self) -> bool {
+        self.ファイル.在るか()
     }
 
     /// 版を判別してから最新の型として解き、ベイ格子まで通す。
@@ -38,7 +42,7 @@ impl 建物の格子のファイル {
     }
 
     pub fn 読んで最新の形にする(&self) -> Result<建物の格子ソース, 建物の格子のソースエラー> {
-        let 本文 = std::fs::read_to_string(&self.パス).map_err(|原因| 建物の格子のソースエラー::ファイルを読めない { パス: self.パスの文字列(), 原因 })?;
+        let 本文 = self.ファイル.文字列として読む().map_err(|原因| 建物の格子のソースエラー::ファイルを読めない { パス: self.パスの文字列(), 原因 })?;
         let 名乗り: 形式版の名乗り = serde_json::from_str(&本文).map_err(|原因| self.解釈できないエラーを作る(原因))?;
         match 名乗り.形式版 {
             1 => serde_json::from_str(&本文).map_err(|原因| self.解釈できないエラーを作る(原因)),
@@ -55,16 +59,11 @@ impl 建物の格子のファイル {
         let 建物定義 = ソース.建物定義ID.文字列().to_string();
         let mut バイト列 = serde_json::to_vec_pretty(ソース).map_err(|原因| 建物の格子のソースエラー::Jsonを組み立てられない { 建物定義: 建物定義.clone(), 原因 })?;
         バイト列.push(b'\n');
-        if let Some(親) = self.パス.parent() {
-            std::fs::create_dir_all(親).map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))?;
-        }
-        blitz_atomic_file_write::一時ファイル経由の書き込み::親のディレクトリを作らない書き込み
-            .書き込む(&self.パス, &バイト列)
-            .map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))
+        self.ファイル.親のディレクトリを作って一時ファイル経由で書き込む(&バイト列).map_err(|原因| self.書き出せないエラーを作る(&建物定義, 原因))
     }
 
     fn パスの文字列(&self) -> String {
-        self.パス.display().to_string()
+        self.ファイル.to_string()
     }
 
     fn 解釈できないエラーを作る(&self, 原因: serde_json::Error) -> 建物の格子のソースエラー {

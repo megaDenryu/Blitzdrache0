@@ -13,10 +13,10 @@
 use super::super::catalog::アセット定義;
 use super::super::source_kind::{ソース種別, 固定物の据え付け宣言};
 use super::definition_kind::ソース専用定義;
-use crate::ソースアセットの相対パス;
+use crate::{宣言したソース, 小物のソース};
 
 /// 小屋の原型。幅4.0・奥行3.0・高さ3.0メートルの、人が入れる大きさの石積みの小屋である。内部は空洞で戸口が1つ開いている。
-const 小屋: (&str, ソースアセットの相対パス) = ("stone_hut_interior_hut", ソースアセットの相対パス::生成する("props/stone_hut.glb"));
+const 小屋: (&str, 宣言したソース) = ("stone_hut_interior_hut", 宣言したソース::小物(小物のソース::石積みの小屋));
 
 /// 小屋を据える大域の水平位置。一辺100メートルの原点チャンクの中央である。
 const 小屋を据える位置: &[固定物の据え付け宣言] = &[固定物の据え付け宣言 {

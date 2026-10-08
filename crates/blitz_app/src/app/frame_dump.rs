@@ -10,11 +10,9 @@ mod indirect_probe_check;
 mod presentation_dump;
 mod sky_pixel_check;
 
-use std::path::Path;
-
 use super::screen_installation::画面の据え付け;
 use super::アプリ;
-use crate::cli::書き出す画像;
+use crate::cli::{フレームダンプの書き出し先, 書き出す画像};
 use crate::error::起動エラー;
 use blitz_appearance::カメラ相対フレームの視点;
 use blitz_render::描画結果;
@@ -22,7 +20,7 @@ use blitz_render::描画結果;
 impl アプリ {
     /// 検収の経路の判定がダンプを選んだ描画で呼ぶ。このフレームはスモーク判定の代わりに読み戻しとファイル書き出しを行う。
     pub(super) fn 読み戻してダンプする(
-        &mut self, 描画入力: blitz_render::フレーム描画入力<'_>, 視点情報: &カメラ相対フレームの視点, 画像: 書き出す画像, 書き出し先: &Path
+        &mut self, 描画入力: blitz_render::フレーム描画入力<'_>, 視点情報: &カメラ相対フレームの視点, 画像: 書き出す画像, 書き出し先: &フレームダンプの書き出し先
     ) -> Result<描画結果, 起動エラー> {
         let 読み戻し検収 = self.検収の起動設定.読み戻し検収();
         match 画像 {
@@ -45,7 +43,19 @@ impl アプリ {
 
 /// 寸法ファイルは対象によらず同じ形式で書く。検収側が画素の並びを読むためにまず要るのが幅と高さであり、
 /// 対象ごとに読み手を分けると同じ2数を2通りで読むことになる。
-fn 寸法を書く(幅: u32, 高さ: u32, ベース名: &Path) -> Result<(), 起動エラー> {
-    let sizeパス = ベース名.with_extension("size");
-    std::fs::write(&sizeパス, format!("{幅} {高さ}\n")).map_err(|誤り| 起動エラー::フレームダンプ失敗(format!("{}: {誤り}", sizeパス.display())))
+fn 寸法を書く(幅: u32, 高さ: u32, 書き出し先: &フレームダンプの書き出し先) -> Result<(), 起動エラー> {
+    let 寸法のファイル = 書き出し先.寸法().map_err(|理由| 起動エラー::フレームダンプ失敗(理由.to_string()))?;
+    ファイルへ書く(
+        &寸法のファイル,
+        format!(
+            "{幅} {高さ}
+"
+        )
+        .as_bytes(),
+    )
+}
+
+/// 書き出すファイル1つへ書く。失敗の文にはファイルを載せる。
+fn ファイルへ書く(ファイル: &blitz_file::絶対ファイルパス, 内容: &[u8]) -> Result<(), 起動エラー> {
+    ファイル.一時ファイル経由で書き込む(内容).map_err(|誤り| 起動エラー::フレームダンプ失敗(format!("{ファイル}: {誤り}")))
 }

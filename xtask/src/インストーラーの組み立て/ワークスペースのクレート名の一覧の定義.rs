@@ -6,10 +6,13 @@
 
 use std::collections::BTreeSet;
 
+use blitz_file::ディレクトリの中の項目;
+
 use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
 use super::パッケージ名の定義::パッケージ名;
 use super::リポジトリルートの定義::リポジトリルート;
-use crate::conform::cargo_toml_parse::{クレート名を取り出す, パッケージ宣言のファイル名};
+use crate::conform::cargo_toml_parse::クレート名を取り出す;
+use crate::リポジトリのパス::パッケージのパス;
 
 pub(super) struct ワークスペースのクレート名の一覧(BTreeSet<パッケージ名>);
 
@@ -18,17 +21,17 @@ impl ワークスペースのクレート名の一覧 {
     /// 数えなかったクレートの警告は第三者のものとして失敗になるため、黙って表示から抜けることは無い。
     pub(super) fn 置き場から読む(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
         let 置き場 = ルート.クレートの置き場();
-        let 読めなかった = |パス: &std::path::Path| {
-            let パス = パス.to_path_buf();
-            move |誤り| インストーラーの組み立てのエラー::ワークスペースのクレートを読めなかった { パス, 誤り }
-        };
+        let 読めなかった = |パス: String| move |誤り| インストーラーの組み立てのエラー::ワークスペースのクレートを読めなかった { パス, 誤り };
         let mut 名前の集合 = BTreeSet::new();
-        for 項目 in std::fs::read_dir(&置き場).map_err(読めなかった(&置き場))? {
-            let 宣言 = 項目.map_err(読めなかった(&置き場))?.path().join(パッケージ宣言のファイル名);
-            if !宣言.is_file() {
+        for 項目 in 置き場.中身を並べる().map_err(読めなかった(置き場.to_string()))? {
+            let ディレクトリの中の項目::ディレクトリ(パッケージ) = 項目 else {
+                continue;
+            };
+            let 宣言 = パッケージのパス::ルートから組み立てる(パッケージ).パッケージ宣言().clone();
+            if !宣言.在るか() {
                 continue;
             }
-            let 内容 = std::fs::read_to_string(&宣言).map_err(読めなかった(&宣言))?;
+            let 内容 = 宣言.文字列として読む().map_err(読めなかった(宣言.to_string()))?;
             if let Some(名前) = クレート名を取り出す(&内容) {
                 名前の集合.insert(パッケージ名::生成する(名前)?);
             }
@@ -50,25 +53,13 @@ impl ワークスペースのクレート名の一覧 {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use std::path::PathBuf;
+    use blitz_file::{ディレクトリ名, 相対ディレクトリパス};
 
     use super::ワークスペースのクレート名の一覧;
-    use crate::conform::cargo_toml_parse::パッケージ宣言のファイル名;
     use crate::インストーラーの組み立て::パッケージ名の定義::パッケージ名;
     use crate::インストーラーの組み立て::リポジトリルートの定義::リポジトリルート;
-
-    /// 試験が一時フォルダの下に作るフォルダ。試験が途中で落ちても、値を捨てるときに消す。
-    struct 使い捨てのフォルダ(PathBuf);
-
-    impl Drop for 使い捨てのフォルダ {
-        fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.0);
-        }
-    }
-
-    fn 使い捨てのフォルダを決める(名前: &str) -> 使い捨てのフォルダ {
-        使い捨てのフォルダ(std::env::temp_dir().join(format!("blitzdrache0-{名前}-{}", std::process::id())))
-    }
+    use crate::リポジトリのパス::パッケージのパス;
+    use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 
     fn 名前(文字列: &'static str) -> パッケージ名 {
         パッケージ名::定数から作る(文字列)
@@ -76,12 +67,12 @@ mod tests {
 
     #[test]
     fn 置き場の宣言が名乗るパッケージ名だけを含む() {
-        let フォルダ = 使い捨てのフォルダを決める("ワークスペースのクレート名の検査");
-        let ルート = リポジトリルート::試験のために絶対パスから作る(フォルダ.0.clone());
-        let alpha = ルート.クレートの置き場().join("alpha");
-        std::fs::create_dir_all(&alpha).unwrap();
-        std::fs::create_dir_all(ルート.クレートの置き場().join("empty")).unwrap();
-        std::fs::write(alpha.join(パッケージ宣言のファイル名), "[package]\nname = \"alpha_crate\"\n").unwrap();
+        let 一時 = 試験の一時ディレクトリ::作る().unwrap();
+        let ルート = リポジトリルート::試験のために絶対パスから作る(一時.外部の道具へ渡すパス());
+        let 子 = |名前| ルート.クレートの置き場().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(ディレクトリ名::生成する(名前)));
+        子("empty").ディレクトリを作る().unwrap();
+        let alpha = パッケージのパス::ルートから組み立てる(子("alpha"));
+        alpha.パッケージ宣言().親のディレクトリを作って一時ファイル経由で書き込む(b"[package]\nname = \"alpha_crate\"\n").unwrap();
         let 一覧 = ワークスペースのクレート名の一覧::置き場から読む(&ルート).unwrap();
         assert!(一覧.含むか(&名前("alpha_crate")));
         assert!(!一覧.含むか(&名前("alpha")));
@@ -91,7 +82,7 @@ mod tests {
 
     #[test]
     fn クレートの置き場が無ければ読めなかった失敗にする() {
-        let フォルダ = 使い捨てのフォルダを決める("置き場の無いリポジトリルート");
-        assert!(ワークスペースのクレート名の一覧::置き場から読む(&リポジトリルート::試験のために絶対パスから作る(フォルダ.0.clone())).is_err());
+        let 一時 = 試験の一時ディレクトリ::作る().unwrap();
+        assert!(ワークスペースのクレート名の一覧::置き場から読む(&リポジトリルート::試験のために絶対パスから作る(一時.外部の道具へ渡すパス())).is_err());
     }
 }

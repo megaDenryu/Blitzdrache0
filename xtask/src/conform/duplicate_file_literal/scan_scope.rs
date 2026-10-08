@@ -9,11 +9,12 @@ use std::path::PathBuf;
 use crate::conform::error::規約検査の破れ;
 use crate::conform::test_file::試験のためのファイルか;
 use crate::file_scan;
+use crate::リポジトリのパス::リポジトリの中のパス;
 
-const 走査するディレクトリ一覧: [&str; 2] = ["crates", "xtask/src"];
 const 走査する拡張子一覧: [&str; 1] = ["rs"];
 
-pub(super) fn 走査するファイル一覧を集める() -> Result<Vec<PathBuf>, 規約検査の破れ> {
-    let 全ファイル = file_scan::対象ファイル一覧を集める(&走査するディレクトリ一覧, &走査する拡張子一覧)?;
+pub(super) fn 走査するファイル一覧を集める(リポジトリ: &リポジトリの中のパス) -> Result<Vec<PathBuf>, 規約検査の破れ> {
+    let 走査する木 = [リポジトリ.クレートの置き場().このディレクトリ(), リポジトリ.開発ツールのパッケージ().ソース().このディレクトリ()];
+    let 全ファイル = file_scan::リポジトリの中の木の下を集める(リポジトリ, &走査する木, &走査する拡張子一覧)?;
     Ok(全ファイル.into_iter().filter(|パス| !試験のためのファイルか(パス)).collect())
 }

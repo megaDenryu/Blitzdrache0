@@ -2,16 +2,16 @@
 
 #![allow(clippy::unwrap_used)]
 
-use std::path::PathBuf;
+use blitz_file::相対ファイルパス;
 
 use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
-use crate::asset::{アセットID, アセットメタデータ, カタログ, 世界の由来, 実行時形式からカタログを読む};
+use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ, 世界の由来, 実行時形式からカタログを読む};
 
 #[test]
 fn 版3を由来なし高さ場標本数0の最新版へ変換する() {
-    let mut カタログ = カタログ::空を作る();
+    let mut カタログ = ファイルに書くカタログ::空を作る();
     let id = アセットID::生成する("height_field").unwrap();
-    カタログ.詳細を登録する(id.clone(), PathBuf::from("height.blitzasset"), Vec::new(), アセットメタデータ::default());
+    カタログ.詳細を登録する(id.clone(), 相対ファイルパス::斜線で区切った表記から確かめて作る("height.blitzasset").unwrap(), Vec::new(), アセットメタデータ::default());
     let 内容 = super::write::カタログ内容を書く(&カタログ).unwrap();
     let バイト列 = 実行時アセットを格納する(アセット形式版::V3, 実行時アセット種別::カタログ, &内容).unwrap();
     let 読み取り = 実行時形式からカタログを読む(&バイト列).unwrap();
