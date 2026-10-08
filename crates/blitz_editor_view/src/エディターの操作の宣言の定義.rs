@@ -1,8 +1,8 @@
 //! エディターの操作の宣言: メニュー・ボタンの説明・近道・ヘルプが共通で読む1行。
+use crate::操作の固定の表記の定義::操作の固定の表記;
 use crate::{メニューの見出し, 押せる条件, 操作の表示の文言, 画面から求めた操作, 近道の組, 道具のパネル};
 use blitz_design::{M不変データ, M値オブジェクト};
 use std::borrow::Cow;
-use crate::操作の固定の表記の定義::操作の固定の表記;
 #[path = "エディターの操作の宣言の定義/ヘルプとメニューの条件.rs"]
 mod ヘルプとメニューの条件;
 
@@ -54,7 +54,9 @@ impl エディターの操作の宣言 {
     }
     /// 操作の説明に近道を添える。近道が無ければ説明だけを返す。
     pub fn ボタンの説明(&self, 道具: &impl 道具のパネル) -> Cow<'static, str> {
-        if let Some(説明) = 操作の固定の表記::宣言から読む(self).and_then(操作の固定の表記::ボタンの説明) { return Cow::Borrowed(説明); }
+        if let Some(説明) = 操作の固定の表記::宣言から読む(self).and_then(操作の固定の表記::ボタンの説明) {
+            return Cow::Borrowed(説明);
+        }
         let 説明 = self.文言.説明(道具);
         let 近道 = self.近道の表記();
         if 近道.is_empty() { 説明 } else { Cow::Owned(format!("{説明} ({近道})")) }

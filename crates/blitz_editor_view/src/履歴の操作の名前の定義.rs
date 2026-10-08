@@ -8,7 +8,11 @@ impl M不変データ for 履歴の操作の名前 {}
 impl M値オブジェクト for 履歴の操作の名前 {}
 impl 履歴の操作の名前 {
     /// 名前は道具が決めた表示用の文字列を受ける。
-    pub fn 生成する(名前: String) -> Self { Self(名前) }
+    pub fn 生成する(名前: String) -> Self {
+        Self(名前)
+    }
     /// 名前は画面へ出す表記を返す。
-    pub fn 表記(&self) -> &str { &self.0 }
+    pub fn 表記(&self) -> &str {
+        &self.0
+    }
 }

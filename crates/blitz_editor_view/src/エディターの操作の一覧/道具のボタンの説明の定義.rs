@@ -2,6 +2,7 @@
 use crate::{エディターの操作の一覧, 画面から求めた操作, 道具へ渡す操作};
 use blitz_design::{M不変データ, M値オブジェクト};
 use sengen_egui::{ノード, ボタン, 付け足せる};
+use std::borrow::Cow;
 
 /// 道具のボタンの説明とは、棚とインスペクターの操作の、ボタンの名前と説明を選ぶ値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -84,12 +85,12 @@ impl 道具のボタンの説明 {
         }
     }
     /// 同じ操作の近道を一覧から読む。近道が無ければ空の文を返す。
-    pub fn 近道の表記(self) -> String {
+    pub fn 近道の表記(self) -> Cow<'static, str> {
         let 操作 = match self {
             Self::選んだものの削除 | Self::道路の点の削除 => 画面から求めた操作::道具(道具へ渡す操作::削除する),
-            _ => return String::new(),
+            _ => return Cow::Borrowed(""),
         };
-        エディターの操作の一覧.iter().find(|行| 行.操作() == 操作).map_or_else(String::new, |行| 行.近道の表記())
+        エディターの操作の一覧.iter().find(|行| 行.操作() == 操作).map_or(Cow::Borrowed(""), |行| 行.近道の表記())
     }
     /// 説明を付けたボタンの木を組む。道具の変更と押せるかは呼び出し側が渡す。
     pub fn ボタンの木を組む<変更: Clone + 'static>(self, 変更: 変更, 押せるか: bool) -> ノード<変更> {
