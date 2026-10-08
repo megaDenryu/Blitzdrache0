@@ -8,7 +8,7 @@ use std::fmt;
 use super::照合のエラーの定義::描画の出力の照合のエラー;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct 基準のラベル(String);
+pub(crate) struct 基準のラベル(String);
 
 impl 基準のラベル {
     pub(super) fn 生成する(文字列: &str) -> Result<Self, 描画の出力の照合のエラー> {
