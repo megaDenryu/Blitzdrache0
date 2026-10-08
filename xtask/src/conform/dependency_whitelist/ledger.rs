@@ -61,7 +61,7 @@
 //! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
-//! blitz_app の行の blitz_design と egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。この2つは blitz_display を通してゲームの実行ファイルへ入る。
+//! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
@@ -118,7 +118,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         &[
             "blitz_appearance",
             "blitz_file",   // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
-            "blitz_design", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
+            "blitz_design", // 設計解釈マーカーを付けるため。共有の層のblitz_displayの行を包むためにも要る
             "blitz_display",
             "blitz_engine",
             "blitz_game",

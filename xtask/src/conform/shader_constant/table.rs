@@ -22,6 +22,8 @@ mod workgroup_threads;
 mod xpbd_bench;
 #[path = "table/エディターの起動の引数.rs"]
 mod エディターの起動の引数;
+#[path = "table/スモークの計画.rs"]
+mod スモークの計画;
 
 /// 突き合わせる定数の組。正本の行と写しの行を、それぞれ宣言の前置きで見つける。
 pub(super) struct 定数の組 {
@@ -32,7 +34,7 @@ pub(super) struct 定数の組 {
 }
 
 /// 領域ごとの台帳。並びは検査の順にだけ効く。
-pub(super) const 領域一覧: [&[定数の組]; 19] = [
+pub(super) const 領域一覧: [&[定数の組]; 20] = [
     &atmosphere::定数一覧,
     &auto_exposure::定数一覧,
     &bloom::定数一覧,
@@ -52,4 +54,5 @@ pub(super) const 領域一覧: [&[定数の組]; 19] = [
     &workgroup_threads::定数一覧,
     &xpbd_bench::定数一覧,
     &エディターの起動の引数::定数一覧,
+    &スモークの計画::定数一覧,
 ];

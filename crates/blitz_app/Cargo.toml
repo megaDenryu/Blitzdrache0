@@ -8,6 +8,7 @@ workspace = true
 
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }
+blitz_design = { path = "../blitz_design" }
 blitz_file = { path = "../blitz_file" }
 blitz_display = { path = "../blitz_display" }
 blitz_engine = { path = "../blitz_engine" }
