@@ -2,7 +2,7 @@ use std::error::Error;
 use std::fs::FileTimes;
 use std::time::{Duration, SystemTime};
 
-use blitz_file::{ディレクトリ名, ファイル名, 相対ディレクトリパス};
+use blitz_file::{ディレクトリ名, ファイルの開き方, ファイル名, 相対ディレクトリパス};
 
 use super::super::走査の範囲の定義::走査の範囲;
 use super::更新されたファイルの走査;
@@ -16,7 +16,7 @@ fn 起点より古いファイルを外し起点と同じ時刻のファイル�
     for (名前, 時刻) in [("old.raw", 起点 - Duration::from_secs(60)), ("same.raw", 起点), ("new.raw", 起点 + Duration::from_secs(60))] {
         let パス = 一時.ディレクトリ().相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(ファイル名::生成する(名前)));
         パス.一時ファイル経由で書き込む(名前.as_bytes())?;
-        パス.書き足す形で開く()?.set_times(FileTimes::new().set_modified(時刻))?;
+        ファイルの開き方::書き足す形.開く(&パス)?.set_times(FileTimes::new().set_modified(時刻))?;
     }
     let 走査 = 更新されたファイルの走査::木の下を走査する(&範囲, 起点)?;
     assert_eq!(走査.対象外にした本数(), 0);

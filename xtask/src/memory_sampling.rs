@@ -7,6 +7,8 @@ use std::process::{Child, ExitStatus, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use blitz_file::ファイルの開き方;
+
 pub(crate) use sample::メモリ最大;
 
 /// `標準出力先`をパイプでなくファイルにするのは、採取のあいだ誰も読まないパイプが埋まると
@@ -56,7 +58,7 @@ fn 起動する(条件: &採取条件<'_>) -> std::io::Result<Child> {
     let mut コマンド = 条件.起こし方.コマンドを作る();
     コマンド.args(条件.引数一覧);
     if let Some(出力先) = 条件.標準出力先 {
-        コマンド.stdout(Stdio::from(出力先.空にして書く形で開く()?));
+        コマンド.stdout(Stdio::from(ファイルの開き方::空にして書く形.開く(出力先)?));
     }
     コマンド.spawn()
 }
