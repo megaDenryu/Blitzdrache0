@@ -5,8 +5,8 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「3.3 選んだものへ寄せる」「3.8 見下ろし図の視点」。
 
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
-use blitz_chunk_editing_view::見下ろし図の編集::{表示面, 見下ろし図のパネルの変更};
 use blitz_chunk_editing_view::チャンク編集のパネルの変更;
+use blitz_chunk_editing_view::見下ろし図の編集::{表示面, 見下ろし図のパネルの変更};
 use blitz_editor_core::開いている編集ファイル;
 use blitz_math::メートル;
 

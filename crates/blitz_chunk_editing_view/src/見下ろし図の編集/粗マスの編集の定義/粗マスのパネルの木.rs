@@ -4,9 +4,9 @@
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置};
+use blitz_editor_view::道具のボタンの説明;
 use blitz_math::メートル;
 use sengen_egui::{チェックボックス, ノード, 子, 数値入力, 文字表示, 選択欄, 選択肢};
-use blitz_editor_view::道具のボタンの説明;
 
 use crate::見下ろし図の編集::見下ろし図の設定の定義::打てる高さの範囲;
 use crate::見下ろし図の編集::{見下ろし図のパネルの変更, 見下ろし図の下書きの変更, 見下ろし図の表示内容, 見下ろし図の設定, 見下ろし図の設定の変更};

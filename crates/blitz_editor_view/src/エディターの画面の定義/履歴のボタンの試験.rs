@@ -13,9 +13,15 @@ use blitz_display::表示の据え付けの定義::UIへ描く画面;
 pub(super) struct 何も置かない道具;
 
 impl crate::道具の操作の表示 for 何も置かない道具 {
-    fn 編集モードの名前(&self, 番号: crate::編集モードの番号) -> String { format!("試験のモード{}", 番号.並びの位置() + 1) }
-    fn 操作に印を付けるか(&self, _操作: 道具へ渡す操作) -> bool { false }
-    fn 操作を受け付けるか(&self, _操作: 道具へ渡す操作) -> bool { true }
+    fn 編集モードの名前(&self, 番号: crate::編集モードの番号) -> String {
+        format!("試験のモード{}", 番号.並びの位置() + 1)
+    }
+    fn 操作に印を付けるか(&self, _操作: 道具へ渡す操作) -> bool {
+        false
+    }
+    fn 操作を受け付けるか(&self, _操作: 道具へ渡す操作) -> bool {
+        true
+    }
 }
 
 impl 道具のパネル for 何も置かない道具 {

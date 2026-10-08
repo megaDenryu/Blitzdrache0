@@ -1,6 +1,6 @@
 //! 照合した結果: 1つのキーを操作にするか、部品へ届けず消すか、そのまま入力へ残すか。
-use blitz_design::{M不変データ, M値オブジェクト};
 use crate::画面から求めた操作;
+use blitz_design::{M不変データ, M値オブジェクト};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 照合した結果 {

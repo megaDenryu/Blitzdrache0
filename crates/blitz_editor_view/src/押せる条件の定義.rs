@@ -1,6 +1,6 @@
 //! 押せる条件: ファイルと履歴と道具から受けた可否で、宣言した操作の表示を判定する。
-use blitz_design::{M不変データ, M値オブジェクト};
 use crate::取り消しとやり直しの可否;
+use blitz_design::{M不変データ, M値オブジェクト};
 
 /// 押せる条件とは、操作の行とボタンを押せる見た目で出すために必要な条件のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -43,12 +43,12 @@ impl 押された順の画面から求めた操作の列 {
             入力.events.retain(|出来事| match 出来事 {
                 egui::Event::Key { key: Key::Escape, .. } if プルダウンが開いているか => true,
                 _ => match Self::出来事を照合する(出来事, 文字の入力, ファイルを開いているか) {
-                照合した結果::操作を求めた(操作) => {
-                    列.push(操作);
-                    false
-                }
-                照合した結果::入力から消す => false,
-                照合した結果::入力へ残す => true,
+                    照合した結果::操作を求めた(操作) => {
+                        列.push(操作);
+                        false
+                    }
+                    照合した結果::入力から消す => false,
+                    照合した結果::入力へ残す => true,
                 },
             });
         });
@@ -69,12 +69,16 @@ impl 押された順の画面から求めた操作の列 {
         self.列.push(画面から求めた操作::履歴(操作));
     }
 
-    pub(crate) fn 画面の操作を積む(&mut self, 操作: 画面から求めた操作) { self.列.push(操作); }
+    pub(crate) fn 画面の操作を積む(&mut self, 操作: 画面から求めた操作) {
+        self.列.push(操作);
+    }
 
     pub(crate) fn 操作の一覧を閉じるキーを積む(&mut self, 本体: &egui::Context) {
         self.操作の一覧を閉じるキーを受けたか |= 本体.input_mut(|入力| 入力.consume_key(egui::Modifiers::NONE, Key::Escape));
     }
-    pub(crate) fn 操作の一覧を閉じるキーを受けたか(&self) -> bool { self.操作の一覧を閉じるキーを受けたか }
+    pub(crate) fn 操作の一覧を閉じるキーを受けたか(&self) -> bool {
+        self.操作の一覧を閉じるキーを受けたか
+    }
 
     /// 積んだ操作を押された順に渡し、列を空にする。
     pub(crate) fn 渡す(&mut self) -> Vec<画面から求めた操作> {

@@ -17,9 +17,7 @@ impl M値オブジェクト for 修飾キーの状態 {}
 impl 修飾キーの状態 {
     /// どの修飾キーも押していない状態。起動したときの値である。
     pub(crate) fn 押していない() -> Self {
-        Self {
-            押している: ModifiersState::empty(),
-        }
+        Self { 押している: ModifiersState::empty() }
     }
 
     /// winit が修飾キーの変化の出来事で知らせた状態から作る。
