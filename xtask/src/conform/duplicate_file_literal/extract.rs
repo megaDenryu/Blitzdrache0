@@ -61,7 +61,7 @@ mod tests {
     fn 差し込む場所と拡張子だけの雛形は特定のファイルを指さない() {
         assert!(!特定のファイルを指すか("{}.json"));
         assert!(!特定のファイルを指すか("songs/{名前}.json"));
-        assert!(特定のファイルを指すか("catalog.blitzcatalog"));
+        assert!(特定のファイルを指すか("shaders/scene.slang"));
         assert!(特定のファイルを指すか("chunk_{}.json"));
     }
 }
