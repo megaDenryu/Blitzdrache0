@@ -10,7 +10,7 @@ const モジュールの根: &str = "crates/blitz_engine/src";
 
 const 行一覧: [台帳の行; 6] = [
     台帳の行::列挙("asset/runtime_format/error.rs", "アセット実行時形式エラー", 0, 46, 0),
-    台帳の行::構造体("camera/mod.rs", "カメラ", 3, 5, 17),
+    台帳の行::構造体("camera/mod.rs", "カメラ", 3, 6, 20),
     台帳の行::構造体("height_field/field.rs", "高さ場", 6, 2, 16),
     台帳の行::構造体("streaming/chunk_ledger.rs", "チャンク台帳", 5, 1, 20),
     台帳の行::構造体("streaming/coordinator.rs", "ストリーミング調停", 8, 12, 22),

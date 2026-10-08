@@ -109,6 +109,11 @@ impl ApplicationHandler for エディターのウィンドウ {
 
     fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {
         if let Self::開いている(エディター) = self {
+            if エディター.メニューからの終了が決まったか() {
+                *self = Self::閉じた(閉じた後の終わり方::閉じられた);
+                イベントループ.exit();
+                return;
+            }
             エディター.次の描画を予約する(イベントループ, Instant::now());
         }
     }

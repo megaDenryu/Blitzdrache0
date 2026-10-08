@@ -6,6 +6,8 @@
 ; 既定は利用者ごとのインストール(管理者の権限が要らない。%LOCALAPPDATA%\Programs\Blitzdrache0Editor)であり、開始時の問いで全利用者向け(Program Files)も選べる。
 ; 入れるものは、エディターの実行ファイル・第三者のライセンス表示(THIRD-PARTY-NOTICES.html)・スタートメニューのショートカット・選んだときだけデスクトップのショートカット・アンインストーラーである。
 ; 前提: エディターは実行時にリポジトリの中のファイルを読まない(設計正本 _doc/設計/ネイティブ版エディター基盤.md の判断9)。この定義はリポジトリのパスをインストール先へ書き込まない。
+; setup.exe のアイコンは icon\blitz_editor.ico(この定義ファイルの置き場から解く)であり、エディターの build.rs が実行ファイルへ埋め込むアイコンと同じファイルである。
+; ショートカットとアンインストールの表示は、実行ファイルに埋め込んだアイコンを使う([Icons] は IconFilename を書かず実行ファイルのアイコンを使い、UninstallDisplayIcon は実行ファイルを指す)。
 ; 注意: AppId はアップグレードとアンインストールで同じアプリだと見分ける鍵であり、インストールした後に変えてはならない。
 
 #ifndef AppVersion
@@ -49,6 +51,7 @@ OutputBaseFilename=Blitzdrache0Editor-{#AppVersion}-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=icon\blitz_editor.ico
 UninstallDisplayName=Blitzdrache0 エディター
 UninstallDisplayIcon={app}\{#ExeName}
 

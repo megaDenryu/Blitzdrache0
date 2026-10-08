@@ -23,3 +23,8 @@ blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 sengen_egui = { workspace = true }
 thiserror = { workspace = true }
 winit = { workspace = true }
+
+# Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
+[build-dependencies]
+blitz_file = { path = "../blitz_file" }
+winresource = { workspace = true }
