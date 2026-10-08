@@ -17,7 +17,7 @@ impl M値オブジェクト for 表示倍率 {}
 
 impl 表示倍率 {
     /// winit が知らせた倍率から作る。単精度の正の有限の値に収まらなければ無い。
-    pub(crate) fn winitの倍率から作る(倍率: f64) -> Option<Self> {
+    pub(crate) fn ウィンドウの拡大率から作る(倍率: f64) -> Option<Self> {
         let 倍率 = blitz_math::倍精度の無次元量を単精度へ狭める(倍率).ok()?;
         (倍率.is_finite() && 倍率 > 0.0).then_some(Self { 倍率 })
     }
@@ -26,7 +26,7 @@ impl 表示倍率 {
     /// 前提: winit はウィンドウの倍率を常に正の有限の値で答える。外れた値は winit の不変条件が破れたことを表す。
     pub(crate) fn ウィンドウから読む(ウィンドウ: &Window) -> Self {
         let 倍率 = ウィンドウ.scale_factor();
-        Self::winitの倍率から作る(倍率).unwrap_or_else(|| panic!("winit がウィンドウの表示倍率を正の有限の値で答えなかった: {倍率}"))
+        Self::ウィンドウの拡大率から作る(倍率).unwrap_or_else(|| panic!("winit がウィンドウの表示倍率を正の有限の値で答えなかった: {倍率}"))
     }
 
     /// 倍率を掛けない、表示倍率100%の値。試験が物理画素と論理画素を同じ数で扱うために使う。

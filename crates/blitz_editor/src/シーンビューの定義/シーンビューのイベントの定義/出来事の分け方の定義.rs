@@ -38,7 +38,7 @@ impl シーンビューの出来事の分け方 {
             WindowEvent::MouseInput { state: ElementState::Pressed, button, .. } => シーンビューのイベント::ボタンの押し下げ(self.押したボタンに役目を割り当てる(*button)),
             WindowEvent::MouseInput { state: ElementState::Released, button, .. } => シーンビューのイベント::ボタンを放した(self.放したボタンの役目を外す(*button)),
             WindowEvent::ModifiersChanged(修飾キー) => {
-                self.修飾キー = 修飾キーの状態::winitの状態から作る(修飾キー.state());
+                self.修飾キー = 修飾キーの状態::ウィンドウの修飾キーから作る(修飾キー.state());
                 シーンビューのイベント::ボタンでない出来事を分類する(ウィンドウの出来事)
             }
             _ => シーンビューのイベント::ボタンでない出来事を分類する(ウィンドウの出来事),

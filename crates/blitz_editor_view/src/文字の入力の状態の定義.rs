@@ -20,8 +20,8 @@ impl M値オブジェクト for 文字の入力の状態 {}
 
 impl 文字の入力の状態 {
     /// この描画で描画の木を描いた後の egui の出力から読む。木を描く前に読むと、この描画の入力欄の状態がまだ出力に無い。
-    pub(crate) fn 描いた後の出力から読む(eguiの本体: &egui::Context) -> Self {
-        if eguiの本体.output(|出力| 出力.ime.is_some()) {
+    pub(crate) fn 描いた後の出力から読む(画面の部品の状態: &egui::Context) -> Self {
+        if 画面の部品の状態.output(|出力| 出力.ime.is_some()) {
             Self::文字か数を打っている最中
         } else {
             Self::打っていない

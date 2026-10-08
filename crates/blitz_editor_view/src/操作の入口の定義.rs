@@ -6,18 +6,25 @@ mod 操作のボタン;
 #[path = "操作の入口の定義/操作の一覧の表.rs"]
 mod 操作の一覧の表;
 
-use crate::{取り消しとやり直しの可否, 操作の表示に使う値, 欄の上に重ねたもの};
+use crate::{操作の表示に使う値, 欄の上に重ねたもの};
 
 #[derive(Default)]
 pub(crate) struct 操作の入口 {
-    pub(crate) 表示に使う値: 操作の表示に使う値,
-    pub(crate) 履歴の可否: Option<取り消しとやり直しの可否>,
-    pub(crate) 操作の一覧を出しているか: bool,
-    pub(crate) 終了が決まったか: bool,
-    pub(crate) メニューの引き出しを開いているか: bool, // 直近の描画を描き終えた時点で、egui のポップアップ(メニューの引き出し)を開いていたか
+    表示に使う値: 操作の表示に使う値,
+    操作の一覧を出しているか: bool,
+    終了が決まったか: bool,
+    メニューの引き出しを開いているか: bool, // 直近の描画を描き終えた時点で、egui のポップアップ(メニューの引き出し)を開いていたか
 }
 
 impl 操作の入口 {
+    pub(crate) fn 表示に使う値を受ける(&mut self, 値: 操作の表示に使う値) { self.表示に使う値 = 値; }
+    pub(crate) fn ファイルを開いているか(&self) -> bool { self.表示に使う値.次の履歴の項目().is_some() }
+    pub(crate) fn 操作の一覧を出す(&mut self) { self.操作の一覧を出しているか = true; }
+    pub(crate) fn 操作の一覧を閉じる(&mut self) { self.操作の一覧を出しているか = false; }
+    pub(crate) fn 操作の一覧を出しているか(&self) -> bool { self.操作の一覧を出しているか }
+    pub(crate) fn エディターの終了を確定する(&mut self) { self.終了が決まったか = true; }
+    pub(crate) fn エディターの終了が決まったか(&self) -> bool { self.終了が決まったか }
+    pub(crate) fn メニューの引き出しの開閉を受ける(&mut self, 開いているか: bool) { self.メニューの引き出しを開いているか = 開いているか; }
     // 欄の上に重ねたもの。操作の一覧の表を、メニューの引き出しより先に見る(表を出しているあいだはキーの入力も流さないため)。
     pub(crate) fn 欄の上に重ねたもの(&self) -> 欄の上に重ねたもの {
         if self.操作の一覧を出しているか {

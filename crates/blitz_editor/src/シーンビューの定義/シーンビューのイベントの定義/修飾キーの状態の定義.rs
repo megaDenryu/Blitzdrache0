@@ -21,7 +21,7 @@ impl 修飾キーの状態 {
     }
 
     /// winit が修飾キーの変化の出来事で知らせた状態から作る。
-    pub(crate) fn winitの状態から作る(押している: ModifiersState) -> Self {
+    pub(crate) fn ウィンドウの修飾キーから作る(押している: ModifiersState) -> Self {
         Self { 押している }
     }
 
@@ -44,12 +44,12 @@ mod tests {
 
     #[test]
     fn ctrlとaltを押してから片方だけ放してももう片方で移動キーを止め続ける() {
-        let 両方 = 修飾キーの状態::winitの状態から作る(ModifiersState::CONTROL | ModifiersState::ALT);
+        let 両方 = 修飾キーの状態::ウィンドウの修飾キーから作る(ModifiersState::CONTROL | ModifiersState::ALT);
         assert!(両方.移動キーを止めるか());
-        let altだけ = 修飾キーの状態::winitの状態から作る(ModifiersState::ALT);
+        let altだけ = 修飾キーの状態::ウィンドウの修飾キーから作る(ModifiersState::ALT);
         assert!(altだけ.移動キーを止めるか(), "Ctrl を放したら、押したままの Alt があるのに移動キーが効いた");
         assert!(altだけ.altを押しているか());
-        assert!(!修飾キーの状態::winitの状態から作る(ModifiersState::SHIFT).移動キーを止めるか(), "Shift で移動キーが止まった");
+        assert!(!修飾キーの状態::ウィンドウの修飾キーから作る(ModifiersState::SHIFT).移動キーを止めるか(), "Shift で移動キーが止まった");
         assert!(!修飾キーの状態::押していない().移動キーを止めるか());
     }
 }

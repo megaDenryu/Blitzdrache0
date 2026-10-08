@@ -35,11 +35,11 @@ impl 押された順の画面から求めた操作の列 {
     }
 
     /// この描画の egui の入力のキーを、届いた順にエディターの操作の一覧と照合し、求めた操作を積む。照合したキーと視点を動かすキーは egui の入力から消す。
-    pub(crate) fn この描画のキーを積む(&mut self, eguiの本体: &egui::Context, ファイルを開いているか: bool) {
+    pub(crate) fn この描画のキーを積む(&mut self, 画面の部品の状態: &egui::Context, ファイルを開いているか: bool) {
         let 文字の入力 = self.直前の描画の文字の入力;
         let 列 = &mut self.列;
-        let プルダウンが開いているか = egui::Popup::is_any_open(eguiの本体);
-        eguiの本体.input_mut(|入力| {
+        let プルダウンが開いているか = egui::Popup::is_any_open(画面の部品の状態);
+        画面の部品の状態.input_mut(|入力| {
             入力.events.retain(|出来事| match 出来事 {
                 egui::Event::Key { key: Key::Escape, .. } if プルダウンが開いているか => true,
                 _ => match Self::出来事を照合する(出来事, 文字の入力, ファイルを開いているか) {
@@ -55,8 +55,8 @@ impl 押された順の画面から求めた操作の列 {
     }
 
     /// この描画の木を描いた後に、文字か数を打っている最中かを書き留める。次の描画のキーの照合と、層6がキーをシーンビューへ流すかの判定が読む。
-    pub(crate) fn 描いた後の文字の入力を書き留める(&mut self, eguiの本体: &egui::Context) {
-        self.直前の描画の文字の入力 = 文字の入力の状態::描いた後の出力から読む(eguiの本体);
+    pub(crate) fn 描いた後の文字の入力を書き留める(&mut self, 画面の部品の状態: &egui::Context) {
+        self.直前の描画の文字の入力 = 文字の入力の状態::描いた後の出力から読む(画面の部品の状態);
     }
 
     /// 直前の描画の文字の入力の状態。
@@ -73,8 +73,8 @@ impl 押された順の画面から求めた操作の列 {
         self.列.push(操作);
     }
 
-    pub(crate) fn 操作の一覧を閉じるキーを積む(&mut self, 本体: &egui::Context) {
-        self.操作の一覧を閉じるキーを受けたか |= 本体.input_mut(|入力| 入力.consume_key(egui::Modifiers::NONE, Key::Escape));
+    pub(crate) fn 操作の一覧を閉じるキーを積む(&mut self, 画面の部品の状態: &egui::Context) {
+        self.操作の一覧を閉じるキーを受けたか |= 画面の部品の状態.input_mut(|入力| 入力.consume_key(egui::Modifiers::NONE, Key::Escape));
     }
     pub(crate) fn 操作の一覧を閉じるキーを受けたか(&self) -> bool {
         self.操作の一覧を閉じるキーを受けたか
