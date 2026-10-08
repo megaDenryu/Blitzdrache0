@@ -1,6 +1,7 @@
 //! シーンビューのイベント: winit のウィンドウの出来事を、シーンビューが読む種類へ1度だけ分けた値。
 //!
-//! 1つの出来事について、どの種類かを読むのはこの型の `分類する` の1か所であり、カメラの操作・欄への入力・寸法の変更の判定はどれも分けた後の値を読む。
+//! 1つの出来事について、どの種類かを読むのは `シーンビューの出来事の分け方` の `出来事を分類する` の1か所であり、カメラの操作・欄への入力・寸法の変更の判定はどれも分けた後の値を読む。
+//! マウスのボタンは、押した時点の Alt で役目が変わるため、修飾キーの状態を持つ分け方が分ける。ボタンでない出来事は、この型の `ボタンでない出来事を分類する` が分ける。
 //! 層4が winit を知らないため、分けた値を層4の `シーンビューが受け取りうる入力` へ写すのもこの型である。
 //! winit の出来事の列挙は版を上げると選択肢が増えうるため、知らない出来事は `読まない出来事` へ分ける。カーソルの位置にならない位置(有限でない位置)を知らせたカーソルの移動も `読まない出来事` へ分ける。
 //! シフトキーの変化は、筆が押し当てるたびに削るか盛るかを決めるために読む。欄の焦点に関係なく読むため、入力でない出来事として扱う。
@@ -9,19 +10,27 @@
 
 #[path = "シーンビューのイベントの定義/カメラの操作意図への写し.rs"]
 mod カメラの操作意図への写し;
+#[path = "シーンビューのイベントの定義/修飾キーの状態の定義.rs"]
+mod 修飾キーの状態の定義;
+#[path = "シーンビューのイベントの定義/出来事の分け方の定義.rs"]
+mod 出来事の分け方の定義;
 #[path = "シーンビューのイベントの定義/移動キーの出来事への写し.rs"]
 mod 移動キーの出来事への写し;
 
 use blitz_chunk_editing_view::シフトキーの状態;
 use blitz_design::{M不変データ, M値オブジェクト};
 use blitz_editor_view::シーンビューが受け取りうる入力;
-use winit::event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, WindowEvent};
+use winit::event::{ElementState, KeyEvent, MouseScrollDelta, WindowEvent};
 use winit::keyboard::{Key, NamedKey};
 
 use super::ウィンドウの中のカーソルの位置;
 use super::シーンビューのカメラの定義::視点のドラッグ;
 
-/// 押したボタンとは、マウスのボタンが、筆に使う左ボタンか、視点を動かすボタン(右で回し、中で平行に動かす)か、どちらでもないボタンかの区別のことである。
+pub(crate) use カメラの操作意図への写し::目盛りの数から寄る意図を作る;
+pub(crate) use 修飾キーの状態の定義::修飾キーの状態;
+pub(crate) use 出来事の分け方の定義::シーンビューの出来事の分け方;
+
+/// 押したボタンとは、押したマウスのボタンの役目が、筆に使う左ボタンか、視点を動かすボタン(どう動かすかを持つ)か、どちらでもないボタンかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 押したボタン {
     左,
@@ -46,12 +55,11 @@ pub(crate) enum シーンビューのイベント<'出来事> {
 }
 
 impl<'出来事> シーンビューのイベント<'出来事> {
-    /// ウィンドウの出来事を、シーンビューが読む種類へ分ける。
-    pub(crate) fn 分類する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
+    /// マウスのボタンでないウィンドウの出来事を、シーンビューが読む種類へ分ける。
+    /// 前提: マウスのボタンの出来事はシーンビューの出来事の分け方が先に分けており、ここへは渡さない。渡されたら読まない出来事にする。
+    pub(super) fn ボタンでない出来事を分類する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
         match ウィンドウの出来事 {
             WindowEvent::CursorMoved { position, .. } => ウィンドウの中のカーソルの位置::winitの位置から作る(*position).map_or(Self::読まない出来事, Self::カーソルの移動),
-            WindowEvent::MouseInput { state: ElementState::Pressed, button, .. } => Self::ボタンの押し下げ(ボタンを分ける(*button)),
-            WindowEvent::MouseInput { state: ElementState::Released, button, .. } => Self::ボタンを放した(ボタンを分ける(*button)),
             WindowEvent::ModifiersChanged(修飾キー) => Self::シフトキーの変化(if 修飾キー.state().shift_key() {
                 シフトキーの状態::押している
             } else {
@@ -78,15 +86,5 @@ impl<'出来事> シーンビューのイベント<'出来事> {
     /// Esc キーの押し下げか。筆の中止と道路の点のドラッグの中止が読む。
     pub(crate) fn エスケープキーの押し下げか(&self) -> bool {
         matches!(self, Self::キー(キー) if キー.state == ElementState::Pressed && キー.logical_key == Key::Named(NamedKey::Escape))
-    }
-}
-
-// winit のマウスのボタンを、筆と視点のどちらに使うかへ分ける。右で回し、中で平行に動かす(操作と保存の約束の操作の対応表)。
-fn ボタンを分ける(ボタン: MouseButton) -> 押したボタン {
-    match ボタン {
-        MouseButton::Left => 押したボタン::左,
-        MouseButton::Right => 押したボタン::視点(視点のドラッグ::回す),
-        MouseButton::Middle => 押したボタン::視点(視点のドラッグ::平行に動かす),
-        MouseButton::Back | MouseButton::Forward | MouseButton::Other(_) => 押したボタン::ほか,
     }
 }
