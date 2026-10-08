@@ -6,27 +6,19 @@
 //! ファイルを開いていないあいだは、道具へ渡す操作を照合しない(画面の構成の契約1)。照合したキーは、押し続けたときの繰り返しで操作を求めない場合も、入力から消してほかの部品へ届けない。
 //! 描画ごとに書き換わるため、設計解釈マーカーを付けない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
 use egui::Key;
 
 use crate::{エディターの操作の一覧, 履歴の操作, 文字の入力の状態, 画面から求めた操作};
+#[path = "押された順の画面から求めた操作の列の定義/照合した結果の定義.rs"]
+mod 照合した結果の定義;
+use 照合した結果の定義::照合した結果;
 
 /// 押された順の画面から求めた操作の列とは、まだ呼び出し側へ渡していない画面から求めた操作の押された順の並びと、直前の描画の文字の入力の状態の組のことである。
 pub(crate) struct 押された順の画面から求めた操作の列 {
     列: Vec<画面から求めた操作>,
     直前の描画の文字の入力: 文字の入力の状態,
+    操作の一覧を閉じるキーを受けたか: bool,
 }
-
-// 1つのキーの出来事を照合した結果。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum 照合した結果 {
-    操作を求めた(画面から求めた操作),
-    入力から消す,
-    入力へ残す,
-}
-
-impl M不変データ for 照合した結果 {}
-impl M値オブジェクト for 照合した結果 {}
 
 // 文字を打っていないあいだ、近道に当たらなくても部品へ届けない、視点を動かすキーと数字キー(キーボードの上の位置で読む)。
 const 視点を動かすキー: [Key; 10] = [Key::W, Key::A, Key::S, Key::D, Key::Q, Key::E, Key::ArrowUp, Key::ArrowDown, Key::ArrowLeft, Key::ArrowRight];
@@ -38,6 +30,7 @@ impl 押された順の画面から求めた操作の列 {
         Self {
             列: Vec::new(),
             直前の描画の文字の入力: 文字の入力の状態::打っていない,
+            操作の一覧を閉じるキーを受けたか: false,
         }
     }
 
@@ -45,14 +38,18 @@ impl 押された順の画面から求めた操作の列 {
     pub(crate) fn この描画のキーを積む(&mut self, eguiの本体: &egui::Context, ファイルを開いているか: bool) {
         let 文字の入力 = self.直前の描画の文字の入力;
         let 列 = &mut self.列;
+        let プルダウンが開いているか = egui::Popup::is_any_open(eguiの本体);
         eguiの本体.input_mut(|入力| {
-            入力.events.retain(|出来事| match Self::出来事を照合する(出来事, 文字の入力, ファイルを開いているか) {
+            入力.events.retain(|出来事| match 出来事 {
+                egui::Event::Key { key: Key::Escape, .. } if プルダウンが開いているか => true,
+                _ => match Self::出来事を照合する(出来事, 文字の入力, ファイルを開いているか) {
                 照合した結果::操作を求めた(操作) => {
                     列.push(操作);
                     false
                 }
                 照合した結果::入力から消す => false,
                 照合した結果::入力へ残す => true,
+                },
             });
         });
     }
@@ -72,8 +69,16 @@ impl 押された順の画面から求めた操作の列 {
         self.列.push(画面から求めた操作::履歴(操作));
     }
 
+    pub(crate) fn 画面の操作を積む(&mut self, 操作: 画面から求めた操作) { self.列.push(操作); }
+
+    pub(crate) fn 操作の一覧を閉じるキーを積む(&mut self, 本体: &egui::Context) {
+        self.操作の一覧を閉じるキーを受けたか |= 本体.input_mut(|入力| 入力.consume_key(egui::Modifiers::NONE, Key::Escape));
+    }
+    pub(crate) fn 操作の一覧を閉じるキーを受けたか(&self) -> bool { self.操作の一覧を閉じるキーを受けたか }
+
     /// 積んだ操作を押された順に渡し、列を空にする。
     pub(crate) fn 渡す(&mut self) -> Vec<画面から求めた操作> {
+        self.操作の一覧を閉じるキーを受けたか = false;
         std::mem::take(&mut self.列)
     }
 

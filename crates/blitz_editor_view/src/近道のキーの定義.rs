@@ -67,7 +67,7 @@ impl 近道のキー {
     pub fn 表記(&self) -> String {
         let 修飾キーの表記 = [(self.ctrlを伴うか(), "Ctrl+"), (self.修飾キー.shift, "Shift+"), (self.修飾キー.alt, "Alt+")];
         let mut 表記: String = 修飾キーの表記.iter().filter(|(押すか, _)| *押すか).map(|(_, 文字)| *文字).collect();
-        表記.push_str(self.押すキー.symbol_or_name());
+        表記.push_str(match self.押すキー { Key::Escape => "Esc", _ => self.押すキー.symbol_or_name() });
         表記
     }
 }
