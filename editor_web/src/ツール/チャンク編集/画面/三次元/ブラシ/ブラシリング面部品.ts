@@ -32,7 +32,7 @@ export class ブラシリング面部品 extends メッシュ部品<ジオメト
         this.ジオメトリ.頂点位置を更新する(this._頂点バッファ)
     }
 
-    public 可視性を設定する(可視: boolean): this {
+    public set可視性(可視: boolean): this {
         this._破棄済みを検査する()
         this.実体.visible = 可視
         return this

@@ -16,7 +16,7 @@ export class 道路の泥の追従切替 extends DivC {
             span({ text: '道路を動かしたら泥も焼き直す' }).setTooltip(説明文)])
     }
 
-    public 切替時(コールバック: (方針: 道路の泥の追従方針) => void): this {
+    public on切替(コールバック: (方針: 道路の泥の追従方針) => void): this {
         this._チェック.onCheckChange((有効) => { コールバック(有効 ? '追従する' : '追従しない') })
         return this
     }

@@ -70,12 +70,12 @@ export class 見下ろし図部品 extends LV2HtmlComponentBase implements I配�
         if (this._表示中) this._下地を作り直して描く()
     }
 
-    public 配色を設定する(配色: Partial<下地の配色>): void {
-        this._下地.配色を設定する(配色)
+    public set配色(配色: Partial<下地の配色>): void {
+        this._下地.set配色(配色)
         if (this._表示中) this._下地を作り直して描く()
     }
 
-    public 表示するか設定する(表示中: boolean): void {
+    public set表示するか(表示中: boolean): void {
         this._表示中 = 表示中
         this.setStyleCSS({ display: 表示中 ? '' : 'none' })
         if (!表示中) return

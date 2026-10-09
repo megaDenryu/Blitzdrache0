@@ -33,12 +33,12 @@ export class 数値入力項目 extends LV2HtmlComponentBase implements I配線�
     }
 
     // 正本の値へ欄を合わせる。人が打った値ではないため知らせない。
-    public 値を設定する(値: number): void {
+    public set値(値: number): void {
         this._直前の値 = 値
         this._入力欄.setValue(値.toString())
     }
 
-    public 操作できるか設定する(操作できるか: boolean): void {
+    public set操作できるか(操作できるか: boolean): void {
         this._入力欄.setDisabled(!操作できるか)
     }
 

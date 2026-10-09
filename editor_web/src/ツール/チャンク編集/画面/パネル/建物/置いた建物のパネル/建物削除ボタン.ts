@@ -8,7 +8,7 @@ export class 建物削除ボタン extends ButtonC {
         this.setTooltip('削除')
     }
 
-    public 有効状態を設定する(有効: boolean): this {
+    public set有効状態(有効: boolean): this {
         this.setDisabled(!有効)
         return this
     }

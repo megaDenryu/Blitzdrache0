@@ -26,7 +26,7 @@ export class 地表の焼き直しパネル extends LV2HtmlComponentBase impleme
 
     public 配線する(配線: I地表の焼き直しパネル配線): this {
         this._配線.配線する(配線)
-        this._泥の追従切替.切替時((方針) => this._配線.先.on道路の泥の追従方針変更(方針))
+        this._泥の追従切替.on切替((方針) => this._配線.先.on道路の泥の追従方針変更(方針))
         return this
     }
 

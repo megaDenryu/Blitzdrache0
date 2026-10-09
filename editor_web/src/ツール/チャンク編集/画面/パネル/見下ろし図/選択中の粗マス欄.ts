@@ -22,11 +22,11 @@ export interface 選択中の粗マス情報 {
 const なしの選択値 = 'なし'
 const 層の選択肢: readonly string[] = [なしの選択値, '草', '泥', '岩', '砂']
 
-function 層を選択値にする(層: 地表材質層 | null): string {
+function to選択値(層: 地表材質層 | null): string {
     return 層 ?? なしの選択値
 }
 
-function 選択値を層にする(値: string): 地表材質層 | null {
+function to層(値: string): 地表材質層 | null {
     if (値 === なしの選択値) return null
     if (値 === '草' || 値 === '泥' || 値 === '岩' || 値 === '砂') return 値
     throw new Error(`選択欄の値が地表材質層でもなしでもない: ${値}`)
@@ -60,7 +60,7 @@ export class 選択中の粗マス欄 extends LV2HtmlComponentBase implements I�
     public 配線する(配線: I選択中の粗マス欄配線): this {
         this._配線.配線する(配線)
         this._高さ入力.onChange(() => this._高さが決まった())
-        this._層選択.onSelectChange(() => this._配線.先.on層確定(選択値を層にする(this._層選択.getValue())))
+        this._層選択.onSelectChange(() => this._配線.先.on層確定(to層(this._層選択.getValue())))
         this._消すボタン.onClick(() => this._配線.先.on消す())
         return this
     }
@@ -72,7 +72,7 @@ export class 選択中の粗マス欄 extends LV2HtmlComponentBase implements I�
         this._列行値.setTextContent(`(${情報.列},${情報.行})`)
         this._直前の高さ = 情報.塗った高さメートル
         this._高さ入力.setValue(情報.塗った高さメートル === null ? '' : 情報.塗った高さメートル.toString())
-        this._層選択.setValue(層を選択値にする(情報.塗った層))
+        this._層選択.setValue(to選択値(情報.塗った層))
         this._現在の平均値.setTextContent(`${情報.現在の平均高さメートル.toFixed(1)}m / ${情報.現在の重みが最大の層}`)
     }
 

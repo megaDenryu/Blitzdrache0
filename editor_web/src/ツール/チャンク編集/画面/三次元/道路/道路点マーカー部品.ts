@@ -41,16 +41,16 @@ export class 道路点マーカー部品 extends グループ {
     }
 
     // 交差した物体からその物体が属する道路点の在り処を求める。当たっていなければnullを返す。
-    public 当たった道路点の在り処を求める(交差した物体: Object3D): 道路点の在り処 | null {
-        return this._マーカー一覧.当たった道路点の在り処を求める(交差した物体)
+    public find当たった道路点の在り処(交差した物体: Object3D): 道路点の在り処 | null {
+        return this._マーカー一覧.find当たった道路点の在り処(交差した物体)
     }
 
-    public 表示するか設定する(表示するか: boolean): void {
+    public set表示するか(表示するか: boolean): void {
         this.実体.visible = 表示するか
     }
 
-    public 配色を設定する(配色: 道路点マーカー配色): void {
-        this._材質束.配色を設定する(配色)
+    public set配色(配色: 道路点マーカー配色): void {
+        this._材質束.set配色(配色)
     }
 
     public 更新する(道路一覧: 道路の一覧, 指定: 道路点マーカーの表示の指定): void {

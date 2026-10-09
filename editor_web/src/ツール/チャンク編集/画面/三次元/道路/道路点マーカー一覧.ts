@@ -2,7 +2,7 @@ import { Group, Mesh, Object3D, Vector3 } from 'three'
 import type { BufferGeometry } from 'three'
 import type { 道路の一覧, 道路点の在り処 } from '../../../編集モデル/index.ts'
 import type { 道路点マーカー材質束 } from './道路点マーカー材質束.ts'
-import { 道路点の見た目の状態を決める, type 道路点マーカーの表示の指定 } from './道路点マーカーの見た目の状態.ts'
+import { 道路点の見た目の状態を判定する, type 道路点マーカーの表示の指定 } from './道路点マーカーの見た目の状態.ts'
 
 // マーカーは地表に沿った円盤として置き、地面と同一平面で描かれてちらつかないようこの高さだけ浮かせる。
 const 地表から浮かせるメートル = 0.25
@@ -35,7 +35,7 @@ export class 道路点マーカー一覧 {
         道路一覧.全ての道路.forEach((道路, 道路添字) => {
             道路.制御点列.forEach((点, 制御点添字) => {
                 const 在り処: 道路点の在り処 = { 道路添字, 制御点添字 }
-                const 部品 = this._一点ぶんのマーカーを作る(道路点の見た目の状態を決める(在り処, 指定))
+                const 部品 = this._一点ぶんのマーカーを作る(道路点の見た目の状態を判定する(在り処, 指定))
                 部品.position.set(点.x, 点.y + 地表から浮かせるメートル, 点.z)
                 this._親.add(部品)
                 this._置かれた一覧.push({ 部品, 在り処 })
@@ -43,7 +43,7 @@ export class 道路点マーカー一覧 {
         })
     }
 
-    public 当たった道路点の在り処を求める(交差した物体: Object3D): 道路点の在り処 | null {
+    public find当たった道路点の在り処(交差した物体: Object3D): 道路点の在り処 | null {
         for (const 置かれた of this._置かれた一覧) {
             let 対象: Object3D | null = 交差した物体
             while (対象 !== null) {

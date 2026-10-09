@@ -22,7 +22,7 @@ export function 地形と建物の差し戻し断片か(断片: 差し戻し断�
     }
 }
 
-export function 地形と建物の差し戻しを適用する(状態: ワールド編集状態, 断片: 地形と建物の差し戻し断片): void {
+export function apply地形と建物の差し戻し(状態: ワールド編集状態, 断片: 地形と建物の差し戻し断片): void {
     switch (断片.種類) {
         case '造成筆致': {
             if (断片.対象チャンク === null) {

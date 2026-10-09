@@ -6,14 +6,14 @@ import type { 道路帯幾何データ } from './道路帯頂点配列組み立�
 export function 裏返った三角形の枚数を数える(幾何: 道路帯幾何データ, 許容面積: number): number {
     let 枚数 = 0
     for (let 位置 = 0; 位置 + 2 < 幾何.添字配列.length; 位置 += 3) {
-        if (符号付き面積を求める(幾何, 位置) < -許容面積) 枚数++
+        if (calc符号付き面積(幾何, 位置) < -許容面積) 枚数++
     }
     return 枚数
 }
 
 export function 面積を持つ三角形があるか(幾何: 道路帯幾何データ, 許容面積: number): boolean {
     for (let 位置 = 0; 位置 + 2 < 幾何.添字配列.length; 位置 += 3) {
-        if (符号付き面積を求める(幾何, 位置) > 許容面積) return true
+        if (calc符号付き面積(幾何, 位置) > 許容面積) return true
     }
     return false
 }
@@ -27,7 +27,7 @@ function 水平位置を読む(幾何: 道路帯幾何データ, 添字位置: n
     return { x: 幾何.頂点配列[添字 * 3] ?? 0, z: 幾何.頂点配列[添字 * 3 + 2] ?? 0 }
 }
 
-function 符号付き面積を求める(幾何: 道路帯幾何データ, 添字位置: number): number {
+function calc符号付き面積(幾何: 道路帯幾何データ, 添字位置: number): number {
     const 頂点1 = 水平位置を読む(幾何, 添字位置)
     const 頂点2 = 水平位置を読む(幾何, 添字位置 + 1)
     const 頂点3 = 水平位置を読む(幾何, 添字位置 + 2)

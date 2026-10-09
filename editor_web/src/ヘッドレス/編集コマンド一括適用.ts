@@ -15,7 +15,7 @@ async function main(): Promise<void> {
 
     const 保管庫 = new 実サーバー接続('http://127.0.0.1:7901')
     const サービス = new 編集コマンド一括適用サービス(保管庫)
-    const 適用件数 = await サービス.一括適用する(コマンド列)
+    const 適用件数 = await サービス.apply編集コマンド列(コマンド列)
     console.log(`編集コマンドを一括適用した: ${適用件数}件`)
 }
 

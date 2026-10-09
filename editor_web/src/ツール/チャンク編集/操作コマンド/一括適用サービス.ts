@@ -3,7 +3,7 @@ import type { プロジェクト保管庫接続 } from '../../../境界/通信/i
 import { チャンク座標キーを生成する } from '../../../境界/通信/index.ts'
 import type { ワールド編集状態 } from '../編集モデル/index.ts'
 import { calcコマンドが触るチャンク座標 } from './コマンドが触るチャンク座標.ts'
-import { 編集コマンドを適用する } from './編集コマンドの適用.ts'
+import { apply編集コマンド } from './編集コマンドの適用.ts'
 import { ワールド永続化サービス } from './永続化サービス.ts'
 
 // 保管庫から資源を読み、契約の16の選択肢に対する同一TS適用実装でコマンド列を適用し、検証付きで保存するサービス。
@@ -15,13 +15,13 @@ export class 編集コマンド一括適用サービス {
         this._永続化 = new ワールド永続化サービス(保管庫)
     }
 
-    public async 一括適用する(コマンド列: readonly 編集コマンド[]): Promise<number> {
+    public async apply編集コマンド列(コマンド列: readonly 編集コマンド[]): Promise<number> {
         const 対象チャンク座標一覧 = this._コマンド列からチャンク座標一覧を抽出する(コマンド列)
         const 状態 = await this._永続化.複数チャンクを読み込む(対象チャンク座標一覧)
 
         for (const コマンド of コマンド列) {
             this._チャンク座標を同期する(状態, コマンド)
-            編集コマンドを適用する(状態, コマンド)
+            apply編集コマンド(状態, コマンド)
         }
 
         await this._永続化.保存する(状態)

@@ -22,7 +22,7 @@ export class 道路帯メッシュ部品 extends グループ {
     }
 
     // 交差した物体が路面なら、その路面が属する道路の添字を返す。路面でなければnullを返す。
-    public 当たった路面の道路添字を求める(交差した物体: Object3D): number | null {
+    public find当たった路面の道路添字(交差した物体: Object3D): number | null {
         for (let 添字 = 0; 添字 < this._帯一覧.length; 添字++) {
             if (this._帯一覧[添字]?.路面メッシュか(交差した物体) === true) return 添字
         }

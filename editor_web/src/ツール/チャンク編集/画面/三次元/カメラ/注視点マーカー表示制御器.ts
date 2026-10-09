@@ -38,7 +38,7 @@ export class 注視点マーカー表示制御器 {
     public 操作された(x: number, y: number, z: number): void {
         this._状態.操作された()
         this._マーカー.地点へ表示する(x, y, z)
-        this._タイマーを再設定する()
+        this._setタイマー()
     }
 
     public 破棄する(): void {
@@ -48,7 +48,7 @@ export class 注視点マーカー表示制御器 {
         }
     }
 
-    private _タイマーを再設定する(): void {
+    private _setタイマー(): void {
         if (this._保留タイマー識別子 !== null) {
             this._遅延実行.取り消す(this._保留タイマー識別子)
         }

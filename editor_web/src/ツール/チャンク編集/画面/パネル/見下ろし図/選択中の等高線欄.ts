@@ -52,7 +52,7 @@ export class 選択中の等高線欄 extends LV2HtmlComponentBase implements I�
         this._詳細区画.setStyleCSS({ display: 情報 === null ? 'none' : '' })
         this._無選択の案内.setStyleCSS({ display: 情報 === null ? '' : 'none' })
         if (情報 === null) return
-        this._高さ.値を設定する(情報.高さメートル)
+        this._高さ.set値(情報.高さメートル)
         this._頂点数値.setTextContent(情報.頂点数.toString())
         this._閉じているか値.setTextContent(情報.閉じているか ? '閉じている' : '開いている')
         this._長さ値.setTextContent(`${情報.長さメートル.toFixed(1)}m`)

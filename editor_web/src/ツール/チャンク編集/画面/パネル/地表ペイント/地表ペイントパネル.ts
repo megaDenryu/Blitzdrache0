@@ -24,7 +24,7 @@ class 材質選択ボタン extends ButtonC {
         this.setTooltip(ラベル)
     }
 
-    public 選択状態を設定する(選択中: boolean): this {
+    public set選択状態(選択中: boolean): this {
         this.setAttribute('data-selected', 選択中 ? 'true' : 'false')
         return this
     }
@@ -56,7 +56,7 @@ export class 地表ペイントパネル extends LV2HtmlComponentBase implements
 
     public 材質層を更新する(選択層: 地表材質層): void {
         for (const [層, ボタン] of this._ボタンマップ.entries()) {
-            ボタン.選択状態を設定する(層 === 選択層)
+            ボタン.set選択状態(層 === 選択層)
         }
     }
 

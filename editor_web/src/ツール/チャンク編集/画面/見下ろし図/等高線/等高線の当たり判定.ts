@@ -25,7 +25,7 @@ export function 点と線分の距離(点: 平面の位置, 端甲: 平面の位
 }
 
 // 位置に最も近い頂点を全等高線から探す。半径の外ならnullを返す。
-export function 頂点の当たりを探す(一覧: readonly 等高線[], 位置: 平面の位置, 半径メートル: number): 頂点の当たり | null {
+export function find頂点の当たり(一覧: readonly 等高線[], 位置: 平面の位置, 半径メートル: number): 頂点の当たり | null {
     let 最近: 頂点の当たり | null = null
     let 最近の距離 = 半径メートル
     一覧.forEach((線, 線の添字) => {
@@ -71,7 +71,7 @@ function 頂点添字の対の列を作る(線: 等高線): ReadonlyArray<readon
 }
 
 // 位置に最も近い辺を全等高線から探す。半径の外ならnullを返す。
-export function 辺の当たりを探す(一覧: readonly 等高線[], 位置: 平面の位置, 半径メートル: number): 辺の当たり | null {
+export function find辺の当たり(一覧: readonly 等高線[], 位置: 平面の位置, 半径メートル: number): 辺の当たり | null {
     let 最近: 辺の当たり | null = null
     let 最近の距離 = 半径メートル
     一覧.forEach((線, 線の添字) => {

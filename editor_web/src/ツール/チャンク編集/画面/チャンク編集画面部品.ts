@@ -37,7 +37,7 @@ export class チャンク編集画面部品 {
     // 止めない。切り戻したときに描画の再開を待たせないためである。
     public 表示面を切り替える(面: 表示面): void {
         this.三次元ビュー.setStyleCSS({ display: 面 === '三次元' ? '' : 'none' })
-        this.見下ろし図.表示するか設定する(面 === '見下ろし図')
+        this.見下ろし図.set表示するか(面 === '見下ろし図')
     }
 
     public delete(): void {

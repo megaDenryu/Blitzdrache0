@@ -38,7 +38,7 @@ export class 道路点マーカー材質束 {
         return this._通常材質
     }
 
-    public 配色を設定する(配色: 道路点マーカー配色): void {
+    public set配色(配色: 道路点マーカー配色): void {
         this._通常材質.color.set(配色.通常色)
         this._アクティブ道材質.color.set(配色.アクティブ道色)
         this._選択材質.color.set(配色.選択色)
