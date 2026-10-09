@@ -11,7 +11,7 @@ impl MValueObject for 保存の内容 {}
 
 impl 保存の内容 {
     /// バイトの並びを保存の内容として包む。
-    pub fn 生成する(バイト列: Vec<u8>) -> Self {
+    pub fn new(バイト列: Vec<u8>) -> Self {
         Self(バイト列)
     }
 

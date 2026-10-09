@@ -9,7 +9,7 @@
 pub(crate) struct ファイルの置き場<ファイル>(Option<ファイル>);
 
 impl<ファイル> ファイルの置き場<ファイル> {
-    pub(crate) fn 入れて作る(ファイル: ファイル) -> Self {
+    pub(crate) fn fromファイル(ファイル: ファイル) -> Self {
         Self(Some(ファイル))
     }
 

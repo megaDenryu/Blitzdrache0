@@ -52,14 +52,14 @@ pub(super) struct 道路点のファイルを読めない理由;
 impl 保存できるファイル for 道路点のファイル {
     type 読めない理由 = 道路点のファイルを読めない理由;
 
-    fn 保存の内容へ写す(&self) -> 保存の内容 {
+    fn to保存の内容(&self) -> 保存の内容 {
         let mut バイト列 = vec![u8::try_from(self.点の列.len()).unwrap()];
         バイト列.extend(self.点の列.iter().map(|升| u8::try_from(*升).unwrap()));
         バイト列.extend(&self.塗り);
-        保存の内容::生成する(バイト列)
+        保存の内容::new(バイト列)
     }
 
-    fn 保存の内容から読む(内容: &保存の内容) -> Result<Self, 道路点のファイルを読めない理由> {
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 道路点のファイルを読めない理由> {
         let (点の数, 残り) = 内容.バイト列().split_first().ok_or(道路点のファイルを読めない理由)?;
         let 点の数 = usize::from(*点の数);
         if 残り.len() != 点の数 + 塗りの升の数 {
