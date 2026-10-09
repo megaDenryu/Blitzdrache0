@@ -4,7 +4,7 @@
 //! 見ないためである。内訳は`step_breakdown`が別に測り、落ちたときも通ったときも記録へ残す。
 
 use super::super::band_map::距離区分の地図;
-use super::super::run::輝度を求める;
+use super::super::run::calc輝度;
 use super::super::{boundary, 段差の絶対上限, 近傍の幅};
 use super::step_breakdown;
 use super::verdict_names::{境界の近傍の判定名, 平均輝度を測る画素};
@@ -52,5 +52,5 @@ fn 平均輝度(本番: &読み戻し画像, 添字一覧: &[usize]) -> Result<f
         return Err(平均輝度を測る画素.あるはずのものが無い破れ());
     }
     let 数 = f64::from(u32::try_from(添字一覧.len()).unwrap_or(u32::MAX));
-    Ok(添字一覧.iter().map(|&添字| 輝度を求める(本番, 添字)).sum::<f64>() / 数)
+    Ok(添字一覧.iter().map(|&添字| calc輝度(本番, 添字)).sum::<f64>() / 数)
 }

@@ -14,7 +14,7 @@ use std::fmt;
 pub struct 同居植生の個体数(usize);
 
 impl 同居植生の個体数 {
-    pub const fn 生成する(個体数: usize) -> Self {
+    pub const fn new(個体数: usize) -> Self {
         Self(個体数)
     }
 

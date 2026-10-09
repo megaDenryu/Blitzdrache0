@@ -9,7 +9,7 @@
 //! 低い太陽ではこの差が受光面の明るさへ出る。逆に影の中どうしが離れていれば、影の濃さそのものが両側で違う。
 
 use super::super::band_map::距離区分の地図;
-use super::super::run::輝度を求める;
+use super::super::run::calc輝度;
 use crate::acceptance::読み戻し画像;
 
 pub(super) fn 内訳を述べる(地図: &距離区分の地図, 本番: &読み戻し画像, 手前側: &[usize], 奥側: &[usize]) -> String {
@@ -35,5 +35,5 @@ fn 平均輝度(地図: &距離区分の地図, 本番: &読み戻し画像, 添
         return None;
     }
     let 数 = f64::from(u32::try_from(選んだ.len()).unwrap_or(u32::MAX));
-    Some(選んだ.iter().map(|&添字| 輝度を求める(本番, 添字)).sum::<f64>() / 数)
+    Some(選んだ.iter().map(|&添字| calc輝度(本番, 添字)).sum::<f64>() / 数)
 }
