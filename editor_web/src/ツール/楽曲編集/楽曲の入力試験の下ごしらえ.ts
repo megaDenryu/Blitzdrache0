@@ -14,7 +14,7 @@ export interface テスト用入力環境 {
     readonly 見込み更新回数: { 値: number }
 }
 
-export function 楽曲入力一式を組む(初期進行外モード: boolean = false): テスト用入力環境 {
+export function テスト用入力環境を組む(初期進行外モード: boolean = false): テスト用入力環境 {
     const 状態 = new 楽曲編集状態(初期楽曲を生成する('テスト曲', 'テスト曲'))
     const UI状態 = new 楽曲編集UI状態()
     UI状態.進行の外モードか = 初期進行外モード

@@ -3,7 +3,7 @@ import type { 楽曲履歴適用サービス } from './操作コマンド/楽曲
 import type { 楽曲編集UI状態 } from './楽曲編集UI状態.ts'
 import { カード位置は同じか, 曲構成をカードの列へ展開する, type カード位置 } from './編集モデル/index.ts'
 import type { 楽曲編集状態 } from './編集モデル/index.ts'
-import { 節の基準カード位置を求める } from './画面/タイムライン/節の基準カード位置を求める.ts'
+import { calc節の基準カード位置 } from './画面/タイムライン/節の基準カード位置を求める.ts'
 import type { Iタイムライン配線, 節の操作の種類 } from './画面/タイムライン/index.ts'
 
 // タイムラインのカード選択と、節の枠に集めた6つの操作を、楽曲編集状態とコマンドへ振り分ける。
@@ -20,7 +20,7 @@ export class タイムラインハンドラ implements Iタイムライン配線
     ) {}
 
     public onカード選択(位置: カード位置): void {
-        if (this._カードを探す(位置) === null) return
+        if (this._findカード(位置) === null) return
         this._状態.選択中のカードのパターンへ選択中パターンを合わせる(位置)
         this._UI状態.選択中のカード = 位置
         this._表示を再構築する()
@@ -29,7 +29,7 @@ export class タイムラインハンドラ implements Iタイムライン配線
     // 枠は先頭カードの位置を渡すが、選択中のカードが同じ節にあるなら、
     // その繰り返しの何回目・小節の番号を保つため選択中のカードの位置を基準にする。
     public on枠操作(先頭カードの位置: カード位置, 種類: 節の操作の種類): void {
-        const 基準位置 = 節の基準カード位置を求める(先頭カードの位置, this._UI状態.選択中のカード)
+        const 基準位置 = calc節の基準カード位置(先頭カードの位置, this._UI状態.選択中のカード)
         this._操作を実行する({ 種類, 位置: 基準位置 })
     }
 
@@ -61,7 +61,7 @@ export class タイムラインハンドラ implements Iタイムライン配線
         this._操作.コマンドを実行する(写し.コマンド)
     }
 
-    private _カードを探す(位置: カード位置): { readonly パターンの名乗り: string } | null {
+    private _findカード(位置: カード位置): { readonly パターンの名乗り: string } | null {
         const カード列 = 曲構成をカードの列へ展開する(this._状態.楽曲.曲構成, this._状態.楽曲.パターン一覧)
         return カード列.find((カード) => カード位置は同じか(カード.位置, 位置)) ?? null
     }

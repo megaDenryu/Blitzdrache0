@@ -3,13 +3,13 @@ import type { I配線可能 } from 'sengen-ui'
 import { 記号ボタン, 危険な記号ボタン } from '../パネル/共通/スタイル.css.ts'
 import { 操作ボタン行 } from './スタイル.css.ts'
 import type { 節の操作の押せるか } from './節の操作の押せるかを計算する.ts'
-import type { 節の操作の種類 } from './節の操作の種類.ts'
+import type { 節の操作Kind } from './節の操作の種類.ts'
 
 export interface I節の操作ボタン群配線 {
-    readonly on操作: (種類: 節の操作の種類) => void
+    readonly on操作: (種類: 節の操作Kind) => void
 }
 
-const ボタンの並び: ReadonlyArray<{ readonly 種類: 節の操作の種類; readonly 記号: string; readonly 説明: string }> = [
+const ボタンの並び: ReadonlyArray<{ readonly 種類: 節の操作Kind; readonly 記号: string; readonly 説明: string }> = [
     { 種類: '前へ移動', 記号: '←', 説明: '節を1つ前へ移動' },
     { 種類: '前へ挿入', 記号: '⊢', 説明: '同じパターンを前へ挿入' },
     { 種類: '複製', 記号: '⧉', 説明: '複製(繰り返し回数を1増やす)' },
@@ -23,11 +23,11 @@ const ボタンの並び: ReadonlyArray<{ readonly 種類: 節の操作の種類
 export class 節の操作ボタン群 extends LV2HtmlComponentBase implements I配線可能<I節の操作ボタン群配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<I節の操作ボタン群配線> = new 配線ポート<I節の操作ボタン群配線>('節の操作ボタン群')
-    private readonly _ボタン一覧: ReadonlyMap<節の操作の種類, ButtonC>
+    private readonly _ボタン一覧: ReadonlyMap<節の操作Kind, ButtonC>
 
     public constructor(押せるか: 節の操作の押せるか) {
         super()
-        const ボタン一覧 = new Map<節の操作の種類, ButtonC>()
+        const ボタン一覧 = new Map<節の操作Kind, ButtonC>()
         for (const { 種類, 記号, 説明 } of ボタンの並び) {
             const クラス = 種類 === '削除' ? 危険な記号ボタン : 記号ボタン
             const ボタン = button({ class: クラス, text: 記号 })

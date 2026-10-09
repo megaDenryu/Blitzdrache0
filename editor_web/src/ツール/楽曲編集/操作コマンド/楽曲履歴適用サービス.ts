@@ -1,8 +1,8 @@
 import type { 楽曲編集コマンド } from '../../../生成/編集資源契約.ts'
 import type { 楽曲編集状態 } from '../編集モデル/index.ts'
 import type { 差し戻し断片 } from './差し戻し断片.ts'
-import { 楽曲編集コマンドを適用する } from './編集コマンドの適用.ts'
-import { 差し戻しを適用する } from './差し戻しの適用.ts'
+import { apply楽曲編集コマンド } from './編集コマンドの適用.ts'
+import { apply差し戻し } from './差し戻しの適用.ts'
 
 // 楽曲編集コマンドを適用し、取り消し履歴スタックを管理する操作サービス。
 export class 楽曲履歴適用サービス {
@@ -15,7 +15,7 @@ export class 楽曲履歴適用サービス {
     ) {}
 
     public コマンドを実行する(コマンド: 楽曲編集コマンド): void {
-        this._履歴へ積む(楽曲編集コマンドを適用する(this._状態, コマンド))
+        this._履歴へ積む(apply楽曲編集コマンド(this._状態, コマンド))
         this._同期通知()
     }
 
@@ -27,10 +27,10 @@ export class 楽曲履歴適用サービス {
         const 内訳: 差し戻し断片[] = []
         try {
             for (const コマンド of コマンド列) {
-                内訳.push(楽曲編集コマンドを適用する(this._状態, コマンド))
+                内訳.push(apply楽曲編集コマンド(this._状態, コマンド))
             }
         } catch (原因: unknown) {
-            差し戻しを適用する(this._状態, { 種類: 'まとめた操作', 内訳 })
+            apply差し戻し(this._状態, { 種類: 'まとめた操作', 内訳 })
             throw 原因
         }
         this._履歴へ積む({ 種類: 'まとめた操作', 内訳 })
@@ -42,7 +42,7 @@ export class 楽曲履歴適用サービス {
         if (差し戻し === undefined) {
             return false
         }
-        差し戻しを適用する(this._状態, 差し戻し)
+        apply差し戻し(this._状態, 差し戻し)
         this._同期通知()
         return true
     }

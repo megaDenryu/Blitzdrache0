@@ -1,7 +1,7 @@
 import type { 楽曲編集状態 } from '../編集モデル/index.ts'
 import type { コード進行と曲構成差し戻し断片 } from './差し戻し断片/コード進行と曲構成差し戻し.ts'
 
-export function コード進行と曲構成差し戻しを適用する(
+export function applyコード進行と曲構成差し戻し(
     状態: 楽曲編集状態,
     断片: コード進行と曲構成差し戻し断片,
 ): void {

@@ -12,14 +12,14 @@ import type { 再生位置 } from '../演奏/index.ts'
 import { カード部品 } from './カード部品.ts'
 import { 節の枠部品 } from './節の枠部品.ts'
 import { 節の枠一覧を組み立てる } from './節の枠一覧を組み立てる.ts'
-import type { 節の操作の種類 } from './節の操作の種類.ts'
+import type { 節の操作Kind } from './節の操作の種類.ts'
 import { タイムラインの再生印 } from './タイムラインの再生印.ts'
 import { 末尾へ追加ボタン } from './末尾へ追加ボタン.ts'
 import { タイムライン枠, 案内文 } from './スタイル.css.ts'
 
 export interface Iタイムライン配線 {
     readonly onカード選択: (位置: カード位置) => void
-    readonly on枠操作: (先頭カードの位置: カード位置, 種類: 節の操作の種類) => void
+    readonly on枠操作: (先頭カードの位置: カード位置, 種類: 節の操作Kind) => void
     readonly on節の繰り返し回数変更: (節の位置: number, 新しい繰り返し回数: number) => void
     readonly on末尾へ追加: () => void
 }
@@ -75,8 +75,8 @@ export class タイムライン部品 extends LV2HtmlComponentBase implements I�
     }
 
     // 音声の時計から導いた再生位置が、いま鳴っているカードのどれに当たるかを求める(画面から呼ばれる)。
-    public 再生中のカード位置を求める(位置: 再生位置 | null, 範囲: 演奏の範囲): カード位置 | null {
-        return this._再生印.再生中のカード位置を求める(this._カード列, 位置, 範囲)
+    public calc再生中のカード位置(位置: 再生位置 | null, 範囲: 演奏の範囲): カード位置 | null {
+        return this._再生印.calc再生中のカード位置(this._カード列, 位置, 範囲)
     }
 
     // 再生中は画面の1コマごとに呼ばれるため、変わったカードだけ触る(トラック格子部品と同じ規律)。

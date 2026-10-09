@@ -4,7 +4,7 @@ import {
     type 楽器,
     type 楽曲,
 } from '../../../生成/編集資源契約.ts'
-import { 数値からセルへ変換する } from './セル.ts'
+import { from数値 } from './セル.ts'
 
 // 演奏予定表へ1件ずつ渡すために取り出した、ある瞬間に鳴り始める音1つ分の指定。
 export type 鳴り始める音 =
@@ -29,7 +29,7 @@ function 音の長さのステップ数を数える(行: readonly number[], 打�
     for (let ステップ = 打点のステップ + 1; ステップ < 行.length; ステップ++) {
         const 生値 = 行[ステップ]
         if (生値 === undefined) break
-        if (数値からセルへ変換する(生値).種類 !== '音の継続') break
+        if (from数値(生値).種類 !== '音の継続') break
         長さ++
     }
     return 長さ
@@ -69,7 +69,7 @@ export function 升目の音を組み立てる(
 }
 
 // パターンの指定したステップで鳴り始める音を、全トラック・全行から集める。
-export function パターンのステップで鳴り始める音一覧を求める(
+export function calcパターンのステップで鳴り始める音一覧(
     楽曲: 楽曲,
     対象のパターン: パターン,
     パターン内ステップ: number,
@@ -83,7 +83,7 @@ export function パターンのステップで鳴り始める音一覧を求め�
             if (行 === undefined) continue
             const 生値 = 行[パターン内ステップ]
             if (生値 === undefined) continue
-            if (数値からセルへ変換する(生値).種類 !== '音の始まり') continue
+            if (from数値(生値).種類 !== '音の始まり') continue
             const 長さのステップ数 = 音の長さのステップ数を数える(行, パターン内ステップ)
             音一覧.push(行の音を組み立てる(楽曲, トラックの位置, 行の位置, 長さのステップ数))
         }

@@ -1,7 +1,7 @@
 import type { 楽曲編集状態 } from '../編集モデル/index.ts'
 import type { 楽曲属性差し戻し断片 } from './差し戻し断片/楽曲属性差し戻し.ts'
 
-export function 楽曲属性差し戻しを適用する(
+export function apply楽曲属性差し戻し(
     状態: 楽曲編集状態,
     断片: 楽曲属性差し戻し断片,
 ): void {

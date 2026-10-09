@@ -7,5 +7,5 @@ export interface 再生位置 {
 
 // 再生位置の変化を受け取る側の規約。停止したときは位置なし(null)が届く。
 export interface I再生位置の届け先 {
-    再生位置が変わった(位置: 再生位置 | null): void
+    on再生位置変更(位置: 再生位置 | null): void
 }

@@ -50,7 +50,7 @@ export class 演奏の操作帯 extends LV2HtmlComponentBase implements I配線�
     }
 
     public 楽曲を反映する(楽曲: 楽曲): void {
-        this._テンポ.値を設定する(楽曲.テンポ)
+        this._テンポ.set値(楽曲.テンポ)
     }
 
     public メトロノームが入っているかを反映する(入っているか: boolean): void {

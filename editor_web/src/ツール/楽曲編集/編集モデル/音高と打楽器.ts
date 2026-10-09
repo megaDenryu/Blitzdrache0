@@ -2,7 +2,7 @@ import type { トラック定義, 和音 } from '../../../生成/編集資源契
 import { あるステップの和音を取得する, 和音が許す音のピッチクラス一覧 } from './音楽理論.ts'
 
 // 音高番号から周波数（ヘルツ）を計算する。A4(69)=440Hz基準。
-export function 音高番号から周波数ヘルツを計算する(音高番号: number): number {
+export function calc音高番号から周波数ヘルツ(音高番号: number): number {
     return 440 * Math.pow(2, (音高番号 - 69) / 12)
 }
 

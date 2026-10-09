@@ -2,7 +2,7 @@
 export class ステップ {
     private constructor(private readonly _値: number) {}
 
-    public static 生成する(値: number): ステップ {
+    public static create(値: number): ステップ {
         if (!Number.isInteger(値) || 値 < 0) {
             throw new Error(`ステップは0以上の整数でなければなりません: ${値}`)
         }
@@ -14,11 +14,11 @@ export class ステップ {
     }
 
     public 足す(他: ステップ): ステップ {
-        return ステップ.生成する(this._値 + 他._値)
+        return ステップ.create(this._値 + 他._値)
     }
 
     public 次(): ステップ {
-        return ステップ.生成する(this._値 + 1)
+        return ステップ.create(this._値 + 1)
     }
 
     // 曲の長さで折り返した位置を返す。演奏は曲の終わりで先頭へ戻るため、剰余はこの型が持つ。
@@ -26,7 +26,7 @@ export class ステップ {
         if (全体の長さ._値 <= 0) {
             throw new Error('全体の長さが0のステップでは折り返せません')
         }
-        return ステップ.生成する(this._値 % 全体の長さ._値)
+        return ステップ.create(this._値 % 全体の長さ._値)
     }
 
     public 同じか(他: ステップ): boolean {

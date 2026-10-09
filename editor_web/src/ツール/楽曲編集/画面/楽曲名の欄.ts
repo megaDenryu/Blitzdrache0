@@ -42,8 +42,8 @@ export class 楽曲名の欄 extends LV2HtmlComponentBase implements I配線可�
 
     public 配線する(配線: I楽曲名の欄配線): this {
         this._配線.配線する(配線)
-        this._表示名入力.onInput(() => this._入力された())
-        this._表示名入力.onChange(() => this._入力が決まった())
+        this._表示名入力.onInput(() => this._on入力())
+        this._表示名入力.onChange(() => this._on入力確定())
         return this
     }
 
@@ -64,12 +64,12 @@ export class 楽曲名の欄 extends LV2HtmlComponentBase implements I配線可�
     }
 
     // 打っている間。onInputは1文字ごとに来るため、ここでコマンドを積んではならない。
-    private _入力された(): void {
+    private _on入力(): void {
         if (this._配線.配線済みか) this._配線.先.on表示名が入力された(this._表示名入力.getValue())
     }
 
     // 欄から離れたとき、または入力が確定したとき(changeはその両方で1回だけ来る)。
-    private _入力が決まった(): void {
+    private _on入力確定(): void {
         if (this._配線.配線済みか) this._配線.先.on表示名が決まった(this._表示名入力.getValue())
     }
 }

@@ -11,7 +11,7 @@ import type {
     曲の節を並べ替える差し戻し,
 } from './差し戻し断片.ts'
 
-export function 曲の節を変えるコマンドを適用する(
+export function apply曲の節を変えるコマンド(
     状態: 楽曲編集状態,
     コマンド: 曲の節を変える,
 ): 曲の節を変える差し戻し {
@@ -34,7 +34,7 @@ export function 曲の節を変えるコマンドを適用する(
     }
 }
 
-export function 曲の節を削除するコマンドを適用する(
+export function apply曲の節を削除するコマンド(
     状態: 楽曲編集状態,
     コマンド: 曲の節を削除する,
 ): 曲の節を削除する差し戻し {
@@ -51,7 +51,7 @@ export function 曲の節を削除するコマンドを適用する(
     }
 }
 
-export function 曲の節を並べ替えるコマンドを適用する(
+export function apply曲の節を並べ替えるコマンド(
     状態: 楽曲編集状態,
     コマンド: 曲の節を並べ替える,
 ): 曲の節を並べ替える差し戻し {

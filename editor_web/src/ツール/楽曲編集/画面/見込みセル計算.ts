@@ -2,7 +2,7 @@ import type { セル } from '../編集モデル/index.ts'
 import type { 打ち込みドラッグ見込み } from './打ち込み見込み.ts'
 
 // ドラッグ見込みを反映したセルを計算する。
-export function 見込みを反映したセルを計算する(
+export function calc見込みを反映したセル(
     元のセル: セル,
     パターンの名乗り: string,
     トラックの位置: number,

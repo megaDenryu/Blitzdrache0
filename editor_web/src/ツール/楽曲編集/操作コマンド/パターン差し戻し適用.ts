@@ -1,7 +1,7 @@
 import { 小節数からステップ数を求める, type 楽曲編集状態 } from '../編集モデル/index.ts'
 import type { パターン差し戻し断片 } from './差し戻し断片/パターン差し戻し.ts'
 
-export function パターン差し戻しを適用する(
+export function applyパターン差し戻し(
     状態: 楽曲編集状態,
     断片: パターン差し戻し断片,
 ): void {

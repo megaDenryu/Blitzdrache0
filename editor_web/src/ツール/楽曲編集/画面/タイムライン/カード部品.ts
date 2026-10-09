@@ -2,7 +2,7 @@ import { div, span, DivC, LV2HtmlComponentBase, 配線ポート } from 'sengen-u
 import type { I配線可能 } from 'sengen-ui'
 import type { パターン } from '../../../../生成/編集資源契約.ts'
 import type { カード位置, 曲構成のカード } from '../../編集モデル/index.ts'
-import { パターンの表示名を探す } from './パターンの表示名を探す.ts'
+import { findパターンの表示名 } from './パターンの表示名を探す.ts'
 import { 繰り返し中バッジ } from './繰り返し中バッジ.ts'
 import { カード枠, カードのパターン名, カードの小節番号 } from './スタイル.css.ts'
 
@@ -29,7 +29,7 @@ export class カード部品 extends LV2HtmlComponentBase implements I配線可�
         super()
         this.位置 = カード.位置
         this._componentRoot = div({ class: カード枠 }).childs([
-            div({ class: カードのパターン名, text: パターンの表示名を探す(カード.パターンの名乗り, パターン一覧) }),
+            div({ class: カードのパターン名, text: findパターンの表示名(カード.パターンの名乗り, パターン一覧) }),
             span({ class: カードの小節番号, text: String(カード.曲全体での小節番号) }),
             this._繰り返し中バッジ,
         ])

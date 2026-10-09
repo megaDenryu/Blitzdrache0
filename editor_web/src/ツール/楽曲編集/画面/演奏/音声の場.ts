@@ -47,7 +47,7 @@ export class 音声の場 {
     }
 
     public 現在時刻(): 秒数 {
-        return 秒数.生成する(this._作業場.現在時刻().数値())
+        return 秒数.create(this._作業場.現在時刻().数値())
     }
 
     public 音声の時計の秒へ写す(時刻: 秒数): 秒 {

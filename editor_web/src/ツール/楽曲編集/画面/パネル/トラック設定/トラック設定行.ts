@@ -61,7 +61,7 @@ export class トラック設定行 extends LV2HtmlComponentBase implements I配�
     public 表示を更新する(トラック: トラック定義, 独自進行一覧: readonly コード進行[]): void {
         this._楽器選択.トラックを反映する(トラック)
         this._進行選択.トラックを反映する(トラック, 独自進行一覧)
-        this._音量スライダー.値を設定する(トラック.音量)
+        this._音量スライダー.set値(トラック.音量)
     }
 
     public override delete(): void {

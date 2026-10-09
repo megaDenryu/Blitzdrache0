@@ -1,7 +1,7 @@
 import { div, DivC } from 'sengen-ui'
 import type { トラック定義, 和音 } from '../../../生成/編集資源契約.ts'
 import { 数値からセルへ変換する, トラックの行の音はステップで許されるか } from '../編集モデル/index.ts'
-import { 見込みを反映したセルを計算する } from './見込みセル計算.ts'
+import { calc見込みを反映したセル } from './見込みセル計算.ts'
 import type { 打ち込みドラッグ見込み, 升目の当たりの記録 } from './打ち込み見込み.ts'
 import { 行枠, 行見出し, 升目列 } from './スタイル.css.ts'
 import { 打ち込み升目部品 } from './打ち込み升目部品.ts'
@@ -74,7 +74,7 @@ export function 格子の1行の打点を反映する(
         const 升目部品 = 升目一覧[ステップ]
         if (生値 === undefined || 升目部品 === undefined) continue
 
-        const 対象セル = 見込みを反映したセルを計算する(
+        const 対象セル = calc見込みを反映したセル(
             数値からセルへ変換する(生値),
             当てどころ.パターンの名乗り,
             当てどころ.トラックの位置,
