@@ -21,7 +21,7 @@ pub(crate) struct 検収の観測の統計 {
 }
 
 impl 検収の観測 {
-    pub(in crate::app) fn 終了時の統計を作る(&self) -> 検収の観測の統計 {
+    pub(in crate::app) fn to終了時の統計(&self) -> 検収の観測の統計 {
         検収の観測の統計 {
             フレーム時間統計: self.フレーム間隔計測.as_ref().and_then(crate::app::frame_timing::フレーム間隔計測::集計する),
             選別の区間統計: self.可視個体の選別の計測.as_ref().and_then(super::section_timing::区間計測::集計する),

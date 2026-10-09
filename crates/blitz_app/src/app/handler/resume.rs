@@ -33,7 +33,7 @@ impl アプリ {
             開発ui初期有効: 設定.開発uiを起動時から表示するか(),
             実表示計測要求: self.検収の起動設定.報告要求().実表示計測要求(),
         };
-        let 組み上げ = crate::app::window_setup::ウィンドウとレンダラーを作る(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーを可変で借りる(), &mut self.世界実行);
+        let 組み上げ = crate::app::window_setup::ウィンドウとレンダラーを作る(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut self.世界実行);
         match 組み上げ {
             Ok(一式) => self.組み上げた一式を据える(event_loop, 一式),
             Err(誤り) => {

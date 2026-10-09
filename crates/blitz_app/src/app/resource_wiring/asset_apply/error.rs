@@ -5,7 +5,7 @@ use crate::error::起動エラー;
 use blitz_scene_conversion::描画入力の変換Error;
 
 #[derive(Debug, thiserror::Error)]
-pub(in crate::app) enum 実行時アセット一式の反映エラー {
+pub(in crate::app) enum 実行時アセットの反映Error {
     #[error("チャンク一辺が実行中の世界と違うため一式を採用しなかった: {0}")]
     チャンク一辺不一致(#[from] blitz_engine::チャンク目録差し替えエラー),
     #[error("新しい高さ場を読み込めなかった: {0}")]

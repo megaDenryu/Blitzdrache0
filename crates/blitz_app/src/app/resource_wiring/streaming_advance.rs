@@ -12,7 +12,7 @@ use crate::error::起動エラー;
 
 impl 資源の配線 {
     pub(super) fn ストリーミングを進める(&mut self, 材料: ストリーミング進行の材料<'_>) -> Result<(), 起動エラー> {
-        let Some(配線) = self.ストリーミング.配線を可変で借りる() else {
+        let Some(配線) = self.ストリーミング.配線mut() else {
             return Ok(());
         };
         let Some(カタログ) = self.ホットリローダー.カタログを参照する() else {

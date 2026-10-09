@@ -15,7 +15,7 @@ impl ストリーミングの有無 {
         Self(None)
     }
 
-    pub(in crate::app) fn 配線から生成する(配線: ストリーミング配線) -> Self {
+    pub(in crate::app) fn from配線(配線: ストリーミング配線) -> Self {
         Self(Some(配線))
     }
 
@@ -23,7 +23,7 @@ impl ストリーミングの有無 {
         self.0.as_ref()
     }
 
-    pub(in crate::app) fn 配線を可変で借りる(&mut self) -> Option<&mut ストリーミング配線> {
+    pub(in crate::app) fn 配線mut(&mut self) -> Option<&mut ストリーミング配線> {
         self.0.as_mut()
     }
 

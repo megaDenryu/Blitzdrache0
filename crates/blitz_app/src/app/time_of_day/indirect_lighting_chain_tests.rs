@@ -15,10 +15,10 @@ use blitz_render::distant_environment::input::遠方環境の生成指示;
 use blitz_render::distant_environment::間接照明生成パス数;
 use blitz_render::indirect_lighting::{焼き上げの計画, 焼き始めの記録, 照明問い合わせ契約, 間接照明契約エラー};
 
-use super::見え方の方式の組の決定の試験::起動引数から見え方を決める;
+use super::見え方の方式の組の決定の試験::calc見え方;
 
 fn 世界が選ぶ間接照明の方式(シーン名: &str) -> 世界の間接照明の方式 {
-    起動引数から見え方を決める(&["--scene", シーン名]).unwrap().空と照明と露出().間接照明の方式()
+    calc見え方(&["--scene", シーン名]).unwrap().空と照明と露出().間接照明の方式()
 }
 
 /// 鏡面畳込みの既定の粗さ段数。最詳細段は複製で作るため計算で焼くのは1つ少ない。

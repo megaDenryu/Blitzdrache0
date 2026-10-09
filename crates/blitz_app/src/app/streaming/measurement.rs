@@ -39,14 +39,14 @@ pub(crate) struct ストリーミング要約 {
 }
 
 impl ストリーミング計測 {
-    pub(super) fn 生成する(モード: 起動モード) -> Self {
+    pub(super) fn new(モード: 起動モード) -> Self {
         Self {
             処理時間一覧ms: Vec::with_capacity(標本容量(モード)),
             観測フレーム数: 0,
             最大使用量: ストリーミングメモリ量::生成する(0, 0),
-            台帳登録数: ledger_count::台帳登録数の観測::生成する(),
+            台帳登録数: ledger_count::台帳登録数の観測::new(),
             縮退フレーム数: 0,
-            lod変更: lod_change::LOD変更計測::生成する(),
+            lod変更: lod_change::LOD変更計測::new(),
         }
     }
 

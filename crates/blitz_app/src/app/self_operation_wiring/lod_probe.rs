@@ -18,7 +18,7 @@ pub(super) struct 個体詳細段探査 {
 }
 
 impl 個体詳細段探査 {
-    pub(super) fn 生成する(刻み: Option<メートル>) -> Option<Self> {
+    pub(super) fn new(刻み: Option<メートル>) -> Option<Self> {
         刻み.map(|刻み| Self {
             刻み, 適用済み: メートル::生成する(0.0)
         })

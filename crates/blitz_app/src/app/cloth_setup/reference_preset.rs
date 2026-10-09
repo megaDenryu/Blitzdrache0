@@ -15,7 +15,7 @@ use blitz_sim::constraint_graph::{一様な加速度, 添字付き目標拘束, 
 use blitz_sim::{コンプライアンス, 刻み幅, 布の参照計算の条件, 布の彩色済み拘束, 布の物性, 曲げのコンプライアンス, 目標拘束の引数};
 
 use super::super::cloth_reference::{参照比較の題材, 布の参照比較};
-use super::布の構築エラー;
+use super::布の構築Error;
 use super::{material, reference_shape, target_constraints, 一辺粒子数, 吊るし間隔, 布プリセット, 掴み写像};
 use crate::cli::{参照比較の床の下の固定点, 参照比較の題材の形, 布のコンプライアンス指定, 布の曲げのコンプライアンス指定};
 
@@ -34,7 +34,7 @@ pub(super) struct 参照比較の指定 {
     pub(super) 題材の形: 参照比較の題材の形,
 }
 
-pub(super) fn 参照比較の布を構築する(指定: 参照比較の指定, 布の刻み幅: 布の刻み幅) -> Result<(布素材, 布プリセット, 布の参照比較), 布の構築エラー> {
+pub(super) fn 参照比較の布を構築する(指定: 参照比較の指定, 布の刻み幅: 布の刻み幅) -> Result<(布素材, 布プリセット, 布の参照比較), 布の構築Error> {
     let データ = blitz_sim::布を生成する(&reference_shape::題材の形の仕様(指定.題材の形)?)?;
     let 追加の目標拘束 = match 指定.床の下の固定点 {
         参照比較の床の下の固定点::持つ => vec![床の下の固定点を組む(&データ)],

@@ -11,7 +11,7 @@ use blitz_engine::sky::{世界の間接照明の方式, 露出補正段};
 use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_render::深度プリパス方式;
 
-use super::{世界の見え方, 起動引数から見え方を決める};
+use super::{世界の見え方, calc見え方};
 use crate::cli::起動引数エラー;
 use crate::error::起動エラー;
 use blitz_render::空中遠近合成の有無;
@@ -83,7 +83,7 @@ fn 深度プリパスとポスト処理と空中遠近合成は全世界で組�
 #[test]
 fn 起動引数の上書きは地形世界のフレームの組み立てを落とす() {
     let 引数 = ["--scene", "terrain_origin", "--no-ssao", "--no-taa", "--no-post", "--depth-prepass", "none", "--no-aerial-composite"];
-    let フレーム = 起動引数から見え方を決める(&引数).unwrap().フレームの組み立て();
+    let フレーム = calc見え方(&引数).unwrap().フレームの組み立て();
     assert_eq!(フレーム.拡散間接方式(), 拡散間接方式::環境のみ);
     assert_eq!(フレーム.時間再構成方式(), 時間再構成方式::使わない);
     assert_eq!(フレーム.深度プリパス方式(), 深度プリパス方式::使わない);
@@ -93,9 +93,9 @@ fn 起動引数の上書きは地形世界のフレームの組み立てを落�
 
 #[test]
 fn 地形世界の補正と時間再構成を残したまま前提を外す指定は失敗する() {
-    let 深度の誤り = 起動引数から見え方を決める(&["--scene", "terrain_origin", "--depth-prepass", "none"]);
+    let 深度の誤り = calc見え方(&["--scene", "terrain_origin", "--depth-prepass", "none"]);
     assert!(matches!(深度の誤り, Err(起動エラー::起動引数不正(起動引数エラー::局所可視性補正が深度プリパスを要る))));
-    let ポスト処理の誤り = 起動引数から見え方を決める(&["--scene", "terrain_origin", "--no-post"]);
+    let ポスト処理の誤り = calc見え方(&["--scene", "terrain_origin", "--no-post"]);
     assert!(matches!(ポスト処理の誤り, Err(起動エラー::起動引数不正(起動引数エラー::時間再構成がポスト処理を要る))));
-    assert!(起動引数から見え方を決める(&["--scene", "quad", "--depth-prepass", "none", "--no-post"]).is_ok());
+    assert!(calc見え方(&["--scene", "quad", "--depth-prepass", "none", "--no-post"]).is_ok());
 }

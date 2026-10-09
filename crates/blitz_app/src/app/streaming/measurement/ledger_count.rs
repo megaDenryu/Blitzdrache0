@@ -11,7 +11,7 @@ pub(crate) struct 台帳登録数の観測 {
 }
 
 impl 台帳登録数の観測 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self { 最大: 0, 最終: 0 }
     }
 

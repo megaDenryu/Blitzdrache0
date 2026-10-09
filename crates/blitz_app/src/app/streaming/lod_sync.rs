@@ -28,7 +28,7 @@ pub(super) struct 地形LOD配線 {
 }
 
 impl 地形LOD配線 {
-    pub(super) fn 生成する(チャンク一辺: チャンク一辺, 継ぎ目検査: Option<crate::cli::詳細段継ぎ目検査設定>) -> Self {
+    pub(super) fn new(チャンク一辺: チャンク一辺, 継ぎ目検査: Option<crate::cli::詳細段継ぎ目検査設定>) -> Self {
         Self {
             選択器: 選択器を作る(チャンク一辺),
             常駐受け皿: Vec::new(),
@@ -39,12 +39,12 @@ impl 地形LOD配線 {
     }
 
     /// 束の追加と解除を反映した後に呼ぶ。台帳が常駐としている座標と、レンダラーが持つ束が一致している時点でなければ、存在しない束の段を選ぶためである。
-    pub(super) fn 選択を更新する(&mut self, 調停: &ストリーミング調停, 視点: 大域ワールド位置) -> Result<(), 起動エラー> {
+    pub(super) fn update選択(&mut self, 調停: &ストリーミング調停, 視点: 大域ワールド位置) -> Result<(), 起動エラー> {
         調停.常駐座標を集める(&mut self.常駐受け皿);
         self.選択器.選択する(視点, &self.常駐受け皿, &mut self.段受け皿);
         self.束別選択.clear();
         for (座標, 段) in &self.段受け皿 {
-            let 適用段 = super::lod_override::検査段を適用する(*座標, *段, self.継ぎ目検査);
+            let 適用段 = super::lod_override::apply検査段(*座標, *段, self.継ぎ目検査);
             self.束別選択.push(地形詳細段選択::生成する(束idを作る(*座標)?, 適用段));
         }
         Ok(())

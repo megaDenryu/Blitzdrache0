@@ -10,7 +10,7 @@ pub(super) struct LOD変更計測 {
 }
 
 impl LOD変更計測 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             前回: Vec::new(),
             変更フレーム数: 0,

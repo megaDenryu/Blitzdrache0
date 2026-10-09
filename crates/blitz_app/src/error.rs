@@ -63,7 +63,7 @@ pub(crate) enum 起動エラー {
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材エラー),
     #[error("布の構築に失敗した: {0}")]
-    布の構築失敗(#[from] crate::app::cloth_setup::布の構築エラー),
+    布の構築失敗(#[from] crate::app::cloth_setup::布の構築Error),
     #[error("シーンのスキン情報が不整合だった: {0}")]
     スキン整合性不正(String),
     #[error("フレームダンプに失敗した: {0}")]

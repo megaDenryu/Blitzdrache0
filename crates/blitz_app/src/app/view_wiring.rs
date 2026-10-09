@@ -58,7 +58,7 @@ impl 視点の配線 {
     }
 
     /// そのフレームのカメラ操作の意図をカメラへ通す。追従を先に据えてから呼ぶと、マウス操作が追従後の注視点に対して効く。
-    pub(in crate::app) fn この描画の視点へ更新する(&mut self, 意図: カメラの操作意図) {
+    pub(in crate::app) fn updateこの描画の視点(&mut self, 意図: カメラの操作意図) {
         self.カメラ.更新する(意図);
     }
 
@@ -73,7 +73,7 @@ impl 視点の配線 {
         }
     }
 
-    pub(in crate::app) fn 表示距離の指示を適用する(&mut self, 指示: 表示距離の指示) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn apply表示距離の指示(&mut self, 指示: 表示距離の指示) -> Result<(), 起動エラー> {
         match 指示 {
             表示距離の指示::カメラを触らない => Ok(()),
             表示距離の指示::据える(表示距離) => Ok(self.カメラ.表示距離を据える(表示距離)?),
@@ -100,7 +100,7 @@ impl 視点の配線 {
     }
 
     /// 個体詳細段探査が注視点を前後させるために貸す。
-    pub(in crate::app) fn カメラを可変で借りる(&mut self) -> &mut カメラ {
+    pub(in crate::app) fn カメラmut(&mut self) -> &mut カメラ {
         &mut self.カメラ
     }
 }

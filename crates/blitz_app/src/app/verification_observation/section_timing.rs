@@ -12,7 +12,7 @@ pub(super) struct 区間計測 {
 }
 
 impl 区間計測 {
-    pub(super) fn 生成する(モード: 起動モード) -> Self {
+    pub(super) fn new(モード: 起動モード) -> Self {
         Self {
             呼出回数: 0,
             時間一覧ms: Vec::with_capacity(標本容量(モード)),
