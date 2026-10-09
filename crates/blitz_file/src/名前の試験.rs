@@ -74,8 +74,8 @@ fn ファイル名は拡張子を持たない名前と拡張子を持つ名前�
 
 #[test]
 fn 定数から作った名前は同じ文字列を表記する() {
-    const カタログ: ファイル名 = ファイル名::生成する("catalog.blitzcatalog");
-    const 台帳: ディレクトリ名 = ディレクトリ名::生成する("ledger");
+    const カタログ: ファイル名 = ファイル名::new("catalog.blitzcatalog");
+    const 台帳: ディレクトリ名 = ディレクトリ名::new("ledger");
     assert_eq!(カタログ.to_string(), "catalog.blitzcatalog");
     assert_eq!(台帳.to_string(), "ledger");
 }
