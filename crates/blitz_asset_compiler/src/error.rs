@@ -41,7 +41,7 @@ pub enum アセットコンパイルエラー {
     #[error("地表材質の重み格子ファイルを読めなかった: {0}")]
     地表材質の重み格子ファイルの読み込み失敗(#[from] crate::surface_material::weights::地表材質の重み格子ファイルの読み込みエラー),
     #[error("地形の焼きに失敗した: {0}")]
-    地形の焼きの失敗(#[from] blitz_terrain_bake::地形の焼きのエラー),
+    地形の焼きの失敗(#[from] blitz_terrain_bake::地形の焼きError),
     #[error("インスタンス群の組み立てに失敗した: {0}")]
     インスタンス群失敗(#[from] blitz_engine::インスタンス群エラー),
     #[error("材質集合の組み立てに失敗した: {0}")]
