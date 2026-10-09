@@ -12,7 +12,7 @@ pub struct 未是正の自由関数 {
 }
 
 impl 未是正の自由関数 {
-    pub const fn 生成する(根からのパス: &'static str, 関数名: &'static str, 型名: &'static str) -> Self {
+    pub const fn new(根からのパス: &'static str, 関数名: &'static str, 型名: &'static str) -> Self {
         Self { 根からのパス, 関数名, 型名 }
     }
 }
@@ -23,7 +23,7 @@ pub struct 区画の一覧 {
 }
 
 impl 区画の一覧 {
-    pub const fn 生成する(モジュールの根: &'static str, 項目一覧: &'static [未是正の自由関数]) -> Self {
+    pub const fn new(モジュールの根: &'static str, 項目一覧: &'static [未是正の自由関数]) -> Self {
         Self { モジュールの根, 項目一覧 }
     }
 

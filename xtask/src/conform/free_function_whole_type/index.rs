@@ -23,7 +23,7 @@ pub struct 型の定義の索引 {
 }
 
 impl 型の定義の索引 {
-    pub fn 観測から生成する(ファイル別観測: &[ファイルの観測]) -> Self {
+    pub fn from観測(ファイル別観測: &[ファイルの観測]) -> Self {
         let mut 木の表: BTreeMap<String, Vec<モジュールの位置>> = BTreeMap::new();
         for ファイル in ファイル別観測 {
             for 観測 in &ファイル.観測一覧 {

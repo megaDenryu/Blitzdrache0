@@ -11,7 +11,7 @@ pub struct 対象外にした生成物 {
 }
 
 impl 対象外にした生成物 {
-    pub const fn 生成する(外した検査: &'static str, パス一覧: Vec<PathBuf>) -> Self {
+    pub const fn new(外した検査: &'static str, パス一覧: Vec<PathBuf>) -> Self {
         Self { 外した検査, パス一覧 }
     }
 

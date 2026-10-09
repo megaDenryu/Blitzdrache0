@@ -6,11 +6,11 @@
 use super::super::{区画の一覧, 未是正の自由関数};
 
 const 項目一覧: [未是正の自由関数; 3] = [
-    未是正の自由関数::生成する("draw_dispatch/temporal_reconstruction_injection/canon.rs", "差を取り込む", "突き合わせの要約"),
-    未是正の自由関数::生成する("draw_dispatch/temporal_reconstruction_injection/synthesis.rs", "一画素を積む", "合成入力の材料"),
-    未是正の自由関数::生成する("visibility/frame_select.rs", "一フレーム分を選ぶ", "選択の条件"),
+    未是正の自由関数::new("draw_dispatch/temporal_reconstruction_injection/canon.rs", "差を取り込む", "突き合わせの要約"),
+    未是正の自由関数::new("draw_dispatch/temporal_reconstruction_injection/synthesis.rs", "一画素を積む", "合成入力の材料"),
+    未是正の自由関数::new("visibility/frame_select.rs", "一フレーム分を選ぶ", "選択の条件"),
 ];
 
 pub fn 一覧() -> 区画の一覧 {
-    区画の一覧::生成する("crates/blitz_app/src/app", &項目一覧)
+    区画の一覧::new("crates/blitz_app/src/app", &項目一覧)
 }

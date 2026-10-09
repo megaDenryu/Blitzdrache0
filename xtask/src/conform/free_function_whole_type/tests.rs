@@ -60,7 +60,7 @@ fn 索引() -> 型の定義の索引 {
         PathBuf::from("crates/blitz_app/src/app/mod.rs"),
         "pub struct アプリ {\n    値: usize,\n}\n",
     )];
-    型の定義の索引::観測から生成する(&観測一覧)
+    型の定義の索引::from観測(&観測一覧)
 }
 
 #[test]

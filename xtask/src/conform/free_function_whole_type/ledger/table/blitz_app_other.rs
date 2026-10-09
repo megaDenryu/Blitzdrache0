@@ -6,25 +6,25 @@
 use super::super::{区画の一覧, 未是正の自由関数};
 
 const 項目一覧: [未是正の自由関数; 17] = [
-    未是正の自由関数::生成する("src/cli/types/frame_dump_setting.rs", "走査の書き出し先を確かめる", "フレームダンプ指定"),
-    未是正の自由関数::生成する("src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"),
-    未是正の自由関数::生成する("src/input/ingest.rs", "カーソル移動を反映する", "入力状態"),
-    未是正の自由関数::生成する("src/input/ingest.rs", "キー入力を反映する", "入力状態"),
-    未是正の自由関数::生成する("src/input/ingest.rs", "ホイールを反映する", "入力状態"),
-    未是正の自由関数::生成する("src/input/ingest.rs", "winit事象を入力状態へ反映する", "入力状態"),
-    未是正の自由関数::生成する("src/input/ingest.rs", "左ボタンを反映する", "入力状態"),
-    未是正の自由関数::生成する("src/reports/cloth_xpbd_reference/lines.rs", "曲げの硬さを出す", "曲げの硬さの観測"),
-    未是正の自由関数::生成する("src/reports/cloth_xpbd_reference/lines.rs", "硬さを出す", "硬さの観測"),
-    未是正の自由関数::生成する("src/reports/indirect_probe.rs", "代表板を照合する", "照合の材料"),
-    未是正の自由関数::生成する("src/reports/indirect_probe.rs", "板1枚を照合する", "照合の材料"),
-    未是正の自由関数::生成する("src/reports/indirect_probe/expected_color.rs", "期待を求める", "期待の材料"),
-    未是正の自由関数::生成する("src/reports/indirect_probe/specular_lookup.rs", "注入した鏡面の色", "鏡面の参照先"),
-    未是正の自由関数::生成する("src/reports/sky_pixel.rs", "代表画素を照合する", "照合の材料"),
-    未是正の自由関数::生成する("src/reports/sky_pixel.rs", "照合する", "照合の材料"),
-    未是正の自由関数::生成する("src/reports/sky_pixel/expected_radiance.rs", "期待を求める", "期待の材料"),
-    未是正の自由関数::生成する("src/reports/sky_pixel/view_ray.rs", "画素の視線を求める", "照合の材料"),
+    未是正の自由関数::new("src/cli/types/frame_dump_setting.rs", "走査の書き出し先を確かめる", "フレームダンプ指定"),
+    未是正の自由関数::new("src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "カーソル移動を反映する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "キー入力を反映する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "ホイールを反映する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "winit事象を入力状態へ反映する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "左ボタンを反映する", "入力状態"),
+    未是正の自由関数::new("src/reports/cloth_xpbd_reference/lines.rs", "曲げの硬さを出す", "曲げの硬さの観測"),
+    未是正の自由関数::new("src/reports/cloth_xpbd_reference/lines.rs", "硬さを出す", "硬さの観測"),
+    未是正の自由関数::new("src/reports/indirect_probe.rs", "代表板を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/indirect_probe.rs", "板1枚を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/indirect_probe/expected_color.rs", "期待を求める", "期待の材料"),
+    未是正の自由関数::new("src/reports/indirect_probe/specular_lookup.rs", "注入した鏡面の色", "鏡面の参照先"),
+    未是正の自由関数::new("src/reports/sky_pixel.rs", "代表画素を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/sky_pixel.rs", "照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/sky_pixel/expected_radiance.rs", "期待を求める", "期待の材料"),
+    未是正の自由関数::new("src/reports/sky_pixel/view_ray.rs", "画素の視線を求める", "照合の材料"),
 ];
 
 pub fn 一覧() -> 区画の一覧 {
-    区画の一覧::生成する("crates/blitz_app", &項目一覧)
+    区画の一覧::new("crates/blitz_app", &項目一覧)
 }
