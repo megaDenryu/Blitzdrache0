@@ -16,10 +16,10 @@ pub struct モジュールの位置 {
 }
 
 impl モジュールの位置 {
-    pub fn 定義ファイルから生成する(定義ファイル: &Path) -> Self {
+    pub fn from定義ファイル(定義ファイル: &Path) -> Self {
         Self {
             定義ファイル: 定義ファイル.to_path_buf(),
-            子のモジュールのディレクトリ: 子のモジュールのディレクトリを求める(定義ファイル),
+            子のモジュールのディレクトリ: calc子のモジュールのディレクトリ(定義ファイル),
         }
     }
 
@@ -43,7 +43,7 @@ impl モジュールの位置 {
 }
 
 /// `x/mod.rs`の子は`x/`配下であり、`x/y.rs`の子は`x/y/`配下である。Rustのモジュールの書き方に従う。
-fn 子のモジュールのディレクトリを求める(定義ファイル: &Path) -> PathBuf {
+fn calc子のモジュールのディレクトリ(定義ファイル: &Path) -> PathBuf {
     let 親 = 定義ファイル.parent().unwrap_or(Path::new("")).to_path_buf();
     let Some(語幹) = 定義ファイル.file_stem().and_then(|語幹| 語幹.to_str()) else {
         return 親;
@@ -61,23 +61,23 @@ mod tests {
 
     #[test]
     fn モジュールの木は本体のファイルの子孫だけを含む() {
-        let 位置 = モジュールの位置::定義ファイルから生成する(Path::new("crates/blitz_app/src/app/mod.rs"));
+        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_app/src/app/mod.rs"));
         assert!(位置.この木の中のファイルか(Path::new("crates/blitz_app/src/app/frame/draw_input.rs")));
         assert!(!位置.この木の中のファイルか(Path::new("crates/blitz_app/src/input/ingest.rs")));
     }
 
     #[test]
     fn 自分のディレクトリは語幹が本体かで変わる() {
-        let 近接ファイル = モジュールの位置::定義ファイルから生成する(Path::new("a/src/near/impl.rs"));
+        let 近接ファイル = モジュールの位置::from定義ファイル(Path::new("a/src/near/impl.rs"));
         assert_eq!(近接ファイル.自分のモジュールのディレクトリ(), モジュールのディレクトリ::パスから生成する(Path::new("a/src/near/impl")));
-        let 本体 = モジュールの位置::定義ファイルから生成する(Path::new("a/src/near/mod.rs"));
+        let 本体 = モジュールの位置::from定義ファイル(Path::new("a/src/near/mod.rs"));
         assert_eq!(本体.自分のモジュールのディレクトリ(), モジュールのディレクトリ::パスから生成する(Path::new("a/src/near")));
     }
 
     #[test]
     fn クレートの根は最も近いsrcの祖先になる() {
-        let 位置 = モジュールの位置::定義ファイルから生成する(Path::new("crates/blitz_collision/src/triangle/sweep.rs"));
+        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_collision/src/triangle/sweep.rs"));
         assert_eq!(位置.クレートの根のディレクトリ().unwrap(), モジュールのディレクトリ::パスから生成する(Path::new("crates/blitz_collision/src")));
-        assert!(モジュールの位置::定義ファイルから生成する(Path::new("build.rs")).クレートの根のディレクトリ().is_none());
+        assert!(モジュールの位置::from定義ファイル(Path::new("build.rs")).クレートの根のディレクトリ().is_none());
     }
 }

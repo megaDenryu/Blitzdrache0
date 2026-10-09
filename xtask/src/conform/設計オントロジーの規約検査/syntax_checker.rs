@@ -9,7 +9,7 @@ use super::impl_header::implの見出しを読む;
 use super::line_matching::{名前で読める表記, 語として現れるか};
 use super::module_path::モジュールパス;
 use super::pure_data_definition_law::定義が破った純粋データの規約の説明一覧;
-use super::syntax_patterns::{self, Rust型種別};
+use super::syntax_patterns::{self, Rust型Kind};
 use super::type_definition::{定義の探索の材料, 定義ブロックの結果};
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
@@ -97,11 +97,11 @@ impl クレート構文検査 {
 
     /// 型の定義(直前の属性の行を含む)。実装の位置のモジュールの直下の定義、無ければ `use` で取り込んだモジュールの直下の定義を採り、決まらなければその旨を返す(`type_definition.rs`)。
     pub fn 型の定義ブロック(&self, 型: &設計解釈マーカーの実装) -> 定義ブロックの結果 {
-        self.探索の材料.定義の在り処を探す(&型.型の在り処の問い())
+        self.探索の材料.find定義の在り処(&型.型の在り処の問い())
     }
 
     /// 採った定義が `種別` のキーワードで始まるか。定義が一意に決まらないときは偽である。
-    pub fn 型種別を満たしているか(&self, 種別: Rust型種別, 型: &設計解釈マーカーの実装) -> bool {
+    pub fn 型種別を満たしているか(&self, 種別: Rust型Kind, 型: &設計解釈マーカーの実装) -> bool {
         let 開始 = syntax_patterns::型宣言の開始(種別, &型.型名);
         match self.型の定義ブロック(型) {
             定義ブロックの結果::見つかった { 定義, .. } => 定義.lines().any(|行| 語として現れるか(行, &開始)),

@@ -5,7 +5,7 @@
 //! 名前付きで並べていない本体は、`MCommand` を名乗る型そのものを並べた形と確かめられないため違反にする。
 
 use super::syntax_checker::クレート構文検査;
-use super::syntax_patterns::Rust型種別;
+use super::syntax_patterns::Rust型Kind;
 use super::構造体のフィールドの読み取り::{フィールドの判定, 構造体のフィールドの読み手, 構造体の本体の読み取り};
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
@@ -19,7 +19,7 @@ impl クレート構文検査 {
             if self.定義が見つからなければ違反にする(&組) {
                 continue;
             }
-            if !self.型種別を満たしているか(Rust型種別::Struct, &組) {
+            if !self.型種別を満たしているか(Rust型Kind::Struct, &組) {
                 self.違反にする(&組, "は struct 定義が必要です".to_string());
                 continue;
             }

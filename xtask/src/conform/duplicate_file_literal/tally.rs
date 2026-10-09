@@ -40,7 +40,7 @@ impl 検査の集計 {
         }));
     }
 
-    pub(super) fn 違反一覧にする(mut self) -> Vec<違反> {
+    pub(super) fn into違反一覧(mut self) -> Vec<違反> {
         self.違反一覧.extend(allowance::台帳の陳腐化を検査する(&self.文字列ごとの出現場所));
         self.違反一覧
     }

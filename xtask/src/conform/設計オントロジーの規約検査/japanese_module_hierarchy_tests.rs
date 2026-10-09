@@ -7,7 +7,7 @@ use super::module_path::モジュールパス;
 use super::tests::{ソース, 全部の説明関数を連ねた違反の説明一覧};
 
 fn ファイルのモジュールパスの表記(パス: &str) -> String {
-    モジュールパス::ファイルのパスから求める(Path::new(パス)).表記().to_string()
+    モジュールパス::fromファイルのパス(Path::new(パス)).表記().to_string()
 }
 
 #[test]

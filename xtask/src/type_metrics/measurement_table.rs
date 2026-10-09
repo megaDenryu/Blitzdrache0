@@ -12,12 +12,12 @@ use super::impl_attribution::{定義の候補が複数ある実装ブロック, 
 use super::metrics::{型計測, 走査範囲の型計測};
 use super::type_location::型の所在;
 
-pub struct 所在ごとの計測表 {
+pub struct 所在ごとの計測Map {
     所在ごとの計測: BTreeMap<型の所在, 型計測>,
     定義の候補を1つに絞れなかった実装ブロック一覧: Vec<定義の候補が複数ある実装ブロック>,
 }
 
-impl 所在ごとの計測表 {
+impl 所在ごとの計測Map {
     pub fn 空で始める() -> Self {
         Self {
             所在ごとの計測: BTreeMap::new(),

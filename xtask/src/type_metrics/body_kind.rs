@@ -5,13 +5,13 @@ use super::member_line;
 use super::observation::観測;
 use super::type_path::自己型の経路;
 
-pub enum 本体種別 {
+pub enum 本体Kind {
     構造体,
     列挙,
     実装,
 }
 
-impl 本体種別 {
+impl 本体Kind {
     pub fn 数える対象か(&self, 行: &str) -> bool {
         match self {
             Self::構造体 => member_line::フィールド定義か(行),
@@ -46,23 +46,23 @@ mod tests {
 
     #[test]
     fn 種別ごとに数える行が変わる() {
-        assert!(本体種別::構造体.数える対象か("    件数: usize,"));
-        assert!(!本体種別::実装.数える対象か("    件数: usize,"));
-        assert!(本体種別::実装.数える対象か("    pub fn 数える(&self) {"));
-        assert!(本体種別::列挙.数える対象か("    値なし,"));
-        assert!(!本体種別::列挙.数える対象か("    #[error(\"説明\")]"));
+        assert!(本体Kind::構造体.数える対象か("    件数: usize,"));
+        assert!(!本体Kind::実装.数える対象か("    件数: usize,"));
+        assert!(本体Kind::実装.数える対象か("    pub fn 数える(&self) {"));
+        assert!(本体Kind::列挙.数える対象か("    値なし,"));
+        assert!(!本体Kind::列挙.数える対象か("    #[error(\"説明\")]"));
     }
 
     #[test]
     fn 種別ごとに観測の種類が変わる() {
-        let 観測 = 本体種別::構造体.観測にする("台帳".to_string(), 3);
+        let 観測 = 本体Kind::構造体.観測にする("台帳".to_string(), 3);
         assert!(matches!(
             観測,
             観測::型定義 {
                 分量: 宣言の分量::構造体のフィールド数(3), ..
             }
         ));
-        let 観測 = 本体種別::列挙.観測にする("観測".to_string(), 2);
+        let 観測 = 本体Kind::列挙.観測にする("観測".to_string(), 2);
         assert!(matches!(
             観測,
             観測::型定義 {

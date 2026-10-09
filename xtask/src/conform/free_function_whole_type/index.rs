@@ -28,14 +28,14 @@ impl 型の定義の索引 {
         for ファイル in ファイル別観測 {
             for 観測 in &ファイル.観測一覧 {
                 if let 観測::型定義 { 型名, .. } = 観測 {
-                    木の表.entry(型名.clone()).or_default().push(モジュールの位置::定義ファイルから生成する(&ファイル.パス));
+                    木の表.entry(型名.clone()).or_default().push(モジュールの位置::from定義ファイル(&ファイル.パス));
                 }
             }
         }
         Self { 木の表 }
     }
 
-    pub fn 親の型を丸ごと受け取る自由関数を探す(&self, パス: &Path, 内容: &str) -> Vec<親の型を丸ごと受け取る自由関数> {
+    pub fn find親の型を丸ごと受け取る自由関数(&self, パス: &Path, 内容: &str) -> Vec<親の型を丸ごと受け取る自由関数> {
         let mut 検出一覧 = Vec::new();
         for 署名 in 自由関数の署名一覧(内容) {
             for 引数 in &署名.引数一覧 {

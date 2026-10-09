@@ -13,7 +13,7 @@ pub(crate) struct 短い定義一覧を生成した結果 {
 }
 
 /// 生成した定義一覧を保存できない理由。元の用語集を読み取れなかった行があるか、生成前後の語数が一致しない場合を表す。
-pub(crate) enum 短い定義一覧を書けない理由<'a> {
+pub(crate) enum 短い定義一覧の書き込みError<'a> {
     読めない行がある(&'a [読めなかった行]),
     語の数が合わない { 読んだ語の数: usize, 短い版の語の数: usize },
 }
@@ -33,13 +33,13 @@ impl 短い定義一覧を生成した結果 {
         self.読んだ語の数
     }
 
-    pub(crate) fn 短い版を書いてよいかを確かめる(&self) -> Result<(), 短い定義一覧を書けない理由<'_>> {
+    pub(crate) fn check短い版を書いてよいか(&self) -> Result<(), 短い定義一覧の書き込みError<'_>> {
         if !self.読めなかった行一覧.is_empty() {
-            return Err(短い定義一覧を書けない理由::読めない行がある(&self.読めなかった行一覧));
+            return Err(短い定義一覧の書き込みError::読めない行がある(&self.読めなかった行一覧));
         }
         let 短い版の語の数 = self.短い版.語の数を数える();
         if 短い版の語の数 != self.読んだ語の数 {
-            return Err(短い定義一覧を書けない理由::語の数が合わない {
+            return Err(短い定義一覧の書き込みError::語の数が合わない {
                 読んだ語の数: self.読んだ語の数,
                 短い版の語の数,
             });
@@ -48,7 +48,7 @@ impl 短い定義一覧を生成した結果 {
     }
 }
 
-impl fmt::Display for 短い定義一覧を書けない理由<'_> {
+impl fmt::Display for 短い定義一覧の書き込みError<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::読めない行がある(読めなかった行一覧) => {

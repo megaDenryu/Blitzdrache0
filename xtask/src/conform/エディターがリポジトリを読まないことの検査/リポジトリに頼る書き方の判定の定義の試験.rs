@@ -7,7 +7,7 @@ use super::super::ソースごとの判定::原文から違反を見つける判
 use super::リポジトリに頼る書き方の判定の定義::リポジトリに頼る書き方の判定;
 
 fn 違反の行番号を集める(原文: &str) -> Vec<usize> {
-    let 判定 = リポジトリに頼る書き方の判定::最上位の名前一覧から作る(vec!["crates".to_string(), "assets".to_string()]);
+    let 判定 = リポジトリに頼る書き方の判定::from最上位の名前一覧(vec!["crates".to_string(), "assets".to_string()]);
     let mut 行番号一覧: Vec<usize> = 判定.原文から違反の一覧を見つける(Path::new("試験.rs"), 原文).into_iter().filter_map(|違反| 違反.行番号).collect();
     行番号一覧.sort_unstable();
     行番号一覧

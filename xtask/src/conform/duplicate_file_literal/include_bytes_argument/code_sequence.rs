@@ -39,7 +39,7 @@ impl コードの並び {
     }
 
     /// 呼び出しに続く最初の括弧から、その対応が閉じるまでの原文の区間。閉じない場合は区間を作らない。
-    pub(super) fn 引数の区間を求める(&self, 呼び出しの添字: usize) -> Option<(usize, usize)> {
+    pub(super) fn calc引数の区間(&self, 呼び出しの添字: usize) -> Option<(usize, usize)> {
         let mut 深さ = 0usize;
         let mut 開いた添字 = None;
         for (添字, 文字) in self.文字一覧.iter().enumerate().skip(呼び出しの添字) {

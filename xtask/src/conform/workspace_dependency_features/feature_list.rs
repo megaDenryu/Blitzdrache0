@@ -8,7 +8,7 @@
 const 機能一覧の前置き: &str = "features = [";
 
 pub(super) fn 機能一覧を読む(右辺: &str) -> Vec<String> {
-    let Some(開始) = 機能一覧の開始位置を探す(右辺) else {
+    let Some(開始) = find機能一覧の開始位置(右辺) else {
         return Vec::new();
     };
     let 残り = &右辺[開始 + 機能一覧の前置き.len()..];
@@ -20,7 +20,7 @@ pub(super) fn 機能一覧を読む(右辺: &str) -> Vec<String> {
 
 /// `default-features = [` のように別のキーの一部として現れた前置きを飛ばす。
 /// キーの区切りとして認めるのは行頭・空白・波括弧・読点だけであり、ハイフンや英数字が前に来たら別のキーである。
-fn 機能一覧の開始位置を探す(右辺: &str) -> Option<usize> {
+fn find機能一覧の開始位置(右辺: &str) -> Option<usize> {
     let mut 探索開始 = 0;
     while let Some(相対位置) = 右辺[探索開始..].find(機能一覧の前置き) {
         let 位置 = 探索開始 + 相対位置;

@@ -63,7 +63,7 @@ pub use error::型計測の破れ;
 pub use file_observation::ファイルの観測;
 pub use impl_attribution::定義の候補が複数ある実装ブロック;
 pub use keyword::修飾子を取り除く;
-pub use location_declarations::所在に現れた宣言一覧;
+pub use location_declarations::所在に現れた宣言List;
 pub use metrics::{型計測, 走査範囲の型計測, 集計する};
 pub use observation::観測;
 pub use rust_module::モジュールの位置;

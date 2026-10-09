@@ -33,8 +33,8 @@ impl モジュール宣言の抽出 {
         let mut 深さ = 0usize;
         for (添字, 行) in self.行一覧.iter().enumerate() {
             if let Some((モジュール名, 本体の形)) = 行の中のmodの宣言(行) {
-                let 囲み = 宣言を囲む波括弧::波括弧の深さから求める(深さ);
-                宣言一覧.push(self.宣言にする(添字, モジュール名, 本体の形, 属性の対応表.get(&添字).copied(), 囲み));
+                let 囲み = 宣言を囲む波括弧::from波括弧の深さ(深さ);
+                宣言一覧.push(self.to宣言(添字, モジュール名, 本体の形, 属性の対応表.get(&添字).copied(), 囲み));
             }
             深さ = 深さ.saturating_add(行.matches('{').count()).saturating_sub(行.matches('}').count());
         }
@@ -46,18 +46,18 @@ impl モジュール宣言の抽出 {
         self.path属性の行一覧().filter(|添字| self.属性に続く宣言の添字(*添字).is_none()).map(|添字| 添字 + 1).collect()
     }
 
-    fn 宣言にする(&self, 添字: usize, モジュール名: String, 本体の形: 本体の形, 属性の行番号: Option<usize>, 宣言を囲む波括弧: 宣言を囲む波括弧) -> モジュール宣言 {
+    fn to宣言(&self, 添字: usize, モジュール名: String, 本体の形: 本体の形, 属性の行番号: Option<usize>, 宣言を囲む波括弧: 宣言を囲む波括弧) -> モジュール宣言 {
         モジュール宣言 {
             宣言元のファイル: self.宣言元のファイル.clone(),
             行番号: 添字 + 1,
             モジュール名,
-            置き場の指定: self.置き場の指定を求める(属性の行番号),
+            置き場の指定: self.calc置き場の指定(属性の行番号),
             本体の形,
             宣言を囲む波括弧,
         }
     }
 
-    fn 置き場の指定を求める(&self, 属性の行番号: Option<usize>) -> 置き場の指定 {
+    fn calc置き場の指定(&self, 属性の行番号: Option<usize>) -> 置き場の指定 {
         let Some(行番号) = 属性の行番号 else {
             return 置き場の指定::既定の探索に任せる;
         };

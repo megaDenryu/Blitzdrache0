@@ -66,7 +66,7 @@ fn 索引() -> 型の定義の索引 {
 #[test]
 fn 木の中の自由関数だけを検出する() {
     let 原文 = "fn 選ぶ(アプリ: &mut アプリ) {}\n";
-    let 検出一覧 = 索引().親の型を丸ごと受け取る自由関数を探す(Path::new("crates/blitz_app/src/app/frame/action.rs"), 原文);
+    let 検出一覧 = 索引().find親の型を丸ごと受け取る自由関数(Path::new("crates/blitz_app/src/app/frame/action.rs"), 原文);
     assert_eq!(検出一覧.len(), 1);
     assert_eq!(検出一覧[0].型名, "アプリ");
     assert_eq!(検出一覧[0].関数名, "選ぶ");
@@ -75,5 +75,5 @@ fn 木の中の自由関数だけを検出する() {
 #[test]
 fn 木の外の自由関数は検出しない() {
     let 原文 = "fn 選ぶ(アプリ: &mut アプリ) {}\n";
-    assert!(索引().親の型を丸ごと受け取る自由関数を探す(Path::new("crates/blitz_app/src/input/ingest.rs"), 原文).is_empty());
+    assert!(索引().find親の型を丸ごと受け取る自由関数(Path::new("crates/blitz_app/src/input/ingest.rs"), 原文).is_empty());
 }

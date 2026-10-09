@@ -42,7 +42,7 @@ impl Graphiteの固定の版 {
     }
 
     /// 入れた道具の記録の本文から graphite-cli の出どころを探し、そのコミットがこの版と一致するかを確かめる。
-    pub(super) fn 入れた生成器と照らす(&self, 記録の本文: &str) -> Result<(), 生成器の版の食い違い> {
+    pub(super) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器の版の食い違い> {
         let Some(出どころ) = 記録の本文.lines().find_map(graphite_cliの出どころ) else {
             return Err(生成器の版の食い違い::記録に生成器が無い);
         };
@@ -99,12 +99,12 @@ mod tests {
     fn 記録の出どころのコミットが固定の版と同じときだけ一致する() {
         let 記録 = |出どころ: &str| format!("[v1]\n\"graphite-cli 0.1.0 ({出どころ})\" = [\"cargo-graphite.exe\"]\n");
         let 版 = 固定の版();
-        assert_eq!(版.入れた生成器と照らす(&記録(&format!("git+https://github.com/megaDenryu/Graphite?rev={コミット}#{コミット}"))), Ok(()));
-        assert!(matches!(版.入れた生成器と照らす(&記録("git+https://github.com/megaDenryu/Graphite#0da8f5c0")), Err(生成器の版の食い違い::コミットが違う { .. })));
+        assert_eq!(版.check入れた生成器(&記録(&format!("git+https://github.com/megaDenryu/Graphite?rev={コミット}#{コミット}"))), Ok(()));
+        assert!(matches!(版.check入れた生成器(&記録("git+https://github.com/megaDenryu/Graphite#0da8f5c0")), Err(生成器の版の食い違い::コミットが違う { .. })));
         assert!(matches!(
-            版.入れた生成器と照らす(&記録("path+file:///C:/devs/Graphite/crates/graphite-cli")),
+            版.check入れた生成器(&記録("path+file:///C:/devs/Graphite/crates/graphite-cli")),
             Err(生成器の版の食い違い::コミットを確かめられない出どころ { .. })
         ));
-        assert_eq!(版.入れた生成器と照らす("[v1]\n"), Err(生成器の版の食い違い::記録に生成器が無い));
+        assert_eq!(版.check入れた生成器("[v1]\n"), Err(生成器の版の食い違い::記録に生成器が無い));
     }
 }

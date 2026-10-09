@@ -30,7 +30,7 @@ impl 走査した原文の一覧 {
     }
 
     /// そのパスの原文。走査していないパスなら無しである。
-    pub fn パスで探す(&self, パス: &Path) -> Option<&str> {
+    pub fn findパスの原文(&self, パス: &Path) -> Option<&str> {
         let 添字 = self.位置の索引.get(&斜線で揃えたパス::生成する(パス))?;
         self.並び.get(*添字).map(|(_, 原文)| 原文.as_str())
     }
@@ -54,16 +54,16 @@ mod tests {
     #[test]
     fn 区切りと点の違うパスでも同じファイルの原文を探す() {
         let 一覧 = 一覧を組む(&[("crates/甲/src/lib.rs", "甲の原文"), ("crates/乙/src/lib.rs", "乙の原文")]);
-        assert_eq!(一覧.パスで探す(Path::new("crates/甲/src/lib.rs")), Some("甲の原文"));
-        assert_eq!(一覧.パスで探す(Path::new(r"crates\乙\src\lib.rs")), Some("乙の原文"));
-        assert_eq!(一覧.パスで探す(Path::new("crates/甲/src/generated/../lib.rs")), Some("甲の原文"));
-        assert_eq!(一覧.パスで探す(Path::new("crates/丙/src/lib.rs")), None);
+        assert_eq!(一覧.findパスの原文(Path::new("crates/甲/src/lib.rs")), Some("甲の原文"));
+        assert_eq!(一覧.findパスの原文(Path::new(r"crates\乙\src\lib.rs")), Some("乙の原文"));
+        assert_eq!(一覧.findパスの原文(Path::new("crates/甲/src/generated/../lib.rs")), Some("甲の原文"));
+        assert_eq!(一覧.findパスの原文(Path::new("crates/丙/src/lib.rs")), None);
     }
 
     #[test]
     fn 同じファイルが2度並んだら先の原文を答え並びは読んだ順を保つ() {
         let 一覧 = 一覧を組む(&[("src/a.rs", "先"), ("src/b.rs", "間"), (r"src\a.rs", "後")]);
-        assert_eq!(一覧.パスで探す(Path::new("src/a.rs")), Some("先"));
+        assert_eq!(一覧.findパスの原文(Path::new("src/a.rs")), Some("先"));
         assert_eq!(一覧.並び().map(|(_, 原文)| 原文).collect::<Vec<_>>(), vec!["先", "間", "後"]);
     }
 }

@@ -3,7 +3,7 @@
 
 use super::super::violation::違反;
 use super::syntax_checker::クレート構文検査;
-use super::syntax_patterns::Rust型種別;
+use super::syntax_patterns::Rust型Kind;
 use super::trait_implementation::設計解釈マーカーの実装;
 use super::type_definition::定義ブロックの結果;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
@@ -11,19 +11,19 @@ use super::設計解釈マーカーの一覧::設計解釈マーカー;
 impl クレート構文検査 {
     pub fn すべてのコマンドが列挙型であること(self) -> Self {
         let 型一覧 = self.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommand);
-        self.すべての型が型種別を満たすこと(Rust型種別::Enum, 型一覧)
+        self.すべての型が型種別を満たすこと(Rust型Kind::Enum, 型一覧)
     }
 
     pub fn すべての規則が構造体であること(self) -> Self {
         let 型一覧 = self.設計解釈マーカーの実装一覧(設計解釈マーカー::MStateMachineReadOnlyInput);
-        self.すべての型が型種別を満たすこと(Rust型種別::Struct, 型一覧)
+        self.すべての型が型種別を満たすこと(Rust型Kind::Struct, 型一覧)
     }
 
     /// `MResult` を実装する型が `enum` であること(結果は排他的な帰結を表す判別型であり、結果の値を束ねた `struct` は `MResult` になれない)。
     /// 正本 `blitz_design` の `設計解釈マーカー.rs` が持つ完全に修飾した `std::result::Result` への包括の実装だけを定義をたどらない特例として飛ばし、他の実装は対象の型名が `Result` でも定義をたどる。`enum` が処理の帰結を表しているかという意味の法則はここでは判定しない。
     pub fn すべての結果が列挙型であること(self) -> Self {
         let 型一覧 = self.設計解釈マーカーの実装一覧(設計解釈マーカー::MResult).into_iter().filter(|型| !型.正本の標準resultへの包括の実装か()).collect();
-        self.すべての型が型種別を満たすこと(Rust型種別::Enum, 型一覧)
+        self.すべての型が型種別を満たすこと(Rust型Kind::Enum, 型一覧)
     }
 
     /// `M不変Data` またはデータの役割のいずれかを実装する型の定義が、参照(文字列の定数 `&'static str` を除く)・生ポインタ・内部可変性を持たないこと。
@@ -41,7 +41,7 @@ impl クレート構文検査 {
     }
 
     // 型一覧を引数で受けるのは、`MResult` が正本の包括の実装を除いた一覧を渡すためである。
-    fn すべての型が型種別を満たすこと(mut self, 種別: Rust型種別, 型一覧: Vec<設計解釈マーカーの実装>) -> Self {
+    fn すべての型が型種別を満たすこと(mut self, 種別: Rust型Kind, 型一覧: Vec<設計解釈マーカーの実装>) -> Self {
         for 型 in 型一覧 {
             if self.定義が見つからなければ違反にする(&型) || self.型種別を満たしているか(種別, &型) {
                 continue;

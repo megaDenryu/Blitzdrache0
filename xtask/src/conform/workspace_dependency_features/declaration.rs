@@ -33,12 +33,12 @@ impl 依存節の行 {
         }
         let 右辺 = 行[等号位置 + 1..].trim();
         if !右辺.starts_with('{') {
-            return Self::宣言(ワークスペース依存の宣言::版だけの宣言から生成する(名前));
+            return Self::宣言(ワークスペース依存の宣言::from版だけの宣言(名前));
         }
         if !右辺.ends_with('}') {
             return Self::一行で閉じていない { 名前: 名前.to_string() };
         }
-        Self::宣言(ワークスペース依存の宣言::表の宣言から生成する(名前, 右辺))
+        Self::宣言(ワークスペース依存の宣言::from表の宣言(名前, 右辺))
     }
 }
 
@@ -50,7 +50,7 @@ pub(super) struct ワークスペース依存の宣言 {
 }
 
 impl ワークスペース依存の宣言 {
-    fn 版だけの宣言から生成する(名前: &str) -> Self {
+    fn from版だけの宣言(名前: &str) -> Self {
         Self {
             名前: 名前.to_string(),
             既定機能を使うか: true,
@@ -58,7 +58,7 @@ impl ワークスペース依存の宣言 {
         }
     }
 
-    fn 表の宣言から生成する(名前: &str, 右辺: &str) -> Self {
+    fn from表の宣言(名前: &str, 右辺: &str) -> Self {
         Self {
             名前: 名前.to_string(),
             既定機能を使うか: !右辺.contains(既定機能を切る文字列),

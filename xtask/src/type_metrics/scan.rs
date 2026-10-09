@@ -1,13 +1,13 @@
 //! 1ファイルを行順に走査し、波括弧の深さを追いながら型定義とimplブロックの観測を集める。
 //! 深さ0で始まる宣言だけを対象とするため、関数やimplの内側に入れ子で定義された型は数えない。
 
-use super::body_kind::本体種別;
+use super::body_kind::本体Kind;
 use super::observation::観測;
 use super::{definition_line, impl_line};
 
 enum 走査状態 {
     外側,
-    本体 { 種別: 本体種別, 宣言の文字列: String, 件数: usize },
+    本体 { 種別: 本体Kind, 宣言の文字列: String, 件数: usize },
 }
 
 pub fn 走査する(内容: &str) -> Vec<観測> {
@@ -48,7 +48,7 @@ fn 宣言の開始を判定する(行: &str, 行前の深さ: usize, 行後の�
     if 行前の深さ != 0 {
         return 走査状態::外側;
     }
-    let 宣言 = definition_line::宣言の種別と型名を読み取る(行).or_else(|| impl_line::実装対象の経路の文字列(行).map(|文字列| (本体種別::実装, 文字列)));
+    let 宣言 = definition_line::宣言の種別と型名を読み取る(行).or_else(|| impl_line::実装対象の経路の文字列(行).map(|文字列| (本体Kind::実装, 文字列)));
     let Some((種別, 宣言の文字列)) = 宣言 else {
         return 走査状態::外側;
     };

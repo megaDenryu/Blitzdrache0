@@ -4,12 +4,12 @@ use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
 /// 型の定義の種別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Rust型種別 {
+pub enum Rust型Kind {
     Struct,
     Enum,
 }
 
-impl Rust型種別 {
+impl Rust型Kind {
     pub const fn キーワード(self) -> &'static str {
         match self {
             Self::Struct => "struct",
@@ -25,11 +25,11 @@ pub fn トレイト実装宣言(マーカー: 設計解釈マーカー) -> [Stri
 }
 
 /// 型宣言の開始(例: `struct Foo`)。`pub` と `pub(crate)` は含めない。
-pub fn 型宣言の開始(種別: Rust型種別, 型名: &str) -> String {
+pub fn 型宣言の開始(種別: Rust型Kind, 型名: &str) -> String {
     format!("{} {型名}", 種別.キーワード())
 }
 
 /// 型定義のシグネチャ(`struct Foo` と `enum Foo`)。
 pub fn 型定義のシグネチャ(型名: &str) -> [String; 2] {
-    [型宣言の開始(Rust型種別::Struct, 型名), 型宣言の開始(Rust型種別::Enum, 型名)]
+    [型宣言の開始(Rust型Kind::Struct, 型名), 型宣言の開始(Rust型Kind::Enum, 型名)]
 }

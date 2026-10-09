@@ -12,7 +12,7 @@ use std::path::Path;
 use super::line_matching::{名前で読める表記, 波括弧が閉じる行, 語として現れるか};
 use super::module_path::モジュールパス;
 use super::syntax_checker::クレート構文検査;
-use super::syntax_patterns::{Rust型種別, 型宣言の開始};
+use super::syntax_patterns::{Rust型Kind, 型宣言の開始};
 use super::trait_implementation::設計解釈マーカーの実装;
 use super::type_definition::{型の在り処の問い, 定義ブロックの結果};
 use super::フィールドの行::フィールドの名前と型の表記;
@@ -68,8 +68,8 @@ impl<'a> 構造体のフィールドの読み手<'a> {
         let Some((_, 行一覧)) = self.検査.ソース一覧().iter().find(|(候補, _)| *候補 == パス) else {
             return 構造体の本体の読み取り::構造体の宣言が無い;
         };
-        let 字句位置一覧 = モジュールパス::ファイルのパスから求める(&パス).行ごとの字句位置一覧(行一覧);
-        let 宣言の開始 = 型宣言の開始(Rust型種別::Struct, &型.型名);
+        let 字句位置一覧 = モジュールパス::fromファイルのパス(&パス).行ごとの字句位置一覧(行一覧);
+        let 宣言の開始 = 型宣言の開始(Rust型Kind::Struct, &型.型名);
         let Some(宣言の位置) = 行一覧.iter().zip(&字句位置一覧).position(|(行, 位置)| 語として現れるか(行, &宣言の開始) && 位置.モジュール == モジュール) else {
             return 構造体の本体の読み取り::構造体の宣言が無い;
         };
@@ -109,7 +109,7 @@ impl<'a> 構造体のフィールドの読み手<'a> {
             参照元のパス: パス,
             参照元の行番号: 添字 + 1,
         };
-        let モジュール = match self.検査.探索の材料().定義の在り処を探す(&問い) {
+        let モジュール = match self.検査.探索の材料().find定義の在り処(&問い) {
             定義ブロックの結果::見つかった { モジュール, .. } => モジュール,
             定義ブロックの結果::見つからない | 定義ブロックの結果::複数ある | 定義ブロックの結果::別名のため取り込み元を求められない => {
                 return フィールドの判定::定義を一意にたどれない { 名前: 名前.to_string(), 型名 };

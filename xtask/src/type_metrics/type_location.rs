@@ -21,7 +21,7 @@ pub struct 型の所在 {
 impl 型の所在 {
     /// 走査したファイルのパスから組み立てる。走査で得るパスの区切り文字は実行環境で変わるため、
     /// 台帳の文字列と突き合わせられるよう斜線へ揃える。
-    pub fn 走査したファイルから生成する(ファイル: &Path, 型名: &str) -> Self {
+    pub fn from走査したファイル(ファイル: &Path, 型名: &str) -> Self {
         Self {
             定義ファイル: ファイルの文字列へ揃える(ファイル),
             型名: 型名.to_string(),
@@ -30,7 +30,7 @@ impl 型の所在 {
 
     /// 台帳の1行から組み立てる。台帳は文字列を区画の根と根からの相対パスへ分けて持つため、繋ぐ規則をここへ閉じる。
     /// 繋ぎを呼び出し側に書かせると、走査の側と台帳の側で区切りの文字列が割れる余地が残る。
-    pub fn 区画の根と相対パスから生成する(区画の根: &str, 根からのパス: &str, 型名: &str) -> Self {
+    pub fn from区画の根と相対パス(区画の根: &str, 根からのパス: &str, 型名: &str) -> Self {
         Self {
             定義ファイル: format!("{区画の根}/{根からのパス}"),
             型名: 型名.to_string(),
@@ -66,20 +66,20 @@ mod tests {
 
     #[test]
     fn 文字列はファイルと型名を二重コロンで分ける() {
-        let 所在 = 型の所在::区画の根と相対パスから生成する("crates/blitz_app/src", "cli/types.rs", "起動設定");
+        let 所在 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "cli/types.rs", "起動設定");
         assert_eq!(所在.to_string(), "crates/blitz_app/src/cli/types.rs::起動設定");
     }
 
     #[test]
     fn 逆斜線の区切りでも台帳の文字列と一致する() {
-        let 走査 = 型の所在::走査したファイルから生成する(Path::new(r"xtask\src\smoke\launch_setting.rs"), "起動設定");
-        assert_eq!(走査, 型の所在::区画の根と相対パスから生成する("xtask/src", "smoke/launch_setting.rs", "起動設定"));
+        let 走査 = 型の所在::from走査したファイル(Path::new(r"xtask\src\smoke\launch_setting.rs"), "起動設定");
+        assert_eq!(走査, 型の所在::from区画の根と相対パス("xtask/src", "smoke/launch_setting.rs", "起動設定"));
     }
 
     #[test]
     fn 同じ名前でもファイルが違えば別の所在とみなす() {
-        let 片方 = 型の所在::区画の根と相対パスから生成する("crates/blitz_app/src", "cli/types.rs", "起動設定");
-        let もう片方 = 型の所在::区画の根と相対パスから生成する("xtask/src", "smoke/launch_setting.rs", "起動設定");
+        let 片方 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "cli/types.rs", "起動設定");
+        let もう片方 = 型の所在::from区画の根と相対パス("xtask/src", "smoke/launch_setting.rs", "起動設定");
         assert_ne!(片方, もう片方);
     }
 }

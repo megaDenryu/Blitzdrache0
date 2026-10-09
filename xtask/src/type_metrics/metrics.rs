@@ -8,14 +8,14 @@ use super::attribution_input::引き当ての材料;
 use super::definition_index::定義の索引;
 use super::file_observation::ファイルの観測;
 use super::impl_attribution::定義の候補が複数ある実装ブロック;
-use super::location_declarations::所在に現れた宣言一覧;
-use super::measurement_table::所在ごとの計測表;
+use super::location_declarations::所在に現れた宣言List;
+use super::measurement_table::所在ごとの計測Map;
 use super::observation::観測;
 use super::type_location::型の所在;
 
 pub struct 型計測 {
     pub 所在: 型の所在,
-    pub 宣言: 所在に現れた宣言一覧,
+    pub 宣言: 所在に現れた宣言List,
     pub 実装ファイル一覧: BTreeSet<PathBuf>,
     pub メソッド総数: usize,
 }
@@ -24,7 +24,7 @@ impl 型計測 {
     pub fn 所在だけで始める(所在: 型の所在) -> Self {
         Self {
             所在,
-            宣言: 所在に現れた宣言一覧::空で始める(),
+            宣言: 所在に現れた宣言List::空で始める(),
             実装ファイル一覧: BTreeSet::new(),
             メソッド総数: 0,
         }
@@ -51,17 +51,17 @@ pub struct 走査範囲の型計測 {
 }
 
 pub fn 集計する(ファイル別観測: &[ファイルの観測]) -> 走査範囲の型計測 {
-    let 索引 = 定義の索引::ファイル別の観測から生成する(ファイル別観測);
-    let mut 計測表 = 所在ごとの計測表::空で始める();
+    let 索引 = 定義の索引::fromファイル別の観測(ファイル別観測);
+    let mut 計測表 = 所在ごとの計測Map::空で始める();
     for ファイル in ファイル別観測 {
         for 観測 in &ファイル.観測一覧 {
             match 観測 {
                 観測::型定義 { 型名, 分量 } => {
-                    計測表.型定義を取り込む(型の所在::走査したファイルから生成する(&ファイル.パス, 型名), *分量);
+                    計測表.型定義を取り込む(型の所在::from走査したファイル(&ファイル.パス, 型名), *分量);
                 }
                 観測::実装ブロック { 自己型の経路, メソッド数 } => {
                     let 材料 = 引き当ての材料::生成する(&ファイル.パス, 自己型の経路, &ファイル.取り込みの索引);
-                    計測表.実装ブロックを取り込む(索引.実装ブロックの所在を引き当てる(&材料), &ファイル.パス, *メソッド数);
+                    計測表.実装ブロックを取り込む(索引.find実装ブロックの所在(&材料), &ファイル.パス, *メソッド数);
                 }
             }
         }

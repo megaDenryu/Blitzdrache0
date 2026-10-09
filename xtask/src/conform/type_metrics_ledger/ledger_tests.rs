@@ -15,7 +15,7 @@ use super::計測1件を照合する;
 fn 台帳に載っているのに計測へ現れない型を違反にする() {
     let 台帳 = 台帳::全区画から組む();
     assert!(!台帳.計測に現れない項目一覧(&[]).is_empty());
-    let アプリの所在 = 型の所在::区画の根と相対パスから生成する("crates/blitz_app/src", "app/mod.rs", "アプリ");
+    let アプリの所在 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "app/mod.rs", "アプリ");
     assert!(台帳.上限を参照する(&アプリの所在).is_some());
 }
 

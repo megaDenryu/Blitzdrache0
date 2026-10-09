@@ -25,7 +25,7 @@ pub struct モジュールパス(String);
 
 impl モジュールパス {
     /// ファイルのパスからそのファイルのモジュールパスを導く。
-    pub fn ファイルのパスから求める(パス: &Path) -> Self {
+    pub fn fromファイルのパス(パス: &Path) -> Self {
         let mut 部品一覧 = パス.components().filter_map(|部品| match 部品 {
             Component::Normal(名前) => 名前.to_str(),
             _ => None,
@@ -75,7 +75,7 @@ impl モジュールパス {
 
     /// このモジュールに書かれたパスの表記(`crate::a`・`super::a`・`self::a`・外部クレートの `blitz_x::a`)を絶対のモジュールパスにする。
     /// `crate::` はクレート名に、`super::` は親に、`self::` は自分に置き換え、起点の予約語で始まらないパスはそのまま外部クレートのパスとして組む。
-    pub fn 書かれたパスを絶対にする(&self, パス: &str) -> Self {
+    pub fn calc書かれたパスの絶対パス(&self, パス: &str) -> Self {
         let mut 区切り一覧 = パス.split("::").map(str::trim).peekable();
         let 起点 = match 区切り一覧.peek().copied() {
             Some("crate") => {
