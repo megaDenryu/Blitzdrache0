@@ -32,7 +32,7 @@ pub(crate) use part_list::骨格方式の全部品の一覧;
 
 /// どの規則で1件を組むか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 部品の組み立て規則の種類 {
+pub(crate) enum 部品の組み立て規則Kind {
     酒場宿屋,
     樫の木,
     一間四方の骨格,
@@ -43,7 +43,7 @@ pub(crate) enum 部品の組み立て規則の種類 {
     煙突を付けた一間四方の家, // 屋根を載せた1ベイの家の右面の壁へ煙突を立てた家
 }
 
-impl 部品の組み立て規則の種類 {
+impl 部品の組み立て規則Kind {
     /// 報告の内訳へ載せるこの種類の名前。人が読んで何を散らしたのかが分かる語を使う。
     pub(crate) fn 名前(self) -> 散らした種類の名前 {
         散らした種類の名前::文字列から生成する(match self {

@@ -9,12 +9,12 @@ use blitz_engine::{アセットID, チャンク座標};
 use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
 use super::super::chunk_ledger::台帳での扱いKind;
-use super::super::source_kind::ソース種別;
+use super::super::source_kind::ソースKind;
 
 pub(crate) struct コンパイル対象 {
     pub(crate) id: アセットID,
     pub(crate) 所有チャンク: チャンク座標,
-    pub(crate) 種別: ソース種別,
+    pub(crate) 種別: ソースKind,
     書き出し先: アセットの書き出し先,
     pub(crate) 台帳での扱い: 台帳での扱いKind,
 }
@@ -22,7 +22,7 @@ pub(crate) struct コンパイル対象 {
 impl コンパイル対象 {
     /// 出力のファイルは出力ルートが安定IDから導く。安定IDがファイル名の規則を破れば失敗にする。
     pub(crate) fn try_new(
-        id: アセットID, 所有チャンク: チャンク座標, 種別: ソース種別, 出力ルート: &実行時形式の出力ルート, 台帳での扱い: 台帳での扱いKind
+        id: アセットID, 所有チャンク: チャンク座標, 種別: ソースKind, 出力ルート: &実行時形式の出力ルート, 台帳での扱い: 台帳での扱いKind
     ) -> Result<Self, crate::アセット配置エラー> {
         Ok(Self {
             書き出し先: 出力ルート.アセットの書き出し先(&id)?,

@@ -2,10 +2,10 @@
 //! 呼び出し側がフィールドで書くと、世界の一覧が「どのアセットを宣言するか」でなく「定義の作り方」で埋まる。
 //! 3つの組み合わせに名前を与えてここが所有する。
 
-use super::super::catalog::{アセット定義, ソース種別};
+use super::super::catalog::{アセット定義, ソースKind};
 use crate::source_asset_paths::宣言したソース;
 
-pub(super) fn 必須定義(名前: &'static str, ソース: 宣言したソース, 種別: ソース種別) -> アセット定義 {
+pub(super) fn 必須定義(名前: &'static str, ソース: 宣言したソース, 種別: ソースKind) -> アセット定義 {
     アセット定義 {
         名前,
         ソース,
@@ -23,7 +23,7 @@ pub(super) fn ソース専用定義(名前: &'static str, ソース: 宣言し�
         ソース,
         必須: true,
         実行時へ焼く: false,
-        種別: ソース種別::Gltfシーン,
+        種別: ソースKind::Gltfシーン,
     }
 }
 
@@ -34,6 +34,6 @@ pub(super) fn 任意定義(名前: &'static str, ソース: 宣言したソー�
         ソース,
         必須: false,
         実行時へ焼く: true,
-        種別: ソース種別::Gltfシーン,
+        種別: ソースKind::Gltfシーン,
     }
 }

@@ -41,7 +41,7 @@ mod tests {
     use crate::runtime_compilation::植生定義ID;
 
     fn 識別子を作る(文字列: &str) -> 植生定義ID {
-        植生定義ID::生成する(文字列).unwrap()
+        植生定義ID::try_new(文字列).unwrap()
     }
 
     #[test]

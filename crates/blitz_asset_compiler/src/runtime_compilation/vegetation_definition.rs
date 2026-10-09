@@ -11,7 +11,7 @@ mod definition_id;
 pub use definition_id::植生定義ID;
 
 use super::archetype_identity::原型の識別;
-use super::world::assembly_rule_choice::部品の組み立て規則の種類;
+use super::world::assembly_rule_choice::部品の組み立て規則Kind;
 use crate::大きさの範囲;
 
 /// 植生1種類の実体。1つのglTFを原型として散らす形と、部品を組み立て規則で組んだものを散らす形の2つに分かれる。
@@ -21,7 +21,7 @@ use crate::大きさの範囲;
 pub(crate) enum 植生の実体 {
     原型を散らす(原型の識別),
     #[allow(dead_code)]
-    部品を組み立てて散らす(部品の組み立て規則の種類), // 樫のように複数の部品から組む木を登録する選択肢
+    部品を組み立てて散らす(部品の組み立て規則Kind), // 樫のように複数の部品から組む木を登録する選択肢
 }
 
 /// 植生定義の正本1件。

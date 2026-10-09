@@ -23,9 +23,9 @@
 
 use crate::{地表層テクスチャ集の焼き方, 散布の焼き方};
 
-use super::super::catalog::{アセット定義, ソース種別};
-use super::part_frame_row_declaration::一間四方の骨格の並びの種類;
-use super::part_house_row_declaration::家の並びの規模;
+use super::super::catalog::{アセット定義, ソースKind};
+use super::part_frame_row_declaration::一間四方の骨格の並びKind;
+use super::part_house_row_declaration::家の並びの規模Kind;
 use super::vertex_diagnostic_declaration::診断の原型;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,8 +36,8 @@ pub enum 対象世界 {
     建物一棟の検証世界, // 保存した格子1件を平らな1チャンクの中央へ据えて確かめる世界
     植生の世界,
     見本の集落の世界,
-    部品で組んだ家の並びの世界(家の並びの規模),                         // 部品を組み合わせて家を建てる世界
-    部品で組んだ一間四方の骨格の並びの世界(一間四方の骨格の並びの種類), // 一間四方の骨格へ壁をはめる世界
+    部品で組んだ家の並びの世界(家の並びの規模Kind),                         // 部品を組み合わせて家を建てる世界
+    部品で組んだ一間四方の骨格の並びの世界(一間四方の骨格の並びKind), // 一間四方の骨格へ壁をはめる世界
     部品で組んだ木の並びの世界,                                         // 樫の木を組み、平らな地面へ数本並べる世界
     目視見本の世界,                                                     // 間接照明の絵をオーナーが目で確かめるための世界
     頂点診断の世界(診断の原型),                                         // 頂点処理量の係数を同定するための計測専用の世界
@@ -66,7 +66,7 @@ impl 対象世界 {
     }
 
     /// その世界のチャンクがどのソース形式で書かれているか。台帳は`chunk_source_kind`が持つ。
-    pub(in crate::runtime_compilation) fn チャンクのソース種別(self, 同居植生個体数: usize, 散布: 散布の焼き方) -> ソース種別 {
+    pub(in crate::runtime_compilation) fn チャンクのソース種別(self, 同居植生個体数: usize, 散布: 散布の焼き方) -> ソースKind {
         super::chunk_source_kind::チャンクのソース種別を選ぶ(self, 同居植生個体数, 散布)
     }
 

@@ -17,7 +17,7 @@ use crate::source_asset_paths::宣言したソース;
 const 原点チャンク: チャンク座標 = チャンク座標::生成する(0, 0);
 
 /// ソースの形式と、形式ごとに要る付随の宣言は`source_kind`が持つ。宣言の書き手が同じ文字列で参照できるよう、ここから見せ直す。
-pub(super) use super::source_kind::{ソース種別, 同居植生宣言};
+pub(super) use super::source_kind::{ソースKind, 同居植生宣言};
 
 /// 世界へ焼くアセット1件の宣言。`必須`はソースが無いときに失敗させるかどうかである。
 /// `実行時へ焼く`が偽の定義は、他のアセットが素材として読むだけのソースであり、コンパイル時カタログへは載るが実行時形式は作らない。
@@ -27,7 +27,7 @@ pub(super) struct アセット定義 {
     pub(super) ソース: 宣言したソース,
     pub(super) 必須: bool,
     pub(super) 実行時へ焼く: bool,
-    pub(super) 種別: ソース種別,
+    pub(super) 種別: ソースKind,
 }
 
 impl 実行時アセットのコンパイル {

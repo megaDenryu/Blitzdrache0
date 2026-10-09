@@ -51,7 +51,7 @@ pub(super) struct 固定物の据え付け宣言 {
 /// `固定物を据えた高さ格子`は高さ格子を草地の地面として焼き、大域の水平位置へ固定物を据える。
 /// `目視見本`は庭の地面へ材質見本の立体と遠景地面を据え、宣言した種の数だけ群を同居させる。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(super) enum ソース種別 {
+pub(super) enum ソースKind {
     Gltfシーン, // glTF(.gltf/.glb)で書かれたシーン
     寸法を合わせるGltfシーン {
         一様倍率: f32,

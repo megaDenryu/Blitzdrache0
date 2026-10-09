@@ -10,12 +10,12 @@
 //! 参照: `_doc/計画/エディターからゲームまでの統合の作戦.md`「段G」
 
 use super::super::archetype_identity::原型の識別;
-use super::super::world::assembly_rule_choice::{部品の組み立て規則の種類, 骨格方式の全部品の一覧};
+use super::super::world::assembly_rule_choice::{部品の組み立て規則Kind, 骨格方式の全部品の一覧};
 use super::building_definition_id::建物定義ID;
 use super::catalog::ベイ構造;
 
 pub(crate) enum 建物の組み立ての由来 {
-    宣言の規則 { 種類: 部品の組み立て規則の種類, 期待するベイ構造: ベイ構造 },
+    宣言の規則 { 種類: 部品の組み立て規則Kind, 期待するベイ構造: ベイ構造 },
     ベイ格子 { 格子の識別子: 建物定義ID }, // 人が升目を1つずつ置いた格子。ベイ構造は展開結果から導くだけ
 }
 

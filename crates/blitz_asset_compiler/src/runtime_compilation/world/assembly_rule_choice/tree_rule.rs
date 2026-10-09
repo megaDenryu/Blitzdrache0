@@ -29,21 +29,21 @@ pub(super) fn 木の並びの展開の種() -> 生成の種 {
 pub(super) fn 樫の木の規則() -> Result<組み立て規則, String> {
     let 規則 = 木の規則::生成する(
         幹の指定 {
-            部品: 部品識別子を確かめる("Mod_Tree_Oak_Trunk_Segment")?,
-            基部: 接合点名を確かめる("幹基部")?,
-            頂部: 接合点名を確かめる("幹頂部")?,
+            部品: check部品識別子("Mod_Tree_Oak_Trunk_Segment")?,
+            基部: check接合点名("幹基部")?,
+            頂部: check接合点名("幹頂部")?,
         },
         幹の節数::生成する(幹の節数の値).map_err(|誤り| 誤り.to_string())?,
         節ごとの枝の候補を組む()?,
         枝の指定 {
-            部品: 部品識別子を確かめる("Mod_Tree_Oak_Branch_Large")?,
-            根元: 接合点名を確かめる("枝の根元")?,
-            頂芽: 接合点名を確かめる("頂芽")?,
+            部品: check部品識別子("Mod_Tree_Oak_Branch_Large")?,
+            根元: check接合点名("枝の根元")?,
+            頂芽: check接合点名("頂芽")?,
         },
         葉房の指定 {
-            部品: 部品識別子を確かめる("Mod_Tree_Oak_Foliage_Cluster")?,
-            枝の先へ付ける根元: 接合点名を確かめる("葉房の根元")?,
-            幹の頂へ付ける根元: 接合点名を確かめる("幹基部")?,
+            部品: check部品識別子("Mod_Tree_Oak_Foliage_Cluster")?,
+            枝の先へ付ける根元: check接合点名("葉房の根元")?,
+            幹の頂へ付ける根元: check接合点名("幹基部")?,
         },
     );
     Ok(組み立て規則::木(規則))
@@ -53,16 +53,16 @@ fn 節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, Strin
     let mut 候補一覧 = Vec::with_capacity(生え口の名前一覧.len());
     for 文字列 in 生え口の名前一覧 {
         候補一覧.push(節の枝::生やす {
-            生え口: 接合点名を確かめる(文字列)?
+            生え口: check接合点名(文字列)?
         });
     }
     節ごとの枝の候補::生成する(候補一覧).map_err(|誤り| 誤り.to_string())
 }
 
-fn 接合点名を確かめる(文字列: &str) -> Result<接合点名, String> {
+fn check接合点名(文字列: &str) -> Result<接合点名, String> {
     接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
 }
 
-fn 部品識別子を確かめる(文字列: &str) -> Result<部品ID, String> {
+fn check部品識別子(文字列: &str) -> Result<部品ID, String> {
     部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
 }

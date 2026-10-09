@@ -14,7 +14,7 @@ use blitz_engine::アセットID;
 
 use super::super::archetype_identity::原型の識別;
 use super::super::catalog::アセット定義;
-use super::assembly_rule_choice::部品の組み立て規則の種類;
+use super::assembly_rule_choice::部品の組み立て規則Kind;
 use super::definition_kind::ソース専用定義;
 
 /// 部品で組んだ並び1つの宣言。何の部品で何件をどの規則で組むかを1つの値で持つ。
@@ -22,12 +22,12 @@ use super::definition_kind::ソース専用定義;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 部品で組んだ並びの宣言 {
     件数: usize,
-    規則の種類: 部品の組み立て規則の種類,
+    規則の種類: 部品の組み立て規則Kind,
 }
 
 impl 部品で組んだ並びの宣言 {
     /// 宣言の表が`const`のまま書けるように`const fn`にする。
-    pub(super) const fn 生成する(件数: usize, 規則の種類: 部品の組み立て規則の種類) -> Self {
+    pub(super) const fn new(件数: usize, 規則の種類: 部品の組み立て規則Kind) -> Self {
         Self { 件数, 規則の種類 }
     }
 

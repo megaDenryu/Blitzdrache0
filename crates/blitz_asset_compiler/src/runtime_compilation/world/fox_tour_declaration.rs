@@ -12,7 +12,7 @@ use crate::散布の焼き方;
 
 use super::super::archetype_identity::原型の識別;
 use super::super::catalog::アセット定義;
-use super::super::source_kind::{ソース種別, 原型と置き方の宣言, 固定物の据え付け宣言};
+use super::super::source_kind::{ソースKind, 原型と置き方の宣言, 固定物の据え付け宣言};
 use super::definition_kind::ソース専用定義;
 use super::fox_declaration::キツネのシーン定義を作る;
 use super::fox_tour_assembled_scatter_declaration::散らす部品で組んだ木の一覧;
@@ -38,8 +38,8 @@ const fn 目的地(東メートル: i32, 南メートル: i32) -> 固定物の�
     }
 }
 
-pub(super) fn チャンクのソース種別(散布: 散布の焼き方) -> ソース種別 {
-    ソース種別::固定物を据えた高さ格子 {
+pub(super) fn チャンクのソース種別(散布: 散布の焼き方) -> ソースKind {
+    ソースKind::固定物を据えた高さ格子 {
         据え付け一覧: 巡る目的地の一覧,
         散布一覧: 散布.適用する(散らす原型の一覧),
         部品で組む散布一覧: 散布.適用する(散らす部品で組んだ木の一覧),

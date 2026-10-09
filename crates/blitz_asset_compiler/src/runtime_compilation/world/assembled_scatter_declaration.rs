@@ -10,12 +10,12 @@
 use crate::{密度場の散布, 部品で組む散布の指定};
 use blitz_engine::アセットID;
 
-use super::assembly_rule_choice::部品の組み立て規則の種類;
+use super::assembly_rule_choice::部品の組み立て規則Kind;
 
 /// 地面へ部品で組んだ個体を1種散らす宣言。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 部品で組む散布の宣言 {
-    pub(crate) 規則の種類: 部品の組み立て規則の種類,
+    pub(crate) 規則の種類: 部品の組み立て規則Kind,
     pub(crate) 密度場の散布: 密度場の散布,
 }
 
