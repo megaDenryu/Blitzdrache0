@@ -15,7 +15,7 @@ mod row;
 mod srgb_encode;
 mod view_ray;
 
-pub(crate) use srgb_encode::線形色をsrgbの8ビット相当へ変換する;
+pub(crate) use srgb_encode::to_srgbの8ビット相当;
 
 use blitz_render::atmosphere::{スカイビュー表, スカイビュー観測条件, 多重散乱表, 大気のベイク済み画像の解像度, 透過率表};
 use blitz_render::読み戻し画像;
@@ -56,8 +56,8 @@ fn 照合する(材料: &照合の材料<'_>) -> Result<(), 空代表画素の�
         太陽方向: 材料.条件.太陽方向(),
     };
     for (番号, 画素) in 材料.画素一覧.iter().enumerate() {
-        let 視線 = view_ray::画素の視線を求める(材料, *画素)?;
-        let 期待 = expected_radiance::期待を求める(&期待の材料, 視線)?;
+        let 視線 = view_ray::calc画素の視線(材料, *画素)?;
+        let 期待 = expected_radiance::calc期待(&期待の材料, 視線)?;
         let 実測 = 材料.画像.ピクセル(画素.横, 画素.縦).ok_or(空代表画素の照合エラー::画素が画像の外にある { 横: 画素.横, 縦: 画素.縦 })?;
         row::行を出す(番号 + 1, *画素, &期待, [実測[0], 実測[1], 実測[2]]);
     }

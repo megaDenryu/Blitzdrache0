@@ -7,7 +7,7 @@
 pub(in crate::world_execution) struct エンティティID(u32);
 
 impl エンティティID {
-    pub(in crate::world_execution) const fn 生成する(番号: u32) -> Self {
+    pub(in crate::world_execution) const fn new(番号: u32) -> Self {
         Self(番号)
     }
 }

@@ -23,7 +23,7 @@ impl 固定経路起動設定 {
         }
     }
 
-    pub(crate) fn 経路を作る(self) -> Result<固定経路, blitz_engine::固定経路エラー> {
+    pub(crate) fn try_into固定経路(self) -> Result<固定経路, blitz_engine::固定経路エラー> {
         固定経路::生成する(
             経路端点を組み立てる(self.始点東メートル, self.始点南メートル),
             経路端点を組み立てる(self.終点東メートル, self.終点南メートル),

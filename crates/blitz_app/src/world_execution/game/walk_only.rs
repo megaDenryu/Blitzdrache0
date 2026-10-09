@@ -26,7 +26,7 @@ pub(in crate::world_execution) struct 歩くだけの配線 {
 }
 
 impl 歩くだけの配線 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             状態: 歩くだけのゲームの状態::開始時の状態を作る(大域ワールド位置::原点(), キツネが読込時に向いている方位角()),
             胴体の移動: 胴体の移動::初版の値で生成する(),

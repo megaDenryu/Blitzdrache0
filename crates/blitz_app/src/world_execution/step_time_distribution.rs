@@ -33,7 +33,7 @@ pub(crate) enum 刻みの所要時間の要約 {
 }
 
 impl 刻みの所要時間の分布 {
-    pub(super) fn まだ刻んでいない分布を作る() -> Self {
+    pub(super) fn empty() -> Self {
         Self {
             度数: vec![0; 区分の数],
             回数: 0,

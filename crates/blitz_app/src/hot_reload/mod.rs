@@ -32,7 +32,7 @@ pub(crate) struct ホットリローダー {
 }
 
 impl ホットリローダー {
-    pub(crate) fn 生成する(入口ファイル: &監視するシェーダーの入口ファイル) -> Self {
+    pub(crate) fn new(入口ファイル: &監視するシェーダーの入口ファイル) -> Self {
         Self {
             シェーダー監視: shader_watch::シェーダー監視状態を構築する(入口ファイル),
             アセット監視: None,

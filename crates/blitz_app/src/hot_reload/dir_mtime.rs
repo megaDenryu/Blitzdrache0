@@ -22,11 +22,11 @@ pub(super) fn 最新更新時刻を取得する(ディレクトリ: &絶対デ�
             ディレクトリの中の項目::ファイル(_) | ディレクトリの中の項目::ディレクトリ(_) => None,
         })
         .collect();
-    最大値を求める(&時刻一覧)
+    calc最大値(&時刻一覧)
 }
 
 /// 時刻一覧から最大値を求める純粋ロジック(単体テスト対象)。
-pub(super) fn 最大値を求める(時刻一覧: &[SystemTime]) -> Option<SystemTime> {
+pub(super) fn calc最大値(時刻一覧: &[SystemTime]) -> Option<SystemTime> {
     時刻一覧.iter().copied().max()
 }
 
@@ -38,7 +38,7 @@ mod tests {
 
     #[test]
     fn 空なら未設定を返す() {
-        assert!(最大値を求める(&[]).is_none());
+        assert!(calc最大値(&[]).is_none());
     }
 
     #[test]
@@ -46,7 +46,7 @@ mod tests {
         let 基準 = SystemTime::UNIX_EPOCH;
         let 古い = 基準 + Duration::from_secs(10);
         let 新しい = 基準 + Duration::from_secs(20);
-        let 結果 = 最大値を求める(&[古い, 新しい, 基準]).unwrap();
+        let 結果 = calc最大値(&[古い, 新しい, 基準]).unwrap();
         assert_eq!(結果, 新しい);
     }
 
@@ -55,6 +55,6 @@ mod tests {
         let 基準 = SystemTime::UNIX_EPOCH;
         let a = 基準 + Duration::from_secs(5);
         let b = 基準 + Duration::from_secs(1);
-        assert_eq!(最大値を求める(&[a, b]), 最大値を求める(&[b, a]));
+        assert_eq!(calc最大値(&[a, b]), calc最大値(&[b, a]));
     }
 }

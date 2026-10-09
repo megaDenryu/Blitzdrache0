@@ -32,10 +32,10 @@ pub(crate) struct 画面へ重ねるUI {
 
 impl 画面へ重ねるUI {
     // 日本語のフォントを表示の据え付けのeguiへ足す。eguiとwinitの統合は表示の据え付けが持つ。
-    pub(crate) fn 生成する(コンテキスト: &egui::Context, 開発パネルの初期表示: bool) -> Self {
+    pub(crate) fn new(コンテキスト: &egui::Context, 開発パネルの初期表示: bool) -> Self {
         font_setup::日本語フォントを追加する(コンテキスト);
         Self {
-            フレーム時間: フレーム時間計測::生成する(),
+            フレーム時間: フレーム時間計測::new(),
             開発パネルを表示するか: 開発パネルの初期表示,
         }
     }

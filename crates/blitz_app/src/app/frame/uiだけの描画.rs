@@ -15,7 +15,7 @@ use crate::smoke::UIだけの描画の読み戻し;
 
 impl アプリ {
     pub(super) fn この描画でuiだけを描く(&mut self, 読み戻し: UIだけの描画の読み戻し) -> Result<(), 起動エラー> {
-        let Some(ui描画) = self.ui描画データを組み立てる(self.世界実行.この描画の描画供給を作る())? else {
+        let Some(ui描画) = self.ui描画データを組み立てる(self.世界実行.to描画供給())? else {
             return Err(起動エラー::ピクセル判定失敗("UIだけを描く描画機会でUIの描画データが無い。開発パネルを出す起動(--dev-ui)で走らせる".to_string()));
         };
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる();

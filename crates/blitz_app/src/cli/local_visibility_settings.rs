@@ -65,7 +65,7 @@ pub(in crate::cli) fn 固定の引数を処理する(引数: &mut Iter<String>) 
 ///
 /// 走査の途中でなくここで確かめるのは、指定の順序に依らず判定するためである。片方を見た時点で落とすと、
 /// 先に来たほうだけが検査され、順序を入れ替えた起動が通ってしまう。
-pub(in crate::cli) fn 検収とフレームダンプの排他を確かめる(形: Option<合成深度の形>, ダンプ: &super::フレームダンプ指定) -> Result<(), 起動引数エラー> {
+pub(in crate::cli) fn check検収とフレームダンプの排他(形: Option<合成深度の形>, ダンプ: &super::フレームダンプ指定) -> Result<(), 起動引数エラー> {
     let Some(形) = 形 else { return Ok(()) };
     if !ダンプ.書き出すか() {
         return Ok(());

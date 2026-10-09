@@ -7,10 +7,10 @@ use crate::app::scene_load::起動時シーンの束ID;
 use crate::world_execution::entity_id::エンティティID;
 use crate::world_execution::entity_ledger::{ゲーム状態の台帳, 動く個体の描画先};
 
-pub(super) const プレイヤーのエンティティID: エンティティID = エンティティID::生成する(0);
+pub(super) const プレイヤーのエンティティID: エンティティID = エンティティID::new(0);
 
 pub(super) fn 原点のキツネを登録した台帳を作る() -> ゲーム状態の台帳 {
-    let mut 台帳 = ゲーム状態の台帳::動く個体を1体も持たない台帳を作る();
+    let mut 台帳 = ゲーム状態の台帳::empty();
     台帳.動く個体を登録する(
         プレイヤーのエンティティID,
         動く個体の描画先 {

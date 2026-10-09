@@ -6,7 +6,7 @@ use crate::cli::{起動モード, 起動設定};
 
 impl スモーク実行 {
     /// `--frames`で起動したときだけスモーク実行を組む。ほかのモードは自己操作も画素判定も持たないため`None`を返す。
-    pub(crate) fn 起動設定から作る(起動設定: &起動設定) -> Option<Self> {
+    pub(crate) fn try_from起動設定(起動設定: &起動設定) -> Option<Self> {
         let 起動モード::スモーク実行 { 描画機会の数 } = 起動設定.モード else {
             return None;
         };

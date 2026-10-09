@@ -41,7 +41,7 @@ pub(crate) struct フレームダンプの書き出し先 {
 
 impl フレームダンプの書き出し先 {
     /// 起動引数の基準名から作る。
-    pub(crate) fn 起動引数から作る(基準名: &str) -> Result<Self, ルートの生成Error> {
+    pub(crate) fn try_from起動引数(基準名: &str) -> Result<Self, ルートの生成Error> {
         let 基準 = 絶対ファイルパス::try_from起動引数(基準名)?;
         Ok(Self {
             パス: フレームダンプのパス::ルートから組み立てる(基準.入っているディレクトリ()),

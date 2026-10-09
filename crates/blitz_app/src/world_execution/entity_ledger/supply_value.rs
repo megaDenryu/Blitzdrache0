@@ -16,7 +16,7 @@ pub(super) struct 動く個体の大域の位置と向き {
 }
 
 impl 動く個体の大域の位置と向き {
-    pub(in crate::world_execution) fn 生成する(大域位置: 大域ワールド位置, 読込時の向きから回す角: 読込時の向きから天頂軸まわりに回す角) -> Self {
+    pub(in crate::world_execution) fn new(大域位置: 大域ワールド位置, 読込時の向きから回す角: 読込時の向きから天頂軸まわりに回す角) -> Self {
         Self {
             大域位置, 読込時の向きから回す角
         }

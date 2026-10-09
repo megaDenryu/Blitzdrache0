@@ -12,7 +12,7 @@ use blitz_render::HDR読み戻し画像;
 const 初期値: u64 = 0xcbf2_9ce4_8422_2325;
 const 乗数: u64 = 0x0000_0100_0000_01b3;
 
-pub(super) fn 求める(画像: &HDR読み戻し画像) -> u64 {
+pub(super) fn calc指紋(画像: &HDR読み戻し画像) -> u64 {
     let mut 値 = 初期値;
     for 成分 in 画像.成分列() {
         for バイト in 成分.to_bits().to_le_bytes() {

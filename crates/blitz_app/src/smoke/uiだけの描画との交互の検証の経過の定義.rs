@@ -10,7 +10,7 @@ pub(crate) struct UIだけの描画との交互の検証の経過 {
 }
 
 impl UIだけの描画との交互の検証の経過 {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self { 合格した判定: Vec::new() }
     }
 
@@ -20,7 +20,7 @@ impl UIだけの描画との交互の検証の経過 {
     }
 
     /// 計画の判定がすべて、計画の順に1回ずつ合格したか。
-    pub(crate) fn 計画の判定がすべて合格したかを確かめる(&self) -> Result<(), 起動エラー> {
+    pub(crate) fn check計画の判定がすべて合格した(&self) -> Result<(), 起動エラー> {
         let 計画の判定: Vec<UIだけの描画との交互の動作> = uiだけの描画との交互の計画::計画の判定の並び().collect();
         if self.合格した判定 != 計画の判定 {
             return Err(起動エラー::ピクセル判定失敗(format!(
