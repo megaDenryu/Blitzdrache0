@@ -5,7 +5,7 @@ use std::{error::Error, fmt, io};
 use blitz_file::{ルートを作れない理由, 絶対ディレクトリパス};
 
 #[derive(Debug)]
-pub(crate) enum シェーダービルドエラー {
+pub(crate) enum シェーダーのビルドError {
     シェーダーの置き場を取得できない(ルートを作れない理由),
     リポジトリのルートが無い(絶対ディレクトリパス),
     出力先を取得できない(ルートを作れない理由),
@@ -15,7 +15,7 @@ pub(crate) enum シェーダービルドエラー {
     エントリをコンパイルできない { エントリ名: &'static str, 標準エラー出力: String },
 }
 
-impl fmt::Display for シェーダービルドエラー {
+impl fmt::Display for シェーダーのビルドError {
     fn fmt(&self, 表示先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::シェーダーの置き場を取得できない(誤り) => write!(表示先, "CARGO_MANIFEST_DIR環境変数からこのクレートのディレクトリを作れない: {誤り}"),
@@ -29,7 +29,7 @@ impl fmt::Display for シェーダービルドエラー {
     }
 }
 
-impl Error for シェーダービルドエラー {
+impl Error for シェーダーのビルドError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
             Self::シェーダーの置き場を取得できない(誤り) | Self::出力先を取得できない(誤り) => Some(誤り),

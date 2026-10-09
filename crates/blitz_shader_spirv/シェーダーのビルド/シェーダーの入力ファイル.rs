@@ -7,7 +7,7 @@ use blitz_file::絶対ファイルパス;
 pub(super) struct シェーダーの入力ファイル(絶対ファイルパス);
 
 impl シェーダーの入力ファイル {
-    pub(super) fn 生成する(ファイル: 絶対ファイルパス) -> Self {
+    pub(super) fn new(ファイル: 絶対ファイルパス) -> Self {
         Self(ファイル)
     }
 
