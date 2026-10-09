@@ -29,7 +29,7 @@ pub struct 状態遷移失敗結果<状態: MModelState, 失敗: std::error::Err
 
 impl<状態: MModelState, 失敗: std::error::Error> 状態遷移失敗結果<状態, 失敗> {
     /// 状態遷移が受け取った状態と、有効な次の状態を構築できなかった理由から失敗結果を作る。
-    pub fn 生成する(元の状態: 状態, 失敗の理由: 失敗) -> Self {
+    pub fn new(元の状態: 状態, 失敗の理由: 失敗) -> Self {
         Self { 元の状態, 失敗の理由 }
     }
 

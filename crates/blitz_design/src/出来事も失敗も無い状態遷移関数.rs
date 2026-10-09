@@ -17,7 +17,7 @@ pub struct Mコマンドで決まる状態遷移関数<状態: MModelState, コ�
 
 impl<状態: MModelState, コマンド: MStateMachineCommandInput> Mコマンドで決まる状態遷移関数<状態, コマンド> {
     /// 関数をコマンドで決まる状態遷移の役割で包む。
-    pub const fn 生成する(関数: fn(状態, &コマンド) -> 状態) -> Self {
+    pub const fn new(関数: fn(状態, &コマンド) -> 状態) -> Self {
         Self(関数)
     }
 
@@ -33,7 +33,7 @@ pub struct M読むだけの入力で決まる状態遷移関数<状態: MModelSt
 
 impl<状態: MModelState, 規則: MStateMachineReadOnlyInput> M読むだけの入力で決まる状態遷移関数<状態, 規則> {
     /// 関数を読むだけの入力で決まる状態遷移の役割で包む。
-    pub const fn 生成する(関数: fn(状態, &規則) -> 状態) -> Self {
+    pub const fn new(関数: fn(状態, &規則) -> 状態) -> Self {
         Self(関数)
     }
 
@@ -49,7 +49,7 @@ pub struct M読むだけの入力とParameterで決まる状態遷移関数<状�
 
 impl<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter> M読むだけの入力とParameterで決まる状態遷移関数<状態, 規則, パラメータ> {
     /// 関数を読むだけの入力とParameterで決まる状態遷移の役割で包む。
-    pub const fn 生成する(関数: fn(状態, &規則, パラメータ) -> 状態) -> Self {
+    pub const fn new(関数: fn(状態, &規則, パラメータ) -> 状態) -> Self {
         Self(関数)
     }
 

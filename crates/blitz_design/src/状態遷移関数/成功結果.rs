@@ -13,7 +13,7 @@ pub struct 状態遷移成功結果<状態: MModelState, イベント: MModelEve
 
 impl<状態: MModelState, イベント: MModelEvent, 一覧: AsRef<[イベント]>> 状態遷移成功結果<状態, イベント, 一覧> {
     /// 状態遷移した後の状態と、その状態遷移で成立した事実の一覧から成功結果を作る。
-    pub fn 生成する(次の状態: 状態, 出来事一覧: 一覧) -> Self {
+    pub fn new(次の状態: 状態, 出来事一覧: 一覧) -> Self {
         Self {
             次の状態,
             出来事一覧,
