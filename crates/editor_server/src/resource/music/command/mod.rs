@@ -18,7 +18,7 @@ mod track_ops;
 
 use serde::{Deserialize, Serialize};
 
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 use reference_resolution::コマンドの指し先の解決係;
 
 pub use note_ops::{パターンの打点を全部消す, 打点を消す, 打点を置く, 範囲の打点を消す, 音を伸ばす};
@@ -63,7 +63,7 @@ pub enum 楽曲編集コマンド {
 impl 楽曲編集コマンド {
     /// このコマンドが対象の楽曲に対して成り立つかを確かめる。**楽曲は変えない。**
     /// 指し先が実在するかと値が範囲に収まるかだけを見る。
-    pub fn 検証する(&self, 対象の楽曲: &crate::resource::楽曲) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self, 対象の楽曲: &crate::resource::楽曲) -> Result<(), 資源の確認Error> {
         let 解決係 = コマンドの指し先の解決係::楽曲を借りて生成する(対象の楽曲);
         match self {
             Self::打点を置く(コマンド) => コマンド.検証する(&解決係),

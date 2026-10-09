@@ -4,7 +4,7 @@
 //! 1辺の頂点数は`世界の区画割り::チャンク格子の頂点数()`が導く値と、経路の側で突き合わせる。
 
 use super::square_byte_grid::正方形バイト格子;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 
 const 一頂点あたりバイト数: u32 = 4;
 
@@ -12,7 +12,7 @@ const 一頂点あたりバイト数: u32 = 4;
 pub struct チャンクの高さ編集(正方形バイト格子);
 
 impl チャンクの高さ編集 {
-    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源検証エラー> {
+    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
         正方形バイト格子::生成する(一辺の頂点数, 一頂点あたりバイト数, バイト列).map(Self)
     }
 

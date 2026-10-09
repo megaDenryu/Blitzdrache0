@@ -5,7 +5,7 @@
 use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
 use crate::{
-    resource::{チャンク座標, チャンク構造, 建物外形カタログ, 見下ろし図の下書き, 資源検証エラー},
+    resource::{チャンク座標, チャンク構造, 建物外形カタログ, 見下ろし図の下書き, 資源の確認Error},
     server_state::サーバー状態,
     storage::プロジェクト保管庫,
     storage::保存要求エラー,
@@ -26,7 +26,7 @@ fn データを検証して保存する(状態: &サーバー状態, カタロ�
     let データ: チャンク構造 = serde_json::from_slice(本文)?;
     for 建物 in &データ.建物一覧 {
         if !カタログ.建物定義を含む(&建物.建物定義ID) {
-            return Err(資源検証エラー::参照先が存在しない {
+            return Err(資源の確認Error::参照先が存在しない {
                 フィールド名: "建物の配置.建物定義ID",
                 値: 建物.建物定義ID.to_string(),
             }

@@ -13,7 +13,7 @@ use crate::resource::position::位置3次元;
 const 家屋の移行先ID: &str = "frame_house_one_bay";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-pub(super) enum 旧版の建物種別 {
+pub(super) enum 旧版の建物Kind {
     家屋,
     塔,
     宝箱,
@@ -22,7 +22,7 @@ pub(super) enum 旧版の建物種別 {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub(super) struct 種別を持つ旧版の建物配置 {
     識別子: String,
-    種別: 旧版の建物種別,
+    種別: 旧版の建物Kind,
     位置: 位置3次元,
     向きラジアン: f64,
     基礎半径メートル: f64,
@@ -36,8 +36,8 @@ impl 種別を持つ旧版の建物配置 {
             旧種別: format!("{:?}", self.種別),
         };
         let 移行先の建物定義 = match self.種別 {
-            旧版の建物種別::家屋 => 建物定義ID::生成する(家屋の移行先ID).map_err(|_| 対応する建物定義が無い())?,
-            旧版の建物種別::塔 | 旧版の建物種別::宝箱 => return Err(対応する建物定義が無い()),
+            旧版の建物Kind::家屋 => 建物定義ID::生成する(家屋の移行先ID).map_err(|_| 対応する建物定義が無い())?,
+            旧版の建物Kind::塔 | 旧版の建物Kind::宝箱 => return Err(対応する建物定義が無い()),
         };
         Ok(建物の配置 {
             識別子: self.識別子,

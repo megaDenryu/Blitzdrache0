@@ -16,7 +16,7 @@ mod world_name;
 
 pub use command::ソースアセット書き出しコマンド;
 pub use destination::世界ソース出力先;
-pub use error::書き出しエラー;
+pub use error::書き出しError;
 pub use one_building::一棟だけの検証世界を書き出すコマンド;
 pub use result::書き出し結果;
 pub use world_name::出力世界名;

@@ -11,7 +11,7 @@
 use blitz_file::絶対ファイルパス;
 
 use super::destination::世界ソース出力先;
-use super::error::書き出しエラー;
+use super::error::書き出しError;
 use crate::resource::チャンク座標;
 
 /// チャンクの素材のファイル名とは、チャンク1件の書き出しが作る3つのファイルと、目録がそのチャンクを指すアセットの名前の組のことである。
@@ -24,7 +24,7 @@ pub(super) struct チャンクの素材のファイル名 {
 
 impl チャンクの素材のファイル名 {
     /// 書き出し先の世界のソースのパスの宣言の雛形へ、座標から作った名前を入れる。名前がファイル名の規則を破れば失敗にする。
-    pub(super) fn 生成する(出力先: &世界ソース出力先, 座標: チャンク座標) -> Result<Self, 書き出しエラー> {
+    pub(super) fn 生成する(出力先: &世界ソース出力先, 座標: チャンク座標) -> Result<Self, 書き出しError> {
         let 宣言 = 出力先.世界のソースのパス();
         let アセットの名前 = format!("editor_terrain_x{}_z{}", 座標.x, 座標.z);
         Ok(Self {

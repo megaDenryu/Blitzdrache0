@@ -25,7 +25,7 @@ pub use road_collection_ops::{道路を削除する, 道路を追加する};
 pub use road_point_ops::{道路点を削除する, 道路点を挿入する, 道路点を移動する, 道路点を追加する};
 pub use road_target::道路対象;
 pub use scatter_settings_change::散布設定を変更する;
-pub use sculpt_stroke::{造成筆致, 造成筆致種別};
+pub use sculpt_stroke::{造成筆致, 造成筆致Kind};
 pub use terrain_bake_ops::{建物基礎を平坦化する, 急勾配を岩肌へベイクする, 道路に合わせて切土盛土する, 道路下を泥へベイクする};
 
 /// 編集コマンドとは、人間の画面操作とAIのブラウザなしの操作の両方が同じ形で積む、

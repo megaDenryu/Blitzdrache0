@@ -9,7 +9,7 @@ use axum::{
 };
 
 use crate::failure_response::失敗応答を組み立てる;
-use crate::resource::資源検証エラー;
+use crate::resource::資源の確認Error;
 
 #[derive(Debug, thiserror::Error)]
 pub enum 建物の格子の保存エラー {
@@ -17,7 +17,7 @@ pub enum 建物の格子の保存エラー {
     Json解釈に失敗(#[from] serde_json::Error),
 
     #[error("受け取った内容が型契約の不変条件を満たさない: {0}")]
-    検証に失敗(#[from] 資源検証エラー),
+    検証に失敗(#[from] 資源の確認Error),
 
     #[error("経路が指す建物定義ID{経路の識別子}と、本文が名乗る{本文の識別子}が食い違う")]
     経路と本文の識別子が食い違う { 経路の識別子: String, 本文の識別子: String },

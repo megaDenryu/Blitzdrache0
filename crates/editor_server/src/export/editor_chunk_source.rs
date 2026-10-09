@@ -8,7 +8,7 @@ use serde::Serialize;
 
 use self::placement::建物配置ソース;
 use self::scatter::散布の群ソース;
-use super::error::書き出しエラー;
+use super::error::書き出しError;
 use blitz_asset_compiler::建物の格子ソース;
 
 use crate::resource::{建物の配置, 建物外形カタログ, 散布の個体};
@@ -44,7 +44,7 @@ impl エディターチャンクソース {
         散布の個体一覧: Vec<散布の個体>,
         チャンク一辺メートル: f32,
         カタログ: &建物外形カタログ,
-    ) -> Result<Self, 書き出しエラー> {
+    ) -> Result<Self, 書き出しError> {
         let チャンク一辺 = f64::from(チャンク一辺メートル);
         let 建物配置一覧 = 建物一覧.into_iter().map(|建物| 建物配置ソース::エディター座標から変換する(建物, チャンク一辺, カタログ)).collect::<Result<Vec<_>, _>>()?;
         Ok(Self {
@@ -57,7 +57,7 @@ impl エディターチャンクソース {
         })
     }
 
-    pub(super) fn 整形済みjsonを作る(&self) -> Result<Vec<u8>, 書き出しエラー> {
+    pub(super) fn 整形済みjsonを作る(&self) -> Result<Vec<u8>, 書き出しError> {
         let mut バイト列 = serde_json::to_vec_pretty(self)?;
         バイト列.push(b'\n');
         Ok(バイト列)

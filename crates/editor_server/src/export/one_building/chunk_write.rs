@@ -11,7 +11,7 @@ use blitz_engine::アセットID;
 use super::super::chunk_asset_file_names::チャンクの素材のファイル名;
 use super::super::chunk_directory_text::{目録本文を組み立てる, 目録項目};
 use super::super::editor_chunk_source::エディターチャンクソース;
-use super::super::error::書き出しエラー;
+use super::super::error::書き出しError;
 use super::command::一棟だけの検証世界を書き出すコマンド;
 use super::flat_ground::平らな地面;
 use crate::resource::{位置3次元, 建物の配置, 建物定義ID};
@@ -23,7 +23,7 @@ impl 一棟だけの検証世界を書き出すコマンド {
     /// 版付きチャンクソースと目録を書き、書いた枚数を返す。
     pub(super) fn チャンクと目録を書き出す(
         &self, 地面: &平らな地面, 素材のファイル名: &チャンクの素材のファイル名, 建物定義の識別子: &建物定義ID, 格子ソース: 建物の格子ソース
-    ) -> Result<usize, 書き出しエラー> {
+    ) -> Result<usize, 書き出しError> {
         let ソース = エディターチャンクソース::組み立てる(
             素材のファイル名.高さ格子().名前の表記(),
             素材のファイル名.地表材質の重み格子().名前の表記(),
@@ -52,7 +52,7 @@ fn チャンクの中央へ据える配置(建物定義の識別子: 建物定�
     }
 }
 
-fn 目録の本文を組み立てる(地面: &平らな地面, 素材のファイル名: &チャンクの素材のファイル名) -> Result<String, 書き出しエラー> {
+fn 目録の本文を組み立てる(地面: &平らな地面, 素材のファイル名: &チャンクの素材のファイル名) -> Result<String, 書き出しError> {
     let 項目 = 目録項目 {
         x: 0,
         z: 0,

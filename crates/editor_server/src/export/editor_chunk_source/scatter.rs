@@ -8,7 +8,7 @@
 use blitz_asset_compiler::植生定義ID;
 use serde::Serialize;
 
-use super::super::error::書き出しエラー;
+use super::super::error::書き出しError;
 use super::super::numeric_conversion::単精度へ狭める;
 use super::coordinates::エディターのチャンク中心座標;
 use crate::resource::散布の個体;
@@ -40,12 +40,12 @@ struct 散布の個体ソース {
 impl 散布の群ソース {
     /// 個体を1件も持たないチャンクは群を1つも作らない。空の群を書くと、焼く側が原型のglTFを開く先が
     /// 個体0件の群になり、素材の依存だけが増える。
-    pub(super) fn エディターの個体一覧から組み立てる(個体一覧: Vec<散布の個体>, チャンク一辺: f64) -> Result<Vec<Self>, 書き出しエラー> {
+    pub(super) fn エディターの個体一覧から組み立てる(個体一覧: Vec<散布の個体>, チャンク一辺: f64) -> Result<Vec<Self>, 書き出しError> {
         if 個体一覧.is_empty() {
             return Ok(Vec::new());
         }
         if 個体一覧.len() > チャンクあたりの散布の個体数の上限 {
-            return Err(書き出しエラー::散布の個体数が上限を越えている {
+            return Err(書き出しError::散布の個体数が上限を越えている {
                 件数: 個体一覧.len(),
                 上限: チャンクあたりの散布の個体数の上限,
             });
@@ -67,7 +67,7 @@ fn 初版の植生定義の識別子() -> 植生定義ID {
 }
 
 impl 散布の個体ソース {
-    fn エディター座標から変換する(個体: 散布の個体, チャンク一辺: f64) -> Result<Self, 書き出しエラー> {
+    fn エディター座標から変換する(個体: 散布の個体, チャンク一辺: f64) -> Result<Self, 書き出しError> {
         let 中心座標 = エディターのチャンク中心座標::生成する(個体.チャンク中心からの東メートル, 個体.チャンク中心からの南メートル, チャンク一辺)?;
         let 実行時座標 = 中心座標.実行時のチャンク内座標へ変換する(チャンク一辺)?;
         Ok(Self {

@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::reference_resolution::コマンドの指し先の解決係;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 use crate::resource::コード進行;
 
 /// 独自の進行を保存するとは、同じ名前の進行があれば置き換え、無ければ足す操作コマンドのことである。
@@ -24,14 +24,14 @@ pub struct 独自の進行を削除する {
 }
 
 impl 独自の進行を保存する {
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         self.進行.検証する()
     }
 }
 
 impl 独自の進行を削除する {
     /// 実在しない名前の削除を拒むのは、消したつもりの進行が残っていることに送り手が気づけないためである。
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.独自の進行が実在することを確かめる(&self.名前)
     }
 }

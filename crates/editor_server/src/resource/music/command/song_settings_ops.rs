@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use crate::resource::music::value_range::{テンポの上限, テンポの下限};
 use crate::resource::numeric_check::整数が範囲内であることを確かめる;
 use crate::resource::text_check::文字列が空でないことを確かめる;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 use crate::resource::ミキサー設定;
 
 /// テンポを変えるとは、楽曲の速さ(1分あたりの拍の数)を新しい値へ差し替える操作コマンドのことである。
@@ -34,19 +34,19 @@ pub struct 楽曲の表示名を変える {
 }
 
 impl テンポを変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         整数が範囲内であることを確かめる("楽曲編集コマンド.新しいテンポ", i64::from(self.新しいテンポ), i64::from(テンポの下限), i64::from(テンポの上限))
     }
 }
 
 impl ミキサー設定を変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         self.新しいミキサー設定.検証する()
     }
 }
 
 impl 楽曲の表示名を変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         文字列が空でないことを確かめる("楽曲編集コマンド.新しい表示名", &self.新しい表示名)
     }
 }

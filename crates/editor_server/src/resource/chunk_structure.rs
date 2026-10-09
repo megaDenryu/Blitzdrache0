@@ -15,7 +15,7 @@ use super::chunk_road::チャンクの道路;
 use super::plan_view_draft::見下ろし図の下書き;
 use super::scatter_settings::散布の設定;
 use super::scattered_individual::散布の個体;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// チャンク構造とは、1チャンクの道路一覧・建物一覧・散布の設定・散布の個体一覧・見下ろし図の下書きをまとめた、
 /// `チャンク/{x}/{z}/構造`のJSON1本ぶんの内容のことである。道路は分岐するため、
@@ -31,7 +31,7 @@ pub struct チャンク構造 {
 }
 
 impl チャンク構造 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         for 道路 in &self.道路一覧 {
             道路.検証する()?;
         }

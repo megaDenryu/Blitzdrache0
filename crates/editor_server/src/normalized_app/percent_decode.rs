@@ -12,7 +12,7 @@
 /// 経路符号を解く際の拒否理由とは、届いた経路のパーセント符号を解く工程が
 /// 要求を拒んだ理由のことである。
 #[derive(thiserror::Error, Debug, Clone, PartialEq, Eq)]
-pub(super) enum 経路符号を解く際の拒否理由 {
+pub(super) enum 経路符号の変換Error {
     #[error("経路「{0}」のパーセント符号が壊れている")]
     パーセント符号が壊れている(String),
     #[error("経路「{0}」が符号化された経路区切り（%2Fまたは%5C）を含む")]
@@ -22,7 +22,7 @@ pub(super) enum 経路符号を解く際の拒否理由 {
 }
 
 /// 経路（問い合わせを含まない部分）のパーセント符号を解く。
-pub(super) fn 経路の符号を解く(生の経路: &str) -> Result<String, 経路符号を解く際の拒否理由> {
+pub(super) fn 経路の符号を解く(生の経路: &str) -> Result<String, 経路符号の変換Error> {
     let バイト列 = 生の経路.as_bytes();
     let mut 出力バイト列 = Vec::with_capacity(バイト列.len());
     let mut 位置 = 0;
@@ -37,15 +37,15 @@ pub(super) fn 経路の符号を解く(生の経路: &str) -> Result<String, 経
             位置 += 1;
         }
     }
-    String::from_utf8(出力バイト列).map_err(|_| 経路符号を解く際の拒否理由::符号を解いた結果が不正なUtf8(生の経路.to_string()))
+    String::from_utf8(出力バイト列).map_err(|_| 経路符号の変換Error::符号を解いた結果が不正なUtf8(生の経路.to_string()))
 }
 
-fn 十六進二桁を読む(バイト列: &[u8], パーセント位置: usize, 生の経路: &str) -> Result<u8, 経路符号を解く際の拒否理由> {
+fn 十六進二桁を読む(バイト列: &[u8], パーセント位置: usize, 生の経路: &str) -> Result<u8, 経路符号の変換Error> {
     let 上位桁 = バイト列.get(パーセント位置 + 1).copied().and_then(十六進一桁を数値へ変換する);
     let 下位桁 = バイト列.get(パーセント位置 + 2).copied().and_then(十六進一桁を数値へ変換する);
     match (上位桁, 下位桁) {
         (Some(上位), Some(下位)) => Ok(上位 * 16 + 下位),
-        _ => Err(経路符号を解く際の拒否理由::パーセント符号が壊れている(生の経路.to_string())),
+        _ => Err(経路符号の変換Error::パーセント符号が壊れている(生の経路.to_string())),
     }
 }
 
@@ -58,9 +58,9 @@ fn 十六進一桁を数値へ変換する(桁: u8) -> Option<u8> {
     }
 }
 
-fn 拒否すべき区切り符号か確かめる(符号値: u8, 生の経路: &str) -> Result<(), 経路符号を解く際の拒否理由> {
+fn 拒否すべき区切り符号か確かめる(符号値: u8, 生の経路: &str) -> Result<(), 経路符号の変換Error> {
     if 符号値 == b'/' || 符号値 == b'\\' {
-        return Err(経路符号を解く際の拒否理由::符号化された経路区切りを含む(生の経路.to_string()));
+        return Err(経路符号の変換Error::符号化された経路区切りを含む(生の経路.to_string()));
     }
     Ok(())
 }

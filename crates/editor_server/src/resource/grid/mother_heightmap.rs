@@ -3,7 +3,7 @@
 //! `GET|PUT /api/大域世界/高さ格子`でoctet-streamとして別口に読み書きする。
 
 use super::square_byte_grid::正方形バイト格子;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 
 const 一頂点あたりバイト数: u32 = 4;
 
@@ -12,7 +12,7 @@ const 一頂点あたりバイト数: u32 = 4;
 pub struct マザーハイトマップ(正方形バイト格子);
 
 impl マザーハイトマップ {
-    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源検証エラー> {
+    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
         正方形バイト格子::生成する(一辺の頂点数, 一頂点あたりバイト数, バイト列).map(Self)
     }
 

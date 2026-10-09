@@ -40,7 +40,7 @@ impl 一時プロジェクト {
         static 使った識別子: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
         assert!(使った識別子.lock().unwrap().insert(識別子.to_string()), "一時プロジェクトの識別子{識別子}を2箇所が使っている。試験の実行ファイルの中で1つに定める");
         let 並び = 一時ディレクトリの中の試験の置き場::ルートから組み立てる(絶対ディレクトリパス::osの一時ディレクトリ().unwrap());
-        let 名前 = ディレクトリ名::確かめて作る(format!("{識別子}_{}", std::process::id())).unwrap();
+        let 名前 = ディレクトリ名::try_new(format!("{識別子}_{}", std::process::id())).unwrap();
         let ルート = 並び.一時プロジェクトの親().このディレクトリ().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前));
         ルート.中身ごと消す().unwrap();
         let 一時プロジェクト = Self { ルート };

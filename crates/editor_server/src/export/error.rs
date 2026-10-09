@@ -3,7 +3,7 @@
 
 /// 書き出しエラーとは、`ソースアセット書き出しコマンド::実行する`が返しうる失敗の区別のことである。
 #[derive(thiserror::Error, Debug)]
-pub enum 書き出しエラー {
+pub enum 書き出しError {
     #[error("出力先の世界名が不正である: {0}")]
     世界名が不正(String),
 
@@ -11,7 +11,7 @@ pub enum 書き出しエラー {
     大域世界が未保存,
 
     #[error("区画割りからの寸法の導出に失敗した: {0}")]
-    区画割りの導出に失敗(#[from] crate::resource::資源検証エラー),
+    区画割りの導出に失敗(#[from] crate::resource::資源の確認Error),
 
     #[error("高さ格子の諸元または切り出しの計算に失敗した: {0}")]
     高さ格子処理に失敗(#[from] blitz_asset_compiler::高さ格子エラー),

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use super::numeric_check::有限であることを確かめる;
 use super::plane_position::平面の位置;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 等高線とは、見下ろし図に描く、1つの高さを持つ折れ線のことである。開いていても閉じていてもよく、
 /// 頂点1つだけの等高線は丘の頂を1点で拘束するために使う。
@@ -18,10 +18,10 @@ pub struct 等高線 {
 }
 
 impl 等高線 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         有限であることを確かめる("等高線.高さメートル", self.高さメートル)?;
         if self.頂点列.is_empty() {
-            return Err(資源検証エラー::最小件数を下回る {
+            return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "等高線.頂点列", 値: 0
             });
         }

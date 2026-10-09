@@ -6,8 +6,8 @@
 use serde::{Deserialize, Serialize};
 
 use super::super::numeric_check::整数が範囲内であることを確かめる;
-use super::super::validation_error::資源検証エラー;
-use super::instrument::{打楽器の種類, 楽器, 楽器の音の種類};
+use super::super::validation_error::資源の確認Error;
+use super::instrument::{打楽器Kind, 楽器, 楽器の音Kind};
 use super::value_range::{音高番号の上限, 音高番号の下限};
 
 /// 音の並びとは、トラック1本の格子の行が上から順に何の音を受け持つかの一覧のことである。
@@ -16,7 +16,7 @@ use super::value_range::{音高番号の上限, 音高番号の下限};
 #[serde(tag = "種類", content = "値")]
 pub enum 音の並び {
     音高の行一覧(Vec<u8>),
-    打楽器の行一覧(Vec<打楽器の種類>),
+    打楽器の行一覧(Vec<打楽器Kind>),
 }
 
 impl 音の並び {
@@ -27,10 +27,10 @@ impl 音の並び {
         }
     }
 
-    pub(super) fn 音の種類を得る(&self) -> 楽器の音の種類 {
+    pub(super) fn 音の種類を得る(&self) -> 楽器の音Kind {
         match self {
-            音の並び::音高の行一覧(_) => 楽器の音の種類::音高,
-            音の並び::打楽器の行一覧(_) => 楽器の音の種類::打楽器,
+            音の並び::音高の行一覧(_) => 楽器の音Kind::音高,
+            音の並び::打楽器の行一覧(_) => 楽器の音Kind::打楽器,
         }
     }
 
@@ -43,9 +43,9 @@ impl 音の並び {
     /// 行が1本以上あることと、音高番号が0から127の外へ出ていないことを確かめる。
     /// 行が0本のトラックを拒むのは、打ち込む場所が無いうえに、格子の行数との一致検査が自明に通ってしまうためである。
     /// 打楽器の行は種類が選択肢で閉じているため範囲を持たない。
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         if self.行数() == 0 {
-            return Err(資源検証エラー::最小件数を下回る {
+            return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "トラック定義.音の並び", 値: 0
             });
         }

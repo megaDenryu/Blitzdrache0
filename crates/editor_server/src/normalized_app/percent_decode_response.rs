@@ -9,9 +9,9 @@ use axum::{
 
 use crate::failure_response::失敗応答を組み立てる;
 
-use super::percent_decode::経路符号を解く際の拒否理由;
+use super::percent_decode::経路符号の変換Error;
 
-impl IntoResponse for 経路符号を解く際の拒否理由 {
+impl IntoResponse for 経路符号の変換Error {
     fn into_response(self) -> Response {
         失敗応答を組み立てる(StatusCode::BAD_REQUEST, "経路符号エラー", self.to_string())
     }

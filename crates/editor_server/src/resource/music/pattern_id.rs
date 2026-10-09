@@ -5,17 +5,17 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
-use super::super::validation_error::資源検証エラー;
+use super::super::validation_error::資源の確認Error;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[serde(transparent)]
 pub struct パターンID(String);
 
 impl パターンID {
-    pub fn 生成する(文字列: impl Into<String>) -> Result<Self, 資源検証エラー> {
+    pub fn 生成する(文字列: impl Into<String>) -> Result<Self, 資源の確認Error> {
         let 文字列 = 文字列.into();
         if 文字列.trim().is_empty() {
-            return Err(資源検証エラー::識別子が空);
+            return Err(資源の確認Error::識別子が空);
         }
         Ok(Self(文字列))
     }

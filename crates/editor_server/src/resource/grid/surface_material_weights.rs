@@ -4,7 +4,7 @@
 //! `GET|PUT /api/チャンク/{x}/{z}/材質重み`でoctet-streamとして読み書きする。
 
 use super::square_byte_grid::正方形バイト格子;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 
 const 層数: u32 = 4;
 
@@ -13,7 +13,7 @@ const 層数: u32 = 4;
 pub struct 地表材質の重み(正方形バイト格子);
 
 impl 地表材質の重み {
-    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源検証エラー> {
+    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
         正方形バイト格子::生成する(一辺の頂点数, 層数, バイト列).map(Self)
     }
 

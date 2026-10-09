@@ -5,7 +5,7 @@
 #[derive(thiserror::Error, Debug)]
 pub enum 高さの切り出しエラー {
     #[error("区画割りからの寸法の導出に失敗した: {0}")]
-    区画割りの導出に失敗(#[from] crate::resource::資源検証エラー),
+    区画割りの導出に失敗(#[from] crate::resource::資源の確認Error),
 
     #[error("高さ格子の諸元または切り出しの計算に失敗した: {0}")]
     高さ格子処理に失敗(#[from] blitz_asset_compiler::高さ格子エラー),

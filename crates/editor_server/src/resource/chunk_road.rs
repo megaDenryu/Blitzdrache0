@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use super::numeric_check::{最小件数以上であることを確かめる, 正の有限数であることを確かめる, 非負の有限数であることを確かめる};
 use super::position::位置3次元;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// チャンクの道路とは、1チャンク内(またはチャンクをまたぐ道路のうちそのチャンクへ
 /// クリップされた分)の道路を、制御点列・全幅・散布除外バッファ・細分割数で表す値のことである。
@@ -19,7 +19,7 @@ pub struct チャンクの道路 {
 }
 
 impl チャンクの道路 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         for 制御点 in &self.制御点列 {
             制御点.検証する()?;
         }

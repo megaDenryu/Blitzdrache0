@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::super::numeric_check::{小数が範囲内であることを確かめる, 整数が範囲内であることを確かめる};
-use super::super::validation_error::資源検証エラー;
+use super::super::validation_error::資源の確認Error;
 use super::value_range::{遅延のステップ数の上限, 遅延のステップ数の下限, 音量と効果の比の上限, 音量と効果の比の下限};
 
 /// ミキサー設定とは、曲全体へまとめて掛かる音量と効果の量の指定のことである。
@@ -20,7 +20,7 @@ pub struct ミキサー設定 {
 }
 
 impl ミキサー設定 {
-    pub(super) fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
         小数が範囲内であることを確かめる("ミキサー設定.全体の音量", self.全体の音量, 音量と効果の比の下限, 音量と効果の比の上限)?;
         小数が範囲内であることを確かめる("ミキサー設定.残響の量", self.残響の量, 音量と効果の比の下限, 音量と効果の比の上限)?;
         小数が範囲内であることを確かめる("ミキサー設定.遅延の量", self.遅延の量, 音量と効果の比の下限, 音量と効果の比の上限)?;

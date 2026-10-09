@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use super::reference_resolution::コマンドの指し先の解決係;
 use crate::resource::music::value_range::ステップの位置の上限;
 use crate::resource::numeric_check::整数が範囲内であることを確かめる;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 use crate::resource::パターンID;
 
 /// 打ち込みの対象とは、操作コマンドが作用する格子の1行を、パターンの名乗りとトラックの位置と行の位置で
@@ -25,7 +25,7 @@ pub struct 打ち込みの対象 {
 
 impl 打ち込みの対象 {
     /// 指し先が実在することを確かめ、そのパターンの小節数を返す(呼び出し元がステップの範囲検査に要るため)。
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<u32, 資源検証エラー> {
+    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<u32, 資源の確認Error> {
         let パターン = 解決係.パターンを引く(&self.パターンの名乗り)?;
         let トラック = 解決係.トラックを引く(self.トラックの位置)?;
         let 行数 = i64::try_from(トラック.音の並び.行数()).unwrap_or(i64::MAX);
@@ -34,16 +34,16 @@ impl 打ち込みの対象 {
     }
 }
 
-pub(super) fn ステップの位置が格子の内側であることを確かめる(フィールド名: &'static str, ステップ: u32, 小節数: u32) -> Result<(), 資源検証エラー> {
+pub(super) fn ステップの位置が格子の内側であることを確かめる(フィールド名: &'static str, ステップ: u32, 小節数: u32) -> Result<(), 資源の確認Error> {
     整数が範囲内であることを確かめる(フィールド名, i64::from(ステップ), 0, ステップの位置の上限(小節数))
 }
 
 /// 始まりが終わりより後ろの範囲は、どのステップを指すのか決まらないため拒む。
-pub(super) fn 範囲の向きが正しいことを確かめる(始まりのステップ: u32, 終わりのステップ: u32) -> Result<(), 資源検証エラー> {
+pub(super) fn 範囲の向きが正しいことを確かめる(始まりのステップ: u32, 終わりのステップ: u32) -> Result<(), 資源の確認Error> {
     if 始まりのステップ <= 終わりのステップ {
         return Ok(());
     }
-    Err(資源検証エラー::組み合わせが成り立たない {
+    Err(資源の確認Error::組み合わせが成り立たない {
         フィールド名: "楽曲編集コマンド.終わりのステップ",
         説明: format!("始まりのステップ{始まりのステップ}より前の{終わりのステップ}を終わりにできない"),
     })

@@ -7,7 +7,7 @@
 
 use serde::Serialize;
 
-use super::super::error::書き出しエラー;
+use super::super::error::書き出しError;
 use super::super::numeric_conversion::単精度へ狭める;
 use super::coordinates::エディターのチャンク中心座標;
 use crate::resource::{建物の配置, 建物外形カタログ, 建物定義ID};
@@ -23,10 +23,10 @@ pub(super) struct 建物配置ソース {
 }
 
 impl 建物配置ソース {
-    pub(super) fn エディター座標から変換する(建物: 建物の配置, チャンク一辺: f64, カタログ: &建物外形カタログ) -> Result<Self, 書き出しエラー> {
+    pub(super) fn エディター座標から変換する(建物: 建物の配置, チャンク一辺: f64, カタログ: &建物外形カタログ) -> Result<Self, 書き出しError> {
         let 中心座標 = エディターのチャンク中心座標::生成する(建物.位置.x, 建物.位置.z, チャンク一辺)?;
         let 実行時座標 = 中心座標.実行時のチャンク内座標へ変換する(チャンク一辺)?;
-        let 定義 = カタログ.建物定義を取得する(&建物.建物定義ID).ok_or_else(|| 書き出しエラー::建物定義が存在しない {
+        let 定義 = カタログ.建物定義を取得する(&建物.建物定義ID).ok_or_else(|| 書き出しError::建物定義が存在しない {
             建物識別子: 建物.識別子.clone(),
             建物定義の識別子: 建物.建物定義ID.to_string(),
         })?;

@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::numeric_check::正の有限数であることを確かめる;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 散布の設定とは、そのチャンクの植生散布をどの最小間隔・どの乱数の種で
 /// 再ベイクするかを定める値のことである。同じ種からは常に同じ配置が導かれる。
@@ -16,7 +16,7 @@ pub struct 散布の設定 {
 }
 
 impl 散布の設定 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         正の有限数であることを確かめる("散布の設定.最小間隔メートル", self.最小間隔メートル)?;
         Ok(())
     }

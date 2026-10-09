@@ -10,7 +10,7 @@ use blitz_asset_compiler::{地表材質の重み格子, 地表材質の重み格
 
 use super::super::chunk_asset_file_names::チャンクの素材のファイル名;
 use super::super::destination::世界ソース出力先;
-use super::super::error::書き出しエラー;
+use super::super::error::書き出しError;
 
 const チャンク一辺メートル: f32 = 64.0;
 
@@ -25,7 +25,7 @@ pub(super) struct 平らな地面 {
 }
 
 impl 平らな地面 {
-    pub(super) fn 生成する() -> Result<Self, 書き出しエラー> {
+    pub(super) fn 生成する() -> Result<Self, 書き出しError> {
         Ok(Self {
             諸元: 高さ格子諸元::生成する(高さ格子の辺分割数, 1, チャンク一辺メートル)?,
         })
@@ -41,7 +41,7 @@ impl 平らな地面 {
     }
 
     /// 高さ格子と地表材質の重み格子を書き出し、書いた枚数を返す。
-    pub(super) fn 素材を書き出す(&self, 出力先: &世界ソース出力先, 素材のファイル名: &チャンクの素材のファイル名) -> Result<usize, 書き出しエラー> {
+    pub(super) fn 素材を書き出す(&self, 出力先: &世界ソース出力先, 素材のファイル名: &チャンクの素材のファイル名) -> Result<usize, 書き出しError> {
         let 原点 = blitz_engine::チャンク座標::生成する(0, 0);
         let 格子 = 高さ格子を切り出す(self.諸元, 原点, |_, _| 地面の高さメートル)?;
         出力先.宣言したファイルへ書き込む(素材のファイル名.高さ格子(), &高さ格子を格納する(&格子))?;

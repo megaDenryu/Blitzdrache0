@@ -11,7 +11,7 @@ use ts_rs::TS;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(TS))]
-pub enum 壁の種類 {
+pub enum 壁Kind {
     平壁,
     窓壁,
     扉枠付きの壁,
@@ -31,5 +31,5 @@ pub enum 壁の外面の飾り {
 #[serde(tag = "種類", content = "値")]
 pub enum はめ口の値 {
     入れない,
-    壁を入れる { 壁の種類: 壁の種類, 外面の飾り: 壁の外面の飾り },
+    壁を入れる { 壁の種類: 壁Kind, 外面の飾り: 壁の外面の飾り },
 }

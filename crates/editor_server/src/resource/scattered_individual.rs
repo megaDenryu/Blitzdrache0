@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::numeric_check::有限であることを確かめる;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 散布の個体とは、散布の設定から編集モデルが確定させた植生1本の据え付け先のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -19,9 +19,9 @@ pub struct 散布の個体 {
 }
 
 impl 散布の個体 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         if self.安定識別子.trim().is_empty() {
-            return Err(資源検証エラー::識別子が空);
+            return Err(資源の確認Error::識別子が空);
         }
         有限であることを確かめる("散布の個体.チャンク中心からの東メートル", self.チャンク中心からの東メートル)?;
         有限であることを確かめる("散布の個体.チャンク中心からの南メートル", self.チャンク中心からの南メートル)?;

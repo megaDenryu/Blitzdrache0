@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::regional_road::広域道路;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 use super::world_layout::世界の区画割り;
 
 /// 大域世界構造とは、大域世界の区画割りと広域道路一覧をまとめた、`大域世界/構造`の
@@ -18,7 +18,7 @@ pub struct 大域世界構造 {
 }
 
 impl 大域世界構造 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         self.区画割り.検証する()?;
         for 道路 in &self.広域道路一覧 {
             道路.検証する()?;

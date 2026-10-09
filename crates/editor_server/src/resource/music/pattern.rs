@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::numeric_check::整数が範囲内であることを確かめる;
 use super::super::text_check::文字列が空でないことを確かめる;
-use super::super::validation_error::資源検証エラー;
+use super::super::validation_error::資源の確認Error;
 use super::pattern_id::パターンID;
 use super::progression_reference::コード進行参照;
 use super::progression_roster::進行の名簿;
@@ -28,12 +28,12 @@ pub struct パターン {
 }
 
 impl パターン {
-    pub(super) fn 検証する(&self, トラック構成: &[トラック定義], 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源検証エラー> {
+    pub(super) fn 検証する(&self, トラック構成: &[トラック定義], 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
         文字列が空でないことを確かめる("パターン.表示名", &self.表示名)?;
         整数が範囲内であることを確かめる("パターン.小節数", i64::from(self.小節数), 1, i64::from(パターンの小節数の上限))?;
         進行の名簿.参照が解決できることを確かめる(&self.進行の参照)?;
         if self.格子.len() != トラック構成.len() {
-            return Err(資源検証エラー::件数が期待と違う {
+            return Err(資源の確認Error::件数が期待と違う {
                 フィールド名: "パターン.格子",
                 期待件数: トラック構成.len(),
                 実際件数: self.格子.len(),

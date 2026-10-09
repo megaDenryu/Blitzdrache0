@@ -3,7 +3,7 @@
 
 /// 資源検証エラーとは、編集資源の型が自身の`検証する()`で見つけた不変条件違反のことである。
 #[derive(thiserror::Error, Debug, Clone, PartialEq)]
-pub enum 資源検証エラー {
+pub enum 資源の確認Error {
     #[error("{フィールド名}は有限の正の数でなければならないが{値}だった")]
     正の有限数でない { フィールド名: &'static str, 値: f64 },
 

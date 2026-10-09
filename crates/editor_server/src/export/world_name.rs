@@ -5,22 +5,22 @@
 
 use blitz_file::ディレクトリ名;
 
-use super::error::書き出しエラー;
+use super::error::書き出しError;
 
 /// 出力世界名とは、`assets/<この名前>/`へ書き出す先のディレクトリ名のことである。
 pub struct 出力世界名(String, ディレクトリ名);
 
 impl 出力世界名 {
     /// `要求本文の世界名`が`None`または空文字なら既定の"editor_world"を使う。
-    pub fn 生成する(要求本文の世界名: Option<String>) -> Result<Self, 書き出しエラー> {
+    pub fn 生成する(要求本文の世界名: Option<String>) -> Result<Self, 書き出しError> {
         let 候補 = 要求本文の世界名.filter(|名前| !名前.is_empty()).unwrap_or_else(|| blitz_asset_compiler::対象世界::エディターの世界名().to_string());
-        let ディレクトリ名 = ディレクトリ名::確かめて作る(候補.clone()).map_err(|理由| 書き出しエラー::世界名が不正(format!("{候補}: {理由}")))?;
+        let ディレクトリ名 = ディレクトリ名::try_new(候補.clone()).map_err(|理由| 書き出しError::世界名が不正(format!("{候補}: {理由}")))?;
         Ok(Self(候補, ディレクトリ名))
     }
 
     /// 建物1棟だけを焼いて確かめる検証の世界を指す名前。エディターの世界と別の名前にするのは、
     /// 1棟の確認のたびに書き直される使い捨てのソースが、エディターが保存した世界のソースを上書きしないためである。
-    pub fn 建物一棟の検証世界を指して生成する() -> Result<Self, 書き出しエラー> {
+    pub fn 建物一棟の検証世界を指して生成する() -> Result<Self, 書き出しError> {
         Self::生成する(Some(blitz_asset_compiler::対象世界::建物一棟の検証世界名().to_string()))
     }
 

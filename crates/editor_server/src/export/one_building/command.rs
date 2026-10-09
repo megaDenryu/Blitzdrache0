@@ -10,7 +10,7 @@ use blitz_asset_compiler::建物の格子の台帳;
 
 use super::super::chunk_asset_file_names::チャンクの素材のファイル名;
 use super::super::destination::世界ソース出力先;
-use super::super::error::書き出しエラー;
+use super::super::error::書き出しError;
 use super::super::result::書き出し結果;
 use super::flat_ground::平らな地面;
 use crate::resource::{チャンク座標, 建物外形カタログ, 建物定義ID};
@@ -28,7 +28,7 @@ impl 一棟だけの検証世界を書き出すコマンド {
         }
     }
 
-    pub fn 実行する(&self, 建物定義の識別子: &建物定義ID) -> Result<書き出し結果, 書き出しエラー> {
+    pub fn 実行する(&self, 建物定義の識別子: &建物定義ID) -> Result<書き出し結果, 書き出しError> {
         let 格子ソース = self.格子ソースを台帳から引く(建物定義の識別子)?;
         let 地面 = 平らな地面::生成する()?;
         let 素材のファイル名 = チャンクの素材のファイル名::生成する(&self.出力先, 検証の世界の原点チャンク())?;
@@ -51,9 +51,9 @@ impl 一棟だけの検証世界を書き出すコマンド {
 
     /// 台帳に載っていない建物定義を名指した実行は、宣言の規則から組む建物か、まだ保存していない建物である。
     /// どちらも格子を持たないため、既定へ倒さず名指して断る。
-    fn 格子ソースを台帳から引く(&self, 建物定義の識別子: &建物定義ID) -> Result<blitz_asset_compiler::建物の格子ソース, 書き出しエラー> {
-        let 識別子 = blitz_asset_compiler::建物定義ID::生成する(建物定義の識別子.文字列()).map_err(書き出しエラー::建物の格子を読めない)?;
-        self.建物の格子の台帳.格子ソースを識別子で引く(&識別子).cloned().ok_or_else(|| 書き出しエラー::建物の格子が台帳に無い {
+    fn 格子ソースを台帳から引く(&self, 建物定義の識別子: &建物定義ID) -> Result<blitz_asset_compiler::建物の格子ソース, 書き出しError> {
+        let 識別子 = blitz_asset_compiler::建物定義ID::生成する(建物定義の識別子.文字列()).map_err(書き出しError::建物の格子を読めない)?;
+        self.建物の格子の台帳.格子ソースを識別子で引く(&識別子).cloned().ok_or_else(|| 書き出しError::建物の格子が台帳に無い {
             建物定義の識別子: 建物定義の識別子.文字列().to_string(),
         })
     }

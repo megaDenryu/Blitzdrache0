@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use super::command::地表材質層;
 use super::numeric_check::有限であることを確かめる;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 粗マスの塗りとは、列と行で指した1つの粗マスに置いた高さと地表材質の層の組のことである。
 /// 高さと層はどちらも省けるため`Option`で持ち、両方が無い塗りは生成のときその粗マスを変えない。
@@ -19,7 +19,7 @@ pub struct 粗マスの塗り {
 }
 
 impl 粗マスの塗り {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         if let Some(高さ) = self.高さメートル {
             有限であることを確かめる("粗マスの塗り.高さメートル", 高さ)?;
         }

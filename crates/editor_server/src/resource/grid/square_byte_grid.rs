@@ -3,7 +3,7 @@
 //! JSONへは載らないためts-rsを持たず、Rust側だけの値オブジェクトとして private フィールドで包む。
 
 use super::square_grid_validation::バイト長を検証する;
-use crate::resource::validation_error::資源検証エラー;
+use crate::resource::validation_error::資源の確認Error;
 
 pub(super) struct 正方形バイト格子 {
     一辺の頂点数: u32,
@@ -11,7 +11,7 @@ pub(super) struct 正方形バイト格子 {
 }
 
 impl 正方形バイト格子 {
-    pub(super) fn 生成する(一辺の頂点数: u32, 一頂点あたりバイト数: u32, バイト列: Vec<u8>) -> Result<Self, 資源検証エラー> {
+    pub(super) fn 生成する(一辺の頂点数: u32, 一頂点あたりバイト数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
         バイト長を検証する(一辺の頂点数, 一頂点あたりバイト数, &バイト列)?;
         Ok(Self { 一辺の頂点数, バイト列 })
     }

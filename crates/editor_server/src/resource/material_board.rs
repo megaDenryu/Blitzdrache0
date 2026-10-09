@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use super::material_definition::マテリアル定義;
 use super::material_layer_assignment::層割当;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// マテリアル台帳とは、エディターが持つマテリアル定義の一覧と、地表材質4層それぞれの
 /// エンジン材質名への割当を束ねた、`マテリアル台帳`のJSON1本ぶんの内容のことである。
@@ -18,11 +18,11 @@ pub struct マテリアル台帳 {
 }
 
 impl マテリアル台帳 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         let 登録済み材質名一覧 = self.登録済み材質名一覧を確かめる()?;
         for 参照先 in self.層割当.参照する材質名一覧() {
             if !登録済み材質名一覧.contains(&参照先) {
-                return Err(資源検証エラー::参照先が存在しない {
+                return Err(資源の確認Error::参照先が存在しない {
                     フィールド名: "マテリアル台帳.層割当",
                     値: 参照先.to_string(),
                 });
@@ -32,12 +32,12 @@ impl マテリアル台帳 {
     }
 
     /// 一覧の各件を検証しつつ、材質名の重複が無いことを確かめて材質名一覧を返す。
-    fn 登録済み材質名一覧を確かめる(&self) -> Result<Vec<&str>, 資源検証エラー> {
+    fn 登録済み材質名一覧を確かめる(&self) -> Result<Vec<&str>, 資源の確認Error> {
         let mut 材質名一覧: Vec<&str> = Vec::new();
         for マテリアル in &self.マテリアル一覧 {
             マテリアル.検証する()?;
             if 材質名一覧.contains(&マテリアル.エンジン材質名.as_str()) {
-                return Err(資源検証エラー::名前が重複している {
+                return Err(資源の確認Error::名前が重複している {
                     フィールド名: "マテリアル台帳.マテリアル一覧.エンジン材質名",
                     値: マテリアル.エンジン材質名.clone(),
                 });

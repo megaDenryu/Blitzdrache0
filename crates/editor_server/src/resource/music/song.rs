@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::numeric_check::整数が範囲内であることを確かめる;
 use super::super::text_check::文字列が空でないことを確かめる;
-use super::super::validation_error::資源検証エラー;
+use super::super::validation_error::資源の確認Error;
 use super::chord_progression::コード進行;
 use super::mixer::ミキサー設定;
 use super::music_id::楽曲ID;
@@ -40,9 +40,9 @@ pub struct 楽曲 {
 impl 楽曲 {
     /// 名簿を先に組み立てるのは、名簿の組み立て自体が名前と名乗りの重複を拒む検査だからである。
     /// 名簿が成り立ってはじめて、参照の解決が1件に定まる問いになる。
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         if self.形式版 != 楽曲の現在の形式版 {
-            return Err(資源検証エラー::未対応の形式版 {
+            return Err(資源の確認Error::未対応の形式版 {
                 フィールド名: "楽曲",
                 実際: self.形式版,
                 対応: 楽曲の現在の形式版,
@@ -63,9 +63,9 @@ impl 楽曲 {
         Ok(())
     }
 
-    fn トラック構成を確かめる(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源検証エラー> {
+    fn トラック構成を確かめる(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
         if self.トラック構成.is_empty() {
-            return Err(資源検証エラー::最小件数を下回る {
+            return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "楽曲.トラック構成", 値: 0
             });
         }

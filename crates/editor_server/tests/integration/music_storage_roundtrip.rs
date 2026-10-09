@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use editor_server::{トラックの種類, プロジェクト保管庫, 楽器};
+use editor_server::{トラックKind, プロジェクト保管庫, 楽器};
 
 #[test]
 fn 保存前は無しを返し一覧も空である() {
@@ -52,7 +52,7 @@ fn ファイル名と中の名乗りが食い違う正本は読みが拒む() {
 fn 伴奏のトラックへ弦楽合奏を置いた楽曲は保存の往復を通る() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("music_instrument_range_ok");
     let mut 楽曲 = crate::common::楽曲の例();
-    楽曲.トラック構成[0].種類 = トラックの種類::伴奏;
+    楽曲.トラック構成[0].種類 = トラックKind::伴奏;
     楽曲.トラック構成[0].楽器 = 楽器::弦楽合奏;
     保管庫.楽曲を検証して保存する(楽曲.clone()).unwrap();
     assert_eq!(保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap(), Some(楽曲));

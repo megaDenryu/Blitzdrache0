@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use super::numeric_check::{最小件数以上であることを確かめる, 正の有限数であることを確かめる};
 use super::position::位置3次元;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 広域道路とは、チャンクをまたいで敷く1本の幹線道路を、制御点列と全幅・
 /// 細分割数で表す値のことである。制御点が2点未満の間は道路メッシュを持たない
@@ -19,7 +19,7 @@ pub struct 広域道路 {
 }
 
 impl 広域道路 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         for 制御点 in &self.制御点列 {
             制御点.検証する()?;
         }

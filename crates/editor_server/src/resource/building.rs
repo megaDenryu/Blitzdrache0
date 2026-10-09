@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use super::building_definition_id::建物定義ID;
 use super::numeric_check::{有限であることを確かめる, 正の有限数であることを確かめる};
 use super::position::位置3次元;
-use super::validation_error::資源検証エラー;
+use super::validation_error::資源の確認Error;
 
 /// 建物の配置とは、1件の建物をチャンクへ据える指定のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -25,16 +25,16 @@ pub struct 建物の配置 {
 }
 
 impl 建物の配置 {
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
         if self.識別子.trim().is_empty() {
-            return Err(資源検証エラー::識別子が空);
+            return Err(資源の確認Error::識別子が空);
         }
         self.位置.検証する()?;
         有限であることを確かめる("建物の配置.向きラジアン", self.向きラジアン)?;
         正の有限数であることを確かめる("建物の配置.基礎半径メートル", self.基礎半径メートル)?;
         正の有限数であることを確かめる("建物の配置.なじみ半径メートル", self.なじみ半径メートル)?;
         if self.なじみ半径メートル < self.基礎半径メートル {
-            return Err(資源検証エラー::なじみ半径が基礎半径を下回る {
+            return Err(資源の確認Error::なじみ半径が基礎半径を下回る {
                 基礎半径: self.基礎半径メートル,
                 なじみ半径: self.なじみ半径メートル,
             });
