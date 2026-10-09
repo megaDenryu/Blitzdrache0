@@ -11,7 +11,7 @@ impl MValueObject for 履歴の上限の件数 {}
 
 impl 履歴の上限の件数 {
     /// 件数が1以上であることを確かめて上限を作る。
-    pub fn 生成する(件数: usize) -> Result<Self, 履歴の上限の件数の失敗> {
+    pub fn try_new(件数: usize) -> Result<Self, 履歴の上限の件数の失敗> {
         if 件数 == 0 {
             return Err(履歴の上限の件数の失敗::零件である);
         }

@@ -13,7 +13,7 @@ impl MValueObject for 指摘の内容 {}
 
 impl 指摘の内容 {
     /// 文が空でないことを確かめて指摘の内容として包む。
-    pub fn 生成する(本文: String) -> Result<Self, 指摘の内容の失敗> {
+    pub fn try_new(本文: String) -> Result<Self, 指摘の内容の失敗> {
         if 本文.is_empty() {
             return Err(指摘の内容の失敗::本文が空である);
         }

@@ -55,7 +55,7 @@ impl<ファイル: 編集できるファイル> 操作の履歴<ファイル> {
         let mut 戻れなくなった位置: Vec<履歴の位置> = self.取り消し済み.drain(..).map(|項目| 項目.位置()).collect();
         let 通し番号 = self.次の通し番号;
         self.次の通し番号 = 通し番号.次の番号();
-        self.適用済み.push_back(適用済みの項目::生成する(通し番号, 適用した列));
+        self.適用済み.push_back(適用済みの項目::new(通し番号, 適用した列));
         while self.上限.超えているか(self.適用済み.len()) {
             if let Some(捨てた項目) = self.適用済み.pop_front() {
                 戻れなくなった位置.push(self.最も古く戻れる位置);
