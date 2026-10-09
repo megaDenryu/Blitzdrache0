@@ -55,7 +55,7 @@ pub(super) struct 構造体のフィールドの読み手<'a> {
 
 impl<'a> 構造体のフィールドの読み手<'a> {
     /// 検査を借り、`MCommand` を名乗る型の同一性の一覧を組む。
-    pub(super) fn 生成する(検査: &'a クレート構文検査) -> Self {
+    pub(super) fn new(検査: &'a クレート構文検査) -> Self {
         let コマンドの同一性一覧 = 検査.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommand).iter().map(|型| 検査.型の同一性(型)).collect();
         Self { 検査, コマンドの同一性一覧 }
     }

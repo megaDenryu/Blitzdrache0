@@ -21,9 +21,9 @@ pub struct クレート構文検査 {
 }
 
 impl クレート構文検査 {
-    pub fn 生成する(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Self {
+    pub fn new(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Self {
         Self {
-            探索の材料: 定義の探索の材料::生成する(ソース一覧),
+            探索の材料: 定義の探索の材料::new(ソース一覧),
             違反一覧: Vec::new(),
         }
     }

@@ -14,7 +14,7 @@ const モジュールの本体の語幹一覧: [&str; 3] = ["mod", "lib", "main"
 pub struct モジュールのディレクトリ(String);
 
 impl モジュールのディレクトリ {
-    pub fn パスから生成する(ディレクトリ: &Path) -> Self {
+    pub fn fromパス(ディレクトリ: &Path) -> Self {
         Self(ディレクトリ.to_string_lossy().replace('\\', "/"))
     }
 
@@ -56,20 +56,20 @@ mod tests {
 
     #[test]
     fn 段を進むと子のモジュールのディレクトリになる() {
-        let 根 = モジュールのディレクトリ::パスから生成する(Path::new(r"crates\blitz_collision\src"));
-        assert_eq!(根.子のモジュールへ進む("triangle"), モジュールのディレクトリ::パスから生成する(Path::new("crates/blitz_collision/src/triangle")));
+        let 根 = モジュールのディレクトリ::fromパス(Path::new(r"crates\blitz_collision\src"));
+        assert_eq!(根.子のモジュールへ進む("triangle"), モジュールのディレクトリ::fromパス(Path::new("crates/blitz_collision/src/triangle")));
     }
 
     #[test]
     fn 上位へ戻る段数だけディレクトリを遡る() {
-        let 位置 = モジュールのディレクトリ::パスから生成する(Path::new("a/src/near/deep"));
-        assert_eq!(位置.上位のモジュールへ戻る(2).unwrap(), モジュールのディレクトリ::パスから生成する(Path::new("a/src")));
-        assert!(モジュールのディレクトリ::パスから生成する(Path::new("a")).上位のモジュールへ戻る(1).is_none());
+        let 位置 = モジュールのディレクトリ::fromパス(Path::new("a/src/near/deep"));
+        assert_eq!(位置.上位のモジュールへ戻る(2).unwrap(), モジュールのディレクトリ::fromパス(Path::new("a/src")));
+        assert!(モジュールのディレクトリ::fromパス(Path::new("a")).上位のモジュールへ戻る(1).is_none());
     }
 
     #[test]
     fn 本体になりうるファイルは語幹の分だけ挙がる() {
-        let 文字列一覧 = モジュールのディレクトリ::パスから生成する(Path::new("a/src/far")).本体になりうるファイルの文字列一覧();
+        let 文字列一覧 = モジュールのディレクトリ::fromパス(Path::new("a/src/far")).本体になりうるファイルの文字列一覧();
         assert!(文字列一覧.contains(&"a/src/far.rs".to_string()));
         assert!(文字列一覧.contains(&"a/src/far/mod.rs".to_string()));
         assert!(文字列一覧.contains(&"a/src/far/lib.rs".to_string()));

@@ -18,7 +18,7 @@ pub struct モジュール宣言の抽出 {
 }
 
 impl モジュール宣言の抽出 {
-    pub fn 生成する(宣言元のファイル: PathBuf, 原文: &str) -> Self {
+    pub fn new(宣言元のファイル: PathBuf, 原文: &str) -> Self {
         let 行ごとの文字列一覧 = 文字列リテラル一覧(原文).into_iter().map(|断片| (断片.開始行, 断片.中身)).collect();
         Self {
             宣言元のファイル,

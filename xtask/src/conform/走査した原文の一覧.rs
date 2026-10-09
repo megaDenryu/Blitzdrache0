@@ -21,17 +21,17 @@ pub struct 走査した原文の一覧 {
 }
 
 impl 走査した原文の一覧 {
-    pub fn 生成する(並び: Vec<(PathBuf, String)>) -> Self {
+    pub fn new(並び: Vec<(PathBuf, String)>) -> Self {
         let mut 位置の索引 = HashMap::with_capacity(並び.len());
         for (添字, (パス, _)) in 並び.iter().enumerate() {
-            位置の索引.entry(斜線で揃えたパス::生成する(パス)).or_insert(添字);
+            位置の索引.entry(斜線で揃えたパス::new(パス)).or_insert(添字);
         }
         Self { 並び, 位置の索引 }
     }
 
     /// そのパスの原文。走査していないパスなら無しである。
     pub fn findパスの原文(&self, パス: &Path) -> Option<&str> {
-        let 添字 = self.位置の索引.get(&斜線で揃えたパス::生成する(パス))?;
+        let 添字 = self.位置の索引.get(&斜線で揃えたパス::new(パス))?;
         self.並び.get(*添字).map(|(_, 原文)| 原文.as_str())
     }
 
@@ -48,7 +48,7 @@ mod tests {
     use super::走査した原文の一覧;
 
     fn 一覧を組む(対一覧: &[(&str, &str)]) -> 走査した原文の一覧 {
-        走査した原文の一覧::生成する(対一覧.iter().map(|(パス, 原文)| (PathBuf::from(パス), (*原文).to_string())).collect())
+        走査した原文の一覧::new(対一覧.iter().map(|(パス, 原文)| (PathBuf::from(パス), (*原文).to_string())).collect())
     }
 
     #[test]

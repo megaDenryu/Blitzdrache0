@@ -60,7 +60,7 @@ impl 設計解釈マーカーを実装した型の定義の置き場 {
         self.クレートごと.entry(クレート).or_default().entry(実装.型名.clone()).or_default().足す(実装.マーカー, 定義のファイル);
     }
 
-    fn 型を探す(&self, クレート: &OsStr, 型名: &str) -> Option<&型の定義のファイルと実装したマーカー> {
+    fn find型(&self, クレート: &OsStr, 型名: &str) -> Option<&型の定義のファイルと実装したマーカー> {
         self.クレートごと.get(クレート)?.get(型名)
     }
 }
@@ -78,7 +78,7 @@ impl クレート構文検査 {
                 if 構文.全称の実装か() {
                     continue;
                 }
-                let Some(型) = 置き場.型を探す(クレート名(パス), 構文.対象.名前()) else {
+                let Some(型) = 置き場.find型(クレート名(パス), 構文.対象.名前()) else {
                     continue;
                 };
                 if !型.定義のファイルか(パス) {

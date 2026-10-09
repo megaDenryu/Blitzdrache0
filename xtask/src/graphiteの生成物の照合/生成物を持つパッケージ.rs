@@ -29,8 +29,8 @@ impl 生成物を持つパッケージList {
 
     /// 生成物を持つのに照合の対象の一覧に無いパッケージ。空なら、生成物を持つパッケージは全部照合される。
     pub(super) fn 照合の対象に無いパッケージ一覧(&self, 対象一覧: &[PathBuf]) -> Vec<PathBuf> {
-        let 対象の表記一覧: Vec<斜線で揃えたパス> = 対象一覧.iter().map(|対象| 斜線で揃えたパス::生成する(対象)).collect();
-        self.パッケージ一覧.iter().filter(|パッケージ| !対象の表記一覧.contains(&斜線で揃えたパス::生成する(パッケージ))).cloned().collect()
+        let 対象の表記一覧: Vec<斜線で揃えたパス> = 対象一覧.iter().map(|対象| 斜線で揃えたパス::new(対象)).collect();
+        self.パッケージ一覧.iter().filter(|パッケージ| !対象の表記一覧.contains(&斜線で揃えたパス::new(パッケージ))).cloned().collect()
     }
 
     pub(super) fn 件数(&self) -> usize {
@@ -55,7 +55,7 @@ mod tests {
     fn 題材の原文一覧() -> 走査した原文の一覧 {
         let 宣言 = "graphite::dynamic_graph_schema! {\n    generated = \"generated/仮の図式の生成物.rs\";\n    schema 図式 { node 地点; }\n}\n";
         let 生成物 = "// このファイルは Graphite が生成したため手編集しないこと。\n// 生成元: src/仮の図式の宣言.rs:1\npub struct 地点Id;\n";
-        走査した原文の一覧::生成する(vec![
+        走査した原文の一覧::new(vec![
             (PathBuf::from("crates/仮の経路網/src/仮の図式の宣言.rs"), 宣言.to_string()),
             (PathBuf::from("crates/仮の経路網/src/generated/仮の図式の生成物.rs"), 生成物.to_string()),
             (PathBuf::from("crates/仮の別の網/src/lib.rs"), "pub struct 地点;\n".to_string()),

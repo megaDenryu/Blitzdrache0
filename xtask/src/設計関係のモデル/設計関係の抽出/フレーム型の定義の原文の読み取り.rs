@@ -17,7 +17,7 @@ pub struct フレーム型の名前と座標系の数 {
 }
 
 impl フレーム型の名前と座標系の数 {
-    pub fn 生成する(名前: &str, 座標系の数: usize) -> Self {
+    pub fn new(名前: &str, 座標系の数: usize) -> Self {
         Self { 名前: 名前.to_string(), 座標系の数 }
     }
 }
@@ -80,13 +80,13 @@ impl フレーム型の定義の原文<'_> {
             if let Some((名前, 型引数の並び)) = 行.strip_prefix("pub struct ").and_then(|残り| 残り.split_once('<')).and_then(|(名前, 残り)| Some((名前, 残り.split_once('>')?.0))) {
                 let 型引数一覧: Vec<String> = 型引数の並び.split(',').map(|型引数| 先頭の識別子(型引数.trim())).collect();
                 if !名前.starts_with('$') && 型引数一覧.iter().all(|型引数| 型引数.contains("空間")) {
-                    型一覧.push(フレーム型の名前と座標系の数::生成する(名前, 型引数一覧.len()));
+                    型一覧.push(フレーム型の名前と座標系の数::new(名前, 型引数一覧.len()));
                 }
             }
             if *行 == "三成分の量を定義する! {"
                 && let Some(名前) = 行一覧[位置 + 1..].iter().find(|続き| !続き.starts_with("///")).and_then(|続き| 続き.split_once(',')).map(|(名前, _)| 名前.trim())
             {
-                型一覧.push(フレーム型の名前と座標系の数::生成する(名前, 1));
+                型一覧.push(フレーム型の名前と座標系の数::new(名前, 1));
             }
         }
         型一覧

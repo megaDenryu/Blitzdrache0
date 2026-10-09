@@ -5,7 +5,7 @@ use std::path::Path;
 use super::module_structure_assertion::モジュール構造の一致検査;
 
 fn 説明一覧(宣言元: &str, 原文: &str) -> Vec<String> {
-    モジュール構造の一致検査::生成する(Path::new(宣言元).to_path_buf(), 原文).違反一覧().into_iter().map(|違反| 違反.説明).collect()
+    モジュール構造の一致検査::new(Path::new(宣言元).to_path_buf(), 原文).違反一覧().into_iter().map(|違反| 違反.説明).collect()
 }
 
 #[test]

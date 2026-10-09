@@ -15,10 +15,10 @@ pub struct 取り込みの索引 {
 }
 
 impl 取り込みの索引 {
-    pub fn ファイルの内容から生成する(内容: &str) -> Self {
+    pub fn fromファイルの内容(内容: &str) -> Self {
         let mut 型名ごとの経路一覧: BTreeMap<String, Vec<自己型の経路>> = BTreeMap::new();
         for 文字列 in 取り込みの宣言一覧(内容).iter().flat_map(|宣言| 取り込みの項を経路へ展開する("", 宣言)) {
-            let 経路 = 自己型の経路::文字列から生成する(&文字列);
+            let 経路 = 自己型の経路::from文字列(&文字列);
             型名ごとの経路一覧.entry(経路.型名().to_string()).or_default().push(経路);
         }
         Self { 型名ごとの経路一覧 }
@@ -37,7 +37,7 @@ mod tests {
 
     #[test]
     fn 持ち込んだ名前から経路を引ける() {
-        let 索引 = 取り込みの索引::ファイルの内容から生成する("use super::sweep_solver::求解;\nuse std::path::Path;\n");
+        let 索引 = 取り込みの索引::fromファイルの内容("use super::sweep_solver::求解;\nuse std::path::Path;\n");
         let 経路一覧 = 索引.型名から経路一覧を引く("求解");
         assert_eq!(経路一覧.len(), 1);
         assert!(経路一覧[0].定義ファイルの候補一覧(Path::new("a/src/triangle/dispatch.rs")).contains(&"a/src/triangle/sweep_solver.rs".to_string()));
@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn 持ち込んでいない名前は空を返す() {
-        let 索引 = 取り込みの索引::ファイルの内容から生成する("use super::求解;\n");
+        let 索引 = 取り込みの索引::fromファイルの内容("use super::求解;\n");
         assert!(索引.型名から経路一覧を引く("設定").is_empty());
     }
 }

@@ -12,7 +12,7 @@ use std::path::PathBuf;
 fn 入口は指定した全てのクレートの全てのソースを走査する() -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::作る()?;
     let リポジトリ = リポジトリの中の木を組み立てる();
-    let 読み手 = リポジトリの中のソースの読み手::生成する(&リポジトリ);
+    let 読み手 = リポジトリの中のソースの読み手::new(&リポジトリ);
     let mut クレート一覧 = Vec::new();
     let mut 期待する違反のパス = Vec::new();
     for 名前 in ["editor", "moved_view", "parts"] {

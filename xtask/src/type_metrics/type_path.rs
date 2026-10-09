@@ -20,7 +20,7 @@ pub struct 自己型の経路 {
 }
 
 impl 自己型の経路 {
-    pub fn 文字列から生成する(文字列: &str) -> Self {
+    pub fn from文字列(文字列: &str) -> Self {
         let mut 段一覧: Vec<String> = 文字列.split(段の区切り).map(str::to_string).collect();
         let 型名 = 段一覧.pop().unwrap_or_default();
         Self { 前置きの段一覧: 段一覧, 型名 }
@@ -71,12 +71,12 @@ mod tests {
     use super::*;
 
     fn 候補(文字列: &str, ファイル: &str) -> Vec<String> {
-        自己型の経路::文字列から生成する(文字列).定義ファイルの候補一覧(Path::new(ファイル))
+        自己型の経路::from文字列(文字列).定義ファイルの候補一覧(Path::new(ファイル))
     }
 
     #[test]
     fn 短い名前だけの経路は場所を決められない() {
-        let 経路 = 自己型の経路::文字列から生成する("設定");
+        let 経路 = 自己型の経路::from文字列("設定");
         assert_eq!(経路.型名(), "設定");
         assert!(!経路.経路を明示しているか());
         assert!(候補("設定", "a/src/near/impl.rs").is_empty());

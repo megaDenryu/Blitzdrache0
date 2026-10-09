@@ -48,7 +48,7 @@ pub struct 役割に包まれた関数のパスを読む工程<'a> {
 }
 
 impl<'a> 役割に包まれた関数のパスを読む工程<'a> {
-    pub const fn 生成する(役割: 関数の役割, 同じファイルの行一覧: &'a [String]) -> Self {
+    pub const fn new(役割: 関数の役割, 同じファイルの行一覧: &'a [String]) -> Self {
         Self { 役割, 同じファイルの行一覧 }
     }
 

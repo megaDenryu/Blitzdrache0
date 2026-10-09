@@ -17,7 +17,7 @@ impl クレート構文検査 {
     /// `MParameter` を名乗る構造体のフィールドが、どれも `MCommand` を名乗る型でないこと。
     pub fn コマンドだけを並べた構造体が必須入力の束を名乗っていないこと(mut self) -> Self {
         let 命令の組の同一性一覧: HashSet<_> = self.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommandTuple).iter().map(|型| self.型の同一性(型)).collect();
-        let 読み手 = 構造体のフィールドの読み手::生成する(&self);
+        let 読み手 = 構造体のフィールドの読み手::new(&self);
         let 違反の型一覧: Vec<_> = self
             .設計解釈マーカーの実装一覧(設計解釈マーカー::MParameter)
             .into_iter()

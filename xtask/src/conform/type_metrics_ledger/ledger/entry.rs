@@ -45,7 +45,7 @@ pub struct 区画の一覧 {
 }
 
 impl 区画の一覧 {
-    pub const fn 生成する(モジュールの根: &'static str, 行一覧: &'static [台帳の行], 自分のファイル: &'static str) -> Self {
+    pub const fn new(モジュールの根: &'static str, 行一覧: &'static [台帳の行], 自分のファイル: &'static str) -> Self {
         Self {
             モジュールの根, 行一覧, 自分のファイル
         }

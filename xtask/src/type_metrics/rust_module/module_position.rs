@@ -30,7 +30,7 @@ impl モジュールの位置 {
 
     /// `self`が指す先。このファイルのモジュールが子のモジュールを置くディレクトリである。
     pub fn 自分のモジュールのディレクトリ(&self) -> モジュールのディレクトリ {
-        モジュールのディレクトリ::パスから生成する(&self.子のモジュールのディレクトリ)
+        モジュールのディレクトリ::fromパス(&self.子のモジュールのディレクトリ)
     }
 
     /// `crate`が指す先。`src`という名前の最も近い祖先のディレクトリをクレートの根とする。
@@ -38,7 +38,7 @@ impl モジュールの位置 {
         self.定義ファイル
             .ancestors()
             .find(|祖先| 祖先.file_name().and_then(|名前| 名前.to_str()) == Some(クレートの根のディレクトリ名))
-            .map(モジュールのディレクトリ::パスから生成する)
+            .map(モジュールのディレクトリ::fromパス)
     }
 }
 
@@ -69,15 +69,15 @@ mod tests {
     #[test]
     fn 自分のディレクトリは語幹が本体かで変わる() {
         let 近接ファイル = モジュールの位置::from定義ファイル(Path::new("a/src/near/impl.rs"));
-        assert_eq!(近接ファイル.自分のモジュールのディレクトリ(), モジュールのディレクトリ::パスから生成する(Path::new("a/src/near/impl")));
+        assert_eq!(近接ファイル.自分のモジュールのディレクトリ(), モジュールのディレクトリ::fromパス(Path::new("a/src/near/impl")));
         let 本体 = モジュールの位置::from定義ファイル(Path::new("a/src/near/mod.rs"));
-        assert_eq!(本体.自分のモジュールのディレクトリ(), モジュールのディレクトリ::パスから生成する(Path::new("a/src/near")));
+        assert_eq!(本体.自分のモジュールのディレクトリ(), モジュールのディレクトリ::fromパス(Path::new("a/src/near")));
     }
 
     #[test]
     fn クレートの根は最も近いsrcの祖先になる() {
         let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_collision/src/triangle/sweep.rs"));
-        assert_eq!(位置.クレートの根のディレクトリ().unwrap(), モジュールのディレクトリ::パスから生成する(Path::new("crates/blitz_collision/src")));
+        assert_eq!(位置.クレートの根のディレクトリ().unwrap(), モジュールのディレクトリ::fromパス(Path::new("crates/blitz_collision/src")));
         assert!(モジュールの位置::from定義ファイル(Path::new("build.rs")).クレートの根のディレクトリ().is_none());
     }
 }

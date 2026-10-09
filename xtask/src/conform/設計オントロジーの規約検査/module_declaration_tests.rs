@@ -8,7 +8,7 @@ use super::module_declaration_extract::モジュール宣言の抽出;
 use super::module_path::モジュールパス;
 
 fn 抽出(宣言元: &str, 原文: &str) -> モジュール宣言の抽出 {
-    モジュール宣言の抽出::生成する(Path::new(宣言元).to_path_buf(), 原文)
+    モジュール宣言の抽出::new(Path::new(宣言元).to_path_buf(), 原文)
 }
 
 fn 論理の表記(宣言: &モジュール宣言) -> String {

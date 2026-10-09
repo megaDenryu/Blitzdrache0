@@ -46,20 +46,20 @@ pub struct モジュール構造の一致検査 {
 }
 
 impl モジュール構造の一致検査 {
-    pub fn 生成する(パス: PathBuf, 原文: &str) -> Self {
+    pub fn new(パス: PathBuf, 原文: &str) -> Self {
         Self {
-            抽出: モジュール宣言の抽出::生成する(パス.clone(), 原文),
+            抽出: モジュール宣言の抽出::new(パス.clone(), 原文),
             パス,
         }
     }
 
     pub fn 違反一覧(&self) -> Vec<違反> {
-        let 宣言の違反一覧 = self.抽出.宣言一覧().into_iter().filter_map(|宣言| self.不一致の理由(&宣言).map(|理由| self.違反にする(宣言.行番号, &理由)));
-        let 孤立した属性の違反一覧 = self.抽出.宣言に結び付かないpath属性の行一覧().into_iter().map(|行番号| self.違反にする(行番号, &不一致の理由::置き場の指定に対応するmodの宣言が無い));
+        let 宣言の違反一覧 = self.抽出.宣言一覧().into_iter().filter_map(|宣言| self.不一致の理由(&宣言).map(|理由| self.to違反(宣言.行番号, &理由)));
+        let 孤立した属性の違反一覧 = self.抽出.宣言に結び付かないpath属性の行一覧().into_iter().map(|行番号| self.to違反(行番号, &不一致の理由::置き場の指定に対応するmodの宣言が無い));
         宣言の違反一覧.chain(孤立した属性の違反一覧).collect()
     }
 
-    fn 違反にする(&self, 行番号: usize, 理由: &不一致の理由) -> 違反 {
+    fn to違反(&self, 行番号: usize, 理由: &不一致の理由) -> 違反 {
         違反::行単位(self.パス.clone(), 行番号, 理由.説明())
     }
 

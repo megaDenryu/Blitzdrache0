@@ -18,7 +18,7 @@ pub struct 所在ごとの計測Map {
 }
 
 impl 所在ごとの計測Map {
-    pub fn 空で始める() -> Self {
+    pub fn empty() -> Self {
         Self {
             所在ごとの計測: BTreeMap::new(),
             定義の候補を1つに絞れなかった実装ブロック一覧: Vec::new(),

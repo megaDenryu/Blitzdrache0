@@ -10,7 +10,7 @@ pub struct 検査した件数 {
 }
 
 impl 検査した件数 {
-    pub const fn 生成する(対象の説明: String, 件数: usize) -> Self {
+    pub const fn new(対象の説明: String, 件数: usize) -> Self {
         Self { 対象の説明, 件数 }
     }
 

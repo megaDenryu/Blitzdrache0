@@ -19,7 +19,7 @@ pub(crate) enum 短い定義一覧の書き込みError<'a> {
 }
 
 impl 短い定義一覧を生成した結果 {
-    pub(super) fn 生成する(短い版: 短い版の本文, 読んだ語の数: usize, 読めなかった行一覧: Vec<読めなかった行>) -> Self {
+    pub(super) fn new(短い版: 短い版の本文, 読んだ語の数: usize, 読めなかった行一覧: Vec<読めなかった行>) -> Self {
         Self {
             短い版, 読んだ語の数, 読めなかった行一覧
         }

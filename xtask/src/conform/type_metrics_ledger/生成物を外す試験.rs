@@ -15,7 +15,7 @@ fn 題材の原文一覧() -> 走査した原文の一覧 {
     let 宣言 = "pub struct 地点;\nimpl 地点 {\n    pub fn 名前を答える(&self) {}\n}\ngraphite::dynamic_graph_schema! {\n    generated = \"generated/仮の図式の生成物.rs\";\n    schema 図式 { node 地点; }\n}\n";
     let 生成物 = "// このファイルは Graphite が生成したため手編集しないこと。\n// 生成元: src/仮の図式の宣言.rs:5\nimpl 図式Insertable for super::地点 {\n    fn 挿入する(&self) {}\n}\n";
     let 別の地点 = "pub struct 地点;\n";
-    走査した原文の一覧::生成する(vec![
+    走査した原文の一覧::new(vec![
         (PathBuf::from(宣言のファイル), 宣言.to_string()),
         (PathBuf::from(生成物のファイル), 生成物.to_string()),
         (PathBuf::from(別のクレートのファイル), 別の地点.to_string()),
@@ -40,7 +40,7 @@ fn 生成物のimplを外しても手書きのimplは計測に入り定義を絞
 fn 生成物を外さなければ同じ題材は定義を絞れない違反になる() {
     // 上の試験が空虚に通らないこと(題材そのものが外さないと違反を起こす形であること)を確かめる。
     let 原文一覧 = 題材の原文一覧();
-    let 何も外さない観測: Vec<ファイルの観測> = 原文一覧.並び().map(|(パス, 内容)| ファイルの観測::ファイルの内容から生成する(パス.to_path_buf(), 内容)).collect();
+    let 何も外さない観測: Vec<ファイルの観測> = 原文一覧.並び().map(|(パス, 内容)| ファイルの観測::fromファイルの内容(パス.to_path_buf(), 内容)).collect();
     let 計測 = 集計する(&何も外さない観測);
     assert!(!計測.定義の候補を1つに絞れなかった実装ブロック一覧.is_empty());
 }

@@ -26,7 +26,7 @@ const 置き場: &str = "blitz_esca::traveler";
 struct 表で答える定義の探索(&'static [&'static str]);
 
 impl 型の名前の定義の探索 for 表で答える定義の探索 {
-    fn 型の定義のモジュールパスを探す(&self, 型名: &str, _参照元: &宣言の出どころ) -> Option<String> {
+    fn find型の定義のモジュールパス(&self, 型名: &str, _参照元: &宣言の出どころ) -> Option<String> {
         self.0.contains(&型名).then(|| 置き場.to_string())
     }
 }

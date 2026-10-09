@@ -14,7 +14,7 @@ pub struct 所在に現れた宣言List {
 }
 
 impl 所在に現れた宣言List {
-    pub fn 空で始める() -> Self {
+    pub fn empty() -> Self {
         Self { 分量一覧: Vec::new() }
     }
 
@@ -80,7 +80,7 @@ mod tests {
 
     #[test]
     fn 定義が無いときと1件のときの文字列を分ける() {
-        assert_eq!(所在に現れた宣言List::空で始める().文字列(), "宣言なし");
+        assert_eq!(所在に現れた宣言List::empty().文字列(), "宣言なし");
         assert_eq!(所在に現れた宣言List::fromただ1つの定義(宣言の分量::列挙の選択肢数(2)).文字列(), "選択肢数2");
     }
 }

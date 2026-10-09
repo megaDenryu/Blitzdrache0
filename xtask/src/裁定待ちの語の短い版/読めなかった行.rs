@@ -22,7 +22,7 @@ pub(super) enum 行の読み取りError {
 }
 
 impl 読めなかった行 {
-    pub(super) fn 生成する(行番号: usize, 理由: 行の読み取りError) -> Self {
+    pub(super) fn new(行番号: usize, 理由: 行の読み取りError) -> Self {
         Self { 行番号, 理由 }
     }
 

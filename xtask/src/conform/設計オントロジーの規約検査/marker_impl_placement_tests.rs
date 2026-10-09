@@ -9,7 +9,7 @@ const 設計解釈マーカーを実装した型の定義: &str = "pub struct �
 
 // 警告の在り処(パスと行番号)の一覧。
 fn 警告の在り処一覧(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Vec<(PathBuf, usize)> {
-    クレート構文検査::生成する(ソース一覧)
+    クレート構文検査::new(ソース一覧)
         .設計解釈マーカーを実装した型の定義のファイルの外にある実装の警告一覧()
         .into_iter()
         .map(|警告| (警告.パス, 警告.行番号))
@@ -40,7 +40,7 @@ fn 別のファイルのトレイトの実装とunsafeの実装は警告にな�
 fn 別のファイルの設計解釈マーカーの実装は警告になり違反の一覧へは入らない() {
     let 甲 = ソース("crates/a/src/x.rs", "pub struct 規則;\nimpl M不変Data for 規則 {}\n");
     let 乙 = ソース("crates/a/src/y.rs", "use crate::x::規則;\nimpl MStateMachineReadOnlyInput for 規則 {}\n");
-    let 検査 = クレート構文検査::生成する(vec![甲, 乙]);
+    let 検査 = クレート構文検査::new(vec![甲, 乙]);
     let 説明一覧: Vec<String> = 検査.設計解釈マーカーを実装した型の定義のファイルの外にある実装の警告一覧().into_iter().map(|警告| 警告.説明).collect();
     assert_eq!(説明一覧.len(), 1, "{説明一覧:?}");
     assert!(
