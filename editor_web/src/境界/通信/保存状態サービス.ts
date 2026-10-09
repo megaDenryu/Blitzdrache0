@@ -22,14 +22,14 @@ export class 保存状態サービス {
         return this._チャンク状態マップ.get(キー) ?? { 文言: '未保存(初期生成)', エラーか: false }
     }
 
-    public 大域状態を更新する(文言: string, エラーか: boolean): void {
+    public set大域状態(文言: string, エラーか: boolean): void {
         this._大域状態 = { 文言, エラーか }
         for (const リスナー of this._大域リスナー一覧) {
             リスナー(this._大域状態)
         }
     }
 
-    public チャンク状態を更新する(座標: チャンク座標, 文言: string, エラーか: boolean): void {
+    public setチャンク状態(座標: チャンク座標, 文言: string, エラーか: boolean): void {
         const キー = チャンク座標キーを生成する(座標)
         const 状態: 保存状態情報 = { 文言, エラーか }
         this._チャンク状態マップ.set(キー, 状態)

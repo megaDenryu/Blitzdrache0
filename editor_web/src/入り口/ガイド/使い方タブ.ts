@@ -36,9 +36,9 @@ export class 使い方タブ extends LV2HtmlComponentBase {
     public 寸法を合わせる(): void {}
 
     // 実際に前面へ出て見られたときに閲覧済みとして記録する(構築しただけでは記録しない)。
-    public 前面になった(): void {
+    public on前面になった(): void {
         使い方の閲覧記録を書く()
     }
 
-    public 背面になった(): void {}
+    public on背面になった(): void {}
 }

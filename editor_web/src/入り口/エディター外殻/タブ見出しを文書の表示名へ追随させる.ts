@@ -4,7 +4,7 @@ import type { 外殻レイアウト } from 'VscodeShellLayout'
 // それぞれ宣言し、この1つの実装が両方の届け先になる。共通の型を1箇所へ置いて両ツールから参照させる
 // ことはできない。層の向きが「入り口はツールルートを知ってよい」の一方向だからである。
 export interface I文書の表示名の届け先 {
-    表示名が変わった(新しい表示名: string): void
+    on表示名が変わった(新しい表示名: string): void
 }
 
 // 文書の表示名が変わったとき、その文書を開いているタブの見出しを同じ名前へ差し替える。
@@ -16,7 +16,7 @@ export class タブ見出しを文書の表示名へ追随させる implements I
         private readonly _タブの文字列: string,
     ) {}
 
-    public 表示名が変わった(新しい表示名: string): void {
+    public on表示名が変わった(新しい表示名: string): void {
         this._シェル.タブのラベルを変える(this._タブの文字列, 新しい表示名)
     }
 }

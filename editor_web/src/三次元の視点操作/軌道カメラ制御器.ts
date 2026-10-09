@@ -79,19 +79,19 @@ export class 軌道カメラ制御器 {
 
     // 注視点の高さだけを直接差し替える。地形追従カメラ制御器が地形の高さへ追従させるために使う
     // (水平角・垂直角・距離は変えないため、カメラは注視点と同じ量だけ上下する)。
-    public 注視点の高さを設定する(高さ: number): void {
+    public set注視点の高さ(高さ: number): void {
         this._注視点.y = 高さ
         this.更新する()
     }
 
     // 注視点を名指した地点へ移す。編集の対象ぜんたいが画面へ収まる置き場を呼び出し側が決めるときに使う。
-    public 注視点を設定する(x: number, y: number, z: number): void {
+    public set注視点(x: number, y: number, z: number): void {
         this._注視点.set(x, y, z)
         this.更新する()
     }
 
     // 注視点からの距離を名指した値へ移す。最小と最大の間へ収めるのは拡大縮小と同じ規律である。
-    public 距離を設定する(距離: number): void {
+    public set距離(距離: number): void {
         this._距離 = Math.max(this._最小距離, Math.min(this._最大距離, 距離))
         this.更新する()
     }

@@ -1,6 +1,6 @@
 import type { 読込結果, 保存結果 } from './サーバー通信結果.ts'
 import { 読込成功, 読込無し, 読込失敗, 保存成功, 保存失敗 } from './サーバー通信結果.ts'
-import { 応答からエラーを読み取る, 通信例外をエラーへ変換する } from './サーバー応答解析.ts'
+import { 応答からエラーを読み取る, to通信例外のサーバー通信Error } from './サーバー応答解析.ts'
 
 // バイナリ本文(octet-stream)のREST往復(GET/PUT)を安全に実行する共通手続き。
 export async function バイナリを取得する(通信先: string): Promise<読込結果<ArrayBufferLike>> {
@@ -15,7 +15,7 @@ export async function バイナリを取得する(通信先: string): Promise<�
         const バッファ = await 応答.arrayBuffer()
         return 読込成功(バッファ)
     } catch (原因) {
-        return 読込失敗(通信例外をエラーへ変換する(原因))
+        return 読込失敗(to通信例外のサーバー通信Error(原因))
     }
 }
 
@@ -31,6 +31,6 @@ export async function バイナリを送信する(通信先: string, バイト�
         }
         return 保存成功()
     } catch (原因) {
-        return 保存失敗(通信例外をエラーへ変換する(原因))
+        return 保存失敗(to通信例外のサーバー通信Error(原因))
     }
 }

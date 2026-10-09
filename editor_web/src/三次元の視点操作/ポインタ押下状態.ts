@@ -26,7 +26,7 @@ export class ポインタ押下状態 {
         return null
     }
 
-    public 押された(事象: MouseEvent): void {
+    public on押された(事象: MouseEvent): void {
         this._直前の横位置 = 事象.clientX
         this._直前の縦位置 = 事象.clientY
         if (事象.button === 0) this._左ボタン押下中 = true
@@ -38,7 +38,7 @@ export class ポインタ押下状態 {
         }
     }
 
-    public 離された(事象: MouseEvent): void {
+    public on離された(事象: MouseEvent): void {
         if (事象.button === 0) this._左ボタン押下中 = false
         if (事象.button === 2) this._右ボタン押下中 = false
         if (事象.button === 1) this._中ボタン押下中 = false

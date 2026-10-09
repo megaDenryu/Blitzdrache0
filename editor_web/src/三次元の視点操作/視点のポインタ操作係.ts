@@ -1,6 +1,6 @@
 import { カメラ操作適用器, type カメラ操作対象ビュー } from './カメラ操作適用器.ts'
 import { ポインタ押下状態 } from './ポインタ押下状態.ts'
-import { ポインタ操作の割り当てを決める } from './ポインタ操作割り当て.ts'
+import { ポインタ操作の割り当てを判定する } from './ポインタ操作割り当て.ts'
 
 // 押し下がっているボタンと三次元ビューを保持し、ポインタの動きを視点の操作へ回す操作サービス。
 // 三次元を持つエディターのポインタ配線は、押した・動いた・離したをこの型へ渡すだけでよく、
@@ -14,12 +14,12 @@ export class 視点のポインタ操作係 {
         this._適用器 = new カメラ操作適用器(ビュー)
     }
 
-    public 押された(事象: MouseEvent): void {
-        this._押下.押された(事象)
+    public on押された(事象: MouseEvent): void {
+        this._押下.on押された(事象)
     }
 
-    public 離された(事象: MouseEvent): void {
-        this._押下.離された(事象)
+    public on離された(事象: MouseEvent): void {
+        this._押下.on離された(事象)
     }
 
     public get 左ボタン押下中(): boolean {
@@ -32,6 +32,6 @@ export class 視点のポインタ操作係 {
         const 移動量 = this._押下.移動量を取り出す(事象)
         const ボタン = this._押下.押しているボタン
         if (ボタン === null) return false
-        return this._適用器.視点の操作として適用したか(ポインタ操作の割り当てを決める(ボタン), 移動量.横, 移動量.縦)
+        return this._適用器.視点の操作として適用したか(ポインタ操作の割り当てを判定する(ボタン), 移動量.横, 移動量.縦)
     }
 }

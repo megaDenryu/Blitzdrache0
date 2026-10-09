@@ -7,10 +7,10 @@ import { 起動時タブ計画を立てる } from './起動時タブ計画.ts'
 class 偽ツール implements 実行可能ツール {
     public 前面化回数 = 0
     public 寸法を合わせる(): void {}
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.前面化回数++
     }
-    public 背面になった(): void {}
+    public on背面になった(): void {}
     public delete(): void {}
 }
 

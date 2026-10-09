@@ -18,21 +18,21 @@ export class タブ識別子 {
         return new タブ識別子('マテリアル')
     }
 
-    public static 建物から生成する(建物定義ID: 建物定義ID): タブ識別子 {
+    public static from建物定義ID(建物定義ID: 建物定義ID): タブ識別子 {
         return new タブ識別子(`建物_${建物定義ID}`)
     }
 
-    public static 楽曲から生成する(楽曲ID: 楽曲ID): タブ識別子 {
+    public static from楽曲ID(楽曲ID: 楽曲ID): タブ識別子 {
         return new タブ識別子(`楽曲_${楽曲ID}`)
     }
 
-    public static チャンクから生成する(座標: チャンク座標): タブ識別子 {
+    public static fromチャンク座標(座標: チャンク座標): タブ識別子 {
         return new タブ識別子(`チャンク_${座標.x}_${座標.z}`)
     }
 
     // VscodeShellLayoutのタブ選択・タブ閉じるイベントは生のstringでタブIDを渡してくる。
     // 外部から受け取った文字列をこの型へ戻す境界はここ1箇所に閉じる。
-    public static 文字列から復元する(文字列: string): タブ識別子 {
+    public static from文字列(文字列: string): タブ識別子 {
         return new タブ識別子(文字列)
     }
 
