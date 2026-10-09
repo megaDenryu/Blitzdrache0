@@ -9,7 +9,7 @@
 use std::path::{Path, PathBuf};
 
 use super::super::violation::違反;
-use super::super::走査した原文の一覧::{斜線で揃えたパス, 走査した原文の一覧};
+use super::super::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use super::手書きの宣言::生成先の表記一覧;
 use super::生成物の取り込み::波括弧の中の取り込み先;
 use super::生成物の見出し::生成物の見出し;
@@ -28,7 +28,7 @@ pub(super) enum 見出しの結び付けError {
 }
 
 impl Graphiteの生成物の一覧 {
-    pub fn 原文一覧から見分ける(原文一覧: &走査した原文の一覧) -> Self {
+    pub fn 原文一覧から見分ける(原文一覧: &走査した原文List) -> Self {
         let mut 一覧 = Self {
             生成物一覧: Vec::new(),
             結び付かない見出し一覧: Vec::new(),
@@ -90,7 +90,7 @@ impl 見出しの結び付けError {
 }
 
 // 生成元はパッケージのディレクトリからの相対で書かれている。このファイルの祖先を根として1つずつ試し、一覧に在る最初のものを採る。
-fn find生成元<'a>(原文一覧: &'a 走査した原文の一覧, 生成物: &Path, 生成元: &str) -> Option<(PathBuf, &'a str)> {
+fn find生成元<'a>(原文一覧: &'a 走査した原文List, 生成物: &Path, 生成元: &str) -> Option<(PathBuf, &'a str)> {
     生成物.ancestors().skip(1).find_map(|根| {
         let 候補 = 根.join(生成元);
         原文一覧.findパスの原文(&候補).map(|原文| (候補, 原文))

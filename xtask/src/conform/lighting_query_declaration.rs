@@ -14,11 +14,11 @@ mod table;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use table::{取り込む側一覧, 宣言の正本, 正本一覧};
 
-pub fn 全シェーダーを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全シェーダーを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 正本 in &正本一覧 {
         違反一覧.extend(check正本の宣言(読み手, 正本)?);
@@ -31,7 +31,7 @@ pub fn 全シェーダーを検査する(読み手: &リポジトリの中のソ
 }
 
 /// 宣言の消失を「一致した」と読み替えないため、正本に受け持つ番号が揃っていることを先に確かめる。
-fn check正本の宣言(読み手: &リポジトリの中のソースの読み手, 正本: &宣言の正本) -> Result<Vec<違反>, 規約検査の破れ> {
+fn check正本の宣言(読み手: &リポジトリの中のソースの読み手, 正本: &宣言の正本) -> Result<Vec<違反>, 規約検査Error> {
     let パス = 正本.パス;
     let 内容 = 読み手.読む(Path::new(パス))?;
     let mut 違反一覧 = Vec::new();

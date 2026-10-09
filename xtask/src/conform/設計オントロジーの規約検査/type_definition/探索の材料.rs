@@ -9,13 +9,13 @@ use std::path::{Path, PathBuf};
 
 use super::super::module_path::enclosing_module::行の字句位置;
 use super::super::module_path::モジュールパス;
-use super::super::module_path::在るモジュールの一覧::在るモジュールの一覧;
+use super::super::module_path::在るモジュールの一覧::在るモジュールSet;
 use super::{型の在り処の問い, 定義ブロックの結果};
 
 pub struct 定義の探索の材料 {
     ソース一覧: Vec<(PathBuf, Vec<String>)>,
     字句位置の一覧: Vec<Vec<行の字句位置>>, // ソース一覧と同じ並びの、ファイルごとの行ごとの字句位置
-    在るモジュール一覧: 在るモジュールの一覧,
+    在るモジュール一覧: 在るモジュールSet,
 }
 
 /// 走査したファイル1つ。パスとコードだけの行の一覧と、同じ並びの行ごとの字句位置を借りて持つ。
@@ -29,7 +29,7 @@ pub struct 走査したファイル<'a> {
 impl 定義の探索の材料 {
     /// 走査したソースの一覧から、行ごとの字句位置の一覧と在るモジュールの一覧を1度だけ組んで持つ。
     pub fn new(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Self {
-        let 在るモジュール一覧 = 在るモジュールの一覧::ソース一覧から集める(&ソース一覧);
+        let 在るモジュール一覧 = 在るモジュールSet::ソース一覧から集める(&ソース一覧);
         let 字句位置の一覧 = ソース一覧.iter().map(|(パス, 行一覧)| モジュールパス::fromファイルのパス(パス).行ごとの字句位置一覧(行一覧)).collect();
         Self {
             ソース一覧,
@@ -44,7 +44,7 @@ impl 定義の探索の材料 {
     }
 
     /// 起点の予約語の無いパスの起点を決める、在るモジュールの一覧。
-    pub(super) fn 在るモジュール(&self) -> &在るモジュールの一覧 {
+    pub(super) fn 在るモジュール(&self) -> &在るモジュールSet {
         &self.在るモジュール一覧
     }
 

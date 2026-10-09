@@ -13,7 +13,7 @@
 
 use std::path::Path;
 
-use super::super::error::規約検査の破れ;
+use super::super::error::規約検査Error;
 use super::super::source_lexing::{字句の区分, 字句の断片, 字句へ分ける};
 use super::super::violation::違反;
 use super::super::ソースごとの判定::原文から違反を見つける判定;
@@ -41,9 +41,9 @@ pub(super) struct リポジトリに頼る書き方の判定 {
 impl リポジトリに頼る書き方の判定 {
     /// リポジトリルートを開き、直下のファイルとディレクトリの名前に出力の木の名前を足して持つ。検査のたびに読むのは、名前を写して持つと直下にディレクトリを足したときに古びるためである。
     /// 出力の木は CARGO_TARGET_DIR でよそへ移せるため、直下に無くても足す。
-    pub(super) fn try_fromリポジトリルート(リポジトリ: &リポジトリの中のパス) -> Result<Self, 規約検査の破れ> {
+    pub(super) fn try_fromリポジトリルート(リポジトリ: &リポジトリの中のパス) -> Result<Self, 規約検査Error> {
         let リポジトリルート = リポジトリ.このディレクトリ();
-        let 読めなかった = |誤り| 規約検査の破れ::検査対象のディレクトリを読めなかった {
+        let 読めなかった = |誤り| 規約検査Error::検査対象のディレクトリを読めなかった {
             ディレクトリ: リポジトリルート.外部の道具へ渡すパス().to_path_buf(),
             誤り,
         };

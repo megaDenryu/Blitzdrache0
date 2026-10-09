@@ -14,11 +14,11 @@ mod display;
 
 use std::path::PathBuf;
 
-use crate::file_scan::ファイル走査の破れ;
-use crate::type_metrics::型計測の破れ;
+use crate::file_scan::ファイル走査Error;
+use crate::type_metrics::型計測Error;
 
 #[derive(Debug)]
-pub enum 規約検査の破れ {
+pub enum 規約検査Error {
     検査対象のファイルを読めなかった {
         パス: PathBuf,
         誤り: std::io::Error,
@@ -27,12 +27,12 @@ pub enum 規約検査の破れ {
         ディレクトリ: PathBuf,
         誤り: std::io::Error,
     }, // 依存の白リスト検査等、ディレクトリそのものを開く検査だけが持つ破れ
-    検査対象のファイルを走査できなかった(ファイル走査の破れ),
+    検査対象のファイルを走査できなかった(ファイル走査Error),
     リポジトリの中の表記を読めなかった {
         表記: PathBuf,
         理由: blitz_file::名前を作れない理由,
     }, // 検査が名指す表記が、リポジトリのルートからの相対のファイルかディレクトリとして読めない
-    型の計測を実行できなかった(型計測の破れ), // 型ごとの分量の台帳の検査だけが持つ破れ。計測の材料を読めなかった
+    型の計測を実行できなかった(型計測Error), // 型ごとの分量の台帳の検査だけが持つ破れ。計測の材料を読めなかった
     定数の宣言が無い {
         パス: &'static str,
         前置き: &'static str,
@@ -79,23 +79,23 @@ pub enum 規約検査の破れ {
     },
 }
 
-impl std::error::Error for 規約検査の破れ {}
+impl std::error::Error for 規約検査Error {}
 
 /// ファイルの走査の破れを規約検査の破れへ載せる境界。走査の側は自分が規約検査の一部であることを知らない。
-impl From<ファイル走査の破れ> for 規約検査の破れ {
-    fn from(破れ: ファイル走査の破れ) -> Self {
+impl From<ファイル走査Error> for 規約検査Error {
+    fn from(破れ: ファイル走査Error) -> Self {
         Self::検査対象のファイルを走査できなかった(破れ)
     }
 }
 
 /// 型の計測の破れを規約検査の破れへ載せる境界。計測の側は自分が規約検査の一部であることを知らない。
-impl From<型計測の破れ> for 規約検査の破れ {
-    fn from(破れ: 型計測の破れ) -> Self {
+impl From<型計測Error> for 規約検査Error {
+    fn from(破れ: 型計測Error) -> Self {
         Self::型の計測を実行できなかった(破れ)
     }
 }
 
-impl 規約検査の破れ {
+impl 規約検査Error {
     /// 走査で得たパスを読めなかったときの破れ。読み取りの呼び出しが各検査に散るため、組み立てをここへ1つ置く。
     pub(crate) fn ファイルを読めなかった(パス: &std::path::Path, 誤り: std::io::Error) -> Self {
         Self::検査対象のファイルを読めなかった { パス: パス.to_path_buf(), 誤り }

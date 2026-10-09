@@ -9,13 +9,13 @@
 use blitz_file::絶対ディレクトリパス;
 
 #[derive(Debug)]
-pub enum ファイル走査の破れ {
+pub enum ファイル走査Error {
     ディレクトリを読めなかった { ディレクトリ: 絶対ディレクトリパス, 誤り: std::io::Error },
 }
 
-impl std::error::Error for ファイル走査の破れ {}
+impl std::error::Error for ファイル走査Error {}
 
-impl std::fmt::Display for ファイル走査の破れ {
+impl std::fmt::Display for ファイル走査Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ディレクトリを読めなかった { ディレクトリ, 誤り } => {

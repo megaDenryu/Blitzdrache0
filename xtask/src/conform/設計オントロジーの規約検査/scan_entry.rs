@@ -7,11 +7,11 @@
 use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Component, Path, PathBuf};
 
-use super::super::error::規約検査の破れ;
+use super::super::error::規約検査Error;
 use super::super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
 use super::super::report::検査の報告;
 use super::super::source_lexing::コードだけの行一覧;
-use super::super::走査した原文の一覧::走査した原文の一覧;
+use super::super::走査した原文の一覧::走査した原文List;
 use super::module_structure_assertion::モジュール構造の一致検査;
 use super::syntax_checker::クレート構文検査;
 use crate::file_scan;
@@ -19,7 +19,7 @@ use crate::file_scan;
 /// Graphiteの生成物から外す警告の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す警告: &str = "設計解釈マーカーの実装の置き場の警告";
 
-pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査の破れ> {
+pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let mut 原文一覧 = Vec::new();
     let リポジトリ = 読み手.リポジトリ();
     for パス in file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &["rs"])?
@@ -34,7 +34,7 @@ pub fn 全ファイルを検査する(読み手: &リポジトリの中のソー
 
 /// 読み終えた原文の一覧を検査する。ファイルを読む境界から分けるのは、試験が原文を組んで同じ工程を通すためである。
 pub(super) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>) -> 検査の報告 {
-    let 原文一覧 = 走査した原文の一覧::new(原文一覧);
+    let 原文一覧 = 走査した原文List::new(原文一覧);
     let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&原文一覧);
     let mut モジュール構造の違反一覧 = Vec::new();
     let mut ソース一覧 = Vec::new();

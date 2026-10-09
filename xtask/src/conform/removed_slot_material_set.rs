@@ -10,7 +10,7 @@
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use crate::file_scan;
 
@@ -28,7 +28,7 @@ const 廃止語一覧: [&str; 7] = [
     "Sampler2D baseColorTexture",
 ];
 
-pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let 走査する木 = [リポジトリ.クレートの置き場().このディレクトリ(), リポジトリ.シェーダーの置き場().このディレクトリ()];
     let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &走査する木, &走査対象拡張子一覧)?;

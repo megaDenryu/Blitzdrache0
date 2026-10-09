@@ -13,7 +13,7 @@ use super::super::リポジトリの中のソースの読み手の定義::リポ
 use std::path::{Path, PathBuf};
 
 use super::extract;
-use crate::conform::error::規約検査の破れ;
+use crate::conform::error::規約検査Error;
 use crate::conform::source_lexing;
 use crate::conform::violation::違反;
 
@@ -92,7 +92,7 @@ pub(super) fn 台帳のファイルか(パス: &Path) -> bool {
 
 /// 一覧に載っているのに台帳でなくなったファイルを違反として報告し、一覧からの削除を強制する。
 /// 台帳であることの印は、対象の文字列(ファイル名らしい文字列リテラル)を1つ以上列挙していることである。
-pub(super) fn 一覧の陳腐化を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub(super) fn 一覧の陳腐化を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 台帳 in 対象の文字列を列挙する台帳一覧 {
         let 内容 = 読み手.読む(Path::new(台帳))?;

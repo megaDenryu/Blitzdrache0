@@ -12,7 +12,7 @@
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::source_lexing;
 use super::violation::違反;
 use crate::file_scan;
@@ -20,7 +20,7 @@ use crate::リポジトリのパス::{出力の木の名前, 出力の木の名�
 
 const 走査する拡張子一覧: [&str; 1] = ["rs"];
 
-pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let 木の名前 = 出力の木の名前;
     let 木の下を指す接頭辞 = format!("{木の名前}/");

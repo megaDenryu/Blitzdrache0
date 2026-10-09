@@ -8,11 +8,11 @@
 
 use std::path::PathBuf;
 
-use super::error::型計測の破れ;
+use super::error::型計測Error;
 use super::file_observation::ファイルの観測;
 use super::走査対象の原文を集める;
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
-use crate::conform::走査した原文の一覧::走査した原文の一覧;
+use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 /// Graphiteの生成物を除いたファイルごとの観測。除いた生成物のパスを一緒に持つ。
@@ -23,12 +23,12 @@ pub struct 生成物を除いた観測 {
 
 impl 生成物を除いた観測 {
     /// 走査対象のRustファイルを読み、生成物を除いて観測へ写す。
-    pub fn 走査対象から集める(リポジトリ: &リポジトリの中のパス) -> Result<Self, 型計測の破れ> {
-        Ok(Self::原文一覧から組む(&走査した原文の一覧::new(走査対象の原文を集める(リポジトリ)?)))
+    pub fn 走査対象から集める(リポジトリ: &リポジトリの中のパス) -> Result<Self, 型計測Error> {
+        Ok(Self::原文一覧から組む(&走査した原文List::new(走査対象の原文を集める(リポジトリ)?)))
     }
 
     /// 読んだ原文の一覧から、見出しで認めた生成物を除いて観測へ写す。
-    pub fn 原文一覧から組む(原文一覧: &走査した原文の一覧) -> Self {
+    pub fn 原文一覧から組む(原文一覧: &走査した原文List) -> Self {
         let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(原文一覧);
         let 観測一覧 = 原文一覧
             .並び()

@@ -8,10 +8,10 @@ mod tests;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 
-pub(super) fn 全接点を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub(super) fn 全接点を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 接点 in table::全接点() {
         let パス = Path::new(接点.パス);

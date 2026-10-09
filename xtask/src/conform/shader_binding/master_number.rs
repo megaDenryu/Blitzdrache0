@@ -7,11 +7,11 @@
 use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::Path;
 
-use crate::conform::error::規約検査の破れ;
+use crate::conform::error::規約検査Error;
 
-pub(super) fn 正本の束縛番号を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<u32, 規約検査の破れ> {
+pub(super) fn 正本の束縛番号を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<u32, 規約検査Error> {
     let 内容 = 読み手.読む(Path::new(パス))?;
-    番号を取り出す(&内容, 前置き).ok_or(規約検査の破れ::束縛番号を読めない { パス, 前置き })
+    番号を取り出す(&内容, 前置き).ok_or(規約検査Error::束縛番号を読めない { パス, 前置き })
 }
 
 /// 前置きで始まる行を1本見つけ、前置きを取り除いた残りの最初の丸括弧の中身を数として読む。

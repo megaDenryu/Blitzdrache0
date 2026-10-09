@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use blitz_file::{ディレクトリの中の項目, 絶対ディレクトリパス};
 
 use super::graphiteへの依存::graphiteに依存するか;
-use super::照合の失敗::Graphiteの生成物の照合の失敗;
+use super::照合の失敗::Graphiteの生成物の照合Error;
 use crate::file_scan;
 use crate::リポジトリのパス::{パッケージのパス, リポジトリの中のパス};
 
@@ -18,9 +18,9 @@ pub(super) struct Graphiteに依存するパッケージ {
 
 impl Graphiteに依存するパッケージ {
     /// クレートの置き場の直下を並べ、パッケージ宣言を読めて graphite へ依存するものを集める。宣言の無いディレクトリは飛ばす。
-    pub(super) fn クレートの置き場から集める(リポジトリ: &リポジトリの中のパス) -> Result<Vec<Self>, Graphiteの生成物の照合の失敗> {
+    pub(super) fn クレートの置き場から集める(リポジトリ: &リポジトリの中のパス) -> Result<Vec<Self>, Graphiteの生成物の照合Error> {
         let 置き場 = リポジトリ.クレートの置き場().このディレクトリ();
-        let 項目一覧 = 置き場.中身を並べる().map_err(|誤り| Graphiteの生成物の照合の失敗::ファイルを読めなかった { パス: 置き場.to_string(), 誤り })?;
+        let 項目一覧 = 置き場.中身を並べる().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった { パス: 置き場.to_string(), 誤り })?;
         let mut 一覧 = Vec::new();
         for 項目 in 項目一覧 {
             let ディレクトリの中の項目::ディレクトリ(ディレクトリ) = 項目 else {

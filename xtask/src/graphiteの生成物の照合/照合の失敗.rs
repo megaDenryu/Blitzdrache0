@@ -7,7 +7,7 @@ use super::生成器の版::生成器の版の食い違い;
 
 /// 照合が失敗した理由。
 #[derive(Debug)]
-pub(super) enum Graphiteの生成物の照合の失敗 {
+pub(super) enum Graphiteの生成物の照合Error {
     ファイルを読めなかった { パス: String, 誤り: std::io::Error },
     原文を読めなかった { 破れ: String },
     Cargoの置き場が分からない,
@@ -18,7 +18,7 @@ pub(super) enum Graphiteの生成物の照合の失敗 {
     生成物が宣言と一致しない { パッケージ: String, 終了状態: std::process::ExitStatus },
 }
 
-impl std::fmt::Display for Graphiteの生成物の照合の失敗 {
+impl std::fmt::Display for Graphiteの生成物の照合Error {
     fn fmt(&self, 書き先: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ファイルを読めなかった { パス, 誤り } => write!(書き先, "{パス} を読めなかった({誤り})"),

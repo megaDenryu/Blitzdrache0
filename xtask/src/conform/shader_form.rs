@@ -13,11 +13,11 @@ mod table;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::source_lexing::コードだけの行一覧;
 use super::violation::違反;
 
-pub fn 全シェーダーの原文の形を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全シェーダーの原文の形を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 契約 in &table::契約一覧 {
         let 内容 = 読み手.読む(Path::new(契約.パス))?;

@@ -9,7 +9,7 @@
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::PathBuf;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use crate::file_scan;
 
@@ -21,7 +21,7 @@ const 定義ファイル: &str = "lighting_query/mod.rs";
 /// 唯一の呼び出し元。フェンス待ちの後に呼ばれることをこのファイルの冒頭が述べる。
 const 唯一の呼び出し元: &str = "renderer/uniform_write.rs";
 
-pub fn 照明問い合わせスロットへの書き込み元を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 照明問い合わせスロットへの書き込み元を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &走査対象拡張子一覧)?;
     let mut 違反一覧 = Vec::new();

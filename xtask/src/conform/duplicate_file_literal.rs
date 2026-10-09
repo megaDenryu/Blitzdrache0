@@ -29,12 +29,12 @@ use super::リポジトリの中のソースの読み手の定義::リポジト�
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::source_lexing;
 use super::violation::違反;
 use tally::検査の集計;
 
-pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let ファイル一覧 = scan_scope::走査するファイル一覧を集める(リポジトリ)?;
     let mut 集計 = 検査の集計::new();
@@ -54,7 +54,7 @@ pub(super) struct 出現箇所 {
     pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元の置き場から解いたファイル
 }
 
-fn 出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査の破れ> {
+fn 出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査Error> {
     let mut 出現表: BTreeMap<String, Vec<出現箇所>> = BTreeMap::new();
     for パス in ファイル一覧 {
         let 内容 = 読み手.読む(パス)?;

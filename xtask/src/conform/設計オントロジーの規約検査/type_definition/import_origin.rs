@@ -5,7 +5,7 @@
 
 use super::super::module_path::enclosing_module::行の字句位置;
 use super::super::module_path::モジュールパス;
-use super::super::module_path::在るモジュールの一覧::在るモジュールの一覧;
+use super::super::module_path::在るモジュールの一覧::在るモジュールSet;
 use super::super::use_resolution::{取り込みの項目, 書き出しの行付きの取り込みの項目一覧};
 
 /// `use` 行から取り込み元を求めた結果。
@@ -21,7 +21,7 @@ pub enum 取り込み元を求めた結果 {
 pub struct 取り込み元の問い<'a> {
     pub 型名: &'a str,
     pub 実装の位置: &'a 行の字句位置,
-    pub 在るモジュール: &'a 在るモジュールの一覧,
+    pub 在るモジュール: &'a 在るモジュールSet,
 }
 
 impl 取り込み元の問い<'_> {

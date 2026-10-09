@@ -10,7 +10,7 @@ use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
 use crate::conform::設計オントロジーの規約検査::module_declaration::{モジュール宣言, 置き場の指定};
 use crate::conform::設計オントロジーの規約検査::module_declaration_extract::モジュール宣言の抽出;
 use crate::conform::設計オントロジーの規約検査::module_path::ソースのファイルの末尾;
-use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文の一覧};
+use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
@@ -21,7 +21,7 @@ pub struct 本番のソース {
 
 /// 適用範囲のクレートの原文と、その中のGraphiteの生成物の一覧。モジュールの宣言1つがどこへ辿れるかを答える。
 struct 適用範囲の原文 {
-    原文一覧: 走査した原文の一覧,
+    原文一覧: 走査した原文List,
     生成物: Graphiteの生成物の一覧,
 }
 
@@ -80,7 +80,7 @@ impl 本番のソース {
 
 impl 適用範囲の原文 {
     fn new(原文一覧: Vec<(PathBuf, String)>) -> Self {
-        let 原文一覧 = 走査した原文の一覧::new(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
+        let 原文一覧 = 走査した原文List::new(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
         let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&原文一覧);
         Self { 原文一覧, 生成物 }
     }

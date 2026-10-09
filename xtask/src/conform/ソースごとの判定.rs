@@ -9,7 +9,7 @@ use std::path::Path;
 
 use blitz_file::絶対ファイルパス;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::report::検査の報告;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
@@ -29,7 +29,7 @@ pub(super) enum 集めたソース {
 
 impl 集めたソース {
     /// 集めたファイルを読んで判定し、違反と検査した件数の報告を作る。判定できないなら、その理由の違反1件だけの報告を作る。
-    pub(super) fn 判定して報告を作る(self, 読み手: &リポジトリの中のソースの読み手, 判定: &impl 原文から違反を見つける判定) -> Result<検査の報告, 規約検査の破れ> {
+    pub(super) fn 判定して報告を作る(self, 読み手: &リポジトリの中のソースの読み手, 判定: &impl 原文から違反を見つける判定) -> Result<検査の報告, 規約検査Error> {
         let (ファイル一覧, 対象の説明) = match self {
             Self::判定できない(違反) => return Ok(検査の報告::new(vec![違反], Vec::new())),
             Self::判定できる { ファイル一覧, 対象の説明 } => (ファイル一覧, 対象の説明),

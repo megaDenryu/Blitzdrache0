@@ -15,12 +15,12 @@ use std::path::{Path, PathBuf};
 
 pub use 斜線の表記::斜線で揃えたパス;
 
-pub struct 走査した原文の一覧 {
+pub struct 走査した原文List {
     並び: Vec<(PathBuf, String)>,
     位置の索引: HashMap<斜線で揃えたパス, usize>, // 斜線で揃えたパスから並びの添字を引く
 }
 
-impl 走査した原文の一覧 {
+impl 走査した原文List {
     pub fn new(並び: Vec<(PathBuf, String)>) -> Self {
         let mut 位置の索引 = HashMap::with_capacity(並び.len());
         for (添字, (パス, _)) in 並び.iter().enumerate() {
@@ -45,10 +45,10 @@ impl 走査した原文の一覧 {
 mod tests {
     use std::path::{Path, PathBuf};
 
-    use super::走査した原文の一覧;
+    use super::走査した原文List;
 
-    fn 一覧を組む(対一覧: &[(&str, &str)]) -> 走査した原文の一覧 {
-        走査した原文の一覧::new(対一覧.iter().map(|(パス, 原文)| (PathBuf::from(パス), (*原文).to_string())).collect())
+    fn 一覧を組む(対一覧: &[(&str, &str)]) -> 走査した原文List {
+        走査した原文List::new(対一覧.iter().map(|(パス, 原文)| (PathBuf::from(パス), (*原文).to_string())).collect())
     }
 
     #[test]

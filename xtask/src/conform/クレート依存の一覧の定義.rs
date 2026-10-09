@@ -25,7 +25,7 @@ use std::path::Path;
 use blitz_file::絶対ファイルパス;
 
 use super::dependency_whitelist;
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 
@@ -45,7 +45,7 @@ impl クレート依存の一覧 {
     }
 
     /// クレートの置き場とツールの入口のパッケージ宣言を全部読む。読めない宣言と解析できない宣言は、解析の違反として持つ。
-    pub(super) fn ワークスペースから読む(読み手: &リポジトリの中のソースの読み手) -> Result<Self, 規約検査の破れ> {
+    pub(super) fn ワークスペースから読む(読み手: &リポジトリの中のソースの読み手) -> Result<Self, 規約検査Error> {
         Ok(Self::宣言の一覧から読む(読み手, dependency_whitelist::パッケージ宣言の一覧を集める(読み手)?))
     }
 

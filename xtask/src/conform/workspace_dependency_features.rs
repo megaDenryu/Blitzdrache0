@@ -12,7 +12,7 @@ mod declaration_tests;
 mod feature_list;
 mod ledger;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use declaration::依存節の行;
@@ -20,7 +20,7 @@ use ledger::機能台帳;
 
 const 依存節の見出し: &str = "[workspace.dependencies]";
 
-pub fn 全依存を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全依存を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let 宣言 = 読み手.リポジトリ().ワークスペースの宣言();
     let 内容 = 読み手.宣言したファイルを読む(宣言)?;
     Ok(内容から違反を集める(&読み手.表記(宣言), &内容))

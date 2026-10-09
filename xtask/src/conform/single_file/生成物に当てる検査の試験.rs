@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use super::super::graphiteのコード::Graphiteの生成物の一覧;
 use super::super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
-use super::super::走査した原文の一覧::走査した原文の一覧;
+use super::super::走査した原文の一覧::走査した原文List;
 use super::一ファイルの違反を集める;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
@@ -33,7 +33,7 @@ fn 違反を集める(パス: &str, 原文: &str, 生成物: &Graphiteの生成�
 #[test]
 fn 生成物には宣言の間のコメントだけの行だけを違反とし説明の注釈の行数と行数は当てない() {
     let 生成物の原文 = format!("// このファイルは Graphite が生成したため手編集しないこと。\n// 生成元: src/仮の区域網の宣言.rs:5\n\n{}", 本文());
-    let 一覧 = 走査した原文の一覧::new(vec![(PathBuf::from(生成元のパス), 宣言の原文.to_string()), (PathBuf::from(生成物のパス), 生成物の原文.clone())]);
+    let 一覧 = 走査した原文List::new(vec![(PathBuf::from(生成元のパス), 宣言の原文.to_string()), (PathBuf::from(生成物のパス), 生成物の原文.clone())]);
     let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&一覧);
     assert!(生成物.生成物か(Path::new(生成物のパス)));
     let 違反一覧 = 違反を集める(生成物のパス, &生成物の原文, &生成物);
@@ -43,7 +43,7 @@ fn 生成物には宣言の間のコメントだけの行だけを違反とし�
 
 #[test]
 fn 手書きのファイルには説明の注釈の行数と行数も当てる() {
-    let 一覧 = 走査した原文の一覧::new(vec![(PathBuf::from(手書きのパス), 本文())]);
+    let 一覧 = 走査した原文List::new(vec![(PathBuf::from(手書きのパス), 本文())]);
     let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&一覧);
     let 違反一覧 = 違反を集める(手書きのパス, &本文(), &生成物);
     let 行番号一覧: Vec<Option<usize>> = 違反一覧.iter().map(|(行番号, _)| *行番号).collect();

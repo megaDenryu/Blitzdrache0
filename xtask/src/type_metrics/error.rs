@@ -7,24 +7,24 @@
 
 use std::path::PathBuf;
 
-use crate::file_scan::ファイル走査の破れ;
+use crate::file_scan::ファイル走査Error;
 
 #[derive(Debug)]
-pub enum 型計測の破れ {
+pub enum 型計測Error {
     計測対象のファイルを読めなかった { パス: PathBuf, 誤り: std::io::Error },
-    計測対象のファイルを走査できなかった(ファイル走査の破れ),
+    計測対象のファイルを走査できなかった(ファイル走査Error),
 }
 
-impl std::error::Error for 型計測の破れ {}
+impl std::error::Error for 型計測Error {}
 
 /// ファイルの走査の破れを型計測の破れへ載せる境界。走査の側は自分が型計測の一部であることを知らない。
-impl From<ファイル走査の破れ> for 型計測の破れ {
-    fn from(破れ: ファイル走査の破れ) -> Self {
+impl From<ファイル走査Error> for 型計測Error {
+    fn from(破れ: ファイル走査Error) -> Self {
         Self::計測対象のファイルを走査できなかった(破れ)
     }
 }
 
-impl std::fmt::Display for 型計測の破れ {
+impl std::fmt::Display for 型計測Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::計測対象のファイルを読めなかった { パス, 誤り } => {

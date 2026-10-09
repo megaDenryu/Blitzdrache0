@@ -13,25 +13,25 @@
 use std::path::{Path, PathBuf};
 
 use super::declaration_comment_line::説明の注釈の行数の検査;
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
 use super::report::検査の報告;
 use super::violation::違反;
 use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
-use super::走査した原文の一覧::走査した原文の一覧;
+use super::走査した原文の一覧::走査した原文List;
 use super::{allow_lint, declaration_comment_line, doc_reference, drop_impl, ecs_abstract_name, forbidden_strings, line_count, module_import_boundary, rigid_raw_triplet, test_directory_layout, two_tier_fold_boundary};
 
 /// 生成物と認めたファイルから外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "行数・1つの宣言へ2行以上積んだ説明の注釈・参照パスの実在";
 
-pub fn ファイル単位の検査を行う(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<検査の報告, 規約検査の破れ> {
+pub fn ファイル単位の検査を行う(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<検査の報告, 規約検査Error> {
     let mut 並び = Vec::with_capacity(ファイル一覧.len());
     for パス in ファイル一覧 {
         let 内容 = 読み手.読む(パス)?;
         並び.push((パス.clone(), 内容));
     }
-    let 原文一覧 = 走査した原文の一覧::new(並び);
+    let 原文一覧 = 走査した原文List::new(並び);
     let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&原文一覧);
     let mut 違反一覧 = 生成物.結び付かない見出しの違反一覧();
     for (パス, 内容) in 原文一覧.並び() {

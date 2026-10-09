@@ -18,7 +18,7 @@ mod signature;
 #[cfg(test)]
 mod tests;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::graphiteのコード::対象外にした生成物;
 use super::report::検査の報告;
 use super::test_file::試験のためのファイルか;
@@ -29,7 +29,7 @@ use index::型の定義の索引;
 /// Graphiteの生成物から外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "親の型を丸ごと受け取る自由関数";
 
-pub fn 全ファイルの自由関数を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査の破れ> {
+pub fn 全ファイルの自由関数を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let 観測 = 生成物を除いた観測::走査対象から集める(読み手.リポジトリ())?;
     let 索引 = 型の定義の索引::from観測(&観測.観測一覧);
     let mut 検出一覧 = Vec::new();

@@ -8,7 +8,7 @@ mod 試験;
 
 use std::path::Path;
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::report::検査の報告;
 use super::violation::違反;
 use super::クレート依存の一覧の定義::{クレート依存の一覧, クレート名};
@@ -19,7 +19,7 @@ use super::検査した件数の報告::検査した件数;
 const 描画を知らないコア: &[&str] = &["blitz_chunk_editing_core", "blitz_editor_core"];
 const 禁じる描画クレート: &str = "blitz_render";
 
-pub fn コアの依存を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査の破れ> {
+pub fn コアの依存を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let クレートの置き場の表記 = 読み手.ディレクトリの表記(読み手.リポジトリ().クレートの置き場().このディレクトリ());
     Ok(一覧から検査する(クレート依存の一覧::ワークスペースから読む(読み手)?, &クレートの置き場の表記))
 }

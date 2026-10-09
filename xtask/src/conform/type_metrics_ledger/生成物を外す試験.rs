@@ -4,18 +4,18 @@
 
 use std::path::PathBuf;
 
-use crate::conform::走査した原文の一覧::走査した原文の一覧;
+use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::type_metrics::{ファイルの観測, 生成物を除いた観測, 集計する};
 
 const 宣言のファイル: &str = "crates/仮の経路網/src/仮の図式の宣言.rs";
 const 生成物のファイル: &str = "crates/仮の経路網/src/generated/仮の図式の生成物.rs";
 const 別のクレートのファイル: &str = "crates/仮の別の網/src/仮の地点.rs";
 
-fn 題材の原文一覧() -> 走査した原文の一覧 {
+fn 題材の原文一覧() -> 走査した原文List {
     let 宣言 = "pub struct 地点;\nimpl 地点 {\n    pub fn 名前を答える(&self) {}\n}\ngraphite::dynamic_graph_schema! {\n    generated = \"generated/仮の図式の生成物.rs\";\n    schema 図式 { node 地点; }\n}\n";
     let 生成物 = "// このファイルは Graphite が生成したため手編集しないこと。\n// 生成元: src/仮の図式の宣言.rs:5\nimpl 図式Insertable for super::地点 {\n    fn 挿入する(&self) {}\n}\n";
     let 別の地点 = "pub struct 地点;\n";
-    走査した原文の一覧::new(vec![
+    走査した原文List::new(vec![
         (PathBuf::from(宣言のファイル), 宣言.to_string()),
         (PathBuf::from(生成物のファイル), 生成物.to_string()),
         (PathBuf::from(別のクレートのファイル), 別の地点.to_string()),

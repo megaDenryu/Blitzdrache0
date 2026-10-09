@@ -9,7 +9,7 @@
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 
 const 対象ファイル: &str = "crates/blitz_render/src/renderer/replace_scene.rs";
@@ -17,7 +17,7 @@ const 対象ファイル: &str = "crates/blitz_render/src/renderer/replace_scene
 /// 禁じる呼び出し。エンジンの語彙とashの関数名の両方を見る。
 const 待ちの語一覧: [&str; 2] = ["gpuの全作業完了を待つ()", "device_wait_idle"];
 
-pub fn シーン差し替えのgpu全作業完了待ちを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn シーン差し替えのgpu全作業完了待ちを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let 内容 = 読み手.読む(Path::new(対象ファイル))?;
     Ok(ファイル1つを検査する(Path::new(対象ファイル), &内容))
 }

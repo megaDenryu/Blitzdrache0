@@ -11,7 +11,7 @@ mod table;
 use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
-use super::error::規約検査の破れ;
+use super::error::規約検査Error;
 use super::violation::違反;
 use table::{取り込む側, 検査対象一覧};
 
@@ -19,7 +19,7 @@ use table::{取り込む側, 検査対象一覧};
 /// 取り込む側に残っていたら違反とする。
 const フレーム定数の束縛番号一覧: [u32; 3] = [0, 1, 2];
 
-pub fn 全シェーダーを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査の破れ> {
+pub fn 全シェーダーを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 対象 in &検査対象一覧 {
         let 内容 = 読み手.読む(Path::new(対象.パス))?;

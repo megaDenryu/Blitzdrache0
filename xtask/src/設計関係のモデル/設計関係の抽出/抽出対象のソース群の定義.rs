@@ -12,7 +12,7 @@ use std::path::{Component, Path, PathBuf};
 
 use super::抽出できなかった行の定義::{抽出できなかった理由, 抽出できなかった行};
 use super::本番のソース::本番のソース;
-use crate::conform::error::規約検査の破れ;
+use crate::conform::error::規約検査Error;
 use crate::conform::設計オントロジーの規約検査::module_path::モジュールパス;
 use crate::conform::設計オントロジーの規約検査::syntax_checker::クレート構文検査;
 use crate::conform::設計オントロジーの規約検査::type_definition::{型の在り処の問い, 定義ブロックの結果};
@@ -28,11 +28,11 @@ pub struct 抽出対象のソース群 {
 
 impl 抽出対象のソース群 {
     /// `crates` 配下の各クレートの `src` の下の全 `.rs` を走査して組む。パスはリポジトリのルートからの相対で持つ。
-    pub fn try_from_crates配下(リポジトリ: &リポジトリの中のパス) -> Result<Self, 規約検査の破れ> {
+    pub fn try_from_crates配下(リポジトリ: &リポジトリの中のパス) -> Result<Self, 規約検査Error> {
         let パス一覧 = file_scan::リポジトリの中の木の下のファイルを集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &["rs"])?;
         let mut 原文一覧 = Vec::new();
         for (パス, ファイル) in パス一覧.into_iter().filter(|(パス, _)| srcの下か(パス)) {
-            let 内容 = ファイル.文字列として読む().map_err(|誤り| 規約検査の破れ::ファイルを読めなかった(&パス, 誤り))?;
+            let 内容 = ファイル.文字列として読む().map_err(|誤り| 規約検査Error::ファイルを読めなかった(&パス, 誤り))?;
             原文一覧.push((パス, 内容));
         }
         Ok(Self::from原文一覧(原文一覧))
