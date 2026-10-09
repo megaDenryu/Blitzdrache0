@@ -7,7 +7,7 @@
 
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M観測};
+use blitz_design::{M不変Data, M観測結果};
 
 use super::提示画像の画素の判定::提示画像の画素の判定の結果;
 use super::自動露出の一次計測の定義::{自動露出の一次計測, 落ち着くまでの経過, 補正段の範囲, 観測の区間, 観測の番号};
@@ -26,8 +26,8 @@ pub(crate) struct 画面の確かめの結果 {
     経過時間: Duration,
 }
 
-impl M不変データ for 画面の確かめの結果 {}
-impl M観測 for 画面の確かめの結果 {}
+impl M不変Data for 画面の確かめの結果 {}
+impl M観測結果 for 画面の確かめの結果 {}
 
 impl 画面の確かめの結果 {
     pub(super) fn 生成する(

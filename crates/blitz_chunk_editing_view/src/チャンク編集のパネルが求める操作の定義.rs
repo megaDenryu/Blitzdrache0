@@ -7,7 +7,7 @@
 use blitz_chunk_editing_core::地表材質::材質のコマンド;
 use blitz_chunk_editing_core::見下ろし図::見下ろし図のコマンド;
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのコマンド, 世界のファイルのコマンドを確かめられない理由};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{インスペクターのパネルを組む, 道具のボタンの説明};
 use sengen_egui::{ノード, 子};
 
@@ -27,8 +27,8 @@ pub enum チャンク編集のパネルが求める操作 {
     見下ろし図(見下ろし図のコマンド),
 }
 
-impl M不変データ for チャンク編集のパネルが求める操作 {}
-impl M値オブジェクト for チャンク編集のパネルが求める操作 {}
+impl M不変Data for チャンク編集のパネルが求める操作 {}
+impl MValueObject for チャンク編集のパネルが求める操作 {}
 
 impl チャンク編集のパネルが求める操作 {
     /// 開いているファイルの、材料の編集中のチャンクへ効く世界のファイルのコマンドにする。選んでいる建物へ効く操作で建物を選んでいなければ無い。コマンドを作れなければ理由を返す。

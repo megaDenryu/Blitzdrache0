@@ -3,7 +3,7 @@
 //! 前へ進む向きを受け取るのは、その向きをカメラの方位から決めるのがコンポジションルートの配線であり、
 //! ゲームロジック層がカメラの型を1つも知らないためである。
 
-use blitz_design::{MParameter, M不変データ};
+use blitz_design::{MParameter, M不変Data};
 use blitz_math::秒;
 
 use crate::前へ進む向き::前へ進む向きの方位角;
@@ -14,7 +14,7 @@ pub struct 胴体の移動の状態遷移パラメータ {
     前へ進む向き: 前へ進む向きの方位角,
 }
 
-impl M不変データ for 胴体の移動の状態遷移パラメータ {}
+impl M不変Data for 胴体の移動の状態遷移パラメータ {}
 impl MParameter for 胴体の移動の状態遷移パラメータ {}
 
 impl 胴体の移動の状態遷移パラメータ {

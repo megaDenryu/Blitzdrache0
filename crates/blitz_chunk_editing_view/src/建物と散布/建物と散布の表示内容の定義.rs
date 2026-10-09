@@ -5,7 +5,7 @@
 //! 選んでいる建物の欄が建物の識別子(文字列)を持つため、ビットの写し(`Copy`)を持たず、複製(`Clone`)で持ち替える。
 
 use blitz_chunk_editing_core::散布の位置の計算::散布の設定;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::選んでいる建物の欄;
 
@@ -18,8 +18,8 @@ pub struct 建物と散布の表示内容 {
     散布の本数: usize,
 }
 
-impl M不変データ for 建物と散布の表示内容 {}
-impl M値オブジェクト for 建物と散布の表示内容 {}
+impl M不変Data for 建物と散布の表示内容 {}
+impl MValueObject for 建物と散布の表示内容 {}
 
 impl 建物と散布の表示内容 {
     /// ファイルを開いていないときの表示内容。建物も散布の個体も0であり、選んでいる建物の欄と散布の設定は無い。

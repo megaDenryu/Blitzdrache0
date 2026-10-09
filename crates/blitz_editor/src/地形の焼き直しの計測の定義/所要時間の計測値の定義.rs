@@ -4,7 +4,7 @@
 
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M観測};
+use blitz_design::{M不変Data, M観測結果};
 use blitz_render::CPU区間時間;
 
 use super::所要時間の並びの定義::{中央値と上位1パーセントと最大, 所要時間の並び};
@@ -75,8 +75,8 @@ pub(crate) struct 所要時間の集計 {
     フェンス待機: Option<中央値と上位1パーセントと最大>,
 }
 
-impl M不変データ for 所要時間の集計 {}
-impl M観測 for 所要時間の集計 {}
+impl M不変Data for 所要時間の集計 {}
+impl M観測結果 for 所要時間の集計 {}
 
 impl 所要時間の集計 {
     /// 焼き直して差し替えた回数。

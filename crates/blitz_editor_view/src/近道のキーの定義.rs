@@ -4,7 +4,7 @@
 //! 数字キーはキーボードの上の位置(物理キー)で読む(K4)。日本語の入力を有効にしたままでも、配列が違っても、同じ位置のキーで選ぶためである。文字のキー(S・Z・F・[ など)は、押したキーが出す文字で読む。
 //! Alt+F4 は OS がウィンドウの閉じる要求へ変えて届けるため、照合せず表記だけに使う。照合すると、閉じる要求と二重に終了の手順が走る。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use egui::{Key, Modifiers};
 
 /// キーの読み方とは、近道のキーを egui のキーの出来事と照合するとき、どのキーの値と比べるか、照合しないかの区別のことである。
@@ -18,8 +18,8 @@ pub enum キーの読み方 {
     OSが受け持つ,
 }
 
-impl M不変データ for キーの読み方 {}
-impl M値オブジェクト for キーの読み方 {}
+impl M不変Data for キーの読み方 {}
+impl MValueObject for キーの読み方 {}
 
 /// 近道のキーとは、エディターの操作を求める、修飾キーと押すキーと、その読み方の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -29,8 +29,8 @@ pub struct 近道のキー {
     読み方: キーの読み方,
 }
 
-impl M不変データ for 近道のキー {}
-impl M値オブジェクト for 近道のキー {}
+impl M不変Data for 近道のキー {}
+impl MValueObject for 近道のキー {}
 
 impl 近道のキー {
     /// 修飾キーと押すキーと読み方から作る。
@@ -86,8 +86,8 @@ pub enum 近道の組 {
     二つ(近道のキー, 近道のキー),
 }
 
-impl M不変データ for 近道の組 {}
-impl M値オブジェクト for 近道の組 {}
+impl M不変Data for 近道の組 {}
+impl MValueObject for 近道の組 {}
 
 impl 近道の組 {
     /// 近道のキーを、表記に出す順に並べる。

@@ -1,7 +1,7 @@
 //! チャンク編集のパネルの変更: チャンク編集のパネルの部品か呼び出し側(層6)が発する、パネルへの1回の変更。
 
 use blitz_chunk_editing_core::チャンク座標;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::見下ろし図の編集::見下ろし図のパネルの変更;
 use crate::道路の編集::道路のパネルの変更;
@@ -32,5 +32,5 @@ pub enum チャンク編集のパネルの変更 {
     選択を外した,
 }
 
-impl M不変データ for チャンク編集のパネルの変更 {}
-impl M値オブジェクト for チャンク編集のパネルの変更 {}
+impl M不変Data for チャンク編集のパネルの変更 {}
+impl MValueObject for チャンク編集のパネルの変更 {}

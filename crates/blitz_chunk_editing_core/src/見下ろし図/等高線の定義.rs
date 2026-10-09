@@ -1,7 +1,7 @@
 //! 見下ろし図に描く等高線。線上の高さがその値であるという拘束を表す折れ線である。
 //! 参照: `_doc/計画/ユビキタス言語.md`「等高線」、`_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use super::倍精度の平面の位置の定義::倍精度の平面の位置;
@@ -16,8 +16,8 @@ pub enum 等高線の形 {
     閉じた線,
 }
 
-impl M不変データ for 等高線の形 {}
-impl M値オブジェクト for 等高線の形 {}
+impl M不変Data for 等高線の形 {}
+impl MValueObject for 等高線の形 {}
 
 /// 等高線とは、見下ろし図に描く1つの高さを持つ折れ線のことであり、線上の高さがその値であるという拘束を表す。頂点は1つ以上あり、高さは有限である。
 #[derive(Debug, Clone, PartialEq)]
@@ -27,8 +27,8 @@ pub struct 等高線 {
     形: 等高線の形,
 }
 
-impl M不変データ for 等高線 {}
-impl M値オブジェクト for 等高線 {}
+impl M不変Data for 等高線 {}
+impl MValueObject for 等高線 {}
 
 impl 等高線 {
     /// 高さが有限で、頂点が1つ以上あることを確かめて等高線を作る。
@@ -88,5 +88,5 @@ pub enum 等高線の失敗 {
     頂点が無い,
 }
 
-impl M不変データ for 等高線の失敗 {}
-impl M値オブジェクト for 等高線の失敗 {}
+impl M不変Data for 等高線の失敗 {}
+impl MValueObject for 等高線の失敗 {}

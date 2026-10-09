@@ -3,7 +3,7 @@
 //! 層4は道具の編集モード(選択・造成など)を知らないため、番号だけを渡し、番号をモードへ写すのと、モードの名前を答えるのは道具の画面である。
 //! 番号は、道具の画面が操作帯に並べる編集モードの並びの順と同じである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 編集モードの番号とは、道具の編集モードの並びの何番目かを1から数えた、1以上8以下の数のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -11,8 +11,8 @@ pub struct 編集モードの番号 {
     番号: u8,
 }
 
-impl M不変データ for 編集モードの番号 {}
-impl M値オブジェクト for 編集モードの番号 {}
+impl M不変Data for 編集モードの番号 {}
+impl MValueObject for 編集モードの番号 {}
 
 impl 編集モードの番号 {
     /// 選べる番号の上限。数字キーの1から8までに当たる。

@@ -7,7 +7,7 @@
 //! 接地判定を行わないのは、面から離れて行く途中で足元の下の面を拾い、飛び上がった直後に着地させないためである。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断5」「判断6」
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル毎秒, ワールド, 変位};
 
 use super::世界の軸の倒し量::世界の軸で見た倒し量;
@@ -25,8 +25,8 @@ pub(crate) struct 望みの動き {
     接地判定を行うか: bool,
 }
 
-impl M不変データ for 望みの動き {}
-impl M値オブジェクト for 望みの動き {}
+impl M不変Data for 望みの動き {}
+impl MValueObject for 望みの動き {}
 
 impl 望みの動き {
     pub(crate) fn 速度(&self) -> 胴体の速度 {

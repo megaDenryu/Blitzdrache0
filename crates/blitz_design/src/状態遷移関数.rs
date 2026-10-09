@@ -16,18 +16,18 @@
 mod 成功結果;
 pub use 成功結果::状態遷移成功結果;
 
-use crate::設計解釈マーカー::{MParameter, Mイベント, M状態, M状態遷移が受け取る命令, M規則};
+use crate::設計解釈マーカー::{MModelEvent, MModelState, MParameter, MStateMachineCommandInput, MStateMachineReadOnlyInput};
 
 /// 状態遷移関数が失敗のときに返す、受け取った状態と具体の失敗の組。状態遷移は状態を値で受け取るため、失敗のときはこの値の中で状態を呼び出し側へ返す。
-/// 型引数に `M状態`・`std::error::Error` の境界を持つ意味型である。出来事は持たない(失敗した状態遷移では事実が成立していないため)。
+/// 型引数に `MModelState`・`std::error::Error` の境界を持つ意味型である。出来事は持たない(失敗した状態遷移では事実が成立していないため)。
 /// 返す値が受け取った値と等しいことは型では保証されず、有限全数の検証が確かめる(設計オントロジー 3.5.9)。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 状態遷移失敗結果<状態: M状態, 失敗: std::error::Error> {
+pub struct 状態遷移失敗結果<状態: MModelState, 失敗: std::error::Error> {
     元の状態: 状態,   // 状態遷移が受け取り、書き換えずに返す状態
     失敗の理由: 失敗, // 有効な次の状態を構築できなかった理由
 }
 
-impl<状態: M状態, 失敗: std::error::Error> 状態遷移失敗結果<状態, 失敗> {
+impl<状態: MModelState, 失敗: std::error::Error> 状態遷移失敗結果<状態, 失敗> {
     /// 状態遷移が受け取った状態と、有効な次の状態を構築できなかった理由から失敗結果を作る。
     pub fn 生成する(元の状態: 状態, 失敗の理由: 失敗) -> Self {
         Self { 元の状態, 失敗の理由 }
@@ -54,7 +54,7 @@ impl<状態: M状態, 失敗: std::error::Error> 状態遷移失敗結果<状態
     }
 }
 
-impl<状態: M状態> 状態遷移失敗結果<状態, std::convert::Infallible> {
+impl<状態: MModelState> 状態遷移失敗結果<状態, std::convert::Infallible> {
     /// 失敗の理由が `Infallible` の状態遷移は失敗結果を作れないため、失敗の分岐へ来ないことを型で示して閉じる。
     pub fn 起こらない失敗の分岐を閉じる(self) -> ! {
         match self.失敗の理由 {}
@@ -62,9 +62,9 @@ impl<状態: M状態> 状態遷移失敗結果<状態, std::convert::Infallible>
 }
 
 /// (状態, コマンド, 規則, 状態遷移パラメータ) から次の状態と出来事を導く純粋計算。状態は値で受け取り、コマンドと規則は参照で読み、状態遷移パラメータは値で受け取る。
-/// コマンドの位置は、1つの選択(`Mコマンド`)も、同じ刻みに届いた命令の全体(`M命令の組`)も受け取る(境界は両者の上位の `M状態遷移が受け取る命令`)。
+/// コマンドの位置は、1つの選択(`MCommand`)も、同じ刻みに届いた命令の全体(`MCommandTuple`)も受け取る(境界は両者の上位の `MStateMachineCommandInput`)。
 #[derive(Clone, Copy)]
-pub struct M状態遷移関数<状態: M状態, コマンド: M状態遷移が受け取る命令, 規則: M規則, パラメータ: MParameter, イベント: Mイベント, 失敗: std::error::Error, 一覧: AsRef<[イベント]> = Vec<イベント>>(
+pub struct M状態遷移関数<状態: MModelState, コマンド: MStateMachineCommandInput, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter, イベント: MModelEvent, 失敗: std::error::Error, 一覧: AsRef<[イベント]> = Vec<イベント>>(
     状態遷移の関数ポインタ<状態, コマンド, 規則, パラメータ, イベント, 失敗, 一覧>,
 );
 
@@ -72,7 +72,9 @@ pub struct M状態遷移関数<状態: M状態, コマンド: M状態遷移が�
 pub type 状態遷移の関数ポインタ<状態, コマンド, 規則, パラメータ, イベント, 失敗, 一覧 = Vec<イベント>> =
     fn(状態, &コマンド, &規則, パラメータ) -> Result<状態遷移成功結果<状態, イベント, 一覧>, 状態遷移失敗結果<状態, 失敗>>;
 
-impl<状態: M状態, コマンド: M状態遷移が受け取る命令, 規則: M規則, パラメータ: MParameter, イベント: Mイベント, 失敗: std::error::Error, 一覧: AsRef<[イベント]>> M状態遷移関数<状態, コマンド, 規則, パラメータ, イベント, 失敗, 一覧> {
+impl<状態: MModelState, コマンド: MStateMachineCommandInput, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter, イベント: MModelEvent, 失敗: std::error::Error, 一覧: AsRef<[イベント]>>
+    M状態遷移関数<状態, コマンド, 規則, パラメータ, イベント, 失敗, 一覧>
+{
     /// 関数を状態遷移の役割で包む。
     pub const fn 生成する(関数: 状態遷移の関数ポインタ<状態, コマンド, 規則, パラメータ, イベント, 失敗, 一覧>) -> Self {
         Self(関数)

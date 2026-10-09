@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::有限の待ち時間の定義::{有限の待ち時間, 有限の待ち時間エラー};
 
@@ -15,8 +15,8 @@ pub enum 再描画の要求 {
     待つ(有限の待ち時間),
 }
 
-impl M不変データ for 再描画の要求 {}
-impl M値オブジェクト for 再描画の要求 {}
+impl M不変Data for 再描画の要求 {}
+impl MValueObject for 再描画の要求 {}
 
 impl 再描画の要求 {
     // eguiは要求なしをDuration::MAX、直ちにをゼロで表す。この2つの特別な値を、この境界で選択肢へ写す。

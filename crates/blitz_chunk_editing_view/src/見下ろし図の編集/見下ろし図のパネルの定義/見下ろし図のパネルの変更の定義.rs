@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::二次元の描画の欄の出来事;
 
 use crate::見下ろし図の編集::{表示面, 見下ろし図の下書きの変更, 見下ろし図の表示内容, 見下ろし図の設定の変更};
@@ -29,5 +29,5 @@ pub enum 見下ろし図のパネルの変更 {
     選んだものへ寄せた(Option<チャンク中心から測った水平の位置>),
 }
 
-impl M不変データ for 見下ろし図のパネルの変更 {}
-impl M値オブジェクト for 見下ろし図のパネルの変更 {}
+impl M不変Data for 見下ろし図のパネルの変更 {}
+impl MValueObject for 見下ろし図のパネルの変更 {}

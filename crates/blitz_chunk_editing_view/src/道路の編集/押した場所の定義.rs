@@ -2,7 +2,7 @@
 //! クリックとは、押した位置から4画素以内で放す操作のことである。つかんだ点は、4画素を超えて動かすまで動かさない(操作の契約(道路)の7)。
 
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::{つかんでいる道路点, 道路点の指定};
 use crate::シーンビューの中の画素の位置;
@@ -16,8 +16,8 @@ pub(super) struct 押した場所 {
     つかんでいる点: Option<つかんでいる道路点>,
 }
 
-impl M不変データ for 押した場所 {}
-impl M値オブジェクト for 押した場所 {}
+impl M不変Data for 押した場所 {}
+impl MValueObject for 押した場所 {}
 
 impl 押した場所 {
     /// 画素の位置で押し、つかむ点があればつかんだ直後の場所。

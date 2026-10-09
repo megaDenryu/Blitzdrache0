@@ -3,7 +3,7 @@
 //! 時間や危険などの種類ごとの性質は第3段階で決めるため、ここは封鎖できるかだけを答える。
 //! 壁が壊れて通れるようになる抜け道は、はじめは閉じた門として置く。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 経路1本が何であるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,8 +15,8 @@ pub enum 経路の種類 {
     山道,
 }
 
-impl M不変データ for 経路の種類 {}
-impl M値オブジェクト for 経路の種類 {}
+impl M不変Data for 経路の種類 {}
+impl MValueObject for 経路の種類 {}
 
 impl 経路の種類 {
     /// この種類の経路を封鎖できるか。封鎖できない経路は、はじめから閉じていることも時刻の予定を持つことも無く、開閉の命令の対象にもならない。

@@ -2,7 +2,7 @@
 //!
 //! 2成分をメートル毎秒で持つのは、方向と速さの対で持つと速さ0のときに方向が定まらず、零の速度を表せないためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use std::ops::Add;
 
 use blitz_math::{メートル, メートル毎秒, ワールド, 変位, 秒};
@@ -13,8 +13,8 @@ pub struct 水平の速度 {
     南成分: メートル毎秒,
 }
 
-impl M不変データ for 水平の速度 {}
-impl M値オブジェクト for 水平の速度 {}
+impl M不変Data for 水平の速度 {}
+impl MValueObject for 水平の速度 {}
 
 impl 水平の速度 {
     pub fn 零() -> Self {

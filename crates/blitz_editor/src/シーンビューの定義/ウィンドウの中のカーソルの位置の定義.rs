@@ -2,7 +2,7 @@
 //! winit の倍精度の位置を受けて物理画素の実数へ狭めるのは、この型の `winitの位置から作る` の1か所だけであり、ほかの場所はこの型で受け渡す。
 
 use blitz_chunk_editing_view::シーンビューの中の画素の位置;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::表示の据え付けの定義::物理画素の実数;
 use blitz_render::シーンを描く矩形;
 use winit::dpi::PhysicalPosition;
@@ -14,8 +14,8 @@ pub(crate) struct ウィンドウの中のカーソルの位置 {
     縦: 物理画素の実数,
 }
 
-impl M不変データ for ウィンドウの中のカーソルの位置 {}
-impl M値オブジェクト for ウィンドウの中のカーソルの位置 {}
+impl M不変Data for ウィンドウの中のカーソルの位置 {}
+impl MValueObject for ウィンドウの中のカーソルの位置 {}
 
 impl ウィンドウの中のカーソルの位置 {
     /// winit が知らせた物理画素の位置から作る。OSが単精度の有限の値に収まらない位置を知らせたら、カーソルの位置にならないため無い。

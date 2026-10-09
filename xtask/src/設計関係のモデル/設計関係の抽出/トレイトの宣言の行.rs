@@ -19,7 +19,7 @@ use super::保証範囲の外の構文の定義::保証範囲の外の構文;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct トレイトの宣言 {
     名前: String,
-    上位トレイト一覧: Vec<String>, // `M不変データ + PartialEq` なら2件。書かれた表記そのままである
+    上位トレイト一覧: Vec<String>, // `M不変Data + PartialEq` なら2件。書かれた表記そのままである
 }
 
 impl トレイトの宣言 {

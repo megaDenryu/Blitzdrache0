@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.4 建物を動かす・回す」。
 
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, ファイルの中の編集中のチャンク, 建物の位置, 建物の識別子, 建物の配置, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::道路の編集::{カーソルが指すもの, クリックとみなす画素の数};
@@ -22,8 +22,8 @@ struct 押している建物 {
     動かした先: Option<チャンクの北西の角から測った水平の位置>,
 }
 
-impl M不変データ for 押している建物 {}
-impl M値オブジェクト for 押している建物 {}
+impl M不変Data for 押している建物 {}
+impl MValueObject for 押している建物 {}
 
 impl 押している建物 {
     // 建物を画素の位置で押した時点の値。まだ動かしていない。

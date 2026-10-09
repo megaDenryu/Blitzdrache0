@@ -10,7 +10,7 @@ mod 左ボタンのドラッグの操作;
 
 use std::sync::Arc;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use sengen_egui::図形;
 
@@ -26,8 +26,8 @@ pub struct 見下ろし図の下書きの編集 {
     表示内容: Option<Arc<見下ろし図の表示内容>>,
 }
 
-impl M不変データ for 見下ろし図の下書きの編集 {}
-impl M値オブジェクト for 見下ろし図の下書きの編集 {}
+impl M不変Data for 見下ろし図の下書きの編集 {}
+impl MValueObject for 見下ろし図の下書きの編集 {}
 
 /// 下書きの編集の結果とは、新しい見下ろし図の下書きの編集と、求める見下ろし図のコマンド(求めなければ無い)と、新しい選んでいるものの組のことである。
 pub type 下書きの編集の結果 = 見下ろし図の編集の結果<見下ろし図の下書きの編集>;

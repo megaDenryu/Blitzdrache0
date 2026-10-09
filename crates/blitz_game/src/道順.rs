@@ -1,7 +1,7 @@
 //! 巡る目的地の並び(道順)と、その並びの中の位置を指す番号を所有する。道順は実行中に変わらない値であり、
 //! どこまで巡ったかは場所巡りの進行が別に持つ。2つを別の型にするのは、毎フレーム持ち回るのが番号だけで済むためである。
 
-use blitz_design::{M不変データ, M値オブジェクト, M規則};
+use blitz_design::{MStateMachineReadOnlyInput, MValueObject, M不変Data};
 
 use crate::巡る目的地::目的地;
 
@@ -9,8 +9,8 @@ use crate::巡る目的地::目的地;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 目的地番号(usize);
 
-impl M不変データ for 目的地番号 {}
-impl M値オブジェクト for 目的地番号 {}
+impl M不変Data for 目的地番号 {}
+impl MValueObject for 目的地番号 {}
 
 impl 目的地番号 {
     /// 最初に向かう目的地の番号。
@@ -34,8 +34,8 @@ pub struct 場所巡りの道順 {
     目的地の列: Vec<目的地>,
 }
 
-impl M不変データ for 場所巡りの道順 {}
-impl M規則 for 場所巡りの道順 {}
+impl M不変Data for 場所巡りの道順 {}
+impl MStateMachineReadOnlyInput for 場所巡りの道順 {}
 
 impl 場所巡りの道順 {
     /// 注意: 目的地の列は非空でなければならない。空の道順は最初から全踏破であり、巡るという遊びが成立しない。

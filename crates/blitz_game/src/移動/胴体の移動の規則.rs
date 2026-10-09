@@ -6,7 +6,7 @@
 //! 動かなかったことを観測へ数える。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断6」「判断7」「判断13」
 
-use blitz_design::{M不変データ, M規則};
+use blitz_design::{MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{ラジアン毎秒, 大域ワールド位置};
 
 use super::動き方::移動状態;
@@ -33,8 +33,8 @@ pub struct 胴体の移動 {
     段差: 段差の持ち上げの規則,
 }
 
-impl M不変データ for 胴体の移動 {}
-impl M規則 for 胴体の移動 {}
+impl M不変Data for 胴体の移動 {}
+impl MStateMachineReadOnlyInput for 胴体の移動 {}
 
 impl 胴体の移動 {
     pub fn 初版の値で生成する() -> Self {

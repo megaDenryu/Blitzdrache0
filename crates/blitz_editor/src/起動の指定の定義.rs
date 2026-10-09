@@ -5,7 +5,7 @@
 //! 描く回数の既定はこのファイルの `既定の描く回数` の1か所が持ち、`cargo xtask editor-smoke` は語と置き場だけを渡す。回数の写しを2か所に持つと、片方だけを直した食い違いが起きるためである。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md` 段階Dの手順(9)の契約の6。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::ルートを作れない理由;
 use thiserror::Error;
 
@@ -30,8 +30,8 @@ pub(crate) enum 起動の指定 {
     地形の焼き直しを計測する(焼き直しの計測の計画),
 }
 
-impl M不変データ for 起動の指定 {}
-impl M値オブジェクト for 起動の指定 {}
+impl M不変Data for 起動の指定 {}
+impl MValueObject for 起動の指定 {}
 
 /// 画面の確かめの計画とは、画面の確かめが描く回数と、そこから決まるカメラを倒す描画と読み戻す描画のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,8 +39,8 @@ pub(crate) struct 画面の確かめの計画 {
     描く回数: 描く回数,
 }
 
-impl M不変データ for 画面の確かめの計画 {}
-impl M値オブジェクト for 画面の確かめの計画 {}
+impl M不変Data for 画面の確かめの計画 {}
+impl MValueObject for 画面の確かめの計画 {}
 
 impl 画面の確かめの計画 {
     /// 描く回数。最後の描画が提示画像を読み戻す。

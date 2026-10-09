@@ -5,7 +5,7 @@
 
 use std::ops::Range;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::メッシュデータ;
 use blitz_math::ワールド;
 
@@ -29,8 +29,8 @@ pub(super) struct 焼いた地面の格子 {
     南北の升目の数: u16,
 }
 
-impl M不変データ for 焼いた地面の格子 {}
-impl M値オブジェクト for 焼いた地面の格子 {}
+impl M不変Data for 焼いた地面の格子 {}
+impl MValueObject for 焼いた地面の格子 {}
 
 impl 焼いた地面の格子 {
     /// メッシュの頂点(チャンクの北西の角からの局所の位置)の東と南の座標から格子を読み取る。頂点が格子に載らなければ止める。

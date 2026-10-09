@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::道路::{チャンクの道路, 道路のコマンド, 道路の下の泥を焼き直すか, 道路の変更, 道路の番号, 道路の設定, 道路点の挿入先};
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
-use blitz_design::{M不変データ, M値オブジェクト, M結果};
+use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_math::ワールド;
 
 use super::{カーソルが指すもの, クリックの回数, 編集中のチャンクの道路, 道路の選択, 道路点の指定};
@@ -26,9 +26,9 @@ pub enum 道路を放した結果 {
     編集中のチャンクの外だと知らせる,
 }
 
-impl M不変データ for 道路を放した結果 {}
-impl M値オブジェクト for 道路を放した結果 {}
-impl M結果 for 道路を放した結果 {}
+impl M不変Data for 道路を放した結果 {}
+impl MValueObject for 道路を放した結果 {}
+impl MResult for 道路を放した結果 {}
 
 impl 道路を放した結果 {
     /// 道作成のクリック。ダブルクリックの2回目なら、目印に当たっても点を足さず道も分けず、次から新しい道を始める。それ以外は、目印に当たれば分岐を始め、編集中のチャンクの地面でなければ何もせず(隣の地面なら知らせる)、アクティブな道の末尾へ点を足す(無ければ道を始める)。

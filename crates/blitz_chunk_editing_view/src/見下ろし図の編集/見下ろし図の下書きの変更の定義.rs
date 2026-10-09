@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::見下ろし図::{粗マスの塗り, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use super::{下書きの編集の結果, 見下ろし図の下書きの編集, 見下ろし図の設定};
@@ -37,8 +37,8 @@ pub enum 見下ろし図の下書きの変更 {
     高さ場から粗マスを導くを押した,
 }
 
-impl M不変データ for 見下ろし図の下書きの変更 {}
-impl M値オブジェクト for 見下ろし図の下書きの変更 {}
+impl M不変Data for 見下ろし図の下書きの変更 {}
+impl MValueObject for 見下ろし図の下書きの変更 {}
 
 impl 見下ろし図の下書きの変更 {
     /// 下書きの編集へ当てた新しい値と、求める見下ろし図のコマンドと、新しい選んでいるもの。選択は変更を受けたときの選んでいるものである。導く間隔と粗マスの一辺は設定から読む。

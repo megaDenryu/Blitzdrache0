@@ -1,13 +1,13 @@
 //! 操作の表示の文言: 操作の識別子から固定の文言を導き、編集モードだけ道具へ名前を尋ねる。
 use crate::{ファイルの操作, 履歴の操作, 画面から求めた操作, 視点の向き, 視点の操作, 道具のパネル, 道具へ渡す操作};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use std::borrow::Cow;
 
 /// 操作の表示の文言とは、操作の識別子から名前と説明を決める値のことである。文字列への参照は保持しない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 操作の表示の文言(画面から求めた操作);
-impl M不変データ for 操作の表示の文言 {}
-impl M値オブジェクト for 操作の表示の文言 {}
+impl M不変Data for 操作の表示の文言 {}
+impl MValueObject for 操作の表示の文言 {}
 impl 操作の表示の文言 {
     /// 文言は操作の識別子を受ける。
     pub const fn 生成する(操作: 画面から求めた操作) -> Self {

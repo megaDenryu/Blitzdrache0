@@ -3,7 +3,7 @@
 //! 矢印キーは Unity と同じく W・A・S・D と同じ向きへ動かす(上で前、下で後ろ、右で右、左で左)。W と上の矢印キーを両方押して片方を放しても動き続けるよう、押し下げは置き場ごとに書き留める。
 
 use blitz_chunk_editing_view::シフトキーの状態;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 移動キーとは、押しているあいだ視点を前・後ろ・右・左・上・下のどれへ動かすかを決める6つのキーのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,8 +16,8 @@ pub(crate) enum 移動キー {
     下へ,
 }
 
-impl M不変データ for 移動キー {}
-impl M値オブジェクト for 移動キー {}
+impl M不変Data for 移動キー {}
+impl MValueObject for 移動キー {}
 
 /// 移動キーの置き場とは、移動キーが W・A・S・D・Q・E の文字キーか、矢印キーかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,8 +26,8 @@ pub(crate) enum 移動キーの置き場 {
     矢印キー,
 }
 
-impl M不変データ for 移動キーの置き場 {}
-impl M値オブジェクト for 移動キーの置き場 {}
+impl M不変Data for 移動キーの置き場 {}
+impl MValueObject for 移動キーの置き場 {}
 
 /// 移動キーの出来事とは、移動キーを押したか、放したか、シフトキーの状態が変わったか、ウィンドウがキーボードのフォーカスを失って全部のキーを放したとみなすかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,8 +38,8 @@ pub(crate) enum 移動キーの出来事 {
     すべて放した,
 }
 
-impl M不変データ for 移動キーの出来事 {}
-impl M値オブジェクト for 移動キーの出来事 {}
+impl M不変Data for 移動キーの出来事 {}
+impl MValueObject for 移動キーの出来事 {}
 
 /// 軸の向きとは、1つの軸に沿って負の向きへ動くか、動かないか、正の向きへ動くかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,8 +49,8 @@ pub(crate) enum 軸の向き {
     正,
 }
 
-impl M不変データ for 軸の向き {}
-impl M値オブジェクト for 軸の向き {}
+impl M不変Data for 軸の向き {}
+impl MValueObject for 軸の向き {}
 
 impl 軸の向き {
     /// 正の向きのキーと負の向きのキーを押しているかから決める。両方を押していれば打ち消し合って動かない。
@@ -80,8 +80,8 @@ pub(crate) struct キーで求めた移動の向き {
     上下: 軸の向き,
 }
 
-impl M不変データ for キーで求めた移動の向き {}
-impl M値オブジェクト for キーで求めた移動の向き {}
+impl M不変Data for キーで求めた移動の向き {}
+impl MValueObject for キーで求めた移動の向き {}
 
 impl キーで求めた移動の向き {
     /// 前後・左右・上下の軸の向きから作る。

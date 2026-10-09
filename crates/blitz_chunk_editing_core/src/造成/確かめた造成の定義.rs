@@ -1,6 +1,6 @@
 //! 造成のコマンドを今の世界のファイルで確かめ終えた結果。確かめるメソッドだけが作り、適用は取り消しの材料を作ってから押し当てる。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::{世界の高さの格子, 格子点の矩形, 造成のコマンド, 造成の前の高さ};
 
@@ -8,8 +8,8 @@ use crate::{世界の高さの格子, 格子点の矩形, 造成のコマンド,
 #[derive(Debug, Clone, PartialEq)]
 pub struct 確かめた造成(造成のコマンド);
 
-impl M不変データ for 確かめた造成 {}
-impl M値オブジェクト for 確かめた造成 {}
+impl M不変Data for 確かめた造成 {}
+impl MValueObject for 確かめた造成 {}
 
 impl 確かめた造成 {
     pub(crate) fn 確かめ終えたコマンドから作る(コマンド: 造成のコマンド) -> Self {

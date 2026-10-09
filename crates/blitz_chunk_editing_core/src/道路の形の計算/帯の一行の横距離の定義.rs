@@ -2,7 +2,7 @@
 //! 急な曲がりの内側で列が前後の標本を追い越して三角形が裏返らないよう、内側の列を中心線の側へ引き戻す。
 //! 規則はブラウザ版の `道路帯オフセット横距離.ts` の `前進を保つ横距離を決める` と `列の順に単調な横距離へ整える` を写したものである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::帯の中心線の標本の定義::帯の中心線の標本;
 
@@ -13,8 +13,8 @@ pub(crate) const 帯の列の数: usize = 5;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 帯の一行の横距離([f64; 帯の列の数]);
 
-impl M不変データ for 帯の一行の横距離 {}
-impl M値オブジェクト for 帯の一行の横距離 {}
+impl M不変Data for 帯の一行の横距離 {}
+impl MValueObject for 帯の一行の横距離 {}
 
 impl 帯の一行の横距離 {
     // 全幅を4つに割った、引き戻す前の横距離 `全幅 × (列 / 4 - 0.5)`。

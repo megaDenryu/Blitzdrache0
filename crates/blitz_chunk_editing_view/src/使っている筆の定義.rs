@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.3 造成(地形の筆)」「4.4 地表ペイント(材質の筆)」。
 
 use blitz_chunk_editing_core::筆の半径;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::{材質の筆の設定, 筆の設定};
 
@@ -16,8 +16,8 @@ pub enum 使っている筆 {
     材質(材質の筆の設定),
 }
 
-impl M不変データ for 使っている筆 {}
-impl M値オブジェクト for 使っている筆 {}
+impl M不変Data for 使っている筆 {}
+impl MValueObject for 使っている筆 {}
 
 impl 使っている筆 {
     /// 筆の半径。筆の範囲の輪の半径に使う。

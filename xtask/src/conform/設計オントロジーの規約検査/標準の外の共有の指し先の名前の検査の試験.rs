@@ -7,11 +7,11 @@ const 取り込みの違反: &str = "共有の指し先の名前(`Arc`・`Rc`・
 const 読み切れない取り込みの違反: &str = "を含む `use` 文を読み切れない";
 const 定義の違反: &str = "共有の指し先の名前(`Arc`・`Rc`・`Weak`)で型を定義しない";
 
-const 共有される地図: &str = "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変データ for 地図 {}\n";
+const 共有される地図: &str = "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変Data for 地図 {}\n";
 
 // 前置きの後に、地図を修飾の無い `Arc<地図>` のフィールドで持つ規則を置いた内容。
 fn 前置きの後に地図を持つ規則(前置き: &str) -> String {
-    format!("{前置き}{共有される地図}pub struct 規則 {{\n    地図: Arc<地図>,\n}}\nimpl M不変データ for 規則 {{}}\nimpl M規則 for 規則 {{}}\n")
+    format!("{前置き}{共有される地図}pub struct 規則 {{\n    地図: Arc<地図>,\n}}\nimpl M不変Data for 規則 {{}}\nimpl MStateMachineReadOnlyInput for 規則 {{}}\n")
 }
 
 fn 違反の説明一覧(前置き: &str) -> Vec<String> {

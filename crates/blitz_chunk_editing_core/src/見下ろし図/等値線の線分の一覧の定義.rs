@@ -1,7 +1,7 @@
 //! 高さ場から等高線を導く計算の第1工程。1つの高さについて、マーチングスクエア法で各升目から等値線の線分を集める。
 //! 受け取るのは高さ場と1つの高さ、返すのは繋がっていない線分の一覧である。計算はブラウザ版の `等値線の線分抽出.ts` と同じである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::倍精度の平面の位置の定義::倍精度の平面の位置;
 use super::折れ線への連結の定義::折れ線への連結;
@@ -40,8 +40,8 @@ pub(crate) struct 等値線の線分 {
     終点: 倍精度の平面の位置,
 }
 
-impl M不変データ for 等値線の線分 {}
-impl M値オブジェクト for 等値線の線分 {}
+impl M不変Data for 等値線の線分 {}
+impl MValueObject for 等値線の線分 {}
 
 impl 等値線の線分 {
     pub(crate) fn 始点(&self) -> 倍精度の平面の位置 {
@@ -57,8 +57,8 @@ impl 等値線の線分 {
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 等値線の線分の一覧(Vec<等値線の線分>);
 
-impl M不変データ for 等値線の線分の一覧 {}
-impl M値オブジェクト for 等値線の線分の一覧 {}
+impl M不変Data for 等値線の線分の一覧 {}
+impl MValueObject for 等値線の線分の一覧 {}
 
 impl 等値線の線分の一覧 {
     pub(crate) fn 高さ場から抽出する(高さ場: &高さ場, 高さ: f64) -> Self {

@@ -2,7 +2,7 @@
 //! 計算は three.js の `CatmullRomCurve3` の `getPoint`(種類は向心)と `Curve` の `getSpacedPoints` を写したものであり、ブラウザ版の `道路スプライン.ts` の `標本点列を計算する` と同じ標本を返す。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「道路の約束」の規則3。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::区間の三次式の定義::区間の三次式;
 use super::弧長の表の定義::弧長の表;
@@ -18,8 +18,8 @@ pub struct 道路の曲線 {
     制御点: Vec<曲線の点>,
 }
 
-impl M不変データ for 道路の曲線 {}
-impl M値オブジェクト for 道路の曲線 {}
+impl M不変Data for 道路の曲線 {}
+impl MValueObject for 道路の曲線 {}
 
 impl 道路の曲線 {
     /// 制御点の列を通る曲線を作る。制御点が2つ未満の道は曲線を持たない。

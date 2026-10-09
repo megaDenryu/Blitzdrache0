@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「複数のチャンクの約束」の規則7。
 
 use blitz_chunk_editing_core::{チャンク座標, チャンク編集の変更の範囲};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 映し直すチャンクとは、次の描画の前に焼き直して映し直すチャンクの座標の、重なりの無い並びのことである。
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -12,8 +12,8 @@ pub struct 映し直すチャンク {
     座標の並び: Vec<チャンク座標>,
 }
 
-impl M不変データ for 映し直すチャンク {}
-impl M値オブジェクト for 映し直すチャンク {}
+impl M不変Data for 映し直すチャンク {}
+impl MValueObject for 映し直すチャンク {}
 
 impl 映し直すチャンク {
     /// 映し直すチャンクが1つも無い集まり。

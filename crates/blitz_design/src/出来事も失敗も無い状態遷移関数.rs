@@ -8,14 +8,14 @@
 //! `M規則と状態遷移パラメータで決まる状態遷移関数` で宣言する(例は目的地への到達の判定であり、道順が規則、プレイヤーの位置が状態遷移パラメータである)。
 //! 参照: `_doc/設計/設計オントロジー.md` 第3節。
 
-use crate::設計解釈マーカー::{MParameter, M状態, M状態遷移が受け取る命令, M規則};
+use crate::設計解釈マーカー::{MModelState, MParameter, MStateMachineCommandInput, MStateMachineReadOnlyInput};
 
-/// 次の状態が、今の状態と状態遷移が受け取る命令(`Mコマンド` か `M命令の組`)だけで決まる状態遷移。規則を読まず、出来事を出さず、失敗しない。状態は値で受け取り、コマンドは参照で読む。
-/// コマンドの位置は `Mコマンド` も `M命令の組` も受け取る(境界は両者の上位の `M状態遷移が受け取る命令`)。
+/// 次の状態が、今の状態と状態遷移が受け取る命令(`MCommand` か `MCommandTuple`)だけで決まる状態遷移。規則を読まず、出来事を出さず、失敗しない。状態は値で受け取り、コマンドは参照で読む。
+/// コマンドの位置は `MCommand` も `MCommandTuple` も受け取る(境界は両者の上位の `MStateMachineCommandInput`)。
 #[derive(Clone, Copy)]
-pub struct M状態遷移が受け取る命令で決まる状態遷移関数<状態: M状態, コマンド: M状態遷移が受け取る命令>(fn(状態, &コマンド) -> 状態);
+pub struct M状態遷移が受け取る命令で決まる状態遷移関数<状態: MModelState, コマンド: MStateMachineCommandInput>(fn(状態, &コマンド) -> 状態);
 
-impl<状態: M状態, コマンド: M状態遷移が受け取る命令> M状態遷移が受け取る命令で決まる状態遷移関数<状態, コマンド> {
+impl<状態: MModelState, コマンド: MStateMachineCommandInput> M状態遷移が受け取る命令で決まる状態遷移関数<状態, コマンド> {
     /// 関数を状態遷移が受け取る命令で決まる状態遷移の役割で包む。
     pub const fn 生成する(関数: fn(状態, &コマンド) -> 状態) -> Self {
         Self(関数)
@@ -29,9 +29,9 @@ impl<状態: M状態, コマンド: M状態遷移が受け取る命令> M状態�
 
 /// 次の状態が、今の状態と規則だけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態は値で受け取り、規則は参照で読む。
 #[derive(Clone, Copy)]
-pub struct M規則で決まる状態遷移関数<状態: M状態, 規則: M規則>(fn(状態, &規則) -> 状態);
+pub struct M規則で決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput>(fn(状態, &規則) -> 状態);
 
-impl<状態: M状態, 規則: M規則> M規則で決まる状態遷移関数<状態, 規則> {
+impl<状態: MModelState, 規則: MStateMachineReadOnlyInput> M規則で決まる状態遷移関数<状態, 規則> {
     /// 関数を規則で決まる状態遷移の役割で包む。
     pub const fn 生成する(関数: fn(状態, &規則) -> 状態) -> Self {
         Self(関数)
@@ -45,9 +45,9 @@ impl<状態: M状態, 規則: M規則> M規則で決まる状態遷移関数<状
 
 /// 次の状態が、今の状態と規則と状態遷移パラメータだけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態と状態遷移パラメータは値で受け取り、規則は参照で読む。
 #[derive(Clone, Copy)]
-pub struct M規則と状態遷移パラメータで決まる状態遷移関数<状態: M状態, 規則: M規則, パラメータ: MParameter>(fn(状態, &規則, パラメータ) -> 状態);
+pub struct M規則と状態遷移パラメータで決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter>(fn(状態, &規則, パラメータ) -> 状態);
 
-impl<状態: M状態, 規則: M規則, パラメータ: MParameter> M規則と状態遷移パラメータで決まる状態遷移関数<状態, 規則, パラメータ> {
+impl<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter> M規則と状態遷移パラメータで決まる状態遷移関数<状態, 規則, パラメータ> {
     /// 関数を規則と状態遷移パラメータで決まる状態遷移の役割で包む。
     pub const fn 生成する(関数: fn(状態, &規則, パラメータ) -> 状態) -> Self {
         Self(関数)

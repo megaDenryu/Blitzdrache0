@@ -16,7 +16,7 @@ mod 通しの確かめの定義;
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_render::auto_exposure::自動露出の観測;
 use blitz_render::{シーンを描く矩形, 読み戻し画像};
 
@@ -35,8 +35,8 @@ pub(crate) enum この描画の描き方 {
     描いて提示画像を読み戻す,
 }
 
-impl M不変データ for この描画の描き方 {}
-impl M値オブジェクト for この描画の描き方 {}
+impl M不変Data for この描画の描き方 {}
+impl MValueObject for この描画の描き方 {}
 
 /// 画面の確かめとは、計画と、済んだ描画の数と、起動の時刻と、自動露出の一次計測と、カメラを倒した後の最初の観測の番号と、最後の描画の画素の判定と、通しの確かめのことである。
 pub(crate) struct 画面の確かめ {

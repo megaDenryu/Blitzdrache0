@@ -8,7 +8,7 @@
 use std::time::{Duration, Instant};
 
 use blitz_chunk_editing_view::シフトキーの状態;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 #[path = "移動キーの押し下げの定義/向きごとの押し下げの定義.rs"]
 mod 向きごとの押し下げの定義;
@@ -30,8 +30,8 @@ pub(crate) struct キーで進める移動 {
     速くするか: bool,
 }
 
-impl M不変データ for キーで進める移動 {}
-impl M値オブジェクト for キーで進める移動 {}
+impl M不変Data for キーで進める移動 {}
+impl MValueObject for キーで進める移動 {}
 
 impl キーで進める移動 {
     /// 押している移動キーが求める移動の向き。

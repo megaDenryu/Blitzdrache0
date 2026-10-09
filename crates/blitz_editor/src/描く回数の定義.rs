@@ -2,7 +2,7 @@
 //!
 //! 2つの起動が別々に回数を持つと、片方だけが最小を確かめない食い違いが起きる。そのため回数の正本をこの型に置き、計画の型はこの型を持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use thiserror::Error;
 
 use crate::画面の確かめの定義::通しの確かめに要る描く回数の最小;
@@ -16,16 +16,16 @@ pub(crate) struct 描く回数 {
     回数: u32,
 }
 
-impl M不変データ for 描く回数 {}
-impl M値オブジェクト for 描く回数 {}
+impl M不変Data for 描く回数 {}
+impl MValueObject for 描く回数 {}
 
 /// 描く回数が少ないとは、描く回数として渡された数が描く回数の最小より少ないことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 #[error("描く回数{0}が最小の{描く回数の最小}より少ない")]
 pub(crate) struct 描く回数が少ない(u32);
 
-impl M不変データ for 描く回数が少ない {}
-impl M値オブジェクト for 描く回数が少ない {}
+impl M不変Data for 描く回数が少ない {}
+impl MValueObject for 描く回数が少ない {}
 
 impl 描く回数 {
     /// 数を確かめて描く回数にする。最小より少なければ拒む。

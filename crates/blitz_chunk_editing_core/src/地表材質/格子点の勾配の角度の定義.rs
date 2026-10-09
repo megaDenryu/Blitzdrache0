@@ -5,7 +5,7 @@
 //! 世界の格子は範囲の外の隣のチャンクの高さも読み、世界の端の外だけを端へ寄せる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「地表ペイントの約束」の規則5。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::端へ寄せて補間する格子の定義::{実数の格子位置, 端へ寄せて補間する格子};
 use crate::ブラウザ版と同じ数の計算::ブラウザ版と同じ平方和の平方根;
@@ -26,8 +26,8 @@ pub(crate) enum 中心差分の向き {
     南,
 }
 
-impl M不変データ for 中心差分の向き {}
-impl M値オブジェクト for 中心差分の向き {}
+impl M不変Data for 中心差分の向き {}
+impl MValueObject for 中心差分の向き {}
 
 impl 中心差分の向き {
     // この向きへずらすとき、東へずらす長さ(メートル)。西は負である。
@@ -53,8 +53,8 @@ impl 中心差分の向き {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 格子点の勾配の角度(f64);
 
-impl M不変データ for 格子点の勾配の角度 {}
-impl M値オブジェクト for 格子点の勾配の角度 {}
+impl M不変Data for 格子点の勾配の角度 {}
+impl MValueObject for 格子点の勾配の角度 {}
 
 impl 格子点の勾配の角度 {
     pub(crate) fn 高さ場の格子点で求める(高さ場: &高さ場, 番号: 格子点の番号) -> Self {

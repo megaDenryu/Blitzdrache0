@@ -10,7 +10,7 @@
 
 use std::cmp::Ordering;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::図式::地点と経路の図式::{地点Id, 経路Id};
 
@@ -18,8 +18,8 @@ use super::図式::地点と経路の図式::{地点Id, 経路Id};
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 地点の識別子(地点Id);
 
-impl M不変データ for 地点の識別子 {}
-impl M値オブジェクト for 地点の識別子 {}
+impl M不変Data for 地点の識別子 {}
+impl MValueObject for 地点の識別子 {}
 
 impl 地点の識別子 {
     /// 地図が自分の中から取り出した図式の識別子を包む。呼ぶのは地図だけである。
@@ -55,8 +55,8 @@ impl Ord for 地点の識別子 {
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 経路の識別子(経路Id);
 
-impl M不変データ for 経路の識別子 {}
-impl M値オブジェクト for 経路の識別子 {}
+impl M不変Data for 経路の識別子 {}
+impl MValueObject for 経路の識別子 {}
 
 impl 経路の識別子 {
     /// 地図が自分の中から取り出した図式の識別子を包む。呼ぶのは地図と開閉の規則だけである(モジュールの冒頭を見る)。

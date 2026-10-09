@@ -1,7 +1,7 @@
 //! 点あたり画素数。eguiの1論理点が何物理画素にあたるかであり、eguiが1回の実行で図形を分割するときに使った倍率である。
 //! ウィンドウの倍率(OSの表示倍率)と別の値として扱うのは、eguiの拡大(zoom)を掛けた値がUIの描画データの物理画素を決めるためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::{物理画素の実数, 論理座標の実数};
 
@@ -11,8 +11,8 @@ pub struct 点あたり画素数 {
     倍率: f32,
 }
 
-impl M不変データ for 点あたり画素数 {}
-impl M値オブジェクト for 点あたり画素数 {}
+impl M不変Data for 点あたり画素数 {}
+impl MValueObject for 点あたり画素数 {}
 
 impl 点あたり画素数 {
     /// eguiの実行の出力が持つ`pixels_per_point`から作る。

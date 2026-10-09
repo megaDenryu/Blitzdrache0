@@ -5,7 +5,7 @@
 
 use blitz_chunk_editing_core::道路::{道路のコマンド, 道路の下の泥を焼き直すか, 道路の変更, 道路の番号, 道路の設定};
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのコマンド, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::道路点の指定;
 
@@ -26,8 +26,8 @@ pub enum 道路のパネルが求める操作 {
     設定を変える(道路の番号, 道路の設定),
 }
 
-impl M不変データ for 道路のパネルが求める操作 {}
-impl M値オブジェクト for 道路のパネルが求める操作 {}
+impl M不変Data for 道路のパネルが求める操作 {}
+impl MValueObject for 道路のパネルが求める操作 {}
 
 impl 道路のパネルが求める操作 {
     /// 開いているファイルの、編集中のチャンクへ効く世界のファイルのコマンドにする。選んでいる点がその道の最後の1点なら、道を消すコマンドにする。

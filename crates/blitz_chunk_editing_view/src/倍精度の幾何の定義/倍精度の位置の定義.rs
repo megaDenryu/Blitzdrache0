@@ -4,7 +4,7 @@
 use std::fmt;
 use std::marker::PhantomData;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, ワールド, 位置, 大域メートル, 大域ワールド位置, 空間};
 
 use super::{三つの成分, 倍精度の変位};
@@ -16,8 +16,8 @@ pub struct 倍精度の位置<空間種> {
     _空間: PhantomData<空間種>,
 }
 
-impl<空間種: 空間> M不変データ for 倍精度の位置<空間種> {}
-impl<空間種: 空間> M値オブジェクト for 倍精度の位置<空間種> {}
+impl<空間種: 空間> M不変Data for 倍精度の位置<空間種> {}
+impl<空間種: 空間> MValueObject for 倍精度の位置<空間種> {}
 
 impl<空間種: 空間> 倍精度の位置<空間種> {
     pub(super) const fn 成分から作る(成分: 三つの成分) -> Self {

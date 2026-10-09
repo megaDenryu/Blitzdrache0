@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::チャンクの格子点の範囲;
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の番号, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{図の点, 縦横の論理画素};
 
 use super::見下ろし図の座標の定義::{図の点へ写す, 水平の位置へ写す};
@@ -42,8 +42,8 @@ pub enum 等高線のドラッグ {
     },
 }
 
-impl M不変データ for 等高線のドラッグ {}
-impl M値オブジェクト for 等高線のドラッグ {}
+impl M不変Data for 等高線のドラッグ {}
+impl MValueObject for 等高線のドラッグ {}
 
 impl 等高線のドラッグ {
     /// 押した位置で当たった頂点か辺を、当たった線から動かし始める。

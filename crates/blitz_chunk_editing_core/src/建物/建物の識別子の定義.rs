@@ -3,7 +3,7 @@
 //! 保存の形から読んだ名前は、この形でなくても空でなければ受け入れる。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.6 建物」。
 
-use blitz_design::{Mエンティティ識別子, M不変データ, M値オブジェクト};
+use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 use crate::{建物を確かめられない理由, 建物定義の識別子};
 
@@ -11,9 +11,9 @@ use crate::{建物を確かめられない理由, 建物定義の識別子};
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 建物の識別子(String);
 
-impl M不変データ for 建物の識別子 {}
-impl M値オブジェクト for 建物の識別子 {}
-impl Mエンティティ識別子 for 建物の識別子 {}
+impl M不変Data for 建物の識別子 {}
+impl MValueObject for 建物の識別子 {}
+impl MEntityIdentifier for 建物の識別子 {}
 
 impl 建物の識別子 {
     /// 名前が空でないことを確かめて作る。

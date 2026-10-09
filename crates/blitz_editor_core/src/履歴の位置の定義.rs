@@ -1,6 +1,6 @@
 //! 操作の履歴の中の位置。位置は添字でなく履歴の項目の通し番号で持つ。添字は上限で古い項目を捨てるたびにずれるためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::履歴の通し番号;
 
@@ -13,5 +13,5 @@ pub enum 履歴の位置 {
     項目まで適用した(履歴の通し番号),
 }
 
-impl M不変データ for 履歴の位置 {}
-impl M値オブジェクト for 履歴の位置 {}
+impl M不変Data for 履歴の位置 {}
+impl MValueObject for 履歴の位置 {}

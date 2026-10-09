@@ -4,7 +4,7 @@
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::再描画の予定の定義::{再描画の予定, 次の描画の時期};
 
@@ -16,8 +16,8 @@ pub(crate) enum 描画の続け方 {
     最短間隔を空けて描き続ける,
 }
 
-impl M不変データ for 描画の続け方 {}
-impl M値オブジェクト for 描画の続け方 {}
+impl M不変Data for 描画の続け方 {}
+impl MValueObject for 描画の続け方 {}
 
 impl 描画の続け方 {
     /// この続け方で、再描画の予定から次の描画の時期を決める。描く理由に従うなら予定の答えのままであり、描き続けるなら描く理由を問わず描く。

@@ -11,7 +11,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「画面の構成の約束」「コアの足し方(全機能共通)」。
 
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具のパネルの新しい値と求める操作;
 
 use crate::見下ろし図の編集::{変更を受けた結果, 見下ろし図のパネル};
@@ -56,8 +56,8 @@ pub struct チャンク編集のパネル {
     選んでいるもの: 選んでいるもの,
 }
 
-impl M不変データ for チャンク編集のパネル {}
-impl M値オブジェクト for チャンク編集のパネル {}
+impl M不変Data for チャンク編集のパネル {}
+impl MValueObject for チャンク編集のパネル {}
 
 impl チャンク編集のパネル {
     /// 起動したときのパネル。モードは最初のモード(選択)、筆の設定は既定である。

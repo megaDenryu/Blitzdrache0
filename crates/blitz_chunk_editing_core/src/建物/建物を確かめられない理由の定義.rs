@@ -1,7 +1,7 @@
 //! 建物のコマンドを今の世界のファイルへ適用できない理由と、建物の配置の値が検査を通らない理由。画面はこの文をお知らせの帯へ出し、履歴に積まない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則1と2。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 建物を確かめられない理由とは、建物のコマンドを今の世界のファイルへ適用できない理由か、建物の配置の値が検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -35,5 +35,5 @@ pub enum 建物を確かめられない理由 {
     位置に地面が無い,
 }
 
-impl M不変データ for 建物を確かめられない理由 {}
-impl M値オブジェクト for 建物を確かめられない理由 {}
+impl M不変Data for 建物を確かめられない理由 {}
+impl MValueObject for 建物を確かめられない理由 {}

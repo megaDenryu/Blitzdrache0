@@ -7,8 +7,8 @@
 //! Esca世界について語る(旅行者・区域等)ものは `blitz_esca` に置く。
 //!
 //! 注意: このクレートは何にも依存しない最下層である。依存の向きは `xtask/src/conform/dependency_whitelist/ledger.rs` の
-//! 白リストが機械で強制する。マーカーが課す法則のうち、`M不変データ` の `Clone` と、各役割(`M状態`・`M状態遷移が受け取る命令`・`Mコマンド`・`M命令の組`・`Mイベント`・`M規則`・`M解釈前の入力`・`M生入力`・`M中間入力`・`M観測`)の
-//! `M不変データ` 実装と、関数の役割の型引数の境界(境界付きの newtype であり、型を使った時点でコンパイラが強制する。迂回できる書き方は無い)はコンパイラが強制し、
+//! 白リストが機械で強制する。マーカーが課す法則のうち、`M不変Data` の `Clone` と、各役割(`MModelState`・`MStateMachineCommandInput`・`MCommand`・`MCommandTuple`・`MModelEvent`・`MStateMachineReadOnlyInput`・`MUninterpretedInput`・`MRawInput`・`MNormalizedInput`・`M観測結果`)の
+//! `M不変Data` 実装と、関数の役割の型引数の境界(境界付きの newtype であり、型を使った時点でコンパイラが強制する。迂回できる書き方は無い)はコンパイラが強制し、
 //! 残りの法則は `cargo xtask conform` の設計オントロジーの検査が見る。
 //! 参照: `_doc/設計/設計オントロジー.md`。
 
@@ -36,6 +36,6 @@ pub use 問い合わせを伴う関数::{
 pub use 状態遷移関数::{M状態遷移関数, 状態遷移の関数ポインタ, 状態遷移失敗結果, 状態遷移成功結果};
 pub use 規則によらない書き換え関数::M規則によらない書き換え関数;
 pub use 設計解釈マーカー::{
-    MOptions, MParameter, Mイベント, Mエンティティ, Mエンティティ識別子, Mコマンド, M不変エンティティ, M不変データ, M中間入力, M値オブジェクト, M共有される不変データ, M可変エンティティ, M命令の組, M状態, M状態遷移が受け取る命令, M生入力, M結果,
-    M規則, M観測, M解釈前の入力,
+    MCommand, MCommandTuple, MEntity, MEntityIdentifier, MModelEvent, MModelState, MNormalizedInput, MOptions, MParameter, MRawInput, MResult, MStateMachineCommandInput, MStateMachineReadOnlyInput, MUninterpretedInput, MValueObject, M不変Data,
+    M不変Entity, M共有される不変Data, M可変Entity, M観測結果,
 };

@@ -15,7 +15,7 @@ mod enumeration;
 #[path = "naming_choice_domain/naming.rs"]
 mod naming;
 
-use blitz_design::{Mイベント, Mコマンド, M不変データ, M状態, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MModelEvent, MModelState, MStateMachineCommandInput, M不変Data};
 
 /// fixtureの名前の空間。Rustのソースから抽出した概念と混ざらないようにこの表記だけをここへ入れる。
 pub(super) const 地点の名前の空間: &str = "名指しを選ぶ領域のfixture";
@@ -83,13 +83,13 @@ pub struct 名指しを選ぶ領域 {
     構成: 名指しを選ぶ領域の構成,
 }
 
-impl M不変データ for 地点 {}
-impl M状態 for 地点 {}
-impl M不変データ for 地点の操作 {}
-impl Mコマンド for 地点の操作 {}
-impl M状態遷移が受け取る命令 for 地点の操作 {}
-impl M不変データ for 地点の出来事 {}
-impl Mイベント for 地点の出来事 {}
+impl M不変Data for 地点 {}
+impl MModelState for 地点 {}
+impl M不変Data for 地点の操作 {}
+impl MCommand for 地点の操作 {}
+impl MStateMachineCommandInput for 地点の操作 {}
+impl M不変Data for 地点の出来事 {}
+impl MModelEvent for 地点の出来事 {}
 
 impl 名指しを選ぶ領域 {
     /// 構成から領域を組む。

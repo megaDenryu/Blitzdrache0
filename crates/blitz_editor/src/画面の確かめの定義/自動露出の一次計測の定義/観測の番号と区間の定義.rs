@@ -3,15 +3,15 @@
 
 use std::ops::Range;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 観測の番号とは、自動露出の一次計測が記録した観測を、最初の観測を0として数えた番号のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]
 pub(crate) struct 観測の番号(usize);
 
-impl M不変データ for 観測の番号 {}
-impl M値オブジェクト for 観測の番号 {}
+impl M不変Data for 観測の番号 {}
+impl MValueObject for 観測の番号 {}
 
 impl 観測の番号 {
     /// 最初の観測の番号。
@@ -30,8 +30,8 @@ pub(crate) enum 観測の区間 {
     記録の始めから番号の手前まで(観測の番号),
 }
 
-impl M不変データ for 観測の区間 {}
-impl M値オブジェクト for 観測の区間 {}
+impl M不変Data for 観測の区間 {}
+impl MValueObject for 観測の区間 {}
 
 impl 観測の区間 {
     // 記録の添字の範囲へ写す。終わりは記録の件数で切り、始まりが件数を超える区間は空でなく範囲外として返す(読む側が無いと答える)。

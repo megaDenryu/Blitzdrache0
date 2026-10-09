@@ -1,6 +1,6 @@
 //! 曲線の点: 道路の曲線の計算の途中で使う、倍精度の3次元の点。成分の並びは東・高さ・南であり、three.js の `Vector3` の x・y・z と同じ順で距離を足し合わせる(ブラウザ版と同じ丸めにするため)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 曲線の点とは、道路の曲線の上か、曲線を決める点を、東・高さ・南の倍精度のメートルで表したもののことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -10,8 +10,8 @@ pub(crate) struct 曲線の点 {
     南: f64,
 }
 
-impl M不変データ for 曲線の点 {}
-impl M値オブジェクト for 曲線の点 {}
+impl M不変Data for 曲線の点 {}
+impl MValueObject for 曲線の点 {}
 
 impl 曲線の点 {
     pub(crate) const fn 生成する(東: f64, 高さ: f64, 南: f64) -> Self {

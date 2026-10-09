@@ -1,9 +1,9 @@
 //! 旅行者のキーボード入力と、その解釈(Issue #137)。
 //!
-//! キーボードに固有の形のままの生入力(M生入力: キーボード歩行入力)から、ゲーム内のコマンド(Mコマンド: 旅行者の意図)を
+//! キーボードに固有の形のままの生入力(MRawInput: キーボード歩行入力)から、ゲーム内のコマンド(MCommand: 旅行者の意図)を
 //! 導出する純粋計算(M解釈関数)を、入力自身のメソッドとして持つ。
 
-use blitz_design::{M不変データ, M生入力, M解釈前の入力, M解釈関数};
+use blitz_design::{MRawInput, MUninterpretedInput, M不変Data, M解釈関数};
 
 use crate::walking_direction::歩行方向;
 use crate::旅行者::旅行者の意図;
@@ -18,9 +18,9 @@ pub struct キーボード歩行入力 {
     右: bool,
 }
 
-impl M不変データ for キーボード歩行入力 {}
-impl M解釈前の入力 for キーボード歩行入力 {}
-impl M生入力 for キーボード歩行入力 {}
+impl M不変Data for キーボード歩行入力 {}
+impl MUninterpretedInput for キーボード歩行入力 {}
+impl MRawInput for キーボード歩行入力 {}
 
 impl キーボード歩行入力 {
     pub fn 上を押しているかを置き換えた入力(self, 押しているか: bool) -> Self {
@@ -82,5 +82,5 @@ impl キーボード歩行入力 {
     }
 }
 
-// 歩行入力を解釈する が解釈の役割(M解釈前の入力 から Mコマンド)を満たすことをコンパイラに確かめさせる。
+// 歩行入力を解釈する が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
 const _: M解釈関数<キーボード歩行入力, 旅行者の意図> = M解釈関数::生成する(キーボード歩行入力::歩行入力を解釈する);

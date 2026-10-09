@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.11 編集するチャンクを替える」。
 
 use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::編集対象の見出し;
 use sengen_egui::{ノード, 付け足せる, 子, 文字表示, 横並び, 縦積み, 選択ボタン};
 
@@ -17,8 +17,8 @@ pub struct 世界のパネル {
     編集中: Option<編集中のチャンク>,
 }
 
-impl M不変データ for 世界のパネル {}
-impl M値オブジェクト for 世界のパネル {}
+impl M不変Data for 世界のパネル {}
+impl MValueObject for 世界のパネル {}
 
 impl 世界のパネル {
     /// ファイルを1度も開いていない、選ぶものが無いパネル。

@@ -1,14 +1,14 @@
 //! 散布の最小間隔: 散布の個体どうしが少なくとも離れる距離。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 散布の最小間隔とは、散布の個体どうしが少なくとも離れる距離のことであり、正の有限値である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 散布の最小間隔(メートル);
 
-impl M不変データ for 散布の最小間隔 {}
-impl M値オブジェクト for 散布の最小間隔 {}
+impl M不変Data for 散布の最小間隔 {}
+impl MValueObject for 散布の最小間隔 {}
 
 impl 散布の最小間隔 {
     /// 長さが正の有限値であることを確かめて作る。
@@ -36,5 +36,5 @@ pub enum 散布の最小間隔の失敗 {
     },
 }
 
-impl M不変データ for 散布の最小間隔の失敗 {}
-impl M値オブジェクト for 散布の最小間隔の失敗 {}
+impl M不変Data for 散布の最小間隔の失敗 {}
+impl MValueObject for 散布の最小間隔の失敗 {}

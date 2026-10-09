@@ -7,7 +7,7 @@
 //! ボタンの押し下げを欄が知らせた状態(1つ前の描画のホバー)でなく矩形の幾何で決めるのは、パネルから欄へ素早く動かしてすぐ押したとき、ホバーの状態がまだ欄の外を答えるためである。
 
 use blitz_chunk_editing_view::{シーンビューの中の画素の位置, シーンビューの投影, 視線の光線};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::表示の据え付けの定義::物理画素の実数;
 use blitz_engine::カメラ;
 use blitz_render::{UIだけの描画の結果, シーンを描く矩形, 描画結果, 見送り理由};
@@ -21,8 +21,8 @@ pub(crate) enum 描画の行き先 {
     UIだけを描く,
 }
 
-impl M不変データ for 描画の行き先 {}
-impl M値オブジェクト for 描画の行き先 {}
+impl M不変Data for 描画の行き先 {}
+impl MValueObject for 描画の行き先 {}
 
 // 矩形が提示画像に収まらずに見送った描画が、続けて何回あったかの区別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,8 +39,8 @@ pub(crate) struct シーンビューの直近の描き先 {
     収まらない見送り: 収まらない見送りの続き具合,
 }
 
-impl M不変データ for シーンビューの直近の描き先 {}
-impl M値オブジェクト for シーンビューの直近の描き先 {}
+impl M不変Data for シーンビューの直近の描き先 {}
+impl MValueObject for シーンビューの直近の描き先 {}
 
 impl シーンビューの直近の描き先 {
     /// まだ1度も描いていない描き先。

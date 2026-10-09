@@ -2,7 +2,7 @@
 //! 保存の形とブラウザ版のカタログの名前(`frame_house_one_bay` など)は `表記` が返し、棚のボタンの表示名は `表示名` が返す。どちらもアセットコンパイラの建物定義の正本(`crates/blitz_asset_compiler/src/runtime_compilation/building_outline_catalog/definition_source.rs`)から写した。
 //! 保存の形から読むときに表に無い名前を見つけたら、未知の建物定義として開くのを拒む(`_doc/設計/ネイティブ版エディター基盤.md`「区画の内容」の建物の区画)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 建物定義の識別子とは、置ける建物の外形定義の表にある、屋根を載せた一間四方の家・屋根を載せた二段の家・煙突を付けた一間四方の家のどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,8 +15,8 @@ pub enum 建物定義の識別子 {
     煙突を付けた一間四方の家,
 }
 
-impl M不変データ for 建物定義の識別子 {}
-impl M値オブジェクト for 建物定義の識別子 {}
+impl M不変Data for 建物定義の識別子 {}
+impl MValueObject for 建物定義の識別子 {}
 
 impl 建物定義の識別子 {
     /// 全部の識別子を、棚に並べる順に並べたもの。

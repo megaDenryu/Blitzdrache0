@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_view::見下ろし図の編集::見下ろし図のパネル;
 use blitz_chunk_editing_view::{建物のドラッグ, 筆の操作の状態};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::ファイルに揃える表示の定義::ファイルに揃える表示;
 
@@ -19,8 +19,8 @@ pub(super) enum 編集のドラッグ {
     見下ろし図を押している,
 }
 
-impl M不変データ for 編集のドラッグ {}
-impl M値オブジェクト for 編集のドラッグ {}
+impl M不変Data for 編集のドラッグ {}
+impl MValueObject for 編集のドラッグ {}
 
 impl 編集のドラッグ {
     /// 筆の操作の状態と、ファイルに揃える表示が持つ道路の編集と、建物のドラッグと、見下ろし図のパネルから、いまのドラッグを読む。

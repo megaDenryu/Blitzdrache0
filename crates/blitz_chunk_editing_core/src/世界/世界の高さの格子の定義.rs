@@ -5,7 +5,7 @@
 //! そのため、1チャンクの世界では、全格子点を走査していたときと同じ格子点を同じ順に読み、同じビットの高さになる。縁をまたぐ筆は、隣の範囲の格子点も同じ規則で書き換える。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「複数のチャンクの約束」の規則4。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 use super::チャンクの格子点の範囲の定義::添字を実数にする;
@@ -19,8 +19,8 @@ use crate::{チャンクの格子点の範囲, チャンク中心から測った
 #[derive(Debug, Clone, PartialEq)]
 pub struct 世界の高さの格子(世界の格子点ごとの値<メートル>);
 
-impl M不変データ for 世界の高さの格子 {}
-impl M値オブジェクト for 世界の高さの格子 {}
+impl M不変Data for 世界の高さの格子 {}
+impl MValueObject for 世界の高さの格子 {}
 
 impl 世界の高さの格子 {
     /// どの格子点も高さ0の格子を作る。

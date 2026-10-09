@@ -2,7 +2,7 @@
 use crate::履歴の操作;
 #[path = "次の履歴の項目の定義/履歴の操作の名前の定義.rs"]
 mod 履歴の操作の名前の定義;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 pub use 履歴の操作の名前の定義::履歴の操作の名前;
 
 /// 次の履歴の項目とは、開いているファイルで次に取り消す操作とやり直す操作の名前の組のことである。
@@ -11,8 +11,8 @@ pub struct 次の履歴の項目 {
     取り消す操作の名前: Option<履歴の操作の名前>,
     やり直す操作の名前: Option<履歴の操作の名前>,
 }
-impl M不変データ for 次の履歴の項目 {}
-impl M値オブジェクト for 次の履歴の項目 {}
+impl M不変Data for 次の履歴の項目 {}
+impl MValueObject for 次の履歴の項目 {}
 impl 次の履歴の項目 {
     /// 項目は両方の操作の名前を受ける。名前が無い操作は戻せない。
     pub fn 生成する(取り消す操作の名前: Option<履歴の操作の名前>, やり直す操作の名前: Option<履歴の操作の名前>) -> Self {

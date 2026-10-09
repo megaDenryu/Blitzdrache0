@@ -9,7 +9,7 @@
 use blitz_chunk_editing_core::チャンクの北西の角から測った水平の位置;
 use blitz_chunk_editing_core::建物の識別子;
 use blitz_chunk_editing_core::散布の位置の計算::散布の最小間隔;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ラジアン;
 use sengen_egui::ノード;
 
@@ -31,8 +31,8 @@ pub struct 建物と散布のパネル {
     打っている向き: Option<ラジアン>,
 }
 
-impl M不変データ for 建物と散布のパネル {}
-impl M値オブジェクト for 建物と散布のパネル {}
+impl M不変Data for 建物と散布のパネル {}
+impl MValueObject for 建物と散布のパネル {}
 
 impl 建物と散布のパネル {
     // 層6から受けた表示内容を当てた値。動かしている途中のつまみの値と、打っている途中の欄の値は捨てる。

@@ -4,7 +4,7 @@
 
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use winit::window::Window;
 
 /// リフレッシュレートが取れないときの、表示の周期の分母(毎秒の表示の回数)。
@@ -14,8 +14,8 @@ const 既定の毎秒の表示の回数: u32 = 60;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 表示の周期(Duration);
 
-impl M不変データ for 表示の周期 {}
-impl M値オブジェクト for 表示の周期 {}
+impl M不変Data for 表示の周期 {}
+impl MValueObject for 表示の周期 {}
 
 impl 表示の周期 {
     /// ウィンドウが今いるモニタのリフレッシュレートから求める。モニタかリフレッシュレートが取れなければ60分の1秒にする。

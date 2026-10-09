@@ -1,7 +1,7 @@
 //! 筆の半径を変える向き: キー `[` と `]` が筆の半径を刻む向き。刻みの符号を数で運ばず、2つの選択肢で表す。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md` の、造成と地表ペイントの操作の表にある筆の大きさを変える行。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 筆の半径を変える向きとは、筆の半径を刻みだけ小さくするか大きくするかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -12,5 +12,5 @@ pub enum 筆の半径を変える向き {
     大きくする,
 }
 
-impl M不変データ for 筆の半径を変える向き {}
-impl M値オブジェクト for 筆の半径を変える向き {}
+impl M不変Data for 筆の半径を変える向き {}
+impl MValueObject for 筆の半径を変える向き {}

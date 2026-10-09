@@ -3,7 +3,7 @@
 //! 範囲の外周の格子点は生成の計算が変えないため、書き込んでも隣のチャンクとの継ぎ目は変わらない(複数のチャンクの操作の契約10)。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」の規則と「計算」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::正本の生成の取り消しの材料の定義::正本の生成の前;
 use super::{下書きと正本の揃い, 世界の見下ろし図, 正本の生成の取り消しの材料, 粗マスから生成した地形};
@@ -17,8 +17,8 @@ pub struct 確かめた正本の生成 {
     生成: 正本の生成,
 }
 
-impl M不変データ for 確かめた正本の生成 {}
-impl M値オブジェクト for 確かめた正本の生成 {}
+impl M不変Data for 確かめた正本の生成 {}
+impl MValueObject for 確かめた正本の生成 {}
 
 // 正本の生成とは、確かめ終えたコマンドが範囲の矩形へ書き込む正本の区別のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -27,8 +27,8 @@ pub(super) enum 正本の生成 {
     地形を置き換える(粗マスから生成した地形),
 }
 
-impl M不変データ for 正本の生成 {}
-impl M値オブジェクト for 正本の生成 {}
+impl M不変Data for 正本の生成 {}
+impl MValueObject for 正本の生成 {}
 
 impl 確かめた正本の生成 {
     pub(super) fn 生成する(範囲: チャンクの格子点の範囲, 生成: 正本の生成) -> Self {

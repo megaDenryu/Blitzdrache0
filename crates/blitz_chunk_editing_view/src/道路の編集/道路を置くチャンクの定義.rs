@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, チャンクの格子点の範囲, 世界の高さの格子, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド};
 
 use crate::{倍精度の位置, 倍精度の変位, 地面の上の点, 焼く対象のチャンク};
@@ -16,8 +16,8 @@ pub struct 道路を置くチャンク {
     北西の角: 倍精度の位置<ワールド>,
 }
 
-impl M不変データ for 道路を置くチャンク {}
-impl M値オブジェクト for 道路を置くチャンク {}
+impl M不変Data for 道路を置くチャンク {}
+impl MValueObject for 道路を置くチャンク {}
 
 impl 道路を置くチャンク {
     /// 編集中のチャンクから作る。チャンクの中心がシーンビューの単精度のワールドに収まらなければ無い。

@@ -6,7 +6,7 @@
 //! 編集モードは保存しないUIの選択であり、道具のコアの型へ入れない。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.1 区画」の編集モードの定義と`_doc/設計/ネイティブ版エディター基盤.md`「画面の構成の約束」の規則3。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::編集モードの番号;
 
 #[cfg(test)]
@@ -38,8 +38,8 @@ pub enum 編集モード {
     粗マス,
 }
 
-impl M不変データ for 編集モード {}
-impl M値オブジェクト for 編集モード {}
+impl M不変Data for 編集モード {}
+impl MValueObject for 編集モード {}
 
 impl 編集モード {
     /// 操作帯に並べる順の全部のモード。数字キーの番号もこの順である。

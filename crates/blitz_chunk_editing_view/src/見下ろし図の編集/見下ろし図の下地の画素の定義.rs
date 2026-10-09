@@ -5,7 +5,7 @@
 
 use blitz_chunk_editing_core::地表材質::{地表材質の層, 地表材質の重み};
 use blitz_chunk_editing_core::高さ場;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::識別色;
 use crate::地面の三角形の定義::整数への切り捨て::値以下で最大の整数;
@@ -24,8 +24,8 @@ pub struct 見下ろし図の下地の画素 {
     並び: Vec<u8>,
 }
 
-impl M不変データ for 見下ろし図の下地の画素 {}
-impl M値オブジェクト for 見下ろし図の下地の画素 {}
+impl M不変Data for 見下ろし図の下地の画素 {}
+impl MValueObject for 見下ろし図の下地の画素 {}
 
 impl 見下ろし図の下地の画素 {
     /// 範囲の高さ場と地表材質の重みから作る。前提: 2つは同じ範囲から切り出した、同じ寸法の格子である。

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」の規則の冒頭の座標と寸法。
 
 use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 粗マスの塗りの一覧};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{図の折れ線, 図の点, 図の矩形, 図形, 画素, 線の描き方, 論理画素};
 
 use super::見下ろし図の図形の定義::{白の線の色, 粗マスの塗りの図形};
@@ -19,8 +19,8 @@ pub struct 粗マスの格子の寸法 {
     一辺の粗マスの数: u16,
 }
 
-impl M不変データ for 粗マスの格子の寸法 {}
-impl M値オブジェクト for 粗マスの格子の寸法 {}
+impl M不変Data for 粗マスの格子の寸法 {}
+impl MValueObject for 粗マスの格子の寸法 {}
 
 impl 粗マスの格子の寸法 {
     /// 表示内容のチャンクを、粗マスの一辺で区切る。粗マスの一辺が格子の升目の数より大きく、1つも並ばなければ無い。

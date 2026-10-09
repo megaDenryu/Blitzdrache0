@@ -1,6 +1,6 @@
 //! 盛る押し当てで中心の格子点へ足す高さ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 一回に盛る高さとは、盛る押し当てで中心の格子点へ足す高さのことであり、0以上の有限値である。
@@ -9,8 +9,8 @@ pub struct 一回に盛る高さ {
     高さ: メートル,
 }
 
-impl M不変データ for 一回に盛る高さ {}
-impl M値オブジェクト for 一回に盛る高さ {}
+impl M不変Data for 一回に盛る高さ {}
+impl MValueObject for 一回に盛る高さ {}
 
 impl 一回に盛る高さ {
     /// 高さが0以上の有限値であることを確かめて作る。
@@ -47,5 +47,5 @@ pub enum 一回に盛る高さの失敗 {
     },
 }
 
-impl M不変データ for 一回に盛る高さの失敗 {}
-impl M値オブジェクト for 一回に盛る高さの失敗 {}
+impl M不変Data for 一回に盛る高さの失敗 {}
+impl MValueObject for 一回に盛る高さの失敗 {}

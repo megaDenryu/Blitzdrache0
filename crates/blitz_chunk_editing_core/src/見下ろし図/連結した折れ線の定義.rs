@@ -2,7 +2,7 @@
 //! 間引きはブラウザ版の `折れ線の頂点の間引き.ts` と同じダグラス・ポイカー法であり、両端を結ぶ線分からの距離が許容以内の頂点を取り除く。
 //! 再帰でなく区間の山で回すのは、頂点が数千に及ぶ長い等値線でも呼び出しの深さに依らないためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 倍精度の無次元量を単精度へ狭める};
 
 use super::倍精度の平面の位置の定義::倍精度の平面の位置;
@@ -15,8 +15,8 @@ pub(crate) struct 連結した折れ線 {
     形: 等高線の形,
 }
 
-impl M不変データ for 連結した折れ線 {}
-impl M値オブジェクト for 連結した折れ線 {}
+impl M不変Data for 連結した折れ線 {}
+impl MValueObject for 連結した折れ線 {}
 
 impl 連結した折れ線 {
     pub(crate) fn 生成する(頂点の並び: Vec<倍精度の平面の位置>, 形: 等高線の形) -> Self {

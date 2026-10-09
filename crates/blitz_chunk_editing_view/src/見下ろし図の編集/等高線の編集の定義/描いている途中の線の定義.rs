@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の形, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use sengen_egui::{図の点, 図形};
 
@@ -16,8 +16,8 @@ use crate::見下ろし図の編集::見下ろし図の表示内容;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 描いている途中の線(Vec<チャンク中心から測った水平の位置>);
 
-impl M不変データ for 描いている途中の線 {}
-impl M値オブジェクト for 描いている途中の線 {}
+impl M不変Data for 描いている途中の線 {}
+impl MValueObject for 描いている途中の線 {}
 
 impl 描いている途中の線 {
     /// 描いていない線。

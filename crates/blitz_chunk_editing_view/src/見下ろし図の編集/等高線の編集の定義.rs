@@ -14,7 +14,7 @@ mod 等高線のパネルの木;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の形, 等高線の番号, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use sengen_egui::{ノード, 図形};
 
@@ -31,8 +31,8 @@ pub struct 等高線の編集 {
     ドラッグ: 等高線のドラッグ,
 }
 
-impl M不変データ for 等高線の編集 {}
-impl M値オブジェクト for 等高線の編集 {}
+impl M不変Data for 等高線の編集 {}
+impl MValueObject for 等高線の編集 {}
 
 /// 等高線の編集の結果とは、新しい等高線の編集と、求める見下ろし図のコマンド(求めなければ無い)と、新しい選んでいるものの組のことである。
 pub type 等高線の編集の結果 = 見下ろし図の編集の結果<等高線の編集>;

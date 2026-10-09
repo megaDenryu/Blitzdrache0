@@ -5,7 +5,7 @@
 //! フィールドを私有にし、作る口を `最初の刻みを生成する` と `次の刻みへ進める` の2つに限るのは、構造体リテラルで任意の始まりの時刻を持つ刻みを作り、前の刻みとの間に隙間や重なりを作れないようにするためである。
 //! `MParameter` の法則により `Option<T>` のフィールドを持たない(`cargo xtask conform` が検査する)。参照: `_doc/設計/設計オントロジー.md` 2.6節・3.5.1。
 
-use blitz_design::{MParameter, M不変データ};
+use blitz_design::{MParameter, M不変Data};
 use blitz_math::大域秒;
 
 use crate::elapsed_time::経過時間;
@@ -18,7 +18,7 @@ pub struct 状態遷移パラメータ {
     刻みの始まりの時刻: 世界の時刻,
 }
 
-impl M不変データ for 状態遷移パラメータ {}
+impl M不変Data for 状態遷移パラメータ {}
 impl MParameter for 状態遷移パラメータ {}
 
 impl 状態遷移パラメータ {

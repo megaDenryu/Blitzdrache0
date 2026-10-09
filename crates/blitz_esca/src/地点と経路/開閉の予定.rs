@@ -3,7 +3,7 @@
 //! 時間帯は時刻の順に並び、互いに重ならないことを不変条件に持つ。この不変条件があるため、1本の経路について1回の刻みに来る予定の変化は、
 //! 時間帯の並びの順に読めば時刻の順になり、並べ替えずに当てられる。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::時間帯::閉じている時間帯;
 use crate::transition_parameter::状態遷移パラメータ;
@@ -16,8 +16,8 @@ pub enum 経路の開閉 {
     閉じている,
 }
 
-impl M不変データ for 経路の開閉 {}
-impl M値オブジェクト for 経路の開閉 {}
+impl M不変Data for 経路の開閉 {}
+impl MValueObject for 経路の開閉 {}
 
 /// 経路1本の開閉の予定。フィールドは私有であり、`生成する` の検証を通らずには作れない。
 #[derive(Debug, Clone, PartialEq)]
@@ -26,8 +26,8 @@ pub struct 経路の開閉の予定 {
     閉じている時間帯一覧: Vec<閉じている時間帯>,
 }
 
-impl M不変データ for 経路の開閉の予定 {}
-impl M値オブジェクト for 経路の開閉の予定 {}
+impl M不変Data for 経路の開閉の予定 {}
+impl MValueObject for 経路の開閉の予定 {}
 
 impl 経路の開閉の予定 {
     /// 時間帯が時刻の順に並び、前の時間帯の終わりが次の時間帯の始まり以前であることを確かめて予定を作る。
@@ -81,5 +81,5 @@ pub enum 経路の開閉の予定の生成の失敗 {
     時間帯が時刻の順に並んでいない { 前の終わり: 世界の時刻, 次の始まり: 世界の時刻 },
 }
 
-impl M不変データ for 経路の開閉の予定の生成の失敗 {}
-impl M値オブジェクト for 経路の開閉の予定の生成の失敗 {}
+impl M不変Data for 経路の開閉の予定の生成の失敗 {}
+impl MValueObject for 経路の開閉の予定の生成の失敗 {}

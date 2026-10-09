@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::建物の識別子;
 use blitz_chunk_editing_core::見下ろし図::等高線の番号;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::道路の編集::{道路の選択, 道路点の指定};
 use crate::選んでいる建物の有無;
@@ -30,8 +30,8 @@ pub enum 選んでいるもの {
     等高線の線(等高線の番号),
 }
 
-impl M不変データ for 選んでいるもの {}
-impl M値オブジェクト for 選んでいるもの {}
+impl M不変Data for 選んでいるもの {}
+impl MValueObject for 選んでいるもの {}
 
 impl 選んでいるもの {
     /// 何かを選んでいるか。メニューの「削除する」「選択を外す」の行を押せるかに使う。

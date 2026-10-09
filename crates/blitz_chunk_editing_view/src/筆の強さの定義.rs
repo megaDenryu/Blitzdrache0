@@ -1,7 +1,7 @@
 //! 筆の強さ: パネルで決める、盛る押し当てと削る押し当てが1回に足し引きする中心の高さ。盛ると削るの両方が同じ値を使う(ブラウザ版の造成の強さと同じ)。
 
 use blitz_chunk_editing_core::{一回に削る高さ, 一回に盛る高さ};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 筆の強さとは、1回の押し当てで筆の中心の格子点へ足すか引く高さのことであり、正の有限値である。
@@ -9,8 +9,8 @@ use blitz_math::メートル;
 #[repr(transparent)]
 pub struct 筆の強さ(メートル);
 
-impl M不変データ for 筆の強さ {}
-impl M値オブジェクト for 筆の強さ {}
+impl M不変Data for 筆の強さ {}
+impl MValueObject for 筆の強さ {}
 
 impl 筆の強さ {
     /// 高さが正の有限値であることを確かめて作る。満たさなければ無い。

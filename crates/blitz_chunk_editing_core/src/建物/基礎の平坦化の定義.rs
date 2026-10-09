@@ -4,7 +4,7 @@
 //! 縁の格子点は隣のチャンクと共有するため、隣の見た目も変わる。取り消しの材料は範囲の矩形の平坦化の前の高さである。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則4。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::世界::世界の格子点;
@@ -24,8 +24,8 @@ pub(crate) struct 基礎の平坦化 {
     なじみ半径: f64,
 }
 
-impl M不変データ for 基礎の平坦化 {}
-impl M値オブジェクト for 基礎の平坦化 {}
+impl M不変Data for 基礎の平坦化 {}
+impl MValueObject for 基礎の平坦化 {}
 
 impl 基礎の平坦化 {
     // 範囲のチャンクに置いた建物の配置から作る。

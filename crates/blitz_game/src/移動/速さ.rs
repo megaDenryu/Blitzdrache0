@@ -1,7 +1,7 @@
 //! 速さの規則: 歩く・走る・空中で操作が変えられる水平の速さと、向きを変える速さの定数。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断6」
 
-use blitz_design::{M不変データ, M規則};
+use blitz_design::{MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{メートル毎秒, ラジアン毎秒};
 
 const 初版の歩く速さメートル毎秒: f32 = 4.0;
@@ -17,8 +17,8 @@ pub struct 速さの規則 {
     回る速さ: ラジアン毎秒,
 }
 
-impl M不変データ for 速さの規則 {}
-impl M規則 for 速さの規則 {}
+impl M不変Data for 速さの規則 {}
+impl MStateMachineReadOnlyInput for 速さの規則 {}
 
 impl 速さの規則 {
     pub fn 初版の値で生成する() -> Self {

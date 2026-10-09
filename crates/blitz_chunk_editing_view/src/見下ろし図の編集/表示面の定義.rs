@@ -2,7 +2,7 @@
 //! 表示面を切り替えても、編集モードは変わらない。見下ろし図で編集するモード(等高線・粗マス)を三次元の表示中に選ぶと、見下ろし図へ移る(画面の構成の契約5)。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.1 区画」の表示面の定義。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 表示面とは、中央の区画に映す三次元と見下ろし図のどちらか1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -13,8 +13,8 @@ pub enum 表示面 {
     見下ろし図,
 }
 
-impl M不変データ for 表示面 {}
-impl M値オブジェクト for 表示面 {}
+impl M不変Data for 表示面 {}
+impl MValueObject for 表示面 {}
 
 impl 表示面 {
     /// 操作帯に並べる順の全部の表示面。

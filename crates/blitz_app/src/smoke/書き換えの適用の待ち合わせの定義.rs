@@ -7,7 +7,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_design::M不変データ;
+use blitz_design::M不変Data;
 
 use super::action_demand::求められた書き換え;
 use crate::hot_reload::ホットリロードの確認で起きたこと;
@@ -24,7 +24,7 @@ pub(crate) struct 書き換えの適用の待ち合わせ {
     期限: Instant, // これを過ぎても適用を見届けていなければ待ちを諦める
 }
 
-impl M不変データ for 書き換えの適用の待ち合わせ {}
+impl M不変Data for 書き換えの適用の待ち合わせ {}
 
 /// 書き換えの適用を待てなかった理由。どちらも何を待っていたかを持つ。
 #[derive(Debug, thiserror::Error)]

@@ -8,7 +8,7 @@
 //! 状態をまとめれば、探索は異なる状態に同じ識別用情報を与えたことを検出して全件を名乗らない。歩数の上限と下限で同じ説明の文で失敗するのは、
 //! 同じ文面の別の失敗が1つのノードへ1つにまとめられないことを見るためである。
 
-use blitz_design::{Mイベント, Mコマンド, M不変データ, M状態, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MModelEvent, MModelState, MStateMachineCommandInput, M不変Data};
 
 use crate::{数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 設計概念の識別用情報};
 
@@ -60,13 +60,13 @@ pub struct 歩数を動かす領域 {
     写し方: 状態の識別用情報への変換の仕方,
 }
 
-impl M不変データ for 歩数 {}
-impl M状態 for 歩数 {}
-impl M不変データ for 歩数の操作 {}
-impl Mコマンド for 歩数の操作 {}
-impl M状態遷移が受け取る命令 for 歩数の操作 {}
-impl M不変データ for 歩数の出来事 {}
-impl Mイベント for 歩数の出来事 {}
+impl M不変Data for 歩数 {}
+impl MModelState for 歩数 {}
+impl M不変Data for 歩数の操作 {}
+impl MCommand for 歩数の操作 {}
+impl MStateMachineCommandInput for 歩数の操作 {}
+impl M不変Data for 歩数の出来事 {}
+impl MModelEvent for 歩数の出来事 {}
 
 impl 歩数を動かす領域 {
     /// 上限の歩数と名指し方と識別用情報への変換の仕方から領域を組む。

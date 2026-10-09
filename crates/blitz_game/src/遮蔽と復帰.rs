@@ -8,7 +8,7 @@
 //! 理想距離の増えたぶんを即時に通す補正は、掃引が完全な描画だけに効かせる。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断10」
 
-use blitz_design::{M不変データ, M規則};
+use blitz_design::{MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{メートル, メートル毎秒, 大域メートル, 大域ワールド位置};
 
 use crate::世界の形::世界の形を尋ねる口;
@@ -30,8 +30,8 @@ pub struct カメラの遮蔽と復帰 {
     目の高さ: メートル,       // 足元の位置から注視点までの高さ
 }
 
-impl M不変データ for カメラの遮蔽と復帰 {}
-impl M規則 for カメラの遮蔽と復帰 {}
+impl M不変Data for カメラの遮蔽と復帰 {}
+impl MStateMachineReadOnlyInput for カメラの遮蔽と復帰 {}
 
 impl カメラの遮蔽と復帰 {
     /// 初版の値(半径0.25メートル・毎秒8メートル・目の高さ0.4メートル)で作る。値は実機で調整する。

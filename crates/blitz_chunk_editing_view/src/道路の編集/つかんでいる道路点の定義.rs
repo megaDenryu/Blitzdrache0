@@ -2,7 +2,7 @@
 //! 動かした位置を Option で持つのは、つかんだ直後から4画素を超えて動かすまでのあいだ、点はまだ動いていないためである。
 
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::道路点の指定;
 
@@ -13,8 +13,8 @@ pub(crate) struct つかんでいる道路点 {
     動かした位置: Option<道路の制御点>,
 }
 
-impl M不変データ for つかんでいる道路点 {}
-impl M値オブジェクト for つかんでいる道路点 {}
+impl M不変Data for つかんでいる道路点 {}
+impl MValueObject for つかんでいる道路点 {}
 
 impl つかんでいる道路点 {
     /// つかんだ直後の、まだ動かしていない道路点。
@@ -50,8 +50,8 @@ pub(crate) struct 動かした道路点 {
     位置: 道路の制御点,
 }
 
-impl M不変データ for 動かした道路点 {}
-impl M値オブジェクト for 動かした道路点 {}
+impl M不変Data for 動かした道路点 {}
+impl MValueObject for 動かした道路点 {}
 
 impl 動かした道路点 {
     /// 動かした道路点の指定。

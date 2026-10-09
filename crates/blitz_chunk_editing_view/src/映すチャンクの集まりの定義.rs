@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「複数のチャンクの約束」の規則5。
 
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, チャンク座標, 世界の材質の格子, 世界の高さの格子, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ワールド, 位置, 座標変換エラー};
 
 use crate::{地面の三角形, 地面を表示できない理由, 焼く対象のチャンク};
@@ -16,8 +16,8 @@ pub struct 映すチャンクの集まり {
     編集中: 編集中のチャンク,
 }
 
-impl M不変データ for 映すチャンクの集まり {}
-impl M値オブジェクト for 映すチャンクの集まり {}
+impl M不変Data for 映すチャンクの集まり {}
+impl MValueObject for 映すチャンクの集まり {}
 
 impl 映すチャンクの集まり {
     /// 編集中のチャンクから作る。

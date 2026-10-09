@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
 use blitz_chunk_editing_core::道路::道路の変更;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ワールド;
 
 use super::{動かした道路点, 編集中のチャンクの道路, 道路の選択, 道路を置くチャンク, 道路点の指定};
@@ -92,8 +92,8 @@ pub(crate) struct 目印の描画条件 {
     カメラの位置: 倍精度の位置<ワールド>,
 }
 
-impl M不変データ for 目印の描画条件 {}
-impl M値オブジェクト for 目印の描画条件 {}
+impl M不変Data for 目印の描画条件 {}
+impl MValueObject for 目印の描画条件 {}
 
 impl 目印の描画条件 {
     // 選択とつかんでいる点とカメラのワールドの位置から作る。

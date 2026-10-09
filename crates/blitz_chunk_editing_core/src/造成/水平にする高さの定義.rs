@@ -1,13 +1,13 @@
 //! 目標高さの有限性を生成で検査する。
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 水平にする高さとは、水平にする押し当てが近づける、負値も許す有限の目標高さである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 水平にする高さ(メートル);
-impl M不変データ for 水平にする高さ {}
-impl M値オブジェクト for 水平にする高さ {}
+impl M不変Data for 水平にする高さ {}
+impl MValueObject for 水平にする高さ {}
 impl 水平にする高さ {
     /// 目標高さが有限値であることを確かめる。
     pub fn 生成する(高さ: メートル) -> Result<Self, 水平にする高さの失敗> {
@@ -31,5 +31,5 @@ pub enum 水平にする高さの失敗 {
         高さ: メートル,
     },
 }
-impl M不変データ for 水平にする高さの失敗 {}
-impl M値オブジェクト for 水平にする高さの失敗 {}
+impl M不変Data for 水平にする高さの失敗 {}
+impl MValueObject for 水平にする高さの失敗 {}

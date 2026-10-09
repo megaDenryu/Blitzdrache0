@@ -11,7 +11,7 @@
 //! 動かさない」を1つの規則のまま保つ。滑りの結果だけを採る形にすると、完全性で動かなかった刻みの数え方が工程ごとに違う)。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断7」
 
-use blitz_design::{M不変データ, M結果, M規則};
+use blitz_design::{MResult, MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{メートル, 大域ワールド位置};
 
 use super::動き方::移動状態;
@@ -31,8 +31,8 @@ pub struct 段差の持ち上げの規則 {
     段差の上限: メートル,
 }
 
-impl M不変データ for 段差の持ち上げの規則 {}
-impl M規則 for 段差の持ち上げの規則 {}
+impl M不変Data for 段差の持ち上げの規則 {}
+impl MStateMachineReadOnlyInput for 段差の持ち上げの規則 {}
 
 // 段差の持ち上げ(`段差の持ち上げの掃引`)の3件の掃引を終えた答え。
 pub(crate) enum 持ち上げの答え {
@@ -41,7 +41,7 @@ pub(crate) enum 持ち上げの答え {
     評価できない領域を含んだ { 件数: 問い合わせ件数 },
 }
 
-impl M結果 for 持ち上げの答え {}
+impl MResult for 持ち上げの答え {}
 
 // 段差の持ち上げを試みた後の、接地判定へ渡す足元と速度と件数。
 pub(crate) enum 持ち上げの後 {
@@ -49,7 +49,7 @@ pub(crate) enum 持ち上げの後 {
     評価できない領域を含んだ { 件数: 問い合わせ件数 },
 }
 
-impl M結果 for 持ち上げの後 {}
+impl MResult for 持ち上げの後 {}
 
 impl 持ち上げの後 {
     // 持ち上げなかった(試みなかったか捨てた)刻みは滑りの足元と速度をそのまま渡す。件数は持ち上げで増えた分を含む。

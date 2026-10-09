@@ -4,7 +4,7 @@
 use std::fmt;
 use std::marker::PhantomData;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{方向, 空間};
 
 use super::{三つの成分, 倍精度の変位};
@@ -16,8 +16,8 @@ pub struct 倍精度の向き<空間種> {
     _空間: PhantomData<空間種>,
 }
 
-impl<空間種: 空間> M不変データ for 倍精度の向き<空間種> {}
-impl<空間種: 空間> M値オブジェクト for 倍精度の向き<空間種> {}
+impl<空間種: 空間> M不変Data for 倍精度の向き<空間種> {}
+impl<空間種: 空間> MValueObject for 倍精度の向き<空間種> {}
 
 impl<空間種: 空間> 倍精度の向き<空間種> {
     // 前提: 成分の長さは1である。

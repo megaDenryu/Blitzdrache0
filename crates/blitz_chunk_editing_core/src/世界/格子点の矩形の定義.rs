@@ -4,7 +4,7 @@
 
 use std::ops::RangeInclusive;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::チャンクの格子点の範囲の定義::添字を実数にする;
 use crate::実数の床を求める計算::実数の床を整数で求める;
@@ -17,8 +17,8 @@ pub(crate) struct 世界の格子点 {
     南の添字: usize,
 }
 
-impl M不変データ for 世界の格子点 {}
-impl M値オブジェクト for 世界の格子点 {}
+impl M不変Data for 世界の格子点 {}
+impl MValueObject for 世界の格子点 {}
 
 impl 世界の格子点 {
     pub(crate) fn 東の添字(&self) -> usize {
@@ -37,8 +37,8 @@ pub struct 格子点の矩形 {
     南の添字の範囲: RangeInclusive<usize>,
 }
 
-impl M不変データ for 格子点の矩形 {}
-impl M値オブジェクト for 格子点の矩形 {}
+impl M不変Data for 格子点の矩形 {}
+impl MValueObject for 格子点の矩形 {}
 
 impl 格子点の矩形 {
     // 範囲が見る格子点の矩形。縁の格子点を含む。

@@ -1,6 +1,6 @@
 //! 操作の一覧の道具のボタンの宣言: 道具が発する変更の型を知らずに、棚とインスペクターの操作の文言を宣言する。
 use crate::{エディターの操作の一覧, 画面から求めた操作, 道具へ渡す操作};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{ノード, ボタン, 付け足せる};
 use std::borrow::Cow;
 
@@ -40,8 +40,8 @@ pub enum 道具のボタンの説明 {
     /// 選んだ粗マスの塗りを外す。
     粗マスの塗りの削除,
 }
-impl M不変データ for 道具のボタンの説明 {}
-impl M値オブジェクト for 道具のボタンの説明 {}
+impl M不変Data for 道具のボタンの説明 {}
+impl MValueObject for 道具のボタンの説明 {}
 
 impl 道具のボタンの説明 {
     /// 一覧に宣言した全部の道具のボタン。

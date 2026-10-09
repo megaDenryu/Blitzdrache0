@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::図式::地点と経路の図式::経路Ref;
 use super::地図の失敗::地図の生成の失敗;
@@ -20,8 +20,8 @@ pub(super) struct 通り口の辺の当て方 {
     もう一方の区域の辺: 区域の辺の番号,
 }
 
-impl M不変データ for 通り口の辺の当て方 {}
-impl M値オブジェクト for 通り口の辺の当て方 {}
+impl M不変Data for 通り口の辺の当て方 {}
+impl MValueObject for 通り口の辺の当て方 {}
 
 impl 通り口の辺の当て方 {
     /// 通り口の指定の2つの番号を、そのままの向きと入れ替えた向きで両端の区域へ当て、共有する辺になる向きを1つに決める。

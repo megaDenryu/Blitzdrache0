@@ -5,11 +5,11 @@ use super::tests::{ソース, 全部の説明関数を連ねた違反の説明�
 
 const 別名の違反: &str = "共有の指し先(`Arc`・`Rc`・`Weak`)を `use … as` や `type` の別名にしない";
 
-const 共有される地図: &str = "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変データ for 地図 {}\n";
+const 共有される地図: &str = "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変Data for 地図 {}\n";
 
 // 前置き(別名の宣言)の後に、地図を `型の表記` のフィールドで持つ規則を置いた内容。
 fn 別名を置いて地図を持つ規則(前置き: &str, 型の表記: &str) -> String {
-    format!("{前置き}{共有される地図}pub struct 規則 {{\n    地図: {型の表記},\n}}\nimpl M不変データ for 規則 {{}}\nimpl M規則 for 規則 {{}}\n")
+    format!("{前置き}{共有される地図}pub struct 規則 {{\n    地図: {型の表記},\n}}\nimpl M不変Data for 規則 {{}}\nimpl MStateMachineReadOnlyInput for 規則 {{}}\n")
 }
 
 #[test]

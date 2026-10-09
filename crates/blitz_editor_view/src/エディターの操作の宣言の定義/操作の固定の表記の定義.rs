@@ -1,6 +1,6 @@
 //! 操作の固定の表記: 宣言から一度だけ作る近道と、固定の文言へ近道を添えた説明。
 use crate::{エディターの操作の一覧, エディターの操作の宣言, 操作の表示の文言, 近道の組};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use std::sync::OnceLock;
 
 #[derive(Clone, PartialEq)]
@@ -10,8 +10,8 @@ pub(crate) struct 操作の固定の表記 {
     近道の表記: String,
     ボタンの説明: Option<String>,
 }
-impl M不変データ for 操作の固定の表記 {}
-impl M値オブジェクト for 操作の固定の表記 {}
+impl M不変Data for 操作の固定の表記 {}
+impl MValueObject for 操作の固定の表記 {}
 impl 操作の固定の表記 {
     pub(crate) fn 宣言から読む(宣言: &エディターの操作の宣言) -> Option<&'static Self> {
         // 宣言は変わらないため、表示の値も全画面で共有し、一度だけ組み立てる。

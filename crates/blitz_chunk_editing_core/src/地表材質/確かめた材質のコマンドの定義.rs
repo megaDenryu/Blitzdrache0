@@ -1,6 +1,6 @@
 //! 材質のコマンドを今の世界のファイルで確かめ終えた結果。確かめるメソッドだけが作り、適用は取り消しの材料を作ってから塗る。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::材質のコマンドの定義::材質のコマンド;
 use super::材質の前の重みの定義::材質の前の重み;
@@ -10,8 +10,8 @@ use crate::{世界の材質の格子, 世界の高さの格子};
 #[derive(Debug, Clone, PartialEq)]
 pub struct 確かめた材質のコマンド(材質のコマンド);
 
-impl M不変データ for 確かめた材質のコマンド {}
-impl M値オブジェクト for 確かめた材質のコマンド {}
+impl M不変Data for 確かめた材質のコマンド {}
+impl MValueObject for 確かめた材質のコマンド {}
 
 impl 確かめた材質のコマンド {
     pub(crate) fn 確かめ終えたコマンドから作る(コマンド: 材質のコマンド) -> Self {

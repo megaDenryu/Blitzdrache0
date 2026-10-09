@@ -3,15 +3,15 @@
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::表示の据え付けの定義::再描画の要求;
 
 /// UIが求めた時刻とは、eguiが時間を置いて求めた再描画の時刻のうち最も早いもの、または求めていないことのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct UIが求めた時刻(Option<Instant>);
 
-impl M不変データ for UIが求めた時刻 {}
-impl M値オブジェクト for UIが求めた時刻 {}
+impl M不変Data for UIが求めた時刻 {}
+impl MValueObject for UIが求めた時刻 {}
 
 impl UIが求めた時刻 {
     /// 時間を置いた再描画を求めていない値。

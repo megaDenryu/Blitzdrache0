@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use blitz_chunk_editing_view::チャンク編集のパネルの変更;
 use blitz_chunk_editing_view::見下ろし図の編集::{見下ろし図のパネルの変更, 見下ろし図の表示内容};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// パネルへ渡す見下ろし図の表示内容とは、パネルへ何も渡さないか、表示内容の無いこと(ファイルを開いていないのにパネルが表示内容を持っているとき)を渡すか、作り直した表示内容を渡すかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -15,8 +15,8 @@ pub(crate) enum パネルへ渡す見下ろし図の表示内容 {
     作り直した表示内容を渡す(Arc<見下ろし図の表示内容>),
 }
 
-impl M不変データ for パネルへ渡す見下ろし図の表示内容 {}
-impl M値オブジェクト for パネルへ渡す見下ろし図の表示内容 {}
+impl M不変Data for パネルへ渡す見下ろし図の表示内容 {}
+impl MValueObject for パネルへ渡す見下ろし図の表示内容 {}
 
 impl パネルへ渡す見下ろし図の表示内容 {
     /// チャンク編集のパネルへ当てる変更。何も渡さないなら無い。

@@ -30,7 +30,7 @@ fn 列挙の選択肢の名前付きの本体からも保持する関係が出�
 
 #[test]
 fn 宣言の型引数と一致するフィールドの型からは関係を出さず抽出できなかった行として数える() {
-    let 原文 = "pub struct 状態遷移成功結果<状態: M状態, イベント: Mイベント> {\n    pub 次の状態: 状態,\n    pub 出来事一覧: Vec<イベント>,\n}\n";
+    let 原文 = "pub struct 状態遷移成功結果<状態: MModelState, イベント: MModelEvent> {\n    pub 次の状態: 状態,\n    pub 出来事一覧: Vec<イベント>,\n}\n";
     let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_esca/src/ontology.rs", 原文)]);
     let 表記一覧 = 関係の表記一覧(&結果);
     assert!(!表記一覧.iter().any(|表記| 表記.contains("保持する")), "{表記一覧:?}");
@@ -65,7 +65,7 @@ fn タプル構造体の位置で並べたフィールドから保持する関�
 
 #[test]
 fn 関数の役割の型自身の宣言は明示して外し関係の欠落に数えない() {
-    let 原文 = "pub struct M射影関数<状態: M状態, 射影DTO: M不変データ>(fn(&状態) -> 射影DTO);\n";
+    let 原文 = "pub struct M射影関数<状態: MModelState, 射影DTO: M不変Data>(fn(&状態) -> 射影DTO);\n";
     let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_design/src/function_role.rs", 原文)]);
     assert!(!関係の表記一覧(&結果).iter().any(|表記| 表記.contains("保持する")), "{:?}", 関係の表記一覧(&結果));
     assert_eq!(抽出できなかった理由の説明一覧(&結果).len(), 1, "{:?}", 抽出できなかった理由の説明一覧(&結果));

@@ -1,14 +1,14 @@
 //! 高さ場から等高線を導くときの、隣り合う等高線の高さの差。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 等高線の間隔とは、高さ場から等高線を導くときに、この長さの整数倍の高さごとに等高線を引く長さのことであり、正の有限値である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 等高線の間隔(メートル);
 
-impl M不変データ for 等高線の間隔 {}
-impl M値オブジェクト for 等高線の間隔 {}
+impl M不変Data for 等高線の間隔 {}
+impl MValueObject for 等高線の間隔 {}
 
 impl 等高線の間隔 {
     /// 長さが正の有限値であることを確かめて等高線の間隔を作る。
@@ -36,5 +36,5 @@ pub enum 等高線の間隔の失敗 {
     },
 }
 
-impl M不変データ for 等高線の間隔の失敗 {}
-impl M値オブジェクト for 等高線の間隔の失敗 {}
+impl M不変Data for 等高線の間隔の失敗 {}
+impl MValueObject for 等高線の間隔の失敗 {}

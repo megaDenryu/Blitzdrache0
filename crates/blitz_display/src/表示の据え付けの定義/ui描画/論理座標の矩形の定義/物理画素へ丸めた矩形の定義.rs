@@ -2,7 +2,7 @@
 //! 角ごとに丸めるのは、隣り合う2つの矩形が共有する辺を同じ物理画素へ写すためである(幅を丸めると、原点の丸めと幅の丸めの誤差が足し合わさって辺がずれる)。
 //! 1つの座標を整数へ丸める規則は`物理画素の実数`が持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{UIシザー矩形px, ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, 提示画像の中の物理画素の位置};
 
 use super::super::{点あたり画素数, 論理座標の実数};
@@ -14,8 +14,8 @@ pub(super) struct 物理画素へ丸めた矩形 {
     右下の角: 提示画像の中の物理画素の位置,
 }
 
-impl M不変データ for 物理画素へ丸めた矩形 {}
-impl M値オブジェクト for 物理画素へ丸めた矩形 {}
+impl M不変Data for 物理画素へ丸めた矩形 {}
+impl MValueObject for 物理画素へ丸めた矩形 {}
 
 impl 物理画素へ丸めた矩形 {
     pub(super) fn eguiの矩形の角ごとに丸める(eguiの矩形: egui::Rect, 倍率: 点あたり画素数) -> Self {

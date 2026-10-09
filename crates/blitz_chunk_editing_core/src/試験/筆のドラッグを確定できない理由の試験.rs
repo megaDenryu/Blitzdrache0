@@ -2,7 +2,7 @@
 //! 押したファイルと別の開いている編集ファイルで離すと、両方の履歴の位置が等しくても仮の地形を確定できない。
 #![allow(clippy::unwrap_used)]
 
-use blitz_design::Mエンティティ;
+use blitz_design::MEntity;
 use blitz_editor_core::開いている編集ファイルの識別子の発行元;
 
 use super::世界のファイルを開く段取り::{二十個の押し当ての造成, 原点の範囲, 試験の押し当て, 起伏のあるファイルを発行元から開く, 起伏のあるファイルを開く};

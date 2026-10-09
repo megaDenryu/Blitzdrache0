@@ -4,7 +4,7 @@
 
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M観測};
+use blitz_design::{M不変Data, M観測結果};
 use blitz_engine::sky::露出補正段;
 use blitz_render::auto_exposure::自動露出の観測;
 
@@ -26,8 +26,8 @@ pub(super) struct 観測の1件 {
     補正段: 観測した補正段,
 }
 
-impl M不変データ for 観測の1件 {}
-impl M観測 for 観測の1件 {}
+impl M不変Data for 観測の1件 {}
+impl M観測結果 for 観測の1件 {}
 
 impl 観測の1件 {
     /// 読み戻した自動露出の観測と起動からの経過時間から作る。

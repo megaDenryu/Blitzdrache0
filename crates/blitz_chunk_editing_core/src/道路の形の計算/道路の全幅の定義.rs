@@ -1,14 +1,14 @@
 //! 道路の全幅: 道路の路面の左端から右端までの幅。帯のメッシュ・切土盛土・泥の焼き直しが使う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 /// 道路の全幅とは、道路の路面の左端から右端までの幅のことであり、正の有限値である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 道路の全幅(メートル);
 
-impl M不変データ for 道路の全幅 {}
-impl M値オブジェクト for 道路の全幅 {}
+impl M不変Data for 道路の全幅 {}
+impl MValueObject for 道路の全幅 {}
 
 impl 道路の全幅 {
     /// 長さが正の有限値であることを確かめて作る。
@@ -41,5 +41,5 @@ pub enum 道路の全幅の失敗 {
     },
 }
 
-impl M不変データ for 道路の全幅の失敗 {}
-impl M値オブジェクト for 道路の全幅の失敗 {}
+impl M不変Data for 道路の全幅の失敗 {}
+impl MValueObject for 道路の全幅の失敗 {}

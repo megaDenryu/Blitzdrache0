@@ -1,6 +1,6 @@
 //! 押せる条件: ファイルと履歴と道具から受けた可否で、宣言した操作の表示を判定する。
 use crate::次の履歴の項目;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 押せる条件とは、操作の行とボタンを押せる見た目で出すために必要な条件のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -18,8 +18,8 @@ pub enum 押せる条件 {
     /// ファイルを開いていて、中央の区画にシーンビューを映しているときに押せる。見下ろし図を映しているあいだは押せない(説明書 3.8)。
     シーンビューを映しているとき,
 }
-impl M不変データ for 押せる条件 {}
-impl M値オブジェクト for 押せる条件 {}
+impl M不変Data for 押せる条件 {}
+impl MValueObject for 押せる条件 {}
 impl 押せる条件 {
     /// ヘルプの表へ出す条件の説明を返す。
     pub fn 説明(self) -> &'static str {

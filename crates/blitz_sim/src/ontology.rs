@@ -9,13 +9,13 @@
 //! 3. 1対1の関係は associated type で表す。
 //! 4. 0..N / N..M の関係は generic な空トレイトで表す。
 
-use blitz_design::M状態;
+use blitz_design::MModelState;
 
 /// 設計上の役割: 時間尺度 (基本刻み、物理小刻み、拘束反復など)
 pub trait M時間尺度 {}
 
 /// 時間局所状態: 特定の時間尺度の間だけ生存する状態
-pub trait M時間局所状態: M状態 {
+pub trait M時間局所状態: MModelState {
     /// この状態が有効な時間尺度
     type 生存範囲: M時間尺度;
 }

@@ -7,7 +7,7 @@
 
 use std::ops::Range;
 
-use blitz_design::{M不変データ, M観測};
+use blitz_design::{M不変Data, M観測結果};
 use blitz_render::{シーンを描く矩形, 提示画像の中の物理画素の位置, 読み戻し画像};
 
 /// 黒とみなす成分の上限(8ビットの符号値)。
@@ -50,8 +50,8 @@ pub(crate) struct 区域の画素の集計 {
     数えた画素の数: u64,
 }
 
-impl M不変データ for 区域の画素の集計 {}
-impl M観測 for 区域の画素の集計 {}
+impl M不変Data for 区域の画素の集計 {}
+impl M観測結果 for 区域の画素の集計 {}
 
 /// 提示画像の画素の判定の結果とは、矩形の中とパネルの区域の数えと、それぞれが最小の割合に届いたかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -60,8 +60,8 @@ pub(crate) struct 提示画像の画素の判定の結果 {
     パネルの区域: 区域の画素の集計,
 }
 
-impl M不変データ for 提示画像の画素の判定の結果 {}
-impl M観測 for 提示画像の画素の判定の結果 {}
+impl M不変Data for 提示画像の画素の判定の結果 {}
+impl M観測結果 for 提示画像の画素の判定の結果 {}
 
 impl 提示画像の画素の判定の結果 {
     /// 読み戻した提示画像と、その描画でシーンを描いた矩形から、矩形の中とパネルの区域の画素を数える。

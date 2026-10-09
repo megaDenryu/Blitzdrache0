@@ -1,7 +1,7 @@
 //! 三つの成分: 倍精度の位置・変位・向きが内側に持つ、x・y・zの3つの倍精度の数と、その足し引き・倍・内積・外積の計算。
 //! 空間の区別と、位置か変位か向きかの区別は外側の3つの型が持つ。この型はその3つの型の中だけで使い、クレートの外へ出さない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 三つの成分とは、x・y・zの3つの倍精度の数の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -11,8 +11,8 @@ pub(super) struct 三つの成分 {
     z: f64,
 }
 
-impl M不変データ for 三つの成分 {}
-impl M値オブジェクト for 三つの成分 {}
+impl M不変Data for 三つの成分 {}
+impl MValueObject for 三つの成分 {}
 
 impl 三つの成分 {
     pub(super) const fn 生成する(x: f64, y: f64, z: f64) -> Self {

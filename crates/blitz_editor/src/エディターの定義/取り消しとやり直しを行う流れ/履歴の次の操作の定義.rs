@@ -3,7 +3,7 @@
 //! メニューの「取り消す: <名前>」の行(層4の `次の履歴の項目`)と、映していないチャンクの操作を戻したときのお知らせの文に使う。
 
 use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 操作の名前};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::{履歴の操作, 履歴の操作の名前, 次の履歴の項目};
 
@@ -14,8 +14,8 @@ pub(crate) struct 履歴の次の操作 {
     チャンク: チャンク座標,
 }
 
-impl M不変データ for 履歴の次の操作 {}
-impl M値オブジェクト for 履歴の次の操作 {}
+impl M不変Data for 履歴の次の操作 {}
+impl MValueObject for 履歴の次の操作 {}
 
 impl 履歴の次の操作 {
     /// 開いているファイルの履歴の、履歴の操作が次に戻す項目の最初のコマンドから読む。戻せる項目が無ければ無い。

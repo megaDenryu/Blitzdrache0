@@ -1,15 +1,15 @@
 //! 散布除外バッファ: 道路の中心線から、植生の散布を避ける距離。切土盛土のなじみ距離にも使う。
 //! 参照: `_doc/計画/ユビキタス言語.md`「チャンクの道路」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 /// 散布除外バッファとは、道路の中心線からどれだけの距離まで植生の散布を避けるかを表す、0以上の有限の長さのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 散布除外バッファ(メートル);
 
-impl M不変データ for 散布除外バッファ {}
-impl M値オブジェクト for 散布除外バッファ {}
+impl M不変Data for 散布除外バッファ {}
+impl MValueObject for 散布除外バッファ {}
 
 impl 散布除外バッファ {
     /// 長さが0以上の有限値であることを確かめて作る。
@@ -42,5 +42,5 @@ pub enum 散布除外バッファの失敗 {
     },
 }
 
-impl M不変データ for 散布除外バッファの失敗 {}
-impl M値オブジェクト for 散布除外バッファの失敗 {}
+impl M不変Data for 散布除外バッファの失敗 {}
+impl MValueObject for 散布除外バッファの失敗 {}

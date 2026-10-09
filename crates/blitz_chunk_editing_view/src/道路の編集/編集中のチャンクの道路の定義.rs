@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_chunk_editing_core::道路::{チャンクの道路の一覧, 道路の変更, 道路の番号, 道路点の番号};
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ワールド, 大域メートル};
 
 use super::{目印の見た目, 道路ごとの帯, 道路の選択, 道路を置くチャンク, 道路点の指定, 道路点の目印};
@@ -20,8 +20,8 @@ pub struct 編集中のチャンクの道路 {
     帯: 道路ごとの帯,
 }
 
-impl M不変データ for 編集中のチャンクの道路 {}
-impl M値オブジェクト for 編集中のチャンクの道路 {}
+impl M不変Data for 編集中のチャンクの道路 {}
+impl MValueObject for 編集中のチャンクの道路 {}
 
 impl 編集中のチャンクの道路 {
     /// 道路を置くチャンクと道路の一覧と地面の高さの格子から、帯の三角形を求めて作る。

@@ -2,7 +2,7 @@
 //! 戻すのは世界の見下ろし図だけであり、世界の地表を受け取らない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」の規則2の表。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::{下書きと正本の揃い, 世界の見下ろし図, 等高線, 等高線の一覧, 等高線の番号, 粗マスの塗りの一覧};
 use crate::{チャンクの格子点の範囲, チャンク編集の変更の範囲};
@@ -15,8 +15,8 @@ pub struct 下書きの変更の取り消しの材料 {
     前: 下書きの前,
 }
 
-impl M不変データ for 下書きの変更の取り消しの材料 {}
-impl M値オブジェクト for 下書きの変更の取り消しの材料 {}
+impl M不変Data for 下書きの変更の取り消しの材料 {}
+impl MValueObject for 下書きの変更の取り消しの材料 {}
 
 // 下書きの前とは、適用が下書きのどこを変えたかと、その部分の変更前の値の組のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -28,8 +28,8 @@ pub(super) enum 下書きの前 {
     等高線の一覧を変えた(等高線の一覧),
 }
 
-impl M不変データ for 下書きの前 {}
-impl M値オブジェクト for 下書きの前 {}
+impl M不変Data for 下書きの前 {}
+impl MValueObject for 下書きの前 {}
 
 impl 下書きの変更の取り消しの材料 {
     pub(super) fn 生成する(範囲: チャンクの格子点の範囲, 前の揃い: 下書きと正本の揃い, 前: 下書きの前) -> Self {

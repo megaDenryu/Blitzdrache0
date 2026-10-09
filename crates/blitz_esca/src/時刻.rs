@@ -5,7 +5,7 @@
 //! 中身を倍精度の `大域秒`(永続世界の絶対時刻の単位型)で持つ。単精度の秒では、約2^19秒(約6日)から先で表現の刻みが1/32秒を超え、
 //! 始まりの時刻に1/60秒を足しても始まりの時刻のままになる。すると刻みの区間が空になり、その刻みに来るはずの時刻の予定が来なくなるためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域秒;
 
 use crate::elapsed_time::経過時間;
@@ -14,8 +14,8 @@ use crate::elapsed_time::経過時間;
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct 世界の時刻(大域秒);
 
-impl M不変データ for 世界の時刻 {}
-impl M値オブジェクト for 世界の時刻 {}
+impl M不変Data for 世界の時刻 {}
+impl MValueObject for 世界の時刻 {}
 
 impl 世界の時刻 {
     /// 値が有限かつ0以上であることを確かめて時刻を作る。
@@ -51,5 +51,5 @@ pub enum 世界の時刻の生成の失敗 {
     有限な0以上の数値でない { 値: 大域秒 },
 }
 
-impl M不変データ for 世界の時刻の生成の失敗 {}
-impl M値オブジェクト for 世界の時刻の生成の失敗 {}
+impl M不変Data for 世界の時刻の生成の失敗 {}
+impl MValueObject for 世界の時刻の生成の失敗 {}

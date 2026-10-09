@@ -1,6 +1,6 @@
 //! 道路のクリック: 道作成のモードのクリックが、ダブルクリックの2回目かどうかの区別。クリックを何をするかへ決める工程は、結果の型(`道路を放した結果`)の関連関数が持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// クリックの回数とは、道作成のモードのクリックが、短い間隔で同じ場所を続けて押した2回目(ダブルクリック)かどうかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -11,5 +11,5 @@ pub enum クリックの回数 {
     二回目,
 }
 
-impl M不変データ for クリックの回数 {}
-impl M値オブジェクト for クリックの回数 {}
+impl M不変Data for クリックの回数 {}
+impl MValueObject for クリックの回数 {}

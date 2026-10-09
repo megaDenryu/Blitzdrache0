@@ -1,6 +1,6 @@
 //! 編集ファイル1つの検査の結果。検査の対象のファイルの正本でも因果の入力でもなく、ファイルを外から見るために導いた値である。
 
-use blitz_design::{M不変データ, M値オブジェクト, M観測};
+use blitz_design::{MValueObject, M不変Data, M観測結果};
 
 use crate::{検査した件数, 検査の指摘, 重大度};
 
@@ -11,9 +11,9 @@ pub struct 検査の結果<位置> {
     検査した件数: 検査した件数,
 }
 
-impl<位置: M値オブジェクト> M不変データ for 検査の結果<位置> {}
-impl<位置: M値オブジェクト> M値オブジェクト for 検査の結果<位置> {}
-impl<位置: M値オブジェクト> M観測 for 検査の結果<位置> {}
+impl<位置: MValueObject> M不変Data for 検査の結果<位置> {}
+impl<位置: MValueObject> MValueObject for 検査の結果<位置> {}
+impl<位置: MValueObject> M観測結果 for 検査の結果<位置> {}
 
 impl<位置> 検査の結果<位置> {
     /// 指摘の並びと検査した件数から検査の結果を作る。

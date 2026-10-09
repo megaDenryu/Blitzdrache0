@@ -1,7 +1,7 @@
 //! 造成のコマンドを今の世界のファイルへ適用できない理由。
 
 use crate::押し当ての番号;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 造成を確かめられない理由とは、造成のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -23,5 +23,5 @@ pub enum 造成を確かめられない理由 {
     範囲が世界の区画割りと違う,
 }
 
-impl M不変データ for 造成を確かめられない理由 {}
-impl M値オブジェクト for 造成を確かめられない理由 {}
+impl M不変Data for 造成を確かめられない理由 {}
+impl MValueObject for 造成を確かめられない理由 {}

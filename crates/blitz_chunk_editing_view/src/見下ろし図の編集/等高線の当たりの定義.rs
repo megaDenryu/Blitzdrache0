@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の一覧, 等高線の形, 等高線の番号};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::図の点;
 
 use super::見下ろし図の座標の定義::{二点の距離, 図の点へ写す, 線分までの距離};
@@ -28,8 +28,8 @@ pub enum 等高線の当たり {
     },
 }
 
-impl M不変データ for 等高線の当たり {}
-impl M値オブジェクト for 等高線の当たり {}
+impl M不変Data for 等高線の当たり {}
+impl MValueObject for 等高線の当たり {}
 
 impl 等高線の当たり {
     /// 点から半径の内側で最も近い頂点を探し、無ければ最も近い辺を探す。どちらも無ければ無い。

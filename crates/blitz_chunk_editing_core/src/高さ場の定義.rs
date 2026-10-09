@@ -2,7 +2,7 @@
 //! 造成の押し当ては世界の高さの格子の上で行い(`世界の高さの格子`)、この型は押し当てを持たない。
 //! 格子点の添字は南の行が外側、東の列が内側であり、(0, 0) はチャンクの北西の角にある。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::升目の中の位置の定義::升目の中の位置;
@@ -15,8 +15,8 @@ pub struct 高さ場 {
     高さの並び: Vec<メートル>,
 }
 
-impl M不変データ for 高さ場 {}
-impl M値オブジェクト for 高さ場 {}
+impl M不変Data for 高さ場 {}
+impl MValueObject for 高さ場 {}
 
 impl 高さ場 {
     /// どの格子点も高さ0の高さ場を作る。
@@ -82,5 +82,5 @@ pub enum 高さ場の失敗 {
     有限でない高さがある,
 }
 
-impl M不変データ for 高さ場の失敗 {}
-impl M値オブジェクト for 高さ場の失敗 {}
+impl M不変Data for 高さ場の失敗 {}
+impl MValueObject for 高さ場の失敗 {}

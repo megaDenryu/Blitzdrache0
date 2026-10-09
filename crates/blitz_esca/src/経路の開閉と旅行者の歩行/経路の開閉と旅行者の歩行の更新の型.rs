@@ -1,24 +1,24 @@
 //! 経路の開閉と旅行者の歩行の状態遷移(`経路の開閉と旅行者の歩行の状態::経路の開閉と旅行者の歩行を1回更新する`)が受け取る命令の組と規則と、返す出来事。
 //! 状態遷移の本体と分けるのは、本体が状態と1刻みの手順を持ち、こちらが状態遷移の外から入り外へ出る値の形だけを持つためである(`区域の中の移動の型.rs` と同じ分け方)。
 
-use blitz_design::{Mイベント, M不変データ, M値オブジェクト, M命令の組, M状態遷移が受け取る命令, M規則};
+use blitz_design::{MCommandTuple, MModelEvent, MStateMachineCommandInput, MStateMachineReadOnlyInput, MValueObject, M不変Data};
 
 use crate::地点と経路::開閉の出来事::経路の開閉の出来事;
 use crate::地点と経路::開閉の命令::経路の開閉の命令;
 use crate::地点と経路::開閉の規則::経路の開閉の規則;
 use crate::旅行者::{旅行者の出来事, 旅行者の意図, 歩行の規則};
 
-/// 1刻みに与える入力。開閉の命令(出来事から作られる)と、旅行者の意図である。2つの `Mコマンド` だけを並べた構造体であるため、`MParameter` でなく `M命令の組` を名乗る。
+/// 1刻みに与える入力。開閉の命令(出来事から作られる)と、旅行者の意図である。2つの `MCommand` だけを並べた構造体であるため、`MParameter` でなく `MCommandTuple` を名乗る。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 経路の開閉と旅行者の歩行の更新への入力 {
     開閉の命令: 経路の開閉の命令,
     旅行者の意図: 旅行者の意図,
 }
 
-impl M不変データ for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl M状態遷移が受け取る命令 for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl M命令の組 for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl M値オブジェクト for 経路の開閉と旅行者の歩行の更新への入力 {}
+impl M不変Data for 経路の開閉と旅行者の歩行の更新への入力 {}
+impl MStateMachineCommandInput for 経路の開閉と旅行者の歩行の更新への入力 {}
+impl MCommandTuple for 経路の開閉と旅行者の歩行の更新への入力 {}
+impl MValueObject for 経路の開閉と旅行者の歩行の更新への入力 {}
 
 impl 経路の開閉と旅行者の歩行の更新への入力 {
     pub fn 生成する(開閉の命令: 経路の開閉の命令, 旅行者の意図: 旅行者の意図) -> Self {
@@ -42,8 +42,8 @@ pub struct 経路の開閉と旅行者の歩行の規則 {
     身体: 歩行の規則,
 }
 
-impl M不変データ for 経路の開閉と旅行者の歩行の規則 {}
-impl M規則 for 経路の開閉と旅行者の歩行の規則 {}
+impl M不変Data for 経路の開閉と旅行者の歩行の規則 {}
+impl MStateMachineReadOnlyInput for 経路の開閉と旅行者の歩行の規則 {}
 
 impl 経路の開閉と旅行者の歩行の規則 {
     pub fn 生成する(開閉の規則: 経路の開閉の規則, 身体: 歩行の規則) -> Self {
@@ -69,5 +69,5 @@ pub enum 経路の開閉と旅行者の歩行の出来事 {
     旅行者の出来事(旅行者の出来事),
 }
 
-impl M不変データ for 経路の開閉と旅行者の歩行の出来事 {}
-impl Mイベント for 経路の開閉と旅行者の歩行の出来事 {}
+impl M不変Data for 経路の開閉と旅行者の歩行の出来事 {}
+impl MModelEvent for 経路の開閉と旅行者の歩行の出来事 {}

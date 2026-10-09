@@ -38,57 +38,57 @@ pub(super) fn 全部の説明関数を連ねた違反の説明一覧(ソース�
 fn 構文解析_規則を満たす型は違反にならない() {
     let ソース一覧 = vec![ソース(
         "crates/a/src/x.rs",
-        "#[derive(Debug, Clone)]\npub struct 位置 {\n    pub 東: f32,\n}\nimpl M不変データ for 位置 {}\nimpl M状態 for 位置 {}\npub(crate) enum 意図 {\n    静止,\n}\nimpl M不変データ for 意図 {}\nimpl blitz_design::Mコマンド for 意図 {}\npub struct 規則;\nimpl M不変データ for 規則 {}\nimpl M規則 for 規則 {}\nimpl 位置 {\n    pub fn 東へ動かした位置(&self) -> Self {\n        self.clone()\n    }\n}\n",
+        "#[derive(Debug, Clone)]\npub struct 位置 {\n    pub 東: f32,\n}\nimpl M不変Data for 位置 {}\nimpl MModelState for 位置 {}\npub(crate) enum 意図 {\n    静止,\n}\nimpl M不変Data for 意図 {}\nimpl blitz_design::MCommand for 意図 {}\npub struct 規則;\nimpl M不変Data for 規則 {}\nimpl MStateMachineReadOnlyInput for 規則 {}\nimpl 位置 {\n    pub fn 東へ動かした位置(&self) -> Self {\n        self.clone()\n    }\n}\n",
     )];
     assert!(全部の説明関数を連ねた違反の説明一覧(ソース一覧).is_empty());
 }
 
 #[test]
-fn 構文解析_mコマンドとm規則の型定義を検証する() {
+fn 構文解析_m_commandとm_state_machine_read_only_inputの型定義を検証する() {
     let ソース一覧 = vec![ソース(
         "crates/a/src/x.rs",
-        "pub struct 意図;\nimpl M不変データ for 意図 {}\nimpl Mコマンド for 意図 {}\npub enum 規則 {\n    甲,\n}\nimpl M不変データ for 規則 {}\nimpl M規則 for 規則 {}\n",
+        "pub struct 意図;\nimpl M不変Data for 意図 {}\nimpl MCommand for 意図 {}\npub enum 規則 {\n    甲,\n}\nimpl M不変Data for 規則 {}\nimpl MStateMachineReadOnlyInput for 規則 {}\n",
     )];
     let 説明一覧 = 全部の説明関数を連ねた違反の説明一覧(ソース一覧);
     assert_eq!(説明一覧.len(), 2);
-    assert!(説明一覧[0].contains("Mコマンド `意図` は enum 定義が必要です"));
-    assert!(説明一覧[1].contains("M規則 `規則` は struct 定義が必要です"));
+    assert!(説明一覧[0].contains("MCommand `意図` は enum 定義が必要です"));
+    assert!(説明一覧[1].contains("MStateMachineReadOnlyInput `規則` は struct 定義が必要です"));
 }
 
 #[test]
-fn 構文解析_m不変データを実装する型は純粋データ規約を満たすこと() {
+fn 構文解析_m不変_dataを実装する型は純粋データ規約を満たすこと() {
     let ソース一覧 = vec![ソース(
         "crates/a/src/x.rs",
-        "pub struct 借り<'a> {\n    値: &'a f32,\n}\nimpl M不変データ for 借り<'_> {}\npub enum 事 {\n    起きた(std::sync::Mutex<u8>),\n}\nimpl M不変データ for 事 {}\nimpl Mイベント for 事 {}\n",
+        "pub struct 借り<'a> {\n    値: &'a f32,\n}\nimpl M不変Data for 借り<'_> {}\npub enum 事 {\n    起きた(std::sync::Mutex<u8>),\n}\nimpl M不変Data for 事 {}\nimpl MModelEvent for 事 {}\n",
     )];
     let 説明一覧 = 全部の説明関数を連ねた違反の説明一覧(ソース一覧);
     assert_eq!(説明一覧.len(), 2);
-    assert!(説明一覧[0].contains("M不変データ `借り` の定義は参照(&)を持てません"));
-    assert!(説明一覧[1].contains("M不変データ `事` の定義は内部可変性 `Mutex` を持てません"));
+    assert!(説明一覧[0].contains("M不変Data `借り` の定義は参照(&)を持てません"));
+    assert!(説明一覧[1].contains("M不変Data `事` の定義は内部可変性 `Mutex` を持てません"));
 }
 
 #[test]
 fn 構文解析_観測を実装する型にも純粋データ規約を当てる() {
-    let ソース一覧 = vec![ソース("crates/a/src/x.rs", "pub struct 移動の観測<'a> {\n    件数: &'a u32,\n}\nimpl M観測 for 移動の観測<'_> {}\n")];
+    let ソース一覧 = vec![ソース("crates/a/src/x.rs", "pub struct 移動の観測<'a> {\n    件数: &'a u32,\n}\nimpl M観測結果 for 移動の観測<'_> {}\n")];
     let 説明一覧 = 全部の説明関数を連ねた違反の説明一覧(ソース一覧);
     assert_eq!(説明一覧.len(), 1);
-    assert!(説明一覧[0].contains("M観測 `移動の観測` の定義は参照(&)を持てません"));
+    assert!(説明一覧[0].contains("M観測結果 `移動の観測` の定義は参照(&)を持てません"));
 }
 
 #[test]
 fn 構文解析_定義が見つからない型を違反にする() {
-    let ソース一覧 = vec![ソース("crates/a/src/x.rs", "impl M不変データ for 幻 {}\nimpl Mコマンド for 幻 {}\n")];
+    let ソース一覧 = vec![ソース("crates/a/src/x.rs", "impl M不変Data for 幻 {}\nimpl MCommand for 幻 {}\n")];
     let 説明一覧 = 全部の説明関数を連ねた違反の説明一覧(ソース一覧);
     assert_eq!(説明一覧.len(), 2);
-    assert!(説明一覧[0].contains("Mコマンド `幻` の定義(struct/enum)が見つかりません"));
-    assert!(説明一覧[1].contains("M不変データ `幻` の定義(struct/enum)が見つかりません"));
+    assert!(説明一覧[0].contains("MCommand `幻` の定義(struct/enum)が見つかりません"));
+    assert!(説明一覧[1].contains("M不変Data `幻` の定義(struct/enum)が見つかりません"));
 }
 
 #[test]
 fn 構文解析_コメントと文字列の中に書かれた同じ文字列は数えない() {
     let ソース一覧 = vec![ソース(
         "crates/a/src/x.rs",
-        "/// &mut self は持たない\npub struct 位置; // RefCell は使わない\nimpl M不変データ for 位置 {}\nimpl Mイベント for 位置 {}\nimpl 位置 {\n    pub fn 名前(&self) -> &'static str {\n        \"&mut self\"\n    }\n}\n",
+        "/// &mut self は持たない\npub struct 位置; // RefCell は使わない\nimpl M不変Data for 位置 {}\nimpl MModelEvent for 位置 {}\nimpl 位置 {\n    pub fn 名前(&self) -> &'static str {\n        \"&mut self\"\n    }\n}\n",
     )];
     assert!(全部の説明関数を連ねた違反の説明一覧(ソース一覧).is_empty());
 }

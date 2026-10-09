@@ -4,7 +4,7 @@
 //! 参照: `crates/blitz_terrain_bake/src/terrain/surface.rs`・`crates/blitz_terrain_bake/src/terrain/vertex.rs`・`crates/blitz_terrain_bake/src/terrain/skirt.rs`。
 //! 頂点の並び順には頼らず、座標の集まりだけから格子を読む。どの頂点も格子に載ることを確かめれば、並び順の約束が変わっても格子の読み取りを誤らないためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::メッシュデータ;
 
 use super::整数への切り捨て;
@@ -21,8 +21,8 @@ pub(super) struct 軸の座標の並び {
     座標一覧: Vec<f64>,
 }
 
-impl M不変データ for 軸の座標の並び {}
-impl M値オブジェクト for 軸の座標の並び {}
+impl M不変Data for 軸の座標の並び {}
+impl MValueObject for 軸の座標の並び {}
 
 impl 軸の座標の並び {
     /// メッシュの頂点の位置の、添字の成分(東なら0、南なら2)を並べる。

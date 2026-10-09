@@ -8,7 +8,7 @@ mod カーソルの論理画素の動きの定義;
 #[path = "ドラッグの状態の定義/ドラッグの中身の定義.rs"]
 mod ドラッグの中身の定義;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::カメラの操作意図;
 
 use super::{中ドラッグでつかんだ水平面, 回す中心};
@@ -26,8 +26,8 @@ pub(crate) enum 視点のドラッグ {
     寄る,
 }
 
-impl M不変データ for 視点のドラッグ {}
-impl M値オブジェクト for 視点のドラッグ {}
+impl M不変Data for 視点のドラッグ {}
+impl MValueObject for 視点のドラッグ {}
 
 /// 視点のボタンの出来事とは、視点のボタンを欄の上で押したか、欄の外で押したか、放したか、視点に関わらないボタンの出来事かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,8 +38,8 @@ pub(crate) enum 視点のボタンの出来事 {
     視点に関わらない,
 }
 
-impl M不変データ for 視点のボタンの出来事 {}
-impl M値オブジェクト for 視点のボタンの出来事 {}
+impl M不変Data for 視点のボタンの出来事 {}
+impl MValueObject for 視点のボタンの出来事 {}
 
 impl 視点のボタンの出来事 {
     /// ボタンの押し下げを、押した場所が欄の上かで分ける。視点を動かすボタンでなければ、視点に関わらない。
@@ -73,7 +73,7 @@ pub(crate) enum 視点の動き {
     寄る(カメラの操作意図),
 }
 
-impl M不変データ for 視点の動き {}
+impl M不変Data for 視点の動き {}
 
 /// ドラッグの状態とは、直前のカーソルの位置と、欄の上で押し始めて押し続けている視点のドラッグとその中身と、表示倍率のことである。
 pub(crate) struct ドラッグの状態 {

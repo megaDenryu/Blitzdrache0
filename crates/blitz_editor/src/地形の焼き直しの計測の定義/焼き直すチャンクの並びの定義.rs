@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::{世界のファイル, 世界の高さの格子, 編集中のチャンク};
 use blitz_chunk_editing_view::{地面を表示できない理由, 映し直すチャンク, 映すチャンクの集まり};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_render::レンダラー;
 
 use crate::シーンビューの定義::シーンビュー;
@@ -16,8 +16,8 @@ pub(super) struct 焼き直すチャンクの並び {
     数: usize,
 }
 
-impl M不変データ for 焼き直すチャンクの並び {}
-impl M値オブジェクト for 焼き直すチャンクの並び {}
+impl M不変Data for 焼き直すチャンクの並び {}
+impl MValueObject for 焼き直すチャンクの並び {}
 
 impl 焼き直すチャンクの並び {
     /// ファイルを開いた直後の編集中のチャンクと隣のうち、焼きの重なり帯まで広げた範囲に最初の丘の高さが掛かるチャンクを選ぶ。

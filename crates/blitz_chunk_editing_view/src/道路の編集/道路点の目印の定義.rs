@@ -6,7 +6,7 @@
 
 use std::sync::LazyLock;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ワールド;
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
 
@@ -37,8 +37,8 @@ pub enum 目印の見た目 {
     通常,
 }
 
-impl M不変データ for 目印の見た目 {}
-impl M値オブジェクト for 目印の見た目 {}
+impl M不変Data for 目印の見た目 {}
+impl MValueObject for 目印の見た目 {}
 
 impl 目印の見た目 {
     fn 色(self) -> 重ね描きの色 {
@@ -59,8 +59,8 @@ pub struct 道路点の目印 {
     大きさ: f64,
 }
 
-impl M不変データ for 道路点の目印 {}
-impl M値オブジェクト for 道路点の目印 {}
+impl M不変Data for 道路点の目印 {}
+impl MValueObject for 道路点の目印 {}
 
 impl 道路点の目印 {
     /// 制御点のワールドの位置と、カメラのワールドの位置から作る。

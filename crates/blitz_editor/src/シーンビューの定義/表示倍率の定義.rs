@@ -2,7 +2,7 @@
 //! 視点を回す感度と寄る量を論理画素で測るために使う。表示倍率が150%の画面でも、利用者が同じ論理画素だけマウスを動かせば同じだけ回るためである。
 //! 起動したときの値はウィンドウから読み、ウィンドウを別の倍率の画面へ移したときは winit の倍率の変更の出来事から受け直す(起動したときの値は出来事として届かないため)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::表示の据え付けの定義::物理画素の実数;
 use winit::window::Window;
 
@@ -12,8 +12,8 @@ pub(crate) struct 表示倍率 {
     倍率: f32,
 }
 
-impl M不変データ for 表示倍率 {}
-impl M値オブジェクト for 表示倍率 {}
+impl M不変Data for 表示倍率 {}
+impl MValueObject for 表示倍率 {}
 
 impl 表示倍率 {
     /// winit が知らせた倍率から作る。単精度の正の有限の値に収まらなければ無い。

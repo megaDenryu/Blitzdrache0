@@ -1,6 +1,6 @@
 //! 通しの確かめの結果: 計画の回数を描き終えたときに通しの確かめが答える合否と、最初に見つけた食い違いの説明。
 
-use blitz_design::{M不変データ, M値オブジェクト, M観測};
+use blitz_design::{MValueObject, M不変Data, M観測結果};
 
 /// 通しの確かめの食い違いとは、通しの確かめの操作の前か後のファイルの中身の状態が期待と違ったことを、人へ見せる文で説明したもののことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -8,8 +8,8 @@ pub(crate) struct 通しの確かめの食い違い {
     説明: String,
 }
 
-impl M不変データ for 通しの確かめの食い違い {}
-impl M値オブジェクト for 通しの確かめの食い違い {}
+impl M不変Data for 通しの確かめの食い違い {}
+impl MValueObject for 通しの確かめの食い違い {}
 
 impl 通しの確かめの食い違い {
     /// 説明の文から作る。
@@ -31,5 +31,5 @@ pub(crate) enum 通しの確かめの結果 {
     終わらなかった,
 }
 
-impl M不変データ for 通しの確かめの結果 {}
-impl M観測 for 通しの確かめの結果 {}
+impl M不変Data for 通しの確かめの結果 {}
+impl M観測結果 for 通しの確かめの結果 {}

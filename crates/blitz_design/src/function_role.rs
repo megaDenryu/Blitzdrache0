@@ -4,13 +4,13 @@
 //! 型引数の境界を構造体の宣言に書く。構造体の境界は利用箇所でコンパイラが強制するため、型を使った時点で
 //! 型引数が役割を満たさない関数は宣言の時点でコンパイルに失敗する。迂回できる書き方は無い。
 
-use crate::設計解釈マーカー::{Mコマンド, M不変データ, M状態, M解釈前の入力};
+use crate::設計解釈マーカー::{MCommand, MModelState, MUninterpretedInput, M不変Data};
 
 /// 状態から外部向けの表示データを取り出す一方向の射影。型引数の境界は利用箇所でコンパイラが強制する。
 #[derive(Clone, Copy)]
-pub struct M射影関数<状態: M状態, 射影DTO: M不変データ>(fn(&状態) -> 射影DTO);
+pub struct M射影関数<状態: MModelState, 射影DTO: M不変Data>(fn(&状態) -> 射影DTO);
 
-impl<状態: M状態, 射影DTO: M不変データ> M射影関数<状態, 射影DTO> {
+impl<状態: MModelState, 射影DTO: M不変Data> M射影関数<状態, 射影DTO> {
     /// 関数を射影の役割で包む。
     pub const fn 生成する(関数: fn(&状態) -> 射影DTO) -> Self {
         Self(関数)
@@ -24,9 +24,9 @@ impl<状態: M状態, 射影DTO: M不変データ> M射影関数<状態, 射影D
 
 /// 解釈前の入力(生入力か中間入力)から主体のコマンドを導く純粋な解釈。型引数の境界は利用箇所でコンパイラが強制する。
 #[derive(Clone, Copy)]
-pub struct M解釈関数<入力: M解釈前の入力, コマンド: Mコマンド>(fn(&入力) -> コマンド);
+pub struct M解釈関数<入力: MUninterpretedInput, コマンド: MCommand>(fn(&入力) -> コマンド);
 
-impl<入力: M解釈前の入力, コマンド: Mコマンド> M解釈関数<入力, コマンド> {
+impl<入力: MUninterpretedInput, コマンド: MCommand> M解釈関数<入力, コマンド> {
     /// 関数を解釈の役割で包む。
     pub const fn 生成する(関数: fn(&入力) -> コマンド) -> Self {
         Self(関数)

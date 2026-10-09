@@ -1,6 +1,6 @@
 //! 道路のコマンドを今の世界のファイルへ適用できない理由。範囲の外の番号と、ファイルと別の区画割りの範囲と、切土盛土の高さが単精度に収まらないおそれを拒む。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 道路のコマンドを確かめられない理由とは、道路のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -34,5 +34,5 @@ pub enum 道路のコマンドを確かめられない理由 {
     },
 }
 
-impl M不変データ for 道路のコマンドを確かめられない理由 {}
-impl M値オブジェクト for 道路のコマンドを確かめられない理由 {}
+impl M不変Data for 道路のコマンドを確かめられない理由 {}
+impl MValueObject for 道路のコマンドを確かめられない理由 {}

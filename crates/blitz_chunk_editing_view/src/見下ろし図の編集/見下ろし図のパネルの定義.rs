@@ -18,7 +18,7 @@ mod 見下ろし図のパネルの試験;
 use std::sync::Arc;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{ノード, 修飾キー, 登録したテクスチャの参照};
 
 use 見下ろし図のパネルの変更 as 変更;
@@ -40,8 +40,8 @@ pub struct 見下ろし図のパネル {
     下書き: 見下ろし図の下書きの編集,
 }
 
-impl M不変データ for 見下ろし図のパネル {}
-impl M値オブジェクト for 見下ろし図のパネル {}
+impl M不変Data for 見下ろし図のパネル {}
+impl MValueObject for 見下ろし図のパネル {}
 
 impl 見下ろし図のパネル {
     /// 起動したときのパネル。表示面は三次元であり、表示内容を受けていない。

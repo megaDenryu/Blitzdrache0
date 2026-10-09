@@ -6,7 +6,7 @@
 
 use std::ops::RangeInclusive;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{二次元の描画の欄の出来事, 二次元の視点, 割合, 図の単位あたりの論理画素, 図の点, 図の矩形, 拡大率, 縦横の論理画素};
 
 use 図の掴み方の定義::図の掴み方;
@@ -26,8 +26,8 @@ pub struct 見下ろし図の視点 {
     欄の大きさ: Option<縦横の論理画素>,
 }
 
-impl M不変データ for 見下ろし図の視点 {}
-impl M値オブジェクト for 見下ろし図の視点 {}
+impl M不変Data for 見下ろし図の視点 {}
+impl MValueObject for 見下ろし図の視点 {}
 
 impl 見下ろし図の視点 {
     /// まだ決めていない視点。次に欄が置かれたときにチャンクの全体を収める。

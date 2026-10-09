@@ -3,7 +3,7 @@
 //! 確かめは、範囲がファイルの区画割りのものであること、番号が一覧と制御点の列の中にあること、切土盛土の高さが単精度に収まることを見る。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「道路の約束」の規則1と6から8。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use super::{世界の道路, 確かめた道路のコマンド, 道路のコマンドを確かめられない理由, 道路の下の泥を焼き直すか, 道路の変更};
 use crate::{チャンクの格子点の範囲, 世界の区画割り};
@@ -32,9 +32,9 @@ pub enum 道路のコマンド {
     },
 }
 
-impl M不変データ for 道路のコマンド {}
-impl M状態遷移が受け取る命令 for 道路のコマンド {}
-impl Mコマンド for 道路のコマンド {}
+impl M不変Data for 道路のコマンド {}
+impl MStateMachineCommandInput for 道路のコマンド {}
+impl MCommand for 道路のコマンド {}
 
 impl 道路のコマンド {
     /// コマンドが名指すチャンクの格子点の範囲。

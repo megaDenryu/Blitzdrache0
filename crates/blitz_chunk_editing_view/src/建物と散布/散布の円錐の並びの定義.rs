@@ -9,7 +9,7 @@
 mod 円錐1つの頂点;
 
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, チャンク中心から測った水平の位置, 世界の高さの格子, 散布の個体の並び};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use blitz_render::頂点;
 
@@ -26,8 +26,8 @@ const 法線の差の幅: f64 = 0.5;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 散布の円錐の並び(Vec<頂点>);
 
-impl M不変データ for 散布の円錐の並び {}
-impl M値オブジェクト for 散布の円錐の並び {}
+impl M不変Data for 散布の円錐の並び {}
+impl MValueObject for 散布の円錐の並び {}
 
 impl 散布の円錐の並び {
     /// 範囲のチャンクの散布の個体の並びを、世界の高さの格子の地面に置いた円錐の頂点にする。前提: 範囲は格子と同じ区画割りの範囲であり、個体は上限の数以下である。

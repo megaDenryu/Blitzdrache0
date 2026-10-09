@@ -2,7 +2,7 @@
 
 use std::time::Instant;
 
-use blitz_design::M結果;
+use blitz_design::MResult;
 
 use crate::再描画の予定の定義::視点が求める描画;
 
@@ -15,7 +15,7 @@ pub(crate) enum 視点の整えの結果 {
     描画を求めない,
 }
 
-impl M結果 for 視点の整えの結果 {}
+impl MResult for 視点の整えの結果 {}
 
 impl 視点の整えの結果 {
     /// 移動キーでカメラを動かしたか。動かしたなら絵を変える出来事である。

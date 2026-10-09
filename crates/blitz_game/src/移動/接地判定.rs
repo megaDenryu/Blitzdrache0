@@ -11,7 +11,7 @@
 //! 刻みごとに(1 − 法線の鉛直成分の二乗)倍へ縮め、数刻みで面の上へ出る。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断5」「判断6」「判断7」、`_doc/計画/ユビキタス言語.md`「接触余白」
 
-use blitz_design::{M不変データ, M結果, M規則};
+use blitz_design::{MResult, MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{メートル, ラジアン, ワールド, 変位, 大域メートル, 大域ワールド位置, 方向, 符号付きの座標軸};
 
 use super::下への探り::下へ探った答え;
@@ -35,8 +35,8 @@ pub struct 接地の規則 {
     接触余白: 接触余白,
 }
 
-impl M不変データ for 接地の規則 {}
-impl M規則 for 接地の規則 {}
+impl M不変Data for 接地の規則 {}
+impl MStateMachineReadOnlyInput for 接地の規則 {}
 
 // 接地判定の答え。評価できない領域を含んだ刻みは移動状態を動かさない。
 pub(crate) enum 接地判定の答え {
@@ -44,7 +44,7 @@ pub(crate) enum 接地判定の答え {
     評価できない領域を含んだ,
 }
 
-impl M結果 for 接地判定の答え {}
+impl MResult for 接地判定の答え {}
 
 impl 接地の規則 {
     pub fn 初版の値で生成する() -> Self {

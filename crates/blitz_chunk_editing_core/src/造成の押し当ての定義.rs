@@ -2,7 +2,7 @@
 use crate::世界::世界の格子点;
 use crate::筆の減衰の定義::筆の減衰;
 use crate::{チャンクの格子点の範囲, 押し当てた場所, 筆の半径, 造成の種類};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 /// 造成の押し当てとは、半径と押し当てた場所と造成の種類の組で表す1回の押し当てである。
@@ -12,8 +12,8 @@ pub struct 造成の押し当て {
     押し当てた場所: 押し当てた場所,
     種類: 造成の種類,
 }
-impl M不変データ for 造成の押し当て {}
-impl M値オブジェクト for 造成の押し当て {}
+impl M不変Data for 造成の押し当て {}
+impl MValueObject for 造成の押し当て {}
 impl 造成の押し当て {
     /// 半径と押し当てた場所と種類から1回の押し当てを作る。
     pub fn 生成する(半径: 筆の半径, 押し当てた場所: 押し当てた場所, 種類: 造成の種類) -> Self {

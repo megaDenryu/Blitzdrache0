@@ -2,7 +2,7 @@
 //! 見下ろし図の下地は4層の識別色を重みで混ぜ、粗マスの塗りは層の識別色を半透明で塗る。色の成分を生の配列で引き回さず、混ぜるための実数の成分と、図に塗る色へ直す口をこの型が持つ。
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::色;
 
 use crate::識別色の地表の材質の定義::層の識別色;
@@ -15,8 +15,8 @@ pub struct 識別色 {
     青: u8,
 }
 
-impl M不変データ for 識別色 {}
-impl M値オブジェクト for 識別色 {}
+impl M不変Data for 識別色 {}
+impl MValueObject for 識別色 {}
 
 impl 識別色 {
     /// 地表材質の層の識別色。

@@ -10,7 +10,7 @@ use super::scan_entry::原文一覧を検査する;
 const 宣言のパス: &str = "crates/blitz_esca/src/置き場の宣言.rs";
 const 生成物のパス: &str = "crates/blitz_esca/src/generated/置き場の網.rs";
 
-const 宣言の原文: &str = "use blitz_design::M不変データ;\n\npub struct 仮の地点 {\n    標高: f32,\n}\n\nimpl M不変データ for 仮の地点 {}\n\n#[allow(non_snake_case)]\npub mod 置き場の網 {\n    include!(\"generated/置き場の網.rs\");\n}\n\n#[rustfmt::skip]\ngraphite::dynamic_graph_schema! {\n    generated = \"generated/置き場の網.rs\";\n    schema 置き場の網 {\n        node 仮の地点;\n    }\n}\n";
+const 宣言の原文: &str = "use blitz_design::M不変Data;\n\npub struct 仮の地点 {\n    標高: f32,\n}\n\nimpl M不変Data for 仮の地点 {}\n\n#[allow(non_snake_case)]\npub mod 置き場の網 {\n    include!(\"generated/置き場の網.rs\");\n}\n\n#[rustfmt::skip]\ngraphite::dynamic_graph_schema! {\n    generated = \"generated/置き場の網.rs\";\n    schema 置き場の網 {\n        node 仮の地点;\n    }\n}\n";
 
 const 生成物の本文: &str = "#[allow(unused_imports)]\nuse super::*;\nimpl 置き場の網Insertable for super::仮の地点 {}\n";
 

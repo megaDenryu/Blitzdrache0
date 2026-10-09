@@ -1,13 +1,13 @@
 //! 曲線を区切る数: 道路の曲線を弧長で等しく区切るときの区間の数。区切る数が N のとき、両端を含めて N+1 個の標本を得る。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 曲線を区切る数とは、道路の曲線を弧長で等しく区切る区間の数のことであり、1以上である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 曲線を区切る数(u32);
 
-impl M不変データ for 曲線を区切る数 {}
-impl M値オブジェクト for 曲線を区切る数 {}
+impl M不変Data for 曲線を区切る数 {}
+impl MValueObject for 曲線を区切る数 {}
 
 impl 曲線を区切る数 {
     /// 1以上であることを確かめて作る。0では区間の長さが決まらないため作らない。

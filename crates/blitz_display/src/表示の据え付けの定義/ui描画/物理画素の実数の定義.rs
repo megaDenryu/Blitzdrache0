@@ -4,7 +4,7 @@
 //!
 //! 注意: 整数へ丸めた物理画素の座標は0〜65535へ制限する。丸めた値の整数化は浮動小数点の指数と仮数から求め、文字列を作らない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 物理画素の実数とは、丸める前の物理画素で測った座標の1つの軸の値か、2つの座標の差のことである。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -13,8 +13,8 @@ pub struct 物理画素の実数 {
     値: f32,
 }
 
-impl M不変データ for 物理画素の実数 {}
-impl M値オブジェクト for 物理画素の実数 {}
+impl M不変Data for 物理画素の実数 {}
+impl MValueObject for 物理画素の実数 {}
 
 impl 物理画素の実数 {
     // 点あたり画素数が、論理点の値に倍率を掛けた値から作る。

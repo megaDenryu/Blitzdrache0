@@ -2,7 +2,7 @@
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト, M結果};
+use blitz_design::{MResult, MValueObject, M不変Data};
 
 /// 次の描画の時期とは、直ちに描くか、ある時刻まで待ってから描くか、描く理由が無いので出来事を待つかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -12,6 +12,6 @@ pub(crate) enum 次の描画の時期 {
     求めない,
 }
 
-impl M不変データ for 次の描画の時期 {}
-impl M値オブジェクト for 次の描画の時期 {}
-impl M結果 for 次の描画の時期 {}
+impl M不変Data for 次の描画の時期 {}
+impl MValueObject for 次の描画の時期 {}
+impl MResult for 次の描画の時期 {}

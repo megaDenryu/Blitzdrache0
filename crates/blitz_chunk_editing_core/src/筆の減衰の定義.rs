@@ -2,14 +2,14 @@
 //! 範囲の中の格子点の位置は1チャンクの格子で測ったのと同じビットの値になるため、範囲の中の減衰はブラウザ版の1チャンクの計算と一致する。
 use crate::世界::世界の格子点;
 use crate::{チャンクの格子点の範囲, 押し当てた場所, 筆の半径};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域メートル;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub(crate) struct 筆の減衰(f64);
-impl M不変データ for 筆の減衰 {}
-impl M値オブジェクト for 筆の減衰 {}
+impl M不変Data for 筆の減衰 {}
+impl MValueObject for 筆の減衰 {}
 impl 筆の減衰 {
     pub(crate) fn 範囲の格子点で求める(格子点: 世界の格子点, 範囲: &チャンクの格子点の範囲, 中心: 押し当てた場所, 半径: 筆の半径) -> Option<Self> {
         let 東 = 範囲.東の添字の範囲の中心から測った位置(格子点.東の添字());

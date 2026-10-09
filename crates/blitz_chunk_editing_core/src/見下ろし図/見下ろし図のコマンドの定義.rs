@@ -3,7 +3,7 @@
 //! 生成と導く計算はコマンドを確かめるときに1回だけ行い、失敗したコマンドは履歴に積まない(`確かめた見下ろし図のコマンド`)。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」の規則2と`_doc/設計/ネイティブ版エディターの使い方.md`「4.9 等高線(見下ろし図)」。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::チャンクの格子点の範囲;
 use crate::見下ろし図::{等高線, 等高線の番号, 等高線の間隔, 粗マスの一辺, 粗マスの塗り};
@@ -69,9 +69,9 @@ pub enum 見下ろし図のコマンド {
     },
 }
 
-impl M不変データ for 見下ろし図のコマンド {}
-impl M状態遷移が受け取る命令 for 見下ろし図のコマンド {}
-impl Mコマンド for 見下ろし図のコマンド {}
+impl M不変Data for 見下ろし図のコマンド {}
+impl MStateMachineCommandInput for 見下ろし図のコマンド {}
+impl MCommand for 見下ろし図のコマンド {}
 
 impl 見下ろし図のコマンド {
     /// コマンドが名指すチャンクの格子点の範囲。

@@ -1,5 +1,5 @@
 //! 仮の地形を確定するときのファイルの識別子と履歴の位置の照合の失敗。
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{履歴の位置, 開いている編集ファイルの識別子};
 /// 筆のドラッグを確定できない理由とは、筆を離したときに、ドラッグ中の仮の地形を造成のコマンドにできない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -22,5 +22,5 @@ pub enum 筆のドラッグを確定できない理由 {
     },
 }
 
-impl M不変データ for 筆のドラッグを確定できない理由 {}
-impl M値オブジェクト for 筆のドラッグを確定できない理由 {}
+impl M不変Data for 筆のドラッグを確定できない理由 {}
+impl MValueObject for 筆のドラッグを確定できない理由 {}

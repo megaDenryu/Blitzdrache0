@@ -1,6 +1,6 @@
 //! 確定済みの操作入力のうち、押した瞬間だけ意味を持つ4つの操作(決定・キャンセル・ジャンプ・カメラの系統の切替)。
 
-use blitz_design::{M不変データ, M中間入力, M解釈前の入力};
+use blitz_design::{MNormalizedInput, MUninterpretedInput, M不変Data};
 
 /// 押した瞬間だけ意味を持つ操作を、それぞれ押した瞬間かで持つ値。
 ///
@@ -15,9 +15,9 @@ pub struct 押した瞬間の操作の入力 {
     カメラの系統を切り替える操作を押した瞬間か: bool,
 }
 
-impl M不変データ for 押した瞬間の操作の入力 {}
-impl M解釈前の入力 for 押した瞬間の操作の入力 {}
-impl M中間入力 for 押した瞬間の操作の入力 {}
+impl M不変Data for 押した瞬間の操作の入力 {}
+impl MUninterpretedInput for 押した瞬間の操作の入力 {}
+impl MNormalizedInput for 押した瞬間の操作の入力 {}
 
 impl 押した瞬間の操作の入力 {
     /// どの操作も押されていない値。

@@ -12,7 +12,7 @@
 //! 捨てられ、壁の手前で止まった次の刻みが上限いっぱいの前進で越える。前進が接触余白以下なら1件も問い合わせずに試みない。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断7」
 
-use blitz_design::M結果;
+use blitz_design::MResult;
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
 use super::接地判定::接地の規則;
@@ -23,7 +23,7 @@ pub(crate) enum 持ち上げの前進 {
     前へ掃引する(変位<ワールド>),
 }
 
-impl M結果 for 持ち上げの前進 {}
+impl MResult for 持ち上げの前進 {}
 
 impl 持ち上げの前進 {
     pub(crate) fn 求める(

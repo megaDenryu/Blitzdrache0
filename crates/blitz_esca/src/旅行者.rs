@@ -2,7 +2,7 @@
 //!
 //! プログラミング設計上の役割(コマンド、状態+DTO、規則、イベント)に従って定義する。
 
-use blitz_design::{Mイベント, Mコマンド, M不変データ, M値オブジェクト, M状態遷移が受け取る命令, M規則};
+use blitz_design::{MCommand, MModelEvent, MStateMachineCommandInput, MStateMachineReadOnlyInput, MValueObject, M不変Data};
 use blitz_math::{メートル, メートル毎秒, 大域メートル};
 
 use crate::traveler_error::{旅行者の現在地の生成の失敗, 歩行の規則の生成の失敗};
@@ -17,9 +17,9 @@ pub enum 旅行者の意図 {
     見回す,
 }
 
-impl M不変データ for 旅行者の意図 {}
-impl Mコマンド for 旅行者の意図 {}
-impl M状態遷移が受け取る命令 for 旅行者の意図 {}
+impl M不変Data for 旅行者の意図 {}
+impl MCommand for 旅行者の意図 {}
+impl MStateMachineCommandInput for 旅行者の意図 {}
 
 /// 旅行者のワールド内の現在地。東と北が有限な数値であることを不変条件に持つ値オブジェクトであり、歩行の状態遷移の状態(`旅行者の居場所`)がいる地点と組にして持つ。
 /// フィールドは私有であり、`生成する` と `平行移動する` の検証を通らずには作れない。
@@ -36,8 +36,8 @@ pub struct 移動の変位 {
     北: メートル,
 }
 
-impl M不変データ for 移動の変位 {}
-impl M値オブジェクト for 移動の変位 {}
+impl M不変Data for 移動の変位 {}
+impl MValueObject for 移動の変位 {}
 
 impl 移動の変位 {
     pub fn 生成する(東: メートル, 北: メートル) -> Self {
@@ -53,8 +53,8 @@ impl 移動の変位 {
     }
 }
 
-impl M不変データ for 旅行者の現在地 {}
-impl M値オブジェクト for 旅行者の現在地 {}
+impl M不変Data for 旅行者の現在地 {}
+impl MValueObject for 旅行者の現在地 {}
 
 impl 旅行者の現在地 {
     /// 東と北が有限な数値であることを確かめて現在地を作る。NaN は比較がすべて偽になり区域の閉包の判定が正しく働かないため、生成の口で閉じる。
@@ -101,8 +101,8 @@ pub struct 歩行の規則 {
     一秒あたりの速さ: メートル毎秒,
 }
 
-impl M不変データ for 歩行の規則 {}
-impl M規則 for 歩行の規則 {}
+impl M不変Data for 歩行の規則 {}
+impl MStateMachineReadOnlyInput for 歩行の規則 {}
 
 impl 歩行の規則 {
     pub fn 標準() -> Self {
@@ -134,5 +134,5 @@ pub enum 旅行者の出来事 {
     障害物に遮られた,
 }
 
-impl M不変データ for 旅行者の出来事 {}
-impl Mイベント for 旅行者の出来事 {}
+impl M不変Data for 旅行者の出来事 {}
+impl MModelEvent for 旅行者の出来事 {}

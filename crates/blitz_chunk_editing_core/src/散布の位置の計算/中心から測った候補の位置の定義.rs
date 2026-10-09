@@ -1,7 +1,7 @@
 //! 中心から測った候補の位置: ポアソンディスクの候補の計算の途中で使う、チャンクの中心から測った倍精度の位置。
 //! ブラウザ版の `ポアソンディスク候補生成.ts` と同じ座標で計算し、同じ丸めで同じ候補を得るために、北西の角から測る座標へは計算の後に移す。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 use crate::チャンクの北西の角から測った水平の位置;
@@ -13,8 +13,8 @@ pub(crate) struct 中心から測った候補の位置 {
     南: f64,
 }
 
-impl M不変データ for 中心から測った候補の位置 {}
-impl M値オブジェクト for 中心から測った候補の位置 {}
+impl M不変Data for 中心から測った候補の位置 {}
+impl MValueObject for 中心から測った候補の位置 {}
 
 impl 中心から測った候補の位置 {
     pub(crate) const fn 生成する(東: f64, 南: f64) -> Self {

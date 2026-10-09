@@ -29,16 +29,16 @@ fn 自分のモジュールに限る可視性の列挙と同じ行の属性を�
 #[test]
 fn パスを指す可視性のトレイトの宣言から上位トレイトの宣言が出る() {
     let 表記一覧 = 設計解釈マーカーの宣言の表記一覧(&原文から設計関係グラフと抽出の欠けを組む(
-        &[("crates/blitz_esca/src/ontology.rs", "pub(in crate::ontology) trait M旅程: M状態 {}\n")],
+        &[("crates/blitz_esca/src/ontology.rs", "pub(in crate::ontology) trait M旅程: MModelState {}\n")],
     ));
-    assert_eq!(表記一覧, vec!["blitz_esca::ontology::M旅程 は blitz_design::設計解釈マーカー::M状態 を上位トレイトに持つ".to_string()]);
+    assert_eq!(表記一覧, vec!["blitz_esca::ontology::M旅程 は blitz_design::設計解釈マーカー::MModelState を上位トレイトに持つ".to_string()]);
 }
 
 #[test]
 fn 可視性の後ろのunsafeを落としてトレイトの宣言を読む() {
-    let トレイトの宣言の読み取り::読めた(宣言) = トレイトの宣言を読む(&["pub(in crate::x) unsafe trait 印: M不変データ {}".to_string()], 0) else {
+    let トレイトの宣言の読み取り::読めた(宣言) = トレイトの宣言を読む(&["pub(in crate::x) unsafe trait 印: M不変Data {}".to_string()], 0) else {
         panic!("トレイトの宣言として読めなかった");
     };
     assert_eq!(宣言.名前(), "印");
-    assert_eq!(宣言.上位トレイト一覧(), vec!["M不変データ".to_string()]);
+    assert_eq!(宣言.上位トレイト一覧(), vec!["M不変Data".to_string()]);
 }

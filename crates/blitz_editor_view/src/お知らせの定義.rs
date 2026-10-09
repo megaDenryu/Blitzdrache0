@@ -6,7 +6,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 完了のお知らせを出しておく長さ。SengenEgui の一定時間で消える通知の既定の長さと同じである。
 const 完了のお知らせを出しておく長さ: Duration = Duration::from_secs(3);
@@ -20,8 +20,8 @@ pub enum お知らせの種類 {
     完了,
 }
 
-impl M不変データ for お知らせの種類 {}
-impl M値オブジェクト for お知らせの種類 {}
+impl M不変Data for お知らせの種類 {}
+impl MValueObject for お知らせの種類 {}
 
 /// お知らせとは、種類と、利用者へ見せる文と、出した時刻の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -31,8 +31,8 @@ pub struct お知らせ {
     出した時刻: Instant,
 }
 
-impl M不変データ for お知らせ {}
-impl M値オブジェクト for お知らせ {}
+impl M不変Data for お知らせ {}
+impl MValueObject for お知らせ {}
 
 impl お知らせ {
     /// 操作が失敗したことを、理由の文で今の時刻に知らせるお知らせ。

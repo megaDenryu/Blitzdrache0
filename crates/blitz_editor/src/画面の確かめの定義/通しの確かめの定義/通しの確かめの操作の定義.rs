@@ -6,7 +6,7 @@
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::建物外形定義;
 use blitz_chunk_editing_view::{チャンク編集のパネルの変更, 建物と散布のパネルの変更, 材質の筆の設定の変更, 編集モード};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{ファイルの操作, 履歴の操作, 画面から求めた操作};
 
 use super::地面を映す処理の完了待ちの確かめの定義::完了待ちの区間;
@@ -29,8 +29,8 @@ pub(crate) enum 通しの確かめの操作 {
     チャンクを切り替える,
 }
 
-impl M不変データ for 通しの確かめの操作 {}
-impl M値オブジェクト for 通しの確かめの操作 {}
+impl M不変Data for 通しの確かめの操作 {}
+impl MValueObject for 通しの確かめの操作 {}
 
 impl 通しの確かめの操作 {
     /// 筆で盛る・材質を塗る・建物を置く・散布を変える・チャンクを切り替えるが、人が操作帯か棚かインスペクターのボタンを押したときと同じくチャンク編集のパネルへ当てる変更。画面から求めた操作と道を引くでは無い。
@@ -58,8 +58,8 @@ pub(super) struct 通しの確かめの手順 {
     区間: Option<完了待ちの区間>,
 }
 
-impl M不変データ for 通しの確かめの手順 {}
-impl M値オブジェクト for 通しの確かめの手順 {}
+impl M不変Data for 通しの確かめの手順 {}
+impl MValueObject for 通しの確かめの手順 {}
 
 impl 通しの確かめの手順 {
     const fn 生成する(描画の番号: u32, 操作: 通しの確かめの操作, 区間: Option<完了待ちの区間>) -> Self {

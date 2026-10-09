@@ -2,7 +2,7 @@
 //! 戻す前に戻す操作を読み、戻した後の範囲の列と組にする。戻した後では、戻した項目がもう次の項目でないためである。
 
 use blitz_chunk_editing_core::{チャンク座標, チャンク編集の変更の範囲, 世界のファイル};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::履歴の操作;
 
@@ -15,8 +15,8 @@ pub(super) struct 履歴を戻した結果 {
     戻した操作: Option<履歴の次の操作>,
 }
 
-impl M不変データ for 履歴を戻した結果 {}
-impl M値オブジェクト for 履歴を戻した結果 {}
+impl M不変Data for 履歴を戻した結果 {}
+impl MValueObject for 履歴を戻した結果 {}
 
 impl 履歴を戻した結果 {
     /// 開いているファイルの履歴を、履歴の操作どおりに1つ戻す。取り消せる・やり直せる項目が無ければ何も変えず、無いを返す。

@@ -18,7 +18,7 @@ use super::保証範囲の外の構文の定義::保証範囲の外の構文;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 型定義の宣言 {
     名前: String,
-    型引数名一覧: Vec<String>, // `<状態: M状態, イベント: Mイベント>` なら `状態` と `イベント`
+    型引数名一覧: Vec<String>, // `<状態: MModelState, イベント: MModelEvent>` なら `状態` と `イベント`
     本体の並べ方: 本体の並べ方,
 }
 
@@ -112,7 +112,7 @@ fn 本体の並べ方を読む(名前: &str, 型引数の後ろ: &str) -> 本体
     位置で並べた型の一覧(括弧の中身).map_or_else(|| 本体の並べ方::保証範囲の外(保証範囲の外の構文::位置で並べた本体の型を区切れない { 型名: 名前.to_string() }), 本体の並べ方::位置で並べたフィールド)
 }
 
-// `<状態: M状態, イベント: Mイベント>` の中身から型引数の名前だけを読む。
+// `<状態: MModelState, イベント: MModelEvent>` の中身から型引数の名前だけを読む。
 fn 型引数名一覧を読む(中身: &[String]) -> Vec<String> {
     中身.iter().map(|項| 項.split([':', '=']).next().unwrap_or("").trim()).filter(|名前| !名前.is_empty()).map(str::to_string).collect()
 }

@@ -3,7 +3,7 @@
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 視点が求める描画とは、移動キーを押しているので描き続けるか、注視点の印を消す時刻に描くか、視点の側からは描画を求めないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -13,8 +13,8 @@ pub(crate) enum 視点が求める描画 {
     求めない,
 }
 
-impl M不変データ for 視点が求める描画 {}
-impl M値オブジェクト for 視点が求める描画 {}
+impl M不変Data for 視点が求める描画 {}
+impl MValueObject for 視点が求める描画 {}
 
 impl 視点が求める描画 {
     /// 時刻に描くならその時刻。描き続けるときと求めないときは無い。

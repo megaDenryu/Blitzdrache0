@@ -1,13 +1,13 @@
 //! 粗マスの一辺が高さ格子の升目をいくつ束ねるか。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 粗マスの一辺とは、粗マスの一辺が束ねる高さ格子の升目の数のことであり、1以上である。新しい下書きは8である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 粗マスの一辺(u16);
 
-impl M不変データ for 粗マスの一辺 {}
-impl M値オブジェクト for 粗マスの一辺 {}
+impl M不変Data for 粗マスの一辺 {}
+impl MValueObject for 粗マスの一辺 {}
 
 impl 粗マスの一辺 {
     /// 新しい下書きの粗マスの一辺(升目8つ)。
@@ -37,5 +37,5 @@ pub enum 粗マスの一辺の失敗 {
     升目の数が0,
 }
 
-impl M不変データ for 粗マスの一辺の失敗 {}
-impl M値オブジェクト for 粗マスの一辺の失敗 {}
+impl M不変Data for 粗マスの一辺の失敗 {}
+impl MValueObject for 粗マスの一辺の失敗 {}

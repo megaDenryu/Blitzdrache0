@@ -1,6 +1,6 @@
 //! 道路の中心線の標本: 道路の曲線を弧長で等しく区切った点の1つ。切土盛土・泥の焼き直し・散布の除外・帯のメッシュが、この標本の並びを使う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域メートル;
 
 use super::曲線の点の定義::曲線の点;
@@ -13,8 +13,8 @@ pub struct 道路の中心線の標本 {
     高さ: 大域メートル,
 }
 
-impl M不変データ for 道路の中心線の標本 {}
-impl M値オブジェクト for 道路の中心線の標本 {}
+impl M不変Data for 道路の中心線の標本 {}
+impl MValueObject for 道路の中心線の標本 {}
 
 impl 道路の中心線の標本 {
     pub(super) fn 曲線の点から作る(点: 曲線の点) -> Self {

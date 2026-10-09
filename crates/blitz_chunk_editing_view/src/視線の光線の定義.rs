@@ -1,6 +1,6 @@
 //! 視線の光線: カメラの視点から、シーンビューの1つの画素を通って伸びる半直線。カーソルが指す地面の点を、描いた三角形との交差で求めるために使う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ワールド, 位置, 方向};
 
 use crate::{倍精度の位置, 倍精度の向き, 倍精度の変位};
@@ -12,8 +12,8 @@ pub struct 視線の光線 {
     向き: 倍精度の向き<ワールド>,
 }
 
-impl M不変データ for 視線の光線 {}
-impl M値オブジェクト for 視線の光線 {}
+impl M不変Data for 視線の光線 {}
+impl MValueObject for 視線の光線 {}
 
 impl 視線の光線 {
     /// 単精度の始点と方向から光線を作る。方向を倍精度で正規化し直せなければ無い。

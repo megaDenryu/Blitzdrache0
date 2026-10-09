@@ -4,7 +4,7 @@
 //! 題名を winit のウィンドウへ据えるのは層6である。層4は winit を知らないため、この値は文字列までを作る。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.4 区画の大きさと題名」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 題名の末尾に付けるエディターの名前。ファイルを開いていない状態の題名はこの名前だけである。
 const エディターの名前: &str = "Blitzdrache0 エディター";
@@ -23,10 +23,10 @@ struct 題名に出すファイル {
     保存済みか: bool,
 }
 
-impl M不変データ for ウィンドウの題名 {}
-impl M値オブジェクト for ウィンドウの題名 {}
-impl M不変データ for 題名に出すファイル {}
-impl M値オブジェクト for 題名に出すファイル {}
+impl M不変Data for ウィンドウの題名 {}
+impl MValueObject for ウィンドウの題名 {}
+impl M不変Data for 題名に出すファイル {}
+impl MValueObject for 題名に出すファイル {}
 
 impl ウィンドウの題名 {
     /// ファイルを開いていない状態の題名。ファイル名を持たない。

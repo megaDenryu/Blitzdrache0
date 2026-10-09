@@ -1,6 +1,6 @@
 //! 開いている編集ファイルの内容がどの履歴の位置で保存されたか。保存済みかどうかは今の位置とこの値を比べて答え、別の真偽値として持たない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::履歴の位置;
 
@@ -15,8 +15,8 @@ pub enum 保存した時点 {
     保存した時点へ戻れない,
 }
 
-impl M不変データ for 保存した時点 {}
-impl M値オブジェクト for 保存した時点 {}
+impl M不変Data for 保存した時点 {}
+impl MValueObject for 保存した時点 {}
 
 impl 保存した時点 {
     /// 今の位置の内容が、保存した内容と同じか。

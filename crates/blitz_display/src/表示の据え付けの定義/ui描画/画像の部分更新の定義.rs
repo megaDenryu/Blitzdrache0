@@ -1,4 +1,4 @@
-use blitz_design::M不変データ;
+use blitz_design::M不変Data;
 
 // eguiの画像内の画素で表す書き込み位置。ウィンドウの座標とは別の値である。
 #[derive(Clone, Copy)]
@@ -6,7 +6,7 @@ pub(super) struct 画像の書き込み位置 {
     位置: [usize; 2],
 }
 
-impl M不変データ for 画像の書き込み位置 {}
+impl M不変Data for 画像の書き込み位置 {}
 
 impl 画像の書き込み位置 {
     pub(super) fn 生成する(位置: [usize; 2]) -> Self {
@@ -19,14 +19,14 @@ impl 画像の書き込み位置 {
 }
 
 // 部分更新する画像の寸法と画素を所有する。変換済みの画素を移して受け取り、画素を余分に複製しない。
-// 注意: CloneはM不変データの上位トレイトが要求するため導出している。この部分木の中で複製する箇所は無い。
+// 注意: CloneはM不変Dataの上位トレイトが要求するため導出している。この部分木の中で複製する箇所は無い。
 #[derive(Clone)]
 pub(super) struct 画像の部分更新 {
     寸法: [usize; 2],
     rgba8: Vec<u8>,
 }
 
-impl M不変データ for 画像の部分更新 {}
+impl M不変Data for 画像の部分更新 {}
 
 // 画素の長さが寸法の幅×高さ×4と合わない。
 #[derive(Debug, thiserror::Error)]

@@ -1,6 +1,6 @@
 //! 散布のコマンドを今の世界のファイルで確かめ終えた結果と、その適用。確かめるメソッドだけが作る。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::{世界の区画割り, 世界の散布の設定, 散布のコマンド, 散布の前の設定, 散布を確かめられない理由};
 
@@ -8,8 +8,8 @@ use crate::{世界の区画割り, 世界の散布の設定, 散布のコマン�
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 確かめた散布のコマンド(散布のコマンド);
 
-impl M不変データ for 確かめた散布のコマンド {}
-impl M値オブジェクト for 確かめた散布のコマンド {}
+impl M不変Data for 確かめた散布のコマンド {}
+impl MValueObject for 確かめた散布のコマンド {}
 
 impl 確かめた散布のコマンド {
     // 範囲がファイルの区画割りのものであることを確かめる。

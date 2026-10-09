@@ -7,7 +7,7 @@
 //!
 //! 型で包むのは、同じラジアンでも「前がどちらか」と「太陽がどちらか」では混ぜてはならない量だからである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ラジアン;
 
 use crate::向いている方位角::動く個体が向いている方位角;
@@ -17,8 +17,8 @@ use crate::水平面の向き::水平面の単位ベクトル;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 前へ進む向きの方位角(ラジアン);
 
-impl M不変データ for 前へ進む向きの方位角 {}
-impl M値オブジェクト for 前へ進む向きの方位角 {}
+impl M不変Data for 前へ進む向きの方位角 {}
+impl MValueObject for 前へ進む向きの方位角 {}
 
 impl 前へ進む向きの方位角 {
     pub fn 生成する(角: ラジアン) -> Self {

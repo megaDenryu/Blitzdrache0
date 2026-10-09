@@ -2,7 +2,7 @@
 //! ファイルを新しい置き場へ初めて保存するとき置き場のディレクトリがまだ無いため、親のディレクトリを作る書き込みを使う。
 //! 保存先が持つのはパスの基盤の絶対ファイルパスであり、ダイアログで選ばれたファイルか、宣言したファイルから作る(`_doc/設計/パスの宣言.md`)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_file::{ルートを作れない理由, 絶対ファイルパス};
 
 use crate::{ファイルの拡張子, 保存の内容, 入出力の向き};
@@ -13,8 +13,8 @@ pub struct 保存先 {
     ファイル: 絶対ファイルパス,
 }
 
-impl M不変データ for 保存先 {}
-impl M値オブジェクト for 保存先 {}
+impl M不変Data for 保存先 {}
+impl MValueObject for 保存先 {}
 
 impl 保存先 {
     /// 絶対ファイルパスを保存先として包む。
@@ -78,8 +78,8 @@ pub struct 保存先の入出力の失敗 {
     説明: String,
 }
 
-impl M不変データ for 保存先の入出力の失敗 {}
-impl M値オブジェクト for 保存先の入出力の失敗 {}
+impl M不変Data for 保存先の入出力の失敗 {}
+impl MValueObject for 保存先の入出力の失敗 {}
 
 impl 保存先の入出力の失敗 {
     fn 生成する(向き: 入出力の向き, 保存先: 保存先, 誤り: &std::io::Error) -> Self {

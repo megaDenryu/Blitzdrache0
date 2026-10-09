@@ -1,6 +1,6 @@
 //! 前後左右の操作量。移動の操作の前後と左右の2軸の倒し量を組にした値を所有する。水平移動の操作の歩く・走るが持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::操作軸::操作軸の倒し量;
 
@@ -11,8 +11,8 @@ pub struct 前後左右の操作量 {
     左右の倒し量: 操作軸の倒し量,
 }
 
-impl M不変データ for 前後左右の操作量 {}
-impl M値オブジェクト for 前後左右の操作量 {}
+impl M不変Data for 前後左右の操作量 {}
+impl MValueObject for 前後左右の操作量 {}
 
 impl 前後左右の操作量 {
     pub fn 生成する(前後の倒し量: 操作軸の倒し量, 左右の倒し量: 操作軸の倒し量) -> Self {

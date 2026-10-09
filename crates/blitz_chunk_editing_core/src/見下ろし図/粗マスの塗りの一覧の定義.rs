@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::粗マスから生成した地形の定義::粗マスから生成した地形;
 use super::粗マスの一辺の定義::粗マスの一辺;
@@ -25,8 +25,8 @@ pub struct 粗マスの塗りの一覧 {
     塗りの並び: Vec<粗マスの塗り>,
 }
 
-impl M不変データ for 粗マスの塗りの一覧 {}
-impl M値オブジェクト for 粗マスの塗りの一覧 {}
+impl M不変Data for 粗マスの塗りの一覧 {}
+impl MValueObject for 粗マスの塗りの一覧 {}
 
 impl 粗マスの塗りの一覧 {
     /// 同じ粗マスの塗りが2つ無いことを確かめて一覧を作る。

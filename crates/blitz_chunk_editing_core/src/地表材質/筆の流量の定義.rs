@@ -1,14 +1,14 @@
 //! 材質の筆が1回の押し当てで中心に足す重みの割合。
 //! 倍精度で持つのは、ブラウザ版が流量を倍精度のまま `floor(減衰 × 255)` へ通すためである。0.4 のような値を単精度へ丸めると、切り捨ての境目の格子点で加算値が1変わりうる。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 筆の流量とは、材質の筆の1回の押し当てが中心の格子点へ足す重みの、255に対する割合のことであり、0より大きく1以下である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 筆の流量(f64);
 
-impl M不変データ for 筆の流量 {}
-impl M値オブジェクト for 筆の流量 {}
+impl M不変Data for 筆の流量 {}
+impl MValueObject for 筆の流量 {}
 
 impl 筆の流量 {
     /// 割合が0より大きく1以下であることを確かめて筆の流量を作る。
@@ -36,5 +36,5 @@ pub enum 筆の流量の失敗 {
     },
 }
 
-impl M不変データ for 筆の流量の失敗 {}
-impl M値オブジェクト for 筆の流量の失敗 {}
+impl M不変Data for 筆の流量の失敗 {}
+impl MValueObject for 筆の流量の失敗 {}

@@ -1,6 +1,6 @@
 //! 保存先の入出力の失敗が、書き込みと読み込みのどちらで起きたか。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 入出力の向きとは、保存先の入出力の失敗が書き込みで起きたか読み込みで起きたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -11,8 +11,8 @@ pub enum 入出力の向き {
     読み込み,
 }
 
-impl M不変データ for 入出力の向き {}
-impl M値オブジェクト for 入出力の向き {}
+impl M不変Data for 入出力の向き {}
+impl MValueObject for 入出力の向き {}
 
 impl std::fmt::Display for 入出力の向き {
     fn fmt(&self, 書き先: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

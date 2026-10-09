@@ -1,6 +1,6 @@
 //! 保存の形の版。版の番号を版の型へ読む規則を、保存の形の見出しの約束として1か所に持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::世界のファイルを読めない理由;
 
@@ -11,8 +11,8 @@ pub(crate) enum 保存の形の版 {
     版2, // 本体は世界の区画割りと区画の並びである
 }
 
-impl M不変データ for 保存の形の版 {}
-impl M値オブジェクト for 保存の形の版 {}
+impl M不変Data for 保存の形の版 {}
+impl MValueObject for 保存の形の版 {}
 
 impl 保存の形の版 {
     // このエディターが書き、読める最新の版。保存するときは常にこの版で書く。

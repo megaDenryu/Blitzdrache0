@@ -12,7 +12,7 @@ mod お知らせの帯の試験;
 
 use std::time::Instant;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::表示の据え付けの定義::{再描画の要求, 有限の待ち時間, 有限の待ち時間エラー};
 use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 use sengen_egui::{ノード, パネル, パネルの位置, 子, 文字表示};
@@ -26,8 +26,8 @@ pub struct お知らせの帯 {
     出しているお知らせ: Option<お知らせ>, // 何も出していないときは無い
 }
 
-impl M不変データ for お知らせの帯 {}
-impl M値オブジェクト for お知らせの帯 {}
+impl M不変Data for お知らせの帯 {}
+impl MValueObject for お知らせの帯 {}
 
 impl お知らせの帯 {
     /// 何も出していない帯。起動した直後の帯である。

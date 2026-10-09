@@ -1,6 +1,6 @@
 //! 粗マスの格子の中の1つの粗マスを、北西の角から東へ数えた列と南へ数えた行で指す位置。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 粗マスの位置とは、1つの粗マスを、北西の角の粗マスから東へ数えた列と南へ数えた行の組で指す値のことである。列と行は、名前の付いた置き換えのメソッドで1つずつ置き換える。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -9,8 +9,8 @@ pub struct 粗マスの位置 {
     行: u16,
 }
 
-impl M不変データ for 粗マスの位置 {}
-impl M値オブジェクト for 粗マスの位置 {}
+impl M不変Data for 粗マスの位置 {}
+impl MValueObject for 粗マスの位置 {}
 
 impl 粗マスの位置 {
     /// 北西の角の粗マス(列0・行0)。

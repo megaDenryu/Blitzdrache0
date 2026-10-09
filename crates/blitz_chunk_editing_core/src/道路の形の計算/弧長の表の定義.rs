@@ -2,7 +2,7 @@
 //! 弧長の割合(曲線の長さのうち始まりから何割の位置か)を媒介変数へ写すために使う。
 //! 計算は three.js の `Curve` の `getLengths` と `getUtoTmapping` を写したものであり、二分探索の手順と演算の順もそれに合わせる(ブラウザ版と同じ標本を得るため)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::曲線の点の定義::曲線の点;
 
@@ -12,8 +12,8 @@ pub(crate) struct 弧長の表 {
     積み上げた長さ: Vec<f64>,
 }
 
-impl M不変データ for 弧長の表 {}
-impl M値オブジェクト for 弧長の表 {}
+impl M不変Data for 弧長の表 {}
+impl MValueObject for 弧長の表 {}
 
 impl 弧長の表 {
     // 媒介変数0から1を等しく区切った点の並び(両端を含む)を順に結び、長さを積み上げる。点の並びは2つ以上である。

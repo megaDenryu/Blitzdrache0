@@ -1,6 +1,6 @@
 //! 筆が押し当てた場所から高さを変える範囲の半径。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::筆の半径を変える向き;
@@ -9,8 +9,8 @@ use crate::筆の半径を変える向き;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 筆の半径(メートル);
 
-impl M不変データ for 筆の半径 {}
-impl M値オブジェクト for 筆の半径 {}
+impl M不変Data for 筆の半径 {}
+impl MValueObject for 筆の半径 {}
 
 impl 筆の半径 {
     /// 長さが正の有限値であることを確かめて筆の半径を作る。
@@ -46,5 +46,5 @@ pub enum 筆の半径の失敗 {
     },
 }
 
-impl M不変データ for 筆の半径の失敗 {}
-impl M値オブジェクト for 筆の半径の失敗 {}
+impl M不変Data for 筆の半径の失敗 {}
+impl MValueObject for 筆の半径の失敗 {}

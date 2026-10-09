@@ -1,7 +1,7 @@
 //! 世界の区画割りが1つのチャンクの1辺を区切る升目の数。
 //! 2の冪に限るのは、格子間隔(チャンクの1辺÷格子解像度)を倍精度で正確に表し、世界の格子点の位置をチャンクの格子点の範囲から測っても1チャンクの格子で測ったのとビット単位で同じ値にするためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::世界の区画割りの失敗;
 
@@ -9,8 +9,8 @@ use crate::世界の区画割りの失敗;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct チャンクあたりの格子解像度(u16);
 
-impl M不変データ for チャンクあたりの格子解像度 {}
-impl M値オブジェクト for チャンクあたりの格子解像度 {}
+impl M不変Data for チャンクあたりの格子解像度 {}
+impl MValueObject for チャンクあたりの格子解像度 {}
 
 impl チャンクあたりの格子解像度 {
     /// 升目の数が2の冪であることを確かめて作る。

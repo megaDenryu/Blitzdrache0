@@ -1,11 +1,11 @@
 //! 履歴の操作の名前: 道具の型を知らない層4へ渡す、履歴の表示用の名前。
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 履歴の操作の名前とは、層4が取り消す操作とやり直す操作を表示するための名前のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 履歴の操作の名前(String);
-impl M不変データ for 履歴の操作の名前 {}
-impl M値オブジェクト for 履歴の操作の名前 {}
+impl M不変Data for 履歴の操作の名前 {}
+impl MValueObject for 履歴の操作の名前 {}
 impl 履歴の操作の名前 {
     /// 名前は道具が決めた表示用の文字列を受ける。
     pub fn 生成する(名前: String) -> Self {

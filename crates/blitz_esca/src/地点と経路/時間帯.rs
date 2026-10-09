@@ -2,7 +2,7 @@
 //! 始まりが終わりより前であることを不変条件に持ち、指定を検証して初めて得られる(`区域の指定` と同じ様式)。
 //! 指定は始まりと終わりを同じ型の2引数で受けるが、取り違えた指定は始まりが終わりより前でないため検証が拒む。
 
-use blitz_design::{MParameter, M不変データ, M値オブジェクト};
+use blitz_design::{MParameter, MValueObject, M不変Data};
 
 use crate::時刻::世界の時刻;
 
@@ -13,9 +13,9 @@ pub struct 閉じている時間帯の指定 {
     終わり: 世界の時刻,
 }
 
-impl M不変データ for 閉じている時間帯の指定 {}
+impl M不変Data for 閉じている時間帯の指定 {}
 impl MParameter for 閉じている時間帯の指定 {}
-impl M値オブジェクト for 閉じている時間帯の指定 {}
+impl MValueObject for 閉じている時間帯の指定 {}
 
 impl 閉じている時間帯の指定 {
     pub fn 生成する(始まり: 世界の時刻, 終わり: 世界の時刻) -> Self {
@@ -50,8 +50,8 @@ pub struct 閉じている時間帯 {
     終わり: 世界の時刻,
 }
 
-impl M不変データ for 閉じている時間帯 {}
-impl M値オブジェクト for 閉じている時間帯 {}
+impl M不変Data for 閉じている時間帯 {}
+impl MValueObject for 閉じている時間帯 {}
 
 impl 閉じている時間帯 {
     pub fn 始まり(&self) -> 世界の時刻 {
@@ -70,5 +70,5 @@ pub enum 閉じている時間帯の生成の失敗 {
     始まりが終わりより前でない { 始まり: 世界の時刻, 終わり: 世界の時刻 },
 }
 
-impl M不変データ for 閉じている時間帯の生成の失敗 {}
-impl M値オブジェクト for 閉じている時間帯の生成の失敗 {}
+impl M不変Data for 閉じている時間帯の生成の失敗 {}
+impl MValueObject for 閉じている時間帯の生成の失敗 {}

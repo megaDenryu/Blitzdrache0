@@ -7,7 +7,7 @@ use blitz_chunk_editing_core::地表材質::ドラッグ中の仮の材質;
 use blitz_chunk_editing_core::{
     チャンクの格子点の範囲, チャンク編集の変更の範囲, ドラッグ中の仮の地形, 世界のファイル, 世界のファイルのコマンド, 世界の材質の格子, 世界の高さの格子, 書き換えた資源の種類, 筆のドラッグを確定できない理由
 };
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
 
 use crate::{シフトキーの状態, 使っている筆, 地面の上の点};
@@ -21,8 +21,8 @@ pub enum ドラッグ中の仮の状態 {
     材質(ドラッグ中の仮の材質),
 }
 
-impl M不変データ for ドラッグ中の仮の状態 {}
-impl M値オブジェクト for ドラッグ中の仮の状態 {}
+impl M不変Data for ドラッグ中の仮の状態 {}
+impl MValueObject for ドラッグ中の仮の状態 {}
 
 impl ドラッグ中の仮の状態 {
     /// 押した時点の開いている編集ファイルから、押した筆の種類の仮の状態を始め、押した点へ1回押し当てる。

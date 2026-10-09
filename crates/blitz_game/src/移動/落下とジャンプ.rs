@@ -1,7 +1,7 @@
 //! 落下とジャンプの規則: 重力の加速度・落下の速さの上限・ジャンプの初速の定数。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断5」「判断6」
 
-use blitz_design::{M不変データ, M規則};
+use blitz_design::{MStateMachineReadOnlyInput, M不変Data};
 use blitz_math::{メートル毎秒, メートル毎秒毎秒};
 
 const 初版の重力の加速度メートル毎秒毎秒: f32 = 9.8;
@@ -15,8 +15,8 @@ pub struct 落下とジャンプの規則 {
     ジャンプの初速: メートル毎秒,
 }
 
-impl M不変データ for 落下とジャンプの規則 {}
-impl M規則 for 落下とジャンプの規則 {}
+impl M不変Data for 落下とジャンプの規則 {}
+impl MStateMachineReadOnlyInput for 落下とジャンプの規則 {}
 
 impl 落下とジャンプの規則 {
     pub fn 初版の値で生成する() -> Self {

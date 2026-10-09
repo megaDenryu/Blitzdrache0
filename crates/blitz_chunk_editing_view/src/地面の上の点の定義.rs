@@ -2,7 +2,7 @@
 //! 筆はファイルの座標の押し当てた場所へ押し当て、筆の範囲の輪はワールドの位置へ描く。2つを同じ値に持つのは、片方から他方を呼び出し側が組み直さないためである。
 
 use blitz_chunk_editing_core::{押し当てた場所, 水平にする高さ};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド, 位置};
 
 use crate::倍精度の位置;
@@ -15,8 +15,8 @@ pub struct 地面の上の点 {
     高さ: 水平にする高さ,
 }
 
-impl M不変データ for 地面の上の点 {}
-impl M値オブジェクト for 地面の上の点 {}
+impl M不変Data for 地面の上の点 {}
+impl MValueObject for 地面の上の点 {}
 
 impl 地面の上の点 {
     // 高さが有限でない点は地面の上の点にしない。単精度へ狭めた位置は有限であるため、交差の計算から来た点では起きない。

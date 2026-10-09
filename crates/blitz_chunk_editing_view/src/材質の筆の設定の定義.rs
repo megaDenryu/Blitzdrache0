@@ -7,7 +7,7 @@
 
 use blitz_chunk_editing_core::地表材質::{地表材質の層, 材質の押し当て, 筆の流量};
 use blitz_chunk_editing_core::筆の半径;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{棚のカードを組む, 道具を選ぶボタンを組む};
 use blitz_math::メートル;
 use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
@@ -22,8 +22,8 @@ pub struct 材質の筆の設定 {
     流量: 筆の流量,
 }
 
-impl M不変データ for 材質の筆の設定 {}
-impl M値オブジェクト for 材質の筆の設定 {}
+impl M不変Data for 材質の筆の設定 {}
+impl MValueObject for 材質の筆の設定 {}
 
 impl 材質の筆の設定 {
     /// パネルで選べる半径の範囲(メートル)。
@@ -111,8 +111,8 @@ pub enum 材質の筆の設定の変更 {
     流量を動かした(筆の流量),
 }
 
-impl M不変データ for 材質の筆の設定の変更 {}
-impl M値オブジェクト for 材質の筆の設定の変更 {}
+impl M不変Data for 材質の筆の設定の変更 {}
+impl MValueObject for 材質の筆の設定の変更 {}
 
 impl 材質の筆の設定の変更 {
     /// 半径のスライダーが返した値(メートル)を1メートル刻みへ丸めて作る。スライダーは範囲の中の値だけを返すため、検査に落ちる値はスライダーの不変条件が破れたことを表す。

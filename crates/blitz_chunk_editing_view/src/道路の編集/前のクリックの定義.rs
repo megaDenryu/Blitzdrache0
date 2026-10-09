@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::押した場所の定義::クリックとみなす画素の数;
 use crate::シーンビューの中の画素の位置;
@@ -16,8 +16,8 @@ pub(super) struct 前のクリック {
     画素: シーンビューの中の画素の位置,
 }
 
-impl M不変データ for 前のクリック {}
-impl M値オブジェクト for 前のクリック {}
+impl M不変Data for 前のクリック {}
+impl MValueObject for 前のクリック {}
 
 impl 前のクリック {
     /// 時刻と画素の位置でしたクリック。

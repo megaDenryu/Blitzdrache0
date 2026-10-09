@@ -1,6 +1,6 @@
 //! 渡した値が世界の区画割りとして使えない理由。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 世界の区画割りの失敗とは、渡したチャンクの1辺の長さ・チャンク数・格子解像度が世界の区画割りとして使えない理由のことである。
@@ -23,5 +23,5 @@ pub enum 世界の区画割りの失敗 {
     },
 }
 
-impl M不変データ for 世界の区画割りの失敗 {}
-impl M値オブジェクト for 世界の区画割りの失敗 {}
+impl M不変Data for 世界の区画割りの失敗 {}
+impl MValueObject for 世界の区画割りの失敗 {}

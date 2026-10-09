@@ -1,12 +1,12 @@
 //! 1回のドラッグで押し当てた順の列。空の列は履歴へ積まない。
 use crate::造成の押し当て;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 造成の筆跡とは、1回のドラッグで押し当てた順の、1つ以上の造成の押し当ての列である。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 造成の筆跡(Vec<造成の押し当て>);
-impl M不変データ for 造成の筆跡 {}
-impl M値オブジェクト for 造成の筆跡 {}
+impl M不変Data for 造成の筆跡 {}
+impl MValueObject for 造成の筆跡 {}
 impl 造成の筆跡 {
     /// 押し当てが1つ以上あることを確かめる。
     pub fn 生成する(押し当ての列: Vec<造成の押し当て>) -> Result<Self, 筆跡の失敗> {
@@ -27,5 +27,5 @@ pub enum 筆跡の失敗 {
     #[error("筆跡の押し当てが1つも無い")]
     押し当てが1つも無い,
 }
-impl M不変データ for 筆跡の失敗 {}
-impl M値オブジェクト for 筆跡の失敗 {}
+impl M不変Data for 筆跡の失敗 {}
+impl MValueObject for 筆跡の失敗 {}

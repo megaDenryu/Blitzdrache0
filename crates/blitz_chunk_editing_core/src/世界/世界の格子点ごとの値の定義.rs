@@ -2,7 +2,7 @@
 //! 並びは南の添字が外側、東の添字が内側であり、(0, 0) は世界の北西の角の格子点である。
 //! 値を書き換える操作はどれも並びを値で受けて新しい値を返し、元の値を書き換えない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::格子点の矩形の定義::世界の格子点;
 use crate::{チャンクの格子点の範囲, 世界の区画割り, 格子点の矩形};
@@ -14,8 +14,8 @@ pub(crate) struct 世界の格子点ごとの値<値> {
     並び: Vec<値>,
 }
 
-impl<値: Clone> M不変データ for 世界の格子点ごとの値<値> {}
-impl<値: Clone + PartialEq> M値オブジェクト for 世界の格子点ごとの値<値> {}
+impl<値: Clone> M不変Data for 世界の格子点ごとの値<値> {}
+impl<値: Clone + PartialEq> MValueObject for 世界の格子点ごとの値<値> {}
 
 impl<値: Copy> 世界の格子点ごとの値<値> {
     // どの格子点も同じ値の並びを作る。

@@ -1,6 +1,6 @@
 //! 検査の指摘の破れを直すために読み手が次にする操作を述べる文。空の文は次の操作を決められない報告になるため、生成のときに拒む。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 是正方法とは、検査の指摘の破れを直すために読み手が次にする操作を述べる文のことである。空でない。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -8,8 +8,8 @@ pub struct 是正方法 {
     本文: String,
 }
 
-impl M不変データ for 是正方法 {}
-impl M値オブジェクト for 是正方法 {}
+impl M不変Data for 是正方法 {}
+impl MValueObject for 是正方法 {}
 
 impl 是正方法 {
     /// 文が空でないことを確かめて是正方法として包む。
@@ -34,5 +34,5 @@ pub enum 是正方法の失敗 {
     本文が空である,
 }
 
-impl M不変データ for 是正方法の失敗 {}
-impl M値オブジェクト for 是正方法の失敗 {}
+impl M不変Data for 是正方法の失敗 {}
+impl MValueObject for 是正方法の失敗 {}

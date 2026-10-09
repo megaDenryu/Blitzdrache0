@@ -12,7 +12,7 @@ mod 粗マスのパネルの木;
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 粗マスの塗り, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use sengen_egui::{ノード, 図形};
 
@@ -28,8 +28,8 @@ pub struct 粗マスの編集 {
     なぞり: Option<粗マスのなぞり>,
 }
 
-impl M不変データ for 粗マスの編集 {}
-impl M値オブジェクト for 粗マスの編集 {}
+impl M不変Data for 粗マスの編集 {}
+impl MValueObject for 粗マスの編集 {}
 
 /// 粗マスの編集の結果とは、新しい粗マスの編集と、求める見下ろし図のコマンド(求めなければ無い)の組のことである。
 pub type 粗マスの編集の結果 = (粗マスの編集, Option<見下ろし図のコマンド>);

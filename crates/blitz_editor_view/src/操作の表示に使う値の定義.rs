@@ -1,7 +1,7 @@
 //! 操作の表示に使う値: 層6が道具と履歴から求め、メニューの可否・印・履歴の名前へ渡す描画前の値。
 
 use crate::{履歴の操作, 次の履歴の項目};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 操作の表示に使う値とは、選択の有無・建物の選択の有無・地面に沿わせる働きの入り切りと、履歴の操作の名前の組のことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -12,8 +12,8 @@ pub struct 操作の表示に使う値 {
     次の履歴の項目: Option<次の履歴の項目>,
 }
 
-impl M不変データ for 操作の表示に使う値 {}
-impl M値オブジェクト for 操作の表示に使う値 {}
+impl M不変Data for 操作の表示に使う値 {}
+impl MValueObject for 操作の表示に使う値 {}
 
 impl 操作の表示に使う値 {
     /// 選択が無く、地面に沿わせず、履歴の名前を出さない値を作る。

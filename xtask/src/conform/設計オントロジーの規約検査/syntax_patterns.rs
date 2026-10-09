@@ -18,7 +18,7 @@ impl Rust型種別 {
     }
 }
 
-/// トレイト実装の行の先頭(例: `impl M状態 for `・`impl blitz_design::M状態 for `)。
+/// トレイト実装の行の先頭(例: `impl MModelState for `・`impl blitz_design::MModelState for `)。
 pub fn トレイト実装宣言(マーカー: 設計解釈マーカー) -> [String; 2] {
     let 名前 = マーカー.名前();
     [format!("impl {名前} for "), format!("impl blitz_design::{名前} for ")]

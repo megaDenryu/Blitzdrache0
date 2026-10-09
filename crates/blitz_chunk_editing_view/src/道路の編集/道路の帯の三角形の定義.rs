@@ -8,7 +8,7 @@
 use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_chunk_editing_core::道路::チャンクの道路;
 use blitz_chunk_editing_core::道路の形の計算::{道路の全幅, 道路の帯のメッシュ};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド};
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
 
@@ -28,8 +28,8 @@ pub struct 道路の帯の三角形 {
     重ね描きの頂点: Vec<重ね描きの頂点>, // バッファの面の三角形の後に路面の三角形を、3つずつ並べる
 }
 
-impl M不変データ for 道路の帯の三角形 {}
-impl M値オブジェクト for 道路の帯の三角形 {}
+impl M不変Data for 道路の帯の三角形 {}
+impl MValueObject for 道路の帯の三角形 {}
 
 impl 道路の帯の三角形 {
     /// 道路と、道路を置くチャンクと、地面の高さの格子から作る。制御点が2つ未満の道路は帯を持たない。

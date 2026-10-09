@@ -1,7 +1,7 @@
 //! 区間の三次式: 向心 Catmull-Rom 曲線の、隣り合う2つの制御点の間の1区間を、媒介変数0から1で表す成分ごとの三次式。
 //! 式は three.js の `CatmullRomCurve3` の `initNonuniformCatmullRom` と `calc` を写したものであり、演算の順もそれに合わせる(ブラウザ版と同じ丸めにするため)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::曲線の点の定義::曲線の点;
 
@@ -11,8 +11,8 @@ struct 成分の三次式 {
     係数: [f64; 4],
 }
 
-impl M不変データ for 成分の三次式 {}
-impl M値オブジェクト for 成分の三次式 {}
+impl M不変Data for 成分の三次式 {}
+impl MValueObject for 成分の三次式 {}
 
 impl 成分の三次式 {
     // 区間の両端の値と、媒介変数の間隔で測った両端の接線から作る。three.js の `init` と同じ。
@@ -46,8 +46,8 @@ pub(crate) struct 区間の三次式 {
     南: 成分の三次式,
 }
 
-impl M不変データ for 区間の三次式 {}
-impl M値オブジェクト for 区間の三次式 {}
+impl M不変Data for 区間の三次式 {}
+impl MValueObject for 区間の三次式 {}
 
 impl 区間の三次式 {
     // 区間の手前の点・始まり・終わり・先の点の4つから、向心(距離の0.5乗の媒介変数の間隔)の三次式を作る。

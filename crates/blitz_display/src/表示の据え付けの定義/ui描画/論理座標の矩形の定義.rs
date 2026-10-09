@@ -13,7 +13,7 @@ mod 論理座標の矩形の生成の試験;
 #[path = "論理座標の矩形の定義/論理座標の矩形の試験.rs"]
 mod 論理座標の矩形の試験;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{UIシザー矩形px, ウィンドウ寸法, シーンを描く矩形};
 
 use super::点あたり画素数;
@@ -25,8 +25,8 @@ pub struct 論理座標の矩形 {
     eguiの矩形: egui::Rect,
 }
 
-impl M不変データ for 論理座標の矩形 {}
-impl M値オブジェクト for 論理座標の矩形 {}
+impl M不変Data for 論理座標の矩形 {}
+impl MValueObject for 論理座標の矩形 {}
 
 /// eguiの矩形を論理座標の矩形にできない理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
@@ -36,8 +36,8 @@ pub enum 論理座標の矩形エラー {
     非数の座標(egui::Rect),
 }
 
-impl M不変データ for 論理座標の矩形エラー {}
-impl M値オブジェクト for 論理座標の矩形エラー {}
+impl M不変Data for 論理座標の矩形エラー {}
+impl MValueObject for 論理座標の矩形エラー {}
 
 impl 論理座標の矩形 {
     /// eguiの論理座標の矩形(最小の角が左上、最大の角が右下)から作る。角の座標のどれかが非数なら拒む。

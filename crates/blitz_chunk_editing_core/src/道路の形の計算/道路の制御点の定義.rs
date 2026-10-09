@@ -1,7 +1,7 @@
 //! 道路の制御点: 道路の曲線が通る点。チャンクの北西の角から測った東と南のメートルと、高さのメートルの組で持つ。
 //! 保存の形の道路の区画が各成分を単精度で持つため、単精度のメートルで持つ。曲線の計算は倍精度へ広げて行う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 use super::曲線の点の定義::曲線の点;
@@ -14,8 +14,8 @@ pub struct 道路の制御点 {
     高さ: メートル,
 }
 
-impl M不変データ for 道路の制御点 {}
-impl M値オブジェクト for 道路の制御点 {}
+impl M不変Data for 道路の制御点 {}
+impl MValueObject for 道路の制御点 {}
 
 impl 道路の制御点 {
     /// どの成分も有限であることを確かめて制御点を作る。
@@ -61,5 +61,5 @@ pub enum 道路の制御点の失敗 {
     有限でない成分がある,
 }
 
-impl M不変データ for 道路の制御点の失敗 {}
-impl M値オブジェクト for 道路の制御点の失敗 {}
+impl M不変Data for 道路の制御点の失敗 {}
+impl MValueObject for 道路の制御点の失敗 {}

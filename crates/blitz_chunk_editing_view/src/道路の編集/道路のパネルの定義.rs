@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::道路::{道路の下の泥を焼き直すか, 道路の番号, 道路の設定};
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::{道路のパネルが求める操作, 道路のパネルの変更, 道路のパネルの表示内容, 道路のパネルの部品, 道路の選択};
 use crate::選んでいるもの;
@@ -21,8 +21,8 @@ pub struct 道路のパネル {
     動かしている設定: Option<道路の設定>,
 }
 
-impl M不変データ for 道路のパネル {}
-impl M値オブジェクト for 道路のパネル {}
+impl M不変Data for 道路のパネル {}
+impl MValueObject for 道路のパネル {}
 
 impl 道路のパネル {
     /// 起動したときのパネル。選択は無く、泥の焼き直しは「焼き直す」である(ブラウザ版の初期値と同じ)。

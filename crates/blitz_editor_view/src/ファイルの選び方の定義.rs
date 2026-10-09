@@ -6,7 +6,7 @@
 //! 注意: OS 標準の画面は、閉じるまで呼び出したスレッド(イベントループのスレッド)を止める。親のウィンドウを渡していないため、画面はエディターのウィンドウに対してモーダルにならない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断19」、`_doc/設計/ネイティブ版エディターの使い方.md`「6.1 ファイルの操作」から「6.3 開けないとき・保存できないとき」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ファイルの拡張子, 保存先};
 use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
@@ -33,8 +33,8 @@ pub enum 未保存のファイルを手放す前の答え {
     キャンセル,
 }
 
-impl M不変データ for 未保存のファイルを手放す前の答え {}
-impl M値オブジェクト for 未保存のファイルを手放す前の答え {}
+impl M不変Data for 未保存のファイルを手放す前の答え {}
+impl MValueObject for 未保存のファイルを手放す前の答え {}
 
 /// ファイルの選び方とは、OS 標準の画面で利用者に選ばせるか、ダイアログへの決め打ちの答えを使うかの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,8 +45,8 @@ pub enum ファイルの選び方 {
     ダイアログへの決め打ちの答えを使う(ダイアログへの決め打ちの答え),
 }
 
-impl M不変データ for ファイルの選び方 {}
-impl M値オブジェクト for ファイルの選び方 {}
+impl M不変Data for ファイルの選び方 {}
+impl MValueObject for ファイルの選び方 {}
 
 impl ファイルの選び方 {
     // 新しいファイルの保存先を選ぶ。キャンセルしたら無い。

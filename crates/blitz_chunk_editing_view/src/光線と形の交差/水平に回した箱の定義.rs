@@ -2,7 +2,7 @@
 //! 回しは three.js の `rotation.y` と同じ向きであり、局所の (東, 南) を `(東 cosθ + 南 sinθ, -東 sinθ + 南 cosθ)` へ写す。
 //! 光線との交差は、光線を箱の局所へ写してから、軸に沿った箱と軸ごとの区間の重なりで求める(slab法。光線を面ごとの平面で切った区間の共通部分を取る方法)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ワールド;
 
 use crate::{倍精度の位置, 倍精度の変位, 視線の光線};
@@ -16,8 +16,8 @@ pub struct 水平に回した箱 {
     回しの角: f64,
 }
 
-impl M不変データ for 水平に回した箱 {}
-impl M値オブジェクト for 水平に回した箱 {}
+impl M不変Data for 水平に回した箱 {}
+impl MValueObject for 水平に回した箱 {}
 
 impl 水平に回した箱 {
     /// 原点と局所の最小と最大の角(東・上・南の順)と回しの角から作る。最小が最大より大きい成分があれば、その成分を入れ替えて揃える。

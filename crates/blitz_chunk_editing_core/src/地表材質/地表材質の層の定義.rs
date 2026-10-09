@@ -1,7 +1,7 @@
 //! 地表材質の層。並びは層0が草・層1が泥・層2が岩・層3が砂で固定し、重みの4バイトの並び・保存の形の並び・ゲームの焼きの並びと同じである。
 //! 参照: `_doc/計画/ユビキタス言語.md`「地表材質の層」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 地表材質の層とは、地表の塗り分けの成分1つのことであり、草・泥・岩・砂のどれかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,8 +16,8 @@ pub enum 地表材質の層 {
     砂,
 }
 
-impl M不変データ for 地表材質の層 {}
-impl M値オブジェクト for 地表材質の層 {}
+impl M不変Data for 地表材質の層 {}
+impl MValueObject for 地表材質の層 {}
 
 impl 地表材質の層 {
     /// 4つの層を層の番号の順に並べたもの。

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則1・5と`_doc/設計/ネイティブ版エディターの使い方.md`「4.6 建物」。
 
 use blitz_chunk_editing_core::{チャンク中心から測った水平の位置, 建物の識別子, 編集中のチャンク};
-use blitz_design::{MParameter, M不変データ, M値オブジェクト};
+use blitz_design::{MParameter, MValueObject, M不変Data};
 
 /// 視野の中心が指す地面とは、シーンビューの中心を通る視線の光線が地面に当たった点か、地面に当たらないことかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -14,8 +14,8 @@ pub enum 視野の中心が指す地面 {
     地面に当たらない,
 }
 
-impl M不変データ for 視野の中心が指す地面 {}
-impl M値オブジェクト for 視野の中心が指す地面 {}
+impl M不変Data for 視野の中心が指す地面 {}
+impl MValueObject for 視野の中心が指す地面 {}
 
 impl 視野の中心が指す地面 {
     /// 指している地面の点。地面に当たらなければ無い。建物を置くコマンドの作り方が受ける形へ写す境界である。
@@ -41,8 +41,8 @@ pub enum 選んでいる建物の有無 {
     選んでいない,
 }
 
-impl M不変データ for 選んでいる建物の有無 {}
-impl M値オブジェクト for 選んでいる建物の有無 {}
+impl M不変Data for 選んでいる建物の有無 {}
+impl MValueObject for 選んでいる建物の有無 {}
 
 impl 選んでいる建物の有無 {
     /// 選んでいる建物の識別子。建物を選んでいなければ無い。
@@ -65,7 +65,7 @@ pub struct コマンドにするための入力 {
     選んでいる建物: 選んでいる建物の有無,
 }
 
-impl M不変データ for コマンドにするための入力 {}
+impl M不変Data for コマンドにするための入力 {}
 impl MParameter for コマンドにするための入力 {}
 
 impl コマンドにするための入力 {

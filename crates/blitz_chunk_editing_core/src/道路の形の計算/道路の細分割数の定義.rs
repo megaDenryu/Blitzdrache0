@@ -1,7 +1,7 @@
 //! 道路の細分割数: 道路ごとに持つ、曲線を標本にする細かさの基準の数。用途ごとの標本の区切る数は、この数から決まる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「道路の約束」の規則3。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::曲線を区切る数の定義::曲線を区切る数;
 
@@ -12,8 +12,8 @@ const 帯の制御点の間あたりの区切る数の下限: u32 = 24;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 道路の細分割数(u16);
 
-impl M不変データ for 道路の細分割数 {}
-impl M値オブジェクト for 道路の細分割数 {}
+impl M不変Data for 道路の細分割数 {}
+impl MValueObject for 道路の細分割数 {}
 
 impl 道路の細分割数 {
     /// 1以上であることを確かめて作る。
@@ -64,5 +64,5 @@ pub enum 道路の細分割数の失敗 {
     零である,
 }
 
-impl M不変データ for 道路の細分割数の失敗 {}
-impl M値オブジェクト for 道路の細分割数の失敗 {}
+impl M不変Data for 道路の細分割数の失敗 {}
+impl MValueObject for 道路の細分割数の失敗 {}

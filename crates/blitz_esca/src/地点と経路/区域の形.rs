@@ -3,7 +3,7 @@
 //! 区域は自己交差せず、頂点が反時計回りに並び、頂点が3つ以上の単純多角形であることを不変条件に持ち、指定(`区域の指定`)を検証して初めて得られる。
 //! 多角形の計算は仕組みの層(`平面の幾何`)に置き、この型はそれを包んでEscaの語彙で呼ぶ(設計正本 4.3)。
 
-use blitz_design::{MParameter, M不変データ, M値オブジェクト};
+use blitz_design::{MParameter, MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
 use crate::平面の幾何::多角形::{単純多角形, 単純多角形の生成の失敗};
@@ -16,8 +16,8 @@ pub struct 区域の頂点 {
     北: メートル,
 }
 
-impl M不変データ for 区域の頂点 {}
-impl M値オブジェクト for 区域の頂点 {}
+impl M不変Data for 区域の頂点 {}
+impl MValueObject for 区域の頂点 {}
 
 /// 区域を作るための指定。頂点を北を上に見て反時計回りに並べる。検証を通ると区域になる。
 #[derive(Debug, Clone, PartialEq)]
@@ -25,9 +25,9 @@ pub struct 区域の指定 {
     頂点一覧: Vec<区域の頂点>,
 }
 
-impl M不変データ for 区域の指定 {}
+impl M不変Data for 区域の指定 {}
 impl MParameter for 区域の指定 {}
-impl M値オブジェクト for 区域の指定 {}
+impl MValueObject for 区域の指定 {}
 
 impl 区域の指定 {
     pub fn 生成する(頂点一覧: Vec<区域の頂点>) -> Self {
@@ -74,8 +74,8 @@ pub struct 区域 {
     多角形: 単純多角形,
 }
 
-impl M不変データ for 区域 {}
-impl M値オブジェクト for 区域 {}
+impl M不変Data for 区域 {}
+impl MValueObject for 区域 {}
 
 impl 区域 {
     /// 区域の形の多角形。区域の中の移動と地図の検証が、多角形の計算を呼ぶために読む。

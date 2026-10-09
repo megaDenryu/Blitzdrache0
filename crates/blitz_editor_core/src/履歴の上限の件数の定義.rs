@@ -1,13 +1,13 @@
 //! 操作の履歴が取り消しのために持てる項目の件数の上限。層3は既定値を持たず、ファイルを開く呼び出し側が明示の値として渡す。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 履歴の上限の件数とは、操作の履歴が取り消せる項目として持てる件数の上限のことである。1以上である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 履歴の上限の件数(usize);
 
-impl M不変データ for 履歴の上限の件数 {}
-impl M値オブジェクト for 履歴の上限の件数 {}
+impl M不変Data for 履歴の上限の件数 {}
+impl MValueObject for 履歴の上限の件数 {}
 
 impl 履歴の上限の件数 {
     /// 件数が1以上であることを確かめて上限を作る。
@@ -31,5 +31,5 @@ pub enum 履歴の上限の件数の失敗 {
     零件である,
 }
 
-impl M不変データ for 履歴の上限の件数の失敗 {}
-impl M値オブジェクト for 履歴の上限の件数の失敗 {}
+impl M不変Data for 履歴の上限の件数の失敗 {}
+impl MValueObject for 履歴の上限の件数の失敗 {}

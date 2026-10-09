@@ -26,18 +26,18 @@ pub use exploration::{探索が組んだ状態遷移モデルと網羅性, 探�
 
 use std::hash::Hash;
 
-use blitz_design::{Mイベント, M状態, M状態遷移が受け取る命令};
+use blitz_design::{MModelEvent, MModelState, MStateMachineCommandInput};
 
 use crate::設計概念の識別用情報;
 
 /// 有限に数え上げられる領域とは、状態とコマンドを数え上げられ、実物の状態遷移関数を呼んで1回の状態遷移を行える、ドメインの側が実装する契約のことである。
 pub trait 有限に数え上げられる領域 {
     /// この領域の状態。互いに等しいかを問えることを求めるのは、探索が識別用情報ごとの代表の状態と突き合わせて異なる状態に同じ識別用情報が与えられたことを検出するためである。
-    type 状態: M状態 + PartialEq;
+    type 状態: MModelState + PartialEq;
     /// この領域で状態遷移が受け取る命令(1つの選択か命令の組)。互いに等しいかを問えることを求めるのは、探索が名指しごとの代表と突き合わせて異なる値に同じ名指しが与えられたことを検出するためである。
-    type コマンド: M状態遷移が受け取る命令 + PartialEq;
+    type コマンド: MStateMachineCommandInput + PartialEq;
     /// 1回の状態遷移で成立する過去の宣言。互いに等しいかを問えることを求める理由はコマンドと同じである。
-    type 出来事: Mイベント + PartialEq;
+    type 出来事: MModelEvent + PartialEq;
     /// この領域が状態の識別用情報を表すために選ぶ型。単精度のビットの並びのように、異なる状態を同じ値へ写さない写しを領域が選ぶ。
     type 状態の識別用情報: Eq + Hash;
 

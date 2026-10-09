@@ -3,7 +3,7 @@
 //! 置くコマンドと接地のコマンドは、画面が今の世界のファイルから作る(`置くコマンドを作る`・`接地するコマンドを作る`)。複製・動かす・回すのコマンドの作り方は `今の配置から作る建物のコマンド` にある。確かめは `確かめた建物のコマンド::確かめる` が行う。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則1・3・5。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_math::ラジアン;
 
 use crate::{
@@ -70,9 +70,9 @@ pub enum 建物のコマンド {
     },
 }
 
-impl M不変データ for 建物のコマンド {}
-impl M状態遷移が受け取る命令 for 建物のコマンド {}
-impl Mコマンド for 建物のコマンド {}
+impl M不変Data for 建物のコマンド {}
+impl MStateMachineCommandInput for 建物のコマンド {}
+impl MCommand for 建物のコマンド {}
 
 impl 建物のコマンド {
     /// コマンドが名指すチャンクの格子点の範囲。

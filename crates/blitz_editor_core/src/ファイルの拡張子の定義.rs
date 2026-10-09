@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_file::拡張子;
 
 /// ファイルの拡張子とは、道具が自分の編集ファイルのファイルの名前の末尾に付ける、点を除いた拡張子のことである。空でなく、点を含まない。
@@ -14,8 +14,8 @@ pub struct ファイルの拡張子 {
     拡張子: 拡張子,
 }
 
-impl M不変データ for ファイルの拡張子 {}
-impl M値オブジェクト for ファイルの拡張子 {}
+impl M不変Data for ファイルの拡張子 {}
+impl MValueObject for ファイルの拡張子 {}
 
 impl ファイルの拡張子 {
     /// 道具のコアの定数の、点を除いた拡張子を包む。空か点を含む拡張子は道具のコアの定数の誤りであり、定数の文脈ではコンパイルが止まる。

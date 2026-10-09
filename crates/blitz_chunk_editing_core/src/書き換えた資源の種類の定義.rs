@@ -1,6 +1,6 @@
 //! チャンク編集の変更の範囲が、世界のファイルのどの資源を書き換えたか。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 書き換えた資源の種類とは、チャンク編集の変更の範囲が、世界のファイルのどの資源を書き換えたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,5 +21,5 @@ pub enum 書き換えた資源の種類 {
     高さと材質,
 }
 
-impl M不変データ for 書き換えた資源の種類 {}
-impl M値オブジェクト for 書き換えた資源の種類 {}
+impl M不変Data for 書き換えた資源の種類 {}
+impl MValueObject for 書き換えた資源の種類 {}

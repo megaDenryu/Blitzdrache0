@@ -4,7 +4,7 @@
 //! 版1のチャンクの座標は捨て、チャンク (0, 0) とする。版1の地表材質は無いため、全格子点を草だけとする。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「区画」の規則9。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use super::世界のファイルを読めない理由;
@@ -19,8 +19,8 @@ pub(super) struct 版1の本体 {
     高さ場: 高さ場,
 }
 
-impl M不変データ for 版1の本体 {}
-impl M値オブジェクト for 版1の本体 {}
+impl M不変Data for 版1の本体 {}
+impl MValueObject for 版1の本体 {}
 
 impl 版1の本体 {
     // 版1の本体のバイト列を読む。並びが版1の形に合わなければ、読めない理由を返す。

@@ -3,7 +3,7 @@
 //! 個体の並びは設定から毎回導く値であり、コマンドは並びを持たない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「散布の約束」の規則8。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::散布の位置の計算::{散布の最小間隔, 散布の設定};
 use crate::{チャンクの格子点の範囲, ファイルの中の編集中のチャンク};
@@ -27,9 +27,9 @@ pub enum 散布のコマンド {
     },
 }
 
-impl M不変データ for 散布のコマンド {}
-impl M状態遷移が受け取る命令 for 散布のコマンド {}
-impl Mコマンド for 散布のコマンド {}
+impl M不変Data for 散布のコマンド {}
+impl MStateMachineCommandInput for 散布のコマンド {}
+impl MCommand for 散布のコマンド {}
 
 impl 散布のコマンド {
     /// コマンドが名指すチャンクの格子点の範囲。

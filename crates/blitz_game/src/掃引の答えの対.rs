@@ -2,7 +2,7 @@
 //! 世界側の世界問い合わせ結果を1対1で写した形であり、2軸を1つへ潰さない。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断3」
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::完全性::掃引の完全性;
 use crate::最初に触れる面::掃引が最初に触れる面;
@@ -13,8 +13,8 @@ pub struct 掃引の答え {
     完全性: 掃引の完全性,
 }
 
-impl M不変データ for 掃引の答え {}
-impl M値オブジェクト for 掃引の答え {}
+impl M不変Data for 掃引の答え {}
+impl MValueObject for 掃引の答え {}
 
 impl 掃引の答え {
     pub fn 生成する(面: 掃引が最初に触れる面, 完全性: 掃引の完全性) -> Self {

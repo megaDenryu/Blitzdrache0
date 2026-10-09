@@ -4,7 +4,7 @@
 //! 押した地点のまわりの回し方は、押した地点から注視点までの変位をカメラの右・上・後ろの向きで測り、回した後の向きで組み直す剛体の回転である。カメラの方位と見下ろす角は、意図の差分だけ変わる。
 
 use blitz_chunk_editing_view::{倍精度の位置, 倍精度の変位};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{ラジアン, ワールド, 位置};
 
@@ -18,8 +18,8 @@ pub(crate) enum 回す中心 {
     押した地点(位置<ワールド>),
 }
 
-impl M不変データ for 回す中心 {}
-impl M値オブジェクト for 回す中心 {}
+impl M不変Data for 回す中心 {}
+impl MValueObject for 回す中心 {}
 
 impl 回す中心 {
     /// 押した時点のカーソルの下の地面の点から決める。地面が無いか、視点からその点までが視点から注視点までの距離の2倍より遠ければ、注視点である。

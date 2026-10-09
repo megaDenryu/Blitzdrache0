@@ -1,6 +1,6 @@
 //! 材質のコマンドを今の世界のファイルへ適用できない理由。筆の半径と流量は型が範囲を守るため、ここには現れない。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 材質のコマンドを確かめられない理由とは、材質のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -16,5 +16,5 @@ pub enum 材質のコマンドを確かめられない理由 {
     範囲が世界の区画割りと違う,
 }
 
-impl M不変データ for 材質のコマンドを確かめられない理由 {}
-impl M値オブジェクト for 材質のコマンドを確かめられない理由 {}
+impl M不変Data for 材質のコマンドを確かめられない理由 {}
+impl MValueObject for 材質のコマンドを確かめられない理由 {}

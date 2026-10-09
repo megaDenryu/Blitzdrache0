@@ -8,7 +8,7 @@
 //! 数え上げを `連続量を含む標本` で答えるのは、実ゲームの領域(歩行方向のように連続量を引数に取るコマンドを持つ領域)が
 //! 標本しか並べられないことを、この小さな領域で写すためである。
 
-use blitz_design::{Mイベント, Mコマンド, M不変データ, M状態, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MModelEvent, MModelState, MStateMachineCommandInput, M不変Data};
 
 use crate::{数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 設計概念の識別用情報};
 
@@ -39,13 +39,13 @@ pub struct 目盛りを進める領域 {
     上限の目盛り: u8,
 }
 
-impl M不変データ for 目盛りの位置 {}
-impl M状態 for 目盛りの位置 {}
-impl M不変データ for 目盛りの操作 {}
-impl Mコマンド for 目盛りの操作 {}
-impl M状態遷移が受け取る命令 for 目盛りの操作 {}
-impl M不変データ for 目盛りの出来事 {}
-impl Mイベント for 目盛りの出来事 {}
+impl M不変Data for 目盛りの位置 {}
+impl MModelState for 目盛りの位置 {}
+impl M不変Data for 目盛りの操作 {}
+impl MCommand for 目盛りの操作 {}
+impl MStateMachineCommandInput for 目盛りの操作 {}
+impl M不変Data for 目盛りの出来事 {}
+impl MModelEvent for 目盛りの出来事 {}
 
 impl 目盛りを進める領域 {
     /// 上限の目盛りから領域を組む。

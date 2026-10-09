@@ -26,7 +26,7 @@ mod 焼いた地面の格子の定義;
 mod 軸の座標の並びの定義;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::メッシュデータ;
 use blitz_math::{ローカル, ワールド, 位置};
 use blitz_render::頂点;
@@ -43,8 +43,8 @@ pub struct 地面の三角形 {
     チャンクの中心: 倍精度の位置<ワールド>,
 }
 
-impl M不変データ for 地面の三角形 {}
-impl M値オブジェクト for 地面の三角形 {}
+impl M不変Data for 地面の三角形 {}
+impl MValueObject for 地面の三角形 {}
 
 impl 地面の三角形 {
     /// 焼いたメッシュの頂点(チャンクの北西の角からの局所の位置)を、チャンクの北西の角のワールドの位置へ置いて持つ。

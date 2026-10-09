@@ -4,7 +4,7 @@
 //! 名前を操作帯と同じ行へ置くのは、名前を出すためだけに縦の幅を1行使わないためである(エディター制作の第7条の固定とスクロールの規律)。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.1 区画」の操作帯。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{ノード, 子, 文字表示, 横並び};
 
 use crate::画面の装飾;
@@ -16,8 +16,8 @@ pub struct 編集対象の見出し {
     大きさの文: Option<String>, // 大きさを言わない道具では無い
 }
 
-impl M不変データ for 編集対象の見出し {}
-impl M値オブジェクト for 編集対象の見出し {}
+impl M不変Data for 編集対象の見出し {}
+impl MValueObject for 編集対象の見出し {}
 
 impl 編集対象の見出し {
     /// 大きさの文を持たない、名前だけの値を作る。

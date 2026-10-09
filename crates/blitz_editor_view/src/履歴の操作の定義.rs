@@ -4,7 +4,7 @@
 //! 近道のキーとメニューの文言は `エディターの操作の一覧` が1か所で持つ。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「6.4 取り消しとやり直し」。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 履歴の操作とは、利用者が求めた、開いているファイルの直前の操作を取り消すか、取り消した操作をやり直すかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,5 +15,5 @@ pub enum 履歴の操作 {
     やり直す,
 }
 
-impl M不変データ for 履歴の操作 {}
-impl M値オブジェクト for 履歴の操作 {}
+impl M不変Data for 履歴の操作 {}
+impl MValueObject for 履歴の操作 {}

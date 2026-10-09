@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_core::散布の位置の計算::散布の最小間隔;
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, 建物定義の識別子};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ラジアン;
 
 use crate::{建物と散布の表示内容, 編集モード};
@@ -37,8 +37,8 @@ pub enum 建物と散布のパネルの変更 {
     表示内容を受けた(建物と散布の表示内容),
 }
 
-impl M不変データ for 建物と散布のパネルの変更 {}
-impl M値オブジェクト for 建物と散布のパネルの変更 {}
+impl M不変Data for 建物と散布のパネルの変更 {}
+impl MValueObject for 建物と散布のパネルの変更 {}
 
 impl 建物と散布のパネルの変更 {
     /// この変更が移す編集モード。置ける建物のボタンを押すと建物のモードへ移す。棚は常に見えているため、モードを移さないと選んだ結果が画面へ返らないからである(画面の構成の契約4)。ほかの変更はモードを移さない。

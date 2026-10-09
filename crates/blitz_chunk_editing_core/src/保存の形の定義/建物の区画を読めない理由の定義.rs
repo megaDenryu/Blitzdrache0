@@ -1,6 +1,6 @@
 //! 建物の区画(種類4)の内容の中の建物1件を読めない理由。どの理由も、区画のチャンク座標と、区画の中の建物の番号(先頭が0)を持つ。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::建物を確かめられない理由;
 
@@ -32,5 +32,5 @@ pub enum 建物の区画を読めない理由 {
     値が不正(建物を確かめられない理由),
 }
 
-impl M不変データ for 建物の区画を読めない理由 {}
-impl M値オブジェクト for 建物の区画を読めない理由 {}
+impl M不変Data for 建物の区画を読めない理由 {}
+impl MValueObject for 建物の区画を読めない理由 {}

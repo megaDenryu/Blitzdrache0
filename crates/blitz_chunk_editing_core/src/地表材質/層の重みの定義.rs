@@ -1,7 +1,7 @@
 //! 格子点1つの4層の重み。4つの0から255の整数の合計が常に255であることを、作る口が守る。
 //! 造成の押し当てと急勾配の岩肌ベイクは、この値の上で1つの格子点の重みを計算し、合計255への正規化を通して新しい値を返す。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::地表材質の層の定義::地表材質の層;
 use super::正規化する前の層の重みの定義::正規化する前の層の重み;
@@ -10,8 +10,8 @@ use super::正規化する前の層の重みの定義::正規化する前の層�
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 層の重み([u8; 4]);
 
-impl M不変データ for 層の重み {}
-impl M値オブジェクト for 層の重み {}
+impl M不変Data for 層の重み {}
+impl MValueObject for 層の重み {}
 
 impl 層の重み {
     /// 草だけが255で、ほかの3層が0の重み。新しいファイルの地表と、合計が0の重みを正規化した結果はこの値である。
@@ -73,5 +73,5 @@ pub enum 層の重みの失敗 {
     },
 }
 
-impl M不変データ for 層の重みの失敗 {}
-impl M値オブジェクト for 層の重みの失敗 {}
+impl M不変Data for 層の重みの失敗 {}
+impl MValueObject for 層の重みの失敗 {}

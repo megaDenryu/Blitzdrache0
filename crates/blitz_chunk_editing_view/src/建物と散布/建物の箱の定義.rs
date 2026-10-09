@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.1 選んでいるもの」と`_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則7・8。
 
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, 建物の配置, 建物外形定義};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド, 位置, 大域メートル};
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
 
@@ -33,8 +33,8 @@ const 描く面: [([usize; 4], 重ね描きの色); 5] = [
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 建物の箱(水平に回した箱);
 
-impl M不変データ for 建物の箱 {}
-impl M値オブジェクト for 建物の箱 {}
+impl M不変Data for 建物の箱 {}
+impl MValueObject for 建物の箱 {}
 
 impl 建物の箱 {
     /// 面を重ね描きへ足すときの頂点の数(10個の三角形)。

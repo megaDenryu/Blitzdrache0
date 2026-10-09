@@ -6,7 +6,7 @@ use super::抽出の試験の段取り::{原文から設計関係グラフと抽
 
 const 役割のパス: &str = "crates/blitz_design/src/射影関数.rs";
 
-const 折れた見出し: &str = "impl<状態: M状態, 結果: M不変データ>\n    M射影関数<状態, 結果>\n{\n";
+const 折れた見出し: &str = "impl<状態: MModelState, 結果: M不変Data>\n    M射影関数<状態, 結果>\n{\n";
 
 #[test]
 fn 折れた実装の見出しの型のパスの行は役割の使用箇所として読まない() {

@@ -1,7 +1,7 @@
 //! 修飾キーの状態: winit が修飾キーの変化の出来事で知らせた、Ctrl・Shift・Alt・Windows のキーを今それぞれ押しているかを持つ値。
 //! キーの押し下げの出来事を1つずつ数えずに、OS が知らせる今の状態をそのまま持つ。Ctrl と Alt を押してから片方だけ放したとき、もう片方を押したままであることを取りこぼさないためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use winit::keyboard::ModifiersState;
 
 /// 修飾キーの状態とは、Ctrl・Shift・Alt・Windows のキーを今それぞれ押しているかの組のことである。
@@ -11,8 +11,8 @@ pub(crate) struct 修飾キーの状態 {
     押している: ModifiersState,
 }
 
-impl M不変データ for 修飾キーの状態 {}
-impl M値オブジェクト for 修飾キーの状態 {}
+impl M不変Data for 修飾キーの状態 {}
+impl MValueObject for 修飾キーの状態 {}
 
 impl 修飾キーの状態 {
     /// どの修飾キーも押していない状態。起動したときの値である。

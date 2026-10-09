@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 再描画の要求が待つ、ゼロより長くDuration::MAXより短い時間。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -8,8 +8,8 @@ pub struct 有限の待ち時間 {
     長さ: Duration,
 }
 
-impl M不変データ for 有限の待ち時間 {}
-impl M値オブジェクト for 有限の待ち時間 {}
+impl M不変Data for 有限の待ち時間 {}
+impl MValueObject for 有限の待ち時間 {}
 
 /// 有限の待ち時間に当たらない長さ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -22,8 +22,8 @@ pub enum 有限の待ち時間エラー {
     最大の待ち時間,
 }
 
-impl M不変データ for 有限の待ち時間エラー {}
-impl M値オブジェクト for 有限の待ち時間エラー {}
+impl M不変Data for 有限の待ち時間エラー {}
+impl MValueObject for 有限の待ち時間エラー {}
 
 impl 有限の待ち時間 {
     /// ゼロとDuration::MAXを拒んで有限の待ち時間を作る。

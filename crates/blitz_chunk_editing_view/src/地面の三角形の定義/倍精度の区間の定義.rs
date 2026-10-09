@@ -1,6 +1,6 @@
 //! 倍精度の区間: 下限と上限で挟まれた閉じた範囲を倍精度で持つ値。升目ごとの頂点の高さの範囲・光線が通る水平の広がり・光線の上の距離の区間に使う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 倍精度の区間とは、下限と上限(下限は上限以下)で挟まれた閉じた範囲の、倍精度の2つの端のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -9,8 +9,8 @@ pub(super) struct 倍精度の区間 {
     上限: f64,
 }
 
-impl M不変データ for 倍精度の区間 {}
-impl M値オブジェクト for 倍精度の区間 {}
+impl M不変Data for 倍精度の区間 {}
+impl MValueObject for 倍精度の区間 {}
 
 impl 倍精度の区間 {
     /// 2つの値を端とする区間。どちらが小さくてもよい。

@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.5 道路(道作成・道編集)」「5.1 選んでいるもの」。
 
 use blitz_chunk_editing_core::道路::{チャンクの道路の一覧, 道路の番号, 道路点の番号};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 道路点の指定とは、チャンクの道路の一覧の中の1つの制御点を、道路の番号と道路点の番号で指す値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -14,8 +14,8 @@ pub struct 道路点の指定 {
     点: 道路点の番号,
 }
 
-impl M不変データ for 道路点の指定 {}
-impl M値オブジェクト for 道路点の指定 {}
+impl M不変Data for 道路点の指定 {}
+impl MValueObject for 道路点の指定 {}
 
 impl 道路点の指定 {
     /// 道路の番号と道路点の番号から作る。
@@ -46,8 +46,8 @@ pub struct 道路の選択 {
     選択中の点: Option<道路点の指定>,
 }
 
-impl M不変データ for 道路の選択 {}
-impl M値オブジェクト for 道路の選択 {}
+impl M不変Data for 道路の選択 {}
+impl MValueObject for 道路の選択 {}
 
 impl 道路の選択 {
     /// アクティブな道路も選択中の点も無い選択。次に地面をクリックしたところから新しい道を始める。

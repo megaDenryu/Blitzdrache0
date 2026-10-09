@@ -1,7 +1,7 @@
 //! 区域の中の移動の指定と結果と失敗。区域の中の移動(`区域の中の移動.rs`)が受け取り、返す値である。
 //! 工程の本体と分けるのは、本体が移動の途中の状態と手順を持ち、こちらが工程の外へ出る値の形だけを持つためである。
 
-use blitz_design::{MParameter, M不変データ, M値オブジェクト};
+use blitz_design::{MParameter, MValueObject, M不変Data};
 
 use super::識別子::地点の識別子;
 use crate::平面の幾何::点と線分::平面の点;
@@ -14,9 +14,9 @@ pub struct 区域の中の移動の指定 {
     終点: 平面の点,
 }
 
-impl M不変データ for 区域の中の移動の指定 {}
+impl M不変Data for 区域の中の移動の指定 {}
 impl MParameter for 区域の中の移動の指定 {}
-impl M値オブジェクト for 区域の中の移動の指定 {}
+impl MValueObject for 区域の中の移動の指定 {}
 
 impl 区域の中の移動の指定 {
     pub fn 生成する(地点: 地点の識別子, 始点: 平面の点, 終点: 平面の点) -> Self {
@@ -44,8 +44,8 @@ pub struct 区域の中の移動の結果 {
     遮られたか: bool,
 }
 
-impl M不変データ for 区域の中の移動の結果 {}
-impl M値オブジェクト for 区域の中の移動の結果 {}
+impl M不変Data for 区域の中の移動の結果 {}
+impl MValueObject for 区域の中の移動の結果 {}
 
 impl 区域の中の移動の結果 {
     pub fn 生成する(地点: 地点の識別子, 到達点: 平面の点, 遮られたか: bool) -> Self {
@@ -74,5 +74,5 @@ pub enum 区域の中の移動の失敗 {
     始点が地点の区域の外にある { 地点: 地点の識別子, 始点: 平面の点 },
 }
 
-impl M不変データ for 区域の中の移動の失敗 {}
-impl M値オブジェクト for 区域の中の移動の失敗 {}
+impl M不変Data for 区域の中の移動の失敗 {}
+impl MValueObject for 区域の中の移動の失敗 {}

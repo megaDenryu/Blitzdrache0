@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_chunk_editing_core::道路::{チャンクの道路, チャンクの道路の一覧, 道路の番号};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::{道路の帯の三角形, 道路を置くチャンク};
 use crate::{視線の光線, 重ね描きの集め先};
@@ -12,8 +12,8 @@ use crate::{視線の光線, 重ね描きの集め先};
 #[derive(Debug, Clone, PartialEq)]
 pub struct 道路ごとの帯(Vec<Option<道路の帯の三角形>>);
 
-impl M不変データ for 道路ごとの帯 {}
-impl M値オブジェクト for 道路ごとの帯 {}
+impl M不変Data for 道路ごとの帯 {}
+impl MValueObject for 道路ごとの帯 {}
 
 impl 道路ごとの帯 {
     /// 道路の一覧の全部の道路の帯を、道路を置くチャンクと地面の高さの格子から求める。

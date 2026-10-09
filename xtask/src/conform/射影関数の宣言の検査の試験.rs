@@ -3,7 +3,7 @@
 use super::射影関数の宣言の検査::抽出したものを検査する;
 use crate::設計関係のモデル::原文から設計関係グラフと抽出の欠けを組む;
 
-const 型と関数: &str = "pub struct 状態 {\n    番号: u8,\n}\n\nimpl M状態 for 状態 {}\n\npub struct 表示 {\n    番号: u8,\n}\n\nimpl 状態 {\n    pub fn 写す(&self) -> 状態 {\n        todo!()\n    }\n\n    pub fn 見せる(&self) -> 表示 {\n        todo!()\n    }\n\n    pub fn 並べる(&self) -> Vec<状態> {\n        todo!()\n    }\n}\n\n";
+const 型と関数: &str = "pub struct 状態 {\n    番号: u8,\n}\n\nimpl MModelState for 状態 {}\n\npub struct 表示 {\n    番号: u8,\n}\n\nimpl 状態 {\n    pub fn 写す(&self) -> 状態 {\n        todo!()\n    }\n\n    pub fn 見せる(&self) -> 表示 {\n        todo!()\n    }\n\n    pub fn 並べる(&self) -> Vec<状態> {\n        todo!()\n    }\n}\n\n";
 
 // 型と関数の後ろへ宣言を並べた原文を検査し、違反の行番号を並べる。
 fn 違反の行番号一覧(宣言一覧: &str) -> Vec<Option<usize>> {

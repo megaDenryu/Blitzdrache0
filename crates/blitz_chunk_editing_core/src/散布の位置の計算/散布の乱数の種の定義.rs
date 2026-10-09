@@ -2,7 +2,7 @@
 //! 初期値の導き方はブラウザ版の `乱数.ts` の `チャンク座標から乱数の種を作る`(塩は12345)と同じである。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「散布の約束」の規則2。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::チャンク座標;
 
@@ -13,8 +13,8 @@ const 散布の塩: u64 = 12345;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 散布の乱数の種(u64);
 
-impl M不変データ for 散布の乱数の種 {}
-impl M値オブジェクト for 散布の乱数の種 {}
+impl M不変Data for 散布の乱数の種 {}
+impl MValueObject for 散布の乱数の種 {}
 
 impl 散布の乱数の種 {
     /// 数をそのまま種にする。

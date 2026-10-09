@@ -1,6 +1,6 @@
 //! 材質の筆の1回のドラッグで押し当てた順の列。空の列は履歴へ積まない(`造成の筆跡` と同じ規則)。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::材質の押し当ての定義::材質の押し当て;
 use crate::筆跡の失敗;
@@ -9,8 +9,8 @@ use crate::筆跡の失敗;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 材質の筆跡(Vec<材質の押し当て>);
 
-impl M不変データ for 材質の筆跡 {}
-impl M値オブジェクト for 材質の筆跡 {}
+impl M不変Data for 材質の筆跡 {}
+impl MValueObject for 材質の筆跡 {}
 
 impl 材質の筆跡 {
     /// 押し当てが1つ以上あることを確かめて作る。

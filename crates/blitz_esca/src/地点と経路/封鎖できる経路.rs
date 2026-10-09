@@ -5,7 +5,7 @@
 
 use std::cmp::Ordering;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::図式::地点と経路の図式::経路Id;
 use super::識別子::経路の識別子;
@@ -14,8 +14,8 @@ use super::識別子::経路の識別子;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 封鎖できる経路の識別子(経路Id);
 
-impl M不変データ for 封鎖できる経路の識別子 {}
-impl M値オブジェクト for 封鎖できる経路の識別子 {}
+impl M不変Data for 封鎖できる経路の識別子 {}
+impl MValueObject for 封鎖できる経路の識別子 {}
 
 impl 封鎖できる経路の識別子 {
     /// 地図が自分の中から取り出した、封鎖できる種類の経路の図式の識別子を包む。呼ぶのは地図と開閉の規則だけである。

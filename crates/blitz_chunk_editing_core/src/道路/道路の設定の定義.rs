@@ -2,7 +2,7 @@
 //! 新しい道を始めるときの既定値と、分岐元から受け継ぐ値と、「道路の設定を変える」のコマンドが運ぶ値を、この1つの型で表す。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「道路の約束」の規則2。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::道路の形の計算::{散布除外バッファ, 道路の全幅, 道路の細分割数};
@@ -15,8 +15,8 @@ pub struct 道路の設定 {
     細分割数: 道路の細分割数,
 }
 
-impl M不変データ for 道路の設定 {}
-impl M値オブジェクト for 道路の設定 {}
+impl M不変Data for 道路の設定 {}
+impl MValueObject for 道路の設定 {}
 
 impl 道路の設定 {
     /// 検査を通った全幅と散布除外バッファと細分割数から作る。

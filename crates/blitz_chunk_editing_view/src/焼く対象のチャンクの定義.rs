@@ -17,7 +17,7 @@ mod 重なり帯の添字の寄せ規則の定義;
 
 use blitz_chunk_editing_core::地表材質::地表材質の重み;
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, 世界の高さの格子, 高さ場, 高さ場の格子の寸法};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::{シーンデータ, チャンク一辺, 描画対象ID};
 use blitz_math::{メートル, ワールド, 位置, 大域メートル, 大域ワールド位置, 座標変換エラー};
 use blitz_scene_conversion::{シーンを束の描画入力へ変換する, 描画対象の並べ方, 束の描画入力};
@@ -41,8 +41,8 @@ pub struct 焼く対象のチャンク {
     範囲: チャンクの格子点の範囲,
 }
 
-impl M不変データ for 焼く対象のチャンク {}
-impl M値オブジェクト for 焼く対象のチャンク {}
+impl M不変Data for 焼く対象のチャンク {}
+impl MValueObject for 焼く対象のチャンク {}
 
 impl 焼く対象のチャンク {
     /// チャンクの格子点の範囲から作る。世界のファイルの高さは写さない。

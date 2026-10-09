@@ -1,6 +1,6 @@
 //! 1つの粗マスに置いた高さと地表材質の層。どちらも置かないことができ、置かない方は生成のときにその粗マスの今の平均を使う。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use super::粗マスの位置の定義::粗マスの位置;
@@ -14,8 +14,8 @@ pub struct 粗マスの塗り {
     層: Option<地表材質の層>,
 }
 
-impl M不変データ for 粗マスの塗り {}
-impl M値オブジェクト for 粗マスの塗り {}
+impl M不変Data for 粗マスの塗り {}
+impl MValueObject for 粗マスの塗り {}
 
 impl 粗マスの塗り {
     /// 置いた高さが有限であることを確かめて粗マスの塗りを作る。高さも層も置かない塗りは、塗っていない粗マスと同じく今の平均を使う。
@@ -55,5 +55,5 @@ pub enum 粗マスの塗りの失敗 {
     },
 }
 
-impl M不変データ for 粗マスの塗りの失敗 {}
-impl M値オブジェクト for 粗マスの塗りの失敗 {}
+impl M不変Data for 粗マスの塗りの失敗 {}
+impl MValueObject for 粗マスの塗りの失敗 {}

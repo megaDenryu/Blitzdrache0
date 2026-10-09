@@ -1,6 +1,6 @@
 //! 粗マスの塗りの一覧を作れない理由と、粗マスと高さ場・地表材質の重みの間の計算を行えない理由。お知らせの帯へ出す文はこの値から作る。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 粗マスの計算の失敗とは、粗マスの一辺が格子を割り切らないこと・塗りが格子の外を指すこと・同じ粗マスを2回塗っていること・高さ場と地表材質の重みの寸法が違うことのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -36,5 +36,5 @@ pub enum 粗マスの計算の失敗 {
     高さ場と地表材質の重みの寸法が違う,
 }
 
-impl M不変データ for 粗マスの計算の失敗 {}
-impl M値オブジェクト for 粗マスの計算の失敗 {}
+impl M不変Data for 粗マスの計算の失敗 {}
+impl MValueObject for 粗マスの計算の失敗 {}

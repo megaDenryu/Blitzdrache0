@@ -8,7 +8,7 @@
 //! 輪が縁をまたぐと、縁の向こうの標本は隣のチャンクの地面に沿う。真下に地面が無い標本(映しているチャンクの外)に掛かる三角形は足さない。
 
 use blitz_chunk_editing_core::{チャンク中心から測った水平の位置, 押し当てた場所, 筆の半径};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド};
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
 
@@ -32,8 +32,8 @@ pub struct 筆の範囲の輪 {
     半径: 筆の半径,
 }
 
-impl M不変データ for 筆の範囲の輪 {}
-impl M値オブジェクト for 筆の範囲の輪 {}
+impl M不変Data for 筆の範囲の輪 {}
+impl MValueObject for 筆の範囲の輪 {}
 
 impl 筆の範囲の輪 {
     /// 輪の中心の地面の上の点と筆の半径から、筆の範囲の輪を作る。

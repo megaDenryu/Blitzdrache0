@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.4 建物を動かす・回す」。
 
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, ファイルの中の編集中のチャンク, 建物の識別子, 建物定義の識別子};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ラジアン};
 
 /// 一周の度。
@@ -21,8 +21,8 @@ pub struct 選んでいる建物の欄 {
     チャンクの一辺: メートル,
 }
 
-impl M不変データ for 選んでいる建物の欄 {}
-impl M値オブジェクト for 選んでいる建物の欄 {}
+impl M不変Data for 選んでいる建物の欄 {}
+impl MValueObject for 選んでいる建物の欄 {}
 
 impl 選んでいる建物の欄 {
     /// 開いているファイルの編集中のチャンクの、識別子の建物の欄。建物がそのチャンクに無ければ無い。

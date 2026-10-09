@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::見下ろし図::{等高線の間隔, 粗マスの一辺, 粗マスの位置, 粗マスの塗り};
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 /// 導く間隔の初期値(メートル)。
@@ -25,8 +25,8 @@ pub struct 見下ろし図の設定 {
     塗りを消すか: bool, // 真なら、通った粗マスの高さと層を外す
 }
 
-impl M不変データ for 見下ろし図の設定 {}
-impl M値オブジェクト for 見下ろし図の設定 {}
+impl M不変Data for 見下ろし図の設定 {}
+impl MValueObject for 見下ろし図の設定 {}
 
 /// 見下ろし図の設定の変更とは、等高線と粗マスのパネルの部品が発する、設定の値1つの置き換えのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -49,8 +49,8 @@ pub enum 見下ろし図の設定の変更 {
     塗りを消すかを切り替えた(bool),
 }
 
-impl M不変データ for 見下ろし図の設定の変更 {}
-impl M値オブジェクト for 見下ろし図の設定の変更 {}
+impl M不変Data for 見下ろし図の設定の変更 {}
+impl MValueObject for 見下ろし図の設定の変更 {}
 
 impl 見下ろし図の設定 {
     /// 起動したときの設定。

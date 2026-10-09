@@ -12,7 +12,7 @@ use crate::設計関係のモデル::{
 };
 
 const 型のモジュール: &str = "blitz_game::試験";
-const 使うマーカー一覧: [&str; 7] = ["Mコマンド", "M規則", "M状態", "M解釈前の入力", "M命令の組", "Mイベント", "MParameter"];
+const 使うマーカー一覧: [&str; 7] = ["MCommand", "MStateMachineReadOnlyInput", "MModelState", "MUninterpretedInput", "MCommandTuple", "MModelEvent", "MParameter"];
 
 /// 対象の型が処理にどう使われるか。処理が張る関係は、1つの処理が同時に張る関係の並びである(状態を変換用の素材にしかつ次の状態として生成する状態遷移を表すため)。
 pub enum 使われ方 {

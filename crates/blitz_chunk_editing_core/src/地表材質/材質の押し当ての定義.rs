@@ -5,7 +5,7 @@
 
 use std::ops::RangeInclusive;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::地表材質の層の定義::地表材質の層;
 use super::層の重みの定義::層の重み;
@@ -23,8 +23,8 @@ pub struct 材質の押し当て {
     流量: 筆の流量,
 }
 
-impl M不変データ for 材質の押し当て {}
-impl M値オブジェクト for 材質の押し当て {}
+impl M不変Data for 材質の押し当て {}
+impl MValueObject for 材質の押し当て {}
 
 impl 材質の押し当て {
     /// 中心と半径と塗る層と流量から材質の押し当てを作る。

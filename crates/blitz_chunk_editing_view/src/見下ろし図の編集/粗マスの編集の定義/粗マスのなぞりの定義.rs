@@ -3,7 +3,7 @@
 //! 高さも層も置かず塗りも消さない設定なら、何も求めない(操作の契約4)。
 
 use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 見下ろし図のコマンド};
-use blitz_design::{M不変データ, M値オブジェクト, M結果};
+use blitz_design::{MResult, MValueObject, M不変Data};
 use sengen_egui::{図の点, 図形, 縦横の論理画素};
 
 use crate::見下ろし図の編集::見下ろし図の図形の定義::{矩形の枠の図形, 途中の色};
@@ -17,8 +17,8 @@ pub(super) struct 粗マスのなぞり {
     押した位置: 欄の上の点,
 }
 
-impl M不変データ for 粗マスのなぞり {}
-impl M値オブジェクト for 粗マスのなぞり {}
+impl M不変Data for 粗マスのなぞり {}
+impl MValueObject for 粗マスのなぞり {}
 
 // なぞりを離したときの結末とは、押した粗マスを選ぶだけにするか、通った粗マスへ設定の塗りを置くコマンドを求めるか(求めなければ無い)の区別のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -27,9 +27,9 @@ pub(super) enum なぞりを離したときの結末 {
     塗りを求める(Option<見下ろし図のコマンド>),
 }
 
-impl M不変データ for なぞりを離したときの結末 {}
-impl M値オブジェクト for なぞりを離したときの結末 {}
-impl M結果 for なぞりを離したときの結末 {}
+impl M不変Data for なぞりを離したときの結末 {}
+impl MValueObject for なぞりを離したときの結末 {}
+impl MResult for なぞりを離したときの結末 {}
 
 impl 粗マスのなぞり {
     // 左ボタンを押した位置の粗マスから、一辺で数えてなぞり始める。
