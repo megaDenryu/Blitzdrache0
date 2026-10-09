@@ -14,7 +14,7 @@ use std::path::PathBuf;
 use blitz_engine::{チャンク座標, 個体配置, 描画対象データ};
 
 use self::archetype_choice::植生定義の識別子から焼く原型を引く;
-use super::identifier_seed::配置識別子から混合の種を作る;
+use super::identifier_seed::calc配置識別子の混合の種;
 use super::source::散布の群ソース;
 use crate::error::アセットコンパイルエラー;
 use crate::placed_instance_count::置いた個体の数;
@@ -25,7 +25,7 @@ use crate::vegetation::group_object;
 use blitz_terrain_bake::高さ格子;
 
 /// 散布の群一覧を焼いた結果。
-pub(super) struct 焼いた散布の群一覧 {
+pub(super) struct 散布の群を焼いた結果 {
     pub(super) 描画対象一覧: Vec<描画対象データ>,
     pub(super) 置いた個体の数: 置いた個体の数,
     pub(super) 参照ファイル一覧: Vec<PathBuf>,
@@ -38,8 +38,8 @@ impl ソースアセットのコンパイル係<'_> {
         格子: &高さ格子,
         所有チャンク: チャンク座標,
         先頭の描画対象番号: u64,
-    ) -> Result<焼いた散布の群一覧, アセットコンパイルエラー> {
-        let mut 焼き上がり = 焼いた散布の群一覧 {
+    ) -> Result<散布の群を焼いた結果, アセットコンパイルエラー> {
+        let mut 焼き上がり = 散布の群を焼いた結果 {
             描画対象一覧: Vec::with_capacity(散布の群一覧.len()),
             置いた個体の数: 置いた個体の数::零(),
             参照ファイル一覧: Vec::new(),
@@ -69,7 +69,7 @@ fn 配置列を作る(群ソース: &散布の群ソース, 格子: &高さ格�
         let 東 = 個体.チャンク原点からの東メートル;
         let 南 = 個体.チャンク原点からの南メートル;
         let 高さ = 格子.地表高さを求める(東, 南)?;
-        let 種 = 配置識別子から混合の種を作る(個体.配置識別子.文字列());
+        let 種 = calc配置識別子の混合の種(個体.配置識別子.文字列());
         let 角度 = 零以上一未満(種, 0, 用途::向き) * std::f32::consts::TAU;
         let 倍率 = 大きさの範囲.零以上一未満の値から求める(零以上一未満(種, 0, 用途::大きさ));
         配置一覧.push(個体配置::生成する([東, 高さ, 南], 天頂まわりの回転を作る(角度), [倍率; 3])?);

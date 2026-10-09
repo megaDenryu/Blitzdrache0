@@ -10,24 +10,24 @@ use blitz_assembly::接合面の形と寸法;
 use blitz_math::メートル;
 use serde_json::Value;
 
-use super::error::接合点読み取りエラー;
+use super::error::接合点の読み取りError;
 use super::value_read::表から読む;
 
 const 幅のキー: &str = "幅";
 const 高さのキー: &str = "高さ";
 const 直径のキー: &str = "直径";
 
-pub(super) fn 接合面の形と寸法を読む(面: &Value) -> Result<接合面の形と寸法, 接合点読み取りエラー> {
-    let 読み取り = 表から読む::生成する(面);
+pub(super) fn 接合面の形と寸法を読む(面: &Value) -> Result<接合面の形と寸法, 接合点の読み取りError> {
+    let 読み取り = 表から読む::new(面);
     let 矩形の鍵がある = 面.get(幅のキー).is_some() || 面.get(高さのキー).is_some();
     let 円の鍵がある = 面.get(直径のキー).is_some();
     match (矩形の鍵がある, 円の鍵がある) {
         (true, false) => Ok(接合面の形と寸法::矩形を生成する(メートル::生成する(読み取り.数(幅のキー)?), メートル::生成する(読み取り.数(高さのキー)?))?),
         (false, true) => Ok(接合面の形と寸法::円を生成する(メートル::生成する(読み取り.数(直径のキー)?))?),
-        (true, true) => Err(接合点読み取りエラー::接合面の形が鍵から決まらない {
+        (true, true) => Err(接合点の読み取りError::接合面の形が鍵から決まらない {
             事情: "幅または高さと、直径が同時に書かれている",
         }),
-        (false, false) => Err(接合点読み取りエラー::接合面の形が鍵から決まらない {
+        (false, false) => Err(接合点の読み取りError::接合面の形が鍵から決まらない {
             事情: "幅と高さの組も、直径も書かれていない"
         }),
     }

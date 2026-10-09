@@ -8,7 +8,7 @@
 pub struct マップ生成の乱数の種(u32);
 
 impl マップ生成の乱数の種 {
-    pub const fn 生成する(値: u32) -> Self {
+    pub const fn new(値: u32) -> Self {
         Self(値)
     }
 

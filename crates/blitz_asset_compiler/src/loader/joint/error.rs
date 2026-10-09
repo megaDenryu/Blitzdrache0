@@ -10,7 +10,7 @@ use blitz_assembly::{カタログエラー, 接合点エラー};
 use thiserror::Error;
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 接合点読み取りエラー {
+pub enum 接合点の読み取りError {
     #[error("先頭メッシュを参照するノードが無いため、接合点の宣言を探す先が決まらない")]
     先頭メッシュのノードが無い,
 
@@ -47,7 +47,7 @@ pub enum 接合点読み取りエラー {
 
 /// 部品1件をファイルから読むときの失敗。読み取りの破れに、ファイルを開けないことと識別子を作れないことを足したものである。
 #[derive(Debug, Error)]
-pub enum 部品の読み取りエラー {
+pub enum 部品の読み取りError {
     #[error("部品のファイルを開けない: {0}")]
     ファイルを開けない(String),
 
@@ -61,7 +61,7 @@ pub enum 部品の読み取りエラー {
     境界箱を読めない,
 
     #[error(transparent)]
-    接合点を読めない(#[from] 接合点読み取りエラー),
+    接合点を読めない(#[from] 接合点の読み取りError),
 
     #[error(transparent)]
     部品定義が成り立たない(#[from] 接合点エラー),
@@ -72,12 +72,12 @@ pub enum 部品の読み取りエラー {
 
 /// カタログを読み込むときの失敗。どのパスで破れたかを持つのは、並びのどこで止まったかが分からないと読み手が直す先を決められないためである。
 #[derive(Debug, Error)]
-pub enum 部品カタログの読み込みエラー {
+pub enum 部品カタログの読み込みError {
     #[error("{パス}の部品を読めない: {誤り}")]
     部品を読めない {
         パス: String,
         #[source]
-        誤り: 部品の読み取りエラー,
+        誤り: 部品の読み取りError,
     },
 
     #[error(transparent)]

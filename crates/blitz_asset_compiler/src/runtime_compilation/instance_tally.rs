@@ -35,7 +35,7 @@ impl 個体数の勘定 {
         Self { 合計, 個体を持つ対象数 }
     }
 
-    pub(super) fn 報告の行を作る(&self) -> String {
+    pub(super) fn to報告の行(&self) -> String {
         format!("個体数の合計={} 個体を持つ対象数={}", self.合計, self.個体を持つ対象数)
     }
 }

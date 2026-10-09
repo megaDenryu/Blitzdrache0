@@ -1,7 +1,7 @@
 //! 遠景メッシュの入力・算術・格納の失敗。
 
 #[derive(Debug, thiserror::Error)]
-pub enum 遠景コンパイルエラー {
+pub enum 遠景のコンパイルError {
     #[error("高さ格子ファイルを読めなかった: {0}")]
     高さ格子ファイル(#[from] crate::height_grid::高さ格子ファイルの読み込みエラー),
     #[error("高さ場の組み立てに失敗した: {0}")]

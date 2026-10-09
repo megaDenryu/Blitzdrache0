@@ -6,7 +6,7 @@
 use std::fmt;
 use std::process::ExitStatus;
 
-use blitz_asset_compiler::生成台帳エラー;
+use blitz_asset_compiler::生成台帳の読み書きError;
 use blitz_file::絶対ファイルパス;
 
 use super::検収の入口の定義::検収の入口;
@@ -22,7 +22,7 @@ pub(super) enum 描画の出力の照合のエラー {
     入口が失敗した { 入口: 検収の入口, 終了の状態: ExitStatus, ログ: 絶対ファイルパス },
     ログを書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     木を読めなかった { パス: String, 誤り: std::io::Error },
-    ファイルを畳めなかった(生成台帳エラー),
+    ファイルを畳めなかった(生成台帳の読み書きError),
     相対パスで表せない { パス: 絶対ファイルパス },
     比べられる出力が無い { 入口: 検収の入口 },
     表を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },

@@ -5,7 +5,7 @@
 
 use blitz_math::メートル;
 
-use super::error::遠景コンパイルエラー;
+use super::error::遠景のコンパイルError;
 
 pub(super) struct 隙間の集計 {
     最小隙間: メートル,
@@ -46,11 +46,11 @@ impl 隙間の集計 {
         self.正でない隙間数
     }
 
-    pub(super) fn 正でない隙間があれば失敗にする(&self) -> Result<(), 遠景コンパイルエラー> {
+    pub(super) fn 正でない隙間があれば失敗にする(&self) -> Result<(), 遠景のコンパイルError> {
         if self.正でない隙間数 == 0 {
             Ok(())
         } else {
-            Err(遠景コンパイルエラー::正でない隙間(self.正でない隙間数))
+            Err(遠景のコンパイルError::正でない隙間(self.正でない隙間数))
         }
     }
 }

@@ -67,6 +67,6 @@ impl リポジトリルート {
     }
 
     pub fn 建物外形カタログのファイル(&self) -> blitz_asset_compiler::建物外形カタログのファイル {
-        blitz_asset_compiler::建物外形カタログのファイル::リポジトリルートから生成する(self.ディレクトリ())
+        blitz_asset_compiler::建物外形カタログのファイル::fromリポジトリルート(self.ディレクトリ())
     }
 }

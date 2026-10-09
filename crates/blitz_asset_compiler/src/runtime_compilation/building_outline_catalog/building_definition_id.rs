@@ -9,7 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 pub struct 建物定義ID(String);
 
 impl 建物定義ID {
-    pub fn 生成する(文字列: impl Into<String>) -> Result<Self, String> {
+    pub fn try_new(文字列: impl Into<String>) -> Result<Self, String> {
         let 文字列 = 文字列.into();
         if 文字列.trim().is_empty() {
             return Err("建物定義IDが空である".to_string());
@@ -31,6 +31,6 @@ impl std::fmt::Display for 建物定義ID {
 impl<'de> Deserialize<'de> for 建物定義ID {
     fn deserialize<入力元: Deserializer<'de>>(入力元: 入力元) -> Result<Self, 入力元::Error> {
         let 文字列 = String::deserialize(入力元)?;
-        Self::生成する(文字列).map_err(serde::de::Error::custom)
+        Self::try_new(文字列).map_err(serde::de::Error::custom)
     }
 }

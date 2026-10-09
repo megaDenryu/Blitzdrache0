@@ -22,12 +22,12 @@ mod world;
 
 pub use building_outline_catalog::{
     エディターの生成物のパス, ベイ構造, 差し替えの候補, 建物の入口方向, 建物の外接箱, 建物外形カタログ, 建物外形カタログのファイル, 建物外形カタログの組み立て係, 建物外形カタログを置くリポジトリのパス, 建物外形カタログを置く出力の木のパス,
-    建物外形カタログエラー, 建物定義, 建物定義ID, 建物定義の用途, 建物定義の識別子一覧,
+    建物外形カタログの構築Error, 建物定義, 建物定義ID, 建物定義の用途, 建物定義の識別子一覧,
 };
 pub(crate) use building_outline_catalog::{建物定義の正本, 識別子から建物定義を参照する};
 pub use compilation::実行時アセットのコンパイル;
 pub use compilation_specification::{焼く世界の指定, 焼く世界の指定組み立て器};
-pub use error::実行時アセットのコンパイルエラー;
+pub use error::実行時アセットのコンパイルError;
 pub use vegetation_definition::植生定義ID;
 pub(crate) use vegetation_definition::{全植生定義, 植生の実体, 識別子から植生定義を参照する};
 /// 骨格方式の役割ごとの部品の識別子と部品の一覧。エディターチャンクの焼き込みが格子から手順を作るために使う。

@@ -5,19 +5,19 @@
 
 use blitz_math::メートル;
 
-use super::error::遠景コンパイルエラー;
+use super::error::遠景のコンパイルError;
 
 pub(super) struct セルごとの最大正偏差 {
     一覧: Vec<メートル>,
 }
 
 impl セルごとの最大正偏差 {
-    pub(super) fn 走査の並びから生成する(一覧: Vec<メートル>) -> Self {
+    pub(super) fn from走査の並び(一覧: Vec<メートル>) -> Self {
         Self { 一覧 }
     }
 
-    pub(super) fn セルの偏差(&self, 添字: usize) -> Result<メートル, 遠景コンパイルエラー> {
-        self.一覧.get(添字).copied().ok_or(遠景コンパイルエラー::格子添字表現不能)
+    pub(super) fn セルの偏差(&self, 添字: usize) -> Result<メートル, 遠景のコンパイルError> {
+        self.一覧.get(添字).copied().ok_or(遠景のコンパイルError::格子添字表現不能)
     }
 
     /// 走査の並びのままの写し。パーセンタイル値を採る側が`昇順に並べた標本列`へ渡して並べ替える。

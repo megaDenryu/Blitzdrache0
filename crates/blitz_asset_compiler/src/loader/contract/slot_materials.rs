@@ -23,7 +23,7 @@ impl<'文書> 材質スロットの参照<'文書> {
             検査する契約::静的シーン => 文書.meshes().take(1).collect(),
             検査する契約::群の原型 | 検査する契約::部品 => 文書.meshes().collect(),
         };
-        let 語彙 = 材質スロット語彙::メッシュ列から作る(&メッシュ一覧);
+        let 語彙 = 材質スロット語彙::fromメッシュ列(&メッシュ一覧);
         let mut 一覧: Vec<Self> = Vec::new();
         for プリミティブ in メッシュ一覧.iter().flat_map(gltf::Mesh::primitives) {
             let Some(番号) = 語彙.スロットを参照する(&プリミティブ).map(blitz_engine::材質スロットID::番号を返す) else {

@@ -19,7 +19,7 @@ impl super::ソースアセット書き出しコマンド {
             if 一覧.iter().any(|格子| 格子.建物定義ID.文字列() == 建物.建物定義ID.文字列()) {
                 continue;
             }
-            let 識別子 = blitz_asset_compiler::建物定義ID::生成する(建物.建物定義ID.文字列()).map_err(書き出しError::建物の格子を読めない)?;
+            let 識別子 = blitz_asset_compiler::建物定義ID::try_new(建物.建物定義ID.文字列()).map_err(書き出しError::建物の格子を読めない)?;
             if let Some(ソース) = self.建物の格子の台帳().格子ソースを識別子で引く(&識別子) {
                 一覧.push(ソース.clone());
             }

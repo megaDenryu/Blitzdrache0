@@ -3,7 +3,7 @@
 use blitz_math::{パーセンタイル順位, メートル, 昇順に並べた標本列, 順位から添字を選ぶ規則};
 
 use super::deviation::セルごとの最大正偏差;
-use super::error::遠景コンパイルエラー;
+use super::error::遠景のコンパイルError;
 use super::gap::隙間の集計;
 
 /// この統計が添字を選ぶ規則。寄せる前からこの規則であり、報告の値を動かさないために変えない。
@@ -22,7 +22,7 @@ pub struct 遠景の沈み統計 {
 }
 
 impl 遠景の沈み統計 {
-    pub(super) fn 求める(偏差: &セルごとの最大正偏差, 隙間: &隙間の集計, 安全幅: メートル) -> Result<Self, 遠景コンパイルエラー> {
+    pub(super) fn try_calc(偏差: &セルごとの最大正偏差, 隙間: &隙間の集計, 安全幅: メートル) -> Result<Self, 遠景のコンパイルError> {
         let mut 写し = 偏差.写し();
         let 標本列 = 昇順に並べた標本列::並べ替えて生成する(&mut 写し);
         let 最大偏差 = 標本列.最大().unwrap_or_else(|| メートル::生成する(0.0));
@@ -44,7 +44,7 @@ impl 遠景の沈み統計 {
     /// 注意: 文字列は数値の単位型を持てないため、統計の値をここで生の実数へ戻す。
     /// 文字列と桁数は検収との契約であり、勝手に変えると読み取りが黙って外れる。
     /// 参照: `xtask/src/game_fox_tour/map_generation_check/tally_line.rs`
-    pub fn 報告の行を作る(self) -> String {
+    pub fn to報告の行(self) -> String {
         format!(
             "遠景沈み 安全幅={:.3}m セル数={} 最大偏差={:.3}m 中央値={:.3}m p95={:.3}m p99={:.3}m 最小隙間={:.6}m 非正隙間={}",
             self.安全幅.値(),

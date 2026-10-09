@@ -5,14 +5,14 @@
 //! 同じ乱数の種から出る中身を変えうる値のことである。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`
 
-use super::error::生成台帳エラー;
+use super::error::生成台帳の読み書きError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(transparent)]
 pub struct 生成器の版(u32);
 
 impl 生成器の版 {
-    pub const fn 生成する(版番号: u32) -> Self {
+    pub const fn new(版番号: u32) -> Self {
         Self(版番号)
     }
 
@@ -24,8 +24,8 @@ impl 生成器の版 {
         blitz_engine::世界の生成器の版::生成する(self.0)
     }
 
-    pub(super) fn 十進の文字列から復元する(文字列: &str) -> Result<Self, 生成台帳エラー> {
-        文字列.parse::<u32>().map(Self).map_err(|_| 生成台帳エラー::未対応の版である(文字列.to_string()))
+    pub(super) fn try_from十進の文字列(文字列: &str) -> Result<Self, 生成台帳の読み書きError> {
+        文字列.parse::<u32>().map(Self).map_err(|_| 生成台帳の読み書きError::未対応の版である(文字列.to_string()))
     }
 }
 
@@ -37,4 +37,4 @@ impl 生成器の版 {
 /// (段6の順6。針葉樹はそのまま残るため、木は2種になる)。**版6はエディターチャンクが地表材質の重み格子を
 /// 素材として読むようになったため上げた**(統合の作戦の段E)。**版7はエディターチャンクが散布の個体を
 /// インスタンス群として焼くようになったため上げた**(統合の作戦の段F)。どれも同じ乱数の種から出るチャンクの中身が変わるためである。
-pub const 現在の生成器の版: 生成器の版 = 生成器の版::生成する(7);
+pub const 現在の生成器の版: 生成器の版 = 生成器の版::new(7);

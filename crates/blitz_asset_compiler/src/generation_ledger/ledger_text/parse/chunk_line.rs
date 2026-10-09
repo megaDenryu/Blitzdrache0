@@ -6,13 +6,13 @@ use std::collections::BTreeMap;
 use blitz_engine::チャンク座標;
 
 use super::super::super::content_hash::内容ハッシュ;
-use super::super::super::error::生成台帳エラー;
+use super::super::super::error::生成台帳の読み書きError;
 use super::super::チャンクの欄;
 
 /// 形式宣言と見出しが占める行数。チャンクの行の行番号はこの次から始まる。
 const 見出しが占める行数: usize = 5;
 
-pub(super) fn チャンクの行一覧を読む(行一覧: &[&str]) -> Result<BTreeMap<チャンク座標, 内容ハッシュ>, 生成台帳エラー> {
+pub(super) fn チャンクの行一覧を読む(行一覧: &[&str]) -> Result<BTreeMap<チャンク座標, 内容ハッシュ>, 生成台帳の読み書きError> {
     let mut 記録 = BTreeMap::new();
     for (添字, 行) in 行一覧.iter().enumerate() {
         if 行.trim().is_empty() {
@@ -24,9 +24,9 @@ pub(super) fn チャンクの行一覧を読む(行一覧: &[&str]) -> Result<BT
     Ok(記録)
 }
 
-fn 一行を読む(行番号: usize, 行: &str) -> Result<(チャンク座標, 内容ハッシュ), 生成台帳エラー> {
+fn 一行を読む(行番号: usize, 行: &str) -> Result<(チャンク座標, 内容ハッシュ), 生成台帳の読み書きError> {
     let 欄一覧: Vec<&str> = 行.split_whitespace().collect();
-    let 行不正 = || 生成台帳エラー::行を読めない { 行番号, 内容: 行.to_string() };
+    let 行不正 = || 生成台帳の読み書きError::行を読めない { 行番号, 内容: 行.to_string() };
     let [名前, 東の文字列, 南の文字列, ハッシュの文字列] = 欄一覧.as_slice() else {
         return Err(行不正());
     };
@@ -36,6 +36,6 @@ fn 一行を読む(行番号: usize, 行: &str) -> Result<(チャンク座標, �
     if *名前 != チャンクの欄 {
         return Err(行不正());
     }
-    let ハッシュ = 内容ハッシュ::十六進の文字列から復元する(ハッシュの文字列).ok_or_else(行不正)?;
+    let ハッシュ = 内容ハッシュ::from十六進の文字列(ハッシュの文字列).ok_or_else(行不正)?;
     Ok((チャンク座標::生成する(東, 南), ハッシュ))
 }

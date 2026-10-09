@@ -20,7 +20,7 @@ pub(crate) struct 焼き方の指定<'指定> {
 }
 
 impl 焼き方の指定<'_> {
-    pub(super) fn 文字列を作る(self) -> String {
+    pub(super) fn to文字列(self) -> String {
         format!(
             "世界={} 同居植生個体数={} テクスチャ格納の方式={:?} 遠景地形={} 散布={:?} 地表層={}",
             self.世界名,

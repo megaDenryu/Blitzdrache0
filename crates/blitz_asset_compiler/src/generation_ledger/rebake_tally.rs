@@ -14,7 +14,7 @@ pub struct 焼き直しの勘定 {
 }
 
 impl 焼き直しの勘定 {
-    pub fn 判定の一覧から数える(判定一覧: impl Iterator<Item = チャンクの焼き直し判定>) -> Self {
+    pub fn from判定の一覧(判定一覧: impl Iterator<Item = チャンクの焼き直し判定>) -> Self {
         let mut 勘定 = Self::default();
         for 判定 in 判定一覧 {
             match 判定 {
@@ -29,7 +29,7 @@ impl 焼き直しの勘定 {
         self.焼き直した本数
     }
 
-    pub fn 報告の行を作る(self) -> String {
+    pub fn to報告の行(self) -> String {
         format!("焼き直したチャンク数={} 据え置いたチャンク数={}", self.焼き直した本数, self.据え置いた本数)
     }
 }

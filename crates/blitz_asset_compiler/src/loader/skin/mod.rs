@@ -29,7 +29,7 @@ pub(super) fn スキンを取り出す(文書: &開いた文書, 対象メッシ
     let 親ノード添字表 = joint_order::親ノード添字表を作る(&文書.document);
     let 旧ジョイントノード一覧: Vec<gltf::Node<'_>> = スキン.joints().collect();
     let 旧グローバル一覧: Vec<usize> = 旧ジョイントノード一覧.iter().map(gltf::Node::index).collect();
-    let 並べ替え = joint_order::トポロジカル順を求める(&旧グローバル一覧, &親ノード添字表);
+    let 並べ替え = joint_order::calcトポロジカル順(&旧グローバル一覧, &親ノード添字表);
     let ジョイント数 = 旧グローバル一覧.len();
     let 逆バインド一覧 = inverse_bind::逆バインド行列一覧を読む(文書, &スキン, ジョイント数)?;
 

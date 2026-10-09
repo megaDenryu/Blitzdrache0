@@ -13,7 +13,7 @@ pub(super) struct ノードの親子関係の索引 {
 }
 
 impl ノードの親子関係の索引 {
-    pub(super) fn 文書から作る(文書: &gltf::Document) -> Self {
+    pub(super) fn from文書(文書: &gltf::Document) -> Self {
         let mut 親添字一覧 = vec![None; 文書.nodes().len()];
         for 親 in 文書.nodes() {
             for 子 in 親.children() {

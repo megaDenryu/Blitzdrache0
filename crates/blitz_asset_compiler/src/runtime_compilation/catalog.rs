@@ -7,7 +7,7 @@
 use blitz_engine::{アセットID, チャンク座標};
 use blitz_file::絶対ファイルパス;
 
-use super::chunk_ledger::台帳での扱い;
+use super::chunk_ledger::台帳での扱いKind;
 use super::compilation::実行時アセットのコンパイル;
 use super::compile_target::コンパイル対象;
 use crate::source_asset_paths::宣言したソース;
@@ -41,7 +41,7 @@ impl 実行時アセットのコンパイル {
             let id = アセットID::生成する(定義.名前).map_err(|誤り| 誤り.to_string())?;
             self.コンパイル時カタログ.登録する(id.clone(), ソースのファイル);
             if 定義.実行時へ焼く {
-                対象一覧.push(コンパイル対象::生成する(id, 原点チャンク, 定義.種別, &self.出力ルート, 台帳での扱い::毎回焼く).map_err(|誤り| 誤り.to_string())?);
+                対象一覧.push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, &self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|誤り| 誤り.to_string())?);
             }
         }
         Ok(対象一覧)

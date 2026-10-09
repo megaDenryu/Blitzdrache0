@@ -10,7 +10,7 @@ use axum::{
     http::StatusCode,
     response::{IntoResponse, Response},
 };
-use blitz_asset_compiler::実行時アセットのコンパイルエラー;
+use blitz_asset_compiler::実行時アセットのコンパイルError;
 use serde::{Deserialize, Serialize};
 
 use crate::{
@@ -65,10 +65,10 @@ fn ソースアセットの書き出しとベイクを実行する(状態: &サ�
     })
 }
 
-fn ベイク失敗を応答へ写す(誤り: 実行時アセットのコンパイルエラー) -> Box<Response> {
+fn ベイク失敗を応答へ写す(誤り: 実行時アセットのコンパイルError) -> Box<Response> {
     let 状態 = match 誤り {
-        実行時アセットのコンパイルエラー::ソース不正(_) => StatusCode::UNPROCESSABLE_ENTITY,
-        実行時アセットのコンパイルエラー::入出力(_) => StatusCode::INTERNAL_SERVER_ERROR,
+        実行時アセットのコンパイルError::ソース不正(_) => StatusCode::UNPROCESSABLE_ENTITY,
+        実行時アセットのコンパイルError::入出力(_) => StatusCode::INTERNAL_SERVER_ERROR,
     };
     Box::new(失敗応答を組み立てる(状態, "ベイクエラー", format!("ソースアセットは書き出したが、ベイクに失敗した: {誤り}")))
 }

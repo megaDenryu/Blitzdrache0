@@ -9,7 +9,7 @@ const 初期値: u64 = 0xcbf2_9ce4_8422_2325;
 /// FNV-1aの素数。
 const 素数: u64 = 0x0000_0100_0000_01b3;
 
-pub(super) fn 配置識別子から混合の種を作る(識別子: &str) -> u64 {
+pub(super) fn calc配置識別子の混合の種(識別子: &str) -> u64 {
     let mut 種 = 初期値;
     for バイト in 識別子.as_bytes() {
         種 ^= u64::from(*バイト);

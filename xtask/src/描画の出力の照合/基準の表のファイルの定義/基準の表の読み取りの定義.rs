@@ -65,7 +65,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
             let 破れ = || self.書式の破れ(行.行番号);
             if let Some(残り) = 行.文字列.strip_prefix(ファイルの行の見出し語) {
                 let (値, 相対パス) = 残り.split_once(' ').ok_or_else(破れ)?;
-                let 値 = 内容ハッシュ::十六進の文字列から復元する(値).ok_or_else(破れ)?;
+                let 値 = 内容ハッシュ::from十六進の文字列(値).ok_or_else(破れ)?;
                 let 相対パス = 出力の相対パス::表の文字列から復元する(相対パス).ok_or_else(破れ)?;
                 if ファイル.insert(相対パス, 値).is_some() {
                     return Err(破れ());

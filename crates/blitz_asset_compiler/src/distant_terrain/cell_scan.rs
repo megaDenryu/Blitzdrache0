@@ -10,26 +10,26 @@ use blitz_math::メートル;
 
 use super::cell_corner::セルの四隅;
 use super::deviation::セルごとの最大正偏差;
-use super::error::遠景コンパイルエラー;
+use super::error::遠景のコンパイルError;
 use super::gap::隙間の集計;
 use super::grid::遠景格子;
 use super::grid_measure::細分数;
 use super::sink::頂点ごとの沈み;
-use super::subdivision_point::細分点の表;
+use super::subdivision_point::細分点List;
 
 pub(super) struct 細分点の走査<'格子> {
     格子: &'格子 遠景格子,
-    細分点の表: 細分点の表,
+    細分点の表: 細分点List,
 }
 
 impl<'格子> 細分点の走査<'格子> {
-    pub(super) fn 生成する(格子: &'格子 遠景格子) -> Result<Self, 遠景コンパイルエラー> {
+    pub(super) fn try_new(格子: &'格子 遠景格子) -> Result<Self, 遠景のコンパイルError> {
         Ok(Self {
-            格子, 細分点の表: 細分点の表::生成する()?
+            格子, 細分点の表: 細分点List::try_new()?
         })
     }
 
-    pub(super) fn セルごとの最大正偏差を求める(&self) -> Result<セルごとの最大正偏差, 遠景コンパイルエラー> {
+    pub(super) fn calcセルごとの最大正偏差(&self) -> Result<セルごとの最大正偏差, 遠景のコンパイルError> {
         let mut 一覧 = Vec::new();
         for 南 in 0..self.格子.南セル数 {
             for 東 in 0..self.格子.東セル数 {
@@ -37,10 +37,10 @@ impl<'格子> 細分点の走査<'格子> {
                 一覧.push(self.セルの最大正偏差を測る(&四隅, 東, 南)?);
             }
         }
-        Ok(セルごとの最大正偏差::走査の並びから生成する(一覧))
+        Ok(セルごとの最大正偏差::from走査の並び(一覧))
     }
 
-    pub(super) fn 沈めた面と詳細面の隙間を調べる(&self, 沈み: &頂点ごとの沈み) -> Result<隙間の集計, 遠景コンパイルエラー> {
+    pub(super) fn 沈めた面と詳細面の隙間を調べる(&self, 沈み: &頂点ごとの沈み) -> Result<隙間の集計, 遠景のコンパイルError> {
         let mut 集計 = 隙間の集計::標本を数える前の集計();
         for 南 in 0..self.格子.南セル数 {
             for 東 in 0..self.格子.東セル数 {
@@ -51,7 +51,7 @@ impl<'格子> 細分点の走査<'格子> {
         Ok(集計)
     }
 
-    fn セルの最大正偏差を測る(&self, 四隅: &セルの四隅, 東: u32, 南: u32) -> Result<メートル, 遠景コンパイルエラー> {
+    fn セルの最大正偏差を測る(&self, 四隅: &セルの四隅, 東: u32, 南: u32) -> Result<メートル, 遠景のコンパイルError> {
         let mut 最大 = メートル::生成する(0.0);
         for 南点 in self.細分点の表.一覧() {
             let 詳細の行 = self.格子.セルの細かい高さの行(東, 南 * 細分数 + 南点.番号)?;
@@ -66,7 +66,7 @@ impl<'格子> 細分点の走査<'格子> {
         Ok(最大)
     }
 
-    fn セルの隙間を測る(&self, 四隅: &セルの四隅, 東: u32, 南: u32) -> Result<隙間の集計, 遠景コンパイルエラー> {
+    fn セルの隙間を測る(&self, 四隅: &セルの四隅, 東: u32, 南: u32) -> Result<隙間の集計, 遠景のコンパイルError> {
         let mut 集計 = 隙間の集計::標本を数える前の集計();
         for 南点 in self.細分点の表.一覧() {
             let 詳細の行 = self.格子.セルの細かい高さの行(東, 南 * 細分数 + 南点.番号)?;

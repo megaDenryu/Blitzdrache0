@@ -27,7 +27,7 @@ fn main() {
         eprintln!("[part_catalog] 使い方: part_catalog <部品のglbまたはgltfのパス> ...");
         std::process::exit(2);
     }
-    match 部品カタログの読み込み係::ファイルの並びから生成する(&ファイル一覧).組み上げる() {
+    match 部品カタログの読み込み係::fromファイルの並び(&ファイル一覧).組み上げる() {
         Ok(カタログ) => {
             print!("{}", カタログの報告::カタログから作る(&カタログ));
             println!("判定: 組み上げ成功");

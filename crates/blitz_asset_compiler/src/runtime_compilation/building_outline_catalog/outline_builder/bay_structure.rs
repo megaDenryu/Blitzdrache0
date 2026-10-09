@@ -10,16 +10,16 @@ use blitz_assembly::{部品ID, 部品ごとの配置表};
 
 use super::super::catalog::ベイ構造;
 use super::super::definition_material::建物定義の材料;
-use super::super::error::建物外形カタログエラー;
+use super::super::error::建物外形カタログの構築Error;
 
 /// 単精度の丸めで同じ位置がわずかにずれるため、この幅までは同じ列とみなす。升目の間隔(2メートル級)に対して
 /// 3桁小さく、別の列を同じ列と数え違えることはない。
 const 同じ列とみなす許容メートル: f32 = 0.001;
 
-pub(super) fn 据えた骨格からベイ構造を導く(材料: &建物定義の材料, 配置表: &部品ごとの配置表, 骨格の識別子: &部品ID) -> Result<ベイ構造, 建物外形カタログエラー> {
+pub(super) fn calc据えた骨格のベイ構造(材料: &建物定義の材料, 配置表: &部品ごとの配置表, 骨格の識別子: &部品ID) -> Result<ベイ構造, 建物外形カタログの構築Error> {
     let 骨格の位置一覧: Vec<[f32; 3]> = 配置表.据えた順().iter().filter(|据えた| 据えた.識別子() == 骨格の識別子).map(|据えた| 据えた.配置().平行移動()).collect();
     if 骨格の位置一覧.is_empty() {
-        return Err(建物外形カタログエラー::骨格が1件も据わらない {
+        return Err(建物外形カタログの構築Error::骨格が1件も据わらない {
             建物定義: 材料.識別子の文字列().to_string()
         });
     }

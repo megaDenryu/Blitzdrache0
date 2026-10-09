@@ -29,7 +29,7 @@ pub enum 建物の格子の保存Error {
     格子を解けない(#[from] blitz_asset_compiler::建物の格子のソースエラー),
 
     #[error("建物外形カタログを組み直せない: {0}")]
-    カタログを組み直せない(#[from] blitz_asset_compiler::建物外形カタログエラー),
+    カタログを組み直せない(#[from] blitz_asset_compiler::建物外形カタログの構築Error),
 
     #[error("組み直した建物外形カタログを読み戻せない: {0}")]
     カタログを読み戻せない(#[from] crate::resource::建物外形カタログ読み込みエラー),
@@ -66,9 +66,9 @@ fn 格子の破れの状態と種別(原因: &blitz_asset_compiler::建物の格
 }
 
 /// 部品のソースがリポジトリに無いときは、どんな格子を送っても組み立てが通らない。送り手の破れではない。
-fn カタログの破れの状態と種別(原因: &blitz_asset_compiler::建物外形カタログエラー) -> (StatusCode, &'static str) {
+fn カタログの破れの状態と種別(原因: &blitz_asset_compiler::建物外形カタログの構築Error) -> (StatusCode, &'static str) {
     match 原因 {
-        blitz_asset_compiler::建物外形カタログエラー::部品ソースが無い { .. } | blitz_asset_compiler::建物外形カタログエラー::ファイルを書き込めない { .. } => {
+        blitz_asset_compiler::建物外形カタログの構築Error::部品ソースが無い { .. } | blitz_asset_compiler::建物外形カタログの構築Error::ファイルを書き込めない { .. } => {
             (StatusCode::INTERNAL_SERVER_ERROR, "部品の置き場エラー")
         }
         _ => (StatusCode::UNPROCESSABLE_ENTITY, "カタログ組み立てエラー"),

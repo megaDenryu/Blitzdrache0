@@ -19,7 +19,7 @@ pub(crate) struct 原型の識別 {
 
 impl 原型の識別 {
     /// 宣言の表が`const`のまま1行で書けるように`const fn`にする。
-    pub(crate) const fn 生成する(安定id: &'static str, ソース: 宣言したソース) -> Self {
+    pub(crate) const fn new(安定id: &'static str, ソース: 宣言したソース) -> Self {
         Self { 安定id, ソース }
     }
 

@@ -17,7 +17,7 @@ pub struct 入力契約を検査するglTFのファイル {
 }
 
 impl 入力契約を検査するglTFのファイル {
-    pub fn 生成する(ファイル: &絶対ファイルパス) -> Self {
+    pub fn new(ファイル: &絶対ファイルパス) -> Self {
         Self { ファイル: ファイル.clone() }
     }
 

@@ -25,7 +25,7 @@ pub(super) struct 材質スロットの解決結果 {
 }
 
 impl 材質スロット語彙 {
-    pub(super) fn メッシュ列から作る(メッシュ列: &[gltf::Mesh<'_>]) -> Self {
+    pub(super) fn fromメッシュ列(メッシュ列: &[gltf::Mesh<'_>]) -> Self {
         let mut 番号一覧: Vec<Option<usize>> = Vec::new();
         for メッシュ in メッシュ列 {
             for プリミティブ in メッシュ.primitives() {
@@ -51,7 +51,7 @@ pub(super) fn 解決する<'文書>(
     文書: &開いた文書, メッシュ列: impl Iterator<Item = gltf::Mesh<'文書>>, 格納の方式: テクスチャ格納の方式
 ) -> Result<材質スロットの解決結果, アセットコンパイルエラー> {
     let メッシュ一覧: Vec<gltf::Mesh<'文書>> = メッシュ列.collect();
-    let 語彙 = 材質スロット語彙::メッシュ列から作る(&メッシュ一覧);
+    let 語彙 = 材質スロット語彙::fromメッシュ列(&メッシュ一覧);
     let mut 割当一覧: Vec<材質スロット割当> = Vec::new();
     let mut 参照ファイル一覧 = Vec::new();
     for メッシュ in &メッシュ一覧 {

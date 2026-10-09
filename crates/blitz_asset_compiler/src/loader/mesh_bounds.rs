@@ -7,7 +7,7 @@
 //! 原点からのずれをこの型のメソッドで答えるのは、成分の足し引きが「原点が接地面の中央に在るか」という1つの問いの内訳であり、
 //! 呼び出し側が組み立て直すと軸の取り違えが型を通ってしまうためである。
 
-use super::mesh_bounds_reason::境界箱を読めない理由;
+use super::mesh_bounds_reason::境界箱の読み取りError;
 pub(crate) struct メッシュの境界箱 {
     最小: [f32; 3],
     最大: [f32; 3],
@@ -15,7 +15,7 @@ pub(crate) struct メッシュの境界箱 {
 
 impl メッシュの境界箱 {
     /// メッシュの全プリミティブの箱を合わせた1つの箱を読む。
-    pub(crate) fn メッシュのアクセサの宣言から読む(メッシュ: &gltf::Mesh<'_>) -> Result<Self, 境界箱を読めない理由> {
+    pub(crate) fn メッシュのアクセサの宣言から読む(メッシュ: &gltf::Mesh<'_>) -> Result<Self, 境界箱の読み取りError> {
         let mut 合わせた箱: Option<Self> = None;
         for プリミティブ in メッシュ.primitives() {
             let 箱 = Self::プリミティブのアクセサの宣言から読む(&プリミティブ)?;
@@ -24,7 +24,7 @@ impl メッシュの境界箱 {
                 None => 箱,
             });
         }
-        合わせた箱.ok_or(境界箱を読めない理由::プリミティブが1つも無い)
+        合わせた箱.ok_or(境界箱の読み取りError::プリミティブが1つも無い)
     }
 
     pub(crate) fn 最小の成分(&self) -> [f32; 3] {
@@ -77,8 +77,8 @@ impl メッシュの境界箱 {
         Self { 最小, 最大 }
     }
 
-    fn プリミティブのアクセサの宣言から読む(プリミティブ: &gltf::Primitive<'_>) -> Result<Self, 境界箱を読めない理由> {
-        let 位置アクセサ = プリミティブ.get(&gltf::Semantic::Positions).ok_or(境界箱を読めない理由::頂点位置の属性が無い)?;
+    fn プリミティブのアクセサの宣言から読む(プリミティブ: &gltf::Primitive<'_>) -> Result<Self, 境界箱の読み取りError> {
+        let 位置アクセサ = プリミティブ.get(&gltf::Semantic::Positions).ok_or(境界箱の読み取りError::頂点位置の属性が無い)?;
         Ok(Self {
             最小: 宣言を3つの小数として読む(位置アクセサ.min())?,
             最大: 宣言を3つの小数として読む(位置アクセサ.max())?,
@@ -86,7 +86,7 @@ impl メッシュの境界箱 {
     }
 }
 
-fn 宣言を3つの小数として読む(宣言: Option<gltf::json::Value>) -> Result<[f32; 3], 境界箱を読めない理由> {
-    let 値 = 宣言.ok_or(境界箱を読めない理由::頂点位置の最小か最大の宣言が無い)?;
-    gltf::json::deserialize::from_value(値).map_err(|_誤り| 境界箱を読めない理由::頂点位置の最小か最大を3つの小数として読めない)
+fn 宣言を3つの小数として読む(宣言: Option<gltf::json::Value>) -> Result<[f32; 3], 境界箱の読み取りError> {
+    let 値 = 宣言.ok_or(境界箱の読み取りError::頂点位置の最小か最大の宣言が無い)?;
+    gltf::json::deserialize::from_value(値).map_err(|_誤り| 境界箱の読み取りError::頂点位置の最小か最大を3つの小数として読めない)
 }

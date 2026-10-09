@@ -12,9 +12,9 @@ use super::super::source_kind::原型と置き方の宣言;
 use super::prop_group_declaration::密度で散らす;
 
 /// 散らす岩2種と木1種の原型。実行時形式は焼かず、散布する地面のチャンクが素材として読むだけである。
-pub(super) const 小岩: 原型の識別 = 原型の識別::生成する("fox_tour_rock", 宣言したソース::小物(小物のソース::小石));
-pub(super) const 大岩: 原型の識別 = 原型の識別::生成する("fox_tour_boulder", 宣言したソース::小物(小物のソース::岩));
-pub(super) const 針葉樹: 原型の識別 = 原型の識別::生成する("fox_tour_conifer", 宣言したソース::小物(小物のソース::針葉樹));
+pub(super) const 小岩: 原型の識別 = 原型の識別::new("fox_tour_rock", 宣言したソース::小物(小物のソース::小石));
+pub(super) const 大岩: 原型の識別 = 原型の識別::new("fox_tour_boulder", 宣言したソース::小物(小物のソース::岩));
+pub(super) const 針葉樹: 原型の識別 = 原型の識別::new("fox_tour_conifer", 宣言したソース::小物(小物のソース::針葉樹));
 
 /// 木と岩を分ける傾き。部品で組んだ木の宣言も同じ値を読むため、この表が1つだけ持つ。
 /// 元の説明: この値より緩い面には木だけが、急な面には岩だけが立つ。1つの値で分けるのは、

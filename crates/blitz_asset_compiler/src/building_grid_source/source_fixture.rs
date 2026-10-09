@@ -33,7 +33,7 @@ pub(crate) fn 道具が作る初期の格子(識別子の文字列: &str) -> 建
 }
 
 pub(crate) fn 識別子を作る(文字列: &str) -> 建物定義ID {
-    match 建物定義ID::生成する(文字列) {
+    match 建物定義ID::try_new(文字列) {
         Ok(識別子) => 識別子,
         Err(原因) => panic!("試験の建物定義IDが空である: {原因}"),
     }

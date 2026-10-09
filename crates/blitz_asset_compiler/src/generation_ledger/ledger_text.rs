@@ -14,7 +14,7 @@ use std::collections::BTreeMap;
 use blitz_engine::チャンク座標;
 
 use super::content_hash::内容ハッシュ;
-use super::error::生成台帳エラー;
+use super::error::生成台帳の読み書きError;
 use super::heading::生成台帳の見出し;
 
 pub(super) const 形式名: &str = "blitz_generation_ledger";
@@ -41,11 +41,11 @@ impl 生成台帳の本文 {
     }
 
     /// ファイルから読んだ文字列を本文として受け取る。形式の検査は`解析する`が行うため、ここでは形を問わない。
-    pub(super) fn 読み取った文字列から作る(文字列: String) -> Self {
+    pub(super) fn from読み取った文字列(文字列: String) -> Self {
         Self(文字列)
     }
 
-    pub(super) fn 解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳エラー> {
+    pub(super) fn 解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {
         parse::台帳のテキストを解析する(&self.0)
     }
 

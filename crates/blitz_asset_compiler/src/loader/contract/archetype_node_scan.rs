@@ -10,7 +10,7 @@ use super::target::対象位置;
 impl 開いた文書の契約検査<'_> {
     pub(super) fn 段ごとのノードを検査する(&mut self) {
         self.ノードの数が段の数と一致することを検査する();
-        let 索引 = ノードの親子関係の索引::文書から作る(self.文書の全体());
+        let 索引 = ノードの親子関係の索引::from文書(self.文書の全体());
         let 段を参照するノード一覧: Vec<gltf::Node<'_>> = self.文書の全体().nodes().filter(|ノード| ノード.mesh().is_some()).collect();
         for ノード in &段を参照するノード一覧 {
             self.段に効く変換を検査する(&索引, ノード);

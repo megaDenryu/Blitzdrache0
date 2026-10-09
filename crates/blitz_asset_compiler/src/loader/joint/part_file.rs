@@ -11,7 +11,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::super::document;
 use super::super::mesh_bounds::メッシュの境界箱;
-use super::error::部品の読み取りエラー;
+use super::error::部品の読み取りError;
 use super::部品の接合点の読み取り;
 
 pub struct 部品のglTFのファイル {
@@ -19,36 +19,36 @@ pub struct 部品のglTFのファイル {
 }
 
 impl 部品のglTFのファイル {
-    pub fn 生成する(ファイル: &絶対ファイルパス) -> Self {
+    pub fn new(ファイル: &絶対ファイルパス) -> Self {
         Self { ファイル: ファイル.clone() }
     }
 
     /// 拡張子を落としたファイル名を部品IDにする。宣言表を持たずにカタログを組めるようにするためであり、
     /// 名前がそのまま識別子になることは`part-catalog`の報告の読み手にも分かる。
-    pub fn 部品idを作る(&self) -> Result<部品ID, 部品の読み取りエラー> {
+    pub fn try_to部品id(&self) -> Result<部品ID, 部品の読み取りError> {
         let 幹 = self
             .ファイル
             .外部の道具へ渡すパス()
             .file_stem()
             .and_then(|幹| 幹.to_str())
-            .ok_or_else(|| 部品の読み取りエラー::ファイル名から部品IDを作れない { パス: self.ファイル.to_string() })?;
+            .ok_or_else(|| 部品の読み取りError::ファイル名から部品IDを作れない { パス: self.ファイル.to_string() })?;
         Ok(部品ID::生成する(幹)?)
     }
 
     /// 1件でも読めない接合点があれば型付きエラーで返す。カタログを組む側が半端な接合点の列を受け取ると、
     /// 対の相手の検査が「読めなかった宣言のぶんだけ相手が足りない」という別の破れに化ける。
-    pub fn 部品定義を読み取る(&self) -> Result<部品定義, 部品の読み取りエラー> {
-        let 文書 = document::文書を開く(&self.ファイル).map_err(|誤り| 部品の読み取りエラー::ファイルを開けない(誤り.to_string()))?;
+    pub fn 部品定義を読み取る(&self) -> Result<部品定義, 部品の読み取りError> {
+        let 文書 = document::文書を開く(&self.ファイル).map_err(|誤り| 部品の読み取りError::ファイルを開けない(誤り.to_string()))?;
         let 読み取り = 部品の接合点の読み取り::先頭メッシュのノードから読み取る(&文書.document)?;
         Ok(部品定義::生成する(読み取り.全件の接合点()?)?)
     }
 
     /// 部品が占める軸平行の箱を、アクセサが宣言する頂点位置の最小と最大から読む。バッファ実体は読まない。
     /// 配置の計算には要らず、組み上げた部品が親と接しているかを見る検証だけが使う。
-    pub fn 境界箱を読み取る(&self) -> Result<部品の境界箱, 部品の読み取りエラー> {
-        let 文書 = document::文書を開く(&self.ファイル).map_err(|誤り| 部品の読み取りエラー::ファイルを開けない(誤り.to_string()))?;
-        let メッシュ = 文書.document.meshes().next().ok_or(部品の読み取りエラー::メッシュが1つも無い)?;
-        let 箱 = メッシュの境界箱::メッシュのアクセサの宣言から読む(&メッシュ).map_err(|_理由| 部品の読み取りエラー::境界箱を読めない)?;
+    pub fn 境界箱を読み取る(&self) -> Result<部品の境界箱, 部品の読み取りError> {
+        let 文書 = document::文書を開く(&self.ファイル).map_err(|誤り| 部品の読み取りError::ファイルを開けない(誤り.to_string()))?;
+        let メッシュ = 文書.document.meshes().next().ok_or(部品の読み取りError::メッシュが1つも無い)?;
+        let 箱 = メッシュの境界箱::メッシュのアクセサの宣言から読む(&メッシュ).map_err(|_理由| 部品の読み取りError::境界箱を読めない)?;
         Ok(部品の境界箱::最小と最大から生成する(箱.最小の成分(), 箱.最大の成分())?)
     }
 }

@@ -8,7 +8,7 @@ pub struct 生成台帳の読み込み結果 {
 }
 
 impl 生成台帳の読み込み結果 {
-    pub(super) fn 生成する(台帳: 生成台帳, 種または生成器の版が変わった: bool) -> Self {
+    pub(super) fn new(台帳: 生成台帳, 種または生成器の版が変わった: bool) -> Self {
         Self {
             台帳, 種または生成器の版が変わった
         }
@@ -18,7 +18,7 @@ impl 生成台帳の読み込み結果 {
         self.種または生成器の版が変わった
     }
 
-    pub fn 台帳を受け取る(self) -> 生成台帳 {
+    pub fn into台帳(self) -> 生成台帳 {
         self.台帳
     }
 }

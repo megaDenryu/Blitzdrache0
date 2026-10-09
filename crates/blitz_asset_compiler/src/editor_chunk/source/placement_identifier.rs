@@ -13,7 +13,7 @@ pub(crate) struct 配置識別子(String);
 
 /// 配置識別子の生成が拒む理由。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub(crate) enum 配置識別子のエラー {
+pub(crate) enum 配置識別子の生成Error {
     /// 文字列が空白だけであり、前後の空白を落とすと何も残らない。
     #[error("配置識別子が空白だけであり、前後の空白を落とすと空になる")]
     正準化すると空になる,
@@ -21,10 +21,10 @@ pub(crate) enum 配置識別子のエラー {
 
 impl 配置識別子 {
     /// 前後の空白を落とした文字列だけを持つ。落とした結果が空なら型付きエラーで拒む。
-    pub(crate) fn 文字列を正準化して生成する(文字列: &str) -> Result<Self, 配置識別子のエラー> {
+    pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 配置識別子の生成Error> {
         let 正準の文字列 = 文字列.trim();
         if 正準の文字列.is_empty() {
-            return Err(配置識別子のエラー::正準化すると空になる);
+            return Err(配置識別子の生成Error::正準化すると空になる);
         }
         Ok(Self(正準の文字列.to_string()))
     }
@@ -44,6 +44,6 @@ impl std::fmt::Display for 配置識別子 {
 impl<'de> Deserialize<'de> for 配置識別子 {
     fn deserialize<入力元: Deserializer<'de>>(入力元: 入力元) -> Result<Self, 入力元::Error> {
         let 文字列 = String::deserialize(入力元)?;
-        Self::文字列を正準化して生成する(&文字列).map_err(serde::de::Error::custom)
+        Self::try_from文字列(&文字列).map_err(serde::de::Error::custom)
     }
 }

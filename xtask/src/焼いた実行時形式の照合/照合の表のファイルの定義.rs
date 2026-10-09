@@ -34,7 +34,7 @@ impl 照合の表のファイル {
     pub(super) fn 書く(&self, 表: &ファイルごとの内容ハッシュMap) -> Result<(), 焼いた実行時形式の照合Error> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (相対パス, 値) in 表.項目を並べる() {
-            本文.push_str(&format!("{} {相対パス}\n", 値.十六進の文字列を作る()));
+            本文.push_str(&format!("{} {相対パス}\n", 値.to十六進の文字列()));
         }
         self.0.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.to表を書けなかったError(誤り))
     }
@@ -49,7 +49,7 @@ impl 照合の表のファイル {
         let mut 項目の並び = Vec::new();
         for (位置, 行) in 行の並び {
             let (値, 相対パス) = 行.split_once(' ').ok_or_else(|| self.to表の書式違反のError(位置 + 1))?;
-            let 値 = 内容ハッシュ::十六進の文字列から復元する(値).ok_or_else(|| self.to表の書式違反のError(位置 + 1))?;
+            let 値 = 内容ハッシュ::from十六進の文字列(値).ok_or_else(|| self.to表の書式違反のError(位置 + 1))?;
             let 相対パス = 相対ファイルパス::斜線で区切った表記から確かめて作る(相対パス).map_err(|_| self.to表の書式違反のError(位置 + 1))?;
             項目の並び.push((相対パス, 値));
         }

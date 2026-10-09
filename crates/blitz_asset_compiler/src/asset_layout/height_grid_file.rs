@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_file::絶対ファイルパス;
 
 use super::error::アセット配置エラー;
-use crate::generation_ledger::{内容ハッシュ, 生成台帳エラー};
+use crate::generation_ledger::{内容ハッシュ, 生成台帳の読み書きError};
 use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みエラー};
 use blitz_terrain_bake::高さ格子;
 
@@ -27,8 +27,8 @@ impl 高さ格子のファイル {
     }
 
     /// 前提: 内容ハッシュはファイルを区切って読むため、標準ライブラリへ渡す生のパスを受け取る。
-    pub fn 内容ハッシュを求める(&self) -> Result<Option<内容ハッシュ>, 生成台帳エラー> {
-        内容ハッシュ::ファイルがあれば中身から求める(self.0.外部の道具へ渡すパス())
+    pub fn 内容ハッシュを求める(&self) -> Result<Option<内容ハッシュ>, 生成台帳の読み書きError> {
+        内容ハッシュ::try_from存在するファイルの中身(self.0.外部の道具へ渡すパス())
     }
 
     pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みエラー> {

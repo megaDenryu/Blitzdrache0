@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 生成台帳エラー {
+pub enum 生成台帳の読み書きError {
     #[error("{}を読めない: {事由}", パス.display())]
     ファイルの読み取りに失敗した { パス: PathBuf, 事由: String },
     #[error("{ファイル}へ書き出せない: {事由}")]

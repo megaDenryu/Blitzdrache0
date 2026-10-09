@@ -8,7 +8,7 @@
 use std::io::Read;
 use std::path::Path;
 
-use super::error::生成台帳エラー;
+use super::error::生成台帳の読み書きError;
 
 const 畳み込みの開始値: u64 = 0xcbf2_9ce4_8422_2325;
 const 畳み込みに掛ける値: u64 = 0x0000_0100_0000_01b3;
@@ -21,13 +21,13 @@ const 読み取りの一区切りのバイト数: usize = 1 << 20;
 pub struct 内容ハッシュ(u64);
 
 impl 内容ハッシュ {
-    pub fn バイト列から求める(バイト列: &[u8]) -> Self {
+    pub fn fromバイト列(バイト列: &[u8]) -> Self {
         Self(畳み込む(畳み込みの開始値, バイト列.iter().copied()))
     }
 
     /// ファイルの中身を先頭から一区切りずつ読んで畳む。読んだ区切りは次の区切りで捨てるため、
     /// 保持するメモリはファイルの大きさに依らず一定である。
-    pub fn ファイルの中身から求める(パス: &Path) -> Result<Self, 生成台帳エラー> {
+    pub fn try_fromファイルの中身(パス: &Path) -> Result<Self, 生成台帳の読み書きError> {
         let mut ファイル = std::fs::File::open(パス).map_err(|誤り| 読み取り失敗(パス, &誤り))?;
         let mut 区切り = vec![0_u8; 読み取りの一区切りのバイト数];
         let mut 畳んだ値 = 畳み込みの開始値;
@@ -42,19 +42,19 @@ impl 内容ハッシュ {
 
     /// ファイルがまだ無いときは値なしを返す。「無い」と「中身がたまたまこの値」を取り違えないために、
     /// 特別な数値でなく値なしで表す。
-    pub fn ファイルがあれば中身から求める(パス: &Path) -> Result<Option<Self>, 生成台帳エラー> {
+    pub fn try_from存在するファイルの中身(パス: &Path) -> Result<Option<Self>, 生成台帳の読み書きError> {
         if !パス.is_file() {
             return Ok(None);
         }
-        Self::ファイルの中身から求める(パス).map(Some)
+        Self::try_fromファイルの中身(パス).map(Some)
     }
 
     /// 台帳のテキストへ書くときの文字列。桁を16に固定するのは、行の見た目が値によって揺れないためである。
-    pub fn 十六進の文字列を作る(self) -> String {
+    pub fn to十六進の文字列(self) -> String {
         format!("{:016x}", self.0)
     }
 
-    pub fn 十六進の文字列から復元する(文字列: &str) -> Option<Self> {
+    pub fn from十六進の文字列(文字列: &str) -> Option<Self> {
         u64::from_str_radix(文字列, 16).ok().map(Self)
     }
 }
@@ -68,8 +68,8 @@ fn 畳み込む(開始値: u64, バイト列: impl Iterator<Item = u8>) -> u64 {
     畳んだ値
 }
 
-fn 読み取り失敗(パス: &Path, 誤り: &std::io::Error) -> 生成台帳エラー {
-    生成台帳エラー::ファイルの読み取りに失敗した {
+fn 読み取り失敗(パス: &Path, 誤り: &std::io::Error) -> 生成台帳の読み書きError {
+    生成台帳の読み書きError::ファイルの読み取りに失敗した {
         パス: パス.to_path_buf(),
         事由: 誤り.to_string(),
     }

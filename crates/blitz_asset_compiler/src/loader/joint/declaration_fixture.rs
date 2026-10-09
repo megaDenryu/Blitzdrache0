@@ -9,7 +9,7 @@
 use blitz_assembly::接合点;
 use serde_json::{Value, json};
 
-use super::error::接合点読み取りエラー;
+use super::error::接合点の読み取りError;
 use super::宣言1件を読み取る;
 use super::接合点の読み取りの成否;
 
@@ -32,7 +32,7 @@ pub(super) fn 読めた接合点を得る(宣言: Value) -> 接合点 {
     }
 }
 
-pub(super) fn 読み取りの誤りを得る(宣言: Value) -> 接合点読み取りエラー {
+pub(super) fn 読み取りの誤りを得る(宣言: Value) -> 接合点の読み取りError {
     match 宣言1件を読み取る(0, 宣言) {
         接合点の読み取りの成否::読めた(_) => panic!("拒むはずの宣言が読めてしまった"),
         接合点の読み取りの成否::読めなかった { 誤り, .. } => 誤り,
