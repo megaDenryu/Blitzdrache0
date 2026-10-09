@@ -49,7 +49,7 @@ impl 検収画像 {
         self.幅 * self.高さ
     }
     pub(super) fn 画像の幅(&self) -> 画像の幅 {
-        画像の幅::生成する(self.幅)
+        画像の幅::new(self.幅)
     }
     pub(super) fn 色画素(&self, 添字: usize) -> &[u8] {
         &self.色[添字 * 4..添字 * 4 + 4]

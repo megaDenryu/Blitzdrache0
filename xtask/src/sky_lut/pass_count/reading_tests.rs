@@ -6,7 +6,7 @@
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sky_lut_pass_count");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("sky_lut_pass_count");
 const 標本: &str = "大気のベイク済み画像生成パス数 数えたフレーム数=4 総数=3 列の長さ=4 列=3,0,0,0\n";
 
 fn from標準出力(標準出力: &str) -> 終了時報告 {

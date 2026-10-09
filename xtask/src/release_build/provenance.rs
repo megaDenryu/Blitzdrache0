@@ -53,8 +53,8 @@ impl 構築の由来 {
         let 未追跡の出力 = capture::gitの出力("ls-files", &["--others", "--exclude-standard"]);
         Self {
             基準コミット: capture::gitの出力("rev-parse", &["--short", "HEAD"]).unwrap_or_else(|| "読めない".to_string()),
-            追跡済みの変更: 差分の有無::gitの出力から決める(capture::gitの出力("status", &["--porcelain", "--untracked-files=no"])),
-            未追跡のファイル: 差分の有無::gitの出力から決める(未追跡の出力.clone()),
+            追跡済みの変更: 差分の有無::from_gitの出力(capture::gitの出力("status", &["--porcelain", "--untracked-files=no"])),
+            未追跡のファイル: 差分の有無::from_gitの出力(未追跡の出力.clone()),
             未追跡のパス一覧: capture::行ごとのパス(未追跡の出力.as_ref()),
             実行ファイルの更新時刻: 更新時刻,
             実行ファイルのバイト数: バイト数,
@@ -62,7 +62,7 @@ impl 構築の由来 {
     }
 
     /// ログとtsvへ同じ文字列で残す1行。どの基準から作ったバイナリで測ったかの確認がこの行だけで閉じる。
-    pub fn 一行にする(&self) -> String {
+    pub fn to一行(&self) -> String {
         format!(
             "基準コミット={} 追跡済みの変更={} 未追跡={} 実行ファイルの更新時刻={} バイト数={}",
             self.基準コミット,
@@ -76,7 +76,7 @@ impl 構築の由来 {
     /// 成果物の先頭とログへ残す注記の並び。1行目が由来そのもので、未追跡が在れば2行目以降がそのパスである。
     /// パスを1行1件にするのは、名前に空白を含むファイルでも区切りが曖昧にならないためである。
     pub fn 注記一覧(&self) -> Vec<String> {
-        let mut 一覧 = vec![format!("計測に使ったバイナリ {}", self.一行にする())];
+        let mut 一覧 = vec![format!("計測に使ったバイナリ {}", self.to一行())];
         for パス in &self.未追跡のパス一覧 {
             一覧.push(format!("未追跡ファイル {パス}"));
         }

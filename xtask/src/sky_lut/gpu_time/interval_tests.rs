@@ -6,7 +6,7 @@
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sky_lut_gpu_time");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("sky_lut_gpu_time");
 const 標本: &str = "パス別GPU時間(移動平均、60フレーム窓):\n  透過率生成: 0.1000 ms\n  多重散乱生成: 0.2000 ms\n  スカイビュー生成: 0.3000 ms\n  空中遠近生成: 0.4000 ms\n  空中遠近合成: 0.0500 ms\n  空: 0.0154 ms\n";
 
 fn from標準出力(標準出力: &str) -> 終了時報告 {

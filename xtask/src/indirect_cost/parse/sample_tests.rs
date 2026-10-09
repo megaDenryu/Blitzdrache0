@@ -7,7 +7,7 @@
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("indirect_cost_parse");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("indirect_cost_parse");
 
 fn to報告(標準出力: &str) -> 終了時報告 {
     終了時報告::取り込む(&標本の実行名, 標準出力.to_string(), String::new())

@@ -36,13 +36,13 @@ impl 構図 {
             Self::地形 => 出力ルート.置き場().地形の世界の実行時形式().このディレクトリ(),
             Self::影視距離の検収 => 出力ルート.置き場().植生の世界の実行時形式().このディレクトリ(),
         };
-        実行時アセットルート::ディレクトリから生成する(置き場.clone())
+        実行時アセットルート::fromディレクトリ(置き場.clone())
     }
 
     pub(super) fn シーン名(self) -> 検収シーン名 {
         match self {
-            Self::地形 => 検収シーン名::生成する("terrain_origin"),
-            Self::影視距離の検収 => 検収シーン名::生成する("vegetation_shadow_range"),
+            Self::地形 => 検収シーン名::new("terrain_origin"),
+            Self::影視距離の検収 => 検収シーン名::new("vegetation_shadow_range"),
         }
     }
 

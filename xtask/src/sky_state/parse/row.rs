@@ -9,12 +9,12 @@
 use crate::acceptance::{判定の名前, 報告の行, 検収エラー};
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
-pub(in crate::sky_state) const 系列の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("系列");
-pub(in crate::sky_state) const 名前の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("名前");
-pub(in crate::sky_state) const 世界時刻の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("世界時刻秒");
-pub(in crate::sky_state) const 高度の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("太陽高度度");
-pub(in crate::sky_state) const 影の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("影");
-pub(in crate::sky_state) const 方向の鍵一覧: [報告の行の鍵; 3] = [報告の行の鍵::定数から生成する("太陽方向東"), 報告の行の鍵::定数から生成する("太陽方向天頂"), 報告の行の鍵::定数から生成する("太陽方向南")];
+pub(in crate::sky_state) const 系列の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("系列");
+pub(in crate::sky_state) const 名前の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("名前");
+pub(in crate::sky_state) const 世界時刻の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("世界時刻秒");
+pub(in crate::sky_state) const 高度の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("太陽高度度");
+pub(in crate::sky_state) const 影の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("影");
+pub(in crate::sky_state) const 方向の鍵一覧: [報告の行の鍵; 3] = [報告の行の鍵::from定数("太陽方向東"), 報告の行の鍵::from定数("太陽方向天頂"), 報告の行の鍵::from定数("太陽方向南")];
 
 /// 鍵と値が等号で結ばれる形。この報告の行は全項目がこの形で並ぶ。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::等号の後ろが値である;
@@ -70,7 +70,7 @@ fn 項目を切り出す(本文: &str) -> Result<Vec<(報告の行の鍵, String
         let Some((鍵, 値)) = 語.split_once('=') else {
             return Err(等号の判定名(語).あるはずのものが無い破れ().into());
         };
-        let 鍵 = 報告の行の鍵::組み立てた文字列から生成する(鍵.to_string());
+        let 鍵 = 報告の行の鍵::from組み立てた文字列(鍵.to_string());
         if 鍵 == 系列の鍵 || 鍵 == 名前の鍵 {
             continue;
         }

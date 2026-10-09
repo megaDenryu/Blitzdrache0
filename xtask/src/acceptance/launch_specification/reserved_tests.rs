@@ -10,7 +10,7 @@ use super::アプリの起動指定;
 use crate::acceptance::test_output_place::試験の出力の置き場を組み立てる;
 use crate::acceptance::{描画フレーム数, 検収シーン名};
 
-const 検査のシーン: 検収シーン名 = 検収シーン名::生成する("quad");
+const 検査のシーン: 検収シーン名 = 検収シーン名::new("quad");
 const 検査の枚数: 描画フレーム数 = 描画フレーム数::new(1);
 
 fn 指定を始める() -> アプリの起動指定 {

@@ -12,10 +12,10 @@ use super::世界を読まずに報告を採る実行環境;
 use crate::acceptance::test_output_place::試験の出力の置き場を組み立てる;
 use crate::acceptance::{アプリの起こし方, 検収の実行名};
 
-const 検査の実行名: 検収の実行名 = 検収の実行名::定数から生成する("report_only_reserved");
+const 検査の実行名: 検収の実行名 = 検収の実行名::from定数("report_only_reserved");
 
 fn 実行環境を作る() -> 世界を読まずに報告を採る実行環境 {
-    世界を読まずに報告を採る実行環境::作る(アプリの起こし方::毎回cargoに構築させて起動する)
+    世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させて起動する)
 }
 
 #[test]

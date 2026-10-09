@@ -8,7 +8,7 @@ use super::アプリの起動;
 use crate::acceptance::アプリの起こし方;
 use crate::acceptance::検収の実行名;
 
-const 検査の実行名: 検収の実行名 = 検収の実行名::定数から生成する("drop_guard_check");
+const 検査の実行名: 検収の実行名 = 検収の実行名::from定数("drop_guard_check");
 
 /// アプリは1度も起こさない。この型が持つのは組み立て中のコマンドだけであり、破棄の検出はその手前で働く。
 #[allow(clippy::unwrap_used)]

@@ -10,7 +10,7 @@ use crate::acceptance::{アプリの起こし方, アプリの起動指定, 実�
 use crate::verify::検証の出力ルート;
 use blitz_file::絶対ディレクトリパス;
 
-const シーン名: 検収シーン名 = 検収シーン名::生成する("terrain_origin");
+const シーン名: 検収シーン名 = 検収シーン名::new("terrain_origin");
 /// 1条件ぶんに描くフレーム数。列の整合検査もこの値を読み、報告が本当にこの本数を数えたことを確かめる。
 pub(super) const フレーム数: u64 = 160;
 const 描く枚数: 描画フレーム数 = 描画フレーム数::new(160);
@@ -23,9 +23,9 @@ const 時間倍率: &str = "3600";
 const 報告を出させる選択肢: [&str; 2] = ["--report-atmosphere-passes", "--report-gpu-times"];
 
 /// 3条件の書き出しの基準名。絵のファイル名になり、失敗の文面もこの名前で実行を名指す。
-pub(super) const 時計停止の実行名: 検収の実行名 = 検収の実行名::定数から生成する("lut_stopped");
-pub(super) const 時計進行の実行名: 検収の実行名 = 検収の実行名::定数から生成する("lut_advancing");
-pub(super) const 合成なしの実行名: 検収の実行名 = 検収の実行名::定数から生成する("lut_no_composite");
+pub(super) const 時計停止の実行名: 検収の実行名 = 検収の実行名::from定数("lut_stopped");
+pub(super) const 時計進行の実行名: 検収の実行名 = 検収の実行名::from定数("lut_advancing");
+pub(super) const 合成なしの実行名: 検収の実行名 = 検収の実行名::from定数("lut_no_composite");
 
 #[derive(Clone, Copy)]
 pub(super) enum 条件 {
@@ -35,9 +35,9 @@ pub(super) enum 条件 {
 }
 
 pub(super) fn 実行環境を作る(出力ルート: &検証の出力ルート, 出力ディレクトリ: 絶対ディレクトリパス) -> Result<描画検収の実行環境, 検収エラー> {
-    描画検収の実行環境::作る(
+    描画検収の実行環境::try_new(
         アプリの起こし方::毎回cargoに構築させて起動する,
-        実行時アセットルート::ディレクトリから生成する(出力ルート.置き場().地形の世界の実行時形式().このディレクトリ().clone()),
+        実行時アセットルート::fromディレクトリ(出力ルート.置き場().地形の世界の実行時形式().このディレクトリ().clone()),
         出力ディレクトリ,
     )
 }

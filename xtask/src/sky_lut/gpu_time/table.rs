@@ -9,7 +9,7 @@ use crate::acceptance::{判定の名前, 判定の破れ, 検収エラー, 終�
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
-const 見出し: 報告の見出し = 報告の見出し::定数から生成する("パス別GPU時間");
+const 見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 
 pub(super) fn 読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収エラー> {
     let mut 表 = Vec::new();
@@ -17,7 +17,7 @@ pub(super) fn 読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
             continue;
         };
-        let 鍵 = 報告の行の鍵::組み立てた文字列から生成する(format!("{名前}:"));
+        let 鍵 = 報告の行の鍵::from組み立てた文字列(format!("{名前}:"));
         表.push((名前.to_string(), 行.鍵に結ばれた数(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
     }
     Ok(表)

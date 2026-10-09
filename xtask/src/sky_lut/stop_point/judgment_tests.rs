@@ -7,7 +7,7 @@ use super::super::judgment::test_series::列を作る;
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sky_lut_stop_point");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("sky_lut_stop_point");
 const 合成なしの標本: &str = "パス別GPU時間(移動平均、60フレーム窓):\n  透過率生成: 0.1000 ms\n  スカイビュー生成: 0.3000 ms\n  空: 0.0154 ms\n";
 const 合成ありの標本: &str = "パス別GPU時間(移動平均、60フレーム窓):\n  空中遠近生成: 0.4000 ms\n  空中遠近合成: 0.0500 ms\n  空: 0.0154 ms\n";
 

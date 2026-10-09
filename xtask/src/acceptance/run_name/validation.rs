@@ -32,7 +32,7 @@ pub(super) const fn 使ってよい文字か(文字: u8) -> bool {
 }
 
 /// 破れがあればそれを返す。無ければ値なしを返す。
-pub(super) const fn 確かめる(文字列: &str) -> Option<実行名の破れ> {
+pub(super) const fn check実行名(文字列: &str) -> Option<実行名の破れ> {
     let バイト列 = 文字列.as_bytes();
     if バイト列.is_empty() {
         return Some(実行名の破れ::空である);

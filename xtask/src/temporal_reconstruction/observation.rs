@@ -19,12 +19,12 @@ pub(super) struct 観測 {
     pub(super) 差分の観測本数: usize,
 }
 
-const 無効化直後の見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] 無効化直後");
-const 要約の見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] 要約");
-const 列の長さの見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] 列の長さ");
-const フレーム間差分の見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] フレーム間差分");
+const 無効化直後の見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 無効化直後");
+const 要約の見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 要約");
+const 列の長さの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 列の長さ");
+const フレーム間差分の見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] フレーム間差分");
 /// 要約の行は「ダイジェスト0a1b…」と1語に続くため、鍵の後ろの残りを十六進の文字列として採る。
-const ダイジェストの鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("ダイジェスト");
+const ダイジェストの鍵: 報告の行の鍵 = 報告の行の鍵::from定数("ダイジェスト");
 const フレーム間差分の行: 判定の名前 = 判定の名前::from定数("フレーム間差分の行");
 
 pub(super) fn 取り出す(報告: &終了時報告) -> Result<観測, 検収エラー> {

@@ -17,7 +17,7 @@ use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
 /// 本数の欄の文字列。等号まで含めて持つのは、生成器の行が鍵の直前に空白を置かないためである。
 const 本数の欄の文字列: &str = "焼き直したチャンク数=";
-const 本数の欄の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する(本数の欄の文字列);
+const 本数の欄の鍵: 報告の行の鍵 = 報告の行の鍵::from定数(本数の欄の文字列);
 
 /// 焼き直しの本数を報告する2つの生成器。行の見出しとその実行を指す名前をここが1つ持つ。
 #[derive(Clone, Copy)]
@@ -29,15 +29,15 @@ pub(super) enum 焼き直しを報告する生成器 {
 impl 焼き直しを報告する生成器 {
     fn 行の見出し(self) -> 報告の見出し {
         match self {
-            Self::ソースの生成器 => 報告の見出し::定数から生成する("[generate_source_assets] "),
-            Self::アセットコンパイラ => 報告の見出し::定数から生成する("[compile_assets] "),
+            Self::ソースの生成器 => 報告の見出し::from定数("[generate_source_assets] "),
+            Self::アセットコンパイラ => 報告の見出し::from定数("[compile_assets] "),
         }
     }
 
     fn 実行名(self) -> 検収の実行名 {
         match self {
-            Self::ソースの生成器 => 検収の実行名::定数から生成する("map_source_generation"),
-            Self::アセットコンパイラ => 検収の実行名::定数から生成する("map_asset_compile"),
+            Self::ソースの生成器 => 検収の実行名::from定数("map_source_generation"),
+            Self::アセットコンパイラ => 検収の実行名::from定数("map_asset_compile"),
         }
     }
 

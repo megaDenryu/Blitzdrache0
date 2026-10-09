@@ -15,7 +15,7 @@ pub(super) enum 差分の有無 {
 impl 差分の有無 {
     /// gitの標準出力から決める。出力が空なら差分は無く、行が1つでもあれば在る。
     /// 呼び出しそのものが失敗していたら読めなかったこととして残す。
-    pub(super) fn gitの出力から決める(出力: Option<String>) -> Self {
+    pub(super) fn from_gitの出力(出力: Option<String>) -> Self {
         match 出力 {
             Some(出力) if 出力.is_empty() => Self::無し,
             Some(_) => Self::有り,
@@ -38,14 +38,14 @@ mod tests {
 
     #[test]
     fn 空の出力は差分なしで行があれば差分ありになる() {
-        assert_eq!(差分の有無::gitの出力から決める(Some(String::new())), 差分の有無::無し);
-        assert_eq!(差分の有無::gitの出力から決める(Some(" M a.rs".to_string())), 差分の有無::有り);
+        assert_eq!(差分の有無::from_gitの出力(Some(String::new())), 差分の有無::無し);
+        assert_eq!(差分の有無::from_gitの出力(Some(" M a.rs".to_string())), 差分の有無::有り);
     }
 
     /// 読めなかったことを「差分なし」へ倒さない。倒すと、確かめられなかった実行が確かめた実行と同じ語で残る。
     #[test]
     fn 読めなかったときは差分なしへ倒さない() {
-        assert_eq!(差分の有無::gitの出力から決める(None), 差分の有無::読めない);
+        assert_eq!(差分の有無::from_gitの出力(None), 差分の有無::読めない);
         assert_eq!(差分の有無::読めない.語(), "読めない");
     }
 }

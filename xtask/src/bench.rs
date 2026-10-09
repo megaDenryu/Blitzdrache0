@@ -11,7 +11,7 @@ use std::process::ExitCode;
 use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 描画フレーム数, 検収の実行名, 検収シーン名};
 use crate::fetch_assets;
 
-const シーン名: 検収シーン名 = 検収シーン名::生成する("helmet");
+const シーン名: 検収シーン名 = 検収シーン名::new("helmet");
 const フレーム数: 描画フレーム数 = 描画フレーム数::new(600);
 const 報告を出させる選択肢: [&str; 4] = ["--particles", "--report-gpu-times", "--report-frame-times", "--report-memory"];
 
@@ -29,8 +29,8 @@ impl 実表示計測 {
     /// その条件の書き出しの基準名。2つの条件の記録が同じ名前を取らないようにする。
     fn 実行名(self) -> 検収の実行名 {
         match self {
-            Self::なし => 検収の実行名::定数から生成する("bench"),
-            Self::あり => 検収の実行名::定数から生成する("bench_display_timing"),
+            Self::なし => 検収の実行名::from定数("bench"),
+            Self::あり => 検収の実行名::from定数("bench_display_timing"),
         }
     }
 }
@@ -68,7 +68,7 @@ fn 条件を指定して実行する(実表示計測: 実表示計測) -> ExitCo
 }
 
 fn 起動指定を組み立てる(実表示計測: 実表示計測) -> アプリの起動指定 {
-    let 指定 = アプリの起動指定::シーンと計測の枚数を決める(シーン名, フレーム数).選択肢をまとめて足す(&報告を出させる選択肢);
+    let 指定 = アプリの起動指定::fromシーンと計測の枚数(シーン名, フレーム数).選択肢をまとめて足す(&報告を出させる選択肢);
     match 実表示計測 {
         実表示計測::なし => 指定,
         実表示計測::あり => 指定.選択肢を足す("--report-display-timing"),

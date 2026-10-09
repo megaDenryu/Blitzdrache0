@@ -29,8 +29,8 @@ pub struct 検収の実行名(Cow<'static, str>);
 
 impl 検収の実行名 {
     /// 実行時に組み立てた文字列から作る。破れは型付きエラーで返す。
-    pub fn 生成する(文字列: &str) -> Result<Self, 検収エラー> {
-        match validation::確かめる(文字列) {
+    pub fn try_new(文字列: &str) -> Result<Self, 検収エラー> {
+        match validation::check実行名(文字列) {
             None => Ok(Self(Cow::Owned(文字列.to_string()))),
             Some(破れ) => Err(破れを誤りへ写す(破れ, 文字列)),
         }
@@ -39,8 +39,8 @@ impl 検収の実行名 {
     /// 原文のリテラルから作る。実行のたびに組み立てない固定の名前がこの口を通る。
     ///
     /// 注意: 破れは書き誤りであるため、定数として使う限りコンパイル時に落ちる。
-    pub const fn 定数から生成する(文字列: &'static str) -> Self {
-        match validation::確かめる(文字列) {
+    pub const fn from定数(文字列: &'static str) -> Self {
+        match validation::check実行名(文字列) {
             None => Self(Cow::Borrowed(文字列)),
             Some(実行名の破れ::空である) => panic!("検収の実行名が空である"),
             Some(実行名の破れ::使えない文字を含む) => {

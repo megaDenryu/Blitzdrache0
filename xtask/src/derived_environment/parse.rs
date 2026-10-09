@@ -18,7 +18,7 @@ use crate::report_heading::報告の見出し;
 
 use super::rows::報告;
 
-const 検証層の見出し: 報告の見出し = 報告の見出し::定数から生成する("検証層");
+const 検証層の見出し: 報告の見出し = 報告の見出し::from定数("検証層");
 
 pub(super) fn 報告を取り出す(終了時の報告: &終了時報告) -> Result<報告, 検収エラー> {
     Ok(報告 {

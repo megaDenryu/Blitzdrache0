@@ -16,7 +16,7 @@ const 指定の区切り: &str = "\u{1f}";
 pub(super) struct リリースのビルドの指定(Vec<String>);
 
 impl リリースのビルドの指定 {
-    pub(super) fn 生成する(フォルダ: 置き換えるフォルダ) -> Self {
+    pub(super) fn new(フォルダ: 置き換えるフォルダ) -> Self {
         let 静的な実行時ライブラリ = ["-C".to_string(), "target-feature=+crt-static".to_string()];
         let 置き換え = フォルダ.置き換えの並び().into_iter().map(|置き換え| 置き換え.rustcへ渡す指定());
         Self(静的な実行時ライブラリ.into_iter().chain(置き換え).collect())
@@ -40,8 +40,8 @@ mod tests {
     #[test]
     fn 指定は静的な実行時ライブラリを先頭に持ち空白を含むパスを0x1fで区切って渡す() {
         let 環境変数の値 = |名前: &str| (名前 == "USERPROFILE").then(|| OsString::from(r"C:\Users\a b"));
-        let ルート = リポジトリルート::試験のために絶対パスから作る(PathBuf::from(r"C:\devs\Blitz drache"));
-        let 指定 = リリースのビルドの指定::生成する(置き換えるフォルダ::環境変数の値から作る(環境変数の値, &ルート));
+        let ルート = リポジトリルート::from絶対パス(PathBuf::from(r"C:\devs\Blitz drache"));
+        let 指定 = リリースのビルドの指定::new(置き換えるフォルダ::環境変数の値から作る(環境変数の値, &ルート));
         let 期待 = [
             "-C",
             "target-feature=+crt-static",

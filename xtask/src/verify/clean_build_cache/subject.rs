@@ -18,7 +18,7 @@ pub(super) struct 掃除の対象 {
 }
 
 impl 掃除の対象 {
-    pub(super) fn 生成する(役割: 掃除の対象の役割, パス: PathBuf) -> Self {
+    pub(super) fn new(役割: 掃除の対象の役割, パス: PathBuf) -> Self {
         Self { 役割, パス }
     }
 

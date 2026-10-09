@@ -7,7 +7,7 @@ use super::parse::{状態行, 行一覧を取り出す};
 use super::series_check::{完全一致か, 循環しているか};
 use crate::acceptance::{検収の実行名, 終了時報告};
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sky_state_series_check");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("sky_state_series_check");
 
 /// 系列・世界時刻秒・方向光強度の3つ組から2行ぶんの報告を組み、読み取りを通した状態行にする。
 fn 二行を作る(初回: (&str, &str, &str), 相手: (&str, &str, &str)) -> Vec<状態行> {

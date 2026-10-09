@@ -14,7 +14,7 @@ pub(crate) struct エディター画面の置き場 {
 }
 
 impl エディター画面の置き場 {
-    pub(crate) fn 宣言したパッケージから作る(パッケージ: エディター画面のパッケージのパス) -> Self {
+    pub(crate) fn from宣言したパッケージ(パッケージ: エディター画面のパッケージのパス) -> Self {
         Self { パッケージ }
     }
 
@@ -36,7 +36,7 @@ impl エディター画面の置き場 {
         }
         let npmプログラム名 = if cfg!(windows) { "npm.cmd" } else { "npm" };
         match Command::new(npmプログラム名).args(["run", "dev"]).current_dir(self.パッケージ.このディレクトリ().外部の道具へ渡すパス()).spawn() {
-            Ok(子) => Some(子プロセスの木::起動済みの子から作る(子)),
+            Ok(子) => Some(子プロセスの木::from起動済みの子(子)),
             Err(原因) => {
                 println!("editor_webの開発サーバーを起動できない: {原因}");
                 println!("Node.jsとnpmを導入したうえで、editor_webで `npm run dev` を手で実行する。");

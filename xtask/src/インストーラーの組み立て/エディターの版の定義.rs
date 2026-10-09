@@ -17,11 +17,11 @@ pub(super) struct エディターの版 {
 impl エディターの版 {
     /// xtask の版はワークスペースの版を継ぐため、xtask を組んだときの版がエディターの版である。
     pub(super) fn ワークスペースの版() -> Result<Self, インストーラーの組み立てのエラー> {
-        Self::版の文字列から作る(env!("CARGO_PKG_VERSION"))
+        Self::try_from版の文字列(env!("CARGO_PKG_VERSION"))
     }
 
     /// 先行版の印(`-` 以降)とビルドの印(`+` 以降)を除いた部分が、数字だけの区切りを1個から4個並べた形かを確かめて作る。
-    fn 版の文字列から作る(文字列: &'static str) -> Result<Self, インストーラーの組み立てのエラー> {
+    fn try_from版の文字列(文字列: &'static str) -> Result<Self, インストーラーの組み立てのエラー> {
         let 数字の部分 = 文字列.split(['-', '+']).next().unwrap_or_default();
         let 区切りの一覧: Vec<&str> = 数字の部分.split('.').collect();
         let 数字だけか = 区切りの一覧.iter().all(|区切り| !区切り.is_empty() && 区切り.bytes().all(|文字| 文字.is_ascii_digit()));
@@ -50,7 +50,7 @@ mod tests {
     use super::エディターの版;
 
     fn 数字だけの版を取り出す(文字列: &'static str) -> Option<&'static str> {
-        エディターの版::版の文字列から作る(文字列).ok().map(|版| 版.数字だけの版())
+        エディターの版::try_from版の文字列(文字列).ok().map(|版| 版.数字だけの版())
     }
 
     #[test]

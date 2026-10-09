@@ -21,7 +21,7 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 
 const 起動時シーンの名前: &str = "terrain_origin";
-const 起動時シーン: crate::acceptance::検収シーン名 = crate::acceptance::検収シーン名::生成する(起動時シーンの名前);
+const 起動時シーン: crate::acceptance::検収シーン名 = crate::acceptance::検収シーン名::new(起動時シーンの名前);
 const 先読み半径: &str = "2";
 
 /// 静止先読み120、往復80、整定120の合計。先頭120フレームは集計から除かれるため、標本は往復と整定の200フレームである。

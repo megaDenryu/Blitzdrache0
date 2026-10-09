@@ -15,7 +15,7 @@ pub(crate) struct パッケージ名(Cow<'static, str>);
 
 impl パッケージ名 {
     /// 読んだ文字列を検証して作る。受けられない形なら、その文字列を持つエラーを返す。
-    pub(super) fn 生成する(名前: String) -> Result<Self, インストーラーの組み立てのエラー> {
+    pub(super) fn try_new(名前: String) -> Result<Self, インストーラーの組み立てのエラー> {
         if Self::受けられる形か(&名前) {
             Ok(Self(Cow::Owned(名前)))
         } else {
@@ -24,7 +24,7 @@ impl パッケージ名 {
     }
 
     /// ソースに書いた定数から作る。定数の評価の中で検証するため、受けられない形の定数はコンパイルが通らない。
-    pub(super) const fn 定数から作る(名前: &'static str) -> Self {
+    pub(super) const fn from定数(名前: &'static str) -> Self {
         assert!(Self::受けられる形か(名前), "パッケージ名の定数が、英数字と - と _ だけから成り数字で始まらない形になっていない");
         Self(Cow::Borrowed(名前))
     }
@@ -63,7 +63,7 @@ mod tests {
     use super::パッケージ名;
 
     fn 受けるか(名前: &str) -> bool {
-        パッケージ名::生成する(名前.to_string()).is_ok()
+        パッケージ名::try_new(名前.to_string()).is_ok()
     }
 
     #[test]
@@ -84,6 +84,6 @@ mod tests {
 
     #[test]
     fn 定数から作った名前と読んだ名前は同じ文字列なら等しい() {
-        assert_eq!(Ok(パッケージ名::定数から作る("blitz_math")), パッケージ名::生成する("blitz_math".to_string()).map_err(|誤り| 誤り.to_string()));
+        assert_eq!(Ok(パッケージ名::from定数("blitz_math")), パッケージ名::try_new("blitz_math".to_string()).map_err(|誤り| 誤り.to_string()));
     }
 }

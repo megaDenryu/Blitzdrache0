@@ -10,7 +10,7 @@ use std::collections::BTreeSet;
 
 use crate::report_heading::報告の見出し;
 
-const 報告の行の見出し: 報告の見出し = 報告の見出し::定数から生成する("[xtask]");
+const 報告の行の見出し: 報告の見出し = 報告の見出し::from定数("[xtask]");
 const 項目の区切り: char = '、';
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]

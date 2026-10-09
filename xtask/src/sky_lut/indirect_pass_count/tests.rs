@@ -5,7 +5,7 @@
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sky_lut_indirect_pass_count");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("sky_lut_indirect_pass_count");
 
 /// 既定の粗さ段数6段で本番の計画が答える本数(初回10本・焼き直し9本)。
 const 見込みの行: &str = "間接照明生成パス数の見込み 契約=遠方環境 初回の合計=10 焼き直しの合計=9\n";

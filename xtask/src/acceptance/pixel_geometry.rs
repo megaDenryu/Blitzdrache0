@@ -33,7 +33,7 @@ pub struct 画素の縦位置(usize);
 pub struct 画素の番号(usize);
 
 impl 画像の幅 {
-    pub const fn 生成する(画素数: usize) -> Self {
+    pub const fn new(画素数: usize) -> Self {
         Self(画素数)
     }
 
@@ -44,12 +44,12 @@ impl 画像の幅 {
 
     /// 左端から右端までの横の位置の並び。全画素を走査する判定がこれを使う。
     pub fn 位置一覧(self) -> impl Iterator<Item = 画素の横位置> {
-        (0..self.0).map(画素の横位置::生成する)
+        (0..self.0).map(画素の横位置::new)
     }
 }
 
 impl 画像の高さ {
-    pub const fn 生成する(画素数: usize) -> Self {
+    pub const fn new(画素数: usize) -> Self {
         Self(画素数)
     }
 
@@ -59,12 +59,12 @@ impl 画像の高さ {
 
     /// 上端から下端までの縦の位置の並び。
     pub fn 位置一覧(self) -> impl Iterator<Item = 画素の縦位置> {
-        (0..self.0).map(画素の縦位置::生成する)
+        (0..self.0).map(画素の縦位置::new)
     }
 }
 
 impl 画素の横位置 {
-    pub const fn 生成する(位置: usize) -> Self {
+    pub const fn new(位置: usize) -> Self {
         Self(位置)
     }
 
@@ -74,7 +74,7 @@ impl 画素の横位置 {
 }
 
 impl 画素の縦位置 {
-    pub const fn 生成する(位置: usize) -> Self {
+    pub const fn new(位置: usize) -> Self {
         Self(位置)
     }
 
@@ -84,7 +84,7 @@ impl 画素の縦位置 {
 }
 
 impl 画素の番号 {
-    pub const fn 生成する(番号: usize) -> Self {
+    pub const fn new(番号: usize) -> Self {
         Self(番号)
     }
 

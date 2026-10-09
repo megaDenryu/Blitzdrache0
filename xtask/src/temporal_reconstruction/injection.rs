@@ -10,7 +10,7 @@ use super::report_line::{数を読む, check見送りが無いこと};
 use crate::acceptance::{検収エラー, 終了時報告};
 use crate::report_heading::報告の見出し;
 
-const 突き合わせの見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] 合成入力の突き合わせ");
+const 突き合わせの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 合成入力の突き合わせ");
 
 /// 1実行ぶんの突き合わせの観測。
 pub(super) struct 注入の観測 {

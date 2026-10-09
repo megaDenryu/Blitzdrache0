@@ -36,12 +36,12 @@ pub enum 鍵に値が結ばれる形 {
 }
 
 impl 報告の行の鍵 {
-    pub const fn 定数から生成する(文字列: &'static str) -> Self {
+    pub const fn from定数(文字列: &'static str) -> Self {
         Self(Cow::Borrowed(文字列))
     }
 
     /// 実行時に組み立てた文字列から作る。区間名やパス名を含む鍵がこの口を通る。
-    pub fn 組み立てた文字列から生成する(文字列: String) -> Self {
+    pub fn from組み立てた文字列(文字列: String) -> Self {
         Self(Cow::Owned(文字列))
     }
 }

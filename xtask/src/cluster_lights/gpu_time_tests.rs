@@ -11,7 +11,7 @@ use crate::acceptance::{検収の実行名, 終了時報告};
 
 /// 試験用の終了時報告。読むのは標準出力だけであるため、標準エラーは空でよい。
 fn 報告を組む(標準出力: &str) -> 終了時報告 {
-    終了時報告::取り込む(&検収の実行名::定数から生成する("gpu_time_tests"), 標準出力.to_string(), String::new())
+    終了時報告::取り込む(&検収の実行名::from定数("gpu_time_tests"), 標準出力.to_string(), String::new())
 }
 
 fn 表を組む(選別の標本: usize, シーン描画の標本: usize) -> String {

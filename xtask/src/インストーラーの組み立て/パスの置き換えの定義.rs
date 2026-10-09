@@ -32,7 +32,7 @@ pub(super) struct パスの置き換え {
 }
 
 impl パスの置き換え {
-    pub(super) fn 生成する(元のフォルダ: PathBuf, 置き換え後: 置き換え後の表記) -> Self {
+    pub(super) fn new(元のフォルダ: PathBuf, 置き換え後: 置き換え後の表記) -> Self {
         Self { 元のフォルダ, 置き換え後 }
     }
 

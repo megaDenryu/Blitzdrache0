@@ -47,10 +47,10 @@ pub struct 端末への複製係 {
 
 impl 端末への複製係 {
     pub fn 本物の端末へ複製する() -> Self {
-        Self::書き込み先を指定して作る(Box::new(本物の端末))
+        Self::from書き込み先(Box::new(本物の端末))
     }
 
-    pub fn 書き込み先を指定して作る(書き込み先: Box<dyn 端末の書き込み先>) -> Self {
+    pub fn from書き込み先(書き込み先: Box<dyn 端末の書き込み先>) -> Self {
         Self {
             書き込み先,
             状態: Mutex::new(端末への複製の状態::複製している),

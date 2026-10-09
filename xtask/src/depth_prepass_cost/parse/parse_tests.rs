@@ -10,7 +10,7 @@ use super::super::schedule::{三条件, 周回の位置};
 use super::標本を取り出す;
 use crate::acceptance::{検収の実行名, 終了時報告};
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("depth_prepass_cost_parse");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("depth_prepass_cost_parse");
 
 /// 窓の集約の文字列。標本数を1にしてあるのは、続く生値の行数と辻褄を合わせるためである。
 const 積む集約: &str =

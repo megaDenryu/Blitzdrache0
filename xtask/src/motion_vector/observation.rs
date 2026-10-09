@@ -10,7 +10,7 @@ use crate::acceptance::{判定の名前, 報告の行, 検収エラー, 終了�
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
-const 行の見出し: 報告の見出し = 報告の見出し::定数から生成する("[motion-vector]");
+const 行の見出し: 報告の見出し = 報告の見出し::from定数("[motion-vector]");
 /// 読み戻しが成立しなかった実行の行に現れる文字列。正本は`crates/blitz_app/src/reports/motion_vector.rs`である。
 const 読み戻しの見送りの文字列: &str = "見送った";
 /// この報告の行は読点で区切り、鍵に数がそのまま続く。
@@ -46,7 +46,7 @@ fn 小数を読む(行: &報告の行, 鍵の文字列: &str) -> Result<f32, 検
 }
 
 fn 鍵を組む(文字列: &str) -> 報告の行の鍵 {
-    報告の行の鍵::組み立てた文字列から生成する(文字列.to_string())
+    報告の行の鍵::from組み立てた文字列(文字列.to_string())
 }
 
 /// 見送りの行そのものを文字列へ入れるのは、blitz_appが見送った理由をその行に書いているためである。

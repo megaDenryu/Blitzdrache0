@@ -8,7 +8,7 @@ pub(super) use row::{世界時刻の鍵, 影の鍵, 方向の鍵一覧, 状態�
 use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
 use crate::report_heading::報告の見出し;
 
-const 行の見出し: 報告の見出し = 報告の見出し::定数から生成する("天空状態行 ");
+const 行の見出し: 報告の見出し = 報告の見出し::from定数("天空状態行 ");
 const 天空状態行: 判定の名前 = 判定の名前::from定数("報告の天空状態行");
 
 pub(super) fn 行一覧を取り出す(報告: &終了時報告) -> Result<Vec<状態行>, 検収エラー> {

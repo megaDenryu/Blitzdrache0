@@ -12,7 +12,7 @@ use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 use crate::sky_lut::gpu_time::{定常の区間一覧, 更新時の区間一覧};
 
-const 見出し: 報告の見出し = 報告の見出し::定数から生成する("パス別GPU時間");
+const 見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 const シーン描画の区間名: &str = "シーン描画";
 const シャドウ合計の区間名: &str = "シャドウ合計";
 
@@ -50,7 +50,7 @@ fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収�
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
             continue;
         };
-        let 鍵 = 報告の行の鍵::組み立てた文字列から生成する(format!("{名前}:"));
+        let 鍵 = 報告の行の鍵::from組み立てた文字列(format!("{名前}:"));
         表.push((名前.to_string(), 行.鍵に結ばれた数(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
     }
     Ok(表)

@@ -11,7 +11,7 @@ pub struct 検収シーン名(&'static str);
 impl 検収シーン名 {
     /// 注意: 空の文字列と空白を含む文字列は、コマンドの引数として1語にならず別の引数と混ざる。
     /// 文字列は原文のリテラルであるため、破れは書き誤りであり、定数として使う限りコンパイル時に落ちる。
-    pub const fn 生成する(文字列: &'static str) -> Self {
+    pub const fn new(文字列: &'static str) -> Self {
         assert!(!文字列.is_empty(), "検収シーン名が空である");
         let バイト列 = 文字列.as_bytes();
         let mut 位置 = 0;

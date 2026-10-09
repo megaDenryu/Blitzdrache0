@@ -14,12 +14,12 @@ use std::fmt;
 pub struct 報告の見出し(Cow<'static, str>);
 
 impl 報告の見出し {
-    pub const fn 定数から生成する(文字列: &'static str) -> Self {
+    pub const fn from定数(文字列: &'static str) -> Self {
         Self(Cow::Borrowed(文字列))
     }
 
     /// 実行時に組み立てた文字列から作る。パス名や距離区分の番号を含む見出しがこの口を通る。
-    pub fn 組み立てた文字列から生成する(文字列: String) -> Self {
+    pub fn from組み立てた文字列(文字列: String) -> Self {
         Self(Cow::Owned(文字列))
     }
 
@@ -29,7 +29,7 @@ impl 報告の見出し {
     }
 
     /// 標準出力からこの見出しの行を探す。見つからないことを失敗と読み替えず、無いことを返す。
-    pub fn 行を探す<'a>(&self, 標準出力: &'a str) -> Option<&'a str> {
+    pub fn find行<'a>(&self, 標準出力: &'a str) -> Option<&'a str> {
         標準出力.lines().find(|行| self.行の始まりか(行))
     }
 

@@ -76,6 +76,6 @@ impl 検収用のルート {
     }
 
     pub(super) fn 実行時アセットルートとして読む(&self) -> crate::acceptance::実行時アセットルート {
-        crate::acceptance::実行時アセットルート::ディレクトリから生成する(self.0.clone())
+        crate::acceptance::実行時アセットルート::fromディレクトリ(self.0.clone())
     }
 }

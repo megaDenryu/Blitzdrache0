@@ -15,7 +15,7 @@ pub struct 途中から壊れる端末 {
 }
 
 impl 途中から壊れる端末 {
-    pub fn 残りの成功回数を決めて作る(残りの成功回数: usize) -> Self {
+    pub fn from残りの成功回数(残りの成功回数: usize) -> Self {
         Self {
             残りの成功回数: AtomicUsize::new(残りの成功回数),
         }
@@ -39,7 +39,7 @@ pub struct 覚えているログ {
 }
 
 impl 覚えているログ {
-    pub fn 同じ中身を指して作る(中身: &Arc<Mutex<Vec<u8>>>) -> Self {
+    pub fn from同じ中身(中身: &Arc<Mutex<Vec<u8>>>) -> Self {
         Self { 中身: Arc::clone(中身) }
     }
 }
@@ -76,7 +76,7 @@ pub struct 数える読み元 {
 }
 
 impl 数える読み元 {
-    pub fn 本数と数え札を決めて作る(本数: usize, 読まれた本数: &Arc<AtomicUsize>) -> Self {
+    pub fn from本数と数え札(本数: usize, 読まれた本数: &Arc<AtomicUsize>) -> Self {
         Self {
             残りの本数: 本数,
             読まれた本数: Arc::clone(読まれた本数),

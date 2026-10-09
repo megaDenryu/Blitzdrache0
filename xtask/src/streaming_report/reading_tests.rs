@@ -6,7 +6,7 @@
 use super::*;
 use crate::acceptance::検収の実行名;
 
-const 標本の実行名: 検収の実行名 = 検収の実行名::定数から生成する("streaming_summary");
+const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("streaming_summary");
 
 const 標本: &str = "ストリーミング要約:\n  観測フレーム数: 300\n  ディスク読込: 25件 / 11155300 bytes\n  GPU転送: 25件 / 11155300 bytes(見積)\n  GPU資源解除: 4件\n  上限: RAM 16777216 bytes / VRAM 16777216 bytes\n  最大使用量: RAM 8388608 bytes / VRAM 4194304 bytes\n  最大台帳登録数: 25\n  最終台帳登録数: 21\n  見送りフレーム数: 0\n  LOD変更フレーム数: 7\n  LOD変更時の読込開始: 0件\n  最終フレームの地形詳細段: 段0=3件 段1=2件\n";
 

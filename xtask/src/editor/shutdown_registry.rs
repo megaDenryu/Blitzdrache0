@@ -12,7 +12,7 @@ pub(crate) struct 停止台帳 {
 }
 
 impl 停止台帳 {
-    pub(crate) fn 空で作る() -> Self {
+    pub(crate) fn empty() -> Self {
         Self { 番号一覧: Mutex::new(Vec::new()) }
     }
 

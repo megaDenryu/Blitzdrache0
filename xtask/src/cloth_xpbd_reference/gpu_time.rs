@@ -6,8 +6,8 @@ use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
-const 表の見出し: 報告の見出し = 報告の見出し::定数から生成する("パス別GPU時間");
-const 中央値の鍵: 報告の行の鍵 = 報告の行の鍵::定数から生成する("p50");
+const 表の見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
+const 中央値の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("p50");
 const 布のパスの接頭辞: &str = "布";
 
 pub(super) struct 布の一刻みのGPU時間 {

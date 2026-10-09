@@ -26,7 +26,7 @@ use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検�
 use crate::vegetation_run;
 use crate::verify::検証の出力ルート;
 
-const シーン: 検収シーン名 = 検収シーン名::生成する("instance_all_culled");
+const シーン: 検収シーン名 = 検収シーン名::new("instance_all_culled");
 /// 突き合わせる刻み数。長い実行では単精度の演算順の差が力学で増幅されるため短くする(`xpbd-solver-bench`の比較の刻み数10と同じ桁)。
 const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::new(12);
 /// GPU時間の窓(60フレーム)が満ちる枚数。
@@ -71,7 +71,7 @@ fn 報告を採る(
 ) -> Result<検収の1回の実行, 布のXPBD参照比較の検収Error> {
     let mut 引数 = 共通の引数.to_vec();
     引数.extend_from_slice(追加引数);
-    let 実行 = 実行環境.描いて読み戻す(検収の実行名::生成する(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(シーン, フレーム数, シェーダー入口, &引数))?;
+    let 実行 = 実行環境.描いて読み戻す(検収の実行名::try_new(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(シーン, フレーム数, シェーダー入口, &引数))?;
     実行.報告().画面へ流す();
     Ok(実行)
 }

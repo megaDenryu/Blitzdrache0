@@ -11,7 +11,7 @@ pub(crate) struct 子プロセスの木 {
 }
 
 impl 子プロセスの木 {
-    pub(crate) fn 起動済みの子から作る(本体: Child) -> Self {
+    pub(crate) fn from起動済みの子(本体: Child) -> Self {
         Self { 本体 }
     }
 

@@ -7,4 +7,4 @@
 use crate::acceptance::検収シーン名;
 
 /// 骨格方式の世界が焼くシーンの安定ID。初期カメラと検収計画をこの文字列が選ぶ。
-pub(super) const 骨格方式のシーン名: 検収シーン名 = 検収シーン名::生成する("prop_part_frame_row");
+pub(super) const 骨格方式のシーン名: 検収シーン名 = 検収シーン名::new("prop_part_frame_row");

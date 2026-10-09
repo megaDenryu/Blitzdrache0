@@ -9,7 +9,7 @@ use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
 /// 読み戻しが成立しなかった実行が出す行。正本は`crates/blitz_app/src/reports/temporal_reconstruction.rs`である。
-const 見送りの見出し: 報告の見出し = 報告の見出し::定数から生成する("[temporal-reconstruction] 読み戻しを見送った");
+const 見送りの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 読み戻しを見送った");
 /// この報告の行は読点で区切り、鍵に数がそのまま続く。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::この文字列に続く数字の並びが値である;
 
@@ -24,5 +24,5 @@ pub(super) fn check見送りが無いこと(報告: &終了時報告, 何の観�
 }
 
 pub(super) fn 数を読む<数: std::str::FromStr>(行: &報告の行, 鍵の文字列: &str) -> Result<数, 検収エラー> {
-    行.鍵に結ばれた数(&報告の行の鍵::組み立てた文字列から生成する(鍵の文字列.to_string()), 値の結ばれ方)
+    行.鍵に結ばれた数(&報告の行の鍵::from組み立てた文字列(鍵の文字列.to_string()), 値の結ばれ方)
 }
