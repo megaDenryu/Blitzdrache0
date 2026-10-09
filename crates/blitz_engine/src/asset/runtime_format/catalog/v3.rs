@@ -11,7 +11,7 @@ use std::path::PathBuf;
 use blitz_file::相対ファイルパス;
 
 use super::super::scene::bytes::読取位置;
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use super::bytes;
 use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ, 高さ場の標本数};
 
@@ -25,8 +25,8 @@ struct カタログ項目V3 {
 struct カタログV3(Vec<カタログ項目V3>);
 
 impl カタログV3 {
-    fn 最新へ変換する(self) -> ファイルに書くカタログ {
-        let mut 最新 = ファイルに書くカタログ::空を作る();
+    fn into最新(self) -> ファイルに書くカタログ {
+        let mut 最新 = ファイルに書くカタログ::empty();
         for 項目 in self.0 {
             最新.詳細を登録する(項目.id, 項目.実行時パス, 項目.依存一覧, 項目.メタデータ);
         }
@@ -36,15 +36,15 @@ impl カタログV3 {
 
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 32;
 
-pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセット実行時形式エラー> {
-    let mut 入力 = 読取位置::生成する(内容);
+pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセットの実行時形式の読み書きError> {
+    let mut 入力 = 読取位置::new(内容);
     let 項目数 = 入力.件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
     let mut 項目一覧 = Vec::with_capacity(項目数);
     for _ in 0..項目数 {
         let (id文字列, id, 実行時パス, 依存一覧) = bytes::項目本体を読む(&mut 入力)?;
         if !id一覧.insert(id文字列) {
-            return Err(アセット実行時形式エラー::カタログID重複);
+            return Err(アセットの実行時形式の読み書きError::カタログID重複);
         }
         項目一覧.push(カタログ項目V3 {
             id,
@@ -55,10 +55,10 @@ pub(super) fn カタログ内容を読む(内容: &[u8]) -> Result<ファイル�
                 インデックス数: 入力.u64()?,
                 テクスチャ格納バイト数: 入力.u64()?,
                 個体数: 入力.u64()?,
-                高さ場の標本数: 高さ場の標本数::生成する(0),
+                高さ場の標本数: 高さ場の標本数::new(0),
             },
         });
     }
-    入力.完了を検査する()?;
-    Ok(カタログV3(項目一覧).最新へ変換する())
+    入力.check完了()?;
+    Ok(カタログV3(項目一覧).into最新())
 }

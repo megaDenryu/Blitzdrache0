@@ -16,8 +16,8 @@ mod stored_texture_error;
 mod stored_texture_tests;
 
 pub use block_grid::{ブロックの一辺の画素数, ブロック格子};
-pub use byte_error::テクスチャ格納バイト数エラー;
+pub use byte_error::テクスチャ格納バイト数の計算Error;
 pub use format::テクスチャ格納形式;
 pub use level_extent::縮小段の寸法;
 pub use stored_texture::格納済みテクスチャ;
-pub use stored_texture_error::格納済みテクスチャエラー;
+pub use stored_texture_error::格納済みテクスチャの生成Error;

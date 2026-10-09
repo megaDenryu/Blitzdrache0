@@ -29,11 +29,11 @@ pub(crate) enum 起動エラー {
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材エラー),
     #[error("シーン名の生成に失敗した: {0}")]
-    シーン名不正(#[from] blitz_engine::アセットIDエラー),
+    シーン名不正(#[from] blitz_engine::アセットIDの生成Error),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    カタログ読込失敗(blitz_engine::実行時カタログ読込エラー),
+    カタログ読込失敗(blitz_engine::実行時カタログの読み込みError),
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    シーン読込失敗(blitz_engine::実行時シーン読込エラー),
+    シーン読込失敗(blitz_engine::実行時シーンの読み込みError),
     #[error("{0}")]
     起動引数不正(#[from] crate::cli::起動引数エラー),
     #[error("--local-light-countの指定を読まない世界である: {0}")]

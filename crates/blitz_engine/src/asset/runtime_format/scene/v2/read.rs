@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use blitz_math::{ローカル, ワールド, 変換};
 
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use super::super::read_element;
 use super::super::shape_tag::{地形LODメッシュ群の判別値, 通常メッシュの判別値};
@@ -16,11 +16,11 @@ use crate::チャンク座標;
 /// 版2の描画対象1件の最小バイト数。形状の判別値1バイトと、最も小さい形状である通常メッシュ1つ分を足す。
 const 描画対象最小長: usize = read_element::形状以外の描画対象長 + 1 + read_element::メッシュ最小長;
 
-pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: &[u8]) -> Result<シーン版2, アセット実行時形式エラー> {
-    let mut 入力 = 読取位置::生成する(内容);
+pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: &[u8]) -> Result<シーン版2, アセットの実行時形式の読み書きError> {
+    let mut 入力 = 読取位置::new(内容);
     let 対象数 = 入力.件数(描画対象最小長)?;
     if 対象数 == 0 {
-        return Err(アセット実行時形式エラー::描画対象なし);
+        return Err(アセットの実行時形式の読み書きError::描画対象なし);
     }
     let 先頭の描画対象 = 描画対象を読む(&mut 入力)?;
     let mut 識別子一覧 = HashSet::with_capacity(対象数);
@@ -30,14 +30,14 @@ pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: 
         let 対象 = 描画対象を読む(&mut 入力)?;
         let 番号 = 対象.識別子.番号を返す();
         if !識別子一覧.insert(番号) {
-            return Err(アセット実行時形式エラー::描画対象ID重複(番号));
+            return Err(アセットの実行時形式の読み書きError::描画対象ID重複(番号));
         }
         残りの描画対象一覧.push(対象);
     }
     let スキン = read_element::スキンを読む(&mut 入力)?;
-    read_element::頂点属性を検査する(std::iter::once(&先頭の描画対象).chain(&残りの描画対象一覧).map(|対象| 対象.形状.スキン頂点属性一覧()), スキン.as_ref())?;
+    read_element::check頂点属性(std::iter::once(&先頭の描画対象).chain(&残りの描画対象一覧).map(|対象| 対象.形状.スキン頂点属性一覧()), スキン.as_ref())?;
     let アニメーション一覧 = read_element::アニメーション一覧を読む(&mut 入力, スキン.as_ref())?;
-    入力.完了を検査する()?;
+    入力.check完了()?;
     Ok(シーン版2 {
         先頭の描画対象,
         残りの描画対象一覧,
@@ -46,9 +46,9 @@ pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: 
     })
 }
 
-fn 描画対象を読む(入力: &mut 読取位置<'_>) -> Result<描画対象版2, アセット実行時形式エラー> {
+fn 描画対象を読む(入力: &mut 読取位置<'_>) -> Result<描画対象版2, アセットの実行時形式の読み書きError> {
     Ok(描画対象版2 {
-        識別子: 描画対象ID::生成する(入力.u64()?),
+        識別子: 描画対象ID::new(入力.u64()?),
         所有チャンク: チャンク座標::番号から復元する(入力.u64()?),
         ローカルからワールド: 変換::<ローカル, ワールド>::列優先配列から生成する(read_element::行列を読む(入力)?),
         形状: 形状を読む(入力)?,
@@ -56,13 +56,13 @@ fn 描画対象を読む(入力: &mut 読取位置<'_>) -> Result<描画対象�
     })
 }
 
-fn 形状を読む(入力: &mut 読取位置<'_>) -> Result<形状版2, アセット実行時形式エラー> {
+fn 形状を読む(入力: &mut 読取位置<'_>) -> Result<形状版2, アセットの実行時形式の読み書きError> {
     match 入力.u8()? {
         通常メッシュの判別値 => Ok(形状版2::通常メッシュ(read_element::旧版のメッシュを読む(入力)?)),
         地形LODメッシュ群の判別値 => {
-            let (最詳細段, より粗い段一覧) = read_element::メッシュ列を読む(入力, read_element::メッシュ最小長, アセット実行時形式エラー::地形LOD段なし, read_element::旧版のメッシュを読む)?;
-            Ok(形状版2::地形LODメッシュ群(地形LODメッシュ群::生成する(最詳細段, より粗い段一覧)?))
+            let (最詳細段, より粗い段一覧) = read_element::メッシュ列を読む(入力, read_element::メッシュ最小長, アセットの実行時形式の読み書きError::地形LOD段なし, read_element::旧版のメッシュを読む)?;
+            Ok(形状版2::地形LODメッシュ群(地形LODメッシュ群::try_new(最詳細段, より粗い段一覧)?))
         }
-        不正 => Err(アセット実行時形式エラー::未知の描画形状(不正)),
+        不正 => Err(アセットの実行時形式の読み書きError::未知の描画形状(不正)),
     }
 }

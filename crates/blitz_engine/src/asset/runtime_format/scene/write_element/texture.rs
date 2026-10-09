@@ -3,34 +3,34 @@
 //! 版4までの並びはRGBA8の原寸1枚しか表せないため、ブロック圧縮の値を渡されたら型付きエラーで拒む。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 #[cfg(test)]
-use super::super::super::材質割当エラー;
+use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
 use super::super::texture_format_tag::格納形式の判別値を返す;
 use crate::asset::texture_storage::格納済みテクスチャ;
 
 /// テクスチャ1件を書く工程の署名。版ごとの組み立てが、自分の版の並びを書く工程をこの形で受け取る。
-pub(in crate::asset::runtime_format::scene) type テクスチャを書く工程 = fn(&mut 書込先, Option<&格納済みテクスチャ>) -> Result<(), アセット実行時形式エラー>;
+pub(in crate::asset::runtime_format::scene) type テクスチャを書く工程 = fn(&mut 書込先, Option<&格納済みテクスチャ>) -> Result<(), アセットの実行時形式の読み書きError>;
 
 /// 版4までの並びで書き出す経路は検査だけが持つ。実行時形式の書き出しは常に最新版で行うためである。
 #[cfg(test)]
-pub(in crate::asset::runtime_format::scene) fn 版4までのテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::scene) fn 版4までのテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(値) = テクスチャ else {
         出力.u8(0);
         return Ok(());
     };
     let Some(画素列) = 値.rgba8の原寸の画素列を返す() else {
-        return Err(材質割当エラー::旧版が表せないテクスチャ格納形式.into());
+        return Err(材質割当の確認Error::旧版が表せないテクスチャ格納形式.into());
     };
-    let 長さ = u64::try_from(画素列.len()).map_err(|_| アセット実行時形式エラー::長さ表現不能)?;
+    let 長さ = u64::try_from(画素列.len()).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
     有無と寸法を書く(出力, 値);
     出力.u64(長さ);
     出力.バイト列(画素列);
     Ok(())
 }
 
-pub(in crate::asset::runtime_format) fn 版5のテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format) fn 版5のテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(値) = テクスチャ else {
         出力.u8(0);
         return Ok(());
@@ -39,7 +39,7 @@ pub(in crate::asset::runtime_format) fn 版5のテクスチャを書く(出力: 
     出力.u8(格納形式の判別値を返す(値.格納形式を返す()));
     出力.件数(値.段ごとのバイト列を返す().len())?;
     for 段 in 値.段ごとのバイト列を返す() {
-        let 長さ = u64::try_from(段.len()).map_err(|_| アセット実行時形式エラー::長さ表現不能)?;
+        let 長さ = u64::try_from(段.len()).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
         出力.u64(長さ);
         出力.バイト列(段);
     }

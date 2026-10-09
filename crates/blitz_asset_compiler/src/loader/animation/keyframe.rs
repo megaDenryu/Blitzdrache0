@@ -2,15 +2,15 @@
 
 use blitz_math::秒;
 
-use blitz_engine::補間種別;
+use blitz_engine::補間Kind;
 
 use crate::error::アセットコンパイルエラー;
 
 /// CUBICSPLINEは判断42により型付きエラーで拒否する。
-pub(super) fn 補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間種別, アセットコンパイルエラー> {
+pub(super) fn 補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, アセットコンパイルエラー> {
     match 補間 {
-        gltf::animation::Interpolation::Linear => Ok(補間種別::線形),
-        gltf::animation::Interpolation::Step => Ok(補間種別::ステップ),
+        gltf::animation::Interpolation::Linear => Ok(補間Kind::線形),
+        gltf::animation::Interpolation::Step => Ok(補間Kind::ステップ),
         gltf::animation::Interpolation::CubicSpline => Err(アセットコンパイルエラー::補間CUBICSPLINE未対応),
     }
 }

@@ -42,7 +42,7 @@ impl 材質スロット語彙 {
     pub(super) fn スロットを参照する(&self, プリミティブ: &gltf::Primitive<'_>) -> Option<材質スロットID> {
         let 番号 = プリミティブ.material().index();
         let 位置 = self.番号一覧.iter().position(|登録済み| *登録済み == 番号)?;
-        u32::try_from(位置).ok().map(材質スロットID::生成する)
+        u32::try_from(位置).ok().map(材質スロットID::new)
     }
 }
 
@@ -70,7 +70,7 @@ pub(super) fn 解決する<'文書>(
     }
     Ok(材質スロットの解決結果 {
         語彙,
-        材質集合: 材質集合::生成する(割当一覧)?,
+        材質集合: 材質集合::try_new(割当一覧)?,
         参照ファイル一覧,
     })
 }

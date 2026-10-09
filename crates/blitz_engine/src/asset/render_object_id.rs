@@ -6,7 +6,7 @@ pub struct 描画対象ID(u64);
 
 impl 描画対象ID {
     /// すべてのu64を有効な識別子として受け入れる。
-    pub fn 生成する(番号: u64) -> Self {
+    pub fn new(番号: u64) -> Self {
         Self(番号)
     }
 

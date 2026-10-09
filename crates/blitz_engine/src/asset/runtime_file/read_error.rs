@@ -7,13 +7,13 @@ use blitz_file::絶対ファイルパス;
 
 #[derive(Debug, thiserror::Error)]
 #[error("{ファイル}: {事由}")]
-pub struct 実行時形式のファイルの読み取りの破れ {
+pub struct 実行時形式のファイルの読み取りError {
     ファイル: 絶対ファイルパス,
     事由: std::io::Error,
 }
 
-impl 実行時形式のファイルの読み取りの破れ {
-    pub(super) fn 生成する(ファイル: 絶対ファイルパス, 事由: std::io::Error) -> Self {
+impl 実行時形式のファイルの読み取りError {
+    pub(super) fn new(ファイル: 絶対ファイルパス, 事由: std::io::Error) -> Self {
         Self { ファイル, 事由 }
     }
 }

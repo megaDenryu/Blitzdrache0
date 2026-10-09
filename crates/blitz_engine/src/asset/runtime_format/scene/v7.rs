@@ -6,17 +6,17 @@
 #[cfg(test)]
 mod roundtrip_tests;
 
-use super::super::{アセット実行時形式エラー, アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
+use super::super::{アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
 use super::multi_material_body;
 use super::read_element::版ごとの要素の読み方;
 use super::write_element::版ごとの要素の書き方;
 use crate::asset::scene_data::シーンデータ;
 
-pub(super) fn シーン内容を格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(super) fn シーン内容を格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let 内容 = multi_material_body::マルチマテリアル本体を書く(シーン, 版ごとの要素の書き方::版7())?;
-    実行時アセットを格納する(アセット形式版::V7, 実行時アセット種別::シーン, &内容)
+    実行時アセットを格納する(アセット形式版::V7, 実行時アセットKind::シーン, &内容)
 }
 
-pub(super) fn シーン内容を読む(内容: &[u8]) -> Result<シーンデータ, アセット実行時形式エラー> {
+pub(super) fn シーン内容を読む(内容: &[u8]) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {
     multi_material_body::マルチマテリアル本体を読む(内容, 版ごとの要素の読み方::版7())
 }

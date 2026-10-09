@@ -2,13 +2,13 @@
 //! 実行時形式の書き出しは常に最新版で行うため、この経路は検査からのみ呼ぶ。
 
 use super::super::super::scene::bytes::書込先;
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes;
 use crate::asset::catalog::ファイルに書くカタログ;
 
-pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let 一覧 = bytes::安定id順に並べる(カタログ);
-    let mut 出力 = 書込先::生成する();
+    let mut 出力 = 書込先::new();
     出力.件数(一覧.len())?;
     for (id, 項目) in 一覧 {
         bytes::項目本体を書く(&mut 出力, id, 項目)?;

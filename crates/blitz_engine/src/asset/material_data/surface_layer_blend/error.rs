@@ -6,7 +6,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum 地表の層の重ね合わせデータエラー {
+pub enum 地表の層の重ね合わせデータの生成Error {
     #[error("層{層番号}のタイル倍率が正の有限値でない")]
     タイル倍率が正の有限値でない { 層番号: usize },
     #[error("地表の層の重ね合わせの{係数の名前}が0以上1以下の範囲外である")]

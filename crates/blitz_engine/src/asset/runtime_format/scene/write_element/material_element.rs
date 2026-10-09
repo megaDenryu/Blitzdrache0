@@ -2,7 +2,7 @@
 //! 読み取り側の`read_element::material_element`と対になっており、係数の範囲を確かめる場所を版の数だけ散らさない。
 //! テクスチャ1件の並びは版で変わるため`write_element::texture`が持つ。
 
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 
 /// 金属粗さPBRを表す材質種別の番号。どの版でも同じ番号である。
@@ -12,9 +12,9 @@ pub(super) const 金属粗さPBRの種別番号: u32 = 1;
 /// 注意: 番号は焼いたファイルの中に残るため、既存の番号を付け替えてはならない。
 pub(super) const 地表の層の重ね合わせの種別番号: u32 = 2;
 
-pub(super) fn 係数を書く(出力: &mut 書込先, 値: f32) -> Result<(), アセット実行時形式エラー> {
+pub(super) fn 係数を書く(出力: &mut 書込先, 値: f32) -> Result<(), アセットの実行時形式の読み書きError> {
     if !(0.0..=1.0).contains(&値) {
-        return Err(アセット実行時形式エラー::マテリアル係数範囲外);
+        return Err(アセットの実行時形式の読み書きError::マテリアル係数範囲外);
     }
     出力.f32(値)
 }

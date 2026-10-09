@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
 use super::format::テクスチャ格納形式;
-use super::level_sequence_check::縮小段の並びを検査する;
-use super::stored_texture_error::格納済みテクスチャエラー;
+use super::level_sequence_check::check縮小段の並び;
+use super::stored_texture_error::格納済みテクスチャの生成Error;
 use crate::asset::texture_data::テクスチャデータ;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -17,8 +17,8 @@ pub struct 格納済みテクスチャ {
 }
 
 impl 格納済みテクスチャ {
-    pub fn 生成する(幅: u32, 高さ: u32, 格納形式: テクスチャ格納形式, 段ごとのバイト列: Vec<Vec<u8>>) -> Result<Self, 格納済みテクスチャエラー> {
-        縮小段の並びを検査する(幅, 高さ, 格納形式, &段ごとのバイト列)?;
+    pub fn try_new(幅: u32, 高さ: u32, 格納形式: テクスチャ格納形式, 段ごとのバイト列: Vec<Vec<u8>>) -> Result<Self, 格納済みテクスチャの生成Error> {
+        check縮小段の並び(幅, 高さ, 格納形式, &段ごとのバイト列)?;
         Ok(Self {
             幅, 高さ, 格納形式, 段ごとのバイト列
         })
@@ -26,8 +26,8 @@ impl 格納済みテクスチャ {
 
     /// 復号済みのRGBA8の原寸1枚を、縮小段を持たない格納形式RGBA8の値として写す。
     /// 版4までの実行時形式が運んでいたテクスチャと、ブロック圧縮を選ばない方式で焼いたテクスチャがこの形になる。
-    pub fn rgba8の原寸から生成する(原寸: &テクスチャデータ) -> Result<Self, 格納済みテクスチャエラー> {
-        Self::生成する(原寸.幅, 原寸.高さ, テクスチャ格納形式::RGBA8, vec![原寸.rgba8.clone()])
+    pub fn try_from_rgba8の原寸(原寸: &テクスチャデータ) -> Result<Self, 格納済みテクスチャの生成Error> {
+        Self::try_new(原寸.幅, 原寸.高さ, テクスチャ格納形式::RGBA8, vec![原寸.rgba8.clone()])
     }
 
     pub fn 幅を返す(&self) -> u32 {

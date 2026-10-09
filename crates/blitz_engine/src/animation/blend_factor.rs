@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 姿勢のブレンド係数エラー {
+pub enum 姿勢のブレンド係数の生成Error {
     #[error("姿勢のブレンド係数が0から1の範囲でない: {実測}")]
     範囲の外 { 実測: f32 },
 }
@@ -19,9 +19,9 @@ pub enum 姿勢のブレンド係数エラー {
 pub struct 姿勢のブレンド係数(f32);
 
 impl 姿勢のブレンド係数 {
-    pub fn 生成する(値: f32) -> Result<Self, 姿勢のブレンド係数エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 姿勢のブレンド係数の生成Error> {
         if !(0.0..=1.0).contains(&値) {
-            return Err(姿勢のブレンド係数エラー::範囲の外 { 実測: 値 });
+            return Err(姿勢のブレンド係数の生成Error::範囲の外 { 実測: 値 });
         }
         Ok(Self(値))
     }

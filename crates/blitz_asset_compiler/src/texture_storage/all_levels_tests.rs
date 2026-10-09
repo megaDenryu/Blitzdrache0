@@ -20,8 +20,8 @@ fn 全段のバイト数が段ごとの算術と一致する() {
     let 期待一覧: Vec<usize> = [(8, 8), (4, 4), (2, 2), (1, 1)]
         .into_iter()
         .map(|(幅, 高さ)| {
-            let 寸法 = 縮小段の寸法::生成する(幅, 高さ).unwrap();
-            usize::try_from(テクスチャ格納形式::BC1.縮小段の格納バイト数を求める(寸法).unwrap()).unwrap()
+            let 寸法 = 縮小段の寸法::try_new(幅, 高さ).unwrap();
+            usize::try_from(テクスチャ格納形式::BC1.calc縮小段の格納バイト数(寸法).unwrap()).unwrap()
         })
         .collect();
     assert_eq!(長さ一覧, 期待一覧);

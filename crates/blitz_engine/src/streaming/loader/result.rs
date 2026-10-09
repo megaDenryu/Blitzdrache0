@@ -3,7 +3,7 @@
 use std::time::Duration;
 
 use crate::streaming::reset_generation::リセット世代;
-use crate::{シーンデータ, チャンク座標, 実行時シーン読込エラー};
+use crate::{シーンデータ, チャンク座標, 実行時シーンの読み込みError};
 
 #[derive(Debug)]
 pub struct チャンク読込成果 {
@@ -16,11 +16,11 @@ pub struct チャンク読込成果 {
 pub struct チャンク読込完了 {
     チャンク: チャンク座標,
     世代: リセット世代,
-    結果: Result<チャンク読込成果, 実行時シーン読込エラー>,
+    結果: Result<チャンク読込成果, 実行時シーンの読み込みError>,
 }
 
 impl チャンク読込完了 {
-    pub(super) fn 生成する(チャンク: チャンク座標, 世代: リセット世代, 結果: Result<チャンク読込成果, 実行時シーン読込エラー>) -> Self {
+    pub(super) fn 生成する(チャンク: チャンク座標, 世代: リセット世代, 結果: Result<チャンク読込成果, 実行時シーンの読み込みError>) -> Self {
         Self { チャンク, 世代, 結果 }
     }
 
@@ -33,7 +33,7 @@ impl チャンク読込完了 {
         self.世代
     }
 
-    pub fn 結果(self) -> Result<チャンク読込成果, 実行時シーン読込エラー> {
+    pub fn 結果(self) -> Result<チャンク読込成果, 実行時シーンの読み込みError> {
         self.結果
     }
 }

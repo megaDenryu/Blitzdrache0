@@ -9,18 +9,18 @@ mod conversion_tests;
 #[cfg(test)]
 mod roundtrip_tests;
 
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use super::multi_material_body;
 use super::read_element::版ごとの要素の読み方;
 #[cfg(test)]
 use super::write_element::版ごとの要素の書き方;
 use crate::asset::scene_data::シーンデータ;
 
-pub(super) fn シーン内容を読む(内容: &[u8]) -> Result<シーンデータ, アセット実行時形式エラー> {
+pub(super) fn シーン内容を読む(内容: &[u8]) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {
     multi_material_body::マルチマテリアル本体を読む(内容, 版ごとの要素の読み方::版6())
 }
 
 #[cfg(test)]
-pub(in crate::asset::runtime_format::scene) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::scene) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     multi_material_body::マルチマテリアル本体を書く(シーン, 版ごとの要素の書き方::版6())
 }

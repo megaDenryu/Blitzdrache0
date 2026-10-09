@@ -1,13 +1,13 @@
 //! 一辺と項目を決定的な座標順で版2のチャンク目録へ書く。
 
 use super::super::scene::bytes::書込先;
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use crate::streaming::チャンク目録;
 
-pub(super) fn チャンク目録内容を書く(目録: &チャンク目録) -> Result<Vec<u8>, アセット実行時形式エラー> {
+pub(super) fn チャンク目録内容を書く(目録: &チャンク目録) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let mut 一覧: Vec<_> = 目録.全登録を走査する().collect();
     一覧.sort_by_key(|(チャンク, _)| (チャンク.x(), チャンク.z()));
-    let mut 出力 = 書込先::生成する();
+    let mut 出力 = 書込先::new();
     出力.f32(目録.一辺().f32値())?;
     出力.件数(一覧.len())?;
     for (チャンク, アセット) in 一覧 {

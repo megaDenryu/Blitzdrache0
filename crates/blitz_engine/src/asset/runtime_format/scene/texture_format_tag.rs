@@ -2,17 +2,17 @@
 //! 形式の語彙そのものは`texture_storage`が持ち、ここが持つのはその語彙とファイル上の数の対応だけである。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
-use super::super::アセット実行時形式エラー;
-use crate::asset::texture_storage::{テクスチャ格納形式, 格納済みテクスチャエラー};
+use super::super::アセットの実行時形式の読み書きError;
+use crate::asset::texture_storage::{テクスチャ格納形式, 格納済みテクスチャの生成Error};
 
 const RGBA8の判別値: u8 = 0;
 const BC1の判別値: u8 = 1;
 
-pub(super) fn 判別値から格納形式を読む(判別値: u8) -> Result<テクスチャ格納形式, アセット実行時形式エラー> {
+pub(super) fn 判別値から格納形式を読む(判別値: u8) -> Result<テクスチャ格納形式, アセットの実行時形式の読み書きError> {
     match 判別値 {
         RGBA8の判別値 => Ok(テクスチャ格納形式::RGBA8),
         BC1の判別値 => Ok(テクスチャ格納形式::BC1),
-        不正 => Err(格納済みテクスチャエラー::未知の格納形式の判別値(不正).into()),
+        不正 => Err(格納済みテクスチャの生成Error::未知の格納形式の判別値(不正).into()),
     }
 }
 

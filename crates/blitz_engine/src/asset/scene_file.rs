@@ -7,7 +7,7 @@ use super::catalog::カタログ;
 use super::id::アセットID;
 use super::runtime_file::実行時形式のファイル;
 use super::runtime_format::実行時形式からシーンを読む;
-use super::runtime_load_error::実行時シーン読込エラー;
+use super::runtime_load_error::実行時シーンの読み込みError;
 use super::scene_data::シーンデータ;
 
 mod content;
@@ -23,20 +23,20 @@ impl 実行時シーンのファイル {
     /// 登録の不在をここで失敗にしないのは、不在が何を意味するかを呼び出し側の語彙が決めるためである。
     /// 起動時とホットリロードは`実行時シーン読込エラー`の未登録として、ストリーミングは`チャンク読込エラー`の
     /// 未登録として、それぞれ自分の語彙で言う。
-    pub fn カタログの安定idから作る(カタログ: &カタログ, id: &アセットID) -> Option<Self> {
-        カタログ.パスを参照する(id).map(|ファイル| Self(実行時形式のファイル::ファイルから作る(ファイル)))
+    pub fn fromカタログの安定id(カタログ: &カタログ, id: &アセットID) -> Option<Self> {
+        カタログ.パスを参照する(id).map(|ファイル| Self(実行時形式のファイル::fromファイル(ファイル)))
     }
 
-    pub fn 読み込む(&self) -> Result<シーンデータ, 実行時シーン読込エラー> {
+    pub fn 読み込む(&self) -> Result<シーンデータ, 実行時シーンの読み込みError> {
         self.内容を読み込む()?.シーンデータへ読む()
     }
 
-    pub fn 内容を読み込む(&self) -> Result<実行時シーンの内容, 実行時シーン読込エラー> {
+    pub fn 内容を読み込む(&self) -> Result<実行時シーンの内容, 実行時シーンの読み込みError> {
         実行時シーンの内容::ファイルから読み込む(self.0.clone())
     }
 
     /// 読み込みと同時に、読んだバイト数を返す。ストリーミングの計器が1チャンクあたりの読込量を数える。
-    pub(crate) fn 読み込んで読み込んだバイト数も返す(&self) -> Result<(シーンデータ, usize), 実行時シーン読込エラー> {
+    pub(crate) fn 読み込んで読み込んだバイト数も返す(&self) -> Result<(シーンデータ, usize), 実行時シーンの読み込みError> {
         let 内容 = self.内容を読み込む()?;
         let 読込バイト数 = 内容.バイト数();
         let シーン = 内容.シーンデータへ読む()?;

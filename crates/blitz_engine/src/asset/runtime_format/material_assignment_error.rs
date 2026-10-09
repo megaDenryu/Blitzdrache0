@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「入力契約と実行時形式(scene v4)」
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 材質割当エラー {
+pub enum 材質割当の確認Error {
     #[error("メッシュには1プリミティブ以上が必要である")]
     プリミティブなし,
     #[error("プリミティブのインデックス数が0である")]
@@ -25,9 +25,9 @@ pub enum 材質割当エラー {
     #[error("地表の層の重ね合わせの材質が重みテクスチャを持たない")]
     地表の層の重ね合わせに重みテクスチャが無い,
     #[error("地表の層の重ね合わせが条件を満たさない: {0}")]
-    地表の層の重ね合わせ不正(crate::asset::material_data::地表の層の重ね合わせデータエラー),
+    地表の層の重ね合わせ不正(crate::asset::material_data::地表の層の重ね合わせデータの生成Error),
     #[error("材質集合が条件を満たさない: {0}")]
-    材質集合不正(crate::asset::material_set_error::材質集合エラー),
+    材質集合不正(crate::asset::material_set_error::材質集合の生成Error),
     #[error("材質特徴集合が条件を満たさない: {0}")]
-    材質特徴集合不正(crate::asset::pbr_material_data::材質特徴集合エラー),
+    材質特徴集合不正(crate::asset::pbr_material_data::材質特徴集合の確認Error),
 }

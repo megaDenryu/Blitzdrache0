@@ -1,13 +1,13 @@
 //! 実行時世界がどの生成規則と乱数の種から焼かれたかを表す由来。
 
-use super::runtime_format::アセット実行時形式エラー;
+use super::runtime_format::アセットの実行時形式の読み書きError;
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 世界の乱数の種(u32);
 
 impl 世界の乱数の種 {
-    pub const fn 生成する(値: u32) -> Self {
+    pub const fn new(値: u32) -> Self {
         Self(値)
     }
 
@@ -21,9 +21,9 @@ impl 世界の乱数の種 {
 pub struct 世界の生成器の版(u32);
 
 impl 世界の生成器の版 {
-    pub const fn 生成する(値: u32) -> Result<Self, アセット実行時形式エラー> {
+    pub const fn 生成する(値: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
         if 値 == 0 {
-            Err(アセット実行時形式エラー::世界の由来が不正("生成器の版が0"))
+            Err(アセットの実行時形式の読み書きError::世界の由来が不正("生成器の版が0"))
         } else {
             Ok(Self(値))
         }

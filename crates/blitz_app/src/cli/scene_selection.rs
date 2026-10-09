@@ -29,7 +29,7 @@ pub(crate) struct 起動時シーン {
 impl 起動時シーン {
     /// `--scene`の文字列から起動時シーンを解く。空の文字列は安定idになれないため、ここで型付きの失敗になる。
     pub(crate) fn 文字列から解析する(文字列: &str) -> Result<Self, 起動引数エラー> {
-        let 安定id = アセットID::生成する(文字列).map_err(|誤り| 起動引数エラー::シーン名不正(誤り.to_string()))?;
+        let 安定id = アセットID::try_new(文字列).map_err(|誤り| 起動引数エラー::シーン名不正(誤り.to_string()))?;
         Ok(Self {
             安定id,
             種別: parse::文字列から世界の種別を見分ける(文字列),

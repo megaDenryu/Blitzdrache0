@@ -7,14 +7,14 @@ use std::path::PathBuf;
 
 use blitz_file::相対ファイルパス;
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
+use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
 use crate::asset::runtime_format::実行時形式からカタログを読む;
 use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
 fn カタログを作る() -> ファイルに書くカタログ {
-    let mut カタログ = ファイルに書くカタログ::空を作る();
+    let mut カタログ = ファイルに書くカタログ::empty();
     カタログ.詳細を登録する(
-        アセットID::生成する("village_chunk").unwrap(),
+        アセットID::try_new("village_chunk").unwrap(),
         相対ファイルパス::try_from斜線で区切った表記("village_chunk.blitzasset").unwrap(),
         vec![PathBuf::from("assets/village/prop.gltf")],
         アセットメタデータ {
@@ -31,9 +31,9 @@ fn カタログを作る() -> ファイルに書くカタログ {
 #[test]
 fn 版2のカタログのテクスチャ格納バイト数をそのまま最新版へ写して読む() {
     let 内容 = super::write::カタログ内容を書く(&カタログを作る()).unwrap();
-    let バイト列 = 実行時アセットを格納する(アセット形式版::V2, 実行時アセット種別::カタログ, &内容).unwrap();
+    let バイト列 = 実行時アセットを格納する(アセット形式版::V2, 実行時アセットKind::カタログ, &内容).unwrap();
     let 読み取り = 実行時形式からカタログを読む(&バイト列).unwrap();
-    let id = アセットID::生成する("village_chunk").unwrap();
+    let id = アセットID::try_new("village_chunk").unwrap();
     let メタデータ = 読み取り.項目を参照する(&id).unwrap().メタデータ();
     assert_eq!(メタデータ.テクスチャ格納バイト数, 64);
     assert_eq!(メタデータ.個体数, 8);

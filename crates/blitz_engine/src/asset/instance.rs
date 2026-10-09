@@ -16,6 +16,6 @@ pub use archetype::原型;
 pub use bounding_box::軸平行包囲領域;
 pub use bounding_sphere::境界球;
 pub use bounds::群境界;
-pub use error::インスタンス群エラー;
+pub use error::インスタンス群の生成Error;
 pub use group::インスタンス群;
 pub use placement::{チャンクの基準原点からの許容メートル, 個体配置};

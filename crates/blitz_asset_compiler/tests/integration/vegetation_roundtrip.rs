@@ -11,7 +11,7 @@ const 個体数: usize = 64;
 const 原型の頂点数: usize = 24;
 
 fn カタログを作る() -> (コンパイル時カタログ, アセットID) {
-    let Ok(id) = アセットID::生成する("vegetation_chunk") else {
+    let Ok(id) = アセットID::try_new("vegetation_chunk") else {
         panic!("検証用アセットIDを生成できなかった");
     };
     let mut カタログ = コンパイル時カタログ::空を作る();

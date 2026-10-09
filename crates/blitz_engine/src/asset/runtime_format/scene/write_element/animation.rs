@@ -2,11 +2,11 @@
 
 mod channel;
 
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::animation_clip::アニメーションクリップ;
 
-pub(in crate::asset::runtime_format::scene) fn 一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::scene) fn 一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.件数(一覧.len())?;
     for クリップ in 一覧 {
         クリップを書く(出力, クリップ, ジョイント数)?;
@@ -14,12 +14,12 @@ pub(in crate::asset::runtime_format::scene) fn 一覧を書く(出力: &mut 書�
     Ok(())
 }
 
-fn クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), アセット実行時形式エラー> {
+fn クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(ジョイント数) = ジョイント数 else {
-        return Err(アセット実行時形式エラー::スキンなしアニメーション);
+        return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);
     };
     if クリップ.ジョイントチャンネル一覧.len() != ジョイント数 {
-        return Err(アセット実行時形式エラー::アニメーションジョイント数不一致 {
+        return Err(アセットの実行時形式の読み書きError::アニメーションジョイント数不一致 {
             チャンネル数: クリップ.ジョイントチャンネル一覧.len(),
             ジョイント数,
         });
@@ -28,7 +28,7 @@ fn クリップを書く(出力: &mut 書込先, クリップ: &アニメーシ�
     出力.バイト列(クリップ.名前.as_bytes());
     let 継続秒 = クリップ.継続秒.値();
     if 継続秒 < 0.0 || !継続秒.is_finite() {
-        return Err(アセット実行時形式エラー::アニメーション継続秒不正);
+        return Err(アセットの実行時形式の読み書きError::アニメーション継続秒不正);
     }
     出力.f32(継続秒)?;
     出力.件数(ジョイント数)?;

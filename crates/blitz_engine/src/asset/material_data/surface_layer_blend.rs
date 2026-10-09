@@ -13,7 +13,7 @@ mod error;
 use crate::asset::texture_storage::格納済みテクスチャ;
 use crate::surface_layer_textures::地表層の数;
 
-pub use error::地表の層の重ね合わせデータエラー;
+pub use error::地表の層の重ね合わせデータの生成Error;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 地表の層の重ね合わせデータ {
@@ -24,15 +24,15 @@ pub struct 地表の層の重ね合わせデータ {
 }
 
 impl 地表の層の重ね合わせデータ {
-    pub fn 生成する(重みテクスチャ: 格納済みテクスチャ, 層ごとのタイル倍率: [f32; 地表層の数], 金属度係数: f32, 粗さ係数: f32) -> Result<Self, 地表の層の重ね合わせデータエラー> {
+    pub fn try_new(重みテクスチャ: 格納済みテクスチャ, 層ごとのタイル倍率: [f32; 地表層の数], 金属度係数: f32, 粗さ係数: f32) -> Result<Self, 地表の層の重ね合わせデータの生成Error> {
         for (層番号, 倍率) in 層ごとのタイル倍率.iter().enumerate() {
             if !倍率.is_finite() || *倍率 <= 0.0 {
-                return Err(地表の層の重ね合わせデータエラー::タイル倍率が正の有限値でない { 層番号 });
+                return Err(地表の層の重ね合わせデータの生成Error::タイル倍率が正の有限値でない { 層番号 });
             }
         }
         for (係数の名前, 係数) in [("金属度係数", 金属度係数), ("粗さ係数", 粗さ係数)] {
             if !(0.0..=1.0).contains(&係数) {
-                return Err(地表の層の重ね合わせデータエラー::係数範囲外 { 係数の名前 });
+                return Err(地表の層の重ね合わせデータの生成Error::係数範囲外 { 係数の名前 });
             }
         }
         Ok(Self {

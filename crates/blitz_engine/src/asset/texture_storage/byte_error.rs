@@ -5,7 +5,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum テクスチャ格納バイト数エラー {
+pub enum テクスチャ格納バイト数の計算Error {
     #[error("縮小段の幅または高さが零である: 幅{幅} 高さ{高さ}")]
     縮小段の寸法が零 { 幅: u32, 高さ: u32 }, // 連なりは1x1で止まるため零の段はどの形式でも存在しない
     #[error("縮小段の格納バイト数が64ビットで表せない: 幅{幅} 高さ{高さ}")]

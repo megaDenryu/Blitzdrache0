@@ -4,23 +4,23 @@
 //! 形状を持たないシーンは版6でも版7でも同じ並びになるため、版6の書き方でそのまま通る。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版7」
 
-use super::super::super::アセット実行時形式エラー;
+use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 #[cfg(test)]
 use crate::static_shape::静的物理形状エラー;
 use crate::static_shape::{チャンクの静的物理形状, 衝突対象の子形状, 静的な衝突対象};
 
-pub(in crate::asset::runtime_format::scene) type 静的物理形状の節を書く工程 = fn(&mut 書込先, &チャンクの静的物理形状) -> Result<(), アセット実行時形式エラー>;
+pub(in crate::asset::runtime_format::scene) type 静的物理形状の節を書く工程 = fn(&mut 書込先, &チャンクの静的物理形状) -> Result<(), アセットの実行時形式の読み書きError>;
 
 #[cfg(test)]
-pub(in crate::asset::runtime_format::scene) fn 版6までの静的物理形状を書く(_出力: &mut 書込先, 形状: &チャンクの静的物理形状) -> Result<(), アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::scene) fn 版6までの静的物理形状を書く(_出力: &mut 書込先, 形状: &チャンクの静的物理形状) -> Result<(), アセットの実行時形式の読み書きError> {
     if 形状.衝突対象数() == 0 {
         return Ok(());
     }
     Err(静的物理形状エラー::節を持たない旧版で焼こうとした.into())
 }
 
-pub(in crate::asset::runtime_format::scene) fn 版7の静的物理形状を書く(出力: &mut 書込先, 形状: &チャンクの静的物理形状) -> Result<(), アセット実行時形式エラー> {
+pub(in crate::asset::runtime_format::scene) fn 版7の静的物理形状を書く(出力: &mut 書込先, 形状: &チャンクの静的物理形状) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.件数(形状.衝突対象数())?;
     for 対象 in 形状.衝突対象一覧() {
         衝突対象を書く(出力, 対象)?;
@@ -28,7 +28,7 @@ pub(in crate::asset::runtime_format::scene) fn 版7の静的物理形状を書�
     Ok(())
 }
 
-fn 衝突対象を書く(出力: &mut 書込先, 対象: &静的な衝突対象) -> Result<(), アセット実行時形式エラー> {
+fn 衝突対象を書く(出力: &mut 書込先, 対象: &静的な衝突対象) -> Result<(), アセットの実行時形式の読み書きError> {
     let 文字列 = 対象.安定識別子().文字列().as_bytes();
     出力.件数(文字列.len())?;
     出力.バイト列(文字列);
@@ -39,7 +39,7 @@ fn 衝突対象を書く(出力: &mut 書込先, 対象: &静的な衝突対象)
     Ok(())
 }
 
-fn 子形状を書く(出力: &mut 書込先, 子形状: &衝突対象の子形状) -> Result<(), アセット実行時形式エラー> {
+fn 子形状を書く(出力: &mut 書込先, 子形状: &衝突対象の子形状) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.u32(子形状.識別子().番号を返す());
     let 直方体 = 子形状.直方体();
     let 中心 = 直方体.中心();

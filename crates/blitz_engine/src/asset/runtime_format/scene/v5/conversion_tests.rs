@@ -6,11 +6,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
+use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
 use super::super::surface_layer_fixture::地表の層の重ね合わせの静的シーンを作る;
 use crate::asset::runtime_format::実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::静的シーンを作る;
-use crate::asset::材質割当エラー;
+use crate::asset::材質割当の確認Error;
 
 fn 材料のシーン() -> crate::asset::シーンデータ {
     静的シーンを作る(vec![10, 20, 30, 255], 0.2)
@@ -18,7 +18,7 @@ fn 材料のシーン() -> crate::asset::シーンデータ {
 
 fn 版5バイト列を作る() -> Vec<u8> {
     let 内容 = super::シーン内容を書く(&材料のシーン()).unwrap();
-    実行時アセットを格納する(アセット形式版::V5, 実行時アセット種別::シーン, &内容).unwrap()
+    実行時アセットを格納する(アセット形式版::V5, 実行時アセットKind::シーン, &内容).unwrap()
 }
 
 #[test]
@@ -40,6 +40,6 @@ fn 版5と最新版の違いは形式版と静的物理形状の節だけであ�
 #[test]
 fn 版5は地表の層の重ね合わせを表せない() {
     let シーン = 地表の層の重ね合わせの静的シーンを作る();
-    assert_eq!(super::シーン内容を書く(&シーン), Err(材質割当エラー::旧版が表せない地表の層の重ね合わせ.into()));
+    assert_eq!(super::シーン内容を書く(&シーン), Err(材質割当の確認Error::旧版が表せない地表の層の重ね合わせ.into()));
     assert!(crate::asset::シーンを実行時形式へ格納する(&シーン).is_ok());
 }

@@ -3,28 +3,28 @@
 
 use blitz_math::{メートル, 大域メートル};
 
-use super::super::height_field_error::高さ場実行時形式エラー;
+use super::super::height_field_error::高さ場の実行時形式の読み書きError;
 use super::super::scene::bytes::読取位置;
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use crate::height_field::{高さ場, 高さ場諸元};
 
 /// 高さ1つのバイト数。
 const 標本のバイト数: usize = 4;
 
-pub(super) fn 高さ場内容を読む(内容: &[u8]) -> Result<高さ場, 高さ場実行時形式エラー> {
-    let mut 入力 = 読取位置::生成する(内容);
+pub(super) fn 高さ場内容を読む(内容: &[u8]) -> Result<高さ場, 高さ場の実行時形式の読み書きError> {
+    let mut 入力 = 読取位置::new(内容);
     let 格子原点の東成分 = 大域メートル::生成する(入力.f64()?);
     let 格子原点の南成分 = 大域メートル::生成する(入力.f64()?);
     let 格子間隔 = メートル::生成する(入力.f32()?);
     let 東方向の格子点数 = 入力.u32()?;
     let 南方向の格子点数 = 入力.u32()?;
     let 諸元 = 高さ場諸元::生成する(格子原点の東成分, 格子原点の南成分, 格子間隔, 東方向の格子点数, 南方向の格子点数)?;
-    let 標本数 = usize::try_from(諸元.標本数()).map_err(|_| アセット実行時形式エラー::長さ表現不能)?;
-    入力.宣言件数を確保前に検査する(標本数, 標本のバイト数)?;
+    let 標本数 = usize::try_from(諸元.標本数()).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
+    入力.check宣言件数を確保前に(標本数, 標本のバイト数)?;
     let mut 高さ一覧 = Vec::with_capacity(標本数);
     for _ in 0..標本数 {
         高さ一覧.push(メートル::生成する(入力.f32()?));
     }
-    入力.完了を検査する()?;
+    入力.check完了()?;
     Ok(高さ場::生成する(諸元, 高さ一覧)?)
 }

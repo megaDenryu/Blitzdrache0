@@ -8,7 +8,7 @@ pub struct 姿勢 {
 }
 
 impl 姿勢 {
-    pub fn 生成する(関節姿勢一覧: Vec<関節TRS>) -> Self {
+    pub fn new(関節姿勢一覧: Vec<関節TRS>) -> Self {
         Self { 関節姿勢一覧 }
     }
 

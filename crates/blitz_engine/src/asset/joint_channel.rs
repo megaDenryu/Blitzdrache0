@@ -13,7 +13,7 @@ pub struct ジョイントアニメーションチャンネル {
 
 impl ジョイントアニメーションチャンネル {
     /// どの成分も持たない(全チャンネル恒等)状態を作る。
-    pub fn 空を作る() -> Self {
+    pub fn empty() -> Self {
         Self {
             平行移動: None, 回転: None, スケール: None
         }

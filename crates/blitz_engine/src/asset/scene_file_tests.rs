@@ -12,12 +12,12 @@ fn カタログの実行時形式を読み生成物だけを監視対象にす�
     if let Err(誤り) = パス.一時ファイル経由で書き込む(&バイト列) {
         panic!("試験用実行時アセットを書けなかった: {誤り}");
     }
-    let Ok(id) = アセットID::生成する("runtime_loader_test") else {
+    let Ok(id) = アセットID::try_new("runtime_loader_test") else {
         panic!("試験用アセットIDを作れなかった");
     };
-    let mut カタログ = カタログ::空を作る();
+    let mut カタログ = カタログ::empty();
     カタログ.登録する(id.clone(), パス.clone());
-    let Some(ファイル) = 実行時シーンのファイル::カタログの安定idから作る(&カタログ, &id) else {
+    let Some(ファイル) = 実行時シーンのファイル::fromカタログの安定id(&カタログ, &id) else {
         panic!("カタログへ登録した安定IDからファイルを作れなかった");
     };
     let 結果 = ファイル.読み込む();
@@ -30,8 +30,8 @@ fn カタログの実行時形式を読み生成物だけを監視対象にす�
 
 #[test]
 fn 未登録idからはファイルを作れない() {
-    let Ok(id) = アセットID::生成する("missing") else {
+    let Ok(id) = アセットID::try_new("missing") else {
         panic!("試験用アセットIDを作れなかった");
     };
-    assert!(実行時シーンのファイル::カタログの安定idから作る(&カタログ::空を作る(), &id).is_none());
+    assert!(実行時シーンのファイル::fromカタログの安定id(&カタログ::empty(), &id).is_none());
 }

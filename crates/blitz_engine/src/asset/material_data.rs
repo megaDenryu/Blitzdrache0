@@ -2,7 +2,7 @@
 
 mod surface_layer_blend;
 
-pub use surface_layer_blend::{地表の層の重ね合わせデータ, 地表の層の重ね合わせデータエラー};
+pub use surface_layer_blend::{地表の層の重ね合わせデータ, 地表の層の重ね合わせデータの生成Error};
 
 use super::pbr_material_data::金属粗さPBRデータ;
 

@@ -3,16 +3,16 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセット種別};
+use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
 use crate::asset::draw_shape::描画形状;
 use crate::asset::runtime_format::実行時形式からシーンを読む;
 use crate::asset::runtime_scene_multi_material_tests::fixture::二材質シーンを作る;
 use crate::asset::runtime_scene_tests::静的シーンを作る;
-use crate::asset::{アセット実行時形式エラー, 材質割当エラー};
+use crate::asset::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 
 fn 版3バイト列を作る() -> Vec<u8> {
     let 内容 = super::write::シーン内容を書く(&静的シーンを作る(vec![10, 20, 30, 255], 0.2)).unwrap();
-    実行時アセットを格納する(アセット形式版::V3, 実行時アセット種別::シーン, &内容).unwrap()
+    実行時アセットを格納する(アセット形式版::V3, 実行時アセットKind::シーン, &内容).unwrap()
 }
 
 #[test]
@@ -55,6 +55,6 @@ fn 版3と最新版で先頭のヘッダー形式版が異なる() {
 fn 版3は複数プリミティブのメッシュを表せない() {
     assert_eq!(
         super::write::シーン内容を書く(&二材質シーンを作る()),
-        Err(アセット実行時形式エラー::材質割当不正(材質割当エラー::旧版が表せないプリミティブ列 { プリミティブ数: 2 }))
+        Err(アセットの実行時形式の読み書きError::材質割当不正(材質割当の確認Error::旧版が表せないプリミティブ列 { プリミティブ数: 2 }))
     );
 }

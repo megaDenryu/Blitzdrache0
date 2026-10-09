@@ -4,13 +4,13 @@
 //! アセット種別を1つ足すたびに膨らむ形にすると、シーンの検査とカタログの検査と高さ場の検査が1つの語彙へ混ざるためである。
 //! 種別ごとの検証はこの型のように種別ごとの語彙へ置き、共通ヘッダーの失敗を選択肢として畳み込む。
 
-use super::アセット実行時形式エラー;
+use super::アセットの実行時形式の読み書きError;
 use crate::height_field::高さ場エラー;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 高さ場実行時形式エラー {
+pub enum 高さ場の実行時形式の読み書きError {
     #[error(transparent)]
-    共通形式の失敗(#[from] アセット実行時形式エラー),
+    共通形式の失敗(#[from] アセットの実行時形式の読み書きError),
     #[error(transparent)]
     高さ場の内容の失敗(#[from] 高さ場エラー),
 }

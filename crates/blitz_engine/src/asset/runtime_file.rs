@@ -15,7 +15,7 @@ use std::path::PathBuf;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 pub use publication_marker::実行時アセットの公開完了印;
-pub use read_error::実行時形式のファイルの読み取りの破れ;
+pub use read_error::実行時形式のファイルの読み取りError;
 
 #[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -23,13 +23,13 @@ pub struct 実行時形式のファイル(絶対ファイルパス);
 
 impl 実行時形式のファイル {
     /// パスの木で宣言したファイルか、カタログが指す生成物のファイルから作る。
-    pub(crate) fn ファイルから作る(ファイル: &絶対ファイルパス) -> Self {
+    pub(crate) fn fromファイル(ファイル: &絶対ファイルパス) -> Self {
         Self(ファイル.clone())
     }
 
     /// このファイルの中身。blitz_engineがファイルの中身を読む唯一の口である。
-    pub(crate) fn バイト列を読む(&self) -> Result<Vec<u8>, 実行時形式のファイルの読み取りの破れ> {
-        self.0.読む().map_err(|事由| 実行時形式のファイルの読み取りの破れ::生成する(self.0.clone(), 事由))
+    pub(crate) fn バイト列を読む(&self) -> Result<Vec<u8>, 実行時形式のファイルの読み取りError> {
+        self.0.読む().map_err(|事由| 実行時形式のファイルの読み取りError::new(self.0.clone(), 事由))
     }
 
     /// このファイルが入っているディレクトリ。カタログが生成物の相対ファイルパスを繋ぐ基準になる。
@@ -38,7 +38,7 @@ impl 実行時形式のファイル {
     }
 
     /// 更新の監視へ載せるためのパスの写し。シーンの参照ファイル一覧が生のパスで持つため、生値へ戻る唯一の口である。
-    pub(crate) fn パスの写しを作る(&self) -> PathBuf {
+    pub(crate) fn toパス(&self) -> PathBuf {
         self.0.外部の道具へ渡すパス().to_path_buf()
     }
 }

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「入力契約と実行時形式(scene v4)」
 
 use super::material_data::マテリアルデータ;
-use super::material_set_error::材質集合エラー;
+use super::material_set_error::材質集合の生成Error;
 use super::material_slot_assignment::材質スロット割当;
 use super::material_slot_id::材質スロットID;
 
@@ -18,25 +18,25 @@ pub struct 材質集合 {
 impl 材質集合 {
     /// スロットIDの昇順へ整列してから保持する。並びを1つに定めるのは、同じ入力から同じバイト列を書くためである。
     /// 未使用のスロットは許容し、プリミティブが参照しないスロットがあっても拒まない。
-    pub fn 生成する(mut 割当一覧: Vec<材質スロット割当>) -> Result<Self, 材質集合エラー> {
+    pub fn try_new(mut 割当一覧: Vec<材質スロット割当>) -> Result<Self, 材質集合の生成Error> {
         if 割当一覧.is_empty() {
-            return Err(材質集合エラー::材質なし);
+            return Err(材質集合の生成Error::材質なし);
         }
         割当一覧.sort_by_key(|割当| 割当.スロット);
         for 組 in 割当一覧.windows(2) {
             let (前, 後) = (&組[0], &組[1]);
             if 前.スロット == 後.スロット {
-                return Err(材質集合エラー::スロットID重複 { 番号: 前.スロット.番号を返す() });
+                return Err(材質集合の生成Error::スロットID重複 { 番号: 前.スロット.番号を返す() });
             }
         }
         Ok(Self { 割当一覧 })
     }
 
     /// 1材質の描画対象を要素1件の材質集合へ写す。旧版のシーンからの変換もこの関数を通る。
-    pub fn 単一材質から生成する(マテリアル: マテリアルデータ) -> Self {
+    pub fn from単一材質(マテリアル: マテリアルデータ) -> Self {
         Self {
             割当一覧: vec![材質スロット割当 {
-                スロット: 材質スロットID::生成する(単一材質のスロット番号),
+                スロット: 材質スロットID::new(単一材質のスロット番号),
                 マテリアル,
             }],
         }

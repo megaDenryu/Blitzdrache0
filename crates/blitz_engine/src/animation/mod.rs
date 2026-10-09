@@ -24,8 +24,8 @@ mod skin_matrix_tests;
 mod test_support;
 
 pub use blend::ブレンドする;
-pub use blend_factor::{姿勢のブレンド係数, 姿勢のブレンド係数エラー};
+pub use blend_factor::{姿勢のブレンド係数, 姿勢のブレンド係数の生成Error};
 pub use evaluate::姿勢を評価する;
 pub use joint_pose::関節TRS;
 pub use pose::姿勢;
-pub use skin_matrix::{スキン行列を計算する, スキン行列一覧};
+pub use skin_matrix::{calcスキン行列, スキン行列List};

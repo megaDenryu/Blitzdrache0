@@ -8,7 +8,7 @@ use super::placement::チャンクの基準原点からの許容メートル;
 
 /// インスタンス群の生成が拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum インスタンス群エラー {
+pub enum インスタンス群の生成Error {
     #[error("個体配置の{成分}に有限でない値が含まれる")]
     非有限成分 { 成分: &'static str },
     #[error("個体配置の平行移動の{軸}成分がチャンクの基準原点からの許容範囲{}メートルを超えた", チャンクの基準原点からの許容メートル)]

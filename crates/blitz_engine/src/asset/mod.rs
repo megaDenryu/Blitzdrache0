@@ -62,18 +62,18 @@ pub use asset_metadata::アセットメタデータ;
 pub use catalog::{カタログ, ファイルに書くカタログ};
 pub use catalog_entry::カタログ項目;
 pub use catalog_file::実行時カタログのファイル;
-pub use catalog_load_error::実行時カタログ読込エラー;
+pub use catalog_load_error::実行時カタログの読み込みError;
 pub use draw_shape::描画形状;
 pub use height_field_sample_count::高さ場の標本数;
-pub use id::{アセットID, アセットIDエラー};
-pub use instance::{インスタンス群, インスタンス群エラー, チャンクの基準原点からの許容メートル, 個体配置, 原型, 境界球, 群境界, 軸平行包囲領域};
-pub use interpolation_kind::補間種別;
+pub use id::{アセットID, アセットIDの生成Error};
+pub use instance::{インスタンス群, インスタンス群の生成Error, チャンクの基準原点からの許容メートル, 個体配置, 原型, 境界球, 群境界, 軸平行包囲領域};
+pub use interpolation_kind::補間Kind;
 pub use joint::ジョイント;
 pub use joint_channel::ジョイントアニメーションチャンネル;
 pub use keyframe_channel::チャンネル;
-pub use material_data::{マテリアルデータ, 地表の層の重ね合わせデータ, 地表の層の重ね合わせデータエラー};
+pub use material_data::{マテリアルデータ, 地表の層の重ね合わせデータ, 地表の層の重ね合わせデータの生成Error};
 pub use material_set::材質集合;
-pub use material_set_error::材質集合エラー;
+pub use material_set_error::材質集合の生成Error;
 pub use material_slot_assignment::材質スロット割当;
 pub use material_slot_id::材質スロットID;
 pub use mesh_data::メッシュデータ;
@@ -84,16 +84,16 @@ pub use render_object_id::描画対象ID;
 pub use runtime_file::*;
 pub(crate) use runtime_format::mesh_layout;
 pub use runtime_format::{
-    アセット実行時形式エラー, アセット形式版, カタログを実行時形式へ格納する, シーンを実行時形式へ格納する, チャンク目録を実行時形式へ格納する, 実行時アセット, 実行時アセットを格納する, 実行時アセットを開く, 実行時アセット種別,
-    実行時形式からカタログを読む, 実行時形式からシーンを読む, 実行時形式からチャンク目録を読む, 実行時形式から高さ場を読む, 材質割当エラー, 高さ場を実行時形式へ格納する, 高さ場実行時形式エラー,
+    アセットの実行時形式の読み書きError, アセット形式版, カタログを実行時形式へ格納する, シーンを実行時形式へ格納する, チャンク目録を実行時形式へ格納する, 実行時アセット, 実行時アセットを格納する, 実行時アセットを開く, 実行時アセットKind,
+    実行時形式からカタログを読む, 実行時形式からシーンを読む, 実行時形式からチャンク目録を読む, 実行時形式から高さ場を読む, 材質割当の確認Error, 高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError,
 };
-pub use runtime_load_error::実行時シーン読込エラー;
+pub use runtime_load_error::実行時シーンの読み込みError;
 pub use scene_data::シーンデータ;
 pub use scene_file::{実行時シーンのファイル, 実行時シーンの内容};
 pub use skin_data::スキンデータ;
 pub use skin_vertex_attribute::スキン頂点属性;
 pub use static_trs::静的TRS;
-pub use terrain_lod_meshes::{地形LODメッシュ群, 地形LODメッシュ群エラー};
+pub use terrain_lod_meshes::{地形LODメッシュ群, 地形LODメッシュ群の生成Error};
 pub use texture_data::テクスチャデータ;
 pub use vertex_attribute::メッシュ頂点属性;
 pub use world_provenance::{世界の乱数の種, 世界の生成器の版, 世界の由来};

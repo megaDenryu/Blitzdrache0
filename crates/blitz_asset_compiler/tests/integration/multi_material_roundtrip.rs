@@ -7,7 +7,7 @@ use blitz_asset_compiler::{コンパイル時カタログ, ソースアセット
 use blitz_engine::{アセットID, チャンク座標, 実行時形式からシーンを読む, 描画形状};
 
 fn 試験用カタログ() -> (コンパイル時カタログ, アセットID) {
-    let id = match アセットID::生成する("multi_material") {
+    let id = match アセットID::try_new("multi_material") {
         Ok(id) => id,
         Err(誤り) => panic!("試験用IDの生成に失敗した: {誤り}"),
     };

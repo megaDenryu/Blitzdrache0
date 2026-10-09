@@ -1,6 +1,6 @@
 //! アセット実行時形式の共通ヘッダー検査で返す失敗型。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum アセット実行時形式エラー {
+pub enum アセットの実行時形式の読み書きError {
     #[error("アセット実行時形式のヘッダーが24バイト未満だった: {実長}バイト")]
     ヘッダー不足 { 実長: usize },
     #[error("アセット実行時形式の固定識別値が一致しない")]
@@ -34,9 +34,9 @@ pub enum アセット実行時形式エラー {
     #[error("地形LODメッシュ群に1段も含まれていない")]
     地形LOD段なし,
     #[error("地形LODメッシュ群が条件を満たさない: {0}")]
-    地形LODメッシュ群不正(#[from] crate::asset::terrain_lod_meshes::地形LODメッシュ群エラー),
+    地形LODメッシュ群不正(#[from] crate::asset::terrain_lod_meshes::地形LODメッシュ群の生成Error),
     #[error("インスタンス群が条件を満たさない: {0}")]
-    インスタンス群不正(#[from] crate::asset::instance::インスタンス群エラー),
+    インスタンス群不正(#[from] crate::asset::instance::インスタンス群の生成Error),
     #[error("シーン内容で描画対象ID {0}が重複している")]
     描画対象ID重複(u64),
     #[error("未知のマテリアル種別だった: {0}")]
@@ -46,7 +46,7 @@ pub enum アセット実行時形式エラー {
     #[error("不正な有無判別値だった: {0}")]
     不正な有無判別値(u8),
     #[error("テクスチャの格納が条件を満たさない: {0}")]
-    格納済みテクスチャ不正(#[from] crate::asset::texture_storage::格納済みテクスチャエラー),
+    格納済みテクスチャ不正(#[from] crate::asset::texture_storage::格納済みテクスチャの生成Error),
     #[error("メッシュには1頂点以上が必要である")]
     頂点なし,
     #[error("メッシュには1インデックス以上が必要である")]
@@ -54,7 +54,7 @@ pub enum アセット実行時形式エラー {
     #[error("インデックス{インデックス}が頂点数{頂点数}の範囲外である")]
     インデックス範囲外 { インデックス: u32, 頂点数: usize },
     #[error("プリミティブ列と材質集合が条件を満たさない: {0}")]
-    材質割当不正(#[from] super::material_assignment_error::材質割当エラー),
+    材質割当不正(#[from] super::material_assignment_error::材質割当の確認Error),
     #[error("文字列がUTF-8として不正である")]
     不正な文字列,
     #[error("スキンのジョイント一覧が空である")]
@@ -90,7 +90,7 @@ pub enum アセット実行時形式エラー {
     #[error("カタログの世界の由来が不正だった: {0}")]
     世界の由来が不正(&'static str),
     #[error("チャンク目録の内容が不正だった: {0}")]
-    チャンク目録不正(#[from] super::chunk_directory_error::チャンク目録実行時形式エラー),
+    チャンク目録不正(#[from] super::chunk_directory_error::チャンク目録の実行時形式の読み書きError),
     #[error("静的物理形状が条件を満たさない: {0}")]
     静的物理形状不正(#[from] crate::static_shape::静的物理形状エラー),
 }

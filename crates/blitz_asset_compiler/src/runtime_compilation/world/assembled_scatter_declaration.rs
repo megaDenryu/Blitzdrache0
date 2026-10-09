@@ -29,7 +29,7 @@ fn 指定を1件作る(宣言: &部品で組む散布の宣言) -> Result<部品
         .規則の種類
         .部品一覧()
         .iter()
-        .map(|識別| アセットID::生成する(識別.安定id()).map_err(|誤り| 誤り.to_string()))
+        .map(|識別| アセットID::try_new(識別.安定id()).map_err(|誤り| 誤り.to_string()))
         .collect::<Result<Vec<アセットID>, String>>()?;
     let (規則, 種の起点) = 宣言.規則の種類.規則と種の起点を組む()?;
     Ok(部品で組む散布の指定 {

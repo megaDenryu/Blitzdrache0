@@ -5,11 +5,11 @@
 
 use super::super::scene::bytes::書込先;
 use super::super::scene::write_element::版5のテクスチャを書く;
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use crate::surface_layer_textures::地表層テクスチャ集;
 
-pub(super) fn 地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセット実行時形式エラー> {
-    let mut 出力 = 書込先::生成する();
+pub(super) fn 地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+    let mut 出力 = 書込先::new();
     出力.件数(テクスチャ集.材質ごとのタイル().len())?;
     for タイル in テクスチャ集.材質ごとのタイル() {
         let 材質名 = タイル.材質名().文字列().as_bytes();

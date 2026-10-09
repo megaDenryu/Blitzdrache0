@@ -23,7 +23,7 @@ impl チャンク目録ソース項目 {
         let (Ok(x), Ok(z)) = (x文字列.parse::<i32>(), z文字列.parse::<i32>()) else {
             return Err(行不正のエラーを作る(行番号, 行));
         };
-        let Ok(アセット) = アセットID::生成する(id文字列) else {
+        let Ok(アセット) = アセットID::try_new(id文字列) else {
             return Err(行不正のエラーを作る(行番号, 行));
         };
         let Ok(ソース相対パス) = 相対ファイルパス::try_from斜線で区切った表記(パス文字列) else {

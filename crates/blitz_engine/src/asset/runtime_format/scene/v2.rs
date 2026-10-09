@@ -46,10 +46,10 @@ pub(super) enum 形状版2 {
 
 impl シーン版2 {
     /// 参照ファイル一覧は読込器がファイルパスを足すため空で作る。
-    pub(super) fn 最新へ変換する(self) -> シーンデータ {
-        シーンデータ::生成する(
-            self.先頭の描画対象.最新へ変換する(),
-            self.残りの描画対象一覧.into_iter().map(描画対象版2::最新へ変換する).collect(),
+    pub(super) fn into最新(self) -> シーンデータ {
+        シーンデータ::new(
+            self.先頭の描画対象.into最新(),
+            self.残りの描画対象一覧.into_iter().map(描画対象版2::into最新).collect(),
             Vec::new(),
             self.スキン,
             self.アニメーション一覧,
@@ -58,13 +58,13 @@ impl シーン版2 {
 }
 
 impl 描画対象版2 {
-    fn 最新へ変換する(self) -> 描画対象データ {
-        描画対象データ::生成する(self.識別子, self.所有チャンク, self.ローカルからワールド, self.形状.最新へ変換する(), 材質集合::単一材質から生成する(self.マテリアル))
+    fn into最新(self) -> 描画対象データ {
+        描画対象データ::new(self.識別子, self.所有チャンク, self.ローカルからワールド, self.形状.into最新(), 材質集合::from単一材質(self.マテリアル))
     }
 }
 
 impl 形状版2 {
-    fn 最新へ変換する(self) -> 描画形状 {
+    fn into最新(self) -> 描画形状 {
         match self {
             Self::通常メッシュ(メッシュ) => 描画形状::通常メッシュ(メッシュ),
             Self::地形LODメッシュ群(群) => 描画形状::地形LODメッシュ群(群),

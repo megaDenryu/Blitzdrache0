@@ -7,16 +7,16 @@ use std::path::{Path, PathBuf};
 use blitz_file::相対ファイルパス;
 
 use super::super::scene::bytes::{書込先, 読取位置};
-use super::super::アセット実行時形式エラー;
+use super::super::アセットの実行時形式の読み書きError;
 use crate::asset::{catalog_entry::カタログ項目, id::アセットID};
 
 /// 容量メタデータを除いた項目1件の最小バイト数。ID長4 + パス長4 + 依存数4に、最短のIDとパスを足した値である。
 pub(super) const メタデータ以外の項目最小長: usize = 14;
 
-pub(super) fn 項目本体を読む(入力: &mut 読取位置<'_>) -> Result<(String, アセットID, 相対ファイルパス, Vec<PathBuf>), アセット実行時形式エラー> {
+pub(super) fn 項目本体を読む(入力: &mut 読取位置<'_>) -> Result<(String, アセットID, 相対ファイルパス, Vec<PathBuf>), アセットの実行時形式の読み書きError> {
     let id文字列 = 文字列を読む(入力)?.to_string();
-    let id = アセットID::生成する(&id文字列).map_err(|_| アセット実行時形式エラー::不正な文字列)?;
-    let 実行時パス = 相対ファイルパス::try_from斜線で区切った表記(文字列を読む(入力)?).map_err(|_| アセット実行時形式エラー::不正なパス)?;
+    let id = アセットID::try_new(&id文字列).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)?;
+    let 実行時パス = 相対ファイルパス::try_from斜線で区切った表記(文字列を読む(入力)?).map_err(|_| アセットの実行時形式の読み書きError::不正なパス)?;
     let 依存数 = 入力.件数(5)?;
     let mut 依存一覧 = Vec::with_capacity(依存数);
     for _ in 0..依存数 {
@@ -25,7 +25,7 @@ pub(super) fn 項目本体を読む(入力: &mut 読取位置<'_>) -> Result<(St
     Ok((id文字列, id, 実行時パス, 依存一覧))
 }
 
-pub(super) fn 項目本体を書く(出力: &mut 書込先, id: &アセットID, 項目: &カタログ項目<相対ファイルパス>) -> Result<(), アセット実行時形式エラー> {
+pub(super) fn 項目本体を書く(出力: &mut 書込先, id: &アセットID, 項目: &カタログ項目<相対ファイルパス>) -> Result<(), アセットの実行時形式の読み書きError> {
     文字列を書く(出力, id.文字列を返す())?;
     文字列を書く(出力, &項目.実行時パス().to_string())?;
     出力.件数(項目.ソース依存一覧().len())?;
@@ -42,17 +42,17 @@ pub(super) fn 安定id順に並べる(カタログ: &crate::asset::catalog::フ�
     一覧
 }
 
-fn 文字列を読む<'a>(入力: &mut 読取位置<'a>) -> Result<&'a str, アセット実行時形式エラー> {
+fn 文字列を読む<'a>(入力: &mut 読取位置<'a>) -> Result<&'a str, アセットの実行時形式の読み書きError> {
     let 長さ = 入力.usize()?;
-    std::str::from_utf8(入力.バイト列(長さ)?).map_err(|_| アセット実行時形式エラー::不正な文字列)
+    std::str::from_utf8(入力.バイト列(長さ)?).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)
 }
 
-fn パスを書く(出力: &mut 書込先, パス: &Path) -> Result<(), アセット実行時形式エラー> {
-    let 文字列 = パス.to_str().ok_or(アセット実行時形式エラー::不正なパス)?.replace('\\', "/");
+fn パスを書く(出力: &mut 書込先, パス: &Path) -> Result<(), アセットの実行時形式の読み書きError> {
+    let 文字列 = パス.to_str().ok_or(アセットの実行時形式の読み書きError::不正なパス)?.replace('\\', "/");
     文字列を書く(出力, &文字列)
 }
 
-fn 文字列を書く(出力: &mut 書込先, 値: &str) -> Result<(), アセット実行時形式エラー> {
+fn 文字列を書く(出力: &mut 書込先, 値: &str) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.件数(値.len())?;
     出力.バイト列(値.as_bytes());
     Ok(())

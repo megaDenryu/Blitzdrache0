@@ -23,7 +23,7 @@ pub enum 書き出しError {
     地表材質の重み格子処理に失敗(#[from] blitz_asset_compiler::地表材質の重み格子エラー),
 
     #[error("アセットIDの生成に失敗した: {0}")]
-    アセットIDが不正(#[from] blitz_engine::アセットIDエラー),
+    アセットIDが不正(#[from] blitz_engine::アセットIDの生成Error),
 
     #[error("数値の変換に失敗した: {0}")]
     数値変換に失敗(String),

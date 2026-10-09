@@ -22,12 +22,12 @@ impl 置いた個体の数 {
     }
 
     pub(crate) fn 配置列の長さから生成する(長さ: usize) -> Result<Self, アセットコンパイルエラー> {
-        let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセット実行時形式エラー::長さ表現不能)?;
+        let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(数))
     }
 
     pub fn 足す(self, 他: Self) -> Result<Self, アセットコンパイルエラー> {
-        let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセット実行時形式エラー::長さ表現不能)?;
+        let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(合計))
     }
 

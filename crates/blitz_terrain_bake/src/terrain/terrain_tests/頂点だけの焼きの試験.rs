@@ -9,7 +9,7 @@ use crate::{calc地形の単色材質, 頂点だけの焼き, 高さ格子, calc
 // 格子をゲームの経路で焼いた段ごとの頂点一覧。
 fn ゲームの経路の段ごとの頂点(格子: &高さ格子) -> Vec<Vec<メッシュ頂点属性>> {
     let 地面 = calc高さ格子の地面の描画対象(格子, チャンク座標::生成する(0, 0), 0, calc地形の単色材質([1.0; 4])).unwrap();
-    段別メッシュを取り出す(&blitz_engine::シーンデータ::生成する(地面, Vec::new(), Vec::new(), None, Vec::new()))
+    段別メッシュを取り出す(&blitz_engine::シーンデータ::new(地面, Vec::new(), Vec::new(), None, Vec::new()))
         .into_iter()
         .map(|メッシュ| メッシュ.頂点一覧)
         .collect()

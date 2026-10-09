@@ -12,8 +12,8 @@ fn 現行対象を残して残置物だけを削除する() {
     let 置き場 = crate::試験の置き場::作り直す("output_cleanup_residual");
     let ルート = 実行時形式の出力ルート::作る(置き場.clone()).unwrap();
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
-    let 残すid = アセットID::生成する("kept").unwrap();
-    let 消すid = アセットID::生成する("residual").unwrap();
+    let 残すid = アセットID::try_new("kept").unwrap();
+    let 消すid = アセットID::try_new("residual").unwrap();
     ルート.実行時カタログを書き出す(b"catalog").unwrap();
     ルート.チャンク目録を書き出す(b"directory", 0).unwrap();
     ルート.アセットを書き出す(&残すid, b"asset").unwrap();
