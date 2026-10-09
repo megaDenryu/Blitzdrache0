@@ -18,7 +18,7 @@ export class チャンク編集筆致ハンドラ {
         private readonly _同期: チャンク編集同期サービス,
     ) {}
 
-    public 押し時(ボタン: number): void {
+    public on押し(ボタン: number): void {
         if (ボタン === 0) {
             this._筆致通過点列 = []
             const チャンク = this._モデル.チャンクを取得する(this._状態.対象チャンク座標)
@@ -28,7 +28,7 @@ export class チャンク編集筆致ハンドラ {
         }
     }
 
-    public 移動時(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
+    public on移動(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
         const ビュー = this._部品.三次元ビュー
         const ブラシモードか = this._状態.モード === '造成' || this._状態.モード === '地表ペイント'
         if (ブラシモードか) {
@@ -63,7 +63,7 @@ export class チャンク編集筆致ハンドラ {
     }
 
     // 筆致は正本を直接書き換えるため、見下ろし図の下書きと正本の揃いを「正本が新しい」へ変え、差し戻しで変更前へ戻せるよう断片に持たせる。
-    public 離し時(ボタン: number): void {
+    public on離し(ボタン: number): void {
         if (ボタン === 0 && this._直前の揃い退避 !== null && this._筆致通過点列.length > 0) {
             const 変更前の揃い = this._直前の揃い退避
             const チャンク = this._モデル.チャンクを取得する(this._状態.対象チャンク座標)
