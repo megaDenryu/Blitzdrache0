@@ -47,7 +47,7 @@ pub(super) struct 件数を変えた並びの対 {
 }
 
 impl 件数を変えた並びの対 {
-    pub(super) const fn 生成する(
+    pub(super) const fn new(
         入口の名前: &'static str, 突き合わせの見出し: &'static str, シーン名: 検収シーン名, 出力ディレクトリ: 絵の書き出し先の読み出し, 少ないほう: 検収する並び1つ, 多いほう: 検収する並び1つ
     ) -> Self {
         Self {

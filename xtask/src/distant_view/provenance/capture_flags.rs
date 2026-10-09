@@ -70,7 +70,7 @@ impl 採取の旗 {
         self.局所可視性を使うか
     }
 
-    pub(super) fn 行にする(&self) -> String {
+    pub(super) fn to行(&self) -> String {
         format!(
             "{旗の行の前置き}ssao={} distant-shadow={} post={} shadow-visibility={} no-explicit-bands={} no-shadow-casters={}",
             入切(self.局所可視性を使うか),

@@ -19,6 +19,6 @@ pub const 飽和割合の上限: f64 = 0.02;
 /// 判定領域に許す黒潰れ画素の割合の上限。影に入った面や粗い金属は暗く写るため、完全な黒でなければよいという広さに取る。
 pub const 黒潰れ割合の上限: f64 = 0.20;
 
-pub fn 割合にする(件数: u64, 画素数: u64) -> f64 {
+pub fn calc割合(件数: u64, 画素数: u64) -> f64 {
     f64::from(u32::try_from(件数).unwrap_or(u32::MAX)) / f64::from(u32::try_from(画素数).unwrap_or(u32::MAX))
 }

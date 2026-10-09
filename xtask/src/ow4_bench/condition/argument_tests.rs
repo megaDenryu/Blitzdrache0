@@ -6,7 +6,7 @@
 mod tests {
     use super::super::*;
 
-    fn 語列にする(語一覧: &[&str]) -> Vec<String> {
+    fn to語列(語一覧: &[&str]) -> Vec<String> {
         語一覧.iter().map(|語| (*語).to_string()).collect()
     }
 
@@ -21,7 +21,7 @@ mod tests {
 
     #[test]
     fn 物量点と条件を混ぜて並べられる() {
-        let 読み = 引数を読む(&語列にする(&["4000", "--production-draw", "--time-of-day", "61200"])).unwrap();
+        let 読み = 引数を読む(&to語列(&["4000", "--production-draw", "--time-of-day", "61200"])).unwrap();
         assert_eq!(読み.物量点一覧, vec![4000]);
         assert_eq!(読み.条件.描画, 描画条件::本番の描画);
         assert_eq!(読み.条件.一日内時刻の秒, Some(61200));
@@ -35,7 +35,7 @@ mod tests {
 
     #[test]
     fn シャドウの軸を物量点や時刻と混ぜて並べられる() {
-        let 語列 = 語列にする(&["4000", "--shadow-resolution", "1024", "--time-of-day", "61200", "--no-instance-shadow"]);
+        let 語列 = to語列(&["4000", "--shadow-resolution", "1024", "--time-of-day", "61200", "--no-instance-shadow"]);
         let 読み = 引数を読む(&語列).unwrap();
         assert_eq!(読み.物量点一覧, vec![4000]);
         assert_eq!(読み.条件.一日内時刻の秒, Some(61200));
@@ -44,7 +44,7 @@ mod tests {
 
     #[test]
     fn 値の無い時刻指定と零の物量点は失敗にする() {
-        assert!(引数を読む(&語列にする(&["--time-of-day"])).is_err());
-        assert!(引数を読む(&語列にする(&["0"])).is_err());
+        assert!(引数を読む(&to語列(&["--time-of-day"])).is_err());
+        assert!(引数を読む(&to語列(&["0"])).is_err());
     }
 }

@@ -6,7 +6,7 @@
 
 mod judgment;
 
-use super::report_line::{数を読む, 見送りが無いことを確かめる};
+use super::report_line::{数を読む, check見送りが無いこと};
 use crate::acceptance::{検収エラー, 終了時報告};
 use crate::report_heading::報告の見出し;
 
@@ -21,7 +21,7 @@ pub(super) struct 注入の観測 {
 }
 
 pub(super) fn 取り出して判定する(報告: &終了時報告) -> Result<注入の観測, 検収エラー> {
-    見送りが無いことを確かめる(報告, "合成入力の突き合わせ")?;
+    check見送りが無いこと(報告, "合成入力の突き合わせ")?;
     let 行 = 報告.見出しの1行(&突き合わせの見出し)?;
     let 観測 = 注入の観測 {
         全画素数: 数を読む(&行, "全画素")?,
