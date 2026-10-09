@@ -9,7 +9,7 @@
 pub struct 画素件数(u32);
 
 impl 画素件数 {
-    pub fn 生成する(値: u32) -> Self {
+    pub fn new(値: u32) -> Self {
         Self(値)
     }
 

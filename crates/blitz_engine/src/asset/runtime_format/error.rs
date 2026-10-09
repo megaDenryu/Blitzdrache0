@@ -92,5 +92,5 @@ pub enum アセットの実行時形式の読み書きError {
     #[error("チャンク目録の内容が不正だった: {0}")]
     チャンク目録不正(#[from] super::chunk_directory_error::チャンク目録の実行時形式の読み書きError),
     #[error("静的物理形状が条件を満たさない: {0}")]
-    静的物理形状不正(#[from] crate::static_shape::静的物理形状エラー),
+    静的物理形状不正(#[from] crate::static_shape::静的物理形状の生成Error),
 }

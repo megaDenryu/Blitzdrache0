@@ -37,5 +37,5 @@ mod query_gather;
 mod truncated_cover;
 
 pub use candidate::静的な子形状の候補;
-pub use error::静的世界の候補の選別エラー;
+pub use error::静的世界の候補の選別Error;
 pub use query::静的世界の候補の選別;

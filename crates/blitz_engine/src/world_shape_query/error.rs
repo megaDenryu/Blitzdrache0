@@ -10,7 +10,7 @@ use blitz_collision::oriented_box::直方体の問い合わせエラー;
 use blitz_collision::shape::{カプセルの生成エラー, 形の局所座標の生成エラー};
 use blitz_math::方向エラー;
 
-use crate::static_shape::index::静的世界の候補の選別エラー;
+use crate::static_shape::index::静的世界の候補の選別Error;
 
 /// 地形と建物の両方への問い合わせが拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
@@ -23,7 +23,7 @@ pub enum 世界の形への問い合わせエラー {
     地形の掃引を評価できない(#[from] カプセルの掃引の問い合わせエラー),
     /// 覆いに触れうる子形状の候補を挙げられなかった。
     #[error("静的世界の候補を選別できない: {0}")]
-    候補を選別できない(#[from] 静的世界の候補の選別エラー),
+    候補を選別できない(#[from] 静的世界の候補の選別Error),
     /// 掃引するカプセルを、半径がその条件を満たさないために作れなかった。
     #[error("掃引するカプセルを作れない: {0}")]
     掃引するカプセルを作れない(#[from] カプセルの生成エラー),

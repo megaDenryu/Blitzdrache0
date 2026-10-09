@@ -1,6 +1,6 @@
 //! 太陽天頂区間の跨ぎ報告が途中で止まる原因。描画を伴わない報告のため起動エラーへは合流させず、この報告の中で閉じる。
 
-use blitz_engine::sky::天空状態エラー;
+use blitz_engine::sky::天空状態の計算Error;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -12,5 +12,5 @@ pub(super) enum 跨ぎ報告エラー {
     いちばん下の区間に下側が無い,
 
     #[error("跨ぎの列挙か区間の作り直しが成立しなかった: {0}")]
-    天空状態が導けない(#[from] 天空状態エラー),
+    天空状態が導けない(#[from] 天空状態の計算Error),
 }

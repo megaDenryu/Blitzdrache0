@@ -3,7 +3,7 @@
 use blitz_math::メートル;
 
 use super::{密度分布, 消散係数RGB};
-use crate::sky::天空状態エラー;
+use crate::sky::天空状態の計算Error;
 
 /// 地表での散乱係数(毎メートル)。波長の4乗に反比例するため青が最も強い。
 /// 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の地球パラメータ。
@@ -21,7 +21,7 @@ pub struct レイリー成分 {
 }
 
 impl レイリー成分 {
-    pub fn 生成する(散乱係数: 消散係数RGB, 尺度高度: メートル) -> Result<Self, 天空状態エラー> {
+    pub fn try_new(散乱係数: 消散係数RGB, 尺度高度: メートル) -> Result<Self, 天空状態の計算Error> {
         密度分布::指数分布(尺度高度)?;
         Ok(Self { 散乱係数, 尺度高度 })
     }

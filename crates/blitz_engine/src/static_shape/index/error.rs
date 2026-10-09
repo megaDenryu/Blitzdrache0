@@ -12,7 +12,7 @@ use crate::チャンク格子エラー;
 
 /// 候補の選別が拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 静的世界の候補の選別エラー {
+pub enum 静的世界の候補の選別Error {
     /// チャンクの一辺から格子を組めないか、覆いの端をチャンクの座標へ写せない。
     #[error("覆いをチャンクの格子へ写せない: {0}")]
     覆いを格子へ写せない(#[from] チャンク格子エラー),

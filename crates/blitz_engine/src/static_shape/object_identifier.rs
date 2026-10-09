@@ -8,7 +8,7 @@
 
 use std::fmt;
 
-use super::error::静的物理形状エラー;
+use super::error::静的物理形状の生成Error;
 
 /// チャンクの中で1つの静的な衝突対象を指す、正準化済みの文字列。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -19,12 +19,12 @@ pub struct 衝突対象の安定識別子 {
 impl 衝突対象の安定識別子 {
     /// 空の文字列と、正準でない文字列(前後に空白が付いたもの)を拒む。落とさずに拒むのは、正準化がここより上流で
     /// 済んでおり、ここで黙って落とすと重複の判定を通った文字列と焼き上がりの文字列が食い違うためである。
-    pub fn 生成する(文字列: &str) -> Result<Self, 静的物理形状エラー> {
+    pub fn 生成する(文字列: &str) -> Result<Self, 静的物理形状の生成Error> {
         if 文字列.is_empty() {
-            return Err(静的物理形状エラー::安定識別子が空);
+            return Err(静的物理形状の生成Error::安定識別子が空);
         }
         if 文字列 != 文字列.trim() {
-            return Err(静的物理形状エラー::安定識別子が前後に空白を持つ);
+            return Err(静的物理形状の生成Error::安定識別子が前後に空白を持つ);
         }
         Ok(Self { 文字列: 文字列.to_string() })
     }

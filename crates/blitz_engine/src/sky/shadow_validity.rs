@@ -11,7 +11,7 @@ pub enum 影の有効性 {
 }
 
 impl 影の有効性 {
-    pub(super) fn 昼係数から決める(昼係数: 昼係数) -> Self {
+    pub(super) fn from昼係数(昼係数: 昼係数) -> Self {
         if 昼係数.昼側か() { Self::有効 } else { Self::無効 }
     }
 }

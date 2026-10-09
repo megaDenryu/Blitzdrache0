@@ -14,7 +14,7 @@
 pub struct 明るさの圧縮前のHDR画素([f32; 3]);
 
 impl 明るさの圧縮前のHDR画素 {
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Self {
+    pub fn new(赤: f32, 緑: f32, 青: f32) -> Self {
         Self([赤, 緑, 青])
     }
 
@@ -34,7 +34,7 @@ impl 明るさの圧縮前のHDR画素 {
 pub struct 明るさの圧縮前の相対輝度(f32);
 
 impl 明るさの圧縮前の相対輝度 {
-    pub fn 生成する(値: f32) -> Self {
+    pub fn new(値: f32) -> Self {
         Self(値)
     }
 

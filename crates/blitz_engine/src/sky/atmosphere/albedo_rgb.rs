@@ -1,6 +1,6 @@
 //! 地表が入射光を跳ね返す割合を、赤・緑・青の3成分で表した反射率。
 
-use crate::sky::天空状態エラー;
+use crate::sky::天空状態の計算Error;
 
 /// 地球の代表値として使う反射率。Bruneton 2017実装のデモが全波長で採る0.1に合わせる。
 /// 0にすると地面からの照り返しが完全に消えて多重散乱の検証条件として退化するため、正の値を既定に置く。
@@ -16,11 +16,11 @@ pub struct 地表反射率RGB {
 }
 
 impl 地表反射率RGB {
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Result<Self, 天空状態エラー> {
+    pub fn try_new(赤: f32, 緑: f32, 青: f32) -> Result<Self, 天空状態の計算Error> {
         let 成分 = [赤, 緑, 青];
         for 値 in 成分 {
             if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-                return Err(天空状態エラー::値域外("地表反射率RGB", 値));
+                return Err(天空状態の計算Error::値域外("地表反射率RGB", 値));
             }
         }
         Ok(Self { 成分 })

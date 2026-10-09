@@ -4,7 +4,7 @@ use blitz_math::ラジアン;
 use blitz_render::atmosphere::{単位方向, 天頂余弦};
 use blitz_render::distant_environment::ワールドの太陽方向;
 
-use super::天空状態エラー;
+use super::天空状態の計算Error;
 
 /// 地表から太陽へ向かう単位ベクトル。ワールド軸は X が東、Y が天頂、Z が南であり、北は Z の負の向きである。
 /// 不変条件: 3成分は有限であり、長さが1である(生成時に正規化する)。
@@ -14,11 +14,11 @@ pub struct 太陽方向 {
 }
 
 impl 太陽方向 {
-    pub fn 生成する(東: f32, 天頂: f32, 南: f32) -> Result<Self, 天空状態エラー> {
+    pub fn try_new(東: f32, 天頂: f32, 南: f32) -> Result<Self, 天空状態の計算Error> {
         let 成分 = [東, 天頂, 南];
         let 長さ二乗: f32 = 成分.iter().map(|値| 値 * 値).sum();
         if !長さ二乗.is_finite() || 長さ二乗 <= f32::EPSILON {
-            return Err(天空状態エラー::太陽方向が単位ベクトルでない);
+            return Err(天空状態の計算Error::太陽方向が単位ベクトルでない);
         }
         let 逆長さ = 長さ二乗.sqrt().recip();
         Ok(Self { 成分: 成分.map(|値| 値 * 逆長さ) })

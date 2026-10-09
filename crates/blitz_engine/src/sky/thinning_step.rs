@@ -20,13 +20,13 @@ pub struct 間引きの刻みの設定 {
 }
 
 impl 間引きの刻みの設定 {
-    pub fn 生成する(区間の数: NonZeroU16) -> Self {
+    pub fn new(区間の数: NonZeroU16) -> Self {
         Self { 区間の数 }
     }
 
     /// まだ制定していない段階で全世界が読む刻み。組み立てを`生成する`へ通し、値の作り方を1本に保つ。
     pub fn 初期値() -> Self {
-        Self::生成する(区間の数の初期値)
+        Self::new(区間の数の初期値)
     }
 
     pub fn 区間の数(self) -> NonZeroU16 {

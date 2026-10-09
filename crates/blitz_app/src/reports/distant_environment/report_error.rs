@@ -9,7 +9,7 @@ pub(super) enum 遠方環境報告エラー {
     #[error("CPU正本の大気計算に失敗した: {0}")]
     CPU計算失敗(#[from] blitz_render::atmosphere::大気数学Error),
     #[error("対照に使う空の描画設定を組めなかった: {0}")]
-    対照の空の描画設定の組み立て失敗(#[from] blitz_engine::sky::天空状態エラー),
+    対照の空の描画設定の組み立て失敗(#[from] blitz_engine::sky::天空状態の計算Error),
     #[error("埋め込みシェーダーの読み込みに失敗した: {0}")]
     シェーダー読み込み失敗(#[from] blitz_display::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てエラー),
 }

@@ -47,7 +47,7 @@ pub enum カタログエラー {
     境界箱の最小が最大を超える { 軸: usize },
 
     #[error("配置で写した箱が静的物理形状として成り立たない: {0}")]
-    静的物理形状として成り立たない(#[from] blitz_engine::static_shape::静的物理形状エラー),
+    静的物理形状として成り立たない(#[from] blitz_engine::static_shape::静的物理形状の生成Error),
 }
 
 fn 不足一覧を綴る(不足一覧: &[対の不足]) -> String {

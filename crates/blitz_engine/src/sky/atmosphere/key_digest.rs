@@ -24,7 +24,7 @@ pub(super) struct キー畳み込み {
 }
 
 impl キー畳み込み {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             ビット列: [0; 大気パラメータ数],
             取り込んだ個数: 0,

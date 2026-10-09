@@ -2,8 +2,8 @@
 //! 定数が値域を外れていることはプログラムのバグであるため、破れた不変条件を示して停止する
 //! (`lighting`の既定ライティング定数と同じ扱い)。
 
-use super::天空状態エラー;
+use super::天空状態の計算Error;
 
-pub(super) fn 確定値<T>(結果: Result<T, 天空状態エラー>) -> T {
+pub(super) fn 確定値<T>(結果: Result<T, 天空状態の計算Error>) -> T {
     結果.unwrap_or_else(|誤り| panic!("空と太陽の設定の既定値が値域を外れている: {誤り}"))
 }

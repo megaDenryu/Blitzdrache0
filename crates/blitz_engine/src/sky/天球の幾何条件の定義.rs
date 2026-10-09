@@ -2,7 +2,7 @@
 
 use blitz_math::ラジアン;
 
-use super::天空状態エラー;
+use super::天空状態の計算Error;
 use crate::time::一日の長さ;
 
 /// 既定の観測地の緯度。北緯35度は日本の本州中央部に相当する。
@@ -19,11 +19,11 @@ pub struct 天球の幾何条件 {
 }
 
 impl 天球の幾何条件 {
-    pub fn 生成する(緯度: ラジアン, 太陽赤緯: ラジアン, 一日の長さ: 一日の長さ) -> Result<Self, 天空状態エラー> {
+    pub fn try_new(緯度: ラジアン, 太陽赤緯: ラジアン, 一日の長さ: 一日の長さ) -> Result<Self, 天空状態の計算Error> {
         let 直角 = std::f32::consts::FRAC_PI_2;
         for (項目, 角) in [("緯度", 緯度), ("太陽赤緯", 太陽赤緯)] {
             if !角.値().is_finite() || 角.値().abs() > 直角 {
-                return Err(天空状態エラー::値域外(項目, 角.値()));
+                return Err(天空状態の計算Error::値域外(項目, 角.値()));
             }
         }
         Ok(Self { 緯度, 太陽赤緯, 一日の長さ })

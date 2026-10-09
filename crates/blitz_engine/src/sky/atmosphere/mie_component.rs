@@ -3,7 +3,7 @@
 use blitz_math::メートル;
 
 use super::{位相非対称係数, 密度分布, 消散係数RGB};
-use crate::sky::天空状態エラー;
+use crate::sky::天空状態の計算Error;
 
 /// 地表での散乱係数(毎メートル)。粒子は空気分子より大きく、波長への依存がほとんど無いため3成分が等しい。
 /// 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の地球パラメータ。
@@ -28,7 +28,7 @@ pub struct ミー成分 {
 }
 
 impl ミー成分 {
-    pub fn 生成する(散乱係数: 消散係数RGB, 吸収係数: 消散係数RGB, 尺度高度: メートル, 位相非対称係数: 位相非対称係数) -> Result<Self, 天空状態エラー> {
+    pub fn try_new(散乱係数: 消散係数RGB, 吸収係数: 消散係数RGB, 尺度高度: メートル, 位相非対称係数: 位相非対称係数) -> Result<Self, 天空状態の計算Error> {
         密度分布::指数分布(尺度高度)?;
         Ok(Self {
             散乱係数, 吸収係数, 尺度高度, 位相非対称係数

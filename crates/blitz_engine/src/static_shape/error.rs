@@ -12,7 +12,7 @@ use crate::asset::チャンクの基準原点からの許容メートル;
 
 /// 静的物理形状の生成が拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 静的物理形状エラー {
+pub enum 静的物理形状の生成Error {
     /// 形そのものが直方体として成り立たない。
     #[error("形が直方体として成り立たない: {0}")]
     直方体として成り立たない(#[from] 直方体の生成エラー),

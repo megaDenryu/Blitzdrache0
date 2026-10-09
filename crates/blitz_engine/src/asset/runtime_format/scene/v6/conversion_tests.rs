@@ -11,7 +11,7 @@ use crate::asset::runtime_format::実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::静的シーンを作る;
 use crate::asset::アセットの実行時形式の読み書きError;
 use crate::static_shape::shape_fixture::建物1棟の静的物理形状を作る;
-use crate::static_shape::静的物理形状エラー;
+use crate::static_shape::静的物理形状の生成Error;
 
 fn 材料のシーン() -> crate::asset::シーンデータ {
     静的シーンを作る(vec![10, 20, 30, 255], 0.2)
@@ -42,6 +42,6 @@ fn 版6と最新版の違いは共通ヘッダーの形式版だけである() {
 #[test]
 fn 版6は静的物理形状を表せない() {
     let シーン = 材料のシーン().静的物理形状を添える(建物1棟の静的物理形状を作る("酒場"));
-    assert_eq!(super::シーン内容を書く(&シーン), Err(アセットの実行時形式の読み書きError::静的物理形状不正(静的物理形状エラー::節を持たない旧版で焼こうとした)));
+    assert_eq!(super::シーン内容を書く(&シーン), Err(アセットの実行時形式の読み書きError::静的物理形状不正(静的物理形状の生成Error::節を持たない旧版で焼こうとした)));
     assert!(crate::asset::シーンを実行時形式へ格納する(&シーン).is_ok());
 }

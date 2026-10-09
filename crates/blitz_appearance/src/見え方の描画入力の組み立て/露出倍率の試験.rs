@@ -10,7 +10,7 @@ use blitz_engine::sky::露出補正段;
 use super::{見え方の方式の組, 露出倍率};
 
 fn 補正段(値: f32) -> 露出補正段 {
-    露出補正段::生成する(値).unwrap()
+    露出補正段::try_new(値).unwrap()
 }
 
 #[test]
