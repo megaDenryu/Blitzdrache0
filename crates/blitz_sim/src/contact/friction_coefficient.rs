@@ -2,7 +2,7 @@
 //! 値の型は1つである(どちらも同じ値域を持ち、同じ既定則で混ざるため)。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断15: 接触物性は両表面の物性から混合則で決め、既定則と材質対の上書き表を持つ」
 
-use super::property_error::接触物性エラー;
+use super::property_error::接触物性の生成Error;
 use crate::xpbd::ラグランジュ乗数;
 
 /// 0以上の有限の無次元量。上限は置かない(1を超える摩擦は実在する)。
@@ -12,9 +12,9 @@ pub struct 摩擦係数(f32);
 
 impl 摩擦係数 {
     /// 負と非有限を型付きエラーで拒む。0は摩擦の無い表面として許す。
-    pub fn 生成する(値: f32) -> Result<Self, 接触物性エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 接触物性の生成Error> {
         if !値.is_finite() || 値 < 0.0 {
-            return Err(接触物性エラー::摩擦係数が値域の外 { 値 });
+            return Err(接触物性の生成Error::摩擦係数が値域の外 { 値 });
         }
         Ok(Self(値))
     }
@@ -25,7 +25,7 @@ impl 摩擦係数 {
     }
 
     /// 既定則が2つの表面の摩擦を混ぜる規則である相乗平均 √(μ₁ μ₂)。0との混合が0になり、引数の順で結果が変わらない。
-    pub fn 相乗平均を求める(self, 相手: Self) -> Self {
+    pub fn calc相乗平均(self, 相手: Self) -> Self {
         Self((self.0 * 相手.0).sqrt())
     }
 

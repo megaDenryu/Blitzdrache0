@@ -6,7 +6,7 @@ use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせ�
 use blitz_collision::shape::直方体の生成エラー;
 use blitz_math::方向エラー;
 
-use crate::contact::generation_error::接触拘束の生成エラー;
+use crate::contact::generation_error::接触拘束の生成Error;
 use crate::contact::history::接触の履歴エラー;
 use crate::rigid_body::{剛体の識別子, 剛体エラー, 運動種別の状態遷移エラー};
 
@@ -19,7 +19,7 @@ pub enum 接触の工程エラー {
     運動種別の状態遷移エラー(#[from] 運動種別の状態遷移エラー),
 
     #[error("接触拘束の生成エラー: {0}")]
-    接触拘束の生成エラー(#[from] 接触拘束の生成エラー),
+    接触拘束の生成エラー(#[from] 接触拘束の生成Error),
 
     #[error("接触の履歴エラー: {0}")]
     接触の履歴エラー(#[from] 接触の履歴エラー),

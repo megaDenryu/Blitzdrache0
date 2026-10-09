@@ -3,7 +3,7 @@
 
 use blitz_math::メートル毎秒;
 
-use super::property_error::接触物性エラー;
+use super::property_error::接触物性の生成Error;
 
 /// 0以上1以下の有限の無次元量。1を超える値は衝突がエネルギーを生む状態であるため拒む。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -12,9 +12,9 @@ pub struct 反発係数(f32);
 
 impl 反発係数 {
     /// 0未満と1超と非有限を型付きエラーで拒む。
-    pub fn 生成する(値: f32) -> Result<Self, 接触物性エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 接触物性の生成Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(接触物性エラー::反発係数が値域の外 { 値 });
+            return Err(接触物性の生成Error::反発係数が値域の外 { 値 });
         }
         Ok(Self(値))
     }
@@ -25,13 +25,13 @@ impl 反発係数 {
     }
 
     /// 既定則が2つの表面の反発を混ぜる規則である最大値。よく弾む側が知覚を支配し、引数の順で結果が変わらない。
-    pub fn 大きい方を求める(self, 相手: Self) -> Self {
+    pub fn calc大きい方(self, 相手: Self) -> Self {
         if 相手.0 > self.0 { 相手 } else { self }
     }
 
     /// ニュートンの反発則が求める、衝突の後の法線方向の分離の速さ −e v_n⁻(判断14)。
     /// 法線相対速度は接近が負・分離が正であるため、既に離れていた接触では負になる。その場合は分離を要求しない0を返す。
-    pub fn 跳ね返り後の分離の速さを求める(&self, 予測の前の法線相対速度: メートル毎秒) -> メートル毎秒 {
+    pub fn calc跳ね返り後の分離の速さ(&self, 予測の前の法線相対速度: メートル毎秒) -> メートル毎秒 {
         let 速さ = 予測の前の法線相対速度.比で伸ばす(-self.0);
         if 速さ > メートル毎秒::生成する(0.0) { 速さ } else { メートル毎秒::生成する(0.0) }
     }

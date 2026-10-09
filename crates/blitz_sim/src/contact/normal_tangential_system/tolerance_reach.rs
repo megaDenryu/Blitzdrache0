@@ -22,11 +22,13 @@ pub struct 行を積む閾値の倍率 {
     比: f32,
 }
 
-impl 行を積む閾値の倍率 {
-    pub fn 既定で生成する() -> Self {
+impl Default for 行を積む閾値の倍率 {
+    fn default() -> Self {
         Self { 比: 1.0 }
     }
+}
 
+impl 行を積む閾値の倍率 {
     pub fn 比から生成する(比: f32) -> Self {
         Self { 比 }
     }

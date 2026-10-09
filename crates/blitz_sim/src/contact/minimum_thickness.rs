@@ -4,7 +4,7 @@
 
 use blitz_math::メートル;
 
-use super::generation_error::接触拘束の生成エラー;
+use super::generation_error::接触拘束の生成Error;
 
 /// 形が最も薄い向きに持つ厚み。正の有限のメートルである。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -13,9 +13,9 @@ pub struct 形の最小の厚み(メートル);
 
 impl 形の最小の厚み {
     /// 0以下と非有限を型付きエラーで拒む。0の厚みは補正の上限を0にして接触が永久に解けなくなる。
-    pub fn 生成する(厚み: メートル) -> Result<Self, 接触拘束の生成エラー> {
+    pub fn try_new(厚み: メートル) -> Result<Self, 接触拘束の生成Error> {
         if !厚み.値().is_finite() || 厚み.値() <= 0.0 {
-            return Err(接触拘束の生成エラー::形の最小の厚みが値域の外 { 値: 厚み.値() });
+            return Err(接触拘束の生成Error::形の最小の厚みが値域の外 { 値: 厚み.値() });
         }
         Ok(Self(厚み))
     }

@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断15: 接触物性は両表面の物性から混合則で決め、既定則と材質対の上書き表を持つ」
 
 use super::friction_coefficient::摩擦係数;
-use super::property_error::接触物性エラー;
+use super::property_error::接触物性の生成Error;
 use super::restitution_coefficient::反発係数;
 use super::surface_property::表面物性;
 
@@ -15,8 +15,8 @@ pub struct 接触物性(表面物性);
 
 impl 接触物性 {
     /// 材質対の上書き表へ登録する値を作る。検査は表面物性と同じである。
-    pub fn 生成する(静止摩擦係数: 摩擦係数, 動摩擦係数: 摩擦係数, 反発係数: 反発係数) -> Result<Self, 接触物性エラー> {
-        Ok(Self(表面物性::生成する(静止摩擦係数, 動摩擦係数, 反発係数)?))
+    pub fn try_new(静止摩擦係数: 摩擦係数, 動摩擦係数: 摩擦係数, 反発係数: 反発係数) -> Result<Self, 接触物性の生成Error> {
+        Ok(Self(表面物性::try_new(静止摩擦係数, 動摩擦係数, 反発係数)?))
     }
 
     // 既定則の混合が作る係数。相乗平均と最大値が値域と 0 ≤ μ_d ≤ μ_s を保つため、検査を通し直さない入口を混合の側へ開く。
