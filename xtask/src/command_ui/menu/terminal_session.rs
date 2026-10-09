@@ -17,7 +17,7 @@ use crossterm::terminal::{BeginSynchronizedUpdate, Clear, ClearType, EndSynchron
 use crate::command_ui::command_catalog::コマンド項目;
 
 use super::display_state::メニュー表示状態;
-use super::error::メニューの破れ;
+use super::error::メニューの端末制御Error;
 
 /// 端末の行数が取れなかったときに使う可視行数。極端に小さい端末でも一覧が全く出ない事態を避ける。
 const 既定の可視行数: usize = 15;
@@ -29,7 +29,7 @@ pub(crate) struct 端末セッション {
 }
 
 impl 端末セッション {
-    pub(crate) fn 開始する() -> Result<Self, メニューの破れ> {
+    pub(crate) fn 開始する() -> Result<Self, メニューの端末制御Error> {
         enable_raw_mode()?;
         // 制御列を流す前に`Self`を構築しておく。以降で失敗しても`Drop`が生モードと画面を戻す。
         let mut セッション = Self { 出力先: std::io::stdout() };
@@ -44,7 +44,7 @@ impl 端末セッション {
 
     /// キー入力を1件待つ。crosstermはWindowsで押下と離しの両方の事象を送るため、
     /// 押下だけを拾って離しを無視する。
-    pub(crate) fn キー入力を待つ(&self) -> Result<KeyEvent, メニューの破れ> {
+    pub(crate) fn キー入力を待つ(&self) -> Result<KeyEvent, メニューの端末制御Error> {
         loop {
             if let Event::Key(キー) = read()?
                 && キー.kind == KeyEventKind::Press
@@ -56,7 +56,7 @@ impl 端末セッション {
 
     /// 全画面消去を挟まず、左上から各行を上書きして描く。全画面消去はWindowsのコンソールで遅く、
     /// 消去から描画完了までの空白がちらつきとして見えるため使わない。
-    pub(crate) fn 画面を描く(&mut self, 項目一覧: &[コマンド項目], 状態: &メニュー表示状態, 可視行数: usize) -> Result<(), メニューの破れ> {
+    pub(crate) fn 画面を描く(&mut self, 項目一覧: &[コマンド項目], 状態: &メニュー表示状態, 可視行数: usize) -> Result<(), メニューの端末制御Error> {
         queue!(self.出力先, BeginSynchronizedUpdate, MoveTo(0, 0))?;
         write!(self.出力先, "cargo xtask menu -- 番号+Enter または矢印キー+Enterで選ぶ(Esc/qで終了)")?;
         self.行末の残りを消して改行する()?;
@@ -83,7 +83,7 @@ impl 端末セッション {
     }
 
     /// 直前に書いた行の、前フレームから残っている行末を消してから改行する。
-    fn 行末の残りを消して改行する(&mut self) -> Result<(), メニューの破れ> {
+    fn 行末の残りを消して改行する(&mut self) -> Result<(), メニューの端末制御Error> {
         queue!(self.出力先, Clear(ClearType::UntilNewLine))?;
         write!(self.出力先, "\r\n")?;
         Ok(())

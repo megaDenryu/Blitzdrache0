@@ -30,7 +30,7 @@ mod terrain_band;
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
-use error::時刻帯ごとの空の検収エラー;
+use error::時刻帯ごとの空の検収Error;
 
 pub fn 時刻別の空を確認する() -> ExitCode {
     match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
@@ -45,9 +45,9 @@ pub fn 時刻別の空を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 時刻帯ごとの空の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 時刻帯ごとの空の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
-        return Err(時刻帯ごとの空の検収エラー::検証用アセットを生成できなかった);
+        return Err(時刻帯ごとの空の検収Error::検証用アセットを生成できなかった);
     }
     let 出力先 = 出力ルート.置き場().空の時刻の検収().このディレクトリ().clone();
     let 実行環境 = run::実行環境を作る(出力ルート, 出力先.clone())?;

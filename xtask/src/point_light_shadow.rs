@@ -24,7 +24,7 @@ mod summary;
 
 use std::process::ExitCode;
 
-use error::点光源の影の検収エラー;
+use error::点光源の影の検収Error;
 
 use crate::multi_light_world::world;
 use crate::verify::検証の出力ルート;
@@ -42,10 +42,10 @@ pub fn 点光源の影を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 点光源の影の検収エラー> {
-    world::屋内の世界を用意する(出力ルート).map_err(点光源の影の検収エラー::検収世界を用意できなかった)?;
-    world::夜の世界を用意する(出力ルート).map_err(点光源の影の検収エラー::検収世界を用意できなかった)?;
-    crate::release_build::計測用に構築する("point-light-shadow").map_err(点光源の影の検収エラー::計測用の構築が失敗した)?;
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 点光源の影の検収Error> {
+    world::屋内の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
+    world::夜の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
+    crate::release_build::計測用に構築する("point-light-shadow").map_err(点光源の影の検収Error::計測用の構築が失敗した)?;
     let 屋内の実行環境 = world::屋内の世界の実行環境を作る(出力ルート, 出力ルート.置き場().点光源の影の検収().このディレクトリ().clone())?;
     let 夜の実行環境 = world::夜の世界の実行環境を作る(出力ルート, 出力ルート.置き場().点光源の影の検収().このディレクトリ().clone())?;
 

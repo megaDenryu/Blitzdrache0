@@ -26,7 +26,7 @@ impl コマンド項目 {
     }
 
     /// 引数を解釈するコマンドとして載せる。並びの順は、コマンド行へ語を並べる順そのものである。
-    pub(super) const fn 引数定義を添えて生成する(日本語名: &'static str, 説明文: &'static str, 引数定義一覧: &'static [引数定義]) -> Self {
+    pub(super) const fn from引数定義(日本語名: &'static str, 説明文: &'static str, 引数定義一覧: &'static [引数定義]) -> Self {
         Self { 日本語名, 説明文, 引数定義一覧 }
     }
 

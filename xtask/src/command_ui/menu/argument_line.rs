@@ -6,11 +6,11 @@
 use std::fmt;
 
 #[derive(Debug)]
-pub(super) enum 引数の行の破れ {
+pub(super) enum 引数の行の分割Error {
     引用符が閉じていない,
 }
 
-impl fmt::Display for 引数の行の破れ {
+impl fmt::Display for 引数の行の分割Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::引用符が閉じていない => write!(f, "引用符が閉じていない"),
@@ -18,10 +18,10 @@ impl fmt::Display for 引数の行の破れ {
     }
 }
 
-impl std::error::Error for 引数の行の破れ {}
+impl std::error::Error for 引数の行の分割Error {}
 
 /// 1行を引用符の外の空白で区切り、語の列へ分ける。空の引用符`""`は空の語になる。
-pub(super) fn 語へ分ける(行: &str) -> Result<Vec<String>, 引数の行の破れ> {
+pub(super) fn 語へ分ける(行: &str) -> Result<Vec<String>, 引数の行の分割Error> {
     let mut 語一覧 = Vec::new();
     let mut 現在の語: Option<String> = None;
     let mut 引用符の中か = false;
@@ -42,7 +42,7 @@ pub(super) fn 語へ分ける(行: &str) -> Result<Vec<String>, 引数の行の�
         }
     }
     if 引用符の中か {
-        return Err(引数の行の破れ::引用符が閉じていない);
+        return Err(引数の行の分割Error::引用符が閉じていない);
     }
     if let Some(語) = 現在の語 {
         語一覧.push(語);
@@ -67,7 +67,7 @@ mod tests {
 
     #[test]
     fn 閉じ忘れた引用符は破れになる() {
-        assert!(matches!(語へ分ける(r#""C:\foo"#), Err(引数の行の破れ::引用符が閉じていない)));
+        assert!(matches!(語へ分ける(r#""C:\foo"#), Err(引数の行の分割Error::引用符が閉じていない)));
     }
 
     #[test]

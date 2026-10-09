@@ -14,35 +14,35 @@ use blitz_file::名前を作れない理由;
 use crate::acceptance::{判定の破れ, 検収エラー};
 
 #[derive(Debug)]
-pub(super) enum 地表の層の検収エラー {
+pub(super) enum 地表の層の検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     世界のソースを書き出せなかった(String),
     実行時アセットを焼けなかった,
 }
 
-impl std::error::Error for 地表の層の検収エラー {}
+impl std::error::Error for 地表の層の検収Error {}
 
-impl From<検収エラー> for 地表の層の検収エラー {
+impl From<検収エラー> for 地表の層の検収Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 地表の層の検収エラー {
+impl From<判定の破れ> for 地表の層の検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl From<地表材質の重み格子エラー> for 地表の層の検収エラー {
+impl From<地表材質の重み格子エラー> for 地表の層の検収Error {
     fn from(破れ: 地表材質の重み格子エラー) -> Self {
         Self::世界のソースを書き出せなかった(破れ.to_string())
     }
 }
 
 // 検収用の世界のチャンクのファイルの名前と、条件ごとの置き場の名前は、どれも書き出すための名前であるため、名前の破れは書き出しの破れとして数える。
-impl From<名前を作れない理由> for 地表の層の検収エラー {
+impl From<名前を作れない理由> for 地表の層の検収Error {
     fn from(理由: 名前を作れない理由) -> Self {
         Self::世界のソースを書き出せなかった(理由.to_string())
     }

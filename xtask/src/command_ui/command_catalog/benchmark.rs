@@ -18,12 +18,12 @@ pub(super) const 一覧: &[コマンド項目] = &[
         "  origin-invariance  世界全体へkm級の大域平行移動を加えても読み戻し画像がバイト一致し、カメラだけを微小に動かすと変わることを確かめる",
     ),
     コマンド項目::引数なしで生成する("地形段差の継ぎ目確認", "  lod-crack        地形LODの段差0・1・最大を四方向と細粗入替でGPU描画し、内側の継ぎ目に背景色が露出しないことを確かめる"),
-    コマンド項目::引数定義を添えて生成する(
+    コマンド項目::from引数定義(
         "大規模世界の固定経路計測",
         "  large-world-bench [条件...]  8km×10km世界をkm級固定経路で3回走らせ、CPU区間・GPU時間・会計・検証層の指摘件数・p50/p99を表示する(--print-planはGPUを起動しない)",
         large_world_bench_arguments::大規模世界の固定経路計測の引数定義,
     ),
-    コマンド項目::引数定義を添えて生成する(
+    コマンド項目::from引数定義(
         "遠景の撮影と判定",
         "  distant-view <--capture-reference|--capture-candidate|--capture-reference-no-ssao|--capture-candidate-no-ssao|--capture-candidate-no-distant-shadow|--capture-reference-no-post|--capture-candidate-no-post|--capture-shadow-reference|--capture-shadow-candidate|--capture-shadow-reference-visibility|--capture-shadow-candidate-visibility|--capture-scatter-reference|--capture-scatter-candidate|--capture-scatter-reference-no-post|--capture-scatter-candidate-no-post|--capture-scatter-reference-bare|--capture-scatter-candidate-bare|--bake-scatter-reference|--judge|--judge-shadow|--judge-scatter|--print-plan>  8km×10km固定構図を撮影し、遠景の検査点(--judge)を2段で、影の距離区分の再配分の検査点(--judge-shadow)を深度一致と影可視度への帰属で、散布の検査点(--judge-scatter)を機構ごとの3段で判定する(--bake-scatter-referenceは散布を焼かない対照のアセットを焼く)",
         distant_view_arguments::遠景の撮影と判定の引数定義,

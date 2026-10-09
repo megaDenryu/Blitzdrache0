@@ -40,9 +40,9 @@ pub(crate) fn 対話メニューを起動する() -> ExitCode {
         return ExitCode::SUCCESS;
     };
     let 項目 = &項目一覧[位置];
-    let コマンド行 = コマンド行::コマンド名と引数の語から生成する(項目.ascii名(), 引数を尋ねる(項目));
+    let コマンド行 = コマンド行::fromコマンド名と引数の語(項目.ascii名(), 引数を尋ねる(項目));
     println!();
-    println!("[xtask] 実行する: {}", コマンド行.打ち直せる行にする());
+    println!("[xtask] 実行する: {}", コマンド行.to打ち直せる行());
     dispatch::割り当てる(コマンド行.語の並び())
 }
 

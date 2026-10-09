@@ -15,7 +15,7 @@ mod table;
 
 use std::process::ExitCode;
 
-use error::天空状態の検収エラー;
+use error::天空状態の検収Error;
 
 use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収エラー, 終了時報告};
 
@@ -35,7 +35,7 @@ pub fn 天空状態の導出を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 天空状態の検収エラー> {
+fn 検収する() -> Result<String, 天空状態の検収Error> {
     let 報告 = 報告を採る()?;
     let 行一覧 = parse::行一覧を取り出す(&報告)?;
     judgment::全項目を検査する(&行一覧)?;

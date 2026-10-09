@@ -2,7 +2,7 @@
 
 use blitz_asset_compiler::世界の広がり;
 
-pub(super) fn 遠景容量を確かめる(報告: &str, 広がり: 世界の広がり) -> Result<String, String> {
+pub(super) fn check遠景容量(報告: &str, 広がり: 世界の広がり) -> Result<String, String> {
     let 東セル数 = u64::from(広がり.東西チャンク数()) * 4;
     let 南セル数 = u64::from(広がり.南北チャンク数()) * 4;
     let 期待頂点数 = (東セル数 + 1).checked_mul(南セル数 + 1).ok_or_else(|| "期待頂点数が桁あふれした".to_string())?;

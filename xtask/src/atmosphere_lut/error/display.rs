@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::大気のベイク済み画像の検収エラー;
+use super::大気のベイク済み画像の検収Error;
 
-impl fmt::Display for 大気のベイク済み画像の検収エラー {
+impl fmt::Display for 大気のベイク済み画像の検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

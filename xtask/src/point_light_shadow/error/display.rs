@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::点光源の影の検収エラー;
+use super::点光源の影の検収Error;
 
-impl fmt::Display for 点光源の影の検収エラー {
+impl fmt::Display for 点光源の影の検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),
