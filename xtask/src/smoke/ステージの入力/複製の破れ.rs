@@ -5,13 +5,13 @@
 
 use blitz_file::絶対ディレクトリパス;
 
-use crate::shader_copy::シェーダーの一時コピーの破れ;
+use crate::shader_copy::シェーダーの一時コピーの生成Error;
 use crate::smoke::copy_setup::スモークのアセットの一時コピーの破れ;
 
 #[derive(Debug)]
 pub(in crate::smoke) enum ステージの入力の複製の破れ {
     前回の複製を消せなかった { 置き場: 絶対ディレクトリパス, 誤り: std::io::Error },
-    シェーダーを写せなかった(シェーダーの一時コピーの破れ),
+    シェーダーを写せなかった(シェーダーの一時コピーの生成Error),
     実行時形式を写せなかった(スモークのアセットの一時コピーの破れ),
 }
 

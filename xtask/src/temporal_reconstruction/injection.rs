@@ -7,7 +7,7 @@
 mod judgment;
 
 use super::report_line::{数を読む, check見送りが無いこと};
-use crate::acceptance::{検収エラー, 終了時報告};
+use crate::acceptance::{検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 
 const 突き合わせの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 合成入力の突き合わせ");
@@ -20,7 +20,7 @@ pub(super) struct 注入の観測 {
     pub(super) 選択肢別の画素数: [u64; 3], // 履歴を採る選択肢・出現領域の選択肢・画面の外の選択肢の画素数
 }
 
-pub(super) fn 取り出して判定する(報告: &終了時報告) -> Result<注入の観測, 検収エラー> {
+pub(super) fn 取り出して判定する(報告: &終了時報告) -> Result<注入の観測, 検収Error> {
     check見送りが無いこと(報告, "合成入力の突き合わせ")?;
     let 行 = 報告.見出しの1行(&突き合わせの見出し)?;
     let 観測 = 注入の観測 {

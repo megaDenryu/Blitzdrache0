@@ -5,7 +5,7 @@
 //! 値を文字列のまま持つのは、要約が報告の表記をそのまま見せるためである。数として読むのは、
 //! 許容を持つ比べを行う目標補正段だけであり、その読み取りは`step_tolerance`が持つ。
 
-use crate::acceptance::{報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -31,7 +31,7 @@ pub(super) struct 自動露出の報告 {
 
 const 行の前置き: 報告の見出し = 報告の見出し::from定数("自動露出行 ");
 
-pub(super) fn 読み解く(報告: &終了時報告) -> Result<自動露出の報告, 検収エラー> {
+pub(super) fn 読み解く(報告: &終了時報告) -> Result<自動露出の報告, 検収Error> {
     let 行 = 報告.見出しの1行(&行の前置き)?;
     Ok(自動露出の報告 {
         ビン一致: 真偽を読む(&行, "ビン一致")?,
@@ -53,10 +53,10 @@ pub(super) fn 読み解く(報告: &終了時報告) -> Result<自動露出の�
     })
 }
 
-fn 値を読む(行: &報告の行, 鍵: &'static str) -> Result<String, 検収エラー> {
+fn 値を読む(行: &報告の行, 鍵: &'static str) -> Result<String, 検収Error> {
     行.鍵に結ばれた文字列(&報告の行の鍵::from定数(鍵), 鍵に値が結ばれる形::等号の後ろが値である)
 }
 
-fn 真偽を読む(行: &報告の行, 鍵: &'static str) -> Result<bool, 検収エラー> {
+fn 真偽を読む(行: &報告の行, 鍵: &'static str) -> Result<bool, 検収Error> {
     行.鍵に結ばれた真偽(&報告の行の鍵::from定数(鍵), 鍵に値が結ばれる形::等号の後ろが値である)
 }

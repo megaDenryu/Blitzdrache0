@@ -7,14 +7,14 @@
 //! 前者はcargoが実行環境に無く、後者はコードが通っていない。
 
 #[derive(Debug)]
-pub enum 計測用の構築の破れ {
+pub enum 計測用の構築Error {
     構築の道具cargoを起こせなかった { コマンド名: &'static str, 誤り: std::io::Error },
     構築が失敗して終わった { コマンド名: &'static str, 終了状態: String },
 }
 
-impl std::error::Error for 計測用の構築の破れ {}
+impl std::error::Error for 計測用の構築Error {}
 
-impl std::fmt::Display for 計測用の構築の破れ {
+impl std::fmt::Display for 計測用の構築Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::構築の道具cargoを起こせなかった { コマンド名, 誤り } => {

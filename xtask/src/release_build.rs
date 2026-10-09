@@ -18,7 +18,7 @@ use std::process::Command;
 
 use crate::acceptance::アプリの起こし方;
 
-pub use error::計測用の構築の破れ;
+pub use error::計測用の構築Error;
 pub use provenance::構築の由来;
 pub(crate) use raw_value_file::計測の出力のパス;
 pub use tsv_prefix::tsvの前置き;
@@ -27,14 +27,14 @@ pub use tsv_prefix::tsvの前置き;
 ///
 /// 失敗をコマンド名とどの前提が破れたかを添えた型付きエラーで返すのは、構築が失敗した実行を「計測が失敗した」と読み替えないためである。
 /// 構築が通らないまま条件列へ進むと、そこに在る前の構築物で測った値が、いま直したはずの版の値として残る。
-pub fn 計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築の破れ> {
+pub fn 計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築Error> {
     println!("[xtask] {コマンド名}用リリースビルド");
     let 状態 = Command::new("cargo")
         .args(["build", "--release", "-p", "blitz_app"])
         .status()
-        .map_err(|誤り| 計測用の構築の破れ::構築の道具cargoを起こせなかった { コマンド名, 誤り })?;
+        .map_err(|誤り| 計測用の構築Error::構築の道具cargoを起こせなかった { コマンド名, 誤り })?;
     if !状態.success() {
-        return Err(計測用の構築の破れ::構築が失敗して終わった {
+        return Err(計測用の構築Error::構築が失敗して終わった {
             コマンド名, 終了状態: 状態.to_string()
         });
     }

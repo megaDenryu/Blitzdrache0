@@ -22,56 +22,56 @@ use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 use blitz_file::{ディレクトリ名, 相対ファイルパス, 絶対ディレクトリパス};
 use std::collections::BTreeMap;
 
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
-pub(crate) use 表のエラー::内容ハッシュの表のエラー;
+pub(crate) use 表のエラー::内容ハッシュの表の生成Error;
 pub(crate) use 食い違い::内容ハッシュの食い違い;
 
 // 不変条件: 項目は1つ以上ある。どの構築の口もこれを確かめてから作る。相対パスが置き場の外を指さないことは`相対ファイルパス`の型が保つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct ファイルごとの内容ハッシュの表(BTreeMap<相対ファイルパス, 内容ハッシュ>);
+pub(crate) struct ファイルごとの内容ハッシュMap(BTreeMap<相対ファイルパス, 内容ハッシュ>);
 
-impl ファイルごとの内容ハッシュの表 {
+impl ファイルごとの内容ハッシュMap {
     // ルートの下の全ファイルを畳む。何を突き合わせから外すかはここで決めず、呼び出し側が`生成台帳を除く`で外す。
     // 1本も無いルートは失敗にする。空の表どうしは常に一致し、焼き付けが何も書かなかった実行が緑で通るためである。
-    pub(crate) fn ディレクトリの全ファイルから作る(ルート: &絶対ディレクトリパス) -> Result<Self, 内容ハッシュの表のエラー> {
+    pub(crate) fn fromディレクトリの全ファイル(ルート: &絶対ディレクトリパス) -> Result<Self, 内容ハッシュの表の生成Error> {
         let 対応表 = 走査::畳み込み途中の対応表::ルートの下を全部畳む(ルート)?;
         if 対応表.is_empty() {
-            return Err(内容ハッシュの表のエラー::畳む対象のファイルが1本も無い { ルート: ルート.clone() });
+            return Err(内容ハッシュの表の生成Error::畳む対象のファイルが1本も無い { ルート: ルート.clone() });
         }
         Ok(Self(対応表))
     }
 
     // 相対パスと内容ハッシュの対の並びから作る。書き出した表をファイルから読み戻す側がこの口を通る。
     // 読み戻す本文は人が手で触れうるため、空の並びと同じ相対パスの重複を破れとして返す。
-    pub(crate) fn 項目の並びから作る(項目の並び: impl IntoIterator<Item = (相対ファイルパス, 内容ハッシュ)>) -> Result<Self, 内容ハッシュの表のエラー> {
+    pub(crate) fn from項目の並び(項目の並び: impl IntoIterator<Item = (相対ファイルパス, 内容ハッシュ)>) -> Result<Self, 内容ハッシュの表の生成Error> {
         let mut 対応表 = BTreeMap::new();
         for (相対パス, 値) in 項目の並び {
             if 対応表.contains_key(&相対パス) {
-                return Err(内容ハッシュの表のエラー::同じ相対パスが2度現れる { パス: 相対パス });
+                return Err(内容ハッシュの表の生成Error::同じ相対パスが2度現れる { パス: 相対パス });
             }
             対応表.insert(相対パス, 値);
         }
         if 対応表.is_empty() {
-            return Err(内容ハッシュの表のエラー::項目が1つも無い);
+            return Err(内容ハッシュの表の生成Error::項目が1つも無い);
         }
         Ok(Self(対応表))
     }
 
     // 表の並びを1つの表へ併せる。いくつかの出力ルートを1つの表で照合する側が、置き場の名前を前に付けた表を並べて渡す。
     // 並びが空なら破れにする。並べる表はどれも1項目以上を持つため、並びが空でなければ併せた表も空でない。
-    pub(crate) fn 表の並びを併せる(表の並び: impl IntoIterator<Item = Self>) -> Result<Self, 内容ハッシュの表のエラー> {
+    pub(crate) fn 表の並びを併せる(表の並び: impl IntoIterator<Item = Self>) -> Result<Self, 内容ハッシュの表の生成Error> {
         let mut 対応表 = BTreeMap::new();
         for 表 in 表の並び {
             for (相対パス, 値) in 表.0 {
                 if 対応表.contains_key(&相対パス) {
-                    return Err(内容ハッシュの表のエラー::同じ相対パスが2度現れる { パス: 相対パス });
+                    return Err(内容ハッシュの表の生成Error::同じ相対パスが2度現れる { パス: 相対パス });
                 }
                 対応表.insert(相対パス, 値);
             }
         }
         if 対応表.is_empty() {
-            return Err(内容ハッシュの表のエラー::併せる表が1つも無い);
+            return Err(内容ハッシュの表の生成Error::併せる表が1つも無い);
         }
         Ok(Self(対応表))
     }
@@ -99,7 +99,7 @@ impl ファイルごとの内容ハッシュの表 {
     }
 
     // 2つの表の本数と全項目の値が一致することを課し、一致した本数を返す。最初に見つけた食い違いで止まる。
-    pub(crate) fn 突き合わせる(&self, 二度目: &Self, 何の突き合わせか: &str) -> Result<usize, 判定の破れ> {
+    pub(crate) fn 突き合わせる(&self, 二度目: &Self, 何の突き合わせか: &str) -> Result<usize, 判定Error> {
         判定名を組む(&format!("{何の突き合わせか}の2つの生成のファイルの本数")).一致を課す(二度目.本数(), self.本数())?;
         for (相対パス, 一度目の値) in &self.0 {
             let 場所 = format!("{何の突き合わせか}の2つ目の生成の{相対パス}");

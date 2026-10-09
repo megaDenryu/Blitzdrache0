@@ -16,12 +16,12 @@ mod representative_point;
 use super::crossing::跨ぎ;
 use super::run;
 use super::summary::領域の集計;
-use crate::acceptance::{判定の名前, 描画検収の実行環境, 書き出しの形式, 検収エラー};
+use crate::acceptance::{判定の名前, 描画検収の実行環境, 書き出しの形式, 検収Error};
 
 /// 代表点の絵が撮る側の語。対の2枚を並べて見る。
 const 対の2つの側: [&str; 2] = ["low", "high"];
 
-pub(super) fn 代表点の絵を書く(実行環境: &描画検収の実行環境, 跨ぎ一覧: &[跨ぎ], 集計一覧: &[領域の集計], 地面の段差の降順: &[(usize, f64)]) -> Result<Vec<String>, 検収エラー> {
+pub(super) fn 代表点の絵を書く(実行環境: &描画検収の実行環境, 跨ぎ一覧: &[跨ぎ], 集計一覧: &[領域の集計], 地面の段差の降順: &[(usize, f64)]) -> Result<Vec<String>, 検収Error> {
     let mut 置き場一覧 = Vec::new();
     for 点 in representative_point::代表点を選ぶ(集計一覧, 地面の段差の降順)? {
         let 該当 = 跨ぎ一覧.get(点.跨ぎ番号).ok_or_else(|| 代表点の跨ぎの判定名(点.跨ぎ番号).あるはずのものが無い破れ())?;

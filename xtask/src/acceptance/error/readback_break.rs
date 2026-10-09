@@ -13,7 +13,7 @@ use blitz_file::絶対ファイルパス;
 /// 端数を捨てて読むと、正しい長さへ数バイト足されたファイルが端数を落とした後の成分数で寸法と一致し、
 /// 壊れた書き出しのまま構築を通ってしまう。
 #[derive(Debug)]
-pub enum 読み戻しの破れ {
+pub enum 読み戻しError {
     ファイルを読めない { パス: 絶対ファイルパス, 誤り: std::io::Error },
     寸法が幅と高さの2数でない { パス: 絶対ファイルパス, 本文: String },
     寸法がバイト長へ収まらない { 幅: usize, 高さ: usize },
@@ -23,7 +23,7 @@ pub enum 読み戻しの破れ {
     寸法と成分の数が食い違う { 寸法から求めた成分数: usize, 実際の成分数: usize },
 }
 
-impl std::fmt::Display for 読み戻しの破れ {
+impl std::fmt::Display for 読み戻しError {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ファイルを読めない { パス, 誤り } => write!(書き手, "{パス}を読めない: {誤り}"),

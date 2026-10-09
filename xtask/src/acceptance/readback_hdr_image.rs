@@ -17,7 +17,7 @@ mod pixel_access;
 #[cfg(test)]
 mod test_support;
 
-use super::error::{検収エラー, 読み戻しの破れ};
+use super::error::{検収Error, 読み戻しError};
 use super::pixel_geometry::{画像の幅, 画像の高さ};
 use super::readback_dump::読み戻しの書き出し先;
 
@@ -33,18 +33,18 @@ pub struct 圧縮前のHDR画像 {
 
 impl 圧縮前のHDR画像 {
     /// 書き出し先の対の2ファイルから読み込む。寸法と成分の数が食い違えば、絵を判定する前にここで落とす。
-    pub fn 読み込む(書き出し先: &読み戻しの書き出し先) -> Result<Self, 検収エラー> {
+    pub fn 読み込む(書き出し先: &読み戻しの書き出し先) -> Result<Self, 検収Error> {
         load::対の2ファイルから読み込む(書き出し先)
     }
 
     /// この型を作る唯一の口。寸法を数で受けるのはここが境界だからである。
-    fn try_new(幅: usize, 高さ: usize, 成分列: Vec<f32>) -> Result<Self, 検収エラー> {
+    fn try_new(幅: usize, 高さ: usize, 成分列: Vec<f32>) -> Result<Self, 検収Error> {
         let 寸法から求めた成分数 = 幅
             .checked_mul(高さ)
             .and_then(|画素数| 画素数.checked_mul(画素あたりの成分数))
-            .ok_or(検収エラー::読み戻しが破れた(読み戻しの破れ::寸法が成分の数へ収まらない { 幅, 高さ }))?;
+            .ok_or(検収Error::読み戻しが破れた(読み戻しError::寸法が成分の数へ収まらない { 幅, 高さ }))?;
         if 成分列.len() != 寸法から求めた成分数 {
-            return Err(検収エラー::読み戻しが破れた(読み戻しの破れ::寸法と成分の数が食い違う {
+            return Err(検収Error::読み戻しが破れた(読み戻しError::寸法と成分の数が食い違う {
                 寸法から求めた成分数,
                 実際の成分数: 成分列.len(),
             }));

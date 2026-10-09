@@ -9,7 +9,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::validation::{実行名の破れ, check実行名};
+use super::validation::{実行名の確認Error, check実行名};
 use super::検収の実行名;
 
 #[test]
@@ -22,7 +22,7 @@ fn 英数字と下線とハイフンの文字列は通る() {
 
 #[test]
 fn 空の文字列は拒まれる() {
-    assert_eq!(check実行名(""), Some(実行名の破れ::空である));
+    assert_eq!(check実行名(""), Some(実行名の確認Error::空である));
     assert!(検収の実行名::try_new("").is_err());
 }
 
@@ -57,7 +57,7 @@ fn ファイル名に置けない記号を含む文字列は拒まれる() {
 #[test]
 fn 予約された装置の名前は大文字小文字を問わず拒まれる() {
     for 文字列 in ["CON", "con", "Nul", "aux", "COM1", "lpt9", "PRN"] {
-        assert_eq!(check実行名(文字列), Some(実行名の破れ::予約された装置の名前である), "{文字列}が予約された装置の名前として拒まれない");
+        assert_eq!(check実行名(文字列), Some(実行名の確認Error::予約された装置の名前である), "{文字列}が予約された装置の名前として拒まれない");
         assert!(検収の実行名::try_new(文字列).is_err(), "{文字列}が通った");
     }
 }

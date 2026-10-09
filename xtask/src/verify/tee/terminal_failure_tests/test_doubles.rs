@@ -7,7 +7,7 @@ use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use super::super::terminal_copy::{端末の書き込み先, 端末の流れの種別};
+use super::super::terminal_copy::{端末の書き込み先, 端末の流れKind};
 
 /// 決めた回数だけ書き込みに成功し、その後は管が壊れたことにする端末。
 pub struct 途中から壊れる端末 {
@@ -23,7 +23,7 @@ impl 途中から壊れる端末 {
 }
 
 impl 端末の書き込み先 for 途中から壊れる端末 {
-    fn 掃き出しながら書く(&self, _種別: &端末の流れの種別, _塊: &[u8]) -> std::io::Result<()> {
+    fn 掃き出しながら書く(&self, _種別: &端末の流れKind, _塊: &[u8]) -> std::io::Result<()> {
         let 残り = self.残りの成功回数.load(Ordering::Relaxed);
         if 残り == 0 {
             return Err(std::io::Error::new(std::io::ErrorKind::BrokenPipe, "端末の管が壊れた"));

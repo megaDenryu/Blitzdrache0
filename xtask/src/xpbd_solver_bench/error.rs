@@ -4,12 +4,12 @@
 use blitz_file::絶対ファイルパス;
 use std::fmt;
 
-use crate::acceptance::{判定の破れ, 検収エラー};
+use crate::acceptance::{判定Error, 検収Error};
 
 #[derive(Debug)]
 pub(super) enum XPBDの並列方式の計測Error {
-    検収の器が破れた(検収エラー),
-    判定が破れた(判定の破れ),
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
     知らない引数を渡された { 語: String },
     引数の次に値が無い { 引数名: &'static str },
     引数の値を読めない { 引数名: &'static str, 語: String },
@@ -17,19 +17,19 @@ pub(super) enum XPBDの並列方式の計測Error {
     出力先を作れなかった { 誤り: std::io::Error },
     実行の標準出力を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     計測の結果を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
-    計測用の構築が失敗した(crate::release_build::計測用の構築の破れ),
+    計測用の構築が失敗した(crate::release_build::計測用の構築Error),
 }
 
 impl std::error::Error for XPBDの並列方式の計測Error {}
 
-impl From<検収エラー> for XPBDの並列方式の計測Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for XPBDの並列方式の計測Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for XPBDの並列方式の計測Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for XPBDの並列方式の計測Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

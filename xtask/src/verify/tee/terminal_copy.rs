@@ -8,23 +8,23 @@ use std::io::Write;
 use std::sync::Mutex;
 
 /// 端末のどちらの流れへ書くか。
-pub enum 端末の流れの種別 {
+pub enum 端末の流れKind {
     標準出力,
     標準エラー,
 }
 
 /// 端末へ1つの塊を書いて掃き出すまでを1回とする書き込み先。
 pub trait 端末の書き込み先: Send + Sync {
-    fn 掃き出しながら書く(&self, 種別: &端末の流れの種別, 塊: &[u8]) -> std::io::Result<()>;
+    fn 掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()>;
 }
 
 pub struct 本物の端末;
 
 impl 端末の書き込み先 for 本物の端末 {
-    fn 掃き出しながら書く(&self, 種別: &端末の流れの種別, 塊: &[u8]) -> std::io::Result<()> {
+    fn 掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()> {
         match 種別 {
-            端末の流れの種別::標準出力 => 書いて掃き出す(&mut std::io::stdout().lock(), 塊),
-            端末の流れの種別::標準エラー => 書いて掃き出す(&mut std::io::stderr().lock(), 塊),
+            端末の流れKind::標準出力 => 書いて掃き出す(&mut std::io::stdout().lock(), 塊),
+            端末の流れKind::標準エラー => 書いて掃き出す(&mut std::io::stderr().lock(), 塊),
         }
     }
 }
@@ -59,7 +59,7 @@ impl 端末への複製係 {
 
     /// 複製を試み、この呼び出しで初めて破れたときだけその説明を返す。呼び出し側はそれをログへ1行として書く。
     /// 既に止めた後は端末へ書かずに`None`を返すため、壊れた端末へ塊ごとに書き続けることはない。
-    pub fn 複製して初めての破れだけを返す(&self, 種別: &端末の流れの種別, 塊: &[u8]) -> Option<String> {
+    pub fn 複製して初めての破れだけを返す(&self, 種別: &端末の流れKind, 塊: &[u8]) -> Option<String> {
         let mut 状態 = self.状態を借りる();
         if matches!(*状態, 端末への複製の状態::破れて止めた { .. }) {
             return None;

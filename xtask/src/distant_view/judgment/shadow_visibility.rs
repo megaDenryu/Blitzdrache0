@@ -16,7 +16,7 @@
 use crate::verify::遠景の検収のパス;
 
 use super::image_pair::検収画像;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 use crate::distant_view::error::採取の読み取りの破れ;
 use crate::shadow_diagnostic_image::診断画像;
 
@@ -34,7 +34,7 @@ impl 影可視度の対 {
     }
 
     /// 色の対と同じ画素数であることを課す。違えば同じ添字が2枚で別の位置を指す。
-    pub(super) fn 同じ画素数であることを課す(&self, 色の画素数: usize) -> Result<(), 判定の破れ> {
+    pub(super) fn 同じ画素数であることを課す(&self, 色の画素数: usize) -> Result<(), 判定Error> {
         let 名前 = 影可視度の診断の画素数の判定名(色の画素数, self.対照.画素数(), self.候補.画素数());
         名前.一致を課す(self.対照.画素数(), 色の画素数)?;
         名前.一致を課す(self.候補.画素数(), 色の画素数)

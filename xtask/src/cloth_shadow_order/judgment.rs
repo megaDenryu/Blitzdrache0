@@ -8,7 +8,7 @@
 
 use std::collections::HashSet;
 
-use crate::acceptance::{判定の名前, 判定の破れ, 読み戻し画像};
+use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
 
 /// 布の色(0.55, 0.1, 0.12)を受け手の色と分ける差。受け手の板は緑一色のため、この差で2つは確実に分かれる。
 const 赤の突出しきい値: u16 = 20;
@@ -30,7 +30,7 @@ impl 布影領域 {
     }
 }
 
-pub(super) fn calc布影領域(布あり: &読み戻し画像, 布なし: &読み戻し画像) -> Result<布影領域, 判定の破れ> {
+pub(super) fn calc布影領域(布あり: &読み戻し画像, 布なし: &読み戻し画像) -> Result<布影領域, 判定Error> {
     寸法が同じであることの判定名(布あり, 布なし).真であることを課す(布あり.寸法が同じか(布なし))?;
     let mut 画素位置一覧 = HashSet::new();
     for (位置, (左, 右)) in 布あり.画素列().zip(布なし.画素列()).enumerate() {

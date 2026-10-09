@@ -1,7 +1,7 @@
 //! インストーラーに書く版。Inno Setup の VersionInfoVersion(実行ファイルの版の情報)は数字とピリオドだけを受けるため、
 //! 版の文字列(`0.2.0-beta.1` のような先行版を含みうる)から数字だけの版を別に取り出す。
 
-use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
+use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てError;
 
 /// 数字だけの版が持てる、ピリオドで区切った数字の個数の範囲。VersionInfoVersion は4個までを受ける。
 const 数字の個数の範囲: std::ops::RangeInclusive<usize> = 1..=4;
@@ -16,12 +16,12 @@ pub(super) struct エディターの版 {
 
 impl エディターの版 {
     /// xtask の版はワークスペースの版を継ぐため、xtask を組んだときの版がエディターの版である。
-    pub(super) fn ワークスペースの版() -> Result<Self, インストーラーの組み立てのエラー> {
+    pub(super) fn ワークスペースの版() -> Result<Self, インストーラーの組み立てError> {
         Self::try_from版の文字列(env!("CARGO_PKG_VERSION"))
     }
 
     /// 先行版の印(`-` 以降)とビルドの印(`+` 以降)を除いた部分が、数字だけの区切りを1個から4個並べた形かを確かめて作る。
-    fn try_from版の文字列(文字列: &'static str) -> Result<Self, インストーラーの組み立てのエラー> {
+    fn try_from版の文字列(文字列: &'static str) -> Result<Self, インストーラーの組み立てError> {
         let 数字の部分 = 文字列.split(['-', '+']).next().unwrap_or_default();
         let 区切りの一覧: Vec<&str> = 数字の部分.split('.').collect();
         let 数字だけか = 区切りの一覧.iter().all(|区切り| !区切り.is_empty() && 区切り.bytes().all(|文字| 文字.is_ascii_digit()));
@@ -30,7 +30,7 @@ impl エディターの版 {
                 文字列, 数字だけの版: 数字の部分
             })
         } else {
-            Err(インストーラーの組み立てのエラー::数字だけの版を取り出せない { 版: 文字列 })
+            Err(インストーラーの組み立てError::数字だけの版を取り出せない { 版: 文字列 })
         }
     }
 

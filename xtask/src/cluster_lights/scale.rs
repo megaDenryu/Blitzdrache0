@@ -11,7 +11,7 @@ use blitz_math::{パーセンタイル順位, 昇順に並べた標本列, 順�
 use super::assignment::割り当ての統計;
 use super::gpu_time::区間の中央値;
 use super::{assignment, gpu_time};
-use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収の実行名, 検収エラー};
+use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収の実行名, 検収Error};
 use crate::multi_light_world::{run, world};
 
 /// 中央の値が読む順位と、添字を選ぶ規則。寄せる前は`件数 ÷ 2`の添字であり、この規則がその式に当たる。
@@ -36,11 +36,11 @@ pub(super) struct 件数ごとの結果 {
     pub(super) 割り当て: 割り当ての統計,
 }
 
-pub(super) fn 光の件数を振って測る(実行環境: &描画検収の実行環境) -> Result<Vec<件数ごとの結果>, 検収エラー> {
+pub(super) fn 光の件数を振って測る(実行環境: &描画検収の実行環境) -> Result<Vec<件数ごとの結果>, 検収Error> {
     光の件数一覧.iter().map(|件数| 一件数を測る(実行環境, *件数)).collect()
 }
 
-fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: usize) -> Result<件数ごとの結果, 検収エラー> {
+fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: usize) -> Result<件数ごとの結果, 検収Error> {
     let 件数文字列 = 光の件数.to_string();
     let mut 選別一覧 = Vec::with_capacity(反復回数);
     let mut シーン描画一覧 = Vec::with_capacity(反復回数);
@@ -60,7 +60,7 @@ fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: 
         シーン描画一覧.push(シーン描画ms);
         最後の割り当て = Some(assignment::割り当ての統計を取り出す(結果.報告())?);
     }
-    let 割り当て = 最後の割り当て.ok_or_else(|| 検収エラー::from(反復の実行.あるはずのものが無い破れ()))?;
+    let 割り当て = 最後の割り当て.ok_or_else(|| 検収Error::from(反復の実行.あるはずのものが無い破れ()))?;
     check宣言された件数(&割り当て, 光の件数)?;
     Ok(件数ごとの結果 {
         光の件数,
@@ -72,7 +72,7 @@ fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: 
 
 /// 指定した件数がそのままGPUの宣言件数になっているかを確かめる。ここが食い違うと、件数を振ったつもりの
 /// 計測が別の件数の繰り返しになる。
-fn check宣言された件数(割り当て: &割り当ての統計, 光の件数: usize) -> Result<(), 検収エラー> {
+fn check宣言された件数(割り当て: &割り当ての統計, 光の件数: usize) -> Result<(), 検収Error> {
     Ok(GPUが宣言した光の件数.一致を課す(割り当て.宣言光数, u64::try_from(光の件数).unwrap_or(u64::MAX))?)
 }
 

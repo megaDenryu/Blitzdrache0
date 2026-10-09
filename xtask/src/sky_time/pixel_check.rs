@@ -12,7 +12,7 @@ use super::draw::描いて報告も得る;
 use super::moment;
 use super::region::領域区分;
 use super::run::条件;
-use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収エラー};
+use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収Error};
 
 /// sRGB8bit相当の期待値と実測値の差に許す絶対誤差。2026-07-30の実測(正午・列640・天頂寄り縦3・地平線直上縦311)は
 /// 最大0.35階調であり、丸めの余地を持たせてその6倍を取る。
@@ -24,7 +24,7 @@ const 代表画素の本数: usize = 2;
 
 const 空代表画素の行の本数: 判定の名前 = 判定の名前::from定数("報告が出した空代表画素の行の本数");
 
-pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅: usize, 区分: &領域区分) -> Result<(), 検収エラー> {
+pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅: usize, 区分: &領域区分) -> Result<(), 検収Error> {
     let 列 = 幅 / 2;
     let Some((先頭, 末尾)) = 区分.calc縦の空範囲(幅, 列) else {
         return Err(列の空画素の判定名(列).あるはずのものが無い破れ().into());
@@ -51,7 +51,7 @@ pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅:
     Ok(())
 }
 
-fn 判定する(行: &代表画素行) -> Result<(), 検収エラー> {
+fn 判定する(行: &代表画素行) -> Result<(), 検収Error> {
     for (添字, 名) in ["赤", "緑", "青"].into_iter().enumerate() {
         let 差 = (行.期待[添字] - 行.実測[添字]).abs();
         成分の差の判定名(行, 添字, 名).上限を課す(差, 許容誤差)?;

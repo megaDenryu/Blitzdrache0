@@ -15,12 +15,12 @@ mod display;
 
 use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::{判定の破れ, 検収エラー};
+use crate::acceptance::{判定Error, 検収Error};
 
 #[derive(Debug)]
 pub(super) enum 圧縮前の輝度分布の計測Error {
-    検収の器が破れた(検収エラー),
-    判定が破れた(判定の破れ),
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
     目視見本世界を用意できなかった(crate::world_setup::検収世界の用意Error),
     画素数が数へ収まらない { 呼び名: &'static str, 画素数: usize },
     パーセンタイル値を採れなかった { 順位: f32, 件数: usize }, // 件数を確かめた後で値なしが返った。到達すれば件数の数え方と標本列の長さが食い違っている
@@ -29,14 +29,14 @@ pub(super) enum 圧縮前の輝度分布の計測Error {
 
 impl std::error::Error for 圧縮前の輝度分布の計測Error {}
 
-impl From<検収エラー> for 圧縮前の輝度分布の計測Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for 圧縮前の輝度分布の計測Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 圧縮前の輝度分布の計測Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for 圧縮前の輝度分布の計測Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

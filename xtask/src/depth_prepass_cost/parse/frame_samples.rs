@@ -11,7 +11,7 @@
 //! 別の位置を値として読む。この行だけは区切り文字がタブであることを、ここが1箇所で知る。
 
 use super::super::record::フレーム別の生値;
-use crate::acceptance::{判定の名前, 報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -27,7 +27,7 @@ pub(crate) struct 生標本の読み取り {
     pub(crate) 生値一覧: Vec<フレーム別の生値>,
 }
 
-pub(crate) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収エラー> {
+pub(crate) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収Error> {
     let 窓の標本数 = 報告.見出しの1行(&見出し)?.鍵に結ばれた数(&窓の標本数の鍵, 鍵に値が結ばれる形::等号の後ろが値である)?;
     let mut 生値一覧 = Vec::new();
     for 行 in 報告.見出しで始まる行の一覧(&生値の行の見出し) {
@@ -39,7 +39,7 @@ pub(crate) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生標
     Ok(生標本の読み取り { 窓の標本数, 生値一覧 })
 }
 
-fn 一行を読む(行: &報告の行) -> Result<フレーム別の生値, 検収エラー> {
+fn 一行を読む(行: &報告の行) -> Result<フレーム別の生値, 検収Error> {
     let 判定名 = 生値の1行の判定名(行);
     let 語一覧: Vec<&str> = 行.原文().trim_start().split('\t').collect();
     判定名.一致を課す(語一覧.len(), 生値の行の語の数)?;

@@ -15,7 +15,7 @@ use std::ffi::{OsStr, OsString};
 use std::process::Command;
 
 use super::draw_end::描き終わりの決め方;
-use super::error::検収エラー;
+use super::error::検収Error;
 use super::launch_specification::シーンの選択肢の文字列;
 use super::reserved_option::{予約された選択肢か, 予約された選択肢の文字列一覧};
 use super::scene_name::検収シーン名;
@@ -28,7 +28,7 @@ pub(super) struct 完成した起動引数(Vec<OsString>);
 
 impl 完成した起動引数 {
     /// 世界を描く起動の引数列。シーンと描き終わりは型が組み立て、汎用の口から積まれた選択肢だけを検証する。
-    pub(super) fn from世界を描く起動(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収エラー> {
+    pub(super) fn from世界を描く起動(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収Error> {
         check予約が混じっていないこと(汎用の口から積まれた選択肢.iter().map(OsString::as_os_str))?;
         let mut 並び = vec![OsString::from(シーンの選択肢の文字列), OsString::from(シーン名.文字列())];
         描き終わり.引数列へ足す(&mut 並び);
@@ -38,7 +38,7 @@ impl 完成した起動引数 {
 
     /// 世界を読まない起動の引数列。報告の求めだけを渡す経路が構造用の選択肢を素通しできないよう、
     /// 生の語をここで検証する。
-    pub(super) fn from報告の求め(報告の求め: &[&str]) -> Result<Self, 検収エラー> {
+    pub(super) fn from報告の求め(報告の求め: &[&str]) -> Result<Self, 検収Error> {
         check予約が混じっていないこと(報告の求め.iter().map(OsStr::new))?;
         Ok(Self(報告の求め.iter().map(OsString::from).collect()))
     }
@@ -51,7 +51,7 @@ impl 完成した起動引数 {
 /// 語の並びに型の組み立てる選択肢が混じっていないことを確かめる。
 ///
 /// 文字列へ写せない語を飛ばすのは、予約された文字列がすべてASCIIであり、写せない語がそのどれとも一致しえないためである。
-fn check予約が混じっていないこと<'語>(語一覧: impl Iterator<Item = &'語 OsStr>) -> Result<(), 検収エラー> {
+fn check予約が混じっていないこと<'語>(語一覧: impl Iterator<Item = &'語 OsStr>) -> Result<(), 検収Error> {
     for 語 in 語一覧 {
         let Some(文字列) = 語.to_str() else { continue };
         if 予約された選択肢か(文字列) {
@@ -63,8 +63,8 @@ fn check予約が混じっていないこと<'語>(語一覧: impl Iterator<Item
 
 /// 予約された選択肢を汎用の口から積んだときの誤り。文面へ予約の一覧を並べるのは、読み手が次に何を直せばよいかを
 /// 決められるようにするためである。組み立てを1箇所に置き、2つの経路が同じ文面を出す。
-fn 予約を積んだ誤り(文字列: &str) -> 検収エラー {
-    検収エラー::予約された選択肢を汎用の口から積んだ {
+fn 予約を積んだ誤り(文字列: &str) -> 検収Error {
+    検収Error::予約された選択肢を汎用の口から積んだ {
         文字列: 文字列.to_string(),
         予約の一覧: 予約された選択肢の文字列一覧().join(" "),
     }

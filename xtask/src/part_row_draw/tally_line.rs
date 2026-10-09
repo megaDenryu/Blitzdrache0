@@ -7,7 +7,7 @@
 //! 注意: 行の文言は書き手(`crates/blitz_asset_compiler/src/part_row/tally.rs`)にも同じものがある。
 //! 両側にあることは`cargo xtask conform`の文言の契約の検査が守る。
 
-use crate::acceptance::{判定の名前, 検収の実行名, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収の実行名, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -37,7 +37,7 @@ pub(crate) struct 焼いた並びの勘定 {
 }
 
 impl 焼いた並びの勘定 {
-    pub(crate) fn 標準出力から読む(標準出力: String) -> Result<Self, 検収エラー> {
+    pub(crate) fn 標準出力から読む(標準出力: String) -> Result<Self, 検収Error> {
         let 報告 = 終了時報告::取り込む(&検収の実行名::from定数("part_row_compile"), 標準出力, String::new());
         Ok(Self {
             件数: 欄を読む(&報告, 件数の欄)?,
@@ -50,7 +50,7 @@ impl 焼いた並びの勘定 {
     }
 }
 
-fn 欄を読む(報告: &終了時報告, 欄の文字列: &str) -> Result<u64, 検収エラー> {
+fn 欄を読む(報告: &終了時報告, 欄の文字列: &str) -> Result<u64, 検収Error> {
     let 行一覧 = 報告.見出しで始まる行の一覧(&報告の見出し::from定数("[compile_assets] "));
     let 判定名 = 判定の名前::from組み立てた文字列(format!("アセットコンパイラの報告の並びの行の{欄の文字列}"));
     let 行 = 行一覧.iter().find(|行| 行.原文().contains(並びの行を見分ける語)).ok_or_else(|| 判定名.あるはずのものが無い破れ())?;

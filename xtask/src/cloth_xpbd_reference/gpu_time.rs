@@ -2,7 +2,7 @@
 //! 表の行の読み方は`xpbd_solver_bench/parse.rs`と同じ(「平均 (p50 X / p95 Y / 標本N)」)であり、布のパスは名前が「布」で始まる。
 //! 頂点生成は描画機会ごとの工程であって刻みの工程ではないが、既存の値(約0.051ミリ秒)が全部の布のパスの和であるため同じ範囲で足す。
 
-use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -22,7 +22,7 @@ impl 布の一刻みのGPU時間 {
     }
 }
 
-pub(super) fn 布の一刻みを読む(報告: &終了時報告) -> Result<布の一刻みのGPU時間, 検収エラー> {
+pub(super) fn 布の一刻みを読む(報告: &終了時報告) -> Result<布の一刻みのGPU時間, 検収Error> {
     let 表 = 報告.見出しの区画(表の見出し)?;
     let mut パス別のp50ミリ秒 = Vec::new();
     for 行 in 表.行一覧() {

@@ -21,7 +21,7 @@
 use super::image_pair::検収画像;
 use super::scatter_class::散布の画素の区分;
 use super::verdict_names::幾何契約の判定名;
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 
 pub(super) struct 散布の幾何の実測 {
     幾何が消えた: usize,
@@ -58,7 +58,7 @@ impl 散布の幾何の実測 {
         実測
     }
 
-    pub(super) fn 課す(&self) -> Result<String, 判定の破れ> {
+    pub(super) fn 課す(&self) -> Result<String, 判定Error> {
         let 文字列 = self.文字列();
         幾何契約の判定名("幾何が背景へ変わった画素", &文字列).零件であることを課す(self.幾何が消えた)?;
         幾何契約の判定名("有限でない深度の画素", &文字列).零件であることを課す(self.非有限)?;

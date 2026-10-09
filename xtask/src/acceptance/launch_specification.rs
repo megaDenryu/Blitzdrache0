@@ -18,7 +18,7 @@ mod reserved_tests;
 use std::ffi::OsString;
 
 use super::draw_end::描き終わりの決め方;
-use super::error::検収エラー;
+use super::error::検収Error;
 use super::frame_count::描画フレーム数;
 use super::launch_arguments::完成した起動引数;
 use super::scene_name::検収シーン名;
@@ -59,7 +59,7 @@ impl アプリの起動指定 {
     ///
     /// コマンドへ直に並べずに引数列を返すのは、この検証がセッションを始める前に済んでいなければならないためである。
     /// セッションの中で落とすと、未終了のセッションが破棄されて閉じ忘れのpanicが型付きエラーを隠す。
-    pub(super) fn 引数列へ写す(&self) -> Result<完成した起動引数, 検収エラー> {
+    pub(super) fn 引数列へ写す(&self) -> Result<完成した起動引数, 検収Error> {
         完成した起動引数::from世界を描く起動(self.シーン名, &self.描き終わり, &self.追加の選択肢)
     }
 }

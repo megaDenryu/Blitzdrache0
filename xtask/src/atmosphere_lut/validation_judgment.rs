@@ -7,12 +7,12 @@
 //! ただし無言では通さない。指摘0件が保証になるのは層が有効だった実行だけである。
 
 use super::parse::検証行;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 const 有効の語: &str = "有効";
 
 /// 判定を通ったときに検収の要約へ足す告知。層が有効なら実測の件数、無ければ観測できていないことを述べる。
-pub fn check検証(検証: &検証行) -> Result<String, 判定の破れ> {
+pub fn check検証(検証: &検証行) -> Result<String, 判定Error> {
     指摘の判定名(検証).零件であることを課す(検証.件数)?;
     if 検証.状況 != 有効の語 {
         return Ok(format!("検証層は{}ため、この実行はVulkanの使い方の指摘を1件も観測していない(件数0は保証にならない)", 検証.状況));

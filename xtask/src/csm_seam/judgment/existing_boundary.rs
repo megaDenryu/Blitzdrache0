@@ -19,7 +19,7 @@
 
 use super::super::band_map::距離区分の地図;
 use super::super::{boundary, 境界の数, 近傍の幅};
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 境界1つの実在の別。実在するなら両側の影の画素数を持ち、しないなら数えた結果をそのまま持つ。
 /// `間引く構図か`が偽の構図では、影が無くても判定の対象に残す。
@@ -56,7 +56,7 @@ pub(in crate::csm_seam) fn 境界ごとに数える(地図: &距離区分の地�
 }
 
 /// 継ぎ目を見られる境界が1つも無ければ落とす。実測は境界ごとの両側の影の画素数をそのまま名指す。
-pub(in crate::csm_seam) fn 継ぎ目を見られる境界があることを検査する(一覧: &[境界の実在]) -> Result<(), 判定の破れ> {
+pub(in crate::csm_seam) fn 継ぎ目を見られる境界があることを検査する(一覧: &[境界の実在]) -> Result<(), 判定Error> {
     if 一覧.iter().any(境界の実在::判定の対象か) {
         return Ok(());
     }

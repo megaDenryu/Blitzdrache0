@@ -16,7 +16,7 @@ mod subject;
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
-use error::掃除の破れ;
+use error::掃除Error;
 use mode::実行モード;
 use occupied_size::占める容量;
 
@@ -42,9 +42,9 @@ pub(crate) fn ビルドの中間データを掃除する(引数一覧: &[String]
     }
 }
 
-fn 掃除する(モード: 実行モード) -> Result<占める容量, 掃除の破れ> {
+fn 掃除する(モード: 実行モード) -> Result<占める容量, 掃除Error> {
     let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
-    let いま使っている木 = 出力ルート.いま使っている木().map_err(掃除の破れ::出力の木を決められなかった)?;
+    let いま使っている木 = 出力ルート.いま使っている木().map_err(掃除Error::出力の木を決められなかった)?;
     let mut 合計 = 占める容量::無し();
     for 候補 in collect::掃除の候補を集める(&出力ルート, いま使っている木.外部の道具へ渡すパス())? {
         合計 = 合計.足す(候補.報告して処理する(モード)?);

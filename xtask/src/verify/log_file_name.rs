@@ -6,7 +6,7 @@
 
 use std::process::Command;
 
-use super::log_error::検証列の破れ;
+use super::log_error::検証列Error;
 use super::utc_moment::協定世界時の時刻;
 
 const ブランチの名前の問い合わせ: &str = "--abbrev-ref";
@@ -23,7 +23,7 @@ pub struct 検証のログのファイル名 {
 }
 
 impl 検証のログのファイル名 {
-    pub fn ブランチと先端と時刻から組み立てる() -> Result<Self, 検証列の破れ> {
+    pub fn ブランチと先端と時刻から組み立てる() -> Result<Self, 検証列Error> {
         let ブランチの前置き = ブランチの名前を前置きへ写す(&ブランチまたは先端をgitから読む(ブランチの名前の問い合わせ)?);
         let 先端の短いハッシュ = ブランチまたは先端をgitから読む(先端の短いハッシュの問い合わせ)?;
         let 時刻 = 協定世界時の時刻::いまを読む()?.文字列();
@@ -52,13 +52,13 @@ impl 検証のログのファイル名 {
 }
 
 /// `git rev-parse <切り替え> HEAD`の答えを1行として読む。切り替えがブランチの名前と先端の短いハッシュを選ぶ。
-fn ブランチまたは先端をgitから読む(切り替え: &'static str) -> Result<String, 検証列の破れ> {
+fn ブランチまたは先端をgitから読む(切り替え: &'static str) -> Result<String, 検証列Error> {
     let 結果 = Command::new("git")
         .args(["rev-parse", 切り替え, "HEAD"])
         .output()
-        .map_err(|誤り| 検証列の破れ::ブランチまたは先端を読めなかった { 問い合わせ: 切り替え, 誤り })?;
+        .map_err(|誤り| 検証列Error::ブランチまたは先端を読めなかった { 問い合わせ: 切り替え, 誤り })?;
     if !結果.status.success() {
-        return Err(検証列の破れ::ブランチまたは先端の問い合わせが失敗した {
+        return Err(検証列Error::ブランチまたは先端の問い合わせが失敗した {
             問い合わせ: 切り替え,
             標準エラー: String::from_utf8_lossy(&結果.stderr).trim().to_string(),
         });

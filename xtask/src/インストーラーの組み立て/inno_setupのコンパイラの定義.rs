@@ -5,7 +5,7 @@ use std::process::Command;
 
 use blitz_file::{ディレクトリList, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
+use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てError;
 use super::エディターの版の定義::エディターの版;
 use super::ビルドの出力先の定義::ビルドの出力先;
 use super::リポジトリルートの定義::リポジトリルート;
@@ -56,14 +56,14 @@ pub(super) struct InnoSetupのコンパイラ {
 
 impl InnoSetupのコンパイラ {
     /// PATH、Inno Setup 6 の既定のインストール先の順に ISCC.exe を探す。見つからなければ入れる手順を持つエラーを返す。
-    pub(super) fn 探す(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
+    pub(super) fn find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
         let コンパイラ = ディレクトリList::from環境変数("PATH")
             .into_iter()
             .map(InnoSetupのフォルダのパス::ルートから組み立てる)
             .chain(既定のインストール先())
             .map(|フォルダ| フォルダ.コンパイラ().clone())
             .find(絶対ファイルパス::在るか)
-            .ok_or(インストーラーの組み立てのエラー::InnoSetupのコンパイラが無い)?;
+            .ok_or(インストーラーの組み立てError::InnoSetupのコンパイラが無い)?;
         Ok(Self {
             コンパイラ,
             定義ファイル: ルート.インストーラーの材料の置き場().エディターのインストーラーの定義().clone(),
@@ -77,7 +77,7 @@ impl InnoSetupのコンパイラ {
         実行ファイル: &組んだエディターの実行ファイル,
         ライセンス表示: &作ったライセンス表示,
         出力先: &ビルドの出力先,
-    ) -> Result<絶対ディレクトリパス, インストーラーの組み立てのエラー> {
+    ) -> Result<絶対ディレクトリパス, インストーラーの組み立てError> {
         let 置き場所 = 出力先.インストーラーの置き場所().clone();
         println!("> {} {}", self.コンパイラ, self.定義ファイル);
         let 終了状態 = Command::new(self.コンパイラ.外部の道具へ渡すパス())
@@ -88,11 +88,11 @@ impl InnoSetupのコンパイラ {
             .arg(format!("/DOutputDir={置き場所}"))
             .arg(self.定義ファイル.外部の道具へ渡すパス())
             .status()
-            .map_err(|誤り| インストーラーの組み立てのエラー::InnoSetupのコンパイラを起こせなかった { 誤り })?;
+            .map_err(|誤り| インストーラーの組み立てError::InnoSetupのコンパイラを起こせなかった { 誤り })?;
         if 終了状態.success() {
             Ok(置き場所)
         } else {
-            Err(インストーラーの組み立てのエラー::InnoSetupのコンパイラが失敗した { 終了状態 })
+            Err(インストーラーの組み立てError::InnoSetupのコンパイラが失敗した { 終了状態 })
         }
     }
 }

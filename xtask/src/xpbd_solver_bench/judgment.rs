@@ -14,7 +14,7 @@
 use super::intervals;
 use super::record::一標本;
 use super::schedule::方式;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 use crate::depth_prepass_cost::quantile_check::順位の値;
 
 const 位置の許容メートル: f64 = 1.0e-4;
@@ -23,7 +23,7 @@ const 乗数の許容: f64 = 1.0e-6;
 /// 4桁で書かれた値どうしの比較であるため、食い違いは丸めの誤差でなく計算の誤りである。
 const 分位の再現の許容: f64 = 1.0e-9;
 
-pub(super) fn check検証層の指摘が零件であること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check検証層の指摘が零件であること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         判定名(標本, "検証層の状況").文字列の一致を課す(&標本.観測.検証層の状況, "有効")?;
         判定名(標本, "検証層の指摘件数").零件であることを課す(標本.観測.検証件数)?;
@@ -31,7 +31,7 @@ pub(super) fn check検証層の指摘が零件であること(標本一覧: &[�
     Ok(())
 }
 
-pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         判定名(標本, "読み戻した位置と乗数の有限性").真であることを課す(標本.観測.全て有限か)?;
         for (区間名, 分布) in intervals::全区間一覧(標本.条件.方式).iter().zip(&標本.区間別) {
@@ -47,7 +47,7 @@ pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Re
 }
 
 /// 分位の求め方をこちらでもう一度当てるのは意図した重複である(`depth_prepass_cost::quantile_check`と同じ根拠)。
-pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         let 分布 = 標本.合計の分布();
         let mut 窓: Vec<f64> = 標本.フレーム別の値一覧.iter().filter(|生値| 生値.区間名 == intervals::一刻みの合計).map(|生値| 生値.経過ミリ秒).rev().take(標本.窓の標本数).collect();
@@ -61,7 +61,7 @@ pub(super) fn check報告の分位が生標本から再現されること(標本
     Ok(())
 }
 
-pub(super) fn check全方式の2回の実行がビット一致すること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check全方式の2回の実行がビット一致すること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         判定名(標本, "2回の実行の位置のビット一致").真であることを課す(標本.観測.位置が再現するか)?;
         判定名(標本, "2回の実行の乗数のビット一致").真であることを課す(標本.観測.乗数が再現するか)?;
@@ -69,7 +69,7 @@ pub(super) fn check全方式の2回の実行がビット一致すること(標�
     Ok(())
 }
 
-pub(super) fn check参照計算との差が許容に収まること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check参照計算との差が許容に収まること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         let 位置の許容 = match 標本.条件.方式 {
             方式::原子加算 => 原子加算の位置の許容メートル,

@@ -13,16 +13,16 @@ mod display;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::acceptance::{判定の破れ, 検収エラー};
-use crate::release_build::計測用の構築の破れ;
-use crate::shader_copy::シェーダーの一時コピーの破れ;
+use crate::acceptance::{判定Error, 検収Error};
+use crate::release_build::計測用の構築Error;
+use crate::shader_copy::シェーダーの一時コピーの生成Error;
 
 #[derive(Debug)]
 pub(super) enum 物量計測Error {
-    検収の器が破れた(検収エラー),
-    判定が破れた(判定の破れ),
-    計測用の構築が失敗した(計測用の構築の破れ),
-    シェーダーの一時コピーを作れなかった(シェーダーの一時コピーの破れ),
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
+    計測用の構築が失敗した(計測用の構築Error),
+    シェーダーの一時コピーを作れなかった(シェーダーの一時コピーの生成Error),
     引数の次に値が無い { 引数名: &'static str },
     引数の値を数として読めない { 引数名: &'static str, 語: String },
     チャンクあたり個体数が零である, // 個体が1体も無い物量点は、物量を振ったことにならない
@@ -35,14 +35,14 @@ pub(super) enum 物量計測Error {
 
 impl std::error::Error for 物量計測Error {}
 
-impl From<検収エラー> for 物量計測Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for 物量計測Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 物量計測Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for 物量計測Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

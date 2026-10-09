@@ -6,8 +6,8 @@ use blitz_file::絶対ファイルパス;
 pub(super) enum 逆Z検収Error {
     引数が不正(String),
     検証用アセットを生成できなかった,
-    構築が失敗した(crate::release_build::計測用の構築の破れ),
-    描画検収が失敗した(crate::acceptance::検収エラー),
+    構築が失敗した(crate::release_build::計測用の構築Error),
+    描画検収が失敗した(crate::acceptance::検収Error),
     由来を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     対照の由来が無い(絶対ファイルパス),
     対照の由来を読めなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
@@ -17,14 +17,14 @@ pub(super) enum 逆Z検収Error {
     判定が不合格(String),
 }
 
-impl From<crate::release_build::計測用の構築の破れ> for 逆Z検収Error {
-    fn from(理由: crate::release_build::計測用の構築の破れ) -> Self {
+impl From<crate::release_build::計測用の構築Error> for 逆Z検収Error {
+    fn from(理由: crate::release_build::計測用の構築Error) -> Self {
         Self::構築が失敗した(理由)
     }
 }
 
-impl From<crate::acceptance::検収エラー> for 逆Z検収Error {
-    fn from(理由: crate::acceptance::検収エラー) -> Self {
+impl From<crate::acceptance::検収Error> for 逆Z検収Error {
+    fn from(理由: crate::acceptance::検収Error) -> Self {
         Self::描画検収が失敗した(理由)
     }
 }

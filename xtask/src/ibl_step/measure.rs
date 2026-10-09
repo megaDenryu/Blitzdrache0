@@ -8,7 +8,7 @@ use super::crossing::跨ぎ;
 use super::error::間引きの段差の計測Error;
 use super::summary::領域の集計;
 use super::{difference, record, run, summary};
-use crate::acceptance::{判定の名前, 判定の破れ, 圧縮前のHDR画像, 描画検収の実行環境};
+use crate::acceptance::{判定の名前, 判定Error, 圧縮前のHDR画像, 描画検収の実行環境};
 use crate::sample_world_region::固定領域;
 
 /// 1つの跨ぎを測るのに要る材料。引数の列が伸び続けるのを避けて1つに束ねる。
@@ -52,7 +52,7 @@ fn 一枚を読む(材料: &測る材料<'_>, 側: &str) -> Result<圧縮前のH
 }
 
 /// 領域マスクと撮影の画素数が違えば、同じ添字が別の場所を指す。段差を測る前に落とす。
-fn 画素の並びが合うか(画像: &圧縮前のHDR画像, 領域: &固定領域) -> Result<(), 判定の破れ> {
+fn 画素の並びが合うか(画像: &圧縮前のHDR画像, 領域: &固定領域) -> Result<(), 判定Error> {
     let Some(最大) = 領域.画素添字一覧.iter().max() else {
         return Ok(());
     };

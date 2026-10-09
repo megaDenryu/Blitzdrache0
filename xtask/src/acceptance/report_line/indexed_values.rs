@@ -6,14 +6,14 @@
 //! 項が1つも無い実行はアプリが「なし」と綴るため、その文字列をここが知り、空の一覧として返す。
 
 use super::報告の行;
-use crate::acceptance::error::{報告の読み取りの破れ, 検収エラー};
+use crate::acceptance::error::{報告の読み取りError, 検収Error};
 use crate::report_heading::報告の見出し;
 
 /// 項が1つも無いことをアプリが綴る語。
 const 項が無いことの文字列: &str = "なし";
 
 impl 報告の行 {
-    pub fn 見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収エラー> {
+    pub fn 見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
         let 本文 = 見出し.見出しに続く本文(self.原文());
         if 本文 == 項が無いことの文字列 {
             return Ok(Vec::new());
@@ -22,7 +22,7 @@ impl 報告の行 {
         for 項 in 本文.split_whitespace() {
             let (添字, 値) = self.項を添字と値へ切る(見出し, 項)?;
             if 一覧.len() != 添字 {
-                return Err(self.破れを包む(報告の読み取りの破れ::見出しに続く添字が0から昇順に並んでいない {
+                return Err(self.破れを包む(報告の読み取りError::見出しに続く添字が0から昇順に並んでいない {
                     見出し: 見出し.clone(),
                     本文: 本文.to_string(),
                 }));
@@ -32,9 +32,9 @@ impl 報告の行 {
         Ok(一覧)
     }
 
-    fn 項を添字と値へ切る<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収エラー> {
+    fn 項を添字と値へ切る<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収Error> {
         let 対でない = || {
-            self.破れを包む(報告の読み取りの破れ::見出しに続く項が添字と値の対でない {
+            self.破れを包む(報告の読み取りError::見出しに続く項が添字と値の対でない {
                 見出し: 見出し.clone(), 項: 項.to_string()
             })
         };

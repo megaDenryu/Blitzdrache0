@@ -20,7 +20,7 @@ const 予約された装置の名前: [&str; 22] = [
 /// 実行名として破れうる前提。`const fn`から返して原文の検査に使うため、選択肢は値を持たない。
 /// どの文字が破っているかは、文面を組む実行時の側が改めて探す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 実行名の破れ {
+pub(super) enum 実行名の確認Error {
     空である,
     使えない文字を含む,
     予約された装置の名前である,
@@ -32,20 +32,20 @@ pub(super) const fn 使ってよい文字か(文字: u8) -> bool {
 }
 
 /// 破れがあればそれを返す。無ければ値なしを返す。
-pub(super) const fn check実行名(文字列: &str) -> Option<実行名の破れ> {
+pub(super) const fn check実行名(文字列: &str) -> Option<実行名の確認Error> {
     let バイト列 = 文字列.as_bytes();
     if バイト列.is_empty() {
-        return Some(実行名の破れ::空である);
+        return Some(実行名の確認Error::空である);
     }
     let mut 位置 = 0;
     while 位置 < バイト列.len() {
         if !使ってよい文字か(バイト列[位置]) {
-            return Some(実行名の破れ::使えない文字を含む);
+            return Some(実行名の確認Error::使えない文字を含む);
         }
         位置 += 1;
     }
     if 予約された装置の名前か(バイト列) {
-        return Some(実行名の破れ::予約された装置の名前である);
+        return Some(実行名の確認Error::予約された装置の名前である);
     }
     None
 }

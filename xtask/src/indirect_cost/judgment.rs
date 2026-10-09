@@ -10,7 +10,7 @@
 #[cfg(test)]
 mod tests;
 
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 use crate::sky_lut::indirect_pass_count::{check本数, 焼き方};
 
 use super::intervals;
@@ -19,7 +19,7 @@ use super::schedule::時計;
 
 const 計測できた実行: 判定の名前 = 判定の名前::from定数("本数を確かめる材料になる実行");
 
-pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         for (区間名, 分布) in intervals::全区間一覧().iter().zip(&標本.区間別) {
             for (量の名前, 値) in [("平均", 分布.平均ミリ秒), ("p50", 分布.p50ミリ秒), ("p95", 分布.p95ミリ秒)] {
@@ -35,7 +35,7 @@ pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Re
 /// 費用の判定ではなく、その実行が本当に測るべきものを測ったかの判定である。
 /// 時計を止めた条件が毎フレーム焼いていたり進めた条件が初回しか焼いていなかったりすれば、全更新合計も更新なし定常も別の状態の値になる。
 /// 期待の組み立ては`sky-lut`と同じ読み手が持つ(本数の期待を2箇所で組まないため)。
-pub(super) fn check本数が計画どおりであること(標本一覧: &[一標本], 時計一覧: &[時計]) -> Result<(), 判定の破れ> {
+pub(super) fn check本数が計画どおりであること(標本一覧: &[一標本], 時計一覧: &[時計]) -> Result<(), 判定Error> {
     let Some(基準) = 標本一覧.first().map(|標本| 標本.見込み) else {
         return Err(計測できた実行.あるはずのものが無い破れ());
     };

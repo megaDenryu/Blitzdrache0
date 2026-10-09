@@ -4,12 +4,12 @@
 //! どちらも「割合を返せなかった」という同じ結末を持つためである。
 
 #[derive(Debug)]
-pub enum 割合の破れ {
+pub enum 割合の計算Error {
     全体が零である { 部分: usize }, // 零で割った割合は無限大になり、上限にも下限にも収まらないまま判定を素通りする
     画素数が計算へ収まらない { 部分: usize, 全体: usize },
 }
 
-impl std::fmt::Display for 割合の破れ {
+impl std::fmt::Display for 割合の計算Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::全体が零である { 部分 } => write!(書き手, "割合の全体が零である(部分は{部分}画素)"),

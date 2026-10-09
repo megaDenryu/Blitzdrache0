@@ -5,18 +5,18 @@
 
 use std::fmt;
 
-use super::照合のエラー::焼いた実行時形式の照合のエラー;
+use super::照合のエラー::焼いた実行時形式の照合Error;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 照合のラベル(String);
 
 impl 照合のラベル {
-    pub(super) fn 生成する(文字列: &str) -> Result<Self, 焼いた実行時形式の照合のエラー> {
+    pub(super) fn try_new(文字列: &str) -> Result<Self, 焼いた実行時形式の照合Error> {
         if 文字列.is_empty() {
-            return Err(焼いた実行時形式の照合のエラー::ラベルが空である);
+            return Err(焼いた実行時形式の照合Error::ラベルが空である);
         }
         if let Some(文字) = 文字列.chars().find(|文字| !(文字.is_ascii_alphanumeric() || *文字 == '_' || *文字 == '-')) {
-            return Err(焼いた実行時形式の照合のエラー::ラベルが使えない文字を含む { ラベル: 文字列.to_string(), 文字 });
+            return Err(焼いた実行時形式の照合Error::ラベルが使えない文字を含む { ラベル: 文字列.to_string(), 文字 });
         }
         Ok(Self(文字列.to_string()))
     }
@@ -34,12 +34,12 @@ mod tests {
 
     #[test]
     fn 英数字と下線と横線のラベルを受け取る() {
-        assert!(照合のラベル::生成する("baseline_7091ef9b-1").is_ok());
+        assert!(照合のラベル::try_new("baseline_7091ef9b-1").is_ok());
     }
 
     #[test]
     fn 空のラベルと区切りを含むラベルを拒む() {
-        assert!(matches!(照合のラベル::生成する(""), Err(焼いた実行時形式の照合のエラー::ラベルが空である)));
-        assert!(matches!(照合のラベル::生成する("../外"), Err(焼いた実行時形式の照合のエラー::ラベルが使えない文字を含む { .. })));
+        assert!(matches!(照合のラベル::try_new(""), Err(焼いた実行時形式の照合Error::ラベルが空である)));
+        assert!(matches!(照合のラベル::try_new("../外"), Err(焼いた実行時形式の照合Error::ラベルが使えない文字を含む { .. })));
     }
 }

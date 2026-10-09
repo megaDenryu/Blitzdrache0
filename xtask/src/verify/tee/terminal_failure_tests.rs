@@ -7,8 +7,8 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use super::terminal_copy::{端末の書き込み先, 端末の流れの種別, 端末への複製係};
-use super::{検証列の破れ, 端末とログの両方へ流す出力係};
+use super::terminal_copy::{端末の書き込み先, 端末の流れKind, 端末への複製係};
+use super::{検証列Error, 端末とログの両方へ流す出力係};
 
 mod test_doubles;
 
@@ -22,9 +22,9 @@ fn 出力係を組み立てる(ログの中身: &Arc<std::sync::Mutex<Vec<u8>>>,
     端末とログの両方へ流す出力係::from書き込み先(Box::new(覚えているログ::from同じ中身(ログの中身)), 端末への複製係::from書き込み先(端末))
 }
 
-fn 管を流した結末(出力係: &端末とログの両方へ流す出力係, 読まれた塊数: &Arc<AtomicUsize>) -> Result<(), 検証列の破れ> {
+fn 管を流した結末(出力係: &端末とログの両方へ流す出力係, 読まれた塊数: &Arc<AtomicUsize>) -> Result<(), 検証列Error> {
     let 読み元 = 数える読み元::from本数と数え札(流す塊の本数, 読まれた塊数);
-    出力係.管を最後まで流す(読み元, &端末の流れの種別::標準出力)
+    出力係.管を最後まで流す(読み元, &端末の流れKind::標準出力)
 }
 
 #[test]

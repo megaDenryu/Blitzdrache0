@@ -2,7 +2,7 @@
 //! 行はどれも「見出し 鍵=値 鍵=値 …」の形であり、鍵は等号の後ろに値を持つ。
 
 use super::super::record::方式の観測;
-use crate::acceptance::{報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -13,7 +13,7 @@ const 収束の見出し: 報告の見出し = 報告の見出し::from定数("X
 const 参照との差の見出し: 報告の見出し = 報告の見出し::from定数("XPBDのCPU参照との差");
 const 資源の見出し: 報告の見出し = 報告の見出し::from定数("XPBD資源");
 
-pub(super) fn 方式の観測を読む(報告: &終了時報告) -> Result<方式の観測, 検収エラー> {
+pub(super) fn 方式の観測を読む(報告: &終了時報告) -> Result<方式の観測, 検収Error> {
     let 題材 = 報告.見出しの1行(&題材の見出し)?;
     let 検証 = 報告.見出しの1行(&検証の見出し)?;
     let 再現性 = 報告.見出しの1行(&再現性の見出し)?;
@@ -45,10 +45,10 @@ pub(super) fn 方式の観測を読む(報告: &終了時報告) -> Result<方�
     })
 }
 
-fn 数<数: std::str::FromStr>(行: &報告の行, 鍵: &str) -> Result<数, 検収エラー> {
+fn 数<数: std::str::FromStr>(行: &報告の行, 鍵: &str) -> Result<数, 検収Error> {
     行.鍵に結ばれた数(&報告の行の鍵::from組み立てた文字列(鍵.to_string()), 鍵に値が結ばれる形::等号の後ろが値である)
 }
 
-fn 文字列(行: &報告の行, 鍵: &str) -> Result<String, 検収エラー> {
+fn 文字列(行: &報告の行, 鍵: &str) -> Result<String, 検収Error> {
     行.鍵に結ばれた文字列(&報告の行の鍵::from組み立てた文字列(鍵.to_string()), 鍵に値が結ばれる形::等号の後ろが値である)
 }

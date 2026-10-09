@@ -14,7 +14,7 @@ mod thresholds;
 
 use std::process::ExitCode;
 
-use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収エラー, 終了時報告};
+use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収Error, 終了時報告};
 
 /// この実行を指す名前。絵は書き出さないが、失敗の文面がどの実行かを名指すために要る。
 const 派生表現の実行名: 検収の実行名 = 検収の実行名::from定数("derived_environment");
@@ -32,7 +32,7 @@ pub fn 派生表現の生成を確認する() -> ExitCode {
     }
 }
 
-fn 検収する() -> Result<String, 検収エラー> {
+fn 検収する() -> Result<String, 検収Error> {
     let 出力 = 報告を採る()?;
     let 報告 = parse::報告を取り出す(&出力).inspect_err(|_| 出力.標準エラーを画面へ流す())?;
     let 判定 = judgment::全項目を検査する(&報告).inspect_err(|_| 出力.標準エラーを画面へ流す())?;
@@ -68,7 +68,7 @@ fn 表を出す(報告: &rows::報告) {
 
 /// 派生表現を焼かせて報告を採る。検証層の指摘は判定の一部としてこの入口が読むため、
 /// 実行環境が零件を確かめる口は通さない。
-fn 報告を採る() -> Result<終了時報告, 検収エラー> {
+fn 報告を採る() -> Result<終了時報告, 検収Error> {
     println!("[xtask] blitz_appの派生表現報告を実行");
     let 実行環境 = 世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させて起動する);
     実行環境.報告を採る(派生表現の実行名, &["--report-derived-environment"])

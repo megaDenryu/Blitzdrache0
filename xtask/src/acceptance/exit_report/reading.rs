@@ -7,7 +7,7 @@
 //! 破れは実行名を添えて返す。どの実行の報告を読んで落ちたのかを、受け取る側が組み立て直さずに言えるようにする。
 
 use super::終了時報告;
-use crate::acceptance::error::{報告の読み取りの破れ, 検収エラー};
+use crate::acceptance::error::{報告の読み取りError, 検収Error};
 use crate::acceptance::report_line::報告の行;
 use crate::acceptance::report_section::報告の区画;
 use crate::report_heading::報告の見出し;
@@ -19,7 +19,7 @@ impl 終了時報告 {
     }
 
     /// 見出しで始まる最初の行を型のまま取り出す。行の中の値を鍵で読む工程がこの口を通る。
-    pub fn 見出しの1行(&self, 見出し: &報告の見出し) -> Result<報告の行, 検収エラー> {
+    pub fn 見出しの1行(&self, 見出し: &報告の見出し) -> Result<報告の行, 検収Error> {
         Ok(報告の行::取り込む(&self.実行名, self.find見出しの行(見出し)?.trim_end()))
     }
 
@@ -39,15 +39,15 @@ impl 終了時報告 {
     }
 
     /// 見出しの行に続く、見出しより深く字下げされた行の並び。
-    pub fn 見出しの区画(&self, 見出し: 報告の見出し) -> Result<報告の区画, 検収エラー> {
+    pub fn 見出しの区画(&self, 見出し: 報告の見出し) -> Result<報告の区画, 検収Error> {
         報告の区画::切り出す(&self.実行名, 見出し, &self.標準出力)
     }
 
     /// 見出しに続く本文を数として読む。行が無いことと数として読めないことを別の選択肢で返す。
-    pub fn 見出しに続く数(&self, 見出し: &報告の見出し) -> Result<u64, 検収エラー> {
+    pub fn 見出しに続く数(&self, 見出し: &報告の見出し) -> Result<u64, 検収Error> {
         let 本文 = self.見出しに続く本文(見出し)?;
         本文.parse().map_err(|_| {
-            self.読み取りの破れ(報告の読み取りの破れ::見出しに続く本文を数として読めない {
+            self.読み取りの破れ(報告の読み取りError::見出しに続く本文を数として読めない {
                 見出し: 見出し.clone(),
                 本文: 本文.to_string(),
             })
@@ -55,20 +55,20 @@ impl 終了時報告 {
     }
 
     /// 「見出し: 0=9 1=6」の形で見出しに続く、添字順に並ぶ数の一覧。
-    pub fn 見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収エラー> {
+    pub fn 見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
         self.見出しの1行(見出し)?.見出しに続く添字順の数一覧(見出し)
     }
 
     /// 見出しに続く本文。数でも添字の並びでもない形で並ぶ値を読む工程がこの口を通る。
-    pub fn 見出しに続く本文(&self, 見出し: &報告の見出し) -> Result<&str, 検収エラー> {
+    pub fn 見出しに続く本文(&self, 見出し: &報告の見出し) -> Result<&str, 検収Error> {
         Ok(見出し.見出しに続く本文(self.find見出しの行(見出し)?))
     }
 
-    fn find見出しの行(&self, 見出し: &報告の見出し) -> Result<&str, 検収エラー> {
-        self.見出しの行(見出し).ok_or_else(|| self.読み取りの破れ(報告の読み取りの破れ::見出しの行が無い { 見出し: 見出し.clone() }))
+    fn find見出しの行(&self, 見出し: &報告の見出し) -> Result<&str, 検収Error> {
+        self.見出しの行(見出し).ok_or_else(|| self.読み取りの破れ(報告の読み取りError::見出しの行が無い { 見出し: 見出し.clone() }))
     }
 
-    pub(super) fn 読み取りの破れ(&self, 破れ: 報告の読み取りの破れ) -> 検収エラー {
-        検収エラー::報告の読み取りが破れた { 実行名: self.実行名.clone(), 破れ }
+    pub(super) fn 読み取りの破れ(&self, 破れ: 報告の読み取りError) -> 検収Error {
+        検収Error::報告の読み取りが破れた { 実行名: self.実行名.clone(), 破れ }
     }
 }

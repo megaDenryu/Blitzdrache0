@@ -23,7 +23,7 @@ mod pixel_access;
 #[cfg(test)]
 mod test_support;
 
-use super::error::{検収エラー, 読み戻しの破れ};
+use super::error::{検収Error, 読み戻しError};
 use super::pixel_geometry::{画像の幅, 画像の高さ};
 use super::readback_dump::読み戻しの書き出し先;
 
@@ -40,7 +40,7 @@ pub struct 読み戻し画像 {
 
 impl 読み戻し画像 {
     /// 書き出し先の対の2ファイルから読み込む。寸法とバイト長が食い違えば、絵を判定する前にここで落とす。
-    pub fn 読み込む(書き出し先: &読み戻しの書き出し先) -> Result<Self, 検収エラー> {
+    pub fn 読み込む(書き出し先: &読み戻しの書き出し先) -> Result<Self, 検収Error> {
         load::対の2ファイルから読み込む(書き出し先)
     }
 
@@ -49,13 +49,13 @@ impl 読み戻し画像 {
     ///
     /// 寸法を数で受けるのはここが境界だからである。書き出された寸法のファイルも試験の合成も
     /// 数の対を持ち込むため、次元の型を着せるのはこの1箇所であり、以後は型のまま保つ。
-    fn try_new(幅: usize, 高さ: usize, rgba8: Vec<u8>) -> Result<Self, 検収エラー> {
+    fn try_new(幅: usize, 高さ: usize, rgba8: Vec<u8>) -> Result<Self, 検収Error> {
         let 寸法から求めたバイト長 = 幅
             .checked_mul(高さ)
             .and_then(|画素数| 画素数.checked_mul(画素あたりのバイト数))
-            .ok_or(検収エラー::読み戻しが破れた(読み戻しの破れ::寸法がバイト長へ収まらない { 幅, 高さ }))?;
+            .ok_or(検収Error::読み戻しが破れた(読み戻しError::寸法がバイト長へ収まらない { 幅, 高さ }))?;
         if rgba8.len() != 寸法から求めたバイト長 {
-            return Err(検収エラー::読み戻しが破れた(読み戻しの破れ::寸法とバイト長が食い違う {
+            return Err(検収Error::読み戻しが破れた(読み戻しError::寸法とバイト長が食い違う {
                 寸法から求めたバイト長,
                 実際のバイト長: rgba8.len(),
             }));

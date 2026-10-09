@@ -2,7 +2,7 @@ use super::色を比べる;
 use crate::acceptance::読み戻し画像;
 use crate::reverse_depth::depth_image::{深度画像, 逆向き投影の深度};
 
-fn 色画像(中央: [u8; 3], 隣: [u8; 3]) -> Result<読み戻し画像, crate::acceptance::検収エラー> {
+fn 色画像(中央: [u8; 3], 隣: [u8; 3]) -> Result<読み戻し画像, crate::acceptance::検収Error> {
     let mut バイト列 = vec![0; 7 * 7 * 4];
     for 画素 in バイト列.chunks_exact_mut(4) {
         画素[3] = 255

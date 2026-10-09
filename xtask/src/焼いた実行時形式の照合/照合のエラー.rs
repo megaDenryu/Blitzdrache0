@@ -8,10 +8,10 @@ use std::fmt;
 use super::照合のラベルの定義::照合のラベル;
 use crate::asset_generator::{世界名, 生成器の起動Error};
 use crate::game_fox_tour::error::場所巡りの通しの検収Error;
-use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表のエラー;
+use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表の生成Error;
 
 #[derive(Debug)]
-pub(super) enum 焼いた実行時形式の照合のエラー {
+pub(super) enum 焼いた実行時形式の照合Error {
     引数の数が合わない { 渡された数: usize },
     ラベルが空である,
     ラベルが使えない文字を含む { ラベル: String, 文字: char },
@@ -21,22 +21,22 @@ pub(super) enum 焼いた実行時形式の照合のエラー {
     世界を焼けなかった { 世界: 世界名, 破れ: 生成器の起動Error },
     大規模世界の広がりを作れなかった(String),
     大規模世界を焼けなかった(場所巡りの通しの検収Error),
-    内容ハッシュの表を作れなかった(内容ハッシュの表のエラー),
+    内容ハッシュの表を作れなかった(内容ハッシュの表の生成Error),
     表を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     表を読めなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     表の書式が違う { パス: 絶対ファイルパス, 行番号: usize },
     表が基準と食い違った { 基準: 照合のラベル, 件数: usize },
 }
 
-impl std::error::Error for 焼いた実行時形式の照合のエラー {}
+impl std::error::Error for 焼いた実行時形式の照合Error {}
 
-impl From<内容ハッシュの表のエラー> for 焼いた実行時形式の照合のエラー {
-    fn from(破れ: 内容ハッシュの表のエラー) -> Self {
+impl From<内容ハッシュの表の生成Error> for 焼いた実行時形式の照合Error {
+    fn from(破れ: 内容ハッシュの表の生成Error) -> Self {
         Self::内容ハッシュの表を作れなかった(破れ)
     }
 }
 
-impl fmt::Display for 焼いた実行時形式の照合のエラー {
+impl fmt::Display for 焼いた実行時形式の照合Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::引数の数が合わない { 渡された数 } => write!(書き手, "引数は<ラベル> [<基準のラベル>]の1つか2つであるが、{渡された数}個渡された"),

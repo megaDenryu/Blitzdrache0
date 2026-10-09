@@ -14,12 +14,12 @@ mod display;
 
 use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::{判定の破れ, 検収エラー};
+use crate::acceptance::{判定Error, 検収Error};
 
 #[derive(Debug)]
 pub(super) enum 間接照明の費用計測Error {
-    検収の器が破れた(検収エラー),
-    判定が破れた(判定の破れ),
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
     知らない引数を渡された { 語: String },
     引数の次に値が無い { 引数名: &'static str },
     引数の値を数として読めない { 引数名: &'static str, 語: String },
@@ -28,20 +28,20 @@ pub(super) enum 間接照明の費用計測Error {
     出力先を作れなかった { 誤り: std::io::Error },
     実行の標準出力を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     生値を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
-    計測用の構築が失敗した(crate::release_build::計測用の構築の破れ),
-    シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの破れ),
+    計測用の構築が失敗した(crate::release_build::計測用の構築Error),
+    シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの生成Error),
 }
 
 impl std::error::Error for 間接照明の費用計測Error {}
 
-impl From<検収エラー> for 間接照明の費用計測Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for 間接照明の費用計測Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 間接照明の費用計測Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for 間接照明の費用計測Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

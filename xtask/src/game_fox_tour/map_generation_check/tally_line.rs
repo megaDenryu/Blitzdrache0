@@ -11,7 +11,7 @@
 #[cfg(test)]
 mod tally_line_tests;
 
-use crate::acceptance::{判定の名前, 検収の実行名, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収の実行名, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -51,7 +51,7 @@ impl 焼き直しを報告する生成器 {
 
 /// 生成器が出す行のうち、本数の欄を持つ行から数を読む。生成器はほかにも自分の見出しで始まる行を出すため、
 /// 見出しの最初の1行でなく本数の欄を持つ行を探す。
-pub(super) fn 焼き直した本数を読む(標準出力: String, 生成器: 焼き直しを報告する生成器) -> Result<usize, 検収エラー> {
+pub(super) fn 焼き直した本数を読む(標準出力: String, 生成器: 焼き直しを報告する生成器) -> Result<usize, 検収Error> {
     let 報告 = 終了時報告::取り込む(&生成器.実行名(), 標準出力, String::new());
     let 行一覧 = 報告.見出しで始まる行の一覧(&生成器.行の見出し());
     let 行 = 行一覧.iter().find(|行| 行.原文().contains(本数の欄の文字列)).ok_or_else(|| 本数の欄の行の判定名(生成器).あるはずのものが無い破れ())?;

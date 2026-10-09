@@ -5,9 +5,9 @@ use super::基準の表のファイル;
 use crate::試験の一時ディレクトリの定義::試験の一時ディレクトリ;
 use std::error::Error;
 
-fn 破れを確かめる(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
+fn check破れ(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::作る()?;
-    let 置き場 = 照合の置き場::ディレクトリから作る(一時.ディレクトリ().clone());
+    let 置き場 = 照合の置き場::fromディレクトリ(一時.ディレクトリ().clone());
     let ラベル = 基準のラベル::生成する("broken")?;
     let パス = 置き場.基準の表のパス(&ラベル);
     パス.一時ファイル経由で書き込む(本文.as_bytes())?;
@@ -18,35 +18,35 @@ fn 破れを確かめる(本文: &str, 期待する行番号: usize) -> Result<(
 
 #[test]
 fn 未知の入口を行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 unknown\n報告 成功\n", 2)
+    check破れ("render-digest-table 1\n入口 unknown\n報告 成功\n", 2)
 }
 
 #[test]
 fn 二重の入口を行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 smoke\n報告 成功\n入口 smoke\n報告 成功\n", 4)
+    check破れ("render-digest-table 1\n入口 smoke\n報告 成功\n入口 smoke\n報告 成功\n", 4)
 }
 
 #[test]
 fn 二重のファイルを行番号付きの破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 smoke\nファイル 0000000000000001 a.raw\nファイル 0000000000000002 a.raw\n", 4)
+    check破れ("render-digest-table 1\n入口 smoke\nファイル 0000000000000001 a.raw\nファイル 0000000000000002 a.raw\n", 4)
 }
 
 #[test]
 fn どの形にも当たらない行を破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 smoke\n知らない行\n", 3)
+    check破れ("render-digest-table 1\n入口 smoke\n知らない行\n", 3)
 }
 
 #[test]
 fn 項目の無い区画を破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 smoke\n", 2)
+    check破れ("render-digest-table 1\n入口 smoke\n", 2)
 }
 
 #[test]
 fn 二重の報告を破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("render-digest-table 1\n入口 smoke\n報告 成功\n報告 成功\n", 4)
+    check破れ("render-digest-table 1\n入口 smoke\n報告 成功\n報告 成功\n", 4)
 }
 
 #[test]
 fn 書式の宣言が無い表を破れにする() -> Result<(), Box<dyn Error>> {
-    破れを確かめる("入口 smoke\n報告 成功\n", 1)
+    check破れ("入口 smoke\n報告 成功\n", 1)
 }

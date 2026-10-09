@@ -5,13 +5,13 @@
 
 use super::super::parse::代表行;
 use super::super::thresholds::{代表の相対許容, 代表の絶対許容};
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 const 代表の行: 判定の名前 = 判定の名前::from定数("遠方環境代表の行");
 
 /// 代表テクセルの全成分をCPU正本と突き合わせ、最大の相対誤差を返す。
 /// 期待の絶対値が小さい成分は相対誤差でなく絶対誤差で見る。分母が0に近いと相対誤差が発散するためである。
-pub(super) fn 代表テクセルを検査する(代表一覧: &[代表行]) -> Result<f64, 判定の破れ> {
+pub(super) fn 代表テクセルを検査する(代表一覧: &[代表行]) -> Result<f64, 判定Error> {
     if 代表一覧.is_empty() {
         return Err(代表の行.あるはずのものが無い破れ());
     }

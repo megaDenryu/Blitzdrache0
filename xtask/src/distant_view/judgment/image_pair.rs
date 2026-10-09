@@ -9,7 +9,7 @@ mod size_file;
 use blitz_file::名前を作れない理由;
 
 use super::verdict_names::突き合わせる二枚の絵の寸法;
-use crate::acceptance::{判定の破れ, 画像の幅};
+use crate::acceptance::{判定Error, 画像の幅};
 use crate::distant_view::error::採取の読み取りの破れ;
 use crate::verify::遠景の検収のパス;
 
@@ -41,7 +41,7 @@ impl 検収画像 {
         Ok(Self { 幅, 高さ, 色, 深度 })
     }
 
-    pub(super) fn 同じ寸法を課す(&self, 相手: &Self) -> Result<(), 判定の破れ> {
+    pub(super) fn 同じ寸法を課す(&self, 相手: &Self) -> Result<(), 判定Error> {
         突き合わせる二枚の絵の寸法.文字列の一致を課す(&相手.寸法の文字列(), &self.寸法の文字列())
     }
 

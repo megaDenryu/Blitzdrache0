@@ -4,7 +4,7 @@
 //! 文字列のまま返すのは、この値をそのままアプリへ渡すためである。数として読むのは、読めない文字列をアプリへ
 //! 渡さないための検査だけに使う。読めない文字列をそのまま渡すと、失敗が子プロセスの側でしか出ない。
 
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 一日内時刻を選ぶ起動指定の文字列。xtaskが受ける引数の文字列と、アプリへ渡す文字列が同じであるため1つ持つ。
 pub(super) const 時刻の選択肢: &str = "--time-of-day";
@@ -13,7 +13,7 @@ const 選択肢に続く値: 判定の名前 = 判定の名前::from定数("--ti
 const 選択肢へ渡された文字列: 判定の名前 = 判定の名前::from定数("--time-of-dayへ渡された一日内秒の文字列");
 
 /// `--time-of-day <秒>`があればその値を返す。指定が無ければ世界の空の宣言の既定時刻(11時)で走る。
-pub(super) fn 一日内秒を読む(引数一覧: &[String]) -> Result<Option<String>, 判定の破れ> {
+pub(super) fn 一日内秒を読む(引数一覧: &[String]) -> Result<Option<String>, 判定Error> {
     let Some(位置) = 引数一覧.iter().position(|引数| 引数 == 時刻の選択肢) else {
         return Ok(None);
     };

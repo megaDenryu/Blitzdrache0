@@ -9,9 +9,9 @@
 
 use super::intervals;
 use super::record::{一標本, 区間の観測};
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
-pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         for (区間名, 観測) in intervals::全区間一覧.iter().zip(&標本.区間別) {
             let 区間の観測::測れた(分布) = 観測 else {

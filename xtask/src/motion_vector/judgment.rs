@@ -6,12 +6,12 @@
 
 use super::condition::条件;
 use super::observation::観測;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 const 非有限の画素: 判定の名前 = 判定の名前::from定数("動きベクトルの非数か無限大の画素");
 const 二条件の画素数: 判定の名前 = 判定の名前::from定数("静止と移動の2条件の画素数");
 
-pub(super) fn 判定する(静止: &観測, 移動: &観測) -> Result<(), 判定の破れ> {
+pub(super) fn 判定する(静止: &観測, 移動: &観測) -> Result<(), 判定Error> {
     静止の判定名(静止).零件であることを課す(静止.超えた画素数)?;
     if 移動.超えた画素数 == 0 {
         return Err(移動の判定名(移動).あるはずのものが無い破れ());

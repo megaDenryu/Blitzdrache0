@@ -4,7 +4,7 @@
 //! 変換の正しさは、うるう年・世紀のうるう年・日をまたぐ境目を含む固定の見本で単体試験が固定する。
 //! 識別子に漢数字を使うのは、Rustの識別子が算用数字で始まれないためである。
 
-use super::log_error::検証列の破れ;
+use super::log_error::検証列Error;
 
 /// 1日の秒数。うるう秒を持たない協定世界時の暦の上での長さである。
 const 一日の秒数: u64 = 86400;
@@ -19,8 +19,8 @@ pub struct 協定世界時の時刻 {
 }
 
 impl 協定世界時の時刻 {
-    pub fn いまを読む() -> Result<Self, 検証列の破れ> {
-        let 経過 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_| 検証列の破れ::時計が1970年より前を指している)?;
+    pub fn いまを読む() -> Result<Self, 検証列Error> {
+        let 経過 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_| 検証列Error::時計が1970年より前を指している)?;
         Ok(Self::経過秒から組み立てる(経過.as_secs()))
     }
 

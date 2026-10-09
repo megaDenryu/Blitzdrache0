@@ -13,16 +13,16 @@ mod display;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::acceptance::検収エラー;
+use crate::acceptance::検収Error;
 use crate::asset_generator::世界名;
-use crate::release_build::計測用の構築の破れ;
-use crate::shader_copy::シェーダーの一時コピーの破れ;
+use crate::release_build::計測用の構築Error;
+use crate::shader_copy::シェーダーの一時コピーの生成Error;
 
 #[derive(Debug)]
 pub(super) enum 律速切り分けの計測Error {
-    検収の器が破れた(検収エラー),
-    計測用の構築が失敗した(計測用の構築の破れ),
-    シェーダーの一時コピーを作れなかった(シェーダーの一時コピーの破れ),
+    検収の器が破れた(検収Error),
+    計測用の構築が失敗した(計測用の構築Error),
+    シェーダーの一時コピーを作れなかった(シェーダーの一時コピーの生成Error),
     知らない軸を渡された { 語: String, 選べる軸: String },
     振る軸を渡されなかった { 選べる軸: String },
     引数の次に値が無い { 引数名: String },
@@ -41,8 +41,8 @@ pub(super) enum 律速切り分けの計測Error {
 
 impl std::error::Error for 律速切り分けの計測Error {}
 
-impl From<検収エラー> for 律速切り分けの計測Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for 律速切り分けの計測Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }

@@ -8,7 +8,7 @@
 //! 最小と最大の両方に一致を課すのは、実行の途中で1フレームだけ別の距離が混じった場合も落とすためである。
 //! 行の文言は`crates/blitz_app/src/reports/aerial_farthest_distance.rs`の出力と一致させている。
 
-use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -27,13 +27,13 @@ const 遠クリップメートル: f64 = 10000.0;
 const 許容差メートル: f64 = 1.0;
 
 /// 空中遠近ボリュームを実際に焼く2条件の両方へ課す。合成を切った条件は空中遠近を1本も焼かないため対象にしない。
-pub(super) fn check二条件が遠クリップと一致すること(停止の報告: &終了時報告, 進行の報告: &終了時報告) -> Result<String, 検収エラー> {
+pub(super) fn check二条件が遠クリップと一致すること(停止の報告: &終了時報告, 進行の報告: &終了時報告) -> Result<String, 検収Error> {
     let 停止 = check遠クリップと一致すること(停止の報告, "時計停止")?;
     let 進行 = check遠クリップと一致すること(進行の報告, "時計進行")?;
     Ok(format!("{停止}、{進行}"))
 }
 
-fn check遠クリップと一致すること(報告: &終了時報告, 条件名: &str) -> Result<String, 検収エラー> {
+fn check遠クリップと一致すること(報告: &終了時報告, 条件名: &str) -> Result<String, 検収Error> {
     let 行 = 報告.見出しの1行(&見出し)?;
     let 組んだフレーム数: u64 = 行.鍵に結ばれた数(&組んだフレーム数の鍵, 値の結ばれ方)?;
     フレーム数の判定名(条件名).下限を課す(組んだフレーム数, 1)?;

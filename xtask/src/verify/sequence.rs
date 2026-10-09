@@ -9,7 +9,7 @@
 use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
-use super::log_error::検証列の破れ;
+use super::log_error::検証列Error;
 use super::tee::端末とログの両方へ流す出力係;
 
 #[cfg(test)]
@@ -38,7 +38,7 @@ pub struct 検証列の実行係 {
 }
 
 impl 検証列の実行係 {
-    pub fn ログを開いて作る(ログのパス: 絶対ファイルパス) -> Result<Self, 検証列の破れ> {
+    pub fn ログを開いて作る(ログのパス: 絶対ファイルパス) -> Result<Self, 検証列Error> {
         let 出力係 = 端末とログの両方へ流す出力係::ログのファイルを開く(&ログのパス)?;
         Ok(Self { 出力係, ログのパス })
     }
@@ -52,7 +52,7 @@ impl 検証列の実行係 {
         self.結末を締めて終了コードへ写す(結果)
     }
 
-    fn ログの場所を告げてから全段を走らせる(&self) -> Result<ExitCode, 検証列の破れ> {
+    fn ログの場所を告げてから全段を走らせる(&self) -> Result<ExitCode, 検証列Error> {
         self.ログの場所を告げる()?;
         self.全段を走らせる()
     }
@@ -62,7 +62,7 @@ impl 検証列の実行係 {
     ///
     /// 端末への複製が破れたまま終わったなら、段が全部通っていても失敗にする。読む側が端末で見た流れは
     /// 途中で切れており、それを成功として渡すと欠けた流れを全部と誤読させるためである。
-    fn 結末を締めて終了コードへ写す(&self, 結果: Result<ExitCode, 検証列の破れ>) -> ExitCode {
+    fn 結末を締めて終了コードへ写す(&self, 結果: Result<ExitCode, 検証列Error>) -> ExitCode {
         if let Err(破れ) = &結果 {
             let _ = self.出力係.標準エラーへ行を流す(&format!("[xtask] 検証列を走らせられなかった: {破れ}"));
         }
@@ -77,11 +77,11 @@ impl 検証列の実行係 {
         結果.unwrap_or(ExitCode::FAILURE)
     }
 
-    fn ログの場所を告げる(&self) -> Result<(), 検証列の破れ> {
+    fn ログの場所を告げる(&self) -> Result<(), 検証列Error> {
         self.出力係.標準出力へ行を流す(&format!("[xtask] ログ: {}", 斜線で区切った表記(&self.ログのパス)))
     }
 
-    fn 全段を走らせる(&self) -> Result<ExitCode, 検証列の破れ> {
+    fn 全段を走らせる(&self) -> Result<ExitCode, 検証列Error> {
         for 段の名前 in 自分の実行ファイルで走らせる段の一覧 {
             if !self.自分の実行ファイルの段を走らせる(段の名前)? {
                 return Ok(ExitCode::FAILURE);
@@ -98,14 +98,14 @@ impl 検証列の実行係 {
         Ok(ExitCode::SUCCESS)
     }
 
-    fn 自分の実行ファイルの段を走らせる(&self, 段の名前: &str) -> Result<bool, 検証列の破れ> {
-        let 自分の実行ファイル = std::env::current_exe().map_err(検証列の破れ::自分の実行ファイルの場所を読めなかった)?;
+    fn 自分の実行ファイルの段を走らせる(&self, 段の名前: &str) -> Result<bool, 検証列Error> {
+        let 自分の実行ファイル = std::env::current_exe().map_err(検証列Error::自分の実行ファイルの場所を読めなかった)?;
         let mut 命令 = Command::new(自分の実行ファイル);
         命令.arg(段の名前);
         self.段を走らせて結果を告げる(段の名前, 段の名前, &mut 命令)
     }
 
-    fn 段を走らせて結果を告げる(&self, 段の名前: &str, 実行の表示: &str, 命令: &mut Command) -> Result<bool, 検証列の破れ> {
+    fn 段を走らせて結果を告げる(&self, 段の名前: &str, 実行の表示: &str, 命令: &mut Command) -> Result<bool, 検証列Error> {
         self.出力係.標準出力へ行を流す(&format!("[xtask] {実行の表示} を実行"))?;
         if self.出力係.子プロセスの出力を流す(命令)? {
             return Ok(true);

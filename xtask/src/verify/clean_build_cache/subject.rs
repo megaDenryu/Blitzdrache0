@@ -8,7 +8,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::error::掃除の破れ;
+use super::error::掃除Error;
 use super::occupied_size::占める容量;
 use super::role::掃除の対象の役割;
 
@@ -34,15 +34,15 @@ impl 掃除の対象 {
         &self.パス
     }
 
-    pub(super) fn 容量を測る(&self) -> Result<占める容量, 掃除の破れ> {
+    pub(super) fn 容量を測る(&self) -> Result<占める容量, 掃除Error> {
         占める容量::ディレクトリを測る(&self.パス)
     }
 
     /// 置き場を丸ごと消す。まだ無いことは破れではない。
-    pub(super) fn 消す(&self) -> Result<(), 掃除の破れ> {
+    pub(super) fn 消す(&self) -> Result<(), 掃除Error> {
         match std::fs::remove_dir_all(&self.パス) {
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => Ok(()),
-            Err(誤り) => Err(掃除の破れ::ディレクトリを消せなかった {
+            Err(誤り) => Err(掃除Error::ディレクトリを消せなかった {
                 ディレクトリ: self.パス.clone(), 誤り
             }),
             Ok(()) => Ok(()),

@@ -7,7 +7,7 @@
 #[cfg(test)]
 mod parse_tests;
 
-use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 use crate::sky_lut::gpu_time::{定常の区間一覧, 更新時の区間一覧};
@@ -26,7 +26,7 @@ pub(super) struct GPU時間 {
     pub(super) 更新時合計ms: Option<f64>,   // 大気が変わったフレームだけ走る2区間の合計。空を描かない条件では`None`
 }
 
-pub(super) fn 取り出す(報告: &終了時報告) -> Result<GPU時間, 検収エラー> {
+pub(super) fn 取り出す(報告: &終了時報告) -> Result<GPU時間, 検収Error> {
     let 表 = 表を読む(報告)?;
     let 定常 = 表.iter().filter(|(名前, _)| 定常合計へ入れるか(名前));
     Ok(GPU時間 {
@@ -44,7 +44,7 @@ fn 定常合計へ入れるか(名前: &str) -> bool {
 
 /// 表の行を「区間名とミリ秒」の対の並びへ写す。区間名は行の頭から最初の`:`までであり、
 /// 区間の集合は実行の構成で変わるため、名前を型で数え上げず表として持つ。
-fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収エラー> {
+fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Error> {
     let mut 表 = Vec::new();
     for 行 in 報告.見出しの区画(見出し)?.行一覧() {
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
@@ -56,13 +56,13 @@ fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収�
     Ok(表)
 }
 
-fn 区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 検収エラー> {
+fn 区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 検収Error> {
     表.iter().find(|(名前, _)| 名前 == 区間名).map(|(_, ミリ秒)| *ミリ秒).ok_or_else(|| 区間の判定名(区間名).あるはずのものが無い破れ().into())
 }
 
 /// 名前で挙げた区間の合計。そろって立つか1本も立たないかのどちらかであり、一部だけ立つのは構成が想定と
 /// 違うことを意味するため、残りを0として足さず失敗にする。
-fn 区間群の合計(表: &[(String, f64)], 名前一覧: &[&str]) -> Result<Option<f64>, 検収エラー> {
+fn 区間群の合計(表: &[(String, f64)], 名前一覧: &[&str]) -> Result<Option<f64>, 検収Error> {
     let 値一覧: Vec<Option<f64>> = 名前一覧.iter().map(|区間名| 区間を参照する(表, 区間名).ok()).collect();
     let 立った本数 = 値一覧.iter().filter(|値| 値.is_some()).count();
     if 立った本数 == 0 {

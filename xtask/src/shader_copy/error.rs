@@ -8,7 +8,7 @@
 use blitz_file::絶対ディレクトリパス;
 
 #[derive(Debug)]
-pub enum シェーダーの一時コピーの破れ {
+pub enum シェーダーの一時コピーの生成Error {
     写せなかった {
         元のディレクトリ: 絶対ディレクトリパス,
         コピー先: 絶対ディレクトリパス,
@@ -16,9 +16,9 @@ pub enum シェーダーの一時コピーの破れ {
     },
 }
 
-impl std::error::Error for シェーダーの一時コピーの破れ {}
+impl std::error::Error for シェーダーの一時コピーの生成Error {}
 
-impl std::fmt::Display for シェーダーの一時コピーの破れ {
+impl std::fmt::Display for シェーダーの一時コピーの生成Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::写せなかった {

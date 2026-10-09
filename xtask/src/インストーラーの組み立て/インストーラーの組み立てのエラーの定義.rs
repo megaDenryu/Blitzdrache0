@@ -10,7 +10,7 @@ use blitz_file::{名前を作れない理由, 絶対ディレクトリパス, �
 use super::パッケージ名の定義::パッケージ名;
 
 #[derive(Debug)]
-pub(crate) enum インストーラーの組み立てのエラー {
+pub(crate) enum インストーラーの組み立てError {
     エディターの実行ファイルのクレートが無い {
         クレート名: パッケージ名,
         探したマニフェストのパス: 絶対ファイルパス,
@@ -61,9 +61,9 @@ pub(crate) enum インストーラーの組み立てのエラー {
     },
 }
 
-impl std::error::Error for インストーラーの組み立てのエラー {}
+impl std::error::Error for インストーラーの組み立てError {}
 
-impl std::fmt::Display for インストーラーの組み立てのエラー {
+impl std::fmt::Display for インストーラーの組み立てError {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::エディターの実行ファイルのクレートが無い {

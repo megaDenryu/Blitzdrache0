@@ -12,7 +12,7 @@
 mod color_share;
 
 use super::material_pixels::色の分布;
-use crate::acceptance::{判定の名前, 検収エラー, 画素の占める割合};
+use crate::acceptance::{判定の名前, 検収Error, 画素の占める割合};
 
 /// 物体が占める画素の割合の下限。これを下回るなら小物が描かれていないか、構図から外れている。
 const 物体の占有率の下限: f64 = 0.02;
@@ -20,7 +20,7 @@ const 物体の占有率の下限: f64 = 0.02;
 const 立った色の種類: 判定の名前 = 判定の名前::from定数("背景でない画素に立った色の種類(材質の数ぶんの色が立つはずである)");
 const 物体が占める割合: 判定の名前 = 判定の名前::from定数("物体が占める割合(下回るなら小物が構図から外れているか極端に小さく写っている)");
 
-pub(super) fn check材質の境界(分布: &色の分布) -> Result<String, 検収エラー> {
+pub(super) fn check材質の境界(分布: &色の分布) -> Result<String, 検収Error> {
     let 上位 = &分布.多い順の色;
     立った色の種類.下限を課す(上位.len(), super::材質の数)?;
     let 上位 = &上位[..super::材質の数];
@@ -30,7 +30,7 @@ pub(super) fn check材質の境界(分布: &色の分布) -> Result<String, 検�
     Ok(format!("背景色{:?}、物体画素{}、上位{}色は{:?}", 分布.背景色, 分布.物体画素数, super::材質の数, 上位))
 }
 
-fn check占有率(分布: &色の分布) -> Result<(), 検収エラー> {
+fn check占有率(分布: &色の分布) -> Result<(), 検収Error> {
     if 分布.物体画素数 == 0 {
         return Err(背景色でない画素の判定名(分布.背景色).あるはずのものが無い破れ().into());
     }

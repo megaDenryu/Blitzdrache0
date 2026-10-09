@@ -4,11 +4,11 @@
 #![allow(clippy::unwrap_used)]
 
 use super::parse::一覧を読む;
-use crate::acceptance::{検収の実行名, 検収エラー, 終了時報告};
+use crate::acceptance::{検収の実行名, 検収Error, 終了時報告};
 
 const 試験の実行名: 検収の実行名 = 検収の実行名::from定数("sun_zenith_crossings_test");
 
-fn 読む(標準出力: &str) -> Result<Vec<super::跨ぎ>, 検収エラー> {
+fn 読む(標準出力: &str) -> Result<Vec<super::跨ぎ>, 検収Error> {
     一覧を読む(&終了時報告::取り込む(&試験の実行名, 標準出力.to_string(), String::new()))
 }
 

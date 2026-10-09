@@ -2,7 +2,7 @@
 //! 書式は`crates/blitz_app/src/reports/sky_pixel/row.rs`とこの工程の間の契約であり、`atmosphere_lut/parse`と
 //! 同じ「鍵=値」の語を空白で切る書式に揃えてある。
 
-use crate::acceptance::{報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -17,7 +17,7 @@ pub(super) struct 代表画素行 {
     pub(super) 実測: [f64; 3],
 }
 
-pub(super) fn 読み取る(報告: &終了時報告) -> Result<Vec<代表画素行>, 検収エラー> {
+pub(super) fn 読み取る(報告: &終了時報告) -> Result<Vec<代表画素行>, 検収Error> {
     let mut 一覧 = Vec::new();
     for 行 in 報告.見出しで始まる行の一覧(&行の見出し) {
         一覧.push(一行を読む(&行)?);
@@ -25,7 +25,7 @@ pub(super) fn 読み取る(報告: &終了時報告) -> Result<Vec<代表画素�
     Ok(一覧)
 }
 
-fn 一行を読む(行: &報告の行) -> Result<代表画素行, 検収エラー> {
+fn 一行を読む(行: &報告の行) -> Result<代表画素行, 検収Error> {
     Ok(代表画素行 {
         横: 添字を読む(行, "横")?,
         縦: 添字を読む(行, "縦")?,
@@ -34,10 +34,10 @@ fn 一行を読む(行: &報告の行) -> Result<代表画素行, 検収エラ�
     })
 }
 
-fn 添字を読む(行: &報告の行, 鍵: &'static str) -> Result<u32, 検収エラー> {
+fn 添字を読む(行: &報告の行, 鍵: &'static str) -> Result<u32, 検収Error> {
     行.鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }
 
-fn 実数を読む(行: &報告の行, 鍵: &'static str) -> Result<f64, 検収エラー> {
+fn 実数を読む(行: &報告の行, 鍵: &'static str) -> Result<f64, 検収Error> {
     行.鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }

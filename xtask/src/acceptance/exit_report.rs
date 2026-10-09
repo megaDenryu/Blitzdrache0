@@ -14,7 +14,7 @@
 
 mod reading;
 
-use super::error::検収エラー;
+use super::error::検収Error;
 use super::run_name::検収の実行名;
 use crate::validation_count::検証層の指摘件数の見出し;
 
@@ -32,15 +32,15 @@ impl 終了時報告 {
     }
 
     /// 検証層の指摘が1件も無いことを確かめる。絵を判定する前に、絵の正しさの前提が崩れていないかを見る。
-    pub fn check検証層の指摘が零件であること(&self) -> Result<(), 検収エラー> {
+    pub fn check検証層の指摘が零件であること(&self) -> Result<(), 検収Error> {
         let 件数 = self.検証層の指摘件数()?;
         if 件数 == 0 {
             return Ok(());
         }
-        Err(検収エラー::検証層の指摘が残った { 実行名: self.実行名.clone(), 件数 })
+        Err(検収Error::検証層の指摘が残った { 実行名: self.実行名.clone(), 件数 })
     }
 
-    pub fn 検証層の指摘件数(&self) -> Result<u64, 検収エラー> {
+    pub fn 検証層の指摘件数(&self) -> Result<u64, 検収Error> {
         self.見出しに続く数(&検証層の指摘件数の見出し)
     }
 

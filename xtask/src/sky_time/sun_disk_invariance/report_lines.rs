@@ -6,14 +6,14 @@
 //! 見る行を1つ落としても判定が緑のまま通る。
 
 use super::super::draw::sun_disk_pair::円盤の対;
-use crate::acceptance::{判定の名前, 検収エラー};
+use crate::acceptance::{判定の名前, 検収Error};
 use crate::report_heading::報告の見出し;
 
 /// 対で一致していなければならない報告の行の見出し。鍵の行は焼き上げの即時定数をすべて含み、パス数の行は
 /// その鍵に対して実際に積んだ本数を持つ。
 const 一致を求める行の見出し: [報告の見出し; 2] = [報告の見出し::from定数("遠方環境の鍵 "), 報告の見出し::from定数("間接照明生成パス数 ")];
 
-pub(super) fn check行の一致(対: &円盤の対) -> Result<(), 検収エラー> {
+pub(super) fn check行の一致(対: &円盤の対) -> Result<(), 検収Error> {
     for 見出し in &一致を求める行の見出し {
         let 円盤あり = 対.報告().見出しの1行(見出し)?;
         let 円盤なし = 対.対照の報告().見出しの1行(見出し)?;

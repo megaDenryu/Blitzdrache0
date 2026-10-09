@@ -11,7 +11,7 @@
 #[cfg(test)]
 mod sample_tests;
 
-use crate::acceptance::{報告の区画, 検収エラー, 終了時報告};
+use crate::acceptance::{報告の区画, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 use crate::sky_lut::indirect_pass_count::rows;
@@ -29,7 +29,7 @@ const 第95百分位の鍵: 報告の行の鍵 = 報告の行の鍵::from定数(
 /// 名前の中の「標本」を値の位置と読まずに済む。
 const 標本数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("標本");
 
-pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usize, 条件名: &'static str) -> Result<一標本, 検収エラー> {
+pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usize, 条件名: &'static str) -> Result<一標本, 検収Error> {
     let 表 = 報告.見出しの区画(表の見出し)?;
     let mut 区間別 = Vec::new();
     for 区間名 in intervals::全区間一覧() {
@@ -45,7 +45,7 @@ pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usiz
     })
 }
 
-fn 区間を読む(表: &報告の区画, 区間名: &str) -> Result<区間の分布, 検収エラー> {
+fn 区間を読む(表: &報告の区画, 区間名: &str) -> Result<区間の分布, 検収Error> {
     let 接頭辞 = 報告の見出し::from組み立てた文字列(format!("{区間名}:"));
     let 行 = 表.接頭辞の行(&接頭辞)?;
     let 平均の鍵 = 報告の行の鍵::from組み立てた文字列(format!("{区間名}:"));

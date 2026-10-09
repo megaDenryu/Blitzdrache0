@@ -7,11 +7,11 @@
 
 use super::super::rows::報告;
 use super::super::thresholds::{代表の相対許容, 代表の絶対許容, 反射率積分表の相対許容};
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 const 代表テクセルの行: 判定の名前 = 判定の名前::from定数("報告の代表テクセルの行");
 
-pub(super) fn 代表テクセルを検査する(報告: &報告) -> Result<f64, 判定の破れ> {
+pub(super) fn 代表テクセルを検査する(報告: &報告) -> Result<f64, 判定Error> {
     if 報告.代表.is_empty() || 報告.反射率積分表代表.is_empty() {
         return Err(代表テクセルの行.あるはずのものが無い破れ());
     }
@@ -32,7 +32,7 @@ pub(super) fn 代表テクセルを検査する(報告: &報告) -> Result<f64, 
     Ok(最大)
 }
 
-fn 誤差を見る(期待: f64, 実測: f64, 相対許容: f64, 場所: &str) -> Result<f64, 判定の破れ> {
+fn 誤差を見る(期待: f64, 実測: f64, 相対許容: f64, 場所: &str) -> Result<f64, 判定Error> {
     let 差 = (期待 - 実測).abs();
     if 期待.abs() <= 代表の絶対許容 {
         誤差の判定名(場所, "絶対").上限を課す(差, 代表の絶対許容)?;

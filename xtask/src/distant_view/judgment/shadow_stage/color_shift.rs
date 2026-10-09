@@ -9,7 +9,7 @@
 use super::super::image_pair::検収画像;
 use super::super::pixel_location::画素の位置;
 use super::verdict_names::色が動いた向きの判定名;
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 
 pub(super) struct 色の動き {
     最大階調差: u16,
@@ -37,7 +37,7 @@ impl 色の動き {
     ///
     /// 文字列が一致する画素をここで返してしまうのは、判定の名前の組み立てが画素ごとの文字列の確保になるためである。
     /// 動いた画素は数十万に及ぶため、破れる画素だけが名前を作る。
-    pub(super) fn 可視度と同じ向きであることを課す(&self, 可視度が明るくなる向きか: bool, 位置: 画素の位置) -> Result<(), 判定の破れ> {
+    pub(super) fn 可視度と同じ向きであることを課す(&self, 可視度が明るくなる向きか: bool, 位置: 画素の位置) -> Result<(), 判定Error> {
         let 色の向き = self.動いた向きの文字列();
         let 可視度が求める向き = 明暗の文字列(可視度が明るくなる向きか);
         if 色の向き == 可視度が求める向き {

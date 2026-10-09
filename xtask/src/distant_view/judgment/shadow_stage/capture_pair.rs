@@ -12,7 +12,7 @@ use crate::verify::遠景の検収のパス;
 use super::super::image_pair::検収画像;
 use super::super::verdict_names::{後処理の有無の文字列, 採取の後処理の判定名};
 use super::verdict_names::{影の幾何の判定名, 採取の欄の判定名, 旗の文字列};
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 use crate::distant_view::error::{採取の読み取りの破れ, 遠景構図の検収Error};
 use crate::distant_view::provenance::採取の旗;
 
@@ -41,7 +41,7 @@ pub(super) fn 色の対を読む(置き場: &遠景の検収のパス) -> Result
 }
 
 /// 幾何画素が0件の絵どうしを突き合わせても何も検査していないため、幾何が写っていることも同時に課す。
-pub(super) fn 深度が全画素で一致することを課す(対照: &検収画像, 候補: &検収画像) -> Result<(), 判定の破れ> {
+pub(super) fn 深度が全画素で一致することを課す(対照: &検収画像, 候補: &検収画像) -> Result<(), 判定Error> {
     let 深度差 = (0..対照.画素数()).filter(|添字| 対照.深度画素(*添字) != 候補.深度画素(*添字)).count();
     let 非有限 = 対照.非有限深度数() + 候補.非有限深度数();
     let 幾何画素数 = 対照.深度.iter().filter(|深度| **深度 > 0.0).count();

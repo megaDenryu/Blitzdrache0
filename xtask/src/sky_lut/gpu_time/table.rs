@@ -5,13 +5,13 @@
 //!
 //! 区間の集合は実行の構成で変わるため、名前を型で数え上げず表として持つ。
 
-use crate::acceptance::{判定の名前, 判定の破れ, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 判定Error, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
 const 見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 
-pub(super) fn 読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収エラー> {
+pub(super) fn 読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Error> {
     let mut 表 = Vec::new();
     for 行 in 報告.見出しの区画(見出し)?.行一覧() {
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
@@ -30,7 +30,7 @@ pub(super) fn find区間(表: &[(String, f64)], 区間名: &str) -> Option<f64> 
 }
 
 /// 名前で区間を参照する。欠けているのは、そのパスが積まれていないか区間名が変わったことを意味するため失敗にする。
-pub(super) fn 区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 判定の破れ> {
+pub(super) fn 区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 判定Error> {
     find区間(表, 区間名).ok_or_else(|| 区間の判定名(区間名).あるはずのものが無い破れ())
 }
 

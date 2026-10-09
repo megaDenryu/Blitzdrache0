@@ -16,7 +16,7 @@
 
 use super::verdict_names::最大の階調差の判定名;
 use super::{にじみの足跡, 色の動く向き, 許可域外の色差};
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 
 /// 遠景の有界検査が許す1画素あたりの最大の階調差。3階調以上が出たらそれは滲みの範囲を超えた変化であり、
 /// 緩めるのでなく原因を先に突き止める。
@@ -27,7 +27,7 @@ impl 許可域外の色差 {
     ///
     /// 最も大きい差だけへ上限を課すのは、それが上限を守るなら残り全部も守るためである。1件ずつ課すと、
     /// 破れの文面が「たまたま最初に見つかった画素」を名指すことになる。
-    pub(in crate::distant_view::judgment) fn 有界であることを課す(&self, 足跡: &にじみの足跡, 期待する向き: 色の動く向き) -> Result<String, 判定の破れ> {
+    pub(in crate::distant_view::judgment) fn 有界であることを課す(&self, 足跡: &にじみの足跡, 期待する向き: 色の動く向き) -> Result<String, 判定Error> {
         if let Some(画素) = self.一覧.iter().max_by_key(|画素| 画素.最大階調差) {
             最大の階調差の判定名(self.位置(画素)).上限を課す(画素.最大階調差, 許す階調差)?;
         }

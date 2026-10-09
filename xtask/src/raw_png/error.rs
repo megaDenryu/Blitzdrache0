@@ -9,16 +9,16 @@
 use blitz_file::絶対ファイルパス;
 
 #[derive(Debug)]
-pub enum 目視用の絵への変換の破れ {
+pub enum 目視用の絵への変換Error {
     読み戻し寸法を読めなかった { 寸法のパス: 絶対ファイルパス, 誤り: std::io::Error },
     変換ツールを起こせなかった { 誤り: std::io::Error },
     変換ツールが失敗して終わった { 終了状態: String },
     絵が書かれていない { 絵のパス: 絶対ファイルパス }, // 変換ツールが成功を返したのに絵のファイルが無い
 }
 
-impl std::error::Error for 目視用の絵への変換の破れ {}
+impl std::error::Error for 目視用の絵への変換Error {}
 
-impl std::fmt::Display for 目視用の絵への変換の破れ {
+impl std::fmt::Display for 目視用の絵への変換Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::読み戻し寸法を読めなかった { 寸法のパス, 誤り } => {

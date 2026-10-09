@@ -51,7 +51,7 @@ mod world_report_environment;
 
 pub use app_executable::アプリの起こし方;
 pub use dump_format::書き出しの形式;
-pub use error::{判定の破れ, 判定の破れの種類, 検収エラー};
+pub use error::{判定Error, 判定ErrorKind, 検収Error};
 pub use exit_report::終了時報告;
 pub use frame_count::描画フレーム数;
 pub use judgment_name::判定の名前;

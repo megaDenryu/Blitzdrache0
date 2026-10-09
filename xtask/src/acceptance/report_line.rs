@@ -11,7 +11,7 @@
 mod indexed_values;
 mod value_by_key;
 
-use super::error::{報告の読み取りの破れ, 検収エラー};
+use super::error::{報告の読み取りError, 検収Error};
 use super::run_name::検収の実行名;
 
 pub struct 報告の行 {
@@ -33,7 +33,7 @@ impl 報告の行 {
     }
 
     /// 読み取りの破れへ実行名を添えて検収エラーにする。どの実行の報告の行かを、受け取る側が組み立て直さずに言える。
-    fn 破れを包む(&self, 破れ: 報告の読み取りの破れ) -> 検収エラー {
-        検収エラー::報告の読み取りが破れた { 実行名: self.実行名.clone(), 破れ }
+    fn 破れを包む(&self, 破れ: 報告の読み取りError) -> 検収Error {
+        検収Error::報告の読み取りが破れた { 実行名: self.実行名.clone(), 破れ }
     }
 }

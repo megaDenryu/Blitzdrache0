@@ -24,11 +24,11 @@ pub(super) struct 置き換えるフォルダ {
 impl 置き換えるフォルダ {
     /// 環境変数 USERPROFILE と CARGO_HOME と、リポジトリルートから決める。
     pub(super) fn 環境から読む(ルート: &リポジトリルート) -> Self {
-        Self::環境変数の値から作る(|名前| std::env::var_os(名前), ルート)
+        Self::from環境変数の値(|名前| std::env::var_os(名前), ルート)
     }
 
     /// 環境変数の値を返す関数から作る。環境を読む境界を `環境から読む` の1か所に閉じ、試験が環境変数の値を差し替えられるようにするために分けてある。
-    pub(super) fn 環境変数の値から作る(環境変数の値: impl Fn(&str) -> Option<OsString>, ルート: &リポジトリルート) -> Self {
+    pub(super) fn from環境変数の値(環境変数の値: impl Fn(&str) -> Option<OsString>, ルート: &リポジトリルート) -> Self {
         let 環境のフォルダ = |変数: &str, 置き換え後| 環境変数の値(変数).map(|フォルダ| パスの置き換え::new(PathBuf::from(フォルダ), 置き換え後));
         Self {
             利用者のフォルダ: 環境のフォルダ(利用者のフォルダの環境変数, 置き換え後の表記::利用者のフォルダ),

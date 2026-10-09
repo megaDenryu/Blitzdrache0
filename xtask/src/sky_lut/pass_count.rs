@@ -4,7 +4,7 @@
 #[cfg(test)]
 mod reading_tests;
 
-use crate::acceptance::{判定の名前, 報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -35,7 +35,7 @@ impl 生成パス数の列 {
     }
 }
 
-pub(super) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生成パス数の列, 検収エラー> {
+pub(super) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生成パス数の列, 検収Error> {
     let 行 = 報告.見出しの1行(&見出し)?;
     Ok(生成パス数の列 {
         数えたフレーム数: 行.鍵に結ばれた数(&数えたフレーム数の鍵, 値の結ばれ方)?,
@@ -45,7 +45,7 @@ pub(super) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生成
     })
 }
 
-fn 列を読む(行: &報告の行, 条件名: &str) -> Result<Vec<u32>, 検収エラー> {
+fn 列を読む(行: &報告の行, 条件名: &str) -> Result<Vec<u32>, 検収Error> {
     let 文字列 = 行.鍵に結ばれた文字列(&列の鍵, 値の結ばれ方)?;
     if 文字列.is_empty() {
         return Err(列の要素の判定名(条件名).あるはずのものが無い破れ().into());

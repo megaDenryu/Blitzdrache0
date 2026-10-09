@@ -8,7 +8,7 @@
 
 use std::path::Path;
 
-use super::error::掃除の破れ;
+use super::error::掃除Error;
 
 const 単位の刻み: u64 = 1024;
 const 単位の文字列一覧: [&str; 5] = ["バイト", "KB", "MB", "GB", "TB"];
@@ -23,11 +23,11 @@ impl 占める容量 {
     }
 
     /// ディレクトリの下にあるファイルのバイト数を全部足す。辿れないファイルは0として数えず、読み取りの破れを返す。
-    pub(super) fn ディレクトリを測る(ディレクトリ: &Path) -> Result<Self, 掃除の破れ> {
+    pub(super) fn ディレクトリを測る(ディレクトリ: &Path) -> Result<Self, 掃除Error> {
         if !ディレクトリ.is_dir() {
             return Ok(Self::無し());
         }
-        let 読めなかった = |誤り| 掃除の破れ::ディレクトリを読めなかった {
+        let 読めなかった = |誤り| 掃除Error::ディレクトリを読めなかった {
             ディレクトリ: ディレクトリ.to_path_buf(),
             誤り,
         };

@@ -8,7 +8,7 @@ use super::super::pixel_location::画素の位置;
 use super::color_shift::色の動き;
 use super::verdict_names::記録の動きを伴わない色差の判定名;
 use super::帰属を求める階調差;
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 
 pub(super) struct 色差の帰属の集計 {
     記録の動きを伴わない一階調: usize,
@@ -26,7 +26,7 @@ impl 色差の帰属の集計 {
     }
 
     /// 記録が動いた画素には向きを課し、動いていない画素は帰属を求める階調差に届くかで振り分ける。
-    pub(super) fn 一画素を見る(&mut self, 動き: &色の動き, 明るくなる向きへ動いたか: Option<bool>, 位置: 画素の位置) -> Result<(), 判定の破れ> {
+    pub(super) fn 一画素を見る(&mut self, 動き: &色の動き, 明るくなる向きへ動いたか: Option<bool>, 位置: 画素の位置) -> Result<(), 判定Error> {
         match 明るくなる向きへ動いたか {
             Some(明るくなる向き) => 動き.可視度と同じ向きであることを課す(明るくなる向き, 位置),
             None if 動き.最大階調差() >= 帰属を求める階調差 => {
@@ -41,7 +41,7 @@ impl 色差の帰属の集計 {
         }
     }
 
-    pub(super) fn 記録の動きを伴わない色差が説明できることを課す(&self) -> Result<(), 判定の破れ> {
+    pub(super) fn 記録の動きを伴わない色差が説明できることを課す(&self) -> Result<(), 判定Error> {
         let 最初の文字列 = self.最初の未帰属.map_or_else(|| "無し".to_string(), |(位置, 階調差)| format!("{位置}が{階調差}階調動いた"));
         記録の動きを伴わない色差の判定名(&最初の文字列, 帰属を求める階調差).零件であることを課す(self.未帰属の件数)
     }

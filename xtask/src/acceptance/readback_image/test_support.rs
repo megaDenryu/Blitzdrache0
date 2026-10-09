@@ -4,12 +4,12 @@
 //! 局面は分けても不変条件は分けない。この口も本番と同じ`検証して組み立てる`を通す。
 
 use super::読み戻し画像;
-use crate::acceptance::検収エラー;
+use crate::acceptance::検収Error;
 
 impl 読み戻し画像 {
     /// 合成したRGBA8バイト列から作る。判定のユニットテストが、実機を起動せずに既知の画素配置を持つ絵を
     /// 用意するために使う。寸法とバイト長が合わない値は本番と同じく型付きエラーで拒む。
-    pub fn テスト用に作る(幅: usize, 高さ: usize, rgba8: Vec<u8>) -> Result<Self, 検収エラー> {
+    pub fn テスト用に作る(幅: usize, 高さ: usize, rgba8: Vec<u8>) -> Result<Self, 検収Error> {
         Self::try_new(幅, 高さ, rgba8)
     }
 }

@@ -5,7 +5,7 @@
 //! 周回番号と順序位置を生標本へ残すのは、順序の効果が残っていないかを後から読み手が確かめられるようにするためである。
 
 use super::plan::実行の指定;
-use crate::acceptance::{検収の実行名, 検収エラー};
+use crate::acceptance::{検収の実行名, 検収Error};
 
 /// 比べる並列方式。値はblitz_appの`--xpbd-method`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -62,7 +62,7 @@ impl 実行条件 {
         format!("{}-{}", self.方式.起動指定の語(), self.グラフ.起動指定の語())
     }
 
-    pub(super) fn 実行名を組む(&self) -> Result<検収の実行名, 検収エラー> {
+    pub(super) fn 実行名を組む(&self) -> Result<検収の実行名, 検収Error> {
         検収の実行名::try_new(&format!("xpbd_{}_{}", self.方式.起動指定の語(), self.グラフ.起動指定の語()))
     }
 }

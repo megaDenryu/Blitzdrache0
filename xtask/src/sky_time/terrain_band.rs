@@ -11,12 +11,12 @@
 //! 収まることを、有限性の観測できる代理として置く(`judgment::夜を判定する`と同じ扱い)。
 
 use super::stats::領域別実測;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 use crate::damage_band::{calc割合, 飽和割合の上限, 黒潰れ割合の上限};
 
 const 破綻防止帯の判定領域の画素: 判定の名前 = 判定の名前::from定数("破綻防止帯の判定領域の画素");
 
-pub(super) fn 破綻防止帯を判定する(名前一覧: &[&str], 実測一覧: &[領域別実測], 幾何画素数: u64) -> Result<String, 判定の破れ> {
+pub(super) fn 破綻防止帯を判定する(名前一覧: &[&str], 実測一覧: &[領域別実測], 幾何画素数: u64) -> Result<String, 判定Error> {
     if 幾何画素数 == 0 {
         return Err(破綻防止帯の判定領域の画素.あるはずのものが無い破れ());
     }

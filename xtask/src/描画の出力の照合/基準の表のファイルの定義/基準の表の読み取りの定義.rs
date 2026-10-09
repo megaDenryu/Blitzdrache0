@@ -27,7 +27,7 @@ struct 入口の区画<'本文> {
 }
 
 impl<'パス> 基準の表の読み取り<'パス> {
-    pub(super) fn ファイルを指して作る(パス: &'パス 絶対ファイルパス) -> Self {
+    pub(super) fn fromファイル(パス: &'パス 絶対ファイルパス) -> Self {
         Self { パス }
     }
     pub(super) fn 本文を読む(&self, 本文: &str) -> Result<基準の表, 描画の出力の照合のエラー> {

@@ -13,13 +13,13 @@ mod display;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::acceptance::{判定の破れ, 検収エラー};
+use crate::acceptance::{判定Error, 検収Error};
 use crate::asset_generator::世界名;
 
 #[derive(Debug)]
 pub(super) enum ブロック圧縮の検収Error {
-    検収の器が破れた(検収エラー), // どの実行で落ちたかは器の側が名指す
-    判定が破れた(判定の破れ),
+    検収の器が破れた(検収Error), // どの実行で落ちたかは器の側が名指す
+    判定が破れた(判定Error),
     検証用ソースアセットを生成できなかった,
     世界を格納の方式違いで焼けなかった {
         世界: 世界名,
@@ -48,20 +48,20 @@ pub(super) enum ブロック圧縮の検収Error {
     }, // 拡大する道具が成功を返したのに絵のファイルが無い
     条件の絵を撮れなかった {
         条件の呼び名: &'static str,
-        破れ: 検収エラー,
+        破れ: 検収Error,
     }, // その条件の絵を撮る段で器が破れた。どの条件を撮ろうとしていたかを添える
 }
 
 impl std::error::Error for ブロック圧縮の検収Error {}
 
-impl From<検収エラー> for ブロック圧縮の検収Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for ブロック圧縮の検収Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for ブロック圧縮の検収Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for ブロック圧縮の検収Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

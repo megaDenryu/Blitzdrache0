@@ -9,7 +9,7 @@
 
 use std::path::Path;
 
-use super::error::掃除の破れ;
+use super::error::掃除Error;
 use super::mode::実行モード;
 use super::occupied_size::占める容量;
 use super::subject::掃除の対象;
@@ -34,7 +34,7 @@ impl 掃除の候補 {
     }
 
     /// この候補の1行を報告し、消す選択肢で実在するものだけを消す。返すのはこの1件が解放する容量である。
-    pub(super) fn 報告して処理する(&self, モード: 実行モード) -> Result<占める容量, 掃除の破れ> {
+    pub(super) fn 報告して処理する(&self, モード: 実行モード) -> Result<占める容量, 掃除Error> {
         let (Self::消す(対象) | Self::いま使っているため残す(対象)) = self;
         let 置き場 = 対象.パス().display();
         if !対象.実在するか() {

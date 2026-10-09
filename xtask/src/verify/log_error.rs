@@ -9,7 +9,7 @@
 use blitz_file::{名前を作れない理由, 絶対ディレクトリパス, 絶対ファイルパス};
 
 #[derive(Debug)]
-pub enum 検証列の破れ {
+pub enum 検証列Error {
     ブランチまたは先端を読めなかった { 問い合わせ: &'static str, 誤り: std::io::Error },
     ブランチまたは先端の問い合わせが失敗した { 問い合わせ: &'static str, 標準エラー: String },
     時計が1970年より前を指している,
@@ -27,9 +27,9 @@ pub enum 検証列の破れ {
     段の出力を流すスレッドが落ちた,
 }
 
-impl std::error::Error for 検証列の破れ {}
+impl std::error::Error for 検証列Error {}
 
-impl std::fmt::Display for 検証列の破れ {
+impl std::fmt::Display for 検証列Error {
     fn fmt(&self, 書き先: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ブランチまたは先端を読めなかった { 問い合わせ, 誤り } => {

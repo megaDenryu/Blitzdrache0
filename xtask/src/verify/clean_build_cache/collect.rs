@@ -10,12 +10,12 @@
 use std::path::{Path, PathBuf};
 
 use super::candidate::掃除の候補;
-use super::error::掃除の破れ;
+use super::error::掃除Error;
 use super::role::掃除の対象の役割;
 use super::subject::掃除の対象;
 use crate::verify::検証の出力ルート;
 
-pub(super) fn 掃除の候補を集める(ルート: &検証の出力ルート, いま使っている木: &Path) -> Result<Vec<掃除の候補>, 掃除の破れ> {
+pub(super) fn 掃除の候補を集める(ルート: &検証の出力ルート, いま使っている木: &Path) -> Result<Vec<掃除の候補>, 掃除Error> {
     let 置き場一覧 = [
         (掃除の対象の役割::差分ビルドの中間データ, ルート.差分ビルドの中間データの置き場().外部の道具へ渡すパス().to_path_buf()),
         (掃除の対象の役割::Codexレビューのビルドの出力先, ルート.codexレビューのビルドの出力先().外部の道具へ渡すパス().to_path_buf()),
@@ -29,8 +29,8 @@ pub(super) fn 掃除の候補を集める(ルート: &検証の出力ルート, 
 }
 
 /// 接頭辞で始まる名前を持つ、リポジトリのルートの直下のディレクトリ。
-fn 作業ツリーごとの出力先一覧(親: &Path, 接頭辞: &str) -> Result<Vec<PathBuf>, 掃除の破れ> {
-    let 読めなかった = |誤り| 掃除の破れ::ディレクトリを読めなかった { ディレクトリ: 親.to_path_buf(), 誤り };
+fn 作業ツリーごとの出力先一覧(親: &Path, 接頭辞: &str) -> Result<Vec<PathBuf>, 掃除Error> {
+    let 読めなかった = |誤り| 掃除Error::ディレクトリを読めなかった { ディレクトリ: 親.to_path_buf(), 誤り };
     let mut 一覧 = Vec::new();
     for エントリ結果 in std::fs::read_dir(親).map_err(読めなかった)? {
         let エントリ = エントリ結果.map_err(読めなかった)?;

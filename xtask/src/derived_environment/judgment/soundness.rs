@@ -6,7 +6,7 @@
 
 use super::super::rows::報告;
 use super::super::thresholds::面境界の相対許容;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 見る種別。3つそろっていることも同時に確かめる。
 const 期待する統計の種別: [&str; 3] = ["拡散", "鏡面", "反射率積分表"];
@@ -17,7 +17,7 @@ const 最詳細段の行: 判定の名前 = 判定の名前::from定数("報告�
 const 最詳細段の複製の不一致: 判定の名前 = 判定の名前::from定数("鏡面畳込みの最詳細段が遠方環境と違うテクセル(複製になっていない)");
 const 面境界の行: 判定の名前 = 判定の名前::from定数("報告の派生表現面境界の行");
 
-pub(super) fn 健全性を検査する(報告: &報告) -> Result<(), 判定の破れ> {
+pub(super) fn 健全性を検査する(報告: &報告) -> Result<(), 判定Error> {
     for 種別 in 期待する統計の種別 {
         let Some(行) = 報告.統計.iter().find(|行| 行.種別 == 種別) else {
             return Err(判定名を組む(&format!("報告の種別{種別}の統計の行")).あるはずのものが無い破れ());
@@ -33,14 +33,14 @@ pub(super) fn 健全性を検査する(報告: &報告) -> Result<(), 判定の�
     Ok(())
 }
 
-pub(super) fn 最詳細段の複製を検査する(報告: &報告) -> Result<(), 判定の破れ> {
+pub(super) fn 最詳細段の複製を検査する(報告: &報告) -> Result<(), 判定Error> {
     let Some(不一致) = 報告.最詳細段の不一致 else {
         return Err(最詳細段の行.あるはずのものが無い破れ());
     };
     最詳細段の複製の不一致.零件であることを課す(不一致)
 }
 
-pub(super) fn 面境界を検査する(報告: &報告) -> Result<f64, 判定の破れ> {
+pub(super) fn 面境界を検査する(報告: &報告) -> Result<f64, 判定Error> {
     if 報告.面境界.is_empty() {
         return Err(面境界の行.あるはずのものが無い破れ());
     }

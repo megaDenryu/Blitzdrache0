@@ -4,7 +4,7 @@
 //! 見送りの行も同じ理由で失敗にする。見送りの探し方と鍵に結ばれた数の読み方は`report_line`が持つ。
 
 use super::report_line::{数を読む, check見送りが無いこと};
-use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -27,7 +27,7 @@ const フレーム間差分の見出し: 報告の見出し = 報告の見出し
 const ダイジェストの鍵: 報告の行の鍵 = 報告の行の鍵::from定数("ダイジェスト");
 const フレーム間差分の行: 判定の名前 = 判定の名前::from定数("フレーム間差分の行");
 
-pub(super) fn 取り出す(報告: &終了時報告) -> Result<観測, 検収エラー> {
+pub(super) fn 取り出す(報告: &終了時報告) -> Result<観測, 検収Error> {
     check見送りが無いこと(報告, "再構成の観測")?;
     let 無効化直後 = 報告.見出しの1行(&無効化直後の見出し)?;
     let 列の長さ = 報告.見出しに続く数(&列の長さの見出し)?;
@@ -53,7 +53,7 @@ pub(super) fn 要約を組む(観測: &観測) -> String {
     )
 }
 
-fn 差分の列を読む(報告: &終了時報告) -> Result<Vec<f64>, 検収エラー> {
+fn 差分の列を読む(報告: &終了時報告) -> Result<Vec<f64>, 検収Error> {
     報告.見出しで始まる行の一覧(&フレーム間差分の見出し).iter().map(|行| 数を読む(行, "最大")).collect()
 }
 

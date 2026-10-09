@@ -11,7 +11,7 @@ use super::gap;
 use super::image_pair::検収画像;
 use super::pixel_class::画素の区分;
 use super::verdict_names::幾何契約の判定名;
-use crate::acceptance::判定の破れ;
+use crate::acceptance::判定Error;
 
 /// 5つの条件が読む数の実測。5つを1つの型へ束ねるのは、どれか1つが破れたときに残りの数も
 /// 同じ行で読めるよう、判定の名前が全部を名指すためである。
@@ -46,7 +46,7 @@ impl 幾何の実測 {
         実測
     }
 
-    pub(super) fn 課す(&self) -> Result<String, 判定の破れ> {
+    pub(super) fn 課す(&self) -> Result<String, 判定Error> {
         let 文字列 = self.文字列();
         幾何契約の判定名("近傍の深度が動いた画素", &文字列).零件であることを課す(self.近傍の深度差)?;
         幾何契約の判定名("遠景が近傍を隠した画素", &文字列).零件であることを課す(self.遠景が近傍を隠した画素数)?;

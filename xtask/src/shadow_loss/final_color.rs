@@ -14,7 +14,7 @@ use super::candidate_axis::候補の計測指定;
 use super::error::影の欠落計器の計測Error;
 use super::run;
 use super::scene_choice::構図;
-use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収エラー};
+use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収Error};
 
 pub(super) fn 二枚を撮る(出力ルート: &検証の出力ルート, 指定: &指定) -> Result<String, 影の欠落計器の計測Error> {
     let 出力先 = super::描く支度をする(出力ルート, 指定.構図)?;
@@ -31,7 +31,7 @@ fn 実行名を組む(候補: &候補の計測指定, 役: &str) -> String {
     format!("final_{軸}_{}_{役}", 候補.距離の文字列())
 }
 
-fn 撮る(実行環境: &描画検収の実行環境, 実行名の文字列: &str, 構図: 構図, 候補の起動指定: &[String]) -> Result<絶対ファイルパス, 検収エラー> {
+fn 撮る(実行環境: &描画検収の実行環境, 実行名の文字列: &str, 構図: 構図, 候補の起動指定: &[String]) -> Result<絶対ファイルパス, 検収Error> {
     let 指定 = super::launch::共通の起動指定を組み立てる(構図)
         .選択肢を足す("--no-taa")
         .選択肢をまとめて足す(&候補の起動指定.iter().map(String::as_str).collect::<Vec<&str>>());

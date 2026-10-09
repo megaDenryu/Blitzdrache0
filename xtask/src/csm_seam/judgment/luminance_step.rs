@@ -9,7 +9,7 @@ use super::super::{boundary, 段差の絶対上限, 近傍の幅};
 use super::step_breakdown;
 use super::verdict_names::{境界の近傍の判定名, 平均輝度を測る画素};
 use super::境界の実在;
-use crate::acceptance::{判定の破れ, 読み戻し画像};
+use crate::acceptance::{判定Error, 読み戻し画像};
 
 /// 境界を挟む2つの距離区分の平均輝度の差を、絶対上限と、構図が求めるなら距離区分の内側の勾配とも比べる。
 ///
@@ -18,7 +18,7 @@ use crate::acceptance::{判定の破れ, 読み戻し画像};
 /// `継ぎ目を見る構図::内側の勾配と比べるか`が持つ。内訳は課すか否かに依らず必ず測って記録へ残す。
 pub(in crate::csm_seam) fn 実在する境界の輝度段差を検査する(
     地図: &距離区分の地図, 本番: &読み戻し画像, 一覧: &[境界の実在], 内側の勾配と比べるか: bool
-) -> Result<Vec<境界の段差>, 判定の破れ> {
+) -> Result<Vec<境界の段差>, 判定Error> {
     let mut 実測 = Vec::new();
     for 境界番号 in 一覧.iter().filter(|実在| 実在.判定の対象か()).map(|実在| 実在.境界番号) {
         let 近傍 = boundary::集める(地図, 境界番号, 1, 近傍の幅);
@@ -47,7 +47,7 @@ pub(in crate::csm_seam) struct 境界の段差 {
     pub(in crate::csm_seam) 内訳: String,
 }
 
-fn 平均輝度(本番: &読み戻し画像, 添字一覧: &[usize]) -> Result<f64, 判定の破れ> {
+fn 平均輝度(本番: &読み戻し画像, 添字一覧: &[usize]) -> Result<f64, 判定Error> {
     if 添字一覧.is_empty() {
         return Err(平均輝度を測る画素.あるはずのものが無い破れ());
     }

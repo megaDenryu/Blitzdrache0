@@ -4,12 +4,12 @@
 
 use super::parse::{状態行, 系列を取る};
 use super::{altitude_check, row_check, series_check};
-use crate::acceptance::{判定の名前, 判定の破れ, 検収エラー};
+use crate::acceptance::{判定の名前, 判定Error, 検収Error};
 
 /// 検収が必ず含むことを求める代表時刻。
 const 必須の代表時刻: [&str; 4] = ["真夜中", "夜明け", "正午", "夕方"];
 
-pub(super) fn check全項目(行一覧: &[状態行]) -> Result<(), 検収エラー> {
+pub(super) fn check全項目(行一覧: &[状態行]) -> Result<(), 検収Error> {
     代表時刻がそろっているか(行一覧)?;
     for 行 in 行一覧 {
         row_check::有限値か(行)?;
@@ -24,7 +24,7 @@ pub(super) fn check全項目(行一覧: &[状態行]) -> Result<(), 検収エラ
     altitude_check::最大と最小か(行一覧)
 }
 
-fn 代表時刻がそろっているか(行一覧: &[状態行]) -> Result<(), 判定の破れ> {
+fn 代表時刻がそろっているか(行一覧: &[状態行]) -> Result<(), 判定Error> {
     for 名前 in 必須の代表時刻 {
         if !行一覧.iter().any(|行| 行.名前 == 名前) {
             return Err(代表時刻の判定名(名前).あるはずのものが無い破れ());

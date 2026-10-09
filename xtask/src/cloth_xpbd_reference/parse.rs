@@ -2,7 +2,7 @@
 //! 行の文言は`crates/blitz_app/src/reports/cloth_xpbd_reference/lines.rs`の出力と一致させ、行はどれも「見出し 鍵=値 鍵=値 …」の形である。
 //! 差の行が無い実行は、参照計算が再現できない条件(自己衝突・読み戻しの失敗)へ入ったことを意味し、その不在が失敗として現れる。
 
-use crate::acceptance::{報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{報告の行, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
@@ -52,7 +52,7 @@ impl 参照比較の観測 {
     }
 }
 
-pub(super) fn 参照比較を読む(報告: &終了時報告) -> Result<参照比較の観測, 検収エラー> {
+pub(super) fn 参照比較を読む(報告: &終了時報告) -> Result<参照比較の観測, 検収Error> {
     let 題材 = 報告.見出しの1行(&題材の見出し)?;
     let 差 = 報告.見出しの1行(&差の見出し)?;
     let 拘束違反 = 報告.見出しの1行(&拘束違反の見出し)?;
@@ -77,10 +77,10 @@ pub(super) fn 参照比較を読む(報告: &終了時報告) -> Result<参照�
     })
 }
 
-fn 数<数: std::str::FromStr>(行: &報告の行, 鍵: &str) -> Result<数, 検収エラー> {
+fn 数<数: std::str::FromStr>(行: &報告の行, 鍵: &str) -> Result<数, 検収Error> {
     行.鍵に結ばれた数(&報告の行の鍵::from組み立てた文字列(鍵.to_string()), 鍵に値が結ばれる形::等号の後ろが値である)
 }
 
-fn 文字列(行: &報告の行, 鍵: &str) -> Result<String, 検収エラー> {
+fn 文字列(行: &報告の行, 鍵: &str) -> Result<String, 検収Error> {
     行.鍵に結ばれた文字列(&報告の行の鍵::from組み立てた文字列(鍵.to_string()), 鍵に値が結ばれる形::等号の後ろが値である)
 }

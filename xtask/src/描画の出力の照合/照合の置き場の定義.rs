@@ -12,7 +12,7 @@ use crate::verify::照合の置き場のパス;
 pub(super) struct 照合の置き場(照合の置き場のパス);
 
 impl 照合の置き場 {
-    pub(super) fn ディレクトリから作る(ディレクトリ: 絶対ディレクトリパス) -> Self {
+    pub(super) fn fromディレクトリ(ディレクトリ: 絶対ディレクトリパス) -> Self {
         Self(照合の置き場のパス::ルートから組み立てる(ディレクトリ))
     }
 

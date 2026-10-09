@@ -14,9 +14,9 @@ use super::super::judgment_name::判定の名前;
 use super::super::judgment_value::判定が比べる値;
 
 #[derive(Debug)]
-pub struct 判定の破れ {
+pub struct 判定Error {
     判定の名前: 判定の名前,
-    種類: 判定の破れの種類,
+    種類: 判定ErrorKind,
 }
 
 /// `零件のはずが残った`は、検証層の指摘や、動いてはならない画素の数のように、零件を課した判定に件数が残った形である。
@@ -31,7 +31,7 @@ pub struct 判定の破れ {
 ///
 /// `材料を数として読めない`は、判定の材料に置いた文字列が報告の出した表記と食い違い、数として読めない形である。
 #[derive(Debug)]
-pub enum 判定の破れの種類 {
+pub enum 判定ErrorKind {
     上限を超えた {
         実測: 判定が比べる値,
         上限: 判定が比べる値,
@@ -64,8 +64,8 @@ pub enum 判定の破れの種類 {
     }, // 判定の材料の文字列を数として読めない
 }
 
-impl 判定の破れ {
-    pub(in crate::acceptance) fn 名前と種類から組み立てる(判定の名前: 判定の名前, 種類: 判定の破れの種類) -> Self {
+impl 判定Error {
+    pub(in crate::acceptance) fn 名前と種類から組み立てる(判定の名前: 判定の名前, 種類: 判定ErrorKind) -> Self {
         Self { 判定の名前, 種類 }
     }
 }

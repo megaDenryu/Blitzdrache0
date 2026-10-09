@@ -11,7 +11,7 @@ mod order_imposition;
 
 use std::borrow::Cow;
 
-use super::error::{判定の破れ, 判定の破れの種類};
+use super::error::{判定Error, 判定ErrorKind};
 use super::judgment_value::判定が比べる値;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -33,19 +33,19 @@ impl 判定の名前 {
     }
 
     /// 名前と種類を1つの破れへ組む。比べで表せない破れ(文字列の食い違い等)を課す側がこの口を通る。
-    pub fn 破れを組む(&self, 種類: 判定の破れの種類) -> 判定の破れ {
-        判定の破れ::名前と種類から組み立てる(self.clone(), 種類)
+    pub fn 破れを組む(&self, 種類: 判定ErrorKind) -> 判定Error {
+        判定Error::名前と種類から組み立てる(self.clone(), 種類)
     }
 
     /// 数え上げの結果が空だったことを破れにする。件数0で返すと、続く統計が意味を持たないまま消費側へ渡る。
-    pub fn あるはずのものが無い破れ(&self) -> 判定の破れ {
-        self.破れを組む(判定の破れの種類::あるはずのものが1件も無い)
+    pub fn あるはずのものが無い破れ(&self) -> 判定Error {
+        self.破れを組む(判定ErrorKind::あるはずのものが1件も無い)
     }
 
     /// 判定の材料に置いた文字列を数として読み、読めなければ破れにする。報告が文字列のまま運ぶ値がこの口を通る。
-    pub fn 材料を数として読む<数: std::str::FromStr>(&self, 材料: &str) -> Result<数, 判定の破れ> {
+    pub fn 材料を数として読む<数: std::str::FromStr>(&self, 材料: &str) -> Result<数, 判定Error> {
         材料.parse().map_err(|_| {
-            self.破れを組む(判定の破れの種類::材料を数として読めない {
+            self.破れを組む(判定ErrorKind::材料を数として読めない {
                 材料: 判定が比べる値::文字列(材料.to_string()),
             })
         })

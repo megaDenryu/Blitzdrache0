@@ -7,7 +7,7 @@
 use super::super::parse::{代表行, 報告, 透過率行};
 use super::super::thresholds::空中遠近の透過率の相対許容;
 use super::super::tolerance_choice::見出しから許容を選ぶ;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 一致の検査が観測した誤差の要約。3つとも代表の比較からしか出ないため、この工程が所有する。
 pub struct 判定結果 {
@@ -20,7 +20,7 @@ const 空中遠近の代表透過率の行: 判定の名前 = 判定の名前::f
 const 代表テクセルの行: 判定の名前 = 判定の名前::from定数("代表テクセルの行");
 
 /// 代表ボクセルの代表透過率がCPU正本と一致すること。透過率は1に近い値を取るため相対誤差だけで見る。
-pub(super) fn check代表透過率(報告: &報告) -> Result<(), 判定の破れ> {
+pub(super) fn check代表透過率(報告: &報告) -> Result<(), 判定Error> {
     if 報告.透過率一覧.is_empty() {
         return Err(空中遠近の代表透過率の行.あるはずのものが無い破れ());
     }
@@ -32,7 +32,7 @@ pub(super) fn check代表透過率(報告: &報告) -> Result<(), 判定の破�
 }
 
 /// 代表テクセルがCPU正本と一致すること。中域は相対誤差、ほぼ0の域は絶対誤差で見る。
-pub(super) fn check代表テクセル(報告: &報告) -> Result<判定結果, 判定の破れ> {
+pub(super) fn check代表テクセル(報告: &報告) -> Result<判定結果, 判定Error> {
     if 報告.代表一覧.is_empty() {
         return Err(代表テクセルの行.あるはずのものが無い破れ());
     }

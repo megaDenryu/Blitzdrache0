@@ -13,12 +13,12 @@ mod display;
 
 use blitz_file::{名前を作れない理由, 絶対ファイルパス};
 
-use crate::acceptance::{判定の破れ, 検収エラー};
+use crate::acceptance::{判定Error, 検収Error};
 
 #[derive(Debug)]
 pub(super) enum 時間再構成の目視材料の撮影Error {
-    検収の器が破れた(検収エラー),
-    判定が破れた(判定の破れ),
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
     目視見本世界を用意できなかった(crate::world_setup::検収世界の用意Error),
     区画の端を数へ直せなかった { 端の呼び名: &'static str, 端の位置: u32 }, // 切り取る区画の端を、絵の寸法と比べられる数へ直せなかった
     区画を拡大する道具を起こせなかった { 誤り: std::io::Error },            // 撮った絵の一区画を切り取って拡大する外部の道具
@@ -29,14 +29,14 @@ pub(super) enum 時間再構成の目視材料の撮影Error {
 
 impl std::error::Error for 時間再構成の目視材料の撮影Error {}
 
-impl From<検収エラー> for 時間再構成の目視材料の撮影Error {
-    fn from(破れ: 検収エラー) -> Self {
+impl From<検収Error> for 時間再構成の目視材料の撮影Error {
+    fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 時間再構成の目視材料の撮影Error {
-    fn from(破れ: 判定の破れ) -> Self {
+impl From<判定Error> for 時間再構成の目視材料の撮影Error {
+    fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }

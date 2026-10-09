@@ -5,7 +5,7 @@
 //! どの矩形をどう解釈するかは`range_world`が持つ。
 
 use super::compare::比較結果;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 受光面の画素矩形。終端は含まない。
 pub(super) struct 受光面の領域 {
@@ -32,7 +32,7 @@ impl 受光面の領域 {
         (self.y開始..self.y終端).flat_map(move |y| (x開始..x終端).map(move |x| y * 幅 + x))
     }
 
-    pub(super) fn 数える(&self, 比較: &比較結果) -> Result<領域の集計, 判定の破れ> {
+    pub(super) fn 数える(&self, 比較: &比較結果) -> Result<領域の集計, 判定Error> {
         let 判定名 = 領域が読む画素を持つ印の本数の判定名(比較);
         let mut 集計 = 領域の集計 {
             基準の影画素数: 0,
@@ -54,7 +54,7 @@ impl 受光面の領域 {
 ///
 /// 注意: 添字での読み出しは、直前の下限の判定が通った後だけに置く。判定が通れば並びはその添字まで届いており、
 /// 添字が並びの外を指すことは到達しないバグである。
-fn 印を読む(印一覧: &[bool], 添字: usize, 判定名: &判定の名前) -> Result<bool, 判定の破れ> {
+fn 印を読む(印一覧: &[bool], 添字: usize, 判定名: &判定の名前) -> Result<bool, 判定Error> {
     判定名.下限を課す(印一覧.len(), 添字 + 1)?;
     Ok(印一覧[添字])
 }

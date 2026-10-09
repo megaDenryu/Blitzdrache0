@@ -11,7 +11,7 @@ mod interval_tests;
 
 mod table;
 
-use crate::acceptance::{判定の名前, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 
 /// 空の定常予算。毎フレーム走る区間の合計がこれを超えたら報告で告知する。
 pub(crate) const 空の定常予算ミリ秒: f64 = 1.0;
@@ -37,7 +37,7 @@ impl 計器の読み {
 
 /// 表に区間が1つも現れないことを確かめる。合成を切った実行が合成の経路を1本も走らせないことの判定に使う。
 /// パス名がそのまま区間名になるため、行の不在はパスがグラフへ積まれていないことを意味する。
-pub(super) fn check区間が無いこと(報告: &終了時報告, 無いはずの区間: &[&str]) -> Result<(), 検収エラー> {
+pub(super) fn check区間が無いこと(報告: &終了時報告, 無いはずの区間: &[&str]) -> Result<(), 検収Error> {
     let 表 = table::読む(報告)?;
     for 区間名 in 無いはずの区間 {
         let 現れた本数 = u64::from(table::find区間(&表, 区間名).is_some());
@@ -46,7 +46,7 @@ pub(super) fn check区間が無いこと(報告: &終了時報告, 無いはず�
     Ok(())
 }
 
-pub(super) fn 区間を読む(報告: &終了時報告) -> Result<計器の読み, 検収エラー> {
+pub(super) fn 区間を読む(報告: &終了時報告) -> Result<計器の読み, 検収Error> {
     let 表 = table::読む(報告)?;
     let mut 並び = Vec::new();
     for 区間名 in 更新時の区間一覧.iter().chain(定常の区間一覧.iter()) {

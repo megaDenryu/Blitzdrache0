@@ -7,7 +7,7 @@
 use std::borrow::Cow;
 use std::ffi::OsStr;
 
-use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
+use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てError;
 
 /// パッケージ名とは、英数字と `-` と `_` だけから成り、数字で始まらない、空でない名前のことである(Cargo が受ける名前の形)。
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -15,11 +15,11 @@ pub(crate) struct パッケージ名(Cow<'static, str>);
 
 impl パッケージ名 {
     /// 読んだ文字列を検証して作る。受けられない形なら、その文字列を持つエラーを返す。
-    pub(super) fn try_new(名前: String) -> Result<Self, インストーラーの組み立てのエラー> {
+    pub(super) fn try_new(名前: String) -> Result<Self, インストーラーの組み立てError> {
         if Self::受けられる形か(&名前) {
             Ok(Self(Cow::Owned(名前)))
         } else {
-            Err(インストーラーの組み立てのエラー::パッケージ名として受けられない { 名前 })
+            Err(インストーラーの組み立てError::パッケージ名として受けられない { 名前 })
         }
     }
 

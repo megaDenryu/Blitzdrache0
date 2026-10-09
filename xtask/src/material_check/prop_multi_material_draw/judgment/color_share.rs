@@ -1,7 +1,7 @@
 //! 上位の色それぞれが物体画素に占める割合と、色どうしが別の材質と言えるかの判定。
 //! 受け取るのは物体画素の総数と多い順に並べた色、返すのは合否である。物体そのものの占有率は親の`judgment`が見る。
 
-use crate::acceptance::{判定の名前, 検収エラー, 画素の占める割合};
+use crate::acceptance::{判定の名前, 検収Error, 画素の占める割合};
 
 /// 材質1つが物体画素のうち占める割合の下限。最も小さい材質でも、輪郭のにじみとは桁が違う面積を持つ。
 const 材質1つの占有率の下限: f64 = 0.06;
@@ -12,7 +12,7 @@ const 成分差の下限: u8 = 30;
 
 const 上位の色が覆う割合: 判定の名前 = 判定の名前::from定数("上位の色が物体画素を覆う割合(下回るなら塗りが材質ごとに一様でない)");
 
-pub(super) fn check割合(物体画素数: usize, 上位: &[([u8; 3], usize)]) -> Result<(), 検収エラー> {
+pub(super) fn check割合(物体画素数: usize, 上位: &[([u8; 3], usize)]) -> Result<(), 検収Error> {
     let mut 合計 = 0usize;
     for (色, 件数) in 上位 {
         let 割合 = 画素の占める割合::try_from部分と全体(*件数, 物体画素数)?;
@@ -24,7 +24,7 @@ pub(super) fn check割合(物体画素数: usize, 上位: &[([u8; 3], usize)]) -
     Ok(())
 }
 
-pub(super) fn check互いに別の色であること(上位: &[([u8; 3], usize)]) -> Result<(), 検収エラー> {
+pub(super) fn check互いに別の色であること(上位: &[([u8; 3], usize)]) -> Result<(), 検収Error> {
     for (添字, (色, _)) in 上位.iter().enumerate() {
         for (相手, _) in &上位[添字 + 1..] {
             let 最大の差 = (0..3).map(|成分| 色[成分].abs_diff(相手[成分])).max().unwrap_or(0);

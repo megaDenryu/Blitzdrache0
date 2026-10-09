@@ -41,7 +41,7 @@ mod tests {
     fn 指定は静的な実行時ライブラリを先頭に持ち空白を含むパスを0x1fで区切って渡す() {
         let 環境変数の値 = |名前: &str| (名前 == "USERPROFILE").then(|| OsString::from(r"C:\Users\a b"));
         let ルート = リポジトリルート::from絶対パス(PathBuf::from(r"C:\devs\Blitz drache"));
-        let 指定 = リリースのビルドの指定::new(置き換えるフォルダ::環境変数の値から作る(環境変数の値, &ルート));
+        let 指定 = リリースのビルドの指定::new(置き換えるフォルダ::from環境変数の値(環境変数の値, &ルート));
         let 期待 = [
             "-C",
             "target-feature=+crt-static",

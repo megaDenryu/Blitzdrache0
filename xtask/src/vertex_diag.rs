@@ -29,7 +29,7 @@ use std::process::ExitCode;
 
 use error::頂点量の診断の検収Error;
 
-use crate::acceptance::{判定の名前, 検収エラー};
+use crate::acceptance::{判定の名前, 検収Error};
 use crate::verify::検証の出力ルート;
 
 /// この検収が焼く同居植生の密度。影が画面の広い範囲を覆う一方で1実行が短く済む点として選ぶ。
@@ -83,7 +83,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     食い違い.上限内か確かめる("本番の絵", 本番で許す割合の逆数)?;
 
     let 書き出し先 = 出力先.粗い側の本番の書き出し();
-    let 絵 = crate::raw_png::to目視用の絵(書き出し先).map_err(|破れ| 検収エラー::目視用の絵へ変換できなかった {
+    let 絵 = crate::raw_png::to目視用の絵(書き出し先).map_err(|破れ| 検収Error::目視用の絵へ変換できなかった {
         書き出し先: 書き出し先.clone(), 破れ
     })?;
     Ok(format!(

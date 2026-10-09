@@ -16,12 +16,12 @@ mod quantile_check_tests;
 
 use super::intervals;
 use super::record::{一標本, 区間の観測};
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 4桁で書かれた値どうしの比較であるため、食い違いは丸めの誤差でなく計算の誤りである。
 const 許容: f64 = 1.0e-9;
 
-pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定の破れ> {
+pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         for (区間名, 観測) in intervals::全区間一覧.iter().zip(&標本.区間別) {
             let 区間の観測::測れた(分布) = 観測 else {
@@ -33,7 +33,7 @@ pub(super) fn check報告の分位が生標本から再現されること(標本
     Ok(())
 }
 
-fn check一区間(標本: &一標本, 区間名: &str, 分布: super::record::区間の分布) -> Result<(), 判定の破れ> {
+fn check一区間(標本: &一標本, 区間名: &str, 分布: super::record::区間の分布) -> Result<(), 判定Error> {
     let 窓: Vec<f64> = 標本.フレーム別の値一覧.iter().filter(|生値| 生値.区間名 == 区間名).map(|生値| 生値.経過ミリ秒).rev().take(標本.窓の標本数).collect();
     let 前置き = format!("実行{}({})の区間{区間名}", 標本.実行番号, 標本.条件名);
     窓の件数の判定名(&前置き).一致を課す(窓.len(), 分布.標本数を数へ())?;
@@ -43,7 +43,7 @@ fn check一区間(標本: &一標本, 区間名: &str, 分布: super::record::�
     突き合わせる(&前置き, "p95", 順位の値(&昇順, 95), 分布.p95ミリ秒)
 }
 
-fn 突き合わせる(前置き: &str, 名前: &str, 計算し直した値: f64, 報告値: f64) -> Result<(), 判定の破れ> {
+fn 突き合わせる(前置き: &str, 名前: &str, 計算し直した値: f64, 報告値: f64) -> Result<(), 判定Error> {
     let 判定名 = 判定の名前::from組み立てた文字列(format!("{前置き}の生標本から計算し直した{名前}{計算し直した値:.4}と報告値{報告値:.4}の隔たり"));
     判定名.上限を課す((計算し直した値 - 報告値).abs(), 許容)
 }

@@ -18,7 +18,7 @@ use std::process::ExitCode;
 pub(crate) use clean_build_cache::{ビルドの中間データを掃除する, 消さずに一覧だけ出す旗};
 pub(crate) use output::*;
 
-use log_error::検証列の破れ;
+use log_error::検証列Error;
 use log_file_name::検証のログのファイル名;
 use log_place::検証のログの置き場;
 use sequence::検証列の実行係;
@@ -35,7 +35,7 @@ pub fn 検証列を実行する() -> ExitCode {
 
 /// ここが返す破れは、ログをまだ開けていない段階のものだけである。開いた後の破れは実行係が自分のログへ入れて
 /// 終了コードへ畳むため、この関数の外の`eprintln!`はログの外を通る唯一の経路であり続ける。
-fn ログを開いて検証列を走らせる() -> Result<ExitCode, 検証列の破れ> {
+fn ログを開いて検証列を走らせる() -> Result<ExitCode, 検証列Error> {
     let 置き場 = 検証のログの置き場::fromいま使っている木(&検証の出力ルート::リポジトリのルートから組み立てる())?;
     let ファイル名 = 検証のログのファイル名::ブランチと先端と時刻から組み立てる()?;
     let ログのパス = 置き場.ログのファイルを用意する(&ファイル名)?;

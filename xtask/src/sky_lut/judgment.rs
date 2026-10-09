@@ -14,7 +14,7 @@ pub(super) use clock_advancing::時計進行を判定する;
 pub(super) use clock_stopped::時計停止を判定する;
 
 use super::pass_count::生成パス数の列;
-use crate::acceptance::{判定の名前, 判定の破れ};
+use crate::acceptance::{判定の名前, 判定Error};
 
 /// 4枚すべてを焼く本数(透過率・多重散乱・スカイビュー・空中遠近)。
 const 全部の本数: u32 = 4;
@@ -22,7 +22,7 @@ const 全部の本数: u32 = 4;
 const 太陽が動いた本数: u32 = 2;
 
 /// まだ1枚も焼いていない初回フレームは、条件に依らず4枚すべてを焼く。
-fn check初回が全部であること(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定の破れ> {
+fn check初回が全部であること(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定Error> {
     let 先頭 = 列.フレームごと.first().copied().unwrap_or(0);
     初回フレームの本数の判定名(条件名).一致を課す(先頭, 全部の本数)
 }

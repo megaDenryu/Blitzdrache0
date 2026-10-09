@@ -12,7 +12,7 @@ mod reserved_tests;
 
 use super::app_executable::アプリの起こし方;
 use super::app_launch::アプリの起動;
-use super::error::検収エラー;
+use super::error::検収Error;
 use super::exit_report::終了時報告;
 use super::launch_arguments::完成した起動引数;
 use super::run_name::検収の実行名;
@@ -33,7 +33,7 @@ impl 世界を読まずに報告を採る実行環境 {
     ///
     /// 検証層の指摘の確認をここで行わないのは、この口を通る入口が指摘の行を自分の判定の一部として
     /// 読むためである。読む前に落とすと、指摘の中身を告知に載せられない。
-    pub fn 報告を採る(&self, 実行名: 検収の実行名, 報告の求め: &[&str]) -> Result<終了時報告, 検収エラー> {
+    pub fn 報告を採る(&self, 実行名: 検収の実行名, 報告の求め: &[&str]) -> Result<終了時報告, 検収Error> {
         let 引数 = 完成した起動引数::from報告の求め(報告の求め)?;
         アプリの起動::始める(self.起こし方, 実行名, &引数).走らせて終了時報告を得る()
     }

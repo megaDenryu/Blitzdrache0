@@ -9,7 +9,7 @@ mod observation;
 use super::intervals;
 use super::record::一標本;
 use super::schedule::{周回の位置, 実行条件};
-use crate::acceptance::{判定の名前, 報告の区画, 報告の行, 検収エラー, 終了時報告};
+use crate::acceptance::{判定の名前, 報告の区画, 報告の行, 検収Error, 終了時報告};
 use crate::depth_prepass_cost::parse::frame_samples;
 use crate::depth_prepass_cost::record::区間の分布;
 use crate::report_heading::報告の見出し;
@@ -20,7 +20,7 @@ const 中央値の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("p50"
 const 第95百分位の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("p95");
 const 標本数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("標本");
 
-pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usize, 位置: 周回の位置, 条件: 実行条件) -> Result<一標本, 検収エラー> {
+pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usize, 位置: 周回の位置, 条件: 実行条件) -> Result<一標本, 検収Error> {
     let 表 = 報告.見出しの区画(表の見出し)?;
     let mut 区間別 = Vec::new();
     for 区間名 in intervals::全区間一覧(条件.方式) {
@@ -39,7 +39,7 @@ pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usiz
     })
 }
 
-fn 区間を読む(表: &報告の区画, 区間名: &str, 条件名: &str) -> Result<区間の分布, 検収エラー> {
+fn 区間を読む(表: &報告の区画, 区間名: &str, 条件名: &str) -> Result<区間の分布, 検収Error> {
     let 接頭辞 = 報告の見出し::from組み立てた文字列(format!("{区間名}:"));
     let Ok(行) = 表.接頭辞の行(&接頭辞) else {
         return Err(判定の名前::from組み立てた文字列(format!("{条件名}のパス別GPU時間の表の区間{区間名}")).あるはずのものが無い破れ().into());
@@ -47,7 +47,7 @@ fn 区間を読む(表: &報告の区画, 区間名: &str, 条件名: &str) -> R
     分布を読む(行, 区間名)
 }
 
-fn 分布を読む(行: &報告の行, 区間名: &str) -> Result<区間の分布, 検収エラー> {
+fn 分布を読む(行: &報告の行, 区間名: &str) -> Result<区間の分布, 検収Error> {
     let 平均の鍵 = 報告の行の鍵::from組み立てた文字列(format!("{区間名}:"));
     Ok(区間の分布 {
         平均ミリ秒: 行.鍵に結ばれた数(&平均の鍵, 鍵に値が結ばれる形::次の語が値である)?,

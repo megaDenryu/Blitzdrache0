@@ -13,7 +13,7 @@ use crate::report_heading::報告の見出し;
 use crate::report_line_key::報告の行の鍵;
 
 #[derive(Debug)]
-pub enum 報告の読み取りの破れ {
+pub enum 報告の読み取りError {
     見出しの行が無い { 見出し: 報告の見出し },
     区画に接頭辞の行が無い { 見出し: 報告の見出し, 接頭辞: 報告の見出し },
     行に鍵が無い { 行: String, 鍵: 報告の行の鍵 },
@@ -25,7 +25,7 @@ pub enum 報告の読み取りの破れ {
     見出しに続く添字が0から昇順に並んでいない { 見出し: 報告の見出し, 本文: String }, // 添字が0から1つずつ増える並びになっていない。飛んだ添字を詰めて読むと、別の添字の値を返す
 }
 
-impl std::fmt::Display for 報告の読み取りの破れ {
+impl std::fmt::Display for 報告の読み取りError {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::見出しの行が無い { 見出し } => write!(書き手, "報告に「{見出し}」の行が無い"),
