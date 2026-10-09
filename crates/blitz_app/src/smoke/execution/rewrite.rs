@@ -7,7 +7,7 @@
 //! 「初期の色の行が在ること」自体をこの検収の前提として確かめるためである。表記は`cube.slang`の1行とそのまま一致させる。
 
 use super::スモーク実行;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::smoke::action_demand::求められた書き換え;
 use crate::smoke::{スモークアクション, 書き換えの適用の待ち合わせ};
 
@@ -15,7 +15,7 @@ const 初期色の行: &str = "static const float3 TINT = float3(1.0, 1.0, 1.0);
 const 書き換え後の行: &str = "static const float3 TINT = float3(0.1, 0.9, 0.2);";
 
 impl スモーク実行 {
-    pub(crate) fn 書き換えを適用する(&self, アクション: スモークアクション) -> Result<(), 起動エラー> {
+    pub(crate) fn apply書き換え(&self, アクション: スモークアクション) -> Result<(), 起動Error> {
         let Some(書き換え) = アクション.求める書き換え() else {
             return Ok(());
         };
@@ -31,13 +31,13 @@ impl スモーク実行 {
         self.calcこの描画機会の動作(前の描画機会の番号).求める書き換え().map(書き換えの適用の待ち合わせ::書き換えから始める)
     }
 
-    fn シェーダーの色を書き換える(&self) -> Result<(), 起動エラー> {
-        let 内容 = self.シェーダーの入口ファイル.本文を読む().map_err(|誤り| 起動エラー::シェーダー書き換え失敗(format!("読み込みに失敗した: {誤り}")))?;
+    fn シェーダーの色を書き換える(&self) -> Result<(), 起動Error> {
+        let 内容 = self.シェーダーの入口ファイル.本文を読む().map_err(|誤り| 起動Error::シェーダー書き換え失敗(format!("読み込みに失敗した: {誤り}")))?;
         if !内容.contains(初期色の行) {
-            return Err(起動エラー::シェーダー書き換え失敗("置換対象の行が見つからなかった".to_string()));
+            return Err(起動Error::シェーダー書き換え失敗("置換対象の行が見つからなかった".to_string()));
         }
         self.シェーダーの入口ファイル
             .本文を書き出す(&内容.replace(初期色の行, 書き換え後の行))
-            .map_err(|誤り| 起動エラー::シェーダー書き換え失敗(format!("書き込みに失敗した: {誤り}")))
+            .map_err(|誤り| 起動Error::シェーダー書き換え失敗(format!("書き込みに失敗した: {誤り}")))
     }
 }

@@ -9,13 +9,13 @@
 
 use super::super::time_step::この描画の時間の進み;
 use super::super::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl アプリ {
-    pub(super) fn 世界を描画機会の時間意味で更新して表示距離を決める(&mut self, 時間の進み: &この描画の時間の進み) -> Result<(), 起動エラー> {
+    pub(super) fn 世界を描画機会の時間意味で更新して表示距離を決める(&mut self, 時間の進み: &この描画の時間の進み) -> Result<(), 起動Error> {
         let 入力 = self.視点.この描画のカメラの入力を組む(self.大域ずらし量, self.時間進行.calc刻み数ぶんの秒(時間の進み.刻み数()));
         let 出どころ = self.資源の配線.読込済みチャンクの形の出どころを組む();
-        let 指示 = self.世界実行.この描画の世界を描画機会の時間意味で更新する(時間の進み.補間の割合(), 出どころ, 入力)?;
+        let 指示 = self.世界実行.updateこの描画の世界を描画機会の時間意味で(時間の進み.補間の割合(), 出どころ, 入力)?;
         self.視点.apply表示距離の指示(指示)
     }
 }

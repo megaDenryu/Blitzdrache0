@@ -9,7 +9,7 @@ mod 表示の据え付けエラーからの変換;
 
 // 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
-pub(crate) enum 起動エラー {
+pub(crate) enum 起動Error {
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
@@ -35,7 +35,7 @@ pub(crate) enum 起動エラー {
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     シーン読込失敗(blitz_engine::実行時シーンの読み込みError),
     #[error("{0}")]
-    起動引数不正(#[from] crate::cli::起動引数エラー),
+    起動引数不正(#[from] crate::cli::起動引数の解析Error),
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
     #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
@@ -75,13 +75,13 @@ pub(crate) enum 起動エラー {
     #[error("スモークのピクセル判定に失敗した: {0}")]
     ピクセル判定失敗(String),
     #[error("{0}")]
-    書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用の待ちのエラー),
+    書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用の待ちError),
     #[error("描画束の往復で、レンダラーの布の付け外しが期待と食い違った(期待: {0:?})")]
     布の付け外しの期待外れ(crate::smoke::布の付け外しの期待),
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率エラー),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
-    世界の形を尋ねる口の失敗(#[from] crate::world_execution::contract::世界の形を尋ねる口の実装エラー),
+    世界の形を尋ねる口の失敗(#[from] crate::world_execution::contract::世界の形を尋ねる口の実装Error),
     #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]

@@ -11,15 +11,15 @@ use blitz_render::レンダラー;
 use super::束idを作る;
 use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::app::streaming::ストリーミング配線;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl ストリーミング配線 {
     /// 描画対象数へ複製の指定を渡さないのは、複製配置がベンチ専用の機能でありチャンクの実体を歪めるためである。
     /// 描画の基準原点は変換境界がこの座標から導出する。座標を渡すことで、シーンの全描画対象がこの束に属することも同じ境界で検証される。
-    pub(super) fn 描画束を追加する(&mut self, レンダラー: &mut レンダラー, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置) -> Result<(), 起動エラー> {
+    pub(super) fn 描画束を追加する(&mut self, レンダラー: &mut レンダラー, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置) -> Result<(), 起動Error> {
         let 束id = 束idを作る(座標)?;
         let Some(シーン) = self.調停.gpu転送のためにシーンデータを取り出す(座標)? else {
-            return Err(起動エラー::ストリーミング準備済みデータ不在(座標));
+            return Err(起動Error::ストリーミング準備済みデータ不在(座標));
         };
         let 描画入力 = {
             let 材料 = 台帳.シーンを写す材料を組む(大域ずらし量, Some(self.チャンク一辺));

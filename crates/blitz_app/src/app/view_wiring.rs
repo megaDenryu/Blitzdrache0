@@ -20,7 +20,7 @@ use blitz_math::{ラジアン, ワールド, 位置, 大域ワールド位置, �
 
 use super::scene_camera::シーン初期カメラを作る;
 use crate::cli::起動設定;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::world_execution::contract::{この描画のカメラの入力, 表示距離の指示};
 use blitz_appearance::提示に届いた描画の視点;
 
@@ -73,7 +73,7 @@ impl 視点の配線 {
         }
     }
 
-    pub(in crate::app) fn apply表示距離の指示(&mut self, 指示: 表示距離の指示) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn apply表示距離の指示(&mut self, 指示: 表示距離の指示) -> Result<(), 起動Error> {
         match 指示 {
             表示距離の指示::カメラを触らない => Ok(()),
             表示距離の指示::据える(表示距離) => Ok(self.カメラ.set表示距離(表示距離)?),

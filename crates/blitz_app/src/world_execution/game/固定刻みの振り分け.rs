@@ -11,7 +11,7 @@ use blitz_math::秒;
 use super::tick_decision::この刻みの移動の入力;
 use super::{この刻みで規則が行うこと, ゲーム配線};
 use crate::input::ゲーム操作の適用の方式;
-use crate::world_execution::contract::{世界の形を尋ねる口の実装エラー, 刻み入力};
+use crate::world_execution::contract::{世界の形を尋ねる口の実装Error, 刻み入力};
 use crate::world_execution::観測の記録::移動の観測の記録;
 
 impl ゲーム配線 {
@@ -47,7 +47,7 @@ impl ゲーム配線 {
         入力: &刻み入力<'_>,
         高さ場の読み口: &高さ場の読み口,
         移動の記録: &mut 移動の観測の記録,
-    ) -> Result<(), 世界の形を尋ねる口の実装エラー> {
+    ) -> Result<(), 世界の形を尋ねる口の実装Error> {
         let Some(移動の入力) = 決定.移動と到達判定を行うなら移動の入力を返す() else {
             移動の記録.刻みの観測を記録する(移動の観測::移動を行わなかった刻み());
             return Ok(());

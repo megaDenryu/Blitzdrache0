@@ -26,4 +26,4 @@ pub(crate) use super::shape_version_record::刻みが見た世界の形の版の
 pub(crate) use super::step_time_by_query_count::件数別の刻みの所要時間の要約;
 pub(crate) use super::step_time_distribution::刻みの所要時間の要約;
 pub(crate) use super::summary::ゲーム進行の要約;
-pub(crate) use super::world_shape_port::{世界の形を尋ねる口の実装エラー, 読込済みチャンクの形の出どころ};
+pub(crate) use super::world_shape_port::{世界の形を尋ねる口の実装Error, 読込済みチャンクの形の出どころ};

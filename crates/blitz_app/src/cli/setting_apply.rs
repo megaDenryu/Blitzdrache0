@@ -8,9 +8,9 @@ use super::{
     auto_exposure_probe_args, cloth_reference_args, depth_prepass_args, game_selection, ibl_step_scan_args, indirect_probe_args, instance_lod_args, local_light_count_args, local_visibility_settings, lod_crack_args, path_args, placement_args,
     point_light_shadow_count_args, screen_pixel_args, shadow_args, streaming_value_args, time_args, value_args, 参照比較の床の下の固定点, 起動設定,
 };
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
-pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動エラー> {
+pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動Error> {
     match 引数値 {
         "--frames" => 設定.モード = value_args::frames引数を処理する(残り)?,
         "--benchmark-frames" => 設定.モード = value_args::benchmark_frames引数を処理する(残り)?,
@@ -44,7 +44,7 @@ pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &
         "--lod-crack-missing" => {
             let 欠落座標 = lod_crack_args::欠落引数を処理する(残り)?;
             let Some(検査) = &mut 設定.ストリーミング.詳細段継ぎ目検査 else {
-                return Err(super::起動引数エラー::詳細段継ぎ目検査不正("--lod-crack-pairより先に欠落指定がある".to_string()).into());
+                return Err(super::起動引数の解析Error::詳細段継ぎ目検査不正("--lod-crack-pairより先に欠落指定がある".to_string()).into());
             };
             検査.欠落座標 = Some(欠落座標);
         }

@@ -16,7 +16,7 @@ use blitz_render::{UI描画データ, 布フレーム入力};
 use super::frame::描画入力が借りる受け皿;
 use super::verification_launch_settings::検収の経路;
 use super::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の手順;
 
@@ -31,7 +31,7 @@ pub(super) struct フレーム材料<'a> {
 }
 
 impl アプリ {
-    pub(super) fn 描画まで進める(&mut self, 材料: フレーム材料<'_>) -> Result<(), 起動エラー> {
+    pub(super) fn 描画まで進める(&mut self, 材料: フレーム材料<'_>) -> Result<(), 起動Error> {
         let 手順 = 材料.見え方の手順;
         let 視点情報 = 手順.視点();
         let 描画入力 = self.描画入力を組み立てる(材料.描画機会の番号, &手順, 材料.受け皿, 材料.布入力, 材料.ui描画)?;

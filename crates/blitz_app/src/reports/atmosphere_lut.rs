@@ -16,7 +16,7 @@ mod statistics;
 use blitz_engine::sky::atmosphere::大気媒体の物理定数;
 use blitz_engine::sky::空の描画設定;
 use blitz_render::atmosphere::{スカイビュー観測条件, 多重散乱表, 大気のベイク済み画像の解像度, 天頂余弦, 空中遠近ボリュームの材料, 透過率表};
-use report_error::大気のベイク済み画像報告エラー;
+use report_error::大気のベイク済み画像の報告Error;
 use std::process::ExitCode;
 // 検査に使う太陽の天頂余弦。60度の高度に相当し、太陽が地平線より十分上で全テクセルに散乱の寄与がある条件である。
 // 端の条件(真上・地平線・地平線下)は代表テクセルの縦横で覆う。
@@ -30,7 +30,7 @@ pub(crate) fn 大気のベイク済み画像表を出す() -> ExitCode {
         }
     }
 }
-fn 報告する() -> Result<(), 大気のベイク済み画像報告エラー> {
+fn 報告する() -> Result<(), 大気のベイク済み画像の報告Error> {
     let シェーダー = blitz_display::埋め込みシェーダーの組み立ての定義::埋め込み大気のベイク済み画像シェーダーを生成する()?;
     let 媒体 = blitz_appearance::大気散乱媒体へ写す(&大気媒体の物理定数::地球標準())?;
     let 解像度 = 大気のベイク済み画像の解像度::default();

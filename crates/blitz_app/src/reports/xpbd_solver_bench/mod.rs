@@ -22,7 +22,7 @@ use std::process::ExitCode;
 use blitz_render::xpbd_solver_bench_probe::{XPBD計測の条件, xpbdの並列方式をgpuで走らせて読み戻す};
 
 use crate::cli::XPBD並列方式計測の指定;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計測の指定) -> ExitCode {
     match 報告する(指定) {
@@ -34,7 +34,7 @@ pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計
     }
 }
 
-fn 報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動エラー> {
+fn 報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動Error> {
     let シェーダー = crate::embedded_xpbd_shaders::埋め込みxpbdシェーダーを生成する()?;
     let 題材 = fixture::題材を作る(指定)?;
     let 刻み幅 = acceleration_schedule::刻み幅()?;

@@ -12,8 +12,8 @@ use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_render::深度プリパス方式;
 
 use super::{世界の見え方, calc見え方};
-use crate::cli::起動引数エラー;
-use crate::error::起動エラー;
+use crate::cli::起動引数の解析Error;
+use crate::error::起動Error;
 use blitz_render::空中遠近合成の有無;
 
 /// 定数近似のままである世界の文字列。天空の遠方環境を選ぶ2つの世界の裏返しである。
@@ -94,8 +94,8 @@ fn 起動引数の上書きは地形世界のフレームの組み立てを落�
 #[test]
 fn 地形世界の補正と時間再構成を残したまま前提を外す指定は失敗する() {
     let 深度の誤り = calc見え方(&["--scene", "terrain_origin", "--depth-prepass", "none"]);
-    assert!(matches!(深度の誤り, Err(起動エラー::起動引数不正(起動引数エラー::局所可視性補正が深度プリパスを要る))));
+    assert!(matches!(深度の誤り, Err(起動Error::起動引数不正(起動引数の解析Error::局所可視性補正が深度プリパスを要る))));
     let ポスト処理の誤り = calc見え方(&["--scene", "terrain_origin", "--no-post"]);
-    assert!(matches!(ポスト処理の誤り, Err(起動エラー::起動引数不正(起動引数エラー::時間再構成がポスト処理を要る))));
+    assert!(matches!(ポスト処理の誤り, Err(起動Error::起動引数不正(起動引数の解析Error::時間再構成がポスト処理を要る))));
     assert!(calc見え方(&["--scene", "quad", "--depth-prepass", "none", "--no-post"]).is_ok());
 }

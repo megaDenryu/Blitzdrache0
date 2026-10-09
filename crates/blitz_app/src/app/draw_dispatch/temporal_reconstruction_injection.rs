@@ -18,19 +18,19 @@ use blitz_render::{フレーム描画入力, 読み戻し結果};
 
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::reports::temporal_reconstruction;
 use blitz_appearance::カメラ相対フレームの視点;
 use blitz_render::描画結果;
 
 impl アプリ {
     /// 検収の経路の判定が突き合わせを選んだ描画で呼ぶ。どのフレームで行うかは`検収の起動設定`が決める。
-    pub(in crate::app) fn 時間再構成の合成入力を突き合わせる(&mut self, 描画入力: フレーム描画入力<'_>, 視点情報: &カメラ相対フレームの視点) -> Result<描画結果, 起動エラー> {
+    pub(in crate::app) fn 時間再構成の合成入力を突き合わせる(&mut self, 描画入力: フレーム描画入力<'_>, 視点情報: &カメラ相対フレームの視点) -> Result<描画結果, 起動Error> {
         let 射影 = 視点情報.射影の復元();
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる();
         let 寸法 = レンダラー.画面の寸法().map_err(描画側の失敗へ写す)?;
         let 材料 = synthesis::焼く(寸法, 射影);
-        let 合成入力 = 時間再構成の合成入力::生成する(寸法, 材料.今のフレームの色.clone(), 材料.履歴.clone(), 材料.動きベクトル.clone(), 材料.深度.clone()).map_err(|誤り| 起動エラー::from(blitz_render::レンダラーエラー::from(誤り)))?;
+        let 合成入力 = 時間再構成の合成入力::生成する(寸法, 材料.今のフレームの色.clone(), 材料.履歴.clone(), 材料.動きベクトル.clone(), 材料.深度.clone()).map_err(|誤り| 起動Error::from(blitz_render::レンダラーエラー::from(誤り)))?;
         レンダラー.時間再構成の合成入力を注入する(&合成入力)?;
         // 1枚目は履歴を有効にするためだけに描く。読み戻すのは、見送られたフレームを行に残す経路を2枚で揃えるためである。
         if let 読み戻し結果::見送った(理由) = 読み戻す(レンダラー, 描画入力.clone())? {
@@ -46,7 +46,7 @@ impl アプリ {
     }
 }
 
-fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入力: フレーム描画入力<'_>) -> Result<読み戻し結果<blitz_render::HDR読み戻し画像>, 起動エラー> {
+fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入力: フレーム描画入力<'_>) -> Result<読み戻し結果<blitz_render::HDR読み戻し画像>, 起動Error> {
     match レンダラー.一フレーム描画して圧縮前のhdrを読み戻す(描画入力)? {
         読み戻し結果::読み戻した(画像) => Ok(読み戻し結果::読み戻した(画像)),
         読み戻し結果::見送った(理由) => {
@@ -57,6 +57,6 @@ fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入�
 }
 
 /// 合成入力の値域違反を描画側の失敗として運ぶ。寸法も値も描画側が決めた形であり、アプリ層に固有の失敗ではない。
-fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性エラー) -> 起動エラー {
+fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性エラー) -> 起動Error {
     blitz_render::レンダラーエラー::from(誤り).into()
 }

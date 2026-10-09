@@ -4,7 +4,7 @@ use blitz_engine::sky::天空状態の計算Error;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 跨ぎ報告エラー {
+pub(super) enum 跨ぎの報告Error {
     #[error("空ありの既定が空なしを返した")]
     空ありの既定が空なしを返した,
 

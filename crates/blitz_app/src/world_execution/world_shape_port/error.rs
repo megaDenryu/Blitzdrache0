@@ -6,7 +6,7 @@ use blitz_engine::world_shape_query::世界の形への問い合わせエラー;
 use blitz_game::動けた割合エラー;
 
 #[derive(Debug, thiserror::Error)]
-pub(crate) enum 世界の形を尋ねる口の実装エラー {
+pub(crate) enum 世界の形を尋ねる口の実装Error {
     #[error("読込済みチャンクの形状の候補の選別を組めない: {0}")]
     候補の選別を組めない(#[from] 静的世界の候補の選別Error),
     #[error("世界の形への問い合わせが失敗した: {0}")]

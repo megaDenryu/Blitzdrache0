@@ -26,7 +26,7 @@ use super::cloth_reference::布の参照比較;
 use super::cloth_setup::{布プリセット, 掴み写像};
 use super::アプリ;
 use crate::app::進める刻み数;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 use grab_intervention::掴み介入の発行;
 
@@ -66,7 +66,7 @@ impl 布の配線 {
     /// 掴みのカーソルの位置は、その描画の寸法を決めたシーンを描く場所が原点を引いてシーンの中の位置へ写し、シーンの描画寸法で正規化装置座標へ写す。
     pub(in crate::app) fn この描画の入力を作る(
         &mut self, 掴み: Option<提示画像の中のカーソルの位置>, 場所: 寸法を決めたシーンを描く場所, 刻み数: 進める刻み数
-    ) -> Result<Option<布フレーム入力>, 起動エラー> {
+    ) -> Result<Option<布フレーム入力>, 起動Error> {
         let Some(プリセット) = &self.プリセット else {
             return Ok(None);
         };
@@ -101,7 +101,7 @@ impl 布の配線 {
 
 impl アプリ {
     /// 毎描画の布の入力。`アプリ`が持つ入力状態の掴みのカーソルの位置と、その描画の寸法を決めたシーンを描く場所を布の配線へ渡す。
-    pub(super) fn この描画の布入力を作る(&mut self, 刻み数: 進める刻み数, 場所: 寸法を決めたシーンを描く場所) -> Result<Option<布フレーム入力>, 起動エラー> {
+    pub(super) fn この描画の布入力を作る(&mut self, 刻み数: 進める刻み数, 場所: 寸法を決めたシーンを描く場所) -> Result<Option<布フレーム入力>, 起動Error> {
         self.布の配線.この描画の入力を作る(self.入力状態.掴み操作(), 場所, 刻み数)
     }
 }

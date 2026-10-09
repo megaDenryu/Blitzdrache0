@@ -12,7 +12,7 @@ use blitz_render::布フレーム入力;
 use super::super::draw_dispatch::フレーム材料;
 use super::super::アプリ;
 use super::draw_input::描画入力が借りる受け皿;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の手順;
 
@@ -24,7 +24,7 @@ impl アプリ {
         見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順,
         布入力: Option<布フレーム入力>,
         ui描画: Option<UI描画データ>,
-    ) -> Result<(), 起動エラー> {
+    ) -> Result<(), 起動Error> {
         let 段選択受け皿 = self.資源の配線.地形詳細段選択を預かる();
         let mut 束の受け皿 = self.描画束の台帳.受け皿を預ける();
         let 動く個体の受け皿 = self.世界実行.動く個体の大域の位置と向きの指定一覧を預ける();

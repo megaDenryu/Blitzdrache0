@@ -9,7 +9,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(crate) enum 起動引数エラー {
+pub(crate) enum 起動引数の解析Error {
     #[error("--frames引数が不正だった: {0}")]
     フレーム数不正(String),
     #[error("--shader-source引数が不正だった: {0}")]

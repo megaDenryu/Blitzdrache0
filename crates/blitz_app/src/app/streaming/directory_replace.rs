@@ -5,11 +5,11 @@ use blitz_render::描画束ID;
 
 use super::{bundle_sync::束idを作る, ストリーミング配線};
 use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl ストリーミング配線 {
     /// 旧世界がレンダラーへ渡した描画束のID一覧。調停も台帳も書き換えない。
-    pub(in crate::app) fn 旧世界の束一覧を集める(&self) -> Result<Vec<描画束ID>, 起動エラー> {
+    pub(in crate::app) fn 旧世界の束一覧を集める(&self) -> Result<Vec<描画束ID>, 起動Error> {
         let mut 座標一覧 = Vec::new();
         self.調停.gpu資源を持つ座標を集める(&mut 座標一覧);
         座標一覧.into_iter().map(束idを作る).collect()

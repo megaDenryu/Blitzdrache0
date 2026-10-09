@@ -64,7 +64,7 @@ impl アプリ {
         }
         let 注入 = self.検収の起動設定.読み戻し検収().遠方環境の検収条件.map(|条件| 条件.レンダラーへ注入する(表示.レンダラーを借りる()));
         if let Some(Err(誤り)) = 注入 {
-            self.起動時エラー = Some(crate::error::起動エラー::from(誤り));
+            self.起動時エラー = Some(crate::error::起動Error::from(誤り));
             event_loop.exit();
             return;
         }

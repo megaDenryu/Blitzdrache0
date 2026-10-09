@@ -10,7 +10,7 @@ use blitz_render::可視個体選択;
 use super::registry::群可視材料台帳;
 use super::settings::選別のつまみ;
 use super::tray::可視選択受け皿;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 pub(super) struct 選択の条件<'a> {
     pub(super) 視錐台: 視錐台,
@@ -22,7 +22,7 @@ pub(super) struct 選択の条件<'a> {
     pub(super) 受け皿: &'a mut 可視選択受け皿,
 }
 
-pub(super) fn 一フレーム分を選ぶ(条件: &mut 選択の条件<'_>) -> Result<可視判定計数, 起動エラー> {
+pub(super) fn 一フレーム分を選ぶ(条件: &mut 選択の条件<'_>) -> Result<可視判定計数, 起動Error> {
     let mut 計数 = 可視判定計数::default();
     for (束id, 登録) in 条件.台帳.走査する() {
         // 基準原点をカメラ相対へ狭める境界はレンダラーの描画対象と同じであり、失敗する条件も同じである。

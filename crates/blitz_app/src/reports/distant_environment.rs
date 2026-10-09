@@ -20,7 +20,7 @@ use blitz_engine::sky::空の描画設定;
 use blitz_render::atmosphere::{
     スカイビュー表, スカイビュー観測条件, 多重散乱表, 大気のベイク済み画像の解像度, 天空放射輝度の尺度, 天空放射輝度供給, 天頂余弦, 透過率表, 遠方環境の解像度
 };
-use report_error::遠方環境報告エラー;
+use report_error::遠方環境の報告Error;
 use std::process::ExitCode;
 
 /// 検査に使う太陽の天頂余弦。60度の高度に相当し、全面に散乱の寄与がある条件である。
@@ -37,7 +37,7 @@ pub(crate) fn 遠方環境表を出す() -> ExitCode {
     }
 }
 
-fn 報告する() -> Result<(), 遠方環境報告エラー> {
+fn 報告する() -> Result<(), 遠方環境の報告Error> {
     let 媒体 = blitz_appearance::大気散乱媒体へ写す(&大気媒体の物理定数::地球標準())?;
     let 大気の解像度 = 大気のベイク済み画像の解像度::default();
     let 立方体の解像度 = 遠方環境の解像度::default();

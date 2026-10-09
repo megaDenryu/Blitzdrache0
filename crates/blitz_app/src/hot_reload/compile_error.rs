@@ -4,7 +4,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(crate) enum シェーダー再コンパイルエラー {
+pub(crate) enum シェーダーの再コンパイルError {
     #[error("slangcが見つからない。VULKAN_SDK環境変数かPATHを確認すること")]
     スランガーが見つからない,
 

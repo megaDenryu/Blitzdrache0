@@ -9,7 +9,7 @@ use blitz_render::frame_input::プリミティブ発行受け皿;
 
 use super::束ごとの台帳の対;
 use crate::app::visibility::可視選択受け皿;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 /// 台帳から出ている2つの受け皿。別々に預けられないよう1つの値で持つ。
 pub(in crate::app) struct 預けた受け皿 {
@@ -42,7 +42,7 @@ impl 束ごとの台帳の対 {
 
     /// 預けた受け皿へ、今の台帳の全束のプリミティブ描画項目を詰め直す。束の出入りがフレームの合間に起こるため、フレームごとに詰め直す。
     /// 台帳が返す描画入力エラーは、起動全体の失敗型の`描画入力不正`へ写す。
-    pub(in crate::app) fn 預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn 預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動Error> {
         self.プリミティブ描画項目.発行受け皿へ詰め直す(&mut 受け皿.プリミティブ発行)?;
         Ok(())
     }

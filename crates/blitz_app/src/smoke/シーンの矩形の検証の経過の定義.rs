@@ -6,7 +6,7 @@ use blitz_render::{HDR読み戻し画像, シーンを描く矩形, 読み戻し
 
 use super::pixel_judgment::シーンの矩形の画素の判定::{self, 判定失敗のエラーを作る, 矩形つきの提示画像};
 use super::{シーンの矩形の判定, シーンの矩形の計画};
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 pub(crate) struct シーンの矩形の検証の経過 {
     基準の圧縮前のhdr: Option<HDR読み戻し画像>,               // 基準の矩形で描いた圧縮前のHDR。据える前は`None`
@@ -23,22 +23,22 @@ impl シーンの矩形の検証の経過 {
         }
     }
 
-    pub(crate) fn 基準の圧縮前のhdrを据える(&mut self, 画像: HDR読み戻し画像) {
+    pub(crate) fn set基準の圧縮前のhdr(&mut self, 画像: HDR読み戻し画像) {
         self.基準の圧縮前のhdr = Some(画像);
     }
 
     /// 基準の矩形が読み戻した提示画像からはみ出すなら、据えずに判定の失敗を返す。
-    pub(crate) fn 基準の提示画像を据える(&mut self, 画像: 読み戻し画像, 基準の矩形: シーンを描く矩形) -> Result<(), 起動エラー> {
+    pub(crate) fn try_set基準の提示画像(&mut self, 画像: 読み戻し画像, 基準の矩形: シーンを描く矩形) -> Result<(), 起動Error> {
         self.基準の提示画像 = Some(矩形つきの提示画像::try_new(画像, 基準の矩形)?);
         Ok(())
     }
 
-    pub(crate) fn 原点を動かした圧縮前のhdrを比べる(&self, 今: &HDR読み戻し画像) -> Result<(), 起動エラー> {
+    pub(crate) fn 原点を動かした圧縮前のhdrを比べる(&self, 今: &HDR読み戻し画像) -> Result<(), 起動Error> {
         let 基準 = self.基準の圧縮前のhdr.as_ref().ok_or_else(|| 基準が未保存のエラーを作る("圧縮前のHDR"))?;
         シーンの矩形の画素の判定::圧縮前のhdrがビットまで一致するかを判定する(基準, 今)
     }
 
-    pub(crate) fn 原点を動かした提示画像を比べる(&self, 今: 読み戻し画像, 今の矩形: シーンを描く矩形) -> Result<(), 起動エラー> {
+    pub(crate) fn 原点を動かした提示画像を比べる(&self, 今: 読み戻し画像, 今の矩形: シーンを描く矩形) -> Result<(), 起動Error> {
         let 基準 = self.基準の提示画像.as_ref().ok_or_else(|| 基準が未保存のエラーを作る("提示画像"))?;
         シーンの矩形の画素の判定::矩形の中が一致し外が黒いかを判定する(基準, &矩形つきの提示画像::try_new(今, 今の矩形)?)
     }
@@ -49,7 +49,7 @@ impl シーンの矩形の検証の経過 {
     }
 
     /// 計画の表の判定がすべて、表の順に1回ずつ合格したか。
-    pub(crate) fn check計画の判定がすべて合格した(&self) -> Result<(), 起動エラー> {
+    pub(crate) fn check計画の判定がすべて合格した(&self) -> Result<(), 起動Error> {
         let 計画の判定: Vec<シーンの矩形の判定> = シーンの矩形の計画::計画の表の判定の並び().collect();
         if self.合格した判定 != 計画の判定 {
             return Err(判定失敗のエラーを作る(format!(
@@ -61,6 +61,6 @@ impl シーンの矩形の検証の経過 {
     }
 }
 
-fn 基準が未保存のエラーを作る(基準の種類: &str) -> 起動エラー {
+fn 基準が未保存のエラーを作る(基準の種類: &str) -> 起動Error {
     判定失敗のエラーを作る(format!("比べる判定より前に基準の{基準の種類}が保存されていない"))
 }

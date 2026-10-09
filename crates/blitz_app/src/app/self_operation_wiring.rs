@@ -19,7 +19,7 @@ use blitz_engine::カメラ;
 
 use super::time_step::描画機会の番号;
 use crate::cli::起動設定;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
 use lod_probe::個体詳細段探査;
 
@@ -62,7 +62,7 @@ impl 自己操作の配線 {
     /// 決めた自己操作のうちウィンドウを動かすもの(寸法の変更・最小化・復帰)を適用する。
     pub(in crate::app) fn ウィンドウへ適用する(&self, window: &Window, アクション: スモークアクション) {
         if let Some(実行) = &self.スモーク実行 {
-            実行.ウィンドウへ自己操作を適用する(window, アクション);
+            実行.applyウィンドウへの自己操作(window, アクション);
         }
     }
 
@@ -74,7 +74,7 @@ impl 自己操作の配線 {
     }
 
     /// 決めた自己操作のうちシェーダーまたはアセットの書き換えを適用する。
-    pub(in crate::app) fn apply書き換え(&self, アクション: スモークアクション) -> Result<(), 起動エラー> {
-        self.スモーク実行.as_ref().map_or(Ok(()), |実行| 実行.書き換えを適用する(アクション))
+    pub(in crate::app) fn apply書き換え(&self, アクション: スモークアクション) -> Result<(), 起動Error> {
+        self.スモーク実行.as_ref().map_or(Ok(()), |実行| 実行.apply書き換え(アクション))
     }
 }

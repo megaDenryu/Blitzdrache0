@@ -65,7 +65,7 @@ impl アプリ {
         受け皿: 描画入力が借りる受け皿<'a>,
         布: Option<布フレーム入力>,
         ui描画: Option<UI描画データ>,
-    ) -> Result<blitz_render::フレーム描画入力<'a>, crate::error::起動エラー> {
+    ) -> Result<blitz_render::フレーム描画入力<'a>, crate::error::起動Error> {
         let 視点情報 = 見え方の手順.視点();
         let カメラ大域原点 = 視点情報.カメラ大域位置();
         if 描画機会の番号.最初の描画機会か() && self.描画対象の並べ方.件数().is_some() {

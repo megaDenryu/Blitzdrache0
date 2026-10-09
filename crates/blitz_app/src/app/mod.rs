@@ -35,7 +35,7 @@ mod view_wiring;
 mod visibility;
 mod window_setup;
 use crate::cli::{描画対象の並べ方, 起動モード};
-use crate::{error::起動エラー, input::入力状態};
+use crate::{error::起動Error, input::入力状態};
 use blitz_render::クリアカラー;
 use cloth_wiring::布の配線;
 use draw_bundle_ledger::描画束の台帳;
@@ -86,5 +86,5 @@ pub(crate) struct アプリ {
     資源の配線: 資源の配線,     // 外から来た新しいデータを描画へ載せる2つ(ホットリローダー・ストリーミング)
     描画束の台帳: 描画束の台帳, // 束の登録と解除で一体に動く4つ(可視材料・プリミティブ描画項目・常駐束・地表の層のタイル)
     自己操作: 自己操作の配線,
-    起動時エラー: Option<起動エラー>,
+    起動時エラー: Option<起動Error>,
 }

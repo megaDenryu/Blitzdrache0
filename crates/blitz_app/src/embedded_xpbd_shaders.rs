@@ -3,10 +3,10 @@
 use blitz_render::xpbd_solver_bench_probe::XPBDシェーダー一式;
 use blitz_shader_spirv::xpbdの並列方式の計測;
 
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use blitz_display::埋め込みシェーダーの組み立ての定義;
 
-pub(crate) fn 埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー一式, 起動エラー> {
+pub(crate) fn 埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー一式, 起動Error> {
     Ok(XPBDシェーダー一式 {
         積分: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::積分SPIRV)?,
         乗数零化: 埋め込みシェーダーの組み立ての定義::コンピュートシェーダーを生成する(&xpbdの並列方式の計測::乗数零化SPIRV)?,

@@ -5,7 +5,7 @@ use blitz_math::座標変換エラー;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 代表板の照合エラー {
+pub(super) enum 代表板の照合Error {
     #[error("板の中心をカメラ相対へ写せなかった: {0}")]
     カメラ相対へ写せない(#[from] 座標変換エラー),
 

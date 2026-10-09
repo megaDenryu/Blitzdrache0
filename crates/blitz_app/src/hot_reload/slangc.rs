@@ -8,7 +8,7 @@ use std::process::Command;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::compile_error::シェーダー再コンパイルエラー;
+use super::compile_error::シェーダーの再コンパイルError;
 
 /// Vulkan SDK のディレクトリを教える環境変数の名前。
 const 開発キットを教える環境変数: &str = "VULKAN_SDK";
@@ -40,7 +40,7 @@ impl スランガー位置 {
     }
 }
 
-pub(super) fn スランガーの実行位置を発見する() -> Result<スランガー位置, シェーダー再コンパイルエラー> {
+pub(super) fn スランガーの実行位置を発見する() -> Result<スランガー位置, シェーダーの再コンパイルError> {
     if let Ok(開発キット) = 絶対ディレクトリパス::try_from環境変数(開発キットを教える環境変数) {
         let 候補 = Vulkanの開発キットのパス::ルートから組み立てる(開発キット).実行ファイル().スラングのコンパイラ().clone();
         if 候補.在るか() {
@@ -53,5 +53,5 @@ pub(super) fn スランガーの実行位置を発見する() -> Result<スラ�
         return Ok(スランガー位置::パス経由);
     }
 
-    Err(シェーダー再コンパイルエラー::スランガーが見つからない)
+    Err(シェーダーの再コンパイルError::スランガーが見つからない)
 }

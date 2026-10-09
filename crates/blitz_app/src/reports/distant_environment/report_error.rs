@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 遠方環境報告エラー {
+pub(super) enum 遠方環境の報告Error {
     #[error("GPUでの遠方環境生成に失敗した: {0}")]
     GPU生成失敗(#[from] blitz_render::レンダラーエラー),
     #[error("CPU正本の大気計算に失敗した: {0}")]

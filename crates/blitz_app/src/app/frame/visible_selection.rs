@@ -8,10 +8,10 @@
 
 use super::super::アプリ;
 use super::フレーム視点;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl アプリ {
-    pub(super) fn この描画の可視個体を選別する(&mut self, 視点情報: &フレーム視点) -> Result<(), 起動エラー> {
+    pub(super) fn この描画の可視個体を選別する(&mut self, 視点情報: &フレーム視点) -> Result<(), 起動Error> {
         let 開始 = self.検収の観測.選別の時間を測るか().then(std::time::Instant::now);
         let 結果 = self.描画束の台帳.この描画の可視個体を選別する(
             視点情報.カメラ相対フレームの視点.ビュー射影の組().ずらし無し(),

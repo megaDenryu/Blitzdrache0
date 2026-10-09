@@ -7,7 +7,7 @@
 use blitz_render::レンダラー;
 
 use super::描画束の台帳;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材, 描画入力の変換Error, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
 
 impl 描画束の台帳 {
@@ -15,7 +15,7 @@ impl 描画束の台帳 {
     /// タイルを同じ呼び出しで据えるのは、以後の束の変換がこの世代のタイルを参照するためである。
     pub(in crate::app) fn 起動時に登録する(
         &mut self, レンダラー: &mut レンダラー, 登録一式: 可視材料とプリミティブ描画項目の登録, 遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>, 地表の層のタイル: 地表の層ごとのタイル素材
-    ) -> Result<(), 起動エラー> {
+    ) -> Result<(), 起動Error> {
         self.地表の層のタイル = 地表の層のタイル;
         self.永続束.起動時に登録する(レンダラー, &mut self.束ごとの台帳, 登録一式, 遠景)
     }

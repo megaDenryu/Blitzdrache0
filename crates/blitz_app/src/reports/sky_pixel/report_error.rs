@@ -5,7 +5,7 @@ use blitz_render::atmosphere::大気数学Error;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 空代表画素の照合エラー {
+pub(super) enum 空代表画素の照合Error {
     #[error("期待値を求める大気の計算が成立しなかった: {0}")]
     大気の計算が成立しない(#[from] 大気数学Error),
 

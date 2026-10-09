@@ -13,7 +13,7 @@ use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
 
 use crate::app::visibility::{可視判定配線, 選別のつまみ};
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use blitz_scene_conversion::{プリミティブ描画項目台帳, 可視材料とプリミティブ描画項目の登録};
 
 pub(crate) use 描画束の終了時の観測の定義::描画束の終了時の観測;
@@ -55,7 +55,7 @@ impl 束ごとの台帳の対 {
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。
     pub(in crate::app) fn この描画の可視個体を選別する(
         &mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域位置: 大域ワールド位置
-    ) -> Result<(), 起動エラー> {
+    ) -> Result<(), 起動Error> {
         self.可視判定.判定する(ビュー射影, ライティング, カメラ大域位置)
     }
 }

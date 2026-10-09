@@ -4,13 +4,13 @@
 
 use super::screen_installation::画面の据え付け;
 use super::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::overlay_ui::{画面へ重ねる内容, 開発パネルの表示内容};
 use crate::world_execution::contract::描画供給;
 
 impl アプリ {
     /// 重ねるものが1つも無いフレームは`None`(UIの側がeguiを実行せずに答える)。
-    pub(super) fn ui描画データを組み立てる(&mut self, 描画供給: 描画供給) -> Result<Option<blitz_render::UI描画データ>, 起動エラー> {
+    pub(super) fn ui描画データを組み立てる(&mut self, 描画供給: 描画供給) -> Result<Option<blitz_render::UI描画データ>, 起動Error> {
         let 据え付け = 画面の据え付け::描画の最中に借りる(&mut self.据え付け);
         let 開発パネル = 据え付け.開発パネルの統計を採る().map(|統計| 開発パネルの表示内容 {
             統計,

@@ -17,7 +17,7 @@ const 小さい寸法の幅: u32 = 480;
 const 小さい寸法の高さ: u32 = 360;
 
 impl スモーク実行 {
-    pub(crate) fn ウィンドウへ自己操作を適用する(&self, window: &Window, アクション: スモークアクション) {
+    pub(crate) fn applyウィンドウへの自己操作(&self, window: &Window, アクション: スモークアクション) {
         let Some(操作) = アクション.求めるウィンドウ操作() else {
             return;
         };

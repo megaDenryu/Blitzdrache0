@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 派生表現報告エラー {
+pub(super) enum 派生表現の報告Error {
     #[error("GPUでの派生表現の生成に失敗した: {0}")]
     GPU生成失敗(#[from] blitz_render::レンダラーエラー),
     #[error("CPU正本の派生表現の計算に失敗した: {0}")]

@@ -3,7 +3,7 @@
 
 use blitz_render::xpbd_solver_bench_probe::XPBD並列方式;
 
-use super::xpbd_solver_bench_request::{XPBD計測のグラフの種別, 計測の要求を見分ける};
+use super::xpbd_solver_bench_request::{XPBD計測のグラフKind, 計測の要求を見分ける};
 
 fn 語一覧(語: &[&str]) -> Vec<String> {
     語.iter().map(|語| (*語).to_string()).collect()
@@ -21,7 +21,7 @@ fn 方式とグラフを読み数は既定を持つ() {
         その他 => panic!("読めるはず: {その他:?}"),
     };
     assert_eq!(指定.方式, XPBD並列方式::グラフ彩色);
-    assert_eq!(指定.グラフ, XPBD計測のグラフの種別::不規則);
+    assert_eq!(指定.グラフ, XPBD計測のグラフKind::不規則);
     assert_eq!((指定.反復回数, 指定.刻み数, 指定.点の数, 指定.比較の刻み数), (4, 240, 1024, 10));
 }
 

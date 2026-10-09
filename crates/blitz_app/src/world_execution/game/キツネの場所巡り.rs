@@ -32,7 +32,7 @@ use super::この刻みで規則が行うこと;
 use super::操作の台本;
 use crate::cli::ゲーム操作の出どころ;
 use crate::input::ゲーム操作の適用の方式;
-use crate::world_execution::contract::{世界の形を尋ねる口の実装エラー, 刻み入力, 読込済みチャンクの形の出どころ};
+use crate::world_execution::contract::{世界の形を尋ねる口の実装Error, 刻み入力, 読込済みチャンクの形の出どころ};
 use crate::world_execution::world_shape_port::エンジンの問い合わせを包んだ世界の形を尋ねる口;
 use crate::world_execution::観測の記録::移動の観測の記録;
 
@@ -69,7 +69,7 @@ impl キツネの場所巡りの配線 {
         高さ場の読み口: &高さ場の読み口,
         出どころ: 読込済みチャンクの形の出どころ<'_>,
         移動の記録: &mut 移動の観測の記録,
-    ) -> Result<(), 世界の形を尋ねる口の実装エラー> {
+    ) -> Result<(), 世界の形を尋ねる口の実装Error> {
         let mut 口 = エンジンの問い合わせを包んだ世界の形を尋ねる口::組む(高さ場の読み口, 出どころ)?;
         let 結果 = self.状態.プレイヤーを胴体の移動の命令の組で動かした状態を返す(&移動の入力.操作, &self.胴体の移動, 移動の入力.状態遷移パラメータ, &mut 口);
         drop(口);

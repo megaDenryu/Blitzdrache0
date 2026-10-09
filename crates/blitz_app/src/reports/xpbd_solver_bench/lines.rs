@@ -7,7 +7,7 @@ use blitz_sim::constraint_graph::拘束グラフの参照計算;
 
 use super::comparison::突き合わせの結果;
 use super::fixture::計測の題材;
-use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフの種別};
+use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 
 pub(super) fn 題材を出す(指定: &XPBD並列方式計測の指定, 題材: &計測の題材) {
     println!(
@@ -76,10 +76,10 @@ fn 方式の報告の語を選ぶ(方式: XPBD並列方式) -> &'static str {
     }
 }
 
-fn グラフの報告の語を選ぶ(グラフ: XPBD計測のグラフの種別) -> &'static str {
+fn グラフの報告の語を選ぶ(グラフ: XPBD計測のグラフKind) -> &'static str {
     match グラフ {
-        XPBD計測のグラフの種別::規則格子 => "grid",
-        XPBD計測のグラフの種別::不規則 => "irregular",
+        XPBD計測のグラフKind::規則格子 => "grid",
+        XPBD計測のグラフKind::不規則 => "irregular",
     }
 }
 

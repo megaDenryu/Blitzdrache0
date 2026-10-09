@@ -19,7 +19,7 @@ use blitz_render::ライティング入力;
 
 use super::persistent_bundles::永続束の状態;
 use super::visibility::選別のつまみ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 
 pub(in crate::app) use 描画束の出し入れの定義::描画束の出し入れ;
@@ -54,7 +54,7 @@ impl 描画束の台帳 {
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。
     pub(in crate::app) fn この描画の可視個体を選別する(
         &mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域位置: 大域ワールド位置
-    ) -> Result<(), 起動エラー> {
+    ) -> Result<(), 起動Error> {
         self.束ごとの台帳.この描画の可視個体を選別する(ビュー射影, ライティング, カメラ大域位置)
     }
 
@@ -67,7 +67,7 @@ impl 描画束の台帳 {
     }
 
     /// 預けた受け皿へ、今の台帳の全束のプリミティブ描画項目を詰め直す。
-    pub(in crate::app) fn 預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn 預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動Error> {
         self.束ごとの台帳.預けた受け皿へ詰め直す(受け皿)
     }
 

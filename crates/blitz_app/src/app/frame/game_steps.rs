@@ -19,13 +19,13 @@ use std::time::Instant;
 
 use super::super::time_step::{時間進行配線, 進める刻み数};
 use super::super::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::input::刻みごとの操作入力;
 use crate::world_execution::contract::{刻み入力, 刻み結果, 読込済みチャンクの形の出どころ};
 use crate::world_execution::世界実行;
 
 impl アプリ {
-    pub(in crate::app) fn この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動エラー> {
+    pub(in crate::app) fn この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動Error> {
         let 刻みごとの操作入力 = self.世界実行.この描画で進める刻みへ配る操作入力を確定する(&mut self.入力状態, 刻み数, self.視点.ヨー());
         let 出どころ = self.資源の配線.読込済みチャンクの形の出どころを組む();
         刻み数ぶんの固定刻みを回す(&mut self.世界実行, &mut self.時間進行, 刻みごとの操作入力, 出どころ, 刻み数)
@@ -41,7 +41,7 @@ pub(super) fn 刻み数ぶんの固定刻みを回す(
     刻みごとの操作入力: Option<刻みごとの操作入力>,
     出どころ: 読込済みチャンクの形の出どころ<'_>,
     刻み数: 進める刻み数,
-) -> Result<刻み結果, 起動エラー> {
+) -> Result<刻み結果, 起動Error> {
     let 一刻みの秒 = 時間進行.基本刻み();
     let mut 刻みごとの操作入力 = 刻みごとの操作入力;
     for _ in 0..刻み数.本数() {

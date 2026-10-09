@@ -8,15 +8,15 @@ use crate::app::screen_installation::画面の据え付け;
 use crate::app::streaming::ストリーミング進行の材料;
 use crate::app::time_step::描画機会の番号;
 use crate::app::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl 資源の配線 {
-    pub(super) fn ストリーミングを進める(&mut self, 材料: ストリーミング進行の材料<'_>) -> Result<(), 起動エラー> {
+    pub(super) fn ストリーミングを進める(&mut self, 材料: ストリーミング進行の材料<'_>) -> Result<(), 起動Error> {
         let Some(配線) = self.ストリーミング.配線mut() else {
             return Ok(());
         };
         let Some(カタログ) = self.ホットリローダー.カタログを参照する() else {
-            return Err(起動エラー::ストリーミングカタログ未構築);
+            return Err(起動Error::ストリーミングカタログ未構築);
         };
         配線.この描画のストリーミングを進める(カタログ, 材料)
     }
@@ -27,7 +27,7 @@ impl アプリ {
     ///
     /// 必要集合の中心は刻み境界の確定位置で決める。常駐するチャンクの集合はゲームが読む高さ場を決めるため、
     /// 混ぜた位置をここへ通すと、描画のためだけに作った値が次のゲーム更新の入力へ回り込む。
-    pub(in crate::app) fn ストリーミングを進める(&mut self, 描画機会の番号: 描画機会の番号) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn ストリーミングを進める(&mut self, 描画機会の番号: 描画機会の番号) -> Result<(), 起動Error> {
         let 材料 = ストリーミング進行の材料 {
             レンダラー: 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる(),
             描画束の台帳: &mut self.描画束の台帳,

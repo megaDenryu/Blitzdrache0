@@ -6,7 +6,7 @@
 use blitz_render::distant_environment::derived::{反射率積分表の解像度, 拡散照度の解像度, 遠方環境の内容, 鏡面畳込みの解像度};
 use blitz_render::distant_environment::derived_probe::{派生表現の焼き上げ条件, 派生表現の読み戻し, 派生表現をgpuで焼いて読み戻す};
 
-use super::report_error::派生表現報告エラー;
+use super::report_error::派生表現の報告Error;
 
 // 検査に使う3つの解像度。既定値をそのまま採るのは、本番が焼くのと同じ寸法で判定するためである。
 #[derive(Clone, Copy)]
@@ -26,7 +26,7 @@ impl 検査する解像度 {
     }
 }
 
-pub(super) fn 焼く(環境: &遠方環境の内容, 解像度: 検査する解像度) -> Result<派生表現の読み戻し, 派生表現報告エラー> {
+pub(super) fn 焼く(環境: &遠方環境の内容, 解像度: 検査する解像度) -> Result<派生表現の読み戻し, 派生表現の報告Error> {
     let シェーダー = blitz_display::埋め込みシェーダーの組み立ての定義::埋め込み派生表現シェーダーを生成する()?;
     Ok(派生表現をgpuで焼いて読み戻す(派生表現の焼き上げ条件 {
         遠方環境: 環境,

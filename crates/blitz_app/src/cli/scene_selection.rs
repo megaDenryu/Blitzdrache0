@@ -14,22 +14,22 @@ mod world_kind;
 
 pub(crate) use rewrite_pair::差し替える生成物の対;
 pub(crate) use scene_name::{地形の夜灯り世界のシーン名, 石の小屋の屋内の小物世界のシーン名};
-pub(crate) use world_kind::{世界の種別, 地形世界の種別, 小物世界の種別, 植生の検収世界の種別};
+pub(crate) use world_kind::{世界Kind, 地形世界Kind, 小物世界Kind, 植生の検収世界Kind};
 
 use blitz_engine::アセットID;
 
-use super::起動引数エラー;
+use super::起動引数の解析Error;
 
 /// 起動時に読むシーン。安定idは実行時アセットの論理名そのものであり、どの世界かの判別は種別が持つ。
 pub(crate) struct 起動時シーン {
     安定id: アセットID,
-    種別: 世界の種別,
+    種別: 世界Kind,
 }
 
 impl 起動時シーン {
     /// `--scene`の文字列から起動時シーンを解く。空の文字列は安定idになれないため、ここで型付きの失敗になる。
-    pub(crate) fn 文字列から解析する(文字列: &str) -> Result<Self, 起動引数エラー> {
-        let 安定id = アセットID::try_new(文字列).map_err(|誤り| 起動引数エラー::シーン名不正(誤り.to_string()))?;
+    pub(crate) fn 文字列から解析する(文字列: &str) -> Result<Self, 起動引数の解析Error> {
+        let 安定id = アセットID::try_new(文字列).map_err(|誤り| 起動引数の解析Error::シーン名不正(誤り.to_string()))?;
         Ok(Self {
             安定id,
             種別: parse::文字列から世界の種別を見分ける(文字列),
@@ -45,7 +45,7 @@ impl 起動時シーン {
         &self.安定id
     }
 
-    pub(crate) fn 種別(&self) -> 世界の種別 {
+    pub(crate) fn 種別(&self) -> 世界Kind {
         self.種別
     }
 

@@ -7,14 +7,14 @@ mod 時間進行の構成値の組み立て;
 
 use super::{streaming, アプリ};
 use crate::cli::起動設定;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::hot_reload::ホットリローダー;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
 use blitz_render::クリアカラー;
 
 impl アプリ {
     /// チャンク目録の読込と読込ワーカーの起動を伴い失敗しうるため、結果を返す。
-    pub(crate) fn try_new(起動設定: 起動設定, クリア色: クリアカラー) -> Result<Self, 起動エラー> {
+    pub(crate) fn try_new(起動設定: 起動設定, クリア色: クリアカラー) -> Result<Self, 起動Error> {
         let 天空 = super::time_of_day::天空配線::起動設定から作る(&起動設定)?;
         let レンダラーの生成条件 = 天空.calcレンダラーの生成条件(&起動設定);
         let 視点 = super::view_wiring::視点の配線::起動設定から作る(&起動設定, 天空.時間再構成方式());

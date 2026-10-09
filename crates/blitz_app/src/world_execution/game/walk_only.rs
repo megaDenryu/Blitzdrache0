@@ -16,7 +16,7 @@ use blitz_math::大域ワールド位置;
 
 use super::tick_decision::この刻みの移動の入力;
 use super::キツネの場所巡り::読込時の向き::キツネが読込時に向いている方位角;
-use crate::world_execution::contract::{世界の形を尋ねる口の実装エラー, 読込済みチャンクの形の出どころ};
+use crate::world_execution::contract::{世界の形を尋ねる口の実装Error, 読込済みチャンクの形の出どころ};
 use crate::world_execution::world_shape_port::エンジンの問い合わせを包んだ世界の形を尋ねる口;
 use crate::world_execution::観測の記録::移動の観測の記録;
 
@@ -40,7 +40,7 @@ impl 歩くだけの配線 {
         高さ場の読み口: &高さ場の読み口,
         出どころ: 読込済みチャンクの形の出どころ<'_>,
         移動の記録: &mut 移動の観測の記録,
-    ) -> Result<(), 世界の形を尋ねる口の実装エラー> {
+    ) -> Result<(), 世界の形を尋ねる口の実装Error> {
         let mut 口 = エンジンの問い合わせを包んだ世界の形を尋ねる口::組む(高さ場の読み口, 出どころ)?;
         let 結果 = self.状態.プレイヤーを胴体の移動の命令の組で動かした状態を返す(&移動の入力.操作, &self.胴体の移動, 移動の入力.状態遷移パラメータ, &mut 口);
         drop(口);

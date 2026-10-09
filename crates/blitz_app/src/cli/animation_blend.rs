@@ -11,7 +11,7 @@ use thiserror::Error;
 
 /// ブレンド係数が受け取れない値だったこと。
 #[derive(Debug, Error)]
-pub(crate) enum ブレンド係数エラー {
+pub(crate) enum ブレンド係数の生成Error {
     #[error("0から1の範囲でない: {実測}")]
     範囲の外 { 実測: f32 },
 }
@@ -25,9 +25,9 @@ const スライダーの下限: f32 = 0.0;
 const スライダーの上限: f32 = 1.0;
 
 impl アニメーションのブレンド係数 {
-    pub(crate) fn try_new(値: f32) -> Result<Self, ブレンド係数エラー> {
+    pub(crate) fn try_new(値: f32) -> Result<Self, ブレンド係数の生成Error> {
         if !(スライダーの下限..=スライダーの上限).contains(&値) {
-            return Err(ブレンド係数エラー::範囲の外 { 実測: 値 });
+            return Err(ブレンド係数の生成Error::範囲の外 { 実測: 値 });
         }
         Ok(Self(値))
     }

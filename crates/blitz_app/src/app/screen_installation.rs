@@ -8,7 +8,7 @@ use winit::event::WindowEvent;
 
 use blitz_render::UI描画データ;
 
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::overlay_ui::stats::開発UI統計;
 use crate::overlay_ui::{画面へ重ねるUI, 画面へ重ねる内容, 表示設定};
 use blitz_display::表示の据え付けの定義::{再描画の要求, 表示の据え付け};
@@ -77,7 +77,7 @@ impl 画面の据え付け {
 
     // このフレームのUI描画データを組み、画面が返した操作を表示設定へ適用する。重ねるものが無いフレームは表示の据え付けを呼ばず、winitの入力を取り出さず、eguiを1度も実行しない(判断34)。
     // 描画が失敗しても操作を先に適用するのは、スライダーの最終値が反映される時機を保つためである。
-    pub(in crate::app) fn ui描画データを作る(&mut self, mut 内容: 画面へ重ねる内容, 表示設定: &mut 表示設定) -> Result<Option<UI描画データ>, 起動エラー> {
+    pub(in crate::app) fn ui描画データを作る(&mut self, mut 内容: 画面へ重ねる内容, 表示設定: &mut 表示設定) -> Result<Option<UI描画データ>, 起動Error> {
         if 内容.重ねるものが無いか() {
             return Ok(None);
         }

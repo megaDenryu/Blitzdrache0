@@ -11,12 +11,12 @@ use blitz_render::{フレーム描画入力, 読み戻し結果};
 
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::reports::motion_vector;
 use blitz_render::描画結果;
 
 impl アプリ {
-    pub(in crate::app) fn 動きベクトルを報告する(&mut self, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動エラー> {
+    pub(in crate::app) fn 動きベクトルを報告する(&mut self, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動Error> {
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる();
         match レンダラー.一フレーム描画して動きベクトルを読み戻す(描画入力)? {
             読み戻し結果::読み戻した(画像) => {

@@ -6,7 +6,7 @@
 
 use super::{起動モード, 起動要求};
 
-fn 解析する(値: &str) -> Result<起動要求, crate::error::起動エラー> {
+fn 解析する(値: &str) -> Result<起動要求, crate::error::起動Error> {
     let 引数: Vec<String> = vec!["--ibl-step-scan".to_string(), 値.to_string(), "--dump-hdr-frame".to_string(), "target/ibl_step/shot".to_string()];
     super::引数を解析する(&引数)
 }

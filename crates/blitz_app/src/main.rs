@@ -27,7 +27,7 @@ use blitz_render::クリアカラー;
 use winit::event_loop::{ControlFlow, EventLoop};
 
 use app::アプリ;
-use error::起動エラー;
+use error::起動Error;
 
 fn main() -> ExitCode {
     match 起動要求を解析して実行する() {
@@ -39,7 +39,7 @@ fn main() -> ExitCode {
     }
 }
 
-fn 起動要求を解析して実行する() -> Result<ExitCode, 起動エラー> {
+fn 起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
     match cli::引数を解析する(&引数一覧)? {
         cli::起動要求::天空状態報告 => Ok(reports::sky_state::天空状態表を出す()),
@@ -52,7 +52,7 @@ fn 起動要求を解析して実行する() -> Result<ExitCode, 起動エラー
     }
 }
 
-fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動エラー> {
+fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動Error> {
     // M0のクリアカラー: 落ち着いた濃紺。検収の探り色が指定された実行だけ、背景をその線形RGBで埋める。
     let クリア色 = match 起動設定.読み戻し検収.自動露出の探り色 {
         Some([赤, 緑, 青]) => クリアカラー::生成する(赤, 緑, 青, 1.0)?,
@@ -76,7 +76,7 @@ fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動エ�
 // 食い違いは`cargo xtask conform`の文言の契約の検査が拒む。
 const 検証層の指摘件数の見出し: &str = "検証層のエラー・警告合計件数:";
 
-fn 終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動エラー> {
+fn 終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動Error> {
     let 検証カウンタ = アプリ.検証カウンタを取得する();
     // 判断30: レンダラー内部(クエリプール・移動平均・作業領域)を読む報告は破棄より前に出す
     // (検証カウンタとは逆に、破棄後では読めない)。

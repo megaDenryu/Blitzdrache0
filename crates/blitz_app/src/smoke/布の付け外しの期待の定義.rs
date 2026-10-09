@@ -5,7 +5,7 @@
 
 use blitz_render::レンダラー;
 
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 布の付け外しの期待 {
@@ -15,7 +15,7 @@ pub(crate) enum 布の付け外しの期待 {
 
 impl 布の付け外しの期待 {
     // レンダラーが期待どおりかを確かめ、食い違えば期待を載せた型付きのエラーを返す。GPUの完了は待たない。
-    pub(crate) fn checkレンダラー(self, レンダラー: &レンダラー) -> Result<(), 起動エラー> {
+    pub(crate) fn checkレンダラー(self, レンダラー: &レンダラー) -> Result<(), 起動Error> {
         let 布を付けているか = レンダラー.布を付けているか();
         let 破棄待ちの布の件数 = レンダラー.破棄待ちの布の件数を数える();
         let 期待どおりか = match self {
@@ -23,7 +23,7 @@ impl 布の付け外しの期待 {
             Self::外した布が破棄待ちにある => 破棄待ちの布の件数 >= 1,
         };
         if !期待どおりか {
-            return Err(起動エラー::布の付け外しの期待外れ(self));
+            return Err(起動Error::布の付け外しの期待外れ(self));
         }
         let 布を付けているかの表示 = if 布を付けているか { "付けている" } else { "付けていない" };
         println!("[smoke] 布の付け外し: {self:?}を確かめた(描画対象へ布を{布を付けているかの表示}・破棄待ちの布は{破棄待ちの布の件数}件)");

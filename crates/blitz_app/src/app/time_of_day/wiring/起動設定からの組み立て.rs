@@ -14,11 +14,11 @@ use super::super::見え方の方式の組の決定::calc見え方の方式の�
 use super::天空配線;
 use crate::app::scene_lighting::シーン初期ライティングを作る;
 use crate::cli::起動設定;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl 天空配線 {
     /// 距離区分の分け方はまだ確定しない。確定はチャンク目録を読んで世界級の遠景の有無が分かった後に`距離区分の分け方を確定する`で行う。
-    pub(in crate::app) fn 起動設定から作る(起動設定: &起動設定) -> Result<Self, 起動エラー> {
+    pub(in crate::app) fn 起動設定から作る(起動設定: &起動設定) -> Result<Self, 起動Error> {
         let 照明 = &起動設定.ライティング;
         let 基準ライティング = シーン初期ライティングを作る(&起動設定.シーン, 照明.有効, 起動設定.平行移動.大域ずらし量, &起動設定.シャドウ計測, 照明.局所光の件数, 照明.影を落とす灯の件数)?;
         let 方式の組 = calc見え方の方式の組(起動設定)?;

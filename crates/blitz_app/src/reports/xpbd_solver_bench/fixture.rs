@@ -12,8 +12,8 @@ use blitz_sim::constraint_graph::{グラフ彩色, 不規則な拘束グラフ�
 use blitz_sim::xpbd_gpu_layout;
 use blitz_sim::コンプライアンス;
 
-use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフの種別};
-use crate::error::起動エラー;
+use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
+use crate::error::起動Error;
 
 const 粒子間隔: f32 = 0.05;
 const 一点の逆質量: f32 = 100.0;
@@ -29,18 +29,18 @@ pub(super) struct 計測の題材 {
     pub(super) 前計算ミリ秒: f64,
 }
 
-pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Result<計測の題材, 起動エラー> {
+pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Result<計測の題材, 起動Error> {
     let 逆質量 = 逆キログラム::生成する(一点の逆質量)?;
     let コンプライアンス = コンプライアンス::生成する(コンプライアンスの値)?;
     let 生成の開始 = Instant::now();
     let 元のグラフ = match 指定.グラフ {
-        XPBD計測のグラフの種別::規則格子 => 規則格子の拘束グラフを作る(&規則格子の生成条件 {
+        XPBD計測のグラフKind::規則格子 => 規則格子の拘束グラフを作る(&規則格子の生成条件 {
             点の数: 指定.点の数,
             粒子間隔: メートル::生成する(粒子間隔),
             一点の逆質量: 逆質量,
             コンプライアンス,
         })?,
-        XPBD計測のグラフの種別::不規則 => 不規則な拘束グラフを作る(&不規則グラフの生成条件 {
+        XPBD計測のグラフKind::不規則 => 不規則な拘束グラフを作る(&不規則グラフの生成条件 {
             点の数: 指定.点の数,
             種: 不規則の種,
             立方体の一辺: メートル::生成する(不規則の立方体の一辺),
@@ -75,7 +75,7 @@ pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Resul
 }
 
 impl 計測の題材 {
-    pub(super) fn 素材にする(&self) -> Result<XPBD計測素材, 起動エラー> {
+    pub(super) fn 素材にする(&self) -> Result<XPBD計測素材, 起動Error> {
         Ok(XPBD計測素材::生成する(
             xpbd_gpu_layout::点の状態バイト列にする(&self.グラフ),
             xpbd_gpu_layout::拘束の引数バイト列にする(&self.グラフ),

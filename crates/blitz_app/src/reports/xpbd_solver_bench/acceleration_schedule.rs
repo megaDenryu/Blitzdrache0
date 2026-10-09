@@ -7,14 +7,14 @@ use blitz_render::xpbd_solver_bench_probe::XPBD計測の刻みの定数;
 use blitz_sim::constraint_graph::一様な加速度;
 use blitz_sim::刻み幅;
 
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 const 刻み幅の秒: f32 = 1.0 / 60.0;
 const 重力の加速度: f32 = -9.8;
 const 外力の加速度: f32 = 20.0;
 const 外力を掛ける刻み数: u32 = 30;
 
-pub(super) fn 刻み幅() -> Result<刻み幅, 起動エラー> {
+pub(super) fn 刻み幅() -> Result<刻み幅, 起動Error> {
     Ok(刻み幅::生成する(秒::生成する(刻み幅の秒))?)
 }
 

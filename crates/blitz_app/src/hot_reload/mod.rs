@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 pub(crate) use asset_reload_error::実行時アセット一式の再読込エラー;
 use asset_watch::アセット監視状態;
 use blitz_engine::{アセットID, カタログ};
-pub(crate) use compile_error::シェーダー再コンパイルエラー;
+pub(crate) use compile_error::シェーダーの再コンパイルError;
 pub(crate) use reload_result::{ホットリロード結果, 公開済みの実行時アセット一式, 起動時シーンの更新};
 use shader_watch::{シェーダー変化結果, シェーダー監視状態};
 pub(crate) use watched_shader::監視するシェーダーの入口ファイル;
@@ -42,7 +42,7 @@ impl ホットリローダー {
 
     /// 初回シーン読込成功後に呼び、アセットの監視対象を設定する
     /// (カタログ・シーン読込はウィンドウ・レンダラー生成後にしか確定しないため)。
-    pub(crate) fn アセット監視を設定する(&mut self, 置き場: crate::runtime_assets::実行時アセットの置き場, カタログ: カタログ, id: アセットID) {
+    pub(crate) fn setアセット監視(&mut self, 置き場: crate::runtime_assets::実行時アセットの置き場, カタログ: カタログ, id: アセットID) {
         self.アセット監視 = Some(asset_watch::アセット監視状態を構築する(置き場, カタログ, id));
     }
 

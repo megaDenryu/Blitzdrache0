@@ -19,7 +19,7 @@ use super::{compile, dir_mtime, 監視するシェーダーの入口ファイル
 pub(super) enum シェーダー変化結果 {
     変化なし,
     成功 { シェーダー: 契約別のシーン描画シェーダー },
-    失敗 { 誤り: super::シェーダー再コンパイルエラー },
+    失敗 { 誤り: super::シェーダーの再コンパイルError },
 }
 
 pub(super) struct シェーダー監視状態 {

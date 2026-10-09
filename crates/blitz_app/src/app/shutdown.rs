@@ -7,11 +7,11 @@
 use blitz_render::検証カウンタ;
 
 use super::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 
 impl アプリ {
     /// resumed/window_event内で発生した起動時エラーを取り出す。
-    pub(crate) fn 起動時エラーを取り出す(&mut self) -> Option<起動エラー> {
+    pub(crate) fn 起動時エラーを取り出す(&mut self) -> Option<起動Error> {
         self.起動時エラー.take()
     }
 

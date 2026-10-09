@@ -7,9 +7,9 @@
 use blitz_render::distant_environment::derived::{反射率積分表のテクセル値, 反射率積分表の解像度};
 use blitz_render::distant_environment::derived_probe::派生表現の読み戻し;
 
-use super::report_error::派生表現報告エラー;
+use super::report_error::派生表現の報告Error;
 
-pub(super) fn 反射率積分表の代表を出す(読み戻し: &派生表現の読み戻し, 解像度: 反射率積分表の解像度) -> Result<(), 派生表現報告エラー> {
+pub(super) fn 反射率積分表の代表を出す(読み戻し: &派生表現の読み戻し, 解像度: 反射率積分表の解像度) -> Result<(), 派生表現の報告Error> {
     let 端の横 = 解像度.横() - 1;
     let 端の縦 = 解像度.縦() - 1;
     let 見る位置 = [(0, 0), (端の横, 0), (0, 端の縦), (端の横, 端の縦), (解像度.横() / 2, 解像度.縦() / 2)];

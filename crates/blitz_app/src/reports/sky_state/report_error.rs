@@ -5,7 +5,7 @@ use blitz_engine::time::時刻の計算Error;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(super) enum 天空状態報告エラー {
+pub(super) enum 天空状態の報告Error {
     #[error("報告する時刻を作れなかった: {0}")]
     時刻不正(#[from] 時刻の計算Error),
 

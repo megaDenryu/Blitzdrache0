@@ -10,7 +10,7 @@ use crate::app::draw_bundle_ledger::描画束の台帳;
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::verification_observation::シーン読込の契機;
 use crate::app::アプリ;
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use crate::hot_reload::{ホットリロードの確認で起きたこと, ホットリロード結果};
 use crate::smoke::書き換えの適用の待ち合わせ;
 
@@ -73,7 +73,7 @@ impl アプリ {
     /// 資源の配線へ書き込み先を渡して確認を頼み、ディスクを読んだ回数だけ自分が数える。
     /// 待ち合わせがあれば(スモークの計画が前の描画機会で書き換えたとき)、待っている書き換えの適用を見届けるまで確認を繰り返し、
     /// 見届けるまでこの描画機会を始めない。待ち合わせが無ければ確認は1回である。
-    pub(in crate::app) fn ホットリロードを確認する(&mut self, 待ち合わせ: Option<書き換えの適用の待ち合わせ>) -> Result<(), 起動エラー> {
+    pub(in crate::app) fn ホットリロードを確認する(&mut self, 待ち合わせ: Option<書き換えの適用の待ち合わせ>) -> Result<(), 起動Error> {
         loop {
             let 反映先 = ホットリロードの反映先 {
                 レンダラー: 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーを借りる(),

@@ -4,7 +4,7 @@
 
 use blitz_render::xpbd_solver_bench_probe::XPBD並列方式;
 
-use super::argument_error::起動引数エラー;
+use super::argument_error::起動引数の解析Error;
 
 const 要求の引数名: &str = "--report-xpbd-solver-bench";
 const 方式の引数名: &str = "--xpbd-method";
@@ -20,7 +20,7 @@ const 既定の比較の刻み数: u32 = 10;
 
 /// 計測の題材にする拘束グラフの種別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum XPBD計測のグラフの種別 {
+pub(crate) enum XPBD計測のグラフKind {
     規則格子,
     不規則,
 }
@@ -28,7 +28,7 @@ pub(crate) enum XPBD計測のグラフの種別 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct XPBD並列方式計測の指定 {
     pub(crate) 方式: XPBD並列方式,
-    pub(crate) グラフ: XPBD計測のグラフの種別,
+    pub(crate) グラフ: XPBD計測のグラフKind,
     pub(crate) 反復回数: u32,
     pub(crate) 刻み数: u32,
     pub(crate) 点の数: u32,
@@ -36,14 +36,14 @@ pub(crate) struct XPBD並列方式計測の指定 {
 }
 
 /// 要求の引数が無ければ`None`。在れば残りの引数を読み、読めない語は型付きエラーにする。
-pub(super) fn 計測の要求を見分ける(引数一覧: &[String]) -> Option<Result<XPBD並列方式計測の指定, 起動引数エラー>> {
+pub(super) fn 計測の要求を見分ける(引数一覧: &[String]) -> Option<Result<XPBD並列方式計測の指定, 起動引数の解析Error>> {
     if !引数一覧.iter().any(|引数| 引数 == 要求の引数名) {
         return None;
     }
     Some(指定を読む(引数一覧))
 }
 
-fn 指定を読む(引数一覧: &[String]) -> Result<XPBD並列方式計測の指定, 起動引数エラー> {
+fn 指定を読む(引数一覧: &[String]) -> Result<XPBD並列方式計測の指定, 起動引数の解析Error> {
     let mut 方式 = None;
     let mut グラフ = None;
     let mut 反復回数 = 既定の反復回数;
@@ -72,7 +72,7 @@ fn 指定を読む(引数一覧: &[String]) -> Result<XPBD並列方式計測の�
     })
 }
 
-fn 方式を読む(語: &str) -> Result<XPBD並列方式, 起動引数エラー> {
+fn 方式を読む(語: &str) -> Result<XPBD並列方式, 起動引数の解析Error> {
     match 語 {
         "atomic" => Ok(XPBD並列方式::原子加算),
         "coloring" => Ok(XPBD並列方式::グラフ彩色),
@@ -81,15 +81,15 @@ fn 方式を読む(語: &str) -> Result<XPBD並列方式, 起動引数エラー>
     }
 }
 
-fn グラフを読む(語: &str) -> Result<XPBD計測のグラフの種別, 起動引数エラー> {
+fn グラフを読む(語: &str) -> Result<XPBD計測のグラフKind, 起動引数の解析Error> {
     match 語 {
-        "grid" => Ok(XPBD計測のグラフの種別::規則格子),
-        "irregular" => Ok(XPBD計測のグラフの種別::不規則),
+        "grid" => Ok(XPBD計測のグラフKind::規則格子),
+        "irregular" => Ok(XPBD計測のグラフKind::不規則),
         _ => Err(指定不正のエラーを組む(format!("{グラフの引数名}はgrid・irregularのどちらかである({語})"))),
     }
 }
 
-fn 数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, 起動引数エラー> {
+fn 数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, 起動引数の解析Error> {
     let 語 = 値を求める(引数名, 語)?;
     let 値: u32 = 語.parse().map_err(|_| 指定不正のエラーを組む(format!("{引数名}の値を数として読めない({語})")))?;
     if 値 == 0 {
@@ -98,10 +98,10 @@ fn 数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, �
     Ok(値)
 }
 
-fn 値を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 str, 起動引数エラー> {
+fn 値を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 str, 起動引数の解析Error> {
     語.map(String::as_str).ok_or_else(|| 指定不正のエラーを組む(format!("{引数名}の次に値が無い")))
 }
 
-fn 指定不正のエラーを組む(理由: String) -> 起動引数エラー {
-    起動引数エラー::XPBD並列方式計測の指定不正(理由)
+fn 指定不正のエラーを組む(理由: String) -> 起動引数の解析Error {
+    起動引数の解析Error::XPBD並列方式計測の指定不正(理由)
 }

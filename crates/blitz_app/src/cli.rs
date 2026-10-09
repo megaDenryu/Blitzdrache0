@@ -70,7 +70,7 @@ mod xpbd_solver_bench_request;
 #[cfg(test)]
 mod xpbd_solver_bench_request_tests;
 pub(crate) use animation_blend::アニメーションのブレンド係数;
-pub(crate) use argument_error::起動引数エラー;
+pub(crate) use argument_error::起動引数の解析Error;
 pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use cloth_bending_compliance::布の曲げのコンプライアンス指定;
 pub(crate) use cloth_compliance::布のコンプライアンス指定;
@@ -82,7 +82,7 @@ pub(crate) use modes::{参照比較の床の下の固定点, 布モード, 粒�
 pub(crate) use parse::引数を解析する;
 pub(crate) use placement_args::平行移動起動設定;
 pub(crate) use scene_selection::{
-    世界の種別, 地形の夜灯り世界のシーン名, 地形世界の種別, 小物世界の種別, 差し替える生成物の対, 植生の検収世界の種別, 石の小屋の屋内の小物世界のシーン名, 起動時シーン
+    世界Kind, 地形の夜灯り世界のシーン名, 地形世界Kind, 小物世界Kind, 差し替える生成物の対, 植生の検収世界Kind, 石の小屋の屋内の小物世界のシーン名, 起動時シーン
 };
 pub(crate) use screen_pixel_args::画面画素位置;
 pub(crate) use shadow_args::シャドウ計測起動設定;
@@ -90,5 +90,5 @@ pub(crate) use streaming_settings::{ストリーミング起動設定, プレイ
 pub(crate) use time_of_day_settings::{太陽円盤指定, 時間帯起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
 pub(crate) use types::{フレームダンプの書き出し先, フレームダンプ指定, 書き出す画像, 読み戻し検収起動設定, 起動モード, 起動設定};
 pub(crate) use verification_plan::検証計画指定;
-pub(crate) use xpbd_solver_bench_request::{XPBD並列方式計測の指定, XPBD計測のグラフの種別};
+pub(crate) use xpbd_solver_bench_request::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 pub(crate) use {local_light_count_args::局所光の件数の起動指定, point_light_shadow_count_args::影を落とす灯の件数の起動指定};
