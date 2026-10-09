@@ -1,4 +1,4 @@
-import type { 造成筆致種別, 地表材質層, チャンク座標 } from '../../生成/編集資源契約.ts'
+import type { 造成筆致Kind, 地表材質層, チャンク座標 } from '../../生成/編集資源契約.ts'
 import type { 道路点の在り処 } from './編集モデル/index.ts'
 import type { 差し戻し断片 } from './操作コマンド/index.ts'
 import type { 編集モード, 表示面 } from './画面/index.ts'
@@ -11,7 +11,7 @@ import { 見下ろし図の編集状態 } from './画面/見下ろし図/見下�
 export class チャンク編集状態 {
     public モード: 編集モード = 初期の編集モード
     public 表示面: 表示面 = 初期の表示面
-    public 造成筆致種別: 造成筆致種別 = 造成の筆の初期値.種別
+    public 造成筆致種別: 造成筆致Kind = 造成の筆の初期値.種別
     public 造成半径: number = 造成の筆の初期値.半径メートル
     public 造成強さ: number = 造成の筆の初期値.強さ
     public 材質層: 地表材質層 = 地表の材質の筆の初期値.層

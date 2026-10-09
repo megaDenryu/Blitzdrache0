@@ -1,5 +1,5 @@
 import { 秒, type I音声の作業場 } from 'SengenAudio'
-import type { 打楽器の種類, 楽器 } from '../../../../生成/編集資源契約.ts'
+import type { 打楽器Kind, 楽器 } from '../../../../生成/編集資源契約.ts'
 import { 楽器の音色を求める } from '../../編集モデル/index.ts'
 import { 打楽器の打撃の長さ, 打楽器の音源を組み立てる } from './打楽器の音源を組み立てる.ts'
 import { 音高の音源を組み立てる } from './音高の音源を組み立てる.ts'
@@ -31,7 +31,7 @@ export class 楽器の音源棚 {
         return 音源
     }
 
-    public 打楽器の打撃を貸す(対象の楽器: 楽器, 打楽器: 打楽器の種類): 打楽器の打撃 {
+    public 打楽器の打撃を貸す(対象の楽器: 楽器, 打楽器: 打楽器Kind): 打楽器の打撃 {
         const 棚の見出し = `${対象の楽器}/${打楽器}`
         const 手持ち = this._打楽器の打撃.get(棚の見出し)
         if (手持ち !== undefined) return 手持ち

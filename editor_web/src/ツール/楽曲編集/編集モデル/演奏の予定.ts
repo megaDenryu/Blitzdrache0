@@ -1,6 +1,6 @@
 import {
     type パターン,
-    type 打楽器の種類,
+    type 打楽器Kind,
     type 楽器,
     type 楽曲,
 } from '../../../生成/編集資源契約.ts'
@@ -19,7 +19,7 @@ export type 鳴り始める音 =
           readonly 種類: '打楽器の音'
           readonly トラックの位置: number
           readonly 楽器: 楽器
-          readonly 打楽器: 打楽器の種類
+          readonly 打楽器: 打楽器Kind
           readonly 長さのステップ数: number
       }
 

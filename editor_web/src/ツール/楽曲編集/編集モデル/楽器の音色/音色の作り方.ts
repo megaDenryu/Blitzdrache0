@@ -1,4 +1,4 @@
-import type { 打楽器の種類 } from '../../../../生成/編集資源契約.ts'
+import type { 打楽器Kind } from '../../../../生成/編集資源契約.ts'
 
 // 発振器が生む波の形。SengenAudioの発振の波形へ写す文字列であり、この層は生の英語名を持たない。
 export type 波の形 = '正弦' | '矩形' | '三角' | '鋸'
@@ -71,5 +71,5 @@ export type 楽器の音色 =
     | { readonly 種類: '音高を鳴らす'; readonly 作り方: 音色の作り方 }
     | {
           readonly 種類: '打楽器を鳴らす'
-          readonly 打楽器ごとの作り方: Readonly<Record<打楽器の種類, 打楽器の音色の作り方>>
+          readonly 打楽器ごとの作り方: Readonly<Record<打楽器Kind, 打楽器の音色の作り方>>
       }
