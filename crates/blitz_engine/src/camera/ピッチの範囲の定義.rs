@@ -11,9 +11,9 @@ pub struct ピッチの範囲 {
 
 impl ピッチの範囲 {
     /// 空の範囲を拒み、両端を含む範囲を作る。
-    pub fn 生成する(範囲: RangeInclusive<ラジアン>) -> Result<Self, super::ピッチの範囲を作れない理由> {
+    pub fn try_new(範囲: RangeInclusive<ラジアン>) -> Result<Self, super::ピッチの範囲の生成Error> {
         if 範囲.is_empty() {
-            return Err(super::ピッチの範囲を作れない理由::空の範囲);
+            return Err(super::ピッチの範囲の生成Error::空の範囲);
         }
         Ok(Self {
             下限: *範囲.start(), 上限: *範囲.end()

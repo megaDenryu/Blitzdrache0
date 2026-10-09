@@ -19,11 +19,11 @@ fn チャンク目録を座標順で決定的に往復する() {
     };
     assert_eq!(復元.件数(), 3);
     assert_eq!(復元.一辺().f32値(), 256.0);
-    let Some(アセット) = 復元.アセットを参照する(チャンク座標::生成する(-2, -1)) else {
+    let Some(アセット) = 復元.アセットを参照する(チャンク座標::new(-2, -1)) else {
         panic!("復元目録に負座標のチャンクが無かった");
     };
     assert_eq!(アセット.文字列を返す(), "chunk_x-2_z-1");
-    assert!(復元.アセットを参照する(チャンク座標::生成する(-1, -2)).is_none());
+    assert!(復元.アセットを参照する(チャンク座標::new(-1, -2)).is_none());
 }
 
 #[test]
@@ -58,7 +58,7 @@ fn 重複内容を組み立てる() -> Vec<u8> {
     内容.extend_from_slice(&256.0_f32.to_le_bytes());
     内容.extend_from_slice(&2_u32.to_le_bytes());
     for _ in 0..2 {
-        内容.extend_from_slice(&チャンク座標::生成する(1, 2).番号を返す().to_le_bytes());
+        内容.extend_from_slice(&チャンク座標::new(1, 2).番号を返す().to_le_bytes());
         内容.extend_from_slice(&4_u32.to_le_bytes());
         内容.extend_from_slice(b"same");
     }
@@ -72,7 +72,7 @@ fn 試験用目録() -> チャンク目録 {
         let Ok(アセット) = アセットID::try_new(&format!("chunk_x{x}_z{z}")) else {
             panic!("試験用IDを生成できなかった");
         };
-        if let Err(誤り) = 目録.登録する(チャンク座標::生成する(x, z), アセット) {
+        if let Err(誤り) = 目録.登録する(チャンク座標::new(x, z), アセット) {
             panic!("試験用目録へ登録できなかった: {誤り}");
         }
     }

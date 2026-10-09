@@ -21,7 +21,7 @@ impl 生成器の版 {
     }
 
     pub const fn 世界の生成器の版へ写す(self) -> Result<blitz_engine::世界の生成器の版, blitz_engine::アセットの実行時形式の読み書きError> {
-        blitz_engine::世界の生成器の版::生成する(self.0)
+        blitz_engine::世界の生成器の版::try_new(self.0)
     }
 
     pub(super) fn try_from十進の文字列(文字列: &str) -> Result<Self, 生成台帳の読み書きError> {

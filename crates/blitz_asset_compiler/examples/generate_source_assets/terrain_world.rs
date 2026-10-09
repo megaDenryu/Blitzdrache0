@@ -27,7 +27,7 @@ pub(crate) fn 地形検証用世界のソースを書き出す(世界: &高さ�
     let mut 項目一覧 = Vec::new();
     for z in 座標最小..=座標最大 {
         for x in 座標最小..=座標最大 {
-            let 座標 = チャンク座標::生成する(x, z);
+            let 座標 = チャンク座標::new(x, z);
             let 格子 = 高さ格子を切り出す(諸元, 座標, height::大域高さを求める).map_err(|誤り| 誤り.to_string())?;
             let 名前 = 名前を作る(座標);
             let 格子のファイル = 世界.高さ格子(&名前).map_err(|誤り| 誤り.to_string())?;

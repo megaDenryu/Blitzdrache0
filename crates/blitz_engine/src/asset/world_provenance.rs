@@ -21,7 +21,7 @@ impl 世界の乱数の種 {
 pub struct 世界の生成器の版(u32);
 
 impl 世界の生成器の版 {
-    pub const fn 生成する(値: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
+    pub const fn try_new(値: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
         if 値 == 0 {
             Err(アセットの実行時形式の読み書きError::世界の由来が不正("生成器の版が0"))
         } else {

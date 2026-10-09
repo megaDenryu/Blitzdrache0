@@ -4,7 +4,7 @@ use blitz_math::単位変換エラー;
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 時刻エラー {
+pub enum 時刻の計算Error {
     #[error("世界時刻は有限でなければならない")]
     世界時刻が非有限,
     #[error("一日の長さは有限かつ正でなければならない")]

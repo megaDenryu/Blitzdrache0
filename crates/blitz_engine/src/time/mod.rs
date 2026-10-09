@@ -18,6 +18,6 @@ mod world_time_tests;
 pub use day_length::一日の長さ;
 pub use day_time::一日内時刻;
 pub use game_clock::{ゲーム時計, 時計進行状態};
-pub use time_error::時刻エラー;
+pub use time_error::時刻の計算Error;
 pub use time_scale::時間倍率;
 pub use world_time::世界時刻;

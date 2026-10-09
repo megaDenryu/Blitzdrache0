@@ -39,7 +39,7 @@ impl 場所巡りの世界の定義 {
         let mut 座標一覧 = Vec::with_capacity(self.広がり.チャンク総数());
         for z in self.広がり.南の最小座標()..=self.広がり.南の最大座標() {
             for x in self.広がり.東の最小座標()..=self.広がり.東の最大座標() {
-                座標一覧.push(チャンク座標::生成する(x, z));
+                座標一覧.push(チャンク座標::new(x, z));
             }
         }
         座標一覧

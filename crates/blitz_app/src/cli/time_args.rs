@@ -22,5 +22,5 @@ pub(super) fn time_of_day引数を処理する(引数: &mut Iter<String>) -> Res
 pub(super) fn time_scale引数を処理する(引数: &mut Iter<String>) -> Result<時間倍率, 起動引数エラー> {
     let 値 = 次の値を読む(引数, "--time-scale", 起動引数エラー::時間倍率不正)?;
     let 倍率 = 値.parse::<f64>().map_err(|_| 起動引数エラー::時間倍率不正(値.clone()))?;
-    時間倍率::生成する(倍率).map_err(|誤り| 起動引数エラー::時間倍率不正(format!("{値}: {誤り}")))
+    時間倍率::try_new(倍率).map_err(|誤り| 起動引数エラー::時間倍率不正(format!("{値}: {誤り}")))
 }

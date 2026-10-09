@@ -2,12 +2,12 @@
 
 use thiserror::Error;
 
-use crate::time::時刻エラー;
+use crate::time::時刻の計算Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 天空状態エラー {
     #[error("世界時刻から一日内時刻を導けなかった: {0}")]
-    時刻を導けない(#[from] 時刻エラー),
+    時刻を導けない(#[from] 時刻の計算Error),
     #[error("太陽方向が有限かつゼロ長でない単位ベクトルにならなかった")]
     太陽方向が単位ベクトルでない,
     #[error("{項目}が値域を外れた: {値}")]

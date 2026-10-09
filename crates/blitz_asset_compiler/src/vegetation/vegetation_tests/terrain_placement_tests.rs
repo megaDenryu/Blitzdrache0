@@ -14,7 +14,7 @@ fn 検査用の高さ(x: f32, z: f32) -> Result<f32, アセットコンパイル
 
 #[test]
 fn 同じチャンクと同じ個体数からは同じ配置列を得る() {
-    let 座標 = チャンク座標::生成する(-2, 1);
+    let 座標 = チャンク座標::new(-2, 1);
     let 一回目 = terrain_placement::配置列を作る(座標, 64, 検査用の高さ).unwrap();
     let 二回目 = terrain_placement::配置列を作る(座標, 64, 検査用の高さ).unwrap();
     assert_eq!(一回目, 二回目);
@@ -23,22 +23,22 @@ fn 同じチャンクと同じ個体数からは同じ配置列を得る() {
 
 #[test]
 fn チャンクが変わると配置列も変わる() {
-    let 原点 = terrain_placement::配置列を作る(チャンク座標::生成する(0, 0), 64, 検査用の高さ).unwrap();
-    let 隣 = terrain_placement::配置列を作る(チャンク座標::生成する(1, 0), 64, 検査用の高さ).unwrap();
+    let 原点 = terrain_placement::配置列を作る(チャンク座標::new(0, 0), 64, 検査用の高さ).unwrap();
+    let 隣 = terrain_placement::配置列を作る(チャンク座標::new(1, 0), 64, 検査用の高さ).unwrap();
     assert_eq!(原点.len(), 隣.len());
     assert_ne!(原点, 隣);
 }
 
 #[test]
 fn 個体数0と上限超えを拒否する() {
-    let 座標 = チャンク座標::生成する(0, 0);
+    let 座標 = チャンク座標::new(0, 0);
     assert!(terrain_placement::配置列を作る(座標, 0, 検査用の高さ).is_err());
     assert!(terrain_placement::配置列を作る(座標, usize::MAX, 検査用の高さ).is_err());
 }
 
 #[test]
 fn 全ての個体がチャンクの内側に立ち高さは地表に従う() {
-    for 配置 in terrain_placement::配置列を作る(チャンク座標::生成する(2, -2), 64, 検査用の高さ).unwrap() {
+    for 配置 in terrain_placement::配置列を作る(チャンク座標::new(2, -2), 64, 検査用の高さ).unwrap() {
         let [x, y, z] = 配置.平行移動();
         assert!((0.0..=100.0).contains(&x), "X={x}がチャンクの外にある");
         assert!((0.0..=100.0).contains(&z), "Z={z}がチャンクの外にある");
@@ -49,6 +49,6 @@ fn 全ての個体がチャンクの内側に立ち高さは地表に従う() {
 /// 地表高さの取得が失敗したら、その失敗を握り潰さずそのまま返すこと。
 #[test]
 fn 地表高さの失敗をそのまま返す() {
-    let 結果 = terrain_placement::配置列を作る(チャンク座標::生成する(0, 0), 4, |_, _| Err(アセットコンパイルエラー::from(地形の焼きError::地表高さの格子添字が範囲外(0.0))));
+    let 結果 = terrain_placement::配置列を作る(チャンク座標::new(0, 0), 4, |_, _| Err(アセットコンパイルエラー::from(地形の焼きError::地表高さの格子添字が範囲外(0.0))));
     assert!(matches!(結果, Err(アセットコンパイルエラー::地形の焼きの失敗(地形の焼きError::地表高さの格子添字が範囲外(_)))));
 }
