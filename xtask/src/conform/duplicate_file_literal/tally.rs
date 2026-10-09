@@ -17,7 +17,7 @@ pub(super) struct 検査の集計 {
 }
 
 impl 検査の集計 {
-    pub(super) fn 新しく作る() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             違反一覧: Vec::new(),
             文字列ごとの出現場所: BTreeMap::new(),

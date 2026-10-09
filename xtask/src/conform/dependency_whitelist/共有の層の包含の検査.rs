@@ -24,7 +24,7 @@ pub(super) struct 共有の層の宣言 {
 }
 
 impl 共有の層の宣言 {
-    pub(super) const fn 生成する(包むクレート: &'static str, 共有の層のクレート一覧: &'static [&'static str]) -> Self {
+    pub(super) const fn new(包むクレート: &'static str, 共有の層のクレート一覧: &'static [&'static str]) -> Self {
         Self {
             包むクレート, 共有の層のクレート一覧
         }
