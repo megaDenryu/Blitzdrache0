@@ -17,7 +17,7 @@ pub(in crate::app) struct 起動時に一度だけ使う設定 {
 }
 
 impl 起動時に一度だけ使う設定 {
-    pub(in crate::app) fn 生成する(
+    pub(in crate::app) fn new(
         シーン: 起動時シーン, アセットの置き場: 実行時アセットの置き場, 粒子表示: 粒子表示モード, 開発uiを起動時から表示するか: bool, 布モード: 布モード
     ) -> Self {
         Self {

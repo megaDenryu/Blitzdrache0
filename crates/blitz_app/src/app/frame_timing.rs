@@ -31,7 +31,7 @@ pub(crate) struct フレーム時間統計 {
 }
 
 impl フレーム間隔計測 {
-    pub(super) fn 生成する(モード: 起動モード) -> Self {
+    pub(super) fn new(モード: 起動モード) -> Self {
         Self {
             前回開始: None,
             呼出回数: 0,

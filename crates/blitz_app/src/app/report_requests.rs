@@ -24,7 +24,7 @@ pub(crate) struct 報告要求 {
 }
 
 impl 報告要求 {
-    pub(super) fn 起動設定から作る(設定: &起動設定) -> Self {
+    pub(super) fn from起動設定(設定: &起動設定) -> Self {
         Self {
             gpu時間: 設定.gpu時間報告,
             gpu時間のフレーム別生値: 設定.gpu時間のフレーム別生値報告,

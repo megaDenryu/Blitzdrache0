@@ -21,7 +21,7 @@ impl アプリ {
         let 表示設定 = crate::overlay_ui::表示設定::起動設定から作る(&起動設定);
         let ストリーミング = streaming::ストリーミング配線を構築する(&起動設定)?;
         let 自己操作 = super::self_operation_wiring::自己操作の配線::起動設定から作る(&起動設定);
-        let 報告要求 = super::report_requests::報告要求::起動設定から作る(&起動設定);
+        let 報告要求 = super::report_requests::報告要求::from起動設定(&起動設定);
         let 検収の観測 = super::verification_observation::検収の観測::起動設定から作る(&起動設定);
         // 読み戻し検収とフレームダンプ先は起動設定から動かす。これより後で起動設定を丸ごと借りる工程は無い。
         let 検収の起動設定 = super::verification_launch_settings::検収の起動設定::生成する(起動設定.読み戻し検収, 起動設定.フレームダンプ先, 報告要求);
@@ -29,7 +29,7 @@ impl アプリ {
             据え付け: None,
             起動モード: 起動設定.モード,
             視点,
-            一度だけ使う設定: Some(super::one_time_launch_settings::起動時に一度だけ使う設定::生成する(
+            一度だけ使う設定: Some(super::one_time_launch_settings::起動時に一度だけ使う設定::new(
                 起動設定.シーン,
                 起動設定.アセットの置き場,
                 起動設定.粒子表示,
@@ -51,7 +51,7 @@ impl アプリ {
             布の配線: super::cloth_wiring::布の配線::布を持たない状態から始める(),
             アニメーション: None,
             アニメ時刻: blitz_math::秒::生成する(0.0),
-            資源の配線: super::resource_wiring::資源の配線::生成する(ホットリローダー::生成する(&起動設定.シェーダーの入口ファイル), ストリーミング),
+            資源の配線: super::resource_wiring::資源の配線::new(ホットリローダー::生成する(&起動設定.シェーダーの入口ファイル), ストリーミング),
             描画束の台帳: super::draw_bundle_ledger::描画束の台帳::new(
                 super::visibility::選別のつまみ {
                     可視判定有効: 起動設定.インスタンス可視判定有効,

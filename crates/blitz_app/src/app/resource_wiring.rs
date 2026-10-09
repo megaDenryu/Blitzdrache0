@@ -24,7 +24,7 @@ pub(in crate::app) struct 資源の配線 {
 }
 
 impl 資源の配線 {
-    pub(in crate::app) fn 生成する(ホットリローダー: ホットリローダー, ストリーミング: ストリーミングの有無) -> Self {
+    pub(in crate::app) fn new(ホットリローダー: ホットリローダー, ストリーミング: ストリーミングの有無) -> Self {
         Self {
             ホットリローダー, ストリーミング
         }

@@ -28,7 +28,7 @@ pub(super) struct 永続束の状態 {
 }
 
 impl 永続束の状態 {
-    pub(super) fn 生成する(影キャスター有効: bool) -> Self {
+    pub(super) fn new(影キャスター有効: bool) -> Self {
         let 遠景の影の出し方 = if 影キャスター有効 {
             描画束の影の出し方::最遠距離区分だけ
         } else {
