@@ -23,7 +23,7 @@ pub(super) struct 元の状態の照合 {
 }
 
 impl 元の状態の照合 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self { 食い違った状態遷移一覧: Vec::new() }
     }
 
@@ -35,7 +35,7 @@ impl 元の状態の照合 {
     }
 
     /// 食い違った状態遷移が1件も無ければ成功を、あれば食い違いを返す。
-    pub(super) fn 食い違いが無いことを確かめる(self) -> Result<(), 状態遷移失敗結果の元の状態の食い違い> {
+    pub(super) fn check食い違いが無いこと(self) -> Result<(), 状態遷移失敗結果の元の状態の食い違い> {
         if self.食い違った状態遷移一覧.is_empty() {
             return Ok(());
         }

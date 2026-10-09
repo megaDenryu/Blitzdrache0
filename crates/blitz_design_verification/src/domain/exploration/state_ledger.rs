@@ -18,7 +18,7 @@ pub(super) struct 辿る状態の台帳<'領域, 領域型: 有限に数え上�
 }
 
 impl<'領域, 領域型: 有限に数え上げられる領域> 辿る状態の台帳<'領域, 領域型> {
-    pub(super) fn 生成する(領域: &'領域 領域型) -> Self {
+    pub(super) fn new(領域: &'領域 領域型) -> Self {
         Self {
             領域,
             待ち: VecDeque::new(),
