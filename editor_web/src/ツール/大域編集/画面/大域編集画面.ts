@@ -14,7 +14,7 @@ export class 大域編集画面 extends LV2部品集約Base<大域編集画面�
 
     public constructor(編集状態: ワールド編集状態) {
         super()
-        this.部品 = 大域編集画面部品.作る(編集状態)
+        this.部品 = 大域編集画面部品.create(編集状態)
         this._componentRoot = this._ルートを構築する(this.部品)
     }
 
@@ -24,12 +24,12 @@ export class 大域編集画面 extends LV2部品集約Base<大域編集画面�
         this.部品.三次元ビュー.いまの枠の大きさへ合わせる(ピクセル比)
     }
 
-    public 背景色を設定する(色: string | number): void {
-        this.部品.三次元ビュー.背景色を設定する(色)
+    public set背景色(色: string | number): void {
+        this.部品.三次元ビュー.set背景色(色)
     }
 
-    public 三次元の配色を設定する(配色: 三次元の配色): void {
-        this.部品.三次元ビュー.三次元の配色を設定する(配色)
+    public set三次元の配色(配色: 三次元の配色): void {
+        this.部品.三次元ビュー.set三次元の配色(配色)
     }
 
     protected _ルートを構築する(部品: 大域編集画面部品): DivC {

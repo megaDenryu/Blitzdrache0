@@ -15,7 +15,7 @@ export class 大域インスペクターパネル extends LV2部品集約Base<�
 
     public constructor() {
         super()
-        this.部品 = 大域インスペクター部品.作る()
+        this.部品 = 大域インスペクター部品.create()
         this._componentRoot = this._ルートを構築する(this.部品)
     }
 

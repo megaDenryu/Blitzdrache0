@@ -23,7 +23,7 @@ class 筆致選択ボタン extends ButtonC {
         this.setTooltip(ラベル)
     }
 
-    public 選択状態を設定する(選択中: boolean): this {
+    public set選択状態(選択中: boolean): this {
         this.setAttribute('data-selected', 選択中 ? 'true' : 'false')
         return this
     }
@@ -53,7 +53,7 @@ export class 大域造成パネル extends LV2HtmlComponentBase implements I配�
 
     public 筆致種別を更新する(選択種別: 造成筆致Kind): void {
         for (const [種別, ボタン] of this._ボタンマップ.entries()) {
-            ボタン.選択状態を設定する(種別 === 選択種別)
+            ボタン.set選択状態(種別 === 選択種別)
         }
     }
 

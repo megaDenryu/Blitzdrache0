@@ -38,21 +38,21 @@ export function 升目への筆が断る理由(
     return undefined
 }
 
-export function 升目への筆を適用する(モデル: 建物の格子の編集モデル, 筆: 升目への筆, 座標: 升目の座標): void {
+export function apply升目への筆(モデル: 建物の格子の編集モデル, 筆: 升目への筆, 座標: 升目の座標): void {
     switch (筆) {
         case '升目を置く':
             return モデル.升目を置く(座標)
         case '升目を消す':
             return モデル.升目を消す(座標)
         case '床を張る':
-            return モデル.床を定める(座標, '張る')
+            return モデル.set床(座標, '張る')
         case '床を外す':
-            return モデル.床を定める(座標, '張らない')
+            return モデル.set床(座標, '張らない')
         case '屋根を載せる':
-            return モデル.屋根を定める(座標, '載せる')
+            return モデル.set屋根(座標, '載せる')
         case '屋根を外す':
-            return モデル.屋根を定める(座標, '載せない')
+            return モデル.set屋根(座標, '載せない')
         case '根にする':
-            return モデル.根を定める(座標)
+            return モデル.set根(座標)
     }
 }

@@ -16,14 +16,14 @@ export class 大域編集筆致ハンドラ {
         private readonly _同期: 大域編集同期サービス,
     ) {}
 
-    public 押し時(ボタン: number): void {
+    public on押し(ボタン: number): void {
         if (ボタン === 0 && this._状態.モード === '大域造成') {
             this._筆致通過点列 = []
             this._直前高さ退避 = new Float32Array(this._モデル.大域高さ場.格子データ)
         }
     }
 
-    public 移動時(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
+    public on移動(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
         const ビュー = this._部品.三次元ビュー
         if (this._状態.モード === '大域造成') {
             ビュー.ブラシリング
@@ -47,7 +47,7 @@ export class 大域編集筆致ハンドラ {
         }
     }
 
-    public 離し時(ボタン: number): void {
+    public on離し(ボタン: number): void {
         if (ボタン === 0 && this._状態.モード === '大域造成') {
             if (this._直前高さ退避 !== null && this._筆致通過点列.length > 0) {
                 this._状態.取り消し断片を積む({

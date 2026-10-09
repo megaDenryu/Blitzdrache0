@@ -16,7 +16,7 @@ export class 大域編集画面部品 {
         public readonly 棚: 大域の筆と道の棚,
     ) {}
 
-    public static 作る(編集状態: ワールド編集状態): 大域編集画面部品 {
+    public static create(編集状態: ワールド編集状態): 大域編集画面部品 {
         return new 大域編集画面部品(
             new 大域ぜんたいの操作帯(初期の大域編集モード),
             new 大域三次元ビュー部品(編集状態),

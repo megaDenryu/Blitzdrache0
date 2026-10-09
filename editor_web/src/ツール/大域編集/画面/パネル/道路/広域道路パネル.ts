@@ -38,12 +38,12 @@ export class 広域道路パネル extends LV2HtmlComponentBase implements I配�
         return this
     }
 
-    public 選択中の道路点があるか設定する(選択あり: boolean): void {
+    public set選択中の道路点があるか(選択あり: boolean): void {
         this._操作ボタン群.set選択中の道路点があるか(選択あり)
     }
 
     // 設定が効く道を切り替える。設定がnullのときは対象の道が無く、スライダーを操作させない。
-    public 対象の道を設定する(道路添字: number | null, 本数: number, 設定: 道路の設定 | null): void {
+    public set対象の道(道路添字: number | null, 本数: number, 設定: 道路の設定 | null): void {
         this._操作ボタン群.set対象の道(道路添字, 本数)
         this._全幅スライダー.set操作できるか(設定 !== null)
         this._細分割スライダー.set操作できるか(設定 !== null)

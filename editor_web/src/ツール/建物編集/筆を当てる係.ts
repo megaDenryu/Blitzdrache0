@@ -22,7 +22,7 @@ export class 筆を当てる係 {
     ) {}
 
     // 格子が変わったときだけ真を返す。画面の作り直しを起こすかどうかを呼び出し側が決められるようにする。
-    public 升目へ当てる(筆: 升目への筆, 座標: 升目の座標): boolean {
+    public apply筆を升目へ(筆: 升目への筆, 座標: 升目の座標): boolean {
         const 断り = 升目への筆が断る理由(this._状態.履歴.モデル, 筆, 座標)
         this.断りを知らせる(筆, 断り)
         if (断り !== undefined) return false
@@ -33,7 +33,7 @@ export class 筆を当てる係 {
         return true
     }
 
-    public 面へ当てる(筆: 面への筆, 座標: 升目の座標, 側面: 升目の側面): boolean {
+    public apply筆を面へ(筆: 面への筆, 座標: 升目の座標, 側面: 升目の側面): boolean {
         const 断り = 面への筆が断る理由(this._状態.履歴.モデル, 筆, 座標, 側面)
         this.断りを知らせる(筆, 断り)
         if (断り !== undefined) return false

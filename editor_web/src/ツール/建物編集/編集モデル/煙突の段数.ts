@@ -4,7 +4,7 @@
 export class 煙突の段数 {
     private constructor(public readonly 段数: number) {}
 
-    public static 生成する(段数: number): 煙突の段数 | undefined {
+    public static create(段数: number): 煙突の段数 | undefined {
         return Number.isInteger(段数) && 段数 >= 1 ? new 煙突の段数(段数) : undefined
     }
 
@@ -20,6 +20,6 @@ export class 煙突の段数 {
 
 // 画面が選択肢として並べる段数。屋根を貫いて上へ出る姿を見るのに3段まであれば足りる。
 export const 選べる煙突の段数: readonly 煙突の段数[] = [1, 2, 3].flatMap((段数) => {
-    const 値 = 煙突の段数.生成する(段数)
+    const 値 = 煙突の段数.create(段数)
     return 値 === undefined ? [] : [値]
 })

@@ -9,7 +9,7 @@ import { 全側面, type 升目の側面 } from './升目の側面.ts'
 // 新しい建物の既定の入口方向と、初期の升目が扉枠付きの壁を入れる面が同じ正面で一致する。
 // 参照: `crates/blitz_assembly/src/building_grid/cell_coordinate.rs`
 
-export function 側面から入口方向へ写す(側面: 升目の側面): 建物の入口方向 {
+export function to入口方向(側面: 升目の側面): 建物の入口方向 {
     switch (側面) {
         case '正面':
             return { x: 0, z: 1 }
@@ -25,7 +25,7 @@ export function 側面から入口方向へ写す(側面: 升目の側面): 建�
 // 入口方向がどの面を向いているか。4方位のどれとも一致しない向きを持つ保存物では「無し」を返す。
 export function 入口方向が向く側面を読む(方向: 建物の入口方向): 升目の側面 | undefined {
     return 全側面.find((側面) => {
-        const 候補 = 側面から入口方向へ写す(側面)
+        const 候補 = to入口方向(側面)
         return 候補.x === 方向.x && 候補.z === 方向.z
     })
 }

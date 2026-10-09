@@ -74,7 +74,7 @@ export class 建物の三次元の入力係 {
     private クリックされた(当たり一覧: readonly 部品交差情報[], 原初事象: MouseEvent, 触り: I三次元の触り): void {
         if (原初事象.button !== 0) return
         for (const 当たり of 当たり一覧) {
-            const 座標 = this._先.立体.触られた升目を引く(当たり.部品)
+            const 座標 = this._先.立体.find触られた升目(当たり.部品)
             if (座標 !== undefined) {
                 触り.on升目を選ぶ(座標)
                 return

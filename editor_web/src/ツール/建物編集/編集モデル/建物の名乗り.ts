@@ -21,11 +21,11 @@ export class 建物の名乗り {
         return this._入口のローカル方向
     }
 
-    public 表示名を定める(表示名: string): void {
+    public set表示名(表示名: string): void {
         this._表示名 = 表示名
     }
 
-    public 入口の方向を定める(方向: 建物の入口方向): void {
+    public set入口の方向(方向: 建物の入口方向): void {
         this._入口のローカル方向 = 方向
     }
 }
