@@ -20,7 +20,7 @@ impl チャンク座標 {
     }
 
     /// 東西の番号だけを置き換えたチャンク座標。
-    pub const fn 東西の番号を置き換えた座標(self, 東西の番号: i32) -> Self {
+    pub const fn with東西の番号(self, 東西の番号: i32) -> Self {
         Self { 東西の番号, ..self }
     }
 
