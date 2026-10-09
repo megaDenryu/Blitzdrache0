@@ -26,7 +26,7 @@ pub(super) fn アタッチ先を選ぶ(頂点一覧: &[blitz_render::頂点], �
     let (体軸位置の最小, 体軸位置の最大) = 頂点一覧.iter().fold((f32::MAX, f32::MIN), |(最小, 最大), 頂点| (最小.min(頂点.位置[2]), 最大.max(頂点.位置[2])));
     let 帯数 = 上端行.len();
     let 帯幅 = (体軸位置の最大 - 体軸位置の最小) / super::帯数を実数へ変換する(帯数);
-    let 頂点の帯一覧: Vec<usize> = 頂点一覧.iter().map(|頂点| 帯を求める(頂点.位置[2], 体軸位置の最小, 帯幅, 帯数)).collect();
+    let 頂点の帯一覧: Vec<usize> = 頂点一覧.iter().map(|頂点| calc帯(頂点.位置[2], 体軸位置の最小, 帯幅, 帯数)).collect();
     let mut 対応一覧 = Vec::with_capacity(帯数);
     let mut 直前の列の体軸位置: Option<f32> = None;
     for (列, &布粒子) in 上端行.iter().enumerate() {
@@ -90,7 +90,7 @@ pub(super) fn 初期形状を整形する(データ: &mut blitz_sim::布デー�
 }
 
 // 体軸位置が属する帯を線形走査で求める(帯数は高々数十のため走査コストは無視できる)。
-fn 帯を求める(体軸位置: f32, 体軸位置の最小: f32, 帯幅: f32, 帯数: usize) -> usize {
+fn calc帯(体軸位置: f32, 体軸位置の最小: f32, 帯幅: f32, 帯数: usize) -> usize {
     if 帯幅 <= 0.0 {
         return 0;
     }

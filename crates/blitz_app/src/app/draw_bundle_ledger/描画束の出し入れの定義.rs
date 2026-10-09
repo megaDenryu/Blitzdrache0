@@ -15,7 +15,7 @@ pub(in crate::app) struct 描画束の出し入れ<'a> {
 }
 
 impl<'a> 描画束の出し入れ<'a> {
-    pub(in crate::app) fn 生成する(レンダラー: &'a mut レンダラー, 台帳: &'a mut 描画束の台帳) -> Self {
+    pub(in crate::app) fn new(レンダラー: &'a mut レンダラー, 台帳: &'a mut 描画束の台帳) -> Self {
         Self { レンダラー, 台帳 }
     }
 

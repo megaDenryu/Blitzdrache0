@@ -26,7 +26,7 @@ pub(in crate::app) struct 束ごとの台帳の対 {
 }
 
 impl 束ごとの台帳の対 {
-    pub(in crate::app) fn 生成する(つまみ: 選別のつまみ) -> Self {
+    pub(in crate::app) fn new(つまみ: 選別のつまみ) -> Self {
         Self {
             可視判定: 可視判定配線::生成する(つまみ),
             プリミティブ描画項目: プリミティブ描画項目台帳::default(),
