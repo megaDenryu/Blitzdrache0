@@ -1,7 +1,7 @@
 import type { 位置3次元, 造成筆致 } from '../../../生成/編集資源契約.ts'
 
 // 単一通過点の造成筆致を格子データへ直接適用する。
-export function 単一通過点の造成筆致を適用する(
+export function apply単一通過点の造成筆致(
     格子データ: Float32Array,
     解像度: number,
     一辺のメートル: number,

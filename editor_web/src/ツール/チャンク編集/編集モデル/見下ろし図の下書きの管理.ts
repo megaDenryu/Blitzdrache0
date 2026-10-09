@@ -54,7 +54,7 @@ export class 見下ろし図の下書きの管理 {
         return 削除前
     }
 
-    public 等高線一覧を置き換える(一覧: ReadonlyArray<等高線>): void {
+    public set等高線一覧(一覧: ReadonlyArray<等高線>): void {
         this.等高線一覧 = 一覧.map(等高線を複製する)
     }
 
@@ -78,7 +78,7 @@ export class 見下ろし図の下書きの管理 {
         }
     }
 
-    public 粗マスの塗り全体を置き換える(一辺の升目数: number, 塗り一覧: ReadonlyArray<粗マスの塗り>): void {
+    public set粗マスの塗り全体(一辺の升目数: number, 塗り一覧: ReadonlyArray<粗マスの塗り>): void {
         this.粗マスの塗りマップ.clear()
         this.粗マスの一辺の升目数 = 一辺の升目数
         this.粗マスを塗る(一辺の升目数, 塗り一覧)

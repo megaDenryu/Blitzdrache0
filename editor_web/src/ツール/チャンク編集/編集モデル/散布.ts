@@ -26,7 +26,7 @@ export class 散布 {
         道路一覧: ReadonlyArray<チャンクの道路>,
         建物一覧: ReadonlyArray<建物の配置>,
     ): Array<散布の個体> {
-        return this.標本化を計算する(設定, 一辺のメートル, 道路一覧, 建物一覧).map((点, 添字) => ({
+        return this.calc標本化(設定, 一辺のメートル, 道路一覧, 建物一覧).map((点, 添字) => ({
             安定識別子: `散布-x${座標.x}z${座標.z}-${添字}`,
             チャンク中心からの東メートル: 点.x,
             チャンク中心からの南メートル: 点.z,
@@ -34,7 +34,7 @@ export class 散布 {
     }
 
     // 設定と除外要素に基づきポアソンディスク散布点を決定的に生成する。
-    public static 標本化を計算する(
+    public static calc標本化(
         設定: 散布の設定,
         一辺のメートル: number,
         道路一覧: ReadonlyArray<チャンクの道路>,

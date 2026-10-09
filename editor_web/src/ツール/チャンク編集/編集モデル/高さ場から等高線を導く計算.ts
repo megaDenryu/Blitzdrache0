@@ -10,7 +10,7 @@ import { 折れ線の頂点を間引く } from './折れ線の頂点の間引き
 
 export const 等高線の頂点の間引きの許容メートル = 0.5
 
-export function 高さ場から等高線を導く(
+export function calc高さ場から等高線(
     間隔メートル: number,
     解像度: number,
     一辺のメートル: number,

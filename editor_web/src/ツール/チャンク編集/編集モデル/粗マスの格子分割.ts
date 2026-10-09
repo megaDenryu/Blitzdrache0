@@ -10,7 +10,7 @@ export type 粗マスの分割 = {
     readonly 軸あたり粗マス数: number
 }
 
-export function 粗マスの分割を求める(解像度: number, 一辺の升目数: number): 粗マスの分割 {
+export function calc粗マスの分割(解像度: number, 一辺の升目数: number): 粗マスの分割 {
     const 升目数 = 解像度 - 1
     if (!Number.isInteger(一辺の升目数) || 一辺の升目数 < 1 || 升目数 % 一辺の升目数 !== 0) {
         throw new Error(`粗マスの一辺の升目数が格子の升目数を割り切らない: 一辺=${一辺の升目数}, 升目数=${升目数}`)
@@ -25,7 +25,7 @@ export type 粗マスごとの升内平均 = {
     readonly 重み平均: Float64Array
 }
 
-export function 粗マスごとの升内平均を求める(
+export function calc粗マスごとの升内平均(
     分割: 粗マスの分割,
     解像度: number,
     格子データ: Float32Array,
@@ -54,7 +54,7 @@ export function 粗マスごとの升内平均を求める(
     return { 高さ平均, 重み平均 }
 }
 
-export function 粗マスの添字を求める(分割: 粗マスの分割, 列: number, 行: number): number {
+export function calc粗マスの添字(分割: 粗マスの分割, 列: number, 行: number): number {
     if (!Number.isInteger(列) || !Number.isInteger(行) || 列 < 0 || 行 < 0 || 列 >= 分割.軸あたり粗マス数 || 行 >= 分割.軸あたり粗マス数) {
         throw new Error(`粗マスの(列,行)が範囲外: (${列},${行}), 軸あたり粗マス数=${分割.軸あたり粗マス数}`)
     }

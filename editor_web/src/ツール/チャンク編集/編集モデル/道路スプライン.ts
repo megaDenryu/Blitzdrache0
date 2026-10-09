@@ -67,7 +67,7 @@ export class 道路スプライン {
     }
 
     // Catmull-Rom曲線から等間隔に標本点列を計算する。
-    public 標本点列を計算する(標本数: number): Array<Vector3> {
+    public calc標本点列(標本数: number): Array<Vector3> {
         if (this.制御点列.length < 2) return []
         const 頂点列 = this.制御点列.map((p) => new Vector3(p.x, p.y, p.z))
         const 曲線 = new CatmullRomCurve3(頂点列, false, 'centripetal')
@@ -79,7 +79,7 @@ export class 道路スプライン {
         if (this.制御点列.length < 2) return
         const 道路半幅 = this.全幅メートル * 0.5
         道路に合わせて切土盛土する処理(
-            this.標本点列を計算する(this.細分割数 * 3),
+            this.calc標本点列(this.細分割数 * 3),
             道路半幅,
             Math.max(道路半幅 + 0.001, this.散布除外バッファメートル),
             対象高さ場,
