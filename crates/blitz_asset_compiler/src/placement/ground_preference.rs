@@ -25,7 +25,7 @@ pub enum 地表への据え方 {
 }
 
 impl 傾きの好み {
-    pub(super) fn 検証する(self) -> Result<(), 散布コンパイルエラー> {
+    pub(super) fn check傾きの閾値(self) -> Result<(), 散布コンパイルエラー> {
         let 閾値 = match self {
             Self::緩い面を好む { 傾きの上限 } => 傾きの上限,
             Self::急な面を好む { 傾きの下限 } => 傾きの下限,
@@ -79,8 +79,8 @@ mod tests {
 
     #[test]
     fn 閾値が負や非有限なら拒む() {
-        assert!(傾きの好み::緩い面を好む { 傾きの上限: -0.1 }.検証する().is_err());
-        assert!(傾きの好み::急な面を好む { 傾きの下限: f32::NAN }.検証する().is_err());
+        assert!(傾きの好み::緩い面を好む { 傾きの上限: -0.1 }.check傾きの閾値().is_err());
+        assert!(傾きの好み::急な面を好む { 傾きの下限: f32::NAN }.check傾きの閾値().is_err());
     }
 
     #[test]

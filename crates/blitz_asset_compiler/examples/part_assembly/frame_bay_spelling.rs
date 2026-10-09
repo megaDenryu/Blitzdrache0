@@ -27,7 +27,7 @@ pub(super) enum はめる壁の種類 {
 
 impl はめる壁の種類 {
     pub(super) fn 部品id(self) -> Result<部品ID, String> {
-        部品idを作る(match self {
+        calc部品id(match self {
             Self::平壁 => 平壁の文字列,
             Self::窓壁 => 窓壁の文字列,
             Self::扉枠付きの壁 => 扉枠付きの壁の文字列,
@@ -36,64 +36,64 @@ impl はめる壁の種類 {
 }
 
 pub(super) fn 骨格の部品id() -> Result<部品ID, String> {
-    部品idを作る(骨格の文字列)
+    calc部品id(骨格の文字列)
 }
 
 /// 1ベイぶんの切妻屋根。宣言する接合点は下面積層1件だけであり、骨格の上面へ載ることしかできない。
 pub(super) fn 切妻屋根の部品id() -> Result<部品ID, String> {
-    部品idを作る(切妻屋根の文字列)
+    calc部品id(切妻屋根の文字列)
 }
 
 /// 1ベイぶんの床板。宣言する接合点は床の外枠1件だけであり、骨格の床のはめ口へ収まることしかできない。
 pub(super) fn 床板の部品id() -> Result<部品ID, String> {
-    部品idを作る(床板の文字列)
+    calc部品id(床板の文字列)
 }
 
 /// 壁の外面へ付ける飾りとして一体型の家から流用する出窓。壁面差込を宣言しており、
 /// 壁3種が新しく持った外面の飾り取付と噛み合う。
 pub(super) fn 出窓の部品id() -> Result<部品ID, String> {
-    部品idを作る(出窓の文字列)
+    calc部品id(出窓の文字列)
 }
 
 /// 壁3種が共通で持つ、外面の中心の取付面。骨格のはめ口と向かい合う外枠の裏側にあたる。
 pub(super) fn 壁の外面の飾り取付の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("外面の飾り取付")
+    calc接合点名("外面の飾り取付")
 }
 
 pub(super) fn 出窓の壁面差込口の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("壁面差込口")
+    calc接合点名("壁面差込口")
 }
 
 pub(super) fn 屋根の下面の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("屋根の下面")
+    calc接合点名("屋根の下面")
 }
 
 /// 壁3種が共通で持つ、骨格のはめ口と噛み合う接合点の名前。
 pub(super) fn 壁の外枠の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("壁の外枠")
+    calc接合点名("壁の外枠")
 }
 
 pub(super) fn 骨格の上面の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("骨格の上面")
+    calc接合点名("骨格の上面")
 }
 
 pub(super) fn 骨格の下面の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("骨格の下面")
+    calc接合点名("骨格の下面")
 }
 
 /// 骨格が土台の梁の上面へ宣言する、床板を受ける口。
 pub(super) fn 床のはめ口の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("床のはめ口")
+    calc接合点名("床のはめ口")
 }
 
 pub(super) fn 床の外枠の接合点名() -> Result<接合点名, String> {
-    接合点名を作る("床の外枠")
+    calc接合点名("床の外枠")
 }
 
-pub(super) fn 接合点名を作る(文字列: &str) -> Result<接合点名, String> {
+pub(super) fn calc接合点名(文字列: &str) -> Result<接合点名, String> {
     接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
 }
 
-pub(super) fn 部品idを作る(文字列: &str) -> Result<部品ID, String> {
+pub(super) fn calc部品id(文字列: &str) -> Result<部品ID, String> {
     部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
 }

@@ -25,7 +25,7 @@ pub(super) fn 世界の広がりを読む(引数一覧: &[String]) -> Result<世
         return Err(format!("{}に続く値が無い", 残り.join(" ")));
     }
     match (東西, 南北) {
-        (Some(東西), Some(南北)) => 世界の広がり::生成する(東西, 南北).map_err(|誤り| 誤り.to_string()),
+        (Some(東西), Some(南北)) => 世界の広がり::try_new(東西, 南北).map_err(|誤り| 誤り.to_string()),
         _ => Err(format!("{東西の選択肢}と{南北の選択肢}は一緒に指定する")),
     }
 }

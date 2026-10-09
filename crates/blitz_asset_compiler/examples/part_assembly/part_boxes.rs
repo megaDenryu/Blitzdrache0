@@ -14,7 +14,7 @@ pub struct 部品ごとの箱 {
 }
 
 impl 部品ごとの箱 {
-    pub fn 配置表と箱の表から作る(配置表: &部品ごとの配置表, 箱の表: &BTreeMap<String, 部品の境界箱>) -> Self {
+    pub fn from配置表と箱の表(配置表: &部品ごとの配置表, 箱の表: &BTreeMap<String, 部品の境界箱>) -> Self {
         let mut 据えた順の部品の識別子 = Vec::with_capacity(配置表.据えた順().len());
         let mut 据えた順の箱 = Vec::with_capacity(配置表.据えた順().len());
         for 据えた in 配置表.据えた順() {

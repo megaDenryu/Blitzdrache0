@@ -15,5 +15,5 @@ mod source_check;
 mod source_check_tests;
 
 pub use error::縁の一致エラー;
-pub use pairwise::隣り合うチャンクの重なり帯が一致することを確かめる;
-pub use source_check::ソースの高さ格子の重なり帯が一致することを確かめる;
+pub use pairwise::check隣り合うチャンクの重なり帯が一致すること;
+pub use source_check::checkソースの高さ格子の重なり帯が一致すること;

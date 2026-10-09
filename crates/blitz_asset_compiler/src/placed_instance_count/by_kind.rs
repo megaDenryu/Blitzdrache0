@@ -17,7 +17,7 @@ use crate::error::アセットコンパイルエラー;
 pub struct 散らした種類の名前(String);
 
 impl 散らした種類の名前 {
-    pub fn 文字列から生成する(文字列: &str) -> Self {
+    pub fn from文字列(文字列: &str) -> Self {
         Self(文字列.to_string())
     }
 

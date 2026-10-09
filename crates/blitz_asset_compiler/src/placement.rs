@@ -31,7 +31,7 @@ pub use assembled_scatter::部品で組む散布の指定;
 pub use fixed_count::個数を決める並べ方;
 pub use ground_preference::{傾きの好み, 地表への据え方};
 pub(crate) use mixing_serial::配置の混合の通し番号;
-pub(crate) use orientation::天頂まわりの回転を作る;
+pub(crate) use orientation::calc天頂まわりの回転;
 pub use scatter_ranges::{出現割合の範囲, 大きさの範囲};
 pub use scatter_specification::{密度場の指定, 密度場の散布};
 pub use seed::配置の種;
@@ -61,7 +61,7 @@ pub(crate) fn 根の配置列を散らす(
     格子: &高さ格子, 所有チャンク: チャンク座標, 通し番号: 配置の混合の通し番号, 配置の種: 配置の種, 指定: 密度場の散布
 ) -> Result<Vec<個体配置>, アセットコンパイルエラー> {
     let 群の種 = 群の種を混ぜる(所有チャンク, 通し番号, 配置の種);
-    density_scatter::密度場で散らした配置列を作る(格子, 所有チャンク, 群の種, 配置の種, 指定)
+    density_scatter::calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定)
 }
 
 pub(crate) fn 配置列を作る(
@@ -69,8 +69,8 @@ pub(crate) fn 配置列を作る(
 ) -> Result<Vec<個体配置>, アセットコンパイルエラー> {
     let 群の種 = 群の種を混ぜる(所有チャンク, 通し番号, 配置の種);
     match 様式 {
-        配置様式::個数を決めて並べる(並べ方) => fixed_count::個数を決めて並べた配置列を作る(格子, 群の種, 並べ方),
-        配置様式::密度場で散らす(指定) => density_scatter::密度場で散らした配置列を作る(格子, 所有チャンク, 群の種, 配置の種, 指定),
+        配置様式::個数を決めて並べる(並べ方) => fixed_count::calc個数を決めて並べた配置列(格子, 群の種, 並べ方),
+        配置様式::密度場で散らす(指定) => density_scatter::calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定),
     }
 }
 

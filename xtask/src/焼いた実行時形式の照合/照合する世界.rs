@@ -32,7 +32,7 @@ pub(super) fn 世界を焼いて内容ハッシュの表へ畳む(出力ルー�
 }
 
 fn 大規模世界を焼いて畳む() -> Result<ファイルごとの内容ハッシュMap, 焼いた実行時形式の照合Error> {
-    let 広がり = 世界の広がり::生成する(大規模世界の東西チャンク数, 大規模世界の南北チャンク数).map_err(|誤り| 焼いた実行時形式の照合Error::大規模世界の広がりを作れなかった(誤り.to_string()))?;
+    let 広がり = 世界の広がり::try_new(大規模世界の東西チャンク数, 大規模世界の南北チャンク数).map_err(|誤り| 焼いた実行時形式の照合Error::大規模世界の広がりを作れなかった(誤り.to_string()))?;
     crate::game_fox_tour::map_generation_check::check大規模世界(crate::fox_tour_map_seed::決定性検収の乱数の種, 広がり).map_err(焼いた実行時形式の照合Error::大規模世界を焼けなかった)?;
     Ok(ファイルごとの内容ハッシュMap::fromディレクトリの全ファイル(&crate::game_fox_tour::map_generation_check::大規模世界の計測入力パス())?.生成台帳を除く())
 }

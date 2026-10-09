@@ -17,7 +17,7 @@ const 件数の上限: u16 = 1024;
 pub struct 部品で組んだ並びの件数(u16);
 
 impl 部品で組んだ並びの件数 {
-    pub fn 生成する(件数: usize) -> Result<Self, 部品で組んだ並びのコンパイルエラー> {
+    pub fn try_new(件数: usize) -> Result<Self, 部品で組んだ並びのコンパイルエラー> {
         let 範囲外 = || 部品で組んだ並びのコンパイルエラー::件数が範囲外 { 実値: 件数, 上限: 件数の上限 };
         let 値 = u16::try_from(件数).map_err(|_| 範囲外())?;
         if 値 == 0 || 値 > 件数の上限 {
@@ -53,14 +53,14 @@ mod tests {
 
     #[test]
     fn 零件と上限超えを拒む() {
-        assert!(部品で組んだ並びの件数::生成する(0).is_err());
-        assert!(部品で組んだ並びの件数::生成する(100_000).is_err());
+        assert!(部品で組んだ並びの件数::try_new(0).is_err());
+        assert!(部品で組んだ並びの件数::try_new(100_000).is_err());
     }
 
     #[test]
     fn 格子は件数を覆う() {
         for 件数 in [1_usize, 2, 9, 10, 99, 100] {
-            let 値 = 部品で組んだ並びの件数::生成する(件数).unwrap();
+            let 値 = 部品で組んだ並びの件数::try_new(件数).unwrap();
             let 収まる数 = u32::from(値.格子の列数()) * u32::from(値.格子の行数());
             assert!(収まる数 >= u32::try_from(件数).unwrap(), "{件数}件が格子へ収まらない");
         }
@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn 百件は十列十行になる() {
-        let 百件 = 部品で組んだ並びの件数::生成する(100).unwrap();
+        let 百件 = 部品で組んだ並びの件数::try_new(100).unwrap();
         assert_eq!(百件.格子の列数(), 10);
         assert_eq!(百件.格子の行数(), 10);
     }

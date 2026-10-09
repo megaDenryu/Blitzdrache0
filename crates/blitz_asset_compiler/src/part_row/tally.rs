@@ -48,10 +48,10 @@ impl 部品で組んだ並びの勘定 {
     }
 
     pub(super) fn 報告を出す(&self) {
-        println!("[compile_assets] {}", self.報告の行を作る());
+        println!("[compile_assets] {}", self.to報告の行());
     }
 
-    fn 報告の行を作る(&self) -> String {
+    fn to報告の行(&self) -> String {
         format!(
             "部品で組んだ並び: 組み上げた件数={} 部品の種類数={} 材質スロット数の総和={} プリミティブ数の総和={} 最詳細段のプリミティブ数の総和={} 据えた部品の個体数={}",
             self.件数.値(),

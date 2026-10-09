@@ -28,7 +28,7 @@ pub(crate) struct 原型1つ分の群 {
 }
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(crate) fn 原型1つ分の群の描画対象を作る(
+    pub(crate) fn calc原型1つ分の群の描画対象(
         &self,
         格子: &高さ格子,
         所有チャンク: チャンク座標,

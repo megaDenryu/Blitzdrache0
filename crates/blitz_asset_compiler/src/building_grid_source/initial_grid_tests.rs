@@ -31,7 +31,7 @@ fn 形式版が未対応の格子はファイルの読みが拒む() {
     let 本文 = serde_json::to_string(&ソース).unwrap();
     let 一時ファイル = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("building_grid_initial"), "未対応版の格子.json");
     一時ファイル.一時ファイル経由で書き込む(本文.as_bytes()).unwrap();
-    let 結果 = super::grid_file::建物の格子のファイル::生成する(一時ファイル.clone()).読んで解く();
+    let 結果 = super::grid_file::建物の格子のファイル::new(一時ファイル.clone()).読んで解く();
     一時ファイル.消す().unwrap();
     assert!(matches!(結果, Err(super::error::建物の格子のソースエラー::形式版に対応していない { 版: 99, .. })));
 }

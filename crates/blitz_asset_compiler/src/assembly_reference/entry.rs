@@ -19,7 +19,7 @@ pub struct 正解表 {
 }
 
 impl 正解表 {
-    pub(super) fn 組み立てと姿勢から生成する(組み立ての識別子: String, 姿勢一覧: Vec<正解の姿勢>) -> Self {
+    pub(super) fn from組み立てと姿勢(組み立ての識別子: String, 姿勢一覧: Vec<正解の姿勢>) -> Self {
         Self { 組み立ての識別子, 姿勢一覧 }
     }
 

@@ -91,7 +91,7 @@ fn チャンク数を解析する(選択肢: &str, 値: &str) -> Result<u16, Str
 fn 広がりを組み立てる(東西: Option<u16>, 南北: Option<u16>) -> Result<世界の広がり, String> {
     match (東西, 南北) {
         (None, None) => Ok(世界の広がり::場所巡りの既定値()),
-        (Some(東西), Some(南北)) => 世界の広がり::生成する(東西, 南北).map_err(|誤り| 誤り.to_string()),
+        (Some(東西), Some(南北)) => 世界の広がり::try_new(東西, 南北).map_err(|誤り| 誤り.to_string()),
         _ => Err(format!("{東西チャンク数の選択肢の文字列}と{南北チャンク数の選択肢の文字列}は一緒に指定する")),
     }
 }
