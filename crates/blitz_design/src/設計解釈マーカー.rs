@@ -58,7 +58,7 @@ pub trait MRawInput: MUninterpretedInput {}
 pub trait MNormalizedInput: MUninterpretedInput {}
 
 /// 設計上の役割: 状態・処理・評価について、その対象の正本や因果を構成せず、外部から観察するために導出された不変データ。法則は6つである。`M観測結果: M不変Data` である。
-/// 正本ではない。観測の対象の因果の入力へ戻さない。`MModelEvent`(ドメイン上で成立した過去の事実)ではなく、`M観測結果` は対象を外から見るために導出した情報である。`MResult` の部分型ではない。`struct` と `enum` の形は固定しない。
+/// 正本ではない。観測の対象の因果の入力へ戻さない。`MModelEvent`(ドメイン上で成立した過去の事実)ではなく、`M観測結果` は対象を外から見るために導出した情報である。`MResult` の部分型ではない。名前の「結果」は観測して得た値を指し、関数境界の排他的な帰結(`MResult`)を指さない。`struct` と `enum` の形は固定しない。
 /// 現在 `cargo xtask conform` が直接保証するのは `M不変Data` に由来する構文の法則であり、正本の保持と因果への逆流は型と型の関係の解析の対象とする。
 pub trait M観測結果: M不変Data {}
 
