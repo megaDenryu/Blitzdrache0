@@ -3,8 +3,6 @@
 
 use std::collections::HashMap;
 
-use blitz_design::M工程;
-
 use super::倍精度の平面の位置の定義::倍精度の平面の位置;
 use super::等値線の線分の一覧の定義::等値線の線分;
 use super::等高線の定義::等高線の形;
@@ -16,8 +14,6 @@ pub(crate) struct 折れ線への連結<'線分> {
     端点から線分への索引: HashMap<[u64; 2], Vec<usize>>,
     使った線分: Vec<bool>,
 }
-
-impl M工程 for 折れ線への連結<'_> {}
 
 impl<'線分> 折れ線への連結<'線分> {
     pub(crate) fn 生成する(線分の並び: &'線分 [等値線の線分]) -> Self {

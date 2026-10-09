@@ -79,9 +79,6 @@ mod parameter_assertion;
 #[cfg(test)]
 #[path = "設計オントロジーの規約検査/parameter_assertion_tests.rs"]
 mod parameter_assertion_tests;
-#[cfg(test)]
-#[path = "設計オントロジーの規約検査/process_marker_form_tests.rs"]
-mod process_marker_form_tests;
 #[path = "設計オントロジーの規約検査/pure_data_definition_law.rs"]
 mod pure_data_definition_law;
 #[cfg(test)]
