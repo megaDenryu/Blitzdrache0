@@ -1,6 +1,6 @@
 //! 経路を通り抜けた光が元の何割残るかを、赤・緑・青の3成分で表した割合。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 経路の光学的深さの指数の負を取った値。1が完全に透明、0が完全に遮られた状態である。
 /// 不変条件: 3成分とも有限かつ0以上1以下である。指数関数の像が正の実数であるため、
@@ -11,11 +11,11 @@ pub struct 透過率RGB {
 }
 
 impl 透過率RGB {
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学エラー> {
+    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
         let 成分 = [赤, 緑, 青];
         for 値 in 成分 {
             if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-                return Err(大気数学エラー::値域外("透過率RGB", 値));
+                return Err(大気数学Error::値域外("透過率RGB", 値));
             }
         }
         Ok(Self { 成分 })

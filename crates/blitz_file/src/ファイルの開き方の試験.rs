@@ -7,7 +7,7 @@ use crate::{ディレクトリ名, ファイルの開き方, ファイル名, �
 
 #[test]
 fn 在るファイルは空で作り直さず書き足す形で開くと前の中身に続ける() {
-    let 名前 = ディレクトリ名::確かめて作る(format!("blitz_file_open_{}", std::process::id())).unwrap();
+    let 名前 = ディレクトリ名::try_new(format!("blitz_file_open_{}", std::process::id())).unwrap();
     let 置き場 = 絶対ディレクトリパス::osの一時ディレクトリ().unwrap().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前));
     置き場.中身ごと消す().unwrap();
     置き場.ディレクトリを作る().unwrap();

@@ -12,7 +12,7 @@ impl MValueObject for 開いている編集ファイルの識別子 {}
 impl MEntityIdentifier for 開いている編集ファイルの識別子 {}
 
 impl 開いている編集ファイルの識別子 {
-    pub(crate) const fn 番号から作る(番号: u64) -> Self {
+    pub(crate) const fn from番号(番号: u64) -> Self {
         Self(番号)
     }
 }

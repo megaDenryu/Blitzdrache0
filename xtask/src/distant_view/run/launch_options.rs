@@ -6,10 +6,10 @@
 use crate::acceptance::{アプリの起動指定, 描画フレーム数};
 use crate::distant_view::plan::採取条件;
 
-const 枚数: 描画フレーム数 = 描画フレーム数::生成する(360);
+const 枚数: 描画フレーム数 = 描画フレーム数::new(360);
 
 pub(super) fn 起動指定(条件: &採取条件) -> アプリの起動指定 {
-    let mut 指定 = アプリの起動指定::シーンと枚数を決める(crate::fox_tour_launch::シーン名, 枚数)
+    let mut 指定 = アプリの起動指定::fromシーンと枚数(crate::fox_tour_launch::シーン名, 枚数)
         .選択肢を足す("--streaming")
         .値を持つ選択肢を足す("--streaming-preload-radius", "8")
         .値を持つ選択肢を足す("--streaming-ram-limit", "536870912")

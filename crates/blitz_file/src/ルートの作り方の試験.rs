@@ -1,7 +1,7 @@
 //! ルートの作り方と外から渡されたファイルの作り方が、相対パスの起動引数もOSのディレクトリも実行ファイルの置き場も絶対パスへ直し、空のパスとファイルを指さないパスを拒むことを確かめる。
 #![allow(clippy::unwrap_used)]
 
-use crate::{ディレクトリの並び, ルートを作れない理由, 拡張子, 絶対ディレクトリパス, 絶対ファイルパス};
+use crate::{ディレクトリList, ルートを作れない理由, 拡張子, 絶対ディレクトリパス, 絶対ファイルパス};
 
 #[test]
 fn 相対パスの起動引数は作業ディレクトリを基準にした絶対パスになる() {
@@ -65,5 +65,5 @@ fn ビルド時に埋め込んだパスはそのクレートのマニフェス�
 
 #[test]
 fn 無い環境変数の並びは空である() {
-    assert!(ディレクトリの並び::環境変数から作る("BLITZ_FILE_TEST_UNSET_VARIABLE_FOR_SEARCH_PATHS").into_iter().next().is_none());
+    assert!(ディレクトリList::from環境変数("BLITZ_FILE_TEST_UNSET_VARIABLE_FOR_SEARCH_PATHS").into_iter().next().is_none());
 }

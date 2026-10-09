@@ -86,7 +86,7 @@ impl 絶対ディレクトリパス {
         let mut 項目 = Vec::new();
         for 入口 in std::fs::read_dir(&self.0)? {
             let 入口 = 入口?;
-            項目.push(ディレクトリの中の項目::パスと種類から作る(入口.path(), 入口.file_type()?.is_dir()));
+            項目.push(ディレクトリの中の項目::fromパスと種類(入口.path(), 入口.file_type()?.is_dir()));
         }
         項目.sort();
         Ok(項目)

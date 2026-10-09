@@ -7,7 +7,7 @@
 //! 無言で切り詰めず値域外として失敗させる。
 
 use crate::atmosphere::narrowing;
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 等比級数の公比が取ってよい上限。数式上の契約は「1未満」であり、そこから丸めの安全幅を引いた値をここに置く。
 /// 安全幅が要るのは、同じ媒体の公比をCPUがf64で、GPUがf32で評価するためである。公比は64方向20区間の
@@ -19,10 +19,10 @@ use crate::atmosphere::大気数学エラー;
 /// 両者の値の一致は`cargo xtask conform`が機械検査する。
 pub(in crate::atmosphere) const 公比の上限: f64 = 0.999;
 
-pub(in crate::atmosphere) fn 等比級数を閉じる(一次散乱: f64, 公比: f64) -> Result<f32, 大気数学エラー> {
+pub(in crate::atmosphere) fn 等比級数を閉じる(一次散乱: f64, 公比: f64) -> Result<f32, 大気数学Error> {
     // NaNもここで捕まえる(比較が偽になるため`公比 < 公比の上限`が成り立たない)。
     if 公比.is_nan() || 公比 >= 公比の上限 {
-        return Err(大気数学エラー::値域外("多重散乱の等比級数の公比", narrowing::実数へ狭める(公比)));
+        return Err(大気数学Error::値域外("多重散乱の等比級数の公比", narrowing::実数へ狭める(公比)));
     }
     Ok(narrowing::実数へ狭める(一次散乱 / (1.0 - 公比)))
 }

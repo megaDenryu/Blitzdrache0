@@ -19,7 +19,7 @@ pub struct 判定の名前(Cow<'static, str>);
 
 impl 判定の名前 {
     /// 原文のリテラルから作る。名前が空であることは書き誤りであるため、定数として使う限りコンパイル時に落ちる。
-    pub const fn 定数から生成する(文字列: &'static str) -> Self {
+    pub const fn from定数(文字列: &'static str) -> Self {
         assert!(!文字列.is_empty(), "判定の名前が空である");
         Self(Cow::Borrowed(文字列))
     }
@@ -27,7 +27,7 @@ impl 判定の名前 {
     /// 実行時に組み立てた文字列から作る。パス名や区間名を含む判定がこの口を通る。
     ///
     /// 注意: 名前の無い判定は破れの文面が何も名指せないため、空の文字列は到達したらバグとして落とす。
-    pub fn 組み立てた文字列から生成する(文字列: String) -> Self {
+    pub fn from組み立てた文字列(文字列: String) -> Self {
         assert!(!文字列.is_empty(), "判定の名前が空である");
         Self(Cow::Owned(文字列))
     }

@@ -23,12 +23,12 @@ impl 編集できるファイル for 試験用の数のファイル {
     type 変更の範囲 = ();
     type 確かめの失敗 = std::convert::Infallible;
 
-    fn コマンドを確かめる(&self, コマンド: &u8) -> Result<u8, std::convert::Infallible> {
+    fn checkコマンド(&self, コマンド: &u8) -> Result<u8, std::convert::Infallible> {
         Ok(*コマンド)
     }
 
-    fn 確かめた適用を行う(self, 確かめた適用: u8) -> 適用した結果<Self> {
-        適用した結果::生成する(Self(確かめた適用), self.0, ())
+    fn apply確かめた適用(self, 確かめた適用: u8) -> 適用した結果<Self> {
+        適用した結果::new(Self(確かめた適用), self.0, ())
     }
 
     fn 取り消しの材料で戻す(self, 材料: u8) -> 戻した結果<Self> {
@@ -83,7 +83,7 @@ pub(super) struct 試験の置き場(一つの試験の置き場);
 impl 試験の置き場 {
     pub(super) fn 空にして作る(試験の名前: &str) -> Self {
         let 並び = 一時ディレクトリの中の試験の置き場::ルートから組み立てる(絶対ディレクトリパス::osの一時ディレクトリ().unwrap());
-        let 名前 = ディレクトリ名::確かめて作る(format!("{}_{試験の名前}", std::process::id())).unwrap();
+        let 名前 = ディレクトリ名::try_new(format!("{}_{試験の名前}", std::process::id())).unwrap();
         let 置き場 = 一つの試験の置き場::ルートから組み立てる(並び.試験の置き場の親().このディレクトリ().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前)));
         置き場.このディレクトリ().中身ごと消す().unwrap();
         置き場.このディレクトリ().ディレクトリを作る().unwrap();

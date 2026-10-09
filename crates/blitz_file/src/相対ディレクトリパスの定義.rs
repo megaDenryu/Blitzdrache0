@@ -48,7 +48,7 @@ impl 相対ディレクトリパス {
             let Component::Normal(名前) = 成分 else {
                 return None;
             };
-            ディレクトリ = ディレクトリ.ディレクトリ(ディレクトリ名::確かめて作る(名前.to_str()?.to_string()).ok()?);
+            ディレクトリ = ディレクトリ.ディレクトリ(ディレクトリ名::try_new(名前.to_str()?.to_string()).ok()?);
         }
         Some(ディレクトリ)
     }

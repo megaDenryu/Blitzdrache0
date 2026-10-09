@@ -6,17 +6,17 @@ use super::絶対ディレクトリパスの定義::絶対ディレクトリパ�
 
 /// 環境変数が並べた検索のディレクトリの並び。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ディレクトリの並び(Vec<絶対ディレクトリパス>);
+pub struct ディレクトリList(Vec<絶対ディレクトリパス>);
 
-impl ディレクトリの並び {
+impl ディレクトリList {
     /// 環境変数が OS の区切りで並べたディレクトリの並び。変数が無ければ空の並びであり、絶対パスにできない1件は並びから外す。
-    pub fn 環境変数から作る(変数名: &str) -> Self {
+    pub fn from環境変数(変数名: &str) -> Self {
         let 値 = std::env::var_os(変数名).unwrap_or_default();
         Self(std::env::split_paths(&値).filter_map(|パス| 絶対ディレクトリパス::絶対パスへ直す(パス).ok()).collect())
     }
 }
 
-impl IntoIterator for ディレクトリの並び {
+impl IntoIterator for ディレクトリList {
     type Item = 絶対ディレクトリパス;
     type IntoIter = std::vec::IntoIter<絶対ディレクトリパス>;
 

@@ -11,7 +11,7 @@ use super::judgment::実行の対;
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
 use crate::vegetation_run;
 
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(12);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(12);
 // メモリ報告(--report-memory)は観測であり判定値ではない。資源を常設する軸(局所可視性・時間再構成)が増えると確保数が動くが、判定は読み戻し画像のバイト一致と可視数だけが持つ。
 const 可視判定オンの引数: [&str; 3] = ["--no-post", "--report-draw-issue", "--report-memory"];
 const 可視判定オフの引数: [&str; 4] = ["--no-post", "--report-draw-issue", "--report-memory", "--no-instance-cull"];

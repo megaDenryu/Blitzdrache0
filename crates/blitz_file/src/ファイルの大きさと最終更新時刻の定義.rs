@@ -13,7 +13,7 @@ pub struct ファイルの大きさと最終更新時刻 {
 
 impl ファイルの大きさと最終更新時刻 {
     // 前提: 渡す属性は、絶対ファイルパスがファイルシステムへ問い合わせて得たものである。
-    pub(crate) fn ファイルシステムの属性から作る(属性: &std::fs::Metadata) -> std::io::Result<Self> {
+    pub(crate) fn try_fromファイルシステムの属性(属性: &std::fs::Metadata) -> std::io::Result<Self> {
         Ok(Self {
             バイト数: 属性.len(),
             最終更新時刻: 属性.modified()?,

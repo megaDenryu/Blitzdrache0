@@ -13,7 +13,7 @@ struct 適用したコマンドと材料<ファイル: 編集できるファイ�
 pub(crate) struct 適用したコマンドの列<ファイル: 編集できるファイル>(Vec<適用したコマンドと材料<ファイル>>);
 
 impl<ファイル: 編集できるファイル> 適用したコマンドの列<ファイル> {
-    pub(crate) fn 空の列を作る(積む件数の見込み: usize) -> Self {
+    pub(crate) fn from積む件数の見込み(積む件数の見込み: usize) -> Self {
         Self(Vec::with_capacity(積む件数の見込み))
     }
 

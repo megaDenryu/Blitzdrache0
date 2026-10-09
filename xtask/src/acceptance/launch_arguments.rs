@@ -28,8 +28,8 @@ pub(super) struct 完成した起動引数(Vec<OsString>);
 
 impl 完成した起動引数 {
     /// 世界を描く起動の引数列。シーンと描き終わりは型が組み立て、汎用の口から積まれた選択肢だけを検証する。
-    pub(super) fn 世界を描く起動から作る(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収エラー> {
-        予約が混じっていないことを確かめる(汎用の口から積まれた選択肢.iter().map(OsString::as_os_str))?;
+    pub(super) fn from世界を描く起動(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収エラー> {
+        check予約が混じっていないこと(汎用の口から積まれた選択肢.iter().map(OsString::as_os_str))?;
         let mut 並び = vec![OsString::from(シーンの選択肢の文字列), OsString::from(シーン名.文字列())];
         描き終わり.引数列へ足す(&mut 並び);
         並び.extend(汎用の口から積まれた選択肢.iter().cloned());
@@ -38,8 +38,8 @@ impl 完成した起動引数 {
 
     /// 世界を読まない起動の引数列。報告の求めだけを渡す経路が構造用の選択肢を素通しできないよう、
     /// 生の語をここで検証する。
-    pub(super) fn 報告の求めから作る(報告の求め: &[&str]) -> Result<Self, 検収エラー> {
-        予約が混じっていないことを確かめる(報告の求め.iter().map(OsStr::new))?;
+    pub(super) fn from報告の求め(報告の求め: &[&str]) -> Result<Self, 検収エラー> {
+        check予約が混じっていないこと(報告の求め.iter().map(OsStr::new))?;
         Ok(Self(報告の求め.iter().map(OsString::from).collect()))
     }
 
@@ -51,7 +51,7 @@ impl 完成した起動引数 {
 /// 語の並びに型の組み立てる選択肢が混じっていないことを確かめる。
 ///
 /// 文字列へ写せない語を飛ばすのは、予約された文字列がすべてASCIIであり、写せない語がそのどれとも一致しえないためである。
-fn 予約が混じっていないことを確かめる<'語>(語一覧: impl Iterator<Item = &'語 OsStr>) -> Result<(), 検収エラー> {
+fn check予約が混じっていないこと<'語>(語一覧: impl Iterator<Item = &'語 OsStr>) -> Result<(), 検収エラー> {
     for 語 in 語一覧 {
         let Some(文字列) = 語.to_str() else { continue };
         if 予約された選択肢か(文字列) {

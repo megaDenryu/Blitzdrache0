@@ -24,7 +24,7 @@
 use super::背景と光を外す選択肢;
 use crate::acceptance::{アプリの起動指定, 描画フレーム数};
 
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(360);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(360);
 pub(in crate::csm_seam) const 大規模世界のシーン名の文字列: &str = "terrain_fox_tour";
 const 先読み半径: &str = "8";
 const 容量上限バイト: &str = "536870912";
@@ -35,7 +35,7 @@ pub(in crate::csm_seam) const 大規模世界の一日内秒: &str = "63000";
 const 一日内秒: &str = 大規模世界の一日内秒;
 
 pub(super) fn 大規模世界で世界を開く指定を作る() -> アプリの起動指定 {
-    アプリの起動指定::シーンと枚数を決める(crate::fox_tour_launch::シーン名, フレーム数)
+    アプリの起動指定::fromシーンと枚数(crate::fox_tour_launch::シーン名, フレーム数)
         .選択肢を足す("--streaming")
         .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
         .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)

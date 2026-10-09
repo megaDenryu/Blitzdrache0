@@ -1,6 +1,6 @@
 //! 経路に沿った数値積分を何区間に刻むかの指定。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 台形則で経路を刻む区間の数。区間数がnのとき標本点はn+1個であり、両端の重みが半分になる。
 /// 標本数を引数で受け取るのは、参照実装との一致検査には高い標本数を、ベイク済み画像生成には性能に見合う標本数を
@@ -10,9 +10,9 @@ use crate::atmosphere::大気数学エラー;
 pub struct 積分標本数(u32);
 
 impl 積分標本数 {
-    pub fn 生成する(値: u32) -> Result<Self, 大気数学エラー> {
+    pub fn 生成する(値: u32) -> Result<Self, 大気数学Error> {
         if 値 == 0 {
-            return Err(大気数学エラー::整数値域外("積分標本数", 値));
+            return Err(大気数学Error::整数値域外("積分標本数", 値));
         }
         Ok(Self(値))
     }

@@ -12,7 +12,7 @@ use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世�
 use crate::fetch_assets;
 
 const シーン名: 検収シーン名 = 検収シーン名::生成する("helmet");
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(600);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(600);
 const 報告を出させる選択肢: [&str; 4] = ["--particles", "--report-gpu-times", "--report-frame-times", "--report-memory"];
 
 /// 実表示計測を有効にするかどうか。2つの計測条件を取り違えないよう、真偽値でなく型で持つ。

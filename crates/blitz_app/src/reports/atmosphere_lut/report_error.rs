@@ -7,7 +7,7 @@ pub(super) enum 大気のベイク済み画像報告エラー {
     #[error("GPUでの大気のベイク済み画像生成に失敗した: {0}")]
     GPU生成失敗(#[from] blitz_render::レンダラーエラー),
     #[error("CPU正本の大気計算に失敗した: {0}")]
-    CPU計算失敗(#[from] blitz_render::atmosphere::大気数学エラー),
+    CPU計算失敗(#[from] blitz_render::atmosphere::大気数学Error),
     #[error("埋め込みシェーダーの読み込みに失敗した: {0}")]
     シェーダー読み込み失敗(#[from] blitz_display::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てエラー),
 }

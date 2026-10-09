@@ -26,7 +26,7 @@ impl ディレクトリ名 {
     }
 
     /// 実行時に決まった名前から作る。規則を破れば作れない理由を返す。
-    pub fn 確かめて作る(名前: String) -> Result<Self, 名前を作れない理由> {
+    pub fn try_new(名前: String) -> Result<Self, 名前を作れない理由> {
         名前の字の検査::ディレクトリ名として確かめる(&名前)?;
         Ok(Self(Cow::Owned(名前)))
     }

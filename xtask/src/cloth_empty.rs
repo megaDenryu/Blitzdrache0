@@ -22,7 +22,7 @@ use crate::verify::検証の出力ルート;
 /// 影の範囲からも外れる。布は既定カメラの正面へ垂れるため、群が1体も描かれないフレームでも布だけが画素に出る。
 const シーンの名前: &str = "instance_all_culled";
 const シーン: 検収シーン名 = 検収シーン名::生成する(シーンの名前);
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(12);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(12);
 const 布ありの引数: [&str; 4] = ["--no-post", "--report-draw-issue", "--report-memory", "--cloth"];
 const 布なしの引数: [&str; 3] = ["--no-post", "--report-draw-issue", "--report-memory"];
 

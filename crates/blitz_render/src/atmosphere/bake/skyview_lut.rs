@@ -11,10 +11,10 @@
 
 use crate::atmosphere::integration::skyview_march::視線を積分する;
 use crate::atmosphere::integration::skyview_step::視線の幾何;
-use crate::atmosphere::mapping::skyview_mapping::スカイビューのベイク済み画像の視線を求める;
+use crate::atmosphere::mapping::skyview_mapping::calcスカイビューのベイク済み画像の視線;
 use crate::atmosphere::mapping::unit_texel::端から端への単位位置;
 use crate::atmosphere::table::multiscatter_table::多重散乱表;
-use crate::atmosphere::{スカイビュー放射輝度RGB, スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学エラー, 透過率表};
+use crate::atmosphere::{スカイビュー放射輝度RGB, スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
 pub fn スカイビューのベイク済み画像のテクセル値(
     媒体: &大気散乱媒体,
@@ -24,11 +24,11 @@ pub fn スカイビューのベイク済み画像のテクセル値(
     条件: スカイビュー観測条件,
     横: u32,
     縦: u32,
-) -> Result<スカイビュー放射輝度RGB, 大気数学エラー> {
+) -> Result<スカイビュー放射輝度RGB, 大気数学Error> {
     let 横位置 = f64::from(端から端への単位位置(横, 解像度.スカイビューの幅()));
     let 縦位置 = f64::from(端から端への単位位置(縦, 解像度.スカイビューの高さ()));
     let 観測半径 = f64::from(条件.観測半径(媒体.消散()).値());
-    let 視線 = スカイビューのベイク済み画像の視線を求める(媒体.消散(), 観測半径, 横位置, 縦位置)?;
+    let 視線 = calcスカイビューのベイク済み画像の視線(媒体.消散(), 観測半径, 横位置, 縦位置)?;
     let 幾何 = 幾何を組む(観測半径, f64::from(条件.太陽天頂余弦().値()), &視線);
     let 放射輝度 = 視線を積分する(媒体, 透過率表, 多重散乱表, &幾何)?;
     let 狭めた = 放射輝度.map(crate::atmosphere::narrowing::実数へ狭める);
@@ -43,7 +43,7 @@ pub fn スカイビューのベイク済み画像を焼く(
     多重散乱表: &多重散乱表,
     解像度: 大気のベイク済み画像の解像度,
     条件: スカイビュー観測条件,
-) -> Result<Vec<スカイビュー放射輝度RGB>, 大気数学エラー> {
+) -> Result<Vec<スカイビュー放射輝度RGB>, 大気数学Error> {
     let mut 一覧 = Vec::with_capacity(解像度.スカイビューのテクセル数());
     for 縦 in 0..解像度.スカイビューの高さ() {
         for 横 in 0..解像度.スカイビューの幅() {

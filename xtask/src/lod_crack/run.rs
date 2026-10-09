@@ -11,7 +11,7 @@ use super::cases::検査条件;
 use crate::verify::検証の出力ルート;
 
 const シーン名: 検収シーン名 = 検収シーン名::生成する("terrain_origin");
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(120);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(120);
 const 先読み半径: &str = "2";
 const 容量上限バイト: &str = "16777216";
 const 背景と光を外す選択肢: [&str; 4] = ["--unlit", "--no-post", "--no-sky", "--no-taa"];
@@ -28,7 +28,7 @@ pub(super) fn 起動指定を組み立てる(条件: &検査条件) -> アプリ
     let (x1, z1) = 条件.一方;
     let (x2, z2) = 条件.他方;
     let 組の文字列 = [x1.to_string(), z1.to_string(), 条件.一方段.to_string(), x2.to_string(), z2.to_string(), 条件.他方段.to_string()];
-    let 指定 = アプリの起動指定::シーンと枚数を決める(シーン名, フレーム数)
+    let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
         .選択肢を足す("--streaming")
         .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
         .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)

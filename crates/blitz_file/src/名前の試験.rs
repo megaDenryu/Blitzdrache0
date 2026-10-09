@@ -6,11 +6,11 @@
 use crate::{ディレクトリ名, ファイル名, ファイル名の雛形, 名前を作れない理由, 拡張子};
 
 fn ディレクトリ名の理由(名前: &str) -> Option<名前を作れない理由> {
-    ディレクトリ名::確かめて作る(名前.to_string()).err()
+    ディレクトリ名::try_new(名前.to_string()).err()
 }
 
 fn ファイル名の理由(名前: &str) -> Option<名前を作れない理由> {
-    ファイル名::確かめて作る(名前.to_string()).err()
+    ファイル名::try_new(名前.to_string()).err()
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn ファイル名は本体と拡張子の空を拒む() {
 #[test]
 fn ファイル名は拡張子を持たない名前と拡張子を持つ名前を受ける() {
     assert_eq!(ファイル名の理由("LICENSE"), None);
-    let カタログ = ファイル名::確かめて作る("catalog.blitzcatalog".to_string()).unwrap();
+    let カタログ = ファイル名::try_new("catalog.blitzcatalog".to_string()).unwrap();
     assert!(カタログ.拡張子を持つか(拡張子::生成する("blitzcatalog")));
     assert!(!カタログ.拡張子を持つか(拡張子::生成する("blitzchunks")));
 }
@@ -82,7 +82,7 @@ fn 定数から作った名前は同じ文字列を表記する() {
 
 #[test]
 fn 雛形は鍵を入れたファイル名を作り区切り文字を含む鍵を拒む() {
-    const 生成物: ファイル名の雛形 = ファイル名の雛形::生成する("{}.blitzasset");
+    const 生成物: ファイル名の雛形 = ファイル名の雛形::new("{}.blitzasset");
     assert_eq!(生成物.鍵を入れる(&"terrain").unwrap().to_string(), "terrain.blitzasset");
     assert_eq!(生成物.鍵を入れる(&"a/b").err(), Some(名前を作れない理由::区切り文字を含む));
     assert_eq!(生成物.鍵を入れる(&"..").err(), Some(名前を作れない理由::点が連なる));

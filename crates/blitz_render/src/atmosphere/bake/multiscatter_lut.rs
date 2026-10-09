@@ -10,12 +10,12 @@
 use crate::atmosphere::geometry::sphere_directions::{一本あたりの立体角, 方向数, 球面の向き};
 use crate::atmosphere::integration::multiscatter_march::経路を積分する;
 use crate::atmosphere::integration::multiscatter_series::等比級数を閉じる;
-use crate::atmosphere::mapping::multiscatter_mapping::多重散乱のベイク済み画像の条件を求める;
+use crate::atmosphere::mapping::multiscatter_mapping::calc多重散乱のベイク済み画像の条件;
 use crate::atmosphere::table::transmittance_table::透過率表;
-use crate::atmosphere::{多重散乱RGB, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学エラー};
+use crate::atmosphere::{多重散乱RGB, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error};
 
-pub fn 多重散乱のベイク済み画像のテクセル値(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度, 横: u32, 縦: u32) -> Result<多重散乱RGB, 大気数学エラー> {
-    let 条件 = 多重散乱のベイク済み画像の条件を求める(媒体.消散(), 解像度, 横, 縦)?;
+pub fn 多重散乱のベイク済み画像のテクセル値(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度, 横: u32, 縦: u32) -> Result<多重散乱RGB, 大気数学Error> {
+    let 条件 = calc多重散乱のベイク済み画像の条件(媒体.消散(), 解像度, 横, 縦)?;
     let 太陽天頂余弦 = f64::from(条件.太陽天頂余弦.値());
     // 天頂を+Zに取る。方位角は結果に効かないため、太陽をXZ平面へ置く。
     let 太陽 = [(1.0 - 太陽天頂余弦 * 太陽天頂余弦).max(0.0).sqrt(), 0.0, 太陽天頂余弦];
@@ -34,7 +34,7 @@ pub fn 多重散乱のベイク済み画像のテクセル値(媒体: &大気散
 
 /// ベイク済み画像全体を走査して各テクセルの多重散乱を求める。GPUが焼いた結果と突き合わせる期待値がこれである。
 /// テクセルの並びは横方向が先で、GPUの画像を行優先で読み戻した並びと一致する。
-pub fn 多重散乱のベイク済み画像を焼く(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度) -> Result<Vec<多重散乱RGB>, 大気数学エラー> {
+pub fn 多重散乱のベイク済み画像を焼く(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度) -> Result<Vec<多重散乱RGB>, 大気数学Error> {
     let 一辺 = 解像度.多重散乱の一辺();
     let mut 一覧 = Vec::with_capacity(解像度.多重散乱のテクセル数());
     for 縦 in 0..一辺 {
@@ -47,7 +47,7 @@ pub fn 多重散乱のベイク済み画像を焼く(媒体: &大気散乱媒体
 
 /// 向きごとの積分を球面全体の平均へ直し、等比級数の和で無限次散乱まで閉じる。
 /// 立体角の重みは全方向で等しいため、本数で割る代わりに1本あたりの立体角を掛けてから等方位相で割り戻す形になる。
-fn 合成する(放射輝度: [f64; 3], 残存率: [f64; 3]) -> Result<多重散乱RGB, 大気数学エラー> {
+fn 合成する(放射輝度: [f64; 3], 残存率: [f64; 3]) -> Result<多重散乱RGB, 大気数学Error> {
     let 立体角 = 一本あたりの立体角();
     let 等方位相 = 1.0 / (4.0 * std::f64::consts::PI);
     let mut 結果 = [0.0_f32; 3];

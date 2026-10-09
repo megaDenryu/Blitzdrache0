@@ -33,9 +33,9 @@
 use crate::atmosphere::geometry::vector3::進む;
 use crate::atmosphere::table::multiscatter_table::多重散乱表;
 use crate::atmosphere::table::transmittance_table::透過率表;
-use crate::atmosphere::{大気散乱媒体, 大気数学エラー};
+use crate::atmosphere::{大気散乱媒体, 大気数学Error};
 
-use super::skyview_march::位相の組を求める;
+use super::skyview_march::calc位相の組;
 use super::skyview_step::{区間を積む, 視線の幾何};
 
 /// 1つの距離スライスを何区間で刻むか。Hillaire 2020実装の空中遠近のベイク済み画像が1スライスあたり2標本の密度で刻むのに揃える。
@@ -58,13 +58,13 @@ pub(in crate::atmosphere) struct 経路の散乱と通過率 {
 
 pub(in crate::atmosphere) fn 視線を区間数ぶん積む(
     媒体: &大気散乱媒体, 透過率表: &透過率表, 多重散乱表: &多重散乱表, 幾何: &視線の幾何, 区間数: u32, 区間長: f64
-) -> Result<経路の散乱と通過率, 大気数学エラー> {
+) -> Result<経路の散乱と通過率, 大気数学Error> {
     let mut 散乱 = [0.0_f64; 3];
     let mut 通過率 = [1.0_f64; 3];
     if 区間数 == 0 || 区間長 <= 0.0 {
         return Ok(経路の散乱と通過率 { 散乱, 通過率 });
     }
-    let 位相 = 位相の組を求める(媒体, 幾何)?;
+    let 位相 = calc位相の組(媒体, 幾何)?;
     for 区間 in 0..区間数 {
         let 標本距離 = (f64::from(区間) + 区間内の標本位置) * 区間長;
         let 位置 = 進む(幾何.観測位置, 幾何.視線, 標本距離);

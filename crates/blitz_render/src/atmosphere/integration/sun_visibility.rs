@@ -10,7 +10,7 @@
 
 use crate::atmosphere::geometry::intersect::{最近の球交差距離, 視線が惑星と交差するか};
 use crate::atmosphere::geometry::vector3::{内積, 単位化, 長さ};
-use crate::atmosphere::mapping::transmittance_mapping::{透過率のベイク済み画像のuvの生値, 透過率のベイク済み画像のuvを求める};
+use crate::atmosphere::mapping::transmittance_mapping::{透過率のベイク済み画像のuvの生値, calc透過率のベイク済み画像のuv};
 use crate::atmosphere::narrowing;
 use crate::atmosphere::table::transmittance_table::透過率表;
 use crate::atmosphere::{大気内観測点, 大気散乱媒体, 天頂余弦, 透過率RGB};
@@ -55,11 +55,11 @@ pub(in crate::atmosphere) fn 太陽が地表に遮られるか(媒体: &大気�
 /// 滑らかにする被覆率が受け持ち、この工程は受け持たない。
 ///
 /// 注意: この工程は`shaders/sky_atmosphere.slang`の円盤項の写しを持つ。ここが正本である。
-pub fn 太陽円盤の画素に掛かる透過率を求める(観測点: 大気内観測点<'_>, 視線天頂余弦: 天頂余弦, 透過率表: &透過率表) -> 透過率RGB {
+pub fn calc太陽円盤の画素に掛かる透過率(観測点: 大気内観測点<'_>, 視線天頂余弦: 天頂余弦, 透過率表: &透過率表) -> 透過率RGB {
     if 視線が惑星と交差するか(観測点, 視線天頂余弦) {
         return 透過率RGB::検証済みの成分から生成する([0.0; 3]);
     }
-    let [横uv, 縦uv] = 透過率のベイク済み画像のuvを求める(観測点, 視線天頂余弦);
+    let [横uv, 縦uv] = calc透過率のベイク済み画像のuv(観測点, 視線天頂余弦);
     let 成分 = 透過率表.標本を参照する(f64::from(横uv), f64::from(縦uv));
     // 前提: 透過率表のテクセルは0以上1以下であり、双一次補間はその凸結合であるため範囲を出ない。
     透過率RGB::検証済みの成分から生成する(成分.map(narrowing::実数へ狭める))

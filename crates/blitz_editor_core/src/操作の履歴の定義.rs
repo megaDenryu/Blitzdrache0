@@ -18,7 +18,7 @@ pub(crate) struct 操作の履歴<ファイル: 編集できるファイル> {
 }
 
 impl<ファイル: 編集できるファイル> 操作の履歴<ファイル> {
-    pub(crate) fn 空の履歴を作る(上限: 履歴の上限の件数) -> Self {
+    pub(crate) fn from履歴の上限の件数(上限: 履歴の上限の件数) -> Self {
         Self {
             適用済み: VecDeque::new(),
             取り消し済み: Vec::new(),

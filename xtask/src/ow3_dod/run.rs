@@ -7,7 +7,7 @@ use crate::verify::検証の出力ルート;
 use crate::acceptance::{アプリの起こし方, アプリの起動指定, 実行時アセットルート, 描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収エラー, 検収シーン名};
 
 const シーン名: 検収シーン名 = 検収シーン名::生成する("terrain_origin");
-const フレーム数: 描画フレーム数 = 描画フレーム数::生成する(160);
+const フレーム数: 描画フレーム数 = 描画フレーム数::new(160);
 const 先読み半径: &str = "2";
 const 容量上限バイト: &str = "16777216";
 const 統合経路の選択肢: [&str; 4] = ["--ow3-dod-route", "--report-streaming-summary", "--report-memory", "--no-taa"];
@@ -24,7 +24,7 @@ pub(super) fn 実行環境を作る(出力ルート: &検証の出力ルート) 
 }
 
 pub(super) fn 起動指定を組み立てる() -> アプリの起動指定 {
-    アプリの起動指定::シーンと枚数を決める(シーン名, フレーム数)
+    アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
         .選択肢を足す("--streaming")
         .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
         .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)

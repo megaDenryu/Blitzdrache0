@@ -1,6 +1,6 @@
 //! 水平面へ落とした視線と太陽のなす角の余弦。スカイビューのベイク済み画像が方位の違いを1つの数で表すときの型。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 視線と太陽をそれぞれ観測点の水平面へ射影し、その2つのなす角の余弦を取った値。
 /// 1が太陽と同じ方位、0が真横、-1が反対の方位である。
@@ -13,9 +13,9 @@ use crate::atmosphere::大気数学エラー;
 pub struct 方位余弦(f32);
 
 impl 方位余弦 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学エラー> {
+    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || !(-1.0..=1.0).contains(&値) {
-            return Err(大気数学エラー::値域外("方位余弦", 値));
+            return Err(大気数学Error::値域外("方位余弦", 値));
         }
         Ok(Self(値))
     }

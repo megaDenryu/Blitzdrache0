@@ -8,7 +8,7 @@ use super::計測の起動指定を組み立てる;
 use crate::acceptance::描画フレーム数;
 use crate::depth_prepass_cost::schedule::起動の並び;
 
-const 検査の枚数: 描画フレーム数 = 描画フレーム数::生成する(1);
+const 検査の枚数: 描画フレーム数 = 描画フレーム数::new(1);
 
 #[test]
 fn どの条件の起動指定も局所可視性補正を切る() {

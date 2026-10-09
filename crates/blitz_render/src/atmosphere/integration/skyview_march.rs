@@ -8,7 +8,7 @@
 //! 注意: この積分は`shaders/atmosphere_skyview_march.slang`の写しを持つ。ここが正本であり、
 //! 一致はGPU読み戻し検査が代表テクセルで確かめる。
 
-use super::multiscatter_march::経路長を決める;
+use super::multiscatter_march::calc経路長;
 use super::multiscatter_step::地面の照り返しを足す;
 use super::skyview_step::{区間を積む, 視線の幾何};
 use crate::atmosphere::geometry::intersect::最近の球交差距離;
@@ -16,7 +16,7 @@ use crate::atmosphere::geometry::vector3::{内積, 進む};
 use crate::atmosphere::narrowing;
 use crate::atmosphere::table::multiscatter_table::多重散乱表;
 use crate::atmosphere::table::transmittance_table::透過率表;
-use crate::atmosphere::{ミー位相関数, レイリー位相関数, 大気散乱媒体, 大気数学エラー, 散乱角余弦};
+use crate::atmosphere::{ミー位相関数, レイリー位相関数, 大気散乱媒体, 大気数学Error, 散乱角余弦};
 
 /// 視線の経路を刻む区間の数。Hillaire 2020実装のスカイビューのベイク済み画像と同じ30区間を採る。
 /// 注意: この値は`shaders/atmosphere_skyview_march.slang`の`skyViewStepCount`と一致していなければならない。
@@ -27,16 +27,16 @@ pub(in crate::atmosphere) const 標本区間数: u32 = 30;
 /// 注意: これは標本位置であって積分幅ではない。消散へ掛ける積分幅は全区間で区間長に等しい。
 const 区間内の標本位置: f64 = 0.3;
 
-pub(in crate::atmosphere) fn 視線を積分する(媒体: &大気散乱媒体, 透過率表: &透過率表, 多重散乱表: &多重散乱表, 幾何: &視線の幾何) -> Result<[f64; 3], 大気数学エラー> {
+pub(in crate::atmosphere) fn 視線を積分する(媒体: &大気散乱媒体, 透過率表: &透過率表, 多重散乱表: &多重散乱表, 幾何: &視線の幾何) -> Result<[f64; 3], 大気数学Error> {
     let 下端 = f64::from(媒体.消散().下端半径().値());
     let 上端 = f64::from(媒体.消散().上端半径().値());
     let 地表まで = 最近の球交差距離(幾何.観測位置, 幾何.視線, 下端);
-    let 経路長 = 経路長を決める(地表まで, 最近の球交差距離(幾何.観測位置, 幾何.視線, 上端));
+    let 経路長 = calc経路長(地表まで, 最近の球交差距離(幾何.観測位置, 幾何.視線, 上端));
     let mut 放射輝度 = [0.0_f64; 3];
     if 経路長 <= 0.0 {
         return Ok(放射輝度);
     }
-    let 位相 = 位相の組を求める(媒体, 幾何)?;
+    let 位相 = calc位相の組(媒体, 幾何)?;
     let 区間長 = 経路長 / f64::from(標本区間数);
     let mut 通過率 = [1.0_f64; 3];
     for 区間 in 0..標本区間数 {
@@ -56,7 +56,7 @@ pub(in crate::atmosphere) fn 視線を積分する(媒体: &大気散乱媒体, 
 /// 余弦は視線と太陽の向きの内積である。入ってくる光子の向きは太陽の逆、出ていく向きは視線の逆であり、
 /// 2つの逆向きの内積は元の2つの内積に等しい(参照: Bruneton 2017実装の`GetSkyRadiance`の`nu`)。
 /// 空中遠近の積分も同じ組を使う。一次散乱の向き依存が2つの積分で違うと、地平の空と遠景のジオメトリが同じ媒質に見えない。
-pub(in crate::atmosphere) fn 位相の組を求める(媒体: &大気散乱媒体, 幾何: &視線の幾何) -> Result<[f64; 2], 大気数学エラー> {
+pub(in crate::atmosphere) fn calc位相の組(媒体: &大気散乱媒体, 幾何: &視線の幾何) -> Result<[f64; 2], 大気数学Error> {
     let 余弦 = 散乱角余弦::生成する(narrowing::実数へ狭める(内積(幾何.視線, 幾何.太陽).clamp(-1.0, 1.0)))?;
     Ok([f64::from(レイリー位相関数(余弦).毎ステラジアン()), f64::from(ミー位相関数(媒体.位相非対称係数(), 余弦).毎ステラジアン())])
 }

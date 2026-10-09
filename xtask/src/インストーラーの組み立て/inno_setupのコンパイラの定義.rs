@@ -3,7 +3,7 @@
 
 use std::process::Command;
 
-use blitz_file::{ディレクトリの並び, 絶対ディレクトリパス, 絶対ファイルパス};
+use blitz_file::{ディレクトリList, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::インストーラーの組み立てのエラーの定義::インストーラーの組み立てのエラー;
 use super::エディターの版の定義::エディターの版;
@@ -57,7 +57,7 @@ pub(super) struct InnoSetupのコンパイラ {
 impl InnoSetupのコンパイラ {
     /// PATH、Inno Setup 6 の既定のインストール先の順に ISCC.exe を探す。見つからなければ入れる手順を持つエラーを返す。
     pub(super) fn 探す(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てのエラー> {
-        let コンパイラ = ディレクトリの並び::環境変数から作る("PATH")
+        let コンパイラ = ディレクトリList::from環境変数("PATH")
             .into_iter()
             .map(InnoSetupのフォルダのパス::ルートから組み立てる)
             .chain(既定のインストール先())

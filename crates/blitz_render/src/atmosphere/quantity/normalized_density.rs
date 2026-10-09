@@ -1,6 +1,6 @@
 //! 密度が最大の高度での値を1とした、高度ごとの相対的な密度。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 高度における成分の密度を、その成分の密度が最大になる高度での密度で割った無次元量。
 /// 消散係数の表がこの規格化に合わせて「密度が最大の高度での係数」を載せているため、
@@ -10,9 +10,9 @@ use crate::atmosphere::大気数学エラー;
 pub struct 規格化密度(f32);
 
 impl 規格化密度 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学エラー> {
+    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(大気数学エラー::値域外("規格化密度", 値));
+            return Err(大気数学Error::値域外("規格化密度", 値));
         }
         Ok(Self(値))
     }

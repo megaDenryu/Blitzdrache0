@@ -20,7 +20,7 @@ use crate::acceptance::{アプリの起動指定, 描画フレーム数, 検収�
 pub(super) use run::起動指定で検査する;
 
 /// 静止先読み120フレームで25チャンクが全部載り、続く30フレームで往復が始まって解除も通る。
-const 検査フレーム数: 描画フレーム数 = 描画フレーム数::生成する(180);
+const 検査フレーム数: 描画フレーム数 = 描画フレーム数::new(180);
 /// この実行を指す名前。絵を1枚も書き出さないが、失敗の文面がどの実行かを名指すために要る。
 const 検査の実行名: 検収の実行名 = 検収の実行名::定数から生成する("validation_check");
 const 報告を出させる選択肢: [&str; 5] = ["--instance-stream-route", "--report-streaming-summary", "--report-memory", "--report-draw-issue", "--no-taa"];

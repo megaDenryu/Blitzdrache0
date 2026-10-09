@@ -4,15 +4,15 @@
 //! 下限を2に置くのは、多重散乱のベイク済み画像・スカイビューのベイク済み画像・空中遠近ボリュームの写像が辺の長さから1を引いた値で割るため、
 //! 1では刻みが定義できないからである。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 写像が刻みを定義できる辺の長さの下限。
 const 辺の長さの下限: u32 = 2;
 
-pub(super) fn 辺の長さを確かめる(項目と値: &[(&'static str, u32)]) -> Result<(), 大気数学エラー> {
+pub(super) fn check辺の長さ(項目と値: &[(&'static str, u32)]) -> Result<(), 大気数学Error> {
     for (項目, 値) in 項目と値 {
         if *値 < 辺の長さの下限 {
-            return Err(大気数学エラー::整数値域外(項目, *値));
+            return Err(大気数学Error::整数値域外(項目, *値));
         }
     }
     Ok(())

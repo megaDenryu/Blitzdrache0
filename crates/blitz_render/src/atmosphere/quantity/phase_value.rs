@@ -1,6 +1,6 @@
 //! 位相関数が返す、単位立体角あたりに振り分けられる光の割合。
 
-use crate::atmosphere::大気数学エラー;
+use crate::atmosphere::大気数学Error;
 
 /// 単位は毎ステラジアンである。全立体角にわたる積分が1になるよう正規化されているため、
 /// 「散乱した光のうちこの向きへ進む割合の密度」という意味を持つ。
@@ -9,9 +9,9 @@ use crate::atmosphere::大気数学エラー;
 pub struct 位相関数値(f32);
 
 impl 位相関数値 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学エラー> {
+    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || 値 < 0.0 {
-            return Err(大気数学エラー::値域外("位相関数値", 値));
+            return Err(大気数学Error::値域外("位相関数値", 値));
         }
         Ok(Self(値))
     }
