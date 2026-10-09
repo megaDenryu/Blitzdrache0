@@ -8,12 +8,12 @@ use super::preset_progression::{既定のコード進行, 既定のコード進�
 /// 試作の`ch()`は全件で`steps`に4を渡している。
 const 試作の1和音のステップ数: u32 = 4;
 
-fn 進行を引く(識別子: &str) -> 既定のコード進行 {
+fn find進行(識別子: &str) -> 既定のコード進行 {
     既定のコード進行一覧().into_iter().find(|進行| 進行.識別子 == 識別子).unwrap_or_else(|| panic!("備え付けの進行に{識別子}が無い"))
 }
 
 fn 根音と種類の並び(識別子: &str) -> Vec<(u8, 和音Kind)> {
-    進行を引く(識別子).和音一覧.into_iter().map(|和音| (和音.根音, 和音.種類)).collect()
+    find進行(識別子).和音一覧.into_iter().map(|和音| (和音.根音, 和音.種類)).collect()
 }
 
 #[test]

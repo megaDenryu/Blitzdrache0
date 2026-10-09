@@ -13,7 +13,7 @@ pub(super) struct パターンの名簿<'楽曲の借り> {
 }
 
 impl<'楽曲の借り> パターンの名簿<'楽曲の借り> {
-    pub(super) fn パターン一覧から組み立てる(パターン一覧: &'楽曲の借り [パターン]) -> Result<Self, 資源の確認Error> {
+    pub(super) fn try_fromパターン一覧(パターン一覧: &'楽曲の借り [パターン]) -> Result<Self, 資源の確認Error> {
         for (位置, パターン) in パターン一覧.iter().enumerate() {
             if パターン一覧[..位置].iter().any(|先に見たパターン| 先に見たパターン.名乗り == パターン.名乗り) {
                 return Err(資源の確認Error::名前が重複している {
@@ -25,7 +25,7 @@ impl<'楽曲の借り> パターンの名簿<'楽曲の借り> {
         Ok(Self { パターン一覧 })
     }
 
-    pub(super) fn 名乗りが実在することを確かめる(&self, 名乗り: &パターンID) -> Result<(), 資源の確認Error> {
+    pub(super) fn check名乗りが実在すること(&self, 名乗り: &パターンID) -> Result<(), 資源の確認Error> {
         if self.パターン一覧.iter().any(|パターン| &パターン.名乗り == 名乗り) {
             Ok(())
         } else {

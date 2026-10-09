@@ -7,8 +7,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::小数が範囲内であることを確かめる;
-use super::super::text_check::文字列が空でないことを確かめる;
+use super::super::numeric_check::check小数が範囲内であること;
+use super::super::text_check::check文字列が空でないこと;
 use super::super::validation_error::資源の確認Error;
 use super::instrument::楽器;
 use super::note_rows::音の並び;
@@ -51,7 +51,7 @@ pub struct トラック定義 {
 
 impl トラック定義 {
     pub(super) fn 検証する(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
-        文字列が空でないことを確かめる("トラック定義.表示名", &self.表示名)?;
+        check文字列が空でないこと("トラック定義.表示名", &self.表示名)?;
         if !self.種類.受け入れる音の並びか(&self.音の並び) {
             return Err(資源の確認Error::組み合わせが成り立たない {
                 フィールド名: "トラック定義.音の並び",
@@ -65,7 +65,7 @@ impl トラック定義 {
             });
         }
         self.音の並び.検証する()?;
-        小数が範囲内であることを確かめる("トラック定義.音量", self.音量, 音量と効果の比の下限, 音量と効果の比の上限)?;
+        check小数が範囲内であること("トラック定義.音量", self.音量, 音量と効果の比の下限, 音量と効果の比の上限)?;
         match &self.進行の割り当て {
             Some(参照) => 進行の名簿.参照が解決できることを確かめる(参照),
             None => Ok(()),

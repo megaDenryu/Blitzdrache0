@@ -19,7 +19,7 @@ use crate::storage::{プロジェクト保管庫, 読み込みエラー};
 
 /// チャンク高さ格子の取り出しエラーとは、チャンクの高さ格子を配る工程が返しうる失敗の区別のことである。
 #[derive(thiserror::Error, Debug)]
-pub(crate) enum チャンク高さ格子の取り出しエラー {
+pub(crate) enum チャンク高さ格子の取り出しError {
     #[error("保管庫の読み込みに失敗した: {0}")]
     読み込みに失敗(#[from] 読み込みエラー),
 
@@ -27,7 +27,7 @@ pub(crate) enum チャンク高さ格子の取り出しエラー {
     切り出しに失敗(#[from] 高さの切り出しエラー),
 }
 
-impl IntoResponse for チャンク高さ格子の取り出しエラー {
+impl IntoResponse for チャンク高さ格子の取り出しError {
     fn into_response(self) -> Response {
         match self {
             Self::読み込みに失敗(エラー) => エラー.into_response(),
@@ -37,7 +37,7 @@ impl IntoResponse for チャンク高さ格子の取り出しエラー {
 }
 
 impl サーバー状態 {
-    pub(crate) fn チャンクの高さ格子を読み未保存ならマザーから切り出す(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, チャンク高さ格子の取り出しエラー> {
+    pub(crate) fn チャンクの高さ格子を読み未保存ならマザーから切り出す(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, チャンク高さ格子の取り出しError> {
         if let Some(バイト列) = self.保管庫().チャンクの高さ格子を読む(座標)? {
             return Ok(Some(バイト列));
         }

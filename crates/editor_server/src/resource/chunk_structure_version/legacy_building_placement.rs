@@ -4,7 +4,7 @@
 
 use serde::Deserialize;
 
-use super::チャンク構造移行エラー;
+use super::チャンク構造移行Error;
 use crate::resource::building::建物の配置;
 use crate::resource::building_definition_id::建物定義ID;
 use crate::resource::position::位置3次元;
@@ -30,8 +30,8 @@ pub(super) struct 種別を持つ旧版の建物配置 {
 }
 
 impl 種別を持つ旧版の建物配置 {
-    fn 最新の形へ変換する(self) -> Result<建物の配置, チャンク構造移行エラー> {
-        let 対応する建物定義が無い = || チャンク構造移行エラー::対応する建物定義が無い {
+    fn 最新の形へ変換する(self) -> Result<建物の配置, チャンク構造移行Error> {
+        let 対応する建物定義が無い = || チャンク構造移行Error::対応する建物定義が無い {
             建物識別子: self.識別子.clone(),
             旧種別: format!("{:?}", self.種別),
         };
@@ -50,7 +50,7 @@ impl 種別を持つ旧版の建物配置 {
     }
 }
 
-pub(super) fn 旧版の建物一覧を最新の形へ変換する(旧一覧: Vec<種別を持つ旧版の建物配置>) -> Result<Vec<建物の配置>, チャンク構造移行エラー> {
+pub(super) fn try_into最新の形の建物一覧(旧一覧: Vec<種別を持つ旧版の建物配置>) -> Result<Vec<建物の配置>, チャンク構造移行Error> {
     旧一覧.into_iter().map(種別を持つ旧版の建物配置::最新の形へ変換する).collect()
 }
 

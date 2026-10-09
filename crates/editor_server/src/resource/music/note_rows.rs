@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
 use super::super::validation_error::資源の確認Error;
 use super::instrument::{打楽器Kind, 楽器, 楽器の音Kind};
 use super::value_range::{音高番号の上限, 音高番号の下限};
@@ -53,7 +53,7 @@ impl 音の並び {
             return Ok(());
         };
         for 音高 in 音高一覧 {
-            整数が範囲内であることを確かめる("トラック定義.音の並び.音高の行一覧", i64::from(*音高), i64::from(音高番号の下限), i64::from(音高番号の上限))?;
+            check整数が範囲内であること("トラック定義.音の並び.音高の行一覧", i64::from(*音高), i64::from(音高番号の下限), i64::from(音高番号の上限))?;
         }
         Ok(())
     }

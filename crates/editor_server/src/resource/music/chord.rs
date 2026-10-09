@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
 use super::super::validation_error::資源の確認Error;
 use super::value_range::{和音の根音の上限, 和音の根音の下限, 和音の続くステップ数の上限, 和音の続くステップ数の下限};
 
@@ -34,7 +34,7 @@ pub struct 和音 {
 
 impl 和音 {
     pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        整数が範囲内であることを確かめる("和音.根音", i64::from(self.根音), i64::from(和音の根音の下限), i64::from(和音の根音の上限))?;
-        整数が範囲内であることを確かめる("和音.続くステップ数", i64::from(self.続くステップ数), i64::from(和音の続くステップ数の下限), i64::from(和音の続くステップ数の上限))
+        check整数が範囲内であること("和音.根音", i64::from(self.根音), i64::from(和音の根音の下限), i64::from(和音の根音の上限))?;
+        check整数が範囲内であること("和音.続くステップ数", i64::from(self.続くステップ数), i64::from(和音の続くステップ数の下限), i64::from(和音の続くステップ数の上限))
     }
 }

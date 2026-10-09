@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use super::reference_resolution::コマンドの指し先の解決係;
 use crate::resource::music::value_range::{音量と効果の比の上限, 音量と効果の比の下限};
-use crate::resource::numeric_check::小数が範囲内であることを確かめる;
+use crate::resource::numeric_check::check小数が範囲内であること;
 use crate::resource::validation_error::資源の確認Error;
 use crate::resource::{コード進行参照, 楽器};
 
@@ -40,7 +40,7 @@ impl トラックの楽器を変える {
     /// 音の並びの音の種類(音高・打楽器)と食い違う楽器を拒むのは、打楽器の行へ音高の楽器が載った楽曲
     /// (逆も同様)を作らせないためである(参照: `_doc/設計/楽曲エディター.md`「判断17」)。
     pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        let トラック = 解決係.トラックを引く(self.トラックの位置)?;
+        let トラック = 解決係.findトラック(self.トラックの位置)?;
         if トラック.音の並び.受け入れる楽器か(self.新しい楽器) {
             return Ok(());
         }
@@ -53,16 +53,16 @@ impl トラックの楽器を変える {
 
 impl トラックの音量を変える {
     pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.トラックを引く(self.トラックの位置)?;
-        小数が範囲内であることを確かめる("楽曲編集コマンド.新しい音量", self.新しい音量, 音量と効果の比の下限, 音量と効果の比の上限)
+        解決係.findトラック(self.トラックの位置)?;
+        check小数が範囲内であること("楽曲編集コマンド.新しい音量", self.新しい音量, 音量と効果の比の下限, 音量と効果の比の上限)
     }
 }
 
 impl トラックの進行の割り当てを変える {
     pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.トラックを引く(self.トラックの位置)?;
+        解決係.findトラック(self.トラックの位置)?;
         match &self.新しい進行の割り当て {
-            Some(参照) => 解決係.進行の参照が解決できることを確かめる(参照),
+            Some(参照) => 解決係.check進行の参照が解決できること(参照),
             None => Ok(()),
         }
     }

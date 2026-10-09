@@ -3,7 +3,7 @@
 use blitz_engine::チャンク一辺エラー;
 use blitz_math::座標変換エラー;
 use blitz_render::レンダラーエラー;
-use blitz_scene_conversion::描画入力エラー;
+use blitz_scene_conversion::描画入力の変換Error;
 use blitz_terrain_bake::地形の焼きのエラー;
 use thiserror::Error;
 
@@ -27,7 +27,7 @@ pub enum 地面を表示できない理由 {
     チャンクの中心を求められなかった(#[from] 座標変換エラー),
     /// 地面の描画対象を描画の形式へ変換できなかった。
     #[error("地面の描画対象を描画の形式へ変換できなかった: {0}")]
-    描画の形式へ変換できなかった(#[from] 描画入力エラー),
+    描画の形式へ変換できなかった(#[from] 描画入力の変換Error),
     /// レンダラーが描画束の追加か差し替えを拒んだ。
     #[error("レンダラーが地面の描画束の追加か差し替えを拒んだ: {0}")]
     レンダラーが拒んだ(#[from] レンダラーエラー),

@@ -41,7 +41,7 @@ pub use building_outline_catalog::{
 pub use chunk_coordinate::チャンク座標;
 pub use chunk_road::チャンクの道路;
 pub use chunk_structure::チャンク構造;
-pub use chunk_structure_version::チャンク構造移行エラー;
+pub use chunk_structure_version::チャンク構造移行Error;
 pub(crate) use chunk_structure_version::読み込んだチャンク構造の版;
 pub use coarse_cell_paint::粗マスの塗り;
 pub use command::{
@@ -54,7 +54,7 @@ pub use grid::{チャンクの高さ編集, マザーハイトマップ, 地表�
 pub use material_board::マテリアル台帳;
 pub use material_definition::マテリアル定義;
 pub use material_layer_assignment::層割当;
-pub use music::楽曲の版の移行エラー;
+pub use music::楽曲の版の移行Error;
 pub(crate) use music::読み込んだ楽曲の版;
 pub use music::{
     コード進行, コード進行参照, テンポの上限, テンポの下限, テンポを変える, トラックの格子, トラックの楽器を変える, トラックKind, トラックの進行の割り当てを変える, トラックの音量を変える, トラック定義, パターン, パターンID, パターンの小節数の上限,

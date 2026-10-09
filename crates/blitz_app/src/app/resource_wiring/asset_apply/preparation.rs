@@ -11,11 +11,11 @@ use super::validation::反映前の検査を通す;
 use crate::app::resource_wiring::hot_reload_check::ホットリロードの反映先;
 use crate::app::streaming::ストリーミングの有無;
 use crate::hot_reload::公開済みの実行時アセット一式;
-use blitz_scene_conversion::地表の層のタイル一式;
+use blitz_scene_conversion::地表の層ごとのタイル素材;
 
 pub(super) struct 反映準備 {
     pub(super) 高さ場: crate::world_execution::contract::ゲーム用高さ場,
-    pub(super) 地表の層のタイル: 地表の層のタイル一式,
+    pub(super) 地表の層のタイル: 地表の層ごとのタイル素材,
     pub(super) 起動時シーン: 起動時シーンの反映準備,
     pub(super) チャンク目録: blitz_engine::チャンク目録,
     pub(super) 旧世界の束一覧: Vec<描画束ID>, // ストリーミングを使わない起動では空

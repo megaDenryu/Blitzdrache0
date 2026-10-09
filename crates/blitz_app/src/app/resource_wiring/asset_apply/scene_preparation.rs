@@ -10,7 +10,7 @@ use crate::app::draw_bundle_ledger::描画束の台帳;
 use crate::app::scene_load::{起動時シーンの所有チャンク, 起動時シーンの束ID};
 use crate::hot_reload::起動時シーンの更新;
 use crate::world_execution::世界実行;
-use blitz_scene_conversion::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画対象の並べ方, 束の描画入力, 束の登録一式};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画対象の並べ方, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
 
 pub(super) enum 起動時シーンの反映準備 {
     同じ内容 {
@@ -25,7 +25,7 @@ pub(super) enum 起動時シーンの反映準備 {
 /// レンダラーへ渡す描画シーンと、その直後に台帳へ据える2つ。3つは同じシーンから同時に作られ、別々に据えると束と台帳が食い違う。
 pub(super) struct 起動時シーンの差し替え材料 {
     pub(super) 描画シーン: 描画シーン素材,
-    pub(super) 登録一式: 束の登録一式,
+    pub(super) 登録一式: 可視材料とプリミティブ描画項目の登録,
     pub(super) 遠景: Option<束の描画入力>, // 遠景を持たない世界では無い
 }
 

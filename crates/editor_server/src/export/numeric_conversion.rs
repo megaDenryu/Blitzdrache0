@@ -3,7 +3,7 @@
 
 use super::error::書き出しError;
 
-pub(super) fn チャンク添字へ変換する(値: u32) -> Result<i32, 書き出しError> {
+pub(super) fn try_toチャンク添字(値: u32) -> Result<i32, 書き出しError> {
     i32::try_from(値).map_err(|_| 書き出しError::数値変換に失敗(format!("チャンク添字がi32へ収まらない: {値}")))
 }
 

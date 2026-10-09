@@ -59,7 +59,7 @@ pub(crate) enum 起動エラー {
     #[error("チャンク座標(x={}, z={})の描画束IDが起動時シーンまたは遠景の予約束IDと衝突する", .0.x(), .0.z())]
     ストリーミング束ID衝突(blitz_engine::チャンク座標),
     #[error("束の描画入力を組み立てられない: {0}")]
-    描画入力不正(#[from] blitz_scene_conversion::描画入力エラー),
+    描画入力不正(#[from] blitz_scene_conversion::描画入力の変換Error),
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材エラー),
     #[error("布の構築に失敗した: {0}")]

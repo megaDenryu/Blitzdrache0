@@ -2,7 +2,7 @@
 //! 合成(has-a)で使う共通の土台であり、一辺の頂点数とバイト列の対応を1箇所で守る。
 //! JSONへは載らないためts-rsを持たず、Rust側だけの値オブジェクトとして private フィールドで包む。
 
-use super::square_grid_validation::バイト長を検証する;
+use super::square_grid_validation::checkバイト長;
 use crate::resource::validation_error::資源の確認Error;
 
 pub(super) struct 正方形バイト格子 {
@@ -12,7 +12,7 @@ pub(super) struct 正方形バイト格子 {
 
 impl 正方形バイト格子 {
     pub(super) fn 生成する(一辺の頂点数: u32, 一頂点あたりバイト数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
-        バイト長を検証する(一辺の頂点数, 一頂点あたりバイト数, &バイト列)?;
+        checkバイト長(一辺の頂点数, 一頂点あたりバイト数, &バイト列)?;
         Ok(Self { 一辺の頂点数, バイト列 })
     }
 

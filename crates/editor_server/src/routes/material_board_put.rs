@@ -4,7 +4,7 @@
 
 use axum::{body::Bytes, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
-use crate::{resource::マテリアル台帳, server_state::サーバー状態, storage::プロジェクト保管庫, storage::保存要求エラー};
+use crate::{resource::マテリアル台帳, server_state::サーバー状態, storage::プロジェクト保管庫, storage::保存要求Error};
 
 pub async fn マテリアル台帳を保存する(State(状態): State<サーバー状態>, 本文: Bytes) -> Response {
     match データを検証して保存する(&状態, &本文) {
@@ -13,7 +13,7 @@ pub async fn マテリアル台帳を保存する(State(状態): State<サーバ
     }
 }
 
-fn データを検証して保存する(状態: &サーバー状態, 本文: &[u8]) -> Result<(), 保存要求エラー> {
+fn データを検証して保存する(状態: &サーバー状態, 本文: &[u8]) -> Result<(), 保存要求Error> {
     let データ: マテリアル台帳 = serde_json::from_slice(本文)?;
     状態.保管庫().マテリアル台帳を検証して保存する(データ)
 }

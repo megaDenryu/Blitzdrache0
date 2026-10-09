@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
 use super::super::validation_error::資源の確認Error;
 use super::pattern_id::パターンID;
 use super::pattern_roster::パターンの名簿;
@@ -22,7 +22,7 @@ pub struct 曲の節 {
 
 impl 曲の節 {
     pub(super) fn 検証する(&self, パターンの名簿: &パターンの名簿<'_>) -> Result<(), 資源の確認Error> {
-        パターンの名簿.名乗りが実在することを確かめる(&self.パターンの名乗り)?;
-        整数が範囲内であることを確かめる("曲の節.繰り返し回数", i64::from(self.繰り返し回数), i64::from(曲の節の繰り返し回数の下限), i64::from(曲の節の繰り返し回数の上限))
+        パターンの名簿.check名乗りが実在すること(&self.パターンの名乗り)?;
+        check整数が範囲内であること("曲の節.繰り返し回数", i64::from(self.繰り返し回数), i64::from(曲の節の繰り返し回数の下限), i64::from(曲の節の繰り返し回数の上限))
     }
 }

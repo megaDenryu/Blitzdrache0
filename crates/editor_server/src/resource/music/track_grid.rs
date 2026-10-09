@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
 use super::super::validation_error::資源の確認Error;
 use super::value_range::{格子のセルの値の上限, 格子のセルの値の下限};
 
@@ -22,7 +22,7 @@ pub struct トラックの格子 {
 impl トラックの格子 {
     /// 行の本数がトラックの音の並びと同じで、各行がパターンの小節数から決まるステップ数を持ち、
     /// 各セルの値が0から4に収まることを確かめる。
-    pub(super) fn 音の並びに沿うことを確かめる(&self, 音の並びの行数: usize, ステップ数: usize) -> Result<(), 資源の確認Error> {
+    pub(super) fn check音の並びに沿うこと(&self, 音の並びの行数: usize, ステップ数: usize) -> Result<(), 資源の確認Error> {
         if self.行一覧.len() != 音の並びの行数 {
             return Err(資源の確認Error::件数が期待と違う {
                 フィールド名: "トラックの格子.行一覧",
@@ -31,14 +31,14 @@ impl トラックの格子 {
             });
         }
         for 行 in &self.行一覧 {
-            行1つが格子の長さに収まることを確かめる(行, ステップ数)?;
+            check行1つが格子の長さに収まること(行, ステップ数)?;
         }
         Ok(())
     }
 }
 
 /// 依存も副作用も持たない純粋な検査のため自由関数として置く(CLAUDE.md「自由関数の許容2条件」(a))。
-fn 行1つが格子の長さに収まることを確かめる(行: &[u8], ステップ数: usize) -> Result<(), 資源の確認Error> {
+fn check行1つが格子の長さに収まること(行: &[u8], ステップ数: usize) -> Result<(), 資源の確認Error> {
     if 行.len() != ステップ数 {
         return Err(資源の確認Error::件数が期待と違う {
             フィールド名: "トラックの格子.行一覧の1行",
@@ -47,7 +47,7 @@ fn 行1つが格子の長さに収まることを確かめる(行: &[u8], ステ
         });
     }
     for セル in 行 {
-        整数が範囲内であることを確かめる("トラックの格子.行一覧のセル", i64::from(*セル), i64::from(格子のセルの値の下限), i64::from(格子のセルの値の上限))?;
+        check整数が範囲内であること("トラックの格子.行一覧のセル", i64::from(*セル), i64::from(格子のセルの値の下限), i64::from(格子のセルの値の上限))?;
     }
     Ok(())
 }

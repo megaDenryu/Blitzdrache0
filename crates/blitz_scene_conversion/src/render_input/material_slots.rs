@@ -7,14 +7,14 @@
 use blitz_engine::材質集合;
 use blitz_render::{材質スロット素材, 材質スロット素材一覧};
 
-use super::super::surface_layer_tiles::地表の層のタイル一式;
+use super::super::surface_layer_tiles::地表の層ごとのタイル素材;
 use super::convert;
-use super::描画入力エラー;
+use super::描画入力の変換Error;
 
-pub(super) fn 材質集合を材質スロット素材一覧へ変換する(材質集合: &材質集合, 地表の層のタイル: &地表の層のタイル一式) -> Result<材質スロット素材一覧, 描画入力エラー> {
+pub(super) fn to材質スロット素材一覧(材質集合: &材質集合, 地表の層のタイル: &地表の層ごとのタイル素材) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
     let mut 素材一覧 = Vec::with_capacity(材質集合.件数());
     for 割当 in 材質集合.割当一覧() {
-        let マテリアル = convert::マテリアルを変換する(&割当.マテリアル, 地表の層のタイル)?;
+        let マテリアル = convert::try_toマテリアル素材(&割当.マテリアル, 地表の層のタイル)?;
         素材一覧.push(材質スロット素材::生成する(割当.スロット.番号を返す(), マテリアル));
     }
     let mut 反復 = 素材一覧.into_iter();

@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::{最小件数以上であることを確かめる, 正の有限数であることを確かめる};
+use super::numeric_check::{check最小件数以上であること, check正の有限数であること};
 use super::position::位置3次元;
 use super::validation_error::資源の確認Error;
 
@@ -23,8 +23,8 @@ impl 広域道路 {
         for 制御点 in &self.制御点列 {
             制御点.検証する()?;
         }
-        正の有限数であることを確かめる("広域道路.全幅メートル", self.全幅メートル)?;
-        最小件数以上であることを確かめる("広域道路.細分割数", self.細分割数, 1)?;
+        check正の有限数であること("広域道路.全幅メートル", self.全幅メートル)?;
+        check最小件数以上であること("広域道路.細分割数", self.細分割数, 1)?;
         Ok(())
     }
 }

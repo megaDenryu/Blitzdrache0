@@ -14,12 +14,12 @@ pub(super) struct コマンドの指し先の解決係<'楽曲の借り> {
 }
 
 impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
-    pub(super) fn 楽曲を借りて生成する(対象の楽曲: &'楽曲の借り 楽曲) -> Self {
+    pub(super) fn from楽曲(対象の楽曲: &'楽曲の借り 楽曲) -> Self {
         Self { 対象の楽曲 }
     }
 
     /// 位置で指したトラックを引く。楽器の組み合わせの検査が引いたトラックの種類を要するため、位置の判定だけでなく本体を返す。
-    pub(super) fn トラックを引く(&self, トラックの位置: u32) -> Result<&トラック定義, 資源の確認Error> {
+    pub(super) fn findトラック(&self, トラックの位置: u32) -> Result<&トラック定義, 資源の確認Error> {
         let 位置 = usize::try_from(トラックの位置).unwrap_or(usize::MAX);
         self.対象の楽曲.トラック構成.get(位置).ok_or(資源の確認Error::整数が範囲外 {
             フィールド名: "楽曲編集コマンド.トラックの位置",
@@ -29,7 +29,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
         })
     }
 
-    pub(super) fn パターンを引く(&self, 名乗り: &パターンID) -> Result<&パターン, 資源の確認Error> {
+    pub(super) fn findパターン(&self, 名乗り: &パターンID) -> Result<&パターン, 資源の確認Error> {
         self.対象の楽曲.パターン一覧.iter().find(|パターン| &パターン.名乗り == 名乗り).ok_or_else(|| 資源の確認Error::参照先が存在しない {
             フィールド名: "楽曲編集コマンド.パターンの名乗り",
             値: 名乗り.文字列().to_string(),
@@ -37,8 +37,8 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
     }
 
     /// 追加のコマンドは、まだ使われていない名乗りだけを受け入れる。既にある名乗りを通すと、どちらのパターンを指すか決まらなくなる。
-    pub(super) fn 名乗りが未使用であることを確かめる(&self, 名乗り: &パターンID) -> Result<(), 資源の確認Error> {
-        if self.パターンを引く(名乗り).is_err() {
+    pub(super) fn check名乗りが未使用であること(&self, 名乗り: &パターンID) -> Result<(), 資源の確認Error> {
+        if self.findパターン(名乗り).is_err() {
             return Ok(());
         }
         Err(資源の確認Error::名前が重複している {
@@ -47,7 +47,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
         })
     }
 
-    pub(super) fn 節の位置が曲構成の内側であることを確かめる(&self, 節の位置: u32) -> Result<(), 資源の確認Error> {
+    pub(super) fn check節の位置が曲構成の内側であること(&self, 節の位置: u32) -> Result<(), 資源の確認Error> {
         let 位置 = usize::try_from(節の位置).unwrap_or(usize::MAX);
         if 位置 < self.対象の楽曲.曲構成.len() {
             return Ok(());
@@ -61,7 +61,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
     }
 
     /// 挿入は末尾への追加も兼ねるため、内側の判定と違い曲構成の長さそのものも受け入れる。
-    pub(super) fn 節の挿入位置が曲構成の範囲内であることを確かめる(&self, 節の位置: u32) -> Result<(), 資源の確認Error> {
+    pub(super) fn check節の挿入位置が曲構成の範囲内であること(&self, 節の位置: u32) -> Result<(), 資源の確認Error> {
         let 位置 = usize::try_from(節の位置).unwrap_or(usize::MAX);
         if 位置 <= self.対象の楽曲.曲構成.len() {
             return Ok(());
@@ -74,11 +74,11 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
         })
     }
 
-    pub(super) fn 進行の参照が解決できることを確かめる(&self, 参照: &コード進行参照) -> Result<(), 資源の確認Error> {
-        進行の名簿::独自進行一覧から組み立てる(&self.対象の楽曲.独自進行一覧)?.参照が解決できることを確かめる(参照)
+    pub(super) fn check進行の参照が解決できること(&self, 参照: &コード進行参照) -> Result<(), 資源の確認Error> {
+        進行の名簿::try_from独自進行一覧(&self.対象の楽曲.独自進行一覧)?.参照が解決できることを確かめる(参照)
     }
 
-    pub(super) fn 独自の進行が実在することを確かめる(&self, 名前: &str) -> Result<(), 資源の確認Error> {
+    pub(super) fn check独自の進行が実在すること(&self, 名前: &str) -> Result<(), 資源の確認Error> {
         if self.対象の楽曲.独自進行一覧.iter().any(|進行| 進行.名前 == 名前) {
             return Ok(());
         }

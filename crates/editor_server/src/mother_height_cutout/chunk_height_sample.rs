@@ -14,8 +14,8 @@ pub(crate) struct 高さ関数材料<'a> {
 
 impl 高さ関数材料<'_> {
     pub(crate) fn 高さを求める(&self, 添字x: i16, 添字z: i16) -> f32 {
-        let ローカルx = ローカル添字を求める(添字x, self.チャンクx, self.解像度);
-        let ローカルz = ローカル添字を求める(添字z, self.チャンクz, self.解像度);
+        let ローカルx = calcローカル添字(添字x, self.チャンクx, self.解像度);
+        let ローカルz = calcローカル添字(添字z, self.チャンクz, self.解像度);
         if let (Some(チャンク別), Some(行), Some(列)) = (self.チャンク別バイト列, コア範囲内(ローカルz, self.解像度), コア範囲内(ローカルx, self.解像度)) {
             let 一辺頂点数 = u32::from(self.解像度).saturating_add(1);
             return 格子から高さを読む(チャンク別, 一辺頂点数, 行, 列);
@@ -26,7 +26,7 @@ impl 高さ関数材料<'_> {
     }
 }
 
-fn ローカル添字を求める(添字: i16, チャンク成分: i32, 解像度: u16) -> i32 {
+fn calcローカル添字(添字: i16, チャンク成分: i32, 解像度: u16) -> i32 {
     let 基点 = チャンク成分.saturating_mul(i32::from(解像度));
     i32::from(添字).saturating_sub(基点)
 }

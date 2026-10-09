@@ -5,14 +5,14 @@ use thiserror::Error;
 
 /// 描画対象数が受け取れない値だったこと。
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum 描画対象数エラー {
+pub enum 描画対象数の生成Error {
     /// 0件を渡した。
     #[error("1以上でなければならない")]
     零件は受けない,
 }
 
-impl M不変Data for 描画対象数エラー {}
-impl MValueObject for 描画対象数エラー {}
+impl M不変Data for 描画対象数の生成Error {}
+impl MValueObject for 描画対象数の生成Error {}
 
 /// 計測のために複製する描画対象の件数。1以上である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,8 +23,8 @@ impl MValueObject for 描画対象数 {}
 
 impl 描画対象数 {
     /// 件数を検証して描画対象数を作る。0は拒む。
-    pub fn 生成する(値: u32) -> Result<Self, 描画対象数エラー> {
-        if 値 == 0 { Err(描画対象数エラー::零件は受けない) } else { Ok(Self(値)) }
+    pub fn 生成する(値: u32) -> Result<Self, 描画対象数の生成Error> {
+        if 値 == 0 { Err(描画対象数の生成Error::零件は受けない) } else { Ok(Self(値)) }
     }
 
     /// 走査の件数として使うために`usize`へ写す。

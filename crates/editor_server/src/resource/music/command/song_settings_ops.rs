@@ -6,8 +6,8 @@
 use serde::{Deserialize, Serialize};
 
 use crate::resource::music::value_range::{テンポの上限, テンポの下限};
-use crate::resource::numeric_check::整数が範囲内であることを確かめる;
-use crate::resource::text_check::文字列が空でないことを確かめる;
+use crate::resource::numeric_check::check整数が範囲内であること;
+use crate::resource::text_check::check文字列が空でないこと;
 use crate::resource::validation_error::資源の確認Error;
 use crate::resource::ミキサー設定;
 
@@ -35,7 +35,7 @@ pub struct 楽曲の表示名を変える {
 
 impl テンポを変える {
     pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        整数が範囲内であることを確かめる("楽曲編集コマンド.新しいテンポ", i64::from(self.新しいテンポ), i64::from(テンポの下限), i64::from(テンポの上限))
+        check整数が範囲内であること("楽曲編集コマンド.新しいテンポ", i64::from(self.新しいテンポ), i64::from(テンポの下限), i64::from(テンポの上限))
     }
 }
 
@@ -47,6 +47,6 @@ impl ミキサー設定を変える {
 
 impl 楽曲の表示名を変える {
     pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        文字列が空でないことを確かめる("楽曲編集コマンド.新しい表示名", &self.新しい表示名)
+        check文字列が空でないこと("楽曲編集コマンド.新しい表示名", &self.新しい表示名)
     }
 }

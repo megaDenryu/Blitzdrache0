@@ -14,7 +14,7 @@ use blitz_render::{ライティング入力, 描画束ID};
 
 use crate::app::visibility::{可視判定配線, 選別のつまみ};
 use crate::error::起動エラー;
-use blitz_scene_conversion::{プリミティブ描画項目台帳, 束の登録一式};
+use blitz_scene_conversion::{プリミティブ描画項目台帳, 可視材料とプリミティブ描画項目の登録};
 
 pub(crate) use 描画束の終了時の観測の定義::描画束の終了時の観測;
 pub(in crate::app) use 預けた受け皿の定義::預けた受け皿;
@@ -34,7 +34,7 @@ impl 束ごとの台帳の対 {
     }
 
     /// レンダラーへ束を追加した後に呼ぶ。同じ束IDの登録が残っていれば、2つの台帳とも先に捨ててから入れる。
-    pub(in crate::app) fn 束を登録する(&mut self, 束id: 描画束ID, 登録: 束の登録一式) {
+    pub(in crate::app) fn 束を登録する(&mut self, 束id: 描画束ID, 登録: 可視材料とプリミティブ描画項目の登録) {
         let (可視材料一覧, プリミティブ描画項目一覧) = 登録.可視材料一覧とプリミティブ描画項目一覧へ分ける();
         self.可視判定.束を登録する(束id, 可視材料一覧);
         self.プリミティブ描画項目.束を登録する(束id, プリミティブ描画項目一覧);

@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::building_definition_id::建物定義ID;
-use super::numeric_check::{有限であることを確かめる, 正の有限数であることを確かめる};
+use super::numeric_check::{有限であることを確かめる, check正の有限数であること};
 use super::position::位置3次元;
 use super::validation_error::資源の確認Error;
 
@@ -31,8 +31,8 @@ impl 建物の配置 {
         }
         self.位置.検証する()?;
         有限であることを確かめる("建物の配置.向きラジアン", self.向きラジアン)?;
-        正の有限数であることを確かめる("建物の配置.基礎半径メートル", self.基礎半径メートル)?;
-        正の有限数であることを確かめる("建物の配置.なじみ半径メートル", self.なじみ半径メートル)?;
+        check正の有限数であること("建物の配置.基礎半径メートル", self.基礎半径メートル)?;
+        check正の有限数であること("建物の配置.なじみ半径メートル", self.なじみ半径メートル)?;
         if self.なじみ半径メートル < self.基礎半径メートル {
             return Err(資源の確認Error::なじみ半径が基礎半径を下回る {
                 基礎半径: self.基礎半径メートル,

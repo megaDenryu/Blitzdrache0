@@ -4,6 +4,6 @@
 use super::validation_error::資源の確認Error;
 
 /// 空白だけの文字列も空として拒む。人の目には名前が入っているように見えず、一覧に並べても区別が付かないためである。
-pub(super) fn 文字列が空でないことを確かめる(フィールド名: &'static str, 文字列: &str) -> Result<(), 資源の確認Error> {
+pub(super) fn check文字列が空でないこと(フィールド名: &'static str, 文字列: &str) -> Result<(), 資源の確認Error> {
     if 文字列.trim().is_empty() { Err(資源の確認Error::文字列が空 { フィールド名 }) } else { Ok(()) }
 }

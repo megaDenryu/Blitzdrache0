@@ -19,7 +19,7 @@ pub struct マテリアル台帳 {
 
 impl マテリアル台帳 {
     pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        let 登録済み材質名一覧 = self.登録済み材質名一覧を確かめる()?;
+        let 登録済み材質名一覧 = self.check登録済み材質名一覧()?;
         for 参照先 in self.層割当.参照する材質名一覧() {
             if !登録済み材質名一覧.contains(&参照先) {
                 return Err(資源の確認Error::参照先が存在しない {
@@ -32,7 +32,7 @@ impl マテリアル台帳 {
     }
 
     /// 一覧の各件を検証しつつ、材質名の重複が無いことを確かめて材質名一覧を返す。
-    fn 登録済み材質名一覧を確かめる(&self) -> Result<Vec<&str>, 資源の確認Error> {
+    fn check登録済み材質名一覧(&self) -> Result<Vec<&str>, 資源の確認Error> {
         let mut 材質名一覧: Vec<&str> = Vec::new();
         for マテリアル in &self.マテリアル一覧 {
             マテリアル.検証する()?;

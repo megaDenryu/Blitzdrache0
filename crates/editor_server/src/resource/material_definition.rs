@@ -19,13 +19,13 @@ impl マテリアル定義 {
         if self.エンジン材質名.trim().is_empty() {
             return Err(資源の確認Error::識別子が空);
         }
-        識別色の書式であることを確かめる(&self.識別色)
+        check識別色の書式であること(&self.識別色)
     }
 }
 
 /// "#"に16進6桁が続く書式(例: "#2d5a27")であることを確かめる。純粋関数のため自由関数として
 /// 置く(CLAUDE.md「自由関数の許容2条件」(a))。
-fn 識別色の書式であることを確かめる(値: &str) -> Result<(), 資源の確認Error> {
+fn check識別色の書式であること(値: &str) -> Result<(), 資源の確認Error> {
     let 桁部分 = 値.strip_prefix('#');
     let 書式が正しいか = 桁部分.is_some_and(|桁部分| 桁部分.len() == 6 && 桁部分.chars().all(|文字| 文字.is_ascii_hexdigit()));
     if 書式が正しいか {

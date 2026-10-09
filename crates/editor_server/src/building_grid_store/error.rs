@@ -12,7 +12,7 @@ use crate::failure_response::失敗応答を組み立てる;
 use crate::resource::資源の確認Error;
 
 #[derive(Debug, thiserror::Error)]
-pub enum 建物の格子の保存エラー {
+pub enum 建物の格子の保存Error {
     #[error("要求の本文をJSONとして解釈できない: {0}")]
     Json解釈に失敗(#[from] serde_json::Error),
 
@@ -35,22 +35,22 @@ pub enum 建物の格子の保存エラー {
     カタログを読み戻せない(#[from] crate::resource::建物外形カタログ読み込みエラー),
 }
 
-impl IntoResponse for 建物の格子の保存エラー {
+impl IntoResponse for 建物の格子の保存Error {
     fn into_response(self) -> Response {
         let (状態, 種別) = 状態と種別を決める(&self);
         失敗応答を組み立てる(状態, 種別, self.to_string())
     }
 }
 
-fn 状態と種別を決める(エラー: &建物の格子の保存エラー) -> (StatusCode, &'static str) {
+fn 状態と種別を決める(エラー: &建物の格子の保存Error) -> (StatusCode, &'static str) {
     match エラー {
-        建物の格子の保存エラー::Json解釈に失敗(_) => (StatusCode::BAD_REQUEST, "JSON解析エラー"),
-        建物の格子の保存エラー::検証に失敗(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),
-        建物の格子の保存エラー::経路と本文の識別子が食い違う { .. } => (StatusCode::BAD_REQUEST, "識別子不一致エラー"),
-        建物の格子の保存エラー::ソースの形へ写せない(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),
-        建物の格子の保存エラー::格子を解けない(原因) => 格子の破れの状態と種別(原因),
-        建物の格子の保存エラー::カタログを組み直せない(原因) => カタログの破れの状態と種別(原因),
-        建物の格子の保存エラー::カタログを読み戻せない(_) => (StatusCode::INTERNAL_SERVER_ERROR, "カタログ読み込みエラー"),
+        建物の格子の保存Error::Json解釈に失敗(_) => (StatusCode::BAD_REQUEST, "JSON解析エラー"),
+        建物の格子の保存Error::検証に失敗(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),
+        建物の格子の保存Error::経路と本文の識別子が食い違う { .. } => (StatusCode::BAD_REQUEST, "識別子不一致エラー"),
+        建物の格子の保存Error::ソースの形へ写せない(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),
+        建物の格子の保存Error::格子を解けない(原因) => 格子の破れの状態と種別(原因),
+        建物の格子の保存Error::カタログを組み直せない(原因) => カタログの破れの状態と種別(原因),
+        建物の格子の保存Error::カタログを読み戻せない(_) => (StatusCode::INTERNAL_SERVER_ERROR, "カタログ読み込みエラー"),
     }
 }
 

@@ -5,8 +5,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
-use super::super::text_check::文字列が空でないことを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
+use super::super::text_check::check文字列が空でないこと;
 use super::super::validation_error::資源の確認Error;
 use super::chord_progression::コード進行;
 use super::mixer::ミキサー設定;
@@ -48,12 +48,12 @@ impl 楽曲 {
                 対応: 楽曲の現在の形式版,
             });
         }
-        文字列が空でないことを確かめる("楽曲.表示名", &self.表示名)?;
-        整数が範囲内であることを確かめる("楽曲.テンポ", i64::from(self.テンポ), i64::from(テンポの下限), i64::from(テンポの上限))?;
+        check文字列が空でないこと("楽曲.表示名", &self.表示名)?;
+        check整数が範囲内であること("楽曲.テンポ", i64::from(self.テンポ), i64::from(テンポの下限), i64::from(テンポの上限))?;
         self.ミキサー設定.検証する()?;
-        let 進行の名簿 = 進行の名簿::独自進行一覧から組み立てる(&self.独自進行一覧)?;
-        self.トラック構成を確かめる(&進行の名簿)?;
-        let パターンの名簿 = パターンの名簿::パターン一覧から組み立てる(&self.パターン一覧)?;
+        let 進行の名簿 = 進行の名簿::try_from独自進行一覧(&self.独自進行一覧)?;
+        self.checkトラック構成(&進行の名簿)?;
+        let パターンの名簿 = パターンの名簿::try_fromパターン一覧(&self.パターン一覧)?;
         for パターン in &self.パターン一覧 {
             パターン.検証する(&self.トラック構成, &進行の名簿)?;
         }
@@ -63,7 +63,7 @@ impl 楽曲 {
         Ok(())
     }
 
-    fn トラック構成を確かめる(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
+    fn checkトラック構成(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
         if self.トラック構成.is_empty() {
             return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "楽曲.トラック構成", 値: 0

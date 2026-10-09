@@ -5,7 +5,7 @@
 use blitz_file::絶対ファイルパス;
 use serde::{Serialize, de::DeserializeOwned};
 
-use crate::storage::{保存要求エラー, 読み込みエラー};
+use crate::storage::{保存要求Error, 読み込みエラー};
 
 pub(super) fn json構造体を読む<T: DeserializeOwned>(ファイル: &絶対ファイルパス) -> Result<Option<T>, 読み込みエラー> {
     if !ファイル.在るか() {
@@ -16,7 +16,7 @@ pub(super) fn json構造体を読む<T: DeserializeOwned>(ファイル: &絶対�
     Ok(Some(値))
 }
 
-pub(super) fn json構造体を保存する<T: Serialize>(ファイル: &絶対ファイルパス, データ: &T) -> Result<(), 保存要求エラー> {
+pub(super) fn json構造体を保存する<T: Serialize>(ファイル: &絶対ファイルパス, データ: &T) -> Result<(), 保存要求Error> {
     let 本文 = serde_json::to_string_pretty(データ)?;
     ファイル.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes())?;
     Ok(())
@@ -29,7 +29,7 @@ pub(super) fn バイナリを読む(ファイル: &絶対ファイルパス) -> 
     Ok(Some(ファイル.読む()?))
 }
 
-pub(super) fn バイナリを保存する(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), 保存要求エラー> {
+pub(super) fn バイナリを保存する(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), 保存要求Error> {
     ファイル.親のディレクトリを作って一時ファイル経由で書き込む(バイト列)?;
     Ok(())
 }

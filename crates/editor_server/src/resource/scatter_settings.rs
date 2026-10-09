@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::正の有限数であることを確かめる;
+use super::numeric_check::check正の有限数であること;
 use super::validation_error::資源の確認Error;
 
 /// 散布の設定とは、そのチャンクの植生散布をどの最小間隔・どの乱数の種で
@@ -17,7 +17,7 @@ pub struct 散布の設定 {
 
 impl 散布の設定 {
     pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        正の有限数であることを確かめる("散布の設定.最小間隔メートル", self.最小間隔メートル)?;
+        check正の有限数であること("散布の設定.最小間隔メートル", self.最小間隔メートル)?;
         Ok(())
     }
 }

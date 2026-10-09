@@ -6,8 +6,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
-use super::super::text_check::文字列が空でないことを確かめる;
+use super::super::numeric_check::check整数が範囲内であること;
+use super::super::text_check::check文字列が空でないこと;
 use super::super::validation_error::資源の確認Error;
 use super::pattern_id::パターンID;
 use super::progression_reference::コード進行参照;
@@ -29,8 +29,8 @@ pub struct パターン {
 
 impl パターン {
     pub(super) fn 検証する(&self, トラック構成: &[トラック定義], 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
-        文字列が空でないことを確かめる("パターン.表示名", &self.表示名)?;
-        整数が範囲内であることを確かめる("パターン.小節数", i64::from(self.小節数), 1, i64::from(パターンの小節数の上限))?;
+        check文字列が空でないこと("パターン.表示名", &self.表示名)?;
+        check整数が範囲内であること("パターン.小節数", i64::from(self.小節数), 1, i64::from(パターンの小節数の上限))?;
         進行の名簿.参照が解決できることを確かめる(&self.進行の参照)?;
         if self.格子.len() != トラック構成.len() {
             return Err(資源の確認Error::件数が期待と違う {
@@ -41,7 +41,7 @@ impl パターン {
         }
         let ステップ数 = 小節数からステップ数を求める(self.小節数);
         for (格子, トラック) in self.格子.iter().zip(トラック構成) {
-            格子.音の並びに沿うことを確かめる(トラック.音の並び.行数(), ステップ数)?;
+            格子.check音の並びに沿うこと(トラック.音の並び.行数(), ステップ数)?;
         }
         Ok(())
     }
