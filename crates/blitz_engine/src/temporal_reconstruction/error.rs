@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 時間再構成エラー {
+pub enum 時間再構成の計算Error {
     #[error("{項目}が値域を外れた: {値}")]
     値域外 { 項目: &'static str, 値: f32 },
     #[error("{項目}が値域を外れた: {値}")]
@@ -16,7 +16,7 @@ pub enum 時間再構成エラー {
     要素が空 { 項目: &'static str },
 }
 
-impl 時間再構成エラー {
+impl 時間再構成の計算Error {
     pub(super) fn 値域外(項目: &'static str, 値: f32) -> Self {
         Self::値域外 { 項目, 値 }
     }

@@ -4,7 +4,7 @@
 //! 見かけの明るさに比例して目立つためである。緑に大きな重みが載るBT.709の係数を使うのはそのためである。
 
 use super::constants::{緑の重み, 赤の重み, 青の重み};
-use super::error::時間再構成エラー;
+use super::error::時間再構成の計算Error;
 use super::linear_color::線形色;
 
 /// 線形の色の見かけの明るさ。
@@ -15,9 +15,9 @@ pub struct 相対輝度 {
 }
 
 impl 相対輝度 {
-    pub fn 生成する(値: f32) -> Result<Self, 時間再構成エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 時間再構成の計算Error> {
         if !値.is_finite() || 値 < 0.0 {
-            return Err(時間再構成エラー::値域外("相対輝度", 値));
+            return Err(時間再構成の計算Error::値域外("相対輝度", 値));
         }
         Ok(Self { 値 })
     }

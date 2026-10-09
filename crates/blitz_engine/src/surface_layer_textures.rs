@@ -16,9 +16,9 @@ mod texture_set;
 mod tile;
 
 pub use engine_material_name::エンジン材質名;
-pub use error::地表層テクスチャ集エラー;
+pub use error::地表層テクスチャ集の生成Error;
 pub use layer_index::地表層ごとの材質索引;
-pub use load_error::地表層テクスチャ集読込エラー;
+pub use load_error::地表層テクスチャ集の読み込みError;
 pub use reader::地表層テクスチャ集の読み口;
 pub use stable_id::世界の地表層テクスチャ集の安定IDの文字列;
 pub use texture_set::地表層テクスチャ集;

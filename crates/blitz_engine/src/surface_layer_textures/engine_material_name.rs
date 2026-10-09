@@ -4,16 +4,16 @@
 //! 裸の`String`で運ばないのは、材質名・ファイル名・表示名が同じ型になり、取り違えても型が通るためである。
 //! 生の文字列へ戻るのはファイル名の組み立てと直列化の境界だけであり、その口を`文字列`に限る。
 
-use super::error::地表層テクスチャ集エラー;
+use super::error::地表層テクスチャ集の生成Error;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[repr(transparent)]
 pub struct エンジン材質名(String);
 
 impl エンジン材質名 {
-    pub fn 生成する(文字列: &str) -> Result<Self, 地表層テクスチャ集エラー> {
+    pub fn try_new(文字列: &str) -> Result<Self, 地表層テクスチャ集の生成Error> {
         if 文字列.trim().is_empty() {
-            return Err(地表層テクスチャ集エラー::材質名が空);
+            return Err(地表層テクスチャ集の生成Error::材質名が空);
         }
         Ok(Self(文字列.to_string()))
     }

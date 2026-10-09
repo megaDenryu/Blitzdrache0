@@ -6,14 +6,14 @@
 
 use super::アセットの実行時形式の読み書きError;
 use crate::asset::texture_storage::格納済みテクスチャの生成Error;
-use crate::surface_layer_textures::地表層テクスチャ集エラー;
+use crate::surface_layer_textures::地表層テクスチャ集の生成Error;
 
 #[derive(Debug, thiserror::Error)]
 pub enum 地表層テクスチャ集の実行時形式の読み書きError {
     #[error(transparent)]
     共通形式の失敗(#[from] アセットの実行時形式の読み書きError),
     #[error(transparent)]
-    テクスチャ集の内容の失敗(#[from] 地表層テクスチャ集エラー),
+    テクスチャ集の内容の失敗(#[from] 地表層テクスチャ集の生成Error),
     #[error(transparent)]
     タイルのテクスチャの失敗(#[from] 格納済みテクスチャの生成Error),
     #[error("地表層テクスチャ集のタイルがベースカラーのテクスチャを持たない: 材質名={材質名}")]

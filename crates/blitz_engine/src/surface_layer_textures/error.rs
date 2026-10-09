@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 地表層テクスチャ集エラー {
+pub enum 地表層テクスチャ集の生成Error {
     #[error("地表層テクスチャ集がタイルを1枚も持たない")]
     タイルが1枚も無い,
     #[error("地表層テクスチャ集のタイルの材質名が重複している: {0}")]

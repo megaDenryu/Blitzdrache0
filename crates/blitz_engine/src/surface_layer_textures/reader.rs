@@ -4,7 +4,7 @@
 //! 登録があってファイルが読めない場合を無言で「持たない世界」へ落とさないのは、タイルを焼いたはずの
 //! 世界で地表が塗り分けられない理由が読み取れなくなるためである。
 
-use super::load_error::地表層テクスチャ集読込エラー;
+use super::load_error::地表層テクスチャ集の読み込みError;
 use super::stable_id::世界の地表層テクスチャ集の安定IDの文字列;
 use super::texture_set::地表層テクスチャ集;
 use crate::asset::runtime_format::実行時形式から地表層テクスチャ集を読む;
@@ -17,7 +17,7 @@ pub enum 地表層テクスチャ集の読み口 {
 }
 
 impl 地表層テクスチャ集の読み口 {
-    pub fn カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集読込エラー> {
+    pub fn カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集の読み込みError> {
         let id = アセットID::try_new(世界の地表層テクスチャ集の安定IDの文字列)?;
         let Some(パス) = カタログ.パスを参照する(&id) else {
             return Ok(Self::テクスチャ集を持たない世界);

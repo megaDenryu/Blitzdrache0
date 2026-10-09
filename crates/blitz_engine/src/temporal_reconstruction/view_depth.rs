@@ -7,7 +7,7 @@
 
 use blitz_math::メートル;
 
-use super::error::時間再構成エラー;
+use super::error::時間再構成の計算Error;
 
 /// カメラの視線方向に測った面までの隔たり。
 /// 不変条件: 有限かつ正である。カメラの後ろや近クリップ面の上の点は画面に現れない。
@@ -17,9 +17,9 @@ pub struct ビュー空間の奥行き {
 }
 
 impl ビュー空間の奥行き {
-    pub fn 生成する(値: メートル) -> Result<Self, 時間再構成エラー> {
+    pub fn try_new(値: メートル) -> Result<Self, 時間再構成の計算Error> {
         if !値.値().is_finite() || 値.値() <= 0.0 {
-            return Err(時間再構成エラー::値域外("ビュー空間の奥行き", 値.値()));
+            return Err(時間再構成の計算Error::値域外("ビュー空間の奥行き", 値.値()));
         }
         Ok(Self { 値 })
     }

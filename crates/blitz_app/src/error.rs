@@ -41,7 +41,7 @@ pub(crate) enum 起動エラー {
     #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     高さ場読込失敗(#[from] blitz_engine::height_field::高さ場読込エラー),
     #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集読込エラー),
+    地表層テクスチャ集読込失敗(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集の読み込みError),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     チャンク目録読込失敗(blitz_engine::実行時チャンク目録読込エラー),
     #[error("チャンクストリーミングの進行に失敗した: {0}")]

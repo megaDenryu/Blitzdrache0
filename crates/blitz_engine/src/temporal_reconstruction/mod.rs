@@ -54,10 +54,10 @@ mod value_object_tests;
 
 pub use current_frame_ratio::今のフレームの寄与率;
 pub use disocclusion_tolerance::出現領域の相対許容;
-pub use error::時間再構成エラー;
+pub use error::時間再構成の計算Error;
 pub use exponential_moving_average::指数移動平均で混ぜる;
 pub use history_admission::{履歴の採否, 履歴を採るか判定する};
-pub use jitter_sequence::画素を単位とするずらしを求める;
+pub use jitter_sequence::try_calc画素を単位とするずらし;
 pub use linear_color::線形色;
 pub use luminance_weighted_blend::輝度で重み付けて混ぜる;
 pub use method::時間再構成方式;

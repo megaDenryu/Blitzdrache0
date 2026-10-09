@@ -7,7 +7,7 @@
 //! 絶対の長さで持つと、近くでは緩すぎて遠くでは厳しすぎる1つの値しか選べない。
 
 use super::constants::既定の出現領域の相対許容;
-use super::error::時間再構成エラー;
+use super::error::時間再構成の計算Error;
 use super::view_depth::ビュー空間の奥行き;
 
 /// 同じ面のものだと認める奥行きの食い違いの上限を、今のフレームの奥行きへの割合で表した値。
@@ -18,9 +18,9 @@ pub struct 出現領域の相対許容 {
 }
 
 impl 出現領域の相対許容 {
-    pub fn 生成する(値: f32) -> Result<Self, 時間再構成エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 時間再構成の計算Error> {
         if !値.is_finite() || 値 <= 0.0 || 値 >= 1.0 {
-            return Err(時間再構成エラー::値域外("出現領域の相対許容", 値));
+            return Err(時間再構成の計算Error::値域外("出現領域の相対許容", 値));
         }
         Ok(Self { 値 })
     }
