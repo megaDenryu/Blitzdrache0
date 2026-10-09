@@ -23,7 +23,7 @@ mod summary;
 
 use std::process::ExitCode;
 
-use error::間引きの段差の計測エラー;
+use error::間引きの段差の計測Error;
 
 use crate::acceptance::{アプリの起こし方, 描画検収の実行環境};
 
@@ -43,8 +43,8 @@ pub fn 遠方環境更新境界を実測する() -> ExitCode {
     }
 }
 
-fn 計測する(出力ルート: &検証の出力ルート) -> Result<String, 間引きの段差の計測エラー> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(間引きの段差の計測エラー::目視見本世界を用意できなかった)?;
+fn 計測する(出力ルート: &検証の出力ルート) -> Result<String, 間引きの段差の計測Error> {
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(間引きの段差の計測Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().遠方環境の更新の段差の実測();
     let マスクの実行環境 = 描画検収の実行環境::作る(
         アプリの起こし方::毎回cargoに構築させて起動する,

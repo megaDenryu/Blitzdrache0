@@ -11,7 +11,7 @@ mod asset_preparation;
 #[path = "composition/継ぎ目を見る構図が課す判定の強さ.rs"]
 mod 継ぎ目を見る構図が課す判定の強さ;
 
-use super::error::距離区分の継ぎ目の検収エラー;
+use super::error::距離区分の継ぎ目の検収Error;
 use crate::verify::{多段影の継ぎ目の検収のパス, 検証の出力ルート};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,11 +21,11 @@ pub(super) enum 継ぎ目を見る構図 {
 }
 
 impl 継ぎ目を見る構図 {
-    pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<Self, 距離区分の継ぎ目の検収エラー> {
+    pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<Self, 距離区分の継ぎ目の検収Error> {
         match 引数一覧 {
             [] => Ok(Self::検証用地形世界),
             [引数] if 引数 == "--large-world" => Ok(Self::大規模世界),
-            _ => Err(距離区分の継ぎ目の検収エラー::引数が不正(引数一覧.join(" "))),
+            _ => Err(距離区分の継ぎ目の検収Error::引数が不正(引数一覧.join(" "))),
         }
     }
 

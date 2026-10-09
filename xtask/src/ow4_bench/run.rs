@@ -13,9 +13,9 @@ use crate::report_parse::計数報告;
 use crate::streaming_report::ストリーミング要約報告;
 
 use super::condition::計測条件;
-use super::error::物量計測エラー;
+use super::error::物量計測Error;
 use super::gpu_table::GPU時間;
-use super::measure::{CPU区間一式, Vulkan確保};
+use super::measure::{CPUの各区間の分布, Vulkan確保};
 use launch_arguments::{上限の文字列, 引数を作る};
 
 mod launch_arguments;
@@ -28,7 +28,7 @@ const 採取間隔: Duration = Duration::from_secs(1);
 const 制限時間: Duration = Duration::from_secs(300);
 
 pub(super) struct 一回の実行 {
-    pub(super) 区間: CPU区間一式,
+    pub(super) 区間: CPUの各区間の分布,
     pub(super) gpu: GPU時間,
     pub(super) 確保: Vulkan確保,
     pub(super) 計数: 計数報告,
@@ -39,13 +39,13 @@ pub(super) struct 一回の実行 {
 
 pub(super) fn 走らせる(
     出力先: &計測の出力のパス, 名前: &str, アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 条件: &計測条件
-) -> Result<一回の実行, 物量計測エラー> {
+) -> Result<一回の実行, 物量計測Error> {
     let 上限 = 上限の文字列();
     let 引数一覧 = 引数を作る(アセットルート, シェーダー入口, &上限, 条件);
     起動引数で走らせる(出力先, 名前, &引数一覧)
 }
 
-pub(super) fn 起動引数で走らせる(出力先: &計測の出力のパス, 名前: &str, 引数一覧: &[String]) -> Result<一回の実行, 物量計測エラー> {
+pub(super) fn 起動引数で走らせる(出力先: &計測の出力のパス, 名前: &str, 引数一覧: &[String]) -> Result<一回の実行, 物量計測Error> {
     let 標準出力先 = 出力先.実行のログのファイル(名前.to_string());
     let 引数参照: Vec<&str> = 引数一覧.iter().map(String::as_str).collect();
     println!("[xtask] 計測実行{名前}: {}", 引数参照.join(" "));
@@ -56,15 +56,15 @@ pub(super) fn 起動引数で走らせる(出力先: &計測の出力のパス, 
         制限時間,
         標準出力先: Some(&標準出力先),
     };
-    let プロセス = 実行しながら採取する(&条件).ok_or_else(|| 物量計測エラー::実行が標本を1つも採れなかった { 名前: 名前.to_string() })?;
-    let 標準出力 = 標準出力先.文字列として読む().map_err(|誤り| 物量計測エラー::実行の標準出力を読めなかった { パス: 標準出力先.clone(), 誤り })?;
+    let プロセス = 実行しながら採取する(&条件).ok_or_else(|| 物量計測Error::実行が標本を1つも採れなかった { 名前: 名前.to_string() })?;
+    let 標準出力 = 標準出力先.文字列として読む().map_err(|誤り| 物量計測Error::実行の標準出力を読めなかった { パス: 標準出力先.clone(), 誤り })?;
     let 報告 = 終了時報告::取り込む(&検収の実行名::生成する(名前)?, 標準出力, String::new());
     読み取る(&報告, プロセス)
 }
 
 /// 注意: ファイルへ落とした標準出力を終了時報告として包み直す。この実行は採取のあいだ標準出力をファイルへ流すため、
 /// 起動のセッションからは報告が返らない。
-fn 読み取る(報告: &終了時報告, プロセス: メモリ最大) -> Result<一回の実行, 物量計測エラー> {
+fn 読み取る(報告: &終了時報告, プロセス: メモリ最大) -> Result<一回の実行, 物量計測Error> {
     let 計数 = crate::report_parse::終了時報告から計数報告を取り出す(報告)?;
     検証層のエラーと警告.零件であることを課す(計数.検証層の指摘件数)?;
     Ok(一回の実行 {

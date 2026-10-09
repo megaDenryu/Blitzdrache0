@@ -13,13 +13,13 @@ mod display;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
 use crate::release_build::計測用の構築の破れ;
-use crate::world_setup::検収世界の用意の破れ;
+use crate::world_setup::検収世界の用意Error;
 
 #[derive(Debug)]
 pub(super) enum 点光源の影の検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
-    検収世界を用意できなかった(検収世界の用意の破れ),
+    検収世界を用意できなかった(検収世界の用意Error),
     計測用の構築が失敗した(計測用の構築の破れ),
 }
 

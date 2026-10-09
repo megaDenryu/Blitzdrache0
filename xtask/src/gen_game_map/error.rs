@@ -8,15 +8,15 @@
 use super::種の選択肢の文字列;
 
 #[derive(Debug)]
-pub(super) enum 種の引数の破れ {
+pub(super) enum 種の引数の解析Error {
     引数が選択肢と値の2語でない,
     知らない引数を渡された { 文字列: String },
     種を32ビットの非負整数として読めない { 文字列: String, 誤り: std::num::ParseIntError },
 }
 
-impl std::error::Error for 種の引数の破れ {}
+impl std::error::Error for 種の引数の解析Error {}
 
-impl std::fmt::Display for 種の引数の破れ {
+impl std::fmt::Display for 種の引数の解析Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::引数が選択肢と値の2語でない => {

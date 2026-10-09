@@ -23,7 +23,7 @@ mod summary;
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
-use error::自動露出の検収エラー;
+use error::自動露出の検収Error;
 
 /// 判定に使う時刻。正午は明部が上寄りで画面全体の分布が広く、集計と導出の食い違いが最も出やすい。
 const 正午の一日内秒: &str = "43200";
@@ -41,8 +41,8 @@ pub(crate) fn 自動露出を判定する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 自動露出の検収エラー> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(自動露出の検収エラー::目視見本世界を用意できなかった)?;
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 自動露出の検収Error> {
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(自動露出の検収Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().自動露出の検収().このディレクトリ().clone();
     let 実行環境 = run::実行環境を作る(出力ルート, 出力先.clone())?;
 

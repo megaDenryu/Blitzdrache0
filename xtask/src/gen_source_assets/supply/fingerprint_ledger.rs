@@ -13,7 +13,7 @@
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 内容ハッシュ};
 use blitz_file::絶対ファイルパス;
 
-use super::error::生成物のソースアセットの取り揃えの破れ;
+use super::error::生成物のソースアセットの取り揃えError;
 use super::fingerprint::生成の指紋;
 
 const 生成器の実行ファイルの欄: &str = "生成器の実行ファイル";
@@ -43,10 +43,10 @@ impl 生成の指紋の台帳 {
         &self.ファイル
     }
 
-    pub(super) fn 指紋を書き出す(&self, 指紋: 生成の指紋) -> Result<(), 生成物のソースアセットの取り揃えの破れ> {
+    pub(super) fn 指紋を書き出す(&self, 指紋: 生成の指紋) -> Result<(), 生成物のソースアセットの取り揃えError> {
         self.ファイル
             .一時ファイル経由で書き込む(本文を組み立てる(指紋).as_bytes())
-            .map_err(|誤り| 生成物のソースアセットの取り揃えの破れ::指紋の台帳を書けなかった {
+            .map_err(|誤り| 生成物のソースアセットの取り揃えError::指紋の台帳を書けなかった {
                 ファイル: self.ファイル.clone(), 誤り
             })
     }

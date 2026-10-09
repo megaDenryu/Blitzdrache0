@@ -6,7 +6,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::crossing::跨ぎ;
-use super::error::間引きの段差の計測エラー;
+use super::error::間引きの段差の計測Error;
 use super::summary::{分布, 最大の記録, 領域の集計};
 
 pub(super) struct 生値の行<'材料> {
@@ -27,8 +27,8 @@ pub(super) fn to行(行: &生値の行<'_>, 明るさ: &分布, 色: &分布) ->
     )
 }
 
-pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 本文: &str) -> Result<(), 間引きの段差の計測エラー> {
-    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| 間引きの段差の計測エラー::生値を書けなかった { パス: 書き先.clone(), 誤り })
+pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 本文: &str) -> Result<(), 間引きの段差の計測Error> {
+    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| 間引きの段差の計測Error::生値を書けなかった { パス: 書き先.clone(), 誤り })
 }
 
 pub(super) fn 表を表示する(集計一覧: &[領域の集計], 跨ぎ一覧: &[跨ぎ]) {

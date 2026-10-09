@@ -15,15 +15,15 @@ mod display;
 use blitz_file::絶対ディレクトリパス;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
-use crate::asset_generator::生成器エラー;
+use crate::asset_generator::生成器の起動Error;
 use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表のエラー;
 
 #[derive(Debug)]
 pub(crate) enum 場所巡りの通しの検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
-    ソースの生成が失敗した(生成器エラー),
-    実行時形式の焼き付けが失敗した(生成器エラー),
+    ソースの生成が失敗した(生成器の起動Error),
+    実行時形式の焼き付けが失敗した(生成器の起動Error),
     遠景容量検収が失敗した(String),
     ソースを複写できなかった {
         元: 絶対ディレクトリパス,

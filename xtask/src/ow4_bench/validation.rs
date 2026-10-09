@@ -13,7 +13,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 mod run;
 
 use super::condition::計測条件;
-use super::error::物量計測エラー;
+use super::error::物量計測Error;
 use super::{上限バイト数, 先読み半径, 起動時シーン};
 use crate::acceptance::{アプリの起動指定, 描画フレーム数, 検収の実行名};
 
@@ -25,7 +25,7 @@ const 検査フレーム数: 描画フレーム数 = 描画フレーム数::new(
 const 検査の実行名: 検収の実行名 = 検収の実行名::定数から生成する("validation_check");
 const 報告を出させる選択肢: [&str; 5] = ["--instance-stream-route", "--report-streaming-summary", "--report-memory", "--report-draw-issue", "--no-taa"];
 
-pub(super) fn 検査する(アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 条件: &計測条件) -> Result<u64, 物量計測エラー> {
+pub(super) fn 検査する(アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 条件: &計測条件) -> Result<u64, 物量計測Error> {
     起動指定で検査する(アセットルート, 検査の実行名, 検査フレーム数, &起動指定を組み立てる(シェーダー入口, 条件))
 }
 

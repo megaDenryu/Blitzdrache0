@@ -4,16 +4,16 @@ mod color;
 mod provenance;
 
 use super::depth_image::深度画像;
-use super::error::逆Z検収エラー;
+use super::error::逆Z検収Error;
 use crate::acceptance::{描画検収の実行環境, 書き出しの形式, 検収の実行名};
 use crate::verify::検証の出力ルート;
 
-pub(super) fn 対照と候補を比べる(出力ルート: &検証の出力ルート, 環境: &描画検収の実行環境) -> Result<String, 逆Z検収エラー> {
+pub(super) fn 対照と候補を比べる(出力ルート: &検証の出力ルート, 環境: &描画検収の実行環境) -> Result<String, 逆Z検収Error> {
     provenance::対照の深度契約を検査する(出力ルート)?;
     let 対照色 = 環境.同じ置き場の書き出しを読み戻す(実行名を作る("reference_color")?)?;
     let 候補色 = 環境.同じ置き場の書き出しを読み戻す(実行名を作る("candidate_color")?)?;
     if !対照色.寸法が同じか(&候補色) {
-        return Err(逆Z検収エラー::判定が不合格("提示色の寸法が違う".to_string()));
+        return Err(逆Z検収Error::判定が不合格("提示色の寸法が違う".to_string()));
     }
     let 対照深度のバイト列 = check深度を読み再撮影との一致(環境, "reference_depth")?;
     let 候補深度のバイト列 = check深度を読み再撮影との一致(環境, "candidate_depth")?;
@@ -31,31 +31,31 @@ pub(super) fn 対照と候補を比べる(出力ルート: &検証の出力ル�
     ))
 }
 
-fn check深度を読み再撮影との一致(環境: &描画検収の実行環境, 名: &str) -> Result<Vec<u8>, 逆Z検収エラー> {
+fn check深度を読み再撮影との一致(環境: &描画検収の実行環境, 名: &str) -> Result<Vec<u8>, 逆Z検収Error> {
     let 深度 = 環境.同じ置き場の書き出しのバイト列を読む(実行名を作る(名)?, 書き出しの形式::最終深度)?;
     let 再撮影名 = format!("{名}_repeat");
     let 再撮影 = 環境.同じ置き場の書き出しのバイト列を読む(実行名を作る(&再撮影名)?, 書き出しの形式::最終深度)?;
     if 深度 != 再撮影 {
-        return Err(逆Z検収エラー::判定が不合格(format!("{名}と同じ条件の再撮影深度がバイト一致しない")));
+        return Err(逆Z検収Error::判定が不合格(format!("{名}と同じ条件の再撮影深度がバイト一致しない")));
     }
     Ok(深度)
 }
 
-fn 実行名を作る(名: &str) -> Result<検収の実行名, 逆Z検収エラー> {
+fn 実行名を作る(名: &str) -> Result<検収の実行名, 逆Z検収Error> {
     Ok(検収の実行名::生成する(名)?)
 }
 
-fn 深度を比べる(対照: &深度画像, 候補: &深度画像) -> Result<(usize, u32), 逆Z検収エラー> {
+fn 深度を比べる(対照: &深度画像, 候補: &深度画像) -> Result<(usize, u32), 逆Z検収Error> {
     let mut 幾何画素数 = 0;
     let mut 相補の最大表現間隔数 = 0;
     for (対照値, 候補値) in 対照.深度列().iter().zip(候補.深度列()) {
         if !対照値.is_finite() || !候補値.is_finite() {
-            return Err(逆Z検収エラー::判定が不合格("深度にNaNまたは無限大がある".to_string()));
+            return Err(逆Z検収Error::判定が不合格("深度にNaNまたは無限大がある".to_string()));
         }
         let 対照は幾何か = *対照値 < 1.0;
         let 候補は幾何か = *候補値 > 0.0;
         if 対照は幾何か != 候補は幾何か {
-            return Err(逆Z検収エラー::判定が不合格("背景とジオメトリのmaskが一致しない".to_string()));
+            return Err(逆Z検収Error::判定が不合格("背景とジオメトリのmaskが一致しない".to_string()));
         }
         if 対照は幾何か {
             幾何画素数 += 1;

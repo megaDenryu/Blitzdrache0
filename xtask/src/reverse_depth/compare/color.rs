@@ -5,7 +5,7 @@ mod edge;
 mod tests;
 
 use super::super::depth_image::深度画像;
-use super::super::error::逆Z検収エラー;
+use super::super::error::逆Z検収Error;
 use crate::acceptance::読み戻し画像;
 
 // 1階調差は8ビット量子化の丸めで生じるため、2階調以上だけを破綻として扱う。
@@ -20,7 +20,7 @@ pub(super) struct 色差の集計 {
     pub(super) 輪郭外の幾何画素数: usize,
 }
 
-pub(super) fn 色を比べる(対照: &読み戻し画像, 候補: &読み戻し画像, 候補深度: &深度画像) -> Result<色差の集計, 逆Z検収エラー> {
+pub(super) fn 色を比べる(対照: &読み戻し画像, 候補: &読み戻し画像, 候補深度: &深度画像) -> Result<色差の集計, 逆Z検収Error> {
     let 幅 = 候補.幅().画素数();
     let 高さ = 候補.高さ().画素数();
     let 輪郭 = edge::輪郭画像を作る(候補, 候補深度);
@@ -40,10 +40,10 @@ pub(super) fn 色を比べる(対照: &読み戻し画像, 候補: &読み戻し
         }
     }
     if 輪郭外の幾何画素数 == 0 {
-        return Err(逆Z検収エラー::判定が不合格("輪郭外で検査したジオメトリ画素が0件である".to_string()));
+        return Err(逆Z検収Error::判定が不合格("輪郭外で検査したジオメトリ画素が0件である".to_string()));
     }
     if 輪郭外の重大差 > 0 {
-        return Err(逆Z検収エラー::判定が不合格(format!("輪郭から2px超離れた提示色の2階調以上の差が{輪郭外の重大差}画素ある")));
+        return Err(逆Z検収Error::判定が不合格(format!("輪郭から2px超離れた提示色の2階調以上の差が{輪郭外の重大差}画素ある")));
     }
     Ok(色差の集計 {
         最大差,

@@ -3,7 +3,7 @@
 use blitz_file::絶対ファイルパス;
 
 #[derive(Debug)]
-pub(super) enum 逆Z検収エラー {
+pub(super) enum 逆Z検収Error {
     引数が不正(String),
     検証用アセットを生成できなかった,
     構築が失敗した(crate::release_build::計測用の構築の破れ),
@@ -17,19 +17,19 @@ pub(super) enum 逆Z検収エラー {
     判定が不合格(String),
 }
 
-impl From<crate::release_build::計測用の構築の破れ> for 逆Z検収エラー {
+impl From<crate::release_build::計測用の構築の破れ> for 逆Z検収Error {
     fn from(理由: crate::release_build::計測用の構築の破れ) -> Self {
         Self::構築が失敗した(理由)
     }
 }
 
-impl From<crate::acceptance::検収エラー> for 逆Z検収エラー {
+impl From<crate::acceptance::検収エラー> for 逆Z検収Error {
     fn from(理由: crate::acceptance::検収エラー) -> Self {
         Self::描画検収が失敗した(理由)
     }
 }
 
-impl std::fmt::Display for 逆Z検収エラー {
+impl std::fmt::Display for 逆Z検収Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::引数が不正(引数) => write!(書き手, "引数は--capture-reference、--compare-candidate、--print-planのいずれか1つである: {引数}"),
@@ -47,4 +47,4 @@ impl std::fmt::Display for 逆Z検収エラー {
     }
 }
 
-impl std::error::Error for 逆Z検収エラー {}
+impl std::error::Error for 逆Z検収Error {}

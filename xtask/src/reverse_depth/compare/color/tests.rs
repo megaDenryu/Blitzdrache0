@@ -12,11 +12,11 @@ fn 色画像(中央: [u8; 3], 隣: [u8; 3]) -> Result<読み戻し画像, crate:
     読み戻し画像::テスト用に作る(7, 7, バイト列)
 }
 
-fn 一様な深度() -> Result<深度画像, crate::reverse_depth::error::逆Z検収エラー> {
+fn 一様な深度() -> Result<深度画像, crate::reverse_depth::error::逆Z検収Error> {
     深度を作る(&[100.0; 49])
 }
 
-fn 深度を作る(奥行き: &[f32]) -> Result<深度画像, crate::reverse_depth::error::逆Z検収エラー> {
+fn 深度を作る(奥行き: &[f32]) -> Result<深度画像, crate::reverse_depth::error::逆Z検収Error> {
     let バイト列: Vec<u8> = 奥行き.iter().flat_map(|距離| 逆向き投影の深度(*距離).to_le_bytes()).collect();
     深度画像::バイト列から読む(&バイト列, 49)
 }

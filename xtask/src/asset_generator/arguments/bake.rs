@@ -6,8 +6,8 @@
 use blitz_asset_compiler::{ソースルート, テクスチャ格納の方式, 実行時形式の出力ルート, 散布の焼き方, 遠景地形の焼き方};
 
 use super::spelling::テクスチャ格納の方式の文字列;
-use super::word_list::語の並び;
-use crate::asset_generator::error::生成器エラー;
+use super::word_list::語List;
+use crate::asset_generator::error::生成器の起動Error;
 use crate::asset_generator::planting_count::同居植生の個体数;
 use crate::asset_generator::world_name::世界名;
 
@@ -25,7 +25,7 @@ pub(super) struct 焼く材料<'指定> {
     pub(super) 散布: 散布の焼き方,
 }
 
-pub(super) fn 焼く引数を足す(並び: &mut 語の並び, 材料: 焼く材料<'_>) -> Result<(), 生成器エラー> {
+pub(super) fn 焼く引数を足す(並び: &mut 語List, 材料: 焼く材料<'_>) -> Result<(), 生成器の起動Error> {
     並び.パスを足す(材料.ソースルート.プロセスの引数へ渡すディレクトリ());
     並び.パスを足す(材料.出力ルート.プロセスの引数へ渡すディレクトリ());
     並び.語を足す(材料.世界.文字列());

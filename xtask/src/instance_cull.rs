@@ -10,7 +10,7 @@ mod run;
 
 use std::process::ExitCode;
 
-use error::植生個体の可視判定の検収エラー;
+use error::植生個体の可視判定の検収Error;
 
 use crate::acceptance::検収シーン名;
 use crate::vegetation_run;
@@ -36,12 +36,12 @@ pub fn 植生の可視判定を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体の可視判定の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体の可視判定の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
-        return Err(植生個体の可視判定の検収エラー::検証用アセットを生成できなかった);
+        return Err(植生個体の可視判定の検収Error::検証用アセットを生成できなかった);
     }
     let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().個体の選別の検収().このディレクトリ().clone())?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の選別の検収のシェーダー().このディレクトリ()).map_err(植生個体の可視判定の検収エラー::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の選別の検収のシェーダー().このディレクトリ()).map_err(植生個体の可視判定の検収Error::シェーダーの一時コピーを作れなかった)?;
 
     let 正判定 = run::対で描く(&実行環境, 正判定シーン, 正判定シーンの名前, &シェーダー入口)?;
     judgment::正の判定を検査する(&正判定)?;

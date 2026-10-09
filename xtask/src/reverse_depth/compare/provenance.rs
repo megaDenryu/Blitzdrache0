@@ -2,21 +2,21 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::error::逆Z検収エラー;
+use super::super::error::逆Z検収Error;
 use crate::verify::検証の出力ルート;
 
 const 期待する対照の深度契約: &str = "depth-contract=standard-z far=10000";
 
-pub(super) fn 対照の深度契約を検査する(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収エラー> {
+pub(super) fn 対照の深度契約を検査する(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収Error> {
     let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来();
     let 内容 = パス.文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
     対照の深度契約の先頭行を検査する(&内容)
 }
 
-fn 対照の深度契約の先頭行を検査する(内容: &str) -> Result<(), 逆Z検収エラー> {
+fn 対照の深度契約の先頭行を検査する(内容: &str) -> Result<(), 逆Z検収Error> {
     let 実際 = 内容.lines().next().unwrap_or("");
     if 実際 != 期待する対照の深度契約 {
-        return Err(逆Z検収エラー::対照の深度契約が違う {
+        return Err(逆Z検収Error::対照の深度契約が違う {
             期待: 期待する対照の深度契約,
             実際: 実際.to_string(),
         });
@@ -24,11 +24,11 @@ fn 対照の深度契約の先頭行を検査する(内容: &str) -> Result<(), 
     Ok(())
 }
 
-fn 由来を読めない誤りへ写す(パス: 絶対ファイルパス, 誤り: std::io::Error) -> 逆Z検収エラー {
+fn 由来を読めない誤りへ写す(パス: 絶対ファイルパス, 誤り: std::io::Error) -> 逆Z検収Error {
     if 誤り.kind() == std::io::ErrorKind::NotFound {
-        逆Z検収エラー::対照の由来が無い(パス)
+        逆Z検収Error::対照の由来が無い(パス)
     } else {
-        逆Z検収エラー::対照の由来を読めなかった { パス, 誤り }
+        逆Z検収Error::対照の由来を読めなかった { パス, 誤り }
     }
 }
 

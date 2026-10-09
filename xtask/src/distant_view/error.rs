@@ -16,7 +16,7 @@ pub(in crate::distant_view) use artifact_read_break::採取の読み取りの破
 use crate::acceptance::判定の破れ;
 
 #[derive(Debug)]
-pub(super) enum 遠景構図の検収エラー {
+pub(super) enum 遠景構図の検収Error {
     引数が不正(String),
     構築が失敗した(crate::release_build::計測用の構築の破れ),
     描画検収が失敗した(crate::acceptance::検収エラー),
@@ -28,29 +28,29 @@ pub(super) enum 遠景構図の検収エラー {
     判定が破れた(判定の破れ),                                                          // 絵から採った数へ課した判定の破れ。破れの形を`判定の破れ`が数え上げる
 }
 
-impl From<crate::release_build::計測用の構築の破れ> for 遠景構図の検収エラー {
+impl From<crate::release_build::計測用の構築の破れ> for 遠景構図の検収Error {
     fn from(理由: crate::release_build::計測用の構築の破れ) -> Self {
         Self::構築が失敗した(理由)
     }
 }
 
-impl From<crate::acceptance::検収エラー> for 遠景構図の検収エラー {
+impl From<crate::acceptance::検収エラー> for 遠景構図の検収Error {
     fn from(理由: crate::acceptance::検収エラー) -> Self {
         Self::描画検収が失敗した(理由)
     }
 }
 
-impl From<採取の読み取りの破れ> for 遠景構図の検収エラー {
+impl From<採取の読み取りの破れ> for 遠景構図の検収Error {
     fn from(破れ: 採取の読み取りの破れ) -> Self {
         Self::採取を読めなかった(破れ)
     }
 }
 
 /// 判定の破れを遠景の検収エラーへ載せる境界。判定の側は自分がこの入口の一部であることを知らずに破れだけを返す。
-impl From<判定の破れ> for 遠景構図の検収エラー {
+impl From<判定の破れ> for 遠景構図の検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl std::error::Error for 遠景構図の検収エラー {}
+impl std::error::Error for 遠景構図の検収Error {}

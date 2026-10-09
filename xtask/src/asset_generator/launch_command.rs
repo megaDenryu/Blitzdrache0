@@ -10,7 +10,7 @@ use std::process::Command;
 
 use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::error::生成器エラー;
+use super::error::生成器の起動Error;
 use super::specification::生成の指定;
 
 /// 生成器を収めているクレート。全部の選択肢が同じクレートのexampleである。
@@ -59,16 +59,16 @@ impl 生成の指定<'_> {
     ///
     /// 置き場をcargoの出力の文字列から読まず、自分の実行ファイルの隣の`examples`から導くのは、
     /// xtask自身とこの生成器が同じ出力の木の同じ形の下に置かれるためである。
-    pub fn 生成器を組み立てて実行ファイルのパスを求める(&self) -> Result<絶対ファイルパス, 生成器エラー> {
+    pub fn 生成器を組み立てて実行ファイルのパスを求める(&self) -> Result<絶対ファイルパス, 生成器の起動Error> {
         let 生成器 = self.生成器の名前();
         let 状態 = Command::new("cargo")
             .args(["build", "--quiet", "-p", 生成器のクレート, "--example", 生成器])
             .status()
-            .map_err(|誤り| 生成器エラー::生成器を起こせなかった { 生成器, 誤り })?;
+            .map_err(|誤り| 生成器の起動Error::生成器を起こせなかった { 生成器, 誤り })?;
         if !状態.success() {
-            return Err(生成器エラー::生成器が失敗して終わった { 生成器, 終了状態: 状態.to_string() });
+            return Err(生成器の起動Error::生成器が失敗して終わった { 生成器, 終了状態: 状態.to_string() });
         }
-        let 決められない = |事由: String| 生成器エラー::生成器の実行ファイルの置き場を決められない { 生成器, 事由 };
+        let 決められない = |事由: String| 生成器の起動Error::生成器の実行ファイルの置き場を決められない { 生成器, 事由 };
         let 置き場 = 絶対ディレクトリパス::実行ファイルの置き場().map_err(|理由| 決められない(理由.to_string()))?;
         let 名前 = ファイル名::try_new(format!("{生成器}{}", std::env::consts::EXE_SUFFIX)).map_err(|理由| 決められない(理由.to_string()))?;
         let 例の置き場 = 開発ツールの実行ファイルの置き場のパス::ルートから組み立てる(置き場);

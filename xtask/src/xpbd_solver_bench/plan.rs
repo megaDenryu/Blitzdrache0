@@ -1,7 +1,7 @@
 //! 実行の指定の引数解釈。担当するのは引数の語から実行の指定を作ることだけであり、どの条件をどの順で起動するかは
 //! `schedule`が、1回ぶんの起動は`run`が持つ。方式とグラフは絞れるが、既定は全方式×全グラフである。
 
-use super::error::XPBDの並列方式の計測エラー;
+use super::error::XPBDの並列方式の計測Error;
 use super::schedule::{グラフ, 方式};
 
 pub(super) struct 実行の指定 {
@@ -20,7 +20,7 @@ const 刻み数の引数名: &str = "--steps";
 const 点の数の引数名: &str = "--points";
 const 比較の刻み数の引数名: &str = "--compare-steps";
 
-pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定, XPBDの並列方式の計測エラー> {
+pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定, XPBDの並列方式の計測Error> {
     let mut 指定 = 実行の指定 {
         方式一覧: 方式::全部().to_vec(),
         グラフ一覧: グラフ::全部().to_vec(),
@@ -38,22 +38,22 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定
             刻み数の引数名 => 指定.刻み数 = 数を読む(刻み数の引数名, 残り.next())?,
             点の数の引数名 => 指定.点の数 = 数を読む(点の数の引数名, 残り.next())?,
             比較の刻み数の引数名 => 指定.比較の刻み数 = 数を読む(比較の刻み数の引数名, 残り.next())?,
-            _ => return Err(XPBDの並列方式の計測エラー::知らない引数を渡された { 語: 語.clone() }),
+            _ => return Err(XPBDの並列方式の計測Error::知らない引数を渡された { 語: 語.clone() }),
         }
     }
     Ok(指定)
 }
 
-fn 方式を読む(語: &str) -> Result<Vec<方式>, XPBDの並列方式の計測エラー> {
+fn 方式を読む(語: &str) -> Result<Vec<方式>, XPBDの並列方式の計測Error> {
     if 語 == "all" {
         return Ok(方式::全部().to_vec());
     }
-    方式::全部().iter().find(|方式| 方式.起動指定の語() == 語).map(|方式| vec![*方式]).ok_or_else(|| XPBDの並列方式の計測エラー::引数の値を読めない {
+    方式::全部().iter().find(|方式| 方式.起動指定の語() == 語).map(|方式| vec![*方式]).ok_or_else(|| XPBDの並列方式の計測Error::引数の値を読めない {
         引数名: 方式の引数名, 語: 語.to_string()
     })
 }
 
-fn グラフを読む(語: &str) -> Result<Vec<グラフ>, XPBDの並列方式の計測エラー> {
+fn グラフを読む(語: &str) -> Result<Vec<グラフ>, XPBDの並列方式の計測Error> {
     if 語 == "both" {
         return Ok(グラフ::全部().to_vec());
     }
@@ -61,20 +61,20 @@ fn グラフを読む(語: &str) -> Result<Vec<グラフ>, XPBDの並列方式�
         .iter()
         .find(|グラフ| グラフ.起動指定の語() == 語)
         .map(|グラフ| vec![*グラフ])
-        .ok_or_else(|| XPBDの並列方式の計測エラー::引数の値を読めない {
+        .ok_or_else(|| XPBDの並列方式の計測Error::引数の値を読めない {
             引数名: グラフの引数名, 語: 語.to_string()
         })
 }
 
-fn 数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, XPBDの並列方式の計測エラー> {
+fn 数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, XPBDの並列方式の計測Error> {
     let 語 = 値の語を求める(引数名, 語)?;
-    let 値: u32 = 語.parse().map_err(|_| XPBDの並列方式の計測エラー::引数の値を読めない { 引数名, 語: 語.clone() })?;
+    let 値: u32 = 語.parse().map_err(|_| XPBDの並列方式の計測Error::引数の値を読めない { 引数名, 語: 語.clone() })?;
     if 値 == 0 {
-        return Err(XPBDの並列方式の計測エラー::数が零である { 引数名 });
+        return Err(XPBDの並列方式の計測Error::数が零である { 引数名 });
     }
     Ok(値)
 }
 
-fn 値の語を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 String, XPBDの並列方式の計測エラー> {
-    語.ok_or(XPBDの並列方式の計測エラー::引数の次に値が無い { 引数名 })
+fn 値の語を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 String, XPBDの並列方式の計測Error> {
+    語.ok_or(XPBDの並列方式の計測Error::引数の次に値が無い { 引数名 })
 }

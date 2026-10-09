@@ -14,22 +14,22 @@ mod display;
 use crate::acceptance::{判定の破れ, 検収エラー};
 
 #[derive(Debug)]
-pub(super) enum 布の明るさの時刻追従の検収エラー {
+pub(super) enum 布の明るさの時刻追従の検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     検証用アセットを生成できなかった,
     シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの破れ),
 }
 
-impl std::error::Error for 布の明るさの時刻追従の検収エラー {}
+impl std::error::Error for 布の明るさの時刻追従の検収Error {}
 
-impl From<検収エラー> for 布の明るさの時刻追従の検収エラー {
+impl From<検収エラー> for 布の明るさの時刻追従の検収Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 布の明るさの時刻追従の検収エラー {
+impl From<判定の破れ> for 布の明るさの時刻追従の検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

@@ -14,7 +14,7 @@ mod run;
 
 use std::process::ExitCode;
 
-use error::小物の描画の検収エラー;
+use error::小物の描画の検収Error;
 
 use blitz_file::絶対ファイルパス;
 
@@ -45,10 +45,10 @@ pub fn 小物1体の描画を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 小物の描画の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 小物の描画の検収Error> {
     検収世界
         .check焼き上がり(出力ルート, crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::既定を生成する())
-        .map_err(小物の描画の検収エラー::検収世界を用意できなかった)?;
+        .map_err(小物の描画の検収Error::検収世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().小物の描画の検収().このディレクトリ().clone())?;
 
     let ポストなし = 実行環境.描いて読み戻す(run::ポストなしの実行名, &run::起動指定を組み立てる(run::条件::ポストなし))?;

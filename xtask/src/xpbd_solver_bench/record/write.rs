@@ -3,12 +3,12 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::error::XPBDの並列方式の計測エラー;
+use super::super::error::XPBDの並列方式の計測Error;
 use super::super::intervals;
 use super::一標本;
 use crate::release_build::{tsvの前置き, 構築の由来};
 
-pub(in super::super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本], 由来: &構築の由来) -> Result<(), XPBDの並列方式の計測エラー> {
+pub(in super::super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本], 由来: &構築の由来) -> Result<(), XPBDの並列方式の計測Error> {
     let mut 本文 = tsvの前置き(&由来.注記一覧());
     本文.push_str("実行番号\t周回\t順序位置\t条件\t読み取り順\t区間\t経過ミリ秒\n");
     for 標本 in 標本一覧 {
@@ -20,7 +20,7 @@ pub(in super::super) fn 生値を書く(書き先: &絶対ファイルパス, �
 }
 
 /// 窓の集約と方式ごとの量を1実行1組で書く。区間の行の後ろに、その実行の観測を1行で置く。
-pub(in super::super) fn 窓の集約を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本], 由来: &構築の由来) -> Result<(), XPBDの並列方式の計測エラー> {
+pub(in super::super) fn 窓の集約を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本], 由来: &構築の由来) -> Result<(), XPBDの並列方式の計測Error> {
     let mut 本文 = tsvの前置き(&由来.注記一覧());
     本文.push_str("実行番号\t周回\t順序位置\t条件\t区間\t平均ミリ秒\tp50ミリ秒\tp95ミリ秒\t標本数\n");
     for 標本 in 標本一覧 {
@@ -68,6 +68,6 @@ pub(in super::super) fn 窓の集約を書く(書き先: &絶対ファイルパ�
     書く(書き先, &本文)
 }
 
-fn 書く(書き先: &絶対ファイルパス, 本文: &str) -> Result<(), XPBDの並列方式の計測エラー> {
-    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| XPBDの並列方式の計測エラー::計測の結果を書けなかった { パス: 書き先.clone(), 誤り })
+fn 書く(書き先: &絶対ファイルパス, 本文: &str) -> Result<(), XPBDの並列方式の計測Error> {
+    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| XPBDの並列方式の計測Error::計測の結果を書けなかった { パス: 書き先.clone(), 誤り })
 }

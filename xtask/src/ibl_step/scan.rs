@@ -11,7 +11,7 @@
 mod bundle_shot;
 
 use super::crossing::跨ぎ;
-use super::error::間引きの段差の計測エラー;
+use super::error::間引きの段差の計測Error;
 use super::summary::領域の集計;
 use super::{measure, record};
 use crate::acceptance::{判定の名前, 描画検収の実行環境};
@@ -31,7 +31,7 @@ pub(super) struct 走査の結果 {
     pub(super) 地面の段差の降順: Vec<(usize, f64)>, // 跨ぎ番号と地面の明るさの95パーセンタイル値の組を、値の降順に並べたもの。代表点を順位で選ぶのに使う
 }
 
-pub(super) fn 走査する(実行環境: &描画検収の実行環境, 跨ぎ一覧: &[跨ぎ], 領域一覧: &[固定領域]) -> Result<走査の結果, 間引きの段差の計測エラー> {
+pub(super) fn 走査する(実行環境: &描画検収の実行環境, 跨ぎ一覧: &[跨ぎ], 領域一覧: &[固定領域]) -> Result<走査の結果, 間引きの段差の計測Error> {
     let mut 結果 = 走査の結果 {
         集計一覧: 領域一覧.iter().map(|領域| 領域の集計::new(領域.名前.clone(), 画素数(領域))).collect(),
         生値: record::見出し(),
@@ -49,7 +49,7 @@ pub(super) fn 走査する(実行環境: &描画検収の実行環境, 跨ぎ一
     Ok(結果)
 }
 
-fn 一件を測る(実行環境: &描画検収の実行環境, 結果: &mut 走査の結果, 対象: (usize, &跨ぎ), 領域一覧: &[固定領域]) -> Result<(), 間引きの段差の計測エラー> {
+fn 一件を測る(実行環境: &描画検収の実行環境, 結果: &mut 走査の結果, 対象: (usize, &跨ぎ), 領域一覧: &[固定領域]) -> Result<(), 間引きの段差の計測Error> {
     let (番号, 跨ぎ) = 対象;
     let 領域ごとの95パーセンタイル値 = measure::跨ぎを測る(
         &measure::測る材料 {

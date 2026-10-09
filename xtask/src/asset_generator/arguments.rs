@@ -17,12 +17,12 @@ mod word_list;
 use std::ffi::OsString;
 use std::process::Command;
 
-use super::error::生成器エラー;
+use super::error::生成器の起動Error;
 use super::specification::生成の指定;
 use bake::{焼く引数を足す, 焼く材料};
 use part_tools::{突き合わせの引数を足す, 部品のファイルの並びを足す};
 use source_assets::ソース生成の引数を足す;
-use word_list::語の並び;
+use word_list::語List;
 
 /// 注意: 値として渡す語が選択肢の文字列に見えないことがこの型の不変条件である。
 /// 構築の口は`指定から組み立てる`だけであり、そこが検証を通す。
@@ -30,8 +30,8 @@ use word_list::語の並び;
 pub(super) struct 完成した生成引数(Vec<OsString>);
 
 impl 完成した生成引数 {
-    pub(super) fn 指定から組み立てる(指定: &生成の指定<'_>) -> Result<Self, 生成器エラー> {
-        let mut 並び = 語の並び::空から始める();
+    pub(super) fn 指定から組み立てる(指定: &生成の指定<'_>) -> Result<Self, 生成器の起動Error> {
+        let mut 並び = 語List::空から始める();
         match 指定 {
             生成の指定::実行時形式を焼く {
                 ソースルート,

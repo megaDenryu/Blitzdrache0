@@ -6,11 +6,11 @@
 use std::ffi::OsString;
 use std::path::Path;
 
-use super::super::error::生成器エラー;
+use super::super::error::生成器の起動Error;
 
-pub(super) struct 語の並び(Vec<OsString>);
+pub(super) struct 語List(Vec<OsString>);
 
-impl 語の並び {
+impl 語List {
     pub(super) fn 空から始める() -> Self {
         Self(Vec::new())
     }
@@ -25,10 +25,10 @@ impl 語の並び {
 
     /// 選択肢を伴う値と、位置で渡す値の両方をここが積む。値が選択肢に見えると、生成器側の
     /// 「知らない引数である」という遠い失敗になるため、積む手前で落とす。
-    pub(super) fn 値を足す(&mut self, 選択肢: Option<&'static str>, 役割: &'static str, 値: Option<String>) -> Result<(), 生成器エラー> {
+    pub(super) fn 値を足す(&mut self, 選択肢: Option<&'static str>, 役割: &'static str, 値: Option<String>) -> Result<(), 生成器の起動Error> {
         let Some(語) = 値 else { return Ok(()) };
         if 語.starts_with('-') {
-            return Err(生成器エラー::値が選択肢の文字列に見える { 役割, 文字列: 語 });
+            return Err(生成器の起動Error::値が選択肢の文字列に見える { 役割, 文字列: 語 });
         }
         if let Some(文字列) = 選択肢 {
             self.語を足す(文字列);

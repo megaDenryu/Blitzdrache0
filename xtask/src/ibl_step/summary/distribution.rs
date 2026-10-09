@@ -6,7 +6,7 @@
 
 use blitz_math::{パーセンタイル順位, 昇順に並べた標本列, 順位から添字を選ぶ規則};
 
-use super::super::error::間引きの段差の計測エラー;
+use super::super::error::間引きの段差の計測Error;
 use crate::acceptance::判定の名前;
 
 const 段差を測れた画素: 判定の名前 = 判定の名前::from定数("段差を測れた画素");
@@ -22,12 +22,12 @@ pub(in super::super) struct 分布 {
 
 /// 昇順に並べ替えてから最大と面の代表の段差を採る。添字を選ぶ規則は`hdr-luminance`が採る規則と同じである。
 /// 入口ごとに丸めの向きを別に決めないためである。
-pub(in super::super) fn 分布を採る(値一覧: &mut [f64]) -> Result<分布, 間引きの段差の計測エラー> {
+pub(in super::super) fn 分布を採る(値一覧: &mut [f64]) -> Result<分布, 間引きの段差の計測Error> {
     if 値一覧.is_empty() {
         return Err(段差を測れた画素.あるはずのものが無い破れ().into());
     }
     let 標本列 = 昇順に並べた標本列::並べ替えて生成する(値一覧);
-    let 採れなかった = || 間引きの段差の計測エラー::パーセンタイル値を採れなかった {
+    let 採れなかった = || 間引きの段差の計測Error::パーセンタイル値を採れなかった {
         順位: 面の代表の順位, 件数: 標本列.件数()
     };
     Ok(分布 {

@@ -17,7 +17,7 @@ use crate::acceptance::{判定の破れ, 検収エラー};
 use crate::asset_generator::世界名;
 
 #[derive(Debug)]
-pub(super) enum ブロック圧縮の検収エラー {
+pub(super) enum ブロック圧縮の検収Error {
     検収の器が破れた(検収エラー), // どの実行で落ちたかは器の側が名指す
     判定が破れた(判定の破れ),
     検証用ソースアセットを生成できなかった,
@@ -52,15 +52,15 @@ pub(super) enum ブロック圧縮の検収エラー {
     }, // その条件の絵を撮る段で器が破れた。どの条件を撮ろうとしていたかを添える
 }
 
-impl std::error::Error for ブロック圧縮の検収エラー {}
+impl std::error::Error for ブロック圧縮の検収Error {}
 
-impl From<検収エラー> for ブロック圧縮の検収エラー {
+impl From<検収エラー> for ブロック圧縮の検収Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for ブロック圧縮の検収エラー {
+impl From<判定の破れ> for ブロック圧縮の検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

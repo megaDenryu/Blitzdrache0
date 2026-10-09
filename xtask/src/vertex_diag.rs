@@ -27,7 +27,7 @@ mod run;
 
 use std::process::ExitCode;
 
-use error::頂点量の診断の検収エラー;
+use error::頂点量の診断の検収Error;
 
 use crate::acceptance::{判定の名前, 検収エラー};
 use crate::verify::検証の出力ルート;
@@ -63,9 +63,9 @@ pub fn 頂点量の診断を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 頂点量の診断の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 頂点量の診断の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
-        return Err(頂点量の診断の検収エラー::検証用ソースアセットを生成できなかった);
+        return Err(頂点量の診断の検収Error::検証用ソースアセットを生成できなかった);
     }
     let 出力先 = 出力ルート.置き場().頂点量の診断世界の検収();
     let 対 = pair::診断の対::焼く(出力先, チャンクあたり個体数)?;

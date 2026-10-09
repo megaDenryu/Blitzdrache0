@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::見本の集落の撮影エラー;
+use super::見本の集落の撮影Error;
 
-impl fmt::Display for 見本の集落の撮影エラー {
+impl fmt::Display for 見本の集落の撮影Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

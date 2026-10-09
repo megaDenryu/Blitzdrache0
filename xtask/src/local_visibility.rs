@@ -30,7 +30,7 @@ mod tolerance;
 
 use std::process::ExitCode;
 
-use error::局所可視性補正の検収エラー;
+use error::局所可視性補正の検収Error;
 
 use crate::acceptance::{圧縮前のHDR画像, 描画検収の実行環境, 検収の実行名, 検収エラー};
 use crate::verify::検証の出力ルート;
@@ -56,10 +56,10 @@ pub fn 局所可視度を突き合わせる() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 局所可視性補正の検収エラー> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収エラー::目視見本世界を用意できなかった)?;
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 局所可視性補正の検収Error> {
+    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収Error::目視見本世界を用意できなかった)?;
     if !crate::compile_assets::既定を生成する() {
-        return Err(局所可視性補正の検収エラー::間接照明の検収世界のアセットを生成できなかった);
+        return Err(局所可視性補正の検収Error::間接照明の検収世界のアセットを生成できなかった);
     }
     let 形の実行環境 = run::実行環境を作る(出力ルート);
     let 項別の実行環境 = term_run::実行環境を作る(出力ルート, 出力ルート.置き場().局所可視性補正の検収().このディレクトリ().clone())?;

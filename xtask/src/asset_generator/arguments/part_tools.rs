@@ -5,17 +5,17 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::word_list::語の並び;
-use crate::asset_generator::inspection_files::検査するファイル一覧;
+use super::word_list::語List;
+use crate::asset_generator::inspection_files::検査するファイルList;
 
-pub(super) fn 部品のファイルの並びを足す(並び: &mut 語の並び, ファイル一覧: &検査するファイル一覧) {
+pub(super) fn 部品のファイルの並びを足す(並び: &mut 語List, ファイル一覧: &検査するファイルList) {
     for ファイル in ファイル一覧.一覧() {
         並び.パスを足す(ファイル);
     }
 }
 
 /// 正解表のパスを先頭へ置いてから部品の並びを足す。突き合わせ器はこの順で読む。
-pub(super) fn 突き合わせの引数を足す(並び: &mut 語の並び, 正解表のパス: &絶対ファイルパス, ファイル一覧: &検査するファイル一覧) {
+pub(super) fn 突き合わせの引数を足す(並び: &mut 語List, 正解表のパス: &絶対ファイルパス, ファイル一覧: &検査するファイルList) {
     並び.パスを足す(正解表のパス.外部の道具へ渡すパス());
     部品のファイルの並びを足す(並び, ファイル一覧);
 }

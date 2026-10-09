@@ -22,7 +22,7 @@ mod summary;
 use std::process::ExitCode;
 
 use composition::継ぎ目を見る構図;
-use error::距離区分の継ぎ目の検収エラー;
+use error::距離区分の継ぎ目の検収Error;
 
 use crate::acceptance::{判定の名前, 検収の実行名};
 use crate::verify::検証の出力ルート;
@@ -55,7 +55,7 @@ pub fn 距離区分影の境界を確認する(引数一覧: &[String]) -> ExitC
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 距離区分の継ぎ目の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 距離区分の継ぎ目の検収Error> {
     let 構図 = 継ぎ目を見る構図::引数を読む(引数一覧)?;
     構図.要るアセットを用意する()?;
     let 実行環境 = run::実行環境を作る(出力ルート, 構図, 構図.出力ディレクトリ(出力ルート).このディレクトリ().clone())?;

@@ -7,16 +7,16 @@
 //! 継ぎ目の検収がそれを読むだけだからである。ここで焼き直すと1回の検収に数分の生成が乗る。
 
 use super::継ぎ目を見る構図;
-use crate::csm_seam::error::距離区分の継ぎ目の検収エラー;
+use crate::csm_seam::error::距離区分の継ぎ目の検収Error;
 
 impl 継ぎ目を見る構図 {
-    pub(in crate::csm_seam) fn 要るアセットを用意する(self) -> Result<(), 距離区分の継ぎ目の検収エラー> {
+    pub(in crate::csm_seam) fn 要るアセットを用意する(self) -> Result<(), 距離区分の継ぎ目の検収Error> {
         if self == Self::大規模世界 {
             return Ok(());
         }
         if crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::地形世界を既定で生成する() {
             return Ok(());
         }
-        Err(距離区分の継ぎ目の検収エラー::検証用アセットを生成できなかった)
+        Err(距離区分の継ぎ目の検収Error::検証用アセットを生成できなかった)
     }
 }

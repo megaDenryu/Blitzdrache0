@@ -14,7 +14,7 @@ mod terminate;
 use std::process::Command;
 
 use super::arguments::完成した生成引数;
-use super::error::生成器エラー;
+use super::error::生成器の起動Error;
 use super::specification::生成の指定;
 
 #[must_use]
@@ -26,7 +26,7 @@ pub struct アセット生成器の起動 {
 
 impl アセット生成器の起動 {
     /// 指定を検証して組み立て、起こす手前まで進める。検証していない指定でセッションを作る形は書けない。
-    pub fn 始める(指定: &生成の指定<'_>) -> Result<Self, 生成器エラー> {
+    pub fn 始める(指定: &生成の指定<'_>) -> Result<Self, 生成器の起動Error> {
         let mut コマンド = 指定.cargoの起動コマンドを組む();
         完成した生成引数::指定から組み立てる(指定)?.コマンドへ並べる(&mut コマンド);
         Ok(Self {

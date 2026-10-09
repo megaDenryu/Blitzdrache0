@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::木の並びの撮影エラー;
+use super::木の並びの撮影Error;
 
-impl fmt::Display for 木の並びの撮影エラー {
+impl fmt::Display for 木の並びの撮影Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

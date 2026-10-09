@@ -12,24 +12,24 @@
 mod display;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
-use crate::world_setup::検収世界の用意の破れ;
+use crate::world_setup::検収世界の用意Error;
 
 #[derive(Debug)]
-pub(super) enum 目視見本の絵の撮影エラー {
+pub(super) enum 目視見本の絵の撮影Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
-    目視見本世界を用意できなかった(検収世界の用意の破れ),
+    目視見本世界を用意できなかった(検収世界の用意Error),
 }
 
-impl std::error::Error for 目視見本の絵の撮影エラー {}
+impl std::error::Error for 目視見本の絵の撮影Error {}
 
-impl From<検収エラー> for 目視見本の絵の撮影エラー {
+impl From<検収エラー> for 目視見本の絵の撮影Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 目視見本の絵の撮影エラー {
+impl From<判定の破れ> for 目視見本の絵の撮影Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

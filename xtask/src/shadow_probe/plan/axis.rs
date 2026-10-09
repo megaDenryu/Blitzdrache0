@@ -4,7 +4,7 @@
 //! 選べる軸の一覧だけは配列で持つため、足した軸を`全軸`へ入れ忘れると選べないままになる。
 //! この抜けは下のテストが文字列の往復で捕まえる。
 
-use crate::shadow_probe::error::律速切り分けの計測エラー;
+use crate::shadow_probe::error::律速切り分けの計測Error;
 
 /// 振る軸。1回の実行で1つの軸だけを振り、他は既定へ固定する。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,8 +39,8 @@ impl 振る軸 {
     }
 }
 
-pub(in crate::shadow_probe) fn 文字列から読む(語: &str) -> Result<振る軸, 律速切り分けの計測エラー> {
-    振る軸::全軸.into_iter().find(|軸| 軸.文字列() == 語).ok_or_else(|| 律速切り分けの計測エラー::知らない軸を渡された {
+pub(in crate::shadow_probe) fn 文字列から読む(語: &str) -> Result<振る軸, 律速切り分けの計測Error> {
+    振る軸::全軸.into_iter().find(|軸| 軸.文字列() == 語).ok_or_else(|| 律速切り分けの計測Error::知らない軸を渡された {
         語: 語.to_string(),
         選べる軸: 文字列を並べる(),
     })

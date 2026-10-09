@@ -7,7 +7,7 @@ use crate::acceptance::{実行時アセットルート, 検収シーン名};
 use blitz_file::絶対ファイルパス;
 
 use crate::verify::{検証の出力の置き場のパス, 検証の出力ルート};
-use crate::world_setup::{検収世界の用意, 検収世界の用意の破れ};
+use crate::world_setup::{検収世界の用意, 検収世界の用意Error};
 
 const シーン名の文字列: &str = "terrain_visual";
 
@@ -26,6 +26,6 @@ pub fn 目視見本世界のアセットルートを作る(出力ルート: &検
 }
 
 /// ソースアセットの生成から実行時形式の実在確認までを行う。
-pub fn 目視見本世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意の破れ> {
+pub fn 目視見本世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意Error> {
     用意.check焼き上がり(出力ルート, crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::目視見本世界を既定で生成する())
 }

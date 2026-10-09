@@ -7,12 +7,12 @@ use blitz_asset_compiler::{アセット配置エラー, 生成台帳エラー};
 use blitz_file::絶対ファイルパス;
 
 use super::document_path::文書の相対パス;
-use crate::asset_generator::生成器エラー;
+use crate::asset_generator::生成器の起動Error;
 use crate::file_scan::ファイル走査Error;
 
 #[derive(Debug)]
-pub enum 生成物のソースアセットの取り揃えの破れ {
-    生成器が失敗した(生成器エラー),
+pub enum 生成物のソースアセットの取り揃えError {
+    生成器が失敗した(生成器の起動Error),
     場所巡りの世界の乱数の種を読めなかった(アセット配置エラー),
     生成しても共有バッファが揃わなかった { 揃わなかったファイル一覧: Vec<絶対ファイルパス> },
     生成器の実行ファイルの中身を読めなかった(生成台帳エラー),
@@ -22,9 +22,9 @@ pub enum 生成物のソースアセットの取り揃えの破れ {
     追跡している文書が生成結果と食い違った { 食い違ったパス一覧: Vec<文書の相対パス> },
 }
 
-impl std::error::Error for 生成物のソースアセットの取り揃えの破れ {}
+impl std::error::Error for 生成物のソースアセットの取り揃えError {}
 
-impl std::fmt::Display for 生成物のソースアセットの取り揃えの破れ {
+impl std::fmt::Display for 生成物のソースアセットの取り揃えError {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::生成器が失敗した(誤り) => {

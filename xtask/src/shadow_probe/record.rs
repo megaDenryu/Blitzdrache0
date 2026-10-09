@@ -29,7 +29,7 @@ pub(super) struct 一標本 {
     pub(super) 太陽: 太陽の角度,
 }
 
-pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本]) -> Result<(), super::error::律速切り分けの計測エラー> {
+pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本]) -> Result<(), super::error::律速切り分けの計測Error> {
     let mut 本文 = String::from("実行番号\t条件\t太陽高度度\t太陽方位度\t区間\t平均ミリ秒\t中央値ミリ秒\tp95ミリ秒\t投入インデックス数\t可視数\n");
     for 標本 in 標本一覧 {
         for (番号, 分布) in 標本.距離区分別.iter().enumerate() {
@@ -43,7 +43,7 @@ pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧
     }
     書き先
         .一時ファイル経由で書き込む(本文.as_bytes())
-        .map_err(|誤り| super::error::律速切り分けの計測エラー::生値を書けなかった { パス: 書き先.clone(), 誤り })
+        .map_err(|誤り| super::error::律速切り分けの計測Error::生値を書けなかった { パス: 書き先.clone(), 誤り })
 }
 
 fn to行(標本: &一標本, 区間: &str, 分布: 区間の分布, 索引: u64, 可視: u64) -> String {

@@ -10,7 +10,7 @@ mod pixel_check;
 use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
 
-use error::植生個体別段選択の検収エラー;
+use error::植生個体別段選択の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
 use crate::vegetation_run;
@@ -44,12 +44,12 @@ pub fn 植生段の切替を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
-        return Err(植生個体別段選択の検収エラー::検証用アセットを生成できなかった);
+        return Err(植生個体別段選択の検収Error::検証用アセットを生成できなかった);
     }
     let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().個体の詳細度の検収().このディレクトリ().clone())?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の詳細度の検収のシェーダー().このディレクトリ()).map_err(植生個体別段選択の検収エラー::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の詳細度の検収のシェーダー().このディレクトリ()).map_err(植生個体別段選択の検収Error::シェーダーの一時コピーを作れなかった)?;
 
     let 段あり = 描く(&実行環境, "on", &シェーダー入口, &[])?;
     let 段なし = 描く(&実行環境, "off", &シェーダー入口, &["--no-instance-lod"])?;
@@ -66,7 +66,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     ))
 }
 
-fn 描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収エラー> {
+fn 描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収Error> {
     let mut 引数: Vec<&str> = 共通引数.to_vec();
     引数.extend_from_slice(追加引数);
     let 結果 = 実行環境.描いて読み戻す(検収の実行名::生成する(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(検収シーン, フレーム数, シェーダー入口, &引数))?;

@@ -30,7 +30,7 @@ mod table;
 
 use std::process::ExitCode;
 
-use error::間接照明の費用計測エラー;
+use error::間接照明の費用計測Error;
 
 use crate::verify::検証の出力ルート;
 
@@ -47,15 +47,15 @@ pub(crate) fn 間接照明費用を計測する(引数一覧: &[String]) -> Exit
     }
 }
 
-fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 間接照明の費用計測エラー> {
+fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 間接照明の費用計測Error> {
     let 指定 = plan::引数を読む(引数一覧)?;
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
-        return Err(間接照明の費用計測エラー::検証用アセットを生成できなかった);
+        return Err(間接照明の費用計測Error::検証用アセットを生成できなかった);
     }
-    let 由来 = crate::release_build::計測用に構築する("indirect-cost").map_err(間接照明の費用計測エラー::計測用の構築が失敗した)?;
+    let 由来 = crate::release_build::計測用に構築する("indirect-cost").map_err(間接照明の費用計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().間接照明の費用の計測();
-    出力先.このディレクトリ().ディレクトリを作る().map_err(|誤り| 間接照明の費用計測エラー::出力先を作れなかった { 誤り })?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().間接照明の費用の計測のシェーダー().このディレクトリ()).map_err(間接照明の費用計測エラー::シェーダーの一時コピーを作れなかった)?;
+    出力先.このディレクトリ().ディレクトリを作る().map_err(|誤り| 間接照明の費用計測Error::出力先を作れなかった { 誤り })?;
+    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().間接照明の費用の計測のシェーダー().このディレクトリ()).map_err(間接照明の費用計測Error::シェーダーの一時コピーを作れなかった)?;
 
     let 実行環境 = run::実行環境を作る(出力ルート);
     let mut 標本一覧 = Vec::with_capacity(schedule::交互の並び.len());

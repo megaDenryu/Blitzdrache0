@@ -13,7 +13,7 @@ use super::super::image_pair::検収画像;
 use super::super::verdict_names::{後処理の有無の文字列, 採取の後処理の判定名};
 use super::verdict_names::{影の幾何の判定名, 採取の欄の判定名, 旗の文字列};
 use crate::acceptance::判定の破れ;
-use crate::distant_view::error::{採取の読み取りの破れ, 遠景構図の検収エラー};
+use crate::distant_view::error::{採取の読み取りの破れ, 遠景構図の検収Error};
 use crate::distant_view::provenance::採取の旗;
 
 /// 4つの採取の名前と、その名前が要る条件(影可視度を可視化するか・再配分を切るか)。
@@ -27,7 +27,7 @@ const 採取の一覧: [(&str, bool, bool); 4] = [
 const 影可視度の可視化の欄: &str = "影可視度の可視化";
 const 距離区分の再配分の欄: &str = "距離区分の再配分を切ったか";
 
-pub(super) fn 色の対を読む(置き場: &遠景の検収のパス) -> Result<(検収画像, 検収画像), 遠景構図の検収エラー> {
+pub(super) fn 色の対を読む(置き場: &遠景の検収のパス) -> Result<(検収画像, 検収画像), 遠景構図の検収Error> {
     for (名前, 影可視度を可視化したか, 明示境界を切ったか) in 採取の一覧 {
         let 旗 = 採取の旗::由来ファイルから読む(置き場, 名前)?;
         採取の後処理の判定名(名前, "影の検査点は4つとも後処理なしで採る").文字列の一致を課す(後処理の有無の文字列(旗.後処理を使うか()), 後処理の有無の文字列(false))?;
@@ -55,7 +55,7 @@ pub(super) fn 深度が全画素で一致することを課す(対照: &検収�
 }
 
 /// 欄が無い由来は、その欄を足す前に採ったものである。影の検査点はどの欄も要るため、記録なしを失敗にする。
-fn 記録を照合する(名前: &str, 欄: &'static str, 記録: Option<bool>, 要る値: bool) -> Result<(), 遠景構図の検収エラー> {
+fn 記録を照合する(名前: &str, 欄: &'static str, 記録: Option<bool>, 要る値: bool) -> Result<(), 遠景構図の検収Error> {
     let Some(記録) = 記録 else {
         return Err(採取の読み取りの破れ::由来に欄の記録が無い { 名前: 名前.to_string(), 欄 }.into());
     };

@@ -10,35 +10,35 @@
 mod display;
 
 use crate::acceptance::{判定の破れ, 検収エラー};
-use crate::asset_generator::生成器エラー;
-use crate::world_setup::検収世界の用意の破れ;
+use crate::asset_generator::生成器の起動Error;
+use crate::world_setup::検収世界の用意Error;
 
 #[derive(Debug)]
-pub(super) enum 木の並びの撮影エラー {
+pub(super) enum 木の並びの撮影Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
-    検収世界を用意できなかった(検収世界の用意の破れ),
-    アセットを焼けなかった(生成器エラー),
+    検収世界を用意できなかった(検収世界の用意Error),
+    アセットを焼けなかった(生成器の起動Error),
     ソースアセットを生成できなかった,
     前回の焼き上がりを消せなかった(std::io::Error),
 }
 
-impl std::error::Error for 木の並びの撮影エラー {}
+impl std::error::Error for 木の並びの撮影Error {}
 
-impl From<検収エラー> for 木の並びの撮影エラー {
+impl From<検収エラー> for 木の並びの撮影Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 木の並びの撮影エラー {
+impl From<判定の破れ> for 木の並びの撮影Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl From<生成器エラー> for 木の並びの撮影エラー {
-    fn from(破れ: 生成器エラー) -> Self {
+impl From<生成器の起動Error> for 木の並びの撮影Error {
+    fn from(破れ: 生成器の起動Error) -> Self {
         Self::アセットを焼けなかった(破れ)
     }
 }

@@ -1,6 +1,6 @@
 //! D32の並びを読み、標準Zと逆Zを同じビュー空間の奥行きへ戻す。
 
-use super::error::逆Z検収エラー;
+use super::error::逆Z検収Error;
 
 pub(super) const 近クリップ: f32 = 0.1;
 pub(super) const 遠クリップ: f32 = 10000.0;
@@ -10,17 +10,17 @@ pub(super) struct 深度画像 {
 }
 
 impl 深度画像 {
-    pub(super) fn バイト列から読む(バイト列: &[u8], 期待画素数: usize) -> Result<Self, 逆Z検収エラー> {
+    pub(super) fn バイト列から読む(バイト列: &[u8], 期待画素数: usize) -> Result<Self, 逆Z検収Error> {
         let mut 塊一覧 = バイト列.chunks_exact(4);
         let mut 深度 = Vec::with_capacity(塊一覧.len());
         for 塊 in &mut 塊一覧 {
             深度.push(f32::from_le_bytes([塊[0], 塊[1], 塊[2], 塊[3]]));
         }
         if !塊一覧.remainder().is_empty() {
-            return Err(逆Z検収エラー::深度のバイト長が4の倍数でない(バイト列.len()));
+            return Err(逆Z検収Error::深度のバイト長が4の倍数でない(バイト列.len()));
         }
         if 深度.len() != 期待画素数 {
-            return Err(逆Z検収エラー::深度の画素数が違う { 期待: 期待画素数, 実際: 深度.len() });
+            return Err(逆Z検収Error::深度の画素数が違う { 期待: 期待画素数, 実際: 深度.len() });
         }
         Ok(Self { 深度 })
     }

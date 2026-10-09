@@ -8,7 +8,7 @@ mod condition_tests;
 
 use std::slice::Iter;
 
-use super::error::物量計測エラー;
+use super::error::物量計測Error;
 
 /// 律速切り分けで振る軸ごとの指定。値つきの軸の値は`blitz_app`の値オブジェクトが検証する。
 /// `個体を影から外す`は群の個体だけを影の候補から外し、地形は影を落とし続ける。`全キャスターを外す`は地形も
@@ -33,7 +33,7 @@ pub(super) struct シャドウ計測指定 {
 
 impl シャドウ計測指定 {
     /// 1語を自分の担当として読めたらtrueを返す。読めなければ呼び出し元が次の解釈へ回す。
-    pub(super) fn 語を読む(&mut self, 語: &str, 残り: &mut Iter<String>) -> Result<bool, 物量計測エラー> {
+    pub(super) fn 語を読む(&mut self, 語: &str, 残り: &mut Iter<String>) -> Result<bool, 物量計測Error> {
         match 語 {
             "--shadow-resolution" => self.一辺解像度 = Some(値を読む("--shadow-resolution", 残り)?),
             "--caster-margin" => self.キャスター余白 = Some(値を読む("--caster-margin", 残り)?),
@@ -81,6 +81,6 @@ impl シャドウ計測指定 {
     }
 }
 
-fn 値を読む(引数名: &'static str, 残り: &mut Iter<String>) -> Result<String, 物量計測エラー> {
-    残り.next().cloned().ok_or(物量計測エラー::引数の次に値が無い { 引数名 })
+fn 値を読む(引数名: &'static str, 残り: &mut Iter<String>) -> Result<String, 物量計測Error> {
+    残り.next().cloned().ok_or(物量計測Error::引数の次に値が無い { 引数名 })
 }

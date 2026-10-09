@@ -6,7 +6,7 @@
 //! 生の文へ戻る変換をこの型が持たないのは、この生成器を呼ぶ入口がすべて型付きエラーへ移り終えたためである。
 
 #[derive(Debug)]
-pub enum 生成器エラー {
+pub enum 生成器の起動Error {
     生成器を起こせなかった { 生成器: &'static str, 誤り: std::io::Error },
     生成器が失敗して終わった { 生成器: &'static str, 終了状態: String },
     検査するファイルが1つも無い,                                       // 空の一覧で起こすと、生成器が何も検査せず成功を返す
@@ -15,9 +15,9 @@ pub enum 生成器エラー {
     起動引数がファイルを指さない { 語: String, 理由: blitz_file::ルートを作れない理由 },
 }
 
-impl std::error::Error for 生成器エラー {}
+impl std::error::Error for 生成器の起動Error {}
 
-impl std::fmt::Display for 生成器エラー {
+impl std::fmt::Display for 生成器の起動Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::生成器を起こせなかった { 生成器, 誤り } => {

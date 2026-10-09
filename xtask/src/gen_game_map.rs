@@ -13,7 +13,7 @@ use std::process::ExitCode;
 use blitz_asset_compiler::マップ生成の乱数の種;
 
 use crate::compile_assets;
-use error::種の引数の破れ;
+use error::種の引数の解析Error;
 
 /// 種を導く選択肢の文字列。この文字列の直後の1語が種の値である。
 const 種の選択肢の文字列: &str = "--seed";
@@ -41,14 +41,14 @@ pub fn 種からマップを生成する(種: マップ生成の乱数の種) ->
     }
 }
 
-fn 引数一覧から種を読む(引数一覧: &[String]) -> Result<マップ生成の乱数の種, 種の引数の破れ> {
+fn 引数一覧から種を読む(引数一覧: &[String]) -> Result<マップ生成の乱数の種, 種の引数の解析Error> {
     let [文字列, 値] = 引数一覧 else {
-        return Err(種の引数の破れ::引数が選択肢と値の2語でない);
+        return Err(種の引数の解析Error::引数が選択肢と値の2語でない);
     };
     if 文字列 != 種の選択肢の文字列 {
-        return Err(種の引数の破れ::知らない引数を渡された { 文字列: 文字列.clone() });
+        return Err(種の引数の解析Error::知らない引数を渡された { 文字列: 文字列.clone() });
     }
     値.parse::<u32>()
         .map(マップ生成の乱数の種::生成する)
-        .map_err(|誤り| 種の引数の破れ::種を32ビットの非負整数として読めない { 文字列: 値.clone(), 誤り })
+        .map_err(|誤り| 種の引数の解析Error::種を32ビットの非負整数として読めない { 文字列: 値.clone(), 誤り })
 }

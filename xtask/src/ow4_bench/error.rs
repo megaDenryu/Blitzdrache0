@@ -18,7 +18,7 @@ use crate::release_build::計測用の構築の破れ;
 use crate::shader_copy::シェーダーの一時コピーの破れ;
 
 #[derive(Debug)]
-pub(super) enum 物量計測エラー {
+pub(super) enum 物量計測Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     計測用の構築が失敗した(計測用の構築の破れ),
@@ -33,15 +33,15 @@ pub(super) enum 物量計測エラー {
     実行が標本を1つも採れなかった { 名前: String }, // プロセスの実測が空のまま表へ載ると、載っていない値を読むことになる
 }
 
-impl std::error::Error for 物量計測エラー {}
+impl std::error::Error for 物量計測Error {}
 
-impl From<検収エラー> for 物量計測エラー {
+impl From<検収エラー> for 物量計測Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 物量計測エラー {
+impl From<判定の破れ> for 物量計測Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

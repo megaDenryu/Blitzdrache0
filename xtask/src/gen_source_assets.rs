@@ -11,7 +11,7 @@ mod supply;
 
 use std::process::ExitCode;
 
-use crate::asset_generator::{アセット生成器の起動, 生成の指定, 生成器エラー};
+use crate::asset_generator::{アセット生成器の起動, 生成の指定, 生成器の起動Error};
 use supply::生成物のソースアセットを揃える係;
 
 pub fn 検証用ソースアセットを生成する() -> ExitCode {
@@ -32,7 +32,7 @@ pub fn 検証用ソースアセットを生成して成否を返す() -> bool {
     }
 }
 
-fn 生成器を走らせる() -> Result<(), 生成器エラー> {
+fn 生成器を走らせる() -> Result<(), 生成器の起動Error> {
     アセット生成器の起動::始める(&生成の指定::ソースアセットを生成する {
         場所巡りの世界の種: None,
         ソースルート: None,

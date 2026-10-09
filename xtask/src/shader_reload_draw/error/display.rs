@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::契約別のシェーダー束の差し替えの検収エラー;
+use super::契約別のシェーダー束の差し替えの検収Error;
 
-impl fmt::Display for 契約別のシェーダー束の差し替えの検収エラー {
+impl fmt::Display for 契約別のシェーダー束の差し替えの検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

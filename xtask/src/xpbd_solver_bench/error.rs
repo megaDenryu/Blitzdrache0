@@ -7,7 +7,7 @@ use std::fmt;
 use crate::acceptance::{判定の破れ, 検収エラー};
 
 #[derive(Debug)]
-pub(super) enum XPBDの並列方式の計測エラー {
+pub(super) enum XPBDの並列方式の計測Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     知らない引数を渡された { 語: String },
@@ -20,21 +20,21 @@ pub(super) enum XPBDの並列方式の計測エラー {
     計測用の構築が失敗した(crate::release_build::計測用の構築の破れ),
 }
 
-impl std::error::Error for XPBDの並列方式の計測エラー {}
+impl std::error::Error for XPBDの並列方式の計測Error {}
 
-impl From<検収エラー> for XPBDの並列方式の計測エラー {
+impl From<検収エラー> for XPBDの並列方式の計測Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for XPBDの並列方式の計測エラー {
+impl From<判定の破れ> for XPBDの並列方式の計測Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl fmt::Display for XPBDの並列方式の計測エラー {
+impl fmt::Display for XPBDの並列方式の計測Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

@@ -24,7 +24,7 @@ mod world_bake;
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
-use error::ブロック圧縮の検収エラー;
+use error::ブロック圧縮の検収Error;
 
 pub fn テクスチャ圧縮を確認する() -> ExitCode {
     match ブロック圧縮の絵を撮って判定する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
@@ -39,9 +39,9 @@ pub fn テクスチャ圧縮を確認する() -> ExitCode {
     }
 }
 
-fn ブロック圧縮の絵を撮って判定する(出力ルート: &検証の出力ルート) -> Result<String, ブロック圧縮の検収エラー> {
+fn ブロック圧縮の絵を撮って判定する(出力ルート: &検証の出力ルート) -> Result<String, ブロック圧縮の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
-        return Err(ブロック圧縮の検収エラー::検証用ソースアセットを生成できなかった);
+        return Err(ブロック圧縮の検収Error::検証用ソースアセットを生成できなかった);
     }
     let 出力先 = 出力ルート.置き場().テクスチャ圧縮の検収();
     let mut 行一覧 = contrast_run::対照の板を検収する(出力ルート, 出力先.このディレクトリ())?;

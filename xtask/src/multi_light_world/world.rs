@@ -11,7 +11,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::{アプリの起こし方, 実行時アセットルート, 描画フレーム数, 描画検収の実行環境, 検収エラー, 検収シーン名};
 use crate::verify::{検証の出力の置き場のパス, 検証の出力ルート};
-use crate::world_setup::{検収世界の用意, 検収世界の用意の破れ};
+use crate::world_setup::{検収世界の用意, 検収世界の用意Error};
 
 pub(crate) const 夜のシーン: 検収シーン名 = 検収シーン名::生成する("terrain_night_lights");
 const 夜の用意: 検収世界の用意 = 検収世界の用意::new("夜の多光源", 夜の多光源の実行時形式);
@@ -53,10 +53,10 @@ pub(crate) const 絵の枚数: 描画フレーム数 = 描画フレーム数::ne
 /// 間接照明と大気の焼き上げが済んだ定常状態だけが窓に入る。窓が満ちたことは入口が標本数で必ず確かめる。
 pub(crate) const 計測の枚数: 描画フレーム数 = 描画フレーム数::new(90);
 
-pub(crate) fn 夜の世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意の破れ> {
+pub(crate) fn 夜の世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意Error> {
     夜の用意.check焼き上がり(出力ルート, crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::夜の多光源世界を既定で生成する())
 }
 
-pub(crate) fn 屋内の世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意の破れ> {
+pub(crate) fn 屋内の世界を用意する(出力ルート: &検証の出力ルート) -> Result<(), 検収世界の用意Error> {
     屋内の用意.check焼き上がり(出力ルート, crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::屋内の多光源世界を既定で生成する())
 }

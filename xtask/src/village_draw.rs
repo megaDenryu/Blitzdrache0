@@ -10,7 +10,7 @@ mod run;
 
 use std::process::ExitCode;
 
-use error::見本の集落の撮影エラー;
+use error::見本の集落の撮影Error;
 
 use blitz_file::絶対ファイルパス;
 
@@ -40,10 +40,10 @@ pub fn 見本集落の描画を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 見本の集落の撮影エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 見本の集落の撮影Error> {
     検収世界
         .check焼き上がり(出力ルート, crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() && crate::compile_assets::見本の集落世界を既定で生成する())
-        .map_err(見本の集落の撮影エラー::検収世界を用意できなかった)?;
+        .map_err(見本の集落の撮影Error::検収世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().見本の集落の描画の検収().このディレクトリ().clone())?;
     let 実行 = 実行環境.描いて読み戻す(run::集落の実行名, &run::起動指定を組み立てる())?;
     let png = 実行.書き出し先().目視用の絵へ変換する()?;

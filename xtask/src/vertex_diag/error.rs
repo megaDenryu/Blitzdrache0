@@ -16,22 +16,22 @@ use crate::acceptance::{判定の破れ, 検収エラー};
 use crate::asset_generator::世界名;
 
 #[derive(Debug)]
-pub(super) enum 頂点量の診断の検収エラー {
+pub(super) enum 頂点量の診断の検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     検証用ソースアセットを生成できなかった,
     診断世界の実行時アセットを生成できなかった { 世界: 世界名 },
 }
 
-impl std::error::Error for 頂点量の診断の検収エラー {}
+impl std::error::Error for 頂点量の診断の検収Error {}
 
-impl From<検収エラー> for 頂点量の診断の検収エラー {
+impl From<検収エラー> for 頂点量の診断の検収Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 頂点量の診断の検収エラー {
+impl From<判定の破れ> for 頂点量の診断の検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

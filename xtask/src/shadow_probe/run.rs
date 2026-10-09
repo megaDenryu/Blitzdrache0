@@ -8,7 +8,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use crate::acceptance::{アプリの起こし方, 検収の実行名, 終了時報告};
 use crate::release_build::計測の出力のパス;
 
-use super::error::律速切り分けの計測エラー;
+use super::error::律速切り分けの計測Error;
 use super::parse;
 use super::plan::{実行の指定, 条件の時刻, 計測条件};
 use super::record::一標本;
@@ -28,20 +28,20 @@ pub(super) struct 実行の材料<'a> {
     pub(super) 実行番号: usize,
 }
 
-pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標本, 律速切り分けの計測エラー> {
+pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標本, 律速切り分けの計測Error> {
     let 標準出力先 = 材料.出力先.実行のログのファイル(実行名の文字列を組む(材料.実行番号));
     let 引数一覧 = 引数を作る(材料);
     println!("[xtask] shadow-probe実行{}: {}", 材料.実行番号, 材料.条件.名前);
     let 起こし方 = アプリの起こし方::構築済みのリリース版を直に起動する;
-    let 出力 = 起こし方.コマンドを作る().args(&引数一覧).output().map_err(|誤り| 律速切り分けの計測エラー::アプリを起こせなかった {
+    let 出力 = 起こし方.コマンドを作る().args(&引数一覧).output().map_err(|誤り| 律速切り分けの計測Error::アプリを起こせなかった {
         起こし方: 起こし方.表示用の表記(), 誤り
     })?;
     let 標準出力 = String::from_utf8_lossy(&出力.stdout).into_owned();
     標準出力先
         .一時ファイル経由で書き込む(標準出力.as_bytes())
-        .map_err(|誤り| 律速切り分けの計測エラー::実行の標準出力を書けなかった { パス: 標準出力先.clone(), 誤り })?;
+        .map_err(|誤り| 律速切り分けの計測Error::実行の標準出力を書けなかった { パス: 標準出力先.clone(), 誤り })?;
     if !出力.status.success() {
-        return Err(律速切り分けの計測エラー::実行が失敗して終わった {
+        return Err(律速切り分けの計測Error::実行が失敗して終わった {
             実行番号: 材料.実行番号,
             終了状態: 出力.status.to_string(),
         });

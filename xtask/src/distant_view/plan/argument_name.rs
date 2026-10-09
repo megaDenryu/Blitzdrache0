@@ -3,13 +3,13 @@
 //! 表を親から分けるのは、検査点が増えるたびにこの一覧だけが伸び、採取条件の組み立てと押し合うためである。
 
 use super::実行の別;
-use crate::distant_view::error::遠景構図の検収エラー;
+use crate::distant_view::error::遠景構図の検収Error;
 
-pub(in crate::distant_view) fn 引数を読む(引数一覧: &[String]) -> Result<実行の別, 遠景構図の検収エラー> {
+pub(in crate::distant_view) fn 引数を読む(引数一覧: &[String]) -> Result<実行の別, 遠景構図の検収Error> {
     let [引数] = 引数一覧 else {
-        return Err(遠景構図の検収エラー::引数が不正(引数一覧.join(" ")));
+        return Err(遠景構図の検収Error::引数が不正(引数一覧.join(" ")));
     };
-    文字列から選ぶ(引数).ok_or_else(|| 遠景構図の検収エラー::引数が不正(引数一覧.join(" ")))
+    文字列から選ぶ(引数).ok_or_else(|| 遠景構図の検収Error::引数が不正(引数一覧.join(" ")))
 }
 
 fn 文字列から選ぶ(引数: &str) -> Option<実行の別> {

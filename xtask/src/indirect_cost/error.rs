@@ -17,7 +17,7 @@ use blitz_file::絶対ファイルパス;
 use crate::acceptance::{判定の破れ, 検収エラー};
 
 #[derive(Debug)]
-pub(super) enum 間接照明の費用計測エラー {
+pub(super) enum 間接照明の費用計測Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     知らない引数を渡された { 語: String },
@@ -32,15 +32,15 @@ pub(super) enum 間接照明の費用計測エラー {
     シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの破れ),
 }
 
-impl std::error::Error for 間接照明の費用計測エラー {}
+impl std::error::Error for 間接照明の費用計測Error {}
 
-impl From<検収エラー> for 間接照明の費用計測エラー {
+impl From<検収エラー> for 間接照明の費用計測Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 間接照明の費用計測エラー {
+impl From<判定の破れ> for 間接照明の費用計測Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }

@@ -13,7 +13,7 @@ use std::process::ExitCode;
 use blitz_file::絶対ファイルパス;
 
 use crate::verify::検証の出力ルート;
-use error::逆Z検収エラー;
+use error::逆Z検収Error;
 use plan::実行の別;
 
 pub(crate) fn 反転深度を撮影して判定する(引数一覧: &[String]) -> ExitCode {
@@ -30,13 +30,13 @@ pub(crate) fn 反転深度を撮影して判定する(引数一覧: &[String]) -
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 逆Z検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 逆Z検収Error> {
     let 別 = plan::引数を読む(引数一覧)?;
     if 別 == 実行の別::計画を表示する {
         return Ok(plan::計画を表示する());
     }
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
-        return Err(逆Z検収エラー::検証用アセットを生成できなかった);
+        return Err(逆Z検収Error::検証用アセットを生成できなかった);
     }
     let 由来 = crate::release_build::計測用に構築する("reverse-depth")?;
     let 置き場 = 出力ルート.置き場().逆向き深度の検収();
@@ -60,8 +60,8 @@ fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
     }
 }
 
-fn 由来を書く(パス: &絶対ファイルパス, 由来: &crate::release_build::構築の由来, 規約: &str) -> Result<(), 逆Z検収エラー> {
+fn 由来を書く(パス: &絶対ファイルパス, 由来: &crate::release_build::構築の由来, 規約: &str) -> Result<(), 逆Z検収Error> {
     let mut 行一覧 = vec![format!("depth-contract={規約}")];
     行一覧.extend(由来.注記一覧());
-    パス.一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 逆Z検収エラー::由来を書けなかった { パス: パス.clone(), 誤り })
+    パス.一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 逆Z検収Error::由来を書けなかった { パス: パス.clone(), 誤り })
 }

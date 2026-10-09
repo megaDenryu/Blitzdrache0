@@ -19,7 +19,7 @@ use crate::release_build::計測用の構築の破れ;
 use crate::shader_copy::シェーダーの一時コピーの破れ;
 
 #[derive(Debug)]
-pub(super) enum 律速切り分けの計測エラー {
+pub(super) enum 律速切り分けの計測Error {
     検収の器が破れた(検収エラー),
     計測用の構築が失敗した(計測用の構築の破れ),
     シェーダーの一時コピーを作れなかった(シェーダーの一時コピーの破れ),
@@ -39,9 +39,9 @@ pub(super) enum 律速切り分けの計測エラー {
     実行が失敗して終わった { 実行番号: usize, 終了状態: String },
 }
 
-impl std::error::Error for 律速切り分けの計測エラー {}
+impl std::error::Error for 律速切り分けの計測Error {}
 
-impl From<検収エラー> for 律速切り分けの計測エラー {
+impl From<検収エラー> for 律速切り分けの計測Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }

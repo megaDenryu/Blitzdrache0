@@ -30,7 +30,7 @@ mod summary;
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
-use error::間接照明の探りの検収エラー;
+use error::間接照明の探りの検収Error;
 
 /// 夜の一日内秒。太陽高度が地平線より十分下にあり、方向光の強度が0になる時刻である。間接光だけが板の画素に出る。
 const 夜の一日内秒: &str = "0";
@@ -53,9 +53,9 @@ pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
-        return Err(間接照明の探りの検収エラー::検証用アセットを生成できなかった);
+        return Err(間接照明の探りの検収Error::検証用アセットを生成できなかった);
     }
     let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().clone())?;
 

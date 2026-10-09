@@ -7,7 +7,7 @@
 //! 前者はコンパイラの出力に理由が出ており、後者は焼く工程が成功を報告したのに焼き上がりが欠けている。
 
 #[derive(Debug)]
-pub enum 検収世界の用意の破れ {
+pub enum 検収世界の用意Error {
     検証用アセットを生成できなかった {
         世界の呼び名: &'static str,
     },
@@ -17,9 +17,9 @@ pub enum 検収世界の用意の破れ {
     },
 }
 
-impl std::error::Error for 検収世界の用意の破れ {}
+impl std::error::Error for 検収世界の用意Error {}
 
-impl std::fmt::Display for 検収世界の用意の破れ {
+impl std::fmt::Display for 検収世界の用意Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::検証用アセットを生成できなかった { 世界の呼び名 } => {

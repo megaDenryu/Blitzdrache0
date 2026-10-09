@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::遠景構図の検収エラー;
+use super::遠景構図の検収Error;
 
-impl fmt::Display for 遠景構図の検収エラー {
+impl fmt::Display for 遠景構図の検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::引数が不正(引数) => {

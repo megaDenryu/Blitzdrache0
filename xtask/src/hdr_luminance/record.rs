@@ -6,15 +6,15 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::error::圧縮前の輝度分布の計測エラー;
+use super::error::圧縮前の輝度分布の計測Error;
 use super::statistics::輝度統計;
 
-pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[(&'static str, 輝度統計)]) -> Result<(), 圧縮前の輝度分布の計測エラー> {
+pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[(&'static str, 輝度統計)]) -> Result<(), 圧縮前の輝度分布の計測Error> {
     let mut 本文 = String::from("時刻\t全画素数\t正の輝度の画素数\t0以下の画素数\t非有限の画素数\t最小EV\tp1EV\tp50EV\tp99EV\t最大EV\t線形最小\t線形最大\n");
     for (名前, 統計) in 標本一覧 {
         本文.push_str(&to行(名前, 統計));
     }
-    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| 圧縮前の輝度分布の計測エラー::生値を書けなかった { パス: 書き先.clone(), 誤り })
+    書き先.一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| 圧縮前の輝度分布の計測Error::生値を書けなかった { パス: 書き先.clone(), 誤り })
 }
 
 fn to行(名前: &str, 統計: &輝度統計) -> String {
