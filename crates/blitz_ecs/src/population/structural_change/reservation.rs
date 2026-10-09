@@ -13,11 +13,11 @@ use std::any::TypeId;
 use std::collections::HashSet;
 
 use super::command::構造変更の命令;
-use super::error::構造変更の予約エラー;
+use super::error::構造変更の予約Error;
 use crate::component_marker::個体構成要素;
 use crate::population::ゲーム世界の個体群;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
-use crate::storage_collection::個体構成要素の置き場の集まり;
+use crate::storage_collection::個体構成要素の置き場List;
 
 /// 同じ列に積んだ追加を、個体と型の組で覚えるための鍵。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -35,13 +35,13 @@ pub struct 構造変更の予約 {
 
 impl Default for 構造変更の予約 {
     fn default() -> Self {
-        Self::生成する()
+        Self::new()
     }
 }
 
 impl 構造変更の予約 {
     /// 何も積んでいない予約を作る。
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self {
             命令一覧: Vec::new(),
             この列に積んだ追加の記憶: HashSet::new(),
@@ -55,20 +55,20 @@ impl 構造変更の予約 {
     }
 
     /// 個体への型Tの追加を積む。置き場が既に持っているか、この列に既に積んであれば拒む(契約11)。
-    pub fn 追加を予約する<T: 個体構成要素>(&mut self, 個体群: &ゲーム世界の個体群, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 構造変更の予約エラー> {
+    pub fn 追加を予約する<T: 個体構成要素>(&mut self, 個体群: &ゲーム世界の個体群, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 構造変更の予約Error> {
         self.置き場の集まりを見て追加を積む(&個体群.置き場の集まり, 個体, 値)
     }
 
     /// 置き場の集まりの現状とこの列の記憶を見て追加を積む。個体群の口と、読みながら構造変更を予約する借りの口の両方がここへ集まる。
     pub(crate) fn 置き場の集まりを見て追加を積む<T: 個体構成要素>(
-        &mut self, 集まり: &個体構成要素の置き場の集まり, 個体: ゲーム世界の実行時個体ID, 値: T
-    ) -> Result<(), 構造変更の予約エラー> {
+        &mut self, 集まり: &個体構成要素の置き場List, 個体: ゲーム世界の実行時個体ID, 値: T
+    ) -> Result<(), 構造変更の予約Error> {
         let 型の名前 = std::any::type_name::<T>();
         if 集まり.参照する::<T>().is_some_and(|置き場| 置き場.参照する(個体).is_some()) {
-            return Err(構造変更の予約エラー::置き場が既に同じ型を持っている { 個体, 型の名前 });
+            return Err(構造変更の予約Error::置き場が既に同じ型を持っている { 個体, 型の名前 });
         }
         if !self.この列に積んだ追加の記憶.insert(個体と型の組 { 個体, 型: TypeId::of::<T>() }) {
-            return Err(構造変更の予約エラー::同じ列に既に追加が積まれている { 個体, 型の名前 });
+            return Err(構造変更の予約Error::同じ列に既に追加が積まれている { 個体, 型の名前 });
         }
         self.命令一覧.push(構造変更の命令::追加 { 個体, 値: Box::new(値) });
         Ok(())

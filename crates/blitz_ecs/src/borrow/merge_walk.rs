@@ -23,7 +23,7 @@ where
     甲: Iterator<Item = (ゲーム世界の実行時個体ID, 甲の値)>,
     乙: Iterator<Item = (ゲーム世界の実行時個体ID, 乙の値)>,
 {
-    pub(crate) fn 生成する(甲: 甲, 乙: 乙) -> Self {
+    pub(crate) fn new(甲: 甲, 乙: 乙) -> Self {
         Self { 甲: 甲.peekable(), 乙: 乙.peekable() }
     }
 }

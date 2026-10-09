@@ -14,13 +14,13 @@ use crate::component_storage::個体構成要素の置き場;
 use crate::erased_storage::型を消した置き場;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
-pub(crate) struct 個体構成要素の置き場の集まり {
+pub(crate) struct 個体構成要素の置き場List {
     置き場一覧: Vec<Box<dyn 型を消した置き場>>,
     型から列の添字への索引: HashMap<TypeId, usize>,
 }
 
-impl 個体構成要素の置き場の集まり {
-    pub(crate) fn 生成する() -> Self {
+impl 個体構成要素の置き場List {
+    pub(crate) fn new() -> Self {
         Self {
             置き場一覧: Vec::new(),
             型から列の添字への索引: HashMap::new(),
@@ -76,7 +76,7 @@ impl 個体構成要素の置き場の集まり {
             return *添字;
         }
         let 添字 = self.置き場一覧.len();
-        self.置き場一覧.push(Box::new(個体構成要素の置き場::<T>::生成する()));
+        self.置き場一覧.push(Box::new(個体構成要素の置き場::<T>::new()));
         self.型から列の添字への索引.insert(TypeId::of::<T>(), 添字);
         添字
     }

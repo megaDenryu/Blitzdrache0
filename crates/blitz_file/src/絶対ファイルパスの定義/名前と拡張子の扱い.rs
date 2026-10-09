@@ -15,7 +15,7 @@ impl 絶対ファイルパス {
     /// 注意: 親のディレクトリを持たない絶対ファイルパスは作られない(前提)。到達したら作る関連関数の確かめの漏れである。
     pub fn 入っているディレクトリ(&self) -> 絶対ディレクトリパス {
         match self.0.parent() {
-            Some(親) => 絶対ディレクトリパス::絶対のパスから作る(親.to_path_buf()),
+            Some(親) => 絶対ディレクトリパス::from絶対のパス(親.to_path_buf()),
             None => panic!("絶対ファイルパス {} が親のディレクトリを持たない", self.0.display()),
         }
     }
@@ -35,11 +35,11 @@ impl 絶対ファイルパス {
         let mut パス = OsString::from(self.0.as_os_str());
         パス.push(".");
         パス.push(足す拡張子.文字列());
-        Self::絶対のパスから作る(パス.into())
+        Self::from絶対のパス(パス.into())
     }
 
     /// ファイルの名前から最後の点と拡張子を除いたファイル。拡張子が無ければ同じファイルである。
     pub fn 拡張子を除いたファイル(&self) -> Self {
-        Self::絶対のパスから作る(self.0.with_extension(""))
+        Self::from絶対のパス(self.0.with_extension(""))
     }
 }

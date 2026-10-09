@@ -19,7 +19,7 @@ use std::mem::size_of;
 
 use crate::component_marker::個体構成要素;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
-pub use error::個体構成要素の置き場エラー;
+pub use error::個体構成要素の追加Error;
 use index::疎な集合の索引;
 
 /// 型Tの個体構成要素を実行時個体IDに対応付けて持つ疎な集合。
@@ -29,17 +29,17 @@ pub struct 個体構成要素の置き場<T: 個体構成要素> {
 }
 
 impl<T: 個体構成要素> 個体構成要素の置き場<T> {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
-            索引: 疎な集合の索引::生成する(),
+            索引: 疎な集合の索引::new(),
             密な値の列: Vec::new(),
         }
     }
 
     /// 個体へ値を追加する。その個体が既にこの型を持っていれば拒む(契約11)。
-    pub(crate) fn 追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の置き場エラー> {
+    pub(crate) fn 追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の追加Error> {
         let Some(位置) = self.索引.追加する(個体) else {
-            return Err(個体構成要素の置き場エラー::既に同じ型を持っている {
+            return Err(個体構成要素の追加Error::既に同じ型を持っている {
                 個体, 型の名前: std::any::type_name::<T>()
             });
         };

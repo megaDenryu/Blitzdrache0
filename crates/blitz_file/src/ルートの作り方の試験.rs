@@ -1,25 +1,25 @@
 //! ルートの作り方と外から渡されたファイルの作り方が、相対パスの起動引数もOSのディレクトリも実行ファイルの置き場も絶対パスへ直し、空のパスとファイルを指さないパスを拒むことを確かめる。
 #![allow(clippy::unwrap_used)]
 
-use crate::{ディレクトリList, ルートを作れない理由, 拡張子, 絶対ディレクトリパス, 絶対ファイルパス};
+use crate::{ディレクトリList, ルートの生成Error, 拡張子, 絶対ディレクトリパス, 絶対ファイルパス};
 
 #[test]
 fn 相対パスの起動引数は作業ディレクトリを基準にした絶対パスになる() {
-    let ルート = 絶対ディレクトリパス::起動引数から作る("target/runtime_assets").unwrap();
+    let ルート = 絶対ディレクトリパス::try_from起動引数("target/runtime_assets").unwrap();
     assert!(ルート.外部の道具へ渡すパス().is_absolute());
     assert!(ルート.外部の道具へ渡すパス().starts_with(std::env::current_dir().unwrap()));
 }
 
 #[test]
 fn ダイアログで選ばれたものとosのディレクトリは絶対パスになる() {
-    assert!(絶対ディレクトリパス::ダイアログで選ばれたものから作る("選んだ").unwrap().外部の道具へ渡すパス().is_absolute());
+    assert!(絶対ディレクトリパス::try_fromダイアログで選ばれたもの("選んだ").unwrap().外部の道具へ渡すパス().is_absolute());
     assert!(絶対ディレクトリパス::osの一時ディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
     assert!(絶対ディレクトリパス::osのフォントのディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
 }
 
 #[test]
 fn 空のパスはルートにならない() {
-    assert_eq!(絶対ディレクトリパス::起動引数から作る("").err(), Some(ルートを作れない理由::空である));
+    assert_eq!(絶対ディレクトリパス::try_from起動引数("").err(), Some(ルートの生成Error::空である));
 }
 
 #[test]
@@ -32,33 +32,33 @@ fn 実行ファイルの置き場はいま動いている実行ファイルが�
 
 #[test]
 fn 起動引数のファイルは入っているディレクトリと名前に分かれ拡張子を後ろへ足せる() {
-    let ファイル = 絶対ファイルパス::起動引数から作る("出力/frame").unwrap();
+    let ファイル = 絶対ファイルパス::try_from起動引数("出力/frame").unwrap();
     assert!(ファイル.外部の道具へ渡すパス().is_absolute());
     assert_eq!(ファイル.名前の表記(), "frame");
     assert_eq!(ファイル.入っているディレクトリ().外部の道具へ渡すパス(), std::env::current_dir().unwrap().join("出力"));
-    let 足したもの = ファイル.拡張子を足したファイル(拡張子::生成する("raw"));
+    let 足したもの = ファイル.拡張子を足したファイル(拡張子::new("raw"));
     assert_eq!(足したもの.名前の表記(), "frame.raw");
-    assert!(足したもの.拡張子を持つか(拡張子::生成する("raw")));
-    assert!(!ファイル.拡張子を持つか(拡張子::生成する("raw")));
+    assert!(足したもの.拡張子を持つか(拡張子::new("raw")));
+    assert!(!ファイル.拡張子を持つか(拡張子::new("raw")));
     assert_eq!(足したもの.拡張子を除いたファイル(), ファイル);
     assert_eq!(ファイル.拡張子を除いたファイル(), ファイル);
 }
 
 #[test]
 fn ファイルの名前で終わらないパスはファイルにならない() {
-    assert!(matches!(絶対ファイルパス::起動引数から作る("/"), Err(ルートを作れない理由::ファイルを指さない { .. })));
-    assert_eq!(絶対ファイルパス::ダイアログで選ばれたものから作る("").err(), Some(ルートを作れない理由::空である));
+    assert!(matches!(絶対ファイルパス::try_from起動引数("/"), Err(ルートの生成Error::ファイルを指さない { .. })));
+    assert_eq!(絶対ファイルパス::try_fromダイアログで選ばれたもの("").err(), Some(ルートの生成Error::空である));
 }
 
 #[test]
 fn 無い環境変数はルートにならない() {
     let 変数名 = "BLITZ_FILE_ROOT_TEST_VARIABLE_THAT_IS_NEVER_SET";
-    assert_eq!(絶対ディレクトリパス::環境変数から作る(変数名).err(), Some(ルートを作れない理由::環境変数が無い { 変数名: 変数名.to_string() }));
+    assert_eq!(絶対ディレクトリパス::try_from環境変数(変数名).err(), Some(ルートの生成Error::環境変数が無い { 変数名: 変数名.to_string() }));
 }
 
 #[test]
 fn ビルド時に埋め込んだパスはそのクレートのマニフェストのディレクトリになる() {
-    let ディレクトリ = 絶対ディレクトリパス::ビルド時に埋め込んだパスから作る(env!("CARGO_MANIFEST_DIR")).unwrap();
+    let ディレクトリ = 絶対ディレクトリパス::try_fromビルド時に埋め込んだパス(env!("CARGO_MANIFEST_DIR")).unwrap();
     assert!(ディレクトリ.在るか());
     assert!(ディレクトリ.外部の道具へ渡すパス().ends_with("blitz_file"));
 }

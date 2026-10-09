@@ -22,7 +22,7 @@ pub(crate) struct 素朴な個体構成要素の置き場<T> {
 }
 
 impl<T> 素朴な個体構成要素の置き場<T> {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self { 値の表: HashMap::new() }
     }
 

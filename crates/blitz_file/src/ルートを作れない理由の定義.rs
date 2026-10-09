@@ -4,7 +4,7 @@ use std::fmt;
 
 /// ルートの作り方が絶対ディレクトリパスか絶対ファイルパスを作れなかった理由。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum ルートを作れない理由 {
+pub enum ルートの生成Error {
     /// 渡されたパスが空である。
     空である,
     /// 作業ディレクトリを読めないなどの理由で、渡されたパスを絶対パスへ直せなかった。
@@ -38,7 +38,7 @@ pub enum ルートを作れない理由 {
     },
 }
 
-impl fmt::Display for ルートを作れない理由 {
+impl fmt::Display for ルートの生成Error {
     fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::空である => フォーマッタ.write_str("ルートのパスが空である"),
@@ -52,4 +52,4 @@ impl fmt::Display for ルートを作れない理由 {
     }
 }
 
-impl std::error::Error for ルートを作れない理由 {}
+impl std::error::Error for ルートの生成Error {}

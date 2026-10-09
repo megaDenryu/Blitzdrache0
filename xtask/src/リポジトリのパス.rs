@@ -18,7 +18,7 @@ pub(crate) use リポジトリの中のパスの宣言::{
 /// 注意: `CARGO_MANIFEST_DIR` は cargo がビルドの時に埋める絶対パスであり、xtask は必ずリポジトリの直下の `xtask` に置かれる。
 /// 親が無いことと絶対パスにできないことは、この前提が破れたプログラムのバグであるため `panic!` で止める。
 pub(crate) fn リポジトリのルート() -> 絶対ディレクトリパス {
-    let xtaskのパッケージ = match 絶対ディレクトリパス::ビルド時に埋め込んだパスから作る(env!("CARGO_MANIFEST_DIR")) {
+    let xtaskのパッケージ = match 絶対ディレクトリパス::try_fromビルド時に埋め込んだパス(env!("CARGO_MANIFEST_DIR")) {
         Ok(パッケージ) => パッケージ,
         Err(理由) => panic!("xtask のパッケージの場所を絶対パスにできない: {理由}"),
     };

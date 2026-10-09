@@ -9,14 +9,14 @@ pub(crate) struct 添字の昇順の順列 {
 }
 
 impl 添字の昇順の順列 {
-    pub(crate) fn 個体の列から作る(個体の列: &[ゲーム世界の実行時個体ID]) -> Self {
+    pub(crate) fn from個体の列(個体の列: &[ゲーム世界の実行時個体ID]) -> Self {
         let mut 位置ごとの移動元: Vec<usize> = (0..個体の列.len()).collect();
         位置ごとの移動元.sort_unstable_by_key(|移動元| 個体の列[*移動元]);
         Self { 位置ごとの移動元 }
     }
 
     /// 列を、この順列が定める並びへ入れ替える。同じ順列をIDの列と値の列の両方へ当てる。
-    pub(crate) fn 適用する<T>(&self, 列: &mut [T]) {
+    pub(crate) fn apply列<T>(&self, 列: &mut [T]) {
         if 列.len() != self.位置ごとの移動元.len() {
             panic!("順列の長さ{}と列の長さ{}が違う(IDの列と値の列は同じ長さを保つ)", self.位置ごとの移動元.len(), 列.len())
         }

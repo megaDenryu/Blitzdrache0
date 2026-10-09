@@ -5,7 +5,7 @@
 //! 出力先の名前(`target`)で見分けないのは、`CARGO_TARGET_DIR` で出力先をどこへでも、どんな名前でも置けるためである。
 //! この探し方は裁定待ちの語(`_doc/計画/pending_ubiquitous_language.md`)であり、使ってよいのはリポジトリの中で動く開発の道具とゲームの開発用の既定値だけである。配る実行ファイルのエディターでは使わない。
 
-use super::super::ルートを作れない理由の定義::ルートを作れない理由;
+use super::super::ルートを作れない理由の定義::ルートの生成Error;
 use super::絶対ディレクトリパス;
 
 /// cargo がビルドの出力先の直下に作る印のファイルの名前。キャッシュのディレクトリの印の取り決め(Cache Directory Tagging Specification)が決めた名前である。
@@ -13,9 +13,9 @@ const ビルドの出力先の印のファイルの名前: &str = "CACHEDIR.TAG"
 
 impl 絶対ディレクトリパス {
     /// このディレクトリ自身から親へ順にたどり、cargo のビルドの出力先の印のファイルを直下に持つ最も近いディレクトリを返す。根までたどっても無ければ失敗する。
-    pub fn 上へたどってcargoのビルドの出力先を探す(&self) -> Result<Self, ルートを作れない理由> {
+    pub fn find上へたどったcargoのビルドの出力先(&self) -> Result<Self, ルートの生成Error> {
         std::iter::successors(Some(self.clone()), Self::親のディレクトリ)
             .find(|ディレクトリ| ディレクトリ.直下のパス(ビルドの出力先の印のファイルの名前).is_file())
-            .ok_or_else(|| ルートを作れない理由::ビルドの出力先が見つからない { 起点: self.to_string() })
+            .ok_or_else(|| ルートの生成Error::ビルドの出力先が見つからない { 起点: self.to_string() })
     }
 }

@@ -23,7 +23,7 @@ const 辺分割数: u16 = 64;
 const 重なり幅: u8 = 1;
 
 pub(crate) fn 地形検証用世界のソースを書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
-    let 諸元 = 高さ格子諸元::生成する(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
+    let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let mut 項目一覧 = Vec::new();
     for z in 座標最小..=座標最大 {
         for x in 座標最小..=座標最大 {

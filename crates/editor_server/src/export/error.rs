@@ -50,7 +50,7 @@ pub enum 書き出しError {
     建物の格子が台帳に無い { 建物定義の識別子: String },
 
     #[error("チャンクの素材のファイル名を作れない: {0}")]
-    素材のファイル名を作れない(#[from] blitz_file::名前を作れない理由),
+    素材のファイル名を作れない(#[from] blitz_file::名前の生成Error),
 
     #[error("版付きチャンクソースのJSONを組み立てられない: {0}")]
     JSON組み立てに失敗(#[from] serde_json::Error),

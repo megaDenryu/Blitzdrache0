@@ -11,7 +11,7 @@ pub(crate) struct ビルドの出力先(絶対ディレクトリパス);
 
 impl ビルドの出力先 {
     pub(crate) fn try_from環境変数() -> Result<Self, シェーダーのビルドError> {
-        絶対ディレクトリパス::環境変数から作る(出力先を教える環境変数).map(Self).map_err(シェーダーのビルドError::出力先を取得できない)
+        絶対ディレクトリパス::try_from環境変数(出力先を教える環境変数).map(Self).map_err(シェーダーのビルドError::出力先を取得できない)
     }
 
     pub(super) fn calc出力ファイル(&self, 名前: &コンパイル結果のファイル名) -> シェーダーの出力ファイル {

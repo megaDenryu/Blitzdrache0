@@ -15,7 +15,7 @@ fn カタログを作る() -> ファイルに書くカタログ {
     let mut カタログ = ファイルに書くカタログ::空を作る();
     カタログ.詳細を登録する(
         アセットID::生成する("village_chunk").unwrap(),
-        相対ファイルパス::斜線で区切った表記から確かめて作る("village_chunk.blitzasset").unwrap(),
+        相対ファイルパス::try_from斜線で区切った表記("village_chunk.blitzasset").unwrap(),
         vec![PathBuf::from("assets/village/prop.gltf")],
         アセットメタデータ {
             頂点数: 24,

@@ -18,7 +18,7 @@ pub(super) struct 地形段諸元 {
 
 impl 地形段諸元 {
     /// 段番号の昇順に並んだ諸元。先頭は高さ格子の辺分割数そのままの最詳細段であり、必ず1件以上を返す。
-    pub(super) fn 段一覧を作る(格子諸元: 高さ格子諸元) -> Vec<Self> {
+    pub(super) fn calc段一覧(格子諸元: 高さ格子諸元) -> Vec<Self> {
         let mut 一覧 = Vec::with_capacity(最大段数);
         let mut 辺分割数 = 格子諸元.辺分割数();
         let mut 標本刻み = 1;

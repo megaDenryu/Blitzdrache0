@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use super::super::ルートを作れない理由の定義::ルートを作れない理由;
+use super::super::ルートを作れない理由の定義::ルートの生成Error;
 use super::絶対ディレクトリパス;
 
 #[cfg(windows)]
@@ -18,59 +18,59 @@ const フォントのディレクトリ: &str = "/usr/share/fonts";
 
 impl 絶対ディレクトリパス {
     /// 起動引数が名指したディレクトリ。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
-    pub fn 起動引数から作る(引数: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
-        Self::絶対パスへ直す(引数.into())
+    pub fn try_from起動引数(引数: impl Into<PathBuf>) -> Result<Self, ルートの生成Error> {
+        Self::try_fromパス(引数.into())
     }
 
     /// OS標準のダイアログで選ばれたディレクトリ。
-    pub fn ダイアログで選ばれたものから作る(選ばれたもの: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
-        Self::絶対パスへ直す(選ばれたもの.into())
+    pub fn try_fromダイアログで選ばれたもの(選ばれたもの: impl Into<PathBuf>) -> Result<Self, ルートの生成Error> {
+        Self::try_fromパス(選ばれたもの.into())
     }
 
     /// OSの一時ディレクトリ。
-    pub fn osの一時ディレクトリ() -> Result<Self, ルートを作れない理由> {
-        Self::絶対パスへ直す(std::env::temp_dir())
+    pub fn osの一時ディレクトリ() -> Result<Self, ルートの生成Error> {
+        Self::try_fromパス(std::env::temp_dir())
     }
 
     /// OSのフォントのディレクトリ。
     #[cfg(windows)]
-    pub fn osのフォントのディレクトリ() -> Result<Self, ルートを作れない理由> {
-        let windowsのディレクトリ = std::env::var_os("WINDIR").ok_or(ルートを作れない理由::フォントのディレクトリが分からない)?;
-        Self::絶対パスへ直す(PathBuf::from(windowsのディレクトリ).join(フォントを置くディレクトリの名前))
+    pub fn osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
+        let windowsのディレクトリ = std::env::var_os("WINDIR").ok_or(ルートの生成Error::フォントのディレクトリが分からない)?;
+        Self::try_fromパス(PathBuf::from(windowsのディレクトリ).join(フォントを置くディレクトリの名前))
     }
 
     /// OSのフォントのディレクトリ。
     #[cfg(not(windows))]
-    pub fn osのフォントのディレクトリ() -> Result<Self, ルートを作れない理由> {
+    pub fn osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
         Self::絶対パスへ直す(PathBuf::from(フォントのディレクトリ))
     }
 
     /// 環境変数が名指したディレクトリ(`VULKAN_SDK` など、外の道具の置き場を利用者の環境が教えるもの)。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
-    pub fn 環境変数から作る(変数名: &str) -> Result<Self, ルートを作れない理由> {
-        let 値 = std::env::var_os(変数名).ok_or_else(|| ルートを作れない理由::環境変数が無い { 変数名: 変数名.to_string() })?;
-        Self::絶対パスへ直す(PathBuf::from(値))
+    pub fn try_from環境変数(変数名: &str) -> Result<Self, ルートの生成Error> {
+        let 値 = std::env::var_os(変数名).ok_or_else(|| ルートの生成Error::環境変数が無い { 変数名: 変数名.to_string() })?;
+        Self::try_fromパス(PathBuf::from(値))
     }
 
     /// ビルドのときに cargo が埋め込んだ絶対パス(`env!("CARGO_MANIFEST_DIR")`)が指すディレクトリ。ソースのチェックアウトの中の場所を、作業ディレクトリにも実行ファイルの置き場にも依らずに指す。
-    pub fn ビルド時に埋め込んだパスから作る(埋め込んだパス: &'static str) -> Result<Self, ルートを作れない理由> {
-        Self::絶対パスへ直す(PathBuf::from(埋め込んだパス))
+    pub fn try_fromビルド時に埋め込んだパス(埋め込んだパス: &'static str) -> Result<Self, ルートの生成Error> {
+        Self::try_fromパス(PathBuf::from(埋め込んだパス))
     }
 
     /// いま動いている実行ファイルが置かれたディレクトリ。
-    pub fn 実行ファイルの置き場() -> Result<Self, ルートを作れない理由> {
-        let 実行ファイル = std::env::current_exe().map_err(|誤り| ルートを作れない理由::実行ファイルの場所が分からない { 事由: 誤り.to_string() })?;
-        let 置き場 = 実行ファイル.parent().ok_or_else(|| ルートを作れない理由::実行ファイルの場所が分からない {
+    pub fn 実行ファイルの置き場() -> Result<Self, ルートの生成Error> {
+        let 実行ファイル = std::env::current_exe().map_err(|誤り| ルートの生成Error::実行ファイルの場所が分からない { 事由: 誤り.to_string() })?;
+        let 置き場 = 実行ファイル.parent().ok_or_else(|| ルートの生成Error::実行ファイルの場所が分からない {
             事由: format!("{} に親のディレクトリが無い", 実行ファイル.display()),
         })?;
-        Self::絶対パスへ直す(置き場.to_path_buf())
+        Self::try_fromパス(置き場.to_path_buf())
     }
 
     // 環境変数が並べたディレクトリの並びも、1件ずつこれで絶対パスへ直す。
-    pub(crate) fn 絶対パスへ直す(パス: PathBuf) -> Result<Self, ルートを作れない理由> {
+    pub(crate) fn try_fromパス(パス: PathBuf) -> Result<Self, ルートの生成Error> {
         if パス.as_os_str().is_empty() {
-            return Err(ルートを作れない理由::空である);
+            return Err(ルートの生成Error::空である);
         }
-        std::path::absolute(&パス).map(Self::絶対のパスから作る).map_err(|誤り| ルートを作れない理由::絶対パスにできない {
+        std::path::absolute(&パス).map(Self::from絶対のパス).map_err(|誤り| ルートの生成Error::絶対パスにできない {
             元のパス: パス.display().to_string(),
             事由: 誤り.to_string(),
         })

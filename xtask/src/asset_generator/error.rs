@@ -12,7 +12,7 @@ pub enum 生成器の起動Error {
     検査するファイルが1つも無い,                                       // 空の一覧で起こすと、生成器が何も検査せず成功を返す
     値が選択肢の文字列に見える { 役割: &'static str, 文字列: String }, // 生成器はこれを未知の選択肢として拒む
     生成器の実行ファイルの置き場を決められない { 生成器: &'static str, 事由: String },
-    起動引数がファイルを指さない { 語: String, 理由: blitz_file::ルートを作れない理由 },
+    起動引数がファイルを指さない { 語: String, 理由: blitz_file::ルートの生成Error },
 }
 
 impl std::error::Error for 生成器の起動Error {}

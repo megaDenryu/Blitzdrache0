@@ -60,7 +60,7 @@ pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
         eprintln!("[xtask] gen-atmosphere-reference失敗: precomputed_atmospheric_scatteringの作業コピーのパスを引数に渡すこと");
         return ExitCode::FAILURE;
     };
-    let 作業コピー = match 絶対ディレクトリパス::起動引数から作る(参照パス.as_str()) {
+    let 作業コピー = match 絶対ディレクトリパス::try_from起動引数(参照パス.as_str()) {
         Ok(ディレクトリ) => 参照実装の作業コピーのパス::ルートから組み立てる(ディレクトリ),
         Err(理由) => {
             eprintln!("[xtask] gen-atmosphere-reference失敗: 作業コピーのパス{参照パス}を絶対パスにできない: {理由}");

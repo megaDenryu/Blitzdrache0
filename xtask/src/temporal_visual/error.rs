@@ -11,7 +11,7 @@
 
 mod display;
 
-use blitz_file::{名前を作れない理由, 絶対ファイルパス};
+use blitz_file::{名前の生成Error, 絶対ファイルパス};
 
 use crate::acceptance::{判定Error, 検収Error};
 
@@ -24,7 +24,7 @@ pub(super) enum 時間再構成の目視材料の撮影Error {
     区画を拡大する道具を起こせなかった { 誤り: std::io::Error },            // 撮った絵の一区画を切り取って拡大する外部の道具
     区画を拡大する道具が失敗して終わった { 終了状態: String },
     拡大した絵が書かれていない { パス: 絶対ファイルパス }, // 拡大する道具が成功を返したのに絵のファイルが無い
-    時刻の名前をファイル名にできない { 名前: &'static str, 理由: 名前を作れない理由 },
+    時刻の名前をファイル名にできない { 名前: &'static str, 理由: 名前の生成Error },
 }
 
 impl std::error::Error for 時間再構成の目視材料の撮影Error {}

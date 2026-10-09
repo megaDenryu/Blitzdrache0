@@ -5,31 +5,31 @@
 
 use std::path::PathBuf;
 
-use super::super::ルートを作れない理由の定義::ルートを作れない理由;
+use super::super::ルートを作れない理由の定義::ルートの生成Error;
 use super::絶対ファイルパス;
 
 impl 絶対ファイルパス {
     /// 起動引数が名指したファイル。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
-    pub fn 起動引数から作る(引数: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
-        Self::ファイルの絶対パスへ直す(引数.into())
+    pub fn try_from起動引数(引数: impl Into<PathBuf>) -> Result<Self, ルートの生成Error> {
+        Self::try_fromファイルのパス(引数.into())
     }
 
     /// OS標準のダイアログで選ばれたファイル。
-    pub fn ダイアログで選ばれたものから作る(選ばれたもの: impl Into<PathBuf>) -> Result<Self, ルートを作れない理由> {
-        Self::ファイルの絶対パスへ直す(選ばれたもの.into())
+    pub fn try_fromダイアログで選ばれたもの(選ばれたもの: impl Into<PathBuf>) -> Result<Self, ルートの生成Error> {
+        Self::try_fromファイルのパス(選ばれたもの.into())
     }
 
-    fn ファイルの絶対パスへ直す(パス: PathBuf) -> Result<Self, ルートを作れない理由> {
+    fn try_fromファイルのパス(パス: PathBuf) -> Result<Self, ルートの生成Error> {
         if パス.as_os_str().is_empty() {
-            return Err(ルートを作れない理由::空である);
+            return Err(ルートの生成Error::空である);
         }
-        let 絶対パス = std::path::absolute(&パス).map_err(|誤り| ルートを作れない理由::絶対パスにできない {
+        let 絶対パス = std::path::absolute(&パス).map_err(|誤り| ルートの生成Error::絶対パスにできない {
             元のパス: パス.display().to_string(),
             事由: 誤り.to_string(),
         })?;
         if 絶対パス.file_name().is_none() || 絶対パス.parent().is_none() {
-            return Err(ルートを作れない理由::ファイルを指さない { 元のパス: パス.display().to_string() });
+            return Err(ルートの生成Error::ファイルを指さない { 元のパス: パス.display().to_string() });
         }
-        Ok(Self::絶対のパスから作る(絶対パス))
+        Ok(Self::from絶対のパス(絶対パス))
     }
 }

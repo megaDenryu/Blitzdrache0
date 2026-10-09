@@ -31,9 +31,9 @@ impl 書き出しの形式 {
     /// その形式で書き出されたファイルの拡張子。文字列を知るのはこの型だけである。
     pub(super) fn 拡張子(self) -> blitz_file::拡張子 {
         match self {
-            Self::提示画像 => blitz_file::拡張子::生成する("raw"),
-            Self::明るさの圧縮前 => blitz_file::拡張子::生成する("hdr32"),
-            Self::最終深度 => blitz_file::拡張子::生成する("depth32"),
+            Self::提示画像 => blitz_file::拡張子::new("raw"),
+            Self::明るさの圧縮前 => blitz_file::拡張子::new("hdr32"),
+            Self::最終深度 => blitz_file::拡張子::new("depth32"),
         }
     }
 }

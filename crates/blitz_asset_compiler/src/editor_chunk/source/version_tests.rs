@@ -18,20 +18,20 @@ pub(super) fn 検査の置き場を用意する(名前: &str) -> 絶対ディレ
 }
 
 pub(super) fn 高さ格子を置く(置き場: &絶対ディレクトリパス) {
-    let 諸元 = blitz_terrain_bake::高さ格子諸元::生成する(2, 1, 4.0).unwrap();
+    let 諸元 = blitz_terrain_bake::高さ格子諸元::try_new(2, 1, 4.0).unwrap();
     let 標本数 = usize::try_from(諸元.標本数()).unwrap();
-    let 格子 = blitz_terrain_bake::高さ格子::生成する(諸元, vec![0.0; 標本数]).unwrap();
+    let 格子 = blitz_terrain_bake::高さ格子::try_new(諸元, vec![0.0; 標本数]).unwrap();
     crate::試験の置き場::直下のファイル(置き場, "地形.heightgrid").一時ファイル経由で書き込む(&crate::height_grid::高さ格子を格納する(&格子)).unwrap();
 }
 
 pub(super) fn 重み格子を置く(置き場: &絶対ディレクトリパス) {
-    let 諸元 = 地表材質の重み格子諸元::生成する(一辺の標本数).unwrap();
+    let 諸元 = 地表材質の重み格子諸元::try_new(一辺の標本数).unwrap();
     let 標本数 = usize::try_from(一辺の標本数 * 一辺の標本数).unwrap();
     let mut 重み一覧 = Vec::new();
     for _ in 0..標本数 {
         重み一覧.extend_from_slice(&[0, 0, 255, 0]);
     }
-    let 格子 = 地表材質の重み格子::生成する(諸元, 重み一覧).unwrap();
+    let 格子 = 地表材質の重み格子::try_new(諸元, 重み一覧).unwrap();
     crate::試験の置き場::直下のファイル(置き場, "材質.surfaceweights").一時ファイル経由で書き込む(&地表材質の重み格子を格納する(&格子)).unwrap();
 }
 

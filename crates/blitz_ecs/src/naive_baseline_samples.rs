@@ -13,7 +13,7 @@ pub(crate) struct 見本の位置 {
 impl 個体構成要素 for 見本の位置 {}
 
 impl 見本の位置 {
-    pub(crate) fn 生成する(成分: [f64; 3]) -> Self {
+    pub(crate) fn new(成分: [f64; 3]) -> Self {
         Self { 成分 }
     }
 
@@ -33,7 +33,7 @@ pub(crate) struct 見本の小さな状態 {
 impl 個体構成要素 for 見本の小さな状態 {}
 
 impl 見本の小さな状態 {
-    pub(crate) fn 生成する(残り体力: u32, 地面に接しているか: bool) -> Self {
+    pub(crate) fn new(残り体力: u32, 地面に接しているか: bool) -> Self {
         Self { 残り体力, 地面に接しているか }
     }
 

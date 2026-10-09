@@ -16,7 +16,7 @@ pub(super) struct 疎な集合の索引 {
 }
 
 impl 疎な集合の索引 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             疎な配列: Vec::new(),
             密な個体の列: Vec::new(),
@@ -46,7 +46,7 @@ impl 疎な集合の索引 {
             self.密な列の並びが崩れているか = true;
         }
         let 位置 = self.密な個体の列.len();
-        self.疎な配列[枠] = Some(密な列の位置::生成する(位置));
+        self.疎な配列[枠] = Some(密な列の位置::new(位置));
         self.密な個体の列.push(個体);
         Some(位置)
     }
@@ -59,7 +59,7 @@ impl 疎な集合の索引 {
         self.疎な配列[個体.配列の添字として読む()] = None;
         if 末尾を動かしたか {
             let 動かした個体 = self.密な個体の列[位置];
-            self.疎な配列[動かした個体.配列の添字として読む()] = Some(密な列の位置::生成する(位置));
+            self.疎な配列[動かした個体.配列の添字として読む()] = Some(密な列の位置::new(位置));
             self.密な列の並びが崩れているか = true;
         }
         Some(位置)
@@ -70,10 +70,10 @@ impl 疎な集合の索引 {
         if !self.密な列の並びが崩れているか {
             return None;
         }
-        let 順列 = 添字の昇順の順列::個体の列から作る(&self.密な個体の列);
-        順列.適用する(&mut self.密な個体の列);
+        let 順列 = 添字の昇順の順列::from個体の列(&self.密な個体の列);
+        順列.apply列(&mut self.密な個体の列);
         for (位置, 個体) in self.密な個体の列.iter().enumerate() {
-            self.疎な配列[個体.配列の添字として読む()] = Some(密な列の位置::生成する(位置));
+            self.疎な配列[個体.配列の添字として読む()] = Some(密な列の位置::new(位置));
         }
         self.密な列の並びが崩れているか = false;
         Some(順列)

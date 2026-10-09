@@ -20,7 +20,7 @@ pub struct 絶対ファイルパス(PathBuf);
 
 impl 絶対ファイルパス {
     // 注意: 渡すパスは絶対パスでなければならない。呼ぶのは、相対パスを繋ぐメソッドと、雛形と、中身を並べるメソッドと、中身を写す操作だけである。
-    pub(crate) fn 絶対のパスから作る(パス: PathBuf) -> Self {
+    pub(crate) fn from絶対のパス(パス: PathBuf) -> Self {
         Self(パス)
     }
 

@@ -9,7 +9,7 @@
 mod display;
 
 use blitz_asset_compiler::地表材質の重み格子エラー;
-use blitz_file::名前を作れない理由;
+use blitz_file::名前の生成Error;
 
 use crate::acceptance::{判定Error, 検収Error};
 
@@ -42,8 +42,8 @@ impl From<地表材質の重み格子エラー> for 地表の層の検収Error {
 }
 
 // 検収用の世界のチャンクのファイルの名前と、条件ごとの置き場の名前は、どれも書き出すための名前であるため、名前の破れは書き出しの破れとして数える。
-impl From<名前を作れない理由> for 地表の層の検収Error {
-    fn from(理由: 名前を作れない理由) -> Self {
+impl From<名前の生成Error> for 地表の層の検収Error {
+    fn from(理由: 名前の生成Error) -> Self {
         Self::世界のソースを書き出せなかった(理由.to_string())
     }
 }

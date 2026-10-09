@@ -7,7 +7,7 @@ use std::path::PathBuf;
 pub(crate) enum 掃除Error {
     ディレクトリを読めなかった { ディレクトリ: PathBuf, 誤り: std::io::Error },
     ディレクトリを消せなかった { ディレクトリ: PathBuf, 誤り: std::io::Error },
-    出力の木を決められなかった(blitz_file::ルートを作れない理由),
+    出力の木を決められなかった(blitz_file::ルートの生成Error),
 }
 
 impl std::error::Error for 掃除Error {}

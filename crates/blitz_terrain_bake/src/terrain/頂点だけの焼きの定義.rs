@@ -24,7 +24,7 @@ pub struct 頂点だけの焼き {
 impl 頂点だけの焼き {
     /// 高さ格子の諸元から、段の諸元の並びと段ごとの外周の頂点添字を求める。
     pub fn 諸元から作る(諸元: 高さ格子諸元) -> Result<Self, 地形の焼きのエラー> {
-        let 段一覧 = 地形段諸元::段一覧を作る(諸元);
+        let 段一覧 = 地形段諸元::calc段一覧(諸元);
         let 段ごとの外周 = 段一覧.iter().map(|段諸元| skirt::外周の頂点添字一覧(*段諸元)).collect::<Result<Vec<_>, _>>()?;
         Ok(Self { 諸元, 段一覧, 段ごとの外周 })
     }
@@ -46,7 +46,7 @@ impl 頂点だけの焼き {
         if 格子.諸元() != self.諸元 {
             panic!("頂点だけの焼きの諸元{:?}と違う諸元{:?}の高さ格子を渡した", self.諸元, 格子.諸元());
         }
-        let 深さメートル = skirt_depth::スカート深さを求める(格子, &self.段一覧)?;
+        let 深さメートル = skirt_depth::calcスカート深さ(格子, &self.段一覧)?;
         書き込み先.resize_with(self.段の数(), Vec::new);
         for ((段諸元, 外周), 並び) in self.段一覧.iter().zip(&self.段ごとの外周).zip(書き込み先.iter_mut()) {
             並び.clear();

@@ -6,7 +6,7 @@
 pub(crate) struct 密な列の位置(u32);
 
 impl 密な列の位置 {
-    pub(crate) fn 生成する(位置: usize) -> Self {
+    pub(crate) fn new(位置: usize) -> Self {
         let Ok(値) = u32::try_from(位置) else {
             panic!("密な列の位置{位置}がu32の範囲を超えた(1つの型を持つ個体の数はスロットの総数を超えない)")
         };

@@ -6,7 +6,7 @@
 
 mod size_file;
 
-use blitz_file::名前を作れない理由;
+use blitz_file::名前の生成Error;
 
 use super::verdict_names::突き合わせる二枚の絵の寸法;
 use crate::acceptance::{判定Error, 画像の幅};
@@ -22,7 +22,7 @@ pub(super) struct 検収画像 {
 
 impl 検収画像 {
     pub(super) fn 読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
-        let 名前の破れ = |理由: 名前を作れない理由| 採取の読み取りの破れ::名前をファイル名にできない { 名前: 名前.to_string(), 理由 };
+        let 名前の破れ = |理由: 名前の生成Error| 採取の読み取りの破れ::名前をファイル名にできない { 名前: 名前.to_string(), 理由 };
         let 鍵 = 名前.to_string();
         let 寸法のパス = 置き場.提示色の寸法(&鍵).map_err(名前の破れ)?;
         let (幅, 高さ) = size_file::幅と高さを読む(&寸法のパス)?;

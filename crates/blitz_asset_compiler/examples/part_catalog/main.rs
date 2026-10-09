@@ -15,7 +15,7 @@ use blitz_file::絶対ファイルパス;
 use report::カタログの報告;
 
 fn main() {
-    let ファイル一覧: Result<Vec<絶対ファイルパス>, _> = std::env::args().skip(1).map(絶対ファイルパス::起動引数から作る).collect();
+    let ファイル一覧: Result<Vec<絶対ファイルパス>, _> = std::env::args().skip(1).map(絶対ファイルパス::try_from起動引数).collect();
     let ファイル一覧 = match ファイル一覧 {
         Ok(一覧) => 一覧,
         Err(誤り) => {

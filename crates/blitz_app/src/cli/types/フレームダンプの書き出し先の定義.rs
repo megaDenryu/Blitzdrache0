@@ -6,7 +6,7 @@
 
 use std::fmt;
 
-use blitz_file::{ルートを作れない理由, 名前を作れない理由, 絶対ファイルパス};
+use blitz_file::{ルートの生成Error, 名前の生成Error, 絶対ファイルパス};
 
 blitz_file::パスの木! {
     /// フレームダンプの基準名が入っているディレクトリの中の、書き出すファイル。鍵はファイルの名前の頭である。
@@ -41,8 +41,8 @@ pub(crate) struct フレームダンプの書き出し先 {
 
 impl フレームダンプの書き出し先 {
     /// 起動引数の基準名から作る。
-    pub(crate) fn 起動引数から作る(基準名: &str) -> Result<Self, ルートを作れない理由> {
-        let 基準 = 絶対ファイルパス::起動引数から作る(基準名)?;
+    pub(crate) fn 起動引数から作る(基準名: &str) -> Result<Self, ルートの生成Error> {
+        let 基準 = 絶対ファイルパス::try_from起動引数(基準名)?;
         Ok(Self {
             パス: フレームダンプのパス::ルートから組み立てる(基準.入っているディレクトリ()),
             名前の頭: フレームダンプの名前の頭(基準.名前の表記()),
@@ -58,22 +58,22 @@ impl フレームダンプの書き出し先 {
     }
 
     /// 提示画像のファイル。名前の頭がファイル名の規則を破れば作れない理由を返す。
-    pub(crate) fn 提示画像(&self) -> Result<絶対ファイルパス, 名前を作れない理由> {
+    pub(crate) fn 提示画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.提示画像(&self.名前の頭)
     }
 
     /// 明るさの圧縮前のHDR中間画像のファイル。
-    pub(crate) fn 圧縮前のhdr画像(&self) -> Result<絶対ファイルパス, 名前を作れない理由> {
+    pub(crate) fn 圧縮前のhdr画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.圧縮前のhdr画像(&self.名前の頭)
     }
 
     /// 最終深度のファイル。
-    pub(crate) fn 最終深度(&self) -> Result<絶対ファイルパス, 名前を作れない理由> {
+    pub(crate) fn 最終深度(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.最終深度(&self.名前の頭)
     }
 
     /// 画像の幅と高さのファイル。
-    pub(crate) fn 寸法(&self) -> Result<絶対ファイルパス, 名前を作れない理由> {
+    pub(crate) fn 寸法(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.寸法(&self.名前の頭)
     }
 }

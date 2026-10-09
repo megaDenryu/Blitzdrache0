@@ -35,10 +35,10 @@ pub(super) struct 入れた生成器の確かめ {
 impl 入れた生成器の確かめ {
     pub(super) fn リポジトリと環境から組む(リポジトリ: &リポジトリの中のパス) -> Result<Self, Graphiteの生成物の照合Error> {
         let ホームのcargoの置き場 = || {
-            let ホーム = 絶対ディレクトリパス::環境変数から作る("USERPROFILE").or_else(|_| 絶対ディレクトリパス::環境変数から作る("HOME")).ok()?;
+            let ホーム = 絶対ディレクトリパス::try_from環境変数("USERPROFILE").or_else(|_| 絶対ディレクトリパス::try_from環境変数("HOME")).ok()?;
             Some(利用者のホームのパス::ルートから組み立てる(ホーム).cargoの置き場().clone())
         };
-        let cargoの置き場 = 絶対ディレクトリパス::環境変数から作る("CARGO_HOME")
+        let cargoの置き場 = 絶対ディレクトリパス::try_from環境変数("CARGO_HOME")
             .ok()
             .map(Cargoの置き場のパス::ルートから組み立てる)
             .or_else(ホームのcargoの置き場)

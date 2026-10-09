@@ -8,7 +8,7 @@ use std::borrow::Cow;
 use std::fmt;
 
 use super::名前の字の検査;
-use super::名前を作れない理由の定義::名前を作れない理由;
+use super::名前を作れない理由の定義::名前の生成Error;
 
 /// ディレクトリの名前1つ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -19,15 +19,15 @@ impl ディレクトリ名 {
     ///
     /// 注意: 破れたときに `panic!` へ落ちるのは、この口がコンパイル時の定数にしか使われず、破れが到達したらプログラムのバグだからである。
     pub const fn new(名前: &'static str) -> Self {
-        match 名前の字の検査::ディレクトリ名として確かめる(名前) {
+        match 名前の字の検査::checkディレクトリ名(名前) {
             Ok(()) => Self(Cow::Borrowed(名前)),
             Err(理由) => panic!("{}", 理由.説明()),
         }
     }
 
     /// 実行時に決まった名前から作る。規則を破れば作れない理由を返す。
-    pub fn try_new(名前: String) -> Result<Self, 名前を作れない理由> {
-        名前の字の検査::ディレクトリ名として確かめる(&名前)?;
+    pub fn try_new(名前: String) -> Result<Self, 名前の生成Error> {
+        名前の字の検査::checkディレクトリ名(&名前)?;
         Ok(Self(Cow::Owned(名前)))
     }
 

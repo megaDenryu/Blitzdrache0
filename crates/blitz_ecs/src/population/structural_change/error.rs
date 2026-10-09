@@ -7,7 +7,7 @@ use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
 /// 追加の予約を積む時点で拒む要求。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 構造変更の予約エラー {
+pub enum 構造変更の予約Error {
     /// 置き場がその個体のその型を既に持っている。
     #[error("個体{個体:?}は既に型{型の名前}を持っている(同じ型の2つ目は予約できない)")]
     置き場が既に同じ型を持っている {

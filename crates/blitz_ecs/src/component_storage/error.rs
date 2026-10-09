@@ -7,7 +7,7 @@ use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
 /// 個体構成要素の置き場への追加が拒む要求。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 個体構成要素の置き場エラー {
+pub enum 個体構成要素の追加Error {
     /// その個体が既にこの型を持っている。
     #[error("個体{個体:?}は既に型{型の名前}を持っている(同じ型の2つ目は置けない)")]
     既に同じ型を持っている {

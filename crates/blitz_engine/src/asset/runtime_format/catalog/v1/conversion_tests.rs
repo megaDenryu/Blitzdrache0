@@ -14,7 +14,7 @@ fn カタログを作る(個体数: u64) -> ファイルに書くカタログ {
     let mut カタログ = ファイルに書くカタログ::空を作る();
     カタログ.詳細を登録する(
         アセットID::生成する("vegetation_chunk").unwrap(),
-        相対ファイルパス::斜線で区切った表記から確かめて作る("vegetation_chunk.blitzasset").unwrap(),
+        相対ファイルパス::try_from斜線で区切った表記("vegetation_chunk.blitzasset").unwrap(),
         vec![PathBuf::from("assets/vegetation_world/archetype.gltf")],
         アセットメタデータ {
             頂点数: 24,

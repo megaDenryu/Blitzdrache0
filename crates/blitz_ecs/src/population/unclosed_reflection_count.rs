@@ -11,7 +11,7 @@ pub(super) struct 未閉の反映のセッションの件数 {
 }
 
 impl 未閉の反映のセッションの件数 {
-    pub(super) fn 零から数え始める() -> Self {
+    pub(super) fn zero() -> Self {
         Self { 件数: 0 }
     }
 

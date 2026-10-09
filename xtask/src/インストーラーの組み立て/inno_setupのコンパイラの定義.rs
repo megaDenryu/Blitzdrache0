@@ -40,9 +40,9 @@ blitz_file::パスの木! {
 fn 既定のインストール先() -> Vec<InnoSetupのフォルダのパス> {
     let 全利用者 = ["ProgramFiles(x86)", "ProgramFiles"]
         .into_iter()
-        .filter_map(|変数| 絶対ディレクトリパス::環境変数から作る(変数).ok())
+        .filter_map(|変数| 絶対ディレクトリパス::try_from環境変数(変数).ok())
         .map(|基点| プログラムのフォルダのパス::ルートから組み立てる(基点).既定のインストール先().clone());
-    let 利用者ごと = 絶対ディレクトリパス::環境変数から作る("LOCALAPPDATA")
+    let 利用者ごと = 絶対ディレクトリパス::try_from環境変数("LOCALAPPDATA")
         .ok()
         .map(|基点| 利用者のアプリのデータのパス::ルートから組み立てる(基点).プログラム().既定のインストール先().clone());
     全利用者.chain(利用者ごと).collect()

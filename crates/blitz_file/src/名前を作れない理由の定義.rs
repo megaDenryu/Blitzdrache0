@@ -7,7 +7,7 @@ use std::fmt;
 
 /// 名前を作れなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum 名前を作れない理由 {
+pub enum 名前の生成Error {
     /// 名前が空である。
     空である,
     /// 名前が区切り文字(斜線・逆斜線・コロン)を含む。コロンを区切りに数えるのは、Windowsでドライブを指して基準のディレクトリを置き換えるためである。
@@ -34,7 +34,7 @@ pub enum 名前を作れない理由 {
     雛形の鍵の置き場が一つでない,
 }
 
-impl 名前を作れない理由 {
+impl 名前の生成Error {
     /// 人へ見せる説明の文。コンパイル時の `panic!` の文にも使う。
     pub const fn 説明(self) -> &'static str {
         match self {
@@ -54,10 +54,10 @@ impl 名前を作れない理由 {
     }
 }
 
-impl fmt::Display for 名前を作れない理由 {
+impl fmt::Display for 名前の生成Error {
     fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
         フォーマッタ.write_str(self.説明())
     }
 }
 
-impl std::error::Error for 名前を作れない理由 {}
+impl std::error::Error for 名前の生成Error {}

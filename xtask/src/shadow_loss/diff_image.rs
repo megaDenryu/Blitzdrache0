@@ -8,9 +8,9 @@ use blitz_file::{拡張子, 絶対ファイルパス};
 use super::compare::比較結果;
 use super::error::影の欠落計器の計測Error;
 
-const 生画像の拡張子: 拡張子 = 拡張子::生成する("raw");
-const 寸法の拡張子: 拡張子 = 拡張子::生成する("size");
-const 絵の拡張子: 拡張子 = 拡張子::生成する("png");
+const 生画像の拡張子: 拡張子 = 拡張子::new("raw");
+const 寸法の拡張子: 拡張子 = 拡張子::new("size");
+const 絵の拡張子: 拡張子 = 拡張子::new("png");
 
 const 欠落の色: [u8; 3] = [255, 0, 0];
 const 余分の色: [u8; 3] = [0, 0, 255];

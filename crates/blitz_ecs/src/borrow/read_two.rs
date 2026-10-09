@@ -14,7 +14,7 @@ pub struct 二型を読む借り<'a, T: 個体構成要素, U: 個体構成要�
 }
 
 impl<'a, T: 個体構成要素, U: 個体構成要素> 二型を読む借り<'a, T, U> {
-    pub(crate) fn 生成する(甲の置き場: Option<&'a 個体構成要素の置き場<T>>, 乙の置き場: Option<&'a 個体構成要素の置き場<U>>) -> Self {
+    pub(crate) fn new(甲の置き場: Option<&'a 個体構成要素の置き場<T>>, 乙の置き場: Option<&'a 個体構成要素の置き場<U>>) -> Self {
         Self { 甲の置き場, 乙の置き場 }
     }
 
@@ -26,7 +26,7 @@ impl<'a, T: 個体構成要素, U: 個体構成要素> 二型を読む借り<'a,
     /// 両方を持つ全個体を実行時個体IDの昇順で走査する。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
     pub fn 両方を持つ個体をIDの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &'a T, &'a U)> {
-        実行時個体IDの昇順の合流走査::生成する(
+        実行時個体IDの昇順の合流走査::new(
             self.甲の置き場.into_iter().flat_map(個体構成要素の置き場::IDの昇順で走査する),
             self.乙の置き場.into_iter().flat_map(個体構成要素の置き場::IDの昇順で走査する),
         )

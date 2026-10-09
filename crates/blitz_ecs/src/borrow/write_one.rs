@@ -11,7 +11,7 @@ pub struct 一型を可変に借りる借り<'a, T: 個体構成要素> {
 }
 
 impl<'a, T: 個体構成要素> 一型を可変に借りる借り<'a, T> {
-    pub(crate) fn 生成する(置き場: &'a mut 個体構成要素の置き場<T>) -> Self {
+    pub(crate) fn new(置き場: &'a mut 個体構成要素の置き場<T>) -> Self {
         Self { 置き場 }
     }
 

@@ -16,7 +16,7 @@ mod session;
 #[cfg(test)]
 mod tests;
 
-pub use error::構造変更の予約エラー;
+pub use error::構造変更の予約Error;
 pub use reservation::構造変更の予約;
 pub use result::構造変更の反映の結果;
 pub use session::構造変更の反映;

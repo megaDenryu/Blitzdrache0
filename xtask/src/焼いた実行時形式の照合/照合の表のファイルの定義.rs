@@ -50,7 +50,7 @@ impl 照合の表のファイル {
         for (位置, 行) in 行の並び {
             let (値, 相対パス) = 行.split_once(' ').ok_or_else(|| self.to表の書式違反のError(位置 + 1))?;
             let 値 = 内容ハッシュ::from十六進の文字列(値).ok_or_else(|| self.to表の書式違反のError(位置 + 1))?;
-            let 相対パス = 相対ファイルパス::斜線で区切った表記から確かめて作る(相対パス).map_err(|_| self.to表の書式違反のError(位置 + 1))?;
+            let 相対パス = 相対ファイルパス::try_from斜線で区切った表記(相対パス).map_err(|_| self.to表の書式違反のError(位置 + 1))?;
             項目の並び.push((相対パス, 値));
         }
         Ok(ファイルごとの内容ハッシュMap::from項目の並び(項目の並び)?)

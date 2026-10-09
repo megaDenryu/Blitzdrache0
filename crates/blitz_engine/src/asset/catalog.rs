@@ -90,7 +90,7 @@ mod tests {
     }
 
     fn 試験用の生成物() -> 相対ファイルパス {
-        match 相対ファイルパス::斜線で区切った表記から確かめて作る("smoke/quad.blitzasset") {
+        match 相対ファイルパス::try_from斜線で区切った表記("smoke/quad.blitzasset") {
             Ok(パス) => パス,
             Err(誤り) => panic!("試験用の相対ファイルパスを作れない: {誤り}"),
         }

@@ -19,14 +19,14 @@ pub(crate) struct 生存台帳のスロット {
 }
 
 impl 生存台帳のスロット {
-    pub(crate) fn 反映待ちで生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             世代: 0, 生存状態: 個体の生存状態::反映待ち
         }
     }
 
     #[cfg(test)]
-    pub(crate) fn 世代を指定して反映待ちで生成する(世代: u32) -> Self {
+    pub(crate) fn from世代(世代: u32) -> Self {
         Self {
             世代, 生存状態: 個体の生存状態::反映待ち
         }

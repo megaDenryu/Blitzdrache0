@@ -13,7 +13,7 @@ use crate::erased_storage::型を消した取り除きの結果;
 use crate::liveness_state::個体の生存状態;
 
 impl 構造変更の反映<'_> {
-    pub(super) fn 生成を適用する(&mut self, 結果: &mut 構造変更の反映の結果) {
+    pub(super) fn apply生成(&mut self, 結果: &mut 構造変更の反映の結果) {
         for 命令 in &self.予約.命令一覧 {
             let 構造変更の命令::生成(個体) = 命令 else {
                 continue;
@@ -25,7 +25,7 @@ impl 構造変更の反映<'_> {
         }
     }
 
-    pub(super) fn 追加と削除を適用して破棄を集める(&mut self, 結果: &mut 構造変更の反映の結果) {
+    pub(super) fn apply追加と削除して破棄を集める(&mut self, 結果: &mut 構造変更の反映の結果) {
         for 命令 in self.予約.命令一覧.drain(..) {
             match 命令 {
                 構造変更の命令::生成(_) => {}
@@ -53,7 +53,7 @@ impl 構造変更の反映<'_> {
         }
     }
 
-    pub(super) fn 破棄を適用する(&mut self, 結果: &mut 構造変更の反映の結果) {
+    pub(super) fn apply破棄(&mut self, 結果: &mut 構造変更の反映の結果) {
         for 個体 in self.予約.破棄の作業列.drain(..) {
             match self.個体群.生存台帳.個体を破棄する(個体) {
                 Ok(()) => {

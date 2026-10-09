@@ -28,7 +28,7 @@ use crate::component_marker::個体構成要素;
 use crate::liveness_ledger::生存台帳;
 use crate::liveness_state::個体の生存状態;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
-use crate::storage_collection::個体構成要素の置き場の集まり;
+use crate::storage_collection::個体構成要素の置き場List;
 use unclosed_reflection_count::未閉の反映のセッションの件数;
 
 pub use id_issuer::実行時個体IDの発行口;
@@ -37,17 +37,17 @@ pub use reserving_reader::読みながら構造変更を予約する借り;
 /// 実行時個体IDと個体構成要素の組み合わせを保持する、ゲーム世界の個体の集まり。
 pub struct ゲーム世界の個体群 {
     生存台帳: 生存台帳,
-    置き場の集まり: 個体構成要素の置き場の集まり,
+    置き場の集まり: 個体構成要素の置き場List,
     未閉の反映のセッションの件数: 未閉の反映のセッションの件数, // 反映のセッションが始まりで増やし終わりで減らす
 }
 
 impl ゲーム世界の個体群 {
     /// 個体を1つも持たない個体群を作る。
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self {
-            生存台帳: 生存台帳::生成する(),
-            置き場の集まり: 個体構成要素の置き場の集まり::生成する(),
-            未閉の反映のセッションの件数: 未閉の反映のセッションの件数::零から数え始める(),
+            生存台帳: 生存台帳::new(),
+            置き場の集まり: 個体構成要素の置き場List::new(),
+            未閉の反映のセッションの件数: 未閉の反映のセッションの件数::zero(),
         }
     }
 

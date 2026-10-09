@@ -10,7 +10,7 @@ pub(crate) struct 計測の結果の行 {
 }
 
 impl 計測の結果の行 {
-    pub(crate) fn 生成する(項目名: &'static str, 個体数: u32, 所要時間: Duration) -> Self {
+    pub(crate) fn new(項目名: &'static str, 個体数: u32, 所要時間: Duration) -> Self {
         Self { 項目名, 個体数, 所要時間 }
     }
 

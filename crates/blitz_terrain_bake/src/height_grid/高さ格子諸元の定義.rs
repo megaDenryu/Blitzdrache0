@@ -20,7 +20,7 @@ pub struct 高さ格子諸元 {
 
 impl 高さ格子諸元 {
     /// 辺分割数を2の冪に限るのは、格子点数が2^n+1になり、1つおきに間引いた点がそのまま次に粗い段の格子点になるためである。
-    pub fn 生成する(辺分割数: u16, 重なり幅: u8, 一辺メートル: f32) -> Result<Self, 高さ格子エラー> {
+    pub fn try_new(辺分割数: u16, 重なり幅: u8, 一辺メートル: f32) -> Result<Self, 高さ格子エラー> {
         if !辺分割数.is_power_of_two() {
             return Err(高さ格子エラー::辺分割数が2の冪でない(辺分割数));
         }
@@ -76,7 +76,7 @@ impl 高さ格子諸元 {
     }
 
     /// 保存する標本数を、配列の長さとして使える`usize`で求める。この処理系のusizeで表せない数は型付きエラーにする。
-    pub fn 標本数をusizeへ変換する(&self) -> Result<usize, 高さ格子エラー> {
+    pub fn try_to_usizeの標本数(&self) -> Result<usize, 高さ格子エラー> {
         let 標本数 = self.標本数();
         usize::try_from(標本数).map_err(|_| 高さ格子エラー::標本数表現不能(標本数))
     }

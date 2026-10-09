@@ -13,7 +13,7 @@ pub struct 実行時個体IDの発行口<'a> {
 }
 
 impl<'a> 実行時個体IDの発行口<'a> {
-    pub(super) fn 生成する(生存台帳: &'a mut 生存台帳) -> Self {
+    pub(super) fn new(生存台帳: &'a mut 生存台帳) -> Self {
         Self { 生存台帳 }
     }
 

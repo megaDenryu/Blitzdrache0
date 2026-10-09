@@ -33,7 +33,7 @@ const シーン名: &str = "prop_part_house_row";
 const 格子の名前: &str = "prop_part_house_row";
 
 pub(crate) fn 家の並びの地面のソースを書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
-    let 諸元 = 高さ格子諸元::生成する(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
+    let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let 座標 = チャンク座標::生成する(チャンクのX, チャンクのZ);
     let 格子 = 高さ格子を切り出す(諸元, 座標, 平らな地面の高さを求める).map_err(|誤り| 誤り.to_string())?;
     let 格子のファイル = 世界.高さ格子(&格子の名前.to_string()).map_err(|誤り| 誤り.to_string())?;

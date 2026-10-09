@@ -79,7 +79,7 @@ pub(super) fn 座標の並び() -> std::ops::Range<i32> {
 }
 
 pub(super) fn 諸元を作る() -> 高さ格子諸元 {
-    高さ格子諸元::生成する(辺分割数, 重なり幅, チャンク一辺メートル).unwrap_or_else(|誤り| panic!("検収用の高さ格子の諸元が不正だった: {誤り}"))
+    高さ格子諸元::try_new(辺分割数, 重なり幅, チャンク一辺メートル).unwrap_or_else(|誤り| panic!("検収用の高さ格子の諸元が不正だった: {誤り}"))
 }
 
 pub(super) fn 書き出しの破れ(誤り: std::io::Error) -> 地表の層の検収Error {
