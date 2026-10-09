@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::影の欠落計器のエラー;
+use super::影の欠落計器の計測Error;
 
-impl fmt::Display for 影の欠落計器のエラー {
+impl fmt::Display for 影の欠落計器の計測Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

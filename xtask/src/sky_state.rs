@@ -38,7 +38,7 @@ pub fn 天空状態の導出を確認する() -> ExitCode {
 fn 検収する() -> Result<String, 天空状態の検収Error> {
     let 報告 = 報告を採る()?;
     let 行一覧 = parse::行一覧を取り出す(&報告)?;
-    judgment::全項目を検査する(&行一覧)?;
+    judgment::check全項目(&行一覧)?;
     table::表を出す(&行一覧)?;
     let 代表時刻数 = 行一覧.iter().filter(|行| 行.系列 == "初回").count();
     Ok(format!(

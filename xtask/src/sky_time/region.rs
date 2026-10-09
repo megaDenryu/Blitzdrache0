@@ -24,7 +24,7 @@ pub(super) struct 領域区分 {
 }
 
 impl 領域区分 {
-    pub(super) fn 作る(マスク: &読み戻し画像) -> Result<Self, 判定の破れ> {
+    pub(super) fn try_from領域マスク(マスク: &読み戻し画像) -> Result<Self, 判定の破れ> {
         let クリア色 = マスク.番号の画素(画素の番号::生成する(0));
         let mut 区分一覧 = Vec::with_capacity(マスク.画素数());
         let (mut 空画素数, mut 幾何画素数) = (0_u64, 0_u64);

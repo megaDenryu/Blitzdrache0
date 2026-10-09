@@ -9,7 +9,7 @@
 use std::fmt;
 
 #[derive(Debug)]
-pub(super) enum 影の欠落計器の引数の破れ {
+pub(super) enum 影の欠落計器の引数の読み取りError {
     語の次に値が無い { 語: String },
     構図の指定が2回ある,
     知らない構図を渡された { 語: String, 選べる構図: String },
@@ -21,9 +21,9 @@ pub(super) enum 影の欠落計器の引数の破れ {
     距離が正の有限値でない { 文字列: String },
 }
 
-impl std::error::Error for 影の欠落計器の引数の破れ {}
+impl std::error::Error for 影の欠落計器の引数の読み取りError {}
 
-impl fmt::Display for 影の欠落計器の引数の破れ {
+impl fmt::Display for 影の欠落計器の引数の読み取りError {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::語の次に値が無い { 語 } => write!(書き手, "{語}の次に値が無い"),

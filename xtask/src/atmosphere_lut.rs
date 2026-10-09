@@ -40,8 +40,8 @@ pub fn 大気のベイク済み画像の生成を確認する() -> ExitCode {
 fn 検収する() -> Result<String, 大気のベイク済み画像の検収Error> {
     let 出力 = 報告を採る()?;
     let 報告 = parse::報告を取り出す(&出力)?;
-    let 検証の告知 = validation_judgment::検証を検査する(&報告.検証).inspect_err(|_| eprint!("{}", 出力.標準エラーの本文()))?;
-    let 判定 = judgment::全項目を検査する(&報告)?;
+    let 検証の告知 = validation_judgment::check検証(&報告.検証).inspect_err(|_| eprint!("{}", 出力.標準エラーの本文()))?;
+    let 判定 = judgment::check全項目(&報告)?;
     table::表を出す(&報告);
     println!("[xtask] {検証の告知}");
     Ok(format!(

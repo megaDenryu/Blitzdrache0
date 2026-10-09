@@ -19,7 +19,7 @@ pub(crate) struct コマンド項目 {
 
 impl コマンド項目 {
     /// 引数を1つも解釈しないコマンドとして載せる。メニューは選ばれた時点で何も尋ねずに実行する。
-    pub(super) const fn 引数なしで生成する(日本語名: &'static str, 説明文: &'static str) -> Self {
+    pub(super) const fn new(日本語名: &'static str, 説明文: &'static str) -> Self {
         Self {
             日本語名, 説明文, 引数定義一覧: &[]
         }
@@ -65,7 +65,7 @@ impl コマンド項目 {
             Some((構文, _)) => 構文.trim(),
             None => 続き.trim(),
         };
-        引数の構文::生成する(文字列)
+        引数の構文::new(文字列)
     }
 
     /// メニューの一覧行に載せる要約。先頭のASCIIコマンド名を取り除いた残り(引数の構文と日本語の説明)を

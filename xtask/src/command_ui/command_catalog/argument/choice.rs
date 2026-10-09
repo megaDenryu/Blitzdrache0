@@ -11,7 +11,7 @@ pub(crate) struct 選択肢 {
 }
 
 impl 選択肢 {
-    pub(crate) const fn 生成する(文字列: &'static str, 説明: &'static str) -> Self {
+    pub(crate) const fn new(文字列: &'static str, 説明: &'static str) -> Self {
         Self { 文字列, 説明 }
     }
 

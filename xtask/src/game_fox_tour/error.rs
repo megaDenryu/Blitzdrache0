@@ -19,7 +19,7 @@ use crate::asset_generator::生成器エラー;
 use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表のエラー;
 
 #[derive(Debug)]
-pub(crate) enum 場所巡りの通しの検収エラー {
+pub(crate) enum 場所巡りの通しの検収Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
     ソースの生成が失敗した(生成器エラー),
@@ -37,21 +37,21 @@ pub(crate) enum 場所巡りの通しの検収エラー {
     内容ハッシュの表を作れなかった(内容ハッシュの表のエラー),
 }
 
-impl std::error::Error for 場所巡りの通しの検収エラー {}
+impl std::error::Error for 場所巡りの通しの検収Error {}
 
-impl From<検収エラー> for 場所巡りの通しの検収エラー {
+impl From<検収エラー> for 場所巡りの通しの検収Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 場所巡りの通しの検収エラー {
+impl From<判定の破れ> for 場所巡りの通しの検収Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl From<内容ハッシュの表のエラー> for 場所巡りの通しの検収エラー {
+impl From<内容ハッシュの表のエラー> for 場所巡りの通しの検収Error {
     fn from(破れ: 内容ハッシュの表のエラー) -> Self {
         Self::内容ハッシュの表を作れなかった(破れ)
     }

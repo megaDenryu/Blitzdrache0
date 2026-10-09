@@ -13,36 +13,36 @@ mod display;
 
 use blitz_file::絶対ファイルパス;
 
-use super::argument_error::影の欠落計器の引数の破れ;
+use super::argument_error::影の欠落計器の引数の読み取りError;
 use crate::acceptance::{判定の破れ, 検収エラー};
 
 #[derive(Debug)]
-pub(super) enum 影の欠落計器のエラー {
+pub(super) enum 影の欠落計器の計測Error {
     検収の器が破れた(検収エラー),
     判定が破れた(判定の破れ),
-    引数が破れた(影の欠落計器の引数の破れ),
+    引数が破れた(影の欠落計器の引数の読み取りError),
     検証用アセットを生成できなかった,
     前の実行の差分画像を消せなかった { パス: 絶対ファイルパス, 誤り: std::io::Error }, // 残ったままだと、書き出しに至らなかった実行の裁定材料に見える
     差分画像を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     差分画像の寸法を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
 }
 
-impl std::error::Error for 影の欠落計器のエラー {}
+impl std::error::Error for 影の欠落計器の計測Error {}
 
-impl From<検収エラー> for 影の欠落計器のエラー {
+impl From<検収エラー> for 影の欠落計器の計測Error {
     fn from(破れ: 検収エラー) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定の破れ> for 影の欠落計器のエラー {
+impl From<判定の破れ> for 影の欠落計器の計測Error {
     fn from(破れ: 判定の破れ) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl From<影の欠落計器の引数の破れ> for 影の欠落計器のエラー {
-    fn from(破れ: 影の欠落計器の引数の破れ) -> Self {
+impl From<影の欠落計器の引数の読み取りError> for 影の欠落計器の計測Error {
+    fn from(破れ: 影の欠落計器の引数の読み取りError) -> Self {
         Self::引数が破れた(破れ)
     }
 }

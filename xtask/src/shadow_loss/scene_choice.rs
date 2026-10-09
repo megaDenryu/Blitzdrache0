@@ -3,7 +3,7 @@
 //! 2つ持つのは、同じ計器がα/βの費用の裁定材料と、βの危険を露出する負の対照の両方を測るためである。
 //! 地形は代表世界を`csm-seam`と同じ構図で描き、影視距離は遠方キャスターと近距離対照だけを置いた検収世界を描く。
 
-use super::{argument_error::影の欠落計器の引数の破れ, candidate_axis::計測軸};
+use super::{argument_error::影の欠落計器の引数の読み取りError, candidate_axis::計測軸};
 use crate::acceptance::{実行時アセットルート, 検収シーン名};
 use crate::verify::検証の出力ルート;
 
@@ -77,8 +77,8 @@ impl 構図 {
     }
 }
 
-pub(super) fn 文字列から読む(語: &str) -> Result<構図, 影の欠落計器の引数の破れ> {
-    let 知らない構図 = || 影の欠落計器の引数の破れ::知らない構図を渡された {
+pub(super) fn 文字列から読む(語: &str) -> Result<構図, 影の欠落計器の引数の読み取りError> {
+    let 知らない構図 = || 影の欠落計器の引数の読み取りError::知らない構図を渡された {
         語: 語.to_string(),
         選べる構図: 文字列を並べる(),
     };

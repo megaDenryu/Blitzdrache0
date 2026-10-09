@@ -22,7 +22,7 @@ pub(super) struct 領域の集計 {
 }
 
 impl 受光面の領域 {
-    pub(super) const fn 生成する(x開始: usize, x終端: usize, y開始: usize, y終端: usize) -> Self {
+    pub(super) const fn new(x開始: usize, x終端: usize, y開始: usize, y終端: usize) -> Self {
         Self { x開始, x終端, y開始, y終端 }
     }
 

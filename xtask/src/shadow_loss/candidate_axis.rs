@@ -6,7 +6,7 @@
 //! どちらの軸が絵を動かしたか分けられない数をそのまま裁定材料にしてしまう。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「シャドウ性能の是正(フェーズ2性能課題、2026-08-03着手)」
 
-use super::argument_error::影の欠落計器の引数の破れ;
+use super::argument_error::影の欠落計器の引数の読み取りError;
 use super::distance::距離メートル;
 
 const 最大影距離の文字列: &str = "--max-shadow-distance";
@@ -37,8 +37,8 @@ impl 計測軸 {
         軸一覧.iter().map(|軸| format!("{} メートル", 軸.文字列())).collect::<Vec<String>>().join(" または ")
     }
 
-    pub(super) fn 値を添える(self, 文字列: &str) -> Result<候補の計測指定, 影の欠落計器の引数の破れ> {
-        let 距離 = 距離メートル::生成する(文字列)?;
+    pub(super) fn 値を添える(self, 文字列: &str) -> Result<候補の計測指定, 影の欠落計器の引数の読み取りError> {
+        let 距離 = 距離メートル::try_new(文字列)?;
         Ok(match self {
             Self::最大影距離 => 候補の計測指定::最大影距離(距離),
             Self::影の視距離 => 候補の計測指定::影の視距離(距離),

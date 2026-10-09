@@ -3,13 +3,13 @@
 use blitz_file::絶対ディレクトリパス;
 
 use super::{検収用のルート, 生成検収の親ディレクトリ};
-use crate::game_fox_tour::error::場所巡りの通しの検収エラー;
+use crate::game_fox_tour::error::場所巡りの通しの検収Error;
 
 pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測入力パス() -> 絶対ディレクトリパス {
     検収用のルート::実行時形式の一度目(生成検収の親ディレクトリ::大規模世界).ディレクトリ().clone()
 }
 
-pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測入力以外を掃除する() -> Result<(), 場所巡りの通しの検収エラー> {
+pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測入力以外を掃除する() -> Result<(), 場所巡りの通しの検収Error> {
     let 親 = 生成検収の親ディレクトリ::大規模世界;
     for ルート in [
         検収用のルート::ソースの一度目(親),

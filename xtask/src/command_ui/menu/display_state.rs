@@ -12,10 +12,10 @@ pub(crate) struct メニュー表示状態 {
 }
 
 impl メニュー表示状態 {
-    pub(crate) fn 生成する(件数: usize) -> Self {
+    pub(crate) fn new(件数: usize) -> Self {
         Self {
             件数,
-            カーソル: カーソル位置::生成する(件数),
+            カーソル: カーソル位置::new(件数),
             表示窓開始: 0,
             入力中の番号: String::new(),
         }
@@ -59,7 +59,7 @@ impl メニュー表示状態 {
         if self.入力中の番号.is_empty() {
             return Some(self.カーソル.位置());
         }
-        super::selection_index::添字へ変換する(&self.入力中の番号, self.件数)
+        super::selection_index::to添字(&self.入力中の番号, self.件数)
     }
 
     /// カーソルが表示窓の外へ出ないよう、表示窓の開始位置を追従させる。

@@ -26,7 +26,7 @@ use std::process::ExitCode;
 
 use blitz_file::絶対ディレクトリパス;
 
-use error::大気の期待値の焼き出しエラー;
+use error::大気の期待値の焼き出しError;
 
 blitz_file::パスの木! {
     /// 大気の参照実装(`precomputed_atmospheric_scattering`)の作業コピーの中で、焼き出しが読むもの。
@@ -79,7 +79,7 @@ pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 焼く(作業コピー: &参照実装の作業コピーのパス) -> Result<String, 大気の期待値の焼き出しエラー> {
+fn 焼く(作業コピー: &参照実装の作業コピーのパス) -> Result<String, 大気の期待値の焼き出しError> {
     let リビジョン = revision::check焼き出しの出自(作業コピー)?;
     let 実行ファイル = build::焼き出しを構築する(作業コピー)?;
     let 本文 = build::焼き出しを実行する(&実行ファイル)?;

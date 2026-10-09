@@ -19,7 +19,7 @@ mod tests;
 pub(super) use cleanup::{大規模世界の計測入力パス, 大規模世界の計測入力以外を掃除する};
 pub(super) use parent::生成検収の親ディレクトリ;
 
-use super::super::error::場所巡りの通しの検収エラー;
+use super::super::error::場所巡りの通しの検収Error;
 
 #[repr(transparent)]
 pub(super) struct 検収用のルート(絶対ディレクトリパス);
@@ -61,8 +61,8 @@ impl 検収用のルート {
     }
 
     /// 増分を無効にするため、走らせる前にルートごと消す。台帳も生成物も残っていない状態から焼き直させる。
-    pub(super) fn 掃除する(&self) -> Result<(), 場所巡りの通しの検収エラー> {
-        self.0.中身ごと消す().map_err(|誤り| 場所巡りの通しの検収エラー::検収用のルートを消せなかった { パス: self.0.clone(), 誤り })
+    pub(super) fn 掃除する(&self) -> Result<(), 場所巡りの通しの検収Error> {
+        self.0.中身ごと消す().map_err(|誤り| 場所巡りの通しの検収Error::検収用のルートを消せなかった { パス: self.0.clone(), 誤り })
     }
 
     /// この置き場のディレクトリ。実行時形式の出力ルートとしてコンパイラへ渡し、畳むときの起点にする。

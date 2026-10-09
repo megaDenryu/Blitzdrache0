@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::大気の期待値の焼き出しエラー;
+use super::大気の期待値の焼き出しError;
 
-impl fmt::Display for 大気の期待値の焼き出しエラー {
+impl fmt::Display for 大気の期待値の焼き出しError {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::固定したリビジョンと食い違う { 名前, 実測, 固定 } => write!(書き手, "{名前}のHEADは{実測}であり、焼き出しが固定している{固定}と違う。出自の表示が実際と食い違うため生成を止める"),

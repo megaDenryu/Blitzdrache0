@@ -19,5 +19,5 @@ pub(crate) fn 番号入力で1件を選ぶ(項目一覧: &[コマンド項目]) 
     if 番号文字列.is_empty() {
         return None;
     }
-    super::selection_index::添字へ変換する(番号文字列, 項目一覧.len())
+    super::selection_index::to添字(番号文字列, 項目一覧.len())
 }

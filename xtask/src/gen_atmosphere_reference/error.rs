@@ -11,7 +11,7 @@ mod display;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 #[derive(Debug)]
-pub(super) enum 大気の期待値の焼き出しエラー {
+pub(super) enum 大気の期待値の焼き出しError {
     固定したリビジョンと食い違う { 名前: &'static str, 実測: String, 固定: String },
     作業コピーに未コミットの変更がある { 名前: &'static str, 変更一覧: String },
     作業コピーでgitを起こせなかった { 作業コピー: 絶対ディレクトリパス, 誤り: std::io::Error },
@@ -28,4 +28,4 @@ pub(super) enum 大気の期待値の焼き出しエラー {
     生成物を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
 }
 
-impl std::error::Error for 大気の期待値の焼き出しエラー {}
+impl std::error::Error for 大気の期待値の焼き出しError {}

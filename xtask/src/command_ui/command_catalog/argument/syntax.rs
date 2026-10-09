@@ -11,7 +11,7 @@ pub(crate) struct 引数の構文 {
 }
 
 impl 引数の構文 {
-    pub(crate) const fn 生成する(文字列: &'static str) -> Self {
+    pub(crate) const fn new(文字列: &'static str) -> Self {
         Self { 文字列 }
     }
 
@@ -48,19 +48,19 @@ mod tests {
 
     #[test]
     fn 引数を取らない構文は空になる() {
-        assert!(引数の構文::生成する("").空か());
-        assert!(引数の構文::生成する("").名指しされた引数の文字列一覧().is_empty());
+        assert!(引数の構文::new("").空か());
+        assert!(引数の構文::new("").名指しされた引数の文字列一覧().is_empty());
     }
 
     #[test]
     fn 角括弧に囲まれた名前も取り出す() {
-        let 構文 = 引数の構文::生成する("[--large-world] [--frames <数>]");
+        let 構文 = 引数の構文::new("[--large-world] [--frames <数>]");
         assert_eq!(構文.名指しされた引数の文字列一覧(), ["--large-world", "--frames"]);
     }
 
     #[test]
     fn 位置で渡す見出しは名指しに数えない() {
-        let 構文 = 引数の構文::生成する("<部品名> [--out <経路>]");
+        let 構文 = 引数の構文::new("<部品名> [--out <経路>]");
         assert_eq!(構文.名指しされた引数の文字列一覧(), ["--out"]);
     }
 }

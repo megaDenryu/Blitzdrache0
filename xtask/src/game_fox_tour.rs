@@ -14,7 +14,7 @@ mod shot_plan;
 
 use std::process::ExitCode;
 
-use error::場所巡りの通しの検収エラー;
+use error::場所巡りの通しの検収Error;
 
 use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収エラー};
 use crate::verify::検証の出力ルート;
@@ -34,7 +34,7 @@ pub fn 決定的実行を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 場所巡りの通しの検収エラー> {
+fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 場所巡りの通しの検収Error> {
     let マップの要約 = map_generation_check::check種からの生成(crate::fox_tour_map_seed::決定性検収の乱数の種)?;
     let 実行環境 = crate::fox_tour_launch::場所巡りの世界の検収の実行環境を作る(出力ルート.置き場().場所巡りのゲームの検収().このディレクトリ().clone(), map_generation_check::撮影用の実行時アセットルート())?;
 
