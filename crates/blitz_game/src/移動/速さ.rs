@@ -20,8 +20,9 @@ pub struct 速さの規則 {
 impl M不変Data for 速さの規則 {}
 impl MStateMachineReadOnlyInput for 速さの規則 {}
 
-impl 速さの規則 {
-    pub fn default() -> Self {
+impl Default for 速さの規則 {
+    /// 初版の値の規則。
+    fn default() -> Self {
         Self {
             歩く速さ: メートル毎秒::new(初版の歩く速さメートル毎秒),
             走る速さ: メートル毎秒::new(初版の走る速さメートル毎秒),
@@ -29,7 +30,9 @@ impl 速さの規則 {
             回る速さ: ラジアン毎秒::度毎秒から(初版の回る速さ度毎秒),
         }
     }
+}
 
+impl 速さの規則 {
     /// 接地中の水平の速さ。走りたい刻みは走る速さ、そうでなければ歩く速さである。
     pub fn 接地中の速さ(&self, 走りたいか: bool) -> メートル毎秒 {
         if 走りたいか { self.走る速さ } else { self.歩く速さ }

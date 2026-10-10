@@ -21,8 +21,8 @@ pub(super) struct 塔の走行の数え {
     休止までの解けなかった延べ数: usize,
 }
 
-impl 塔の走行の数え {
-    pub(super) fn default() -> Self {
+impl Default for 塔の走行の数え {
+    fn default() -> Self {
         Self {
             休止に至った刻み: None,
             錨を置き直した拘束の延べ数: 0,
@@ -32,7 +32,9 @@ impl 塔の走行の数え {
             休止までの解けなかった延べ数: 0,
         }
     }
+}
 
+impl 塔の走行の数え {
     /// 1刻みぶんの細分のバッチを数え、その刻みの末に全部の箱が休止していれば休止に至った刻みとして写し取る。
     pub(super) fn 一刻みを数える(&mut self, 細分ごと: &[接触拘束の二つのバッチ], 刻み: usize, 全部の箱が休止したか: bool, 計器: &解法の計器) {
         for バッチ in 細分ごと {

@@ -8,12 +8,14 @@
 #[repr(transparent)]
 pub struct 読込済みチャンクの形の版(u64);
 
-impl 読込済みチャンクの形の版 {
+impl Default for 読込済みチャンクの形の版 {
     /// 読込済みチャンクの形をまだ1度も変えていない状態の版。ストリーミングを使わない起動は常にこの値である。
-    pub const fn new() -> Self {
+    fn default() -> Self {
         Self(0)
     }
+}
 
+impl 読込済みチャンクの形の版 {
     /// 形が1回変わった後の版。u64の1回ごとの前進が尽きることは実行時間の範囲で起きないため、尽きたら破られた不変条件として止める。
     pub fn 次を作る(self) -> Self {
         Self(self.0.checked_add(1).unwrap_or_else(|| panic!("読込済みチャンクの形の版がu64を使い切った(1描画に高々数回しか進まない版が2の64乗回進むことは無い)")))

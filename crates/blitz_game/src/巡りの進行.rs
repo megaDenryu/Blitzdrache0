@@ -14,14 +14,16 @@ pub struct 場所巡りの進行 {
 impl M不変Data for 場所巡りの進行 {}
 impl MModelState for 場所巡りの進行 {}
 
-impl 場所巡りの進行 {
+impl Default for 場所巡りの進行 {
     /// まだ1つも巡っていない進行。
-    pub fn 出発前の進行を作る() -> Self {
+    fn default() -> Self {
         Self {
             次に向かう目的地の番号: 目的地番号::最初()
         }
     }
+}
 
+impl 場所巡りの進行 {
     /// 到達済みの目的地の数。番号が0なら0件であり、番号がそのまま件数になる。
     pub fn 到達済みの目的地数(&self) -> usize {
         self.次に向かう目的地の番号.添字()

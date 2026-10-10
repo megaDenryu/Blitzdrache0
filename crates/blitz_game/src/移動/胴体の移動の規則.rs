@@ -36,16 +36,19 @@ pub struct 胴体の移動 {
 impl M不変Data for 胴体の移動 {}
 impl MStateMachineReadOnlyInput for 胴体の移動 {}
 
-impl 胴体の移動 {
-    pub fn 初版の値で生成する() -> Self {
+impl Default for 胴体の移動 {
+    /// 初版の値の規則を集めた胴体の移動。
+    fn default() -> Self {
         Self {
             速さ: 速さの規則::default(),
             落下とジャンプ: 落下とジャンプの規則::default(),
-            接地: 接地の規則::初版の値で生成する(),
-            段差: 段差の持ち上げの規則::初版の値で生成する(),
+            接地: 接地の規則::default(),
+            段差: 段差の持ち上げの規則::default(),
         }
     }
+}
 
+impl 胴体の移動 {
     pub fn 回る速さ(&self) -> ラジアン毎秒 {
         self.速さ.回る速さ()
     }

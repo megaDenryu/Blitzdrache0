@@ -29,7 +29,7 @@ impl チャンクごとの静的物理形状の保管 {
     pub fn empty() -> Self {
         Self {
             座標ごとの形状: BTreeMap::new(),
-            版: 読込済みチャンクの形の版::new(),
+            版: 読込済みチャンクの形の版::default(),
         }
     }
 

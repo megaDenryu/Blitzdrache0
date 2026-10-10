@@ -17,16 +17,18 @@ pub struct 生存台帳 {
     生存している個体の数: usize,
 }
 
-impl 生存台帳 {
+impl Default for 生存台帳 {
     /// 個体を1つも持たない台帳を作る。
-    pub fn default() -> Self {
+    fn default() -> Self {
         Self {
             スロット一覧: Vec::new(),
             空きスロットの添字一覧: Vec::new(),
             生存している個体の数: 0,
         }
     }
+}
 
+impl 生存台帳 {
     /// 新しい個体のIDを発行する。発行した個体は、反映の境界を通るまで反映待ちであり問い合わせに現れない。
     // 日本語の識別子に含むASCIIの大文字は、Rustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使うため、ここだけ外す。
     #[allow(non_snake_case)]

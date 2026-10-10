@@ -16,13 +16,15 @@ pub(super) struct 定まった解の内訳の数え {
     溜まった内訳: Vec<単精度の解の内訳>,
 }
 
-impl 定まった解の内訳の数え {
-    pub(super) fn default() -> Self {
+impl Default for 定まった解の内訳の数え {
+    fn default() -> Self {
         Self {
             数えるか: false, 溜まった内訳: Vec::new()
         }
     }
+}
 
+impl 定まった解の内訳の数え {
     /// 連立方程式1つの内訳を数える。印が立っていないか、相補条件を満たす有効集合が定まらなければ何もしない。
     pub(super) fn 一件を数える(&mut self, 連立方程式: &接触点集合の法線と接線の連立方程式) {
         if !self.数えるか {

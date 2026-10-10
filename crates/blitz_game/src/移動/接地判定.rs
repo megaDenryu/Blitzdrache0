@@ -46,15 +46,18 @@ pub(crate) enum 接地判定Result {
 
 impl MResult for 接地判定Result {}
 
-impl 接地の規則 {
-    pub fn 初版の値で生成する() -> Self {
+impl Default for 接地の規則 {
+    /// 初版の値の規則。
+    fn default() -> Self {
         Self {
             探る距離: メートル::new(初版の探る距離メートル),
             歩ける斜面の限界: ラジアン::度から(初版の歩ける斜面の限界の度),
             接触余白: 接触余白::new(メートル::new(初版の接触余白メートル)),
         }
     }
+}
 
+impl 接地の規則 {
     pub fn 接触余白(&self) -> 接触余白 {
         self.接触余白
     }

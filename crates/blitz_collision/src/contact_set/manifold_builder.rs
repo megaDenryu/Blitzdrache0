@@ -19,13 +19,15 @@ pub(super) struct 接触解法の候補点を積む器<特徴の識別: Copy> {
     件数: usize,
 }
 
-impl<特徴の識別: Copy> 接触解法の候補点を積む器<特徴の識別> {
-    pub(super) fn default() -> Self {
+impl<特徴の識別: Copy> Default for 接触解法の候補点を積む器<特徴の識別> {
+    fn default() -> Self {
         Self {
             候補点: [None; 接触点の上限], 件数: 0
         }
     }
+}
 
+impl<特徴の識別: Copy> 接触解法の候補点を積む器<特徴の識別> {
     pub(super) fn try_接触解法の候補点を1つ積む(&mut self, 点: 接触解法の候補点<特徴の識別>) -> Result<(), 接触点集合の問い合わせError> {
         let Some(置き場) = self.候補点.get_mut(self.件数) else {
             return Err(接触点集合の問い合わせError::受け皿の上限を越えた { 上限: 接触点の上限 });

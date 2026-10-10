@@ -60,13 +60,16 @@ impl 持ち上げの後Result {
     }
 }
 
-impl 段差の持ち上げの規則 {
-    pub fn 初版の値で生成する() -> Self {
+impl Default for 段差の持ち上げの規則 {
+    /// 初版の値の規則。
+    fn default() -> Self {
         Self {
             段差の上限: メートル::new(初版の段差の上限メートル),
         }
     }
+}
 
+impl 段差の持ち上げの規則 {
     pub fn 段差の上限(&self) -> メートル {
         self.段差の上限
     }

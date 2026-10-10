@@ -6,12 +6,14 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct リセット世代(u64);
 
-impl リセット世代 {
+impl Default for リセット世代 {
     /// リセットを一度も行っていない状態の世代。
-    pub fn default() -> Self {
+    fn default() -> Self {
         Self(0)
     }
+}
 
+impl リセット世代 {
     /// 次の世代。u64を超えたら値なしを返し、呼出し側が型付きエラーへ変える。
     pub fn calc次のリセット世代(self) -> Option<Self> {
         self.0.checked_add(1).map(Self)

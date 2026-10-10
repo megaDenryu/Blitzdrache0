@@ -15,11 +15,13 @@ pub(super) struct 退避の理由の内訳 {
     理由ごとの延べ数: BTreeMap<&'static str, usize>,
 }
 
-impl 退避の理由の内訳 {
+impl Default for 退避の理由の内訳 {
     fn default() -> Self {
         Self { 理由ごとの延べ数: BTreeMap::new() }
     }
+}
 
+impl 退避の理由の内訳 {
     fn 一件を数える(&mut self, 結末の文字列: &'static str) {
         *self.理由ごとの延べ数.entry(結末の文字列).or_insert(0) += 1;
     }

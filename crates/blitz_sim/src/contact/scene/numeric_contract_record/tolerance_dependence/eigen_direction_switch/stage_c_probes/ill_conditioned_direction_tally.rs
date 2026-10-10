@@ -19,8 +19,8 @@ pub(super) struct 条件の悪い向きの集まり {
     現れた細分の番号: Vec<usize>,
 }
 
-impl 条件の悪い向きの集まり {
-    pub(super) fn default() -> Self {
+impl Default for 条件の悪い向きの集まり {
+    fn default() -> Self {
         Self {
             延べ本数: 0,
             剛体へ入る並進の並び: Vec::new(),
@@ -28,7 +28,9 @@ impl 条件の悪い向きの集まり {
             現れた細分の番号: Vec::new(),
         }
     }
+}
 
+impl 条件の悪い向きの集まり {
     /// 1本を数える。同じ細分から2本目が来ても細分の番号は増やさない。先頭の何本かは読み取りの行も綴る。
     pub(super) fn 一本を数える(&mut self, 読み取り: &条件の悪い向き一本の読み取り) {
         if self.延べ本数 < 一本ずつ綴る上限 {

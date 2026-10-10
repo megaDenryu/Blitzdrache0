@@ -15,13 +15,15 @@ pub(in crate::contact::pipeline) struct 解けなかった結末の数え {
     表現の精度が不足した延べ数: usize,
 }
 
-impl 解けなかった結末の数え {
-    pub(super) fn default() -> Self {
+impl Default for 解けなかった結末の数え {
+    fn default() -> Self {
         Self {
             延べ数: 0, 表現の精度が不足した延べ数: 0
         }
     }
+}
 
+impl 解けなかった結末の数え {
     /// 有効集合の探索の結末を1件数える。定まった結末は何も足さない。
     pub(super) fn 探索の結末を一件数える(&mut self, 結末: &相補条件を満たす有効集合を探した結末) {
         match 結末 {
