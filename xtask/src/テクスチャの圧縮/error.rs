@@ -1,7 +1,7 @@
 //! ブロック圧縮の検収が返す型付きエラー。破れうる前提を選択肢で数え上げ、どの前提が破れたかを型で言う。
 //!
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
-//! 様式は`acceptance/error.rs`と`acceptance/error/readback_break.rs`に倣う。
+//! 様式は`acceptance/error.rs`と`acceptance/error/読み戻しerrordef.rs`に倣う。
 //!
 //! 検収の器の破れと判定の破れを選択肢で内包するのは、この入口が絵を撮る工程と判定の工程と実行時形式の操作を
 //! 一続きに通すためである。3つを別の型で返すと、通す側が段ごとに変換を書くことになる。

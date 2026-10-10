@@ -7,7 +7,7 @@
 
 use super::error::{割合の計算Error, 検収Error};
 
-/// 注意: 有限であることがこの型の不変条件である。構築は`部分と全体から求める`だけを通す。
+/// 注意: 有限であることがこの型の不変条件である。構築は`try_from部分と全体`だけを通す。
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct 画素の占める割合(f64);

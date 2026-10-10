@@ -1,7 +1,7 @@
 //! 間接照明の費用計測が返す型付きエラー。破れうる前提を選択肢で数え上げ、どの前提が破れたかを型で言う。
 //!
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
-//! 様式は`acceptance/error.rs`と`acceptance/error/readback_break.rs`に倣う。
+//! 様式は`acceptance/error.rs`と`acceptance/error/読み戻しerrordef.rs`に倣う。
 //!
 //! 検収の器の破れと判定の破れを選択肢で内包するのは、この入口が起動と読み取りと判定とファイルの書き出しを
 //! 一続きに通すためである。4つを別の型で返すと、通す側が段ごとに変換を書くことになる。

@@ -1,5 +1,5 @@
 //! `blitz_app`が出す「空代表画素」の行を読む工程。受け取るのは終了時報告、返すのは行ごとの構造である。
-//! 書式は`crates/blitz_app/src/reports/空の代表画素/row.rs`とこの工程の間の契約であり、`atmosphere_lut/parse`と
+//! 書式は`crates/blitz_app/src/reports/空の代表画素/row.rs`とこの工程の間の契約であり、`大気のベイク済み画像/parse`と
 //! 同じ「鍵=値」の語を空白で切る書式に揃えてある。
 
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};

@@ -46,7 +46,7 @@ pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Re
     Ok(())
 }
 
-/// 分位の求め方をこちらでもう一度当てるのは意図した重複である(`depth_prepass_cost::quantile_check`と同じ根拠)。
+/// 分位の求め方をこちらでもう一度当てるのは意図した重複である(`depth_prepass_cost::分位点の確認`と同じ根拠)。
 pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         let 分布 = 標本.合計の分布();
