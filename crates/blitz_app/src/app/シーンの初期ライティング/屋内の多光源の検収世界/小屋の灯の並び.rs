@@ -11,7 +11,7 @@
 //! 中央の灯が壁を遮る形になる。世界の既定を1件にするのは、壁の継ぎ目の漏光が中央の灯1件で判定できるためである。
 
 use blitz_math::{メートル, 大域ワールド位置};
-use blitz_render::clustered_lighting::影響半径;
+use blitz_render::クラスタ多光源::影響半径;
 use blitz_render::{光強度, 光色, 点光源の可視性, 点光源入力};
 
 use crate::cli::影を落とす灯の件数の起動指定;

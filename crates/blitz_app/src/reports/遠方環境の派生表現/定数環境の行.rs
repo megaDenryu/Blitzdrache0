@@ -6,7 +6,7 @@
 
 use std::f64::consts::PI;
 
-use blitz_render::distant_environment::derived_probe::派生表現の読み戻し;
+use blitz_render::遠方環境::派生表現の読み戻し::派生表現の読み戻し;
 
 use super::bake::検査する解像度;
 use super::slices::段の区間;

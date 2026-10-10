@@ -7,7 +7,7 @@ use blitz_engine::時間再構成::{
     try_一画素を再構成する, ビュー空間の奥行き, 今のフレームの寄与率, 出現領域の相対許容, 動きベクトル, 履歴を採るか判定する, 画面上の位置, 線形色, 近傍の色の範囲
 };
 use blitz_math::メートル;
-use blitz_render::local_visibility::画像の寸法;
+use blitz_render::局所可視性補正::画像の寸法;
 
 use super::super::synthesis::合成入力の材料;
 

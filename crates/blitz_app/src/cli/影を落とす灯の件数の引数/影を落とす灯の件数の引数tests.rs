@@ -11,7 +11,7 @@ fn 解析する(値: &str) -> Result<影を落とす灯の件数の起動指定,
 
 #[test]
 fn 上限までの件数を受ける() {
-    for 件数 in 0..=blitz_render::point_light_shadow::影を持てる灯の上限件数 {
+    for 件数 in 0..=blitz_render::点光源の影::影を持てる灯の上限件数 {
         assert_eq!(解析する(&件数.to_string()).unwrap(), 影を落とす灯の件数の起動指定::件数を上書きする(件数));
     }
 }
@@ -19,7 +19,7 @@ fn 上限までの件数を受ける() {
 /// 上限を超えた件数は解析の時点で失敗させる。レンダラーの奥まで運ぶと、直すべき場所が引数であることが読めない。
 #[test]
 fn 上限を超えた件数は解析で失敗する() {
-    let 超過 = blitz_render::point_light_shadow::影を持てる灯の上限件数 + 1;
+    let 超過 = blitz_render::点光源の影::影を持てる灯の上限件数 + 1;
     assert!(解析する(&超過.to_string()).is_err());
 }
 

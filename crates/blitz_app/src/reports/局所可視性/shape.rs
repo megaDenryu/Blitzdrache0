@@ -10,7 +10,7 @@
 //! 段差の奥行きの差0.6メートルは遮蔽半径0.5メートルの内側であり、凹面の底から縁までの落差も同じ尺度に収めてある。
 
 use blitz_math::{メートル, 逆メートル};
-use blitz_render::local_visibility::{合成深度の場面, 局所可視性Error};
+use blitz_render::局所可視性補正::{合成深度の場面, 局所可視性Error};
 
 /// 検収が名指しできる形。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -3,7 +3,7 @@
 //! 判定はしない(許容差との比較はxtaskが持つ)。非有限値はそのまま最大差へ現れる(比較の前に落とさない)。
 
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_render::cloth_material::布の読み戻し;
+use blitz_render::布素材def::布の読み戻し;
 use blitz_sim::拘束グラフ::拘束違反の二乗平均平方根;
 use blitz_sim::{ラグランジュ乗数, 布の参照計算, 曲げのラグランジュ乗数};
 
