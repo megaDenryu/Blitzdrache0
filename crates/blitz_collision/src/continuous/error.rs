@@ -10,7 +10,7 @@
 use thiserror::Error;
 
 use crate::capsule::カプセルの問い合わせError;
-use crate::oriented_box::直方体の問い合わせエラー;
+use crate::oriented_box::直方体の問い合わせError;
 use crate::shape::形の局所座標の生成エラー;
 
 /// 動く形の対への問い合わせが拒否する理由。
@@ -27,5 +27,5 @@ pub enum 動く形の対の問い合わせError {
     静止させたカプセルへの掃引が失敗した(#[from] カプセルの問い合わせError),
     /// 静止させた直方体へ写した片側の掃引が答えを作れなかった。
     #[error("静止させた直方体への掃引が失敗した: {0}")]
-    静止させた直方体への掃引が失敗した(#[from] 直方体の問い合わせエラー),
+    静止させた直方体への掃引が失敗した(#[from] 直方体の問い合わせError),
 }

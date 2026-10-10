@@ -11,14 +11,14 @@ use blitz_math::{ローカル, 方向};
 
 use crate::shape::任意姿勢の直方体の倍精度の幾何;
 
-use super::error::直方体の問い合わせエラー;
+use super::error::直方体の問い合わせError;
 use super::feature::直方体で当たった特徴;
 
 impl 任意姿勢の直方体の倍精度の幾何 {
-    pub(super) fn 特徴の外向きの単位法線を求める(&self, 特徴: 直方体で当たった特徴) -> Result<方向<ローカル>, 直方体の問い合わせエラー> {
-        match self.特徴の外向きの向きを求める(特徴).長さで正した方向へ狭める() {
+    pub(super) fn calc特徴の外向きの単位法線(&self, 特徴: 直方体で当たった特徴) -> Result<方向<ローカル>, 直方体の問い合わせError> {
+        match self.calc特徴の外向きの向き(特徴).長さで正した方向へ狭める() {
             Some(結果) => Ok(結果?),
-            None => Err(直方体の問い合わせエラー::接触の単位法線が定まらない),
+            None => Err(直方体の問い合わせError::接触の単位法線が定まらない),
         }
     }
 }

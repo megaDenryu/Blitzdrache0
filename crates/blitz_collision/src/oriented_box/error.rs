@@ -11,7 +11,7 @@ use crate::solver::無次元の媒介変数の生成Error;
 
 /// 任意姿勢の直方体への詳細判定で破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 直方体の問い合わせエラー {
+pub enum 直方体の問い合わせError {
     /// 問い合わせの点や、求解が導いた接触の点を局所座標の位置として作れなかった。
     #[error("直方体への問い合わせの点を作れない: {0}")]
     問い合わせの点を作れない(#[from] 形の局所座標の生成エラー),

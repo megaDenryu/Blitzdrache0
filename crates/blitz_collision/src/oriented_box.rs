@@ -65,7 +65,7 @@ mod sweep_solver;
 #[cfg(test)]
 mod sweep_start_tests;
 
-pub use error::直方体の問い合わせエラー;
+pub use error::直方体の問い合わせError;
 pub use feature::{直方体で当たった特徴, 直方体の辺, 直方体の面, 直方体の頂点};
 pub use segment_hit::{直方体への最初の当たり, 線分が直方体に最初に当たる点};
 pub use segment_query::直方体の線分の問い合わせ;

@@ -19,7 +19,7 @@ pub(crate) struct 決まった種から進む擬似乱数 {
 }
 
 impl 決まった種から進む擬似乱数 {
-    pub(crate) fn 種から始める(種: u64) -> Self {
+    pub(crate) fn from種(種: u64) -> Self {
         Self { 状態: 種 }
     }
 
