@@ -73,7 +73,10 @@ impl 表示中のチャンクの地面 {
     pub(super) fn try_材質の格子を映す(&mut self, 登録先: &mut 描画束の登録先<'_>, 材質: &世界の材質の格子, 画素列: &mut 重みの画像の画素列) -> Result<(), 地面の表示Error> {
         let 範囲 = self.焼き直す.チャンク().範囲();
         let 重み = 材質.範囲の地表材質の重みを並びを使い回して切り出す(&範囲, std::mem::take(&mut self.使い回す重みの並び));
-        let 結果 = 画素列.try_地表材質の重みから写し直す(&重み).map_err(地面の表示Error::from).and_then(|画素| self.地面の描画束.try_重みの画像を書き換える(登録先, 画素));
+        let 結果 = 画素列
+            .try_地表材質の重みから写し直す(&重み)
+            .map_err(地面の表示Error::from)
+            .and_then(|画素| self.地面の描画束.try_重みの画像を書き換える(登録先, 画素));
         match 結果 {
             Ok(()) => self.使い回す重みの並び = std::mem::replace(&mut self.重み, 重み).重みの並びを手放す(),
             Err(_) => self.使い回す重みの並び = 重み.重みの並びを手放す(),

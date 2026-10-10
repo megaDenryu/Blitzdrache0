@@ -12,7 +12,7 @@ use blitz_editor_view::{棚のカードを組む, 道具を選ぶボタンを組
 use blitz_math::メートル;
 use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
 
-use crate::{シフトキーの状態, 地面の上の点, 筆の強さ, 筆Kind};
+use crate::{シフトキーの状態, 地面の上の点, 筆Kind, 筆の強さ};
 
 /// 筆の設定とは、筆の種類と筆の半径と筆の強さの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -24,13 +24,6 @@ pub struct 筆の設定 {
 
 impl M不変Data for 筆の設定 {}
 impl MValueObject for 筆の設定 {}
-
-impl 筆の設定 {
-    /// パネルで選べる半径の範囲(メートル)。ブラウザ版の造成パネルと同じである。
-    pub const 半径の範囲: std::ops::RangeInclusive<f32> = 5.0..=60.0;
-    /// パネルで選べる強さの範囲(メートル)。ブラウザ版の造成パネルと同じである。
-    pub const 強さの範囲: std::ops::RangeInclusive<f32> = 0.05..=2.0;
-}
 
 impl Default for 筆の設定 {
     /// 起動したときの設定。盛る・半径20メートル・強さ0.5メートルであり、ブラウザ版の造成の筆の初期値と同じである。
@@ -44,6 +37,11 @@ impl Default for 筆の設定 {
 }
 
 impl 筆の設定 {
+    /// パネルで選べる半径の範囲(メートル)。ブラウザ版の造成パネルと同じである。
+    pub const 半径の範囲: std::ops::RangeInclusive<f32> = 5.0..=60.0;
+    /// パネルで選べる強さの範囲(メートル)。ブラウザ版の造成パネルと同じである。
+    pub const 強さの範囲: std::ops::RangeInclusive<f32> = 0.05..=2.0;
+
     /// 筆の種類。
     pub fn 種類(&self) -> 筆Kind {
         self.種類
