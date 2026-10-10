@@ -12,9 +12,9 @@ impl MValueObject for 筆の流量 {}
 
 impl 筆の流量 {
     /// 割合が0より大きく1以下であることを確かめて筆の流量を作る。
-    pub fn 生成する(割合: f64) -> Result<Self, 筆の流量の失敗> {
+    pub fn try_new(割合: f64) -> Result<Self, 筆の流量の生成Error> {
         if !(割合 > 0.0 && 割合 <= 1.0) {
-            return Err(筆の流量の失敗::割合が0より大きく1以下でない { 割合 });
+            return Err(筆の流量の生成Error::割合が0より大きく1以下でない { 割合 });
         }
         Ok(Self(割合))
     }
@@ -27,7 +27,7 @@ impl 筆の流量 {
 
 /// 筆の流量の失敗とは、渡した割合が筆の流量として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 筆の流量の失敗 {
+pub enum 筆の流量の生成Error {
     /// 割合が0以下か1より大きいか、有限でない。
     #[error("筆の流量{割合}が0より大きく1以下でない")]
     割合が0より大きく1以下でない {
@@ -36,5 +36,5 @@ pub enum 筆の流量の失敗 {
     },
 }
 
-impl M不変Data for 筆の流量の失敗 {}
-impl MValueObject for 筆の流量の失敗 {}
+impl M不変Data for 筆の流量の生成Error {}
+impl MValueObject for 筆の流量の生成Error {}

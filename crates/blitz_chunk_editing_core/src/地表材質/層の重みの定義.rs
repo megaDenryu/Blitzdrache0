@@ -25,10 +25,10 @@ impl 層の重み {
     }
 
     /// 草・泥・岩・砂の順に並べた4バイトの合計が255であることを確かめて重みを作る。保存の形と同じ並びである。
-    pub fn 草と泥と岩と砂の順の4バイトから作る(並べた4バイト: [u8; 4]) -> Result<Self, 層の重みの失敗> {
+    pub fn try_from草と泥と岩と砂の順の4バイト(並べた4バイト: [u8; 4]) -> Result<Self, 層の重みの生成Error> {
         let 合計: u16 = 並べた4バイト.iter().map(|重み| u16::from(*重み)).sum();
         if 合計 != 255 {
-            return Err(層の重みの失敗::合計が255でない { 合計 });
+            return Err(層の重みの生成Error::合計が255でない { 合計 });
         }
         Ok(Self(並べた4バイト))
     }
@@ -64,7 +64,7 @@ impl 層の重み {
 
 /// 層の重みの失敗とは、渡した4バイトが層の重みとして使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 層の重みの失敗 {
+pub enum 層の重みの生成Error {
     /// 4つの重みの合計が255でない。
     #[error("4つの層の重みの合計{合計}が255でない")]
     合計が255でない {
@@ -73,5 +73,5 @@ pub enum 層の重みの失敗 {
     },
 }
 
-impl M不変Data for 層の重みの失敗 {}
-impl MValueObject for 層の重みの失敗 {}
+impl M不変Data for 層の重みの生成Error {}
+impl MValueObject for 層の重みの生成Error {}

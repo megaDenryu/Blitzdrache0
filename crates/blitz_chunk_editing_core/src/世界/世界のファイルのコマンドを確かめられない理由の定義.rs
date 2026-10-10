@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::地表材質::材質のコマンドを確かめられない理由;
+use crate::地表材質::材質のコマンドの確認Error;
 use crate::見下ろし図::見下ろし図のコマンドを確かめられない理由;
 use crate::造成を確かめられない理由;
 use crate::道路::道路のコマンドを確かめられない理由;
@@ -16,7 +16,7 @@ pub enum 世界のファイルのコマンドの確認Error {
     造成(#[from] 造成を確かめられない理由),
     /// 材質のコマンドを適用できない。
     #[error(transparent)]
-    材質(#[from] 材質のコマンドを確かめられない理由),
+    材質(#[from] 材質のコマンドの確認Error),
     /// 建物のコマンドを適用できない。
     #[error(transparent)]
     建物(#[from] 建物を確かめられない理由),

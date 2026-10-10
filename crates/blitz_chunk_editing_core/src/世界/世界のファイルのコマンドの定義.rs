@@ -4,7 +4,7 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use crate::地表材質::材質のコマンド;
+use crate::地表材質::材質Command;
 use crate::見下ろし図::{確かめた見下ろし図のコマンド, 見下ろし図のコマンド};
 use crate::道路::道路のコマンド;
 use crate::{
@@ -18,7 +18,7 @@ pub enum 世界のファイルCommand {
     /// 世界の格子の高さを筆の1回の動きで変える。
     造成(造成のコマンド),
     /// 世界の格子の材質を、材質の筆の1回のドラッグか急勾配の岩肌ベイクで変える。
-    材質(材質のコマンド),
+    材質(材質Command),
     /// 1つのチャンクの建物を置く・動かす・消すか、その足元を平坦化する。
     建物(建物のコマンド),
     /// 1つのチャンクの散布の設定を変える。
@@ -64,8 +64,8 @@ impl From<造成のコマンド> for 世界のファイルCommand {
     }
 }
 
-impl From<材質のコマンド> for 世界のファイルCommand {
-    fn from(コマンド: 材質のコマンド) -> Self {
+impl From<材質Command> for 世界のファイルCommand {
+    fn from(コマンド: 材質Command) -> Self {
         Self::材質(コマンド)
     }
 }

@@ -22,11 +22,11 @@ impl 実数の格子位置 {
         Self { 東: 0.0, 南: 0.0 }
     }
 
-    pub(crate) fn 東を置き換えた位置(self, 東: f64) -> Self {
+    pub(crate) fn with東(self, 東: f64) -> Self {
         Self { 東, ..self }
     }
 
-    pub(crate) fn 南を置き換えた位置(self, 南: f64) -> Self {
+    pub(crate) fn with南(self, 南: f64) -> Self {
         Self { 南, ..self }
     }
 }
@@ -42,7 +42,7 @@ impl MValueObject for 端へ寄せて補間する格子 {}
 
 impl 端へ寄せて補間する格子 {
     // 前提: 1辺の格子点の数は2以上である(高さ場の格子の寸法と世界の区画割りが保証する)。
-    pub(crate) fn 一辺の格子点の数から作る(一辺の格子点の数: usize) -> Self {
+    pub(crate) fn from一辺の格子点の数(一辺の格子点の数: usize) -> Self {
         match 一辺の格子点の数.checked_sub(2) {
             Some(最後の升目) => Self { 最後の升目 },
             None => panic!("補間する格子の1辺の格子点の数が2以上であるという前提が破られた"),

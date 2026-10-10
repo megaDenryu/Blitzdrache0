@@ -4,7 +4,7 @@
 //! 道路のパネルのボタンとスライダーが求める操作は、そのとき選んでいた道路と点と泥の焼き直しを持つ選択肢(`道路`)で運ぶ。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「地表ペイントの約束」の規則5と`_doc/設計/ネイティブ版エディターの使い方.md`「4.8 地表の焼き直し」。
 
-use blitz_chunk_editing_core::地表材質::材質のコマンド;
+use blitz_chunk_editing_core::地表材質::材質Command;
 use blitz_chunk_editing_core::見下ろし図::見下ろし図のコマンド;
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 世界のファイルのコマンドの確認Error};
 use blitz_design::{MValueObject, M不変Data};
@@ -36,7 +36,7 @@ impl チャンク編集のパネルが求める操作 {
         self, ファイル: &世界のファイル, 材料: &コマンドにするための入力
     ) -> Result<Option<世界のファイルCommand>, 世界のファイルのコマンドの確認Error> {
         match self {
-            Self::急勾配を岩肌へ焼く => Ok(Some(材質のコマンド::急勾配を岩肌へ焼く { 範囲: 材料.編集中().範囲() }.into())),
+            Self::急勾配を岩肌へ焼く => Ok(Some(材質Command::急勾配を岩肌へ焼く { 範囲: 材料.編集中().範囲() }.into())),
             Self::道路(道路の操作) => Ok(Some(道路の操作.into世界のファイルのコマンド(ファイル, 材料.編集中()))),
             Self::建物と散布(求める操作) => 求める操作.世界のファイルのコマンドを作る(ファイル, 材料),
             Self::見下ろし図(コマンド) => Ok(Some(コマンド.into())),

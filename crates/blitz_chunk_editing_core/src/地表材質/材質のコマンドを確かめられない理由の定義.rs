@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 材質のコマンドを確かめられない理由とは、材質のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 材質のコマンドを確かめられない理由 {
+pub enum 材質のコマンドの確認Error {
     /// 材質の押し当ての中心が世界の正方形の外にある。
     #[error("{押し当ての番号}番目の材質の押し当ての中心が世界の外にある")]
     押し当ての中心が世界の外にある {
@@ -16,5 +16,5 @@ pub enum 材質のコマンドを確かめられない理由 {
     範囲が世界の区画割りと違う,
 }
 
-impl M不変Data for 材質のコマンドを確かめられない理由 {}
-impl MValueObject for 材質のコマンドを確かめられない理由 {}
+impl M不変Data for 材質のコマンドの確認Error {}
+impl MValueObject for 材質のコマンドの確認Error {}
