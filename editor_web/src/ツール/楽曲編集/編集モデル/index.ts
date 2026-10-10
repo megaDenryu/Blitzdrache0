@@ -59,11 +59,11 @@ export {
     ステップ,
     テンポ,
     小節あたりのステップ数,
-    calc通しステップの拍の位置づけ as 通しステップの拍の位置づけを求める,
+    calc通しステップの拍の位置づけ as calc通しステップの拍の位置づけ,
     演奏の時刻表,
     type 演奏の時刻表構築引数,
     type 拍の位置づけ,
-    type 拍の頭Kind as 拍の頭の種類,
+    type 拍の頭Kind as 拍の頭Kind,
 } from './演奏の時刻/index.ts'
 export { メトロノームの入切 } from './メトロノームの入切.ts'
 export {
