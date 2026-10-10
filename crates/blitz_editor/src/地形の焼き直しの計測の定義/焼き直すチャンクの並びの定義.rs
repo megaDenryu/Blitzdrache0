@@ -11,15 +11,15 @@ use crate::シーンビューの定義::シーンビュー;
 
 /// 焼き直すチャンクの並びとは、映しているチャンクのうち丘が掛かるチャンクの集まりと、その数の組のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(super) struct 焼き直すチャンクの並び {
+pub(super) struct 焼き直すチャンクList {
     映し直す: 映し直すチャンク,
     数: usize,
 }
 
-impl M不変Data for 焼き直すチャンクの並び {}
-impl MValueObject for 焼き直すチャンクの並び {}
+impl M不変Data for 焼き直すチャンクList {}
+impl MValueObject for 焼き直すチャンクList {}
 
-impl 焼き直すチャンクの並び {
+impl 焼き直すチャンクList {
     /// ファイルを開いた直後の編集中のチャンクと隣のうち、焼きの重なり帯まで広げた範囲に最初の丘の高さが掛かるチャンクを選ぶ。
     pub(super) fn from丘が掛かるチャンク(ファイル: &世界のファイル, 最初の丘: &世界の高さの格子) -> Self {
         let (映し直す, 数) = 映すチャンクの集まり::from編集中のチャンク(編集中のチャンク::ファイルを開いた直後の編集中のチャンク(ファイル))

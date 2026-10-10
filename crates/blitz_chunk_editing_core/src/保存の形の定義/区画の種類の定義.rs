@@ -7,7 +7,7 @@ use super::世界のファイルの読み込みError;
 
 // 区画の種類とは、版2の本体の区画が世界のファイルのどの資源を持つかの区別のことである。このエディターが読める種類だけを選択肢に持つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 区画の種類 {
+pub(super) enum 区画Kind {
     高さ,               // 世界の格子の高さ。必須であり、1つだけ持つ
     材質,               // 世界の格子の材質。無ければ全格子点を草だけとする
     建物,               // チャンク1つの建物の一覧。チャンクごとに高々1つであり、無ければそのチャンクは建物を持たない
@@ -17,10 +17,10 @@ pub(super) enum 区画の種類 {
     泥の被覆,           // チャンク1つの道路の泥の被覆。チャンクごとに高々1つであり、無ければそのチャンクは何も覆っていない
 }
 
-impl M不変Data for 区画の種類 {}
-impl MValueObject for 区画の種類 {}
+impl M不変Data for 区画Kind {}
+impl MValueObject for 区画Kind {}
 
-impl 区画の種類 {
+impl 区画Kind {
     // 区画の外枠に書く種類の番号。
     pub(super) fn 番号(self) -> u16 {
         match self {

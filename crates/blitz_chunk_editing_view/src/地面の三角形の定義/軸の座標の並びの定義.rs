@@ -17,14 +17,14 @@ const 軸の升目の数の上限: u16 = 4096;
 
 /// 軸の座標の並びとは、メッシュの頂点の1つの軸の座標(メートル)を、重なりを除いて小さい順に並べたもののことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(super) struct 軸の座標の並び {
+pub(super) struct 軸の座標List {
     座標一覧: Vec<f64>,
 }
 
-impl M不変Data for 軸の座標の並び {}
-impl MValueObject for 軸の座標の並び {}
+impl M不変Data for 軸の座標List {}
+impl MValueObject for 軸の座標List {}
 
-impl 軸の座標の並び {
+impl 軸の座標List {
     /// メッシュの頂点の位置の、添字の成分(東なら0、南なら2)を並べる。
     pub(super) fn fromメッシュの成分(メッシュ: &メッシュデータ, 成分の添字: usize) -> Self {
         let mut 座標一覧: Vec<f64> = メッシュ.頂点一覧.iter().map(|頂点| f64::from(頂点.位置[成分の添字])).collect();

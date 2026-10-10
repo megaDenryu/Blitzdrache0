@@ -5,7 +5,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 /// 造成のコマンドとは、世界のファイルの世界の高さの格子を筆の1回の動きで変えるコマンドである。
 #[derive(Debug, Clone, PartialEq)]
-pub enum 造成のコマンド {
+pub enum 造成Command {
     /// 押した範囲の中心から測った押し当ての列を、押し当てた順に適用する。
     押し当てる {
         /// 筆を押したときの範囲。押し当てた場所はこの範囲のチャンクの中心から測る。
@@ -14,10 +14,10 @@ pub enum 造成のコマンド {
         筆跡: 造成の筆跡,
     },
 }
-impl M不変Data for 造成のコマンド {}
-impl MStateMachineCommandInput for 造成のコマンド {}
-impl MCommand for 造成のコマンド {}
-impl 造成のコマンド {
+impl M不変Data for 造成Command {}
+impl MStateMachineCommandInput for 造成Command {}
+impl MCommand for 造成Command {}
+impl 造成Command {
     // 範囲が格子と同じ区画割りのものであり、押し当てた場所がどれも世界の内側にあり、押し当ての列を適用しても高さが単精度に収まることを確かめる。
     pub(crate) fn check世界の高さの格子(&self, 格子: &世界の高さの格子) -> Result<(), 造成の確認Error> {
         let 範囲 = self.範囲();

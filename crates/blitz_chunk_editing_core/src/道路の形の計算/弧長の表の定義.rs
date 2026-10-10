@@ -8,14 +8,14 @@ use super::曲線の点の定義::曲線の点;
 
 /// 弧長の表とは、媒介変数を区切った点の数と同じ長さを持ち、先頭が0で単調に増える、積み上げた折れ線の長さの並びのことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct 弧長の表 {
+pub(crate) struct 弧長List {
     積み上げた長さ: Vec<f64>,
 }
 
-impl M不変Data for 弧長の表 {}
-impl MValueObject for 弧長の表 {}
+impl M不変Data for 弧長List {}
+impl MValueObject for 弧長List {}
 
-impl 弧長の表 {
+impl 弧長List {
     // 媒介変数0から1を等しく区切った点の並び(両端を含む)を順に結び、長さを積み上げる。点の並びは2つ以上である。
     pub(crate) fn from区切った点の並び(区切った点: &[曲線の点]) -> Self {
         let mut 積み上げた長さ = Vec::with_capacity(区切った点.len());

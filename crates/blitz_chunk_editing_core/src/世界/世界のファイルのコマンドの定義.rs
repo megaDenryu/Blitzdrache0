@@ -8,7 +8,7 @@ use crate::地表材質::材質Command;
 use crate::見下ろし図::{確かめた見下ろし図のコマンド, 見下ろし図Command};
 use crate::道路::道路Command;
 use crate::{
-    世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた世界のファイルのコマンド, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 造成のコマンド
+    世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた世界のファイルのコマンド, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 造成Command
 };
 use crate::{建物Command, 建物の識別子, 散布Command};
 
@@ -16,7 +16,7 @@ use crate::{建物Command, 建物の識別子, 散布Command};
 #[derive(Debug, Clone, PartialEq)]
 pub enum 世界のファイルCommand {
     /// 世界の格子の高さを筆の1回の動きで変える。
-    造成(造成のコマンド),
+    造成(造成Command),
     /// 世界の格子の材質を、材質の筆の1回のドラッグか急勾配の岩肌ベイクで変える。
     材質(材質Command),
     /// 1つのチャンクの建物を置く・動かす・消すか、その足元を平坦化する。
@@ -58,8 +58,8 @@ impl 世界のファイルCommand {
     }
 }
 
-impl From<造成のコマンド> for 世界のファイルCommand {
-    fn from(コマンド: 造成のコマンド) -> Self {
+impl From<造成Command> for 世界のファイルCommand {
+    fn from(コマンド: 造成Command) -> Self {
         Self::造成(コマンド)
     }
 }

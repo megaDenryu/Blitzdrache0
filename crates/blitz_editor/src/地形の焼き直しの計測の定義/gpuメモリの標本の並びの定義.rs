@@ -53,11 +53,11 @@ fn メビバイト(バイト数: u64) -> f64 {
 
 /// GPUメモリの標本の並びとは、描画ごとに読んだGPUメモリの標本を読んだ順に並べたもののことである。
 #[derive(Default)]
-pub(crate) struct GPUメモリの標本の並び {
+pub(crate) struct GPUメモリの標本List {
     並び: Vec<GPUメモリの標本>,
 }
 
-impl GPUメモリの標本の並び {
+impl GPUメモリの標本List {
     /// 描画の後に読んだ標本を1件足す。
     pub(crate) fn 足す(&mut self, 標本: GPUメモリの標本) {
         self.並び.push(標本);

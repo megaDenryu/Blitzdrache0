@@ -9,6 +9,7 @@ use blitz_chunk_editing_view::{チャンク編集のパネルの変更, 編集�
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::お知らせ;
 
+use super::super::ファイルの操作を行う流れ::ファイルの変更Kind;
 use super::{編集の出来事の受け取り, 道路の出来事Result};
 use crate::シーンビューの定義::{シーンビューのイベント, 押したボタン};
 
@@ -71,7 +72,7 @@ impl 編集の出来事の受け取り<'_> {
                 let Some(開いた) = self.開いた.as_deref_mut() else { return 道路の出来事Result::絵が変わる };
                 if let Some(範囲) = self.画面.適用の結果を知らせる(開いた.try_applyコマンド(コマンド.into()), "道路の操作をファイルへ適用できなかった", self.今) {
                     self.set道路の選択(選択);
-                    return 道路の出来事Result::ファイルの範囲を変えた(範囲);
+                    return 道路の出来事Result::ファイルを変えた(ファイルの変更Kind::範囲が変わった(vec![範囲]));
                 }
             }
         }

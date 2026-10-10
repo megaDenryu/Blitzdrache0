@@ -2,17 +2,17 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{世界の高さの格子, 格子点の矩形, 造成のコマンド, 造成の前の高さ};
+use crate::{世界の高さの格子, 格子点の矩形, 造成Command, 造成の前の高さ};
 
 /// 確かめた造成とは、造成のコマンドを今の世界のファイルで確かめ終えた結果のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 確かめた造成(造成のコマンド);
+pub struct 確かめた造成(造成Command);
 
 impl M不変Data for 確かめた造成 {}
 impl MValueObject for 確かめた造成 {}
 
 impl 確かめた造成 {
-    pub(crate) fn from確かめ終えたコマンド(コマンド: 造成のコマンド) -> Self {
+    pub(crate) fn from確かめ終えたコマンド(コマンド: 造成Command) -> Self {
         Self(コマンド)
     }
 
