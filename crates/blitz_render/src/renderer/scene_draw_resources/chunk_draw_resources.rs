@@ -94,7 +94,7 @@ impl チャンク描画資源 {
         転送の受け皿: &mut Vec<重みの画像の転送>,
     ) -> Result<(), レンダラーError> {
         for 資源 in &mut self.重みの画像を書き換える資源一覧 {
-            let Some(元のバッファ) = 資源.要ならスロットへ写す(device, スロット, 世代id)? else {
+            let Some(元のバッファ) = 資源.try_要ならスロットへ写す(device, スロット, 世代id)? else {
                 continue;
             };
             let 対象 = 描画束の中の対象::new(self.id, 資源.描画対象の添字());

@@ -66,7 +66,7 @@ pub(super) fn try_空中遠近合成の固定機能を組み立てる(
 
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-    let 組 = 全画面パスのパイプライン::生成結果から取り出す(device, layout, 生成結果)?;
+    let 組 = 全画面パスのパイプライン::try_生成結果から取り出す(device, layout, 生成結果)?;
     Ok(空中遠近合成パイプライン {
         handle: 組.パイプラインのハンドル(),
         layout: 組.パイプラインレイアウトのハンドル(),

@@ -83,7 +83,7 @@ impl 重みの画像を書き換える資源 {
     /// このフレームが束縛する世代の画像が最新の版を持っていなければ、控えをこのスロットの書き込み元へ写し、転送の元のバッファを返す。
     /// 持っていれば何も書かずに`None`を返す。返したときは、呼び出し元がそのフレームの中で転送を積む。
     /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの書き込み元を読んでいない。
-    pub(in crate::renderer::scene_draw_resources) fn 要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字, 世代id: 資源表世代ID) -> Result<Option<vk::Buffer>, レンダラーError> {
+    pub(in crate::renderer::scene_draw_resources) fn try_要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字, 世代id: 資源表世代ID) -> Result<Option<vk::Buffer>, レンダラーError> {
         let Some(控え) = self.控えと写した版.世代の画像へ写す控え(世代id) else {
             return Ok(None);
         };

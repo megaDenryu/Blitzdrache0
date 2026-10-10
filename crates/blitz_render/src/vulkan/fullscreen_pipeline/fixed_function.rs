@@ -57,5 +57,5 @@ pub(super) fn try_全画面パスのパイプラインを組み立てる(
         .push_next(&mut rendering情報);
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-    全画面パスのパイプライン::生成結果から取り出す(device, layout, 生成結果)
+    全画面パスのパイプライン::try_生成結果から取り出す(device, layout, 生成結果)
 }

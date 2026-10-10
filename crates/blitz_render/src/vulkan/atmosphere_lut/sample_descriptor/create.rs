@@ -15,7 +15,7 @@ pub(super) fn try_大気のベイク済み画像標本ディスクリプタを�
 ) -> Result<大気のベイク済み画像標本ディスクリプタ, レンダラーError> {
     let device = 確保係.論理デバイス();
     let sampler = 確保係.try_線形サンプラーを作る()?;
-    let layout = match binding::レイアウトを作る(device) {
+    let layout = match binding::try_レイアウトを作る(device) {
         Ok(layout) => layout,
         Err(誤り) => return Err(サンプラーを片付けて返す(device, sampler, 誤り)),
     };

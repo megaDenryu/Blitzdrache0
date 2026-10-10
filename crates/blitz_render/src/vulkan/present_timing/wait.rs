@@ -33,7 +33,7 @@ pub(super) fn try_表示を待って記録する(待機: &ash::khr::present_wait
             記録.観測を加える(待機結末::表示された { 停止時間ms: 経過ms(開始) }, Instant::now());
             Ok(())
         }
-        待機判定::まだ表示されていない => 待ち直して観測する(待機, 記録, swapchain, 対象id, 開始),
+        待機判定::まだ表示されていない => try_待ち直して観測する(待機, 記録, swapchain, 対象id, 開始),
         待機判定::スワップチェーンが陳腐化した => {
             記録.提示の追跡をやり直す();
             Ok(())
@@ -41,7 +41,7 @@ pub(super) fn try_表示を待って記録する(待機: &ash::khr::present_wait
     }
 }
 
-fn 待ち直して観測する(待機: &ash::khr::present_wait::Device, 記録: &mut 表示時刻記録, swapchain: vk::SwapchainKHR, 対象id: u64, 開始: Instant) -> Result<(), レンダラーError> {
+fn try_待ち直して観測する(待機: &ash::khr::present_wait::Device, 記録: &mut 表示時刻記録, swapchain: vk::SwapchainKHR, 対象id: u64, 開始: Instant) -> Result<(), レンダラーError> {
     // 安全性: 即時判定と同じ引数であり、swapchainとローダーの対応は呼び出し元が保証する。
     let 判定 = try_提示結果を待機判定へ判定する(unsafe { 待機.wait_for_present(swapchain, 対象id, 待機上限NS) })?;
     let 完了 = Instant::now();

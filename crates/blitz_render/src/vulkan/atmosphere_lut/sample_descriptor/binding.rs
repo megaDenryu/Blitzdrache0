@@ -19,7 +19,7 @@ const 宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
     (束縛番号::new(2), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT),
 ]);
 
-pub(super) fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
+pub(super) fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
     宣言.try_セットレイアウトを確保する(device)
 }
 
