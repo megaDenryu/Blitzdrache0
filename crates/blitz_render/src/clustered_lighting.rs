@@ -76,7 +76,7 @@ mod sphere_intersection_tests;
 #[cfg(test)]
 mod test_fixture;
 
-pub use assignment_audit::割り当てを突き合わせて統計を作る;
+pub use assignment_audit::try_割り当てを突き合わせて統計を作る;
 pub use assignment_statistics::クラスタ選別の割り当て統計;
 pub use attenuation_window::減衰の窓;
 pub use cell_boundary_margin::{セルの奥行きを広げる相対量, セルの横と縦を広げる画素数};
@@ -94,4 +94,4 @@ pub use input_error::クラスタ多光源入力Error;
 pub use interval::区間;
 pub use light_sphere::局所光の影響範囲の球;
 pub use point_light_radiance::点光源の放射;
-pub use recommended_radius::calc強度と打ち切りの閾値から推奨の影響半径;
+pub use recommended_radius::try_calc強度と打ち切りの閾値から推奨の影響半径;

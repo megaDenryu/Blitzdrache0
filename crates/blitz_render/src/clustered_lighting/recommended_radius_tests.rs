@@ -8,10 +8,10 @@ use crate::lighting_input::光強度;
 use super::cutoff_threshold::打ち切りの閾値;
 use super::narrowing::単精度へ狭める;
 use super::point_light_radiance::距離の二乗へ足す微小量;
-use super::recommended_radius::calc強度と打ち切りの閾値から推奨の影響半径;
+use super::recommended_radius::try_calc強度と打ち切りの閾値から推奨の影響半径;
 
 fn 推奨の半径(強度: f32, 閾値: f32) -> f32 {
-    calc強度と打ち切りの閾値から推奨の影響半径(光強度::try_new(強度).unwrap(), 打ち切りの閾値::try_new(閾値).unwrap()).unwrap().長さ().値()
+    try_calc強度と打ち切りの閾値から推奨の影響半径(光強度::try_new(強度).unwrap(), 打ち切りの閾値::try_new(閾値).unwrap()).unwrap().長さ().値()
 }
 
 /// 強度100・閾値0.01なら、微小量を無視した半径は10000の平方根で100メートルになる。
@@ -45,7 +45,7 @@ fn 強度が上がるほど推奨の半径は伸びる() {
 /// 閾値に対して強度が小さすぎると正の半径が立たない。既定値を黙って入れず、失敗として返す。
 #[test]
 fn 強度が閾値に届かないときは推奨の半径を作れない() {
-    let 結果 = calc強度と打ち切りの閾値から推奨の影響半径(光強度::try_new(0.0).unwrap(), 打ち切りの閾値::try_new(1.0).unwrap());
+    let 結果 = try_calc強度と打ち切りの閾値から推奨の影響半径(光強度::try_new(0.0).unwrap(), 打ち切りの閾値::try_new(1.0).unwrap());
     assert!(結果.is_err());
 }
 

@@ -17,7 +17,7 @@ use super::synthetic_scene::合成深度の場面;
 use super::view_position::画素中心の正規化装置座標;
 
 /// 形が作る深度画像。
-pub fn 合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 射影の復元) -> Result<深度画像, 局所可視性Error> {
+pub fn try_合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 射影の復元) -> Result<深度画像, 局所可視性Error> {
     let mut 深度一覧 = Vec::with_capacity(寸法.画素数());
     for 縦 in 0..寸法.高さ() {
         for 横 in 0..寸法.幅() {

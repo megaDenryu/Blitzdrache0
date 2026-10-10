@@ -94,7 +94,7 @@ impl 布の配線 {
         let Some(比較) = &self.参照比較 else {
             return;
         };
-        let 読み戻し = レンダラー.map(レンダラー::布の粒子と乗数を読み戻す);
+        let 読み戻し = レンダラー.map(レンダラー::try_布の粒子と乗数を読み戻す);
         crate::reports::cloth_xpbd_reference::参照比較を表示する(比較, 読み戻し);
     }
 }

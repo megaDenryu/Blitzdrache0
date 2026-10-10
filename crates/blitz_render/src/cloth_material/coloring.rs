@@ -32,7 +32,7 @@ impl 拘束の数 {
     }
 }
 
-pub(super) fn 拘束の数を読む(拘束の引数バイト列: &[u8]) -> Result<拘束の数, 布素材の生成Error> {
+pub(super) fn try_拘束の数を読む(拘束の引数バイト列: &[u8]) -> Result<拘束の数, 布素材の生成Error> {
     let バイト長 = 拘束の引数バイト列.len();
     if バイト長 == 0 || !バイト長.is_multiple_of(拘束1件のバイト数) {
         return Err(布素材の生成Error::拘束の引数バイト列が拘束の並びでない { バイト長 });
@@ -89,8 +89,8 @@ mod tests {
 
     #[test]
     fn 拘束の数はバイト列長の16分の1で零と端数は拒む() {
-        assert_eq!(拘束の数を読む(&[0u8; 32]).map(拘束の数::値), Ok(2));
-        assert!(拘束の数を読む(&[]).is_err());
-        assert!(拘束の数を読む(&[0u8; 20]).is_err());
+        assert_eq!(try_拘束の数を読む(&[0u8; 32]).map(拘束の数::値), Ok(2));
+        assert!(try_拘束の数を読む(&[]).is_err());
+        assert!(try_拘束の数を読む(&[0u8; 20]).is_err());
     }
 }

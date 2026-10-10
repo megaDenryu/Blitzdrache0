@@ -16,7 +16,7 @@ mod representative_rows;
 mod slices;
 mod statistics;
 
-use blitz_render::distant_environment::derived::{定数の遠方環境, 方向性の強い遠方環境, 立方体画像の一辺, 遠方環境の内容};
+use blitz_render::distant_environment::derived::{try_定数の遠方環境, try_方向性の強い遠方環境, 立方体画像の一辺, 遠方環境の内容};
 use report_error::派生表現の報告Error;
 use std::process::ExitCode;
 
@@ -41,13 +41,13 @@ fn 報告する() -> Result<(), 派生表現の報告Error> {
 
     let mut 検証件数 = 0_u64;
     for 放射輝度 in 定数環境の放射輝度一覧 {
-        let 環境 = 定数の遠方環境(一辺, 放射輝度)?;
+        let 環境 = try_定数の遠方環境(一辺, 放射輝度)?;
         let 読み戻し = bake::焼く(&環境, 解像度)?;
         検証件数 += 読み戻し.検証件数();
         constant_rows::定数環境の判定を出す(&読み戻し, 解像度, 放射輝度);
     }
 
-    let 環境 = 方向性の強い遠方環境(一辺)?;
+    let 環境 = try_方向性の強い遠方環境(一辺)?;
     let 読み戻し = bake::焼く(&環境, 解像度)?;
     検証件数 += 読み戻し.検証件数();
     println!("検証層 状況={} 件数={検証件数}", 読み戻し.検証層の状況().呼び名());
@@ -62,7 +62,7 @@ fn 報告する() -> Result<(), 派生表現の報告Error> {
 /// CPU正本へ渡す環境は、GPUの画像が保つ半精度の値へ丸めておく。丸めをそろえないと、
 /// 写しの誤りでない差が最初から乗る。
 fn 丸めた環境(環境: &遠方環境の内容) -> Result<遠方環境の内容, 派生表現の報告Error> {
-    Ok(環境.半精度へ丸める()?)
+    Ok(環境.try_半精度へ丸める()?)
 }
 
 fn 最詳細段(解像度: bake::検査する解像度) -> blitz_render::distant_environment::derived::粗さ段 {

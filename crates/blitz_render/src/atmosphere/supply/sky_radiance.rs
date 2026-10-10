@@ -9,7 +9,7 @@
 //! 注意: この式は`shaders/sky_radiance_supply.slang`の`skyRadianceSupply`の写しを持つ。ここが正本である。
 
 use super::radiance_scale::天空放射輝度の尺度;
-use crate::atmosphere::mapping::skyview_lookup::calcワールドの視線からスカイビューのベイク済み画像の視線;
+use crate::atmosphere::mapping::skyview_lookup::try_calcワールドの視線からスカイビューのベイク済み画像の視線;
 use crate::atmosphere::mapping::skyview_mapping::{calcスカイビューのベイク済み画像の単位位置, スカイビューのベイク済み画像の視線};
 use crate::atmosphere::mapping::sun_relative_frame::太陽相対座標の太陽方向;
 use crate::atmosphere::{スカイビュー表, スカイビュー観測条件, 単位方向, 大気散乱媒体, 大気数学Error};
@@ -36,16 +36,16 @@ impl<'a> 天空放射輝度供給<'a> {
 
     /// ワールドの視線が運ぶ天空放射輝度。
     /// これが空背景パスの画素段と同じ経路であり、空代表画素の照合がこの答えを実機の絵と突き合わせる。
-    pub fn calcワールドの視線の放射輝度(&self, 視線: 単位方向, 太陽方向: 単位方向) -> Result<[f64; 3], 大気数学Error> {
-        let 視線 = calcワールドの視線からスカイビューのベイク済み画像の視線(視線, 太陽方向)?;
+    pub fn try_calcワールドの視線の放射輝度(&self, 視線: 単位方向, 太陽方向: 単位方向) -> Result<[f64; 3], 大気数学Error> {
+        let 視線 = try_calcワールドの視線からスカイビューのベイク済み画像の視線(視線, 太陽方向)?;
         Ok(self.calc視線の放射輝度(視線))
     }
 
     /// 太陽相対座標の視線が運ぶ天空放射輝度。太陽の方位を1つも受け取らないのは、太陽相対座標では
     /// 太陽の水平成分が常に第一軸の正の側にあり、天頂余弦だけで太陽の向きが決まるためである。
-    pub fn calc太陽相対の視線の放射輝度(&self, 太陽相対視線: 単位方向) -> Result<[f64; 3], 大気数学Error> {
+    pub fn try_calc太陽相対の視線の放射輝度(&self, 太陽相対視線: 単位方向) -> Result<[f64; 3], 大気数学Error> {
         let 太陽 = 太陽相対座標の太陽方向(self.観測条件.太陽天頂余弦());
-        self.calcワールドの視線の放射輝度(太陽相対視線, 太陽)
+        self.try_calcワールドの視線の放射輝度(太陽相対視線, 太陽)
     }
 
     /// スカイビューの視線から表を参照し、太陽の放射照度を掛けて夜間背景を足す。

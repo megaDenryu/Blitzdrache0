@@ -13,7 +13,7 @@ use crate::renderer::レンダラー;
 use crate::vulkan::frame::{フレームの記録の材料, 記録の実績, 送信後の結末};
 
 impl レンダラー {
-    pub(super) fn 記録して送信し提示する(
+    pub(super) fn try_記録して送信し提示する(
         &self, スロット資源: &フレームスロット資源, 取得済み: &取得済み提示, 提示id: Option<u64>, 材料: フレームの記録の材料<'_>
     ) -> Result<(送信後の結末, 記録の実績), レンダラーError> {
         let 読み戻しの待機 = 材料.描画方式.読み戻しの待機();

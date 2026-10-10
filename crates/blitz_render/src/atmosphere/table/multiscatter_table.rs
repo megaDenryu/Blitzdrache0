@@ -8,7 +8,7 @@
 use super::bilinear;
 use crate::atmosphere::mapping::multiscatter_mapping::calc多重散乱のベイク済み画像の単位位置;
 use crate::atmosphere::mapping::unit_texel::単位位置からテクセル中心のuv;
-use crate::atmosphere::{多重散乱RGB, 多重散乱のベイク済み画像を焼く, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
+use crate::atmosphere::{多重散乱RGB, try_多重散乱のベイク済み画像を焼く, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
 pub struct 多重散乱表 {
     解像度: 大気のベイク済み画像の解像度,
@@ -16,10 +16,10 @@ pub struct 多重散乱表 {
 }
 
 impl 多重散乱表 {
-    pub fn 焼く(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度) -> Result<Self, 大気数学Error> {
+    pub fn try_焼く(媒体: &大気散乱媒体, 透過率表: &透過率表, 解像度: 大気のベイク済み画像の解像度) -> Result<Self, 大気数学Error> {
         Ok(Self {
             解像度,
-            テクセル一覧: 多重散乱のベイク済み画像を焼く(媒体, 透過率表, 解像度)?,
+            テクセル一覧: try_多重散乱のベイク済み画像を焼く(媒体, 透過率表, 解像度)?,
         })
     }
 

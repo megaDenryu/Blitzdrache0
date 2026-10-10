@@ -79,7 +79,7 @@ impl 布素材 {
         let 粒子数usize = usize::try_from(粒子数).unwrap_or_else(|_| panic!("粒子数がusizeに収まらない"));
         check長さ("粒子バイト列", 材料.粒子バイト列.len(), 粒子数usize * particle_check::粒子1件のバイト数)?;
         particle_check::check逆質量(&材料.粒子バイト列)?;
-        let 拘束の数 = coloring::拘束の数を読む(&材料.拘束の引数バイト列)?;
+        let 拘束の数 = coloring::try_拘束の数を読む(&材料.拘束の引数バイト列)?;
         let 目標拘束の数 = target_check::check目標拘束の内容(&材料.目標拘束の引数バイト列, &材料.目標位置の初期バイト列, 粒子数)?;
         let 曲げ拘束の数 = bending_check::check曲げ拘束の内容(&材料.曲げ拘束の引数バイト列, 粒子数, &材料.曲げの色の区間一覧)?;
         check長さ(

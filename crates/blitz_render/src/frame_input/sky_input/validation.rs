@@ -23,7 +23,7 @@ pub(super) fn check空入力の材料(材料: &空入力の材料) -> Result<(),
 }
 
 /// 太陽方向を単位ベクトルへ直す。長さ0の向きは太陽の位置を表せないため型付きエラーにする。
-pub(super) fn 太陽方向を単位化する(方向: [f32; 3]) -> Result<[f32; 3], 空入力の生成Error> {
+pub(super) fn try_太陽方向を単位化する(方向: [f32; 3]) -> Result<[f32; 3], 空入力の生成Error> {
     let 長さ二乗: f32 = 方向.iter().map(|値| 値 * 値).sum();
     if !長さ二乗.is_finite() || 長さ二乗 <= f32::EPSILON {
         return Err(空入力の生成Error::太陽方向がゼロ長);

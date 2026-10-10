@@ -21,7 +21,7 @@ pub(super) fn 素材を作る(粒子数: u32) -> Result<粒子素材, 起動Erro
     }
     let mut バイト列 = 入力.clone();
     バイト列.extend_from_slice(&入力);
-    粒子素材::個別件数で生成する(バイト列, 粒子数 * 2, 更新スレッド数, 粒子数).map_err(Into::into)
+    粒子素材::try_個別件数で生成する(バイト列, 粒子数 * 2, 更新スレッド数, 粒子数).map_err(Into::into)
 }
 
 fn 一辺粒子数を得る(粒子数: u32) -> u32 {

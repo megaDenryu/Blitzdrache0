@@ -17,7 +17,7 @@ use crate::vulkan::sync::フレームスロット添字;
 
 impl レンダラー {
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(super) fn 大気媒体を書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーError> {
+    pub(super) fn try_大気媒体を書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーError> {
         match (self.描画段階資源.大気のベイク済み画像を作るか(), &入力.大気) {
             (true, Some(大気)) => self.描画段階資源.大気媒体を書き込む(self.環境.device(), フレーム添字, 大気.媒体()),
             (false, None) => Ok(()),

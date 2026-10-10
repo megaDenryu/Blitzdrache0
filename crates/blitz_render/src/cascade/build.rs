@@ -13,7 +13,7 @@ use super::texel_density::影の解像度密度;
 use super::{bounding, ortho, snap, split, 距離区分数};
 use crate::lighting_input::{ライティング入力Error, 影入力, 方向光入力};
 
-pub(crate) fn 多段を組み立てる(
+pub(crate) fn try_多段を組み立てる(
     方向光: 方向光入力,
     格子の基準点: 大域ワールド位置,
     カメラ大域原点: 大域ワールド位置,
@@ -47,7 +47,7 @@ pub(crate) fn 多段を組み立てる(
         ));
         let 寄せた中心 = snap::光空間の格子へ寄せる(中心, 格子の基準点, 方向光.方向(), 刻み);
         let 奥行き半幅 = メートル::new(球.半径);
-        距離区分一覧.push(ortho::正射影を作る(寄せた中心, 半幅, 半幅, 奥行き半幅, 設定.キャスター余白())?);
+        距離区分一覧.push(ortho::try_正射影を作る(寄せた中心, 半幅, 半幅, 奥行き半幅, 設定.キャスター余白())?);
     }
 
     Ok(多段 {

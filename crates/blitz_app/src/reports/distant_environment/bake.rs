@@ -6,7 +6,7 @@
 
 use blitz_math::メートル;
 use blitz_render::atmosphere::{スカイビュー観測条件, 単位方向, 大気のベイク済み画像の解像度, 大気散乱媒体, 天空放射輝度の尺度, 空中遠近観測条件, 視錐台の向き, 遠方環境の解像度};
-use blitz_render::distant_environment::probe::{遠方環境の焼き上げ条件, 遠方環境の読み戻し, 遠方環境をgpuで焼いて読み戻す};
+use blitz_render::distant_environment::probe::{遠方環境の焼き上げ条件, 遠方環境の読み戻し, try_遠方環境をgpuで焼いて読み戻す};
 
 use super::report_error::遠方環境の報告Error;
 
@@ -15,7 +15,7 @@ pub(super) fn 焼く(
 ) -> Result<遠方環境の読み戻し, 遠方環境の報告Error> {
     let シェーダー = blitz_display::埋め込みシェーダーの組み立ての定義::try_埋め込み大気のベイク済み画像シェーダーを生成する()?;
     let 遠方環境のシェーダー = blitz_display::埋め込みシェーダーの組み立ての定義::try_埋め込み遠方環境シェーダーを生成する()?;
-    Ok(遠方環境をgpuで焼いて読み戻す(遠方環境の焼き上げ条件 {
+    Ok(try_遠方環境をgpuで焼いて読み戻す(遠方環境の焼き上げ条件 {
         媒体,
         大気の解像度,
         スカイビュー条件: 観測条件,

@@ -23,8 +23,8 @@ fn 散乱媒体() -> 大気散乱媒体 {
     let [赤, 緑, 青] = super::レイリー散乱係数;
     大気散乱媒体::try_new(
         地球標準の媒体(),
-        消散係数RGB::毎メートルから(赤, 緑, 青).unwrap(),
-        消散係数RGB::毎メートルから(super::ミー散乱係数, super::ミー散乱係数, super::ミー散乱係数).unwrap(),
+        消散係数RGB::try_毎メートルから(赤, 緑, 青).unwrap(),
+        消散係数RGB::try_毎メートルから(super::ミー散乱係数, super::ミー散乱係数, super::ミー散乱係数).unwrap(),
         位相非対称係数::try_new(super::位相非対称係数).unwrap(),
         地表反射率RGB::try_new(0.1, 0.1, 0.1).unwrap(),
     )

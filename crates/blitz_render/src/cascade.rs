@@ -44,4 +44,4 @@ pub use settings::多段設定;
 pub use texel_density::影の解像度密度;
 pub use 距離区分の分け方の定義::距離区分の分け方;
 
-pub(crate) use build::多段を組み立てる;
+pub(crate) use build::try_多段を組み立てる;

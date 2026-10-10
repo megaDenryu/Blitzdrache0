@@ -12,7 +12,7 @@ mod shadow_assignment;
 
 use super::{ライティング入力Error, 点光源入力};
 use crate::point_light_shadow::{影資源添字, 投影の契約};
-use shadow_assignment::{宣言の順に影の資源を割り当てる, 影を落とす灯の割り当て};
+use shadow_assignment::{try_宣言の順に影の資源を割り当てる, 影を落とす灯の割り当て};
 
 #[cfg(test)]
 mod declaration_fixture;
@@ -55,7 +55,7 @@ impl 局所光源列 {
                 件数: 点光源一覧.len(), 上限: Self::上限件数
             });
         }
-        let 割り当て一覧 = 宣言の順に影の資源を割り当てる(点光源一覧)?;
+        let 割り当て一覧 = try_宣言の順に影の資源を割り当てる(点光源一覧)?;
         let mut 枠 = [None; 局所光源の上限件数];
         for (添字, (点光源, 割り当て)) in 点光源一覧.iter().zip(割り当て一覧).enumerate() {
             枠[添字] = Some(宣言された局所光 {

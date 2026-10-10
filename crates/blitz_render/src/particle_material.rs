@@ -25,10 +25,10 @@ pub struct 粒子素材 {
 
 impl 粒子素材 {
     pub fn try_new(初期バイト列: Vec<u8>, 要素数: u32) -> Result<Self, 粒子素材の生成Error> {
-        Self::個別件数で生成する(初期バイト列, 要素数, 要素数, 要素数)
+        Self::try_個別件数で生成する(初期バイト列, 要素数, 要素数, 要素数)
     }
 
-    pub fn 個別件数で生成する(初期バイト列: Vec<u8>, バッファ要素数: u32, 更新スレッド数: u32, 描画要素数: u32) -> Result<Self, 粒子素材の生成Error> {
+    pub fn try_個別件数で生成する(初期バイト列: Vec<u8>, バッファ要素数: u32, 更新スレッド数: u32, 描画要素数: u32) -> Result<Self, 粒子素材の生成Error> {
         if バッファ要素数 == 0 || 更新スレッド数 == 0 || 描画要素数 == 0 {
             return Err(粒子素材の生成Error::要素なし);
         }
@@ -68,6 +68,6 @@ mod tests {
         assert!(matches!(粒子素材::try_new(vec![0; 32], 64), Err(粒子素材の生成Error::バイト長不一致 { .. })));
         assert!(matches!(粒子素材::try_new(vec![0; 32], 1), Err(粒子素材の生成Error::計算の班幅不一致(1))));
         assert!(matches!(粒子素材::try_new(Vec::new(), 0), Err(粒子素材の生成Error::要素なし)));
-        assert!(粒子素材::個別件数で生成する(vec![0; 4096], 128, 64, 64).is_ok());
+        assert!(粒子素材::try_個別件数で生成する(vec![0; 4096], 128, 64, 64).is_ok());
     }
 }

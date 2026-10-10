@@ -9,14 +9,14 @@
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
 //! `SkyViewLutCS`と`RaymarchScattering`。
 
-use crate::atmosphere::integration::skyview_march::視線を積分する;
+use crate::atmosphere::integration::skyview_march::try_視線を積分する;
 use crate::atmosphere::integration::skyview_step::視線の幾何;
-use crate::atmosphere::mapping::skyview_mapping::calcスカイビューのベイク済み画像の視線;
+use crate::atmosphere::mapping::skyview_mapping::try_calcスカイビューのベイク済み画像の視線;
 use crate::atmosphere::mapping::unit_texel::端から端への単位位置;
 use crate::atmosphere::table::multiscatter_table::多重散乱表;
 use crate::atmosphere::{スカイビュー放射輝度RGB, スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
-pub fn スカイビューのベイク済み画像のテクセル値(
+pub fn try_スカイビューのベイク済み画像のテクセル値(
     媒体: &大気散乱媒体,
     透過率表: &透過率表,
     多重散乱表: &多重散乱表,
@@ -28,16 +28,16 @@ pub fn スカイビューのベイク済み画像のテクセル値(
     let 横位置 = f64::from(端から端への単位位置(横, 解像度.スカイビューの幅()));
     let 縦位置 = f64::from(端から端への単位位置(縦, 解像度.スカイビューの高さ()));
     let 観測半径 = f64::from(条件.観測半径(媒体.消散()).値());
-    let 視線 = calcスカイビューのベイク済み画像の視線(媒体.消散(), 観測半径, 横位置, 縦位置)?;
+    let 視線 = try_calcスカイビューのベイク済み画像の視線(媒体.消散(), 観測半径, 横位置, 縦位置)?;
     let 幾何 = 幾何を組む(観測半径, f64::from(条件.太陽天頂余弦().値()), &視線);
-    let 放射輝度 = 視線を積分する(媒体, 透過率表, 多重散乱表, &幾何)?;
+    let 放射輝度 = try_視線を積分する(媒体, 透過率表, 多重散乱表, &幾何)?;
     let 狭めた = 放射輝度.map(crate::atmosphere::narrowing::実数へ狭める);
     スカイビュー放射輝度RGB::try_new(狭めた[0], 狭めた[1], 狭めた[2])
 }
 
 /// ベイク済み画像全体を走査して各テクセルの放射輝度を求める。GPUが焼いた結果と突き合わせる期待値がこれである。
 /// テクセルの並びは横方向が先で、GPUの画像を行優先で読み戻した並びと一致する。
-pub fn スカイビューのベイク済み画像を焼く(
+pub fn try_スカイビューのベイク済み画像を焼く(
     媒体: &大気散乱媒体,
     透過率表: &透過率表,
     多重散乱表: &多重散乱表,
@@ -47,7 +47,7 @@ pub fn スカイビューのベイク済み画像を焼く(
     let mut 一覧 = Vec::with_capacity(解像度.スカイビューのテクセル数());
     for 縦 in 0..解像度.スカイビューの高さ() {
         for 横 in 0..解像度.スカイビューの幅() {
-            一覧.push(スカイビューのベイク済み画像のテクセル値(媒体, 透過率表, 多重散乱表, 解像度, 条件, 横, 縦)?);
+            一覧.push(try_スカイビューのベイク済み画像のテクセル値(媒体, 透過率表, 多重散乱表, 解像度, 条件, 横, 縦)?);
         }
     }
     Ok(一覧)
