@@ -3,7 +3,7 @@
 //!
 //! アプリそのものを組まないのは、アプリの生成がチャンク目録の読込とシェーダーの監視を伴い、GPUの無い試験で組めないためである。
 //! 本番の1描画で、ここに無いのは可視個体の選別と見え方の外の欄の組み立てであり、どちらも見え方の欄を変えない。
-//! 注意: 本番の1描画の順は`crates/blitz_app/src/app/frame.rs`の`描画機会を通す`と`crates/blitz_app/src/app/draw_dispatch.rs`の`描画まで進める`が持つ。その順を変えたら、ここも同じ順へ直す。
+//! 注意: 本番の1描画の順は`crates/blitz_app/src/app/frame.rs`の`try_描画機会を通す`と`crates/blitz_app/src/app/draw_dispatch.rs`の`try_描画まで進める`が持つ。その順を変えたら、ここも同じ順へ直す。
 
 use blitz_engine::カメラ;
 use blitz_math::秒;

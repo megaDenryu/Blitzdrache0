@@ -37,7 +37,7 @@ pub(super) fn try_shadow_resolution引数を処理する(引数: &mut Iter<Strin
     影の一辺解像度::try_new(テクセル数).map_err(|誤り| 起動引数の解析Error::影の一辺解像度不正(format!("{値}: {誤り}")))
 }
 
-/// `--max-shadow-distance <メートル>`の値を読む。正の有限であることは多段設定の`最大影距離を差し替える`が不変条件として持つが、
+/// `--max-shadow-distance <メートル>`の値を読む。正の有限であることは多段設定の`try_with最大影距離`が不変条件として持つが、
 /// 起動指定は外から来る値であるため、境界であるここで拒んで型付きエラーにする(中で拒むと回復可能な入力の誤りが停止になる)。
 pub(super) fn try_max_shadow_distance引数を処理する(引数: &mut Iter<String>) -> Result<メートル, 起動引数の解析Error> {
     let 値 = try_次の値を読む(引数, "--max-shadow-distance", 起動引数の解析Error::最大影距離不正)?;

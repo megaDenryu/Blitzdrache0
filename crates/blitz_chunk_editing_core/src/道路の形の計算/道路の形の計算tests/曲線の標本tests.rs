@@ -1,4 +1,4 @@
-//! 道路の曲線を弧長で等しく区切った標本が、ブラウザ版の `道路スプライン.ts` の `標本点列を計算する`(three.js の向心 Catmull-Rom と `getSpacedPoints`)と同じになることを確かめる。
+//! 道路の曲線を弧長で等しく区切った標本が、ブラウザ版の `道路スプライン.ts` の `calc標本点列`(three.js の向心 Catmull-Rom と `getSpacedPoints`)と同じになることを確かめる。
 //! 4つの制御点の道(高さが上下する)と、端の外側の補いが three.js の一時変数の上書きを写す2つの制御点の道の2つを見る。
 #![allow(clippy::unwrap_used)]
 
