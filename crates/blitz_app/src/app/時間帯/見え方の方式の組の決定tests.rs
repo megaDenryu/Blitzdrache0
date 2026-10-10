@@ -16,12 +16,12 @@ use blitz_engine::sky::{世界の空の宣言, 放射輝度色};
 use blitz_engine::自動露出::露出方式;
 
 use super::見え方の方式の組の決定;
-use super::試験の起動設定の作成::起動引数から起動設定を作る;
+use crate::cli::起動設定;
 use crate::error::起動Error;
 use blitz_appearance::見え方の方式の組;
 
 pub(super) fn calc見え方(引数: &[&str]) -> Result<見え方の方式の組, 起動Error> {
-    見え方の方式の組の決定::try_calc見え方の方式の組(&起動引数から起動設定を作る(引数))
+    見え方の方式の組の決定::try_calc見え方の方式の組(&起動設定::from試験の起動引数(引数))
 }
 
 fn 世界の見え方(シーン名: &str) -> 見え方の方式の組 {

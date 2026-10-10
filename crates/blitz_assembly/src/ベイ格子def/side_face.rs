@@ -11,8 +11,6 @@ use std::fmt;
 
 use crate::joint::接合点名;
 
-use super::接合点の名前の表記::接合点名を作る;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum 升目の側面 {
     正面,
@@ -50,7 +48,7 @@ impl 升目の側面 {
     }
 
     pub(super) fn 壁のはめ口の接合点名(self) -> 接合点名 {
-        接合点名を作る(match self {
+        接合点名::from骨格方式の定数の文字列(match self {
             Self::正面 => "正面のはめ口",
             Self::背面 => "背面のはめ口",
             Self::左面 => "左面のはめ口",
@@ -59,7 +57,7 @@ impl 升目の側面 {
     }
 
     pub(super) fn ベイの継ぎ口の接合点名(self) -> 接合点名 {
-        接合点名を作る(match self {
+        接合点名::from骨格方式の定数の文字列(match self {
             Self::正面 => "正面の継ぎ口",
             Self::背面 => "背面の継ぎ口",
             Self::左面 => "左面の継ぎ口",

@@ -16,19 +16,21 @@ const 選ぶ順の引数一覧: [&str; 5] = ["--report-sky-state", "--report-atm
 
 /// 一覧の先頭から順に、その引数が並びのどこかに在るかを見る。最初に見つかった引数の要求を返す。
 pub(super) fn 報告だけの要求を見分ける(引数一覧: &[String]) -> Option<起動要求> {
-    選ぶ順の引数一覧.iter().find(|引数名| 引数一覧.iter().any(|引数値| 引数値 == *引数名)).and_then(|引数名| 引数から要求を作る(引数名))
+    選ぶ順の引数一覧.iter().find(|引数名| 引数一覧.iter().any(|引数値| 引数値 == *引数名)).and_then(|引数名| 起動要求::from報告だけを求める引数(引数名))
 }
 
 /// 引数1つが表す報告だけの要求。
 ///
 /// ワイルドカードの選択肢を持つのは、引数の語がプロセス境界の外から来る値であり、網羅を型で保証できないためである。
-fn 引数から要求を作る(引数値: &str) -> Option<起動要求> {
-    match 引数値 {
-        "--report-sky-state" => Some(起動要求::天空状態報告),
-        "--report-atmosphere-lut" => Some(起動要求::大気のベイク済み画像報告),
-        "--report-distant-environment" => Some(起動要求::遠方環境報告),
-        "--report-derived-environment" => Some(起動要求::派生表現報告),
-        "--report-sun-zenith-crossings" => Some(起動要求::太陽天頂区間の跨ぎ報告),
-        _ => None,
+impl 起動要求 {
+    fn from報告だけを求める引数(引数値: &str) -> Option<Self> {
+        match 引数値 {
+            "--report-sky-state" => Some(Self::天空状態報告),
+            "--report-atmosphere-lut" => Some(Self::大気のベイク済み画像報告),
+            "--report-distant-environment" => Some(Self::遠方環境報告),
+            "--report-derived-environment" => Some(Self::派生表現報告),
+            "--report-sun-zenith-crossings" => Some(Self::太陽天頂区間の跨ぎ報告),
+            _ => None,
+        }
     }
 }

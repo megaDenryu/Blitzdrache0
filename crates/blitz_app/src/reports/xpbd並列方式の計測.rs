@@ -43,7 +43,7 @@ pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計
 
 fn try_報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動Error> {
     let シェーダー = crate::埋め込みのxpbdシェーダー::try_埋め込みxpbdシェーダーを生成する()?;
-    let 題材 = 計測の題材def::try_題材を作る(指定)?;
+    let 題材 = 計測の題材def::計測の題材::try_from計測の指定(指定)?;
     let 刻み幅 = 加速度の予定::try_刻み幅()?;
     let 条件 = XPBD計測の条件 {
         方式: 指定.方式,

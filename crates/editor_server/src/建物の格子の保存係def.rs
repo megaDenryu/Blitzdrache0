@@ -53,12 +53,12 @@ impl 建物の格子の保存係 {
 
     /// 保存済みの建物を識別子の昇順で並べる。台帳は起動時と保存時にだけ更新されるため、置き場を読み直さない。
     pub fn 一覧を並べる(&self) -> Vec<建物の格子の一覧項目> {
-        self.組み立て係.格子の台帳().昇順に数え上げる().map(to一覧項目).collect()
+        self.組み立て係.格子の台帳().昇順に数え上げる().map(建物の格子の一覧項目::from格子由来の建物定義).collect()
     }
 
     /// 名指した建物の格子をファイルから読む。まだ保存されていない建物は「無し」で答える。
     pub fn try_格子を読む(&self, 識別子: &建物定義ID) -> Result<Option<serde_json::Value>, 建物の格子の保存Error> {
-        let 識別子 = try_toソースの識別子(識別子)?;
+        let 識別子 = 識別子.try_toソースの識別子()?;
         let ファイル = self.置き場.try_建物定義の格子ファイル(&識別子)?;
         if !ファイル.在るか() {
             return Ok(None);
@@ -80,11 +80,13 @@ impl 建物の格子の保存係 {
     }
 }
 
-fn to一覧項目(定義: &blitz_asset_compiler::格子由来の建物定義) -> 建物の格子の一覧項目 {
-    建物の格子の一覧項目 {
-        識別子: 建物定義ID::try_new(定義.識別子().文字列()).unwrap_or_else(|_| 識別子が空の不変条件違反でパニックする()),
-        表示名: 定義.表示名().to_string(),
-        升目の数: u32::try_from(定義.格子().升目の数()).unwrap_or(u32::MAX),
+impl 建物の格子の一覧項目 {
+    fn from格子由来の建物定義(定義: &blitz_asset_compiler::格子由来の建物定義) -> Self {
+        Self {
+            識別子: 建物定義ID::try_new(定義.識別子().文字列()).unwrap_or_else(|_| 識別子が空の不変条件違反でパニックする()),
+            表示名: 定義.表示名().to_string(),
+            升目の数: u32::try_from(定義.格子().升目の数()).unwrap_or(u32::MAX),
+        }
     }
 }
 
@@ -92,6 +94,8 @@ fn 識別子が空の不変条件違反でパニックする() -> 建物定義ID
     panic!("台帳に載った建物定義の識別子が空である。生成の検査を通った値だけが台帳に入るという不変条件に違反した")
 }
 
-fn try_toソースの識別子(識別子: &建物定義ID) -> Result<blitz_asset_compiler::建物定義ID, 建物の格子の保存Error> {
-    blitz_asset_compiler::建物定義ID::try_new(識別子.文字列()).map_err(建物の格子の保存Error::ソースの形へ写せない)
+impl 建物定義ID {
+    fn try_toソースの識別子(&self) -> Result<blitz_asset_compiler::建物定義ID, 建物の格子の保存Error> {
+        blitz_asset_compiler::建物定義ID::try_new(self.文字列()).map_err(建物の格子の保存Error::ソースの形へ写せない)
+    }
 }

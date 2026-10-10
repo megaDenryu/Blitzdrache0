@@ -22,7 +22,7 @@
 
 mod exploration;
 
-pub use exploration::{try_領域から状態遷移モデルを組む, 探索が組んだ状態遷移モデルと網羅性, 探索の上限, 状態遷移失敗結果の元の状態の確認Error};
+pub use exploration::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 状態遷移失敗結果の元の状態の確認Error};
 
 use std::hash::Hash;
 

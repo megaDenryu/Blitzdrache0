@@ -21,6 +21,5 @@ mod チャンク一辺の長さ;
 
 pub use error::高さの切り出しError;
 
-pub(crate) use specification::try_高さ格子諸元を区画割りから組む;
 pub(crate) use チャンクの高さの標本::高さ関数材料;
 pub(crate) use チャンクの高さ編集::try_マザーからチャンクの高さ編集を切り出す;
