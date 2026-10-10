@@ -13,7 +13,7 @@ use crate::cli::読み戻し検収起動設定;
 use crate::error::起動Error;
 use blitz_render::描画結果;
 
-pub(super) fn try_明るさ圧縮前画像を読み戻して書き出す(
+pub(in crate::app) fn try_明るさ圧縮前画像を読み戻して書き出す(
     レンダラー: &mut レンダラー,
     描画入力: blitz_render::フレーム描画入力<'_>,
     ダンプ先: &フレームダンプの書き出し先,

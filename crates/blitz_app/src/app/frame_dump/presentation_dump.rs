@@ -10,7 +10,7 @@ use super::{try_ファイルへ書く, try_寸法を書く};
 use crate::cli::フレームダンプの書き出し先;
 use crate::error::起動Error;
 
-pub(super) fn try_提示画像を読み戻して書き出す(
+pub(in crate::app) fn try_提示画像を読み戻して書き出す(
     レンダラー: &mut レンダラー, 描画入力: blitz_render::フレーム描画入力<'_>, ダンプ先: &フレームダンプの書き出し先
 ) -> Result<読み戻し画像, 起動Error> {
     match レンダラー.try_一フレーム描画して読み戻す(描画入力)? {

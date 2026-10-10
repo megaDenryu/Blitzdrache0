@@ -24,7 +24,7 @@ impl アプリ {
         let 報告要求 = super::report_requests::報告要求::from起動設定(&起動設定);
         let 検収の観測 = super::verification_observation::検収の観測::from起動設定(&起動設定);
         // 読み戻し検収とフレームダンプ先は起動設定から動かす。これより後で起動設定を丸ごと借りる工程は無い。
-        let 検収の起動設定 = super::verification_launch_settings::検収の起動設定::new(起動設定.読み戻し検収, 起動設定.フレームダンプ先, 報告要求);
+        let 検収の起動設定 = super::verification_launch_settings::検収の起動設定::new(起動設定.読み戻し検収, 起動設定.フレームダンプ先, 報告要求, レンダラーの生成条件.局所可視性の描画設定().補正の設定);
         Ok(Self {
             据え付け: None,
             起動モード: 起動設定.モード,
