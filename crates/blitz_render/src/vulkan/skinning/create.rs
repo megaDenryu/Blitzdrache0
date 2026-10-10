@@ -21,7 +21,7 @@ impl スキニングの資源 {
         let 頂点数 = u32::try_from(頂点一覧.len()).unwrap_or_else(|_| panic!("頂点数がu32に収まらない: {}", 頂点一覧.len()));
 
         let バッファ = buffers::スキニングバッファ::try_new(転送係, 頂点一覧, 素材)?;
-        let ディスクリプタ = match descriptor::try_スキニングディスクリプタを確保する(device, &バッファ) {
+        let ディスクリプタ = match descriptor::スキニングディスクリプタ::try_new(device, &バッファ) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {
                 バッファ.破棄する(device);
