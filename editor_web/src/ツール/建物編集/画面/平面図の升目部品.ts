@@ -1,6 +1,6 @@
 import { div, span, DivC, LV2HtmlComponentBase } from 'sengen-ui'
 import type { はめ口の値, 升目の宣言, 升目の座標 } from '../../../生成/編集資源契約.ts'
-import { 側面のはめ口を読む, 全側面, type 升目の側面, type 升目を置けない理由 } from '../編集モデル/index.ts'
+import { 側面のはめ口を読む, 全側面, type 升目の側面, type 升目の配置Error } from '../編集モデル/index.ts'
 import { 升目中央, 升目枠, 右面ボタン, 左面ボタン, 正面ボタン, 背面ボタン, 面ボタン } from './スタイル.css.ts'
 
 // 平面図の触りの割り当て。楽曲の打ち込みと揃えて、左が置く・右が消すである。
@@ -18,7 +18,7 @@ export interface I升目の見取り {
     readonly 宣言: 升目の宣言 | undefined
     readonly 根か: boolean
     readonly 選ばれているか: boolean
-    readonly 升目を置けない理由: 升目を置けない理由 | undefined
+    readonly 升目を置けない理由: 升目の配置Error | undefined
     readonly 隣に升目があるか: (側面: 升目の側面) => boolean
 }
 

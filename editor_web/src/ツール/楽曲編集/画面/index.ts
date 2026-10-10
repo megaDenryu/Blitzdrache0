@@ -9,7 +9,7 @@ export { 楽曲名の欄, type I楽曲名の欄配線 } from './楽曲名の欄.
 export { 楽曲編集画面 } from './楽曲編集画面.ts'
 export { type I楽曲発音配線 } from './発音配線.ts'
 export { type 打ち込みドラッグ見込み, type 升目の当たりの記録 } from './打ち込み見込み.ts'
-export { calc見込みを反映したセル as 見込みを反映したセルを計算する } from './見込みセル計算.ts'
+export { calc見込みを反映したセル as calc見込みを反映したセル } from './見込みセル計算.ts'
 export { ドラッグ見込みを導出する } from './ドラッグ見込み導出.ts'
 export { 確定コマンドを生成する } from './打ち込み確定コマンド生成.ts'
 export * from './パネル/index.ts'

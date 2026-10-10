@@ -7,7 +7,7 @@ import { 楽曲履歴適用サービス } from './操作コマンド/楽曲履�
 import { 楽曲名の変更の反映 } from './楽曲名の変更の反映.ts'
 import { 楽曲編集UI状態 } from './楽曲編集UI状態.ts'
 import { 升目の発音, 演奏サービス, 楽曲インスペクターパネル, 楽曲編集画面 } from './画面/index.ts'
-import { 楽曲編集状態, 初期楽曲を生成する, 開いた楽曲の演奏の範囲を決める } from './編集モデル/index.ts'
+import { 楽曲編集状態, 初期楽曲を生成する, calc開いた楽曲の演奏の範囲 } from './編集モデル/index.ts'
 import { 楽曲編集イベントを配線する } from './楽曲編集配線.ts'
 import { 楽曲編集の表示の同期, type I楽曲の表示名の届け先 } from './表示の同期.ts'
 
@@ -80,7 +80,7 @@ export class 楽曲編集ツール extends LV2HtmlComponentBase {
             const 結果 = await this.接続.楽曲を読む(楽曲ID)
             if (結果.種別 === '成功') {
                 this.状態.状態を上書きする(結果.値)
-                this.演奏.演奏の範囲を変える(開いた楽曲の演奏の範囲を決める(結果.値))
+                this.演奏.演奏の範囲を変える(calc開いた楽曲の演奏の範囲(結果.値))
                 this.画面.楽曲名.永続化.状態文言を更新する('読込完了(起動時)', false)
             } else if (結果.種別 === '無し') {
                 this.画面.楽曲名.永続化.状態文言を更新する('未保存: 初期楽曲を表示中', false)

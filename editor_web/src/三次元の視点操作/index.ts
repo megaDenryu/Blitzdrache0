@@ -1,5 +1,5 @@
-export { ポインタ操作の割り当てを判定する as ポインタ操作の割り当てを決める } from './ポインタ操作割り当て.ts'
-export type { ポインタ操作Kind as ポインタ操作種別 } from './ポインタ操作割り当て.ts'
+export { ポインタ操作の割り当てを判定する as ポインタ操作の割り当てを判定する } from './ポインタ操作割り当て.ts'
+export type { ポインタ操作Kind as ポインタ操作Kind } from './ポインタ操作割り当て.ts'
 export { ポインタ押下状態 } from './ポインタ押下状態.ts'
 export type { ポインタの移動量 } from './ポインタ押下状態.ts'
 export { カメラ操作適用器 } from './カメラ操作適用器.ts'

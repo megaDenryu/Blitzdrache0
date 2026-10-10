@@ -1,6 +1,6 @@
 import { 秒, type I音声の作業場 } from 'SengenAudio'
 import type { 打楽器Kind, 楽器 } from '../../../../生成/編集資源契約.ts'
-import { 楽器の音色を求める } from '../../編集モデル/index.ts'
+import { find楽器の音色 } from '../../編集モデル/index.ts'
 import { 打楽器の打撃の長さ, 打楽器の音源を組み立てる } from './打楽器の音源を組み立てる.ts'
 import { 音高の音源を組み立てる } from './音高の音源を組み立てる.ts'
 import type { 打楽器を鳴らす音源, 音高を鳴らす音源 } from './音源の口.ts'
@@ -22,7 +22,7 @@ export class 楽器の音源棚 {
     public 音高の音源を貸す(対象の楽器: 楽器): 音高を鳴らす音源 {
         const 手持ち = this._音高の音源.get(対象の楽器)
         if (手持ち !== undefined) return 手持ち
-        const 音色 = 楽器の音色を求める(対象の楽器)
+        const 音色 = find楽器の音色(対象の楽器)
         if (音色.種類 !== '音高を鳴らす') {
             throw new Error(`打楽器の楽器へ音高を鳴らさせようとしています: ${対象の楽器}`)
         }
@@ -35,7 +35,7 @@ export class 楽器の音源棚 {
         const 棚の見出し = `${対象の楽器}/${打楽器}`
         const 手持ち = this._打楽器の打撃.get(棚の見出し)
         if (手持ち !== undefined) return 手持ち
-        const 音色 = 楽器の音色を求める(対象の楽器)
+        const 音色 = find楽器の音色(対象の楽器)
         if (音色.種類 !== '打楽器を鳴らす') {
             throw new Error(`音高の楽器へ打楽器を鳴らさせようとしています: ${対象の楽器}`)
         }

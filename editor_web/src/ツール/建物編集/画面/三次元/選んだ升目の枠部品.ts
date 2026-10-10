@@ -1,6 +1,6 @@
 import { BoxGeometry } from 'three'
 import { メッシュ部品, 基本マテリアルを作る } from 'SengenThree'
-import { ベイの奥行メートル, ベイの横幅メートル, 升目の原点を求める, 階の高さメートル } from '../../編集モデル/index.ts'
+import { ベイの奥行メートル, ベイの横幅メートル, calc升目の原点, 階の高さメートル } from '../../編集モデル/index.ts'
 import type { 升目の座標 } from '../../../../生成/編集資源契約.ts'
 
 // いま選んでいる升目を囲む線の枠。ベイ1つぶんの大きさで固定し、選ばれた升目の場所へ移して見せる。
@@ -29,7 +29,7 @@ export class 選んだ升目の枠部品 extends メッシュ部品 {
             this.実体.visible = false
             return
         }
-        const 原点 = 升目の原点を求める(座標)
+        const 原点 = calc升目の原点(座標)
         this.実体.position.set(原点.x, 原点.y + 階の高さメートル / 2, 原点.z)
         this.実体.visible = true
     }

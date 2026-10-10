@@ -1,7 +1,7 @@
 import { div, DivC, LV2HtmlComponentBase } from 'sengen-ui'
 import { type 和音 } from '../../../生成/編集資源契約.ts'
 import {
-    進行の帯の区切り一覧を計算する,
+    calc進行の帯の区切り一覧,
     和音の表示名を組み立てる,
 } from '../編集モデル/index.ts'
 import {
@@ -27,7 +27,7 @@ export class 進行の帯部品 extends LV2HtmlComponentBase {
 
     public 表示を更新する(和音一覧: readonly 和音[], パターンのステップ数: number): void {
         this._和音列コンテナ.clearChildren()
-        const 区切り一覧 = 進行の帯の区切り一覧を計算する(和音一覧, パターンのステップ数)
+        const 区切り一覧 = calc進行の帯の区切り一覧(和音一覧, パターンのステップ数)
 
         for (const 区切り of 区切り一覧) {
             const 表示名 = 和音の表示名を組み立てる(区切り.和音)

@@ -1,6 +1,6 @@
 import { div, DivC, LV2HtmlComponentBase } from 'sengen-ui'
 import type { 楽曲, パターン } from '../../../生成/編集資源契約.ts'
-import { トラックに適用される和音一覧を解決する, パターンのステップ数を求める } from '../編集モデル/index.ts'
+import { トラックに適用される和音一覧を解決する, calcパターンのステップ数 } from '../編集モデル/index.ts'
 import type { 打ち込みドラッグ見込み, 升目の当たりの記録 } from './打ち込み見込み.ts'
 import { トラックの並びの枠 } from './スタイル.css.ts'
 import { トラックブロック部品 } from './トラックブロック部品.ts'
@@ -39,7 +39,7 @@ export class トラック領域部品 extends LV2HtmlComponentBase {
             return
         }
 
-        const ステップ数 = パターンのステップ数を求める(パターン)
+        const ステップ数 = calcパターンのステップ数(パターン)
         this._選択中パターン名乗り = パターン.名乗り
         this.トラックブロック一覧を同期する(楽曲, ステップ数)
 

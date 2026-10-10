@@ -1,6 +1,6 @@
 import type { 楽曲 } from '../../生成/編集資源契約.ts'
 import type { 打ち込みドラッグ見込み } from './画面/打ち込み見込み.ts'
-import { 名乗りでパターンを探す, type カード位置, type 楽曲編集状態 } from './編集モデル/index.ts'
+import { find名乗りでパターン, type カード位置, type 楽曲編集状態 } from './編集モデル/index.ts'
 export type { 打ち込みドラッグ見込み } from './画面/打ち込み見込み.ts'
 
 // 楽曲エディターのUIセッション状態。進行の外モードやドラッグ中の見込み、
@@ -29,7 +29,7 @@ export class 楽曲編集UI状態 {
             this.選択中のカード = null
             return
         }
-        if (this.選択中のカード.小節の番号 >= 名乗りでパターンを探す(楽曲.パターン一覧, 節.パターンの名乗り).小節数) {
+        if (this.選択中のカード.小節の番号 >= find名乗りでパターン(楽曲.パターン一覧, 節.パターンの名乗り).小節数) {
             this.選択中のカード = null
         }
     }

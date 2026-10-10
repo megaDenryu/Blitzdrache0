@@ -3,9 +3,9 @@ import type { 升目の側面 } from './編集モデル/index.ts'
 import type { 触りの知らせの札 } from './画面/index.ts'
 import {
     升目への筆が断る理由,
-    升目への筆を適用する,
+    apply升目への筆,
     面への筆が断る理由,
-    面への筆を適用する,
+    apply面への筆,
     type 升目への筆,
     type 面への筆,
 } from './操作コマンド/index.ts'
@@ -26,7 +26,7 @@ export class 筆を当てる係 {
         const 断り = 升目への筆が断る理由(this._状態.履歴.モデル, 筆, 座標)
         this.断りを知らせる(筆, 断り)
         if (断り !== undefined) return false
-        if (!this._状態.履歴.操作を1つ積む(筆, (モデル) => 升目への筆を適用する(モデル, 筆, 座標))) {
+        if (!this._状態.履歴.操作を1つ積む(筆, (モデル) => apply升目への筆(モデル, 筆, 座標))) {
             return this.何も変わらなかったと知らせる(筆)
         }
         this._状態.升目を選ぶ(座標)
@@ -38,7 +38,7 @@ export class 筆を当てる係 {
         this.断りを知らせる(筆, 断り)
         if (断り !== undefined) return false
         const 段数 = this._状態.選んだ煙突の段数
-        if (!this._状態.履歴.操作を1つ積む(筆, (モデル) => 面への筆を適用する(モデル, 筆, 座標, 側面, 段数))) {
+        if (!this._状態.履歴.操作を1つ積む(筆, (モデル) => apply面への筆(モデル, 筆, 座標, 側面, 段数))) {
             return this.何も変わらなかったと知らせる(筆)
         }
         this._状態.升目を選ぶ(座標)

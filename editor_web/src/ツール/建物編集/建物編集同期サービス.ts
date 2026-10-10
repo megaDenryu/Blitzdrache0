@@ -2,7 +2,7 @@ import type { 配線ポート } from 'sengen-ui'
 import type { 建物の格子接続 } from '../../境界/通信/index.ts'
 import type { 升目の座標 } from '../../生成/編集資源契約.ts'
 import { 表示名の編集をまとめる係, type I表示名の編集の届け先 } from '../../文書の表示名の編集/index.ts'
-import { 側面から入口方向へ写す, type 升目の側面, type 煙突の段数 } from './編集モデル/index.ts'
+import { to入口方向, type 升目の側面, type 煙突の段数 } from './編集モデル/index.ts'
 import type { 建物編集画面 } from './画面/index.ts'
 import { 選んだ筆に対応する消しの筆, type 升目への筆, type 面への筆 } from './操作コマンド/index.ts'
 import type { 建物編集の状態 } from './建物編集の状態.ts'
@@ -76,7 +76,7 @@ export class 建物編集同期サービス implements I建物編集の触り, I
     }
 
     public 入口の向く面を選ぶ(側面: 升目の側面): void {
-        const 方向 = 側面から入口方向へ写す(側面)
+        const 方向 = to入口方向(側面)
         this._状態.履歴.操作を1つ積む('入口の向きを変える', (モデル) => モデル.名乗り.set入口の方向(方向))
         this.表示を作り直す()
     }

@@ -1,5 +1,5 @@
 import type { 編集対象の道路一覧, 道路点の在り処, 道路点の挿入先 } from './編集モデル/index.ts'
-import { 道路点の挿入先を求める } from './編集モデル/index.ts'
+import { calc道路点の挿入先 } from './編集モデル/index.ts'
 import type { 当たりの記録, 道路点マーカーの当たり, 路面の当たり } from './道路点編集の相手.ts'
 
 // レイキャストの当たりの一覧から、編集の相手になる道路点や道路を割り出す工程。
@@ -39,7 +39,7 @@ export function find路面への割り込み先(
         if (道路添字 === null) continue
         const 交差点 = 当たり.交差点
         const 制御点列 = 道路一覧.道路を取り出す(道路添字).制御点列
-        const 挿入先 = 道路点の挿入先を求める(制御点列, { x: 交差点.x, y: 交差点.y, z: 交差点.z })
+        const 挿入先 = calc道路点の挿入先(制御点列, { x: 交差点.x, y: 交差点.y, z: 交差点.z })
         return 挿入先 === null ? null : { 道路添字, 挿入先 }
     }
     return null
