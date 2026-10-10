@@ -25,7 +25,7 @@ use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn hdr輝度を実測する() -> ExitCode {
-    match 計測する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_計測する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] hdr-luminance成功: {要約}");
             ExitCode::SUCCESS
@@ -37,20 +37,20 @@ pub(crate) fn hdr輝度を実測する() -> ExitCode {
     }
 }
 
-fn 計測する(出力ルート: &検証の出力ルート) -> Result<String, 圧縮前の輝度分布の計測Error> {
+fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String, 圧縮前の輝度分布の計測Error> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(圧縮前の輝度分布の計測Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().明るさの圧縮前の輝度の検収();
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
 
     let mut 標本一覧 = Vec::with_capacity(代表時刻一覧.len());
     for 時刻 in &代表時刻一覧 {
         println!("[xtask] hdr-luminance描画: {}", 時刻.名前);
         let 画像 = 実行環境.try_圧縮前の画素で描いて読み戻す(検収の実行名::try_new(時刻.ファイル名)?, &run::時刻の起動指定を組み立てる(時刻.一日内秒))?;
-        let 統計 = statistics::集計する(&画像)?;
+        let 統計 = statistics::try_集計する(&画像)?;
         judgment::check値が有限であること(&統計, 時刻.名前)?;
         標本一覧.push((時刻.名前, 統計));
     }
-    record::生値を書く(出力先.生値(), &標本一覧)?;
+    record::try_生値を書く(出力先.生値(), &標本一覧)?;
     table::表示する(&標本一覧);
     Ok(要約を組む(&標本一覧, 出力先.このディレクトリ()))
 }

@@ -12,11 +12,11 @@ use crate::ファイルごとの内容ハッシュの表::ファイルごとの�
 
 impl 検収用のルート {
     /// 突き合わせに使う畳んだ値。生成台帳は取り除く。
-    pub(in crate::game_fox_tour::map_generation_check) fn 全ファイルを畳む(&self) -> Result<ファイルごとの内容ハッシュMap, 場所巡りの通しの検収Error> {
+    pub(in crate::game_fox_tour::map_generation_check) fn try_全ファイルを畳む(&self) -> Result<ファイルごとの内容ハッシュMap, 場所巡りの通しの検収Error> {
         Ok(ファイルごとの内容ハッシュMap::fromディレクトリの全ファイル(&self.0)?.生成台帳を除く())
     }
 
-    pub(in crate::game_fox_tour::map_generation_check) fn 場所巡りの生成物を畳む(&self) -> Result<ファイルごとの内容ハッシュMap, 場所巡りの通しの検収Error> {
+    pub(in crate::game_fox_tour::map_generation_check) fn try_場所巡りの生成物を畳む(&self) -> Result<ファイルごとの内容ハッシュMap, 場所巡りの通しの検収Error> {
         let ソースルート = self.ソースルートとして読む();
         let 世界 = 場所巡りの世界のソースディレクトリ::ソースルートの下を開く(&ソースルート);
         Ok(ファイルごとの内容ハッシュMap::fromディレクトリの全ファイル(世界.このディレクトリ())?.生成台帳を除く())

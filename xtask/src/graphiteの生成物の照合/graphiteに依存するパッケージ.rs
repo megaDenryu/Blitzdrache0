@@ -18,7 +18,7 @@ pub(super) struct Graphiteに依存するパッケージ {
 
 impl Graphiteに依存するパッケージ {
     /// クレートの置き場の直下を並べ、パッケージ宣言を読めて graphite へ依存するものを集める。宣言の無いディレクトリは飛ばす。
-    pub(super) fn クレートの置き場から集める(リポジトリ: &リポジトリの中のパス) -> Result<Vec<Self>, Graphiteの生成物の照合Error> {
+    pub(super) fn try_クレートの置き場から集める(リポジトリ: &リポジトリの中のパス) -> Result<Vec<Self>, Graphiteの生成物の照合Error> {
         let 置き場 = リポジトリ.クレートの置き場().このディレクトリ();
         let 項目一覧 = 置き場.try_中身を並べる().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった { パス: 置き場.to_string(), 誤り })?;
         let mut 一覧 = Vec::new();

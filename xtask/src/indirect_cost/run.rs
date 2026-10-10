@@ -34,7 +34,7 @@ pub(super) struct 実行の材料<'a> {
     pub(super) 実行番号: usize,
 }
 
-pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<終了時報告, 間接照明の費用計測Error> {
+pub(super) fn try_一回走らせる(材料: &実行の材料<'_>) -> Result<終了時報告, 間接照明の費用計測Error> {
     let 標準出力先 = 材料.出力先.実行のログのファイル(format!("run_{}_{}", 材料.実行番号, 材料.条件.実行名));
     println!("[xtask] indirect-cost実行{}: {}", 材料.実行番号, 材料.条件.呼び名);
     let 報告 = 材料.実行環境.try_報告を採る(材料.条件.実行名.clone(), &起動指定を組み立てる(材料))?;

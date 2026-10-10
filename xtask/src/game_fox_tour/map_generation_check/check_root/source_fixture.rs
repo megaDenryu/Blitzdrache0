@@ -8,7 +8,7 @@ use crate::game_fox_tour::error::場所巡りの通しの検収Error;
 
 impl 検収用のルート {
     /// リポジトリのソースルートの直下の項目のうち、生成する場所巡りの世界のディレクトリを除いたものを、入れ子のままこの置き場へ写す。
-    pub(in crate::game_fox_tour) fn 既存素材を複写する(&self) -> Result<(), 場所巡りの通しの検収Error> {
+    pub(in crate::game_fox_tour) fn try_既存素材を複写する(&self) -> Result<(), 場所巡りの通しの検収Error> {
         let 元 = crate::compile_assets::リポジトリのソースルート();
         let 除く世界 = 場所巡りの世界のソースディレクトリ::ソースルートの下を開く(&元).このディレクトリ().clone();
         let 写すか = |項目: &ディレクトリの中の項目| !matches!(項目, ディレクトリの中の項目::ディレクトリ(ディレクトリ) if ディレクトリ == &除く世界);

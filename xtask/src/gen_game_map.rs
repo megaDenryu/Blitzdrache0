@@ -19,7 +19,7 @@ use error::種の引数の解析Error;
 const 種の選択肢の文字列: &str = "--seed";
 
 pub fn クソゲー1本目の地図を生成する(引数一覧: &[String]) -> ExitCode {
-    let 種 = match 引数一覧から種を読む(引数一覧) {
+    let 種 = match try_引数一覧から種を読む(引数一覧) {
         Ok(種) => 種,
         Err(理由) => {
             eprintln!("[xtask] gen-game-map失敗: {理由}");
@@ -32,7 +32,7 @@ pub fn クソゲー1本目の地図を生成する(引数一覧: &[String]) -> E
 
 /// ソースアセットを種から書き出し、続けて実行時形式へ焼く。焼く工程は既存のコンパイル入口をそのまま呼ぶ。
 pub fn 種からマップを生成する(種: マップ生成の乱数の種) -> bool {
-    match source_write::既定のソースルートへ書き出す(種) {
+    match source_write::try_既定のソースルートへ書き出す(種) {
         Ok(_) => compile_assets::場所巡り世界を既定で生成する(),
         Err(理由) => {
             eprintln!("[xtask] {理由}");
@@ -41,7 +41,7 @@ pub fn 種からマップを生成する(種: マップ生成の乱数の種) ->
     }
 }
 
-fn 引数一覧から種を読む(引数一覧: &[String]) -> Result<マップ生成の乱数の種, 種の引数の解析Error> {
+fn try_引数一覧から種を読む(引数一覧: &[String]) -> Result<マップ生成の乱数の種, 種の引数の解析Error> {
     let [文字列, 値] = 引数一覧 else {
         return Err(種の引数の解析Error::引数が選択肢と値の2語でない);
     };

@@ -41,7 +41,7 @@ const 方位の違う夜の一日内秒: &str = "68277";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] indirect-probe成功: {要約}");
             ExitCode::SUCCESS
@@ -53,24 +53,24 @@ pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return Err(間接照明の探りの検収Error::検証用アセットを生成できなかった);
     }
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().遠方環境の派生表現の検収().このディレクトリ().clone())?;
 
-    let 拡散 = conditions::条件を判定する(&実行環境, "diffuse", "diffuse", 夜の一日内秒)?;
-    let 段別 = conditions::条件を判定する(&実行環境, "specular_level", "specular-level", 夜の一日内秒)?;
-    let 面別 = conditions::条件を判定する(&実行環境, "specular_face", "specular-face", 夜の一日内秒)?;
-    let 面別の別方位 = conditions::条件を判定する(&実行環境, "specular_face_azimuth", "specular-face", 方位の違う夜の一日内秒)?;
-    let 縦結合 = conditions::条件を判定する(&実行環境, "vertical", "vertical", 夜の一日内秒)?;
+    let 拡散 = conditions::try_条件を判定する(&実行環境, "diffuse", "diffuse", 夜の一日内秒)?;
+    let 段別 = conditions::try_条件を判定する(&実行環境, "specular_level", "specular-level", 夜の一日内秒)?;
+    let 面別 = conditions::try_条件を判定する(&実行環境, "specular_face", "specular-face", 夜の一日内秒)?;
+    let 面別の別方位 = conditions::try_条件を判定する(&実行環境, "specular_face_azimuth", "specular-face", 方位の違う夜の一日内秒)?;
+    let 縦結合 = conditions::try_条件を判定する(&実行環境, "vertical", "vertical", 夜の一日内秒)?;
 
     let 黒に落ちた金属 = judgment::check金属が黒に落ちること(&拡散.行一覧, &段別.行一覧)?;
     judgment::check段が整数であること(&段別.行一覧)?;
     let 面の最小余裕 = face_judgment::check面の余裕(&面別.行一覧)?.min(face_judgment::check面の余裕(&面別の別方位.行一覧)?);
     let 覆った面 = face_judgment::check立方体の6面を覆うこと(&[&面別.行一覧, &面別の別方位.行一覧])?;
 
-    let 帯 = conditions::破綻防止帯を測る(&実行環境, 昼の一日内秒)?;
+    let 帯 = conditions::try_破綻防止帯を測る(&実行環境, 昼の一日内秒)?;
     Ok(summary::要約を組む(&summary::要約の材料 {
         拡散: &拡散,
         段別: &段別,

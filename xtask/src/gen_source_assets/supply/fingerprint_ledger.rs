@@ -43,7 +43,7 @@ impl 生成の指紋の台帳 {
         &self.ファイル
     }
 
-    pub(super) fn 指紋を書き出す(&self, 指紋: 生成の指紋) -> Result<(), 生成物のソースアセットの取り揃えError> {
+    pub(super) fn try_指紋を書き出す(&self, 指紋: 生成の指紋) -> Result<(), 生成物のソースアセットの取り揃えError> {
         self.ファイル
             .try_一時ファイル経由で書き込む(本文を組み立てる(指紋).as_bytes())
             .map_err(|誤り| 生成物のソースアセットの取り揃えError::指紋の台帳を書けなかった {

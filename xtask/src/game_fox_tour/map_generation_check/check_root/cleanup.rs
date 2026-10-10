@@ -9,7 +9,7 @@ pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測�
     検収用のルート::実行時形式の一度目(生成検収の親ディレクトリ::大規模世界).ディレクトリ().clone()
 }
 
-pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測入力以外を掃除する() -> Result<(), 場所巡りの通しの検収Error> {
+pub(in crate::game_fox_tour::map_generation_check) fn try_大規模世界の計測入力以外を掃除する() -> Result<(), 場所巡りの通しの検収Error> {
     let 親 = 生成検収の親ディレクトリ::大規模世界;
     for ルート in [
         検収用のルート::ソースの一度目(親),
@@ -18,7 +18,7 @@ pub(in crate::game_fox_tour::map_generation_check) fn 大規模世界の計測�
         検収用のルート::増分のソース(親),
         検収用のルート::増分の実行時形式(親),
     ] {
-        ルート.掃除する()?;
+        ルート.try_掃除する()?;
     }
     Ok(())
 }

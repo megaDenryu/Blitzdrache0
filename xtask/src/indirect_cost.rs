@@ -35,7 +35,7 @@ use error::間接照明の費用計測Error;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn 間接照明費用を計測する(引数一覧: &[String]) -> ExitCode {
-    match 計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
+    match try_計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] indirect-cost成功: {要約}");
             ExitCode::SUCCESS
@@ -47,8 +47,8 @@ pub(crate) fn 間接照明費用を計測する(引数一覧: &[String]) -> Exit
     }
 }
 
-fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 間接照明の費用計測Error> {
-    let 指定 = plan::引数を読む(引数一覧)?;
+fn try_計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 間接照明の費用計測Error> {
+    let 指定 = plan::try_引数を読む(引数一覧)?;
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return Err(間接照明の費用計測Error::検証用アセットを生成できなかった);
     }
@@ -68,13 +68,13 @@ fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
             条件,
             実行番号,
         };
-        let 報告 = run::一回走らせる(&材料)?;
-        標本一覧.push(parse::標本を取り出す(&報告, 実行番号, 条件.呼び名)?);
+        let 報告 = run::try_一回走らせる(&材料)?;
+        標本一覧.push(parse::try_標本を取り出す(&報告, 実行番号, 条件.呼び名)?);
     }
     let 時計一覧: Vec<schedule::時計> = schedule::交互の並び.iter().map(|条件| 条件.時計).collect();
     judgment::check本数が計画どおりであること(&標本一覧, &時計一覧)?;
     judgment::check値が有限であること(&標本一覧)?;
-    record::生値を書く(出力先.生値(), &標本一覧, &由来)?;
+    record::try_生値を書く(出力先.生値(), &標本一覧, &由来)?;
     table::表示する(&標本一覧);
-    Ok(summary::要約を組む(&標本一覧, 出力先.このディレクトリ(), 指定.フレーム数, &由来)?)
+    Ok(summary::try_要約を組む(&標本一覧, 出力先.このディレクトリ(), 指定.フレーム数, &由来)?)
 }

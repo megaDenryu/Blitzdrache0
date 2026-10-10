@@ -67,7 +67,7 @@ pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    match 焼く(&作業コピー) {
+    match try_焼く(&作業コピー) {
         Ok(要約) => {
             println!("[xtask] gen-atmosphere-reference成功: {要約}");
             ExitCode::SUCCESS
@@ -79,9 +79,9 @@ pub fn 大気の期待値を生成する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 焼く(作業コピー: &参照実装の作業コピーのパス) -> Result<String, 大気の期待値の焼き出しError> {
+fn try_焼く(作業コピー: &参照実装の作業コピーのパス) -> Result<String, 大気の期待値の焼き出しError> {
     let リビジョン = revision::check焼き出しの出自(作業コピー)?;
-    let 実行ファイル = build::焼き出しを構築する(作業コピー)?;
-    let 本文 = build::焼き出しを実行する(&実行ファイル)?;
-    emit::書き出す(&本文, &リビジョン)
+    let 実行ファイル = build::try_焼き出しを構築する(作業コピー)?;
+    let 本文 = build::try_焼き出しを実行する(&実行ファイル)?;
+    emit::try_書き出す(&本文, &リビジョン)
 }

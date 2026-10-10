@@ -29,11 +29,11 @@ const 第95百分位の鍵: 報告の行の鍵 = 報告の行の鍵::from定数(
 /// 名前の中の「標本」を値の位置と読まずに済む。
 const 標本数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("標本");
 
-pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usize, 条件名: &'static str) -> Result<一標本, 検収Error> {
+pub(super) fn try_標本を取り出す(報告: &終了時報告, 実行番号: usize, 条件名: &'static str) -> Result<一標本, 検収Error> {
     let 表 = 報告.try_見出しの区画(表の見出し)?;
     let mut 区間別 = Vec::new();
     for 区間名 in intervals::全区間一覧() {
-        区間別.push(区間を読む(&表, 区間名)?);
+        区間別.push(try_区間を読む(&表, 区間名)?);
     }
     Ok(一標本 {
         実行番号,
@@ -45,7 +45,7 @@ pub(super) fn 標本を取り出す(報告: &終了時報告, 実行番号: usiz
     })
 }
 
-fn 区間を読む(表: &報告の区画, 区間名: &str) -> Result<区間の分布, 検収Error> {
+fn try_区間を読む(表: &報告の区画, 区間名: &str) -> Result<区間の分布, 検収Error> {
     let 接頭辞 = 報告の見出し::from組み立てた文字列(format!("{区間名}:"));
     let 行 = 表.try_接頭辞の行(&接頭辞)?;
     let 平均の鍵 = 報告の行の鍵::from組み立てた文字列(format!("{区間名}:"));

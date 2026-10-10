@@ -22,7 +22,7 @@ pub(in super::super) struct 分布 {
 
 /// 昇順に並べ替えてから最大と面の代表の段差を採る。添字を選ぶ規則は`hdr-luminance`が採る規則と同じである。
 /// 入口ごとに丸めの向きを別に決めないためである。
-pub(in super::super) fn 分布を採る(値一覧: &mut [f64]) -> Result<分布, 間引きの段差の計測Error> {
+pub(in super::super) fn try_分布を採る(値一覧: &mut [f64]) -> Result<分布, 間引きの段差の計測Error> {
     if 値一覧.is_empty() {
         return Err(段差を測れた画素.あるはずのものが無い破れ().into());
     }

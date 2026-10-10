@@ -16,7 +16,7 @@ const フレーム数: 描画フレーム数 = 描画フレーム数::new(12);
 const 可視判定オンの引数: [&str; 3] = ["--no-post", "--report-draw-issue", "--report-memory"];
 const 可視判定オフの引数: [&str; 4] = ["--no-post", "--report-draw-issue", "--report-memory", "--no-instance-cull"];
 
-pub(super) fn 対で描く(
+pub(super) fn try_対で描く(
     実行環境: &描画検収の実行環境, シーン名: 検収シーン名, シーン名の文字列: &str, シェーダー入口: &絶対ファイルパス
 ) -> Result<実行の対, 植生個体の可視判定の検収Error> {
     let オン = 一条件を描く(実行環境, シーン名, &format!("{シーン名の文字列}_on"), シェーダー入口, &可視判定オンの引数)?;
