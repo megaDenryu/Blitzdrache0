@@ -43,6 +43,7 @@ impl 有限の待ち時間 {
     }
 
     /// 2つの待ち時間のうち短い方を返す。
+    #[must_use]
     pub fn 短い方を選ぶ(self, 他方: Self) -> Self {
         if 他方.長さ < self.長さ { 他方 } else { self }
     }

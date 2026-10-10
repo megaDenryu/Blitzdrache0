@@ -20,11 +20,13 @@ impl チャンク座標 {
     }
 
     /// 東西の番号だけを置き換えたチャンク座標。
+    #[must_use]
     pub const fn with東西の番号(self, 東西の番号: i32) -> Self {
         Self { 東西の番号, ..self }
     }
 
     /// 南北の番号だけを置き換えたチャンク座標。
+    #[must_use]
     pub const fn with南北の番号(self, 南北の番号: i32) -> Self {
         Self { 南北の番号, ..self }
     }

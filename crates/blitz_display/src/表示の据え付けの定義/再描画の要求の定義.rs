@@ -29,6 +29,7 @@ impl 再描画の要求 {
     }
 
     /// 2つの要求のうち早い描画を返し、要求なしは他方の要求を妨げない。
+    #[must_use]
     pub fn 早い方を選ぶ(self, 他方: Self) -> Self {
         match (self, 他方) {
             (Self::直ちに, _) | (_, Self::直ちに) => Self::直ちに,

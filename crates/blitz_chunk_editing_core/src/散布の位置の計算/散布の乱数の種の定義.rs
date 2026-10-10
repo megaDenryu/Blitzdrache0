@@ -37,6 +37,7 @@ impl 散布の乱数の種 {
     }
 
     /// 数へ1を足した種。u64 の最大の次は0へ戻る。
+    #[must_use]
     pub fn 次の種(&self) -> Self {
         Self(self.0.wrapping_add(1))
     }
