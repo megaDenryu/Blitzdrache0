@@ -16,7 +16,7 @@ pub(super) fn 文書を作る(諸元一覧: &[直方体諸元], バッファフ�
     let mut ノード一覧 = Vec::new();
     let mut ノード番号一覧 = Vec::new();
     for (段番号, 諸元) in 諸元一覧.iter().enumerate() {
-        let 区間 = sections::段の区間を作る(段番号, *諸元, 量);
+        let 区間 = sections::段の区間::from段番号と諸元と量(段番号, *諸元, 量);
         バッファビュー宣言一覧.push(区間.バッファビュー宣言);
         アクセサ宣言一覧.push(区間.アクセサ宣言);
         メッシュ宣言一覧.push(sections::メッシュ宣言を作る(段番号));
