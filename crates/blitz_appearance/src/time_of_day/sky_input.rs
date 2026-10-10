@@ -6,12 +6,12 @@
 
 use std::fmt::Display;
 
-use blitz_engine::sky::{天空状態, calc天空状態, 空と太陽の設定};
+use blitz_engine::sky::{self, 天空状態, 空と太陽の設定};
 use blitz_engine::time::世界時刻;
 use blitz_render::{空入力, 空入力の材料};
 
 pub(super) fn calc天空状態(空と太陽の設定: &空と太陽の設定, 時刻: 世界時刻) -> 天空状態 {
-    不変条件を確認して取り出す(calc天空状態(時刻, 空と太陽の設定))
+    不変条件を確認して取り出す(sky::calc天空状態(時刻, 空と太陽の設定))
 }
 
 pub(super) fn 空入力を作る(状態: &天空状態, 空と太陽の設定: &空と太陽の設定) -> 空入力 {
