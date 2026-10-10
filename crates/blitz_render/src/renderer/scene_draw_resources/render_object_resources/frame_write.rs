@@ -26,7 +26,7 @@ impl 描画対象資源 {
     pub(in crate::renderer::scene_draw_resources) fn try_動く個体の位置と向きを書き込む(
         &self, device: &ash::Device, フレーム添字: フレームスロット添字, 指定: 動く個体の大域の位置と向きの指定
     ) -> Result<(), レンダラーError> {
-        let 相対位置 = 指定.大域位置.to局所ワールド位置(self.大域の基準原点).map_err(フレーム入力不一致Error::動く個体の位置が基準原点から遠すぎる)?;
+        let 相対位置 = 指定.大域位置.try_to局所ワールド位置(self.大域の基準原点).map_err(フレーム入力不一致Error::動く個体の位置が基準原点から遠すぎる)?;
         self.個体変換.try_動く個体の位置と向きを書き込む(device, フレーム添字, 指定.個体添字, 指定.読込時の向きから回す角, 相対位置)
     }
 }

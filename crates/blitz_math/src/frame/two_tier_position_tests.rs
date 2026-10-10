@@ -10,7 +10,7 @@ use super::position::位置;
 use super::space::ワールド;
 use super::two_tier_position::二段の位置;
 use super::two_tier_position_error::二段の位置の生成Error;
-use crate::units::{メートル, to単精度の無次元量};
+use crate::units::{メートル, try_to単精度の無次元量};
 
 pub(super) fn 位置を作る(x: f32, y: f32, z: f32) -> 位置<ワールド> {
     位置::new(メートル::new(x), メートル::new(y), メートル::new(z))
@@ -68,7 +68,7 @@ fn 生成は繰り上げてから受けるため細かい位置は刻みの半�
 // 決定的な擬似乱数(線形合同法)。変位の成分を −1 から 1 の範囲へ散らすためだけに使い、統計の性質は要らない。
 fn 次の擬似乱数(状態: &mut u32) -> f32 {
     *状態 = 状態.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-    to単精度の無次元量((f64::from(*状態 >> 8) / f64::from(1u32 << 24)).mul_add(2.0, -1.0)).unwrap()
+    try_to単精度の無次元量((f64::from(*状態 >> 8) / f64::from(1u32 << 24)).mul_add(2.0, -1.0)).unwrap()
 }
 
 /// 不変条件(4): 細かい位置を刻みの半分の直前(0.499刻み)に置き、腕0.5メートル級の変位を1回足した戻り値の細かい位置の

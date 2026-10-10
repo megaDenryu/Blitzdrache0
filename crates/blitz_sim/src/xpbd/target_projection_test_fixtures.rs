@@ -15,7 +15,7 @@ pub(super) fn ワールドの位置を生成する(x: f32, y: f32) -> 位置<ワ
 }
 
 pub(super) fn 逆質量を生成する(値: f32) -> 逆キログラム {
-    逆キログラム::new(値).unwrap_or_else(|誤り| panic!("{誤り}"))
+    逆キログラム::try_new(値).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
 
 pub(super) fn 目標拘束の一刻みの係数を生成する(コンプライアンス: f32, 刻み幅の秒: f32) -> 目標拘束の一刻みの係数 {

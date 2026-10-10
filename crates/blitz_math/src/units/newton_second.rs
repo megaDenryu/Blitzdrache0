@@ -50,7 +50,7 @@ mod tests {
 
     #[test]
     fn 速度を逆質量で割ると衝撃になる() {
-        let 衝撃 = メートル毎秒::new(3.0) / 逆キログラム::new(0.5).unwrap();
+        let 衝撃 = メートル毎秒::new(3.0) / 逆キログラム::try_new(0.5).unwrap();
         assert_eq!(衝撃, ニュートン秒::new(6.0));
     }
 

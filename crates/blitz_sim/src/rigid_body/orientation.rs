@@ -24,7 +24,7 @@ impl 姿勢 {
         if (長さ - 1.0).abs() > 単位長の許容差 {
             return Err(姿勢の生成Error::単位長でない { 長さ });
         }
-        クォータニオン::new(x, y, z, w).map(Self).map_err(|_| 姿勢の生成Error::単位長でない { 長さ })
+        クォータニオン::try_new(x, y, z, w).map(Self).map_err(|_| 姿勢の生成Error::単位長でない { 長さ })
     }
 
     /// 重心局所座標がワールド座標と一致する姿勢。

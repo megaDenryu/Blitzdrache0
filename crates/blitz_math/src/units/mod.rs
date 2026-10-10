@@ -41,7 +41,7 @@ pub use mass_error::質量の生成Error;
 pub use meter::メートル;
 pub use meter_per_second::メートル毎秒;
 pub use meter_per_second_squared::メートル毎秒毎秒;
-pub use narrowing::to単精度の無次元量;
+pub use narrowing::try_to単精度の無次元量;
 pub use newton::ニュートン;
 pub use newton_meter::ニュートンメートル;
 pub use newton_meter_second::ニュートンメートル秒;

@@ -20,7 +20,7 @@ impl MValueObject for ウィンドウの中のカーソルの位置 {}
 impl ウィンドウの中のカーソルの位置 {
     /// winit が知らせた物理画素の位置から作る。OSが単精度の有限の値に収まらない位置を知らせたら、カーソルの位置にならないため無い。
     pub(crate) fn from_winitの位置(位置: PhysicalPosition<f64>) -> Option<Self> {
-        let 狭める = |値: f64| blitz_math::to単精度の無次元量(値).ok().and_then(物理画素の実数::new);
+        let 狭める = |値: f64| blitz_math::try_to単精度の無次元量(値).ok().and_then(物理画素の実数::new);
         Some(Self {
             横: 狭める(位置.x)?, 縦: 狭める(位置.y)?
         })

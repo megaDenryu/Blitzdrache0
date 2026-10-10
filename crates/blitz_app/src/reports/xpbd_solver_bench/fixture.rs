@@ -30,7 +30,7 @@ pub(super) struct 計測の題材 {
 }
 
 pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Result<計測の題材, 起動Error> {
-    let 逆質量 = 逆キログラム::new(一点の逆質量)?;
+    let 逆質量 = 逆キログラム::try_new(一点の逆質量)?;
     let コンプライアンス = コンプライアンス::try_new(コンプライアンスの値)?;
     let 生成の開始 = Instant::now();
     let 元のグラフ = match 指定.グラフ {

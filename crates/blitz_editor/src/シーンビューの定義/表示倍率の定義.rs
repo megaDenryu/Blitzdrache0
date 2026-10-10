@@ -18,7 +18,7 @@ impl MValueObject for 表示倍率 {}
 impl 表示倍率 {
     /// winit が知らせた倍率から作る。単精度の正の有限の値に収まらなければ無い。
     pub(crate) fn fromウィンドウの拡大率(倍率: f64) -> Option<Self> {
-        let 倍率 = blitz_math::to単精度の無次元量(倍率).ok()?;
+        let 倍率 = blitz_math::try_to単精度の無次元量(倍率).ok()?;
         (倍率.is_finite() && 倍率 > 0.0).then_some(Self { 倍率 })
     }
 

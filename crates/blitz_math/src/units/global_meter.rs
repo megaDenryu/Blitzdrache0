@@ -26,7 +26,7 @@ impl 大域メートル {
 
     /// f64のメートルを最も近いf32のメートルへ狭める。標準ライブラリはf64からf32への型付き変換を持たないため、
     /// glamのベクタ縮小を1成分に使い(`大域秒::秒へ狭める` と同じ形)、表現範囲を超えて無限大になった結果を型付きエラーにする。
-    pub fn toメートル(&self) -> Result<メートル, 単位変換Error> {
+    pub fn try_toメートル(&self) -> Result<メートル, 単位変換Error> {
         if !self.0.is_finite() {
             return Err(単位変換Error::非有限値);
         }
@@ -69,12 +69,12 @@ mod tests {
     #[test]
     fn 単精度から広げて狭めると元の長さへ戻る() {
         let 長さ = メートル::new(12.375);
-        assert_eq!(大域メートル::fromメートル(長さ).toメートル(), Ok(長さ));
+        assert_eq!(大域メートル::fromメートル(長さ).try_toメートル(), Ok(長さ));
     }
 
     #[test]
     fn 非有限と単精度の範囲を超える長さを拒む() {
-        assert_eq!(大域メートル::new(f64::NAN).toメートル(), Err(単位変換Error::非有限値));
-        assert_eq!(大域メートル::new(1.0e300).toメートル(), Err(単位変換Error::単精度範囲外));
+        assert_eq!(大域メートル::new(f64::NAN).try_toメートル(), Err(単位変換Error::非有限値));
+        assert_eq!(大域メートル::new(1.0e300).try_toメートル(), Err(単位変換Error::単精度範囲外));
     }
 }

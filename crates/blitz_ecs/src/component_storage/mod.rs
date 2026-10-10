@@ -37,7 +37,7 @@ impl<T: 個体構成要素> 個体構成要素の置き場<T> {
     }
 
     /// 個体へ値を追加する。その個体が既にこの型を持っていれば拒む(契約11)。
-    pub(crate) fn 追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の追加Error> {
+    pub(crate) fn try_追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の追加Error> {
         let Some(位置) = self.索引.追加する(個体) else {
             return Err(個体構成要素の追加Error::既に同じ型を持っている {
                 個体, 型の名前: std::any::type_name::<T>()

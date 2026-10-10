@@ -3,7 +3,7 @@
 
 use std::ops::Add;
 
-use super::mass_error::{質量の量として検査する, 質量の生成Error};
+use super::mass_error::{try_質量の量として検査する, 質量の生成Error};
 
 /// 毎キログラム平方メートル単位の逆慣性。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -13,7 +13,7 @@ pub struct 逆キログラム平方メートル(f32);
 impl 逆キログラム平方メートル {
     /// 負と非有限を型付きエラーで拒む。0は許す。
     pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
-        質量の量として検査する(値).map(Self)
+        try_質量の量として検査する(値).map(Self)
     }
 
     /// 動かせない自由度の重み。

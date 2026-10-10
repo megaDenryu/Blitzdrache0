@@ -33,7 +33,7 @@ impl コンプライアンス {
     pub fn try_刻み依存量(&self, 刻み幅: 刻み幅) -> Result<逆キログラム, コンプライアンスの生成Error> {
         let 刻み = 刻み幅.秒().値();
         let 値 = self.0 / (刻み * 刻み);
-        逆キログラム::new(値).map_err(|_| コンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
+        逆キログラム::try_new(値).map_err(|_| コンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
     }
 
     /// 境界向けの生値取り出し。ドメインAPI内部では使わない。
@@ -62,7 +62,7 @@ mod tests {
     #[test]
     fn 刻み依存量は刻み幅の2乗で割った量になる() {
         let 刻み幅 = 刻み幅::try_new(秒::new(0.5)).unwrap();
-        assert_eq!(コンプライアンス::try_new(0.5).unwrap().try_刻み依存量(刻み幅), Ok(逆キログラム::new(2.0).unwrap()));
+        assert_eq!(コンプライアンス::try_new(0.5).unwrap().try_刻み依存量(刻み幅), Ok(逆キログラム::try_new(2.0).unwrap()));
         assert!(コンプライアンス::硬い().try_刻み依存量(刻み幅).unwrap().零か());
         let 刻み幅が極小 = 刻み幅::try_new(秒::new(1.0e-30)).unwrap();
         assert!(matches!(コンプライアンス::try_new(1.0).unwrap().try_刻み依存量(刻み幅が極小), Err(コンプライアンスの生成Error::刻み依存量が範囲を外れた { .. })));

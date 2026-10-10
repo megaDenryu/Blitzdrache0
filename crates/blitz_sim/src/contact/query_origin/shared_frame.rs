@@ -10,7 +10,7 @@
 
 use blitz_collision::contact_set::符号付き貫通量メートル;
 use blitz_collision::shape::形の局所座標の位置;
-use blitz_math::{メートル, ローカル, ワールド, 位置, to単精度の無次元量, 変位, 方向};
+use blitz_math::{メートル, ローカル, ワールド, 位置, try_to単精度の無次元量, 変位, 方向};
 
 use super::super::generation_error::接触拘束の生成Error;
 use super::super::penetration_depth::符号付き貫通量;
@@ -34,11 +34,11 @@ pub(in crate::contact) fn try_接触法線をワールドへ写す(法線: 方�
 }
 
 pub(in crate::contact) fn try_符号付き貫通量を単精度へ狭める(貫通: 符号付き貫通量メートル) -> Result<符号付き貫通量, 接触拘束の生成Error> {
-    let 長さ = to単精度の無次元量(貫通.値()).map_err(接触拘束の生成Error::符号付き貫通量を狭められない)?;
+    let 長さ = try_to単精度の無次元量(貫通.値()).map_err(接触拘束の生成Error::符号付き貫通量を狭められない)?;
     Ok(符号付き貫通量::検査済みの長さから組む(メートル::new(長さ)))
 }
 
 fn try_メートルへ狭める(値: f64) -> Result<メートル, 接触拘束の生成Error> {
-    let 狭めた = to単精度の無次元量(値).map_err(接触拘束の生成Error::接触点の位置を狭められない)?;
+    let 狭めた = try_to単精度の無次元量(値).map_err(接触拘束の生成Error::接触点の位置を狭められない)?;
     Ok(メートル::new(狭めた))
 }

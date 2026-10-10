@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{キログラム, メートル, メートル毎秒毎秒, to単精度の無次元量, 秒, 速度};
+use blitz_math::{キログラム, メートル, メートル毎秒毎秒, try_to単精度の無次元量, 秒, 速度};
 
 use super::super::friction_coefficient::摩擦係数;
 use super::super::normal_tangential_system::試験の許容差の適用規則;
@@ -52,7 +52,7 @@ fn 落下の場面を組む(初めの隙間: f32) -> 一つの箱と静的な直
 impl 一つの箱と静的な直方体の場面 {
     // 床の上面と箱の底面の隙間。床の上面を高さ0に置くこの試験の場面でだけ意味を持つため、この試験のモジュールに置く。
     fn 床からの隙間(&self) -> f32 {
-        to単精度の無次元量(self.箱の重心の高さ().値() - f64::from(箱の半分の長さの値)).unwrap()
+        try_to単精度の無次元量(self.箱の重心の高さ().値() - f64::from(箱の半分の長さの値)).unwrap()
     }
 }
 
