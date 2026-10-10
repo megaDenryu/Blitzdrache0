@@ -6,7 +6,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 #[derive(Debug)]
-pub(in crate::smoke) enum スモークのアセットの一時コピーの破れ {
+pub(in crate::smoke) enum スモークのアセットの一時コピーの生成Error {
     コピー先を作れなかった {
         コピー先: 絶対ディレクトリパス,
         誤り: std::io::Error,
@@ -23,9 +23,9 @@ pub(in crate::smoke) enum スモークのアセットの一時コピーの破れ
     生成物のソースアセットが揃わなかった,
 }
 
-impl std::error::Error for スモークのアセットの一時コピーの破れ {}
+impl std::error::Error for スモークのアセットの一時コピーの生成Error {}
 
-impl std::fmt::Display for スモークのアセットの一時コピーの破れ {
+impl std::fmt::Display for スモークのアセットの一時コピーの生成Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::コピー先を作れなかった { コピー先, 誤り } => write!(書き手, "コピー先ディレクトリ({コピー先})の作成に失敗した: {誤り}"),

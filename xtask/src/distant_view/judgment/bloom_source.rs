@@ -40,7 +40,7 @@ impl にじみへ光を出す画素の増減 {
     }
 
     pub(super) fn 向きを判定する(&self) -> 発生源の変化の向き {
-        発生源の変化の向き::増減の数から決める(self.増えた, self.減った)
+        発生源の変化の向き::from増減の数(self.増えた, self.減った)
     }
 
     pub(super) fn 診断の文字列(&self) -> String {

@@ -6,18 +6,18 @@
 use blitz_file::絶対ディレクトリパス;
 
 use crate::shader_copy::シェーダーの一時コピーの生成Error;
-use crate::smoke::copy_setup::スモークのアセットの一時コピーの破れ;
+use crate::smoke::copy_setup::スモークのアセットの一時コピーの生成Error;
 
 #[derive(Debug)]
-pub(in crate::smoke) enum ステージの入力の複製の破れ {
+pub(in crate::smoke) enum ステージの入力の複製Error {
     前回の複製を消せなかった { 置き場: 絶対ディレクトリパス, 誤り: std::io::Error },
     シェーダーを写せなかった(シェーダーの一時コピーの生成Error),
-    実行時形式を写せなかった(スモークのアセットの一時コピーの破れ),
+    実行時形式を写せなかった(スモークのアセットの一時コピーの生成Error),
 }
 
-impl std::error::Error for ステージの入力の複製の破れ {}
+impl std::error::Error for ステージの入力の複製Error {}
 
-impl std::fmt::Display for ステージの入力の複製の破れ {
+impl std::fmt::Display for ステージの入力の複製Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::前回の複製を消せなかった { 置き場, 誤り } => {

@@ -12,7 +12,7 @@ pub(in crate::command_ui::menu) trait 行の読み手 {
 pub(in crate::command_ui::menu) struct 標準入力の読み手;
 
 impl 標準入力の読み手 {
-    pub(in crate::command_ui::menu) fn 生成する() -> Self {
+    pub(in crate::command_ui::menu) fn new() -> Self {
         Self
     }
 }

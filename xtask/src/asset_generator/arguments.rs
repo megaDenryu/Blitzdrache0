@@ -30,7 +30,7 @@ use word_list::語List;
 pub(super) struct 完成した生成引数(Vec<OsString>);
 
 impl 完成した生成引数 {
-    pub(super) fn 指定から組み立てる(指定: &生成の指定<'_>) -> Result<Self, 生成器の起動Error> {
+    pub(super) fn try_from指定(指定: &生成の指定<'_>) -> Result<Self, 生成器の起動Error> {
         let mut 並び = 語List::空から始める();
         match 指定 {
             生成の指定::実行時形式を焼く {

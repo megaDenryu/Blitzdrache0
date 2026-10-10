@@ -17,7 +17,7 @@ use crate::verify::遠景の検収のパス;
 
 use super::image_pair::検収画像;
 use crate::acceptance::{判定の名前, 判定Error};
-use crate::distant_view::error::採取の読み取りの破れ;
+use crate::distant_view::error::採取の読み取りError;
 use crate::shadow_diagnostic_image::診断画像;
 
 pub(super) struct 影可視度の対 {
@@ -26,7 +26,7 @@ pub(super) struct 影可視度の対 {
 }
 
 impl 影可視度の対 {
-    pub(super) fn 読む(置き場: &遠景の検収のパス) -> Result<Self, 採取の読み取りの破れ> {
+    pub(super) fn 読む(置き場: &遠景の検収のパス) -> Result<Self, 採取の読み取りError> {
         Ok(Self {
             対照: 診断の絵を読む(置き場, "shadow_reference_visibility")?,
             候補: 診断の絵を読む(置き場, "shadow_candidate_visibility")?,
@@ -57,7 +57,7 @@ impl 影可視度の対 {
 }
 
 /// 採取が書いた提示色の対の2ファイルを、起動を伴わずにそのまま読み直して診断として復号する。
-fn 診断の絵を読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<診断画像, 採取の読み取りの破れ> {
+fn 診断の絵を読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<診断画像, 採取の読み取りError> {
     let 絵 = 検収画像::読む(置き場, 名前)?;
     Ok(診断画像::rgba8から読み取る(絵.幅, 絵.高さ, &絵.色))
 }

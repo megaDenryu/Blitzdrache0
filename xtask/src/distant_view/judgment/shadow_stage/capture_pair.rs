@@ -13,7 +13,7 @@ use super::super::image_pair::検収画像;
 use super::super::verdict_names::{後処理の有無の文字列, 採取の後処理の判定名};
 use super::verdict_names::{影の幾何の判定名, 採取の欄の判定名, 旗の文字列};
 use crate::acceptance::判定Error;
-use crate::distant_view::error::{採取の読み取りの破れ, 遠景構図の検収Error};
+use crate::distant_view::error::{採取の読み取りError, 遠景構図の検収Error};
 use crate::distant_view::provenance::採取の旗;
 
 /// 4つの採取の名前と、その名前が要る条件(影可視度を可視化するか・再配分を切るか)。
@@ -57,7 +57,7 @@ pub(super) fn 深度が全画素で一致することを課す(対照: &検収�
 /// 欄が無い由来は、その欄を足す前に採ったものである。影の検査点はどの欄も要るため、記録なしを失敗にする。
 fn 記録を照合する(名前: &str, 欄: &'static str, 記録: Option<bool>, 要る値: bool) -> Result<(), 遠景構図の検収Error> {
     let Some(記録) = 記録 else {
-        return Err(採取の読み取りの破れ::由来に欄の記録が無い { 名前: 名前.to_string(), 欄 }.into());
+        return Err(採取の読み取りError::由来に欄の記録が無い { 名前: 名前.to_string(), 欄 }.into());
     };
     採取の欄の判定名(名前, 欄).文字列の一致を課す(旗の文字列(記録), 旗の文字列(要る値))?;
     Ok(())

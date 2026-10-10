@@ -10,7 +10,7 @@ use crate::試験の一時ディレクトリの定義::試験の一時ディレ�
 
 #[test]
 fn 起点より古いファイルを外し起点と同じ時刻のファイルを含める() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::作る()?;
+    let 一時 = 試験の一時ディレクトリ::try_new()?;
     let 範囲 = 走査の範囲::from木の根(一時.ディレクトリ().clone());
     let 起点 = SystemTime::UNIX_EPOCH + Duration::from_secs(120);
     for (名前, 時刻) in [("old.raw", 起点 - Duration::from_secs(60)), ("same.raw", 起点), ("new.raw", 起点 + Duration::from_secs(60))] {
@@ -27,7 +27,7 @@ fn 起点より古いファイルを外し起点と同じ時刻のファイル�
 
 #[test]
 fn 対象の拡張子だけを含め照合の置き場と中間データを辿らない() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::作る()?;
+    let 一時 = 試験の一時ディレクトリ::try_new()?;
     let 範囲 = 走査の範囲::from木の根(一時.ディレクトリ().clone());
     let 対象の名前 = ["a.raw", "b.size", "c.hdr32", "d.depth32", "e.bin", "f.tsv", "g.csv", "h.txt"];
     for 名前 in 対象の名前.into_iter().chain(["絵.png", "data.json", "no_extension"]) {

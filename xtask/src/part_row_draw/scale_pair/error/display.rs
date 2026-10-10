@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::部品で組んだ並びの検収エラー;
+use super::部品で組んだ並びの検収Error;
 
-impl fmt::Display for 部品で組んだ並びの検収エラー {
+impl fmt::Display for 部品で組んだ並びの検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

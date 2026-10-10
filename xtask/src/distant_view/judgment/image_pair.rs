@@ -10,7 +10,7 @@ use blitz_file::名前の生成Error;
 
 use super::verdict_names::突き合わせる二枚の絵の寸法;
 use crate::acceptance::{判定Error, 画像の幅};
-use crate::distant_view::error::採取の読み取りの破れ;
+use crate::distant_view::error::採取の読み取りError;
 use crate::verify::遠景の検収のパス;
 
 pub(super) struct 検収画像 {
@@ -21,16 +21,16 @@ pub(super) struct 検収画像 {
 }
 
 impl 検収画像 {
-    pub(super) fn 読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
-        let 名前の破れ = |理由: 名前の生成Error| 採取の読み取りの破れ::名前をファイル名にできない { 名前: 名前.to_string(), 理由 };
+    pub(super) fn 読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りError> {
+        let 名前の破れ = |理由: 名前の生成Error| 採取の読み取りError::名前をファイル名にできない { 名前: 名前.to_string(), 理由 };
         let 鍵 = 名前.to_string();
         let 寸法のパス = 置き場.提示色の寸法(&鍵).map_err(名前の破れ)?;
         let (幅, 高さ) = size_file::幅と高さを読む(&寸法のパス)?;
         let 色 = size_file::バイト列を読む(&置き場.提示色の画素(&鍵).map_err(名前の破れ)?)?;
         let 深度バイト = size_file::バイト列を読む(&置き場.最終深度(&鍵).map_err(名前の破れ)?)?;
-        let 画素数 = 幅.checked_mul(高さ).ok_or(採取の読み取りの破れ::画素数が桁あふれした { パス: 寸法のパス, 幅, 高さ })?;
+        let 画素数 = 幅.checked_mul(高さ).ok_or(採取の読み取りError::画素数が桁あふれした { パス: 寸法のパス, 幅, 高さ })?;
         if 色.len() != 画素数 * 4 || 深度バイト.len() != 画素数 * 4 {
-            return Err(採取の読み取りの破れ::寸法とバイト長が食い違う {
+            return Err(採取の読み取りError::寸法とバイト長が食い違う {
                 名前: 名前.to_string(),
                 画素数,
                 色のバイト長: 色.len(),

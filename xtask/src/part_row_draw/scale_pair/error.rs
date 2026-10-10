@@ -14,7 +14,7 @@ use crate::asset_generator::生成器の起動Error;
 use crate::world_setup::検収世界の用意Error;
 
 #[derive(Debug)]
-pub(in crate::part_row_draw) enum 部品で組んだ並びの検収エラー {
+pub(in crate::part_row_draw) enum 部品で組んだ並びの検収Error {
     検収の器が破れた(検収Error),
     判定が破れた(判定Error),
     検収世界を用意できなかった(検収世界の用意Error),
@@ -23,21 +23,21 @@ pub(in crate::part_row_draw) enum 部品で組んだ並びの検収エラー {
     前回の焼き上がりを消せなかった(std::io::Error),
 }
 
-impl std::error::Error for 部品で組んだ並びの検収エラー {}
+impl std::error::Error for 部品で組んだ並びの検収Error {}
 
-impl From<検収Error> for 部品で組んだ並びの検収エラー {
+impl From<検収Error> for 部品で組んだ並びの検収Error {
     fn from(破れ: 検収Error) -> Self {
         Self::検収の器が破れた(破れ)
     }
 }
 
-impl From<判定Error> for 部品で組んだ並びの検収エラー {
+impl From<判定Error> for 部品で組んだ並びの検収Error {
     fn from(破れ: 判定Error) -> Self {
         Self::判定が破れた(破れ)
     }
 }
 
-impl From<生成器の起動Error> for 部品で組んだ並びの検収エラー {
+impl From<生成器の起動Error> for 部品で組んだ並びの検収Error {
     fn from(破れ: 生成器の起動Error) -> Self {
         Self::アセットを焼けなかった(破れ)
     }

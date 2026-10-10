@@ -65,7 +65,7 @@ pub enum 判定ErrorKind {
 }
 
 impl 判定Error {
-    pub(in crate::acceptance) fn 名前と種類から組み立てる(判定の名前: 判定の名前, 種類: 判定ErrorKind) -> Self {
+    pub(in crate::acceptance) fn from名前と種類(判定の名前: 判定の名前, 種類: 判定ErrorKind) -> Self {
         Self { 判定の名前, 種類 }
     }
 }

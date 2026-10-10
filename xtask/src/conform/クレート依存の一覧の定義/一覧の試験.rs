@@ -19,7 +19,7 @@ fn クレート名が重複した宣言を違反と件数に載せる() {
     let 二つ目 = Path::new("other").join(パッケージ宣言のファイル名);
     一覧.宣言を足す(&二つ目, "[package]\nname = \"same\"\n");
     assert_eq!(一覧.宣言の件数(), 2);
-    assert_eq!(一覧.宣言のパス(&クレート名::宣言の名前から作る("same")), Some(Path::new("same/Cargo.toml")));
+    assert_eq!(一覧.宣言のパス(&クレート名::from宣言の名前("same")), Some(Path::new("same/Cargo.toml")));
     let 違反 = 一覧.解析の違反一覧();
     assert_eq!(違反.len(), 1);
     assert_eq!(違反[0].パス, 二つ目);
@@ -31,7 +31,7 @@ fn 置き場所を求められない宣言のパスを解析違反にする() {
     let mut 一覧 = クレート依存の一覧::new();
     一覧.宣言を足す(Path::new(""), "[package]\nname = \"invalid_path\"\n");
     assert_eq!(一覧.宣言の件数(), 1);
-    assert!(一覧.宣言のパス(&クレート名::宣言の名前から作る("invalid_path")).is_none());
+    assert!(一覧.宣言のパス(&クレート名::from宣言の名前("invalid_path")).is_none());
     let 違反 = 一覧.解析の違反一覧();
     assert_eq!(違反.len(), 1);
     assert!(違反[0].説明.contains("置き場所を求められない"));
@@ -39,7 +39,7 @@ fn 置き場所を求められない宣言のパスを解析違反にする() {
 
 #[test]
 fn 宣言を読めない入力を違反と件数に載せ残りも読む() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::作る()?;
+    let 一時 = 試験の一時ディレクトリ::try_new()?;
     let 読めない = 一時.ディレクトリ().相対ファイルパスを繋ぐ(&相対ファイルパス::try_from斜線で区切った表記(&format!("missing/{パッケージ宣言のファイル名}"))?);
     let 読める = 一時.ディレクトリ().相対ファイルパスを繋ぐ(&相対ファイルパス::try_from斜線で区切った表記(パッケージ宣言のファイル名)?);
     読める.一時ファイル経由で書き込む(
@@ -51,7 +51,7 @@ name = \"readable\"
     let 読み手 = リポジトリの中のソースの読み手::new(&リポジトリ);
     let 一覧 = クレート依存の一覧::宣言の一覧から読む(&読み手, vec![読めない.clone(), 読める.clone()]);
     assert_eq!(一覧.宣言の件数(), 2);
-    assert_eq!(一覧.宣言のパス(&クレート名::宣言の名前から作る("readable")), Some(読み手.表記(&読める).as_path()));
+    assert_eq!(一覧.宣言のパス(&クレート名::from宣言の名前("readable")), Some(読み手.表記(&読める).as_path()));
     let 違反 = 一覧.解析の違反一覧();
     assert_eq!(違反.len(), 1);
     assert_eq!(違反[0].パス, 読み手.表記(&読めない));
@@ -71,15 +71,15 @@ fn 辿れるクレートは循環を止め開発用と組み立て用と外部�
     for 名前 in ["dev_only", "build_only", "leaf", "unrelated"] {
         宣言を足す(&mut 一覧, 名前, "");
     }
-    let 起点 = クレート名::宣言の名前から作る("start");
+    let 起点 = クレート名::from宣言の名前("start");
     let 名前一覧: Vec<String> = 一覧.辿れるクレートを集める(&起点).iter().map(ToString::to_string).collect();
     assert_eq!(名前一覧, vec!["leaf", "middle", "start"]);
-    assert!(一覧.辿れるクレートを集める(&クレート名::宣言の名前から作る("missing")).is_empty());
-    assert!(一覧.起点から辿る(&起点).終点までの経路を探す(&クレート名::宣言の名前から作る("dev_only")).is_none());
-    assert!(一覧.起点から辿る(&起点).終点までの経路を探す(&クレート名::宣言の名前から作る("unrelated")).is_none());
+    assert!(一覧.辿れるクレートを集める(&クレート名::from宣言の名前("missing")).is_empty());
+    assert!(一覧.起点から辿る(&起点).find終点までの経路(&クレート名::from宣言の名前("dev_only")).is_none());
+    assert!(一覧.起点から辿る(&起点).find終点までの経路(&クレート名::from宣言の名前("unrelated")).is_none());
     let 経路 = 一覧
         .起点から辿る(&起点)
-        .終点までの経路を探す(&クレート名::宣言の名前から作る("leaf"))
+        .find終点までの経路(&クレート名::from宣言の名前("leaf"))
         .map(|経路| 経路.iter().map(ToString::to_string).collect::<Vec<_>>());
     assert_eq!(経路, Some(vec!["start".to_string(), "middle".to_string(), "leaf".to_string()]));
 }

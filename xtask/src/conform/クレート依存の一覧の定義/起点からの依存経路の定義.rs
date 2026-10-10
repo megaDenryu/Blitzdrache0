@@ -14,7 +14,7 @@ impl<'一覧> 起点からの依存経路<'一覧> {
         Self { 一覧, 起点: 起点.clone() }
     }
 
-    pub(in crate::conform) fn 終点までの経路を探す(&self, 終点: &クレート名) -> Option<Vec<クレート名>> {
+    pub(in crate::conform) fn find終点までの経路(&self, 終点: &クレート名) -> Option<Vec<クレート名>> {
         let mut 待つ経路 = vec![vec![self.起点.clone()]];
         let mut 調べたクレート = BTreeSet::new();
         while let Some(経路) = 待つ経路.pop() {

@@ -5,7 +5,7 @@ use std::fmt;
 pub(in crate::conform) struct クレート名(String);
 
 impl クレート名 {
-    pub(in crate::conform) fn 宣言の名前から作る(名前: &str) -> Self {
+    pub(in crate::conform) fn from宣言の名前(名前: &str) -> Self {
         Self(名前.to_string())
     }
 

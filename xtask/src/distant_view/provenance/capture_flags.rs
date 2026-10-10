@@ -19,7 +19,7 @@ use on_off::入切;
 use crate::verify::遠景の検収のパス;
 
 use super::super::plan::採取条件;
-use crate::distant_view::error::採取の読み取りの破れ;
+use crate::distant_view::error::採取の読み取りError;
 
 const 旗の行の前置き: &str = "capture-flags ";
 
@@ -35,7 +35,7 @@ pub(in crate::distant_view) struct 採取の旗 {
 }
 
 impl 採取の旗 {
-    pub(in crate::distant_view) fn 採取条件から作る(条件: &採取条件) -> Self {
+    pub(in crate::distant_view) fn from採取条件(条件: &採取条件) -> Self {
         Self {
             局所可視性を使うか: !条件.局所可視性を使わない,
             遠景の影を使うか: !条件.遠景影を使わない,
@@ -84,7 +84,7 @@ impl 採取の旗 {
 
     /// 名前の由来ファイルから旗の行を1本読む。行が無いのは古い採取であり、判定が
     /// 条件を確かめられないまま通ることを防ぐため、読めない文字列と同じく採取の読み取りの破れにする。
-    pub(in crate::distant_view) fn 由来ファイルから読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りの破れ> {
+    pub(in crate::distant_view) fn 由来ファイルから読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りError> {
         let 行 = 採取の旗の行::由来ファイルから読み出す(置き場, 名前)?;
         Ok(Self {
             局所可視性を使うか: 行.入切を読む("ssao=")?,

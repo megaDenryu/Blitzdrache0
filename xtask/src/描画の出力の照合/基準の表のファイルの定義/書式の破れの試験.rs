@@ -6,7 +6,7 @@ use crate::試験の一時ディレクトリの定義::試験の一時ディレ�
 use std::error::Error;
 
 fn check破れ(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::作る()?;
+    let 一時 = 試験の一時ディレクトリ::try_new()?;
     let 置き場 = 照合の置き場::fromディレクトリ(一時.ディレクトリ().clone());
     let ラベル = 基準のラベル::try_new("broken")?;
     let パス = 置き場.基準の表のパス(&ラベル);

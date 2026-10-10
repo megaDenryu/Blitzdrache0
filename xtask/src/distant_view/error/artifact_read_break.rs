@@ -10,7 +10,7 @@ use blitz_file::{名前の生成Error, 絶対ファイルパス};
 use std::fmt;
 
 #[derive(Debug)]
-pub(in crate::distant_view) enum 採取の読み取りの破れ {
+pub(in crate::distant_view) enum 採取の読み取りError {
     ファイルを読めなかった {
         パス: 絶対ファイルパス,
         誤り: std::io::Error,
@@ -56,7 +56,7 @@ pub(in crate::distant_view) enum 採取の読み取りの破れ {
     }, // 欄そのものを持たない由来。その欄を足す前に採った古い採取であり、要る段は採り直しを促す
 }
 
-impl fmt::Display for 採取の読み取りの破れ {
+impl fmt::Display for 採取の読み取りError {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::ファイルを読めなかった { パス, 誤り } => write!(書き手, "{パス}を読めない: {誤り}"),

@@ -9,7 +9,7 @@ pub(super) struct 組んだエディターの実行ファイル(絶対ファイ�
 
 impl 組んだエディターの実行ファイル {
     /// release のビルドが成功した後に呼ぶ。実行ファイルが無ければ、ビルドが成功したのに成果物が無いことを型付きエラーで返す。
-    pub(super) fn 在ることを確かめて作る(パス: 絶対ファイルパス) -> Result<Self, インストーラーの組み立てError> {
+    pub(super) fn try_new(パス: 絶対ファイルパス) -> Result<Self, インストーラーの組み立てError> {
         if パス.在るか() {
             Ok(Self(パス))
         } else {

@@ -11,7 +11,7 @@ mod display;
 
 use blitz_file::絶対ファイルパス;
 
-pub(in crate::distant_view) use artifact_read_break::採取の読み取りの破れ;
+pub(in crate::distant_view) use artifact_read_break::採取の読み取りError;
 
 use crate::acceptance::判定Error;
 
@@ -24,7 +24,7 @@ pub(super) enum 遠景構図の検収Error {
     再撮影が一致しない(&'static str),
     構図契約が失敗した(String),
     対照の焼き付けが失敗した(crate::game_fox_tour::error::場所巡りの通しの検収Error), // 絵を採る前、散布の対照を焼く工程の破れ
-    採取を読めなかった(採取の読み取りの破れ),                                          // 採った絵と由来のファイルを読む段の破れ。10の前提を`採取の読み取りの破れ`が数え上げる
+    採取を読めなかった(採取の読み取りError),                                          // 採った絵と由来のファイルを読む段の破れ。10の前提を`採取の読み取りの破れ`が数え上げる
     判定が破れた(判定Error),                                                          // 絵から採った数へ課した判定の破れ。破れの形を`判定の破れ`が数え上げる
 }
 
@@ -40,8 +40,8 @@ impl From<crate::acceptance::検収Error> for 遠景構図の検収Error {
     }
 }
 
-impl From<採取の読み取りの破れ> for 遠景構図の検収Error {
-    fn from(破れ: 採取の読み取りの破れ) -> Self {
+impl From<採取の読み取りError> for 遠景構図の検収Error {
+    fn from(破れ: 採取の読み取りError) -> Self {
         Self::採取を読めなかった(破れ)
     }
 }
