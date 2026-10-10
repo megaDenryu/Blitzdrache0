@@ -19,7 +19,7 @@ pub use contact_history::接触の履歴;
 pub use continuation_record::接触の継続の記録;
 pub use correspondence::{接触の併走の結果, 接触の対応付け};
 pub use entry::接触の履歴の項目;
-pub use error::接触の履歴エラー;
+pub use error::接触の履歴の併走Error;
 pub use kinds::{
     剛体と静的世界の接触の履歴, 剛体と静的世界の接触の履歴の項目, 剛体と静的世界の接触の継続の記録, 剛体どうしの接触の履歴, 剛体どうしの接触の履歴の項目, 剛体どうしの接触の継続の記録
 };

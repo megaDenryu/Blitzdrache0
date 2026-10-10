@@ -12,7 +12,7 @@ pub(super) struct 動的剛体の素集合 {
 }
 
 impl 動的剛体の素集合 {
-    pub(super) fn 動的剛体一覧から生成する(動的剛体一覧: &[剛体の識別子]) -> Self {
+    pub(super) fn from動的剛体一覧(動的剛体一覧: &[剛体の識別子]) -> Self {
         let mut 親 = BTreeMap::new();
         for &識別子 in 動的剛体一覧 {
             親.insert(識別子, 識別子);
@@ -20,7 +20,7 @@ impl 動的剛体の素集合 {
         Self { 親 }
     }
 
-    pub(super) fn 代表元を検索する(&mut self, 識別子: 剛体の識別子) -> Option<剛体の識別子> {
+    pub(super) fn find代表元(&mut self, 識別子: 剛体の識別子) -> Option<剛体の識別子> {
         if !self.親.contains_key(&識別子) {
             return None;
         }
@@ -44,7 +44,7 @@ impl 動的剛体の素集合 {
     }
 
     pub(super) fn 併合する(&mut self, 一方: 剛体の識別子, 他方: 剛体の識別子) {
-        let (Some(代表一方), Some(代表他方)) = (self.代表元を検索する(一方), self.代表元を検索する(他方)) else {
+        let (Some(代表一方), Some(代表他方)) = (self.find代表元(一方), self.find代表元(他方)) else {
             return;
         };
         if 代表一方 != 代表他方 {
@@ -59,7 +59,7 @@ impl 動的剛体の素集合 {
         let mut 島マップ: BTreeMap<剛体の識別子, Vec<剛体の識別子>> = BTreeMap::new();
         let 剛体一覧: Vec<剛体の識別子> = self.親.keys().copied().collect();
         for 識別子 in 剛体一覧 {
-            if let Some(代表元) = self.代表元を検索する(識別子) {
+            if let Some(代表元) = self.find代表元(識別子) {
                 島マップ.entry(代表元).or_default().push(識別子);
             }
         }

@@ -16,7 +16,7 @@
 
 use super::super::super::substep_record::許容差依存の細分の記録;
 use super::super::alternative_discard_record::{代表の代わりの捨て方, 捨て方を当てた適用規則};
-use super::super::first_cone_crossing::{傾きの正接, 振る回しの度, 最初に滑走した細分を探す, 細分十六本の場合};
+use super::super::first_cone_crossing::{傾きの正接, 振る回しの度, find最初に滑走した細分, 細分十六本の場合};
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 use crate::contact::scene::substep_harness::一つの箱と静的な直方体の場面;
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
@@ -69,7 +69,7 @@ fn 一つの回しの食い違いを綴る(鉛直軸まわりの回しの度: f3
     let 場合 = 細分十六本の場合(鉛直軸まわりの回しの度);
     let 見出し = format!("回し{鉛直軸まわりの回しの度}度");
     println!("[{見出し}] 細分16本の正接{傾きの正接} 離散の印の食い違い");
-    let Some(窓の終わり) = 最初に滑走した細分を探す(&場合, 捨て方を当てた適用規則(代表の代わりの捨て方())) else {
+    let Some(窓の終わり) = find最初に滑走した細分(&場合, 捨て方を当てた適用規則(代表の代わりの捨て方())) else {
         println!("  M [{見出し}] 代わりの捨て方がこの姿勢で1本も滑走しなかった。窓が定まらない");
         return;
     };

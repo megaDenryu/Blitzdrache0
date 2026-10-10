@@ -5,7 +5,7 @@
 
 #![cfg(test)]
 
-use super::anchor_displacement::{合計を求める, 錨からの接線変位の長さの並び};
+use super::anchor_displacement::{calc合計, 錨からの接線変位の長さの並び};
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;
 use crate::contact::static_friction::接線のラグランジュ乗数;
 use crate::rigid_body::配置;
@@ -31,7 +31,7 @@ impl 反復の後の読み取り {
             滑走中の点の数: 接触点集合.iter().filter(|拘束| 拘束.静止摩擦の解の状態().滑走中か()).count(),
             解けなかった集合の数,
             表現の精度が不足した集合の数,
-            錨からの接線変位の合計: 合計を求める(&錨からの接線変位の長さの並び(接触点集合, 配置)),
+            錨からの接線変位の合計: calc合計(&錨からの接線変位の長さの並び(接触点集合, 配置)),
         }
     }
 

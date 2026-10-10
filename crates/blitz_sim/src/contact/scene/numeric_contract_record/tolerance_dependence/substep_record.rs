@@ -6,7 +6,7 @@
 
 #![cfg(test)]
 
-use super::anchor_displacement::合計を求める;
+use super::anchor_displacement::calc合計;
 use super::contact_point_ending::接触点一つの細分の終わりの読み取り;
 use super::entry_reading::第一反復の入口の読み取り;
 use super::first_iteration_correction_trace::第一反復の補正の追跡;
@@ -37,7 +37,7 @@ pub(super) struct 許容差依存の細分の記録 {
 impl 許容差依存の細分の記録 {
     /// 細分の終わりの錨からの接線変位の合計 Σ|Δ_t,i|。計測点0の量である。
     pub(super) fn 終わりの接線変位の合計(&self) -> f64 {
-        合計を求める(&self.終わりの接線変位)
+        calc合計(&self.終わりの接線変位)
     }
 
     /// 最後の反復を終えた直後の円錐の比。反復が1つも無ければ零である。

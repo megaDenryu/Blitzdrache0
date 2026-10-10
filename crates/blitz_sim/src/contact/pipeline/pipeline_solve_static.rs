@@ -5,11 +5,11 @@
 //! 滑走中にはしない。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断13」。
 
-use super::pipeline_error::接触の工程エラー;
+use super::pipeline_error::接触の工程Error;
 use super::pipeline_solver::接触の解法ソルバー;
 use super::pipeline_static_rows::{法線だけを同時に解く, 法線と接線の連立方程式を組む};
 use super::substep_predict::細分の動的剛体;
-use super::tentative_multipliers::仮の乗数の集まりを求める;
+use super::tentative_multipliers::calc仮の乗数の集まり;
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;
 use crate::contact::normal_tangential_system::{混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末};
 use crate::contact::static_friction::接触点集合の仮の乗数の集まり;
@@ -17,7 +17,7 @@ use crate::rigid_body::{剛体, 剛体エラー};
 use crate::rigid_xpbd::{予測の状態, 姿勢自由度の参加者};
 
 impl 接触の解法ソルバー {
-    pub(super) fn 静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程エラー> {
+    pub(super) fn 静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
         let Some(先頭) = 集合.first() else {
             return Ok(());
         };
@@ -38,7 +38,7 @@ impl 接触の解法ソルバー {
             剛体.予測 = 法線だけを同時に解く(集合, 剛体.予測, 台帳剛体);
             return Ok(());
         };
-        let 仮の乗数 = 仮の乗数の集まりを求める(集合, &連立方程式, &同時解, &点を入れた結果);
+        let 仮の乗数 = calc仮の乗数の集まり(集合, &連立方程式, &同時解, &点を入れた結果);
         let 受理 = 受理の材料.円錐の判定を記して判定する(仮の乗数.円錐の内側か(接触物性));
         self.計器.受理の判定を数える(&受理, &連立方程式);
         match 受理 {

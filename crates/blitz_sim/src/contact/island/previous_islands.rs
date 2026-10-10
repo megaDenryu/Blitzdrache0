@@ -11,11 +11,11 @@ use super::contact_island::接触島;
 use super::island_union_find::動的剛体の素集合;
 
 /// 直前の細分が組んだ接触島の分割。
-pub struct 直前の細分の接触島の一覧 {
+pub struct 直前の細分の接触島List {
     島一覧: Vec<接触島>,
 }
 
-impl 直前の細分の接触島の一覧 {
+impl 直前の細分の接触島List {
     /// まだ1本も細分を回していない工程が持つ、空の分割。
     pub fn 空から始める() -> Self {
         Self { 島一覧: Vec::new() }

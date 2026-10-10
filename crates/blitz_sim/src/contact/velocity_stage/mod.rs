@@ -17,4 +17,4 @@ mod stage;
 pub use condition::速度段階の接触点の条件;
 pub use participant::速度段階の参加点;
 pub use result::接触の速度段階の結果;
-pub use stage::{接触の速度段階, 接触点の法線の相対速度を求める};
+pub use stage::{接触の速度段階, calc接触点の法線の相対速度};

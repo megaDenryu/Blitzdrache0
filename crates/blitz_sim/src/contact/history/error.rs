@@ -6,7 +6,7 @@ use thiserror::Error;
 
 /// 接触の履歴の併走と置き換えが拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 接触の履歴エラー {
+pub enum 接触の履歴の併走Error {
     /// 渡された一覧の鍵が昇順に並んでいない。併走は2つの昇順の一覧だけを受ける。
     #[error("接触の鍵の一覧が昇順でない({前の添字}番目の鍵が{添字}番目の鍵より小さくない)")]
     鍵の一覧が昇順でない { 前の添字: usize, 添字: usize },

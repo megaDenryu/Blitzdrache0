@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use super::pipeline_error::接触の工程エラー;
+use super::pipeline_error::接触の工程Error;
 use crate::contact::body_body_contact::剛体と剛体の接触拘束;
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
@@ -20,10 +20,10 @@ pub struct 接触履歴の保持 {
 }
 
 impl 接触履歴の保持 {
-    pub fn 見込みの接触点の数で生成する(見込みの接触点数: usize) -> Self {
+    pub fn from見込みの接触点の数(見込みの接触点数: usize) -> Self {
         Self {
-            剛体どうしの履歴: 剛体どうしの接触の履歴::見込みの接触点の数で生成する(見込みの接触点数),
-            剛体と静的世界の履歴: 剛体と静的世界の接触の履歴::見込みの接触点の数で生成する(見込みの接触点数),
+            剛体どうしの履歴: 剛体どうしの接触の履歴::from見込みの接触点の数(見込みの接触点数),
+            剛体と静的世界の履歴: 剛体と静的世界の接触の履歴::from見込みの接触点の数(見込みの接触点数),
             前の配置一覧: BTreeMap::new(),
         }
     }
@@ -49,7 +49,7 @@ impl 接触履歴の保持 {
         self.剛体と静的世界の履歴.項目を絞り込む(|鍵| !鍵.剛体を含むか(識別子));
     }
 
-    pub fn 履歴を置き換える(&mut self, バッチ: &接触拘束の二つのバッチ) -> Result<(), 接触の工程エラー> {
+    pub fn 履歴を置き換える(&mut self, バッチ: &接触拘束の二つのバッチ) -> Result<(), 接触の工程Error> {
         let mut 終わりの項目剛体: Vec<_> = バッチ.剛体どうしの接触拘束().iter().map(剛体と剛体の接触拘束::細分の終わりの履歴の項目).collect();
         終わりの項目剛体.sort_unstable_by_key(|項目| 項目.鍵());
         self.剛体どうしの履歴.細分の終わりの記録で置き換える(&終わりの項目剛体)?;

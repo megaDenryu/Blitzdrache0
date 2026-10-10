@@ -12,11 +12,11 @@ use crate::contact::normal_tangential_system::単精度の解の内訳;
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
 
 /// 細分1本から読んだ、名前を付けた量の並び。
-pub(super) struct 細分一本から読んだ名前つきの量の並び {
+pub(super) struct 細分一本から読んだ名前つきの量List {
     量: Vec<(&'static str, String)>,
 }
 
-impl 細分一本から読んだ名前つきの量の並び {
+impl 細分一本から読んだ名前つきの量List {
     /// 細分の記録から読む。入口の内訳が無い細分では、連立方程式に由来する量を「内訳が無い」と綴る。
     pub(super) fn 細分の記録から読む(記録: &許容差依存の細分の記録) -> Self {
         let 内訳 = 記録.入口.as_ref().and_then(|入口| 入口.一倍の内訳.as_ref());

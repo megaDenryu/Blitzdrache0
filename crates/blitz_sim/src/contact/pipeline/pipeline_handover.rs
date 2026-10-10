@@ -4,9 +4,9 @@
 //! 持ち越す状態の器だからである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13」「判断16」。
 
-use super::pipeline_error::接触の工程エラー;
+use super::pipeline_error::接触の工程Error;
 use super::pipeline_history::接触履歴の保持;
-use super::substep_placement::細分の予測の前の配置一覧;
+use super::substep_placement::細分の予測の前の配置Map;
 use crate::contact::body_body_contact::剛体と剛体の接触拘束;
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
@@ -16,7 +16,7 @@ impl 接触履歴の保持 {
     /// 前の細分の錨を継続した接触点へ配り、この細分で始まった接触点の錨を予測の前の配置へ置く(判断13・16)。
     /// 新しく始まった接触点を放っておくと、その細分の錨からの接線変位が零になって位置の静止摩擦が1度も効かず、剛体は細分1本ぶんの
     /// 接線の滑りを持ったまま次の細分へ入る。次の細分は2細分ぶんの滑りを1度に戻すことになり、要る接線の乗数が跳ねて円錐を超える。
-    pub(super) fn 履歴を引き継ぐ(&mut self, バッチ: &mut 接触拘束の二つのバッチ, 予測の前の配置一覧: &細分の予測の前の配置一覧) -> Result<(), 接触の工程エラー> {
+    pub(super) fn 履歴を引き継ぐ(&mut self, バッチ: &mut 接触拘束の二つのバッチ, 予測の前の配置一覧: &細分の予測の前の配置Map) -> Result<(), 接触の工程Error> {
         let 持ち込み剛体: Vec<_> = バッチ.剛体どうしの接触拘束().iter().map(剛体と剛体の接触拘束::併走へ持ち込む履歴の項目).collect();
         let 対応剛体: Vec<_> = self.剛体どうしの履歴.新しい細分の接触と併走する(&持ち込み剛体)?.対応付け一覧().to_vec();
         for (拘束, 対応) in バッチ.剛体どうしの接触拘束を反復のために借りる().iter_mut().zip(&対応剛体) {

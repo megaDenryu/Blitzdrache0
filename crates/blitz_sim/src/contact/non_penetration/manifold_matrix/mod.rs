@@ -12,7 +12,7 @@ mod reduced_system;
 use blitz_collision::contact_set::接触点の上限;
 use blitz_math::{メートル, 逆キログラム};
 
-use super::super::symmetric_system::特異を避ける正則化を求める;
+use super::super::symmetric_system::calc特異を避ける正則化;
 use super::manifold_active_set::法線の有効集合;
 use super::manifold_row::非貫通の接触点集合の一行;
 use crate::xpbd::ラグランジュ乗数;
@@ -28,7 +28,7 @@ pub struct 接触点集合の法線の有効逆質量行列 {
 impl 接触点集合の法線の有効逆質量行列 {
     /// 接触点集合の行の一覧から組む。W は対称であるため、下三角を求めて上三角へ写す。
     /// 注意: 行の数が接触点の上限を超える集合は衝突数学層の不変条件の破れであり、添字の範囲外として落ちる。
-    pub fn 行の一覧から生成する(行: &[非貫通の接触点集合の一行]) -> Self {
+    pub fn from行の一覧(行: &[非貫通の接触点集合の一行]) -> Self {
         let mut 成分 = [[0.0; 接触点の上限]; 接触点の上限];
         for (i, 自分) in 行.iter().enumerate() {
             for (j, 相手) in 行.iter().enumerate().take(i + 1) {
@@ -52,7 +52,7 @@ impl 接触点集合の法線の有効逆質量行列 {
 
     /// 特異な連立方程式を避けるために対角へ足す正則化。残る食い込みは正則化 × 乗数(実測の桁で1e-9メートル)である。
     pub fn 特異を避ける正則化(&self) -> 逆キログラム {
-        逆キログラム::生成する(特異を避ける正則化を求める(&self.成分, self.次数)).unwrap_or_else(|誤り| panic!("対角の成分は0以上の有限値である: {誤り}"))
+        逆キログラム::生成する(calc特異を避ける正則化(&self.成分, self.次数)).unwrap_or_else(|誤り| panic!("対角の成分は0以上の有限値である: {誤り}"))
     }
 
     /// 求めた乗数の増分がこの行の隔たりを動かす長さ Σ_j W_ij Δλ_j。侵入が残る行を拾うために読む。

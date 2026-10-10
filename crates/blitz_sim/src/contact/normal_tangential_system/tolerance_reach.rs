@@ -29,7 +29,7 @@ impl Default for 行を積む閾値の倍率 {
 }
 
 impl 行を積む閾値の倍率 {
-    pub fn 比から生成する(比: f32) -> Self {
+    pub fn from比(比: f32) -> Self {
         Self { 比 }
     }
 

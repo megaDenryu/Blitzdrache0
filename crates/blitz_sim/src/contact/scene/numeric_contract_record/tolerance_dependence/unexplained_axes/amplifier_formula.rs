@@ -15,7 +15,7 @@ pub(super) struct 増幅器の式 {
 }
 
 impl 増幅器の式 {
-    pub(super) fn 正接と刻み幅から生成する(傾きの正接: f32, 細分の刻み幅の秒: f32) -> Self {
+    pub(super) fn from正接と刻み幅(傾きの正接: f32, 細分の刻み幅の秒: f32) -> Self {
         Self {
             傾きの正接: f64::from(傾きの正接),
             細分の刻み幅の秒: f64::from(細分の刻み幅の秒),

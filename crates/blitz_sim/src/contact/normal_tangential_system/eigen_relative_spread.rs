@@ -10,7 +10,7 @@
 
 #![cfg(test)]
 
-use super::decade_histogram::{最も広い隙間を探す, 桁ごとの度数};
+use super::decade_histogram::{find最も広い隙間, 桁ごとの度数};
 use super::solution_breakdown::単精度の解の内訳;
 
 // 数える桁の本数。第0番は相対値が 1e-8 より小さい向き、第i番は 1e-(9-i) 以上 1e-(8-i) 未満の向きである。
@@ -50,7 +50,7 @@ impl 固有値を最大で割った相対値の広がり {
             self.桁ごとの度数.一つ数える(*値);
         }
         相対値.dedup();
-        let Some((下端, 上端)) = 最も広い隙間を探す(&相対値) else {
+        let Some((下端, 上端)) = find最も広い隙間(&相対値) else {
             return;
         };
         self.最も広い隙間の下端の最大 = self.最も広い隙間の下端の最大.max(下端);

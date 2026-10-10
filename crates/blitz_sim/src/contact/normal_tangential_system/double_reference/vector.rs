@@ -19,27 +19,27 @@ pub(in crate::contact) struct 倍精度の三次元ベクトル {
 }
 
 impl 倍精度の三次元ベクトル {
-    pub(in crate::contact) fn 成分から生成する(x: f64, y: f64, z: f64) -> Self {
+    pub(in crate::contact) fn from成分(x: f64, y: f64, z: f64) -> Self {
         Self { x, y, z }
     }
 
     pub(in crate::contact) fn 零() -> Self {
-        Self::成分から生成する(0.0, 0.0, 0.0)
+        Self::from成分(0.0, 0.0, 0.0)
     }
 
     /// 二段の位置を倍精度へ広げる。粗い位置と細かい位置の和は倍精度で厳密に表せるため、値は1ビットも変わらない。
     /// 単精度の位置は細かい位置が零の二段の位置として広げるため、単精度の位置だけを広げる口は持たない。
     pub(in crate::contact) fn 二段の位置から広げる<空間種: 空間>(二段: 二段の位置<空間種>) -> Self {
         let 和 = 二段.倍精度で評価した位置();
-        Self::成分から生成する(和.x().値(), 和.y().値(), 和.z().値())
+        Self::from成分(和.x().値(), 和.y().値(), 和.z().値())
     }
 
     pub(in crate::contact) fn 単精度の変位から広げる<空間種: 空間>(単精度: 変位<空間種>) -> Self {
-        Self::成分から生成する(f64::from(単精度.x().値()), f64::from(単精度.y().値()), f64::from(単精度.z().値()))
+        Self::from成分(f64::from(単精度.x().値()), f64::from(単精度.y().値()), f64::from(単精度.z().値()))
     }
 
     pub(in crate::contact) fn 単精度の方向から広げる<空間種: 空間>(単精度: 方向<空間種>) -> Self {
-        Self::成分から生成する(f64::from(単精度.x()), f64::from(単精度.y()), f64::from(単精度.z()))
+        Self::from成分(f64::from(単精度.x()), f64::from(単精度.y()), f64::from(単精度.z()))
     }
 
     pub(in crate::contact) fn x(&self) -> f64 {
@@ -55,15 +55,15 @@ impl 倍精度の三次元ベクトル {
     }
 
     pub(in crate::contact) fn 足す(&self, 相手: &Self) -> Self {
-        Self::成分から生成する(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
+        Self::from成分(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
     }
 
     pub(in crate::contact) fn 引く(&self, 相手: &Self) -> Self {
-        Self::成分から生成する(self.x - 相手.x, self.y - 相手.y, self.z - 相手.z)
+        Self::from成分(self.x - 相手.x, self.y - 相手.y, self.z - 相手.z)
     }
 
     pub(in crate::contact) fn 比で伸ばす(&self, 比: f64) -> Self {
-        Self::成分から生成する(self.x * 比, self.y * 比, self.z * 比)
+        Self::from成分(self.x * 比, self.y * 比, self.z * 比)
     }
 
     pub(in crate::contact) fn 内積(&self, 相手: &Self) -> f64 {
@@ -71,7 +71,7 @@ impl 倍精度の三次元ベクトル {
     }
 
     pub(in crate::contact) fn 外積(&self, 相手: &Self) -> Self {
-        Self::成分から生成する(self.y * 相手.z - self.z * 相手.y, self.z * 相手.x - self.x * 相手.z, self.x * 相手.y - self.y * 相手.x)
+        Self::from成分(self.y * 相手.z - self.z * 相手.y, self.z * 相手.x - self.x * 相手.z, self.x * 相手.y - self.y * 相手.x)
     }
 
     pub(in crate::contact) fn 長さ(&self) -> f64 {

@@ -16,7 +16,7 @@ pub(in crate::contact) struct 倍精度の連立方程式の有効集合 {
 }
 
 impl 倍精度の連立方程式の有効集合 {
-    pub(in crate::contact) fn ビット並びから生成する(ビット並び: u8) -> Self {
+    pub(in crate::contact) fn fromビット並び(ビット並び: u8) -> Self {
         Self { ビット並び }
     }
 

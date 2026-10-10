@@ -41,7 +41,7 @@ impl 倍精度の姿勢 {
     fn xyzw配列から組む(xyzw: [f32; 4]) -> Self {
         let [x, y, z, w] = xyzw;
         Self {
-            ベクトル部: 倍精度の三次元ベクトル::成分から生成する(f64::from(x), f64::from(y), f64::from(z)),
+            ベクトル部: 倍精度の三次元ベクトル::from成分(f64::from(x), f64::from(y), f64::from(z)),
             スカラー部: f64::from(w),
         }
     }

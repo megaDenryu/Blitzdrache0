@@ -12,7 +12,7 @@ use blitz_math::メートル毎秒;
 use super::super::body_static_contact::剛体と静的世界の接触拘束;
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::super::history::接触の対応付け;
-use super::super::velocity_stage::接触点の法線の相対速度を求める;
+use super::super::velocity_stage::calc接触点の法線の相対速度;
 use super::static_friction_method::場面の静止摩擦の解き方;
 use super::substep_harness::一つの箱と静的な直方体の場面;
 use super::substep_iteration_result::一回の反復の結果;
@@ -38,7 +38,7 @@ impl 一つの箱と静的な直方体の場面 {
         バッチ
             .剛体と静的世界の接触拘束()
             .iter()
-            .map(|拘束| 接触点の法線の相対速度を求める(拘束.速度段階の剛体の参加点(&参加者, 予測の運動状態), 拘束.速度段階の静的世界の参加点(), 拘束.引数().接触法線))
+            .map(|拘束| calc接触点の法線の相対速度(拘束.速度段階の剛体の参加点(&参加者, 予測の運動状態), 拘束.速度段階の静的世界の参加点(), 拘束.引数().接触法線))
             .collect()
     }
 

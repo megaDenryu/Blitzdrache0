@@ -26,7 +26,7 @@ pub(super) struct 坂の上の二段の箱の幾何 {
 }
 
 impl 坂の上の二段の箱の幾何 {
-    pub(super) fn 傾きの正接から生成する(傾きの正接: f32) -> Self {
+    pub(super) fn from傾きの正接(傾きの正接: f32) -> Self {
         Self { 傾きの正接 }
     }
 

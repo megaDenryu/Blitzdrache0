@@ -43,7 +43,7 @@ pub(in crate::contact::pipeline) fn 一つの適用規則を綴る(見出し: &s
     let Ok(摩擦) = 摩擦係数::try_new(0.6) else {
         panic!("摩擦係数を作れない");
     };
-    let mut 場面 = 坂の上の二段の箱の場面::生成する(0.55, 摩擦);
+    let mut 場面 = 坂の上の二段の箱の場面::new(0.55, 摩擦);
     場面.工程.解法.計器.許容差の適用規則を差し替える(適用規則);
     let 初め = 下り向きの変位(&場面);
     let mut 全体: BTreeMap<&'static str, usize> = BTreeMap::new();
