@@ -11,7 +11,7 @@
 
 use super::coordinate_limit::形状の座標の絶対値の上限メートル;
 use super::local_axis::形の局所座標の軸;
-use super::local_error::形の局所座標の生成エラー;
+use super::local_error::形の局所座標の生成Error;
 
 /// 形が共有する局所座標系での、2つの位置の差。成分の並びはx・y・zであり、単位はメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -23,22 +23,22 @@ pub struct 形の局所座標の変位 {
 
 impl 形の局所座標の変位 {
     /// 成分が有限でありその絶対値が上限に収まることを確かめて作る。
-    pub fn 生成する(xのメートル: f64, yのメートル: f64, zのメートル: f64) -> Result<Self, 形の局所座標の生成エラー> {
+    pub fn try_new(xのメートル: f64, yのメートル: f64, zのメートル: f64) -> Result<Self, 形の局所座標の生成Error> {
         if [xのメートル, yのメートル, zのメートル].into_iter().any(|値| !値.is_finite()) {
-            return Err(形の局所座標の生成エラー::変位の成分が有限でない);
+            return Err(形の局所座標の生成Error::変位の成分が有限でない);
         }
         if [xのメートル, yのメートル, zのメートル].into_iter().any(|値| 値.abs() > f64::from(形状の座標の絶対値の上限メートル)) {
-            return Err(形の局所座標の生成エラー::変位の成分の絶対値が上限を越えている);
+            return Err(形の局所座標の生成Error::変位の成分の絶対値が上限を越えている);
         }
-        Ok(Self::演算の結果から組む(xのメートル, yのメートル, zのメートル))
+        Ok(Self::from演算の結果(xのメートル, yのメートル, zのメートル))
     }
 
     // どこへも進まない変位。軸ごとの寄与を畳んで組み立てる操作の始まりに使う。
     pub(crate) fn 零() -> Self {
-        Self::演算の結果から組む(0.0, 0.0, 0.0)
+        Self::from演算の結果(0.0, 0.0, 0.0)
     }
 
-    pub(crate) fn 演算の結果から組む(xのメートル: f64, yのメートル: f64, zのメートル: f64) -> Self {
+    pub(crate) fn from演算の結果(xのメートル: f64, yのメートル: f64, zのメートル: f64) -> Self {
         Self {
             xのメートル, yのメートル, zのメートル
         }
@@ -69,7 +69,7 @@ impl 形の局所座標の変位 {
     }
 
     // 成分の絶対値が最も大きい軸。並んだときは並びの先の軸を選ぶ。3つとも零で軸が定まらないなら値なしを返す。
-    pub(crate) fn 絶対値が最も大きい軸を求める(self) -> Option<形の局所座標の軸> {
+    pub(crate) fn find絶対値が最も大きい軸(self) -> Option<形の局所座標の軸> {
         let mut 最も大きい軸 = 形の局所座標の軸::X軸;
         for 軸 in [形の局所座標の軸::Y軸, 形の局所座標の軸::Z軸] {
             if self.軸に沿ったメートル(軸).abs() > self.軸に沿ったメートル(最も大きい軸).abs() {
@@ -80,15 +80,15 @@ impl 形の局所座標の変位 {
     }
 
     pub(crate) fn 加える(self, 相手: Self) -> Self {
-        Self::演算の結果から組む(self.xのメートル + 相手.xのメートル, self.yのメートル + 相手.yのメートル, self.zのメートル + 相手.zのメートル)
+        Self::from演算の結果(self.xのメートル + 相手.xのメートル, self.yのメートル + 相手.yのメートル, self.zのメートル + 相手.zのメートル)
     }
 
     pub(crate) fn 引く(self, 相手: Self) -> Self {
-        Self::演算の結果から組む(self.xのメートル - 相手.xのメートル, self.yのメートル - 相手.yのメートル, self.zのメートル - 相手.zのメートル)
+        Self::from演算の結果(self.xのメートル - 相手.xのメートル, self.yのメートル - 相手.yのメートル, self.zのメートル - 相手.zのメートル)
     }
 
     pub(crate) fn 実数倍する(self, 倍率: f64) -> Self {
-        Self::演算の結果から組む(self.xのメートル * 倍率, self.yのメートル * 倍率, self.zのメートル * 倍率)
+        Self::from演算の結果(self.xのメートル * 倍率, self.yのメートル * 倍率, self.zのメートル * 倍率)
     }
 
     pub(crate) fn 内積(self, 相手: Self) -> f64 {
@@ -96,7 +96,7 @@ impl 形の局所座標の変位 {
     }
 
     pub(crate) fn 外積(self, 相手: Self) -> Self {
-        Self::演算の結果から組む(
+        Self::from演算の結果(
             self.yのメートル * 相手.zのメートル - self.zのメートル * 相手.yのメートル,
             self.zのメートル * 相手.xのメートル - self.xのメートル * 相手.zのメートル,
             self.xのメートル * 相手.yのメートル - self.yのメートル * 相手.xのメートル,

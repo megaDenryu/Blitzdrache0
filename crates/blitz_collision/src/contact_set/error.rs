@@ -6,14 +6,14 @@
 use blitz_math::方向エラー;
 use thiserror::Error;
 
-use crate::shape::形の局所座標の生成エラー;
+use crate::shape::形の局所座標の生成Error;
 
 /// 接触点集合の問い合わせで破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 接触点集合の問い合わせError {
     /// 切り抜きが導いた接触の点を局所座標の位置として作れなかった。
     #[error("接触点集合の点を作れない: {0}")]
-    接触の点を作れない(#[from] 形の局所座標の生成エラー),
+    接触の点を作れない(#[from] 形の局所座標の生成Error),
     /// 求めた共有の法線を単位方向へ狭められなかった。
     #[error("接触点集合の共有の単位法線を作れない: {0}")]
     共有の単位法線を作れない(#[from] 方向エラー),

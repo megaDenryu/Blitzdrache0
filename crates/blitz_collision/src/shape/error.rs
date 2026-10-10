@@ -8,7 +8,7 @@ use super::coordinate_limit::形状の座標の絶対値の上限メートル;
 
 /// 直方体の生成が拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 直方体の生成エラー {
+pub enum 直方体の生成Error {
     /// 任意姿勢の直方体の中心に有限でない成分が含まれる。
     #[error("直方体の中心の{軸}成分に有限でない値が含まれる")]
     中心が有限でない {

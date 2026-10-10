@@ -55,7 +55,7 @@ mod tests {
     use crate::shape::形の局所座標の変位;
 
     fn 変位(x: f64, y: f64, z: f64) -> 形の局所座標の変位 {
-        match 形の局所座標の変位::生成する(x, y, z) {
+        match 形の局所座標の変位::try_new(x, y, z) {
             Ok(変位) => 変位,
             Err(誤り) => panic!("試験用の変位を作れなかった: {誤り}"),
         }

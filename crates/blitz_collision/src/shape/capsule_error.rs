@@ -10,7 +10,7 @@ use super::coordinate_limit::形状の座標の絶対値の上限メートル;
 
 /// カプセルの生成が拒否する理由。掃引の変位を添えたカプセルの生成もこの型で拒む。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum カプセルの生成エラー {
+pub enum カプセルの生成Error {
     /// カプセルの半径が0以下か、有限でない値だった。
     #[error("カプセルの半径が正の有限値でない")]
     カプセルの半径が正の有限値でない,

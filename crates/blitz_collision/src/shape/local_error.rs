@@ -10,7 +10,7 @@ use super::coordinate_limit::形状の座標の絶対値の上限メートル;
 
 /// 形の局所座標の位置と変位を作るときに破れる条件。成分の有限性と、成分の絶対値の上限の2つである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 形の局所座標の生成エラー {
+pub enum 形の局所座標の生成Error {
     /// 位置の3成分のどれかが有限でない値だった。
     #[error("形の局所座標の位置の成分に有限でない値が含まれる")]
     位置の成分が有限でない,

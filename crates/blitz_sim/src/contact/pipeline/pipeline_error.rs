@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
-use blitz_collision::shape::直方体の生成エラー;
+use blitz_collision::shape::直方体の生成Error;
 use blitz_math::方向エラー;
 
 use crate::contact::generation_error::接触拘束の生成Error;
@@ -37,7 +37,7 @@ pub enum 接触の工程Error {
     材質が登録されていない { 識別子: 剛体の識別子 },
 
     #[error("直方体の生成エラー: {0}")]
-    直方体の生成エラー(#[from] 直方体の生成エラー),
+    直方体の生成エラー(#[from] 直方体の生成Error),
 
     #[error("クォータニオンエラー: {0}")]
     クォータニオンエラー(#[from] blitz_math::クォータニオンエラー),
