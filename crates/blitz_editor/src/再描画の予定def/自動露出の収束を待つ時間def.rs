@@ -7,7 +7,7 @@
 use std::time::{Duration, Instant};
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_engine::auto_exposure::{自動補正段の上下限, 露出の適応速度};
+use blitz_engine::自動露出::{自動補正段の上下限, 露出の適応速度};
 
 /// 自動露出の収束を待つ時間とは、自動露出が帯の端から端まで動くのにかかる時間のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,7 +54,7 @@ impl 自動露出の収束を待つ時間 {
 mod tests {
     use std::time::Duration;
 
-    use blitz_engine::auto_exposure::{自動補正段の上下限, 補正段毎秒, 露出の適応速度};
+    use blitz_engine::自動露出::{自動補正段の上下限, 補正段毎秒, 露出の適応速度};
 
     use super::自動露出の収束を待つ時間;
 
