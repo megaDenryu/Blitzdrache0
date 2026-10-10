@@ -22,7 +22,7 @@ impl 剛体の識別子 {
 
     /// 剛体の識別子を空間索引の識別子へ写す(判断23)。
     pub fn 空間索引の識別子へ写す(self) -> blitz_collision::dynamic_index::動く形の識別子 {
-        blitz_collision::dynamic_index::動く形の識別子::番号から生成する(u64::from(self.0))
+        blitz_collision::dynamic_index::動く形の識別子::from番号(u64::from(self.0))
     }
 
     /// 空間索引の識別子を剛体の識別子へ写す(判断23)。

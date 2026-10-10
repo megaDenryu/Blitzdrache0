@@ -104,7 +104,7 @@ pub use box_pair_query::{二つの直方体の重なりの接触点集合, 直�
 pub use box_triangle_feature::直方体と三角形の接触の特徴の対;
 pub use box_triangle_query::{直方体と三角形の接触点集合の問い合わせ, 直方体と三角形の重なりの接触点集合};
 pub use cross_axis_preference::外積の軸へ切り替える優位幅メートル;
-pub use error::接触点集合の問い合わせエラー;
+pub use error::接触点集合の問い合わせError;
 pub use generation_margin::接触生成の余白メートル;
 pub use manifold::接触点集合;
 pub use manifold_capacity::接触点の上限;

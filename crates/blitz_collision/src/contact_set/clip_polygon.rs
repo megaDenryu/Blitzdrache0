@@ -13,7 +13,7 @@
 use crate::shape::形の局所座標の位置;
 
 use super::clip_feature_pair::切り抜きの特徴の対;
-use super::error::接触点集合の問い合わせエラー;
+use super::error::接触点集合の問い合わせError;
 use super::manifold_capacity::接触点の上限;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -24,7 +24,7 @@ pub(super) struct 多角形の頂点<参照側の特徴: Copy, 入射側の特�
 }
 
 impl<参照側の特徴: Copy, 入射側の特徴: Copy> 多角形の頂点<参照側の特徴, 入射側の特徴> {
-    pub(super) fn 生成する(
+    pub(super) fn new(
         位置: 形の局所座標の位置, この頂点の特徴の対: 切り抜きの特徴の対<参照側の特徴, 入射側の特徴>, 次の頂点への辺の特徴の対: 切り抜きの特徴の対<参照側の特徴, 入射側の特徴>
     ) -> Self {
         Self {
@@ -57,9 +57,9 @@ impl<参照側の特徴: Copy, 入射側の特徴: Copy> 切り抜き中の多�
         Self { 頂点: [None; 接触点の上限], 件数: 0 }
     }
 
-    pub(super) fn 頂点を1つ積む(&mut self, 頂点: 多角形の頂点<参照側の特徴, 入射側の特徴>) -> Result<(), 接触点集合の問い合わせエラー> {
+    pub(super) fn 頂点を1つ積む(&mut self, 頂点: 多角形の頂点<参照側の特徴, 入射側の特徴>) -> Result<(), 接触点集合の問い合わせError> {
         let Some(置き場) = self.頂点.get_mut(self.件数) else {
-            return Err(接触点集合の問い合わせエラー::受け皿の上限を越えた { 上限: 接触点の上限 });
+            return Err(接触点集合の問い合わせError::受け皿の上限を越えた { 上限: 接触点の上限 });
         };
         *置き場 = Some(頂点);
         self.件数 += 1;

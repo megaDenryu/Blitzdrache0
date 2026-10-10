@@ -14,7 +14,7 @@ use super::identifier::動く形の識別子;
 
 /// ゆとりの幅の生成が拒む理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 箱に持たせるゆとりの幅の生成エラー {
+pub enum 箱に持たせるゆとりの幅の生成Error {
     /// 幅が有限でない。
     #[error("箱に持たせるゆとりの幅が有限でない")]
     幅が有限でない,
@@ -28,7 +28,7 @@ pub enum 箱に持たせるゆとりの幅の生成エラー {
 
 /// 動く形の登録・除去・箱の更新が拒む理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 動く形の空間索引の操作エラー {
+pub enum 動く形の空間索引の操作Error {
     /// 同じ識別子の形が既に登録されている。
     #[error("識別子{}の動く形は既に登録されている", .識別子.番号())]
     識別子が既に登録されている {
@@ -54,7 +54,7 @@ pub enum 動く形の空間索引の操作エラー {
 
 /// 動く形の索引への問い合わせで破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 動く形の空間索引の問い合わせエラー {
+pub enum 動く形の空間索引の問い合わせError {
     /// 覆いの端に有限でない成分が含まれる。
     #[error("動く形の索引へ渡した覆いの端に有限でない値が含まれる")]
     覆いの端が有限でない,

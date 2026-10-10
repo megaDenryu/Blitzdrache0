@@ -2,7 +2,7 @@
 
 use thiserror::Error;
 
-use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせエラー, 動く形の空間索引の操作エラー};
+use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
 use blitz_collision::shape::直方体の生成エラー;
 use blitz_math::方向エラー;
 
@@ -25,10 +25,10 @@ pub enum 接触の工程Error {
     接触の履歴エラー(#[from] 接触の履歴の併走Error),
 
     #[error("空間索引の操作エラー: {0}")]
-    空間索引の操作エラー(#[from] 動く形の空間索引の操作エラー),
+    空間索引の操作エラー(#[from] 動く形の空間索引の操作Error),
 
     #[error("空間索引の問い合わせエラー: {0}")]
-    空間索引の問い合わせエラー(#[from] 動く形の空間索引の問い合わせエラー),
+    空間索引の問い合わせエラー(#[from] 動く形の空間索引の問い合わせError),
 
     #[error("剛体 {識別子:?} の形状が登録されていない")]
     形状が登録されていない { 識別子: 剛体の識別子 },
@@ -46,5 +46,5 @@ pub enum 接触の工程Error {
     方向エラー(#[from] 方向エラー),
 
     #[error("接触点集合の問い合わせエラー: {0}")]
-    接触点集合の問い合わせエラー(#[from] blitz_collision::contact_set::接触点集合の問い合わせエラー),
+    接触点集合の問い合わせエラー(#[from] blitz_collision::contact_set::接触点集合の問い合わせError),
 }

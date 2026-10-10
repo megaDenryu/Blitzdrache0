@@ -10,7 +10,7 @@ use crate::shape::形の局所座標の生成エラー;
 
 /// 接触点集合の問い合わせで破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 接触点集合の問い合わせエラー {
+pub enum 接触点集合の問い合わせError {
     /// 切り抜きが導いた接触の点を局所座標の位置として作れなかった。
     #[error("接触点集合の点を作れない: {0}")]
     接触の点を作れない(#[from] 形の局所座標の生成エラー),

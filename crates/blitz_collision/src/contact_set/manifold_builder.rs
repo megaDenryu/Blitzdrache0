@@ -9,7 +9,7 @@
 
 use blitz_math::{ローカル, 方向};
 
-use super::error::接触点集合の問い合わせエラー;
+use super::error::接触点集合の問い合わせError;
 use super::manifold::接触点集合;
 use super::manifold_capacity::接触点の上限;
 use super::solver_candidate_point::接触解法の候補点;
@@ -26,16 +26,16 @@ impl<特徴の識別: Copy> 接触解法の候補点を積む器<特徴の識別
         }
     }
 
-    pub(super) fn 接触解法の候補点を1つ積む(&mut self, 点: 接触解法の候補点<特徴の識別>) -> Result<(), 接触点集合の問い合わせエラー> {
+    pub(super) fn 接触解法の候補点を1つ積む(&mut self, 点: 接触解法の候補点<特徴の識別>) -> Result<(), 接触点集合の問い合わせError> {
         let Some(置き場) = self.候補点.get_mut(self.件数) else {
-            return Err(接触点集合の問い合わせエラー::受け皿の上限を越えた { 上限: 接触点の上限 });
+            return Err(接触点集合の問い合わせError::受け皿の上限を越えた { 上限: 接触点の上限 });
         };
         *置き場 = Some(点);
         self.件数 += 1;
         Ok(())
     }
 
-    pub(super) fn 共有の単位法線を添えて集合にする(self, 共有の単位法線: 方向<ローカル>) -> 接触点集合<特徴の識別> {
-        接触点集合::生成する(共有の単位法線, self.候補点, self.件数)
+    pub(super) fn into接触点集合(self, 共有の単位法線: 方向<ローカル>) -> 接触点集合<特徴の識別> {
+        接触点集合::new(共有の単位法線, self.候補点, self.件数)
     }
 }

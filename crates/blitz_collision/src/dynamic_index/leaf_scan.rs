@@ -13,7 +13,7 @@
 
 use crate::shape::大域の軸平行の直方体;
 
-use super::error::動く形の空間索引の問い合わせエラー;
+use super::error::動く形の空間索引の問い合わせError;
 use super::identifier::動く形の識別子;
 use super::node::ノードの中身;
 use super::traversal_stack::動く形の木の走査のスタック;
@@ -26,8 +26,8 @@ pub(super) struct 覆いに触れる葉の走査<'木> {
 }
 
 impl<'木> 覆いに触れる葉の走査<'木> {
-    pub(super) fn 根から始める(木: &'木 動く形の境界箱の木, 覆い: 大域の軸平行の直方体) -> Result<Self, 動く形の空間索引の問い合わせエラー> {
-        let mut スタック = 動く形の木の走査のスタック::空の状態から始める();
+    pub(super) fn 根から始める(木: &'木 動く形の境界箱の木, 覆い: 大域の軸平行の直方体) -> Result<Self, 動く形の空間索引の問い合わせError> {
+        let mut スタック = 動く形の木の走査のスタック::empty();
         if let Some(根) = 木.根() {
             スタック.積む(根)?;
         }
@@ -35,7 +35,7 @@ impl<'木> 覆いに触れる葉の走査<'木> {
     }
 
     // 次の候補の識別子。覆いに触れる葉をすべて出し切ったら値なしを返す。
-    pub(super) fn 次の葉の識別子を取り出す(&mut self) -> Result<Option<動く形の識別子>, 動く形の空間索引の問い合わせエラー> {
+    pub(super) fn 次の葉の識別子を取り出す(&mut self) -> Result<Option<動く形の識別子>, 動く形の空間索引の問い合わせError> {
         while let Some(位置) = self.スタック.取り出す() {
             let ノード = self.木.ノードを読む(位置);
             if !ノード.境界().相手と交わるか(&self.覆い) {
