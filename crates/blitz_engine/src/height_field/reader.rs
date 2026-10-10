@@ -11,7 +11,7 @@ use super::load_error::高さ場の読み込みError;
 use super::query_result::地表高さの問い合わせ結果;
 use super::segment_query_result::線分が最初に当たる地表の問い合わせ結果;
 use super::stable_id::世界の高さ場の安定IDの文字列;
-use crate::asset::{アセットID, カタログ, 実行時形式から高さ場を読む, 実行時形式のファイル};
+use crate::asset::{アセットID, カタログ, try_実行時形式から高さ場を読む, 実行時形式のファイル};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 高さ場の読み口 {
@@ -29,7 +29,7 @@ impl 高さ場の読み口 {
             return Ok(Self::高さ場を持たない世界);
         };
         let ファイル = 実行時形式のファイル::fromファイル(パス);
-        Ok(Self::高さ場を持つ世界(実行時形式から高さ場を読む(&ファイル.バイト列を読む()?)?))
+        Ok(Self::高さ場を持つ世界(try_実行時形式から高さ場を読む(&ファイル.try_バイト列を読む()?)?))
     }
 
     pub fn calc大域の水平位置の地表高さ(&self, 位置: 大域ワールド位置) -> 地表高さの問い合わせ結果 {

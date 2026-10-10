@@ -8,17 +8,17 @@ use crate::asset::{joint::ジョイント, skin_data::スキンデータ, skin_v
 
 const ジョイント最小長: usize = 105;
 
-pub(in crate::asset::runtime_format::scene) fn 読む(入力: &mut 読取位置<'_>) -> Result<Option<スキンデータ>, アセットの実行時形式の読み書きError> {
-    match 入力.u8()? {
+pub(in crate::asset::runtime_format::scene) fn try_読む(入力: &mut 読取位置<'_>) -> Result<Option<スキンデータ>, アセットの実行時形式の読み書きError> {
+    match 入力.try_u8()? {
         0 => Ok(None),
         1 => {
-            let ジョイント数 = 入力.件数(ジョイント最小長)?;
+            let ジョイント数 = 入力.try_件数(ジョイント最小長)?;
             if ジョイント数 == 0 {
                 return Err(アセットの実行時形式の読み書きError::ジョイントなし);
             }
             let mut ジョイント一覧 = Vec::with_capacity(ジョイント数);
             for ジョイント添字 in 0..ジョイント数 {
-                ジョイント一覧.push(ジョイントを読む(入力, ジョイント添字)?);
+                ジョイント一覧.push(try_ジョイントを読む(入力, ジョイント添字)?);
             }
             Ok(Some(スキンデータ { ジョイント一覧 }))
         }
@@ -26,10 +26,10 @@ pub(in crate::asset::runtime_format::scene) fn 読む(入力: &mut 読取位置<
     }
 }
 
-fn ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント添字: usize) -> Result<ジョイント, アセットの実行時形式の読み書きError> {
-    let 親添字 = match 入力.u8()? {
+fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント添字: usize) -> Result<ジョイント, アセットの実行時形式の読み書きError> {
+    let 親添字 = match 入力.try_u8()? {
         0 => None,
-        1 => Some(入力.usize()?),
+        1 => Some(入力.try_usize()?),
         不正 => return Err(アセットの実行時形式の読み書きError::不正な有無判別値(不正)),
     };
     if let Some(親添字) = 親添字
@@ -37,19 +37,19 @@ fn ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント添字
     {
         return Err(アセットの実行時形式の読み書きError::親添字順序違反 { ジョイント添字, 親添字 });
     }
-    let 逆バインド行列 = 変換::<ローカル, ローカル>::from列優先配列(super::matrix::行列を読む(入力)?);
+    let 逆バインド行列 = 変換::<ローカル, ローカル>::from列優先配列(super::matrix::try_行列を読む(入力)?);
     Ok(ジョイント {
         親添字,
         逆バインド行列,
-        バインド時: 静的trsを読む(入力)?,
+        バインド時: try_静的trsを読む(入力)?,
     })
 }
 
-fn 静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, アセットの実行時形式の読み書きError> {
+fn try_静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, アセットの実行時形式の読み書きError> {
     Ok(静的TRS {
-        平行移動: [入力.f32()?, 入力.f32()?, 入力.f32()?],
-        回転: [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
-        スケール: [入力.f32()?, 入力.f32()?, 入力.f32()?],
+        平行移動: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
+        回転: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
+        スケール: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
     })
 }
 

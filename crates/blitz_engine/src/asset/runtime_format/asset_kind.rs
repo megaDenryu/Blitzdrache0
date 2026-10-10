@@ -27,7 +27,7 @@ impl 実行時アセットKind {
         }
     }
 
-    pub(super) fn 番号から読む(番号: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
+    pub(super) fn try_番号から読む(番号: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
         match 番号 {
             1 => Ok(Self::シーン),
             2 => Ok(Self::カタログ),

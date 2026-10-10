@@ -6,8 +6,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
-use crate::asset::runtime_format::実行時形式からシーンを読む;
+use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use crate::asset::runtime_format::try_実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::静的シーンを作る;
 use crate::asset::アセットの実行時形式の読み書きError;
 use crate::static_shape::shape_fixture::calc建物1棟の静的物理形状;
@@ -19,18 +19,18 @@ fn 材料のシーン() -> crate::asset::シーンデータ {
 
 fn 版6バイト列を作る() -> Vec<u8> {
     let 内容 = super::シーン内容を書く(&材料のシーン()).unwrap();
-    実行時アセットを格納する(アセット形式版::V6, 実行時アセットKind::シーン, &内容).unwrap()
+    try_実行時アセットを格納する(アセット形式版::V6, 実行時アセットKind::シーン, &内容).unwrap()
 }
 
 #[test]
 fn 版6のシーンを最新版へ変換して読む() {
-    assert_eq!(実行時形式からシーンを読む(&版6バイト列を作る()).unwrap(), 材料のシーン());
+    assert_eq!(try_実行時形式からシーンを読む(&版6バイト列を作る()).unwrap(), 材料のシーン());
 }
 
 #[test]
 fn 版6と最新版の違いは共通ヘッダーの形式版だけである() {
     let 版6 = 版6バイト列を作る();
-    let 最新版 = crate::asset::シーンを実行時形式へ格納する(&材料のシーン()).unwrap();
+    let 最新版 = crate::asset::try_シーンを実行時形式へ格納する(&材料のシーン()).unwrap();
     assert_eq!(版6[8..12], アセット形式版::V6.番号().to_le_bytes());
     assert_eq!(最新版[8..12], アセット形式版::V7.番号().to_le_bytes());
     assert_eq!(版6[..8], 最新版[..8]);
@@ -43,5 +43,5 @@ fn 版6と最新版の違いは共通ヘッダーの形式版だけである() {
 fn 版6は静的物理形状を表せない() {
     let シーン = 材料のシーン().静的物理形状を添える(calc建物1棟の静的物理形状("酒場"));
     assert_eq!(super::シーン内容を書く(&シーン), Err(アセットの実行時形式の読み書きError::静的物理形状不正(静的物理形状の生成Error::節を持たない旧版で焼こうとした)));
-    assert!(crate::asset::シーンを実行時形式へ格納する(&シーン).is_ok());
+    assert!(crate::asset::try_シーンを実行時形式へ格納する(&シーン).is_ok());
 }

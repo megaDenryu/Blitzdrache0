@@ -4,7 +4,7 @@
 
 use crate::multi_material_fixture as fixture;
 use blitz_asset_compiler::{コンパイル時カタログ, ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
-use blitz_engine::{アセットID, チャンク座標, 実行時形式からシーンを読む, 描画形状};
+use blitz_engine::{アセットID, チャンク座標, try_実行時形式からシーンを読む, 描画形状};
 
 fn 試験用カタログ() -> (コンパイル時カタログ, アセットID) {
     let id = match アセットID::try_new("multi_material") {
@@ -33,7 +33,7 @@ fn 焼いたバイト列とソースシーン() -> (Vec<u8>, blitz_engine::シ�
 
 fn 読み戻す() -> blitz_engine::シーンデータ {
     let (バイト列, _) = 焼いたバイト列とソースシーン();
-    match 実行時形式からシーンを読む(&バイト列) {
+    match try_実行時形式からシーンを読む(&バイト列) {
         Ok(値) => 値,
         Err(誤り) => panic!("焼いた最新版のバイト列を読み戻せなかった: {誤り}"),
     }
@@ -43,7 +43,7 @@ fn 読み戻す() -> blitz_engine::シーンデータ {
 fn 複数材質のglbが最新版で往復する() {
     let (バイト列, ソースシーン) = 焼いたバイト列とソースシーン();
     assert_eq!(バイト列[8..12], 7_u32.to_le_bytes());
-    let 読み取り = match 実行時形式からシーンを読む(&バイト列) {
+    let 読み取り = match try_実行時形式からシーンを読む(&バイト列) {
         Ok(値) => 値,
         Err(誤り) => panic!("焼いた最新版のバイト列を読み戻せなかった: {誤り}"),
     };

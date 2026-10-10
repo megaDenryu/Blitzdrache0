@@ -16,18 +16,18 @@ use crate::チャンク座標;
 /// 版2の描画対象1件の最小バイト数。形状の判別値1バイトと、最も小さい形状である通常メッシュ1つ分を足す。
 const 描画対象最小長: usize = read_element::形状以外の描画対象長 + 1 + read_element::メッシュ最小長;
 
-pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: &[u8]) -> Result<シーン版2, アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_シーン内容を読む(内容: &[u8]) -> Result<シーン版2, アセットの実行時形式の読み書きError> {
     let mut 入力 = 読取位置::new(内容);
-    let 対象数 = 入力.件数(描画対象最小長)?;
+    let 対象数 = 入力.try_件数(描画対象最小長)?;
     if 対象数 == 0 {
         return Err(アセットの実行時形式の読み書きError::描画対象なし);
     }
-    let 先頭の描画対象 = 描画対象を読む(&mut 入力)?;
+    let 先頭の描画対象 = try_描画対象を読む(&mut 入力)?;
     let mut 識別子一覧 = HashSet::with_capacity(対象数);
     識別子一覧.insert(先頭の描画対象.識別子.番号を返す());
     let mut 残りの描画対象一覧 = Vec::with_capacity(対象数 - 1);
     for _ in 1..対象数 {
-        let 対象 = 描画対象を読む(&mut 入力)?;
+        let 対象 = try_描画対象を読む(&mut 入力)?;
         let 番号 = 対象.識別子.番号を返す();
         if !識別子一覧.insert(番号) {
             return Err(アセットの実行時形式の読み書きError::描画対象ID重複(番号));
@@ -46,18 +46,18 @@ pub(in crate::asset::runtime_format::scene) fn シーン内容を読む(内容: 
     })
 }
 
-fn 描画対象を読む(入力: &mut 読取位置<'_>) -> Result<描画対象版2, アセットの実行時形式の読み書きError> {
+fn try_描画対象を読む(入力: &mut 読取位置<'_>) -> Result<描画対象版2, アセットの実行時形式の読み書きError> {
     Ok(描画対象版2 {
-        識別子: 描画対象ID::new(入力.u64()?),
-        所有チャンク: チャンク座標::番号から復元する(入力.u64()?),
-        ローカルからワールド: 変換::<ローカル, ワールド>::from列優先配列(read_element::行列を読む(入力)?),
-        形状: 形状を読む(入力)?,
+        識別子: 描画対象ID::new(入力.try_u64()?),
+        所有チャンク: チャンク座標::番号から復元する(入力.try_u64()?),
+        ローカルからワールド: 変換::<ローカル, ワールド>::from列優先配列(read_element::try_行列を読む(入力)?),
+        形状: try_形状を読む(入力)?,
         マテリアル: read_element::マテリアルを読む(入力)?,
     })
 }
 
-fn 形状を読む(入力: &mut 読取位置<'_>) -> Result<形状版2, アセットの実行時形式の読み書きError> {
-    match 入力.u8()? {
+fn try_形状を読む(入力: &mut 読取位置<'_>) -> Result<形状版2, アセットの実行時形式の読み書きError> {
+    match 入力.try_u8()? {
         通常メッシュの判別値 => Ok(形状版2::通常メッシュ(read_element::旧版のメッシュを読む(入力)?)),
         地形LODメッシュ群の判別値 => {
             let (最詳細段, より粗い段一覧) = read_element::メッシュ列を読む(入力, read_element::メッシュ最小長, アセットの実行時形式の読み書きError::地形LOD段なし, read_element::旧版のメッシュを読む)?;

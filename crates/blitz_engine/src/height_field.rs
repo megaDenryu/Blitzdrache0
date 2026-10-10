@@ -52,4 +52,4 @@ pub use specification::高さ場諸元;
 pub use stable_id::世界の高さ場の安定IDの文字列;
 pub use triangle_location::地表の三角形の所在;
 
-pub use crate::asset::{実行時形式から高さ場を読む, 高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError};
+pub use crate::asset::{try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError};

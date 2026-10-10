@@ -4,7 +4,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use blitz_engine::実行時形式からカタログを読む;
+use blitz_engine::try_実行時形式からカタログを読む;
 use blitz_file::絶対ファイルパス;
 
 pub(super) struct 監視状態 {
@@ -15,7 +15,7 @@ impl 監視状態 {
     /// カタログのソース依存一覧はカタログの中身であり生のパスで持つため、更新時刻もその生のパスで見る。
     pub(super) fn 読み込む(カタログ: &絶対ファイルパス) -> Result<Self, String> {
         let バイト列 = カタログ.読む().map_err(|誤り| format!("{カタログ}: {誤り}"))?;
-        let カタログ = 実行時形式からカタログを読む(&バイト列).map_err(|誤り| 誤り.to_string())?;
+        let カタログ = try_実行時形式からカタログを読む(&バイト列).map_err(|誤り| 誤り.to_string())?;
         let mut 重複排除 = HashSet::new();
         for (_, 項目) in カタログ.全項目を走査する() {
             重複排除.extend(項目.ソース依存一覧().iter().cloned());

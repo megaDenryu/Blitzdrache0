@@ -9,13 +9,13 @@ use crate::asset::mesh_data::メッシュデータ;
 
 type 段の読み取り = fn(&mut 読取位置<'_>) -> Result<メッシュデータ, アセットの実行時形式の読み書きError>;
 
-pub(in crate::asset::runtime_format::scene) fn 読む(
+pub(in crate::asset::runtime_format::scene) fn try_読む(
     入力: &mut 読取位置<'_>,
     段の最小長: usize,
     空のときの失敗: アセットの実行時形式の読み書きError,
     段を読む: 段の読み取り,
 ) -> Result<(メッシュデータ, Vec<メッシュデータ>), アセットの実行時形式の読み書きError> {
-    let 段数 = 入力.件数(段の最小長)?;
+    let 段数 = 入力.try_件数(段の最小長)?;
     if 段数 == 0 {
         return Err(空のときの失敗);
     }

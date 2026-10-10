@@ -8,28 +8,28 @@ impl<'a> 読取位置<'a> {
     pub(crate) fn new(バイト列: &'a [u8]) -> Self {
         Self(バイト列)
     }
-    pub(crate) fn u8(&mut self) -> Result<u8, アセットの実行時形式の読み書きError> {
-        Ok(self.固定::<1>()?[0])
+    pub(crate) fn try_u8(&mut self) -> Result<u8, アセットの実行時形式の読み書きError> {
+        Ok(self.try_固定::<1>()?[0])
     }
-    pub(crate) fn u16(&mut self) -> Result<u16, アセットの実行時形式の読み書きError> {
-        Ok(u16::from_le_bytes(self.固定()?))
+    pub(crate) fn try_u16(&mut self) -> Result<u16, アセットの実行時形式の読み書きError> {
+        Ok(u16::from_le_bytes(self.try_固定()?))
     }
-    pub(crate) fn u32(&mut self) -> Result<u32, アセットの実行時形式の読み書きError> {
-        Ok(u32::from_le_bytes(self.固定()?))
+    pub(crate) fn try_u32(&mut self) -> Result<u32, アセットの実行時形式の読み書きError> {
+        Ok(u32::from_le_bytes(self.try_固定()?))
     }
-    pub(crate) fn u64(&mut self) -> Result<u64, アセットの実行時形式の読み書きError> {
-        Ok(u64::from_le_bytes(self.固定()?))
+    pub(crate) fn try_u64(&mut self) -> Result<u64, アセットの実行時形式の読み書きError> {
+        Ok(u64::from_le_bytes(self.try_固定()?))
     }
-    pub(crate) fn f32(&mut self) -> Result<f32, アセットの実行時形式の読み書きError> {
-        let 値 = f32::from_le_bytes(self.固定()?);
+    pub(crate) fn try_f32(&mut self) -> Result<f32, アセットの実行時形式の読み書きError> {
+        let 値 = f32::from_le_bytes(self.try_固定()?);
         if 値.is_finite() { Ok(値) } else { Err(アセットの実行時形式の読み書きError::非有限小数) }
     }
-    pub(crate) fn f64(&mut self) -> Result<f64, アセットの実行時形式の読み書きError> {
-        let 値 = f64::from_le_bytes(self.固定()?);
+    pub(crate) fn try_f64(&mut self) -> Result<f64, アセットの実行時形式の読み書きError> {
+        let 値 = f64::from_le_bytes(self.try_固定()?);
         if 値.is_finite() { Ok(値) } else { Err(アセットの実行時形式の読み書きError::非有限小数) }
     }
-    pub(crate) fn 件数(&mut self, 最小要素長: usize) -> Result<usize, アセットの実行時形式の読み書きError> {
-        let 宣言件数 = usize::try_from(self.u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
+    pub(crate) fn try_件数(&mut self, 最小要素長: usize) -> Result<usize, アセットの実行時形式の読み書きError> {
+        let 宣言件数 = usize::try_from(self.try_u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
         self.check宣言件数を確保前に(宣言件数, 最小要素長)?;
         Ok(宣言件数)
     }
@@ -44,10 +44,10 @@ impl<'a> 読取位置<'a> {
         }
         Ok(())
     }
-    pub(crate) fn usize(&mut self) -> Result<usize, アセットの実行時形式の読み書きError> {
-        usize::try_from(self.u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)
+    pub(crate) fn try_usize(&mut self) -> Result<usize, アセットの実行時形式の読み書きError> {
+        usize::try_from(self.try_u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)
     }
-    pub(crate) fn バイト列(&mut self, 長さ: usize) -> Result<&'a [u8], アセットの実行時形式の読み書きError> {
+    pub(crate) fn try_バイト列(&mut self, 長さ: usize) -> Result<&'a [u8], アセットの実行時形式の読み書きError> {
         let (値, 残り) = self.0.split_at_checked(長さ).ok_or(アセットの実行時形式の読み書きError::内容終端)?;
         self.0 = 残り;
         Ok(値)
@@ -55,8 +55,8 @@ impl<'a> 読取位置<'a> {
     pub(crate) fn check完了(self) -> Result<(), アセットの実行時形式の読み書きError> {
         if self.0.is_empty() { Ok(()) } else { Err(アセットの実行時形式の読み書きError::未読末尾(self.0.len())) }
     }
-    fn 固定<const 長さ: usize>(&mut self) -> Result<[u8; 長さ], アセットの実行時形式の読み書きError> {
-        let 値 = self.バイト列(長さ)?;
+    fn try_固定<const 長さ: usize>(&mut self) -> Result<[u8; 長さ], アセットの実行時形式の読み書きError> {
+        let 値 = self.try_バイト列(長さ)?;
         let mut 結果 = [0; 長さ];
         結果.copy_from_slice(値);
         Ok(結果)

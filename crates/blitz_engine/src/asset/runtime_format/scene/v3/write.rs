@@ -17,7 +17,7 @@ pub(in crate::asset::runtime_format::scene) fn シーン内容を書く(シー�
         return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);
     }
     let mut 出力 = 書込先::new();
-    出力.件数(シーン.描画対象一覧().len())?;
+    出力.try_件数(シーン.描画対象一覧().len())?;
     let mut 識別子一覧 = HashSet::with_capacity(シーン.描画対象一覧().len());
     for 対象 in シーン.描画対象一覧() {
         let 番号 = 対象.識別子().番号を返す();

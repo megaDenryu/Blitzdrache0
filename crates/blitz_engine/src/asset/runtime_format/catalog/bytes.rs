@@ -13,24 +13,24 @@ use crate::asset::{catalog_entry::カタログ項目, id::アセットID};
 /// 容量メタデータを除いた項目1件の最小バイト数。ID長4 + パス長4 + 依存数4に、最短のIDとパスを足した値である。
 pub(super) const メタデータ以外の項目最小長: usize = 14;
 
-pub(super) fn 項目本体を読む(入力: &mut 読取位置<'_>) -> Result<(String, アセットID, 相対ファイルパス, Vec<PathBuf>), アセットの実行時形式の読み書きError> {
-    let id文字列 = 文字列を読む(入力)?.to_string();
+pub(super) fn try_項目本体を読む(入力: &mut 読取位置<'_>) -> Result<(String, アセットID, 相対ファイルパス, Vec<PathBuf>), アセットの実行時形式の読み書きError> {
+    let id文字列 = try_文字列を読む(入力)?.to_string();
     let id = アセットID::try_new(&id文字列).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)?;
-    let 実行時パス = 相対ファイルパス::try_from斜線で区切った表記(文字列を読む(入力)?).map_err(|_| アセットの実行時形式の読み書きError::不正なパス)?;
-    let 依存数 = 入力.件数(5)?;
+    let 実行時パス = 相対ファイルパス::try_from斜線で区切った表記(try_文字列を読む(入力)?).map_err(|_| アセットの実行時形式の読み書きError::不正なパス)?;
+    let 依存数 = 入力.try_件数(5)?;
     let mut 依存一覧 = Vec::with_capacity(依存数);
     for _ in 0..依存数 {
-        依存一覧.push(PathBuf::from(文字列を読む(入力)?));
+        依存一覧.push(PathBuf::from(try_文字列を読む(入力)?));
     }
     Ok((id文字列, id, 実行時パス, 依存一覧))
 }
 
-pub(super) fn 項目本体を書く(出力: &mut 書込先, id: &アセットID, 項目: &カタログ項目<相対ファイルパス>) -> Result<(), アセットの実行時形式の読み書きError> {
-    文字列を書く(出力, id.文字列を返す())?;
-    文字列を書く(出力, &項目.実行時パス().to_string())?;
-    出力.件数(項目.ソース依存一覧().len())?;
+pub(super) fn try_項目本体を書く(出力: &mut 書込先, id: &アセットID, 項目: &カタログ項目<相対ファイルパス>) -> Result<(), アセットの実行時形式の読み書きError> {
+    try_文字列を書く(出力, id.文字列を返す())?;
+    try_文字列を書く(出力, &項目.実行時パス().to_string())?;
+    出力.try_件数(項目.ソース依存一覧().len())?;
     for 依存 in 項目.ソース依存一覧() {
-        パスを書く(出力, 依存)?;
+        try_パスを書く(出力, 依存)?;
     }
     Ok(())
 }
@@ -42,18 +42,18 @@ pub(super) fn 安定id順に並べる(カタログ: &crate::asset::catalog::フ�
     一覧
 }
 
-fn 文字列を読む<'a>(入力: &mut 読取位置<'a>) -> Result<&'a str, アセットの実行時形式の読み書きError> {
-    let 長さ = 入力.usize()?;
-    std::str::from_utf8(入力.バイト列(長さ)?).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)
+fn try_文字列を読む<'a>(入力: &mut 読取位置<'a>) -> Result<&'a str, アセットの実行時形式の読み書きError> {
+    let 長さ = 入力.try_usize()?;
+    std::str::from_utf8(入力.try_バイト列(長さ)?).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)
 }
 
-fn パスを書く(出力: &mut 書込先, パス: &Path) -> Result<(), アセットの実行時形式の読み書きError> {
+fn try_パスを書く(出力: &mut 書込先, パス: &Path) -> Result<(), アセットの実行時形式の読み書きError> {
     let 文字列 = パス.to_str().ok_or(アセットの実行時形式の読み書きError::不正なパス)?.replace('\\', "/");
-    文字列を書く(出力, &文字列)
+    try_文字列を書く(出力, &文字列)
 }
 
-fn 文字列を書く(出力: &mut 書込先, 値: &str) -> Result<(), アセットの実行時形式の読み書きError> {
-    出力.件数(値.len())?;
+fn try_文字列を書く(出力: &mut 書込先, 値: &str) -> Result<(), アセットの実行時形式の読み書きError> {
+    出力.try_件数(値.len())?;
     出力.バイト列(値.as_bytes());
     Ok(())
 }

@@ -3,7 +3,7 @@
 use super::実行時形式の出力ルート;
 use crate::asset_layout::アセットの配置Error;
 use crate::generation_ledger::マップ生成の乱数の種;
-use blitz_engine::{ファイルに書くカタログ, 世界の由来, 実行時形式からカタログを読む};
+use blitz_engine::{ファイルに書くカタログ, 世界の由来, try_実行時形式からカタログを読む};
 
 impl 実行時形式の出力ルート {
     /// 前回の実行時カタログ。読めなければ値なしを返す。初回の生成にはカタログが無く、
@@ -16,7 +16,7 @@ impl 実行時形式の出力ルート {
         let カタログ = self.パス.カタログ();
         let 読めなかった = |事由: String| アセットの配置Error::宣言したファイルを読めなかった { ファイル: カタログ.clone(), 事由 };
         let バイト列 = カタログ.読む().map_err(|誤り| 読めなかった(誤り.to_string()))?;
-        実行時形式からカタログを読む(&バイト列).map_err(|誤り| 読めなかった(誤り.to_string()))
+        try_実行時形式からカタログを読む(&バイト列).map_err(|誤り| 読めなかった(誤り.to_string()))
     }
 
     pub fn 世界の乱数の種を読む(&self) -> Result<Option<マップ生成の乱数の種>, アセットの配置Error> {

@@ -8,9 +8,9 @@ use crate::asset::ファイルに書くカタログ;
 pub(in crate::asset::runtime_format::catalog) fn カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let 一覧 = bytes::安定id順に並べる(カタログ);
     let mut 出力 = 書込先::new();
-    出力.件数(一覧.len())?;
+    出力.try_件数(一覧.len())?;
     for (id, 項目) in 一覧 {
-        bytes::項目本体を書く(&mut 出力, id, 項目)?;
+        bytes::try_項目本体を書く(&mut 出力, id, 項目)?;
         let メタデータ = 項目.メタデータ();
         出力.u64(メタデータ.頂点数);
         出力.u64(メタデータ.インデックス数);

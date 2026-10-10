@@ -3,11 +3,11 @@
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 
-pub(in crate::asset::runtime_format::scene) fn 行列を読む(入力: &mut 読取位置<'_>) -> Result<[[f32; 4]; 4], アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_行列を読む(入力: &mut 読取位置<'_>) -> Result<[[f32; 4]; 4], アセットの実行時形式の読み書きError> {
     Ok([
-        [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
-        [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
-        [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
-        [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
+        [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
+        [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
+        [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
+        [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
     ])
 }

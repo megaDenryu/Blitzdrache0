@@ -10,7 +10,7 @@ use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use super::super::read_element;
 use super::super::read_element::版ごとの要素の読み方;
-use super::shape_read::形状を読む;
+use super::shape_read::try_形状を読む;
 use super::slot_check;
 use crate::asset::render_object_data::描画対象データ;
 use crate::asset::render_object_id::描画対象ID;
@@ -20,18 +20,18 @@ use crate::チャンク座標;
 /// 版4以降の描画対象1件の最小バイト数。形状の判別値1バイトと、最も小さい形状である通常メッシュ1つ分を足す。
 const 描画対象最小長: usize = read_element::版4以降の形状以外の描画対象長 + 1 + read_element::版4以降のメッシュ最小長;
 
-pub(in crate::asset::runtime_format::scene) fn マルチマテリアル本体を読む(内容: &[u8], 読み方: 版ごとの要素の読み方) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_マルチマテリアル本体を読む(内容: &[u8], 読み方: 版ごとの要素の読み方) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {
     let mut 入力 = 読取位置::new(内容);
-    let 対象数 = 入力.件数(描画対象最小長)?;
+    let 対象数 = 入力.try_件数(描画対象最小長)?;
     if 対象数 == 0 {
         return Err(アセットの実行時形式の読み書きError::描画対象なし);
     }
-    let 先頭 = 描画対象を読む(&mut 入力, 読み方)?;
+    let 先頭 = try_描画対象を読む(&mut 入力, 読み方)?;
     let mut 識別子一覧 = HashSet::with_capacity(対象数);
     識別子一覧.insert(先頭.識別子().番号を返す());
     let mut 残り = Vec::with_capacity(対象数 - 1);
     for _ in 1..対象数 {
-        let 対象 = 描画対象を読む(&mut 入力, 読み方)?;
+        let 対象 = try_描画対象を読む(&mut 入力, 読み方)?;
         let 番号 = 対象.識別子().番号を返す();
         if !識別子一覧.insert(番号) {
             return Err(アセットの実行時形式の読み書きError::描画対象ID重複(番号));
@@ -46,11 +46,11 @@ pub(in crate::asset::runtime_format::scene) fn マルチマテリアル本体を
     Ok(シーンデータ::new(先頭, 残り, Vec::new(), スキン, アニメーション一覧).静的物理形状を添える(静的物理形状))
 }
 
-fn 描画対象を読む(入力: &mut 読取位置<'_>, 読み方: 版ごとの要素の読み方) -> Result<描画対象データ, アセットの実行時形式の読み書きError> {
-    let 識別子 = 描画対象ID::new(入力.u64()?);
-    let 所有チャンク = チャンク座標::番号から復元する(入力.u64()?);
-    let ローカルからワールド = 変換::<ローカル, ワールド>::from列優先配列(read_element::行列を読む(入力)?);
-    let 形状 = 形状を読む(入力)?;
+fn try_描画対象を読む(入力: &mut 読取位置<'_>, 読み方: 版ごとの要素の読み方) -> Result<描画対象データ, アセットの実行時形式の読み書きError> {
+    let 識別子 = 描画対象ID::new(入力.try_u64()?);
+    let 所有チャンク = チャンク座標::番号から復元する(入力.try_u64()?);
+    let ローカルからワールド = 変換::<ローカル, ワールド>::from列優先配列(read_element::try_行列を読む(入力)?);
+    let 形状 = try_形状を読む(入力)?;
     let 材質集合 = read_element::材質集合を読む(入力, 読み方)?;
     slot_check::check形状が参照する材質スロット(&形状, &材質集合)?;
     Ok(描画対象データ::new(識別子, 所有チャンク, ローカルからワールド, 形状, 材質集合))

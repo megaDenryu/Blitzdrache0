@@ -6,19 +6,19 @@ use super::super::bytes::読取位置;
 use super::super::mesh_layout::スキン頂点属性長;
 use crate::asset::skin_vertex_attribute::スキン頂点属性;
 
-pub(super) fn 読む(入力: &mut 読取位置<'_>, 頂点数: usize) -> Result<Option<Vec<スキン頂点属性>>, アセットの実行時形式の読み書きError> {
-    match 入力.u8()? {
+pub(super) fn try_読む(入力: &mut 読取位置<'_>, 頂点数: usize) -> Result<Option<Vec<スキン頂点属性>>, アセットの実行時形式の読み書きError> {
+    match 入力.try_u8()? {
         0 => Ok(None),
         1 => {
-            let 属性数 = 入力.件数(スキン頂点属性長)?;
+            let 属性数 = 入力.try_件数(スキン頂点属性長)?;
             if 属性数 != 頂点数 {
                 return Err(アセットの実行時形式の読み書きError::スキン頂点属性数不一致 { 属性数, 頂点数 });
             }
             let mut 一覧 = Vec::with_capacity(属性数);
             for _ in 0..属性数 {
                 一覧.push(スキン頂点属性 {
-                    ジョイント: [入力.u16()?, 入力.u16()?, 入力.u16()?, 入力.u16()?],
-                    ウェイト: [入力.f32()?, 入力.f32()?, 入力.f32()?, 入力.f32()?],
+                    ジョイント: [入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?],
+                    ウェイト: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
                 });
             }
             Ok(Some(一覧))

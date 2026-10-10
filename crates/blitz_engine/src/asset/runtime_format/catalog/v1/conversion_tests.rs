@@ -6,8 +6,8 @@ use std::path::PathBuf;
 
 use blitz_file::相対ファイルパス;
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
-use crate::asset::runtime_format::実行時形式からカタログを読む;
+use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use crate::asset::runtime_format::try_実行時形式からカタログを読む;
 use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
 fn カタログを作る(個体数: u64) -> ファイルに書くカタログ {
@@ -30,17 +30,17 @@ fn カタログを作る(個体数: u64) -> ファイルに書くカタログ {
 #[test]
 fn 版1のカタログを個体数0として最新版へ変換して読む() {
     let 内容 = super::write::カタログ内容を書く(&カタログを作る(64)).unwrap();
-    let バイト列 = 実行時アセットを格納する(アセット形式版::V1, 実行時アセットKind::カタログ, &内容).unwrap();
-    let 読み取り = 実行時形式からカタログを読む(&バイト列).unwrap();
+    let バイト列 = try_実行時アセットを格納する(アセット形式版::V1, 実行時アセットKind::カタログ, &内容).unwrap();
+    let 読み取り = try_実行時形式からカタログを読む(&バイト列).unwrap();
     let id = アセットID::try_new("vegetation_chunk").unwrap();
     assert_eq!(読み取り.項目を参照する(&id).unwrap().メタデータ().個体数, 0);
 }
 
 #[test]
 fn 最新版は個体数を往復する() {
-    let バイト列 = crate::asset::カタログを実行時形式へ格納する(&カタログを作る(64)).unwrap();
+    let バイト列 = crate::asset::try_カタログを実行時形式へ格納する(&カタログを作る(64)).unwrap();
     assert_eq!(バイト列[8..12], アセット形式版::V4.番号().to_le_bytes());
-    let 読み取り = 実行時形式からカタログを読む(&バイト列).unwrap();
+    let 読み取り = try_実行時形式からカタログを読む(&バイト列).unwrap();
     let id = アセットID::try_new("vegetation_chunk").unwrap();
     assert_eq!(読み取り.項目を参照する(&id).unwrap().メタデータ().個体数, 64);
 }

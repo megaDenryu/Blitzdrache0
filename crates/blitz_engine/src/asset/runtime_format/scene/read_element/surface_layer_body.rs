@@ -6,20 +6,20 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::読取位置;
-use super::material_element::係数を読む;
+use super::material_element::try_係数を読む;
 use super::texture::テクスチャを読む工程;
 use crate::asset::material_data::地表の層の重ね合わせデータ;
 use crate::surface_layer_textures::地表層の数;
 
-pub(super) fn 読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<地表の層の重ね合わせデータ, アセットの実行時形式の読み書きError> {
+pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<地表の層の重ね合わせデータ, アセットの実行時形式の読み書きError> {
     let Some(重みテクスチャ) = テクスチャを読む(入力)? else {
         return Err(材質割当の確認Error::地表の層の重ね合わせに重みテクスチャが無い.into());
     };
     let mut 層ごとのタイル倍率 = [0.0_f32; 地表層の数];
     for 倍率 in &mut 層ごとのタイル倍率 {
-        *倍率 = 入力.f32()?;
+        *倍率 = 入力.try_f32()?;
     }
-    let 金属度係数 = 係数を読む(入力)?;
-    let 粗さ係数 = 係数を読む(入力)?;
+    let 金属度係数 = try_係数を読む(入力)?;
+    let 粗さ係数 = try_係数を読む(入力)?;
     地表の層の重ね合わせデータ::try_new(重みテクスチャ, 層ごとのタイル倍率, 金属度係数, 粗さ係数).map_err(|誤り| 材質割当の確認Error::地表の層の重ね合わせ不正(誤り).into())
 }

@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use blitz_engine::{実行時形式からシーンを読む, 描画形状};
+use blitz_engine::{try_実行時形式からシーンを読む, 描画形状};
 
 /// 針葉樹の原型は幅3.2メートル・高さ5.6メートルであり、大きさの倍率は0.8から1.6までに収まる。
 /// 焼いた個体がこの範囲の外へ出ていれば、大きさの導出か原型の引き当てが壊れている。
@@ -14,7 +14,7 @@ const 大きさの上限: f32 = 1.6;
 async fn 散布の個体は個体数と水平位置を保ったインスタンス群として焼かれる() {
     let 一時 = crate::common::散布を載せて書き出す("bake_scatter_instances").await;
     let バイト列 = crate::common::焼いたチャンクのバイト列を読む(&一時);
-    let シーン = 実行時形式からシーンを読む(&バイト列).unwrap();
+    let シーン = try_実行時形式からシーンを読む(&バイト列).unwrap();
     let 群一覧 = シーン
         .描画対象一覧()
         .iter()

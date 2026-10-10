@@ -7,7 +7,7 @@
 use super::catalog::カタログ;
 use super::catalog_load_error::実行時カタログの読み込みError;
 use super::runtime_file::実行時形式のファイル;
-use super::runtime_format::実行時形式からカタログを読む;
+use super::runtime_format::try_実行時形式からカタログを読む;
 
 #[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -19,8 +19,8 @@ impl 実行時カタログのファイル {
         Self(実行時形式のファイル::fromファイル(ファイル))
     }
 
-    pub fn 読み込む(&self) -> Result<カタログ, 実行時カタログの読み込みError> {
-        let 書いたカタログ = 実行時形式からカタログを読む(&self.0.バイト列を読む()?)?;
+    pub fn try_読み込む(&self) -> Result<カタログ, 実行時カタログの読み込みError> {
+        let 書いたカタログ = try_実行時形式からカタログを読む(&self.0.try_バイト列を読む()?)?;
         let 基準 = self.0.入っているディレクトリ();
         let mut 読んだカタログ = カタログ::empty();
         読んだカタログ.set世界の由来(書いたカタログ.世界の由来());

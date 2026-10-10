@@ -6,9 +6,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
+use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
 use super::super::surface_layer_fixture::地表の層の重ね合わせの静的シーンを作る;
-use crate::asset::runtime_format::実行時形式からシーンを読む;
+use crate::asset::runtime_format::try_実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::静的シーンを作る;
 use crate::asset::材質割当の確認Error;
 
@@ -18,18 +18,18 @@ fn 材料のシーン() -> crate::asset::シーンデータ {
 
 fn 版5バイト列を作る() -> Vec<u8> {
     let 内容 = super::シーン内容を書く(&材料のシーン()).unwrap();
-    実行時アセットを格納する(アセット形式版::V5, 実行時アセットKind::シーン, &内容).unwrap()
+    try_実行時アセットを格納する(アセット形式版::V5, 実行時アセットKind::シーン, &内容).unwrap()
 }
 
 #[test]
 fn 版5のシーンを最新版へ変換して読む() {
-    assert_eq!(実行時形式からシーンを読む(&版5バイト列を作る()).unwrap(), 材料のシーン());
+    assert_eq!(try_実行時形式からシーンを読む(&版5バイト列を作る()).unwrap(), 材料のシーン());
 }
 
 #[test]
 fn 版5と最新版の違いは形式版と静的物理形状の節だけである() {
     let 版5 = 版5バイト列を作る();
-    let 最新版 = crate::asset::シーンを実行時形式へ格納する(&材料のシーン()).unwrap();
+    let 最新版 = crate::asset::try_シーンを実行時形式へ格納する(&材料のシーン()).unwrap();
     assert_eq!(版5[8..12], アセット形式版::V5.番号().to_le_bytes());
     assert_eq!(最新版[8..12], アセット形式版::V7.番号().to_le_bytes());
     assert_eq!(版5[..8], 最新版[..8]);
@@ -41,5 +41,5 @@ fn 版5と最新版の違いは形式版と静的物理形状の節だけであ�
 fn 版5は地表の層の重ね合わせを表せない() {
     let シーン = 地表の層の重ね合わせの静的シーンを作る();
     assert_eq!(super::シーン内容を書く(&シーン), Err(材質割当の確認Error::旧版が表せない地表の層の重ね合わせ.into()));
-    assert!(crate::asset::シーンを実行時形式へ格納する(&シーン).is_ok());
+    assert!(crate::asset::try_シーンを実行時形式へ格納する(&シーン).is_ok());
 }

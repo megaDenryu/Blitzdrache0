@@ -21,7 +21,7 @@ use crate::asset::scene_data::シーンデータ;
 use crate::asset::skin_data::スキンデータ;
 use crate::チャンク座標;
 
-pub(super) use read::シーン内容を読む;
+pub(super) use read::try_シーン内容を読む;
 
 pub(super) struct シーン版3 {
     先頭の描画対象: 描画対象版3,

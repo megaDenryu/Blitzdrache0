@@ -8,7 +8,7 @@ use crate::asset::texture_storage::{テクスチャ格納形式, 格納済みテ
 const RGBA8の判別値: u8 = 0;
 const BC1の判別値: u8 = 1;
 
-pub(super) fn 判別値から格納形式を読む(判別値: u8) -> Result<テクスチャ格納形式, アセットの実行時形式の読み書きError> {
+pub(super) fn try_判別値から格納形式を読む(判別値: u8) -> Result<テクスチャ格納形式, アセットの実行時形式の読み書きError> {
     match 判別値 {
         RGBA8の判別値 => Ok(テクスチャ格納形式::RGBA8),
         BC1の判別値 => Ok(テクスチャ格納形式::BC1),

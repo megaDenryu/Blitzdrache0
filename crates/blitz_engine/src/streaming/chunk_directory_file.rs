@@ -2,7 +2,7 @@
 //! 目録はアセットIDだけを保持しパスを持たないため、カタログのような配置先からのパス解決を必要としない。
 
 use super::{chunk_directory::チャンク目録, directory_load_error::実行時チャンク目録の読み込みError};
-use crate::asset::{実行時形式からチャンク目録を読む, 実行時形式のファイル};
+use crate::asset::{try_実行時形式からチャンク目録を読む, 実行時形式のファイル};
 
 #[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -15,6 +15,6 @@ impl 実行時チャンク目録のファイル {
     }
 
     pub fn 読み込む(&self) -> Result<チャンク目録, 実行時チャンク目録の読み込みError> {
-        Ok(実行時形式からチャンク目録を読む(&self.0.バイト列を読む()?)?)
+        Ok(try_実行時形式からチャンク目録を読む(&self.0.try_バイト列を読む()?)?)
     }
 }

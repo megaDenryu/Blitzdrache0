@@ -7,8 +7,8 @@ use std::path::PathBuf;
 
 use blitz_file::相対ファイルパス;
 
-use super::super::super::{アセット形式版, 実行時アセットを格納する, 実行時アセットKind};
-use crate::asset::runtime_format::実行時形式からカタログを読む;
+use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use crate::asset::runtime_format::try_実行時形式からカタログを読む;
 use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
 fn カタログを作る() -> ファイルに書くカタログ {
@@ -31,8 +31,8 @@ fn カタログを作る() -> ファイルに書くカタログ {
 #[test]
 fn 版2のカタログのテクスチャ格納バイト数をそのまま最新版へ写して読む() {
     let 内容 = super::write::カタログ内容を書く(&カタログを作る()).unwrap();
-    let バイト列 = 実行時アセットを格納する(アセット形式版::V2, 実行時アセットKind::カタログ, &内容).unwrap();
-    let 読み取り = 実行時形式からカタログを読む(&バイト列).unwrap();
+    let バイト列 = try_実行時アセットを格納する(アセット形式版::V2, 実行時アセットKind::カタログ, &内容).unwrap();
+    let 読み取り = try_実行時形式からカタログを読む(&バイト列).unwrap();
     let id = アセットID::try_new("village_chunk").unwrap();
     let メタデータ = 読み取り.項目を参照する(&id).unwrap().メタデータ();
     assert_eq!(メタデータ.テクスチャ格納バイト数, 64);
@@ -41,6 +41,6 @@ fn 版2のカタログのテクスチャ格納バイト数をそのまま最新�
 
 #[test]
 fn 最新版の形式版は4である() {
-    let 最新版 = crate::asset::カタログを実行時形式へ格納する(&カタログを作る()).unwrap();
+    let 最新版 = crate::asset::try_カタログを実行時形式へ格納する(&カタログを作る()).unwrap();
     assert_eq!(最新版[8..12], アセット形式版::V4.番号().to_le_bytes());
 }

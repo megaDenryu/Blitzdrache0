@@ -9,20 +9,20 @@ use crate::asset::mesh_primitive::メッシュプリミティブ;
 /// プリミティブ1件の実行時形式でのバイト数。インデックス開始・インデックス数・頂点基準・材質スロットIDの各u32で16バイトになる。
 pub(super) const プリミティブ長: usize = 16;
 
-pub(super) fn 読む(入力: &mut 読取位置<'_>, インデックス一覧: &[u32], 頂点数: usize) -> Result<Vec<メッシュプリミティブ>, アセットの実行時形式の読み書きError> {
-    let 件数 = 入力.件数(プリミティブ長)?;
+pub(super) fn try_読む(入力: &mut 読取位置<'_>, インデックス一覧: &[u32], 頂点数: usize) -> Result<Vec<メッシュプリミティブ>, アセットの実行時形式の読み書きError> {
+    let 件数 = 入力.try_件数(プリミティブ長)?;
     if 件数 == 0 {
         return Err(材質割当の確認Error::プリミティブなし.into());
     }
     let mut プリミティブ列 = Vec::with_capacity(件数);
     for _ in 0..件数 {
-        let 開始 = usize::try_from(入力.u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
-        let 数 = usize::try_from(入力.u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
+        let 開始 = usize::try_from(入力.try_u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
+        let 数 = usize::try_from(入力.try_u32()?).map_err(|_| アセットの実行時形式の読み書きError::長さ表現不能)?;
         let プリミティブ = メッシュプリミティブ {
             インデックス開始: 開始,
             インデックス数: 数,
-            頂点基準: 入力.u32()?,
-            材質スロット: 材質スロットID::new(入力.u32()?),
+            頂点基準: 入力.try_u32()?,
+            材質スロット: 材質スロットID::new(入力.try_u32()?),
         };
         check区間(&プリミティブ, インデックス一覧, 頂点数)?;
         プリミティブ列.push(プリミティブ);

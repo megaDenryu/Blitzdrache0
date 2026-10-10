@@ -6,7 +6,7 @@
 use super::catalog::カタログ;
 use super::id::アセットID;
 use super::runtime_file::実行時形式のファイル;
-use super::runtime_format::実行時形式からシーンを読む;
+use super::runtime_format::try_実行時形式からシーンを読む;
 use super::runtime_load_error::実行時シーンの読み込みError;
 use super::scene_data::シーンデータ;
 

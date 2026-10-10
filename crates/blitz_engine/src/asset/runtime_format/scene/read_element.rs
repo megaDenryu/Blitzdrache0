@@ -19,15 +19,15 @@ mod surface_layer_body;
 mod texture;
 mod version_codec;
 
-pub(super) use animation::一覧を読む as アニメーション一覧を読む;
-pub(super) use instance::{境界を読む, 配置列を読む};
-pub(super) use material::読む as マテリアルを読む;
-pub(super) use material_set::読む as 材質集合を読む;
-pub(super) use matrix::行列を読む;
-pub(super) use mesh::{旧版を読む as 旧版のメッシュを読む, 読む as メッシュを読む};
-pub(super) use mesh_list::読む as メッシュ列を読む;
-pub(super) use skin::{読む as スキンを読む, check頂点属性};
-pub(in crate::asset::runtime_format) use texture::版5のテクスチャを読む;
+pub(super) use animation::try_一覧を読む as アニメーション一覧を読む;
+pub(super) use instance::{try_境界を読む, try_配置列を読む};
+pub(super) use material::try_読む as マテリアルを読む;
+pub(super) use material_set::try_読む as 材質集合を読む;
+pub(super) use matrix::try_行列を読む;
+pub(super) use mesh::{try_旧版を読む as 旧版のメッシュを読む, try_読む as メッシュを読む};
+pub(super) use mesh_list::try_読む as メッシュ列を読む;
+pub(super) use skin::{try_読む as スキンを読む, check頂点属性};
+pub(in crate::asset::runtime_format) use texture::try_版5のテクスチャを読む;
 pub(super) use version_codec::版ごとの要素の読み方;
 
 /// 版1から版3のメッシュ1つ分の最小バイト数。頂点数4 + 頂点1件48 + 添字数4 + 添字1件4 + スキン頂点属性の有無1の合計である。
