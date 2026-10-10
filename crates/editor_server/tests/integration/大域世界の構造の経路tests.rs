@@ -27,7 +27,7 @@ async fn 大域世界構造を保存して取得できる() {
     assert_eq!(応答.status(), StatusCode::OK);
     let 本体 = axum::body::to_bytes(応答.into_body(), usize::MAX).await.unwrap();
     let 取得データ: serde_json::Value = serde_json::from_slice(&本体).unwrap();
-    assert_eq!(取得データ, crate::common::区画割りJson());
+    assert_eq!(取得データ, crate::common::区画割りjson());
 }
 
 #[tokio::test]

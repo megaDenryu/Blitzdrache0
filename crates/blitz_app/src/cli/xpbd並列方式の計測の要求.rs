@@ -63,8 +63,8 @@ fn try_指定を読む(引数一覧: &[String]) -> Result<XPBD並列方式計測
         }
     }
     Ok(XPBD並列方式計測の指定 {
-        方式: 方式.ok_or_else(|| 起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{方式の引数名}が無い")))?,
-        グラフ: グラフ.ok_or_else(|| 起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{グラフの引数名}が無い")))?,
+        方式: 方式.ok_or_else(|| 起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{方式の引数名}が無い")))?,
+        グラフ: グラフ.ok_or_else(|| 起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{グラフの引数名}が無い")))?,
         反復回数,
         刻み数,
         点の数,
@@ -77,7 +77,7 @@ fn try_方式を読む(語: &str) -> Result<XPBD並列方式, 起動引数の解
         "atomic" => Ok(XPBD並列方式::原子加算),
         "coloring" => Ok(XPBD並列方式::グラフ彩色),
         "two-stage" => Ok(XPBD並列方式::二段階),
-        _ => Err(起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(
+        _ => Err(起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(
             format!("{方式の引数名}はatomic・coloring・two-stageのどれかである({語})"),
         )),
     }
@@ -87,25 +87,25 @@ fn try_グラフを読む(語: &str) -> Result<XPBD計測のグラフKind, 起�
     match 語 {
         "grid" => Ok(XPBD計測のグラフKind::規則格子),
         "irregular" => Ok(XPBD計測のグラフKind::不規則),
-        _ => Err(起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{グラフの引数名}はgrid・irregularのどちらかである({語})"))),
+        _ => Err(起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{グラフの引数名}はgrid・irregularのどちらかである({語})"))),
     }
 }
 
 fn try_数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, 起動引数の解析Error> {
     let 語 = try_値を求める(引数名, 語)?;
-    let 値: u32 = 語.parse().map_err(|_| 起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{引数名}の値を数として読めない({語})")))?;
+    let 値: u32 = 語.parse().map_err(|_| 起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{引数名}の値を数として読めない({語})")))?;
     if 値 == 0 {
-        return Err(起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{引数名}は1以上である")));
+        return Err(起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{引数名}は1以上である")));
     }
     Ok(値)
 }
 
 fn try_値を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 str, 起動引数の解析Error> {
-    語.map(String::as_str).ok_or_else(|| 起動引数の解析Error::fromXPBD並列方式計測の指定不正の理由(format!("{引数名}の次に値が無い")))
+    語.map(String::as_str).ok_or_else(|| 起動引数の解析Error::from_xpbd並列方式計測の指定不正の理由(format!("{引数名}の次に値が無い")))
 }
 
 impl 起動引数の解析Error {
-    fn fromXPBD並列方式計測の指定不正の理由(理由: String) -> Self {
+    fn from_xpbd並列方式計測の指定不正の理由(理由: String) -> Self {
         Self::XPBD並列方式計測の指定不正(理由)
     }
 }

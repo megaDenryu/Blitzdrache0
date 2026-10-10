@@ -46,7 +46,7 @@ async fn 負のチャンク座標でも構造を保存して取得できる() {
 }
 
 #[tokio::test]
-async fn 配列でないJSONの構造保存は422を返す() {
+async fn 配列でないjsonの構造保存は422を返す() {
     let 一時 = crate::common::一時プロジェクト::new("chunk_structure_bad_shape");
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(

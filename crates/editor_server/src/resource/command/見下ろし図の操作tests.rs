@@ -51,7 +51,7 @@ fn 見下ろし図のコマンド8選択肢() -> Vec<編集コマンド> {
 }
 
 #[test]
-fn 見下ろし図のコマンド8選択肢はJSONを往復して一致する() {
+fn 見下ろし図のコマンド8選択肢はjsonを往復して一致する() {
     for コマンド in 見下ろし図のコマンド8選択肢() {
         let json = serde_json::to_value(&コマンド).unwrap();
         assert!(json.get("種類").is_some(), "種類の札が無い: {json}");

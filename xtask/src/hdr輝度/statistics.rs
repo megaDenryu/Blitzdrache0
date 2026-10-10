@@ -34,7 +34,7 @@ pub(super) struct 輝度統計 {
 }
 
 impl 輝度統計 {
-    pub(super) fn try_from圧縮前のHDR画像(画像: &圧縮前のHDR画像) -> Result<Self, 圧縮前の輝度分布の計測Error> {
+    pub(super) fn try_from圧縮前のhdr画像(画像: &圧縮前のHDR画像) -> Result<Self, 圧縮前の輝度分布の計測Error> {
         let mut log2輝度 = Vec::with_capacity(画像.画素数());
         let (mut 非正, mut 非有限) = (0_u64, 0_u64);
         let (mut 線形の最小, mut 線形の最大) = (f64::INFINITY, f64::NEG_INFINITY);

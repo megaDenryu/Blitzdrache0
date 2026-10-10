@@ -25,7 +25,7 @@ impl<'a, T: 個体構成要素, U: 個体構成要素> 二型を読む借り<'a,
 
     /// 両方を持つ全個体を実行時個体IDの昇順で走査する。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
-    pub fn 両方を持つ個体をIDの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &'a T, &'a U)> {
-        実行時個体IDの昇順の合流走査::new(self.甲置き場.into_iter().flat_map(個体構成要素置き場::IDの昇順で走査する), self.乙置き場.into_iter().flat_map(個体構成要素置き場::IDの昇順で走査する))
+    pub fn 両方を持つ個体をidの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &'a T, &'a U)> {
+        実行時個体IDの昇順の合流走査::new(self.甲置き場.into_iter().flat_map(個体構成要素置き場::idの昇順で走査する), self.乙置き場.into_iter().flat_map(個体構成要素置き場::idの昇順で走査する))
     }
 }

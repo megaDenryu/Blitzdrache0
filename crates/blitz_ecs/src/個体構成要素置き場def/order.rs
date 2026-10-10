@@ -10,14 +10,14 @@ use crate::個体構成要素def::個体構成要素;
 impl<T: 個体構成要素> 個体構成要素置き場<T> {
     /// 持っている全個体を実行時個体IDの昇順で走査する。並びが崩れたまま呼ぶのはバグであり panic で止める。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
-    pub(crate) fn IDの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
+    pub(crate) fn idの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
         self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
         self.索引.密な個体の列().iter().copied().zip(self.密な値の列.iter())
     }
 
     /// 持っている全個体を実行時個体IDの昇順で走査し、値を可変に貸す。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
-    pub(crate) fn IDの昇順で可変に走査する(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
+    pub(crate) fn idの昇順で可変に走査する(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
         self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
         self.索引.密な個体の列().iter().copied().zip(self.密な値の列.iter_mut())
     }

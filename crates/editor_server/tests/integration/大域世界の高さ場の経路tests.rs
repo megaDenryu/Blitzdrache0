@@ -9,7 +9,7 @@ use axum::{
 use tower::ServiceExt;
 
 #[tokio::test]
-async fn 区画割り未保存での高さ格子のPUT要求は400を返す() {
+async fn 区画割り未保存での高さ格子のput要求は400を返す() {
     let 一時 = crate::common::一時プロジェクト::new("world_heightmap_no_layout");
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(Request::put("/api/大域世界/高さ格子").header("content-type", "application/octet-stream").body(Body::from(vec![0u8; 4])).unwrap())

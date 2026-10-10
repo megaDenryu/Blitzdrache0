@@ -27,14 +27,14 @@ impl<'a, T: 個体構成要素> 一型を可変に借りる借り<'a, T> {
 
     /// 型Tを持つ全個体を実行時個体IDの昇順で走査する。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
-    pub fn IDの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
-        self.置き場.IDの昇順で走査する()
+    pub fn idの昇順で走査する(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
+        self.置き場.idの昇順で走査する()
     }
 
     /// 型Tを持つ全個体を実行時個体IDの昇順で走査し、値を可変に貸す。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。ユビキタス言語の登録語をそのまま使う。
-    pub fn IDの昇順で可変に走査する(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
-        self.置き場.IDの昇順で可変に走査する()
+    pub fn idの昇順で可変に走査する(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
+        self.置き場.idの昇順で可変に走査する()
     }
 
     /// 型Tを持つ個体の数。

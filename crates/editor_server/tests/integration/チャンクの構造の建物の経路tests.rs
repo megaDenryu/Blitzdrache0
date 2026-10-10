@@ -10,7 +10,7 @@ use axum::{
 use tower::ServiceExt;
 
 #[tokio::test]
-async fn カタログに実在する建物定義IDを持つ構造は保存できる() {
+async fn カタログに実在する建物定義idを持つ構造は保存できる() {
     let 一時 = crate::common::一時プロジェクト::new("chunk_structure_known_building");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(建物1件を持つ構造の保存要求(crate::common::一間四方の家の識別子)).await.unwrap();
     assert_eq!(応答.status(), StatusCode::NO_CONTENT);
@@ -22,7 +22,7 @@ async fn カタログに実在する建物定義IDを持つ構造は保存でき
 }
 
 #[tokio::test]
-async fn カタログに無い建物定義IDを持つ構造の保存は422を返す() {
+async fn カタログに無い建物定義idを持つ構造の保存は422を返す() {
     let 一時 = crate::common::一時プロジェクト::new("chunk_structure_unknown_building");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(建物1件を持つ構造の保存要求(crate::common::カタログに無い識別子)).await.unwrap();
     assert_eq!(応答.status(), StatusCode::UNPROCESSABLE_ENTITY);
