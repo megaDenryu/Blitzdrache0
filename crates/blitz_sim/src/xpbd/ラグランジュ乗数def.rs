@@ -2,6 +2,7 @@
 //! 逆質量(毎キログラム)を掛けると長さ(メートル)になり、それが自由度へ加える補正の長さである。
 //! 寿命は呼び出し側が持つ。物理刻みの開始時に`零()`から始め、反復ごとに更新後の値を次の反復へ渡す(判断5)。
 
+use std::fmt;
 use std::ops::{Add, Mul, Sub};
 
 use blitz_math::{キログラムメートル, メートル, 符号付き逆キログラム, 逆キログラム};
@@ -72,6 +73,13 @@ impl Add for ラグランジュ乗数 {
     type Output = Self;
     fn add(self, 右辺: Self) -> Self {
         Self(self.0 + 右辺.0)
+    }
+}
+
+/// 計器が報告の行へ書き出す形。生の数の書式をそのまま使う。
+impl fmt::LowerExp for ラグランジュ乗数 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::LowerExp::fmt(&self.0, f)
     }
 }
 
