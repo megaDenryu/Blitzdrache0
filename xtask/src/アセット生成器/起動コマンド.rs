@@ -39,12 +39,12 @@ impl 生成の指定<'_> {
     /// 起こす生成器のexample名。破れの文面もこの名前で生成器を名指す。
     pub(crate) fn 生成器の名前(&self) -> &'static str {
         match self {
-            Self::実行時形式を焼く { .. } => "compile_assets",
-            Self::ソースアセットを生成する { .. } => "generate_source_assets",
-            Self::入力するglTFの契約を検査する { .. } => "check_glb",
-            Self::部品カタログを組み上げる { .. } => "part_catalog",
-            Self::組み立てを正解表と突き合わせる { .. } => "part_assembly",
-            Self::アセットの変更を見張る { .. } => "watch_assets",
+            Self::実行時形式を焼く { .. } => "アセットのコンパイル",
+            Self::ソースアセットを生成する { .. } => "ソースアセットの生成",
+            Self::入力するglTFの契約を検査する { .. } => "glbの確認",
+            Self::部品カタログを組み上げる { .. } => "部品カタログ",
+            Self::組み立てを正解表と突き合わせる { .. } => "部品の組み立て",
+            Self::アセットの変更を見張る { .. } => "アセットの監視",
         }
     }
 

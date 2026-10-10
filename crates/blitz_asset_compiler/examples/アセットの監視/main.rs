@@ -47,7 +47,7 @@ fn try_実行する() -> Result<(), String> {
 
 fn try_再コンパイルする(ソース: &絶対ディレクトリパス, 出力: &絶対ディレクトリパス) -> Result<bool, String> {
     let 状態 = Command::new("cargo")
-        .args(["run", "-p", "blitz_asset_compiler", "--example", "compile_assets", "--"])
+        .args(["run", "-p", "blitz_asset_compiler", "--example", "アセットのコンパイル", "--"])
         .arg(ソース.外部の道具へ渡すパス())
         .arg(出力.外部の道具へ渡すパス())
         .arg(板の世界)
