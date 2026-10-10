@@ -3,7 +3,7 @@
 
 use blitz_render::xpbd_solver_bench_probe::XPBD並列方式;
 use blitz_render::xpbd_solver_bench_probe::XPBD計測の読み戻し;
-use blitz_sim::constraint_graph::拘束グラフの参照計算;
+use blitz_sim::拘束グラフ::拘束グラフの参照計算;
 
 use super::comparison::突き合わせの結果;
 use super::fixture::計測の題材;

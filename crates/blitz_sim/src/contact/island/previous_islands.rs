@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断18: 休止は島の単位で行い、物理の結果を変えない最適化として再開の条件を型で持つ」
 
 use crate::contact::rest::剛体を起こす;
-use crate::rigid_body::{休止から起きた理由, 剛体, 剛体の識別子};
+use crate::剛体の状態と作用::{休止から起きた理由, 剛体, 剛体の識別子};
 
 use super::contact_island::接触島;
 use super::island_union_find::動的剛体の素集合;

@@ -1,7 +1,7 @@
 //! 布データ: 布メッシュ生成の結果一式(判断52)。
 
-use super::bending_constraint::曲げ拘束;
-use super::distance_constraint::距離拘束;
+use super::曲げ拘束def::曲げ拘束;
+use super::距離拘束def::距離拘束;
 use super::particle::粒子;
 
 /// `距離拘束一覧`は構造とせん断の距離拘束、`曲げ拘束一覧`は内側の辺ごとの隣接する三角形の対であり、GPUへ渡す前に`布の彩色済み拘束`が色ごとに並べ替える。

@@ -4,8 +4,8 @@
 
 use super::定数の組;
 
-const 正本: &str = "crates/blitz_sim/src/gpu_layout/rigid/mod.rs";
-const 写し: &str = "crates/blitz_sim/src/gpu_layout/rigid/rigid_tests.rs";
+const 正本: &str = "crates/blitz_sim/src/gpuレイアウト/rigid.rs";
+const 写し: &str = "crates/blitz_sim/src/gpuレイアウト/rigid/剛体tests.rs";
 
 pub(super) const 定数一覧: [定数の組; 4] = [
     定数の組 {

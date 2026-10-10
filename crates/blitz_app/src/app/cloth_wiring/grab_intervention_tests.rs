@@ -1,7 +1,7 @@
 //! 掴み操作の介入を刻みへ配る規律の検証。押した瞬間の操作と同じく、離すが刻み0本の描画で消えないことを見る。
 
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_sim::constraint_graph::目標拘束添字;
+use blitz_sim::拘束グラフ::目標拘束添字;
 use blitz_sim::介入;
 
 use super::掴み介入の発行;

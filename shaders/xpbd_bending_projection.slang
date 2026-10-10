@@ -1,5 +1,5 @@
 // XPBDの面の曲げ拘束(隣接する2つの三角形の二面角)の正典式(判断11)のGPUの写し。CPUの参照計算
-// `crates/blitz_sim/src/xpbd/bending_surface_projection.rs` と同じ符号・同じ単位・同じ演算の順で書く。
+// `crates/blitz_sim/src/xpbd/曲げの面の射影.rs` と同じ符号・同じ単位・同じ演算の順で書く。
 //   E = x_b − x_a、ê = E ÷ |E|、N1 = (x_a − x_c) × (x_b − x_c)、N2 = (x_b − x_d) × (x_a − x_d)、n = N ÷ |N|
 //   θ = atan2(ê · (n2 × n1), n1 · n2)、C = (θ − 静止角)を常に最短の弧へ畳んだ角(ちょうど半周は正のπに決める)
 //   g_c = |E| n1 ÷ |N1|、g_d = |E| n2 ÷ |N2|、g_a = ((x_c − x_b)·ê) n1 ÷ |N1| + ((x_d − x_b)·ê) n2 ÷ |N2|、g_b = −(((x_c − x_a)·ê) n1 ÷ |N1| + ((x_d − x_a)·ê) n2 ÷ |N2|)

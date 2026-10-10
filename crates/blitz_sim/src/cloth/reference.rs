@@ -6,9 +6,13 @@
 //! 速度は位置と刻みの開始の位置の差で表す(ベルレ形)。GPUは速度を別に持つが、仕上げが速度を(位置 − 刻みの開始の位置)÷刻み幅×減衰で作り直し、
 //! 積分がその速度に重力を足して刻み幅を掛けるため、両者の差は単精度の丸めの桁である。一刻みの工程は`step`が持ち、曲げ拘束の状態は`bending`が持つ。
 
+#[path = "reference/bending.rs"]
 mod bending;
+#[path = "reference/error.rs"]
 mod error;
+#[path = "reference/step.rs"]
 mod step;
+#[path = "reference/target.rs"]
 mod target;
 
 use blitz_math::{ワールド, 位置, 逆キログラム};
@@ -16,8 +20,8 @@ use blitz_math::{ワールド, 位置, 逆キログラム};
 pub use bending::曲げの違反の統計;
 pub use error::布の参照計算Error;
 
-use super::colored_constraints::布の彩色済み拘束;
-use crate::constraint_graph::{一様な加速度, 拘束違反の二乗平均平方根, 拘束違反の平均, 添字付き距離拘束, 目標拘束のバッチ};
+use super::布の彩色済み拘束def::布の彩色済み拘束;
+use crate::拘束グラフ::{一様な加速度, 拘束違反の二乗平均平方根, 拘束違反の平均, 添字付き距離拘束, 目標拘束のバッチ};
 use crate::xpbd::{ラグランジュ乗数, 刻み幅, 曲げのラグランジュ乗数, 距離拘束の一刻みの係数};
 
 /// 参照計算がGPUの定数と同じ値で受ける条件。速度減衰は仕上げが速度へ掛ける無次元の比である。

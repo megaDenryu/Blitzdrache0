@@ -11,11 +11,11 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::friction_coefficient::摩擦係数;
-use super::super::slope_fixture::坂の場面を組む;
-use super::super::slope_geometry::{坂の場面の条件, 重力の大きさ};
-use super::super::static_friction_method::場面の静止摩擦の解き方;
-use super::sliding_normal_budget_sample::{窓の統計, 細分の法線の収支};
+use super::super::super::摩擦係数def::摩擦係数;
+use super::super::坂test準備::坂の場面を組む;
+use super::super::坂の幾何::{坂の場面の条件, 重力の大きさ};
+use super::super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
+use super::滑走中の法線の収支の標本::{窓の統計, 細分の法線の収支};
 
 const 滑る傾きの正接: f32 = 0.9;
 const 静止摩擦係数の値: f32 = 0.6;

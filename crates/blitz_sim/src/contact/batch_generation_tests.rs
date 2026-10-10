@@ -12,10 +12,10 @@ use blitz_math::{ワールド, 二段の位置};
 
 use super::batch_builder::接触拘束のバッチの組み立て;
 use super::contact_batches::接触拘束の二つのバッチ;
-use super::contact_test_fixtures::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅};
-use super::mixing_rule::混合則;
-use super::stacked_box_fixture::{上の箱の配置, 上下の箱の接触点集合, 下の箱の配置, 鉛直軸まわりに四分の一回した姿勢, 食い込み};
-use crate::rigid_body::{剛体の台帳, 姿勢, 配置};
+use super::接触test準備::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅};
+use super::混合則def::混合則;
+use super::積み上げた箱test準備::{上の箱の配置, 上下の箱の接触点集合, 下の箱の配置, 鉛直軸まわりに四分の一回した姿勢, 食い込み};
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
 use crate::xpbd::コンプライアンス;
 
 fn 上下の箱のバッチを作る(混合則: &混合則, 上の姿勢: 姿勢, 接触点集合: &接触点集合<直方体どうしの接触の特徴の対>) -> 接触拘束の二つのバッチ {

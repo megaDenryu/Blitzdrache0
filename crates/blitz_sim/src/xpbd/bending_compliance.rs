@@ -6,7 +6,7 @@
 use blitz_math::逆キログラム平方メートル;
 use thiserror::Error;
 
-use super::time_step_width::刻み幅;
+use super::刻み幅def::刻み幅;
 
 /// 毎ニュートンメートル単位の曲げのコンプライアンス。0以上の有限値だけを持つ。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

@@ -10,11 +10,11 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use super::super::friction_coefficient::摩擦係数;
-use super::slope_fixture::坂の場面を位置の反復回数で組む;
-use super::slope_geometry::{坂の場面の条件, 滑走の加速度, 重力の大きさ};
-use super::static_friction_method::場面の静止摩擦の解き方;
-use super::substep_harness::一つの箱と静的な直方体の場面;
+use super::super::摩擦係数def::摩擦係数;
+use super::坂test準備::坂の場面を位置の反復回数で組む;
+use super::坂の幾何::{坂の場面の条件, 滑走の加速度, 重力の大きさ};
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 
 const 滑る傾きの正接: f32 = 0.9;
 const 静止摩擦係数の値: f32 = 0.6;

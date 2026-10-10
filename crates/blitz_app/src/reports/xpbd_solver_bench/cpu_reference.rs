@@ -2,7 +2,7 @@
 //! グラフ彩色は色順の逐次、原子加算と二段階は緩和係数つきの同時であり、対応はここが1箇所で決める。
 
 use blitz_render::xpbd_solver_bench_probe::XPBD並列方式;
-use blitz_sim::constraint_graph::{反復の更新の順序, 拘束グラフの参照計算};
+use blitz_sim::拘束グラフ::{反復の更新の順序, 拘束グラフの参照計算};
 use blitz_sim::刻み幅;
 
 use super::acceleration_schedule;

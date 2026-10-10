@@ -4,7 +4,7 @@
 
 use blitz_math::{メートル毎秒毎秒, 秒};
 use blitz_render::xpbd_solver_bench_probe::XPBD計測の刻みの定数;
-use blitz_sim::constraint_graph::一様な加速度;
+use blitz_sim::拘束グラフ::一様な加速度;
 use blitz_sim::刻み幅;
 
 use crate::error::起動Error;

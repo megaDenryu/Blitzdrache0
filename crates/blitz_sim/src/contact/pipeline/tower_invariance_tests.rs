@@ -4,7 +4,7 @@
 //! あいだ一度も休止しないためである。休止しない場面で比べても、休止が結果を変えないことを何も示さない。
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::contact::contact_thresholds::休止と判定する接触余白;
+use crate::contact::接触の閾値::休止と判定する接触余白;
 
 #[test]
 fn 休止の有無で千刻み後の配置が接触余白以内で一致する() {

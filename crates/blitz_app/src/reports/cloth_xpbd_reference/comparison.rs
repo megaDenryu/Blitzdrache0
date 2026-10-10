@@ -4,7 +4,7 @@
 
 use blitz_math::{メートル, ワールド, 位置};
 use blitz_render::cloth_material::布の読み戻し;
-use blitz_sim::constraint_graph::拘束違反の二乗平均平方根;
+use blitz_sim::拘束グラフ::拘束違反の二乗平均平方根;
 use blitz_sim::{ラグランジュ乗数, 布の参照計算, 曲げのラグランジュ乗数};
 
 pub(super) struct 突き合わせの結果 {

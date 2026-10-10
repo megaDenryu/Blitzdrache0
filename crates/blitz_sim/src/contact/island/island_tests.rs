@@ -1,12 +1,12 @@
 //! 接触島の検査(判断17)。
 //! 離れた塔が別の島になること、静的な床を挟んだ箱が別の島になること、構築順序の決定性を検証する。
 
-use super::super::contact_test_fixtures::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅, 静的世界の接触相手を作る};
-use super::super::stacked_box_fixture::上下の箱の接触点集合;
+use super::super::接触test準備::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅, 静的世界の接触相手を作る};
+use super::super::積み上げた箱test準備::上下の箱の接触点集合;
 use super::island_builder::接触島の一覧を構築する;
 use super::previous_islands::直前の細分の接触島List;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::rigid_body::{剛体の台帳, 姿勢, 配置};
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
 use crate::xpbd::コンプライアンス;
 use blitz_math::{メートル, ワールド, 位置};
 

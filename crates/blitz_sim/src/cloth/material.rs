@@ -2,7 +2,7 @@
 //! 硬さの正本はこの3つのコンプライアンスであり、過緩和係数は持たない(`_doc/設計/XPBD共通拘束基盤.md`「判断1」)。
 //! 種類ごとに別の値を持てる型にし、初期値が同じでも型の上で分かれていることを保つ。伸びと曲げは次元の違う別の型であり、倍率で流用できない。
 
-use super::distance_constraint::距離拘束Kind;
+use super::距離拘束def::距離拘束Kind;
 use crate::xpbd::{コンプライアンス, 曲げのコンプライアンス};
 
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -6,10 +6,10 @@
 #![allow(clippy::unwrap_used)]
 
 use super::batch_builder::接触拘束のバッチの組み立て;
-use super::contact_test_fixtures::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅};
-use super::generation_error::接触拘束の生成Error;
-use super::stacked_box_fixture::{上の箱の配置, 上下の箱の接触点集合, 下の箱の配置};
-use crate::rigid_body::{剛体の台帳, 姿勢};
+use super::接触test準備::{単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅};
+use super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::積み上げた箱test準備::{上の箱の配置, 上下の箱の接触点集合, 下の箱の配置};
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢};
 use crate::xpbd::コンプライアンス;
 
 #[test]

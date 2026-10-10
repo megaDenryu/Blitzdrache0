@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断18」。
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::contact::contact_thresholds::休止と判定する接触余白;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::contact::接触の閾値::休止と判定する接触余白;
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 #[test]
 fn 箱十段の塔が六百刻みのあいだ全部の接触の食い込みを接触余白以内に保つ() {

@@ -18,9 +18,9 @@
 use std::cmp::Ordering;
 
 use super::acceptance::混合連立方程式の受理の材料;
-use super::active_set::法線と接線の連立方程式の有効集合;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::solution::接触点集合の法線と接線の同時解;
-use super::solved_quality::解いた行の残差と補正の大きさ;
+use super::解いた行の残差と補正の大きさdef::解いた行の残差と補正の大きさ;
 
 /// 相補条件を満たした1つの有効集合の解と、決着に使う材料。
 pub(super) struct 相補条件を満たした候補 {

@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/時間の規律.md`「判断5」「入力の規律」。
 
 use blitz_math::{ワールド, 位置};
-use blitz_sim::constraint_graph::目標拘束添字;
+use blitz_sim::拘束グラフ::目標拘束添字;
 use blitz_sim::介入;
 
 use crate::app::進める刻み数;

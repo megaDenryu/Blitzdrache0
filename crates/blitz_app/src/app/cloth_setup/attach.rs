@@ -6,7 +6,7 @@
 use std::cmp::Ordering;
 
 use blitz_render::cloth_material::スキン頂点添字;
-use blitz_sim::constraint_graph::点添字;
+use blitz_sim::拘束グラフ::点添字;
 
 use super::布の構築Error;
 

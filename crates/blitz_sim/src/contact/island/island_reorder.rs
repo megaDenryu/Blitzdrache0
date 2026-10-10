@@ -2,9 +2,9 @@
 //! 島の中では剛体と静的世界の接触拘束を鍵昇順で先に、剛体どうしの接触拘束を鍵昇順で次に解く。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断17: 接触島は動的剛体の連結成分であり、島の中の反復の順序は鍵の辞書式昇順である」
 
-use super::super::body_body_contact::剛体と剛体の接触拘束;
-use super::super::body_static_contact::剛体と静的世界の接触拘束;
-use super::super::manifold_range::接触点集合の占める範囲;
+use super::super::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::super::接触点集合の占める範囲def::接触点集合の占める範囲;
 use super::island_range::島の拘束の添字区間;
 
 pub(super) fn 静的世界の接触を島順に並べ直す(

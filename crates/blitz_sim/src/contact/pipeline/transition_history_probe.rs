@@ -6,7 +6,7 @@
 
 use blitz_math::{ワールド, 方向};
 
-use super::stacked_slope_spec::原点;
+use super::坂の上の二段の箱の幾何def::原点;
 use super::tower_fixture::箱の塔の場面を作る;
 
 #[test]

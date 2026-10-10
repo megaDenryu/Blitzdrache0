@@ -10,10 +10,10 @@
 
 use std::f32::consts::PI;
 
-use super::super::friction_coefficient::摩擦係数;
-use super::slope_fixture::坂の場面を組む;
-use super::slope_geometry::坂の場面の条件;
-use super::static_friction_method::場面の静止摩擦の解き方;
+use super::super::摩擦係数def::摩擦係数;
+use super::坂test準備::坂の場面を組む;
+use super::坂の幾何::坂の場面の条件;
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 
 const 振る傾きの正接: [f32; 5] = [0.40, 0.48, 0.50, 0.55, 0.61];
 const 見る細分数: usize = 4800; // 600刻み。受入条件が保持を見る長さと同じである

@@ -12,7 +12,7 @@
 
 use blitz_collision::接触点集合::接触点の上限;
 
-use super::super::tolerance_application::試験の許容差の適用規則;
+use super::super::許容差の適用::試験の許容差の適用規則;
 use super::接触点集合の法線と接線の連立方程式;
 
 impl 接触点集合の法線と接線の連立方程式 {

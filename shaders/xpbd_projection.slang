@@ -1,5 +1,5 @@
 // XPBDの距離拘束の正典式(判断1)のGPUの写し。CPUの参照計算
-// `crates/blitz_sim/src/xpbd/distance_canonical_projection.rs` と同じ符号・同じ単位・同じ演算の順で書く。
+// `crates/blitz_sim/src/xpbd/距離の正典の射影.rs` と同じ符号・同じ単位・同じ演算の順で書く。
 //   d = b − a、n = d ÷ |d|、C = |d| − 静止長、Δλ = (−C − α̃λ) ÷ (wa + wb + α̃)、補正a = −wa Δλ n、補正b = +wb Δλ n
 // 退化(両方の逆質量が0・距離が下限未満)は補正0でΔλも0にし、呼び出し側が乗数を変えない。
 // 3つの並列方式(原子加算・グラフ彩色・二段階)がこの1つの関数を読むため、方式の違いは式の違いにならない。
@@ -47,7 +47,7 @@ DistanceProjection projectDistance(
 }
 
 // 全拘束を同じ位置から同時に射影する方式(原子加算・二段階)の緩和係数。両端の接続数の大きい方の逆数であり、
-// CPUの参照計算 `crates/blitz_sim/src/constraint_graph/reference/schedule.rs` と同じ式である。
+// CPUの参照計算 `crates/blitz_sim/src/拘束グラフ/reference/schedule.rs` と同じ式である。
 // 乗数の増分と補正の両方へ掛け、乗数が「実際に加えた補正の総量」であるという正典の意味を保つ。
 float relaxationFactor(uint degreeA, uint degreeB)
 {

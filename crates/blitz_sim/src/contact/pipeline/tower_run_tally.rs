@@ -7,9 +7,9 @@
 
 #![cfg(test)]
 
-use super::solver_gauge::解法の計器;
+use super::解法の計器::解法の計器;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
-use crate::contact::contact_thresholds::休止と判定する接触余白;
+use crate::contact::接触の閾値::休止と判定する接触余白;
 
 /// 1つの適用規則で走らせたあいだに数えた量。
 pub(super) struct 塔の走行の数え {

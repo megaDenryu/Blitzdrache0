@@ -10,7 +10,7 @@
 
 use blitz_math::メートル;
 
-use super::active_set::法線と接線の連立方程式の有効集合;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::solution::接触点集合の法線と接線の同時解;
 use super::system::接触点集合の法線と接線の連立方程式;
 use crate::xpbd::ラグランジュ乗数;

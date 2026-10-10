@@ -9,10 +9,10 @@
 
 #![cfg(test)]
 
-use super::super::body_static_contact::剛体と静的世界の接触拘束;
-use super::super::static_friction::接触点集合の仮の乗数の集まり;
-use super::substep_harness::一つの箱と静的な直方体の場面;
-use crate::rigid_xpbd::{予測の状態, 姿勢自由度の参加者};
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::super::静止摩擦::接触点集合の仮の乗数の集まり;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
 
 impl 一つの箱と静的な直方体の場面 {
     /// 円錐を超えた粘着の候補を全部捨て、同じ開始の配置から法線だけの連立方程式を解いて集合を滑走中へ移す。

@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::rigid_body::{剛体, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体, 剛体の識別子};
 
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::contact_island::接触島;

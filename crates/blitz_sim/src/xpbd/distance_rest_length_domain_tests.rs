@@ -4,10 +4,10 @@
 
 use blitz_math::メートル;
 
-use super::distance_projection_result::距離拘束の一回の射影の結果;
-use super::distance_projection_test_fixtures::{反復して距離と乗数を測る, 検査済みの静止長で係数を作る, 点};
-use super::lagrange_multiplier::ラグランジュ乗数;
-use super::rest_length::{静止長, 静止長の生成Error};
+use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
+use super::距離の射影test準備::{反復して距離と乗数を測る, 検査済みの静止長で係数を作る, 点};
+use super::ラグランジュ乗数def::ラグランジュ乗数;
+use super::静止長def::{静止長, 静止長の生成Error};
 
 #[test]
 fn 負の静止長は生成で拒まれ拒まれなければ硬い拘束が静止長へ収束しない() {

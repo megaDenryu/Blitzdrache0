@@ -7,12 +7,12 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use super::super::friction_coefficient::摩擦係数;
-use super::slope_fixture::{一刻みの細分数, 坂の場面を組む};
-use super::slope_geometry::{坂の場面の条件, 重力の大きさ};
-use super::static_friction_method::場面の静止摩擦の解き方;
-use super::substep_harness::一つの箱と静的な直方体の場面;
-use crate::rigid_body::一刻みの入力;
+use super::super::摩擦係数def::摩擦係数;
+use super::坂test準備::{一刻みの細分数, 坂の場面を組む};
+use super::坂の幾何::{坂の場面の条件, 重力の大きさ};
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::剛体の状態と作用::一刻みの入力;
 
 const 測る傾きの正接: f32 = 0.9;
 const 落ち着くまでの刻み数: usize = 8;
@@ -54,7 +54,7 @@ impl 一つの箱と静的な直方体の場面 {
                 (合計 - 解析値) / 解析値 * 100.0,
                 self.反復を終えた最大の食い込み(&バッチ, &予測).値(),
             );
-            let 参加者 = crate::rigid_xpbd::姿勢自由度の参加者::動的(*予測.配置(), &self.箱の質量特性);
+            let 参加者 = crate::剛体のxpbd::姿勢自由度の参加者::動的(*予測.配置(), &self.箱の質量特性);
             for (番号, 拘束) in バッチ.剛体と静的世界の接触拘束().iter().enumerate() {
                 println!(
                     "  点{番号} C_n={:.6e} λ_n={:.6e} 上限={:.6e}",

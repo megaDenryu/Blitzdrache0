@@ -4,7 +4,7 @@
 use blitz_math::逆キログラム;
 use thiserror::Error;
 
-use super::time_step_width::刻み幅;
+use super::刻み幅def::刻み幅;
 
 /// メートル毎ニュートン単位のコンプライアンス。0以上の有限値だけを持つ。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

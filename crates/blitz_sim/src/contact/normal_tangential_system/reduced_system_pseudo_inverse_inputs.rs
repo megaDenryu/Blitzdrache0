@@ -15,7 +15,7 @@ use super::super::symmetric_system::擬似逆行列が固有の向きを捨て�
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 擬似逆行列で解いた増分と捨てた右辺, 法線と接線の連立方程式の行の上限};
 use super::reduced_system::有効な行だけを抜き出した連立方程式;
 #[cfg(test)]
-use super::tolerance_candidate::偽の固有値の下限を導く取り決め;
+use super::許容差の候補::偽の固有値の下限を導く取り決め;
 
 impl 有効な行だけを抜き出した連立方程式 {
     /// 擬似逆行列を構成するときの右辺の判定が比べる行ごとの許容差。本番は組み立てた許容差そのものである。

@@ -11,14 +11,14 @@
 
 use blitz_math::{メートル, ローカル, ワールド, 位置, 変位, 方向, 逆キログラム};
 
-use super::super::contact_projection_row::接触の射影に参加する点;
-use super::super::contact_test_fixtures::{世界の位置を作る, 動的な参加者を作る, 局所の変位を作る, 試験の刻み幅};
-use super::super::non_penetration::fixture::解き方を作る;
-use super::super::non_penetration::{非貫通の一刻みの係数, 非貫通の一細分の解の状態, 非貫通の接触点集合の一行};
+use super::super::接触の射影の行::接触の射影に参加する点;
+use super::super::接触test準備::{世界の位置を作る, 動的な参加者を作る, 局所の変位を作る, 試験の刻み幅};
+use super::super::非貫通::非貫通test準備::解き方を作る;
+use super::super::非貫通::{非貫通の一刻みの係数, 非貫通の一細分の解の状態, 非貫通の接触点集合の一行};
 use super::system::接触点集合の法線と接線の連立方程式;
-use super::tangential_row::錨の接線変位を零へ戻す一行;
-use crate::rigid_body::{姿勢, 配置};
-use crate::rigid_xpbd::姿勢自由度の参加者;
+use super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
+use crate::剛体の状態と作用::{姿勢, 配置};
+use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
 
 pub(super) const 底面の半分の長さ: f32 = 0.5;

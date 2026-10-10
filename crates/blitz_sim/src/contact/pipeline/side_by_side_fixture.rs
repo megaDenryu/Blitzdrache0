@@ -8,9 +8,9 @@
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 
-use super::contact_test_pipeline_scene::{試験の接触の一刻みの工程を組む, 試験の材質};
-use super::pipeline_def::剛体の接触の一刻みの工程;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
+use super::接触の試験のパイプラインの場面::{試験の接触の一刻みの工程を組む, 試験の材質};
+use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 const 箱の半分の長さ: f32 = 0.5;
 

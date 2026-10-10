@@ -8,7 +8,7 @@
 use super::tower_fixture::箱の塔の場面を作る;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 const 綴る刻みの数: usize = 60;
 const 詳しく綴る刻み: (usize, usize) = (30, 50);

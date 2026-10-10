@@ -3,7 +3,7 @@
 
 use blitz_math::{メートル, ワールド, 位置};
 use blitz_render::xpbd_solver_bench_probe::XPBD計測の読み戻し;
-use blitz_sim::constraint_graph::{拘束グラフの参照計算, 拘束違反の二乗平均平方根};
+use blitz_sim::拘束グラフ::{拘束グラフの参照計算, 拘束違反の二乗平均平方根};
 
 use super::fixture::計測の題材;
 use super::sha256;

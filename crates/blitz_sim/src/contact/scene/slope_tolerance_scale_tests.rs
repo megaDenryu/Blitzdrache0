@@ -13,12 +13,12 @@ use std::f32::consts::PI;
 
 use blitz_math::メートル;
 
-use super::super::friction_coefficient::摩擦係数;
+use super::super::摩擦係数def::摩擦係数;
 use super::super::normal_tangential_system::{解けたと見なす許容差の倍率, 試験の許容差の適用規則};
-use super::slope_fixture::{一刻みの細分数, 坂の場面を移動と許容差の適用規則で組む};
-use super::slope_geometry::坂の場面の条件;
-use super::slope_holding::坂の箱の保持と滑走;
-use super::static_friction_method::場面の静止摩擦の解き方;
+use super::坂test準備::{一刻みの細分数, 坂の場面を移動と許容差の適用規則で組む};
+use super::坂の幾何::坂の場面の条件;
+use super::坂の箱の保持と滑走def::坂の箱の保持と滑走;
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 
 const 保持を見る刻み数: usize = 600;
 const 三方向の回し: &[f32] = &[0.0, PI / 6.0, PI / 4.0];

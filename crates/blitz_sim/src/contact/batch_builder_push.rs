@@ -13,16 +13,16 @@
 use blitz_collision::接触点集合::接触点集合;
 
 use super::batch_builder::接触拘束のバッチの組み立て;
-use super::body_body_contact::剛体と剛体の接触拘束;
-use super::body_body_contact_parameters::剛体と剛体の接触拘束の引数;
-use super::body_static_contact::剛体と静的世界の接触拘束;
-use super::body_static_contact_parameters::剛体と静的世界の接触拘束の引数;
-use super::contacting_body::接触に参加する剛体;
-use super::feature_identity::接触の特徴の識別;
-use super::generation_error::接触拘束の生成Error;
-use super::non_penetration::非貫通の解き方;
-use super::query_origin::shared_frame::{try_接触法線をワールドへ写す, try_符号付き貫通量を単精度へ狭める};
-use super::static_world_partner::静的世界の接触相手;
+use super::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
+use super::剛体と剛体の接触拘束の引数def::剛体と剛体の接触拘束の引数;
+use super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
+use super::接触に参加する剛体def::接触に参加する剛体;
+use super::接触の特徴の識別def::接触の特徴の識別;
+use super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::非貫通::非貫通の解き方;
+use super::衝突の問い合わせの基準原点def::共有の座標系::{try_接触法線をワールドへ写す, try_符号付き貫通量を単精度へ狭める};
+use super::静的世界の接触相手def::静的世界の接触相手;
 
 impl 接触拘束のバッチの組み立て<'_> {
     /// 2つの剛体の接触点集合を剛体と剛体のバッチへ積む。全部の接触点が1件ずつ拘束になる。

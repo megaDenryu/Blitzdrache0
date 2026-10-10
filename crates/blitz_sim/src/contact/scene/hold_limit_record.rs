@@ -11,10 +11,10 @@
 
 use std::f32::consts::PI;
 
-use super::super::friction_coefficient::摩擦係数;
-use super::slope_fixture::{一刻みの細分数, 坂の場面を組む};
-use super::slope_geometry::坂の場面の条件;
-use super::static_friction_method::場面の静止摩擦の解き方;
+use super::super::摩擦係数def::摩擦係数;
+use super::坂test準備::{一刻みの細分数, 坂の場面を組む};
+use super::坂の幾何::坂の場面の条件;
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 
 const 振る傾きの正接: [f32; 7] = [0.20, 0.44, 0.48, 0.50, 0.52, 0.55, 0.61];
 // 0.01刻みで走査する両端。静止摩擦係数0.6の3分の2から、係数そのものを超える0.61までを見る。

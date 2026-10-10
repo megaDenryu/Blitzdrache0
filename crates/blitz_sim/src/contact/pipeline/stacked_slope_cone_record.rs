@@ -13,9 +13,9 @@
 
 use std::collections::BTreeMap;
 
-use super::stacked_slope_cone_tally::{接触の対の乗数の集計, 静止の解が要求する乗数};
-use super::stacked_slope_fixture::坂の上の二段の箱の場面;
-use crate::contact::friction_coefficient::摩擦係数;
+use super::接触の対の乗数の集計def::{接触の対の乗数の集計, 静止の解が要求する乗数};
+use super::坂の上の二段の箱test準備::坂の上の二段の箱の場面;
+use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
 
 const 傾きの正接: f32 = 0.55;

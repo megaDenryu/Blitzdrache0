@@ -5,9 +5,9 @@
 //! 細分の開始で組み立て、細分の終了で捨てる。刻みを跨いで持つ口は無い。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断11: 接触拘束は接触点集合から細分ごとに生成する一時のバッチであり、参加者の組ごとに別のバッチを持ち、座標系の写しは剛体の側が行う」
 
-use super::body_body_contact::剛体と剛体の接触拘束;
-use super::body_static_contact::剛体と静的世界の接触拘束;
-use super::manifold_range::接触点集合の占める範囲;
+use super::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
+use super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::接触点集合の占める範囲def::接触点集合の占める範囲;
 
 /// 1つの細分が解く接触拘束の全体。
 #[derive(Debug, Clone, PartialEq)]

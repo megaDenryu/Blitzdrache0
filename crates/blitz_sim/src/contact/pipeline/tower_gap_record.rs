@@ -12,7 +12,7 @@
 
 use super::tower_fixture::箱の塔の場面を作る;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 const 綴る刻みの数: usize = 600;
 const 箱の一辺: f32 = 1.0;

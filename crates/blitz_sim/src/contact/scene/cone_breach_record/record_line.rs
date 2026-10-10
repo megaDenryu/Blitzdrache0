@@ -6,12 +6,12 @@
 
 #![cfg(test)]
 
-use super::manifold_observation::接触点集合の観測;
+use super::接触点集合の観測def::接触点集合の観測;
 use super::tangential_system_observation::接線の連立方程式の観測;
 use super::静止摩擦係数の値;
-use crate::contact::body_static_contact::剛体と静的世界の接触拘束;
-use crate::contact::scene::substep_harness::一つの箱と静的な直方体の場面;
-use crate::rigid_xpbd::{予測の状態, 姿勢自由度の参加者};
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
 
 impl 一つの箱と静的な直方体の場面 {
     // 1地点の記録を綴る。この場面は接触点集合を高々1つしか持たないため、バッチの全部の拘束が1つの集合である。

@@ -4,7 +4,7 @@
 
 use blitz_render::cloth_material::{布の彩色の区間, 布素材の材料, 目標の更新対応};
 use blitz_render::{布定数, 布素材};
-use blitz_sim::constraint_graph::目標拘束のバッチ;
+use blitz_sim::拘束グラフ::目標拘束のバッチ;
 use blitz_sim::{xpbd_gpu_layout, 布の彩色済み拘束, 布の物性, 布データ};
 
 use super::布の構築Error;

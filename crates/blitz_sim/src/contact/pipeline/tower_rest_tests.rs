@@ -14,7 +14,7 @@
 use blitz_math::{ニュートン秒, メートル, ワールド, 位置, 衝撃};
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::rigid_body::{休止から起きた理由, 姿勢, 配置};
+use crate::剛体の状態と作用::{休止から起きた理由, 姿勢, 配置};
 
 #[test]
 fn 箱十段の塔が六百刻み以内に休止し衝撃で全体が起きる() {

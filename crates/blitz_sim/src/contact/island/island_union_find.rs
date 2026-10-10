@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::rigid_body::剛体の識別子;
+use crate::剛体の状態と作用::剛体の識別子;
 
 pub(super) struct 動的剛体の素集合 {
     親: BTreeMap<剛体の識別子, 剛体の識別子>,

@@ -14,11 +14,11 @@
 #![cfg(test)]
 
 use super::super::symmetric_system::法線と接線の連立方程式の行の上限;
-use super::active_set::法線と接線の連立方程式の有効集合;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::reduced_system::有効な行だけを抜き出した連立方程式;
-use super::row_order::抜き出した行の持ち主;
+use super::抜き出した行の並びdef::抜き出した行の持ち主;
 use super::system::接触点集合の法線と接線の連立方程式;
-use super::tolerance_candidate::擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則;
+use super::許容差の候補::擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則;
 
 impl 有効な行だけを抜き出した連立方程式 {
     /// 組み立てた行ごとの許容差と、接線の行の定数項と、擬似逆行列へ渡す2つの入力へ適用規則を反映する。

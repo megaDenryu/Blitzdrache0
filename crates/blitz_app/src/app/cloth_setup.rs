@@ -77,7 +77,7 @@ pub(super) struct 掴み写像 {
 pub(super) struct 布プリセット {
     pub(super) カプセル: Option<([f32; 3], [f32; 3], f32)>,
     pub(super) 掴み: 掴み写像,
-    pub(super) 掴みの目標拘束添字: blitz_sim::constraint_graph::目標拘束添字,
+    pub(super) 掴みの目標拘束添字: blitz_sim::拘束グラフ::目標拘束添字,
 }
 
 /// 前提: 帯数は上端行の粒子数(高々数百)でu16に収まる。

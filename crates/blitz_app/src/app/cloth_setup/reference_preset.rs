@@ -11,7 +11,7 @@
 use blitz_math::{メートル, メートル毎秒毎秒, ワールド, 位置};
 use blitz_render::cloth_material::布の拘束の反復回数;
 use blitz_render::{布の刻み幅, 布の自己衝突, 布定数, 布素材};
-use blitz_sim::constraint_graph::{一様な加速度, 添字付き目標拘束, 点添字, 目標拘束の目標};
+use blitz_sim::拘束グラフ::{一様な加速度, 添字付き目標拘束, 点添字, 目標拘束の目標};
 use blitz_sim::{コンプライアンス, 刻み幅, 布の参照計算の条件, 布の彩色済み拘束, 布の物性, 曲げのコンプライアンス, 目標拘束の引数};
 
 use super::super::cloth_reference::{参照比較の題材, 布の参照比較};

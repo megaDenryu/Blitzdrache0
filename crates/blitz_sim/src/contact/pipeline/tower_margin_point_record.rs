@@ -7,7 +7,7 @@
 #![cfg(test)]
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 const 書き始める刻み: usize = 103;
 const 書き終える刻み: usize = 107;

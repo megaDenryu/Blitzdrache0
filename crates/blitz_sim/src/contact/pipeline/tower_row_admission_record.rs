@@ -14,7 +14,7 @@
 use super::tower_fixture::箱の塔の場面を作る;
 use super::tower_run_tally::塔の走行の数え;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 const 綴る刻みの数: usize = 600;
 const 塔の段数: u16 = 10;
