@@ -7,7 +7,7 @@
 
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 編集中のチャンク};
 use blitz_chunk_editing_view::地面の上の点;
-use blitz_display::表示の据え付けの定義::物理画素の実数;
+use blitz_display::表示の据え付けdef::物理画素の実数;
 use blitz_editor_core::開いている編集ファイル;
 
 use crate::シーンビューの定義::シーンビュー;

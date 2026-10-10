@@ -8,7 +8,7 @@
 
 use blitz_chunk_editing_view::{シーンビューの中の画素の位置, シーンビューの投影, 視線の光線};
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けの定義::物理画素の実数;
+use blitz_display::表示の据え付けdef::物理画素の実数;
 use blitz_engine::カメラ;
 use blitz_render::{UIだけの描画の結果, シーンを描く矩形, 描画結果, 見送り理由};
 

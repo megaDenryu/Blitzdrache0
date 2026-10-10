@@ -1,7 +1,7 @@
 //! 埋め込みシェーダーの組み立ての失敗を既存の起動エラーへ写し、利用者に出る失敗の文言を保つ。
 
 use super::起動Error;
-use blitz_display::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てError;
+use blitz_display::埋め込みシェーダーの組み立てdef::埋め込みシェーダーの組み立てError;
 
 impl From<埋め込みシェーダーの組み立てError> for 起動Error {
     fn from(誤り: 埋め込みシェーダーの組み立てError) -> Self {

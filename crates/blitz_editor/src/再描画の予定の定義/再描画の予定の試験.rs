@@ -5,7 +5,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_display::表示の据え付けの定義::{再描画の要求, 有限の待ち時間};
+use blitz_display::表示の据え付けdef::{再描画の要求, 有限の待ち時間};
 
 use super::{再描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 自動露出の収束を待つ時間, 視点が求める描画};
 use crate::シーンビューの定義::ウィンドウイベントの結果;

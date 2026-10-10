@@ -2,7 +2,7 @@
 
 use blitz_appearance::露出倍率Error;
 use blitz_chunk_editing_view::地面の表示Error;
-use blitz_display::表示の据え付けの定義::{表示の据え付けError, 論理座標の矩形Error};
+use blitz_display::表示の据え付けdef::{表示の据え付けError, 論理座標の矩形Error};
 use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use thiserror::Error;

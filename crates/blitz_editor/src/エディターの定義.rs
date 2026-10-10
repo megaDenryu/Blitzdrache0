@@ -33,7 +33,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_display::表示の据え付けの定義::表示の据え付け;
+use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_editor_core::履歴の上限の件数;
 use blitz_editor_view::{ウィンドウの題名, エディターの画面, ファイルの開閉, 画面のテーマ};
 use blitz_render::検証カウンタ;

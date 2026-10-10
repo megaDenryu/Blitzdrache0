@@ -6,10 +6,10 @@
 
 use std::collections::HashMap;
 
-use super::uiテクスチャの更新の定義::UIテクスチャの更新;
+use super::uiテクスチャの更新def::UIテクスチャの更新;
 use super::テクスチャの補間の変換;
 use super::テクスチャ識別子の変換;
-use super::画像の部分更新の定義::{画像の書き込み位置, 画像の部分更新};
+use super::画像の部分更新def::{画像の書き込み位置, 画像の部分更新};
 
 // 1枚のUIテクスチャの全体像。差分を書き込まれ、登録のたびに全体の素材を作る。
 struct 鏡像 {
@@ -103,5 +103,5 @@ fn to_rgba8の画像データ(データ: &egui::ImageData) -> Vec<u8> {
 }
 
 #[cfg(test)]
-#[path = "テクスチャミラーの定義/鏡像の試験.rs"]
-mod 鏡像の試験;
+#[path = "テクスチャミラーdef/鏡像tests.rs"]
+mod 鏡像tests;

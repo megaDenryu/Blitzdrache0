@@ -14,7 +14,7 @@ mod 表示を揃える先の定義;
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 建物の識別子, 編集中のチャンク};
 use blitz_chunk_editing_view::道路の編集::{道路のパネルの変更, 道路のパネルの表示内容, 道路の編集, 道路の選択};
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルの変更, 建物の箱};
-use blitz_display::表示の据え付けの定義::表示の据え付け;
+use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_editor_view::エディターの画面;
 use sengen_egui::登録したテクスチャの参照;
 

@@ -11,7 +11,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "埋め込みシェーダーの組み立ての定義.rs"]
-pub mod 埋め込みシェーダーの組み立ての定義;
-#[path = "表示の据え付けの定義.rs"]
-pub mod 表示の据え付けの定義;
+#[path = "埋め込みシェーダーの組み立てdef.rs"]
+pub mod 埋め込みシェーダーの組み立てdef;
+#[path = "表示の据え付けdef.rs"]
+pub mod 表示の据え付けdef;

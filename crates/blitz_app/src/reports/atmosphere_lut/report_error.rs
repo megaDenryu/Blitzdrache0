@@ -9,5 +9,5 @@ pub(super) enum 大気のベイク済み画像の報告Error {
     #[error("CPU正本の大気計算に失敗した: {0}")]
     CPU計算失敗(#[from] blitz_render::atmosphere::大気数学Error),
     #[error("埋め込みシェーダーの読み込みに失敗した: {0}")]
-    シェーダー読み込み失敗(#[from] blitz_display::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てError),
+    シェーダー読み込み失敗(#[from] blitz_display::埋め込みシェーダーの組み立てdef::埋め込みシェーダーの組み立てError),
 }

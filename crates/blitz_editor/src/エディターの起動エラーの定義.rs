@@ -1,7 +1,7 @@
 //! エディターの起動エラー: エディターが起動の引数を読み、ウィンドウを開き、シーンビューを作る(地形の焼き直しの計測では高さ0のファイルの地面を載せる)までに起こる失敗と、イベントループの失敗。
 
 use blitz_chunk_editing_view::地面の表示Error;
-use blitz_display::表示の据え付けの定義::表示の据え付けError;
+use blitz_display::表示の据え付けdef::表示の据え付けError;
 use blitz_math::座標変換Error;
 use thiserror::Error;
 

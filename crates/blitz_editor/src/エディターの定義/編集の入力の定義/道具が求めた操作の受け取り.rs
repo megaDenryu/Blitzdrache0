@@ -8,7 +8,7 @@
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_view::{コマンドにするためのParameter, チャンク編集のパネルが求める操作, 建物と散布のパネルが求める操作, 建物を置く先, 視野の中心が指す地面};
-use blitz_display::表示の据え付けの定義::物理画素の実数;
+use blitz_display::表示の据え付けdef::物理画素の実数;
 
 use super::{編集の出来事Result, 編集の出来事の受け取り};
 use crate::ファイルの変更の種類の定義::ファイルの変更Kind;

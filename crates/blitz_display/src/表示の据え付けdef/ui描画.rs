@@ -1,44 +1,44 @@
 //! UIの入力とUI描画データへの変換。eguiとwinitの統合を持ち、ウィンドウから入力を取り出し、OSへの出力を反映する。UIテクスチャの更新をレンダラーへ反映するのは表示の据え付けである。
 //! 変換器(`ui描画の変換器の定義`)自体はウィンドウにもGPUにも触らない。
 
-#[path = "ui描画/uiテクスチャの更新の定義.rs"]
-mod uiテクスチャの更新の定義;
+#[path = "ui描画/uiテクスチャの更新def.rs"]
+mod uiテクスチャの更新def;
 #[cfg(test)]
-#[path = "ui描画/ui描画の変換のテクスチャの更新の試験.rs"]
-mod ui描画の変換のテクスチャの更新の試験;
-#[path = "ui描画/ui描画の変換の成果の定義.rs"]
-mod ui描画の変換の成果の定義;
-#[path = "ui描画/ui描画の変換器の定義.rs"]
-mod ui描画の変換器の定義;
+#[path = "ui描画/ui描画の変換のテクスチャの更新tests.rs"]
+mod ui描画の変換のテクスチャの更新tests;
+#[path = "ui描画/ui描画の変換の成果def.rs"]
+mod ui描画の変換の成果def;
+#[path = "ui描画/ui描画の変換器def.rs"]
+mod ui描画の変換器def;
 #[path = "ui描画/テクスチャの補間の変換.rs"]
 mod テクスチャの補間の変換;
-#[path = "ui描画/テクスチャミラーの定義.rs"]
-mod テクスチャミラーの定義;
+#[path = "ui描画/テクスチャミラーdef.rs"]
+mod テクスチャミラーdef;
 #[path = "ui描画/テクスチャ識別子の変換.rs"]
 mod テクスチャ識別子の変換;
 #[path = "ui描画/図形一覧の描画データへの変換.rs"]
 mod 図形一覧の描画データへの変換;
-#[path = "ui描画/点あたり画素数の定義.rs"]
-mod 点あたり画素数の定義;
-#[path = "ui描画/物理画素の実数の定義.rs"]
-mod 物理画素の実数の定義;
-#[path = "ui描画/画像の部分更新の定義.rs"]
-mod 画像の部分更新の定義;
+#[path = "ui描画/点あたり画素数def.rs"]
+mod 点あたり画素数def;
+#[path = "ui描画/物理画素の実数def.rs"]
+mod 物理画素の実数def;
+#[path = "ui描画/画像の部分更新def.rs"]
+mod 画像の部分更新def;
 #[cfg(test)]
-#[path = "ui描画/画面の応答の試験.rs"]
-mod 画面の応答の試験;
-#[path = "ui描画/論理座標の実数の定義.rs"]
-mod 論理座標の実数の定義;
-#[path = "ui描画/論理座標の矩形の定義.rs"]
-mod 論理座標の矩形の定義;
+#[path = "ui描画/画面の応答tests.rs"]
+mod 画面の応答tests;
+#[path = "ui描画/論理座標の実数def.rs"]
+mod 論理座標の実数def;
+#[path = "ui描画/論理座標の矩形def.rs"]
+mod 論理座標の矩形def;
 
-pub use uiテクスチャの更新の定義::UIテクスチャの更新;
-pub use ui描画の変換の成果の定義::UI描画の変換の成果;
-pub use ui描画の変換器の定義::{UIへ描く画面, UI描画の変換器};
-pub use 点あたり画素数の定義::点あたり画素数;
-pub use 物理画素の実数の定義::物理画素の実数;
-use 論理座標の実数の定義::論理座標の実数;
-pub use 論理座標の矩形の定義::{論理座標の矩形, 論理座標の矩形Error};
+pub use uiテクスチャの更新def::UIテクスチャの更新;
+pub use ui描画の変換の成果def::UI描画の変換の成果;
+pub use ui描画の変換器def::{UIへ描く画面, UI描画の変換器};
+pub use 点あたり画素数def::点あたり画素数;
+pub use 物理画素の実数def::物理画素の実数;
+use 論理座標の実数def::論理座標の実数;
+pub use 論理座標の矩形def::{論理座標の矩形, 論理座標の矩形Error};
 
 use std::sync::Arc;
 use winit::event::WindowEvent;

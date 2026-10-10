@@ -10,7 +10,7 @@ use super::super::cloth_setup::布プリセット;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::overlay_ui::画面へ重ねるUI;
 use crate::runtime_assets::実行時アセットの置き場;
-use blitz_display::表示の据え付けの定義::表示の据え付け;
+use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_scene_conversion::{可視材料とプリミティブ描画項目の登録, 地表の層ごとのタイル素材, 束の描画入力};
 
 // 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。

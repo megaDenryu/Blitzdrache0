@@ -14,7 +14,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネルの変更;
 use blitz_chunk_editing_view::見下ろし図の編集::見下ろし図のパネルの変更;
-use blitz_display::表示の据え付けの定義::UI入力の扱い;
+use blitz_display::表示の据え付けdef::UI入力の扱い;
 use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow};
 

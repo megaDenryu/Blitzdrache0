@@ -1,8 +1,8 @@
 //! GPUにもウィンドウにも触れないeguiの描画変換。固定入力の試験も本番と同じ変換を通す。
 
 use super::super::{再描画の要求, 画面の応答, 画面の描画Error};
-use super::ui描画の変換の成果の定義::UI描画の変換の成果;
-use super::テクスチャミラーの定義::テクスチャミラー;
+use super::ui描画の変換の成果def::UI描画の変換の成果;
+use super::テクスチャミラーdef::テクスチャミラー;
 use super::図形一覧の描画データへの変換;
 use super::点あたり画素数;
 

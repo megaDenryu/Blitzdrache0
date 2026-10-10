@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::有限の待ち時間の定義::{有限の待ち時間, 有限の待ち時間Error};
+use super::有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 
 /// UIが求める次の描画の時期。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

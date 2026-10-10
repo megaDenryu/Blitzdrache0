@@ -11,7 +11,7 @@ pub enum 表示の据え付けError {
     レンダラー失敗(#[from] blitz_render::レンダラーError),
     /// 埋め込みシェーダーを組み立てられなかった。
     #[error(transparent)]
-    埋め込みシェーダーの組み立て失敗(#[from] crate::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てError),
+    埋め込みシェーダーの組み立て失敗(#[from] crate::埋め込みシェーダーの組み立てdef::埋め込みシェーダーの組み立てError),
     /// eguiの画像をUIテクスチャ素材へ変換できなかった。
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),

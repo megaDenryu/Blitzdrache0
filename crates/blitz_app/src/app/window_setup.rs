@@ -17,7 +17,7 @@ use super::scene_load;
 use crate::error::起動Error;
 use crate::hot_reload::ホットリローダー;
 use crate::overlay_ui::画面へ重ねるUI;
-use blitz_display::表示の据え付けの定義::{表示の据え付け, 表示の生成条件, 重ね描きの描画の指定};
+use blitz_display::表示の据え付けdef::{表示の据え付け, 表示の生成条件, 重ね描きの描画の指定};
 use blitz_render::提示の方式;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 

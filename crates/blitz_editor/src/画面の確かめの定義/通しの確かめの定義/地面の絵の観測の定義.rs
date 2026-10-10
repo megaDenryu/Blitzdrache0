@@ -7,7 +7,7 @@
 use blitz_chunk_editing_core::{チャンク座標, ファイルの中の編集中のチャンク, 世界のファイル};
 use blitz_chunk_editing_view::{地面の上の点, 地面の表示Error, 映している地面の三角形, 映すチャンクの集まり, 視線の光線};
 use blitz_design::{M不変Data, M観測結果};
-use blitz_display::表示の据え付けの定義::物理画素の実数;
+use blitz_display::表示の据え付けdef::物理画素の実数;
 
 use crate::シーンビューの定義::シーンビュー;
 

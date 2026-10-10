@@ -22,7 +22,7 @@ pub(crate) use overlay_content::{画面へ重ねる内容, 開発パネルの表
 pub(crate) use 表示設定の定義::表示設定;
 pub(crate) use 表示設定の操作の定義::表示設定の操作;
 
-use blitz_display::表示の据え付けの定義::UI入力の扱い;
+use blitz_display::表示の据え付けdef::UI入力の扱い;
 use frame_time::フレーム時間計測;
 
 pub(crate) struct 画面へ重ねるUI {

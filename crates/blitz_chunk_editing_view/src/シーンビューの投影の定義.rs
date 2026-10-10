@@ -3,7 +3,7 @@
 //! 光線はレンダラーの透視投影(`カメラ::カメラ相対ビュー射影変換を作る`)と同じ視点・注視点・縦の視野角・縦横比から求める。描いた絵の画素と光線を一致させるためである。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けの定義::物理画素の実数;
+use blitz_display::表示の据え付けdef::物理画素の実数;
 use blitz_engine::カメラ;
 use blitz_math::ワールド;
 use blitz_render::シーンの描画寸法;

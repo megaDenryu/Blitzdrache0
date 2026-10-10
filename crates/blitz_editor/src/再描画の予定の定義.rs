@@ -24,7 +24,7 @@ mod 視点が求める描画の定義;
 
 use std::time::Instant;
 
-use blitz_display::表示の据え付けの定義::再描画の要求;
+use blitz_display::表示の据え付けdef::再描画の要求;
 
 use crate::シーンビューの定義::ウィンドウイベントの結果;
 
