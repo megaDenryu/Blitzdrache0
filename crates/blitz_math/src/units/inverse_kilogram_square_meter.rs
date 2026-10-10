@@ -12,7 +12,7 @@ pub struct 逆キログラム平方メートル(f32);
 
 impl 逆キログラム平方メートル {
     /// 負と非有限を型付きエラーで拒む。0は許す。
-    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
+    pub fn new(値: f32) -> Result<Self, 質量の生成Error> {
         質量の量として検査する(値).map(Self)
     }
 
@@ -44,9 +44,9 @@ mod tests {
 
     #[test]
     fn 逆慣性どうしは足せて負と非有限は拒む() {
-        assert_eq!(逆キログラム平方メートル::try_new(0.5).map(|左| 左 + 逆キログラム平方メートル::零()), 逆キログラム平方メートル::try_new(0.5));
+        assert_eq!(逆キログラム平方メートル::new(0.5).map(|左| 左 + 逆キログラム平方メートル::零()), 逆キログラム平方メートル::new(0.5));
         assert!(逆キログラム平方メートル::零().零か());
-        assert_eq!(逆キログラム平方メートル::try_new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
-        assert!(逆キログラム平方メートル::try_new(f32::NAN).is_err());
+        assert_eq!(逆キログラム平方メートル::new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
+        assert!(逆キログラム平方メートル::new(f32::NAN).is_err());
     }
 }

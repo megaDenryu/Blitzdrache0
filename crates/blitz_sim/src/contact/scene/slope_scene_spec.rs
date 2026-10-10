@@ -43,7 +43,7 @@ impl 坂の場面の一刻みの細分数 {
     }
 
     pub(super) fn 細分の刻み幅(&self) -> 刻み幅 {
-        刻み幅::try_new(秒::new(self.細分の刻み幅の秒())).unwrap()
+        刻み幅::new(秒::new(self.細分の刻み幅の秒())).unwrap()
     }
 }
 

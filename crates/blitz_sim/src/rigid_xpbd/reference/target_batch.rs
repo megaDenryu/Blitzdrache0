@@ -24,7 +24,7 @@ pub(super) struct 剛体の目標拘束のバッチ {
 }
 
 impl 剛体の目標拘束のバッチ {
-    pub(super) fn try_new(拘束一覧: Vec<添字付き剛体の目標拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算Error> {
+    pub(super) fn new(拘束一覧: Vec<添字付き剛体の目標拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(拘束一覧.len());
         for 拘束 in &拘束一覧 {
             係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(刻み幅)?);

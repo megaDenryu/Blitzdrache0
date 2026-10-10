@@ -8,13 +8,13 @@ use super::solver_quality_error::接触を解く品質の生成Error;
 
 #[test]
 fn 回数が零の品質の設定は型付きエラーで拒まれる() {
-    assert_eq!(接触を解く品質の設定::try_new(0, 4), Err(接触を解く品質の生成Error::位置の反復回数が零));
-    assert_eq!(接触を解く品質の設定::try_new(2, 0), Err(接触を解く品質の生成Error::速度段階の巡回数が零));
+    assert_eq!(接触を解く品質の設定::new(0, 4), Err(接触を解く品質の生成Error::位置の反復回数が零));
+    assert_eq!(接触を解く品質の設定::new(2, 0), Err(接触を解く品質の生成Error::速度段階の巡回数が零));
 }
 
 #[test]
 fn 受け取った回数をそのまま返す() {
-    let 設定 = 接触を解く品質の設定::try_new(2, 4).unwrap();
+    let 設定 = 接触を解く品質の設定::new(2, 4).unwrap();
     assert_eq!(設定.位置の反復回数(), 2);
     assert_eq!(設定.速度段階の巡回数(), 4);
 }

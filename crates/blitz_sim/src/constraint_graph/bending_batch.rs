@@ -19,7 +19,7 @@ pub struct 添字付き曲げ拘束 {
 
 impl 添字付き曲げ拘束 {
     /// 4点のうち2つが同じ点である拘束は型付きエラーで拒む。
-    pub fn try_new(辺a: 点添字, 辺b: 点添字, 翼c: 点添字, 翼d: 点添字, 引数: 曲げ拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn new(辺a: 点添字, 辺b: 点添字, 翼c: 点添字, 翼d: 点添字, 引数: 曲げ拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
         let 点一覧 = [辺a, 辺b, 翼c, 翼d];
         for (先, 点) in 点一覧.iter().enumerate() {
             if 点一覧[先 + 1..].contains(点) {
@@ -43,7 +43,7 @@ pub struct 曲げ拘束のバッチ {
 
 impl 曲げ拘束のバッチ {
     /// 範囲外の点添字とu32に収まらない本数を型付きエラーで拒む。0本のバッチも許す(一辺2の格子には内側の辺が斜め1本しか無い)。
-    pub fn try_new(点の数: usize, 拘束一覧: Vec<添字付き曲げ拘束>) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn new(点の数: usize, 拘束一覧: Vec<添字付き曲げ拘束>) -> Result<Self, 拘束グラフの生成Error> {
         if u32::try_from(拘束一覧.len()).is_err() {
             return Err(拘束グラフの生成Error::曲げ拘束の数が過大 { 拘束の数: 拘束一覧.len() });
         }

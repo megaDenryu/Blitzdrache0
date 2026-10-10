@@ -13,7 +13,7 @@ pub struct 線分の媒介変数(f64);
 
 impl 線分の媒介変数 {
     /// 0以上1以下の有限値だけを受け付ける。範囲の外は型付きエラーで拒む。
-    pub fn try_new(値: f64) -> Result<Self, 無次元の媒介変数の生成Error> {
+    pub fn new(値: f64) -> Result<Self, 無次元の媒介変数の生成Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(無次元の媒介変数の生成Error::媒介変数が0以上1以下の有限値でない);
         }

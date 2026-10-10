@@ -14,7 +14,7 @@ pub struct 布の彩色済み拘束 {
 }
 
 impl 布の彩色済み拘束 {
-    pub fn try_new(布: &布データ, 物性: &布の物性) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn new(布: &布データ, 物性: &布の物性) -> Result<Self, 拘束グラフの生成Error> {
         Ok(Self {
             彩色: グラフ彩色::new(&布.拘束グラフへ写す(物性)?),
             曲げの彩色: 曲げ拘束の彩色::new(&布.曲げ拘束のバッチへ写す(物性)?),

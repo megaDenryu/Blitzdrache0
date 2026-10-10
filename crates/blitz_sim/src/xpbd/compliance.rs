@@ -13,7 +13,7 @@ pub struct コンプライアンス(f32);
 
 impl コンプライアンス {
     /// 負と非有限を型付きエラーで拒む。0は硬い拘束として許す。
-    pub fn try_new(値: f32) -> Result<Self, コンプライアンスの生成Error> {
+    pub fn new(値: f32) -> Result<Self, コンプライアンスの生成Error> {
         if !値.is_finite() {
             return Err(コンプライアンスの生成Error::非有限値 { 値 });
         }
@@ -33,7 +33,7 @@ impl コンプライアンス {
     pub fn 刻み依存量(&self, 刻み幅: 刻み幅) -> Result<逆キログラム, コンプライアンスの生成Error> {
         let 刻み = 刻み幅.秒().値();
         let 値 = self.0 / (刻み * 刻み);
-        逆キログラム::try_new(値).map_err(|_| コンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
+        逆キログラム::new(値).map_err(|_| コンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
     }
 
     /// 境界向けの生値取り出し。ドメインAPI内部では使わない。
@@ -61,16 +61,16 @@ mod tests {
 
     #[test]
     fn 刻み依存量は刻み幅の2乗で割った量になる() {
-        let 刻み幅 = 刻み幅::try_new(秒::new(0.5)).unwrap();
-        assert_eq!(コンプライアンス::try_new(0.5).unwrap().刻み依存量(刻み幅), Ok(逆キログラム::try_new(2.0).unwrap()));
+        let 刻み幅 = 刻み幅::new(秒::new(0.5)).unwrap();
+        assert_eq!(コンプライアンス::new(0.5).unwrap().刻み依存量(刻み幅), Ok(逆キログラム::new(2.0).unwrap()));
         assert!(コンプライアンス::硬い().刻み依存量(刻み幅).unwrap().零か());
-        let 刻み幅が極小 = 刻み幅::try_new(秒::new(1.0e-30)).unwrap();
-        assert!(matches!(コンプライアンス::try_new(1.0).unwrap().刻み依存量(刻み幅が極小), Err(コンプライアンスの生成Error::刻み依存量が範囲を外れた { .. })));
+        let 刻み幅が極小 = 刻み幅::new(秒::new(1.0e-30)).unwrap();
+        assert!(matches!(コンプライアンス::new(1.0).unwrap().刻み依存量(刻み幅が極小), Err(コンプライアンスの生成Error::刻み依存量が範囲を外れた { .. })));
     }
 
     #[test]
     fn 負と非有限を拒む() {
-        assert_eq!(コンプライアンス::try_new(-0.1), Err(コンプライアンスの生成Error::負の値 { 値: -0.1 }));
-        assert!(matches!(コンプライアンス::try_new(f32::NAN), Err(コンプライアンスの生成Error::非有限値 { .. })));
+        assert_eq!(コンプライアンス::new(-0.1), Err(コンプライアンスの生成Error::負の値 { 値: -0.1 }));
+        assert!(matches!(コンプライアンス::new(f32::NAN), Err(コンプライアンスの生成Error::非有限値 { .. })));
     }
 }

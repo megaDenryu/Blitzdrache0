@@ -14,7 +14,7 @@ pub struct 符号付き逆キログラム(f32);
 
 impl 符号付き逆キログラム {
     /// 非有限を型付きエラーで拒む。負は許す。
-    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
+    pub fn new(値: f32) -> Result<Self, 質量の生成Error> {
         if 値.is_finite() { Ok(Self(値)) } else { Err(質量の生成Error::非有限値 { 値 }) }
     }
 

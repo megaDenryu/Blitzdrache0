@@ -15,7 +15,7 @@ pub struct 目標拘束のバッチ {
 
 impl 目標拘束のバッチ {
     /// 範囲外の点添字・同じ点を持つ2本目・u32に収まらない本数を型付きエラーで拒む。
-    pub fn try_new(点の数: usize, 一覧: Vec<(添字付き目標拘束, 目標拘束の目標)>) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn new(点の数: usize, 一覧: Vec<(添字付き目標拘束, 目標拘束の目標)>) -> Result<Self, 拘束グラフの生成Error> {
         if u32::try_from(一覧.len()).is_err() {
             return Err(拘束グラフの生成Error::目標拘束の数が過大 { 拘束の数: 一覧.len() });
         }

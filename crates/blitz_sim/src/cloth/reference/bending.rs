@@ -24,7 +24,7 @@ pub(super) struct 曲げ拘束の参照状態 {
 
 impl 曲げ拘束の参照状態 {
     // 刻み幅を受けて全曲げ拘束の一刻みの係数を1度だけ導く(判断8の工程6)。
-    pub(super) fn try_new(彩色: &曲げ拘束の彩色, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算Error> {
+    pub(super) fn new(彩色: &曲げ拘束の彩色, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(彩色.拘束の数());
         for 拘束 in 彩色.拘束一覧() {
             係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(刻み幅)?);

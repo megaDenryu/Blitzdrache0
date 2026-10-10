@@ -30,7 +30,7 @@ pub(super) struct 線分に合わせた剪断の座標枠 {
 
 impl 線分に合わせた剪断の座標枠 {
     // 線分から組む。始点と終点が同じで向きが定まらない線分では値なしを返す。
-    pub(super) fn try_from線分(線分: &形を貫く線分) -> Option<Self> {
+    pub(super) fn from線分(線分: &形を貫く線分) -> Option<Self> {
         let 向き = 線分.calc始点から終点への変位();
         let 沿わせる軸 = 向き.find絶対値が最も大きい軸()?;
         let 沿わせる成分 = 向き.軸に沿ったメートル(沿わせる軸);

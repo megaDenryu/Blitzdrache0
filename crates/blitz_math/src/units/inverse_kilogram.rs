@@ -12,7 +12,7 @@ pub struct 逆キログラム(f32);
 
 impl 逆キログラム {
     /// 負と非有限を型付きエラーで拒む。0は許す。
-    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
+    pub fn new(値: f32) -> Result<Self, 質量の生成Error> {
         質量の量として検査する(値).map(Self)
     }
 
@@ -44,12 +44,12 @@ mod tests {
 
     #[test]
     fn 逆質量どうしは足せる() {
-        assert_eq!(逆キログラム::try_new(0.5).map(|左| 左 + 逆キログラム::零()), 逆キログラム::try_new(0.5));
+        assert_eq!(逆キログラム::new(0.5).map(|左| 左 + 逆キログラム::零()), 逆キログラム::new(0.5));
     }
 
     #[test]
     fn 負と非有限を拒む() {
-        assert_eq!(逆キログラム::try_new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
-        assert_eq!(逆キログラム::try_new(f32::INFINITY), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
+        assert_eq!(逆キログラム::new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
+        assert_eq!(逆キログラム::new(f32::INFINITY), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
     }
 }

@@ -21,7 +21,7 @@ pub(super) struct 接続拘束のバッチ {
 }
 
 impl 接続拘束のバッチ {
-    pub(super) fn try_new(拘束一覧: Vec<添字付き接続拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算Error> {
+    pub(super) fn new(拘束一覧: Vec<添字付き接続拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(拘束一覧.len());
         for 拘束 in &拘束一覧 {
             if 拘束.剛体第1 == 拘束.剛体第2 {

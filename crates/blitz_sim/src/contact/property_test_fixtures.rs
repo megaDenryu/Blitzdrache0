@@ -17,11 +17,11 @@ use super::surface_property::表面物性;
 pub(super) const 見本一覧: [(u32, f32, f32, f32); 3] = [(0, 0.6, 0.4, 0.2), (1, 0.05, 0.02, 0.1), (2, 1.2, 1.0, 0.9)];
 
 pub(super) fn 表面物性を作る(静止: f32, 動: f32, 反発: f32) -> 表面物性 {
-    表面物性::try_new(摩擦係数::try_new(静止).unwrap(), 摩擦係数::try_new(動).unwrap(), 反発係数::try_new(反発).unwrap()).unwrap()
+    表面物性::new(摩擦係数::new(静止).unwrap(), 摩擦係数::new(動).unwrap(), 反発係数::new(反発).unwrap()).unwrap()
 }
 
 pub(super) fn 接触物性を作る(静止: f32, 動: f32, 反発: f32) -> 接触物性 {
-    接触物性::try_new(摩擦係数::try_new(静止).unwrap(), 摩擦係数::try_new(動).unwrap(), 反発係数::try_new(反発).unwrap()).unwrap()
+    接触物性::new(摩擦係数::new(静止).unwrap(), 摩擦係数::new(動).unwrap(), 反発係数::new(反発).unwrap()).unwrap()
 }
 
 pub(super) fn 見本を登録した組み立てを作る() -> 混合則の組み立て {

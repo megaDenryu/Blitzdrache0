@@ -34,7 +34,7 @@ pub struct 接触生成の余白メートル {
 
 impl 接触生成の余白メートル {
     /// 0以上の有限値であることを確かめて作る。負の値と有限でない値は型付きエラーで拒む。
-    pub fn try_new(値: f64) -> Result<Self, 接触点集合の問い合わせError> {
+    pub fn new(値: f64) -> Result<Self, 接触点集合の問い合わせError> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(接触点集合の問い合わせError::接触生成の余白が負であるか有限でない);
         }

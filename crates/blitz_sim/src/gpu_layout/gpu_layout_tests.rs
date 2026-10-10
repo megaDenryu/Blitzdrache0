@@ -7,7 +7,7 @@ use crate::cloth::{布の生成条件, 布を生成する, 布データ};
 use super::particle_bytes::to粒子バイト列;
 
 fn 試験用布() -> 布データ {
-    let 仕様 = 布の生成条件::try_new(4, 1.0, 10.0, [0.0, 0.0, 0.0]).unwrap();
+    let 仕様 = 布の生成条件::new(4, 1.0, 10.0, [0.0, 0.0, 0.0]).unwrap();
     布を生成する(&仕様).unwrap()
 }
 

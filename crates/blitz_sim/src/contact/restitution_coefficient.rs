@@ -12,7 +12,7 @@ pub struct 反発係数(f32);
 
 impl 反発係数 {
     /// 0未満と1超と非有限を型付きエラーで拒む。
-    pub fn try_new(値: f32) -> Result<Self, 接触物性の生成Error> {
+    pub fn new(値: f32) -> Result<Self, 接触物性の生成Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(接触物性の生成Error::反発係数が値域の外 { 値 });
         }

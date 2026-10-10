@@ -12,7 +12,7 @@ pub struct 升目の一辺<数>(数);
 
 impl<数: 地表の平面の実数> 升目の一辺<数> {
     /// 正の有限値だけを受け付ける。
-    pub fn try_new(メートル: 数) -> Result<Self, 升目の値の生成Error> {
+    pub fn new(メートル: 数) -> Result<Self, 升目の値の生成Error> {
         if !メートル.有限か() || メートル <= 数::零() {
             return Err(升目の値の生成Error::升目の一辺が正の有限値でない);
         }

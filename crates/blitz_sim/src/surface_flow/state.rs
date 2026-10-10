@@ -31,7 +31,7 @@ impl 表面流状態 {
         Ok(次)
     }
 
-    pub fn try_from液膜分布(仕様: &表面流の計算条件, 液膜厚さを得る: impl Fn([u32; 2]) -> f32) -> Result<Self, 表面流の計算条件の生成Error> {
+    pub fn from液膜分布(仕様: &表面流の計算条件, 液膜厚さを得る: impl Fn([u32; 2]) -> f32) -> Result<Self, 表面流の計算条件の生成Error> {
         let [列数, 行数] = 仕様.格子寸法();
         let mut セル一覧 = Vec::with_capacity(usizeへ(列数) * usizeへ(行数));
         for 行 in 0..行数 {

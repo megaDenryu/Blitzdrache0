@@ -17,7 +17,7 @@ pub(super) struct 目標拘束の参照状態 {
 
 impl 目標拘束の参照状態 {
     // 刻み幅を受けて全目標拘束の一刻みの係数を1度だけ導く(判断8の工程6)。目標はバッチの初期値である。
-    pub(super) fn try_new(バッチ: &目標拘束のバッチ, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算Error> {
+    pub(super) fn new(バッチ: &目標拘束のバッチ, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(バッチ.拘束の数());
         for 拘束 in バッチ.拘束一覧() {
             係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(刻み幅)?);

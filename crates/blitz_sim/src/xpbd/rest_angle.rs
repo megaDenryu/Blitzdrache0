@@ -12,7 +12,7 @@ pub struct 静止角(ラジアン);
 
 impl 静止角 {
     /// 非有限と、半周を越える角を型付きエラーで拒む。
-    pub fn try_new(角: ラジアン) -> Result<Self, 静止角の生成Error> {
+    pub fn new(角: ラジアン) -> Result<Self, 静止角の生成Error> {
         if !角.値().is_finite() {
             return Err(静止角の生成Error::非有限値 { 角 });
         }
@@ -49,8 +49,8 @@ mod tests {
     #[test]
     fn 半周までの有限の角だけを通す() {
         assert_eq!(静止角::零().値(), ラジアン::new(0.0));
-        assert!(静止角::try_new(ラジアン::new(-std::f32::consts::PI)).is_ok());
-        assert!(matches!(静止角::try_new(ラジアン::new(4.0)), Err(静止角の生成Error::半周を越える { .. })));
-        assert!(matches!(静止角::try_new(ラジアン::new(f32::NAN)), Err(静止角の生成Error::非有限値 { .. })));
+        assert!(静止角::new(ラジアン::new(-std::f32::consts::PI)).is_ok());
+        assert!(matches!(静止角::new(ラジアン::new(4.0)), Err(静止角の生成Error::半周を越える { .. })));
+        assert!(matches!(静止角::new(ラジアン::new(f32::NAN)), Err(静止角の生成Error::非有限値 { .. })));
     }
 }

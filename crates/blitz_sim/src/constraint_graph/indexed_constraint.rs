@@ -14,7 +14,7 @@ pub struct 添字付き距離拘束 {
 
 impl 添字付き距離拘束 {
     /// 同じ点を結ぶ拘束は型付きエラーで拒む。距離が常に0で向きが定まらず、反復の中で無言に無視され続けるためである。
-    pub fn try_new(a: 点添字, b: 点添字, 引数: 距離拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn new(a: 点添字, b: 点添字, 引数: 距離拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
         if a == b {
             return Err(拘束グラフの生成Error::同じ点を結ぶ拘束 { 点: a });
         }
