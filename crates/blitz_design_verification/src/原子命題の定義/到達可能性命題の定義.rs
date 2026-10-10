@@ -12,7 +12,7 @@ pub struct 到達可能性命題 {
 
 impl 到達可能性命題 {
     /// 初期状態から辿り着けるかを問う状態から組む。
-    pub fn 生成する(状態: 項) -> Self {
+    pub fn new(状態: 項) -> Self {
         Self { 状態 }
     }
 

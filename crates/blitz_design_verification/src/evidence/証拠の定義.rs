@@ -12,7 +12,7 @@ pub struct 証拠 {
 
 impl 証拠 {
     /// 成立を示した手立てと、全部見た対象の件数と、人が読む1行の説明から組む。
-    pub fn 生成する(方式: 検証の方式, 見た対象の件数: usize, 説明: String) -> Self {
+    pub fn new(方式: 検証の方式, 見た対象の件数: usize, 説明: String) -> Self {
         Self { 方式, 見た対象の件数, 説明 }
     }
 

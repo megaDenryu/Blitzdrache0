@@ -12,7 +12,7 @@ pub struct 反例 {
 
 impl 反例 {
     /// 反例を見つけた手立てと、何が期待と違ったかを人へ伝える1行と、再現の材料から組む。
-    pub fn 生成する(方式: 検証の方式, 説明: String, 再現の材料: Vec<(String, String)>) -> Self {
+    pub fn new(方式: 検証の方式, 説明: String, 再現の材料: Vec<(String, String)>) -> Self {
         Self { 方式, 説明, 再現の材料 }
     }
 

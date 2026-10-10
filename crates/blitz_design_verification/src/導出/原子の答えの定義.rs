@@ -13,18 +13,18 @@ pub(super) struct 原子の答え {
 
 impl 原子の答え {
     /// 成り立った束縛の一覧と欠けの一覧から組む。
-    pub(super) fn 生成する(束縛一覧: Vec<束縛>, 欠け一覧: Vec<導出の欠け>) -> Self {
+    pub(super) fn new(束縛一覧: Vec<束縛>, 欠け一覧: Vec<導出の欠け>) -> Self {
         Self { 束縛一覧, 欠け一覧 }
     }
 
     /// 欠けを出さずに成り立った束縛の一覧だけから組む。
-    pub(super) fn 束縛一覧から生成する(束縛一覧: Vec<束縛>) -> Self {
-        Self::生成する(束縛一覧, Vec::new())
+    pub(super) fn from束縛一覧(束縛一覧: Vec<束縛>) -> Self {
+        Self::new(束縛一覧, Vec::new())
     }
 
     /// 束縛を残さず、欠けを1件だけ持つ答えを組む。
-    pub(super) fn 欠け1件から生成する(欠け: 導出の欠け) -> Self {
-        Self::生成する(Vec::new(), vec![欠け])
+    pub(super) fn from欠け1件(欠け: 導出の欠け) -> Self {
+        Self::new(Vec::new(), vec![欠け])
     }
 
     /// 成り立った束縛を後ろへ足す。

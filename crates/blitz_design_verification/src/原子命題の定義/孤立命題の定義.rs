@@ -12,7 +12,7 @@ pub struct 孤立命題 {
 
 impl 孤立命題 {
     /// 孤立しているかを問う対象の概念から組む。
-    pub fn 生成する(概念: 項) -> Self {
+    pub fn new(概念: 項) -> Self {
         Self { 概念 }
     }
 

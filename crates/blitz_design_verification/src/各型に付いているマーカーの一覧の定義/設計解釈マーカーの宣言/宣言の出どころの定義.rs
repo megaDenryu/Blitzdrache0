@@ -12,7 +12,7 @@ pub struct 宣言の出どころ {
 
 impl 宣言の出どころ {
     /// リポジトリからの相対のソースのパスと、そのソースの中の1始まりの行番号から組む。
-    pub fn 生成する(パス: PathBuf, 行番号: usize) -> Self {
+    pub fn new(パス: PathBuf, 行番号: usize) -> Self {
         Self { パス, 行番号 }
     }
 

@@ -8,7 +8,7 @@ pub struct 命題名(String);
 
 impl 命題名 {
     /// 名前の文字列から組む。
-    pub fn 生成する(名前: &str) -> Self {
+    pub fn new(名前: &str) -> Self {
         Self(名前.to_string())
     }
 

@@ -13,7 +13,7 @@ pub struct 含意命題 {
 
 impl 含意命題 {
     /// 前件と後件から組む。
-    pub fn 生成する(前件: 命題, 後件: 命題) -> Self {
+    pub fn new(前件: 命題, 後件: 命題) -> Self {
         Self {
             前件: Box::new(前件), 後件: Box::new(後件)
         }
