@@ -43,7 +43,7 @@ mod tests {
     #[test]
     fn フォルダの下の試験は違反にしない() {
         assert!(!試験の直置きか(Path::new("crates/editor_server/tests/integration/main.rs")));
-        assert!(!試験の直置きか(Path::new("crates/blitz_asset_compiler/tests/integration/height_field_roundtrip/mod.rs")));
+        assert!(!試験の直置きか(Path::new("crates/blitz_asset_compiler/tests/integration/高さ場の往復.rs")));
         assert!(試験ファイルの直置きを検査する(Path::new("crates/editor_server/tests/integration/main.rs")).is_empty());
     }
 

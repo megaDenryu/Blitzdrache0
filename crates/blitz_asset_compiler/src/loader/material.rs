@@ -10,10 +10,10 @@ use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
 use crate::error::アセットのコンパイルError;
-use crate::texture_storage::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
+use crate::テクスチャの格納::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
 
 use super::document::開いた文書;
-use super::texture_decode;
+use super::テクスチャの復号;
 
 pub(super) fn try_マテリアルを取り出す(
     文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 格納の方式: テクスチャ格納の方式
@@ -71,7 +71,7 @@ fn try_焼いて参照を足す(
     格納の方式: テクスチャ格納の方式,
     役割: 材質テクスチャ役割,
 ) -> Result<格納済みテクスチャ, アセットのコンパイルError> {
-    let (原寸, パス) = texture_decode::try_デコードする(文書, テクスチャ)?;
+    let (原寸, パス) = テクスチャの復号::try_デコードする(文書, テクスチャ)?;
     if let Some(パス) = パス {
         参照ファイル一覧.push(パス);
     }

@@ -1,8 +1,9 @@
 //! glTF読込と画像デコードの型付きエラー。
-mod chunk_directory;
+#[path = "error/チャンク目録.rs"]
+mod チャンク目録;
 mod scatter;
 use blitz_engine::アセットID;
-pub(crate) use chunk_directory::チャンク目録のコンパイルError;
+pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use scatter::散布のコンパイルError;
 #[derive(Debug, thiserror::Error)]
 pub enum アセットのコンパイルError {
@@ -35,11 +36,11 @@ pub enum アセットのコンパイルError {
     #[error("チャンク目録ソースの{行番号}行目が不正である: {内容}")]
     チャンク目録ソース行不正 { 行番号: usize, 内容: String },
     #[error("高さ格子ファイルを読めなかった: {0}")]
-    高さ格子ファイルの読み込み失敗(#[from] crate::height_grid::高さ格子ファイルの読み込みError),
+    高さ格子ファイルの読み込み失敗(#[from] crate::高さ格子のソース形式::高さ格子ファイルの読み込みError),
     #[error("地表材質の重み格子の扱いに失敗した: {0}")]
     地表材質の重み格子失敗(#[from] blitz_terrain_bake::地表材質の重み格子エラー),
     #[error("地表材質の重み格子ファイルを読めなかった: {0}")]
-    地表材質の重み格子ファイルの読み込み失敗(#[from] crate::surface_material::weights::地表材質の重み格子ファイルの読み込みError),
+    地表材質の重み格子ファイルの読み込み失敗(#[from] crate::地表材質::weights::地表材質の重み格子ファイルの読み込みError),
     #[error("地形の焼きに失敗した: {0}")]
     地形の焼きの失敗(#[from] blitz_terrain_bake::地形の焼きError),
     #[error("インスタンス群の組み立てに失敗した: {0}")]
@@ -69,9 +70,9 @@ pub enum アセットのコンパイルError {
     #[error("部品のglTFがメッシュを1つも持たない")]
     部品にメッシュが1つも無い, // 入力契約はメッシュを段の列として読むため段を1つも持てない
     #[error("部品で組んだ散布のコンパイルに失敗した: {0}")]
-    部品で組んだ散布の失敗(#[from] crate::assembled_scatter::部品で組んだ散布のコンパイルError),
+    部品で組んだ散布の失敗(#[from] crate::部品で組む散布::部品で組んだ散布のコンパイルError),
     #[error("部品で組んだ家の並びのコンパイルに失敗した: {0}")]
-    部品で組んだ並びの失敗(#[from] crate::part_row::部品で組んだ並びのコンパイルError),
+    部品で組んだ並びの失敗(#[from] crate::部品で組んだ並び::部品で組んだ並びのコンパイルError),
     #[error("見本の集落へ散らす小物の群が1つも宣言されていない")]
     見本の集落に群が無い, // 集落は小物の群を見るための世界であり、群が無いのは書き誤り
     #[error(transparent)]
@@ -89,5 +90,5 @@ pub enum アセットのコンパイルError {
     #[error("ブロック圧縮で焼くベースカラーの画素{画素番号}の不透明度が{不透明度}であり255でない")]
     ブロック圧縮のベースカラーに不透明でない画素がある { 画素番号: usize, 不透明度: u8 }, // BC1は色の3成分だけを運ぶため半透明を無言で倒さない
     #[error("建物の静的物理形状を焼けない: {0}")]
-    静的物理形状を焼けない(#[from] crate::static_physics::静的物理形状のコンパイルError),
+    静的物理形状を焼けない(#[from] crate::建物の静的物理形状::静的物理形状のコンパイルError),
 }

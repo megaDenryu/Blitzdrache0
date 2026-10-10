@@ -4,7 +4,7 @@
 //! 6つを1つの型が持つのは、どれも同じ1行からしか読めず、読み落としを同じ場所で拒みたいためである。
 //! 期待値を検収の側に定数で持たないのは、部品を1つ足したときに検収だけが無言で通らなくなるためである。
 //!
-//! 注意: 行の文言は書き手(`crates/blitz_asset_compiler/src/part_row/tally.rs`)にも同じものがある。
+//! 注意: 行の文言は書き手(`crates/blitz_asset_compiler/src/部品で組んだ並び/tally.rs`)にも同じものがある。
 //! 両側にあることは`cargo xtask conform`の文言の契約の検査が守る。
 
 use crate::acceptance::{判定の名前, 検収Error, 検収の実行名, 終了時報告};

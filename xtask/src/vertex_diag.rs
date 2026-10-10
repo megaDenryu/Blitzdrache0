@@ -36,7 +36,7 @@ use crate::verify::検証の出力ルート;
 const チャンクあたり個体数: usize = 64;
 
 /// 原型1段のインデックス数。粗い側は6面×2三角形の36、細かい側は6面×4×4格子×2三角形の576である。
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/vegetation_world/subdivided/faces.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/植生の検証用の世界/subdivided/faces.rs`
 const 粗い側の1体あたりインデックス数: u64 = 36;
 const 細かい側の1体あたりインデックス数: u64 = 576;
 

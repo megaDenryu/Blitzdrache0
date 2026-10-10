@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::violation::違反;
 
-const 正本パス: &str = "crates/blitz_asset_compiler/examples/generate_source_assets/terrain_visual_world/sample_bodies.rs";
+const 正本パス: &str = "crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界/材質見本の立体.rs";
 const 写しパス: &str = "xtask/src/sample_world_region/sample_bodies.rs";
 
 /// 突き合わせる宣言の名前。正本と写しで同じ名前を使うため、前置きは1つで足りる。

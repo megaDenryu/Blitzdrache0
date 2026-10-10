@@ -7,7 +7,7 @@
 //! 一覧から切り離された選択肢や、文字列を持たない選択肢を書き表せない。表の書式と生成物は`table`の冒頭にある。
 //!
 //! 文字列へ戻すのはプロセス境界の1箇所だけである。文字列はアセットコンパイラ側
-//! (`crates/blitz_asset_compiler/src/runtime_compilation/world/argument_name.rs`)にも同じものがあり、
+//! (`crates/blitz_asset_compiler/src/実行時形式へのコンパイル/world/世界を指す引数の名前.rs`)にも同じものがあり、
 //! 食い違えば実行時アセット生成が「未知の世界名である」で失敗する。
 
 #[cfg(test)]

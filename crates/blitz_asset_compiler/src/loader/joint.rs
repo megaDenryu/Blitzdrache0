@@ -7,34 +7,46 @@
 //! それを違反とするかは契約の側が決めることだからである。ここは読むだけで、何が違反かを持たない。
 //! 参照: `_doc/設計/部品カタログと接合点.md`「置き場所はglTFの`extras`である」
 
-mod catalog_loader;
+#[path = "joint/部品カタログの読み込み係def.rs"]
+mod 部品カタログの読み込み係def;
+#[path = "joint/declaration.rs"]
 mod declaration;
+#[path = "joint/error.rs"]
 mod error;
-mod extras_scan;
-mod face_read;
+#[path = "joint/ノードの追加情報の走査.rs"]
+mod ノードの追加情報の走査;
+#[path = "joint/接合面の読み取り.rs"]
+mod 接合面の読み取り;
+#[path = "joint/outcome.rs"]
 mod outcome;
-mod part_file;
-mod value_read;
+#[path = "joint/部品のファイルdef.rs"]
+mod 部品のファイルdef;
+#[path = "joint/表の値の読み取り.rs"]
+mod 表の値の読み取り;
 
 #[cfg(test)]
-mod declaration_fixture;
+#[path = "joint/宣言test準備.rs"]
+mod 宣言test準備;
 #[cfg(test)]
-mod face_read_rejection_tests;
+#[path = "joint/接合面の読み取りの棄却tests.rs"]
+mod 接合面の読み取りの棄却tests;
 #[cfg(test)]
-mod joint_rejection_tests;
+#[path = "joint/接合点の宣言の棄却tests.rs"]
+mod 接合点の宣言の棄却tests;
 #[cfg(test)]
-mod joint_tests;
+#[path = "joint/接合点tests.rs"]
+mod 接合点tests;
 
 use blitz_assembly::接合点;
 use serde_json::Value;
 
 use declaration::接合点の宣言;
-use extras_scan::try_接合点の宣言の並びを取り出す;
+use ノードの追加情報の走査::try_接合点の宣言の並びを取り出す;
 
-pub use catalog_loader::部品カタログの読み込み係;
+pub use 部品カタログの読み込み係def::部品カタログの読み込み係;
 pub use error::{接合点の読み取りError, 部品の読み取りError, 部品カタログの読み込みError};
 pub use outcome::接合点の読み取りの成否;
-pub use part_file::部品のglTFのファイル;
+pub use 部品のファイルdef::部品のglTFのファイル;
 
 pub struct 部品の接合点の読み取り {
     宣言ごとの結果: Vec<接合点の読み取りの成否>,

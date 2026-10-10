@@ -12,8 +12,8 @@ use blitz_math::{メートル, 位置, 方向, 部品ローカル};
 use serde_json::Value;
 
 use super::error::接合点の読み取りError;
-use super::face_read::try_接合面の形と寸法を読む;
-use super::value_read::表から読む;
+use super::接合面の読み取り::try_接合面の形と寸法を読む;
+use super::表の値の読み取り::表から読む;
 
 const 名前のキー: &str = "名前";
 const 種別のキー: &str = "種別";

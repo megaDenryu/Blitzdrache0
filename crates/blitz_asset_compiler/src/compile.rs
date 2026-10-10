@@ -3,15 +3,16 @@
 //!
 //! `置いた個体の数`はメタデータの個体数と別の地点で数えた値であり、2つの食い違いが群の描画対象への載せ漏れを表す。
 
-mod source_scene;
+#[path = "compile/ソースシーン.rs"]
+mod ソースシーン;
 
 use std::path::PathBuf;
 
 use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::{try_シーンを実行時形式へ格納する, アセットメタデータ, シーンデータ, マテリアルデータ, 描画形状};
 
-use crate::assembled_scene::組み立てたシーン;
-use crate::placed_instance_count::{種類ごとの置いた個体の数, 置いた個体の数};
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::{種類ごとの置いた個体の数, 置いた個体の数};
 use crate::アセットのコンパイルError;
 
 pub struct コンパイル済みシーン {

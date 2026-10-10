@@ -1,7 +1,7 @@
 //! 材質見本の立体の宣言の写し。担うのは「球ごとの金属度と粗さ、金属と誘電体が共有するベースカラー」を
 //! 検収の側でも読めるようにすることだけである。頂点の作り方も配置も知らない。
 //!
-//! 正本は`crates/blitz_asset_compiler/examples/generate_source_assets/terrain_visual_world/sample_bodies.rs`にある。
+//! 正本は`crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界/材質見本の立体.rs`にある。
 //! xtaskは外部クレートへ依存しない決まりのため正本を読めず、値を持ち直している。
 //! この二重定義は`cargo xtask conform`の材質見本の一致検査へ登録してあり、片方だけが動くと機械が拒む。
 //!

@@ -9,10 +9,10 @@ use std::path::PathBuf;
 use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
 use super::document::開いた文書;
-use super::{archetype_material, document, material_slots, mesh};
+use super::{archetype_material, document, 材質スロット, mesh};
 use crate::error::アセットのコンパイルError;
-use crate::scene_compiler::ソースアセットのコンパイル係;
-use crate::texture_storage::テクスチャ格納の方式;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::テクスチャの格納::テクスチャ格納の方式;
 
 /// 原型1件ぶんの読取結果。段一覧が空になることはこの工程が拒むため、受け取った側は非空として扱ってよい。
 pub struct 原型ソース {
@@ -42,7 +42,7 @@ fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テ�
     if 文書.document.meshes().next().is_none() {
         return Err(アセットのコンパイルError::メッシュなし);
     }
-    let 材質スロット = material_slots::try_解決する(文書, 文書.document.meshes(), 格納の方式)?;
+    let 材質スロット = 材質スロット::try_解決する(文書, 文書.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();
     for メッシュ in 文書.document.meshes() {
         段一覧.push(mesh::try_メッシュデータを取り出す(文書, &メッシュ, None, &材質スロット.語彙)?);

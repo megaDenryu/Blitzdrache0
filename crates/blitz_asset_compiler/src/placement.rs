@@ -11,29 +11,39 @@
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
 mod archetype_placement;
-mod assembled_scatter;
-mod density_scatter;
-pub(crate) mod deterministic_value;
-mod fixed_count;
-mod ground_preference;
-mod group_draw_object;
+#[path = "placement/部品で組む散布の指定def.rs"]
+mod 部品で組む散布の指定def;
+#[path = "placement/密度場で散らす.rs"]
+mod 密度場で散らす;
+#[path = "placement/決定的な値.rs"]
+pub(crate) mod 決定的な値;
+#[path = "placement/個数を決める並べ方def.rs"]
+mod 個数を決める並べ方def;
+#[path = "placement/地面の好み.rs"]
+mod 地面の好み;
+#[path = "placement/原型1つ分の群def.rs"]
+mod 原型1つ分の群def;
 mod layout;
-mod mixing_serial;
+#[path = "placement/配置の混合の通し番号def.rs"]
+mod 配置の混合の通し番号def;
 mod orientation;
-mod scatter_ranges;
-mod scatter_specification;
+#[path = "placement/散布の範囲.rs"]
+mod 散布の範囲;
+#[path = "placement/密度場の散布の指定.rs"]
+mod 密度場の散布の指定;
 #[cfg(test)]
-mod scatter_tests;
+#[path = "placement/密度場の散布tests.rs"]
+mod 密度場の散布tests;
 mod seed;
 
 pub use archetype_placement::原型と置き方の指定;
-pub use assembled_scatter::部品で組む散布の指定;
-pub use fixed_count::個数を決める並べ方;
-pub use ground_preference::{傾きの好み, 地表への据え方};
-pub(crate) use mixing_serial::配置の混合の通し番号;
+pub use 部品で組む散布の指定def::部品で組む散布の指定;
+pub use 個数を決める並べ方def::個数を決める並べ方;
+pub use 地面の好み::{傾きの好み, 地表への据え方};
+pub(crate) use 配置の混合の通し番号def::配置の混合の通し番号;
 pub(crate) use orientation::calc天頂まわりの回転;
-pub use scatter_ranges::{出現割合の範囲, 大きさの範囲};
-pub use scatter_specification::{密度場の指定, 密度場の散布};
+pub use 散布の範囲::{出現割合の範囲, 大きさの範囲};
+pub use 密度場の散布の指定::{密度場の指定, 密度場の散布};
 pub use seed::配置の種;
 
 use blitz_engine::{チャンク座標, 個体配置};
@@ -61,7 +71,7 @@ pub(crate) fn try_根の配置列を散らす(
     格子: &高さ格子, 所有チャンク: チャンク座標, 通し番号: 配置の混合の通し番号, 配置の種: 配置の種, 指定: 密度場の散布
 ) -> Result<Vec<個体配置>, アセットのコンパイルError> {
     let 群の種 = 群の種を混ぜる(所有チャンク, 通し番号, 配置の種);
-    density_scatter::try_calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定)
+    密度場で散らす::try_calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定)
 }
 
 pub(crate) fn try_calc配置列(
@@ -69,8 +79,8 @@ pub(crate) fn try_calc配置列(
 ) -> Result<Vec<個体配置>, アセットのコンパイルError> {
     let 群の種 = 群の種を混ぜる(所有チャンク, 通し番号, 配置の種);
     match 様式 {
-        配置様式::個数を決めて並べる(並べ方) => fixed_count::try_calc個数を決めて並べた配置列(格子, 群の種, 並べ方),
-        配置様式::密度場で散らす(指定) => density_scatter::try_calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定),
+        配置様式::個数を決めて並べる(並べ方) => 個数を決める並べ方def::try_calc個数を決めて並べた配置列(格子, 群の種, 並べ方),
+        配置様式::密度場で散らす(指定) => 密度場で散らす::try_calc密度場で散らした配置列(格子, 所有チャンク, 群の種, 配置の種, 指定),
     }
 }
 

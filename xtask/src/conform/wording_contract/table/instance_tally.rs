@@ -16,18 +16,18 @@ use super::文言の契約;
 pub(super) const 文言一覧: [文言の契約; 4] = [
     文言の契約 {
         文言: "個体数の合計=",
-        現れるファイル一覧: &["crates/blitz_asset_compiler/src/runtime_compilation/instance_tally.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
+        現れるファイル一覧: &["crates/blitz_asset_compiler/src/実行時形式へのコンパイル/個体数の勘定def.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
     },
     文言の契約 {
         文言: "種類ごとの置いた個体:",
-        現れるファイル一覧: &["crates/blitz_asset_compiler/src/runtime_compilation/placed_instance_tally.rs", "xtask/src/game_fox_tour/map_generation_check/tally_agreement.rs"],
+        現れるファイル一覧: &["crates/blitz_asset_compiler/src/実行時形式へのコンパイル/置いた個体の勘定def.rs", "xtask/src/game_fox_tour/map_generation_check/tally_agreement.rs"],
     },
     文言の契約 {
         文言: "置いた個体の合計=",
-        現れるファイル一覧: &["crates/blitz_asset_compiler/src/runtime_compilation/placed_instance_tally.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
+        現れるファイル一覧: &["crates/blitz_asset_compiler/src/実行時形式へのコンパイル/置いた個体の勘定def.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
     },
     文言の契約 {
         文言: "据え置いたチャンク数=",
-        現れるファイル一覧: &["crates/blitz_asset_compiler/src/generation_ledger/rebake_tally.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
+        現れるファイル一覧: &["crates/blitz_asset_compiler/src/生成台帳def/焼き直しの勘定def.rs", "xtask/src/game_fox_tour/map_generation_check/compile_report.rs"],
     },
 ];

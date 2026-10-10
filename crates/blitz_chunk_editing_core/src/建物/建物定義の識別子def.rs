@@ -1,5 +1,5 @@
 //! 建物定義の識別子: 置ける建物の外形定義の表にある1種類を指す名前。表の3件だけを選択肢に持つため、この型の値を持つ配置は、必ず表にある定義を指す。
-//! 保存の形とブラウザ版のカタログの名前(`frame_house_one_bay` など)は `表記` が返し、棚のボタンの表示名は `表示名` が返す。どちらもアセットコンパイラの建物定義の正本(`crates/blitz_asset_compiler/src/runtime_compilation/building_outline_catalog/definition_source.rs`)から写した。
+//! 保存の形とブラウザ版のカタログの名前(`frame_house_one_bay` など)は `表記` が返し、棚のボタンの表示名は `表示名` が返す。どちらもアセットコンパイラの建物定義の正本(`crates/blitz_asset_compiler/src/実行時形式へのコンパイル/建物外形カタログdef/建物定義の正本def.rs`)から写した。
 //! 保存の形から読むときに表に無い名前を見つけたら、未知の建物定義として開くのを拒む(`_doc/設計/ネイティブ版エディター基盤.md`「区画の内容」の建物の区画)。
 
 use blitz_design::{MValueObject, M不変Data};

@@ -2,7 +2,7 @@
 //!
 //! 部品の識別子を実データの名前でなく骨格方式の試験のカタログが使う名前に合わせているのは、格子から作った手順を
 //! その既存のカタログでそのまま展開し、規則から作った配置表と突き合わせるためである。
-//! 実データの識別子の正本は`crates/blitz_asset_compiler/examples/part_assembly/frame_bay_spelling.rs`にある。
+//! 実データの識別子の正本は`crates/blitz_asset_compiler/examples/部品の組み立て/骨格方式の部品の表記.rs`にある。
 
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]

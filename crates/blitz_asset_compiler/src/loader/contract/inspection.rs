@@ -9,9 +9,9 @@
 
 use super::super::document::開いた文書;
 use super::finding::契約指摘;
-use super::inspected_contract::検査する契約;
+use super::検査する契約def::検査する契約;
 use super::result::{契約検査概要, 契約検査結果};
-use super::slot_materials::材質スロットの参照;
+use super::材質スロットの参照def::材質スロットの参照;
 use super::target::対象位置;
 
 pub(super) struct 開いた文書の契約検査<'文書> {

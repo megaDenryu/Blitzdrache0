@@ -4,7 +4,7 @@
 //! 手で書いた検証用の世界の配置が乱数の種と無関係に動き、既存の判定値が散布と無関係に変わる。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
-use crate::generation_ledger::種の由来;
+use crate::生成台帳def::種の由来;
 
 /// 配置の混合へ足す値。排他的論理和で混ぜるため、恒等は0である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -22,7 +22,7 @@ impl 配置の種 {
         match 由来 {
             種の由来::種から焼いた(種) => {
                 let 下位 = u64::from(種.値());
-                let 上位 = u64::from(crate::lattice_noise::整数を混ぜる(種.値()));
+                let 上位 = u64::from(crate::格子雑音::整数を混ぜる(種.値()));
                 Self(下位 | (上位 << 32))
             }
             種の由来::種を持たない => Self(0),
@@ -45,7 +45,7 @@ impl 配置の種 {
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::配置の種;
-    use crate::generation_ledger::{マップ生成の乱数の種, 種の由来};
+    use crate::生成台帳def::{マップ生成の乱数の種, 種の由来};
 
     #[test]
     fn 種を持たない世界では恒等である() {

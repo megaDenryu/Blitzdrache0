@@ -2,23 +2,31 @@
 //! 個々のプリミティブからの抽出は`primitive`に委ねる。スキンを持つメッシュは
 //! ジョイント/ウェイトも同じ頂点順で連結する(判断42)。
 
+#[path = "mesh/attribute_resolve.rs"]
 mod attribute_resolve;
-mod normal_fill;
+#[path = "mesh/法線を埋める.rs"]
+mod 法線を埋める;
 #[cfg(test)]
-mod normal_fill_tests;
+#[path = "mesh/法線を埋めるtests.rs"]
+mod 法線を埋めるtests;
+#[path = "mesh/primitive.rs"]
 mod primitive;
-mod skin_vertex;
-mod tangent_fill;
+#[path = "mesh/スキンの頂点.rs"]
+mod スキンの頂点;
+#[path = "mesh/接線を埋める.rs"]
+mod 接線を埋める;
 #[cfg(test)]
-mod tangent_fill_tests;
-mod vector_math;
+#[path = "mesh/接線を埋めるtests.rs"]
+mod 接線を埋めるtests;
+#[path = "mesh/ベクトルの演算.rs"]
+mod ベクトルの演算;
 
 use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 
 use crate::error::アセットのコンパイルError;
 
 use super::document::開いた文書;
-use super::material_slots::材質スロット語彙;
+use super::材質スロット::材質スロット語彙;
 use super::skin::関節解決;
 
 /// 全プリミティブの頂点・インデックスを、後続プリミティブのインデックスへ先行プリミティブの頂点数ぶんのずらし量を
@@ -48,7 +56,7 @@ pub(super) fn try_メッシュデータを取り出す(
         });
 
         if let (Some(関節解決), Some(格納先)) = (関節解決, スキン頂点属性一覧.as_mut()) {
-            let 属性一覧 = skin_vertex::try_プリミティブのスキン属性を取り出す(文書, &プリミティブ, 関節解決, プリミティブデータ.頂点一覧.len())?;
+            let 属性一覧 = スキンの頂点::try_プリミティブのスキン属性を取り出す(文書, &プリミティブ, 関節解決, プリミティブデータ.頂点一覧.len())?;
             格納先.extend(属性一覧);
         }
 

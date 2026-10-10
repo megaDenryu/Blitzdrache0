@@ -15,9 +15,9 @@
 use blitz_engine::アセットID;
 
 use super::archetype::原型ソース;
-use super::{document, material_slots, mesh};
+use super::{document, 材質スロット, mesh};
 use crate::error::アセットのコンパイルError;
-use crate::scene_compiler::ソースアセットのコンパイル係;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
     /// 部品1件を原型として読む。メッシュが1つも無い文書を拒むのは、段を1つも持たない原型を焼けないためである。
@@ -28,7 +28,7 @@ impl ソースアセットのコンパイル係<'_> {
         if 文書.document.meshes().next().is_none() {
             return Err(アセットのコンパイルError::部品にメッシュが1つも無い);
         }
-        let 材質スロット = material_slots::try_解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
+        let 材質スロット = 材質スロット::try_解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
         let mut 段一覧 = Vec::new();
         for メッシュ in 文書.document.meshes() {
             段一覧.push(mesh::try_メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);

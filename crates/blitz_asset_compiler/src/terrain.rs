@@ -5,12 +5,12 @@
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 
-use crate::assembled_scene::組み立てたシーン;
+use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::height_grid::try_高さ格子を読み込む;
-use crate::placed_instance_count::置いた個体の数;
-use crate::scene_compiler::ソースアセットのコンパイル係;
+use crate::高さ格子のソース形式::try_高さ格子を読み込む;
+use crate::置いた個体の数def::置いた個体の数;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::vegetation::同居植生の指定;
 use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 高さ格子};
 

@@ -5,8 +5,8 @@
 //! 全個体が地面から浮くか埋まるかし、向きを変えると原点のまわりで振り回されて立つ位置が動く。段ごとに原点が違えば、段の切替の瞬間に個体が飛ぶ。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「個体別LOD」
 
-use super::super::mesh_bounds::メッシュの境界箱;
-use super::super::mesh_bounds_reason::境界箱の読み取りError;
+use super::super::メッシュの境界箱def::メッシュの境界箱;
+use super::super::境界箱の読み取りerrordef::境界箱の読み取りError;
 use super::inspection::開いた文書の契約検査;
 use super::target::{名前を写す, 対象位置};
 

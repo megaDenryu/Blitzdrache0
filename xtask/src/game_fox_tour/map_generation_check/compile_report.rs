@@ -4,9 +4,9 @@
 //! 4つを1つの型が持つのは、どれも同じ1回の焼き付けの標準出力からしか読めず、読み落としを同じ場所で
 //! 拒みたいためである。行を探す文字列を呼び出し側へ散らすと、1つだけが静かに読めなくなる。
 //!
-//! 注意: 個体数の行の文言は書き手(`crates/blitz_asset_compiler/src/runtime_compilation/instance_tally.rs`)にも、
-//! 置いた個体の行の文言は書き手(`crates/blitz_asset_compiler/src/runtime_compilation/placed_instance_tally.rs`)にも、
-//! 据え置いたチャンク数の文字列は書き手(`crates/blitz_asset_compiler/src/generation_ledger/rebake_tally.rs`)にも
+//! 注意: 個体数の行の文言は書き手(`crates/blitz_asset_compiler/src/実行時形式へのコンパイル/個体数の勘定def.rs`)にも、
+//! 置いた個体の行の文言は書き手(`crates/blitz_asset_compiler/src/実行時形式へのコンパイル/置いた個体の勘定def.rs`)にも、
+//! 据え置いたチャンク数の文字列は書き手(`crates/blitz_asset_compiler/src/生成台帳def/焼き直しの勘定def.rs`)にも
 //! 同じものがある。両側にあることは`cargo xtask conform`の文言の契約の検査が守る。
 
 use crate::acceptance::{判定の名前, 検収Error, 検収の実行名, 終了時報告};

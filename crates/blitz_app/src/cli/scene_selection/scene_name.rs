@@ -16,25 +16,25 @@ pub(super) const 材質差し替えの検収世界のシーン名: &str = "mater
 pub(super) const 間接照明の検収世界のシーン名: &str = "indirect_probe";
 pub(super) const 両視錐台外の群の検収世界のシーン名: &str = "instance_all_culled";
 pub(super) const 地形の起点世界のシーン名: &str = "terrain_origin";
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/terrain_visual_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界.rs`
 pub(super) const 地形の目視見本世界のシーン名: &str = "terrain_visual";
-/// 参照: `crates/blitz_asset_compiler/src/runtime_compilation/world/fox_tour_declaration.rs`
+/// 参照: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル/world/場所巡りの世界の宣言.rs`
 pub(super) const 地形の場所巡り世界のシーン名: &str = "terrain_fox_tour";
 pub(super) const 地形のエディター世界のシーン名: &str = "terrain_editor_world";
 /// 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/night_lights_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/夜の多光源の検収世界.rs`
 pub(crate) const 地形の夜灯り世界のシーン名: &str = "terrain_night_lights";
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/village_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/見本の集落の世界.rs`
 pub(super) const 集落の小物世界のシーン名: &str = "prop_village";
 /// 10軒の世界と100軒の世界が同じ文字列のシーンを持つ。地面も規則も同じであり、違うのは焼いた件数だけである。
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/part_house_row_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/家の並びの世界.rs`
 pub(super) const 部品で組んだ家の並びの小物世界のシーン名: &str = "prop_part_house_row";
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/part_tree_row_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/木の並びの世界.rs`
 pub(super) const 部品で組んだ木の並びの小物世界のシーン名: &str = "prop_part_tree_row";
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/part_frame_row_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/一間四方の骨格の並びの世界.rs`
 pub(super) const 部品で組んだ一間四方の骨格の並びの小物世界のシーン名: &str = "prop_part_frame_row";
 /// 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
-/// 参照: `crates/blitz_asset_compiler/examples/generate_source_assets/stone_hut_world.rs`
+/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/屋内の多光源の検収世界.rs`
 pub(crate) const 石の小屋の屋内の小物世界のシーン名: &str = "prop_stone_hut_interior";
 
 /// 床を群と同居させた植生の検収世界の文字列。どれも同じ方向光の向きを使う。

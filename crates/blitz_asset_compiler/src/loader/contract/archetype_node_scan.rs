@@ -4,7 +4,7 @@
 //! 根まで遡る手順そのものは`node_transform`が持つ。
 
 use super::inspection::開いた文書の契約検査;
-use super::node_transform::ノードの親子関係の索引;
+use super::ノードの親子関係の索引def::ノードの親子関係の索引;
 use super::target::対象位置;
 
 impl 開いた文書の契約検査<'_> {

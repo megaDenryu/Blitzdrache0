@@ -13,49 +13,84 @@
 //! 工程ごとのファイルにある。
 //! 参照: `_doc/設計/Blenderアセット運用.md`
 
+#[path = "contract/archetype_detail_order_scan.rs"]
 mod archetype_detail_order_scan;
+#[path = "contract/archetype_ground_origin_scan.rs"]
 mod archetype_ground_origin_scan;
+#[path = "contract/archetype_material_agreement.rs"]
 mod archetype_material_agreement;
+#[path = "contract/archetype_node_scan.rs"]
 mod archetype_node_scan;
+#[path = "contract/archetype_primitive_scan.rs"]
 mod archetype_primitive_scan;
+#[path = "contract/archetype_scan.rs"]
 mod archetype_scan;
-mod base_color_scan;
-mod document_scan;
+#[path = "contract/ベースカラーの走査.rs"]
+mod ベースカラーの走査;
+#[path = "contract/文書の走査.rs"]
+mod 文書の走査;
+#[path = "contract/finding.rs"]
 mod finding;
-mod geometry_scan;
-mod inspected_contract;
+#[path = "contract/幾何の走査.rs"]
+mod 幾何の走査;
+#[path = "contract/検査する契約def.rs"]
+mod 検査する契約def;
+#[path = "contract/inspection.rs"]
 mod inspection;
-mod joint_placement_scan;
-mod joint_scan;
-mod material_declaration_scan;
-mod material_drop_scan;
-mod material_scan;
-mod mesh_data_check;
-mod node_scan;
-mod node_transform;
-mod part_scan;
-mod primitive_preservation;
-mod primitive_scan;
+#[path = "contract/接合点の配置の走査.rs"]
+mod 接合点の配置の走査;
+#[path = "contract/接合点の宣言の走査.rs"]
+mod 接合点の宣言の走査;
+#[path = "contract/材質の宣言の走査.rs"]
+mod 材質の宣言の走査;
+#[path = "contract/読まれない材質の宣言の走査.rs"]
+mod 読まれない材質の宣言の走査;
+#[path = "contract/材質の走査.rs"]
+mod 材質の走査;
+#[path = "contract/メッシュデータの確認.rs"]
+mod メッシュデータの確認;
+#[path = "contract/ノードの走査.rs"]
+mod ノードの走査;
+#[path = "contract/ノードの親子関係の索引def.rs"]
+mod ノードの親子関係の索引def;
+#[path = "contract/部品の走査.rs"]
+mod 部品の走査;
+#[path = "contract/プリミティブの保存.rs"]
+mod プリミティブの保存;
+#[path = "contract/プリミティブの走査.rs"]
+mod プリミティブの走査;
+#[path = "contract/result.rs"]
 mod result;
-mod result_display;
-mod skin_scan;
-mod slot_materials;
+#[path = "contract/検査結果の報告文.rs"]
+mod 検査結果の報告文;
+#[path = "contract/スキンの走査.rs"]
+mod スキンの走査;
+#[path = "contract/材質スロットの参照def.rs"]
+mod 材質スロットの参照def;
+#[path = "contract/target.rs"]
 mod target;
-mod target_file;
-mod texture_scan;
+#[path = "contract/検査の対象のファイル.rs"]
+mod 検査の対象のファイル;
+#[path = "contract/テクスチャの走査.rs"]
+mod テクスチャの走査;
 
 #[cfg(test)]
+#[path = "contract/archetype_fixture.rs"]
 mod archetype_fixture;
 #[cfg(test)]
-mod contract_tests;
+#[path = "contract/契約tests.rs"]
+mod 契約tests;
 #[cfg(test)]
-mod fixture_json;
+#[path = "contract/文書test準備.rs"]
+mod 文書test準備;
 #[cfg(test)]
-mod glb_fixture;
+#[path = "contract/バイナリ文書test準備.rs"]
+mod バイナリ文書test準備;
 #[cfg(test)]
-mod part_stage_fixture;
+#[path = "contract/部品の詳細段test準備.rs"]
+mod 部品の詳細段test準備;
 
 pub use finding::{契約指摘, 重大度};
-pub use inspected_contract::検査する契約;
+pub use 検査する契約def::検査する契約;
 pub use result::{契約検査概要, 契約検査結果};
-pub use target_file::入力契約を検査するglTFのファイル;
+pub use 検査の対象のファイル::入力契約を検査するglTFのファイル;

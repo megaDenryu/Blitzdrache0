@@ -1,6 +1,6 @@
 //! 影視距離の検収世界の幾何の写し。担当するのは、2体それぞれのカメラからの距離と、2体の影が落ちる受光面の矩形である。
 //! 写しを持つのはxtaskが他クレートへ依存しない規律のためであり、正本は
-//! `crates/blitz_asset_compiler/src/vegetation/shadow_range_placement.rs`の配置と、
+//! `crates/blitz_asset_compiler/src/vegetation/影の視距離の検収の配置.rs`の配置と、
 //! `crates/blitz_app/src/app/scene_camera.rs`の植生シーンの初期カメラと、
 //! `crates/blitz_app/src/app/scene_lighting.rs`の検収用ライティングの設定である。
 //!

@@ -1,6 +1,6 @@
 //! 層ごとのタイルの純色と、絵からその色を読み出す工程。
 //!
-//! 純色の値は`crates/blitz_asset_compiler/examples/generate_source_assets/surface_layer_tiles.rs`の写しである。
+//! 純色の値は`crates/blitz_asset_compiler/examples/ソースアセットの生成/地表層のタイル.rs`の写しである。
 //! xtaskはpngを復号する手立てを持たないため値を持ち直す。写しがずれると、この検収は「層のタイルが出ていない」と
 //! 言い張るようになるため、生成器の色を変えるときはここも変える。
 //!
