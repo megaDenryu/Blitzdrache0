@@ -44,6 +44,6 @@ pub use building_contact::カプセルと建物の接触;
 pub use building_hit::線分と建物の当たり;
 pub use building_place::建物の子形状の所在;
 pub use capsule_hit::掃引したカプセルが最初に触れる世界の形;
-pub use error::世界の形への問い合わせエラー;
+pub use error::世界の形への問い合わせError;
 pub use query::世界の形への問い合わせ;
 pub use segment_hit::線分が最初に当たる世界の形;

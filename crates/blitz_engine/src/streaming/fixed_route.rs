@@ -4,7 +4,7 @@
 
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use super::fixed_route_error::固定経路エラー;
+use super::fixed_route_error::固定経路の生成Error;
 
 #[derive(Debug, Clone, Copy)]
 pub struct 固定経路 {
@@ -15,17 +15,17 @@ pub struct 固定経路 {
 }
 
 impl 固定経路 {
-    pub fn try_new(始点: 大域ワールド位置, 終点: 大域ワールド位置, 一フレーム移動量: 大域メートル) -> Result<Self, 固定経路エラー> {
+    pub fn try_new(始点: 大域ワールド位置, 終点: 大域ワールド位置, 一フレーム移動量: 大域メートル) -> Result<Self, 固定経路の生成Error> {
         if !端点が有限か(始点) || !端点が有限か(終点) {
-            return Err(固定経路エラー::端点非有限);
+            return Err(固定経路の生成Error::端点非有限);
         }
         let 移動量 = 一フレーム移動量.値();
         if !移動量.is_finite() || 移動量 <= 0.0 {
-            return Err(固定経路エラー::移動量不正);
+            return Err(固定経路の生成Error::移動量不正);
         }
         let 全長メートル = calc距離(始点, 終点);
         if 全長メートル <= 0.0 {
-            return Err(固定経路エラー::端点一致);
+            return Err(固定経路の生成Error::端点一致);
         }
         Ok(Self {
             始点, 終点, 一フレーム移動量, 全長メートル

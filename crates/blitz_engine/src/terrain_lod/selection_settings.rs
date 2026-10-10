@@ -4,7 +4,7 @@
 use blitz_math::大域メートル;
 use blitz_render::地形詳細段;
 
-use super::error::地形LODエラー;
+use super::error::地形LOD選択の生成Error;
 use crate::lod_threshold::{段閾値帯の生成Error, 段閾値帯};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -14,7 +14,7 @@ pub struct 地形LOD選択設定 {
 }
 
 impl 地形LOD選択設定 {
-    pub fn try_new(基準距離: 大域メートル, ヒステリシス幅: 大域メートル, 最粗段: 地形詳細段) -> Result<Self, 地形LODエラー> {
+    pub fn try_new(基準距離: 大域メートル, ヒステリシス幅: 大域メートル, 最粗段: 地形詳細段) -> Result<Self, 地形LOD選択の生成Error> {
         let 帯 = 段閾値帯::try_new(基準距離.値(), ヒステリシス幅.値()).map_err(calc地形LOD選択の生成Error)?;
         Ok(Self { 帯, 最粗段 })
     }
@@ -30,10 +30,10 @@ impl 地形LOD選択設定 {
 
 /// 核が拒む理由は地形と個体で共通だが、呼び出し元が受け取るのは地形の語彙のエラーである。
 /// 同じ破れを2つの型で表さないため、境界であるここ1箇所で写す。
-fn calc地形LOD選択の生成Error(誤り: 段閾値帯の生成Error) -> 地形LODエラー {
+fn calc地形LOD選択の生成Error(誤り: 段閾値帯の生成Error) -> 地形LOD選択の生成Error {
     match 誤り {
-        段閾値帯の生成Error::基準距離不正 => 地形LODエラー::基準距離不正,
-        段閾値帯の生成Error::ヒステリシス幅不正 => 地形LODエラー::ヒステリシス幅不正,
-        段閾値帯の生成Error::ヒステリシス幅過大 => 地形LODエラー::ヒステリシス幅過大,
+        段閾値帯の生成Error::基準距離不正 => 地形LOD選択の生成Error::基準距離不正,
+        段閾値帯の生成Error::ヒステリシス幅不正 => 地形LOD選択の生成Error::ヒステリシス幅不正,
+        段閾値帯の生成Error::ヒステリシス幅過大 => 地形LOD選択の生成Error::ヒステリシス幅過大,
     }
 }

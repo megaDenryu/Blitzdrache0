@@ -8,7 +8,7 @@ use super::ストリーミング調停;
 use crate::streaming::{
     chunk_diff::{GPU転送完了結果, 解除報告結果},
     coordinator_error::ストリーミング調停Error,
-    ledger_error::チャンク台帳エラー,
+    ledger_error::チャンク台帳の更新Error,
 };
 use crate::{シーンデータ, チャンク座標};
 
@@ -20,7 +20,7 @@ impl ストリーミング調停 {
             return Ok(None);
         };
         self.台帳.gpu転送を開始する(座標)?;
-        let メモリ量 = self.台帳.メモリ量を参照する(座標).ok_or(チャンク台帳エラー::未登録(座標))?;
+        let メモリ量 = self.台帳.メモリ量を参照する(座標).ok_or(チャンク台帳の更新Error::未登録(座標))?;
         self.gpu転送を記録する(メモリ量.vramバイト数)?;
         Ok(Some(シーン))
     }

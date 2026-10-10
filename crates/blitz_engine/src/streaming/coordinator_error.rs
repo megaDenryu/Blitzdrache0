@@ -2,20 +2,20 @@
 
 use crate::{アセットID, チャンク座標, 実行時シーンの読み込みError};
 
-use super::{error::チャンク格子の計算Error, ledger_error::チャンク台帳エラー, loader::チャンク読込エラー, memory_budget::ストリーミング予算エラー, memory_estimate::ストリーミング見積エラー};
+use super::{error::チャンク格子の計算Error, ledger_error::チャンク台帳の更新Error, loader::チャンクの読み込みError, memory_budget::ストリーミング予算の確認Error, memory_estimate::ストリーミング見積の計算Error};
 
 #[derive(Debug, thiserror::Error)]
 pub enum ストリーミング調停Error {
     #[error("必要チャンク集合を計算できない: {0}")]
     格子計算失敗(#[from] チャンク格子の計算Error),
     #[error("チャンクの見積量を作れない: {0}")]
-    見積失敗(#[from] ストリーミング見積エラー),
+    見積失敗(#[from] ストリーミング見積の計算Error),
     #[error("ストリーミング予算を適用できない: {0}")]
-    予算適用失敗(#[from] ストリーミング予算エラー),
+    予算適用失敗(#[from] ストリーミング予算の確認Error),
     #[error("チャンク台帳を更新できない: {0}")]
-    台帳更新失敗(#[from] チャンク台帳エラー),
+    台帳更新失敗(#[from] チャンク台帳の更新Error),
     #[error("チャンク読込器を操作できない: {0}")]
-    読込器操作失敗(#[from] チャンク読込エラー),
+    読込器操作失敗(#[from] チャンクの読み込みError),
     #[error("チャンクの実行時シーンを読めない: {0}")]
     シーン読込失敗(#[from] 実行時シーンの読み込みError),
     #[error("チャンク目録が解決したアセットID {0}がカタログに存在しない")]

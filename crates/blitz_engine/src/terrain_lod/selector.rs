@@ -9,7 +9,7 @@ use blitz_math::{大域メートル, 大域ワールド位置};
 use blitz_render::地形詳細段;
 
 use super::distance::チャンクとの最短距離;
-use super::error::地形LODエラー;
+use super::error::地形LOD選択の生成Error;
 use super::hysteresis::calc地形詳細段;
 use super::relaxation::隣接差を緩和する;
 use super::selection_settings::地形LOD選択設定;
@@ -22,9 +22,9 @@ pub struct 地形LOD選択器 {
 }
 
 impl 地形LOD選択器 {
-    pub fn try_new(設定: 地形LOD選択設定, 一辺: 大域メートル) -> Result<Self, 地形LODエラー> {
+    pub fn try_new(設定: 地形LOD選択設定, 一辺: 大域メートル) -> Result<Self, 地形LOD選択の生成Error> {
         if !一辺.値().is_finite() || 一辺.値() <= 0.0 {
-            return Err(地形LODエラー::一辺不正);
+            return Err(地形LOD選択の生成Error::一辺不正);
         }
         Ok(Self { 設定, 一辺, 前回の段: HashMap::new() })
     }

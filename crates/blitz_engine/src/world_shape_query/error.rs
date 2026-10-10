@@ -14,7 +14,7 @@ use crate::static_shape::index::静的世界の候補の選別Error;
 
 /// 地形と建物の両方への問い合わせが拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 世界の形への問い合わせエラー {
+pub enum 世界の形への問い合わせError {
     /// 地形の高さ場に対する線分の問い合わせが値を作れなかった。
     #[error("地形への線分の問い合わせが失敗した: {0}")]
     地形の線分を評価できない(#[from] 線分の問い合わせError),

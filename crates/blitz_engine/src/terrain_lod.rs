@@ -12,6 +12,6 @@ mod relaxation_tests;
 mod selection_settings;
 mod selector;
 
-pub use error::地形LODエラー;
+pub use error::地形LOD選択の生成Error;
 pub use selection_settings::地形LOD選択設定;
 pub use selector::地形LOD選択器;

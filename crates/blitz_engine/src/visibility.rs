@@ -34,7 +34,7 @@ pub use band_visibility_mode::距離区分別の可視判定;
 pub use caster_distance::キャスター距離分布;
 pub use combined_select::{個体選択材料, 段選択方式};
 pub use count::可視判定計数;
-pub use error::可視判定エラー;
+pub use error::可視判定材料の生成Error;
 pub use frustum::視錐台;
 pub use group_material::群可視材料;
 pub use instance_sphere::個体境界球;

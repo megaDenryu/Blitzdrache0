@@ -9,7 +9,7 @@ use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
 use super::building_contact::カプセルと建物の接触;
 use super::building_place::建物の子形状の所在;
-use super::error::世界の形への問い合わせエラー;
+use super::error::世界の形への問い合わせError;
 use super::local_frame::{calc局所座標の変位, calcチャンクの局所座標の位置, calc大域位置, calc世界の方向};
 use super::query::世界の形への問い合わせ;
 use crate::static_shape::index::静的な子形状の候補;
@@ -22,7 +22,7 @@ impl<'世界> 世界の形への問い合わせ<'世界> {
         半径: メートル,
         掃引の変位: 変位<ワールド>,
         候補一覧: &[静的な子形状の候補<'世界>],
-    ) -> Result<Option<カプセルと建物の接触<'世界>>, 世界の形への問い合わせエラー> {
+    ) -> Result<Option<カプセルと建物の接触<'世界>>, 世界の形への問い合わせError> {
         let mut 最も早い接触: Option<カプセルと建物の接触<'世界>> = None;
         for 候補 in 候補一覧 {
             let Some(接触) = self.calc子形状1件への掃引の接触(軸の始点, 軸の終点, 半径, 掃引の変位, 候補)? else {
@@ -43,7 +43,7 @@ impl<'世界> 世界の形への問い合わせ<'世界> {
         半径: メートル,
         掃引の変位: 変位<ワールド>,
         候補: &静的な子形状の候補<'世界>,
-    ) -> Result<Option<カプセルと建物の接触<'世界>>, 世界の形への問い合わせエラー> {
+    ) -> Result<Option<カプセルと建物の接触<'世界>>, 世界の形への問い合わせError> {
         let 大域原点 = 候補.チャンクの大域原点();
         let カプセル = 形を掃引するカプセル::try_new(
             calcチャンクの局所座標の位置(軸の始点, 大域原点)?,

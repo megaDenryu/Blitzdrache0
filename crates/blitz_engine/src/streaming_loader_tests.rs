@@ -4,7 +4,7 @@ use blitz_file::絶対ファイルパス;
 
 use crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス;
 use crate::{
-    asset::runtime_scene_tests::静的シーンを作る, streaming_ledger_tests::calc候補集合, アセットID, カタログ, シーンを実行時形式へ格納する, チャンク台帳, チャンク読込エラー, チャンク読込器, チャンク読込完了, チャンク読込設定, リセット世代,
+    asset::runtime_scene_tests::静的シーンを作る, streaming_ledger_tests::calc候補集合, アセットID, カタログ, シーンを実行時形式へ格納する, チャンク台帳, チャンクの読み込みError, チャンク読込器, チャンク読込完了, チャンク読込設定, リセット世代,
     実行時シーンの読み込みError, 準備完了結果,
 };
 
@@ -51,7 +51,7 @@ fn 壊れた生成物と未登録idを型付きエラーにする() {
     let Ok(未登録) = アセットID::try_new("missing") else {
         panic!("未登録試験IDを作れなかった");
     };
-    assert!(matches!(読込器.読込を要求する(crate::チャンク座標::new(8, 0), &未登録, &カタログ, 世代), Err(チャンク読込エラー::カタログ未登録(_))));
+    assert!(matches!(読込器.読込を要求する(crate::チャンク座標::new(8, 0), &未登録, &カタログ, 世代), Err(チャンクの読み込みError::カタログ未登録(_))));
     assert!(パス.消す().is_ok());
 }
 

@@ -10,7 +10,7 @@ pub struct チャンク読込設定 {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum チャンク読込設定エラー {
+pub enum チャンク読込設定の生成Error {
     #[error("チャンク読込ワーカーの本数は1以上でなければならない")]
     ワーカー本数が零,
     #[error("チャンク読込の要求キュー容量は1以上でなければならない")]
@@ -20,13 +20,13 @@ pub enum チャンク読込設定エラー {
 }
 
 impl チャンク読込設定 {
-    pub const fn try_new(ワーカー本数: usize, 要求キュー容量: usize, 完了キュー容量: usize) -> Result<Self, チャンク読込設定エラー> {
+    pub const fn try_new(ワーカー本数: usize, 要求キュー容量: usize, 完了キュー容量: usize) -> Result<Self, チャンク読込設定の生成Error> {
         if ワーカー本数 == 0 {
-            Err(チャンク読込設定エラー::ワーカー本数が零)
+            Err(チャンク読込設定の生成Error::ワーカー本数が零)
         } else if 要求キュー容量 == 0 {
-            Err(チャンク読込設定エラー::要求キュー容量が零)
+            Err(チャンク読込設定の生成Error::要求キュー容量が零)
         } else if 完了キュー容量 == 0 {
-            Err(チャンク読込設定エラー::完了キュー容量が零)
+            Err(チャンク読込設定の生成Error::完了キュー容量が零)
         } else {
             Ok(Self {
                 ワーカー本数, 要求キュー容量, 完了キュー容量

@@ -8,7 +8,7 @@
 
 use blitz_math::メートル;
 
-use super::error::可視判定エラー;
+use super::error::可視判定材料の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 影の視距離 {
@@ -18,9 +18,9 @@ pub struct 影の視距離 {
 impl 影の視距離 {
     /// 0以下と非有限を拒むのは、どちらも「影を落とす個体が1体も無い」か「比較が常に偽になる」かのどちらかになり、
     /// 距離の水準として意味を持たないためである。
-    pub fn try_new(上限: メートル) -> Result<Self, 可視判定エラー> {
+    pub fn try_new(上限: メートル) -> Result<Self, 可視判定材料の生成Error> {
         if !上限.値().is_finite() || 上限.値() <= 0.0 {
-            return Err(可視判定エラー::影の視距離不正);
+            return Err(可視判定材料の生成Error::影の視距離不正);
         }
         Ok(Self { 上限 })
     }

@@ -5,10 +5,10 @@ use std::collections::HashSet;
 use super::{チャンク台帳, チャンク記録};
 use crate::チャンク座標;
 
-use crate::streaming::{chunk_diff::チャンク集合差分, chunk_request::チャンク要求, chunk_state::チャンク状態, ledger_error::チャンク台帳エラー, memory_candidate::チャンク予算候補};
+use crate::streaming::{chunk_diff::チャンク集合差分, chunk_request::チャンク要求, chunk_state::チャンク状態, ledger_error::チャンク台帳の更新Error, memory_candidate::チャンク予算候補};
 
 impl チャンク台帳 {
-    pub fn apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳エラー> {
+    pub fn apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {
         check重複(必要集合)?;
         for 記録 in self.登録一覧.values_mut() {
             記録.必要 = false;
@@ -70,12 +70,12 @@ impl チャンク台帳 {
     }
 }
 
-fn check重複(必要集合: &[チャンク予算候補]) -> Result<(), チャンク台帳エラー> {
+fn check重複(必要集合: &[チャンク予算候補]) -> Result<(), チャンク台帳の更新Error> {
     let mut 座標一覧 = HashSet::with_capacity(必要集合.len());
     for 候補 in 必要集合 {
         let 座標 = 候補.要求().座標();
         if !座標一覧.insert(座標) {
-            return Err(チャンク台帳エラー::必要座標重複(座標));
+            return Err(チャンク台帳の更新Error::必要座標重複(座標));
         }
     }
     Ok(())

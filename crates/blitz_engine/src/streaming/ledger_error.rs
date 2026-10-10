@@ -5,7 +5,7 @@ use crate::チャンク座標;
 use super::chunk_state::チャンク状態;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum チャンク台帳エラー {
+pub enum チャンク台帳の更新Error {
     #[error("必要集合でチャンク座標 {0:?}が重複した")]
     必要座標重複(チャンク座標),
     #[error("チャンク座標 {0:?}は台帳に存在しない")]

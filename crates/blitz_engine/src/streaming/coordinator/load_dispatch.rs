@@ -5,7 +5,7 @@
 
 use super::ストリーミング調停;
 
-use crate::streaming::{chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, loader::チャンク読込エラー, reset_generation::リセット世代};
+use crate::streaming::{chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, loader::チャンクの読み込みError, reset_generation::リセット世代};
 use crate::{カタログ, チャンク座標};
 
 impl ストリーミング調停 {
@@ -18,7 +18,7 @@ impl ストリーミング調停 {
             match self.読込器.読込を要求する(座標, アセット, カタログ, 世代) {
                 Ok(()) => {}
                 // 満杯なら次フレームで再試行する。中心優先の投入順を崩さないため、以降の要求も今フレームは投入しない。
-                Err(チャンク読込エラー::要求キュー満杯) => break,
+                Err(チャンクの読み込みError::要求キュー満杯) => break,
                 Err(誤り) => return Err(誤り.into()),
             }
             self.台帳.読込を開始する(座標)?;

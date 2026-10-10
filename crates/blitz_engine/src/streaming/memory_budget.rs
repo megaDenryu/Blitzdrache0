@@ -12,7 +12,7 @@ pub struct ストリーミング予算 {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum ストリーミング予算エラー {
+pub enum ストリーミング予算の確認Error {
     #[error("RAMとVRAMの予算は1バイト以上でなければならない")]
     上限ゼロ,
     #[error("現在のRAMまたはVRAM使用量が予算を超えている")]
@@ -20,9 +20,9 @@ pub enum ストリーミング予算エラー {
 }
 
 impl ストリーミング予算 {
-    pub fn try_new(上限: ストリーミングメモリ量) -> Result<Self, ストリーミング予算エラー> {
+    pub fn try_new(上限: ストリーミングメモリ量) -> Result<Self, ストリーミング予算の確認Error> {
         if 上限.ramバイト数 == 0 || 上限.vramバイト数 == 0 {
-            return Err(ストリーミング予算エラー::上限ゼロ);
+            return Err(ストリーミング予算の確認Error::上限ゼロ);
         }
         Ok(Self { 上限 })
     }
@@ -36,9 +36,9 @@ impl ストリーミング予算 {
         使用量.いずれかが上限を超えるか(self.上限)
     }
 
-    pub fn apply候補一覧(self, 現在使用量: ストリーミングメモリ量, 候補一覧: &[チャンク予算候補]) -> Result<ストリーミング予算結果, ストリーミング予算エラー> {
+    pub fn apply候補一覧(self, 現在使用量: ストリーミングメモリ量, 候補一覧: &[チャンク予算候補]) -> Result<ストリーミング予算結果, ストリーミング予算の確認Error> {
         if self.上限を超えるか(現在使用量) {
-            return Err(ストリーミング予算エラー::現在使用量超過);
+            return Err(ストリーミング予算の確認Error::現在使用量超過);
         }
         let mut 使用量 = 現在使用量;
         let mut 収容一覧 = Vec::new();
