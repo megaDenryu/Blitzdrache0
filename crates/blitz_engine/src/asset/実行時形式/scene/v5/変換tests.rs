@@ -7,7 +7,6 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
-use super::super::地表の層の重ね合わせtest準備::地表の層の重ね合わせの静的シーンを作る;
 use crate::asset::実行時形式::try_実行時形式からシーンを読む;
 use crate::asset::{シーンデータ, 材質割当の確認Error};
 
@@ -38,7 +37,7 @@ fn 版5と最新版の違いは形式版と静的物理形状の節だけであ�
 
 #[test]
 fn 版5は地表の層の重ね合わせを表せない() {
-    let シーン = 地表の層の重ね合わせの静的シーンを作る();
+    let シーン = シーンデータ::from試験の地表の層の重ね合わせの材質1件();
     assert_eq!(super::シーン内容を書く(&シーン), Err(材質割当の確認Error::旧版が表せない地表の層の重ね合わせ.into()));
     assert!(crate::asset::try_シーンを実行時形式へ格納する(&シーン).is_ok());
 }

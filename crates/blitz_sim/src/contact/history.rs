@@ -19,6 +19,9 @@ mod 剛体どうしの接触の鍵def;
 #[cfg(test)]
 #[path = "history/履歴の対応tests.rs"]
 mod 履歴の対応tests;
+#[cfg(test)]
+#[path = "history/履歴の対応test準備.rs"]
+mod 履歴の対応test準備;
 #[path = "history/接触の履歴def.rs"]
 mod 接触の履歴def;
 
