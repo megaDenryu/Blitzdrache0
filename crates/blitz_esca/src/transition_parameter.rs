@@ -47,7 +47,7 @@ impl 状態遷移Parameter {
     }
 
     /// この刻みの終わりを始まりとし、与えた経過時間だけ進む次の刻み。終わりが倍精度の表現範囲を超えるなら世界の時刻にならず失敗する。
-    pub fn step次の刻み(&self, 次の経過時間: 経過時間) -> Result<Self, 世界の時刻の生成Error> {
+    pub fn try_step次の刻み(&self, 次の経過時間: 経過時間) -> Result<Self, 世界の時刻の生成Error> {
         Ok(Self {
             経過時間: 次の経過時間,
             刻みの始まりの時刻: 世界の時刻::try_new(self.刻みの終わりの大域秒())?,

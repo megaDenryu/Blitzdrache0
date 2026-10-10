@@ -33,7 +33,7 @@ impl M不変Data for 検証用の状態遷移Parameter {}
 impl MParameter for 検証用の状態遷移Parameter {}
 
 impl 検証用の状態 {
-    pub(super) fn 配列の出来事を返す(
+    pub(super) fn try_配列の出来事を返す(
         self,
         _: &検証用Command,
         _: &検証用の規則,

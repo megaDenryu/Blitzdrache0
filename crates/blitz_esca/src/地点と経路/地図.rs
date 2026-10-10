@@ -53,7 +53,7 @@ impl 経路の両端 {
 
 impl 地点と経路のグラフ {
     /// Graphiteの完成したグラフを、区域と通り口と経路の種類の不変条件で確かめて地図にする。多重度と端点の検査はGraphiteの凍結が済ませている。
-    pub fn 検証して生成する(つながり: Graph) -> Result<Self, 地図の生成Error> {
+    pub fn try_検証して生成する(つながり: Graph) -> Result<Self, 地図の生成Error> {
         未検証の地図::new(つながり).try_into地点と経路のグラフ()
     }
 
