@@ -3,10 +3,10 @@
 //! 後ろまでの窓で、同じ配置へ1倍と2倍を当てた擬似逆行列の内訳(固有の向きの採否・行ごとの乗数の増分と元の行空間の残差)・
 //! 反復ごとの円錐の量・倍精度の参照の3つの由来を綴る。受理の倍率を受理の判定だけへ届かせた0.5倍の軌道も同じ窓で書き出し、
 //! 0.5倍の滑走(段階Cの表29)が同じ機構かを分ける。合否は判定しない。本番の判定と閾値と既定は1つも変えていない。
-//! 段階A2の計器(`candidate_axes`と`eigen_floor_band`)と段階A3の計器(`noise_floor_discard`・`eigen_floor_ratio`・
-//! `eigen_relative_spread_record`・`double_precision_rank`)と段階A4の計器(`relative_origin_discard`・
-//! `relative_origin_direction_detail`・`relative_origin_slope_tolerance`)と段階A5の計器(`noise_floor_by_box_arm`・`contact_identity_by_posture`・`increment_uncertainty_record`・`discarded_component_on_rows`・`alternative_discard_record`・`relative_eigenvalue_margin`)と段階A6の計器(`alternative_discard_regression`・`first_cone_crossing`・`cone_ratio_before_sliding`)も
-//! 段階Bの計器(`branch_divergence_window`・`branch_direction_line`・`branch_substep_quantities`)も
+//! 段階A2の計器(`候補の軸`と`固有値の下限の帯`)と段階A3の計器(`雑音の床の破棄`・`固有値の下限の比`・
+//! `eigen_relative_spread_record`・`倍精度の階数`)と段階A4の計器(`基準原点に相対な破棄`・
+//! `基準原点に相対な向きの詳細`・`基準原点に相対な坂の許容差`)と段階A5の計器(`箱の腕ごとの雑音の床`・`姿勢ごとの接触の識別`・`increment_uncertainty_record`・`行に載る捨てた成分`・`alternative_discard_record`・`相対固有値の余裕`)と段階A6の計器(`代わりの捨て方の退行`・`最初に円錐を超えた細分`・`滑走の前の円錐の比`)も
+//! 段階Bの計器(`branch_divergence_window`・`branch_direction_line`・`細分一本から読んだ名前つきの量listdef`)も
 //! 段階Cの計器も同じ場面と同じ窓を読むため、この木の下の`stage_c_probes`に置く(4本で14ファイルになり、
 //! このファイルのモジュールの宣言が100行を超えたため1つの木へ分けた)。
 //! 実行は `cargo test -p blitz_sim --release 固有の向きの採否 -- --ignored --nocapture` である。

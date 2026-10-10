@@ -1,6 +1,6 @@
 //! 判断8の検査の観測値を印字する。`cargo test -p blitz_sim prediction_observation -- --nocapture`で走らせると、
 //! `_doc/計測/剛体の姿勢自由度_2026-09-02.md`の表と同じ値が出る(自由回転の角運動量の比・散逸の減少量・中間軸の反転の細分・陽的の発散の細分)。
-//! 合否は`prediction_tests`が持ち、ここは値の記録だけを担う。
+//! 合否は`予測tests`が持ち、ここは値の記録だけを担う。
 
 use blitz_math::{ワールド, 角速度};
 

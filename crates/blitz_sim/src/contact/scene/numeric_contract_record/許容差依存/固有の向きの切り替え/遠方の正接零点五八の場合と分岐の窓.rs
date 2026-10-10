@@ -11,7 +11,7 @@ use super::super::行の許容::刻みを二倍にする長さ;
 use crate::contact::normal_tangential_system::接線の行への許容差の適用規則;
 
 const 敵対の傾きの正接: f32 = 0.58;
-// 段階Cの`stage_c/failure_probe`が綴った、受理2倍の軌道が最初に滑走中と印された細分。窓はこの前後を覆う。
+// 段階Cの`stage_c/失敗の計器`が綴った、受理2倍の軌道が最初に滑走中と印された細分。窓はこの前後を覆う。
 const 分類が分岐する細分: usize = 3341;
 const 窓が分岐より前に覆う細分の本数: usize = 21;
 const 窓が分岐より後に覆う細分の本数: usize = 4;
