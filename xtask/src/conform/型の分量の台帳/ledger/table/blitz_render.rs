@@ -9,7 +9,7 @@ use super::super::{区画の一覧, 台帳の行};
 const モジュールの根: &str = "crates/blitz_render/src";
 
 const 行一覧: [台帳の行; 28] = [
-    台帳の行::列挙("error/レンダラーerror.rs", "レンダラーError", 1, 32, 6),
+    台帳の行::列挙("error/レンダラーerror.rs", "レンダラーError", 2, 32, 7), // 収束しない描画のエラーを作る自由関数を、作る型の関連関数へ移したぶん増えている
     台帳の行::構造体("renderer.rs", "レンダラー", 32, 25, 83),
     台帳の行::構造体("renderer/generate/フレーム資源.rs", "フレーム資源", 0, 16, 0),
     台帳の行::構造体("renderer/generate/フレーム資源の組み立て/bundle.rs", "段別資源", 0, 9, 0),
