@@ -5,7 +5,7 @@
 
 use std::cmp::Ordering;
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::図式::地点と経路の図式::経路Id;
 use super::識別子::経路の識別子;
@@ -14,12 +14,12 @@ use super::識別子::経路の識別子;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 封鎖できる経路の識別子(経路Id);
 
-impl M不変データ for 封鎖できる経路の識別子 {}
-impl M値オブジェクト for 封鎖できる経路の識別子 {}
+impl M不変Data for 封鎖できる経路の識別子 {}
+impl MValueObject for 封鎖できる経路の識別子 {}
 
 impl 封鎖できる経路の識別子 {
     /// 地図が自分の中から取り出した、封鎖できる種類の経路の図式の識別子を包む。呼ぶのは地図と開閉の規則だけである。
-    pub(super) fn 確かめた図式の識別子から作る(識別子: 経路Id) -> Self {
+    pub(super) fn from確かめた図式の識別子(識別子: 経路Id) -> Self {
         Self(識別子)
     }
 
@@ -29,8 +29,8 @@ impl 封鎖できる経路の識別子 {
     }
 
     /// 同じ経路を、種類を問わない経路の識別子として指す。
-    pub fn 経路の識別子(&self) -> 経路の識別子 {
-        経路の識別子::確かめた図式の識別子から作る(self.0.clone())
+    pub fn to経路の識別子(&self) -> 経路の識別子 {
+        経路の識別子::from確かめた図式の識別子(self.0.clone())
     }
 
     /// 人が読む表記。図式の識別子の中身の文字列である。

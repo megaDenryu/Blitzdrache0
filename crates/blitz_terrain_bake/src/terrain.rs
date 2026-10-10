@@ -1,36 +1,36 @@
 //! 高さ格子から地面の描画対象を焼く工程と、高さ格子の上の地表の面の問い合わせ。走査順・三角形の対角・法線の求め方をすべて固定しているため、
 //! 同じ格子からは常に同じ描画対象を得る。詳細段は全段をここで焼き、地形LODメッシュ群として1つの描画対象へまとめる。
 //!
-//! 詳細段のメッシュは`lod_bake`(と子の工程の`lod_level`・`surface`・`skirt`・`skirt_depth`・`vertex`)が、
-//! 地面の描画対象は`ground_object`が、地表材質の重みから地面の材質を作る工程は`ground_material`が、
-//! 地表の面の問い合わせは`ground_height`が持つ。高さだけが変わったときに全詳細段の頂点だけを焼き直す工程は`頂点だけの焼きの定義`が持つ。
+//! 詳細段のメッシュは`詳細段の焼き`(と子の工程の`地形段諸元def`・`surface`・`skirt`・`スカートの深さ`・`vertex`)が、
+//! 地面の描画対象は`地面の描画対象`が、地表材質の重みから地面の材質を作る工程は`地面の材質`が、
+//! 地表の面の問い合わせは`地表の高さ`が持つ。高さだけが変わったときに全詳細段の頂点だけを焼き直す工程は`頂点だけの焼きの定義`が持つ。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」
 
-#[path = "terrain/ground_height.rs"]
-mod ground_height;
-#[path = "terrain/ground_material.rs"]
-mod ground_material;
-#[path = "terrain/ground_object.rs"]
-mod ground_object;
-#[path = "terrain/lod_bake.rs"]
-mod lod_bake;
-#[path = "terrain/lod_level.rs"]
-mod lod_level;
 #[path = "terrain/skirt.rs"]
 mod skirt;
-#[path = "terrain/skirt_depth.rs"]
-mod skirt_depth;
 #[path = "terrain/surface.rs"]
 mod surface;
-#[cfg(test)]
-#[path = "terrain/terrain_tests.rs"]
-mod terrain_tests;
 #[path = "terrain/vertex.rs"]
 mod vertex;
-#[path = "terrain/頂点だけの焼きの定義.rs"]
-mod 頂点だけの焼きの定義;
+#[path = "terrain/スカートの深さ.rs"]
+mod スカートの深さ;
+#[cfg(test)]
+#[path = "terrain/地形tests.rs"]
+mod 地形tests;
+#[path = "terrain/地形段諸元def.rs"]
+mod 地形段諸元def;
+#[path = "terrain/地表の高さ.rs"]
+mod 地表の高さ;
+#[path = "terrain/地面の描画対象.rs"]
+mod 地面の描画対象;
+#[path = "terrain/地面の材質.rs"]
+mod 地面の材質;
+#[path = "terrain/詳細段の焼き.rs"]
+mod 詳細段の焼き;
+#[path = "terrain/頂点だけの焼きdef.rs"]
+mod 頂点だけの焼きdef;
 
-pub use ground_material::地表の層の重ね合わせの材質を作る;
-pub use ground_object::{地形の単色材質を作る, 草地のベースカラー係数, 高さ格子から地面の描画対象を作る};
-pub use lod_bake::段別メッシュを焼く;
-pub use 頂点だけの焼きの定義::頂点だけの焼き;
+pub use 地面の描画対象::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 草地のベースカラー係数};
+pub use 地面の材質::try_calc地表の層の重ね合わせの材質;
+pub use 詳細段の焼き::try_段別メッシュを焼く;
+pub use 頂点だけの焼きdef::頂点だけの焼き;

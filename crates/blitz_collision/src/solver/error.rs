@@ -8,7 +8,7 @@ use thiserror::Error;
 
 /// 求解が扱う無次元の媒介変数を作るときに破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 無次元の媒介変数の生成エラー {
+pub enum 無次元の媒介変数の生成Error {
     /// 媒介変数が0以上1以下の有限値でなかった。
     #[error("求解の媒介変数が0以上1以下の有限値でない")]
     媒介変数が0以上1以下の有限値でない,

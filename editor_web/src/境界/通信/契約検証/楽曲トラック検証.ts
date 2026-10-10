@@ -1,4 +1,4 @@
-import type { トラック定義, 音の並び, トラックの種類, 楽器, 打楽器の種類 } from '../../../生成/編集資源契約.ts'
+import type { トラック定義, 音の並び, トラックKind, 楽器, 打楽器Kind } from '../../../生成/編集資源契約.ts'
 import { オブジェクトか, 数値か, 文字列か, 配列か } from './オブジェクト判定.ts'
 import { コード進行参照の形か } from './コード進行検証.ts'
 
@@ -14,7 +14,7 @@ export function トラック定義の形か(値: unknown): 値 is トラック�
         && 進行の割り当て妥当
 }
 
-export function トラックの種類か(値: unknown): 値 is トラックの種類 {
+export function トラックの種類か(値: unknown): 値 is トラックKind {
     return 値 === '旋律' || 値 === '伴奏' || 値 === '低音' || 値 === '打楽器'
 }
 
@@ -32,7 +32,7 @@ export function 楽器か(値: unknown): 値 is 楽器 {
         || 値 === '矩形波と雑音のドラム'
 }
 
-export function 打楽器の種類か(値: unknown): 値 is 打楽器の種類 {
+export function 打楽器の種類か(値: unknown): 値 is 打楽器Kind {
     return 値 === 'バスドラム' || 値 === 'スネア' || 値 === 'ハイハット'
 }
 

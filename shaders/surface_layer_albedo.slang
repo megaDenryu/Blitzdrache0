@@ -11,7 +11,7 @@
 import material_record;
 import scene_surface;
 
-// CPU側の正本は`crates/blitz_render/src/material/layer_count.rs`であり、`cargo xtask conform`が突き合わせる。
+// CPU側の正本は`crates/blitz_render/src/material/地表層の数def.rs`であり、`cargo xtask conform`が突き合わせる。
 static const uint surfaceLayerCount = 4;
 
 // 重みの合計が零に落ちた画素で色が発散しないための下限。塗られた重みの合計は1付近であり、この値には届かない。

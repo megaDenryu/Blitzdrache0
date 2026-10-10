@@ -1,10 +1,10 @@
-import type { サーバーエラー } from './サーバー通信結果.ts'
+import type { サーバー通信Error } from './サーバー通信結果.ts'
 import { オブジェクトか, 文字列か } from './契約検証/オブジェクト判定.ts'
 
 // crates/editor_server の失敗応答は `{ "種別": "...", "説明": "..." }` の形で返される。
-export async function 応答からエラーを読み取る(応答: Response): Promise<サーバーエラー> {
+export async function 応答からエラーを読み取る(応答: Response): Promise<サーバー通信Error> {
     const 本文: unknown = await 応答.json().catch(() => null)
-    if (サーバーエラーの形か(本文)) {
+    if (サーバー通信Errorの形か(本文)) {
         return 本文
     }
     return {
@@ -13,12 +13,12 @@ export async function 応答からエラーを読み取る(応答: Response): Pr
     }
 }
 
-export function 通信例外をエラーへ変換する(原因: unknown): サーバーエラー {
+export function toサーバー通信Error(原因: unknown): サーバー通信Error {
     const 説明 = 原因 instanceof Error ? 原因.message : String(原因)
     return { 種別: '通信失敗', 説明 }
 }
 
-function サーバーエラーの形か(値: unknown): 値 is サーバーエラー {
+function サーバー通信Errorの形か(値: unknown): 値 is サーバー通信Error {
     if (!オブジェクトか(値)) {
         return false
     }

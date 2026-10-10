@@ -2,14 +2,15 @@
 //! スキン行列(進行中フレーム2重、ホスト可視で毎フレーム書く)・スキン済み頂点(書き)。
 //! 生成手順は`create`にある。
 
+#[path = "buffers/create.rs"]
 mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(super) struct スキニングバッファ {
     レスト頂点: 専用メモリ付きバッファ,
@@ -32,8 +33,8 @@ impl スキニングバッファ {
     }
 
     /// 前提: 呼び出しはフェンス待ち後(このスロットの前回GPU使用の完了後。判断24と同じ規律)。
-    pub(super) fn 行列を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 行列一覧: &[[f32; 16]]) -> Result<(), レンダラーエラー> {
-        self.行列一覧.スロットのバッファへ32ビット実数列を書き込む(device, フレーム添字, 行列一覧)
+    pub(super) fn try_行列を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 行列一覧: &[[f32; 16]]) -> Result<(), レンダラーError> {
+        self.行列一覧.try_スロットのバッファへ32ビット実数列を書き込む(device, フレーム添字, 行列一覧)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。

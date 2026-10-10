@@ -16,7 +16,7 @@ class 建物の定義の断りの札 extends SpanC {
         super({ class: 棚の案内文 })
     }
 
-    public 文言を設定する(文言: string): this {
+    public set文言(文言: string): this {
         this.setTextContent(文言)
         this.setTooltip(文言)
         return this
@@ -49,7 +49,7 @@ export class 置ける建物の棚 extends LV2HtmlComponentBase implements I配�
         this._カタログの断り = 定義一覧.length === 0
             ? '置ける建物の定義がありません(建物外形カタログが定義を1件も持っていません)'
             : ''
-        this._断りの札.文言を設定する(this._カタログの断り)
+        this._断りの札.set文言(this._カタログの断り)
         for (const 定義 of 定義一覧.filter((候補) => 候補.用途 === '家屋')) {
             this._建物の並び.child(
                 button({ class: 生成ボタン, text: 定義.表示名 })
@@ -61,12 +61,12 @@ export class 置ける建物の棚 extends LV2HtmlComponentBase implements I配�
 
     public カタログ取得失敗を表示する(説明: string): void {
         this._カタログの断り = `置ける建物の一覧を取得できません: ${説明}`
-        this._断りの札.文言を設定する(this._カタログの断り)
+        this._断りの札.set文言(this._カタログの断り)
     }
 
     public 未解決の建物定義を表示する(ID一覧: readonly 建物定義ID[]): void {
         const 未解決 = ID一覧.map((ID) => `定義が引けない建物: ${ID}`).join(' / ')
-        this._断りの札.文言を設定する([this._カタログの断り, 未解決].filter((文言) => 文言.length > 0).join(' / '))
+        this._断りの札.set文言([this._カタログの断り, 未解決].filter((文言) => 文言.length > 0).join(' / '))
     }
 
     public override delete(): void {

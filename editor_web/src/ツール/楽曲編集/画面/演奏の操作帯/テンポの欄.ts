@@ -43,7 +43,7 @@ export class テンポの欄 extends LV2HtmlComponentBase implements I配線可�
         return this
     }
 
-    public 値を設定する(値: number): void {
+    public set値(値: number): void {
         this._つまみ.setValue(String(値))
         this._数の表示.値を反映する(値)
     }

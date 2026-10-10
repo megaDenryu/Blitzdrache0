@@ -3,19 +3,19 @@
 //!
 //! パイプラインの生成から分けるのは、1つのレイアウトを複数のパイプラインが共有するためである。
 //! 同じ族のパイプラインがレイアウトを共有できることが、パイプラインを切り替えてもディスクリプタセットの束縛が
-//! 生き続ける根拠になる(参照: `vulkan::pipeline_ledger::layouts`)。
+//! 生き続ける根拠になる(参照: `vulkan::パイプライン台帳::layouts`)。
 //!
 //! 注意: `Drop`を持たない。破棄の順番は、このレイアウトで作ったパイプラインの持ち主が決める。
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(crate) struct パイプラインレイアウト(vk::PipelineLayout);
 
 impl パイプラインレイアウト {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], プッシュ定数範囲: vk::PushConstantRange) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], プッシュ定数範囲: vk::PushConstantRange) -> Result<Self, レンダラーError> {
         let プッシュ定数範囲一覧 = [プッシュ定数範囲];
         let create_info = vk::PipelineLayoutCreateInfo::default().set_layouts(ディスクリプタlayout一覧).push_constant_ranges(&プッシュ定数範囲一覧);
         // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。

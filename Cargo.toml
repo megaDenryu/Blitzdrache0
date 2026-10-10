@@ -38,6 +38,7 @@ version = "0.1.0"
 unwrap_used = "deny"
 expect_used = "deny"
 as_conversions = "deny"
+return_self_not_must_use = "deny"
 
 # 依存はワークスペースで一元管理し、各クレートは workspace = true で参照する。
 # どの層がどの外部依存に触れるかを Cargo.toml の差分だけで監査できるようにするため。

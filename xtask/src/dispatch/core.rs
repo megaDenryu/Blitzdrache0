@@ -3,16 +3,16 @@
 
 use std::process::ExitCode;
 
-use crate::command_ui::menu;
-use crate::{conform, graphiteの生成物の照合, smoke, type_metrics, verify, 描画の出力の照合, 裁定待ちの語の短い版, 設計の検証};
+use crate::コマンドui::menu;
+use crate::{conform, graphiteの生成物の照合, smoke, verify, 型の分量, 描画の出力の照合, 裁定待ちの語の短い版, 設計の検証};
 
 pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
         "verify" => Some(verify::検証列を実行する()),
         "conform" => Some(conform::規約を検査する()),
         "graphite-check" => Some(graphiteの生成物の照合::生成物を宣言から生成し直した結果と照合する()),
-        "design-verify" => Some(設計の検証::設計の命題を検証する()),
-        "type-metrics" => Some(type_metrics::型ごとの分量を計測する()),
+        "design-verify" => Some(設計の検証::check設計の命題()),
+        "type-metrics" => Some(型の分量::型ごとの分量を計測する()),
         "smoke" => Some(smoke::スモークを実行する()),
         "render-digest" => Some(描画の出力の照合::描画の出力の基準の表を書き出すか照合する(引数一覧)),
         "clean-build-cache" => Some(verify::ビルドの中間データを掃除する(引数一覧)),

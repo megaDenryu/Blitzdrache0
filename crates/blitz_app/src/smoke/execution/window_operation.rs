@@ -9,15 +9,15 @@ use winit::dpi::PhysicalSize;
 use winit::window::Window;
 
 use super::スモーク実行;
-use crate::smoke::action_demand::求められたウィンドウ操作;
 use crate::smoke::スモークアクション;
+use crate::smoke::行動の要求::求められたウィンドウ操作;
 
 /// 小さい寸法へ変えるときの物理画素の幅と高さ。既定より小さくすることがスワップチェーンの再構築を起こす。
 const 小さい寸法の幅: u32 = 480;
 const 小さい寸法の高さ: u32 = 360;
 
 impl スモーク実行 {
-    pub(crate) fn ウィンドウへ自己操作を適用する(&self, window: &Window, アクション: スモークアクション) {
+    pub(crate) fn applyウィンドウへの自己操作(&self, window: &Window, アクション: スモークアクション) {
         let Some(操作) = アクション.求めるウィンドウ操作() else {
             return;
         };

@@ -4,16 +4,16 @@
 
 use glam::DVec3;
 
-use super::単位変換エラー;
+use super::単位変換Error;
 
 /// 有限でない入力と、表現範囲を超えて無限大になった結果を型付きエラーにする。
-pub fn 倍精度の無次元量を単精度へ狭める(値: f64) -> Result<f32, 単位変換エラー> {
+pub fn try_to単精度の無次元量(値: f64) -> Result<f32, 単位変換Error> {
     if !値.is_finite() {
-        return Err(単位変換エラー::非有限値);
+        return Err(単位変換Error::非有限値);
     }
     let 狭めた = DVec3::splat(値).as_vec3().x;
     if !狭めた.is_finite() {
-        return Err(単位変換エラー::単精度範囲外);
+        return Err(単位変換Error::単精度範囲外);
     }
     Ok(狭めた)
 }
@@ -24,16 +24,16 @@ mod tests {
 
     #[test]
     fn 単精度で表せる割合はそのまま狭まる() {
-        assert_eq!(倍精度の無次元量を単精度へ狭める(0.5), Ok(0.5));
+        assert_eq!(try_to単精度の無次元量(0.5), Ok(0.5));
     }
 
     #[test]
     fn 非有限の入力を拒む() {
-        assert_eq!(倍精度の無次元量を単精度へ狭める(f64::NAN), Err(単位変換エラー::非有限値));
+        assert_eq!(try_to単精度の無次元量(f64::NAN), Err(単位変換Error::非有限値));
     }
 
     #[test]
     fn 単精度の範囲を超える入力を拒む() {
-        assert_eq!(倍精度の無次元量を単精度へ狭める(1.0e300), Err(単位変換エラー::単精度範囲外));
+        assert_eq!(try_to単精度の無次元量(1.0e300), Err(単位変換Error::単精度範囲外));
     }
 }

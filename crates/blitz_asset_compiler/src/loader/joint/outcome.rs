@@ -5,16 +5,16 @@
 
 use blitz_assembly::接合点;
 
-use super::error::接合点読み取りエラー;
+use super::error::接合点の読み取りError;
 
 pub enum 接合点の読み取りの成否 {
     読めた(接合点),
-    読めなかった { 宣言の添字: usize, 誤り: 接合点読み取りエラー },
+    読めなかった { 宣言の添字: usize, 誤り: 接合点の読み取りError },
 }
 
 impl 接合点の読み取りの成否 {
     /// 読み取りの破れを1件の結果へ写す。添字を持つのは、名前が読めなかった宣言を読み手が指せるようにするためである。
-    pub(super) fn 結果から生成する(宣言の添字: usize, 結果: Result<接合点, 接合点読み取りエラー>) -> Self {
+    pub(super) fn from結果(宣言の添字: usize, 結果: Result<接合点, 接合点の読み取りError>) -> Self {
         match 結果 {
             Ok(接合点) => Self::読めた(接合点),
             Err(誤り) => Self::読めなかった { 宣言の添字, 誤り },

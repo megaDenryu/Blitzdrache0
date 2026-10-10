@@ -7,7 +7,7 @@
 // シェーダーはそちらを取り込まない。方向光をここへ残すのは、方向光を全画素段が別に列挙するという先行裁定に
 // よるものであり、材質のシェーダーによる正当な消費だからである
 // (参照: `_doc/設計/クラスタ多光源と点光源の影.md`の先行裁定と判断f)。
-// CPU側の正本は`crates/blitz_render/src/vulkan/lighting_query/`であり、並びの一致を単体テストが見る。
+// CPU側の正本は`crates/blitz_render/src/vulkan/照明問い合わせ資源/`であり、並びの一致を単体テストが見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 __exported import lighting_query_records;

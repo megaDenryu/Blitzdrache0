@@ -1,5 +1,5 @@
 // 自動露出のヒストグラムの目盛。範囲の下端・ビンの幅・本数と、ビンが代表する対数輝度を持つ。
-// 注意: 数式と定数の正本は`crates/blitz_engine/src/auto_exposure/histogram_scale.rs`にあり、ここはその写しである。
+// 注意: 数式と定数の正本は`crates/blitz_engine/src/自動露出/histogram_scale.rs`にあり、ここはその写しである。
 // 値の一致は`cargo xtask conform`の定数一致検査が見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

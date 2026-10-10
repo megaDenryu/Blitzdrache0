@@ -1,10 +1,10 @@
 // 遠方環境から焼いた派生表現を標準PBRが消費する式。拡散照度と鏡面畳込みと反射率積分表の3つの値から、
 // 表面が返す間接光の色を決める。画像の参照方法はこのモジュールが知らず、値だけを受け取る。
-// 注意: この式は`crates/blitz_render/src/distant_environment/consume/`の写しである。正本はRust側にある。
+// 注意: この式は`crates/blitz_render/src/遠方環境/consume/`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 // 誘電体(金属でない材質)の垂直入射の反射率。
-// 正本は`crates/blitz_render/src/distant_environment/consume/fresnel.rs`にある。
+// 正本は`crates/blitz_render/src/遠方環境/consume/fresnel.rs`にある。
 static const float dielectricBaseReflectance = 0.04;
 
 // 垂直入射の反射率。金属は自分の色で反射し、誘電体は色を持たない一定の割合で反射する。

@@ -37,10 +37,10 @@ export class 置いた建物のパネル extends LV2HtmlComponentBase implements
     }
 
     // 3つの操作はどれも選んでいる建物にだけ効くため、選択の有無で一緒に押せるかが決まる。
-    public 選択建物有効状態を設定する(選択あり: boolean): void {
-        this._平坦化ボタン.有効状態を設定する(選択あり)
-        this._接地ボタン.有効状態を設定する(選択あり)
-        this._削除ボタン.有効状態を設定する(選択あり)
+    public set選択建物有効状態(選択あり: boolean): void {
+        this._平坦化ボタン.set有効状態(選択あり)
+        this._接地ボタン.set有効状態(選択あり)
+        this._削除ボタン.set有効状態(選択あり)
     }
 
     public override delete(): void {

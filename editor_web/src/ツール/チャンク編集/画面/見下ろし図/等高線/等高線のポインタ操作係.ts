@@ -3,7 +3,7 @@ import type { ワールドXZ, 見下ろし図の視点 } from '../見下ろし�
 import type { 見下ろし図の編集状態 } from '../見下ろし図の編集状態.ts'
 import { 当たりの半径画素 } from '../重ね描きの配色.ts'
 import { 描いている途中の等高線 } from './描いている途中の等高線.ts'
-import { 始点で閉じるか, 辺の当たりを探す, 頂点の当たりを探す } from './等高線の当たり判定.ts'
+import { 始点で閉じるか, find辺の当たり, find頂点の当たり } from './等高線の当たり判定.ts'
 import { 頂点のドラッグ } from './頂点のドラッグ.ts'
 import { 辺のドラッグ } from './辺のドラッグ.ts'
 import type { 等高線の重ね描きの入力 } from './等高線の重ね描き.ts'
@@ -33,7 +33,7 @@ export class 等高線のポインタ操作係 {
     ) {}
 
     // ダブルクリックの2回目の押下は、1回目が置いた頂点の上で起きる。頂点を足さずにそこで線を終える。
-    public 押された(位置: ワールドXZ, 原初事象: PointerEvent): void {
+    public onポインタ押下(位置: ワールドXZ, 原初事象: PointerEvent): void {
         const 半径 = this._当たりの半径メートル()
         if (半径 === null) return
         if (原初事象.detail >= 2) {
@@ -47,7 +47,7 @@ export class 等高線のポインタ操作係 {
             return
         }
         const 一覧 = this._相手.等高線一覧を読む()
-        const 頂点 = 頂点の当たりを探す(一覧, 位置, 半径)
+        const 頂点 = find頂点の当たり(一覧, 位置, 半径)
         if (頂点 !== null) {
             const 線 = 一覧[頂点.線の添字]
             if (線 !== undefined) this._ドラッグ.始める(頂点, 線)
@@ -55,7 +55,7 @@ export class 等高線のポインタ操作係 {
             this._相手.再描画する()
             return
         }
-        const 辺 = 辺の当たりを探す(一覧, 位置, 半径)
+        const 辺 = find辺の当たり(一覧, 位置, 半径)
         if (辺 !== null) {
             const 線 = 一覧[辺.線の添字]
             const 視点 = this._相手.視点を読む()
@@ -68,12 +68,12 @@ export class 等高線のポインタ操作係 {
         this._相手.再描画する()
     }
 
-    public 動かされた(位置: ワールドXZ, 押下中: boolean): void {
+    public onポインタ移動(位置: ワールドXZ, 押下中: boolean): void {
         if (!押下中) return
         if (this._ドラッグ.動かす(位置) || this._辺ドラッグ.動かす(位置)) this._相手.再描画する()
     }
 
-    public 離された(): void {
+    public onポインタ解放(): void {
         const 頂点の結果 = this._ドラッグ.終える()
         if (頂点の結果 !== null) {
             if (頂点の結果.動いた) this._相手.等高線を変更する(頂点の結果.線の添字, 頂点の結果.線)
@@ -96,7 +96,7 @@ export class 等高線のポインタ操作係 {
     // ドラッグ中の線はまだ下書きに無いため、下書きの一覧のその線だけを動かしている写しへ置き換えて描く。
     public 重ね描きの入力を作る(): 等高線の重ね描きの入力 {
         return {
-            等高線一覧: this._辺ドラッグ.写しで置き換える(this._ドラッグ.写しで置き換える(this._相手.等高線一覧を読む())),
+            等高線一覧: this._辺ドラッグ.with写し(this._ドラッグ.with写し(this._相手.等高線一覧を読む())),
             選択中の添字: this._状態.選択中の等高線の添字,
             描いている途中の頂点列: this.途中の線.頂点列,
         }

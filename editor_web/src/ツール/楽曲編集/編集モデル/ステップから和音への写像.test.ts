@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { type 和音 } from '../../../生成/編集資源契約.ts'
-import { 小節数からステップ数を求める } from './パターンの長さ.ts'
-import { あるステップの和音を取得する, 進行の帯の区切り一覧を計算する } from './音楽理論.ts'
+import { calc小節数からステップ数 } from './パターンの長さ.ts'
+import { あるステップの和音を取得する, calc進行の帯の区切り一覧 } from './音楽理論.ts'
 
 // 和音1つが10ステップ続き、3つで30ステップを1周する進行。1周が小節の区切りと揃わないため、
 // 1小節のパターンでは2つ目の和音の途中で打ち切られ、3小節のパターンでは1周した後に先頭へ戻り、2つ目の和音の途中で打ち切られる。
@@ -19,7 +19,7 @@ function 各ステップの根音を並べる(ステップ数: number): readonly
 
 // 進行の帯の区切りを1ステップずつに展開し、帯が示す根音を先頭から順に並べる。
 function 進行の帯が示す根音を並べる(ステップ数: number): readonly number[] {
-    return 進行の帯の区切り一覧を計算する(小節と揃わない進行, ステップ数).flatMap((区切り) =>
+    return calc進行の帯の区切り一覧(小節と揃わない進行, ステップ数).flatMap((区切り) =>
         Array.from({ length: 区切り.ステップ幅 }, () => 区切り.和音.根音),
     )
 }
@@ -41,24 +41,24 @@ describe('ステップから和音への写像', () => {
     })
 
     it('1小節のパターンでは、進行が1周に届かず2つ目の和音の途中で打ち切られること', () => {
-        const ステップ数 = 小節数からステップ数を求める(1)
+        const ステップ数 = calc小節数からステップ数(1)
         const 期待 = [...Array<number>(10).fill(0), ...Array<number>(6).fill(9)]
         assert.deepEqual(各ステップの根音を並べる(ステップ数), 期待)
         assert.deepEqual(進行の帯が示す根音を並べる(ステップ数), 期待)
-        const 区切り一覧 = 進行の帯の区切り一覧を計算する(小節と揃わない進行, ステップ数)
+        const 区切り一覧 = calc進行の帯の区切り一覧(小節と揃わない進行, ステップ数)
         assert.deepEqual(区切り一覧.map((区切り) => 区切り.ステップ幅), [10, 6])
         assert.deepEqual(区切り一覧.map((区切り) => 区切り.周回後か), [false, false])
     })
 
     it('3小節のパターンでは、進行が1周した後に先頭へ戻り、2つ目の和音の途中で打ち切られること', () => {
-        const ステップ数 = 小節数からステップ数を求める(3)
+        const ステップ数 = calc小節数からステップ数(3)
         const 期待 = [
             ...[0, 9, 5, 0].flatMap((根音) => Array<number>(10).fill(根音)),
             ...Array<number>(8).fill(9),
         ]
         assert.deepEqual(各ステップの根音を並べる(ステップ数), 期待)
         assert.deepEqual(進行の帯が示す根音を並べる(ステップ数), 期待)
-        const 区切り一覧 = 進行の帯の区切り一覧を計算する(小節と揃わない進行, ステップ数)
+        const 区切り一覧 = calc進行の帯の区切り一覧(小節と揃わない進行, ステップ数)
         assert.deepEqual(区切り一覧.map((区切り) => 区切り.ステップ幅), [10, 10, 10, 10, 8])
         assert.deepEqual(区切り一覧.map((区切り) => 区切り.周回後か), [false, false, false, true, true])
     })

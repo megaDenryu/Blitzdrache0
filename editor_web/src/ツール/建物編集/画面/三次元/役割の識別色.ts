@@ -13,6 +13,6 @@ const 役割ごとの色: Record<立体の役割, number> = {
     入口の印: 0xf97316,
 }
 
-export function 役割の識別色を引く(役割: 立体の役割): number {
+export function find役割の識別色(役割: 立体の役割): number {
     return 役割ごとの色[役割]
 }

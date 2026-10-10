@@ -1,5 +1,5 @@
 // 画素の位置と深度からビュー空間の量を復元する規約。透視投影の4つの量と画素内ずらしだけを持ち、逆行列を持たない。
-// 注意: この式は`crates/blitz_render/src/local_visibility/projection.rs`と`view_position.rs`の写しである。正本はRust側にある。
+// 注意: この式は`crates/blitz_render/src/局所可視性補正/projection.rs`と`view_position.rs`の写しである。正本はRust側にある。
 // 注意: 正本は正規化装置座標と画素位置の組み立てを倍精度で行い、最後に単精度へ狭める。シェーダーは単精度だけで
 // 組むため、最下位のビットが正本と食い違いうる。検収が全画素のバイト一致でなく符号値1段の許容で突き合わせるのは
 // この差のためである(`参照: _doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」)。
@@ -58,7 +58,7 @@ float localVisibilityPixelCoverage(LocalVisibilityProjection projection, uint2 e
 }
 
 // 実数の位置以下で最大の添字。非数と負は0へ、上限より大きい位置は上限へ張り付ける。
-// 正本の`crates/blitz_render/src/numeric/floor_index.rs`が二分探索なのは、Rustに安全な浮動小数から整数への
+// 正本の`crates/blitz_render/src/numeric/床の添字.rs`が二分探索なのは、Rustに安全な浮動小数から整数への
 // 変換が無いためである。シェーダーには床関数と整数への変換があるため、同じ規則を直に書く。
 uint localVisibilityFloorIndex(float realPosition, uint maxIndex)
 {

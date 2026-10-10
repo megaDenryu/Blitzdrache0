@@ -18,16 +18,22 @@ describe('楽曲編集キーボード配線', () => {
             },
         } as unknown as Parameters<typeof 楽曲編集キーボード入力を配線する>[1]
 
-        let keydownHandler: ((e: KeyboardEvent) => void) | null = null
+        // 登録された処理を変数でなく入れ物のプロパティに持つのは、型の絞り込みが閉包からの代入を追えず null のままと推論するためである。
+        const 登録: { 処理: ((e: KeyboardEvent) => void) | null } = { 処理: null }
+        const キーを送る = (事象: KeyboardEvent): void => {
+            const 処理 = 登録.処理
+            assert.ok(処理 !== null, 'リスナーが登録されていること')
+            処理(事象)
+        }
         const originalWindow = globalThis.window
         const originalDocument = globalThis.document
 
         const mockWindow = {
             addEventListener: (_type: string, listener: (e: KeyboardEvent) => void) => {
-                keydownHandler = listener
+                登録.処理 = listener
             },
             removeEventListener: () => {
-                keydownHandler = null
+                登録.処理 = null
             },
         }
         const mockDocument = { activeElement: null } as unknown as Document
@@ -36,11 +42,11 @@ describe('楽曲編集キーボード配線', () => {
         globalThis.document = mockDocument
 
         const 解除 = 楽曲編集キーボード入力を配線する(UI状態, 操作, () => { 同期回数++ }, 演奏)
-        assert.ok(keydownHandler !== null, 'リスナーが登録されること')
+        assert.ok(登録.処理 !== null, 'リスナーが登録されること')
 
         // Ctrl+Z を送る
         let prevented = false
-        keydownHandler({
+        キーを送る({
             ctrlKey: true,
             metaKey: false,
             key: 'z',
@@ -52,7 +58,7 @@ describe('楽曲編集キーボード配線', () => {
 
         // Alt を送る
         assert.strictEqual(UI状態.進行の外モードか, false)
-        keydownHandler({
+        キーを送る({
             ctrlKey: false,
             metaKey: false,
             key: 'Alt',
@@ -65,7 +71,7 @@ describe('楽曲編集キーボード配線', () => {
 
         // 入力欄にフォーカスがあるときは無視されること
         globalThis.document = { activeElement: { tagName: 'INPUT' } } as unknown as Document
-        keydownHandler({
+        キーを送る({
             ctrlKey: true,
             metaKey: false,
             key: 'z',
@@ -73,7 +79,7 @@ describe('楽曲編集キーボード配線', () => {
         } as unknown as KeyboardEvent)
         assert.strictEqual(取り消し回数, 1, '入力欄フォーカス中は取り消しが走らないこと')
 
-        keydownHandler({
+        キーを送る({
             ctrlKey: false,
             metaKey: false,
             key: 'Alt',
@@ -84,7 +90,7 @@ describe('楽曲編集キーボード配線', () => {
 
         // 鍵盤の空白は再生と停止を切り替える。押せる部品の上では「押す」の意味になるため切り替えない。
         const 空白を送る = (届いた先: unknown): void => {
-            keydownHandler({
+            キーを送る({
                 code: 'Space', key: ' ', ctrlKey: false, metaKey: false,
                 target: 届いた先, preventDefault: () => {},
             } as unknown as KeyboardEvent)
@@ -99,7 +105,7 @@ describe('楽曲編集キーボード配線', () => {
         assert.strictEqual(再生切り替え回数, 1, '入力欄フォーカス中の空白では切り替わらないこと')
 
         解除()
-        assert.strictEqual(keydownHandler, null, 'リスナーが解除されること')
+        assert.strictEqual(登録.処理, null, 'リスナーが解除されること')
 
         globalThis.window = originalWindow
         globalThis.document = originalDocument

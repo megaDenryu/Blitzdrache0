@@ -1,6 +1,6 @@
 //! 深度プリパスの固定機能ステートとVkPipelineの生成。色を持たず、画素段も持たない。
 //!
-//! 注意: ここの固定機能は色パス(`graphics_pipeline`)と1つ残らず同じでなければならない。頂点入力の宣言・トポロジ・
+//! 注意: ここの固定機能は色パス(`グラフィックスパイプライン`)と1つ残らず同じでなければならない。頂点入力の宣言・トポロジ・
 //! ビューポートとシザーの動的宣言・ラスタライズ(塗り方・カリング・線幅・深度バイアス無し・深度クランプ無し)・標本数の
 //! どれか1つでも食い違うと、同じ頂点段でも三角形の走査が変わりうる。色パスの深度比較を等値にできる根拠がこの一致である
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」)。
@@ -10,21 +10,21 @@
 
 use ash::vk;
 
-use super::super::graphics_pipeline::{finish, vertex_input, 頂点属性選択};
-use crate::error::レンダラーエラー;
+use super::super::グラフィックスパイプライン::{finish, 頂点入力, 頂点属性選択};
+use crate::error::レンダラーError;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 
-pub(super) fn 深度プリパスの固定機能を組み立てる(
+pub(super) fn try_深度プリパスの固定機能を組み立てる(
     device: &ash::Device,
     深度形式: vk::Format,
     標本数: vk::SampleCountFlags,
     layout: vk::PipelineLayout,
     頂点モジュール: vk::ShaderModule,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let ステージ一覧 = [vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名)];
 
-    let (バインド記述, 属性記述一覧) = vertex_input::選択して記述する(頂点属性選択::全属性);
+    let (バインド記述, 属性記述一覧) = 頂点入力::選択して記述する(頂点属性選択::全属性);
     let バインド記述一覧 = [バインド記述];
     let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default().vertex_binding_descriptions(&バインド記述一覧).vertex_attribute_descriptions(&属性記述一覧);
     let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);
@@ -52,5 +52,5 @@ pub(super) fn 深度プリパスの固定機能を組み立てる(
 
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-    finish::パイプラインを取り出す(生成結果)
+    finish::try_パイプラインを取り出す(生成結果)
 }

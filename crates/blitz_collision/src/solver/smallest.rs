@@ -14,13 +14,15 @@ pub(crate) struct 最も小さい量の候補だけを覚える器<値> {
     現在の量: f64,
 }
 
-impl<値> 最も小さい量の候補だけを覚える器<値> {
-    pub(crate) fn まだ何も無い状態から始める() -> Self {
+impl<値> Default for 最も小さい量の候補だけを覚える器<値> {
+    fn default() -> Self {
         Self {
             現在の最小: None, 現在の量: f64::INFINITY
         }
     }
+}
 
+impl<値> 最も小さい量の候補だけを覚える器<値> {
     pub(crate) fn 候補を1つ数える(&mut self, 量: f64, 値: 値) {
         if self.現在の最小.is_none() || 量 < self.現在の量 {
             self.現在の最小 = Some(値);

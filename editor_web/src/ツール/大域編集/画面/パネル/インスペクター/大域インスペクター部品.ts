@@ -12,7 +12,7 @@ export class 大域インスペクター部品 {
         public readonly 永続化: 大域永続化パネル,
     ) {}
 
-    public static 作る(): 大域インスペクター部品 {
+    public static create(): 大域インスペクター部品 {
         return new 大域インスペクター部品(
             new 広域道路パネル(12.0, 120),
             new スライス仕様パネル(),

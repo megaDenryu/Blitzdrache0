@@ -1,0 +1,39 @@
+//! km級の固定経路を表す起動設定。水平面の始点と終点、および1フレームの移動量を持つ。
+
+use blitz_engine::固定経路;
+use blitz_math::{大域メートル, 大域ワールド位置};
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct 固定経路起動設定 {
+    pub(crate) 始点東メートル: f64,
+    pub(crate) 始点南メートル: f64,
+    pub(crate) 終点東メートル: f64,
+    pub(crate) 終点南メートル: f64,
+    pub(crate) 一フレーム移動量メートル: f64,
+}
+
+impl Default for 固定経路起動設定 {
+    fn default() -> Self {
+        Self {
+            始点東メートル: -150.0,
+            始点南メートル: 0.0,
+            終点東メートル: 250.0,
+            終点南メートル: 0.0,
+            一フレーム移動量メートル: 5.0,
+        }
+    }
+}
+
+impl 固定経路起動設定 {
+    pub(crate) fn try_into固定経路(self) -> Result<固定経路, blitz_engine::固定経路の生成Error> {
+        固定経路::try_new(
+            経路端点を組み立てる(self.始点東メートル, self.始点南メートル),
+            経路端点を組み立てる(self.終点東メートル, self.終点南メートル),
+            大域メートル::new(self.一フレーム移動量メートル),
+        )
+    }
+}
+
+fn 経路端点を組み立てる(東メートル: f64, 南メートル: f64) -> 大域ワールド位置 {
+    大域ワールド位置::new(大域メートル::new(東メートル), 大域メートル::new(0.0), 大域メートル::new(南メートル))
+}

@@ -15,10 +15,10 @@ export class 再生位置の反映 implements I再生位置の届け先 {
         private readonly _同期: 楽曲編集の表示の同期,
     ) {}
 
-    public 再生位置が変わった(位置: 再生位置 | null): void {
+    public on再生位置変更(位置: 再生位置 | null): void {
         if (this._鳴っているパターンへ移すべきか(位置)) {
             this._状態.選択中パターンの名乗り = 位置 === null ? null : 位置.パターンの名乗り
-            this._UI状態.選択中のカード = this._画面.タイムライン.再生中のカード位置を求める(位置, this._演奏.演奏の範囲)
+            this._UI状態.選択中のカード = this._画面.タイムライン.calc再生中のカード位置(位置, this._演奏.演奏の範囲)
             this._同期.再構築する()
         }
         this._画面.再生位置を示す(位置, this._演奏.再生中か, this._演奏.演奏の範囲)

@@ -7,7 +7,7 @@ export type セル =
     | { readonly 種類: '音の継続', readonly 進行に従うか: boolean }
 
 // 判別共用体のセルを契約の数値へ変換する。
-export function セルを数値へ変換する(セル: セル): number {
+export function to数値(セル: セル): number {
     switch (セル.種類) {
         case '打点なし':
             return 0
@@ -19,7 +19,7 @@ export function セルを数値へ変換する(セル: セル): number {
 }
 
 // 契約の数値を判別共用体のセルへ変換する。範囲外の値は明示の失敗にする。
-export function 数値からセルへ変換する(値: number): セル {
+export function from数値(値: number): セル {
     switch (値) {
         case 0:
             return { 種類: '打点なし' }

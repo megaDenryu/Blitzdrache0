@@ -16,27 +16,27 @@ export class 大域編集筆致ハンドラ {
         private readonly _同期: 大域編集同期サービス,
     ) {}
 
-    public 押し時(ボタン: number): void {
+    public on押し(ボタン: number): void {
         if (ボタン === 0 && this._状態.モード === '大域造成') {
             this._筆致通過点列 = []
             this._直前高さ退避 = new Float32Array(this._モデル.大域高さ場.格子データ)
         }
     }
 
-    public 移動時(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
+    public on移動(交差点: 位置3次元, 左ボタン押下: boolean, shift押下: boolean): void {
         const ビュー = this._部品.三次元ビュー
         if (this._状態.モード === '大域造成') {
             ビュー.ブラシリング
                 .地点へ配置する(交差点.x, 交差点.y, 交差点.z)
-                .半径を設定する(this._状態.造成半径)
-                .可視性を設定する(true)
+                .set半径(this._状態.造成半径)
+                .set可視性(true)
         } else {
-            ビュー.ブラシリング.可視性を設定する(false)
+            ビュー.ブラシリング.set可視性(false)
         }
 
         if (左ボタン押下 && this._状態.モード === '大域造成') {
             this._筆致通過点列.push({ x: 交差点.x, y: 交差点.y, z: 交差点.z })
-            this._モデル.大域高さ場.造成筆致を適用する({
+            this._モデル.大域高さ場.apply造成筆致({
                 種別: this._状態.造成筆致種別,
                 通過点列: [{ x: 交差点.x, y: 交差点.y, z: 交差点.z }],
                 半径メートル: this._状態.造成半径,
@@ -47,7 +47,7 @@ export class 大域編集筆致ハンドラ {
         }
     }
 
-    public 離し時(ボタン: number): void {
+    public on離し(ボタン: number): void {
         if (ボタン === 0 && this._状態.モード === '大域造成') {
             if (this._直前高さ退避 !== null && this._筆致通過点列.length > 0) {
                 this._状態.取り消し断片を積む({

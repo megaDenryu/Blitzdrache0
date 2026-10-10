@@ -4,11 +4,12 @@
 //! 作り直し(寸法の違う登録)と削除で外したテクスチャは、`device_wait_idle`で待たずに破棄待ちへ預け、進行中のフレームが使い終えてから捨てる。
 //! 外したテクスチャへの待っている書き換えは同時に捨てる。作り直した画像は登録の素材の全体から始まり、削除した画像はもう描かれないためである。
 
+#[path = "registry/create.rs"]
 mod create;
-#[path = "registry/uiテクスチャの破棄待ちの定義.rs"]
-mod uiテクスチャの破棄待ちの定義;
-#[path = "registry/登録したuiテクスチャの定義.rs"]
-mod 登録したuiテクスチャの定義;
+#[path = "registry/uiテクスチャの破棄待ちdef.rs"]
+mod uiテクスチャの破棄待ちdef;
+#[path = "registry/登録したuiテクスチャdef.rs"]
+mod 登録したuiテクスチャdef;
 
 use std::collections::HashMap;
 
@@ -16,16 +17,16 @@ use ash::vk;
 
 use super::descriptor::UIテクスチャのディスクリプタ資源;
 use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
-use crate::error::{UIテクスチャの部分の書き換えエラー, レンダラーエラー};
-use crate::ui_texture_id::UIテクスチャID;
-use crate::ui_texture_material::UIテクスチャ素材;
-use crate::uiテクスチャの補間の定義::UIテクスチャの補間;
+use crate::error::{UIテクスチャの部分の書き換えError, レンダラーError};
+use crate::uiテクスチャの補間def::UIテクスチャの補間;
+use crate::uiテクスチャ素材::UIテクスチャ素材;
+use crate::uiテクスチャ識別子::UIテクスチャID;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use uiテクスチャの破棄待ちの定義::UIテクスチャの破棄待ち;
+use uiテクスチャの破棄待ちdef::UIテクスチャの破棄待ち;
 
-pub(crate) use 登録したuiテクスチャの定義::登録したUIテクスチャ;
+pub(crate) use 登録したuiテクスチャdef::登録したUIテクスチャ;
 
 pub(crate) struct UIテクスチャレジストリ {
     ディスクリプタ資源: UIテクスチャのディスクリプタ資源,
@@ -40,8 +41,8 @@ impl UIテクスチャレジストリ {
     }
 
     /// テクスチャを新規登録、または既存IDを新しい内容で作り直す。描くときは補間に合うサンプラーで読む。作り直したときの古いテクスチャは破棄待ちへ預ける。
-    pub(crate) fn 反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーエラー> {
-        let 新しいテクスチャ = 登録したUIテクスチャ::素材から作る(転送係, &self.ディスクリプタ資源, 素材, 補間)?;
+    pub(crate) fn try_反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーError> {
+        let 新しいテクスチャ = 登録したUIテクスチャ::try_from素材(転送係, &self.ディスクリプタ資源, 素材, 補間)?;
         self.書き込み元.テクスチャの書き換えを捨てる(id);
         if let Some(古いテクスチャ) = self.表.insert(id, 新しいテクスチャ) {
             self.破棄待ち.預ける(古いテクスチャ);
@@ -50,14 +51,14 @@ impl UIテクスチャレジストリ {
     }
 
     /// 登録したテクスチャの一部を書き換える。積めたら次にUIを描くフレームで写し、書き込み元の容量を超えたらその場で写す。
-    pub(crate) fn 一部を書き換える(&mut self, 転送係: ステージング経由の転送係<'_>, 書き換え: 待っている部分の書き換え) -> Result<(), レンダラーエラー> {
+    pub(crate) fn try_set一部(&mut self, 転送係: ステージング経由の転送係<'_>, 書き換え: 待っている部分の書き換え) -> Result<(), レンダラーError> {
         let Some(登録) = self.表.get(&書き換え.テクスチャ()) else {
-            return Err(UIテクスチャの部分の書き換えエラー::登録の無いテクスチャへの書き換え(書き換え.テクスチャ()).into());
+            return Err(UIテクスチャの部分の書き換えError::登録の無いテクスチャへの書き換え(書き換え.テクスチャ()).into());
         };
-        書き換え.テクスチャの内側か確かめる(登録.寸法())?;
+        書き換え.try_テクスチャの内側か確かめる(登録.寸法())?;
         match self.書き込み元.受け取る(書き換え) {
             部分の書き換えを受けた結果::積んだ => Ok(()),
-            部分の書き換えを受けた結果::容量を超えるので即時に写す(一覧) => 部分の書き換え::書き換えの並びをその場で写す(転送係, &一覧, &self.表),
+            部分の書き換えを受けた結果::容量を超えるので即時に写す(一覧) => 部分の書き換え::try_書き換えの並びをその場で写す(転送係, &一覧, &self.表),
         }
     }
 
@@ -71,8 +72,8 @@ impl UIテクスチャレジストリ {
 
     /// 待っている部分の書き換えをこのスロットの書き込み元へ写し、そのフレームのUIの描画パスより前に積む転送を返す。
     /// 前提: このスロットの描画完了フェンスは待機済みである。返した転送は同じフレームで必ず積む。
-    pub(crate) fn 待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーエラー> {
-        self.書き込み元.スロットへ写す(device, スロット, &self.表)
+    pub(crate) fn try_待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーError> {
+        self.書き込み元.try_スロットへ写す(device, スロット, &self.表)
     }
 
     /// `id`に対応するディスクリプタセットを返す。未登録IDの解決は呼び出し側
@@ -86,8 +87,8 @@ impl UIテクスチャレジストリ {
     }
 
     /// 前提: 提示したフレーム1つにつきちょうど1回呼ぶ。
-    pub(crate) fn 破棄待ちを一フレーム進める(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.一フレーム進める(device, &self.ディスクリプタ資源);
+    pub(crate) fn update破棄待ち(&mut self, device: &GPUデバイス) {
+        self.破棄待ち.update(device, &self.ディスクリプタ資源);
     }
 
     pub(crate) fn 破棄待ちの件数(&self) -> usize {

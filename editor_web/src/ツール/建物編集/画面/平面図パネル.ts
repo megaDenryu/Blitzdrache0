@@ -20,7 +20,7 @@ export class 平面図パネル extends LV2HtmlComponentBase {
         配線: I升目の配線,
     ): void {
         this._componentRoot.clearChildren()
-        const 範囲 = 描く範囲を求める(モデル, 階)
+        const 範囲 = calc描く範囲(モデル, 階)
         this._componentRoot.setStyleCSS({
             gridTemplateColumns: `repeat(${範囲.横の最大 - 範囲.横の最小 + 1}, auto)`,
         })
@@ -40,10 +40,10 @@ export class 平面図パネル extends LV2HtmlComponentBase {
         return new 平面図の升目部品(
             {
                 座標,
-                宣言: モデル.宣言を引く(座標),
+                宣言: モデル.find宣言(座標),
                 根か: 升目の座標が同じか(モデル.根の升目, 座標),
                 選ばれているか: 選んでいる升目 !== undefined && 升目の座標が同じか(選んでいる升目, 座標),
-                升目を置けない理由: モデル.升目を置けない理由を調べる(座標),
+                升目を置けない理由: モデル.check升目の配置(座標),
                 隣に升目があるか: (側面) => モデル.升目があるか(隣の座標(座標, 側面)),
             },
             配線,
@@ -59,7 +59,7 @@ interface 描く範囲 {
 }
 
 // その階にある升目を全部含み、周りへ余白の列を足した範囲。升目が1つも無い階は原点の周りだけを描く。
-function 描く範囲を求める(モデル: 建物の格子の編集モデル, 階: number): 描く範囲 {
+function calc描く範囲(モデル: 建物の格子の編集モデル, 階: number): 描く範囲 {
     const その階の升目 = モデル.升目を昇順に並べる().filter((宣言) => 宣言.座標.階 === 階)
     if (その階の升目.length === 0) {
         return { 横の最小: -余白の列数, 横の最大: 余白の列数, 奥の最小: -余白の列数, 奥の最大: 余白の列数 }

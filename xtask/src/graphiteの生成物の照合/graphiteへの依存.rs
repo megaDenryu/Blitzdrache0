@@ -10,14 +10,14 @@ const 依存の名前: &str = "graphite";
 
 /// 本文のどこかで graphite へ依存しているか。
 pub(super) fn graphiteに依存するか(本文: &str) -> bool {
-    let mut 節 = 節の種類::依存の節でない;
+    let mut 節 = 節Kind::依存の節でない;
     for 行 in 本文.lines().map(str::trim) {
         if 行.is_empty() || 行.starts_with('#') {
             continue;
         }
         if 行.starts_with('[') {
-            節 = 節の種類::見出しから読む(行);
-            if 節 == 節の種類::Graphiteの依存の表 {
+            節 = 節Kind::見出しから読む(行);
+            if 節 == 節Kind::Graphiteの依存の表 {
                 return true;
             }
             continue;
@@ -27,9 +27,9 @@ pub(super) fn graphiteに依存するか(本文: &str) -> bool {
         };
         let 鍵 = 鍵.trim().trim_matches('"');
         let 依存する = match 節 {
-            節の種類::依存の節でない | 節の種類::Graphiteの依存の表 => false,
-            節の種類::依存の節 => 鍵.split('.').next() == Some(依存の名前) || パッケージ名としてgraphiteを名乗るか(値),
-            節の種類::別名の依存の表 => 鍵 == "package" && 値.trim().trim_matches('"') == 依存の名前,
+            節Kind::依存の節でない | 節Kind::Graphiteの依存の表 => false,
+            節Kind::依存の節 => 鍵.split('.').next() == Some(依存の名前) || パッケージ名としてgraphiteを名乗るか(値),
+            節Kind::別名の依存の表 => 鍵 == "package" && 値.trim().trim_matches('"') == 依存の名前,
         };
         if 依存する {
             return true;
@@ -40,14 +40,14 @@ pub(super) fn graphiteに依存するか(本文: &str) -> bool {
 
 /// いま読んでいる行が、どの節の中に在るか。
 #[derive(Debug, PartialEq, Eq)]
-enum 節の種類 {
+enum 節Kind {
     依存の節でない,
     依存の節,
     Graphiteの依存の表,
     別名の依存の表,
 }
 
-impl 節の種類 {
+impl 節Kind {
     fn 見出しから読む(見出し: &str) -> Self {
         let 中身 = 見出し.trim_start_matches('[').trim_end_matches(']').trim();
         let 節の名前一覧: Vec<&str> = 中身.split('.').map(|名前| 名前.trim().trim_matches('"')).collect();

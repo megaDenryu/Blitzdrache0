@@ -5,7 +5,7 @@ import { 合計255へ正規化する } from './地表材質正規化.ts'
 // 格子間隔を保持した上で自身のメソッド(材質筆致を適用する)から呼ぶモジュール私有ヘルパーであり、
 // 地表材質以外から呼んではならない。単独では公開しない(編集モデル/index.tsのバレルへは載せない)。
 
-function 層を添字に変換する(層: 地表材質層): number {
+function to層の添字(層: 地表材質層): number {
     switch (層) {
         case '草': return 0
         case '泥': return 1
@@ -23,7 +23,7 @@ export function 材質の筆致を塗る処理(
     格子間隔: number,
     筆致: 材質の筆致,
 ): void {
-    const 層添字 = 層を添字に変換する(筆致.層)
+    const 層添字 = to層の添字(筆致.層)
     for (const 通過点 of 筆致.通過点列) {
         for (let gz = 0; gz < 解像度; gz++) {
             for (let gx = 0; gx < 解像度; gx++) {

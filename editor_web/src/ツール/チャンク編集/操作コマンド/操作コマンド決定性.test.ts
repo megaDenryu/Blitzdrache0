@@ -1,7 +1,7 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import { ワールド編集状態, 空の見下ろし図の下書き } from "../編集モデル/index.ts"
-import { 編集コマンドを適用する } from "./index.ts"
+import { apply編集コマンド } from "./index.ts"
 import type { 編集コマンド, 大域世界構造, チャンク構造 } from "../../../生成/編集資源契約.ts"
 
 function 初期状態を作成する(): ワールド編集状態 {
@@ -46,11 +46,11 @@ describe("操作コマンド層の決定性", () => {
 
         const 状態1 = 初期状態を作成する()
         状態1.選択中チャンク座標 = { x: 0, z: 0 }
-        for (const cmd of コマンド列) 編集コマンドを適用する(状態1, cmd)
+        for (const cmd of コマンド列) apply編集コマンド(状態1, cmd)
 
         const 状態2 = 初期状態を作成する()
         状態2.選択中チャンク座標 = { x: 0, z: 0 }
-        for (const cmd of コマンド列) 編集コマンドを適用する(状態2, cmd)
+        for (const cmd of コマンド列) apply編集コマンド(状態2, cmd)
 
         const チャンク1 = 状態1.チャンクを取得する({ x: 0, z: 0 })
         const チャンク2 = 状態2.チャンクを取得する({ x: 0, z: 0 })

@@ -30,41 +30,52 @@
 //! 3456かけるBの6乗・5184かけるBの6乗以下であるから、判別式は23887872かけるBの12乗以下である。
 //! B = 2の24乗ではBの12乗が2の288乗すなわちおよそ5.0かける10の86乗であるから、判別式の上界はおよそ
 //! 1.2かける10の94乗であり、倍精度の最大値1.8かける10の308乗を大きく下回る。
-//! 数え方の元は `crates/blitz_collision/src/height_field/length_limit.rs` にある。
+//! 数え方の元は `crates/blitz_collision/src/高さ場/長さの上限.rs` にある。
 //!
 //! 桁落ち。半径は下限2のマイナス24乗メートルも守るため、半径の和の二乗は2のマイナス46乗以上であり、接触の
 //! 隔たりが達すべき目標値が非正規化数へ落ちて0へ潰れることがない。下限が無いと、10のマイナス200乗メートル級の
 //! 半径では目標値も隔たりの二乗も同時に0へ落ち、離れている対が掃引の始まりから触れているものとして返る。
 //! 隔たりの二乗の側だけが0へ潰れる入力は残るが、それが起こるのは真の隔たりが半径の和の10の140乗分の1を
 //! 下回るときであるから、触れていると判ずるその答えが正しい。下限とその算術は
-//! `crates/blitz_collision/src/shape/capsule_radius_lower_limit.rs` にある。
+//! `crates/blitz_collision/src/shape/カプセルの半径の下限.rs` にある。
 //!
 //! 押し戻す向きは、軸の上の最近接点から掃引する軸へ向かう変位を長さ1へ正して作る。正す工程が成分の尺度を
 //! 最も大きい絶対値で揃えてから長さを求めるため、10のマイナス200乗メートル級の隔たりでも向きが定まる
-//! (`crates/blitz_collision/src/shape/local_displacement_direction.rs`)。向きが定まらないのは3つの成分が
+//! (`crates/blitz_collision/src/shape/局所の変位の方向.rs`)。向きが定まらないのは3つの成分が
 //! すべて0のとき、すなわち2つの軸がちょうど交わるときだけである。
 
 mod error;
 mod feature;
-mod sweep_candidate;
-mod sweep_contact;
 mod sweep_dispatch;
 #[cfg(test)]
-mod sweep_fixture;
-mod sweep_geometry;
-mod sweep_place;
-mod sweep_query;
-mod sweep_solve_axis_end;
-mod sweep_solve_axis_interior;
-mod sweep_solver;
-#[cfg(test)]
-mod sweep_start_tests;
-#[cfg(test)]
-mod sweep_tests;
-#[cfg(test)]
 mod sweep_tiny_scale_tests;
+#[path = "capsule/カプセルが静止したカプセルに最初に触れる点def.rs"]
+mod カプセルが静止したカプセルに最初に触れる点def;
+#[path = "capsule/カプセルどうしの接触の求解def.rs"]
+mod カプセルどうしの接触の求解def;
+#[cfg(test)]
+#[path = "capsule/掃引tests.rs"]
+mod 掃引tests;
+#[cfg(test)]
+#[path = "capsule/掃引test準備.rs"]
+mod 掃引test準備;
+#[cfg(test)]
+#[path = "capsule/掃引の始まりtests.rs"]
+mod 掃引の始まりtests;
+#[path = "capsule/掃引の幾何.rs"]
+mod 掃引の幾何;
+#[path = "capsule/軸の内側の求解.rs"]
+mod 軸の内側の求解;
+#[path = "capsule/軸の端の求解.rs"]
+mod 軸の端の求解;
+#[path = "capsule/静止したカプセルで触れた場所def.rs"]
+mod 静止したカプセルで触れた場所def;
+#[path = "capsule/静止したカプセルとの接触の特徴の候補def.rs"]
+mod 静止したカプセルとの接触の特徴の候補def;
+#[path = "capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs"]
+mod 静止したカプセルへのカプセルの掃引の問い合わせdef;
 
-pub use error::カプセルの問い合わせエラー;
+pub use error::カプセルの問い合わせError;
 pub use feature::静止したカプセルで触れた特徴;
-pub use sweep_contact::{カプセルが静止したカプセルに最初に触れる点, 掃引したカプセルの静止したカプセルへの接触};
-pub use sweep_query::静止したカプセルへのカプセルの掃引の問い合わせ;
+pub use カプセルが静止したカプセルに最初に触れる点def::{カプセルが静止したカプセルに最初に触れる点, 掃引したカプセルの静止したカプセルへの接触};
+pub use 静止したカプセルへのカプセルの掃引の問い合わせdef::静止したカプセルへのカプセルの掃引の問い合わせ;

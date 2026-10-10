@@ -5,11 +5,11 @@
 //! 写しの定数を持つと2つ目の所有者になるためである。進めた時間は実時間でなく、その描画で進めた刻み数に基本刻みを掛けた値である。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断10」「判断12」
 
-use blitz_design::{MParameter, M不変データ};
+use blitz_design::{MParameter, M不変Data};
 use blitz_math::{メートル, 大域ワールド位置, 秒};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 遮蔽の判定の入力 {
+pub struct 遮蔽の判定Parameter {
     注視点: 大域ワールド位置,   // 混ぜた足元の位置に目の高さを足した点
     理想視点: 大域ワールド位置, // ヨー・ピッチ・理想距離が決める、遮蔽を考えない視点
     理想距離: メートル,         // 注視点から理想視点までの距離
@@ -17,11 +17,11 @@ pub struct 遮蔽の判定の入力 {
     進めた時間: 秒,             // その描画で進めた刻み数に基本刻みを掛けた時間
 }
 
-impl M不変データ for 遮蔽の判定の入力 {}
-impl MParameter for 遮蔽の判定の入力 {}
+impl M不変Data for 遮蔽の判定Parameter {}
+impl MParameter for 遮蔽の判定Parameter {}
 
-impl 遮蔽の判定の入力 {
-    pub fn 生成する(注視点: 大域ワールド位置, 理想視点: 大域ワールド位置, 理想距離: メートル, 表示距離の下限: メートル, 進めた時間: 秒) -> Self {
+impl 遮蔽の判定Parameter {
+    pub fn new(注視点: 大域ワールド位置, 理想視点: 大域ワールド位置, 理想距離: メートル, 表示距離の下限: メートル, 進めた時間: 秒) -> Self {
         Self {
             注視点,
             理想視点,

@@ -70,11 +70,11 @@ export class チャンク編集ツール extends LV2HtmlComponentBase {
         return this.画面.部品.棚
     }
 
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.画面.部品.三次元ビュー.描画ループ.開始する()
     }
 
-    public 背面になった(): void {
+    public on背面になった(): void {
         this.画面.部品.三次元ビュー.描画ループ.停止する()
     }
 
@@ -85,8 +85,8 @@ export class チャンク編集ツール extends LV2HtmlComponentBase {
     }
 
     public テーマを適用する(テーマ: 三次元の色トークン & { readonly 三次元背景色: number }): void {
-        this.画面.背景色を設定する(テーマ.三次元背景色)
-        this.画面.三次元の配色を設定する(色トークンから三次元の配色を作る(テーマ))
+        this.画面.set背景色(テーマ.三次元背景色)
+        this.画面.set三次元の配色(色トークンから三次元の配色を作る(テーマ))
     }
 
     public override delete(): void {

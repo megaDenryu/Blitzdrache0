@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::検収エラー;
+use super::検収Error;
 
-impl fmt::Display for 検収エラー {
+impl fmt::Display for 検収Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::出力ディレクトリを作れなかった { パス, 誤り } => {

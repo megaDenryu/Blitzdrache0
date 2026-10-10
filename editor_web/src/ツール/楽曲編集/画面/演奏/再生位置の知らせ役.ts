@@ -26,10 +26,10 @@ export class 再生位置の知らせ役 implements I画面の1コマごとに�
 
     public いまの位置を届ける(): void {
         if (!this.on再生位置が変わった.配線済みか) return
-        this.on再生位置が変わった.先.再生位置が変わった(this._位置を答える相手.現在の再生位置())
+        this.on再生位置が変わった.先.on再生位置変更(this._位置を答える相手.現在の再生位置())
     }
 
-    public 画面が1コマ進んだ(): void {
+    public on画面の1コマ進行(): void {
         this.いまの位置を届ける()
     }
 }

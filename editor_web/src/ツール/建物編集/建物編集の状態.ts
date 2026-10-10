@@ -10,7 +10,7 @@ export class 建物編集の状態 {
     private _選んだ升目への筆: 升目への筆 = '升目を置く'
     private _選んだ面への筆: 面への筆 = '平壁'
     private _選んだ階 = 0
-    private _選んだ煙突の段数: 煙突の段数 = 煙突の段数.既定を作る()
+    private _選んだ煙突の段数: 煙突の段数 = 煙突の段数.default()
     private _選んでいる升目: 升目の座標 | undefined = undefined
     private _識別色を重ねるか = false
 

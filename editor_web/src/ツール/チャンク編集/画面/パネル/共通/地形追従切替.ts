@@ -17,7 +17,7 @@ export class 地形追従切替 extends DivC {
             span({ text: 'カメラを地形に沿わせる' }).setTooltip(説明文)])
     }
 
-    public 切替時(コールバック: (有効: boolean) => void): this {
+    public on切替(コールバック: (有効: boolean) => void): this {
         this._チェック.onCheckChange(コールバック)
         return this
     }

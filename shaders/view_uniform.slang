@@ -2,7 +2,7 @@
 // 読む側は自分で構造体を書かずにこのモジュールを取り込む。
 // 直接照明の値はここに無い。方向光と局所光は照明問い合わせのセットのレコード列が持つ
 // (参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「分離の形」)。
-// CPU側の正本は`crates/blitz_render/src/vulkan/uniform/view_bytes.rs`であり、並びの一致を単体テストが見る。
+// CPU側の正本は`crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs`であり、並びの一致を単体テストが見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 struct ViewUniform

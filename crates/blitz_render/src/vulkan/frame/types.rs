@@ -1,13 +1,13 @@
 //! 1フレームの描画で受け渡す型: 描画方式・ジオメトリ入力・粒子描画入力・スキニング描画入力。
-//! 影・布・UI・ポスト処理は対応するサブシステムの入力だけを持つため`shadow_types`・`cloth_types`・`ui_types`・`post_types`が別に持つ。
+//! 影・布・UI・ポスト処理は対応するサブシステムの入力だけを持つため`影の型`・`布描画の型`・`uiの型`・`後処理の型`が別に持つ。
 
 use ash::vk;
 
-use crate::vulkan::material_table::大域材質ID;
-use crate::vulkan::pipeline_ledger::パイプラインキー;
 use crate::vulkan::readback::{読み戻しの書き込み先, 読み戻し対象};
-use crate::vulkan::relative_anchor::カメラ相対の基準原点;
-use crate::vulkan::scene_draw_constants::シーン描画定数;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::vulkan::シーン描画定数::シーン描画定数;
+use crate::vulkan::パイプライン台帳::パイプラインキー;
+use crate::vulkan::材質資源表::大域材質ID;
 
 /// このフレームの描画後処理: 通常の提示前の配置切り替えのみか、読み戻し用のコピーを挟むか。
 /// `読み戻し`は読み戻しコピーを挟む選択肢であり、転送元にする画像は`対象`が、コピーの書き込み先はグラフを組む前に用意した`書き込み先`が決める。

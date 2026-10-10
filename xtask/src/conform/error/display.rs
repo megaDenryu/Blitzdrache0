@@ -1,9 +1,9 @@
 //! 規約検査の破れを人が読む1文へ写す。呼ばれるのは検査の入口が終了コードへ写す1箇所だけである。
 //! 選択肢の定義と分けるのは、選択肢を足す変更と文面を直す変更が別々に起きるためである。
 
-use super::規約検査の破れ;
+use super::規約検査Error;
 
-impl std::fmt::Display for 規約検査の破れ {
+impl std::fmt::Display for 規約検査Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::検査対象のファイルを読めなかった { パス, 誤り } => {

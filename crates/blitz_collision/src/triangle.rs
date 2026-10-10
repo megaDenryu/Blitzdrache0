@@ -5,7 +5,7 @@
 //! 索引にも現れるのに対し、詳細判定が実行中の問い合わせにしか現れないためである。判定の側から形の側への依存
 //! だけがある。
 //!
-//! 高さ場の三角形への判定(`crate::height_field`)と別に置くのは、あちらが升目の四隅の高さから面を組み立て、
+//! 高さ場の三角形への判定(`crate::高さ場`)と別に置くのは、あちらが升目の四隅の高さから面を組み立て、
 //! 位置と変位を格子原点を基準にした型で持つためである。こちらは頂点の位置しか持たず、形の局所座標系に住む。
 //! 求解の式そのものは`crate::solver`が両方へ与えるため、書き写してはいない。
 //!
@@ -26,54 +26,84 @@
 //! 数え方は高さ場の三角形とまったく同じであり、上限をBと書くと判別式は11059200かけるBの12乗以下になる。
 //! B = 2の24乗ではおよそ5.5かける10の93乗であり、倍精度の最大値1.8かける10の308乗を大きく下回る。任意姿勢の
 //! 直方体がこれより大きい上界を持つのは、あちらの角と面の代表点が中心と半分の長さから導いた点であり、成分が
-//! 上限の4倍まで出るためである。数え方の元は `crates/blitz_collision/src/height_field/length_limit.rs` にある。
+//! 上限の4倍まで出るためである。数え方の元は `crates/blitz_collision/src/高さ場/長さの上限.rs` にある。
 
 mod error;
 mod feature;
-#[cfg(test)]
-mod query_fixture;
-mod segment_crossing_hit;
-mod segment_feature;
-#[cfg(test)]
-mod segment_feature_tests;
-mod segment_hit;
-mod segment_in_plane;
-#[cfg(test)]
-mod segment_in_plane_tests;
-mod segment_plane_relation;
-mod segment_query;
-mod segment_shear_frame;
-#[cfg(test)]
-mod segment_tests;
-#[cfg(test)]
-mod segment_tilted_plane_tests;
-#[cfg(test)]
-mod segment_zero_length_tests;
-mod sheared_triangle;
-mod sheared_vertex;
-mod sweep_candidate;
-mod sweep_contact;
-mod sweep_direction;
 mod sweep_dispatch;
+#[path = "triangle/カプセルが三角形に最初に触れる点def.rs"]
+mod カプセルが三角形に最初に触れる点def;
+#[path = "triangle/カプセルと三角形の接触の求解def.rs"]
+mod カプセルと三角形の接触の求解def;
+#[path = "triangle/三角形で触れた場所def.rs"]
+mod 三角形で触れた場所def;
+#[path = "triangle/三角形との接触の特徴の候補def.rs"]
+mod 三角形との接触の特徴の候補def;
+#[path = "triangle/三角形のカプセルの掃引の問い合わせdef.rs"]
+mod 三角形のカプセルの掃引の問い合わせdef;
+#[path = "triangle/三角形の線分の問い合わせdef.rs"]
+mod 三角形の線分の問い合わせdef;
 #[cfg(test)]
-mod sweep_fixture;
-mod sweep_geometry;
-mod sweep_place;
-mod sweep_query;
-mod sweep_solve_edge;
-mod sweep_solve_edge_axis;
-mod sweep_solve_face;
-mod sweep_solve_vertex;
-mod sweep_solver;
-mod sweep_start_overlap;
+#[path = "triangle/傾いた平面の線分tests.rs"]
+mod 傾いた平面の線分tests;
 #[cfg(test)]
-mod sweep_start_tests;
+#[path = "triangle/問い合わせtest準備.rs"]
+mod 問い合わせtest準備;
+#[path = "triangle/平面の中を走る線分.rs"]
+mod 平面の中を走る線分;
 #[cfg(test)]
-mod sweep_tests;
+#[path = "triangle/平面の中を走る線分tests.rs"]
+mod 平面の中を走る線分tests;
+#[path = "triangle/平面を横切る線分の当たり.rs"]
+mod 平面を横切る線分の当たり;
+#[cfg(test)]
+#[path = "triangle/掃引tests.rs"]
+mod 掃引tests;
+#[cfg(test)]
+#[path = "triangle/掃引test準備.rs"]
+mod 掃引test準備;
+#[path = "triangle/掃引の向き.rs"]
+mod 掃引の向き;
+#[cfg(test)]
+#[path = "triangle/掃引の始まりtests.rs"]
+mod 掃引の始まりtests;
+#[path = "triangle/掃引の始まりの重なり.rs"]
+mod 掃引の始まりの重なり;
+#[path = "triangle/掃引の幾何.rs"]
+mod 掃引の幾何;
+#[cfg(test)]
+#[path = "triangle/線分tests.rs"]
+mod 線分tests;
+#[path = "triangle/線分が三角形に最初に当たる点def.rs"]
+mod 線分が三角形に最初に当たる点def;
+#[path = "triangle/線分が当たった特徴.rs"]
+mod 線分が当たった特徴;
+#[cfg(test)]
+#[path = "triangle/線分が当たった特徴tests.rs"]
+mod 線分が当たった特徴tests;
+#[path = "triangle/線分と平面の関わりdef.rs"]
+mod 線分と平面の関わりdef;
+#[path = "triangle/線分に合わせた剪断の座標枠def.rs"]
+mod 線分に合わせた剪断の座標枠def;
+#[path = "triangle/線分の枠へ写した三角形def.rs"]
+mod 線分の枠へ写した三角形def;
+#[path = "triangle/線分の枠へ写した頂点def.rs"]
+mod 線分の枠へ写した頂点def;
+#[path = "triangle/辺と軸の内側の求解.rs"]
+mod 辺と軸の内側の求解;
+#[path = "triangle/辺と軸の端の求解.rs"]
+mod 辺と軸の端の求解;
+#[cfg(test)]
+#[path = "triangle/長さが零の線分tests.rs"]
+mod 長さが零の線分tests;
+#[path = "triangle/面と軸の端の求解.rs"]
+mod 面と軸の端の求解;
+#[path = "triangle/頂点の求解.rs"]
+mod 頂点の求解;
 
-pub use error::三角形の問い合わせエラー;
+pub use error::三角形の問い合わせError;
 pub use feature::三角形で当たった特徴;
-pub use segment_hit::{三角形への最初の当たり, 線分が三角形に最初に当たる点};
-pub use segment_query::三角形の線分の問い合わせ;
-pub use sweep_contact::{カプセルが三角形に最初に触れる点, 掃引したカプセルの三角形への接触};
-pub use sweep_query::三角形のカプセルの掃引の問い合わせ;
+pub use カプセルが三角形に最初に触れる点def::{カプセルが三角形に最初に触れる点, 掃引したカプセルの三角形への接触};
+pub use 三角形のカプセルの掃引の問い合わせdef::三角形のカプセルの掃引の問い合わせ;
+pub use 三角形の線分の問い合わせdef::三角形の線分の問い合わせ;
+pub use 線分が三角形に最初に当たる点def::{三角形への最初の当たり, 線分が三角形に最初に当たる点};

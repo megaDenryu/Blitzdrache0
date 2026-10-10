@@ -1,6 +1,6 @@
 import type { Object3D } from 'three'
 import { グループ } from 'SengenThree'
-import type { 道路の一覧, 高さ場 } from '../../../編集モデル/index.ts'
+import type { 道路List, 高さ場 } from '../../../編集モデル/index.ts'
 import { 道路1本の帯メッシュ部品 } from './道路1本の帯メッシュ部品.ts'
 
 // 道路一覧のすべての道路の帯を表示する部品。1本につき1つの子部品を持ち、本数の増減に合わせて
@@ -14,7 +14,7 @@ export class 道路帯メッシュ部品 extends グループ {
         this._道路色 = 初期道路色
     }
 
-    public 更新する(道路一覧: 道路の一覧, 高さ場モデル: 高さ場): void {
+    public 更新する(道路一覧: 道路List, 高さ場モデル: 高さ場): void {
         this._本数を合わせる(道路一覧.件数)
         道路一覧.全ての道路.forEach((道路, 添字) => {
             this._帯一覧[添字]?.更新する(道路, 高さ場モデル)
@@ -22,7 +22,7 @@ export class 道路帯メッシュ部品 extends グループ {
     }
 
     // 交差した物体が路面なら、その路面が属する道路の添字を返す。路面でなければnullを返す。
-    public 当たった路面の道路添字を求める(交差した物体: Object3D): number | null {
+    public find当たった路面の道路添字(交差した物体: Object3D): number | null {
         for (let 添字 = 0; 添字 < this._帯一覧.length; 添字++) {
             if (this._帯一覧[添字]?.路面メッシュか(交差した物体) === true) return 添字
         }

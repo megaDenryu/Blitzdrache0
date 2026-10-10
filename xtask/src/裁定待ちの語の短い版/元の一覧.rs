@@ -13,7 +13,7 @@ pub(crate) struct 元の一覧の本文 {
 }
 
 impl 元の一覧の本文 {
-    pub(super) fn パスと原文から生成する(パス: PathBuf, 原文: String) -> Self {
+    pub(super) fn fromパスと原文(パス: PathBuf, 原文: String) -> Self {
         Self { パス, 原文 }
     }
 

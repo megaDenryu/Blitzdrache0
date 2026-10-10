@@ -10,11 +10,11 @@
 //! 使わない欄が生まれる。
 //! 参照: `_doc/設計/部品カタログと接合点.md`「部品カタログと展開器」
 
-use super::frame_rule::一間四方の骨格の規則;
-use super::generation_seed::生成の種;
-use super::house_rule::家の規則;
 use super::instruction::組み立て手順;
-use super::tree_rule::木の規則;
+use super::一間四方の骨格の規則def::一間四方の骨格の規則;
+use super::家の規則def::家の規則;
+use super::木の規則def::木の規則;
+use super::生成の種def::生成の種;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 組み立て規則 {
@@ -25,11 +25,11 @@ pub enum 組み立て規則 {
 
 impl 組み立て規則 {
     /// 種から手順を生む。同じ種と同じ規則からは常に同じ手順が出る。
-    pub(super) fn 種から手順を生む(&self, 種: 生成の種) -> 組み立て手順 {
+    pub(super) fn calc組み立て手順(&self, 種: 生成の種) -> 組み立て手順 {
         match self {
-            Self::家(規則) => 規則.種から手順を生む(種),
-            Self::木(規則) => 規則.種から手順を生む(種),
-            Self::一間四方の骨格(規則) => 規則.種から手順を生む(種),
+            Self::家(規則) => 規則.calc組み立て手順(種),
+            Self::木(規則) => 規則.calc組み立て手順(種),
+            Self::一間四方の骨格(規則) => 規則.calc組み立て手順(種),
         }
     }
 }

@@ -2,13 +2,14 @@
 //! プッシュ定数の範囲を持つパイプラインレイアウトを共有する(プッシュ定数を読むのは拘束と曲げ拘束と目標拘束と目標の確定の工程である)。
 //! ここは生成の局面であり、破棄の局面は`destroy`が持つ。
 
+#[path = "pipelines/destroy.rs"]
 mod destroy;
 
 use ash::vk;
 
-use crate::cloth_shader_set::布シェーダー一式;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::布シェーダーdef::布シェーダー;
 
 /// 拘束の区間(開始・本数・乗数の開始)をプッシュ定数で運ぶバイト数。距離拘束と目標拘束のシェーダーは先頭の2語だけを読む。
 pub(super) const プッシュ定数のバイト数: u32 = 12;
@@ -30,9 +31,9 @@ pub(super) struct 布パイプライン群 {
     pub(super) 頂点生成: vk::Pipeline,
 }
 
-pub(super) fn 布パイプライン群を生成する(
-    確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &布シェーダー一式
-) -> Result<布パイプライン群, レンダラーエラー> {
+pub(super) fn try_布パイプライン群を生成する(
+    確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &布シェーダー
+) -> Result<布パイプライン群, レンダラーError> {
     let device = 確保係.論理デバイス();
     let ディスクリプタレイアウト一覧 = [ディスクリプタレイアウト];
     let プッシュ定数 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(プッシュ定数のバイト数)];
@@ -57,7 +58,7 @@ pub(super) fn 布パイプライン群を生成する(
     ];
     let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(仕様一覧.len());
     for (spirv, エントリ名) in 仕様一覧 {
-        match 確保係.コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
+        match 確保係.try_コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
             Ok(handle) => 生成済み.push(handle),
             Err(誤り) => {
                 // 安全性: 生成済みパイプラインとレイアウトはこのスコープの唯一の所有者で、以降使用しない。

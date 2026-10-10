@@ -8,54 +8,55 @@
 //! 同じ束IDで対になる2つの台帳(束ごとの可視材料と束ごとのプリミティブ描画項目)は`束ごとの台帳の対の定義`、
 //! 起動時とホットリロードの据え付けは`installation`、レンダラーと一緒に行う出し入れは`描画束の出し入れの定義`が持つ。
 
+#[path = "draw_bundle_ledger/installation.rs"]
 mod installation;
-#[path = "draw_bundle_ledger/描画束の出し入れの定義.rs"]
-mod 描画束の出し入れの定義;
-#[path = "draw_bundle_ledger/束ごとの台帳の対の定義.rs"]
-mod 束ごとの台帳の対の定義;
+#[path = "draw_bundle_ledger/描画束の出し入れdef.rs"]
+mod 描画束の出し入れdef;
+#[path = "draw_bundle_ledger/束ごとの台帳の対def.rs"]
+mod 束ごとの台帳の対def;
 
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::ライティング入力;
 
 use super::persistent_bundles::永続束の状態;
 use super::visibility::選別のつまみ;
-use crate::error::起動エラー;
-use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層のタイル一式};
+use crate::error::起動Error;
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 
-pub(in crate::app) use 描画束の出し入れの定義::描画束の出し入れ;
-pub(crate) use 束ごとの台帳の対の定義::描画束の終了時の観測;
-pub(in crate::app) use 束ごとの台帳の対の定義::{束ごとの台帳の対, 預けた受け皿};
+pub(in crate::app) use 描画束の出し入れdef::描画束の出し入れ;
+pub(crate) use 束ごとの台帳の対def::描画束の終了時の観測;
+pub(in crate::app) use 束ごとの台帳の対def::{束ごとの台帳の対, 預けた受け皿};
 
 pub(in crate::app) struct 描画束の台帳 {
     束ごとの台帳: 束ごとの台帳の対,
     永続束: 永続束の状態,
-    地表の層のタイル: 地表の層のタイル一式, // カタログを読むまで決まらず、束を写すたびに参照される
+    地表の層のタイル: 地表の層ごとのタイル素材, // カタログを読むまで決まらず、束を写すたびに参照される
 }
 
 impl 描画束の台帳 {
-    pub(in crate::app) fn 生成する(つまみ: 選別のつまみ, 遠景影キャスター有効: bool) -> Self {
+    pub(in crate::app) fn new(つまみ: 選別のつまみ, 遠景影キャスター有効: bool) -> Self {
         Self {
-            束ごとの台帳: 束ごとの台帳の対::生成する(つまみ),
-            永続束: 永続束の状態::生成する(遠景影キャスター有効),
-            地表の層のタイル: 地表の層のタイル一式::タイルを持たない世界,
+            束ごとの台帳: 束ごとの台帳の対::new(つまみ),
+            永続束: 永続束の状態::new(遠景影キャスター有効),
+            地表の層のタイル: 地表の層ごとのタイル素材::タイルを持たない世界,
         }
     }
 
     /// その世代の層のタイルを据える。以後の束の変換はこの世代のタイルを参照する。
-    pub(in crate::app) fn 地表の層のタイルを据える(&mut self, タイル: 地表の層のタイル一式) {
+    pub(in crate::app) fn set地表の層のタイル(&mut self, タイル: 地表の層ごとのタイル素材) {
         self.地表の層のタイル = タイル;
     }
 
     /// 束の変換へ渡す材料を、自分が持つ層のタイルから組む。
-    pub(in crate::app) fn シーンを写す材料を組む(&self, 大域ずらし量: 大域ワールド位置, チャンク一辺: Option<blitz_engine::チャンク一辺>) -> シーンを描画入力へ写す材料<'_> {
+    pub(in crate::app) fn toシーンを写す材料(&self, 大域ずらし量: 大域ワールド位置, チャンク一辺: Option<blitz_engine::チャンク一辺>) -> シーンを描画入力へ写す材料<'_> {
         self.地表の層のタイル.写す材料を組む(大域ずらし量, チャンク一辺)
     }
 
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。
-    pub(in crate::app) fn この描画の可視個体を選別する(
+    pub(in crate::app) fn try_この描画の可視個体を選別する(
         &mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域位置: 大域ワールド位置
-    ) -> Result<(), 起動エラー> {
-        self.束ごとの台帳.この描画の可視個体を選別する(ビュー射影, ライティング, カメラ大域位置)
+    ) -> Result<(), 起動Error> {
+        self.束ごとの台帳.try_この描画の可視個体を選別する(ビュー射影, ライティング, カメラ大域位置)
     }
 
     pub(in crate::app) fn 受け皿を預ける(&mut self) -> 預けた受け皿 {
@@ -67,8 +68,8 @@ impl 描画束の台帳 {
     }
 
     /// 預けた受け皿へ、今の台帳の全束のプリミティブ描画項目を詰め直す。
-    pub(in crate::app) fn 預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動エラー> {
-        self.束ごとの台帳.預けた受け皿へ詰め直す(受け皿)
+    pub(in crate::app) fn try_預けた受け皿へ詰め直す(&self, 受け皿: &mut 預けた受け皿) -> Result<(), 起動Error> {
+        self.束ごとの台帳.try_預けた受け皿へ詰め直す(受け皿)
     }
 
     pub(in crate::app) fn 終了時の観測を集める(&self) -> 描画束の終了時の観測 {

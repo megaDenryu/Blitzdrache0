@@ -1,7 +1,7 @@
 // 時間再構成のパスが押し込む即時定数と、そこから導く2つの規則(深度からビュー空間の奥行き・画素の中心の正規化装置座標)。
-// 注意: 並びと値の意味は`crates/blitz_render/src/vulkan/temporal_reconstruction/setting.rs`の写しである。
+// 注意: 並びと値の意味は`crates/blitz_render/src/vulkan/時間再構成の資源def/setting.rs`の写しである。
 // 押し込む側の並びが正本であり、片方だけを直すと値が1つずれたまま絵にしか出ない。
-// 注意: 奥行きの復元の式は`crates/blitz_render/src/local_visibility/projection.rs`の`奥行きを復元する`と同じである。
+// 注意: 奥行きの復元の式は`crates/blitz_render/src/局所可視性補正/projection.rs`の`奥行きを復元する`と同じである。
 // 深度はカメラの逆Z規約であり、1が近クリップ面、0が遠クリップ面である。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
@@ -9,7 +9,7 @@ struct TemporalReconstructionSetting
 {
     float nearClip;
     float farClip;
-    // 今のフレームの色が結果へ占める割合。正本は`crates/blitz_engine/src/temporal_reconstruction/constants.rs`。
+    // 今のフレームの色が結果へ占める割合。正本は`crates/blitz_engine/src/時間再構成/constants.rs`。
     float currentFrameRatio;
     // 同じ面のものだと認める奥行きの食い違いの上限を、今のフレームの奥行きへの割合で表した値。
     float disocclusionTolerance;

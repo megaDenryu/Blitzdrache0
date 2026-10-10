@@ -4,24 +4,36 @@
 //! `実破棄受け皿`は毎フレーム使い回し、破棄バッチごとのヒープ再確保を避ける。
 //! `差し替え前の実破棄待ち束`は、世界差し替えで旧台帳を消した後に届く実破棄を新世界の台帳へ報告しないために持つ。
 
+#[path = "streaming/advance.rs"]
 mod advance;
+#[path = "streaming/build.rs"]
 mod build;
+#[path = "streaming/bundle_sync.rs"]
 mod bundle_sync;
 #[cfg(test)]
+#[path = "streaming/bundle_sync_tests.rs"]
 mod bundle_sync_tests;
-mod directory_replace;
-mod integration_route;
-mod lod_override;
-mod lod_sync;
+#[path = "streaming/measurement.rs"]
 mod measurement;
+#[path = "streaming/presence.rs"]
 mod presence;
+#[path = "streaming/route.rs"]
 mod route;
+#[path = "streaming/チャンク目録の差し替え.rs"]
+mod チャンク目録の差し替え;
+#[path = "streaming/地形詳細段の上書き.rs"]
+mod 地形詳細段の上書き;
+#[path = "streaming/地形詳細段の同期.rs"]
+mod 地形詳細段の同期;
 #[cfg(test)]
-mod route_tests;
+#[path = "streaming/経路tests.rs"]
+mod 経路tests;
+#[path = "streaming/統合経路.rs"]
+mod 統合経路;
 
 pub(in crate::app) use advance::ストリーミング進行の材料;
 use blitz_engine::{ストリーミングメモリ量, ストリーミング調停, チャンク一辺};
-pub(in crate::app) use build::ストリーミング配線を構築する;
+pub(in crate::app) use build::try_ストリーミング配線を構築する;
 pub(crate) use measurement::ストリーミング要約;
 pub(in crate::app) use presence::ストリーミングの有無;
 
@@ -35,7 +47,7 @@ pub(super) struct ストリーミング配線 {
     描画除外座標: Option<blitz_engine::チャンク座標>,
     実破棄受け皿: Vec<blitz_render::描画束ID>,             // 実破棄済み束IDの受け皿
     差し替え前の実破棄待ち束: Vec<blitz_render::描画束ID>, // 世界差し替えをまたぐ実破棄の識別一覧
-    地形lod: lod_sync::地形LOD配線,
+    地形lod: 地形詳細段の同期::地形LOD配線,
 }
 
 impl ストリーミング配線 {
@@ -48,17 +60,17 @@ impl ストリーミング配線 {
         &self.調停
     }
 
-    pub(super) fn チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録差し替えエラー> {
+    pub(super) fn try_チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録の差し替えError> {
         let 新一辺 = 新しい目録.一辺();
         if self.チャンク一辺 == 新一辺 {
             return Ok(());
         }
-        Err(blitz_engine::チャンク目録差し替えエラー::チャンク一辺変更 { 旧: self.チャンク一辺, 新: 新一辺 })
+        Err(blitz_engine::チャンク目録の差し替えError::チャンク一辺変更 { 旧: self.チャンク一辺, 新: 新一辺 })
     }
 
     /// 見送りフレーム数はレンダラーの計器であり配線は保持しないため、呼出し側が渡す。
-    pub(super) fn 要約を作る(&self, 見送りフレーム数: u64) -> ストリーミング要約 {
-        self.計測.要約を作る(self.調停.転送量(), self.上限, 見送りフレーム数, self.地形lod.段別の束数())
+    pub(super) fn toストリーミング要約(&self, 見送りフレーム数: u64) -> ストリーミング要約 {
+        self.計測.toストリーミング要約(self.調停.転送量(), self.上限, 見送りフレーム数, self.地形lod.段別の束数())
     }
 
     /// そのフレームで各描画束が描く詳細段の受け皿を、描画入力が借用している間だけ預ける。ここに無い束は最詳細段を描く。

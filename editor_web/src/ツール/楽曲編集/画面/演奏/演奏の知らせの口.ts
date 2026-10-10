@@ -21,6 +21,6 @@ export class 演奏の知らせの口 {
 
     private _配る(知らせ: 演奏の知らせ | null): void {
         if (!this.on演奏の知らせ.配線済みか) return
-        this.on演奏の知らせ.先.演奏の知らせが届いた(知らせ)
+        this.on演奏の知らせ.先.on演奏の知らせ(知らせ)
     }
 }

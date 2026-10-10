@@ -1,6 +1,6 @@
 import type { 編集コマンド } from '../../生成/編集資源契約.ts'
 import type { ワールド編集状態 } from '../チャンク編集/編集モデル/index.ts'
-import { 編集コマンドを適用する, 差し戻しを適用する } from '../チャンク編集/操作コマンド/index.ts'
+import { apply編集コマンド, apply差し戻し } from '../チャンク編集/操作コマンド/index.ts'
 import type { 大域編集状態 } from './大域編集状態.ts'
 import type { 大域編集同期サービス } from './大域編集同期サービス.ts'
 import type { 大域編集モード } from './画面/パネル/モード切替/大域モード定義.ts'
@@ -14,7 +14,7 @@ export class 大域編集操作サービス {
     ) {}
 
     public コマンドを実行する(コマンド: 編集コマンド): void {
-        const 差し戻し = 編集コマンドを適用する(this._モデル, コマンド)
+        const 差し戻し = apply編集コマンド(this._モデル, コマンド)
         this._UI状態.取り消し断片を積む(差し戻し)
         this._同期.全体を同期する()
     }
@@ -29,7 +29,7 @@ export class 大域編集操作サービス {
     public 直前の操作を取り消す(): void {
         const 差し戻し = this._UI状態.取り消し断片を取り出す()
         if (差し戻し !== undefined) {
-            差し戻しを適用する(this._モデル, 差し戻し)
+            apply差し戻し(this._モデル, 差し戻し)
             this._同期.全体を同期する()
         }
     }

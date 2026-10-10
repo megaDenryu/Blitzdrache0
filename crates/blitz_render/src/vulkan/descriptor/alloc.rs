@@ -3,9 +3,9 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-pub(super) fn ディスクリプタセットを割り当てる(device: &ash::Device, pool: vk::DescriptorPool, layout: vk::DescriptorSetLayout, セット数: usize) -> Result<Vec<vk::DescriptorSet>, レンダラーエラー> {
+pub(super) fn try_ディスクリプタセットを割り当てる(device: &ash::Device, pool: vk::DescriptorPool, layout: vk::DescriptorSetLayout, セット数: usize) -> Result<Vec<vk::DescriptorSet>, レンダラーError> {
     if セット数 == 0 {
         return Ok(Vec::new());
     }

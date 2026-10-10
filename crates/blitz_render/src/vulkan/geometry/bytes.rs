@@ -7,7 +7,7 @@ use crate::vertex::頂点;
 /// 頂点1つぶんのバイト長(位置12 + 法線12 + 接線16 + uv8)。
 pub(crate) const 頂点バイト長: usize = 48;
 
-pub(crate) fn 頂点をバイト列にする(頂点一覧: &[頂点]) -> Vec<u8> {
+pub(crate) fn to頂点のバイト列(頂点一覧: &[頂点]) -> Vec<u8> {
     let mut バイト列 = vec![0; 頂点一覧.len() * 頂点バイト長];
     頂点をバイト列へ並べる(&mut バイト列, 頂点一覧);
     バイト列
@@ -24,7 +24,7 @@ pub(crate) fn 頂点をバイト列へ並べる(書込先: &mut [u8], 頂点一�
     }
 }
 
-pub(crate) fn インデックスをバイト列にする(インデックス一覧: &[u32]) -> Vec<u8> {
+pub(crate) fn toインデックスのバイト列(インデックス一覧: &[u32]) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(インデックス一覧.len() * 4);
     for &インデックス in インデックス一覧 {
         バイト列.extend_from_slice(&インデックス.to_le_bytes());
@@ -33,5 +33,5 @@ pub(crate) fn インデックスをバイト列にする(インデックス一�
 }
 
 #[cfg(test)]
-#[path = "bytes/頂点の並びの試験.rs"]
-mod 頂点の並びの試験;
+#[path = "bytes/頂点の並びtests.rs"]
+mod 頂点の並びtests;

@@ -6,20 +6,20 @@
 
 use super::{起動モード, 起動要求};
 
-fn 解析する(値: &str) -> Result<起動要求, crate::error::起動エラー> {
+fn 解析する(値: &str) -> Result<起動要求, crate::error::起動Error> {
     let 引数: Vec<String> = vec!["--ibl-step-scan".to_string(), 値.to_string(), "--dump-hdr-frame".to_string(), "target/ibl_step/shot".to_string()];
-    super::引数を解析する(&引数)
+    super::try_引数を解析する(&引数)
 }
 
 /// 圧縮前のHDRの書き出し先が無い走査を拒む。持たないまま走ると絵を1枚も残さず成功して終わる。
 #[test]
 fn 書き出し先の無い走査を拒む() {
     let 引数: Vec<String> = vec!["--ibl-step-scan".to_string(), "0,1".to_string()];
-    assert!(super::引数を解析する(&引数).is_err());
+    assert!(super::try_引数を解析する(&引数).is_err());
 }
 
-fn 走査指定を取り出す(引数: &[String]) -> crate::app::time_of_day::段差走査の指定 {
-    let 起動要求::描画実行(設定) = super::引数を解析する(引数).unwrap() else {
+fn 走査指定を取り出す(引数: &[String]) -> crate::app::時間帯::段差走査の指定 {
+    let 起動要求::描画実行(設定) = super::try_引数を解析する(引数).unwrap() else {
         panic!("描画実行にならなかった");
     };
     let 起動モード::段差走査実行 { 走査指定 } = 設定.モード else {

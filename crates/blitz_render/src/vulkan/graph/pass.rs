@@ -1,12 +1,12 @@
 //! パス宣言: 読み/書きするリソースと種別、実際にGPU命令をコマンドバッファへ積むクロージャ。
 //! 参照: `_doc/設計/レンダーグラフ.md`「パス」。
 
-use super::clear_spec::クリア指定;
-use super::color_attachments::カラー添付列;
 use super::context::GPU命令の積み先と宣言済み資源の取り出し口;
 use super::depth_attachment::深度アタッチメント;
 use super::handle::画像ハンドル;
 use super::usage::画像用途;
+use super::カラー添付列def::カラー添付列;
+use super::クリア指定def::クリア指定;
 use super::バッファ用途列::バッファ用途列;
 
 /// グラフィックス/コンピュート/転送のパス種別。begin/end renderingの要否と
@@ -14,7 +14,7 @@ use super::バッファ用途列::バッファ用途列;
 ///
 /// 注意: グラフィックスのカラー・深度は判断35でともに省略可へ拡張した
 /// （シャドウパスは深度のみを持つ）。カラーが1枚も無く深度も無いのはパス宣言の誤りであり、
-/// `パス宣言::生成する`がpanicで検出する。
+/// `パス宣言::new`がpanicで検出する。
 pub(crate) enum パス種別 {
     グラフィックス {
         カラー: カラー添付列,
@@ -37,7 +37,7 @@ pub(crate) struct パス宣言<'a> {
 
 impl<'a> パス宣言<'a> {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn 生成する(
+    pub(crate) fn new(
         名前: &'static str,
         読み画像: Vec<(画像ハンドル, 画像用途)>,
         書き画像: Vec<(画像ハンドル, 画像用途)>,

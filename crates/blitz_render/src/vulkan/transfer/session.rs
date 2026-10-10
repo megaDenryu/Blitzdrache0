@@ -6,9 +6,9 @@
 use ash::vk;
 
 use super::転送実行環境;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-/// 注意: `送信して完了を待つ`を呼ばずに捨てると、コマンドバッファが解放されず勘定も戻らない。
+/// 注意: `try_送信して完了を待つ`を呼ばずに捨てると、コマンドバッファが解放されず勘定も戻らない。
 /// 残りは転送実行環境の`破棄する`が見つけてpanicする。
 #[must_use]
 pub(crate) struct 転送コマンドを積む一時コマンドバッファ<'環境> {
@@ -17,8 +17,8 @@ pub(crate) struct 転送コマンドを積む一時コマンドバッファ<'環
 }
 
 impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境> {
-    pub(super) fn 積み始める(環境: &'環境 転送実行環境) -> Result<Self, レンダラーエラー> {
-        let command_buffer = 一時コマンドバッファを1本確保する(環境)?;
+    pub(super) fn try_積み始める(環境: &'環境 転送実行環境) -> Result<Self, レンダラーError> {
+        let command_buffer = try_一時コマンドバッファを1本確保する(環境)?;
         let 開始情報 = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferは直前に確保したもので、まだ積み込みを始めていない。
         if let Err(誤り) = unsafe { 環境.device.begin_command_buffer(command_buffer, &開始情報) } {
@@ -30,7 +30,7 @@ impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境>
         Ok(Self { 環境, command_buffer })
     }
 
-    /// 積み先を組む材料。`command_sink`が積み先を作るためだけに開ける口であり、返る参照はこの値を借りる。
+    /// 積み先を組む材料。`gpu命令の積み先`が積み先を作るためだけに開ける口であり、返る参照はこの値を借りる。
     /// この値を送信で消費した後の積み先が残らないよう、`'環境`でなくこの値の借用へ縛る。
     pub(in crate::vulkan) fn 論理デバイス(&self) -> &ash::Device {
         &self.環境.device
@@ -41,8 +41,8 @@ impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境>
     }
 
     /// 積み込みを閉じてグラフィックスキューへ送信し、fence待ちで完了を保証する。
-    pub(crate) fn 送信して完了を待つ(self) -> Result<(), レンダラーエラー> {
-        let 送信結果 = self.積み込みを閉じて送信し待つ();
+    pub(crate) fn try_送信して完了を待つ(self) -> Result<(), レンダラーError> {
+        let 送信結果 = self.try_積み込みを閉じて送信し待つ();
         self.環境.完了を待った回数を1つ加える();
         // 安全性: command_bufferはこの値が唯一の所有者で、fence待ちの後か送信前の失敗のいずれでも以降使用しない。
         unsafe { self.環境.device.free_command_buffers(self.環境.command_pool, &[self.command_buffer]) };
@@ -50,7 +50,7 @@ impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境>
         送信結果
     }
 
-    fn 積み込みを閉じて送信し待つ(&self) -> Result<(), レンダラーエラー> {
+    fn try_積み込みを閉じて送信し待つ(&self) -> Result<(), レンダラーError> {
         let device = &self.環境.device;
         // 安全性: command_bufferは積み込み開始済みで、これが対応するend呼び出しである。
         unsafe { device.end_command_buffer(self.command_buffer)? };
@@ -70,7 +70,7 @@ impl<'環境> 転送コマンドを積む一時コマンドバッファ<'環境>
     }
 }
 
-fn 一時コマンドバッファを1本確保する(環境: &転送実行環境) -> Result<vk::CommandBuffer, レンダラーエラー> {
+fn try_一時コマンドバッファを1本確保する(環境: &転送実行環境) -> Result<vk::CommandBuffer, レンダラーError> {
     let 割当情報 = vk::CommandBufferAllocateInfo::default().command_pool(環境.command_pool).level(vk::CommandBufferLevel::PRIMARY).command_buffer_count(1);
     // 安全性: command_poolは生成済みで有効。
     let 一覧 = unsafe { 環境.device.allocate_command_buffers(&割当情報)? };

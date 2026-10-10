@@ -4,7 +4,7 @@ use thiserror::Error;
 
 /// 布の生成条件の検証・布データ構築で起こりうる失敗。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 布生成エラー {
+pub enum 布の生成Error {
     #[error("一辺粒子数は2以上でなければならない(指定値: {指定値})")]
     粒子数不足 { 指定値: u32 },
 

@@ -13,46 +13,88 @@
 
 #![allow(non_snake_case)]
 
-mod building_grid_routes;
-mod building_grid_save_failure;
-mod building_outline_catalog_contract;
-mod building_outline_catalog_routes;
-mod chunk_grid_routes;
-mod chunk_heightmap_mother_cutout;
-mod chunk_heightmap_mother_cutout_export;
-mod chunk_storage_roundtrip;
-mod chunk_structure_building_routes;
-mod chunk_structure_routes;
 mod common;
-mod contract_freshness;
-mod editor_world_grid_building_bake;
-mod editor_world_scatter_bake;
-mod legacy_structure_conversion;
-mod legacy_structure_overwrite;
-mod legacy_structure_without_scatter;
-mod material_board_routes;
-mod material_board_storage_roundtrip;
-mod music_command_note;
-mod music_command_pattern;
-mod music_command_pattern_bar_count;
-mod music_command_section;
-mod music_command_song_and_track;
-mod music_routes;
-mod music_storage_roundtrip;
-mod music_storage_version_migration;
-mod music_validation_basic;
-mod music_validation_pattern;
-mod music_validation_progression;
-mod music_validation_track;
-mod music_value_range_contract;
-mod plan_view_draft_structure;
-mod project_info_routes;
-mod source_asset_export_building_http;
-mod source_asset_export_error_http;
-mod source_asset_export_geometry;
-mod source_asset_export_http;
-mod source_asset_export_scatter_http;
-mod source_asset_export_surface_layers_http;
-mod world_heightmap_routes;
-mod world_storage_roundtrip;
-mod world_structure_routes;
+#[path = "エディターの世界の散布の焼き込みtests.rs"]
+mod エディターの世界の散布の焼き込みtests;
+#[path = "エディターの世界の格子の建物の焼き込みtests.rs"]
+mod エディターの世界の格子の建物の焼き込みtests;
+#[path = "ソースアセットの書き出しの地表の層の境界tests.rs"]
+mod ソースアセットの書き出しの地表の層の境界tests;
+#[path = "ソースアセットの書き出しの境界tests.rs"]
+mod ソースアセットの書き出しの境界tests;
+#[path = "ソースアセットの書き出しの失敗の境界tests.rs"]
+mod ソースアセットの書き出しの失敗の境界tests;
+#[path = "ソースアセットの書き出しの幾何tests.rs"]
+mod ソースアセットの書き出しの幾何tests;
+#[path = "ソースアセットの書き出しの建物の境界tests.rs"]
+mod ソースアセットの書き出しの建物の境界tests;
+#[path = "ソースアセットの書き出しの散布の境界tests.rs"]
+mod ソースアセットの書き出しの散布の境界tests;
+#[path = "チャンクの保管の往復tests.rs"]
+mod チャンクの保管の往復tests;
+#[path = "チャンクの格子の経路tests.rs"]
+mod チャンクの格子の経路tests;
+#[path = "チャンクの構造の建物の経路tests.rs"]
+mod チャンクの構造の建物の経路tests;
+#[path = "チャンクの構造の経路tests.rs"]
+mod チャンクの構造の経路tests;
+#[path = "チャンクの高さ場のマザーからの切り抜きtests.rs"]
+mod チャンクの高さ場のマザーからの切り抜きtests;
+#[path = "チャンクの高さ場のマザーからの切り抜きの書き出しtests.rs"]
+mod チャンクの高さ場のマザーからの切り抜きの書き出しtests;
+#[path = "プロジェクト情報の経路tests.rs"]
+mod プロジェクト情報の経路tests;
+#[path = "マテリアル台帳の保管の往復tests.rs"]
+mod マテリアル台帳の保管の往復tests;
+#[path = "マテリアル台帳の経路tests.rs"]
+mod マテリアル台帳の経路tests;
+#[path = "大域世界の保管の往復tests.rs"]
+mod 大域世界の保管の往復tests;
+#[path = "大域世界の構造の経路tests.rs"]
+mod 大域世界の構造の経路tests;
+#[path = "大域世界の高さ場の経路tests.rs"]
+mod 大域世界の高さ場の経路tests;
+#[path = "契約の鮮度tests.rs"]
+mod 契約の鮮度tests;
+#[path = "建物の格子の保存の失敗tests.rs"]
+mod 建物の格子の保存の失敗tests;
+#[path = "建物の格子の経路tests.rs"]
+mod 建物の格子の経路tests;
+#[path = "建物外形カタログの契約tests.rs"]
+mod 建物外形カタログの契約tests;
+#[path = "建物外形カタログの経路tests.rs"]
+mod 建物外形カタログの経路tests;
+#[path = "散布なしの旧版の構造tests.rs"]
+mod 散布なしの旧版の構造tests;
+#[path = "旧版の構造の上書きtests.rs"]
+mod 旧版の構造の上書きtests;
+#[path = "旧版の構造の変換tests.rs"]
+mod 旧版の構造の変換tests;
+#[path = "楽曲のコード進行の検証tests.rs"]
+mod 楽曲のコード進行の検証tests;
+#[path = "楽曲のトラックの検証tests.rs"]
+mod 楽曲のトラックの検証tests;
+#[path = "楽曲のパターンのコマンドtests.rs"]
+mod 楽曲のパターンのコマンドtests;
+#[path = "楽曲のパターンの小節数のコマンドtests.rs"]
+mod 楽曲のパターンの小節数のコマンドtests;
+#[path = "楽曲のパターンの検証tests.rs"]
+mod 楽曲のパターンの検証tests;
+#[path = "楽曲の保管の往復tests.rs"]
+mod 楽曲の保管の往復tests;
+#[path = "楽曲の保管の版の移行tests.rs"]
+mod 楽曲の保管の版の移行tests;
+#[path = "楽曲の値の範囲の契約tests.rs"]
+mod 楽曲の値の範囲の契約tests;
+#[path = "楽曲の基本の検証tests.rs"]
+mod 楽曲の基本の検証tests;
+#[path = "楽曲の打点のコマンドtests.rs"]
+mod 楽曲の打点のコマンドtests;
+#[path = "楽曲の曲とトラックのコマンドtests.rs"]
+mod 楽曲の曲とトラックのコマンドtests;
+#[path = "楽曲の節のコマンドtests.rs"]
+mod 楽曲の節のコマンドtests;
+#[path = "楽曲の経路tests.rs"]
+mod 楽曲の経路tests;
+#[path = "見下ろし図の下書きの構造tests.rs"]
+mod 見下ろし図の下書きの構造tests;

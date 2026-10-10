@@ -9,7 +9,7 @@ export class 取り消しボタン extends ButtonC {
         this.setTooltip('直前の操作を取り消す(Ctrl+Z)')
     }
 
-    public 押せるか設定する(押せるか: boolean): this {
+    public set押せるか(押せるか: boolean): this {
         this.setDisabled(!押せるか)
         return this
     }

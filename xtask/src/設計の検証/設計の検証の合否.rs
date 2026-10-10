@@ -12,8 +12,8 @@ use std::process::ExitCode;
 use blitz_design_verification::{命題の集合, 検証の集計, 設計関係の抽出漏れ};
 
 #[cfg(test)]
-#[path = "設計の検証の合否/設計の検証の合否の試験.rs"]
-mod 設計の検証の合否の試験;
+#[path = "設計の検証の合否/設計の検証の合否tests.rs"]
+mod 設計の検証の合否tests;
 
 /// 結果ごとの件数と、命題の集合が問う答えを弱める設計関係の抽出漏れの件数。検証した命題を数え、終了コードを答える。
 #[derive(Debug, Clone, Copy, Default)]

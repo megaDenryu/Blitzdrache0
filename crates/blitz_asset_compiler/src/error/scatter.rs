@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 散布コンパイルエラー {
+pub enum 散布のコンパイルError {
     #[error("散布の走査の列数が受け取れる範囲にない: {0}")]
     走査の列数不正(u8),
     #[error("散布の密度場の升目の標本数が正でない: {0}")]

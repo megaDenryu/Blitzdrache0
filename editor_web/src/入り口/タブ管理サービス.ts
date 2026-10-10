@@ -27,10 +27,10 @@ export class タブ管理サービス {
             return this._ツールマップ.get(タブID)
         }
         if (this._前面ツールID !== null) {
-            this._ツールマップ.get(this._前面ツールID)?.背面になった()
+            this._ツールマップ.get(this._前面ツールID)?.on背面になった()
         }
         const 新ツール = this._ツールマップ.get(タブID)
-        新ツール?.前面になった()
+        新ツール?.on前面になった()
         if (幅 !== undefined && 高さ !== undefined) {
             新ツール?.寸法を合わせる(幅, 高さ)
         } else if (typeof window !== 'undefined') {
@@ -43,7 +43,7 @@ export class タブ管理サービス {
     public タブを破棄する(タブID: string): void {
         const ツール = this._ツールマップ.get(タブID)
         if (ツール !== undefined) {
-            ツール.背面になった()
+            ツール.on背面になった()
             ツール.delete()
             this._ツールマップ.delete(タブID)
         }
@@ -58,7 +58,7 @@ export class タブ管理サービス {
 
     public 全て破棄する(): void {
         if (this._前面ツールID !== null) {
-            this._ツールマップ.get(this._前面ツールID)?.背面になった()
+            this._ツールマップ.get(this._前面ツールID)?.on背面になった()
         }
         for (const ツール of this._ツールマップ.values()) {
             ツール.delete()

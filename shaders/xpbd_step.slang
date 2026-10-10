@@ -3,10 +3,10 @@
 //   b0=計測定数UBO b1=点(float4/点: xyz=位置, w=逆質量) b2=前の位置(float4/点) b3=拘束の引数(uint2+float2/拘束)
 //   b4=ラグランジュ乗数(float/拘束) b5=補正の累積(int×3/点、原子加算の方式) b6=補正の候補(float4×2/拘束、二段階の方式)
 //   b7=隣接の区間の開始(uint/点+1) b8=隣接の項目(uint/拘束×2)
-// レイアウトの正本は `crates/blitz_sim/src/gpu_layout/xpbd.rs`、束縛番号の正本は
-// `crates/blitz_render/src/vulkan/xpbd_bench/descriptor.rs` である。
+// レイアウトの正本は `crates/blitz_sim/src/gpuレイアウト/xpbd.rs`、束縛番号の正本は
+// `crates/blitz_render/src/vulkan/xpbd計測の資源/descriptor.rs` である。
 // 速度は位置と前の位置の差で表す(ベルレ形)。予測は 位置 + (位置 − 前の位置) + 加速度×刻み幅² であり、
-// CPUの参照計算 `crates/blitz_sim/src/constraint_graph/reference/step.rs` と同じ式である。
+// CPUの参照計算 `crates/blitz_sim/src/拘束グラフ/reference/step.rs` と同じ式である。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 struct XpbdParams

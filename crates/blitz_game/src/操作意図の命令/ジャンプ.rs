@@ -1,24 +1,24 @@
-//! ジャンプの操作。胴体の移動の状態遷移が命令の組(`胴体の移動の命令の組`)を通して読む、ジャンプするかしないかの命令と、確定済みの操作入力からの解釈を所有する。
+//! ジャンプの操作。胴体の移動の状態遷移が命令の組(`胴体の移動Commands`)を通して読む、ジャンプするかしないかの命令と、確定済みの操作入力からの解釈を所有する。
 //! ジャンプするは押した瞬間の操作であり、接地中の刻みにだけ意味を持つ。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令, M解釈関数};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data, M解釈関数};
 
 use crate::確定済みの入力::確定済みの操作入力;
 
 /// 胴体をジャンプさせるかの命令。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ジャンプの操作 {
+pub enum ジャンプCommand {
     ジャンプする,
     ジャンプしない,
 }
 
-impl M不変データ for ジャンプの操作 {}
-impl M状態遷移が受け取る命令 for ジャンプの操作 {}
-impl Mコマンド for ジャンプの操作 {}
+impl M不変Data for ジャンプCommand {}
+impl MStateMachineCommandInput for ジャンプCommand {}
+impl MCommand for ジャンプCommand {}
 
-impl ジャンプの操作 {
+impl ジャンプCommand {
     /// ジャンプを押した瞬間ならジャンプする、そうでなければジャンプしないである。
-    pub fn 確定済みの操作入力から変換する(入力: &確定済みの操作入力) -> Self {
+    pub fn from確定済みの操作入力(入力: &確定済みの操作入力) -> Self {
         if 入力.押した瞬間の操作().ジャンプ操作を押した瞬間か() {
             Self::ジャンプする
         } else {
@@ -35,5 +35,5 @@ impl ジャンプの操作 {
     }
 }
 
-// 確定済みの操作入力から変換する が解釈の役割(M解釈前の入力 から Mコマンド)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<確定済みの操作入力, ジャンプの操作> = M解釈関数::生成する(ジャンプの操作::確定済みの操作入力から変換する);
+// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
+const _: M解釈関数<確定済みの操作入力, ジャンプCommand> = M解釈関数::new(ジャンプCommand::from確定済みの操作入力);

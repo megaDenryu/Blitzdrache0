@@ -66,17 +66,17 @@ export class 三次元ビュー部品 extends LV2HtmlComponentBase {
         this.レイキャスト = new レイキャスト入力()
     }
 
-    public 背景色を設定する(色: string | number): this {
+    public set背景色(色: string | number): this {
         this.場面.背景色を設定する(色)
         return this
     }
 
     // テーマ切替時に植生・道路・道路点マーカーの材質色を差し替える。地表4層の識別色は
     // マテリアル台帳が正本のため、テーマ切替では触れない(判断9。チャンク編集地表材質色配線.ts参照)。
-    public 三次元の配色を設定する(配色: 三次元の配色): this {
+    public set三次元の配色(配色: 三次元の配色): this {
         this.散布.植生色を更新する(配色.植生色)
         this.道路帯.道路色を更新する(配色.道路色)
-        this.道路点マーカー.配色を設定する(配色.道路点マーカー配色)
+        this.道路点マーカー.set配色(配色.道路点マーカー配色)
         return this
     }
 

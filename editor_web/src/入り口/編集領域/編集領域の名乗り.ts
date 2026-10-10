@@ -11,16 +11,16 @@ export class 編集領域の名乗り {
         public readonly アイコンの文字: string,
     ) {}
 
-    public static 生成する(識別子の文字列: string, 表示名: string, アイコンの文字: string): 編集領域の名乗り {
+    public static create(識別子の文字列: string, 表示名: string, アイコンの文字: string): 編集領域の名乗り {
         if (表示名 === '') throw new Error('編集領域の表示名は空文字を受け付けない')
         if (アイコンの文字 === '') throw new Error('編集領域のアイコンの文字は空文字を受け付けない')
         return new 編集領域の名乗り(編集領域IDを生成する(識別子の文字列), 表示名, アイコンの文字)
     }
 }
 
-export const 世界の編集領域 = 編集領域の名乗り.生成する('world', '世界', '世')
-export const 建物の編集領域 = 編集領域の名乗り.生成する('building', '建物', '建')
-export const 楽曲の編集領域 = 編集領域の名乗り.生成する('song', '楽曲', '曲')
+export const 世界の編集領域 = 編集領域の名乗り.create('world', '世界', '世')
+export const 建物の編集領域 = 編集領域の名乗り.create('building', '建物', '建')
+export const 楽曲の編集領域 = 編集領域の名乗り.create('song', '楽曲', '曲')
 
 // アクティビティバーは並びの先頭を初期選択するため、この並びの先頭が起動時に選ばれる領域になる。
 export const 編集領域の名乗り一覧: readonly 編集領域の名乗り[] = [世界の編集領域, 建物の編集領域, 楽曲の編集領域]

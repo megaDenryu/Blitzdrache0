@@ -1,6 +1,6 @@
 # Bruneton 2017実装のCPU参照が出した大気の物理量の期待値。手で編集しない。
 # 再生成: cargo xtask gen-atmosphere-reference <precomputed_atmospheric_scatteringの作業コピー>
-# 出典・ライセンス・構築手順: xtask/src/gen_atmosphere_reference.rs の冒頭
+# 出典・ライセンス・構築手順: xtask/src/大気の参照の生成.rs の冒頭
 # 焼いた作業コピーのリビジョン: precomputed_atmospheric_scattering 34f14e745cff948f4ca3157d1b62a445ffa7286f
 # 焼いた作業コピーのリビジョン: external/dimensional_types 84e1e53320cd89119d31ec87cfdc2b51825b0c4b
 #

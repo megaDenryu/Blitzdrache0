@@ -1,7 +1,7 @@
 // 鏡面畳込みの立方体画像の1つの粗さ段の生成。テクセルが表す向きを法線・視線・反射方向のすべてに取り、
 // 遠方環境をGGXの分布で畳み込む。最詳細段は粗さ0であり、計算でなく遠方環境の複製で作るため、
 // このシェーダーが走るのは第2段から先だけである。
-// 注意: 数式の正本は`crates/blitz_render/src/distant_environment/derived/specular_prefilter.rs`にあり、ここはその写しである。
+// 注意: 数式の正本は`crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs`にあり、ここはその写しである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import cube_face_mapping;

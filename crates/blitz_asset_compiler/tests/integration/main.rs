@@ -5,8 +5,8 @@
 //! デバッグ情報の総量も増える。ファイルを責務で分ける原則を保ったまま
 //! 実行ファイルを1本に保つため、分割の単位をこのフォルダにしている(参照: CLAUDE.md「ファイル・関数の分割」)。
 //!
-//! 高さ場の往復の共通の段取りは`height_field_roundtrip`が、複数材質の試験材料の組み立ては
-//! `multi_material_fixture`が持つ。
+//! 高さ場の往復の共通の段取りは`高さ場の往復`が、複数材質の試験材料の組み立ては
+//! `複数材質test準備`が持つ。
 //!
 //! 束ねる前は試験のファイル1つ1つが実行ファイルの根であり、各ファイルの先頭に書いた`#![allow(non_snake_case)]`が
 //! その実行ファイル全体に効いていた。束ねた後はこのファイルが根になるため、同じ緩めをここへ置く。
@@ -14,20 +14,35 @@
 
 #![allow(non_snake_case)]
 
-mod chunk_world_roundtrip;
-mod editor_world_directory_contract;
-mod fox_computed_attributes_roundtrip;
-mod fox_runtime_format_roundtrip;
-mod fox_skin_roundtrip;
-mod fox_walk_skin_not_collapsed;
-mod height_field_catalog_lookup;
-mod height_field_roundtrip;
-mod multi_material_fixture;
-mod multi_material_roundtrip;
-mod shadow_scene_roundtrip;
-mod smoke_asset_roundtrip;
-mod surface_layer_texture_set_catalog_lookup;
-mod surface_layer_texture_set_roundtrip;
-mod vegetation_roundtrip;
-#[path = "試験の置き場.rs"]
-mod 試験の置き場;
+#[path = "エディター世界の目録の契約.rs"]
+mod エディター世界の目録の契約;
+#[path = "キツネのスキンの往復.rs"]
+mod キツネのスキンの往復;
+#[path = "キツネの実行時形式の往復.rs"]
+mod キツネの実行時形式の往復;
+#[path = "キツネの歩行のスキンがつぶれない.rs"]
+mod キツネの歩行のスキンがつぶれない;
+#[path = "キツネの計算済み属性の往復.rs"]
+mod キツネの計算済み属性の往復;
+#[path = "チャンク世界の往復.rs"]
+mod チャンク世界の往復;
+#[path = "動作確認のアセットの往復.rs"]
+mod 動作確認のアセットの往復;
+#[path = "地表層テクスチャ集のカタログの参照.rs"]
+mod 地表層テクスチャ集のカタログの参照;
+#[path = "地表層テクスチャ集の往復.rs"]
+mod 地表層テクスチャ集の往復;
+#[path = "影の検証シーンの往復.rs"]
+mod 影の検証シーンの往復;
+#[path = "植生の往復.rs"]
+mod 植生の往復;
+#[path = "複数材質test準備.rs"]
+mod 複数材質test準備;
+#[path = "複数材質の往復.rs"]
+mod 複数材質の往復;
+#[path = "試験置き場.rs"]
+mod 試験置き場;
+#[path = "高さ場のカタログの参照.rs"]
+mod 高さ場のカタログの参照;
+#[path = "高さ場の往復.rs"]
+mod 高さ場の往復;

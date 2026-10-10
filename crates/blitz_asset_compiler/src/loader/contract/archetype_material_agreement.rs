@@ -11,7 +11,7 @@ use super::target::対象位置;
 
 impl 開いた文書の契約検査<'_> {
     pub(super) fn 段の間で描画条件が揃うことを検査する(&mut self) {
-        let Err(誤り) = archetype_material::全段が同じ描画条件かを検査する(self.文書の全体()) else {
+        let Err(誤り) = archetype_material::try_全段が同じ描画条件かを検査する(self.文書の全体()) else {
             return;
         };
         self.違反を記す(

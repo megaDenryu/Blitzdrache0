@@ -3,12 +3,12 @@
 //! 埋め方を1箇所に集めるのは、型引数の埋め方が呼び出し側ごとに散ると同じ履歴が2つの名前で呼ばれるためである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断16: 接触の履歴は参加者の組ごとに特徴の識別を鍵に全順序の併走で対応付け、暖機はしない」
 
-use super::super::static_friction::{剛体と静的世界の静止摩擦の錨, 剛体どうしの静止摩擦の錨};
-use super::body_body_key::剛体どうしの接触の鍵;
-use super::body_static_key::剛体と静的世界の接触の鍵;
-use super::contact_history::接触の履歴;
+use super::super::静止摩擦::{剛体と静的世界の静止摩擦の錨, 剛体どうしの静止摩擦の錨};
 use super::continuation_record::接触の継続の記録;
 use super::entry::接触の履歴の項目;
+use super::剛体と静的世界の接触の鍵def::剛体と静的世界の接触の鍵;
+use super::剛体どうしの接触の鍵def::剛体どうしの接触の鍵;
+use super::接触の履歴def::接触の履歴;
 
 /// 剛体と剛体の接触が刻みを跨いで保つ値。
 pub type 剛体どうしの接触の継続の記録 = 接触の継続の記録<剛体どうしの静止摩擦の錨>;

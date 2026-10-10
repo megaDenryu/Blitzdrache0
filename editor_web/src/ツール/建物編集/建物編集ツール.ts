@@ -49,11 +49,11 @@ export class 建物編集ツール extends LV2HtmlComponentBase {
         this.画面.部品.三次元.いまの枠の大きさへ合わせる(ピクセル比)
     }
 
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.画面.部品.三次元.描画を始める()
     }
 
-    public 背面になった(): void {
+    public on背面になった(): void {
         this.画面.部品.三次元.描画を止める()
     }
 
@@ -68,8 +68,8 @@ export class 建物編集ツール extends LV2HtmlComponentBase {
     private 画面の出来事を同期サービスへ結ぶ(): void {
         const 部品 = this.画面.部品
         部品.建物名.配線する({
-            on表示名が入力された: (入力中の表示名) => this.同期.表示名が入力された(入力中の表示名),
-            on表示名が決まった: (新しい表示名) => this.同期.表示名が決まった(新しい表示名),
+            on表示名の入力: (入力中の表示名) => this.同期.on表示名の入力(入力中の表示名),
+            on表示名の確定: (新しい表示名) => this.同期.on表示名の確定(新しい表示名),
         })
         部品.操作帯.配線する({
             on取り消す: () => this.同期.取り消す(),

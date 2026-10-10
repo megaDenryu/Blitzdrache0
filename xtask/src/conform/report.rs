@@ -18,7 +18,7 @@ pub struct 検査の報告 {
 }
 
 impl 検査の報告 {
-    pub const fn 生成する(違反一覧: Vec<違反>, 警告一覧: Vec<警告>) -> Self {
+    pub const fn new(違反一覧: Vec<違反>, 警告一覧: Vec<警告>) -> Self {
         Self {
             違反一覧,
             警告一覧,

@@ -8,12 +8,12 @@
 //! 個体別の段の記憶だけを引数で受けるのは、記憶が群ごとに1つあり、その寿命を群の登録を持つ側が握るためである。
 //! この型が持てるのは群をまたいで1本しかない受け皿と分布の2つだけである。
 //!
-//! 走査そのものは`combined_select`と`caster_distance_scan`がこの型のメソッドとして持つ。
+//! 走査そのものは`可視判定と詳細段の選択`と`キャスター距離分布の走査`がこの型のメソッドとして持つ。
 
 use blitz_render::段別描画範囲;
 
-use super::caster_distance::キャスター距離分布;
-use super::stage_tray::段別ID受け皿;
+use super::キャスター距離分布def::キャスター距離分布;
+use super::詳細段別の受け皿::段別ID受け皿;
 
 #[derive(Default)]
 pub struct 可視個体と段の選別係 {
@@ -22,7 +22,7 @@ pub struct 可視個体と段の選別係 {
 }
 
 impl 可視個体と段の選別係 {
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self::default()
     }
 

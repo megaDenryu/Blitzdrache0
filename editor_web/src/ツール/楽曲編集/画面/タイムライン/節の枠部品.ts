@@ -6,11 +6,11 @@ import type { カード位置 } from '../../編集モデル/index.ts'
 import type { カード部品 } from './カード部品.ts'
 import { 節の操作ボタン群 } from './節の操作ボタン群.ts'
 import type { 節の操作の押せるか } from './節の操作の押せるかを計算する.ts'
-import type { 節の操作の種類 } from './節の操作の種類.ts'
+import type { 節の操作Kind } from './節の操作の種類.ts'
 import { 節の枠, 節の枠見出し, 節の枠見出し文言, 節の枠見出し操作, 節の枠カード列 } from './スタイル.css.ts'
 
 export interface I節の枠配線 {
-    readonly on操作: (種類: 節の操作の種類) => void
+    readonly on操作: (種類: 節の操作Kind) => void
     readonly on繰り返し回数変更: (新しい繰り返し回数: number) => void
 }
 

@@ -3,7 +3,7 @@
 //! 命令は経路を封鎖できる経路の識別子でしか指せない。封鎖できない経路(脇道・山道)を閉じる命令は、型の上で作れない(2026-09-26 オーナー裁定)。
 //! 時間による開閉は命令でなく、状態遷移パラメータの時刻から規則が判断する。そのため時刻だけを進める刻みのために `命令が無い` の選択肢を持つ。
 
-use blitz_design::{Mコマンド, M不変データ, M状態遷移が受け取る命令};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use super::封鎖できる経路::封鎖できる経路の識別子;
 use super::開閉の予定::経路の開閉;
@@ -11,17 +11,17 @@ use super::開閉の規則::経路の開閉の変化;
 
 /// 開閉の状態遷移へ与える命令。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 経路の開閉の命令 {
+pub enum 経路の開閉Command {
     経路を閉じる { 経路: 封鎖できる経路の識別子 },
     経路を開く { 経路: 封鎖できる経路の識別子 },
     命令が無い,
 }
 
-impl M不変データ for 経路の開閉の命令 {}
-impl Mコマンド for 経路の開閉の命令 {}
-impl M状態遷移が受け取る命令 for 経路の開閉の命令 {}
+impl M不変Data for 経路の開閉Command {}
+impl MCommand for 経路の開閉Command {}
+impl MStateMachineCommandInput for 経路の開閉Command {}
 
-impl 経路の開閉の命令 {
+impl 経路の開閉Command {
     /// 命令が指す経路。命令が無ければ無しである。
     pub fn 指す経路(&self) -> Option<&封鎖できる経路の識別子> {
         match self {
@@ -33,8 +33,8 @@ impl 経路の開閉の命令 {
     /// 命令が求める開閉の変化。命令が無ければ無しである。
     pub(super) fn 開閉の変化(&self) -> Option<経路の開閉の変化> {
         match self {
-            Self::経路を閉じる { 経路 } => Some(経路の開閉の変化::生成する(経路.clone(), 経路の開閉::閉じている)),
-            Self::経路を開く { 経路 } => Some(経路の開閉の変化::生成する(経路.clone(), 経路の開閉::開いている)),
+            Self::経路を閉じる { 経路 } => Some(経路の開閉の変化::new(経路.clone(), 経路の開閉::閉じている)),
+            Self::経路を開く { 経路 } => Some(経路の開閉の変化::new(経路.clone(), 経路の開閉::開いている)),
             Self::命令が無い => None,
         }
     }

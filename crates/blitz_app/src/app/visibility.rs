@@ -1,19 +1,24 @@
 //! 可視判定と個体別LODの配線。束ごとの可視材料と個体別の段の記憶を保持し、毎フレームカメラ視錐台と距離区分ごとの光空間直方体を作って群ごとに描く個体の並びを決め、レンダラーが読むID列・段のパス別区間・選択の一覧へ写す。
 //! 判定と選択の規則そのものはエンジン側の純ロジックが持ち、ここは材料の出し入れと呼び出しだけを行う。
-//! 判定範囲の組み立ては`judgment_range`、距離の刻みと幅は`settings`、束の出入りは`registry`、1フレームの走査は`frame_select`にある。
+//! 判定範囲の組み立ては`判定範囲の組def`、距離の刻みと幅は`settings`、束の出入りは`registry`、1フレームの走査は`フレームごとの選択`にある。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」「個体別LOD」、`_doc/設計/空と時間帯と遠距離シャドウ.md`「可視ID列の距離区分別の区間(4区分並べの後継)」
 
-mod frame_select;
-mod judgment_range;
+#[path = "visibility/registry.rs"]
 mod registry;
+#[path = "visibility/settings.rs"]
 mod settings;
+#[path = "visibility/tray.rs"]
 mod tray;
+#[path = "visibility/フレームごとの選択.rs"]
+mod フレームごとの選択;
+#[path = "visibility/判定範囲の組def.rs"]
+mod 判定範囲の組def;
 
 use blitz_engine::個体詳細段選択設定;
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{ライティング入力, 描画束ID};
 
-use crate::error::起動エラー;
+use crate::error::起動Error;
 use blitz_scene_conversion::群可視材料の登録;
 pub(in crate::app) use settings::選別のつまみ;
 pub(super) use tray::可視選択受け皿;
@@ -27,12 +32,12 @@ pub(super) struct 可視判定配線 {
 }
 
 impl 可視判定配線 {
-    pub(super) fn 生成する(つまみ: 選別のつまみ) -> Self {
+    pub(super) fn new(つまみ: 選別のつまみ) -> Self {
         Self {
             つまみ,
             設定: settings::段の閾値設定を作る(),
             台帳: registry::群可視材料台帳::default(),
-            受け皿: 可視選択受け皿::生成する(),
+            受け皿: 可視選択受け皿::new(),
         }
     }
 
@@ -48,12 +53,12 @@ impl 可視判定配線 {
         self.台帳.全束を解除する();
     }
 
-    /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。カメラ視錐台と距離区分ごとの直方体はすべてカメラ相対フレームで導く(`judgment_range`)。
-    pub(super) fn 判定する(&mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置) -> Result<(), 起動エラー> {
-        let 判定範囲 = judgment_range::判定範囲の組を組み立てる(ビュー射影, ライティング, カメラ大域原点)?;
+    /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。カメラ視錐台と距離区分ごとの直方体はすべてカメラ相対フレームで導く(`判定範囲の組def`)。
+    pub(super) fn try_判定する(&mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置) -> Result<(), 起動Error> {
+        let 判定範囲 = 判定範囲の組def::判定範囲の組::try_fromビュー射影とライティング(ビュー射影, ライティング, カメラ大域原点)?;
         self.受け皿.空にする();
-        self.受け皿.解像度密度を据える(判定範囲.解像度密度);
-        let 計数 = frame_select::一フレーム分を選ぶ(&mut frame_select::選択の条件 {
+        self.受け皿.set解像度密度(判定範囲.解像度密度);
+        let 計数 = フレームごとの選択::try_一フレーム分を選ぶ(&mut フレームごとの選択::選択の条件 {
             視錐台: 判定範囲.カメラ,
             距離区分別のライト: 判定範囲.距離区分別のライト,
             カメラ大域原点,
@@ -62,7 +67,7 @@ impl 可視判定配線 {
             台帳: &mut self.台帳,
             受け皿: &mut self.受け皿,
         })?;
-        self.受け皿.計数を据える(計数);
+        self.受け皿.set計数(計数);
         Ok(())
     }
 

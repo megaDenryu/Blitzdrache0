@@ -6,10 +6,10 @@
 //!
 //! 注意: この積分は`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
 
-use super::multiscatter_step::{区間の条件, 区間を積む, 地面の照り返しを足す};
+use super::多重散乱の区間を積む::{区間の条件, 区間を積む, 地面の照り返しを足す};
 use crate::atmosphere::geometry::intersect::最近の球交差距離;
 use crate::atmosphere::geometry::vector3::進む;
-use crate::atmosphere::table::transmittance_table::透過率表;
+use crate::atmosphere::table::透過率表::透過率表;
 use crate::atmosphere::大気散乱媒体;
 
 /// 経路を刻む区間の数。Hillaire 2020実装の多重散乱のベイク済み画像と同じ20区間を採る。
@@ -29,7 +29,7 @@ pub(in crate::atmosphere) fn 経路を積分する(媒体: &大気散乱媒体, 
     let 下端 = f64::from(媒体.消散().下端半径().値());
     let 上端 = f64::from(媒体.消散().上端半径().値());
     let 地表まで = 最近の球交差距離(観測位置, 視線, 下端);
-    let 経路長 = 経路長を決める(地表まで, 最近の球交差距離(観測位置, 視線, 上端));
+    let 経路長 = calc経路長(地表まで, 最近の球交差距離(観測位置, 視線, 上端));
     let mut 積分 = 経路の積分 { 放射輝度: [0.0; 3], 残存率: [0.0; 3] };
     if 経路長 <= 0.0 {
         return 積分;
@@ -55,7 +55,7 @@ pub(in crate::atmosphere) fn 経路を積分する(媒体: &大気散乱媒体, 
 
 /// 地表と大気上端のどちらへ先に当たるかで経路の終わりを決める。交差の無い向きは負で表され、経路長0になる。
 /// スカイビューの積分も同じ決め方を使うため、2つの経路の終わりの定義がこの1箇所で揃う。
-pub(in crate::atmosphere) fn 経路長を決める(地表まで: f64, 上端まで: f64) -> f64 {
+pub(in crate::atmosphere) fn calc経路長(地表まで: f64, 上端まで: f64) -> f64 {
     if 地表まで < 0.0 {
         return 上端まで.max(0.0);
     }

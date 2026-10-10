@@ -9,7 +9,7 @@ export class 選んだ建物への操作ボタン extends ButtonC {
         this.setTooltip(見出し)
     }
 
-    public 有効状態を設定する(有効: boolean): this {
+    public set有効状態(有効: boolean): this {
         this.setDisabled(!有効)
         return this
     }

@@ -1,11 +1,11 @@
 // セルが占めるビュー空間の錐台と、そこへ余裕を掛ける工程。受け取るのはセルの3軸の添字と写像のパラメータ、
 // 返すのは判定に使う錐台である。束縛先を1つも読まない。
-// 注意: この形は`crates/blitz_render/src/clustered_lighting/cell_frustum.rs`と`cell_correspondence.rs`の写しである。
+// 注意: この形は`crates/blitz_render/src/クラスタ多光源/cell_frustum.rs`と`cell_correspondence.rs`の写しである。
 // 6つの平面でなく奥行きの区間と傾きの区間で持つのは、側面の4つが原点を通り`成分 = 傾き × 奥行き`という
 // 同じ形をしているためである。
 // 余裕を掛けるのは、狭いままの錐台が光の届く画素で光を落とし絵の欠損になるのに対し、広げた錐台は光を1件
 // 余計に評価する費用にしかならないためである
-// (正本と理由は`crates/blitz_render/src/clustered_lighting/cell_boundary_margin.rs`)。
+// (正本と理由は`crates/blitz_render/src/クラスタ多光源/セルの境界の余白.rs`)。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import cluster_mapping;

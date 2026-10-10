@@ -38,7 +38,7 @@ export class 頂点のドラッグ {
         return 結果
     }
 
-    public 写しで置き換える(一覧: readonly 等高線[]): readonly 等高線[] {
+    public with写し(一覧: readonly 等高線[]): readonly 等高線[] {
         if (this._当たり === null || this._写し === null) return 一覧
         const 写し = this._写し
         return 一覧.map((線, 添字) => (添字 === this._当たり?.線の添字 ? 写し : 線))

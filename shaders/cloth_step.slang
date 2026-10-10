@@ -6,7 +6,7 @@
 //   b8=スキン済み頂点 b9=目標の更新対応(u32x2/件: 目標拘束添字・スキン頂点添字) b10=ラグランジュ乗数(float/拘束。距離拘束の後ろに目標拘束、その後ろに曲げ拘束が続く。刻みの開始で0へ戻す)
 //   b11=目標拘束の引数(u32+float/拘束: 粒子添字・コンプライアンス) b12=目標位置(float4/拘束: xyz=目標位置, w=有効(1.0)か無効(0.0))
 //   b13=曲げ拘束の引数(uint4+float2/拘束: 辺a・辺b・翼c・翼dの添字・静止角・曲げのコンプライアンス。彩色で色ごとに並べ替えた順。乗数は目標拘束の後ろに続く)
-// 束縛番号の正本は`crates/blitz_render/src/vulkan/cloth/descriptor.rs`、拘束と乗数と目標拘束のレイアウトの正本は`crates/blitz_sim/src/gpu_layout/xpbd.rs`である。
+// 束縛番号の正本は`crates/blitz_render/src/vulkan/cloth/descriptor.rs`、拘束と乗数と目標拘束のレイアウトの正本は`crates/blitz_sim/src/gpuレイアウト/xpbd.rs`である。
 // 介入レイアウト(blitz_sim::interventionの仕様と一致): 種別u32(0=目標拘束を有効にする,1=目標拘束を無効にする,2=インパルス)+
 // 目標拘束添字u32+パディングu32x2+float4(有効にする=目標位置xyz / インパルス=xyz位置)。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。

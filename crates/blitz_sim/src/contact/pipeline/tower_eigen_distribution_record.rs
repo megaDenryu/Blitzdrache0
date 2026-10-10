@@ -1,7 +1,7 @@
 //! Issue #103の段階A2の計測3のうち、箱10段の塔(細分16・本番の適用規則)の側の計器。剛体どうしの接触の混合連立方程式に
 //! ついて、固有の向きが偽の固有値の下限のどれだけ上に居るかと、その向きを捨てずに解いたときの増分 |β_k| ÷ λ_k の
 //! 最大を刻みごとに綴る。候補(α)は下限のすぐ上の向きも解くため、そこに向きが居れば増分が桁で膨れる。
-//! 坂の側は `crates/blitz_sim/src/contact/scene/numeric_contract_record/tolerance_dependence/eigen_direction_switch/eigen_floor_band.rs` が別に綴る。
+//! 坂の側は `crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/固有値の下限の帯.rs` が別に綴る。
 //! 塔の場面と刻みの進め方は`tower_row_admission_record`と同じ`箱の塔の場面を作る(10, false)`である。合否は判定しない。
 //! 実行は `cargo test -p blitz_sim --release 偽の固有値の下限の帯_塔 -- --ignored --nocapture` である。
 //! 参照: `_doc/計測/剛体の接触の静止摩擦の許容差依存の診断_2026-09-09.md`

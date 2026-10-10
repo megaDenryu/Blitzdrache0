@@ -64,7 +64,6 @@ describe('チャンク構造のbigint乱数の種往復テスト', () => {
             不正フィールド: 999n,
         }
         assert.throws(() => {
-            // @ts-expect-error テスト用不正型入力
             チャンク構造をJSON文字列へ直列化する(不正データ)
         }, /予期しないbigintフィールド/)
     })

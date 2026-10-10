@@ -8,10 +8,10 @@ use ash::vk;
 
 use super::validation;
 use super::ウィンドウなし実行GPU環境;
-use crate::error::レンダラーエラー;
-use crate::validation_counter::検証カウンタ;
-use crate::vulkan::tracked_device::GPUデバイス;
-use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
+use crate::error::レンダラーError;
+use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
+use crate::検証カウンタdef::検証カウンタ;
 
 /// インスタンスから作る論理デバイス側の一式。生成の途中で失敗したときにインスタンスを別に片付けられるよう、
 /// インスタンスとは別の組で返す。
@@ -24,12 +24,12 @@ struct デバイス一式 {
 }
 
 impl ウィンドウなし実行GPU環境 {
-    pub(crate) fn 生成する() -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new() -> Result<Self, レンダラーError> {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };
-        let 検証カウンタ = 検証カウンタ::生成する();
-        let 検証 = validation::検証つきインスタンスを作る(&entry, &検証カウンタ)?;
-        match デバイス一式を作る(&検証.instance) {
+        let 検証カウンタ = 検証カウンタ::new();
+        let 検証 = validation::検証つきインスタンス::try_new(&entry, &検証カウンタ)?;
+        match デバイス一式::try_fromインスタンス(&検証.instance) {
             Ok(一式) => Ok(Self {
                 entry,
                 検証,
@@ -39,7 +39,7 @@ impl ウィンドウなし実行GPU環境 {
                 queue: 一式.queue,
                 キューファミリ添字: 一式.キューファミリ添字,
                 command_pool: 一式.command_pool,
-                未送信のコマンドバッファ数: 未送信のコマンドバッファ数::零から数え始める(),
+                未送信のコマンドバッファ数: 未送信のコマンドバッファ数::default(),
             }),
             Err(誤り) => {
                 検証.破棄する();
@@ -49,29 +49,31 @@ impl ウィンドウなし実行GPU環境 {
     }
 }
 
-fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーエラー> {
-    let (physical_device, キューファミリ添字) = super::select::物理デバイスとキューファミリを選定する(instance)?;
-    let (device, queue) = 論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
-    let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
-    // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
-    let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
-        Ok(pool) => pool,
-        Err(誤り) => {
-            // 安全性: deviceはこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_device(None) };
-            return Err(誤り.into());
-        }
-    };
-    Ok(デバイス一式 {
-        physical_device,
-        device,
-        queue,
-        キューファミリ添字,
-        command_pool,
-    })
+impl デバイス一式 {
+    fn try_fromインスタンス(instance: &ash::Instance) -> Result<Self, レンダラーError> {
+        let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
+        let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
+        let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
+        // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
+        let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
+            Ok(pool) => pool,
+            Err(誤り) => {
+                // 安全性: deviceはこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_device(None) };
+                return Err(誤り.into());
+            }
+        };
+        Ok(Self {
+            physical_device,
+            device,
+            queue,
+            キューファミリ添字,
+            command_pool,
+        })
+    }
 }
 
-fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーエラー> {
+fn try_論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
     let キュー優先度 = [1.0_f32];
     let キュー生成情報 = [vk::DeviceQueueCreateInfo::default().queue_family_index(キューファミリ添字).queue_priorities(&キュー優先度)];
     let mut vulkan13機能 = vk::PhysicalDeviceVulkan13Features::default().synchronization2(true);
@@ -82,5 +84,5 @@ fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::Ph
     let queue = unsafe { device.get_device_queue(キューファミリ添字, 0) };
     // 安全性: physical_deviceは選定済みで有効。
     let メモリ確保上限 = unsafe { instance.get_physical_device_properties(physical_device) }.limits.max_memory_allocation_count;
-    Ok((GPUデバイス::生成する(device, メモリ確保上限), queue))
+    Ok((GPUデバイス::new(device, メモリ確保上限), queue))
 }

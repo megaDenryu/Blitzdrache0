@@ -6,11 +6,12 @@
 //! 参照: `_doc/設計/設計オントロジー.md` 第8節。
 
 #[cfg(test)]
-mod specification_tests;
-#[path = "specification/命題名の定義.rs"]
-mod 命題名の定義;
+#[path = "specification/命題の集合tests.rs"]
+mod 命題の集合tests;
+#[path = "specification/命題名def.rs"]
+mod 命題名def;
 
-pub use 命題名の定義::命題名;
+pub use 命題名def::命題名;
 
 use super::evidence::{反例, 未決定の理由, 検証結果};
 use super::proposition::命題;
@@ -39,7 +40,7 @@ pub struct 検証の集計 {
 
 impl 名前付きの命題 {
     /// 名前と命題から1件を組む。
-    pub fn 生成する(名前: 命題名, 命題: 命題) -> Self {
+    pub fn new(名前: 命題名, 命題: 命題) -> Self {
         Self { 名前, 命題 }
     }
 
@@ -56,7 +57,7 @@ impl 名前付きの命題 {
 
 impl 命題の集合 {
     /// 集合の名前と命題の並びから組む。
-    pub fn 生成する(名前: 命題名, 命題一覧: Vec<名前付きの命題>) -> Self {
+    pub fn new(名前: 命題名, 命題一覧: Vec<名前付きの命題>) -> Self {
         Self { 名前, 命題一覧 }
     }
 
@@ -71,10 +72,10 @@ impl 命題の集合 {
     }
 
     /// 全件を検証し、結果ごとに数える。未決定を反証済みへ混ぜない。
-    pub fn 全件を検証する(&self, 検証器: &dyn 命題の検証器) -> 検証の集計 {
-        let mut 集計 = 検証の集計::空を生成する();
+    pub fn check全件(&self, 検証器: &dyn 命題の検証器) -> 検証の集計 {
+        let mut 集計 = 検証の集計::empty();
         for 名前付き in &self.命題一覧 {
-            集計.結果を数える(名前付き.名前(), 検証器.検証する(名前付き.命題()));
+            集計.結果を数える(名前付き.名前(), 検証器.check命題(名前付き.命題()));
         }
         集計
     }
@@ -82,7 +83,7 @@ impl 命題の集合 {
 
 impl 検証の集計 {
     /// 1件も数えていない集計を組む。
-    fn 空を生成する() -> Self {
+    fn empty() -> Self {
         Self {
             証明済みの件数: 0,
             反証済みの一覧: Vec::new(),

@@ -4,119 +4,119 @@
 //! このファイルは100行を超える。Rustが子のモジュールの宣言を親のファイルへ集めることを要求し、日本語のモジュール名は宣言ごとに `#[path]` の1行を要するためである。
 //! 並びは子のモジュールの宣言的な一覧であり、中間のモジュールへ分けると一覧性が壊れ、長さだけを理由にした分割になる。
 
-#[path = "設計関係の抽出/marker_concept.rs"]
-mod marker_concept;
-#[path = "設計関係の抽出/ontology_scope.rs"]
-mod ontology_scope;
-#[path = "設計関係の抽出/positional_types.rs"]
-mod positional_types;
 #[path = "設計関係の抽出/エンティティの識別子の関連型の抽出.rs"]
 mod エンティティの識別子の関連型の抽出;
 #[path = "設計関係の抽出/トレイトの宣言の行.rs"]
 mod トレイトの宣言の行;
 #[path = "設計関係の抽出/マーカーの実装の抽出.rs"]
 mod マーカーの実装の抽出;
+#[path = "設計関係の抽出/マーカーの概念.rs"]
+mod マーカーの概念;
 #[path = "設計関係の抽出/上位トレイトの宣言の抽出.rs"]
 mod 上位トレイトの宣言の抽出;
-#[path = "設計関係の抽出/保証範囲の外の構文の定義.rs"]
-mod 保証範囲の外の構文の定義;
+#[path = "設計関係の抽出/位置で並べた型.rs"]
+mod 位置で並べた型;
+#[path = "設計関係の抽出/保証範囲の外の構文def.rs"]
+mod 保証範囲の外の構文def;
 #[path = "設計関係の抽出/型定義の宣言の行.rs"]
 mod 型定義の宣言の行;
 #[path = "設計関係の抽出/型定義の本体の行.rs"]
 mod 型定義の本体の行;
 #[path = "設計関係の抽出/宣言1件のフィールドの型の表記の抽出.rs"]
 mod 宣言1件のフィールドの型の表記の抽出;
-#[path = "設計関係の抽出/役割に包まれた関数のパスの定義.rs"]
-mod 役割に包まれた関数のパスの定義;
+#[path = "設計関係の抽出/役割に包まれた関数のパスdef.rs"]
+mod 役割に包まれた関数のパスdef;
 #[path = "設計関係の抽出/役割の使用箇所.rs"]
 mod 役割の使用箇所;
 #[path = "設計関係の抽出/折れた役割の宣言.rs"]
 mod 折れた役割の宣言;
-#[path = "設計関係の抽出/抽出できなかった理由の区分の定義.rs"]
-mod 抽出できなかった理由の区分の定義;
-#[path = "設計関係の抽出/抽出できなかった行の定義.rs"]
-mod 抽出できなかった行の定義;
+#[path = "設計関係の抽出/抽出できなかった理由の区分def.rs"]
+mod 抽出できなかった理由の区分def;
+#[path = "設計関係の抽出/抽出できなかった行def.rs"]
+mod 抽出できなかった行def;
 #[path = "設計関係の抽出/抽出の入口.rs"]
 mod 抽出の入口;
 #[path = "設計関係の抽出/抽出の成果と欠け.rs"]
 mod 抽出の成果と欠け;
-#[path = "設計関係の抽出/抽出対象のソース群の定義.rs"]
-mod 抽出対象のソース群の定義;
+#[path = "設計関係の抽出/抽出対象のソース群def.rs"]
+mod 抽出対象のソース群def;
 #[path = "設計関係の抽出/本番のソース.rs"]
 mod 本番のソース;
 #[path = "設計関係の抽出/本番の行.rs"]
 mod 本番の行;
 #[path = "設計関係の抽出/構造体のフィールドの抽出.rs"]
 mod 構造体のフィールドの抽出;
+#[path = "設計関係の抽出/設計オントロジーの適用範囲.rs"]
+mod 設計オントロジーの適用範囲;
 #[path = "設計関係の抽出/関数の役割の宣言の抽出.rs"]
 mod 関数の役割の宣言の抽出;
 
 #[cfg(test)]
-#[path = "設計関係の抽出/entity_identifier_tests.rs"]
-mod entity_identifier_tests;
+#[path = "設計関係の抽出/エンティティの識別子tests.rs"]
+mod エンティティの識別子tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/function_role_tests.rs"]
-mod function_role_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/held_field_tests.rs"]
-mod held_field_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/marker_impl_tests.rs"]
-mod marker_impl_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/owner_implementation_tests.rs"]
-mod owner_implementation_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/supertrait_tests.rs"]
-mod supertrait_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/wrapped_function_path_tests.rs"]
-mod wrapped_function_path_tests;
-#[cfg(test)]
-#[path = "設計関係の抽出/フレーム型の一覧の実物との突き合わせの試験.rs"]
-mod フレーム型の一覧の実物との突き合わせの試験;
+#[path = "設計関係の抽出/フレーム型の一覧の実物との突き合わせtests.rs"]
+mod フレーム型の一覧の実物との突き合わせtests;
 #[cfg(test)]
 #[path = "設計関係の抽出/フレーム型の定義の原文の読み取り.rs"]
 mod フレーム型の定義の原文の読み取り;
 #[cfg(test)]
-#[path = "設計関係の抽出/可視性の前置きを持つ宣言の試験.rs"]
-mod 可視性の前置きを持つ宣言の試験;
+#[path = "設計関係の抽出/マーカーの実装tests.rs"]
+mod マーカーの実装tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/同じ文の複数の役割の使用の試験.rs"]
-mod 同じ文の複数の役割の使用の試験;
+#[path = "設計関係の抽出/上位トレイトtests.rs"]
+mod 上位トレイトtests;
 #[cfg(test)]
-#[path = "設計関係の抽出/型定義の宣言の行の試験.rs"]
-mod 型定義の宣言の行の試験;
+#[path = "設計関係の抽出/保持するフィールドtests.rs"]
+mod 保持するフィールドtests;
 #[cfg(test)]
-#[path = "設計関係の抽出/定義をたどれない型への問いの試験.rs"]
-mod 定義をたどれない型への問いの試験;
+#[path = "設計関係の抽出/可視性の前置きを持つ宣言tests.rs"]
+mod 可視性の前置きを持つ宣言tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/実物のクレートの試験.rs"]
-mod 実物のクレートの試験;
+#[path = "設計関係の抽出/同じ文の複数の役割の使用tests.rs"]
+mod 同じ文の複数の役割の使用tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/形を縮めた状態遷移と問い合わせの役割の使用箇所の試験.rs"]
-mod 形を縮めた状態遷移と問い合わせの役割の使用箇所の試験;
+#[path = "設計関係の抽出/型定義の宣言の行tests.rs"]
+mod 型定義の宣言の行tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/役割の型引数の入れ子の試験.rs"]
-mod 役割の型引数の入れ子の試験;
+#[path = "設計関係の抽出/定義をたどれない型への問いtests.rs"]
+mod 定義をたどれない型への問いtests;
 #[cfg(test)]
-#[path = "設計関係の抽出/折れた実装の見出しの試験.rs"]
-mod 折れた実装の見出しの試験;
+#[path = "設計関係の抽出/実物のクレートtests.rs"]
+mod 実物のクレートtests;
 #[cfg(test)]
-#[path = "設計関係の抽出/抽出の試験の段取り.rs"]
-mod 抽出の試験の段取り;
+#[path = "設計関係の抽出/形を縮めた状態遷移と問い合わせの役割の使用箇所tests.rs"]
+mod 形を縮めた状態遷移と問い合わせの役割の使用箇所tests;
 #[cfg(test)]
-#[path = "設計関係の抽出/本番の範囲の試験.rs"]
-mod 本番の範囲の試験;
+#[path = "設計関係の抽出/役割に包まれた関数のパスtests.rs"]
+mod 役割に包まれた関数のパスtests;
 #[cfg(test)]
-#[path = "設計関係の抽出/表記が名指す型の試験.rs"]
-mod 表記が名指す型の試験;
+#[path = "設計関係の抽出/役割の型引数の入れ子tests.rs"]
+mod 役割の型引数の入れ子tests;
+#[cfg(test)]
+#[path = "設計関係の抽出/所有者の実装tests.rs"]
+mod 所有者の実装tests;
+#[cfg(test)]
+#[path = "設計関係の抽出/折れた実装の見出しtests.rs"]
+mod 折れた実装の見出しtests;
+#[cfg(test)]
+#[path = "設計関係の抽出/抽出test準備.rs"]
+mod 抽出test準備;
+#[cfg(test)]
+#[path = "設計関係の抽出/本番の範囲tests.rs"]
+mod 本番の範囲tests;
+#[cfg(test)]
+#[path = "設計関係の抽出/表記が名指す型tests.rs"]
+mod 表記が名指す型tests;
+#[cfg(test)]
+#[path = "設計関係の抽出/関数の役割tests.rs"]
+mod 関数の役割tests;
 
 #[cfg(test)]
-pub use marker_concept::{設計解釈マーカーの参照, 設計解釈マーカーの正本のモジュールパス};
-pub use 保証範囲の外の構文の定義::保証範囲の外の構文;
-pub use 抽出できなかった行の定義::{抽出できなかった理由, 抽出できなかった行};
-pub use 抽出の入口::設計関係グラフを抽出する;
-pub use 抽出の成果と欠け::抽出した設計関係グラフと抽出の欠け;
+pub use マーカーの概念::{設計解釈マーカーの参照, 設計解釈マーカーの正本のモジュールパス};
+pub use 保証範囲の外の構文def::保証範囲の外の構文;
 #[cfg(test)]
-pub use 抽出の試験の段取り::原文から設計関係グラフと抽出の欠けを組む;
+pub use 抽出test準備::原文から設計関係グラフと抽出の欠けを組む;
+pub use 抽出できなかった行def::{抽出できなかった行, 設計関係の抽出Error};
+pub use 抽出の入口::try_設計関係グラフを抽出する;
+pub use 抽出の成果と欠け::抽出した設計関係グラフと抽出の欠け;

@@ -7,15 +7,20 @@
 //! 順位(50・95・99など)を識別子の文字列へ焼き込まず、値として受け渡すのもこの層の役目である。
 //! 焼き込むと、順位を1つ足すたびに型のフィールドと関数が1つずつ増え、99.9のように整数でない順位を指せない。
 
-mod ascending_samples;
-mod percentile_rank;
-mod rank_index_rule;
-mod total_order;
+#[path = "statistics/パーセンタイル順位def.rs"]
+mod パーセンタイル順位def;
+#[path = "statistics/全順序で比べられる値def.rs"]
+mod 全順序で比べられる値def;
+#[path = "statistics/昇順に並べた標本listdef.rs"]
+mod 昇順に並べた標本listdef;
+#[path = "statistics/順位から添字を選ぶ規則def.rs"]
+mod 順位から添字を選ぶ規則def;
 
 #[cfg(test)]
-mod statistics_tests;
+#[path = "statistics/統計tests.rs"]
+mod 統計tests;
 
-pub use ascending_samples::昇順に並べた標本列;
-pub use percentile_rank::パーセンタイル順位;
-pub use rank_index_rule::順位から添字を選ぶ規則;
-pub use total_order::全順序で比べられる値;
+pub use パーセンタイル順位def::パーセンタイル順位;
+pub use 全順序で比べられる値def::全順序で比べられる値;
+pub use 昇順に並べた標本listdef::昇順に並べた標本List;
+pub use 順位から添字を選ぶ規則def::順位から添字を選ぶ規則;

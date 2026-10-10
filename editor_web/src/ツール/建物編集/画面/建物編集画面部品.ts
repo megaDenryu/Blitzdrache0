@@ -21,7 +21,7 @@ export class 建物編集画面部品 {
         public readonly 部品の棚: 部品の棚,
     ) {}
 
-    public static 作る(建物定義ID: 建物定義ID): 建物編集画面部品 {
+    public static create(建物定義ID: 建物定義ID): 建物編集画面部品 {
         return new 建物編集画面部品(
             new 建物名の欄(建物定義ID),
             new 建物ぜんたいの操作帯(),

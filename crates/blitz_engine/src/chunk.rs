@@ -1,8 +1,10 @@
 //! チャンク: 世界のストリーミング単位を一意に決める座標。
 //! アセット層の所有チャンクとストリーミング層の格子・台帳が同じ識別子を共有するため、どちらの下にも置かず独立させる。
 
-mod chunk_coordinate;
+#[path = "chunk/チャンク座標def.rs"]
+mod チャンク座標def;
 #[cfg(test)]
-mod chunk_coordinate_tests;
+#[path = "chunk/チャンク座標tests.rs"]
+mod チャンク座標tests;
 
-pub use chunk_coordinate::チャンク座標;
+pub use チャンク座標def::チャンク座標;

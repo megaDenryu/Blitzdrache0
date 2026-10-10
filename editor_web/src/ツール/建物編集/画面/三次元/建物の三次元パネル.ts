@@ -1,7 +1,7 @@
 import { div, CanvasC, DivC, LV2HtmlComponentBase } from 'sengen-ui'
 import { レイキャスト入力, 描画ループ } from 'SengenThree'
 import type { 升目の座標 } from '../../../../生成/編集資源契約.ts'
-import { 立体の見取りを組み立てる, 見取りの外接箱を求める, type 表示する立体, type 建物の格子の編集モデル } from '../../編集モデル/index.ts'
+import { 立体の見取りを組み立てる, calc見取りの外接箱, type 表示する立体, type 建物の格子の編集モデル } from '../../編集モデル/index.ts'
 import { 建物のシーンを構築する, type 建物のシーン部品束 } from './建物のシーン構築.ts'
 import { 建物の三次元の入力係, type I三次元の触り } from './建物の三次元の入力係.ts'
 import { 操作の案内, 三次元のキャンバス, 三次元の枠 } from './三次元表示のスタイル.css.ts'
@@ -96,9 +96,9 @@ export class 建物の三次元パネル extends LV2HtmlComponentBase {
     }
 
     private カメラを見取りへ合わせる(): void {
-        const 外接箱 = 見取りの外接箱を求める(this._いまの見取り)
-        this._シーン.カメラ制御.注視点を設定する(外接箱.中心メートル.x, 外接箱.中心メートル.y, 外接箱.中心メートル.z)
-        this._シーン.カメラ制御.距離を設定する(外接箱.対角の長さメートル * 距離の余裕)
+        const 外接箱 = calc見取りの外接箱(this._いまの見取り)
+        this._シーン.カメラ制御.set注視点(外接箱.中心メートル.x, 外接箱.中心メートル.y, 外接箱.中心メートル.z)
+        this._シーン.カメラ制御.set距離(外接箱.対角の長さメートル * 距離の余裕)
     }
 
     private キャンバスの実体を取り出す(): HTMLCanvasElement {

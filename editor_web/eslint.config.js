@@ -48,7 +48,7 @@ export default tseslint.config(
         settings: {
             'import/resolver': {
                 typescript: {
-                    project: './tsconfig.json',
+                    project: ['./tsconfig.app.json', './tsconfig.test.json'],
                 },
             },
             'boundaries/include': ['src/**/*.ts'],

@@ -43,7 +43,7 @@ export class 見下ろし図の下地の管理 {
         this._作り直しが要る = true
     }
 
-    public 配色を設定する(配色: Partial<下地の配色>): void {
+    public set配色(配色: Partial<下地の配色>): void {
         this._配色 = { ...this._配色, ...配色 }
         this._作り直しが要る = true
     }

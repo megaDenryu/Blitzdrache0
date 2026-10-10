@@ -1,7 +1,7 @@
 import { DataTexture, RGBAFormat, UnsignedByteType, LinearFilter, ClampToEdgeWrapping, Color, ShaderMaterial } from 'three'
 import { メッシュ部品, ジオメトリ包み } from 'SengenThree'
 import type { 高さ場, 地表材質 } from '../../../編集モデル/index.ts'
-import { 地形幾何データを生成する, 地形頂点高さを更新する, 高さの範囲を求める } from './地形頂点計算.ts'
+import { 地形幾何データを生成する, 地形頂点高さを更新する, calc高さの範囲 } from './地形頂点計算.ts'
 import { 地形マテリアルを生成する, type 標高グラデーション配色 } from './地形シェーダー.ts'
 import type { 地表材質色 } from './地表材質色.ts'
 
@@ -90,7 +90,7 @@ export class 地形メッシュ部品 extends メッシュ部品<ジオメトリ
     }
 
     private 標高範囲を更新する(高さデータ: Float32Array): void {
-        const 範囲 = 高さの範囲を求める(高さデータ)
+        const 範囲 = calc高さの範囲(高さデータ)
         this.マテリアル.uniforms.elevHeightMin.value = 範囲.最小
         this.マテリアル.uniforms.elevHeightMax.value = 範囲.最大
     }

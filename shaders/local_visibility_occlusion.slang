@@ -2,8 +2,8 @@
 // 標本を半球の面の上に置き、その点が深度画像の中で手前の面に隠れているかを数える。
 // 深度が書かれていない画素と、法線の面が定まらない画素は遮蔽なしへ退避する。空の背景に陰りを描かないこと
 // そのものがこの退避である。
-// 注意: この工程は`crates/blitz_render/src/local_visibility/occlusion_sampling.rs`の写しである。正本はRust側にある。
-// 注意: 記憶画像の形式宣言は`crates/blitz_render/src/vulkan/local_visibility/images.rs`の`局所可視度の形式`
+// 注意: この工程は`crates/blitz_render/src/局所可視性補正/遮蔽の標本抽出.rs`の写しである。正本はRust側にある。
+// 注意: 記憶画像の形式宣言は`crates/blitz_render/src/vulkan/局所可視性の資源def/images.rs`の`局所可視度の形式`
 // (R8G8B8A8_UNORM)と一致させる。Vulkanは形式を宣言した記憶画像の読み書きに画像ビューと同じ形式を要求するため、
 // 食い違うとパイプラインの生成が落ちる。使うのは第1成分だけであり、残りの3成分は書く値を持たない。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。

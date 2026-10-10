@@ -23,7 +23,7 @@ pub struct 契約検査結果 {
 }
 
 impl 契約検査結果 {
-    pub(super) fn 生成する(概要: Option<契約検査概要>, 指摘一覧: Vec<契約指摘>) -> Self {
+    pub(super) fn new(概要: Option<契約検査概要>, 指摘一覧: Vec<契約指摘>) -> Self {
         Self { 概要, 指摘一覧 }
     }
 

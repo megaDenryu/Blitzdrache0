@@ -6,38 +6,54 @@
 //! 判定は保守的である。誤って描くこと(偽陽性)は許すが、誤って消すこと(偽陰性)は許さない。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」「個体別LOD」
 
-mod band_light_box;
-mod band_pass_test;
 mod band_visibility_mode;
-mod bounds_transform;
-mod camera_distance;
-mod caster_distance;
-mod caster_distance_scan;
-mod combined_select;
 mod count;
 mod error;
 mod frustum;
-mod group_material;
-mod instance_sphere;
-mod light_space_interval;
-mod pass_test;
 mod plane;
 mod selector;
-mod shadow_range;
-mod stage_bucket;
-mod stage_tray;
-mod visible_pass_set;
-mod volume_test;
+#[path = "visibility/カメラからの距離.rs"]
+mod カメラからの距離;
+#[path = "visibility/キャスター距離分布def.rs"]
+mod キャスター距離分布def;
+#[path = "visibility/キャスター距離分布の走査.rs"]
+mod キャスター距離分布の走査;
+#[path = "visibility/パス判定def.rs"]
+mod パス判定def;
+#[path = "visibility/個体境界球def.rs"]
+mod 個体境界球def;
+#[path = "visibility/光空間区間def.rs"]
+mod 光空間区間def;
+#[path = "visibility/包囲領域の変換.rs"]
+mod 包囲領域の変換;
+#[path = "visibility/可視パス集合def.rs"]
+mod 可視パス集合def;
+#[path = "visibility/可視判定と詳細段の選択.rs"]
+mod 可視判定と詳細段の選択;
+#[path = "visibility/影の視距離def.rs"]
+mod 影の視距離def;
+#[path = "visibility/群可視材料def.rs"]
+mod 群可視材料def;
+#[path = "visibility/視錐台と境界の交差判定.rs"]
+mod 視錐台と境界の交差判定;
+#[path = "visibility/詳細段別の並べ替え.rs"]
+mod 詳細段別の並べ替え;
+#[path = "visibility/詳細段別の受け皿.rs"]
+mod 詳細段別の受け皿;
+#[path = "visibility/距離区分別の光空間直方体def.rs"]
+mod 距離区分別の光空間直方体def;
+#[path = "visibility/距離区分別の判定def.rs"]
+mod 距離区分別の判定def;
 
-pub use band_light_box::距離区分別の光空間直方体;
 pub use band_visibility_mode::距離区分別の可視判定;
-pub use caster_distance::キャスター距離分布;
-pub use combined_select::{個体選択材料, 段選択方式};
 pub use count::可視判定計数;
-pub use error::可視判定エラー;
+pub use error::可視判定材料の生成Error;
 pub use frustum::視錐台;
-pub use group_material::群可視材料;
-pub use instance_sphere::個体境界球;
-pub use pass_test::可視判定方式;
 pub use selector::可視個体と段の選別係;
-pub use shadow_range::影の視距離;
+pub use キャスター距離分布def::キャスター距離分布;
+pub use パス判定def::可視判定方式;
+pub use 個体境界球def::個体境界球;
+pub use 可視判定と詳細段の選択::{個体選択材料, 段選択方式};
+pub use 影の視距離def::影の視距離;
+pub use 群可視材料def::群可視材料;
+pub use 距離区分別の光空間直方体def::距離区分別の光空間直方体;

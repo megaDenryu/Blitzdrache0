@@ -6,9 +6,9 @@ use ash::vk;
 
 use super::target::読み戻し対象;
 use super::読み戻しの書き込み先;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(crate) struct 読み戻しバッファ {
     バッファ: 専用メモリ付きバッファ,
@@ -17,8 +17,8 @@ pub(crate) struct 読み戻しバッファ {
 
 impl 読み戻しバッファ {
     /// 転送元の画像の寸法と読み戻し対象のぶんの容量を確保し、その寸法を記録する。
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D, 対象: 読み戻し対象) -> Result<Self, レンダラーエラー> {
-        let バッファ = 確保係.読み戻し先のホスト可視バッファを確保する(対象.寸法の画像を写すのに要るバイト数(寸法), vk::BufferUsageFlags::TRANSFER_DST)?;
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D, 対象: 読み戻し対象) -> Result<Self, レンダラーError> {
+        let バッファ = 確保係.try_読み戻し先のホスト可視バッファを確保する(対象.寸法の画像を写すのに要るバイト数(寸法), vk::BufferUsageFlags::TRANSFER_DST)?;
         Ok(Self { バッファ, 寸法 })
     }
 
@@ -33,7 +33,7 @@ impl 読み戻しバッファ {
 
     /// 次のコピーの書き込み先。バッファのハンドルと記録した寸法を対で渡す。
     pub(crate) fn 書き込み先(&self) -> 読み戻しの書き込み先 {
-        読み戻しの書き込み先::生成する(self.バッファ.バッファのハンドル(), self.寸法)
+        読み戻しの書き込み先::new(self.バッファ.バッファのハンドル(), self.寸法)
     }
 
     /// 次のコピーが写す転送元の画像の寸法。
@@ -42,8 +42,8 @@ impl 読み戻しバッファ {
     }
 
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
-    pub(crate) fn バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーエラー> {
-        self.バッファ.ホスト可視のバイト列を写し取る(device, バイト数)
+    pub(crate) fn try_バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーError> {
+        self.バッファ.try_ホスト可視のバイト列を写し取る(device, バイト数)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元(読み戻しは同期的にfence待機済み)が保証する。

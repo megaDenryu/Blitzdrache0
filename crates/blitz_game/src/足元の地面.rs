@@ -5,7 +5,7 @@
 //! この型をゲームロジック層が持つのは、高さの出どころ(高さ場アセット)がエンジンの語彙であり、
 //! ゲームロジック層がその型を名指ししないためである。写しはコンポジションルートの配線が行う。
 
-use blitz_design::{M不変データ, M結果};
+use blitz_design::{MResult, M不変Data};
 use blitz_math::大域メートル;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -15,5 +15,5 @@ pub enum 足元の地面の高さ {
     高さ場から参照した高さ(大域メートル), // 高さ場から参照した地面の高さ
 }
 
-impl M不変データ for 足元の地面の高さ {}
-impl M結果 for 足元の地面の高さ {}
+impl M不変Data for 足元の地面の高さ {}
+impl MResult for 足元の地面の高さ {}

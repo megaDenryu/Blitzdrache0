@@ -10,11 +10,11 @@ export interface I表示面の切替配線 {
 class 表示面ボタン extends ButtonC {
     public constructor(面: 表示面, 選択中: boolean) {
         super({ class: モードボタン, text: 面 })
-        this.選択状態を設定する(選択中)
+        this.set選択状態(選択中)
         this.setTooltip(面 === '三次元' ? '地形を三次元で見て筆でなでる' : '真上から見て等高線と粗マスで地形を描く')
     }
 
-    public 選択状態を設定する(選択中: boolean): this {
+    public set選択状態(選択中: boolean): this {
         this.setAttribute('data-selected', 選択中 ? 'true' : 'false')
         return this
     }
@@ -46,7 +46,7 @@ export class 表示面の切替 extends LV2HtmlComponentBase implements I配線�
 
     public 表示を更新する(面: 表示面): void {
         for (const [候補, ボタン] of this._ボタン表.entries()) {
-            ボタン.選択状態を設定する(候補 === 面)
+            ボタン.set選択状態(候補 === 面)
         }
     }
 }

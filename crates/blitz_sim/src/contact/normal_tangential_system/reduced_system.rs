@@ -5,18 +5,18 @@
 //! 並びの型から分けているのは、こちらが数値を持ち、あちらが番号の対応だけを持つからである。
 //! 解いた行の残差と補正の大きさを測る工程は`reduced_system_residual`が持つ。
 //! 正則化を足さず擬似逆行列で解くのは、この材料が剛体1つの運動では実現できない右辺の成分を含むためである
-//! (理由の全文は `crates/blitz_sim/src/contact/symmetric_system/pseudo_inverse.rs` にある)。
+//! (理由の全文は `crates/blitz_sim/src/contact/symmetric_system/擬似逆行列.rs` にある)。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-use super::super::contact_projection_row::一行の二つの符号付き勾配;
 #[cfg(test)]
 use super::super::symmetric_system::本番の代わりに置く右辺の向きの捨て方;
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 擬似逆行列で解いた増分と捨てた右辺, 法線と接線の連立方程式の行の上限};
-use super::active_set::法線と接線の連立方程式の有効集合;
-use super::row_order::抜き出した行の並び;
+use super::super::接触の射影の行::一行の二つの符号付き勾配;
 use super::system::接触点集合の法線と接線の連立方程式;
+use super::抜き出した行の並びdef::抜き出した行の並び;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 #[cfg(test)]
-use super::tolerance_candidate::偽の固有値の下限を導く取り決め;
+use super::許容差の候補::偽の固有値の下限を導く取り決め;
 
 /// 有効集合の行だけを抜き出した対称な連立方程式。
 pub(super) struct 有効な行だけを抜き出した連立方程式 {

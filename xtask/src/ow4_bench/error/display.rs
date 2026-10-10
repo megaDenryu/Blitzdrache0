@@ -3,9 +3,9 @@
 
 use std::fmt;
 
-use super::物量計測エラー;
+use super::物量計測Error;
 
-impl fmt::Display for 物量計測エラー {
+impl fmt::Display for 物量計測Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),

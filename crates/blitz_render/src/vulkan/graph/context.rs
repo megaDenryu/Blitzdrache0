@@ -3,11 +3,11 @@
 
 use ash::vk;
 
-use super::buffer_registry::バッファレジストリ;
 use super::handle::{バッファハンドル, 画像ハンドル};
-use super::pass_resource_usage::パスリソース使用;
 use super::registry::画像レジストリ;
-use crate::vulkan::command_sink::GPU命令の積み先;
+use super::バッファの登録簿::バッファレジストリ;
+use super::パスリソース使用::パスリソース使用;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 pub(crate) struct GPU命令の積み先と宣言済み資源の取り出し口<'a> {
     積み先: GPU命令の積み先<'a>,
@@ -18,7 +18,7 @@ pub(crate) struct GPU命令の積み先と宣言済み資源の取り出し口<'
 }
 
 impl<'a> GPU命令の積み先と宣言済み資源の取り出し口<'a> {
-    pub(crate) fn 生成する(積み先: GPU命令の積み先<'a>, 画像レジストリ: &'a 画像レジストリ, バッファレジストリ: &'a バッファレジストリ, 使用: パスリソース使用<'a>) -> Self {
+    pub(crate) fn new(積み先: GPU命令の積み先<'a>, 画像レジストリ: &'a 画像レジストリ, バッファレジストリ: &'a バッファレジストリ, 使用: パスリソース使用<'a>) -> Self {
         Self {
             積み先,
             画像レジストリ,

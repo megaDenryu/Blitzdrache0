@@ -9,7 +9,7 @@
 
 mod write;
 
-pub(super) use write::{生値を書く, 窓の集約を書く};
+pub(super) use write::{try_生値を書く, try_窓の集約を書く};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 区間の分布 {

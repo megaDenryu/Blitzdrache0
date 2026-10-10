@@ -16,7 +16,7 @@ export class マテリアル台帳の管理 {
         return 複製する(this._台帳)
     }
 
-    public 状態を上書きする(台帳: マテリアル台帳): void {
+    public set状態(台帳: マテリアル台帳): void {
         this._台帳 = 複製する(台帳)
     }
 

@@ -14,7 +14,7 @@ export class 筆と置くものの棚 extends LV2部品集約Base<筆と置く�
 
     public constructor(初期モード: 編集モード) {
         super()
-        this.部品 = 筆と置くものの棚の部品.作る(初期モード)
+        this.部品 = 筆と置くものの棚の部品.create(初期モード)
         this._componentRoot = this._ルートを構築する(this.部品)
     }
 

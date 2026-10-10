@@ -8,7 +8,7 @@ pub struct 頂点段のSPIRV {
 
 impl 頂点段のSPIRV {
     // 注意: バイト列がSPIR-Vの形をしていなければ、静的値の初期化でコンパイルエラーになる。
-    pub(crate) const fn 埋め込みバイト列から生成する(バイト列: &'static [u8]) -> Self {
+    pub(crate) const fn from埋め込みバイト列(バイト列: &'static [u8]) -> Self {
         Self {
             バイト列: crate::spirvの形の検査::spirvの形を確かめる(バイト列),
         }

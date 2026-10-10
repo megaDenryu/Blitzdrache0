@@ -17,13 +17,13 @@
 //! 前提を示した方式は証拠の説明が並べる。
 //! 参照: `_doc/設計/設計オントロジー.md` 第9節。
 
-#[path = "evidence/反例の定義.rs"]
-mod 反例の定義;
-#[path = "evidence/証拠の定義.rs"]
-mod 証拠の定義;
+#[path = "evidence/反例def.rs"]
+mod 反例def;
+#[path = "evidence/証拠def.rs"]
+mod 証拠def;
 
-pub use 反例の定義::反例;
-pub use 証拠の定義::証拠;
+pub use 反例def::反例;
+pub use 証拠def::証拠;
 
 /// 命題1つについての検証の結果。
 #[derive(Debug, Clone, PartialEq, Eq)]

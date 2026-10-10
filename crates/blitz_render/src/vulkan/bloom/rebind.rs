@@ -4,13 +4,13 @@
 
 use ash::vk;
 
-use super::光のにじみ一式;
-use crate::vulkan::bloom_targets::光のにじみピラミッド;
+use super::光のにじみの資源;
 use crate::vulkan::descriptor::{宣言から割り当てたセット, 結ぶ現物};
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 
-impl 光のにじみ一式 {
+impl 光のにじみの資源 {
     /// 前提: 呼び出し時点でGPUがこれらのディスクリプタセットを使用していないこと
-    /// (`ディスクリプタを作り直す`経由でのみ呼ばれ、その前提を引き継ぐ)。
+    /// (`try_ディスクリプタを作り直す`経由でのみ呼ばれ、その前提を引き継ぐ)。
     pub(super) fn ビューを書く(&self, device: &ash::Device, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) {
         let セット群 = self.確保済みのセット群();
         self.読み元1枚を書く(device, &セット群.前処理セット, hdrビュー);

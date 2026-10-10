@@ -1,5 +1,5 @@
 import type { 位置3次元, 道路を追加する, 道路対象 } from '../../../生成/編集資源契約.ts'
-import type { 道路の一覧 } from './道路の一覧.ts'
+import type { 道路List } from './道路の一覧.ts'
 import type { 道路スプライン } from './道路スプライン.ts'
 import type { 道路点の在り処 } from './道路点の在り処.ts'
 import { 所属の道路一覧を取り出す, type 道路の所属 } from './道路対象の解決.ts'
@@ -15,7 +15,7 @@ export class 編集対象の道路一覧 {
         private readonly _所属: 道路の所属,
     ) {}
 
-    public get 一覧(): 道路の一覧 {
+    public get 一覧(): 道路List {
         return 所属の道路一覧を取り出す(this._モデル, this._所属)
     }
 
@@ -38,7 +38,7 @@ export class 編集対象の道路一覧 {
         制御点列: ReadonlyArray<位置3次元>,
         設定を受け継ぐ道路添字: number | null,
     ): 道路を追加する {
-        const 設定 = this._受け継ぐ設定を求める(設定を受け継ぐ道路添字)
+        const 設定 = this._calc受け継ぐ設定(設定を受け継ぐ道路添字)
         const 制御点の写し = 制御点列.map((点) => ({ x: 点.x, y: 点.y, z: 点.z }))
         if (this._所属.種類 === '広域') {
             return {
@@ -57,13 +57,13 @@ export class 編集対象の道路一覧 {
 
     // 在り処が指す制御点の位置を返す。道路も点も実在するときだけ値を返し、
     // 消えた点を指したままの在り処にはnullを返す。
-    public 道路点の位置を求める(在り処: 道路点の在り処): 位置3次元 | null {
+    public calc道路点の位置(在り処: 道路点の在り処): 位置3次元 | null {
         const 一覧 = this.一覧
         if (!一覧.道路が在るか(在り処.道路添字)) return null
         return 一覧.道路を取り出す(在り処.道路添字).制御点列[在り処.制御点添字] ?? null
     }
 
-    private _受け継ぐ設定を求める(設定を受け継ぐ道路添字: number | null): 道路の設定 {
+    private _calc受け継ぐ設定(設定を受け継ぐ道路添字: number | null): 道路の設定 {
         const 既定 = this._所属.種類 === '広域' ? 広域道路の既定の設定 : チャンクの道路の既定の設定
         if (設定を受け継ぐ道路添字 === null || !this.一覧.道路が在るか(設定を受け継ぐ道路添字)) return 既定
         const 見本 = this.一覧.道路を取り出す(設定を受け継ぐ道路添字)

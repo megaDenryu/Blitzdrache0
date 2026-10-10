@@ -69,7 +69,7 @@ export interface 高さの範囲 {
     readonly 最大: number
 }
 
-export function 高さの範囲を求める(高さデータ: Float32Array): 高さの範囲 {
+export function calc高さの範囲(高さデータ: Float32Array): 高さの範囲 {
     let 最小 = Number.POSITIVE_INFINITY
     let 最大 = Number.NEGATIVE_INFINITY
     for (const 標高 of 高さデータ) {

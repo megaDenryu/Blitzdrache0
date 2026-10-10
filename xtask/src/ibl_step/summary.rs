@@ -9,7 +9,7 @@
 
 mod distribution;
 
-pub(super) use distribution::{分布, 分布を採る};
+pub(super) use distribution::{try_分布を採る, 分布};
 
 /// 全跨ぎにわたる最大と、それが出た跨ぎ。跨ぎを番号で持つのは、区間識別だけでは上りと下りを区別できないためである。
 pub(super) struct 最大の記録 {
@@ -18,7 +18,7 @@ pub(super) struct 最大の記録 {
 }
 
 impl 最大の記録 {
-    fn 生成する() -> Self {
+    fn new() -> Self {
         Self { 値: f64::NEG_INFINITY, 跨ぎ番号: 0 }
     }
 
@@ -41,14 +41,14 @@ pub(super) struct 領域の集計 {
 }
 
 impl 領域の集計 {
-    pub(super) fn 生成する(名前: String, 画素数: u64) -> Self {
+    pub(super) fn new(名前: String, 画素数: u64) -> Self {
         Self {
             名前,
             画素数,
-            明るさの最大: 最大の記録::生成する(),
-            明るさの95パーセンタイル値の最大: 最大の記録::生成する(),
-            色の最大: 最大の記録::生成する(),
-            色の95パーセンタイル値の最大: 最大の記録::生成する(),
+            明るさの最大: 最大の記録::new(),
+            明るさの95パーセンタイル値の最大: 最大の記録::new(),
+            色の最大: 最大の記録::new(),
+            色の95パーセンタイル値の最大: 最大の記録::new(),
             測れなかった画素数: 0,
         }
     }

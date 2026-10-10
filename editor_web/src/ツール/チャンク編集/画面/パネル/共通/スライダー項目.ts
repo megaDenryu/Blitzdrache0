@@ -52,12 +52,12 @@ export class スライダー項目 extends LV2HtmlComponentBase implements I配�
     }
 
     // 編集対象が切り替わったときに、つまみの位置と数値ラベルの両方をモデルの値へ合わせる。
-    public 値を設定する(新値: number): void {
+    public set値(新値: number): void {
         this._入力欄.setValue(新値.toString())
         this._値表示.値を更新する(新値)
     }
 
-    public 操作できるか設定する(操作できるか: boolean): void {
+    public set操作できるか(操作できるか: boolean): void {
         this._入力欄.setDisabled(!操作できるか)
     }
 

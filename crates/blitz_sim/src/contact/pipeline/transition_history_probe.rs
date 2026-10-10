@@ -6,24 +6,24 @@
 
 use blitz_math::{ワールド, 方向};
 
-use super::stacked_slope_spec::原点;
 use super::tower_fixture::箱の塔の場面を作る;
+use super::坂の上の二段の箱の幾何def::原点;
 
 #[test]
 #[ignore = "計器であり合否を判定しない。実行は --ignored --nocapture を付ける"]
 fn 落ちた場面の刻み_箱三段の塔の履歴と休止を綴る() {
     let (mut 工程, mut 台帳, 箱id一覧, _) = 箱の塔の場面を作る(3, false);
-    let Ok(上向き) = 方向::<ワールド>::生成する(0.0, 1.0, 0.0) else {
+    let Ok(上向き) = 方向::<ワールド>::try_new(0.0, 1.0, 0.0) else {
         panic!("上向きを作れない");
     };
     for 刻み in 0..30 {
-        let Ok(()) = 工程.一刻み進める(&mut 台帳) else {
+        let Ok(()) = 工程.try_一刻み進める(&mut 台帳) else {
             panic!("刻み {刻み} で一刻み進めるエラー");
         };
         let 状態: Vec<String> = 箱id一覧
             .iter()
             .map(|&id| {
-                let Ok(剛体) = 台帳.参照する(id) else {
+                let Ok(剛体) = 台帳.try_参照する(id) else {
                     panic!("箱が台帳に無い");
                 };
                 format!(

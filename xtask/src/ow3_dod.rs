@@ -11,7 +11,7 @@ use crate::acceptance::検収の1回の実行;
 const 上限バイト数: u64 = 16 * 1024 * 1024;
 
 pub fn 原点移動と地形段を一括計測する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     if !子xtaskを実行する("origin-invariance") || !子xtaskを実行する("lod-crack") {
         return ExitCode::FAILURE;
     }
@@ -20,7 +20,7 @@ pub fn 原点移動と地形段を一括計測する() -> ExitCode {
     };
     実行結果.報告().画面へ流す();
     実行結果.報告().標準エラーを画面へ流す();
-    let 計測 = match metrics::読み取る(実行結果.報告()) {
+    let 計測 = match metrics::try_読み取る(実行結果.報告()) {
         Ok(計測) => 計測,
         Err(理由) => {
             eprintln!("[xtask] ow3-dod失敗: 統合経路の計測行を読み取れなかった: {理由}");
@@ -40,7 +40,7 @@ pub fn 原点移動と地形段を一括計測する() -> ExitCode {
         eprintln!("[xtask] ow3-dod失敗: {}", 計測.要約文());
         return ExitCode::FAILURE;
     }
-    let png絶対パス = match 実行結果.書き出し先().目視用の絵へ変換する() {
+    let png絶対パス = match 実行結果.書き出し先().try_to目視用の絵() {
         Ok(パス) => パス,
         Err(誤り) => {
             eprintln!("[xtask] ow3-dod失敗: {誤り}");
@@ -69,9 +69,9 @@ fn 子xtaskを実行する(名前: &str) -> bool {
 
 /// 統合経路を1回走らせる。失敗の理由を報せてから無しへ畳むのは、呼び出し元が無しを不合格として扱うためである。
 fn 統合経路を走らせる(出力ルート: &検証の出力ルート) -> Option<検収の1回の実行> {
-    let 実行環境 = run::実行環境を作る(出力ルート).map_err(|誤り| eprintln!("[xtask] {誤り}")).ok()?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート).map_err(|誤り| eprintln!("[xtask] {誤り}")).ok()?;
     実行環境
-        .描いて読み戻す(run::統合経路の実行名, &run::起動指定を組み立てる())
+        .try_描いて読み戻す(run::統合経路の実行名, &run::起動指定を組み立てる())
         .map_err(|誤り| eprintln!("[xtask] 統合経路の実行に失敗した: {誤り}"))
         .ok()
 }

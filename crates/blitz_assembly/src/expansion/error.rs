@@ -5,12 +5,12 @@
 use thiserror::Error;
 
 use crate::joint::接合点名;
-use crate::mating::接合エラー;
+use crate::mating::接合の生成Error;
 
 use super::super::part::部品ID;
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 展開エラー {
+pub enum 組み立て手順の展開Error {
     #[error("部品{部品の識別子}がカタログに無い")]
     部品がカタログに無い { 部品の識別子: 部品ID },
 
@@ -24,6 +24,6 @@ pub enum 展開エラー {
     接合を組めない {
         指示の添字: usize,
         #[source]
-        誤り: 接合エラー,
+        誤り: 接合の生成Error,
     },
 }

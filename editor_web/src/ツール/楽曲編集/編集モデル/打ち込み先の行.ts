@@ -13,7 +13,7 @@ export class 打ち込み先の行 {
     }
 
     public ステップのセルの数値を読む(ステップ: number): number {
-        this._ステップが行の内側であることを確かめる(ステップ)
+        this._checkステップが行の内側(ステップ)
         return this._セルの数値の並び[ステップ]
     }
 
@@ -26,12 +26,12 @@ export class 打ち込み先の行 {
         return 数値一覧
     }
 
-    public ステップのセルの数値を書き換える(ステップ: number, 新しい数値: number): void {
-        this._ステップが行の内側であることを確かめる(ステップ)
+    public setステップのセルの数値(ステップ: number, 新しい数値: number): void {
+        this._checkステップが行の内側(ステップ)
         this._セルの数値の並び[ステップ] = 新しい数値
     }
 
-    private _ステップが行の内側であることを確かめる(ステップ: number): void {
+    private _checkステップが行の内側(ステップ: number): void {
         if (Number.isInteger(ステップ) && ステップ >= 0 && ステップ < this._セルの数値の並び.length) {
             return
         }

@@ -1,7 +1,7 @@
-import type { 和音, コード進行, コード進行参照, 和音の種類 } from '../../../生成/編集資源契約.ts'
+import type { 和音, コード進行, コード進行参照, 和音Kind } from '../../../生成/編集資源契約.ts'
 import { オブジェクトか, 数値か, 文字列か, 配列か } from './オブジェクト判定.ts'
 
-export function 和音の種類か(値: unknown): 値 is 和音の種類 {
+export function 和音の種類か(値: unknown): 値 is 和音Kind {
     return 値 === '長三和音'
         || 値 === '短三和音'
         || 値 === '長七の和音'

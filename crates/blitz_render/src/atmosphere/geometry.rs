@@ -7,5 +7,6 @@
 
 pub(in crate::atmosphere) mod frustum_rays;
 pub(in crate::atmosphere) mod intersect;
-pub(in crate::atmosphere) mod sphere_directions;
 pub(in crate::atmosphere) mod vector3;
+#[path = "geometry/球面の向き.rs"]
+pub(in crate::atmosphere) mod 球面の向き;

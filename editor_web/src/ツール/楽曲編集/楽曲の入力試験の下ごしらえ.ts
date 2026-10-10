@@ -5,7 +5,7 @@ import { 楽曲編集ポインタ振り分け } from './楽曲編集ポインタ
 import type { I楽曲発音配線 } from './画面/発音配線.ts'
 import type { 升目の当たりの記録 } from './画面/打ち込み見込み.ts'
 
-export interface テスト用入力環境 {
+export interface 楽曲の入力試験の準備 {
     readonly 状態: 楽曲編集状態
     readonly UI状態: 楽曲編集UI状態
     readonly 操作: 楽曲履歴適用サービス
@@ -14,7 +14,7 @@ export interface テスト用入力環境 {
     readonly 見込み更新回数: { 値: number }
 }
 
-export function 楽曲入力一式を組む(初期進行外モード: boolean = false): テスト用入力環境 {
+export function 楽曲の入力試験の準備を組む(初期進行外モード: boolean = false): 楽曲の入力試験の準備 {
     const 状態 = new 楽曲編集状態(初期楽曲を生成する('テスト曲', 'テスト曲'))
     const UI状態 = new 楽曲編集UI状態()
     UI状態.進行の外モードか = 初期進行外モード

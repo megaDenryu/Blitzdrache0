@@ -8,11 +8,11 @@
 //! 注意: この式は`shaders/atmosphere_skyview_march.slang`と`shaders/atmosphere_skyview_geometry.slang`の
 //! 写しを持つ。正本はこちらである。
 
-use super::sun_visibility::{太陽が地表に遮られるか, 太陽への透過率を参照する};
+use super::太陽の見え方::{太陽が地表に遮られるか, 太陽への透過率を参照する};
 use crate::atmosphere::geometry::vector3::{内積, 単位化, 長さ};
-use crate::atmosphere::medium::medium_sample::媒体標本;
-use crate::atmosphere::table::multiscatter_table::多重散乱表;
-use crate::atmosphere::table::transmittance_table::透過率表;
+use crate::atmosphere::medium::媒体標本::媒体標本;
+use crate::atmosphere::table::多重散乱表::多重散乱表;
+use crate::atmosphere::table::透過率表::透過率表;
 use crate::atmosphere::大気散乱媒体;
 
 /// 積分の対象になる幾何。惑星中心を原点とし、天頂を+Zに取った座標系で与える。

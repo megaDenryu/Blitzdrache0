@@ -5,8 +5,8 @@ use std::marker::PhantomData;
 
 use glam::Quat;
 
-pub(super) use super::rotation_error::クォータニオンエラー;
 use super::space::空間;
+pub(super) use super::クォータニオンの生成errordef::クォータニオンの生成Error;
 
 /// `入力空間`から`出力空間`への回転(判断43: 数学DDD)。`変換`と対になる幻影型様式で、
 /// 型が合うときのみTRS合成・スケルトン階層の乗算に使える。
@@ -18,7 +18,7 @@ pub struct クォータニオン<入力空間, 出力空間> {
 }
 
 impl<入力空間, 出力空間> クォータニオン<入力空間, 出力空間> {
-    pub(crate) fn 内部から生成する(内部: Quat) -> Self {
+    pub(crate) fn from内部(内部: Quat) -> Self {
         Self {
             内部, _入力: PhantomData, _出力: PhantomData
         }
@@ -33,24 +33,25 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
     /// x・y・z・w成分から回転を生成する。非正規入力はアセット読込時の浮動小数点誤差を
     /// 吸収するため正規化して受け入れる。非有限の成分と、長さがゼロに近い入力を型付きエラーで拒否する
     /// (判断43: 検証付き生成)。非有限を先に拒むのは、非数では長さの比較が偽になって検査を素通りし、正規化しても非数が残るためである。
-    pub fn 生成する(x: f32, y: f32, z: f32, w: f32) -> Result<Self, クォータニオンエラー> {
+    pub fn try_new(x: f32, y: f32, z: f32, w: f32) -> Result<Self, クォータニオンの生成Error> {
         if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
-            return Err(クォータニオンエラー::非有限成分 { x, y, z, w });
+            return Err(クォータニオンの生成Error::非有限成分 { x, y, z, w });
         }
         let 内部 = Quat::from_xyzw(x, y, z, w);
         if 内部.length_squared() <= f32::EPSILON {
-            return Err(クォータニオンエラー::ゼロ長);
+            return Err(クォータニオンの生成Error::ゼロ長);
         }
-        Ok(Self::内部から生成する(内部.normalize()))
+        Ok(Self::from内部(内部.normalize()))
     }
 
     /// 球面線形補間。t=0で`self`、t=1で`他方`と一致する。
+    #[must_use]
     pub fn slerp(&self, 他方: &Self, t: f32) -> Self {
-        Self::内部から生成する(self.内部.slerp(他方.内部, t))
+        Self::from内部(self.内部.slerp(他方.内部, t))
     }
 
     /// 境界向けの唯一の生値出口: x・y・z・wの順に並べた4成分。実行時形式への書き出しがこれを使う。
-    /// 順を型の外へ出すのはこの1箇所だけであり、`生成する`の引数の順と対になる。
+    /// 順を型の外へ出すのはこの1箇所だけであり、`try_new`の引数の順と対になる。
     pub fn 境界用xyzw配列(&self) -> [f32; 4] {
         self.内部.to_array()
     }
@@ -59,14 +60,14 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
 impl<空間種: 空間> クォータニオン<空間種, 空間種> {
     /// 回転なし(恒等)を表す。
     pub fn 恒等() -> Self {
-        Self::内部から生成する(Quat::IDENTITY)
+        Self::from内部(Quat::IDENTITY)
     }
 }
 
 impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空間, 出力空間> {
     /// 入力空間の3軸が出力空間の3軸と一致する回転(回してはいない)。剛体の主軸が重心局所の軸そのものであるとき等に使う。
     pub fn 軸が一致する回転() -> Self {
-        Self::内部から生成する(Quat::IDENTITY)
+        Self::from内部(Quat::IDENTITY)
     }
 }
 

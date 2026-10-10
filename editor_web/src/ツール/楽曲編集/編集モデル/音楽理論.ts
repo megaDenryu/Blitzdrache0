@@ -1,9 +1,9 @@
 import {
     type 和音,
-    type 和音の種類,
+    type 和音Kind,
 } from '../../../生成/編集資源契約.ts'
 
-const 和音音程対応表: Record<和音の種類, readonly number[]> = {
+const 和音音程対応表: Record<和音Kind, readonly number[]> = {
     長三和音: [0, 4, 7],
     短三和音: [0, 3, 7],
     長七の和音: [0, 4, 7, 11],
@@ -14,7 +14,7 @@ const 和音音程対応表: Record<和音の種類, readonly number[]> = {
     増三和音: [0, 4, 8],
 }
 
-const 和音表記記号対応表: Record<和音の種類, string> = {
+const 和音表記記号対応表: Record<和音Kind, string> = {
     長三和音: '',
     短三和音: 'm',
     長七の和音: 'M7',
@@ -26,12 +26,12 @@ const 和音表記記号対応表: Record<和音の種類, string> = {
 }
 
 // 和音の種類に応じた根音からの音程一覧（半音単位）。ハズレ音を構造的に作らない集合。
-export function 和音の種類に応じた音程一覧(種類: 和音の種類): readonly number[] {
+export function 和音の種類に応じた音程一覧(種類: 和音Kind): readonly number[] {
     return 和音音程対応表[種類]
 }
 
 // 和音の種類に応じた表記記号を返す。
-export function 和音の種類の表記記号(種類: 和音の種類): string {
+export function 和音の種類の表記記号(種類: 和音Kind): string {
     return 和音表記記号対応表[種類]
 }
 
@@ -78,7 +78,7 @@ export type 進行の帯の区切り = {
 
 // 格子のステップ数を埋める和音区切りの一覧を計算する。進行1周後は周回後の印を付ける。
 // 格子のステップ数はパターンの小節数によって節ごとに違うため、呼び出し側が渡す。
-export function 進行の帯の区切り一覧を計算する(
+export function calc進行の帯の区切り一覧(
     和音一覧: readonly 和音[],
     格子のステップ数: number,
 ): readonly 進行の帯の区切り[] {

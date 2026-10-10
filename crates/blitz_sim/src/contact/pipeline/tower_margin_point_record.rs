@@ -7,7 +7,7 @@
 #![cfg(test)]
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 const 書き始める刻み: usize = 103;
 const 書き終える刻み: usize = 107;
@@ -50,7 +50,7 @@ fn 各段の重心の高さ(台帳: &剛体の台帳, 箱id一覧: &[剛体の�
     箱id一覧
         .iter()
         .map(|&id| {
-            let Ok(剛体) = 台帳.参照する(id) else {
+            let Ok(剛体) = 台帳.try_参照する(id) else {
                 panic!("箱の参照に失敗した: {id:?}");
             };
             剛体.配置().重心の位置().倍精度で評価した位置().y().値()

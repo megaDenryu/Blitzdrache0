@@ -9,7 +9,7 @@ use std::path::{Component, Path};
 pub struct 斜線で揃えたパス(String);
 
 impl 斜線で揃えたパス {
-    pub fn 生成する(パス: &Path) -> Self {
+    pub fn new(パス: &Path) -> Self {
         let mut 部品一覧: Vec<String> = Vec::new();
         for 部品 in パス.components() {
             match 部品 {

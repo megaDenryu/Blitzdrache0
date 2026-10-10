@@ -1,7 +1,7 @@
 // GGXの法線分布から半ベクトルを1本標本する。一様に標本して分布で重み付けるのでなく分布そのものから
 // 標本するのは、粗さが小さいほど分布が鋭くなり、一様標本ではほとんどの標本が0に近い重みしか持たなくなるためである。
 // 鏡面の畳み込みと反射率積分表の両方がこの1つの標本を使う。
-// 注意: この標本は`crates/blitz_render/src/distant_environment/derived/ggx_sample.rs`の写しである。正本はRust側にある。
+// 注意: この標本は`crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import sampling_math;

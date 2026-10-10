@@ -5,18 +5,18 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::整数が範囲内であることを確かめる;
-use super::super::text_check::文字列が空でないことを確かめる;
-use super::super::validation_error::資源検証エラー;
-use super::chord_progression::コード進行;
+use super::super::数値の確認::check整数が範囲内であること;
+use super::super::文字列の確認::check文字列が空でないこと;
+use super::super::検証error::資源の確認Error;
 use super::mixer::ミキサー設定;
-use super::music_id::楽曲ID;
 use super::pattern::パターン;
-use super::pattern_roster::パターンの名簿;
-use super::progression_roster::進行の名簿;
 use super::section::曲の節;
 use super::track::トラック定義;
-use super::value_range::{テンポの上限, テンポの下限};
+use super::コード進行def::コード進行;
+use super::パターンの名簿::パターンの名簿;
+use super::値の範囲::{テンポの上限, テンポの下限};
+use super::楽曲の識別子::楽曲ID;
+use super::進行の名簿::進行の名簿;
 
 pub const 楽曲の現在の形式版: u32 = 2;
 
@@ -40,37 +40,37 @@ pub struct 楽曲 {
 impl 楽曲 {
     /// 名簿を先に組み立てるのは、名簿の組み立て自体が名前と名乗りの重複を拒む検査だからである。
     /// 名簿が成り立ってはじめて、参照の解決が1件に定まる問いになる。
-    pub fn 検証する(&self) -> Result<(), 資源検証エラー> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         if self.形式版 != 楽曲の現在の形式版 {
-            return Err(資源検証エラー::未対応の形式版 {
+            return Err(資源の確認Error::未対応の形式版 {
                 フィールド名: "楽曲",
                 実際: self.形式版,
                 対応: 楽曲の現在の形式版,
             });
         }
-        文字列が空でないことを確かめる("楽曲.表示名", &self.表示名)?;
-        整数が範囲内であることを確かめる("楽曲.テンポ", i64::from(self.テンポ), i64::from(テンポの下限), i64::from(テンポの上限))?;
-        self.ミキサー設定.検証する()?;
-        let 進行の名簿 = 進行の名簿::独自進行一覧から組み立てる(&self.独自進行一覧)?;
-        self.トラック構成を確かめる(&進行の名簿)?;
-        let パターンの名簿 = パターンの名簿::パターン一覧から組み立てる(&self.パターン一覧)?;
+        check文字列が空でないこと("楽曲.表示名", &self.表示名)?;
+        check整数が範囲内であること("楽曲.テンポ", i64::from(self.テンポ), i64::from(テンポの下限), i64::from(テンポの上限))?;
+        self.ミキサー設定.check()?;
+        let 進行の名簿 = 進行の名簿::try_from独自進行一覧(&self.独自進行一覧)?;
+        self.checkトラック構成(&進行の名簿)?;
+        let パターンの名簿 = パターンの名簿::try_fromパターン一覧(&self.パターン一覧)?;
         for パターン in &self.パターン一覧 {
-            パターン.検証する(&self.トラック構成, &進行の名簿)?;
+            パターン.check(&self.トラック構成, &進行の名簿)?;
         }
         for 節 in &self.曲構成 {
-            節.検証する(&パターンの名簿)?;
+            節.check(&パターンの名簿)?;
         }
         Ok(())
     }
 
-    fn トラック構成を確かめる(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源検証エラー> {
+    fn checkトラック構成(&self, 進行の名簿: &進行の名簿<'_>) -> Result<(), 資源の確認Error> {
         if self.トラック構成.is_empty() {
-            return Err(資源検証エラー::最小件数を下回る {
+            return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "楽曲.トラック構成", 値: 0
             });
         }
         for トラック in &self.トラック構成 {
-            トラック.検証する(進行の名簿)?;
+            トラック.check(進行の名簿)?;
         }
         Ok(())
     }

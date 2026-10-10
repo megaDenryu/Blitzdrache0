@@ -1,0 +1,98 @@
+//! 時間再構成の資源一式。担当するのは、世界が宣言した時間再構成方式をGPU側で保ち、画面と同じ寸法の4枚(今のフレームの色1枚と動きベクトル1枚と履歴2枚)とパスの実体を確保して毎フレームのパスへ渡す入力を答えることである。
+//!
+//! 方式が使わないの世界でも4枚を確保するのは、確保するかどうかを方式で分けると、シーン描画のパイプラインが宣言するカラー添付の枚数が世界ごとに変わり、パイプラインの一致条件が1つ増えるためである。動きベクトルは方式に依らず毎フレーム書く。方式で分かれるのは、時間再構成のパスを積むかどうかと、履歴画像へ初期値を書き込むかどうかだけである(`参照: _doc/設計/時間再構成.md`「判断e」)。
+//!
+//! `合成入力の注入`は検収が合成入力を据えた実行だけが持ち、本番の起動では転送パスを1本も積まない。
+
+#[path = "時間再構成の資源def/assemble.rs"]
+mod assemble;
+#[path = "時間再構成の資源def/bind.rs"]
+mod bind;
+#[path = "時間再構成の資源def/descriptor.rs"]
+mod descriptor;
+#[path = "時間再構成の資源def/fill.rs"]
+mod fill;
+#[path = "時間再構成の資源def/images.rs"]
+mod images;
+#[path = "時間再構成の資源def/injection.rs"]
+mod injection;
+#[path = "時間再構成の資源def/input.rs"]
+mod input;
+#[path = "時間再構成の資源def/pipeline.rs"]
+mod pipeline;
+#[path = "時間再構成の資源def/resize.rs"]
+mod resize;
+#[path = "時間再構成の資源def/setting.rs"]
+mod setting;
+#[path = "時間再構成の資源def/履歴の状態def.rs"]
+mod 履歴の状態def;
+
+use ash::vk;
+
+use crate::error::レンダラーError;
+use crate::vulkan::allocator::GPU資源の確保係;
+use crate::vulkan::frame::画像とビュー;
+use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::transfer::転送実行環境;
+use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
+
+pub(crate) use images::動きベクトルの形式;
+pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入入力};
+pub(crate) use input::時間再構成描画入力;
+
+pub(crate) struct 時間再構成の資源 {
+    画像組: images::時間再構成の画像組,
+    ディスクリプタ: descriptor::時間再構成のディスクリプタ,
+    パイプライン: pipeline::時間再構成のパイプライン,
+    標本器: vk::Sampler, // 履歴を写し戻した位置で参照するための線形補間の標本器
+    履歴の状態: 履歴の状態def::履歴の状態,
+    合成入力の注入: Option<injection::合成入力の注入>, // 検収が合成入力を据えた実行だけ`Some`
+    設定: 時間再構成の描画設定,
+}
+
+/// 生成のときと寸法へ追従したときで別々になりうる値の組。画面寸法と深度のビューは必ず同じ世代のものである。
+#[derive(Clone, Copy)]
+pub(crate) struct 画面の入力 {
+    pub(crate) 寸法: vk::Extent2D,
+    pub(crate) 深度ビュー: vk::ImageView,
+}
+
+impl 時間再構成の資源 {
+    pub(crate) fn try_new(
+        確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画面: 画面の入力
+    ) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let 画像組 = images::時間再構成の画像組::try_new(確保係, 画面.寸法)?;
+        let 一式 = assemble::try_組み上げる(確保係, シェーダー, 設定, 画像組)?;
+        if let Err(誤り) = 一式.try_履歴の初期値を書く(転送環境, &一式.画像組) {
+            一式.破棄する(device);
+            return Err(誤り);
+        }
+        一式.資源を束縛する(device, 画面.深度ビュー);
+        Ok(一式)
+    }
+
+    /// 履歴を読むパスが1本も積まれない方式では、確保した2枚の中身を誰も読まないため書き込まない。対象の画像組を引数で受けるのは、寸法追従が古い組を持ったまま新しい組へ書くためである。
+    pub(super) fn try_履歴の初期値を書く(&self, 転送環境: &転送実行環境, 画像組: &images::時間再構成の画像組) -> Result<(), レンダラーError> {
+        if !self.設定.方式.履歴画像を読むパスが積まれるか() {
+            return Ok(());
+        }
+        fill::try_履歴を零で埋める(転送環境, 画像組)
+    }
+
+    /// シーン描画と空のパスが第2のカラー添付として書く動きベクトル画像。方式に依らず毎フレーム書くため、有無を`Option`で表さない。
+    pub(crate) fn 動きベクトル画像組(&self) -> 画像とビュー {
+        画像とビュー::new(self.画像組.動きベクトル.画像, self.画像組.動きベクトル.画像ビュー)
+    }
+
+    pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
+        if let Some(注入) = &self.合成入力の注入 {
+            注入.破棄する(device);
+        }
+        self.パイプライン.破棄する(device);
+        self.ディスクリプタ.破棄する(device);
+        // 安全性: 標本器はSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+        unsafe { device.destroy_sampler(self.標本器, None) };
+        self.画像組.破棄する(device);
+    }
+}

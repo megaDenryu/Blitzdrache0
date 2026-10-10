@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
 use super::id::アセットID;
-use super::{asset_metadata::アセットメタデータ, catalog_entry::カタログ項目, world_provenance::世界の由来};
+use super::{アセットメタデータdef::アセットメタデータ, カタログ項目def::カタログ項目, 世界の由来def::世界の由来};
 
 /// アセットID → 生成物の対応表。
 #[derive(Debug)]
@@ -26,14 +26,14 @@ pub type ファイルに書くカタログ = カタログ<相対ファイルパ�
 
 impl<生成物の指し方> カタログ<生成物の指し方> {
     /// 空のカタログを作る。
-    pub fn 空を作る() -> Self {
+    pub fn empty() -> Self {
         Self {
             登録一覧: HashMap::new(),
             世界の由来: 世界の由来::生成による由来を持たない,
         }
     }
 
-    pub fn 世界の由来を記録する(&mut self, 世界の由来: 世界の由来) {
+    pub fn set世界の由来(&mut self, 世界の由来: 世界の由来) {
         self.世界の由来 = 世界の由来;
     }
 
@@ -47,7 +47,7 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
     }
 
     pub fn 詳細を登録する(&mut self, id: アセットID, 実行時パス: 生成物の指し方, ソース依存一覧: Vec<PathBuf>, メタデータ: アセットメタデータ) {
-        self.登録一覧.insert(id, カタログ項目::生成する(実行時パス, ソース依存一覧, メタデータ));
+        self.登録一覧.insert(id, カタログ項目::new(実行時パス, ソース依存一覧, メタデータ));
     }
 
     /// アセットIDから生成物を参照する。未登録なら`None`。
@@ -71,7 +71,7 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
 
 impl<生成物の指し方> Default for カタログ<生成物の指し方> {
     fn default() -> Self {
-        Self::空を作る()
+        Self::empty()
     }
 }
 
@@ -83,14 +83,14 @@ mod tests {
     use super::ファイルに書くカタログ;
 
     fn 試験用id(名前: &str) -> アセットID {
-        match アセットID::生成する(名前) {
+        match アセットID::try_new(名前) {
             Ok(id) => id,
             Err(誤り) => panic!("試験用IDの生成に失敗した: {誤り}"),
         }
     }
 
     fn 試験用の生成物() -> 相対ファイルパス {
-        match 相対ファイルパス::斜線で区切った表記から確かめて作る("smoke/quad.blitzasset") {
+        match 相対ファイルパス::try_from斜線で区切った表記("smoke/quad.blitzasset") {
             Ok(パス) => パス,
             Err(誤り) => panic!("試験用の相対ファイルパスを作れない: {誤り}"),
         }
@@ -99,7 +99,7 @@ mod tests {
     #[test]
     fn 登録したパスを参照できる() {
         let id = 試験用id("quad");
-        let mut カタログ = ファイルに書くカタログ::空を作る();
+        let mut カタログ = ファイルに書くカタログ::empty();
         カタログ.登録する(id.clone(), 試験用の生成物());
 
         assert_eq!(カタログ.パスを参照する(&id), Some(&試験用の生成物()));
@@ -107,7 +107,7 @@ mod tests {
 
     #[test]
     fn 未登録のidはnoneを返す() {
-        let カタログ = ファイルに書くカタログ::空を作る();
+        let カタログ = ファイルに書くカタログ::empty();
 
         assert_eq!(カタログ.パスを参照する(&試験用id("未登録")), None);
     }
@@ -115,7 +115,7 @@ mod tests {
     #[test]
     fn 全登録を走査できる() {
         let id = 試験用id("quad");
-        let mut カタログ = ファイルに書くカタログ::空を作る();
+        let mut カタログ = ファイルに書くカタログ::empty();
         カタログ.登録する(id.clone(), 試験用の生成物());
 
         let 生成物 = 試験用の生成物();

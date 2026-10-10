@@ -8,19 +8,20 @@
 //! 成功として終わってしまうためである。見出しが言う総数との一致と、番号が0からの連番であることも合わせて見る。
 
 #[cfg(test)]
-mod parse_tests;
+#[path = "crossing/解析tests.rs"]
+mod 解析tests;
 
 mod parse;
 
-use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収エラー};
+use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収Error, 検収の実行名};
 
 pub(super) use parse::跨ぎ;
 
 /// この実行を指す名前。絵は書き出さないが、失敗の文面がどの実行かを名指すために要る。
-const 跨ぎの報告の実行名: 検収の実行名 = 検収の実行名::定数から生成する("sun_zenith_crossings");
+const 跨ぎの報告の実行名: 検収の実行名 = 検収の実行名::from定数("sun_zenith_crossings");
 
-pub(super) fn 一覧を読む() -> Result<Vec<跨ぎ>, 検収エラー> {
-    let 実行環境 = 世界を読まずに報告を採る実行環境::作る(アプリの起こし方::毎回cargoに構築させ構築の知らせを伏せて起動する);
-    let 報告 = 実行環境.報告を採る(跨ぎの報告の実行名, &["--report-sun-zenith-crossings"])?;
-    parse::一覧を読む(&報告)
+pub(super) fn try_一覧を読む() -> Result<Vec<跨ぎ>, 検収Error> {
+    let 実行環境 = 世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させ構築の知らせを伏せて起動する);
+    let 報告 = 実行環境.try_報告を採る(跨ぎの報告の実行名, &["--report-sun-zenith-crossings"])?;
+    parse::try_一覧を読む(&報告)
 }

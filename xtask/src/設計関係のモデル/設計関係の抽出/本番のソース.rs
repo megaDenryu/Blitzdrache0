@@ -3,14 +3,14 @@
 //! Graphiteの生成物だけを取り込む波括弧付きのモジュールは辿らず、明示して除外した行として数える(2026-09-26。Issue #187)。
 //! 生成物と認めるかは `conform::graphiteのコード` が見出しと生成元の宣言の結び付きで決め、この工程はその判定を借りる。
 
-use super::ontology_scope::適用範囲のクレートのパスか;
 use super::本番の行::本番の行を選ぶ;
-use super::{保証範囲の外の構文, 抽出できなかった理由, 抽出できなかった行};
+use super::設計オントロジーの適用範囲::適用範囲のクレートのパスか;
+use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
-use crate::conform::設計オントロジーの規約検査::module_declaration::{モジュール宣言, 置き場の指定};
-use crate::conform::設計オントロジーの規約検査::module_declaration_extract::モジュール宣言の抽出;
-use crate::conform::設計オントロジーの規約検査::module_path::ソースのファイルの末尾;
-use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文の一覧};
+use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
+use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{モジュール宣言, 置き場の指定};
+use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
+use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
@@ -21,7 +21,7 @@ pub struct 本番のソース {
 
 /// 適用範囲のクレートの原文と、その中のGraphiteの生成物の一覧。モジュールの宣言1つがどこへ辿れるかを答える。
 struct 適用範囲の原文 {
-    原文一覧: 走査した原文の一覧,
+    原文一覧: 走査した原文List,
     生成物: Graphiteの生成物の一覧,
 }
 
@@ -35,23 +35,23 @@ enum 宣言の行き先 {
 
 impl 本番のソース {
     pub fn 入口から集める(原文一覧: Vec<(PathBuf, String)>, 入口一覧: Vec<PathBuf>) -> Self {
-        let 範囲 = 適用範囲の原文::生成する(原文一覧);
+        let 範囲 = 適用範囲の原文::new(原文一覧);
         let mut 待ち = 入口一覧;
         let mut 済み = HashSet::new();
         let mut 本番 = Self {
             行一覧: Vec::new(), 欠落一覧: Vec::new()
         };
         while let Some(パス) = 待ち.pop() {
-            if !済み.insert(斜線で揃えたパス::生成する(&パス)) {
+            if !済み.insert(斜線で揃えたパス::new(&パス)) {
                 continue;
             }
-            let Some(原文) = 範囲.原文一覧.パスで探す(&パス) else {
+            let Some(原文) = 範囲.原文一覧.findパスの原文(&パス) else {
                 continue;
             };
             let (mut 行一覧, 欠落) = 本番の行を選ぶ(&パス, 原文);
             let mut 子一覧 = Vec::new();
             let mut モジュールの欠落 = Vec::new();
-            for 宣言 in モジュール宣言の抽出::生成する(パス.clone(), 原文).宣言一覧() {
+            for 宣言 in モジュール宣言の抽出::new(パス.clone(), 原文).宣言一覧() {
                 match 範囲.宣言の行き先(&パス, 原文, &行一覧, &宣言) {
                     宣言の行き先::本番の項目でない => {}
                     宣言の行き先::子を辿る(子) => 子一覧.push(子),
@@ -79,9 +79,9 @@ impl 本番のソース {
 }
 
 impl 適用範囲の原文 {
-    fn 生成する(原文一覧: Vec<(PathBuf, String)>) -> Self {
-        let 原文一覧 = 走査した原文の一覧::生成する(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
-        let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&原文一覧);
+    fn new(原文一覧: Vec<(PathBuf, String)>) -> Self {
+        let 原文一覧 = 走査した原文List::new(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
+        let 生成物 = Graphiteの生成物の一覧::from原文一覧(&原文一覧);
         Self { 原文一覧, 生成物 }
     }
 
@@ -91,16 +91,16 @@ impl 適用範囲の原文 {
             return 宣言の行き先::本番の項目でない;
         }
         if self.生成物.波括弧の中で取り込む生成物(パス, 原文, 宣言.行番号).is_some() {
-            let 理由 = 抽出できなかった理由::Graphiteの生成物の取り込みである {
+            let 理由 = 設計関係の抽出Error::Graphiteの生成物の取り込みである {
                 モジュール名: 宣言.モジュール名.clone()
             };
-            return 宣言の行き先::明示して除外する(抽出できなかった行::生成する(パス, 宣言.行番号, 理由));
+            return 宣言の行き先::明示して除外する(抽出できなかった行::new(パス, 宣言.行番号, 理由));
         }
         match self.本体の在るファイル(宣言) {
             Some(子) => 宣言の行き先::子を辿る(子),
             None => {
                 let 構文 = 保証範囲の外の構文::本番のモジュールを辿れない;
-                宣言の行き先::辿れない(抽出できなかった行::生成する(パス, 宣言.行番号, 抽出できなかった理由::保証範囲の外の構文である { 構文 }))
+                宣言の行き先::辿れない(抽出できなかった行::new(パス, 宣言.行番号, 設計関係の抽出Error::保証範囲の外の構文である { 構文 }))
             }
         }
     }
@@ -108,12 +108,12 @@ impl 適用範囲の原文 {
     /// 宣言の本体が在るファイル。既定の探索に任せた宣言は `<名前>.rs` が無ければ `<名前>/mod.rs` を探す。明示した置き場は読み替えない。
     fn 本体の在るファイル(&self, 宣言: &モジュール宣言) -> Option<PathBuf> {
         let 子 = 宣言.対象の物理ファイル()?;
-        if self.原文一覧.パスで探す(&子).is_some() {
+        if self.原文一覧.findパスの原文(&子).is_some() {
             return Some(子);
         }
         // 読み替えた子は走査した原文の一覧を引く鍵の表記であり、ファイルを開くパスではない。
         let モジュールの本体の名前 = format!("mod{ソースのファイルの末尾}");
         let 読み替えた子 = 子.with_extension("").join(モジュールの本体の名前);
-        (宣言.置き場の指定 == 置き場の指定::既定の探索に任せる && self.原文一覧.パスで探す(&読み替えた子).is_some()).then_some(読み替えた子)
+        (宣言.置き場の指定 == 置き場の指定::既定の探索に任せる && self.原文一覧.findパスの原文(&読み替えた子).is_some()).then_some(読み替えた子)
     }
 }

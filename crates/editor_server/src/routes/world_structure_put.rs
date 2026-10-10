@@ -4,16 +4,16 @@
 
 use axum::{body::Bytes, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
-use crate::{resource::大域世界構造, server_state::サーバー状態, storage::プロジェクト保管庫, storage::保存要求エラー};
+use crate::{resource::大域世界構造, storage::プロジェクト保管庫, storage::保存要求Error, サーバー状態def::サーバー状態};
 
 pub async fn 大域世界構造を保存する(State(状態): State<サーバー状態>, 本文: Bytes) -> Response {
-    match データを検証して保存する(&状態, &本文) {
+    match try_データを検証して保存する(&状態, &本文) {
         Ok(()) => StatusCode::NO_CONTENT.into_response(),
         Err(エラー) => エラー.into_response(),
     }
 }
 
-fn データを検証して保存する(状態: &サーバー状態, 本文: &[u8]) -> Result<(), 保存要求エラー> {
+fn try_データを検証して保存する(状態: &サーバー状態, 本文: &[u8]) -> Result<(), 保存要求Error> {
     let データ: 大域世界構造 = serde_json::from_slice(本文)?;
-    状態.保管庫().大域世界の構造を検証して保存する(データ)
+    状態.保管庫().try_大域世界の構造を検証して保存する(データ)
 }

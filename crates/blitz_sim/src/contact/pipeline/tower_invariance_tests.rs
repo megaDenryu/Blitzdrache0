@@ -4,7 +4,7 @@
 //! あいだ一度も休止しないためである。休止しない場面で比べても、休止が結果を変えないことを何も示さない。
 
 use super::tower_fixture::箱の塔の場面を作る;
-use crate::contact::contact_thresholds::休止と判定する接触余白;
+use crate::contact::接触の閾値::休止と判定する接触余白;
 
 #[test]
 fn 休止の有無で千刻み後の配置が接触余白以内で一致する() {
@@ -13,14 +13,14 @@ fn 休止の有無で千刻み後の配置が接触余白以内で一致する()
 
     let mut 休止を通った = false;
     for _ in 0..1000 {
-        let Ok(()) = 工程_有効.一刻み進める(&mut 台帳_有効) else {
+        let Ok(()) = 工程_有効.try_一刻み進める(&mut 台帳_有効) else {
             panic!();
         };
         let Ok(()) = 工程_無効.休止を判定せずに一刻み進める(&mut 台帳_無効) else {
             panic!();
         };
         for &id in &箱id一覧 {
-            let Ok(剛体) = 台帳_有効.参照する(id) else {
+            let Ok(剛体) = 台帳_有効.try_参照する(id) else {
                 panic!();
             };
             if 剛体.実行状態().休止しているか() {
@@ -32,10 +32,10 @@ fn 休止の有無で千刻み後の配置が接触余白以内で一致する()
 
     let 余白 = 休止と判定する接触余白().値();
     for &id in &箱id一覧 {
-        let Ok(剛体_有効) = 台帳_有効.参照する(id) else {
+        let Ok(剛体_有効) = 台帳_有効.try_参照する(id) else {
             panic!();
         };
-        let Ok(剛体_無効) = 台帳_無効.参照する(id) else {
+        let Ok(剛体_無効) = 台帳_無効.try_参照する(id) else {
             panic!();
         };
         let 差 = 剛体_有効.配置().重心の位置() - 剛体_無効.配置().重心の位置();
@@ -54,19 +54,19 @@ fn 同じ入力の二回の実行が全剛体の配置と速度でビット一�
     let (mut 工程2, mut 台帳2, _, _) = 箱の塔の場面を作る(10, false);
 
     for _ in 0..100 {
-        let Ok(()) = 工程1.一刻み進める(&mut 台帳1) else {
+        let Ok(()) = 工程1.try_一刻み進める(&mut 台帳1) else {
             panic!();
         };
-        let Ok(()) = 工程2.一刻み進める(&mut 台帳2) else {
+        let Ok(()) = 工程2.try_一刻み進める(&mut 台帳2) else {
             panic!();
         };
     }
 
     for &id in &箱id一覧 {
-        let Ok(b1) = 台帳1.参照する(id) else {
+        let Ok(b1) = 台帳1.try_参照する(id) else {
             panic!();
         };
-        let Ok(b2) = 台帳2.参照する(id) else {
+        let Ok(b2) = 台帳2.try_参照する(id) else {
             panic!();
         };
         let p1 = b1.配置().重心の位置().倍精度で評価した位置();
@@ -74,7 +74,7 @@ fn 同じ入力の二回の実行が全剛体の配置と速度でビット一�
         assert_eq!(p1.x().値().to_bits(), p2.x().値().to_bits());
         assert_eq!(p1.y().値().to_bits(), p2.y().値().to_bits());
         assert_eq!(p1.z().値().to_bits(), p2.z().値().to_bits());
-        let (v1, v2) = (b1.速度().ok(), b2.速度().ok());
+        let (v1, v2) = (b1.try_速度().ok(), b2.try_速度().ok());
         assert_eq!(v1, v2);
     }
 }

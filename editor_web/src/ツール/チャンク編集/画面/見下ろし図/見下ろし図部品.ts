@@ -38,10 +38,10 @@ export class 見下ろし図部品 extends LV2HtmlComponentBase implements I配�
             () => this._配線.先,
         )
         this._ポインタ購読の解除 = this._キャンバス.ポインタ事象を配線する({
-            on押下: (事象) => 操作係.押された(事象),
-            on移動: (事象) => 操作係.動かされた(事象),
-            on離し: (事象) => 操作係.離された(事象),
-            onホイール: (事象) => 操作係.ホイールが回された(事象),
+            on押下: (事象) => 操作係.onポインタ押下(事象),
+            on移動: (事象) => 操作係.onポインタ移動(事象),
+            on離し: (事象) => 操作係.onポインタ解放(事象),
+            onホイール: (事象) => 操作係.onホイール回転(事象),
         })
     }
 
@@ -70,12 +70,12 @@ export class 見下ろし図部品 extends LV2HtmlComponentBase implements I配�
         if (this._表示中) this._下地を作り直して描く()
     }
 
-    public 配色を設定する(配色: Partial<下地の配色>): void {
-        this._下地.配色を設定する(配色)
+    public set配色(配色: Partial<下地の配色>): void {
+        this._下地.set配色(配色)
         if (this._表示中) this._下地を作り直して描く()
     }
 
-    public 表示するか設定する(表示中: boolean): void {
+    public set表示するか(表示中: boolean): void {
         this._表示中 = 表示中
         this.setStyleCSS({ display: 表示中 ? '' : 'none' })
         if (!表示中) return

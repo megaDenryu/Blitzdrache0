@@ -3,7 +3,7 @@ import { describe, it } from 'node:test'
 import { type パターン, type 曲の節 } from '../../../生成/編集資源契約.ts'
 import { 曲構成をカードの列へ展開する } from './曲構成のカード列.ts'
 import { ステップ } from './演奏の時刻/index.ts'
-import { 通しステップからカードを求める } from './通しステップからカードを求める.ts'
+import { find通しステップからカード } from './通しステップからカードを求める.ts'
 
 function パターンを作る(名乗り: string, 小節数: number): パターン {
     return {
@@ -17,7 +17,7 @@ function パターンを作る(名乗り: string, 小節数: number): パター�
 
 describe('通しステップからカードを求めるテスト', () => {
     it('カードの列が空なら null を返すこと', () => {
-        assert.equal(通しステップからカードを求める([], ステップ.ゼロ()), null)
+        assert.equal(find通しステップからカード([], ステップ.ゼロ()), null)
     })
 
     it('小節数が揃ったA(2小節)×2, B(2小節)×1で、通しステップ70はB1枚目のカード(5枚目)の6ステップ目になること', () => {
@@ -28,7 +28,7 @@ describe('通しステップからカードを求めるテスト', () => {
         ]
         const カード列 = 曲構成をカードの列へ展開する(曲構成, パターン一覧)
 
-        const 結果 = 通しステップからカードを求める(カード列, ステップ.生成する(70))
+        const 結果 = find通しステップからカード(カード列, ステップ.create(70))
 
         assert.notEqual(結果, null)
         assert.equal(結果?.カードの添字, 4)
@@ -45,7 +45,7 @@ describe('通しステップからカードを求めるテスト', () => {
         const カード列 = 曲構成をカードの列へ展開する(曲構成, パターン一覧)
         assert.equal(カード列.length, 6)
 
-        const 結果 = 通しステップからカードを求める(カード列, ステップ.生成する(100))
+        const 結果 = find通しステップからカード(カード列, ステップ.create(100))
 
         assert.notEqual(結果, null)
         assert.equal(結果?.カードの添字, 0)
@@ -62,7 +62,7 @@ describe('通しステップからカードを求めるテスト', () => {
         const カード列 = 曲構成をカードの列へ展開する(曲構成, パターン一覧)
         assert.equal(カード列.length, 9)
 
-        const 結果 = 通しステップからカードを求める(カード列, ステップ.生成する(100))
+        const 結果 = find通しステップからカード(カード列, ステップ.create(100))
 
         assert.notEqual(結果, null)
         assert.equal(結果?.カードの添字, 6)

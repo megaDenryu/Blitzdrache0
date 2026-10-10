@@ -4,12 +4,12 @@
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 可視判定エラー {
+pub enum 可視判定材料の生成Error {
     個体数過大 { 個体数: usize }, // 添字はu32でGPUへ渡るため、収まらない群は材料にできない
     影の視距離不正,               // 影の視距離は正の有限でなければならない
 }
 
-impl fmt::Display for 可視判定エラー {
+impl fmt::Display for 可視判定材料の生成Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::個体数過大 { 個体数 } => write!(formatter, "群の個体数{個体数}が可視IDのu32に収まらない"),
@@ -18,4 +18,4 @@ impl fmt::Display for 可視判定エラー {
     }
 }
 
-impl std::error::Error for 可視判定エラー {}
+impl std::error::Error for 可視判定材料の生成Error {}

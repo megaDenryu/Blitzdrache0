@@ -7,7 +7,8 @@
 //! 周回番号と順序位置を生標本へ残すのは、順序の効果が残っていないかを後から読み手が確かめられるようにするためである。
 
 #[cfg(test)]
-mod schedule_tests;
+#[path = "schedule/起動の並びtests.rs"]
+mod 起動の並びtests;
 
 /// その実行が使う深度プリパスの方式。値はblitz_appの`--depth-prepass`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,7 +35,7 @@ impl 方式 {
     }
 }
 
-use crate::acceptance::{検収の実行名, 検収エラー};
+use crate::acceptance::{検収Error, 検収の実行名};
 
 pub(super) struct 実行条件 {
     pub(super) 名前: &'static str,
@@ -43,8 +44,8 @@ pub(super) struct 実行条件 {
 
 impl 実行条件 {
     /// この条件の実行を指す名前。条件の名前は1文字のASCIIであり、そのまま書き出しの基準名になる。
-    pub(super) fn 実行名を組む(&self, 前置き: &str) -> Result<検収の実行名, 検収エラー> {
-        検収の実行名::生成する(&format!("{前置き}_{}", self.名前))
+    pub(super) fn try_実行名を組む(&self, 前置き: &str) -> Result<検収の実行名, 検収Error> {
+        検収の実行名::try_new(&format!("{前置き}_{}", self.名前))
     }
 }
 

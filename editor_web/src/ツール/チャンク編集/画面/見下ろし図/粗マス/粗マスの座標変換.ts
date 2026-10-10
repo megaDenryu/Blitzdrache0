@@ -15,7 +15,7 @@ export class 粗マスの格子 {
         public readonly 粗マスの一辺の升目数: number,
     ) {}
 
-    public static 生成する(一辺のメートル: number, 格子間隔: number, 粗マスの一辺の升目数: number): 粗マスの格子 {
+    public static create(一辺のメートル: number, 格子間隔: number, 粗マスの一辺の升目数: number): 粗マスの格子 {
         if (一辺のメートル <= 0) throw new Error(`一辺のメートルは正の数でなければならない: ${一辺のメートル}`)
         if (格子間隔 <= 0) throw new Error(`格子間隔は正の数でなければならない: ${格子間隔}`)
         if (粗マスの一辺の升目数 <= 0) throw new Error(`粗マスの一辺の升目数は正の数でなければならない: ${粗マスの一辺の升目数}`)

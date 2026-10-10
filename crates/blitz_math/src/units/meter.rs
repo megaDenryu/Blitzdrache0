@@ -7,6 +7,7 @@
 //! 大小の比較を導出でなく手で書いているのも同じ理由であり、導出された実装には埋め込みの指示を付けられない。
 
 use std::cmp::Ordering;
+use std::fmt;
 use std::ops::{Add, Div, Mul, Sub};
 
 use super::メートル毎秒;
@@ -19,7 +20,7 @@ pub struct メートル(f32);
 
 impl メートル {
     #[inline(always)]
-    pub const fn 生成する(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
         Self(値)
     }
 
@@ -33,6 +34,7 @@ impl メートル {
     /// 作った量がこの刻みを下回るとき、その量は解ける運動ではなく丸めである。
     /// 前提: 有限の長さである(非有限の配置は上流の不変条件の破れであり、隣の値が非数になる)。
     #[inline(always)]
+    #[must_use]
     pub fn 表現の刻み幅(&self) -> Self {
         let 絶対値 = self.0.abs();
         Self(f32::from_bits(絶対値.to_bits() + 1) - 絶対値)
@@ -77,7 +79,7 @@ impl Div<秒> for メートル {
     type Output = メートル毎秒;
     #[inline(always)]
     fn div(self, 経過時間: 秒) -> メートル毎秒 {
-        メートル毎秒::生成する(self.0 / 経過時間.値())
+        メートル毎秒::new(self.0 / 経過時間.値())
     }
 }
 
@@ -112,5 +114,12 @@ impl PartialOrd for メートル {
     #[inline(always)]
     fn ge(&self, 右辺: &Self) -> bool {
         self.0 >= 右辺.0
+    }
+}
+
+/// 計器と報告の行へ書き出す形。生の数の書式をそのまま使う。
+impl fmt::LowerExp for メートル {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::LowerExp::fmt(&self.0, f)
     }
 }

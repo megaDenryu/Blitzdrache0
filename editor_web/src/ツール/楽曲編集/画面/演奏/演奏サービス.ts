@@ -115,6 +115,6 @@ export class 演奏サービス implements I予約を補充できる側, I再生
     }
 
     private _いまのテンポ(): テンポ {
-        return this._進行?.現在のテンポ() ?? テンポ.生成する(this._状態.楽曲.テンポ)
+        return this._進行?.現在のテンポ() ?? テンポ.create(this._状態.楽曲.テンポ)
     }
 }

@@ -3,7 +3,7 @@
 
 use crate::チャンク座標;
 
-use super::{memory_amount::ストリーミングメモリ量, memory_result::予算判定};
+use super::{ストリーミングメモリ量def::ストリーミングメモリ量, ストリーミング予算結果def::予算判定};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ストリーミング進行 {
@@ -32,7 +32,7 @@ impl ストリーミング進行 {
         &self.cpuデータ破棄一覧
     }
 
-    /// GPU資源の解除待ちへ移した座標。呼出し側はGPU資源を解放してから`gpu資源の解除を報告する`を呼ぶ。
+    /// GPU資源の解除待ちへ移した座標。呼出し側はGPU資源を解放してから`try_gpu資源の解除を報告する`を呼ぶ。
     pub fn gpu資源解除待ち一覧(&self) -> &[チャンク座標] {
         &self.gpu資源解除待ち一覧
     }

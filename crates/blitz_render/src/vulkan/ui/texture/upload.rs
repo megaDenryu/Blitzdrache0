@@ -2,31 +2,32 @@
 //! (マテリアルテクスチャと異なり縮小段チェーン生成は行わない)。レイアウト切り替え
 //! バリアの組み立ては`barrier`に委ねる。
 
+#[path = "upload/barrier.rs"]
 mod barrier;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
-use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::error::レンダラーError;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
-pub(super) fn ホストの画素列を画像へ転送する(転送係: ステージング経由の転送係<'_>, image: vk::Image, 幅: u32, 高さ: u32, rgba8: &[u8]) -> Result<(), レンダラーエラー> {
-    let ステージング = 転送係.確保係().ホスト可視バッファを確保して書き込む(rgba8, vk::BufferUsageFlags::TRANSFER_SRC)?;
+pub(super) fn try_ホストの画素列を画像へ転送する(転送係: ステージング経由の転送係<'_>, image: vk::Image, 幅: u32, 高さ: u32, rgba8: &[u8]) -> Result<(), レンダラーError> {
+    let ステージング = 転送係.確保係().try_ホスト可視バッファを確保して書き込む(rgba8, vk::BufferUsageFlags::TRANSFER_SRC)?;
 
-    let 実行結果 = ステージングバッファから唯一の縮小段レベルへ転送する(転送係.転送環境(), ステージング.バッファのハンドル(), image, 幅, 高さ);
+    let 実行結果 = try_ステージングバッファから唯一の縮小段レベルへ転送する(転送係.転送環境(), ステージング.バッファのハンドル(), image, 幅, 高さ);
 
     ステージング.破棄する(転送係.論理デバイス());
     実行結果
 }
 
-fn ステージングバッファから唯一の縮小段レベルへ転送する(転送環境: &転送実行環境, ステージングバッファ: vk::Buffer, image: vk::Image, 幅: u32, 高さ: u32) -> Result<(), レンダラーエラー> {
-    let 一時 = 転送環境.転送コマンドを積み始める()?;
+fn try_ステージングバッファから唯一の縮小段レベルへ転送する(転送環境: &転送実行環境, ステージングバッファ: vk::Buffer, image: vk::Image, 幅: u32, 高さ: u32) -> Result<(), レンダラーError> {
+    let 一時 = 転送環境.try_転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     barrier::画像を転送先レイアウトへ切り替える(積み先, image);
     ステージングバッファから画像へコピーする(積み先, ステージングバッファ, image, 幅, 高さ);
     barrier::画像をシェーダー読み取り専用レイアウトへ切り替える(積み先, image);
-    一時.送信して完了を待つ()
+    一時.try_送信して完了を待つ()
 }
 
 fn ステージングバッファから画像へコピーする(積み先: GPU命令の積み先<'_>, ステージングバッファ: vk::Buffer, image: vk::Image, 幅: u32, 高さ: u32) {

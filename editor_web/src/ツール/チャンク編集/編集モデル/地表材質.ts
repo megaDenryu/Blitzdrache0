@@ -42,7 +42,7 @@ export class 地表材質 {
     }
 
     // 材質データ全体を差し戻し用の別データへ置き換える。要素数の不一致は例外にする。
-    public 材質データを置き換える(データ: Uint8Array): void {
+    public set材質データ(データ: Uint8Array): void {
         if (データ.length !== this.材質データ.length) {
             throw new Error(`置き換える材質データの要素数が不正: 期待=${this.材質データ.length}, 実際=${データ.length}`)
         }
@@ -50,7 +50,7 @@ export class 地表材質 {
     }
 
     // 材質筆致を通過点列に沿って適用する。
-    public 材質筆致を適用する(筆致: 材質の筆致): void {
+    public apply材質筆致(筆致: 材質の筆致): void {
         材質の筆致を塗る処理(this.材質データ, this.解像度, this.一辺のメートル, this.格子間隔, 筆致)
     }
 

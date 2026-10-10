@@ -1,14 +1,14 @@
 //! 二段の位置の2つの口が、それぞれ呼んでよい境界の外で呼ばれていないかの検査(剛体の状態と接触の判断3の2026-09-08と2026-09-09の実装の細目の機械強制)。
-//! 畳む口(和を単精度へ畳む)を呼んでよい境界は、GPU境界(`gpu_layout/rigid/`のバイト列化)と、`配置`が持つ描画の変換の生成(`rigid_body/placement.rs`)の2つである。
-//! 読み口(基準原点を選ぶための粗い位置)を呼んでよいのは、衝突の問い合わせの基準原点のモジュール(`contact/query_origin/`)だけである。
+//! 畳む口(和を単精度へ畳む)を呼んでよい境界は、GPU境界(`gpuレイアウト/rigid/`のバイト列化)と、`配置`が持つ描画の変換の生成(`剛体の状態と作用/placement.rs`)の2つである。
+//! 読み口(基準原点を選ぶための粗い位置)を呼んでよいのは、衝突の問い合わせの基準原点のモジュール(`contact/衝突の問い合わせの基準原点def.rs`とその子)だけである。
 //! それ以外のファイルにどちらかの口の呼び出しが現れたら、CPUの物理の途中で2段を1本の単精度へ落とす経路が入ったことになる。
 //! Rustの可視性は先祖のモジュールへしか絞れず、境界が別のモジュールの木にあるため、可視性の代わりにこの検査が限定を課す。
 //! 注意: 検出パターンの文字列をこのファイルに連続して書くと自分自身を違反として検出するため、分割リテラルの連結で回避する。
 
 use std::path::Path;
 
-use super::source_lexing::コードだけの行一覧;
 use super::violation::違反;
+use super::原文の字句解析::コードだけの行一覧;
 
 // 口1つの文字列と、その口を呼んでよいファイル(リポジトリルートからの相対パス。型の定義と試験を含む)と、違反の文言。
 struct 限定する口 {
@@ -22,9 +22,9 @@ const 畳む口: 限定する口 = 限定する口 {
     許可するファイル一覧: &[
         "crates/blitz_math/src/frame/two_tier_position.rs",
         "crates/blitz_math/src/frame/two_tier_position_tests.rs",
-        "crates/blitz_sim/src/rigid_body/placement.rs",
-        "crates/blitz_sim/src/gpu_layout/rigid/motion_state_bytes.rs",
-        "crates/blitz_sim/src/gpu_layout/rigid/previous_state_bytes.rs",
+        "crates/blitz_sim/src/剛体の状態と作用/placement.rs",
+        "crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs",
+        "crates/blitz_sim/src/gpuレイアウト/rigid/前の状態のバイト列.rs",
     ],
     違反の文言: "二段の位置を単精度へ畳む口を境界の外で呼んでいる(2段の意味を保つ演算を使う)",
 };
@@ -34,7 +34,8 @@ const 読み口: 限定する口 = 限定する口 {
     許可するファイル一覧: &[
         "crates/blitz_math/src/frame/two_tier_position_algebra.rs",
         "crates/blitz_math/src/frame/two_tier_position_tests.rs",
-        "crates/blitz_sim/src/contact/query_origin/",
+        "crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs",
+        "crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/",
     ],
     違反の文言: "二段の位置の粗い位置の読み口を衝突の問い合わせの基準原点の外で呼んでいる(基準原点の型を通す)",
 };
@@ -75,26 +76,26 @@ mod tests {
     #[test]
     fn 畳む口は境界の外の呼び出しだけを違反にする() {
         let 原文 = 呼び出しの原文(&畳む口);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/substep_predict.rs"), &原文).len(), 1);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/rigid_xpbd/previous_state.rs"), &原文).len(), 1);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/rigid_body/placement.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/gpu_layout/rigid/motion_state_bytes.rs"), &原文).is_empty());
+        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).len(), 1);
+        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体のxpbd/前の状態def.rs"), &原文).len(), 1);
+        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体の状態と作用/placement.rs"), &原文).is_empty());
+        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs"), &原文).is_empty());
         assert!(二段の位置の口を検査する(Path::new("crates\\blitz_math\\src\\frame\\two_tier_position.rs"), &原文).is_empty());
     }
 
     #[test]
     fn 読み口は基準原点のモジュールと型の定義の外の呼び出しだけを違反にする() {
         let 原文 = 呼び出しの原文(&読み口);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/substep_predict.rs"), &原文).len(), 1);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/rigid_body/placement.rs"), &原文).len(), 1);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/query_origin/mod.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates\\blitz_sim\\src\\contact\\query_origin\\pair_tests.rs"), &原文).is_empty());
+        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).len(), 1);
+        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体の状態と作用/placement.rs"), &原文).len(), 1);
+        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs"), &原文).is_empty());
+        assert!(二段の位置の口を検査する(Path::new("crates\\blitz_sim\\src\\contact\\衝突の問い合わせの基準原点def\\対tests.rs"), &原文).is_empty());
         assert!(二段の位置の口を検査する(Path::new("crates/blitz_math/src/frame/two_tier_position_algebra.rs"), &原文).is_empty());
     }
 
     #[test]
     fn コメントの中の文字列は数えない() {
         let 原文 = format!("// {} と {} は境界だけが読む\nlet a = 1;\n", 畳む口.文字列, 読み口.文字列);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/substep_predict.rs"), &原文).is_empty());
+        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).is_empty());
     }
 }

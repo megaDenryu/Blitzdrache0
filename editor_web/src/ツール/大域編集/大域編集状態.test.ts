@@ -10,6 +10,7 @@ describe('大域編集状態の履歴スタック上限', () => {
                 種類: '造成筆致',
                 対象チャンク: null,
                 変更前格子データ: new Float32Array([i]),
+                変更前の揃い: null,
             })
         }
         assert.equal(状態.取り消し履歴スタック.length, 50)

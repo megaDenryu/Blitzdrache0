@@ -1,28 +1,30 @@
 //! CLI引数から得る型: 起動モード・起動設定一式。既定値の組み立ては`default`にある。
 
 mod default;
-mod frame_dump_setting;
 mod launch_mode;
-mod readback_verification;
-#[path = "types/フレームダンプの書き出し先の定義.rs"]
-mod フレームダンプの書き出し先の定義;
-pub(in crate::cli) use frame_dump_setting::走査の書き出し先を確かめる;
-pub(crate) use readback_verification::読み戻し検収起動設定;
-pub(crate) use フレームダンプの書き出し先の定義::フレームダンプの書き出し先;
-pub(crate) use {frame_dump_setting::フレームダンプ指定, frame_dump_setting::書き出す画像, launch_mode::起動モード};
+#[path = "types/フレームの書き出しの指定.rs"]
+mod フレームの書き出しの指定;
+#[path = "types/フレームダンプの書き出し先def.rs"]
+mod フレームダンプの書き出し先def;
+#[path = "types/読み戻しの検証.rs"]
+mod 読み戻しの検証;
+pub(in crate::cli) use フレームの書き出しの指定::check走査の書き出し先;
+pub(crate) use フレームダンプの書き出し先def::フレームダンプの書き出し先;
+pub(crate) use 読み戻しの検証::読み戻し検収起動設定;
+pub(crate) use {launch_mode::起動モード, フレームの書き出しの指定::フレームダンプ指定, フレームの書き出しの指定::書き出す画像};
 
 use super::{シャドウ計測起動設定, ストリーミング起動設定, 布モード, 平行移動起動設定, 遊ぶゲームの指定};
 use super::{描画対象の並べ方, 時間帯起動設定, 画面画素位置, 粒子表示モード};
-use crate::hot_reload::監視するシェーダーの入口ファイル;
-use crate::runtime_assets::実行時アセットの置き場;
+use crate::ホットリロード::監視するシェーダーの入口ファイル;
+use crate::実行時アセット置き場def::実行時アセット置き場;
 
 /// CLI引数から得た起動設定一式。
 ///
 /// 各フィールドはCLI引数1つと既定値に対応する。フィールド名で対応させて詳細を次に記す。
 ///
-/// - `シェーダーの入口ファイル`: ホットリロードの監視対象となる入口ファイル。既定は実行ファイルを組み立てた cargo のビルドの出力先の親のチェックアウトのシーン描画の入口(`ゲームの既定の置き場`。出力先の親がチェックアウトでなければ起動引数で渡す。ファイルが無ければ監視無効)。`import`で参照される他の.slangファイル(`pbr.slang`等)はこの入口ファイルと同じディレクトリから解決されるため、個別指定はしない。ディレクトリ全体をmtime走査で監視する。
+/// - `シェーダーの入口ファイル`: ホットリロードの監視対象となる入口ファイル。既定は実行ファイルを組み立てた cargo のビルドの出力先の親のチェックアウトのシーン描画の入口(`ゲームの既定置き場`。出力先の親がチェックアウトでなければ起動引数で渡す。ファイルが無ければ監視無効)。`import`で参照される他の.slangファイル(`pbr.slang`等)はこの入口ファイルと同じディレクトリから解決されるため、個別指定はしない。ディレクトリ全体をmtime走査で監視する。
 /// - `シーン`: 表示するシーン。文字列は実行時アセットの安定IDであり、既定は平面板の世界(常に存在し決定的)。
-/// - `アセットの置き場`: カタログ・チャンク目録・生成物がぶら下がる実行時アセットの置き場。既定は実行ファイルを組み立てた cargo のビルドの出力先の中の既定の置き場(`ゲームの既定の置き場`)。
+/// - `アセット置き場`: カタログ・チャンク目録・生成物がぶら下がる実行時アセット置き場。既定は実行ファイルを組み立てた cargo のビルドの出力先の中の既定置き場(`ゲームの既定置き場`)。
 /// - `描画対象の並べ方`: 起動時シーンの描画対象の並べ方。`--object-count`が複製する件数を、`--reverse-draw-order`が束の中の走査順を決める。
 /// - `ライティング`: 世界が宣言したライティングへの起動側の上書き。`--unlit`と`--local-light-count`が据える。
 /// - `gpu時間報告`: `--report-gpu-times`指定でtrue。既定はfalse(パス別GPU時間の終了時コンソール出力、判断30)。
@@ -59,30 +61,30 @@ use crate::runtime_assets::実行時アセットの置き場;
 /// - `遊ぶゲーム`: `--game`で選ぶ遊ぶゲーム。指定が無ければ「ゲームを遊ばない」であり、ゲーム更新が1つも走らない。
 pub(crate) struct 起動設定 {
     pub(crate) モード: 起動モード,
-    pub(crate) シェーダーの入口ファイル: 監視するシェーダーの入口ファイル,   // ホットリロード監視対象の入口ファイル。既定はチェックアウトのシーン描画の入口
-    pub(crate) シーン: super::起動時シーン,                                  // 表示するシーン。既定は平面板の世界
-    pub(crate) アセットの置き場: 実行時アセットの置き場,                     // 既定は cargo のビルドの出力先の中の既定の置き場
-    pub(crate) 描画対象の並べ方: 描画対象の並べ方,                           // --object-count / --reverse-draw-order が決める
-    pub(crate) ライティング: super::lighting_settings::ライティング起動設定, // --unlit / --local-light-count の上書き
-    pub(crate) 粒子表示: 粒子表示モード,                                     // 粒子系GPUパスで表示する検証対象。既定はなし
-    pub(crate) gpu時間報告: bool,                                            // --report-gpu-times。既定false
-    pub(crate) gpu時間のフレーム別生値報告: bool,                            // --report-gpu-frame-times。既定false
-    pub(crate) 大気のベイク済み画像パス数報告: bool,                         // --report-atmosphere-passes。既定false
-    pub(crate) フレーム時間報告: bool,                                       // --report-frame-times。既定false
-    pub(crate) gpuメモリ報告: bool,                                          // --report-memory。既定false
-    pub(crate) 描画発行報告: bool,                                           // --report-draw-issue。既定false
-    pub(crate) 太陽角度報告: bool,                                           // --report-sun-angle。既定false
-    pub(crate) キャスター距離分布報告: bool,                                 // --report-caster-distance。既定false
-    pub(crate) インスタンス区間報告: bool,                                   // --report-instance-sections。既定false
-    pub(crate) インスタンス可視判定有効: bool,                               // --no-instance-cull でfalse。既定true
-    pub(crate) インスタンス段選択有効: bool,                                 // --no-instance-lod でfalse。既定true
-    pub(crate) インスタンス影キャスター有効: bool,                           // --no-instance-shadow でfalse。既定true
-    pub(crate) 影キャスター全体有効: bool,                                   // --no-shadow-casters でfalse。既定true
-    pub(crate) 遠景影キャスター有効: bool,                                   // --no-distant-shadow でfalse
-    pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>,             // --lod-probe-step <メートル>
-    pub(crate) 開発ui初期有効: bool,                                         // --dev-ui。既定false
-    pub(crate) 画素診断: blitz_render::cascade::画素診断,                    // --debug-cascade-bands / --debug-shadow-loss。既定は出さない
-    pub(crate) フレームダンプ先: フレームダンプ指定,                         // --dump-frame / --dump-hdr-frame。既定は指定なし
+    pub(crate) シェーダーの入口ファイル: 監視するシェーダーの入口ファイル,         // ホットリロード監視対象の入口ファイル。既定はチェックアウトのシーン描画の入口
+    pub(crate) シーン: super::起動時シーン,                                        // 表示するシーン。既定は平面板の世界
+    pub(crate) アセット置き場: 実行時アセット置き場,                               // 既定は cargo のビルドの出力先の中の既定置き場
+    pub(crate) 描画対象の並べ方: 描画対象の並べ方,                                 // --object-count / --reverse-draw-order が決める
+    pub(crate) ライティング: super::ライティング起動設定def::ライティング起動設定, // --unlit / --local-light-count の上書き
+    pub(crate) 粒子表示: 粒子表示モード,                                           // 粒子系GPUパスで表示する検証対象。既定はなし
+    pub(crate) gpu時間報告: bool,                                                  // --report-gpu-times。既定false
+    pub(crate) gpu時間のフレーム別生値報告: bool,                                  // --report-gpu-frame-times。既定false
+    pub(crate) 大気のベイク済み画像パス数報告: bool,                               // --report-atmosphere-passes。既定false
+    pub(crate) フレーム時間報告: bool,                                             // --report-frame-times。既定false
+    pub(crate) gpuメモリ報告: bool,                                                // --report-memory。既定false
+    pub(crate) 描画発行報告: bool,                                                 // --report-draw-issue。既定false
+    pub(crate) 太陽角度報告: bool,                                                 // --report-sun-angle。既定false
+    pub(crate) キャスター距離分布報告: bool,                                       // --report-caster-distance。既定false
+    pub(crate) インスタンス区間報告: bool,                                         // --report-instance-sections。既定false
+    pub(crate) インスタンス可視判定有効: bool,                                     // --no-instance-cull でfalse。既定true
+    pub(crate) インスタンス段選択有効: bool,                                       // --no-instance-lod でfalse。既定true
+    pub(crate) インスタンス影キャスター有効: bool,                                 // --no-instance-shadow でfalse。既定true
+    pub(crate) 影キャスター全体有効: bool,                                         // --no-shadow-casters でfalse。既定true
+    pub(crate) 遠景影キャスター有効: bool,                                         // --no-distant-shadow でfalse
+    pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>,                   // --lod-probe-step <メートル>
+    pub(crate) 開発ui初期有効: bool,                                               // --dev-ui。既定false
+    pub(crate) 画素診断: blitz_render::cascade::画素診断,                          // --debug-cascade-bands / --debug-shadow-loss。既定は出さない
+    pub(crate) フレームダンプ先: フレームダンプ指定,                               // --dump-frame / --dump-hdr-frame。既定は指定なし
     pub(crate) 読み戻し検収: 読み戻し検収起動設定,
     pub(crate) 時間帯: 時間帯起動設定,                                   // 空を描くかどうかの世界の空の宣言への上書き
     pub(crate) シャドウ計測: シャドウ計測起動設定,                       // 多段シャドウの費用計測用の起動指定
@@ -94,8 +96,8 @@ pub(crate) struct 起動設定 {
     pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
     pub(crate) ストリーミング: ストリーミング起動設定,                   // チャンクストリーミングの有効化と容量上限。既定は無効
     pub(crate) 深度プリパス方式: Option<blitz_render::深度プリパス方式>, // --depth-prepass
-    pub(crate) 局所可視性: super::local_visibility_settings::局所可視性の起動指定,
-    pub(crate) 時間再構成: super::temporal_reconstruction_settings::時間再構成方式の起動上書き, // --no-taa
-    pub(crate) 平行移動: 平行移動起動設定,                                                      // 世界全体とカメラへ加える大域平行移動
-    pub(crate) 遊ぶゲーム: 遊ぶゲームの指定,                                                    // --game。無指定はゲームを遊ばない
+    pub(crate) 局所可視性: super::局所可視性の設定::局所可視性の起動指定,
+    pub(crate) 時間再構成: super::時間再構成の設定::時間再構成方式の起動上書き, // --no-taa
+    pub(crate) 平行移動: 平行移動起動設定,                                      // 世界全体とカメラへ加える大域平行移動
+    pub(crate) 遊ぶゲーム: 遊ぶゲームの指定,                                    // --game。無指定はゲームを遊ばない
 }

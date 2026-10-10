@@ -4,7 +4,7 @@
 //! 扱うためである。評価できない領域を含む答えは「この範囲に当たりは無い」ではなく「打ち切りより先は分からない」と読む。
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断8」
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 掃引の完全性 {
@@ -12,5 +12,5 @@ pub enum 掃引の完全性 {
     評価できない領域を含む,     // 未読込の区域か世界の形の広がりの外で止めたため、答えは確定的でない
 }
 
-impl M不変データ for 掃引の完全性 {}
-impl M値オブジェクト for 掃引の完全性 {}
+impl M不変Data for 掃引の完全性 {}
+impl MValueObject for 掃引の完全性 {}

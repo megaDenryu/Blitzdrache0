@@ -1,0 +1,30 @@
+//! 布のXPBD参照比較の検収が返す型付きエラー。破れうる前提を選択肢で数え上げ、どの前提が破れたかを型で言う。
+//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く(様式は`描画対象が無いときの布/error.rs`に倣う)。
+//! 人が読む1文へ写すのは`display`が持つ。
+
+#[path = "error/display.rs"]
+mod display;
+
+use crate::acceptance::{判定Error, 検収Error};
+
+#[derive(Debug)]
+pub(super) enum 布のXPBD参照比較の検収Error {
+    検収の器が破れた(検収Error),
+    判定が破れた(判定Error),
+    検証用アセットを生成できなかった,
+    シェーダーの一時コピーを作れなかった(crate::シェーダーの複写::シェーダーの一時コピーの生成Error),
+}
+
+impl std::error::Error for 布のXPBD参照比較の検収Error {}
+
+impl From<検収Error> for 布のXPBD参照比較の検収Error {
+    fn from(破れ: 検収Error) -> Self {
+        Self::検収の器が破れた(破れ)
+    }
+}
+
+impl From<判定Error> for 布のXPBD参照比較の検収Error {
+    fn from(破れ: 判定Error) -> Self {
+        Self::判定が破れた(破れ)
+    }
+}

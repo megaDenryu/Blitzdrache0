@@ -1,7 +1,7 @@
 // 深度プリパスが書いた画面1枚ぶんの深度を、局所可視性の2つのコンピュートが同じ形で読むための入口。
 // 担うのは位置1つでの参照と、ジオメトリが描かれていない画素の判別だけである。
-// 注意: 消去値は`crates/blitz_render/src/local_visibility/depth_image.rs`の`深度の消去値`と、
-// `crates/blitz_render/src/vulkan/graph/rendering_setup.rs`の深度の消去値と同じでなければならない。
+// 注意: 消去値は`crates/blitz_render/src/局所可視性補正/深度画像def.rs`の`深度の消去値`と、
+// `crates/blitz_render/src/vulkan/graph/動的レンダリング.rs`の深度の消去値と同じでなければならない。
 // 違えると空の画素が遮蔽の標本として読まれ、画面全体へ偽の遮蔽が乗る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

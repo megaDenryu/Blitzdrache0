@@ -5,22 +5,24 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断18: 休止は島の単位で行い、物理の結果を変えない最適化として再開の条件を型で持つ」
 
 use crate::contact::rest::剛体を起こす;
-use crate::rigid_body::{休止から起きた理由, 剛体, 剛体の識別子};
+use crate::剛体の状態と作用::{休止から起きた理由, 剛体, 剛体の識別子};
 
 use super::contact_island::接触島;
 use super::island_union_find::動的剛体の素集合;
 
 /// 直前の細分が組んだ接触島の分割。
-pub struct 直前の細分の接触島の一覧 {
+pub struct 直前の細分の接触島List {
     島一覧: Vec<接触島>,
 }
 
-impl 直前の細分の接触島の一覧 {
+impl Default for 直前の細分の接触島List {
     /// まだ1本も細分を回していない工程が持つ、空の分割。
-    pub fn 空から始める() -> Self {
+    fn default() -> Self {
         Self { 島一覧: Vec::new() }
     }
+}
 
+impl 直前の細分の接触島List {
     /// 細分の末で、その細分が組み直した分割へ入れ替える。
     pub fn 組み直した島で置き換える(&mut self, 島一覧: Vec<接触島>) {
         self.島一覧 = 島一覧;

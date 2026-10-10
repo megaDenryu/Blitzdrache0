@@ -6,8 +6,8 @@
 use crate::joint::{全接合種別, 接合種別};
 
 use super::definition::部品定義;
-use super::part_id::部品ID;
-use super::stored_part::収蔵部品;
+use super::収蔵部品def::収蔵部品;
+use super::部品の識別子::部品ID;
 
 /// 1つの接合種別と、カタログ全体でその種別を宣言している接合点の件数。0件の種別も落とさずに持つ。
 /// 0件を落とすと、検査が空振りしている範囲が報告から消える。
@@ -24,7 +24,7 @@ pub struct 部品カタログ {
 
 impl 部品カタログ {
     /// 組み立て器だけが呼べる。検査を通った一覧をそのまま受け取る。
-    pub(super) fn 検査済みの一覧から生成する(収蔵部品一覧: Vec<収蔵部品>) -> Self {
+    pub(super) fn from検査済みの一覧(収蔵部品一覧: Vec<収蔵部品>) -> Self {
         Self { 収蔵部品一覧 }
     }
 
@@ -33,7 +33,7 @@ impl 部品カタログ {
     }
 
     /// 識別子で部品の定義を引く。展開器が指示の指す部品を取り出すために使う。
-    pub fn 部品を引く(&self, 識別子: &部品ID) -> Option<&部品定義> {
+    pub fn find部品(&self, 識別子: &部品ID) -> Option<&部品定義> {
         self.収蔵部品一覧.iter().find(|部品| 部品.識別子() == 識別子).map(収蔵部品::定義)
     }
 
@@ -46,12 +46,12 @@ impl 部品カタログ {
         全接合種別
             .into_iter()
             .map(|種別| 接合種別ごとの員数 {
-                種別, 件数: self.ある種別の件数を数える(種別)
+                種別, 件数: self.calcある種別の件数(種別)
             })
             .collect()
     }
 
-    fn ある種別の件数を数える(&self, 種別: 接合種別) -> usize {
+    fn calcある種別の件数(&self, 種別: 接合種別) -> usize {
         self.収蔵部品一覧.iter().flat_map(|部品| 部品.定義().接合点一覧()).filter(|接合点| 接合点.種別() == 種別).count()
     }
 }

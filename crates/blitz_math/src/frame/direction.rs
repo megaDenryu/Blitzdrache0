@@ -5,8 +5,8 @@ use std::marker::PhantomData;
 
 use glam::Vec3;
 
-use super::direction_error::方向エラー;
 use super::space::空間;
+use super::方向の生成errordef::方向の生成Error;
 
 /// 長さが1から離れてよい幅。焼かれたf32の丸めと、書き出し器が綴った十進表記の丸めを受け入れ、
 /// 明らかに壊れた値だけを拒む。`instance/placement.rs`の回転ノルム許容差と同じ考え方で置く。
@@ -21,25 +21,25 @@ pub struct 方向<空間種> {
 
 impl<空間種: 空間> 方向<空間種> {
     /// 非有限と、長さが1から離れた入力を型付きエラーで拒む。無言の正規化はしない。
-    pub fn 生成する(x: f32, y: f32, z: f32) -> Result<Self, 方向エラー> {
+    pub fn try_new(x: f32, y: f32, z: f32) -> Result<Self, 方向の生成Error> {
         for (成分, 値) in [("x", x), ("y", y), ("z", z)] {
             if !値.is_finite() {
-                return Err(方向エラー::非有限成分 { 成分 });
+                return Err(方向の生成Error::非有限成分 { 成分 });
             }
         }
         let 内部 = Vec3::new(x, y, z);
         let 長さ = 内部.length();
         if (長さ - 1.0).abs() > 単位長の許容差 {
-            return Err(方向エラー::単位長でない { 長さ });
+            return Err(方向の生成Error::単位長でない { 長さ });
         }
-        Ok(Self::検査済みの内部から生成する(内部))
+        Ok(Self::from検査済みの内部(内部))
     }
 
     /// 倍精度で導いた成分から単位方向を作る。大域の精度で計算した向き(高さ場の地表法線等)が単精度へ狭まる
-    /// 境界をこの1箇所へ閉じるために置く。狭めた結果が非有限になる入力は`生成する`の検査が拒む。
-    pub fn 倍精度の成分から生成する(x: f64, y: f64, z: f64) -> Result<Self, 方向エラー> {
+    /// 境界をこの1箇所へ閉じるために置く。狭めた結果が非有限になる入力は`try_new`の検査が拒む。
+    pub fn try_from倍精度の成分(x: f64, y: f64, z: f64) -> Result<Self, 方向の生成Error> {
         let 狭めた = glam::DVec3::new(x, y, z).as_vec3();
-        Self::生成する(狭めた.x, 狭めた.y, 狭めた.z)
+        Self::try_new(狭めた.x, 狭めた.y, 狭めた.z)
     }
 
     pub fn x(&self) -> f32 {
@@ -56,13 +56,13 @@ impl<空間種: 空間> 方向<空間種> {
 
     /// 自分と相手の両方に直交する方向を求める。直交していない2つを渡されたら型付きエラーで拒む。
     /// 単位方向どうしの外積の長さはなす角の正弦であるから、長さの検査がそのまま直交性の検査になる。
-    pub fn 直交する方向を求める(&self, 相手: &Self) -> Result<Self, 方向エラー> {
+    pub fn try_calc直交する方向(&self, 相手: &Self) -> Result<Self, 方向の生成Error> {
         let 外積 = self.内部.cross(相手.内部);
         let 外積の長さ = 外積.length();
         if (外積の長さ - 1.0).abs() > 単位長の許容差 {
-            return Err(方向エラー::直交していない { 外積の長さ });
+            return Err(方向の生成Error::直交していない { 外積の長さ });
         }
-        Ok(Self::検査済みの内部から生成する(外積))
+        Ok(Self::from検査済みの内部(外積))
     }
 
     /// 2つの向きのなす角の余弦 n₁·n₂。単位ベクトルどうしの内積であり、−1以上1以下の無次元の量である。
@@ -71,19 +71,20 @@ impl<空間種: 空間> 方向<空間種> {
     }
 
     /// 真逆を向く方向。長さは変わらないため検査を通し直す必要が無い。
+    #[must_use]
     pub fn 逆を向く方向(&self) -> Self {
-        Self::検査済みの内部から生成する(-self.内部)
+        Self::from検査済みの内部(-self.内部)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {
         self.内部
     }
 
-    pub(crate) fn 内部から生成する(内部: Vec3) -> Self {
-        Self::検査済みの内部から生成する(内部)
+    pub(crate) fn from内部(内部: Vec3) -> Self {
+        Self::from検査済みの内部(内部)
     }
 
-    fn 検査済みの内部から生成する(内部: Vec3) -> Self {
+    fn from検査済みの内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
     }
 }

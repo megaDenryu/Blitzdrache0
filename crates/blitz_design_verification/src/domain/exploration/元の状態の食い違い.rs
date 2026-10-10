@@ -13,7 +13,7 @@ use crate::状態遷移の識別子;
 
 /// 失敗した状態遷移のうち、元の状態を受け取った状態と異なる値で返したものの並び。探索がこれを返すとき、状態遷移モデルは返らない。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct 状態遷移失敗結果の元の状態の食い違い {
+pub struct 状態遷移失敗結果の元の状態の確認Error {
     食い違った状態遷移一覧: Vec<状態遷移の識別子>,
 }
 
@@ -23,7 +23,7 @@ pub(super) struct 元の状態の照合 {
 }
 
 impl 元の状態の照合 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self { 食い違った状態遷移一覧: Vec::new() }
     }
 
@@ -35,24 +35,24 @@ impl 元の状態の照合 {
     }
 
     /// 食い違った状態遷移が1件も無ければ成功を、あれば食い違いを返す。
-    pub(super) fn 食い違いが無いことを確かめる(self) -> Result<(), 状態遷移失敗結果の元の状態の食い違い> {
+    pub(super) fn check食い違いが無いこと(self) -> Result<(), 状態遷移失敗結果の元の状態の確認Error> {
         if self.食い違った状態遷移一覧.is_empty() {
             return Ok(());
         }
-        Err(状態遷移失敗結果の元の状態の食い違い {
+        Err(状態遷移失敗結果の元の状態の確認Error {
             食い違った状態遷移一覧: self.食い違った状態遷移一覧,
         })
     }
 }
 
-impl 状態遷移失敗結果の元の状態の食い違い {
+impl 状態遷移失敗結果の元の状態の確認Error {
     /// 元の状態を受け取った状態と異なる値で返した状態遷移の並び。探索がたどった順である。
     pub fn 食い違った状態遷移一覧(&self) -> &[状態遷移の識別子] {
         &self.食い違った状態遷移一覧
     }
 }
 
-impl fmt::Display for 状態遷移失敗結果の元の状態の食い違い {
+impl fmt::Display for 状態遷移失敗結果の元の状態の確認Error {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         let 表記一覧: Vec<String> = self.食い違った状態遷移一覧.iter().map(状態遷移の識別子::表記).collect();
         write!(
@@ -64,4 +64,4 @@ impl fmt::Display for 状態遷移失敗結果の元の状態の食い違い {
     }
 }
 
-impl std::error::Error for 状態遷移失敗結果の元の状態の食い違い {}
+impl std::error::Error for 状態遷移失敗結果の元の状態の確認Error {}

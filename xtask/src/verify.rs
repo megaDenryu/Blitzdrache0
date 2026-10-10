@@ -4,27 +4,32 @@
 //! 呼び出し側のシェルの転送ではない。読む側(実装員と親)がエージェントの要約でなくログの実物を読むためである。
 //! 参照: issue #82
 
-mod clean_build_cache;
-mod log_error;
-mod log_file_name;
-mod log_place;
 mod output;
 mod sequence;
 mod tee;
-mod utc_moment;
+#[path = "verify/ビルドのキャッシュの整理.rs"]
+mod ビルドのキャッシュの整理;
+#[path = "verify/協定世界時の時刻def.rs"]
+mod 協定世界時の時刻def;
+#[path = "verify/検証のログのファイル名def.rs"]
+mod 検証のログのファイル名def;
+#[path = "verify/検証のログ置き場def.rs"]
+mod 検証のログ置き場def;
+#[path = "verify/検証列errordef.rs"]
+mod 検証列errordef;
 
 use std::process::ExitCode;
 
-pub(crate) use clean_build_cache::{ビルドの中間データを掃除する, 消さずに一覧だけ出す旗};
 pub(crate) use output::*;
+pub(crate) use ビルドのキャッシュの整理::{ビルドの中間データを掃除する, 消さずに一覧だけ出す旗};
 
-use log_error::検証列の破れ;
-use log_file_name::検証のログのファイル名;
-use log_place::検証のログの置き場;
 use sequence::検証列の実行係;
+use 検証のログのファイル名def::検証のログのファイル名;
+use 検証のログ置き場def::検証のログ置き場;
+use 検証列errordef::検証列Error;
 
 pub fn 検証列を実行する() -> ExitCode {
-    match ログを開いて検証列を走らせる() {
+    match try_ログを開いて検証列を走らせる() {
         Ok(終了コード) => 終了コード,
         Err(破れ) => {
             eprintln!("[xtask] 検証列を走らせられなかった: {破れ}");
@@ -35,9 +40,9 @@ pub fn 検証列を実行する() -> ExitCode {
 
 /// ここが返す破れは、ログをまだ開けていない段階のものだけである。開いた後の破れは実行係が自分のログへ入れて
 /// 終了コードへ畳むため、この関数の外の`eprintln!`はログの外を通る唯一の経路であり続ける。
-fn ログを開いて検証列を走らせる() -> Result<ExitCode, 検証列の破れ> {
-    let 置き場 = 検証のログの置き場::いま使っている木から決める(&検証の出力ルート::リポジトリのルートから組み立てる())?;
-    let ファイル名 = 検証のログのファイル名::ブランチと先端と時刻から組み立てる()?;
-    let ログのパス = 置き場.ログのファイルを用意する(&ファイル名)?;
-    Ok(検証列の実行係::ログを開いて作る(ログのパス)?.ログの場所を告げて全段を走らせる())
+fn try_ログを開いて検証列を走らせる() -> Result<ExitCode, 検証列Error> {
+    let 置き場 = 検証のログ置き場::try_fromいま使っている木(&検証の出力ルート::fromリポジトリのルート())?;
+    let ファイル名 = 検証のログのファイル名::try_fromブランチと先端と時刻()?;
+    let ログのパス = 置き場.try_ログのファイルを用意する(&ファイル名)?;
+    Ok(検証列の実行係::try_ログを開いて作る(ログのパス)?.ログの場所を告げて全段を走らせる())
 }

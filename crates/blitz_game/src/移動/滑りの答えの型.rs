@@ -2,18 +2,18 @@
 //! 事実(段差の持ち上げの入力)を持つ。評価できない領域を含んだ選択肢は、それまでに動いた分も捨てる。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断6」「判断7」
 
-use blitz_design::{M不変データ, M値オブジェクト, M結果};
+use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
 use super::問い合わせの数::問い合わせ件数;
 use super::速度::胴体の速度;
 
-pub(crate) enum 滑りの答え {
+pub(crate) enum 滑りResult {
     動いた(滑りの結果),
     評価できない領域を含んだ { 件数: 問い合わせ件数 },
 }
 
-impl M結果 for 滑りの答え {}
+impl MResult for 滑りResult {}
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 滑りの結果 {
@@ -23,11 +23,11 @@ pub(crate) struct 滑りの結果 {
     壁のような面への接触: 壁のような面への接触,
 }
 
-impl M不変データ for 滑りの結果 {}
-impl M値オブジェクト for 滑りの結果 {}
+impl M不変Data for 滑りの結果 {}
+impl MValueObject for 滑りの結果 {}
 
 impl 滑りの結果 {
-    pub(crate) fn 生成する(足元: 大域ワールド位置, 速度: 胴体の速度, 件数: 問い合わせ件数, 壁のような面への接触: 壁のような面への接触) -> Self {
+    pub(crate) fn new(足元: 大域ワールド位置, 速度: 胴体の速度, 件数: 問い合わせ件数, 壁のような面への接触: 壁のような面への接触) -> Self {
         Self {
             足元, 速度, 件数, 壁のような面への接触
         }
@@ -63,5 +63,5 @@ pub(crate) enum 壁のような面への接触 {
     },
 }
 
-impl M不変データ for 壁のような面への接触 {}
-impl M値オブジェクト for 壁のような面への接触 {}
+impl M不変Data for 壁のような面への接触 {}
+impl MValueObject for 壁のような面への接触 {}

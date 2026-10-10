@@ -2,8 +2,8 @@
 //! 2段階の可視判定が粗い判定に包囲領域を、細かい判定に境界球を使うため、2つを1つの型が組で持つ。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」
 
-use super::bounding_box::軸平行包囲領域;
-use super::bounding_sphere::境界球;
+use super::境界球def::境界球;
+use super::軸平行包囲領域def::軸平行包囲領域;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 群境界 {
@@ -12,7 +12,7 @@ pub struct 群境界 {
 }
 
 impl 群境界 {
-    pub fn 生成する(群の包囲領域: 軸平行包囲領域, 原型の境界球: 境界球) -> Self {
+    pub fn new(群の包囲領域: 軸平行包囲領域, 原型の境界球: 境界球) -> Self {
         Self { 群の包囲領域, 原型の境界球 }
     }
 

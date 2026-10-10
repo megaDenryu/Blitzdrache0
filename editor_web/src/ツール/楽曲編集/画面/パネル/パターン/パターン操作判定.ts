@@ -20,7 +20,7 @@ export function 新規パターンの名乗りを発番する(既存パターン
 }
 
 // 新規パターンの分かりやすい初期表示名を生成する。
-export function 新規パターンの表示名を生成する(既存パターン一覧: readonly パターン[]): string {
+export function calc新規パターンの表示名(既存パターン一覧: readonly パターン[]): string {
     const 既存表示名集合 = new Set(既存パターン一覧.map((p) => p.表示名))
     let 番号 = 既存パターン一覧.length + 1
     while (既存表示名集合.has(`パターン ${番号}`)) {
@@ -30,7 +30,7 @@ export function 新規パターンの表示名を生成する(既存パターン
 }
 
 // 選択中の名乗りから編集対象のパターンを決める。名乗りが無いときは先頭のパターンを対象にする。
-export function 選択中のパターンを探す(
+export function find選択中のパターン(
     パターン一覧: readonly パターン[],
     選択中名乗り: string | null,
 ): パターン | null {
@@ -42,7 +42,7 @@ export function 選択中のパターンを探す(
 
 // 新規パターンへ最初に与えるコード進行の参照。既定の進行は型契約が持つ定数であり、
 // 空であることは型契約の生成が壊れていることを意味するため、文字列を書き足さずに失敗させる。
-export function 新規パターンの初期の進行の参照を決める(): コード進行参照 {
+export function calc新規パターンの初期の進行の参照(): コード進行参照 {
     const 先頭の既定進行 = 既定のコード進行一覧[0]
     if (先頭の既定進行 === undefined) {
         throw new Error('既定のコード進行一覧が空です')

@@ -3,7 +3,7 @@ import {
     和音の根音の上限,
     和音の続くステップ数の下限,
     和音の続くステップ数の上限,
-    type 和音の種類,
+    type 和音Kind,
 } from '../../../../../生成/編集資源契約.ts'
 import { ピッチクラスの音名表記 } from '../../音名表示.ts'
 import type { セレクトの選択肢 } from '../共通/セレクトの選択肢.ts'
@@ -11,7 +11,7 @@ import type { セレクトの選択肢 } from '../共通/セレクトの選択�
 // 独自進行の和音1件が持つ3つの欄(根音・種類・続くステップ数)の選択肢と、
 // 選ばれた文字列を型契約の値へ戻す変換を持つ。
 
-const 和音の種類一覧: readonly 和音の種類[] = [
+const 和音の種類一覧: readonly 和音Kind[] = [
     '長三和音',
     '短三和音',
     '長七の和音',
@@ -39,7 +39,7 @@ export function 根音の選択肢一覧を組み立てる(選ばれている根
     return 選択肢一覧
 }
 
-export function 和音の種類の選択肢一覧を組み立てる(選ばれている種類: 和音の種類): セレクトの選択肢[] {
+export function 和音の種類の選択肢一覧を組み立てる(選ばれている種類: 和音Kind): セレクトの選択肢[] {
     return 和音の種類一覧.map((種類) => ({ value: 種類, text: 種類, selected: 種類 === 選ばれている種類 }))
 }
 
@@ -64,7 +64,7 @@ export function 文字列から根音を復元する(文字列: string): number 
     return 根音
 }
 
-export function 文字列から和音の種類を復元する(文字列: string): 和音の種類 {
+export function 文字列から和音の種類を復元する(文字列: string): 和音Kind {
     for (const 種類 of 和音の種類一覧) {
         if (種類 === 文字列) return 種類
     }

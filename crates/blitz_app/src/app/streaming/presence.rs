@@ -6,7 +6,7 @@
 //! 刻みの工程が成り立たない。フィールドのメソッドなら借りるのはこの選択肢だけである。
 
 use super::ストリーミング配線;
-use crate::world_execution::contract::読込済みチャンクの形の出どころ;
+use crate::世界実行def::contract::読込済みチャンクの形の出どころ;
 
 pub(in crate::app) struct ストリーミングの有無(Option<ストリーミング配線>); // 値なしが使わない起動。選択肢の列挙にしないのは配線が大きく空の選択肢との差を検査が拒むため
 
@@ -15,7 +15,7 @@ impl ストリーミングの有無 {
         Self(None)
     }
 
-    pub(in crate::app) fn 配線から生成する(配線: ストリーミング配線) -> Self {
+    pub(in crate::app) fn from配線(配線: ストリーミング配線) -> Self {
         Self(Some(配線))
     }
 
@@ -23,12 +23,12 @@ impl ストリーミングの有無 {
         self.0.as_ref()
     }
 
-    pub(in crate::app) fn 配線を可変で借りる(&mut self) -> Option<&mut ストリーミング配線> {
+    pub(in crate::app) fn 配線mut(&mut self) -> Option<&mut ストリーミング配線> {
         self.0.as_mut()
     }
 
     // その描画の読込済みチャンクの形の出どころ。刻みを回す工程とカメラの遮蔽の工程が同じ組み方を共有する。
-    pub(in crate::app) fn 読込済みチャンクの形の出どころを組む(&self) -> 読込済みチャンクの形の出どころ<'_> {
+    pub(in crate::app) fn to読込済みチャンクの形の出どころ(&self) -> 読込済みチャンクの形の出どころ<'_> {
         match &self.0 {
             None => 読込済みチャンクの形の出どころ::ストリーミングを使わない起動,
             Some(配線) => 読込済みチャンクの形の出どころ::ストリーミング調停(配線.調停()),

@@ -5,11 +5,11 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
-use crate::particle_material::粒子素材;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::粒子素材def::粒子素材;
 
 pub(crate) struct 粒子バッファ {
     バッファ: 専用メモリ付きバッファ,
@@ -20,8 +20,8 @@ impl 粒子バッファ {
         self.バッファ.バッファのハンドル()
     }
 
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 素材: &粒子素材) -> Result<Self, レンダラーエラー> {
-        let バッファ = 転送係.データからデバイスローカルバッファを確保する(&素材.初期バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &粒子素材) -> Result<Self, レンダラーError> {
+        let バッファ = 転送係.try_データからデバイスローカルバッファを確保する(&素材.初期バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
         Ok(Self { バッファ })
     }
 

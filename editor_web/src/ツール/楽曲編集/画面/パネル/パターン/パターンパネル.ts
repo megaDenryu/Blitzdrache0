@@ -3,7 +3,7 @@ import type { I配線可能 } from 'sengen-ui'
 import type { 楽曲, コード進行参照 } from '../../../../../生成/編集資源契約.ts'
 import { パネル外枠, パネル見出し, 主ボタン } from '../共通/スタイル.css.ts'
 import { パターン編集グリッドを組み立てる } from './パターン編集グリッドを組み立てる.ts'
-import { 選択中のパターンを探す } from './パターン操作判定.ts'
+import { find選択中のパターン } from './パターン操作判定.ts'
 import { パターン選択欄 } from './パターン選択欄.ts'
 import { パターン削除ボタン } from './パターン削除ボタン.ts'
 import { パターン小節数欄 } from './パターン小節数欄.ts'
@@ -55,7 +55,7 @@ export class パターンパネル extends LV2HtmlComponentBase implements I配�
     }
 
     public 表示を更新する(楽曲: 楽曲, 選択中名乗り: string | null): void {
-        const 対象パターン = 選択中のパターンを探す(楽曲.パターン一覧, 選択中名乗り)
+        const 対象パターン = find選択中のパターン(楽曲.パターン一覧, 選択中名乗り)
         this._選択中パターンの名乗り = 対象パターン === null ? null : 対象パターン.名乗り
         this._パターン選択.パターン一覧を反映する(楽曲.パターン一覧, this._選択中パターンの名乗り)
         this._削除ボタン.パターン数を反映する(楽曲.パターン一覧.length)

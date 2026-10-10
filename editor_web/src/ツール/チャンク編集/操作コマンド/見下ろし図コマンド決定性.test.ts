@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { 編集コマンドを適用する } from './index.ts'
+import { apply編集コマンド } from './index.ts'
 import {
     見下ろし図の試験のチャンク座標 as チャンク座標,
     起伏のあるチャンクの編集状態を作る,
@@ -12,8 +12,8 @@ describe('見下ろし図コマンドの決定性', () => {
         const 状態1 = 起伏のあるチャンクの編集状態を作る()
         const 状態2 = 起伏のあるチャンクの編集状態を作る()
         for (const コマンド of 見下ろし図の8つの選択肢を通るコマンド列()) {
-            編集コマンドを適用する(状態1, コマンド)
-            編集コマンドを適用する(状態2, コマンド)
+            apply編集コマンド(状態1, コマンド)
+            apply編集コマンド(状態2, コマンド)
         }
         const チャンク1 = 状態1.チャンクを取得する(チャンク座標)
         const チャンク2 = 状態2.チャンクを取得する(チャンク座標)

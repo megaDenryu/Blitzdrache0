@@ -29,17 +29,17 @@ pub(crate) struct 掃引の2次方程式 {
 }
 
 impl 掃引の2次方程式 {
-    pub(crate) fn 生成する(二次の係数: f64, 一次の係数: f64, 定数項: f64) -> Self {
+    pub(crate) fn new(二次の係数: f64, 一次の係数: f64, 定数項: f64) -> Self {
         Self { 二次の係数, 一次の係数, 定数項 }
     }
 
     // 実数の根を小さい順に並べる。根を持たない場合と、係数がすべて0で恒等式になる場合は空である。
     // 恒等式を根なしとして扱うのは、その特徴では接触の時刻が定まらず、他の特徴が同じ接触を答えるためである。
     pub(crate) fn 根を小さい順に並べる(&self) -> impl Iterator<Item = f64> {
-        self.根の対を求める().into_iter().flatten()
+        self.calc根の対().into_iter().flatten()
     }
 
-    fn 根の対を求める(&self) -> [Option<f64>; 2] {
+    fn calc根の対(&self) -> [Option<f64>; 2] {
         if self.二次の係数 == 0.0 {
             if self.一次の係数 == 0.0 {
                 return [None, None];

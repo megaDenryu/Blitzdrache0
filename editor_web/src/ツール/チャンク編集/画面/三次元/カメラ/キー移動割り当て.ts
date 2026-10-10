@@ -6,7 +6,7 @@ export interface キー移動方向 {
 
 // WASDQEの押下状態から移動方向を求める。前後はW(前進)/S(後退)、左右はD(右)/A(左)、
 // 上下はE(上昇)/Q(下降)。対となるキーの同時押しは相殺し、各成分は-1・0・1のいずれかになる。
-export function キー状態から移動方向を決める(押下中キー集合: ReadonlySet<string>): キー移動方向 {
+export function calcキー状態から移動方向(押下中キー集合: ReadonlySet<string>): キー移動方向 {
     const 前 = 押下中キー集合.has('w') ? 1 : 0
     const 後 = 押下中キー集合.has('s') ? 1 : 0
     const 右 = 押下中キー集合.has('d') ? 1 : 0

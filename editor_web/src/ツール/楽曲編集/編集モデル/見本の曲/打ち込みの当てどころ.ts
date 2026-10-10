@@ -25,7 +25,7 @@ export class 打ち込みの当てどころ {
         private readonly _パターンのステップ数: number,
     ) {}
 
-    public static 生成する(引数: 打ち込みの当てどころの生成引数): 打ち込みの当てどころ {
+    public static create(引数: 打ち込みの当てどころの生成引数): 打ち込みの当てどころ {
         if (!Number.isInteger(引数.パターンのステップ数) || 引数.パターンのステップ数 <= 0) {
             throw new Error(`パターンのステップ数は1以上の整数でなければなりません: ${引数.パターンのステップ数}`)
         }

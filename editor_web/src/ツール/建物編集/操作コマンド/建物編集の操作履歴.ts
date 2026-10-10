@@ -10,7 +10,7 @@ export class 建物編集の操作履歴 {
     private _取り消した数 = 0
 
     public constructor(格子: 建物の格子) {
-        this._モデル = 建物の格子の編集モデル.契約の値から復元する(格子)
+        this._モデル = 建物の格子の編集モデル.from契約の値(格子)
     }
 
     public get モデル(): 建物の格子の編集モデル {

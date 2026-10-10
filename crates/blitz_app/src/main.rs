@@ -7,19 +7,24 @@
 
 mod app;
 mod cli;
-mod embedded_xpbd_shaders;
 mod error;
-mod hot_reload;
 mod input;
-mod overlay_ui;
 mod reports;
-mod runtime_assets;
 mod smoke;
-mod world_execution;
-#[path = "ゲームの既定の置き場の定義.rs"]
-mod ゲームの既定の置き場の定義;
+#[path = "ゲームの既定置き場def.rs"]
+mod ゲームの既定置き場def;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
+#[path = "ホットリロード.rs"]
+mod ホットリロード;
+#[path = "世界実行def.rs"]
+mod 世界実行def;
+#[path = "埋め込みのxpbdシェーダー.rs"]
+mod 埋め込みのxpbdシェーダー;
+#[path = "実行時アセット置き場def.rs"]
+mod 実行時アセット置き場def;
+#[path = "画面へ重ねるui.rs"]
+mod 画面へ重ねるui;
 
 use std::process::ExitCode;
 
@@ -27,10 +32,10 @@ use blitz_render::クリアカラー;
 use winit::event_loop::{ControlFlow, EventLoop};
 
 use app::アプリ;
-use error::起動エラー;
+use error::起動Error;
 
 fn main() -> ExitCode {
-    match 起動要求を解析して実行する() {
+    match try_起動要求を解析して実行する() {
         Ok(終了コード) => 終了コード,
         Err(誤り) => {
             eprintln!("起動に失敗した: {誤り}");
@@ -39,44 +44,44 @@ fn main() -> ExitCode {
     }
 }
 
-fn 起動要求を解析して実行する() -> Result<ExitCode, 起動エラー> {
+fn try_起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
-    match cli::引数を解析する(&引数一覧)? {
-        cli::起動要求::天空状態報告 => Ok(reports::sky_state::天空状態表を出す()),
-        cli::起動要求::大気のベイク済み画像報告 => Ok(reports::atmosphere_lut::大気のベイク済み画像表を出す()),
-        cli::起動要求::遠方環境報告 => Ok(reports::distant_environment::遠方環境表を出す()),
-        cli::起動要求::派生表現報告 => Ok(reports::derived_environment::派生表現表を出す()),
-        cli::起動要求::太陽天頂区間の跨ぎ報告 => Ok(reports::sun_zenith_crossing::太陽天頂区間の跨ぎ表を出す()),
-        cli::起動要求::XPBD並列方式計測(指定) => Ok(reports::xpbd_solver_bench::xpbd並列方式の計測表を出す(&指定)),
-        cli::起動要求::描画実行(起動設定) => 描画する(*起動設定),
+    match cli::try_引数を解析する(&引数一覧)? {
+        cli::起動要求::天空状態報告 => Ok(reports::天空状態::天空状態表を出す()),
+        cli::起動要求::大気のベイク済み画像報告 => Ok(reports::大気のベイク済み画像::大気のベイク済み画像表を出す()),
+        cli::起動要求::遠方環境報告 => Ok(reports::遠方環境::遠方環境表を出す()),
+        cli::起動要求::派生表現報告 => Ok(reports::遠方環境の派生表現::派生表現表を出す()),
+        cli::起動要求::太陽天頂区間の跨ぎ報告 => Ok(reports::太陽天頂区間の跨ぎ::太陽天頂区間の跨ぎ表を出す()),
+        cli::起動要求::XPBD並列方式計測(指定) => Ok(reports::xpbd並列方式の計測::xpbd並列方式の計測表を出す(&指定)),
+        cli::起動要求::描画実行(起動設定) => try_描画する(*起動設定),
     }
 }
 
-fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動エラー> {
+fn try_描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動Error> {
     // M0のクリアカラー: 落ち着いた濃紺。検収の探り色が指定された実行だけ、背景をその線形RGBで埋める。
     let クリア色 = match 起動設定.読み戻し検収.自動露出の探り色 {
-        Some([赤, 緑, 青]) => クリアカラー::生成する(赤, 緑, 青, 1.0)?,
-        None => クリアカラー::生成する(0.05, 0.07, 0.12, 1.0)?,
+        Some([赤, 緑, 青]) => クリアカラー::try_new(赤, 緑, 青, 1.0)?,
+        None => クリアカラー::try_new(0.05, 0.07, 0.12, 1.0)?,
     };
 
     let event_loop = EventLoop::new()?;
     event_loop.set_control_flow(ControlFlow::Poll);
 
-    let mut アプリ = アプリ::生成する(起動設定, クリア色)?;
+    let mut アプリ = アプリ::try_new(起動設定, クリア色)?;
     event_loop.run_app(&mut アプリ)?;
 
     if let Some(誤り) = アプリ.起動時エラーを取り出す() {
         return Err(誤り);
     }
 
-    終了処理する(アプリ)
+    try_終了処理する(アプリ)
 }
 
-// 検収が検証層の件数を読むための見出し。文字列は`xtask/src/validation_count.rs`の写しと一致していなければならず、
+// 検収が検証層の件数を読むための見出し。文字列は`xtask/src/検証層の件数.rs`の写しと一致していなければならず、
 // 食い違いは`cargo xtask conform`の文言の契約の検査が拒む。
 const 検証層の指摘件数の見出し: &str = "検証層のエラー・警告合計件数:";
 
-fn 終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動エラー> {
+fn try_終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動Error> {
     let 検証カウンタ = アプリ.検証カウンタを取得する();
     // 判断30: レンダラー内部(クエリプール・移動平均・作業領域)を読む報告は破棄より前に出す
     // (検証カウンタとは逆に、破棄後では読めない)。

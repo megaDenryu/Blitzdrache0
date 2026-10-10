@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { 粗マスから地形を生成する } from './粗マスから地形を生成する計算.ts'
-import { 高さ場から粗マスを導く } from './高さ場から粗マスを導く計算.ts'
+import { calc高さ場から粗マス } from './高さ場から粗マスを導く計算.ts'
 
 const 解像度 = 33
 const 一辺の升目数 = 8
@@ -68,7 +68,7 @@ describe('高さ場から粗マスを導く計算', () => {
                 材質[(gz * 解像度 + gx) * 4 + 2] = 255
             }
         }
-        const 塗り一覧 = 高さ場から粗マスを導く(一辺の升目数, 解像度, 高さ, 材質)
+        const 塗り一覧 = calc高さ場から粗マス(一辺の升目数, 解像度, 高さ, 材質)
         assert.strictEqual(塗り一覧.length, 16)
         const 岩の粗マス = 塗り一覧.find((塗り) => 塗り.列 === 1 && 塗り.行 === 1)
         assert.deepStrictEqual(岩の粗マス, { 列: 1, 行: 1, 高さメートル: 7, 層: '岩' })

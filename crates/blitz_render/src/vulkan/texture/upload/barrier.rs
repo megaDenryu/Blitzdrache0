@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::vulkan::command_sink::GPU命令の積み先;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 fn 全レベルの部分範囲(縮小段数: u32) -> vk::ImageSubresourceRange {
     vk::ImageSubresourceRange::default()

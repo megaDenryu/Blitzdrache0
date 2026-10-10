@@ -1,7 +1,7 @@
 import type { 位置3次元, 造成筆致, 等高線 } from '../../../生成/編集資源契約.ts'
 import { 等高線から高さ場を生成する as 等高線から高さ場を計算する } from './等高線から高さ場を生成する計算.ts'
-import { 高さ場から等高線を導く as 高さ場から等高線を計算する } from './高さ場から等高線を導く計算.ts'
-import { 単一通過点の造成筆致を適用する } from './造成筆致適用.ts'
+import { calc高さ場から等高線 } from './高さ場から等高線を導く計算.ts'
+import { apply単一通過点の造成筆致 } from './造成筆致適用.ts'
 
 // Float32格子による高さ場の幾何学的データと造成処理を管理する。
 export class 高さ場 {
@@ -32,7 +32,7 @@ export class 高さ場 {
     }
 
     // 格子データ全体を差し戻し・上書き用の別データへ置き換える。要素数の不一致は例外にする。
-    public 格子データを置き換える(データ: Float32Array): void {
+    public set格子データ(データ: Float32Array): void {
         if (データ.length !== this.格子データ.length) {
             throw new Error(`置き換える格子データの要素数が不正: 期待=${this.格子データ.length}, 実際=${データ.length}`)
         }
@@ -40,7 +40,7 @@ export class 高さ場 {
     }
 
     // 単一の格子点の標高を設定する。範囲外添字は例外にする。
-    public 標高を格子添字で設定する(格子添字: number, 標高: number): void {
+    public set格子添字の標高(格子添字: number, 標高: number): void {
         if (格子添字 < 0 || 格子添字 >= this.格子データ.length) {
             throw new Error(`格子添字が範囲外: 添字=${格子添字}, 要素数=${this.格子データ.length}`)
         }
@@ -80,18 +80,18 @@ export class 高さ場 {
 
     // 等高線一覧を拘束にして格子データを丸ごと作り直す(見下ろし図の設計正本の判断3)。
     public 等高線から生成し直す(等高線一覧: ReadonlyArray<等高線>): void {
-        this.格子データを置き換える(等高線から高さ場を計算する(等高線一覧, this.解像度, this.一辺のメートル, this.格子データ))
+        this.set格子データ(等高線から高さ場を計算する(等高線一覧, this.解像度, this.一辺のメートル, this.格子データ))
     }
 
     // 一定間隔の等高線一覧を格子データから導く(見下ろし図の設計正本の判断5)。
-    public 等高線を導く(間隔メートル: number): Array<等高線> {
-        return 高さ場から等高線を計算する(間隔メートル, this.解像度, this.一辺のメートル, this.格子データ)
+    public calc等高線(間隔メートル: number): Array<等高線> {
+        return calc高さ場から等高線(間隔メートル, this.解像度, this.一辺のメートル, this.格子データ)
     }
 
     // 造成筆致を通過点列に沿って順に適用する。
-    public 造成筆致を適用する(筆致: 造成筆致): void {
+    public apply造成筆致(筆致: 造成筆致): void {
         for (const 通過点 of 筆致.通過点列) {
-            単一通過点の造成筆致を適用する(
+            apply単一通過点の造成筆致(
                 this.格子データ,
                 this.解像度,
                 this.一辺のメートル,

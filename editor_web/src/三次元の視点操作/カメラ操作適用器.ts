@@ -1,4 +1,4 @@
-import type { ポインタ操作種別 } from './ポインタ操作割り当て.ts'
+import type { ポインタ操作Kind } from './ポインタ操作割り当て.ts'
 
 interface 位置3次元様 {
     readonly x: number
@@ -13,7 +13,7 @@ export interface カメラ操作対象ビュー {
         注視点を取得する(): 位置3次元様
     }
     readonly 注視点表示制御: {
-        操作された(x: number, y: number, z: number): void
+        on注視点の操作(x: number, y: number, z: number): void
     }
 }
 
@@ -24,13 +24,13 @@ export class カメラ操作適用器 {
     public constructor(private readonly _ビュー: カメラ操作対象ビュー) {}
 
     // 視点の操作でなければ(左ボタンの主作業)falseを返し、呼び出し元がその動きを編集の操作へ回す。
-    public 視点の操作として適用したか(操作種別: ポインタ操作種別, デルタX: number, デルタY: number): boolean {
+    public 視点の操作として適用したか(操作種別: ポインタ操作Kind, デルタX: number, デルタY: number): boolean {
         if (操作種別 === 'カメラ回転') this._ビュー.カメラ制御.回転する(デルタX, デルタY)
         else if (操作種別 === 'カメラ平行移動') this._ビュー.カメラ制御.移動する(デルタX, デルタY)
         else return false
 
         const 注視点 = this._ビュー.カメラ制御.注視点を取得する()
-        this._ビュー.注視点表示制御.操作された(注視点.x, 注視点.y, 注視点.z)
+        this._ビュー.注視点表示制御.on注視点の操作(注視点.x, 注視点.y, 注視点.z)
         return true
     }
 }

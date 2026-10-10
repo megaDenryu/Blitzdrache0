@@ -2,7 +2,7 @@
 //!
 //! VULKAN_SDK の中の置き場は開発キットの配置が決める名前であり、パスの木で宣言する。PATH 経由はパスでなくコマンドの名前であり、探すのは OS である。
 
-use super::シェーダービルドエラー::シェーダービルドエラー;
+use super::シェーダービルドエラー::シェーダーのビルドError;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use std::process::Command;
 
@@ -12,8 +12,8 @@ const パス経由のコマンドの名前: &str = "slangc";
 blitz_file::パスの木! {
     /// Vulkan の開発キット(`VULKAN_SDK`)の中で、シェーダーのビルドが使うもの。
     開発キットのパス {
-        /// 開発キットの実行ファイルの置き場。
-        実行ファイルの置き場: ディレクトリ(開発キットの実行ファイルの置き場のパス) = "Bin" {
+        /// 開発キットの実行ファイル置き場。
+        実行ファイル置き場: ディレクトリ(開発キットの実行ファイル置き場のパス) = "Bin" {
             /// slangc の実行ファイル。
             スラングコンパイラ: ファイル = "slangc.exe",
         },
@@ -26,21 +26,21 @@ pub(crate) enum スラングコンパイラの所在 {
 }
 
 impl スラングコンパイラの所在 {
-    pub(crate) fn 実行ファイルを探す() -> Result<Self, シェーダービルドエラー> {
-        if let Ok(開発キット) = 絶対ディレクトリパス::環境変数から作る("VULKAN_SDK") {
-            let 候補 = 開発キットのパス::ルートから組み立てる(開発キット).実行ファイルの置き場().スラングコンパイラ().clone();
+    pub(crate) fn try_find実行ファイル() -> Result<Self, シェーダーのビルドError> {
+        if let Ok(開発キット) = 絶対ディレクトリパス::try_from環境変数("VULKAN_SDK") {
+            let 候補 = 開発キットのパス::ルートから組み立てる(開発キット).実行ファイル置き場().スラングコンパイラ().clone();
             if 候補.在るか() {
                 return Ok(Self::開発キットの中(候補));
             }
         }
         let パス経由 = Self::パスから探させる;
-        if パス経由.コマンドを作る().arg("-v").output().map(|出力| 出力.status.success()).unwrap_or(false) {
+        if パス経由.toコマンド().arg("-v").output().map(|出力| 出力.status.success()).unwrap_or(false) {
             return Ok(パス経由);
         }
-        Err(シェーダービルドエラー::コンパイラが見つからない)
+        Err(シェーダーのビルドError::コンパイラが見つからない)
     }
 
-    pub(super) fn コマンドを作る(&self) -> Command {
+    pub(super) fn toコマンド(&self) -> Command {
         match self {
             Self::開発キットの中(実行ファイル) => Command::new(実行ファイル.外部の道具へ渡すパス()),
             Self::パスから探させる => Command::new(パス経由のコマンドの名前),

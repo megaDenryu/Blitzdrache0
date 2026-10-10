@@ -1,0 +1,75 @@
+//! 1フレームの記録・送信・提示。dynamic rendering + synchronization2で行う。
+//! 記録を頼む側がデバイスとキューとコマンドバッファを運ばずに済むよう、局面はセッション型のメソッドとして開ける
+//! (積み始めは`environment`と`session`、積むのは`record`、閉じて送信し提示するのは`送信と提示`)。
+
+#[path = "frame/copy.rs"]
+mod copy;
+#[path = "frame/dispatch.rs"]
+mod dispatch;
+#[path = "frame/environment.rs"]
+mod environment;
+#[path = "frame/images.rs"]
+mod images;
+#[path = "frame/present.rs"]
+mod present;
+#[path = "frame/record.rs"]
+pub(crate) mod record;
+#[path = "frame/record_counts.rs"]
+mod record_counts;
+#[path = "frame/record_metrics.rs"]
+mod record_metrics;
+#[path = "frame/session.rs"]
+mod session;
+#[path = "frame/types.rs"]
+mod types;
+#[path = "frame/uiの型.rs"]
+mod uiの型;
+#[path = "frame/セット別束縛計数def.rs"]
+mod セット別束縛計数def;
+#[path = "frame/共有セットの束縛.rs"]
+mod 共有セットの束縛;
+#[path = "frame/布描画の型.rs"]
+mod 布描画の型;
+#[path = "frame/影の型.rs"]
+mod 影の型;
+#[path = "frame/後処理の型.rs"]
+mod 後処理の型;
+#[path = "frame/描画の切り替えの集計.rs"]
+mod 描画の切り替えの集計;
+#[path = "frame/点光源の影の型.rs"]
+mod 点光源の影の型;
+#[path = "frame/点光源の影の集計.rs"]
+mod 点光源の影の集計;
+#[path = "frame/空の型.rs"]
+mod 空の型;
+#[path = "frame/送信と提示.rs"]
+mod 送信と提示;
+#[path = "frame/送信後の結末def.rs"]
+mod 送信後の結末def;
+
+#[path = "frame/acquire.rs"]
+mod acquire;
+#[path = "frame/depth_prepass_draw.rs"]
+pub(crate) mod depth_prepass_draw;
+#[path = "frame/描画コマンド.rs"]
+pub(crate) mod 描画コマンド;
+
+pub(crate) use crate::vulkan::descriptor::共有セット束縛;
+pub(crate) use acquire::取得結果;
+pub(crate) use dispatch::{任意描画入力, 同期入力, 描画対象入力, 提示先};
+pub(crate) use environment::フレームの記録の実行環境;
+pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
+pub(crate) use record::{UIだけのフレームの記録の材料, フレームの記録の材料, 記録の実績};
+pub use record_counts::記録側の計数;
+pub(crate) use record_metrics::記録の計器;
+pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;
+pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力, 読み戻しの待機};
+pub(crate) use uiの型::{UI描画入力, UI描画項目};
+pub(crate) use セット別束縛計数def::{セット別束縛計数, セット番号の数};
+pub(crate) use 布描画の型::{布シャドウ描画入力, 布描画の外部資源, 布描画入力};
+pub(crate) use 影の型::{シャドウ描画入力, 距離区分別のシャドウ入力};
+pub(crate) use 後処理の型::{光のにじみ描画入力, 明るさの圧縮描画入力};
+pub(crate) use 描画の切り替えの集計::記録側切替計数;
+pub(crate) use 点光源の影の型::{点光源の影の描画発行, 点光源の影の束縛};
+pub(crate) use 空の型::{空中遠近合成描画入力, 空描画入力};
+pub(crate) use 送信後の結末def::送信後の結末;

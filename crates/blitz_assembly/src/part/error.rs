@@ -9,7 +9,7 @@ use thiserror::Error;
 
 use crate::joint::{接合点名, 接合種別};
 
-use super::part_id::部品ID;
+use super::部品の識別子::部品ID;
 
 /// 噛み合う相手がカタログに無い接合点1件。どの部品のどの接合点が、どの種別の相手を探して見つからなかったかを持つ。
 #[derive(Debug, Clone, PartialEq)]
@@ -33,23 +33,23 @@ impl fmt::Display for 対の不足 {
 }
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum カタログエラー {
+pub enum 部品カタログの生成Error {
     #[error("部品IDが空である")]
     部品IDが空,
 
     #[error("部品IDが重なっている: {部品の識別子}")]
     部品IDが重複している { 部品の識別子: 部品ID },
 
-    #[error("噛み合う相手がカタログに無い接合点が{}件ある\n{}", .不足一覧.len(), 不足一覧を綴る(.不足一覧))]
+    #[error("噛み合う相手がカタログに無い接合点が{}件ある\n{}", .不足一覧.len(), to不足一覧の文字列(.不足一覧))]
     噛み合う相手がカタログに無い { 不足一覧: Vec<対の不足> },
 
     #[error("境界箱の最小が最大を超えている(軸{軸})")]
     境界箱の最小が最大を超える { 軸: usize },
 
     #[error("配置で写した箱が静的物理形状として成り立たない: {0}")]
-    静的物理形状として成り立たない(#[from] blitz_engine::static_shape::静的物理形状エラー),
+    静的物理形状として成り立たない(#[from] blitz_engine::静的物理形状::静的物理形状の生成Error),
 }
 
-fn 不足一覧を綴る(不足一覧: &[対の不足]) -> String {
+fn to不足一覧の文字列(不足一覧: &[対の不足]) -> String {
     不足一覧.iter().map(|不足| format!("  {不足}")).collect::<Vec<String>>().join("\n")
 }

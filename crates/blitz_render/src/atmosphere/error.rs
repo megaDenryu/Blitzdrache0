@@ -3,14 +3,14 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 大気数学エラー {
+pub enum 大気数学Error {
     #[error("{項目}が値域を外れた: {値}")]
     値域外 { 項目: &'static str, 値: f32 },
     #[error("{項目}が値域を外れた: {値}")]
     整数値域外 { 項目: &'static str, 値: u32 },
 }
 
-impl 大気数学エラー {
+impl 大気数学Error {
     pub(in crate::atmosphere) fn 値域外(項目: &'static str, 値: f32) -> Self {
         Self::値域外 { 項目, 値 }
     }

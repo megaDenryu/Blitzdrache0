@@ -2,7 +2,7 @@
 //!
 //! 担当するのは、2つの動きを片側の掃引へ写す還元と、その還元を通して既存の掃引の詳細判定を呼ぶ2つの口
 //! (動くカプセルどうし・動くカプセルと動く直方体)である。新しい幾何の数学はここに1つも無い。
-//! 実際に時刻を解くのは`crate::capsule`と`crate::oriented_box`の掃引である。
+//! 実際に時刻を解くのは`crate::capsule`と`crate::任意姿勢の直方体への詳細判定`の掃引である。
 //!
 //! この段で作らないものが2つある。1つは回転を含む連続衝突であり、回転が入ると2つの動きの差が1つの平行移動に
 //! ならないため、この還元がそのまま使えない。剛体が回転の速い物体を持った日に、角速度から接触時刻の下界を刻む
@@ -15,22 +15,28 @@
 //! 静止させる側に選ぶかで符号が反転するため、受け取る側は自分がどちらを静止させたかを知っている必要がある。
 //! 接触の時刻と接触の位置は選び方に依らない。
 
-mod box_pair_query;
-mod capsule_pair_query;
-#[cfg(test)]
-mod capsule_pair_tests;
 mod contact;
 mod error;
-#[cfg(test)]
-mod pair_fixture;
 mod reduction;
 #[cfg(test)]
-mod reduction_tests;
+#[path = "continuous/カプセルどうしtests.rs"]
+mod カプセルどうしtests;
+#[path = "continuous/動くカプセルどうしの接触の問い合わせdef.rs"]
+mod 動くカプセルどうしの接触の問い合わせdef;
 #[cfg(test)]
-mod symmetry_tests;
+#[path = "continuous/動く形の対test準備.rs"]
+mod 動く形の対test準備;
+#[path = "continuous/動く直方体への動くカプセルの接触の問い合わせdef.rs"]
+mod 動く直方体への動くカプセルの接触の問い合わせdef;
+#[cfg(test)]
+#[path = "continuous/対称性tests.rs"]
+mod 対称性tests;
+#[cfg(test)]
+#[path = "continuous/相対運動への還元tests.rs"]
+mod 相対運動への還元tests;
 
-pub use box_pair_query::動く直方体への動くカプセルの接触の問い合わせ;
-pub use capsule_pair_query::動くカプセルどうしの接触の問い合わせ;
 pub use contact::{動く形どうしが最初に触れる点, 動く形どうしの接触};
-pub use error::動く形の対の問い合わせエラー;
+pub use error::動く形の対の問い合わせError;
 pub use reduction::動く形の対を片側の掃引へ写す還元;
+pub use 動くカプセルどうしの接触の問い合わせdef::動くカプセルどうしの接触の問い合わせ;
+pub use 動く直方体への動くカプセルの接触の問い合わせdef::動く直方体への動くカプセルの接触の問い合わせ;

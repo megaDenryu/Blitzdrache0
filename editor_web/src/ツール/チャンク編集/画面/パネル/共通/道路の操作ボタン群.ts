@@ -14,7 +14,7 @@ class 操作ボタン extends ButtonC {
         this.setTooltip(見出し)
     }
 
-    public 押せるか設定する(押せるか: boolean): this {
+    public set押せるか(押せるか: boolean): this {
         this.setDisabled(!押せるか)
         return this
     }
@@ -46,16 +46,16 @@ export class 道路の操作ボタン群 extends LV2HtmlComponentBase implements
         return this
     }
 
-    public 選択中の道路点があるか設定する(選択あり: boolean): void {
-        this._点削除ボタン.押せるか設定する(選択あり)
+    public set選択中の道路点があるか(選択あり: boolean): void {
+        this._点削除ボタン.set押せるか(選択あり)
     }
 
     // 設定と削除が効く道の案内を書き換える。道路番号は人が数える1始まりで示す。
     // 道が1本も無いときに全消しを押せないようにするのは、押しても画面が何も変わらない操作を
     // 残さないためである(エディター制作スキル第5条)。
-    public 対象の道を設定する(道路添字: number | null, 本数: number): void {
-        this._道削除ボタン.押せるか設定する(道路添字 !== null)
-        this._全消しボタン.押せるか設定する(本数 > 0)
+    public set対象の道(道路添字: number | null, 本数: number): void {
+        this._道削除ボタン.set押せるか(道路添字 !== null)
+        this._全消しボタン.set押せるか(本数 > 0)
         const 案内文 = 道路添字 === null
             ? `対象の道: なし (全${本数}本。地形をクリックすると新しい道が始まります)`
             : `対象の道: ${道路添字 + 1}本目 / 全${本数}本`

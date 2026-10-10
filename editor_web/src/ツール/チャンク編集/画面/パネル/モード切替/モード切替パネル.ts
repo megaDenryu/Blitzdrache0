@@ -14,7 +14,7 @@ class モード選択ボタン extends ButtonC {
         this.setTooltip(モード名)
     }
 
-    public 選択状態を設定する(選択中: boolean): this {
+    public set選択状態(選択中: boolean): this {
         this.setAttribute('data-selected', 選択中 ? 'true' : 'false')
         return this
     }
@@ -39,7 +39,7 @@ export class モード切替パネル extends LV2HtmlComponentBase implements I�
 
     public モードを更新する(選択モード: 編集モード): void {
         for (const [モード, ボタン] of this._ボタンマップ.entries()) {
-            ボタン.選択状態を設定する(モード === 選択モード)
+            ボタン.set選択状態(モード === 選択モード)
         }
     }
 

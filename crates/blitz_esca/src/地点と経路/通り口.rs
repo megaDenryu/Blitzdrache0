@@ -3,7 +3,7 @@
 //! 辺は始まりの頂点の番号で指す。区域の頂点は反時計回りに並ぶため、2つの区域が共有する辺は、片方では頂点iから頂点i+1へ、もう片方ではその逆向きへ張る。
 //! 指定の2つの番号がどちらの区域の辺かは、地図の検証が両端の区域と照らして決める。Graphiteの向きの無いエッジは両端の順序を保たないためである。
 
-use blitz_design::{M不変データ, M値オブジェクト};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::封鎖できる経路::封鎖できる経路の識別子;
 use super::識別子::{地点の識別子, 経路の識別子};
@@ -12,11 +12,11 @@ use super::識別子::{地点の識別子, 経路の識別子};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 区域の辺の番号(usize);
 
-impl M不変データ for 区域の辺の番号 {}
-impl M値オブジェクト for 区域の辺の番号 {}
+impl M不変Data for 区域の辺の番号 {}
+impl MValueObject for 区域の辺の番号 {}
 
 impl 区域の辺の番号 {
-    pub const fn 生成する(始まりの頂点の番号: usize) -> Self {
+    pub const fn new(始まりの頂点の番号: usize) -> Self {
         Self(始まりの頂点の番号)
     }
 
@@ -32,11 +32,11 @@ pub struct 通り口の指定 {
     もう片方の区域の辺: 区域の辺の番号,
 }
 
-impl M不変データ for 通り口の指定 {}
-impl M値オブジェクト for 通り口の指定 {}
+impl M不変Data for 通り口の指定 {}
+impl MValueObject for 通り口の指定 {}
 
 impl 通り口の指定 {
-    pub fn 生成する(片方の区域の辺: 区域の辺の番号, もう片方の区域の辺: 区域の辺の番号) -> Self {
+    pub fn new(片方の区域の辺: 区域の辺の番号, もう片方の区域の辺: 区域の辺の番号) -> Self {
         Self {
             片方の区域の辺, もう片方の区域の辺
         }
@@ -58,11 +58,11 @@ pub struct 区域の辺の所在 {
     辺: 区域の辺の番号,
 }
 
-impl M不変データ for 区域の辺の所在 {}
-impl M値オブジェクト for 区域の辺の所在 {}
+impl M不変Data for 区域の辺の所在 {}
+impl MValueObject for 区域の辺の所在 {}
 
 impl 区域の辺の所在 {
-    pub fn 生成する(地点: 地点の識別子, 辺: 区域の辺の番号) -> Self {
+    pub fn new(地点: 地点の識別子, 辺: 区域の辺の番号) -> Self {
         Self { 地点, 辺 }
     }
 
@@ -82,8 +82,8 @@ pub enum 通り口の開閉の対象 {
     封鎖できる { 経路: 封鎖できる経路の識別子 },
 }
 
-impl M不変データ for 通り口の開閉の対象 {}
-impl M値オブジェクト for 通り口の開閉の対象 {}
+impl M不変Data for 通り口の開閉の対象 {}
+impl MValueObject for 通り口の開閉の対象 {}
 
 /// 地図が検証した通り口。経路と、その両端の区域の辺と、開け閉めできるかを持つ。
 /// 生成の口を `地点と経路` の中へだけ開くのは、両端の区域の辺を照らした地図の検証だけがこの値を組むためである。
@@ -95,11 +95,11 @@ pub struct 確かめた通り口 {
     開閉の対象: 通り口の開閉の対象,
 }
 
-impl M不変データ for 確かめた通り口 {}
-impl M値オブジェクト for 確かめた通り口 {}
+impl M不変Data for 確かめた通り口 {}
+impl MValueObject for 確かめた通り口 {}
 
 impl 確かめた通り口 {
-    pub(super) fn 生成する(経路: 経路の識別子, 一方の辺: 区域の辺の所在, もう一方の辺: 区域の辺の所在, 開閉の対象: 通り口の開閉の対象) -> Self {
+    pub(super) fn new(経路: 経路の識別子, 一方の辺: 区域の辺の所在, もう一方の辺: 区域の辺の所在, 開閉の対象: 通り口の開閉の対象) -> Self {
         Self {
             経路, 一方の辺, もう一方の辺, 開閉の対象
         }
@@ -119,7 +119,7 @@ impl 確かめた通り口 {
     }
 
     /// その辺から通り口を抜けた先の地点。その辺がこの通り口の片側でなければ無しである。
-    pub fn その辺から抜けた先(&self, 辺: &区域の辺の所在) -> Option<&地点の識別子> {
+    pub fn find辺から抜けた先(&self, 辺: &区域の辺の所在) -> Option<&地点の識別子> {
         if &self.一方の辺 == 辺 {
             Some(&self.もう一方の辺.地点)
         } else if &self.もう一方の辺 == 辺 {

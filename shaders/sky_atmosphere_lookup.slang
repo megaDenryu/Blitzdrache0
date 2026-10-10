@@ -36,7 +36,7 @@ float3 sampleSkyView(AtmosphereMedium medium, float observerRadius, SkyViewRay r
 
 // 観測点からその画素の視線へ向かう透過率。太陽円盤の放射輝度を大気で減らすために参照する。
 // 円盤の中心方向でなく画素の視線を軸に取るのは、円盤が有限の角半径を持ち、地平線をまたぐ間は
-// 画素ごとに経路が違うためである(正本は`crates/blitz_render/src/atmosphere/integration/sun_visibility.rs`)。
+// 画素ごとに経路が違うためである(正本は`crates/blitz_render/src/atmosphere/integration/太陽の見え方.rs`)。
 // 注意: 惑星と交わる向きの値は地面を貫いた先の大気を含むため意味を持たない。交わる向きを外すのは呼び出し側である。
 float3 sunTransmittanceAlongView(AtmosphereMedium medium, float observerRadius, float viewZenithCosine)
 {

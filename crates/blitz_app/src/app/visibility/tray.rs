@@ -26,7 +26,7 @@ pub(crate) struct 選別の計器 {
 }
 
 impl 可視選択受け皿 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self::default()
     }
 
@@ -36,11 +36,11 @@ impl 可視選択受け皿 {
         self.計数 = 可視判定計数::default();
     }
 
-    pub(super) fn 計数を据える(&mut self, 計数: 可視判定計数) {
+    pub(super) fn set計数(&mut self, 計数: 可視判定計数) {
         self.計数 = 計数;
     }
 
-    pub(super) fn 解像度密度を据える(&mut self, 密度: 影の解像度密度) {
+    pub(super) fn set解像度密度(&mut self, 密度: 影の解像度密度) {
         self.解像度密度 = Some(密度);
     }
 

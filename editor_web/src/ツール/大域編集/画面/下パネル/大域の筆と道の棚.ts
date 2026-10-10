@@ -14,7 +14,7 @@ export class 大域の筆と道の棚 extends LV2部品集約Base<大域の筆�
 
     public constructor(初期モード: 大域編集モード) {
         super()
-        this.部品 = 大域の筆と道の棚の部品.作る(初期モード)
+        this.部品 = 大域の筆と道の棚の部品.create(初期モード)
         this._componentRoot = this._ルートを構築する(this.部品)
     }
 

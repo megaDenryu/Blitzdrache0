@@ -21,7 +21,7 @@ impl 据えた部品の番号 {
         Self(0)
     }
 
-    pub fn 番号から生成する(番号: usize) -> Self {
+    pub fn from番号(番号: usize) -> Self {
         Self(番号)
     }
 
@@ -30,7 +30,7 @@ impl 据えた部品の番号 {
     }
 
     /// 破れの文面へ載せる番号。読み手が手順のどの行を直すかを決めるために要る。
-    pub fn 番号を返す(self) -> usize {
+    pub fn 番号(self) -> usize {
         self.0
     }
 }
@@ -54,7 +54,7 @@ pub struct 組み立て手順 {
 }
 
 impl 組み立て手順 {
-    pub fn 根と指示から生成する(根の部品: 部品ID, 指示一覧: Vec<接合の指示>) -> Self {
+    pub fn from根と指示(根の部品: 部品ID, 指示一覧: Vec<接合の指示>) -> Self {
         Self { 根の部品, 指示一覧 }
     }
 

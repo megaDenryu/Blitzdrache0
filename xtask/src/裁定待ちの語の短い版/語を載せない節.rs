@@ -12,7 +12,7 @@ pub(super) struct 語を載せない節<'a> {
 
 impl<'a> 語を載せない節<'a> {
     /// 見出しの名前が語を載せない節の名前のどれかであれば、その見出しの節を返す。
-    pub(super) fn 見出しから見分ける(見出し: 見出しの行<'a>) -> Option<Self> {
+    pub(super) fn from見出し(見出し: 見出しの行<'a>) -> Option<Self> {
         語を載せない節の名前一覧.contains(&見出し.名前()).then_some(Self { 見出し })
     }
 

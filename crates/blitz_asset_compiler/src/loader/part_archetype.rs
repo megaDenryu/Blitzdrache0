@@ -15,23 +15,23 @@
 use blitz_engine::アセットID;
 
 use super::archetype::原型ソース;
-use super::{document, material_slots, mesh};
-use crate::error::アセットコンパイルエラー;
-use crate::scene_compiler::ソースアセットのコンパイル係;
+use super::{document, mesh, 材質スロット};
+use crate::error::アセットのコンパイルError;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
     /// 部品1件を原型として読む。メッシュが1つも無い文書を拒むのは、段を1つも持たない原型を焼けないためである。
     /// 材質スロットの語彙を全段のプリミティブから作るのは、遠距離段が近距離段の材質の一部だけを使う形を許すためである。
-    pub fn 部品の原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットコンパイルエラー> {
-        let パス = self.安定idが指すソースのファイルを参照する(id)?;
-        let 文書 = document::文書を開く(パス)?;
+    pub fn try_部品の原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットのコンパイルError> {
+        let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
+        let 文書 = document::try_文書を開く(パス)?;
         if 文書.document.meshes().next().is_none() {
-            return Err(アセットコンパイルエラー::部品にメッシュが1つも無い);
+            return Err(アセットのコンパイルError::部品にメッシュが1つも無い);
         }
-        let 材質スロット = material_slots::解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
+        let 材質スロット = 材質スロット::try_解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
         let mut 段一覧 = Vec::new();
         for メッシュ in 文書.document.meshes() {
-            段一覧.push(mesh::メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);
+            段一覧.push(mesh::try_メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);
         }
         let mut 参照ファイル一覧 = 文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);

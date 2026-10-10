@@ -1,5 +1,5 @@
 // 自動露出が画素をヒストグラムの枠へ振り分ける判定。相対輝度を求め、共有した線形の境界値との比較でビンを決める。
-// 注意: 数式と定数の正本は`crates/blitz_engine/src/auto_exposure/luminance.rs`と`histogram_boundary.rs`にあり、
+// 注意: 数式と定数の正本は`crates/blitz_engine/src/自動露出/luminance.rs`と`histogram_boundary.rs`にあり、
 // ここはその写しである。重みの値の一致は`cargo xtask conform`の定数一致検査が見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

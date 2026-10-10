@@ -1,6 +1,6 @@
 // 中央差分に使う隣の画素を軸ごとに1つ選ぶ工程。受け取るのは深度画像と射影と標点と同一面の許容と軸と画素の位置、
 // 返すのは選んだ隣点への変位、または同じ面に載る隣点が無いという答えである。
-// 注意: この選び方は`crates/blitz_render/src/local_visibility/neighbor_selection.rs`の写しである。正本はRust側にある。
+// 注意: この選び方は`crates/blitz_render/src/局所可視性補正/隣点の選択def.rs`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import local_visibility_depth;

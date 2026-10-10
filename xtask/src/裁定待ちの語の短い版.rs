@@ -9,8 +9,8 @@ mod マス;
 #[path = "裁定待ちの語の短い版/元の一覧.rs"]
 mod 元の一覧;
 #[cfg(test)]
-#[path = "裁定待ちの語の短い版/元の一覧の読み取りの試験.rs"]
-mod 元の一覧の読み取りの試験;
+#[path = "裁定待ちの語の短い版/元の一覧の読み取りtests.rs"]
+mod 元の一覧の読み取りtests;
 #[path = "裁定待ちの語の短い版/元の一覧の読み手.rs"]
 mod 元の一覧の読み手;
 #[path = "裁定待ちの語の短い版/区切られたドメインの宣言.rs"]
@@ -22,8 +22,8 @@ mod 原文の塊;
 #[path = "裁定待ちの語の短い版/定義文の最初の文.rs"]
 mod 定義文の最初の文;
 #[cfg(test)]
-#[path = "裁定待ちの語の短い版/文の読み取りの試験.rs"]
-mod 文の読み取りの試験;
+#[path = "裁定待ちの語の短い版/文の読み取りtests.rs"]
+mod 文の読み取りtests;
 #[path = "裁定待ちの語の短い版/生成した結果.rs"]
 mod 生成した結果;
 #[path = "裁定待ちの語の短い版/短い版の組み立て.rs"]
@@ -45,14 +45,14 @@ mod 読めなかった行;
 
 use std::process::ExitCode;
 
-pub(crate) use 生成した結果::短い定義一覧を書けない理由;
+pub(crate) use 生成した結果::短い定義一覧の書き込みError;
 
 /// 生成のコマンドの名前。短い版の冒頭と、古さの検査の違反の文言がこの名前で生成し直す方法を案内する。
 pub(crate) const 生成のコマンド: &str = "cargo xtask gen-pending-short-definitions";
 
 pub fn 短い版を生成する() -> ExitCode {
-    let ファイル = 裁定待ちの語のファイル::裁定待ちの語のファイル::リポジトリの中から作る(&crate::リポジトリのパス::リポジトリの中の木を組み立てる());
-    let 元の一覧 = match ファイル.元の一覧を読む() {
+    let ファイル = 裁定待ちの語のファイル::裁定待ちの語のファイル::fromリポジトリの中(&crate::リポジトリのパス::リポジトリの中の木を組み立てる());
+    let 元の一覧 = match ファイル.try_元の一覧を読む() {
         Ok(元の一覧) => 元の一覧,
         Err(誤り) => {
             eprintln!("[xtask] gen-pending-short-definitions: {} を読めなかった: {誤り}", ファイル.裁定待ちの語の一覧のパス().display());
@@ -61,11 +61,11 @@ pub fn 短い版を生成する() -> ExitCode {
     };
     let 生成した結果 = 元の一覧.短い版を組む();
     println!("[xtask] 元の一覧から読んだ語: {}件、短い版に書いた語: {}件", 生成した結果.読んだ語の数(), 生成した結果.短い版().語の数を数える());
-    if let Err(理由) = 生成した結果.短い版を書いてよいかを確かめる() {
+    if let Err(理由) = 生成した結果.check短い版を書いてよいか() {
         eprintln!("[xtask] gen-pending-short-definitions: {} から短い版を書かなかった: {理由}", ファイル.裁定待ちの語の一覧のパス().display());
         return ExitCode::FAILURE;
     }
-    match ファイル.短い版を書く(生成した結果.短い版()) {
+    match ファイル.try_短い版を書く(生成した結果.短い版()) {
         Ok(()) => {
             println!("[xtask] {} を書いた", ファイル.裁定待ちの語の短い定義のパス().display());
             ExitCode::SUCCESS

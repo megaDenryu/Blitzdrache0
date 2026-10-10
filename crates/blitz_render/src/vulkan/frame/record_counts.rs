@@ -13,7 +13,7 @@ pub struct 記録側の計数 {
 }
 
 impl 記録側の計数 {
-    pub(crate) const fn 生成する(描画数: u32, パイプライン切替: u32, 材質切替: u32) -> Self {
+    pub(crate) const fn new(描画数: u32, パイプライン切替: u32, 材質切替: u32) -> Self {
         Self {
             描画数, パイプライン切替, 材質切替
         }

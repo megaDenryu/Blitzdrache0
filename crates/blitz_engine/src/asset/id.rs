@@ -10,9 +10,9 @@ pub struct アセットID(String);
 
 impl アセットID {
     /// 空文字を拒否した安定IDを生成する。
-    pub fn 生成する(名前: &str) -> Result<Self, アセットIDエラー> {
+    pub fn try_new(名前: &str) -> Result<Self, アセットIDの生成Error> {
         if 名前.is_empty() {
-            return Err(アセットIDエラー::空文字);
+            return Err(アセットIDの生成Error::空文字);
         }
         Ok(Self(名前.to_string()))
     }
@@ -31,7 +31,7 @@ impl fmt::Display for アセットID {
 
 /// アセットIDの生成失敗。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum アセットIDエラー {
+pub enum アセットIDの生成Error {
     #[error("アセットIDは空文字にできない")]
     空文字,
 }
@@ -42,13 +42,13 @@ mod tests {
 
     #[test]
     fn 空文字は拒否される() {
-        let 結果 = アセットID::生成する("");
+        let 結果 = アセットID::try_new("");
         assert!(結果.is_err());
     }
 
     #[test]
     fn 空でない名前は生成できる() {
-        let 結果 = アセットID::生成する("quad");
+        let 結果 = アセットID::try_new("quad");
         match 結果 {
             Ok(id) => assert_eq!(id.文字列を返す(), "quad"),
             Err(誤り) => panic!("空でない名前は生成に成功するはず: {誤り}"),

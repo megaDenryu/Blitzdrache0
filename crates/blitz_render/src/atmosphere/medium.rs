@@ -6,9 +6,15 @@
 //! 積分の手順とベイク済み画像の写像はこのモジュールを読むだけであり、逆向きの依存は無い。
 
 pub(in crate::atmosphere) mod density;
-pub(in crate::atmosphere) mod density_layer;
-pub(in crate::atmosphere) mod density_profile;
-pub(in crate::atmosphere) mod extinction_medium;
-pub(in crate::atmosphere) mod medium_sample;
-pub(in crate::atmosphere) mod observation_point;
-pub(in crate::atmosphere) mod scattering_medium;
+#[path = "medium/大気内観測点.rs"]
+pub(in crate::atmosphere) mod 大気内観測点;
+#[path = "medium/大気散乱媒体.rs"]
+pub(in crate::atmosphere) mod 大気散乱媒体;
+#[path = "medium/媒体標本.rs"]
+pub(in crate::atmosphere) mod 媒体標本;
+#[path = "medium/密度分布.rs"]
+pub(in crate::atmosphere) mod 密度分布;
+#[path = "medium/密度分布層.rs"]
+pub(in crate::atmosphere) mod 密度分布層;
+#[path = "medium/消散媒体.rs"]
+pub(in crate::atmosphere) mod 消散媒体;

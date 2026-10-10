@@ -12,10 +12,10 @@ class 偽ツール implements 実行可能ツール {
     public 寸法を合わせる(): void {
         this.寸法合わせ回数++
     }
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.前面化回数++
     }
-    public 背面になった(): void {
+    public on背面になった(): void {
         this.背面化回数++
     }
     public delete(): void {

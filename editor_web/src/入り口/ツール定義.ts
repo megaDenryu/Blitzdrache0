@@ -10,8 +10,8 @@ import type { エディターテーマ定義 } from './テーマ/index.ts'
 // 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断14」
 export interface 実行可能ツール {
     寸法を合わせる(幅: number, 高さ: number): void
-    前面になった(): void
-    背面になった(): void
+    on前面になった(): void
+    on背面になった(): void
     delete(): void
     readonly インスペクター?: HtmlComponentBase
     readonly 下パネル?: HtmlComponentBase

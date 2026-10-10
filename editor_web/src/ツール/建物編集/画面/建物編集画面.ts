@@ -14,7 +14,7 @@ export class 建物編集画面 extends LV2部品集約Base<建物編集画面�
 
     public constructor(建物定義ID: 建物定義ID) {
         super()
-        this._部品 = 建物編集画面部品.作る(建物定義ID)
+        this._部品 = 建物編集画面部品.create(建物定義ID)
         this._componentRoot = this._ルートを構築する(this._部品)
     }
 

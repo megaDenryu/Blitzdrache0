@@ -20,7 +20,7 @@ const インパルス種別コード: u32 = 2;
 const 対象の拘束なし: u32 = u32::MAX;
 const 介入1件のバイト数: usize = 32;
 
-pub fn バイト列にする(介入一覧: &[介入]) -> Vec<u8> {
+pub fn toバイト列(介入一覧: &[介入]) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(介入一覧.len() * 介入1件のバイト数);
     for 対象 in 介入一覧 {
         バイト列.extend_from_slice(&介入1件をエンコードする(対象));

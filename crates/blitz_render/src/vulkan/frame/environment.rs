@@ -8,8 +8,8 @@
 use ash::vk;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
-use crate::error::レンダラーエラー;
-use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
+use crate::error::レンダラーError;
+use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 
 pub(crate) struct フレームの記録の実行環境 {
     device: ash::Device,
@@ -18,18 +18,18 @@ pub(crate) struct フレームの記録の実行環境 {
 }
 
 impl フレームの記録の実行環境 {
-    pub(crate) fn 生成する(device: &ash::Device, queue: vk::Queue) -> Self {
+    pub(crate) fn new(device: &ash::Device, queue: vk::Queue) -> Self {
         Self {
             device: device.clone(),
             queue,
-            未送信のコマンドバッファ数: 未送信のコマンドバッファ数::零から数え始める(),
+            未送信のコマンドバッファ数: 未送信のコマンドバッファ数::default(),
         }
     }
 
     /// そのフレームのスロットのコマンドバッファへ積み込みを開始する。計測が有効なフレームは同時にクエリプールをリセットする。
-    /// 返る値は`記録を閉じて送信し提示する`で必ず閉じる。閉じないまま捨てると`未送信が1本も残っていないことを確かめる`が止める。
-    pub(crate) fn フレームのgpu命令を積み始める(&self, command_buffer: vk::CommandBuffer, クエリプール: Option<vk::QueryPool>) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーエラー> {
-        フレームのGPU命令を積むコマンドバッファ::積み始める(self, command_buffer, クエリプール)
+    /// 返る値は`try_記録を閉じて送信し提示する`で必ず閉じる。閉じないまま捨てると`未送信が1本も残っていないことを確かめる`が止める。
+    pub(crate) fn try_フレームのgpu命令を積み始める(&self, command_buffer: vk::CommandBuffer, クエリプール: Option<vk::QueryPool>) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーError> {
+        フレームのGPU命令を積むコマンドバッファ::try_積み始める(self, command_buffer, クエリプール)
     }
 
     /// 前提: 呼び出し元はGPUの全作業の完了を待っている。レンダラーの破棄の1段として呼ぶ。

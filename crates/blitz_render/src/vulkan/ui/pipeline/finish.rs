@@ -4,20 +4,22 @@
 use ash::vk;
 
 use super::UIパイプライン;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-pub(super) fn パイプラインを取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<UIパイプライン, レンダラーエラー> {
-    match 生成結果 {
-        Ok(一覧) => {
-            let Some(&handle) = 一覧.first() else {
-                panic!("create_graphics_pipelinesが成功したのにパイプラインが0本だった");
-            };
-            Ok(UIパイプライン { handle, layout })
-        }
-        Err((_, 誤り)) => {
-            // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
-            unsafe { device.destroy_pipeline_layout(layout, None) };
-            Err(誤り.into())
+impl UIパイプライン {
+    pub(super) fn try_from生成結果(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<Self, レンダラーError> {
+        match 生成結果 {
+            Ok(一覧) => {
+                let Some(&handle) = 一覧.first() else {
+                    panic!("create_graphics_pipelinesが成功したのにパイプラインが0本だった");
+                };
+                Ok(Self { handle, layout })
+            }
+            Err((_, 誤り)) => {
+                // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
+                unsafe { device.destroy_pipeline_layout(layout, None) };
+                Err(誤り.into())
+            }
         }
     }
 }

@@ -3,7 +3,7 @@
 
 // 高さメートルを見下ろし図へ描く文字にする。小数第1位で丸め、絶対値が100以上のときは整数にする。
 // 0未満で丸めた結果が0になる値は「-0.0」ではなく「0.0」で返す。
-export function 高さを図の文字にする(高さメートル: number): string {
+export function to高さの図の文字(高さメートル: number): string {
     if (Math.abs(高さメートル) >= 100) return Math.round(高さメートル).toString()
     const 丸めた文字 = 高さメートル.toFixed(1)
     return 丸めた文字 === '-0.0' ? '0.0' : 丸めた文字

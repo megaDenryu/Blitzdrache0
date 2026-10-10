@@ -8,17 +8,17 @@
 //! 宣言が1行に収まっていない形と、型引数の括弧が対応しない形は、黙って読み飛ばさずに保証範囲の外と答える。
 //! 本体の1行の読み取りは `型定義の本体の行` が持つ。受け取る文字列が宣言の見出しと本体の行で違うためである。
 
-use crate::conform::設計オントロジーの規約検査::line_matching::先頭の識別子;
 use crate::conform::設計オントロジーの規約検査::属性と可視性の前置き::属性と可視性を読み飛ばす;
+use crate::conform::設計オントロジーの規約検査::行の照合::先頭の識別子;
 
-use super::positional_types::{位置で並べた型の一覧, 戻り値の矢印の不等号か};
-use super::保証範囲の外の構文の定義::保証範囲の外の構文;
+use super::位置で並べた型::{位置で並べた型の一覧, 戻り値の矢印の不等号か};
+use super::保証範囲の外の構文def::保証範囲の外の構文;
 
 /// `struct` または `enum` の宣言1件。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 型定義の宣言 {
     名前: String,
-    型引数名一覧: Vec<String>, // `<状態: M状態, イベント: Mイベント>` なら `状態` と `イベント`
+    型引数名一覧: Vec<String>, // `<状態: MModelState, イベント: MModelEvent>` なら `状態` と `イベント`
     本体の並べ方: 本体の並べ方,
 }
 
@@ -61,7 +61,7 @@ pub fn 型定義の宣言を読む(行: &str) -> Option<型定義の宣言> {
         return None;
     }
     let 名前の後ろ = 残り[名前.len()..].trim_start();
-    Some(match 型引数を読む(&名前, 名前の後ろ) {
+    Some(match try_型引数を読む(&名前, 名前の後ろ) {
         Err(構文) => 型定義の宣言 {
             名前,
             型引数名一覧: Vec::new(),
@@ -76,7 +76,7 @@ pub fn 型定義の宣言を読む(行: &str) -> Option<型定義の宣言> {
 }
 
 // 名前の後ろから、型引数の名前の一覧と、型引数より後ろの文字列を読む。
-fn 型引数を読む<'a>(名前: &str, 名前の後ろ: &'a str) -> Result<(Vec<String>, &'a str), 保証範囲の外の構文> {
+fn try_型引数を読む<'a>(名前: &str, 名前の後ろ: &'a str) -> Result<(Vec<String>, &'a str), 保証範囲の外の構文> {
     let Some(型引数) = 名前の後ろ.strip_prefix('<') else {
         return Ok((Vec::new(), 名前の後ろ));
     };
@@ -112,7 +112,7 @@ fn 本体の並べ方を読む(名前: &str, 型引数の後ろ: &str) -> 本体
     位置で並べた型の一覧(括弧の中身).map_or_else(|| 本体の並べ方::保証範囲の外(保証範囲の外の構文::位置で並べた本体の型を区切れない { 型名: 名前.to_string() }), 本体の並べ方::位置で並べたフィールド)
 }
 
-// `<状態: M状態, イベント: Mイベント>` の中身から型引数の名前だけを読む。
+// `<状態: MModelState, イベント: MModelEvent>` の中身から型引数の名前だけを読む。
 fn 型引数名一覧を読む(中身: &[String]) -> Vec<String> {
     中身.iter().map(|項| 項.split([':', '=']).next().unwrap_or("").trim()).filter(|名前| !名前.is_empty()).map(str::to_string).collect()
 }

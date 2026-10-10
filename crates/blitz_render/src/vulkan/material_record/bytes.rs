@@ -6,11 +6,11 @@
 //! 値の合計84バイトのままでは2件目以降の読み出し位置がずれる。
 
 use crate::material::地表層の数;
-use crate::vulkan::material_table::{世代内材質レコード, 材質テクスチャ役割};
+use crate::vulkan::材質資源表::{世代内材質レコード, 材質テクスチャ役割};
 
 pub(crate) const バイト長: usize = 96;
 
-pub(crate) fn バイト列にする(レコード: &世代内材質レコード) -> [u8; バイト長] {
+pub(crate) fn toバイト列(レコード: &世代内材質レコード) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
     vec4を書き込む(&mut バイト列, &mut 位置, レコード.ベースカラー係数());

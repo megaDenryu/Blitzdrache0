@@ -27,7 +27,7 @@ export class 見下ろし図の視点 {
         public readonly 原点の画素: 画素位置,
     ) {}
 
-    public static 生成する(画素毎メートル: number, 原点の画素: 画素位置): 見下ろし図の視点 {
+    public static create(画素毎メートル: number, 原点の画素: 画素位置): 見下ろし図の視点 {
         return new 見下ろし図の視点(Math.min(倍率の上限, Math.max(倍率の下限, 画素毎メートル)), 原点の画素)
     }
 
@@ -35,7 +35,7 @@ export class 見下ろし図の視点 {
     public static チャンク全体が収まる視点を作る(一辺のメートル: number, 枠の幅: number, 枠の高さ: number): 見下ろし図の視点 {
         const 短辺 = Math.min(枠の幅, 枠の高さ)
         const 倍率 = 短辺 > 0 ? (短辺 * 初期表示の余白を除いた割合) / 一辺のメートル : 倍率の下限
-        return 見下ろし図の視点.生成する(倍率, { x: 枠の幅 / 2, y: 枠の高さ / 2 })
+        return 見下ろし図の視点.create(倍率, { x: 枠の幅 / 2, y: 枠の高さ / 2 })
     }
 
     public ワールドから画素へ(位置: ワールドXZ): 画素位置 {

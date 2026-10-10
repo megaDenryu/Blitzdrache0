@@ -36,7 +36,7 @@ export function 道路が1本あるチャンクの編集状態を作る(): ワ�
     return 状態
 }
 
-export function ワールド座標の画素番号を求める(wx: number, wz: number): number {
+export function calcワールド座標の画素番号(wx: number, wz: number): number {
     const 頂点数 = 試験のチャンク一辺メートル / 試験の格子間隔メートル + 1
     const gx = Math.round((wx + 試験のチャンク一辺メートル / 2) / 試験の格子間隔メートル)
     const gz = Math.round((wz + 試験のチャンク一辺メートル / 2) / 試験の格子間隔メートル)
