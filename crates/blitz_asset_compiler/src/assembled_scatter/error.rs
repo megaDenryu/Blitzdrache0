@@ -10,7 +10,7 @@ use blitz_assembly::展開エラー;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 部品で組んだ散布のコンパイルエラー {
+pub enum 部品で組んだ散布のコンパイルError {
     #[error("散らした{個体の番号}体目を規則で展開できない: {誤り}")]
     個体を展開できない {
         個体の番号: usize,

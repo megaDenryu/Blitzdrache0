@@ -22,10 +22,10 @@ mod アセットの書き出し先の定義;
 mod 実行時形式の出力ルートの書き出しの試験;
 
 pub use chunk_height_grid::{チャンクの高さ格子, チャンクの高さ格子ソース};
-pub use error::アセット配置エラー;
+pub use error::アセットの配置Error;
 pub use fox_tour_source_directory::場所巡りの世界のソースディレクトリ;
 pub use height_grid_file::高さ格子のファイル;
 pub use runtime_output_root::実行時形式の出力ルート;
 pub use source_root::{ソースルート, チャンク目録ソースの置き場};
-pub use world_extent::{世界の広がり, 世界の広がりエラー};
+pub use world_extent::{世界の広がり, 世界の広がりの生成Error};
 pub(crate) use アセットの書き出し先の定義::アセットの書き出し先;

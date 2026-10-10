@@ -10,7 +10,7 @@ use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
 use super::document::開いた文書;
 use super::{archetype_material, document, material_slots, mesh};
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::texture_storage::テクスチャ格納の方式;
 
@@ -22,7 +22,7 @@ pub struct 原型ソース {
 }
 
 impl ソースアセットのコンパイル係<'_> {
-    pub fn 原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットコンパイルエラー> {
+    pub fn 原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
         let 文書 = document::文書を開く(パス)?;
         let (段一覧, 材質集合, 材質参照ファイル一覧) = 文書から取り出す(&文書, self.テクスチャ格納の方式())?;
@@ -37,10 +37,10 @@ impl ソースアセットのコンパイル係<'_> {
 /// 段一覧と材質集合を1回の走査で取り出す。材質集合が要素1件になるのは、群の全個体が1つのマテリアルを共有することを
 /// `archetype_material`が先に検査するためであり、スロットの語彙は全段のプリミティブから作る。
 /// 原型はスキニングの対象にしないため、スキンは読まない(スキン頂点属性を持つ段は`原型::生成する`が拒む)。
-fn 文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), アセットコンパイルエラー> {
+fn 文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), アセットのコンパイルError> {
     archetype_material::全段が同じ描画条件かを検査する(&文書.document)?;
     if 文書.document.meshes().next().is_none() {
-        return Err(アセットコンパイルエラー::メッシュなし);
+        return Err(アセットのコンパイルError::メッシュなし);
     }
     let 材質スロット = material_slots::解決する(文書, 文書.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();

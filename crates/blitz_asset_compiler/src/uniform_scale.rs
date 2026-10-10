@@ -7,16 +7,16 @@
 
 use blitz_math::{ローカル, ワールド, 変換};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 寸法を合わせる一様倍率(f32);
 
 impl 寸法を合わせる一様倍率 {
-    pub fn 生成する(倍率: f32) -> Result<Self, アセットコンパイルエラー> {
+    pub fn try_new(倍率: f32) -> Result<Self, アセットのコンパイルError> {
         if !倍率.is_finite() || 倍率 <= 0.0 {
-            return Err(アセットコンパイルエラー::寸法の一様倍率が正の有限値でない(倍率));
+            return Err(アセットのコンパイルError::寸法の一様倍率が正の有限値でない(倍率));
         }
         Ok(Self(倍率))
     }
@@ -27,7 +27,7 @@ impl 寸法を合わせる一様倍率 {
     }
 
     /// ローカルからワールドへの変換へ写す。回転も平行移動も持たないため、対角の3成分だけが倍率になる。
-    pub(crate) fn 変換へ写す(self) -> 変換<ローカル, ワールド> {
+    pub(crate) fn into変換(self) -> 変換<ローカル, ワールド> {
         変換::列優先配列から生成する([[self.0, 0.0, 0.0, 0.0], [0.0, self.0, 0.0, 0.0], [0.0, 0.0, self.0, 0.0], [0.0, 0.0, 0.0, 1.0]])
     }
 }

@@ -12,7 +12,7 @@ pub struct 世界の広がり {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 世界の広がりエラー {
+pub enum 世界の広がりの生成Error {
     #[error("世界の東西チャンク数は1以上でなければならない")]
     東西チャンク数が零,
     #[error("世界の南北チャンク数は1以上でなければならない")]
@@ -20,11 +20,11 @@ pub enum 世界の広がりエラー {
 }
 
 impl 世界の広がり {
-    pub const fn try_new(東西チャンク数: u16, 南北チャンク数: u16) -> Result<Self, 世界の広がりエラー> {
+    pub const fn try_new(東西チャンク数: u16, 南北チャンク数: u16) -> Result<Self, 世界の広がりの生成Error> {
         if 東西チャンク数 == 0 {
-            Err(世界の広がりエラー::東西チャンク数が零)
+            Err(世界の広がりの生成Error::東西チャンク数が零)
         } else if 南北チャンク数 == 0 {
-            Err(世界の広がりエラー::南北チャンク数が零)
+            Err(世界の広がりの生成Error::南北チャンク数が零)
         } else {
             Ok(Self { 東西チャンク数, 南北チャンク数 })
         }

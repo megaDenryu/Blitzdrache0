@@ -20,18 +20,18 @@ mod tally;
 use blitz_engine::{アセットID, チャンク座標};
 
 use crate::compile::コンパイル済みシーン;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::height_grid::高さ格子を読み込む;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
-pub use error::部品で組んだ並びのコンパイルエラー;
+pub use error::部品で組んだ並びのコンパイルError;
 pub use row_count::部品で組んだ並びの件数;
 pub use specification::部品で組んだ並びの指定;
 
 impl ソースアセットのコンパイル係<'_> {
     pub fn 部品で組んだ並びのチャンクをコンパイルする(
         &self, id: &アセットID, 所有チャンク: チャンク座標, 指定: &部品で組んだ並びの指定
-    ) -> Result<コンパイル済みシーン, アセットコンパイルエラー> {
+    ) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
         let 格子 = 高さ格子を読み込む(パス)?;
         let 組み立て = self.部品で組んだ並びのシーンを組み立てる(&格子, 所有チャンク, パス.外部の道具へ渡すパス().to_path_buf(), 指定)?;

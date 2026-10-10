@@ -13,4 +13,4 @@ mod reduction_tests;
 mod srgb_table_tests;
 
 pub use half_reduction::srgbの色として縦横を半分に縮める;
-pub use level_chain::srgbの色として縮小段の連なりを作る;
+pub use level_chain::calc_srgbの色としての縮小段の連なり;

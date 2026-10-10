@@ -13,7 +13,7 @@ use super::manifest_file::エディターチャンクソースのファイル;
 use super::placement::建物配置ソース;
 use super::weight_source::地表材質の重みのソース;
 use super::エディターチャンクソース;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 #[derive(Debug, Deserialize)]
 pub(super) struct 形式版2のエディターチャンクソース {
@@ -23,7 +23,7 @@ pub(super) struct 形式版2のエディターチャンクソース {
 }
 
 impl 形式版2のエディターチャンクソース {
-    pub(super) fn into最新(self, ファイル: &エディターチャンクソースのファイル<'_>) -> Result<エディターチャンクソース, アセットコンパイルエラー> {
+    pub(super) fn into最新(self, ファイル: &エディターチャンクソースのファイル<'_>) -> Result<エディターチャンクソース, アセットのコンパイルError> {
         let 重みのパス = ファイル.直下の相対パスを解決する(&self.地表材質の重み格子)?;
         エディターチャンクソース::組み立てる(
             ファイル.直下の相対パスを解決する(&self.高さ格子)?,

@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 use super::buffer::バッファ一覧を解決する;
 
@@ -23,9 +23,9 @@ pub(super) struct 開いた文書 {
 /// 形式の判別は`gltf::Gltf::from_slice`のマジックバイト判定に委ねる。
 ///
 /// 前提: 文書が `uri` で指すバッファと画像はglTFの決め事に従って文書の入っているディレクトリからの相対で読むため、基準ディレクトリにそのディレクトリを持つ。
-pub(super) fn 文書を開く(ファイル: &絶対ファイルパス) -> Result<開いた文書, アセットコンパイルエラー> {
-    let バイト列 = ファイル.読む().map_err(|誤り| アセットコンパイルエラー::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
-    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(|誤り| アセットコンパイルエラー::解析失敗(誤り.to_string()))?;
+pub(super) fn 文書を開く(ファイル: &絶対ファイルパス) -> Result<開いた文書, アセットのコンパイルError> {
+    let バイト列 = ファイル.読む().map_err(|誤り| アセットのコンパイルError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
+    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(|誤り| アセットのコンパイルError::解析失敗(誤り.to_string()))?;
 
     let 基準ディレクトリ = ファイル.入っているディレクトリ();
     let (バッファ一覧, バッファ参照パス一覧) = バッファ一覧を解決する(&document, &基準ディレクトリ, blob)?;

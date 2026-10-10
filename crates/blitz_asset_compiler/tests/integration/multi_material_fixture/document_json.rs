@@ -3,7 +3,7 @@
 
 use super::binary::プリミティブの長さ;
 
-pub fn 文書jsonを作る() -> String {
+pub fn calc文書json() -> String {
     let 二枚目 = プリミティブの長さ;
     format!(
         r#"{{

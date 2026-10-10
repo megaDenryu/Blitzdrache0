@@ -8,9 +8,9 @@ use std::path::PathBuf;
 
 use blitz_file::絶対ファイルパス;
 
-use super::error::アセット配置エラー;
+use super::error::アセットの配置Error;
 use crate::generation_ledger::{内容ハッシュ, 生成台帳の読み書きError};
-use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みエラー};
+use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みError};
 use blitz_terrain_bake::高さ格子;
 
 #[repr(transparent)]
@@ -31,7 +31,7 @@ impl 高さ格子のファイル {
         内容ハッシュ::try_from存在するファイルの中身(self.0.外部の道具へ渡すパス())
     }
 
-    pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みエラー> {
+    pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
         高さ格子を読み込む(&self.0)
     }
 
@@ -45,8 +45,8 @@ impl 高さ格子のファイル {
         self.0.外部の道具へ渡すパス().to_path_buf()
     }
 
-    pub fn 書き出す(&self, バイト列: &[u8]) -> Result<(), アセット配置エラー> {
-        self.0.一時ファイル経由で書き込む(バイト列).map_err(|誤り| アセット配置エラー::宣言したファイルへ書き出せなかった {
+    pub fn 書き出す(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
+        self.0.一時ファイル経由で書き込む(バイト列).map_err(|誤り| アセットの配置Error::宣言したファイルへ書き出せなかった {
             ファイル: self.0.clone(),
             事由: 誤り.to_string(),
         })

@@ -16,5 +16,5 @@ mod value_read;
 mod reference_tests;
 
 pub use entry::{正解の姿勢, 正解表};
-pub use error::正解表の読み込みエラー;
+pub use error::正解表の読み込みError;
 pub use reference_file::組み立ての正解表のファイル;

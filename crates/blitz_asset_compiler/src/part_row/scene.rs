@@ -16,8 +16,8 @@ use super::site::部品で組んだ並びの敷地;
 use super::specification::部品で組んだ並びの指定;
 use super::tally::部品で組んだ並びの勘定;
 use crate::assembled_scene::組み立てたシーン;
-use crate::assembly_parts::組み立てに使う部品一式;
-use crate::error::アセットコンパイルエラー;
+use crate::assembly_parts::部品と原型の対応List;
+use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
@@ -34,8 +34,8 @@ impl ソースアセットのコンパイル係<'_> {
         所有チャンク: チャンク座標,
         ソースパス: PathBuf,
         指定: &部品で組んだ並びの指定,
-    ) -> Result<組み立てたシーン, アセットコンパイルエラー> {
-        let 部品一式 = 組み立てに使う部品一式::宣言から読み取る(self, 指定.部品の安定id一覧())?;
+    ) -> Result<組み立てたシーン, アセットのコンパイルError> {
+        let 部品一式 = 部品と原型の対応List::宣言から読み取る(self, 指定.部品の安定id一覧())?;
         let 敷地 = 部品で組んだ並びの敷地::new(格子, 指定.件数(), self.配置の種を貸す());
         let 集約 = 部品で組んだ並びの展開係::new(部品一式.カタログを組み上げる()?, 敷地).件数ぶん展開する(指定.規則(), 指定.種の起点(), 指定.件数())?;
         let 地面 = 描画対象データ::new(
@@ -54,7 +54,7 @@ impl ソースアセットのコンパイル係<'_> {
             描画対象番号 += 1;
             let 原型 = self.部品の原型ソースを読み込む(部品一式.原型の安定idを引く(項目.識別子())?)?;
             勘定.部品を1件数える(&原型, 項目.配置一覧().len());
-            let 群 = group_object::群の描画対象を作る(描画対象番号, 所有チャンク, 原型.段一覧, 原型.材質集合, 項目.配置一覧().to_vec())?;
+            let 群 = group_object::calc群の描画対象(描画対象番号, 所有チャンク, 原型.段一覧, 原型.材質集合, 項目.配置一覧().to_vec())?;
             置いた合計 = 置いた合計.足す(群.置いた個体の数)?;
             参照ファイル一覧.extend(原型.参照ファイル一覧);
             群の描画対象一覧.push(群.描画対象);

@@ -11,13 +11,13 @@ mod source;
 use blitz_engine::{アセットID, チャンク座標};
 
 use crate::compile::コンパイル済みシーン;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 pub(crate) use source::エディターチャンクソース;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(crate) fn エディターチャンクをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットコンパイルエラー> {
+    pub(crate) fn エディターチャンクをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
         let マニフェスト = self.安定idが指すソースのファイルを参照する(id)?;
         let ソース = エディターチャンクソース::ファイルから読む(マニフェスト)?;
         let 組み立て = self.エディターチャンクのシーンを組み立てる(&ソース, 所有チャンク, マニフェスト.外部の道具へ渡すパス().to_path_buf())?;

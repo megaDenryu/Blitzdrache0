@@ -3,7 +3,7 @@
 //! 文面が実行すべき命令を名指すのは、揃わなかったときに別の道へ倒さず人の手へ返すためである。
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
 
-use blitz_asset_compiler::{アセット配置エラー, 生成台帳の読み書きError};
+use blitz_asset_compiler::{アセットの配置Error, 生成台帳の読み書きError};
 use blitz_file::絶対ファイルパス;
 
 use super::document_path::文書の相対パス;
@@ -13,7 +13,7 @@ use crate::file_scan::ファイル走査Error;
 #[derive(Debug)]
 pub enum 生成物のソースアセットの取り揃えError {
     生成器が失敗した(生成器の起動Error),
-    場所巡りの世界の乱数の種を読めなかった(アセット配置エラー),
+    場所巡りの世界の乱数の種を読めなかった(アセットの配置Error),
     生成しても共有バッファが揃わなかった { 揃わなかったファイル一覧: Vec<絶対ファイルパス> },
     生成器の実行ファイルの中身を読めなかった(生成台帳の読み書きError),
     指紋の台帳を書けなかった { ファイル: 絶対ファイルパス, 誤り: std::io::Error },

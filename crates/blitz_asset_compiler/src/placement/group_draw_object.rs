@@ -14,7 +14,7 @@ use blitz_engine::{チャンク座標, 描画対象データ};
 
 use super::archetype_placement::原型と置き方の指定;
 use super::mixing_serial::配置の混合の通し番号;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
@@ -35,13 +35,13 @@ impl ソースアセットのコンパイル係<'_> {
         描画対象番号: u64,
         通し番号: 配置の混合の通し番号,
         指定: &原型と置き方の指定,
-    ) -> Result<Option<原型1つ分の群>, アセットコンパイルエラー> {
-        let 配置一覧 = super::配置列を作る(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.配置様式)?;
+    ) -> Result<Option<原型1つ分の群>, アセットのコンパイルError> {
+        let 配置一覧 = super::calc配置列(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.配置様式)?;
         if 配置一覧.is_empty() {
             return Ok(None);
         }
         let 原型ソース = self.原型ソースを読み込む(&指定.原型id)?;
-        let 群 = group_object::群の描画対象を作る(描画対象番号, 所有チャンク, 原型ソース.段一覧, 原型ソース.材質集合, 配置一覧)?;
+        let 群 = group_object::calc群の描画対象(描画対象番号, 所有チャンク, 原型ソース.段一覧, 原型ソース.材質集合, 配置一覧)?;
         Ok(Some(原型1つ分の群 {
             描画対象: 群.描画対象,
             置いた個体の数: 群.置いた個体の数,

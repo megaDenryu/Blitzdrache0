@@ -42,7 +42,7 @@ impl 標準サンプルの取得対象 {
         self.取得先の場所().is_ok_and(|ファイル| ファイル.在るか())
     }
 
-    fn 取得先の場所(&self) -> Result<絶対ファイルパス, blitz_asset_compiler::アセット配置エラー> {
+    fn 取得先の場所(&self) -> Result<絶対ファイルパス, blitz_asset_compiler::アセットの配置Error> {
         本体のソースルート().宣言したソースのファイル(self.取得先)
     }
 

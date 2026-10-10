@@ -18,7 +18,7 @@ use blitz_assembly::{据えた部品の番号, 接合の指示, 組み立て手�
 
 use super::frame_bay_face::ベイの面::{右面, 左面, 正面, 背面};
 use super::frame_bay_instruction::{calc壁をはめる指示, calc屋根を載せる指示, calc床を張る指示, calc隣のベイを横へ継ぐ指示};
-use super::frame_bay_spelling::はめる壁の種類::{平壁, 扉枠付きの壁, 窓壁};
+use super::frame_bay_spelling::はめる壁Kind::{平壁, 扉枠付きの壁, 窓壁};
 use super::frame_bay_spelling::骨格の部品id;
 use super::frame_chimney_instruction::{calc煙突を上へ積む指示, calc煙突を壁の外面へ差し込む指示};
 use super::frame_shared_layout::{一段目の煙突の番号, 二段に積んだ骨格の指示一覧, 二階の番号, 右面の壁の番号};

@@ -9,7 +9,7 @@ mod by_kind;
 
 pub use by_kind::{散らした種類の名前, 種類ごとの置いた個体の数};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(transparent)]
@@ -21,12 +21,12 @@ impl 置いた個体の数 {
         Self(0)
     }
 
-    pub(crate) fn try_from配置列の長さ(長さ: usize) -> Result<Self, アセットコンパイルエラー> {
+    pub(crate) fn try_from配置列の長さ(長さ: usize) -> Result<Self, アセットのコンパイルError> {
         let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(数))
     }
 
-    pub fn 足す(self, 他: Self) -> Result<Self, アセットコンパイルエラー> {
+    pub fn 足す(self, 他: Self) -> Result<Self, アセットのコンパイルError> {
         let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(合計))
     }

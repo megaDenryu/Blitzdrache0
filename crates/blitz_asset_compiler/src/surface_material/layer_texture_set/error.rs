@@ -5,7 +5,7 @@ use blitz_engine::surface_layer_textures::{地表層テクスチャ集の生成E
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 地表層テクスチャ集コンパイルエラー {
+pub enum 地表層テクスチャ集のコンパイルError {
     #[error("地表材質の層{層番号}が参照する材質名が空である")]
     層の材質名が空 { 層番号: usize },
     #[error("材質{材質名}のタイル画像が置き場に無い: {パス}")]

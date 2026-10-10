@@ -11,7 +11,7 @@ use blitz_engine::{アセットID, チャンク座標, 描画対象ID, 描画対
 use blitz_math::{ローカル, ワールド, 変換};
 
 use super::{document, material_slots, mesh};
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
@@ -21,12 +21,12 @@ impl ソースアセットのコンパイル係<'_> {
         所有チャンク: チャンク座標,
         描画対象番号: u64,
         ローカルからワールド: 変換<ローカル, ワールド>,
-    ) -> Result<(描画対象データ, Vec<PathBuf>), アセットコンパイルエラー> {
+    ) -> Result<(描画対象データ, Vec<PathBuf>), アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
         let 開いた文書 = document::文書を開く(パス)?;
-        let 対象メッシュ = 開いた文書.document.meshes().next().ok_or(アセットコンパイルエラー::メッシュなし)?;
+        let 対象メッシュ = 開いた文書.document.meshes().next().ok_or(アセットのコンパイルError::メッシュなし)?;
         if 対象メッシュ.primitives().next().is_none() {
-            return Err(アセットコンパイルエラー::プリミティブなし);
+            return Err(アセットのコンパイルError::プリミティブなし);
         }
         let 材質スロット = material_slots::解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式())?;
         let メッシュ実体 = mesh::メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;

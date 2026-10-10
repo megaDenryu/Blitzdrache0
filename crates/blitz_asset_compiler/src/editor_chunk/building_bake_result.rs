@@ -5,9 +5,9 @@
 
 use blitz_engine::static_shape::チャンクの静的物理形状;
 
-use crate::assembled_scatter::groups::部品ごとの群一覧;
+use crate::assembled_scatter::groups::部品ごとの群List;
 
 pub(super) struct 建物を焼いた結果 {
-    pub(super) 群一覧: 部品ごとの群一覧,
+    pub(super) 群一覧: 部品ごとの群List,
     pub(super) 静的物理形状: チャンクの静的物理形状,
 }

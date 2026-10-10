@@ -7,7 +7,7 @@ use blitz_engine::static_shape::静的物理形状の生成Error;
 
 /// 建物の静的物理形状を焼く工程が拒む理由。
 #[derive(Debug, thiserror::Error)]
-pub enum 静的物理形状のコンパイルエラー {
+pub enum 静的物理形状のコンパイルError {
     /// 部品のglTFを開けないか、そのアクセサ宣言から境界箱を読めない。
     #[error("部品{部品の識別子}の境界箱を読めない: {原因}")]
     部品の境界箱を読めない { 部品の識別子: String, 原因: String },

@@ -3,7 +3,7 @@
 
 use blitz_engine::{ジョイントアニメーションチャンネル, チャンネル, 補間Kind};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 use super::keyframe;
 use super::output::{スケール出力を読む, 回転出力を読む, 平行移動出力を読む};
@@ -13,7 +13,7 @@ pub(super) fn プロパティを反映する<'a, 's, F>(
     プロパティ: gltf::animation::Property,
     補間元: gltf::animation::Interpolation,
     格納先: &mut ジョイントアニメーションチャンネル,
-) -> Result<(), アセットコンパイルエラー>
+) -> Result<(), アセットのコンパイルError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
@@ -46,12 +46,12 @@ fn チャンネルを組み立てる<値>(時刻列: Vec<f32>, 値列: Vec<値>,
     }
 }
 
-fn 時刻列を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<f32>, アセットコンパイルエラー>
+fn 時刻列を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<f32>, アセットのコンパイルError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
     読み取り器
         .read_inputs()
         .map(Iterator::collect)
-        .ok_or_else(|| アセットコンパイルエラー::解析失敗("アニメーション入力の読み取りに失敗した".to_string()))
+        .ok_or_else(|| アセットのコンパイルError::解析失敗("アニメーション入力の読み取りに失敗した".to_string()))
 }

@@ -15,5 +15,5 @@ mod part_box_table;
 mod builder_tests;
 
 pub(crate) use building_builder::建物の静的物理形状の組み手;
-pub use error::静的物理形状のコンパイルエラー;
-pub(crate) use part_box_table::部品ごとの境界箱の表;
+pub use error::静的物理形状のコンパイルError;
+pub(crate) use part_box_table::部品ごとの境界箱List;

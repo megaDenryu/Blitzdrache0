@@ -7,7 +7,7 @@ use blitz_engine::height_field::{高さ場エラー, 高さ場の実行時形式
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 高さ場コンパイルエラー {
+pub enum 高さ場のコンパイルError {
     #[error("高さ場へ貼り合わせる高さ格子が1件も無い")]
     高さ格子が1件も無い,
     #[error("チャンク(東{東}、南{南})の高さ格子が2件以上ある")]
@@ -19,9 +19,9 @@ pub enum 高さ場コンパイルエラー {
     #[error("高さ格子の読み出しに失敗した: {0}")]
     高さ格子の読み出し失敗(#[from] blitz_terrain_bake::高さ格子エラー),
     #[error("高さ格子ファイルを読めなかった: {0}")]
-    高さ格子ファイルを読めなかった(#[from] crate::height_grid::高さ格子ファイルの読み込みエラー),
+    高さ格子ファイルを読めなかった(#[from] crate::height_grid::高さ格子ファイルの読み込みError),
     #[error("隣り合うチャンクの縁が一致しない: {0}")]
-    縁が一致しない(#[from] crate::edge_agreement::縁の一致エラー),
+    縁が一致しない(#[from] crate::edge_agreement::縁の一致の確認Error),
     #[error("貼り合わせた高さ場が条件を満たさない: {0}")]
     高さ場不正(#[from] 高さ場エラー),
     #[error("高さ場の実行時形式への格納に失敗した: {0}")]

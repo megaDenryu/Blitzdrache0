@@ -17,7 +17,7 @@ static 通し番号: AtomicU64 = AtomicU64::new(0);
 /// 注意: 書き出し先のファイル名へ通し番号を混ぜる。同じ試験材料を要求する試験が同じ試験バイナリの中で並行して走るため、
 /// 固定のファイル名にすると、片方が上書きしている最中にもう片方が読み、glTFの解析が途中のバイト列で失敗する。
 pub fn glbを書き出す(名前: &str) -> 絶対ファイルパス {
-    let バイト列 = glbバイト列を組み立てる(&document_json::文書jsonを作る(), &binary::二三角形のバイナリ());
+    let バイト列 = glbバイト列を組み立てる(&document_json::calc文書json(), &binary::二三角形のバイナリ());
     let 置き場 = crate::試験の置き場::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);
     let ファイル = crate::試験の置き場::直下のファイル(&置き場, &format!("{名前}_{番号}.glb"));
@@ -33,19 +33,19 @@ fn glbバイト列を組み立てる(文書json: &str, バイナリ: &[u8]) -> V
     let mut バイト列 = Vec::new();
     バイト列.extend_from_slice(b"glTF");
     バイト列.extend_from_slice(&2u32.to_le_bytes());
-    バイト列.extend_from_slice(&長さをu32へ変換する(28 + json部.len() + bin部.len()).to_le_bytes());
+    バイト列.extend_from_slice(&to_u32の長さ(28 + json部.len() + bin部.len()).to_le_bytes());
     チャンクを足す(&mut バイト列, JSONチャンク種別, &json部);
     チャンクを足す(&mut バイト列, BINチャンク種別, &bin部);
     バイト列
 }
 
 fn チャンクを足す(出力: &mut Vec<u8>, 種別: u32, 中身: &[u8]) {
-    出力.extend_from_slice(&長さをu32へ変換する(中身.len()).to_le_bytes());
+    出力.extend_from_slice(&to_u32の長さ(中身.len()).to_le_bytes());
     出力.extend_from_slice(&種別.to_le_bytes());
     出力.extend_from_slice(中身);
 }
 
-fn 長さをu32へ変換する(長さ: usize) -> u32 {
+fn to_u32の長さ(長さ: usize) -> u32 {
     match u32::try_from(長さ) {
         Ok(値) => 値,
         Err(誤り) => panic!("試験材料の長さがu32を超えた: {誤り}"),

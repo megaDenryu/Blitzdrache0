@@ -12,7 +12,7 @@ use serde::Deserialize;
 
 use super::manifest_file::エディターチャンクソースのファイル;
 use super::placement_identifier::配置識別子;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::runtime_compilation::植生定義ID;
 
 /// 同じ植生定義を持つ個体をまとめた群1つ分。
@@ -33,7 +33,7 @@ pub(crate) struct 散布の個体ソース {
 
 /// 配置識別子の重複を群をまたいで拒むのは、識別子から個体の向きと大きさを導くためである。
 /// 同じ識別子が2件あると、別の場所に立つ2本がまったく同じ姿になる。
-pub(super) fn check散布の群一覧(一覧: &[散布の群ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<(), アセットコンパイルエラー> {
+pub(super) fn check散布の群一覧(一覧: &[散布の群ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<(), アセットのコンパイルError> {
     let mut 出会った配置識別子 = HashSet::new();
     for 群 in 一覧 {
         for 個体 in &群.個体一覧 {

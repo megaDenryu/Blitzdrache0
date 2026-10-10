@@ -9,7 +9,7 @@ use blitz_math::変換;
 
 use blitz_engine::{ジョイント, スキンデータ, 静的TRS};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 use super::document::開いた文書;
 
@@ -21,7 +21,7 @@ pub(super) struct 関節解決 {
 }
 
 /// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
-pub(super) fn スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, アセットコンパイルエラー> {
+pub(super) fn スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, アセットのコンパイルError> {
     let Some(スキン) = メッシュを持つノードのスキン(文書, 対象メッシュ添字) else {
         return Ok(None);
     };

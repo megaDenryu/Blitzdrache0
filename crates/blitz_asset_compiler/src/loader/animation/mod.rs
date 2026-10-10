@@ -9,12 +9,12 @@ use blitz_math::秒;
 
 use blitz_engine::{アニメーションクリップ, ジョイントアニメーションチャンネル};
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 use super::document::開いた文書;
 use super::skin::関節解決;
 
-pub(super) fn アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, アセットコンパイルエラー> {
+pub(super) fn アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, アセットのコンパイルError> {
     文書
         .document
         .animations()

@@ -16,7 +16,7 @@ use super::scatter::散布の群ソース;
 use super::weight_source::地表材質の重みのソース;
 use super::エディターチャンクソース;
 use crate::building_grid_source::建物の格子ソース;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 #[derive(Debug, Deserialize)]
 pub(super) struct 形式版4のエディターチャンクソース {
@@ -28,7 +28,7 @@ pub(super) struct 形式版4のエディターチャンクソース {
 }
 
 impl 形式版4のエディターチャンクソース {
-    pub(super) fn into最新(self, ファイル: &エディターチャンクソースのファイル<'_>) -> Result<エディターチャンクソース, アセットコンパイルエラー> {
+    pub(super) fn into最新(self, ファイル: &エディターチャンクソースのファイル<'_>) -> Result<エディターチャンクソース, アセットのコンパイルError> {
         let 重みのパス = ファイル.直下の相対パスを解決する(&self.地表材質の重み格子)?;
         エディターチャンクソース::組み立てる(
             ファイル.直下の相対パスを解決する(&self.高さ格子)?,

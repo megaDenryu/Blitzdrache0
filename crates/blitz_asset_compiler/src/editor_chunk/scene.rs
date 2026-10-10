@@ -11,7 +11,7 @@ use blitz_engine::{シーンデータ, チャンク座標};
 
 use super::source::エディターチャンクソース;
 use crate::assembled_scene::組み立てたシーン;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::height_grid::高さ格子を読み込む;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
@@ -22,7 +22,7 @@ const 地面の描画対象番号: u64 = 0;
 impl ソースアセットのコンパイル係<'_> {
     pub(super) fn エディターチャンクのシーンを組み立てる(
         &self, ソース: &エディターチャンクソース, 所有チャンク: チャンク座標, マニフェストパス: PathBuf
-    ) -> Result<組み立てたシーン, アセットコンパイルエラー> {
+    ) -> Result<組み立てたシーン, アセットのコンパイルError> {
         let 格子 = 高さ格子を読み込む(ソース.高さ格子のファイル())?;
         // 重みの並びが高さ格子と1対1であることを焼く前に確かめる。食い違ったまま焼くと塗り分けが地形の上を引き伸ばされて載る。
         let 重み格子 = ソース.地表材質の重み格子を得る(格子.諸元().格子点数())?;

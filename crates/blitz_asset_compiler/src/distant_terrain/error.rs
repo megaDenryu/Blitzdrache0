@@ -3,9 +3,9 @@
 #[derive(Debug, thiserror::Error)]
 pub enum 遠景のコンパイルError {
     #[error("高さ格子ファイルを読めなかった: {0}")]
-    高さ格子ファイル(#[from] crate::height_grid::高さ格子ファイルの読み込みエラー),
+    高さ格子ファイル(#[from] crate::height_grid::高さ格子ファイルの読み込みError),
     #[error("高さ場の組み立てに失敗した: {0}")]
-    高さ場(#[from] crate::height_field::高さ場コンパイルエラー),
+    高さ場(#[from] crate::height_field::高さ場のコンパイルError),
     #[error("高さ場の参照に失敗した: {0}")]
     高さ場参照(#[from] blitz_engine::height_field::高さ場エラー),
     #[error("遠景の格子寸法が25メートル刻みと一致しない")]
@@ -21,5 +21,5 @@ pub enum 遠景のコンパイルError {
     #[error("沈めた遠景と詳細面の隙間が正でない点が{0}件ある")]
     正でない隙間(usize),
     #[error("遠景シーンの格納に失敗した: {0}")]
-    シーン(#[from] crate::error::アセットコンパイルエラー),
+    シーン(#[from] crate::error::アセットのコンパイルError),
 }

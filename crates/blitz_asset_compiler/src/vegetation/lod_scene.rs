@@ -9,21 +9,21 @@ use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 use super::{group_object, lod_placement};
 use crate::assembled_scene::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 /// この世界のチャンクは群1つだけを持つ。
 const 群の描画対象番号: u64 = 0;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub fn 植生詳細段シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットコンパイルエラー> {
+    pub fn 植生詳細段シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
         let 組み立て = self.植生詳細段のシーンを組み立てる(id, 所有チャンク)?;
         コンパイル済みシーン::組み立てたシーンから焼く(組み立て)
     }
 
-    fn 植生詳細段のシーンを組み立てる(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<組み立てたシーン, アセットコンパイルエラー> {
+    fn 植生詳細段のシーンを組み立てる(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<組み立てたシーン, アセットのコンパイルError> {
         let 原型ソース = self.原型ソースを読み込む(id)?;
-        let 群 = group_object::群の描画対象を作る(群の描画対象番号, 所有チャンク, 原型ソース.段一覧, 原型ソース.材質集合, lod_placement::配置列を作る()?)?;
+        let 群 = group_object::calc群の描画対象(群の描画対象番号, 所有チャンク, 原型ソース.段一覧, 原型ソース.材質集合, lod_placement::calc配置列()?)?;
         let シーン = シーンデータ::new(群.描画対象, Vec::new(), 原型ソース.参照ファイル一覧, None, Vec::new());
         Ok(組み立てたシーン::fromシーンと置いた個体の数(シーン, 群.置いた個体の数))
     }

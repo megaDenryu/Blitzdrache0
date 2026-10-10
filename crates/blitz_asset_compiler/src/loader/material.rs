@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_engine::texture_storage::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::texture_storage::{テクスチャ格納の方式, テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, 材質テクスチャ役割};
 
 use super::document::開いた文書;
@@ -17,7 +17,7 @@ use super::texture_decode;
 
 pub(super) fn マテリアルを取り出す(
     文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 格納の方式: テクスチャ格納の方式
-) -> Result<(金属粗さPBRデータ, Vec<PathBuf>), アセットコンパイルエラー> {
+) -> Result<(金属粗さPBRデータ, Vec<PathBuf>), アセットのコンパイルError> {
     let マテリアル = プリミティブ.material();
     let pbr = マテリアル.pbr_metallic_roughness();
     let mut 参照ファイル一覧 = Vec::new();
@@ -45,7 +45,7 @@ fn 情報から取り出す(
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
     役割: 材質テクスチャ役割,
-) -> Result<Option<格納済みテクスチャ>, アセットコンパイルエラー> {
+) -> Result<Option<格納済みテクスチャ>, アセットのコンパイルError> {
     let Some(情報) = 情報 else {
         return Ok(None);
     };
@@ -57,7 +57,7 @@ fn 法線情報から取り出す(
     情報: Option<gltf::material::NormalTexture<'_>>,
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
-) -> Result<Option<格納済みテクスチャ>, アセットコンパイルエラー> {
+) -> Result<Option<格納済みテクスチャ>, アセットのコンパイルError> {
     let Some(情報) = 情報 else {
         return Ok(None);
     };
@@ -70,7 +70,7 @@ fn 焼いて参照を足す(
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
     役割: 材質テクスチャ役割,
-) -> Result<格納済みテクスチャ, アセットコンパイルエラー> {
+) -> Result<格納済みテクスチャ, アセットのコンパイルError> {
     let (原寸, パス) = texture_decode::デコードする(文書, テクスチャ)?;
     if let Some(パス) = パス {
         参照ファイル一覧.push(パス);

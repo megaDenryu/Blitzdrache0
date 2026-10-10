@@ -7,7 +7,7 @@
 
 use blitz_collision::height_field::地表の傾き;
 
-use crate::error::散布コンパイルエラー;
+use crate::error::散布のコンパイルError;
 
 /// その種がどんな傾きの地面を好むか。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -25,7 +25,7 @@ pub enum 地表への据え方 {
 }
 
 impl 傾きの好み {
-    pub(super) fn check傾きの閾値(self) -> Result<(), 散布コンパイルエラー> {
+    pub(super) fn check傾きの閾値(self) -> Result<(), 散布のコンパイルError> {
         let 閾値 = match self {
             Self::緩い面を好む { 傾きの上限 } => 傾きの上限,
             Self::急な面を好む { 傾きの下限 } => 傾きの下限,
@@ -34,7 +34,7 @@ impl 傾きの好み {
         if 閾値.is_finite() && 閾値 >= 0.0 {
             return Ok(());
         }
-        Err(散布コンパイルエラー::傾きの閾値不正(閾値))
+        Err(散布のコンパイルError::傾きの閾値不正(閾値))
     }
 
     /// その傾きの面へ置いてよいか。比べるのは傾きの大きさの二乗どうしである。

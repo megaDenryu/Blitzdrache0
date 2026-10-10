@@ -13,7 +13,7 @@ use thiserror::Error;
 use crate::source_asset_paths::宣言したソース;
 
 #[derive(Debug, Error)]
-pub enum アセット配置エラー {
+pub enum アセットの配置Error {
     #[error("{ディレクトリ}を作れなかった: {事由}")]
     置き場のディレクトリを作れなかった { ディレクトリ: 絶対ディレクトリパス, 事由: String },
     #[error("{ディレクトリ}の中身を消せなかった: {事由}")]

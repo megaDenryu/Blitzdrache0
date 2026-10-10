@@ -12,26 +12,26 @@ use std::path::PathBuf;
 use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::{チャンク座標, 描画対象データ};
 
-use crate::assembly_parts::組み立てに使う部品一式;
-use crate::error::アセットコンパイルエラー;
+use crate::assembly_parts::部品と原型の対応List;
+use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
 
 /// 1つの散らす種が作った群の一覧。描画対象の数は部品の種類の数であり、散らした本数ではない。
-pub(crate) struct 部品ごとの群一覧 {
+pub(crate) struct 部品ごとの群List {
     描画対象一覧: Vec<描画対象データ>,
     置いた個体の数: 置いた個体の数,
     参照ファイル一覧: Vec<PathBuf>,
 }
 
-impl 部品ごとの群一覧 {
+impl 部品ごとの群List {
     pub(crate) fn 置いた個体の数(&self) -> 置いた個体の数 {
         self.置いた個体の数
     }
 
     /// 群の件数。同じシーンへ続けて群を載せる呼び出し側が、次に配る描画対象番号を決めるために読む。
-    pub(crate) fn 件数を数える(&self) -> Result<u64, アセットコンパイルエラー> {
+    pub(crate) fn 件数を数える(&self) -> Result<u64, アセットのコンパイルError> {
         u64::try_from(self.描画対象一覧.len()).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能.into())
     }
 
@@ -46,10 +46,10 @@ pub(crate) fn calc集約の群(
     コンパイル係: &ソースアセットのコンパイル係<'_>,
     所有チャンク: チャンク座標,
     先頭の描画対象番号: u64,
-    部品一式: &組み立てに使う部品一式,
+    部品一式: &部品と原型の対応List,
     集約: &部品ごとの配置の集約,
-) -> Result<部品ごとの群一覧, アセットコンパイルエラー> {
-    let mut 一覧 = 部品ごとの群一覧 {
+) -> Result<部品ごとの群List, アセットのコンパイルError> {
+    let mut 一覧 = 部品ごとの群List {
         描画対象一覧: Vec::with_capacity(集約.部品の種類数()),
         置いた個体の数: 置いた個体の数::零(),
         参照ファイル一覧: Vec::new(),
@@ -57,7 +57,7 @@ pub(crate) fn calc集約の群(
     let mut 描画対象番号 = 先頭の描画対象番号;
     for 項目 in 集約.項目一覧() {
         let 原型 = コンパイル係.部品の原型ソースを読み込む(部品一式.原型の安定idを引く(項目.識別子())?)?;
-        let 群 = group_object::群の描画対象を作る(描画対象番号, 所有チャンク, 原型.段一覧, 原型.材質集合, 項目.配置一覧().to_vec())?;
+        let 群 = group_object::calc群の描画対象(描画対象番号, 所有チャンク, 原型.段一覧, 原型.材質集合, 項目.配置一覧().to_vec())?;
         描画対象番号 += 1;
         一覧.置いた個体の数 = 一覧.置いた個体の数.足す(群.置いた個体の数)?;
         一覧.参照ファイル一覧.extend(原型.参照ファイル一覧);

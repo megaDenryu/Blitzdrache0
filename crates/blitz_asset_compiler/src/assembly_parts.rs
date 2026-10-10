@@ -13,9 +13,9 @@ use blitz_assembly::{部品ID, 部品カタログ};
 use blitz_engine::アセットID;
 use blitz_file::絶対ファイルパス;
 
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::loader::{部品のglTFのファイル, 部品カタログの読み込み係};
-use crate::part_row::部品で組んだ並びのコンパイルエラー;
+use crate::part_row::部品で組んだ並びのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 /// 部品1件の3つ組。
@@ -25,13 +25,13 @@ struct 部品と原型の対応 {
     ソースのファイル: 絶対ファイルパス,
 }
 
-pub(crate) struct 組み立てに使う部品一式 {
+pub(crate) struct 部品と原型の対応List {
     対応一覧: Vec<部品と原型の対応>,
 }
 
-impl 組み立てに使う部品一式 {
+impl 部品と原型の対応List {
     /// 宣言された安定IDの並びから、部品IDとソースの置き場を解決する。
-    pub(crate) fn 宣言から読み取る(コンパイル係: &ソースアセットのコンパイル係<'_>, 安定id一覧: &[アセットID]) -> Result<Self, アセットコンパイルエラー> {
+    pub(crate) fn 宣言から読み取る(コンパイル係: &ソースアセットのコンパイル係<'_>, 安定id一覧: &[アセットID]) -> Result<Self, アセットのコンパイルError> {
         let mut 対応一覧 = Vec::with_capacity(安定id一覧.len());
         for 安定id in 安定id一覧 {
             let ソースのファイル = コンパイル係.安定idが指すソースのファイルを参照する(安定id)?.clone();
@@ -46,9 +46,9 @@ impl 組み立てに使う部品一式 {
     }
 
     /// 全件を読んでカタログを組み上げる。対の相手が揃わない部品はここで型付きエラーになる。
-    pub(crate) fn カタログを組み上げる(&self) -> Result<部品カタログ, アセットコンパイルエラー> {
+    pub(crate) fn カタログを組み上げる(&self) -> Result<部品カタログ, アセットのコンパイルError> {
         let ファイル一覧: Vec<絶対ファイルパス> = self.対応一覧.iter().map(|対応| 対応.ソースのファイル.clone()).collect();
-        let カタログ = 部品カタログの読み込み係::fromファイルの並び(&ファイル一覧).組み上げる().map_err(部品で組んだ並びのコンパイルエラー::部品カタログを組めない)?;
+        let カタログ = 部品カタログの読み込み係::fromファイルの並び(&ファイル一覧).組み上げる().map_err(部品で組んだ並びのコンパイルError::部品カタログを組めない)?;
         Ok(カタログ)
     }
 
@@ -58,16 +58,16 @@ impl 組み立てに使う部品一式 {
     }
 
     /// 展開が据えた部品IDから、その部品の原型を焼くための安定IDを引く。
-    pub(crate) fn 原型の安定idを引く(&self, 識別子: &部品ID) -> Result<&アセットID, アセットコンパイルエラー> {
-        let 対応 = self.対応一覧.iter().find(|対応| &対応.部品の識別子 == 識別子).ok_or_else(|| 部品で組んだ並びのコンパイルエラー::据えた部品が宣言に無い {
+    pub(crate) fn 原型の安定idを引く(&self, 識別子: &部品ID) -> Result<&アセットID, アセットのコンパイルError> {
+        let 対応 = self.対応一覧.iter().find(|対応| &対応.部品の識別子 == 識別子).ok_or_else(|| 部品で組んだ並びのコンパイルError::据えた部品が宣言に無い {
             部品の識別子: 識別子.文字列().to_string()
         })?;
         Ok(&対応.原型の安定id)
     }
 }
 
-fn 読めなかった(ソースのファイル: &絶対ファイルパス, 誤り: crate::loader::部品の読み取りError) -> アセットコンパイルエラー {
-    部品で組んだ並びのコンパイルエラー::部品カタログを組めない(crate::loader::部品カタログの読み込みError::部品を読めない {
+fn 読めなかった(ソースのファイル: &絶対ファイルパス, 誤り: crate::loader::部品の読み取りError) -> アセットのコンパイルError {
+    部品で組んだ並びのコンパイルError::部品カタログを組めない(crate::loader::部品カタログの読み込みError::部品を読めない {
         パス: ソースのファイル.to_string(), 誤り
     })
     .into()

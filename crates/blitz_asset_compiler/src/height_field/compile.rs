@@ -10,7 +10,7 @@ use blitz_engine::height_field::高さ場を実行時形式へ格納する;
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::assemble::チャンクごとの高さ格子から高さ場を組み立てる;
-use super::error::高さ場コンパイルエラー;
+use super::error::高さ場のコンパイルError;
 use crate::asset_layout::チャンクの高さ格子ソース;
 
 pub struct コンパイル済み高さ場 {
@@ -19,7 +19,7 @@ pub struct コンパイル済み高さ場 {
     pub メタデータ: アセットメタデータ,
 }
 
-pub fn 高さ場アセットをコンパイルする(チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<コンパイル済み高さ場, 高さ場コンパイルエラー> {
+pub fn 高さ場アセットをコンパイルする(チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<コンパイル済み高さ場, 高さ場のコンパイルError> {
     let mut 格子一覧 = Vec::with_capacity(チャンクごとのソース一覧.len());
     let mut ソース依存一覧 = Vec::with_capacity(チャンクごとのソース一覧.len());
     for ソース in チャンクごとのソース一覧 {

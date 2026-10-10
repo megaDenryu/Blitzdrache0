@@ -11,8 +11,8 @@
 
 use blitz_assembly::{部品ID, 部品の境界箱};
 
-use super::error::静的物理形状のコンパイルエラー;
-use crate::assembly_parts::組み立てに使う部品一式;
+use super::error::静的物理形状のコンパイルError;
+use crate::assembly_parts::部品と原型の対応List;
 use crate::loader::部品のglTFのファイル;
 
 struct 部品と境界箱の対 {
@@ -21,16 +21,16 @@ struct 部品と境界箱の対 {
 }
 
 /// 部品のglTFのアクセサ宣言から読んだ境界箱を、部品の識別子で参照できる形で持つ表。
-pub(crate) struct 部品ごとの境界箱の表 {
+pub(crate) struct 部品ごとの境界箱List {
     一覧: Vec<部品と境界箱の対>,
 }
 
-impl 部品ごとの境界箱の表 {
+impl 部品ごとの境界箱List {
     /// 組み立てに使う部品一式が挙げる部品を1件ずつ開き、アクセサの宣言から境界箱を読む。
-    pub(crate) fn 部品一式から読む(部品一式: &組み立てに使う部品一式) -> Result<Self, 静的物理形状のコンパイルエラー> {
+    pub(crate) fn 部品一式から読む(部品一式: &部品と原型の対応List) -> Result<Self, 静的物理形状のコンパイルError> {
         let mut 一覧 = Vec::new();
         for (識別子, 置き場) in 部品一式.部品とソースの置き場を数え上げる() {
-            let 境界箱 = 部品のglTFのファイル::new(置き場).境界箱を読み取る().map_err(|原因| 静的物理形状のコンパイルエラー::部品の境界箱を読めない {
+            let 境界箱 = 部品のglTFのファイル::new(置き場).境界箱を読み取る().map_err(|原因| 静的物理形状のコンパイルError::部品の境界箱を読めない {
                 部品の識別子: 識別子.文字列().to_string(),
                 原因: 原因.to_string(),
             })?;
@@ -41,15 +41,15 @@ impl 部品ごとの境界箱の表 {
 
     /// 部品の実体を読まずに一件だけの表を作る。ソースの置き場を用意せずに組み手の計算だけを見る試験が使う。
     #[cfg(test)]
-    pub(crate) fn 一件だけの表を作る(識別子: 部品ID, 境界箱: 部品の境界箱) -> Self {
+    pub(crate) fn from識別子と境界箱(識別子: 部品ID, 境界箱: 部品の境界箱) -> Self {
         Self {
             一覧: vec![部品と境界箱の対 { 識別子, 境界箱 }],
         }
     }
 
     /// その部品の境界箱。表に無い部品は型付きエラーで拒む。
-    pub(crate) fn 識別子で参照する(&self, 識別子: &部品ID) -> Result<部品の境界箱, 静的物理形状のコンパイルエラー> {
-        self.一覧.iter().find(|対| &対.識別子 == 識別子).map(|対| 対.境界箱).ok_or_else(|| 静的物理形状のコンパイルエラー::据えた部品の境界箱が無い {
+    pub(crate) fn 識別子で参照する(&self, 識別子: &部品ID) -> Result<部品の境界箱, 静的物理形状のコンパイルError> {
+        self.一覧.iter().find(|対| &対.識別子 == 識別子).map(|対| 対.境界箱).ok_or_else(|| 静的物理形状のコンパイルError::据えた部品の境界箱が無い {
             部品の識別子: 識別子.文字列().to_string()
         })
     }

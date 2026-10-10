@@ -6,11 +6,11 @@ use blitz_engine::{アセットID, チャンク座標};
 
 use super::shadow_range_placement;
 use crate::compile::コンパイル済みシーン;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub fn 植生影視距離シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットコンパイルエラー> {
-        self.群と床のシーンをコンパイルする(id, 所有チャンク, shadow_range_placement::配置列を作る()?)
+    pub fn 植生影視距離シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
+        self.群と床のシーンをコンパイルする(id, 所有チャンク, shadow_range_placement::calc配置列()?)
     }
 }

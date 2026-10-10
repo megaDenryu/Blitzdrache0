@@ -12,7 +12,7 @@ use super::deterministic_value::{用途, 零以上一未満};
 use super::layout;
 use super::layout::水平配置;
 use super::orientation::calc天頂まわりの回転;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use blitz_terrain_bake::高さ格子;
 
 /// 個体の大きさの範囲。小物はすでに実測寸法で作られているため、倍率は個体差を作るぶんだけに留める。
@@ -53,12 +53,12 @@ impl 個数を決める並べ方 {
     }
 }
 
-pub(super) fn calc個数を決めて並べた配置列(格子: &高さ格子, 群の種: u64, 並べ方: 個数を決める並べ方) -> Result<Vec<個体配置>, アセットコンパイルエラー> {
+pub(super) fn calc個数を決めて並べた配置列(格子: &高さ格子, 群の種: u64, 並べ方: 個数を決める並べ方) -> Result<Vec<個体配置>, アセットのコンパイルError> {
     let 個体数 = 並べ方.個体数();
     if 個体数 == 0 || 個体数 > 個体数の上限 {
-        return Err(アセットコンパイルエラー::植生個体数不正(個体数));
+        return Err(アセットのコンパイルError::植生個体数不正(個体数));
     }
-    let 個体数u16 = u16::try_from(個体数).map_err(|_| アセットコンパイルエラー::植生個体数不正(個体数))?;
+    let 個体数u16 = u16::try_from(個体数).map_err(|_| アセットのコンパイルError::植生個体数不正(個体数))?;
     let mut 配置一覧 = Vec::with_capacity(個体数);
     for 添字 in 0..個体数u16 {
         let 水平 = calc水平位置(並べ方, 群の種, 添字, 個体数u16);

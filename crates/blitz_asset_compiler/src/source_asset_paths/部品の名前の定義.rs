@@ -12,7 +12,7 @@ pub struct 部品の名前(&'static str);
 
 impl 部品の名前 {
     /// 宣言の表が `const` のまま書けるように `const fn` にする。
-    pub const fn 生成する(名前: &'static str) -> Self {
+    pub const fn new(名前: &'static str) -> Self {
         Self(名前)
     }
 }

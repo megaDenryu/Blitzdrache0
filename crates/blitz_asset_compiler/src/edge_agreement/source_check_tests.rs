@@ -4,7 +4,7 @@
 
 use blitz_engine::{チャンク一辺, チャンク座標};
 
-use super::error::縁の一致エラー;
+use super::error::縁の一致の確認Error;
 use super::source_check::check目録と高さ格子の一辺が一致すること;
 use crate::asset_layout::チャンクの高さ格子;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
@@ -27,7 +27,7 @@ fn 目録と高さ格子の一辺が違えば座標つきで拒む() {
     let 結果 = check目録と高さ格子の一辺が一致すること(一辺, &[calc高さ格子(100.0)]);
     assert!(matches!(
         結果,
-        Err(縁の一致エラー::チャンク一辺不一致 {
+        Err(縁の一致の確認Error::チャンク一辺不一致 {
             目録: 256.0, 高さ格子: 100.0, x: 3, z: -2
         })
     ));

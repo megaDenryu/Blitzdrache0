@@ -25,7 +25,7 @@ use blitz_file::絶対ファイルパス;
 
 use self::manifest_file::エディターチャンクソースのファイル;
 use crate::building_grid_source::{建物の格子ソース, 格子由来の建物定義};
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::runtime_compilation::建物定義ID;
 use blitz_terrain_bake::地表材質の重み格子;
 pub(crate) use placement::建物配置ソース;
@@ -45,7 +45,7 @@ pub(crate) struct エディターチャンクソース {
 }
 
 impl エディターチャンクソース {
-    pub(crate) fn ファイルから読む(マニフェスト: &絶対ファイルパス) -> Result<Self, アセットコンパイルエラー> {
+    pub(crate) fn ファイルから読む(マニフェスト: &絶対ファイルパス) -> Result<Self, アセットのコンパイルError> {
         let ファイル = エディターチャンクソースのファイル::new(マニフェスト);
         let 本文 = ファイル.本文を読む()?;
         version_dispatch::版を判別して最新の形へ変換する(&ファイル, &本文)
@@ -59,7 +59,7 @@ impl エディターチャンクソース {
         建物の格子ソース一覧: Vec<建物の格子ソース>,
         散布の群一覧: Vec<散布の群ソース>,
         ファイル: &エディターチャンクソースのファイル<'_>,
-    ) -> Result<Self, アセットコンパイルエラー> {
+    ) -> Result<Self, アセットのコンパイルError> {
         placement::check建物配置一覧(&建物配置一覧, ファイル)?;
         scatter::check散布の群一覧(&散布の群一覧, ファイル)?;
         let 建物の格子一覧 = grid_resolution::格子のソース一覧を解く(&建物の格子ソース一覧, ファイル)?;
@@ -89,7 +89,7 @@ impl エディターチャンクソース {
     }
 
     /// 高さ格子の格子点と1対1に並ぶ重みの格子を得る。
-    pub(crate) fn 地表材質の重み格子を得る(&self, 高さ格子の格子点数: u32) -> Result<地表材質の重み格子, アセットコンパイルエラー> {
+    pub(crate) fn 地表材質の重み格子を得る(&self, 高さ格子の格子点数: u32) -> Result<地表材質の重み格子, アセットのコンパイルError> {
         self.地表材質の重み.重み格子を得る(高さ格子の格子点数)
     }
 }

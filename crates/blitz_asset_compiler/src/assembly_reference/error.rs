@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum 正解表の読み込みエラー {
+pub enum 正解表の読み込みError {
     #[error("正解表のファイルを読めない: {パス}: {誤り}")]
     ファイルを読めない { パス: String, 誤り: std::io::Error },
 

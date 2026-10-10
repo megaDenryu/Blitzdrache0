@@ -10,6 +10,6 @@ mod tile_directory;
 
 pub use bake_choice::地表層テクスチャ集の焼き方;
 pub use compile::{コンパイル済み地表層テクスチャ集, 地表層テクスチャ集アセットをコンパイルする};
-pub use error::地表層テクスチャ集コンパイルエラー;
+pub use error::地表層テクスチャ集のコンパイルError;
 pub use layer_assignment::地表材質の層割当;
 pub use tile_directory::地表層タイルの置き場;

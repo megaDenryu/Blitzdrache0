@@ -15,7 +15,7 @@ use blitz_assembly::{据えた部品の番号, 接合の指示};
 
 use super::frame_bay_face::ベイの面::{右面, 左面, 正面, 背面};
 use super::frame_bay_instruction::{calc壁をはめる指示, calc屋根を載せる指示, calc床を張る指示, calc骨格を上へ積む指示};
-use super::frame_bay_spelling::はめる壁の種類::{平壁, 扉枠付きの壁, 窓壁};
+use super::frame_bay_spelling::はめる壁Kind::{平壁, 扉枠付きの壁, 窓壁};
 use super::frame_wall_ornament_instruction::calc出窓を壁の外面へ差し込む指示;
 
 /// 正面へ扉枠付きの壁、背面と右面へ平壁、左面へ窓壁をはめる。**どの壁も親は根の骨格である。**

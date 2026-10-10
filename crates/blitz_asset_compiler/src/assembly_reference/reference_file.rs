@@ -10,7 +10,7 @@ use blitz_file::絶対ファイルパス;
 use serde_json::Value;
 
 use super::entry::{正解の姿勢, 正解表};
-use super::error::正解表の読み込みエラー;
+use super::error::正解表の読み込みError;
 use super::value_read::{三成分を読む, 四成分を読む, 文字列を読む};
 
 /// 正解表がどの組み立てのものかを言うキー。木の表がこの文字列を使う。
@@ -39,16 +39,16 @@ impl 組み立ての正解表のファイル {
         Self { ファイル: ファイル.clone() }
     }
 
-    pub fn 正解表を読み取る(&self) -> Result<正解表, 正解表の読み込みエラー> {
-        let 文字列 = self.ファイル.文字列として読む().map_err(|誤り| 正解表の読み込みエラー::ファイルを読めない { パス: self.ファイル.to_string(), 誤り })?;
-        let 本体: Value = serde_json::from_str(&文字列).map_err(|誤り| 正解表の読み込みエラー::正解表のJSONを解けない(誤り.to_string()))?;
+    pub fn 正解表を読み取る(&self) -> Result<正解表, 正解表の読み込みError> {
+        let 文字列 = self.ファイル.文字列として読む().map_err(|誤り| 正解表の読み込みError::ファイルを読めない { パス: self.ファイル.to_string(), 誤り })?;
+        let 本体: Value = serde_json::from_str(&文字列).map_err(|誤り| 正解表の読み込みError::正解表のJSONを解けない(誤り.to_string()))?;
         check座標系(&本体)?;
         let 組み立て = 組み立ての識別子を読む(&本体)?;
         let 姿勢の配列 = 本体
             .get(姿勢一覧のキー)
-            .ok_or(正解表の読み込みエラー::キーが無い { キー名: 姿勢一覧のキー })?
+            .ok_or(正解表の読み込みError::キーが無い { キー名: 姿勢一覧のキー })?
             .as_array()
-            .ok_or(正解表の読み込みエラー::値の形が違う { キー名: 姿勢一覧のキー })?;
+            .ok_or(正解表の読み込みError::値の形が違う { キー名: 姿勢一覧のキー })?;
         let mut 姿勢一覧 = Vec::with_capacity(姿勢の配列.len());
         for 項目 in 姿勢の配列 {
             姿勢一覧.push(姿勢1件を読む(項目)?);
@@ -57,15 +57,15 @@ impl 組み立ての正解表のファイル {
     }
 }
 
-fn check座標系(本体: &Value) -> Result<(), 正解表の読み込みエラー> {
+fn check座標系(本体: &Value) -> Result<(), 正解表の読み込みError> {
     let 文字列 = 文字列を読む(本体, 座標系のキー)?;
     if 文字列 == 受け取る座標系 {
         return Ok(());
     }
-    Err(正解表の読み込みエラー::座標系がglTFでない { 文字列: 文字列.to_string() })
+    Err(正解表の読み込みError::座標系がglTFでない { 文字列: 文字列.to_string() })
 }
 
-fn 姿勢1件を読む(項目: &Value) -> Result<正解の姿勢, 正解表の読み込みエラー> {
+fn 姿勢1件を読む(項目: &Value) -> Result<正解の姿勢, 正解表の読み込みError> {
     Ok(正解の姿勢 {
         部品の識別子: 文字列を読む(項目, 部品のキー)?.to_string(),
         平行移動: 三成分を読む(項目, 平行移動のキー)?,
@@ -76,7 +76,7 @@ fn 姿勢1件を読む(項目: &Value) -> Result<正解の姿勢, 正解表の�
 
 /// 組み立ての識別子を読む。現行の文字列が無ければ古い文字列を見る。**どちらも無いときは現行の文字列で報告する。**
 /// 古い文字列の名前を失敗の文面へ出すと、新しく書く表がどちらを使えばよいのか読み手に決められない。
-fn 組み立ての識別子を読む(本体: &Value) -> Result<String, 正解表の読み込みエラー> {
+fn 組み立ての識別子を読む(本体: &Value) -> Result<String, 正解表の読み込みError> {
     if 本体.get(組み立てのキー).is_none() && 本体.get(旧い建物のキー).is_some() {
         return Ok(文字列を読む(本体, 旧い建物のキー)?.to_string());
     }

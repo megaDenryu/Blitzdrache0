@@ -12,7 +12,7 @@ use serde::Deserialize;
 
 use super::manifest_file::エディターチャンクソースのファイル;
 use super::placement_identifier::配置識別子;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 use crate::runtime_compilation::建物定義ID;
 
 #[derive(Debug, Deserialize)]
@@ -25,7 +25,7 @@ pub(crate) struct 建物配置ソース {
     pub(crate) 向きラジアン: f32,
 }
 
-pub(super) fn check建物配置一覧(一覧: &[建物配置ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<(), アセットコンパイルエラー> {
+pub(super) fn check建物配置一覧(一覧: &[建物配置ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<(), アセットのコンパイルError> {
     let mut 出会った配置識別子 = HashSet::new();
     for 配置 in 一覧 {
         if !出会った配置識別子.insert(配置.配置識別子.文字列()) {

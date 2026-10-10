@@ -9,7 +9,7 @@ use thiserror::Error;
 use crate::loader::部品カタログの読み込みError;
 
 #[derive(Debug, Error)]
-pub enum 部品で組んだ並びのコンパイルエラー {
+pub enum 部品で組んだ並びのコンパイルError {
     #[error("部品で組んだ並びへ据える件数が1以上{上限}以下でない: {実値}")]
     件数が範囲外 { 実値: usize, 上限: u16 }, // 1件も組まない並びは群を持たず、絵にも計器にも何も出ない
 

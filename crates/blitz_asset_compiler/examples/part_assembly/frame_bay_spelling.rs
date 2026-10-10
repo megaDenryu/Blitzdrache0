@@ -19,13 +19,13 @@ const 出窓の文字列: &str = "Mod_Tavern_Oriel_F2";
 /// はめ口へ入れる壁の種類。壁3種の外枠は同じ位置と姿勢と寸法で宣言されているため、
 /// 接合には現れず、違うのはメッシュと材質スロットの数だけである。
 #[derive(Debug, Clone, Copy)]
-pub(super) enum はめる壁の種類 {
+pub(super) enum はめる壁Kind {
     平壁,
     窓壁,
     扉枠付きの壁,
 }
 
-impl はめる壁の種類 {
+impl はめる壁Kind {
     pub(super) fn 部品id(self) -> Result<部品ID, String> {
         calc部品id(match self {
             Self::平壁 => 平壁の文字列,

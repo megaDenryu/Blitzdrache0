@@ -10,7 +10,7 @@
 use std::collections::BTreeMap;
 
 use super::置いた個体の数;
-use crate::error::アセットコンパイルエラー;
+use crate::error::アセットのコンパイルError;
 
 /// 散らした種類1つの名前。原型を散らすなら原型の安定ID、部品で組む散布なら部品の安定IDである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -37,14 +37,14 @@ impl 種類ごとの置いた個体の数 {
         Self { 一覧: BTreeMap::new() }
     }
 
-    pub fn 一種類ぶんを積む(&mut self, 名前: 散らした種類の名前, 数: 置いた個体の数) -> Result<(), アセットコンパイルエラー> {
+    pub fn 一種類ぶんを積む(&mut self, 名前: 散らした種類の名前, 数: 置いた個体の数) -> Result<(), アセットのコンパイルError> {
         let 既存 = self.一覧.get(&名前).copied().unwrap_or_else(置いた個体の数::零);
         self.一覧.insert(名前, 既存.足す(数)?);
         Ok(())
     }
 
     /// 別の内訳を取り込む。チャンクごとの内訳を世界の内訳へ畳むときに使う。
-    pub fn 内訳を取り込む(&mut self, 他: &Self) -> Result<(), アセットコンパイルエラー> {
+    pub fn 内訳を取り込む(&mut self, 他: &Self) -> Result<(), アセットのコンパイルError> {
         for (名前, 数) in &他.一覧 {
             self.一種類ぶんを積む(名前.clone(), *数)?;
         }
