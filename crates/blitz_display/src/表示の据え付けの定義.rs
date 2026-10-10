@@ -59,31 +59,31 @@ pub struct 表示の据え付け {
 
 impl 表示の据え付け {
     /// ウィンドウを作り、描画束を1つも持たないレンダラーとeguiを据える。イベントループはこの生成のあいだだけ借りる。
-    pub fn 生成する(event_loop: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件) -> Result<Self, 表示の据え付けError> {
+    pub fn try_new(event_loop: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件) -> Result<Self, 表示の据え付けError> {
         let ウィンドウ = Arc::new(event_loop.create_window(属性)?);
         let レンダラー = 条件.レンダラーを生成する(Arc::clone(&ウィンドウ), ウィンドウの物理寸法(&ウィンドウ))?;
-        let ui = ui描画::UI描画の入力と変換::生成する(Arc::clone(&ウィンドウ));
+        let ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウィンドウ));
         Ok(Self { レンダラー, ui, ウィンドウ })
     }
 
     /// 描画・描画束の操作・差し替え・注入・読み戻し・計測に使うレンダラーの可変参照を貸す。
-    pub fn レンダラーを借りる(&mut self) -> &mut レンダラー {
+    pub fn レンダラーmut(&mut self) -> &mut レンダラー {
         &mut self.レンダラー
     }
 
     /// レンダラーの読み取り用の参照を貸す。
-    pub fn レンダラーを見る(&self) -> &レンダラー {
+    pub fn レンダラー(&self) -> &レンダラー {
         &self.レンダラー
     }
 
     /// 呼び出し側がウィンドウを読んだり操作したりするための参照を貸す。
-    pub fn ウィンドウを見る(&self) -> &Window {
+    pub fn ウィンドウ(&self) -> &Window {
         &self.ウィンドウ
     }
 
     /// 呼び出し側がテーマ・フォント・画像を設定するための、eguiの`Context`を貸す。
-    pub fn eguiの本体を見る(&self) -> &egui::Context {
-        self.ui.eguiの本体を見る()
+    pub fn eguiの本体(&self) -> &egui::Context {
+        self.ui.eguiの本体()
     }
 
     /// UIへイベントを渡し、UIが消費したかと、UIが求めた再描画を返す。
@@ -105,14 +105,14 @@ impl 表示の据え付け {
     pub fn ui描画データを作る<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 成果 = self.ui.画面を描いて変換する(画面)?;
         for 更新 in 成果.テクスチャの更新一覧を引き取る() {
-            if let Err(原因) = self.uiテクスチャの更新をレンダラーへ反映する(更新) {
-                return Err(画面の描画Error::生成する(成果.画面の応答を引き取る(), 原因.into()));
+            if let Err(原因) = self.apply_uiテクスチャの更新(更新) {
+                return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
             }
         }
-        Ok(成果.uiの描画成果にする())
+        Ok(成果.into_uiの描画成果())
     }
 
-    fn uiテクスチャの更新をレンダラーへ反映する(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーエラー> {
+    fn apply_uiテクスチャの更新(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーエラー> {
         match 更新 {
             ui描画::UIテクスチャの更新::登録(識別子, 素材, 補間) => self.レンダラー.uiテクスチャを登録する(識別子, 素材, 補間),
             ui描画::UIテクスチャの更新::部分の書き換え(識別子, 位置, 素材) => self.レンダラー.uiテクスチャの一部を書き換える(識別子, 位置, 素材),

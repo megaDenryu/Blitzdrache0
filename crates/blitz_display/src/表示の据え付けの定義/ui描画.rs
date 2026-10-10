@@ -54,24 +54,24 @@ pub(super) struct UI描画の入力と変換 {
 }
 
 impl UI描画の入力と変換 {
-    pub(super) fn 生成する(ウィンドウ: Arc<Window>) -> Self {
+    pub(super) fn new(ウィンドウ: Arc<Window>) -> Self {
         let コンテキスト = egui::Context::default();
         let 初期の点あたり画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウィンドウ);
         let winit統合 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウィンドウ.as_ref(), Some(初期の点あたり画素数), ウィンドウ.theme(), None);
         Self {
-            変換器: UI描画の変換器::生成する(コンテキスト),
+            変換器: UI描画の変換器::new(コンテキスト),
             winit統合,
             ウィンドウ,
         }
     }
 
-    pub(super) fn eguiの本体を見る(&self) -> &egui::Context {
+    pub(super) fn eguiの本体(&self) -> &egui::Context {
         self.winit統合.egui_ctx()
     }
 
     pub(super) fn uiへイベントを渡す(&mut self, event: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
         match 扱い {
-            UI入力の扱い::渡す => UIイベントの応答::eguiの応答から作る(self.winit統合.on_window_event(&self.ウィンドウ, event)),
+            UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.winit統合.on_window_event(&self.ウィンドウ, event)),
             UI入力の扱い::渡さない => UIイベントの応答::渡さなかった(),
         }
     }

@@ -40,7 +40,7 @@ fn 差分1件を反映する(ミラー: &mut テクスチャミラー, 差分: e
 
 #[test]
 fn 部分の差分は全体の登録へ畳まず部分の書き換えのまま渡す() {
-    let mut ミラー = テクスチャミラー::生成する();
+    let mut ミラー = テクスチャミラー::new();
     let 初回 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
     let 最近傍 = blitz_render::UIテクスチャの補間::生成する(blitz_render::画素の補間::最近傍, blitz_render::画素の補間::最近傍);
     assert!(matches!(初回.as_slice(), [UIテクスチャの更新::登録(_, _, 補間)] if *補間 == 最近傍), "初めての画像をeguiが指定した最近傍の補間で登録しなかった");
@@ -54,7 +54,7 @@ fn 部分の差分は全体の登録へ畳まず部分の書き換えのまま�
 
 #[test]
 fn 寸法の変わらない全体の差分は全体を覆う部分の書き換えにし寸法の変わる差分は登録し直す() {
-    let mut ミラー = テクスチャミラー::生成する();
+    let mut ミラー = テクスチャミラー::new();
     差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
     let 同じ寸法 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 5), egui::TextureOptions::NEAREST));
     let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 同じ寸法.as_slice() else {

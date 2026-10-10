@@ -12,7 +12,7 @@ pub(crate) struct 契約と材質変種ごとの画素段のSPIRV {
 }
 
 impl 契約と材質変種ごとの画素段のSPIRV {
-    pub(crate) fn シーン描画の静的値から生成する() -> Self {
+    pub(crate) fn fromシーン描画の静的値() -> Self {
         Self {
             定数近似の標準金属粗さpbr: &シーン描画::画素段SPIRV,
             定数近似の地表の層の重ね合わせ: &シーン描画::地表の層の画素段SPIRV,

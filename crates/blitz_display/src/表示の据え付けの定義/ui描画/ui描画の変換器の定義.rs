@@ -22,10 +22,10 @@ pub struct UI描画の変換器 {
 
 impl UI描画の変換器 {
     /// フォントとテーマを呼び出し側が設定したContextを受け取る。
-    pub fn 生成する(コンテキスト: egui::Context) -> Self {
+    pub fn new(コンテキスト: egui::Context) -> Self {
         Self {
             コンテキスト,
-            ミラー: テクスチャミラー::生成する(),
+            ミラー: テクスチャミラー::new(),
         }
     }
 
@@ -39,14 +39,14 @@ impl UI描画の変換器 {
         let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
         let テクスチャの更新一覧 = match self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta) {
             Ok(更新) => 更新,
-            Err(原因) => return Err(画面の描画Error::生成する(応答, 原因.into())),
+            Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
         };
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);
-        let 倍率 = 点あたり画素数::eguiの実行の倍率から作る(出力.pixels_per_point);
+        let 倍率 = 点あたり画素数::from_eguiの実行の倍率(出力.pixels_per_point);
         Ok(UI描画の変換の成果 {
             osへの出力: 出力.platform_output,
             テクスチャの更新一覧,
-            ui描画データ: 図形一覧の描画データへの変換::図形一覧をui描画データへ変換する(&図形一覧, 倍率),
+            ui描画データ: 図形一覧の描画データへの変換::to_ui描画データ(&図形一覧, 倍率),
             点あたり画素数: 倍率,
             再描画の要求,
             画面の応答: 応答,

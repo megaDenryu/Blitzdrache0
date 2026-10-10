@@ -13,17 +13,17 @@ impl UIへ描く画面 for 複数回描く画面 {
         if self.実行回数 == 1 {
             コンテキスト.request_discard("最後の応答を使う試験");
         }
-        画面の応答::生成する(vec![self.実行回数], 再描画の要求::要求なし)
+        画面の応答::new(vec![self.実行回数], 再描画の要求::要求なし)
     }
 }
 
 #[test]
 fn 複数回の実行の操作を連結せず最後の応答だけを返す() {
-    let mut 変換器 = UI描画の変換器::生成する(egui::Context::default());
+    let mut 変換器 = UI描画の変換器::new(egui::Context::default());
     let mut 画面 = 複数回描く画面 { 実行回数: 0 };
     let 成果 = 変換器.画面を描いて変換する(&mut 画面, egui::RawInput::default()).unwrap_or_else(|失敗| panic!("{失敗}"));
     assert_eq!(画面.実行回数, 2);
-    assert_eq!(成果.画面の応答を引き取る().操作を引き取る(), vec![2]);
+    assert_eq!(成果.into画面の応答().into操作(), vec![2]);
 }
 
 #[test]

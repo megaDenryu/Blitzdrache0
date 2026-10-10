@@ -4,12 +4,12 @@
 use super::テクスチャ識別子の変換;
 use super::{点あたり画素数, 論理座標の実数, 論理座標の矩形};
 
-pub(super) fn 図形一覧をui描画データへ変換する(一覧: &[egui::ClippedPrimitive], 倍率: 点あたり画素数) -> blitz_render::UI描画データ {
-    let メッシュ一覧 = 一覧.iter().filter_map(|項目| メッシュへ変換する(項目, 倍率)).collect();
+pub(super) fn to_ui描画データ(一覧: &[egui::ClippedPrimitive], 倍率: 点あたり画素数) -> blitz_render::UI描画データ {
+    let メッシュ一覧 = 一覧.iter().filter_map(|項目| toメッシュ(項目, 倍率)).collect();
     blitz_render::UI描画データ { メッシュ一覧 }
 }
 
-fn メッシュへ変換する(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数) -> Option<blitz_render::UIメッシュ> {
+fn toメッシュ(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数) -> Option<blitz_render::UIメッシュ> {
     let egui::epaint::Primitive::Mesh(mesh) = &項目.primitive else {
         return None;
     };
@@ -20,7 +20,7 @@ fn メッシュへ変換する(項目: &egui::ClippedPrimitive, 倍率: 点あ�
         .vertices
         .iter()
         .map(|頂点| blitz_render::UI頂点 {
-            位置px: [頂点の位置を物理画素へ写す(頂点.pos.x, 倍率), 頂点の位置を物理画素へ写す(頂点.pos.y, 倍率)],
+            位置px: [to頂点の物理画素の位置(頂点.pos.x, 倍率), to頂点の物理画素の位置(頂点.pos.y, 倍率)],
             uv: [頂点.uv.x, 頂点.uv.y],
             色rgba8: 頂点.color.to_array(),
         })
@@ -30,11 +30,11 @@ fn メッシュへ変換する(項目: &egui::ClippedPrimitive, 倍率: 点あ�
     Some(blitz_render::UIメッシュ {
         頂点一覧,
         インデックス一覧: mesh.indices.clone(),
-        テクスチャ識別子: テクスチャ識別子の変換::eguiのテクスチャidをuiテクスチャidへ変換する(mesh.texture_id),
+        テクスチャ識別子: テクスチャ識別子の変換::to_uiテクスチャid(mesh.texture_id),
         シザー矩形px: クリップ矩形.uiシザー矩形pxへ写す(倍率),
     })
 }
 
-fn 頂点の位置を物理画素へ写す(論理座標: f32, 倍率: 点あたり画素数) -> f32 {
-    倍率.論理座標を物理画素の実数へ写す(論理座標の実数::eguiの座標から作る(論理座標)).ui頂点の位置としてレンダラーへ渡す値()
+fn to頂点の物理画素の位置(論理座標: f32, 倍率: 点あたり画素数) -> f32 {
+    倍率.to物理画素の実数(論理座標の実数::from_eguiの座標(論理座標)).ui頂点の位置としてレンダラーへ渡す値()
 }

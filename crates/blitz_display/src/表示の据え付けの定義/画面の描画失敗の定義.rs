@@ -25,12 +25,12 @@ impl<操作> std::error::Error for 画面の描画Error<操作> {
 }
 
 impl<操作> 画面の描画Error<操作> {
-    pub(super) fn 生成する(応答: 画面の応答<操作>, 原因: 表示の据え付けError) -> Self {
+    pub(super) fn new(応答: 画面の応答<操作>, 原因: 表示の据え付けError) -> Self {
         Self { 応答, 原因 }
     }
 
     /// 描画が失敗しても操作を同じフレームで適用できるよう、応答と原因を渡す。
-    pub fn 応答と原因を引き取る(self) -> (画面の応答<操作>, 表示の据え付けError) {
+    pub fn into応答と原因(self) -> (画面の応答<操作>, 表示の据え付けError) {
         (self.応答, self.原因)
     }
 }

@@ -57,7 +57,7 @@ impl エディター {
     pub(crate) fn 次の描画を予約する(&self, イベントループ: &ActiveEventLoop, 今: Instant) {
         match self.動作の種類.描画の続け方().次の描画の時期を決める(&self.予定, 今) {
             次の描画の時期::直ちに => {
-                self.表示.ウィンドウを見る().request_redraw();
+                self.表示.ウィンドウ().request_redraw();
                 イベントループ.set_control_flow(ControlFlow::Wait);
             }
             次の描画の時期::時刻まで待つ(時刻) => イベントループ.set_control_flow(ControlFlow::WaitUntil(時刻)),

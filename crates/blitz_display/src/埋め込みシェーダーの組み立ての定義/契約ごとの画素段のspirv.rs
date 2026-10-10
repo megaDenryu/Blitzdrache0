@@ -10,7 +10,7 @@ pub(crate) struct 契約ごとの画素段のSPIRV {
 }
 
 impl 契約ごとの画素段のSPIRV {
-    pub(crate) fn 布の描画の静的値から生成する() -> Self {
+    pub(crate) fn from布の描画の静的値() -> Self {
         Self {
             定数近似の画素段: &布::描画画素段SPIRV,
             遠方環境の画素段: &布::遠方環境の描画画素段SPIRV,

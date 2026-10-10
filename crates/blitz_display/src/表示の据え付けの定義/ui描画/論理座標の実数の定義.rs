@@ -15,7 +15,7 @@ impl MValueObject for 論理座標の実数 {}
 
 impl 論理座標の実数 {
     /// eguiの頂点の位置や矩形の角が持つ、論理点で測った座標の1つの軸から作る。
-    pub(crate) fn eguiの座標から作る(値: f32) -> Self {
+    pub(crate) fn from_eguiの座標(値: f32) -> Self {
         Self { 値 }
     }
 
