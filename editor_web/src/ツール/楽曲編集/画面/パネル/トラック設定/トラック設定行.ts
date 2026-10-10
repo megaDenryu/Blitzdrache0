@@ -50,7 +50,7 @@ export class トラック設定行 extends LV2HtmlComponentBase implements I配�
         this._楽器選択.onSelectChange(() => this._楽器の選び直しを伝える())
         this._音量スライダー.配線する({
             on値変更: 動かしている間は何も伝えない,
-            on値が決まった: (新音量) => {
+            on値の確定: (新音量) => {
                 if (this._配線.配線済みか) this._配線.先.on音量変更(新音量)
             },
         })

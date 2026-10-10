@@ -14,12 +14,12 @@ export class 視点のポインタ操作係 {
         this._適用器 = new カメラ操作適用器(ビュー)
     }
 
-    public on押された(事象: MouseEvent): void {
-        this._押下.on押された(事象)
+    public onポインタ押下(事象: MouseEvent): void {
+        this._押下.onポインタ押下(事象)
     }
 
-    public on離された(事象: MouseEvent): void {
-        this._押下.on離された(事象)
+    public onポインタ解放(事象: MouseEvent): void {
+        this._押下.onポインタ解放(事象)
     }
 
     public get 左ボタン押下中(): boolean {

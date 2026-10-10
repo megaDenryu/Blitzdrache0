@@ -6,8 +6,8 @@ import { 建物名の枠, 表示名の入力, 識別子の添え } from './ス�
 // 入力の途中と入力の確定を別の口にする。途中はコマンドを積まず見えだけを追随させ、
 // 確定したときに取り消し1回ぶんのコマンドを積むためである(設計正本の判断13)。
 export interface I建物名の欄配線 {
-    readonly on表示名が入力された: (入力中の表示名: string) => void
-    readonly on表示名が決まった: (新しい表示名: string) => void
+    readonly on表示名の入力: (入力中の表示名: string) => void
+    readonly on表示名の確定: (新しい表示名: string) => void
 }
 
 // いま編集している建物の表示名を出し、その場で書き換える欄。
@@ -55,11 +55,11 @@ export class 建物名の欄 extends LV2HtmlComponentBase implements I配線可�
 
     // 打っている間。onInputは1文字ごとに来るため、ここでコマンドを積んではならない。
     private _on入力(): void {
-        if (this._配線.配線済みか) this._配線.先.on表示名が入力された(this._表示名入力.getValue())
+        if (this._配線.配線済みか) this._配線.先.on表示名の入力(this._表示名入力.getValue())
     }
 
     // 欄から離れたとき、または入力が確定したとき(changeはその両方で1回だけ来る)。
     private _on入力確定(): void {
-        if (this._配線.配線済みか) this._配線.先.on表示名が決まった(this._表示名入力.getValue())
+        if (this._配線.配線済みか) this._配線.先.on表示名の確定(this._表示名入力.getValue())
     }
 }

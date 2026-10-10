@@ -3,7 +3,7 @@ import type { 升目の側面 } from './升目の側面.ts'
 import { 升目Map } from './升目の表.ts'
 import type { 建物の名乗り } from './建物の名乗り.ts'
 import { 契約の値から名乗りを読む, 契約の格子を組み立てる } from './建物の格子の往復.ts'
-import { 升目を置けない理由を在り処から調べる, 面へ壁を入れられない理由を在り処から調べる, 面へ飾りを付けられない理由を宣言から調べる, type 升目の削除Error, type 升目の配置Error, type 面への壁の追加Error, type 面への飾りの追加Error } from './格子の成り立ちの判定.ts'
+import { check在り処の升目の配置, check在り処の面への壁の追加, check宣言の面への飾りの追加, type 升目の削除Error, type 升目の配置Error, type 面への壁の追加Error, type 面への飾りの追加Error } from './格子の成り立ちの判定.ts'
 
 // 建物1件の編集の状態。升目の表と建物の名乗りと根の升目を持つ。
 // 名乗りを口として貸し、升目の表を私有にするのは、名乗りの書き換えが単独で成り立つのに対して、
@@ -56,16 +56,16 @@ export class 建物の格子の編集モデル {
         if (this.升目があるか(座標)) this._根の升目 = 座標
     }
 
-    public 升目を置けない理由を調べる(座標: 升目の座標): 升目の配置Error | undefined {
-        return 升目を置けない理由を在り処から調べる(this, 座標)
+    public check升目の配置(座標: 升目の座標): 升目の配置Error | undefined {
+        return check在り処の升目の配置(this, 座標)
     }
 
     public 升目を置く(座標: 升目の座標): void {
         this._升目の表.升目を置く(座標)
     }
 
-    public 升目を消せない理由を調べる(座標: 升目の座標): 升目の削除Error | undefined {
-        return this._升目の表.升目を消せない理由を調べる(座標, this._根の升目)
+    public check升目の削除(座標: 升目の座標): 升目の削除Error | undefined {
+        return this._升目の表.check升目の削除(座標, this._根の升目)
     }
 
     // 根の升目を消したときは、残った升目のうち最も小さい座標を根にする。根が格子の外を指したままにしない。
@@ -74,16 +74,16 @@ export class 建物の格子の編集モデル {
         if (this._升目の表.升目を消す(座標, this._根の升目)) this._根の升目 = 新しい根
     }
 
-    public 面へ壁を入れられない理由を調べる(座標: 升目の座標, 側面: 升目の側面): 面への壁の追加Error | undefined {
-        return 面へ壁を入れられない理由を在り処から調べる(this, 座標, 側面)
+    public check面への壁の追加(座標: 升目の座標, 側面: 升目の側面): 面への壁の追加Error | undefined {
+        return check在り処の面への壁の追加(this, 座標, 側面)
     }
 
     public set側面の値(座標: 升目の座標, 側面: 升目の側面, 値: はめ口の値): void {
         this._升目の表.set側面の値(座標, 側面, 値)
     }
 
-    public 面へ飾りを付けられない理由を調べる(座標: 升目の座標, 側面: 升目の側面): 面への飾りの追加Error | undefined {
-        return 面へ飾りを付けられない理由を宣言から調べる(this.find宣言(座標), 側面)
+    public check面への飾りの追加(座標: 升目の座標, 側面: 升目の側面): 面への飾りの追加Error | undefined {
+        return check宣言の面への飾りの追加(this.find宣言(座標), 側面)
     }
 
     public set面の飾り(座標: 升目の座標, 側面: 升目の側面, 飾り: 壁の外面の飾り): void {

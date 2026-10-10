@@ -31,7 +31,7 @@ export class 楽曲編集ポインタ振り分け {
         private readonly _発音配線?: I楽曲発音配線,
     ) {}
 
-    public on押された(ボタン: number, 当たり: 升目の当たりの記録): boolean {
+    public onポインタ押下(ボタン: number, 当たり: 升目の当たりの記録): boolean {
         if (ボタン !== 0 && ボタン !== 2) return false
 
         if (ボタン === 0) {
@@ -47,7 +47,7 @@ export class 楽曲編集ポインタ振り分け {
         return true
     }
 
-    public on動かされた(当たり: 升目の当たりの記録): boolean {
+    public onポインタ移動(当たり: 升目の当たりの記録): boolean {
         if (this._ドラッグ中 === null) return false
         if (this._ドラッグ中.ボタン === 0 && !this.その音は許されるか(当たり)) return false
 
@@ -56,7 +56,7 @@ export class 楽曲編集ポインタ振り分け {
         return true
     }
 
-    public on離された(ボタン: number): void {
+    public onポインタ解放(ボタン: number): void {
         if (this._ドラッグ中 === null || this._ドラッグ中.ボタン !== ボタン) return
 
         const ドラッグ = this._ドラッグ中

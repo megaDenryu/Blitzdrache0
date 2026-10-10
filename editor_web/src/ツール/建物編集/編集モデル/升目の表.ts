@@ -2,7 +2,7 @@ import type { はめ口の値, 升目の宣言, 升目の屋根, 升目の座標
 import { 升目の座標を比べる, 升目の鍵を作る } from './升目の鍵.ts'
 import { with外面の飾り, with側面のはめ口, 全側面, type 升目の側面 } from './升目の側面.ts'
 import { 四面へ壁を入れた升目 } from './初期の建物の格子を作る.ts'
-import { 升目を置けない理由を在り処から調べる, 面へ壁を入れられない理由を在り処から調べる, type 升目の削除Error } from './格子の成り立ちの判定.ts'
+import { check在り処の升目の配置, check在り処の面への壁の追加, type 升目の削除Error } from './格子の成り立ちの判定.ts'
 import { 消した後の格子 } from './消した後の格子.ts'
 import { 屋根を外した宣言, 屋根を戻した宣言, 継がれる面の壁を外した宣言, 継がれる面へ壁を戻した宣言, 継ぐ面の壁を外した宣言, 真下の座標, 真上の座標, 隣の座標 } from './隣接の整合をとる.ts'
 
@@ -34,7 +34,7 @@ export class 升目Map {
 
     // 升目を1つ置き、隣と真下の升目との継ぎ目を整える。置けない座標では何もしない。
     public 升目を置く(座標: 升目の座標): void {
-        if (升目を置けない理由を在り処から調べる(this, 座標) !== undefined) return
+        if (check在り処の升目の配置(this, 座標) !== undefined) return
         this.宣言を1件預ける(継ぐ面の壁を外した宣言(四面へ壁を入れた升目(座標), (側面) => this.升目があるか(隣の座標(座標, 側面))))
         for (const 側面 of 全側面) {
             const 隣の宣言 = this.find宣言(隣の座標(座標, 側面))
@@ -49,14 +49,14 @@ export class 升目Map {
     }
 
     // 消すと浮く升目や根から到達できない升目が生じるなら拒む。連鎖して他の升目を消すことはしない。
-    public 升目を消せない理由を調べる(座標: 升目の座標, いまの根: 升目の座標): 升目の削除Error | undefined {
+    public check升目の削除(座標: 升目の座標, いまの根: 升目の座標): 升目の削除Error | undefined {
         if (!this.升目があるか(座標)) return undefined
         return this.消した後の格子を見通す(いまの根, 座標).成り立たない理由()
     }
 
     // 升目を1つ消し、隣の面の壁と真下の屋根を戻す。置いたときに外した継ぎ目を元へ戻す向きの整えである。
     public 升目を消す(座標: 升目の座標, いまの根: 升目の座標): boolean {
-        if (this.升目を消せない理由を調べる(座標, いまの根) !== undefined) return false
+        if (this.check升目の削除(座標, いまの根) !== undefined) return false
         if (!this._座標ごとの宣言.delete(升目の鍵を作る(座標))) return false
         for (const 側面 of 全側面) {
             const 隣の宣言 = this.find宣言(隣の座標(座標, 側面))
@@ -71,7 +71,7 @@ export class 升目Map {
     public set側面の値(座標: 升目の座標, 側面: 升目の側面, 値: はめ口の値): void {
         const 宣言 = this.find宣言(座標)
         if (宣言 === undefined) return
-        if (値.種類 === '壁を入れる' && 面へ壁を入れられない理由を在り処から調べる(this, 座標, 側面) !== undefined) return
+        if (値.種類 === '壁を入れる' && check在り処の面への壁の追加(this, 座標, 側面) !== undefined) return
         this.宣言を1件預ける(with側面のはめ口(宣言, 側面, 値))
     }
 

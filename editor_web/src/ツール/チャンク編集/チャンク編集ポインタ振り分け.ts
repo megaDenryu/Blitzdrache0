@@ -20,20 +20,20 @@ export class チャンク編集ポインタ振り分け {
     ) {}
 
     // 道路点をつかめたらtrueを返す。呼び出し元はそのとき筆致もカメラ操作も走らせない。
-    public on押された(ボタン: number, 当たり一覧: readonly 当たりの記録[]): boolean {
+    public onポインタ押下(ボタン: number, 当たり一覧: readonly 当たりの記録[]): boolean {
         if (this._状態.モード !== '道編集') return false
-        return this._道路点ドラッグ.on押された(ボタン, 当たり一覧)
+        return this._道路点ドラッグ.onポインタ押下(ボタン, 当たり一覧)
     }
 
-    public on動かされた(当たり一覧: readonly 当たりの記録[]): boolean {
-        return this._道路点ドラッグ.on動かされた(当たり一覧)
+    public onポインタ移動(当たり一覧: readonly 当たりの記録[]): boolean {
+        return this._道路点ドラッグ.onポインタ移動(当たり一覧)
     }
 
-    public on離された(ボタン: number): void {
-        this._道路点ドラッグ.on離された(ボタン)
+    public onポインタ解放(ボタン: number): void {
+        this._道路点ドラッグ.onポインタ解放(ボタン)
     }
 
-    public onクリックされた(事象: ポインタ事象の記録): void {
+    public onクリック(事象: ポインタ事象の記録): void {
         // 動かして離した直後のクリックは、動かした先での選択や挿入になるため読み飛ばす。
         if (this._道路点ドラッグ.ドラッグ直後のクリックか) {
             this._道路点ドラッグ.クリックの読み飛ばしを終える()

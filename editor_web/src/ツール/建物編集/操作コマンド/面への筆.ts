@@ -38,8 +38,8 @@ export function 面への筆が断る理由(
     座標: 升目の座標,
     側面: 升目の側面,
 ): 面への壁の追加Error | 面への飾りの追加Error | undefined {
-    if (飾りへの筆か(筆)) return モデル.面へ飾りを付けられない理由を調べる(座標, 側面)
-    return 筆 === '壁を外す' ? undefined : モデル.面へ壁を入れられない理由を調べる(座標, 側面)
+    if (飾りへの筆か(筆)) return モデル.check面への飾りの追加(座標, 側面)
+    return 筆 === '壁を外す' ? undefined : モデル.check面への壁の追加(座標, 側面)
 }
 
 export function apply面への筆(

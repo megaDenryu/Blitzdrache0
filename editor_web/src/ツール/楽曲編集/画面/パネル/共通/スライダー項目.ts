@@ -9,7 +9,7 @@ export interface Iスライダー配線 {
     readonly on値変更: (新値: number) => void
     // つまみから手を離して値が決まったときに1回だけ呼ばれる。
     // 取り消しの単位を人の操作へ揃えるため、コマンドを積む操作はこちらへ繋ぐ(設計正本の判断13)。
-    readonly on値が決まった?: (決まった値: number) => void
+    readonly on値の確定?: (決まった値: number) => void
 }
 
 // つまみを動かしている最中には何も伝えない、という意思をそのまま表す配線。
@@ -81,7 +81,7 @@ export class スライダー項目 extends LV2HtmlComponentBase implements I配�
 
     private _つまみから手を離したときに値を伝える(): void {
         if (!this._配線.配線済みか) return
-        const 決まった値を受ける側 = this._配線.先.on値が決まった
+        const 決まった値を受ける側 = this._配線.先.on値の確定
         if (決まった値を受ける側 === undefined) return
         決まった値を受ける側(つまみの文字列を数値として読む(this._入力欄.getValue()))
     }

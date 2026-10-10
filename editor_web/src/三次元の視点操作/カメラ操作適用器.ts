@@ -13,7 +13,7 @@ export interface カメラ操作対象ビュー {
         注視点を取得する(): 位置3次元様
     }
     readonly 注視点表示制御: {
-        on操作された(x: number, y: number, z: number): void
+        on注視点の操作(x: number, y: number, z: number): void
     }
 }
 
@@ -30,7 +30,7 @@ export class カメラ操作適用器 {
         else return false
 
         const 注視点 = this._ビュー.カメラ制御.注視点を取得する()
-        this._ビュー.注視点表示制御.on操作された(注視点.x, 注視点.y, 注視点.z)
+        this._ビュー.注視点表示制御.on注視点の操作(注視点.x, 注視点.y, 注視点.z)
         return true
     }
 }

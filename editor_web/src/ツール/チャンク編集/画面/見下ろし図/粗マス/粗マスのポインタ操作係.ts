@@ -31,18 +31,18 @@ export class 粗マスのポインタ操作係 {
         return this._通った番地一覧
     }
 
-    public on押された(位置: ワールドXZ, 原初事象: PointerEvent): void {
+    public onポインタ押下(位置: ワールドXZ, 原初事象: PointerEvent): void {
         this._押下中 = true
         this._押した画素 = { x: 原初事象.clientX, y: 原初事象.clientY }
         this._通る(位置)
     }
 
-    public on動かされた(位置: ワールドXZ, 押下中: boolean): void {
+    public onポインタ移動(位置: ワールドXZ, 押下中: boolean): void {
         if (!this._押下中 || !押下中) return
         this._通る(位置)
     }
 
-    public on離された(原初事象: PointerEvent): void {
+    public onポインタ解放(原初事象: PointerEvent): void {
         if (!this._押下中) return
         this._押下中 = false
         const 押した画素 = this._押した画素
