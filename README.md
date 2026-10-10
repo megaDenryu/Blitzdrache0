@@ -174,7 +174,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - デメリット: xtaskはこれまで外部クレートへ依存しない設計だったが、対話メニューという新しい要求により初めて外部依存を持つ。依存はxtaskだけに閉じ、blitz_app等のエンジン側は知らない
 - 採用理由: 生のWin32コンソールAPI直叩きはunsafe FFIを伴い、xtaskは`#![forbid(unsafe_code)]`相当の単純さを保ちたい。広く使われているクロスプラットフォーム端末制御ライブラリの中で、依存が薄く（ANSIエスケープシーケンスの組み立てが主体）、機能を必要な範囲（生モード・カーソル移動・画面消去・キー入力）だけ使える
 - 再構築判定: (b)寄り。Windows Console APIとUnix termios双方の癖（ANSIエスケープの解釈違い・キー入力イベントの粒度差）を吸収した経験的知識であり、第一原理から導出はできるが実機での再発見コストが高い
-- 差し替えコスト: 低。使うのは`xtask/src/command_ui/menu`配下の端末制御を持つ1つの型（`端末セッション`）だけに閉じており、他のxtaskコマンドはcrosstermを知らない
+- 差し替えコスト: 低。使うのは`xtask/src/コマンドui/menu`配下の端末制御を持つ1つの型（`端末セッション`）だけに閉じており、他のxtaskコマンドはcrosstermを知らない
 - 制約: `xtask`だけが依存する
 
 ### ctrlc — Ctrl+Cの捕捉（`cargo xtask editor`で採用）
@@ -194,7 +194,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - デメリット: 推移的依存が11パッケージ増える（`win32job`本体と`windows` 0.61系の10パッケージ。うち`windows-implement`と`windows-interface`は手続きマクロであり、コンパイル時間へ寄与する）。同じ役割の`process-wrap`も同じ`windows`系を引くうえに`tracing`・`nix`・`futures`まで引くため、依存の増加が最も小さい選択がこれである
 - 採用理由: 自作すると`CreateJobObjectW`・`SetInformationJobObject`・`AssignProcessToJobObject`へのunsafeなFFIを書くことになり、unsafeを`blitz_render`の実装内部だけに限る規約（CLAUDE.md「unsafe の規律」）を道具の側で破る。crosstermとctrlcを採用したときと同じ理由であり、同じ判断を引き継ぐ
 - 再構築判定: (a/c) OSのAPIの薄い包み。3つの呼び出しの直訳であり超える余地は無い
-- 差し替えコスト: 低。使うのは`xtask/src/editor/kill_with_parent.rs`の1つの型だけで、他のxtaskコマンドはwin32jobを知らない
+- 差し替えコスト: 低。使うのは`xtask/src/editor/親と道連れの強制終了.rs`の1つの型だけで、他のxtaskコマンドはwin32jobを知らない
 - 制約: `xtask`だけが、しかもWindows向けのビルドでだけ依存する（`[target.'cfg(windows)'.dependencies]`）
 
 ### serde + serde_json — 編集資源と生成カタログの直列化（ゲーム開発用エディター段1・第3段階で採用）

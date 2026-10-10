@@ -4,8 +4,8 @@
 //! 行の頭が `impl` でも実装の見出しでない行(rustfmt が次の行へ折った戻り値の型の `impl Iterator<…>,`)は、別の項目の見出しの途中の型の表記であり、違反にしない。
 
 use super::super::violation::違反;
-use super::impl_header::{implの見出しを集める, 実装の見出しを集めた結果};
-use super::syntax_checker::クレート構文検査;
+use super::実装の見出しdef::{implの見出しを集める, 実装の見出しを集めた結果};
+use super::クレート構文検査def::クレート構文検査;
 
 impl クレート構文検査 {
     /// `impl` で始まる実装の見出しを、どれも本体を開く `{` まで集められること。本体を開く `{` まで集めた見出しは必ず構文として読める(`impl_header.rs`)。

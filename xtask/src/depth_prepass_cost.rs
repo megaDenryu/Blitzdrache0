@@ -18,7 +18,8 @@ mod intervals;
 mod judgment;
 pub(crate) mod parse;
 mod plan;
-pub(crate) mod quantile_check;
+#[path = "depth_prepass_cost/分位点の確認.rs"]
+pub(crate) mod 分位点の確認;
 pub(crate) mod record;
 mod run;
 mod schedule;
@@ -31,7 +32,7 @@ use std::process::ExitCode;
 
 use error::深度プリパスの費用計測Error;
 
-use crate::release_build::計測の出力のパス;
+use crate::リリースビルド::計測の出力のパス;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -> ExitCode {
@@ -49,17 +50,17 @@ pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -
 
 fn try_計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 深度プリパスの費用計測Error> {
     let 指定 = plan::try_引数を読む(引数一覧)?;
-    if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
+    if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::地形世界を既定で生成する() {
         return Err(深度プリパスの費用計測Error::検証用アセットを生成できなかった);
     }
-    let 由来 = crate::release_build::try_計測用に構築する("depth-prepass-cost").map_err(深度プリパスの費用計測Error::計測用の構築が失敗した)?;
+    let 由来 = crate::リリースビルド::try_計測用に構築する("depth-prepass-cost").map_err(深度プリパスの費用計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().深度プリパスの費用の計測();
     出力先.このディレクトリ().try_ディレクトリを作る().map_err(|誤り| 深度プリパスの費用計測Error::出力先を作れなかった { 誤り })?;
-    let シェーダー入口 = crate::shader_copy::try_一時コピーを作る(出力ルート.置き場().深度プリパスの費用の計測のシェーダー().このディレクトリ()).map_err(深度プリパスの費用計測Error::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::シェーダーの複写::try_一時コピーを作る(出力ルート.置き場().深度プリパスの費用の計測のシェーダー().このディレクトリ()).map_err(深度プリパスの費用計測Error::シェーダーの一時コピーを作れなかった)?;
 
     let 標本一覧 = try_周回する(出力ルート, 出力先, &シェーダー入口, &指定)?;
     judgment::check値が有限であること(&標本一覧)?;
-    quantile_check::check報告の分位が生標本から再現されること(&標本一覧)?;
+    分位点の確認::check報告の分位が生標本から再現されること(&標本一覧)?;
     record::try_生値を書く(出力先.生値(), &標本一覧, &由来)?;
     record::try_窓の集約を書く(出力先.窓の集約(), &標本一覧, &由来)?;
     let 観測一覧 = equality::try_検収する(出力ルート, 出力先.このディレクトリ().clone(), &指定)?;

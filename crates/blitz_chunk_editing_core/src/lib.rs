@@ -7,7 +7,7 @@
 //! 筆の計算はブラウザ版(`editor_web/src/ツール/チャンク編集/編集モデル/筆跡適用.ts`・`高さ場.ts`)に合わせる。
 //!
 //! 注意: このクレートは blitz_engine に依存せず、チャンク座標を自分の型で持つ。blitz_engine は blitz_render に依存し、層5のコアは描画と画面を推移的にも知らないためである。
-//! 直接の依存の向きは `xtask/src/conform/dependency_whitelist/ledger.rs` の白リストが機械で強制する。
+//! 直接の依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」。
 
 #![forbid(unsafe_code)]

@@ -11,7 +11,7 @@
 
 use std::sync::Arc;
 
-use super::shutdown_registry::停止台帳;
+use super::停止台帳def::停止台帳;
 
 /// 割り込みの終了コード。128に割り込みの番号(2)を足す、Unixの慣習に合わせた値である。
 const 割り込みで終わったときの終了コード: i32 = 130;

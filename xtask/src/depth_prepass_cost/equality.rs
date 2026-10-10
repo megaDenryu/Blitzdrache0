@@ -8,12 +8,13 @@
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」)。
 
 mod compare;
-mod dump_run;
+#[path = "equality/書き出しの実行.rs"]
+mod 書き出しの実行;
 
 use crate::verify::検証の出力ルート;
 use blitz_file::絶対ディレクトリパス;
 
-use dump_run::ダンプの別;
+use 書き出しの実行::ダンプの別;
 
 use super::plan::実行の指定;
 use super::schedule::{三条件, 実行条件};
@@ -39,7 +40,7 @@ pub(super) fn try_検収する(出力ルート: &検証の出力ルート, 出�
     for 別 in [ダンプの別::最終深度, ダンプの別::圧縮前のHDR] {
         for 条件 in &三条件 {
             println!("[xtask] depth-prepass-cost撮影: {}の{}", 条件.名前, 別.呼び名());
-            dump_run::try_撮る(&実行環境, 条件, 別, try_実行名を組む(別, 条件)?, 指定.一日内秒.as_ref(), 撮影のフレーム数)?;
+            書き出しの実行::try_撮る(&実行環境, 条件, 別, try_実行名を組む(別, 条件)?, 指定.一日内秒.as_ref(), 撮影のフレーム数)?;
         }
         for (基準の添字, 基準) in 三条件.iter().enumerate() {
             for 相手 in &三条件[基準の添字 + 1..] {

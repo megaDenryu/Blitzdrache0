@@ -5,7 +5,7 @@
 //! 時間再構成は`--no-taa`で外す。段3b以前に採った値と並べて読むため、パスを1本足した条件へ計測窓を変えない。
 
 #[cfg(test)]
-mod tests;
+mod world_tests;
 
 use super::schedule::実行条件;
 use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 実行時アセットルート, 描画フレーム数, 描画検収の実行環境, 検収Error, 検収シーン名};

@@ -8,8 +8,8 @@ use std::fmt;
 
 use blitz_asset_compiler::内容ハッシュ;
 
-use super::出力の相対パスの定義::出力の相対パス;
-use super::報告の項目の定義::報告の項目;
+use super::出力の相対パスdef::出力の相対パス;
+use super::報告の項目def::報告の項目;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum 出力の食い違い {

@@ -6,44 +6,44 @@
 
 use super::error::規約検査Error;
 use super::report::検査の報告;
-use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::{
-    dependency_whitelist, depth_contract, doc_section, duplicate_file_literal, free_function_whole_type, lighting_query_declaration, reload_without_device_wait, removed_object_uniform, removed_slot_material_set, removed_view_pass_lighting,
-    sample_bodies_consistency, shader_binding, shader_constant, shader_form, shader_uniform_alias, single_lighting_slot_write, type_metrics_ledger, verify_output_place, wording_contract, workspace_dependency_features,
+    依存の白リスト, 深度の契約, 文書の節, ファイル名のリテラルの重複, 親の型を丸ごと受け取る自由関数, 照明問い合わせの宣言, デバイスを待たない再読み込み, 廃止した描画対象ごとのシェーダー定数, 廃止した材質スロットごとのセット, 廃止したビュー定数の照明,
+    見本の立体の整合, シェーダーの束縛, シェーダーの定数, シェーダーの形, シェーダー定数の別名, 照明スロットへの単一の書き込み, 型の分量の台帳, 検証の出力の置き場, 文言の契約, ワークスペースの依存の機能,
     エディターがリポジトリを読まないことの検査, パスの組み立ての検査, 射影関数の宣言の検査, 抽出器が受理する正規形の検査, 裁定待ちの語の短い版の古さの検査, 設計オントロジーの規約検査,
 };
 use crate::設計関係のモデル::try_設計関係グラフを抽出する;
 
 pub fn try_複数ファイルを横断する検査の違反一覧を集める(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
-    違反一覧.extend(dependency_whitelist::try_全クレートを検査する(読み手)?);
-    違反一覧.extend(workspace_dependency_features::try_全依存を検査する(読み手)?);
-    違反一覧.extend(depth_contract::try_全接点を検査する(読み手)?);
-    違反一覧.extend(doc_section::try_全文書を検査する(読み手)?);
-    違反一覧.extend(shader_constant::try_全定数を検査する(読み手)?);
-    違反一覧.extend(shader_binding::try_全束縛番号を検査する(読み手)?);
-    違反一覧.extend(shader_form::try_全シェーダーの原文の形を検査する(読み手)?);
-    違反一覧.extend(duplicate_file_literal::try_全ファイルを検査する(読み手)?);
-    違反一覧.extend(wording_contract::try_全文言を検査する(読み手)?);
-    違反一覧.extend(sample_bodies_consistency::try_全宣言を検査する(読み手)?);
-    違反一覧.extend(shader_uniform_alias::try_全シェーダーを検査する(読み手)?);
-    違反一覧.extend(lighting_query_declaration::try_全シェーダーを検査する(読み手)?);
-    違反一覧.extend(removed_object_uniform::try_全ファイルを検査する(読み手)?);
-    違反一覧.extend(removed_view_pass_lighting::try_全ファイルを検査する(読み手)?);
-    違反一覧.extend(removed_slot_material_set::try_全ファイルを検査する(読み手)?);
-    違反一覧.extend(reload_without_device_wait::try_シーン差し替えのgpu全作業完了待ちを検査する(読み手)?);
-    違反一覧.extend(single_lighting_slot_write::try_照明問い合わせスロットへの書き込み元を検査する(読み手)?);
-    違反一覧.extend(verify_output_place::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(依存の白リスト::try_全クレートを検査する(読み手)?);
+    違反一覧.extend(ワークスペースの依存の機能::try_全依存を検査する(読み手)?);
+    違反一覧.extend(深度の契約::try_全接点を検査する(読み手)?);
+    違反一覧.extend(文書の節::try_全文書を検査する(読み手)?);
+    違反一覧.extend(シェーダーの定数::try_全定数を検査する(読み手)?);
+    違反一覧.extend(シェーダーの束縛::try_全束縛番号を検査する(読み手)?);
+    違反一覧.extend(シェーダーの形::try_全シェーダーの原文の形を検査する(読み手)?);
+    違反一覧.extend(ファイル名のリテラルの重複::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(文言の契約::try_全文言を検査する(読み手)?);
+    違反一覧.extend(見本の立体の整合::try_全宣言を検査する(読み手)?);
+    違反一覧.extend(シェーダー定数の別名::try_全シェーダーを検査する(読み手)?);
+    違反一覧.extend(照明問い合わせの宣言::try_全シェーダーを検査する(読み手)?);
+    違反一覧.extend(廃止した描画対象ごとのシェーダー定数::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(廃止したビュー定数の照明::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(廃止した材質スロットごとのセット::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(デバイスを待たない再読み込み::try_シーン差し替えのgpu全作業完了待ちを検査する(読み手)?);
+    違反一覧.extend(照明スロットへの単一の書き込み::try_照明問い合わせスロットへの書き込み元を検査する(読み手)?);
+    違反一覧.extend(検証の出力の置き場::try_全ファイルを検査する(読み手)?);
     違反一覧.extend(パスの組み立ての検査::台帳の消えたファイルを検査する(読み手));
     違反一覧.extend(裁定待ちの語の短い版の古さの検査::try_短い版が元の一覧と一致するかを検査する(読み手)?);
     let 抽出したもの = try_設計関係グラフを抽出する(読み手.リポジトリ())?;
     違反一覧.extend(抽出器が受理する正規形の検査::抽出したものを検査する(&抽出したもの));
     違反一覧.extend(射影関数の宣言の検査::抽出したものを検査する(&抽出したもの));
     Ok(検査の報告::new(違反一覧, Vec::new())
-        .合わせる(dependency_whitelist::共有の層の包含を検査する())
+        .合わせる(依存の白リスト::共有の層の包含を検査する())
         .合わせる(super::エディターのコアの描画依存の検査::try_コアの依存を検査する(読み手)?)
         .合わせる(エディターがリポジトリを読まないことの検査::try_エディターのソースを検査する(読み手)?)
-        .合わせる(type_metrics_ledger::try_全型の分量を台帳と照合する(読み手)?)
-        .合わせる(free_function_whole_type::try_全ファイルの自由関数を検査する(読み手)?)
+        .合わせる(型の分量の台帳::try_全型の分量を台帳と照合する(読み手)?)
+        .合わせる(親の型を丸ごと受け取る自由関数::try_全ファイルの自由関数を検査する(読み手)?)
         .合わせる(設計オントロジーの規約検査::try_全ファイルを検査する(読み手)?))
 }

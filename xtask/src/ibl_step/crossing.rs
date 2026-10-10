@@ -8,7 +8,8 @@
 //! 成功として終わってしまうためである。見出しが言う総数との一致と、番号が0からの連番であることも合わせて見る。
 
 #[cfg(test)]
-mod parse_tests;
+#[path = "crossing/解析tests.rs"]
+mod 解析tests;
 
 mod parse;
 

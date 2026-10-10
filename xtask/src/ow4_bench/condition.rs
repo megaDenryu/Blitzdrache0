@@ -4,7 +4,8 @@
 //! 指定なしの実行が過去の値と比べられる必要があるためである(参照: `_doc/計測/OW4_2026-07-29.md`)。
 
 #[cfg(test)]
-mod argument_tests;
+#[path = "condition/引数tests.rs"]
+mod 引数tests;
 
 use super::error::物量計測Error;
 
@@ -26,7 +27,7 @@ pub(super) enum 描画条件 {
 pub(super) struct 計測条件 {
     pub(super) 描画: 描画条件,
     pub(super) 一日内時刻の秒: Option<u32>,                         // `--time-of-day <秒>`へ渡す。`None`なら世界の空の宣言の既定時刻のまま
-    pub(super) シャドウ: super::shadow_condition::シャドウ計測指定, // 律速切り分けで振る軸。指定が無ければ起動指定の語を1つも足さない
+    pub(super) シャドウ: super::影の条件::シャドウ計測指定, // 律速切り分けで振る軸。指定が無ければ起動指定の語を1つも足さない
 }
 
 pub(super) struct 引数の読み {
@@ -38,7 +39,7 @@ pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<引数の�
     let mut 物量点一覧 = Vec::new();
     let mut 描画 = 描画条件::素の描画;
     let mut 一日内時刻の秒 = None;
-    let mut シャドウ = super::shadow_condition::シャドウ計測指定::default();
+    let mut シャドウ = super::影の条件::シャドウ計測指定::default();
     let mut 残り = 引数一覧.iter();
     while let Some(語) = 残り.next() {
         if シャドウ.try_語を読む(語.as_str(), &mut 残り)? {

@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 
-use super::syntax_checker::クレート構文検査;
+use super::クレート構文検査def::クレート構文検査;
 use super::構造体のフィールドの読み取り::構造体のフィールドの読み手;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 

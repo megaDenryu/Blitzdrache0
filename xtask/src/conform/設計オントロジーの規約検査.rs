@@ -23,126 +23,126 @@
 //! このファイルが100行を超えるのは、Rustが子のモジュールの宣言を親のファイルへ集めることを要求し、日本語のモジュール名は宣言ごとに `#[path]` の1行を要するためである。
 //! 並びは子のモジュールの宣言的な一覧であり、中間のモジュールへ分けると一覧性が壊れ、長さだけを理由にした分割になる。
 
-#[path = "設計オントロジーの規約検査/declaration_brackets.rs"]
-pub(crate) mod declaration_brackets;
+#[path = "設計オントロジーの規約検査/宣言の括弧.rs"]
+pub(crate) mod 宣言の括弧;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/exclusive_classification_tests.rs"]
-mod exclusive_classification_tests;
+#[path = "設計オントロジーの規約検査/排他の分類tests.rs"]
+mod 排他の分類tests;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/existence_marker_form_tests.rs"]
-mod existence_marker_form_tests;
-#[path = "設計オントロジーの規約検査/identifier_boundary.rs"]
-pub(crate) mod identifier_boundary;
-#[path = "設計オントロジーの規約検査/impl_header.rs"]
-pub(crate) mod impl_header;
+#[path = "設計オントロジーの規約検査/存在のマーカーの形tests.rs"]
+mod 存在のマーカーの形tests;
+#[path = "設計オントロジーの規約検査/識別子の境界.rs"]
+pub(crate) mod 識別子の境界;
+#[path = "設計オントロジーの規約検査/実装の見出しdef.rs"]
+pub(crate) mod 実装の見出しdef;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/japanese_module_hierarchy_tests.rs"]
-mod japanese_module_hierarchy_tests;
-#[path = "設計オントロジーの規約検査/line_matching.rs"]
-pub(crate) mod line_matching;
-#[path = "設計オントロジーの規約検査/macro_metavariable.rs"]
-mod macro_metavariable;
-#[path = "設計オントロジーの規約検査/marker_canonical_file.rs"]
-pub(crate) mod marker_canonical_file;
+#[path = "設計オントロジーの規約検査/日本語のモジュールの階層tests.rs"]
+mod 日本語のモジュールの階層tests;
+#[path = "設計オントロジーの規約検査/行の照合.rs"]
+pub(crate) mod 行の照合;
+#[path = "設計オントロジーの規約検査/マクロのメタ変数.rs"]
+mod マクロのメタ変数;
+#[path = "設計オントロジーの規約検査/マーカーの正本のファイル.rs"]
+pub(crate) mod マーカーの正本のファイル;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/marker_canonical_form_tests.rs"]
-mod marker_canonical_form_tests;
-#[path = "設計オントロジーの規約検査/marker_form_assertion.rs"]
-mod marker_form_assertion;
+#[path = "設計オントロジーの規約検査/マーカーの正規形tests.rs"]
+mod マーカーの正規形tests;
+#[path = "設計オントロジーの規約検査/マーカーの形の表明.rs"]
+mod マーカーの形の表明;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/marker_form_tests.rs"]
-mod marker_form_tests;
-#[path = "設計オントロジーの規約検査/marker_impl_placement.rs"]
-mod marker_impl_placement;
+#[path = "設計オントロジーの規約検査/マーカーの形tests.rs"]
+mod マーカーの形tests;
+#[path = "設計オントロジーの規約検査/マーカーの実装の配置.rs"]
+mod マーカーの実装の配置;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/marker_impl_placement_tests.rs"]
-mod marker_impl_placement_tests;
-#[path = "設計オントロジーの規約検査/module_declaration.rs"]
-pub(crate) mod module_declaration;
-#[path = "設計オントロジーの規約検査/module_declaration_extract.rs"]
-pub(crate) mod module_declaration_extract;
+#[path = "設計オントロジーの規約検査/マーカーの実装の配置tests.rs"]
+mod マーカーの実装の配置tests;
+#[path = "設計オントロジーの規約検査/モジュール宣言def.rs"]
+pub(crate) mod モジュール宣言def;
+#[path = "設計オントロジーの規約検査/モジュール宣言の抽出def.rs"]
+pub(crate) mod モジュール宣言の抽出def;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/module_declaration_tests.rs"]
-mod module_declaration_tests;
-#[path = "設計オントロジーの規約検査/module_path.rs"]
-pub(crate) mod module_path;
+#[path = "設計オントロジーの規約検査/モジュール宣言tests.rs"]
+mod モジュール宣言tests;
+#[path = "設計オントロジーの規約検査/モジュールパスdef.rs"]
+pub(crate) mod モジュールパスdef;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/module_path_tests.rs"]
-mod module_path_tests;
-#[path = "設計オントロジーの規約検査/module_structure_assertion.rs"]
-mod module_structure_assertion;
+#[path = "設計オントロジーの規約検査/モジュールパスtests.rs"]
+mod モジュールパスtests;
+#[path = "設計オントロジーの規約検査/モジュール構造の表明.rs"]
+mod モジュール構造の表明;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/module_structure_assertion_tests.rs"]
-mod module_structure_assertion_tests;
-#[path = "設計オントロジーの規約検査/parameter_assertion.rs"]
-mod parameter_assertion;
+#[path = "設計オントロジーの規約検査/モジュール構造の表明tests.rs"]
+mod モジュール構造の表明tests;
+#[path = "設計オントロジーの規約検査/パラメータの表明.rs"]
+mod パラメータの表明;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/parameter_assertion_tests.rs"]
-mod parameter_assertion_tests;
-#[path = "設計オントロジーの規約検査/pure_data_definition_law.rs"]
-mod pure_data_definition_law;
+#[path = "設計オントロジーの規約検査/パラメータの表明tests.rs"]
+mod パラメータの表明tests;
+#[path = "設計オントロジーの規約検査/純粋データの定義の法則.rs"]
+mod 純粋データの定義の法則;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/result_marker_form_tests.rs"]
-mod result_marker_form_tests;
-#[path = "設計オントロジーの規約検査/scan_entry.rs"]
-mod scan_entry;
-#[path = "設計オントロジーの規約検査/statement_span.rs"]
-pub(crate) mod statement_span;
-#[path = "設計オントロジーの規約検査/syntax_assertion.rs"]
-mod syntax_assertion;
-#[path = "設計オントロジーの規約検査/syntax_checker.rs"]
-pub(crate) mod syntax_checker;
-#[path = "設計オントロジーの規約検査/syntax_patterns.rs"]
-pub(crate) mod syntax_patterns;
+#[path = "設計オントロジーの規約検査/結果のマーカーの形tests.rs"]
+mod 結果のマーカーの形tests;
+#[path = "設計オントロジーの規約検査/走査の入口.rs"]
+mod 走査の入口;
+#[path = "設計オントロジーの規約検査/文の範囲.rs"]
+pub(crate) mod 文の範囲;
+#[path = "設計オントロジーの規約検査/構文の表明.rs"]
+mod 構文の表明;
+#[path = "設計オントロジーの規約検査/クレート構文検査def.rs"]
+pub(crate) mod クレート構文検査def;
+#[path = "設計オントロジーの規約検査/構文パターン.rs"]
+pub(crate) mod 構文パターン;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/tests.rs"]
-mod tests;
-#[path = "設計オントロジーの規約検査/trait_implementation.rs"]
-pub(crate) mod trait_implementation;
-#[path = "設計オントロジーの規約検査/type_definition.rs"]
-pub(crate) mod type_definition;
+#[path = "設計オントロジーの規約検査/設計オントロジーの規約検査tests.rs"]
+mod 設計オントロジーの規約検査tests;
+#[path = "設計オントロジーの規約検査/設計解釈マーカーの実装def.rs"]
+pub(crate) mod 設計解釈マーカーの実装def;
+#[path = "設計オントロジーの規約検査/型の定義の探索.rs"]
+pub(crate) mod 型の定義の探索;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/type_identity_tests.rs"]
-mod type_identity_tests;
-#[path = "設計オントロジーの規約検査/use_group_expansion.rs"]
-mod use_group_expansion;
-#[path = "設計オントロジーの規約検査/use_resolution.rs"]
-mod use_resolution;
+#[path = "設計オントロジーの規約検査/型の同一性tests.rs"]
+mod 型の同一性tests;
+#[path = "設計オントロジーの規約検査/useの群の展開.rs"]
+mod useの群の展開;
+#[path = "設計オントロジーの規約検査/use行の読み取り.rs"]
+mod use行の読み取り;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/use_resolution_tests.rs"]
-mod use_resolution_tests;
+#[path = "設計オントロジーの規約検査/use行の読み取りtests.rs"]
+mod use行の読み取りtests;
 #[path = "設計オントロジーの規約検査/コマンドだけを並べた引数オブジェクトの検査.rs"]
 mod コマンドだけを並べた引数オブジェクトの検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/コマンドだけを並べた引数オブジェクトの検査の試験.rs"]
-mod コマンドだけを並べた引数オブジェクトの検査の試験;
+#[path = "設計オントロジーの規約検査/コマンドだけを並べた引数オブジェクトの検査tests.rs"]
+mod コマンドだけを並べた引数オブジェクトの検査tests;
 #[path = "設計オントロジーの規約検査/フィールドの行.rs"]
 mod フィールドの行;
 #[path = "設計オントロジーの規約検査/共有の指し先の別名の検査.rs"]
 mod 共有の指し先の別名の検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/共有の指し先の別名の検査の試験.rs"]
-mod 共有の指し先の別名の検査の試験;
+#[path = "設計オントロジーの規約検査/共有の指し先の別名の検査tests.rs"]
+mod 共有の指し先の別名の検査tests;
 #[path = "設計オントロジーの規約検査/共有の指し先の検査.rs"]
 mod 共有の指し先の検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/共有の指し先の検査の試験.rs"]
-mod 共有の指し先の検査の試験;
+#[path = "設計オントロジーの規約検査/共有の指し先の検査tests.rs"]
+mod 共有の指し先の検査tests;
 #[path = "設計オントロジーの規約検査/共有の指し先の表記.rs"]
 mod 共有の指し先の表記;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/共有の指し先の表記の試験.rs"]
-mod 共有の指し先の表記の試験;
+#[path = "設計オントロジーの規約検査/共有の指し先の表記tests.rs"]
+mod 共有の指し先の表記tests;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/再公開と相対の取り込みの試験.rs"]
-mod 再公開と相対の取り込みの試験;
+#[path = "設計オントロジーの規約検査/再公開と相対の取り込みtests.rs"]
+mod 再公開と相対の取り込みtests;
 #[path = "設計オントロジーの規約検査/分類の排他と網羅の検査.rs"]
 mod 分類の排他と網羅の検査;
 #[path = "設計オントロジーの規約検査/命令の組の検査.rs"]
 mod 命令の組の検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/命令の組の検査の試験.rs"]
-mod 命令の組の検査の試験;
+#[path = "設計オントロジーの規約検査/命令の組の検査tests.rs"]
+mod 命令の組の検査tests;
 #[path = "設計オントロジーの規約検査/実装の見出しの読み方.rs"]
 pub(crate) mod 実装の見出しの読み方;
 #[path = "設計オントロジーの規約検査/属性と可視性の前置き.rs"]
@@ -152,17 +152,17 @@ mod 構造体のフィールドの読み取り;
 #[path = "設計オントロジーの規約検査/標準の外の共有の指し先の名前の検査.rs"]
 mod 標準の外の共有の指し先の名前の検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/標準の外の共有の指し先の名前の検査の試験.rs"]
-mod 標準の外の共有の指し先の名前の検査の試験;
+#[path = "設計オントロジーの規約検査/標準の外の共有の指し先の名前の検査tests.rs"]
+mod 標準の外の共有の指し先の名前の検査tests;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/生成物の中の実装の置き場の試験.rs"]
-mod 生成物の中の実装の置き場の試験;
+#[path = "設計オントロジーの規約検査/生成物の中の実装の置き場tests.rs"]
+mod 生成物の中の実装の置き場tests;
 #[path = "設計オントロジーの規約検査/設計解釈マーカーの一覧.rs"]
 pub(crate) mod 設計解釈マーカーの一覧;
 #[path = "設計オントロジーの規約検査/読めない実装の見出しの検査.rs"]
 mod 読めない実装の見出しの検査;
 #[cfg(test)]
-#[path = "設計オントロジーの規約検査/読めない実装の見出しの検査の試験.rs"]
-mod 読めない実装の見出しの検査の試験;
+#[path = "設計オントロジーの規約検査/読めない実装の見出しの検査tests.rs"]
+mod 読めない実装の見出しの検査tests;
 
-pub use scan_entry::try_全ファイルを検査する;
+pub use 走査の入口::try_全ファイルを検査する;

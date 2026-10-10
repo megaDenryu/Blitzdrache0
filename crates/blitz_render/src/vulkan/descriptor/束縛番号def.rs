@@ -4,7 +4,7 @@
 //! 署名が通るためである。生値へ戻すのは、Vulkanの束縛の宣言と書き込み記述子を組む境界だけである。
 //!
 //! 番号の正本はシェーダーの宣言であり、CPU側の宣言との一致は`cargo xtask conform`が機械で見る
-//! (参照: `xtask/src/conform/shader_binding.rs`)。
+//! (参照: `xtask/src/conform/シェーダーの束縛.rs`)。
 
 /// 束縛番号。定数として書けるように`const fn`で作る。
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

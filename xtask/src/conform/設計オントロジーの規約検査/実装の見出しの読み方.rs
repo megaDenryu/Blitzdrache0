@@ -4,17 +4,17 @@
 
 #[path = "実装の見出しの読み方/bounds.rs"]
 mod bounds;
-#[path = "実装の見出しの読み方/target_type.rs"]
-mod target_type;
+#[path = "実装の見出しの読み方/実装の対象の型def.rs"]
+mod 実装の対象の型def;
 #[cfg(test)]
-#[path = "実装の見出しの読み方/tests.rs"]
-mod tests;
+#[path = "実装の見出しの読み方/実装の見出しの読み方tests.rs"]
+mod 実装の見出しの読み方tests;
 
-use super::declaration_brackets::見出しの括弧の深さ;
-use super::identifier_boundary::識別子として現れる位置一覧;
-use super::line_matching::{パスの最後の名前, 先頭の型引数を分ける, 先頭の識別子, 型の引数の名前一覧};
+use super::宣言の括弧::見出しの括弧の深さ;
+use super::識別子の境界::識別子として現れる位置一覧;
+use super::行の照合::{パスの最後の名前, 先頭の型引数を分ける, 先頭の識別子, 型の引数の名前一覧};
 pub use bounds::宣言と境界の句に分ける;
-pub use target_type::実装の対象の型;
+pub use 実装の対象の型def::実装の対象の型;
 
 /// 実装が固有の実装かトレイトの実装かを表す。トレイトの実装はトレイトを書いた位置の表記(`変更`・`crate::a::変更<u8>`)を持つ。
 pub enum 実装Kind {

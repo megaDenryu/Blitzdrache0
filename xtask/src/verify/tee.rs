@@ -6,19 +6,21 @@
 //! 1つの塊を書くたびに掃き出すのは、段の途中で検証が落ちてもそこまでの出力がログに残るようにするためである。
 //! ログへ先に書いてから端末へ複製するのは、端末が壊れてもログの記録が欠けないようにするためである。参照: PR #83のレビュー
 
-mod terminal_copy;
+#[path = "tee/端末への複製.rs"]
+mod 端末への複製;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
-mod terminal_failure_tests;
+#[path = "tee/端末の失敗tests.rs"]
+mod 端末の失敗tests;
 
 use blitz_file::{ファイルの開き方, 絶対ファイルパス};
 use std::io::{Read, Write};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
 
-use super::log_error::検証列Error;
-use terminal_copy::{端末の流れKind, 端末への複製係};
+use super::検証列errordef::検証列Error;
+use 端末への複製::{端末の流れKind, 端末への複製係};
 
 pub struct 端末とログの両方へ流す出力係 {
     ログの書き込み先: Mutex<Box<dyn Write + Send>>,

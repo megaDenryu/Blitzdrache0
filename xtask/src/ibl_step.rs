@@ -27,7 +27,7 @@ use error::間引きの段差の計測Error;
 
 use crate::acceptance::{アプリの起こし方, 描画検収の実行環境};
 
-use crate::sample_world_region::try_固定領域一覧を作る;
+use crate::見本の世界の領域::try_固定領域一覧を作る;
 use crate::verify::検証の出力ルート;
 
 pub fn 遠方環境更新境界を実測する() -> ExitCode {
@@ -44,14 +44,14 @@ pub fn 遠方環境更新境界を実測する() -> ExitCode {
 }
 
 fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String, 間引きの段差の計測Error> {
-    crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(間引きの段差の計測Error::目視見本世界を用意できなかった)?;
+    crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(間引きの段差の計測Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().遠方環境の更新の段差の実測();
     let マスクの実行環境 = 描画検収の実行環境::try_new(
         アプリの起こし方::毎回cargoに構築させて起動する,
-        crate::visual_sample_world::目視見本世界のアセットルートを作る(出力ルート),
+        crate::目視見本の世界の起動材料::目視見本世界のアセットルートを作る(出力ルート),
         出力先.このディレクトリ().clone(),
     )?;
-    let マスクの実行 = マスクの実行環境.try_描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
+    let マスクの実行 = マスクの実行環境.try_描いて読み戻す(crate::見本の世界の領域::領域マスクの実行名, &crate::見本の世界の領域::領域マスクの起動指定を組み立てる())?;
     let 領域一覧 = try_固定領域一覧を作る(マスクの実行.画像())?;
     let 跨ぎ一覧 = crossing::try_一覧を読む()?;
     let 撮影の実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;

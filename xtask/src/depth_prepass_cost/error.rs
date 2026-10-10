@@ -28,8 +28,8 @@ pub(super) enum 深度プリパスの費用計測Error {
     出力先を作れなかった { 誤り: std::io::Error },
     実行の標準出力を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
     計測の結果を書けなかった { パス: 絶対ファイルパス, 誤り: std::io::Error },
-    計測用の構築が失敗した(crate::release_build::計測用の構築Error),
-    シェーダーの一時コピーを作れなかった(crate::shader_copy::シェーダーの一時コピーの生成Error),
+    計測用の構築が失敗した(crate::リリースビルド::計測用の構築Error),
+    シェーダーの一時コピーを作れなかった(crate::シェーダーの複写::シェーダーの一時コピーの生成Error),
 }
 
 impl std::error::Error for 深度プリパスの費用計測Error {}

@@ -11,7 +11,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use crate::release_build::{tsvの前置き, 構築の由来};
+use crate::リリースビルド::{tsvの前置き, 構築の由来};
 
 use super::super::error::深度プリパスの費用計測Error;
 use super::super::intervals;

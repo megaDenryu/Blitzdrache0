@@ -18,10 +18,10 @@
 
 use super::役割の使用箇所::{役割の使用箇所を読む工程, 役割の使用箇所を読んだ結果};
 use super::折れた役割の宣言::折れた役割の宣言;
-use super::抽出できなかった行の定義::抽出できなかった行;
+use super::抽出できなかった行def::抽出できなかった行;
 use super::抽出の成果と欠け::抽出の成果;
-use super::抽出対象のソース群の定義::抽出対象のソース群;
-use crate::conform::設計オントロジーの規約検査::impl_header::implの見出しを読む;
+use super::抽出対象のソース群def::抽出対象のソース群;
+use crate::conform::設計オントロジーの規約検査::実装の見出しdef::implの見出しを読む;
 use crate::設計関係のモデル::{Rustの項目Kind, 設計概念ノード};
 use blitz_design_verification::{型の表記, 宣言の出どころ, 関数の役割の宣言};
 

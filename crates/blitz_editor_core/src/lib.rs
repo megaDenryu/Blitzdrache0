@@ -10,7 +10,7 @@
 //! 適用・取り消し・やり直しは、道具の語彙の変更の範囲を返す。画面はその範囲だけを描き直す。
 //!
 //! 注意: このクレートは ash・blitz_render・egui・egui-winit・winit・sengen_egui に、推移的にも依存しない。
-//! 直接の依存の向きは `xtask/src/conform/dependency_whitelist/ledger.rs` の白リストが機械で強制する。
+//! 直接の依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」。
 
 #![forbid(unsafe_code)]

@@ -15,7 +15,7 @@ use std::process::{Command, ExitCode};
 use blitz_file::絶対ディレクトリパス;
 
 use crate::conform::走査した原文の一覧::走査した原文List;
-use crate::type_metrics::try_走査対象の原文を集める;
+use crate::型の分量::try_走査対象の原文を集める;
 use crate::リポジトリのパス::{リポジトリの中のパス, リポジトリの中の木を組み立てる};
 use graphiteに依存するパッケージ::Graphiteに依存するパッケージ;
 use 照合の失敗::Graphiteの生成物の照合Error;

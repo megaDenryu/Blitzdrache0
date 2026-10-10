@@ -2,8 +2,8 @@
 
 use std::path::Path;
 
-use super::super::cargo_toml_parse::パッケージ宣言のファイル名;
-use super::super::クレート依存の一覧の定義::クレート依存の一覧;
+use super::super::cargo設定ファイルの解析::パッケージ宣言のファイル名;
+use super::super::クレート依存の一覧def::クレート依存の一覧;
 use super::{一覧から検査する, 描画を知らないコア, 禁じる描画クレート};
 
 fn コアの宣言がある一覧を作る(依存節: &str) -> クレート依存の一覧 {

@@ -6,8 +6,8 @@
 
 use blitz_file::絶対ディレクトリパス;
 
-use crate::conform::設計オントロジーの規約検査::line_matching::先頭の識別子;
-use crate::file_scan;
+use crate::conform::設計オントロジーの規約検査::行の照合::先頭の識別子;
+use crate::ファイルの走査;
 
 /// 座標系を型引数に取る型1つの、名前と型引数に取る座標系の数の組。実物から読んだ側と抽出器の一覧の側が同じ形で並ぶ。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -53,7 +53,7 @@ impl フレーム型の定義の置き場 {
 
     /// 置き場の全 `.rs` を読み、座標系を型引数に取る型を集める。走査と読み取りの失敗は試験の前提の破れであるため panic で止める。
     pub fn 座標系を型引数に取る型を集める(&self) -> Vec<フレーム型の名前と座標系の数> {
-        let パス一覧 = match file_scan::try_宣言したディレクトリの下を集める(&[&self.ルート], &["rs"]) {
+        let パス一覧 = match ファイルの走査::try_宣言したディレクトリの下を集める(&[&self.ルート], &["rs"]) {
             Ok(パス一覧) => パス一覧,
             Err(破れ) => panic!("blitz_mathのframeを走査できなかった: {破れ}"),
         };

@@ -9,7 +9,7 @@
 use std::process::ExitCode;
 
 use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 描画フレーム数, 検収の実行名, 検収シーン名};
-use crate::fetch_assets;
+use crate::アセットの取得;
 
 const シーン名: 検収シーン名 = 検収シーン名::new("helmet");
 const フレーム数: 描画フレーム数 = 描画フレーム数::new(600);
@@ -47,11 +47,11 @@ pub fn 実表示計測つきで実行する() -> ExitCode {
 
 fn 条件を指定して実行する(実表示計測: 実表示計測) -> ExitCode {
     println!("[xtask] ベンチ用アセットの取得確認");
-    if fetch_assets::標準サンプルを取得する() != ExitCode::SUCCESS {
+    if アセットの取得::標準サンプルを取得する() != ExitCode::SUCCESS {
         eprintln!("[xtask] benchのアセット取得に失敗した");
         return ExitCode::FAILURE;
     }
-    if !crate::compile_assets::既定を生成する() {
+    if !crate::アセットのコンパイル::既定を生成する() {
         return ExitCode::FAILURE;
     }
     let 実行環境 = 世界を読ませて報告を採る実行環境::世界の置き場をアプリの既定に任せて作る(アプリの起こし方::毎回cargoにリリース版を構築させて起動する);

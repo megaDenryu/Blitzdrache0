@@ -4,7 +4,8 @@
 //! 参照: `_doc/計画/評価軸.md`「3.1 フレーム予算との比較」「3.6 CPU区間予算」、`_doc/設計/空と時間帯と遠距離シャドウ.md`「予算」
 
 #[cfg(test)]
-mod median_tests;
+#[path = "budget/中央値tests.rs"]
+mod 中央値tests;
 
 use blitz_math::{パーセンタイル順位, 昇順に並べた標本List, 順位から添字を選ぶ規則};
 
@@ -48,7 +49,7 @@ pub(super) fn 表示する(結果一覧: &[物量点の結果]) {
 fn 空を表示する(実行一覧: &[一回の実行]) {
     let 一覧: Vec<f64> = 実行一覧.iter().filter_map(|実行| 実行.gpu.空の定常合計ms).collect();
     match 中央を採る(&一覧) {
-        Some(値) => 一項目を表示する("空の定常合計(GPU)", Some(値), crate::sky_lut::gpu_time::空の定常予算ミリ秒),
+        Some(値) => 一項目を表示する("空の定常合計(GPU)", Some(値), crate::空のベイク済み画像::gpu時間::空の定常予算ミリ秒),
         None => println!("  空の定常合計(GPU): 空を描かない条件のため測っていない"),
     }
 }

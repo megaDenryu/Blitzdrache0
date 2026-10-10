@@ -6,7 +6,7 @@
 //! シミュレーションについて語る(時間尺度・物理小刻み等)ものは `blitz_sim` に置く。
 //! Esca世界について語る(旅行者・区域等)ものは `blitz_esca` に置く。
 //!
-//! 注意: このクレートは何にも依存しない最下層である。依存の向きは `xtask/src/conform/dependency_whitelist/ledger.rs` の
+//! 注意: このクレートは何にも依存しない最下層である。依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の
 //! 白リストが機械で強制する。マーカーが課す法則のうち、`M不変Data` の `Clone` と、各役割(`MModelState`・`MStateMachineCommandInput`・`MCommand`・`MCommandTuple`・`MModelEvent`・`MStateMachineReadOnlyInput`・`MUninterpretedInput`・`MRawInput`・`MNormalizedInput`・`M観測結果`)の
 //! `M不変Data` 実装と、関数の役割の型引数の境界(境界付きの newtype であり、型を使った時点でコンパイラが強制する。迂回できる書き方は無い)はコンパイラが強制し、
 //! 残りの法則は `cargo xtask conform` の設計オントロジーの検査が見る。

@@ -15,7 +15,7 @@ use super::error::間引きの段差の計測Error;
 use super::summary::領域の集計;
 use super::{measure, record};
 use crate::acceptance::{判定の名前, 描画検収の実行環境};
-use crate::sample_world_region::固定領域;
+use crate::見本の世界の領域::固定領域;
 
 /// 1回の起動で撮る跨ぎの件数。1件が対の2枚で約30メガバイトを占めるため、1束の生の画像は約0.6ギガバイトに収まる。
 const 一束の跨ぎ件数: usize = 20;

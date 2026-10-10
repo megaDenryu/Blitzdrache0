@@ -7,7 +7,7 @@
 
 use blitz_design_verification::標準の共有の包みの表記か;
 
-use super::identifier_boundary::{識別子として現れる位置一覧, 識別子の文字か};
+use super::識別子の境界::{識別子として現れる位置一覧, 識別子の文字か};
 
 /// 行に現れた共有の指し先1件。
 #[derive(Debug, Clone, PartialEq, Eq)]

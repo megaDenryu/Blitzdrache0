@@ -1,5 +1,5 @@
-//! 計測の報告の行の文言。鍵は`鍵=値`の形で並べ、xtaskの計測(`xtask/src/xpbd_solver_bench/parse.rs`)が同じ文字列で読む。
-//! 文言の契約は`cargo xtask conform`の台帳(`xtask/src/conform/wording_contract/table/xpbd_solver_bench.rs`)が守る。
+//! 計測の報告の行の文言。鍵は`鍵=値`の形で並べ、xtaskの計測(`xtask/src/xpbdソルバーの計測/parse.rs`)が同じ文字列で読む。
+//! 文言の契約は`cargo xtask conform`の台帳(`xtask/src/conform/文言の契約/table/xpbdソルバーの計測.rs`)が守る。
 
 use blitz_render::xpbdソルバーの計測::XPBD並列方式;
 use blitz_render::xpbdソルバーの計測::XPBD計測の読み戻し;

@@ -13,12 +13,12 @@ use std::time::SystemTime;
 use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 use blitz_file::{ディレクトリの中の項目, 拡張子, 相対ファイルパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::出力の相対パスの定義::出力の相対パス;
-use super::照合のエラーの定義::描画の出力の照合Error;
-use super::走査の範囲の定義::走査の範囲;
+use super::出力の相対パスdef::出力の相対パス;
+use super::照合errordef::描画の出力の照合Error;
+use super::走査の範囲def::走査の範囲;
 #[cfg(test)]
-#[path = "更新されたファイルの走査/走査の試験.rs"]
-mod 走査の試験;
+#[path = "更新されたファイルの走査/走査tests.rs"]
+mod 走査tests;
 
 const 照合する拡張子: [拡張子; 8] = [
     拡張子::new("raw"),

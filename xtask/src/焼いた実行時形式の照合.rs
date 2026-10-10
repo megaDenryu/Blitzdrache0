@@ -13,18 +13,18 @@
 mod 照合する世界;
 #[path = "焼いた実行時形式の照合/照合のエラー.rs"]
 mod 照合のエラー;
-#[path = "焼いた実行時形式の照合/照合のラベルの定義.rs"]
-mod 照合のラベルの定義;
-#[path = "焼いた実行時形式の照合/照合の表のファイルの定義.rs"]
-mod 照合の表のファイルの定義;
+#[path = "焼いた実行時形式の照合/照合のラベルdef.rs"]
+mod 照合のラベルdef;
+#[path = "焼いた実行時形式の照合/照合の表のファイルdef.rs"]
+mod 照合の表のファイルdef;
 
 use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
 
 use 照合のエラー::焼いた実行時形式の照合Error;
-pub(crate) use 照合のラベルの定義::照合のラベル;
-use 照合の表のファイルの定義::照合の表のファイル;
+pub(crate) use 照合のラベルdef::照合のラベル;
+use 照合の表のファイルdef::照合の表のファイル;
 
 pub(crate) fn 焼いた実行時形式を照合する(引数一覧: &[String]) -> ExitCode {
     match try_照合する(引数一覧) {
@@ -41,7 +41,7 @@ pub(crate) fn 焼いた実行時形式を照合する(引数一覧: &[String]) -
 
 fn try_照合する(引数一覧: &[String]) -> Result<String, 焼いた実行時形式の照合Error> {
     let (ラベル, 基準のラベル) = try_引数を読む(引数一覧)?;
-    if !crate::gen_source_assets::生成物のソースアセットを揃えて成否を返す() {
+    if !crate::ソースアセットの生成::生成物のソースアセットを揃えて成否を返す() {
         return Err(焼いた実行時形式の照合Error::生成物のソースアセットを揃えられなかった);
     }
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();

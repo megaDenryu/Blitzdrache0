@@ -8,12 +8,12 @@
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 世界の広がり};
 use blitz_file::絶対ディレクトリパス;
 
-/// 種を導く選択肢の文字列。文字列は`xtask/src/gen_game_map.rs`にも同じものがある。
+/// 種を導く選択肢の文字列。文字列は`xtask/src/ゲームのマップの生成.rs`にも同じものがある。
 const 種の選択肢の文字列: &str = "--game-map-seed";
 
-/// ソースルートを導く選択肢の文字列。文字列は`xtask/src/gen_game_map.rs`にも同じものがある。
+/// ソースルートを導く選択肢の文字列。文字列は`xtask/src/ゲームのマップの生成.rs`にも同じものがある。
 const ソースルートの選択肢の文字列: &str = "--source-root";
-/// 次の2つの文字列はxtask側の呼び出し境界`xtask/src/asset_generator/arguments/source_assets.rs`にも置く。
+/// 次の2つの文字列はxtask側の呼び出し境界`xtask/src/アセット生成器/arguments/ソースアセット.rs`にも置く。
 const 東西チャンク数の選択肢の文字列: &str = "--world-east-chunks";
 const 南北チャンク数の選択肢の文字列: &str = "--world-south-chunks";
 

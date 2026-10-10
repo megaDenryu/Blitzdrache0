@@ -12,8 +12,8 @@
 
 use std::ops::RangeInclusive;
 
-use super::super::source_lexing::コードだけの行一覧;
-use super::super::設計オントロジーの規約検査::identifier_boundary::識別子の文字か;
+use super::super::原文の字句解析::コードだけの行一覧;
+use super::super::設計オントロジーの規約検査::識別子の境界::識別子の文字か;
 use super::手書きの宣言::生成先の項の行番号一覧;
 
 /// 名前で見分けるGraphiteのマクロ。`!` の直前の識別子と比べる。
@@ -89,5 +89,5 @@ fn マクロの呼び出しを集める(原文: &str) -> Vec<マクロの呼び�
 }
 
 #[cfg(test)]
-#[path = "マクロの本体/マクロの本体の試験.rs"]
-mod マクロの本体の試験;
+#[path = "マクロの本体/マクロの本体tests.rs"]
+mod マクロの本体tests;

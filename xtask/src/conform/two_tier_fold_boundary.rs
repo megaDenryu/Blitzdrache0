@@ -7,7 +7,7 @@
 
 use std::path::Path;
 
-use super::source_lexing::コードだけの行一覧;
+use super::原文の字句解析::コードだけの行一覧;
 use super::violation::違反;
 
 // 口1つの文字列と、その口を呼んでよいファイル(リポジトリルートからの相対パス。型の定義と試験を含む)と、違反の文言。

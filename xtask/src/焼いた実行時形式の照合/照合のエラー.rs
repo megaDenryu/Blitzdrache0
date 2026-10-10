@@ -5,9 +5,9 @@
 use blitz_file::{名前の生成Error, 絶対ディレクトリパス, 絶対ファイルパス};
 use std::fmt;
 
-use super::照合のラベルの定義::照合のラベル;
-use crate::asset_generator::{世界名, 生成器の起動Error};
-use crate::game_fox_tour::error::場所巡りの通しの検収Error;
+use super::照合のラベルdef::照合のラベル;
+use crate::アセット生成器::{世界名, 生成器の起動Error};
+use crate::場所巡りのゲーム::error::場所巡りの通しの検収Error;
 use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表の生成Error;
 
 #[derive(Debug)]

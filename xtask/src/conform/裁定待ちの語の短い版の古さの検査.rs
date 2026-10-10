@@ -6,7 +6,7 @@ use std::io::ErrorKind;
 
 use super::error::規約検査Error;
 use super::violation::違反;
-use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use crate::裁定待ちの語の短い版::裁定待ちの語のファイル::裁定待ちの語のファイル;
 use crate::裁定待ちの語の短い版::{生成のコマンド, 短い定義一覧の書き込みError};
 

@@ -5,7 +5,7 @@
 //! どちらの区分かは、その行がどちらの一覧に載っているかが表す。例外は放置すると増える一方であるため、
 //! 台帳に載っているのに100行以内へ収まったファイルを違反として報告し、台帳からの削除を強制する。
 //! Graphiteのコードはこの台帳を通らない。生成物は行数の検査そのものの対象から外れ、手で書くGraphiteのマクロの本体の行は
-//! 行数を数える側が数えから除く(`xtask/src/conform/graphiteのコード.rs`・`xtask/src/conform/line_count.rs`)。
+//! 行数を数える側が数えから除く(`xtask/src/conform/graphiteのコード.rs`・`xtask/src/conform/行数.rs`)。
 //! 参照: グローバルCLAUDE.md「1ファイル100行の原則と分割の質」の100行を超えてよいかの判定の条5・条6、CLAUDE.md「100行超過の再設計と台帳の現状」。
 
 use std::path::Path;
@@ -84,5 +84,5 @@ impl 超過を許すファイル {
 }
 
 #[cfg(test)]
-#[path = "行数の超過を許す台帳/tests.rs"]
-mod tests;
+#[path = "行数の超過を許す台帳/行数の超過を許す台帳tests.rs"]
+mod 行数の超過を許す台帳tests;

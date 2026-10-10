@@ -9,12 +9,12 @@
 use std::collections::HashSet;
 use std::path::Path;
 
-use super::line_matching::{名前で読める表記, 波括弧が閉じる行, 語として現れるか};
-use super::module_path::モジュールパス;
-use super::syntax_checker::クレート構文検査;
-use super::syntax_patterns::{Rust型Kind, 型宣言の開始};
-use super::trait_implementation::設計解釈マーカーの実装;
-use super::type_definition::{型の在り処の問い, 定義ブロックの結果};
+use super::行の照合::{名前で読める表記, 波括弧が閉じる行, 語として現れるか};
+use super::モジュールパスdef::モジュールパス;
+use super::クレート構文検査def::クレート構文検査;
+use super::構文パターン::{Rust型Kind, 型宣言の開始};
+use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
+use super::型の定義の探索::{型の在り処の問い, 定義ブロックの結果};
 use super::フィールドの行::フィールドの名前と型の表記;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 

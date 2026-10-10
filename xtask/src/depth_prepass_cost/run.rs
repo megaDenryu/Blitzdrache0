@@ -9,7 +9,7 @@ use super::plan::実行の指定;
 use super::schedule::{周回の位置, 実行条件};
 use super::world;
 use crate::acceptance::{世界を読ませて報告を採る実行環境, 終了時報告};
-use crate::release_build::計測の出力のパス;
+use crate::リリースビルド::計測の出力のパス;
 use blitz_file::絶対ファイルパス;
 
 pub(super) struct 実行の材料<'a> {

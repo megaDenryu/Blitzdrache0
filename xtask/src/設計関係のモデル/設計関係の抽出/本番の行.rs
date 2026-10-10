@@ -2,7 +2,7 @@
 //! 条件を解釈できないファイルは欠落にし、条件付きの関係を宣言として採用しない。
 
 use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
-use crate::conform::source_lexing::コードだけの行一覧;
+use crate::conform::原文の字句解析::コードだけの行一覧;
 use std::path::Path;
 
 pub fn 本番の行を選ぶ(パス: &Path, 原文: &str) -> (Vec<String>, Vec<抽出できなかった行>) {

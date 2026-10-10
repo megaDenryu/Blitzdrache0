@@ -9,12 +9,13 @@
 use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
-use super::log_error::検証列Error;
+use super::検証列errordef::検証列Error;
 use super::tee::端末とログの両方へ流す出力係;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
-mod closing_tests;
+#[path = "sequence/結末の締めtests.rs"]
+mod 結末の締めtests;
 
 /// xtask自身の命令として走らせる段の一覧。規約検査を先に置くのは、実行時間が最も短く、落ちる場合に最も早く落とせるためである。
 /// Graphiteの生成物の照合を規約検査の次に置くのは、規約検査が生成物を見出しで見分けて検査から外すだけであり、本文の手編集はこの段でしか捕まらないためである。

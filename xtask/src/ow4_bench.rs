@@ -6,12 +6,15 @@
 mod budget;
 mod condition;
 mod error;
-mod gpu_table;
-mod large_world_measure;
+#[path = "ow4_bench/gpu時間の表.rs"]
+mod gpu時間の表;
+#[path = "ow4_bench/大規模世界の計測.rs"]
+mod 大規模世界の計測;
 mod measure;
 mod point;
 mod run;
-mod shadow_condition;
+#[path = "ow4_bench/影の条件.rs"]
+mod 影の条件;
 mod sweep;
 mod table;
 mod validation;
@@ -53,8 +56,8 @@ pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitC
     }
 }
 
-pub(crate) fn try_大規模世界を測る(指定: &crate::large_world_bench::大規模世界の計測指定) -> Result<(), String> {
-    large_world_measure::try_測る(指定).map_err(|誤り| 誤り.to_string())
+pub(crate) fn try_大規模世界を測る(指定: &crate::大規模世界の計測::大規模世界の計測指定) -> Result<(), String> {
+    大規模世界の計測::try_測る(指定).map_err(|誤り| 誤り.to_string())
 }
 
 /// 物量点の指定が無ければ既定の3点を使う。折れが1倍と10倍のあいだにあったときに2倍・5倍を足して

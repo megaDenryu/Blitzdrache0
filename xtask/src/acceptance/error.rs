@@ -10,20 +10,24 @@
 //! 型で固定したシーンや枚数や書き出し先を上書き・重複できてしまうため、起動の組み立ての時点で落とす。
 
 mod display;
-mod judgment_break;
-mod ratio_break;
-mod readback_break;
-mod report_read_break;
+#[path = "error/判定errordef.rs"]
+mod 判定errordef;
+#[path = "error/割合の計算errordef.rs"]
+mod 割合の計算errordef;
+#[path = "error/読み戻しerrordef.rs"]
+mod 読み戻しerrordef;
+#[path = "error/報告の読み取りerrordef.rs"]
+mod 報告の読み取りerrordef;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-pub use judgment_break::{判定Error, 判定ErrorKind};
-pub use ratio_break::割合の計算Error;
-pub use readback_break::読み戻しError;
-pub use report_read_break::報告の読み取りError;
+pub use 判定errordef::{判定Error, 判定ErrorKind};
+pub use 割合の計算errordef::割合の計算Error;
+pub use 読み戻しerrordef::読み戻しError;
+pub use 報告の読み取りerrordef::報告の読み取りError;
 
-use super::run_name::検収の実行名;
-use crate::raw_png::目視用の絵への変換Error;
+use super::検収の実行名def::検収の実行名;
+use crate::生のpng::目視用の絵への変換Error;
 
 #[derive(Debug)]
 pub enum 検収Error {

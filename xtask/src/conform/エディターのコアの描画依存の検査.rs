@@ -11,8 +11,8 @@ use std::path::Path;
 use super::error::規約検査Error;
 use super::report::検査の報告;
 use super::violation::違反;
-use super::クレート依存の一覧の定義::{クレート依存の一覧, クレート名};
-use super::リポジトリの中のソースの読み手の定義::リポジトリの中のソースの読み手;
+use super::クレート依存の一覧def::{クレート依存の一覧, クレート名};
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::検査した件数の報告::検査した件数;
 
 // 層5の道具のコアと、それが使う層3の基盤のコアを同じ制約で守る。

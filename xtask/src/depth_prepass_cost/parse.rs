@@ -7,16 +7,18 @@
 //! 積むはずの区間が欠けていたら失敗にする。積まないはずの区間が立っていても失敗にする。
 //! どちらも「測ろうとした条件と実際に走った条件が違う」ことを意味しており、値が採れないまま表だけが出る事態を避ける。
 
-pub(crate) mod frame_samples;
+#[path = "parse/フレームの標本.rs"]
+pub(crate) mod フレームの標本;
 #[cfg(test)]
-mod parse_tests;
+#[path = "parse/解析tests.rs"]
+mod 解析tests;
 
 use super::intervals;
 use super::record::{一標本, 区間の分布, 区間の観測};
 use super::schedule::{周回の位置, 実行条件};
 use crate::acceptance::{判定の名前, 報告の区画, 報告の行, 検収Error, 終了時報告};
-use crate::report_heading::報告の見出し;
-use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
+use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
 
 const 表の見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 /// 分位の鍵。分布の行では開き括弧が鍵へ触れているため、末尾一致で探す。
@@ -33,7 +35,7 @@ pub(super) fn try_標本を取り出す(報告: &終了時報告, 実行番号: 
         let 立つはず = 区間名 == intervals::色パスの区間名 || 積むか;
         区間別.push(try_区間を読む(&表, 区間名, 条件.名前, 立つはず)?);
     }
-    let 生標本 = frame_samples::try_読む(報告, 条件.名前)?;
+    let 生標本 = フレームの標本::try_読む(報告, 条件.名前)?;
     Ok(一標本 {
         実行番号,
         周回番号: 位置.周回番号,

@@ -11,7 +11,8 @@
 //! 露出が別々に追従すると、見えている差が間接照明の段差なのか露出の違いなのか決められない。
 //! 4つの代表点をどう選ぶかは`representative_point`が持つ。
 
-mod representative_point;
+#[path = "picture/代表点def.rs"]
+mod 代表点def;
 
 use super::crossing::跨ぎ;
 use super::run;
@@ -23,7 +24,7 @@ const 対の2つの側: [&str; 2] = ["low", "high"];
 
 pub(super) fn try_代表点の絵を書く(実行環境: &描画検収の実行環境, 跨ぎ一覧: &[跨ぎ], 集計一覧: &[領域の集計], 地面の段差の降順: &[(usize, f64)]) -> Result<Vec<String>, 検収Error> {
     let mut 置き場一覧 = Vec::new();
-    for 点 in representative_point::try_代表点を選ぶ(集計一覧, 地面の段差の降順)? {
+    for 点 in 代表点def::try_代表点を選ぶ(集計一覧, 地面の段差の降順)? {
         let 該当 = 跨ぎ一覧.get(点.跨ぎ番号).ok_or_else(|| 代表点の跨ぎの判定名(点.跨ぎ番号).あるはずのものが無い破れ())?;
         let 撮るもの = run::撮るもの::跨ぎの絵 {
             跨ぎ番号: 点.跨ぎ番号, 呼び名: 点.呼び名

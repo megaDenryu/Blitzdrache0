@@ -7,18 +7,19 @@ use std::time::Duration;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::{判定の名前, 検収の実行名, 終了時報告};
-use crate::memory_sampling::{メモリ最大, 実行しながら採取する, 採取条件};
-use crate::release_build::計測の出力のパス;
-use crate::report_parse::計数報告;
-use crate::streaming_report::ストリーミング要約報告;
+use crate::メモリの標本抽出::{メモリ最大, 実行しながら採取する, 採取条件};
+use crate::リリースビルド::計測の出力のパス;
+use crate::報告の解析::計数報告;
+use crate::ストリーミングの報告::ストリーミング要約報告;
 
 use super::condition::計測条件;
 use super::error::物量計測Error;
-use super::gpu_table::GPU時間;
+use super::gpu時間の表::GPU時間;
 use super::measure::{CPUの各区間の分布, Vulkan確保};
-use launch_arguments::{上限の文字列, 引数を作る};
+use 起動引数::{上限の文字列, 引数を作る};
 
-mod launch_arguments;
+#[path = "run/起動引数.rs"]
+mod 起動引数;
 
 /// 計測の本体はリリースビルドで走るが、報告の件数が零でない実行は表へ載せない。
 const 検証層のエラーと警告: 判定の名前 = 判定の名前::from定数("検証層のエラーと警告");
@@ -65,15 +66,15 @@ pub(super) fn try_起動引数で走らせる(出力先: &計測の出力のパ�
 /// 注意: ファイルへ落とした標準出力を終了時報告として包み直す。この実行は採取のあいだ標準出力をファイルへ流すため、
 /// 起動のセッションからは報告が返らない。
 fn try_読み取る(報告: &終了時報告, プロセス: メモリ最大) -> Result<一回の実行, 物量計測Error> {
-    let 計数 = crate::report_parse::try_終了時報告から計数報告を取り出す(報告)?;
+    let 計数 = crate::報告の解析::try_終了時報告から計数報告を取り出す(報告)?;
     検証層のエラーと警告.try_零件であることを課す(計数.検証層の指摘件数)?;
     Ok(一回の実行 {
         区間: super::measure::try_cpu区間を取り出す(報告)?,
-        gpu: super::gpu_table::try_取り出す(報告)?,
+        gpu: super::gpu時間の表::try_取り出す(報告)?,
         確保: super::measure::try_vulkan確保を取り出す(報告)?,
         計数,
         世界メートル毎テクセル: super::measure::try_世界メートル毎テクセルを取り出す(報告)?,
-        要約: crate::streaming_report::try_取り出す(報告)?,
+        要約: crate::ストリーミングの報告::try_取り出す(報告)?,
         プロセス,
     })
 }

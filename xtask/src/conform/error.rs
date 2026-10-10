@@ -10,12 +10,13 @@
 //! そのファイルがどの検査の材料かは台帳を見れば一意に決まるためである。検査の名前を重ねて持つと、
 //! 検査を足すたびに2箇所へ書くことになる。
 
+#[path = "error/display.rs"]
 mod display;
 
 use std::path::PathBuf;
 
-use crate::file_scan::ファイル走査Error;
-use crate::type_metrics::型計測Error;
+use crate::ファイルの走査::ファイル走査Error;
+use crate::型の分量::型計測Error;
 
 #[derive(Debug)]
 pub enum 規約検査Error {

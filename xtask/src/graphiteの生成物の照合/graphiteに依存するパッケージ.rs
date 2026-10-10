@@ -8,7 +8,7 @@ use blitz_file::{ディレクトリの中の項目, 絶対ディレクトリパ�
 
 use super::graphiteへの依存::graphiteに依存するか;
 use super::照合の失敗::Graphiteの生成物の照合Error;
-use crate::file_scan;
+use crate::ファイルの走査;
 use crate::リポジトリのパス::{パッケージのパス, リポジトリの中のパス};
 
 pub(super) struct Graphiteに依存するパッケージ {
@@ -31,7 +31,7 @@ impl Graphiteに依存するパッケージ {
                 continue;
             };
             if graphiteに依存するか(&マニフェスト) {
-                let 表記 = file_scan::リポジトリの中のファイルの相対のパス(リポジトリ, パッケージ.パッケージ宣言()).parent().map(Path::to_path_buf).unwrap_or_default();
+                let 表記 = ファイルの走査::リポジトリの中のファイルの相対のパス(リポジトリ, パッケージ.パッケージ宣言()).parent().map(Path::to_path_buf).unwrap_or_default();
                 一覧.push(Self { パッケージ, 表記 });
             }
         }

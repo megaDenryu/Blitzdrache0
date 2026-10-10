@@ -2,7 +2,7 @@
 //! ストリーミング要約の読み取りそのものは`streaming_report`が持ち、ここは検証層の指摘件数を足して要約文にすることだけを行う。
 
 use crate::acceptance::{検収Error, 終了時報告};
-use crate::streaming_report::ストリーミング要約報告;
+use crate::ストリーミングの報告::ストリーミング要約報告;
 
 pub(super) struct 計測値 {
     pub(super) 要約: ストリーミング要約報告,
@@ -11,7 +11,7 @@ pub(super) struct 計測値 {
 
 pub(super) fn try_読み取る(報告: &終了時報告) -> Result<計測値, 検収Error> {
     Ok(計測値 {
-        要約: crate::streaming_report::try_取り出す(報告)?,
+        要約: crate::ストリーミングの報告::try_取り出す(報告)?,
         検証層の指摘件数: 報告.try_検証層の指摘件数()?,
     })
 }

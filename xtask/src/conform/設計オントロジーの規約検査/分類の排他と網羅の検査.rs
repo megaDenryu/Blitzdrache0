@@ -6,9 +6,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::module_path::モジュールパス;
-use super::syntax_checker::クレート構文検査;
-use super::trait_implementation::設計解釈マーカーの実装;
+use super::モジュールパスdef::モジュールパス;
+use super::クレート構文検査def::クレート構文検査;
+use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
 /// 排他の分類の組。同じ型が組の両方を名乗ることは意味として同時に成り立たない。最初の組は2つの基底の契約であり(値を複製して渡すか、1つの実体を共有して読むか)、

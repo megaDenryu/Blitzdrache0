@@ -13,18 +13,26 @@ use std::{process::Command, sync::Arc, time::Duration};
 use blitz_file::絶対ディレクトリパス;
 
 use self::{
-    dev_server_port::開発サーバーの待ち受け口, kill_with_parent::親と道連れに終わる子孫の束, process_tree::子プロセスの木, project_root::プロジェクトルート, shutdown_registry::停止台帳, web_root::エディター画面の置き場
+    開発サーバーのポート::開発サーバーの待ち受け口, 親と道連れの強制終了::親と道連れに終わる子孫の束, 子プロセスの木def::子プロセスの木, プロジェクトルートdef::プロジェクトルート, 停止台帳def::停止台帳, エディター画面の置き場def::エディター画面の置き場
 };
 
-pub(crate) mod building_outline_catalog;
-mod dev_server_port;
+#[path = "editor/建物外形カタログ.rs"]
+pub(crate) mod 建物外形カタログ;
+#[path = "editor/開発サーバーのポート.rs"]
+mod 開発サーバーのポート;
 mod interrupt;
-mod kill_with_parent;
-mod process_id;
-mod process_tree;
-pub(crate) mod project_root;
-mod shutdown_registry;
-mod web_root;
+#[path = "editor/親と道連れの強制終了.rs"]
+mod 親と道連れの強制終了;
+#[path = "editor/プロセス番号def.rs"]
+mod プロセス番号def;
+#[path = "editor/子プロセスの木def.rs"]
+mod 子プロセスの木def;
+#[path = "editor/プロジェクトルートdef.rs"]
+pub(crate) mod プロジェクトルートdef;
+#[path = "editor/停止台帳def.rs"]
+mod 停止台帳def;
+#[path = "editor/エディター画面の置き場def.rs"]
+mod エディター画面の置き場def;
 
 pub fn try_エディターサーバーを起動する(追加引数: &[String]) -> Result<(), String> {
     let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();
@@ -32,7 +40,7 @@ pub fn try_エディターサーバーを起動する(追加引数: &[String]) -
     let リポジトリルート = リポジトリ.このディレクトリ();
     let プロジェクトルート = プロジェクトルート::try_引数から解く(追加引数, リポジトリルート).map_err(|原因| 原因.to_string())?;
 
-    let カタログ = building_outline_catalog::try_既定のファイルへ書き出す(リポジトリルート, &プロジェクトルート)?;
+    let カタログ = 建物外形カタログ::try_既定のファイルへ書き出す(リポジトリルート, &プロジェクトルート)?;
     println!("建物外形カタログ: {カタログ}");
     if let Some(待ち受け口) = 開発サーバーの待ち受け口::vite設定から読み取る(&画面の置き場) {
         待ち受け口.塞がっているなら残りの掃除を案内する();
@@ -78,7 +86,7 @@ fn editor_serverへ渡す引数を組み立てる(追加引数: &[String]) -> Ve
 }
 
 #[cfg(test)]
-mod tests;
+mod editor_tests;
 
 fn いずれかの終了を待つ(サーバー: &mut 子プロセスの木, web開発サーバー: &mut Option<子プロセスの木>) {
     loop {

@@ -1,0 +1,124 @@
+//! 規約適合の機械検査。CLAUDE.mdの規約を文書ではなく検査コードで守らせる。
+//! 参照: CLAUDE.md「ファイル・関数の分割」「型安全性」「依存の設計」。
+
+#[path = "conform/不正なallow.rs"]
+mod 不正なallow;
+#[path = "conform/cargo設定ファイルの解析.rs"]
+pub(crate) mod cargo設定ファイルの解析;
+#[path = "conform/宣言の間のコメント行.rs"]
+mod 宣言の間のコメント行;
+#[path = "conform/依存の白リスト.rs"]
+mod 依存の白リスト;
+#[path = "conform/深度の契約.rs"]
+mod 深度の契約;
+#[path = "conform/文書の参照.rs"]
+mod 文書の参照;
+#[path = "conform/文書の節.rs"]
+mod 文書の節;
+#[path = "conform/drop実装.rs"]
+mod drop実装;
+#[path = "conform/ファイル名のリテラルの重複.rs"]
+mod ファイル名のリテラルの重複;
+#[path = "conform/ecsの抽象名.rs"]
+mod ecsの抽象名;
+#[path = "conform/error.rs"]
+pub(crate) mod error;
+#[path = "conform/禁止文字列.rs"]
+mod 禁止文字列;
+#[path = "conform/親の型を丸ごと受け取る自由関数.rs"]
+mod 親の型を丸ごと受け取る自由関数;
+#[path = "conform/graphiteのコード.rs"]
+pub(crate) mod graphiteのコード;
+#[path = "conform/照明問い合わせの宣言.rs"]
+mod 照明問い合わせの宣言;
+#[path = "conform/行数.rs"]
+mod 行数;
+#[path = "conform/モジュールの取り込みの境界.rs"]
+mod モジュールの取り込みの境界;
+#[path = "conform/助詞形の参照.rs"]
+mod 助詞形の参照;
+#[path = "conform/デバイスを待たない再読み込み.rs"]
+mod デバイスを待たない再読み込み;
+#[path = "conform/廃止した描画対象ごとのシェーダー定数.rs"]
+mod 廃止した描画対象ごとのシェーダー定数;
+#[path = "conform/廃止した材質スロットごとのセット.rs"]
+mod 廃止した材質スロットごとのセット;
+#[path = "conform/廃止したビュー定数の照明.rs"]
+mod 廃止したビュー定数の照明;
+#[path = "conform/report.rs"]
+mod report;
+#[path = "conform/剛体の生の3つ組.rs"]
+mod 剛体の生の3つ組;
+#[path = "conform/見本の立体の整合.rs"]
+mod 見本の立体の整合;
+#[path = "conform/節の参照.rs"]
+mod 節の参照;
+#[path = "conform/シェーダーの束縛.rs"]
+mod シェーダーの束縛;
+#[path = "conform/シェーダーの定数.rs"]
+mod シェーダーの定数;
+#[path = "conform/シェーダーの形.rs"]
+mod シェーダーの形;
+#[path = "conform/シェーダー定数の別名.rs"]
+mod シェーダー定数の別名;
+#[path = "conform/ファイル単位.rs"]
+mod ファイル単位;
+#[path = "conform/照明スロットへの単一の書き込み.rs"]
+mod 照明スロットへの単一の書き込み;
+#[path = "conform/原文の字句解析.rs"]
+pub(crate) mod 原文の字句解析;
+#[path = "conform/split_debt.rs"]
+mod split_debt;
+#[path = "conform/試験のディレクトリのレイアウト.rs"]
+mod 試験のディレクトリのレイアウト;
+#[path = "conform/試験のファイル.rs"]
+mod 試験のファイル;
+#[path = "conform/two_tier_fold_boundary.rs"]
+mod two_tier_fold_boundary;
+#[path = "conform/型の分量の台帳.rs"]
+mod 型の分量の台帳;
+#[path = "conform/検証の出力の置き場.rs"]
+mod 検証の出力の置き場;
+#[path = "conform/violation.rs"]
+mod violation;
+#[path = "conform/warning.rs"]
+mod warning;
+#[path = "conform/文言の契約.rs"]
+mod 文言の契約;
+#[path = "conform/ワークスペースの依存の機能.rs"]
+mod ワークスペースの依存の機能;
+#[path = "conform/エディターがリポジトリを読まないことの検査.rs"]
+mod エディターがリポジトリを読まないことの検査;
+#[path = "conform/エディターのコアの描画依存の検査.rs"]
+mod エディターのコアの描画依存の検査;
+#[path = "conform/クレート依存の一覧def.rs"]
+mod クレート依存の一覧def;
+#[path = "conform/ソースごとの判定.rs"]
+mod ソースごとの判定;
+#[path = "conform/パスの組み立ての検査.rs"]
+mod パスの組み立ての検査;
+#[path = "conform/リポジトリの中のソースの読み手def.rs"]
+mod リポジトリの中のソースの読み手def;
+#[path = "conform/射影関数の宣言の検査.rs"]
+mod 射影関数の宣言の検査;
+#[cfg(test)]
+#[path = "conform/射影関数の宣言の検査tests.rs"]
+mod 射影関数の宣言の検査tests;
+#[path = "conform/抽出器が受理する正規形の検査.rs"]
+mod 抽出器が受理する正規形の検査;
+#[path = "conform/検査した件数の報告.rs"]
+mod 検査した件数の報告;
+#[path = "conform/行数の超過を許す台帳.rs"]
+mod 行数の超過を許す台帳;
+#[path = "conform/裁定待ちの語の短い版の古さの検査.rs"]
+mod 裁定待ちの語の短い版の古さの検査;
+#[path = "conform/複数のファイルを横断する検査.rs"]
+mod 複数のファイルを横断する検査;
+#[path = "conform/規約の検査の入口.rs"]
+mod 規約の検査の入口;
+#[path = "conform/設計オントロジーの規約検査.rs"]
+pub(crate) mod 設計オントロジーの規約検査;
+#[path = "conform/走査した原文の一覧.rs"]
+pub(crate) mod 走査した原文の一覧;
+
+pub use 規約の検査の入口::規約を検査する;

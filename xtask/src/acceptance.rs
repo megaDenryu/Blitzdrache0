@@ -20,52 +20,78 @@
 //! 世界を読まずに報告だけを採る操作サービスは`report_only_environment`が、
 //! 絵を読む操作サービスは`run_environment`が持つ。
 
-mod app_executable;
-mod app_launch;
-mod draw_end;
-mod dump_format;
+#[path = "acceptance/アプリの起こし方def.rs"]
+mod アプリの起こし方def;
+#[path = "acceptance/アプリの起動def.rs"]
+mod アプリの起動def;
+#[path = "acceptance/描き終わりの決め方def.rs"]
+mod 描き終わりの決め方def;
+#[path = "acceptance/書き出しの形式def.rs"]
+mod 書き出しの形式def;
 mod error;
-mod exit_report;
-mod frame_count;
-mod judgment_name;
-mod judgment_value;
-mod launch_arguments;
-mod launch_specification;
-mod pixel_geometry;
-mod pixel_ratio;
-mod readback_dump;
-mod readback_hdr_image;
-mod readback_image;
-mod readback_size;
-mod report_line;
-mod report_only_environment;
-mod report_section;
-mod reserved_option;
-mod run_environment;
-mod run_name;
-mod runtime_asset_root;
-mod scene_name;
+#[path = "acceptance/終了時報告def.rs"]
+mod 終了時報告def;
+#[path = "acceptance/描画フレーム数def.rs"]
+mod 描画フレーム数def;
+#[path = "acceptance/判定の名前def.rs"]
+mod 判定の名前def;
+#[path = "acceptance/判定が比べる値def.rs"]
+mod 判定が比べる値def;
+#[path = "acceptance/完成した起動引数def.rs"]
+mod 完成した起動引数def;
+#[path = "acceptance/アプリの起動指定def.rs"]
+mod アプリの起動指定def;
+#[path = "acceptance/画素の幾何.rs"]
+mod 画素の幾何;
+#[path = "acceptance/画素の占める割合def.rs"]
+mod 画素の占める割合def;
+#[path = "acceptance/読み戻しの置き場def.rs"]
+mod 読み戻しの置き場def;
+#[path = "acceptance/圧縮前のhdr画像def.rs"]
+mod 圧縮前のhdr画像def;
+#[path = "acceptance/読み戻し画像def.rs"]
+mod 読み戻し画像def;
+#[path = "acceptance/読み戻しの寸法.rs"]
+mod 読み戻しの寸法;
+#[path = "acceptance/報告の行def.rs"]
+mod 報告の行def;
+#[path = "acceptance/世界を読まずに報告を採る実行環境def.rs"]
+mod 世界を読まずに報告を採る実行環境def;
+#[path = "acceptance/報告の区画def.rs"]
+mod 報告の区画def;
+#[path = "acceptance/予約済みの選択肢.rs"]
+mod 予約済みの選択肢;
+#[path = "acceptance/描画検収の実行環境def.rs"]
+mod 描画検収の実行環境def;
+#[path = "acceptance/検収の実行名def.rs"]
+mod 検収の実行名def;
+#[path = "acceptance/実行時アセットルートdef.rs"]
+mod 実行時アセットルートdef;
+#[path = "acceptance/検収シーン名def.rs"]
+mod 検収シーン名def;
 #[cfg(test)]
-mod test_output_place;
-mod world_report_environment;
+#[path = "acceptance/出力の置き場test準備.rs"]
+mod 出力の置き場test準備;
+#[path = "acceptance/世界を読ませて報告を採る実行環境def.rs"]
+mod 世界を読ませて報告を採る実行環境def;
 
-pub use app_executable::アプリの起こし方;
-pub use dump_format::書き出しの形式;
+pub use アプリの起こし方def::アプリの起こし方;
+pub use 書き出しの形式def::書き出しの形式;
 pub use error::{判定Error, 判定ErrorKind, 検収Error};
-pub use exit_report::終了時報告;
-pub use frame_count::描画フレーム数;
-pub use judgment_name::判定の名前;
-pub use judgment_value::判定が比べる値;
-pub use launch_specification::アプリの起動指定;
-pub use pixel_geometry::{画像の幅, 画像の高さ, 画素の横位置, 画素の番号, 画素の縦位置};
-pub use pixel_ratio::画素の占める割合;
-pub use readback_hdr_image::圧縮前のHDR画像;
-pub use readback_image::読み戻し画像;
-pub use report_line::報告の行;
-pub use report_only_environment::世界を読まずに報告を採る実行環境;
-pub use report_section::報告の区画;
-pub use run_environment::{描画検収の実行環境, 検収の1回の実行};
-pub use run_name::検収の実行名;
-pub use runtime_asset_root::実行時アセットルート;
-pub use scene_name::検収シーン名;
-pub use world_report_environment::世界を読ませて報告を採る実行環境;
+pub use 終了時報告def::終了時報告;
+pub use 描画フレーム数def::描画フレーム数;
+pub use 判定の名前def::判定の名前;
+pub use 判定が比べる値def::判定が比べる値;
+pub use アプリの起動指定def::アプリの起動指定;
+pub use 画素の幾何::{画像の幅, 画像の高さ, 画素の横位置, 画素の番号, 画素の縦位置};
+pub use 画素の占める割合def::画素の占める割合;
+pub use 圧縮前のhdr画像def::圧縮前のHDR画像;
+pub use 読み戻し画像def::読み戻し画像;
+pub use 報告の行def::報告の行;
+pub use 世界を読まずに報告を採る実行環境def::世界を読まずに報告を採る実行環境;
+pub use 報告の区画def::報告の区画;
+pub use 描画検収の実行環境def::{描画検収の実行環境, 検収の1回の実行};
+pub use 検収の実行名def::検収の実行名;
+pub use 実行時アセットルートdef::実行時アセットルート;
+pub use 検収シーン名def::検収シーン名;
+pub use 世界を読ませて報告を採る実行環境def::世界を読ませて報告を採る実行環境;
