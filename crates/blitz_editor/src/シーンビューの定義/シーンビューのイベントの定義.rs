@@ -59,7 +59,7 @@ impl<'出来事> シーンビューのイベント<'出来事> {
     /// 前提: マウスのボタンの出来事はシーンビューの出来事の分け方が先に分けており、ここへは渡さない。渡されたら読まない出来事にする。
     pub(super) fn ボタンでない出来事を判定する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
         match ウィンドウの出来事 {
-            WindowEvent::CursorMoved { position, .. } => ウィンドウの中のカーソルの位置::winitの位置から作る(*position).map_or(Self::読まない出来事, Self::カーソルの移動),
+            WindowEvent::CursorMoved { position, .. } => ウィンドウの中のカーソルの位置::from_winitの位置(*position).map_or(Self::読まない出来事, Self::カーソルの移動),
             WindowEvent::ModifiersChanged(修飾キー) => Self::シフトキーの変化(if 修飾キー.state().shift_key() {
                 シフトキーの状態::押している
             } else {

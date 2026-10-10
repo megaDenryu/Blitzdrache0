@@ -50,17 +50,17 @@ impl チャンクの道路 {
     }
 
     /// 切土盛土の計算。制御点が2つ未満の道路は持たない。
-    pub fn 切土盛土を求める(&self) -> Option<道路に合わせた切土盛土> {
+    pub fn calc切土盛土(&self) -> Option<道路に合わせた切土盛土> {
         Some(道路に合わせた切土盛土::from道路(&self.曲線()?, self.設定.全幅(), self.設定.散布除外バッファ(), self.設定.細分割数()))
     }
 
     /// 泥の帯。制御点が2つ未満の道路は持たない。
-    pub fn 泥の帯を求める(&self) -> Option<道路の泥の帯> {
+    pub fn calc泥の帯(&self) -> Option<道路の泥の帯> {
         Some(道路の泥の帯::from道路(&self.曲線()?, self.設定.全幅(), self.設定.細分割数()))
     }
 
     /// 散布の個体を除く、中心線の周りの散布除外バッファの範囲。制御点が2つ未満の道路は持たない(操作の契約(散布)の5)。
-    pub fn 散布の除外を作る(&self) -> Option<散布の除外> {
+    pub fn calc散布の除外(&self) -> Option<散布の除外> {
         Some(散布の除外::from道路(&self.曲線()?, self.設定.散布除外バッファ(), self.設定.細分割数()))
     }
 
@@ -79,7 +79,7 @@ impl チャンクの道路 {
     }
 
     // 番号の点を置き換えた道路と、置き換える前の位置。前提: 番号は列の中にある。
-    pub(crate) fn 点を置き換えた道路(&self, 番号: 道路点の番号, 位置: 道路の制御点) -> (Self, 道路の制御点) {
+    pub(crate) fn with点(&self, 番号: 道路点の番号, 位置: 道路の制御点) -> (Self, 道路の制御点) {
         let mut 列 = self.制御点の列.clone();
         let 前 = std::mem::replace(&mut 列[番号.添字()], 位置);
         (Self { 制御点の列: 列, ..*self }, 前)
@@ -100,7 +100,7 @@ impl チャンクの道路 {
     }
 
     // 設定を置き換えた道路。
-    pub(crate) fn 設定を置き換えた道路(&self, 設定: 道路の設定) -> Self {
+    pub(crate) fn with設定(&self, 設定: 道路の設定) -> Self {
         Self {
             制御点の列: self.制御点の列.clone(), 設定
         }

@@ -63,7 +63,7 @@ impl 道路Command {
         match self {
             Self::道路の一覧を変える { 変更, .. } => 変更.check一覧(一覧)?,
             Self::道路に合わせて切土盛土する { .. } => {
-                if let Some(番号) = 一覧.並び().iter().position(|道路| 道路.切土盛土を求める().is_some_and(|切土盛土| !切土盛土.標本の高さが単精度に収まるか())) {
+                if let Some(番号) = 一覧.並び().iter().position(|道路| 道路.calc切土盛土().is_some_and(|切土盛土| !切土盛土.標本の高さが単精度に収まるか())) {
                     return Err(道路のコマンドの確認Error::曲線の高さが単精度に収まらない { 道路の番号: 番号 });
                 }
             }

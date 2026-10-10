@@ -17,7 +17,7 @@ impl M不変Data for 中心から測った候補の位置 {}
 impl MValueObject for 中心から測った候補の位置 {}
 
 impl 中心から測った候補の位置 {
-    pub(crate) const fn 生成する(東: f64, 南: f64) -> Self {
+    pub(crate) const fn new(東: f64, 南: f64) -> Self {
         Self { 東, 南 }
     }
 
@@ -30,7 +30,7 @@ impl 中心から測った候補の位置 {
     }
 
     // 一辺のチャンクの北西の角から測った位置へ移す。
-    pub(crate) fn 北西の角から測った位置へ移す(&self, 一辺: メートル) -> チャンクの北西の角から測った水平の位置 {
+    pub(crate) fn to北西の角から測った位置(&self, 一辺: メートル) -> チャンクの北西の角から測った水平の位置 {
         チャンクの北西の角から測った水平の位置::fromチャンク中心から測った長さ(大域メートル::new(self.東), 大域メートル::new(self.南), 一辺)
     }
 

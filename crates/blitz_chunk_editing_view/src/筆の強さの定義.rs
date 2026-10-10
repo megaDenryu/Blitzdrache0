@@ -14,7 +14,7 @@ impl MValueObject for 筆の強さ {}
 
 impl 筆の強さ {
     /// 高さが正の有限値であることを確かめて作る。満たさなければ無い。
-    pub fn 生成する(高さ: メートル) -> Option<Self> {
+    pub fn new(高さ: メートル) -> Option<Self> {
         (高さ.値().is_finite() && 高さ.値() > 0.0).then_some(Self(高さ))
     }
 

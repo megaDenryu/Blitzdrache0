@@ -23,7 +23,7 @@ impl 物理画素の実数 {
     }
 
     /// 有限の値から作る。非数と無限大は物理画素の座標にならないため、無い。
-    pub fn 生成する(値: f32) -> Option<Self> {
+    pub fn new(値: f32) -> Option<Self> {
         値.is_finite().then_some(Self { 値 })
     }
 
@@ -34,12 +34,12 @@ impl 物理画素の実数 {
 
     /// 足した値。和が有限でなければ無い。
     pub fn 足す(self, 相手: Self) -> Option<Self> {
-        Self::生成する(self.値 + 相手.値)
+        Self::new(self.値 + 相手.値)
     }
 
     /// 相手を引いた値。差が有限でなければ無い。
     pub fn 引く(self, 相手: Self) -> Option<Self> {
-        Self::生成する(self.値 - 相手.値)
+        Self::new(self.値 - 相手.値)
     }
 
     /// 物理画素の数。画素の位置を割合へ直して光線の向きを求める計算へ渡す。
@@ -101,11 +101,11 @@ mod tests {
 
     #[test]
     fn 有限でない値と和と差は物理画素の実数にならない() {
-        assert!(物理画素の実数::生成する(f32::NAN).is_none());
-        assert!(物理画素の実数::生成する(f32::INFINITY).is_none());
-        let 大きい = 物理画素の実数::生成する(f32::MAX).unwrap();
+        assert!(物理画素の実数::new(f32::NAN).is_none());
+        assert!(物理画素の実数::new(f32::INFINITY).is_none());
+        let 大きい = 物理画素の実数::new(f32::MAX).unwrap();
         assert!(大きい.足す(大きい).is_none());
-        let 差 = 物理画素の実数::生成する(30.5).unwrap().引く(物理画素の実数::from整数の物理画素(10)).unwrap();
+        let 差 = 物理画素の実数::new(30.5).unwrap().引く(物理画素の実数::from整数の物理画素(10)).unwrap();
         assert_eq!(差.物理画素の数(), 20.5);
     }
 

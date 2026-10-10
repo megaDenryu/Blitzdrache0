@@ -1,5 +1,5 @@
 //! ウィンドウの中のカーソルの位置: OSが知らせるカーソルの位置を、ウィンドウの内容の左上を原点とし、右と下へ物理画素の実数で測って持つ値。
-//! winit の倍精度の位置を受けて物理画素の実数へ狭めるのは、この型の `winitの位置から作る` の1か所だけであり、ほかの場所はこの型で受け渡す。
+//! winit の倍精度の位置を受けて物理画素の実数へ狭めるのは、この型の `from_winitの位置` の1か所だけであり、ほかの場所はこの型で受け渡す。
 
 use blitz_chunk_editing_view::シーンビューの中の画素の位置;
 use blitz_design::{MValueObject, M不変Data};
@@ -19,8 +19,8 @@ impl MValueObject for ウィンドウの中のカーソルの位置 {}
 
 impl ウィンドウの中のカーソルの位置 {
     /// winit が知らせた物理画素の位置から作る。OSが単精度の有限の値に収まらない位置を知らせたら、カーソルの位置にならないため無い。
-    pub(crate) fn winitの位置から作る(位置: PhysicalPosition<f64>) -> Option<Self> {
-        let 狭める = |値: f64| blitz_math::to単精度の無次元量(値).ok().and_then(物理画素の実数::生成する);
+    pub(crate) fn from_winitの位置(位置: PhysicalPosition<f64>) -> Option<Self> {
+        let 狭める = |値: f64| blitz_math::to単精度の無次元量(値).ok().and_then(物理画素の実数::new);
         Some(Self {
             横: 狭める(位置.x)?, 縦: 狭める(位置.y)?
         })
@@ -48,7 +48,7 @@ impl ウィンドウの中のカーソルの位置 {
     }
 
     /// この位置を、矩形の左上から右と下へ測った位置へ写す。矩形の外の位置も写す(筆のドラッグは欄の外へ出ても続くため)。矩形の角が整数の物理画素の座標に収まらないか、差が有限でなければ無い。
-    pub(crate) fn 矩形の中の位置へ写す(self, 矩形: シーンを描く矩形) -> Option<シーンビューの中の画素の位置> {
+    pub(crate) fn to矩形の中の位置(self, 矩形: シーンを描く矩形) -> Option<シーンビューの中の画素の位置> {
         let 右へ = self.横.引く(整数の物理画素(矩形.原点().横())?)?;
         let 下へ = self.縦.引く(整数の物理画素(矩形.原点().縦())?)?;
         Some(シーンビューの中の画素の位置::左上から測って作る(右へ, 下へ))
@@ -69,7 +69,7 @@ mod tests {
     use super::ウィンドウの中のカーソルの位置;
 
     fn 位置(winitの位置: PhysicalPosition<f64>) -> ウィンドウの中のカーソルの位置 {
-        ウィンドウの中のカーソルの位置::winitの位置から作る(winitの位置).unwrap()
+        ウィンドウの中のカーソルの位置::from_winitの位置(winitの位置).unwrap()
     }
 
     #[test]
@@ -86,7 +86,7 @@ mod tests {
     #[test]
     fn 有限でない位置と単精度に収まらない位置はカーソルの位置にならない() {
         for 横 in [f64::NAN, f64::INFINITY, 1.0e300] {
-            assert_eq!(ウィンドウの中のカーソルの位置::winitの位置から作る(PhysicalPosition::new(横, 30.0)), None);
+            assert_eq!(ウィンドウの中のカーソルの位置::from_winitの位置(PhysicalPosition::new(横, 30.0)), None);
         }
     }
 }
