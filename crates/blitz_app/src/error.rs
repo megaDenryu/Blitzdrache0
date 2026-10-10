@@ -79,7 +79,7 @@ pub(crate) enum 起動Error {
     #[error("描画束の往復で、レンダラーの布の付け外しが期待と食い違った(期待: {0:?})")]
     布の付け外しの期待外れ(crate::smoke::布の付け外しの期待),
     #[error("そのフレームの露出倍率を組めない: {0}")]
-    露出倍率不正(#[from] blitz_appearance::露出倍率エラー),
+    露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
     世界の形を尋ねる口の失敗(#[from] crate::world_execution::contract::世界の形を尋ねる口の実装Error),
     #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]

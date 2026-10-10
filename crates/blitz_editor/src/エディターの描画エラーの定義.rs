@@ -1,6 +1,6 @@
 //! エディターの描画エラー: ウィンドウを開いた後の1回の描画の途中で起こる失敗。
 
-use blitz_appearance::露出倍率エラー;
+use blitz_appearance::露出倍率Error;
 use blitz_chunk_editing_view::地面の表示Error;
 use blitz_display::表示の据え付けの定義::{表示の据え付けError, 論理座標の矩形Error};
 use blitz_render::レンダラーエラー;
@@ -17,7 +17,7 @@ pub(crate) enum エディターの描画エラー {
     #[error("描画項目の発行の受け皿を詰め直せなかった: {0}")]
     描画項目を詰め直せなかった(#[from] 描画入力の変換Error),
     #[error("見え方の露出倍率を作れなかった: {0}")]
-    露出倍率を作れなかった(#[from] 露出倍率エラー),
+    露出倍率を作れなかった(#[from] 露出倍率Error),
     #[error("レンダラーが描画に失敗した: {0}")]
     レンダラーが失敗した(#[from] レンダラーエラー),
     #[error("地面を焼いて表示するか表示し直すことができなかった: {0}")]
