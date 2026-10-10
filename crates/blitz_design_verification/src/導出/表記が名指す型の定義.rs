@@ -44,7 +44,7 @@ impl フレーム型 {
     }
 
     /// その名前が一覧に載ったフレーム型なら、その型を返す。
-    pub fn 名前から探す(名前: &str) -> Option<フレーム型> {
+    pub fn find名前のフレーム型(名前: &str) -> Option<フレーム型> {
         Self::一覧().find(|型| 型.名前 == 名前)
     }
 
@@ -68,7 +68,7 @@ pub struct 表記が名指す型 {
 
 impl 表記が名指す型 {
     /// 座標系を持たない型の名前から組む。
-    pub fn 名前から生成する(名前: &str) -> Self {
+    pub fn from名前(名前: &str) -> Self {
         Self {
             名前: 名前.to_string(),
             座標系の一覧: Vec::new(),

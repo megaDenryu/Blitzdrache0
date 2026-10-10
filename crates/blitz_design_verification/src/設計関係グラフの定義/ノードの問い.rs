@@ -22,7 +22,7 @@ pub struct ノードの一覧 {
 
 impl ノードの一覧 {
     /// グラフの組み立てが、同じ識別子で同じ種類の概念を1件にまとめた一覧から組む。
-    pub(super) fn 生成する(概念一覧: Vec<設計概念ノード>) -> Self {
+    pub(super) fn new(概念一覧: Vec<設計概念ノード>) -> Self {
         Self { 概念一覧 }
     }
 

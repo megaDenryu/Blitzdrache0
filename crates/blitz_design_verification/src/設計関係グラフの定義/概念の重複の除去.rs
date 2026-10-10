@@ -15,7 +15,7 @@ pub struct 重複を除いた概念一覧と同一性の衝突 {
 
 impl 重複を除いた概念一覧と同一性の衝突 {
     /// 概念の一覧から重複を除き、同一性の衝突を見つける。
-    pub fn 概念一覧から生成する(概念一覧: Vec<設計概念ノード>) -> Self {
+    pub fn from概念一覧(概念一覧: Vec<設計概念ノード>) -> Self {
         let mut 済みの組 = HashSet::new();
         let mut 先に現れた種類 = HashMap::new();
         let mut 重複を除いた概念一覧 = Vec::new();
@@ -28,7 +28,7 @@ impl 重複を除いた概念一覧と同一性の衝突 {
                 Entry::Vacant(空き) => {
                     空き.insert(概念.種類());
                 }
-                Entry::Occupied(先の種類) => 同一性の衝突一覧.push(同一性の衝突::生成する(概念.識別子().clone(), *先の種類.get(), 概念.種類())),
+                Entry::Occupied(先の種類) => 同一性の衝突一覧.push(同一性の衝突::new(概念.識別子().clone(), *先の種類.get(), 概念.種類())),
             }
             重複を除いた概念一覧.push(概念);
         }
