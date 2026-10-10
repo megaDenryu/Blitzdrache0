@@ -10,7 +10,7 @@ use ash::vk;
 
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::frame::draw_commands::u32を丸めずf32へ変換する;
+use crate::vulkan::frame::draw_commands::to_f32丸めず;
 use crate::vulkan::frame::空描画入力;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
 
@@ -36,8 +36,8 @@ pub(super) fn 空パスを宣言する<'a>(
             let viewport一覧 = [vk::Viewport::default()
                 .x(0.0)
                 .y(0.0)
-                .width(u32を丸めずf32へ変換する(寸法.width))
-                .height(u32を丸めずf32へ変換する(寸法.height))
+                .width(to_f32丸めず(寸法.width))
+                .height(to_f32丸めず(寸法.height))
                 .min_depth(0.0)
                 .max_depth(1.0)];
             let シザー一覧 = [vk::Rect2D {

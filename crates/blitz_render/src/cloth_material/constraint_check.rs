@@ -6,18 +6,18 @@
 //! 定数の組が正本と突き合わせる。
 
 use super::coloring::拘束1件のバイト数;
-use super::length_check::{四バイトを読む, 添字をusizeへ変換する};
+use super::length_check::{四バイトを読む, to_usizeの添字};
 use super::{布の彩色の区間, 布素材の生成Error};
 
 /// 前提: バイト列の長さは拘束1件のバイト数の倍数であり、区間一覧は先頭から隙間なく拘束を覆う(どちらも`coloring`が先に検証する)。
 pub(super) fn check拘束の内容(バイト列: &[u8], 粒子数: u32, 区間一覧: &[布の彩色の区間]) -> Result<(), 布素材の生成Error> {
-    let mut 端点を使った色 = vec![0usize; 添字をusizeへ変換する(粒子数)]; // 0は未使用、それ以外は色番号 + 1
+    let mut 端点を使った色 = vec![0usize; to_usizeの添字(粒子数)]; // 0は未使用、それ以外は色番号 + 1
     for (色番号, 区間) in 区間一覧.iter().enumerate() {
         for 拘束番号 in 区間.開始..区間.開始 + 区間.本数 {
             let 読み = 拘束の引数の読み::読む(バイト列, 拘束番号);
             読み.check定義域(拘束番号, 粒子数)?;
             for 添字 in [読み.a, 読み.b] {
-                let 印 = &mut 端点を使った色[添字をusizeへ変換する(添字)];
+                let 印 = &mut 端点を使った色[to_usizeの添字(添字)];
                 if *印 == 色番号 + 1 {
                     return Err(布素材の生成Error::同じ色の拘束が粒子を共有する { 色番号, 拘束番号, 添字 });
                 }
@@ -38,7 +38,7 @@ struct 拘束の引数の読み {
 
 impl 拘束の引数の読み {
     fn 読む(バイト列: &[u8], 拘束番号: u32) -> Self {
-        let 開始 = 添字をusizeへ変換する(拘束番号) * 拘束1件のバイト数;
+        let 開始 = to_usizeの添字(拘束番号) * 拘束1件のバイト数;
         Self {
             a: u32::from_le_bytes(四バイトを読む(バイト列, 開始)),
             b: u32::from_le_bytes(四バイトを読む(バイト列, 開始 + 4)),

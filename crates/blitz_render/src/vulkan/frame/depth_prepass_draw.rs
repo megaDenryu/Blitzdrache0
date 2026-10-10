@@ -9,14 +9,14 @@
 
 use ash::vk;
 
-use super::draw_commands::u32を丸めずf32へ変換する;
+use super::draw_commands::to_f32丸めず;
 use super::{shared_set_bind, ジオメトリ入力, 共有セット束縛};
 use crate::vulkan::command_sink::GPU命令の積み先;
 
 pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, ジオメトリ一覧: &[ジオメトリ入力], 共有: 共有セット束縛<'_>) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
-    let viewport = vk::Viewport::default().width(u32を丸めずf32へ変換する(寸法.width)).height(u32を丸めずf32へ変換する(寸法.height)).min_depth(0.0).max_depth(1.0);
+    let viewport = vk::Viewport::default().width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0);
     let シザー = vk::Rect2D::default().extent(寸法);
     // 安全性: command_bufferは記録中で、pipelineと全対象のバッファ・ディスクリプタセットは生成済み。
     unsafe {

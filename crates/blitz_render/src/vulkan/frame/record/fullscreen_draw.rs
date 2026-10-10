@@ -5,7 +5,7 @@
 use ash::vk;
 
 use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::frame::draw_commands::u32を丸めずf32へ変換する;
+use crate::vulkan::frame::draw_commands::to_f32丸めず;
 use crate::vulkan::graph::クリア指定;
 
 /// 前提: command_bufferは記録中で、pipeline・layout・ディスクリプタセットは互換の組として
@@ -14,10 +14,10 @@ pub(super) fn コマンドを積む(積み先: GPU命令の積み先<'_>, pipeli
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let viewport = vk::Viewport::default()
-        .x(i32を丸めずf32へ変換する(描く範囲.offset.x))
-        .y(i32を丸めずf32へ変換する(描く範囲.offset.y))
-        .width(u32を丸めずf32へ変換する(描く範囲.extent.width))
-        .height(u32を丸めずf32へ変換する(描く範囲.extent.height))
+        .x(to_f32丸めず符号付き(描く範囲.offset.x))
+        .y(to_f32丸めず符号付き(描く範囲.offset.y))
+        .width(to_f32丸めず(描く範囲.extent.width))
+        .height(to_f32丸めず(描く範囲.extent.height))
         .min_depth(0.0)
         .max_depth(1.0);
     let viewport一覧 = [viewport];
@@ -46,7 +46,7 @@ pub(super) fn 画像の全体(寸法: vk::Extent2D) -> vk::Rect2D {
 }
 
 /// 描く範囲の左上の角(画素の位置。提示画像の寸法の内側でありi32の範囲は実運用で16ビットに収まる)をビューポートの座標へ変換する。i32からf32へはFromが無いため、i16を経由してasキャストを避ける。
-pub(super) fn i32を丸めずf32へ変換する(値: i32) -> f32 {
+pub(super) fn to_f32丸めず符号付き(値: i32) -> f32 {
     f32::from(i16::try_from(値).unwrap_or_else(|_| panic!("描く範囲の原点がi16に収まらない: {値}")))
 }
 

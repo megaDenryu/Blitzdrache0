@@ -51,12 +51,12 @@ fn 記録する(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力,
     let viewport = vk::Viewport::default()
         .x(0.0)
         .y(0.0)
-        .width(寸法幅をf32へ変換する(寸法.width))
-        .height(寸法幅をf32へ変換する(寸法.height))
+        .width(to_f32の寸法幅(寸法.width))
+        .height(to_f32の寸法幅(寸法.height))
         .min_depth(0.0)
         .max_depth(1.0);
     let viewport一覧 = [viewport];
-    let 画面寸法バイト列 = 画面寸法プッシュ定数バイト列を作る(寸法);
+    let 画面寸法バイト列 = to画面寸法プッシュ定数バイト列(寸法);
     let 頂点バッファ一覧 = [ui入力.頂点バッファ];
     let 頂点ずらし量一覧 = [0u64];
 
@@ -84,9 +84,9 @@ fn 記録する(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力,
     }
 }
 
-fn 画面寸法プッシュ定数バイト列を作る(寸法: vk::Extent2D) -> [u8; 8] {
-    let 幅 = 寸法幅をf32へ変換する(寸法.width);
-    let 高さ = 寸法幅をf32へ変換する(寸法.height);
+fn to画面寸法プッシュ定数バイト列(寸法: vk::Extent2D) -> [u8; 8] {
+    let 幅 = to_f32の寸法幅(寸法.width);
+    let 高さ = to_f32の寸法幅(寸法.height);
     let mut バイト列 = [0u8; 8];
     バイト列[0..4].copy_from_slice(&幅.to_le_bytes());
     バイト列[4..8].copy_from_slice(&高さ.to_le_bytes());
@@ -96,7 +96,7 @@ fn 画面寸法プッシュ定数バイト列を作る(寸法: vk::Extent2D) -> 
 /// ウィンドウ寸法(u32、実運用では65535を超えない)をf32へ変換する。
 /// u32→f32はFrom/TryFromが無いため、u16を経由してasキャストを避ける
 /// (`vulkan::frame::draw_commands`と同じ変換の規則)。
-fn 寸法幅をf32へ変換する(値: u32) -> f32 {
+fn to_f32の寸法幅(値: u32) -> f32 {
     let 値u16 = u16::try_from(値).unwrap_or_else(|_| panic!("ウィンドウ寸法がu16に収まらない: {値}"));
     f32::from(値u16)
 }

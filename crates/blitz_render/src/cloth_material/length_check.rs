@@ -20,6 +20,6 @@ pub(super) fn 四バイトを読む(バイト列: &[u8], 開始: usize) -> [u8; 
     [バイト列[開始], バイト列[開始 + 1], バイト列[開始 + 2], バイト列[開始 + 3]]
 }
 
-pub(super) fn 添字をusizeへ変換する(値: u32) -> usize {
+pub(super) fn to_usizeの添字(値: u32) -> usize {
     usize::try_from(値).unwrap_or_else(|_| panic!("添字{値}がusizeに収まらない"))
 }

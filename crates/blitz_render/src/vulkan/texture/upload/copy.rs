@@ -17,7 +17,7 @@ use crate::vulkan::command_sink::GPU命令の積み先;
 pub(super) fn 原寸の段を画像へコピーする(積み先: GPU命令の積み先<'_>, ステージングバッファ: vk::Buffer, image: vk::Image, 幅: u32, 高さ: u32) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
-    let 領域 = コピー領域を組み立てる(0, 0, 幅, 高さ);
+    let 領域 = toコピー領域(0, 0, 幅, 高さ);
     // 安全性: command_bufferは積み込み中。imageはTRANSFER_DST_OPTIMALへ切り替え済み。
     // ステージングバッファは呼び出し元が原寸の画素列と同じ長さで確保・書き込み済み。
     unsafe {
@@ -34,7 +34,7 @@ pub(super) fn 全段を画像へコピーする(積み先: GPU命令の積み先
     for (添字, バイト列) in 素材.段ごとのバイト列().iter().enumerate() {
         let 段番号 = u32::try_from(添字).unwrap_or_else(|_| panic!("縮小段の段番号{添字}が32ビットに収まらない"));
         let (段の幅, 段の高さ) = calc縮小段の幅と高さ(素材.幅(), 素材.高さ(), 段番号);
-        領域一覧.push(コピー領域を組み立てる(開始位置, 段番号, 段の幅, 段の高さ));
+        領域一覧.push(toコピー領域(開始位置, 段番号, 段の幅, 段の高さ));
         let 段のバイト数 = vk::DeviceSize::try_from(バイト列.len()).unwrap_or_else(|_| panic!("縮小段{段番号}のバイト数が64ビットに収まらない"));
         開始位置 += 段のバイト数;
     }
@@ -46,7 +46,7 @@ pub(super) fn 全段を画像へコピーする(積み先: GPU命令の積み先
 }
 
 /// バッファ内の並びに隙間を作らないため、行の長さと高さを0にして「範囲の寸法どおりに詰まっている」ことを表す。
-fn コピー領域を組み立てる(開始位置: vk::DeviceSize, 段番号: u32, 段の幅: u32, 段の高さ: u32) -> vk::BufferImageCopy {
+fn toコピー領域(開始位置: vk::DeviceSize, 段番号: u32, 段の幅: u32, 段の高さ: u32) -> vk::BufferImageCopy {
     vk::BufferImageCopy::default()
         .buffer_offset(開始位置)
         .buffer_row_length(0)

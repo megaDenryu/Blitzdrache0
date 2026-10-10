@@ -53,6 +53,6 @@ impl GPU資源の確保係<'_> {
             self.device.メモリを解放する(memory);
             return Err(誤り.into());
         }
-        Ok(専用メモリ付きバッファ::組にする(buffer, memory, 要件.size))
+        Ok(専用メモリ付きバッファ::fromバッファとメモリと確保バイト数(buffer, memory, 要件.size))
     }
 }

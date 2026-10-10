@@ -65,7 +65,7 @@ impl 材質の登録状態 {
     }
 
     /// 登録簿の内容で世代を構築し終えた側が呼ぶ。次に束を出し入れするまで作り直しを起こさない。
-    pub(in crate::vulkan::material_table) fn 世代へ反映済みにする(&mut self) {
+    pub(in crate::vulkan::material_table) fn set世代へ反映済み(&mut self) {
         self.世代の作り直しが要るか = false;
     }
 

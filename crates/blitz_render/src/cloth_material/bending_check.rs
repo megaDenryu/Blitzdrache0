@@ -6,7 +6,7 @@
 //! `cargo xtask conform`の定数の組が正本と突き合わせる。0本の布(一辺2の格子は斜め1本を持つが、検査の最小の材料は持たない)も許す。
 
 use super::coloring::check区間の並び;
-use super::length_check::{四バイトを読む, 添字をusizeへ変換する};
+use super::length_check::{四バイトを読む, to_usizeの添字};
 use super::{布の彩色の区間, 布素材の生成Error};
 
 pub(super) const 曲げ拘束1件のバイト数: usize = 24;
@@ -25,7 +25,7 @@ impl 曲げ拘束の数 {
     }
 
     pub(super) fn 配列の長さ(self) -> usize {
-        添字をusizeへ変換する(self.0)
+        to_usizeの添字(self.0)
     }
 }
 
@@ -35,13 +35,13 @@ pub(super) fn check曲げ拘束の内容(バイト列: &[u8], 粒子数: u32, �
     }
     let 本数 = u32::try_from(バイト列.len() / 曲げ拘束1件のバイト数).unwrap_or_else(|_| panic!("曲げ拘束の数がu32に収まらない"));
     check区間の並び(区間一覧, 本数, 布の曲げの彩色の色数上限)?;
-    let mut 点を使った色 = vec![0usize; 添字をusizeへ変換する(粒子数)]; // 0は未使用、それ以外は色番号 + 1
+    let mut 点を使った色 = vec![0usize; to_usizeの添字(粒子数)]; // 0は未使用、それ以外は色番号 + 1
     for (色番号, 区間) in 区間一覧.iter().enumerate() {
         for 拘束番号 in 区間.開始..区間.開始 + 区間.本数 {
             let 読み = 曲げ拘束の引数の読み::読む(バイト列, 拘束番号);
             読み.check定義域(拘束番号, 粒子数)?;
             for 添字 in 読み.点一覧 {
-                let 印 = &mut 点を使った色[添字をusizeへ変換する(添字)];
+                let 印 = &mut 点を使った色[to_usizeの添字(添字)];
                 if *印 == 色番号 + 1 {
                     return Err(布素材の生成Error::同じ色の曲げ拘束が粒子を共有する { 色番号, 拘束番号, 添字 });
                 }
@@ -61,7 +61,7 @@ struct 曲げ拘束の引数の読み {
 
 impl 曲げ拘束の引数の読み {
     fn 読む(バイト列: &[u8], 拘束番号: u32) -> Self {
-        let 開始 = 添字をusizeへ変換する(拘束番号) * 曲げ拘束1件のバイト数;
+        let 開始 = to_usizeの添字(拘束番号) * 曲げ拘束1件のバイト数;
         let 語 = |番目: usize| 四バイトを読む(バイト列, 開始 + 番目 * 4);
         Self {
             点一覧: [u32::from_le_bytes(語(0)), u32::from_le_bytes(語(1)), u32::from_le_bytes(語(2)), u32::from_le_bytes(語(3))],

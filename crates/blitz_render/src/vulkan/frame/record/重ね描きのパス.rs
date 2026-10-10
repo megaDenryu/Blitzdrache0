@@ -5,10 +5,10 @@
 
 use ash::vk;
 
-use super::fullscreen_draw::i32を丸めずf32へ変換する;
+use super::fullscreen_draw::to_f32丸めず符号付き;
 use crate::extent::シーンを描く矩形;
 use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::frame::draw_commands::u32を丸めずf32へ変換する;
+use crate::vulkan::frame::draw_commands::to_f32丸めず;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::重ね描き::{重ね描きのプッシュ定数, 重ね描き描画入力};
 
@@ -34,10 +34,10 @@ fn 記録する(積み先: GPU命令の積み先<'_>, 入力: &重ね描き描�
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let viewport一覧 = [vk::Viewport::default()
-        .x(i32を丸めずf32へ変換する(描く範囲.offset.x))
-        .y(i32を丸めずf32へ変換する(描く範囲.offset.y))
-        .width(u32を丸めずf32へ変換する(描く範囲.extent.width))
-        .height(u32を丸めずf32へ変換する(描く範囲.extent.height))
+        .x(to_f32丸めず符号付き(描く範囲.offset.x))
+        .y(to_f32丸めず符号付き(描く範囲.offset.y))
+        .width(to_f32丸めず(描く範囲.extent.width))
+        .height(to_f32丸めず(描く範囲.extent.height))
         .min_depth(0.0)
         .max_depth(1.0)];
     let シザー一覧 = [描く範囲];

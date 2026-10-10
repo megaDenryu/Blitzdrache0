@@ -9,7 +9,7 @@ pub(crate) struct 非ゼロ寸法(ウィンドウ寸法);
 
 impl 非ゼロ寸法 {
     /// 幅・高さのどちらかが0なら生成しない。呼び出し側はこの`None`で最小化を判別する。
-    pub(crate) fn 生成する(寸法: ウィンドウ寸法) -> Option<Self> {
+    pub(crate) fn fromウィンドウ寸法(寸法: ウィンドウ寸法) -> Option<Self> {
         if 寸法.ゼロ寸法か() { None } else { Some(Self(寸法)) }
     }
 

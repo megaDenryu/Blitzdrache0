@@ -48,8 +48,8 @@ impl XPBD計測素材 {
         if 点の数 == 0 || 拘束の数 == 0 {
             return Err(XPBD計測素材の生成Error::空のグラフ { 点の数, 拘束の数 });
         }
-        let 点 = u32の件数をusizeへ変換する(点の数);
-        let 拘束 = u32の件数をusizeへ変換する(拘束の数);
+        let 点 = to_usizeの件数(点の数);
+        let 拘束 = to_usizeの件数(拘束の数);
         check長さ("点の状態バイト列", 点の状態バイト列.len(), 点 * 16)?;
         check長さ("拘束の引数バイト列", 拘束の引数バイト列.len(), 拘束 * 16)?;
         check長さ("隣接の区間バイト列", 隣接の区間バイト列.len(), (点 + 1) * 4)?;
@@ -77,6 +77,6 @@ fn check長さ(名前: &'static str, 実際: usize, 期待: usize) -> Result<(),
     Ok(())
 }
 
-fn u32の件数をusizeへ変換する(値: u32) -> usize {
+fn to_usizeの件数(値: u32) -> usize {
     usize::try_from(値).unwrap_or_else(|_| panic!("数がusizeに収まらない: {値}"))
 }
