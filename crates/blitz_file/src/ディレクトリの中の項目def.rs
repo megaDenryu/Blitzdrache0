@@ -2,8 +2,8 @@
 
 use std::path::PathBuf;
 
-use super::絶対ディレクトリパスの定義::絶対ディレクトリパス;
-use super::絶対ファイルパスの定義::絶対ファイルパス;
+use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
+use super::絶対ファイルパスdef::絶対ファイルパス;
 
 /// ディレクトリの直下に在った1件。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

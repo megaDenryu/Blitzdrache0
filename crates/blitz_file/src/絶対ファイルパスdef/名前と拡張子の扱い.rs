@@ -5,8 +5,8 @@
 
 use std::ffi::OsString;
 
-use super::super::拡張子の定義::拡張子;
-use super::super::絶対ディレクトリパスの定義::絶対ディレクトリパス;
+use super::super::拡張子def::拡張子;
+use super::super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 use super::絶対ファイルパス;
 
 impl 絶対ファイルパス {

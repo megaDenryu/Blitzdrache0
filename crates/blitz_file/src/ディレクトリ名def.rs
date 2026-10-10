@@ -8,7 +8,7 @@ use std::borrow::Cow;
 use std::fmt;
 
 use super::名前の字の検査;
-use super::名前を作れない理由の定義::名前の生成Error;
+use super::名前を作れない理由def::名前の生成Error;
 
 /// ディレクトリの名前1つ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

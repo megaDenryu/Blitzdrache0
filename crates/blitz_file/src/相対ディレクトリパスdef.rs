@@ -7,12 +7,12 @@
 use std::fmt;
 use std::path::Component;
 
-use super::ディレクトリ名の定義::ディレクトリ名;
-use super::ファイル名の定義::ファイル名;
-use super::ファイル名の雛形の定義::ファイル名の雛形;
-use super::相対ファイルパスの定義::相対ファイルパス;
-use super::相対ファイルパスの雛形の定義::相対ファイルパスの雛形;
-use super::絶対ディレクトリパスの定義::絶対ディレクトリパス;
+use super::ディレクトリ名def::ディレクトリ名;
+use super::ファイル名def::ファイル名;
+use super::ファイル名の雛形def::ファイル名の雛形;
+use super::相対ファイルパスdef::相対ファイルパス;
+use super::相対ファイルパスの雛形def::相対ファイルパスの雛形;
+use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 
 /// ルートからの相対のディレクトリ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, PartialOrd, Ord)]

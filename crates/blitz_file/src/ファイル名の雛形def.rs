@@ -4,9 +4,9 @@
 
 use std::fmt;
 
-use super::ファイル名の定義::ファイル名;
+use super::ファイル名def::ファイル名;
 use super::名前の字の検査;
-use super::名前を作れない理由の定義::名前の生成Error;
+use super::名前を作れない理由def::名前の生成Error;
 
 /// 鍵を1つ入れてファイル名を作る雛形。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

@@ -4,10 +4,10 @@
 
 use std::fmt;
 
-use super::ファイル名の雛形の定義::ファイル名の雛形;
-use super::名前を作れない理由の定義::名前の生成Error;
-use super::絶対ディレクトリパスの定義::絶対ディレクトリパス;
-use super::絶対ファイルパスの定義::絶対ファイルパス;
+use super::ファイル名の雛形def::ファイル名の雛形;
+use super::名前を作れない理由def::名前の生成Error;
+use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
+use super::絶対ファイルパスdef::絶対ファイルパス;
 
 /// 実際のディレクトリの直下の、鍵を入れて名前を決めるファイル。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

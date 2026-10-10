@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use super::ファイル名の雛形の定義::ファイル名の雛形;
-use super::相対ディレクトリパスの定義::相対ディレクトリパス;
+use super::ファイル名の雛形def::ファイル名の雛形;
+use super::相対ディレクトリパスdef::相対ディレクトリパス;
 
 /// ルートからの相対のディレクトリと、その直下のファイル名の雛形。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

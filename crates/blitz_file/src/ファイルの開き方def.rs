@@ -5,7 +5,7 @@
 
 use std::fs::{File, OpenOptions};
 
-use super::絶対ファイルパスの定義::絶対ファイルパス;
+use super::絶対ファイルパスdef::絶対ファイルパス;
 
 /// ファイルを書き込み先として開く形。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

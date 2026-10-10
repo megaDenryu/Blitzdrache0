@@ -7,8 +7,8 @@ use std::borrow::Cow;
 use std::fmt;
 
 use super::名前の字の検査;
-use super::名前を作れない理由の定義::名前の生成Error;
-use super::拡張子の定義::拡張子;
+use super::名前を作れない理由def::名前の生成Error;
+use super::拡張子def::拡張子;
 
 /// ファイル1つの名前。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

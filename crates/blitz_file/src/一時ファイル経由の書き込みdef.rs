@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::親のディレクトリの扱いの定義::親のディレクトリの扱い;
+use super::親のディレクトリの扱いdef::親のディレクトリの扱い;
 
 /// 保存先と同じディレクトリの一時ファイルへ書いてから保存先へ改名する書き込み。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

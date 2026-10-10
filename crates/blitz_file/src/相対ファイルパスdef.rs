@@ -5,11 +5,11 @@
 
 use std::fmt;
 
-use super::ディレクトリ名の定義::ディレクトリ名;
-use super::ファイル名の定義::ファイル名;
-use super::相対ディレクトリパスの定義::相対ディレクトリパス;
-use super::絶対ディレクトリパスの定義::絶対ディレクトリパス;
-use super::絶対ファイルパスの定義::絶対ファイルパス;
+use super::ディレクトリ名def::ディレクトリ名;
+use super::ファイル名def::ファイル名;
+use super::相対ディレクトリパスdef::相対ディレクトリパス;
+use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
+use super::絶対ファイルパスdef::絶対ファイルパス;
 
 /// ルートからの相対のファイル。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

@@ -5,7 +5,7 @@
 
 use std::path::PathBuf;
 
-use super::super::ルートを作れない理由の定義::ルートの生成Error;
+use super::super::ルートを作れない理由def::ルートの生成Error;
 use super::絶対ファイルパス;
 
 impl 絶対ファイルパス {
