@@ -16,7 +16,7 @@ impl<道具: Clone + PartialEq, 操作: Clone + PartialEq> MValueObject for 道�
 
 impl<道具, 操作> 道具のパネルの新しい値と求める操作<道具, 操作> {
     /// 新しい値と、開いているファイルへ求める操作(求めなければ無い)の組を作る。
-    pub fn 生成する(新しい値: 道具, 求める操作: Option<操作>) -> Self {
+    pub fn new(新しい値: 道具, 求める操作: Option<操作>) -> Self {
         Self { 新しい値, 求める操作 }
     }
 

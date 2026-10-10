@@ -10,7 +10,7 @@ impl M不変Data for 操作の表示の文言 {}
 impl MValueObject for 操作の表示の文言 {}
 impl 操作の表示の文言 {
     /// 文言は操作の識別子を受ける。
-    pub const fn 生成する(操作: 画面から求めた操作) -> Self {
+    pub const fn new(操作: 画面から求めた操作) -> Self {
         Self(操作)
     }
     /// 文言は固定の名前を借り、編集モードの名前だけ道具から受ける。

@@ -16,9 +16,9 @@ impl 操作の固定の表記 {
     pub(crate) fn 宣言から読む(宣言: &エディターの操作の宣言) -> Option<&'static Self> {
         // 宣言は変わらないため、表示の値も全画面で共有し、一度だけ組み立てる。
         static 全部の表記: OnceLock<Vec<操作の固定の表記>> = OnceLock::new();
-        全部の表記.get_or_init(|| エディターの操作の一覧.iter().map(Self::近道と説明を作る).collect()).iter().find(|表記| 表記.宣言に合うか(宣言))
+        全部の表記.get_or_init(|| エディターの操作の一覧.iter().map(Self::from宣言).collect()).iter().find(|表記| 表記.宣言に合うか(宣言))
     }
-    fn 近道と説明を作る(宣言: &エディターの操作の宣言) -> Self {
+    fn from宣言(宣言: &エディターの操作の宣言) -> Self {
         let 近道の表記 = 宣言.近道().並べる().map(|キー| キー.表記()).collect::<Vec<_>>().join(" / ");
         let ボタンの説明 = 宣言.文言().固定の名前と説明().map(|(_, 説明)| if 近道の表記.is_empty() { 説明.to_string() } else { format!("{説明} ({近道の表記})") });
         Self {

@@ -23,8 +23,8 @@ fn 同じキーの組み合わせを2つの行の近道にしていない() {
 
 #[test]
 fn 表記は修飾キーをctrlとshiftとaltの順で前に付ける() {
-    let 名前を付けて保存 = 近道のキー::生成する(Modifiers::COMMAND.plus(Modifiers::SHIFT), Key::S, キーの読み方::文字で読む);
+    let 名前を付けて保存 = 近道のキー::new(Modifiers::COMMAND.plus(Modifiers::SHIFT), Key::S, キーの読み方::文字で読む);
     assert_eq!(名前を付けて保存.表記(), "Ctrl+Shift+S");
-    assert_eq!(近道のキー::生成する(Modifiers::ALT, Key::F4, キーの読み方::OSが受け持つ).表記(), "Alt+F4");
-    assert_eq!(近道のキー::生成する(Modifiers::NONE, Key::OpenBracket, キーの読み方::文字で読む).表記(), "[");
+    assert_eq!(近道のキー::new(Modifiers::ALT, Key::F4, キーの読み方::OSが受け持つ).表記(), "Alt+F4");
+    assert_eq!(近道のキー::new(Modifiers::NONE, Key::OpenBracket, キーの読み方::文字で読む).表記(), "[");
 }

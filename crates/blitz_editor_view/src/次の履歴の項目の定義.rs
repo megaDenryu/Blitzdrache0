@@ -15,7 +15,7 @@ impl M不変Data for 次の履歴の項目 {}
 impl MValueObject for 次の履歴の項目 {}
 impl 次の履歴の項目 {
     /// 項目は両方の操作の名前を受ける。名前が無い操作は戻せない。
-    pub fn 生成する(取り消す操作の名前: Option<履歴の操作の名前>, やり直す操作の名前: Option<履歴の操作の名前>) -> Self {
+    pub fn new(取り消す操作の名前: Option<履歴の操作の名前>, やり直す操作の名前: Option<履歴の操作の名前>) -> Self {
         Self {
             取り消す操作の名前, やり直す操作の名前
         }

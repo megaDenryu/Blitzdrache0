@@ -13,9 +13,9 @@ impl MValueObject for 是正方法 {}
 
 impl 是正方法 {
     /// 文が空でないことを確かめて是正方法として包む。
-    pub fn try_new(本文: String) -> Result<Self, 是正方法の失敗> {
+    pub fn try_new(本文: String) -> Result<Self, 是正方法の生成Error> {
         if 本文.is_empty() {
-            return Err(是正方法の失敗::本文が空である);
+            return Err(是正方法の生成Error::本文が空である);
         }
         Ok(Self { 本文 })
     }
@@ -28,11 +28,11 @@ impl 是正方法 {
 
 /// 是正方法の失敗とは、渡した文が是正方法として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 是正方法の失敗 {
+pub enum 是正方法の生成Error {
     /// 空の文は、読み手に次の操作を伝えない。
     #[error("是正方法の文が空である")]
     本文が空である,
 }
 
-impl M不変Data for 是正方法の失敗 {}
-impl MValueObject for 是正方法の失敗 {}
+impl M不変Data for 是正方法の生成Error {}
+impl MValueObject for 是正方法の生成Error {}

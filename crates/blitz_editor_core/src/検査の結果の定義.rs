@@ -6,16 +6,16 @@ use crate::{検査した件数, 検査の指摘, 重大度};
 
 /// 検査の結果とは、検査の指摘の並びと検査した件数の組のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 検査の結果<位置> {
+pub struct 検査の観測結果<位置> {
     指摘の並び: Vec<検査の指摘<位置>>,
     検査した件数: 検査した件数,
 }
 
-impl<位置: MValueObject> M不変Data for 検査の結果<位置> {}
-impl<位置: MValueObject> MValueObject for 検査の結果<位置> {}
-impl<位置: MValueObject> M観測結果 for 検査の結果<位置> {}
+impl<位置: MValueObject> M不変Data for 検査の観測結果<位置> {}
+impl<位置: MValueObject> MValueObject for 検査の観測結果<位置> {}
+impl<位置: MValueObject> M観測結果 for 検査の観測結果<位置> {}
 
-impl<位置> 検査の結果<位置> {
+impl<位置> 検査の観測結果<位置> {
     /// 指摘の並びと検査した件数から検査の結果を作る。
     pub fn new(指摘の並び: Vec<検査の指摘<位置>>, 検査した件数: 検査した件数) -> Self {
         Self { 指摘の並び, 検査した件数 }

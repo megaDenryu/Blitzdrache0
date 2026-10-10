@@ -19,7 +19,7 @@ pub(super) fn 押した(修飾キー: Modifiers, キー: Key) -> Event {
 // 文字の入力の状態とファイルを開いているかを指定して1回の描画の出来事の列を照合し、取り出した操作と、入力へ残ったキーの押し下げの数を返す。
 pub(super) fn 照合する(出来事の列: Vec<Event>, 文字の入力: 文字の入力の状態, ファイルを開いているか: bool) -> (Vec<画面から求めた操作>, usize) {
     let eguiの本体 = egui::Context::default();
-    let mut 列 = 押された順の画面から求めた操作の列::空の列();
+    let mut 列 = 押された順の画面から求めた操作の列::empty();
     列.直前の描画の文字の入力 = 文字の入力;
     let mut 残ったキーの数 = 0;
     let _ = eguiの本体.run(

@@ -21,12 +21,12 @@ impl MValueObject for 編集対象の見出し {}
 
 impl 編集対象の見出し {
     /// 大きさの文を持たない、名前だけの値を作る。
-    pub fn 名前から作る(名前: impl Into<String>) -> Self {
+    pub fn from名前(名前: impl Into<String>) -> Self {
         Self { 名前: 名前.into(), 大きさの文: None }
     }
 
     /// 大きさの文を置き換えた値を返す。
-    pub fn 大きさの文を置き換えた値(&self, 文: impl Into<String>) -> Self {
+    pub fn with大きさの文(&self, 文: impl Into<String>) -> Self {
         Self {
             大きさの文: Some(文.into()), ..self.clone()
         }

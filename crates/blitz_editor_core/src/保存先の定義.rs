@@ -28,15 +28,15 @@ impl 保存先 {
     }
 
     /// 保存の内容を一時ファイル経由の書き込みで保存先へ書く。書き込みの途中で失敗しても、保存先の前の内容は残る。
-    pub fn 書き込む(&self, 内容: &保存の内容) -> Result<(), 保存先の入出力の失敗> {
+    pub fn 書き込む(&self, 内容: &保存の内容) -> Result<(), 保存先の入出力Error> {
         self.ファイル
             .親のディレクトリを作って一時ファイル経由で書き込む(内容.バイト列())
-            .map_err(|誤り| 保存先の入出力の失敗::new(入出力の向き::書き込み, self.clone(), &誤り))
+            .map_err(|誤り| 保存先の入出力Error::new(入出力の向き::書き込み, self.clone(), &誤り))
     }
 
     /// 保存先のファイルを読んで保存の内容にする。
-    pub fn 読む(&self) -> Result<保存の内容, 保存先の入出力の失敗> {
-        self.ファイル.読む().map(保存の内容::new).map_err(|誤り| 保存先の入出力の失敗::new(入出力の向き::読み込み, self.clone(), &誤り))
+    pub fn 読む(&self) -> Result<保存の内容, 保存先の入出力Error> {
+        self.ファイル.読む().map(保存の内容::new).map_err(|誤り| 保存先の入出力Error::new(入出力の向き::読み込み, self.clone(), &誤り))
     }
 
     /// 保存先のファイル。
@@ -71,17 +71,17 @@ impl 保存先 {
 /// 保存先の入出力の失敗とは、保存先へ書き込めなかったか、保存先を読めなかったことの理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error("保存先 {} {向き}: {説明}", .保存先.表示用の表記())]
-pub struct 保存先の入出力の失敗 {
+pub struct 保存先の入出力Error {
     向き: 入出力の向き,
     保存先: 保存先,
     種類: std::io::ErrorKind,
     説明: String,
 }
 
-impl M不変Data for 保存先の入出力の失敗 {}
-impl MValueObject for 保存先の入出力の失敗 {}
+impl M不変Data for 保存先の入出力Error {}
+impl MValueObject for 保存先の入出力Error {}
 
-impl 保存先の入出力の失敗 {
+impl 保存先の入出力Error {
     fn new(向き: 入出力の向き, 保存先: 保存先, 誤り: &std::io::Error) -> Self {
         Self {
             向き,

@@ -64,7 +64,7 @@ fn 押し続けた繰り返しは取り消しでは求め削除では求めな�
     let 押下 = vec![押した(Modifiers::COMMAND, Key::Z), 押した(Modifiers::NONE, Key::Delete)];
     // egui は repeat を押下状態から計算し直すため、同じ Context に初回の押下を先に渡す。
     let _ = 本体.run(RawInput { events: 押下.clone(), ..RawInput::default() }, |_| {});
-    let mut 列 = 押された順の画面から求めた操作の列::空の列();
+    let mut 列 = 押された順の画面から求めた操作の列::empty();
     let mut 残り = 0;
     let _ = 本体.run(RawInput { events: 押下, ..RawInput::default() }, |本体| {
         列.この描画のキーを積む(本体, true);

@@ -16,7 +16,7 @@ fn キーの押し下げ(キー: Key, 修飾キー: Modifiers) -> Event {
 
 #[test]
 fn 表を出しているあいだのescは表だけを閉じる() {
-    let mut 画面 = エディターの画面::生成する(何も置かない道具);
+    let mut 画面 = エディターの画面::new(何も置かない道具);
     画面.操作の一覧を出す();
     let 本体 = egui::Context::default();
     let mut 応答の操作 = Vec::new();
@@ -25,9 +25,9 @@ fn 表を出しているあいだのescは表だけを閉じる() {
         ..RawInput::default()
     };
     let _ = 本体.run(入力, |本体| {
-        応答の操作 = 画面.資源を借りて描く画面にする(&()).uiを描く(本体).操作を引き取る();
+        応答の操作 = 画面.to借りた資源で描く画面(&()).uiを描く(本体).操作を引き取る();
     });
-    assert!(画面.操作を適用する(応答の操作).is_empty());
+    assert!(画面.apply操作の列(応答の操作).is_empty());
     assert!(!画面.操作の一覧を出しているか());
 }
 
@@ -35,7 +35,7 @@ fn 表を出しているあいだのescは表だけを閉じる() {
 fn プルダウンが開いているあいだのescは入力へ残す() {
     let 本体 = egui::Context::default();
     egui::Popup::open_id(&本体, egui::Id::new("試験のプルダウン"));
-    let mut 列 = 押された順の画面から求めた操作の列::空の列();
+    let mut 列 = 押された順の画面から求めた操作の列::empty();
     let 入力 = RawInput {
         events: vec![キーの押し下げ(Key::Escape, Modifiers::NONE)],
         ..RawInput::default()
@@ -50,7 +50,7 @@ fn プルダウンが開いているあいだのescは入力へ残す() {
 #[test]
 fn 表を閉じるキーは最後の描画まで残して適用の後で消す() {
     let 本体 = egui::Context::default();
-    let mut 列 = 押された順の画面から求めた操作の列::空の列();
+    let mut 列 = 押された順の画面から求めた操作の列::empty();
     let 入力 = RawInput {
         events: vec![キーの押し下げ(Key::Escape, Modifiers::NONE)],
         ..RawInput::default()

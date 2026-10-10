@@ -34,7 +34,7 @@ impl MValueObject for 近道のキー {}
 
 impl 近道のキー {
     /// 修飾キーと押すキーと読み方から作る。
-    pub const fn 生成する(修飾キー: Modifiers, 押すキー: Key, 読み方: キーの読み方) -> Self {
+    pub const fn new(修飾キー: Modifiers, 押すキー: Key, 読み方: キーの読み方) -> Self {
         Self { 修飾キー, 押すキー, 読み方 }
     }
 
