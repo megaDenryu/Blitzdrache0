@@ -52,7 +52,7 @@ pub(crate) const 生成のコマンド: &str = "cargo xtask gen-pending-short-de
 
 pub fn 短い版を生成する() -> ExitCode {
     let ファイル = 裁定待ちの語のファイル::裁定待ちの語のファイル::fromリポジトリの中(&crate::リポジトリのパス::リポジトリの中の木を組み立てる());
-    let 元の一覧 = match ファイル.元の一覧を読む() {
+    let 元の一覧 = match ファイル.try_元の一覧を読む() {
         Ok(元の一覧) => 元の一覧,
         Err(誤り) => {
             eprintln!("[xtask] gen-pending-short-definitions: {} を読めなかった: {誤り}", ファイル.裁定待ちの語の一覧のパス().display());
@@ -65,7 +65,7 @@ pub fn 短い版を生成する() -> ExitCode {
         eprintln!("[xtask] gen-pending-short-definitions: {} から短い版を書かなかった: {理由}", ファイル.裁定待ちの語の一覧のパス().display());
         return ExitCode::FAILURE;
     }
-    match ファイル.短い版を書く(生成した結果.短い版()) {
+    match ファイル.try_短い版を書く(生成した結果.短い版()) {
         Ok(()) => {
             println!("[xtask] {} を書いた", ファイル.裁定待ちの語の短い定義のパス().display());
             ExitCode::SUCCESS

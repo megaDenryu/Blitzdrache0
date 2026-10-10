@@ -37,15 +37,15 @@ impl 裁定待ちの語のファイル {
         &self.裁定待ちの語の短い定義の表記
     }
 
-    pub(crate) fn 元の一覧を読む(&self) -> io::Result<元の一覧の本文> {
+    pub(crate) fn try_元の一覧を読む(&self) -> io::Result<元の一覧の本文> {
         Ok(元の一覧の本文::fromパスと原文(self.裁定待ちの語の一覧の表記.clone(), self.裁定待ちの語の一覧.try_文字列として読む()?))
     }
 
-    pub(crate) fn 短い版を読む(&self) -> io::Result<短い版の本文> {
+    pub(crate) fn try_短い版を読む(&self) -> io::Result<短い版の本文> {
         Ok(短い版の本文::読んだ文字列から(self.裁定待ちの語の短い定義.try_文字列として読む()?))
     }
 
-    pub(crate) fn 短い版を書く(&self, 本文: &短い版の本文) -> io::Result<()> {
+    pub(crate) fn try_短い版を書く(&self, 本文: &短い版の本文) -> io::Result<()> {
         self.裁定待ちの語の短い定義.try_一時ファイル経由で書き込む(本文.文字列().as_bytes())
     }
 }

@@ -20,7 +20,7 @@ use std::process::ExitCode;
 
 use blitz_design_verification::{命題の集合, 検証の集計, 構造の検証器, 設計関係の抽出漏れ};
 
-use crate::設計関係のモデル::設計関係グラフを抽出する;
+use crate::設計関係のモデル::try_設計関係グラフを抽出する;
 use 設計の検証の合否::検証結果の件数;
 
 #[path = "設計の検証/抽出の内訳の表示.rs"]
@@ -31,7 +31,7 @@ mod 構造の法則;
 mod 設計の検証の合否;
 
 pub fn check設計の命題() -> ExitCode {
-    let 抽出したもの = match 設計関係グラフを抽出する(&crate::リポジトリのパス::リポジトリの中の木を組み立てる()) {
+    let 抽出したもの = match try_設計関係グラフを抽出する(&crate::リポジトリのパス::リポジトリの中の木を組み立てる()) {
         Ok(抽出したもの) => 抽出したもの,
         Err(破れ) => {
             eprintln!("[xtask] design-verify: 設計関係グラフを抽出できなかった: {破れ}");

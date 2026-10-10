@@ -18,7 +18,7 @@ const 書式の宣言: &str = "bake-digest-table 1";
 pub(super) struct 照合の表のファイル(絶対ファイルパス);
 
 impl 照合の表のファイル {
-    pub(super) fn ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Result<Self, 焼いた実行時形式の照合Error> {
+    pub(super) fn try_ラベルから指す(出力ルート: &検証の出力ルート, ラベル: &照合のラベル) -> Result<Self, 焼いた実行時形式の照合Error> {
         let ファイル = 出力ルート
             .置き場()
             .焼いた実行時形式の照合の表()
@@ -31,7 +31,7 @@ impl 照合の表のファイル {
         self.0.to_string()
     }
 
-    pub(super) fn 書く(&self, 表: &ファイルごとの内容ハッシュMap) -> Result<(), 焼いた実行時形式の照合Error> {
+    pub(super) fn try_書く(&self, 表: &ファイルごとの内容ハッシュMap) -> Result<(), 焼いた実行時形式の照合Error> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (相対パス, 値) in 表.項目を並べる() {
             本文.push_str(&format!("{} {相対パス}\n", 値.to十六進の文字列()));
@@ -39,7 +39,7 @@ impl 照合の表のファイル {
         self.0.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.to表を書けなかったError(誤り))
     }
 
-    pub(super) fn 読む(&self) -> Result<ファイルごとの内容ハッシュMap, 焼いた実行時形式の照合Error> {
+    pub(super) fn try_読む(&self) -> Result<ファイルごとの内容ハッシュMap, 焼いた実行時形式の照合Error> {
         let 本文 = self.0.try_文字列として読む().map_err(|誤り| 焼いた実行時形式の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
         let mut 行の並び = 本文.lines().enumerate();
         match 行の並び.next() {

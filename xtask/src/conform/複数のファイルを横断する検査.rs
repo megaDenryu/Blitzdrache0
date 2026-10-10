@@ -12,7 +12,7 @@ use super::{
     sample_bodies_consistency, shader_binding, shader_constant, shader_form, shader_uniform_alias, single_lighting_slot_write, type_metrics_ledger, verify_output_place, wording_contract, workspace_dependency_features,
     エディターがリポジトリを読まないことの検査, パスの組み立ての検査, 射影関数の宣言の検査, 抽出器が受理する正規形の検査, 裁定待ちの語の短い版の古さの検査, 設計オントロジーの規約検査,
 };
-use crate::設計関係のモデル::設計関係グラフを抽出する;
+use crate::設計関係のモデル::try_設計関係グラフを抽出する;
 
 pub fn try_複数ファイルを横断する検査の違反一覧を集める(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
@@ -36,7 +36,7 @@ pub fn try_複数ファイルを横断する検査の違反一覧を集める(�
     違反一覧.extend(verify_output_place::try_全ファイルを検査する(読み手)?);
     違反一覧.extend(パスの組み立ての検査::台帳の消えたファイルを検査する(読み手));
     違反一覧.extend(裁定待ちの語の短い版の古さの検査::try_短い版が元の一覧と一致するかを検査する(読み手)?);
-    let 抽出したもの = 設計関係グラフを抽出する(読み手.リポジトリ())?;
+    let 抽出したもの = try_設計関係グラフを抽出する(読み手.リポジトリ())?;
     違反一覧.extend(抽出器が受理する正規形の検査::抽出したものを検査する(&抽出したもの));
     違反一覧.extend(射影関数の宣言の検査::抽出したものを検査する(&抽出したもの));
     Ok(検査の報告::new(違反一覧, Vec::new())

@@ -61,7 +61,7 @@ pub fn 型定義の宣言を読む(行: &str) -> Option<型定義の宣言> {
         return None;
     }
     let 名前の後ろ = 残り[名前.len()..].trim_start();
-    Some(match 型引数を読む(&名前, 名前の後ろ) {
+    Some(match try_型引数を読む(&名前, 名前の後ろ) {
         Err(構文) => 型定義の宣言 {
             名前,
             型引数名一覧: Vec::new(),
@@ -76,7 +76,7 @@ pub fn 型定義の宣言を読む(行: &str) -> Option<型定義の宣言> {
 }
 
 // 名前の後ろから、型引数の名前の一覧と、型引数より後ろの文字列を読む。
-fn 型引数を読む<'a>(名前: &str, 名前の後ろ: &'a str) -> Result<(Vec<String>, &'a str), 保証範囲の外の構文> {
+fn try_型引数を読む<'a>(名前: &str, 名前の後ろ: &'a str) -> Result<(Vec<String>, &'a str), 保証範囲の外の構文> {
     let Some(型引数) = 名前の後ろ.strip_prefix('<') else {
         return Ok((Vec::new(), 名前の後ろ));
     };
