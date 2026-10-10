@@ -3,16 +3,16 @@
 //! ここが持つのは値と切り出しだけであり、ファイルのバイト列への格納と復元はアセットコンパイラの`height_grid`が持つ。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」
 
-#[path = "height_grid/cutout.rs"]
+#[path = "高さ格子の値と切り出し/cutout.rs"]
 mod cutout;
-#[path = "height_grid/高さ格子の定義.rs"]
-mod 高さ格子の定義;
-#[path = "height_grid/高さ格子エラーの定義.rs"]
-mod 高さ格子エラーの定義;
-#[path = "height_grid/高さ格子諸元の定義.rs"]
-mod 高さ格子諸元の定義;
+#[path = "高さ格子の値と切り出し/高さ格子def.rs"]
+mod 高さ格子def;
+#[path = "高さ格子の値と切り出し/高さ格子エラーdef.rs"]
+mod 高さ格子エラーdef;
+#[path = "高さ格子の値と切り出し/高さ格子諸元def.rs"]
+mod 高さ格子諸元def;
 
 pub use cutout::try_高さ格子を切り出す;
-pub use 高さ格子の定義::高さ格子;
-pub use 高さ格子エラーの定義::高さ格子エラー;
-pub use 高さ格子諸元の定義::高さ格子諸元;
+pub use 高さ格子def::高さ格子;
+pub use 高さ格子エラーdef::高さ格子エラー;
+pub use 高さ格子諸元def::高さ格子諸元;

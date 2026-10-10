@@ -9,8 +9,8 @@
 
 use blitz_engine::メッシュ頂点属性;
 
-use super::lod_level::地形段諸元;
-use super::{skirt, skirt_depth, vertex};
+use super::地形段諸元def::地形段諸元;
+use super::{skirt, スカートの深さ, vertex};
 use crate::{地形の焼きError, 高さ格子, 高さ格子エラー, 高さ格子諸元};
 
 /// 頂点だけの焼きとは、焼く高さ格子の諸元と、その諸元の段の諸元の並びと、段ごとの外周の頂点添字の並びの組のことである。諸元ごとに1度作って使い回す作業領域であり、設計解釈マーカーを付けない。
@@ -46,7 +46,7 @@ impl 頂点だけの焼き {
         if 格子.諸元() != self.諸元 {
             panic!("頂点だけの焼きの諸元{:?}と違う諸元{:?}の高さ格子を渡した", self.諸元, 格子.諸元());
         }
-        let 深さメートル = skirt_depth::try_calcスカート深さ(格子, &self.段一覧)?;
+        let 深さメートル = スカートの深さ::try_calcスカート深さ(格子, &self.段一覧)?;
         書き込み先.resize_with(self.段の数(), Vec::new);
         for ((段諸元, 外周), 並び) in self.段一覧.iter().zip(&self.段ごとの外周).zip(書き込み先.iter_mut()) {
             並び.clear();

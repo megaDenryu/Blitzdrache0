@@ -5,7 +5,7 @@
 //! 隣り合うチャンクが共有する縁の格子点の値が一致していることであり、その一致はクレート共通の`edge_agreement`が
 //! 重なり帯の全体を突き合わせて確かめる。`高さ格子を切り出す`で作った格子は同じ大域サンプル添字から引かれるため
 //! これを満たすが、ファイルから読んだ格子は満たす保証が無いため、貼り合わせの前に値で確かめる。
-//! 参照: `crates/blitz_terrain_bake/src/height_grid/cutout.rs`
+//! 参照: `crates/blitz_terrain_bake/src/高さ格子の値と切り出し/cutout.rs`
 
 use std::collections::HashMap;
 

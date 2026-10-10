@@ -4,7 +4,7 @@
 
 use crate::高さ格子エラー;
 
-use super::lod_level::地形段諸元;
+use super::地形段諸元def::地形段諸元;
 use super::surface::{try_calc頂点添字, 地形メッシュ組み立て};
 
 pub(super) fn try_スカートを積む(組み立て: &mut 地形メッシュ組み立て, 段諸元: 地形段諸元, 深さメートル: f32) -> Result<(), 高さ格子エラー> {

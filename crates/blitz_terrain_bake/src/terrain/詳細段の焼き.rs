@@ -5,13 +5,13 @@ use blitz_engine::{メッシュデータ, 地形LODメッシュ群};
 
 use crate::{地形の焼きError, 高さ格子, 高さ格子エラー};
 
-use super::lod_level::地形段諸元;
-use super::{skirt, skirt_depth, surface};
+use super::地形段諸元def::地形段諸元;
+use super::{skirt, スカートの深さ, surface};
 
 /// スカートの深さはチャンクごとに1つ求め、全段へ同じ値を適用する。段ごとに変えると、同じ継ぎ目を挟む2段が違う深さで垂れ下がり、深い側の帯が浅い側からはみ出して見えるためである。
 pub fn try_段別メッシュを焼く(格子: &高さ格子) -> Result<地形LODメッシュ群, 地形の焼きError> {
     let 段一覧 = 地形段諸元::calc段一覧(格子.諸元());
-    let 深さメートル = skirt_depth::try_calcスカート深さ(格子, &段一覧)?;
+    let 深さメートル = スカートの深さ::try_calcスカート深さ(格子, &段一覧)?;
     let Some((最詳細段諸元, より粗い段諸元一覧)) = 段一覧.split_first() else {
         panic!("段一覧は1段以上を持つ不変条件に違反した");
     };

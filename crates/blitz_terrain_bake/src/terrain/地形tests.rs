@@ -4,17 +4,17 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "terrain_tests/boundary.rs"]
+#[path = "地形tests/boundary.rs"]
 mod boundary;
-#[path = "terrain_tests/fixture.rs"]
-mod fixture;
-#[path = "terrain_tests/ground_height.rs"]
-mod ground_height;
-#[path = "terrain_tests/ground_height_surface.rs"]
-mod ground_height_surface;
-#[path = "terrain_tests/skirt.rs"]
+#[path = "地形tests/test準備.rs"]
+mod test準備;
+#[path = "地形tests/地表の高さ.rs"]
+mod 地表の高さ;
+#[path = "地形tests/地表の高さと面.rs"]
+mod 地表の高さと面;
+#[path = "地形tests/skirt.rs"]
 mod skirt;
-#[path = "terrain_tests/structure.rs"]
+#[path = "地形tests/structure.rs"]
 mod structure;
-#[path = "terrain_tests/頂点だけの焼きの試験.rs"]
-mod 頂点だけの焼きの試験;
+#[path = "地形tests/頂点だけの焼きtests.rs"]
+mod 頂点だけの焼きtests;

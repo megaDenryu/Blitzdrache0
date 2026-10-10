@@ -2,10 +2,10 @@
 
 use blitz_engine::{チャンク座標, メッシュ頂点属性};
 
-use super::super::skirt_depth::try_calcスカート深さ;
+use super::super::スカートの深さ::try_calcスカート深さ;
 use crate::高さ格子;
 
-use super::fixture::{格子を切り出す, 検査用一辺メートル, 検査用辺分割数, 段の頂点一覧, 段一覧, 表面頂点数};
+use super::test準備::{格子を切り出す, 検査用一辺メートル, 検査用辺分割数, 段の頂点一覧, 段一覧, 表面頂点数};
 
 #[test]
 fn 全段のスカート頂点は外周頂点を同じ深さだけ下げた複製である() {

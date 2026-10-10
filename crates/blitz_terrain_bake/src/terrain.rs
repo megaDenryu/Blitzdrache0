@@ -6,31 +6,31 @@
 //! 地表の面の問い合わせは`ground_height`が持つ。高さだけが変わったときに全詳細段の頂点だけを焼き直す工程は`頂点だけの焼きの定義`が持つ。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」
 
-#[path = "terrain/ground_height.rs"]
-mod ground_height;
-#[path = "terrain/ground_material.rs"]
-mod ground_material;
-#[path = "terrain/ground_object.rs"]
-mod ground_object;
-#[path = "terrain/lod_bake.rs"]
-mod lod_bake;
-#[path = "terrain/lod_level.rs"]
-mod lod_level;
+#[path = "terrain/地表の高さ.rs"]
+mod 地表の高さ;
+#[path = "terrain/地面の材質.rs"]
+mod 地面の材質;
+#[path = "terrain/地面の描画対象.rs"]
+mod 地面の描画対象;
+#[path = "terrain/詳細段の焼き.rs"]
+mod 詳細段の焼き;
+#[path = "terrain/地形段諸元def.rs"]
+mod 地形段諸元def;
 #[path = "terrain/skirt.rs"]
 mod skirt;
-#[path = "terrain/skirt_depth.rs"]
-mod skirt_depth;
+#[path = "terrain/スカートの深さ.rs"]
+mod スカートの深さ;
 #[path = "terrain/surface.rs"]
 mod surface;
 #[cfg(test)]
-#[path = "terrain/terrain_tests.rs"]
-mod terrain_tests;
+#[path = "terrain/地形tests.rs"]
+mod 地形tests;
 #[path = "terrain/vertex.rs"]
 mod vertex;
-#[path = "terrain/頂点だけの焼きの定義.rs"]
-mod 頂点だけの焼きの定義;
+#[path = "terrain/頂点だけの焼きdef.rs"]
+mod 頂点だけの焼きdef;
 
-pub use ground_material::try_calc地表の層の重ね合わせの材質;
-pub use ground_object::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 草地のベースカラー係数};
-pub use lod_bake::try_段別メッシュを焼く;
-pub use 頂点だけの焼きの定義::頂点だけの焼き;
+pub use 地面の材質::try_calc地表の層の重ね合わせの材質;
+pub use 地面の描画対象::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 草地のベースカラー係数};
+pub use 詳細段の焼き::try_段別メッシュを焼く;
+pub use 頂点だけの焼きdef::頂点だけの焼き;
