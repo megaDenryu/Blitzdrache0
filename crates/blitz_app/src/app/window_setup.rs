@@ -14,7 +14,7 @@ use winit::event_loop::ActiveEventLoop;
 
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
 
-use super::アニメーション再生def::アニメーション再生;
+use super::スキンと布の入力の出どころdef::アニメーション再生;
 use super::シーンの読み込み;
 use crate::error::起動Error;
 use crate::ホットリロード::ホットリローダー;
