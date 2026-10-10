@@ -10,7 +10,7 @@ use crate::{チャンクの格子点の範囲, ファイルの中の編集中の
 
 /// 散布のコマンドとは、世界のファイルの、1つのチャンクの散布の設定を変える1回の操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 散布のコマンド {
+pub enum 散布Command {
     /// 最小間隔のつまみを放して、範囲のチャンクの散布の設定を置き換える。
     最小間隔を変える {
         /// 設定を変えるチャンクの格子点の範囲。
@@ -27,11 +27,11 @@ pub enum 散布のコマンド {
     },
 }
 
-impl M不変Data for 散布のコマンド {}
-impl MStateMachineCommandInput for 散布のコマンド {}
-impl MCommand for 散布のコマンド {}
+impl M不変Data for 散布Command {}
+impl MStateMachineCommandInput for 散布Command {}
+impl MCommand for 散布Command {}
 
-impl 散布のコマンド {
+impl 散布Command {
     /// コマンドが名指すチャンクの格子点の範囲。
     pub fn 範囲(&self) -> チャンクの格子点の範囲 {
         match self {
@@ -50,7 +50,7 @@ impl 散布のコマンド {
     pub fn 最小間隔を変えるコマンドを作る(編集中: ファイルの中の編集中のチャンク<'_>, 最小間隔: 散布の最小間隔) -> Self {
         Self::最小間隔を変える {
             範囲: 編集中.範囲(),
-            設定: 今の設定(編集中).最小間隔を置き換えた設定(最小間隔),
+            設定: 今の設定(編集中).with最小間隔(最小間隔),
         }
     }
 

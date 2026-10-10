@@ -21,7 +21,7 @@ impl 建物のベイの数 {
     }
 
     // 階の数を置き換えた値。表の行を組むときだけ使う。前提: 階は1以上である。
-    pub(crate) const fn 階を置き換えた値(self, 階: u8) -> Self {
+    pub(crate) const fn with階(self, 階: u8) -> Self {
         Self { 階, ..self }
     }
 

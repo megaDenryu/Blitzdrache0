@@ -41,7 +41,7 @@ impl 建物定義の識別子 {
     }
 
     /// 表記が表のどれかの名前と同じなら、その識別子。表に無い表記なら無い。保存の形から読むときに使う。
-    pub fn 表記から探す(表記: &str) -> Option<Self> {
+    pub fn find表記(表記: &str) -> Option<Self> {
         Self::全部.into_iter().find(|識別子| 識別子.表記() == 表記)
     }
 }

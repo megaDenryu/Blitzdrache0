@@ -5,7 +5,7 @@
 
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
-use crate::{建物を確かめられない理由, 建物定義の識別子};
+use crate::{建物の確認Error, 建物定義の識別子};
 
 /// 建物の識別子とは、チャンクに置いた建物1件をそのチャンクの中で見分ける、空でない名前のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -17,15 +17,15 @@ impl MEntityIdentifier for 建物の識別子 {}
 
 impl 建物の識別子 {
     /// 名前が空でないことを確かめて作る。
-    pub fn 生成する(名前: String) -> Result<Self, 建物を確かめられない理由> {
+    pub fn try_new(名前: String) -> Result<Self, 建物の確認Error> {
         if 名前.is_empty() {
-            return Err(建物を確かめられない理由::識別子が空);
+            return Err(建物の確認Error::識別子が空);
         }
         Ok(Self(名前))
     }
 
     /// 建物定義の識別子と番号から `<建物定義の識別子>_<番号>` の名前を作る。
-    pub fn 定義と番号から作る(定義: 建物定義の識別子, 番号: u32) -> Self {
+    pub fn from定義と番号(定義: 建物定義の識別子, 番号: u32) -> Self {
         Self(format!("{}_{番号}", 定義.表記()))
     }
 

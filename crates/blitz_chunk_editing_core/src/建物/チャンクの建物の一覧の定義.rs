@@ -3,21 +3,21 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{建物の識別子, 建物の配置, 建物を確かめられない理由, 建物定義の識別子};
+use crate::{建物の識別子, 建物の配置, 建物の確認Error, 建物定義の識別子};
 
 /// チャンクの建物の一覧とは、1つのチャンクに置いた建物の配置の、識別子が重複しない並びのことである。
 #[derive(Debug, Clone, PartialEq, Default)]
-pub struct チャンクの建物の一覧(Vec<建物の配置>);
+pub struct チャンクの建物List(Vec<建物の配置>);
 
-impl M不変Data for チャンクの建物の一覧 {}
-impl MValueObject for チャンクの建物の一覧 {}
+impl M不変Data for チャンクの建物List {}
+impl MValueObject for チャンクの建物List {}
 
-impl チャンクの建物の一覧 {
+impl チャンクの建物List {
     /// 配置の並びの識別子が重複しないことを確かめて作る。保存の形から読むときに使う。
-    pub fn 配置の並びから作る(並び: Vec<建物の配置>) -> Result<Self, 建物を確かめられない理由> {
+    pub fn try_from配置の並び(並び: Vec<建物の配置>) -> Result<Self, 建物の確認Error> {
         let 重複がある = 並び.iter().enumerate().any(|(添字, 配置)| 並び[..添字].iter().any(|前| 前.識別子() == 配置.識別子()));
         if 重複がある {
-            return Err(建物を確かめられない理由::同じ識別子の建物がすでにある);
+            return Err(建物の確認Error::同じ識別子の建物がすでにある);
         }
         Ok(Self(並び))
     }
@@ -33,9 +33,9 @@ impl チャンクの建物の一覧 {
     }
 
     /// 建物定義の識別子と、このチャンクで使っていない1以上の最小の番号から、新しく置く建物の識別子を作る。
-    pub fn 使っていない識別子を作る(&self, 定義: 建物定義の識別子) -> 建物の識別子 {
+    pub fn calc使っていない識別子(&self, 定義: 建物定義の識別子) -> 建物の識別子 {
         (1..=u32::MAX)
-            .map(|番号| 建物の識別子::定義と番号から作る(定義, 番号))
+            .map(|番号| 建物の識別子::from定義と番号(定義, 番号))
             .find(|識別子| self.識別子の配置(識別子).is_none())
             .unwrap_or_else(|| panic!("1つのチャンクの建物の数が u32 の番号を使い切らないという不変条件が破られた"))
     }
@@ -48,7 +48,7 @@ impl チャンクの建物の一覧 {
     }
 
     // 識別子の配置を、配置から求めた配置へ置き換えた一覧と、置き換える前の配置。前提: 識別子の建物がある。
-    pub(crate) fn 配置を置き換えた一覧(self, 識別子: &建物の識別子, 置き換え: impl FnOnce(建物の配置) -> 建物の配置) -> (Self, 建物の配置) {
+    pub(crate) fn with配置(self, 識別子: &建物の識別子, 置き換え: impl FnOnce(建物の配置) -> 建物の配置) -> (Self, 建物の配置) {
         let 添字 = self.識別子の添字(識別子);
         let mut 並び = self.0;
         let 前 = 並び[添字].clone();

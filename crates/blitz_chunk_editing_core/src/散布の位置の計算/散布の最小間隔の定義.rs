@@ -12,9 +12,9 @@ impl MValueObject for 散布の最小間隔 {}
 
 impl 散布の最小間隔 {
     /// 長さが正の有限値であることを確かめて作る。
-    pub fn 生成する(長さ: メートル) -> Result<Self, 散布の最小間隔の失敗> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 散布の最小間隔の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
-            return Err(散布の最小間隔の失敗::正の有限値でない { 長さ });
+            return Err(散布の最小間隔の生成Error::正の有限値でない { 長さ });
         }
         Ok(Self(長さ))
     }
@@ -27,7 +27,7 @@ impl 散布の最小間隔 {
 
 /// 散布の最小間隔の失敗とは、渡した長さが散布の最小間隔として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 散布の最小間隔の失敗 {
+pub enum 散布の最小間隔の生成Error {
     /// 最小間隔が0以下か有限でない。
     #[error("散布の最小間隔{長さ:?}が正の有限値でない")]
     正の有限値でない {
@@ -36,5 +36,5 @@ pub enum 散布の最小間隔の失敗 {
     },
 }
 
-impl M不変Data for 散布の最小間隔の失敗 {}
-impl MValueObject for 散布の最小間隔の失敗 {}
+impl M不変Data for 散布の最小間隔の生成Error {}
+impl MValueObject for 散布の最小間隔の生成Error {}

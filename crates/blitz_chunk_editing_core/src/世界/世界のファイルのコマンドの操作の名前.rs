@@ -6,7 +6,7 @@
 use crate::地表材質::材質Command;
 use crate::見下ろし図::見下ろし図のコマンド;
 use crate::道路::{道路のコマンド, 道路の変更};
-use crate::{チャンク座標, 世界のファイルCommand, 建物のコマンド, 操作の名前, 散布のコマンド};
+use crate::{チャンク座標, 世界のファイルCommand, 建物Command, 操作の名前, 散布Command};
 
 impl 世界のファイルCommand {
     /// 利用者へ見せる操作の名前。
@@ -36,7 +36,7 @@ impl 世界のファイルCommand {
     }
 }
 
-impl 建物のコマンド {
+impl 建物Command {
     /// 利用者へ見せる操作の名前。
     pub fn 操作の名前(&self) -> 操作の名前 {
         match self {
@@ -51,7 +51,7 @@ impl 建物のコマンド {
     }
 }
 
-impl 散布のコマンド {
+impl 散布Command {
     /// 利用者へ見せる操作の名前。
     pub fn 操作の名前(&self) -> 操作の名前 {
         match self {

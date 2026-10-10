@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 建物を確かめられない理由とは、建物のコマンドを今の世界のファイルへ適用できない理由か、建物の配置の値が検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 建物を確かめられない理由 {
+pub enum 建物の確認Error {
     /// 建物の識別子が空である。
     #[error("建物の識別子が空である")]
     識別子が空,
@@ -35,5 +35,5 @@ pub enum 建物を確かめられない理由 {
     位置に地面が無い,
 }
 
-impl M不変Data for 建物を確かめられない理由 {}
-impl MValueObject for 建物を確かめられない理由 {}
+impl M不変Data for 建物の確認Error {}
+impl MValueObject for 建物の確認Error {}

@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::建物を確かめられない理由;
+use crate::建物の確認Error;
 
 /// 建物の区画を読めない理由とは、建物の区画の中の建物1件が、置ける建物の表に無い定義を指すか、識別子が UTF-8 でないか、値が配置の検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -29,7 +29,7 @@ pub enum 建物の区画の読み込みError {
     },
     /// 建物の値(位置・向き・半径・識別子の重複)が配置の検査を通らない。
     #[error("建物の区画の値が不正である: {0}")]
-    値が不正(建物を確かめられない理由),
+    値が不正(建物の確認Error),
 }
 
 impl M不変Data for 建物の区画の読み込みError {}
