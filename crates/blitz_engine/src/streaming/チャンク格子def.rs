@@ -2,7 +2,7 @@
 
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use super::{チャンク要求def::チャンク要求, error::チャンク格子の計算Error};
+use super::{error::チャンク格子の計算Error, チャンク要求def::チャンク要求};
 use crate::チャンク座標;
 
 #[derive(Debug, Clone, Copy)]

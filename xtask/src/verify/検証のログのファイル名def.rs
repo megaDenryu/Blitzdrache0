@@ -6,8 +6,8 @@
 
 use std::process::Command;
 
-use super::検証列errordef::検証列Error;
 use super::協定世界時の時刻def::協定世界時の時刻;
+use super::検証列errordef::検証列Error;
 
 const ブランチの名前の問い合わせ: &str = "--abbrev-ref";
 const 先端の短いハッシュの問い合わせ: &str = "--short";

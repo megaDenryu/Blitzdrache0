@@ -4,9 +4,9 @@
 
 use super::レンダラー;
 use crate::error::レンダラーError;
-use crate::uiテクスチャ識別子::UIテクスチャID;
-use crate::uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材};
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
+use crate::uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材};
+use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 impl レンダラー {

@@ -2,10 +2,10 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::縮小段の寸法def::縮小段の寸法;
+use super::テクスチャ格納形式;
 use super::格納済みテクスチャdef::格納済みテクスチャ;
 use super::格納済みテクスチャの生成errordef::格納済みテクスチャの生成Error;
-use super::テクスチャ格納形式;
+use super::縮小段の寸法def::縮小段の寸法;
 use crate::asset::テクスチャデータdef::テクスチャデータ;
 
 fn bc1の全段を作る(幅: u32, 高さ: u32) -> Vec<Vec<u8>> {

@@ -9,8 +9,8 @@
 use blitz_assembly::{部品ID, 部品ごとの配置List};
 
 use super::super::catalog::ベイ構造;
-use super::super::建物定義の材料def::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
+use super::super::建物定義の材料def::建物定義の材料;
 
 /// 単精度の丸めで同じ位置がわずかにずれるため、この幅までは同じ列とみなす。升目の間隔(2メートル級)に対して
 /// 3桁小さく、別の列を同じ列と数え違えることはない。

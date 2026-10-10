@@ -7,9 +7,9 @@
 
 use crate::verify::遠景の検収のパス;
 
-use super::super::画像の対::検収画像;
-use super::super::散布の画素の区分def::散布の画素の区分;
 use super::super::判定の名前の組み立て::{後処理の有無の文字列, 採取の後処理の判定名};
+use super::super::散布の画素の区分def::散布の画素の区分;
+use super::super::画像の対::検収画像;
 use crate::遠景::error::遠景構図の検収Error;
 use crate::遠景::provenance::採取の旗;
 

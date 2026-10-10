@@ -9,14 +9,14 @@
 //! 結んであるが、画像が実際にそのレイアウトへ移るのはグラフが用途を宣言されたパスを積んだフレームだけである。
 //! 注入を初回だけにすると、以降のフレームで画像が「中身を保つ」扱いに変わる境界を別に守らねばならなくなる。
 
-#[path = "injection/焼かせる注入def.rs"]
-mod 焼かせる注入def;
 #[path = "injection/bytes.rs"]
 mod bytes;
 #[path = "injection/create.rs"]
 mod create;
 #[path = "injection/注入元バッファdef.rs"]
 mod 注入元バッファdef;
+#[path = "injection/焼かせる注入def.rs"]
+mod 焼かせる注入def;
 
 use ash::vk;
 

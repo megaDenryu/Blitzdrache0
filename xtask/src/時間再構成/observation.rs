@@ -5,8 +5,8 @@
 
 use super::報告の行の読み取り::{check見送りが無いこと, try_数を読む};
 use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 1実行ぶんの観測。判定は`judgment`が持ち、この型は数だけを運ぶ。
 pub(super) struct 観測 {

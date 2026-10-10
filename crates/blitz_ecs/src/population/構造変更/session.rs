@@ -8,10 +8,10 @@
 use super::command::構造変更の命令;
 use super::reservation::構造変更の予約;
 use super::result::構造変更の反映の結果;
-use crate::個体構成要素def::個体構成要素;
-use crate::個体の生存状態def::個体の生存状態;
 use crate::population::ゲーム世界の個体群;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体の生存状態def::個体の生存状態;
+use crate::個体構成要素def::個体構成要素;
 
 /// 予約の列を置き場へ適用する途中の状態。始めたら必ず `置き場への適用を終える` で閉じる。
 #[must_use = "構造変更の反映は置き場への適用を終えるまでがセッションである(閉じずに捨てると個体群の破棄が止まる)"]

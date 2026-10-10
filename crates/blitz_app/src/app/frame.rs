@@ -6,29 +6,29 @@
 //! ここが持つのは工程の並びだけであり、各工程の中身は同名の私有モジュールが持つ。
 //! 参照: `_doc/設計/時間の規律.md`「判断9」。
 
-#[path = "frame/受け皿を預けた描画.rs"]
-mod 受け皿を預けた描画;
-#[path = "frame/カメラの遮蔽.rs"]
-mod カメラの遮蔽;
 #[path = "frame/カメラの更新.rs"]
 mod カメラの更新;
-#[path = "frame/時計を進める.rs"]
-mod 時計を進める;
-#[path = "frame/描画入力.rs"]
-mod 描画入力;
+#[path = "frame/カメラの遮蔽.rs"]
+mod カメラの遮蔽;
 #[path = "frame/ゲームの刻み.rs"]
 mod ゲームの刻み;
 #[cfg(test)]
 #[path = "frame/ゲームの刻みtests.rs"]
 mod ゲームの刻みtests;
+#[path = "frame/受け皿を預けた描画.rs"]
+mod 受け皿を預けた描画;
 #[path = "frame/可視個体の選別.rs"]
 mod 可視個体の選別;
+#[path = "frame/描画入力.rs"]
+mod 描画入力;
+#[path = "frame/時計を進める.rs"]
+mod 時計を進める;
 
 use winit::event_loop::ActiveEventLoop;
 
-use super::画面の据え付けdef::画面の据え付け;
-use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
 use super::アプリ;
+use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
+use super::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use crate::世界実行def::contract::刻み結果;

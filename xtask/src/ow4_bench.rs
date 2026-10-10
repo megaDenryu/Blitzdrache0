@@ -8,16 +8,16 @@ mod condition;
 mod error;
 #[path = "ow4_bench/gpu時間の表.rs"]
 mod gpu時間の表;
-#[path = "ow4_bench/大規模世界の計測.rs"]
-mod 大規模世界の計測;
 mod measure;
 mod point;
 mod run;
-#[path = "ow4_bench/影の条件.rs"]
-mod 影の条件;
 mod sweep;
 mod table;
 mod validation;
+#[path = "ow4_bench/大規模世界の計測.rs"]
+mod 大規模世界の計測;
+#[path = "ow4_bench/影の条件.rs"]
+mod 影の条件;
 
 use std::process::ExitCode;
 

@@ -6,8 +6,8 @@
 //! 「遠方キャスターの影が消えて近距離対照の影が残った」と「近距離対照の影が消えて別の影が残った」を区別できないためである。
 
 use super::super::compare::比較結果;
-use super::super::影視距離の世界;
 use super::super::シーンの選択;
+use super::super::影視距離の世界;
 use crate::acceptance::{判定Error, 判定の名前};
 
 /// 遠方キャスターの領域で欠落が支配的だとみなす百分率の下限。

@@ -9,16 +9,16 @@
 
 #[path = "マップの生成の確認/capacity.rs"]
 mod capacity;
-#[path = "マップの生成の確認/検収用のルートdef.rs"]
-mod 検収用のルートdef;
-#[path = "マップの生成の確認/コンパイルの報告def.rs"]
-mod コンパイルの報告def;
 #[path = "マップの生成の確認/determinism.rs"]
 mod determinism;
 #[path = "マップの生成の確認/incremental.rs"]
 mod incremental;
+#[path = "マップの生成の確認/コンパイルの報告def.rs"]
+mod コンパイルの報告def;
 #[path = "マップの生成の確認/散布なしの対照.rs"]
 mod 散布なしの対照;
+#[path = "マップの生成の確認/検収用のルートdef.rs"]
+mod 検収用のルートdef;
 #[path = "マップの生成の確認/集計の一致.rs"]
 mod 集計の一致;
 #[path = "マップの生成の確認/集計の行.rs"]

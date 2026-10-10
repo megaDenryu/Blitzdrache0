@@ -7,10 +7,10 @@
 use blitz_engine::{アセットID, シーンデータ, チャンク座標, 描画対象ID, 描画対象データ, 描画形状};
 
 use crate::error::アセットのコンパイルError;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::uniform_scale::寸法を合わせる一様倍率;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 
-use super::{animation, document, 材質スロット, mesh, skin};
+use super::{animation, document, mesh, skin, 材質スロット};
 
 /// 1つのソースが持つ描画対象は1つである。番号を0に固定するのは、静的シーンが描画対象を複数持たないためである。
 const 単一アセット描画対象番号: u64 = 0;

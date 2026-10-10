@@ -5,15 +5,15 @@
 //! 走査の順序を積分の中へ埋め込まずここへ集めるのは、期待値の並びという1つの契約を1箇所に置くためである。
 //! 1枚を焼くのに要る大気以外の条件(観測高度と太陽の向き)もこのモジュールが型として持つ。
 
-#[path = "bake/空中遠近観測条件.rs"]
-pub(in crate::atmosphere) mod 空中遠近観測条件;
-#[path = "bake/空中遠近ボリュームを焼く.rs"]
-pub(in crate::atmosphere) mod 空中遠近ボリュームを焼く;
-#[path = "bake/遠方環境を焼く.rs"]
-pub(in crate::atmosphere) mod 遠方環境を焼く;
-#[path = "bake/多重散乱のベイク済み画像を焼く.rs"]
-pub(in crate::atmosphere) mod 多重散乱のベイク済み画像を焼く;
 pub(in crate::atmosphere) mod skyview_condition;
 pub(in crate::atmosphere) mod skyview_lut;
+#[path = "bake/多重散乱のベイク済み画像を焼く.rs"]
+pub(in crate::atmosphere) mod 多重散乱のベイク済み画像を焼く;
+#[path = "bake/空中遠近ボリュームを焼く.rs"]
+pub(in crate::atmosphere) mod 空中遠近ボリュームを焼く;
+#[path = "bake/空中遠近観測条件.rs"]
+pub(in crate::atmosphere) mod 空中遠近観測条件;
 #[path = "bake/透過率のベイク済み画像を焼く.rs"]
 pub(in crate::atmosphere) mod 透過率のベイク済み画像を焼く;
+#[path = "bake/遠方環境を焼く.rs"]
+pub(in crate::atmosphere) mod 遠方環境を焼く;

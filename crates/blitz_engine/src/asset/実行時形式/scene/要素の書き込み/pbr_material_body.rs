@@ -5,8 +5,8 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
-use super::材質の要素::try_係数を書く;
 use super::texture::テクスチャを書く工程;
+use super::材質の要素::try_係数を書く;
 use crate::asset::pbr_material_data::金属粗さPBRデータ;
 
 pub(super) fn try_書く(出力: &mut 書込先, 値: &金属粗さPBRデータ, テクスチャを書く: テクスチャを書く工程) -> Result<(), アセットの実行時形式の読み書きError> {

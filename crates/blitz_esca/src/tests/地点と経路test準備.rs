@@ -13,13 +13,13 @@ use std::sync::Arc;
 
 use blitz_math::{メートル, 大域秒, 秒};
 
-use crate::経過時間def::経過時間;
-use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::地点と経路::地点と経路の図式::経路Id;
 use crate::地点と経路::{
     区域, 区域Parameter, 区域の辺の番号, 区域の頂点, 地点, 地点と経路のグラフ, 地点と経路の図式, 封鎖できる経路の識別子, 経路Kind, 経路の積み荷, 経路の識別子, 経路の開閉, 経路の開閉の予定, 経路の開閉の規則, 通り口の指定, 閉じている時間帯Parameter,
 };
 use crate::時刻::世界の時刻;
+use crate::状態遷移パラメータ::状態遷移Parameter;
+use crate::経過時間def::経過時間;
 
 pub const 峠道が閉じる秒: f64 = 10.0; // 峠道が閉じている時間帯の始まりの秒
 pub const 峠道が開く秒: f64 = 20.0; // 峠道が閉じている時間帯の終わりの秒

@@ -12,8 +12,6 @@ mod bind;
 mod descriptor;
 #[path = "時間再構成の資源def/fill.rs"]
 mod fill;
-#[path = "時間再構成の資源def/履歴の状態def.rs"]
-mod 履歴の状態def;
 #[path = "時間再構成の資源def/images.rs"]
 mod images;
 #[path = "時間再構成の資源def/injection.rs"]
@@ -26,15 +24,17 @@ mod pipeline;
 mod resize;
 #[path = "時間再構成の資源def/setting.rs"]
 mod setting;
+#[path = "時間再構成の資源def/履歴の状態def.rs"]
+mod 履歴の状態def;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
+use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
 
 pub(crate) use images::動きベクトルの形式;
 pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力};

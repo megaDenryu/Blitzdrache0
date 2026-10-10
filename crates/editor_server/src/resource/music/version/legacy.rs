@@ -3,12 +3,12 @@
 
 use serde::Deserialize;
 
-use super::super::コード進行def::コード進行;
 use super::super::mixer::ミキサー設定;
-use super::super::楽曲の識別子::楽曲ID;
 use super::super::section::曲の節;
 use super::super::track::トラック定義;
+use super::super::コード進行def::コード進行;
 use super::super::楽曲;
+use super::super::楽曲の識別子::楽曲ID;
 use super::format_1::{形式版1のパターン, 形式版1の形式版の数値, 形式版1の楽曲};
 
 /// 形式版を持たない旧版の楽曲とは、楽曲の資源に形式版の欄を足す前に保存された`楽曲/<楽曲ID>.json`の形のことである。

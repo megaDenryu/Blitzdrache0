@@ -12,13 +12,13 @@ use super::super::cpu区間時間::CPU区間時計;
 use super::super::シーン描画資源def::作業領域更新入力;
 use super::super::レンダラー;
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::{フレーム描画入力, プリミティブ発行受け皿, 動く個体の大域の位置と向きの指定};
-use crate::地形の詳細段::地形詳細段選択;
-use crate::可視個体の選別::可視個体選択一覧;
-use crate::vulkan::材質資源表::{材質資源の作業環境, 資源表世代の束縛};
-use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::材質資源表::{材質資源の作業環境, 資源表世代の束縛};
+use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
+use crate::フレーム描画入力def::{フレーム描画入力, プリミティブ発行受け皿, 動く個体の大域の位置と向きの指定};
+use crate::可視個体の選別::可視個体選択一覧;
+use crate::地形の詳細段::地形詳細段選択;
 
 /// フレームごとに変わる、レンダラーのフィールドから取れない材料。
 pub(super) struct 充填の材料<'a> {

@@ -12,21 +12,21 @@
 //!
 //! `アプリ`が自分のフィールドから材料を集めてこの配線へ渡す口も、同じ機能の配線であるためここに置く。
 
+#[cfg(test)]
+#[path = "布の配線def/掴みの目標位置tests.rs"]
+mod 掴みの目標位置tests;
 #[path = "布の配線def/掴み介入の発行def.rs"]
 mod 掴み介入の発行def;
 #[cfg(test)]
 #[path = "布の配線def/掴み介入の発行tests.rs"]
 mod 掴み介入の発行tests;
-#[cfg(test)]
-#[path = "布の配線def/掴みの目標位置tests.rs"]
-mod 掴みの目標位置tests;
 
 use blitz_math::{メートル, ワールド, 位置};
 use blitz_render::{レンダラー, 寸法を決めたシーンを描く場所, 布の進める刻み数, 布フレーム入力, 提示画像の中のカーソルの位置};
 
+use super::アプリ;
 use super::布の参照比較def::布の参照比較;
 use super::布の構築::{布プリセット, 掴み写像};
-use super::アプリ;
 use crate::app::進める刻み数;
 use crate::error::起動Error;
 

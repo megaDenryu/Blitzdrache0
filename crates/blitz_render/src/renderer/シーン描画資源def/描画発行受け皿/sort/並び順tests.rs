@@ -8,12 +8,12 @@
 use ash::vk;
 
 use super::{シーン発行の整列鍵, 一覧を鍵で整列する};
-use crate::可視個体の選別::可視パス;
 use crate::vulkan::frame::{記録側の計数, 記録側切替計数};
-use crate::vulkan::材質資源表::大域材質ID;
-use crate::vulkan::材質変種::材質変種キー;
 use crate::vulkan::pipeline::色パスの深度状態;
 use crate::vulkan::パイプライン台帳::{パイプラインキー, 描画先の一意化, 照明束縛レイアウト};
+use crate::vulkan::材質変種::材質変種キー;
+use crate::vulkan::材質資源表::大域材質ID;
+use crate::可視個体の選別::可視パス;
 
 /// 検査用の発行。整列鍵と、積んだ順を見分けるための通し番号を持つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

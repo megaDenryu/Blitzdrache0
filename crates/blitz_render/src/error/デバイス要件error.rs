@@ -6,13 +6,13 @@
 //! 層の入口の名前を増やす価値が無いためである。使う側はモジュール経由で参照する。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「ディスクリプタ索引の採用範囲」。
 
-#[path = "デバイス要件error/ディスクリプタ索引機能項目def.rs"]
-mod ディスクリプタ索引機能項目def;
 #[path = "デバイス要件error/shortfall.rs"]
 mod shortfall;
+#[path = "デバイス要件error/ディスクリプタ索引機能項目def.rs"]
+mod ディスクリプタ索引機能項目def;
 
-pub use ディスクリプタ索引機能項目def::ディスクリプタ索引機能項目;
 pub use shortfall::機材別のディスクリプタ索引機能不足;
+pub use ディスクリプタ索引機能項目def::ディスクリプタ索引機能項目;
 
 use thiserror::Error;
 

@@ -7,8 +7,8 @@
 //! 「照合できなかった」でなく「期待の鍵が無い」という別の理由で落ちる。
 
 use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 板1枚ぶんの照合結果。
 pub(super) struct 板の行 {

@@ -10,9 +10,9 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use blitz_asset_compiler::{アセットの配置Error, ソースルート, マップ生成の乱数の種, 場所巡りの世界のソースディレクトリ};
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 絶対ディレクトリパス};
 
-use super::起動の数え上げtest準備::起こされた回数を数える偽の起こし係;
 use super::生成の指紋の台帳def::生成の指紋の台帳;
 use super::生成物のソースアセットを揃える係;
+use super::起動の数え上げtest準備::起こされた回数を数える偽の起こし係;
 
 static 使い捨ての置き場の通し番号: AtomicU32 = AtomicU32::new(0);
 

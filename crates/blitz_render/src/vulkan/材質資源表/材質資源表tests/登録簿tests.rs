@@ -4,11 +4,11 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::error::{レンダラーError, 材質資源表Error};
-use crate::テクスチャ素材def::テクスチャ用途;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
-use crate::vulkan::材質資源表::{画像id::画像ID, 大域材質id::大域材質ID, 梱包対象材質::梱包対象材質, テクスチャid::テクスチャID, テクスチャ指定::テクスチャ指定};
 use crate::vulkan::材質変種::シェーディングモデル種別;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::vulkan::材質資源表::{テクスチャid::テクスチャID, テクスチャ指定::テクスチャ指定, 大域材質id::大域材質ID, 梱包対象材質::梱包対象材質, 画像id::画像ID};
+use crate::テクスチャ素材def::テクスチャ用途;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::{余裕のあるレイアウト容量, 検査用素材, 画像を選んだ材質};

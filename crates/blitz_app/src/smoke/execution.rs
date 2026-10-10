@@ -7,12 +7,12 @@
 
 #[path = "execution/construction.rs"]
 mod construction;
-#[path = "execution/描画機会の動作.rs"]
-mod 描画機会の動作;
 #[path = "execution/rewrite.rs"]
 mod rewrite;
 #[path = "execution/window_operation.rs"]
 mod window_operation;
+#[path = "execution/描画機会の動作.rs"]
+mod 描画機会の動作;
 #[path = "execution/起動時シーンの読み直し.rs"]
 mod 起動時シーンの読み直し;
 

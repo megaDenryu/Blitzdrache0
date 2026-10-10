@@ -12,8 +12,8 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::読み戻し画像def::{HDR読み戻し画像, 動きベクトル読み戻し画像, 局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
 use crate::vulkan::readback::{読み戻し対象, 読み戻し画像の読み出し元};
+use crate::読み戻し画像def::{HDR読み戻し画像, 動きベクトル読み戻し画像, 局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
 
 /// 読み戻し対象と、その対象を写したバッファを開く変換の対。
 pub(in crate::renderer) trait 読み戻す画像の種類 {

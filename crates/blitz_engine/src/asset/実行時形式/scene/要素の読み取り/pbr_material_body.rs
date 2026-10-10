@@ -6,8 +6,8 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::読取位置;
-use super::材質の要素::try_係数を読む;
 use super::texture::テクスチャを読む工程;
+use super::材質の要素::try_係数を読む;
 use crate::asset::pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
 
 pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<金属粗さPBRデータ, アセットの実行時形式の読み書きError> {

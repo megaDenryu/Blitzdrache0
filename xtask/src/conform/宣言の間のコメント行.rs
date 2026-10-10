@@ -11,8 +11,8 @@
 
 use std::path::Path;
 
-use super::原文の字句解析::{コードだけの行一覧, 行ごとの内訳, 行の内訳};
 use super::violation::違反;
+use super::原文の字句解析::{コードだけの行一覧, 行ごとの内訳, 行の内訳};
 
 /// 宣言の前へ2行以上積まれた説明の注釈を違反にするかどうか。コメントだけの行の検査はこの指定に依らず当てる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

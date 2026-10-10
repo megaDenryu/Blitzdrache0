@@ -7,8 +7,8 @@
 use blitz_engine::{マテリアルデータ, 地表の層の重ね合わせデータ, 金属粗さPBRデータ};
 use blitz_render::{テクスチャ用途, マテリアル素材, 地表の層の重ね合わせ素材, 金属粗さPBR素材};
 
-use super::super::描画入力::描画入力の変換Error;
 use super::super::地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
+use super::super::描画入力::描画入力の変換Error;
 use super::{try_toテクスチャ素材, try_to省略可能なテクスチャ素材};
 
 /// 判断23: 用途(色か線形データか)を役割ごとに明示してから`マテリアル素材`を組み立てる。

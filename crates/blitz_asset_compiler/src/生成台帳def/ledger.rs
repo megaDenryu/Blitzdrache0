@@ -9,12 +9,12 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::内容ハッシュdef::内容ハッシュ;
 use super::error::生成台帳の読み書きError;
 use super::heading::生成台帳の見出し;
+use super::内容ハッシュdef::内容ハッシュ;
+use super::生成台帳のファイルdef::生成台帳のファイル;
 use super::生成台帳の本文def::生成台帳の本文;
 use super::生成台帳の読み込み結果def::生成台帳の読み込み結果;
-use super::生成台帳のファイルdef::生成台帳のファイル;
 
 /// チャンク1つを焼き直すか据え置くかの判定。据え置く選択肢が内容ハッシュを持つのは、
 /// 次の台帳へそのまま記録し直すためである。

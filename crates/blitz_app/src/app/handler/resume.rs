@@ -8,9 +8,9 @@
 
 use winit::event_loop::ActiveEventLoop;
 
-use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::app::window_setup::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
 use crate::app::アプリ;
+use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
 
 impl アプリ {

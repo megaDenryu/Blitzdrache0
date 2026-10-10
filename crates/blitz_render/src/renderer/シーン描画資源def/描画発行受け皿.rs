@@ -5,30 +5,30 @@
 //! 動く個体の位置指定は、走査の前に全部の行き先が登録済みの描画対象であることを確かめる。描画対象ごとの走査は自分宛ての指定だけを拾うため、
 //! どの描画対象にも当たらない指定は走査の中では見つからず、無言で捨てられる。1つの描画対象ぶんの組み立ては`object_entry`、1つの段ぶんの発行は`stage_issue`、数え方は`tally`、積み終えたシーン発行の並べ替えは`sort`、充填し終えた作業領域の読み出しは`readout`にある。
 
-#[path = "描画発行受け皿/作業領域更新入力def.rs"]
-mod 作業領域更新入力def;
-#[path = "描画発行受け皿/描画対象の材料def.rs"]
-mod 描画対象の材料def;
-#[path = "描画発行受け皿/点光源の影の発行.rs"]
-mod 点光源の影の発行;
 #[path = "描画発行受け皿/readout.rs"]
 mod readout;
 #[path = "描画発行受け皿/sort.rs"]
 mod sort;
-#[path = "描画発行受け皿/描画段階の発行.rs"]
-mod 描画段階の発行;
 #[path = "描画発行受け皿/tally.rs"]
 mod tally;
+#[path = "描画発行受け皿/作業領域更新入力def.rs"]
+mod 作業領域更新入力def;
+#[path = "描画発行受け皿/描画対象の材料def.rs"]
+mod 描画対象の材料def;
+#[path = "描画発行受け皿/描画段階の発行.rs"]
+mod 描画段階の発行;
+#[path = "描画発行受け皿/点光源の影の発行.rs"]
+mod 点光源の影の発行;
 
 use super::シーン描画資源;
 use crate::cascade::距離区分数;
 use crate::draw_bundle_id::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
-use crate::地形の詳細段::段を参照する;
 use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力, 点光源の影の描画発行};
+use crate::地形の詳細段::段を参照する;
 
-pub(in crate::renderer) use 作業領域更新入力def::作業領域更新入力;
 pub(in crate::renderer) use tally::描画計数集計;
+pub(in crate::renderer) use 作業領域更新入力def::作業領域更新入力;
 
 /// 積み先をまとめて渡す受け皿。すべてが常に同じフレームの同じ走査の結果であることをこの型が示す。
 pub(super) struct 描画発行受け皿<'a> {

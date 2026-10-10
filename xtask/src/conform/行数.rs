@@ -8,8 +8,8 @@
 use std::path::Path;
 
 use super::graphiteのコード::Graphiteのマクロの本体の行;
-use super::原文の字句解析::行ごとの内訳;
 use super::violation::違反;
+use super::原文の字句解析::行ごとの内訳;
 use super::行数の超過を許す台帳::数えた行数を台帳と突き合わせる;
 
 /// コードを含む行の数を返す。行末に書いたコメントはコードの行として数える。

@@ -3,16 +3,16 @@
 //! 探索そのものは `breadth_first` が持ち、辿る状態の台帳は `state_ledger` が、名指しの台帳は `naming_ledger` が持つ。失敗した状態遷移の元の状態の食い違いは `元の状態の食い違い` が持つ。入口をこのファイルへ置くのは、
 //! 呼び出し側が探索の内側の持ち物(待ち行列・識別用情報ごとの代表の状態・名指しごとの代表の値・連続量の説明の蓄積)を1つも知らずに呼べることを保つためである。
 
+#[path = "exploration/元の状態の食い違い.rs"]
+mod 元の状態の食い違い;
+#[path = "exploration/名指しの台帳def.rs"]
+mod 名指しの台帳def;
 #[path = "exploration/幅優先の探索def.rs"]
 mod 幅優先の探索def;
 #[path = "exploration/数え上げの網羅性の根拠def.rs"]
 mod 数え上げの網羅性の根拠def;
-#[path = "exploration/名指しの台帳def.rs"]
-mod 名指しの台帳def;
 #[path = "exploration/辿る状態の台帳def.rs"]
 mod 辿る状態の台帳def;
-#[path = "exploration/元の状態の食い違い.rs"]
-mod 元の状態の食い違い;
 
 use 幅優先の探索def::幅優先の探索;
 

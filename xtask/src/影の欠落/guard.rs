@@ -14,10 +14,10 @@ mod 判定tests;
 
 pub(super) use 負の対照::check負の対照;
 
-use super::候補の軸::{候補の計測指定, 計測軸};
 use super::compare::比較結果;
-use super::影視距離の世界;
 use super::シーンの選択;
+use super::候補の軸::{候補の計測指定, 計測軸};
+use super::影視距離の世界;
 use crate::acceptance::{判定Error, 判定の名前};
 
 const 幾何の食い違い画素数: 判定の名前 = 判定の名前::from定数("基準と候補で幾何の食い違った画素数(1画素でもあれば同じカメラと同じ幾何を描いておらず、比較が成立しない)");

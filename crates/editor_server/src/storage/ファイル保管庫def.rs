@@ -5,23 +5,23 @@
 
 #[path = "ファイル保管庫def/chunk.rs"]
 mod chunk;
-#[path = "ファイル保管庫def/編集データディレクトリdef.rs"]
-mod 編集データディレクトリdef;
 #[path = "ファイル保管庫def/jsonの入出力.rs"]
 mod jsonの入出力;
-#[path = "ファイル保管庫def/マテリアル台帳def.rs"]
-mod マテリアル台帳def;
 #[path = "ファイル保管庫def/music.rs"]
 mod music;
 #[path = "ファイル保管庫def/world.rs"]
 mod world;
+#[path = "ファイル保管庫def/マテリアル台帳def.rs"]
+mod マテリアル台帳def;
+#[path = "ファイル保管庫def/編集データディレクトリdef.rs"]
+mod 編集データディレクトリdef;
 
 use 編集データディレクトリdef::編集データディレクトリ;
 pub use 編集データディレクトリdef::{チャンクのパス, プロジェクトの中のパス};
 
-use crate::プロジェクトのルート::プロジェクトルート;
 use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, マザーハイトマップ, マテリアル台帳, 地表材質の重み, 大域世界構造, 楽曲, 楽曲ID};
 use crate::storage::{プロジェクト保管庫, 保存要求Error, 読み込みError};
+use crate::プロジェクトのルート::プロジェクトルート;
 
 /// ファイル保管庫とは、`プロジェクト保管庫`をプロジェクトルート配下のファイルへ読み書きする
 /// 実装のことである。保持するのは編集データディレクトリという役割を持つパスの型1つだけであり、

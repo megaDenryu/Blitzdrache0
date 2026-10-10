@@ -11,8 +11,8 @@ use ash::vk;
 
 use super::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::error::レンダラーError;
-use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
 pub(crate) struct フレームスロットごとのバッファ {
     一覧: [専用メモリ付きバッファ; 進行中フレーム数],

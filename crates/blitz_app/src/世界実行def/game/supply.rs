@@ -5,13 +5,13 @@
 use blitz_game::移動状態;
 use blitz_math::大域ワールド位置;
 
-use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use super::キツネのプレイヤー::プレイヤーのエンティティID;
 use super::ゲーム配線;
+use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use crate::app::固定刻みの番号;
-use crate::画面へ重ねるui::ゲーム画面の表示内容;
 use crate::世界実行def::contract::ゲーム進行の要約;
 use crate::世界実行def::観測の記録::移動の観測の記録;
+use crate::画面へ重ねるui::ゲーム画面の表示内容;
 
 impl ゲーム配線 {
     pub(in crate::世界実行def) fn 刻み境界で確定したプレイヤーの大域位置(&self) -> Option<大域ワールド位置> {

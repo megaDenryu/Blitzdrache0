@@ -7,24 +7,24 @@
 
 mod app;
 mod cli;
-#[path = "埋め込みのxpbdシェーダー.rs"]
-mod 埋め込みのxpbdシェーダー;
 mod error;
-#[path = "ホットリロード.rs"]
-mod ホットリロード;
 mod input;
-#[path = "画面へ重ねるui.rs"]
-mod 画面へ重ねるui;
 mod reports;
-#[path = "実行時アセットの置き場def.rs"]
-mod 実行時アセットの置き場def;
 mod smoke;
-#[path = "世界実行def.rs"]
-mod 世界実行def;
 #[path = "ゲームの既定の置き場def.rs"]
 mod ゲームの既定の置き場def;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
+#[path = "ホットリロード.rs"]
+mod ホットリロード;
+#[path = "世界実行def.rs"]
+mod 世界実行def;
+#[path = "埋め込みのxpbdシェーダー.rs"]
+mod 埋め込みのxpbdシェーダー;
+#[path = "実行時アセットの置き場def.rs"]
+mod 実行時アセットの置き場def;
+#[path = "画面へ重ねるui.rs"]
+mod 画面へ重ねるui;
 
 use std::process::ExitCode;
 

@@ -10,9 +10,9 @@
 
 use crate::joint::接合点名;
 
+use super::side_face::升目の側面;
 use super::升目の座標def::升目の座標;
 use super::接合点の名前の表記::{骨格の上面の接合点名, 骨格の下面の接合点名};
-use super::side_face::升目の側面;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 親からの継ぎ方 {

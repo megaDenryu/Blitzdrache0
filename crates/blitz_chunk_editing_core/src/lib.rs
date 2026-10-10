@@ -37,6 +37,9 @@ mod チャンク中心から測った水平の位置def;
 mod チャンク座標def;
 #[path = "チャンク編集の変更の範囲def.rs"]
 mod チャンク編集の変更の範囲def;
+#[cfg(test)]
+#[path = "チャンク編集の道具のコアtests.rs"]
+mod チャンク編集の道具のコアtests;
 #[path = "ドラッグ中の仮の地形def.rs"]
 mod ドラッグ中の仮の地形def;
 #[path = "保存の形def.rs"]
@@ -57,9 +60,6 @@ mod 書き換えた資源の種類def;
 mod 筆の半径def;
 #[path = "筆の半径を変える向きdef.rs"]
 mod 筆の半径を変える向きdef;
-#[cfg(test)]
-#[path = "チャンク編集の道具のコアtests.rs"]
-mod チャンク編集の道具のコアtests;
 #[path = "道路.rs"]
 pub mod 道路;
 #[path = "道路の形の計算.rs"]

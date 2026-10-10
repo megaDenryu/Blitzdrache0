@@ -8,8 +8,8 @@
 //! 毎描画1本で従来と同じ歩進になる。
 //! 参照: `_doc/設計/時間の規律.md`「入力の規律」。
 
-use super::super::時間進行配線def::この描画の時間の進み;
 use super::super::アプリ;
+use super::super::時間進行配線def::この描画の時間の進み;
 use blitz_appearance::時計と露出を進めた描画の手順;
 
 impl アプリ {

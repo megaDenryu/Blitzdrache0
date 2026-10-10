@@ -6,8 +6,8 @@ use blitz_engine::メッシュ頂点属性;
 
 use crate::{高さ格子, 高さ格子エラー};
 
-use super::地形段諸元def::地形段諸元;
 use super::vertex;
+use super::地形段諸元def::地形段諸元;
 
 /// 組み立て途中の地形メッシュ。スカートを積む工程がこの続きへ頂点と三角形を足す。
 pub(super) struct 地形メッシュ組み立て {

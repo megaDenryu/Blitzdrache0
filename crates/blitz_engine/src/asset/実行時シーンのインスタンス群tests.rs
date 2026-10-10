@@ -5,9 +5,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "実行時シーンのインスタンス群tests/バイトの境界tests.rs"]
-mod バイトの境界tests;
 #[path = "実行時シーンのインスタンス群tests/test準備.rs"]
 mod test準備;
+#[path = "実行時シーンのインスタンス群tests/バイトの境界tests.rs"]
+mod バイトの境界tests;
 #[path = "実行時シーンのインスタンス群tests/不変条件tests.rs"]
 mod 不変条件tests;

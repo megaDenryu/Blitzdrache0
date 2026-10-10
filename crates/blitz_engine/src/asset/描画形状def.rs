@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」、`_doc/設計/植生インスタンスと物量計測.md`「インスタンス群の表現」
 
 use super::instance::インスタンス群;
-use super::メッシュデータdef::メッシュデータ;
 use super::スキン頂点属性def::スキン頂点属性;
+use super::メッシュデータdef::メッシュデータ;
 use super::地形詳細段のメッシュ群::地形LODメッシュ群;
 
 #[derive(Debug, Clone, PartialEq)]

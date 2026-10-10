@@ -15,8 +15,8 @@
 use blitz_design_verification::{数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 設計概念の識別用情報};
 
 use super::地点と経路test準備::{地図の外の経路, 試験の地図を組む};
-use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::地点と経路::{封鎖できる経路の識別子, 経路の開閉Command, 経路の開閉Event, 経路の開閉の状態, 経路の開閉の状態Parameter, 経路の開閉の規則};
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 // 名指しが使う名前の空間。経路の開閉の型が居るモジュールを表す。
 const 経路の開閉の名前の空間: &str = "blitz_esca::地点と経路";

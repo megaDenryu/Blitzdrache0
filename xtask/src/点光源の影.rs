@@ -13,33 +13,33 @@
 mod error;
 #[path = "点光源の影/instrument.rs"]
 mod instrument;
-#[path = "点光源の影/計器の判定.rs"]
-mod 計器の判定;
-#[path = "点光源の影/屋内の判定.rs"]
-mod 屋内の判定;
-#[path = "点光源の影/屋内の計測.rs"]
-mod 屋内の計測;
-#[path = "点光源の影/屋内の領域.rs"]
-mod 屋内の領域;
-#[path = "点光源の影/夜の判定.rs"]
-mod 夜の判定;
-#[path = "点光源の影/夜の計測.rs"]
-mod 夜の計測;
-#[path = "点光源の影/夜の領域.rs"]
-mod 夜の領域;
 #[path = "点光源の影/region.rs"]
 mod region;
 #[path = "点光源の影/shadow_count_scale.rs"]
 mod shadow_count_scale;
 #[path = "点光源の影/summary.rs"]
 mod summary;
+#[path = "点光源の影/夜の判定.rs"]
+mod 夜の判定;
+#[path = "点光源の影/夜の計測.rs"]
+mod 夜の計測;
+#[path = "点光源の影/夜の領域.rs"]
+mod 夜の領域;
+#[path = "点光源の影/屋内の判定.rs"]
+mod 屋内の判定;
+#[path = "点光源の影/屋内の計測.rs"]
+mod 屋内の計測;
+#[path = "点光源の影/屋内の領域.rs"]
+mod 屋内の領域;
+#[path = "点光源の影/計器の判定.rs"]
+mod 計器の判定;
 
 use std::process::ExitCode;
 
 use error::点光源の影の検収Error;
 
-use crate::多光源の世界::world;
 use crate::verify::検証の出力ルート;
+use crate::多光源の世界::world;
 
 pub fn 点光源の影を確認する() -> ExitCode {
     match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {

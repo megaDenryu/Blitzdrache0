@@ -10,11 +10,11 @@ use blitz_engine::静的物理形状::チャンクの静的物理形状;
 use blitz_engine::{シーンデータ, チャンク座標};
 
 use super::source::エディターチャンクソース;
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::error::アセットのコンパイルError;
-use crate::高さ格子のソース形式::try_高さ格子を読み込む;
-use crate::置いた個体の数def::置いた個体の数;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::置いた個体の数;
+use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 use blitz_terrain_bake::{try_calc地表の層の重ね合わせの材質, try_calc高さ格子の地面の描画対象};
 
 const 地面の描画対象番号: u64 = 0;

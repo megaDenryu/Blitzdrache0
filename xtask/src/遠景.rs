@@ -6,13 +6,13 @@ mod error;
 mod judgment;
 #[path = "遠景/plan.rs"]
 mod plan;
-#[cfg(test)]
-#[path = "遠景/計画tests.rs"]
-mod 計画tests;
 #[path = "遠景/provenance.rs"]
 mod provenance;
 #[path = "遠景/run.rs"]
 mod run;
+#[cfg(test)]
+#[path = "遠景/計画tests.rs"]
+mod 計画tests;
 
 use std::process::ExitCode;
 

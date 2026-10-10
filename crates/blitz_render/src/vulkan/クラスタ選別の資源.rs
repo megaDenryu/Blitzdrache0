@@ -22,12 +22,12 @@ pub(crate) use input::クラスタ選別の描画入力;
 
 use ash::vk;
 
-use crate::クラスタ多光源::クラスタ格子の分割数;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::照明問い合わせのバッファ組;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::クラスタ多光源::クラスタ格子の分割数;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 /// 1つの班が受け持つセルの数。`shaders/cluster_light_assignment.slang`の`clusterAssignmentThreadsPerGroup`と一致させる。
 const 班1つが受け持つセル数: u32 = 64;

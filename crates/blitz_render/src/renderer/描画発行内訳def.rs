@@ -9,16 +9,16 @@
 
 #[path = "描画発行内訳def/パス別描画発行def.rs"]
 mod パス別描画発行def;
-#[path = "描画発行内訳def/点光源の影の記録内訳def.rs"]
-mod 点光源の影の記録内訳def;
 #[path = "描画発行内訳def/段別個体数def.rs"]
 mod 段別個体数def;
+#[path = "描画発行内訳def/点光源の影の記録内訳def.rs"]
+mod 点光源の影の記録内訳def;
 
 /// 記録が実際にGPUへ積んだ回数。数えるのはコマンド記録の局面だが、読み手にとっては描画発行の内訳の一部であるため、ここから公開する。
 pub use crate::vulkan::frame::記録側の計数;
 pub use パス別描画発行def::パス別描画発行;
-pub use 点光源の影の記録内訳def::点光源の影の記録内訳;
 pub use 段別個体数def::段別個体数;
+pub use 点光源の影の記録内訳def::点光源の影の記録内訳;
 
 use crate::可視個体の選別::{可視ID列を読むパス数, 可視パス};
 

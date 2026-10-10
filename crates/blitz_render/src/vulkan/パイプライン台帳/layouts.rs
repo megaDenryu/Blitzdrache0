@@ -14,8 +14,8 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::pipeline::パイプラインレイアウト;
-use crate::vulkan::シーン描画定数::シーン描画定数;
 use crate::vulkan::シャドウ描画定数::シャドウ描画定数;
+use crate::vulkan::シーン描画定数::シーン描画定数;
 
 pub(crate) struct 材質描画族のレイアウト {
     シーン: パイプラインレイアウト,

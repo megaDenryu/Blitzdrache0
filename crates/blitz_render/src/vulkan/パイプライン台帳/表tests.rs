@@ -4,23 +4,23 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "表tests/構築tests.rs"]
-mod 構築tests;
 #[path = "表tests/キーtests.rs"]
 mod キーtests;
 #[path = "表tests/再読み込みtests.rs"]
 mod 再読み込みtests;
+#[path = "表tests/構築tests.rs"]
+mod 構築tests;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::材質変種::材質変種キー;
 use crate::vulkan::pipeline::色パスの深度状態;
+use crate::vulkan::材質変種::材質変種キー;
 
 use super::key::パイプラインキー;
-use super::照明束縛レイアウトdef::照明束縛レイアウト;
-use super::描画先の一意化def::描画先の一意化;
 use super::supplier::パイプライン供給元;
+use super::描画先の一意化def::描画先の一意化;
+use super::照明束縛レイアウトdef::照明束縛レイアウト;
 
 /// 検査用の供給元。何回目の生成かを実体の値にし、破棄された実体を記録する。
 struct 数える供給元 {

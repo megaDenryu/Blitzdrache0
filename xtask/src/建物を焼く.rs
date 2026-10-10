@@ -14,11 +14,11 @@ mod ソースの書き出し;
 
 use std::process::ExitCode;
 
-use crate::アセット生成器::世界名;
-use crate::アセットのコンパイル;
-use crate::editor::建物外形カタログ;
 use crate::editor::プロジェクトルートdef::プロジェクトルート;
+use crate::editor::建物外形カタログ;
 use crate::verify::検証の出力ルート;
+use crate::アセットのコンパイル;
+use crate::アセット生成器::世界名;
 use crate::リポジトリのパス::リポジトリのルート;
 
 /// 焼きまでで止めて窓を開かない選択肢。機械の検収がこれを付けて呼ぶ。

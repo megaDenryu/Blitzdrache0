@@ -4,29 +4,29 @@
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「多段シャドウ(CSM)」
 
 mod band;
-#[path = "cascade/距離区分の割り当てdef.rs"]
-mod 距離区分の割り当てdef;
-#[path = "cascade/距離区分マスクdef.rs"]
-mod 距離区分マスクdef;
 mod blend;
 mod bounding;
 mod build;
 mod camera_frustum;
-#[path = "cascade/多段def.rs"]
-mod 多段def;
 mod diagnostic;
-#[path = "cascade/明示の距離区分境界def.rs"]
-mod 明示の距離区分境界def;
 mod ortho;
 mod ratio;
 mod resolution;
 mod settings;
 mod snap;
 mod split;
+#[path = "cascade/多段def.rs"]
+mod 多段def;
 #[path = "cascade/影の解像度密度def.rs"]
 mod 影の解像度密度def;
+#[path = "cascade/明示の距離区分境界def.rs"]
+mod 明示の距離区分境界def;
 #[path = "cascade/距離区分の分け方def.rs"]
 mod 距離区分の分け方def;
+#[path = "cascade/距離区分の割り当てdef.rs"]
+mod 距離区分の割り当てdef;
+#[path = "cascade/距離区分マスクdef.rs"]
+mod 距離区分マスクdef;
 
 #[cfg(test)]
 #[path = "cascade/多段tests.rs"]
@@ -38,16 +38,16 @@ pub const 距離区分数: usize = 4;
 pub const 距離区分の境界数: usize = 距離区分数 - 1;
 
 pub use band::{距離区分の区間, 距離区分番号};
-pub use 距離区分の割り当てdef::距離区分の割り当て;
-pub use 距離区分マスクdef::距離区分マスク;
 pub use blend::{距離区分のブレンド, 距離区分を選ぶ};
-pub use 多段def::多段;
 pub use diagnostic::{受光距離帯の幅メートル, 受光距離帯数, 画素診断};
-pub use 明示の距離区分境界def::明示の距離区分境界;
 pub use ratio::{実用分割混合率, 距離区分の重なり率};
 pub use resolution::影の一辺解像度;
 pub use settings::多段設定;
+pub use 多段def::多段;
 pub use 影の解像度密度def::影の解像度密度;
+pub use 明示の距離区分境界def::明示の距離区分境界;
 pub use 距離区分の分け方def::距離区分の分け方;
+pub use 距離区分の割り当てdef::距離区分の割り当て;
+pub use 距離区分マスクdef::距離区分マスク;
 
 pub(crate) use build::try_多段を組み立てる;

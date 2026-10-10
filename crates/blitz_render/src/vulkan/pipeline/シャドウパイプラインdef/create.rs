@@ -5,8 +5,8 @@ use ash::vk;
 
 use super::assemble;
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(in crate::vulkan::pipeline) fn try_シャドウパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,

@@ -2,10 +2,10 @@
 
 #[path = "lodのひび割れ/cases.rs"]
 mod cases;
-#[path = "lodのひび割れ/画像の確認.rs"]
-mod 画像の確認;
 #[path = "lodのひび割れ/run.rs"]
 mod run;
+#[path = "lodのひび割れ/画像の確認.rs"]
+mod 画像の確認;
 
 use std::process::ExitCode;
 

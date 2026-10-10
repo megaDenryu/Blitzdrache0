@@ -13,8 +13,8 @@
 use blitz_engine::sky::{太陽方向, 空の描画設定};
 use blitz_render::atmosphere::{スカイビュー表, スカイビュー観測条件, 単位方向, 大気散乱媒体, 天空放射輝度の尺度, 天空放射輝度供給};
 
-use super::報告error::空代表画素の照合Error;
 use super::srgbの符号化::to_srgbの8ビット相当;
+use super::報告error::空代表画素の照合Error;
 
 /// 期待値の計算に要る材料。引数の列が伸びるのを避けて1つに束ねる。
 pub(super) struct 期待の材料<'a> {

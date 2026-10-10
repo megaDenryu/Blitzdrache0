@@ -8,10 +8,10 @@
 //! 明るさを潰す代わりに全体は暗くならない。重みの和で割り戻すため、両者が同じ明るさなら結果は
 //! 指数移動平均と一致する。
 
-use super::今のフレームの寄与率def::今のフレームの寄与率;
 use super::error::時間再構成の計算Error;
-use super::線形色def::線形色;
+use super::今のフレームの寄与率def::今のフレームの寄与率;
 use super::相対輝度def::calc相対輝度;
+use super::線形色def::線形色;
 
 /// 注意: 重みを作る2つの割り算・重みの和・成分ごとの積和という演算の順そのものが、slangの写し
 /// (`shaders/temporal_reconstruction_blend.slang`)との一致契約である。積和融合を使うと結果が写しと最下位の桁で

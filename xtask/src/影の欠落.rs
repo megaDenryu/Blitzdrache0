@@ -9,37 +9,37 @@
 
 #[path = "影の欠落/args.rs"]
 mod args;
-#[path = "影の欠落/引数errordef.rs"]
-mod 引数errordef;
-#[path = "影の欠落/候補の軸.rs"]
-mod 候補の軸;
 #[path = "影の欠落/compare.rs"]
 mod compare;
-#[cfg(test)]
-#[path = "影の欠落/比較結果test準備.rs"]
-mod 比較結果test準備;
-#[path = "影の欠落/差分画像.rs"]
-mod 差分画像;
 #[path = "影の欠落/distance.rs"]
 mod distance;
 #[path = "影の欠落/error.rs"]
 mod error;
-#[path = "影の欠落/最終の色.rs"]
-mod 最終の色;
 #[path = "影の欠落/guard.rs"]
 mod guard;
 #[path = "影の欠落/launch.rs"]
 mod launch;
-#[path = "影の欠落/影視距離の世界.rs"]
-mod 影視距離の世界;
-#[path = "影の欠落/領域の数え上げ.rs"]
-mod 領域の数え上げ;
 #[path = "影の欠落/report.rs"]
 mod report;
 #[path = "影の欠落/run.rs"]
 mod run;
 #[path = "影の欠落/シーンの選択.rs"]
 mod シーンの選択;
+#[path = "影の欠落/候補の軸.rs"]
+mod 候補の軸;
+#[path = "影の欠落/差分画像.rs"]
+mod 差分画像;
+#[path = "影の欠落/引数errordef.rs"]
+mod 引数errordef;
+#[path = "影の欠落/影視距離の世界.rs"]
+mod 影視距離の世界;
+#[path = "影の欠落/最終の色.rs"]
+mod 最終の色;
+#[cfg(test)]
+#[path = "影の欠落/比較結果test準備.rs"]
+mod 比較結果test準備;
+#[path = "影の欠落/領域の数え上げ.rs"]
+mod 領域の数え上げ;
 
 use crate::verify::影の欠落と余分の計器のパス;
 use std::process::ExitCode;

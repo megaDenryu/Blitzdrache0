@@ -4,10 +4,10 @@ use blitz_math::{メートル, ローカル, 位置, 変換};
 
 use crate::asset::{ジョイント, スキンデータ};
 
-use super::ジョイントの姿勢::関節TRS;
 use super::pose::姿勢;
-use super::スキン行列::calcスキン行列;
+use super::ジョイントの姿勢::関節TRS;
 use super::スキンtest準備::恒等バインド時;
+use super::スキン行列::calcスキン行列;
 
 const 単位行列: [[f32; 4]; 4] = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
 

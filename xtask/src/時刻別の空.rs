@@ -13,20 +13,10 @@
 mod draw;
 #[path = "時刻別の空/error.rs"]
 mod error;
-#[path = "時刻別の空/画像の判定.rs"]
-mod 画像の判定;
-#[cfg(test)]
-#[path = "時刻別の空/画像の判定tests.rs"]
-mod 画像の判定tests;
 #[path = "時刻別の空/judgment.rs"]
 mod judgment;
-#[cfg(test)]
-#[path = "時刻別の空/判定tests.rs"]
-mod 判定tests;
 #[path = "時刻別の空/moment.rs"]
 mod moment;
-#[path = "時刻別の空/画素の確認.rs"]
-mod 画素の確認;
 #[path = "時刻別の空/region.rs"]
 mod region;
 #[path = "時刻別の空/report.rs"]
@@ -35,12 +25,22 @@ mod report;
 mod run;
 #[path = "時刻別の空/stats.rs"]
 mod stats;
-#[path = "時刻別の空/太陽円盤の差分.rs"]
-mod 太陽円盤の差分;
-#[path = "時刻別の空/太陽円盤の不変性.rs"]
-mod 太陽円盤の不変性;
+#[cfg(test)]
+#[path = "時刻別の空/判定tests.rs"]
+mod 判定tests;
 #[path = "時刻別の空/地形の破綻防止帯.rs"]
 mod 地形の破綻防止帯;
+#[path = "時刻別の空/太陽円盤の不変性.rs"]
+mod 太陽円盤の不変性;
+#[path = "時刻別の空/太陽円盤の差分.rs"]
+mod 太陽円盤の差分;
+#[path = "時刻別の空/画像の判定.rs"]
+mod 画像の判定;
+#[cfg(test)]
+#[path = "時刻別の空/画像の判定tests.rs"]
+mod 画像の判定tests;
+#[path = "時刻別の空/画素の確認.rs"]
+mod 画素の確認;
 
 use std::process::ExitCode;
 

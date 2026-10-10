@@ -13,8 +13,8 @@ use crate::遠方環境::derived::{calcハンマーズリー標本, 接基底の
 
 use super::narrowing::単精度へ狭める;
 use super::rotation::標本の回転;
-use super::遮蔽の標本数def::遮蔽の標本数;
 use super::ビュー空間の向きdef::ビュー空間の向き;
+use super::遮蔽の標本数def::遮蔽の標本数;
 
 /// 半球の面の上の標本の向き。返す向きと法線の内積は必ず0以上である。
 /// 前提: 添字は標本数未満である。

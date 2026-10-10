@@ -3,10 +3,10 @@
 use blitz_assembly::{部品ID, 部品の境界箱};
 use blitz_file::絶対ファイルパス;
 
-use super::super::建物定義の材料def::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
-use crate::アセットの置き場::ソースルート;
+use super::super::建物定義の材料def::建物定義の材料;
 use crate::loader::部品のglTFのファイル;
+use crate::アセットの置き場::ソースルート;
 
 pub(super) struct 部品の外形 {
     pub(super) 識別子: 部品ID,

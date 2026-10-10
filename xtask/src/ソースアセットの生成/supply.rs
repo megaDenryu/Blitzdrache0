@@ -16,45 +16,45 @@
 //! 欠けの数え上げは`buffer_group`が、揃っているかを見るのと起こす理由の判定は`buffer_presence`が、
 //! 起こし方は`generator_launch`が、文書の文字列は`document_path`が、破れの型は`error`が持つ。
 
-#[path = "supply/バッファの群.rs"]
-mod バッファの群;
+#[path = "supply/error.rs"]
+mod error;
+#[path = "supply/fingerprint.rs"]
+mod fingerprint;
 #[path = "supply/バッファの存在.rs"]
 mod バッファの存在;
+#[path = "supply/バッファの群.rs"]
+mod バッファの群;
 #[cfg(test)]
-#[path = "supply/起動の数え上げtest準備.rs"]
-mod 起動の数え上げtest準備;
+#[path = "supply/不一致tests.rs"]
+mod 不一致tests;
+#[cfg(test)]
+#[path = "supply/不変条件tests.rs"]
+mod 不変条件tests;
+#[cfg(test)]
+#[path = "supply/場面test準備.rs"]
+mod 場面test準備;
 #[cfg(test)]
 #[path = "supply/文書の一致tests.rs"]
 mod 文書の一致tests;
 #[path = "supply/文書の相対パスdef.rs"]
 mod 文書の相対パスdef;
-#[path = "supply/生成の直前の文書の写しdef.rs"]
-mod 生成の直前の文書の写しdef;
-#[path = "supply/error.rs"]
-mod error;
-#[path = "supply/fingerprint.rs"]
-mod fingerprint;
 #[path = "supply/生成の指紋の台帳def.rs"]
 mod 生成の指紋の台帳def;
+#[path = "supply/生成の直前の文書の写しdef.rs"]
+mod 生成の直前の文書の写しdef;
 #[path = "supply/生成器の起動.rs"]
 mod 生成器の起動;
 #[cfg(test)]
-#[path = "supply/不変条件tests.rs"]
-mod 不変条件tests;
-#[cfg(test)]
-#[path = "supply/不一致tests.rs"]
-mod 不一致tests;
-#[cfg(test)]
-#[path = "supply/場面test準備.rs"]
-mod 場面test準備;
+#[path = "supply/起動の数え上げtest準備.rs"]
+mod 起動の数え上げtest準備;
 
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 場所巡りの世界のソースディレクトリ};
 
-use バッファの存在::{共有バッファの揃いを見る係, 群の生成器を起こす理由};
-use 生成の直前の文書の写しdef::生成の直前の文書の写し;
 pub use error::生成物のソースアセットの取り揃えError;
 use fingerprint::生成の指紋;
+use バッファの存在::{共有バッファの揃いを見る係, 群の生成器を起こす理由};
 use 生成の指紋の台帳def::生成の指紋の台帳;
+use 生成の直前の文書の写しdef::生成の直前の文書の写し;
 use 生成器の起動::{ソースアセットの生成器を起こす係, 生成器の実行例をcargoから起こす係};
 
 pub struct 生成物のソースアセットを揃える係<起こし方> {

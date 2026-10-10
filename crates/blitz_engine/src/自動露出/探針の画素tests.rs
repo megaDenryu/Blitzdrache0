@@ -10,8 +10,8 @@
 #![allow(clippy::unwrap_used)]
 
 use super::hdr画素::明るさの圧縮前のHDR画素;
-use super::ヒストグラムの境界::境界の線形輝度;
 use super::luminance::calc相対輝度;
+use super::ヒストグラムの境界::境界の線形輝度;
 use super::{ビンの添字, 画素の区分を判定する, 輝度の区分};
 
 /// 探り色の線形RGB。`xtask/src/自動露出/run.rs`の`探り色`と同じ値である。

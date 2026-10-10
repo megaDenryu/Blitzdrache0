@@ -8,13 +8,13 @@ mod buffer;
 mod read;
 #[path = "readback/target.rs"]
 mod target;
-#[cfg(test)]
-#[path = "readback/読み戻し先tests.rs"]
-mod 読み戻し先tests;
 #[path = "readback/読み戻しの書き込み先def.rs"]
 mod 読み戻しの書き込み先def;
 #[path = "readback/読み戻しバッファの置き場def.rs"]
 mod 読み戻しバッファの置き場def;
+#[cfg(test)]
+#[path = "readback/読み戻し先tests.rs"]
+mod 読み戻し先tests;
 
 pub(crate) use read::読み戻し画像の読み出し元;
 pub(crate) use target::読み戻し対象;

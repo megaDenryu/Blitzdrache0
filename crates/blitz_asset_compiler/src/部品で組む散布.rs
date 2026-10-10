@@ -13,24 +13,24 @@
 
 #[path = "部品で組む散布/error.rs"]
 mod error;
-#[path = "部品で組む散布/部品で組む散布の展開係def.rs"]
-mod 部品で組む散布の展開係def;
 #[path = "部品で組む散布/groups.rs"]
 pub(crate) mod groups;
+#[path = "部品で組む散布/部品で組む散布の展開係def.rs"]
+mod 部品で組む散布の展開係def;
 
 use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::チャンク座標;
 
-use crate::組み立てに使う部品::部品と原型の対応List;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::散らした種類の名前;
 use crate::placement::{try_根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てに使う部品::部品と原型の対応List;
+use crate::置いた個体の数def::散らした種類の名前;
 use blitz_terrain_bake::高さ格子;
 
 pub use error::部品で組んだ散布のコンパイルError;
-use 部品で組む散布の展開係def::部品で組む散布の展開係;
 pub(crate) use groups::部品ごとの群List;
+use 部品で組む散布の展開係def::部品で組む散布の展開係;
 
 /// 散らして展開し終えた1つの種。部品の種類の数が決まっているため、呼び出し側はここで描画対象番号を配れる。
 pub(crate) struct 散らした部品の集約 {

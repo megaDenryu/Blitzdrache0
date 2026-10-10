@@ -6,9 +6,9 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::super::内容ハッシュdef::内容ハッシュ;
 use super::super::heading::生成台帳の見出し;
 use super::super::マップ生成の乱数の種def::種の由来;
+use super::super::内容ハッシュdef::内容ハッシュ;
 use super::{チャンクの欄, 対応版, 形式名, 焼き方の指定の欄, 生成器の実行ファイルの欄, 生成器の版の欄, 種の欄, 種を持たないときの文字列};
 
 pub(super) fn 台帳のテキストを組み立てる(見出し: 生成台帳の見出し, チャンクごとの内容ハッシュ: &BTreeMap<チャンク座標, 内容ハッシュ>) -> String {

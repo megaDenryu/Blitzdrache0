@@ -6,9 +6,9 @@ use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, respons
 
 use crate::{
     resource::{チャンク座標, チャンク構造, 建物外形カタログ, 見下ろし図の下書き, 資源の確認Error},
-    サーバー状態def::サーバー状態,
     storage::プロジェクト保管庫,
     storage::保存要求Error,
+    サーバー状態def::サーバー状態,
 };
 
 pub async fn チャンク構造を保存する(State(状態): State<サーバー状態>, Path((x, z)): Path<(i32, i32)>, 本文: Bytes) -> Response {

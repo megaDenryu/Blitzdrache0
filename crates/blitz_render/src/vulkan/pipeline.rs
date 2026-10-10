@@ -2,41 +2,41 @@
 //! 材質を読む描画族の本体生成は`material_family`、パイプラインレイアウトの確保と破棄は`layout`にあり、
 //! この2つはレイアウトの所有を呼び出し元へ委ねる。自分のレイアウトを抱えたまま持ち回る布のような使い方は`パイプライン`が持つ。
 
-#[path = "pipeline/空中遠近合成パイプラインdef.rs"]
-mod 空中遠近合成パイプラインdef;
-#[path = "pipeline/色パスの深度状態def.rs"]
-mod 色パスの深度状態def;
 #[path = "pipeline/create.rs"]
 mod create;
 #[path = "pipeline/depth_prepass_pipeline.rs"]
 mod depth_prepass_pipeline;
-#[path = "pipeline/グラフィックスパイプライン.rs"]
-mod グラフィックスパイプライン;
 #[path = "pipeline/layout.rs"]
 mod layout;
 #[path = "pipeline/material_family.rs"]
 mod material_family;
-#[path = "pipeline/点光源の影のパイプラインdef.rs"]
-mod 点光源の影のパイプラインdef;
+#[path = "pipeline/グラフィックスパイプライン.rs"]
+mod グラフィックスパイプライン;
 #[path = "pipeline/シャドウパイプラインdef.rs"]
 mod シャドウパイプラインdef;
+#[path = "pipeline/点光源の影のパイプラインdef.rs"]
+mod 点光源の影のパイプラインdef;
 #[path = "pipeline/空パイプラインdef.rs"]
 mod 空パイプラインdef;
+#[path = "pipeline/空中遠近合成パイプラインdef.rs"]
+mod 空中遠近合成パイプラインdef;
+#[path = "pipeline/色パスの深度状態def.rs"]
+mod 色パスの深度状態def;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::シェーダーの組::シェーダー一式;
 
-pub(crate) use 空中遠近合成パイプラインdef::空中遠近合成パイプライン;
-pub(crate) use 色パスの深度状態def::色パスの深度状態;
 pub(crate) use layout::パイプラインレイアウト;
 pub(crate) use material_family::材質描画族のパイプラインの生成係;
-pub(crate) use 点光源の影のパイプラインdef::点光源の影のパイプライン;
 pub(crate) use シャドウパイプラインdef::シャドウパイプライン;
+pub(crate) use 点光源の影のパイプラインdef::点光源の影のパイプライン;
 pub(crate) use 空パイプラインdef::空パイプライン;
+pub(crate) use 空中遠近合成パイプラインdef::空中遠近合成パイプライン;
+pub(crate) use 色パスの深度状態def::色パスの深度状態;
 
 /// このエンジンが描く全パイプラインの標本数。マルチサンプルは未採用であり、値を1箇所に置いて描画先の一意化と揃える。
 pub(crate) const 描画の標本数: vk::SampleCountFlags = vk::SampleCountFlags::TYPE_1;

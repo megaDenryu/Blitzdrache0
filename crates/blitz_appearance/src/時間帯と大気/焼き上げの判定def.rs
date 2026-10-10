@@ -15,20 +15,20 @@ use blitz_render::大気のベイク済み画像の入力::大気のベイク済
 use blitz_render::遠方環境::遠方環境の入力;
 
 use super::aerial_distance_record::空中遠近の最遠距離の記録;
-use super::空中遠近の入力def;
+use super::thinning::遠方環境の間引き;
 use super::大気入力の材料def::{スカイビュー条件を組む, 大気入力の材料};
 use super::大気更新判定def::大気更新判定;
-use super::遠方環境入力の材料def::{尺度を組む, 遠方環境入力の材料};
-use super::遠方環境更新判定def::遠方環境更新判定;
 use super::太陽天頂区間の上書きdef::太陽天頂区間の上書き;
-use super::thinning::遠方環境の間引き;
 use super::太陽天頂区間の記録def::太陽天頂区間の記録;
 use super::焼き上げの判定の世代def::焼き上げの判定の世代;
 use super::焼き上げの判定の発行元def::焼き上げの判定の発行元;
 use super::焼き上げ入力の組def::焼き上げ入力の組;
 use super::確定を待つ焼き上げの判断def::{焼く判断, 確定を待つ焼き上げの判断};
 use super::確定を待つ遠方環境の判断def::確定を待つ遠方環境の判断;
+use super::空中遠近の入力def;
 use super::遠方環境の鍵の記録def::遠方環境の鍵の記録;
+use super::遠方環境入力の材料def::{尺度を組む, 遠方環境入力の材料};
+use super::遠方環境更新判定def::遠方環境更新判定;
 
 /// 天空の見え方が所有する焼き上げの判定。利用者は借りた共有参照から記録と間引きの刻みだけを読める。
 pub struct 焼き上げの判定 {

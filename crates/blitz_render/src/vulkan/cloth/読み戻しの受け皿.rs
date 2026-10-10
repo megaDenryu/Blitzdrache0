@@ -4,10 +4,10 @@
 
 use ash::vk;
 
-use crate::布素材def::布の読み戻し;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::布素材def::布の読み戻し;
 
 /// 粒子1件の32バイト(位置と逆質量のfloat4 + 速度のfloat4)。位置は先頭の12バイトである。
 const 粒子1件のバイト数: usize = 32;

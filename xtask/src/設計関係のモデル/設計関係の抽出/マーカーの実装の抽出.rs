@@ -11,8 +11,8 @@ use super::マーカーの概念::設計解釈マーカーの参照;
 use super::抽出できなかった行;
 use super::抽出の成果と欠け::抽出の成果;
 use super::抽出対象のソース群def::抽出対象のソース群;
-use crate::conform::設計オントロジーの規約検査::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 use crate::conform::設計オントロジーの規約検査::設計解釈マーカーの一覧::設計解釈マーカー;
+use crate::conform::設計オントロジーの規約検査::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 use crate::設計関係のモデル::{Rustの項目Kind, 設計概念の識別子, 設計概念ノード};
 use blitz_design_verification::{マーカーの実装, 宣言の出どころ};
 

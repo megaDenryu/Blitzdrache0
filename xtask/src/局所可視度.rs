@@ -15,8 +15,6 @@
 //! 絵の一致を保証していない(`composition_guard`に観測と根拠がある)。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」
 
-#[path = "局所可視度/構図の一致の確認.rs"]
-mod 構図の一致の確認;
 #[path = "局所可視度/error.rs"]
 mod error;
 #[path = "局所可視度/judgment.rs"]
@@ -25,20 +23,22 @@ mod judgment;
 mod parse;
 #[path = "局所可視度/run.rs"]
 mod run;
-#[path = "局所可視度/形の性質.rs"]
-mod 形の性質;
 #[path = "局所可視度/summary.rs"]
 mod summary;
-#[path = "局所可視度/項の判定.rs"]
-mod 項の判定;
-#[path = "局所可視度/項の計測.rs"]
-mod 項の計測;
-#[path = "局所可視度/項の実行.rs"]
-mod 項の実行;
-#[path = "局所可視度/項の集計.rs"]
-mod 項の集計;
 #[path = "局所可視度/tolerance.rs"]
 mod tolerance;
+#[path = "局所可視度/形の性質.rs"]
+mod 形の性質;
+#[path = "局所可視度/構図の一致の確認.rs"]
+mod 構図の一致の確認;
+#[path = "局所可視度/項の判定.rs"]
+mod 項の判定;
+#[path = "局所可視度/項の実行.rs"]
+mod 項の実行;
+#[path = "局所可視度/項の計測.rs"]
+mod 項の計測;
+#[path = "局所可視度/項の集計.rs"]
+mod 項の集計;
 
 use std::process::ExitCode;
 

@@ -10,12 +10,12 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::縮小段の寸法::calc縮小段数の上限;
-use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ素材};
 use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::テクスチャ素材def::縮小段の寸法::calc縮小段数の上限;
+use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ素材};
 
-use super::{形式の対応, image, upload, view, テクスチャ, 画像を破棄する, 縮小段の有無};
+use super::{image, upload, view, テクスチャ, 形式の対応, 画像を破棄する, 縮小段の有無};
 
 /// 縮小段をどう用意するかの3系統。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -13,10 +13,10 @@
 mod error;
 #[path = "リリースビルド/provenance.rs"]
 mod provenance;
-#[path = "リリースビルド/生値のファイル.rs"]
-mod 生値のファイル;
 #[path = "リリースビルド/tsvの前置きdef.rs"]
 mod tsvの前置きdef;
+#[path = "リリースビルド/生値のファイル.rs"]
+mod 生値のファイル;
 
 use std::process::Command;
 
@@ -24,8 +24,8 @@ use crate::acceptance::アプリの起こし方;
 
 pub use error::計測用の構築Error;
 pub use provenance::構築の由来;
-pub(crate) use 生値のファイル::計測の出力のパス;
 pub use tsvの前置きdef::tsvの前置き;
+pub(crate) use 生値のファイル::計測の出力のパス;
 
 /// 計測を始める前の構築。成功したら構築したバイナリの由来を返す。
 ///

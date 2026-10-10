@@ -123,11 +123,11 @@ impl 通しの確かめ {
 }
 
 #[cfg(test)]
-#[path = "通しの確かめdef/通しの確かめtest準備.rs"]
-mod 通しの確かめtest準備;
-#[cfg(test)]
 #[path = "通しの確かめdef/通しの確かめtests.rs"]
 mod 通しの確かめtests;
+#[cfg(test)]
+#[path = "通しの確かめdef/通しの確かめtest準備.rs"]
+mod 通しの確かめtest準備;
 #[cfg(test)]
 #[path = "通しの確かめdef/通しの確かめの試験の行い方.rs"]
 mod 通しの確かめの試験の行い方;

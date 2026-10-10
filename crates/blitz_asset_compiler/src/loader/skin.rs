@@ -1,9 +1,9 @@
 //! スキン読込: メッシュを持つノードのスキンをトポロジカル順に並べ替えて取り出す(判断42)。
 
-#[path = "skin/逆バインド行列.rs"]
-mod 逆バインド行列;
 #[path = "skin/ジョイントの順序.rs"]
 mod ジョイントの順序;
+#[path = "skin/逆バインド行列.rs"]
+mod 逆バインド行列;
 
 use std::collections::HashMap;
 

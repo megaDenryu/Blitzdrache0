@@ -2,8 +2,8 @@
 
 #![allow(clippy::expect_used)]
 
-use crate::歩行方向def::歩行方向;
 use crate::キーボードの入力::キーボード歩行入力;
+use crate::歩行方向def::歩行方向;
 
 #[test]
 fn 歩行方向_斜め入力は長さ1へ正規化される() {

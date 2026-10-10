@@ -6,11 +6,11 @@
 
 use blitz_math::メートル;
 
+use super::同一面の許容倍率def::同一面の許容倍率;
+use super::遮蔽の標本数def::遮蔽の標本数;
 use super::遮蔽の深度バイアスdef::遮蔽の深度バイアス;
 use super::遮蔽の距離減衰def::遮蔽の距離減衰;
 use super::遮蔽半径def::遮蔽半径;
-use super::同一面の許容倍率def::同一面の許容倍率;
-use super::遮蔽の標本数def::遮蔽の標本数;
 
 /// 遮蔽の標本化の設定。
 #[derive(Debug, Clone, Copy, PartialEq)]

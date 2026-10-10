@@ -20,10 +20,10 @@
 use crate::joint::接合点名;
 
 use super::super::part::部品ID;
-use super::選択肢の添字::calc添字;
-use super::規則のerror::規則の生成Error;
-use super::骨格へ張る床def::骨格へ張る床;
 use super::はめ口へ入れるものdef::はめ口の指定;
+use super::規則のerror::規則の生成Error;
+use super::選択肢の添字::calc添字;
+use super::骨格へ張る床def::骨格へ張る床;
 
 /// 継ぎ足しを1つ実行した結果、連なりをまだ伸ばせるか。**骨格を継いだときだけ伸ばせる。**
 /// 屋根が宣言する接合点は下面積層1件だけであり、その上へ継げるものが無い。継ぎ足さない選択肢を引いたときも、

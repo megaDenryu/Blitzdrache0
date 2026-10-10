@@ -6,9 +6,9 @@
 use super::ストリーミング調停;
 
 use crate::streaming::{
-    チャンク集合差分def::{GPU転送完了結果, 解除報告結果},
     coordinator_error::ストリーミング調停Error,
     チャンク台帳の更新errordef::チャンク台帳の更新Error,
+    チャンク集合差分def::{GPU転送完了結果, 解除報告結果},
 };
 use crate::{シーンデータ, チャンク座標};
 

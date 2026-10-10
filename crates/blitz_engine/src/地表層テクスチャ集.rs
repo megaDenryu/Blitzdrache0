@@ -6,31 +6,31 @@
 //! 焼く側が行い、実行時に名前で引く経路は持たない。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`
 
-#[path = "地表層テクスチャ集/エンジン材質名def.rs"]
-mod エンジン材質名def;
 #[path = "地表層テクスチャ集/error.rs"]
 mod error;
-#[path = "地表層テクスチャ集/地表層ごとの材質索引def.rs"]
-mod 地表層ごとの材質索引def;
-#[path = "地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs"]
-mod 地表層テクスチャ集の読み込みerrordef;
 #[path = "地表層テクスチャ集/reader.rs"]
 mod reader;
-#[path = "地表層テクスチャ集/地表層テクスチャ集の安定id.rs"]
-mod 地表層テクスチャ集の安定id;
-#[path = "地表層テクスチャ集/地表層テクスチャ集def.rs"]
-mod 地表層テクスチャ集def;
 #[path = "地表層テクスチャ集/tile.rs"]
 mod tile;
+#[path = "地表層テクスチャ集/エンジン材質名def.rs"]
+mod エンジン材質名def;
+#[path = "地表層テクスチャ集/地表層ごとの材質索引def.rs"]
+mod 地表層ごとの材質索引def;
+#[path = "地表層テクスチャ集/地表層テクスチャ集def.rs"]
+mod 地表層テクスチャ集def;
+#[path = "地表層テクスチャ集/地表層テクスチャ集の安定id.rs"]
+mod 地表層テクスチャ集の安定id;
+#[path = "地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs"]
+mod 地表層テクスチャ集の読み込みerrordef;
 
-pub use エンジン材質名def::エンジン材質名;
 pub use error::地表層テクスチャ集の生成Error;
-pub use 地表層ごとの材質索引def::地表層ごとの材質索引;
-pub use 地表層テクスチャ集の読み込みerrordef::地表層テクスチャ集の読み込みError;
 pub use reader::地表層テクスチャ集の読み口;
-pub use 地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
-pub use 地表層テクスチャ集def::地表層テクスチャ集;
 pub use tile::地表層のタイル;
+pub use エンジン材質名def::エンジン材質名;
+pub use 地表層ごとの材質索引def::地表層ごとの材質索引;
+pub use 地表層テクスチャ集def::地表層テクスチャ集;
+pub use 地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
+pub use 地表層テクスチャ集の読み込みerrordef::地表層テクスチャ集の読み込みError;
 
 /// 実行時形式との往復は`asset/runtime_format/surface_layer_texture_set_v1`が実装し、その入口をここから見せ直す。
 pub use crate::asset::実行時形式::{try_地表層テクスチャ集を実行時形式へ格納する, try_実行時形式から地表層テクスチャ集を読む, 地表層テクスチャ集の実行時形式の読み書きError};

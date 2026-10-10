@@ -9,28 +9,28 @@
 //! 既定の`全てRGBA8`のまま焼かれるためである。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`「段割りと各段の完了条件」の段4
 
-#[path = "テクスチャの圧縮/焼き上げ済みのシーン.rs"]
-mod 焼き上げ済みのシーン;
-#[path = "テクスチャの圧縮/対照の板の検収.rs"]
-mod 対照の板の検収;
 #[path = "テクスチャの圧縮/difference.rs"]
 mod difference;
 #[path = "テクスチャの圧縮/draw.rs"]
 mod draw;
 #[path = "テクスチャの圧縮/error.rs"]
 mod error;
+#[path = "テクスチャの圧縮/judgment.rs"]
+mod judgment;
+#[path = "テクスチャの圧縮/summary.rs"]
+mod summary;
 #[path = "テクスチャの圧縮/ヘルメットの切り抜き.rs"]
 mod ヘルメットの切り抜き;
 #[path = "テクスチャの圧縮/ヘルメットの目視材料.rs"]
 mod ヘルメットの目視材料;
-#[path = "テクスチャの圧縮/judgment.rs"]
-mod judgment;
-#[path = "テクスチャの圧縮/板の領域.rs"]
-mod 板の領域;
-#[path = "テクスチャの圧縮/summary.rs"]
-mod summary;
 #[path = "テクスチャの圧縮/世界の焼き付け.rs"]
 mod 世界の焼き付け;
+#[path = "テクスチャの圧縮/対照の板の検収.rs"]
+mod 対照の板の検収;
+#[path = "テクスチャの圧縮/板の領域.rs"]
+mod 板の領域;
+#[path = "テクスチャの圧縮/焼き上げ済みのシーン.rs"]
+mod 焼き上げ済みのシーン;
 
 use std::process::ExitCode;
 

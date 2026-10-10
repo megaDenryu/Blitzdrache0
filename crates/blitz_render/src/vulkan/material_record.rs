@@ -14,9 +14,9 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
-use crate::vulkan::材質資源表::世代内材質レコード;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::材質資源表::世代内材質レコード;
 
 pub(crate) struct 材質レコードバッファ {
     バッファ: 専用メモリ付きバッファ,

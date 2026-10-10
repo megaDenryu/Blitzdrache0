@@ -6,8 +6,8 @@ use ash::vk;
 use super::assemble;
 use super::空パイプライン;
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(super) fn try_空パイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,

@@ -12,10 +12,10 @@
 use blitz_collision::shape::軸平行の直方体;
 use blitz_math::ローカル;
 
-use super::衝突対象の子形状def::衝突対象の子形状;
-use super::静的な衝突対象def::静的な衝突対象;
 use super::error::静的物理形状の生成Error;
+use super::衝突対象の子形状def::衝突対象の子形状;
 use super::衝突対象の安定識別子def::衝突対象の安定識別子;
+use super::静的な衝突対象def::静的な衝突対象;
 
 /// 1つのチャンクに属する静的な衝突対象をすべて束ねた集まり。
 #[derive(Debug, Clone, PartialEq)]

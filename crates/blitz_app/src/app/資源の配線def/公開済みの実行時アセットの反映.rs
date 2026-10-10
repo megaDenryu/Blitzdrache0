@@ -14,10 +14,10 @@
 mod error;
 #[path = "公開済みの実行時アセットの反映/preparation.rs"]
 mod preparation;
-#[path = "公開済みの実行時アセットの反映/起動時シーンの反映準備def.rs"]
-mod 起動時シーンの反映準備def;
 #[path = "公開済みの実行時アセットの反映/validation.rs"]
 mod validation;
+#[path = "公開済みの実行時アセットの反映/起動時シーンの反映準備def.rs"]
+mod 起動時シーンの反映準備def;
 
 use super::ホットリロードの確認::ホットリロードの反映先;
 use super::資源の配線;

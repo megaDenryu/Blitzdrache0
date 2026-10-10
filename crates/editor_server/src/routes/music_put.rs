@@ -8,7 +8,7 @@
 
 use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
-use crate::{失敗の応答::失敗応答を組み立てる, resource::楽曲, サーバー状態def::サーバー状態, storage::プロジェクト保管庫};
+use crate::{resource::楽曲, storage::プロジェクト保管庫, サーバー状態def::サーバー状態, 失敗の応答::失敗応答を組み立てる};
 
 pub async fn 楽曲を保存する(State(状態): State<サーバー状態>, Path(名乗りの文字列): Path<String>, 本文: Bytes) -> Response {
     match try_検証して保存する(&状態, &名乗りの文字列, &本文) {

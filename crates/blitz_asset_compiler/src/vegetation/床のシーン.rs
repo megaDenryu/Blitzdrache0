@@ -9,10 +9,10 @@ use blitz_engine::{アセットID, シーンデータ, チャンク座標, 個�
 use blitz_math::{クォータニオン, メートル, ローカル, ワールド, 位置, 変換};
 
 use super::群の描画対象;
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
 
 const 群の描画対象番号: u64 = 0;
 const 床の描画対象番号: u64 = 1;

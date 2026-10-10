@@ -11,8 +11,8 @@ use blitz_file::名前の生成Error;
 
 use super::判定の名前の組み立て::突き合わせる二枚の絵の寸法;
 use crate::acceptance::{判定Error, 画像の幅};
-use crate::遠景::error::採取の読み取りError;
 use crate::verify::遠景の検収のパス;
+use crate::遠景::error::採取の読み取りError;
 
 pub(super) struct 検収画像 {
     pub(super) 幅: usize,

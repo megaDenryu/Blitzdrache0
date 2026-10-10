@@ -6,60 +6,60 @@
 //! 布の空間定数と自己衝突の別は`constants`、目標の更新対応とその2つの添字の型は`target_update_pair`・`target_index`・`skin_vertex_index`、
 //! 生成の口が受け取る検証前の材料は`material_input`が持つ。
 
-#[path = "布素材def/曲げ拘束の確認.rs"]
-mod 曲げ拘束の確認;
-#[cfg(test)]
-#[path = "布素材def/曲げ拘束tests.rs"]
-mod 曲げ拘束tests;
 #[path = "布素材def/coloring.rs"]
 mod coloring;
 #[path = "布素材def/constants.rs"]
 mod constants;
-#[path = "布素材def/拘束の確認.rs"]
-mod 拘束の確認;
 #[path = "布素材def/error.rs"]
 mod error;
-#[path = "布素材def/長さと添字の確認.rs"]
-mod 長さと添字の確認;
-#[path = "布素材def/布素材の材料def.rs"]
-mod 布素材の材料def;
-#[path = "布素材def/逆質量の確認.rs"]
-mod 逆質量の確認;
 #[path = "布素材def/readback.rs"]
 mod readback;
 #[path = "布素材def/スキン頂点添字def.rs"]
 mod スキン頂点添字def;
-#[path = "布素材def/目標拘束の確認.rs"]
-mod 目標拘束の確認;
+#[path = "布素材def/布の刻み幅def.rs"]
+mod 布の刻み幅def;
 #[path = "布素材def/布の目標拘束添字def.rs"]
 mod 布の目標拘束添字def;
 #[cfg(test)]
-#[path = "布素材def/目標拘束tests.rs"]
-mod 目標拘束tests;
+#[path = "布素材def/布素材tests.rs"]
+mod 布素材tests;
+#[cfg(test)]
+#[path = "布素材def/布素材test準備.rs"]
+mod 布素材test準備;
+#[path = "布素材def/布素材の材料def.rs"]
+mod 布素材の材料def;
+#[path = "布素材def/拘束の確認.rs"]
+mod 拘束の確認;
+#[cfg(test)]
+#[path = "布素材def/曲げ拘束tests.rs"]
+mod 曲げ拘束tests;
+#[path = "布素材def/曲げ拘束の確認.rs"]
+mod 曲げ拘束の確認;
 #[path = "布素材def/目標の更新対応def.rs"]
 mod 目標の更新対応def;
 #[cfg(test)]
 #[path = "布素材def/目標の更新対応tests.rs"]
 mod 目標の更新対応tests;
 #[cfg(test)]
-#[path = "布素材def/布素材test準備.rs"]
-mod 布素材test準備;
-#[cfg(test)]
-#[path = "布素材def/布素材tests.rs"]
-mod 布素材tests;
-#[path = "布素材def/布の刻み幅def.rs"]
-mod 布の刻み幅def;
+#[path = "布素材def/目標拘束tests.rs"]
+mod 目標拘束tests;
+#[path = "布素材def/目標拘束の確認.rs"]
+mod 目標拘束の確認;
+#[path = "布素材def/逆質量の確認.rs"]
+mod 逆質量の確認;
+#[path = "布素材def/長さと添字の確認.rs"]
+mod 長さと添字の確認;
 
-pub use 曲げ拘束の確認::布の曲げの彩色の色数上限;
 pub use coloring::{布の彩色の区間, 布の彩色の色数上限};
 pub use constants::{布の自己衝突, 布定数};
 pub use error::布素材の生成Error;
-pub use 布素材の材料def::布素材の材料;
 pub use readback::布の読み戻し;
 pub use スキン頂点添字def::スキン頂点添字;
-pub use 布の目標拘束添字def::布の目標拘束添字;
-pub use 目標の更新対応def::目標の更新対応;
 pub use 布の刻み幅def::布の刻み幅;
+pub use 布の目標拘束添字def::布の目標拘束添字;
+pub use 布素材の材料def::布素材の材料;
+pub use 曲げ拘束の確認::布の曲げの彩色の色数上限;
+pub use 目標の更新対応def::目標の更新対応;
 
 use 長さと添字の確認::{check添字, check長さ};
 

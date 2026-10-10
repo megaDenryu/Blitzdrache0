@@ -20,9 +20,9 @@ use self::建物全体の外接箱::try_建物全体の箱を作る;
 use self::恒等配置の展開::try_建物の組み立てを恒等の姿勢で展開する;
 use self::部品の外形def::{try_部品のファイル一覧を参照する, try_部品の外形一覧を読む};
 use super::catalog::{建物の外接箱, 建物外形カタログ, 建物定義};
+use super::error::建物外形カタログの構築Error;
 use super::建物定義の材料def::建物定義の材料;
 use super::建物定義の正本def::全定義;
-use super::error::建物外形カタログの構築Error;
 use crate::アセットの置き場::ソースルート;
 use crate::建物の格子のソース::建物の格子の台帳;
 

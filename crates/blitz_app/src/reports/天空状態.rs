@@ -2,12 +2,12 @@
 //! これが空と太陽の設定の本番の呼び出し元であり、判定は`cargo xtask sky-state`がこの出力を読んで行う。
 //! 検収が求める決定性と日境界の循環を出力から確かめられるよう、同じ代表時刻について4つの系列を出す。
 
-#[path = "天空状態/報告error.rs"]
-mod 報告error;
 #[path = "天空状態/representative.rs"]
 mod representative;
 #[path = "天空状態/row.rs"]
 mod row;
+#[path = "天空状態/報告error.rs"]
+mod 報告error;
 
 use std::process::ExitCode;
 
@@ -15,8 +15,8 @@ use blitz_engine::sky::{try_calc天空状態, 空と太陽の設定};
 use blitz_engine::time::世界時刻;
 use blitz_math::大域秒;
 
-use 報告error::天空状態の報告Error;
 use representative::代表時刻;
+use 報告error::天空状態の報告Error;
 
 /// 同じ代表時刻について出す系列。再導出は決定性、前日と翌日は日境界の循環をそれぞれ確かめるためにある。
 const 系列一覧: [(&str, f64); 4] = [("初回", 0.0), ("再導出", 0.0), ("前日", -1.0), ("翌日", 1.0)];

@@ -2,8 +2,8 @@
 //! 頂点だけを差し替え、描画束の解除がその描画束へ付けたスキンだけを外すためである。
 
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::skinning::スキニングの資源;
 
 pub(in crate::renderer) struct 付けたスキン {
     対象: 描画束の中の対象,

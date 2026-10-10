@@ -6,9 +6,9 @@ use blitz_math::メートル;
 
 use super::書き換える頂点の最新の内容;
 use crate::error::頂点の書き換えError;
-use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::描画シーン素材def::頂点の原点からの距離の上限;
 
 fn 位置の頂点(x: f32) -> 頂点 {
     頂点 {

@@ -8,9 +8,9 @@
 use std::path::PathBuf;
 
 use super::super::violation::違反;
+use super::モジュールパスdef::モジュールパス;
 use super::モジュール宣言def::{モジュール宣言, 宣言を囲む波括弧, 本体の形, 置き場の指定};
 use super::モジュール宣言の抽出def::モジュール宣言の抽出;
-use super::モジュールパスdef::モジュールパス;
 
 /// 一致が破れる形。
 pub enum 一致の確認Error {

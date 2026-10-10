@@ -4,8 +4,8 @@
 //! 前提: 仕様は画素段に限り描画先の色添付も資源合計の上限へ数えると定める(深度は数えない)。
 //! 参照: `crates/blitz_render/src/ディスクリプタ索引上限def.rs`
 
-use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 use crate::error::材質資源表Error;
+use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 画素段の予約枠 {

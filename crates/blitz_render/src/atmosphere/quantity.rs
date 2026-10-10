@@ -5,33 +5,33 @@
 //! 防ぐためである。生の`f32`をドメインAPIへ出さない規律の受け皿がこのモジュールである
 //! (参照: CLAUDE.md「型安全性」の数学DDD)。
 
-#[path = "quantity/空中遠近ボクセル値.rs"]
-pub(in crate::atmosphere) mod 空中遠近ボクセル値;
+pub(in crate::atmosphere) mod asymmetry;
+pub(in crate::atmosphere) mod skyview_rgb;
+#[path = "quantity/位相関数値.rs"]
+pub(in crate::atmosphere) mod 位相関数値;
+#[path = "quantity/単位方向.rs"]
+pub(in crate::atmosphere) mod 単位方向;
 #[path = "quantity/地表反射率rgb.rs"]
 pub(in crate::atmosphere) mod 地表反射率rgb;
-pub(in crate::atmosphere) mod asymmetry;
-#[path = "quantity/減衰成分.rs"]
-pub(in crate::atmosphere) mod 減衰成分;
+#[path = "quantity/多重散乱rgb.rs"]
+pub(in crate::atmosphere) mod 多重散乱rgb;
+#[path = "quantity/天空放射輝度rgb.rs"]
+pub(in crate::atmosphere) mod 天空放射輝度rgb;
+#[path = "quantity/天頂余弦.rs"]
+pub(in crate::atmosphere) mod 天頂余弦;
+#[path = "quantity/散乱角余弦.rs"]
+pub(in crate::atmosphere) mod 散乱角余弦;
 #[path = "quantity/方位余弦.rs"]
 pub(in crate::atmosphere) mod 方位余弦;
 #[path = "quantity/消散係数rgb.rs"]
 pub(in crate::atmosphere) mod 消散係数rgb;
-#[path = "quantity/多重散乱rgb.rs"]
-pub(in crate::atmosphere) mod 多重散乱rgb;
-#[path = "quantity/規格化密度.rs"]
-pub(in crate::atmosphere) mod 規格化密度;
-#[path = "quantity/位相関数値.rs"]
-pub(in crate::atmosphere) mod 位相関数値;
+#[path = "quantity/減衰成分.rs"]
+pub(in crate::atmosphere) mod 減衰成分;
 #[path = "quantity/積分標本数.rs"]
 pub(in crate::atmosphere) mod 積分標本数;
-#[path = "quantity/散乱角余弦.rs"]
-pub(in crate::atmosphere) mod 散乱角余弦;
-#[path = "quantity/天空放射輝度rgb.rs"]
-pub(in crate::atmosphere) mod 天空放射輝度rgb;
-pub(in crate::atmosphere) mod skyview_rgb;
+#[path = "quantity/空中遠近ボクセル値.rs"]
+pub(in crate::atmosphere) mod 空中遠近ボクセル値;
+#[path = "quantity/規格化密度.rs"]
+pub(in crate::atmosphere) mod 規格化密度;
 #[path = "quantity/透過率rgb.rs"]
 pub(in crate::atmosphere) mod 透過率rgb;
-#[path = "quantity/単位方向.rs"]
-pub(in crate::atmosphere) mod 単位方向;
-#[path = "quantity/天頂余弦.rs"]
-pub(in crate::atmosphere) mod 天頂余弦;

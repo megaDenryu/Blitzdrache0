@@ -14,8 +14,8 @@ use blitz_engine::アセットID;
 
 use super::super::archetype_identity::原型の識別;
 use super::super::catalog::アセット定義;
-use super::組み立て規則の選択肢::部品の組み立て規則Kind;
 use super::アセット定義の種類::ソース専用定義;
+use super::組み立て規則の選択肢::部品の組み立て規則Kind;
 
 /// 部品で組んだ並び1つの宣言。何の部品で何件をどの規則で組むかを1つの値で持つ。
 /// `ソース種別`を`Copy`のまま保つため、部品を静的な並びで指す。

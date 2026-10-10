@@ -10,8 +10,8 @@ use crate::joint::{接合の様式, 接合種別};
 use super::catalog::部品カタログ;
 use super::definition::部品定義;
 use super::error::{対の不足, 部品カタログの生成Error};
-use super::部品の識別子::部品ID;
 use super::収蔵部品def::収蔵部品;
+use super::部品の識別子::部品ID;
 
 pub struct 部品カタログ組み立て器 {
     積んだ部品一覧: Vec<収蔵部品>,

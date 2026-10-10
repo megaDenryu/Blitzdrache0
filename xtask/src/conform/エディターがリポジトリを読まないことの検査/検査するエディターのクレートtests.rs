@@ -5,10 +5,10 @@ use std::error::Error;
 use std::path::Path;
 
 use super::super::cargo設定ファイルの解析::パッケージ宣言のファイル名;
-use super::super::依存の白リスト;
 use super::super::クレート依存の一覧def::{クレート依存の一覧, クレート名};
 use super::super::ソースごとの判定::集めたソース;
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::super::依存の白リスト;
 use super::検査するエディターのクレートdef::検査するエディターのクレート;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 use crate::リポジトリのパス::パッケージのパス;

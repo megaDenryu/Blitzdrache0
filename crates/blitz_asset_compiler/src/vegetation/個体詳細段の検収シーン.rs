@@ -6,11 +6,11 @@
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 
-use super::{群の描画対象, 個体詳細段の検収の配置};
-use crate::組み立てたシーンdef::組み立てたシーン;
+use super::{個体詳細段の検収の配置, 群の描画対象};
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
 
 /// この世界のチャンクは群1つだけを持つ。
 const 群の描画対象番号: u64 = 0;

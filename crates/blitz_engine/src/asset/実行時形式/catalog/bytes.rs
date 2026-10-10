@@ -8,7 +8,7 @@ use blitz_file::相対ファイルパス;
 
 use super::super::scene::bytes::{書込先, 読取位置};
 use super::super::アセットの実行時形式の読み書きError;
-use crate::asset::{カタログ項目def::カタログ項目, id::アセットID};
+use crate::asset::{id::アセットID, カタログ項目def::カタログ項目};
 
 /// 容量メタデータを除いた項目1件の最小バイト数。ID長4 + パス長4 + 依存数4に、最短のIDとパスを足した値である。
 pub(super) const メタデータ以外の項目最小長: usize = 14;

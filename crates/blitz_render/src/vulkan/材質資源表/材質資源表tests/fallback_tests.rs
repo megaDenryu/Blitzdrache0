@@ -3,14 +3,14 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テクスチャ素材def::テクスチャ用途;
 use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチャの用途;
 use crate::vulkan::材質資源表::generation::資源表世代;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
 use crate::vulkan::材質資源表::generation_record::世代内材質レコード;
 use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::テクスチャ素材def::テクスチャ用途;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::{余裕のあるレイアウト容量, 材質を作る, 検査用素材};

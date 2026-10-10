@@ -4,24 +4,24 @@
 //! パス別GPU計測の読み出しだけは`gpu_timing`にある。
 //! 参照: 計測の有効化は`measurement_control.rs`、寸法変更の通知は`reconstruct.rs`にある。
 
-#[path = "queries/自動露出の観測の読み戻し.rs"]
-mod 自動露出の観測の読み戻し;
 #[path = "queries/クラスタ選別の割り当て統計の読み戻し.rs"]
 mod クラスタ選別の割り当て統計の読み戻し;
 #[path = "queries/パス別gpu時間の取得.rs"]
 mod パス別gpu時間の取得;
+#[path = "queries/自動露出の観測の読み戻し.rs"]
+mod 自動露出の観測の読み戻し;
 use super::cpu区間時間::{CPU区間時間, CPU区間計測};
+use super::レンダラー;
 use super::描画発行内訳def::描画発行内訳;
 use super::生成パス数の集計::{大気のベイク済み画像生成パス数の記録, 間接照明生成パス数の記録};
-use super::レンダラー;
-use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 use crate::gpuメモリ統計::GPUメモリ統計;
-use crate::間接照明::焼き上げ本数の見込み;
-use crate::材質資源表の要約def::材質資源表の要約;
+use crate::vulkan;
+use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 use crate::実表示時刻計測::実表示観測;
 use crate::実表示時刻計測::実表示計測状況;
+use crate::材質資源表の要約def::材質資源表の要約;
 use crate::検証カウンタdef::検証カウンタ;
-use crate::vulkan;
+use crate::間接照明::焼き上げ本数の見込み;
 
 impl レンダラー {
     /// ウォームアップ後に収集したレンダラーCPU区間時間を返す。

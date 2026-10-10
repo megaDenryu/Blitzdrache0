@@ -6,13 +6,13 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::aspect::画像アスペクト;
-use super::バッファの登録簿::バッファレジストリ;
-use super::バッファ状態::バッファ状態;
 use super::handle::{バッファハンドル, 画像ハンドル};
 use super::pass::パス宣言;
 use super::registry::画像レジストリ;
 use super::state::画像状態;
 use super::usage::画像用途;
+use super::バッファの登録簿::バッファレジストリ;
+use super::バッファ状態::バッファ状態;
 
 pub(crate) struct グラフ<'a> {
     画像レジストリ: 画像レジストリ,

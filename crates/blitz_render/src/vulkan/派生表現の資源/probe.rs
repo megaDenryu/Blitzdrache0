@@ -10,26 +10,26 @@
 //!
 //! 本番と同じパス宣言を同じレンダーグラフへ積むため、バリアの導出も本番と同じ経路を通る。
 
-#[path = "probe/遠方環境のバイト列.rs"]
-mod 遠方環境のバイト列;
-#[path = "probe/グラフの組み立て.rs"]
-mod グラフの組み立て;
 #[path = "probe/plan.rs"]
 mod plan;
-#[path = "probe/読み戻しの受け皿.rs"]
-mod 読み戻しの受け皿;
 #[path = "probe/record.rs"]
 mod record;
 #[path = "probe/resources.rs"]
 mod resources;
 #[path = "probe/upload.rs"]
 mod upload;
+#[path = "probe/グラフの組み立て.rs"]
+mod グラフの組み立て;
+#[path = "probe/読み戻しの受け皿.rs"]
+mod 読み戻しの受け皿;
+#[path = "probe/遠方環境のバイト列.rs"]
+mod 遠方環境のバイト列;
 
+use crate::error::レンダラーError;
+use crate::vulkan::headless::ウィンドウなし実行GPU環境;
+use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
 use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::遠方環境::derived::{反射率積分表の解像度, 拡散照度の解像度, 遠方環境の内容, 鏡面畳込みの解像度};
-use crate::error::レンダラーError;
-use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
-use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 
 /// 焼く条件一式。引数の列が伸び続けるのを避けて1つに束ねる。
 pub(crate) struct 派生表現を焼く条件<'a> {

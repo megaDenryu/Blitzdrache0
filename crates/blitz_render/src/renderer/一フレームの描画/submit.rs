@@ -4,10 +4,10 @@ use super::super::presentation::取得済み提示;
 use super::super::reconstruct::中間画像を合わせた矩形;
 use super::super::レンダラー;
 use super::prepare::描画準備;
-use crate::描画結果def::描画結果;
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::フレーム描画入力;
 use crate::vulkan::readback::読み戻し対象;
+use crate::フレーム描画入力def::フレーム描画入力;
+use crate::描画結果def::描画結果;
 
 pub(super) fn try_実行する(
     レンダラー: &mut レンダラー, 入力: フレーム描画入力<'_>, 読み戻し要求: Option<読み戻し対象>, mut 準備: 描画準備, 取得済み: 取得済み提示, 矩形: 中間画像を合わせた矩形

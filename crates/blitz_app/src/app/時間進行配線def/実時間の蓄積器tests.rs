@@ -4,8 +4,8 @@
 use blitz_math::秒;
 
 use super::accumulator::実時間の蓄積器;
-use super::進める刻み数def::進める刻み数;
 use super::時間進行の構成値def::時間進行の構成値;
+use super::進める刻み数def::進める刻み数;
 
 /// 検証で使う構成値。基本刻みは1/60秒、上限は4本である。
 fn 検証用の時間進行の構成値を作る() -> 時間進行の構成値 {

@@ -15,14 +15,14 @@ use super::super::壁の外面の飾りdef::壁の外面の飾り;
 use crate::joint::法線方向のずらし;
 
 use super::super::expander::展開器;
-use super::super::骨格へ張る床def::骨格へ張る床;
+use super::super::rule::組み立て規則;
+use super::super::はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
 use super::super::一間四方の骨格の規則def::一間四方の骨格の規則;
 use super::super::生成の種def::生成の種;
-use super::super::はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
 use super::super::部品ごとの配置表::部品ごとの配置List;
-use super::super::rule::組み立て規則;
-use super::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
+use super::super::骨格へ張る床def::骨格へ張る床;
 use super::一間四方の骨格test準備::{一間四方の骨格のカタログ, 名前, 骨格の部品};
+use super::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
 use super::壁の外面の飾りtest準備::外面へ飾りを引く壁の候補;
 
 /// 骨格の面へ壁を食い込ませる量。2026-08-18の裁定で決めた仮値であり、絵で最終確定する。

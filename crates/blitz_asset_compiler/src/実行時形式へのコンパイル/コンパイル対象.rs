@@ -14,13 +14,13 @@ use blitz_engine::アセットID;
 
 pub(crate) use entry::コンパイル対象;
 
-use super::生成台帳を見て焼く::対象1件の仕上げ係;
-use super::ソースの形式::ソースKind;
-use super::world::部品で組む散布の宣言def::try_部品で組む散布の指定一覧を作る;
 use super::world::固定物の据え付けの宣言::try_据え付け一覧を作る;
-use super::world::部品で組んだ並びの宣言def::try_部品で組んだ並びの指定を作る;
 use super::world::小道具の群の宣言::try_原型と置き方の指定一覧を作る;
 use super::world::目視見本の世界の宣言::try_目視見本の指定を作る;
+use super::world::部品で組む散布の宣言def::try_部品で組む散布の指定一覧を作る;
+use super::world::部品で組んだ並びの宣言def::try_部品で組んだ並びの指定を作る;
+use super::ソースの形式::ソースKind;
+use super::生成台帳を見て焼く::対象1件の仕上げ係;
 
 impl 対象1件の仕上げ係<'_> {
     pub(crate) fn try_対象をコンパイルする(&self, 対象: &コンパイル対象) -> Result<コンパイル済みシーン, String> {

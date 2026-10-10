@@ -6,8 +6,8 @@ use serde::Deserialize;
 
 use super::チャンク構造移行Error;
 use crate::resource::building::建物の配置;
-use crate::resource::建物定義の識別子::建物定義ID;
 use crate::resource::position::位置3次元;
+use crate::resource::建物定義の識別子::建物定義ID;
 
 /// 旧版の家屋を移す先の建物定義ID。カタログの正本に実在することは`移行先の建物定義IDは正本に実在する`が見る。
 const 家屋の移行先ID: &str = "frame_house_one_bay";

@@ -16,14 +16,14 @@
 use crate::joint::{接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::候補を引く器def::候補を引く器;
 use super::frame_extension::{継ぎ足しの指定, 連なりを伸ばせるか, 骨格へ継ぎ足すもの};
-use super::骨格へ張る床def::骨格へ張る床;
+use super::instruction::接合の指示;
+use super::はめ口へ入れるものdef::はめ口の指定;
+use super::候補を引く器def::候補を引く器;
+use super::指示の並びの組み手def::指示の並びの組み手;
 use super::据わった骨格の仕上げ係def::据わった骨格の仕上げ係;
 use super::生成の種def::{展開の用途, 生成の種};
-use super::instruction::接合の指示;
-use super::指示の並びの組み手def::指示の並びの組み手;
-use super::はめ口へ入れるものdef::はめ口の指定;
+use super::骨格へ張る床def::骨格へ張る床;
 
 pub(super) struct 一間四方の骨格の手順の組み手 {
     骨格: 部品ID,

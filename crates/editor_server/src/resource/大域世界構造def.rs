@@ -3,9 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::世界の区画割りdef::世界の区画割り;
 use super::広域道路def::広域道路;
 use super::検証error::資源の確認Error;
-use super::世界の区画割りdef::世界の区画割り;
 
 /// 大域世界構造とは、大域世界の区画割りと広域道路一覧をまとめた、`大域世界/構造`の
 /// JSON1本ぶんの内容のことである。幹線は分岐するため、広域道路は

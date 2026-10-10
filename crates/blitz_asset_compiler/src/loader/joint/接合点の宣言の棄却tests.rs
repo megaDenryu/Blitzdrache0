@@ -8,8 +8,8 @@
 use blitz_assembly::接合点の生成Error;
 use serde_json::json;
 
-use super::宣言test準備::{基礎の上面の宣言, 読み取りの誤りを得る};
 use super::error::接合点の読み取りError;
+use super::宣言test準備::{基礎の上面の宣言, 読み取りの誤りを得る};
 
 #[test]
 fn 表でない宣言を添字つきで拒む() {

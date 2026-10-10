@@ -7,8 +7,8 @@
 use blitz_math::メートル;
 
 use super::super::part::部品ID;
-use super::選択肢の添字::calc添字;
 use super::規則のerror::規則の生成Error;
+use super::選択肢の添字::calc添字;
 use crate::joint::{接合点名, 法線方向のずらし};
 
 /// 壁面へ付けるものの1つの候補。

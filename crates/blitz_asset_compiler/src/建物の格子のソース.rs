@@ -7,27 +7,30 @@
 //! 一致は`cargo xtask conform`の定数の組が見る。
 //! 参照: `_doc/計画/エディターからゲームまでの統合の作戦.md`「段G」
 
-#[path = "建物の格子のソース/升目ソースdef.rs"]
-mod 升目ソースdef;
 #[path = "建物の格子のソース/directory.rs"]
 mod directory;
 #[path = "建物の格子のソース/error.rs"]
 mod error;
-#[path = "建物の格子のソース/格子由来の建物定義def.rs"]
-mod 格子由来の建物定義def;
-#[path = "建物の格子のソース/建物の格子のファイルdef.rs"]
-mod 建物の格子のファイルdef;
 #[path = "建物の格子のソース/ledger.rs"]
 mod ledger;
-#[path = "建物の格子のソース/台帳に載る建物def.rs"]
-mod 台帳に載る建物def;
-#[path = "建物の格子のソース/はめ口のソース.rs"]
-mod はめ口のソース;
 #[path = "建物の格子のソース/source.rs"]
 mod source;
+#[path = "建物の格子のソース/はめ口のソース.rs"]
+mod はめ口のソース;
+#[path = "建物の格子のソース/升目ソースdef.rs"]
+mod 升目ソースdef;
+#[path = "建物の格子のソース/台帳に載る建物def.rs"]
+mod 台帳に載る建物def;
 #[path = "建物の格子のソース/建物の格子のパスの宣言.rs"]
 mod 建物の格子のパスの宣言;
+#[path = "建物の格子のソース/建物の格子のファイルdef.rs"]
+mod 建物の格子のファイルdef;
+#[path = "建物の格子のソース/格子由来の建物定義def.rs"]
+mod 格子由来の建物定義def;
 
+#[cfg(test)]
+#[path = "建物の格子のソース/ソースtest準備.rs"]
+pub(crate) mod ソースtest準備;
 #[cfg(test)]
 #[path = "建物の格子のソース/初期の格子tests.rs"]
 mod 初期の格子tests;
@@ -37,19 +40,16 @@ mod 台帳tests;
 #[cfg(test)]
 #[path = "建物の格子のソース/棄却tests.rs"]
 mod 棄却tests;
-#[cfg(test)]
-#[path = "建物の格子のソース/ソースtest準備.rs"]
-pub(crate) mod ソースtest準備;
 
-pub use 升目ソースdef::{升目の屋根ソース, 升目の床ソース, 升目の座標ソース, 升目ソース};
 pub use directory::建物の格子の置き場;
 pub use error::建物の格子のソースエラー;
-pub use 格子由来の建物定義def::格子由来の建物定義;
-pub use 建物の格子のファイルdef::建物の格子のファイル;
 pub use ledger::建物の格子の台帳;
-pub use 台帳に載る建物def::台帳に載る建物;
-pub use はめ口のソース::{はめ口ソース, 壁の外面の飾りソース, 壁の種類ソース};
 pub use source::{升目の複体ソース, 建物の入口方向ソース, 建物の格子ソース, 建物の格子ソースの現在の形式版, 建物の装飾ソース};
+pub use はめ口のソース::{はめ口ソース, 壁の外面の飾りソース, 壁の種類ソース};
+pub use 升目ソースdef::{升目の屋根ソース, 升目の床ソース, 升目の座標ソース, 升目ソース};
+pub use 台帳に載る建物def::台帳に載る建物;
 pub use 建物の格子のパスの宣言::{
     建物1件のパス, 建物のディレクトリが並ぶパス, 建物の格子が並ぶプロジェクトのパス, 建物の格子が並ぶ編集データのパス, 編集データのディレクトリ名
 };
+pub use 建物の格子のファイルdef::建物の格子のファイル;
+pub use 格子由来の建物定義def::格子由来の建物定義;

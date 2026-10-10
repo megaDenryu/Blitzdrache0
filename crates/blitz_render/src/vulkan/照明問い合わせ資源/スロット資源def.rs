@@ -7,9 +7,9 @@
 
 use ash::vk;
 
+use super::pack::{局所光列のバイト長, 方向光列のバイト長, 照明問い合わせのバイト列};
 use super::クラスタ格子の資源::クラスタ格子の資源;
 use super::ヘッダのバイト列;
-use super::pack::{局所光列のバイト長, 方向光列のバイト長, 照明問い合わせのバイト列};
 use super::書き換えバッファ::書き換えバッファ;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;

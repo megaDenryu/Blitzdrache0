@@ -5,10 +5,10 @@
 
 use super::super::基本画像::基本画像ハンドル;
 use crate::extent::シーンの描画寸法;
-use crate::フレーム構成def::深度プリパス方式;
 use crate::vulkan::frame::record::depth_prepass_pass;
 use crate::vulkan::frame::描画対象入力;
 use crate::vulkan::graph;
+use crate::フレーム構成def::深度プリパス方式;
 
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) fn 深度プリパスを積む<'a>(
     グラフ: &mut graph::グラフ<'a>,

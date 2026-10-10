@@ -17,8 +17,8 @@ mod pipeline;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 
 pub(crate) struct スキニングの資源 {
     バッファ: buffers::スキニングバッファ,

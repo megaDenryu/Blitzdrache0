@@ -28,8 +28,8 @@ use std::process::ExitCode;
 use error::布のXPBD参照比較の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
-use crate::植生の実行;
 use crate::verify::検証の出力ルート;
+use crate::植生の実行;
 
 const シーン: 検収シーン名 = 検収シーン名::new("instance_all_culled");
 /// 突き合わせる刻み数。長い実行では単精度の演算順の差が力学で増幅されるため短くする(`xpbd-solver-bench`の比較の刻み数10と同じ桁)。

@@ -7,8 +7,8 @@
 
 use std::path::{Path, PathBuf};
 
-use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::モジュールパス;
+use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::在るモジュールの一覧::在るモジュールSet;
 use super::{型の在り処の問い, 定義ブロックの結果};
 

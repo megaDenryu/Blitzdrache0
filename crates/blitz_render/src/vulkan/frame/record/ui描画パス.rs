@@ -7,8 +7,8 @@ use ash::vk;
 
 use super::全画面の描画;
 use crate::extent::提示の寸法;
-use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::frame::UI描画入力;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{カラー添付列, クリア指定, グラフ, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::ui::部分の書き換え;
 

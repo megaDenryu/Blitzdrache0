@@ -13,14 +13,14 @@ mod enumeration;
 
 use blitz_design_verification::{try_領域から状態遷移モデルを組む, 探索が組んだ状態遷移モデルと網羅性, 探索の上限, 有限全数の検証器, 状態遷移モデル, 設計概念の識別用情報};
 
+use super::一つの区域test準備::{経過, 長方形の端};
 use super::広場の端と代表の現在地::広場の端のメートル;
 use super::旅行者の名指し::{旅行者の意図を名指す, 旅行者の現在地を名指す};
-use super::一つの区域test準備::{経過, 長方形の端};
-use crate::状態遷移パラメータ::状態遷移Parameter;
-use crate::歩行方向def::歩行方向;
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者の意図Command, 旅行者の現在地, 歩行の規則};
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
+use crate::歩行方向def::歩行方向;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 // 1回の状態遷移に与える経過時間の秒数。標準の速さ3メートル毎秒との積が3メートルであり、広場の端の整数分の1になる。
 const 一回の状態遷移の秒数: f32 = 1.0;

@@ -5,13 +5,13 @@
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::高さ格子のソース形式::try_高さ格子を読み込む;
-use crate::置いた個体の数def::置いた個体の数;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::vegetation::同居植生の指定;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::置いた個体の数;
+use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 高さ格子};
 
 /// 地形の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値である。

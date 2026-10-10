@@ -3,8 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::数値の確認::check有限であること;
 use super::平面の位置def::平面の位置;
+use super::数値の確認::check有限であること;
 use super::検証error::資源の確認Error;
 
 /// 等高線とは、見下ろし図に描く、1つの高さを持つ折れ線のことである。開いていても閉じていてもよく、

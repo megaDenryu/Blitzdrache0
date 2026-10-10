@@ -13,6 +13,10 @@
 //! このファイルが持つのは刻みごとの局面(確定値の繰り上げと据え直し)であり、描画機会ごとの局面(混ぜと預け渡し)は
 //! `draw_supply`に、起動時と束の読込時に1度だけ走る登録と宣言は`registration`にある。
 
+#[path = "ゲーム状態の台帳def/registration.rs"]
+mod registration;
+#[path = "ゲーム状態の台帳def/供給値.rs"]
+mod 供給値;
 #[path = "ゲーム状態の台帳def/前と現在の確定値def.rs"]
 mod 前と現在の確定値def;
 #[path = "ゲーム状態の台帳def/描画への供給.rs"]
@@ -20,20 +24,16 @@ mod 描画への供給;
 #[cfg(test)]
 #[path = "ゲーム状態の台帳def/描画への供給tests.rs"]
 mod 描画への供給tests;
-#[path = "ゲーム状態の台帳def/registration.rs"]
-mod registration;
-#[path = "ゲーム状態の台帳def/供給値.rs"]
-mod 供給値;
 
 use blitz_math::大域ワールド位置;
 use blitz_render::フレーム描画入力def::{動く個体の大域の位置と向きの指定, 読込時の向きから天頂軸まわりに回す角};
 
-use 前と現在の確定値def::前と現在の確定値;
 pub(super) use registration::動く個体の描画先;
 use 供給値::動く個体の大域の位置と向き;
+use 前と現在の確定値def::前と現在の確定値;
 
-use super::個体の識別子::エンティティID;
 use super::game::刻み境界で確定したプレイヤー;
+use super::個体の識別子::エンティティID;
 
 pub(super) struct ゲーム状態の台帳 {
     エンティティid一覧: Vec<エンティティID>,         // 登録した順のエンティティID

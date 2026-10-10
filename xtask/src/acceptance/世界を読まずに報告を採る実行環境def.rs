@@ -11,12 +11,12 @@
 #[path = "世界を読まずに報告を採る実行環境def/予約済みの選択肢tests.rs"]
 mod 予約済みの選択肢tests;
 
+use super::error::検収Error;
 use super::アプリの起こし方def::アプリの起こし方;
 use super::アプリの起動def::アプリの起動;
-use super::error::検収Error;
-use super::終了時報告def::終了時報告;
 use super::完成した起動引数def::完成した起動引数;
 use super::検収の実行名def::検収の実行名;
+use super::終了時報告def::終了時報告;
 
 pub struct 世界を読まずに報告を採る実行環境 {
     起こし方: アプリの起こし方,

@@ -5,15 +5,15 @@
 //! それらの画像が次の3Dのフレームの始めに置かれている状態(`graph/initial_state.rs`)は、前の3Dのフレームが終えた状態のまま保たれる。
 //! 大気のベイク済み画像と間接照明の生成パスも積まないため、生成パスの本数は返さない。
 
-use super::{読み戻しパス, ui描画パス};
+use super::{ui描画パス, 読み戻しパス};
 use crate::extent::提示の寸法;
-use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::frame::session::フレームのGPU命令を積むコマンドバッファ;
 use crate::vulkan::frame::types::読み戻しの待機;
 use crate::vulkan::frame::{UI描画入力, 画像とビュー};
-use crate::vulkan::パス別gpu計測::パスのクエリの対応;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph;
 use crate::vulkan::readback::{読み戻しの書き込み先, 読み戻し対象};
+use crate::vulkan::パス別gpu計測::パスのクエリの対応;
 
 /// 3Dのパスを積まないフレームの記録が読む材料の組。
 #[derive(Clone, Copy)]

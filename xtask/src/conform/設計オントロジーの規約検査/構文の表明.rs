@@ -3,10 +3,10 @@
 
 use super::super::violation::違反;
 use super::クレート構文検査def::クレート構文検査;
-use super::構文パターン::Rust型Kind;
-use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 use super::型の定義の探索::定義ブロックの結果;
+use super::構文パターン::Rust型Kind;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
+use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 
 impl クレート構文検査 {
     pub fn すべてのコマンドが列挙型であること(self) -> Self {

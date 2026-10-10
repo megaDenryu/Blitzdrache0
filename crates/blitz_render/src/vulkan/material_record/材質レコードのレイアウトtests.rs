@@ -2,8 +2,8 @@
 //! コメントでしか結ばれておらず、片方だけを直した食い違いは走らせても色がずれた絵にしかならないため、ここが機械的に見る。
 
 use super::bytes;
-use crate::vulkan::材質資源表::世代内材質レコード;
 use crate::vulkan::シェーダー構造体の並び::{シェーダー構造体の並び, 読み取る};
+use crate::vulkan::材質資源表::世代内材質レコード;
 
 const 材質レコードの原文: &str = include_str!("../../../../../shaders/material_record.slang");
 

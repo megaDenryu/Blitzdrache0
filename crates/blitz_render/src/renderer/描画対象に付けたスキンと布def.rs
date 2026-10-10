@@ -18,18 +18,18 @@ mod 描画シーン素材からの作成;
 
 use ash::vk;
 
-use crate::布シェーダーdef::布シェーダー;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::{レンダラーError, 布Error};
-use crate::フレーム描画入力def::布フレーム入力;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::frame::{布シャドウ描画入力, 布描画の外部資源, 布描画入力};
-use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
+use crate::フレーム描画入力def::布フレーム入力;
+use crate::布シェーダーdef::布シェーダー;
 
 pub(in crate::renderer) use スキンと布の資源def::スキンと布の資源;
 pub(in crate::renderer) use スキン済み頂点の差し替え先def::スキン済み頂点の差し替え先;

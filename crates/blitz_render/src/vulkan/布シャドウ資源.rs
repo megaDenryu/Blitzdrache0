@@ -12,10 +12,10 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::布シャドウ描画入力;
 use crate::vulkan::pipeline::シャドウパイプライン;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 布シャドウ資源 {
     パイプライン: シャドウパイプライン,

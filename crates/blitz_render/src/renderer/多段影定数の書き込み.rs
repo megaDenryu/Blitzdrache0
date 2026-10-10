@@ -7,8 +7,8 @@ use blitz_math::大域ワールド位置;
 
 use crate::cascade::{多段, 距離区分数, 距離区分番号};
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::フレーム描画入力;
 use crate::vulkan::uniform::多段影定数内容;
+use crate::フレーム描画入力def::フレーム描画入力;
 
 pub(super) fn try_多段影定数内容を組み立てる(入力: &フレーム描画入力<'_>, 多段: &多段, 原点: 大域ワールド位置) -> Result<多段影定数内容, レンダラーError> {
     Ok(多段影定数内容 {

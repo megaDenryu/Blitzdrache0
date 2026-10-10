@@ -7,8 +7,6 @@
 //! バグであり、走査はそれを panic で止める。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断3」。
 
-#[path = "個体構成要素の置き場def/密な列の位置def.rs"]
-mod 密な列の位置def;
 #[path = "個体構成要素の置き場def/error.rs"]
 mod error;
 #[path = "個体構成要素の置き場def/index.rs"]
@@ -20,11 +18,13 @@ mod permutation;
 #[cfg(test)]
 #[path = "個体構成要素の置き場def/個体構成要素の置き場tests.rs"]
 mod 個体構成要素の置き場tests;
+#[path = "個体構成要素の置き場def/密な列の位置def.rs"]
+mod 密な列の位置def;
 
 use std::mem::size_of;
 
-use crate::個体構成要素def::個体構成要素;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体構成要素def::個体構成要素;
 pub use error::個体構成要素の追加Error;
 use index::疎な集合の索引;
 

@@ -5,9 +5,9 @@
 //! 選択を誤ると、焼き直さないフレームの内容が捨てられて空の色が跳ぶ
 //! (参照: `crates/blitz_render/src/vulkan/graph/初期状態/焼いた画像の初期状態.rs`)。
 
+use crate::vulkan::graph;
 use crate::vulkan::大気のベイク済み画像の資源::pass as atmosphere_lut_pass;
 use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力};
-use crate::vulkan::graph;
 
 /// このフレームで全テクセルを焼き直す画像として登録する。内容を保たないためレイアウトはUNDEFINEDから始める。
 pub(super) fn 焼く画像を登録する(グラフ: &mut graph::グラフ<'_>, 画像: &大気のベイク済み画像の画像入力) -> graph::画像ハンドル {

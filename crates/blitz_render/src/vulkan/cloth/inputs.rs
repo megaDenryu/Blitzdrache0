@@ -2,10 +2,10 @@
 //! 呼び出しタイミング: 毎フレームの描画入力組み立て時(生成完了後・破棄前であることは保持側の`レンダラー`が保証する)。
 
 use super::布の資源;
-use crate::フレーム描画入力def::布フレーム入力;
 use crate::vulkan::frame::{布描画の外部資源, 布描画入力};
-use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::フレーム描画入力def::布フレーム入力;
 
 impl 布の資源 {
     pub(crate) fn to描画入力(

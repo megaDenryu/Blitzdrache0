@@ -4,7 +4,7 @@
 
 use axum::{http::StatusCode, response::IntoResponse, response::Response};
 
-use crate::{失敗の応答::失敗応答を組み立てる, resource::世界の区画割り, サーバー状態def::サーバー状態, storage::プロジェクト保管庫};
+use crate::{resource::世界の区画割り, storage::プロジェクト保管庫, サーバー状態def::サーバー状態, 失敗の応答::失敗応答を組み立てる};
 
 /// 応答は`Response`本体を直接返すと`Result`全体が大きくなる(clippyの
 /// `result_large_err`が検出する)ため、拒否応答だけ`Box`で包む。

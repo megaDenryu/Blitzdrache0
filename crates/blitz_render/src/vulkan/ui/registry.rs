@@ -18,11 +18,11 @@ use ash::vk;
 use super::descriptor::UIテクスチャのディスクリプタ資源;
 use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
 use crate::error::{UIテクスチャの部分の書き換えError, レンダラーError};
-use crate::uiテクスチャ識別子::UIテクスチャID;
-use crate::uiテクスチャ素材::UIテクスチャ素材;
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::uiテクスチャ素材::UIテクスチャ素材;
+use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use uiテクスチャの破棄待ちdef::UIテクスチャの破棄待ち;
 

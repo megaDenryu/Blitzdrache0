@@ -14,8 +14,8 @@ use std::process::ExitCode;
 use error::描画入力が空のフレームの布の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
-use crate::植生の実行;
 use crate::verify::検証の出力ルート;
+use crate::植生の実行;
 
 /// 群がどちらの視錐台にも入らないシーン。中身は`vegetation_4`と同じ4個体の群であり、名前だけが違う。
 /// 名前が`vegetation`で始まらないため、初期カメラは既定の「原点を+Z側3メートルから見る」姿勢になり、

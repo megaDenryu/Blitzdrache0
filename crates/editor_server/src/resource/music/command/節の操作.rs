@@ -7,9 +7,9 @@ use serde::{Deserialize, Serialize};
 
 use super::指し先の解決::コマンドの指し先の解決係;
 use crate::resource::music::値の範囲::{曲の節の繰り返し回数の上限, 曲の節の繰り返し回数の下限};
+use crate::resource::パターンID;
 use crate::resource::数値の確認::check整数が範囲内であること;
 use crate::resource::検証error::資源の確認Error;
-use crate::resource::パターンID;
 
 /// 曲の節を追加するとは、曲構成の末尾へ節を1つ足す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

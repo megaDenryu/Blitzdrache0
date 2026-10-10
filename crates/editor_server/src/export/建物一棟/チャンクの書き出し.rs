@@ -8,10 +8,10 @@
 use blitz_asset_compiler::建物の格子ソース;
 use blitz_engine::アセットID;
 
+use super::super::error::書き出しError;
+use super::super::エディターチャンクのソース::エディターチャンクソース;
 use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 use super::super::チャンク目録の本文::{目録本文を組み立てる, 目録項目};
-use super::super::エディターチャンクのソース::エディターチャンクソース;
-use super::super::error::書き出しError;
 use super::command::一棟だけの検証世界を書き出すコマンド;
 use super::平らな地面def::平らな地面;
 use crate::resource::{位置3次元, 建物の配置, 建物定義ID};

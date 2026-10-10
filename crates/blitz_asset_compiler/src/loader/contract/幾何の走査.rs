@@ -4,8 +4,8 @@
 
 use blitz_engine::メッシュデータ;
 
-use super::super::材質スロット::材質スロット語彙;
 use super::super::mesh;
+use super::super::材質スロット::材質スロット語彙;
 use super::inspection::開いた文書の契約検査;
 use super::result::契約検査概要;
 use super::target::{名前を写す, 対象位置};

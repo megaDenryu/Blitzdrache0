@@ -23,11 +23,11 @@ use blitz_math::大域ワールド位置;
 pub(crate) use 重ね描きのプッシュ定数def::重ね描きのプッシュ定数;
 
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面};
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
+use crate::シェーダーの組::シェーダー一式;
+use crate::フレーム描画入力def::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面};
 use 深度を読むディスクリプタdef::深度を読むディスクリプタ;
 use 重ね描きのパイプラインdef::重ね描きのパイプライン;
 use 重ね描きの頂点の並びdef::{重ね描きの頂点List, 頂点1つのバイト長};

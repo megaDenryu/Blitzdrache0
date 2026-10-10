@@ -6,8 +6,8 @@ use ash::vk;
 use super::XPBD計測の資源;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, パス宣言, パス種別};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, パス宣言, パス種別};
 
 pub(super) struct 読み戻しの受け皿 {
     位置: 専用メモリ付きバッファ,

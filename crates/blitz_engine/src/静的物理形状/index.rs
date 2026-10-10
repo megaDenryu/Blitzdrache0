@@ -17,37 +17,37 @@
 
 #[path = "index/candidate.rs"]
 mod candidate;
-#[path = "index/覆いが跨ぐチャンク座標の矩形def.rs"]
-mod 覆いが跨ぐチャンク座標の矩形def;
 #[path = "index/error.rs"]
 mod error;
-#[cfg(test)]
-#[path = "index/選別の縁tests.rs"]
-mod 選別の縁tests;
-#[cfg(test)]
-#[path = "index/空間索引test準備.rs"]
-mod 空間索引test準備;
-#[cfg(test)]
-#[path = "index/張り出しtests.rs"]
-mod 張り出しtests;
-#[cfg(test)]
-#[path = "index/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
-#[cfg(test)]
-#[path = "index/受け皿tests.rs"]
-mod 受け皿tests;
+#[path = "index/query.rs"]
+mod query;
 #[cfg(test)]
 #[path = "index/候補の選別tests.rs"]
 mod 候補の選別tests;
-#[cfg(test)]
-#[path = "index/切り詰めの丸めtests.rs"]
-mod 切り詰めの丸めtests;
-#[path = "index/query.rs"]
-mod query;
 #[path = "index/候補を集める.rs"]
 mod 候補を集める;
 #[path = "index/切り詰めた覆い.rs"]
 mod 切り詰めた覆い;
+#[cfg(test)]
+#[path = "index/切り詰めの丸めtests.rs"]
+mod 切り詰めの丸めtests;
+#[cfg(test)]
+#[path = "index/受け皿tests.rs"]
+mod 受け皿tests;
+#[cfg(test)]
+#[path = "index/問い合わせtest準備.rs"]
+mod 問い合わせtest準備;
+#[cfg(test)]
+#[path = "index/張り出しtests.rs"]
+mod 張り出しtests;
+#[cfg(test)]
+#[path = "index/空間索引test準備.rs"]
+mod 空間索引test準備;
+#[path = "index/覆いが跨ぐチャンク座標の矩形def.rs"]
+mod 覆いが跨ぐチャンク座標の矩形def;
+#[cfg(test)]
+#[path = "index/選別の縁tests.rs"]
+mod 選別の縁tests;
 
 pub use candidate::静的な子形状の候補;
 pub use error::静的世界の候補の選別Error;

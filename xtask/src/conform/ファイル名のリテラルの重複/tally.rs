@@ -7,8 +7,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::allowance;
-use super::自分自身への参照;
 use super::出現箇所;
+use super::自分自身への参照;
 use crate::conform::violation::違反;
 
 pub(super) struct 検査の集計 {

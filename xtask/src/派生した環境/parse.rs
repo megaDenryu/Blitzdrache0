@@ -8,16 +8,16 @@
 //! 解析解と突き合わせる行は`analytic_rows`、健全性と連続性を見る行は`soundness_rows`、
 //! 代表テクセルの行は`representative_rows`が持つ。
 
-#[path = "parse/解析解の行.rs"]
-mod 解析解の行;
 #[path = "parse/代表の行.rs"]
 mod 代表の行;
 #[path = "parse/健全性の行.rs"]
 mod 健全性の行;
+#[path = "parse/解析解の行.rs"]
+mod 解析解の行;
 
 use crate::acceptance::{検収Error, 終了時報告};
-use crate::遠方環境::parse::field::{try_整数値, try_語句値};
 use crate::報告の見出しdef::報告の見出し;
+use crate::遠方環境::parse::field::{try_整数値, try_語句値};
 
 use super::rows::報告;
 

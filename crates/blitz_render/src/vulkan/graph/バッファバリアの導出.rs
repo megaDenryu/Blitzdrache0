@@ -14,9 +14,9 @@ pub(crate) use バッファバリアの導出結果::パスごとのバッファ
 use std::collections::HashMap;
 
 use super::handle::バッファハンドル;
-use super::パスリソース使用::パスリソース使用;
-use super::usage::バッファ用途の写像::{書き込みを含むか, 状態へ写像する};
 use super::usage::バッファ用途;
+use super::usage::バッファ用途の写像::{書き込みを含むか, 状態へ写像する};
+use super::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::バッファ状態::バッファ状態;
 
 /// 1つのバッファハンドルに対する用途の切り替え(前状態→今状態)。

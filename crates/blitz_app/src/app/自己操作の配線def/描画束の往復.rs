@@ -11,11 +11,11 @@ use blitz_math::{大域ワールド位置, 秒};
 use blitz_render::レンダラー;
 
 use super::自己操作の配線;
+use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::app::アニメーション再生def::アニメーション再生;
+use crate::app::シーンの読み込み::{try_スキン素材へ変換する, スキンと布を付ける描画対象の添字, 起動時シーンの所有チャンク, 起動時シーンの束ID};
 use crate::app::布の構築::{try_布モードから構築する, 布の構築物};
 use crate::app::布の配線def::布の配線;
-use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
-use crate::app::シーンの読み込み::{try_スキン素材へ変換する, スキンと布を付ける描画対象の添字, 起動時シーンの所有チャンク, 起動時シーンの束ID};
 use crate::error::起動Error;
 use crate::smoke::{スモークアクション, スモーク実行, 布の付け外しの期待, 求められた描画束の操作, 載せ直す束へのスキンと布};
 use crate::世界実行def::世界実行;

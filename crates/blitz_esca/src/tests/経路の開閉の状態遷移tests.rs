@@ -8,8 +8,8 @@
 #![allow(clippy::expect_used)]
 
 use super::地点と経路test準備::{刻み, 地図の外の経路, 封鎖できる経路を指す, 峠道が閉じる秒, 峠道が開く秒, 試験の地図を組む, 試験の規則を組む};
-use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::地点と経路::{経路の開閉, 経路の開閉Command, 経路の開閉Event, 経路の開閉の状態};
+use crate::状態遷移パラメータ::状態遷移Parameter;
 use blitz_design::{状態遷移失敗結果, 状態遷移成功結果};
 use std::convert::Infallible;
 

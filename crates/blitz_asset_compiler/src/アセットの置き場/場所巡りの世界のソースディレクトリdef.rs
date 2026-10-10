@@ -17,10 +17,10 @@ mod seed;
 mod 乱数の種tests;
 
 use super::error::アセットの配置Error;
-use super::高さ格子のファイルdef::高さ格子のファイル;
 use super::ソースルートdef::ソースルート;
-use crate::生成台帳def::生成台帳のファイル;
+use super::高さ格子のファイルdef::高さ格子のファイル;
 use crate::ソースアセットのパスdef::場所巡りの世界のソースのパス;
+use crate::生成台帳def::生成台帳のファイル;
 
 pub struct 場所巡りの世界のソースディレクトリ {
     パス: 場所巡りの世界のソースのパス,

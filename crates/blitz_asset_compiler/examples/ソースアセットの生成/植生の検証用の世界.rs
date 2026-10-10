@@ -10,19 +10,19 @@
 
 #[path = "植生の検証用の世界/geometry.rs"]
 mod geometry;
+#[path = "植生の検証用の世界/subdivided.rs"]
+mod subdivided;
 #[path = "植生の検証用の世界/植生の原型のgltf文書.rs"]
 mod 植生の原型のgltf文書;
 #[path = "植生の検証用の世界/詳細段の中身の量.rs"]
 mod 詳細段の中身の量;
-#[path = "植生の検証用の世界/subdivided.rs"]
-mod subdivided;
 
 use blitz_asset_compiler::植生の世界のソースのパス;
 use blitz_engine::チャンク座標;
 use blitz_file::絶対ファイルパス;
 
-use crate::チャンク目録ソース::{目録ソースを作る, 目録項目};
 use crate::try_ファイルへ書き込む;
+use crate::チャンク目録ソース::{目録ソースを作る, 目録項目};
 use geometry::直方体諸元;
 
 /// 原型の直方体の水平半辺と高さ。個体が画面上で塊として見え、かつ格子の刻みより十分小さい寸法にする。

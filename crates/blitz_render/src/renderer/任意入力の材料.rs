@@ -4,17 +4,17 @@
 
 use super::レンダラー;
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::フレーム描画入力;
-use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の描画入力;
-use crate::vulkan::合成深度の注入::合成深度の注入入力;
 use crate::vulkan::frame::{UI描画入力, スキニング描画入力, 任意描画入力, 布描画入力, 空中遠近合成描画入力, 空描画入力, 粒子描画入力};
-use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
+use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::vulkan::合成深度の注入::合成深度の注入入力;
+use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の描画入力;
 use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
 use crate::vulkan::後処理の資源::ポスト描画入力;
-use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
 use crate::vulkan::重ね描き::重ね描き描画入力;
+use crate::フレーム描画入力def::フレーム描画入力;
 
 pub(super) struct 任意入力の材料 {
     大気のベイク済み画像: Option<大気のベイク済み画像の描画入力>,

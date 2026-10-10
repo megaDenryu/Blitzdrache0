@@ -5,10 +5,10 @@
 
 use std::any::Any;
 
-use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
-use crate::個体構成要素def::個体構成要素;
-use crate::個体構成要素の置き場def::個体構成要素の置き場;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体構成要素def::個体構成要素;
+use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
+use crate::個体構成要素の置き場def::個体構成要素の置き場;
 
 /// 型を消したまま個体の値を取り除いたときの、取り除けたかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

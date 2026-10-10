@@ -18,22 +18,22 @@ mod intervals;
 mod judgment;
 pub(crate) mod parse;
 mod plan;
-#[path = "depth_prepass_cost/分位点の確認.rs"]
-pub(crate) mod 分位点の確認;
 pub(crate) mod record;
 mod run;
 mod schedule;
 mod summary;
 mod table;
 mod world;
+#[path = "depth_prepass_cost/分位点の確認.rs"]
+pub(crate) mod 分位点の確認;
 
 use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
 
 use error::深度プリパスの費用計測Error;
 
-use crate::リリースビルド::計測の出力のパス;
 use crate::verify::検証の出力ルート;
+use crate::リリースビルド::計測の出力のパス;
 
 pub(crate) fn 深度プリパス費用を計測する(引数一覧: &[String]) -> ExitCode {
     match try_計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {

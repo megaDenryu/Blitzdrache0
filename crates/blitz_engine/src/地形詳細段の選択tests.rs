@@ -5,7 +5,7 @@
 
 #[path = "地形詳細段の選択tests/distance.rs"]
 mod distance;
-#[path = "地形詳細段の選択tests/test準備.rs"]
-mod test準備;
 #[path = "地形詳細段の選択tests/selection.rs"]
 mod selection;
+#[path = "地形詳細段の選択tests/test準備.rs"]
+mod test準備;

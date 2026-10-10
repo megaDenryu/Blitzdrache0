@@ -17,8 +17,8 @@ use super::intervals;
 use super::record::{一標本, 区間の分布, 区間の観測};
 use super::schedule::{周回の位置, 実行条件};
 use crate::acceptance::{判定の名前, 報告の区画, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 表の見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 /// 分位の鍵。分布の行では開き括弧が鍵へ触れているため、末尾一致で探す。

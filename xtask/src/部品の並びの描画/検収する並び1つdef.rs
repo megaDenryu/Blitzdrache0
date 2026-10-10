@@ -11,8 +11,8 @@ use blitz_file::絶対ディレクトリパス;
 
 use super::並びの実行時形式の置き場def::並びの実行時形式の置き場;
 use crate::acceptance::{実行時アセットルート, 検収の実行名};
-use crate::アセット生成器::世界名;
 use crate::verify::検証の出力ルート;
+use crate::アセット生成器::世界名;
 use crate::世界の準備::検収世界の用意;
 
 #[derive(Debug, Clone)]

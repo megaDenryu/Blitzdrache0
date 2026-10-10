@@ -7,10 +7,10 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use super::宣言の分量def::宣言の分量;
-use super::実装ブロックの引き当てdef::{定義の候補が複数ある実装ブロック, 実装ブロックの引き当て};
 use super::metrics::{型計測, 走査範囲の型計測};
 use super::型の所在def::型の所在;
+use super::実装ブロックの引き当てdef::{定義の候補が複数ある実装ブロック, 実装ブロックの引き当て};
+use super::宣言の分量def::宣言の分量;
 
 pub struct 所在ごとの計測Map {
     所在ごとの計測: BTreeMap<型の所在, 型計測>,

@@ -7,10 +7,10 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::指し先の解決::コマンドの指し先の解決係;
 use super::target::{checkステップの位置が格子の内側であること, check範囲の向きが正しいこと, 打ち込みの対象};
-use crate::resource::検証error::資源の確認Error;
+use super::指し先の解決::コマンドの指し先の解決係;
 use crate::resource::パターンID;
+use crate::resource::検証error::資源の確認Error;
 
 /// 打点を置くとは、格子の1つのセルへ音の始まりを置く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

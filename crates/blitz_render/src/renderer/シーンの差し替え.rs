@@ -14,8 +14,8 @@ use super::シーン描画資源def::束追加材料;
 use super::レンダラー;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::{シーンの書き換えError, レンダラーError};
-use crate::描画シーン素材def::描画シーン素材;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::描画シーン素材def::描画シーン素材;
 
 impl レンダラー {
     /// 名指した描画束の内容を新しい描画シーン素材へ差し替える。束の番号の意味は呼び出し側が決める。

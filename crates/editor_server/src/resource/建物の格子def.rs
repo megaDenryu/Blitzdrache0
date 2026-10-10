@@ -20,8 +20,8 @@ use serde::{Deserialize, Serialize};
 #[cfg(feature = "typescript")]
 use ts_rs::TS;
 
-use super::建物定義の識別子::建物定義ID;
 use super::建物外形カタログdef::建物の入口方向;
+use super::建物定義の識別子::建物定義ID;
 use super::数値の確認::check有限であること;
 use super::検証error::資源の確認Error;
 

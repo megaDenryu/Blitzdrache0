@@ -11,9 +11,9 @@ use std::collections::BTreeMap;
 
 use super::directory::建物の格子の置き場;
 use super::error::建物の格子のソースエラー;
-use super::格子由来の建物定義def::格子由来の建物定義;
-use super::台帳に載る建物def::台帳に載る建物;
 use super::source::建物の格子ソース;
+use super::台帳に載る建物def::台帳に載る建物;
+use super::格子由来の建物定義def::格子由来の建物定義;
 use crate::実行時形式へのコンパイル::建物定義ID;
 
 #[derive(Debug, Clone, Default, PartialEq)]

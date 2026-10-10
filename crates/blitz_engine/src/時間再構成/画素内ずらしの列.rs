@@ -9,8 +9,8 @@
 
 use super::constants::{横の基数, 縦の基数};
 use super::error::時間再構成の計算Error;
-use super::画素を単位とするずらしdef::画素を単位とするずらし;
 use super::ずらしの列の添字def::ずらしの列の添字;
+use super::画素を単位とするずらしdef::画素を単位とするずらし;
 
 pub fn try_calc画素を単位とするずらし(添字: ずらしの列の添字) -> Result<画素を単位とするずらし, 時間再構成の計算Error> {
     let ハルトンの添字 = ハルトンの添字へ写す(添字);

@@ -4,9 +4,9 @@
 
 #![allow(clippy::unwrap_used)]
 
+#[path = "植生tests/地形同居の配置tests.rs"]
+mod 地形同居の配置tests;
 #[path = "植生tests/境界tests.rs"]
 mod 境界tests;
 #[path = "植生tests/配置tests.rs"]
 mod 配置tests;
-#[path = "植生tests/地形同居の配置tests.rs"]
-mod 地形同居の配置tests;

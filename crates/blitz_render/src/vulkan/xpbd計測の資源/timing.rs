@@ -6,12 +6,12 @@ use ash::vk;
 
 use super::パスの名前;
 use crate::error::レンダラーError;
-use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
-use crate::vulkan::パス別gpu計測::{パスのクエリの対応, パス別GPU計測, パス数上限};
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::パス別gpu計測::{パスのクエリの対応, パス別GPU計測, パス数上限};
 use crate::xpbdソルバーの計測::XPBD並列方式;
+use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 
 pub(super) struct 刻みごとのGPU計測 {
     計測: Option<パス別GPU計測>,

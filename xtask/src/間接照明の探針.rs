@@ -24,8 +24,6 @@ mod band;
 mod conditions;
 #[path = "間接照明の探針/error.rs"]
 mod error;
-#[path = "間接照明の探針/面の判定.rs"]
-mod 面の判定;
 #[path = "間接照明の探針/judgment.rs"]
 mod judgment;
 #[path = "間接照明の探針/parse.rs"]
@@ -34,6 +32,8 @@ mod parse;
 mod run;
 #[path = "間接照明の探針/summary.rs"]
 mod summary;
+#[path = "間接照明の探針/面の判定.rs"]
+mod 面の判定;
 
 use std::process::ExitCode;
 

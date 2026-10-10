@@ -12,8 +12,8 @@
 use blitz_assembly::{部品ID, 部品の境界箱};
 
 use super::error::静的物理形状のコンパイルError;
-use crate::組み立てに使う部品::部品と原型の対応List;
 use crate::loader::部品のglTFのファイル;
+use crate::組み立てに使う部品::部品と原型の対応List;
 
 struct 部品と境界箱の対 {
     識別子: 部品ID,

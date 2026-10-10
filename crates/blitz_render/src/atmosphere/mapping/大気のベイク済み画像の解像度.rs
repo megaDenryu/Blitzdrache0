@@ -3,10 +3,10 @@
 
 #[path = "大気のベイク済み画像の解像度/accessors.rs"]
 mod accessors;
-#[path = "大気のベイク済み画像の解像度/既定の解像度.rs"]
-mod 既定の解像度;
 #[path = "大気のベイク済み画像の解像度/validate.rs"]
 mod validate;
+#[path = "大気のベイク済み画像の解像度/既定の解像度.rs"]
+mod 既定の解像度;
 
 use crate::atmosphere::大気数学Error;
 

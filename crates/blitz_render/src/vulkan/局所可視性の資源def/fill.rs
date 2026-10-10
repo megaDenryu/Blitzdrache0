@@ -12,10 +12,10 @@ use ash::vk;
 
 use super::images::局所可視度の画像組;
 use crate::error::レンダラーError;
-use crate::局所可視性補正::局所可視度の符号値;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::転送実行環境;
+use crate::局所可視性補正::局所可視度の符号値;
 
 fn 部分範囲() -> vk::ImageSubresourceRange {
     vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1)

@@ -11,8 +11,8 @@
 #[path = "判定errordef/display.rs"]
 mod display;
 
-use super::super::判定の名前def::判定の名前;
 use super::super::判定が比べる値def::判定が比べる値;
+use super::super::判定の名前def::判定の名前;
 
 #[derive(Debug)]
 pub struct 判定Error {

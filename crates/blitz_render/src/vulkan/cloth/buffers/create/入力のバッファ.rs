@@ -2,10 +2,10 @@
 
 use ash::vk;
 
-use crate::布素材def::布素材;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{専用メモリ付きバッファ, 巻き戻せる確保の台帳};
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::布素材def::布素材;
 
 pub(super) fn try_布の描画インデックスのバッファを生成する(
     台帳: &mut 巻き戻せる確保の台帳<'_, '_>, 転送係: ステージング経由の転送係<'_>, 素材: &布素材

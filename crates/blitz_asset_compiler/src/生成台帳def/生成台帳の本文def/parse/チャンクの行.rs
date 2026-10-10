@@ -5,8 +5,8 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::super::super::内容ハッシュdef::内容ハッシュ;
 use super::super::super::error::生成台帳の読み書きError;
+use super::super::super::内容ハッシュdef::内容ハッシュ;
 use super::super::チャンクの欄;
 
 /// 形式宣言と見出しが占める行数。チャンクの行の行番号はこの次から始まる。

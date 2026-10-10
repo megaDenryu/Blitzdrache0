@@ -21,17 +21,17 @@ pub(crate) mod 部分の書き換え;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
-use crate::ui描画データ::UI描画データ;
-use crate::uiテクスチャ識別子::UIテクスチャID;
-use crate::uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材};
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
+use crate::uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材};
+use crate::uiテクスチャ識別子::UIテクスチャID;
+use crate::ui描画データ::UI描画データ;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::UI描画入力;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::gpu環境::GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::シェーダーの組::シェーダー一式;
 
 /// 提示が止まっている間に溜めてよい、外したテクスチャの破棄待ちの件数。ディスクリプタプールの枠(`descriptor::最大テクスチャ数`)を使い切る前に解放する。
 const 見送り中に溜めてよい破棄待ちの上限: usize = 8;

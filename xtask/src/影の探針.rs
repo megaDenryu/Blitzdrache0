@@ -31,8 +31,8 @@ use std::process::ExitCode;
 
 use error::律速切り分けの計測Error;
 
-use crate::リリースビルド::計測の出力のパス;
 use crate::verify::検証の出力ルート;
+use crate::リリースビルド::計測の出力のパス;
 
 pub(crate) fn 影の律速切り分けを計測する(引数一覧: &[String]) -> ExitCode {
     match try_走らせる(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {

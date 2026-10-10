@@ -7,11 +7,11 @@ use ash::vk;
 
 use super::シーン描画パス::布ドロー;
 use crate::cascade::{影の一辺解像度, 距離区分番号};
-use crate::可視個体の選別::可視パス;
-use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::frame::共有セットの束縛;
 use crate::vulkan::frame::{シャドウ描画入力, 共有セット束縛};
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::シャドウ描画定数::シャドウ描画定数;
+use crate::可視個体の選別::可視パス;
 
 pub(super) fn 記録する(積み先: GPU命令の積み先<'_>, 番号: 距離区分番号, 一辺: 影の一辺解像度, 入力一覧: &[シャドウ描画入力], 布ドロー: Option<布ドロー<'_>>, 共有: 共有セット束縛<'_>) {
     if 入力一覧.is_empty() && 布ドロー.is_none() {

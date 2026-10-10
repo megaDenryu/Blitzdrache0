@@ -3,8 +3,8 @@
 
 use blitz_engine::描画対象データ;
 
-use super::super::描画対象の並べ方def::描画対象の並べ方;
 use super::super::変換test準備::{シーンを作る, 二材質の集合, 描画対象を作る, 束座標, 検査用の地表の層のタイル, 検査用の材料};
+use super::super::描画対象の並べ方def::描画対象の並べ方;
 use super::{try_to束の描画入力, 描画入力の変換Error, 束の描画入力};
 
 fn 変換して取り出す(描画対象一覧: Vec<描画対象データ>) -> Result<束の描画入力, 描画入力の変換Error> {

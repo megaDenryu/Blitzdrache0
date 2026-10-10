@@ -12,8 +12,8 @@ use std::borrow::Cow;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
+use crate::テクスチャ素材def::テクスチャ素材;
 
 use super::create::縮小段の積み方;
 use super::縮小段の連鎖;

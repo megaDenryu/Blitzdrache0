@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
 use super::format::テクスチャ格納形式;
-use super::縮小段の並びの確認::check縮小段の並び;
 use super::格納済みテクスチャの生成errordef::格納済みテクスチャの生成Error;
+use super::縮小段の並びの確認::check縮小段の並び;
 use crate::asset::テクスチャデータdef::テクスチャデータ;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

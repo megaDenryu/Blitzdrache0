@@ -16,9 +16,9 @@ pub use material::{XPBD並列方式, XPBD彩色の区間, XPBD計測素材, XPBD
 pub use xpbdシェーダー::XPBDシェーダー;
 
 use crate::error::レンダラーError;
+use crate::vulkan::xpbd計測の資源;
 use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 use crate::検証カウンタdef::検証層の状況;
-use crate::vulkan::xpbd計測の資源;
 
 /// 1つの刻みでGPUの定数へ書く値。加速度による変位は(重力+外力)×刻み幅²であり、刻みごとに外力の有無で変わる。
 #[derive(Debug, Clone, Copy, PartialEq)]

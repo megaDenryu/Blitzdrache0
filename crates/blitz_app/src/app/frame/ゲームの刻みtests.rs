@@ -6,8 +6,8 @@ use blitz_game::ゲームの進行段階;
 use blitz_math::{ラジアン, 秒};
 
 use super::ゲームの刻み::try_刻み数ぶんの固定刻みを回す;
-use crate::app::時間進行配線def::{時間進行の構成値, 時間進行配線, 進める刻み数};
 use crate::app::固定刻みの番号;
+use crate::app::時間進行配線def::{時間進行の構成値, 時間進行配線, 進める刻み数};
 use crate::cli::{ゲーム操作の出どころ, 起動モード, 遊ぶゲームの指定};
 use crate::input::{カメラ操作の適用の方式, 入力状態};
 use crate::世界実行def::contract::読込済みチャンクの形の出どころ;

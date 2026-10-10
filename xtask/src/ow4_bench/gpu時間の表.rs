@@ -9,8 +9,8 @@
 mod 解析tests;
 
 use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 use crate::空のベイク済み画像::gpu時間::{定常の区間一覧, 更新時の区間一覧};
 
 const 見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");

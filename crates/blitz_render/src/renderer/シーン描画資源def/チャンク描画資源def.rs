@@ -16,10 +16,10 @@ use super::描画対象資源def::描画対象資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::descriptor::描画対象ディスクリプタプール;
-use crate::vulkan::材質資源表::{材質資源表, 資源表世代ID};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;
+use crate::vulkan::材質資源表::{材質資源表, 資源表世代ID};
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 use 重みの画像を書き換える資源def::重みの画像を書き換える資源;
 

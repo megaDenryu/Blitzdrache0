@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
 use super::document::開いた文書;
-use super::{archetype_material, document, 材質スロット, mesh};
+use super::{archetype_material, document, mesh, 材質スロット};
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::テクスチャの格納::テクスチャ格納の方式;

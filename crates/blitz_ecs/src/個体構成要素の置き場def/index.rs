@@ -5,8 +5,8 @@
 
 use std::mem::size_of;
 
-use super::密な列の位置def::密な列の位置;
 use super::permutation::添字の昇順の順列;
+use super::密な列の位置def::密な列の位置;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 
 pub(super) struct 疎な集合の索引 {

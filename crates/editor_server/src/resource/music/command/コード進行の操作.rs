@@ -6,8 +6,8 @@
 use serde::{Deserialize, Serialize};
 
 use super::指し先の解決::コマンドの指し先の解決係;
-use crate::resource::検証error::資源の確認Error;
 use crate::resource::コード進行;
+use crate::resource::検証error::資源の確認Error;
 
 /// 独自の進行を保存するとは、同じ名前の進行があれば置き換え、無ければ足す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

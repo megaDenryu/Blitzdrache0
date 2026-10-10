@@ -8,12 +8,12 @@
 //! `合成`が無いフレームはボリュームを1枚も焼かないため、この`Option`が「焼くかどうか」も決める。
 //! 生成の手順は`create`、毎フレームの束縛先の組み立ては`draw_input`、合成の対は`aerial_composite`が担う。
 
-#[path = "空の処理位置の資源/空中遠近合成資源def.rs"]
-mod 空中遠近合成資源def;
 #[path = "空の処理位置の資源/create.rs"]
 mod create;
 #[path = "空の処理位置の資源/描画入力.rs"]
 mod 描画入力;
+#[path = "空の処理位置の資源/空中遠近合成資源def.rs"]
+mod 空中遠近合成資源def;
 
 use ash::vk;
 
@@ -23,8 +23,8 @@ use crate::error::レンダラーError;
 use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::空シェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の資源, 大気のベイク済み画像標本ディスクリプタ};
 use crate::vulkan::pipeline::空パイプライン;
+use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の資源, 大気のベイク済み画像標本ディスクリプタ};
 
 pub(crate) struct 空の処理位置の資源 {
     パイプライン: 空パイプライン,

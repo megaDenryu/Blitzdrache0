@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-use crate::{depth_prepass_cost, 間接照明の費用, ow4_bench, 逆向き深度, 影の欠落, 影の探針, ストリーミングの計測, xpbdソルバーの計測};
+use crate::{depth_prepass_cost, ow4_bench, xpbdソルバーの計測, ストリーミングの計測, 影の探針, 影の欠落, 逆向き深度, 間接照明の費用};
 
 pub(super) fn 律速切り分け計測コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {

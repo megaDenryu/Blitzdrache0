@@ -4,27 +4,27 @@
 mod cascade;
 mod cloth;
 mod conversions;
-#[path = "error/デバイス要件error.rs"]
-pub(crate) mod デバイス要件error;
-#[path = "error/フレーム入力不一致error.rs"]
-mod フレーム入力不一致error;
-#[path = "error/生成要求不一致error.rs"]
-mod 生成要求不一致error;
-#[path = "error/照明問い合わせの梱包error.rs"]
-mod 照明問い合わせの梱包error;
-#[path = "error/材質資源表error.rs"]
-mod 材質資源表error;
-#[path = "error/パイプライン台帳error.rs"]
-mod パイプライン台帳error;
-#[path = "error/レンダラーerror.rs"]
-mod レンダラーerror;
 mod sky;
-#[path = "error/テクスチャ形式error.rs"]
-mod テクスチャ形式error;
 #[path = "error/uiテクスチャの部分の書き換え.rs"]
 mod uiテクスチャの部分の書き換え;
 #[path = "error/シーンの差し替え.rs"]
 mod シーンの差し替え;
+#[path = "error/テクスチャ形式error.rs"]
+mod テクスチャ形式error;
+#[path = "error/デバイス要件error.rs"]
+pub(crate) mod デバイス要件error;
+#[path = "error/パイプライン台帳error.rs"]
+mod パイプライン台帳error;
+#[path = "error/フレーム入力不一致error.rs"]
+mod フレーム入力不一致error;
+#[path = "error/レンダラーerror.rs"]
+mod レンダラーerror;
+#[path = "error/材質資源表error.rs"]
+mod 材質資源表error;
+#[path = "error/照明問い合わせの梱包error.rs"]
+mod 照明問い合わせの梱包error;
+#[path = "error/生成要求不一致error.rs"]
+mod 生成要求不一致error;
 #[path = "error/重ね描きの失敗.rs"]
 mod 重ね描きの失敗;
 #[path = "error/重みの画像の書き換え.rs"]
@@ -34,17 +34,17 @@ mod 頂点の書き換え;
 
 pub use cascade::多段Error;
 pub use cloth::布Error;
-pub use デバイス要件error::{ディスクリプタ索引機能項目, デバイス要件Error};
-pub use フレーム入力不一致error::フレーム入力不一致Error;
-pub use 生成要求不一致error::生成要求不一致Error;
-pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
-pub use 材質資源表error::材質資源表Error;
-pub use パイプライン台帳error::パイプライン台帳Error;
-pub use レンダラーerror::レンダラーError;
 pub use sky::空Error;
-pub use テクスチャ形式error::テクスチャ形式Error;
 pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えError;
 pub use シーンの差し替え::シーンの書き換えError;
+pub use テクスチャ形式error::テクスチャ形式Error;
+pub use デバイス要件error::{ディスクリプタ索引機能項目, デバイス要件Error};
+pub use パイプライン台帳error::パイプライン台帳Error;
+pub use フレーム入力不一致error::フレーム入力不一致Error;
+pub use レンダラーerror::レンダラーError;
+pub use 材質資源表error::材質資源表Error;
+pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
+pub use 生成要求不一致error::生成要求不一致Error;
 pub use 重ね描きの失敗::重ね描きError;
 pub use 重みの画像の書き換え::重みの画像の書き換えError;
 pub use 頂点の書き換え::頂点の書き換えError;

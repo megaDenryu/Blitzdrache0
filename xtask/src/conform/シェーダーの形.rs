@@ -15,8 +15,8 @@ use super::リポジトリの中のソースの読み手def::リポジトリの�
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査Error;
-use super::原文の字句解析::コードだけの行一覧;
 use super::violation::違反;
+use super::原文の字句解析::コードだけの行一覧;
 
 pub fn try_全シェーダーの原文の形を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();

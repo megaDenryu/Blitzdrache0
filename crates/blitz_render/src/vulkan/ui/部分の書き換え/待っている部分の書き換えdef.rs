@@ -4,8 +4,8 @@
 use ash::vk;
 
 use crate::error::UIテクスチャの部分の書き換えError;
-use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材};
+use crate::uiテクスチャ識別子::UIテクスチャID;
 
 pub(crate) struct 待っている部分の書き換え {
     テクスチャ: UIテクスチャID,

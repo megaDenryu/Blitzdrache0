@@ -11,9 +11,9 @@ use std::hash::{Hash, Hasher};
 
 use crate::テクスチャ素材def::テクスチャ素材;
 
-use crate::vulkan::材質資源表::画像id::画像ID;
-use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
+use crate::vulkan::材質資源表::大域材質id::大域材質ID;
+use crate::vulkan::材質資源表::画像id::画像ID;
 
 pub(super) struct 安定IDの発番 {
     次の材質番号: u64,

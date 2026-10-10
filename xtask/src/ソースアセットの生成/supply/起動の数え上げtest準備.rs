@@ -12,8 +12,8 @@ use std::cell::Cell;
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 内容ハッシュ, 生成物の共有バッファ};
 use blitz_file::絶対ファイルパス;
 
-use super::バッファの群::{場所巡りの世界の共有バッファ, 検証用の世界一式の共有バッファ};
 use super::error::生成物のソースアセットの取り揃えError;
+use super::バッファの群::{場所巡りの世界の共有バッファ, 検証用の世界一式の共有バッファ};
 use super::生成器の起動::ソースアセットの生成器を起こす係;
 use crate::アセット生成器::生成器の起動Error;
 

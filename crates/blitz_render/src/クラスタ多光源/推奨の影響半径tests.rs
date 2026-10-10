@@ -5,10 +5,10 @@
 
 use crate::ライティング入力def::光強度;
 
-use super::打ち切りの閾値def::打ち切りの閾値;
 use super::narrowing::単精度へ狭める;
-use super::点光源の放射def::距離の二乗へ足す微小量;
+use super::打ち切りの閾値def::打ち切りの閾値;
 use super::推奨の影響半径::try_calc強度と打ち切りの閾値から推奨の影響半径;
+use super::点光源の放射def::距離の二乗へ足す微小量;
 
 fn 推奨の半径(強度: f32, 閾値: f32) -> f32 {
     try_calc強度と打ち切りの閾値から推奨の影響半径(光強度::try_new(強度).unwrap(), 打ち切りの閾値::try_new(閾値).unwrap()).unwrap().長さ().値()

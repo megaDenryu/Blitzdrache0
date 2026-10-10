@@ -9,12 +9,12 @@
 mod 世代束縛資源def;
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::texture::{テクスチャ, 縮小段の有無};
+use crate::テクスチャ素材def::テクスチャ素材;
 
 use super::generation_record::世代内材質レコード;
-use super::材質資源表def::材質資源の作業環境;
 use super::supplier::常駐テクスチャ供給元;
+use super::材質資源表def::材質資源の作業環境;
 
 pub(in crate::vulkan::材質資源表) use 世代束縛資源def::世代束縛資源;
 

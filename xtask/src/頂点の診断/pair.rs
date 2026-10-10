@@ -9,8 +9,8 @@ use blitz_file::絶対ディレクトリパス;
 use super::error::頂点量の診断の検収Error;
 use super::run;
 use crate::acceptance::描画検収の実行環境;
-use crate::アセット生成器::{世界名, 同居植生の個体数};
 use crate::verify::頂点量の診断世界の検収のパス;
+use crate::アセット生成器::{世界名, 同居植生の個体数};
 
 pub(super) struct 診断の対 {
     粗い世界の実行環境: 描画検収の実行環境,

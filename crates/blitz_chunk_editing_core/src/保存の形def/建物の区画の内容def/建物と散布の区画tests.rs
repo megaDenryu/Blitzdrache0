@@ -4,9 +4,9 @@
 use blitz_editor_core::編集できるファイル;
 use blitz_math::メートル;
 
+use crate::チャンク編集の道具のコアtests::編集中のチャンクにする段取り::範囲を編集中にする;
 use crate::保存の形def::{保存の形の書き出し, 保存の形の読み取り};
 use crate::散布の位置の計算::散布の最小間隔;
-use crate::チャンク編集の道具のコアtests::編集中のチャンクにする段取り::範囲を編集中にする;
 use crate::{チャンク座標, 世界のファイル, 世界のファイルCommand, 世界のファイルの読み込みError, 建物Command, 建物の区画の読み込みError, 建物外形定義, 散布Command};
 
 fn 適用した(ファイル: 世界のファイル, コマンド: 世界のファイルCommand) -> 世界のファイル {

@@ -9,8 +9,8 @@
 use crate::part::部品ID;
 
 use super::error::ベイ格子の生成Error;
-use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
+use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 
 pub struct 骨格方式の役割ごとの部品の識別子の組み手 {
     役割ごとの預かり: [Option<部品ID>; 8],

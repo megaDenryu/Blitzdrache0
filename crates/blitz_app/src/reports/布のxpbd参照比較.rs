@@ -3,17 +3,17 @@
 //! 判定は`cargo xtask cloth-xpbd-reference`がこの出力を読んで行い、ここは事実の行だけを出す。
 //! 突き合わせは`comparison`、反復回数と刻み幅を変えたときの硬さは`stiffness`、曲げのコンプライアンスを変えたときの硬さは`bending_stiffness`、行の文言は`lines`が持つ。
 
-#[path = "布のxpbd参照比較/曲げの剛性.rs"]
-mod 曲げの剛性;
 #[path = "布のxpbd参照比較/comparison.rs"]
 mod comparison;
 #[path = "布のxpbd参照比較/lines.rs"]
 mod lines;
 #[path = "布のxpbd参照比較/stiffness.rs"]
 mod stiffness;
+#[path = "布のxpbd参照比較/曲げの剛性.rs"]
+mod 曲げの剛性;
 
-use blitz_render::布素材def::布の読み戻し;
 use blitz_render::レンダラーError;
+use blitz_render::布素材def::布の読み戻し;
 
 use crate::app::布の参照比較def::布の参照比較;
 use crate::cli::参照比較の題材の形;

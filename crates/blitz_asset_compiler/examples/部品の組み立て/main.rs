@@ -7,30 +7,30 @@
 
 mod assignment;
 mod comparison;
-#[path = "接触の検査.rs"]
-mod 接触の検査;
-#[path = "ベイの面def.rs"]
-mod ベイの面def;
-#[path = "骨格方式の接合の指示.rs"]
-mod 骨格方式の接合の指示;
-#[path = "骨格方式の部品の表記.rs"]
-mod 骨格方式の部品の表記;
-#[path = "煙突を組み付ける指示.rs"]
-mod 煙突を組み付ける指示;
 mod frame_recipe;
-#[path = "骨格方式の共有する指示の並び.rs"]
-mod 骨格方式の共有する指示の並び;
-#[path = "壁へ飾りを差し込む指示.rs"]
-mod 壁へ飾りを差し込む指示;
-#[path = "部品ごとの箱def.rs"]
-mod 部品ごとの箱def;
-#[path = "姿勢の食い違い.rs"]
-mod 姿勢の食い違い;
 mod recipe_choice;
 mod report;
 mod tavern_recipe;
 mod tolerance;
 mod tree_recipe;
+#[path = "ベイの面def.rs"]
+mod ベイの面def;
+#[path = "壁へ飾りを差し込む指示.rs"]
+mod 壁へ飾りを差し込む指示;
+#[path = "姿勢の食い違い.rs"]
+mod 姿勢の食い違い;
+#[path = "接触の検査.rs"]
+mod 接触の検査;
+#[path = "煙突を組み付ける指示.rs"]
+mod 煙突を組み付ける指示;
+#[path = "部品ごとの箱def.rs"]
+mod 部品ごとの箱def;
+#[path = "骨格方式の共有する指示の並び.rs"]
+mod 骨格方式の共有する指示の並び;
+#[path = "骨格方式の接合の指示.rs"]
+mod 骨格方式の接合の指示;
+#[path = "骨格方式の部品の表記.rs"]
+mod 骨格方式の部品の表記;
 
 use blitz_assembly::{展開器, 部品の境界箱};
 use blitz_asset_compiler::{組み立ての正解表のファイル, 部品のglTFのファイル, 部品カタログの読み込み係};
@@ -39,10 +39,10 @@ use blitz_file::絶対ファイルパス;
 use std::collections::BTreeMap;
 
 use comparison::突き合わせの結果;
-use 接触の検査::接触の検査結果;
-use 部品ごとの箱def::部品ごとの箱;
 use recipe_choice::try_正解表の識別子から手順を選ぶ;
 use report::{接触を報告する, 結果を報告する};
+use 接触の検査::接触の検査結果;
+use 部品ごとの箱def::部品ごとの箱;
 
 fn main() {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();

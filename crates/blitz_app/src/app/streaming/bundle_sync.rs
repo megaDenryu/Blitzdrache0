@@ -4,10 +4,10 @@
 
 #[path = "bundle_sync/bundle_add.rs"]
 mod bundle_add;
-#[path = "bundle_sync/旧世界の解除.rs"]
-mod 旧世界の解除;
 #[path = "bundle_sync/描画なしの転送.rs"]
 mod 描画なしの転送;
+#[path = "bundle_sync/旧世界の解除.rs"]
+mod 旧世界の解除;
 
 use blitz_engine::{ストリーミング進行, チャンク座標};
 use blitz_math::大域ワールド位置;
@@ -19,8 +19,8 @@ use crate::app::persistent_bundles::遠景の束ID;
 use crate::app::シーンの読み込み::起動時シーンの束ID;
 use crate::error::起動Error;
 
-use 旧世界の解除::try_差し替え前の実破棄を処理する;
 use 描画なしの転送::try_描画せず転送を完了する;
+use 旧世界の解除::try_差し替え前の実破棄を処理する;
 
 /// チャンク座標の永続化番号が持つXとZの符号ビット。排他的論理和を取ると座標空間の原点が識別空間の中央へ移る。
 pub(super) const 座標番号の符号ビット: u64 = 0x8000_0000_8000_0000;

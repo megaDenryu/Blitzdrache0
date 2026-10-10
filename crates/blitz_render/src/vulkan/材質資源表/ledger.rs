@@ -12,8 +12,8 @@ mod retirement;
 
 use crate::error::材質資源表Error;
 
-use super::フレーム保持状況::フレーム保持状況;
 use super::generation::資源表世代;
+use super::フレーム保持状況::フレーム保持状況;
 use super::資源表世代id::資源表世代ID;
 
 pub(crate) struct 資源表世代台帳<画像, 付属> {

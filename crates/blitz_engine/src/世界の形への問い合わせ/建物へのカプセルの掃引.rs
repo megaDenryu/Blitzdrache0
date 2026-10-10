@@ -3,15 +3,15 @@
 //!
 //! 候補の順は選別が固定している。動けた割合が並んだときは先に挙がった候補を残すため、答えは入力だけで決まる。
 
-use blitz_collision::任意姿勢の直方体への詳細判定::{カプセルが直方体に最初に触れる点, 直方体のカプセルの掃引の問い合わせ};
 use blitz_collision::shape::形を掃引するカプセル;
+use blitz_collision::任意姿勢の直方体への詳細判定::{カプセルが直方体に最初に触れる点, 直方体のカプセルの掃引の問い合わせ};
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
-use super::カプセルと建物の接触def::カプセルと建物の接触;
-use super::建物の子形状の所在def::建物の子形状の所在;
 use super::error::世界の形への問い合わせError;
-use super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向, try_calc局所座標の変位};
 use super::query::世界の形への問い合わせ;
+use super::カプセルと建物の接触def::カプセルと建物の接触;
+use super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向, try_calc局所座標の変位};
+use super::建物の子形状の所在def::建物の子形状の所在;
 use crate::静的物理形状::index::静的な子形状の候補;
 
 impl<'世界> 世界の形への問い合わせ<'世界> {

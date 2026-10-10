@@ -9,8 +9,8 @@
 
 use super::accumulator::実時間の蓄積器;
 use super::描画補間の割合def::描画補間の割合;
-use super::進める刻み数def::進める刻み数;
 use super::時間進行の構成値def::時間進行の構成値;
+use super::進める刻み数def::進める刻み数;
 use crate::cli::起動モード;
 
 pub(super) enum 固定刻みの進め方 {

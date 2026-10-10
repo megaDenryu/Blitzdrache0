@@ -22,17 +22,17 @@ mod 編集中のチャンクの道路def;
 mod 道路ごとの帯def;
 #[path = "道路の編集/道路のクリックdef.rs"]
 mod 道路のクリックdef;
+#[path = "道路の編集/道路のパネルdef.rs"]
+mod 道路のパネルdef;
+#[cfg(test)]
+#[path = "道路の編集/道路のパネルtests.rs"]
+mod 道路のパネルtests;
 #[path = "道路の編集/道路のパネルが求める操作def.rs"]
 mod 道路のパネルが求める操作def;
 #[path = "道路の編集/道路のパネルの変更def.rs"]
 mod 道路のパネルの変更def;
-#[path = "道路の編集/道路のパネルdef.rs"]
-mod 道路のパネルdef;
 #[path = "道路の編集/道路のパネルの表示内容def.rs"]
 mod 道路のパネルの表示内容def;
-#[cfg(test)]
-#[path = "道路の編集/道路のパネルtests.rs"]
-mod 道路のパネルtests;
 #[path = "道路の編集/道路のパネルの部品.rs"]
 mod 道路のパネルの部品;
 #[path = "道路の編集/道路の帯の三角形def.rs"]
@@ -61,9 +61,9 @@ pub(crate) use 映している道路def::{映している道路, 目印の描画
 pub use 編集中のチャンクの道路def::編集中のチャンクの道路;
 pub use 道路ごとの帯def::道路ごとの帯;
 pub use 道路のクリックdef::クリックの回数;
+pub use 道路のパネルdef::道路のパネル;
 pub use 道路のパネルが求める操作def::道路のパネルが求める操作;
 pub use 道路のパネルの変更def::道路のパネルの変更;
-pub use 道路のパネルdef::道路のパネル;
 pub use 道路のパネルの表示内容def::道路のパネルの表示内容;
 pub use 道路の帯の三角形def::道路の帯の三角形;
 pub use 道路の編集def::道路の編集;

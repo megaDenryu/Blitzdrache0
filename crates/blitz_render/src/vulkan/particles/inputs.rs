@@ -3,8 +3,8 @@
 
 use super::粒子リソース;
 use crate::vulkan::frame::粒子描画入力;
-use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 
 impl 粒子リソース {
     pub(crate) fn to描画入力(&self, フレーム添字: フレームスロット添字, 相対の基準原点: カメラ相対の基準原点) -> 粒子描画入力 {

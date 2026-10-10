@@ -6,8 +6,8 @@
 //! (参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「材質レコードとテクスチャ台帳」)。
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::texture::縮小段の有無;
+use crate::テクスチャ素材def::テクスチャ素材;
 
 use super::generation_record::世代内材質レコード;
 use super::supplier::常駐テクスチャ供給元;

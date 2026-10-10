@@ -11,10 +11,6 @@
 
 #[path = "部品で組んだ並び/error.rs"]
 mod error;
-#[path = "部品で組んだ並び/部品で組んだ並びの展開係def.rs"]
-mod 部品で組んだ並びの展開係def;
-#[path = "部品で組んだ並び/部品で組んだ並びの件数def.rs"]
-mod 部品で組んだ並びの件数def;
 #[path = "部品で組んだ並び/scene.rs"]
 mod scene;
 #[path = "部品で組んだ並び/site.rs"]
@@ -23,17 +19,21 @@ mod site;
 mod specification;
 #[path = "部品で組んだ並び/tally.rs"]
 mod tally;
+#[path = "部品で組んだ並び/部品で組んだ並びの件数def.rs"]
+mod 部品で組んだ並びの件数def;
+#[path = "部品で組んだ並び/部品で組んだ並びの展開係def.rs"]
+mod 部品で組んだ並びの展開係def;
 
 use blitz_engine::{アセットID, チャンク座標};
 
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 
 pub use error::部品で組んだ並びのコンパイルError;
-pub use 部品で組んだ並びの件数def::部品で組んだ並びの件数;
 pub use specification::部品で組んだ並びの指定;
+pub use 部品で組んだ並びの件数def::部品で組んだ並びの件数;
 
 impl ソースアセットのコンパイル係<'_> {
     pub fn try_部品で組んだ並びのチャンクをコンパイルする(

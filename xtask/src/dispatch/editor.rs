@@ -3,12 +3,12 @@
 
 use std::process::ExitCode;
 
-use crate::建物を焼く;
-use crate::契約の書き出し;
 use crate::editor::{self, 建物外形カタログ};
 use crate::インストーラーの組み立て::インストーラーの組み立ての材料;
 use crate::エディターの地形の焼き直しの計測;
 use crate::エディターの画面の確かめ;
+use crate::契約の書き出し;
+use crate::建物を焼く;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {

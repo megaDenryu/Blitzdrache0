@@ -5,11 +5,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テクスチャ素材def::テクスチャ用途;
-use crate::vulkan::材質資源表::検査専用供給元::検査専用供給元;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
 use crate::vulkan::材質資源表::ledger::資源表世代台帳;
+use crate::vulkan::材質資源表::検査専用供給元::検査専用供給元;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::テクスチャ素材def::テクスチャ用途;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::{余裕のあるレイアウト容量, 検査用素材, 正準の既定テクスチャと1枚だけの容量, 画像を選んだ材質};

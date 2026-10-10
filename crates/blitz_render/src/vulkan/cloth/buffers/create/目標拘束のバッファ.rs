@@ -4,10 +4,10 @@
 
 use ash::vk;
 
-use crate::布素材def::布素材;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{専用メモリ付きバッファ, 巻き戻せる確保の台帳};
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::布素材def::布素材;
 
 const 目標拘束1件のダミーのバイト数: usize = 8;
 const 目標位置1件のダミーのバイト数: usize = 16;

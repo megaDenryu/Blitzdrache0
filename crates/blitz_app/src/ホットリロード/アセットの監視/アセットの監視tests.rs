@@ -9,8 +9,8 @@
 #[path = "アセットの監視tests/test準備.rs"]
 mod test準備;
 
-use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use blitz_engine::アセットID;
+use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 
 use self::test準備::{置き場を分ける試験, 試験の世界Kind, 試験の置き場を用意する, 試験用のアセットを書き出す, 起動時シーンの安定IDの文字列};
 use super::アセット監視状態を構築する;

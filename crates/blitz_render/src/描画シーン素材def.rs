@@ -23,10 +23,10 @@ pub use 重みの画像を書き換える描画対象の宣言def::重みの画�
 pub use 頂点の原点からの距離の上限def::頂点の原点からの距離の上限;
 pub use 頂点を書き換える描画対象の宣言def::頂点を書き換える描画対象の宣言;
 
-use crate::布素材def::布素材;
 use crate::error::{レンダラーError, 生成要求不一致Error};
-use crate::描画対象素材def::描画対象素材;
 use crate::スキンメッシュ素材def::スキンメッシュ素材;
+use crate::布素材def::布素材;
+use crate::描画対象素材def::描画対象素材;
 
 /// 空シーンをVulkan生成境界へ渡せないようにする入力。
 pub struct 描画シーン素材 {

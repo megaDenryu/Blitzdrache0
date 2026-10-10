@@ -9,11 +9,11 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::書き出しの形式def::書き出しの形式;
 use super::super::error::{検収Error, 読み戻しError};
 use super::super::圧縮前のhdr画像def::圧縮前のHDR画像;
-use super::super::読み戻し画像def::読み戻し画像;
+use super::super::書き出しの形式def::書き出しの形式;
 use super::super::検収の実行名def::検収の実行名;
+use super::super::読み戻し画像def::読み戻し画像;
 use super::描画検収の実行環境;
 
 impl 描画検収の実行環境 {

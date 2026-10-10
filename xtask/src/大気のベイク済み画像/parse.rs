@@ -6,17 +6,17 @@
 //! 見出しごとに行を集めるのは、出す側が種類ごとにまとめて並べるためである。見出しの並びを出す側の順に揃えてあり、
 //! 読んだ一覧の並びは全文を上から走査したときと同じになる。
 
-#[path = "parse/空中透視の行.rs"]
-mod 空中透視の行;
 #[path = "parse/field.rs"]
 mod field;
 #[path = "parse/row.rs"]
 mod row;
+#[path = "parse/空中透視の行.rs"]
+mod 空中透視の行;
 
 use super::heading;
 
-pub use 空中透視の行::{ボリューム統計行, 透過率行};
 pub use row::{代表行, 再現性行, 検証行, 統計行};
+pub use 空中透視の行::{ボリューム統計行, 透過率行};
 
 use crate::acceptance::{検収Error, 終了時報告};
 

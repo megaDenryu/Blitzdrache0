@@ -12,7 +12,7 @@ use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, �
 use blitz_file::絶対ディレクトリパス;
 
 use super::場所巡りの世界の定義def::場所巡りの世界の定義;
-use super::{目印の柱の幾何, 目印の柱のgltf文書};
+use super::{目印の柱のgltf文書, 目印の柱の幾何};
 use crate::チャンク目録ソース::目録ソースを作る;
 
 pub(crate) struct 場所巡りの世界のソース書き出し {

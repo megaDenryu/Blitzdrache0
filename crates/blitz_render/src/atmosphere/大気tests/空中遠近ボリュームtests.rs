@@ -6,12 +6,12 @@
 //! 一辺の4乗に比例し、既定値ではデバッグビルドの検査時間に見合わないからである。写像も積分も一辺に依らないため、
 //! 8で成り立つ性質は32でも成り立つ。
 
+#[path = "空中遠近ボリュームtests/値域tests.rs"]
+mod 値域tests;
 #[path = "空中遠近ボリュームtests/単調性tests.rs"]
 mod 単調性tests;
 #[path = "空中遠近ボリュームtests/走査の並びtests.rs"]
 mod 走査の並びtests;
-#[path = "空中遠近ボリュームtests/値域tests.rs"]
-mod 値域tests;
 
 use blitz_math::メートル;
 

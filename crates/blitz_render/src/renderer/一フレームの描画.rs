@@ -21,10 +21,10 @@ use std::ops::ControlFlow;
 
 use super::フレーム進行def::フレーム結末;
 use super::レンダラー;
-use crate::描画結果def::{描画結果, 見送り理由};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
-use crate::フレーム描画入力def::フレーム描画入力;
 use crate::vulkan::readback::読み戻し対象;
+use crate::フレーム描画入力def::フレーム描画入力;
+use crate::描画結果def::{描画結果, 見送り理由};
 use prepare::描画を続けるかの判定;
 
 impl レンダラー {

@@ -14,9 +14,9 @@
 use std::path::Path;
 
 use super::super::error::規約検査Error;
-use super::super::原文の字句解析::{字句の区分, 字句の断片, 字句へ分ける};
 use super::super::violation::違反;
 use super::super::ソースごとの判定::原文から違反を見つける判定;
+use super::super::原文の字句解析::{字句の区分, 字句の断片, 字句へ分ける};
 use super::コードの語の判定;
 use crate::リポジトリのパス::{リポジトリの中のパス, 出力の木の名前};
 

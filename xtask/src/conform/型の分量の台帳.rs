@@ -12,24 +12,24 @@
 
 #[path = "型の分量の台帳/amount.rs"]
 mod amount;
-#[path = "型の分量の台帳/宣言の食い違い.rs"]
-mod 宣言の食い違い;
-#[cfg(test)]
-#[path = "型の分量の台帳/重複した定義tests.rs"]
-mod 重複した定義tests;
 #[path = "型の分量の台帳/ledger.rs"]
 mod ledger;
-#[cfg(test)]
-#[path = "型の分量の台帳/台帳tests.rs"]
-mod 台帳tests;
 #[path = "型の分量の台帳/limit.rs"]
 mod limit;
 #[cfg(test)]
+#[path = "型の分量の台帳/台帳tests.rs"]
+mod 台帳tests;
+#[cfg(test)]
 #[path = "型の分量の台帳/型の分量の台帳tests.rs"]
 mod 型の分量の台帳tests;
+#[path = "型の分量の台帳/宣言の食い違い.rs"]
+mod 宣言の食い違い;
 #[cfg(test)]
 #[path = "型の分量の台帳/生成物を外すtests.rs"]
 mod 生成物を外すtests;
+#[cfg(test)]
+#[path = "型の分量の台帳/重複した定義tests.rs"]
+mod 重複した定義tests;
 
 use std::path::PathBuf;
 

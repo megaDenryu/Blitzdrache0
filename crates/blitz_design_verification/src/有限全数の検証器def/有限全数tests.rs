@@ -7,13 +7,13 @@
 //! 純粋な計算だけであり外部とのやり取りを持たないため、`tests/` へ実行ファイルを増やさず `src` の中に置く
 //! (CLAUDE.md「ファイル・関数の分割」のクレートの `tests/` の直下についての条)。
 
-#[path = "有限全数tests/非対称tests.rs"]
-mod 非対称tests;
-#[path = "有限全数tests/探索tests.rs"]
-mod 探索tests;
 #[path = "有限全数tests/test準備.rs"]
 mod test準備;
 #[path = "有限全数tests/代表ケースtests.rs"]
 mod 代表ケースtests;
+#[path = "有限全数tests/探索tests.rs"]
+mod 探索tests;
 #[path = "有限全数tests/状態遷移の同一性.rs"]
 mod 状態遷移の同一性;
+#[path = "有限全数tests/非対称tests.rs"]
+mod 非対称tests;

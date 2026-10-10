@@ -4,9 +4,9 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::実表示時刻計測::実表示計測状況;
-use crate::vulkan::実表示計測;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::実表示計測;
+use crate::実表示時刻計測::実表示計測状況;
 
 pub(in crate::vulkan) fn try_生成する(
     instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, キューファミリ添字: u32, 大点描画対応: bool, 実表示計測状況: 実表示計測状況

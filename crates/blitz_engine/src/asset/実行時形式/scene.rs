@@ -4,19 +4,6 @@
 
 #[path = "scene/bytes.rs"]
 pub(crate) mod bytes;
-#[path = "scene/メッシュ要素のバイト長.rs"]
-pub(crate) mod メッシュ要素のバイト長;
-#[path = "scene/複数材質の本体.rs"]
-mod 複数材質の本体;
-#[path = "scene/要素の読み取り.rs"]
-pub(super) mod 要素の読み取り;
-#[path = "scene/描画形状のタグ.rs"]
-mod 描画形状のタグ;
-#[cfg(test)]
-#[path = "scene/地表の層の重ね合わせtest準備.rs"]
-mod 地表の層の重ね合わせtest準備;
-#[path = "scene/テクスチャ格納形式のタグ.rs"]
-mod テクスチャ格納形式のタグ;
 #[path = "scene/v1.rs"]
 mod v1;
 #[path = "scene/v2.rs"]
@@ -31,8 +18,21 @@ mod v5;
 mod v6;
 #[path = "scene/v7.rs"]
 mod v7;
+#[path = "scene/テクスチャ格納形式のタグ.rs"]
+mod テクスチャ格納形式のタグ;
+#[path = "scene/メッシュ要素のバイト長.rs"]
+pub(crate) mod メッシュ要素のバイト長;
+#[cfg(test)]
+#[path = "scene/地表の層の重ね合わせtest準備.rs"]
+mod 地表の層の重ね合わせtest準備;
+#[path = "scene/描画形状のタグ.rs"]
+mod 描画形状のタグ;
+#[path = "scene/複数材質の本体.rs"]
+mod 複数材質の本体;
 #[path = "scene/要素の書き込み.rs"]
 pub(super) mod 要素の書き込み;
+#[path = "scene/要素の読み取り.rs"]
+pub(super) mod 要素の読み取り;
 
 use super::{try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::asset::シーンデータdef::シーンデータ;

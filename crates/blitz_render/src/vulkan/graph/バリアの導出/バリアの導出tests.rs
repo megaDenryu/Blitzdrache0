@@ -11,9 +11,9 @@ use std::collections::HashMap;
 
 use super::{バリアを導出する, 配置切り替え位置};
 use crate::vulkan::graph::handle::画像ハンドル;
-use crate::vulkan::graph::初期状態::{前フレーム深度書き込み直後状態, 取得直後の色画像状態};
-use crate::vulkan::graph::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::usage::画像用途;
+use crate::vulkan::graph::パスリソース使用::パスリソース使用;
+use crate::vulkan::graph::初期状態::{前フレーム深度書き込み直後状態, 取得直後の色画像状態};
 
 fn 空のパス(名前: &'static str) -> パスリソース使用<'static> {
     パスリソース使用 {

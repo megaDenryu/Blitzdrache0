@@ -6,17 +6,17 @@
 use blitz_math::{変換, 大域ワールド位置};
 
 use crate::draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象};
-use crate::詳細段のメッシュ::{メッシュ素材, 詳細段メッシュ列};
 use crate::material::{マテリアル素材, 地表の層の重ね合わせ素材};
-use crate::描画対象素材def::{個体変換列, 描画対象素材, 材質スロット素材, 材質スロット素材一覧};
-use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
-use crate::テクスチャ素材def::{テクスチャ用途, テクスチャ素材};
 use crate::vertex::頂点;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::texture::縮小段の有無;
 use crate::vulkan::材質資源表::registration::材質登録簿;
 use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
-use crate::vulkan::texture::縮小段の有無;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::テクスチャ素材def::{テクスチャ用途, テクスチャ素材};
+use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
+use crate::描画対象素材def::{個体変換列, 描画対象素材, 材質スロット素材, 材質スロット素材一覧};
+use crate::詳細段のメッシュ::{メッシュ素材, 詳細段メッシュ列};
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::余裕のあるレイアウト容量;

@@ -8,8 +8,8 @@
 use super::共有の単一の列;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::可視id列バッファ::{可視ID列バッファ, 可視ID列参照};
 
 /// `束の単一個体列`は個体が1体だけの対象であり、束が共有する値0だけの列を読む。可視ID列は全個体の並べ替えであり、

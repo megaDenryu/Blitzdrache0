@@ -9,9 +9,9 @@
 use blitz_math::{ビュー, メートル, 位置};
 
 use super::cell_frustum::クラスタ格子のセルの錐台;
-use super::影響半径def::影響半径;
 use super::interval::区間;
 use super::局所光の影響範囲の球def::局所光の影響範囲の球;
+use super::影響半径def::影響半径;
 
 fn 錐台を作る(近: f32, 遠: f32, 横下: f32, 横上: f32, 縦下: f32, 縦上: f32) -> クラスタ格子のセルの錐台 {
     クラスタ格子のセルの錐台::new(区間::new(メートル::new(近), メートル::new(遠)), 区間::new(横下, 横上), 区間::new(縦下, 縦上))

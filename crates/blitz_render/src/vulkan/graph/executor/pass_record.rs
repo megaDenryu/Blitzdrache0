@@ -1,10 +1,10 @@
 //! 1パスぶんのGPU命令発行: レンダリング開始/終了の挟み込みと、パス種別ごとにGPU命令をコマンドバッファへ積むコールバックの呼び出し。
 
-use super::super::バッファの登録簿::バッファレジストリ;
 use super::super::context::GPU命令の積み先と宣言済み資源の取り出し口;
 use super::super::pass::{パス宣言, パス種別};
-use super::super::パスリソース使用::パスリソース使用;
 use super::super::registry::画像レジストリ;
+use super::super::バッファの登録簿::バッファレジストリ;
+use super::super::パスリソース使用::パスリソース使用;
 use super::super::動的レンダリング;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 

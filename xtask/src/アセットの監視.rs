@@ -6,8 +6,8 @@ use blitz_file::絶対ディレクトリパス;
 
 use std::process::ExitCode;
 
-use crate::アセット生成器::{アセット生成器の起動, 生成の指定, 生成器の起動Error};
 use crate::verify::検証の出力ルート;
+use crate::アセット生成器::{アセット生成器の起動, 生成の指定, 生成器の起動Error};
 
 pub fn アセットを監視して再生成する(引数一覧: &[String]) -> ExitCode {
     let (ソース, 出力) = match 引数一覧 {

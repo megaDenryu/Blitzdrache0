@@ -9,26 +9,26 @@
 
 #[path = "遠方環境/bake.rs"]
 mod bake;
-#[path = "遠方環境/キーの判定の行.rs"]
-mod キーの判定の行;
-#[path = "遠方環境/報告error.rs"]
-mod 報告error;
-#[path = "遠方環境/代表テクセルの行.rs"]
-mod 代表テクセルの行;
 #[path = "遠方環境/scale.rs"]
 mod scale;
-#[path = "遠方環境/面境界の行.rs"]
-mod 面境界の行;
 #[path = "遠方環境/statistics.rs"]
 mod statistics;
+#[path = "遠方環境/キーの判定の行.rs"]
+mod キーの判定の行;
+#[path = "遠方環境/代表テクセルの行.rs"]
+mod 代表テクセルの行;
+#[path = "遠方環境/報告error.rs"]
+mod 報告error;
+#[path = "遠方環境/面境界の行.rs"]
+mod 面境界の行;
 
 use blitz_engine::sky::atmosphere::大気媒体の物理定数;
 use blitz_engine::sky::空の描画設定;
 use blitz_render::atmosphere::{
     スカイビュー表, スカイビュー観測条件, 多重散乱表, 大気のベイク済み画像の解像度, 天空放射輝度の尺度, 天空放射輝度供給, 天頂余弦, 透過率表, 遠方環境の解像度
 };
-use 報告error::遠方環境の報告Error;
 use std::process::ExitCode;
+use 報告error::遠方環境の報告Error;
 
 /// 検査に使う太陽の天頂余弦。60度の高度に相当し、全面に散乱の寄与がある条件である。
 /// 端の条件(天頂・地平線・地平線下)は6面それぞれの代表テクセルの取り方が覆う。

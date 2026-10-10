@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use blitz_engine::{アセットID, チャンク座標, 描画対象ID, 描画対象データ, 描画形状};
 use blitz_math::{ローカル, ワールド, 変換};
 
-use super::{document, 材質スロット, mesh};
+use super::{document, mesh, 材質スロット};
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 

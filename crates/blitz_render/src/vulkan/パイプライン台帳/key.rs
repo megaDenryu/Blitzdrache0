@@ -13,10 +13,10 @@
 //! 深度を書くことになり、色パスの深度比較を等値にできる根拠が黙って崩れる
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIa-1の実装」)。
 
-use super::照明束縛レイアウトdef::照明束縛レイアウト;
 use super::描画先の一意化def::描画先の一意化;
-use crate::vulkan::材質変種::材質変種キー;
+use super::照明束縛レイアウトdef::照明束縛レイアウト;
 use crate::vulkan::pipeline::色パスの深度状態;
+use crate::vulkan::材質変種::材質変種キー;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub(crate) enum パイプラインキー {

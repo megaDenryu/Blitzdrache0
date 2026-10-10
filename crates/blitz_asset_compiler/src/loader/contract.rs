@@ -25,58 +25,61 @@ mod archetype_node_scan;
 mod archetype_primitive_scan;
 #[path = "contract/archetype_scan.rs"]
 mod archetype_scan;
-#[path = "contract/ベースカラーの走査.rs"]
-mod ベースカラーの走査;
-#[path = "contract/文書の走査.rs"]
-mod 文書の走査;
 #[path = "contract/finding.rs"]
 mod finding;
-#[path = "contract/幾何の走査.rs"]
-mod 幾何の走査;
-#[path = "contract/検査する契約def.rs"]
-mod 検査する契約def;
 #[path = "contract/inspection.rs"]
 mod inspection;
-#[path = "contract/接合点の配置の走査.rs"]
-mod 接合点の配置の走査;
-#[path = "contract/接合点の宣言の走査.rs"]
-mod 接合点の宣言の走査;
-#[path = "contract/材質の宣言の走査.rs"]
-mod 材質の宣言の走査;
-#[path = "contract/読まれない材質の宣言の走査.rs"]
-mod 読まれない材質の宣言の走査;
-#[path = "contract/材質の走査.rs"]
-mod 材質の走査;
-#[path = "contract/メッシュデータの確認.rs"]
-mod メッシュデータの確認;
-#[path = "contract/ノードの走査.rs"]
-mod ノードの走査;
+#[path = "contract/result.rs"]
+mod result;
+#[path = "contract/target.rs"]
+mod target;
+#[path = "contract/スキンの走査.rs"]
+mod スキンの走査;
+#[path = "contract/テクスチャの走査.rs"]
+mod テクスチャの走査;
 #[path = "contract/ノードの親子関係の索引def.rs"]
 mod ノードの親子関係の索引def;
-#[path = "contract/部品の走査.rs"]
-mod 部品の走査;
+#[path = "contract/ノードの走査.rs"]
+mod ノードの走査;
 #[path = "contract/プリミティブの保存.rs"]
 mod プリミティブの保存;
 #[path = "contract/プリミティブの走査.rs"]
 mod プリミティブの走査;
-#[path = "contract/result.rs"]
-mod result;
-#[path = "contract/検査結果の報告文.rs"]
-mod 検査結果の報告文;
-#[path = "contract/スキンの走査.rs"]
-mod スキンの走査;
+#[path = "contract/ベースカラーの走査.rs"]
+mod ベースカラーの走査;
+#[path = "contract/メッシュデータの確認.rs"]
+mod メッシュデータの確認;
+#[path = "contract/幾何の走査.rs"]
+mod 幾何の走査;
+#[path = "contract/接合点の宣言の走査.rs"]
+mod 接合点の宣言の走査;
+#[path = "contract/接合点の配置の走査.rs"]
+mod 接合点の配置の走査;
+#[path = "contract/文書の走査.rs"]
+mod 文書の走査;
+#[path = "contract/材質の宣言の走査.rs"]
+mod 材質の宣言の走査;
+#[path = "contract/材質の走査.rs"]
+mod 材質の走査;
 #[path = "contract/材質スロットの参照def.rs"]
 mod 材質スロットの参照def;
-#[path = "contract/target.rs"]
-mod target;
+#[path = "contract/検査する契約def.rs"]
+mod 検査する契約def;
 #[path = "contract/検査の対象のファイル.rs"]
 mod 検査の対象のファイル;
-#[path = "contract/テクスチャの走査.rs"]
-mod テクスチャの走査;
+#[path = "contract/検査結果の報告文.rs"]
+mod 検査結果の報告文;
+#[path = "contract/読まれない材質の宣言の走査.rs"]
+mod 読まれない材質の宣言の走査;
+#[path = "contract/部品の走査.rs"]
+mod 部品の走査;
 
 #[cfg(test)]
 #[path = "contract/archetype_fixture.rs"]
 mod archetype_fixture;
+#[cfg(test)]
+#[path = "contract/バイナリ文書test準備.rs"]
+mod バイナリ文書test準備;
 #[cfg(test)]
 #[path = "contract/契約tests.rs"]
 mod 契約tests;
@@ -84,13 +87,10 @@ mod 契約tests;
 #[path = "contract/文書test準備.rs"]
 mod 文書test準備;
 #[cfg(test)]
-#[path = "contract/バイナリ文書test準備.rs"]
-mod バイナリ文書test準備;
-#[cfg(test)]
 #[path = "contract/部品の詳細段test準備.rs"]
 mod 部品の詳細段test準備;
 
 pub use finding::{契約指摘, 重大度};
-pub use 検査する契約def::検査する契約;
 pub use result::{契約検査概要, 契約検査結果};
+pub use 検査する契約def::検査する契約;
 pub use 検査の対象のファイル::入力契約を検査するglTFのファイル;

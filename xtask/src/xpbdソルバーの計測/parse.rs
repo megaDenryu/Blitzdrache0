@@ -13,8 +13,8 @@ use super::schedule::{周回の位置, 実行条件};
 use crate::acceptance::{判定の名前, 報告の区画, 報告の行, 検収Error, 終了時報告};
 use crate::depth_prepass_cost::parse::フレームの標本;
 use crate::depth_prepass_cost::record::区間の分布;
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 表の見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間");
 const 中央値の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("p50");

@@ -10,8 +10,8 @@
 //! 同じものがある。両側にあることは`cargo xtask conform`の文言の契約の検査が守る。
 
 use crate::acceptance::{判定の名前, 検収Error, 検収の実行名, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 遠景の沈みの統計を持つ行を見分ける語。
 const 遠景の沈みの語: &str = "遠景沈み";

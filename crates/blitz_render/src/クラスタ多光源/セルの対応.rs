@@ -10,11 +10,11 @@
 use blitz_math::メートル;
 
 use super::cell_frustum::クラスタ格子のセルの錐台;
-use super::クラスタ格子のセル添字def::クラスタ格子のセル添字;
-use super::クラスタ写像def::クラスタ写像;
-use super::奥行きの薄切り;
-use super::クラスタ多光源入力error::クラスタ多光源入力Error;
 use super::interval::区間;
+use super::クラスタ写像def::クラスタ写像;
+use super::クラスタ多光源入力error::クラスタ多光源入力Error;
+use super::クラスタ格子のセル添字def::クラスタ格子のセル添字;
+use super::奥行きの薄切り;
 use super::画面のタイル;
 
 impl クラスタ写像 {

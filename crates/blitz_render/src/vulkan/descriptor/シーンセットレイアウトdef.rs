@@ -17,9 +17,9 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
-use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
 use crate::vulkan::texture::材質テクスチャ表のサンプラー::材質テクスチャ表のサンプラー;
+use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
+use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
 
 pub(crate) struct シーンセットレイアウト {
     材質サンプラー: 材質テクスチャ表のサンプラー,

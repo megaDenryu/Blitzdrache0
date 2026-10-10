@@ -4,18 +4,18 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`「カタログ内容の版2」
 
 #[cfg(test)]
-#[path = "v2/変換tests.rs"]
-mod 変換tests;
-#[cfg(test)]
 #[path = "v2/write.rs"]
 mod write;
+#[cfg(test)]
+#[path = "v2/変換tests.rs"]
+mod 変換tests;
 
 use std::collections::HashSet;
 
 use super::super::scene::bytes::読取位置;
 use super::super::アセットの実行時形式の読み書きError;
 use super::bytes;
-use crate::asset::{アセットメタデータdef::アセットメタデータ, catalog::ファイルに書くカタログ, 高さ場の標本数};
+use crate::asset::{catalog::ファイルに書くカタログ, アセットメタデータdef::アセットメタデータ, 高さ場の標本数};
 
 /// 版2の容量メタデータ。テクスチャの欄が展開済みで数えた値である点だけが最新版と違う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

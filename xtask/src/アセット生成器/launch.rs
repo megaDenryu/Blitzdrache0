@@ -8,10 +8,10 @@
 //!
 //! 走らせて終わらせる局面は`terminate`が、閉じ忘れの検出は`drop_guard`が持つ。
 
-#[path = "launch/閉じ忘れの検出.rs"]
-mod 閉じ忘れの検出;
 #[path = "launch/terminate.rs"]
 mod terminate;
+#[path = "launch/閉じ忘れの検出.rs"]
+mod 閉じ忘れの検出;
 
 use std::process::Command;
 

@@ -4,27 +4,27 @@
 
 #[path = "描画入力/anchor.rs"]
 mod anchor;
+#[path = "描画入力/error.rs"]
+mod error;
+#[path = "描画入力/layout.rs"]
+mod layout;
+#[path = "描画入力/tray.rs"]
+mod tray;
+#[path = "描画入力/個体変換列.rs"]
+mod 個体変換列;
+#[path = "描画入力/可視判定の材料.rs"]
+mod 可視判定の材料;
 #[cfg(test)]
 #[path = "描画入力/基準点tests.rs"]
 mod 基準点tests;
-#[path = "描画入力/error.rs"]
-mod error;
-#[path = "描画入力/個体変換列.rs"]
-mod 個体変換列;
-#[path = "描画入力/layout.rs"]
-mod layout;
-#[cfg(test)]
-#[path = "描画入力/格子配置tests.rs"]
-mod 格子配置tests;
-#[path = "描画入力/材質スロット.rs"]
-mod 材質スロット;
-#[path = "描画入力/tray.rs"]
-mod tray;
 #[cfg(test)]
 #[path = "描画入力/描画入力tests.rs"]
 mod 描画入力tests;
-#[path = "描画入力/可視判定の材料.rs"]
-mod 可視判定の材料;
+#[path = "描画入力/材質スロット.rs"]
+mod 材質スロット;
+#[cfg(test)]
+#[path = "描画入力/格子配置tests.rs"]
+mod 格子配置tests;
 
 use blitz_engine::プリミティブ描画項目::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};
@@ -32,8 +32,8 @@ use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン�
 
 pub use error::描画入力の変換Error;
 
-use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
 use super::convert;
+use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
 use super::描画対象の並べ方def::描画対象の並べ方;
 use super::描画対象数def::描画対象数;
 use super::群可視材料の登録def::群可視材料の登録;

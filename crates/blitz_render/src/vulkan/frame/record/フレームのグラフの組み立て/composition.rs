@@ -1,16 +1,16 @@
 //! engineが宣言したフレームの処理位置の列を順に展開する。
 
-use super::{基本画像, 後処理のパス列, 後処理の構成, 読み戻しの工程, stages};
-use crate::クリアカラーdef::クリアカラー;
+use super::{stages, 基本画像, 後処理のパス列, 後処理の構成, 読み戻しの工程};
 use crate::extent::{シーンを描く矩形, 提示の寸法};
-use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
 use crate::vulkan::frame::record::{ui描画パス, 重ね描きのパス};
 use crate::vulkan::frame::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
 use crate::vulkan::graph;
+use crate::クリアカラーdef::クリアカラー;
+use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
 
 /// フレームの処理位置の列の展開の結果。計器へ渡す数を返す。
 pub(super) struct 積み上げの実績 {
-    pub(super) 大気のベイク済み画像生成パス数: u32,                                // このフレームで積んだ生成パスの本数
+    pub(super) 大気のベイク済み画像生成パス数: u32,                     // このフレームで積んだ生成パスの本数
     pub(super) 間接照明生成パス数: crate::遠方環境::間接照明生成パス数, // 生成パスの本数の内訳
 }
 

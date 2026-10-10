@@ -7,18 +7,18 @@
 //! 検査は両方向で止める。台帳の場所以外に現れたら許さず、台帳の場所から消えたら陳腐化として報告する。
 //! 参照: `_doc/計画/構造是正計画.md`「工事の一覧(依存順)」。
 
-#[path = "allowance/ビルドの出力.rs"]
-mod ビルドの出力;
 #[path = "allowance/table.rs"]
 mod table;
+#[path = "allowance/ビルドの出力.rs"]
+mod ビルドの出力;
 #[path = "allowance/別々のモジュールのファイル.rs"]
 mod 別々のモジュールのファイル;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use ビルドの出力::焼いてそのまま取り込む対か;
 use table::{台帳のファイル, 寄せられない文字列, 領域一覧};
+use ビルドの出力::焼いてそのまま取り込む対か;
 use 別々のモジュールのファイル::別々のモジュールのファイルを指す宣言だけか;
 
 use super::出現箇所;

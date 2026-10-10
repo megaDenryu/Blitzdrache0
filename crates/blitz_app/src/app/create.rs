@@ -8,8 +8,8 @@ mod 時間進行の構成値の組み立て;
 use super::{streaming, アプリ};
 use crate::cli::起動設定;
 use crate::error::起動Error;
-use crate::ホットリロード::ホットリローダー;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
+use crate::ホットリロード::ホットリローダー;
 use blitz_render::クリアカラー;
 
 impl アプリ {

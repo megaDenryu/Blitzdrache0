@@ -3,16 +3,16 @@
 //! 判定範囲の組み立ては`judgment_range`、距離の刻みと幅は`settings`、束の出入りは`registry`、1フレームの走査は`frame_select`にある。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」「個体別LOD」、`_doc/設計/空と時間帯と遠距離シャドウ.md`「可視ID列の距離区分別の区間(4区分並べの後継)」
 
-#[path = "visibility/フレームごとの選択.rs"]
-mod フレームごとの選択;
-#[path = "visibility/判定範囲の組def.rs"]
-mod 判定範囲の組def;
 #[path = "visibility/registry.rs"]
 mod registry;
 #[path = "visibility/settings.rs"]
 mod settings;
 #[path = "visibility/tray.rs"]
 mod tray;
+#[path = "visibility/フレームごとの選択.rs"]
+mod フレームごとの選択;
+#[path = "visibility/判定範囲の組def.rs"]
+mod 判定範囲の組def;
 
 use blitz_engine::個体詳細段選択設定;
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};

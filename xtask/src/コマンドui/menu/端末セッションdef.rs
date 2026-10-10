@@ -16,8 +16,8 @@ use crossterm::terminal::{BeginSynchronizedUpdate, Clear, ClearType, EndSynchron
 
 use crate::コマンドui::コマンドカタログ::コマンド項目;
 
-use super::メニュー表示状態def::メニュー表示状態;
 use super::error::メニューの端末制御Error;
+use super::メニュー表示状態def::メニュー表示状態;
 
 /// 端末の行数が取れなかったときに使う可視行数。極端に小さい端末でも一覧が全く出ない事態を避ける。
 const 既定の可視行数: usize = 15;

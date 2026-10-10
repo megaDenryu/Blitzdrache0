@@ -2,10 +2,10 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use super::材質の要素::{try_係数を読む, 金属粗さPBRの種別番号};
 use super::texture::try_版4までのテクスチャを読む as テクスチャを読む;
-use crate::asset::マテリアルデータdef::マテリアルデータ;
+use super::材質の要素::{try_係数を読む, 金属粗さPBRの種別番号};
 use crate::asset::pbr_material_data::金属粗さPBRデータ;
+use crate::asset::マテリアルデータdef::マテリアルデータ;
 
 pub(in crate::asset::実行時形式::scene) fn try_読む(入力: &mut 読取位置<'_>) -> Result<マテリアルデータ, アセットの実行時形式の読み書きError> {
     let 種別 = 入力.try_u32()?;

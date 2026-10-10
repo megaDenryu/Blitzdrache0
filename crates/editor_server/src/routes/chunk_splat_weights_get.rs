@@ -7,7 +7,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
-use crate::{resource::チャンク座標, サーバー状態def::サーバー状態, storage::プロジェクト保管庫};
+use crate::{resource::チャンク座標, storage::プロジェクト保管庫, サーバー状態def::サーバー状態};
 
 pub async fn チャンク材質重みを返す(State(状態): State<サーバー状態>, Path((x, z)): Path<(i32, i32)>) -> Response {
     match 状態.保管庫().try_チャンクの材質重みを読む(チャンク座標::new(x, z)) {

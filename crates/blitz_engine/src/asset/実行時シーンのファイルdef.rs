@@ -5,10 +5,10 @@
 
 use super::catalog::カタログ;
 use super::id::アセットID;
-use super::実行時形式のファイルdef::実行時形式のファイル;
-use super::実行時形式::try_実行時形式からシーンを読む;
-use super::実行時シーンの読み込みerrordef::実行時シーンの読み込みError;
 use super::シーンデータdef::シーンデータ;
+use super::実行時シーンの読み込みerrordef::実行時シーンの読み込みError;
+use super::実行時形式::try_実行時形式からシーンを読む;
+use super::実行時形式のファイルdef::実行時形式のファイル;
 
 #[path = "実行時シーンのファイルdef/content.rs"]
 mod content;

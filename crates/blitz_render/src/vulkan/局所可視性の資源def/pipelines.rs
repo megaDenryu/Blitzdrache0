@@ -7,10 +7,10 @@ use ash::vk;
 
 use super::descriptor::局所可視性のディスクリプタ;
 use super::setting::即時定数バイト数;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
-use crate::局所可視性補正::局所可視性のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
+use crate::局所可視性補正::局所可視性のシェーダー;
 
 pub(crate) struct 局所可視性のパイプライン {
     pub(crate) 遮蔽の標本化: vk::Pipeline,

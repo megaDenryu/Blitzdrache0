@@ -3,10 +3,10 @@
 //! 呼び出し元は預けと戻しだけを見ればよい。経路の判定は材料だけを読む純粋な判定であり、経路ごとの工程へ振り分けるのは`検収の経路の実行`である。
 //! ここはレンダラーと検収の観測を経路へ貸すだけである。
 
-#[path = "draw_dispatch/局所可視度の検収.rs"]
-mod 局所可視度の検収;
 #[path = "draw_dispatch/動きベクトルの報告.rs"]
 mod 動きベクトルの報告;
+#[path = "draw_dispatch/局所可視度の検収.rs"]
+mod 局所可視度の検収;
 #[path = "draw_dispatch/時間再構成の合成入力の注入.rs"]
 pub(crate) mod 時間再構成の合成入力の注入;
 #[path = "draw_dispatch/検収の経路の実行.rs"]
@@ -17,8 +17,8 @@ pub(crate) use 時間再構成の合成入力の注入::canon::突き合わせ�
 use blitz_render::{UI描画データ, 布フレーム入力};
 
 use super::frame::描画入力が借りる受け皿;
-use super::画面の据え付けdef::画面の据え付け;
 use super::アプリ;
+use super::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の手順;

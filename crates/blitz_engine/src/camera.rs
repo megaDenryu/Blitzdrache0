@@ -6,11 +6,6 @@
 
 #[path = "camera/clamp.rs"]
 mod clamp;
-#[path = "camera/表示距離.rs"]
-mod 表示距離;
-#[cfg(test)]
-#[path = "camera/表示距離tests.rs"]
-mod 表示距離tests;
 #[path = "camera/intent.rs"]
 mod intent;
 #[path = "camera/position.rs"]
@@ -20,6 +15,11 @@ mod projection;
 #[cfg(test)]
 #[path = "camera/姿勢tests.rs"]
 mod 姿勢tests;
+#[path = "camera/表示距離.rs"]
+mod 表示距離;
+#[cfg(test)]
+#[path = "camera/表示距離tests.rs"]
+mod 表示距離tests;
 
 #[path = "camera/ピッチの範囲def.rs"]
 mod ピッチの範囲def;
@@ -30,8 +30,8 @@ pub use ピッチの範囲を作れない理由def::ピッチの範囲の生成E
 
 use blitz_math::{メートル, ラジアン, ワールド};
 
-pub use 表示距離::表示距離の書き換えError;
 pub use intent::カメラの操作意図;
+pub use 表示距離::表示距離の書き換えError;
 
 /// 注視点中心に回り込む視点。ヨー・ピッチはラジアン、距離はメートルで持つ。
 /// `距離`はカメラ操作が決める理想距離であり、`表示距離`は視点のワールド位置を実際に求める距離である。

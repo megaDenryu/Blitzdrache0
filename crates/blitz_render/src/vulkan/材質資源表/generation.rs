@@ -13,12 +13,12 @@ mod lookup;
 
 use std::collections::HashMap;
 
-use super::資源表世代id::資源表世代ID;
 use super::generation_record::世代内材質レコード;
 use super::generation_resolution::世代内材質解決;
-use super::大域材質id::大域材質ID;
 use super::テクスチャid::テクスチャID;
 use super::テクスチャ台帳::テクスチャ台帳;
+use super::大域材質id::大域材質ID;
+use super::資源表世代id::資源表世代ID;
 
 pub(crate) struct 資源表世代<画像, 付属> {
     世代id: 資源表世代ID,

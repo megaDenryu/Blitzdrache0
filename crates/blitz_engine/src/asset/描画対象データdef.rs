@@ -2,9 +2,9 @@
 
 use blitz_math::{ローカル, ワールド, 変換};
 
+use super::描画対象の識別子::描画対象ID;
 use super::描画形状def::描画形状;
 use super::材質集合def::材質集合;
-use super::描画対象の識別子::描画対象ID;
 use crate::チャンク座標;
 
 /// シーンから描画処理へ抽出できる1つの対象。

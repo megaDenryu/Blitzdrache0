@@ -10,10 +10,10 @@ mod 目標拘束のバッファ;
 use ash::vk;
 
 use super::布バッファ;
-use crate::布素材def::布素材;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::巻き戻せる確保の台帳;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::布素材def::布素材;
 
 use super::super::params;
 

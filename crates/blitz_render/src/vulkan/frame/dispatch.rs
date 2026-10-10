@@ -5,15 +5,15 @@ use ash::vk;
 use super::{
     UI描画入力, ジオメトリ入力, スキニング描画入力, 光のにじみ描画入力, 共有セット束縛, 布描画入力, 明るさの圧縮描画入力, 点光源の影の描画発行, 点光源の影の束縛, 空中遠近合成描画入力, 空描画入力, 粒子描画入力, 距離区分別のシャドウ入力
 };
-use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の描画入力;
-use crate::vulkan::自動露出の資源::自動露出描画入力;
+use crate::vulkan::swapchain::スワップチェーン画像添字;
 use crate::vulkan::クラスタ選別の資源::クラスタ選別の描画入力;
 use crate::vulkan::合成深度の注入::合成深度の注入入力;
-use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
+use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の描画入力;
 use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
-use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
-use crate::vulkan::swapchain::スワップチェーン画像添字;
 use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
+use crate::vulkan::自動露出の資源::自動露出描画入力;
+use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 
 pub(crate) struct 提示先<'a> {

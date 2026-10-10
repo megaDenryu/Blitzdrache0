@@ -7,9 +7,9 @@
 use blitz_engine::{アセットID, チャンク座標};
 use blitz_file::絶対ファイルパス;
 
-use super::生成台帳を見て焼く::台帳での扱いKind;
 use super::compilation::実行時アセットのコンパイル;
 use super::コンパイル対象::コンパイル対象;
+use super::生成台帳を見て焼く::台帳での扱いKind;
 use crate::ソースアセットのパスdef::宣言したソース;
 
 /// ストリーミング対象でないアセットは世界の原点チャンクへ帰属させる。

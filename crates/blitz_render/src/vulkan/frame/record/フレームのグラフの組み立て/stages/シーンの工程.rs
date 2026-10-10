@@ -8,15 +8,15 @@
 
 use super::super::基本画像::基本画像ハンドル;
 use super::間接照明の工程::遠方環境の消費画像;
-use super::{クラスタ選別の工程, depth_prepass_stage, 局所可視性の工程};
-use crate::クリアカラーdef::クリアカラー;
+use super::{depth_prepass_stage, クラスタ選別の工程, 局所可視性の工程};
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::合成深度の注入;
 use crate::vulkan::frame::record::シーン描画パス;
 use crate::vulkan::frame::{任意描画入力, 描画対象入力};
 use crate::vulkan::graph;
 use crate::vulkan::graph::クリア指定;
+use crate::vulkan::合成深度の注入;
 use crate::vulkan::重みの画像の書き換え;
+use crate::クリアカラーdef::クリアカラー;
 
 /// 局所可視性補正を積んだフレームだけ、両側ぼかしが書いた画像のハンドルを返す。読み戻しの処理位置がこの画像を転送元に選べるのは、
 /// 同じグラフの中で状態を追われているハンドルを受け取ったときだけである。同じ画像をもう一度登録すると2本の状態の追跡が並び、

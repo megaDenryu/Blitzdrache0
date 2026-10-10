@@ -8,13 +8,13 @@
 
 #[path = "ワークスペースの依存の機能/declaration.rs"]
 mod declaration;
+#[path = "ワークスペースの依存の機能/ledger.rs"]
+mod ledger;
 #[cfg(test)]
 #[path = "ワークスペースの依存の機能/宣言tests.rs"]
 mod 宣言tests;
 #[path = "ワークスペースの依存の機能/機能一覧.rs"]
 mod 機能一覧;
-#[path = "ワークスペースの依存の機能/ledger.rs"]
-mod ledger;
 
 use super::error::規約検査Error;
 use super::violation::違反;

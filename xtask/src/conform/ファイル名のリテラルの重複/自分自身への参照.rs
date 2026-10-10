@@ -14,8 +14,8 @@ use std::path::{Path, PathBuf};
 
 use super::extract;
 use crate::conform::error::規約検査Error;
-use crate::conform::原文の字句解析;
 use crate::conform::violation::違反;
+use crate::conform::原文の字句解析;
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
 const 対象の文字列を列挙する台帳一覧: [&str; 62] = [

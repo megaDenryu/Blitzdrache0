@@ -2,13 +2,6 @@
 //! ハッシュ消去→格納→分離→仕上げを刻み数ぶん繰り返し、最後に頂点生成を1本積む。各パスはバインド+計算の発行のみで、
 //! バリアはグラフのバッファ読み書き宣言から導出される。
 
-#[path = "布のパス/衝突の工程.rs"]
-mod 衝突の工程;
-#[path = "布のパス/拘束の工程.rs"]
-mod 拘束の工程;
-#[cfg(test)]
-#[path = "布のパス/拘束の工程tests.rs"]
-mod 拘束の工程tests;
 #[path = "布のパス/dispatch.rs"]
 mod dispatch;
 #[path = "布のパス/sequence.rs"]
@@ -19,6 +12,13 @@ mod 工程の並びtests;
 #[cfg(test)]
 #[path = "布のパス/布のパスtest準備.rs"]
 mod 布のパスtest準備;
+#[path = "布のパス/拘束の工程.rs"]
+mod 拘束の工程;
+#[cfg(test)]
+#[path = "布のパス/拘束の工程tests.rs"]
+mod 拘束の工程tests;
+#[path = "布のパス/衝突の工程.rs"]
+mod 衝突の工程;
 
 pub(crate) use sequence::一刻みのパス数;
 

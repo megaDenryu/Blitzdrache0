@@ -3,21 +3,21 @@
 //! 距離区分の領域と影の内外は距離区分の可視化から読み、輝度の段差は本番のPCFの経路が出した絵から測る
 //! (設計正本「検証の設計」層4: 最終判定は本番の画素に置く)。
 
-#[path = "judgment/境界の実在def.rs"]
-mod 境界の実在def;
-#[path = "judgment/輝度の段差.rs"]
-mod 輝度の段差;
-#[path = "judgment/段差の内訳.rs"]
-mod 段差の内訳;
 #[path = "judgment/判定の名前の組み立て.rs"]
 mod 判定の名前の組み立て;
+#[path = "judgment/境界の実在def.rs"]
+mod 境界の実在def;
+#[path = "judgment/段差の内訳.rs"]
+mod 段差の内訳;
+#[path = "judgment/輝度の段差.rs"]
+mod 輝度の段差;
 
-use super::距離区分の地図def::距離区分の地図;
 use super::影画素数の下限;
+use super::距離区分の地図def::距離区分の地図;
 use crate::acceptance::判定Error;
+use 判定の名前の組み立て::{境界の近傍の判定名, 距離区分の受光画素の判定名, 距離区分の影の画素の判定名};
 pub(in crate::距離区分の影の継ぎ目) use 境界の実在def::{check継ぎ目を見られる境界があること, 境界ごとに数える, 境界の実在, 対象から外した境界の文字列};
 pub(in crate::距離区分の影の継ぎ目) use 輝度の段差::{check実在する境界の輝度段差, 境界の段差};
-use 判定の名前の組み立て::{境界の近傍の判定名, 距離区分の受光画素の判定名, 距離区分の影の画素の判定名};
 
 pub(super) fn check全距離区分に影があること(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {
     let 数 = 地図.距離区分別の影画素数();

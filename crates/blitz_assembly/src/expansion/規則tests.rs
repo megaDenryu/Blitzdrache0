@@ -8,12 +8,12 @@
 #![allow(clippy::unwrap_used)]
 
 use super::expander::展開器;
-use super::展開test準備::{原点の配置, 名前, 識別子};
-use super::生成の種def::生成の種;
-use super::家の規則def::家の規則;
-use super::部品ごとの配置表::部品ごとの配置List;
 use super::rule::組み立て規則;
 use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
+use super::家の規則def::家の規則;
+use super::展開test準備::{原点の配置, 名前, 識別子};
+use super::生成の種def::生成の種;
+use super::部品ごとの配置表::部品ごとの配置List;
 use crate::joint::法線方向のずらし;
 
 use super::壁面test準備::出窓つきのカタログ;

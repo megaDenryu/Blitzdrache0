@@ -8,10 +8,10 @@
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
+use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 use crate::生存台帳def::生存台帳;
 use crate::素朴な個体構成要素の置き場def::素朴な個体構成要素の置き場;
 use crate::素朴な置き場の見本::{見本の位置, 見本の小さな状態};
-use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 
 pub(super) fn 生成と破棄の所要時間を測る(個体数: u32) -> Duration {
     let mut 台帳 = 生存台帳::default();

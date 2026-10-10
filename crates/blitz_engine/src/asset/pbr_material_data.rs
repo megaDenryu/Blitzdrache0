@@ -2,11 +2,11 @@
 
 #[path = "pbr_material_data/features.rs"]
 mod features;
-#[path = "pbr_material_data/材質特徴集合の確認errordef.rs"]
-mod 材質特徴集合の確認errordef;
 #[cfg(test)]
 #[path = "pbr_material_data/材質特徴集合tests.rs"]
 mod 材質特徴集合tests;
+#[path = "pbr_material_data/材質特徴集合の確認errordef.rs"]
+mod 材質特徴集合の確認errordef;
 
 use super::テクスチャの格納::格納済みテクスチャ;
 

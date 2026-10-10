@@ -16,12 +16,12 @@ mod アイコンのリソースの番号の定義;
 #[cfg(windows)]
 #[path = "アプリのアイコンdef.rs"]
 mod アプリのアイコンdef;
+#[path = "エディターdef.rs"]
+mod エディターdef;
 #[path = "エディターのウィンドウdef.rs"]
 mod エディターのウィンドウdef;
 #[path = "エディターの動作の種類def.rs"]
 mod エディターの動作の種類def;
-#[path = "エディターdef.rs"]
-mod エディターdef;
 #[path = "エディターの描画エラーdef.rs"]
 mod エディターの描画エラーdef;
 #[path = "エディターの起動エラーdef.rs"]

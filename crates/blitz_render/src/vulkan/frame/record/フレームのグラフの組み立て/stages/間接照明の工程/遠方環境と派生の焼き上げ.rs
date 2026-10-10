@@ -9,12 +9,12 @@
 
 use super::super::大気のベイク済み画像の工程::経路生成が読む二枚;
 use super::遠方環境の消費画像def::{焼く中間画像を登録する, 遠方環境の消費画像};
-use crate::遠方環境::間接照明生成パス数;
-use crate::vulkan::大気のベイク済み画像の資源::pass as 大気パス;
-use crate::vulkan::派生表現の資源::{複写パス, pass as 派生パス};
-use crate::vulkan::遠方環境の資源::pass as 遠方環境パス;
 use crate::vulkan::graph;
+use crate::vulkan::大気のベイク済み画像の資源::pass as 大気パス;
+use crate::vulkan::派生表現の資源::{pass as 派生パス, 複写パス};
 use crate::vulkan::遠方環境の照明資源::{遠方環境用スカイビューの焼き上げ, 間接照明の描画入力, 間接照明の焼く組};
+use crate::vulkan::遠方環境の資源::pass as 遠方環境パス;
+use crate::遠方環境::間接照明生成パス数;
 
 /// 遠方環境用スカイビューと遠方環境、そこから導く拡散照度・鏡面畳込みを積む。
 /// 4つは同じ条件で一緒に焼き直されるため1つの選択肢で扱う。

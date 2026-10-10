@@ -5,8 +5,8 @@
 //! 見送りの見出しと値の結ばれ方を2箇所に持つと、書式が変わったときに片方だけが静かに読めなくなる。
 
 use crate::acceptance::{判定Error, 判定の名前, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 読み戻しが成立しなかった実行が出す行。正本は`crates/blitz_app/src/reports/時間再構成.rs`である。
 const 見送りの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 読み戻しを見送った");

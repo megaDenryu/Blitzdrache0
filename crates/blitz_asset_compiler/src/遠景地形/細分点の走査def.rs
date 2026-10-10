@@ -8,13 +8,13 @@
 
 use blitz_math::メートル;
 
-use super::セルの四隅def::セルの四隅;
 use super::deviation::セルごとの最大正偏差;
 use super::error::遠景のコンパイルError;
 use super::gap::隙間の集計;
 use super::grid::遠景格子;
-use super::粗い格子の寸法::細分数;
 use super::sink::頂点ごとの沈み;
+use super::セルの四隅def::セルの四隅;
+use super::粗い格子の寸法::細分数;
 use super::細分点def::細分点List;
 
 pub(super) struct 細分点の走査<'格子> {

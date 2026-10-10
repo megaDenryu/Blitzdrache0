@@ -7,8 +7,6 @@
 
 #[path = "シーンの選択/parse.rs"]
 mod parse;
-#[path = "シーンの選択/差し替える生成物の対def.rs"]
-mod 差し替える生成物の対def;
 #[path = "シーンの選択/シーンの名前.rs"]
 mod シーンの名前;
 #[cfg(test)]
@@ -16,10 +14,12 @@ mod シーンの名前;
 mod シーンの選択tests;
 #[path = "シーンの選択/世界の種別.rs"]
 mod 世界の種別;
+#[path = "シーンの選択/差し替える生成物の対def.rs"]
+mod 差し替える生成物の対def;
 
-pub(crate) use 差し替える生成物の対def::差し替える生成物の対;
 pub(crate) use シーンの名前::{地形の夜灯り世界のシーン名, 石の小屋の屋内の小物世界のシーン名};
 pub(crate) use 世界の種別::{世界Kind, 地形世界Kind, 小物世界Kind, 植生の検収世界Kind};
+pub(crate) use 差し替える生成物の対def::差し替える生成物の対;
 
 use blitz_engine::アセットID;
 

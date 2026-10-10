@@ -3,20 +3,20 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "実行時シーンの複数材質tests/材質特徴の負の対照tests.rs"]
-mod 材質特徴の負の対照tests;
-#[path = "実行時シーンの複数材質tests/test準備.rs"]
-pub(crate) mod test準備;
-#[path = "実行時シーンの複数材質tests/材質test準備.rs"]
-pub(crate) mod 材質test準備;
 #[path = "実行時シーンの複数材質tests/patch.rs"]
 mod patch;
 #[path = "実行時シーンの複数材質tests/position.rs"]
 mod position;
-#[path = "実行時シーンの複数材質tests/材質スロットの負の対照tests.rs"]
-mod 材質スロットの負の対照tests;
+#[path = "実行時シーンの複数材質tests/test準備.rs"]
+pub(crate) mod test準備;
 #[path = "実行時シーンの複数材質tests/テクスチャの負の対照tests.rs"]
 mod テクスチャの負の対照tests;
+#[path = "実行時シーンの複数材質tests/材質test準備.rs"]
+pub(crate) mod 材質test準備;
+#[path = "実行時シーンの複数材質tests/材質スロットの負の対照tests.rs"]
+mod 材質スロットの負の対照tests;
+#[path = "実行時シーンの複数材質tests/材質特徴の負の対照tests.rs"]
+mod 材質特徴の負の対照tests;
 
 use position as 位置;
 

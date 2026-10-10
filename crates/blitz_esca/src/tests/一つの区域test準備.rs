@@ -9,14 +9,14 @@ use std::sync::Arc;
 
 use blitz_math::{メートル, 秒};
 
-use crate::経過時間def::経過時間;
-use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::地点と経路::地点と経路の図式::地点Id;
 use crate::地点と経路::{区域, 区域Parameter, 区域の空間制約, 区域の頂点, 地点, 地点と経路のグラフ, 地点と経路の図式, 経路の開閉の規則};
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者の現在地, 歩行の規則};
 use crate::時刻::世界の時刻;
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
+use crate::状態遷移パラメータ::状態遷移Parameter;
+use crate::経過時間def::経過時間;
 
 /// 長方形の東と北の最小と最大。
 pub struct 長方形の端 {

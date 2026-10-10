@@ -4,10 +4,10 @@
 
 use ash::vk;
 
-use super::クリア指定def::クリア指定;
-use super::カラー添付列def::カラー添付列;
 use super::depth_attachment::深度アタッチメント;
 use super::registry::画像レジストリ;
+use super::カラー添付列def::カラー添付列;
+use super::クリア指定def::クリア指定;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積み先<'_>, レジストリ: &画像レジストリ, カラー: カラー添付列, 深度: Option<深度アタッチメント>, クリア指定: &クリア指定) {

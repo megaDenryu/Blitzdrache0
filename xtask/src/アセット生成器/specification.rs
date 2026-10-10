@@ -22,9 +22,9 @@
 
 use blitz_asset_compiler::{ソースルート, テクスチャ格納の方式, マップ生成の乱数の種, 世界の広がり, 実行時形式の出力ルート, 散布の焼き方, 検査する契約, 遠景地形の焼き方};
 
-use super::検査するファイルlistdef::検査するファイルList;
-use super::同居植生の個体数def::同居植生の個体数;
 use super::世界名def::世界名;
+use super::同居植生の個体数def::同居植生の個体数;
+use super::検査するファイルlistdef::検査するファイルList;
 
 pub enum 生成の指定<'指定> {
     実行時形式を焼く {

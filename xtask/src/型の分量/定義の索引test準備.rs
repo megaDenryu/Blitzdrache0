@@ -7,14 +7,14 @@
 
 use std::path::{Path, PathBuf};
 
-use super::引き当ての材料def::引き当ての材料;
-use super::宣言の分量def::宣言の分量;
-use super::定義の索引def::定義の索引;
-use super::ファイルの観測def::ファイルの観測;
-use super::実装ブロックの引き当てdef::実装ブロックの引き当て;
-use super::取り込みの索引def::取り込みの索引;
 use super::observation::観測;
+use super::ファイルの観測def::ファイルの観測;
+use super::取り込みの索引def::取り込みの索引;
 use super::型の経路::自己型の経路;
+use super::定義の索引def::定義の索引;
+use super::実装ブロックの引き当てdef::実装ブロックの引き当て;
+use super::宣言の分量def::宣言の分量;
+use super::引き当ての材料def::引き当ての材料;
 
 fn 設定の定義があるファイル(パス: &str) -> ファイルの観測 {
     ファイルの観測 {

@@ -10,10 +10,10 @@ use crate::verify::検証の出力ルート;
 use blitz_file::絶対ファイルパス;
 
 use super::args::指定;
-use super::候補の軸::候補の計測指定;
 use super::error::影の欠落計器の計測Error;
 use super::run;
 use super::シーンの選択::構図;
+use super::候補の軸::候補の計測指定;
 use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名};
 
 pub(super) fn try_二枚を撮る(出力ルート: &検証の出力ルート, 指定: &指定) -> Result<String, 影の欠落計器の計測Error> {

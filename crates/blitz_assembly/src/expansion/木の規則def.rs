@@ -10,12 +10,12 @@
 //! 載せない選択を候補で表さないのは、幹の切り口が絵に出る形を規則が選べるようにする理由が今は無いためである。
 //! 参照: `_doc/設計/部品カタログと接合点.md`「一致の様式は子の倍率を導出する」
 
+use super::instruction::{据えた部品の番号, 組み立て手順};
+use super::幹の節数def::幹の節数;
+use super::木の手順の組み手def::木の手順の組み手;
+use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
 use super::枝の選択肢::節ごとの枝の候補;
 use super::生成の種def::生成の種;
-use super::instruction::{据えた部品の番号, 組み立て手順};
-use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
-use super::木の手順の組み手def::木の手順の組み手;
-use super::幹の節数def::幹の節数;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 木の規則 {

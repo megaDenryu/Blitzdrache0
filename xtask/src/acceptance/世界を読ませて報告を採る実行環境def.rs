@@ -10,13 +10,13 @@
 #[path = "世界を読ませて報告を採る実行環境def/予約済みの選択肢の統合tests.rs"]
 mod 予約済みの選択肢の統合tests;
 
+use super::error::検収Error;
 use super::アプリの起こし方def::アプリの起こし方;
 use super::アプリの起動def::アプリの起動;
-use super::error::検収Error;
-use super::終了時報告def::終了時報告;
 use super::アプリの起動指定def::アプリの起動指定;
-use super::検収の実行名def::検収の実行名;
 use super::実行時アセットルートdef::実行時アセットルート;
+use super::検収の実行名def::検収の実行名;
+use super::終了時報告def::終了時報告;
 
 /// 読む世界の置き場を誰が決めるか。検収が明示する場合と、アプリの既定へ任せる場合がある。
 ///

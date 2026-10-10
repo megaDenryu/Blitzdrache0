@@ -5,9 +5,9 @@
 use blitz_design::{MCommand, MModelEvent, MStateMachineCommandInput, MStateMachineReadOnlyInput, MValueObject, M不変Data};
 use blitz_math::{メートル, メートル毎秒, 大域メートル};
 
+use crate::平面の幾何::点と線分::平面の点;
 use crate::旅行者の生成error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
 use crate::歩行方向def::歩行方向;
-use crate::平面の幾何::点と線分::平面の点;
 
 /// 旅行者が行おうとするアクション(命令・意図)。
 #[derive(Debug, Clone, Copy, PartialEq)]

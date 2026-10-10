@@ -3,8 +3,8 @@
 
 use std::path::PathBuf;
 
-use super::super::抽出できなかった行def::抽出できなかった行;
 use super::super::抽出test準備::原文から設計関係グラフと抽出の欠けを組む;
+use super::super::抽出できなかった行def::抽出できなかった行;
 use super::抽出した設計関係グラフと抽出の欠け;
 use blitz_design_verification::{
     プリミティブな関係Kind, 型の表記の読み取りError, 宣言の出どころ, 導出の欠け, 導出の欠けの理由, 欠落が弱める答え, 設計関係の結び付き方, 関数の引数と戻り値の役目, 頭の関係

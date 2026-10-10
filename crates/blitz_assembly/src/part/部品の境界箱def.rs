@@ -9,12 +9,12 @@
 //! 接していないものを接していると誤って通すことはあるが、接しているものを落とすことはない。
 //! 物理形状が使う任意姿勢の直方体は近似を持たず、部品ローカルで軸平行という性質をそのまま運ぶ。
 
-use blitz_engine::静的物理形状::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ, 静的物理形状の生成Error};
 use blitz_engine::個体配置;
+use blitz_engine::静的物理形状::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ, 静的物理形状の生成Error};
 use blitz_math::{クォータニオン, メートル, 位置};
 
-use super::角の変換::calc配置で写した角;
 use super::error::部品カタログの生成Error;
+use super::角の変換::calc配置で写した角;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 部品の境界箱 {

@@ -5,10 +5,10 @@
 
 use super::{descriptor, image, inputs, 遠方環境が借りる束縛先, 遠方環境の資源};
 use crate::atmosphere::遠方環境の解像度;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::大気のベイク済み画像の資源::pipeline::{即時定数の枠, 生成パイプライン};
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 pub(super) fn try_生成する(
     確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー

@@ -1,7 +1,7 @@
 //! struct・enumの定義開始行から、宣言の種別と型名を読み取る。
 
-use super::本体kinddef::本体Kind;
 use super::keyword::修飾子を取り除く;
+use super::本体kinddef::本体Kind;
 
 const 型名の終端文字: [char; 6] = ['<', '(', '{', ' ', ';', ':'];
 

@@ -12,12 +12,12 @@ use std::convert::Infallible;
 
 use blitz_design::{MModelState, M不変Data, M射影関数, M状態遷移関数, 状態遷移失敗結果, 状態遷移成功結果};
 
-use crate::状態遷移パラメータ::状態遷移Parameter;
-use crate::歩行方向def::歩行方向;
 use crate::地点と経路::区域の中の移動の型::区域の中の移動Parameter;
 use crate::地点と経路::識別子::地点の識別子;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地, 歩行の規則, 移動の変位};
 use crate::歩行の状態遷移::{旅行者の描画位置, 歩行の状態遷移の規則};
+use crate::歩行方向def::歩行方向;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 /// 旅行者がいる地点と、その地点の区域の中の現在地。
 #[derive(Debug, Clone, PartialEq)]

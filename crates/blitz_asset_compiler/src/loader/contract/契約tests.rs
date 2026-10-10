@@ -16,10 +16,10 @@ mod 材質tests;
 mod 部品の詳細段tests;
 
 use super::archetype_fixture::{原型の文書jsonを作る, 原型の文書の指定, 原型の段の列のバイナリ};
-use super::文書test準備::{三角形のプリミティブ, 合格の指定, 文書jsonを作る};
-use super::バイナリ文書test準備::{glbを書き出す, 三角形のバイナリ};
-use super::検査する契約def::検査する契約;
 use super::result::契約検査結果;
+use super::バイナリ文書test準備::{glbを書き出す, 三角形のバイナリ};
+use super::文書test準備::{三角形のプリミティブ, 合格の指定, 文書jsonを作る};
+use super::検査する契約def::検査する契約;
 use super::検査の対象のファイル::入力契約を検査するglTFのファイル;
 
 pub(super) fn 検査する(名前: &str, 指定: &super::文書test準備::文書の指定<'_>) -> 契約検査結果 {

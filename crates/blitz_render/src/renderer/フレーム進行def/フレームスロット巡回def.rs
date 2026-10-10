@@ -6,8 +6,8 @@
 #[path = "フレームスロット巡回def/フレームスロット巡回tests.rs"]
 mod フレームスロット巡回tests;
 
-use crate::描画結果def::描画結果;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::描画結果def::描画結果;
 
 /// 1フレームの結末。スロットを進めるかどうかはこの2択だけで決まる。
 ///

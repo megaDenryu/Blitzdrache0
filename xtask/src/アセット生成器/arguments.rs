@@ -10,14 +10,14 @@
 
 #[path = "arguments/bake.rs"]
 mod bake;
-#[path = "arguments/部品の道具.rs"]
-mod 部品の道具;
-#[path = "arguments/ソースアセット.rs"]
-mod ソースアセット;
 #[path = "arguments/spelling.rs"]
 mod spelling;
+#[path = "arguments/ソースアセット.rs"]
+mod ソースアセット;
 #[path = "arguments/語listdef.rs"]
 mod 語listdef;
+#[path = "arguments/部品の道具.rs"]
+mod 部品の道具;
 
 use std::ffi::OsString;
 use std::process::Command;
@@ -25,9 +25,9 @@ use std::process::Command;
 use super::error::生成器の起動Error;
 use super::specification::生成の指定;
 use bake::{try_焼く引数を足す, 焼く材料};
-use 部品の道具::{突き合わせの引数を足す, 部品のファイルの並びを足す};
 use ソースアセット::try_ソース生成の引数を足す;
 use 語listdef::語List;
+use 部品の道具::{突き合わせの引数を足す, 部品のファイルの並びを足す};
 
 /// 注意: 値として渡す語が選択肢の文字列に見えないことがこの型の不変条件である。
 /// 構築の口は`指定から組み立てる`だけであり、そこが検証を通す。

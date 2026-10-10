@@ -11,20 +11,18 @@
 //! 高さ場の地表への置き直しは`ground`にある。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断12」「判断13」。
 
-#[path = "game/刻み境界で確定したプレイヤーdef.rs"]
-mod 刻み境界で確定したプレイヤーdef;
-#[path = "game/キツネのプレイヤー.rs"]
-mod キツネのプレイヤー;
 #[path = "game/ground.rs"]
 mod ground;
 #[path = "game/supply.rs"]
 mod supply;
 #[path = "game/この刻みで規則が行うことdef.rs"]
 mod この刻みで規則が行うことdef;
-#[path = "game/歩くだけの配線def.rs"]
-mod 歩くだけの配線def;
+#[path = "game/キツネのプレイヤー.rs"]
+mod キツネのプレイヤー;
 #[path = "game/キツネの場所巡り.rs"]
 mod キツネの場所巡り;
+#[path = "game/刻み境界で確定したプレイヤーdef.rs"]
+mod 刻み境界で確定したプレイヤーdef;
 #[path = "game/固定刻みの振り分け.rs"]
 mod 固定刻みの振り分け;
 #[path = "game/操作の台本.rs"]
@@ -32,9 +30,11 @@ mod 操作の台本;
 #[cfg(test)]
 #[path = "game/操作の台本tests.rs"]
 mod 操作の台本tests;
+#[path = "game/歩くだけの配線def.rs"]
+mod 歩くだけの配線def;
 
-pub(super) use 刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 pub(super) use この刻みで規則が行うことdef::この刻みで規則が行うこと;
+pub(super) use 刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 #[cfg(test)] // 刻み結果の検査だけが台本の区切りを読み、非テストのビルドでは使われない
 pub(super) use 操作の台本::終了を決める刻みの番号;
 

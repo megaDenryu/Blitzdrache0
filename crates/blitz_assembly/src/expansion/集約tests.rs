@@ -10,14 +10,14 @@
 use blitz_engine::個体配置;
 use blitz_math::メートル;
 
-use super::部品ごとの配置の集約def::部品ごとの配置の集約;
 use super::expander::展開器;
+use super::rule::組み立て規則;
+use super::壁面test準備::出窓つきのカタログ;
+use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
+use super::家の規則def::家の規則;
 use super::展開test準備::{名前, 識別子};
 use super::生成の種def::生成の種;
-use super::家の規則def::家の規則;
-use super::rule::組み立て規則;
-use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
-use super::壁面test準備::出窓つきのカタログ;
+use super::部品ごとの配置の集約def::部品ごとの配置の集約;
 use crate::joint::法線方向のずらし;
 
 /// 正面壁には必ず出窓を付け、残る3面は付ける付けないを種から選ぶ規則。

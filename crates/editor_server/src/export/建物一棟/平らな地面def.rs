@@ -8,9 +8,9 @@
 
 use blitz_asset_compiler::{try_高さ格子を切り出す, 地表材質の重み格子, 地表材質の重み格子を格納する, 地表材質の重み格子諸元, 高さ格子を格納する, 高さ格子諸元};
 
-use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 use super::super::destination::世界ソース出力先;
 use super::super::error::書き出しError;
+use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 
 const チャンク一辺メートル: f32 = 64.0;
 

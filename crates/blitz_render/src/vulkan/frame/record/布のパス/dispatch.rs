@@ -4,9 +4,9 @@
 use arrayvec::ArrayVec;
 use ash::vk;
 
-use crate::布素材def::布の彩色の区間;
 use crate::vulkan::frame::布描画入力;
 use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, パス宣言, パス種別};
+use crate::布素材def::布の彩色の区間;
 
 const 班のスレッド数: u32 = 64;
 

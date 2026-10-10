@@ -5,15 +5,15 @@
 //! 付いているときは、スキンが無いときと同じく拒む。目標の更新対応のスキン頂点添字はここで頂点数と照合する。
 
 use super::{スキンと布の資源, 付けたスキン, 付けた布, 描画対象に付けたスキンと布};
-use crate::布素材def::布素材;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 use crate::error::{レンダラーError, 布Error, 生成要求不一致Error};
-use crate::フレーム構成def::フレーム構成;
-use crate::描画シーン素材def::描画シーン素材;
 use crate::vulkan;
 use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::フレーム構成def::フレーム構成;
+use crate::布素材def::布素材;
+use crate::描画シーン素材def::描画シーン素材;
 
 // 資源を作るために借りるもの。どれもレンダラーが生成のときに作り、描画束の追加をまたいで変わらない。
 pub(in crate::renderer) struct 付ける資源の材料<'a> {

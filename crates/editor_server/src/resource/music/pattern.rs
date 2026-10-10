@@ -9,12 +9,12 @@ use serde::{Deserialize, Serialize};
 use super::super::数値の確認::check整数が範囲内であること;
 use super::super::文字列の確認::check文字列が空でないこと;
 use super::super::検証error::資源の確認Error;
-use super::パターンの識別子::パターンID;
-use super::コード進行参照def::コード進行参照;
-use super::進行の名簿::進行の名簿;
 use super::track::トラック定義;
+use super::コード進行参照def::コード進行参照;
 use super::トラックの格子def::トラックの格子;
+use super::パターンの識別子::パターンID;
 use super::値の範囲::{calc小節数のステップ数, パターンの小節数の上限};
+use super::進行の名簿::進行の名簿;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

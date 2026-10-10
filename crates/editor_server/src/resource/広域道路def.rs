@@ -3,8 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::数値の確認::{check最小件数以上であること, check正の有限数であること};
 use super::position::位置3次元;
+use super::数値の確認::{check最小件数以上であること, check正の有限数であること};
 use super::検証error::資源の確認Error;
 
 /// 広域道路とは、チャンクをまたいで敷く1本の幹線道路を、制御点列と全幅・

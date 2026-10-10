@@ -1,6 +1,6 @@
 //! 中心優先のチャンク要求と、読込前に見積もったメモリ量。
 
-use super::{チャンク要求def::チャンク要求, ストリーミングメモリ量def::ストリーミングメモリ量};
+use super::{ストリーミングメモリ量def::ストリーミングメモリ量, チャンク要求def::チャンク要求};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct チャンク予算候補 {

@@ -4,9 +4,9 @@
 use ash::vk;
 
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::自動露出の資源::自動露出描画入力;
 use crate::vulkan::frame::{フレーム画像一式, 光のにじみ描画入力, 明るさの圧縮描画入力, 画像とビュー};
 use crate::vulkan::graph;
+use crate::vulkan::自動露出の資源::自動露出描画入力;
 
 /// ポストプロセスの登録済みハンドル一式。
 ///

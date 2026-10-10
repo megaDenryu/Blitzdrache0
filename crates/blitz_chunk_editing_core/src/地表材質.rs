@@ -5,11 +5,11 @@
 
 #[path = "地表材質/ドラッグ中の仮の材質def.rs"]
 mod ドラッグ中の仮の材質def;
-#[path = "地表材質/地表材質の層def.rs"]
-mod 地表材質の層def;
 #[cfg(test)]
 #[path = "地表材質/地表材質tests.rs"]
 mod 地表材質tests;
+#[path = "地表材質/地表材質の層def.rs"]
+mod 地表材質の層def;
 #[path = "地表材質/地表材質の重みdef.rs"]
 mod 地表材質の重みdef;
 #[path = "地表材質/層の重みdef.rs"]

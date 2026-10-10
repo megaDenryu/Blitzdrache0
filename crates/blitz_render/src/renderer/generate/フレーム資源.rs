@@ -1,9 +1,9 @@
 //! 提示側の資源の生成後に組み立てる残り資源の束。組み立て手順は
 //! `generate_resources::組み立てる` が担う。
 
-use crate::renderer::描画段階資源def::描画段階資源;
-use crate::renderer::フレーム進行def::フレーム進行;
 use crate::renderer::シーン描画資源def::シーン描画資源;
+use crate::renderer::フレーム進行def::フレーム進行;
+use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan;
 
 pub(super) struct フレーム資源 {

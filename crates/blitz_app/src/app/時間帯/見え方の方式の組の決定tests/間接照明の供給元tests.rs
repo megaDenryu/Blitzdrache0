@@ -5,10 +5,10 @@
 //! 空と分けるのは、背景を描くかどうかと表面へ届く照明の供給元とフレームの組み立てが独立の軸であり、片方の変更が
 //! もう片方の検査を巻き込まないことをファイルの分かれ目で示すためである。
 
-use blitz_engine::自動露出::露出方式;
-use blitz_engine::局所可視性::拡散間接方式;
 use blitz_engine::sky::{世界の間接照明の方式, 露出補正段};
+use blitz_engine::局所可視性::拡散間接方式;
 use blitz_engine::時間再構成::時間再構成方式;
+use blitz_engine::自動露出::露出方式;
 use blitz_render::深度プリパス方式;
 
 use super::{calc見え方, 世界の見え方};

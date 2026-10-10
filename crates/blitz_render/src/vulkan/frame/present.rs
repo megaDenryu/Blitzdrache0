@@ -5,8 +5,8 @@
 
 use ash::vk;
 
-use super::送信後の結末def::送信後の結末;
 use super::types::読み戻しの待機;
+use super::送信後の結末def::送信後の結末;
 use super::{同期入力, 提示先};
 
 pub(super) fn 待って提示する(device: &ash::Device, queue: vk::Queue, 提示先: 提示先<'_>, 同期: &同期入力, 読み戻しの待機: 読み戻しの待機) -> 送信後の結末 {

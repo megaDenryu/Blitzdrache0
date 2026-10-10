@@ -10,10 +10,10 @@
 //! 上げ忘れをこの値が捕まえる。規則と無関係な再ビルドで実行ファイルが変わった場合は焼き直しが増えるだけであり、
 //! 古い生成物を使ってしまう側へは倒れない。
 
-use super::内容ハッシュdef::内容ハッシュ;
 use super::error::生成台帳の読み書きError;
-use super::生成器の版def::{現在の生成器の版, 生成器の版};
 use super::マップ生成の乱数の種def::種の由来;
+use super::内容ハッシュdef::内容ハッシュ;
+use super::生成器の版def::{現在の生成器の版, 生成器の版};
 use blitz_engine::世界の由来;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

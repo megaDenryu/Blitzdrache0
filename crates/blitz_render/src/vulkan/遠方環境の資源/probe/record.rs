@@ -4,13 +4,13 @@
 //!
 //! 大気のベイク済み画像を同じ実行で焼くのは、遠方環境がスカイビューのベイク済み画像を補間で読むためである。
 
-use crate::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 use crate::error::レンダラーError;
+use crate::vulkan::headless::ウィンドウなし実行GPU環境;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::大気のベイク済み画像の資源::ベイク済み画像の読み戻しバッファ::ベイク済み画像の読み戻しバッファ;
 use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の資源, 描画入力の材料, 遠方環境用スカイビューの焼く条件};
 use crate::vulkan::遠方環境の資源::{遠方環境が借りる束縛先, 遠方環境の資源};
-use crate::vulkan::headless::ウィンドウなし実行GPU環境;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 
 use super::グラフの組み立て;
 use super::{遠方環境の読み戻し, 遠方環境を焼く条件};

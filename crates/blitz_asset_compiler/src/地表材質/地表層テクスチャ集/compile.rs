@@ -10,8 +10,8 @@ use blitz_engine::地表層テクスチャ集::{try_地表層テクスチャ集�
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::error::地表層テクスチャ集のコンパイルError;
-use super::地表材質の層割当def::地表材質の層割当;
 use super::地表層タイルの置き場def::地表層タイルの置き場;
+use super::地表材質の層割当def::地表材質の層割当;
 use crate::loader::画像の復号::try_画像のバイト列をrgba8へ復号する;
 use crate::テクスチャの格納::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
 

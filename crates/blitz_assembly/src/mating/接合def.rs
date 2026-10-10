@@ -12,10 +12,10 @@ use blitz_math::{ローカル, 位置};
 
 use crate::joint::{接合点, 接合面上の位置, 法線方向のずらし};
 
-use super::子の原点::calc親ローカルでの子の原点;
 use super::error::接合の生成Error;
 use super::向かい合う枠::try_calc子から親への回転;
 use super::噛み合いの確認::try_噛み合いを確かめて子の倍率を決める;
+use super::子の原点::calc親ローカルでの子の原点;
 use super::親の変換::{calc親の変換, try_calc親の回転};
 
 #[derive(Debug, Clone, Copy, PartialEq)]

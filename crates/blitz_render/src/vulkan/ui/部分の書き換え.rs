@@ -12,16 +12,16 @@ mod 待っている部分の書き換えdef;
 mod 部分の書き換えの待ち行列def;
 #[path = "部分の書き換え/部分の書き換えの書き込み元def.rs"]
 mod 部分の書き換えの書き込み元def;
+#[path = "部分の書き換え/部分の転送def.rs"]
+mod 部分の転送def;
 #[path = "部分の書き換え/部分の転送のバリア.rs"]
 mod 部分の転送のバリア;
 #[path = "部分の書き換え/部分の転送のパスdef.rs"]
 mod 部分の転送のパスdef;
-#[path = "部分の書き換え/部分の転送def.rs"]
-mod 部分の転送def;
 
 pub(crate) use 即時の転送::try_書き換えの並びをその場で写す;
 pub(crate) use 待っている部分の書き換えdef::待っている部分の書き換え;
 pub(crate) use 部分の書き換えの待ち行列def::部分の書き換えを受けた結果;
 pub(crate) use 部分の書き換えの書き込み元def::部分の書き換えの書き込み元;
-pub(crate) use 部分の転送のパスdef::uiテクスチャの部分の転送を積む;
 pub(crate) use 部分の転送def::UIテクスチャの部分の転送;
+pub(crate) use 部分の転送のパスdef::uiテクスチャの部分の転送を積む;

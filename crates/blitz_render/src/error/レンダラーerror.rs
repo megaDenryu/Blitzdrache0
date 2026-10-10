@@ -6,9 +6,9 @@
 
 use thiserror::Error;
 
-use super::{cascade, cloth, デバイス要件error, フレーム入力不一致error, 生成要求不一致error, 照明問い合わせの梱包error, 材質資源表error, パイプライン台帳error, sky};
-use crate::間接照明;
+use super::{cascade, cloth, sky, デバイス要件error, パイプライン台帳error, フレーム入力不一致error, 材質資源表error, 照明問い合わせの梱包error, 生成要求不一致error};
 use crate::vulkan失敗コード::Vulkan失敗コード;
+use crate::間接照明;
 
 /// レンダラーの生成・描画・破棄で起こりうる失敗を層ごとに束ねた列挙。
 ///

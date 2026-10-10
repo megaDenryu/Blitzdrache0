@@ -4,15 +4,15 @@
 //! 不変条件: 画像を列へ足す順番と台帳が発番するスロットの番号は常に一致する。ここが唯一その2つを同時に進める場所である。
 
 use crate::error::レンダラーError;
-use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチャの用途;
-use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
-use crate::vulkan::材質資源表::packer::fallback_slots::正準の既定テクスチャの解決;
-use crate::vulkan::材質資源表::世代の常駐枚数::世代の常駐枚数;
-use crate::vulkan::材質資源表::supplier::常駐テクスチャ供給元;
-use crate::vulkan::材質資源表::テクスチャ台帳::{スロットの引き当て, テクスチャ台帳};
-use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
-use crate::vulkan::材質資源表::テクスチャスロット::テクスチャスロット;
 use crate::vulkan::texture::縮小段の有無;
+use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチャの用途;
+use crate::vulkan::材質資源表::packer::fallback_slots::正準の既定テクスチャの解決;
+use crate::vulkan::材質資源表::supplier::常駐テクスチャ供給元;
+use crate::vulkan::材質資源表::テクスチャスロット::テクスチャスロット;
+use crate::vulkan::材質資源表::テクスチャ台帳::{スロットの引き当て, テクスチャ台帳};
+use crate::vulkan::材質資源表::世代の常駐枚数::世代の常駐枚数;
+use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
+use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 
 pub(super) struct 常駐の結果 {
     pub(super) 台帳: テクスチャ台帳,

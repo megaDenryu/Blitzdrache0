@@ -12,14 +12,14 @@ use blitz_render::描画束ID;
 
 use crate::描画入力の変換Error;
 
-#[cfg(test)]
-#[path = "プリミティブ描画項目台帳def/読み手tests.rs"]
-mod 読み手tests;
 #[path = "プリミティブ描画項目台帳def/台帳へ戻す発行受け皿def.rs"]
 mod 台帳へ戻す発行受け皿def;
 #[cfg(test)]
 #[path = "プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs"]
 mod 台帳へ戻す発行受け皿tests;
+#[cfg(test)]
+#[path = "プリミティブ描画項目台帳def/読み手tests.rs"]
+mod 読み手tests;
 
 pub use 台帳へ戻す発行受け皿def::台帳へ戻す発行受け皿;
 

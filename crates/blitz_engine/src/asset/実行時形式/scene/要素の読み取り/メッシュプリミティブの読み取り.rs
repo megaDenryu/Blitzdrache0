@@ -3,8 +3,8 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::読取位置;
-use crate::asset::材質スロットの識別子::材質スロットID;
 use crate::asset::メッシュプリミティブdef::メッシュプリミティブ;
+use crate::asset::材質スロットの識別子::材質スロットID;
 
 /// プリミティブ1件の実行時形式でのバイト数。インデックス開始・インデックス数・頂点基準・材質スロットIDの各u32で16バイトになる。
 pub(super) const プリミティブ長: usize = 16;

@@ -9,11 +9,11 @@
 
 use std::collections::BTreeSet;
 
+use super::error::ベイ格子の生成Error;
 use super::升目の座標def::升目の座標;
 use super::升目の表::升目Map;
-use super::error::ベイ格子の生成Error;
-use super::親からの継ぎ方def::親からの継ぎ方;
 use super::木に張った升目def::木に張った升目;
+use super::親からの継ぎ方def::親からの継ぎ方;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 升目をつなぐ木 {

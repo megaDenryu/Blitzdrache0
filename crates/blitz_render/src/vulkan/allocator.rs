@@ -7,38 +7,38 @@
 //!
 //! 参照: _doc/計画/ユビキタス言語.md「操作サービス」「資源型」
 
-#[path = "allocator/専用メモリ付きバッファdef.rs"]
-mod 専用メモリ付きバッファdef;
 #[path = "allocator/buffer.rs"]
 mod buffer;
-#[path = "allocator/コンピュートパイプラインの生成.rs"]
-mod コンピュートパイプラインの生成;
-#[path = "allocator/専用メモリの確保.rs"]
-mod 専用メモリの確保;
-#[path = "allocator/フレームのコマンドバッファ.rs"]
-mod フレームのコマンドバッファ;
 #[path = "allocator/image.rs"]
 mod image;
-#[path = "allocator/画像のメモリ.rs"]
-mod 画像のメモリ;
-#[path = "allocator/メモリの置き場.rs"]
-mod メモリの置き場;
-#[path = "allocator/フレームスロットごとのバッファdef.rs"]
-mod フレームスロットごとのバッファdef;
-#[path = "allocator/巻き戻せる確保の台帳def.rs"]
-mod 巻き戻せる確保の台帳def;
 #[path = "allocator/sampler.rs"]
 mod sampler;
+#[path = "allocator/コンピュートパイプラインの生成.rs"]
+mod コンピュートパイプラインの生成;
 #[path = "allocator/シェーダーモジュールの生成.rs"]
 mod シェーダーモジュールの生成;
+#[path = "allocator/フレームのコマンドバッファ.rs"]
+mod フレームのコマンドバッファ;
+#[path = "allocator/フレームスロットごとのバッファdef.rs"]
+mod フレームスロットごとのバッファdef;
+#[path = "allocator/メモリの置き場.rs"]
+mod メモリの置き場;
+#[path = "allocator/専用メモリの確保.rs"]
+mod 専用メモリの確保;
+#[path = "allocator/専用メモリ付きバッファdef.rs"]
+mod 専用メモリ付きバッファdef;
+#[path = "allocator/巻き戻せる確保の台帳def.rs"]
+mod 巻き戻せる確保の台帳def;
+#[path = "allocator/画像のメモリ.rs"]
+mod 画像のメモリ;
 
 use ash::vk;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
-pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
 pub(crate) use フレームのコマンドバッファ::フレーム記録のコマンド一式;
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
+pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
 pub(crate) use 巻き戻せる確保の台帳def::巻き戻せる確保の台帳;
 
 pub(crate) struct GPU資源の確保係<'デバイス> {

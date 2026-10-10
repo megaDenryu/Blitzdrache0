@@ -3,10 +3,10 @@
 //! 引数の定義は、検査するファイルの並びを受ける3件を`inspection_arguments`が、アセットを焼く5件を
 //! `generation_arguments`が持つ。
 
-#[path = "asset/生成の引数.rs"]
-mod 生成の引数;
 #[path = "asset/検査の引数.rs"]
 mod 検査の引数;
+#[path = "asset/生成の引数.rs"]
+mod 生成の引数;
 
 use super::entry::コマンド項目;
 

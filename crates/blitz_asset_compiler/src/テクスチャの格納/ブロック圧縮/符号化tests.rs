@@ -7,10 +7,10 @@ use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 縮小
 use blitz_engine::テクスチャデータ;
 
 use super::super::ブロックの画素色def::ブロックの画素色;
+use super::rgb565::RGB565の端点色;
 use super::ブロックの符号化::ブロックの画素をbc1の8バイトへ符号化する;
 use super::ブロックの走査::try_rgba8の縮小段をbc1のバイト列へ符号化する;
 use super::参照の復号器::bc1の8バイトをブロックの16画素へ復号する;
-use super::rgb565::RGB565の端点色;
 
 use super::符号化test準備::{calc一様な段, calc二色の縦縞のブロック, calc単色のブロック, calc縦縞の段, 段の色を並べる};
 

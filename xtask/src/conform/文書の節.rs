@@ -12,8 +12,8 @@ use super::リポジトリの中のソースの読み手def::リポジトリの�
 use std::path::{Component, Path};
 
 use super::error::規約検査Error;
-use super::節の参照::節名を抽出する;
 use super::violation::違反;
+use super::節の参照::節名を抽出する;
 use crate::ファイルの走査;
 
 pub fn try_全文書を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {

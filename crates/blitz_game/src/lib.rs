@@ -57,11 +57,11 @@ mod 掃引の答えの対;
 mod 接触;
 #[path = "操作意図.rs"]
 mod 操作意図;
-#[path = "操作意図の命令.rs"]
-mod 操作意図の命令;
 #[cfg(test)]
 #[path = "操作意図tests.rs"]
 mod 操作意図tests;
+#[path = "操作意図の命令.rs"]
+mod 操作意図の命令;
 #[path = "操作軸.rs"]
 mod 操作軸;
 #[path = "最初に触れる面.rs"]
@@ -102,15 +102,15 @@ mod 進行段階;
 mod 進行段階の状態遷移tests;
 #[path = "道順.rs"]
 mod 道順;
+#[cfg(test)]
+#[path = "遮蔽tests.rs"]
+mod 遮蔽tests;
 #[path = "遮蔽と復帰.rs"]
 mod 遮蔽と復帰;
 #[path = "遮蔽の入力.rs"]
 mod 遮蔽の入力;
 #[path = "遮蔽の判定の選択肢.rs"]
 mod 遮蔽の判定の選択肢;
-#[cfg(test)]
-#[path = "遮蔽tests.rs"]
-mod 遮蔽tests;
 #[cfg(test)]
 #[path = "遮蔽の試験の構図.rs"]
 mod 遮蔽の試験の構図;

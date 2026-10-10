@@ -2,10 +2,10 @@
 
 #[path = "table/camera.rs"]
 mod camera;
-#[path = "table/カメラの比較.rs"]
-mod カメラの比較;
 #[path = "table/shadow.rs"]
 mod shadow;
+#[path = "table/カメラの比較.rs"]
+mod カメラの比較;
 
 pub(super) struct 深度契約 {
     pub(super) 領域名: &'static str,

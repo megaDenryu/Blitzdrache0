@@ -4,10 +4,10 @@
 
 use super::error::構造変更の予約Error;
 use super::reservation::構造変更の予約;
-use crate::個体の生存状態def::個体の生存状態;
-use crate::素朴な置き場の見本::{見本の位置, 見本の小さな状態};
 use crate::population::ゲーム世界の個体群;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体の生存状態def::個体の生存状態;
+use crate::素朴な置き場の見本::{見本の位置, 見本の小さな状態};
 
 /// 位置を持つ生存した個体を1つ作って反映する。
 fn 位置を持つ個体を1つ反映する(個体群: &mut ゲーム世界の個体群, 予約: &mut 構造変更の予約) -> ゲーム世界の実行時個体ID {

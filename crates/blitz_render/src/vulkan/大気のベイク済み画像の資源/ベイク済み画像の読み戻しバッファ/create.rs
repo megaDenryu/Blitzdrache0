@@ -3,8 +3,8 @@
 
 use ash::vk;
 
-use super::半精度::{二成分のテクセルのバイト数, 四成分のテクセルのバイト数};
 use super::ベイク済み画像の読み戻しバッファ;
+use super::半精度::{二成分のテクセルのバイト数, 四成分のテクセルのバイト数};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 

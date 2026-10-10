@@ -9,8 +9,8 @@
 use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
-use super::検証列errordef::検証列Error;
 use super::tee::端末とログの両方へ流す出力係;
+use super::検証列errordef::検証列Error;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

@@ -1,9 +1,9 @@
 //! 本体の種別ごとに、本体内で数える行の判定と、数え終わった結果を何の観測にするかを決める。
 
-use super::宣言の分量def::宣言の分量;
-use super::メンバーの行;
 use super::observation::観測;
+use super::メンバーの行;
 use super::型の経路::自己型の経路;
+use super::宣言の分量def::宣言の分量;
 
 pub enum 本体Kind {
     構造体,

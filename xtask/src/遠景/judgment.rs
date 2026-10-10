@@ -7,48 +7,48 @@
 //! 組まない対で厳密に課し、実際に出荷される後処理ありの対へは滲みとして説明できる形に収まっていることを課す。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`第5段階の検査点4
 
-#[path = "judgment/光のにじみの占有範囲.rs"]
-mod 光のにじみの占有範囲;
-#[path = "judgment/光のにじみの発生源.rs"]
-mod 光のにじみの発生源;
-#[path = "judgment/色の差.rs"]
-mod 色の差;
 #[path = "judgment/contour.rs"]
 mod contour;
 #[path = "judgment/gap.rs"]
 mod gap;
-#[cfg(test)]
-#[path = "judgment/隙間tests.rs"]
-mod 隙間tests;
+#[path = "judgment/光のにじみの占有範囲.rs"]
+mod 光のにじみの占有範囲;
+#[path = "judgment/光のにじみの発生源.rs"]
+mod 光のにじみの発生源;
+#[path = "judgment/判定の名前の組み立て.rs"]
+mod 判定の名前の組み立て;
 #[path = "judgment/幾何の契約.rs"]
 mod 幾何の契約;
-#[path = "judgment/画像の対.rs"]
-mod 画像の対;
-#[path = "judgment/画素の区分def.rs"]
-mod 画素の区分def;
-#[path = "judgment/画素の位置def.rs"]
-mod 画素の位置def;
-#[path = "judgment/散布の画素の区分def.rs"]
-mod 散布の画素の区分def;
-#[path = "judgment/散布の幾何.rs"]
-mod 散布の幾何;
-#[path = "judgment/散布の工程.rs"]
-mod 散布の工程;
 #[path = "judgment/影の工程.rs"]
 mod 影の工程;
 #[path = "judgment/影可視度.rs"]
 mod 影可視度;
-#[path = "judgment/判定の名前の組み立て.rs"]
-mod 判定の名前の組み立て;
+#[path = "judgment/散布の工程.rs"]
+mod 散布の工程;
+#[path = "judgment/散布の幾何.rs"]
+mod 散布の幾何;
+#[path = "judgment/散布の画素の区分def.rs"]
+mod 散布の画素の区分def;
+#[path = "judgment/画像の対.rs"]
+mod 画像の対;
+#[path = "judgment/画素の位置def.rs"]
+mod 画素の位置def;
+#[path = "judgment/画素の区分def.rs"]
+mod 画素の区分def;
+#[path = "judgment/色の差.rs"]
+mod 色の差;
+#[cfg(test)]
+#[path = "judgment/隙間tests.rs"]
+mod 隙間tests;
 
 use crate::verify::遠景の検収のパス;
 
 use 光のにじみの占有範囲::にじみの足跡;
-use 色の差::{色の動く向き, 許可域外の色差};
+use 判定の名前の組み立て::{後処理の有無の文字列, 採取の後処理の判定名};
 use 幾何の契約::幾何の実測;
 use 画像の対::検収画像;
 use 画素の区分def::画素の区分;
-use 判定の名前の組み立て::{後処理の有無の文字列, 採取の後処理の判定名};
+use 色の差::{色の動く向き, 許可域外の色差};
 
 use super::error::遠景構図の検収Error;
 use super::provenance::採取の旗;

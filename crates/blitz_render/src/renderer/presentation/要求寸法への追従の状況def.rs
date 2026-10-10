@@ -14,10 +14,10 @@ mod 要求寸法への追従の状況tests;
 
 use super::state::提示状態;
 use super::作り直しても揃わない描画の連続def::{作り直しても揃わない描画の連続, 揃わない描画を数えた結果};
-use crate::描画結果def::見送り理由;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::vulkan::readback::読み戻し対象;
+use crate::描画結果def::見送り理由;
 
 /// 提示資源が要求寸法に追従しているかの状態と、同じ要求寸法で作り直しても揃わない描画の連続の組。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

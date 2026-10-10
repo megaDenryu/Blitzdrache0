@@ -4,7 +4,7 @@ use blitz_math::秒;
 
 use super::super::super::super::アセットの実行時形式の読み書きError;
 use super::super::super::bytes::読取位置;
-use crate::asset::{補間方式::補間Kind, キーフレームのチャンネル::チャンネル};
+use crate::asset::{キーフレームのチャンネル::チャンネル, 補間方式::補間Kind};
 
 const 時刻長: usize = 4;
 

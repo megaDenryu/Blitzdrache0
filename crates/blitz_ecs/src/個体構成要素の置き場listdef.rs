@@ -8,11 +8,11 @@
 use std::any::TypeId;
 use std::collections::HashMap;
 
-use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
+use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 use crate::個体構成要素def::個体構成要素;
+use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
 use crate::個体構成要素の置き場def::個体構成要素の置き場;
 use crate::型を消した置き場def::型を消した置き場;
-use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 
 pub(crate) struct 個体構成要素の置き場List {
     置き場一覧: Vec<Box<dyn 型を消した置き場>>,

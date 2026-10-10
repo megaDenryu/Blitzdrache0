@@ -8,12 +8,8 @@
 //! 入力の遠方環境の画像は遠方環境一式が所有し、この型は2次元配列ビューを借りるだけである。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「派生表現(3-Ib)」
 
-#[path = "派生表現の資源/複写パス.rs"]
-pub(in crate::vulkan) mod 複写パス;
 #[path = "派生表現の資源/create.rs"]
 mod create;
-#[path = "派生表現の資源/派生の立方体画像def.rs"]
-mod 派生の立方体画像def;
 #[path = "派生表現の資源/descriptor.rs"]
 mod descriptor;
 #[path = "派生表現の資源/descriptors.rs"]
@@ -24,30 +20,34 @@ mod images;
 mod inputs;
 #[path = "派生表現の資源/pass.rs"]
 pub(crate) mod pass;
-#[path = "派生表現の資源/生成入力.rs"]
-mod 生成入力;
 #[path = "派生表現の資源/pipelines.rs"]
 mod pipelines;
 #[path = "派生表現の資源/probe.rs"]
 mod probe;
-#[path = "派生表現の資源/反射率積分表ディスクリプタ.rs"]
-mod 反射率積分表ディスクリプタ;
 #[path = "派生表現の資源/反射率積分表の画像def.rs"]
 mod 反射率積分表の画像def;
+#[path = "派生表現の資源/反射率積分表ディスクリプタ.rs"]
+mod 反射率積分表ディスクリプタ;
+#[path = "派生表現の資源/派生の立方体画像def.rs"]
+mod 派生の立方体画像def;
+#[path = "派生表現の資源/生成入力.rs"]
+mod 生成入力;
+#[path = "派生表現の資源/複写パス.rs"]
+pub(in crate::vulkan) mod 複写パス;
 
 use ash::vk;
 
-use crate::遠方環境::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::遠方環境::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
 
 pub(in crate::vulkan) use create::派生表現の解像度;
-pub(in crate::vulkan) use 派生の立方体画像def::派生の立方体画像;
 pub(crate) use inputs::派生表現の生成入力;
 pub(in crate::vulkan) use pipelines::派生表現のシェーダー;
 pub(crate) use probe::{try_派生表現をgpuで焼いて読み戻す, 派生表現を焼く条件};
 pub(in crate::vulkan) use 反射率積分表の画像def::反射率積分表の画像;
+pub(in crate::vulkan) use 派生の立方体画像def::派生の立方体画像;
 
 pub(in crate::vulkan) struct 派生表現の資源 {
     画像: images::派生表現の画像三点,

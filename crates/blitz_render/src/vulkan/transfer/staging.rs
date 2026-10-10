@@ -13,8 +13,8 @@ use ash::vk;
 use super::転送実行環境;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 
 #[derive(Clone, Copy)]
 pub(crate) struct ステージング経由の転送係<'借用> {

@@ -8,8 +8,6 @@ mod buffers;
 mod descriptor;
 #[path = "xpbd計測の資源/params.rs"]
 pub(crate) mod params;
-#[path = "xpbd計測の資源/パスの名前.rs"]
-pub(crate) mod パスの名前;
 #[path = "xpbd計測の資源/passes.rs"]
 mod passes;
 #[path = "xpbd計測の資源/pipelines.rs"]
@@ -20,6 +18,8 @@ mod readback;
 mod run;
 #[path = "xpbd計測の資源/timing.rs"]
 mod timing;
+#[path = "xpbd計測の資源/パスの名前.rs"]
+pub(crate) mod パスの名前;
 
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;

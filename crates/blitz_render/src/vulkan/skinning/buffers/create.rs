@@ -8,11 +8,11 @@ use ash::vk;
 use self::属性のバイト列::to属性のバイト列;
 use super::スキニングバッファ;
 use crate::error::レンダラーError;
-use crate::スキンメッシュ素材def::スキンメッシュ素材;
 use crate::vertex::頂点;
 use crate::vulkan::allocator::巻き戻せる確保の台帳;
 use crate::vulkan::geometry::bytes;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::スキンメッシュ素材def::スキンメッシュ素材;
 
 const 行列バイト長: usize = 64;
 

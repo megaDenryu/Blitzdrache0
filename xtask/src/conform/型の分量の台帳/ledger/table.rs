@@ -19,10 +19,10 @@ mod blitz_render;
 mod blitz_sim;
 #[path = "table/editor_server.rs"]
 mod editor_server;
-#[path = "table/ほかのクレート.rs"]
-mod ほかのクレート;
 #[path = "table/xtask.rs"]
 mod xtask;
+#[path = "table/ほかのクレート.rs"]
+mod ほかのクレート;
 #[path = "table/ネイティブ版エディター.rs"]
 mod ネイティブ版エディター;
 

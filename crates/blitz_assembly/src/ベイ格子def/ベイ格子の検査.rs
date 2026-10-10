@@ -9,10 +9,10 @@
 //! 参照: `_doc/設計/部品カタログと接合点.md`「ベイの継ぎ口の裁定(2026-08-19、札#145のコメント368)」
 
 use super::cell::升目の宣言;
-use super::升目の座標def::升目の座標;
-use super::升目の表::升目Map;
 use super::error::ベイ格子の生成Error;
 use super::side_face::升目の側面;
+use super::升目の座標def::升目の座標;
+use super::升目の表::升目Map;
 
 /// 表のすべての升目の宣言を昇順に見て、最初に見つけた破れを返す。
 pub(super) fn check宣言の破れ(表: &升目Map) -> Result<(), ベイ格子の生成Error> {

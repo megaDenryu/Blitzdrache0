@@ -11,15 +11,15 @@ use crate::expansion::組み立て手順;
 use crate::part::部品ID;
 
 use super::cell::升目の宣言;
-use super::升目の座標def::升目の座標;
 use super::grid::ベイ格子;
-use super::ベイ格子の組み手def::ベイ格子の組み手;
-use super::はめ口の埋め方::{はめ口の値, 壁Kind};
 use super::ornament::壁の外面へ付ける飾り;
-use super::骨格方式の部品の役割def::骨格方式の部品の役割;
+use super::side_face::升目の側面;
+use super::はめ口の埋め方::{はめ口の値, 壁Kind};
+use super::ベイ格子の組み手def::ベイ格子の組み手;
+use super::升目の座標def::升目の座標;
 use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
 use super::骨格方式の役割ごとの部品の識別子の組み手def::骨格方式の役割ごとの部品の識別子の組み手;
-use super::side_face::升目の側面;
+use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 
 const 役割ごとの部品の識別子: [(骨格方式の部品の役割, &str); 8] = [
     (骨格方式の部品の役割::骨格, "一間四方の骨格"),

@@ -5,8 +5,8 @@
 //! パイプラインを1つの関数で順に作ると、後段の失敗ごとに前段の片付けが入れ子になって深くなる。
 
 use super::create::派生表現の解像度;
-use super::派生の立方体画像def::派生の立方体画像;
 use super::反射率積分表の画像def::反射率積分表の画像;
+use super::派生の立方体画像def::派生の立方体画像;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;

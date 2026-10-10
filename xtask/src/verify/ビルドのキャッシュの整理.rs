@@ -13,12 +13,12 @@ mod collect;
 mod error;
 #[path = "ビルドのキャッシュの整理/mode.rs"]
 mod mode;
-#[path = "ビルドのキャッシュの整理/占める容量def.rs"]
-mod 占める容量def;
 #[path = "ビルドのキャッシュの整理/role.rs"]
 mod role;
 #[path = "ビルドのキャッシュの整理/subject.rs"]
 mod subject;
+#[path = "ビルドのキャッシュの整理/占める容量def.rs"]
+mod 占める容量def;
 
 use std::process::ExitCode;
 

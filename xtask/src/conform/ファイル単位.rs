@@ -12,15 +12,17 @@
 
 use std::path::{Path, PathBuf};
 
-use super::宣言の間のコメント行::説明の注釈の行数の検査;
 use super::error::規約検査Error;
 use super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
 use super::report::検査の報告;
 use super::violation::違反;
 use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::宣言の間のコメント行::説明の注釈の行数の検査;
 use super::走査した原文の一覧::走査した原文List;
-use super::{不正なallow, 宣言の間のコメント行, 文書の参照, drop実装, ecsの抽象名, 禁止文字列, 行数, モジュールの取り込みの境界, 剛体の生の3つ組, 試験のディレクトリのレイアウト, two_tier_fold_boundary};
+use super::{
+    drop実装, ecsの抽象名, two_tier_fold_boundary, モジュールの取り込みの境界, 不正なallow, 剛体の生の3つ組, 宣言の間のコメント行, 文書の参照, 禁止文字列, 行数, 試験のディレクトリのレイアウト
+};
 
 /// 生成物と認めたファイルから外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "行数・1つの宣言へ2行以上積んだ説明の注釈・参照パスの実在";

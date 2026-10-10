@@ -8,21 +8,21 @@
 //! 題材の組み立ては`fixture`、加速度の予定は`acceleration_schedule`、参照計算は`cpu_reference`、
 //! 突き合わせは`comparison`、指紋は`sha256`、行の文言は`lines`が持つ。
 
-#[path = "xpbd並列方式の計測/加速度の予定.rs"]
-mod 加速度の予定;
 #[path = "xpbd並列方式の計測/comparison.rs"]
 mod comparison;
 #[path = "xpbd並列方式の計測/cpuの参照計算.rs"]
 mod cpuの参照計算;
-#[path = "xpbd並列方式の計測/計測の題材def.rs"]
-mod 計測の題材def;
 #[path = "xpbd並列方式の計測/lines.rs"]
 mod lines;
 #[path = "xpbd並列方式の計測/sha256.rs"]
 mod sha256;
+#[path = "xpbd並列方式の計測/加速度の予定.rs"]
+mod 加速度の予定;
 #[cfg(test)]
 #[path = "xpbd並列方式の計測/指紋tests.rs"]
 mod 指紋tests;
+#[path = "xpbd並列方式の計測/計測の題材def.rs"]
+mod 計測の題材def;
 
 use std::process::ExitCode;
 

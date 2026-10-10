@@ -12,7 +12,7 @@ mod 描画の発行の節;
 use blitz_render::レンダラー;
 
 use crate::app::終了時の観測一式;
-use crate::reports::{実表示間隔, 描画の発行, game, gpuのフレーム別の標本, gpu時間の表, ストリーミングの要約, 太陽の角度};
+use crate::reports::{game, gpuのフレーム別の標本, gpu時間の表, ストリーミングの要約, 太陽の角度, 実表示間隔, 描画の発行};
 
 pub(crate) fn 終了時報告を出す(観測: &終了時の観測一式<'_>) {
     let 要求 = 観測.報告要求;

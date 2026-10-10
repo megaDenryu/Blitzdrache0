@@ -3,7 +3,7 @@
 //! 各判定の中身は`row_check`(行ごと)、`series_check`(系列どうし)、`altitude_check`(高度)にある。
 
 use super::parse::{try_系列を取る, 状態行};
-use super::{高度の確認, 行の確認, 系列の確認};
+use super::{系列の確認, 行の確認, 高度の確認};
 use crate::acceptance::{判定Error, 判定の名前, 検収Error};
 
 /// 検収が必ず含むことを求める代表時刻。

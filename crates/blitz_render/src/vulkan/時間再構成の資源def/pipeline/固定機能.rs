@@ -14,8 +14,8 @@ use ash::vk;
 use super::super::images::履歴の形式;
 use super::super::setting::即時定数バイト数;
 use crate::error::レンダラーError;
-use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 use crate::vulkan::hdrターゲット::HDR形式;
+use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 
 pub(super) fn try_二枚書きを組み立てる(
     device: &ash::Device,

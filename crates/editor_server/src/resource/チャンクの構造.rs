@@ -12,10 +12,10 @@ use serde::{Deserialize, Serialize};
 
 use super::building::建物の配置;
 use super::チャンクの道路def::チャンクの道路;
-use super::見下ろし図の下書きdef::見下ろし図の下書き;
-use super::散布の設定def::散布の設定;
 use super::散布の個体def::散布の個体;
+use super::散布の設定def::散布の設定;
 use super::検証error::資源の確認Error;
+use super::見下ろし図の下書きdef::見下ろし図の下書き;
 
 /// チャンク構造とは、1チャンクの道路一覧・建物一覧・散布の設定・散布の個体一覧・見下ろし図の下書きをまとめた、
 /// `チャンク/{x}/{z}/構造`のJSON1本ぶんの内容のことである。道路は分岐するため、

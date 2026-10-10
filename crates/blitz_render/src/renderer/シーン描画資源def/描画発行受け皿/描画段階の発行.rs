@@ -18,10 +18,10 @@ use material_resolve::try_calc材質スロットから大域材質idと世代内
 use super::描画対象の材料def::描画対象の材料;
 use super::描画発行受け皿;
 use crate::error::レンダラーError;
-use crate::可視個体の選別::{可視パス, 段別描画範囲};
 use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力};
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::vulkan::シーン描画定数::シーン描画定数;
+use crate::可視個体の選別::{可視パス, 段別描画範囲};
 
 pub(super) fn try_積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>, 段番号: usize, 範囲: 段別描画範囲, 相対の基準原点: カメラ相対の基準原点) -> Result<(), レンダラーError> {
     if 範囲.個体数() == 0 {

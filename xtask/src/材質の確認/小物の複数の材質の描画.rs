@@ -6,16 +6,16 @@
 //! 1条件ぶんの起動と読み戻しは`run`、色の分布の採り方は`material_pixels`、画素の合否は`judgment`、計器の合否は`count_judgment`にある。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「段階導入」E段
 
-#[path = "小物の複数の材質の描画/件数の判定.rs"]
-mod 件数の判定;
 #[path = "小物の複数の材質の描画/error.rs"]
 mod error;
 #[path = "小物の複数の材質の描画/judgment.rs"]
 mod judgment;
-#[path = "小物の複数の材質の描画/材質の画素.rs"]
-mod 材質の画素;
 #[path = "小物の複数の材質の描画/run.rs"]
 mod run;
+#[path = "小物の複数の材質の描画/件数の判定.rs"]
+mod 件数の判定;
+#[path = "小物の複数の材質の描画/材質の画素.rs"]
+mod 材質の画素;
 
 use std::process::ExitCode;
 

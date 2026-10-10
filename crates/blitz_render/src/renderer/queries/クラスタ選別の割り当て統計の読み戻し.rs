@@ -13,12 +13,12 @@
 
 use blitz_math::{ワールド, 位置};
 
-use crate::クラスタ多光源::{try_割り当てを突き合わせて統計を作る, クラスタ選別の割り当て統計, 局所光の影響範囲の球};
 use crate::error::{レンダラーError, 照明問い合わせの梱包Error};
-use crate::ライティング入力def::局所光源列;
 use crate::renderer::レンダラー;
-use crate::描画視点def::描画視点;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::クラスタ多光源::{try_割り当てを突き合わせて統計を作る, クラスタ選別の割り当て統計, 局所光の影響範囲の球};
+use crate::ライティング入力def::局所光源列;
+use crate::描画視点def::描画視点;
 
 impl レンダラー {
     pub fn try_クラスタ選別の割り当て統計を読み戻す(&self, 視点: &描画視点, 局所光源列: &局所光源列) -> Result<クラスタ選別の割り当て統計, レンダラーError> {

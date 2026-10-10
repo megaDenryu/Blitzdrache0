@@ -7,8 +7,8 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::hdrターゲット::HDRターゲット;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::hdrターゲット::HDRターゲット;
 
 pub(crate) const 段数上限: usize = 5;
 const 最小辺PX: u32 = 16;

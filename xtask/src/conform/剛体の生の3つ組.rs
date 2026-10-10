@@ -7,8 +7,8 @@
 
 use std::path::Path;
 
-use super::原文の字句解析::コードだけの行一覧;
 use super::violation::違反;
+use super::原文の字句解析::コードだけの行一覧;
 
 const 対象クレート: &str = "blitz_sim";
 const 対象モジュール一覧: [&str; 3] = ["剛体の状態と作用", "剛体のxpbd", "contact"];

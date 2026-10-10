@@ -4,8 +4,8 @@
 use blitz_file::絶対ファイルパス;
 
 use super::instrument::点光源の影の計器;
-use super::屋内の計測::屋内の領域ごとの平均輝度;
 use super::夜の計測::夜の領域ごとの平均輝度;
+use super::屋内の計測::屋内の領域ごとの平均輝度;
 
 pub(super) fn 屋内の領域の表を表示する(領域一覧: &[屋内の領域ごとの平均輝度]) {
     println!("屋内の領域ごとの平均輝度:");

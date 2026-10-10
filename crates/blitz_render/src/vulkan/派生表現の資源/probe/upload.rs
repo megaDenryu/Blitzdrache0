@@ -6,10 +6,10 @@
 
 use ash::vk;
 
-use crate::遠方環境::derived::遠方環境の内容;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::遠方環境::derived::遠方環境の内容;
 
 pub(super) struct 遠方環境の書き込みバッファ {
     バッファ: 専用メモリ付きバッファ,

@@ -12,8 +12,8 @@ mod finish;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 空パイプライン {
     pub(crate) handle: vk::Pipeline,

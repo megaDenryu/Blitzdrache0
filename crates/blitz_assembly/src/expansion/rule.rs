@@ -10,11 +10,11 @@
 //! 使わない欄が生まれる。
 //! 参照: `_doc/設計/部品カタログと接合点.md`「部品カタログと展開器」
 
-use super::一間四方の骨格の規則def::一間四方の骨格の規則;
-use super::生成の種def::生成の種;
-use super::家の規則def::家の規則;
 use super::instruction::組み立て手順;
+use super::一間四方の骨格の規則def::一間四方の骨格の規則;
+use super::家の規則def::家の規則;
 use super::木の規則def::木の規則;
+use super::生成の種def::生成の種;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 組み立て規則 {

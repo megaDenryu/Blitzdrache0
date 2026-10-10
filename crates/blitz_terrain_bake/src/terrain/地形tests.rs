@@ -6,15 +6,15 @@
 
 #[path = "地形tests/boundary.rs"]
 mod boundary;
+#[path = "地形tests/skirt.rs"]
+mod skirt;
+#[path = "地形tests/structure.rs"]
+mod structure;
 #[path = "地形tests/test準備.rs"]
 mod test準備;
 #[path = "地形tests/地表の高さ.rs"]
 mod 地表の高さ;
 #[path = "地形tests/地表の高さと面.rs"]
 mod 地表の高さと面;
-#[path = "地形tests/skirt.rs"]
-mod skirt;
-#[path = "地形tests/structure.rs"]
-mod structure;
 #[path = "地形tests/頂点だけの焼きtests.rs"]
 mod 頂点だけの焼きtests;

@@ -4,10 +4,10 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
-use crate::asset::描画形状def::描画形状;
-use crate::asset::実行時形式::try_実行時形式からシーンを読む;
-use crate::asset::実行時シーンの複数材質tests::test準備::二材質シーンを作る;
 use crate::asset::実行時シーンtests::静的シーンを作る;
+use crate::asset::実行時シーンの複数材質tests::test準備::二材質シーンを作る;
+use crate::asset::実行時形式::try_実行時形式からシーンを読む;
+use crate::asset::描画形状def::描画形状;
 use crate::asset::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 
 fn 版3バイト列を作る() -> Vec<u8> {

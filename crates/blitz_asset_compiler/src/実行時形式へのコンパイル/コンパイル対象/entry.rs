@@ -8,8 +8,8 @@ use crate::実行時形式の出力ルート;
 use blitz_engine::{アセットID, チャンク座標};
 use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
-use super::super::生成台帳を見て焼く::台帳での扱いKind;
 use super::super::ソースの形式::ソースKind;
+use super::super::生成台帳を見て焼く::台帳での扱いKind;
 
 pub(crate) struct コンパイル対象 {
     pub(crate) id: アセットID,

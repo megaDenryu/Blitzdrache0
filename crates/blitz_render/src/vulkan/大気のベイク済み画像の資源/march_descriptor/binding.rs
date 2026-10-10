@@ -10,9 +10,9 @@ use ash::vk;
 
 use super::経路生成の束縛先;
 use crate::error::レンダラーError;
-use crate::vulkan::大気のベイク済み画像の資源::ディスクリプタの共通;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::大気のベイク済み画像の資源::ディスクリプタの共通;
 
 const 宣言: 宣言した束縛List<4> = 宣言した束縛List::new([
     (束縛番号::new(0), vk::DescriptorType::UNIFORM_BUFFER, vk::ShaderStageFlags::COMPUTE),

@@ -8,11 +8,11 @@
 //! 番号を進めないと、3節とも同じ方位の枝が出て、実データが3つの生え口を持つ意味が絵に出ない。
 
 use super::super::part::部品ID;
-use super::枝の選択肢::{節ごとの枝の候補, 節の枝};
-use super::生成の種def::{展開の用途, 生成の種};
 use super::instruction::{据えた部品の番号, 接合の指示};
 use super::指示の並びの組み手def::指示の並びの組み手;
 use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
+use super::枝の選択肢::{節ごとの枝の候補, 節の枝};
+use super::生成の種def::{展開の用途, 生成の種};
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 pub(super) struct 木の手順の組み手 {

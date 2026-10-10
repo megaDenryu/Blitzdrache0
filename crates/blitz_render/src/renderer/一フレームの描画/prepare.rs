@@ -6,17 +6,17 @@
 //! そのスロットが世代を保持し続けていると見なし、旧世代を永久に退役させられない。
 
 use super::super::cpu区間時間::CPU区間時計;
-use super::super::フレーム進行def::フレームスロット資源;
 use super::super::presentation::描画の始まりに行うこと;
 use super::super::ビュー定数の書き込み::ビュー射影の行列一式;
+use super::super::フレーム進行def::フレームスロット資源;
 use super::super::レンダラー;
-use crate::描画結果def::見送り理由;
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::フレーム描画入力;
-use crate::描画視点def::描画視点;
-use crate::vulkan::材質資源表::材質資源の作業環境;
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::材質資源表::材質資源の作業環境;
+use crate::フレーム描画入力def::フレーム描画入力;
+use crate::描画結果def::見送り理由;
+use crate::描画視点def::描画視点;
 
 pub(in crate::renderer) struct 描画準備 {
     pub(in crate::renderer) cpu区間時計: Option<CPU区間時計>, // CPU区間の計測が有効なら、前の表示を待った後に刻み始めた時計

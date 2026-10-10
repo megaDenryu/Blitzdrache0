@@ -2,8 +2,8 @@
 
 use super::コア資源::コア資源;
 use super::フレーム資源::フレーム資源;
-use crate::フレーム構成def::フレーム構成;
 use crate::renderer::レンダラー;
+use crate::フレーム構成def::フレーム構成;
 
 pub(super) fn レンダラーを組み立てる(コア: コア資源, 資源: フレーム資源, フレーム構成: フレーム構成) -> レンダラー {
     レンダラー {

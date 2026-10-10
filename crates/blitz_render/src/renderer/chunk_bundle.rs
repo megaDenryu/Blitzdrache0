@@ -13,8 +13,8 @@ use super::シーン描画資源def::束追加材料;
 use super::{レンダラー, 付ける資源の材料};
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::描画シーン素材def::描画シーン素材;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::描画シーン素材def::描画シーン素材;
 
 /// 提示が止まっている間に溜めてよい破棄待ちの上限。通常は進行中フレーム数ぶんのフレームで解放されるため、
 /// この水準に達するのは提示が長く止まったときだけである。

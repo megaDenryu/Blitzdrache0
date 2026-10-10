@@ -22,19 +22,19 @@ mod gpu時間;
 mod gpu時間tests;
 #[path = "多光源クラスタ/interior.rs"]
 mod interior;
-#[path = "多光源クラスタ/屋内の判定.rs"]
-mod 屋内の判定;
 #[path = "多光源クラスタ/scale.rs"]
 mod scale;
 #[path = "多光源クラスタ/summary.rs"]
 mod summary;
+#[path = "多光源クラスタ/屋内の判定.rs"]
+mod 屋内の判定;
 
 use std::process::ExitCode;
 
 use error::クラスタ多光源の検収Error;
 
-use crate::多光源の世界::world;
 use crate::verify::検証の出力ルート;
+use crate::多光源の世界::world;
 
 pub fn 多光源クラスタを確認する() -> ExitCode {
     match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {

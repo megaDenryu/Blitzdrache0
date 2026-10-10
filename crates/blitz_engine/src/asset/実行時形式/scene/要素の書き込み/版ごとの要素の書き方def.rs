@@ -2,14 +2,14 @@
 //! テクスチャ1件の書き方と材質1件の書き方と静的物理形状の節の書き方が必ず同じ版から同時に決まることを担当する。
 
 #[cfg(test)]
+use super::texture::版4までのテクスチャを書く;
+use super::texture::{try_版5のテクスチャを書く, テクスチャを書く工程};
+#[cfg(test)]
 use super::材質の種別::版5までの材質1件を書く;
 use super::材質の種別::{try_版6の材質1件を書く, 材質1件を書く工程};
 #[cfg(test)]
 use super::静的物理形状の書き込み::版6までの静的物理形状を書く;
 use super::静的物理形状の書き込み::{try_版7の静的物理形状を書く, 静的物理形状の節を書く工程};
-#[cfg(test)]
-use super::texture::版4までのテクスチャを書く;
-use super::texture::{try_版5のテクスチャを書く, テクスチャを書く工程};
 
 #[derive(Clone, Copy)]
 pub(in crate::asset::実行時形式::scene) struct 版ごとの要素の書き方 {

@@ -3,8 +3,8 @@
 
 use super::材質特徴集合の確認errordef::材質特徴集合の確認Error;
 use super::{材質特徴集合, 金属粗さPBRデータ};
-use crate::asset::実行時シーンtests::原寸だけのrgba8テクスチャを作る;
 use crate::asset::テクスチャの格納::格納済みテクスチャ;
+use crate::asset::実行時シーンtests::原寸だけのrgba8テクスチャを作る;
 
 /// 特徴集合が見るのはテクスチャの有無だけであるため、材料は1x1の白1枚で足りる。
 fn 白の格納済みテクスチャを作る() -> 格納済みテクスチャ {

@@ -10,8 +10,8 @@
 use blitz_collision::shape::任意姿勢の直方体;
 use blitz_math::大域ワールド位置;
 
-use super::super::衝突対象の子形状def::衝突対象の子形状;
 use super::super::子形状識別子def::子形状識別子;
+use super::super::衝突対象の子形状def::衝突対象の子形状;
 use super::super::衝突対象の安定識別子def::衝突対象の安定識別子;
 use crate::チャンク座標;
 

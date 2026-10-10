@@ -11,8 +11,8 @@
 //! 色を`archetype_material`が後から与えるためである。宣言が無いことの是非は`material_declaration_scan`が見る。
 
 use super::inspection::開いた文書の契約検査;
-use super::材質スロットの参照def::材質スロットの参照;
 use super::target::{名前を写す, 対象位置};
+use super::材質スロットの参照def::材質スロットの参照;
 
 /// 白と見なす係数。glTFの既定そのものであり、この値のときだけ「色が与えられていない」と判定する。
 const 白の係数: [f32; 4] = [1.0, 1.0, 1.0, 1.0];

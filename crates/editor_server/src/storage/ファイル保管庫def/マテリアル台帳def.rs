@@ -1,8 +1,8 @@
 //! マテリアル台帳の読み書き。触れるパスは`編集データディレクトリ`が導く1ファイルだけである
 //! (切り出しの根拠: 触れるフィールドが限定された操作の分離。参照: CLAUDE.md「切り出しの根拠義務」第3項)。
 
-use super::編集データディレクトリdef::編集データディレクトリ;
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む};
+use super::編集データディレクトリdef::編集データディレクトリ;
 use crate::resource::マテリアル台帳;
 use crate::storage::{保存要求Error, 読み込みError};
 

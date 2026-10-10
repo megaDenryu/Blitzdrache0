@@ -7,8 +7,8 @@
 
 use super::record::{一標本, 区間の分布, 太陽の角度};
 use crate::acceptance::{検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 use crate::報告の解析::距離区分数;
 
 /// 中央値の鍵。分布の行では開き括弧が鍵へ触れているため、末尾一致で探す。

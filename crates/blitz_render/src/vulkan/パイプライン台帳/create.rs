@@ -9,19 +9,19 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::フレーム構成def::深度プリパス方式;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度形式;
 use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::pipeline::描画の標本数;
 use crate::vulkan::シャドウマップ::シャドウマップ形式;
+use crate::フレーム構成def::深度プリパス方式;
 
-use super::表の構築::{try_三族の表を構築する, 三族の表};
 use super::layouts::材質描画族のレイアウト;
-use super::照明束縛レイアウトdef::照明束縛レイアウト;
 use super::描画先の一意化def::描画先の一意化;
 use super::材質描画族パイプライン台帳;
+use super::照明束縛レイアウトdef::照明束縛レイアウト;
+use super::表の構築::{try_三族の表を構築する, 三族の表};
 
 impl 材質描画族パイプライン台帳 {
     /// `シーンカラー形式`はシーンの処理位置の色添付の形式である(ポスト処理があればHDR中間画像、無ければスワップチェーン)。

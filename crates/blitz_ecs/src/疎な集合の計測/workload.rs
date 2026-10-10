@@ -7,10 +7,10 @@
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
-use crate::素朴な置き場の見本::{見本の位置, 見本の小さな状態};
-use crate::population::構造変更::構造変更の予約;
 use crate::population::ゲーム世界の個体群;
+use crate::population::構造変更::構造変更の予約;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::素朴な置き場の見本::{見本の位置, 見本の小さな状態};
 
 pub(super) fn 一体ずつの生成と破棄の所要時間を測る(個体数: u32) -> Duration {
     let mut 個体群 = ゲーム世界の個体群::default();

@@ -15,12 +15,12 @@
 use blitz_design_verification::{数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 設計概念の識別用情報};
 
 use super::旅行者の歩行を数え上げる領域;
-use crate::tests::現在地のビット表現def::現在地のビット表現;
 use crate::tests::広場の端と代表の現在地::{広場の内側と同じマスに載る現在地, 広場の内側の現在地, 広場の東の端の現在地};
 use crate::tests::旅行者の名指し::{旅行者の出来事を名指す, 旅行者の意図を名指す, 旅行者の現在地を名指す, 歩行の状態遷移の規則を名指す};
-use crate::歩行方向def::歩行方向;
+use crate::tests::現在地のビット表現def::現在地のビット表現;
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command};
+use crate::歩行方向def::歩行方向;
 
 impl 有限に数え上げられる領域 for 旅行者の歩行を数え上げる領域 {
     type 状態 = 旅行者の居場所;

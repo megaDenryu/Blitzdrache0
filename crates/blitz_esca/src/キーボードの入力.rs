@@ -5,8 +5,8 @@
 
 use blitz_design::{MRawInput, MUninterpretedInput, M不変Data, M解釈関数};
 
-use crate::歩行方向def::歩行方向;
 use crate::旅行者::旅行者の意図Command;
+use crate::歩行方向def::歩行方向;
 
 /// キーボードの上下左右キー押下状態を表す生シグナルDTO。ゲーム意味論を持たず、物理的な押下状態のみを保持する。
 /// 同じ真偽の4つを位置の引数で受ける生成の口を置かず、何も押していない既定の値からキーごとの口で1つずつ置き換えるのは、取り違えても型が通るためである。

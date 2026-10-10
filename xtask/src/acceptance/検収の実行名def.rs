@@ -8,17 +8,17 @@
 //! 破れは書き出しの後の読み戻しで初めて出る。受け入れる文字列の決め事は`validation`が持ち、
 //! 実行時の構築と原文の構築がどちらもそこを通る。
 
+#[path = "検収の実行名def/validation.rs"]
+pub(super) mod validation;
 #[cfg(test)]
 #[path = "検収の実行名def/使っている実行名tests.rs"]
 mod 使っている実行名tests;
 #[cfg(test)]
-#[path = "検収の実行名def/違反している文字tests.rs"]
-mod 違反している文字tests;
-#[path = "検収の実行名def/validation.rs"]
-pub(super) mod validation;
-#[cfg(test)]
 #[path = "検収の実行名def/検証tests.rs"]
 mod 検証tests;
+#[cfg(test)]
+#[path = "検収の実行名def/違反している文字tests.rs"]
+mod 違反している文字tests;
 
 use std::borrow::Cow;
 

@@ -7,11 +7,11 @@
 //! 升目」にしないのは、人が最初に置いた升目が建物の起点であるという編集の実感と合わないためである。
 
 use super::cell::升目の宣言;
-use super::升目の座標def::升目の座標;
-use super::升目の表::升目Map;
 use super::error::ベイ格子の生成Error;
 use super::grid::ベイ格子;
 use super::ベイ格子の検査::check宣言の破れ;
+use super::升目の座標def::升目の座標;
+use super::升目の表::升目Map;
 use super::升目をつなぐ木def::升目をつなぐ木;
 
 pub struct ベイ格子の組み手 {

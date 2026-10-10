@@ -8,8 +8,8 @@ use blitz_math::大域ワールド位置;
 
 use crate::cascade::多段;
 use crate::error::レンダラーError;
-use crate::描画視点def::描画視点;
 use crate::vulkan::uniform::ビュー定数内容;
+use crate::描画視点def::描画視点;
 
 /// ビュー定数へ載る2本の行列を、フレーム型から生値へ戻した形。2本を1つにするのは、どちらも同じ
 /// `[[f32; 4]; 4]`であり、引数として並べると取り違えが型検査に掛からないためである。

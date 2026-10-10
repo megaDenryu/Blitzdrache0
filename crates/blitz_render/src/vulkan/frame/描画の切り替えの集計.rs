@@ -10,8 +10,8 @@
 use std::cell::Cell;
 
 use super::record_counts::記録側の計数;
-use crate::可視個体の選別::{可視ID列を読むパス数, 可視パス};
 use crate::vulkan::材質資源表::大域材質ID;
+use crate::可視個体の選別::{可視ID列を読むパス数, 可視パス};
 
 /// 1つのパスぶんの記録。触れるのは自分のパスの3つの回数と直前の材質IDだけである。
 #[derive(Default)]

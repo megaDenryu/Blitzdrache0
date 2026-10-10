@@ -6,12 +6,12 @@
 
 #[path = "複数材質の本体/read.rs"]
 mod read;
+#[path = "複数材質の本体/write.rs"]
+mod write;
 #[path = "複数材質の本体/形状の読み取り.rs"]
 mod 形状の読み取り;
 #[path = "複数材質の本体/材質スロットの確認.rs"]
 mod 材質スロットの確認;
-#[path = "複数材質の本体/write.rs"]
-mod write;
 
 pub(super) use read::try_マルチマテリアル本体を読む;
 pub(super) use write::try_マルチマテリアル本体を書く;

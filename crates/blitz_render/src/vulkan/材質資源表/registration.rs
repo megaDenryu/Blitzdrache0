@@ -10,17 +10,17 @@
 
 #[path = "registration/entry.rs"]
 mod entry;
-#[path = "registration/保持材質.rs"]
-mod 保持材質;
 #[path = "registration/minting.rs"]
 mod minting;
+#[path = "registration/保持材質.rs"]
+mod 保持材質;
 
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
-use crate::描画対象素材def::描画対象素材;
 use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
+use crate::描画対象素材def::描画対象素材;
 
-use super::梱包対象材質::梱包対象材質;
 use super::テクスチャid::テクスチャID;
+use super::梱包対象材質::梱包対象材質;
 
 use minting::安定IDの発番;
 

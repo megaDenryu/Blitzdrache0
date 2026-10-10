@@ -7,9 +7,9 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
-use crate::asset::実行時形式::try_実行時形式からシーンを読む;
-use crate::asset::実行時シーンtests::静的シーンを作る;
 use crate::asset::アセットの実行時形式の読み書きError;
+use crate::asset::実行時シーンtests::静的シーンを作る;
+use crate::asset::実行時形式::try_実行時形式からシーンを読む;
 use crate::静的物理形状::静的物理形状test準備::calc建物1棟の静的物理形状;
 use crate::静的物理形状::静的物理形状の生成Error;
 

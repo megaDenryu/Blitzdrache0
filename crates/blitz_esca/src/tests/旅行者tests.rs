@@ -6,8 +6,8 @@
 use blitz_math::メートル;
 
 use super::一つの区域test準備::{現在地, 経過, 長方形の端};
-use crate::歩行方向def::歩行方向;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地, 歩行の規則};
+use crate::歩行方向def::歩行方向;
 use blitz_design::状態遷移成功結果;
 
 // 境界に届かない、東西と南北に2000メートルの広場。

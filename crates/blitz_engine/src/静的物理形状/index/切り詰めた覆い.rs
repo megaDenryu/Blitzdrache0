@@ -21,9 +21,9 @@
 use blitz_collision::shape::大域の軸平行の直方体;
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
-use super::覆いが跨ぐチャンク座標の矩形def::覆いが跨ぐチャンク座標の矩形;
 use super::error::静的世界の候補の選別Error;
 use super::query::{check位置が有限であること, check掃引の入力が覆いを組める値であること, 静的世界の候補の選別};
+use super::覆いが跨ぐチャンク座標の矩形def::覆いが跨ぐチャンク座標の矩形;
 use crate::世界への問い合わせ::問い合わせ完全性;
 
 impl<'形状> 静的世界の候補の選別<'形状> {

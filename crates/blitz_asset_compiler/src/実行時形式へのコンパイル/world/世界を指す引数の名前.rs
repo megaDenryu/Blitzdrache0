@@ -4,8 +4,8 @@
 
 use super::一間四方の骨格の並びの宣言::一間四方の骨格の並びKind;
 use super::家の並びの宣言::家の並びの規模Kind;
-use super::頂点量の診断世界の宣言::{粗い原型, 細かい原型};
 use super::対象世界;
+use super::頂点量の診断世界の宣言::{粗い原型, 細かい原型};
 
 const 板の世界: &str = "chunk_world";
 const 地形の世界: &str = "terrain_world";

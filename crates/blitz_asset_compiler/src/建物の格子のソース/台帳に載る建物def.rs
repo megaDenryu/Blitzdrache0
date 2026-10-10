@@ -5,8 +5,8 @@
 //! 揃わないまま1つのチャンクへ焼かれる。組で持てば、台帳を写し取った時点で両方の世代が揃う。
 
 use super::error::建物の格子のソースエラー;
-use super::格子由来の建物定義def::格子由来の建物定義;
 use super::source::建物の格子ソース;
+use super::格子由来の建物定義def::格子由来の建物定義;
 use crate::実行時形式へのコンパイル::建物定義ID;
 
 #[derive(Debug, Clone, PartialEq)]

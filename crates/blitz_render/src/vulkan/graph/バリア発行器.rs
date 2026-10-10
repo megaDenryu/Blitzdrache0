@@ -4,10 +4,10 @@
 
 use ash::vk;
 
-use super::バリアの導出::画像バリア記述;
-use super::バッファバリアの導出::バッファバリア記述;
-use super::バッファの登録簿::バッファレジストリ;
 use super::registry::画像レジストリ;
+use super::バッファの登録簿::バッファレジストリ;
+use super::バッファバリアの導出::バッファバリア記述;
+use super::バリアの導出::画像バリア記述;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 pub(super) struct バリア発行器<'a> {

@@ -53,11 +53,11 @@ mod 一時ファイル経由の書き込みdef;
 #[cfg(test)]
 #[path = "一時ファイル経由の書き込みtests.rs"]
 mod 一時ファイル経由の書き込みtests;
-#[path = "名前の字の検査.rs"]
-mod 名前の字の検査;
 #[cfg(test)]
 #[path = "名前tests.rs"]
 mod 名前tests;
+#[path = "名前の字の検査.rs"]
+mod 名前の字の検査;
 #[path = "名前を作れない理由def.rs"]
 mod 名前を作れない理由def;
 #[path = "拡張子def.rs"]

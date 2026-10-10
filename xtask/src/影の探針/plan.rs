@@ -4,22 +4,22 @@
 
 #[path = "plan/axis.rs"]
 mod axis;
-#[path = "plan/軸ごとの条件.rs"]
-mod 軸ごとの条件;
 #[path = "plan/case.rs"]
 mod case;
-#[path = "plan/計測世界def.rs"]
-mod 計測世界def;
 #[path = "plan/周回数.rs"]
 mod 周回数;
+#[path = "plan/計測世界def.rs"]
+mod 計測世界def;
+#[path = "plan/軸ごとの条件.rs"]
+mod 軸ごとの条件;
 
 use super::error::律速切り分けの計測Error;
 
 pub(in crate::影の探針) use axis::振る軸;
-pub(in crate::影の探針) use 軸ごとの条件::軸の条件一覧;
 pub(in crate::影の探針) use case::{条件の時刻, 計測条件};
-pub(in crate::影の探針) use 計測世界def::計測世界;
 pub(in crate::影の探針) use 周回数::決める as 周回数を決める;
+pub(in crate::影の探針) use 計測世界def::計測世界;
+pub(in crate::影の探針) use 軸ごとの条件::軸の条件一覧;
 
 pub(super) struct 実行の指定 {
     pub(super) 軸: 振る軸,

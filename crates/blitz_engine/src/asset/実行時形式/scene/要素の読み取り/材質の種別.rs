@@ -6,8 +6,8 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use super::材質の要素::{地表の層の重ね合わせの種別番号, 金属粗さPBRの種別番号};
 use super::texture::テクスチャを読む工程;
+use super::材質の要素::{地表の層の重ね合わせの種別番号, 金属粗さPBRの種別番号};
 use super::{pbr_material_body, 地表の層の重ね合わせの本体};
 use crate::asset::マテリアルデータdef::マテリアルデータ;
 

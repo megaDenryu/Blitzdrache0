@@ -6,19 +6,19 @@
 //!
 //! 本番のフレーム記録と同じパス宣言(`pass`)を同じレンダーグラフへ積むため、バリアの導出も本番と同じ経路を通る。
 
-#[path = "probe/読み戻しの受け皿.rs"]
-mod 読み戻しの受け皿;
 #[path = "probe/record.rs"]
 mod record;
 #[path = "probe/検証観測def.rs"]
 mod 検証観測def;
+#[path = "probe/読み戻しの受け皿.rs"]
+mod 読み戻しの受け皿;
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件};
-use crate::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 
 pub(crate) use 検証観測def::検証観測;
 

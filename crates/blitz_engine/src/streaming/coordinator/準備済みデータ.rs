@@ -5,7 +5,7 @@
 
 use super::ストリーミング調停;
 
-use crate::streaming::{チャンク集合差分def::準備完了結果, チャンク状態def::チャンク状態, coordinator_error::ストリーミング調停Error, リセット世代def::リセット世代};
+use crate::streaming::{coordinator_error::ストリーミング調停Error, チャンク状態def::チャンク状態, チャンク集合差分def::準備完了結果, リセット世代def::リセット世代};
 use crate::チャンク座標;
 
 impl ストリーミング調停 {

@@ -3,7 +3,7 @@
 use blitz_engine::高さ場::{高さ場, 高さ場諸元};
 use blitz_math::{メートル, 大域メートル};
 
-use super::{細分点の走査def, grid, sink, 遠景の沈み統計};
+use super::{grid, sink, 細分点の走査def, 遠景の沈み統計};
 
 #[test]
 fn 平面でも安全幅だけ沈み正の隙間を作る() {

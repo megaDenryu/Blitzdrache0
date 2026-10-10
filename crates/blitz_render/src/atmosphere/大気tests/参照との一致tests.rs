@@ -7,16 +7,16 @@
 use blitz_math::メートル;
 
 use super::super::{大気内観測点, 天頂余弦, 消散媒体};
-use super::参照データの解析::読み解く;
 use super::reference_record::参照レコード;
+use super::参照データの解析::読み解く;
 use crate::atmosphere::narrowing::実数へ狭める;
 
+#[path = "参照との一致tests/スカラー場tests.rs"]
+mod スカラー場tests;
 #[path = "参照との一致tests/幾何tests.rs"]
 mod 幾何tests;
 #[path = "参照との一致tests/積分tests.rs"]
 mod 積分tests;
-#[path = "参照との一致tests/スカラー場tests.rs"]
-mod スカラー場tests;
 
 pub(super) const 参照本文: &str = include_str!("../../../data/bruneton_reference.txt");
 

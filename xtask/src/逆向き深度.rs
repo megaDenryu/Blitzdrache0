@@ -2,18 +2,18 @@
 
 #[path = "逆向き深度/compare.rs"]
 mod compare;
-#[path = "逆向き深度/深度画像def.rs"]
-mod 深度画像def;
 #[path = "逆向き深度/error.rs"]
 mod error;
-#[path = "逆向き深度/重なりの反例.rs"]
-mod 重なりの反例;
 #[path = "逆向き深度/plan.rs"]
 mod plan;
-#[path = "逆向き深度/精度の反例.rs"]
-mod 精度の反例;
 #[path = "逆向き深度/run.rs"]
 mod run;
+#[path = "逆向き深度/深度画像def.rs"]
+mod 深度画像def;
+#[path = "逆向き深度/精度の反例.rs"]
+mod 精度の反例;
+#[path = "逆向き深度/重なりの反例.rs"]
+mod 重なりの反例;
 
 use std::process::ExitCode;
 

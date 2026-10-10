@@ -9,13 +9,13 @@ use ash::vk;
 use super::毎フレーム書き換える段別ジオメトリdef::毎フレーム書き換える段別ジオメトリ;
 use crate::draw_bundle_id::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
-use crate::詳細段のメッシュ::メッシュ素材;
-use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
 use crate::vulkan;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::描画シーン素材def::頂点の原点からの距離の上限;
+use crate::詳細段のメッシュ::メッシュ素材;
 
 pub(super) enum 段別ジオメトリ {
     読込時に一度だけ書いた頂点(Vec<vulkan::geometry::ジオメトリバッファ>), // 詳細段の昇順に並んだ非空の列。全フレームスロットが同じバッファを読む

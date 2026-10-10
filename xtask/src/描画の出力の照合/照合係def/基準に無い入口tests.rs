@@ -1,7 +1,7 @@
 use super::super::入口の実行係def::入口の実行係;
 use super::super::基準のラベルdef::基準のラベル;
-use super::super::基準の表のファイルdef::基準の表のファイル;
 use super::super::基準の表def::基準Map;
+use super::super::基準の表のファイルdef::基準の表のファイル;
 use super::super::照合errordef::描画の出力の照合Error;
 use super::super::走査の範囲def::走査の範囲;
 use super::描画の出力の照合係;

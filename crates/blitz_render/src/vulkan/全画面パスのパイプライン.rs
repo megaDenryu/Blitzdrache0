@@ -11,8 +11,8 @@ mod 固定機能;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 /// 前提: 全ポストプロセスシェーダーの頂点エントリはこの名前で統一する(tonemap.slang/bloom.slang)。
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";

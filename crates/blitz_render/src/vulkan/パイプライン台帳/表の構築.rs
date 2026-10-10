@@ -13,9 +13,9 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::pipeline::色パスの深度状態;
 
 use super::create::台帳の成分;
+use super::layouts::材質描画族のレイアウト;
 use super::デバイスパイプライン供給元::{デバイスパイプライン供給元, パイプラインを破棄する, 材質描画族のシェーダー};
 use super::パイプライン記載表def::パイプライン記載表;
-use super::layouts::材質描画族のレイアウト;
 use super::必要なキー;
 
 pub(super) type 三族の表 = (パイプライン記載表<vk::Pipeline>, パイプライン記載表<vk::Pipeline>, パイプライン記載表<vk::Pipeline>);

@@ -128,11 +128,11 @@ mod 交差の費用の計測;
 #[path = "地面の三角形def/参照の実装との一致tests.rs"]
 mod 参照の実装との一致tests;
 #[cfg(test)]
+#[path = "地面の三角形def/地面test準備.rs"]
+mod 地面test準備;
+#[cfg(test)]
 #[path = "地面の三角形def/地面の三角形tests.rs"]
 mod 地面の三角形tests;
 #[cfg(test)]
 #[path = "地面の三角形def/線形に走査する参照の実装.rs"]
 mod 線形に走査する参照の実装;
-#[cfg(test)]
-#[path = "地面の三角形def/地面test準備.rs"]
-mod 地面test準備;

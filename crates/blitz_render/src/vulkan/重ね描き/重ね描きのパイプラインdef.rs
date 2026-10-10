@@ -10,8 +10,8 @@ use ash::vk;
 
 use super::重ね描きのプッシュ定数def::プッシュ定数のバイト長;
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(super) struct 重ね描きのパイプライン {
     pub(super) 線: vk::Pipeline,

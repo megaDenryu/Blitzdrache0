@@ -5,10 +5,10 @@
 //! 注意: 露出状態を進行中フレームのスロット別に分けてはならない。分けるとNフレームがN-2フレームの状態を読む別系列ができる。
 
 use super::記憶バッファ::記憶バッファ;
-use crate::自動露出::ビン数;
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::自動露出::ビン数;
 
 /// ヒストグラムのバッファが持つ要素数。ビンの本数に、0以下の枠と非有限の枠を足した数である。
 /// 注意: `shaders/auto_exposure_scale.slang`の`histogramSlotCount`と同じ値でなければならない。この式そのものは

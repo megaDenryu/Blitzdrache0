@@ -2,18 +2,18 @@
 //! 版1専用のメタデータ型を残して変換で最新版へ写すため、最新版の型に「版1にはこの欄が無い」という分岐が入り込まない。
 
 #[cfg(test)]
-#[path = "v1/変換tests.rs"]
-mod 変換tests;
-#[cfg(test)]
 #[path = "v1/write.rs"]
 mod write;
+#[cfg(test)]
+#[path = "v1/変換tests.rs"]
+mod 変換tests;
 
 use std::collections::HashSet;
 
 use super::super::scene::bytes::読取位置;
 use super::super::アセットの実行時形式の読み書きError;
 use super::bytes;
-use crate::asset::{アセットメタデータdef::アセットメタデータ, catalog::ファイルに書くカタログ, 高さ場の標本数};
+use crate::asset::{catalog::ファイルに書くカタログ, アセットメタデータdef::アセットメタデータ, 高さ場の標本数};
 
 /// 版1の容量メタデータ。u64を3つ持つ。テクスチャの欄は版2と同じく展開済みで数えたバイト数である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

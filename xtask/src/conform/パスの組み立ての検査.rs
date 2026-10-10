@@ -16,11 +16,11 @@ mod 試験の範囲の追跡def;
 
 use std::path::Path;
 
+use super::violation::違反;
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::不正なallow::試験のディレクトリ名か;
 use super::原文の字句解析::{字句の区分, 字句へ分ける};
 use super::試験のファイル::試験のためのファイルか;
-use super::violation::違反;
-use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use 試験の範囲の追跡def::試験の範囲の追跡;
 
 /// パスの基底のクレートの置き場の表記。ここより下は検査しない。

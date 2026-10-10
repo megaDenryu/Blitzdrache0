@@ -12,11 +12,11 @@
 
 use super::super::part::部品ID;
 use super::frame_extension::{継ぎ足しの指定, 連なりを伸ばせるか};
-use super::骨格へ張る床def::骨格へ張る床;
-use super::一間四方の骨格の手順の組み手def::一間四方の骨格の手順の組み手;
-use super::生成の種def::生成の種;
 use super::instruction::組み立て手順;
 use super::はめ口へ入れるものdef::はめ口の指定;
+use super::一間四方の骨格の手順の組み手def::一間四方の骨格の手順の組み手;
+use super::生成の種def::生成の種;
+use super::骨格へ張る床def::骨格へ張る床;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 一間四方の骨格の規則 {

@@ -5,11 +5,11 @@
 //! 組み合わせが書き間違いだけで成立する。
 
 use crate::renderer::レンダラー;
-use crate::描画視点def::描画視点;
 use crate::vulkan::frame::描画対象入力;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::材質資源表::資源表世代の束縛;
 use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::描画視点def::描画視点;
 
 impl レンダラー {
     pub(super) fn to描画対象入力(

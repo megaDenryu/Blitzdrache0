@@ -53,11 +53,11 @@ mod 移動の結果;
 #[cfg(test)]
 #[path = "移動/稜を越えるtests.rs"]
 mod 稜を越えるtests;
-#[path = "移動/胴体の移動の規則.rs"]
-mod 胴体の移動の規則;
 #[cfg(test)]
 #[path = "移動/胴体の移動tests.rs"]
 mod 胴体の移動tests;
+#[path = "移動/胴体の移動の規則.rs"]
+mod 胴体の移動の規則;
 #[cfg(test)]
 #[path = "移動/胴体の移動の試験の助け.rs"]
 mod 胴体の移動の試験の助け;

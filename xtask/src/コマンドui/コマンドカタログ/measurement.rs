@@ -4,16 +4,16 @@
 //! 引数の定義は、条件の多い4件をコマンドごとの別ファイルが持ち、文字列3つと数1つで足りる2件は
 //! このファイルが直接持つ。
 
-#[path = "measurement/費用の引数.rs"]
-mod 費用の引数;
 #[path = "measurement/ow4_bench_arguments.rs"]
 mod ow4_bench_arguments;
-#[path = "measurement/影の欠落の引数.rs"]
-mod 影の欠落の引数;
-#[path = "measurement/影の探針の引数.rs"]
-mod 影の探針の引数;
 #[path = "measurement/xpbdソルバーの計測の引数.rs"]
 mod xpbdソルバーの計測の引数;
+#[path = "measurement/影の探針の引数.rs"]
+mod 影の探針の引数;
+#[path = "measurement/影の欠落の引数.rs"]
+mod 影の欠落の引数;
+#[path = "measurement/費用の引数.rs"]
+mod 費用の引数;
 
 use super::argument::省略したときの扱い::{受け付けずに聞き直す, 実装の既定に任せる};
 use super::argument::{引数定義, 選択肢};

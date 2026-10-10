@@ -10,9 +10,9 @@ mod 固定機能;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(super) struct 時間再構成のパイプライン(全画面パスのパイプライン);
 

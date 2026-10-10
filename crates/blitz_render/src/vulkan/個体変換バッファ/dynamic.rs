@@ -14,9 +14,9 @@ use super::bytes;
 use super::content::個体変換内容;
 use super::reference::個体レコード参照;
 use crate::error::{フレーム入力不一致Error, レンダラーError};
-use crate::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 use crate::vulkan::allocator::フレームスロットごとのバッファ;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
 /// 動く個体を持つ描画対象の個体レコードを、フレームスロットごとのホスト可視バッファで持つ置き場。
 ///

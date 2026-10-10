@@ -11,13 +11,13 @@ use blitz_math::{メートル, メートル毎秒};
 
 use super::一つの区域test準備::{現在地, 経過};
 use super::地点と経路test準備::{封鎖できる経路を指す, 試験の地図を組む, 試験の規則を組む};
-use crate::歩行方向def::歩行方向;
 use crate::キーボードの入力::キーボード歩行入力;
 use crate::地点と経路::地点と経路の図式::地点Id;
 use crate::地点と経路::{区域の空間制約, 点を含む地点の検索Error, 経路の開閉の状態, 経路の開閉の状態Parameter};
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地, 歩行の規則};
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
+use crate::歩行方向def::歩行方向;
 use blitz_design::状態遷移成功結果;
 
 // 閉じている経路の名前を並べた開閉の状態と、その速さの身体から組む歩行の規則。

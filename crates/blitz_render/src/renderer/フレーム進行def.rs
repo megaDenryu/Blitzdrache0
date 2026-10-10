@@ -16,8 +16,8 @@ use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::allocator::フレーム記録のコマンド一式;
 use crate::vulkan::frame::{フレームのGPU命令を積むコマンドバッファ, フレームの記録の実行環境};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use フレームスロット巡回def::フレームスロット巡回;
 
 pub(super) use フレームスロット巡回def::フレーム結末;

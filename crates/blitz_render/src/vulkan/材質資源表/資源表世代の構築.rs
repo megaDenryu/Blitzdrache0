@@ -5,22 +5,22 @@
 //! 構築の失敗で表示中の絵が壊れない。常駐枚数の判定を最初に置くのは、ディスクリプタを1つも作る前に超過を返すためである。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」
 
-#[path = "資源表世代の構築/世代の完成の確認.rs"]
-mod 世代の完成の確認;
 #[path = "資源表世代の構築/residency.rs"]
 mod residency;
+#[path = "資源表世代の構築/世代の完成の確認.rs"]
+mod 世代の完成の確認;
 
 use crate::error::レンダラーError;
 
 use super::capacity::テクスチャ表レイアウト容量;
 use super::fallback_usage::正準の既定テクスチャの用途;
 use super::generation::{世代の中身, 資源表世代};
-use super::資源表世代id::資源表世代ID;
-use super::梱包対象材質::梱包対象材質;
 use super::packer;
-use super::世代の常駐枚数::世代の常駐枚数;
 use super::supplier::常駐テクスチャ供給元;
 use super::テクスチャ台帳::必要枚数を数える;
+use super::世代の常駐枚数::世代の常駐枚数;
+use super::梱包対象材質::梱包対象材質;
+use super::資源表世代id::資源表世代ID;
 
 type 構築結果<供給元> = Result<資源表世代<<供給元 as 常駐テクスチャ供給元>::常駐画像, <供給元 as 常駐テクスチャ供給元>::世代付属資源>, レンダラーError>;
 

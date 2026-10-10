@@ -3,8 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::数値の確認::{check最小件数以上であること, check正の有限数であること, check非負の有限数であること};
 use super::position::位置3次元;
+use super::数値の確認::{check最小件数以上であること, check正の有限数であること, check非負の有限数であること};
 use super::検証error::資源の確認Error;
 
 /// チャンクの道路とは、1チャンク内(またはチャンクをまたぐ道路のうちそのチャンクへ

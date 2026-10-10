@@ -14,8 +14,8 @@
 use blitz_collision::shape::軸平行の直方体;
 use blitz_math::ローカル;
 
-use super::衝突対象の子形状def::衝突対象の子形状;
 use super::error::{軸名一覧, 静的物理形状の生成Error};
+use super::衝突対象の子形状def::衝突対象の子形状;
 use super::衝突対象の安定識別子def::衝突対象の安定識別子;
 use crate::asset::チャンクの基準原点からの許容メートル;
 

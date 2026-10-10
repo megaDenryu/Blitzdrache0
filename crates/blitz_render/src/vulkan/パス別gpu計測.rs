@@ -5,38 +5,38 @@
 //! `フレーム別`は既定では採らない状態であり、計測の起動指定だけが記録を始めさせる。
 //! 参照: `_doc/設計/レンダーグラフ.md`「GPU計測」。
 
-#[path = "パス別gpu計測/合成区間の宣言def.rs"]
-mod 合成区間の宣言def;
 #[path = "パス別gpu計測/create.rs"]
 mod create;
-#[path = "パス別gpu計測/フレーム別の標本def.rs"]
-mod フレーム別の標本def;
 #[path = "パス別gpu計測/pass_time_window.rs"]
 mod pass_time_window;
-#[path = "パス別gpu計測/クエリプールdef.rs"]
-mod クエリプールdef;
 #[path = "パス別gpu計測/readback.rs"]
 mod readback;
+#[path = "パス別gpu計測/クエリプールdef.rs"]
+mod クエリプールdef;
 #[path = "パス別gpu計測/パスのクエリの対応def.rs"]
 mod パスのクエリの対応def;
+#[path = "パス別gpu計測/フレーム別の標本def.rs"]
+mod フレーム別の標本def;
+#[path = "パス別gpu計測/合成区間の宣言def.rs"]
+mod 合成区間の宣言def;
 #[path = "パス別gpu計測/読み取り待ちのクエリ対応表def.rs"]
 mod 読み取り待ちのクエリ対応表def;
 
-pub(crate) use 合成区間の宣言def::合成区間の宣言;
 pub(crate) use パスのクエリの対応def::パスのクエリの対応;
+pub(crate) use 合成区間の宣言def::合成区間の宣言;
 
 use std::collections::HashMap;
 
 use ash::vk;
 
-use フレーム別の標本def::フレーム別の記録;
 use pass_time_window::パス時間の窓;
+use フレーム別の標本def::フレーム別の記録;
 use 読み取り待ちのクエリ対応表def::読み取り待ちのクエリ対応表;
 
-use crate::フレーム描画入力def::布の進める刻み数;
-use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 use crate::vulkan::frame::record::布シミュレーションの一刻みのパス数;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
+use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
+use crate::フレーム描画入力def::布の進める刻み数;
 
 /// 布を除いてグラフが1フレームに持てるパス数の上限。
 /// M7の光のにじみピラミッド(判断41)で8→16、M9の布シミュレーション(判断54: 約8パス追加)で16→32、

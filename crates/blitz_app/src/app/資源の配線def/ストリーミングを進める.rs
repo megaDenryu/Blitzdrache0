@@ -4,10 +4,10 @@
 //! いつ呼ばれるか: 1描画に1度、カメラ更新の直後である。
 
 use super::資源の配線;
-use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::app::streaming::ストリーミング進行の材料;
-use crate::app::時間進行配線def::描画機会の番号;
 use crate::app::アプリ;
+use crate::app::時間進行配線def::描画機会の番号;
+use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
 
 impl 資源の配線 {

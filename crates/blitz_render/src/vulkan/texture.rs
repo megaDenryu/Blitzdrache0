@@ -6,33 +6,33 @@
 
 #[path = "texture/create.rs"]
 mod create;
+#[path = "texture/image.rs"]
+mod image;
+#[path = "texture/upload.rs"]
+mod upload;
+#[path = "texture/view.rs"]
+mod view;
 #[path = "texture/形式の対応.rs"]
 mod 形式の対応;
 #[cfg(test)]
 #[path = "texture/形式の対応tests.rs"]
 mod 形式の対応tests;
-#[path = "texture/image.rs"]
-mod image;
-#[path = "texture/縮小段の連鎖.rs"]
-mod 縮小段の連鎖;
 #[path = "texture/材質テクスチャ表のサンプラー.rs"]
 pub(crate) mod 材質テクスチャ表のサンプラー;
-#[path = "texture/upload.rs"]
-mod upload;
-#[path = "texture/view.rs"]
-mod view;
 #[path = "texture/縮小段の有無def.rs"]
 mod 縮小段の有無def;
+#[path = "texture/縮小段の連鎖.rs"]
+mod 縮小段の連鎖;
 
 pub(crate) use 縮小段の有無def::縮小段の有無;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::テクスチャ素材;
-use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::テクスチャ素材def::テクスチャ素材;
 
 pub(crate) struct テクスチャ {
     image: vk::Image,

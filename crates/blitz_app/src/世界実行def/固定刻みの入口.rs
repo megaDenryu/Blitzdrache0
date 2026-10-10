@@ -25,8 +25,8 @@ use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 
 use super::contract::{世界の形を尋ねる口の実装Error, 刻み入力, 刻み結果};
 use super::game::この刻みで規則が行うこと;
-use super::固定刻みの処理位置def::{固定刻みの処理位置, 固定刻みの処理位置の並び};
 use super::世界実行;
+use super::固定刻みの処理位置def::{固定刻みの処理位置, 固定刻みの処理位置の並び};
 use crate::app::進める刻み数;
 use crate::input::{入力状態, 刻みごとの操作入力};
 

@@ -12,9 +12,9 @@
 
 use crate::expansion::{指示の並びの組み手, 据えた部品の番号};
 
+use super::side_face::升目の側面;
 use super::はめ口の埋め方::はめ口の値;
 use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
-use super::side_face::升目の側面;
 
 pub(super) struct 据わった骨格へ壁と飾りを積む係<'材料> {
     部品の識別子: &'材料 骨格方式の役割ごとの部品の識別子,

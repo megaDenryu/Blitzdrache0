@@ -3,9 +3,9 @@
 
 use super::個体構成要素の置き場;
 use super::個体構成要素の追加Error;
+use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 use crate::生存台帳def::生存台帳;
 use crate::素朴な置き場の見本::見本の位置;
-use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 
 fn 個体を用意する(個体数: usize) -> (生存台帳, Vec<ゲーム世界の実行時個体ID>) {
     let mut 台帳 = 生存台帳::default();

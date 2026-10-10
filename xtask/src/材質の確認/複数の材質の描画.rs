@@ -3,14 +3,14 @@
 //! 1条件ぶんの起動と読み戻しは`run`、画素の合否は`judgment`、計数の突き合わせは`count_judgment`にある。板の判定領域と代表色は`crate::plate_region`にある。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「段階導入」C段
 
-#[path = "複数の材質の描画/件数の判定.rs"]
-mod 件数の判定;
 #[path = "複数の材質の描画/error.rs"]
 mod error;
 #[path = "複数の材質の描画/judgment.rs"]
 mod judgment;
 #[path = "複数の材質の描画/run.rs"]
 mod run;
+#[path = "複数の材質の描画/件数の判定.rs"]
+mod 件数の判定;
 #[path = "複数の材質の描画/切り替えの判定.rs"]
 mod 切り替えの判定;
 

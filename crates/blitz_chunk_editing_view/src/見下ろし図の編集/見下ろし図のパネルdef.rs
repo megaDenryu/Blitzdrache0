@@ -9,11 +9,11 @@
 mod 木の組み方;
 #[path = "見下ろし図のパネルdef/欄の出来事の振り分け.rs"]
 mod 欄の出来事の振り分け;
-#[path = "見下ろし図のパネルdef/見下ろし図のパネルの変更def.rs"]
-mod 見下ろし図のパネルの変更def;
 #[cfg(test)]
 #[path = "見下ろし図のパネルdef/見下ろし図のパネルtests.rs"]
 mod 見下ろし図のパネルtests;
+#[path = "見下ろし図のパネルdef/見下ろし図のパネルの変更def.rs"]
+mod 見下ろし図のパネルの変更def;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_design::{MValueObject, M不変Data};

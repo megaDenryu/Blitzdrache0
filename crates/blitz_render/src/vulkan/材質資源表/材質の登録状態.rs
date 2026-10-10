@@ -15,10 +15,10 @@ mod draft;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 
 use super::capacity::テクスチャ表レイアウト容量;
-use super::大域材質id::大域材質ID;
-use super::梱包対象材質::梱包対象材質;
 use super::registration::材質登録簿;
 use super::テクスチャid::テクスチャID;
+use super::大域材質id::大域材質ID;
+use super::梱包対象材質::梱包対象材質;
 
 pub(crate) use draft::材質登録の下書き;
 

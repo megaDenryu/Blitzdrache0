@@ -17,8 +17,8 @@ use super::部分の転送def::UIテクスチャの部分の転送;
 use crate::error::レンダラーError;
 use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::ui::registry::登録したUIテクスチャ;
 
 /// フレームスロット1つぶんの書き込み元の長さ。2048画素四方のRGBA8の4分の1であり、見下ろし図の下地(窓の格子点を1画素にした数百画素四方)の差し替えも収まる。

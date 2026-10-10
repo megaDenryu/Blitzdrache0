@@ -9,11 +9,11 @@
 
 use crate::expansion::組み立て手順;
 
+use super::recipe_conversion::組み立て手順への写し取り;
 use super::升目の座標def::升目の座標;
 use super::升目の表::升目Map;
-use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
-use super::recipe_conversion::組み立て手順への写し取り;
 use super::升目をつなぐ木def::升目をつなぐ木;
+use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ベイ格子 {

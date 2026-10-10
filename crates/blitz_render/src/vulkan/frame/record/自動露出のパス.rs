@@ -5,8 +5,8 @@
 use ash::vk;
 
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::自動露出の資源::{ヒストグラムのバイト数, 自動露出描画入力};
 use crate::vulkan::graph::{GPU命令の積み先と宣言済み資源の取り出し口, バッファハンドル, バッファ用途, パス宣言, パス種別, 画像ハンドル, 画像用途};
+use crate::vulkan::自動露出の資源::{ヒストグラムのバイト数, 自動露出描画入力};
 
 /// 集計の1班が覆う画素の一辺。`shaders/auto_exposure_histogram.slang`の`threadsPerSide`と一致させる。
 const 集計の班の一辺: u32 = 16;

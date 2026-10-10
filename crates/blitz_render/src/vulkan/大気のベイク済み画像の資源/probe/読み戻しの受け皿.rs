@@ -6,8 +6,8 @@
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::大気のベイク済み画像の資源::ベイク済み画像の読み戻しバッファ::ベイク済み画像の読み戻しバッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::大気のベイク済み画像の資源::ベイク済み画像の読み戻しバッファ::ベイク済み画像の読み戻しバッファ;
 
 pub(super) struct 受け皿一式 {
     バッファ一覧: [ベイク済み画像の読み戻しバッファ; 4],

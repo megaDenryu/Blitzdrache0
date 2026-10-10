@@ -11,24 +11,24 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+mod convert;
 #[path = "シーンを描画入力へ写す材料def.rs"]
 mod シーンを描画入力へ写す材料def;
-mod convert;
+#[path = "プリミティブ描画項目台帳def.rs"]
+mod プリミティブ描画項目台帳def;
+#[path = "地表の層ごとのタイル素材def.rs"]
+mod 地表の層ごとのタイル素材def;
+#[path = "描画入力.rs"]
+mod 描画入力;
 #[path = "描画対象の並べ方def.rs"]
 mod 描画対象の並べ方def;
 #[path = "描画対象の走査順def.rs"]
 mod 描画対象の走査順def;
 #[path = "描画対象数def.rs"]
 mod 描画対象数def;
-#[path = "プリミティブ描画項目台帳def.rs"]
-mod プリミティブ描画項目台帳def;
-#[path = "描画入力.rs"]
-mod 描画入力;
 #[cfg(test)]
 #[path = "格納バイト数の一致tests.rs"]
 mod 格納バイト数の一致tests;
-#[path = "地表の層ごとのタイル素材def.rs"]
-mod 地表の層ごとのタイル素材def;
 #[path = "群可視材料の登録def.rs"]
 mod 群可視材料の登録def;
 // 変換の試験が共有する材料。このクレートの単体試験と、変換の結果を台帳へ入れるアプリの試験が読む。アプリの試験は feature `変換の試験の材料` を有効にして読み、通常のビルドには入らない。
@@ -36,12 +36,12 @@ mod 群可視材料の登録def;
 #[path = "変換test準備.rs"]
 pub mod 変換test準備;
 
-pub use シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
 pub use convert::toレンダラーの頂点;
+pub use シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
+pub use プリミティブ描画項目台帳def::{プリミティブ描画項目台帳, 台帳へ戻す発行受け皿};
+pub use 地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
+pub use 描画入力::{try_to束の描画入力, 可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 束の描画入力};
 pub use 描画対象の並べ方def::描画対象の並べ方;
 pub use 描画対象の走査順def::描画対象の走査順;
 pub use 描画対象数def::{描画対象数, 描画対象数の生成Error};
-pub use プリミティブ描画項目台帳def::{プリミティブ描画項目台帳, 台帳へ戻す発行受け皿};
-pub use 描画入力::{try_to束の描画入力, 可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 束の描画入力};
-pub use 地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
 pub use 群可視材料の登録def::群可視材料の登録;

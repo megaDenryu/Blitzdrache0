@@ -18,49 +18,12 @@
 //! 同じファイルの中で`#[cfg]`により切り替わる同名の定義は、どちらの構成で数えるかを走査が決められないため、
 //! どちらかへ寄せずに両方を保持する。隠れると困る場面での違反の報告は`conform/type_metrics_ledger`が行う。
 
-#[path = "型の分量/引き当ての材料def.rs"]
-mod 引き当ての材料def;
-#[path = "型の分量/本体kinddef.rs"]
-mod 本体kinddef;
-#[path = "型の分量/宣言の分量def.rs"]
-mod 宣言の分量def;
-#[path = "型の分量/定義の索引def.rs"]
-mod 定義の索引def;
-#[cfg(test)]
-#[path = "型の分量/定義の索引test準備.rs"]
-mod 定義の索引test準備;
-#[cfg(test)]
-#[path = "型の分量/定義の索引tests.rs"]
-mod 定義の索引tests;
-#[path = "型の分量/定義の行.rs"]
-mod 定義の行;
 #[path = "型の分量/error.rs"]
 mod error;
-#[path = "型の分量/ファイルの観測def.rs"]
-mod ファイルの観測def;
-#[path = "型の分量/実装ブロックの引き当てdef.rs"]
-mod 実装ブロックの引き当てdef;
-#[path = "型の分量/実装の行.rs"]
-mod 実装の行;
-#[path = "型の分量/取り込みの索引def.rs"]
-mod 取り込みの索引def;
-#[path = "型の分量/取り込みの行.rs"]
-mod 取り込みの行;
-#[path = "型の分量/取り込みの木.rs"]
-mod 取り込みの木;
 #[path = "型の分量/keyword.rs"]
 mod keyword;
-#[path = "型の分量/所在に現れた宣言listdef.rs"]
-mod 所在に現れた宣言listdef;
-#[path = "型の分量/所在ごとの計測mapdef.rs"]
-mod 所在ごとの計測mapdef;
-#[path = "型の分量/メンバーの行.rs"]
-mod メンバーの行;
 #[path = "型の分量/metrics.rs"]
 mod metrics;
-#[cfg(test)]
-#[path = "型の分量/分量tests.rs"]
-mod 分量tests;
 #[path = "型の分量/observation.rs"]
 mod observation;
 #[path = "型の分量/report.rs"]
@@ -69,15 +32,52 @@ mod report;
 mod rustのモジュール;
 #[path = "型の分量/scan.rs"]
 mod scan;
+#[path = "型の分量/ファイルの観測def.rs"]
+mod ファイルの観測def;
+#[path = "型の分量/メンバーの行.rs"]
+mod メンバーの行;
 #[cfg(test)]
-#[path = "型の分量/走査tests.rs"]
-mod 走査tests;
+#[path = "型の分量/分量tests.rs"]
+mod 分量tests;
+#[path = "型の分量/取り込みの木.rs"]
+mod 取り込みの木;
+#[path = "型の分量/取り込みの索引def.rs"]
+mod 取り込みの索引def;
+#[path = "型の分量/取り込みの行.rs"]
+mod 取り込みの行;
 #[path = "型の分量/型の所在def.rs"]
 mod 型の所在def;
 #[path = "型の分量/型の経路.rs"]
 mod 型の経路;
+#[path = "型の分量/定義の索引def.rs"]
+mod 定義の索引def;
+#[cfg(test)]
+#[path = "型の分量/定義の索引tests.rs"]
+mod 定義の索引tests;
+#[cfg(test)]
+#[path = "型の分量/定義の索引test準備.rs"]
+mod 定義の索引test準備;
+#[path = "型の分量/定義の行.rs"]
+mod 定義の行;
+#[path = "型の分量/実装の行.rs"]
+mod 実装の行;
+#[path = "型の分量/実装ブロックの引き当てdef.rs"]
+mod 実装ブロックの引き当てdef;
+#[path = "型の分量/宣言の分量def.rs"]
+mod 宣言の分量def;
+#[path = "型の分量/引き当ての材料def.rs"]
+mod 引き当ての材料def;
+#[path = "型の分量/所在ごとの計測mapdef.rs"]
+mod 所在ごとの計測mapdef;
+#[path = "型の分量/所在に現れた宣言listdef.rs"]
+mod 所在に現れた宣言listdef;
+#[path = "型の分量/本体kinddef.rs"]
+mod 本体kinddef;
 #[path = "型の分量/生成物の除外.rs"]
 mod 生成物の除外;
+#[cfg(test)]
+#[path = "型の分量/走査tests.rs"]
+mod 走査tests;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -85,16 +85,16 @@ use std::process::ExitCode;
 use crate::ファイルの走査;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
-pub use 宣言の分量def::宣言の分量;
 pub use error::型計測Error;
-pub use ファイルの観測def::ファイルの観測;
-pub use 実装ブロックの引き当てdef::定義の候補が複数ある実装ブロック;
 pub use keyword::修飾子を取り除く;
-pub use 所在に現れた宣言listdef::所在に現れた宣言List;
 pub use metrics::{型計測, 走査範囲の型計測, 集計する};
 pub use observation::観測;
 pub use rustのモジュール::モジュールの位置;
+pub use ファイルの観測def::ファイルの観測;
 pub use 型の所在def::型の所在;
+pub use 実装ブロックの引き当てdef::定義の候補が複数ある実装ブロック;
+pub use 宣言の分量def::宣言の分量;
+pub use 所在に現れた宣言listdef::所在に現れた宣言List;
 pub use 生成物の除外::生成物を除いた観測;
 
 const 表示件数: usize = 20;

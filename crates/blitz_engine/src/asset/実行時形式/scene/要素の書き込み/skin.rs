@@ -2,7 +2,7 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
-use crate::asset::{joint::ジョイント, スキンデータdef::スキンデータ, static_trs::静的TRS};
+use crate::asset::{joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ};
 
 pub(in crate::asset::実行時形式::scene) fn try_書く(出力: &mut 書込先, スキン: Option<&スキンデータ>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(スキン) = スキン else {

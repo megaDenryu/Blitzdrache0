@@ -11,11 +11,11 @@ use ash::vk;
 
 use super::複写パス;
 use crate::error::レンダラーError;
-use crate::vulkan::大気のベイク済み画像の資源::{pass as 大気パス, 大気のベイク済み画像の描画入力, 大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力, 生成する組};
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
-use crate::vulkan::遠方環境の資源::{pass as 遠方環境パス, 遠方環境の生成入力, 遠方環境の画像入力};
 use crate::vulkan::graph;
 use crate::vulkan::headless::GPU命令を積む一時コマンドバッファ;
+use crate::vulkan::大気のベイク済み画像の資源::{pass as 大気パス, 大気のベイク済み画像の描画入力, 大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力, 生成する組};
+use crate::vulkan::遠方環境の資源::{pass as 遠方環境パス, 遠方環境の生成入力, 遠方環境の画像入力};
 
 /// 1回の積み込みに要る材料。引数の列が伸び続けるのを避けて1つに束ねる。
 pub(super) struct 積む材料<'a> {

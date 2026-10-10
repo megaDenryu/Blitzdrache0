@@ -6,8 +6,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::候補test準備::{ブロック圧縮を選べる候補, 候補, 機能を選べる候補};
 use super::choose::try_選ぶ;
+use super::候補test準備::{ブロック圧縮を選べる候補, 候補, 機能を選べる候補};
 use crate::error::デバイス要件Error;
 
 #[test]

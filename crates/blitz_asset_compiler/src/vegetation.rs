@@ -3,29 +3,29 @@
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「インスタンス群の表現」
 
 mod bounds;
-#[path = "vegetation/可視判定の検収の配置.rs"]
-mod 可視判定の検収の配置;
-#[path = "vegetation/可視判定の検収シーン.rs"]
-mod 可視判定の検収シーン;
-#[path = "vegetation/床のシーン.rs"]
-mod 床のシーン;
-#[path = "vegetation/群の描画対象.rs"]
-pub(crate) mod 群の描画対象;
+mod placement;
+#[path = "vegetation/個体1体のシーン.rs"]
+mod 個体1体のシーン;
 #[path = "vegetation/個体詳細段の検収の配置.rs"]
 mod 個体詳細段の検収の配置;
 #[path = "vegetation/個体詳細段の検収シーン.rs"]
 mod 個体詳細段の検収シーン;
-mod placement;
-#[path = "vegetation/影の視距離の検収の配置.rs"]
-mod 影の視距離の検収の配置;
-#[path = "vegetation/影の視距離の検収シーン.rs"]
-mod 影の視距離の検収シーン;
-#[path = "vegetation/個体1体のシーン.rs"]
-mod 個体1体のシーン;
+#[path = "vegetation/可視判定の検収の配置.rs"]
+mod 可視判定の検収の配置;
+#[path = "vegetation/可視判定の検収シーン.rs"]
+mod 可視判定の検収シーン;
 #[path = "vegetation/地形同居の群def.rs"]
 mod 地形同居の群def;
 #[path = "vegetation/地形同居の配置.rs"]
 mod 地形同居の配置;
+#[path = "vegetation/床のシーン.rs"]
+mod 床のシーン;
+#[path = "vegetation/影の視距離の検収の配置.rs"]
+mod 影の視距離の検収の配置;
+#[path = "vegetation/影の視距離の検収シーン.rs"]
+mod 影の視距離の検収シーン;
+#[path = "vegetation/群の描画対象.rs"]
+pub(crate) mod 群の描画対象;
 
 pub use 地形同居の群def::同居植生の指定;
 #[cfg(test)]
@@ -34,10 +34,10 @@ mod 植生tests;
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
 
 /// 植生チャンクの描画対象番号。1つのチャンクが1つの群になるため常にこの値である。
 const 植生描画対象番号: u64 = 0;

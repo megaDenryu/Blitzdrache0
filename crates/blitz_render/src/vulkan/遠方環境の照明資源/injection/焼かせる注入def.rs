@@ -11,11 +11,11 @@ use ash::vk;
 use super::bytes;
 use super::注入元バッファdef::注入元バッファ;
 use crate::atmosphere::遠方環境の解像度;
-use crate::遠方環境::遠方環境の焼かせる解析入力;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::派生表現の資源::派生表現の資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::派生表現の資源::派生表現の資源;
+use crate::遠方環境::遠方環境の焼かせる解析入力;
 
 /// 転送が使う元バッファ。1フレームの積み上げが名前で受け取る。
 #[derive(Clone, Copy)]

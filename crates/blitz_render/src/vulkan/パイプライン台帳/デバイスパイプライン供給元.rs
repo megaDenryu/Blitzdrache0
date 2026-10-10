@@ -12,9 +12,9 @@ mod family_dispatch;
 use ash::vk;
 
 use crate::error::{パイプライン台帳Error, レンダラーError};
-use crate::間接照明::材質変種別の画素段;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
+use crate::間接照明::材質変種別の画素段;
 
 use super::key::パイプラインキー;
 use super::layouts::材質描画族のレイアウト;

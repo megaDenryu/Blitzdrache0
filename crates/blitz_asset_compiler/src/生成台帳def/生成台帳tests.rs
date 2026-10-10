@@ -7,11 +7,11 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::内容ハッシュdef::内容ハッシュ;
-use super::生成器の版def::生成器の版;
 use super::heading::生成台帳の見出し;
-use super::生成台帳の本文def::生成台帳の本文;
 use super::マップ生成の乱数の種def::{マップ生成の乱数の種, 種の由来};
+use super::内容ハッシュdef::内容ハッシュ;
+use super::生成台帳の本文def::生成台帳の本文;
+use super::生成器の版def::生成器の版;
 
 /// FNV-1a(64ビット)の公開されている値。空の入力は開始値そのもの、"a"と"foobar"は仕様書が挙げる例である。
 #[test]

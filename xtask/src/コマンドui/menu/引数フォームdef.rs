@@ -5,15 +5,15 @@
 //! 入力の口を型が保つのは、必須の引数の聞き直しと、位置の引数を省いた後の飛ばしを、標準入力を
 //! 使わずに試験できるようにするためである。
 
+#[cfg(test)]
+#[path = "引数フォームdef/引数フォームtests.rs"]
+mod 引数フォームtests;
+#[path = "引数フォームdef/案内文.rs"]
+mod 案内文;
 #[path = "引数フォームdef/答えの読み取り.rs"]
 mod 答えの読み取り;
 #[path = "引数フォームdef/行の読み手def.rs"]
 mod 行の読み手def;
-#[path = "引数フォームdef/案内文.rs"]
-mod 案内文;
-#[cfg(test)]
-#[path = "引数フォームdef/引数フォームtests.rs"]
-mod 引数フォームtests;
 
 use crate::コマンドui::コマンドカタログ::引数定義;
 

@@ -2,8 +2,8 @@
 
 use blitz_render::読み戻し画像;
 
-use super::期待色::許容誤差;
 use super::srgbへの変換::to_srgb8bit相当;
+use super::期待色::許容誤差;
 use crate::error::起動Error;
 
 pub(super) fn try_比較する(画像: &読み戻し画像, x: u32, y: u32, 期待線形色: [f32; 3], ラベル: &str) -> Result<(), 起動Error> {

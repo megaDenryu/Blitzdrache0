@@ -9,12 +9,12 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::空のパス;
-use crate::vulkan::graph::バリアの導出::{バリアを導出する, 画像バリア記述};
 use crate::vulkan::graph::handle::画像ハンドル;
-use crate::vulkan::graph::初期状態::{前フレーム深度書き込み直後状態, 取得直後の色画像状態};
-use crate::vulkan::graph::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::state::画像状態;
 use crate::vulkan::graph::usage::画像用途;
+use crate::vulkan::graph::バリアの導出::{バリアを導出する, 画像バリア記述};
+use crate::vulkan::graph::パスリソース使用::パスリソース使用;
+use crate::vulkan::graph::初期状態::{前フレーム深度書き込み直後状態, 取得直後の色画像状態};
 
 /// 同じ画像を同じアタッチメント用途で使う2つのパスを並べ、2つめのパスの前に出るバリアを返す。
 fn 続けて書く2パスの2つめの前のバリア(初期状態の値: 画像状態, 用途: 画像用途) -> 画像バリア記述 {

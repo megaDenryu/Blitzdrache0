@@ -4,9 +4,9 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
-use crate::asset::実行時形式::try_実行時形式からシーンを読む;
-use crate::asset::実行時シーンtests::{ベースカラーを指定して静的シーンを作る, 静的シーンを作る};
 use crate::asset::テクスチャの格納::{テクスチャ格納形式, 格納済みテクスチャ};
+use crate::asset::実行時シーンtests::{ベースカラーを指定して静的シーンを作る, 静的シーンを作る};
+use crate::asset::実行時形式::try_実行時形式からシーンを読む;
 use crate::asset::{マテリアルデータ, 材質割当の確認Error};
 
 fn 版4バイト列を作る() -> Vec<u8> {

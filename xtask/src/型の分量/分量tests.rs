@@ -5,12 +5,12 @@
 
 use std::path::PathBuf;
 
-use super::宣言の分量def::宣言の分量;
-use super::ファイルの観測def::ファイルの観測;
-use super::取り込みの索引def::取り込みの索引;
 use super::metrics::集計する;
 use super::observation::観測;
+use super::ファイルの観測def::ファイルの観測;
+use super::取り込みの索引def::取り込みの索引;
 use super::型の経路::自己型の経路;
+use super::宣言の分量def::宣言の分量;
 
 fn 定義(型名: &str, 分量: 宣言の分量) -> 観測 {
     let 型名 = 型名.to_string();

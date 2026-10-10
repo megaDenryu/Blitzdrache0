@@ -5,15 +5,15 @@
 use blitz_asset_compiler::{try_高さ格子を切り出す, 地表材質の重み格子を格納する, 高さ格子を格納する, 高さ格子諸元};
 use blitz_engine::アセットID;
 
+use super::super::error::書き出しError;
+use super::super::エディターチャンクのソース::エディターチャンクソース;
 use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 use super::super::チャンク目録の本文::目録項目;
-use super::super::エディターチャンクのソース::エディターチャンクソース;
-use super::super::error::書き出しError;
 use super::super::数値の変換::try_toチャンク添字;
 use super::ソースアセット書き出しコマンド;
-use crate::マザーハイトマップの切り抜き::高さ関数材料;
 use crate::resource::チャンク座標;
 use crate::storage::プロジェクト保管庫;
+use crate::マザーハイトマップの切り抜き::高さ関数材料;
 
 /// 書き出したチャンクとは、チャンク1件の書き出しが残した目録項目と、そのとき書いたファイルの枚数のことである。
 pub(super) struct 書き出したチャンク {

@@ -3,9 +3,9 @@
 
 use std::path::Path;
 
+use super::モジュールパスdef::モジュールパス;
 use super::モジュール宣言def::{モジュール宣言, 宣言を囲む波括弧, 本体の形, 置き場の指定};
 use super::モジュール宣言の抽出def::モジュール宣言の抽出;
-use super::モジュールパスdef::モジュールパス;
 
 fn 抽出(宣言元: &str, 原文: &str) -> モジュール宣言の抽出 {
     モジュール宣言の抽出::new(Path::new(宣言元).to_path_buf(), 原文)

@@ -8,9 +8,9 @@
 
 use blitz_math::メートル;
 
-use super::面の直交基底def::calc面の直交基底;
 use super::投影の契約def::投影の契約;
 use super::投影の契約test準備::{遠面を指定した契約, 面へ写す};
+use super::面の直交基底def::calc面の直交基底;
 use crate::クラスタ多光源::影響半径;
 use crate::立方体画像::{calc向きから面と面内位置, 立方体の全面, 立方体の面};
 

@@ -8,8 +8,8 @@
 use blitz_design::{MParameter, M不変Data};
 use blitz_math::大域秒;
 
-use crate::経過時間def::経過時間;
 use crate::時刻::{世界の時刻, 世界の時刻の生成Error};
+use crate::経過時間def::経過時間;
 
 /// 状態遷移関数へ渡す必須入力の束。この刻みが進める経過時間と、この刻みが始まった世界の時刻を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

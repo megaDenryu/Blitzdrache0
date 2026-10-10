@@ -8,21 +8,21 @@
 mod draw_mode;
 #[path = "draw_dispatch/frame_record.rs"]
 mod frame_record;
-#[path = "draw_dispatch/描画対象入力.rs"]
-mod 描画対象入力;
 #[path = "draw_dispatch/作業領域の充填.rs"]
 mod 作業領域の充填;
+#[path = "draw_dispatch/描画対象入力.rs"]
+mod 描画対象入力;
 
-use super::一フレームの描画::prepare::描画準備;
 use super::presentation::取得済み提示;
 use super::reconstruct::中間画像を合わせた矩形;
 use super::レンダラー;
+use super::一フレームの描画::prepare::描画準備;
 use crate::error::レンダラーError;
 use crate::extent::提示の寸法とシーンを描く矩形;
-use crate::フレーム描画入力def::フレーム描画入力;
 use crate::vulkan;
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::フレーム描画入力def::フレーム描画入力;
 
 impl レンダラー {
     /// 戻り値: 提示劣化の有無と、記録の実績(GPUタイムスタンプのパスのクエリの対応の並び(判断30。計測無効なら空配列)と、このフレームで積んだ大気のベイク済み画像生成パスの本数)。

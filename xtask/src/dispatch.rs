@@ -12,14 +12,14 @@ mod benchmark;
 mod core;
 #[path = "dispatch/editor.rs"]
 mod editor;
-#[path = "dispatch/材質の確認.rs"]
-mod 材質の確認;
 #[path = "dispatch/measurement.rs"]
 mod measurement;
 #[path = "dispatch/play.rs"]
 mod play;
 #[path = "dispatch/描画の確認.rs"]
 mod 描画の確認;
+#[path = "dispatch/材質の確認.rs"]
+mod 材質の確認;
 #[path = "dispatch/空と環境.rs"]
 mod 空と環境;
 

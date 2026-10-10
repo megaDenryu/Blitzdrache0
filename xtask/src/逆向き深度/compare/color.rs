@@ -1,13 +1,13 @@
 //! 提示色の差を診断し、候補の輪郭から離れた重大差だけを拒む。
 
-#[path = "color/edge.rs"]
-mod edge;
 #[cfg(test)]
 #[path = "color/color_tests.rs"]
 mod color_tests;
+#[path = "color/edge.rs"]
+mod edge;
 
-use super::super::深度画像def::深度画像;
 use super::super::error::逆Z検収Error;
+use super::super::深度画像def::深度画像;
 use crate::acceptance::読み戻し画像;
 
 // 1階調差は8ビット量子化の丸めで生じるため、2階調以上だけを破綻として扱う。

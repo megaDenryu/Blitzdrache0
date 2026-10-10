@@ -9,8 +9,8 @@
 
 use blitz_math::メートル;
 
-use super::明示の距離区分境界def::明示の距離区分境界;
 use super::ratio::実用分割混合率;
+use super::明示の距離区分境界def::明示の距離区分境界;
 use super::距離区分の分け方def::距離区分の分け方;
 use crate::ライティング入力def::ライティング入力Error;
 

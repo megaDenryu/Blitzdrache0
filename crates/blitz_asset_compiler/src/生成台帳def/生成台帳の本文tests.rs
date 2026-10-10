@@ -10,11 +10,11 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::内容ハッシュdef::内容ハッシュ;
-use super::生成器の版def::生成器の版;
 use super::heading::生成台帳の見出し;
-use super::生成台帳の本文def::生成台帳の本文;
 use super::マップ生成の乱数の種def::{マップ生成の乱数の種, 種の由来};
+use super::内容ハッシュdef::内容ハッシュ;
+use super::生成台帳の本文def::生成台帳の本文;
+use super::生成器の版def::生成器の版;
 
 /// 挿入の順を東の順でも南の順でもない並びにして、文字列の並びが挿入の順でなく座標の順で決まることを確かめる。
 /// 期待する並びは東(x)を先、南(z)を後に見る辞書式である。

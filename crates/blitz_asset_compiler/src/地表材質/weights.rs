@@ -3,15 +3,15 @@
 //! 形式の作法は高さ格子と揃える(固定識別値・形式版・諸元・本体の順)。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`
 
-#[cfg(test)]
-#[path = "weights/重み格子の形式tests.rs"]
-mod 重み格子の形式tests;
 #[path = "weights/read.rs"]
 mod read;
 #[path = "weights/write.rs"]
 mod write;
 #[path = "weights/地表材質の重み格子ファイルの読み込みエラーdef.rs"]
 mod 地表材質の重み格子ファイルの読み込みエラーdef;
+#[cfg(test)]
+#[path = "weights/重み格子の形式tests.rs"]
+mod 重み格子の形式tests;
 
 pub use read::try_地表材質の重み格子を読み込む;
 pub use write::地表材質の重み格子を格納する;

@@ -5,8 +5,8 @@
 //! 注意: `Drop`を持たない。破棄の時機を決めるのはレンダラーのフレームの結末であり、台帳の`破棄する`が残りを捨てる。
 
 use super::登録したuiテクスチャdef::登録したUIテクスチャ;
-use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::ui::descriptor::UIテクスチャのディスクリプタ資源;
 
 /// 外したテクスチャ1枚と、捨てるまでに待つ残りの提示したフレームの数の組。

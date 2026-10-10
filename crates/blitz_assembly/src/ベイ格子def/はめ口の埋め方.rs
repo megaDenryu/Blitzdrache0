@@ -13,10 +13,10 @@ use blitz_math::メートル;
 use crate::expansion::{据えた部品の番号, 接合の指示};
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
-use super::接合点の名前の表記::壁の外枠の接合点名;
 use super::ornament::壁の外面へ付ける飾り;
-use super::骨格方式の部品の役割def::骨格方式の部品の役割;
+use super::接合点の名前の表記::壁の外枠の接合点名;
 use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
+use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 
 const 骨格へ食い込ませる量: f32 = 0.02;
 

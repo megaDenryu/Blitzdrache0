@@ -4,11 +4,11 @@
 //! 3つを別々の引数で配らないのは、軸が増えたときに配り忘れた呼び出し元が黙って古い軸だけで導出してしまうためである。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」
 
-use super::能力表;
 use super::error::材質能力Error;
 use super::シェーディングモデル種別def::シェーディングモデル種別;
-use super::表面描画状態def::表面描画状態;
 use super::材質変種キーdef::材質変種キー;
+use super::能力表;
+use super::表面描画状態def::表面描画状態;
 use crate::vulkan::材質資源表::材質特徴集合;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

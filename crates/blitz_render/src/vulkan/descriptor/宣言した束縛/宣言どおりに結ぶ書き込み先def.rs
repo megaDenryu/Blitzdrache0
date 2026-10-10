@@ -6,8 +6,8 @@
 
 use ash::vk;
 
-use super::結ぶ現物def::結ぶ現物;
 use super::宣言した束縛List;
+use super::結ぶ現物def::結ぶ現物;
 use crate::vulkan::descriptor::ディスクリプタの書き込み先;
 
 pub(crate) struct 宣言どおりに結ぶ書き込み先<'書き込み, const 本数: usize> {

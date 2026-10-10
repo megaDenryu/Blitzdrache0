@@ -13,31 +13,31 @@
 #[path = "population/borrowing.rs"]
 mod borrowing;
 #[cfg(test)]
+#[path = "population/population_tests.rs"]
+mod population_tests;
+#[path = "population/reflection.rs"]
+mod reflection;
+#[cfg(test)]
 #[path = "population/借りtests.rs"]
 mod 借りtests;
 #[path = "population/実行時個体idの発行口def.rs"]
 mod 実行時個体idの発行口def;
-#[path = "population/reflection.rs"]
-mod reflection;
+#[path = "population/未閉の反映のセッションの件数def.rs"]
+mod 未閉の反映のセッションの件数def;
+#[path = "population/構造変更.rs"]
+pub(crate) mod 構造変更;
 #[path = "population/読みながら構造変更を予約する借りdef.rs"]
 mod 読みながら構造変更を予約する借りdef;
 #[cfg(test)]
 #[path = "population/読みながら構造変更を予約する借りtests.rs"]
 mod 読みながら構造変更を予約する借りtests;
-#[path = "population/構造変更.rs"]
-pub(crate) mod 構造変更;
-#[cfg(test)]
-#[path = "population/population_tests.rs"]
-mod population_tests;
-#[path = "population/未閉の反映のセッションの件数def.rs"]
-mod 未閉の反映のセッションの件数def;
 
-use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
-use crate::個体構成要素def::個体構成要素;
-use crate::生存台帳def::生存台帳;
-use crate::個体の生存状態def::個体の生存状態;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体の生存状態def::個体の生存状態;
+use crate::個体構成要素def::個体構成要素;
+use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
 use crate::個体構成要素の置き場listdef::個体構成要素の置き場List;
+use crate::生存台帳def::生存台帳;
 use 未閉の反映のセッションの件数def::未閉の反映のセッションの件数;
 
 pub use 実行時個体idの発行口def::実行時個体IDの発行口;

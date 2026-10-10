@@ -24,11 +24,11 @@ use blitz_collision::shape::大域の軸平行の直方体;
 
 use super::super::チャンクの静的物理形状def::チャンクの静的物理形状;
 use super::candidate::静的な子形状の候補;
-use super::覆いが跨ぐチャンク座標の矩形def::覆いが跨ぐチャンク座標の矩形;
 use super::error::静的世界の候補の選別Error;
 use super::query::静的世界の候補の選別;
-use crate::世界への問い合わせ::問い合わせ完全性;
+use super::覆いが跨ぐチャンク座標の矩形def::覆いが跨ぐチャンク座標の矩形;
 use crate::チャンク座標;
+use crate::世界への問い合わせ::問い合わせ完全性;
 
 impl<'形状> 静的世界の候補の選別<'形状> {
     // 覆いの完全性を矩形へ尋ねてから、読込済みチャンクを座標の昇順に辿って候補を積む。完全性を数える走査と候補を積む

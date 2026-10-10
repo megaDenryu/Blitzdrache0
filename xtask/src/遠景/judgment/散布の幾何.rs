@@ -18,9 +18,9 @@
 //!
 //! 後処理は深度画像へ触れないため、この契約は後処理ありの対でも同じ厳しさで通らなければならない。
 
-use super::画像の対::検収画像;
-use super::散布の画素の区分def::散布の画素の区分;
 use super::判定の名前の組み立て::幾何契約の判定名;
+use super::散布の画素の区分def::散布の画素の区分;
+use super::画像の対::検収画像;
 use crate::acceptance::判定Error;
 
 pub(super) struct 散布の幾何の実測 {

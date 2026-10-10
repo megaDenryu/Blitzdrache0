@@ -5,8 +5,8 @@
 //! パス名を頭に載せて並ぶためである。
 
 use crate::acceptance::{検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 pub(super) fn try_値を読む(報告: &終了時報告, 見出し: &str) -> Result<u64, 検収Error> {
     報告.try_見出しに続く数(&見出しを組む(見出し))

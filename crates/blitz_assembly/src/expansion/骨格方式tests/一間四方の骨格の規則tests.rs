@@ -8,10 +8,10 @@
 
 use crate::joint::接合点名;
 
-use super::super::規則のerror::規則の生成Error;
-use super::super::はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
-use super::super::部品ごとの配置表::部品ごとの配置List;
 use super::super::rule::組み立て規則;
+use super::super::はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
+use super::super::規則のerror::規則の生成Error;
+use super::super::部品ごとの配置表::部品ごとの配置List;
 use super::一間四方の骨格test準備::識別子;
 use super::一間四方の骨格の規則test準備::{四面とも同じ候補の規則, 壁をはめる候補, 必ず三種が入る規則, 規則と種で展開する};
 

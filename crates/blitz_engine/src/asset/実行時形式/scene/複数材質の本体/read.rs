@@ -12,9 +12,9 @@ use super::super::要素の読み取り;
 use super::super::要素の読み取り::版ごとの要素の読み方;
 use super::形状の読み取り::try_形状を読む;
 use super::材質スロットの確認;
-use crate::asset::描画対象データdef::描画対象データ;
-use crate::asset::描画対象の識別子::描画対象ID;
 use crate::asset::シーンデータdef::シーンデータ;
+use crate::asset::描画対象の識別子::描画対象ID;
+use crate::asset::描画対象データdef::描画対象データ;
 use crate::チャンク座標;
 
 /// 版4以降の描画対象1件の最小バイト数。形状の判別値1バイトと、最も小さい形状である通常メッシュ1つ分を足す。

@@ -6,22 +6,8 @@
 
 #[path = "graph/aspect.rs"]
 mod aspect;
-#[path = "graph/バリア発行器.rs"]
-mod バリア発行器;
-#[path = "graph/バリアの導出.rs"]
-mod バリアの導出;
-#[path = "graph/バッファバリアの導出.rs"]
-mod バッファバリアの導出;
-#[path = "graph/バッファの登録簿.rs"]
-mod バッファの登録簿;
-#[path = "graph/バッファ状態.rs"]
-mod バッファ状態;
 #[path = "graph/builder.rs"]
 mod builder;
-#[path = "graph/クリア指定def.rs"]
-mod クリア指定def;
-#[path = "graph/カラー添付列def.rs"]
-mod カラー添付列def;
 #[path = "graph/context.rs"]
 mod context;
 #[path = "graph/depth_attachment.rs"]
@@ -30,38 +16,52 @@ mod depth_attachment;
 mod executor;
 #[path = "graph/handle.rs"]
 mod handle;
-#[path = "graph/初期状態.rs"]
-mod 初期状態;
 #[path = "graph/pass.rs"]
 mod pass;
-#[path = "graph/パスリソース使用.rs"]
-mod パスリソース使用;
 #[path = "graph/registry.rs"]
 mod registry;
-#[path = "graph/動的レンダリング.rs"]
-mod 動的レンダリング;
 #[path = "graph/state.rs"]
 mod state;
-#[path = "graph/タイムスタンプの書き込み.rs"]
-mod タイムスタンプの書き込み;
 #[path = "graph/usage.rs"]
 mod usage;
+#[path = "graph/カラー添付列def.rs"]
+mod カラー添付列def;
+#[path = "graph/クリア指定def.rs"]
+mod クリア指定def;
+#[path = "graph/タイムスタンプの書き込み.rs"]
+mod タイムスタンプの書き込み;
+#[path = "graph/バッファの登録簿.rs"]
+mod バッファの登録簿;
+#[path = "graph/バッファバリアの導出.rs"]
+mod バッファバリアの導出;
+#[path = "graph/バッファ状態.rs"]
+mod バッファ状態;
 #[path = "graph/バッファ用途列.rs"]
 mod バッファ用途列;
+#[path = "graph/バリアの導出.rs"]
+mod バリアの導出;
+#[path = "graph/バリア発行器.rs"]
+mod バリア発行器;
+#[path = "graph/パスリソース使用.rs"]
+mod パスリソース使用;
+#[path = "graph/初期状態.rs"]
+mod 初期状態;
+#[path = "graph/動的レンダリング.rs"]
+mod 動的レンダリング;
 
 pub(crate) use aspect::画像アスペクト;
 pub(crate) use builder::グラフ;
-pub(crate) use クリア指定def::クリア指定;
-pub(crate) use カラー添付列def::カラー添付列;
 pub(crate) use context::GPU命令の積み先と宣言済み資源の取り出し口;
 pub(crate) use depth_attachment::深度アタッチメント;
 pub(crate) use executor::グラフ実行器;
 pub(crate) use handle::{バッファハンドル, 画像ハンドル};
+pub(crate) use pass::{パス宣言, パス種別};
+pub(crate) use state::画像状態;
+pub(crate) use usage::{バッファ用途, 画像用途};
+pub(crate) use カラー添付列def::カラー添付列;
+pub(crate) use クリア指定def::クリア指定;
 pub(crate) use 初期状態::{
     uiテクスチャの画素段読み直後状態, 前フレームhdr中間画像読み直後状態, 前フレームコンピュート読み直後状態, 前フレームシャドウマップ読み直後状態, 前フレーム今のフレームの色読み直後状態, 前フレーム動きベクトル書き込み直後状態,
     前フレーム深度書き込み直後状態, 前フレーム画素段読み直後状態, 前フレーム粒子読み直後状態, 前フレーム頂点入力読み直後状態, 取得直後の色画像状態, 局所可視度の画像の前フレーム直後状態, 履歴画像の前フレーム直後状態,
     材質テクスチャの画素段読み直後状態, 焼いた画像を参照するだけのときの初期状態, 焼いた画像を焼き直すときの初期状態, 直前の送信でコンピュート書き直後状態,
 };
-pub(crate) use pass::{パス宣言, パス種別};
-pub(crate) use state::画像状態;
-pub(crate) use usage::{バッファ用途, 画像用途};

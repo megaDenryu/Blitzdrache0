@@ -10,10 +10,10 @@
 pub(crate) mod error;
 #[path = "場所巡りのゲーム/judgment.rs"]
 mod judgment;
-#[path = "場所巡りのゲーム/マップの生成の確認.rs"]
-pub(crate) mod マップの生成の確認;
 #[path = "場所巡りのゲーム/run.rs"]
 mod run;
+#[path = "場所巡りのゲーム/マップの生成の確認.rs"]
+pub(crate) mod マップの生成の確認;
 #[path = "場所巡りのゲーム/撮影の計画.rs"]
 mod 撮影の計画;
 

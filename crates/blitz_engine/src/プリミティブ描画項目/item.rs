@@ -4,10 +4,10 @@
 //! 描画発行の時点で既に破棄されているため、どこからも辿れない。材質束縛は描画片が持つ2つの値から導けるため、値を重ねて持たない。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「可視ID列の契約」
 
-use super::プリミティブ描画範囲def::プリミティブ描画範囲;
 use super::fragment::静的描画片;
-use super::材質束縛参照def::材質束縛参照;
+use super::プリミティブ描画範囲def::プリミティブ描画範囲;
 use super::可視個体区間参照def::可視個体区間参照;
+use super::材質束縛参照def::材質束縛参照;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct プリミティブ描画項目 {

@@ -9,16 +9,16 @@
 
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::描画対象素材def::描画対象素材;
-use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
 use crate::vulkan::texture::テクスチャ;
+use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
+use crate::描画対象素材def::描画対象素材;
 
-use super::super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
 use super::super::generation::資源表世代;
-use super::super::資源表世代の構築;
-use super::super::資源表世代id::資源表世代ID;
 use super::super::ledger::資源表世代台帳;
+use super::super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
 use super::super::材質の登録状態::{描画対象別の材質ID, 材質登録の下書き};
+use super::super::資源表世代id::資源表世代ID;
+use super::super::資源表世代の構築;
 use super::{最初の世代の公開, 材質資源の作業環境, 材質資源表, 資源表世代の束縛};
 
 impl 材質資源表 {

@@ -5,9 +5,9 @@ use blitz_math::秒;
 use crate::asset::{アニメーションクリップ, ジョイントアニメーションチャンネル, チャンネル, 補間Kind};
 
 use super::blend::ブレンドする;
-use super::姿勢のブレンド係数def::姿勢のブレンド係数;
 use super::evaluate::姿勢を評価する;
 use super::スキンtest準備::恒等スキンを作る;
+use super::姿勢のブレンド係数def::姿勢のブレンド係数;
 
 fn 定数平行移動クリップを作る(x: f32) -> アニメーションクリップ {
     let チャンネル = チャンネル {

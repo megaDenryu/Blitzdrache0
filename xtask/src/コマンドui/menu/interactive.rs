@@ -6,8 +6,8 @@ use crossterm::event::{KeyCode, KeyModifiers};
 
 use crate::コマンドui::コマンドカタログ::コマンド項目;
 
-use super::メニュー表示状態def::メニュー表示状態;
 use super::error::メニューの端末制御Error;
+use super::メニュー表示状態def::メニュー表示状態;
 use super::端末セッションdef::端末セッション;
 
 /// 対話モードで1件を選ぶ。選ばずに終了したときは`Ok(None)`を返す。

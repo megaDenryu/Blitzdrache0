@@ -6,13 +6,13 @@
 
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::描画対象素材def::描画対象素材;
 use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
+use crate::描画対象素材def::描画対象素材;
 
-use super::super::検査専用供給元::検査専用供給元;
-use super::super::資源表世代の構築;
-use super::super::資源表世代id::資源表世代ID;
 use super::super::registration::束の保持材質;
+use super::super::検査専用供給元::検査専用供給元;
+use super::super::資源表世代id::資源表世代ID;
+use super::super::資源表世代の構築;
 use super::{描画対象別の材質ID, 材質の登録状態};
 
 /// 積んだが確定していない材質の登録。確定するまで世代の作り直しを予約せず、取り消しで下書き前の状態へ完全に戻す。

@@ -8,8 +8,8 @@
 
 use super::地表層の数def::地表層の数;
 use crate::pbr_material::マテリアル素材Error;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::材質資源表::材質テクスチャ役割;
+use crate::テクスチャ素材def::テクスチャ素材;
 
 #[derive(Debug, Clone)]
 pub struct 地表の層の重ね合わせ素材 {

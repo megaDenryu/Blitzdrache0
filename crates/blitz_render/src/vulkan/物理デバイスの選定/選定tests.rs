@@ -5,8 +5,8 @@
 #![allow(clippy::unwrap_used)]
 
 use super::candidate::選定候補;
-use super::候補test準備::候補;
 use super::choose::try_選ぶ;
+use super::候補test準備::候補;
 use crate::error::{ディスクリプタ索引機能項目, デバイス要件Error};
 use crate::vulkan::ディスクリプタ索引機能::ディスクリプタ索引機能;
 

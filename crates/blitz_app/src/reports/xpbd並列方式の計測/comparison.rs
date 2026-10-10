@@ -5,8 +5,8 @@ use blitz_math::{メートル, ワールド, 位置};
 use blitz_render::xpbdソルバーの計測::XPBD計測の読み戻し;
 use blitz_sim::拘束グラフ::{拘束グラフの参照計算, 拘束違反の二乗平均平方根};
 
-use super::計測の題材def::計測の題材;
 use super::sha256;
+use super::計測の題材def::計測の題材;
 
 pub(super) struct 突き合わせの結果 {
     pub(super) 位置が一致するか: bool,

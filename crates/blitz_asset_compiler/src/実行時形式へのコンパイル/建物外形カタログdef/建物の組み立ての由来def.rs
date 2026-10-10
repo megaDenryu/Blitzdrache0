@@ -11,8 +11,8 @@
 
 use super::super::archetype_identity::原型の識別;
 use super::super::world::組み立て規則の選択肢::{部品の組み立て規則Kind, 骨格方式の全部品の一覧};
-use super::建物定義の識別子::建物定義ID;
 use super::catalog::ベイ構造;
+use super::建物定義の識別子::建物定義ID;
 
 pub(crate) enum 建物の組み立ての由来 {
     宣言の規則 { 種類: 部品の組み立て規則Kind, 期待するベイ構造: ベイ構造 },

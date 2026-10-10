@@ -5,11 +5,11 @@
 use std::collections::HashMap;
 
 use super::{calc差分, バッファバリアを導出する, バッファバリア記述};
-use crate::vulkan::graph::バッファ状態::バッファ状態;
 use crate::vulkan::graph::handle::バッファハンドル;
-use crate::vulkan::graph::初期状態::前フレーム粒子読み直後状態;
-use crate::vulkan::graph::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::usage::バッファ用途;
+use crate::vulkan::graph::バッファ状態::バッファ状態;
+use crate::vulkan::graph::パスリソース使用::パスリソース使用;
+use crate::vulkan::graph::初期状態::前フレーム粒子読み直後状態;
 
 fn 空のパス(名前: &'static str) -> パスリソース使用<'static> {
     パスリソース使用 {

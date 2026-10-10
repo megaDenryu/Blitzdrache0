@@ -11,7 +11,9 @@ use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::遠方環境の資源::遠方環境が借りる束縛先;
 
-pub(super) fn try_生成する(要求: &生成要求<'_>, 大気: Option<&vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の資源>) -> Result<Option<vulkan::遠方環境の照明資源::遠方環境の照明資源>, レンダラーError> {
+pub(super) fn try_生成する(
+    要求: &生成要求<'_>, 大気: Option<&vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の資源>
+) -> Result<Option<vulkan::遠方環境の照明資源::遠方環境の照明資源>, レンダラーError> {
     if !要求.照明問い合わせ契約.遠方環境の資源を作るか() {
         return Ok(None);
     }

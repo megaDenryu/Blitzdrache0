@@ -10,8 +10,8 @@ use crate::acceptance::{判定Error, 描画検収の実行環境, 検収Error, �
 use crate::多光源の世界::{run, world};
 
 use super::instrument::{try_点光源の影の計器を取り出す, 点光源の影の計器};
-use super::夜の領域::夜の判定領域の一覧;
 use super::region::try_矩形の平均輝度を採る;
+use super::夜の領域::夜の判定領域の一覧;
 
 pub(super) struct 夜の領域ごとの平均輝度 {
     pub(super) 名前: &'static str,

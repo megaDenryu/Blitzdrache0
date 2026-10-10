@@ -8,11 +8,11 @@ mod コア資源;
 mod フレーム資源;
 #[path = "generate/フレーム資源の組み立て.rs"]
 mod フレーム資源の組み立て;
+#[path = "generate/レンダラーの作り方def.rs"]
+mod レンダラーの作り方def;
 #[cfg(test)]
 #[path = "generate/レンダラーの生成tests.rs"]
 mod レンダラーの生成tests;
-#[path = "generate/レンダラーの作り方def.rs"]
-mod レンダラーの作り方def;
 #[path = "generate/レンダラーの生成条件def.rs"]
 mod レンダラーの生成条件def;
 #[path = "generate/空中遠近合成の有無def.rs"]

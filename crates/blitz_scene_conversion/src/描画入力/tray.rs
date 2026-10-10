@@ -9,7 +9,7 @@ use blitz_render::{描画シーン素材, 描画対象の添字, 描画対象素
 
 use super::super::地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
 use super::super::群可視材料の登録def::群可視材料の登録;
-use super::{convert, 個体変換列, 材質スロット, 可視判定の材料};
+use super::{convert, 個体変換列, 可視判定の材料, 材質スロット};
 use super::{可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 束の描画入力};
 
 pub(super) struct 変換の受け皿 {

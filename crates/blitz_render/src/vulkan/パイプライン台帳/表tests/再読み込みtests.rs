@@ -6,8 +6,8 @@
 
 use super::{シーンのキー, シーンの描画先, 数える供給元};
 use crate::error::レンダラーError;
-use crate::vulkan::パイプライン台帳::パイプライン記載表def::パイプライン記載表;
 use crate::vulkan::パイプライン台帳::reload::try_差し替えを行う;
+use crate::vulkan::パイプライン台帳::パイプライン記載表def::パイプライン記載表;
 
 fn 待機の失敗() -> レンダラーError {
     crate::error::生成要求不一致Error::粒子入力不一致.into()

@@ -7,44 +7,44 @@ mod animation;
 mod instance;
 #[path = "要素の読み取り/material.rs"]
 mod material;
-#[path = "要素の読み取り/材質の要素.rs"]
-mod 材質の要素;
-#[path = "要素の読み取り/材質の種別.rs"]
-mod 材質の種別;
-#[path = "要素の読み取り/材質集合の読み取り.rs"]
-mod 材質集合の読み取り;
 #[path = "要素の読み取り/matrix.rs"]
 mod matrix;
 #[path = "要素の読み取り/mesh.rs"]
 mod mesh;
-#[path = "要素の読み取り/メッシュの列.rs"]
-mod メッシュの列;
-#[path = "要素の読み取り/メッシュプリミティブの読み取り.rs"]
-mod メッシュプリミティブの読み取り;
-#[path = "要素の読み取り/メッシュのスキン頂点の読み取り.rs"]
-mod メッシュのスキン頂点の読み取り;
 #[path = "要素の読み取り/pbr_material_body.rs"]
 mod pbr_material_body;
 #[path = "要素の読み取り/skin.rs"]
 mod skin;
-#[path = "要素の読み取り/静的物理形状の読み取り.rs"]
-mod 静的物理形状の読み取り;
-#[path = "要素の読み取り/地表の層の重ね合わせの本体.rs"]
-mod 地表の層の重ね合わせの本体;
 #[path = "要素の読み取り/texture.rs"]
 mod texture;
+#[path = "要素の読み取り/メッシュのスキン頂点の読み取り.rs"]
+mod メッシュのスキン頂点の読み取り;
+#[path = "要素の読み取り/メッシュの列.rs"]
+mod メッシュの列;
+#[path = "要素の読み取り/メッシュプリミティブの読み取り.rs"]
+mod メッシュプリミティブの読み取り;
+#[path = "要素の読み取り/地表の層の重ね合わせの本体.rs"]
+mod 地表の層の重ね合わせの本体;
+#[path = "要素の読み取り/材質の種別.rs"]
+mod 材質の種別;
+#[path = "要素の読み取り/材質の要素.rs"]
+mod 材質の要素;
+#[path = "要素の読み取り/材質集合の読み取り.rs"]
+mod 材質集合の読み取り;
 #[path = "要素の読み取り/版ごとの要素の読み方def.rs"]
 mod 版ごとの要素の読み方def;
+#[path = "要素の読み取り/静的物理形状の読み取り.rs"]
+mod 静的物理形状の読み取り;
 
 pub(super) use animation::try_一覧を読む as アニメーション一覧を読む;
 pub(super) use instance::{try_境界を読む, try_配置列を読む};
 pub(super) use material::try_読む as マテリアルを読む;
-pub(super) use 材質集合の読み取り::try_読む as 材質集合を読む;
 pub(super) use matrix::try_行列を読む;
 pub(super) use mesh::{try_旧版を読む as 旧版のメッシュを読む, try_読む as メッシュを読む};
-pub(super) use メッシュの列::try_読む as メッシュ列を読む;
 pub(super) use skin::{check頂点属性, try_読む as スキンを読む};
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを読む;
+pub(super) use メッシュの列::try_読む as メッシュ列を読む;
+pub(super) use 材質集合の読み取り::try_読む as 材質集合を読む;
 pub(super) use 版ごとの要素の読み方def::版ごとの要素の読み方;
 
 /// 版1から版3のメッシュ1つ分の最小バイト数。頂点数4 + 頂点1件48 + 添字数4 + 添字1件4 + スキン頂点属性の有無1の合計である。

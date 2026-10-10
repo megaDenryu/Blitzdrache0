@@ -15,11 +15,11 @@ mod rebind;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 光のにじみの資源 {
     pub(crate) 前処理: 全画面パスのパイプライン,

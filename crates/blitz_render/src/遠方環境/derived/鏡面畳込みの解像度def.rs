@@ -8,8 +8,8 @@
 
 use super::cube_side::立方体画像の一辺;
 use super::error::派生表現Error;
-use super::粗さ段def::粗さ段;
 use super::roughness::粗さ;
+use super::粗さ段def::粗さ段;
 
 /// 段数の上限。段ごとに1本のディスクリプタセットとパスを持つため、無制限には増やせない。
 const 粗さ段数の上限: u32 = 16;

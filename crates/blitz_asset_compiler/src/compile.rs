@@ -11,9 +11,9 @@ use std::path::PathBuf;
 use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::{try_シーンを実行時形式へ格納する, アセットメタデータ, シーンデータ, マテリアルデータ, 描画形状};
 
+use crate::アセットのコンパイルError;
 use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::置いた個体の数def::{種類ごとの置いた個体の数, 置いた個体の数};
-use crate::アセットのコンパイルError;
 
 pub struct コンパイル済みシーン {
     pub 実行時バイト列: Vec<u8>,

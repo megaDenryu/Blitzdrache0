@@ -8,10 +8,10 @@
 
 use blitz_asset_compiler::建物の格子の台帳;
 
-use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 use super::super::destination::世界ソース出力先;
 use super::super::error::書き出しError;
 use super::super::result::書き出し結果;
+use super::super::チャンクのアセットのファイル名::チャンクの素材のファイル名;
 use super::平らな地面def::平らな地面;
 use crate::resource::{チャンク座標, 建物外形カタログ, 建物定義ID};
 

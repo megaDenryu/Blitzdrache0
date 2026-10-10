@@ -6,14 +6,14 @@
 //! 登録の無い番号は資源を1つも作る前に拒む。受けると差し替えでなく新しい束の追加になる。
 //! 束へ付けたスキンと布は差し替えで外さない。付けたものを外すのは描画束の解除だけであり、差し替えは同じ番号の束を残す。
 
-use super::super::チャンク描画資源def::チャンク描画資源;
 use super::super::create::束追加材料;
 use super::super::シーン描画資源;
+use super::super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::{シーンの書き換えError, レンダラーError};
-use crate::描画対象素材def::描画対象素材;
 use crate::renderer::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::描画対象素材def::描画対象素材;
 
 impl シーン描画資源 {
     pub(in crate::renderer) fn try_set束(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーError> {

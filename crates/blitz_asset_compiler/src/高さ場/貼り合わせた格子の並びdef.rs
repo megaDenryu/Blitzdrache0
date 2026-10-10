@@ -8,9 +8,9 @@ use std::collections::HashMap;
 use blitz_engine::チャンク座標;
 use blitz_math::メートル;
 
-use super::軸ごとの分割::try_大域の格子添字をチャンクと格子内へ分ける;
-use super::チャンクの矩形def::チャンクの矩形;
 use super::error::高さ場のコンパイルError;
+use super::チャンクの矩形def::チャンクの矩形;
+use super::軸ごとの分割::try_大域の格子添字をチャンクと格子内へ分ける;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 pub(super) struct 貼り合わせた格子の並び<'格子> {

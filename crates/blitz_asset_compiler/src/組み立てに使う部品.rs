@@ -15,8 +15,8 @@ use blitz_file::絶対ファイルパス;
 
 use crate::error::アセットのコンパイルError;
 use crate::loader::{部品のglTFのファイル, 部品カタログの読み込み係};
-use crate::部品で組んだ並び::部品で組んだ並びのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::部品で組んだ並び::部品で組んだ並びのコンパイルError;
 
 /// 部品1件の3つ組。
 struct 部品と原型の対応 {

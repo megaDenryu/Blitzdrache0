@@ -9,9 +9,9 @@
 use std::collections::BTreeMap;
 
 use super::cell::升目の宣言;
-use super::升目の座標def::升目の座標;
 use super::error::ベイ格子の生成Error;
 use super::side_face::升目の側面;
+use super::升目の座標def::升目の座標;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 升目Map {

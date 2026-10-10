@@ -16,8 +16,8 @@ use std::process::ExitCode;
 use error::植生個体別段選択の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
-use crate::植生の実行;
 use crate::verify::検証の出力ルート;
+use crate::植生の実行;
 
 /// 段を2つ持つ原型を等距離の弧へ並べた世界。
 const 検収シーン: 検収シーン名 = 検収シーン名::new("vegetation_lod");

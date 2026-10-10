@@ -7,9 +7,9 @@
 //!
 //! 遠方環境の派生表現への解析入力は`indirect_lighting`、局所可視性補正が読む合成深度は`synthetic_depth`、時間再構成が読む4枚は`temporal_reconstruction`が持つ。
 
-#[path = "injection/遠方環境の解析入力の注入.rs"]
-mod 遠方環境の解析入力の注入;
 #[path = "injection/合成深度の注入.rs"]
 mod 合成深度の注入;
 #[path = "injection/時間再構成の合成入力の注入.rs"]
 mod 時間再構成の合成入力の注入;
+#[path = "injection/遠方環境の解析入力の注入.rs"]
+mod 遠方環境の解析入力の注入;

@@ -9,9 +9,9 @@
 use std::slice::Iter;
 
 use super::{値の引数, 起動引数の解析Error};
+use crate::ゲームの既定の置き場def::ゲームの既定の置き場;
 use crate::ホットリロード::監視するシェーダーの入口ファイル;
 use crate::実行時アセットの置き場def::実行時アセットの置き場;
-use crate::ゲームの既定の置き場def::ゲームの既定の置き場;
 
 /// シェーダーの入口ファイルを渡す選択肢の文字列。
 pub(super) const シェーダー入口の選択肢: &str = "--shader-source";

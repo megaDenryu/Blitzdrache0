@@ -2,9 +2,9 @@
 //! 入れ子の宣言を数えないことの3つを固定する。
 #![allow(clippy::unwrap_used)]
 
-use super::宣言の分量def::宣言の分量;
 use super::observation::観測;
 use super::scan::走査する;
+use super::宣言の分量def::宣言の分量;
 
 const 例: &str = "pub struct 台帳 {\n    件数: usize,\n}\nimpl 台帳 {\n    pub fn 新規() -> Self {\n        Self { 件数: 0 }\n    }\n    fn 数える(&self) -> usize {\n        self.件数\n    }\n}\n";
 

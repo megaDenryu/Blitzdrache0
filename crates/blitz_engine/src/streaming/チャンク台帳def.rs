@@ -5,20 +5,20 @@
 
 #[path = "チャンク台帳def/eviction.rs"]
 mod eviction;
-#[path = "チャンク台帳def/追い出す相手の選び方.rs"]
-mod 追い出す相手の選び方;
 #[path = "チャンク台帳def/transitions.rs"]
 mod transitions;
 #[path = "チャンク台帳def/update.rs"]
 mod update;
 #[path = "チャンク台帳def/usage.rs"]
 mod usage;
+#[path = "チャンク台帳def/追い出す相手の選び方.rs"]
+mod 追い出す相手の選び方;
 
 use std::collections::HashMap;
 
 use crate::チャンク座標;
 
-use super::{チャンク要求def::チャンク要求, チャンク状態def::チャンク状態, ストリーミングメモリ量def::ストリーミングメモリ量};
+use super::{ストリーミングメモリ量def::ストリーミングメモリ量, チャンク状態def::チャンク状態, チャンク要求def::チャンク要求};
 
 #[derive(Debug)]
 pub struct チャンク台帳 {

@@ -8,8 +8,8 @@
 use blitz_assembly::ベイ格子の組み手;
 use serde::{Deserialize, Serialize};
 
-use super::升目ソースdef::{升目の座標ソース, 升目ソース};
 use super::error::建物の格子のソースエラー;
+use super::升目ソースdef::{升目の座標ソース, 升目ソース};
 use super::格子由来の建物定義def::格子由来の建物定義;
 use crate::実行時形式へのコンパイル::{建物の入口方向, 建物定義ID};
 

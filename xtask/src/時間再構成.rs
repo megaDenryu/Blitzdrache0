@@ -20,10 +20,10 @@ mod injection;
 mod judgment;
 #[path = "時間再構成/observation.rs"]
 mod observation;
-#[path = "時間再構成/報告の行の読み取り.rs"]
-mod 報告の行の読み取り;
 #[path = "時間再構成/run.rs"]
 mod run;
+#[path = "時間再構成/報告の行の読み取り.rs"]
+mod 報告の行の読み取り;
 
 use crate::verify::検証の出力ルート;
 use std::process::ExitCode;

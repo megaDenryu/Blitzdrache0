@@ -6,9 +6,9 @@
 
 use ash::vk;
 
-use super::読み戻しの受け皿::受けバッファのテクセル数;
 use super::resources::{受けバッファの口, 登録する画像, 積む材料};
 use super::派生表現を焼く条件;
+use super::読み戻しの受け皿::受けバッファのテクセル数;
 use crate::vulkan::派生表現の資源::{派生表現の生成入力, 派生表現の資源};
 use crate::vulkan::遠方環境の資源::遠方環境の立方体画像;
 

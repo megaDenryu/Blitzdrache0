@@ -1,10 +1,10 @@
 //! glTF読込と画像デコードの型付きエラー。
+mod scatter;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
-mod scatter;
 use blitz_engine::アセットID;
-pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use scatter::散布のコンパイルError;
+pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 #[derive(Debug, thiserror::Error)]
 pub enum アセットのコンパイルError {
     #[error("カタログに未登録のアセットID: {0}")]

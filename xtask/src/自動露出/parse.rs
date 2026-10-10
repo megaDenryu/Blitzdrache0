@@ -6,8 +6,8 @@
 //! 許容を持つ比べを行う目標補正段だけであり、その読み取りは`step_tolerance`が持つ。
 
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 自動露出の報告1行ぶんの値。判定はこの型を読むだけで済む。
 pub(super) struct 自動露出の報告 {

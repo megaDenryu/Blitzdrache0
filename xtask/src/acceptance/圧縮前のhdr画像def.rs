@@ -10,16 +10,16 @@
 //! するためである。読み込みの工程は`load`が、成分の並べ方を知る読み出しは`pixel_access`が、
 //! 試験のための構築は`test_support`が、不変条件と成分の境界の回帰検査は`invariant_tests`が持つ。
 
+#[path = "圧縮前のhdr画像def/load.rs"]
+mod load;
 #[cfg(test)]
 #[path = "圧縮前のhdr画像def/不変条件tests.rs"]
 mod 不変条件tests;
-#[path = "圧縮前のhdr画像def/load.rs"]
-mod load;
-#[path = "圧縮前のhdr画像def/画素の読み出し.rs"]
-mod 画素の読み出し;
 #[cfg(test)]
 #[path = "圧縮前のhdr画像def/構築test準備.rs"]
 mod 構築test準備;
+#[path = "圧縮前のhdr画像def/画素の読み出し.rs"]
+mod 画素の読み出し;
 
 use super::error::{検収Error, 読み戻しError};
 use super::画素の幾何::{画像の幅, 画像の高さ};

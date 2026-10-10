@@ -9,8 +9,8 @@ mod 往復tests;
 
 use super::super::{try_実行時アセットを格納する, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use super::複数材質の本体;
-use super::要素の読み取り::版ごとの要素の読み方;
 use super::要素の書き込み::版ごとの要素の書き方;
+use super::要素の読み取り::版ごとの要素の読み方;
 use crate::asset::シーンデータdef::シーンデータ;
 
 pub(super) fn try_シーン内容を格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {

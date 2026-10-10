@@ -26,7 +26,7 @@ pub(super) enum 描画条件 {
 
 pub(super) struct 計測条件 {
     pub(super) 描画: 描画条件,
-    pub(super) 一日内時刻の秒: Option<u32>,                         // `--time-of-day <秒>`へ渡す。`None`なら世界の空の宣言の既定時刻のまま
+    pub(super) 一日内時刻の秒: Option<u32>,                 // `--time-of-day <秒>`へ渡す。`None`なら世界の空の宣言の既定時刻のまま
     pub(super) シャドウ: super::影の条件::シャドウ計測指定, // 律速切り分けで振る軸。指定が無ければ起動指定の語を1つも足さない
 }
 

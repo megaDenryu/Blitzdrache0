@@ -4,7 +4,7 @@
 
 use super::{チャンク台帳, チャンク記録};
 
-use crate::streaming::{チャンク状態def::チャンク状態, チャンク台帳の更新errordef::チャンク台帳の更新Error, ストリーミングメモリ量def::ストリーミングメモリ量};
+use crate::streaming::{ストリーミングメモリ量def::ストリーミングメモリ量, チャンク台帳の更新errordef::チャンク台帳の更新Error, チャンク状態def::チャンク状態};
 
 impl チャンク台帳 {
     pub fn try_calc現在使用量(&self) -> Result<ストリーミングメモリ量, チャンク台帳の更新Error> {

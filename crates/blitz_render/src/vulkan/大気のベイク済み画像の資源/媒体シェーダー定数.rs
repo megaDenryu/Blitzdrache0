@@ -10,8 +10,8 @@ use super::媒体のバイト列;
 use crate::atmosphere::大気散乱媒体;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 
 pub(super) struct 媒体シェーダー定数 {
     スロットごとのバッファ: フレームスロットごとのバッファ,

@@ -1,13 +1,13 @@
 //! アニメーションクリップの読込。CUBICSPLINEは判断42により拒否する。
 
-#[path = "animation/チャンネルの群.rs"]
-mod チャンネルの群;
 #[path = "animation/keyframe.rs"]
 mod keyframe;
 #[path = "animation/output.rs"]
 mod output;
 #[path = "animation/property.rs"]
 mod property;
+#[path = "animation/チャンネルの群.rs"]
+mod チャンネルの群;
 
 use blitz_math::秒;
 

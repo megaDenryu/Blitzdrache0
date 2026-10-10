@@ -1,19 +1,19 @@
 //! 描画対象1つぶんのGPU資源を確保する局面。束の読込時に1回だけ呼ばれ、以後この経路は動かない。
 //! 途中で失敗したときに確保済みの資源を逆順で解放する規律をここが持つため、毎フレームの読み取り側にはその分岐が現れない。
 
-use super::描画対象の境界球def::描画対象の境界球;
-use super::段別ジオメトリdef::段別ジオメトリ;
 use super::instance_record_storage::個体レコードの置き場;
 use super::スロット別材質id::スロット別材質ID;
 use super::可視id列の内容検査::可視ID列の内容検査;
 use super::可視id列の出どころ::可視ID列の出どころ;
+use super::描画対象の境界球def::描画対象の境界球;
 use super::描画対象資源;
+use super::段別ジオメトリdef::段別ジオメトリ;
 use crate::error::レンダラーError;
-use crate::描画対象素材def::描画対象素材;
-use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::vulkan;
 use crate::vulkan::個体変換バッファ::content::個体変換内容;
 use crate::vulkan::材質資源表::大域材質ID;
+use crate::描画シーン素材def::頂点の原点からの距離の上限;
+use crate::描画対象素材def::描画対象素材;
 
 impl 描画対象資源 {
     /// `材質id一覧`は材質資源表がこの対象の材質スロット素材一覧と同じ並びで発番した大域材質IDである。

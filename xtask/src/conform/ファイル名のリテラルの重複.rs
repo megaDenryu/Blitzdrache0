@@ -12,36 +12,36 @@
 
 #[path = "ファイル名のリテラルの重複/allowance.rs"]
 mod allowance;
-#[path = "ファイル名のリテラルの重複/組み込みのバイト列の取り込み.rs"]
-mod 組み込みのバイト列の取り込み;
-#[cfg(test)]
-#[path = "ファイル名のリテラルの重複/組み込みのバイト列の取り込みtests.rs"]
-mod 組み込みのバイト列の取り込みtests;
 #[path = "ファイル名のリテラルの重複/extract.rs"]
 mod extract;
-#[path = "ファイル名のリテラルの重複/バイト列の取り込みの引数.rs"]
-mod バイト列の取り込みの引数;
-#[path = "ファイル名のリテラルの重複/走査の範囲.rs"]
-mod 走査の範囲;
-#[path = "ファイル名のリテラルの重複/自分自身への参照.rs"]
-mod 自分自身への参照;
 #[path = "ファイル名のリテラルの重複/tally.rs"]
 mod tally;
-#[path = "ファイル名のリテラルの重複/試験の項目の読み飛ばし.rs"]
-mod 試験の項目の読み飛ばし;
+#[path = "ファイル名のリテラルの重複/バイト列の取り込みの引数.rs"]
+mod バイト列の取り込みの引数;
 #[cfg(test)]
 #[path = "ファイル名のリテラルの重複/ファイル名のリテラルの重複tests.rs"]
 mod ファイル名のリテラルの重複tests;
 #[path = "ファイル名のリテラルの重複/モジュールのファイルを指す属性.rs"]
 mod モジュールのファイルを指す属性;
+#[path = "ファイル名のリテラルの重複/組み込みのバイト列の取り込み.rs"]
+mod 組み込みのバイト列の取り込み;
+#[cfg(test)]
+#[path = "ファイル名のリテラルの重複/組み込みのバイト列の取り込みtests.rs"]
+mod 組み込みのバイト列の取り込みtests;
+#[path = "ファイル名のリテラルの重複/自分自身への参照.rs"]
+mod 自分自身への参照;
+#[path = "ファイル名のリテラルの重複/試験の項目の読み飛ばし.rs"]
+mod 試験の項目の読み飛ばし;
+#[path = "ファイル名のリテラルの重複/走査の範囲.rs"]
+mod 走査の範囲;
 
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use super::error::規約検査Error;
-use super::原文の字句解析;
 use super::violation::違反;
+use super::原文の字句解析;
 use tally::検査の集計;
 
 pub fn try_全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {

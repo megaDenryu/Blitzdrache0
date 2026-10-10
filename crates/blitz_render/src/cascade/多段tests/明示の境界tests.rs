@@ -3,9 +3,9 @@
 use blitz_math::メートル;
 
 use super::super::band::距離区分番号;
-use super::super::距離区分の割り当てdef::距離区分の割り当て;
-use super::super::明示の距離区分境界def::明示の距離区分境界;
 use super::super::settings::多段設定;
+use super::super::明示の距離区分境界def::明示の距離区分境界;
+use super::super::距離区分の割り当てdef::距離区分の割り当て;
 use super::super::{split, 距離区分の境界数};
 use super::m;
 

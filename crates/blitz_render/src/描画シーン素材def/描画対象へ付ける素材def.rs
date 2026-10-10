@@ -7,11 +7,11 @@
 //! 注意: レンダラーが持てるスキンと布はそれぞれ1つまでである。動く目標を持つ布は、同じ描画対象へ付けたスキンの頂点を追う。
 
 use super::描画シーン素材;
-use crate::布素材def::布素材;
 use crate::draw_bundle_id::描画対象の添字;
 use crate::error::{レンダラーError, 生成要求不一致Error, 頂点の書き換えError};
-use crate::フレーム構成def::フレームの処理位置;
 use crate::スキンメッシュ素材def::スキンメッシュ素材;
+use crate::フレーム構成def::フレームの処理位置;
+use crate::布素材def::布素材;
 
 /// 描画シーン素材の中の1つの描画対象へ付ける素材と、その描画対象の並び順の組。
 pub(crate) struct 描画対象へ付ける素材<素材> {

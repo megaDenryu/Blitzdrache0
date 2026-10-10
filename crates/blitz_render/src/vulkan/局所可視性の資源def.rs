@@ -25,10 +25,10 @@ pub(crate) use input::局所可視性描画入力;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::局所可視性補正::{局所可視性のシェーダー, 局所可視性の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
+use crate::局所可視性補正::{局所可視性のシェーダー, 局所可視性の描画設定};
 
 pub(crate) struct 局所可視性の資源 {
     画像組: images::局所可視度の画像組,

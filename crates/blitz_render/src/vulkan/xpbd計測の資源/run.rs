@@ -5,13 +5,13 @@ use super::readback::読み戻しの受け皿;
 use super::timing::刻みごとのGPU計測;
 use super::{XPBD計測の資源, params};
 use crate::error::レンダラーError;
-use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
-use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
 use crate::xpbdソルバーの計測::{XPBDシェーダー, XPBD計測の条件, XPBD計測素材};
+use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 
 /// 走らせて読み戻した中身。検証層の観測は呼び出し元が環境の破棄の後に採る。
 pub(crate) struct 読み戻しの中身 {

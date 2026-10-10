@@ -3,12 +3,12 @@
 #![allow(clippy::unwrap_used)]
 
 use super::{描画の始まりを受けた結果, 要求寸法への追従の状況};
-use crate::描画結果def::見送り理由;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::presentation::state::提示状態;
 use crate::renderer::presentation::作り直しても揃わない描画の連続def::作り直しても揃わない描画の連続;
 use crate::vulkan::readback::読み戻し対象;
+use crate::描画結果def::見送り理由;
 
 fn 要求寸法() -> 非ゼロ寸法 {
     非ゼロ寸法::fromウィンドウ寸法(ウィンドウ寸法::new(1024, 768)).unwrap()

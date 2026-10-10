@@ -10,29 +10,29 @@
 //! 「同じレイアウトの上で資源表世代だけを差し替える」設計の根幹に反する。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「材質レコードとテクスチャ台帳」
 
-#[path = "材質資源表def/資源表世代の束縛def.rs"]
-mod 資源表世代の束縛def;
 #[path = "材質資源表def/publish.rs"]
 mod publish;
 #[path = "材質資源表def/resolve.rs"]
 mod resolve;
-#[path = "材質資源表def/材質資源の作業環境def.rs"]
-mod 材質資源の作業環境def;
 #[path = "材質資源表def/書き換える重みの画像の解決.rs"]
 mod 書き換える重みの画像の解決;
+#[path = "材質資源表def/材質資源の作業環境def.rs"]
+mod 材質資源の作業環境def;
+#[path = "材質資源表def/資源表世代の束縛def.rs"]
+mod 資源表世代の束縛def;
 
-use crate::材質資源表の要約def::材質資源表の要約;
 use crate::vulkan::texture::テクスチャ;
+use crate::材質資源表の要約def::材質資源表の要約;
 
-use super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
 use super::generation::資源表世代;
 use super::ledger::資源表世代台帳;
-use super::材質の登録状態::材質の登録状態;
 use super::supplier::常駐テクスチャ供給元;
+use super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
+use super::材質の登録状態::材質の登録状態;
 
-pub(crate) use 資源表世代の束縛def::資源表世代の束縛;
-pub(crate) use 材質資源の作業環境def::材質資源の作業環境;
 pub(crate) use 書き換える重みの画像の解決::書き換える重みの画像;
+pub(crate) use 材質資源の作業環境def::材質資源の作業環境;
+pub(crate) use 資源表世代の束縛def::資源表世代の束縛;
 
 pub(crate) struct 材質資源表 {
     登録状態: 材質の登録状態,

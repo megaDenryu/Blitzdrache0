@@ -10,9 +10,9 @@ use crate::verify::{テクスチャ圧縮の世界の実行時形式のパス, �
 
 use crate::acceptance::読み戻し画像;
 
-use super::焼き上げ済みのシーン::対照の板のシーン名;
 use super::error::ブロック圧縮の検収Error;
-use super::{焼き上げ済みのシーン, difference, draw, judgment, 板の領域, summary, 世界の焼き付け};
+use super::焼き上げ済みのシーン::対照の板のシーン名;
+use super::{difference, draw, judgment, summary, 世界の焼き付け, 板の領域, 焼き上げ済みのシーン};
 
 const 非圧縮の条件の呼び名: &str = "対照の板(全てRGBA8)";
 const 圧縮の条件の呼び名: &str = "対照の板(ベースカラーのブロック圧縮)";

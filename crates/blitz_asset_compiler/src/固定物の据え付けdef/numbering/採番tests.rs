@@ -9,8 +9,8 @@
 use blitz_engine::{チャンク座標, 個体配置};
 
 use super::固定物を据えたシーンの採番;
-use crate::生成台帳def::種の由来;
 use crate::placement::{try_calc配置列, 傾きの好み, 出現割合の範囲, 地表への据え方, 大きさの範囲, 密度場の指定, 密度場の散布, 配置の種, 配置様式};
+use crate::生成台帳def::種の由来;
 use blitz_terrain_bake::{try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};
 
 const 地面の描画対象番号: u64 = 0;

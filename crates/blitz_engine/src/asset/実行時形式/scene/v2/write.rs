@@ -7,9 +7,9 @@ use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 use super::super::描画形状のタグ::{地形LODメッシュ群の判別値, 通常メッシュの判別値};
 use super::super::要素の書き込み;
-use crate::asset::描画形状def::描画形状;
-use crate::asset::描画対象データdef::描画対象データ;
 use crate::asset::シーンデータdef::シーンデータ;
+use crate::asset::描画対象データdef::描画対象データ;
+use crate::asset::描画形状def::描画形状;
 
 pub(in crate::asset::実行時形式::scene) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let ジョイント数 = シーン.スキン.as_ref().map(|値| 値.ジョイント一覧.len());

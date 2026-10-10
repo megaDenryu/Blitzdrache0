@@ -9,9 +9,9 @@
 use ash::vk;
 
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use crate::vulkan::frame::空描画入力;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
 
 pub(super) fn 空パスを宣言する<'a>(

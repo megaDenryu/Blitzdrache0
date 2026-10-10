@@ -7,19 +7,19 @@
 //! 大気のベイク済み画像を同じ実行で焼くのは、遠方環境がスカイビューのベイク済み画像を読むためである。
 //! 本番と同じパス宣言を同じレンダーグラフへ積むため、バリアの導出も本番と同じ経路を通る。
 
-#[path = "probe/複写パス.rs"]
-mod 複写パス;
-#[path = "probe/グラフの組み立て.rs"]
-mod グラフの組み立て;
 #[path = "probe/record.rs"]
 mod record;
+#[path = "probe/グラフの組み立て.rs"]
+mod グラフの組み立て;
+#[path = "probe/複写パス.rs"]
+mod 複写パス;
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件, 遠方環境の解像度};
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
-use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
+use crate::vulkan::大気のベイク済み画像の資源::probe::検証観測;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 use super::遠方環境の即時定数;
 

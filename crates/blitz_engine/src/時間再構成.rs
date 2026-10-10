@@ -18,80 +18,80 @@
 
 #[path = "時間再構成/constants.rs"]
 mod constants;
-#[path = "時間再構成/今のフレームの寄与率def.rs"]
-mod 今のフレームの寄与率def;
-#[path = "時間再構成/出現領域の相対許容def.rs"]
-mod 出現領域の相対許容def;
 #[path = "時間再構成/error.rs"]
 mod error;
-#[path = "時間再構成/指数移動平均.rs"]
-mod 指数移動平均;
-#[path = "時間再構成/履歴の採否def.rs"]
-mod 履歴の採否def;
-#[path = "時間再構成/画素内ずらしの列.rs"]
-mod 画素内ずらしの列;
-#[path = "時間再構成/線形色def.rs"]
-mod 線形色def;
-#[path = "時間再構成/輝度で重み付けたブレンド.rs"]
-mod 輝度で重み付けたブレンド;
 #[path = "時間再構成/method.rs"]
 mod method;
-#[path = "時間再構成/動きベクトルdef.rs"]
-mod 動きベクトルdef;
-#[path = "時間再構成/近傍の色の範囲def.rs"]
-mod 近傍の色の範囲def;
-#[path = "時間再構成/画素を単位とするずらしdef.rs"]
-mod 画素を単位とするずらしdef;
-#[path = "時間再構成/画素ごとの再構成.rs"]
-mod 画素ごとの再構成;
-#[path = "時間再構成/相対輝度def.rs"]
-mod 相対輝度def;
-#[path = "時間再構成/画面上の位置def.rs"]
-mod 画面上の位置def;
 #[path = "時間再構成/ずらしの列の添字def.rs"]
 mod ずらしの列の添字def;
 #[path = "時間再構成/ビュー空間の奥行きdef.rs"]
 mod ビュー空間の奥行きdef;
+#[path = "時間再構成/今のフレームの寄与率def.rs"]
+mod 今のフレームの寄与率def;
+#[path = "時間再構成/出現領域の相対許容def.rs"]
+mod 出現領域の相対許容def;
+#[path = "時間再構成/動きベクトルdef.rs"]
+mod 動きベクトルdef;
+#[path = "時間再構成/履歴の採否def.rs"]
+mod 履歴の採否def;
+#[path = "時間再構成/指数移動平均.rs"]
+mod 指数移動平均;
+#[path = "時間再構成/画素ごとの再構成.rs"]
+mod 画素ごとの再構成;
+#[path = "時間再構成/画素を単位とするずらしdef.rs"]
+mod 画素を単位とするずらしdef;
+#[path = "時間再構成/画素内ずらしの列.rs"]
+mod 画素内ずらしの列;
+#[path = "時間再構成/画面上の位置def.rs"]
+mod 画面上の位置def;
+#[path = "時間再構成/相対輝度def.rs"]
+mod 相対輝度def;
+#[path = "時間再構成/線形色def.rs"]
+mod 線形色def;
+#[path = "時間再構成/輝度で重み付けたブレンド.rs"]
+mod 輝度で重み付けたブレンド;
+#[path = "時間再構成/近傍の色の範囲def.rs"]
+mod 近傍の色の範囲def;
 
-#[cfg(test)]
-#[path = "時間再構成/履歴の採否tests.rs"]
-mod 履歴の採否tests;
 #[cfg(test)]
 #[path = "時間再構成/ブレンドtests.rs"]
 mod ブレンドtests;
 #[cfg(test)]
-#[path = "時間再構成/範囲に収めるtests.rs"]
-mod 範囲に収めるtests;
-#[cfg(test)]
-#[path = "時間再構成/画素内ずらしの列tests.rs"]
-mod 画素内ずらしの列tests;
-#[cfg(test)]
-#[path = "時間再構成/輝度の重み付けtests.rs"]
-mod 輝度の重み付けtests;
-#[cfg(test)]
-#[path = "時間再構成/動きベクトルtests.rs"]
-mod 動きベクトルtests;
+#[path = "時間再構成/値オブジェクトtests.rs"]
+mod 値オブジェクトtests;
 #[cfg(test)]
 #[path = "時間再構成/再構成tests.rs"]
 mod 再構成tests;
 #[cfg(test)]
-#[path = "時間再構成/値オブジェクトtests.rs"]
-mod 値オブジェクトtests;
+#[path = "時間再構成/動きベクトルtests.rs"]
+mod 動きベクトルtests;
+#[cfg(test)]
+#[path = "時間再構成/履歴の採否tests.rs"]
+mod 履歴の採否tests;
+#[cfg(test)]
+#[path = "時間再構成/画素内ずらしの列tests.rs"]
+mod 画素内ずらしの列tests;
+#[cfg(test)]
+#[path = "時間再構成/範囲に収めるtests.rs"]
+mod 範囲に収めるtests;
+#[cfg(test)]
+#[path = "時間再構成/輝度の重み付けtests.rs"]
+mod 輝度の重み付けtests;
 
-pub use 今のフレームの寄与率def::今のフレームの寄与率;
-pub use 出現領域の相対許容def::出現領域の相対許容;
 pub use error::時間再構成の計算Error;
-pub use 指数移動平均::try_指数移動平均で混ぜる;
-pub use 履歴の採否def::{履歴の採否, 履歴を採るか判定する};
-pub use 画素内ずらしの列::try_calc画素を単位とするずらし;
-pub use 線形色def::線形色;
-pub use 輝度で重み付けたブレンド::try_輝度で重み付けて混ぜる;
 pub use method::時間再構成方式;
-pub use 動きベクトルdef::動きベクトル;
-pub use 近傍の色の範囲def::近傍の色の範囲;
-pub use 画素を単位とするずらしdef::画素を単位とするずらし;
-pub use 画素ごとの再構成::try_一画素を再構成する;
-pub use 相対輝度def::{calc相対輝度, 相対輝度};
-pub use 画面上の位置def::画面上の位置;
 pub use ずらしの列の添字def::ずらしの列の添字;
 pub use ビュー空間の奥行きdef::ビュー空間の奥行き;
+pub use 今のフレームの寄与率def::今のフレームの寄与率;
+pub use 出現領域の相対許容def::出現領域の相対許容;
+pub use 動きベクトルdef::動きベクトル;
+pub use 履歴の採否def::{履歴の採否, 履歴を採るか判定する};
+pub use 指数移動平均::try_指数移動平均で混ぜる;
+pub use 画素ごとの再構成::try_一画素を再構成する;
+pub use 画素を単位とするずらしdef::画素を単位とするずらし;
+pub use 画素内ずらしの列::try_calc画素を単位とするずらし;
+pub use 画面上の位置def::画面上の位置;
+pub use 相対輝度def::{calc相対輝度, 相対輝度};
+pub use 線形色def::線形色;
+pub use 輝度で重み付けたブレンド::try_輝度で重み付けて混ぜる;
+pub use 近傍の色の範囲def::近傍の色の範囲;

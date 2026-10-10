@@ -7,10 +7,10 @@
 
 use super::{injection, 遠方環境の照明資源};
 use crate::atmosphere::遠方環境の解像度;
-use crate::遠方環境::{遠方環境の焼かせる解析入力, 遠方環境の解析入力, 遠方環境の解析入力Error};
 use crate::error::レンダラーError;
-use crate::間接照明::間接照明Error;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::遠方環境::{遠方環境の焼かせる解析入力, 遠方環境の解析入力, 遠方環境の解析入力Error};
+use crate::間接照明::間接照明Error;
 
 impl 遠方環境の照明資源 {
     /// 検収専用の入口。3つの派生表現の中身を解析入力で置き換え、以降のフレームで焼き上げを止める。

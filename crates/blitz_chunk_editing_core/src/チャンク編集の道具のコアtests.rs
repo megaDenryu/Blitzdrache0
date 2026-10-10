@@ -4,17 +4,17 @@
 mod 混在する筆の動きtests;
 #[path = "チャンク編集の道具のコアtests/編集中のチャンクにする段取り.rs"]
 pub(crate) mod 編集中のチャンクにする段取り;
-#[path = "チャンク編集の道具のコアtests/造成の押し当てtest準備.rs"]
-mod 造成の押し当てtest準備;
 #[path = "チャンク編集の道具のコアtests/造成の押し当てtests.rs"]
 mod 造成の押し当てtests;
+#[path = "チャンク編集の道具のコアtests/造成の押し当てtest準備.rs"]
+mod 造成の押し当てtest準備;
 
 #[path = "チャンク編集の道具のコアtests/世界のファイルを開く段取り.rs"]
 mod 世界のファイルを開く段取り;
-#[path = "チャンク編集の道具のコアtests/保存の区画tests.rs"]
-mod 保存の区画tests;
 #[path = "チャンク編集の道具のコアtests/保存tests.rs"]
 mod 保存tests;
+#[path = "チャンク編集の道具のコアtests/保存の区画tests.rs"]
+mod 保存の区画tests;
 #[path = "チャンク編集の道具のコアtests/材質のコマンドtests.rs"]
 mod 材質のコマンドtests;
 #[path = "チャンク編集の道具のコアtests/水平の位置の高さtests.rs"]

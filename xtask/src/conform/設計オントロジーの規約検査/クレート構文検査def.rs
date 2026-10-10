@@ -5,12 +5,12 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 
 use super::super::violation::違反;
-use super::実装の見出しdef::implの見出しを読む;
-use super::行の照合::{名前で読める表記, 語として現れるか};
 use super::モジュールパスdef::モジュールパス;
-use super::純粋データの定義の法則::定義が破った純粋データの規約の説明一覧;
-use super::構文パターン::{self, Rust型Kind};
 use super::型の定義の探索::{定義の探索の材料, 定義ブロックの結果};
+use super::実装の見出しdef::implの見出しを読む;
+use super::構文パターン::{self, Rust型Kind};
+use super::純粋データの定義の法則::定義が破った純粋データの規約の説明一覧;
+use super::行の照合::{名前で読める表記, 語として現れるか};
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
 use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;

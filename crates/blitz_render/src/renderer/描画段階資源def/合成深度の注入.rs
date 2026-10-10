@@ -6,9 +6,9 @@
 
 use super::描画段階資源;
 use crate::error::レンダラーError;
-use crate::局所可視性補正::深度画像;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::合成深度の注入::{合成深度の注入, 合成深度の注入入力};
+use crate::局所可視性補正::深度画像;
 
 impl 描画段階資源 {
     /// 前提: 呼び出し元がGPUの全作業完了を待ってから呼ぶ(古い資源を破棄するため)。

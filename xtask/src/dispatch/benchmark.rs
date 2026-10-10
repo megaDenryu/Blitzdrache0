@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-use crate::{bench, 遠景, 大規模世界の計測, lodのひび割れ, m10_bench, m11_soak, 描画対象数の計測, 原点移動の不変性, ow3_dod};
+use crate::{bench, lodのひび割れ, m10_bench, m11_soak, ow3_dod, 原点移動の不変性, 大規模世界の計測, 描画対象数の計測, 遠景};
 
 pub(super) fn 性能計測コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {

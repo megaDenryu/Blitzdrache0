@@ -4,14 +4,14 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use super::引き当ての材料def::引き当ての材料;
-use super::定義の索引def::定義の索引;
-use super::ファイルの観測def::ファイルの観測;
-use super::実装ブロックの引き当てdef::定義の候補が複数ある実装ブロック;
-use super::所在に現れた宣言listdef::所在に現れた宣言List;
-use super::所在ごとの計測mapdef::所在ごとの計測Map;
 use super::observation::観測;
+use super::ファイルの観測def::ファイルの観測;
 use super::型の所在def::型の所在;
+use super::定義の索引def::定義の索引;
+use super::実装ブロックの引き当てdef::定義の候補が複数ある実装ブロック;
+use super::引き当ての材料def::引き当ての材料;
+use super::所在ごとの計測mapdef::所在ごとの計測Map;
+use super::所在に現れた宣言listdef::所在に現れた宣言List;
 
 pub struct 型計測 {
     pub 所在: 型の所在,

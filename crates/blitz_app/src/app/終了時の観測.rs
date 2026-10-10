@@ -12,11 +12,11 @@ use blitz_math::大域ワールド位置;
 use blitz_render::レンダラー;
 
 use super::draw_bundle_ledger::描画束の終了時の観測;
-use super::報告要求def::報告要求;
 use super::streaming::ストリーミング要約;
+use super::アプリ;
+use super::報告要求def::報告要求;
 use super::時間帯::天空の終了時の観測;
 use super::検収の観測def::検収の観測の統計;
-use super::アプリ;
 use crate::世界実行def::contract::ゲーム進行の要約;
 
 pub(crate) struct 終了時の観測一式<'a> {

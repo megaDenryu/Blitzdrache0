@@ -14,9 +14,9 @@
 //! 表は起動後の1回で焼き終わり、遠方環境キーが変わるたびの更新には現れない。
 //! 表を足すと初回のフレームだけ合計が跳ね、更新1回の費用を言わなくなる。
 
-use crate::vulkan::派生表現の資源::{複写パス, pass as 派生パス};
-use crate::vulkan::遠方環境の資源::pass as 遠方環境パス;
 use crate::vulkan::パス別gpu計測::合成区間の宣言;
+use crate::vulkan::派生表現の資源::{pass as 派生パス, 複写パス};
+use crate::vulkan::遠方環境の資源::pass as 遠方環境パス;
 
 /// GPU計器の区間名。全更新費用はこの区間の分位で語る。
 pub(crate) const 生成の合計のパス名: &str = "間接照明生成の合計";

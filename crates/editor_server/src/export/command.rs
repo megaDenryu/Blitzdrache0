@@ -6,23 +6,23 @@
 //! 散布は編集モデルが確定させた個体の一覧をそのまま写す。ポアソンディスクの計算の正本はブラウザ側にあり、
 //! 編集サーバーもアセットコンパイラもその計算を持たない(参照: `_doc/計画/エディターからゲームまでの統合の作戦.md`「段F」)。
 
-#[path = "command/チャンクの建物の格子.rs"]
-mod チャンクの建物の格子;
 #[path = "command/チャンクの地表材質の重み格子.rs"]
 mod チャンクの地表材質の重み格子;
+#[path = "command/チャンクの建物の格子.rs"]
+mod チャンクの建物の格子;
 #[path = "command/チャンクの書き出し.rs"]
 mod チャンクの書き出し;
 
 use blitz_asset_compiler::建物の格子の台帳;
 
 use self::チャンクの書き出し::書き出したチャンク;
-use super::チャンク目録の本文::目録本文を組み立てる;
 use super::destination::世界ソース出力先;
 use super::error::書き出しError;
 use super::result::書き出し結果;
-use crate::マザーハイトマップの切り抜き::try_高さ格子諸元を区画割りから組む;
+use super::チャンク目録の本文::目録本文を組み立てる;
 use crate::resource::建物外形カタログ;
 use crate::storage::{ファイル保管庫, プロジェクト保管庫};
+use crate::マザーハイトマップの切り抜き::try_高さ格子諸元を区画割りから組む;
 
 pub struct ソースアセット書き出しコマンド {
     保管庫: ファイル保管庫,

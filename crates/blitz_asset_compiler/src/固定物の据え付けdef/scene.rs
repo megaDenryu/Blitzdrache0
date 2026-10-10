@@ -11,11 +11,11 @@ use blitz_math::{ローカル, ワールド, 変換};
 
 use super::numbering::固定物を据えたシーンの採番;
 use super::固定物の据え付け;
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::{散らした種類の名前, 種類ごとの置いた個体の数, 置いた個体の数};
 use crate::placement::{原型と置き方の指定, 部品で組む散布の指定};
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::{散らした種類の名前, 種類ごとの置いた個体の数, 置いた個体の数};
 use blitz_terrain_bake::高さ格子;
 use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象};
 

@@ -11,33 +11,33 @@
 //! (呼び出し元が成分を持ち回らない)。`深度プリパス方式`からは色パスの深度の扱いを導くため、台帳が唯一の持ち主である。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」の段6
 
-#[path = "パイプライン台帳/表の構築.rs"]
-mod 表の構築;
 #[path = "パイプライン台帳/create.rs"]
 mod create;
+#[path = "パイプライン台帳/key.rs"]
+mod key;
+#[path = "パイプライン台帳/layouts.rs"]
+mod layouts;
+#[path = "パイプライン台帳/reload.rs"]
+mod reload;
+#[path = "パイプライン台帳/supplier.rs"]
+mod supplier;
+#[path = "パイプライン台帳/キーの組み立て.rs"]
+mod キーの組み立て;
 #[path = "パイプライン台帳/デバイスパイプライン供給元.rs"]
 mod デバイスパイプライン供給元;
 #[path = "パイプライン台帳/パイプライン記載表def.rs"]
 mod パイプライン記載表def;
-#[path = "パイプライン台帳/key.rs"]
-mod key;
-#[path = "パイプライン台帳/キーの組み立て.rs"]
-mod キーの組み立て;
-#[path = "パイプライン台帳/layouts.rs"]
-mod layouts;
-#[path = "パイプライン台帳/照明束縛レイアウトdef.rs"]
-mod 照明束縛レイアウトdef;
-#[path = "パイプライン台帳/reload.rs"]
-mod reload;
-#[path = "パイプライン台帳/描画先の一意化def.rs"]
-mod 描画先の一意化def;
 #[path = "パイプライン台帳/必要なキー.rs"]
 mod 必要なキー;
-#[path = "パイプライン台帳/supplier.rs"]
-mod supplier;
+#[path = "パイプライン台帳/描画先の一意化def.rs"]
+mod 描画先の一意化def;
+#[path = "パイプライン台帳/照明束縛レイアウトdef.rs"]
+mod 照明束縛レイアウトdef;
 #[cfg(test)]
 #[path = "パイプライン台帳/表tests.rs"]
 mod 表tests;
+#[path = "パイプライン台帳/表の構築.rs"]
+mod 表の構築;
 
 use ash::vk;
 
@@ -47,8 +47,8 @@ use crate::フレーム構成def::深度プリパス方式;
 use パイプライン記載表def::パイプライン記載表;
 
 pub(crate) use key::パイプラインキー;
-pub(crate) use 照明束縛レイアウトdef::照明束縛レイアウト;
 pub(crate) use 描画先の一意化def::描画先の一意化;
+pub(crate) use 照明束縛レイアウトdef::照明束縛レイアウト;
 
 pub(crate) struct 材質描画族パイプライン台帳 {
     レイアウト: layouts::材質描画族のレイアウト,

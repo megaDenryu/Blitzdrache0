@@ -5,10 +5,10 @@
 //! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして実行されるため、
 //! リポジトリのソースルートは作業ディレクトリでなく`試験の置き場`が導く。
 
-#[path = "高さ場の往復/角の一致tests.rs"]
-mod 角の一致tests;
 #[path = "高さ場の往復/決定性tests.rs"]
 mod 決定性tests;
+#[path = "高さ場の往復/角の一致tests.rs"]
+mod 角の一致tests;
 
 use blitz_asset_compiler::チャンクの高さ格子ソース;
 

@@ -2,8 +2,8 @@
 
 use blitz_assembly::{群ローカルの箱, 部品ごとの配置List};
 
-use super::super::建物定義の材料def::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
+use super::super::建物定義の材料def::建物定義の材料;
 use super::部品の外形def::部品の外形;
 
 pub(super) fn try_建物全体の箱を作る(材料: &建物定義の材料, 部品一覧: &[部品の外形], 配置表: &部品ごとの配置List) -> Result<群ローカルの箱, 建物外形カタログの構築Error> {

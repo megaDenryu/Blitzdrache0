@@ -6,10 +6,10 @@
 mod condition_a;
 #[path = "ストリーミングの計測/condition_b.rs"]
 mod condition_b;
-#[path = "ストリーミングの計測/順序の比較.rs"]
-mod 順序の比較;
 #[path = "ストリーミングの計測/事象の順序.rs"]
 mod 事象の順序;
+#[path = "ストリーミングの計測/順序の比較.rs"]
+mod 順序の比較;
 
 use crate::verify::検証の出力ルート;
 use std::process::ExitCode;

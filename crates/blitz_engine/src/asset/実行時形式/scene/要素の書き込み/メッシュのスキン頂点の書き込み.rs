@@ -3,7 +3,7 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
-use crate::asset::{メッシュデータdef::メッシュデータ, スキン頂点属性def::スキン頂点属性};
+use crate::asset::{スキン頂点属性def::スキン頂点属性, メッシュデータdef::メッシュデータ};
 
 pub(super) fn try_書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(属性一覧) = &メッシュ.スキン頂点属性一覧 else {

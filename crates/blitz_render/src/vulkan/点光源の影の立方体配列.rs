@@ -9,17 +9,17 @@
 
 #[path = "点光源の影の立方体配列/create.rs"]
 mod create;
-#[path = "点光源の影の立方体配列/初期レイアウト.rs"]
-mod 初期レイアウト;
 #[path = "点光源の影の立方体配列/sampler.rs"]
 mod sampler;
+#[path = "点光源の影の立方体配列/初期レイアウト.rs"]
+mod 初期レイアウト;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::点光源の影::点光源の影の層の総数;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::点光源の影::点光源の影の層の総数;
 
 pub(crate) const 点光源の影の形式: vk::Format = vk::Format::D32_SFLOAT;
 

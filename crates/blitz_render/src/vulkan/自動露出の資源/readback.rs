@@ -5,9 +5,9 @@
 
 use super::storage::{ヒストグラムのバイト数, 露出状態のバイト数};
 use super::自動露出の資源;
-use crate::自動露出::{ビン数, 自動露出の観測};
 use crate::error::レンダラーError;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::自動露出::{ビン数, 自動露出の観測};
 
 impl 自動露出の資源 {
     /// 前提: 呼び出し時点でGPUがこの2本のバッファを使用していないこと(device_wait_idle後)。

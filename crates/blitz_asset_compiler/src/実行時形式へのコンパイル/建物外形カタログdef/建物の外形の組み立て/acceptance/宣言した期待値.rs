@@ -9,8 +9,8 @@
 use blitz_assembly::群ローカルの箱;
 
 use super::super::super::catalog::{ベイ構造, 建物定義の用途};
-use super::super::super::建物定義の材料def::建物定義の材料;
 use super::super::super::error::建物外形カタログの構築Error;
+use super::super::super::建物定義の材料def::建物定義の材料;
 
 /// 階高。一間四方の骨格が上面の接合点を宣言している高さそのものである。
 const 階高メートル: f32 = 2.6;

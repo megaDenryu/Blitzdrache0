@@ -4,10 +4,10 @@
 //! 材質名の重複をここで拒むのは、重複があると層の名前解決の結果が並びの順に依存し、
 //! 焼き直すたびに別のタイルが層へ結びつきうるためである。
 
-use super::エンジン材質名def::エンジン材質名;
 use super::error::地表層テクスチャ集の生成Error;
-use super::地表層ごとの材質索引def::地表層ごとの材質索引;
 use super::tile::地表層のタイル;
+use super::エンジン材質名def::エンジン材質名;
+use super::地表層ごとの材質索引def::地表層ごとの材質索引;
 use super::地表層の数;
 
 #[derive(Debug, Clone, PartialEq)]

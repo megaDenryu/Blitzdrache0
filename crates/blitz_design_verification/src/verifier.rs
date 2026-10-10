@@ -10,8 +10,6 @@
 //! 参照: `_doc/設計/設計オントロジー.md` 第9節。
 
 mod combination;
-#[path = "verifier/量化の判定.rs"]
-mod 量化の判定;
 #[path = "verifier/三値の論理.rs"]
 mod 三値の論理;
 #[cfg(test)]
@@ -22,6 +20,8 @@ mod 構造の検証;
 #[cfg(test)]
 #[path = "verifier/構造の検証tests.rs"]
 mod 構造の検証tests;
+#[path = "verifier/量化の判定.rs"]
+mod 量化の判定;
 
 use crate::{数え上げの網羅性, 設計概念の識別用情報};
 

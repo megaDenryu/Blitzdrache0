@@ -8,8 +8,8 @@
 #[path = "系列の整合/整合tests.rs"]
 mod 整合tests;
 
-use super::パス数::生成パス数の列;
 use super::run::フレーム数;
+use super::パス数::生成パス数の列;
 use crate::acceptance::{判定Error, 判定の名前};
 
 pub(super) fn check列の整合(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定Error> {

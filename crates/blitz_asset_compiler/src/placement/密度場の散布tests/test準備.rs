@@ -5,11 +5,11 @@
 
 use blitz_engine::{チャンク座標, 個体配置};
 
-use super::super::地面の好み::{傾きの好み, 地表への据え方};
-use super::super::配置の混合の通し番号def::配置の混合の通し番号;
-use super::super::散布の範囲::{出現割合の範囲, 大きさの範囲};
-use super::super::密度場の散布の指定::{密度場の指定, 密度場の散布};
 use super::super::seed::配置の種;
+use super::super::地面の好み::{傾きの好み, 地表への据え方};
+use super::super::密度場の散布の指定::{密度場の指定, 密度場の散布};
+use super::super::散布の範囲::{出現割合の範囲, 大きさの範囲};
+use super::super::配置の混合の通し番号def::配置の混合の通し番号;
 use super::super::{try_calc配置列, 配置様式};
 use crate::生成台帳def::{マップ生成の乱数の種, 種の由来};
 use blitz_terrain_bake::{try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};

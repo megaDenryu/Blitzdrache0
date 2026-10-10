@@ -3,8 +3,8 @@
 
 use blitz_engine::テクスチャデータ;
 
-use super::super::縮小段の画素::縮小段の画素の読み出し口;
 use super::super::ブロックの画素色def::ブロックの画素色;
+use super::super::縮小段の画素::縮小段の画素の読み出し口;
 use super::ブロックの符号化::ブロック1つの画素数;
 
 /// 左の2列が黒、右の2列が白のブロック。

@@ -3,8 +3,8 @@
 
 use super::super::record::方式の観測;
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 題材の見出し: 報告の見出し = 報告の見出し::from定数("XPBD並列方式計測");
 const 検証の見出し: 報告の見出し = 報告の見出し::from定数("XPBD検証");

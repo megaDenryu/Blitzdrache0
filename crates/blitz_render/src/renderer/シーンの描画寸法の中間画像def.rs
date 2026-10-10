@@ -16,18 +16,18 @@ mod 描画入力の組み立て;
 #[path = "シーンの描画寸法の中間画像def/確保と作り直し.rs"]
 mod 確保と作り直し;
 
-use crate::自動露出::自動露出の観測;
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::extent::シーンの描画寸法;
-use crate::局所可視性補正::画像の寸法;
-use crate::時間再構成::時間再構成の合成入力;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度バッファ;
 use crate::vulkan::frame::{フレームへ貸す中間画像, 画像とビュー};
+use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::局所可視性の資源def::局所可視性の資源;
 use crate::vulkan::後処理の資源::ポスト処理の資源;
 use crate::vulkan::時間再構成の資源def::時間再構成の資源;
-use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::局所可視性補正::画像の寸法;
+use crate::時間再構成::時間再構成の合成入力;
+use crate::自動露出::自動露出の観測;
 
 pub(in crate::renderer) use 局所可視度のビューの結び直しdef::シーンの描画寸法への追従;
 

@@ -4,8 +4,8 @@
 //! 立方体の代表は層と横と縦を持つ3成分、反射率積分表の代表は横と縦だけを持つ2成分である。
 
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
-use crate::遠方環境::parse::field::{try_実数値, try_添字値, try_語句値};
 use crate::報告の見出しdef::報告の見出し;
+use crate::遠方環境::parse::field::{try_実数値, try_添字値, try_語句値};
 
 use super::super::rows::{代表行, 反射率積分表行};
 

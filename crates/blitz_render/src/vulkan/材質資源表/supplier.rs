@@ -6,8 +6,8 @@
 //! 参照: `crates/blitz_render/src/vulkan/材質資源表/デバイス常駐供給元.rs`
 
 use crate::error::レンダラーError;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::texture::縮小段の有無;
+use crate::テクスチャ素材def::テクスチャ素材;
 
 use super::generation_record::世代内材質レコード;
 

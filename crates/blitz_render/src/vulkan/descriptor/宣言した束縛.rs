@@ -11,22 +11,22 @@
 //! 書き込み先を作れない。生の`vk::DescriptorSet`を受け取る口を1つも持たないのは、別の宣言で割り当てたセットを
 //! この宣言の書き込み先へ包む呼び出しを、型検査で成立させないためである。
 
-#[path = "宣言した束縛/宣言から割り当てたセットdef.rs"]
-mod 宣言から割り当てたセットdef;
-#[path = "宣言した束縛/結ぶ現物def.rs"]
-mod 結ぶ現物def;
 #[path = "宣言した束縛/宣言から作ったセットレイアウトdef.rs"]
 mod 宣言から作ったセットレイアウトdef;
+#[path = "宣言した束縛/宣言から割り当てたセットdef.rs"]
+mod 宣言から割り当てたセットdef;
 #[path = "宣言した束縛/宣言どおりに結ぶ書き込み先def.rs"]
 mod 宣言どおりに結ぶ書き込み先def;
+#[path = "宣言した束縛/結ぶ現物def.rs"]
+mod 結ぶ現物def;
 
 use ash::vk;
 
 use super::束縛番号;
-pub(crate) use 宣言から割り当てたセットdef::宣言から割り当てたセット;
-pub(crate) use 結ぶ現物def::結ぶ現物;
 pub(crate) use 宣言から作ったセットレイアウトdef::宣言から作ったセットレイアウト;
+pub(crate) use 宣言から割り当てたセットdef::宣言から割り当てたセット;
 pub(crate) use 宣言どおりに結ぶ書き込み先def::宣言どおりに結ぶ書き込み先;
+pub(crate) use 結ぶ現物def::結ぶ現物;
 
 use crate::error::レンダラーError;
 

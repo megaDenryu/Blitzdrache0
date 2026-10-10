@@ -4,10 +4,10 @@
 
 #[path = "injection/buffers.rs"]
 mod buffers;
-#[path = "injection/バイト列のレイアウト.rs"]
-mod バイト列のレイアウト;
 #[path = "injection/pass.rs"]
 mod pass;
+#[path = "injection/バイト列のレイアウト.rs"]
+mod バイト列のレイアウト;
 
 use ash::vk;
 
@@ -18,8 +18,8 @@ use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバ�
 use buffers::{to配列, 注入のバッファ一覧を片付ける};
 use バイト列のレイアウト::{半精度のバイト列へ写す, 単精度のバイト列へ写す};
 
-use crate::時間再構成::時間再構成の合成入力;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::時間再構成::時間再構成の合成入力;
 
 impl super::時間再構成の資源 {
     /// 検収が焼いた合成入力を据える。既に据えてあれば入れ替える。前提: 呼び出し元はGPUの全作業完了を待ってから呼ぶ(旧いバッファをその場で破棄するため)。

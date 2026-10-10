@@ -4,8 +4,8 @@
 //! 段を読もうとして「段の鍵が無い」で落ちる。
 
 use crate::acceptance::{検収Error, 終了時報告};
-use crate::遠方環境::parse::field::{try_実数値, try_添字値};
 use crate::報告の見出しdef::報告の見出し;
+use crate::遠方環境::parse::field::{try_実数値, try_添字値};
 
 use super::super::rows::定数環境行;
 

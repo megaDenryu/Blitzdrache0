@@ -7,8 +7,8 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
 /// 記憶と転送の両方に使う用途。検収がGPUの中身を読み戻せるように転送元も開ける。

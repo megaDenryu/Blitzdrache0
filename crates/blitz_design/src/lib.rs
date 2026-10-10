@@ -15,8 +15,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "関数の役割.rs"]
-mod 関数の役割;
 #[path = "ステートマシンを通さない書き換え関数.rs"]
 mod ステートマシンを通さない書き換え関数;
 #[path = "出来事も失敗も無い状態遷移関数.rs"]
@@ -27,8 +25,9 @@ mod 問い合わせを伴う関数;
 mod 状態遷移関数;
 #[path = "設計解釈マーカー.rs"]
 mod 設計解釈マーカー;
+#[path = "関数の役割.rs"]
+mod 関数の役割;
 
-pub use 関数の役割::{M射影関数, M解釈関数};
 pub use ステートマシンを通さない書き換え関数::Mステートマシンを通さない書き換え関数;
 pub use 出来事も失敗も無い状態遷移関数::{Mコマンドで決まる状態遷移関数, M読むだけの入力で決まる状態遷移関数, M読むだけの入力とParameterで決まる状態遷移関数};
 pub use 問い合わせを伴う関数::{
@@ -40,3 +39,4 @@ pub use 設計解釈マーカー::{
     MCommand, MCommandTuple, MEntity, MEntityIdentifier, MModelEvent, MModelState, MNormalizedInput, MOptions, MParameter, MRawInput, MResult, MStateMachineCommandInput, MStateMachineReadOnlyInput, MUninterpretedInput, MValueObject, M不変Data,
     M不変Entity, M共有される不変Data, M可変Entity, M観測結果,
 };
+pub use 関数の役割::{M射影関数, M解釈関数};

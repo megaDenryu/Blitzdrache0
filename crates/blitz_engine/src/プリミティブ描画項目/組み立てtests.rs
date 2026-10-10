@@ -3,8 +3,8 @@
 
 use crate::asset::材質スロットID;
 
-use super::組み立てtest準備::calcプリミティブ描画項目list;
 use super::error::プリミティブ描画項目の組み立てError;
+use super::組み立てtest準備::calcプリミティブ描画項目list;
 
 #[test]
 fn 二材質のプリミティブごとに項目を作り可視個体区間を共有する() {

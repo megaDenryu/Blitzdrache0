@@ -9,30 +9,30 @@
 
 mod candidates;
 mod degradation;
-#[path = "coordinator/チャンク目録の差し替え.rs"]
-mod チャンク目録の差し替え;
 mod generation;
 #[path = "coordinator/gpuへの受け渡し.rs"]
 mod gpuへの受け渡し;
 mod load_dispatch;
+mod reset;
+mod transfer_record;
+#[path = "coordinator/チャンク目録の差し替え.rs"]
+mod チャンク目録の差し替え;
 #[path = "coordinator/使いすぎの追い出し.rs"]
 mod 使いすぎの追い出し;
-#[path = "coordinator/準備済みデータ.rs"]
-mod 準備済みデータ;
 #[path = "coordinator/優先度による追い出し.rs"]
 mod 優先度による追い出し;
-mod reset;
+#[path = "coordinator/準備済みデータ.rs"]
+mod 準備済みデータ;
 #[path = "coordinator/静的物理形状の登録簿.rs"]
 mod 静的物理形状の登録簿;
-mod transfer_record;
 
 use std::collections::HashMap;
 
 use blitz_math::大域ワールド位置;
 
 use super::{
-    チャンク目録def::チャンク目録, チャンク格子def::チャンク格子, チャンク台帳def::チャンク台帳, coordinator_error::ストリーミング調停Error, coordinator_progress::ストリーミング進行, coordinator_settings::ストリーミング調停設定,
-    退避優位計数def::退避優位計数, loader::チャンク読込器, ストリーミング予算def::ストリーミング予算, 観測済み読込量def::観測済み読込量, ストリーミング転送量def::ストリーミング転送量,
+    coordinator_error::ストリーミング調停Error, coordinator_progress::ストリーミング進行, coordinator_settings::ストリーミング調停設定, loader::チャンク読込器, ストリーミング予算def::ストリーミング予算, ストリーミング転送量def::ストリーミング転送量,
+    チャンク台帳def::チャンク台帳, チャンク格子def::チャンク格子, チャンク目録def::チャンク目録, 観測済み読込量def::観測済み読込量, 退避優位計数def::退避優位計数,
 };
 use crate::静的物理形状::チャンクごとの静的物理形状の保管;
 use crate::{カタログ, シーンデータ, チャンク座標};

@@ -5,10 +5,10 @@ use ash::vk;
 
 use super::パスの名前;
 use crate::extent::シーンの描画寸法;
-use crate::可視個体の選別::可視パス;
+use crate::vulkan::frame::{ジオメトリ入力, 共有セットの束縛, 共有セット束縛, 布描画入力, 描画コマンド};
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
-use crate::vulkan::frame::{描画コマンド, 共有セットの束縛, ジオメトリ入力, 共有セット束縛, 布描画入力};
 use crate::vulkan::graph::{カラー添付列, クリア指定, バッファハンドル, バッファ用途, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
+use crate::可視個体の選別::可視パス;
 
 /// シーン/シャドウパス内の布の第2ドロー(判断54)。頂点ハンドルは布頂点生成パスの出力。
 #[derive(Clone, Copy)]

@@ -14,10 +14,10 @@
 //! 1条件ぶんの本数の判定そのものは`count_judgment`が持つ。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「間引きの実装設計」
 
-#[path = "間接照明のパス数/件数の判定.rs"]
-mod 件数の判定;
 #[path = "間接照明のパス数/rows.rs"]
 pub(crate) mod rows;
+#[path = "間接照明のパス数/件数の判定.rs"]
+mod 件数の判定;
 #[cfg(test)]
 #[path = "間接照明のパス数/間接照明のパス数tests.rs"]
 mod 間接照明のパス数tests;

@@ -6,7 +6,7 @@
 //! 「どの重みがどのタイルに掛かるか」のずれになるためである。層の数の正本はblitz_engineの`地表層の数`にある。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`
 
-#[path = "地表材質/地表層テクスチャ集.rs"]
-pub(crate) mod 地表層テクスチャ集;
 #[path = "地表材質/weights.rs"]
 pub(crate) mod weights;
+#[path = "地表材質/地表層テクスチャ集.rs"]
+pub(crate) mod 地表層テクスチャ集;

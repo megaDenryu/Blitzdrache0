@@ -18,10 +18,10 @@ mod parse;
 mod table;
 #[path = "大気のベイク済み画像/thresholds.rs"]
 mod thresholds;
-#[path = "大気のベイク済み画像/許容差の選択.rs"]
-mod 許容差の選択;
 #[path = "大気のベイク済み画像/検証層の判定.rs"]
 mod 検証層の判定;
+#[path = "大気のベイク済み画像/許容差の選択.rs"]
+mod 許容差の選択;
 
 use std::process::ExitCode;
 

@@ -12,8 +12,8 @@ use ash::vk;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::texture::テクスチャ;
 
-use super::super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
 use super::super::generation::資源表世代;
+use super::super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
 use super::super::資源表世代id::資源表世代ID;
 use super::{最初の世代の公開, 材質資源の作業環境, 材質資源表, 退役させる};
 

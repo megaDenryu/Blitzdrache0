@@ -8,8 +8,8 @@
 
 use super::終了時報告;
 use crate::acceptance::error::{報告の読み取りError, 検収Error};
-use crate::acceptance::報告の行def::報告の行;
 use crate::acceptance::報告の区画def::報告の区画;
+use crate::acceptance::報告の行def::報告の行;
 use crate::報告の見出しdef::報告の見出し;
 
 impl 終了時報告 {

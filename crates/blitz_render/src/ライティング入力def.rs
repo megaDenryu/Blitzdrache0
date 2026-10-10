@@ -4,27 +4,27 @@ use blitz_math::{ワールド, 光源クリップ, 変換, 座標変換Error};
 
 use crate::cascade::多段設定;
 
-#[path = "ライティング入力def/多段の組み立て.rs"]
-mod 多段の組み立て;
 #[path = "ライティング入力def/components.rs"]
 mod components;
-#[path = "ライティング入力def/方向光入力def.rs"]
-mod 方向光入力def;
-#[path = "ライティング入力def/局所光源列def.rs"]
-mod 局所光源列def;
-#[path = "ライティング入力def/点光源入力def.rs"]
-mod 点光源入力def;
-#[path = "ライティング入力def/点光源の可視性def.rs"]
-mod 点光源の可視性def;
 #[path = "ライティング入力def/shadow.rs"]
 mod shadow;
+#[path = "ライティング入力def/多段の組み立て.rs"]
+mod 多段の組み立て;
+#[path = "ライティング入力def/局所光源列def.rs"]
+mod 局所光源列def;
 #[path = "ライティング入力def/影の落ち方def.rs"]
 mod 影の落ち方def;
+#[path = "ライティング入力def/方向光入力def.rs"]
+mod 方向光入力def;
+#[path = "ライティング入力def/点光源の可視性def.rs"]
+mod 点光源の可視性def;
+#[path = "ライティング入力def/点光源入力def.rs"]
+mod 点光源入力def;
 
 pub use components::{ライティング入力Error, 光強度, 光色, 環境光係数};
 pub use 局所光源列def::局所光源列;
-pub use {方向光入力def::方向光入力, 点光源入力def::点光源入力, 点光源の可視性def::点光源の可視性};
 pub use {shadow::影入力, shadow::影正射影範囲, 影の落ち方def::影の落ち方};
+pub use {方向光入力def::方向光入力, 点光源の可視性def::点光源の可視性, 点光源入力def::点光源入力};
 
 /// 1フレームのライティングの入力一式。`多段設定`は`生成する`が既定値を入れ、変えるときだけ差し替える。
 #[derive(Debug, Clone, Copy, PartialEq)]

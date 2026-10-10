@@ -12,8 +12,8 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::ui頂点::UI頂点;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use slot::バッファスロット;
 
 pub(crate) struct UIジオメトリバッファ {

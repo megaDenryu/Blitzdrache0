@@ -17,8 +17,8 @@
 
 use std::time::Instant;
 
-use super::super::時間進行配線def::{時間進行配線, 進める刻み数};
 use super::super::アプリ;
+use super::super::時間進行配線def::{時間進行配線, 進める刻み数};
 use crate::error::起動Error;
 use crate::input::刻みごとの操作入力;
 use crate::世界実行def::contract::{刻み入力, 刻み結果, 読込済みチャンクの形の出どころ};

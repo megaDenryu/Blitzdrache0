@@ -12,7 +12,7 @@
 use super::super::基本画像::基本画像ハンドル;
 use super::大気のベイク済み画像の工程::{大気のベイク済み画像読みハンドル, 空の処理位置の読み先};
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::frame::record::{空中遠近合成パス, 空パス};
+use crate::vulkan::frame::record::{空パス, 空中遠近合成パス};
 use crate::vulkan::frame::{空中遠近合成描画入力, 空描画入力};
 use crate::vulkan::graph;
 

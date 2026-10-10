@@ -10,12 +10,12 @@ use blitz_math::メートル;
 
 use crate::extent::シーンの描画寸法;
 
-use super::クラスタ格子のセル添字def::クラスタ格子のセル添字;
-use super::クラスタ写像def::クラスタ写像;
 use super::クラスタの奥行き範囲def::クラスタの奥行き範囲;
+use super::クラスタ写像def::クラスタ写像;
+use super::クラスタ多光源test準備::{検査用のクラスタ写像, 検査用のセル添字を作る};
+use super::クラスタ格子のセル添字def::クラスタ格子のセル添字;
 use super::クラスタ格子の分割数def::クラスタ格子の分割数;
 use super::視野の半角の正接def::視野の半角の正接;
-use super::クラスタ多光源test準備::{検査用のクラスタ写像, 検査用のセル添字を作る};
 
 fn 分割が1つだけの写像() -> クラスタ写像 {
     クラスタ写像::try_new(

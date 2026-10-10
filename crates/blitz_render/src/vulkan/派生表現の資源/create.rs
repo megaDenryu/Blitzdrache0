@@ -10,9 +10,9 @@ use super::descriptors::派生表現のディスクリプタ三点;
 use super::images::派生表現の画像三点;
 use super::pipelines::{派生表現のシェーダー, 派生表現のパイプライン三点};
 use super::派生表現の資源;
-use crate::遠方環境::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::遠方環境::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
 
 /// 3つの派生表現の解像度。引数の列が伸び続けるのを避けて1つに束ねる。
 #[derive(Debug, Clone, Copy)]

@@ -8,8 +8,8 @@ use blitz_file::絶対ファイルパス;
 
 use super::入切def::入切の文字列を読む;
 use super::旗の行の前置き;
-use crate::遠景::error::採取の読み取りError;
 use crate::verify::遠景の検収のパス;
+use crate::遠景::error::採取の読み取りError;
 
 pub(super) struct 採取の旗の行 {
     パス: 絶対ファイルパス,

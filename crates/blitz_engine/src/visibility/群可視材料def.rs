@@ -5,9 +5,9 @@
 
 use blitz_math::{ローカル, ワールド, 変換};
 
-use super::包囲領域の変換::calc写した包囲領域;
 use super::error::可視判定材料の生成Error;
 use super::個体境界球def::個体境界球;
+use super::包囲領域の変換::calc写した包囲領域;
 use crate::{インスタンス群, 軸平行包囲領域};
 
 pub struct 群可視材料 {

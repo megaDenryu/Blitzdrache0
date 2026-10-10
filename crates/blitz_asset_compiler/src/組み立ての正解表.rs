@@ -11,10 +11,10 @@
 mod entry;
 #[path = "組み立ての正解表/error.rs"]
 mod error;
-#[path = "組み立ての正解表/組み立ての正解表のファイルdef.rs"]
-mod 組み立ての正解表のファイルdef;
 #[path = "組み立ての正解表/正解表の値の読み取り.rs"]
 mod 正解表の値の読み取り;
+#[path = "組み立ての正解表/組み立ての正解表のファイルdef.rs"]
+mod 組み立ての正解表のファイルdef;
 
 #[cfg(test)]
 #[path = "組み立ての正解表/正解表の読み取りtests.rs"]

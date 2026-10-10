@@ -4,15 +4,15 @@
 use ash::vk;
 
 use super::ポスト処理の資源;
-use crate::自動露出::自動露出の設定;
 use crate::error::レンダラーError;
 use crate::shader_bundle::シェーダー束;
-use crate::vulkan::自動露出の資源::自動露出の資源;
 use crate::vulkan::bloom::光のにじみの資源;
-use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::hdrターゲット::HDRターゲット;
 use crate::vulkan::tonemap::明るさの圧縮の資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
+use crate::vulkan::自動露出の資源::自動露出の資源;
+use crate::自動露出::自動露出の設定;
 
 /// 生成に要る材料一式。
 pub(super) struct 生成材料<'a> {

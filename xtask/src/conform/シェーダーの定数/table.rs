@@ -4,44 +4,44 @@
 
 #[path = "table/atmosphere.rs"]
 mod atmosphere;
-#[path = "table/自動露出.rs"]
-mod 自動露出;
 #[path = "table/bloom.rs"]
 mod bloom;
+#[path = "table/cloth.rs"]
+mod cloth;
+#[path = "table/scene.rs"]
+mod scene;
+#[path = "table/xpbd計測.rs"]
+mod xpbd計測;
+#[path = "table/エディターのチャンクのソース.rs"]
+mod エディターのチャンクのソース;
+#[path = "table/エディターの起動の引数.rs"]
+mod エディターの起動の引数;
+#[path = "table/クラスタ多光源.rs"]
+mod クラスタ多光源;
+#[path = "table/スモークの計画.rs"]
+mod スモークの計画;
+#[path = "table/個体の変換.rs"]
+mod 個体の変換;
+#[path = "table/剛体.rs"]
+mod 剛体;
 #[path = "table/建物の格子のソース.rs"]
 mod 建物の格子のソース;
 #[path = "table/建物外形カタログ.rs"]
 mod 建物外形カタログ;
-#[path = "table/cloth.rs"]
-mod cloth;
-#[path = "table/クラスタ多光源.rs"]
-mod クラスタ多光源;
-#[path = "table/遠方環境.rs"]
-mod 遠方環境;
-#[path = "table/エディターのチャンクのソース.rs"]
-mod エディターのチャンクのソース;
-#[path = "table/個体の変換.rs"]
-mod 個体の変換;
-#[path = "table/点光源の影.rs"]
-mod 点光源の影;
-#[path = "table/剛体.rs"]
-mod 剛体;
-#[path = "table/scene.rs"]
-mod scene;
 #[path = "table/掃引の接近.rs"]
 mod 掃引の接近;
-#[path = "table/時間再構成.rs"]
-mod 時間再構成;
 #[path = "table/時間の刻み.rs"]
 mod 時間の刻み;
+#[path = "table/時間再構成.rs"]
+mod 時間再構成;
+#[path = "table/点光源の影.rs"]
+mod 点光源の影;
+#[path = "table/自動露出.rs"]
+mod 自動露出;
 #[path = "table/計算の班のスレッド.rs"]
 mod 計算の班のスレッド;
-#[path = "table/xpbd計測.rs"]
-mod xpbd計測;
-#[path = "table/エディターの起動の引数.rs"]
-mod エディターの起動の引数;
-#[path = "table/スモークの計画.rs"]
-mod スモークの計画;
+#[path = "table/遠方環境.rs"]
+mod 遠方環境;
 
 /// 突き合わせる定数の組。正本の行と写しの行を、それぞれ宣言の前置きで見つける。
 pub(super) struct 定数の組 {

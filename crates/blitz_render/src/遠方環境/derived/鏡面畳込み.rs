@@ -12,10 +12,10 @@
 //!
 //! 注意: この式は`shaders/specular_prefilter.slang`の写しを持つ。ここが正本である。
 
-use super::遠方環境の内容def::遠方環境の内容;
 use super::ggxの半ベクトルの標本::{ggxの半ベクトルを標本する, 半ベクトルで反射させる};
 use super::hammersley::calcハンマーズリー標本;
 use super::粗さ段def::粗さ段;
+use super::遠方環境の内容def::遠方環境の内容;
 use super::鏡面畳込みの解像度def::鏡面畳込みの解像度;
 use crate::立方体画像::{calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面, 立方体の面};
 

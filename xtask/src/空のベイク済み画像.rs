@@ -18,26 +18,26 @@
 
 #[path = "空のベイク済み画像/error.rs"]
 mod error;
-#[path = "空のベイク済み画像/最遠距離.rs"]
-mod 最遠距離;
 #[path = "空のベイク済み画像/gpu時間.rs"]
 pub(crate) mod gpu時間;
-#[path = "空のベイク済み画像/間接照明のパス数.rs"]
-pub(crate) mod 間接照明のパス数;
 #[path = "空のベイク済み画像/judgment.rs"]
 mod judgment;
-#[path = "空のベイク済み画像/パス数.rs"]
-mod パス数;
-#[path = "空のベイク済み画像/読み戻しの寸法の一致.rs"]
-mod 読み戻しの寸法の一致;
 #[path = "空のベイク済み画像/run.rs"]
 mod run;
-#[path = "空のベイク済み画像/系列の整合.rs"]
-mod 系列の整合;
-#[path = "空のベイク済み画像/停止点.rs"]
-mod 停止点;
+#[path = "空のベイク済み画像/パス数.rs"]
+mod パス数;
 #[path = "空のベイク済み画像/一日内時刻の引数.rs"]
 mod 一日内時刻の引数;
+#[path = "空のベイク済み画像/停止点.rs"]
+mod 停止点;
+#[path = "空のベイク済み画像/最遠距離.rs"]
+mod 最遠距離;
+#[path = "空のベイク済み画像/系列の整合.rs"]
+mod 系列の整合;
+#[path = "空のベイク済み画像/読み戻しの寸法の一致.rs"]
+mod 読み戻しの寸法の一致;
+#[path = "空のベイク済み画像/間接照明のパス数.rs"]
+pub(crate) mod 間接照明のパス数;
 
 use std::process::ExitCode;
 

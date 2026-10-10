@@ -27,12 +27,12 @@ use std::ops::ControlFlow;
 use ash::vk;
 
 use super::提示資源::提示資源;
-use crate::描画結果def::見送り理由;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法};
 use crate::vulkan::frame::取得結果;
 use crate::vulkan::gpu環境::GPU環境;
 use crate::vulkan::readback::読み戻し対象;
+use crate::描画結果def::見送り理由;
 use 作り直しても揃わない描画の連続def::収束しないことのエラーを作る;
 use 要求寸法への追従の状況def::{全面の射影の寸法の食い違いを受けた結果, 描画の始まりを受けた結果, 要求寸法への追従の状況};
 

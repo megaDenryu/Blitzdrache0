@@ -13,8 +13,8 @@ use super::super::リポジトリの中のソースの読み手def::リポジト
 use std::path::{Path, PathBuf};
 
 use super::super::error::規約検査Error;
-use super::super::原文の字句解析;
 use super::super::violation::違反;
+use super::super::原文の字句解析;
 
 /// 鍵と見なす文言の終わりの字。
 const 鍵の終わりの字: char = '=';

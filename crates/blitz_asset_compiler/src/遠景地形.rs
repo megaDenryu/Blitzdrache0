@@ -1,9 +1,5 @@
 //! 世界の高さ場から25メートル格子の遠景メッシュを焼く入口。
 
-#[path = "遠景地形/セルの四隅def.rs"]
-mod セルの四隅def;
-#[path = "遠景地形/細分点の走査def.rs"]
-mod 細分点の走査def;
 #[path = "遠景地形/deviation.rs"]
 mod deviation;
 #[path = "遠景地形/error.rs"]
@@ -12,8 +8,6 @@ mod error;
 mod gap;
 #[path = "遠景地形/grid.rs"]
 mod grid;
-#[path = "遠景地形/粗い格子の寸法.rs"]
-mod 粗い格子の寸法;
 #[path = "遠景地形/mesh.rs"]
 mod mesh;
 #[path = "遠景地形/scene.rs"]
@@ -22,21 +16,27 @@ mod scene;
 mod sink;
 #[path = "遠景地形/statistics.rs"]
 mod statistics;
+#[path = "遠景地形/vertex.rs"]
+mod vertex;
+#[path = "遠景地形/セルの四隅def.rs"]
+mod セルの四隅def;
+#[path = "遠景地形/粗い格子の寸法.rs"]
+mod 粗い格子の寸法;
 #[path = "遠景地形/細分点def.rs"]
 mod 細分点def;
+#[path = "遠景地形/細分点の走査def.rs"]
+mod 細分点の走査def;
 #[cfg(test)]
 #[path = "遠景地形/遠景地形tests.rs"]
 mod 遠景地形tests;
-#[path = "遠景地形/vertex.rs"]
-mod vertex;
 
 use std::path::PathBuf;
 
 use blitz_math::メートル;
 
-use crate::組み立てたシーンdef::組み立てたシーン;
-use crate::アセットの置き場::チャンクの高さ格子ソース;
 use crate::compile::コンパイル済みシーン;
+use crate::アセットの置き場::チャンクの高さ格子ソース;
+use crate::組み立てたシーンdef::組み立てたシーン;
 
 pub use error::遠景のコンパイルError;
 pub use statistics::遠景の沈み統計;

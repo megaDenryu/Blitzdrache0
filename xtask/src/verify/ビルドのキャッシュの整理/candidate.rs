@@ -11,8 +11,8 @@ use std::path::Path;
 
 use super::error::掃除Error;
 use super::mode::実行モード;
-use super::占める容量def::占める容量;
 use super::subject::掃除の対象;
+use super::占める容量def::占める容量;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

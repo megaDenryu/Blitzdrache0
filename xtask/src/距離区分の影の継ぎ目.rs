@@ -9,10 +9,6 @@
 //! 境界の輝度段差が同じ幅ぶん内側へ入った位置との差(距離区分の内側の勾配)を超えないことである。
 //! ブレンド域の重みが単調で和1であることは`blitz_render`のユニットテストが持つ。
 
-#[path = "距離区分の影の継ぎ目/距離区分の割り当ての行.rs"]
-mod 距離区分の割り当ての行;
-#[path = "距離区分の影の継ぎ目/距離区分の地図def.rs"]
-mod 距離区分の地図def;
 #[path = "距離区分の影の継ぎ目/boundary.rs"]
 mod boundary;
 #[path = "距離区分の影の継ぎ目/composition.rs"]
@@ -27,6 +23,10 @@ mod provenance;
 mod run;
 #[path = "距離区分の影の継ぎ目/summary.rs"]
 mod summary;
+#[path = "距離区分の影の継ぎ目/距離区分の割り当ての行.rs"]
+mod 距離区分の割り当ての行;
+#[path = "距離区分の影の継ぎ目/距離区分の地図def.rs"]
+mod 距離区分の地図def;
 
 use std::process::ExitCode;
 

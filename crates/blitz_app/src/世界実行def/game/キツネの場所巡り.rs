@@ -27,8 +27,8 @@ mod 配線の組み立て;
 use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{ゲームの操作意図, 場所巡りのゲームの状態, 場所巡りの道順, 胴体の移動};
 
-use super::この刻みで規則が行うことdef::この刻みの移動の入力;
 use super::この刻みで規則が行うこと;
+use super::この刻みで規則が行うことdef::この刻みの移動の入力;
 use super::操作の台本;
 use crate::cli::ゲーム操作の出どころ;
 use crate::input::ゲーム操作の適用の方式;

@@ -8,10 +8,10 @@
 //!
 //! 鍵で引く値の読み取りは`value_by_key`が、添字順に並ぶ数の一覧の読み取りは`indexed_values`が持つ。
 
-#[path = "報告の行def/添字付きの値.rs"]
-mod 添字付きの値;
 #[path = "報告の行def/キーに結ばれた値.rs"]
 mod キーに結ばれた値;
+#[path = "報告の行def/添字付きの値.rs"]
+mod 添字付きの値;
 
 use super::error::{報告の読み取りError, 検収Error};
 use super::検収の実行名def::検収の実行名;

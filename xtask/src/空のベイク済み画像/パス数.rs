@@ -6,8 +6,8 @@
 mod 読み取りtests;
 
 use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 見出し: 報告の見出し = 報告の見出し::from定数("大気のベイク済み画像生成パス数");
 const 数えたフレーム数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("数えたフレーム数");

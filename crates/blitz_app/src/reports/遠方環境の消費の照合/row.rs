@@ -7,8 +7,8 @@
 
 use blitz_render::立方体画像::立方体の面;
 
-use super::期待の色::板の期待;
 use super::projection::板の投影;
+use super::期待の色::板の期待;
 use crate::reports::空の代表画素::to_srgbの8ビット相当;
 
 pub(super) fn 行を出す(板番号: usize, 投影: &板の投影, 期待: &板の期待, 実測: [u8; 3]) {

@@ -16,11 +16,11 @@ use super::super::レンダラー;
 use super::super::読み戻す画像の種類def::{提示画像の読み戻し, 読み戻す画像の種類};
 use super::acquire;
 use super::prepare::描画を続けるかの判定;
-use crate::描画結果def::{UIだけの描画の結果, 見送り理由};
 use crate::error::レンダラーError;
-use crate::読み戻し画像def::{読み戻し画像, 読み戻し結果};
 use crate::ui描画データ::UI描画データ;
 use crate::vulkan::frame::{UIだけのフレームの記録の材料, 画像とビュー};
+use crate::描画結果def::{UIだけの描画の結果, 見送り理由};
+use crate::読み戻し画像def::{読み戻し画像, 読み戻し結果};
 
 impl レンダラー {
     /// 3Dのパスを積まずに、提示画像の全面を黒で消去してUIだけを描き、可能ならスワップチェーンへ提示する。

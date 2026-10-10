@@ -36,22 +36,22 @@ mod music_put;
 mod project_info_get;
 #[path = "routes/source_asset_export_post.rs"]
 mod source_asset_export_post;
-#[path = "routes/静的配信.rs"]
-mod 静的配信;
 #[path = "routes/world_heightmap_get.rs"]
 mod world_heightmap_get;
 #[path = "routes/world_heightmap_put.rs"]
 mod world_heightmap_put;
-#[path = "routes/世界の区画割りの参照.rs"]
-mod 世界の区画割りの参照;
 #[path = "routes/world_structure_get.rs"]
 mod world_structure_get;
 #[path = "routes/world_structure_put.rs"]
 mod world_structure_put;
+#[path = "routes/世界の区画割りの参照.rs"]
+mod 世界の区画割りの参照;
+#[path = "routes/静的配信.rs"]
+mod 静的配信;
 
 use axum::{Router, routing::get, routing::post};
 
-use crate::{経路正規化アプリdef::経路正規化アプリ, サーバー状態def::サーバー状態};
+use crate::{サーバー状態def::サーバー状態, 経路正規化アプリdef::経路正規化アプリ};
 
 pub fn ルーターを組み立てる(状態: サーバー状態) -> 経路正規化アプリ {
     let 静的配信ディレクトリ = 状態.静的配信ディレクトリ().clone();

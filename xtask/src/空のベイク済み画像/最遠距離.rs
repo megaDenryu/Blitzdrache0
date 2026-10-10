@@ -9,8 +9,8 @@
 //! 行の文言は`crates/blitz_app/src/reports/空中遠近の最遠距離.rs`の出力と一致させている。
 
 use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 見出し: 報告の見出し = 報告の見出し::from定数("空中遠近の最遠距離");
 const 組んだフレーム数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("組んだフレーム数");

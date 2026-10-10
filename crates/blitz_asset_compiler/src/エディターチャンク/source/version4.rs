@@ -10,13 +10,13 @@
 
 use serde::Deserialize;
 
-use super::エディターチャンクソースのファイルdef::エディターチャンクソースのファイル;
 use super::placement::建物配置ソース;
 use super::scatter::散布の群ソース;
-use super::地表材質の重みのソースdef::地表材質の重みのソース;
 use super::エディターチャンクソース;
-use crate::建物の格子のソース::建物の格子ソース;
+use super::エディターチャンクソースのファイルdef::エディターチャンクソースのファイル;
+use super::地表材質の重みのソースdef::地表材質の重みのソース;
 use crate::error::アセットのコンパイルError;
+use crate::建物の格子のソース::建物の格子ソース;
 
 #[derive(Debug, Deserialize)]
 pub(super) struct 形式版4のエディターチャンクソース {

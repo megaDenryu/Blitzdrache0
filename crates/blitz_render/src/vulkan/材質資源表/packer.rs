@@ -16,15 +16,15 @@ use crate::error::材質資源表Error;
 
 use crate::vulkan::材質変種::{材質の3軸, 表面描画状態};
 
-use super::材質特徴集合def::材質特徴集合;
 use super::generation_record::世代内材質レコード;
 use super::generation_resolution::世代内材質解決;
-use super::大域材質id::大域材質ID;
-use super::梱包対象材質::梱包対象材質;
 use super::record_index::材質レコード添字;
-use super::テクスチャ台帳::テクスチャ台帳;
-use super::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
 use super::テクスチャスロット::テクスチャスロット;
+use super::テクスチャ台帳::テクスチャ台帳;
+use super::大域材質id::大域材質ID;
+use super::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
+use super::材質特徴集合def::材質特徴集合;
+use super::梱包対象材質::梱包対象材質;
 use fallback_slots::正準の既定テクスチャの解決;
 
 pub(in crate::vulkan::材質資源表) struct 梱包結果 {

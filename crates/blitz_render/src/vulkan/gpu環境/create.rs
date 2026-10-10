@@ -8,18 +8,18 @@ use ash::vk;
 
 use super::GPU環境;
 use super::組み立て途中のgpu環境def::組み立て途中のGPU環境;
-use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
-use crate::実表示時刻計測::{実表示計測状況, 実表示計測要求};
 use crate::renderer::ウィンドウのハンドルの元;
-use crate::検証カウンタdef::検証カウンタ;
 use crate::vulkan;
-use crate::vulkan::実表示計測::実表示計測;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::swapchain::スワップチェーン;
-use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::実表示計測::実表示計測;
+use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
+use crate::実表示時刻計測::{実表示計測状況, 実表示計測要求};
 use crate::提示の方式def::提示の方式;
+use crate::検証カウンタdef::検証カウンタ;
 
 impl GPU環境 {
     /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。

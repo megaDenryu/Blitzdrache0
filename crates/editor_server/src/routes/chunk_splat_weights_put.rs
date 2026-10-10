@@ -11,9 +11,9 @@ use axum::{
 use super::世界の区画割りの参照::try_保存済み区画割りを読む;
 use crate::{
     resource::{チャンク座標, 地表材質の重み},
-    サーバー状態def::サーバー状態,
     storage::プロジェクト保管庫,
     storage::保存要求Error,
+    サーバー状態def::サーバー状態,
 };
 
 pub async fn チャンク材質重みを保存する(State(状態): State<サーバー状態>, Path((x, z)): Path<(i32, i32)>, 本文: Bytes) -> Response {

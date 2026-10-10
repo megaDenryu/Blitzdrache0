@@ -7,11 +7,11 @@
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「検収(機械判定)」
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 天空放射輝度の尺度, 空中遠近観測条件, 遠方環境の解像度};
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
-use crate::検証カウンタdef::検証層の状況;
 use crate::vulkan::遠方環境の資源;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
+use crate::検証カウンタdef::検証層の状況;
 
 /// 焼く条件一式。引数の列が伸び続けるのを避けて1つに束ねる。
 pub struct 遠方環境の焼き上げ条件<'a> {

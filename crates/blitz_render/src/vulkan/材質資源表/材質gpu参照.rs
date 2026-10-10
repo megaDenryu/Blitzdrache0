@@ -5,8 +5,8 @@
 //! 生の添字を取り出せるのは、束縛する世代と一致することを`資源表世代`が確かめた後だけである。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「材質レコードとテクスチャ台帳」
 
-use super::資源表世代id::資源表世代ID;
 use super::generation_resolution::世代内材質解決;
+use super::資源表世代id::資源表世代ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 材質GPU参照 {

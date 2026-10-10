@@ -5,8 +5,8 @@ mod color;
 #[path = "compare/provenance.rs"]
 mod provenance;
 
-use super::深度画像def::深度画像;
 use super::error::逆Z検収Error;
+use super::深度画像def::深度画像;
 use crate::acceptance::{描画検収の実行環境, 書き出しの形式, 検収の実行名};
 use crate::verify::検証の出力ルート;
 

@@ -6,8 +6,8 @@
 
 use std::collections::BTreeMap;
 
-use super::取り込みの行::取り込みの宣言一覧;
 use super::取り込みの木::取り込みの項を経路へ展開する;
+use super::取り込みの行::取り込みの宣言一覧;
 use super::型の経路::自己型の経路;
 
 pub struct 取り込みの索引 {

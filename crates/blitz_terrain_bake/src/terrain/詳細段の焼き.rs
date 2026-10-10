@@ -6,7 +6,7 @@ use blitz_engine::{メッシュデータ, 地形LODメッシュ群};
 use crate::{地形の焼きError, 高さ格子, 高さ格子エラー};
 
 use super::地形段諸元def::地形段諸元;
-use super::{skirt, スカートの深さ, surface};
+use super::{skirt, surface, スカートの深さ};
 
 /// スカートの深さはチャンクごとに1つ求め、全段へ同じ値を適用する。段ごとに変えると、同じ継ぎ目を挟む2段が違う深さで垂れ下がり、深い側の帯が浅い側からはみ出して見えるためである。
 pub fn try_段別メッシュを焼く(格子: &高さ格子) -> Result<地形LODメッシュ群, 地形の焼きError> {

@@ -3,8 +3,8 @@
 
 use super::try_引数を読む;
 use super::計器の様式;
-use crate::影の欠落::候補の軸::計測軸;
 use crate::影の欠落::シーンの選択::構図;
+use crate::影の欠落::候補の軸::計測軸;
 
 fn 読む(語一覧: &[&str]) -> Result<super::指定, super::影の欠落計器の引数の読み取りError> {
     try_引数を読む(&語一覧.iter().map(|語| (*語).to_string()).collect::<Vec<String>>())

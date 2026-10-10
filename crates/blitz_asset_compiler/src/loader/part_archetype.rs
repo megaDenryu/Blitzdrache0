@@ -15,7 +15,7 @@
 use blitz_engine::アセットID;
 
 use super::archetype::原型ソース;
-use super::{document, 材質スロット, mesh};
+use super::{document, mesh, 材質スロット};
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 

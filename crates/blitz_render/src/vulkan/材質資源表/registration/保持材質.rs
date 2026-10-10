@@ -8,14 +8,14 @@
 
 use crate::material::マテリアル素材;
 use crate::material::地表層の数;
-use crate::テクスチャ素材def::テクスチャ素材;
-use crate::vulkan::材質資源表::画像id::画像ID;
-use crate::vulkan::材質資源表::大域材質id::大域材質ID;
-use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
-use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
-use crate::vulkan::材質資源表::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
-use crate::vulkan::材質資源表::テクスチャ指定::テクスチャ指定;
 use crate::vulkan::材質変種::シェーディングモデル種別;
+use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
+use crate::vulkan::材質資源表::テクスチャ指定::テクスチャ指定;
+use crate::vulkan::材質資源表::大域材質id::大域材質ID;
+use crate::vulkan::材質資源表::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
+use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
+use crate::vulkan::材質資源表::画像id::画像ID;
+use crate::テクスチャ素材def::テクスチャ素材;
 
 use super::minting::安定IDの発番;
 

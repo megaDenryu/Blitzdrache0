@@ -7,8 +7,8 @@ use std::fmt;
 
 use super::照合のラベルdef::照合のラベル;
 use crate::アセット生成器::{世界名, 生成器の起動Error};
-use crate::場所巡りのゲーム::error::場所巡りの通しの検収Error;
 use crate::ファイルごとの内容ハッシュの表::内容ハッシュの表の生成Error;
+use crate::場所巡りのゲーム::error::場所巡りの通しの検収Error;
 
 #[derive(Debug)]
 pub(super) enum 焼いた実行時形式の照合Error {

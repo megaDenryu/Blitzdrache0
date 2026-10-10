@@ -11,12 +11,12 @@ use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
 use super::super::warning::警告;
+use super::クレート構文検査def::クレート構文検査;
+use super::型の定義の探索::定義ブロックの結果;
 use super::実装の見出しdef::implの見出しを読む;
 use super::行の照合::クレート名;
-use super::クレート構文検査def::クレート構文検査;
-use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
-use super::型の定義の探索::定義ブロックの結果;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
+use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 
 /// 設計解釈マーカーを実装した型1つの、定義のファイルと実装した設計解釈マーカー。同じクレートに同じ名前の型が複数あれば、定義のファイルも複数並ぶ。
 #[derive(Default)]

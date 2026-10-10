@@ -8,9 +8,9 @@
 use blitz_file::絶対ファイルパス;
 
 use super::super::document;
-use super::検査する契約def::検査する契約;
 use super::inspection::開いた文書の契約検査;
 use super::result::契約検査結果;
+use super::検査する契約def::検査する契約;
 
 pub struct 入力契約を検査するglTFのファイル {
     ファイル: 絶対ファイルパス,

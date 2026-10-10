@@ -14,41 +14,41 @@
 //! そして問い合わせの覆いに触れうる形を選び出すことまでである。
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断10: 衝突形状が宣言できる属性」
 
-#[path = "静的物理形状/衝突対象の子形状def.rs"]
-mod 衝突対象の子形状def;
-#[path = "静的物理形状/子形状識別子def.rs"]
-mod 子形状識別子def;
-#[path = "静的物理形状/チャンクの静的物理形状def.rs"]
-mod チャンクの静的物理形状def;
-#[path = "静的物理形状/静的な衝突対象def.rs"]
-mod 静的な衝突対象def;
 #[path = "静的物理形状/error.rs"]
 mod error;
 #[path = "静的物理形状/index.rs"]
 pub mod index;
-#[path = "静的物理形状/読込済みチャンクの形の版def.rs"]
-mod 読込済みチャンクの形の版def;
-#[path = "静的物理形状/衝突対象の安定識別子def.rs"]
-mod 衝突対象の安定識別子def;
 #[path = "静的物理形状/storage.rs"]
 mod storage;
+#[path = "静的物理形状/チャンクの静的物理形状def.rs"]
+mod チャンクの静的物理形状def;
+#[path = "静的物理形状/子形状識別子def.rs"]
+mod 子形状識別子def;
+#[path = "静的物理形状/衝突対象の子形状def.rs"]
+mod 衝突対象の子形状def;
+#[path = "静的物理形状/衝突対象の安定識別子def.rs"]
+mod 衝突対象の安定識別子def;
+#[path = "静的物理形状/読込済みチャンクの形の版def.rs"]
+mod 読込済みチャンクの形の版def;
+#[path = "静的物理形状/静的な衝突対象def.rs"]
+mod 静的な衝突対象def;
 
 #[cfg(test)]
-#[path = "静的物理形状/静的物理形状test準備.rs"]
-pub(crate) mod 静的物理形状test準備;
+#[path = "静的物理形状/保管tests.rs"]
+mod 保管tests;
 #[cfg(test)]
 #[path = "静的物理形状/静的物理形状tests.rs"]
 mod 静的物理形状tests;
 #[cfg(test)]
-#[path = "静的物理形状/保管tests.rs"]
-mod 保管tests;
+#[path = "静的物理形状/静的物理形状test準備.rs"]
+pub(crate) mod 静的物理形状test準備;
 
 pub use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 形状の座標の絶対値の上限メートル, 直方体の生成Error, 直方体の軸ごとの半分の長さ, 軸平行の直方体};
-pub use 衝突対象の子形状def::衝突対象の子形状;
-pub use 子形状識別子def::子形状識別子;
-pub use チャンクの静的物理形状def::チャンクの静的物理形状;
-pub use 静的な衝突対象def::静的な衝突対象;
 pub use error::静的物理形状の生成Error;
-pub use 読込済みチャンクの形の版def::読込済みチャンクの形の版;
-pub use 衝突対象の安定識別子def::衝突対象の安定識別子;
 pub use storage::チャンクごとの静的物理形状の保管;
+pub use チャンクの静的物理形状def::チャンクの静的物理形状;
+pub use 子形状識別子def::子形状識別子;
+pub use 衝突対象の子形状def::衝突対象の子形状;
+pub use 衝突対象の安定識別子def::衝突対象の安定識別子;
+pub use 読込済みチャンクの形の版def::読込済みチャンクの形の版;
+pub use 静的な衝突対象def::静的な衝突対象;

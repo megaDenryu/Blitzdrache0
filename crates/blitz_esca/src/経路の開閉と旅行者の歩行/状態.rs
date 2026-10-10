@@ -15,10 +15,10 @@ use std::convert::Infallible;
 use blitz_design::{MModelState, M不変Data, M状態遷移関数, 状態遷移失敗結果, 状態遷移成功結果};
 
 use super::経路の開閉と旅行者の歩行の更新の型::{経路の開閉と旅行者の歩行Event, 経路の開閉と旅行者の歩行の更新Commands, 経路の開閉と旅行者の歩行の規則};
-use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::地点と経路::開閉の状態::経路の開閉の状態;
 use crate::居場所::旅行者の居場所;
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 /// 経路の開閉の状態と旅行者の居場所の組。
 #[derive(Debug, Clone, PartialEq)]

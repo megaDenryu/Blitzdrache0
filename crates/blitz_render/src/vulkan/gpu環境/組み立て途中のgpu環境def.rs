@@ -8,11 +8,11 @@ use super::GPU環境;
 use super::create::選んだ物理デバイスと作った論理デバイス;
 use super::destroy::インスタンスの子とインスタンスを破棄する;
 use crate::error::レンダラーError;
-use crate::実表示時刻計測::実表示計測要求;
 use crate::renderer::ウィンドウのハンドルの元;
-use crate::検証カウンタdef::検証カウンタ;
-use crate::vulkan::デバッグメッセンジャー::デバッグメッセンジャー;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
+use crate::vulkan::デバッグメッセンジャー::デバッグメッセンジャー;
+use crate::実表示時刻計測::実表示計測要求;
+use crate::検証カウンタdef::検証カウンタ;
 
 pub(super) struct 組み立て途中のGPU環境 {
     entry: ash::Entry,

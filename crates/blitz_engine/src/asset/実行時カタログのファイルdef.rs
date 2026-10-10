@@ -6,8 +6,8 @@
 
 use super::catalog::カタログ;
 use super::実行時カタログの読み込みerrordef::実行時カタログの読み込みError;
-use super::実行時形式のファイルdef::実行時形式のファイル;
 use super::実行時形式::try_実行時形式からカタログを読む;
+use super::実行時形式のファイルdef::実行時形式のファイル;
 
 #[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq)]

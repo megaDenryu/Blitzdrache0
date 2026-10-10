@@ -6,9 +6,9 @@
 
 use std::collections::HashSet;
 
-use crate::vulkan::材質資源表::画像同一性::画像同一性;
-use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
+use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
+use crate::vulkan::材質資源表::画像同一性::画像同一性;
 
 pub(in crate::vulkan::材質資源表) fn 必要枚数を数える(材質一覧: &[梱包対象材質<'_>], 台帳外の枚数: u32) -> u32 {
     let mut 同一性集合 = HashSet::new();

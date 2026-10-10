@@ -6,10 +6,10 @@
 use serde::{Deserialize, Serialize};
 
 use crate::resource::music::値の範囲::{テンポの上限, テンポの下限};
+use crate::resource::ミキサー設定;
 use crate::resource::数値の確認::check整数が範囲内であること;
 use crate::resource::文字列の確認::check文字列が空でないこと;
 use crate::resource::検証error::資源の確認Error;
-use crate::resource::ミキサー設定;
 
 /// テンポを変えるとは、楽曲の速さ(1分あたりの拍の数)を新しい値へ差し替える操作コマンドのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

@@ -8,14 +8,14 @@
 
 #[path = "派生表現tests/brdf_tests.rs"]
 mod brdf_tests;
+#[path = "派生表現tests/テクセルの参照tests.rs"]
+mod テクセルの参照tests;
 #[path = "派生表現tests/定数の環境tests.rs"]
 mod 定数の環境tests;
 #[path = "派生表現tests/方向性の強い環境tests.rs"]
 mod 方向性の強い環境tests;
 #[path = "派生表現tests/解像度tests.rs"]
 mod 解像度tests;
-#[path = "派生表現tests/テクセルの参照tests.rs"]
-mod テクセルの参照tests;
 
 use super::cube_side::立方体画像の一辺;
 use super::遠方環境の内容def::遠方環境の内容;

@@ -7,8 +7,8 @@
 use blitz_asset_compiler::場所巡りの世界のソースディレクトリ;
 
 use super::検収用のルート;
-use crate::場所巡りのゲーム::error::場所巡りの通しの検収Error;
 use crate::ファイルごとの内容ハッシュの表::ファイルごとの内容ハッシュMap;
+use crate::場所巡りのゲーム::error::場所巡りの通しの検収Error;
 
 impl 検収用のルート {
     /// 突き合わせに使う畳んだ値。生成台帳は取り除く。

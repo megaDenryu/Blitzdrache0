@@ -7,13 +7,13 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "見え方の方式の組の決定tests/間接照明の供給元tests.rs"]
-mod 間接照明の供給元tests;
 #[path = "見え方の方式の組の決定tests/名前の付いた既定値との一致tests.rs"]
 mod 名前の付いた既定値との一致tests;
+#[path = "見え方の方式の組の決定tests/間接照明の供給元tests.rs"]
+mod 間接照明の供給元tests;
 
-use blitz_engine::自動露出::露出方式;
 use blitz_engine::sky::{世界の空の宣言, 放射輝度色};
+use blitz_engine::自動露出::露出方式;
 
 use super::見え方の方式の組の決定;
 use super::試験の起動設定の作成::起動引数から起動設定を作る;

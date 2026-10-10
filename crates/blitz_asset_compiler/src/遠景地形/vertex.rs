@@ -5,8 +5,8 @@ use blitz_math::{メートル, ワールド, 位置};
 
 use super::error::遠景のコンパイルError;
 use super::grid::遠景格子;
-use super::粗い格子の寸法::{try_to格子の数の実数, 粗い格子の刻み幅};
 use super::sink::頂点ごとの沈み;
+use super::粗い格子の寸法::{try_to格子の数の実数, 粗い格子の刻み幅};
 
 /// 傾きを取るときに前後へ見る格子の添字。格子の端では片側だけを使い、格子の外を読まない。
 struct 傾きを取る前後の添字 {

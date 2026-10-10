@@ -9,13 +9,13 @@
 
 use crate::draw_bundle_id::描画束ID;
 use crate::error::{レンダラーError, 材質資源表Error};
-use crate::テクスチャ素材def::テクスチャ用途;
 use crate::vulkan::材質資源表::capacity::テクスチャ表レイアウト容量;
-use crate::vulkan::材質資源表::検査専用供給元::検査専用供給元;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
-use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 use crate::vulkan::材質資源表::registration::材質登録簿;
+use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
+use crate::vulkan::材質資源表::検査専用供給元::検査専用供給元;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::テクスチャ素材def::テクスチャ用途;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::{検査用素材, 正準の既定テクスチャと1枚だけの容量, 画像を選んだ材質};

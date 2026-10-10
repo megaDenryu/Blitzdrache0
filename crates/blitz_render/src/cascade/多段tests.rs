@@ -3,14 +3,14 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "多段tests/明示の境界tests.rs"]
-mod 明示の境界tests;
-#[path = "多段tests/正射影tests.rs"]
-mod 正射影tests;
 #[path = "多段tests/テクセルへの吸着tests.rs"]
 mod テクセルへの吸着tests;
 #[path = "多段tests/分割深度tests.rs"]
 mod 分割深度tests;
+#[path = "多段tests/明示の境界tests.rs"]
+mod 明示の境界tests;
+#[path = "多段tests/正射影tests.rs"]
+mod 正射影tests;
 
 use blitz_math::{クリップ, ビュー, メートル, ラジアン, ワールド, 位置, 変換, 大域メートル, 大域ワールド位置};
 

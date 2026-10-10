@@ -9,8 +9,8 @@
 use blitz_assembly::{展開器, 生成の種, 組み立て規則, 部品ごとの配置の集約, 部品カタログ};
 
 use super::error::部品で組んだ並びのコンパイルError;
-use super::部品で組んだ並びの件数def::部品で組んだ並びの件数;
 use super::site::部品で組んだ並びの敷地;
+use super::部品で組んだ並びの件数def::部品で組んだ並びの件数;
 use crate::error::アセットのコンパイルError;
 
 pub(super) struct 部品で組んだ並びの展開係<'格子> {

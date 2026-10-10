@@ -8,17 +8,17 @@
 
 #[path = "読み戻し画像def/depth.rs"]
 mod depth;
-#[path = "読み戻し画像def/局所可視度読み戻し画像def.rs"]
-mod 局所可視度読み戻し画像def;
-#[path = "読み戻し画像def/動きベクトル読み戻し画像def.rs"]
-mod 動きベクトル読み戻し画像def;
 #[path = "読み戻し画像def/result.rs"]
 mod result;
+#[path = "読み戻し画像def/動きベクトル読み戻し画像def.rs"]
+mod 動きベクトル読み戻し画像def;
+#[path = "読み戻し画像def/局所可視度読み戻し画像def.rs"]
+mod 局所可視度読み戻し画像def;
 
 pub use depth::深度読み戻し画像;
-pub use 局所可視度読み戻し画像def::局所可視度読み戻し画像;
-pub use 動きベクトル読み戻し画像def::動きベクトル読み戻し画像;
 pub use result::読み戻し結果;
+pub use 動きベクトル読み戻し画像def::動きベクトル読み戻し画像;
+pub use 局所可視度読み戻し画像def::局所可視度読み戻し画像;
 
 use crate::extent::提示の寸法;
 

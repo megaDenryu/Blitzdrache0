@@ -9,8 +9,8 @@ use blitz_file::絶対ファイルパス;
 use crate::acceptance::{判定Error, 描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::多光源の世界::{run, world};
 
-use super::屋内の領域::屋内の判定領域の一覧;
 use super::region::try_矩形の平均輝度を採る;
+use super::屋内の領域::屋内の判定領域の一覧;
 
 pub(super) struct 屋内の領域ごとの平均輝度 {
     pub(super) 名前: &'static str,

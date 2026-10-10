@@ -3,11 +3,11 @@
 
 use ash::vk;
 
-use super::色パスの深度状態def::色パスの深度状態;
 use super::グラフィックスパイプライン;
+use super::色パスの深度状態def::色パスの深度状態;
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 #[allow(clippy::too_many_arguments)]
 pub(super) fn try_グラフィックスパイプラインを生成する(

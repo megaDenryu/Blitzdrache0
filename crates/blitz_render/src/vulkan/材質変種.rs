@@ -8,24 +8,24 @@
 //! 描ける組合せの閉じた一覧は`capability_table`、導出の結果は`variant_key`にある。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」
 
-#[path = "材質変種/能力表.rs"]
-mod 能力表;
 #[path = "材質変種/error.rs"]
 mod error;
 #[path = "材質変種/シェーディングモデル種別def.rs"]
 mod シェーディングモデル種別def;
-#[path = "材質変種/表面描画状態def.rs"]
-mod 表面描画状態def;
 #[path = "材質変種/材質の3軸def.rs"]
 mod 材質の3軸def;
-#[path = "材質変種/材質変種キーdef.rs"]
-mod 材質変種キーdef;
 #[cfg(test)]
 #[path = "材質変種/材質変種tests.rs"]
 mod 材質変種tests;
+#[path = "材質変種/材質変種キーdef.rs"]
+mod 材質変種キーdef;
+#[path = "材質変種/能力表.rs"]
+mod 能力表;
+#[path = "材質変種/表面描画状態def.rs"]
+mod 表面描画状態def;
 
 pub(crate) use error::材質能力Error;
 pub(crate) use シェーディングモデル種別def::シェーディングモデル種別;
-pub(crate) use 表面描画状態def::表面描画状態;
 pub(crate) use 材質の3軸def::材質の3軸;
 pub(crate) use 材質変種キーdef::材質変種キー;
+pub(crate) use 表面描画状態def::表面描画状態;

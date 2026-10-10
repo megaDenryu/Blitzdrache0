@@ -27,8 +27,8 @@ use error::圧縮前の輝度分布の計測Error;
 
 use crate::acceptance::検収の実行名;
 
-use crate::一日の代表時刻::代表時刻一覧;
 use crate::verify::検証の出力ルート;
+use crate::一日の代表時刻::代表時刻一覧;
 
 pub(crate) fn hdr輝度を実測する() -> ExitCode {
     match try_計測する(&検証の出力ルート::fromリポジトリのルート()) {

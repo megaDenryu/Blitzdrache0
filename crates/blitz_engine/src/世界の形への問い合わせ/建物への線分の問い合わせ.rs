@@ -7,15 +7,15 @@
 //! 候補ごとに直方体を倍精度で読み直すのは、候補が問い合わせのたびに変わるためである。形1つにつき1回の
 //! 読み直しであり、その費用は候補の件数に比例する。
 
-use blitz_collision::任意姿勢の直方体への詳細判定::{直方体の線分の問い合わせ, 線分が直方体に最初に当たる点};
 use blitz_collision::shape::形を貫く線分;
+use blitz_collision::任意姿勢の直方体への詳細判定::{直方体の線分の問い合わせ, 線分が直方体に最初に当たる点};
 use blitz_math::大域ワールド位置;
 
-use super::線分と建物の当たりdef::線分と建物の当たり;
-use super::建物の子形状の所在def::建物の子形状の所在;
 use super::error::世界の形への問い合わせError;
-use super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向};
 use super::query::世界の形への問い合わせ;
+use super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向};
+use super::建物の子形状の所在def::建物の子形状の所在;
+use super::線分と建物の当たりdef::線分と建物の当たり;
 use crate::静的物理形状::index::静的な子形状の候補;
 
 impl<'世界> 世界の形への問い合わせ<'世界> {

@@ -7,13 +7,13 @@
 //! 動いたときに現れるが、blitz_appにフレーム間でカメラを動かす起動指定が無いため2条件はどちらも1本を観測しない
 //! (1本の列に対する判定の答えは各条件の単体テストが固定する)。
 
-#[path = "judgment/時計の進行.rs"]
-mod 時計の進行;
 #[path = "judgment/時計の停止.rs"]
 mod 時計の停止;
+#[path = "judgment/時計の進行.rs"]
+mod 時計の進行;
 
-pub(super) use 時計の進行::check時計進行;
 pub(super) use 時計の停止::check時計停止;
+pub(super) use 時計の進行::check時計進行;
 
 use super::パス数::生成パス数の列;
 use crate::acceptance::{判定Error, 判定の名前};

@@ -9,9 +9,9 @@
 use ash::vk;
 
 use crate::extent::シーンの描画寸法;
-use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use crate::vulkan::frame::空中遠近合成描画入力;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 
 pub(super) fn 空中遠近合成パスを宣言する<'a>(カラー: 画像ハンドル, 深度: 画像ハンドル, 空中遠近: 画像ハンドル, 入力: &'a 空中遠近合成描画入力, 寸法: シーンの描画寸法) -> パス宣言<'a> {

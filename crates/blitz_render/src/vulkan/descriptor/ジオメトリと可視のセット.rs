@@ -8,8 +8,8 @@ use ash::vk;
 
 use super::{ディスクリプタの書き込み先, 束縛番号};
 use crate::error::レンダラーError;
-use crate::vulkan::個体変換バッファ::個体レコード参照;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::個体変換バッファ::個体レコード参照;
 use crate::vulkan::可視id列バッファ::可視ID列参照;
 
 pub(crate) const 個体レコードの束縛番号: 束縛番号 = 束縛番号::new(0);

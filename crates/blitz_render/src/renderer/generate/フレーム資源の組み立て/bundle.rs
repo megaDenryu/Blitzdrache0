@@ -2,8 +2,8 @@
 
 use super::super::フレーム資源::フレーム資源;
 use super::基礎資源::基礎資源;
-use crate::renderer::描画段階資源def::描画段階資源;
 use crate::renderer::フレーム進行def::フレーム進行;
+use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan;
 
 /// `束ねる`が受け取る材料を段ごとの名前で持つ。位置引数で並べると段の対応を目で追う必要が出るため、名前付きで渡す。

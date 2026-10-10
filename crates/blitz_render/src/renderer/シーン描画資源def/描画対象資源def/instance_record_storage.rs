@@ -8,12 +8,12 @@
 use blitz_math::{ワールド, 位置};
 
 use crate::error::{フレーム入力不一致Error, レンダラーError};
-use crate::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
+use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::個体変換バッファ::content::個体変換内容;
 use crate::vulkan::個体変換バッファ::{個体レコード参照, 個体変換バッファ, 動く個体の変換バッファ};
-use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
 pub(super) enum 個体レコードの置き場 {
     読込時に一度だけ書いた静的バッファ(個体変換バッファ),         // 動く個体を1体も持たない対象。読込時に一度だけ書いたデバイスローカルの1本を全フレームスロットが読む。

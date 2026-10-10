@@ -8,10 +8,10 @@
 mod error;
 #[path = "個体のストリーミング/judgment.rs"]
 mod judgment;
-#[path = "個体のストリーミング/画素の確認.rs"]
-mod 画素の確認;
 #[path = "個体のストリーミング/run.rs"]
 mod run;
+#[path = "個体のストリーミング/画素の確認.rs"]
+mod 画素の確認;
 
 use error::植生ストリーミング統合の検収Error;
 

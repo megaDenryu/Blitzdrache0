@@ -9,8 +9,8 @@
 use super::command::構造変更の命令;
 use super::result::構造変更の反映の結果;
 use super::session::構造変更の反映;
-use crate::型を消した置き場def::型を消した取り除きの結果;
 use crate::個体の生存状態def::個体の生存状態;
+use crate::型を消した置き場def::型を消した取り除きの結果;
 
 impl 構造変更の反映<'_> {
     pub(super) fn apply生成(&mut self, 結果: &mut 構造変更の反映の結果) {

@@ -8,8 +8,8 @@ use ash::vk;
 
 use super::GPU資源の確保係;
 use crate::error::レンダラーError;
-use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::進行中フレーム数;
 
 pub(crate) struct フレーム記録のコマンド一式 {
     command_pool: vk::CommandPool,

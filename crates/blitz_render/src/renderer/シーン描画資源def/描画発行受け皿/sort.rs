@@ -12,8 +12,8 @@
 mod 並び順tests;
 
 use super::super::シーン描画資源;
-use crate::vulkan::材質資源表::大域材質ID;
 use crate::vulkan::パイプライン台帳::パイプラインキー;
+use crate::vulkan::材質資源表::大域材質ID;
 
 /// 1つのシーン描画発行を並べる鍵。全順序であることは導出した`Ord`が保つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

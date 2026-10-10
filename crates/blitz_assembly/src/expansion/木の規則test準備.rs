@@ -14,14 +14,14 @@ use blitz_engine::個体配置;
 use crate::joint::接合点名;
 use crate::木のカタログtest準備::{幹の部品, 枝の部品, 樫の木のカタログ, 葉房の部品};
 
-use super::枝の選択肢::{節ごとの枝の候補, 節の枝};
 use super::expander::展開器;
+use super::rule::組み立て規則;
+use super::幹の節数def::幹の節数;
+use super::木の規則def::木の規則;
+use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
+use super::枝の選択肢::{節ごとの枝の候補, 節の枝};
 use super::生成の種def::生成の種;
 use super::部品ごとの配置表::部品ごとの配置List;
-use super::rule::組み立て規則;
-use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
-use super::木の規則def::木の規則;
-use super::幹の節数def::幹の節数;
 
 pub(super) fn 名前(文字列: &str) -> 接合点名 {
     接合点名::try_new(文字列).unwrap()

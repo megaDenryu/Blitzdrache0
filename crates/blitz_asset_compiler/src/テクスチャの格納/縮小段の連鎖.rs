@@ -5,17 +5,17 @@
 
 #[path = "縮小段の連鎖/半分への縮小.rs"]
 mod 半分への縮小;
-#[path = "縮小段の連鎖/縮小段の並び.rs"]
-mod 縮小段の並び;
 #[path = "縮小段の連鎖/符号値と線形値の対応表.rs"]
 mod 符号値と線形値の対応表;
+#[path = "縮小段の連鎖/縮小段の並び.rs"]
+mod 縮小段の並び;
 
-#[cfg(test)]
-#[path = "縮小段の連鎖/縮小tests.rs"]
-mod 縮小tests;
 #[cfg(test)]
 #[path = "縮小段の連鎖/符号値と線形値の対応表tests.rs"]
 mod 符号値と線形値の対応表tests;
+#[cfg(test)]
+#[path = "縮小段の連鎖/縮小tests.rs"]
+mod 縮小tests;
 
 pub use 半分への縮小::try_srgbの色として縦横を半分に縮める;
 pub use 縮小段の並び::try_calc_srgbの色としての縮小段の連なり;

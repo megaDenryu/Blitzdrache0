@@ -8,8 +8,8 @@
 
 use super::描画対象資源;
 use crate::vulkan::descriptor::ジオメトリセット参照;
-use crate::vulkan::材質資源表::大域材質ID;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;
+use crate::vulkan::材質資源表::大域材質ID;
 
 impl 描画対象資源 {
     /// そのスロット番号の材質のIDを返す。持たなければ`None`。

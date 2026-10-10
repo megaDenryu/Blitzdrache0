@@ -4,7 +4,7 @@
 use std::process::ExitCode;
 
 use crate::コマンドui::menu;
-use crate::{conform, graphiteの生成物の照合, smoke, 型の分量, verify, 描画の出力の照合, 裁定待ちの語の短い版, 設計の検証};
+use crate::{conform, graphiteの生成物の照合, smoke, verify, 型の分量, 描画の出力の照合, 裁定待ちの語の短い版, 設計の検証};
 
 pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {

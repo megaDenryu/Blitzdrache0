@@ -10,13 +10,13 @@
 //! 影可視度を読まないため、古い採取のままでも判定を続けられる。無いことを`false`へ丸めると、診断の絵を本番の絵
 //! として突き合わせうる。
 
-#[path = "採取の旗def/採取の旗の行def.rs"]
-mod 採取の旗の行def;
 #[path = "採取の旗def/入切def.rs"]
 mod 入切def;
+#[path = "採取の旗def/採取の旗の行def.rs"]
+mod 採取の旗の行def;
 
-use 採取の旗の行def::採取の旗の行;
 use 入切def::入切;
+use 採取の旗の行def::採取の旗の行;
 
 use crate::verify::遠景の検収のパス;
 

@@ -4,15 +4,15 @@
 
 use ash::vk;
 
-use super::読み戻しの受け皿::読み戻しの受け皿;
 use super::布の資源;
-use crate::布素材def::布の読み戻し;
+use super::読み戻しの受け皿::読み戻しの受け皿;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph::{グラフ, グラフ実行器, バッファハンドル, バッファ用途, パス宣言, パス種別, 直前の送信でコンピュート書き直後状態};
-use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
+use crate::布素材def::布の読み戻し;
 
 impl 布の資源 {
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている(直前のフレームの布の工程が粒子と乗数を書き終えている)。

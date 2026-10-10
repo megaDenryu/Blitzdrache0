@@ -15,22 +15,22 @@
 //! 未終了のまま捨てられたら破れた不変条件を名指しして落とす。走らせて終わらせる局面は`terminate`が、
 //! 破棄の検出は`drop_guard`が持つ。
 
+#[path = "アプリの起動def/terminate.rs"]
+mod terminate;
 #[path = "アプリの起動def/閉じ忘れの検出.rs"]
 mod 閉じ忘れの検出;
 #[cfg(test)]
 #[path = "アプリの起動def/閉じ忘れの検出tests.rs"]
 mod 閉じ忘れの検出tests;
-#[path = "アプリの起動def/terminate.rs"]
-mod terminate;
 
 use std::process::Command;
 
 use super::アプリの起こし方def::アプリの起こし方;
-use super::書き出しの形式def::書き出しの形式;
 use super::完成した起動引数def::完成した起動引数;
-use super::読み戻しの置き場def::読み戻しの書き出し先;
-use super::検収の実行名def::検収の実行名;
 use super::実行時アセットルートdef::実行時アセットルート;
+use super::書き出しの形式def::書き出しの形式;
+use super::検収の実行名def::検収の実行名;
+use super::読み戻しの置き場def::読み戻しの書き出し先;
 
 /// 読む世界の置き場をアプリへ渡す選択肢の文字列。生の文字列が在るのはこの1行だけである。
 pub(super) const 読む世界の置き場の選択肢の文字列: &str = "--asset-root";

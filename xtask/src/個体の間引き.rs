@@ -7,18 +7,18 @@
 mod error;
 #[path = "個体の間引き/judgment.rs"]
 mod judgment;
-#[path = "個体の間引き/画素の確認.rs"]
-mod 画素の確認;
 #[path = "個体の間引き/run.rs"]
 mod run;
+#[path = "個体の間引き/画素の確認.rs"]
+mod 画素の確認;
 
 use std::process::ExitCode;
 
 use error::植生個体の可視判定の検収Error;
 
 use crate::acceptance::検収シーン名;
-use crate::植生の実行;
 use crate::verify::検証の出力ルート;
+use crate::植生の実行;
 
 /// 全個体が画面に入る世界。可視判定を入れても絵が変わらないことをここで確かめる。
 const 正判定シーンの名前: &str = "vegetation_4";

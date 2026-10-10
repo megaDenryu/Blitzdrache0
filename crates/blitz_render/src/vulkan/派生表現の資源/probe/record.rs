@@ -6,13 +6,13 @@
 //! 与えた環境と結果の関係だけで決まり、環境がどう作られたかに依らない。
 
 use crate::error::レンダラーError;
+use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::派生表現の資源::{派生表現のシェーダー, 派生表現の解像度, 派生表現の資源};
 use crate::vulkan::遠方環境の資源::遠方環境の立方体画像;
-use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 
-use super::読み戻しの受け皿::受けバッファ四点;
 use super::upload::遠方環境の書き込みバッファ;
-use super::{グラフの組み立て, plan, 派生表現の読み戻し, 派生表現を焼く条件};
+use super::読み戻しの受け皿::受けバッファ四点;
+use super::{plan, グラフの組み立て, 派生表現の読み戻し, 派生表現を焼く条件};
 
 pub(super) fn try_環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &派生表現を焼く条件<'_>) -> Result<派生表現の読み戻し, レンダラーError> {
     let device = 環境.device();

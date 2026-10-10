@@ -5,9 +5,9 @@
 
 use serde::Deserialize;
 
-use super::広域道路def::広域道路;
 use super::世界の区画割りdef::世界の区画割り;
 use super::大域世界構造def::大域世界構造;
+use super::広域道路def::広域道路;
 
 /// 広域道路を1本だけ持つ旧版の大域世界構造とは、大域世界に幹線が1本しか置けなかった頃の
 /// `大域世界/構造`のJSONの形のことである。

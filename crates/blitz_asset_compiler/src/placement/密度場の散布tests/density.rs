@@ -3,9 +3,9 @@
 
 use blitz_engine::チャンク座標;
 
+use super::super::seed::配置の種;
 use super::super::地面の好み::{傾きの好み, 地表への据え方};
 use super::super::散布の範囲::出現割合の範囲;
-use super::super::seed::配置の種;
 use super::test準備::{calc配置の種, 升目の標本数, 層のずらし, 必ず置く, 指定, 散らす, 検査用辺分割数, 走査の列数};
 use crate::格子雑音::格子雑音の値;
 

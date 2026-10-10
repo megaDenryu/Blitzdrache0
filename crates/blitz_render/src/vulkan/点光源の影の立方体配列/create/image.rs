@@ -4,8 +4,8 @@ use ash::vk;
 
 use super::super::{点光源の影の層数, 点光源の影の形式};
 use crate::error::レンダラーError;
-use crate::点光源の影::点光源の影の面の一辺;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::点光源の影::点光源の影の面の一辺;
 
 /// 立方体互換の旗を立てるのは、同じ画像から立方体の配列のビューを作るためである。
 /// 立てずに作った画像へ立方体のビューを張ることはできない。

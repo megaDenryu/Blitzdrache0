@@ -15,9 +15,9 @@ use ash::vk;
 pub(crate) use pass::合成深度の注入を作る;
 
 use crate::error::レンダラーError;
-use crate::局所可視性補正::{深度画像, 画像の寸法};
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::局所可視性補正::{深度画像, 画像の寸法};
 
 /// 合成深度1枚ぶんのホスト可視バッファと、その深度が焼かれた寸法。
 pub(crate) struct 合成深度の注入 {

@@ -5,10 +5,10 @@ use ash::vk;
 
 use super::{descriptor, 光のにじみの資源};
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 use crate::vulkan::hdrターゲット::HDR形式;
+use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(super) fn try_パイプライン部を生成する(
     確保係: &GPU資源の確保係<'_>, 前処理シェーダー: &シェーダー一式, 縮小シェーダー: &シェーダー一式, 拡大シェーダー: &シェーダー一式

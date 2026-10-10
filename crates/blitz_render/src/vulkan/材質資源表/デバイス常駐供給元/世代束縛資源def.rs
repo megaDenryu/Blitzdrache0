@@ -9,9 +9,9 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::材質の割り当て済みセット;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::material_record::材質レコードバッファ;
 use crate::vulkan::texture::テクスチャ;
-use crate::vulkan::gpuデバイス::GPUデバイス;
 
 use crate::vulkan::材質資源表::generation_record::世代内材質レコード;
 use crate::vulkan::材質資源表::材質資源表def::材質資源の作業環境;

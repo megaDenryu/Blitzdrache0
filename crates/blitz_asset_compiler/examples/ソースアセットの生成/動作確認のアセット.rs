@@ -5,9 +5,9 @@
 
 use blitz_asset_compiler::動作確認のソースのパス;
 
-use super::{geometry, 四角形のgltf文書, 遠方環境の検収世界の幾何, 遠方環境の検収世界のgltf文書};
-use super::{材質境界の検収シーンの幾何, 材質境界の検収シーンのgltf文書};
-use super::{影の検証シーンの幾何, 影の検証シーンのgltf文書, 影の検証シーンのテクスチャ, textures};
+use super::{geometry, 四角形のgltf文書, 遠方環境の検収世界のgltf文書, 遠方環境の検収世界の幾何};
+use super::{textures, 影の検証シーンのgltf文書, 影の検証シーンのテクスチャ, 影の検証シーンの幾何};
+use super::{材質境界の検収シーンのgltf文書, 材質境界の検収シーンの幾何};
 use crate::try_ファイルへ書き込む;
 
 pub(super) fn try_書き出す(動作確認: &動作確認のソースのパス) -> Result<(), String> {

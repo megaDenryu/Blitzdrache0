@@ -14,10 +14,10 @@
 use std::ffi::{OsStr, OsString};
 use std::process::Command;
 
-use super::描き終わりの決め方def::描き終わりの決め方;
 use super::error::検収Error;
 use super::アプリの起動指定def::シーンの選択肢の文字列;
 use super::予約済みの選択肢::{予約された選択肢か, 予約された選択肢の文字列一覧};
+use super::描き終わりの決め方def::描き終わりの決め方;
 use super::検収シーン名def::検収シーン名;
 
 /// 注意: 汎用の口から来た語に予約された選択肢が混じっていないことがこの型の不変条件である

@@ -8,13 +8,13 @@
 
 use blitz_math::メートル;
 
-use super::深度画像def::{深度の消去値, 深度画像};
 use super::error::局所可視性Error;
-use super::画像の寸法def::画像の寸法;
 use super::projection::射影の復元;
-use super::形と視線の交わり::形と視線の交わりの奥行き;
-use super::合成深度の場面def::合成深度の場面;
 use super::ビュー空間の位置::画素中心の正規化装置座標;
+use super::合成深度の場面def::合成深度の場面;
+use super::形と視線の交わり::形と視線の交わりの奥行き;
+use super::深度画像def::{深度の消去値, 深度画像};
+use super::画像の寸法def::画像の寸法;
 
 /// 形が作る深度画像。
 pub fn try_合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 射影の復元) -> Result<深度画像, 局所可視性Error> {

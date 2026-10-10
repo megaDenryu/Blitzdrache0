@@ -7,12 +7,12 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::大気のベイク済み画像の資源::{空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
 use crate::vulkan::frame::空中遠近合成描画入力;
 use crate::vulkan::pipeline::空中遠近合成パイプライン;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::大気のベイク済み画像の資源::{空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
+use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 空中遠近合成資源 {
     パイプライン: 空中遠近合成パイプライン,

@@ -4,8 +4,8 @@
 use blitz_math::秒;
 
 use super::ポスト処理の資源;
-use crate::vulkan::自動露出の資源::自動露出描画入力;
 use crate::vulkan::frame::{HDR中間画像と光のにじみ画像, 光のにじみ描画入力, 光のにじみ画像, 明るさの圧縮描画入力, 画像とビュー};
+use crate::vulkan::自動露出の資源::自動露出描画入力;
 
 /// 光のにじみと明るさの圧縮の1フレーム入力。片方だけが存在する状態を作らせないため対で返す。
 pub(crate) struct ポスト描画入力 {

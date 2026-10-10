@@ -24,10 +24,10 @@ use std::path::Path;
 
 use blitz_file::絶対ファイルパス;
 
-use super::依存の白リスト;
 use super::error::規約検査Error;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::依存の白リスト;
 
 pub(super) struct クレート依存の一覧 {
     宣言一覧: BTreeMap<クレート名, クレートの依存宣言>,

@@ -11,22 +11,22 @@
 mod bake;
 #[path = "遠方環境の派生表現/brdf_rows.rs"]
 mod brdf_rows;
-#[path = "遠方環境の派生表現/定数環境の行.rs"]
-mod 定数環境の行;
-#[path = "遠方環境の派生表現/方向性の行.rs"]
-mod 方向性の行;
-#[path = "遠方環境の派生表現/報告error.rs"]
-mod 報告error;
-#[path = "遠方環境の派生表現/代表テクセルの行.rs"]
-mod 代表テクセルの行;
 #[path = "遠方環境の派生表現/slices.rs"]
 mod slices;
 #[path = "遠方環境の派生表現/statistics.rs"]
 mod statistics;
+#[path = "遠方環境の派生表現/代表テクセルの行.rs"]
+mod 代表テクセルの行;
+#[path = "遠方環境の派生表現/報告error.rs"]
+mod 報告error;
+#[path = "遠方環境の派生表現/定数環境の行.rs"]
+mod 定数環境の行;
+#[path = "遠方環境の派生表現/方向性の行.rs"]
+mod 方向性の行;
 
 use blitz_render::遠方環境::derived::{try_定数の遠方環境, try_方向性の強い遠方環境, 立方体画像の一辺, 遠方環境の内容};
-use 報告error::派生表現の報告Error;
 use std::process::ExitCode;
+use 報告error::派生表現の報告Error;
 
 /// 定数環境として入れる2つの放射輝度。2つ入れるのは、結果が入力に比例することを見るためである。
 /// 1つだけでは、どんな入力にも同じ値を返す実装が通ってしまう。

@@ -20,8 +20,8 @@ use pair::{try_対を読む, 期待する構成, 色が動いた画素の一覧}
 
 use super::光のにじみの占有範囲::にじみの足跡;
 use super::光のにじみの発生源::にじみへ光を出す画素の増減;
-use super::色の差::{色の動く向き, 許可域外の色差};
 use super::散布の幾何::散布の幾何の実測;
+use super::色の差::{色の動く向き, 許可域外の色差};
 use crate::遠景::error::遠景構図の検収Error;
 
 pub(super) fn try_散布の構図を判定する(置き場: &遠景の検収のパス) -> Result<String, 遠景構図の検収Error> {

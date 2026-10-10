@@ -1,7 +1,7 @@
 //! 版付きカタログファイルの読込で返す型付きエラー。
 
-use super::実行時形式のファイルdef::実行時形式のファイルの読み取りError;
 use super::実行時形式::アセットの実行時形式の読み書きError;
+use super::実行時形式のファイルdef::実行時形式のファイルの読み取りError;
 
 #[derive(Debug, thiserror::Error)]
 pub enum 実行時カタログの読み込みError {

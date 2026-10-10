@@ -4,9 +4,9 @@
 //! スワップチェーンの再構築で作り直さない。別々のフィールドとして持ち回ると、確保の失敗で逆順に破棄する梯子と、
 //! 資源を運ぶ経路の両方が資源の数だけ増える。
 
-use super::点光源の影の立方体配列::点光源の影の立方体配列;
-use super::シャドウマップ::シャドウマップ;
 use super::gpuデバイス::GPUデバイス;
+use super::シャドウマップ::シャドウマップ;
+use super::点光源の影の立方体配列::点光源の影の立方体配列;
 use crate::cascade::{多段, 影の一辺解像度};
 use crate::error::{レンダラーError, 多段Error};
 use crate::vulkan::allocator::GPU資源の確保係;

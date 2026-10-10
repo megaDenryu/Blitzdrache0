@@ -13,10 +13,10 @@ mod preset;
 mod 参照比較の布;
 #[path = "布の構築/参照比較の題材の形.rs"]
 mod 参照比較の題材の形;
-#[path = "布の構築/布の目標拘束def.rs"]
-mod 布の目標拘束def;
 #[path = "布の構築/布の構築errordef.rs"]
 mod 布の構築errordef;
+#[path = "布の構築/布の目標拘束def.rs"]
+mod 布の目標拘束def;
 
 use preset::{try_マントを構築する, try_吊るし布を構築する};
 pub(crate) use 布の構築errordef::布の構築Error;

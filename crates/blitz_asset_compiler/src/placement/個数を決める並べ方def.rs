@@ -8,10 +8,10 @@
 
 use blitz_engine::個体配置;
 
-use super::決定的な値::{用途, 零以上一未満};
 use super::layout;
 use super::layout::水平配置;
 use super::orientation::calc天頂まわりの回転;
+use super::決定的な値::{用途, 零以上一未満};
 use crate::error::アセットのコンパイルError;
 use blitz_terrain_bake::高さ格子;
 

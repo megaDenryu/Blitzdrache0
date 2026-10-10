@@ -2,10 +2,10 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::軸平行包囲領域def::軸平行包囲領域;
-use super::境界球def::境界球;
 use super::error::インスタンス群の生成Error;
 use super::placement::{チャンクの基準原点からの許容メートル, 個体配置};
+use super::境界球def::境界球;
+use super::軸平行包囲領域def::軸平行包囲領域;
 
 const 恒等回転: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
 

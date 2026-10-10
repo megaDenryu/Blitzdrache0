@@ -6,8 +6,8 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::catalog::建物外形カタログ;
-use super::建物外形カタログのjson::try_整形済みのバイト列を作る;
 use super::error::建物外形カタログの構築Error;
+use super::建物外形カタログのjson::try_整形済みのバイト列を作る;
 
 blitz_file::パスの木! {
     /// リポジトリのうち、建物外形カタログを置く出力の木。

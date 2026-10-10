@@ -4,29 +4,29 @@
 //! 呼び出し側のシェルの転送ではない。読む側(実装員と親)がエージェントの要約でなくログの実物を読むためである。
 //! 参照: issue #82
 
+mod output;
+mod sequence;
+mod tee;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
-#[path = "verify/検証列errordef.rs"]
-mod 検証列errordef;
+#[path = "verify/協定世界時の時刻def.rs"]
+mod 協定世界時の時刻def;
 #[path = "verify/検証のログのファイル名def.rs"]
 mod 検証のログのファイル名def;
 #[path = "verify/検証のログの置き場def.rs"]
 mod 検証のログの置き場def;
-mod output;
-mod sequence;
-mod tee;
-#[path = "verify/協定世界時の時刻def.rs"]
-mod 協定世界時の時刻def;
+#[path = "verify/検証列errordef.rs"]
+mod 検証列errordef;
 
 use std::process::ExitCode;
 
-pub(crate) use ビルドのキャッシュの整理::{ビルドの中間データを掃除する, 消さずに一覧だけ出す旗};
 pub(crate) use output::*;
+pub(crate) use ビルドのキャッシュの整理::{ビルドの中間データを掃除する, 消さずに一覧だけ出す旗};
 
-use 検証列errordef::検証列Error;
+use sequence::検証列の実行係;
 use 検証のログのファイル名def::検証のログのファイル名;
 use 検証のログの置き場def::検証のログの置き場;
-use sequence::検証列の実行係;
+use 検証列errordef::検証列Error;
 
 pub fn 検証列を実行する() -> ExitCode {
     match try_ログを開いて検証列を走らせる() {

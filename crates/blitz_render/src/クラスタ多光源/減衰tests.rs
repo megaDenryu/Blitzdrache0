@@ -7,8 +7,8 @@
 use blitz_math::メートル;
 
 use super::attenuation_window::減衰の窓;
-use super::影響半径def::影響半径;
 use super::narrowing::単精度へ狭める;
+use super::影響半径def::影響半径;
 
 fn 半径10メートル() -> 影響半径 {
     影響半径::try_new(メートル::new(10.0)).unwrap()

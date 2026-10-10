@@ -5,18 +5,18 @@
 //! 背景がクリア色である前提が崩れ、物体が占める範囲を画素で言えない。絵の目視は本番の経路から採る。
 //! 参照: `_doc/設計/Blenderアセット運用.md`「絵に出すまでの経路」
 
-#[path = "小物の描画/背景色.rs"]
-mod 背景色;
-#[path = "小物の描画/囲む矩形の判定.rs"]
-mod 囲む矩形の判定;
 #[path = "小物の描画/error.rs"]
 mod error;
 #[path = "小物の描画/judgment.rs"]
 mod judgment;
-#[path = "小物の描画/物体の画素.rs"]
-mod 物体の画素;
 #[path = "小物の描画/run.rs"]
 mod run;
+#[path = "小物の描画/囲む矩形の判定.rs"]
+mod 囲む矩形の判定;
+#[path = "小物の描画/物体の画素.rs"]
+mod 物体の画素;
+#[path = "小物の描画/背景色.rs"]
+mod 背景色;
 
 use std::process::ExitCode;
 

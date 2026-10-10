@@ -3,18 +3,18 @@
 //! 重ねる中身は開発パネルが`panel`にある。開発パネルはF3で表示を切り替え、既定は非表示、`--dev-ui`で起動時から表示する。
 //! 重ねるものが1つも無いフレームはeguiを一切実行しない。
 
+#[path = "画面へ重ねるui/panel.rs"]
+mod panel;
+#[path = "画面へ重ねるui/ゲームの画面.rs"]
+mod ゲームの画面;
+#[path = "画面へ重ねるui/ゲームの計器の面.rs"]
+mod ゲームの計器の面;
 #[path = "画面へ重ねるui/フォントの準備.rs"]
 mod フォントの準備;
 #[path = "画面へ重ねるui/フレーム時間計測def.rs"]
 mod フレーム時間計測def;
-#[path = "画面へ重ねるui/ゲームの画面.rs"]
-mod ゲームの画面;
 #[path = "画面へ重ねるui/画面へ重ねる内容def.rs"]
 mod 画面へ重ねる内容def;
-#[path = "画面へ重ねるui/panel.rs"]
-mod panel;
-#[path = "画面へ重ねるui/ゲームの計器の面.rs"]
-mod ゲームの計器の面;
 #[path = "画面へ重ねるui/表示設定def.rs"]
 mod 表示設定def;
 #[path = "画面へ重ねるui/表示設定の操作def.rs"]

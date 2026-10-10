@@ -11,8 +11,8 @@
 
 use std::path::{Path, PathBuf};
 
-use super::内容ハッシュdef::内容ハッシュ;
 use super::error::生成台帳の読み書きError;
+use super::内容ハッシュdef::内容ハッシュ;
 
 pub fn try_calc今回の宣言と依存の内容ハッシュ(宣言が指すソース: &Path, ソース依存一覧: &[PathBuf]) -> Result<内容ハッシュ, 生成台帳の読み書きError> {
     let mut 一覧の文字列 = try_一件の文字列を作る("宣言", 宣言が指すソース)?;

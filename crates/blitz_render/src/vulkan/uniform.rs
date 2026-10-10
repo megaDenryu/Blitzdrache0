@@ -5,33 +5,33 @@
 //! 書き込みタイミングは呼び出し元(renderer/uniform_write.rs)がフェンス待ち後に行う。
 //! 空パス定数は空の処理位置を持つフレーム構成でだけ書き、持たない構成では1度も書かない。
 
-#[path = "uniform/定数バッファdef.rs"]
-mod 定数バッファdef;
-#[path = "uniform/多段影定数のバイト列.rs"]
-pub(crate) mod 多段影定数のバイト列;
-#[path = "uniform/多段影定数内容def.rs"]
-pub(crate) mod 多段影定数内容def;
 #[path = "uniform/create.rs"]
 mod create;
-#[path = "uniform/空パス定数のバイト列.rs"]
-pub(crate) mod 空パス定数のバイト列;
-#[path = "uniform/空パス定数内容def.rs"]
-pub(crate) mod 空パス定数内容def;
-#[path = "uniform/空パス定数の書込指示.rs"]
-pub(crate) mod 空パス定数の書込指示;
+#[path = "uniform/バイト列の書き込み.rs"]
+pub(crate) mod バイト列の書き込み;
 #[path = "uniform/ビュー定数のバイト列.rs"]
 pub(crate) mod ビュー定数のバイト列;
 #[path = "uniform/ビュー定数内容def.rs"]
 pub(crate) mod ビュー定数内容def;
-#[path = "uniform/バイト列の書き込み.rs"]
-pub(crate) mod バイト列の書き込み;
+#[path = "uniform/多段影定数のバイト列.rs"]
+pub(crate) mod 多段影定数のバイト列;
+#[path = "uniform/多段影定数内容def.rs"]
+pub(crate) mod 多段影定数内容def;
+#[path = "uniform/定数バッファdef.rs"]
+mod 定数バッファdef;
+#[path = "uniform/空パス定数のバイト列.rs"]
+pub(crate) mod 空パス定数のバイト列;
+#[path = "uniform/空パス定数の書込指示.rs"]
+pub(crate) mod 空パス定数の書込指示;
+#[path = "uniform/空パス定数内容def.rs"]
+pub(crate) mod 空パス定数内容def;
 
-#[cfg(test)]
-#[path = "uniform/シェーダー定数のレイアウトtests.rs"]
-mod シェーダー定数のレイアウトtests;
 #[cfg(test)]
 #[path = "uniform/シェーダーの構造体tests.rs"]
 mod シェーダーの構造体tests;
+#[cfg(test)]
+#[path = "uniform/シェーダー定数のレイアウトtests.rs"]
+mod シェーダー定数のレイアウトtests;
 #[cfg(test)]
 #[path = "uniform/空パス定数の書込指示tests.rs"]
 mod 空パス定数の書込指示tests;
@@ -40,13 +40,13 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use 定数バッファdef::定数バッファ;
 
+pub(crate) use ビュー定数内容def::ビュー定数内容;
 pub(crate) use 多段影定数内容def::多段影定数内容;
 pub(crate) use 空パス定数内容def::空パス定数内容;
-pub(crate) use ビュー定数内容def::ビュー定数内容;
 
 pub(crate) struct フレームシェーダー定数 {
     ビュー: 定数バッファ,

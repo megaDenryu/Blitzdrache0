@@ -12,8 +12,8 @@
 
 use super::super::record::フレーム別の生値;
 use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 見出し: 報告の見出し = 報告の見出し::from定数("パス別GPU時間のフレーム別生値");
 const 窓の標本数の鍵: 報告の行の鍵 = 報告の行の鍵::from定数("窓の標本数");

@@ -27,10 +27,10 @@ pub(crate) use storage::ヒストグラムのバイト数;
 
 use ash::vk;
 
-use crate::自動露出::{自動露出のシェーダー, 自動露出の設定};
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::自動露出::{自動露出のシェーダー, 自動露出の設定};
 
 pub(crate) struct 自動露出の資源 {
     バッファ: storage::自動露出のバッファ,

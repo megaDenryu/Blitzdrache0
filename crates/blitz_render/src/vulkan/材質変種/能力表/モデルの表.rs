@@ -7,11 +7,11 @@
 //! 描ける1行が両面なのは、実物のシーンのパイプラインがカリングを無効にしているためである。表の判定は実物の固定機能と一致させる。
 
 use super::super::シェーディングモデル種別def::シェーディングモデル種別;
+use super::super::材質変種キーdef::材質変種キー;
 use super::super::表面描画状態def::アルファ様式::{ブレンド, マスク, 不透明};
 use super::super::表面描画状態def::深度書込::{書かない, 書く};
 use super::super::表面描画状態def::面の向き::{両面, 片面};
 use super::super::表面描画状態def::{アルファ様式, 深度書込, 表面描画状態, 面の向き};
-use super::super::材質変種キーdef::材質変種キー;
 
 /// 1つの組合せに対する判定。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

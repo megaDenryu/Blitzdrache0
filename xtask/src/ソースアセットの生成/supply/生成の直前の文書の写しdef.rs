@@ -25,8 +25,8 @@ use std::collections::BTreeMap;
 
 use blitz_asset_compiler::{ソースルート, 内容ハッシュ};
 
-use super::文書の相対パスdef::文書の相対パス;
 use super::error::生成物のソースアセットの取り揃えError;
+use super::文書の相対パスdef::文書の相対パス;
 use crate::ファイルの走査;
 
 const 文書の拡張子: &str = "gltf";

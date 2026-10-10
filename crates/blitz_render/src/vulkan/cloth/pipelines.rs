@@ -7,9 +7,9 @@ mod destroy;
 
 use ash::vk;
 
-use crate::布シェーダーdef::布シェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::布シェーダーdef::布シェーダー;
 
 /// 拘束の区間(開始・本数・乗数の開始)をプッシュ定数で運ぶバイト数。距離拘束と目標拘束のシェーダーは先頭の2語だけを読む。
 pub(super) const プッシュ定数のバイト数: u32 = 12;

@@ -6,8 +6,8 @@
 use blitz_file::絶対ファイルパス;
 
 use super::super::検収する並び1つdef::検収する並び1つ;
-use crate::部品の並びの描画::焼いた並びの勘定def::焼いた並びの勘定;
 use crate::報告の解析::計数報告;
+use crate::部品の並びの描画::焼いた並びの勘定def::焼いた並びの勘定;
 
 pub(in crate::部品の並びの描画) struct 並び1つの実測 {
     pub(super) 並び: 検収する並び1つ,

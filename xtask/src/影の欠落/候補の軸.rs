@@ -6,8 +6,8 @@
 //! どちらの軸が絵を動かしたか分けられない数をそのまま裁定材料にしてしまう。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「シャドウ性能の是正(フェーズ2性能課題、2026-08-03着手)」
 
-use super::引数errordef::影の欠落計器の引数の読み取りError;
 use super::distance::距離メートル;
+use super::引数errordef::影の欠落計器の引数の読み取りError;
 
 const 最大影距離の文字列: &str = "--max-shadow-distance";
 const 影の視距離の文字列: &str = "--shadow-caster-range";

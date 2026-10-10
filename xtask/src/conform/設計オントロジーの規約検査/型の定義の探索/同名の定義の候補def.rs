@@ -4,10 +4,10 @@
 
 use std::path::PathBuf;
 
-use super::super::行の照合::{波括弧が閉じる行, 語として現れるか};
-use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::モジュールパス;
+use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::構文パターン;
+use super::super::行の照合::{波括弧が閉じる行, 語として現れるか};
 use super::定義の探索の材料;
 
 pub struct 同名の定義の候補 {

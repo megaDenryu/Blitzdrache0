@@ -6,16 +6,16 @@
 //! シェーダー定数を結ぶためであり、大気を先に作って最後に片付ける必要がある。
 //! 資源ごとの作り方は、空の処理位置の有無で決まる2つを`sky_stage`、契約で決まる遠方環境を`distant_environment`が持つ。
 
-#[path = "任意段階の資源/遠方環境の照明資源.rs"]
-mod 遠方環境の照明資源;
 #[path = "任意段階の資源/大気のベイク済み画像と空.rs"]
 mod 大気のベイク済み画像と空;
+#[path = "任意段階の資源/遠方環境の照明資源.rs"]
+mod 遠方環境の照明資源;
 
 use super::生成要求;
 use crate::error::レンダラーError;
-use crate::フレーム構成def::フレームの処理位置;
 use crate::vulkan;
 use crate::vulkan::空の処理位置の資源::空の処理位置の資源;
+use crate::フレーム構成def::フレームの処理位置;
 
 pub(super) struct 任意段階の資源 {
     pub(super) 空: Option<空の処理位置の資源>,

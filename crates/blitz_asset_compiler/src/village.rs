@@ -14,9 +14,9 @@ use blitz_engine::{アセットID, チャンク座標};
 
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 use crate::placement::原型と置き方の指定;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::高さ格子のソース形式::try_高さ格子を読み込む;
 
 impl ソースアセットのコンパイル係<'_> {
     pub fn try_見本の集落チャンクをコンパイルする(

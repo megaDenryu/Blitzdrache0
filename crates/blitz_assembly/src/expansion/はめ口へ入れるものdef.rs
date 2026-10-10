@@ -14,10 +14,10 @@
 //! 参照: `_doc/設計/部品カタログと接合点.md`「骨格と壁の対、扉の対」
 
 use super::super::part::部品ID;
-use super::選択肢の添字::calc添字;
-use super::規則のerror::規則の生成Error;
-use super::壁の外面の飾りdef::壁の外面の飾りの指定;
 use super::instruction::{据えた部品の番号, 接合の指示};
+use super::壁の外面の飾りdef::壁の外面の飾りの指定;
+use super::規則のerror::規則の生成Error;
+use super::選択肢の添字::calc添字;
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 /// はめ口1つへ入れるものの1つの候補。

@@ -4,13 +4,13 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 use crate::error::{レンダラーError, 材質資源表Error};
-use crate::テクスチャ素材def::テクスチャ用途;
 use crate::vulkan::材質資源表::capacity::テクスチャ表レイアウト容量;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
 use crate::vulkan::材質資源表::画素段の予約枠::画素段の予約枠;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
+use crate::テクスチャ素材def::テクスチャ用途;
+use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::{検査用素材, 画像を選んだ材質};

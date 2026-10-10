@@ -12,8 +12,8 @@ use blitz_assembly::{群ローカルの箱, 部品ごとの配置List};
 
 use self::宣言した期待値::check手で当てた期待値との一致;
 use super::super::catalog::ベイ構造;
-use super::super::建物定義の材料def::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
+use super::super::建物定義の材料def::建物定義の材料;
 use super::部品の外形def::部品の外形;
 
 /// 単精度の丸めで境界がわずかに外れるため、包含の照合はこの幅まで一致とみなす。

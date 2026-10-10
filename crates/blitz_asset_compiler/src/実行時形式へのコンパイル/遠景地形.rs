@@ -1,8 +1,8 @@
 //! 世界全体を覆う遠景地形を焼き、通常シーンとして登録する工程。
 
 use crate::{try_遠景アセットをコンパイルする, チャンクの高さ格子ソース, 置いた個体の数};
-use blitz_engine::高さ場::世界の遠景地形の安定IDの文字列;
 use blitz_engine::アセットID;
+use blitz_engine::高さ場::世界の遠景地形の安定IDの文字列;
 use blitz_math::メートル;
 
 use super::compilation::実行時アセットのコンパイル;

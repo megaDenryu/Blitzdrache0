@@ -11,15 +11,15 @@ mod pending_bundle;
 #[path = "bundle_lifecycle/replace.rs"]
 mod replace;
 
-use super::チャンク描画資源def::チャンク描画資源;
 use super::create::束追加材料;
 use super::シーン描画資源;
+use super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::描画対象素材def::描画対象素材;
 use crate::renderer::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::描画対象素材def::描画対象素材;
 
 pub(in crate::renderer) use pending_bundle::破棄待ち束;
 

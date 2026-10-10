@@ -13,13 +13,13 @@ use std::process::ExitCode;
 
 use blitz_file::絶対ディレクトリパス;
 
-use super::並びの実行時形式の置き場def::並びの実行時形式の置き場;
-use super::一間四方の骨格のシーン::骨格方式のシーン名;
-use super::検収する並び1つdef::検収する並び1つ;
 use super::scale_pair::件数を変えた並びの対;
+use super::一間四方の骨格のシーン::骨格方式のシーン名;
+use super::並びの実行時形式の置き場def::並びの実行時形式の置き場;
+use super::検収する並び1つdef::検収する並び1つ;
 use crate::acceptance::検収の実行名;
-use crate::アセット生成器::世界名;
 use crate::verify::検証の出力の置き場のパス;
+use crate::アセット生成器::世界名;
 
 fn 絵の書き出し先(置き場: &検証の出力の置き場のパス) -> &絶対ディレクトリパス {
     置き場.骨格の並びの撮影().このディレクトリ()

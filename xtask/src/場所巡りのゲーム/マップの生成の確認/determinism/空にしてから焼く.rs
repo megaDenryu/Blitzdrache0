@@ -8,8 +8,8 @@
 use blitz_asset_compiler::{マップ生成の乱数の種, 世界の広がり, 散布の焼き方};
 
 use super::super::super::error::場所巡りの通しの検収Error;
-use super::super::検収用のルートdef::{検収用のルート, 生成検収の親ディレクトリ};
 use super::super::コンパイルの報告def::コンパイルの報告;
+use super::super::検収用のルートdef::{検収用のルート, 生成検収の親ディレクトリ};
 use crate::ファイルごとの内容ハッシュの表::ファイルごとの内容ハッシュMap;
 
 pub(super) fn try_掃除してからソースを書き出す(

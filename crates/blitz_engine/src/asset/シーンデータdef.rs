@@ -3,8 +3,8 @@
 use std::path::PathBuf;
 
 use super::アニメーションクリップdef::アニメーションクリップ;
-use super::描画対象データdef::描画対象データ;
 use super::スキンデータdef::スキンデータ;
+use super::描画対象データdef::描画対象データ;
 use crate::静的物理形状::チャンクの静的物理形状;
 
 /// 1つ以上の描画対象を持つシーン。

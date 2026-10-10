@@ -1,8 +1,8 @@
 //! 1ファイルを行順に走査し、波括弧の深さを追いながら型定義とimplブロックの観測を集める。
 //! 深さ0で始まる宣言だけを対象とするため、関数やimplの内側に入れ子で定義された型は数えない。
 
-use super::本体kinddef::本体Kind;
 use super::observation::観測;
+use super::本体kinddef::本体Kind;
 use super::{定義の行, 実装の行};
 
 enum 走査状態 {

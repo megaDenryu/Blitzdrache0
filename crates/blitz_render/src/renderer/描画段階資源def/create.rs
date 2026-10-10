@@ -10,14 +10,14 @@ use ash::vk;
 
 use super::描画段階資源;
 use crate::error::レンダラーError;
-use crate::フレーム構成def::フレーム構成;
-use crate::間接照明::照明問い合わせ契約;
 use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::クラスタ選別の資源::クラスタ選別の資源;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのバッファ組};
+use crate::vulkan::クラスタ選別の資源::クラスタ選別の資源;
+use crate::フレーム構成def::フレーム構成;
+use crate::間接照明::照明問い合わせ契約;
 
 /// 器を組み立てるのに要る材料一式。
 ///

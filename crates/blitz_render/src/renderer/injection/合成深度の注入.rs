@@ -10,8 +10,8 @@
 
 use super::super::レンダラー;
 use crate::error::レンダラーError;
-use crate::局所可視性補正::{局所可視性Error, 深度画像, 画像の寸法};
 use crate::vulkan::合成深度の注入::合成深度の注入入力;
+use crate::局所可視性補正::{局所可視性Error, 深度画像, 画像の寸法};
 
 impl レンダラー {
     /// いま描いている画面の画素数。検収はこの寸法で合成深度を焼く。

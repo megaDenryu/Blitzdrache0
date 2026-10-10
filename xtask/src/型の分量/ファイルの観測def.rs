@@ -5,8 +5,8 @@
 
 use std::path::PathBuf;
 
-use super::取り込みの索引def::取り込みの索引;
 use super::observation::観測;
+use super::取り込みの索引def::取り込みの索引;
 
 pub struct ファイルの観測 {
     pub パス: PathBuf,

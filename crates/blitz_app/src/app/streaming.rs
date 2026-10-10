@@ -13,23 +13,23 @@ mod bundle_sync;
 #[cfg(test)]
 #[path = "streaming/bundle_sync_tests.rs"]
 mod bundle_sync_tests;
-#[path = "streaming/チャンク目録の差し替え.rs"]
-mod チャンク目録の差し替え;
-#[path = "streaming/統合経路.rs"]
-mod 統合経路;
-#[path = "streaming/地形詳細段の上書き.rs"]
-mod 地形詳細段の上書き;
-#[path = "streaming/地形詳細段の同期.rs"]
-mod 地形詳細段の同期;
 #[path = "streaming/measurement.rs"]
 mod measurement;
 #[path = "streaming/presence.rs"]
 mod presence;
 #[path = "streaming/route.rs"]
 mod route;
+#[path = "streaming/チャンク目録の差し替え.rs"]
+mod チャンク目録の差し替え;
+#[path = "streaming/地形詳細段の上書き.rs"]
+mod 地形詳細段の上書き;
+#[path = "streaming/地形詳細段の同期.rs"]
+mod 地形詳細段の同期;
 #[cfg(test)]
 #[path = "streaming/経路tests.rs"]
 mod 経路tests;
+#[path = "streaming/統合経路.rs"]
+mod 統合経路;
 
 pub(in crate::app) use advance::ストリーミング進行の材料;
 use blitz_engine::{ストリーミングメモリ量, ストリーミング調停, チャンク一辺};

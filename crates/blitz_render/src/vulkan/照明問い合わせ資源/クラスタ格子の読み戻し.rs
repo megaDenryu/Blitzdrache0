@@ -8,10 +8,10 @@
 
 use super::クラスタ格子の資源::格子と光添字列のバイト数;
 use super::照明問い合わせ資源束;
-use crate::クラスタ多光源::セルの光の区間;
 use crate::error::レンダラーError;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::クラスタ多光源::セルの光の区間;
 
 /// 読み戻したクラスタ格子の中身。区間表と添字列の2つで1つの答えになるため、別々に返さない。
 pub(crate) struct クラスタ格子の読み戻し {

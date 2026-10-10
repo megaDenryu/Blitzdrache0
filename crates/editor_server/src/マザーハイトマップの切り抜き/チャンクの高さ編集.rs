@@ -7,9 +7,9 @@
 
 use blitz_asset_compiler::try_高さ格子を切り出す;
 
-use super::チャンクの高さの標本::高さ関数材料;
 use super::error::高さの切り出しError;
 use super::specification::try_高さ格子諸元を区画割りから組む;
+use super::チャンクの高さの標本::高さ関数材料;
 use crate::resource::{チャンクの高さ編集, チャンク座標, 世界の区画割り};
 
 pub(crate) fn try_マザーからチャンクの高さ編集を切り出す(区画割り: 世界の区画割り, マザーバイト列: &[u8], 座標: チャンク座標) -> Result<チャンクの高さ編集, 高さの切り出しError> {

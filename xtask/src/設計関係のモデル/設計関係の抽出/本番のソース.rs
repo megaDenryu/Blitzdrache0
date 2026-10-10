@@ -3,13 +3,13 @@
 //! Graphiteの生成物だけを取り込む波括弧付きのモジュールは辿らず、明示して除外した行として数える(2026-09-26。Issue #187)。
 //! 生成物と認めるかは `conform::graphiteのコード` が見出しと生成元の宣言の結び付きで決め、この工程はその判定を借りる。
 
-use super::設計オントロジーの適用範囲::適用範囲のクレートのパスか;
 use super::本番の行::本番の行を選ぶ;
+use super::設計オントロジーの適用範囲::適用範囲のクレートのパスか;
 use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
+use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
 use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{モジュール宣言, 置き場の指定};
 use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
-use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
 use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

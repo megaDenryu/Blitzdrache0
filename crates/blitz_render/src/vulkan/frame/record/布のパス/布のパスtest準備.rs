@@ -7,11 +7,11 @@
 use ash::vk;
 
 use super::{布ハンドル, 積む};
-use crate::布素材def::{布の彩色の区間, 布の自己衝突};
-use crate::フレーム描画入力def::布の進める刻み数;
 use crate::vulkan::frame::{布シャドウ描画入力, 布描画の外部資源, 布描画入力};
 use crate::vulkan::graph::{グラフ, 前フレームコンピュート読み直後状態, 前フレーム頂点入力読み直後状態};
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
+use crate::フレーム描画入力def::布の進める刻み数;
+use crate::布素材def::{布の彩色の区間, 布の自己衝突};
 
 pub(super) const 検査の色の数: usize = 3;
 pub(super) const 検査の曲げの色の数: usize = 2;

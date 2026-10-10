@@ -15,14 +15,14 @@ use std::path::PathBuf;
 use blitz_engine::{チャンク座標, 個体配置, 描画対象データ};
 
 use self::archetype_choice::try_植生定義の識別子から焼く原型を引く;
-use super::配置識別子の混合の種::calc配置識別子の混合の種;
 use super::source::散布の群ソース;
+use super::配置識別子の混合の種::calc配置識別子の混合の種;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
 use crate::placement::決定的な値::{用途, 零以上一未満};
 use crate::placement::{calc天頂まわりの回転, 大きさの範囲};
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::vegetation::群の描画対象;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::置いた個体の数def::置いた個体の数;
 use blitz_terrain_bake::高さ格子;
 
 /// 散布の群一覧を焼いた結果。

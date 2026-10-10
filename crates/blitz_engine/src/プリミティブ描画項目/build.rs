@@ -9,11 +9,11 @@
 
 use crate::asset::{描画形状, 材質集合};
 
-use super::プリミティブ描画範囲def::プリミティブ描画範囲;
 use super::error::プリミティブ描画項目の組み立てError;
 use super::fragment::静的描画片;
 use super::item::プリミティブ描画項目;
 use super::list::プリミティブ描画項目List;
+use super::プリミティブ描画範囲def::プリミティブ描画範囲;
 use super::可視個体区間参照def::可視個体区間参照;
 
 impl プリミティブ描画項目List {

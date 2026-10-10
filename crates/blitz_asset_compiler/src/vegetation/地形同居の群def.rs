@@ -7,10 +7,10 @@ use std::path::PathBuf;
 
 use blitz_engine::{アセットID, チャンク座標, マテリアルデータ, 描画対象データ, 材質集合, 金属粗さPBRデータ};
 
-use super::{群の描画対象, 地形同居の配置};
+use super::{地形同居の配置, 群の描画対象};
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::置いた個体の数def::置いた個体の数;
 
 /// 地形チャンクへ同居させる植生の指定。原型の安定IDと個体数を持つ。地形の側はこの値の有無だけで同居させるかを決める。
 pub struct 同居植生の指定 {

@@ -2,10 +2,10 @@
 //! 実装は`file_repository`(初期実装、プロジェクトルート配下のファイル)が担う。
 //! 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 
-#[path = "storage/ファイル保管庫def.rs"]
-mod ファイル保管庫def;
 #[path = "storage/response.rs"]
 mod response;
+#[path = "storage/ファイル保管庫def.rs"]
+mod ファイル保管庫def;
 
 use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, マザーハイトマップ, マテリアル台帳, 地表材質の重み, 大域世界構造, 楽曲, 楽曲ID, 資源の確認Error};
 

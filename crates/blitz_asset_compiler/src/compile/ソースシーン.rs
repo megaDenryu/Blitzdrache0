@@ -3,10 +3,10 @@
 
 use blitz_engine::{アセットID, チャンク座標};
 
-use crate::組み立てたシーンdef::組み立てたシーン;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::uniform_scale::寸法を合わせる一様倍率;
 use crate::アセットのコンパイルError;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
 
 use super::コンパイル済みシーン;
 

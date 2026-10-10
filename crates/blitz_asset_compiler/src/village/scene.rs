@@ -8,11 +8,11 @@ use std::path::PathBuf;
 
 use blitz_engine::{シーンデータ, チャンク座標, マテリアルデータ, 描画対象ID, 描画対象データ, 描画形状, 材質集合, 金属粗さPBRデータ};
 
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
 use crate::placement::{原型と置き方の指定, 配置の混合の通し番号};
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::置いた個体の数;
 use blitz_terrain_bake::try_段別メッシュを焼く;
 use blitz_terrain_bake::高さ格子;
 

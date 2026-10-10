@@ -13,30 +13,30 @@
 mod 両側ぼかしtests;
 #[path = "局所可視性補正tests/凹面tests.rs"]
 mod 凹面tests;
-#[path = "局所可視性補正tests/画像と場面の値tests.rs"]
-mod 画像と場面の値tests;
-#[path = "局所可視性補正tests/画素内ずらしtests.rs"]
-mod 画素内ずらしtests;
-#[path = "局所可視性補正tests/平面tests.rs"]
-mod 平面tests;
+#[path = "局所可視性補正tests/可視度の集計.rs"]
+mod 可視度の集計;
+#[path = "局所可視性補正tests/場面test準備.rs"]
+mod 場面test準備;
 #[path = "局所可視性補正tests/射影tests.rs"]
 mod 射影tests;
-#[path = "局所可視性補正tests/量子化tests.rs"]
-mod 量子化tests;
+#[path = "局所可視性補正tests/平面tests.rs"]
+mod 平面tests;
 #[path = "局所可視性補正tests/標本の回転tests.rs"]
 mod 標本の回転tests;
-#[path = "局所可視性補正tests/球tests.rs"]
-mod 球tests;
 #[path = "局所可視性補正tests/段差tests.rs"]
 mod 段差tests;
 #[path = "局所可視性補正tests/法線の再構成tests.rs"]
 mod 法線の再構成tests;
-#[path = "局所可視性補正tests/場面test準備.rs"]
-mod 場面test準備;
+#[path = "局所可視性補正tests/球tests.rs"]
+mod 球tests;
+#[path = "局所可視性補正tests/画像と場面の値tests.rs"]
+mod 画像と場面の値tests;
+#[path = "局所可視性補正tests/画素内ずらしtests.rs"]
+mod 画素内ずらしtests;
 #[path = "局所可視性補正tests/量の値オブジェクトtests.rs"]
 mod 量の値オブジェクトtests;
-#[path = "局所可視性補正tests/可視度の集計.rs"]
-mod 可視度の集計;
+#[path = "局所可視性補正tests/量子化tests.rs"]
+mod 量子化tests;
 
 use blitz_math::{メートル, ラジアン, 画素内ずらし};
 

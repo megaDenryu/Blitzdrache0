@@ -9,8 +9,8 @@
 use super::実行時個体idの発行口def::実行時個体IDの発行口;
 use super::構造変更::{構造変更の予約, 構造変更の予約Error};
 use crate::borrow::{一型を読む借り, 二型を読む借り};
-use crate::個体構成要素def::個体構成要素;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体構成要素def::個体構成要素;
 use crate::個体構成要素の置き場listdef::個体構成要素の置き場List;
 
 /// 置き場を読みながら、同じ個体群への構造変更を予約するための借り。

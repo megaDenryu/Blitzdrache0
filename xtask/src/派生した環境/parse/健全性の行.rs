@@ -5,8 +5,8 @@
 //! 失敗と読み替えず、無いことを返す。焼き上げが1度も走らなかった実行を判定が名指すためである。
 
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
-use crate::遠方環境::parse::field::{try_実数値, try_整数値, try_添字値, try_語句値};
 use crate::報告の見出しdef::報告の見出し;
+use crate::遠方環境::parse::field::{try_実数値, try_整数値, try_添字値, try_語句値};
 
 use super::super::rows::{分散行, 統計行, 面境界行};
 

@@ -3,23 +3,23 @@
 //! 正午の高度が最大で真夜中が最小であることを判定する。描画を伴わないためGPUもウィンドウも要らない。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「検証の設計」
 
-#[path = "天空状態/高度の確認.rs"]
-mod 高度の確認;
 #[path = "天空状態/error.rs"]
 mod error;
 #[path = "天空状態/judgment.rs"]
 mod judgment;
 #[path = "天空状態/parse.rs"]
 mod parse;
-#[path = "天空状態/行の確認.rs"]
-mod 行の確認;
+#[path = "天空状態/table.rs"]
+mod table;
 #[path = "天空状態/系列の確認.rs"]
 mod 系列の確認;
 #[cfg(test)]
 #[path = "天空状態/系列の確認tests.rs"]
 mod 系列の確認tests;
-#[path = "天空状態/table.rs"]
-mod table;
+#[path = "天空状態/行の確認.rs"]
+mod 行の確認;
+#[path = "天空状態/高度の確認.rs"]
+mod 高度の確認;
 
 use std::process::ExitCode;
 

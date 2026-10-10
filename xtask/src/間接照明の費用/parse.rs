@@ -13,8 +13,8 @@
 mod 標本tests;
 
 use crate::acceptance::{報告の区画, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 use crate::空のベイク済み画像::間接照明のパス数::rows;
 
 use super::intervals;

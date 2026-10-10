@@ -1,91 +1,91 @@
 //! 大域位置からストリーミング対象を決定するデバイス非依存のチャンク格子。
 
-#[path = "streaming/チャンク集合差分def.rs"]
-mod チャンク集合差分def;
-#[path = "streaming/チャンク目録def.rs"]
-mod チャンク目録def;
-#[path = "streaming/実行時チャンク目録のファイルdef.rs"]
-mod 実行時チャンク目録のファイルdef;
-#[path = "streaming/チャンク一辺def.rs"]
-mod チャンク一辺def;
-#[path = "streaming/チャンク一辺の表示.rs"]
-mod チャンク一辺の表示;
-#[path = "streaming/チャンク格子def.rs"]
-mod チャンク格子def;
-#[path = "streaming/チャンク台帳def.rs"]
-mod チャンク台帳def;
-#[path = "streaming/チャンク要求def.rs"]
-mod チャンク要求def;
-#[path = "streaming/チャンク状態def.rs"]
-mod チャンク状態def;
 mod coordinator;
 mod coordinator_error;
 mod coordinator_progress;
 mod coordinator_settings;
-#[path = "streaming/チャンク目録の登録errordef.rs"]
-mod チャンク目録の登録errordef;
-#[path = "streaming/実行時チャンク目録の読み込みerrordef.rs"]
-mod 実行時チャンク目録の読み込みerrordef;
-#[path = "streaming/チャンク目録の差し替えerrordef.rs"]
-mod チャンク目録の差し替えerrordef;
 mod error;
-#[path = "streaming/退避優位計数def.rs"]
-mod 退避優位計数def;
-#[path = "streaming/退避結果def.rs"]
-mod 退避結果def;
-#[path = "streaming/固定経路def.rs"]
-mod 固定経路def;
-#[path = "streaming/固定経路の生成errordef.rs"]
-mod 固定経路の生成errordef;
-#[path = "streaming/チャンク台帳の更新errordef.rs"]
-mod チャンク台帳の更新errordef;
 mod loader;
-#[path = "streaming/チャンク読込設定def.rs"]
-mod チャンク読込設定def;
 #[path = "streaming/ストリーミングメモリ量def.rs"]
 mod ストリーミングメモリ量def;
 #[path = "streaming/ストリーミング予算def.rs"]
 mod ストリーミング予算def;
-#[path = "streaming/チャンク予算候補def.rs"]
-mod チャンク予算候補def;
-#[path = "streaming/メモリの見積.rs"]
-mod メモリの見積;
 #[path = "streaming/ストリーミング予算結果def.rs"]
 mod ストリーミング予算結果def;
-#[path = "streaming/観測済み読込量def.rs"]
-mod 観測済み読込量def;
-#[path = "streaming/リセット世代def.rs"]
-mod リセット世代def;
 #[path = "streaming/ストリーミング転送量def.rs"]
 mod ストリーミング転送量def;
+#[path = "streaming/チャンク一辺def.rs"]
+mod チャンク一辺def;
+#[path = "streaming/チャンク一辺の表示.rs"]
+mod チャンク一辺の表示;
+#[path = "streaming/チャンク予算候補def.rs"]
+mod チャンク予算候補def;
+#[path = "streaming/チャンク台帳def.rs"]
+mod チャンク台帳def;
+#[path = "streaming/チャンク台帳の更新errordef.rs"]
+mod チャンク台帳の更新errordef;
+#[path = "streaming/チャンク格子def.rs"]
+mod チャンク格子def;
+#[path = "streaming/チャンク状態def.rs"]
+mod チャンク状態def;
+#[path = "streaming/チャンク目録def.rs"]
+mod チャンク目録def;
+#[path = "streaming/チャンク目録の差し替えerrordef.rs"]
+mod チャンク目録の差し替えerrordef;
+#[path = "streaming/チャンク目録の登録errordef.rs"]
+mod チャンク目録の登録errordef;
+#[path = "streaming/チャンク要求def.rs"]
+mod チャンク要求def;
+#[path = "streaming/チャンク読込設定def.rs"]
+mod チャンク読込設定def;
+#[path = "streaming/チャンク集合差分def.rs"]
+mod チャンク集合差分def;
+#[path = "streaming/メモリの見積.rs"]
+mod メモリの見積;
+#[path = "streaming/リセット世代def.rs"]
+mod リセット世代def;
+#[path = "streaming/固定経路def.rs"]
+mod 固定経路def;
+#[path = "streaming/固定経路の生成errordef.rs"]
+mod 固定経路の生成errordef;
+#[path = "streaming/実行時チャンク目録のファイルdef.rs"]
+mod 実行時チャンク目録のファイルdef;
+#[path = "streaming/実行時チャンク目録の読み込みerrordef.rs"]
+mod 実行時チャンク目録の読み込みerrordef;
+#[path = "streaming/観測済み読込量def.rs"]
+mod 観測済み読込量def;
+#[path = "streaming/退避優位計数def.rs"]
+mod 退避優位計数def;
+#[path = "streaming/退避結果def.rs"]
+mod 退避結果def;
 
-pub use チャンク集合差分def::{GPU転送完了結果, チャンク集合差分, 準備完了結果, 解除報告結果};
-pub use チャンク目録def::チャンク目録;
-pub use 実行時チャンク目録のファイルdef::実行時チャンク目録のファイル;
-pub use チャンク一辺def::{チャンク一辺, チャンク一辺の生成Error};
-pub use チャンク格子def::チャンク格子;
-pub use チャンク台帳def::チャンク台帳;
-pub use チャンク要求def::チャンク要求;
-pub use チャンク状態def::チャンク状態;
 pub use coordinator::ストリーミング調停;
 pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
-pub use チャンク目録の登録errordef::チャンク目録の登録Error;
-pub use 実行時チャンク目録の読み込みerrordef::実行時チャンク目録の読み込みError;
-pub use チャンク目録の差し替えerrordef::チャンク目録の差し替えError;
 pub use error::チャンク格子の計算Error;
-pub use 退避結果def::退避結果;
-pub use 固定経路def::固定経路;
-pub use 固定経路の生成errordef::固定経路の生成Error;
-pub use チャンク台帳の更新errordef::チャンク台帳の更新Error;
 pub use loader::{チャンクの読み込みError, チャンク読込器, チャンク読込完了, チャンク読込成果};
-pub use チャンク読込設定def::{チャンク読込設定, チャンク読込設定の生成Error};
 pub use ストリーミングメモリ量def::ストリーミングメモリ量;
 pub use ストリーミング予算def::{ストリーミング予算, ストリーミング予算の確認Error};
-pub use チャンク予算候補def::チャンク予算候補;
-pub use メモリの見積::{try_calcチャンクメモリ量の見積, ストリーミング見積の計算Error};
 pub use ストリーミング予算結果def::{ストリーミング予算結果, 予算判定};
-pub use 観測済み読込量def::観測済み読込量;
-pub use リセット世代def::リセット世代;
 pub use ストリーミング転送量def::ストリーミング転送量;
+pub use チャンク一辺def::{チャンク一辺, チャンク一辺の生成Error};
+pub use チャンク予算候補def::チャンク予算候補;
+pub use チャンク台帳def::チャンク台帳;
+pub use チャンク台帳の更新errordef::チャンク台帳の更新Error;
+pub use チャンク格子def::チャンク格子;
+pub use チャンク状態def::チャンク状態;
+pub use チャンク目録def::チャンク目録;
+pub use チャンク目録の差し替えerrordef::チャンク目録の差し替えError;
+pub use チャンク目録の登録errordef::チャンク目録の登録Error;
+pub use チャンク要求def::チャンク要求;
+pub use チャンク読込設定def::{チャンク読込設定, チャンク読込設定の生成Error};
+pub use チャンク集合差分def::{GPU転送完了結果, チャンク集合差分, 準備完了結果, 解除報告結果};
+pub use メモリの見積::{try_calcチャンクメモリ量の見積, ストリーミング見積の計算Error};
+pub use リセット世代def::リセット世代;
+pub use 固定経路def::固定経路;
+pub use 固定経路の生成errordef::固定経路の生成Error;
+pub use 実行時チャンク目録のファイルdef::実行時チャンク目録のファイル;
+pub use 実行時チャンク目録の読み込みerrordef::実行時チャンク目録の読み込みError;
+pub use 観測済み読込量def::観測済み読込量;
+pub use 退避結果def::退避結果;

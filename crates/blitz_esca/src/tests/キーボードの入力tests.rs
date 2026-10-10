@@ -1,8 +1,8 @@
 //! 旅行者のキーボード入力解釈テスト(Issue #137)。
 
-use crate::歩行方向def::歩行方向;
 use crate::キーボードの入力::キーボード歩行入力;
 use crate::旅行者::旅行者の意図Command;
+use crate::歩行方向def::歩行方向;
 
 #[test]
 fn 入力解釈_何も押していない時は静止になる() {

@@ -10,8 +10,8 @@ use std::path::Path;
 
 use blitz_file::{ファイル名, 拡張子, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::書き出しの形式def::書き出しの形式;
 use super::error::検収Error;
+use super::書き出しの形式def::書き出しの形式;
 use super::検収の実行名def::検収の実行名;
 
 /// 1つの入口が読み戻しを溜めるディレクトリ。作れることを構築時に確かめる。

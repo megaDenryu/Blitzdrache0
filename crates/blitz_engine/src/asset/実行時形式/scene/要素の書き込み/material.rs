@@ -3,11 +3,11 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::書込先;
-use super::材質の要素::{try_係数を書く, 金属粗さPBRの種別番号};
 use super::texture::版4までのテクスチャを書く as テクスチャを書く;
+use super::材質の要素::{try_係数を書く, 金属粗さPBRの種別番号};
 use crate::asset::マテリアルデータdef::マテリアルデータ;
-use crate::asset::材質集合def::材質集合;
 use crate::asset::材質スロットの識別子::材質スロットID;
+use crate::asset::材質集合def::材質集合;
 
 /// 単一材質を表す材質集合が持つ唯一のスロット番号。
 const 単一材質のスロット番号: u32 = 0;

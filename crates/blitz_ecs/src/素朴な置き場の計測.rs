@@ -4,12 +4,12 @@
 //! この計測は疎な集合(判断3)を書いた後に同じ4項目を並べるための比較対象であり、本番の経路には現れない。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断8」。
 
-#[path = "素朴な置き場の計測/計測の結果の行def.rs"]
-mod 計測の結果の行def;
-#[path = "素朴な置き場の計測/素朴な置き場の計測tests.rs"]
-mod 素朴な置き場の計測tests;
 #[path = "素朴な置き場の計測/workload.rs"]
 mod workload;
+#[path = "素朴な置き場の計測/素朴な置き場の計測tests.rs"]
+mod 素朴な置き場の計測tests;
+#[path = "素朴な置き場の計測/計測の結果の行def.rs"]
+mod 計測の結果の行def;
 
 use std::time::Duration;
 

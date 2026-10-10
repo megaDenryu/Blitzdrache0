@@ -9,17 +9,17 @@
 
 use ash::vk;
 
-use super::段別ジオメトリdef::段の頂点とインデックス;
 use super::書き換える頂点の最新の内容def::書き換える頂点の最新の内容;
+use super::段別ジオメトリdef::段の頂点とインデックス;
 use crate::error::{レンダラーError, 頂点の書き換えError};
-use crate::詳細段のメッシュ::メッシュ素材;
-use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
 use crate::vulkan::geometry::bytes;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::描画シーン素材def::頂点の原点からの距離の上限;
+use crate::詳細段のメッシュ::メッシュ素材;
 
 pub(super) struct 毎フレーム書き換える段別ジオメトリ {
     段ごとのインデックス: Vec<専用メモリ付きバッファ>, // 読込時に一度だけ書いたデバイスローカルのインデックス

@@ -15,9 +15,9 @@ use blitz_engine::{チャンク座標, 描画対象データ};
 use super::archetype_placement::原型と置き方の指定;
 use super::配置の混合の通し番号def::配置の混合の通し番号;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::vegetation::群の描画対象;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::置いた個体の数def::置いた個体の数;
 use blitz_terrain_bake::高さ格子;
 
 /// 原型1つ分の群と、そこへ置いた個体の数と、その原型が読んだファイルの一覧。

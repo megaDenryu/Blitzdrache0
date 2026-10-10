@@ -12,8 +12,8 @@ use ash::vk;
 use super::色パスの深度状態def::色パスの深度状態;
 use super::{create, depth_prepass_pipeline, グラフィックスパイプライン, シャドウパイプラインdef};
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 材質描画族のパイプラインの生成係<'借用> {
     確保係: &'借用 GPU資源の確保係<'借用>,

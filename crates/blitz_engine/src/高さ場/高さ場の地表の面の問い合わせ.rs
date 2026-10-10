@@ -8,10 +8,10 @@
 use blitz_collision::高さ場::{升目の一辺, 升目の中の比, 升目の値の生成Error, 升目の四隅の高さ, 升目の地表の面, 地表の単位向き};
 use blitz_math::{ワールド, 大域メートル, 大域ワールド位置, 方向};
 
-use super::升目の中の位置def::{try_calc升目の中の位置, 升目の中の位置};
 use super::error::高さ場の問い合わせError;
 use super::field::高さ場;
 use super::世界の地表の面def::世界の地表の面;
+use super::升目の中の位置def::{try_calc升目の中の位置, 升目の中の位置};
 use super::地表の三角形の所在def::地表の三角形の所在;
 
 impl 高さ場 {

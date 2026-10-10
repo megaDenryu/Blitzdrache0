@@ -16,11 +16,11 @@ pub use 個体変換列def::個体変換列;
 pub use 材質スロット素材def::材質スロット素材;
 pub use 材質スロット素材一覧def::材質スロット素材一覧;
 
-use crate::詳細段のメッシュ::メッシュ素材;
-use crate::詳細段のメッシュ::詳細段メッシュ列;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vertex::頂点;
 use crate::vulkan::材質資源表::材質テクスチャ役割;
+use crate::テクスチャ素材def::テクスチャ素材;
+use crate::詳細段のメッシュ::メッシュ素材;
+use crate::詳細段のメッシュ::詳細段メッシュ列;
 
 /// Vulkan型を露出せずに1つの描画対象をレンダラーへ渡す入力。
 pub struct 描画対象素材 {

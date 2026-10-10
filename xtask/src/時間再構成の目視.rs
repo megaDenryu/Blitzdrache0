@@ -13,10 +13,10 @@ mod crop;
 mod error;
 #[path = "時間再構成の目視/judgment.rs"]
 mod judgment;
-#[path = "時間再構成の目視/画素の差分.rs"]
-mod 画素の差分;
 #[path = "時間再構成の目視/run.rs"]
 mod run;
+#[path = "時間再構成の目視/画素の差分.rs"]
+mod 画素の差分;
 
 use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
@@ -24,8 +24,8 @@ use std::process::ExitCode;
 use error::時間再構成の目視材料の撮影Error;
 
 use crate::acceptance::{描画検収の実行環境, 検収の実行名};
-use crate::一日の代表時刻::{代表時刻, 代表時刻一覧};
 use crate::verify::検証の出力ルート;
+use crate::一日の代表時刻::{代表時刻, 代表時刻一覧};
 use run::時間再構成の条件;
 
 /// 撮る時刻のダンプ名。夜明けは低い太陽で影が長く伸びる時刻であり、正午は太陽が高く輪郭の明暗差が最も大きい時刻である。

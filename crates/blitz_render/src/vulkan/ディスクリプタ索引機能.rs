@@ -7,11 +7,11 @@
 //! 有効化していない機能をシェーダーが使う。
 //! 物理デバイスからの読み取りは`query`が持ち、採取した上限は公開の値オブジェクト`ディスクリプタ索引上限`が持つ。
 
+#[path = "ディスクリプタ索引機能/query.rs"]
+mod query;
 #[cfg(test)]
 #[path = "ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs"]
 mod ディスクリプタ索引機能tests;
-#[path = "ディスクリプタ索引機能/query.rs"]
-mod query;
 
 pub(in crate::vulkan) use query::{上限を採取する, 機能を採取する};
 

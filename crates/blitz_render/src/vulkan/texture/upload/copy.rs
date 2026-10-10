@@ -10,9 +10,9 @@
 
 use ash::vk;
 
-use crate::テクスチャ素材def::縮小段の寸法::calc縮小段の幅と高さ;
-use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::テクスチャ素材def::テクスチャ素材;
+use crate::テクスチャ素材def::縮小段の寸法::calc縮小段の幅と高さ;
 
 pub(super) fn 原寸の段を画像へコピーする(積み先: GPU命令の積み先<'_>, ステージングバッファ: vk::Buffer, image: vk::Image, 幅: u32, 高さ: u32) {
     let device = 積み先.論理デバイス();

@@ -2,26 +2,26 @@
 //! 番号入力だけの簡易一覧から選び、選ばれたコマンドをdispatchの対応表(`dispatch::割り当てる`)へ
 //! そのまま渡して実行する。名前→実装の対応をここへ二重に持たないのはこのためである。
 
-#[path = "menu/引数フォームdef.rs"]
-mod 引数フォームdef;
-#[path = "menu/引数の行.rs"]
-mod 引数の行;
-#[path = "menu/コマンド行def.rs"]
-mod コマンド行def;
 #[path = "menu/cursor.rs"]
 mod cursor;
-#[path = "menu/メニュー表示状態def.rs"]
-mod メニュー表示状態def;
 #[path = "menu/error.rs"]
 mod error;
 #[path = "menu/interactive.rs"]
 mod interactive;
-#[path = "menu/選択の添字.rs"]
-mod 選択の添字;
 #[path = "menu/simple.rs"]
 mod simple;
+#[path = "menu/コマンド行def.rs"]
+mod コマンド行def;
+#[path = "menu/メニュー表示状態def.rs"]
+mod メニュー表示状態def;
+#[path = "menu/引数の行.rs"]
+mod 引数の行;
+#[path = "menu/引数フォームdef.rs"]
+mod 引数フォームdef;
 #[path = "menu/端末セッションdef.rs"]
 mod 端末セッションdef;
+#[path = "menu/選択の添字.rs"]
+mod 選択の添字;
 
 use std::io::IsTerminal;
 use std::process::ExitCode;

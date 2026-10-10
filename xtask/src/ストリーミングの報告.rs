@@ -11,8 +11,8 @@
 mod 読み取りtests;
 
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 const 読込の見出し: 報告の見出し = 報告の見出し::from定数("ディスク読込:");
 const 解除の見出し: 報告の見出し = 報告の見出し::from定数("GPU資源解除:");

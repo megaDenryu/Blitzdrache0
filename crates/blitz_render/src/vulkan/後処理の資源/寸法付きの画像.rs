@@ -8,8 +8,8 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::hdrターゲット::HDRターゲット;
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 
 /// ピラミッドの生成に失敗したらHDR中間画像を片付ける。
 pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<(HDRターゲット, 光のにじみピラミッド), レンダラーError> {

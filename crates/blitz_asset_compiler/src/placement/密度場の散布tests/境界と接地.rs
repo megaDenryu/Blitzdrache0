@@ -3,8 +3,8 @@
 
 use blitz_engine::チャンク座標;
 
-use super::super::地面の好み::{傾きの好み, 地表への据え方};
 use super::super::try_calc配置列;
+use super::super::地面の好み::{傾きの好み, 地表への据え方};
 use super::test準備::{calc配置の種, 一定の傾きの格子, 必ず置く, 指定, 散らす, 検査用の通し番号, 検査用一辺メートル};
 
 #[test]

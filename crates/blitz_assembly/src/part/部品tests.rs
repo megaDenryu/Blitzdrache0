@@ -6,11 +6,11 @@
 
 use crate::joint::{全接合種別, 接合種別};
 
-use super::部品カタログ組み立て器def::部品カタログ組み立て器;
 use super::definition::部品定義;
 use super::error::部品カタログの生成Error;
 use super::部品test準備::{基礎と2階のカタログを組む, 接合点を作る, 部品を作る};
 use super::部品の識別子::部品ID;
+use super::部品カタログ組み立て器def::部品カタログ組み立て器;
 
 #[test]
 fn 対の相手が揃っていればカタログが組み上がる() {

@@ -8,8 +8,8 @@
 //! 契約の食い違いのように読み取りでなく判定として落とす1箇所だけである。
 
 use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 1条件ぶんの実測。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

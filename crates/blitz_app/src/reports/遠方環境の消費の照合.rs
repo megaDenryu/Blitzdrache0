@@ -10,25 +10,25 @@
 
 #[path = "遠方環境の消費の照合/condition.rs"]
 mod condition;
-#[path = "遠方環境の消費の照合/期待の色.rs"]
-mod 期待の色;
 #[path = "遠方環境の消費の照合/injection_dispatch.rs"]
 mod injection_dispatch;
 #[path = "遠方環境の消費の照合/plates.rs"]
 mod plates;
 #[path = "遠方環境の消費の照合/projection.rs"]
 mod projection;
-#[path = "遠方環境の消費の照合/報告error.rs"]
-mod 報告error;
 #[path = "遠方環境の消費の照合/row.rs"]
 mod row;
+#[path = "遠方環境の消費の照合/報告error.rs"]
+mod 報告error;
+#[path = "遠方環境の消費の照合/期待の色.rs"]
+mod 期待の色;
 #[path = "遠方環境の消費の照合/鏡面の参照.rs"]
 mod 鏡面の参照;
 
 use blitz_engine::sky::太陽方向;
 use blitz_math::大域ワールド位置;
-use blitz_render::遠方環境::derived::鏡面畳込みの解像度;
 use blitz_render::読み戻し画像;
+use blitz_render::遠方環境::derived::鏡面畳込みの解像度;
 
 pub(crate) use condition::遠方環境の検収条件;
 

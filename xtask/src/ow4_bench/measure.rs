@@ -3,8 +3,8 @@
 //! 区間名の文字列は`crates/blitz_app/src/reports.rs`の出力と一致させている。
 
 use crate::acceptance::{報告の区画, 報告の行, 検収Error, 終了時報告};
-use crate::報告の見出しdef::報告の見出し;
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形};
+use crate::報告の見出しdef::報告の見出し;
 
 /// 1つのCPU区間の分布。物量点をまたいで比べるのはp50・p95・p99であり、平均は外れ値に引きずられるため補助に留める。
 #[derive(Clone, Copy)]

@@ -8,8 +8,8 @@
 
 use super::catalog::建物外形カタログ;
 use super::error::建物外形カタログの構築Error;
-use super::建物の外形の組み立て;
 use super::差し替えの候補def::差し替えの候補;
+use super::建物の外形の組み立て;
 use crate::アセットの置き場::ソースルート;
 use crate::建物の格子のソース::{台帳に載る建物, 建物の格子の台帳, 建物の格子の置き場};
 

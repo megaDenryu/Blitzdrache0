@@ -11,9 +11,9 @@ use blitz_math::{ビュー, メートル, 位置};
 
 use crate::numeric::床の添字::実数位置の床の添字;
 
-use super::画像の寸法def::画像の寸法;
 use super::narrowing::整数を単精度へ狭める;
 use super::projection::射影の復元;
+use super::画像の寸法def::画像の寸法;
 
 /// カメラから見た奥行き。ビュー空間では視線が奥行きの負の向きであるため、符号を反転した値が距離になる。
 pub fn カメラからの奥行き(場所: 位置<ビュー>) -> メートル {

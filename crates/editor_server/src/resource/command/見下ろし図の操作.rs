@@ -6,8 +6,8 @@
 use serde::{Deserialize, Serialize};
 
 use crate::resource::チャンクの座標::チャンク座標;
-use crate::resource::粗マスの塗りdef::粗マスの塗り;
 use crate::resource::等高線def::等高線;
+use crate::resource::粗マスの塗りdef::粗マスの塗り;
 
 /// 等高線を追加するとは、対象チャンクの下書きへ等高線を1本足す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

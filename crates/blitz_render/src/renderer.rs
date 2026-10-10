@@ -1,88 +1,88 @@
 //! blitz_render の公開ファサード。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: CLAUDE.md「unsafe の規律」「封じ込め」。ash型は一切ここから公開しない。
 
-#[path = "renderer/多段影定数の書き込み.rs"]
-mod 多段影定数の書き込み;
 #[path = "renderer/chunk_bundle.rs"]
 mod chunk_bundle;
-#[path = "renderer/布の読み戻し.rs"]
-mod 布の読み戻し;
 #[path = "renderer/cpu区間時間.rs"]
 mod cpu区間時間;
 #[path = "renderer/destroy.rs"]
 mod destroy;
 #[path = "renderer/draw_dispatch.rs"]
 mod draw_dispatch;
-#[path = "renderer/一フレームの描画.rs"]
-mod 一フレームの描画;
-#[path = "renderer/描画発行内訳def.rs"]
-mod 描画発行内訳def;
-#[path = "renderer/描画段階資源def.rs"]
-mod 描画段階資源def;
 #[path = "renderer/frame_dispatch_inputs.rs"]
 mod frame_dispatch_inputs;
-#[path = "renderer/フレーム進行def.rs"]
-mod フレーム進行def;
 #[path = "renderer/generate.rs"]
 mod generate;
 #[path = "renderer/injection.rs"]
 mod injection;
-#[path = "renderer/照明問い合わせの書き込み内容.rs"]
-mod 照明問い合わせの書き込み内容;
-#[path = "renderer/ベンチ計測の有効化.rs"]
-mod ベンチ計測の有効化;
-#[path = "renderer/任意入力の材料.rs"]
-mod 任意入力の材料;
-#[path = "renderer/生成パス数の集計.rs"]
-mod 生成パス数の集計;
-#[path = "renderer/提示資源.rs"]
-mod 提示資源;
 #[path = "renderer/presentation.rs"]
 mod presentation;
 #[path = "renderer/queries.rs"]
 mod queries;
-#[path = "renderer/読み戻し画像の読み出し元.rs"]
-mod 読み戻し画像の読み出し元;
 #[path = "renderer/reconstruct.rs"]
 mod reconstruct;
-#[path = "renderer/シーンの差し替え.rs"]
-mod シーンの差し替え;
-#[path = "renderer/シェーダーの差し替え.rs"]
-mod シェーダーの差し替え;
-#[path = "renderer/シーン描画資源def.rs"]
-mod シーン描画資源def;
-#[path = "renderer/空パスの定数の書き込み.rs"]
-mod 空パスの定数の書き込み;
 #[path = "renderer/ui_dispatch.rs"]
 mod ui_dispatch;
 #[path = "renderer/uiテクスチャ.rs"]
 mod uiテクスチャ;
-#[path = "renderer/シェーダー定数の書き込み.rs"]
-mod シェーダー定数の書き込み;
-#[path = "renderer/ビュー定数の書き込み.rs"]
-mod ビュー定数の書き込み;
 #[path = "renderer/ウィンドウのハンドルの元def.rs"]
 mod ウィンドウのハンドルの元def;
+#[path = "renderer/シェーダーの差し替え.rs"]
+mod シェーダーの差し替え;
+#[path = "renderer/シェーダー定数の書き込み.rs"]
+mod シェーダー定数の書き込み;
+#[path = "renderer/シーンの差し替え.rs"]
+mod シーンの差し替え;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
+#[path = "renderer/シーン描画資源def.rs"]
+mod シーン描画資源def;
+#[path = "renderer/ビュー定数の書き込み.rs"]
+mod ビュー定数の書き込み;
+#[path = "renderer/フレーム進行def.rs"]
+mod フレーム進行def;
+#[path = "renderer/ベンチ計測の有効化.rs"]
+mod ベンチ計測の有効化;
+#[path = "renderer/一フレームの描画.rs"]
+mod 一フレームの描画;
+#[path = "renderer/任意入力の材料.rs"]
+mod 任意入力の材料;
+#[path = "renderer/多段影定数の書き込み.rs"]
+mod 多段影定数の書き込み;
+#[path = "renderer/布の読み戻し.rs"]
+mod 布の読み戻し;
 #[path = "renderer/描画先構成def.rs"]
 mod 描画先構成def;
 #[path = "renderer/描画対象に付けたスキンと布def.rs"]
 mod 描画対象に付けたスキンと布def;
 #[path = "renderer/描画対象の書き換えの受け取り.rs"]
 mod 描画対象の書き換えの受け取り;
+#[path = "renderer/描画段階資源def.rs"]
+mod 描画段階資源def;
+#[path = "renderer/描画発行内訳def.rs"]
+mod 描画発行内訳def;
+#[path = "renderer/提示資源.rs"]
+mod 提示資源;
+#[path = "renderer/照明問い合わせの書き込み内容.rs"]
+mod 照明問い合わせの書き込み内容;
+#[path = "renderer/生成パス数の集計.rs"]
+mod 生成パス数の集計;
+#[path = "renderer/空パスの定数の書き込み.rs"]
+mod 空パスの定数の書き込み;
+#[path = "renderer/読み戻し画像の読み出し元.rs"]
+mod 読み戻し画像の読み出し元;
 #[path = "renderer/読み戻す画像の種類def.rs"]
 mod 読み戻す画像の種類def;
 
-use crate::{フレーム構成def::フレーム構成, 検証カウンタdef::検証カウンタ, vulkan};
+use crate::{vulkan, フレーム構成def::フレーム構成, 検証カウンタdef::検証カウンタ};
 
 pub use cpu区間時間::CPU区間時間;
-pub use 描画発行内訳def::{パス別描画発行, 描画発行内訳, 段別個体数, 点光源の影の記録内訳, 記録側の計数};
 pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無};
-pub use 生成パス数の集計::{大気のベイク済み画像生成パス数の記録, 間接照明生成パス数の記録};
 pub use ウィンドウのハンドルの元def::ウィンドウのハンドルの元;
 use シーンの描画寸法の中間画像def::シーンの描画寸法の中間画像;
 use 描画先構成def::描画先構成;
 use 描画対象に付けたスキンと布def::{付ける資源の材料, 描画対象に付けたスキンと布};
+pub use 描画発行内訳def::{パス別描画発行, 描画発行内訳, 段別個体数, 点光源の影の記録内訳, 記録側の計数};
+pub use 生成パス数の集計::{大気のベイク済み画像生成パス数の記録, 間接照明生成パス数の記録};
 
 /// Vulkanインスタンス・デバイス・スワップチェーン・同期プリミティブを保持し、フレーム構成の順に描いて提示するレンダラー。
 /// レンダラーは`レンダラーの作り方`に渡されたウィンドウのハンドルの元を`環境`の描画面の中に所有し、サーフェスを破棄した後に手放す。そのため呼び出し元はウィンドウの寿命を保証しなくてよい。
@@ -109,23 +109,23 @@ use 描画対象に付けたスキンと布def::{付ける資源の材料, 描�
 /// `記録の計器`はセット番号ごとの束縛回数と、パスごとの描画・パイプライン切替・材質切替を持つ。
 pub struct レンダラー {
     環境: vulkan::gpu環境::GPU環境, // 生成後に変わらないVulkanハンドルの束
-    提示: presentation::提示,               // 提示の寸法に連動して揃って作り直す資源の束
+    提示: presentation::提示,       // 提示の寸法に連動して揃って作り直す資源の束
     影の資源: vulkan::影の資源の組::影の資源の組,
     転送環境: vulkan::transfer::転送実行環境,
     シーン描画資源: シーン描画資源def::シーン描画資源, // 描画対象数に連動する資源の束
-    材質資源表: vulkan::材質資源表::材質資源表,       // 索引化した材質テクスチャ表の資源表世代の所有者
+    材質資源表: vulkan::材質資源表::材質資源表,        // 索引化した材質テクスチャ表の資源表世代の所有者
     シェーダー定数: vulkan::uniform::フレームシェーダー定数,
     セットレイアウト: vulkan::descriptor::シーンセットレイアウト, // scene系パイプライン族が守るセット番号の契約の実物
     共有ディスクリプタ: vulkan::descriptor::共有ディスクリプタセット,
     照明問い合わせ資源: vulkan::照明問い合わせ資源::照明問い合わせ資源束, // 照明問い合わせのセット(set3)の資源の所有者
-    フレーム進行: フレーム進行def::フレーム進行,                       // フレームスロットで参照する資源と巡回状態の束
+    フレーム進行: フレーム進行def::フレーム進行,                          // フレームスロットで参照する資源と巡回状態の束
     フレーム構成: フレーム構成,
-    描画段階資源: 描画段階資源def::描画段階資源,                      // 空・大気・遠方環境・布シャドウなど7つの資源の置き場(issue #189)
+    描画段階資源: 描画段階資源def::描画段階資源,                            // 空・大気・遠方環境・布シャドウなど7つの資源の置き場(issue #189)
     パイプライン台帳: vulkan::パイプライン台帳::材質描画族パイプライン台帳, // 材質を読む描画族のパイプライン状態オブジェクトの台帳
-    スキンと布: 描画対象に付けたスキンと布,                                // 描画対象へ付けたスキン(判断44)と布(判断52〜54)
-    シーンの描画寸法の中間画像: シーンの描画寸法の中間画像,                // シーンの描画寸法で確保する深度と3Dの中間画像の所有者
-    粒子: Option<vulkan::particles::粒子リソース>,                         // `--particles`指定時のみ`Some`(判断29)
-    gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,                    // タイムスタンプ非対応デバイスでは`None`
+    スキンと布: 描画対象に付けたスキンと布,                                 // 描画対象へ付けたスキン(判断44)と布(判断52〜54)
+    シーンの描画寸法の中間画像: シーンの描画寸法の中間画像,                 // シーンの描画寸法で確保する深度と3Dの中間画像の所有者
+    粒子: Option<vulkan::particles::粒子リソース>,                          // `--particles`指定時のみ`Some`(判断29)
+    gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,                  // タイムスタンプ非対応デバイスでは`None`
     cpu区間計測: Option<cpu区間時間::CPU区間計測>,
     生成パス数の記録: 生成パス数の集計::生成パス数の記録一式, // 生成パスの実行数の記録の束(大気のベイク済み画像と間接照明)
     実表示計測: vulkan::実表示計測::実表示計測,

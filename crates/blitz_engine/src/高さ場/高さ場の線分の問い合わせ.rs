@@ -11,9 +11,9 @@ use blitz_collision::高さ場::{
 use blitz_math::大域ワールド位置;
 
 use super::field::高さ場;
-use super::高さ場の地表の面の問い合わせ::calc世界の地表の面;
-use super::線分と地表の当たりdef::{線分が最初に当たる地表, 線分と地表の当たり};
 use super::地表の三角形の所在def::地表の三角形の所在;
+use super::線分と地表の当たりdef::{線分が最初に当たる地表, 線分と地表の当たり};
+use super::高さ場の地表の面の問い合わせ::calc世界の地表の面;
 use crate::世界への問い合わせ::{世界問い合わせ結果, 問い合わせ完全性};
 
 impl 高さ場 {

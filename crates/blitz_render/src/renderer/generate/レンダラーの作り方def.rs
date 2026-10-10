@@ -15,12 +15,12 @@ use super::粒子と重ね描きの指定def::{粒子の素材の指定, 重ね�
 use super::{assemble, checkフレーム構成が素材の要る処理位置を持つか, コア資源, フレーム資源の組み立て, レンダラーの生成条件};
 use crate::error::{レンダラーError, 生成要求不一致Error};
 use crate::extent::ウィンドウ寸法;
-use crate::フレーム構成def::フレームの処理位置;
-use crate::粒子素材def::粒子素材;
-use crate::実表示時刻計測::実表示計測要求;
 use crate::renderer::{ウィンドウのハンドルの元, レンダラー};
 use crate::shader_bundle::シェーダー束;
+use crate::フレーム構成def::フレームの処理位置;
+use crate::実表示時刻計測::実表示計測要求;
 use crate::提示の方式def::提示の方式;
+use crate::粒子素材def::粒子素材;
 use std::sync::Arc;
 
 /// レンダラーの生成に要る値を集め、最後に検査してレンダラーを生成するビルダー。

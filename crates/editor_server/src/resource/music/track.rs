@@ -11,10 +11,10 @@ use super::super::数値の確認::check小数が範囲内であること;
 use super::super::文字列の確認::check文字列が空でないこと;
 use super::super::検証error::資源の確認Error;
 use super::instrument::楽器;
-use super::音の並びdef::音の並び;
 use super::コード進行参照def::コード進行参照;
-use super::進行の名簿::進行の名簿;
 use super::値の範囲::{音量と効果の比の上限, 音量と効果の比の下限};
+use super::進行の名簿::進行の名簿;
+use super::音の並びdef::音の並び;
 
 /// トラックの種類とは、そのトラックが曲の中で受け持つ役割の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

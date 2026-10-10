@@ -6,9 +6,9 @@
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::読取位置;
 use super::版ごとの要素の読み方def::版ごとの要素の読み方;
-use crate::asset::材質集合def::材質集合;
-use crate::asset::材質スロット割当def::材質スロット割当;
 use crate::asset::材質スロットの識別子::材質スロットID;
+use crate::asset::材質スロット割当def::材質スロット割当;
+use crate::asset::材質集合def::材質集合;
 
 /// 材質1件の最小バイト数。金属粗さPBRのスロットID4 + 種別4 + 特徴集合4 + テクスチャ有無1×3 + 係数4×6の合計である。
 /// 地表の層の重ね合わせの1件はこれより長いため、確保前の下限としてはこの値で足りる。

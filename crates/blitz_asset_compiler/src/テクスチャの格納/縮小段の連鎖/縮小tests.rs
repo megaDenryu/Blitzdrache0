@@ -6,8 +6,8 @@
 use blitz_engine::テクスチャデータ;
 
 use super::半分への縮小::try_srgbの色として縦横を半分に縮める;
-use super::縮小段の並び::try_calc_srgbの色としての縮小段の連なり;
 use super::符号値と線形値の対応表::{srgbの符号値を線形値へ復号する, 線形値をsrgbの符号値へ符号化する};
+use super::縮小段の並び::try_calc_srgbの色としての縮小段の連なり;
 
 fn calc画素一覧の段(幅: u32, 高さ: u32, 画素一覧: &[[u8; 4]]) -> テクスチャデータ {
     テクスチャデータ { 幅, 高さ, rgba8: 画素一覧.concat() }

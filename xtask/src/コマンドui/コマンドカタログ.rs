@@ -15,14 +15,14 @@ mod core;
 mod editor;
 #[path = "コマンドカタログ/entry.rs"]
 mod entry;
-#[path = "コマンドカタログ/材質の確認.rs"]
-mod 材質の確認;
 #[path = "コマンドカタログ/measurement.rs"]
 mod measurement;
 #[path = "コマンドカタログ/play.rs"]
 mod play;
 #[path = "コマンドカタログ/描画の確認.rs"]
 mod 描画の確認;
+#[path = "コマンドカタログ/材質の確認.rs"]
+mod 材質の確認;
 #[path = "コマンドカタログ/空と環境.rs"]
 mod 空と環境;
 
@@ -39,8 +39,8 @@ pub(crate) fn 全件() -> Vec<コマンド項目> {
 }
 
 #[cfg(test)]
-#[path = "コマンドカタログ/引数tests.rs"]
-mod 引数tests;
-#[cfg(test)]
 #[path = "コマンドカタログ/コマンドカタログtests.rs"]
 mod コマンドカタログtests;
+#[cfg(test)]
+#[path = "コマンドカタログ/引数tests.rs"]
+mod 引数tests;

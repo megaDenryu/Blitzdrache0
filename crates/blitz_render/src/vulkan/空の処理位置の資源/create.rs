@@ -5,10 +5,10 @@
 use super::{空の処理位置の生成要求, 空の処理位置の資源, 空中遠近合成資源};
 use crate::error::レンダラーError;
 use crate::renderer::空中遠近合成の有無;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像標本ディスクリプタ;
 use crate::vulkan::pipeline::空パイプライン;
+use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像標本ディスクリプタ;
+use crate::シェーダーの組::シェーダー一式;
 
 pub(super) fn try_空の処理位置の資源を確保する(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<空の処理位置の資源, レンダラーError> {
     let device = 確保係.論理デバイス();

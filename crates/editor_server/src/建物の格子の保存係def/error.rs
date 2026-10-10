@@ -8,8 +8,8 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
-use crate::失敗の応答::失敗応答を組み立てる;
 use crate::resource::資源の確認Error;
+use crate::失敗の応答::失敗応答を組み立てる;
 
 #[derive(Debug, thiserror::Error)]
 pub enum 建物の格子の保存Error {

@@ -4,8 +4,8 @@
 use ash::vk;
 
 use crate::error::{テクスチャ形式Error, レンダラーError};
-use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ用途};
 use crate::vulkan::gpu環境::物理デバイス問い合わせ;
+use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ用途};
 
 /// 色でないデータ(metallicRoughness・法線マップ)をsRGBとして解釈すると不要なガンマ補正で値が歪むため、
 /// 用途と格納形式の組からVulkanの画像形式を選ぶ。

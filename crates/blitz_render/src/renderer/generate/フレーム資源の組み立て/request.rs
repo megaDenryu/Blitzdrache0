@@ -1,10 +1,10 @@
 //! 提示側の資源の生成後に走る資源生成に必要な借用値をまとめる。
 
-use crate::粒子素材def::粒子素材;
 use crate::renderer::presentation::提示;
 use crate::renderer::レンダラーの生成条件;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::gpu環境::GPU環境;
+use crate::粒子素材def::粒子素材;
 
 /// 提示側の資源の生成後に走る資源生成に必要な借用値の束。
 ///

@@ -13,10 +13,10 @@ mod blitz_render_other;
 mod blitz_render_renderer;
 #[path = "table/blitz_render_vulkan.rs"]
 mod blitz_render_vulkan;
-#[path = "table/ほかのクレート.rs"]
-mod ほかのクレート;
 #[path = "table/xtask.rs"]
 mod xtask;
+#[path = "table/ほかのクレート.rs"]
+mod ほかのクレート;
 
 use super::区画の一覧;
 

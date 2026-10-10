@@ -7,12 +7,12 @@ use blitz_render::レンダラー;
 
 use super::資源の配線;
 use crate::app::draw_bundle_ledger::描画束の台帳;
-use crate::app::画面の据え付けdef::画面の据え付け;
-use crate::app::検収の観測def::シーン読込の契機;
 use crate::app::アプリ;
+use crate::app::検収の観測def::シーン読込の契機;
+use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
-use crate::ホットリロード::{ホットリロードの確認Result, ホットリロード結果};
 use crate::smoke::書き換えの適用の待ち合わせ;
+use crate::ホットリロード::{ホットリロードの確認Result, ホットリロード結果};
 
 /// 契約別のシェーダー束でシーンのパイプライン表を交換できたときに1回だけ出す行。
 const 差し替え成功の行: &str = "[hot-reload] 契約別のシェーダー束でシーンのパイプラインを差し替えた";

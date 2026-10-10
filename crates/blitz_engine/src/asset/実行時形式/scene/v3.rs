@@ -3,25 +3,25 @@
 //! メッシュは読み取りの時点で全インデックスを材質スロット0で塗る単一プリミティブへ写るため、この型が版で違えるのは材質の持ち方だけである。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版3」
 
-#[cfg(test)]
-#[path = "v3/変換tests.rs"]
-mod 変換tests;
 #[path = "v3/read.rs"]
 mod read;
 #[cfg(test)]
 #[path = "v3/write.rs"]
 mod write;
+#[cfg(test)]
+#[path = "v3/変換tests.rs"]
+mod 変換tests;
 
 use blitz_math::{ローカル, ワールド, 変換};
 
 use crate::asset::アニメーションクリップdef::アニメーションクリップ;
-use crate::asset::描画形状def::描画形状;
-use crate::asset::マテリアルデータdef::マテリアルデータ;
-use crate::asset::材質集合def::材質集合;
-use crate::asset::描画対象データdef::描画対象データ;
-use crate::asset::描画対象の識別子::描画対象ID;
 use crate::asset::シーンデータdef::シーンデータ;
 use crate::asset::スキンデータdef::スキンデータ;
+use crate::asset::マテリアルデータdef::マテリアルデータ;
+use crate::asset::描画対象の識別子::描画対象ID;
+use crate::asset::描画対象データdef::描画対象データ;
+use crate::asset::描画形状def::描画形状;
+use crate::asset::材質集合def::材質集合;
 use crate::チャンク座標;
 
 pub(super) use read::try_シーン内容を読む;

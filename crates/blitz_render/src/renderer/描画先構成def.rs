@@ -4,13 +4,13 @@
 
 use ash::vk;
 
-use crate::自動露出::自動露出の設定;
 use crate::error::レンダラーError;
-use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::hdrターゲット::HDR形式;
-use crate::vulkan::後処理の資源::ポスト処理の資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::後処理の資源::ポスト処理の資源;
+use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
+use crate::自動露出::自動露出の設定;
 
 /// どちらの選択肢も、提示画像(スワップチェーンの画像)の形式を持つ。
 pub(in crate::renderer) enum 描画先構成 {

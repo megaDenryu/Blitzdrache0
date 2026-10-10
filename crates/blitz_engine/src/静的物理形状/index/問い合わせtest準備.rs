@@ -7,8 +7,8 @@ use blitz_math::{メートル, ワールド, 変位, 大域メートル, 大域�
 
 use super::super::storage::チャンクごとの静的物理形状の保管;
 use super::candidate::静的な子形状の候補;
-use super::空間索引test準備::試験のチャンクの一辺;
 use super::query::静的世界の候補の選別;
+use super::空間索引test準備::試験のチャンクの一辺;
 
 pub(super) fn 大域の位置(成分: [f64; 3]) -> 大域ワールド位置 {
     大域ワールド位置::new(大域メートル::new(成分[0]), 大域メートル::new(成分[1]), 大域メートル::new(成分[2]))

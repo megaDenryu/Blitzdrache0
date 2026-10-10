@@ -14,8 +14,8 @@ use std::time::Instant;
 use blitz_math::秒;
 
 use super::描画補間の割合def::描画補間の割合;
-use super::進める刻み数def::進める刻み数;
 use super::時間進行の構成値def::時間進行の構成値;
+use super::進める刻み数def::進める刻み数;
 
 pub(super) struct 実時間の蓄積器 {
     前回の実時刻: Option<Instant>,

@@ -5,7 +5,7 @@
 use axum::{body::Bytes, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
 use super::世界の区画割りの参照::try_保存済み区画割りを読む;
-use crate::{resource::マザーハイトマップ, サーバー状態def::サーバー状態, storage::プロジェクト保管庫, storage::保存要求Error};
+use crate::{resource::マザーハイトマップ, storage::プロジェクト保管庫, storage::保存要求Error, サーバー状態def::サーバー状態};
 
 pub async fn 大域世界高さ格子を保存する(State(状態): State<サーバー状態>, 本文: Bytes) -> Response {
     match try_検証して保存する(&状態, 本文.to_vec()) {

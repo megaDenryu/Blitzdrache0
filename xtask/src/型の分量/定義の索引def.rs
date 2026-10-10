@@ -16,11 +16,11 @@
 
 use std::collections::BTreeMap;
 
-use super::引き当ての材料def::引き当ての材料;
-use super::ファイルの観測def::ファイルの観測;
-use super::実装ブロックの引き当てdef::{定義の候補が複数ある実装ブロック, 実装ブロックの引き当て};
 use super::observation::観測;
+use super::ファイルの観測def::ファイルの観測;
 use super::型の所在def::{ファイルの文字列へ揃える, 型の所在};
+use super::実装ブロックの引き当てdef::{定義の候補が複数ある実装ブロック, 実装ブロックの引き当て};
+use super::引き当ての材料def::引き当ての材料;
 
 pub struct 定義の索引 {
     型名ごとの定義の所在: BTreeMap<String, Vec<型の所在>>,

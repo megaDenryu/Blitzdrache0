@@ -3,9 +3,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::ブロック格子def::ブロック格子;
-use super::テクスチャ格納バイト数の計算errordef::テクスチャ格納バイト数の計算Error;
 use super::format::テクスチャ格納形式;
+use super::テクスチャ格納バイト数の計算errordef::テクスチャ格納バイト数の計算Error;
+use super::ブロック格子def::ブロック格子;
 use super::縮小段の寸法def::縮小段の寸法;
 
 #[test]

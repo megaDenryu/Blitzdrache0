@@ -6,10 +6,10 @@
 
 use blitz_math::メートル;
 
-use super::距離区分の割り当てdef::距離区分の割り当て;
 use super::ratio::距離区分の重なり率;
 use super::resolution::影の一辺解像度;
 use super::距離区分の分け方def::距離区分の分け方;
+use super::距離区分の割り当てdef::距離区分の割り当て;
 use crate::ライティング入力def::ライティング入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]

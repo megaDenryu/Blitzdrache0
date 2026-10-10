@@ -25,11 +25,11 @@ mod 型の表記の読み方tests;
 mod 型の表記を読めない理由def;
 #[path = "導出/定義の式の規則一覧.rs"]
 mod 定義の式の規則一覧;
-#[path = "導出/導出の結果def.rs"]
-mod 導出の結果def;
 #[cfg(test)]
 #[path = "導出/導出tests.rs"]
 mod 導出tests;
+#[path = "導出/導出の結果def.rs"]
+mod 導出の結果def;
 #[path = "導出/役割の型引数の規則表.rs"]
 mod 役割の型引数の規則表;
 #[path = "導出/役割の宣言の選び方.rs"]

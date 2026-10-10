@@ -10,9 +10,9 @@ use crate::error::材質資源表Error;
 use super::資源表世代;
 use crate::vulkan::材質資源表::generation_record::世代内材質レコード;
 use crate::vulkan::材質資源表::generation_resolution::世代内材質解決;
-use crate::vulkan::材質資源表::材質gpu参照::材質GPU参照;
-use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::record_index::材質レコード添字;
+use crate::vulkan::材質資源表::大域材質id::大域材質ID;
+use crate::vulkan::材質資源表::材質gpu参照::材質GPU参照;
 
 impl<画像, 付属> 資源表世代<画像, 付属> {
     /// 永続する束が持つ材質IDを、この世代の中での位置へ解決する。

@@ -10,11 +10,11 @@
 //! (`crates/blitz_asset_compiler/src/実行時形式へのコンパイル/world/世界を指す引数の名前.rs`)にも同じものがあり、
 //! 食い違えば実行時アセット生成が「未知の世界名である」で失敗する。
 
+#[path = "世界名def/table.rs"]
+mod table;
 #[cfg(test)]
 #[path = "世界名def/往復tests.rs"]
 mod 往復tests;
-#[path = "世界名def/table.rs"]
-mod table;
 
 table::世界の表! {
     板の世界 => "chunk_world",

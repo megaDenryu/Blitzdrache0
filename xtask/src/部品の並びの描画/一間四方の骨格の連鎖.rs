@@ -15,13 +15,13 @@ use std::process::ExitCode;
 
 use blitz_file::絶対ディレクトリパス;
 
-use super::並びの実行時形式の置き場def::並びの実行時形式の置き場;
-use super::一間四方の骨格のシーン::骨格方式のシーン名;
-use super::検収する並び1つdef::検収する並び1つ;
 use super::scale_pair::{try_並び1つを焼いて走らせて測る, 部品で組んだ並びの検収Error};
+use super::一間四方の骨格のシーン::骨格方式のシーン名;
+use super::並びの実行時形式の置き場def::並びの実行時形式の置き場;
+use super::検収する並び1つdef::検収する並び1つ;
 use crate::acceptance::検収の実行名;
-use crate::アセット生成器::世界名;
 use crate::verify::検証の出力の置き場のパス;
+use crate::アセット生成器::世界名;
 
 /// 見本を建てる件数。敷地が1件ごとに天頂軸まわりの4分の1回転を選ぶため、4件あれば境目を違う方位から同時に写せる。
 const 見本の件数: u64 = 4;

@@ -12,8 +12,8 @@ use ash::vk;
 
 use super::共有セットの束縛;
 use super::{ジオメトリ入力, 共有セット束縛};
-use crate::可視個体の選別::可視パス;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::可視個体の選別::可視パス;
 
 pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, ジオメトリ一覧: &[ジオメトリ入力], 共有: 共有セット束縛<'_>) {
     let device = 積み先.論理デバイス();

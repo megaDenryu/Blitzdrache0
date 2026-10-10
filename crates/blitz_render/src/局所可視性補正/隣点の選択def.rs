@@ -9,12 +9,12 @@
 
 use blitz_math::{ビュー, 位置};
 
+use super::projection::射影の復元;
+use super::ビュー空間の位置::{calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
+use super::ビュー空間の変位def::ビュー空間の変位;
+use super::同一面の許容倍率def::同一面の許容倍率;
 use super::深度画像def::深度画像;
 use super::画像の寸法def::画像の寸法;
-use super::projection::射影の復元;
-use super::同一面の許容倍率def::同一面の許容倍率;
-use super::ビュー空間の変位def::ビュー空間の変位;
-use super::ビュー空間の位置::{calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
 
 /// 中央差分を採る軸。縦は画面の下向きが正である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

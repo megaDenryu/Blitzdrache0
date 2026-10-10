@@ -2,27 +2,27 @@
 //! 版2専用の型を残して変換で最新版へ写すため、最新版の型に「版2にはこの変種が無い」という分岐が入り込まない。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版2」
 
-#[cfg(test)]
-#[path = "v2/変換tests.rs"]
-mod 変換tests;
 #[path = "v2/read.rs"]
 mod read;
 #[cfg(test)]
 #[path = "v2/write.rs"]
 mod write;
+#[cfg(test)]
+#[path = "v2/変換tests.rs"]
+mod 変換tests;
 
 use blitz_math::{ローカル, ワールド, 変換};
 
 use crate::asset::アニメーションクリップdef::アニメーションクリップ;
-use crate::asset::描画形状def::描画形状;
-use crate::asset::マテリアルデータdef::マテリアルデータ;
-use crate::asset::材質集合def::材質集合;
-use crate::asset::メッシュデータdef::メッシュデータ;
-use crate::asset::描画対象データdef::描画対象データ;
-use crate::asset::描画対象の識別子::描画対象ID;
 use crate::asset::シーンデータdef::シーンデータ;
 use crate::asset::スキンデータdef::スキンデータ;
+use crate::asset::マテリアルデータdef::マテリアルデータ;
+use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群;
+use crate::asset::描画対象の識別子::描画対象ID;
+use crate::asset::描画対象データdef::描画対象データ;
+use crate::asset::描画形状def::描画形状;
+use crate::asset::材質集合def::材質集合;
 use crate::チャンク座標;
 
 pub(super) use read::try_シーン内容を読む;

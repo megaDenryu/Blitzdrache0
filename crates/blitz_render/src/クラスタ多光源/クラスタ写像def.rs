@@ -11,9 +11,9 @@
 use crate::extent::シーンの描画寸法;
 
 use super::クラスタの奥行き範囲def::クラスタの奥行き範囲;
+use super::クラスタ多光源入力error::クラスタ多光源入力Error;
 use super::クラスタ格子の分割数def::クラスタ格子の分割数;
 use super::視野の半角の正接def::視野の半角の正接;
-use super::クラスタ多光源入力error::クラスタ多光源入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct クラスタ写像 {

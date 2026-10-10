@@ -8,8 +8,8 @@ use blitz_asset_compiler::{ソースルート, テクスチャ格納の方式, �
 use super::spelling::テクスチャ格納の方式の文字列;
 use super::語listdef::語List;
 use crate::アセット生成器::error::生成器の起動Error;
-use crate::アセット生成器::同居植生の個体数def::同居植生の個体数;
 use crate::アセット生成器::世界名def::世界名;
+use crate::アセット生成器::同居植生の個体数def::同居植生の個体数;
 
 /// テクスチャ格納の方式を選ぶ文字列。生成器側の解析境界にも同じ文字列がある。
 const テクスチャ格納の方式の選択肢の文字列: &str = "--texture-storage-policy";

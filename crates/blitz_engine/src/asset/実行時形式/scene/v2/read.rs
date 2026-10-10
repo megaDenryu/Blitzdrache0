@@ -6,11 +6,11 @@ use blitz_math::{ローカル, ワールド, 変換};
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use super::super::要素の読み取り;
 use super::super::描画形状のタグ::{地形LODメッシュ群の判別値, 通常メッシュの判別値};
+use super::super::要素の読み取り;
 use super::{シーン版2, 形状版2, 描画対象版2};
-use crate::asset::描画対象の識別子::描画対象ID;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群;
+use crate::asset::描画対象の識別子::描画対象ID;
 use crate::チャンク座標;
 
 /// 版2の描画対象1件の最小バイト数。形状の判別値1バイトと、最も小さい形状である通常メッシュ1つ分を足す。

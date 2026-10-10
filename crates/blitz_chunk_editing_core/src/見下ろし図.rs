@@ -25,14 +25,14 @@ mod 確かめた正本の生成def;
 mod 確かめた見下ろし図のコマンドdef;
 #[path = "見下ろし図/等値線の線分の一覧def.rs"]
 mod 等値線の線分の一覧def;
+#[path = "見下ろし図/等高線def.rs"]
+mod 等高線def;
 #[path = "見下ろし図/等高線から高さ場を生成できない理由def.rs"]
 mod 等高線から高さ場を生成できない理由def;
 #[path = "見下ろし図/等高線で固定した格子点def.rs"]
 mod 等高線で固定した格子点def;
 #[path = "見下ろし図/等高線の一覧def.rs"]
 mod 等高線の一覧def;
-#[path = "見下ろし図/等高線def.rs"]
-mod 等高線def;
 #[path = "見下ろし図/等高線の番号def.rs"]
 mod 等高線の番号def;
 #[path = "見下ろし図/等高線の間隔def.rs"]
@@ -47,12 +47,15 @@ mod 粗マスの位置def;
 mod 粗マスの分割def;
 #[path = "見下ろし図/粗マスの制御点の並びdef.rs"]
 mod 粗マスの制御点の並びdef;
-#[path = "見下ろし図/粗マスの塗りの一覧def.rs"]
-mod 粗マスの塗りの一覧def;
 #[path = "見下ろし図/粗マスの塗りdef.rs"]
 mod 粗マスの塗りdef;
+#[path = "見下ろし図/粗マスの塗りの一覧def.rs"]
+mod 粗マスの塗りの一覧def;
 #[path = "見下ろし図/粗マスの計算の失敗def.rs"]
 mod 粗マスの計算の失敗def;
+#[cfg(test)]
+#[path = "見下ろし図/見下ろし図tests.rs"]
+mod 見下ろし図tests;
 #[path = "見下ろし図/見下ろし図のコマンドdef.rs"]
 mod 見下ろし図のコマンドdef;
 #[path = "見下ろし図/見下ろし図のコマンドを確かめられない理由def.rs"]
@@ -61,9 +64,6 @@ mod 見下ろし図のコマンドを確かめられない理由def;
 mod 見下ろし図の下書きdef;
 #[path = "見下ろし図/見下ろし図の取り消しの材料def.rs"]
 mod 見下ろし図の取り消しの材料def;
-#[cfg(test)]
-#[path = "見下ろし図/見下ろし図tests.rs"]
-mod 見下ろし図tests;
 #[path = "見下ろし図/連結した折れ線def.rs"]
 mod 連結した折れ線def;
 
@@ -74,16 +74,16 @@ pub use 正本の生成の取り消しの材料def::正本の生成の取り消�
 pub use 確かめた下書きの変更def::確かめた下書きの変更;
 pub use 確かめた正本の生成def::確かめた正本の生成;
 pub use 確かめた見下ろし図のコマンドdef::確かめた見下ろし図のコマンド;
+pub use 等高線def::{等高線, 等高線の形, 等高線の生成Error};
 pub use 等高線から高さ場を生成できない理由def::等高線からの高さ場の生成Error;
 pub use 等高線の一覧def::等高線List;
-pub use 等高線def::{等高線, 等高線の形, 等高線の生成Error};
 pub use 等高線の番号def::等高線の番号;
 pub use 等高線の間隔def::{等高線の間隔, 等高線の間隔の生成Error};
 pub use 粗マスから生成した地形def::粗マスから生成した地形;
 pub use 粗マスの一辺def::{粗マスの一辺, 粗マスの一辺の生成Error};
 pub use 粗マスの位置def::粗マスの位置;
-pub use 粗マスの塗りの一覧def::粗マスの塗りの一覧;
 pub use 粗マスの塗りdef::{粗マスの塗り, 粗マスの塗りの生成Error};
+pub use 粗マスの塗りの一覧def::粗マスの塗りの一覧;
 pub use 粗マスの計算の失敗def::粗マスの計算Error;
 pub use 見下ろし図のコマンドdef::見下ろし図Command;
 pub use 見下ろし図のコマンドを確かめられない理由def::見下ろし図のコマンドの確認Error;

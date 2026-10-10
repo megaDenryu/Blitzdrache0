@@ -13,26 +13,27 @@ use std::{process::Command, sync::Arc, time::Duration};
 use blitz_file::絶対ディレクトリパス;
 
 use self::{
-    開発サーバーのポート::開発サーバーの待ち受け口, 親と道連れの強制終了::親と道連れに終わる子孫の束, 子プロセスの木def::子プロセスの木, プロジェクトルートdef::プロジェクトルート, 停止台帳def::停止台帳, エディター画面の置き場def::エディター画面の置き場
+    エディター画面の置き場def::エディター画面の置き場, プロジェクトルートdef::プロジェクトルート, 停止台帳def::停止台帳, 子プロセスの木def::子プロセスの木, 親と道連れの強制終了::親と道連れに終わる子孫の束,
+    開発サーバーのポート::開発サーバーの待ち受け口,
 };
 
-#[path = "editor/建物外形カタログ.rs"]
-pub(crate) mod 建物外形カタログ;
-#[path = "editor/開発サーバーのポート.rs"]
-mod 開発サーバーのポート;
 mod interrupt;
-#[path = "editor/親と道連れの強制終了.rs"]
-mod 親と道連れの強制終了;
-#[path = "editor/プロセス番号def.rs"]
-mod プロセス番号def;
-#[path = "editor/子プロセスの木def.rs"]
-mod 子プロセスの木def;
-#[path = "editor/プロジェクトルートdef.rs"]
-pub(crate) mod プロジェクトルートdef;
-#[path = "editor/停止台帳def.rs"]
-mod 停止台帳def;
 #[path = "editor/エディター画面の置き場def.rs"]
 mod エディター画面の置き場def;
+#[path = "editor/プロジェクトルートdef.rs"]
+pub(crate) mod プロジェクトルートdef;
+#[path = "editor/プロセス番号def.rs"]
+mod プロセス番号def;
+#[path = "editor/停止台帳def.rs"]
+mod 停止台帳def;
+#[path = "editor/子プロセスの木def.rs"]
+mod 子プロセスの木def;
+#[path = "editor/建物外形カタログ.rs"]
+pub(crate) mod 建物外形カタログ;
+#[path = "editor/親と道連れの強制終了.rs"]
+mod 親と道連れの強制終了;
+#[path = "editor/開発サーバーのポート.rs"]
+mod 開発サーバーのポート;
 
 pub fn try_エディターサーバーを起動する(追加引数: &[String]) -> Result<(), String> {
     let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();

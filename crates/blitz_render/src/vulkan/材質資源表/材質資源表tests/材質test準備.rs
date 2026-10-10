@@ -3,13 +3,13 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
-use crate::テクスチャ素材def::{テクスチャ用途, テクスチャ素材};
+use crate::vulkan::材質変種::シェーディングモデル種別;
 use crate::vulkan::材質資源表::capacity::テクスチャ表レイアウト容量;
 use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチャの用途;
 use crate::vulkan::材質資源表::画素段の予約枠::画素段の予約枠;
-use crate::vulkan::材質資源表::{画像id::画像ID, 大域材質id::大域材質ID, 梱包対象材質::梱包対象材質, テクスチャid::テクスチャID, テクスチャ指定::テクスチャ指定};
-use crate::vulkan::材質変種::シェーディングモデル種別;
+use crate::vulkan::材質資源表::{テクスチャid::テクスチャID, テクスチャ指定::テクスチャ指定, 大域材質id::大域材質ID, 梱包対象材質::梱包対象材質, 画像id::画像ID};
+use crate::テクスチャ素材def::{テクスチャ用途, テクスチャ素材};
+use crate::ディスクリプタ索引上限def::ディスクリプタ索引上限;
 
 pub(super) fn 検査用素材(用途: テクスチャ用途) -> テクスチャ素材 {
     テクスチャ素材::try_from_rgba8の原寸(1, 1, vec![1, 2, 3, 4], 用途).unwrap()

@@ -20,12 +20,12 @@
 
 #[path = "シーンビューの投影def.rs"]
 mod シーンビューの投影def;
+#[path = "チャンク編集のパネルdef.rs"]
+mod チャンク編集のパネルdef;
 #[path = "チャンク編集のパネルが求める操作def.rs"]
 mod チャンク編集のパネルが求める操作def;
 #[path = "チャンク編集のパネルの変更def.rs"]
 mod チャンク編集のパネルの変更def;
-#[path = "チャンク編集のパネルdef.rs"]
-mod チャンク編集のパネルdef;
 #[path = "ドラッグ中の仮の状態def.rs"]
 mod ドラッグ中の仮の状態def;
 #[path = "世界のパネルdef.rs"]
@@ -58,6 +58,9 @@ mod 焼き直した地面の頂点def;
 mod 焼く対象のチャンクdef;
 #[path = "画面の面の向きdef.rs"]
 mod 画面の面の向きdef;
+#[cfg(test)]
+#[path = "筆test準備.rs"]
+mod 筆test準備;
 #[path = "筆のドラッグdef.rs"]
 mod 筆のドラッグdef;
 #[path = "筆の強さdef.rs"]
@@ -70,9 +73,6 @@ mod 筆の種類def;
 mod 筆の範囲の輪def;
 #[path = "筆の設定def.rs"]
 mod 筆の設定def;
-#[cfg(test)]
-#[path = "筆test準備.rs"]
-mod 筆test準備;
 #[path = "編集モードdef.rs"]
 mod 編集モードdef;
 #[path = "見下ろし図の編集.rs"]
@@ -89,9 +89,9 @@ mod 重ね描きの集め先def;
 mod 頂点を焼き直すチャンクdef;
 
 pub use シーンビューの投影def::{シーンビューの中の画素の位置, シーンビューの投影};
+pub use チャンク編集のパネルdef::{チャンク編集のパネル, 選んでいるもの};
 pub use チャンク編集のパネルが求める操作def::チャンク編集のパネルが求める操作;
 pub use チャンク編集のパネルの変更def::チャンク編集のパネルの変更;
-pub use チャンク編集のパネルdef::{チャンク編集のパネル, 選んでいるもの};
 pub use ドラッグ中の仮の状態def::ドラッグ中の仮の状態;
 pub use 世界のパネルdef::世界のパネル;
 pub use 使っている筆def::使っている筆;

@@ -23,9 +23,9 @@ use ash::vk;
 
 pub(crate) use session::GPU命令を積む一時コマンドバッファ;
 
-use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
+use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
 
 pub(crate) struct ウィンドウなし実行GPU環境 {
     #[allow(dead_code)]

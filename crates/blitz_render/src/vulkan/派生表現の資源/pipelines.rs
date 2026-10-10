@@ -6,10 +6,10 @@
 
 use super::descriptors::派生表現のディスクリプタ三点;
 use super::inputs::粗さの即時定数のバイト数;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::大気のベイク済み画像の資源::pipeline::{即時定数の枠, 生成パイプライン};
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 /// 3本のシェーダーの借用。所有はしないため、一式より長く生きる呼び出し元が持つ。
 pub(in crate::vulkan) struct 派生表現のシェーダー<'a> {

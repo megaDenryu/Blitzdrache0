@@ -8,8 +8,8 @@
 use super::super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::描画束ID;
 use crate::renderer::描画対象に付けたスキンと布def::スキンと布の資源;
-use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::進行中フレーム数;
 
 pub(in crate::renderer) struct 破棄待ち束 {
     束: チャンク描画資源,

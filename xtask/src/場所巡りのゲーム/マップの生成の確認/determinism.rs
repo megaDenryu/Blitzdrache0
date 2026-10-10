@@ -19,8 +19,8 @@ mod 空にしてから焼く;
 use blitz_asset_compiler::{マップ生成の乱数の種, 世界の広がり};
 
 use super::super::error::場所巡りの通しの検収Error;
-use super::検収用のルートdef::{検収用のルート, 生成検収の親ディレクトリ};
 use super::コンパイルの報告def::コンパイルの報告;
+use super::検収用のルートdef::{検収用のルート, 生成検収の親ディレクトリ};
 use 空にしてから焼く::{try_掃除してからソースを書き出す, try_掃除してから実行時形式を焼く};
 
 pub(super) fn check同じ種から同じバイト列が出ること(

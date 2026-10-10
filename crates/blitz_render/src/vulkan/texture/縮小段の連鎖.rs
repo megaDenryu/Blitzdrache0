@@ -10,8 +10,8 @@ mod 縮小段のバリア;
 
 use ash::vk;
 
-use crate::テクスチャ素材def::縮小段の寸法::calc縮小段の幅と高さ;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::テクスチャ素材def::縮小段の寸法::calc縮小段の幅と高さ;
 
 pub(super) fn 縮小段チェーンを積む(積み先: GPU命令の積み先<'_>, image: vk::Image, 幅: u32, 高さ: u32, mip数: u32) {
     for mip in 1..mip数 {

@@ -4,16 +4,16 @@
 //! カメラはこの層が操作意図まで作るが、ゲームはデバイス非依存の入力までを作って渡し、意味付けの写像はゲーム側が持つ
 //! （参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断3」）。
 
-#[cfg(test)]
-#[path = "input/カメラの距離tests.rs"]
-mod カメラの距離tests;
-#[cfg(test)]
-#[path = "input/カメラの操作意図tests.rs"]
-mod カメラの操作意図tests;
 #[path = "input/confirm.rs"]
 mod confirm;
 #[path = "input/ingest.rs"]
 mod ingest;
+#[cfg(test)]
+#[path = "input/カメラの操作意図tests.rs"]
+mod カメラの操作意図tests;
+#[cfg(test)]
+#[path = "input/カメラの距離tests.rs"]
+mod カメラの距離tests;
 #[path = "input/カメラ操作の適用の方式def.rs"]
 mod カメラ操作の適用の方式def;
 #[path = "input/ゲーム操作のキー.rs"]

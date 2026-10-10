@@ -13,9 +13,9 @@ mod 往復tests;
 
 use super::super::アセットの実行時形式の読み書きError;
 use super::複数材質の本体;
-use super::要素の読み取り::版ごとの要素の読み方;
 #[cfg(test)]
 use super::要素の書き込み::版ごとの要素の書き方;
+use super::要素の読み取り::版ごとの要素の読み方;
 use crate::asset::シーンデータdef::シーンデータ;
 
 pub(super) fn try_シーン内容を読む(内容: &[u8]) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {

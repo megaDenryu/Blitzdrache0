@@ -1,24 +1,24 @@
 //! 契約する文言の型と、領域ごとの台帳の束ね。担当するのは「どの領域の台帳が検査の対象か」だけである。
 //! 検査の手順は親モジュールが持ち、どの文言がどのファイルに在るべきかは各領域の台帳が持つ。
 
-#[path = "table/空中透視の最遠距離.rs"]
-mod 空中透視の最遠距離;
+#[path = "table/xpbdソルバーの計測.rs"]
+mod xpbdソルバーの計測;
+#[path = "table/シェーダーの再読み込み.rs"]
+mod シェーダーの再読み込み;
+#[path = "table/個体の集計.rs"]
+mod 個体の集計;
 #[path = "table/大気の読み戻し.rs"]
 mod 大気の読み戻し;
 #[path = "table/布のxpbd参照.rs"]
 mod 布のxpbd参照;
-#[path = "table/終了時報告.rs"]
-mod 終了時報告;
-#[path = "table/個体の集計.rs"]
-mod 個体の集計;
-#[path = "table/部品の並びの集計.rs"]
-mod 部品の並びの集計;
-#[path = "table/シェーダーの再読み込み.rs"]
-mod シェーダーの再読み込み;
 #[path = "table/影の距離区分の割り当て.rs"]
 mod 影の距離区分の割り当て;
-#[path = "table/xpbdソルバーの計測.rs"]
-mod xpbdソルバーの計測;
+#[path = "table/空中透視の最遠距離.rs"]
+mod 空中透視の最遠距離;
+#[path = "table/終了時報告.rs"]
+mod 終了時報告;
+#[path = "table/部品の並びの集計.rs"]
+mod 部品の並びの集計;
 
 /// 契約する文言1件。出す側と読む側が同じ文字列を持つことを、文言を台帳が1つ持つことで守る。
 pub(super) struct 文言の契約 {

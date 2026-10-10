@@ -6,8 +6,8 @@
 //! `unit_texel`が持つ。両端のテクセルが単位位置の0と1に対応するため、この直しを省くと半テクセルぶんずれる。
 
 use super::bilinear;
-use crate::atmosphere::mapping::多重散乱のベイク済み画像の写像::calc多重散乱のベイク済み画像の単位位置;
 use crate::atmosphere::mapping::テクセルの単位位置::単位位置からテクセル中心のuv;
+use crate::atmosphere::mapping::多重散乱のベイク済み画像の写像::calc多重散乱のベイク済み画像の単位位置;
 use crate::atmosphere::{try_多重散乱のベイク済み画像を焼く, 多重散乱RGB, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
 pub struct 多重散乱表 {

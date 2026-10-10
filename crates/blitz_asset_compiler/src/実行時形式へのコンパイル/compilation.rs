@@ -20,10 +20,10 @@ mod publication;
 #[path = "compilation/wiring.rs"]
 mod wiring;
 
-use super::焼き上がりの報告;
-use super::置いた個体の勘定def::置いた個体の勘定;
 use super::world::対象世界;
 use super::実行時アセットのコンパイルError;
+use super::焼き上がりの報告;
+use super::置いた個体の勘定def::置いた個体の勘定;
 
 pub struct 実行時アセットのコンパイル {
     pub(super) ソースルート: ソースルート,

@@ -8,12 +8,12 @@
 use blitz_assembly::{展開器, 組み立て手順の展開Error, 部品ID, 部品ごとの配置List, 骨格方式の部品の役割};
 use blitz_engine::個体配置;
 
+use super::super::error::建物外形カタログの構築Error;
 use super::super::建物の組み立ての由来def::建物の組み立ての由来;
 use super::super::建物定義の材料def::建物定義の材料;
-use super::super::error::建物外形カタログの構築Error;
-use crate::建物の格子のソース::建物の格子の台帳;
 use crate::loader::部品カタログの読み込み係;
 use crate::実行時形式へのコンパイル::world::組み立て規則の選択肢::try_骨格方式の役割ごとの部品の識別子を組む;
+use crate::建物の格子のソース::建物の格子の台帳;
 
 pub(super) fn try_建物の組み立てを恒等の姿勢で展開する(
     ファイル一覧: &[blitz_file::絶対ファイルパス],

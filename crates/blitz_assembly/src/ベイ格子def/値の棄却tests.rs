@@ -10,8 +10,8 @@ use crate::part::部品ID;
 
 use super::error::ベイ格子の生成Error;
 use super::ornament::煙突の段数;
-use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 use super::骨格方式の役割ごとの部品の識別子の組み手def::骨格方式の役割ごとの部品の識別子の組み手;
+use super::骨格方式の部品の役割def::骨格方式の部品の役割;
 
 /// 壁の外面へ立てる以上、1段目は必ずある。零段の煙突は「立てるのに1段も無い」という半端な状態である。
 #[test]

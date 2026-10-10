@@ -7,11 +7,11 @@
 use ash::vk;
 
 use super::super::基本画像::基本画像ハンドル;
-use crate::立方体画像::立方体の全面;
 use crate::vulkan::frame::record::点光源の影パス;
 use crate::vulkan::frame::{共有セット束縛, 点光源の影の描画発行, 点光源の影の束縛};
 use crate::vulkan::graph;
 use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
+use crate::立方体画像::立方体の全面;
 
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) fn 点光源の影を積む<'a>(
     グラフ: &mut graph::グラフ<'a>,

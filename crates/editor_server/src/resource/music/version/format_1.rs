@@ -3,16 +3,16 @@
 
 use serde::Deserialize;
 
-use super::super::コード進行def::コード進行;
 use super::super::mixer::ミキサー設定;
-use super::super::楽曲の識別子::楽曲ID;
 use super::super::pattern::パターン;
-use super::super::パターンの識別子::パターンID;
-use super::super::コード進行参照def::コード進行参照;
 use super::super::section::曲の節;
 use super::super::track::トラック定義;
+use super::super::コード進行def::コード進行;
+use super::super::コード進行参照def::コード進行参照;
 use super::super::トラックの格子def::トラックの格子;
+use super::super::パターンの識別子::パターンID;
 use super::super::値の範囲::新しいパターンの既定の小節数;
+use super::super::楽曲の識別子::楽曲ID;
 use super::super::{楽曲, 楽曲の現在の形式版};
 
 /// 形式版1の形式版の数値。欄の形が形式版1に当てはまっても、この数値でないファイルは形式版1として扱わない。

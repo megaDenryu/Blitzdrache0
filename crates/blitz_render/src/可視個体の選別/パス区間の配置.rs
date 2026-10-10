@@ -9,9 +9,9 @@
 //! 許した時点で「段の内側の区分の順序」という概念そのものが無くなったため、パスごとの区間の連続性だけを見る形へ替えた。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「可視ID列の距離区分別の区間(4区分並べの後継)」
 
-use super::段別描画範囲def::段別描画範囲;
-use super::可視パスdef::可視パス;
 use super::可視ID列Error;
+use super::可視パスdef::可視パス;
+use super::段別描画範囲def::段別描画範囲;
 use crate::error::レンダラーError;
 
 #[cfg(test)]

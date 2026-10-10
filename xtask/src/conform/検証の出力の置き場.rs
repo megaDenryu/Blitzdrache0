@@ -13,8 +13,8 @@ use super::リポジトリの中のソースの読み手def::リポジトリの�
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査Error;
-use super::原文の字句解析;
 use super::violation::違反;
+use super::原文の字句解析;
 use crate::ファイルの走査;
 use crate::リポジトリのパス::{出力の木の名前, 出力の木の名前を書いたファイル};
 

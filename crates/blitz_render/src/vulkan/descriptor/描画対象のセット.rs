@@ -12,8 +12,8 @@ mod create;
 
 use ash::vk;
 
-use crate::vulkan::個体変換バッファ::個体レコード参照;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
+use crate::vulkan::個体変換バッファ::個体レコード参照;
 use crate::vulkan::可視id列バッファ::可視ID列参照;
 
 /// 描画対象1つぶんの、ジオメトリのセットが結ぶ資源。

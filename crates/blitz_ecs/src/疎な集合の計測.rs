@@ -3,12 +3,12 @@
 //! 占有量は所要時間でなくバイト数であるため、項目の列挙とは別の試験で出す。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断8」。
 
-#[path = "疎な集合の計測/疎な集合の計測の結果の行def.rs"]
-mod 疎な集合の計測の結果の行def;
-#[path = "疎な集合の計測/疎な集合の計測tests.rs"]
-mod 疎な集合の計測tests;
 #[path = "疎な集合の計測/workload.rs"]
 mod workload;
+#[path = "疎な集合の計測/疎な集合の計測tests.rs"]
+mod 疎な集合の計測tests;
+#[path = "疎な集合の計測/疎な集合の計測の結果の行def.rs"]
+mod 疎な集合の計測の結果の行def;
 
 use std::time::Duration;
 

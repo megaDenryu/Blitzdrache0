@@ -9,8 +9,8 @@ use winit::dpi::PhysicalSize;
 use winit::window::Window;
 
 use super::スモーク実行;
-use crate::smoke::行動の要求::求められたウィンドウ操作;
 use crate::smoke::スモークアクション;
+use crate::smoke::行動の要求::求められたウィンドウ操作;
 
 /// 小さい寸法へ変えるときの物理画素の幅と高さ。既定より小さくすることがスワップチェーンの再構築を起こす。
 const 小さい寸法の幅: u32 = 480;

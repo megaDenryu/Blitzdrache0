@@ -3,46 +3,46 @@
 //! 「リサイズ・最小化で落ちない」をウィンドウの自己操作とピクセル読み戻しで機械検証する。
 //! 参照: `_doc/開発スレッド/開発スレッド_2026-07-20_M0実装.md`「判断9」「判断22」。
 
-#[path = "smoke/行動の要求.rs"]
-mod 行動の要求;
 #[path = "smoke/execution.rs"]
 mod execution;
-#[path = "smoke/材質の再読み込み.rs"]
-mod 材質の再読み込み;
-#[path = "smoke/画素の判定.rs"]
-mod 画素の判定;
 #[path = "smoke/plan.rs"]
 mod plan;
 #[path = "smoke/uiだけの描画との交互の検証の経過def.rs"]
 mod uiだけの描画との交互の検証の経過def;
 #[path = "smoke/uiだけの描画との交互の計画.rs"]
 pub(crate) mod uiだけの描画との交互の計画;
-#[path = "smoke/検証計画.rs"]
-mod 検証計画;
-#[path = "smoke/世界ごとの計画.rs"]
-mod 世界ごとの計画;
 #[path = "smoke/シーンの矩形の判定def.rs"]
 mod シーンの矩形の判定def;
 #[path = "smoke/シーンの矩形の検証の経過def.rs"]
 mod シーンの矩形の検証の経過def;
 #[path = "smoke/シーンの矩形の計画.rs"]
 mod シーンの矩形の計画;
+#[path = "smoke/世界ごとの計画.rs"]
+mod 世界ごとの計画;
 #[path = "smoke/布の付け外しの期待def.rs"]
 mod 布の付け外しの期待def;
 #[path = "smoke/書き換えの適用の待ち合わせdef.rs"]
 mod 書き換えの適用の待ち合わせdef;
+#[path = "smoke/材質の再読み込み.rs"]
+mod 材質の再読み込み;
+#[path = "smoke/検証計画.rs"]
+mod 検証計画;
+#[path = "smoke/画素の判定.rs"]
+mod 画素の判定;
+#[path = "smoke/行動の要求.rs"]
+mod 行動の要求;
 #[path = "smoke/載せ直す束へのスキンと布def.rs"]
 mod 載せ直す束へのスキンと布def;
 
-pub(crate) use 行動の要求::求められた描画束の操作;
 pub(crate) use execution::スモーク実行;
-pub(crate) use 画素の判定::{checkピクセル, uiだけの描画の画素の判定, アニメーション差分を判定する, シーンの矩形の画素の判定};
 pub(crate) use uiだけの描画との交互の検証の経過def::UIだけの描画との交互の検証の経過;
 pub(crate) use uiだけの描画との交互の計画::{UIだけの描画との交互の動作, UIだけの描画の読み戻し};
 pub(crate) use シーンの矩形の判定def::シーンの矩形の判定;
 pub(crate) use シーンの矩形の検証の経過def::シーンの矩形の検証の経過;
 pub(crate) use 布の付け外しの期待def::布の付け外しの期待;
 pub(crate) use 書き換えの適用の待ち合わせdef::{書き換えの適用の待ちError, 書き換えの適用の待ち合わせ};
+pub(crate) use 画素の判定::{checkピクセル, uiだけの描画の画素の判定, アニメーション差分を判定する, シーンの矩形の画素の判定};
+pub(crate) use 行動の要求::求められた描画束の操作;
 pub(crate) use 載せ直す束へのスキンと布def::載せ直す束へのスキンと布;
 
 /// 描画機会の番号に応じて、このフレームで行う自己操作・検証を表す。

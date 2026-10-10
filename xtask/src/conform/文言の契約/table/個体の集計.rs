@@ -24,7 +24,10 @@ pub(super) const 文言一覧: [文言の契約; 4] = [
     },
     文言の契約 {
         文言: "置いた個体の合計=",
-        現れるファイル一覧: &["crates/blitz_asset_compiler/src/実行時形式へのコンパイル/置いた個体の勘定def.rs", "xtask/src/場所巡りのゲーム/マップの生成の確認/コンパイルの報告def.rs"],
+        現れるファイル一覧: &[
+            "crates/blitz_asset_compiler/src/実行時形式へのコンパイル/置いた個体の勘定def.rs",
+            "xtask/src/場所巡りのゲーム/マップの生成の確認/コンパイルの報告def.rs",
+        ],
     },
     文言の契約 {
         文言: "据え置いたチャンク数=",

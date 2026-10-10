@@ -12,8 +12,8 @@ use super::super::graphiteのコード::{Graphiteの生成物の一覧, 対象�
 use super::super::report::検査の報告;
 use super::super::原文の字句解析::コードだけの行一覧;
 use super::super::走査した原文の一覧::走査した原文List;
-use super::モジュール構造の表明::モジュール構造の一致検査;
 use super::クレート構文検査def::クレート構文検査;
+use super::モジュール構造の表明::モジュール構造の一致検査;
 use crate::ファイルの走査;
 
 /// Graphiteの生成物から外す警告の名前。報告の行がこの名前で外した検査を名乗る。

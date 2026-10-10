@@ -3,10 +3,10 @@
 use std::collections::HashMap;
 
 use super::空のパス;
-use crate::vulkan::graph::バリアの導出::{calc差分, バリアを導出する, 地点別バリア};
 use crate::vulkan::graph::handle::画像ハンドル;
-use crate::vulkan::graph::初期状態::取得直後の色画像状態;
 use crate::vulkan::graph::usage::画像用途;
+use crate::vulkan::graph::バリアの導出::{calc差分, バリアを導出する, 地点別バリア};
+use crate::vulkan::graph::初期状態::取得直後の色画像状態;
 
 #[test]
 fn 読みから読みでレイアウトが同じなら省略される() {

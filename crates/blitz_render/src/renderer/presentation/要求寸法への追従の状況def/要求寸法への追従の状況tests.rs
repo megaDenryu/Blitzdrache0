@@ -3,10 +3,10 @@
 #![allow(clippy::unwrap_used)]
 
 use super::{全面の射影の寸法の食い違いを受けた結果, 要求寸法への追従の状況};
-use crate::描画結果def::見送り理由;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::presentation::state::提示状態;
 use crate::renderer::presentation::作り直しても揃わない描画の連続def::作り直しても揃わない描画の連続;
+use crate::描画結果def::見送り理由;
 
 fn 通知(幅: u32, 高さ: u32) -> ウィンドウ寸法 {
     ウィンドウ寸法::new(幅, 高さ)

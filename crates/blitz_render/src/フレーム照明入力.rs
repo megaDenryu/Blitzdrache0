@@ -5,14 +5,14 @@
 //! 公開入口を分解形へ写す変換はこのモジュールの`ライティング入力から写す`1箇所だけが行う。
 //! 固定6フィールドの公開型を照明の一般契約の正本にしないため、GPU側の梱包は公開型を受け取らない。
 
+#[path = "フレーム照明入力/validity.rs"]
+mod validity;
 #[path = "フレーム照明入力/直接光入力def.rs"]
 mod 直接光入力def;
 #[path = "フレーム照明入力/直接影入力def.rs"]
 mod 直接影入力def;
 #[path = "フレーム照明入力/間接照明入力def.rs"]
 mod 間接照明入力def;
-#[path = "フレーム照明入力/validity.rs"]
-mod validity;
 
 #[cfg(test)]
 #[path = "フレーム照明入力/分解形への写しtests.rs"]
@@ -20,10 +20,10 @@ mod 分解形への写しtests;
 
 use crate::ライティング入力def::ライティング入力;
 
+pub(crate) use validity::照明の有効性;
 pub(crate) use 直接光入力def::直接光入力;
 pub(crate) use 直接影入力def::{直接光の可視性, 直接影入力};
 pub(crate) use 間接照明入力def::間接照明入力;
-pub(crate) use validity::照明の有効性;
 
 pub(crate) struct フレーム照明入力 {
     直接光: 直接光入力,

@@ -6,11 +6,11 @@
 #[path = "parse/チャンクの行.rs"]
 mod チャンクの行;
 
-use super::super::内容ハッシュdef::内容ハッシュ;
 use super::super::error::生成台帳の読み書きError;
-use super::super::生成器の版def::生成器の版;
 use super::super::heading::生成台帳の見出し;
 use super::super::マップ生成の乱数の種def::{マップ生成の乱数の種, 種の由来};
+use super::super::内容ハッシュdef::内容ハッシュ;
+use super::super::生成器の版def::生成器の版;
 use super::{台帳のテキストが表す中身, 対応版, 形式名, 焼き方の指定の欄, 生成器の実行ファイルの欄, 生成器の版の欄, 種の欄, 種を持たないときの文字列};
 
 pub(super) fn try_台帳のテキストを解析する(テキスト: &str) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {

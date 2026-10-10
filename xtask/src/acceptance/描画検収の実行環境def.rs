@@ -18,17 +18,17 @@ use blitz_file::絶対ディレクトリパス;
 
 pub use 検収の1回の実行def::検収の1回の実行;
 
-use super::アプリの起こし方def::アプリの起こし方;
-use super::書き出しの形式def::書き出しの形式;
 use super::error::検収Error;
-use super::終了時報告def::終了時報告;
+use super::アプリの起こし方def::アプリの起こし方;
 use super::アプリの起動指定def::アプリの起動指定;
-use super::読み戻しの置き場def::読み戻しの置き場;
-use super::圧縮前のhdr画像def::圧縮前のHDR画像;
-use super::読み戻し画像def::読み戻し画像;
-use super::検収の実行名def::検収の実行名;
-use super::実行時アセットルートdef::実行時アセットルート;
 use super::世界を読ませて報告を採る実行環境def::世界を読ませて報告を採る実行環境;
+use super::圧縮前のhdr画像def::圧縮前のHDR画像;
+use super::実行時アセットルートdef::実行時アセットルート;
+use super::書き出しの形式def::書き出しの形式;
+use super::検収の実行名def::検収の実行名;
+use super::終了時報告def::終了時報告;
+use super::読み戻しの置き場def::読み戻しの置き場;
+use super::読み戻し画像def::読み戻し画像;
 
 pub struct 描画検収の実行環境 {
     報告の採取: 世界を読ませて報告を採る実行環境,

@@ -7,10 +7,10 @@ use ash::vk;
 use super::シーンセットレイアウト;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{空のセット, ジオメトリと可視のセット, 照明問い合わせのセット, 材質のセット, ビューとパスのセット};
-use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
-use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
+use crate::vulkan::descriptor::{ジオメトリと可視のセット, ビューとパスのセット, 材質のセット, 照明問い合わせのセット, 空のセット};
 use crate::vulkan::texture::材質テクスチャ表のサンプラー::材質テクスチャ表のサンプラー;
+use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
+use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
 
 /// 生成する5つのレイアウトの数。4つの役割に、役割を読まない位置を埋める空のレイアウトを足したものである。
 const レイアウト数: usize = 5;

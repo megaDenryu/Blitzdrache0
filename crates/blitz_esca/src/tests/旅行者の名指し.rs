@@ -12,8 +12,8 @@ use blitz_design_verification::設計概念の識別用情報;
 
 use super::単精度のビットの並びdef::単精度のビットの並び;
 use super::現在地のビット表現def::現在地のビット表現;
-use crate::歩行方向def::歩行方向;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地};
+use crate::歩行方向def::歩行方向;
 
 // 名指しが使う名前の空間。旅行者の型が居るモジュールを表す。
 const 旅行者の名前の空間: &str = "blitz_esca::旅行者";

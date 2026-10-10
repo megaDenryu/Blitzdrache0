@@ -7,13 +7,13 @@
 use ash::vk;
 
 use super::descriptor::時間再構成のディスクリプタ;
-use super::履歴の状態def::履歴の状態;
 use super::images::時間再構成の画像組;
 use super::pipeline::時間再構成のパイプライン;
+use super::履歴の状態def::履歴の状態;
 use super::時間再構成の資源;
 use crate::error::レンダラーError;
-use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
 
 pub(super) fn try_組み上げる(
     確保係: &GPU資源の確保係<'_>, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画像組: 時間再構成の画像組

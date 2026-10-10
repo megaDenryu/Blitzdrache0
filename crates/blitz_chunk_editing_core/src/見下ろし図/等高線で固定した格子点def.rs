@@ -6,8 +6,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{try_to単精度の無次元量, メートル};
 
-use super::等高線から高さ場を生成できない理由def::等高線からの高さ場の生成Error;
 use super::等高線def::等高線;
+use super::等高線から高さ場を生成できない理由def::等高線からの高さ場の生成Error;
 use crate::ブラウザ版と同じ数の計算::ブラウザ版と同じ四捨五入;
 use crate::実数の床を求める計算::calc実数の整数の床;
 use crate::高さ場の格子の寸法;

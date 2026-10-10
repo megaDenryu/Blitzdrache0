@@ -6,8 +6,8 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::読取位置;
-use super::材質の要素::try_係数を読む;
 use super::texture::テクスチャを読む工程;
+use super::材質の要素::try_係数を読む;
 use crate::asset::マテリアルデータdef::地表の層の重ね合わせデータ;
 use crate::地表層テクスチャ集::地表層の数;
 

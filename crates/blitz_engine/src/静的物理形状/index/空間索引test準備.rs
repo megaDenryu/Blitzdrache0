@@ -7,12 +7,12 @@
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{クォータニオン, メートル, ローカル, 位置};
 
-use super::super::衝突対象の子形状def::衝突対象の子形状;
-use super::super::子形状識別子def::子形状識別子;
-use super::super::チャンクの静的物理形状def::チャンクの静的物理形状;
-use super::super::静的な衝突対象def::静的な衝突対象;
-use super::super::衝突対象の安定識別子def::衝突対象の安定識別子;
 use super::super::storage::チャンクごとの静的物理形状の保管;
+use super::super::チャンクの静的物理形状def::チャンクの静的物理形状;
+use super::super::子形状識別子def::子形状識別子;
+use super::super::衝突対象の子形状def::衝突対象の子形状;
+use super::super::衝突対象の安定識別子def::衝突対象の安定識別子;
+use super::super::静的な衝突対象def::静的な衝突対象;
 use crate::{チャンク一辺, チャンク座標};
 
 /// 試験の世界のチャンクの一辺。1辺64メートルは実際の地形と同じ桁であり、群のローカル座標が許容範囲に収まる。

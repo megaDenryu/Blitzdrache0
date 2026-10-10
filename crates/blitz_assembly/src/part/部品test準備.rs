@@ -10,9 +10,9 @@ use blitz_math::{メートル, 位置, 方向, 部品ローカル};
 
 use crate::joint::{接合点, 接合点名, 接合種別, 接合面の姿勢, 接合面の形と寸法};
 
-use super::部品カタログ組み立て器def::部品カタログ組み立て器;
 use super::definition::部品定義;
 use super::部品の識別子::部品ID;
+use super::部品カタログ組み立て器def::部品カタログ組み立て器;
 
 pub(super) fn 接合点を作る(名前: &str, 種別: 接合種別, 上向きか: bool) -> 接合点 {
     let 天地の符号 = if 上向きか { 1.0 } else { -1.0 };

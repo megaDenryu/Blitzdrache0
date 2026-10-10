@@ -27,8 +27,8 @@ use error::間引きの段差の計測Error;
 
 use crate::acceptance::{アプリの起こし方, 描画検収の実行環境};
 
-use crate::見本の世界の領域::try_固定領域一覧を作る;
 use crate::verify::検証の出力ルート;
+use crate::見本の世界の領域::try_固定領域一覧を作る;
 
 pub fn 遠方環境更新境界を実測する() -> ExitCode {
     match try_計測する(&検証の出力ルート::fromリポジトリのルート()) {

@@ -11,10 +11,10 @@ use super::error::アセットの配置Error;
 use super::アセットの書き出し先def::アセットの書き出し先;
 use crate::生成台帳def::生成台帳のファイル;
 
-#[path = "実行時形式の出力ルートdef/実行時カタログの読み取り.rs"]
-mod 実行時カタログの読み取り;
 #[path = "実行時形式の出力ルートdef/cleanup.rs"]
 mod cleanup;
+#[path = "実行時形式の出力ルートdef/実行時カタログの読み取り.rs"]
+mod 実行時カタログの読み取り;
 
 pub struct 実行時形式の出力ルート {
     パス: 実行時アセットのパス,

@@ -1,7 +1,7 @@
 //! 行ごとの字句位置(`module_path/enclosing_module.rs`)の試験。入れ子のモジュールの名前の繋ぎ方と、モジュールの直下・マクロの呼び出しの中・局所の位置の区分を固定する。
 
-use super::囲むモジュール::字句位置の区分;
 use super::モジュールパス;
+use super::囲むモジュール::字句位置の区分;
 
 fn 行一覧(行: &[&str]) -> Vec<String> {
     行.iter().map(|行| (*行).to_string()).collect()

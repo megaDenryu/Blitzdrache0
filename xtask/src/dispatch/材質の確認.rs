@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-use crate::材質の確認::{材質の再読み込みの描画, 複数の材質の描画, 小物の複数の材質の描画, 地表の層の描画};
+use crate::材質の確認::{地表の層の描画, 小物の複数の材質の描画, 材質の再読み込みの描画, 複数の材質の描画};
 
 pub(super) fn 材質検収コマンドを割り当てる(名前: &str) -> Option<ExitCode> {
     match 名前 {

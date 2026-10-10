@@ -6,8 +6,8 @@
 use blitz_render::段別描画範囲;
 
 use super::count::群のパス別可視数;
-use super::詳細段別の並べ替え::段別並べ替え;
 use super::可視パス集合def::可視パス集合;
+use super::詳細段別の並べ替え::段別並べ替え;
 
 #[derive(Default)]
 pub(super) struct 段別ID受け皿 {

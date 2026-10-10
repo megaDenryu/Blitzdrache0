@@ -3,11 +3,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::能力表;
 use super::シェーディングモデル種別def::シェーディングモデル種別;
-use super::表面描画状態def::{アルファ様式, 深度書込, 表面描画状態, 面の向き};
 use super::材質の3軸def::材質の3軸;
 use super::材質変種キーdef::材質変種キー;
+use super::能力表;
+use super::表面描画状態def::{アルファ様式, 深度書込, 表面描画状態, 面の向き};
 use crate::vulkan::材質資源表::{役割の数, 材質特徴集合};
 
 /// 地表の層の重ね合わせが立てる役割の有無。重み1つと層のタイル4つを必ず持ち、標準金属粗さPBRの3つは持たない。

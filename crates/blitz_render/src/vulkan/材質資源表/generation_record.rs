@@ -9,9 +9,9 @@
 
 use crate::material::地表層の数;
 
-use super::材質特徴集合def::材質特徴集合;
-use super::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
 use super::テクスチャスロット::テクスチャスロット;
+use super::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
+use super::材質特徴集合def::材質特徴集合;
 
 pub(crate) struct 世代内材質レコード {
     ベースカラー係数: [f32; 4],

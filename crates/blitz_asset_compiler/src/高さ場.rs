@@ -4,19 +4,19 @@
 
 #[path = "高さ場/assemble.rs"]
 mod assemble;
-#[path = "高さ場/軸ごとの分割.rs"]
-mod 軸ごとの分割;
-#[path = "高さ場/チャンクの矩形def.rs"]
-mod チャンクの矩形def;
 #[path = "高さ場/compile.rs"]
 mod compile;
 #[path = "高さ場/error.rs"]
 mod error;
+#[path = "高さ場/チャンクの矩形def.rs"]
+mod チャンクの矩形def;
+#[path = "高さ場/貼り合わせた格子の並びdef.rs"]
+mod 貼り合わせた格子の並びdef;
+#[path = "高さ場/軸ごとの分割.rs"]
+mod 軸ごとの分割;
 #[cfg(test)]
 #[path = "高さ場/高さ場tests.rs"]
 mod 高さ場tests;
-#[path = "高さ場/貼り合わせた格子の並びdef.rs"]
-mod 貼り合わせた格子の並びdef;
 
 pub use assemble::try_チャンクごとの高さ格子から高さ場を組み立てる;
 pub use compile::{try_高さ場アセットをコンパイルする, コンパイル済み高さ場};

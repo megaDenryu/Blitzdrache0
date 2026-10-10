@@ -19,15 +19,15 @@
 //! 生成時から持つ照明束縛レイアウトであり、呼び出し元は選択に関与しない。
 
 use crate::error::レンダラーError;
-use crate::間接照明::契約別のシーン描画シェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::pipeline::色パスの深度状態;
+use crate::間接照明::契約別のシーン描画シェーダー;
 
+use super::key::パイプラインキー;
+use super::supplier::パイプライン供給元;
 use super::デバイスパイプライン供給元::{デバイスパイプライン供給元, 材質描画族のシェーダー};
 use super::パイプライン記載表def::パイプライン記載表;
-use super::key::パイプラインキー;
 use super::必要なキー;
-use super::supplier::パイプライン供給元;
 use super::材質描画族パイプライン台帳;
 
 impl 材質描画族パイプライン台帳 {

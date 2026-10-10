@@ -6,21 +6,21 @@
 
 #[path = "テクスチャ素材def/error.rs"]
 mod error;
-#[path = "テクスチャ素材def/縮小段の寸法.rs"]
-pub(crate) mod 縮小段の寸法;
-#[path = "テクスチャ素材def/縮小段の並びの確認.rs"]
-mod 縮小段の並びの確認;
+#[path = "テクスチャ素材def/usage.rs"]
+mod usage;
 #[path = "テクスチャ素材def/テクスチャ格納形式def.rs"]
 mod テクスチャ格納形式def;
 #[cfg(test)]
 #[path = "テクスチャ素材def/テクスチャ素材tests.rs"]
 mod テクスチャ素材tests;
-#[path = "テクスチャ素材def/usage.rs"]
-mod usage;
+#[path = "テクスチャ素材def/縮小段の並びの確認.rs"]
+mod 縮小段の並びの確認;
+#[path = "テクスチャ素材def/縮小段の寸法.rs"]
+pub(crate) mod 縮小段の寸法;
 
 pub use error::テクスチャ素材の生成Error;
-pub use テクスチャ格納形式def::テクスチャ格納形式;
 pub use usage::テクスチャ用途;
+pub use テクスチャ格納形式def::テクスチャ格納形式;
 
 use 縮小段の並びの確認::check縮小段の並び;
 

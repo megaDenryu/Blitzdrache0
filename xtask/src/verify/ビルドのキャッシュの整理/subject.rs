@@ -9,8 +9,8 @@
 use std::path::{Path, PathBuf};
 
 use super::error::掃除Error;
-use super::占める容量def::占める容量;
 use super::role::掃除の対象の役割;
+use super::占める容量def::占める容量;
 
 pub(super) struct 掃除の対象 {
     役割: 掃除の対象の役割,

@@ -8,11 +8,11 @@ use std::time::Instant;
 
 use blitz_math::{メートル, 逆キログラム};
 use blitz_render::xpbdソルバーの計測::{XPBD並列方式, XPBD彩色の区間, XPBD計測素材};
+use blitz_sim::xpbd_gpu_layout;
+use blitz_sim::コンプライアンス;
 use blitz_sim::拘束グラフ::{
     try_不規則な拘束グラフを作る, try_規則格子の拘束グラフを作る, グラフ彩色, 不規則グラフの生成条件, 拘束グラフ, 点ごとの拘束の隣接表, 規則格子の生成条件
 };
-use blitz_sim::xpbd_gpu_layout;
-use blitz_sim::コンプライアンス;
 
 use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 use crate::error::起動Error;

@@ -4,8 +4,8 @@
 
 use blitz_math::秒;
 
-use super::進める刻み数def::進める刻み数;
 use super::時間進行の構成値def::時間進行の構成値;
+use super::進める刻み数def::進める刻み数;
 use super::{固定刻みの番号, 時間進行配線};
 use crate::cli::起動モード;
 

@@ -11,13 +11,13 @@ pub(crate) mod bytes;
 pub(crate) mod content;
 #[path = "個体変換バッファ/dynamic.rs"]
 mod dynamic;
-#[path = "個体変換バッファ/動的な確保.rs"]
-mod 動的な確保;
+#[path = "個体変換バッファ/reference.rs"]
+mod reference;
 #[cfg(test)]
 #[path = "個体変換バッファ/個体変換のレイアウトtests.rs"]
 mod 個体変換のレイアウトtests;
-#[path = "個体変換バッファ/reference.rs"]
-mod reference;
+#[path = "個体変換バッファ/動的な確保.rs"]
+mod 動的な確保;
 
 pub(crate) use dynamic::動く個体の変換バッファ;
 pub(crate) use reference::個体レコード参照;

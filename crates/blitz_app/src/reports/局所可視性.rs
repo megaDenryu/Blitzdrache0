@@ -18,8 +18,8 @@ mod 面の性質def;
 
 pub(crate) use shape::合成深度の形;
 
-use blitz_render::局所可視性補正::{局所可視度画像, 画像の寸法};
 use blitz_render::局所可視度読み戻し画像;
+use blitz_render::局所可視性補正::{局所可視度画像, 画像の寸法};
 
 use 面の性質def::面の性質;
 

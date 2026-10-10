@@ -10,9 +10,9 @@ use crate::verify::{テクスチャ圧縮の検収のパス, 検証の出力ル�
 
 use crate::acceptance::{判定の名前, 読み戻し画像};
 
-use super::焼き上げ済みのシーン::ヘルメットのシーン名;
 use super::error::ブロック圧縮の検収Error;
-use super::{焼き上げ済みのシーン, difference, draw, ヘルメットの切り抜き, summary, 世界の焼き付け};
+use super::焼き上げ済みのシーン::ヘルメットのシーン名;
+use super::{difference, draw, summary, ヘルメットの切り抜き, 世界の焼き付け, 焼き上げ済みのシーン};
 
 const 非圧縮の条件の呼び名: &str = "DamagedHelmet(全てRGBA8)";
 const 圧縮の条件の呼び名: &str = "DamagedHelmet(ベースカラーのブロック圧縮)";

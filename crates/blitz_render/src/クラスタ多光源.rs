@@ -15,92 +15,83 @@
 //!
 //! 参照: `_doc/設計/クラスタ多光源と点光源の影.md`
 
-#[path = "クラスタ多光源/割り当ての突き合わせ.rs"]
-mod 割り当ての突き合わせ;
-#[path = "クラスタ多光源/読み戻した割り当ての確認.rs"]
-mod 読み戻した割り当ての確認;
-#[path = "クラスタ多光源/クラスタ選別の割り当て統計def.rs"]
-mod クラスタ選別の割り当て統計def;
-#[path = "クラスタ多光源/割り当ての数え.rs"]
-mod 割り当ての数え;
 #[path = "クラスタ多光源/attenuation_window.rs"]
 mod attenuation_window;
+#[path = "クラスタ多光源/cell_frustum.rs"]
+mod cell_frustum;
+#[path = "クラスタ多光源/interval.rs"]
+mod interval;
+#[path = "クラスタ多光源/narrowing.rs"]
+mod narrowing;
+#[path = "クラスタ多光源/クラスタの奥行き範囲def.rs"]
+mod クラスタの奥行き範囲def;
+#[path = "クラスタ多光源/クラスタ写像def.rs"]
+mod クラスタ写像def;
+#[path = "クラスタ多光源/クラスタ多光源入力error.rs"]
+mod クラスタ多光源入力error;
+#[path = "クラスタ多光源/クラスタ格子のセル添字def.rs"]
+mod クラスタ格子のセル添字def;
+#[path = "クラスタ多光源/クラスタ格子の分割数def.rs"]
+mod クラスタ格子の分割数def;
+#[path = "クラスタ多光源/クラスタ選別の割り当て統計def.rs"]
+mod クラスタ選別の割り当て統計def;
+#[path = "クラスタ多光源/セルの光の区間def.rs"]
+mod セルの光の区間def;
+#[path = "クラスタ多光源/セルの光の容量.rs"]
+mod セルの光の容量;
 #[path = "クラスタ多光源/セルの境界の余白.rs"]
 mod セルの境界の余白;
 #[path = "クラスタ多光源/セルの対応.rs"]
 mod セルの対応;
 #[path = "クラスタ多光源/セルの面の四角形.rs"]
 mod セルの面の四角形;
-#[path = "クラスタ多光源/cell_frustum.rs"]
-mod cell_frustum;
-#[path = "クラスタ多光源/クラスタ格子のセル添字def.rs"]
-mod クラスタ格子のセル添字def;
-#[path = "クラスタ多光源/セルの光の容量.rs"]
-mod セルの光の容量;
-#[path = "クラスタ多光源/セルの光の区間def.rs"]
-mod セルの光の区間def;
-#[path = "クラスタ多光源/クラスタ写像def.rs"]
-mod クラスタ写像def;
-#[path = "クラスタ多光源/打ち切りの閾値def.rs"]
-mod 打ち切りの閾値def;
-#[path = "クラスタ多光源/クラスタの奥行き範囲def.rs"]
-mod クラスタの奥行き範囲def;
-#[path = "クラスタ多光源/奥行きの薄切り.rs"]
-mod 奥行きの薄切り;
-#[path = "クラスタ多光源/球との厳密な交差.rs"]
-mod 球との厳密な交差;
-#[path = "クラスタ多光源/クラスタ格子の分割数def.rs"]
-mod クラスタ格子の分割数def;
-#[path = "クラスタ多光源/視野の半角の正接def.rs"]
-mod 視野の半角の正接def;
-#[path = "クラスタ多光源/影響半径def.rs"]
-mod 影響半径def;
-#[path = "クラスタ多光源/クラスタ多光源入力error.rs"]
-mod クラスタ多光源入力error;
-#[path = "クラスタ多光源/interval.rs"]
-mod interval;
-#[path = "クラスタ多光源/局所光の影響範囲の球def.rs"]
-mod 局所光の影響範囲の球def;
-#[path = "クラスタ多光源/narrowing.rs"]
-mod narrowing;
-#[path = "クラスタ多光源/点光源の放射def.rs"]
-mod 点光源の放射def;
+#[path = "クラスタ多光源/割り当ての数え.rs"]
+mod 割り当ての数え;
+#[path = "クラスタ多光源/割り当ての突き合わせ.rs"]
+mod 割り当ての突き合わせ;
 #[path = "クラスタ多光源/四角形までの距離.rs"]
 mod 四角形までの距離;
+#[path = "クラスタ多光源/奥行きの薄切り.rs"]
+mod 奥行きの薄切り;
+#[path = "クラスタ多光源/局所光の影響範囲の球def.rs"]
+mod 局所光の影響範囲の球def;
+#[path = "クラスタ多光源/影響半径def.rs"]
+mod 影響半径def;
+#[path = "クラスタ多光源/打ち切りの閾値def.rs"]
+mod 打ち切りの閾値def;
 #[path = "クラスタ多光源/推奨の影響半径.rs"]
 mod 推奨の影響半径;
-#[path = "クラスタ多光源/画面のタイル.rs"]
-mod 画面のタイル;
+#[path = "クラスタ多光源/点光源の放射def.rs"]
+mod 点光源の放射def;
 #[path = "クラスタ多光源/球との交差.rs"]
 mod 球との交差;
+#[path = "クラスタ多光源/球との厳密な交差.rs"]
+mod 球との厳密な交差;
+#[path = "クラスタ多光源/画面のタイル.rs"]
+mod 画面のタイル;
+#[path = "クラスタ多光源/視野の半角の正接def.rs"]
+mod 視野の半角の正接def;
+#[path = "クラスタ多光源/読み戻した割り当ての確認.rs"]
+mod 読み戻した割り当ての確認;
 
-#[cfg(test)]
-#[path = "クラスタ多光源/減衰tests.rs"]
-mod 減衰tests;
 #[cfg(test)]
 #[path = "クラスタ多光源/cell_frustum_tests.rs"]
 mod cell_frustum_tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/セル添字tests.rs"]
-mod セル添字tests;
+#[path = "クラスタ多光源/frustum_sampling.rs"]
+mod frustum_sampling;
 #[cfg(test)]
 #[path = "クラスタ多光源/クラスタ写像tests.rs"]
 mod クラスタ写像tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/球との厳密な交差tests.rs"]
-mod 球との厳密な交差tests;
+#[path = "クラスタ多光源/クラスタ多光源test準備.rs"]
+mod クラスタ多光源test準備;
 #[cfg(test)]
-#[path = "クラスタ多光源/frustum_sampling.rs"]
-mod frustum_sampling;
+#[path = "クラスタ多光源/セル添字tests.rs"]
+mod セル添字tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/独立した構成.rs"]
-mod 独立した構成;
-#[cfg(test)]
-#[path = "クラスタ多光源/点光源の放射tests.rs"]
-mod 点光源の放射tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/推奨の影響半径tests.rs"]
-mod 推奨の影響半径tests;
+#[path = "クラスタ多光源/単精度の写し.rs"]
+mod 単精度の写し;
 #[cfg(test)]
 #[path = "クラスタ多光源/単精度の写しの一致tests.rs"]
 mod 単精度の写しの一致tests;
@@ -108,34 +99,43 @@ mod 単精度の写しの一致tests;
 #[path = "クラスタ多光源/単精度の写しの標本.rs"]
 mod 単精度の写しの標本;
 #[cfg(test)]
-#[path = "クラスタ多光源/単精度の写し.rs"]
-mod 単精度の写し;
+#[path = "クラスタ多光源/推奨の影響半径tests.rs"]
+mod 推奨の影響半径tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/球と錐台の境界tests.rs"]
-mod 球と錐台の境界tests;
+#[path = "クラスタ多光源/減衰tests.rs"]
+mod 減衰tests;
+#[cfg(test)]
+#[path = "クラスタ多光源/点光源の放射tests.rs"]
+mod 点光源の放射tests;
+#[cfg(test)]
+#[path = "クラスタ多光源/独立した構成.rs"]
+mod 独立した構成;
 #[cfg(test)]
 #[path = "クラスタ多光源/球との交差tests.rs"]
 mod 球との交差tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/クラスタ多光源test準備.rs"]
-mod クラスタ多光源test準備;
+#[path = "クラスタ多光源/球との厳密な交差tests.rs"]
+mod 球との厳密な交差tests;
+#[cfg(test)]
+#[path = "クラスタ多光源/球と錐台の境界tests.rs"]
+mod 球と錐台の境界tests;
 
-pub use 割り当ての突き合わせ::try_割り当てを突き合わせて統計を作る;
-pub use クラスタ選別の割り当て統計def::クラスタ選別の割り当て統計;
 pub use attenuation_window::減衰の窓;
-pub use セルの境界の余白::{セルの奥行きを広げる相対量, セルの横と縦を広げる画素数};
 pub use cell_frustum::クラスタ格子のセルの錐台;
-pub use クラスタ格子のセル添字def::クラスタ格子のセル添字;
-pub use セルの光の容量::{クラスタ光添字列の要素数, セル1つが指せる局所光の上限件数};
-pub use セルの光の区間def::セルの光の区間;
-pub use クラスタ写像def::クラスタ写像;
-pub use 打ち切りの閾値def::打ち切りの閾値;
-pub use クラスタの奥行き範囲def::クラスタの奥行き範囲;
-pub use クラスタ格子の分割数def::クラスタ格子の分割数;
-pub use 視野の半角の正接def::視野の半角の正接;
-pub use 影響半径def::影響半径;
-pub use クラスタ多光源入力error::クラスタ多光源入力Error;
 pub use interval::区間;
+pub use クラスタの奥行き範囲def::クラスタの奥行き範囲;
+pub use クラスタ写像def::クラスタ写像;
+pub use クラスタ多光源入力error::クラスタ多光源入力Error;
+pub use クラスタ格子のセル添字def::クラスタ格子のセル添字;
+pub use クラスタ格子の分割数def::クラスタ格子の分割数;
+pub use クラスタ選別の割り当て統計def::クラスタ選別の割り当て統計;
+pub use セルの光の区間def::セルの光の区間;
+pub use セルの光の容量::{クラスタ光添字列の要素数, セル1つが指せる局所光の上限件数};
+pub use セルの境界の余白::{セルの奥行きを広げる相対量, セルの横と縦を広げる画素数};
+pub use 割り当ての突き合わせ::try_割り当てを突き合わせて統計を作る;
 pub use 局所光の影響範囲の球def::局所光の影響範囲の球;
-pub use 点光源の放射def::点光源の放射;
+pub use 影響半径def::影響半径;
+pub use 打ち切りの閾値def::打ち切りの閾値;
 pub use 推奨の影響半径::try_calc強度と打ち切りの閾値から推奨の影響半径;
+pub use 点光源の放射def::点光源の放射;
+pub use 視野の半角の正接def::視野の半角の正接;

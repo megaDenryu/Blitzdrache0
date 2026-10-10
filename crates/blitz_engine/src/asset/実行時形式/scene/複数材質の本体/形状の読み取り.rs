@@ -5,12 +5,12 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use super::super::要素の読み取り;
 use super::super::描画形状のタグ::{インスタンス群の判別値, 地形LODメッシュ群の判別値, 通常メッシュの判別値};
-use crate::asset::描画形状def::描画形状;
+use super::super::要素の読み取り;
 use crate::asset::instance::{インスタンス群, インスタンス群の生成Error, 原型};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群;
+use crate::asset::描画形状def::描画形状;
 
 pub(super) fn try_形状を読む(入力: &mut 読取位置<'_>) -> Result<描画形状, アセットの実行時形式の読み書きError> {
     match 入力.try_u8()? {

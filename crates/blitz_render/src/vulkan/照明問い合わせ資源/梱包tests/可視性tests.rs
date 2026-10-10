@@ -8,8 +8,8 @@ use super::super::capacity::多段影資源の組数;
 use super::super::pack::try_照明問い合わせのバイト列を組み立てる;
 use super::{ヘッダを作る, 可視性を持つ方向光を作る, 誤りを取り出す};
 use crate::error::照明問い合わせの梱包Error;
-use crate::フレーム照明入力::直接光の可視性;
 use crate::vulkan::照明問い合わせ資源::局所光レコードList;
+use crate::フレーム照明入力::直接光の可視性;
 
 #[test]
 fn 多段影の資源添字0は受理する() {

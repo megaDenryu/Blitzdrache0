@@ -16,16 +16,16 @@ mod params;
 mod pipelines;
 #[path = "cloth/readback.rs"]
 mod readback;
-#[path = "cloth/読み戻しの受け皿.rs"]
-mod 読み戻しの受け皿;
 #[path = "cloth/write.rs"]
 mod write;
+#[path = "cloth/読み戻しの受け皿.rs"]
+mod 読み戻しの受け皿;
 
 use crate::error::レンダラーError;
-use crate::フレーム描画入力def::布フレーム入力;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::フレーム描画入力def::布フレーム入力;
 
 pub(crate) struct 布の資源 {
     バッファ: buffers::布バッファ,

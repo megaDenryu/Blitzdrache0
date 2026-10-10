@@ -7,9 +7,9 @@ mod layout;
 use ash::vk;
 
 use super::descriptor::自動露出のディスクリプタ;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 pub(crate) struct 自動露出のパイプライン {
     pub(crate) 集計: vk::Pipeline,

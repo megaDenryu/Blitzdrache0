@@ -5,8 +5,8 @@
 
 use super::workload::{位置を持つ個体を用意する, 小さな状態を1つ飛ばしで足す};
 use super::疎な集合の計測の項目;
-use crate::population::構造変更::構造変更の予約;
 use crate::population::ゲーム世界の個体群;
+use crate::population::構造変更::構造変更の予約;
 
 const 計測する個体数一覧: [u32; 2] = [10_000, 100_000];
 const 占有量を仮定する型の数: usize = 37;

@@ -9,16 +9,16 @@
 
 use blitz_math::{ビュー, メートル, 位置};
 
-use super::深度画像def::深度画像;
-use super::半球の標本::calc半球の標本の向き;
-use super::法線の再構成::{ビュー空間法線を再構成する, 法線の再構成結果};
-use super::遮蔽の設定def::遮蔽の設定;
 use super::projection::射影の復元;
 use super::rotation::{標本の回転, 画素位置から回転を選ぶ};
+use super::visibility::局所可視度;
+use super::ビュー空間の位置::{calc位置が落ちる画素, calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
 use super::ビュー空間の向きdef::ビュー空間の向き;
 use super::ビュー空間の変位def::ビュー空間の変位;
-use super::ビュー空間の位置::{calc位置が落ちる画素, calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
-use super::visibility::局所可視度;
+use super::半球の標本::calc半球の標本の向き;
+use super::法線の再構成::{ビュー空間法線を再構成する, 法線の再構成結果};
+use super::深度画像def::深度画像;
+use super::遮蔽の設定def::遮蔽の設定;
 
 /// 標本を撒く起点。標点の位置と法線と回転、そして標点の奥行きで決めた奥行きの差の下限を持つ。
 /// 4つを1組にするのは、どれも画素1つにつき1度だけ決まり、標本ごとには変わらないためである。

@@ -30,10 +30,10 @@ mod 保存した時点def;
 mod 保存できるファイルdef;
 #[path = "保存の内容def.rs"]
 mod 保存の内容def;
-#[path = "保存先と保存した時点def.rs"]
-mod 保存先と保存した時点def;
 #[path = "保存先def.rs"]
 mod 保存先def;
+#[path = "保存先と保存した時点def.rs"]
+mod 保存先と保存した時点def;
 #[path = "入出力の向きdef.rs"]
 mod 入出力の向きdef;
 #[path = "履歴の上限の件数def.rs"]

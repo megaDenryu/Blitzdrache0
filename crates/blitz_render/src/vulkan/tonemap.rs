@@ -10,9 +10,9 @@ mod rebind;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
+use crate::シェーダーの組::シェーダー一式;
 
 /// 明るさの圧縮が押し込む定数のバイト数。`shaders/tonemap.slang`の`ExposurePush`(単精度2つと32ビット1つ)と一致させる。
 pub(crate) const 露出プッシュ定数バイト数: u32 = 12;

@@ -7,11 +7,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::vulkan::材質資源表::generation::資源表世代;
-use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
-use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
-use crate::vulkan::材質資源表::ledger::資源表世代台帳;
 use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::材質資源表::generation::資源表世代;
+use crate::vulkan::材質資源表::ledger::資源表世代台帳;
+use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
+use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
 
 use super::供給元test準備::検査用供給元;
 use super::材質test準備::余裕のあるレイアウト容量;

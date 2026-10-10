@@ -15,81 +15,81 @@
 
 #[path = "世界実行def/camera_system.rs"]
 mod camera_system;
-#[cfg(test)]
-#[path = "世界実行def/カメラの配線のポートtest準備.rs"]
-mod カメラの配線のポートtest準備;
-#[cfg(test)]
-#[path = "世界実行def/カメラの配線tests.rs"]
-mod カメラの配線tests;
 #[path = "世界実行def/contract.rs"]
 pub(crate) mod contract;
 #[path = "世界実行def/create.rs"]
 mod create;
 #[path = "世界実行def/draw.rs"]
 mod draw;
-#[path = "世界実行def/個体の識別子.rs"]
-mod 個体の識別子;
-#[path = "世界実行def/ゲーム状態の台帳def.rs"]
-mod ゲーム状態の台帳def;
 #[path = "世界実行def/game.rs"]
 mod game;
-#[path = "世界実行def/地面の高さ.rs"]
-mod 地面の高さ;
-#[path = "世界実行def/高さ場.rs"]
-mod 高さ場;
 #[path = "世界実行def/instrument.rs"]
 mod instrument;
-#[cfg(test)]
-#[path = "世界実行def/遊ばない起動tests.rs"]
-mod 遊ばない起動tests;
-#[path = "世界実行def/問い合わせ件数の分布def.rs"]
-mod 問い合わせ件数の分布def;
 #[path = "世界実行def/shape_version_record.rs"]
 mod shape_version_record;
-#[path = "世界実行def/刻みの秒数.rs"]
-mod 刻みの秒数;
-#[path = "世界実行def/問い合わせ件数別の刻みの所要時間.rs"]
-mod 問い合わせ件数別の刻みの所要時間;
-#[path = "世界実行def/刻みの所要時間の分布def.rs"]
-mod 刻みの所要時間の分布def;
-#[cfg(test)]
-#[path = "世界実行def/刻みの所要時間の分布tests.rs"]
-mod 刻みの所要時間の分布tests;
 #[path = "世界実行def/summary.rs"]
 mod summary;
+#[path = "世界実行def/カメラの配線.rs"]
+mod カメラの配線;
 #[cfg(test)]
-#[path = "世界実行def/刻みの確定tests.rs"]
-mod 刻みの確定tests;
+#[path = "世界実行def/カメラの配線tests.rs"]
+mod カメラの配線tests;
 #[cfg(test)]
-#[path = "世界実行def/刻み入力tests.rs"]
-mod 刻み入力tests;
-#[path = "世界実行def/固定刻みの処理位置def.rs"]
-mod 固定刻みの処理位置def;
-#[cfg(test)]
-#[path = "世界実行def/固定刻みの処理位置tests.rs"]
-mod 固定刻みの処理位置tests;
+#[path = "世界実行def/カメラの配線のポートtest準備.rs"]
+mod カメラの配線のポートtest準備;
+#[path = "世界実行def/ゲーム状態の台帳def.rs"]
+mod ゲーム状態の台帳def;
 #[path = "世界実行def/世界の形のポート.rs"]
 mod 世界の形のポート;
 #[cfg(test)]
 #[path = "世界実行def/世界の形のポートtests.rs"]
 mod 世界の形のポートtests;
-#[path = "世界実行def/カメラの配線.rs"]
-mod カメラの配線;
+#[path = "世界実行def/個体の識別子.rs"]
+mod 個体の識別子;
+#[path = "世界実行def/刻みの所要時間の分布def.rs"]
+mod 刻みの所要時間の分布def;
+#[cfg(test)]
+#[path = "世界実行def/刻みの所要時間の分布tests.rs"]
+mod 刻みの所要時間の分布tests;
+#[cfg(test)]
+#[path = "世界実行def/刻みの確定tests.rs"]
+mod 刻みの確定tests;
+#[path = "世界実行def/刻みの秒数.rs"]
+mod 刻みの秒数;
+#[cfg(test)]
+#[path = "世界実行def/刻み入力tests.rs"]
+mod 刻み入力tests;
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 #[path = "世界実行def/刻み結果tests.rs"]
 mod 刻み結果tests;
+#[path = "世界実行def/問い合わせ件数の分布def.rs"]
+mod 問い合わせ件数の分布def;
+#[path = "世界実行def/問い合わせ件数別の刻みの所要時間.rs"]
+mod 問い合わせ件数別の刻みの所要時間;
 #[path = "世界実行def/固定刻みの入口.rs"]
 mod 固定刻みの入口;
+#[path = "世界実行def/固定刻みの処理位置def.rs"]
+mod 固定刻みの処理位置def;
+#[cfg(test)]
+#[path = "世界実行def/固定刻みの処理位置tests.rs"]
+mod 固定刻みの処理位置tests;
+#[path = "世界実行def/地面の高さ.rs"]
+mod 地面の高さ;
 #[path = "世界実行def/観測の記録.rs"]
 mod 観測の記録;
+#[cfg(test)]
+#[path = "世界実行def/遊ばない起動tests.rs"]
+mod 遊ばない起動tests;
+#[path = "世界実行def/高さ場.rs"]
+mod 高さ場;
 
 pub(crate) use 刻みの秒数::ゲーム更新の刻みの長さ;
 
 use blitz_engine::高さ場::高さ場の読み口;
 
-use ゲーム状態の台帳def::ゲーム状態の台帳;
 use カメラの配線::プレイヤーカメラの配線;
+use ゲーム状態の台帳def::ゲーム状態の台帳;
 use 観測の記録::移動の観測の記録;
 
 use crate::input::ゲーム操作の適用の方式;

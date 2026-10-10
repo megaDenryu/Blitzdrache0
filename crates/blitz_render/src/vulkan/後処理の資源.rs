@@ -17,16 +17,16 @@ pub(crate) use inputs::ポスト描画入力;
 
 use ash::vk;
 
-use crate::自動露出::自動露出の設定;
 use crate::error::レンダラーError;
 use crate::shader_bundle::シェーダー束;
-use crate::vulkan::自動露出の資源::自動露出の資源;
 use crate::vulkan::bloom::光のにじみの資源;
-use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::hdrターゲット::HDRターゲット;
 use crate::vulkan::tonemap::明るさの圧縮の資源;
-use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
+use crate::vulkan::自動露出の資源::自動露出の資源;
+use crate::自動露出::自動露出の設定;
 
 pub(crate) struct ポスト処理の資源 {
     hdrターゲット: HDRターゲット,

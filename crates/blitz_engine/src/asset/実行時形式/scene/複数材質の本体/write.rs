@@ -10,9 +10,9 @@ use super::super::描画形状のタグ::{インスタンス群の判別値, 地
 use super::super::要素の書き込み;
 use super::super::要素の書き込み::版ごとの要素の書き方;
 use super::材質スロットの確認;
-use crate::asset::描画形状def::描画形状;
-use crate::asset::描画対象データdef::描画対象データ;
 use crate::asset::シーンデータdef::シーンデータ;
+use crate::asset::描画対象データdef::描画対象データ;
+use crate::asset::描画形状def::描画形状;
 
 pub(in crate::asset::実行時形式::scene) fn try_マルチマテリアル本体を書く(シーン: &シーンデータ, 書き方: 版ごとの要素の書き方) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let ジョイント数 = シーン.スキン.as_ref().map(|値| 値.ジョイント一覧.len());

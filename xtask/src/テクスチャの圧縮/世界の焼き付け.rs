@@ -7,10 +7,10 @@
 use blitz_file::絶対ディレクトリパス;
 
 use super::error::ブロック圧縮の検収Error;
-use crate::アセット生成器::世界名;
+use crate::verify::{テクスチャ圧縮の世界の実行時形式のパス, 検証の出力ルート};
 use crate::アセットのコンパイル::テクスチャ格納の方式の呼び名の表::テクスチャ格納の方式の呼び名;
 use crate::アセットのコンパイル::テクスチャ格納の方式を名指しして実行時形式を生成する;
-use crate::verify::{テクスチャ圧縮の世界の実行時形式のパス, 検証の出力ルート};
+use crate::アセット生成器::世界名;
 use blitz_asset_compiler::テクスチャ格納の方式;
 
 pub(super) struct 焼いた出力ルート {

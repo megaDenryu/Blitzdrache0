@@ -9,10 +9,10 @@ mod バリアの導出tests;
 use std::collections::HashMap;
 
 use super::handle::画像ハンドル;
-use super::パスリソース使用::パスリソース使用;
 use super::state::画像状態;
-use super::usage::画像用途の写像::{書き込みを含むか, 状態へ写像する};
 use super::usage::画像用途;
+use super::usage::画像用途の写像::{書き込みを含むか, 状態へ写像する};
+use super::パスリソース使用::パスリソース使用;
 
 /// 1つの画像ハンドルに対する配置切り替え(前状態→今状態)。
 #[derive(Debug, Clone, Copy, PartialEq)]

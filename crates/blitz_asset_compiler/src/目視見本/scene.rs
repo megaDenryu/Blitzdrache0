@@ -10,11 +10,11 @@ use blitz_engine::{シーンデータ, チャンク座標, マテリアルデー
 
 use super::固定物の組み立て;
 use super::目視見本の指定;
-use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
 use crate::placement::配置の混合の通し番号;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::置いた個体の数def::置いた個体の数;
 use blitz_terrain_bake::try_段別メッシュを焼く;
 use blitz_terrain_bake::高さ格子;
 

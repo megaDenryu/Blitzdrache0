@@ -15,24 +15,24 @@
 
 #[path = "可視個体の選別/error.rs"]
 mod error;
-#[path = "可視個体の選別/パス区間の配置.rs"]
-mod パス区間の配置;
 #[path = "可視個体の選別/list.rs"]
 mod list;
-#[path = "可視個体の選別/パス別描画範囲def.rs"]
-mod パス別描画範囲def;
 #[path = "可視個体の選別/selection.rs"]
 mod selection;
-#[path = "可視個体の選別/段別描画範囲def.rs"]
-mod 段別描画範囲def;
+#[path = "可視個体の選別/パス別描画範囲def.rs"]
+mod パス別描画範囲def;
+#[path = "可視個体の選別/パス区間の配置.rs"]
+mod パス区間の配置;
 #[path = "可視個体の選別/可視パスdef.rs"]
 mod 可視パスdef;
+#[path = "可視個体の選別/段別描画範囲def.rs"]
+mod 段別描画範囲def;
 
 pub use error::可視ID列Error;
 pub use list::可視個体選択一覧;
-pub use パス別描画範囲def::パス別描画範囲;
 pub use selection::可視個体選択;
-pub use 段別描画範囲def::段別描画範囲;
+pub use パス別描画範囲def::パス別描画範囲;
 pub use 可視パスdef::{可視ID列を読むパス数, 可視パス};
+pub use 段別描画範囲def::段別描画範囲;
 
 pub(crate) use list::個体描画計画;

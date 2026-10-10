@@ -6,14 +6,14 @@
 
 use ash::vk;
 
-use crate::立方体画像::立方体の面;
-use crate::点光源の影::点光源の影の面の一辺;
-use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::frame::共有セットの束縛;
 use crate::vulkan::frame::{共有セット束縛, 点光源の影の描画発行, 点光源の影の束縛};
-use crate::vulkan::面ごとの絞り::面ごとの絞り;
-use crate::vulkan::点光源の影の描画計画::影を落とす灯;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::点光源の影の描画定数::点光源の影の描画定数;
+use crate::vulkan::点光源の影の描画計画::影を落とす灯;
+use crate::vulkan::面ごとの絞り::面ごとの絞り;
+use crate::点光源の影::点光源の影の面の一辺;
+use crate::立方体画像::立方体の面;
 
 pub(super) fn 記録する(積み先: GPU命令の積み先<'_>, 灯: 影を落とす灯, 面: 立方体の面, 束縛: 点光源の影の束縛, 発行一覧: &[点光源の影の描画発行], 共有: 共有セット束縛<'_>) {
     let 絞り = 面ごとの絞り::new(灯.カメラ相対位置, 灯.影響半径, 面);

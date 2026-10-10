@@ -7,9 +7,9 @@ use blitz_math::大域ワールド位置;
 use super::キツネの場所巡りの配線;
 use crate::app::固定刻みの番号;
 use crate::cli::遊ぶゲームの指定;
-use crate::画面へ重ねるui::ゲーム画面の表示内容;
 use crate::世界実行def::contract::ゲーム進行の要約;
 use crate::世界実行def::観測の記録::移動の観測の記録;
+use crate::画面へ重ねるui::ゲーム画面の表示内容;
 
 impl キツネの場所巡りの配線 {
     pub(in crate::世界実行def::game) fn プレイヤーの大域位置(&self) -> 大域ワールド位置 {

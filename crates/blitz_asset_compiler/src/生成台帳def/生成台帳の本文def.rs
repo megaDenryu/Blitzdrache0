@@ -15,9 +15,9 @@ use std::collections::BTreeMap;
 
 use blitz_engine::チャンク座標;
 
-use super::内容ハッシュdef::内容ハッシュ;
 use super::error::生成台帳の読み書きError;
 use super::heading::生成台帳の見出し;
+use super::内容ハッシュdef::内容ハッシュ;
 
 pub(super) const 形式名: &str = "blitz_generation_ledger";
 pub(super) const 対応版: &str = "1";

@@ -5,9 +5,9 @@
 
 use thiserror::Error;
 
+use super::side_face::升目の側面;
 use super::升目の座標def::升目の座標;
 use super::骨格方式の部品の役割def::骨格方式の部品の役割;
-use super::side_face::升目の側面;
 
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum ベイ格子の生成Error {

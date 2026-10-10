@@ -6,10 +6,10 @@ use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 
-use super::粗マスの塗りdef::粗マスの塗り;
-use super::等高線def::等高線;
 use super::数値の確認::check最小件数以上であること;
 use super::検証error::資源の確認Error;
+use super::等高線def::等高線;
+use super::粗マスの塗りdef::粗マスの塗り;
 
 /// 粗マスの一辺の既定値。2メートル刻みの格子なら16メートルの粗マスになる(参照: 設計正本「判断4」)。
 pub const 既定の粗マスの一辺の升目数: u32 = 8;

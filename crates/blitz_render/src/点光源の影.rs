@@ -10,42 +10,42 @@
 
 #[path = "点光源の影/capacity.rs"]
 mod capacity;
-#[path = "点光源の影/深度の偏り.rs"]
-mod 深度の偏り;
-#[path = "点光源の影/面の直交基底def.rs"]
-mod 面の直交基底def;
 #[path = "点光源の影/face_frustum.rs"]
 mod face_frustum;
-#[path = "点光源の影/点光源の影の入力の生成error.rs"]
-mod 点光源の影の入力の生成error;
 #[path = "点光源の影/主軸の距離.rs"]
 mod 主軸の距離;
-#[path = "点光源の影/投影の契約def.rs"]
-mod 投影の契約def;
 #[path = "点光源の影/影資源添字def.rs"]
 mod 影資源添字def;
+#[path = "点光源の影/投影の契約def.rs"]
+mod 投影の契約def;
+#[path = "点光源の影/深度の偏り.rs"]
+mod 深度の偏り;
+#[path = "点光源の影/点光源の影の入力の生成error.rs"]
+mod 点光源の影の入力の生成error;
+#[path = "点光源の影/面の直交基底def.rs"]
+mod 面の直交基底def;
 
-#[cfg(test)]
-#[path = "点光源の影/比較深度tests.rs"]
-mod 比較深度tests;
 #[cfg(test)]
 #[path = "点光源の影/face_frustum_tests.rs"]
 mod face_frustum_tests;
 #[cfg(test)]
-#[path = "点光源の影/投影の契約tests.rs"]
-mod 投影の契約tests;
-#[cfg(test)]
 #[path = "点光源の影/影資源添字tests.rs"]
 mod 影資源添字tests;
 #[cfg(test)]
+#[path = "点光源の影/投影の契約tests.rs"]
+mod 投影の契約tests;
+#[cfg(test)]
 #[path = "点光源の影/投影の契約test準備.rs"]
 mod 投影の契約test準備;
+#[cfg(test)]
+#[path = "点光源の影/比較深度tests.rs"]
+mod 比較深度tests;
 
 pub use capacity::{影を持てる灯の上限件数, 点光源の影の層の総数, 点光源の影の面の一辺};
-pub use 深度の偏り::点光源の影の深度の偏りのメートル;
-pub use 面の直交基底def::{calc面の直交基底, 面の直交基底};
 pub use face_frustum::面の錐台;
-pub use 点光源の影の入力の生成error::点光源の影の入力の生成Error;
 pub use 主軸の距離::calc光から表面へのベクトルの主軸の距離;
-pub use 投影の契約def::投影の契約;
 pub use 影資源添字def::{calc層番号から影資源添字と面, 影資源添字};
+pub use 投影の契約def::投影の契約;
+pub use 深度の偏り::点光源の影の深度の偏りのメートル;
+pub use 点光源の影の入力の生成error::点光源の影の入力の生成Error;
+pub use 面の直交基底def::{calc面の直交基底, 面の直交基底};

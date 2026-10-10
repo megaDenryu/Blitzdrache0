@@ -7,10 +7,10 @@ use std::time::Duration;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::{判定の名前, 検収の実行名, 終了時報告};
+use crate::ストリーミングの報告::ストリーミング要約報告;
 use crate::メモリの標本抽出::{メモリ最大, 実行しながら採取する, 採取条件};
 use crate::リリースビルド::計測の出力のパス;
 use crate::報告の解析::計数報告;
-use crate::ストリーミングの報告::ストリーミング要約報告;
 
 use super::condition::計測条件;
 use super::error::物量計測Error;

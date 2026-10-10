@@ -8,9 +8,9 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::照明問い合わせのセット::遠方環境の束縛::遠方環境を読むサンプラー;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのディスクリプタプール};
+use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
 use crate::vulkan::影の資源の組::影の資源の組;
-use crate::vulkan::sync::進行中フレーム数;
 
 pub(super) fn try_照明問い合わせ資源束を生成する(
     確保係: &GPU資源の確保係<'_>, レイアウト: &シーンセットレイアウト, 影の資源: &影の資源の組

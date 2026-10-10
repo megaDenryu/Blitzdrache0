@@ -9,8 +9,8 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::フレームスロット添字;
 
 pub(super) struct スキニングバッファ {
     レスト頂点: 専用メモリ付きバッファ,

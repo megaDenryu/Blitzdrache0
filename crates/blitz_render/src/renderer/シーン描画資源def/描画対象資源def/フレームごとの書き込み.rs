@@ -5,9 +5,9 @@
 //! (待機は`renderer/draw_execute/prepare.rs`が行う)。
 
 use crate::error::{フレーム入力不一致Error, レンダラーError};
+use crate::vulkan::sync::フレームスロット添字;
 use crate::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 use crate::可視個体の選別::個体描画計画;
-use crate::vulkan::sync::フレームスロット添字;
 
 use super::描画対象資源;
 

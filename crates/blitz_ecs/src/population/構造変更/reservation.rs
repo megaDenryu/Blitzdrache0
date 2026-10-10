@@ -14,9 +14,9 @@ use std::collections::HashSet;
 
 use super::command::構造変更の命令;
 use super::error::構造変更の予約Error;
-use crate::個体構成要素def::個体構成要素;
 use crate::population::ゲーム世界の個体群;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体構成要素def::個体構成要素;
 use crate::個体構成要素の置き場listdef::個体構成要素の置き場List;
 
 /// 同じ列に積んだ追加を、個体と型の組で覚えるための鍵。

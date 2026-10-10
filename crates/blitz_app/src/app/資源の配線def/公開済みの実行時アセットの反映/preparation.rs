@@ -6,10 +6,10 @@
 use blitz_render::描画束ID;
 
 use super::error::実行時アセットの反映Error;
-use super::起動時シーンの反映準備def::起動時シーンの反映準備;
 use super::validation::try_反映前の検査を通す;
-use crate::app::資源の配線def::ホットリロードの確認::ホットリロードの反映先;
+use super::起動時シーンの反映準備def::起動時シーンの反映準備;
 use crate::app::streaming::ストリーミングの有無;
+use crate::app::資源の配線def::ホットリロードの確認::ホットリロードの反映先;
 use crate::ホットリロード::公開済みの実行時アセット一式;
 use blitz_scene_conversion::地表の層ごとのタイル素材;
 

@@ -9,8 +9,8 @@
 
 use crate::joint::接合点名;
 
-use super::選択肢の添字::calc添字;
 use super::規則のerror::規則の生成Error;
+use super::選択肢の添字::calc添字;
 
 /// 幹の1節から枝を生やすかどうかの1つの候補。
 #[derive(Debug, Clone, PartialEq)]

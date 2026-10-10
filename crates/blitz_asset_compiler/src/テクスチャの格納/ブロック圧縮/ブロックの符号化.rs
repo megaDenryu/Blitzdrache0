@@ -3,9 +3,9 @@
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`
 
 use super::super::ブロックの画素色def::ブロックの画素色;
-use super::端点の探索::ブロックの色から最も離れた2色を選ぶ;
 use super::palette::BC1の四色表;
 use super::rgb565::RGB565の端点色;
+use super::端点の探索::ブロックの色から最も離れた2色を選ぶ;
 
 /// 1ブロックの画素数。BC1は4x4を1ブロックにする。
 pub const ブロック1つの画素数: usize = 16;

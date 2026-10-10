@@ -5,25 +5,25 @@
 //!
 //! 起動時にレンダラーの計測を有効にする局面は`renderer_measurement`、終了時の統計は`summary`、シーンの矩形の検証計画の判定は`シーンの矩形の判定`、UIだけの描画との交互の検証計画の判定は`uiだけの描画との交互の判定`、通常の検収の経路でスモークアクションに応じて描いて画素を判定する工程は`スモークアクションごとの画素の判定`、時間再構成の観測を採る工程は`temporal_reconstruction_check`が持つ。
 
-#[path = "検収の観測def/レンダラーの計測.rs"]
-mod レンダラーの計測;
-#[path = "検収の観測def/シーン読込計数def.rs"]
-mod シーン読込計数def;
-#[path = "検収の観測def/区間計測def.rs"]
-mod 区間計測def;
 #[path = "検収の観測def/summary.rs"]
 mod summary;
-#[path = "検収の観測def/時間再構成の観測.rs"]
-mod 時間再構成の観測;
 #[path = "検収の観測def/uiだけの描画との交互の判定.rs"]
 mod uiだけの描画との交互の判定;
 #[path = "検収の観測def/シーンの矩形の判定.rs"]
 mod シーンの矩形の判定;
+#[path = "検収の観測def/シーン読込計数def.rs"]
+mod シーン読込計数def;
 #[path = "検収の観測def/スモークアクションごとの画素の判定.rs"]
 mod スモークアクションごとの画素の判定;
+#[path = "検収の観測def/レンダラーの計測.rs"]
+mod レンダラーの計測;
+#[path = "検収の観測def/区間計測def.rs"]
+mod 区間計測def;
+#[path = "検収の観測def/時間再構成の観測.rs"]
+mod 時間再構成の観測;
 
-pub(in crate::app) use シーン読込計数def::シーン読込の契機;
 pub(crate) use summary::検収の観測の統計;
+pub(in crate::app) use シーン読込計数def::シーン読込の契機;
 
 use std::time::Duration;
 

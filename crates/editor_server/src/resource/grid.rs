@@ -7,12 +7,12 @@
 mod チャンクの高さ編集def;
 #[path = "grid/マザーハイトマップdef.rs"]
 mod マザーハイトマップdef;
-#[path = "grid/正方形バイト格子.rs"]
-mod 正方形バイト格子;
-#[path = "grid/正方形の格子の検査.rs"]
-mod 正方形の格子の検査;
 #[path = "grid/地表材質の重みdef.rs"]
 mod 地表材質の重みdef;
+#[path = "grid/正方形の格子の検査.rs"]
+mod 正方形の格子の検査;
+#[path = "grid/正方形バイト格子.rs"]
+mod 正方形バイト格子;
 
 pub use チャンクの高さ編集def::チャンクの高さ編集;
 pub use マザーハイトマップdef::マザーハイトマップ;

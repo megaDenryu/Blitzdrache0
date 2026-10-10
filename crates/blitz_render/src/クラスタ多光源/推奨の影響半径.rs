@@ -13,9 +13,9 @@ use blitz_math::メートル;
 
 use crate::ライティング入力def::光強度;
 
-use super::打ち切りの閾値def::打ち切りの閾値;
-use super::影響半径def::影響半径;
 use super::クラスタ多光源入力error::クラスタ多光源入力Error;
+use super::影響半径def::影響半径;
+use super::打ち切りの閾値def::打ち切りの閾値;
 use super::点光源の放射def::距離の二乗へ足す微小量;
 
 /// 強度が閾値に対して小さすぎて正の半径が立たないときは、影響半径の生成が拒む。

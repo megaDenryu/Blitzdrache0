@@ -8,8 +8,8 @@ use super::super::アニメーション再生def::アニメーション再生;
 use super::super::布の参照比較def::布の参照比較;
 use super::super::布の構築::布プリセット;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
-use crate::画面へ重ねるui::画面へ重ねるUI;
 use crate::実行時アセットの置き場def::実行時アセットの置き場;
+use crate::画面へ重ねるui::画面へ重ねるUI;
 use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_scene_conversion::{可視材料とプリミティブ描画項目の登録, 地表の層ごとのタイル素材, 束の描画入力};
 

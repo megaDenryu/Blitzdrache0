@@ -5,8 +5,8 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
 use super::format::テクスチャ格納形式;
-use super::縮小段の寸法def::縮小段の寸法;
 use super::格納済みテクスチャの生成errordef::格納済みテクスチャの生成Error;
+use super::縮小段の寸法def::縮小段の寸法;
 
 pub(super) fn check縮小段の並び(幅: u32, 高さ: u32, 格納形式: テクスチャ格納形式, 段ごとのバイト列: &[Vec<u8>]) -> Result<(), 格納済みテクスチャの生成Error> {
     let 縮小段数 = u32::try_from(段ごとのバイト列.len()).map_err(|_| 格納済みテクスチャの生成Error::縮小段数が32ビットで表せない)?;

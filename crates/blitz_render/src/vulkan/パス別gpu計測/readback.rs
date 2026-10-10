@@ -14,10 +14,10 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::合成区間の宣言def::{self, 合成区間の宣言};
-use super::フレーム別の標本def::フレーム別の記録;
 use super::pass_time_window::パス時間の窓;
 use super::パスのクエリの対応;
+use super::フレーム別の標本def::フレーム別の記録;
+use super::合成区間の宣言def::{self, 合成区間の宣言};
 
 pub(super) fn 読み取る(
     device: &ash::Device, pool: vk::QueryPool, マッピング: &[パスのクエリの対応], タイムスタンプ周期ns: f32, 合成区間一覧: &[合成区間の宣言], 窓表: &mut HashMap<&'static str, パス時間の窓>, フレーム別: &mut フレーム別の記録

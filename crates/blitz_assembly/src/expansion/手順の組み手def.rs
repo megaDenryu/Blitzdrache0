@@ -10,10 +10,10 @@
 use blitz_math::メートル;
 
 use super::super::part::部品ID;
-use super::生成の種def::{展開の用途, 生成の種};
 use super::instruction::{据えた部品の番号, 接合の指示};
-use super::指示の並びの組み手def::指示の並びの組み手;
 use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
+use super::指示の並びの組み手def::指示の並びの組み手;
+use super::生成の種def::{展開の用途, 生成の種};
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::家の規則def::積む階;

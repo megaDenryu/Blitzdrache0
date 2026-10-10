@@ -19,29 +19,25 @@
 //! `境界球`を読むのは点光源の影の面ごとの絞りだけである。
 //! `内容検査`は、この対象の個体数(個体変換列の件数と常に一致する)と、パスごとの重複を見るための既出記録を持つ。
 
-#[path = "描画対象資源def/描画対象の境界球def.rs"]
-mod 描画対象の境界球def;
 #[path = "描画対象資源def/create.rs"]
 mod create;
-#[path = "描画対象資源def/フレームごとの書き込み.rs"]
-mod フレームごとの書き込み;
-#[path = "描画対象資源def/段別ジオメトリdef.rs"]
-mod 段別ジオメトリdef;
 #[path = "描画対象資源def/instance_record_storage.rs"]
 mod instance_record_storage;
 #[path = "描画対象資源def/list.rs"]
 mod list;
 #[path = "描画対象資源def/seen_record.rs"]
 mod seen_record;
+#[path = "描画対象資源def/スロットの束縛.rs"]
+mod スロットの束縛;
+#[path = "描画対象資源def/スロット別材質id.rs"]
+mod スロット別材質id;
+#[path = "描画対象資源def/フレームごとの書き込み.rs"]
+mod フレームごとの書き込み;
 #[path = "描画対象資源def/共有の単一の列.rs"]
 mod 共有の単一の列;
 #[cfg(test)]
 #[path = "描画対象資源def/共有の単一の列tests.rs"]
 mod 共有の単一の列tests;
-#[path = "描画対象資源def/スロットの束縛.rs"]
-mod スロットの束縛;
-#[path = "描画対象資源def/スロット別材質id.rs"]
-mod スロット別材質id;
 #[path = "描画対象資源def/可視id列の内容検査.rs"]
 mod 可視id列の内容検査;
 #[cfg(test)]
@@ -49,8 +45,12 @@ mod 可視id列の内容検査;
 mod 可視id列の内容検査tests;
 #[path = "描画対象資源def/可視id列の出どころ.rs"]
 mod 可視id列の出どころ;
+#[path = "描画対象資源def/描画対象の境界球def.rs"]
+mod 描画対象の境界球def;
 #[path = "描画対象資源def/書き換える頂点の最新の内容def.rs"]
 mod 書き換える頂点の最新の内容def;
+#[path = "描画対象資源def/段別ジオメトリdef.rs"]
+mod 段別ジオメトリdef;
 #[path = "描画対象資源def/毎フレーム書き換える段別ジオメトリdef.rs"]
 mod 毎フレーム書き換える段別ジオメトリdef;
 
@@ -59,22 +59,22 @@ use blitz_math::大域ワールド位置;
 use crate::draw_bundle_id::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
-use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use 描画対象の境界球def::描画対象の境界球;
+use crate::vulkan::sync::フレームスロット添字;
 use instance_record_storage::個体レコードの置き場;
 use スロット別材質id::スロット別材質ID;
 use 可視id列の内容検査::可視ID列の内容検査;
 use 可視id列の出どころ::可視ID列の出どころ;
+use 描画対象の境界球def::描画対象の境界球;
 
-pub(super) use 段別ジオメトリdef::段の頂点とインデックス;
 pub(super) use list::try_描画対象資源一覧を生成する;
+pub(super) use 段別ジオメトリdef::段の頂点とインデックス;
 
 pub(super) struct 描画対象資源 {
     pub(super) 大域の基準原点: 大域ワールド位置,
     段別ジオメトリ: 段別ジオメトリdef::段別ジオメトリ, // 詳細段の昇順に並んだ非空のジオメトリ
-    スロット別材質id: スロット別材質ID,            // 材質スロットごとの大域材質ID
-    個体変換: 個体レコードの置き場,                // 個体変換の列の置き場
+    スロット別材質id: スロット別材質ID,                // 材質スロットごとの大域材質ID
+    個体変換: 個体レコードの置き場,                    // 個体変換の列の置き場
     可視id列: 可視ID列の出どころ,
     境界球: 描画対象の境界球,     // 全個体を覆う球。読み込み時に決まり、以後変わらない
     内容検査: 可視ID列の内容検査, // 書き込む列の中身がこの対象の個体と整合していることの検査

@@ -12,11 +12,11 @@ use std::path::PathBuf;
 use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::{チャンク座標, 描画対象データ};
 
-use crate::組み立てに使う部品::部品と原型の対応List;
 use crate::error::アセットのコンパイルError;
-use crate::置いた個体の数def::置いた個体の数;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::vegetation::群の描画対象;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::組み立てに使う部品::部品と原型の対応List;
+use crate::置いた個体の数def::置いた個体の数;
 
 /// 1つの散らす種が作った群の一覧。描画対象の数は部品の種類の数であり、散らした本数ではない。
 pub(crate) struct 部品ごとの群List {

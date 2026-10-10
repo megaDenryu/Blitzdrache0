@@ -4,10 +4,10 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::書き出しの形式def::書き出しの形式;
 use super::super::error::{検収Error, 読み戻しError};
-use super::super::読み戻しの置き場def::読み戻しの書き出し先;
+use super::super::書き出しの形式def::書き出しの形式;
 use super::super::読み戻しの寸法::try_幅と高さを読む;
+use super::super::読み戻しの置き場def::読み戻しの書き出し先;
 use super::圧縮前のHDR画像;
 
 /// 1成分あたりのバイト数。単精度の4バイトである。

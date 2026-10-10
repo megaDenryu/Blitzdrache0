@@ -4,30 +4,30 @@
 
 #[path = "mesh/attribute_resolve.rs"]
 mod attribute_resolve;
-#[path = "mesh/法線を埋める.rs"]
-mod 法線を埋める;
-#[cfg(test)]
-#[path = "mesh/法線を埋めるtests.rs"]
-mod 法線を埋めるtests;
 #[path = "mesh/primitive.rs"]
 mod primitive;
 #[path = "mesh/スキンの頂点.rs"]
 mod スキンの頂点;
+#[path = "mesh/ベクトルの演算.rs"]
+mod ベクトルの演算;
 #[path = "mesh/接線を埋める.rs"]
 mod 接線を埋める;
 #[cfg(test)]
 #[path = "mesh/接線を埋めるtests.rs"]
 mod 接線を埋めるtests;
-#[path = "mesh/ベクトルの演算.rs"]
-mod ベクトルの演算;
+#[path = "mesh/法線を埋める.rs"]
+mod 法線を埋める;
+#[cfg(test)]
+#[path = "mesh/法線を埋めるtests.rs"]
+mod 法線を埋めるtests;
 
 use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 
 use crate::error::アセットのコンパイルError;
 
 use super::document::開いた文書;
-use super::材質スロット::材質スロット語彙;
 use super::skin::関節解決;
+use super::材質スロット::材質スロット語彙;
 
 /// 全プリミティブの頂点・インデックスを、後続プリミティブのインデックスへ先行プリミティブの頂点数ぶんのずらし量を
 /// 加算しながら連結する。同じ走査でプリミティブごとのインデックス区間と材質スロットIDを記録し、材質の境界を残す。

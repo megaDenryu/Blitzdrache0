@@ -5,8 +5,8 @@
 use ash::vk;
 
 use super::光のにじみの資源;
-use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::descriptor::{宣言から割り当てたセット, 結ぶ現物};
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 
 impl 光のにじみの資源 {
     /// 前提: 呼び出し時点でGPUがこれらのディスクリプタセットを使用していないこと

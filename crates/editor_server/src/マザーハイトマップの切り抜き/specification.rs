@@ -6,8 +6,8 @@
 
 use blitz_asset_compiler::高さ格子諸元;
 
-use super::チャンク一辺の長さ;
 use super::error::高さの切り出しError;
+use super::チャンク一辺の長さ;
 use crate::resource::世界の区画割り;
 
 /// 中央差分の法線には隣の1点があれば足りるため、重なりの帯は1格子でよい。

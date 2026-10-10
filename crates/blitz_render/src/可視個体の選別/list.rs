@@ -2,10 +2,10 @@
 //! 区間が本体の内側に収まることとパス別の区間が列を隙間なく埋めることを生成の時点で確かめ、
 //! 以降の引き当てが範囲外も重なりも持ち得ないようにするためである。
 
-use super::パス区間の配置::checkパス区間が列を隙間なく埋めるか;
 use super::selection::可視個体選択;
-use super::段別描画範囲def::段別描画範囲;
+use super::パス区間の配置::checkパス区間が列を隙間なく埋めるか;
 use super::可視ID列Error;
+use super::段別描画範囲def::段別描画範囲;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
 

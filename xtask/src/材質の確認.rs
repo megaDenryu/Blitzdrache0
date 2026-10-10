@@ -5,11 +5,11 @@
 //! 一緒に走らせる範囲だからである。分類はコマンド一覧(`command_ui::command_catalog::material_check`)と
 //! 割り当て(`dispatch::material_check`)の分け方と同じである。
 
+#[path = "材質の確認/地表の層の描画.rs"]
+pub(crate) mod 地表の層の描画;
+#[path = "材質の確認/小物の複数の材質の描画.rs"]
+pub(crate) mod 小物の複数の材質の描画;
 #[path = "材質の確認/材質の再読み込みの描画.rs"]
 pub(crate) mod 材質の再読み込みの描画;
 #[path = "材質の確認/複数の材質の描画.rs"]
 pub(crate) mod 複数の材質の描画;
-#[path = "材質の確認/小物の複数の材質の描画.rs"]
-pub(crate) mod 小物の複数の材質の描画;
-#[path = "材質の確認/地表の層の描画.rs"]
-pub(crate) mod 地表の層の描画;

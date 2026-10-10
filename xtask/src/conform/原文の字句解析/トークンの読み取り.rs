@@ -9,11 +9,11 @@
 mod comment;
 #[path = "トークンの読み取り/escape.rs"]
 mod escape;
+#[path = "トークンの読み取り/string.rs"]
+mod string;
 #[cfg(test)]
 #[path = "トークンの読み取り/エスケープtests.rs"]
 mod エスケープtests;
-#[path = "トークンの読み取り/string.rs"]
-mod string;
 
 use super::字句の区分;
 

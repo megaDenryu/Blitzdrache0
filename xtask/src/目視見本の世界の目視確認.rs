@@ -19,8 +19,8 @@ use std::process::ExitCode;
 use error::目視見本の絵の撮影Error;
 
 use crate::acceptance::検収の実行名;
-use crate::一日の代表時刻::代表時刻一覧;
 use crate::verify::検証の出力ルート;
+use crate::一日の代表時刻::代表時刻一覧;
 
 pub fn 目視見本の世界を目視確認する() -> ExitCode {
     match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {

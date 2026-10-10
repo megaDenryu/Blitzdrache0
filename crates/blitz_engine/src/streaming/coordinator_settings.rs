@@ -1,7 +1,7 @@
 //! ストリーミング調停の起動時設定。先読み範囲と、保持してよいRAM・VRAMの上限を一組で渡す。
 
-use super::チャンク読込設定def::チャンク読込設定;
 use super::ストリーミングメモリ量def::ストリーミングメモリ量;
+use super::チャンク読込設定def::チャンク読込設定;
 
 #[derive(Debug, Clone, Copy)]
 pub struct ストリーミング調停設定 {

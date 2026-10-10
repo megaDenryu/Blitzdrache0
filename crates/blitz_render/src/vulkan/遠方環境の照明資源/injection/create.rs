@@ -3,11 +3,11 @@
 
 use super::注入元バッファdef::注入元バッファ;
 use super::{bytes, 解析入力の注入資源};
-use crate::遠方環境::遠方環境の解析入力;
 use crate::error::レンダラーError;
-use crate::間接照明::間接照明Error;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::派生表現の資源::派生表現の資源;
+use crate::遠方環境::遠方環境の解析入力;
+use crate::間接照明::間接照明Error;
 
 pub(super) fn try_解析入力の注入資源を生成する(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &遠方環境の解析入力) -> Result<解析入力の注入資源, レンダラーError> {
     let device = 確保係.論理デバイス();

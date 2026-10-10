@@ -17,8 +17,8 @@ use crate::verify::遠景の検収のパス;
 
 use super::画像の対::検収画像;
 use crate::acceptance::{判定Error, 判定の名前};
-use crate::遠景::error::採取の読み取りError;
 use crate::影の診断画像::診断画像;
+use crate::遠景::error::採取の読み取りError;
 
 pub(super) struct 影可視度の対 {
     対照: 診断画像,

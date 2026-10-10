@@ -14,8 +14,8 @@ mod display;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::acceptance::{判定Error, 検収Error};
-use crate::リリースビルド::計測用の構築Error;
 use crate::シェーダーの複写::シェーダーの一時コピーの生成Error;
+use crate::リリースビルド::計測用の構築Error;
 
 #[derive(Debug)]
 pub(super) enum 物量計測Error {

@@ -8,8 +8,8 @@
 #[path = "答えの読み取り/答えの読み取りtests.rs"]
 mod 答えの読み取りtests;
 
-use crate::コマンドui::コマンドカタログ::{引数定義, 省略したときの扱い, 選択肢};
 use crate::コマンドui::menu::引数の行;
+use crate::コマンドui::コマンドカタログ::{引数定義, 省略したときの扱い, 選択肢};
 
 pub(super) enum 引数の答え {
     語へ写した(Vec<String>),

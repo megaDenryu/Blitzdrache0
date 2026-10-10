@@ -7,9 +7,9 @@
 use crate::material::地表層の数;
 use crate::vulkan::材質変種::シェーディングモデル種別;
 
+use super::テクスチャ指定::テクスチャ指定;
 use super::大域材質id::大域材質ID;
 use super::材質テクスチャ役割def::{役割の数, 材質テクスチャ役割};
-use super::テクスチャ指定::テクスチャ指定;
 
 pub(crate) struct 梱包対象材質<'素材> {
     材質id: 大域材質ID,

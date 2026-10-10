@@ -2,18 +2,18 @@
 //! 読み取りの規則は隣の工程が持ち、どの宣言とどの宣言が同じ番号でなければならないかは各セットの台帳が持つ。
 //! セットで分けるのは、束縛を1本足すときに触るのがそのセットの台帳1つになるようにするためである。
 
+#[path = "table/xpbd計測のセット.rs"]
+mod xpbd計測のセット;
+#[path = "table/ビューとパスのセット.rs"]
+mod ビューとパスのセット;
 #[path = "table/布のセット.rs"]
 mod 布のセット;
 #[path = "table/幾何のセット.rs"]
 mod 幾何のセット;
-#[path = "table/照明のセット.rs"]
-mod 照明のセット;
 #[path = "table/材質のセット.rs"]
 mod 材質のセット;
-#[path = "table/ビューとパスのセット.rs"]
-mod ビューとパスのセット;
-#[path = "table/xpbd計測のセット.rs"]
-mod xpbd計測のセット;
+#[path = "table/照明のセット.rs"]
+mod 照明のセット;
 #[path = "table/重ね描きのセット.rs"]
 mod 重ね描きのセット;
 

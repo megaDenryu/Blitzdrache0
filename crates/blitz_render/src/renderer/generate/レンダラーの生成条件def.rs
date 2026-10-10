@@ -11,13 +11,13 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断16」
 
 use super::空中遠近合成の有無;
-use crate::自動露出::自動露出の設定;
 use crate::cascade::影の一辺解像度;
 use crate::error::生成要求不一致Error;
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成, 深度プリパス方式};
-use crate::間接照明::照明問い合わせ契約;
 use crate::局所可視性補正::{局所可視性の描画設定, 拡散間接方式};
 use crate::時間再構成::{時間再構成の描画設定, 時間再構成方式};
+use crate::自動露出::自動露出の設定;
+use crate::間接照明::照明問い合わせ契約;
 
 /// レンダラーの生成に渡す、見え方から決まる7つの値。
 #[derive(Debug, Clone, Copy, PartialEq)]

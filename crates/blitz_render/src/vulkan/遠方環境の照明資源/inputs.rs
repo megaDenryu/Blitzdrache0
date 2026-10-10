@@ -11,11 +11,11 @@
 use ash::vk;
 
 use super::{焼かせる注入, 解析入力の注入};
-use crate::遠方環境::input::遠方環境の生成指示;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の生成入力;
 use crate::vulkan::派生表現の資源::派生表現の生成入力;
 use crate::vulkan::遠方環境の資源::{遠方環境の即時定数, 遠方環境の生成入力};
-use crate::vulkan::sync::フレームスロット添字;
+use crate::遠方環境::input::遠方環境の生成指示;
 
 /// 描画入力を組むのに要る、遠方環境の照明資源の外から来る材料。引数の列が伸び続けるのを避けて1つに束ねる。
 ///

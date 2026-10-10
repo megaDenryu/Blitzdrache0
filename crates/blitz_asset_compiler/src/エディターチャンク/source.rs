@@ -1,22 +1,10 @@
 //! 版付きエディターチャンクJSONの最新の形と、版の判別から最新への変換の入口。旧版・欠損・不正値を推測で補わない。
 //! 版の判別は`version_dispatch`が、版ごとの型と最新への変換は`version1`から`version4`が、格子の解決は`grid_resolution`が、素材のパスの解決は`manifest_file`が、建物配置の形と検証は`placement`が、配置識別子の正準化は`placement_identifier`が、散布の群と個体の形と検証は`scatter`が、地表材質の重みの由来は`weight_source`が持つ。
 
-#[path = "source/格子のソースを解く.rs"]
-mod 格子のソースを解く;
-#[path = "source/エディターチャンクソースのファイルdef.rs"]
-mod エディターチャンクソースのファイルdef;
 #[path = "source/placement.rs"]
 mod placement;
-#[path = "source/配置識別子def.rs"]
-mod 配置識別子def;
-#[cfg(test)]
-#[path = "source/建物配置tests.rs"]
-mod 建物配置tests;
 #[path = "source/scatter.rs"]
 mod scatter;
-#[cfg(test)]
-#[path = "source/散布tests.rs"]
-mod 散布tests;
 #[path = "source/version1.rs"]
 mod version1;
 #[path = "source/version2.rs"]
@@ -27,20 +15,32 @@ mod version3;
 mod version4;
 #[path = "source/version_dispatch.rs"]
 mod version_dispatch;
+#[path = "source/エディターチャンクソースのファイルdef.rs"]
+mod エディターチャンクソースのファイルdef;
+#[path = "source/地表材質の重みのソースdef.rs"]
+mod 地表材質の重みのソースdef;
+#[cfg(test)]
+#[path = "source/建物配置tests.rs"]
+mod 建物配置tests;
+#[cfg(test)]
+#[path = "source/散布tests.rs"]
+mod 散布tests;
+#[path = "source/格子のソースを解く.rs"]
+mod 格子のソースを解く;
 #[cfg(test)]
 #[path = "source/版の判別tests.rs"]
 mod 版の判別tests;
-#[path = "source/地表材質の重みのソースdef.rs"]
-mod 地表材質の重みのソースdef;
+#[path = "source/配置識別子def.rs"]
+mod 配置識別子def;
 
 use std::path::PathBuf;
 
 use blitz_file::絶対ファイルパス;
 
 use self::エディターチャンクソースのファイルdef::エディターチャンクソースのファイル;
-use crate::建物の格子のソース::{建物の格子ソース, 格子由来の建物定義};
 use crate::error::アセットのコンパイルError;
 use crate::実行時形式へのコンパイル::建物定義ID;
+use crate::建物の格子のソース::{建物の格子ソース, 格子由来の建物定義};
 use blitz_terrain_bake::地表材質の重み格子;
 pub(crate) use placement::建物配置ソース;
 pub(crate) use scatter::散布の群ソース;

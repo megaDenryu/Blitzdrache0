@@ -4,7 +4,7 @@ use blitz_math::{ローカル, 変換};
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use crate::asset::{joint::ジョイント, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性, static_trs::静的TRS};
+use crate::asset::{joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
 
 const ジョイント最小長: usize = 105;
 

@@ -5,7 +5,9 @@ use std::collections::HashSet;
 use super::{チャンク台帳, チャンク記録};
 use crate::チャンク座標;
 
-use crate::streaming::{チャンク集合差分def::チャンク集合差分, チャンク要求def::チャンク要求, チャンク状態def::チャンク状態, チャンク台帳の更新errordef::チャンク台帳の更新Error, チャンク予算候補def::チャンク予算候補};
+use crate::streaming::{
+    チャンク予算候補def::チャンク予算候補, チャンク台帳の更新errordef::チャンク台帳の更新Error, チャンク状態def::チャンク状態, チャンク要求def::チャンク要求, チャンク集合差分def::チャンク集合差分
+};
 
 impl チャンク台帳 {
     pub fn try_apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {

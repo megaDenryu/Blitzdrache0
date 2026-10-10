@@ -10,16 +10,16 @@
 //! 確保が起きるのは掃引の覆いが読込済みチャンクの建物に触れうる描画だけである。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断3」
 
-#[path = "世界の形のポート/答えの写像.rs"]
-mod 答えの写像;
 #[path = "世界の形のポート/error.rs"]
 mod error;
 #[path = "世界の形のポート/形の出どころ.rs"]
 mod 形の出どころ;
+#[path = "世界の形のポート/答えの写像.rs"]
+mod 答えの写像;
 
-use blitz_engine::高さ場::高さ場の読み口;
-use blitz_engine::静的物理形状::index::静的な子形状の候補;
 use blitz_engine::世界の形への問い合わせ::世界の形への問い合わせ;
+use blitz_engine::静的物理形状::index::静的な子形状の候補;
+use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{世界の形を尋ねる口, 掃引の答え, 胴体カプセル};
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 

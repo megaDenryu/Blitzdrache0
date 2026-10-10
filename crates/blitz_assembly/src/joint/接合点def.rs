@@ -8,10 +8,10 @@
 
 use blitz_math::{位置, 部品ローカル};
 
+use super::接合点名def::接合点名;
+use super::接合種別def::接合種別;
 use super::接合面の姿勢def::接合面の姿勢;
 use super::接合面の形と寸法def::接合面の形と寸法;
-use super::接合種別def::接合種別;
-use super::接合点名def::接合点名;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 接合点 {

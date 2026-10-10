@@ -5,9 +5,9 @@
 //! 未帰属の件数を最後にまとめて課すのは、破れの文面が「最初の1画素」だけでなく総数も名指すためである。
 
 use super::super::画素の位置def::画素の位置;
-use super::色の動きdef::色の動き;
 use super::判定の名前の組み立て::記録の動きを伴わない色差の判定名;
 use super::帰属を求める階調差;
+use super::色の動きdef::色の動き;
 use crate::acceptance::判定Error;
 
 pub(super) struct 色差の帰属の集計 {

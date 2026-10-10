@@ -11,8 +11,8 @@ use super::super::リポジトリの中のソースの読み手def::リポジト
 use std::path::{Path, PathBuf};
 
 use crate::conform::error::規約検査Error;
-use crate::conform::原文の字句解析::コードだけの行一覧;
 use crate::conform::violation::違反;
+use crate::conform::原文の字句解析::コードだけの行一覧;
 
 const 定義の文字列: [&str; 2] = ["macro_rules!", concat!("include_", "bytes")];
 const 取り込みの文字列: [&str; 2] = ["use ", concat!("include_", "bytes")];

@@ -9,10 +9,10 @@
 
 use ash::vk;
 
-use crate::クラスタ多光源::{クラスタ光添字列の要素数, クラスタ格子の分割数};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::クラスタ多光源::{クラスタ光添字列の要素数, クラスタ格子の分割数};
 
 /// セル1つぶんの区間表のバイト数。`shaders/local_light_records.slang`の`ClusterCell`(開始位置と件数の2つ)と一致させる。
 const セル1つのバイト数: usize = 8;

@@ -16,16 +16,16 @@
 //! `readback_hdr_image`が別に持つ。1成分の型もバイト数も違うため、同じ型で扱うと長さの検算が
 //! どちらの形式のものか決まらない。
 
+#[path = "読み戻し画像def/load.rs"]
+mod load;
 #[cfg(test)]
 #[path = "読み戻し画像def/不変条件tests.rs"]
 mod 不変条件tests;
-#[path = "読み戻し画像def/load.rs"]
-mod load;
-#[path = "読み戻し画像def/画素の読み出し.rs"]
-mod 画素の読み出し;
 #[cfg(test)]
 #[path = "読み戻し画像def/構築test準備.rs"]
 mod 構築test準備;
+#[path = "読み戻し画像def/画素の読み出し.rs"]
+mod 画素の読み出し;
 
 use super::error::{検収Error, 読み戻しError};
 use super::画素の幾何::{画像の幅, 画像の高さ};

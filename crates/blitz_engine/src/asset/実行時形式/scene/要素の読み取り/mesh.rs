@@ -4,7 +4,7 @@
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use super::super::メッシュ要素のバイト長::{インデックス長, 頂点長};
-use super::{メッシュプリミティブの読み取り, メッシュのスキン頂点の読み取り};
+use super::{メッシュのスキン頂点の読み取り, メッシュプリミティブの読み取り};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::メッシュ頂点属性def::メッシュ頂点属性;
 

@@ -8,8 +8,8 @@ use blitz_math::メートル;
 
 use crate::ライティング入力def::光強度;
 
-use super::影響半径def::影響半径;
 use super::narrowing::単精度へ狭める;
+use super::影響半径def::影響半径;
 use super::点光源の放射def::点光源の放射;
 
 fn 半径10メートル() -> 影響半径 {

@@ -11,16 +11,16 @@
 mod error;
 #[path = "地表の層の描画/judgment.rs"]
 mod judgment;
-#[path = "地表の層の描画/層の色def.rs"]
-mod 層の色def;
 #[path = "地表の層の描画/run.rs"]
 mod run;
 #[path = "地表の層の描画/塗り分けの形def.rs"]
 mod 塗り分けの形def;
-#[path = "地表の層の描画/検収用の世界のソースdef.rs"]
-mod 検収用の世界のソースdef;
+#[path = "地表の層の描画/層の色def.rs"]
+mod 層の色def;
 #[path = "地表の層の描画/条件ごとの置き場のパスの宣言.rs"]
 mod 条件ごとの置き場のパスの宣言;
+#[path = "地表の層の描画/検収用の世界のソースdef.rs"]
+mod 検収用の世界のソースdef;
 
 use std::process::ExitCode;
 
@@ -31,8 +31,8 @@ use crate::verify::検証の出力ルート;
 use error::地表の層の検収Error;
 use run::見る向き;
 use 塗り分けの形def::塗り分けの形;
-use 検収用の世界のソースdef::検収用の世界のソース;
 use 条件ごとの置き場のパスの宣言::条件ごとの置き場のパス;
+use 検収用の世界のソースdef::検収用の世界のソース;
 
 pub fn 地表の層の重ね合わせの描画を確認する() -> ExitCode {
     match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {

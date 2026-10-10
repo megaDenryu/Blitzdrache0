@@ -11,40 +11,40 @@
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
 mod archetype_placement;
-#[path = "placement/部品で組む散布の指定def.rs"]
-mod 部品で組む散布の指定def;
-#[path = "placement/密度場で散らす.rs"]
-mod 密度場で散らす;
-#[path = "placement/決定的な値.rs"]
-pub(crate) mod 決定的な値;
+mod layout;
+mod orientation;
+mod seed;
 #[path = "placement/個数を決める並べ方def.rs"]
 mod 個数を決める並べ方def;
-#[path = "placement/地面の好み.rs"]
-mod 地面の好み;
 #[path = "placement/原型1つ分の群def.rs"]
 mod 原型1つ分の群def;
-mod layout;
-#[path = "placement/配置の混合の通し番号def.rs"]
-mod 配置の混合の通し番号def;
-mod orientation;
-#[path = "placement/散布の範囲.rs"]
-mod 散布の範囲;
-#[path = "placement/密度場の散布の指定.rs"]
-mod 密度場の散布の指定;
+#[path = "placement/地面の好み.rs"]
+mod 地面の好み;
+#[path = "placement/密度場で散らす.rs"]
+mod 密度場で散らす;
 #[cfg(test)]
 #[path = "placement/密度場の散布tests.rs"]
 mod 密度場の散布tests;
-mod seed;
+#[path = "placement/密度場の散布の指定.rs"]
+mod 密度場の散布の指定;
+#[path = "placement/散布の範囲.rs"]
+mod 散布の範囲;
+#[path = "placement/決定的な値.rs"]
+pub(crate) mod 決定的な値;
+#[path = "placement/部品で組む散布の指定def.rs"]
+mod 部品で組む散布の指定def;
+#[path = "placement/配置の混合の通し番号def.rs"]
+mod 配置の混合の通し番号def;
 
 pub use archetype_placement::原型と置き方の指定;
-pub use 部品で組む散布の指定def::部品で組む散布の指定;
+pub(crate) use orientation::calc天頂まわりの回転;
+pub use seed::配置の種;
 pub use 個数を決める並べ方def::個数を決める並べ方;
 pub use 地面の好み::{傾きの好み, 地表への据え方};
-pub(crate) use 配置の混合の通し番号def::配置の混合の通し番号;
-pub(crate) use orientation::calc天頂まわりの回転;
-pub use 散布の範囲::{出現割合の範囲, 大きさの範囲};
 pub use 密度場の散布の指定::{密度場の指定, 密度場の散布};
-pub use seed::配置の種;
+pub use 散布の範囲::{出現割合の範囲, 大きさの範囲};
+pub use 部品で組む散布の指定def::部品で組む散布の指定;
+pub(crate) use 配置の混合の通し番号def::配置の混合の通し番号;
 
 use blitz_engine::{チャンク座標, 個体配置};
 

@@ -10,12 +10,12 @@ use blitz_design::M状態遷移関数;
 use blitz_math::{メートル, メートル毎秒};
 
 use super::一つの区域test準備::{現在地, 経過, 長方形の端};
-use crate::状態遷移パラメータ::状態遷移Parameter;
-use crate::旅行者の生成error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
-use crate::歩行方向def::歩行方向;
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地, 歩行の規則};
+use crate::旅行者の生成error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
+use crate::歩行方向def::歩行方向;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 #[test]
 fn 歩行の規則_速さは有限な0以上の数値だけを受け入れる() {

@@ -7,10 +7,10 @@
 use std::path::{Path, PathBuf};
 
 use super::super::violation::違反;
-use super::実装の見出しdef::implの見出しを読む;
-use super::行の照合::{クレート名, 波括弧が閉じる行, 語として現れるか};
 use super::クレート構文検査def::クレート構文検査;
+use super::実装の見出しdef::implの見出しを読む;
 use super::構文パターン;
+use super::行の照合::{クレート名, 波括弧が閉じる行, 語として現れるか};
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
 const USE_の接頭辞一覧: [&str; 4] = ["use ", "pub use ", "pub(crate) use ", "pub(super) use "];

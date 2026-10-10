@@ -13,9 +13,9 @@ mod 寸法を決めたシーンを描く場所tests;
 use super::{
     シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法, 提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置
 };
-use crate::描画結果def::見送り理由;
 use crate::error::フレーム入力不一致Error;
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
+use crate::描画結果def::見送り理由;
 
 /// 3Dの絵を提示画像のどこへ、どの寸法の射影で描くか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

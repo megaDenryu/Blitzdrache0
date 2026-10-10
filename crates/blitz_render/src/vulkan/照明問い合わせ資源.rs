@@ -9,54 +9,54 @@
 
 #[path = "照明問い合わせ資源/capacity.rs"]
 pub(crate) mod capacity;
-#[path = "照明問い合わせ資源/クラスタ選別の束縛.rs"]
-mod クラスタ選別の束縛;
-#[path = "照明問い合わせ資源/クラスタ格子の資源.rs"]
-mod クラスタ格子の資源;
-#[path = "照明問い合わせ資源/クラスタ格子の読み戻し.rs"]
-mod クラスタ格子の読み戻し;
 #[path = "照明問い合わせ資源/create.rs"]
 mod create;
+#[path = "照明問い合わせ資源/pack.rs"]
+pub(crate) mod pack;
+#[path = "照明問い合わせ資源/クラスタ格子の読み戻し.rs"]
+mod クラスタ格子の読み戻し;
+#[path = "照明問い合わせ資源/クラスタ格子の資源.rs"]
+mod クラスタ格子の資源;
+#[path = "照明問い合わせ資源/クラスタ選別の束縛.rs"]
+mod クラスタ選別の束縛;
+#[path = "照明問い合わせ資源/スロット資源def.rs"]
+mod スロット資源def;
+#[path = "照明問い合わせ資源/ヘッダのバイト列.rs"]
+pub(crate) mod ヘッダのバイト列;
+#[path = "照明問い合わせ資源/局所光のバイト列.rs"]
+pub(crate) mod 局所光のバイト列;
+#[path = "照明問い合わせ資源/局所光の並び.rs"]
+pub(crate) mod 局所光の並び;
+#[path = "照明問い合わせ資源/局所光レコード内容def.rs"]
+pub(crate) mod 局所光レコード内容def;
+#[path = "照明問い合わせ資源/局所可視度の束縛.rs"]
+mod 局所可視度の束縛;
 #[path = "照明問い合わせ資源/方向光のバイト列.rs"]
 pub(crate) mod 方向光のバイト列;
 #[path = "照明問い合わせ資源/方向光レコード内容def.rs"]
 pub(crate) mod 方向光レコード内容def;
-#[path = "照明問い合わせ資源/遠方環境の束縛.rs"]
-mod 遠方環境の束縛;
-#[path = "照明問い合わせ資源/ヘッダのバイト列.rs"]
-pub(crate) mod ヘッダのバイト列;
-#[path = "照明問い合わせ資源/照明問い合わせヘッダ内容def.rs"]
-pub(crate) mod 照明問い合わせヘッダ内容def;
-#[path = "照明問い合わせ資源/局所光のバイト列.rs"]
-pub(crate) mod 局所光のバイト列;
-#[path = "照明問い合わせ資源/局所光レコード内容def.rs"]
-pub(crate) mod 局所光レコード内容def;
-#[path = "照明問い合わせ資源/局所光の並び.rs"]
-pub(crate) mod 局所光の並び;
-#[path = "照明問い合わせ資源/局所可視度の束縛.rs"]
-mod 局所可視度の束縛;
-#[path = "照明問い合わせ資源/pack.rs"]
-pub(crate) mod pack;
-#[path = "照明問い合わせ資源/スロット資源def.rs"]
-mod スロット資源def;
 #[path = "照明問い合わせ資源/書き換えバッファ.rs"]
 mod 書き換えバッファ;
+#[path = "照明問い合わせ資源/照明問い合わせヘッダ内容def.rs"]
+pub(crate) mod 照明問い合わせヘッダ内容def;
+#[path = "照明問い合わせ資源/遠方環境の束縛.rs"]
+mod 遠方環境の束縛;
 
-#[cfg(test)]
-#[path = "照明問い合わせ資源/方向光のレイアウトtests.rs"]
-mod 方向光のレイアウトtests;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/局所光のレイアウトtests.rs"]
-mod 局所光のレイアウトtests;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/梱包tests.rs"]
-mod 梱包tests;
 #[cfg(test)]
 #[path = "照明問い合わせ資源/record_byte_read.rs"]
 mod record_byte_read;
 #[cfg(test)]
 #[path = "照明問い合わせ資源/シェーダーの構造体tests.rs"]
 mod シェーダーの構造体tests;
+#[cfg(test)]
+#[path = "照明問い合わせ資源/局所光のレイアウトtests.rs"]
+mod 局所光のレイアウトtests;
+#[cfg(test)]
+#[path = "照明問い合わせ資源/方向光のレイアウトtests.rs"]
+mod 方向光のレイアウトtests;
+#[cfg(test)]
+#[path = "照明問い合わせ資源/梱包tests.rs"]
+mod 梱包tests;
 
 use ash::vk;
 
@@ -65,11 +65,11 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::照明問い合わせのセット::遠方環境の束縛::遠方環境を読むサンプラー;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのディスクリプタプール};
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::{パイプライン台帳::照明束縛レイアウト, 影の資源の組::影の資源の組, gpuデバイス::GPUデバイス};
+use crate::vulkan::{gpuデバイス::GPUデバイス, パイプライン台帳::照明束縛レイアウト, 影の資源の組::影の資源の組};
 use {pack::照明問い合わせのバイト列, スロット資源def::スロット資源};
 
 pub(crate) use 照明問い合わせヘッダ内容def::{ヘッダの間接照明, 照明問い合わせヘッダ内容};
-pub(crate) use {方向光レコード内容def::方向光レコード内容, 局所光レコード内容def::局所光レコード内容, 局所光の並び::局所光レコードList};
+pub(crate) use {局所光の並び::局所光レコードList, 局所光レコード内容def::局所光レコード内容, 方向光レコード内容def::方向光レコード内容};
 
 pub(crate) struct 照明問い合わせ資源束 {
     pool: 照明問い合わせのディスクリプタプール,

@@ -13,17 +13,17 @@ use blitz_assembly::{展開器, 組み立て手順, 部品ごとの配置List, �
 use blitz_engine::静的物理形状::衝突対象の安定識別子;
 use blitz_engine::{チャンク座標, 個体配置};
 
-use super::建物を焼いた結果def::建物を焼いた結果;
-use super::チャンクが焼く建物def::{try_建物の実体一覧が使う部品の識別子一覧を作る, try_建物配置一覧が指す建物の実体を引く, エディター建物のエラーを作る, チャンクが焼く建物};
-use super::配置識別子の混合の種::calc配置識別子の混合の種;
 use super::source::{エディターチャンクソース, 建物配置ソース};
-use crate::部品で組む散布::groups;
-use crate::組み立てに使う部品::部品と原型の対応List;
+use super::チャンクが焼く建物def::{try_建物の実体一覧が使う部品の識別子一覧を作る, try_建物配置一覧が指す建物の実体を引く, エディター建物のエラーを作る, チャンクが焼く建物};
+use super::建物を焼いた結果def::建物を焼いた結果;
+use super::配置識別子の混合の種::calc配置識別子の混合の種;
 use crate::error::アセットのコンパイルError;
 use crate::placement::calc天頂まわりの回転;
-use crate::実行時形式へのコンパイル::try_骨格方式の役割ごとの部品の識別子を組む;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::実行時形式へのコンパイル::try_骨格方式の役割ごとの部品の識別子を組む;
 use crate::建物の静的物理形状::{建物の静的物理形状の組み手, 部品ごとの境界箱List, 静的物理形状のコンパイルError};
+use crate::組み立てに使う部品::部品と原型の対応List;
+use crate::部品で組む散布::groups;
 use blitz_terrain_bake::高さ格子;
 
 impl ソースアセットのコンパイル係<'_> {

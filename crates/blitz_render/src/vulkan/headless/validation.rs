@@ -9,8 +9,8 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
 use crate::vulkan::デバッグメッセンジャー::デバッグメッセンジャー;
+use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
 
 const 検証層名: &std::ffi::CStr = c"VK_LAYER_KHRONOS_validation";
 

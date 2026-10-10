@@ -11,10 +11,10 @@
 use ash::vk;
 
 use super::点光源の影の描画;
-use crate::立方体画像::立方体の面;
 use crate::vulkan::frame::{共有セット束縛, 点光源の影の描画発行, 点光源の影の束縛};
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
 use crate::vulkan::点光源の影の描画計画::影を落とす灯;
+use crate::立方体画像::立方体の面;
 
 /// この記録パス1本の名前。合計の集計はこの名前の重なりが担う。
 pub(crate) const 点光源の影: &str = "点光源の影";

@@ -7,8 +7,8 @@
 use blitz_math::大域ワールド位置;
 
 use super::error::高さ場の問い合わせError;
-use super::格子の添字::calc実数添字の床の格子添字;
 use super::specification::高さ場諸元;
+use super::格子の添字::calc実数添字の床の格子添字;
 
 /// 問い合わせ位置が属する升目の左手前の格子添字と、その升目の中での比。
 #[derive(Debug, Clone, Copy, PartialEq)]

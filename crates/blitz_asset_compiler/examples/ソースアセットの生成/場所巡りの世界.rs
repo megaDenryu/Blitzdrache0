@@ -7,14 +7,14 @@
 
 #[path = "場所巡りの世界/height.rs"]
 mod height;
-#[path = "場所巡りの世界/目印の柱の幾何.rs"]
-mod 目印の柱の幾何;
-#[path = "場所巡りの世界/目印の柱のgltf文書.rs"]
-mod 目印の柱のgltf文書;
 #[path = "場所巡りの世界/場所巡りの世界のソース書き出しdef.rs"]
 mod 場所巡りの世界のソース書き出しdef;
 #[path = "場所巡りの世界/場所巡りの世界の定義def.rs"]
 mod 場所巡りの世界の定義def;
+#[path = "場所巡りの世界/目印の柱のgltf文書.rs"]
+mod 目印の柱のgltf文書;
+#[path = "場所巡りの世界/目印の柱の幾何.rs"]
+mod 目印の柱の幾何;
 
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 世界の広がり, 焼き直しの勘定};
 

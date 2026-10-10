@@ -11,16 +11,16 @@ use std::path::PathBuf;
 
 use blitz_engine::{シーンデータ, チャンク座標, マテリアルデータ, 描画対象ID, 描画対象データ, 描画形状, 材質集合, 金属粗さPBRデータ};
 
-use super::部品で組んだ並びの展開係def::部品で組んだ並びの展開係;
 use super::site::部品で組んだ並びの敷地;
 use super::specification::部品で組んだ並びの指定;
 use super::tally::部品で組んだ並びの勘定;
+use super::部品で組んだ並びの展開係def::部品で組んだ並びの展開係;
+use crate::error::アセットのコンパイルError;
+use crate::vegetation::群の描画対象;
+use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::組み立てに使う部品::部品と原型の対応List;
-use crate::error::アセットのコンパイルError;
 use crate::置いた個体の数def::置いた個体の数;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
-use crate::vegetation::群の描画対象;
 use blitz_terrain_bake::try_段別メッシュを焼く;
 use blitz_terrain_bake::高さ格子;
 

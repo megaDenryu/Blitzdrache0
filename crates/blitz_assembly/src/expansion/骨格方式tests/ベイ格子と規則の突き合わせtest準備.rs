@@ -11,11 +11,11 @@ use crate::ベイ格子def::ベイ格子test準備::{試験の役割ごとの部
 use crate::ベイ格子def::{ベイ格子, 升目の側面, 升目の宣言, 壁Kind};
 
 use super::super::expander::展開器;
-use super::super::骨格へ張る床def::骨格へ張る床;
-use super::super::一間四方の骨格の規則def::一間四方の骨格の規則;
-use super::super::はめ口へ入れるものdef::はめ口の指定;
-use super::super::部品ごとの配置表::部品ごとの配置List;
 use super::super::rule::組み立て規則;
+use super::super::はめ口へ入れるものdef::はめ口の指定;
+use super::super::一間四方の骨格の規則def::一間四方の骨格の規則;
+use super::super::部品ごとの配置表::部品ごとの配置List;
+use super::super::骨格へ張る床def::骨格へ張る床;
 use super::一間四方の骨格test準備::{一間四方の骨格のカタログ, 名前, 骨格の部品};
 use super::一間四方の骨格の規則test準備::{原点の配置, 壁をはめる候補};
 

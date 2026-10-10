@@ -8,9 +8,9 @@ use serde::{Deserialize, Serialize};
 
 use super::指し先の解決::コマンドの指し先の解決係;
 use crate::resource::music::値の範囲::ステップの位置の上限;
+use crate::resource::パターンID;
 use crate::resource::数値の確認::check整数が範囲内であること;
 use crate::resource::検証error::資源の確認Error;
-use crate::resource::パターンID;
 
 /// 打ち込みの対象とは、操作コマンドが作用する格子の1行を、パターンの名乗りとトラックの位置と行の位置で
 /// 1本に特定する指し先のことである。位置は先頭を0とする。

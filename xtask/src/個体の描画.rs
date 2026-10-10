@@ -4,14 +4,14 @@
 //! この条件の中身は`single_instance`にある。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「段階導入」
 
-#[path = "個体の描画/件数の確認.rs"]
-mod 件数の確認;
 #[path = "個体の描画/error.rs"]
 mod error;
-#[path = "個体の描画/画素の確認.rs"]
-mod 画素の確認;
+#[path = "個体の描画/件数の確認.rs"]
+mod 件数の確認;
 #[path = "個体の描画/単一の個体.rs"]
 mod 単一の個体;
+#[path = "個体の描画/画素の確認.rs"]
+mod 画素の確認;
 
 use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
@@ -19,8 +19,8 @@ use std::process::ExitCode;
 use error::植生インスタンス描画の検収Error;
 
 use crate::acceptance::{判定の名前, 描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
-use crate::植生の実行;
 use crate::verify::検証の出力ルート;
+use crate::植生の実行;
 
 const 画素判定シーンの名前: &str = "vegetation_4";
 const 計数判定シーンの名前: &str = "vegetation_64";

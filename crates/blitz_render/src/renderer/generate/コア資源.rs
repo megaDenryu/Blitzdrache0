@@ -3,21 +3,21 @@
 
 use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
-use crate::実表示時刻計測::実表示計測要求;
 use crate::renderer::presentation::提示;
 use crate::renderer::ウィンドウのハンドルの元;
-use crate::検証カウンタdef::検証カウンタ;
 use crate::vulkan;
 use crate::vulkan::gpu環境::GPU環境;
+use crate::実表示時刻計測::実表示計測要求;
 use crate::提示の方式def::提示の方式;
+use crate::検証カウンタdef::検証カウンタ;
 use std::sync::Arc;
 
 pub(super) struct コア資源 {
     pub(super) 環境: GPU環境,
     pub(super) 提示: 提示,
     pub(super) 検証カウンタ: 検証カウンタ,
-    pub(super) タイムスタンプ対応か: bool,                     // 選定したキューファミリのtimestamp_valid_bits > 0 か(判断30)。
-    pub(super) タイムスタンプ周期ns: f32,                      // `vk::PhysicalDeviceLimits::timestamp_period`(1tickあたりのns)。
+    pub(super) タイムスタンプ対応か: bool,                 // 選定したキューファミリのtimestamp_valid_bits > 0 か(判断30)。
+    pub(super) タイムスタンプ周期ns: f32,                  // `vk::PhysicalDeviceLimits::timestamp_period`(1tickあたりのns)。
     pub(super) 実表示計測: vulkan::実表示計測::実表示計測, // 実表示時刻計測の使用可否。非対応環境でも生成は成立し、記録開始時に非対応を返す。
 }
 
