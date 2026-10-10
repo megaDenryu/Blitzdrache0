@@ -4,7 +4,7 @@
 
 /// 構造は縦横の隣接、せん断は斜めの隣接を結ぶ拘束である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 距離拘束の種類 {
+pub enum 距離拘束Kind {
     構造,
     せん断,
 }
@@ -14,5 +14,5 @@ pub struct 距離拘束 {
     pub 粒子a添字: u32,
     pub 粒子b添字: u32,
     pub 静止長: f32,
-    pub 種類: 距離拘束の種類,
+    pub 種類: 距離拘束Kind,
 }

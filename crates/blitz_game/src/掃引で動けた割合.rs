@@ -6,7 +6,7 @@
 use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{倍精度の無次元量を単精度へ狭める, 単位変換エラー};
+use blitz_math::{倍精度の無次元量を単精度へ狭める, 単位変換Error};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
@@ -19,7 +19,7 @@ impl MValueObject for 動けた割合 {}
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 動けた割合エラー {
     範囲外,                               // 0以上1以下の有限値でない
-    単精度へ狭められない(単位変換エラー), // 倍精度の値を単精度へ狭めた結果が有限でない
+    単精度へ狭められない(単位変換Error), // 倍精度の値を単精度へ狭めた結果が有限でない
 }
 
 impl M不変Data for 動けた割合エラー {}
@@ -88,6 +88,6 @@ mod tests {
     fn 範囲の外と非有限を拒む() {
         assert_eq!(動けた割合::生成する(1.5), Err(動けた割合エラー::範囲外));
         assert_eq!(動けた割合::生成する(-0.1), Err(動けた割合エラー::範囲外));
-        assert_eq!(動けた割合::倍精度から生成する(f64::NAN), Err(動けた割合エラー::単精度へ狭められない(単位変換エラー::非有限値)));
+        assert_eq!(動けた割合::倍精度から生成する(f64::NAN), Err(動けた割合エラー::単精度へ狭められない(単位変換Error::非有限値)));
     }
 }

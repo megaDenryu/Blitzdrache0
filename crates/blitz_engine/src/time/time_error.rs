@@ -1,6 +1,6 @@
 //! 時刻の型が拒む入力を表す型付きエラー。
 
-use blitz_math::単位変換エラー;
+use blitz_math::単位変換Error;
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
@@ -14,5 +14,5 @@ pub enum 時刻の計算Error {
     #[error("一日内時刻は0以上かつ一日の長さ未満でなければならない")]
     一日内時刻が範囲外,
     #[error("一日内時刻をf32精度へ狭められなかった: {0}")]
-    一日内時刻を狭められない(単位変換エラー),
+    一日内時刻を狭められない(単位変換Error),
 }

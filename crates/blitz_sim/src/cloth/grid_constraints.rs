@@ -1,8 +1,8 @@
 //! 距離拘束の生成: 構造(縦横隣接)+せん断(斜め隣接)。曲げ拘束は対象外(判断52)。
 //! 本数の理論値: 構造=2*n*(n-1)、せん断=2*(n-1)*(n-1)(nは一辺粒子数)。
 
-use super::distance_constraint::{距離拘束, 距離拘束の種類};
-use super::grid_index::線形添字を求める;
+use super::distance_constraint::{距離拘束, 距離拘束Kind};
+use super::grid_index::calc線形添字;
 use super::index_convert::u32へ;
 use super::spec::布の生成条件;
 
@@ -31,17 +31,17 @@ pub(super) fn 距離拘束一覧を作る(仕様: &布の生成条件, 一辺粒
 }
 
 fn 構造を作る(一辺粒子数: usize, a: (usize, usize), b: (usize, usize), 静止長: f32) -> 距離拘束 {
-    拘束を作る(一辺粒子数, a, b, 静止長, 距離拘束の種類::構造)
+    拘束を作る(一辺粒子数, a, b, 静止長, 距離拘束Kind::構造)
 }
 
 fn せん断を作る(一辺粒子数: usize, a: (usize, usize), b: (usize, usize), 静止長: f32) -> 距離拘束 {
-    拘束を作る(一辺粒子数, a, b, 静止長, 距離拘束の種類::せん断)
+    拘束を作る(一辺粒子数, a, b, 静止長, 距離拘束Kind::せん断)
 }
 
-fn 拘束を作る(一辺粒子数: usize, (行a, 列a): (usize, usize), (行b, 列b): (usize, usize), 静止長: f32, 種類: 距離拘束の種類) -> 距離拘束 {
+fn 拘束を作る(一辺粒子数: usize, (行a, 列a): (usize, usize), (行b, 列b): (usize, usize), 静止長: f32, 種類: 距離拘束Kind) -> 距離拘束 {
     距離拘束 {
-        粒子a添字: u32へ(線形添字を求める(一辺粒子数, 行a, 列a)),
-        粒子b添字: u32へ(線形添字を求める(一辺粒子数, 行b, 列b)),
+        粒子a添字: u32へ(calc線形添字(一辺粒子数, 行a, 列a)),
+        粒子b添字: u32へ(calc線形添字(一辺粒子数, 行b, 列b)),
         静止長,
         種類,
     }

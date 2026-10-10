@@ -3,7 +3,7 @@
 
 use std::ops::Add;
 
-use super::mass_error::{質量の量として検査する, 質量エラー};
+use super::mass_error::{質量の量として検査する, 質量の生成Error};
 
 /// 毎キログラム単位の逆質量。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -12,7 +12,7 @@ pub struct 逆キログラム(f32);
 
 impl 逆キログラム {
     /// 負と非有限を型付きエラーで拒む。0は許す。
-    pub fn try_new(値: f32) -> Result<Self, 質量エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
         質量の量として検査する(値).map(Self)
     }
 
@@ -49,7 +49,7 @@ mod tests {
 
     #[test]
     fn 負と非有限を拒む() {
-        assert_eq!(逆キログラム::try_new(-0.5), Err(質量エラー::負の値 { 値: -0.5 }));
-        assert_eq!(逆キログラム::try_new(f32::INFINITY), Err(質量エラー::非有限値 { 値: f32::INFINITY }));
+        assert_eq!(逆キログラム::try_new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
+        assert_eq!(逆キログラム::try_new(f32::INFINITY), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
     }
 }

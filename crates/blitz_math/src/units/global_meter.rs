@@ -4,7 +4,7 @@ use std::ops::{Add, Mul, Sub};
 
 use glam::DVec3;
 
-use super::{メートル, 単位変換エラー};
+use super::{メートル, 単位変換Error};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 #[repr(transparent)]
@@ -26,13 +26,13 @@ impl 大域メートル {
 
     /// f64のメートルを最も近いf32のメートルへ狭める。標準ライブラリはf64からf32への型付き変換を持たないため、
     /// glamのベクタ縮小を1成分に使い(`大域秒::秒へ狭める` と同じ形)、表現範囲を超えて無限大になった結果を型付きエラーにする。
-    pub fn メートルへ狭める(&self) -> Result<メートル, 単位変換エラー> {
+    pub fn メートルへ狭める(&self) -> Result<メートル, 単位変換Error> {
         if !self.0.is_finite() {
-            return Err(単位変換エラー::非有限値);
+            return Err(単位変換Error::非有限値);
         }
         let 狭めた = DVec3::splat(self.0).as_vec3().x;
         if !狭めた.is_finite() {
-            return Err(単位変換エラー::単精度範囲外);
+            return Err(単位変換Error::単精度範囲外);
         }
         Ok(メートル::new(狭めた))
     }
@@ -74,7 +74,7 @@ mod tests {
 
     #[test]
     fn 非有限と単精度の範囲を超える長さを拒む() {
-        assert_eq!(大域メートル::new(f64::NAN).メートルへ狭める(), Err(単位変換エラー::非有限値));
-        assert_eq!(大域メートル::new(1.0e300).メートルへ狭める(), Err(単位変換エラー::単精度範囲外));
+        assert_eq!(大域メートル::new(f64::NAN).メートルへ狭める(), Err(単位変換Error::非有限値));
+        assert_eq!(大域メートル::new(1.0e300).メートルへ狭める(), Err(単位変換Error::単精度範囲外));
     }
 }

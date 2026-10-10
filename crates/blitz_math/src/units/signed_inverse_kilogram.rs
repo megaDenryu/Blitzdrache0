@@ -5,7 +5,7 @@
 use std::ops::Add;
 
 use super::inverse_kilogram::逆キログラム;
-use super::mass_error::質量エラー;
+use super::mass_error::質量の生成Error;
 
 /// 毎キログラム単位の符号を持つ量。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -14,8 +14,8 @@ pub struct 符号付き逆キログラム(f32);
 
 impl 符号付き逆キログラム {
     /// 非有限を型付きエラーで拒む。負は許す。
-    pub fn 生成する(値: f32) -> Result<Self, 質量エラー> {
-        if 値.is_finite() { Ok(Self(値)) } else { Err(質量エラー::非有限値 { 値 }) }
+    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
+        if 値.is_finite() { Ok(Self(値)) } else { Err(質量の生成Error::非有限値 { 値 }) }
     }
 
     pub fn 零() -> Self {
@@ -23,7 +23,7 @@ impl 符号付き逆キログラム {
     }
 
     /// 0以上と分かっている逆質量を符号を持つ量として読む。行列の対角の成分がこの向きの変換で入る。
-    pub fn 逆質量から生成する(逆質量: 逆キログラム) -> Self {
+    pub fn from逆質量(逆質量: 逆キログラム) -> Self {
         Self(逆質量.値())
     }
 

@@ -16,5 +16,5 @@ pub(super) fn 補間種別を変換する(補間: gltf::animation::Interpolation
 }
 
 pub(super) fn 時刻列を変換する(時刻列: Vec<f32>) -> Vec<秒> {
-    時刻列.into_iter().map(秒::生成する).collect()
+    時刻列.into_iter().map(秒::new).collect()
 }

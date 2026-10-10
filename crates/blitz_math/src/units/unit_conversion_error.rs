@@ -3,12 +3,12 @@
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 単位変換エラー {
+pub enum 単位変換Error {
     非有限値,
     単精度範囲外,
 }
 
-impl fmt::Display for 単位変換エラー {
+impl fmt::Display for 単位変換Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限値 => write!(formatter, "縮小しようとした量が有限値でない"),
@@ -17,4 +17,4 @@ impl fmt::Display for 単位変換エラー {
     }
 }
 
-impl std::error::Error for 単位変換エラー {}
+impl std::error::Error for 単位変換Error {}

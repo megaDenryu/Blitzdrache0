@@ -4,7 +4,7 @@ use std::ops::{Add, Mul, Sub};
 
 use glam::DVec3;
 
-use super::{単位変換エラー, 秒};
+use super::{単位変換Error, 秒};
 
 /// 永続世界の絶対時刻や長い経過を表すf64精度の秒。
 /// f32の秒は1日ぶんの経過ですでに刻みが0.01秒級へ落ちるため、世界の絶対的な時間量はこの型で持つ。
@@ -23,15 +23,15 @@ impl 大域秒 {
 
     /// f64の秒をf32の秒へ狭める唯一の境界。標準ライブラリはf64からf32への型付き変換を持たないため、
     /// glamのベクタ縮小を1成分に使い、表現範囲を超えて無限大になった結果を型付きエラーにする。
-    pub fn 秒へ狭める(&self) -> Result<秒, 単位変換エラー> {
+    pub fn 秒へ狭める(&self) -> Result<秒, 単位変換Error> {
         if !self.0.is_finite() {
-            return Err(単位変換エラー::非有限値);
+            return Err(単位変換Error::非有限値);
         }
         let 狭めた = DVec3::splat(self.0).as_vec3().x;
         if !狭めた.is_finite() {
-            return Err(単位変換エラー::単精度範囲外);
+            return Err(単位変換Error::単精度範囲外);
         }
-        Ok(秒::生成する(狭めた))
+        Ok(秒::new(狭めた))
     }
 }
 
@@ -61,7 +61,7 @@ impl Mul<f64> for 大域秒 {
 
 #[cfg(test)]
 mod tests {
-    use super::{単位変換エラー, 大域秒};
+    use super::{単位変換Error, 大域秒};
 
     #[test]
     fn 一日ぶんの秒はf32へ正確に狭まる() {
@@ -72,12 +72,12 @@ mod tests {
     #[test]
     fn f32の表現範囲を超えたら型付きエラーになる() {
         let 狭めた = 大域秒::new(f64::from(f32::MAX) * 2.0).秒へ狭める();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換エラー::単精度範囲外));
+        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::単精度範囲外));
     }
 
     #[test]
     fn 非有限値は型付きエラーになる() {
         let 狭めた = 大域秒::new(f64::NAN).秒へ狭める();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換エラー::非有限値));
+        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::非有限値));
     }
 }

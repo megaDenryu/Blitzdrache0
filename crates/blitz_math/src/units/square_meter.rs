@@ -13,7 +13,7 @@ use super::meter::メートル;
 pub struct 平方メートル(f32);
 
 impl 平方メートル {
-    pub const fn 生成する(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
         Self(値)
     }
 
@@ -60,9 +60,9 @@ mod tests {
     #[test]
     fn 長さの積は面積になり長さを面積で割ると逆長さになる() {
         let 面積 = メートル::new(2.0) * メートル::new(4.0);
-        assert_eq!(面積, 平方メートル::生成する(8.0));
-        assert_eq!(面積 / 平方メートル::生成する(2.0), 4.0);
+        assert_eq!(面積, 平方メートル::new(8.0));
+        assert_eq!(面積 / 平方メートル::new(2.0), 4.0);
         assert_eq!(メートル::new(2.0) / 面積, 逆メートル::new(0.25));
-        assert!(平方メートル::生成する(1.0) < 面積);
+        assert!(平方メートル::new(1.0) < 面積);
     }
 }

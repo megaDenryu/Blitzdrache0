@@ -93,5 +93,5 @@ pub(crate) enum 起動Error {
     #[error("XPBDの計測のコンプライアンスを作れない: {0}")]
     XPBD計測のコンプライアンス不正(#[from] blitz_sim::コンプライアンスエラー),
     #[error("XPBDの計測の逆質量を作れない: {0}")]
-    XPBD計測の逆質量不正(#[from] blitz_math::質量エラー),
+    XPBD計測の逆質量不正(#[from] blitz_math::質量の生成Error),
 }

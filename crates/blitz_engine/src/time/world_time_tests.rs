@@ -18,8 +18,8 @@ fn 非有限の世界時刻は拒む() {
 
 #[test]
 fn 正でない一日の長さは拒む() {
-    assert_eq!(一日の長さ::try_new(秒::生成する(0.0)), Err(時刻の計算Error::一日の長さが正でない));
-    assert_eq!(一日の長さ::try_new(秒::生成する(-1.0)), Err(時刻の計算Error::一日の長さが正でない));
+    assert_eq!(一日の長さ::try_new(秒::new(0.0)), Err(時刻の計算Error::一日の長さが正でない));
+    assert_eq!(一日の長さ::try_new(秒::new(-1.0)), Err(時刻の計算Error::一日の長さが正でない));
 }
 
 #[test]

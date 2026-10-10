@@ -6,7 +6,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub(crate) enum 布の構築Error {
     #[error("布の生成条件か布データを作れない: {0}")]
-    布の生成の失敗(#[from] blitz_sim::布生成エラー),
+    布の生成の失敗(#[from] blitz_sim::布の生成Error),
     #[error("布の拘束グラフを作れない: {0}")]
     拘束グラフの組み立ての失敗(#[from] blitz_sim::constraint_graph::拘束グラフエラー),
     #[error("布のコンプライアンスを作れない: {0}")]

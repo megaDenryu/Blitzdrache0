@@ -50,7 +50,7 @@ impl アプリ {
             表示設定,
             布の配線: super::cloth_wiring::布の配線::布を持たない状態から始める(),
             アニメーション: None,
-            アニメ時刻: blitz_math::秒::生成する(0.0),
+            アニメ時刻: blitz_math::秒::new(0.0),
             資源の配線: super::resource_wiring::資源の配線::new(ホットリローダー::new(&起動設定.シェーダーの入口ファイル), ストリーミング),
             描画束の台帳: super::draw_bundle_ledger::描画束の台帳::new(
                 super::visibility::選別のつまみ {

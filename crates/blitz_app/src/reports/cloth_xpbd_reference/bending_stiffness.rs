@@ -23,7 +23,7 @@ pub(super) fn 曲げの硬さを出す(比較: &布の参照比較) {
             Err(誤り) => return lines::中止を出す(&format!("曲げの硬さの記録の曲げのコンプライアンスを作れない: {誤り}")),
         };
         for (反復回数, 刻み幅の分母) in 条件の候補 {
-            let 刻み幅 = match 刻み幅::生成する(秒::生成する(1.0 / f32::from(u16::try_from(刻み幅の分母).unwrap_or(u16::MAX)))) {
+            let 刻み幅 = match 刻み幅::生成する(秒::new(1.0 / f32::from(u16::try_from(刻み幅の分母).unwrap_or(u16::MAX)))) {
                 Ok(刻み幅) => 刻み幅,
                 Err(誤り) => return lines::中止を出す(&format!("曲げの硬さの記録の刻み幅を作れない: {誤り}")),
             };

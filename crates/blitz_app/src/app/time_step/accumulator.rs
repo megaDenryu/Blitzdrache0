@@ -26,7 +26,7 @@ impl 実時間の蓄積器 {
     pub(super) fn new() -> Self {
         Self {
             前回の実時刻: None,
-            貯めた秒: 秒::生成する(0.0),
+            貯めた秒: 秒::new(0.0),
         }
     }
 
@@ -35,7 +35,7 @@ impl 実時間の蓄積器 {
         let 今 = Instant::now();
         let 経過 = self.前回の実時刻.map_or(0.0, |前| 今.duration_since(前).as_secs_f32());
         self.前回の実時刻 = Some(今);
-        self.update経過から刻み数(秒::生成する(経過), 構成値)
+        self.update経過から刻み数(秒::new(経過), 構成値)
     }
 
     /// 経過を貯め、貯まったぶんだけ刻みを数えて蓄積から引く。実時間を1度も読まないため単体テストはこちらを叩く。

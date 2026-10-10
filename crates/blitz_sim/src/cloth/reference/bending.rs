@@ -4,7 +4,7 @@
 
 use blitz_math::{ワールド, 位置, 逆キログラム};
 
-use super::布の参照計算エラー;
+use super::布の参照計算Error;
 use crate::constraint_graph::{曲げ拘束の彩色, 添字付き曲げ拘束};
 use crate::xpbd::{二面角の幾何, 刻み幅, 曲げのラグランジュ乗数, 曲げ拘束の一刻みの係数, 距離拘束の参加点, 面の曲げ拘束の一回の射影の結果};
 
@@ -24,7 +24,7 @@ pub(super) struct 曲げ拘束の参照状態 {
 
 impl 曲げ拘束の参照状態 {
     // 刻み幅を受けて全曲げ拘束の一刻みの係数を1度だけ導く(判断8の工程6)。
-    pub(super) fn 生成する(彩色: &曲げ拘束の彩色, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算エラー> {
+    pub(super) fn try_new(彩色: &曲げ拘束の彩色, 刻み幅: 刻み幅) -> Result<Self, 布の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(彩色.拘束の数());
         for 拘束 in 彩色.拘束一覧() {
             係数一覧.push(拘束.引数.刻み幅で解く係数を導く(刻み幅)?);
@@ -36,7 +36,7 @@ impl 曲げ拘束の参照状態 {
         })
     }
 
-    pub(super) fn 乗数を零にする(&mut self) {
+    pub(super) fn set乗数を零(&mut self) {
         for 乗数 in &mut self.乗数一覧 {
             *乗数 = 曲げのラグランジュ乗数::零();
         }
