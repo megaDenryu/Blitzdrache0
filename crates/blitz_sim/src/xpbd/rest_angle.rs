@@ -12,12 +12,12 @@ pub struct 静止角(ラジアン);
 
 impl 静止角 {
     /// 非有限と、半周を越える角を型付きエラーで拒む。
-    pub fn 生成する(角: ラジアン) -> Result<Self, 静止角エラー> {
+    pub fn try_new(角: ラジアン) -> Result<Self, 静止角の生成Error> {
         if !角.値().is_finite() {
-            return Err(静止角エラー::非有限値 { 角 });
+            return Err(静止角の生成Error::非有限値 { 角 });
         }
         if 角.値().abs() > std::f32::consts::PI {
-            return Err(静止角エラー::半周を越える { 角 });
+            return Err(静止角の生成Error::半周を越える { 角 });
         }
         Ok(Self(角))
     }
@@ -35,7 +35,7 @@ impl 静止角 {
 
 /// 静止角の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 静止角エラー {
+pub enum 静止角の生成Error {
     #[error("静止角は有限値でなければならない(指定値: {角:?})")]
     非有限値 { 角: ラジアン },
     #[error("静止角は−πからπまででなければならない(指定値: {角:?})")]
@@ -49,8 +49,8 @@ mod tests {
     #[test]
     fn 半周までの有限の角だけを通す() {
         assert_eq!(静止角::零().値(), ラジアン::new(0.0));
-        assert!(静止角::生成する(ラジアン::new(-std::f32::consts::PI)).is_ok());
-        assert!(matches!(静止角::生成する(ラジアン::new(4.0)), Err(静止角エラー::半周を越える { .. })));
-        assert!(matches!(静止角::生成する(ラジアン::new(f32::NAN)), Err(静止角エラー::非有限値 { .. })));
+        assert!(静止角::try_new(ラジアン::new(-std::f32::consts::PI)).is_ok());
+        assert!(matches!(静止角::try_new(ラジアン::new(4.0)), Err(静止角の生成Error::半周を越える { .. })));
+        assert!(matches!(静止角::try_new(ラジアン::new(f32::NAN)), Err(静止角の生成Error::非有限値 { .. })));
     }
 }

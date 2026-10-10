@@ -18,7 +18,7 @@ use super::normal_tangential_system::接触点集合の法線と接線の連立�
 use super::static_friction::静止摩擦の一細分の解の状態;
 use super::static_friction::{剛体どうしの静止摩擦の錨, 静止摩擦の錨};
 use crate::rigid_xpbd::姿勢自由度の参加者;
-use crate::xpbd::{コンプライアンスエラー, ラグランジュ乗数, 刻み幅};
+use crate::xpbd::{コンプライアンスの生成Error, ラグランジュ乗数, 刻み幅};
 
 /// 剛体と剛体の接触拘束のバッチの1件。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -33,7 +33,7 @@ pub struct 剛体と剛体の接触拘束 {
 impl 剛体と剛体の接触拘束 {
     /// 静的な引数と細分1本の刻み幅から作る。コンプライアンスの刻み依存量をここで1度だけ導く。
     /// 錨はこの細分の接触点に置いて始める。前の細分から続く接触は、履歴の併走が引き継いだ記録でこの後に置き直す。
-    pub fn try_from引数と刻み幅(引数: 剛体と剛体の接触拘束の引数, 刻み幅: 刻み幅) -> Result<Self, コンプライアンスエラー> {
+    pub fn try_from引数と刻み幅(引数: 剛体と剛体の接触拘束の引数, 刻み幅: 刻み幅) -> Result<Self, コンプライアンスの生成Error> {
         Ok(Self {
             一刻みの係数: 引数.解き方.try_calc刻み幅で解く係数(刻み幅)?,
             錨: 静止摩擦の錨::new(引数.局所接触点第1, 引数.局所接触点第2),

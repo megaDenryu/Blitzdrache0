@@ -35,7 +35,7 @@ pub(super) fn テスト工程を作る(細分の数: u32) -> (剛体の接触の
     let id = 一辺1メートルの箱を台帳へ登録する(&mut 台帳);
 
     let 基本秒 = 秒::new(基本刻みの秒);
-    let Ok(基本幅) = 刻み幅::生成する(基本秒) else {
+    let Ok(基本幅) = 刻み幅::try_new(基本秒) else {
         panic!();
     };
     let Ok(n) = 細分数::try_new(細分の数) else {
@@ -46,7 +46,7 @@ pub(super) fn テスト工程を作る(細分の数: u32) -> (剛体の接触の
     };
     let n_f32 = f32::from(n_u16);
     let 細分秒 = 秒::new(基本刻みの秒 / n_f32);
-    let Ok(細分幅) = 刻み幅::生成する(細分秒) else {
+    let Ok(細分幅) = 刻み幅::try_new(細分秒) else {
         panic!();
     };
     let Ok(品質) = 接触を解く品質の設定::try_new(2, 4) else {

@@ -5,14 +5,14 @@ use thiserror::Error;
 use super::rotational_compliance::回転のコンプライアンスの生成Error;
 use crate::constraint_graph::点添字;
 use crate::rigid_body::{剛体の識別子, 剛体の書き換えError};
-use crate::xpbd::コンプライアンスエラー;
+use crate::xpbd::コンプライアンスの生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 剛体の参照計算Error {
     #[error("剛体の台帳の操作に失敗した: {0}")]
     台帳(#[from] 剛体の書き換えError),
     #[error("コンプライアンスの刻み依存量を作れない: {0}")]
-    コンプライアンス(#[from] コンプライアンスエラー),
+    コンプライアンス(#[from] コンプライアンスの生成Error),
     #[error("回転のコンプライアンスの刻み依存量を作れない: {0}")]
     回転のコンプライアンス(#[from] 回転のコンプライアンスの生成Error),
     #[error("拘束が同じ剛体{剛体:?}を両側に持つ")]

@@ -7,7 +7,7 @@ use blitz_math::{クォータニオンの生成Error, 二段の位置の生成Er
 use thiserror::Error;
 
 use super::property_error::接触物性の生成Error;
-use crate::xpbd::コンプライアンスエラー;
+use crate::xpbd::コンプライアンスの生成Error;
 
 /// 接触点集合から接触拘束のバッチを作る工程が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
@@ -47,5 +47,5 @@ pub enum 接触拘束の生成Error {
     接触物性を決められない(#[from] 接触物性の生成Error),
     /// 接触のコンプライアンスの刻み依存量を導けない。
     #[error("接触のコンプライアンスを刻み幅で解けない: {0}")]
-    刻み依存量を導けない(#[from] コンプライアンスエラー),
+    刻み依存量を導けない(#[from] コンプライアンスの生成Error),
 }

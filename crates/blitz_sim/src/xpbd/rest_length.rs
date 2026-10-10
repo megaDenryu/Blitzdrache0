@@ -12,12 +12,12 @@ pub struct 静止長(メートル);
 
 impl 静止長 {
     /// 負と非有限を型付きエラーで拒む。
-    pub fn 生成する(長さ: メートル) -> Result<Self, 静止長エラー> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 静止長の生成Error> {
         if !長さ.値().is_finite() {
-            return Err(静止長エラー::非有限値 { 長さ });
+            return Err(静止長の生成Error::非有限値 { 長さ });
         }
         if 長さ.値() < 0.0 {
-            return Err(静止長エラー::負の値 { 長さ });
+            return Err(静止長の生成Error::負の値 { 長さ });
         }
         Ok(Self(長さ))
     }
@@ -35,7 +35,7 @@ impl 静止長 {
 
 /// 静止長の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 静止長エラー {
+pub enum 静止長の生成Error {
     #[error("静止長は有限値でなければならない(指定値: {長さ:?})")]
     非有限値 { 長さ: メートル },
     #[error("静止長は0以上でなければならない(指定値: {長さ:?})")]
@@ -48,11 +48,11 @@ mod tests {
 
     #[test]
     fn 零と正の有限値だけを通す() {
-        assert_eq!(静止長::生成する(メートル::new(0.0)).map(|生成した| 生成した.値()), Ok(メートル::new(0.0)));
-        assert!(静止長::生成する(メートル::new(1.5)).is_ok());
-        assert_eq!(静止長::生成する(メートル::new(-1.0)), Err(静止長エラー::負の値 { 長さ: メートル::new(-1.0) }));
-        assert!(matches!(静止長::生成する(メートル::new(f32::NAN)), Err(静止長エラー::非有限値 { .. })));
-        assert!(matches!(静止長::生成する(メートル::new(f32::INFINITY)), Err(静止長エラー::非有限値 { .. })));
-        assert!(matches!(静止長::生成する(メートル::new(f32::NEG_INFINITY)), Err(静止長エラー::非有限値 { .. })));
+        assert_eq!(静止長::try_new(メートル::new(0.0)).map(|生成した| 生成した.値()), Ok(メートル::new(0.0)));
+        assert!(静止長::try_new(メートル::new(1.5)).is_ok());
+        assert_eq!(静止長::try_new(メートル::new(-1.0)), Err(静止長の生成Error::負の値 { 長さ: メートル::new(-1.0) }));
+        assert!(matches!(静止長::try_new(メートル::new(f32::NAN)), Err(静止長の生成Error::非有限値 { .. })));
+        assert!(matches!(静止長::try_new(メートル::new(f32::INFINITY)), Err(静止長の生成Error::非有限値 { .. })));
+        assert!(matches!(静止長::try_new(メートル::new(f32::NEG_INFINITY)), Err(静止長の生成Error::非有限値 { .. })));
     }
 }

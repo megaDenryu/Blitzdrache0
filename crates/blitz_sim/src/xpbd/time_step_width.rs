@@ -11,9 +11,9 @@ pub struct 刻み幅(秒);
 
 impl 刻み幅 {
     /// 0以下と非有限を型付きエラーで拒む。
-    pub fn 生成する(長さ: 秒) -> Result<Self, 刻み幅エラー> {
+    pub fn try_new(長さ: 秒) -> Result<Self, 刻み幅の生成Error> {
         if !(長さ.値().is_finite() && 長さ.値() > 0.0) {
-            return Err(刻み幅エラー::正の有限値でない { 長さ });
+            return Err(刻み幅の生成Error::正の有限値でない { 長さ });
         }
         Ok(Self(長さ))
     }
@@ -25,7 +25,7 @@ impl 刻み幅 {
 
 /// 刻み幅の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 刻み幅エラー {
+pub enum 刻み幅の生成Error {
     #[error("刻み幅は正の有限値でなければならない(指定値: {長さ:?})")]
     正の有限値でない { 長さ: 秒 },
 }
@@ -36,9 +36,9 @@ mod tests {
 
     #[test]
     fn 正の刻み幅だけを通す() {
-        assert!(刻み幅::生成する(秒::new(1.0 / 60.0)).is_ok());
-        assert!(刻み幅::生成する(秒::new(0.0)).is_err());
-        assert!(刻み幅::生成する(秒::new(-1.0)).is_err());
-        assert!(刻み幅::生成する(秒::new(f32::NAN)).is_err());
+        assert!(刻み幅::try_new(秒::new(1.0 / 60.0)).is_ok());
+        assert!(刻み幅::try_new(秒::new(0.0)).is_err());
+        assert!(刻み幅::try_new(秒::new(-1.0)).is_err());
+        assert!(刻み幅::try_new(秒::new(f32::NAN)).is_err());
     }
 }

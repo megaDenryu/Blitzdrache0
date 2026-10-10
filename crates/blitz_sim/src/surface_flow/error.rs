@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 表面流の計算条件エラー {
+pub enum 表面流の計算条件の生成Error {
     #[error("格子の列数と行数は2以上でなければならない(列: {列数}, 行: {行数})")]
     格子が小さすぎる { 列数: u32, 行数: u32 },
     #[error("セル幅は正の有限値でなければならない(指定値: {指定値})")]

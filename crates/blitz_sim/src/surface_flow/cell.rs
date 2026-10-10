@@ -7,7 +7,7 @@ pub struct 表面セル {
 }
 
 impl 表面セル {
-    pub(crate) fn 生成する(液膜厚さ: f32, 接線速度: [f32; 2]) -> Self {
+    pub(crate) fn new(液膜厚さ: f32, 接線速度: [f32; 2]) -> Self {
         Self { 液膜厚さ, 接線速度 }
     }
 

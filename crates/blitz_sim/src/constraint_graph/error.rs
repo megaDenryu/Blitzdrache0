@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 use super::point_index::点添字;
-use crate::xpbd::{コンプライアンスエラー, 静止角エラー, 静止長エラー, 面の曲げ拘束の一回の射影の結果};
+use crate::xpbd::{コンプライアンスの生成Error, 静止角の生成Error, 静止長の生成Error, 面の曲げ拘束の一回の射影の結果};
 
 /// 拘束グラフの生成と題材の生成で起こりうる失敗。
 #[derive(Debug, Clone, PartialEq, Error)]
@@ -37,11 +37,11 @@ pub enum 拘束グラフの生成Error {
     #[error("布の格子を生成できない: {0}")]
     布の格子を生成できない(#[from] crate::cloth::布の生成Error),
     #[error("静止長を作れない: {0}")]
-    静止長を作れない(#[from] 静止長エラー),
+    静止長を作れない(#[from] 静止長の生成Error),
     #[error("コンプライアンスを作れない: {0}")]
-    コンプライアンスを作れない(#[from] コンプライアンスエラー),
+    コンプライアンスを作れない(#[from] コンプライアンスの生成Error),
     #[error("静止角を作れない: {0}")]
-    静止角を作れない(#[from] 静止角エラー),
+    静止角を作れない(#[from] 静止角の生成Error),
     #[error("逆質量を作れない: {0}")]
     逆質量を作れない(#[from] blitz_math::質量の生成Error),
 }

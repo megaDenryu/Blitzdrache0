@@ -25,7 +25,7 @@ pub(crate) enum 起動Error {
     #[error("粒子素材の生成に失敗した: {0}")]
     粒子素材不正(#[from] blitz_render::粒子素材エラー),
     #[error("表面流初期状態の生成に失敗した: {0}")]
-    表面流の計算条件不正(#[from] blitz_sim::表面流の計算条件エラー),
+    表面流の計算条件不正(#[from] blitz_sim::表面流の計算条件の生成Error),
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材エラー),
     #[error("シーン名の生成に失敗した: {0}")]
@@ -89,9 +89,9 @@ pub(crate) enum 起動Error {
     #[error("XPBDの計測素材の生成に失敗した: {0}")]
     XPBD計測素材不正(#[from] blitz_render::xpbd_solver_bench_probe::XPBD計測素材エラー),
     #[error("XPBDの計測の刻み幅を作れない: {0}")]
-    XPBD計測の刻み幅不正(#[from] blitz_sim::刻み幅エラー),
+    XPBD計測の刻み幅不正(#[from] blitz_sim::刻み幅の生成Error),
     #[error("XPBDの計測のコンプライアンスを作れない: {0}")]
-    XPBD計測のコンプライアンス不正(#[from] blitz_sim::コンプライアンスエラー),
+    XPBD計測のコンプライアンス不正(#[from] blitz_sim::コンプライアンスの生成Error),
     #[error("XPBDの計測の逆質量を作れない: {0}")]
     XPBD計測の逆質量不正(#[from] blitz_math::質量の生成Error),
 }

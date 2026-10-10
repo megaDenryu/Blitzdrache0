@@ -35,7 +35,7 @@ impl 拘束グラフの参照計算 {
     pub fn try_new(グラフ: &拘束グラフ, 順序: 反復の更新の順序, 刻み幅: 刻み幅) -> Result<Self, 拘束グラフの生成Error> {
         let mut 係数一覧 = Vec::with_capacity(グラフ.拘束の数());
         for 拘束 in グラフ.拘束一覧() {
-            係数一覧.push(拘束.引数.刻み幅で解く係数を導く(刻み幅)?);
+            係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(刻み幅)?);
         }
         let 位置一覧: Vec<位置<ワールド>> = グラフ.点一覧().iter().map(|点| 点.位置).collect();
         Ok(Self {
