@@ -119,4 +119,4 @@ impl 経路の開閉の状態 {
 }
 
 // 開閉を状態遷移させる が状態遷移の役割(MModelState・MCommand・MStateMachineReadOnlyInput から MModelState・MModelEvent、失敗しない)を満たすことをコンパイラに確かめさせる。
-const _: M状態遷移関数<経路の開閉の状態, 経路の開閉Command, 経路の開閉の規則, 状態遷移パラメータ, 経路の開閉Event, std::convert::Infallible> = M状態遷移関数::生成する(経路の開閉の状態::開閉を状態遷移させる);
+const _: M状態遷移関数<経路の開閉の状態, 経路の開閉Command, 経路の開閉の規則, 状態遷移パラメータ, 経路の開閉Event, std::convert::Infallible> = M状態遷移関数::new(経路の開閉の状態::開閉を状態遷移させる);

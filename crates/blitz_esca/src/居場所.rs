@@ -88,7 +88,7 @@ impl 旅行者の居場所 {
 }
 
 // 歩行を状態遷移させる が状態遷移の役割(MModelState・MCommand・MStateMachineReadOnlyInput から MModelState・MModelEvent、失敗しない)を満たすことをコンパイラに確かめさせる。
-const _: M状態遷移関数<旅行者の居場所, 旅行者の意図Command, 歩行の状態遷移の規則, 状態遷移パラメータ, 旅行者Event, std::convert::Infallible> = M状態遷移関数::生成する(旅行者の居場所::歩行を状態遷移させる);
+const _: M状態遷移関数<旅行者の居場所, 旅行者の意図Command, 歩行の状態遷移の規則, 状態遷移パラメータ, 旅行者Event, std::convert::Infallible> = M状態遷移関数::new(旅行者の居場所::歩行を状態遷移させる);
 
 // 描画位置を射影する が射影の役割(MModelState から M不変Data)を満たすことをコンパイラに確かめさせる。
 const _: M射影関数<旅行者の居場所, 旅行者の描画位置> = M射影関数::生成する(旅行者の居場所::描画位置を射影する);
