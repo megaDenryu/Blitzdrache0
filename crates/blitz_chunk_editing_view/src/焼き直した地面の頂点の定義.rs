@@ -9,7 +9,7 @@
 
 use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_render::頂点;
-use blitz_scene_conversion::メッシュ頂点属性をレンダラーの頂点へ写す;
+use blitz_scene_conversion::toレンダラーの頂点;
 use blitz_terrain_bake::頂点だけの焼き;
 
 use crate::{地面を表示できない理由, 焼く対象のチャンク};
@@ -35,7 +35,7 @@ impl 焼き直した地面の頂点 {
             Some(焼き) if 焼き.諸元() == 高さ格子.諸元() => 焼き,
             Some(_) | None => 頂点だけの焼き::from諸元(高さ格子.諸元())?,
         };
-        let 結果 = 焼き.段ごとの頂点を書き込む(&高さ格子, &mut self.段ごとの頂点, メッシュ頂点属性をレンダラーの頂点へ写す);
+        let 結果 = 焼き.段ごとの頂点を書き込む(&高さ格子, &mut self.段ごとの頂点, toレンダラーの頂点);
         self.焼き = Some(焼き);
         self.高さの並び = 高さ格子.高さ一覧を手放す();
         Ok(結果?)

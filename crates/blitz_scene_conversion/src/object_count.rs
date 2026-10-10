@@ -23,12 +23,12 @@ impl MValueObject for 描画対象数 {}
 
 impl 描画対象数 {
     /// 件数を検証して描画対象数を作る。0は拒む。
-    pub fn 生成する(値: u32) -> Result<Self, 描画対象数の生成Error> {
+    pub fn try_new(値: u32) -> Result<Self, 描画対象数の生成Error> {
         if 値 == 0 { Err(描画対象数の生成Error::零件は受けない) } else { Ok(Self(値)) }
     }
 
     /// 走査の件数として使うために`usize`へ写す。
-    pub fn 件数として取り出す(self) -> usize {
+    pub fn to件数(self) -> usize {
         usize::try_from(self.0).unwrap_or_else(|_| panic!("描画対象数がusizeに収まらない: {}", self.0))
     }
 }

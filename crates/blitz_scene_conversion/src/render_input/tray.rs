@@ -19,7 +19,7 @@ pub(super) struct 変換の受け皿 {
 }
 
 impl 変換の受け皿 {
-    pub(super) fn 生成する(描画対象数: usize) -> Self {
+    pub(super) fn new(描画対象数: usize) -> Self {
         Self {
             素材一覧: Vec::with_capacity(描画対象数),
             可視材料一覧: Vec::new(),

@@ -16,7 +16,7 @@ use blitz_render::{レンダラー, 描画束ID, 描画束の影の出し方};
 
 use super::draw_bundle_ledger::束ごとの台帳の対;
 use crate::error::起動Error;
-use blitz_scene_conversion::{シーンを描画入力へ写す材料, シーンを束の描画入力へ変換する, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
+use blitz_scene_conversion::{シーンを描画入力へ写す材料, try_to束の描画入力, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
 
 pub(super) const 遠景の束ID: 描画束ID = 描画束ID::生成する(1);
 
@@ -60,7 +60,7 @@ impl 永続束の状態 {
     pub(super) fn 遠景を写し直す(&self, 材料: シーンを描画入力へ写す材料<'_>) -> Result<Option<束の描画入力>, 描画入力の変換Error> {
         self.遠景シーン
             .as_ref()
-            .map(|シーン| シーンを束の描画入力へ変換する(シーン, 描画対象の並べ方::そのまま読む(), super::scene_load::起動時シーンの所有チャンク, 材料))
+            .map(|シーン| try_to束の描画入力(シーン, 描画対象の並べ方::そのまま読む(), super::scene_load::起動時シーンの所有チャンク, 材料))
             .transpose()
     }
 }
