@@ -19,7 +19,7 @@ pub struct フレームの見え方の描画入力 {
 }
 
 impl フレームの見え方の描画入力 {
-    pub(super) fn 生成する(
+    pub(super) fn new(
         ライティング: ライティング入力, 空: Option<空入力>, 大気: Option<大気のベイク済み画像の入力>, 遠方環境: Option<遠方環境の入力>, 露出: 露出倍率, 自動露出の経過秒: 秒
     ) -> Self {
         Self {

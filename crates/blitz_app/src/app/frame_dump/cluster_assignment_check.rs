@@ -9,7 +9,7 @@ use blitz_render::{ライティング入力, レンダラー};
 use blitz_appearance::カメラ相対フレームの視点;
 
 pub(super) fn クラスタ選別の割り当て統計を報告する(レンダラー: &レンダラー, 視点情報: &カメラ相対フレームの視点, ライティング: ライティング入力) {
-    let 視点 = 視点情報.描画視点へ写す();
+    let 視点 = 視点情報.to描画視点();
     match レンダラー.クラスタ選別の割り当て統計を読み戻す(&視点, &ライティング.局所光源列()) {
         Ok(統計) => crate::reports::cluster_assignment::クラスタ割り当て統計を出す(統計),
         Err(誤り) => crate::reports::cluster_assignment::読み戻せなかったことを告げる(&誤り.to_string()),

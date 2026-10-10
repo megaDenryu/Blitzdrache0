@@ -24,12 +24,12 @@ pub(crate) struct 時間帯 {
 impl 時間帯 {
     // 倍率が`None`のときは時計を止める。既定を停止に置くのは、時計が動くとフレームごとに太陽が動き、
     // 読み戻した絵を基準と突き合わせる検収が空の明るさの違いを欠陥と読むためである。
-    pub(super) fn 生成する(空と太陽の設定: 空と太陽の設定, 初期時刻: 世界時刻, 倍率: Option<時間倍率>) -> Self {
+    pub(super) fn new(空と太陽の設定: 空と太陽の設定, 初期時刻: 世界時刻, 倍率: Option<時間倍率>) -> Self {
         let mut 時計 = ゲーム時計::new(初期時刻, 倍率.unwrap_or_else(時間倍率::等速));
         if 倍率.is_none() {
             時計.停止する();
         }
-        let 状態 = sky_input::天空状態を導く(&空と太陽の設定, 初期時刻);
+        let 状態 = sky_input::calc天空状態(&空と太陽の設定, 初期時刻);
         Self {
             空入力: sky_input::空入力を作る(&状態, &空と太陽の設定),
             空と太陽の設定,
@@ -46,14 +46,14 @@ impl 時間帯 {
         if let Err(誤り) = self.時計.進める(大域秒::new(f64::from(経過.値()))) {
             panic!("ゲーム時計の進行で不変条件が破れた: {誤り}");
         }
-        self.状態 = sky_input::天空状態を導く(&self.空と太陽の設定, self.時計.現在時刻());
+        self.状態 = sky_input::calc天空状態(&self.空と太陽の設定, self.時計.現在時刻());
         self.空入力 = sky_input::空入力を作る(&self.状態, &self.空と太陽の設定);
     }
 
     // 任意の一日内時刻へ時計を飛ばし、天空状態と空入力を導き直す。時計の進行と独立に時刻を選ぶ検収が使う。
-    pub(super) fn 時刻を据える(&mut self, 時刻: 世界時刻) {
+    pub(super) fn set時刻(&mut self, 時刻: 世界時刻) {
         self.時計.set時刻(時刻);
-        self.状態 = sky_input::天空状態を導く(&self.空と太陽の設定, 時刻);
+        self.状態 = sky_input::calc天空状態(&self.空と太陽の設定, 時刻);
         self.空入力 = sky_input::空入力を作る(&self.状態, &self.空と太陽の設定);
     }
 

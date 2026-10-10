@@ -62,7 +62,7 @@ pub(super) fn 先読み半径引数を処理する(引数: &mut Iter<String>) ->
 pub(super) fn exposure引数を処理する(引数: &mut Iter<String>) -> Result<blitz_appearance::露出倍率, 起動引数の解析Error> {
     let 値 = 次の値を読む(引数, "--exposure", 起動引数の解析Error::露出不正)?;
     let 実数 = 値.parse::<f32>().map_err(|_| 起動引数の解析Error::露出不正(値.clone()))?;
-    blitz_appearance::露出倍率::生成する(実数).map_err(|誤り| 起動引数の解析Error::露出不正(誤り.to_string()))
+    blitz_appearance::露出倍率::try_new(実数).map_err(|誤り| 起動引数の解析Error::露出不正(誤り.to_string()))
 }
 
 pub(super) fn blend引数を処理する(引数: &mut Iter<String>) -> Result<super::アニメーションのブレンド係数, 起動引数の解析Error> {

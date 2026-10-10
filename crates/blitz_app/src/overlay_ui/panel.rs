@@ -43,7 +43,7 @@ pub(super) fn 内容を描く(ctx: &egui::Context, 統計: &開発UI統計, 設�
 fn 露出のスライダーを置く(ui: &mut egui::Ui, 露出: &mut 露出倍率) {
     let mut 生値 = 露出.値();
     if ui.add(egui::Slider::new(&mut 生値, 露出のスライダーの範囲).logarithmic(true).text("exposure")).changed() {
-        *露出 = 露出倍率::生成する(生値).unwrap_or_else(|誤り| panic!("露出のスライダーが露出倍率の受理範囲の外の値を返した(スライダーの範囲は受理範囲の内側にあるはずである): {誤り}"));
+        *露出 = 露出倍率::try_new(生値).unwrap_or_else(|誤り| panic!("露出のスライダーが露出倍率の受理範囲の外の値を返した(スライダーの範囲は受理範囲の内側にあるはずである): {誤り}"));
     }
 }
 
@@ -56,7 +56,7 @@ mod tests {
     // 範囲が露出倍率の受理範囲からはみ出すと、利用者がつまみを端まで動かしただけで包み直しが失敗する。
     #[test]
     fn 露出のスライダーの両端は受理範囲の内側にある() {
-        assert!(露出倍率::生成する(*露出のスライダーの範囲.start()).is_ok());
-        assert!(露出倍率::生成する(*露出のスライダーの範囲.end()).is_ok());
+        assert!(露出倍率::try_new(*露出のスライダーの範囲.start()).is_ok());
+        assert!(露出倍率::try_new(*露出のスライダーの範囲.end()).is_ok());
     }
 }

@@ -13,7 +13,7 @@ pub(crate) struct 確定を待つ遠方環境の判断 {
 }
 
 impl 確定を待つ遠方環境の判断 {
-    pub(super) fn 生成する(鍵: 遠方環境キー, 区間: 太陽天頂区間) -> Self {
+    pub(super) fn new(鍵: 遠方環境キー, 区間: 太陽天頂区間) -> Self {
         Self { 鍵, 区間 }
     }
 

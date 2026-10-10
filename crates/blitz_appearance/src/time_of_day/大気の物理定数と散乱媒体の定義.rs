@@ -6,7 +6,7 @@
 use blitz_engine::sky::atmosphere::{大気媒体の物理定数, 大気静的キー};
 use blitz_render::atmosphere::大気散乱媒体;
 
-use crate::atmosphere_medium::確定した大気散乱媒体へ写す;
+use crate::atmosphere_medium::to確定した大気散乱媒体;
 
 // 大気媒体の物理定数と、それをベイク済み画像生成の入力へ写した散乱媒体の組。
 #[derive(Clone, Copy)]
@@ -16,9 +16,9 @@ pub(crate) struct 大気の物理定数と散乱媒体 {
 }
 
 impl 大気の物理定数と散乱媒体 {
-    pub(super) fn 物理定数から写す(物理定数: 大気媒体の物理定数) -> Self {
+    pub(super) fn from物理定数(物理定数: 大気媒体の物理定数) -> Self {
         Self {
-            散乱媒体: 確定した大気散乱媒体へ写す(&物理定数),
+            散乱媒体: to確定した大気散乱媒体(&物理定数),
             物理定数,
         }
     }

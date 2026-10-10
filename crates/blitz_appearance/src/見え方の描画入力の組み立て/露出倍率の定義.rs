@@ -36,7 +36,7 @@ pub struct 露出倍率(f32);
 
 impl 露出倍率 {
     /// 正の有限値だけを受け取る。
-    pub fn 生成する(値: f32) -> Result<Self, 露出倍率Error> {
+    pub fn try_new(値: f32) -> Result<Self, 露出倍率Error> {
         if !値.is_finite() || 値 <= 0.0 {
             return Err(露出倍率Error::正の有限値でない { 実測: 値 });
         }
@@ -55,7 +55,7 @@ impl 露出倍率 {
     /// `--exposure`は`f32`の最大に近い倍率を受け取れ、そこへ補正段を掛けると積が無限大になる。
     pub fn 補正段を掛ける(self, 補正段: 露出補正段) -> Result<Self, 露出倍率Error> {
         let 積 = self.0 * 2.0_f32.powf(補正段.値());
-        Self::生成する(積).map_err(|_| 露出倍率Error::補正段を掛けた積が正の有限値でない {
+        Self::try_new(積).map_err(|_| 露出倍率Error::補正段を掛けた積が正の有限値でない {
             元の倍率: self.0, 補正段: 補正段.値(), 積
         })
     }

@@ -25,7 +25,7 @@ pub(crate) struct 大気更新判定 {
 }
 
 impl 大気更新判定 {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self { 前回焼いた鍵: None }
     }
 

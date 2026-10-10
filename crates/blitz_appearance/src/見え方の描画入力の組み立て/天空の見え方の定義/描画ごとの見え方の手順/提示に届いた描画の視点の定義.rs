@@ -11,7 +11,7 @@ pub struct 提示に届いた描画の視点 {
 }
 
 impl 提示に届いた描画の視点 {
-    pub(super) fn 生成する(視点: カメラ相対フレームの視点) -> Self {
+    pub(super) fn new(視点: カメラ相対フレームの視点) -> Self {
         Self { 視点 }
     }
 

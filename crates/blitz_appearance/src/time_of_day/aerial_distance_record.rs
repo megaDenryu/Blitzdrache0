@@ -18,14 +18,14 @@ pub struct 空中遠近の最遠距離の記録 {
 }
 
 impl 空中遠近の最遠距離の記録 {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self { 組んだフレーム数: 0, 範囲: None }
     }
 
     pub(crate) fn 記録する(&mut self, 最遠距離: メートル) {
         self.組んだフレーム数 += 1;
         self.範囲 = Some(match self.範囲 {
-            None => 空中遠近の最遠距離の範囲::一つの距離から作る(最遠距離),
+            None => 空中遠近の最遠距離の範囲::from一つの距離(最遠距離),
             Some(範囲) => 範囲.距離を含むように広げる(最遠距離),
         });
     }
@@ -54,7 +54,7 @@ struct 空中遠近の最遠距離の範囲 {
 }
 
 impl 空中遠近の最遠距離の範囲 {
-    fn 一つの距離から作る(距離: メートル) -> Self {
+    fn from一つの距離(距離: メートル) -> Self {
         Self { 最小: 距離, 最大: 距離 }
     }
 
