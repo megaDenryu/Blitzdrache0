@@ -19,21 +19,21 @@ impl シェーダーのコンパイル {
     }
 
     // ビルドスクリプト自身と対応表の変更も、シェーダーのソースの変更と同じくコンパイルをやり直す理由になる。
-    pub(crate) fn 変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダーのビルドError> {
+    pub(crate) fn try_変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダーのビルドError> {
         println!("cargo:rerun-if-changed=埋め込みシェーダーの対応表.rs");
         println!("cargo:rerun-if-changed=build.rs");
         println!("cargo:rerun-if-changed=シェーダーのビルド");
-        self.シェーダーの置き場.変更を検知するファイルをビルドへ登録する()
+        self.シェーダーの置き場.try_変更を検知するファイルをビルドへ登録する()
     }
 
-    pub(crate) fn 全てをコンパイルする(&self) -> Result<(), シェーダーのビルドError> {
+    pub(crate) fn try_全てをコンパイルする(&self) -> Result<(), シェーダーのビルドError> {
         for 対象 in コンパイル対象の一覧 {
-            self.対象を1つコンパイルする(対象)?;
+            self.try_対象を1つコンパイルする(対象)?;
         }
         Ok(())
     }
 
-    fn 対象を1つコンパイルする(&self, 対象: &コンパイル対象) -> Result<(), シェーダーのビルドError> {
+    fn try_対象を1つコンパイルする(&self, 対象: &コンパイル対象) -> Result<(), シェーダーのビルドError> {
         let ソース = self.シェーダーの置き場.calc入力ファイル(対象.ソースファイル名());
         let 出力 = self.出力先.calc出力ファイル(対象.出力ファイル名());
         let mut コマンド = self.コンパイラ.toコマンド();

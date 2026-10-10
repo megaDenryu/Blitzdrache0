@@ -38,7 +38,7 @@ impl シェーダーの置き場 {
     }
 
     // Cargoはディレクトリ自体の変更でファイルの追加・削除も検知する。
-    pub(crate) fn 変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダーのビルドError> {
+    pub(crate) fn try_変更を検知するファイルをビルドへ登録する(&self) -> Result<(), シェーダーのビルドError> {
         println!("cargo:rerun-if-changed={}", self.0);
         for 項目 in self.0.中身を並べる().map_err(シェーダーのビルドError::シェーダーの置き場を読めない)? {
             if let ディレクトリの中の項目::ファイル(ファイル) = 項目

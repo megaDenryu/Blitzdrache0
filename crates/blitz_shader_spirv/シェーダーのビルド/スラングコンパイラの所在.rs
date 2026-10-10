@@ -26,7 +26,7 @@ pub(crate) enum スラングコンパイラの所在 {
 }
 
 impl スラングコンパイラの所在 {
-    pub(crate) fn find実行ファイル() -> Result<Self, シェーダーのビルドError> {
+    pub(crate) fn try_find実行ファイル() -> Result<Self, シェーダーのビルドError> {
         if let Ok(開発キット) = 絶対ディレクトリパス::try_from環境変数("VULKAN_SDK") {
             let 候補 = 開発キットのパス::ルートから組み立てる(開発キット).実行ファイルの置き場().スラングコンパイラ().clone();
             if 候補.在るか() {
