@@ -29,7 +29,7 @@ pub(super) fn レンダラーを組み立てる(コア: コア資源, 資源: �
         生成パス数の記録: crate::renderer::pass_tally::生成パス数の記録一式::new(),
         実表示計測: コア.実表示計測,
         ui一式: 資源.ui一式,
-        読み戻しバッファの置き場: crate::vulkan::readback::読み戻しバッファの置き場::空から始める(),
+        読み戻しバッファの置き場: crate::vulkan::readback::読み戻しバッファの置き場::default(),
         検証カウンタ: コア.検証カウンタ,
         記録の計器: crate::vulkan::frame::記録の計器::default(),
     }

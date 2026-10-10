@@ -14,7 +14,8 @@
 use super::stage_counts::段別個体数;
 use crate::vulkan::frame::記録側の計数;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// 1つのパスが1フレームに行った描画発行の数。既定の値は数え始める前の値であり、パスごとの配列を埋める途中の初期値として使う。
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct パス別描画発行 {
     発行数: usize,
     候補数: u64,
@@ -26,11 +27,6 @@ pub struct パス別描画発行 {
 }
 
 impl パス別描画発行 {
-    /// 数え始める前の値。パスごとの配列を埋める途中の初期値として使う。
-    pub(crate) fn 空() -> Self {
-        Self::new(0, 0, 0, 段別個体数::default(), 0, 記録側の計数::default())
-    }
-
     pub(crate) fn new(発行数: usize, 候補数: u64, 可視数: u64, 段別個体数: 段別個体数, 投入インデックス数: u64, 記録側: 記録側の計数) -> Self {
         Self {
             発行数,

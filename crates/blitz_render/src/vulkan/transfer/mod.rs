@@ -35,7 +35,7 @@ impl 転送実行環境 {
             device: device.clone(),
             queue,
             command_pool,
-            未送信のコマンドバッファ数: 未送信のコマンドバッファ数::零から数え始める(),
+            未送信のコマンドバッファ数: 未送信のコマンドバッファ数::default(),
             完了を待った回数: AtomicU64::new(0),
         })
     }

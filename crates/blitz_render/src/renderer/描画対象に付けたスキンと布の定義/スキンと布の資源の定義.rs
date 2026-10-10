@@ -9,17 +9,15 @@ use super::付けた布の定義::付けた布;
 use crate::draw_bundle_id::描画束ID;
 use crate::vulkan::tracked_device::GPUデバイス;
 
+/// スキンと布のGPU資源の組。既定の値は、スキンも布も持たない組である。
 #[must_use = "スキンと布の資源は、付けるか破棄待ちへ預けるか破棄しなければGPU資源が漏れる"]
+#[derive(Default)]
 pub(in crate::renderer) struct スキンと布の資源 {
     スキン: Option<付けたスキン>,
     布: Option<付けた布>,
 }
 
 impl スキンと布の資源 {
-    pub(in crate::renderer) const fn 空() -> Self {
-        Self { スキン: None, 布: None }
-    }
-
     pub(in crate::renderer) fn new(スキン: Option<付けたスキン>, 布: Option<付けた布>) -> Self {
         Self { スキン, 布 }
     }

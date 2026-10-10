@@ -7,15 +7,13 @@
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
+/// 積み始めたまま送信されていないコマンドバッファの本数。既定の値は0本から数え始める勘定である。
+#[derive(Default)]
 pub(crate) struct 未送信のコマンドバッファ数 {
     本数: AtomicU32,
 }
 
 impl 未送信のコマンドバッファ数 {
-    pub(crate) fn 零から数え始める() -> Self {
-        Self { 本数: AtomicU32::new(0) }
-    }
-
     pub(crate) fn 積み始めた1本を加える(&self) {
         self.本数.fetch_add(1, Ordering::Relaxed);
     }

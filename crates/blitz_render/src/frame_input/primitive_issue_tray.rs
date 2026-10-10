@@ -18,10 +18,6 @@ pub struct プリミティブ発行受け皿 {
 }
 
 impl プリミティブ発行受け皿 {
-    pub fn 生成する() -> Self {
-        Self::default()
-    }
-
     pub fn 空にする(&mut self) {
         self.索引.clear();
         self.発行列.clear();
