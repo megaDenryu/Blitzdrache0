@@ -49,7 +49,7 @@ pub(super) struct 描画段階資源 {
 
 impl 描画段階資源 {
     pub(super) fn try_new(要求: 生成要求<'_>) -> Result<Self, レンダラーError> {
-        create::生成する(要求)
+        create::try_生成する(要求)
     }
 
     /// 照明問い合わせのセットへ結ぶ遠方環境の3つの画像。遠方環境の照明資源を持たない契約では`None`を返し、

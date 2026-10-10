@@ -32,7 +32,7 @@ impl 書き換える頂点の最新の内容 {
     }
 
     /// 新しい頂点を控えへ写し、版を1つ進める。形が宣言と違うか、距離の上限の外の頂点があれば、控えを1つも変えずに拒む。
-    pub(super) fn set頂点(&mut self, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
+    pub(super) fn try_set頂点(&mut self, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
         self.check宣言の形に合うこと(段ごとの頂点)?;
         for (控え, 新しい段) in self.段ごとの頂点.iter_mut().zip(段ごとの頂点) {
             控え.copy_from_slice(新しい段);

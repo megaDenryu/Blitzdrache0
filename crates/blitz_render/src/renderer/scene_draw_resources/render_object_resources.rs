@@ -54,7 +54,7 @@ use visible_id_content::可視ID列の内容検査;
 use visible_id_source::可視ID列の出どころ;
 
 pub(super) use geometry_list::段の頂点とインデックス;
-pub(super) use list::描画対象資源一覧を生成する;
+pub(super) use list::try_描画対象資源一覧を生成する;
 
 pub(super) struct 描画対象資源 {
     pub(super) 大域の基準原点: 大域ワールド位置,
@@ -74,13 +74,13 @@ impl 描画対象資源 {
     }
 
     /// 次に描くフレームから使う頂点を受け取る。頂点を書き換えると宣言していない対象と、宣言の形に合わない頂点を拒む。
-    pub(super) fn set頂点(&mut self, 対象: 描画束の中の対象, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
-        self.段別ジオメトリ.set頂点(対象, 段ごとの頂点)
+    pub(super) fn try_set頂点(&mut self, 対象: 描画束の中の対象, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
+        self.段別ジオメトリ.try_set頂点(対象, 段ごとの頂点)
     }
 
     /// 前提: このスロットの描画完了フェンスは待機済みである。
-    pub(super) fn 要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
-        self.段別ジオメトリ.要なら頂点をスロットへ写す(device, スロット)
+    pub(super) fn try_要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
+        self.段別ジオメトリ.try_要なら頂点をスロットへ写す(device, スロット)
     }
 
     /// 焼かれた段数の内側へ収めた段番号。超える番号を最も粗い段へ丸める規則をここが1箇所で持つため、

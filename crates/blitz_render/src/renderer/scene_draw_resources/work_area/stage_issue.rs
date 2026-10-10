@@ -12,7 +12,7 @@
 
 mod material_resolve;
 
-use material_resolve::calc材質スロットから大域材質idと世代内材質解決;
+use material_resolve::try_calc材質スロットから大域材質idと世代内材質解決;
 
 use super::object_entry::描画対象の材料;
 use super::描画発行受け皿;
@@ -22,7 +22,7 @@ use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力};
 use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 use crate::vulkan::scene_draw_constants::シーン描画定数;
 
-pub(super) fn 積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>, 段番号: usize, 範囲: 段別描画範囲, 相対の基準原点: カメラ相対の基準原点) -> Result<(), レンダラーError> {
+pub(super) fn try_積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>, 段番号: usize, 範囲: 段別描画範囲, 相対の基準原点: カメラ相対の基準原点) -> Result<(), レンダラーError> {
     if 範囲.個体数() == 0 {
         return Ok(());
     }
@@ -43,7 +43,7 @@ pub(super) fn 積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画�
         let シャドウpipeline = 台帳.参照する(シャドウのキー)?;
         for 発行 in 材料.プリミティブ発行.iter().filter(|発行| 発行.詳細段番号() == 有効段番号) {
             受け皿.集計.パスへ投入インデックス数を加える(パス, u64::from(区間.描画数()) * u64::from(発行.インデックス数()));
-            let (材質id, 世代内材質解決) = calc材質スロットから大域材質idと世代内材質解決(材料, *発行)?;
+            let (材質id, 世代内材質解決) = try_calc材質スロットから大域材質idと世代内材質解決(材料, *発行)?;
             let シーンのキー = 台帳.シーンのキー(世代内材質解決.変種キー());
             match パス {
                 可視パス::シーン => 受け皿.ジオメトリ.push(ジオメトリ入力 {

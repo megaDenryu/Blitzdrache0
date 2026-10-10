@@ -40,7 +40,7 @@ impl 可視ID列の内容検査 {
         for パス in 可視パス::全パス() {
             let 世代 = self.記録.世代を進める();
             for 段 in 段範囲一覧 {
-                for 可視id in 区間を切り出す(可視id列, 段.パス(パス))?.iter().copied() {
+                for 可視id in try_区間を切り出す(可視id列, 段.パス(パス))?.iter().copied() {
                     match self.記録.初めて見たか(可視id, 世代) {
                         Some(true) => {}
                         Some(false) => return Err(可視ID列Error::パス内で重複する可視ID { パス, 可視id }),
@@ -67,7 +67,7 @@ impl 可視ID列の内容検査 {
 
 /// 区間が列の内側を指していることは`interval_layout`が済ませているが、値を読む地点でも確かめる。
 /// ここで読み外すことはGPUへ書く直前の実装の誤りであり、無言で切り詰めてはならない。
-fn 区間を切り出す(可視id列: &[u32], 区間: パス別描画範囲) -> Result<&[u32], 可視ID列Error> {
+fn try_区間を切り出す(可視id列: &[u32], 区間: パス別描画範囲) -> Result<&[u32], 可視ID列Error> {
     let 開始 = usize::try_from(区間.開始()).unwrap_or(usize::MAX);
     let 件数 = usize::try_from(区間.描画数()).unwrap_or(usize::MAX);
     開始.checked_add(件数).and_then(|終端| 可視id列.get(開始..終端)).ok_or(可視ID列Error::区間が範囲外 { 開始, 列の長さ: 可視id列.len() })

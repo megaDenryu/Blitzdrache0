@@ -32,7 +32,7 @@ impl 重みの控えと写した版 {
     }
 
     /// 次に描くフレームから使う重みを控えへ写し、版を1つ進める。長さが画像と違えば控えも版も変えずに拒む。
-    pub(super) fn set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
+    pub(super) fn try_set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
         if rgba8.len() != self.控え.len() {
             return Err(重みの画像の書き換えError::重みの長さが画像と違う {
                 画像の長さ: self.控え.len(),

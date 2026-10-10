@@ -15,7 +15,7 @@ pub(super) enum 粒子の素材の指定 {
 
 impl 粒子の素材の指定 {
     /// 使う粒子の素材。使わないなら無い。指定していなければ、指定し忘れとして返す。
-    pub(super) fn 使う粒子の素材(self) -> Result<Option<粒子素材>, 生成要求不一致Error> {
+    pub(super) fn try_使う粒子の素材(self) -> Result<Option<粒子素材>, 生成要求不一致Error> {
         match self {
             Self::未指定 => Err(生成要求不一致Error::粒子の素材を指定していない),
             Self::使わない => Ok(None),
@@ -33,7 +33,7 @@ pub(super) enum 重ね描きの指定 {
 
 impl 重ね描きの指定 {
     /// 生成条件へ指定を反映した値。使うならフレーム構成へ重ね描きの処理位置を足す。指定していなければ、指定し忘れとして返す。
-    pub(super) fn 生成条件へ反映した値(self, 生成条件: レンダラーの生成条件) -> Result<レンダラーの生成条件, 生成要求不一致Error> {
+    pub(super) fn try_生成条件へ反映した値(self, 生成条件: レンダラーの生成条件) -> Result<レンダラーの生成条件, 生成要求不一致Error> {
         match self {
             Self::未指定 => Err(生成要求不一致Error::重ね描きを指定していない),
             Self::使わない => Ok(生成条件),

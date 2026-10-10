@@ -32,7 +32,7 @@ pub(in crate::renderer::scene_draw_resources) struct 重みの画像を書き換
 impl 重みの画像を書き換える資源 {
     /// 宣言ごとに1つずつ作る。途中で失敗したときは、そこまでに作ったぶんをすべて解放してからエラーを返す。
     /// 前提: 宣言は描画シーン素材が受け付けたものであり、宣言した描画対象は地表の層の重みの画像を1枚以上持つ。
-    pub(in crate::renderer::scene_draw_resources) fn 宣言ごとに生成する(
+    pub(in crate::renderer::scene_draw_resources) fn try_宣言ごとに生成する(
         確保係: &GPU資源の確保係<'_>, 宣言一覧: &[重みの画像を書き換える描画対象の宣言], 描画対象一覧: &[描画対象素材]
     ) -> Result<Vec<Self>, レンダラーError> {
         let mut 一覧 = Vec::with_capacity(宣言一覧.len());
@@ -76,8 +76,8 @@ impl 重みの画像を書き換える資源 {
     }
 
     /// 次に描くフレームから使う重みを控えへ写し、版を1つ進める。長さが画像と違えば控えを1バイトも変えずに拒む。
-    pub(in crate::renderer::scene_draw_resources) fn set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
-        self.控えと写した版.set重み(rgba8)
+    pub(in crate::renderer::scene_draw_resources) fn try_set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
+        self.控えと写した版.try_set重み(rgba8)
     }
 
     /// このフレームが束縛する世代の画像が最新の版を持っていなければ、控えをこのスロットの書き込み元へ写し、転送の元のバッファを返す。

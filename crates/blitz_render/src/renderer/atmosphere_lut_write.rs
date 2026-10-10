@@ -19,7 +19,7 @@ impl レンダラー {
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
     pub(super) fn try_大気媒体を書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーError> {
         match (self.描画段階資源.大気のベイク済み画像を作るか(), &入力.大気) {
-            (true, Some(大気)) => self.描画段階資源.大気媒体を書き込む(self.環境.device(), フレーム添字, 大気.媒体()),
+            (true, Some(大気)) => self.描画段階資源.try_大気媒体を書き込む(self.環境.device(), フレーム添字, 大気.媒体()),
             (false, None) => Ok(()),
             (true, None) => Err(空Error::入力不一致("大気のベイク済み画像資源があるフレーム構成なのに大気媒体が未指定".to_string()).into()),
             (false, Some(_)) => Err(空Error::入力不一致("大気のベイク済み画像資源の無いフレーム構成に大気媒体が指定された".to_string()).into()),

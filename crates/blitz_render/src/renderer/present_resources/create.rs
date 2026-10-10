@@ -29,7 +29,7 @@ impl 提示資源 {
     ///
     /// 注意: 破棄を先に行うため、生成の失敗はこの束を使用不能な状態のまま残す。呼び出し元は
     /// このエラーをレンダラー全体の続行不能として扱う(blitz_appはフレームループを終了させる)。
-    pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーError> {
+    pub(in crate::renderer) fn try_作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーError> {
         self.破棄する(環境);
         *self = Self::try_new(環境, 要求寸法.ウィンドウ寸法へ(), self.提示の方式)?;
         Ok(())

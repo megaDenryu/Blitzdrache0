@@ -16,14 +16,14 @@ use crate::vulkan::depth_injection::合成深度の注入入力;
 impl レンダラー {
     /// いま描いている画面の画素数。検収はこの寸法で合成深度を焼く。
     /// 幅か高さが1のときに失敗を返すのは、`画像の寸法`が中央差分の隣点を軸ごとに1つ要求するためである。
-    pub fn 画面の寸法(&self) -> Result<画像の寸法, 局所可視性Error> {
+    pub fn try_画面の寸法(&self) -> Result<画像の寸法, 局所可視性Error> {
         let 寸法 = self.シーンの描画寸法の中間画像.寸法();
         画像の寸法::try_new(寸法.幅(), 寸法.高さ())
     }
 
     /// 検収が焼いた合成深度を据える。以降のフレームは深度プリパスの後にこの深度を書き戻してから局所可視度を焼く。
     /// 既に据えてあれば入れ替える。
-    pub fn 合成深度を注入する(&mut self, 深度画像: &深度画像) -> Result<(), レンダラーError> {
+    pub fn try_合成深度を注入する(&mut self, 深度画像: &深度画像) -> Result<(), レンダラーError> {
         let 画面 = self.シーンの描画寸法の中間画像.寸法();
         let 寸法 = 深度画像.寸法();
         if 寸法.toシーンの描画寸法() != 画面 {
@@ -31,11 +31,11 @@ impl レンダラー {
         }
         self.環境.gpuの全作業完了を待つ()?;
         let 確保係 = self.環境.資源の確保係を貸す();
-        self.描画段階資源.set合成深度の注入(&確保係, 深度画像)
+        self.描画段階資源.try_set合成深度の注入(&確保係, 深度画像)
     }
 
     /// そのフレームの転送パスへ渡す入力。据えていなければ`None`であり、パスを1本も積まない。
-    pub(in crate::renderer) fn to合成深度の注入入力(&self) -> Result<Option<合成深度の注入入力>, レンダラーError> {
+    pub(in crate::renderer) fn try_to合成深度の注入入力(&self) -> Result<Option<合成深度の注入入力>, レンダラーError> {
         let Some(入力) = self.描画段階資源.合成深度の注入入力() else {
             return Ok(None);
         };
