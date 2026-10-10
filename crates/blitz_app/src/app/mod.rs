@@ -34,7 +34,7 @@ mod verification_observation;
 mod view_wiring;
 mod visibility;
 mod window_setup;
-use crate::cli::{描画対象の並べ方, 起動モード};
+use crate::cli::描画対象の並べ方;
 use crate::{error::起動Error, input::入力状態};
 use blitz_render::クリアカラー;
 use cloth_wiring::布の配線;
@@ -65,7 +65,6 @@ pub(crate) use {draw_dispatch::時間再構成の突き合わせの要約, strea
 /// `自己操作`は、スモーク実行と個体詳細段探査を1つで持ち、アプリが自分でウィンドウとカメラを動かして決定的な絵を作る。
 pub(crate) struct アプリ {
     据え付け: Option<画面の据え付け>,
-    起動モード: 起動モード,
     一度だけ使う設定: Option<起動時に一度だけ使う設定>, // 起動の途中で`resume`が消費し、以後は`None`
     大域ずらし量: blitz_math::大域ワールド位置,         // `--global-offset`で世界全体へ加える平行移動
     描画対象の並べ方: 描画対象の並べ方,
@@ -74,8 +73,7 @@ pub(crate) struct アプリ {
     世界実行: crate::world_execution::世界実行, // ゲーム世界を進める時間意味ごとの入口と、2つのゲームが共有する状態
     時間進行: time_step::時間進行配線,          // その描画で固定刻みを何本進めるかと、この描画機会の番号と今から進める固定刻みの番号を持つ配線
     クリア色: クリアカラー,
-    天空: time_of_day::天空配線,                              // 空と時刻の配線
-    レンダラーの生成条件: blitz_render::レンダラーの生成条件, // 起動時に1度だけ作り、画面の作り方へ写す
+    天空: time_of_day::天空配線, // 空と時刻の配線
     検収の起動設定: 検収の起動設定,
     検収の観測: 検収の観測,
     計測つまみ: frame::描画の計測つまみ,
