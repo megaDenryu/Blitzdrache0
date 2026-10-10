@@ -59,5 +59,5 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     judgment::check二実行の一致(&一回目, &二回目)?;
     judgment::check一致(&探り)?;
     judgment::check探り色(&探り)?;
-    Ok(summary::要約を組む(&一回目, &探り, &出力先))
+    Ok(一回目.to要約(&探り, &出力先))
 }

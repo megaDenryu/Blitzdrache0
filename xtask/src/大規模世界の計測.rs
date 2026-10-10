@@ -3,7 +3,7 @@
 #[path = "大規模世界の計測/arguments.rs"]
 mod arguments;
 #[path = "大規模世界の計測/launch.rs"]
-pub(crate) mod launch;
+mod launch;
 
 use std::process::ExitCode;
 
@@ -20,7 +20,7 @@ pub(crate) fn 大規模世界の固定経路を計測する(引数一覧: &[Stri
     if 指定.計画だけを表示するか {
         let リポジトリ = crate::リポジトリのパス::リポジトリの中の木を組み立てる();
         let シェーダー = crate::シェーダーの複写::シェーダーの一時コピーのパス::ルートから組み立てる(リポジトリ.シェーダーの置き場().このディレクトリ().clone());
-        let 引数 = launch::起動引数を作る(&指定, シェーダー.入口());
+        let 引数 = 指定.to起動引数(シェーダー.入口());
         println!("[xtask] large-world-bench計画: {}", 引数.join(" "));
         return ExitCode::SUCCESS;
     }

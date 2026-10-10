@@ -52,7 +52,7 @@ fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String
     for 時刻 in &代表時刻一覧 {
         println!("[xtask] hdr-luminance描画: {}", 時刻.名前);
         let 画像 = 実行環境.try_圧縮前の画素で描いて読み戻す(検収の実行名::try_new(時刻.ファイル名)?, &run::時刻の起動指定を組み立てる(時刻.一日内秒))?;
-        let 統計 = statistics::try_集計する(&画像)?;
+        let 統計 = statistics::輝度統計::try_from圧縮前のHDR画像(&画像)?;
         judgment::check値が有限であること(&統計, 時刻.名前)?;
         標本一覧.push((時刻.名前, 統計));
     }
