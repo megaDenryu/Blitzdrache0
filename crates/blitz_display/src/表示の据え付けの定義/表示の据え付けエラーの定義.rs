@@ -2,7 +2,7 @@ use thiserror::Error;
 
 /// 表示の据え付けの生成とUI描画で起こる失敗。
 #[derive(Debug, Error)]
-pub enum 表示の据え付けエラー {
+pub enum 表示の据え付けError {
     /// OSがウィンドウを作れなかった。
     #[error("ウィンドウの生成に失敗した: {0}")]
     ウィンドウ生成失敗(#[from] winit::error::OsError),
@@ -11,7 +11,7 @@ pub enum 表示の据え付けエラー {
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     /// 埋め込みシェーダーを組み立てられなかった。
     #[error(transparent)]
-    埋め込みシェーダーの組み立て失敗(#[from] crate::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てエラー),
+    埋め込みシェーダーの組み立て失敗(#[from] crate::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てError),
     /// eguiの画像をUIテクスチャ素材へ変換できなかった。
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材エラー),

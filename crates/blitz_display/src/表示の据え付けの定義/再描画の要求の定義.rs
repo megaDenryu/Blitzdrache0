@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::有限の待ち時間の定義::{有限の待ち時間, 有限の待ち時間エラー};
+use super::有限の待ち時間の定義::{有限の待ち時間, 有限の待ち時間Error};
 
 /// UIが求める次の描画の時期。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,8 +23,8 @@ impl 再描画の要求 {
     pub(super) fn eguiの待ち時間から作る(待ち時間: Duration) -> Self {
         match 有限の待ち時間::生成する(待ち時間) {
             Ok(有限) => Self::待つ(有限),
-            Err(有限の待ち時間エラー::ゼロの待ち時間) => Self::直ちに,
-            Err(有限の待ち時間エラー::最大の待ち時間) => Self::要求なし,
+            Err(有限の待ち時間Error::ゼロの待ち時間) => Self::直ちに,
+            Err(有限の待ち時間Error::最大の待ち時間) => Self::要求なし,
         }
     }
 

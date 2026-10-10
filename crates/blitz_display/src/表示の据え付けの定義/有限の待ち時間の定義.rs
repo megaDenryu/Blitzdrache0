@@ -13,7 +13,7 @@ impl MValueObject for 有限の待ち時間 {}
 
 /// 有限の待ち時間に当たらない長さ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 有限の待ち時間エラー {
+pub enum 有限の待ち時間Error {
     /// 長さがゼロであり、待たずに描く要求に当たる。
     #[error("待ち時間がゼロである(直ちに描く要求は 再描画の要求::直ちに で表す)")]
     ゼロの待ち時間,
@@ -22,17 +22,17 @@ pub enum 有限の待ち時間エラー {
     最大の待ち時間,
 }
 
-impl M不変Data for 有限の待ち時間エラー {}
-impl MValueObject for 有限の待ち時間エラー {}
+impl M不変Data for 有限の待ち時間Error {}
+impl MValueObject for 有限の待ち時間Error {}
 
 impl 有限の待ち時間 {
     /// ゼロとDuration::MAXを拒んで有限の待ち時間を作る。
-    pub fn 生成する(長さ: Duration) -> Result<Self, 有限の待ち時間エラー> {
+    pub fn 生成する(長さ: Duration) -> Result<Self, 有限の待ち時間Error> {
         if 長さ.is_zero() {
-            return Err(有限の待ち時間エラー::ゼロの待ち時間);
+            return Err(有限の待ち時間Error::ゼロの待ち時間);
         }
         if 長さ == Duration::MAX {
-            return Err(有限の待ち時間エラー::最大の待ち時間);
+            return Err(有限の待ち時間Error::最大の待ち時間);
         }
         Ok(Self { 長さ })
     }

@@ -5,10 +5,10 @@
 use blitz_render::粒子シェーダー一式;
 use blitz_shader_spirv::粒子;
 
-use super::super::{埋め込みシェーダーの組み立てエラー, 粒子のシェーダーの種類};
+use super::super::{埋め込みシェーダーの組み立てError, 粒子のシェーダーの種類};
 
 // 指定の種類の1組。種類を指定しないときは1組も作らない。
-pub(super) fn 粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーの種類>) -> Result<Option<粒子シェーダー一式>, 埋め込みシェーダーの組み立てエラー> {
+pub(super) fn 粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーの種類>) -> Result<Option<粒子シェーダー一式>, 埋め込みシェーダーの組み立てError> {
     let 一式 = match 種類 {
         None => None,
         Some(粒子のシェーダーの種類::粒子トイ) => Some(super::super::埋め込みシェーダーの組み立て::粒子シェーダー一式を生成する(

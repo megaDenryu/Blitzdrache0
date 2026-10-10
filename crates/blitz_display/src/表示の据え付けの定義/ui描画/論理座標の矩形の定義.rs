@@ -30,21 +30,21 @@ impl MValueObject for 論理座標の矩形 {}
 
 /// eguiの矩形を論理座標の矩形にできない理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 論理座標の矩形エラー {
+pub enum 論理座標の矩形Error {
     /// 角の座標のどれかが非数であり、物理画素のどこへ丸めるかが決まらない。
     #[error("矩形の角の座標に非数がある: {0:?}")]
     非数の座標(egui::Rect),
 }
 
-impl M不変Data for 論理座標の矩形エラー {}
-impl MValueObject for 論理座標の矩形エラー {}
+impl M不変Data for 論理座標の矩形Error {}
+impl MValueObject for 論理座標の矩形Error {}
 
 impl 論理座標の矩形 {
     /// eguiの論理座標の矩形(最小の角が左上、最大の角が右下)から作る。角の座標のどれかが非数なら拒む。
-    pub fn eguiの矩形から作る(eguiの矩形: egui::Rect) -> Result<Self, 論理座標の矩形エラー> {
+    pub fn eguiの矩形から作る(eguiの矩形: egui::Rect) -> Result<Self, 論理座標の矩形Error> {
         let 角の座標 = [eguiの矩形.min.x, eguiの矩形.min.y, eguiの矩形.max.x, eguiの矩形.max.y];
         if 角の座標.iter().any(|座標| 座標.is_nan()) {
-            return Err(論理座標の矩形エラー::非数の座標(eguiの矩形));
+            return Err(論理座標の矩形Error::非数の座標(eguiの矩形));
         }
         Ok(Self { eguiの矩形 })
     }

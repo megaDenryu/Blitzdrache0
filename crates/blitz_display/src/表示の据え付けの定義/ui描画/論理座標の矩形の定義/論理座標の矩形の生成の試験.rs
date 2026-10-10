@@ -3,13 +3,13 @@
 use blitz_render::ウィンドウ寸法;
 
 use super::super::点あたり画素数;
-use super::{論理座標の矩形, 論理座標の矩形エラー};
+use super::{論理座標の矩形, 論理座標の矩形Error};
 
 #[test]
 fn 非数の座標を持つ矩形は型付きのエラーで拒む() {
     for 角の座標 in [[f32::NAN, 0.0, 10.0, 10.0], [0.0, f32::NAN, 10.0, 10.0], [0.0, 0.0, f32::NAN, 10.0], [0.0, 0.0, 10.0, f32::NAN]] {
         let eguiの矩形 = egui::Rect::from_min_max(egui::pos2(角の座標[0], 角の座標[1]), egui::pos2(角の座標[2], 角の座標[3]));
-        assert!(matches!(論理座標の矩形::eguiの矩形から作る(eguiの矩形), Err(論理座標の矩形エラー::非数の座標(_))), "{角の座標:?}");
+        assert!(matches!(論理座標の矩形::eguiの矩形から作る(eguiの矩形), Err(論理座標の矩形Error::非数の座標(_))), "{角の座標:?}");
     }
 }
 

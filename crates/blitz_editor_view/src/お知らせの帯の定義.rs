@@ -13,7 +13,7 @@ mod お知らせの帯の試験;
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けの定義::{再描画の要求, 有限の待ち時間, 有限の待ち時間エラー};
+use blitz_display::表示の据え付けの定義::{再描画の要求, 有限の待ち時間, 有限の待ち時間Error};
 use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 use sengen_egui::{ノード, パネル, パネルの位置, 子, 文字表示};
 
@@ -81,8 +81,8 @@ impl お知らせの帯 {
         };
         match 有限の待ち時間::生成する(消える時刻.saturating_duration_since(今)) {
             Ok(待ち時間) => 再描画の要求::待つ(待ち時間),
-            Err(有限の待ち時間エラー::ゼロの待ち時間) => 再描画の要求::直ちに,
-            Err(有限の待ち時間エラー::最大の待ち時間) => 再描画の要求::要求なし,
+            Err(有限の待ち時間Error::ゼロの待ち時間) => 再描画の要求::直ちに,
+            Err(有限の待ち時間Error::最大の待ち時間) => 再描画の要求::要求なし,
         }
     }
 

@@ -30,16 +30,16 @@ impl M不変Data for 画像の部分更新 {}
 
 // 画素の長さが寸法の幅×高さ×4と合わない。
 #[derive(Debug, thiserror::Error)]
-pub(super) enum 画像の部分更新エラー {
+pub(super) enum 画像の部分更新Error {
     #[error("画像の部分更新の画素の長さ{実際の長さ}が寸法{寸法:?}の幅×高さ×4と合わない")]
     画素の長さが寸法と合わない { 寸法: [usize; 2], 実際の長さ: usize },
 }
 
 impl 画像の部分更新 {
-    pub(super) fn 生成する(寸法: [usize; 2], rgba8: Vec<u8>) -> Result<Self, 画像の部分更新エラー> {
+    pub(super) fn 生成する(寸法: [usize; 2], rgba8: Vec<u8>) -> Result<Self, 画像の部分更新Error> {
         let 期待する長さ = 寸法[0].checked_mul(寸法[1]).and_then(|画素数| 画素数.checked_mul(4));
         if 期待する長さ != Some(rgba8.len()) {
-            return Err(画像の部分更新エラー::画素の長さが寸法と合わない { 寸法, 実際の長さ: rgba8.len() });
+            return Err(画像の部分更新Error::画素の長さが寸法と合わない { 寸法, 実際の長さ: rgba8.len() });
         }
         Ok(Self { 寸法, rgba8 })
     }

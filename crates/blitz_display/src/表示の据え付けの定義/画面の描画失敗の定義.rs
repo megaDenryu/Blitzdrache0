@@ -1,36 +1,36 @@
-use super::{画面の応答, 表示の据え付けエラー};
+use super::{画面の応答, 表示の据え付けError};
 
 /// 画面を実行した後の変換またはGPUへの反映の失敗と、その画面の最後の応答。
-pub struct 画面の描画失敗<操作> {
+pub struct 画面の描画Error<操作> {
     応答: 画面の応答<操作>,
-    原因: 表示の据え付けエラー,
+    原因: 表示の据え付けError,
 }
 
-impl<操作> std::fmt::Debug for 画面の描画失敗<操作> {
+impl<操作> std::fmt::Debug for 画面の描画Error<操作> {
     fn fmt(&self, 表記: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         表記.debug_struct("画面の描画失敗").field("原因", &self.原因).finish_non_exhaustive()
     }
 }
 
-impl<操作> std::fmt::Display for 画面の描画失敗<操作> {
+impl<操作> std::fmt::Display for 画面の描画Error<操作> {
     fn fmt(&self, 表記: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         std::fmt::Display::fmt(&self.原因, 表記)
     }
 }
 
-impl<操作> std::error::Error for 画面の描画失敗<操作> {
+impl<操作> std::error::Error for 画面の描画Error<操作> {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         Some(&self.原因)
     }
 }
 
-impl<操作> 画面の描画失敗<操作> {
-    pub(super) fn 生成する(応答: 画面の応答<操作>, 原因: 表示の据え付けエラー) -> Self {
+impl<操作> 画面の描画Error<操作> {
+    pub(super) fn 生成する(応答: 画面の応答<操作>, 原因: 表示の据え付けError) -> Self {
         Self { 応答, 原因 }
     }
 
     /// 描画が失敗しても操作を同じフレームで適用できるよう、応答と原因を渡す。
-    pub fn 応答と原因を引き取る(self) -> (画面の応答<操作>, 表示の据え付けエラー) {
+    pub fn 応答と原因を引き取る(self) -> (画面の応答<操作>, 表示の据え付けError) {
         (self.応答, self.原因)
     }
 }

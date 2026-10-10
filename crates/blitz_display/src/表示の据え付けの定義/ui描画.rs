@@ -38,13 +38,13 @@ pub use ui描画の変換器の定義::{UIへ描く画面, UI描画の変換器}
 pub use 点あたり画素数の定義::点あたり画素数;
 pub use 物理画素の実数の定義::物理画素の実数;
 use 論理座標の実数の定義::論理座標の実数;
-pub use 論理座標の矩形の定義::{論理座標の矩形, 論理座標の矩形エラー};
+pub use 論理座標の矩形の定義::{論理座標の矩形, 論理座標の矩形Error};
 
 use std::sync::Arc;
 use winit::event::WindowEvent;
 use winit::window::Window;
 
-use super::{UIイベントの応答, UI入力の扱い, 画面の描画失敗};
+use super::{UIイベントの応答, UI入力の扱い, 画面の描画Error};
 
 // UIの入力と変換は、egui-winitが入力とOSへの出力に使うウィンドウの複製を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つ表示の据え付けである。
 pub(super) struct UI描画の入力と変換 {
@@ -77,7 +77,7 @@ impl UI描画の入力と変換 {
     }
 
     // winitの入力を取り出して画面を描き、OSへの出力をウィンドウへ反映して、GPUへ反映する前の成果を返す。
-    pub(super) fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画失敗<画面::操作>> {
+    pub(super) fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
         let mut 成果 = self.変換器.画面を描いて変換する(画面, 入力)?;
         self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.osへの出力を引き取る());

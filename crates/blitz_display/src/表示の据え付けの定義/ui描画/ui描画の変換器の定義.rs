@@ -1,6 +1,6 @@
 //! GPUにもウィンドウにも触れないeguiの描画変換。固定入力の試験も本番と同じ変換を通す。
 
-use super::super::{再描画の要求, 画面の応答, 画面の描画失敗};
+use super::super::{再描画の要求, 画面の応答, 画面の描画Error};
 use super::ui描画の変換の成果の定義::UI描画の変換の成果;
 use super::テクスチャミラーの定義::テクスチャミラー;
 use super::図形一覧の描画データへの変換;
@@ -30,7 +30,7 @@ impl UI描画の変換器 {
     }
 
     /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。
-    pub fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画失敗<画面::操作>> {
+    pub fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 応答 = None;
         let 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.uiを描く(コンテキスト)));
         // egui::Context::runは少なくとも1回画面を実行する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
@@ -39,7 +39,7 @@ impl UI描画の変換器 {
         let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
         let テクスチャの更新一覧 = match self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta) {
             Ok(更新) => 更新,
-            Err(原因) => return Err(画面の描画失敗::生成する(応答, 原因.into())),
+            Err(原因) => return Err(画面の描画Error::生成する(応答, 原因.into())),
         };
         let 図形一覧 = self.コンテキスト.tessellate(出力.shapes, 出力.pixels_per_point);
         let 倍率 = 点あたり画素数::eguiの実行の倍率から作る(出力.pixels_per_point);
