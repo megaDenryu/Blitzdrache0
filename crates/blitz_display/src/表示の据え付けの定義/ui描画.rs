@@ -77,9 +77,9 @@ impl UI描画の入力と変換 {
     }
 
     // winitの入力を取り出して画面を描き、OSへの出力をウィンドウへ反映して、GPUへ反映する前の成果を返す。
-    pub(super) fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
+    pub(super) fn try_画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
-        let mut 成果 = self.変換器.画面を描いて変換する(画面, 入力)?;
+        let mut 成果 = self.変換器.try_画面を描いて変換する(画面, 入力)?;
         self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.osへの出力を引き取る());
         Ok(成果)
     }

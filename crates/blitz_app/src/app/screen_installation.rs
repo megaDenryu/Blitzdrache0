@@ -81,7 +81,7 @@ impl 画面の据え付け {
         if 内容.重ねるものが無いか() {
             return Ok(None);
         }
-        match self.表示.ui描画データを作る(&mut 内容) {
+        match self.表示.try_ui描画データを作る(&mut 内容) {
             Ok(成果) => {
                 let 再描画の要求 = 成果.再描画の要求();
                 let (応答, 描画データ) = 成果.into応答と描画データ();

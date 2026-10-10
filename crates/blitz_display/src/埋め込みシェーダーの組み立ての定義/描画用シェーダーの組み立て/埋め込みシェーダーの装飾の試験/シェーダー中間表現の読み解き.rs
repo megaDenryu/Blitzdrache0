@@ -15,8 +15,8 @@ const 命令コード_名前指定: u16 = 5;
 const 命令コード_装飾指定: u16 = 71;
 const 魔法数: u32 = 0x0723_0203;
 
-pub(super) fn 命令へ読み解く(spirv: &[u8]) -> Result<Vec<命令>, シェーダー中間表現の読み解きError> {
-    let 語一覧 = 語へ分解する(spirv)?;
+pub(super) fn try_命令へ読み解く(spirv: &[u8]) -> Result<Vec<命令>, シェーダー中間表現の読み解きError> {
+    let 語一覧 = try_語へ分解する(spirv)?;
     let mut 命令一覧 = Vec::new();
     let mut 位置 = 5usize;
     while 位置 < 語一覧.len() {
@@ -35,7 +35,7 @@ pub(super) fn 命令へ読み解く(spirv: &[u8]) -> Result<Vec<命令>, シェ�
 }
 
 // OpNameの語は[対象id, 文字列...]の順に並ぶ。文字列はナル終端のUTF-8を語へ詰めたものである。
-pub(super) fn 名前からidを参照する(命令一覧: &[命令], 名前: &str) -> Result<u32, シェーダー中間表現の読み解きError> {
+pub(super) fn try_名前からidを参照する(命令一覧: &[命令], 名前: &str) -> Result<u32, シェーダー中間表現の読み解きError> {
     for 命令 in 命令一覧 {
         if 命令.命令コード != 命令コード_名前指定 || 命令.語一覧.is_empty() {
             continue;
@@ -52,7 +52,7 @@ const 装飾種別_組み込み変数: u32 = 11;
 const 組み込み変数種別_位置: u32 = 0;
 
 // 位置の組み込み出力として装飾された変数のid。頂点段のSPIR-Vには必ず1つある。
-pub(super) fn 位置の組み込み出力のidを参照する(命令一覧: &[命令]) -> Result<u32, シェーダー中間表現の読み解きError> {
+pub(super) fn try_位置の組み込み出力のidを参照する(命令一覧: &[命令]) -> Result<u32, シェーダー中間表現の読み解きError> {
     命令一覧
         .iter()
         .filter(|命令| 命令.命令コード == 命令コード_装飾指定 && 命令.語一覧.len() >= 3)
@@ -70,7 +70,7 @@ pub(super) fn 装飾の付いたidを集める(命令一覧: &[命令], 装飾: 
         .collect()
 }
 
-fn 語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, シェーダー中間表現の読み解きError> {
+fn try_語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, シェーダー中間表現の読み解きError> {
     if !spirv.len().is_multiple_of(4) || spirv.len() < 20 {
         return Err(シェーダー中間表現の読み解きError::語の並びとして読めないバイト長 { バイト長: spirv.len() });
     }

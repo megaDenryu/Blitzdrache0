@@ -8,7 +8,7 @@
 
 use blitz_shader_spirv::シーン描画;
 
-use super::材質テクスチャ表の非一様な参照の集計::集計する;
+use super::材質テクスチャ表の非一様な参照の集計::try_集計する;
 
 // 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
 const 材質テクスチャ表の変数名: &str = "materialTextures";
@@ -24,7 +24,7 @@ fn 遠方環境の画素段の材質テクスチャ表への参照はすべて�
 }
 
 fn 装飾が全参照へ付くことを確かめる(spirv: &blitz_shader_spirv::画素段のSPIRV, 契約名: &str) {
-    let 集計 = match 集計する(spirv.バイト列(), 材質テクスチャ表の変数名) {
+    let 集計 = match try_集計する(spirv.バイト列(), 材質テクスチャ表の変数名) {
         Ok(集計) => 集計,
         Err(誤り) => panic!("{契約名}の契約のシーンの画素段のSPIR-Vを読めない: {誤り}"),
     };

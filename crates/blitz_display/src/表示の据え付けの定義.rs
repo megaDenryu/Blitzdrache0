@@ -61,7 +61,7 @@ impl 表示の据え付け {
     /// ウィンドウを作り、描画束を1つも持たないレンダラーとeguiを据える。イベントループはこの生成のあいだだけ借りる。
     pub fn try_new(event_loop: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件) -> Result<Self, 表示の据え付けError> {
         let ウィンドウ = Arc::new(event_loop.create_window(属性)?);
-        let レンダラー = 条件.レンダラーを生成する(Arc::clone(&ウィンドウ), ウィンドウの物理寸法(&ウィンドウ))?;
+        let レンダラー = 条件.try_レンダラーを生成する(Arc::clone(&ウィンドウ), ウィンドウの物理寸法(&ウィンドウ))?;
         let ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウィンドウ));
         Ok(Self { レンダラー, ui, ウィンドウ })
     }
@@ -102,17 +102,17 @@ impl 表示の据え付け {
     }
 
     /// 画面を描き、OSへの出力とUIテクスチャの更新を反映して、UI描画データと最後の画面の応答と再描画の要求を返す。重ねる画面が無いフレームは、呼び出し側がこのメソッドを呼ばない。
-    pub fn ui描画データを作る<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
-        let mut 成果 = self.ui.画面を描いて変換する(画面)?;
+    pub fn try_ui描画データを作る<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
+        let mut 成果 = self.ui.try_画面を描いて変換する(画面)?;
         for 更新 in 成果.テクスチャの更新一覧を引き取る() {
-            if let Err(原因) = self.apply_uiテクスチャの更新(更新) {
+            if let Err(原因) = self.try_apply_uiテクスチャの更新(更新) {
                 return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
             }
         }
         Ok(成果.into_uiの描画成果())
     }
 
-    fn apply_uiテクスチャの更新(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーError> {
+    fn try_apply_uiテクスチャの更新(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーError> {
         match 更新 {
             ui描画::UIテクスチャの更新::登録(識別子, 素材, 補間) => self.レンダラー.uiテクスチャを登録する(識別子, 素材, 補間),
             ui描画::UIテクスチャの更新::部分の書き換え(識別子, 位置, 素材) => self.レンダラー.set_uiテクスチャの一部(識別子, 位置, 素材),

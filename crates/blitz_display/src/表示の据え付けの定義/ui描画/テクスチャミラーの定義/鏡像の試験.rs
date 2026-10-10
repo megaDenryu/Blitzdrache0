@@ -35,7 +35,7 @@ fn 差分1件を反映する(ミラー: &mut テクスチャミラー, 差分: e
         set: vec![(egui::TextureId::Managed(3), 差分)],
         free: Vec::new(),
     };
-    ミラー.差分を反映して更新の列を作る(&差分の列).unwrap_or_else(|誤り| panic!("{誤り}"))
+    ミラー.try_差分を反映して更新の列を作る(&差分の列).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
 
 #[test]

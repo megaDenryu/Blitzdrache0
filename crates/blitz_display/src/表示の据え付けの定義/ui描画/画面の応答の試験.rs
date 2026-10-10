@@ -21,7 +21,7 @@ impl UIへ描く画面 for 複数回描く画面 {
 fn 複数回の実行の操作を連結せず最後の応答だけを返す() {
     let mut 変換器 = UI描画の変換器::new(egui::Context::default());
     let mut 画面 = 複数回描く画面 { 実行回数: 0 };
-    let 成果 = 変換器.画面を描いて変換する(&mut 画面, egui::RawInput::default()).unwrap_or_else(|失敗| panic!("{失敗}"));
+    let 成果 = 変換器.try_画面を描いて変換する(&mut 画面, egui::RawInput::default()).unwrap_or_else(|失敗| panic!("{失敗}"));
     assert_eq!(画面.実行回数, 2);
     assert_eq!(成果.into画面の応答().into操作(), vec![2]);
 }

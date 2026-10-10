@@ -40,7 +40,7 @@ impl 鏡像 {
         }
     }
 
-    fn uiテクスチャ素材を作る(&self) -> Result<blitz_render::UIテクスチャ素材, blitz_render::UIテクスチャ素材の生成Error> {
+    fn try_uiテクスチャ素材を作る(&self) -> Result<blitz_render::UIテクスチャ素材, blitz_render::UIテクスチャ素材の生成Error> {
         blitz_render::UIテクスチャ素材::try_new(to_u32の画素数(self.幅), to_u32の画素数(self.高さ), self.rgba8.clone())
     }
 }
@@ -55,7 +55,7 @@ impl テクスチャミラー {
     }
 
     // 差分1件を鏡へ反映し、レンダラーへ送る更新を作る。鏡の寸法と同じ全体の差分と、鏡のある画像への部分の差分は部分の書き換えになり、それ以外は登録になる。
-    fn 反映して更新を作る(&mut self, id: egui::TextureId, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
+    fn try_反映して更新を作る(&mut self, id: egui::TextureId, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
         let パッチ = 画像の部分更新::new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
         let 識別子 = テクスチャ識別子の変換::to_uiテクスチャid(id);
         let 書き込み位置 = match (差分.pos, self.表.get(&id)) {
@@ -65,7 +65,7 @@ impl テクスチャミラー {
         };
         let Some(位置) = 書き込み位置 else {
             let 鏡 = 鏡像::from全体の画像(パッチ);
-            let 素材 = 鏡.uiテクスチャ素材を作る()?;
+            let 素材 = 鏡.try_uiテクスチャ素材を作る()?;
             self.表.insert(id, 鏡);
             let 補間 = テクスチャの補間の変換::to_uiテクスチャの補間(差分.options);
             return Ok(UIテクスチャの更新::登録(識別子, 素材, 補間));
@@ -80,10 +80,10 @@ impl テクスチャミラー {
     }
 
     // 差分の登録(部分更新を含む)を鏡へ反映して更新へ写し、続けて削除を写す。並びはeguiの差分の並びを保つ。
-    pub(super) fn 差分を反映して更新の列を作る(&mut self, 差分: &egui::TexturesDelta) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材の生成Error> {
+    pub(super) fn try_差分を反映して更新の列を作る(&mut self, 差分: &egui::TexturesDelta) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材の生成Error> {
         let mut 更新の列 = Vec::with_capacity(差分.set.len() + 差分.free.len());
         for (id, 画像の差分) in &差分.set {
-            更新の列.push(self.反映して更新を作る(*id, 画像の差分)?);
+            更新の列.push(self.try_反映して更新を作る(*id, 画像の差分)?);
         }
         for id in &差分.free {
             self.表.remove(id);

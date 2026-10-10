@@ -8,20 +8,20 @@ use blitz_shader_spirv::粒子;
 use super::super::{埋め込みシェーダーの組み立てError, 粒子のシェーダーKind};
 
 // 指定の種類の1組。種類を指定しないときは1組も作らない。
-pub(super) fn 粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーKind>) -> Result<Option<粒子シェーダー>, 埋め込みシェーダーの組み立てError> {
+pub(super) fn try_粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーKind>) -> Result<Option<粒子シェーダー>, 埋め込みシェーダーの組み立てError> {
     let 一式 = match 種類 {
         None => None,
-        Some(粒子のシェーダーKind::粒子トイ) => Some(super::super::埋め込みシェーダーの組み立て::粒子シェーダー一式を生成する(
+        Some(粒子のシェーダーKind::粒子トイ) => Some(super::super::埋め込みシェーダーの組み立て::try_粒子シェーダー一式を生成する(
             &粒子::粒子コンピュートSPIRV,
             &粒子::粒子頂点SPIRV,
             &粒子::粒子画素段SPIRV,
         )?),
-        Some(粒子のシェーダーKind::表面流) => Some(super::super::埋め込みシェーダーの組み立て::粒子シェーダー一式を生成する(
+        Some(粒子のシェーダーKind::表面流) => Some(super::super::埋め込みシェーダーの組み立て::try_粒子シェーダー一式を生成する(
             &粒子::表面流コンピュートSPIRV,
             &粒子::表面流頂点SPIRV,
             &粒子::表面流画素段SPIRV,
         )?),
-        Some(粒子のシェーダーKind::粒子法流体) => Some(super::super::埋め込みシェーダーの組み立て::粒子シェーダー一式を生成する(
+        Some(粒子のシェーダーKind::粒子法流体) => Some(super::super::埋め込みシェーダーの組み立て::try_粒子シェーダー一式を生成する(
             &粒子::SPHコンピュートSPIRV,
             &粒子::SPH頂点SPIRV,
             &粒子::SPH画素段SPIRV,

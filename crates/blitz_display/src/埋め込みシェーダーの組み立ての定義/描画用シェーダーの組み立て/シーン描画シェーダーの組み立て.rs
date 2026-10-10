@@ -12,6 +12,6 @@ use blitz_shader_spirv::シーン描画;
 use super::super::埋め込みシェーダーの組み立てError;
 use super::super::契約と材質変種ごとの画素段のspirv::契約と材質変種ごとの画素段のSPIRV;
 
-pub(super) fn 契約別のシーン描画シェーダーを組む() -> Result<契約別のシーン描画シェーダー, 埋め込みシェーダーの組み立てError> {
-    super::super::埋め込みシェーダーの組み立て::契約別のシーン描画シェーダーを生成する(&シーン描画::頂点SPIRV, &契約と材質変種ごとの画素段のSPIRV::fromシーン描画の静的値())
+pub(super) fn try_契約別のシーン描画シェーダーを組む() -> Result<契約別のシーン描画シェーダー, 埋め込みシェーダーの組み立てError> {
+    super::super::埋め込みシェーダーの組み立て::try_契約別のシーン描画シェーダーを生成する(&シーン描画::頂点SPIRV, &契約と材質変種ごとの画素段のSPIRV::fromシーン描画の静的値())
 }

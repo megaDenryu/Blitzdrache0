@@ -10,7 +10,7 @@
 
 use blitz_shader_spirv::自動露出;
 
-use super::シェーダー中間表現の読み解き::{命令へ読み解く, 装飾の付いたidを集める};
+use super::シェーダー中間表現の読み解き::{try_命令へ読み解く, 装飾の付いたidを集める};
 
 const 融合しうる命令コード一覧: [u16; 3] = [129, 131, 133]; // 融合しうる単精度の演算の命令コード。SPIR-VのOpFAdd・OpFSub・OpFMulである。
 const 装飾_NO_CONTRACTION: u32 = 42; // SPIR-Vの装飾NoContractionの値。
@@ -26,7 +26,7 @@ fn 導出と適応の単精度の四則はすべて融合しない装飾が付�
 }
 
 fn 装飾が全演算へ付くことを確かめる(spirv: &blitz_shader_spirv::コンピュートシェーダーのSPIRV, エントリ名: &str) {
-    let 命令一覧 = match 命令へ読み解く(spirv.バイト列()) {
+    let 命令一覧 = match try_命令へ読み解く(spirv.バイト列()) {
         Ok(一覧) => 一覧,
         Err(誤り) => panic!("{エントリ名}のSPIR-Vを読めない: {誤り}"),
     };

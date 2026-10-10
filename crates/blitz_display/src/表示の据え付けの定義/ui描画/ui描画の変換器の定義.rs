@@ -30,14 +30,14 @@ impl UI描画の変換器 {
     }
 
     /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。
-    pub fn 画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
+    pub fn try_画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 応答 = None;
         let 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.uiを描く(コンテキスト)));
         // egui::Context::runは少なくとも1回画面を実行する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
         let 応答 = 応答.unwrap_or_else(|| panic!("eguiが画面を実行しなかった"));
         let eguiの要求 = 出力.viewport_output.get(&egui::ViewportId::ROOT).map_or(再描画の要求::要求なし, |出力| 再描画の要求::from_eguiの待ち時間(出力.repaint_delay));
         let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
-        let テクスチャの更新一覧 = match self.ミラー.差分を反映して更新の列を作る(&出力.textures_delta) {
+        let テクスチャの更新一覧 = match self.ミラー.try_差分を反映して更新の列を作る(&出力.textures_delta) {
             Ok(更新) => 更新,
             Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
         };
