@@ -24,6 +24,7 @@ impl 直方体自身の座標軸 {
     }
 
     /// 巡回の順で次に来る軸。x軸の次はy軸、y軸の次はz軸、z軸の次はx軸である。
+    #[must_use]
     pub fn 次の軸(self) -> Self {
         match self {
             Self::X軸 => Self::Y軸,

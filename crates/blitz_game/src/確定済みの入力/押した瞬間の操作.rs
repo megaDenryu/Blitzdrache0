@@ -25,22 +25,26 @@ impl 押した瞬間の操作の入力 {
         Self::default()
     }
 
+    #[must_use]
     pub fn 決定操作を押した瞬間かを置き換えた入力(self, 決定操作を押した瞬間か: bool) -> Self {
         Self { 決定操作を押した瞬間か, ..self }
     }
 
+    #[must_use]
     pub fn キャンセル操作を押した瞬間かを置き換えた入力(self, キャンセル操作を押した瞬間か: bool) -> Self {
         Self {
             キャンセル操作を押した瞬間か, ..self
         }
     }
 
+    #[must_use]
     pub fn ジャンプ操作を押した瞬間かを置き換えた入力(self, ジャンプ操作を押した瞬間か: bool) -> Self {
         Self {
             ジャンプ操作を押した瞬間か, ..self
         }
     }
 
+    #[must_use]
     pub fn カメラの系統を切り替える操作を押した瞬間かを置き換えた入力(self, カメラの系統を切り替える操作を押した瞬間か: bool) -> Self {
         Self {
             カメラの系統を切り替える操作を押した瞬間か,

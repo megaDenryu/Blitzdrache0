@@ -40,6 +40,7 @@ impl ビュー空間の向き {
         self.成分[0] * 相手.成分[0] + self.成分[1] * 相手.成分[1] + self.成分[2] * 相手.成分[2]
     }
 
+    #[must_use]
     pub fn 反転する(self) -> Self {
         Self {
             成分: [-self.成分[0], -self.成分[1], -self.成分[2]],

@@ -9,6 +9,7 @@ use crate::cascade::{多段, 多段設定};
 
 impl ライティング入力 {
     /// 多段の設定だけを差し替えた値を返す。光と影の再構築パラメータは変えない。
+    #[must_use]
     pub fn with多段設定(self, 多段設定: 多段設定) -> Self {
         Self { 多段設定, ..self }
     }

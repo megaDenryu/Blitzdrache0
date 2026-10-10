@@ -23,30 +23,35 @@ impl 押しっぱなし操作入力 {
         Self::default()
     }
 
+    #[must_use]
     pub fn 前へ進む操作を押しているかを置き換えた入力(self, 前へ進む操作を押しているか: bool) -> Self {
         Self {
             前へ進む操作を押しているか, ..self
         }
     }
 
+    #[must_use]
     pub fn 後ろへ下がる操作を押しているかを置き換えた入力(self, 後ろへ下がる操作を押しているか: bool) -> Self {
         Self {
             後ろへ下がる操作を押しているか, ..self
         }
     }
 
+    #[must_use]
     pub fn 左へ寄る操作を押しているかを置き換えた入力(self, 左へ寄る操作を押しているか: bool) -> Self {
         Self {
             左へ寄る操作を押しているか, ..self
         }
     }
 
+    #[must_use]
     pub fn 右へ寄る操作を押しているかを置き換えた入力(self, 右へ寄る操作を押しているか: bool) -> Self {
         Self {
             右へ寄る操作を押しているか, ..self
         }
     }
 
+    #[must_use]
     pub fn 走る操作を押しているかを置き換えた入力(self, 走る操作を押しているか: bool) -> Self {
         Self { 走る操作を押しているか, ..self }
     }

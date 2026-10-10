@@ -22,11 +22,13 @@ impl 提示の寸法 {
     }
 
     /// 幅だけを置き換えた寸法。
+    #[must_use]
     pub fn 幅を置き換える(self, 幅: u32) -> Self {
         Self(vk::Extent2D { width: 幅, ..self.0 })
     }
 
     /// 高さだけを置き換えた寸法。
+    #[must_use]
     pub fn 高さを置き換える(self, 高さ: u32) -> Self {
         Self(vk::Extent2D { height: 高さ, ..self.0 })
     }

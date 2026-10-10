@@ -14,6 +14,7 @@ impl 問い合わせ件数 {
         Self(0)
     }
 
+    #[must_use]
     pub fn calc一件数えた件数(self) -> Self {
         Self(self.0.saturating_add(1))
     }

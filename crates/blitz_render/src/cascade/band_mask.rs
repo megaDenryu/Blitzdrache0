@@ -19,6 +19,7 @@ impl 距離区分マスク {
         距離区分番号::全距離区分().into_iter().fold(Self::default(), Self::距離区分を立てる)
     }
 
+    #[must_use]
     pub fn 距離区分を立てる(self, 番号: 距離区分番号) -> Self {
         Self {
             ビット列: self.ビット列 | Self::ビット(番号)
