@@ -27,6 +27,7 @@ impl 升目の宣言 {
         }
     }
 
+    #[must_use]
     pub fn with側面の値(mut self, 側面: 升目の側面, 値: はめ口の値) -> Self {
         if let Some(枠) = self.側面ごとのはめ口の値.get_mut(側面.添字()) {
             *枠 = 値;
@@ -34,11 +35,13 @@ impl 升目の宣言 {
         self
     }
 
+    #[must_use]
     pub fn with床(mut self, 床: 升目の床) -> Self {
         self.床 = 床;
         self
     }
 
+    #[must_use]
     pub fn with屋根(mut self, 屋根: 升目の屋根) -> Self {
         self.屋根 = 屋根;
         self

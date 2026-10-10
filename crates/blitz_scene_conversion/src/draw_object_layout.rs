@@ -40,11 +40,13 @@ impl 描画対象の並べ方 {
     }
 
     /// 複製する件数を、渡した件数へ置き換えた並べ方を返す。
+    #[must_use]
     pub fn with件数(self, 件数: 描画対象数) -> Self {
         Self { 件数: Some(件数), ..self }
     }
 
     /// 走査順を、渡した走査順へ置き換えた並べ方を返す。
+    #[must_use]
     pub fn with走査順(self, 走査順: 描画対象の走査順) -> Self {
         Self { 走査順, ..self }
     }
