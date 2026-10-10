@@ -73,7 +73,7 @@ impl 見下ろし図のパネル {
         Self {
             表示面: self.表示面,
             設定: self.設定,
-            ..Self::既定()
+            ..Self::default()
         }
     }
 
