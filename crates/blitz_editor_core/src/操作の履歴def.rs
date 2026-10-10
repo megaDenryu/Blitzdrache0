@@ -5,8 +5,8 @@
 
 use std::collections::VecDeque;
 
-use crate::履歴の項目の定義::{取り消した項目, 適用済みの項目};
-use crate::適用したコマンドの列の定義::適用したコマンドList;
+use crate::履歴の項目def::{取り消した項目, 適用済みの項目};
+use crate::適用したコマンドの列def::適用したコマンドList;
 use crate::{履歴の上限の件数, 履歴の位置, 履歴の通し番号, 編集できるファイル};
 
 pub(crate) struct 操作の履歴<ファイル: 編集できるファイル> {

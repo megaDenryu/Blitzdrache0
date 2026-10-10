@@ -109,5 +109,5 @@ impl 保存先の入出力Error {
 }
 
 #[cfg(test)]
-#[path = "保存先の定義/保存先tests.rs"]
+#[path = "保存先def/保存先tests.rs"]
 mod 保存先tests;
