@@ -37,7 +37,7 @@ impl 胴体の移動Commands {
         Self::new(水平移動の操作::from確定済みの操作入力(入力), ジャンプCommand::from確定済みの操作入力(入力))
     }
 
-    pub fn 水平移動Command(&self) -> 水平移動の操作 {
+    pub fn 水平移動command(&self) -> 水平移動の操作 {
         self.水平移動の操作
     }
 

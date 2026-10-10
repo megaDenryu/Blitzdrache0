@@ -46,7 +46,7 @@ impl 動けた割合 {
     }
 
     /// 世界側が答えた倍精度の割合から作る。狭める境界はここ1箇所である。
-    pub fn from倍精度(値: f64) -> Result<Self, 動けた割合の生成Error> {
+    pub fn try_from倍精度(値: f64) -> Result<Self, 動けた割合の生成Error> {
         let 狭めた = try_to単精度の無次元量(値).map_err(動けた割合の生成Error::単精度へ狭められない)?;
         Self::try_new(狭めた)
     }
@@ -73,7 +73,7 @@ mod tests {
     #[test]
     fn 範囲の内側の値を受理する() {
         assert_eq!(動けた割合::try_new(0.25).map(動けた割合::値), Ok(0.25));
-        assert_eq!(動けた割合::from倍精度(1.0).map(動けた割合::値), Ok(1.0));
+        assert_eq!(動けた割合::try_from倍精度(1.0).map(動けた割合::値), Ok(1.0));
     }
 
     #[test]
@@ -88,6 +88,6 @@ mod tests {
     fn 範囲の外と非有限を拒む() {
         assert_eq!(動けた割合::try_new(1.5), Err(動けた割合の生成Error::範囲外));
         assert_eq!(動けた割合::try_new(-0.1), Err(動けた割合の生成Error::範囲外));
-        assert_eq!(動けた割合::from倍精度(f64::NAN), Err(動けた割合の生成Error::単精度へ狭められない(単位変換Error::非有限値)));
+        assert_eq!(動けた割合::try_from倍精度(f64::NAN), Err(動けた割合の生成Error::単精度へ狭められない(単位変換Error::非有限値)));
     }
 }

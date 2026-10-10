@@ -47,7 +47,7 @@ impl 検査の刻み {
         let mut 観測 = 移動の観測結果::移動を行わなかった刻み();
         let mut 空中を経た = false;
         for _ in 0..回数 {
-            let 結果 = match 規則.足元と移動状態を動かす(世界, 足元, 状態, &self.操作, &self.入力) {
+            let 結果 = match 規則.try_足元と移動状態を動かす(世界, 足元, 状態, &self.操作, &self.入力) {
                 Ok(結果) => 結果,
                 Err(誤り) => match 誤り {},
             };

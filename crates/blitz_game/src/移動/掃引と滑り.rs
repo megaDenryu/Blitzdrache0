@@ -55,19 +55,19 @@ impl 掃引と滑りの反復 {
     }
 
     // 残りが尽きるか上限の回数に達するまで掃引を繰り返す。零の変位では1件も問い合わせない。
-    pub(crate) fn 上限まで反復する<口: 世界の形を尋ねる口 + ?Sized>(mut self, 口: &mut 口, 上限: u32) -> Result<滑りResult, 口::問い合わせError> {
+    pub(crate) fn try_上限まで反復する<口: 世界の形を尋ねる口 + ?Sized>(mut self, 口: &mut 口, 上限: u32) -> Result<滑りResult, 口::問い合わせError> {
         for _ in 0..上限 {
             if self.残りの変位.零か() {
                 break;
             }
-            if let 反復の続きResult::打ち切る(答え) = self.一回掃引する(口)? {
+            if let 反復の続きResult::打ち切る(答え) = self.try_一回掃引する(口)? {
                 return Ok(答え);
             }
         }
         Ok(滑りResult::動いた(滑りの結果::new(self.足元, self.速度, self.件数, self.壁のような面への接触)))
     }
 
-    fn 一回掃引する<口: 世界の形を尋ねる口 + ?Sized>(&mut self, 口: &mut 口) -> Result<反復の続きResult, 口::問い合わせError> {
+    fn try_一回掃引する<口: 世界の形を尋ねる口 + ?Sized>(&mut self, 口: &mut 口) -> Result<反復の続きResult, 口::問い合わせError> {
         let 答え = 口.try_find掃引した胴体が最初に触れる面(胴体カプセル::from足元の位置(self.足元), self.残りの変位)?;
         self.件数 = self.件数.calc一件数えた件数();
         if 答え.完全性() == 掃引の完全性::評価できない領域を含む {
