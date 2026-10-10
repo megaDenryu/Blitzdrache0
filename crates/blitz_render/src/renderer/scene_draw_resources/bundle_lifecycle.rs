@@ -58,10 +58,10 @@ impl シーン描画資源 {
     }
 
     /// 前提: 1フレームにつきちょうど1回、描画発行の前に呼ぶ。呼ばないと破棄待ちが解放されず、多く呼ぶとGPU使用中の破棄になる。
-    pub(in crate::renderer) fn 破棄待ちを一フレーム進める(&mut self, device: &GPUデバイス) {
+    pub(in crate::renderer) fn update破棄待ち(&mut self, device: &GPUデバイス) {
         let mut 残す = Vec::with_capacity(self.破棄待ち.len());
         for mut 待ち in self.破棄待ち.drain(..) {
-            if 待ち.一フレーム進める() {
+            if 待ち.update() {
                 self.実破棄済みid一覧.push(待ち.破棄してその束の識別子を返す(device));
             } else {
                 残す.push(待ち);

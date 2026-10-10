@@ -41,7 +41,7 @@ impl 破棄待ち束 {
     }
 
     // 残りを1減らし、破棄してよくなったかを返す。
-    pub(super) fn 一フレーム進める(&mut self) -> bool {
+    pub(super) fn update(&mut self) -> bool {
         self.残りフレーム = self.残りフレーム.saturating_sub(1);
         self.残りフレーム == 0
     }

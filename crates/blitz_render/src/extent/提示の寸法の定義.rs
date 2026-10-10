@@ -47,7 +47,7 @@ impl 提示の寸法 {
     }
 
     /// GPU境界: スワップチェーンのグラフへの登録と、UIのパスの宣言へ渡すVulkanの寸法へ戻す。
-    pub(crate) fn vulkanの範囲へ写す(self) -> vk::Extent2D {
+    pub(crate) fn to_vulkanの範囲(self) -> vk::Extent2D {
         self.0
     }
 }
@@ -62,7 +62,7 @@ mod tests {
         let 寸法 = 提示の寸法::一画素四方().幅を置き換える(640).高さを置き換える(360);
 
         assert_eq!((寸法.幅(), 寸法.高さ()), (640, 360));
-        assert_eq!(寸法.vulkanの範囲へ写す().width, 640);
-        assert_eq!(寸法.vulkanの範囲へ写す().height, 360);
+        assert_eq!(寸法.to_vulkanの範囲().width, 640);
+        assert_eq!(寸法.to_vulkanの範囲().height, 360);
     }
 }

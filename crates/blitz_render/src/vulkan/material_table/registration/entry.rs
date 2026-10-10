@@ -53,6 +53,6 @@ impl 束の保持材質 {
     }
 
     pub(super) fn 梱包対象を並べる(&self) -> Vec<梱包対象材質<'_>> {
-        self.描画対象別.iter().flatten().map(保持材質::梱包対象へ写す).collect()
+        self.描画対象別.iter().flatten().map(保持材質::to梱包対象).collect()
     }
 }

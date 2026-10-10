@@ -86,14 +86,14 @@ impl 保持材質 {
             .map(|保持| 保持.テクスチャid)
     }
 
-    pub(super) fn 梱包対象へ写す(&self) -> 梱包対象材質<'_> {
-        let 役割別指定 = std::array::from_fn(|添字| self.役割別テクスチャ[添字].as_ref().map(保持テクスチャ::指定へ写す));
+    pub(super) fn to梱包対象(&self) -> 梱包対象材質<'_> {
+        let 役割別指定 = std::array::from_fn(|添字| self.役割別テクスチャ[添字].as_ref().map(保持テクスチャ::to指定));
         梱包対象材質::new(self.材質id, self.シェーディングモデル, self.ベースカラー係数, self.金属度係数, self.粗さ係数, 役割別指定, self.地表の層ごとのタイル倍率)
     }
 }
 
 impl 保持テクスチャ {
-    fn 指定へ写す(&self) -> テクスチャ指定<'_> {
+    fn to指定(&self) -> テクスチャ指定<'_> {
         match self.書き換え方 {
             テクスチャの書き換えの頻度::読込時のまま => テクスチャ指定::new(self.テクスチャid, self.画像id, &self.素材),
             テクスチャの書き換えの頻度::毎フレーム書き換える => テクスチャ指定::書き換える重みとして生成する(self.テクスチャid, self.画像id, &self.素材),

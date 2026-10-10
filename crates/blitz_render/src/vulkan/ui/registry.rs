@@ -86,8 +86,8 @@ impl UIテクスチャレジストリ {
     }
 
     /// 前提: 提示したフレーム1つにつきちょうど1回呼ぶ。
-    pub(crate) fn 破棄待ちを一フレーム進める(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.一フレーム進める(device, &self.ディスクリプタ資源);
+    pub(crate) fn update破棄待ち(&mut self, device: &GPUデバイス) {
+        self.破棄待ち.update(device, &self.ディスクリプタ資源);
     }
 
     pub(crate) fn 破棄待ちの件数(&self) -> usize {

@@ -41,7 +41,7 @@ impl シーンを描く矩形 {
     pub(crate) fn 提示画像の全面(提示: 提示の寸法) -> Self {
         Self {
             原点: 提示画像の中の物理画素の位置::左上の角(),
-            寸法: シーンの描画寸法::提示の全面から写す(提示),
+            寸法: シーンの描画寸法::from提示の全面(提示),
         }
     }
 
@@ -75,13 +75,13 @@ impl シーンを描く矩形 {
     /// GPU境界: 明るさの圧縮のパスのビューポートとシザーへ渡すVulkanの矩形へ戻す。
     ///
     /// 前提: 提示画像に収まる矩形だけを渡す。収まる矩形の原点は提示画像の寸法より小さく、提示画像の寸法はi32に収まる。
-    pub(crate) fn vulkanの矩形へ写す(self) -> vk::Rect2D {
+    pub(crate) fn to_vulkanの矩形(self) -> vk::Rect2D {
         vk::Rect2D {
             offset: vk::Offset2D {
                 x: 符号付きへ変換する(self.原点.横()),
                 y: 符号付きへ変換する(self.原点.縦()),
             },
-            extent: self.寸法.vulkanの範囲へ写す(),
+            extent: self.寸法.to_vulkanの範囲(),
         }
     }
 }

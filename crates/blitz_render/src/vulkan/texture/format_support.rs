@@ -24,7 +24,7 @@ pub(super) fn vulkan形式を選ぶ(用途: テクスチャ用途, 格納形式:
 }
 
 /// 縮小段をGPUのblitで作る経路が要る対応。blitの元と先の両方になり、線形フィルタで縮小するため3つを同時に要求する。
-pub(super) fn blitフィルタ対応を確認する(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
+pub(super) fn check_blitフィルタ対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
     let 必須機能 = vk::FormatFeatureFlags::SAMPLED_IMAGE_FILTER_LINEAR | vk::FormatFeatureFlags::BLIT_SRC | vk::FormatFeatureFlags::BLIT_DST;
     if 対応しているか(問い合わせ, 形式, 必須機能) {
         Ok(())
@@ -35,7 +35,7 @@ pub(super) fn blitフィルタ対応を確認する(問い合わせ: 物理デ�
 
 /// 全段をファイルから転送する経路が要る対応。この経路はblitを1度も通らないため、blitの機能を要求してはならない。
 /// 要るのは、転送先になれること・標本化できること・縮小段の間を線形に混ぜられることの3つである。
-pub(super) fn ブロック圧縮の標本化と転送先の対応を確認する(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
+pub(super) fn checkブロック圧縮の標本化と転送先の対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
     let 必須機能 = vk::FormatFeatureFlags::TRANSFER_DST | vk::FormatFeatureFlags::SAMPLED_IMAGE | vk::FormatFeatureFlags::SAMPLED_IMAGE_FILTER_LINEAR;
     if 対応しているか(問い合わせ, 形式, 必須機能) {
         Ok(())
@@ -45,7 +45,7 @@ pub(super) fn ブロック圧縮の標本化と転送先の対応を確認する
 }
 
 /// 原寸の1段だけを転送する経路が要る対応。縮小段を作らないためblitの機能を要求せず、転送先になれることと線形に標本化できることだけを確かめる。
-pub(super) fn 原寸だけの画像の標本化と転送先の対応を確認する(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
+pub(super) fn check原寸だけの画像の標本化と転送先の対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format) -> Result<(), レンダラーエラー> {
     let 必須機能 = vk::FormatFeatureFlags::TRANSFER_DST | vk::FormatFeatureFlags::SAMPLED_IMAGE | vk::FormatFeatureFlags::SAMPLED_IMAGE_FILTER_LINEAR;
     if 対応しているか(問い合わせ, 形式, 必須機能) {
         Ok(())

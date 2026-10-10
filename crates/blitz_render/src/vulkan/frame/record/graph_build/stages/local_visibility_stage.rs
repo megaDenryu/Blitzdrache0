@@ -28,5 +28,5 @@ pub(in crate::vulkan::frame::record::graph_build) fn 局所可視性を積む<'a
 }
 
 fn 登録する(グラフ: &mut graph::グラフ<'_>, 画像: vk::Image, ビュー: vk::ImageView, 寸法: シーンの描画寸法) -> graph::画像ハンドル {
-    グラフ.画像を登録する(画像, ビュー, graph::画像アスペクト::カラー, graph::局所可視度の画像の前フレーム直後状態(), 寸法.vulkanの範囲へ写す())
+    グラフ.画像を登録する(画像, ビュー, graph::画像アスペクト::カラー, graph::局所可視度の画像の前フレーム直後状態(), 寸法.to_vulkanの範囲())
 }

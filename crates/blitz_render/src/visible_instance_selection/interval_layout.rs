@@ -17,7 +17,7 @@ use crate::error::レンダラーエラー;
 #[cfg(test)]
 mod interval_layout_tests;
 
-pub(super) fn パス区間が列を隙間なく埋めるかを検査する(段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーエラー> {
+pub(super) fn checkパス区間が列を隙間なく埋めるか(段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーエラー> {
     if 段範囲一覧.is_empty() {
         return Err(可視ID列エラー::段なし.into());
     }

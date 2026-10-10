@@ -18,7 +18,7 @@ pub(in crate::vulkan::frame::record::graph_build) struct 時間再構成の登�
 }
 
 pub(super) fn 登録する(グラフ: &mut graph::グラフ<'_>, 入力: &時間再構成描画入力, 寸法: シーンの描画寸法) -> 時間再構成の登録 {
-    let 寸法 = 寸法.vulkanの範囲へ写す();
+    let 寸法 = 寸法.to_vulkanの範囲();
     let 色 = graph::前フレーム今のフレームの色読み直後状態();
     let 履歴 = graph::履歴画像の前フレーム直後状態();
     時間再構成の登録 {

@@ -12,7 +12,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断16」のC
 
 use super::粒子と重ね描きの指定の定義::{粒子の素材の指定, 重ね描きの指定};
-use super::{assemble, core_setup, generate_resources, フレーム構成が素材の要る処理位置を持つか検査する, レンダラーの生成条件};
+use super::{assemble, core_setup, generate_resources, checkフレーム構成が素材の要る処理位置を持つか, レンダラーの生成条件};
 use crate::error::{レンダラーエラー, 生成要求不一致エラー};
 use crate::extent::ウィンドウ寸法;
 use crate::frame_composition::フレームの処理位置;
@@ -102,7 +102,7 @@ impl レンダラーの作り方 {
         let 提示の方式 = self.提示の方式.ok_or(生成要求不一致エラー::提示の方式を指定していない)?;
         let 条件 = self.重ね描き.生成条件へ反映した値(self.生成条件)?;
         let 粒子の処理位置 = 粒子.as_ref().map(|_| フレームの処理位置::粒子);
-        フレーム構成が素材の要る処理位置を持つか検査する(&条件.フレーム構成(), 粒子の処理位置)?;
+        checkフレーム構成が素材の要る処理位置を持つか(&条件.フレーム構成(), 粒子の処理位置)?;
         let コア = core_setup::コア資源を組み立てる(self.ハンドルの元, self.寸法, 実表示計測要求, 提示の方式)?;
         let 資源の生成結果 = generate_resources::フレーム資源を組み立てる(generate_resources::生成要求 {
             環境: &コア.環境,

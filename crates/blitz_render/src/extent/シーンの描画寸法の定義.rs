@@ -51,17 +51,17 @@ impl シーンの描画寸法 {
     }
 
     /// 提示画像の全面へシーンを描くときの寸法。提示の寸法から写すのはレンダラーの中の1か所(`シーンを描く矩形::提示画像の全面`)だけである。
-    pub(crate) fn 提示の全面から写す(寸法: 提示の寸法) -> Self {
+    pub(crate) fn from提示の全面(寸法: 提示の寸法) -> Self {
         Self::new(寸法.幅(), 寸法.高さ())
     }
 
     /// 全面に描く描画で、射影を求めたこの寸法をスワップチェーンの作り直しの要求寸法にするときのウィンドウ寸法。
-    pub(crate) fn ウィンドウ寸法へ写す(self) -> ウィンドウ寸法 {
+    pub(crate) fn toウィンドウ寸法(self) -> ウィンドウ寸法 {
         ウィンドウ寸法::new(self.幅, self.高さ)
     }
 
     /// GPU境界: 中間画像の確保と即時定数の梱包と、3Dの中間画像を描くパスの宣言とグラフへの登録へ渡すVulkanの寸法へ戻す。
-    pub(crate) fn vulkanの範囲へ写す(self) -> vk::Extent2D {
+    pub(crate) fn to_vulkanの範囲(self) -> vk::Extent2D {
         vk::Extent2D { width: self.幅, height: self.高さ }
     }
 }

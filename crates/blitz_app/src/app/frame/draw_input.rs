@@ -69,7 +69,7 @@ impl アプリ {
         let 視点情報 = 見え方の手順.視点();
         let カメラ大域原点 = 視点情報.カメラ大域位置();
         if 描画機会の番号.最初の描画機会か() && self.描画対象の並べ方.件数().is_some() {
-            crate::reports::composition::描画視点構成を表示する(視点情報.描画視点一覧を作る().視点数());
+            crate::reports::composition::描画視点構成を表示する(視点情報.to描画視点一覧().視点数());
             let 原点 = blitz_math::大域ワールド位置::原点();
             crate::reports::composition::座標変換を表示する(原点, 原点.try_toカメラ相対(カメラ大域原点));
         }

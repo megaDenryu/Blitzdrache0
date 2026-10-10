@@ -10,7 +10,7 @@ pub(crate) enum 照明の有効性 {
 }
 
 impl 照明の有効性 {
-    pub(crate) fn 真偽から写す(値: bool) -> Self {
+    pub(crate) fn from真偽(値: bool) -> Self {
         if 値 { Self::有効 } else { Self::無効 }
     }
 
