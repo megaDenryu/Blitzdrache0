@@ -37,7 +37,7 @@ impl IntoResponse for チャンク高さ格子の取り出しError {
 }
 
 impl サーバー状態 {
-    pub(crate) fn チャンクの高さ格子を読み未保存ならマザーから切り出す(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, チャンク高さ格子の取り出しError> {
+    pub(crate) fn try_チャンクの高さ格子を読み未保存ならマザーから切り出す(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, チャンク高さ格子の取り出しError> {
         if let Some(バイト列) = self.保管庫().チャンクの高さ格子を読む(座標)? {
             return Ok(Some(バイト列));
         }

@@ -15,7 +15,7 @@ pub async fn 建物の格子を返す(State(状態): State<サーバー状態>, 
         Ok(保存係) => 保存係,
         Err(応答) => return *応答,
     };
-    match 保存係.格子を読む(&識別子) {
+    match 保存係.try_格子を読む(&識別子) {
         Ok(格子) => Json(格子).into_response(),
         Err(誤り) => 誤り.into_response(),
     }

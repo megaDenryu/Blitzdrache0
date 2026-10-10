@@ -53,5 +53,5 @@ fn 辺の上の押し当てた場所は仮の地形とコマンドに入り辺�
     let コマンド = 仮の地形.try_into造成Command(&開いた).unwrap().unwrap();
 
     assert_eq!(コマンド.押し当ての列().iter().map(|押し当て| 押し当て.押し当てた場所()).collect::<Vec<_>>(), &[東の辺の上]);
-    assert!(開いた.applyコマンド(コマンド.into()).is_ok());
+    assert!(開いた.try_applyコマンド(コマンド.into()).is_ok());
 }

@@ -25,7 +25,7 @@ fn 材質の筆のドラッグは仮の材質だけを変え離すと材質の�
 
     let コマンド = ドラッグ.try_離す(&開いた).unwrap().unwrap();
     assert!(matches!(&コマンド, 世界のファイルCommand::材質(材質Command::塗る { 筆跡, .. }) if 筆跡.押し当ての列().len() == 2));
-    開いた.applyコマンド(コマンド).unwrap();
+    開いた.try_applyコマンド(コマンド).unwrap();
     assert_eq!(開いた.ファイル().材質の格子(), &仮の材質);
 }
 

@@ -12,7 +12,7 @@ use crate::resource::チャンク座標;
 use crate::storage::プロジェクト保管庫;
 
 impl ソースアセット書き出しコマンド {
-    pub(super) fn チャンクの地表材質の重み格子を組む(&self, 座標: チャンク座標, 一辺の標本数: u32) -> Result<地表材質の重み格子, 書き出しError> {
+    pub(super) fn try_チャンクの地表材質の重み格子を組む(&self, 座標: チャンク座標, 一辺の標本数: u32) -> Result<地表材質の重み格子, 書き出しError> {
         let 諸元 = 地表材質の重み格子諸元::try_new(一辺の標本数)?;
         match self.保管庫.チャンクの材質重みを読む(座標)? {
             Some(バイト列) => Ok(地表材質の重み格子::try_new(諸元, バイト列)?),

@@ -36,7 +36,7 @@ pub(super) struct エディターチャンクソース {
 }
 
 impl エディターチャンクソース {
-    pub(super) fn 組み立てる(
+    pub(super) fn try_組み立てる(
         高さ格子: String,
         地表材質の重み格子: String,
         建物一覧: Vec<建物の配置>,
@@ -57,7 +57,7 @@ impl エディターチャンクソース {
         })
     }
 
-    pub(super) fn 整形済みjsonを作る(&self) -> Result<Vec<u8>, 書き出しError> {
+    pub(super) fn try_整形済みjsonを作る(&self) -> Result<Vec<u8>, 書き出しError> {
         let mut バイト列 = serde_json::to_vec_pretty(self)?;
         バイト列.push(b'\n');
         Ok(バイト列)
