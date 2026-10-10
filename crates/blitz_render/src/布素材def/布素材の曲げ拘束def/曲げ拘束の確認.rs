@@ -5,9 +5,9 @@
 //! 1拘束24バイト(4点の添字u32・静止角f32・コンプライアンスf32、リトルエンディアン)の読み方は`blitz_sim::gpuレイアウト::xpbd`の書き手の契約の写しであり、
 //! `cargo xtask conform`の定数の組が正本と突き合わせる。0本の布(一辺2の格子は斜め1本を持つが、検査の最小の材料は持たない)も許す。
 
-use super::coloring::check区間の並び;
-use super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
-use super::{布の彩色の区間, 布素材の生成Error};
+use super::super::coloring::check区間の並び;
+use super::super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
+use super::super::{布の彩色の区間, 布素材の生成Error};
 
 pub(super) const 曲げ拘束1件のバイト数: usize = 24;
 

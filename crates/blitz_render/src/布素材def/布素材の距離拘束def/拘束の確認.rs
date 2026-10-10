@@ -5,9 +5,9 @@
 //! 書き手の契約の写しである。blitz_renderはblitz_simへ依存しないため読み手をここへ置き、1件のバイト数は`cargo xtask conform`の
 //! 定数の組が正本と突き合わせる。
 
-use super::coloring::拘束1件のバイト数;
-use super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
-use super::{布の彩色の区間, 布素材の生成Error};
+use super::super::coloring::拘束1件のバイト数;
+use super::super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
+use super::super::{布の彩色の区間, 布素材の生成Error};
 
 /// 前提: バイト列の長さは拘束1件のバイト数の倍数であり、区間一覧は先頭から隙間なく拘束を覆う(どちらも`coloring`が先に検証する)。
 pub(super) fn check拘束の内容(バイト列: &[u8], 粒子数: u32, 区間一覧: &[布の彩色の区間]) -> Result<(), 布素材の生成Error> {

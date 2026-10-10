@@ -42,13 +42,13 @@ pub(super) const 定数一覧: [定数の組; 10] = [
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/xpbd/bending.rs",
         正本の前置き: "pub const 曲げ拘束1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/布素材def/曲げ拘束の確認.rs",
+        写しパス: "crates/blitz_render/src/布素材def/布素材の曲げ拘束def/曲げ拘束の確認.rs",
         写しの前置き: "pub(super) const 曲げ拘束1件のバイト数: usize = ",
     },
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/粒子のバイト列.rs",
         正本の前置き: "const 粒子1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/布素材def/逆質量の確認.rs",
+        写しパス: "crates/blitz_render/src/布素材def/布素材の粒子def/逆質量の確認.rs",
         写しの前置き: "pub(super) const 粒子1件のバイト数: usize = ",
     },
     定数の組 {
