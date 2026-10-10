@@ -19,7 +19,7 @@ pub(super) struct 入口の出力 {
 }
 
 impl 入口の出力 {
-    pub(super) fn 生成する(ファイル: BTreeMap<出力の相対パス, 内容ハッシュ>, 報告: BTreeSet<報告の項目>) -> Self {
+    pub(super) fn new(ファイル: BTreeMap<出力の相対パス, 内容ハッシュ>, 報告: BTreeSet<報告の項目>) -> Self {
         Self { ファイル, 報告 }
     }
 
@@ -75,7 +75,7 @@ impl 入口の出力 {
         食い違い.extend(self.報告.difference(&照合.報告).map(|項目| 出力の食い違い::報告の項目が欠けた { 項目: 項目.clone() }));
         let 基準に無いファイルの本数 = 照合.ファイル.keys().filter(|相対パス| !self.ファイル.contains_key(*相対パス)).count();
         let 基準に無い項目の件数 = 照合.報告.difference(&self.報告).count();
-        入口の照合の結果::生成する(self.件数(), 食い違い, 基準に無いファイルの本数 + 基準に無い項目の件数)
+        入口の照合の結果::new(self.件数(), 食い違い, 基準に無いファイルの本数 + 基準に無い項目の件数)
     }
 
     fn 件数(&self) -> usize {

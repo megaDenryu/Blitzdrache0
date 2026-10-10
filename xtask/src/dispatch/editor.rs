@@ -12,20 +12,20 @@ use crate::エディターの画面の確かめ;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
-        "editor" => Some(実行結果を終了コードへ変換する(editor::エディターサーバーを起動する(引数一覧))),
-        "building-outline-catalog" => Some(実行結果を終了コードへ変換する(building_outline_catalog::建物外形カタログを書き出す(引数一覧))),
+        "editor" => Some(to終了コード(editor::エディターサーバーを起動する(引数一覧))),
+        "building-outline-catalog" => Some(to終了コード(building_outline_catalog::建物外形カタログを書き出す(引数一覧))),
         "bake-building" => Some(bake_building::建物1棟を焼いて起動する(引数一覧)),
-        "contract-export" => Some(実行結果を終了コードへ変換する(contract_export::型契約を書き出す())),
-        "installer" => Some(実行結果を終了コードへ変換する(
+        "contract-export" => Some(to終了コード(contract_export::型契約を書き出す())),
+        "installer" => Some(to終了コード(
             インストーラーの組み立ての材料::check揃っていること().and_then(|材料| 材料.インストーラーを組み立てる()),
         )),
-        "editor-smoke" => Some(エディターの画面の確かめ::エディターの画面を確かめる()),
+        "editor-smoke" => Some(エディターの画面の確かめ::checkエディターの画面()),
         "editor-terrain-rebake" => Some(エディターの地形の焼き直しの計測::エディターの地形の焼き直しを計測する(引数一覧)),
         _ => None,
     }
 }
 
-fn 実行結果を終了コードへ変換する<誤りの型: std::fmt::Display>(結果: Result<(), 誤りの型>) -> ExitCode {
+fn to終了コード<誤りの型: std::fmt::Display>(結果: Result<(), 誤りの型>) -> ExitCode {
     match 結果 {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {

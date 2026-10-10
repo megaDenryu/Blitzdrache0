@@ -12,7 +12,7 @@ use blitz_file::絶対ファイルパス;
 use super::検収の入口の定義::検収の入口;
 
 #[derive(Debug)]
-pub(super) enum 描画の出力の照合のエラー {
+pub(super) enum 描画の出力の照合Error {
     引数の形が違う { 渡された数: usize },
     動作が分からない { 動作: String },
     ラベルが空である,
@@ -32,9 +32,9 @@ pub(super) enum 描画の出力の照合のエラー {
     照合の違反があった { 件数: usize },
 }
 
-impl std::error::Error for 描画の出力の照合のエラー {}
+impl std::error::Error for 描画の出力の照合Error {}
 
-impl fmt::Display for 描画の出力の照合のエラー {
+impl fmt::Display for 描画の出力の照合Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::引数の形が違う { 渡された数 } => write!(書き手, "引数はrecord <ラベル>かcompare <基準のラベル>の2つであるが、{渡された数}個渡された"),

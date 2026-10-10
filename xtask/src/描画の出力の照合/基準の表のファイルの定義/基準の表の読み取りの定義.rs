@@ -1,10 +1,10 @@
 // 基準の表の読み取りは、入口ごとの区画を検査し、読めない行を行番号付きの破れにする。
 use super::super::入口の出力の定義::入口の出力;
 use super::super::出力の相対パスの定義::出力の相対パス;
-use super::super::基準の表の定義::基準の表;
+use super::super::基準の表の定義::基準Map;
 use super::super::報告の項目の定義::報告の項目;
 use super::super::検収の入口の定義::検収の入口;
-use super::super::照合のエラーの定義::描画の出力の照合のエラー;
+use super::super::照合のエラーの定義::描画の出力の照合Error;
 use super::{ファイルの行の見出し語, 入口の行の見出し語, 報告の行の見出し語, 書式の宣言};
 use blitz_asset_compiler::内容ハッシュ;
 use blitz_file::絶対ファイルパス;
@@ -30,7 +30,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
     pub(super) fn fromファイル(パス: &'パス 絶対ファイルパス) -> Self {
         Self { パス }
     }
-    pub(super) fn 本文を読む(&self, 本文: &str) -> Result<基準の表, 描画の出力の照合のエラー> {
+    pub(super) fn 本文を読む(&self, 本文: &str) -> Result<基準Map, 描画の出力の照合Error> {
         let mut 行の並び = 本文.lines().enumerate().map(|(位置, 文字列)| 表の行 { 行番号: 位置 + 1, 文字列 });
         if 行の並び.next().map(|行| 行.文字列) != Some(書式の宣言) {
             return Err(self.書式の破れ(1));
@@ -38,7 +38,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
         let mut 区画の並び: Vec<入口の区画> = Vec::new();
         for 行 in 行の並び {
             if let Some(名前) = 行.文字列.strip_prefix(入口の行の見出し語) {
-                let 入口 = 検収の入口::名前から探す(名前).ok_or_else(|| self.書式の破れ(行.行番号))?;
+                let 入口 = 検収の入口::find名前(名前).ok_or_else(|| self.書式の破れ(行.行番号))?;
                 区画の並び.push(入口の区画 {
                     入口, 行番号: 行.行番号, 行の並び: Vec::new()
                 });
@@ -54,11 +54,11 @@ impl<'パス> 基準の表の読み取り<'パス> {
                 return Err(self.書式の破れ(区画.行番号));
             }
         }
-        Ok(基準の表::生成する(入口ごとの出力))
+        Ok(基準Map::new(入口ごとの出力))
     }
 
     // 項目が1つも無い区画は照合の基準にならないため、読み取りは書式の破れにする。
-    fn 区画を読む(&self, 入口の行番号: usize, 行の並び: &[表の行]) -> Result<入口の出力, 描画の出力の照合のエラー> {
+    fn 区画を読む(&self, 入口の行番号: usize, 行の並び: &[表の行]) -> Result<入口の出力, 描画の出力の照合Error> {
         let mut ファイル = BTreeMap::new();
         let mut 報告 = BTreeSet::new();
         for 行 in 行の並び {
@@ -78,14 +78,14 @@ impl<'パス> 基準の表の読み取り<'パス> {
                 return Err(破れ());
             }
         }
-        let 出力 = 入口の出力::生成する(ファイル, 報告);
+        let 出力 = 入口の出力::new(ファイル, 報告);
         if 出力.空か() {
             return Err(self.書式の破れ(入口の行番号));
         }
         Ok(出力)
     }
 
-    fn 書式の破れ(&self, 行番号: usize) -> 描画の出力の照合のエラー {
-        描画の出力の照合のエラー::表の書式が違う { パス: self.パス.clone(), 行番号 }
+    fn 書式の破れ(&self, 行番号: usize) -> 描画の出力の照合Error {
+        描画の出力の照合Error::表の書式が違う { パス: self.パス.clone(), 行番号 }
     }
 }

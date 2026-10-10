@@ -17,7 +17,7 @@ pub(super) struct 入口の照合の結果 {
 }
 
 impl 入口の照合の結果 {
-    pub(super) fn 生成する(照合した件数: usize, 食い違い: Vec<出力の食い違い>, 基準に無い件数: usize) -> Self {
+    pub(super) fn new(照合した件数: usize, 食い違い: Vec<出力の食い違い>, 基準に無い件数: usize) -> Self {
         Self {
             照合した件数, 食い違い, 基準に無い件数
         }

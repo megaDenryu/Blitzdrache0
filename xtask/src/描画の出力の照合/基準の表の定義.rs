@@ -8,10 +8,10 @@ use super::入口の出力の定義::入口の出力;
 use super::検収の入口の定義::検収の入口;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct 基準の表(BTreeMap<検収の入口, 入口の出力>);
+pub(super) struct 基準Map(BTreeMap<検収の入口, 入口の出力>);
 
-impl 基準の表 {
-    pub(super) fn 生成する(入口ごとの出力: BTreeMap<検収の入口, 入口の出力>) -> Self {
+impl 基準Map {
+    pub(super) fn new(入口ごとの出力: BTreeMap<検収の入口, 入口の出力>) -> Self {
         Self(入口ごとの出力)
     }
 

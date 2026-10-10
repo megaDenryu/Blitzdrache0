@@ -26,7 +26,7 @@ impl 検収の入口 {
     ];
 
     // 基準の表のファイルに書かれた名前から入口を探す。並びに無い名前は無いことを返し、読む側が書式の破れにする。
-    pub(super) fn 名前から探す(名前: &str) -> Option<Self> {
+    pub(super) fn find名前(名前: &str) -> Option<Self> {
         Self::全部.into_iter().find(|入口| 入口.0 == 名前)
     }
 

@@ -36,7 +36,7 @@ pub(super) struct クレート依存の一覧 {
 }
 
 impl クレート依存の一覧 {
-    pub(super) const fn 生成する() -> Self {
+    pub(super) const fn new() -> Self {
         Self {
             宣言一覧: BTreeMap::new(),
             解析の違反一覧: Vec::new(),
@@ -51,7 +51,7 @@ impl クレート依存の一覧 {
 
     /// 宣言を1つずつ読む。宣言の表記(違反が指す場所と、クレートの置き場所の求め方)は読み手が作る。
     pub(super) fn 宣言の一覧から読む(読み手: &リポジトリの中のソースの読み手, 宣言一覧: Vec<絶対ファイルパス>) -> Self {
-        let mut 一覧 = Self::生成する();
+        let mut 一覧 = Self::new();
         for 宣言 in 宣言一覧 {
             let 表記 = 読み手.表記(&宣言);
             match 宣言.文字列として読む() {

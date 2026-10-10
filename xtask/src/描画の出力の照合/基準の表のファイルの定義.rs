@@ -19,9 +19,9 @@ use 基準の表の読み取りの定義::基準の表の読み取り;
 use super::照合の置き場の定義::照合の置き場;
 
 use super::基準のラベルの定義::基準のラベル;
-use super::基準の表の定義::基準の表;
+use super::基準の表の定義::基準Map;
 
-use super::照合のエラーの定義::描画の出力の照合のエラー;
+use super::照合のエラーの定義::描画の出力の照合Error;
 
 const 書式の宣言: &str = "render-digest-table 1";
 const 入口の行の見出し語: &str = "入口 ";
@@ -39,7 +39,7 @@ impl 基準の表のファイル {
         self.0.to_string()
     }
 
-    pub(super) fn 書く(&self, 表: &基準の表) -> Result<(), 描画の出力の照合のエラー> {
+    pub(super) fn 書く(&self, 表: &基準Map) -> Result<(), 描画の出力の照合Error> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (入口, 出力) in 表.入口を並べる() {
             本文.push_str(&format!("{入口の行の見出し語}{入口}\n"));
@@ -52,11 +52,11 @@ impl 基準の表のファイル {
         }
         self.0
             .親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes())
-            .map_err(|誤り| 描画の出力の照合のエラー::表を書けなかった { パス: self.0.clone(), 誤り })
+            .map_err(|誤り| 描画の出力の照合Error::表を書けなかった { パス: self.0.clone(), 誤り })
     }
 
-    pub(super) fn 読む(&self) -> Result<基準の表, 描画の出力の照合のエラー> {
-        let 本文 = self.0.文字列として読む().map_err(|誤り| 描画の出力の照合のエラー::表を読めなかった { パス: self.0.clone(), 誤り })?;
+    pub(super) fn 読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
+        let 本文 = self.0.文字列として読む().map_err(|誤り| 描画の出力の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
         基準の表の読み取り::fromファイル(&self.0).本文を読む(&本文)
     }
 }
