@@ -29,7 +29,6 @@ use ash::vk;
 use super::提示資源::提示資源;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法};
-use crate::vulkan::frame::取得結果;
 use crate::vulkan::gpu環境::GPU環境;
 use crate::vulkan::readback::読み戻し対象;
 use crate::描画結果def::見送り理由;
@@ -113,10 +112,7 @@ impl 提示 {
             self.陳腐化した();
             return Ok(None);
         };
-        let (取得済み, 劣化) = match 環境.try_スワップチェーンの次の画像を取得する(許可.スワップチェーンハンドル(), 取得セマフォ)? {
-            取得結果::取得した { 添字, 劣化 } => (Some(許可.取得した画像を束ねる(添字)), 劣化),
-            取得結果::再構築が必要 => (None, true),
-        };
+        let permit::画像の取得の結末 { 取得済み, 劣化 } = 許可.try_次の画像を取得する(環境, 取得セマフォ)?;
         if 劣化 {
             self.陳腐化した();
         }
