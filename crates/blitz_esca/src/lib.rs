@@ -7,10 +7,14 @@
 
 #![forbid(unsafe_code)]
 
-pub mod elapsed_time;
-pub mod transition_parameter;
-pub mod traveler_error;
-pub mod walking_direction;
+#[path = "経過時間def.rs"]
+pub mod 経過時間def;
+#[path = "状態遷移パラメータ.rs"]
+pub mod 状態遷移パラメータ;
+#[path = "旅行者の生成error.rs"]
+pub mod 旅行者の生成error;
+#[path = "歩行方向def.rs"]
+pub mod 歩行方向def;
 #[path = "キーボードの入力.rs"]
 pub mod キーボードの入力;
 #[path = "地点と経路.rs"]
@@ -31,10 +35,10 @@ pub mod 経路の開閉と旅行者の歩行;
 #[cfg(test)]
 mod tests;
 
-pub use elapsed_time::{経過時間, 経過時間の生成Error};
-pub use transition_parameter::状態遷移Parameter;
-pub use traveler_error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
-pub use walking_direction::歩行方向;
+pub use 経過時間def::{経過時間, 経過時間の生成Error};
+pub use 状態遷移パラメータ::状態遷移Parameter;
+pub use 旅行者の生成error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
+pub use 歩行方向def::歩行方向;
 pub use キーボードの入力::キーボード歩行入力;
 pub use 居場所::旅行者の居場所;
 pub use 旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現在地, 歩行の規則, 移動の変位};

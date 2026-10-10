@@ -15,10 +15,10 @@
 use blitz_design_verification::{数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 設計概念の識別用情報};
 use blitz_math::メートル毎秒;
 
-use super::一つの区域の試料::現在地;
-use super::地点と経路の試料::{刻み, 封鎖できる経路を指す};
-use super::旅の数え上げの試料::{城下町の地図を組む, 旅の名前の空間, 旅の状態の表記, 旅の状態の識別用情報};
-use crate::walking_direction::歩行方向;
+use super::一つの区域test準備::現在地;
+use super::地点と経路test準備::{刻み, 封鎖できる経路を指す};
+use super::旅の数え上げtest準備::{城下町の地図を組む, 旅の名前の空間, 旅の状態の表記, 旅の状態の識別用情報};
+use crate::歩行方向def::歩行方向;
 use crate::地点と経路::地点と経路の図式::地点Id;
 use crate::地点と経路::{経路の開閉Command, 経路の開閉の規則};
 use crate::居場所::旅行者の居場所;

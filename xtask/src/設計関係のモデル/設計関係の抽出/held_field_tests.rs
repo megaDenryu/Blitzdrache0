@@ -43,7 +43,7 @@ fn 宣言の型引数と一致するフィールドの型からは関係を出�
 #[test]
 fn マーカーを1つも実装しない型も適用範囲のクレートならノードになる() {
     let 表記一覧 = 概念の表記一覧(&原文から設計関係グラフと抽出の欠けを組む(
-        &[("crates/blitz_esca/src/walking_direction.rs", "pub struct 歩行方向 {\n    東: f32,\n}\n")],
+        &[("crates/blitz_esca/src/歩行方向def.rs", "pub struct 歩行方向 {\n    東: f32,\n}\n")],
     ));
     assert!(表記一覧.contains(&"blitz_esca::walking_direction::歩行方向".to_string()), "{表記一覧:?}");
 }

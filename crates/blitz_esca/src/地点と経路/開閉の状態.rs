@@ -26,7 +26,7 @@ use super::開閉の出来事::経路の開閉Event;
 use super::開閉の命令::経路の開閉Command;
 use super::開閉の状態の指定::経路の開閉の状態Parameter;
 use super::開閉の規則::経路の開閉の規則;
-use crate::transition_parameter::状態遷移Parameter;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 /// 閉じている経路の集合。集合に無い地図の経路は開いている。フィールドは私有であり、規則が地図で確かめる口を通らずには作れない。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

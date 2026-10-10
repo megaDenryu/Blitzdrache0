@@ -8,7 +8,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域秒;
 
-use crate::elapsed_time::経過時間;
+use crate::経過時間def::経過時間;
 
 /// 世界が始まってから経った、有限かつ0以上の時間。`生成する` を通らずには作れない。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

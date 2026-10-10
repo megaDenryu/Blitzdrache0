@@ -18,7 +18,7 @@ use super::開閉の予定::経路の開閉;
 use super::開閉の命令::経路の開閉Command;
 use super::開閉の状態::経路の開閉の状態;
 use super::開閉の状態の指定::経路の開閉の状態Parameter;
-use crate::transition_parameter::状態遷移Parameter;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 
 /// 開閉の状態遷移の規則。
 #[derive(Clone)]

@@ -6,7 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::時間帯::閉じている時間帯;
-use crate::transition_parameter::状態遷移Parameter;
+use crate::状態遷移パラメータ::状態遷移Parameter;
 use crate::時刻::世界の時刻;
 
 /// 経路1本が開いているか閉じているか。予定のはじめの開閉と、予定が経路を変える先の開閉の両方をこの型で表す。
