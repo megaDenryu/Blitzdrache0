@@ -24,7 +24,7 @@ const 負対照シーンの名前: &str = "vegetation_cull";
 const 負対照シーン: 検収シーン名 = 検収シーン名::new(負対照シーンの名前);
 
 pub fn 植生の可視判定を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-cull成功: {要約}");
             ExitCode::SUCCESS

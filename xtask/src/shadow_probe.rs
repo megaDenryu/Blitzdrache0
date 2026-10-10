@@ -27,7 +27,7 @@ use crate::release_build::計測の出力のパス;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn 影の律速切り分けを計測する(引数一覧: &[String]) -> ExitCode {
-    match 走らせる(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
+    match 走らせる(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(標本一覧) => {
             table::表示する(&標本一覧);
             println!("[xtask] shadow-probe成功: 標本{}件", 標本一覧.len());

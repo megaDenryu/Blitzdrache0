@@ -48,12 +48,12 @@ impl 実行時形式を焼く指定 {
         self
     }
 
-    pub(super) fn 遠景地形の焼き方を選ぶ(mut self, 焼き方: 遠景地形の焼き方) -> Self {
+    pub(super) fn with遠景地形の焼き方(mut self, 焼き方: 遠景地形の焼き方) -> Self {
         self.遠景地形 = 焼き方;
         self
     }
 
-    pub(super) fn 散布の焼き方を選ぶ(mut self, 焼き方: 散布の焼き方) -> Self {
+    pub(super) fn with散布の焼き方(mut self, 焼き方: 散布の焼き方) -> Self {
         self.散布 = 焼き方;
         self
     }

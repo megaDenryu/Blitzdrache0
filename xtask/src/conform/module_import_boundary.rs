@@ -17,7 +17,7 @@ use super::violation::違反;
 use table::{取り込みの境界, 境界一覧};
 
 pub fn 取り込みの境界を検査する(パス: &Path, 内容: &str) -> Vec<違反> {
-    let 正規化したパス = スラッシュ区切りにする(パス);
+    let 正規化したパス = toスラッシュ区切り(パス);
     let mut 違反一覧 = Vec::new();
     for (行番号, 行) in 内容.lines().enumerate() {
         let Some(取り込み) = 取り込みを読む(行) else {
@@ -72,7 +72,7 @@ fn 取り込みを読む(行: &str) -> Option<取り込み> {
 }
 
 /// GPU側の台帳がスラッシュ区切りで書かれているため、走査が返した区切りをそろえる。
-fn スラッシュ区切りにする(パス: &Path) -> String {
+fn toスラッシュ区切り(パス: &Path) -> String {
     パス.to_string_lossy().replace('\\', "/")
 }
 

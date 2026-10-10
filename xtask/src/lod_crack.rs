@@ -10,7 +10,7 @@ use crate::acceptance::{描画検収の実行環境, 検収の実行名};
 use crate::verify::検証の出力ルート;
 
 pub fn 地形段差の継ぎ目を確認する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return ExitCode::FAILURE;
     }

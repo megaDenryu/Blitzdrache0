@@ -17,7 +17,7 @@ use error::逆Z検収Error;
 use plan::実行の別;
 
 pub(crate) fn 反転深度を撮影して判定する(引数一覧: &[String]) -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     match 検収する(&出力ルート, 引数一覧) {
         Ok(要約) => {
             println!("[xtask] reverse-depth成功: {要約}");

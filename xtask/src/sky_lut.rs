@@ -43,7 +43,7 @@ pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[St
             return ExitCode::FAILURE;
         }
     };
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる(), 時刻.as_deref()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート(), 時刻.as_deref()) {
         Ok(要約) => {
             println!("[xtask] sky-lut成功: {要約}");
             ExitCode::SUCCESS

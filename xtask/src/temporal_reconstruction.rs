@@ -25,7 +25,7 @@ use std::process::ExitCode;
 use error::時間再構成の検収Error;
 
 pub fn 時間再構成を確認する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     match 検収する(&出力ルート) {
         Ok(要約) => {
             println!("[xtask] temporal-reconstruction成功: {要約}");

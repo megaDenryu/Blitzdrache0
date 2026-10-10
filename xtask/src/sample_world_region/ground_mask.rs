@@ -26,7 +26,7 @@ pub struct 地面マスク {
 }
 
 impl 地面マスク {
-    pub fn 作る(マスク: &読み戻し画像) -> Result<Self, 判定Error> {
+    pub fn fromマスク(マスク: &読み戻し画像) -> Result<Self, 判定Error> {
         let 地面の色 = 見本区画の一色を読む(マスク)?;
         let mut 地面か一覧 = Vec::with_capacity(マスク.画素数());
         let mut 地面画素数 = 0_u64;

@@ -18,7 +18,7 @@ impl 作ったライセンス表示 {
     pub(super) fn from_cargo_aboutの出力(
         出力: Output, 自身のクレート: &ワークスペースのクレート名Set, 書き出した先: 絶対ファイルパス
     ) -> Result<Self, インストーラーの組み立てError> {
-        let 警告 = ライセンス表示の生成の警告::標準エラーから読む(&出力.stderr);
+        let 警告 = ライセンス表示の生成の警告::from標準エラー(&出力.stderr);
         if !出力.status.success() {
             return Err(インストーラーの組み立てError::ライセンス表示の生成が失敗した {
                 終了状態: 出力.status,

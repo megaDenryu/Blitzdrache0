@@ -20,8 +20,8 @@ pub(super) struct 生成物を持つパッケージList {
 }
 
 impl 生成物を持つパッケージList {
-    pub(super) fn 原文一覧から組む(原文一覧: &走査した原文List) -> Self {
-        let mut パッケージ一覧: Vec<PathBuf> = Graphiteの生成物の一覧::原文一覧から見分ける(原文一覧).生成物一覧().iter().filter_map(|生成物| 属するパッケージ(生成物)).collect();
+    pub(super) fn from原文一覧(原文一覧: &走査した原文List) -> Self {
+        let mut パッケージ一覧: Vec<PathBuf> = Graphiteの生成物の一覧::from原文一覧(原文一覧).生成物一覧().iter().filter_map(|生成物| 属するパッケージ(生成物)).collect();
         パッケージ一覧.sort();
         パッケージ一覧.dedup();
         Self { パッケージ一覧 }
@@ -64,7 +64,7 @@ mod tests {
 
     #[test]
     fn 生成物を持つパッケージが照合の対象に無ければ名指す() {
-        let 一覧 = 生成物を持つパッケージList::原文一覧から組む(&題材の原文一覧());
+        let 一覧 = 生成物を持つパッケージList::from原文一覧(&題材の原文一覧());
         assert_eq!(一覧.件数(), 1, "生成物を持つパッケージは仮の経路網の1件だけである");
         assert_eq!(一覧.照合の対象に無いパッケージ一覧(&[]), vec![PathBuf::from("crates/仮の経路網")]);
         assert_eq!(一覧.照合の対象に無いパッケージ一覧(&[PathBuf::from("crates/仮の別の網")]), vec![PathBuf::from("crates/仮の経路網")]);
@@ -72,7 +72,7 @@ mod tests {
 
     #[test]
     fn 生成物を持つパッケージが照合の対象に在れば何も名指さない() {
-        let 一覧 = 生成物を持つパッケージList::原文一覧から組む(&題材の原文一覧());
+        let 一覧 = 生成物を持つパッケージList::from原文一覧(&題材の原文一覧());
         assert!(一覧.照合の対象に無いパッケージ一覧(&[PathBuf::from(r"crates\仮の経路網")]).is_empty(), "区切りの違う同じパッケージを別のパッケージと見た");
     }
 }

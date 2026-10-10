@@ -11,7 +11,7 @@ use crate::acceptance::検収の1回の実行;
 const 上限バイト数: u64 = 16 * 1024 * 1024;
 
 pub fn 原点移動と地形段を一括計測する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     if !子xtaskを実行する("origin-invariance") || !子xtaskを実行する("lod-crack") {
         return ExitCode::FAILURE;
     }

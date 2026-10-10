@@ -33,7 +33,7 @@ const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::n
 const 計測のフレーム数: 描画フレーム数 = 描画フレーム数::new(120);
 const 共通の引数: [&str; 1] = ["--no-post"];
 pub fn 布のxpbd参照比較を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-xpbd-reference成功: {要約}");
             ExitCode::SUCCESS

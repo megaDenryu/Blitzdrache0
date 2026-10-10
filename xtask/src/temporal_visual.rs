@@ -28,7 +28,7 @@ use run::時間再構成の条件;
 const 撮る時刻のファイル名: [&str; 2] = ["dawn", "noon"];
 
 pub fn 時間再構成を目視確認する() -> ExitCode {
-    match 撮る(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 撮る(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] temporal-visual成功: {要約}");
             ExitCode::SUCCESS

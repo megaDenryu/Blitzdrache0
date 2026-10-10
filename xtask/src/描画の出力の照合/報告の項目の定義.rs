@@ -30,7 +30,7 @@ impl 報告の項目 {
     }
 
     // 基準の表のファイルの1行から戻す。空の文字列は項目でないため無いことを返し、読む側が書式の破れにする。
-    pub(super) fn 表の文字列から復元する(文字列: &str) -> Option<Self> {
+    pub(super) fn from表の文字列(文字列: &str) -> Option<Self> {
         let 片 = 文字列.trim();
         (!片.is_empty()).then(|| Self(片.to_string()))
     }
@@ -53,6 +53,6 @@ mod tests {
 
     #[test]
     fn 空の文字列は表から戻さない() {
-        assert!(報告の項目::表の文字列から復元する("  ").is_none());
+        assert!(報告の項目::from表の文字列("  ").is_none());
     }
 }

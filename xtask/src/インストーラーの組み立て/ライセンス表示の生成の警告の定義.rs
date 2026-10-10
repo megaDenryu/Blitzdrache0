@@ -15,7 +15,7 @@ const 決められなかった警告の見出し: &str = "unable to synthesize l
 pub(super) struct ライセンス表示の生成の警告(String);
 
 impl ライセンス表示の生成の警告 {
-    pub(super) fn 標準エラーから読む(標準エラー: &[u8]) -> Self {
+    pub(super) fn from標準エラー(標準エラー: &[u8]) -> Self {
         Self(String::from_utf8_lossy(標準エラー).into_owned())
     }
 
@@ -56,7 +56,7 @@ mod tests {
     const 自身と第三者の警告: &str = "warning: unable to synthesize license expression for 'blitz_math 0.1.0': no license\nother line\nwarning: unable to synthesize license expression for 'foo 1.2.3': x\n";
 
     fn 警告(文: &str) -> ライセンス表示の生成の警告 {
-        ライセンス表示の生成の警告::標準エラーから読む(文.as_bytes())
+        ライセンス表示の生成の警告::from標準エラー(文.as_bytes())
     }
 
     #[test]

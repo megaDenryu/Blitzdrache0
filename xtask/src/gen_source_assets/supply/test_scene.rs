@@ -59,7 +59,7 @@ pub(super) struct 使い捨ての場面 {
 
 impl 使い捨ての場面 {
     /// 場所巡りの世界の乱数の種まで書いた使い捨てのソースルートを作る。種は決定性検収と同じものを使う。
-    pub(super) fn 組み立てる(振る舞い: 偽の生成器の振る舞い) -> Result<Self, アセットの配置Error> {
+    pub(super) fn from偽の生成器の振る舞い(振る舞い: 偽の生成器の振る舞い) -> Result<Self, アセットの配置Error> {
         let 番号 = 使い捨ての置き場の通し番号.fetch_add(1, Ordering::Relaxed);
         let 置き場の名前 = format!("blitzdrache0-取り揃えの検査-{}-{番号}", std::process::id());
         let 名前 = ディレクトリ名::try_new(置き場の名前.clone()).map_err(|理由| アセットの配置Error::名前がファイル名にならない { 名前: 置き場の名前, 理由 })?;

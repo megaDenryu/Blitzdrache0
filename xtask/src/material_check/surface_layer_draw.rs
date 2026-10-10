@@ -29,7 +29,7 @@ use world_source::検収用の世界のソース;
 use 条件ごとの置き場のパスの宣言::条件ごとの置き場のパス;
 
 pub fn 地表の層の重ね合わせの描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] surface-layer-draw成功: {要約}");
             ExitCode::SUCCESS

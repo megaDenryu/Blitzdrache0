@@ -17,7 +17,7 @@ pub struct 在るモジュールSet(HashSet<モジュールパス>);
 
 impl 在るモジュールSet {
     /// 走査したソースの一覧の各ファイルから、そのファイルのモジュールパスを集める。
-    pub fn ソース一覧から集める(ソース一覧: &[(PathBuf, Vec<String>)]) -> Self {
+    pub fn fromソース一覧(ソース一覧: &[(PathBuf, Vec<String>)]) -> Self {
         Self(ソース一覧.iter().map(|(パス, _)| モジュールパス::fromファイルのパス(パス)).collect())
     }
 

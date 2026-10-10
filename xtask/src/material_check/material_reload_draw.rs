@@ -17,7 +17,7 @@ use crate::verify::検証の出力ルート;
 use error::資源表世代の差し替えの検収Error;
 
 pub fn 材質差し替えの描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] material-reload-draw成功: {要約}");
             ExitCode::SUCCESS

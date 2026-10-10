@@ -27,7 +27,7 @@ const 布ありの引数: [&str; 4] = ["--no-post", "--report-draw-issue", "--re
 const 布なしの引数: [&str; 3] = ["--no-post", "--report-draw-issue", "--report-memory"];
 
 pub fn 視錐台外の布描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-empty成功: {要約}");
             ExitCode::SUCCESS

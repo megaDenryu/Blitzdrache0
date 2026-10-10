@@ -27,7 +27,7 @@ use crate::verify::検証の出力ルート;
 use error::ブロック圧縮の検収Error;
 
 pub fn テクスチャ圧縮を確認する() -> ExitCode {
-    match ブロック圧縮の絵を撮って判定する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match ブロック圧縮の絵を撮って判定する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] texture-compression成功: {要約}");
             ExitCode::SUCCESS

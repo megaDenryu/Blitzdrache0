@@ -15,7 +15,7 @@ use error::遠景構図の検収Error;
 use plan::実行の別;
 
 pub(crate) fn 遠景を撮影して判定する(引数一覧: &[String]) -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] distant-view成功: {要約}");
             ExitCode::SUCCESS

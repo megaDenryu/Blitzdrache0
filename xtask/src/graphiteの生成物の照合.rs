@@ -61,7 +61,7 @@ impl Graphiteの生成物の照合 {
     fn 全部のパッケージを照合する(&self) -> Result<(), Graphiteの生成物の照合Error> {
         let パッケージ一覧 = Graphiteに依存するパッケージ::クレートの置き場から集める(&self.リポジトリ)?;
         let 原文一覧 = 走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合Error::原文を読めなかった { 破れ: 破れ.to_string() })?;
-        let 生成物を持つ = 生成物を持つパッケージList::原文一覧から組む(&走査した原文List::new(原文一覧));
+        let 生成物を持つ = 生成物を持つパッケージList::from原文一覧(&走査した原文List::new(原文一覧));
         println!(
             "[xtask] graphite-check: Graphiteに依存するパッケージ{}件を照合する(Graphiteの生成物を持つパッケージは{}件)",
             パッケージ一覧.len(),

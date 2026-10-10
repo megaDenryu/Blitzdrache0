@@ -41,11 +41,11 @@ impl モジュールパス {
                 区切り一覧.push(名前);
             }
         }
-        Self::区切り一覧から組む(&区切り一覧)
+        Self::from区切り一覧(&区切り一覧)
     }
 
     /// `::` で区切った区切りの列からモジュールパスを組む。外部クレートのパス(`blitz_design::M不変Data` 等)はこの形で組む。
-    pub fn 区切り一覧から組む(区切り一覧: &[&str]) -> Self {
+    pub fn from区切り一覧(区切り一覧: &[&str]) -> Self {
         Self(区切り一覧.join("::"))
     }
 
@@ -67,7 +67,7 @@ impl モジュールパス {
     /// 自分の下へ区切りの列を繋いだモジュールパス。空の列なら自分自身であり、自分が空なら列だけから組む。
     pub fn 下へ繋ぐ(&self, 区切り一覧: &[&str]) -> Self {
         match (self.0.is_empty(), 区切り一覧.is_empty()) {
-            (true, _) => Self::区切り一覧から組む(区切り一覧),
+            (true, _) => Self::from区切り一覧(区切り一覧),
             (false, true) => self.clone(),
             (false, false) => Self(format!("{}::{}", self.0, 区切り一覧.join("::"))),
         }
@@ -99,7 +99,7 @@ impl モジュールパス {
         let 残り: Vec<&str> = 区切り一覧.collect();
         match 起点 {
             Some(起点) => 起点.下へ繋ぐ(&残り),
-            None => Self::区切り一覧から組む(&残り),
+            None => Self::from区切り一覧(&残り),
         }
     }
 }

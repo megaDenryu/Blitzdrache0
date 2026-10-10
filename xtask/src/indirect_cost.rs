@@ -35,7 +35,7 @@ use error::間接照明の費用計測Error;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn 間接照明費用を計測する(引数一覧: &[String]) -> ExitCode {
-    match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
+    match 計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] indirect-cost成功: {要約}");
             ExitCode::SUCCESS

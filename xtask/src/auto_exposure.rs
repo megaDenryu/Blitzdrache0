@@ -29,7 +29,7 @@ use error::自動露出の検収Error;
 const 正午の一日内秒: &str = "43200";
 
 pub(crate) fn 自動露出を判定する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] auto-exposure成功: {要約}");
             ExitCode::SUCCESS

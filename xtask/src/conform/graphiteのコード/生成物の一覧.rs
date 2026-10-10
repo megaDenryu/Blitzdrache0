@@ -28,7 +28,7 @@ pub(super) enum 見出しの結び付けError {
 }
 
 impl Graphiteの生成物の一覧 {
-    pub fn 原文一覧から見分ける(原文一覧: &走査した原文List) -> Self {
+    pub fn from原文一覧(原文一覧: &走査した原文List) -> Self {
         let mut 一覧 = Self {
             生成物一覧: Vec::new(),
             結び付かない見出し一覧: Vec::new(),

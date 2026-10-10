@@ -78,7 +78,7 @@ impl 起動設定 {
         self
     }
     /// 起動指定が直に選ぶ検証計画を選ばせる。後から選んだ計画が前の選択を置き換える。
-    pub(super) fn 検証計画を選ぶ(mut self, 計画: 起動指定の検証計画) -> Self {
+    pub(super) fn with検証計画(mut self, 計画: 起動指定の検証計画) -> Self {
         self.検証計画 = 計画;
         self
     }

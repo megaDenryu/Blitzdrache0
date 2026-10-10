@@ -21,7 +21,7 @@ use error::小物の材質境界の検収Error;
 const 材質の数: usize = 3;
 
 pub fn 多材質小物の描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] prop-multi-material-draw成功: {要約}");
             ExitCode::SUCCESS

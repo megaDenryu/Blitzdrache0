@@ -34,7 +34,7 @@ use crate::acceptance::検収Error;
 use crate::verify::検証の出力ルート;
 
 pub fn 影の欠落を計測する(引数一覧: &[String]) -> ExitCode {
-    match 測る(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
+    match 測る(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] shadow-loss成功: {要約}");
             ExitCode::SUCCESS

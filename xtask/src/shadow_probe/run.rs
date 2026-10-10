@@ -33,7 +33,7 @@ pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標�
     let 引数一覧 = 引数を作る(材料);
     println!("[xtask] shadow-probe実行{}: {}", 材料.実行番号, 材料.条件.名前);
     let 起こし方 = アプリの起こし方::構築済みのリリース版を直に起動する;
-    let 出力 = 起こし方.コマンドを作る().args(&引数一覧).output().map_err(|誤り| 律速切り分けの計測Error::アプリを起こせなかった {
+    let 出力 = 起こし方.intoコマンド().args(&引数一覧).output().map_err(|誤り| 律速切り分けの計測Error::アプリを起こせなかった {
         起こし方: 起こし方.表示用の表記(), 誤り
     })?;
     let 標準出力 = String::from_utf8_lossy(&出力.stdout).into_owned();

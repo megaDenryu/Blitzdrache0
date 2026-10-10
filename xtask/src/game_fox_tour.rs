@@ -22,7 +22,7 @@ use crate::verify::検証の出力ルート;
 use shot_plan::{タイトルの撮影, プレイ中の撮影, 台本なしの実行, 撮影の条件, 目的地付近の二度目の撮影, 目的地付近の撮影, 終了までの実行, 終了確認の撮影};
 
 pub fn 決定的実行を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] game-fox-tour成功: {要約}");
             ExitCode::SUCCESS

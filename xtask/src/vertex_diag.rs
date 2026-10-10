@@ -51,7 +51,7 @@ const 本番で許す割合の逆数: usize = 100;
 const 導いた群の個体数: 判定の名前 = 判定の名前::from定数("投入インデックス数の差から導いた群の個体数");
 
 pub fn 頂点量の診断を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] vertex-diag成功: {要約}");
             ExitCode::SUCCESS

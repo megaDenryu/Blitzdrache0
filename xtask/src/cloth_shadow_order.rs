@@ -29,7 +29,7 @@ const 布影の下限画素数: usize = 1000;
 const 一致とみなす差の割合の逆数: usize = 100;
 
 pub fn 布の影の走査順を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-shadow-order成功: {要約}");
             ExitCode::SUCCESS

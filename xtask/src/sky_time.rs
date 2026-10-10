@@ -33,7 +33,7 @@ use crate::verify::検証の出力ルート;
 use error::時刻帯ごとの空の検収Error;
 
 pub fn 時刻別の空を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] sky-time成功: {要約}");
             ExitCode::SUCCESS

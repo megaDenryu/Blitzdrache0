@@ -28,7 +28,7 @@ const 夜の一日内秒: &str = "75600";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 布ライティングの追従を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-night成功: {要約}");
             ExitCode::SUCCESS

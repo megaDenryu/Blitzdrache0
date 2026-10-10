@@ -32,7 +32,7 @@ const カメラ往復の刻み: &str = "120";
 const 上限バイト数: u64 = 16 * 1024 * 1024;
 
 pub fn 地形植生ストリーミングを確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-stream成功: {要約}");
             ExitCode::SUCCESS

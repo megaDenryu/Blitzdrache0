@@ -25,7 +25,7 @@ use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn hdr輝度を実測する() -> ExitCode {
-    match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 計測する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] hdr-luminance成功: {要約}");
             ExitCode::SUCCESS

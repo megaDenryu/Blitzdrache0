@@ -32,7 +32,7 @@ fn 木の並びの実行時形式(置き場: &検証の出力の置き場のパ�
 }
 
 pub(super) fn 検収してコードへ変換する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] part-tree-row-draw成功: {要約}");
             ExitCode::SUCCESS

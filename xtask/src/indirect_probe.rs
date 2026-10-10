@@ -41,7 +41,7 @@ const 方位の違う夜の一日内秒: &str = "68277";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] indirect-probe成功: {要約}");
             ExitCode::SUCCESS

@@ -25,7 +25,7 @@ fn 静止条件(大域ずらし量: [f64; 3]) -> 検査条件 {
 }
 
 pub fn 原点移動の不変性を確認する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return ExitCode::FAILURE;
     }

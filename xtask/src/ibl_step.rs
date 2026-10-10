@@ -31,7 +31,7 @@ use crate::sample_world_region::固定領域一覧を作る;
 use crate::verify::検証の出力ルート;
 
 pub fn 遠方環境更新境界を実測する() -> ExitCode {
-    match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 計測する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] ibl-step成功: {要約}");
             ExitCode::SUCCESS

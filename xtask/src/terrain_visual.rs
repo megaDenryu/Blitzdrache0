@@ -20,7 +20,7 @@ use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
 pub fn 目視見本の世界を目視確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] terrain-visual成功: {要約}");
             ExitCode::SUCCESS
@@ -37,7 +37,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().clone())?;
 
     let マスクの実行 = 実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
-    let マスク = crate::sample_world_region::地面マスク::作る(マスクの実行.画像())?;
+    let マスク = crate::sample_world_region::地面マスク::fromマスク(マスクの実行.画像())?;
     let mut 帯の行一覧 = Vec::new();
     let mut 絵の置き場一覧 = Vec::new();
     for 時刻 in &代表時刻一覧 {

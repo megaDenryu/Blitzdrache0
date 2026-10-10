@@ -44,7 +44,7 @@ const 中間の符号値: u8 = 128;
 const 遮蔽なしの符号値: u8 = 255;
 
 pub fn 局所可視度を突き合わせる() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] local-visibility成功: {要約}");
             ExitCode::SUCCESS
@@ -78,7 +78,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 全遮蔽 = 一つの符号値で描く(&項別の実行環境, 全遮蔽の符号値)?;
     composition_guard::check構図の一致(&遮蔽なし, &中間, &全遮蔽)?;
     let 項別 = term_measure::測る(&遮蔽なし, &中間, &全遮蔽, 中間の符号値)?;
-    term_judgment::判定する(&項別)?;
+    term_judgment::check項別の実測(&項別)?;
 
     Ok(summary::要約を組む(&行一覧, &項別))
 }

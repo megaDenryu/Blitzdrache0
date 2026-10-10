@@ -38,7 +38,7 @@ const 既定の物量点: [usize; 3] = [400, 4_000, 40_000];
 const 反復回数: usize = 3;
 
 pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitCode {
-    match condition::引数を読む(引数一覧).and_then(|読み| sweep::測る(&検証の出力ルート::リポジトリのルートから組み立てる(), &calc物量点(読み.物量点一覧), &読み.条件)) {
+    match condition::引数を読む(引数一覧).and_then(|読み| sweep::測る(&検証の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
         Ok(結果一覧) => {
             table::表示する(&結果一覧);
             budget::表示する(&結果一覧);

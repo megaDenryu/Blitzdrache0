@@ -81,7 +81,7 @@ impl 本番のソース {
 impl 適用範囲の原文 {
     fn new(原文一覧: Vec<(PathBuf, String)>) -> Self {
         let 原文一覧 = 走査した原文List::new(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
-        let 生成物 = Graphiteの生成物の一覧::原文一覧から見分ける(&原文一覧);
+        let 生成物 = Graphiteの生成物の一覧::from原文一覧(&原文一覧);
         Self { 原文一覧, 生成物 }
     }
 

@@ -18,7 +18,7 @@ use std::process::ExitCode;
 use crate::verify::検証の出力ルート;
 
 pub fn スモークを実行する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::リポジトリのルートから組み立てる();
+    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
     let アセットルート = match copy_setup::アセットを一時コピーする() {
         Ok(ソースルート) => ソースルート,
         Err(誤り) => {

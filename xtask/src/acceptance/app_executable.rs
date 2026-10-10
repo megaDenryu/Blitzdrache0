@@ -29,7 +29,7 @@ pub enum アプリの起こし方 {
 
 impl アプリの起こし方 {
     /// この起こし方でアプリを起こすコマンド。アプリ自身の引数は呼び出し側が続けて足す。
-    pub fn コマンドを作る(self) -> Command {
+    pub fn intoコマンド(self) -> Command {
         match self.cargoへ渡す引数() {
             None => Command::new(Self::リリース実行ファイルのパス().外部の道具へ渡すパス()),
             Some(引数一覧) => {

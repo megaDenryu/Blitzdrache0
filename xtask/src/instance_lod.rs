@@ -32,7 +32,7 @@ const 帯の内側の刻み: &str = "3";
 const 帯の外側の刻み: &str = "12";
 
 pub fn 植生段の切替を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-lod成功: {要約}");
             ExitCode::SUCCESS

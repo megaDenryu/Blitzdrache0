@@ -34,7 +34,7 @@ use error::XPBDの並列方式の計測Error;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCode {
-    match 計測する(&検証の出力ルート::リポジトリのルートから組み立てる(), 引数一覧) {
+    match 計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] xpbd-solver-bench成功: {要約}");
             ExitCode::SUCCESS

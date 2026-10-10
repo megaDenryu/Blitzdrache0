@@ -50,7 +50,7 @@ pub(in crate::distant_view) fn 影の構図を判定する(置き場: &遠景の
     let 幅 = 対照.画像の幅();
     let mut 集計 = 色差の帰属の集計::新しく始める();
     for 添字 in 0..対照.画素数() {
-        let Some(動き) = 色の動き::求める(&対照, &候補, 添字) else {
+        let Some(動き) = 色の動き::from対照と候補と添字(&対照, &候補, 添字) else {
             continue;
         };
         let 位置 = 画素の位置::from番号と幅(画素の番号::new(添字), 幅);

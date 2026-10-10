@@ -15,7 +15,7 @@ use crate::verify::検証の出力ルート;
 use error::板の材質境界の検収Error;
 
 pub fn 多材質シーンの描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::リポジトリのルートから組み立てる()) {
+    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] multi-material-draw成功: {要約}");
             ExitCode::SUCCESS
