@@ -18,7 +18,7 @@ use crate::conform::source_lexing;
 use crate::conform::violation::違反;
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
+const 対象の文字列を列挙する台帳一覧: [&str; 62] = [
     "xtask/src/conform/depth_contract/table/camera.rs",
     "xtask/src/conform/depth_contract/table/camera_compare.rs",
     "xtask/src/conform/depth_contract/table/shadow.rs",
@@ -35,7 +35,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/free_function_whole_type/ledger/table/other_crates.rs",
     "xtask/src/conform/free_function_whole_type/ledger/table/xtask.rs",
     "xtask/src/conform/lighting_query_declaration/table.rs",
-    "xtask/src/conform/行数の超過を許す台帳.rs",
+    "xtask/src/conform/行数の超過を許す台帳/超過を許すファイルの一覧.rs",
     "xtask/src/conform/module_import_boundary/table.rs",
     "xtask/src/conform/shader_binding/table/cloth_set.rs",
     "xtask/src/conform/shader_binding/table/geometry_set.rs",
@@ -54,6 +54,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/shader_constant/table/distant_environment.rs",
     "xtask/src/conform/shader_constant/table/instance_transform.rs",
     "xtask/src/conform/shader_constant/table/point_light_shadow.rs",
+    "xtask/src/conform/shader_constant/table/rigid_body.rs",
     "xtask/src/conform/shader_constant/table/scene.rs",
     "xtask/src/conform/shader_constant/table/temporal_reconstruction.rs",
     "xtask/src/conform/shader_constant/table/time_step.rs",
@@ -63,6 +64,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/shader_form/table.rs",
     "xtask/src/conform/shader_uniform_alias/table.rs",
     "xtask/src/conform/single_lighting_slot_write.rs",
+    "xtask/src/conform/two_tier_fold_boundary.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_app.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_asset_compiler.rs",
     "xtask/src/conform/type_metrics_ledger/ledger/table/blitz_collision.rs",
