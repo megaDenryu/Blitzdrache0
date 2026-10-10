@@ -38,7 +38,7 @@ pub(super) fn 一回走らせる(材料: &実行の材料<'_>) -> Result<一標�
     })?;
     let 標準出力 = String::from_utf8_lossy(&出力.stdout).into_owned();
     標準出力先
-        .一時ファイル経由で書き込む(標準出力.as_bytes())
+        .try_一時ファイル経由で書き込む(標準出力.as_bytes())
         .map_err(|誤り| 律速切り分けの計測Error::実行の標準出力を書けなかった { パス: 標準出力先.clone(), 誤り })?;
     if !出力.status.success() {
         return Err(律速切り分けの計測Error::実行が失敗して終わった {

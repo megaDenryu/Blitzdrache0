@@ -83,8 +83,8 @@ fn 定数から作った名前は同じ文字列を表記する() {
 #[test]
 fn 雛形は鍵を入れたファイル名を作り区切り文字を含む鍵を拒む() {
     const 生成物: ファイル名の雛形 = ファイル名の雛形::new("{}.blitzasset");
-    assert_eq!(生成物.鍵を入れる(&"terrain").unwrap().to_string(), "terrain.blitzasset");
-    assert_eq!(生成物.鍵を入れる(&"a/b").err(), Some(名前の生成Error::区切り文字を含む));
-    assert_eq!(生成物.鍵を入れる(&"..").err(), Some(名前の生成Error::点が連なる));
+    assert_eq!(生成物.try_鍵を入れる(&"terrain").unwrap().to_string(), "terrain.blitzasset");
+    assert_eq!(生成物.try_鍵を入れる(&"a/b").err(), Some(名前の生成Error::区切り文字を含む));
+    assert_eq!(生成物.try_鍵を入れる(&"..").err(), Some(名前の生成Error::点が連なる));
     assert_eq!(生成物.to_string(), "{}.blitzasset");
 }

@@ -14,7 +14,7 @@ const シェーダーのソースの拡張子: 拡張子 = 拡張子::new("slang
 /// ディレクトリが読めない・対象ファイルが1つも無い場合は`None`。
 pub(super) fn 最新更新時刻を取得する(ディレクトリ: &絶対ディレクトリパス) -> Option<SystemTime> {
     let 時刻一覧: Vec<SystemTime> = ディレクトリ
-        .中身を並べる()
+        .try_中身を並べる()
         .ok()?
         .into_iter()
         .filter_map(|項目| match 項目 {

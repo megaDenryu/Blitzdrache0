@@ -11,7 +11,7 @@ pub(super) fn try_json構造体を読む<T: DeserializeOwned>(ファイル: &絶
     if !ファイル.在るか() {
         return Ok(None);
     }
-    let 本文 = ファイル.文字列として読む()?;
+    let 本文 = ファイル.try_文字列として読む()?;
     let 値 = serde_json::from_str(&本文)?;
     Ok(Some(値))
 }

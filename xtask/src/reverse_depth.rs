@@ -63,5 +63,5 @@ fn 検収する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
 fn 由来を書く(パス: &絶対ファイルパス, 由来: &crate::release_build::構築の由来, 規約: &str) -> Result<(), 逆Z検収Error> {
     let mut 行一覧 = vec![format!("depth-contract={規約}")];
     行一覧.extend(由来.注記一覧());
-    パス.一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 逆Z検収Error::由来を書けなかった { パス: パス.clone(), 誤り })
+    パス.try_一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 逆Z検収Error::由来を書けなかった { パス: パス.clone(), 誤り })
 }

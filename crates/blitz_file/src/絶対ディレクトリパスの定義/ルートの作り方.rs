@@ -28,13 +28,13 @@ impl 絶対ディレクトリパス {
     }
 
     /// OSの一時ディレクトリ。
-    pub fn osの一時ディレクトリ() -> Result<Self, ルートの生成Error> {
+    pub fn try_osの一時ディレクトリ() -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(std::env::temp_dir())
     }
 
     /// OSのフォントのディレクトリ。
     #[cfg(windows)]
-    pub fn osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
+    pub fn try_osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
         let windowsのディレクトリ = std::env::var_os("WINDIR").ok_or(ルートの生成Error::フォントのディレクトリが分からない)?;
         Self::try_fromパス(PathBuf::from(windowsのディレクトリ).join(フォントを置くディレクトリの名前))
     }
@@ -57,7 +57,7 @@ impl 絶対ディレクトリパス {
     }
 
     /// いま動いている実行ファイルが置かれたディレクトリ。
-    pub fn 実行ファイルの置き場() -> Result<Self, ルートの生成Error> {
+    pub fn try_実行ファイルの置き場() -> Result<Self, ルートの生成Error> {
         let 実行ファイル = std::env::current_exe().map_err(|誤り| ルートの生成Error::実行ファイルの場所が分からない { 事由: 誤り.to_string() })?;
         let 置き場 = 実行ファイル.parent().ok_or_else(|| ルートの生成Error::実行ファイルの場所が分からない {
             事由: format!("{} に親のディレクトリが無い", 実行ファイル.display()),

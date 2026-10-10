@@ -25,7 +25,7 @@ fn 集める(作る: fn(&パッケージのパス) -> Result<(), Box<dyn Error>>
 }
 
 fn 宣言を書く(パッケージ: &パッケージのパス) -> Result<(), Box<dyn Error>> {
-    Ok(パッケージ.パッケージ宣言().一時ファイル経由で書き込む(
+    Ok(パッケージ.パッケージ宣言().try_一時ファイル経由で書き込む(
         b"[package]
 name = \"test_editor\"
 ",

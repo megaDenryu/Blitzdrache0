@@ -20,5 +20,5 @@ pub(super) fn 由来を書く(置き場: &遠景の検収のパス, 条件: &採
     行一覧.push(採取の旗::from採取条件(条件).to行());
     行一覧.extend(由来.注記一覧());
     行一覧.push(format!("view-measurement={構図の実測}"));
-    パス.一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 遠景構図の検収Error::由来を書けなかった { パス: パス.clone(), 誤り })
+    パス.try_一時ファイル経由で書き込む(行一覧.join("\n").as_bytes()).map_err(|誤り| 遠景構図の検収Error::由来を書けなかった { パス: パス.clone(), 誤り })
 }

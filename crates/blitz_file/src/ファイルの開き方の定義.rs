@@ -20,7 +20,7 @@ pub enum ファイルの開き方 {
 
 impl ファイルの開き方 {
     /// このファイルをこの形で開き、書き込み先を返す。
-    pub fn 開く(self, ファイル: &絶対ファイルパス) -> std::io::Result<File> {
+    pub fn try_開く(self, ファイル: &絶対ファイルパス) -> std::io::Result<File> {
         let mut 開く設定 = OpenOptions::new();
         match self {
             Self::無いときだけ作る形 => 開く設定.write(true).create_new(true),

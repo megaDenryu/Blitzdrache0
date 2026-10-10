@@ -40,7 +40,7 @@ impl ファイル名の雛形 {
     }
 
     /// 鍵を入れたファイル名。鍵の表記が入ったファイル名がファイル名の規則を破れば、作れない理由を返す。
-    pub fn 鍵を入れる(&self, 鍵: &impl fmt::Display) -> Result<ファイル名, 名前の生成Error> {
+    pub fn try_鍵を入れる(&self, 鍵: &impl fmt::Display) -> Result<ファイル名, 名前の生成Error> {
         ファイル名::try_new(format!("{}{鍵}{}", self.前置き, self.後置き))
     }
 }

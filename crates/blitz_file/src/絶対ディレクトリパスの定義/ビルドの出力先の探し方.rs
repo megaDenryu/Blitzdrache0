@@ -13,7 +13,7 @@ const ビルドの出力先の印のファイルの名前: &str = "CACHEDIR.TAG"
 
 impl 絶対ディレクトリパス {
     /// このディレクトリ自身から親へ順にたどり、cargo のビルドの出力先の印のファイルを直下に持つ最も近いディレクトリを返す。根までたどっても無ければ失敗する。
-    pub fn find上へたどったcargoのビルドの出力先(&self) -> Result<Self, ルートの生成Error> {
+    pub fn try_find上へたどったcargoのビルドの出力先(&self) -> Result<Self, ルートの生成Error> {
         std::iter::successors(Some(self.clone()), Self::親のディレクトリ)
             .find(|ディレクトリ| ディレクトリ.直下のパス(ビルドの出力先の印のファイルの名前).is_file())
             .ok_or_else(|| ルートの生成Error::ビルドの出力先が見つからない { 起点: self.to_string() })

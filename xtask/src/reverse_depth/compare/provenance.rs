@@ -9,7 +9,7 @@ const 期待する対照の深度契約: &str = "depth-contract=standard-z far=1
 
 pub(super) fn check対照の深度契約(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収Error> {
     let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来();
-    let 内容 = パス.文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
+    let 内容 = パス.try_文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
     check対照の深度契約の先頭行(&内容)
 }
 

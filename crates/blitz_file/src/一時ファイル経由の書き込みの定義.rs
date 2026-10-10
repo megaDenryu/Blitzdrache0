@@ -28,7 +28,7 @@ impl 一時ファイル経由の書き込み {
     }
 
     /// 内容を一時ファイルへ書き、保存先へ改名する。改名の前に失敗したとき、保存先の前の内容は残る。
-    pub fn 書き込む(&self, 保存先: &Path, 内容: &[u8]) -> std::io::Result<()> {
+    pub fn try_書き込む(&self, 保存先: &Path, 内容: &[u8]) -> std::io::Result<()> {
         if let (親のディレクトリの扱い::無ければ作る, Some(親)) = (self.親のディレクトリ, 保存先.parent()) {
             std::fs::create_dir_all(親)?;
         }

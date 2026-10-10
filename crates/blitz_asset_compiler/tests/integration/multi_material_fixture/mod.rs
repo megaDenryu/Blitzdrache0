@@ -21,7 +21,7 @@ pub fn glbを書き出す(名前: &str) -> 絶対ファイルパス {
     let 置き場 = crate::試験の置き場::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);
     let ファイル = crate::試験の置き場::直下のファイル(&置き場, &format!("{名前}_{番号}.glb"));
-    match ファイル.一時ファイル経由で書き込む(&バイト列) {
+    match ファイル.try_一時ファイル経由で書き込む(&バイト列) {
         Ok(()) => ファイル,
         Err(誤り) => panic!("試験材料のGLBを書き出せなかった: {誤り}"),
     }

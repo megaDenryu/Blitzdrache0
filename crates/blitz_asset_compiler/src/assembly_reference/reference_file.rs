@@ -40,7 +40,7 @@ impl 組み立ての正解表のファイル {
     }
 
     pub fn 正解表を読み取る(&self) -> Result<正解表, 正解表の読み込みError> {
-        let 文字列 = self.ファイル.文字列として読む().map_err(|誤り| 正解表の読み込みError::ファイルを読めない { パス: self.ファイル.to_string(), 誤り })?;
+        let 文字列 = self.ファイル.try_文字列として読む().map_err(|誤り| 正解表の読み込みError::ファイルを読めない { パス: self.ファイル.to_string(), 誤り })?;
         let 本体: Value = serde_json::from_str(&文字列).map_err(|誤り| 正解表の読み込みError::正解表のJSONを解けない(誤り.to_string()))?;
         check座標系(&本体)?;
         let 組み立て = 組み立ての識別子を読む(&本体)?;

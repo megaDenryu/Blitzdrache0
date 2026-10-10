@@ -25,7 +25,7 @@ impl<'パス> エディターチャンクソースのファイル<'パス> {
     }
 
     pub(super) fn 本文を読む(&self) -> Result<String, アセットのコンパイルError> {
-        self.ファイル.文字列として読む().map_err(|原因| self.to読み込み失敗のError(原因.to_string()))
+        self.ファイル.try_文字列として読む().map_err(|原因| self.to読み込み失敗のError(原因.to_string()))
     }
 
     /// 本文を版の型として解析する。失敗の文字列をこの1箇所へ集めるため、版ごとに書き分けない。

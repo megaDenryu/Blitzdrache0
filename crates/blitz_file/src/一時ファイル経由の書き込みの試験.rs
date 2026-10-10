@@ -21,8 +21,8 @@ fn 書いた内容が保存先に残り一時ファイルは残らない() {
     let 置き場 = 試験の置き場を作り直す("内容");
     let 保存先 = 置き場.join("文書.bin");
     let 書き込み = 一時ファイル経由の書き込み::new(親のディレクトリの扱い::作らない);
-    書き込み.書き込む(&保存先, b"first").unwrap();
-    書き込み.書き込む(&保存先, b"second").unwrap();
+    書き込み.try_書き込む(&保存先, b"first").unwrap();
+    書き込み.try_書き込む(&保存先, b"second").unwrap();
     assert_eq!(std::fs::read(&保存先).unwrap(), b"second");
     assert!(!置き場.join("文書.bin.tmp").exists());
 }
@@ -38,12 +38,12 @@ fn 一時ファイルへ書けずに失敗すると保存先の前の内容が�
     let 置き場 = 試験の置き場を作り直す("前の内容");
     let 保存先 = 置き場.join("文書.bin");
     let 書き込み = 一時ファイル経由の書き込み::親のディレクトリを作らない書き込み;
-    書き込み.書き込む(&保存先, b"first").unwrap();
+    書き込み.try_書き込む(&保存先, b"first").unwrap();
     let mut 一時ファイルの名前 = 保存先.clone().into_os_string();
     一時ファイルの名前.push(一時ファイル経由の書き込み::公開前の一時ファイル接尾辞());
     std::fs::create_dir(&一時ファイルの名前).unwrap();
 
-    assert!(書き込み.書き込む(&保存先, b"second").is_err());
+    assert!(書き込み.try_書き込む(&保存先, b"second").is_err());
 
     assert_eq!(std::fs::read(&保存先).unwrap(), b"first");
 }
@@ -53,7 +53,7 @@ fn 作らない扱いでは親のディレクトリが無いと失敗し保存�
     let 置き場 = 試験の置き場を作り直す("作らない");
     let 保存先 = 置き場.join("無い親").join("文書.bin");
     let 書き込み = 一時ファイル経由の書き込み::new(親のディレクトリの扱い::作らない);
-    assert!(書き込み.書き込む(&保存先, b"x").is_err());
+    assert!(書き込み.try_書き込む(&保存先, b"x").is_err());
     assert!(!保存先.exists());
 }
 
@@ -62,6 +62,6 @@ fn 無ければ作る扱いでは親のディレクトリを作って書き込�
     let 置き場 = 試験の置き場を作り直す("作る");
     let 保存先 = 置き場.join("無い親").join("文書.bin");
     let 書き込み = 一時ファイル経由の書き込み::new(親のディレクトリの扱い::無ければ作る);
-    書き込み.書き込む(&保存先, b"x").unwrap();
+    書き込み.try_書き込む(&保存先, b"x").unwrap();
     assert_eq!(std::fs::read(&保存先).unwrap(), b"x");
 }

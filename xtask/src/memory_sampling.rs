@@ -58,7 +58,7 @@ fn 起動する(条件: &採取条件<'_>) -> std::io::Result<Child> {
     let mut コマンド = 条件.起こし方.intoコマンド();
     コマンド.args(条件.引数一覧);
     if let Some(出力先) = 条件.標準出力先 {
-        コマンド.stdout(Stdio::from(ファイルの開き方::空にして書く形.開く(出力先)?));
+        コマンド.stdout(Stdio::from(ファイルの開き方::空にして書く形.try_開く(出力先)?));
     }
     コマンド.spawn()
 }

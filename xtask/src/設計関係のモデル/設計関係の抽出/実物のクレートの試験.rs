@@ -23,7 +23,7 @@ fn 実物のcratesから結果を組む() -> 抽出した設計関係グラフ�
     };
     let mut 原文一覧 = Vec::new();
     for (相対, ファイル) in パス一覧.into_iter().filter(|(相対, _)| 相対.components().any(|部品| 部品.as_os_str() == "src")) {
-        match ファイル.文字列として読む() {
+        match ファイル.try_文字列として読む() {
             Ok(原文) => 原文一覧.push((相対, 原文)),
             Err(誤り) => panic!("実物のソースを読めなかった: {ファイル} {誤り}"),
         }
@@ -96,7 +96,7 @@ fn 実物の失敗しない状態遷移関数は状態遷移パラメータを�
     let 結果 = 実物のcratesから結果を組む();
     let 表記一覧 = super::抽出の試験の段取り::関係の表記一覧(&結果);
     let 主語 = "blitz_esca::居場所::旅行者の居場所::歩行を状態遷移させる";
-    let 期待 = format!("{主語} 変換用の素材にする blitz_esca::transition_parameter::状態遷移パラメータ");
+    let 期待 = format!("{主語} 変換用の素材にする blitz_esca::transition_parameter::状態遷移Parameter");
     assert!(表記一覧.contains(&期待), "{期待} が無い");
     let 生成する先一覧: Vec<&String> = 表記一覧.iter().filter(|表記| 表記.starts_with(&format!("{主語} 生成する "))).collect();
     assert!(生成する先一覧.iter().all(|表記| !表記.contains("Infallible")), "値を持たない失敗の型が生成する先のノードになった: {生成する先一覧:?}");

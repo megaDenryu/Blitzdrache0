@@ -18,8 +18,8 @@ impl 試験の一時ディレクトリ {
     /// OSの一時ディレクトリの下に、この試験だけが使う空のディレクトリを作る。
     pub(crate) fn try_new() -> Result<Self, Box<dyn Error>> {
         let 名前 = ディレクトリ名::try_new(format!("blitz-xtask-test-{}-{}", std::process::id(), 次の番号.fetch_add(1, Ordering::Relaxed)))?;
-        let ディレクトリ = 絶対ディレクトリパス::osの一時ディレクトリ()?.相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前));
-        ディレクトリ.ディレクトリを作る()?;
+        let ディレクトリ = 絶対ディレクトリパス::try_osの一時ディレクトリ()?.相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(名前));
+        ディレクトリ.try_ディレクトリを作る()?;
         Ok(Self(ディレクトリ))
     }
 
@@ -38,7 +38,7 @@ impl 試験の一時ディレクトリ {
 
 impl Drop for 試験の一時ディレクトリ {
     fn drop(&mut self) {
-        if let Err(誤り) = self.0.中身ごと消す() {
+        if let Err(誤り) = self.0.try_中身ごと消す() {
             eprintln!("試験の一時ディレクトリ{}を消せなかった: {誤り}", self.0);
         }
     }

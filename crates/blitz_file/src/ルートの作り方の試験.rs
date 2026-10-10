@@ -13,8 +13,8 @@ fn 相対パスの起動引数は作業ディレクトリを基準にした絶�
 #[test]
 fn ダイアログで選ばれたものとosのディレクトリは絶対パスになる() {
     assert!(絶対ディレクトリパス::try_fromダイアログで選ばれたもの("選んだ").unwrap().外部の道具へ渡すパス().is_absolute());
-    assert!(絶対ディレクトリパス::osの一時ディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
-    assert!(絶対ディレクトリパス::osのフォントのディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
+    assert!(絶対ディレクトリパス::try_osの一時ディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
+    assert!(絶対ディレクトリパス::try_osのフォントのディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
 }
 
 #[test]
@@ -24,7 +24,7 @@ fn 空のパスはルートにならない() {
 
 #[test]
 fn 実行ファイルの置き場はいま動いている実行ファイルが入っているディレクトリになる() {
-    let 置き場 = 絶対ディレクトリパス::実行ファイルの置き場().unwrap();
+    let 置き場 = 絶対ディレクトリパス::try_実行ファイルの置き場().unwrap();
     let 実行ファイル = std::env::current_exe().unwrap();
     assert_eq!(Some(置き場.外部の道具へ渡すパス()), 実行ファイル.parent());
     assert_eq!(置き場.親のディレクトリ().unwrap().外部の道具へ渡すパス(), 実行ファイル.parent().unwrap().parent().unwrap());

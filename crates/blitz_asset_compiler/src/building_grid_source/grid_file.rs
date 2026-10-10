@@ -42,7 +42,7 @@ impl 建物の格子のファイル {
     }
 
     pub fn 読んで最新の形にする(&self) -> Result<建物の格子ソース, 建物の格子のソースエラー> {
-        let 本文 = self.ファイル.文字列として読む().map_err(|原因| 建物の格子のソースエラー::ファイルを読めない { パス: self.パスの文字列(), 原因 })?;
+        let 本文 = self.ファイル.try_文字列として読む().map_err(|原因| 建物の格子のソースエラー::ファイルを読めない { パス: self.パスの文字列(), 原因 })?;
         let 名乗り: 形式版の名乗り = serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないError(原因))?;
         match 名乗り.形式版 {
             1 => serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないError(原因)),

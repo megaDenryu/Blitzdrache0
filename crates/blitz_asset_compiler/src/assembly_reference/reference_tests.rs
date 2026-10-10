@@ -12,7 +12,7 @@ use super::reference_file::組み立ての正解表のファイル;
 
 fn 一時ファイルへ書く(名前: &str, 中身: &str) -> 絶対ファイルパス {
     let ファイル = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("assembly_reference"), 名前);
-    ファイル.一時ファイル経由で書き込む(中身.as_bytes()).unwrap();
+    ファイル.try_一時ファイル経由で書き込む(中身.as_bytes()).unwrap();
     ファイル
 }
 

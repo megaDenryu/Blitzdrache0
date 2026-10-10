@@ -22,8 +22,8 @@ impl 絶対ファイルパスの雛形 {
     }
 
     /// 鍵を入れたファイル。鍵の表記が入ったファイル名がファイル名の規則を破れば、作れない理由を返す。
-    pub fn 鍵を入れる(&self, 鍵: &impl fmt::Display) -> Result<絶対ファイルパス, 名前の生成Error> {
-        let 名前 = self.雛形.鍵を入れる(鍵)?;
+    pub fn try_鍵を入れる(&self, 鍵: &impl fmt::Display) -> Result<絶対ファイルパス, 名前の生成Error> {
+        let 名前 = self.雛形.try_鍵を入れる(鍵)?;
         Ok(絶対ファイルパス::from絶対のパス(self.ディレクトリ.直下のパス(名前.文字列())))
     }
 }

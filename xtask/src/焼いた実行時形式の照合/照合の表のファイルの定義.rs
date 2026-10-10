@@ -40,7 +40,7 @@ impl 照合の表のファイル {
     }
 
     pub(super) fn 読む(&self) -> Result<ファイルごとの内容ハッシュMap, 焼いた実行時形式の照合Error> {
-        let 本文 = self.0.文字列として読む().map_err(|誤り| 焼いた実行時形式の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
+        let 本文 = self.0.try_文字列として読む().map_err(|誤り| 焼いた実行時形式の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
         let mut 行の並び = 本文.lines().enumerate();
         match 行の並び.next() {
             Some((_, 宣言)) if 宣言 == 書式の宣言 => {}

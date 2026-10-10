@@ -69,12 +69,12 @@ impl 絶対ディレクトリパス {
     }
 
     /// このディレクトリと、無ければその親のディレクトリを作る。
-    pub fn ディレクトリを作る(&self) -> std::io::Result<()> {
+    pub fn try_ディレクトリを作る(&self) -> std::io::Result<()> {
         std::fs::create_dir_all(&self.0)
     }
 
     /// このディレクトリを中身ごと消す。無ければ何もしない。
-    pub fn 中身ごと消す(&self) -> std::io::Result<()> {
+    pub fn try_中身ごと消す(&self) -> std::io::Result<()> {
         match std::fs::remove_dir_all(&self.0) {
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => Ok(()),
             結果 => 結果,
@@ -82,7 +82,7 @@ impl 絶対ディレクトリパス {
     }
 
     /// 直下の項目を、ディレクトリを先に、それぞれパスの順に並べる。
-    pub fn 中身を並べる(&self) -> std::io::Result<Vec<ディレクトリの中の項目>> {
+    pub fn try_中身を並べる(&self) -> std::io::Result<Vec<ディレクトリの中の項目>> {
         let mut 項目 = Vec::new();
         for 入口 in std::fs::read_dir(&self.0)? {
             let 入口 = 入口?;
@@ -94,17 +94,17 @@ impl 絶対ディレクトリパス {
 
     /// 直下の項目のうち、判定が真を返すものを消す。ディレクトリは中身ごと消す。このディレクトリが無ければ何もしない。
     /// 生成物の置き場を現行の対象だけに保つ清掃が呼ぶ。消すかを名前の文字列でなく項目(絶対パス)で判定させるのは、残すファイルを宣言したパスで渡せば、名前の写しを宣言の外へ作らずに済むためである。
-    pub fn 直下の項目のうち次を消す(&self, 消すか: impl Fn(&ディレクトリの中の項目) -> bool) -> std::io::Result<()> {
+    pub fn try_直下の項目のうち次を消す(&self, 消すか: impl Fn(&ディレクトリの中の項目) -> bool) -> std::io::Result<()> {
         if !self.在るか() {
             return Ok(());
         }
-        for 項目 in self.中身を並べる()? {
+        for 項目 in self.try_中身を並べる()? {
             if !消すか(&項目) {
                 continue;
             }
             match 項目 {
-                ディレクトリの中の項目::ディレクトリ(子) => 子.中身ごと消す()?,
-                ディレクトリの中の項目::ファイル(ファイル) => ファイル.消す()?,
+                ディレクトリの中の項目::ディレクトリ(子) => 子.try_中身ごと消す()?,
+                ディレクトリの中の項目::ファイル(ファイル) => ファイル.try_消す()?,
             }
         }
         Ok(())
