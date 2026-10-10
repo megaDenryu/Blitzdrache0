@@ -2,10 +2,8 @@
 //! 入口を1つ置くのは、地形詳細段選択と可視個体選択の受け皿がアプリの外へ預けられている間だけ描画入力を作れるためであり、
 //! 呼び出し元は預けと戻しだけを見ればよい。経路の判定は材料だけを読む純粋な判定であり、ここは経路ごとの実行の工程へ振り分けるだけである。
 
-mod execute;
 mod local_visibility_check;
 mod motion_vector_check;
-mod pixel_readback;
 mod temporal_reconstruction_check;
 pub(crate) mod temporal_reconstruction_injection;
 
@@ -14,6 +12,7 @@ pub(crate) use temporal_reconstruction_injection::canon::突き合わせの要�
 use blitz_render::{UI描画データ, 布フレーム入力};
 
 use super::frame::描画入力が借りる受け皿;
+use super::screen_installation::画面の据え付け;
 use super::verification_launch_settings::検収の経路;
 use super::アプリ;
 use crate::error::起動Error;
@@ -43,7 +42,11 @@ impl アプリ {
             検収の経路::時間再構成の突き合わせ => self.try_時間再構成の合成入力を突き合わせる(描画入力, 視点情報)?,
             検収の経路::時間再構成の観測 { 局面 } => self.try_時間再構成を観測する(描画入力, 局面, 描画機会の番号)?,
             検収の経路::ダンプ { 画像, 書き出し先 } => self.try_読み戻してダンプする(描画入力, 視点情報, 画像, &書き出し先)?,
-            検収の経路::通常 => self.try_実行して判定する(材料.アクション, 描画入力)?,
+            検収の経路::通常 => {
+                self.自己操作.try_apply書き換え(材料.アクション)?;
+                let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーmut();
+                self.検収の観測.try_スモークアクションの描画機会を通す(レンダラー, 材料.アクション, 描画入力)?
+            }
         };
         // 生成パスがGPUへ届いたフレームだけが判断を確定できる。届かなかったフレームの判断を確定すると、
         // 焼いていない鍵を焼いたことにして次の実描画が「前の結果を使う」と答える。

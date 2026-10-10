@@ -11,7 +11,7 @@ use crate::smoke::シーンの矩形の判定;
 use crate::smoke::シーンの矩形の画素の判定::{self, 矩形つきの提示画像};
 
 impl 検収の観測 {
-    pub(in crate::app) fn try_シーンの矩形を判定する(&mut self, レンダラー: &mut レンダラー, 判定の選択肢: シーンの矩形の判定, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動Error> {
+    pub(super) fn try_シーンの矩形を判定する(&mut self, レンダラー: &mut レンダラー, 判定の選択肢: シーンの矩形の判定, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動Error> {
         let 経過 = &mut self.シーンの矩形の検証の経過;
         match 判定の選択肢 {
             シーンの矩形の判定::基準の圧縮前のhdrを保存する => 経過.set基準の圧縮前のhdr(try_圧縮前のhdrを読み戻す(レンダラー, 描画入力)?),

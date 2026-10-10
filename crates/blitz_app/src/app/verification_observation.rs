@@ -3,7 +3,7 @@
 //! 終了時の統計を作ることであり、どれも検収の実行だけが読む。本番のフレーム経路が変えるのはフレーム間隔の記録だけである。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」。
 //!
-//! 起動時にレンダラーの計測を有効にする局面は`renderer_measurement`、終了時の統計は`summary`、シーンの矩形の検証計画の判定は`シーンの矩形の判定`、UIだけの描画との交互の検証計画の判定は`uiだけの描画との交互の判定`が持つ。
+//! 起動時にレンダラーの計測を有効にする局面は`renderer_measurement`、終了時の統計は`summary`、シーンの矩形の検証計画の判定は`シーンの矩形の判定`、UIだけの描画との交互の検証計画の判定は`uiだけの描画との交互の判定`、通常の検収の経路でスモークアクションに応じて描いて画素を判定する工程は`スモークアクションごとの画素の判定`が持つ。
 
 mod renderer_measurement;
 mod scene_read_count;
@@ -13,6 +13,8 @@ mod summary;
 mod uiだけの描画との交互の判定;
 #[path = "verification_observation/シーンの矩形の判定.rs"]
 mod シーンの矩形の判定;
+#[path = "verification_observation/スモークアクションごとの画素の判定.rs"]
+mod スモークアクションごとの画素の判定;
 
 pub(in crate::app) use scene_read_count::シーン読込の契機;
 pub(crate) use summary::検収の観測の統計;
@@ -85,13 +87,5 @@ impl 検収の観測 {
     /// 今のフレームの再構成結果を据え、次のフレームの差分の相手にする。
     pub(in crate::app) fn set時間再構成の一枚(&mut self, 結果: HDR読み戻し画像) {
         self.時間再構成の前フレームの結果 = Some(結果);
-    }
-
-    pub(in crate::app) fn set基準画像(&mut self, 画像: 読み戻し画像) {
-        self.スモーク基準画像 = Some(画像);
-    }
-
-    pub(in crate::app) fn 基準画像を見る(&self) -> Option<&読み戻し画像> {
-        self.スモーク基準画像.as_ref()
     }
 }
