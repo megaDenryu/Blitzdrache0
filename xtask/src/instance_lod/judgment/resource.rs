@@ -7,7 +7,7 @@ use crate::acceptance::{判定の名前, 判定Error};
 
 const 比べる実行: 判定の名前 = 判定の名前::from定数("GPU確保数を突き合わせる実行");
 
-pub(in crate::instance_lod) fn 確保と読込が動かないことを検査する(実行一覧: &[&実行]) -> Result<(), 判定Error> {
+pub(in crate::instance_lod) fn check確保と読込が動かないこと(実行一覧: &[&実行]) -> Result<(), 判定Error> {
     let Some(基準) = 実行一覧.first() else {
         return Err(比べる実行.あるはずのものが無い破れ());
     };

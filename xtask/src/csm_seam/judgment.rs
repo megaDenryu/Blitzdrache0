@@ -11,11 +11,11 @@ mod verdict_names;
 use super::band_map::距離区分の地図;
 use super::影画素数の下限;
 use crate::acceptance::判定Error;
-pub(in crate::csm_seam) use existing_boundary::{境界ごとに数える, 境界の実在, 対象から外した境界の文字列, 継ぎ目を見られる境界があることを検査する};
-pub(in crate::csm_seam) use luminance_step::{境界の段差, 実在する境界の輝度段差を検査する};
+pub(in crate::csm_seam) use existing_boundary::{境界ごとに数える, 境界の実在, 対象から外した境界の文字列, check継ぎ目を見られる境界があること};
+pub(in crate::csm_seam) use luminance_step::{境界の段差, check実在する境界の輝度段差};
 use verdict_names::{境界の近傍の判定名, 距離区分の受光画素の判定名, 距離区分の影の画素の判定名};
 
-pub(super) fn 全距離区分に影があることを検査する(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {
+pub(super) fn check全距離区分に影があること(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {
     let 数 = 地図.距離区分別の影画素数();
     for (距離区分, &画素数) in 数.iter().enumerate() {
         if 画素数 == 0 {
@@ -28,7 +28,7 @@ pub(super) fn 全距離区分に影があることを検査する(地図: &距�
 /// どの距離区分にも影の判定を受けた画素があることを見る。大規模世界の再配分では第4区分が遠景層を担当し、
 /// 粗い遠景メッシュに自己遮蔽の影がほとんど出ないため、影の画素でなく受光画素の有無で4区分の成立を見る。
 /// 参照: `_doc/設計/大規模世界の生成と遠景.md`第5段階の検査点5「4区分すべてに受光画素があり」
-pub(super) fn 全距離区分に受光画素があることを検査する(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {
+pub(super) fn check全距離区分に受光画素があること(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {
     let 数 = 地図.距離区分別の受光画素数();
     for (距離区分, &画素数) in 数.iter().enumerate() {
         if 画素数 == 0 {
@@ -41,7 +41,7 @@ pub(super) fn 全距離区分に受光画素があることを検査する(地�
 /// 影が両側に実在する境界について、その数が下限に届くことを見る。片側で影がまばらになっていれば、
 /// その側の距離区分が影を描けていない。影が片側に1画素も無い境界は、影を落とす物がその距離に無い構図であり、
 /// 退行と区別できないため対象から外す(外したことは要約が名指す)。
-pub(super) fn 実在する境界の両側の影が下限に届くことを検査する(一覧: &[境界の実在]) -> Result<Vec<(usize, usize)>, 判定Error> {
+pub(super) fn check実在する境界の両側の影が下限に届くこと(一覧: &[境界の実在]) -> Result<Vec<(usize, usize)>, 判定Error> {
     let mut 実測 = Vec::new();
     for 実在 in 一覧.iter().filter(|実在| 実在.判定の対象か()) {
         境界の近傍の判定名(実在.境界番号, "手前側の影の画素数").下限を課す(実在.手前側の影画素数, 影画素数の下限)?;

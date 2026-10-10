@@ -7,7 +7,7 @@ mod view_contract;
 
 pub(super) use argument_name::引数を読む;
 pub(super) use capture_condition::{採取条件, 読むアセットルート};
-pub(super) use view_contract::構図を検査する;
+pub(super) use view_contract::check構図;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 実行の別 {

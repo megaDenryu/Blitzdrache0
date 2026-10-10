@@ -14,8 +14,8 @@ const 影を落とす個体の数: 判定の名前 = 判定の名前::from定数
 const 影の発行を積んだ距離区分: 判定の名前 = 判定の名前::from定数("影の発行を積んだ距離区分");
 const 検証層の指摘: 判定の名前 = 判定の名前::from定数("実行で出た検証層の指摘");
 
-pub(super) fn 計数を検査する(計数: &計数報告, 期待個体数: u64) -> Result<(), 判定Error> {
-    crate::count_consistency::計数の整合を検査する("instance-draw", 計数)?;
+pub(super) fn check計数(計数: &計数報告, 期待個体数: u64) -> Result<(), 判定Error> {
+    crate::count_consistency::check計数の整合("instance-draw", 計数)?;
     for (パス名, 発行) in crate::report_parse::全パスを並べる(計数) {
         パスの発行数の判定名(&パス名).上限を課す(発行.発行数, 1)?;
     }

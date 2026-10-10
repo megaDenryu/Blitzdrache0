@@ -13,7 +13,7 @@ const 面の端からの余裕の下限: f64 = 0.05;
 const 立方体の面の数: usize = 6;
 
 /// 参照した面が境界へ寄っていないことを見る。寄っていると立方体の補間が隣の面を混ぜ、面ごとの色の判定が成り立たない。
-pub(super) fn 面の余裕を検査する(一覧: &[板の行]) -> Result<f64, 判定Error> {
+pub(super) fn check面の余裕(一覧: &[板の行]) -> Result<f64, 判定Error> {
     let mut 最小余裕 = f64::MAX;
     for 行 in 一覧 {
         最小余裕 = 最小余裕.min(行.面の端からの余裕);
@@ -23,7 +23,7 @@ pub(super) fn 面の余裕を検査する(一覧: &[板の行]) -> Result<f64, �
 }
 
 /// 2つの実行が参照した面の合併。立方体の6面すべてを覆っていなければ失敗にする。
-pub(super) fn 立方体の6面を覆うことを検査する(一覧一覧: &[&[板の行]]) -> Result<Vec<u32>, 判定Error> {
+pub(super) fn check立方体の6面を覆うこと(一覧一覧: &[&[板の行]]) -> Result<Vec<u32>, 判定Error> {
     let mut 覆った面 = Vec::new();
     for 一覧 in 一覧一覧 {
         for 行 in *一覧 {

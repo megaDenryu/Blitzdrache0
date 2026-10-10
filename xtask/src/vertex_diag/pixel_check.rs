@@ -16,7 +16,7 @@ pub(super) struct 画素の食い違い {
 
 impl 画素の食い違い {
     /// 食い違った画素が全画素の割合の上限に収まっているかを確かめる。上限は割合の逆数で受け取る。
-    pub(super) fn 上限内か確かめる(&self, 対象: &str, 許す割合の逆数: usize) -> Result<(), 判定Error> {
+    pub(super) fn check上限内か(&self, 対象: &str, 許す割合の逆数: usize) -> Result<(), 判定Error> {
         self.判定名(対象).上限を課す(self.食い違い画素数, self.全画素数 / 許す割合の逆数)
     }
 

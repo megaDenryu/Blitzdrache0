@@ -65,10 +65,10 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 面別の別方位 = conditions::条件を判定する(&実行環境, "specular_face_azimuth", "specular-face", 方位の違う夜の一日内秒)?;
     let 縦結合 = conditions::条件を判定する(&実行環境, "vertical", "vertical", 夜の一日内秒)?;
 
-    let 黒に落ちた金属 = judgment::金属が黒に落ちることを検査する(&拡散.行一覧, &段別.行一覧)?;
-    judgment::段が整数であることを検査する(&段別.行一覧)?;
-    let 面の最小余裕 = face_judgment::面の余裕を検査する(&面別.行一覧)?.min(face_judgment::面の余裕を検査する(&面別の別方位.行一覧)?);
-    let 覆った面 = face_judgment::立方体の6面を覆うことを検査する(&[&面別.行一覧, &面別の別方位.行一覧])?;
+    let 黒に落ちた金属 = judgment::check金属が黒に落ちること(&拡散.行一覧, &段別.行一覧)?;
+    judgment::check段が整数であること(&段別.行一覧)?;
+    let 面の最小余裕 = face_judgment::check面の余裕(&面別.行一覧)?.min(face_judgment::check面の余裕(&面別の別方位.行一覧)?);
+    let 覆った面 = face_judgment::check立方体の6面を覆うこと(&[&面別.行一覧, &面別の別方位.行一覧])?;
 
     let 帯 = conditions::破綻防止帯を測る(&実行環境, 昼の一日内秒)?;
     Ok(summary::要約を組む(&summary::要約の材料 {

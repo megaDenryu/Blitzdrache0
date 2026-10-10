@@ -5,8 +5,8 @@
 mod invariance;
 mod lifecycle;
 
-pub(super) use invariance::{可視の変動が資源を動かさないことを検査する, 実行ごとの上限を検査する, 段が実際に変わることを検査する};
-pub(super) use lifecycle::{束が出入りすることを検査する, 残留がないことを検査する};
+pub(super) use invariance::{check可視の変動が資源を動かさないこと, check実行ごとの上限, check段が実際に変わること};
+pub(super) use lifecycle::{check束が出入りすること, check残留がないこと};
 
 use crate::acceptance::{判定の名前, 判定Error};
 

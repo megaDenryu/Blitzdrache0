@@ -26,7 +26,7 @@ pub(super) struct 帯の実測 {
     pub(super) 画素数: u64,
 }
 
-pub(super) fn 破綻防止帯を検査する(画像: &読み戻し画像) -> Result<帯の実測, 判定Error> {
+pub(super) fn check破綻防止帯(画像: &読み戻し画像) -> Result<帯の実測, 判定Error> {
     let 領域 = 判定領域を作る(画像);
     let 画素数 = 領域.画素数();
     if 画素数 == 0 {

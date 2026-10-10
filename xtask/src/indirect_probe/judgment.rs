@@ -20,7 +20,7 @@ pub(super) struct 判定 {
     pub(super) 板数: usize,
 }
 
-pub(super) fn 期待と実測の一致を検査する(条件名: &str, 一覧: &[板の行]) -> Result<判定, 判定Error> {
+pub(super) fn check期待と実測の一致(条件名: &str, 一覧: &[板の行]) -> Result<判定, 判定Error> {
     let mut 最大符号値差: f64 = 0.0;
     for 行 in 一覧 {
         let 板の中の最大 = (0..3).map(|軸| (行.期待[軸] - 行.実測[軸]).abs()).fold(f64::NEG_INFINITY, f64::max);
@@ -34,7 +34,7 @@ pub(super) fn 期待と実測の一致を検査する(条件名: &str, 一覧: &
 ///
 /// 同じ画素が鏡面の条件では黒でないことを対にして見るのは、黒を「板がそもそも描かれていない」と読み替えないためである。
 /// 板が写っていなければ拡散の条件でも黒くなり、取り分の判定が中身なしで通る。
-pub(super) fn 金属が黒に落ちることを検査する(拡散: &[板の行], 鏡面: &[板の行]) -> Result<usize, 判定Error> {
+pub(super) fn check金属が黒に落ちること(拡散: &[板の行], 鏡面: &[板の行]) -> Result<usize, 判定Error> {
     let 金属の板 = 1..=6;
     let mut 件数 = 0;
     for 行 in 拡散.iter().filter(|行| 金属の板.contains(&行.番号)) {
@@ -48,7 +48,7 @@ pub(super) fn 金属が黒に落ちることを検査する(拡散: &[板の行]
 }
 
 /// 板の粗さが縮小段へ正確に対応していることを見る。対応が崩れると、判定が段の間の混ざりを見ることになる。
-pub(super) fn 段が整数であることを検査する(一覧: &[板の行]) -> Result<(), 判定Error> {
+pub(super) fn check段が整数であること(一覧: &[板の行]) -> Result<(), 判定Error> {
     for 行 in 一覧 {
         let ずれ = (行.段の位置 - 行.段の位置.round()).abs();
         段の位置の判定名(行).上限を課す(ずれ, 段の位置の許容)?;

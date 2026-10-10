@@ -56,7 +56,7 @@ pub(in crate::csm_seam) fn 境界ごとに数える(地図: &距離区分の地�
 }
 
 /// 継ぎ目を見られる境界が1つも無ければ落とす。実測は境界ごとの両側の影の画素数をそのまま名指す。
-pub(in crate::csm_seam) fn 継ぎ目を見られる境界があることを検査する(一覧: &[境界の実在]) -> Result<(), 判定Error> {
+pub(in crate::csm_seam) fn check継ぎ目を見られる境界があること(一覧: &[境界の実在]) -> Result<(), 判定Error> {
     if 一覧.iter().any(境界の実在::判定の対象か) {
         return Ok(());
     }

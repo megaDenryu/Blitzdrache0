@@ -21,14 +21,14 @@ pub(super) struct 判定 {
     pub(super) 検証の告知: String,
 }
 
-pub(super) fn 全項目を検査する(報告: &報告) -> Result<判定, 判定Error> {
-    let 検証の告知 = 検証を検査する(報告)?;
-    let 定数環境の最大相対誤差 = analytic::定数環境を検査する(報告)?;
-    soundness::健全性を検査する(報告)?;
-    analytic::ばらつきの単調な減りを検査する(報告)?;
-    soundness::最詳細段の複製を検査する(報告)?;
-    let 面境界の角あたりの最大変化 = soundness::面境界を検査する(報告)?;
-    let 最大相対誤差 = representative::代表テクセルを検査する(報告)?;
+pub(super) fn check全項目(報告: &報告) -> Result<判定, 判定Error> {
+    let 検証の告知 = check検証(報告)?;
+    let 定数環境の最大相対誤差 = analytic::check定数環境(報告)?;
+    soundness::check健全性(報告)?;
+    analytic::checkばらつきの単調な減り(報告)?;
+    soundness::check最詳細段の複製(報告)?;
+    let 面境界の角あたりの最大変化 = soundness::check面境界(報告)?;
+    let 最大相対誤差 = representative::check代表テクセル(報告)?;
     Ok(判定 {
         代表テクセル数: 報告.代表.len() + 報告.反射率積分表代表.len(),
         最大相対誤差,
@@ -39,7 +39,7 @@ pub(super) fn 全項目を検査する(報告: &報告) -> Result<判定, 判定
 }
 
 /// 層が無い機材の0件を有効な機材の0件と読み違えないよう、状況の語を告知へ載せる。
-fn 検証を検査する(報告: &報告) -> Result<String, 判定Error> {
+fn check検証(報告: &報告) -> Result<String, 判定Error> {
     let Some((状況, 件数)) = &報告.検証 else {
         return Err(検証層の行.あるはずのものが無い破れ());
     };

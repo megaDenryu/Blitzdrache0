@@ -69,7 +69,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
         let 報告 = 形の実行環境.報告を採る(検収の実行名::try_new(形)?, &run::形の起動指定を組み立てる(形))?;
         let 行 = parse::形の行を取り出す(&報告)?;
         judgment::共通の判定を行う(&行)?;
-        shape_property::形の性質を検査する(&行)?;
+        shape_property::check形の性質(&行)?;
         行一覧.push(行);
     }
 

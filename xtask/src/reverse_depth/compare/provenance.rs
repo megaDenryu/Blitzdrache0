@@ -7,13 +7,13 @@ use crate::verify::検証の出力ルート;
 
 const 期待する対照の深度契約: &str = "depth-contract=standard-z far=10000";
 
-pub(super) fn 対照の深度契約を検査する(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収Error> {
+pub(super) fn check対照の深度契約(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収Error> {
     let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来();
     let 内容 = パス.文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
-    対照の深度契約の先頭行を検査する(&内容)
+    check対照の深度契約の先頭行(&内容)
 }
 
-fn 対照の深度契約の先頭行を検査する(内容: &str) -> Result<(), 逆Z検収Error> {
+fn check対照の深度契約の先頭行(内容: &str) -> Result<(), 逆Z検収Error> {
     let 実際 = 内容.lines().next().unwrap_or("");
     if 実際 != 期待する対照の深度契約 {
         return Err(逆Z検収Error::対照の深度契約が違う {
@@ -34,15 +34,15 @@ fn 由来を読めない誤りへ写す(パス: 絶対ファイルパス, 誤り
 
 #[cfg(test)]
 mod tests {
-    use super::対照の深度契約の先頭行を検査する;
+    use super::check対照の深度契約の先頭行;
 
     #[test]
     fn 遠クリップが違う対照を拒む() {
-        assert!(対照の深度契約の先頭行を検査する("depth-contract=standard-z far=2000\ncommit=x").is_err());
+        assert!(check対照の深度契約の先頭行("depth-contract=standard-z far=2000\ncommit=x").is_err());
     }
 
     #[test]
     fn 期待する契約の対照を受け入れる() {
-        assert!(対照の深度契約の先頭行を検査する("depth-contract=standard-z far=10000\ncommit=x").is_ok());
+        assert!(check対照の深度契約の先頭行("depth-contract=standard-z far=10000\ncommit=x").is_ok());
     }
 }

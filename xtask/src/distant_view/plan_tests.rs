@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::plan::{実行の別, 引数を読む, 構図を検査する};
+use super::plan::{実行の別, 引数を読む, check構図};
 use crate::acceptance::{検収の実行名, 終了時報告};
 
 #[test]
@@ -50,8 +50,8 @@ fn 複数の実行指定を拒む() {
 
 #[test]
 fn 報告したカメラ高が地表高より一メートル半高いことを課す() {
-    assert!(構図を検査する(&報告("3.750000")).is_ok());
-    assert!(構図を検査する(&報告("3.749000")).is_err());
+    assert!(check構図(&報告("3.750000")).is_ok());
+    assert!(check構図(&報告("3.749000")).is_err());
 }
 
 fn 報告(カメラ高: &str) -> 終了時報告 {

@@ -28,6 +28,6 @@ pub(in crate::part_row_draw) fn 並び1つを焼いて走らせて測る(
     let 計数 = crate::report_parse::終了時報告から計数報告を取り出す(実行.報告())?;
     let 絵 = 実行.書き出し先().to目視用の絵()?;
     let 実測 = 並び1つの実測 { 並び: 並び.clone(), 勘定, 計数, 絵 };
-    judgment::並び1つを検査する(&実測)?;
+    judgment::check並び1つ(&実測)?;
     Ok(実測)
 }

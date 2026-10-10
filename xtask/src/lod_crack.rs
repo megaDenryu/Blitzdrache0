@@ -30,7 +30,7 @@ pub fn 地形段差の継ぎ目を確認する() -> ExitCode {
             失敗数 += 1;
             continue;
         };
-        match image_check::継ぎ目を検査する(&画像, 条件.継ぎ目方向) {
+        match image_check::check継ぎ目(&画像, 条件.継ぎ目方向) {
             Ok(結果) => {
                 総着目領域画素数 += 結果.着目領域画素数;
                 println!("[xtask] LOD継ぎ目合格 {}: ROI {}画素、番兵背景0画素", 条件.名前, 結果.着目領域画素数);

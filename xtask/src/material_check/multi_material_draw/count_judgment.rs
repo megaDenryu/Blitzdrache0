@@ -15,8 +15,8 @@ const 可視個体の選別のシーン可視数: 判定の名前 = 判定の名
 
 /// 発行数はプリミティブの数ぶん増え、可視ID数とシーン可視数は変わらない。
 pub(super) fn check計数(二材質: &計数報告, 単一材質: &計数報告) -> Result<(), 判定Error> {
-    crate::count_consistency::計数の整合を検査する("multi-material-draw(2材質)", 二材質)?;
-    crate::count_consistency::計数の整合を検査する("multi-material-draw(1材質)", 単一材質)?;
+    crate::count_consistency::check計数の整合("multi-material-draw(2材質)", 二材質)?;
+    crate::count_consistency::check計数の整合("multi-material-draw(1材質)", 単一材質)?;
     二材質のシーンパスの発行数の判定名(単一材質.シーン.発行数).一致を課す(二材質.シーン.発行数, 単一材質.シーン.発行数 + 1)?;
     check可視の数が変わらないこと(二材質, 単一材質)?;
     resource_table::check材質のセットの束縛が増えないこと(二材質, 単一材質)?;

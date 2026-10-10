@@ -11,7 +11,7 @@ use crate::report_parse::計数報告;
 const 検証層の指摘: 判定の名前 = 判定の名前::from定数("実行で出た検証層の指摘");
 
 pub(super) fn check計数と材質の数(計数: &計数報告, 材質の数: usize) -> Result<(), 判定Error> {
-    crate::count_consistency::計数の整合を検査する("prop-multi-material-draw", 計数)?;
+    crate::count_consistency::check計数の整合("prop-multi-material-draw", 計数)?;
     // 材質の数はこの入口が持つ小さな定数であるため、写しが収まらない側へ倒れることはない。
     let 期待発行数 = u64::try_from(材質の数).unwrap_or(u64::MAX);
     シーンパスの発行数の判定名(材質の数).一致を課す(計数.シーン.発行数, 期待発行数)?;

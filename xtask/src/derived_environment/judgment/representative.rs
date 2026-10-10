@@ -11,7 +11,7 @@ use crate::acceptance::{判定の名前, 判定Error};
 
 const 代表テクセルの行: 判定の名前 = 判定の名前::from定数("報告の代表テクセルの行");
 
-pub(super) fn 代表テクセルを検査する(報告: &報告) -> Result<f64, 判定Error> {
+pub(super) fn check代表テクセル(報告: &報告) -> Result<f64, 判定Error> {
     if 報告.代表.is_empty() || 報告.反射率積分表代表.is_empty() {
         return Err(代表テクセルの行.あるはずのものが無い破れ());
     }

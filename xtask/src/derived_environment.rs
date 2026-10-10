@@ -35,7 +35,7 @@ pub fn 派生表現の生成を確認する() -> ExitCode {
 fn 検収する() -> Result<String, 検収Error> {
     let 出力 = 報告を採る()?;
     let 報告 = parse::報告を取り出す(&出力).inspect_err(|_| 出力.標準エラーを画面へ流す())?;
-    let 判定 = judgment::全項目を検査する(&報告).inspect_err(|_| 出力.標準エラーを画面へ流す())?;
+    let 判定 = judgment::check全項目(&報告).inspect_err(|_| 出力.標準エラーを画面へ流す())?;
     表を出す(&報告);
     Ok(要約を組む(&報告, &判定))
 }
