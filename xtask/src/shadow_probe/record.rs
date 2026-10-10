@@ -29,7 +29,7 @@ pub(super) struct 一標本 {
     pub(super) 太陽: 太陽の角度,
 }
 
-pub(super) fn 生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本]) -> Result<(), super::error::律速切り分けの計測Error> {
+pub(super) fn try_生値を書く(書き先: &絶対ファイルパス, 標本一覧: &[一標本]) -> Result<(), super::error::律速切り分けの計測Error> {
     let mut 本文 = String::from("実行番号\t条件\t太陽高度度\t太陽方位度\t区間\t平均ミリ秒\t中央値ミリ秒\tp95ミリ秒\t投入インデックス数\t可視数\n");
     for 標本 in 標本一覧 {
         for (番号, 分布) in 標本.距離区分別.iter().enumerate() {

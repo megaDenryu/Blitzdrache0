@@ -11,7 +11,7 @@ use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
 /// 読み戻しの経路が持ちうる同じ幅を足して2段までを認める。
 const 許容する成分差: u8 = 2;
 
-pub(super) fn find画像の中の該当色(画像: &読み戻し画像, 線形のベースカラー: [f32; 3], 呼び名: &str) -> Result<[u8; 3], 判定Error> {
+pub(super) fn try_find画像の中の該当色(画像: &読み戻し画像, 線形のベースカラー: [f32; 3], 呼び名: &str) -> Result<[u8; 3], 判定Error> {
     let 期待 = 線形のベースカラー.map(符号値へ写す);
     let 候補 = 画像
         .画素列()

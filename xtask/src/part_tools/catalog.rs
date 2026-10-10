@@ -10,7 +10,7 @@ use std::process::ExitCode;
 use crate::asset_generator::{アセット生成器の起動, 検査するファイルList, 生成の指定, 生成器の起動Error};
 
 pub fn カタログを組み上げる(引数一覧: &[String]) -> ExitCode {
-    match 組み上げ器を走らせる(引数一覧) {
+    match try_組み上げ器を走らせる(引数一覧) {
         Ok(()) => ExitCode::SUCCESS,
         Err(理由) => {
             eprintln!("[xtask] 部品カタログを組み上げられない: {理由}");
@@ -20,7 +20,7 @@ pub fn カタログを組み上げる(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 組み上げ器を走らせる(引数一覧: &[String]) -> Result<(), 生成器の起動Error> {
+fn try_組み上げ器を走らせる(引数一覧: &[String]) -> Result<(), 生成器の起動Error> {
     アセット生成器の起動::try_始める(&生成の指定::部品カタログを組み上げる {
         部品のファイル一覧: &検査するファイルList::try_fromコマンド行の語(引数一覧)?,
     })?

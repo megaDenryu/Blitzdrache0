@@ -9,9 +9,9 @@ use blitz_file::絶対ファイルパス;
 use crate::acceptance::{判定Error, 描画検収の実行環境, 検収の実行名, 検収Error};
 use crate::multi_light_world::{run, world};
 
-use super::instrument::{点光源の影の計器, 点光源の影の計器を取り出す};
+use super::instrument::{点光源の影の計器, try_点光源の影の計器を取り出す};
 use super::night_region::夜の判定領域の一覧;
-use super::region::矩形の平均輝度を採る;
+use super::region::try_矩形の平均輝度を採る;
 
 pub(super) struct 夜の領域ごとの平均輝度 {
     pub(super) 名前: &'static str,
@@ -26,10 +26,10 @@ pub(super) struct 夜の測り {
     pub(super) 絵: 絶対ファイルパス,
 }
 
-pub(super) fn 夜の世界を影付きの件数3つで撮る(実行環境: &描画検収の実行環境) -> Result<夜の測り, 検収Error> {
-    let (零件, _, _) = 夜を一条件で撮る(実行環境, 0)?;
-    let (一件, _, _) = 夜を一条件で撮る(実行環境, 1)?;
-    let (二件, 二件の計器, 絵) = 夜を一条件で撮る(実行環境, 2)?;
+pub(super) fn try_夜の世界を影付きの件数3つで撮る(実行環境: &描画検収の実行環境) -> Result<夜の測り, 検収Error> {
+    let (零件, _, _) = try_夜を一条件で撮る(実行環境, 0)?;
+    let (一件, _, _) = try_夜を一条件で撮る(実行環境, 1)?;
+    let (二件, 二件の計器, 絵) = try_夜を一条件で撮る(実行環境, 2)?;
     let 三条件 = 零件.into_iter().zip(一件).zip(二件);
     let 領域一覧 = 夜の判定領域の一覧
         .iter()
@@ -46,7 +46,7 @@ pub(super) fn 夜の世界を影付きの件数3つで撮る(実行環境: &描�
     })
 }
 
-fn 夜を一条件で撮る(実行環境: &描画検収の実行環境, 影付きの件数: u64) -> Result<(Vec<f64>, 点光源の影の計器, 絶対ファイルパス), 検収Error> {
+fn try_夜を一条件で撮る(実行環境: &描画検収の実行環境, 影付きの件数: u64) -> Result<(Vec<f64>, 点光源の影の計器, 絶対ファイルパス), 検収Error> {
     let 件数文字列 = 影付きの件数.to_string();
     let 実行名の文字列 = format!("night_shadow_x{影付きの件数}");
     let 結果 = 実行環境.描いて読み戻す(
@@ -57,7 +57,7 @@ fn 夜を一条件で撮る(実行環境: &描画検収の実行環境, 影付�
             &["--sky", "--time-of-day", world::夜の一日内秒, "--point-light-shadow-count", &件数文字列, "--report-draw-issue", "--report-memory"],
         ),
     )?;
-    let 平均輝度一覧 = 夜の判定領域の一覧.iter().map(|領域| 矩形の平均輝度を採る(結果.画像(), &領域.矩形)).collect::<Result<Vec<f64>, 判定Error>>()?;
-    let 計器 = 点光源の影の計器を取り出す(結果.報告(), 影付きの件数)?;
+    let 平均輝度一覧 = 夜の判定領域の一覧.iter().map(|領域| try_矩形の平均輝度を採る(結果.画像(), &領域.矩形)).collect::<Result<Vec<f64>, 判定Error>>()?;
+    let 計器 = try_点光源の影の計器を取り出す(結果.報告(), 影付きの件数)?;
     Ok((平均輝度一覧, 計器, 結果.書き出し先().try_to目視用の絵()?))
 }

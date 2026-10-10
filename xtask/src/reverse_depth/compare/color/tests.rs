@@ -1,4 +1,4 @@
-use super::色を比べる;
+use super::try_色を比べる;
 use crate::acceptance::読み戻し画像;
 use crate::reverse_depth::depth_image::{深度画像, 逆向き投影の深度};
 
@@ -18,14 +18,14 @@ fn 一様な深度() -> Result<深度画像, crate::reverse_depth::error::逆Z�
 
 fn 深度を作る(奥行き: &[f32]) -> Result<深度画像, crate::reverse_depth::error::逆Z検収Error> {
     let バイト列: Vec<u8> = 奥行き.iter().flat_map(|距離| 逆向き投影の深度(*距離).to_le_bytes()).collect();
-    深度画像::バイト列から読む(&バイト列, 49)
+    深度画像::try_バイト列から読む(&バイト列, 49)
 }
 
 #[test]
 fn 輪郭から離れた重大差を拒む() -> Result<(), Box<dyn std::error::Error>> {
     let 対照 = 色画像([2, 0, 0], [0, 0, 0])?;
     let 候補 = 色画像([0, 0, 0], [0, 0, 0])?;
-    assert!(色を比べる(&対照, &候補, &一様な深度()?).is_err());
+    assert!(try_色を比べる(&対照, &候補, &一様な深度()?).is_err());
     Ok(())
 }
 
@@ -33,7 +33,7 @@ fn 輪郭から離れた重大差を拒む() -> Result<(), Box<dyn std::error::E
 fn 輪郭の近くの勝者差を許す() -> Result<(), Box<dyn std::error::Error>> {
     let 対照 = 色画像([2, 0, 0], [255, 255, 255])?;
     let 候補 = 色画像([0, 0, 0], [255, 255, 255])?;
-    assert!(色を比べる(&対照, &候補, &一様な深度()?).is_ok());
+    assert!(try_色を比べる(&対照, &候補, &一様な深度()?).is_ok());
     Ok(())
 }
 
@@ -42,7 +42,7 @@ fn 平面の深度勾配を輪郭として免除しない() -> Result<(), Box<dy
     let 対照 = 色画像([2, 0, 0], [0, 0, 0])?;
     let 候補 = 色画像([0, 0, 0], [0, 0, 0])?;
     let 奥行き: Vec<f32> = (0_u16..49).map(|番号| 100.0 + f32::from(番号 % 7)).collect();
-    assert!(色を比べる(&対照, &候補, &深度を作る(&奥行き)?).is_err());
+    assert!(try_色を比べる(&対照, &候補, &深度を作る(&奥行き)?).is_err());
     Ok(())
 }
 
@@ -51,7 +51,7 @@ fn 深度の段差の近くの勝者差を許す() -> Result<(), Box<dyn std::er
     let 対照 = 色画像([2, 0, 0], [0, 0, 0])?;
     let 候補 = 色画像([0, 0, 0], [0, 0, 0])?;
     let 奥行き: Vec<f32> = (0_u16..49).map(|番号| if 番号 % 7 <= 3 { 100.0 } else { 200.0 }).collect();
-    assert!(色を比べる(&対照, &候補, &深度を作る(&奥行き)?).is_ok());
+    assert!(try_色を比べる(&対照, &候補, &深度を作る(&奥行き)?).is_ok());
     Ok(())
 }
 
@@ -59,6 +59,6 @@ fn 深度の段差の近くの勝者差を許す() -> Result<(), Box<dyn std::er
 fn 輪郭外の幾何画素が無い比較を拒む() -> Result<(), Box<dyn std::error::Error>> {
     let 色 = 色画像([0, 0, 0], [0, 0, 0])?;
     let 深度 = 深度を作る(&[10000.0; 49])?;
-    assert!(色を比べる(&色, &色, &深度).is_err());
+    assert!(try_色を比べる(&色, &色, &深度).is_err());
     Ok(())
 }

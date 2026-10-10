@@ -11,7 +11,7 @@
 use super::sample_bodies::球の材質;
 use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
 
-pub(super) fn 球ごとの画素を分ける(画像: &読み戻し画像, 色: [u8; 3], 材質: 球の材質, 期待する球の数: usize) -> Result<Vec<Vec<usize>>, 判定Error> {
+pub(super) fn try_球ごとの画素を分ける(画像: &読み戻し画像, 色: [u8; 3], 材質: 球の材質, 期待する球の数: usize) -> Result<Vec<Vec<usize>>, 判定Error> {
     let 該当か = 該当画素の表を作る(画像, 色);
     let mut かたまり一覧 = 繋がりで分ける(&該当か, 画像.幅().画素数(), 画像.高さ().画素数());
     かたまりの数の判定名(材質).try_一致を課す(かたまり一覧.len(), 期待する球の数)?;

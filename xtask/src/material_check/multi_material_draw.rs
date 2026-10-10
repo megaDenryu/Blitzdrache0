@@ -37,12 +37,12 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     二材質.報告().画面へ流す();
     let 単一材質 = 実行環境.描いて読み戻す(run::単一材質の実行名, &run::起動指定を組み立てる(run::条件::単一材質))?;
     単一材質.報告().画面へ流す();
-    let 二材質の色 = crate::plate_region::左右の代表色を採る(二材質.画像())?;
-    let 単一材質の色 = crate::plate_region::左右の代表色を採る(単一材質.画像())?;
+    let 二材質の色 = crate::plate_region::try_左右の代表色を採る(二材質.画像())?;
+    let 単一材質の色 = crate::plate_region::try_左右の代表色を採る(単一材質.画像())?;
     judgment::check二材質の画素(&二材質の色)?;
     judgment::check単一材質の画素(&単一材質の色)?;
-    let 二材質計数 = crate::report_parse::終了時報告から計数報告を取り出す(二材質.報告())?;
-    let 単一材質計数 = crate::report_parse::終了時報告から計数報告を取り出す(単一材質.報告())?;
+    let 二材質計数 = crate::report_parse::try_終了時報告から計数報告を取り出す(二材質.報告())?;
+    let 単一材質計数 = crate::report_parse::try_終了時報告から計数報告を取り出す(単一材質.報告())?;
     count_judgment::check計数(&二材質計数, &単一材質計数)?;
     switch_judgment::check記録側の切替(&二材質計数, &単一材質計数)?;
     Ok(format!(

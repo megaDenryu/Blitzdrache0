@@ -10,7 +10,7 @@ use crate::acceptance::{判定Error, 描画検収の実行環境, 検収の実�
 use crate::multi_light_world::{run, world};
 
 use super::interior_region::屋内の判定領域の一覧;
-use super::region::矩形の平均輝度を採る;
+use super::region::try_矩形の平均輝度を採る;
 
 pub(super) struct 屋内の領域ごとの平均輝度 {
     pub(super) 名前: &'static str,
@@ -25,10 +25,10 @@ pub(super) struct 屋内の測り {
     pub(super) 影なしの絵: 絶対ファイルパス,
 }
 
-pub(super) fn 屋内を3条件で撮る(実行環境: &描画検収の実行環境) -> Result<屋内の測り, 検収Error> {
-    let (影付き, 影付きの絵) = 屋内を一条件で撮る(実行環境, "hut_shadow_lit", &["--point-light-shadow-count", "3"])?;
-    let (影なし, 影なしの絵) = 屋内を一条件で撮る(実行環境, "hut_shadow_none", &["--point-light-shadow-count", "0"])?;
-    let (対照, _) = 屋内を一条件で撮る(実行環境, "hut_unlit", &["--local-light-count", "0"])?;
+pub(super) fn try_屋内を3条件で撮る(実行環境: &描画検収の実行環境) -> Result<屋内の測り, 検収Error> {
+    let (影付き, 影付きの絵) = try_屋内を一条件で撮る(実行環境, "hut_shadow_lit", &["--point-light-shadow-count", "3"])?;
+    let (影なし, 影なしの絵) = try_屋内を一条件で撮る(実行環境, "hut_shadow_none", &["--point-light-shadow-count", "0"])?;
+    let (対照, _) = try_屋内を一条件で撮る(実行環境, "hut_unlit", &["--local-light-count", "0"])?;
     let 三条件 = 影付き.into_iter().zip(影なし).zip(対照);
     let 領域一覧 = 屋内の判定領域の一覧
         .iter()
@@ -45,8 +45,8 @@ pub(super) fn 屋内を3条件で撮る(実行環境: &描画検収の実行環�
     })
 }
 
-fn 屋内を一条件で撮る(実行環境: &描画検収の実行環境, 名前: &str, 追加の選択肢: &[&str]) -> Result<(Vec<f64>, 絶対ファイルパス), 検収Error> {
+fn try_屋内を一条件で撮る(実行環境: &描画検収の実行環境, 名前: &str, 追加の選択肢: &[&str]) -> Result<(Vec<f64>, 絶対ファイルパス), 検収Error> {
     let 結果 = 実行環境.描いて読み戻す(検収の実行名::try_new(名前)?, &run::起動指定を組み立てる(world::屋内のシーン, world::絵の枚数, 追加の選択肢))?;
-    let 平均輝度一覧 = 屋内の判定領域の一覧.iter().map(|領域| 矩形の平均輝度を採る(結果.画像(), &領域.矩形)).collect::<Result<Vec<f64>, 判定Error>>()?;
+    let 平均輝度一覧 = 屋内の判定領域の一覧.iter().map(|領域| try_矩形の平均輝度を採る(結果.画像(), &領域.矩形)).collect::<Result<Vec<f64>, 判定Error>>()?;
     Ok((平均輝度一覧, 結果.書き出し先().try_to目視用の絵()?))
 }

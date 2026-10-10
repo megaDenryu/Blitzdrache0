@@ -77,7 +77,7 @@ impl 構図 {
     }
 }
 
-pub(super) fn 文字列から読む(語: &str) -> Result<構図, 影の欠落計器の引数の読み取りError> {
+pub(super) fn try_文字列から読む(語: &str) -> Result<構図, 影の欠落計器の引数の読み取りError> {
     let 知らない構図 = || 影の欠落計器の引数の読み取りError::知らない構図を渡された {
         語: 語.to_string(),
         選べる構図: 文字列を並べる(),

@@ -52,10 +52,10 @@ fn try_計測する(出力ルート: &検証の出力ルート, 引数一覧: &[
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return Err(間接照明の費用計測Error::検証用アセットを生成できなかった);
     }
-    let 由来 = crate::release_build::計測用に構築する("indirect-cost").map_err(間接照明の費用計測Error::計測用の構築が失敗した)?;
+    let 由来 = crate::release_build::try_計測用に構築する("indirect-cost").map_err(間接照明の費用計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().間接照明の費用の計測();
     出力先.このディレクトリ().try_ディレクトリを作る().map_err(|誤り| 間接照明の費用計測Error::出力先を作れなかった { 誤り })?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().間接照明の費用の計測のシェーダー().このディレクトリ()).map_err(間接照明の費用計測Error::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::try_一時コピーを作る(出力ルート.置き場().間接照明の費用の計測のシェーダー().このディレクトリ()).map_err(間接照明の費用計測Error::シェーダーの一時コピーを作れなかった)?;
 
     let 実行環境 = run::実行環境を作る(出力ルート);
     let mut 標本一覧 = Vec::with_capacity(schedule::交互の並び.len());

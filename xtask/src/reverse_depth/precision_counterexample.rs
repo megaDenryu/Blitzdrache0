@@ -9,7 +9,7 @@ const 合成幾何の距離一覧: [f32; 3] = [200.0, 5000.0, 9500.0];
 const 絶対許容メートル: f64 = 0.001;
 const 相対許容: f64 = 1.0e-5;
 
-pub(super) fn 奥行き精度を反証する() -> Result<String, 逆Z検収Error> {
+pub(super) fn try_奥行き精度を反証する() -> Result<String, 逆Z検収Error> {
     let mut 標準の最大誤差: f64 = 0.0;
     let mut 逆向きの最大誤差: f64 = 0.0;
     for 距離 in 合成幾何の距離一覧 {
@@ -30,10 +30,10 @@ pub(super) fn 奥行き精度を反証する() -> Result<String, 逆Z検収Error
 
 #[cfg(test)]
 mod tests {
-    use super::奥行き精度を反証する;
+    use super::try_奥行き精度を反証する;
 
     #[test]
     fn 遠方では逆向き深度のほうが解析距離に近い() {
-        assert!(奥行き精度を反証する().is_ok());
+        assert!(try_奥行き精度を反証する().is_ok());
     }
 }

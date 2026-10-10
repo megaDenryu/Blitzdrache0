@@ -11,7 +11,7 @@ use blitz_file::絶対ファイルパス;
 use crate::asset_generator::{アセット生成器の起動, 検査するファイルList, 生成の指定, 生成器の起動Error};
 
 pub fn 組み立てを突き合わせる(引数一覧: &[String]) -> ExitCode {
-    match 突き合わせ器を走らせる(引数一覧) {
+    match try_突き合わせ器を走らせる(引数一覧) {
         Ok(()) => ExitCode::SUCCESS,
         Err(理由) => {
             eprintln!("[xtask] 組み立ての突き合わせが不合格または失敗である: {理由}");
@@ -21,7 +21,7 @@ pub fn 組み立てを突き合わせる(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn 突き合わせ器を走らせる(引数一覧: &[String]) -> Result<(), 生成器の起動Error> {
+fn try_突き合わせ器を走らせる(引数一覧: &[String]) -> Result<(), 生成器の起動Error> {
     let Some((正解表のパス, 部品のパス一覧)) = 引数一覧.split_first() else {
         return Err(生成器の起動Error::検査するファイルが1つも無い);
     };

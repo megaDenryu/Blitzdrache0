@@ -30,7 +30,7 @@ use crate::multi_light_world::world;
 use crate::verify::検証の出力ルート;
 
 pub fn 点光源の影を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] point-light-shadow成功: {要約}");
             ExitCode::SUCCESS
@@ -42,24 +42,24 @@ pub fn 点光源の影を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 点光源の影の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 点光源の影の検収Error> {
     world::try_屋内の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
     world::try_夜の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
-    crate::release_build::計測用に構築する("point-light-shadow").map_err(点光源の影の検収Error::計測用の構築が失敗した)?;
+    crate::release_build::try_計測用に構築する("point-light-shadow").map_err(点光源の影の検収Error::計測用の構築が失敗した)?;
     let 屋内の実行環境 = world::try_屋内の世界の実行環境を作る(出力ルート, 出力ルート.置き場().点光源の影の検収().このディレクトリ().clone())?;
     let 夜の実行環境 = world::try_夜の世界の実行環境を作る(出力ルート, 出力ルート.置き場().点光源の影の検収().このディレクトリ().clone())?;
 
-    let 屋内 = interior_measure::屋内を3条件で撮る(&屋内の実行環境)?;
+    let 屋内 = interior_measure::try_屋内を3条件で撮る(&屋内の実行環境)?;
     summary::屋内の領域の表を表示する(&屋内.領域一覧);
     interior_judgment::check屋内の領域(&屋内.領域一覧)?;
 
-    let 夜 = night_measure::夜の世界を影付きの件数3つで撮る(&夜の実行環境)?;
+    let 夜 = night_measure::try_夜の世界を影付きの件数3つで撮る(&夜の実行環境)?;
     summary::夜の領域の表を表示する(&夜.領域一覧);
     night_judgment::check夜の領域(&夜.領域一覧)?;
     instrument_judgment::check点光源の影の計器(&夜.影付き2件の計器)?;
     instrument_judgment::check夜の世界の絞りが落としたか(&夜.影付き2件の計器)?;
 
-    let 計器一覧 = shadow_count_scale::影付きの件数を振って点光源の影の計器を採る(&屋内の実行環境)?;
+    let 計器一覧 = shadow_count_scale::try_影付きの件数を振って点光源の影の計器を採る(&屋内の実行環境)?;
     summary::点光源の影の計器の表を表示する(&計器一覧);
     for 計器 in &計器一覧 {
         instrument_judgment::check点光源の影の計器(計器)?;

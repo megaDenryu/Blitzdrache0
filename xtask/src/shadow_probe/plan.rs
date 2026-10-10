@@ -28,7 +28,7 @@ const 既定のチャンクあたり個体数: usize = 4_000;
 /// 低い太陽(17時)。`csm-seam`が継ぎ目の検収に使う時刻と同じである。
 const 既定の一日内時刻の秒: u32 = 61_200;
 
-pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定, 律速切り分けの計測Error> {
+pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<実行の指定, 律速切り分けの計測Error> {
     let mut 軸 = None;
     let mut 指定された周回数 = None;
     let mut チャンクあたり個体数 = 既定のチャンクあたり個体数;
@@ -36,13 +36,13 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定
     let mut 残り = 引数一覧.iter();
     while let Some(語) = 残り.next() {
         match 語.as_str() {
-            "--rounds" => 指定された周回数 = Some(数を読む(語, 残り.next())?),
-            "--chunk-instances" => チャンクあたり個体数 = 数を読む(語, 残り.next())?,
+            "--rounds" => 指定された周回数 = Some(try_数を読む(語, 残り.next())?),
+            "--chunk-instances" => チャンクあたり個体数 = try_数を読む(語, 残り.next())?,
             "--time-of-day" => {
-                let 秒 = 数を読む(語, 残り.next())?;
+                let 秒 = try_数を読む(語, 残り.next())?;
                 一日内時刻の秒 = u32::try_from(秒).map_err(|_| 律速切り分けの計測Error::一日内時刻の秒が32ビットに収まらない { 秒 })?;
             }
-            _ => 軸 = Some(axis::文字列から読む(語)?),
+            _ => 軸 = Some(axis::try_文字列から読む(語)?),
         }
     }
     let 軸 = 軸.ok_or_else(|| 律速切り分けの計測Error::振る軸を渡されなかった { 選べる軸: axis::文字列を並べる() })?;
@@ -57,7 +57,7 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の指定
     })
 }
 
-fn 数を読む(引数名: &str, 語: Option<&String>) -> Result<usize, 律速切り分けの計測Error> {
+fn try_数を読む(引数名: &str, 語: Option<&String>) -> Result<usize, 律速切り分けの計測Error> {
     let 語 = 語.ok_or_else(|| 律速切り分けの計測Error::引数の次に値が無い { 引数名: 引数名.to_string() })?;
     語.parse().map_err(|_| 律速切り分けの計測Error::引数の値を数として読めない {
         引数名: 引数名.to_string(), 語: 語.clone()

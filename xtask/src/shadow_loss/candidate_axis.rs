@@ -37,7 +37,7 @@ impl 計測軸 {
         軸一覧.iter().map(|軸| format!("{} メートル", 軸.文字列())).collect::<Vec<String>>().join(" または ")
     }
 
-    pub(super) fn 値を添える(self, 文字列: &str) -> Result<候補の計測指定, 影の欠落計器の引数の読み取りError> {
+    pub(super) fn try_値を添える(self, 文字列: &str) -> Result<候補の計測指定, 影の欠落計器の引数の読み取りError> {
         let 距離 = 距離メートル::try_new(文字列)?;
         Ok(match self {
             Self::最大影距離 => 候補の計測指定::最大影距離(距離),

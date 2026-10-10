@@ -1,13 +1,13 @@
 //! 引数解釈の正例と負例の固定。担当するのは、候補の軸をちょうど1つだけ受ける契約と、構図が受け入れる軸の
 //! 制限が実際に効いていることを固定することである。手で回す負例は退行を防がないため、検証列へ入る形にする。
 
-use super::引数を読む;
+use super::try_引数を読む;
 use super::計器の様式;
 use crate::shadow_loss::candidate_axis::計測軸;
 use crate::shadow_loss::scene_choice::構図;
 
 fn 読む(語一覧: &[&str]) -> Result<super::指定, super::影の欠落計器の引数の読み取りError> {
-    引数を読む(&語一覧.iter().map(|語| (*語).to_string()).collect::<Vec<String>>())
+    try_引数を読む(&語一覧.iter().map(|語| (*語).to_string()).collect::<Vec<String>>())
 }
 
 #[test]

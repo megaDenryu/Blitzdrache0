@@ -43,7 +43,7 @@ pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[St
             return ExitCode::FAILURE;
         }
     };
-    match 検収する(&検証の出力ルート::fromリポジトリのルート(), 時刻.as_deref()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート(), 時刻.as_deref()) {
         Ok(要約) => {
             println!("[xtask] sky-lut成功: {要約}");
             ExitCode::SUCCESS
@@ -55,7 +55,7 @@ pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[St
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート, 一日内秒: Option<&str>) -> Result<String, 空のベイク済み画像の生成の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート, 一日内秒: Option<&str>) -> Result<String, 空のベイク済み画像の生成の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return Err(空のベイク済み画像の生成の検収Error::検証用アセットを生成できなかった);
     }
@@ -77,7 +77,7 @@ fn 検収する(出力ルート: &検証の出力ルート, 一日内秒: Option
     judgment::check時計進行(&進行の列)?;
     let 最遠距離 = farthest_distance::check二条件が遠クリップと一致すること(停止.報告(), 進行.報告())?;
     let 停止点 = stop_point::停止点を判定する(合成なし.報告(), &合成なしの列, 合成なし.画像().バイト列(), 停止.画像().バイト列())?;
-    let 計器 = gpu_time::区間を読む(停止.報告())?;
+    let 計器 = gpu_time::try_区間を読む(停止.報告())?;
 
     let png = 停止.書き出し先().try_to目視用の絵()?;
     let 合成なしのpng = 合成なし.書き出し先().try_to目視用の絵()?;

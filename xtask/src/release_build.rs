@@ -27,7 +27,7 @@ pub use tsv_prefix::tsvの前置き;
 ///
 /// 失敗をコマンド名とどの前提が破れたかを添えた型付きエラーで返すのは、構築が失敗した実行を「計測が失敗した」と読み替えないためである。
 /// 構築が通らないまま条件列へ進むと、そこに在る前の構築物で測った値が、いま直したはずの版の値として残る。
-pub fn 計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築Error> {
+pub fn try_計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築Error> {
     println!("[xtask] {コマンド名}用リリースビルド");
     let 状態 = Command::new("cargo")
         .args(["build", "--release", "-p", "blitz_app"])
@@ -47,7 +47,7 @@ pub fn 計測用に構築する(コマンド名: &'static str) -> Result<構築�
 
 /// 由来を要らない計測入口のための形。中身は`計測用に構築する`と同じであり、失敗の理由はその場で出す。
 pub fn 構築して合否を返す(コマンド名: &'static str) -> bool {
-    match 計測用に構築する(コマンド名) {
+    match try_計測用に構築する(コマンド名) {
         Ok(_) => true,
         Err(理由) => {
             eprintln!("[xtask] {理由}");

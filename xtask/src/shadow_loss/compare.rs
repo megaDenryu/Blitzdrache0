@@ -35,7 +35,7 @@ pub(super) struct 比較結果 {
     pub(super) 余分の印: Vec<bool>,
 }
 
-pub(super) fn 比べる(基準: &診断画像, 候補: &診断画像) -> Result<比較結果, 判定Error> {
+pub(super) fn try_比べる(基準: &診断画像, 候補: &診断画像) -> Result<比較結果, 判定Error> {
     基準と候補の読み戻し画像の幅.try_一致を課す(候補.幅, 基準.幅)?;
     基準と候補の読み戻し画像の高さ.try_一致を課す(候補.高さ, 基準.高さ)?;
     let 画素数 = 基準.画素数();

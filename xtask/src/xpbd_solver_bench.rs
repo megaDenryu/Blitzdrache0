@@ -48,7 +48,7 @@ pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCo
 
 fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, XPBDの並列方式の計測Error> {
     let 指定 = plan::引数を読む(引数一覧)?;
-    let 由来 = crate::release_build::計測用に構築する("xpbd-solver-bench").map_err(XPBDの並列方式の計測Error::計測用の構築が失敗した)?;
+    let 由来 = crate::release_build::try_計測用に構築する("xpbd-solver-bench").map_err(XPBDの並列方式の計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().拘束の解き方の計測();
     出力先.このディレクトリ().try_ディレクトリを作る().map_err(|誤り| XPBDの並列方式の計測Error::出力先を作れなかった { 誤り })?;
 

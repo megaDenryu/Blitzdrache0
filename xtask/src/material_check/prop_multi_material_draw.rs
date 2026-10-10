@@ -43,7 +43,7 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     let 材質色 = 実行環境.描いて読み戻す(run::材質の色の実行名, &run::起動指定を組み立てる(run::条件::材質の色をそのまま読む))?;
     let 分布 = material_pixels::try_色の分布を採る(材質色.画像())?;
     let 画素判定 = judgment::check材質の境界(&分布)?;
-    let 計数 = crate::report_parse::終了時報告から計数報告を取り出す(材質色.報告())?;
+    let 計数 = crate::report_parse::try_終了時報告から計数報告を取り出す(材質色.報告())?;
     count_judgment::check計数と材質の数(&計数, 材質の数)?;
     let 平面png = 材質色.書き出し先().try_to目視用の絵()?;
 

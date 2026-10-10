@@ -44,7 +44,7 @@ fn try_検収する(出力ルート: &検証の出力ルート, 引数一覧: &[
     if 別 == 実行の別::散布の対照を焼く {
         return crate::game_fox_tour::map_generation_check::try_散布なしの対照を焼く(crate::fox_tour_map_seed::決定性検収の乱数の種, blitz_asset_compiler::世界の広がり::大規模世界の既定値()).map_err(遠景構図の検収Error::対照の焼き付けが失敗した);
     }
-    let 由来 = crate::release_build::計測用に構築する("distant-view")?;
+    let 由来 = crate::release_build::try_計測用に構築する("distant-view")?;
     let 出力先 = 出力ルート.置き場().遠景の検収();
     let 条件 = 別.採取条件().ok_or_else(|| 遠景構図の検収Error::引数が不正(引数一覧.join(" ")))?;
     let 環境 = run::try_実行環境を作る(出力先.このディレクトリ().clone(), 条件.読むルート)?;

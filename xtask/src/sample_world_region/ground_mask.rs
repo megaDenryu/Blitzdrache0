@@ -26,8 +26,8 @@ pub struct 地面マスク {
 }
 
 impl 地面マスク {
-    pub fn fromマスク(マスク: &読み戻し画像) -> Result<Self, 判定Error> {
-        let 地面の色 = 見本区画の一色を読む(マスク)?;
+    pub fn try_fromマスク(マスク: &読み戻し画像) -> Result<Self, 判定Error> {
+        let 地面の色 = try_見本区画の一色を読む(マスク)?;
         let mut 地面か一覧 = Vec::with_capacity(マスク.画素数());
         let mut 地面画素数 = 0_u64;
         for 添字 in 0..マスク.画素数() {
@@ -45,12 +45,12 @@ impl 地面マスク {
         self.地面か一覧[添字]
     }
 
-    pub fn 寸法が合うか(&self, 絵: &読み戻し画像) -> Result<(), 判定Error> {
+    pub fn try_寸法が合うか(&self, 絵: &読み戻し画像) -> Result<(), 判定Error> {
         絵の画素数.try_一致を課す(絵.画素数(), self.地面か一覧.len())
     }
 }
 
-fn 見本区画の一色を読む(マスク: &読み戻し画像) -> Result<[u8; 3], 判定Error> {
+fn try_見本区画の一色を読む(マスク: &読み戻し画像) -> Result<[u8; 3], 判定Error> {
     let 横開始 = 割合を画素へ(見本の左, マスク.幅().画素数());
     let 横終端 = 割合を画素へ(見本の右, マスク.幅().画素数());
     let 縦開始 = 割合を画素へ(見本の上, マスク.高さ().画素数());

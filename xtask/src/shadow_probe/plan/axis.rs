@@ -39,7 +39,7 @@ impl 振る軸 {
     }
 }
 
-pub(in crate::shadow_probe) fn 文字列から読む(語: &str) -> Result<振る軸, 律速切り分けの計測Error> {
+pub(in crate::shadow_probe) fn try_文字列から読む(語: &str) -> Result<振る軸, 律速切り分けの計測Error> {
     振る軸::全軸.into_iter().find(|軸| 軸.文字列() == 語).ok_or_else(|| 律速切り分けの計測Error::知らない軸を渡された {
         語: 語.to_string(),
         選べる軸: 文字列を並べる(),
@@ -58,7 +58,7 @@ mod tests {
     #[test]
     fn 全軸の文字列は往復して重複しない() {
         for 軸 in 振る軸::全軸 {
-            assert_eq!(文字列から読む(軸.文字列()).ok(), Some(軸));
+            assert_eq!(try_文字列から読む(軸.文字列()).ok(), Some(軸));
         }
         let mut 文字列一覧: Vec<&str> = 振る軸::全軸.iter().map(|軸| 軸.文字列()).collect();
         文字列一覧.sort_unstable();

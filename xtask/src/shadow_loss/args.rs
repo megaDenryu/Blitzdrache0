@@ -21,7 +21,7 @@ pub(super) struct 指定 {
     pub(super) 様式: 計器の様式,
 }
 
-pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<指定, 影の欠落計器の引数の読み取りError> {
+pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<指定, 影の欠落計器の引数の読み取りError> {
     let mut 構図: Option<scene_choice::構図> = None;
     let mut 候補: Option<候補の計測指定> = None;
     let mut 様式 = 計器の様式::影の欠落を数える;
@@ -32,7 +32,7 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<指定, 影の�
             if 構図.is_some() {
                 return Err(影の欠落計器の引数の読み取りError::構図の指定が2回ある);
             }
-            構図 = Some(scene_choice::文字列から読む(値)?);
+            構図 = Some(scene_choice::try_文字列から読む(値)?);
             continue;
         }
         if 語 == "--final-color" {
@@ -47,16 +47,16 @@ pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<指定, 影の�
                 後の候補: 軸.文字列(),
             });
         }
-        候補 = Some(軸.値を添える(値)?);
+        候補 = Some(軸.try_値を添える(値)?);
     }
-    影の欠落計器の指定を組み立てる(構図.unwrap_or(scene_choice::構図::地形), 候補, 様式)
+    try_影の欠落計器の指定を組み立てる(構図.unwrap_or(scene_choice::構図::地形), 候補, 様式)
 }
 
 fn 値が無い破れ(語: &str) -> 影の欠落計器の引数の読み取りError {
     影の欠落計器の引数の読み取りError::語の次に値が無い { 語: 語.to_string() }
 }
 
-fn 影の欠落計器の指定を組み立てる(構図: scene_choice::構図, 候補: Option<候補の計測指定>, 様式: 計器の様式) -> Result<指定, 影の欠落計器の引数の読み取りError> {
+fn try_影の欠落計器の指定を組み立てる(構図: scene_choice::構図, 候補: Option<候補の計測指定>, 様式: 計器の様式) -> Result<指定, 影の欠落計器の引数の読み取りError> {
     let 候補 = 候補.ok_or_else(|| 影の欠落計器の引数の読み取りError::候補の指定が1つも無い {
         選べる軸: 計測軸::文字列を並べる(&計測軸::全軸),
     })?;

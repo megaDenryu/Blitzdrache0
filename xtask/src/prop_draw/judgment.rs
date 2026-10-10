@@ -20,8 +20,8 @@ const 背景色でない画素: 判定の名前 = 判定の名前::from定数("�
 const 物体が占める割合: 判定の名前 = 判定の名前::from定数("物体が占める割合");
 const 面ごとの明るさの差: 判定の名前 = 判定の名前::from定数("面ごとの明るさの差");
 
-pub(super) fn 画素を判定する(画像: &読み戻し画像) -> Result<String, 検収Error> {
-    let 背景色 = background_color::calc背景色(画像)?;
+pub(super) fn try_画素を判定する(画像: &読み戻し画像) -> Result<String, 検収Error> {
+    let 背景色 = background_color::try_calc背景色(画像)?;
     let 物体画素の要約::物体あり { 件数, 矩形, 明度最小, 明度最大 } = 背景でない画素を要約する(画像, 背景色) else {
         return Err(背景色でない画素.あるはずのものが無い破れ().into());
     };

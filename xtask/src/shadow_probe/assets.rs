@@ -17,7 +17,7 @@ pub(super) struct アセットの置き場 {
 }
 
 impl アセットの置き場 {
-    pub(super) fn 焼く(根: &計測の出力のパス, 条件一覧: &[計測条件], チャンクあたり個体数: usize) -> Result<Self, 律速切り分けの計測Error> {
+    pub(super) fn try_焼く(根: &計測の出力のパス, 条件一覧: &[計測条件], チャンクあたり個体数: usize) -> Result<Self, 律速切り分けの計測Error> {
         let mut 対応: Vec<(計測世界, 絶対ディレクトリパス)> = Vec::new();
         for 条件 in 条件一覧 {
             if 対応.iter().any(|(登録済み, _)| *登録済み == 条件.世界) {
@@ -32,7 +32,7 @@ impl アセットの置き場 {
         Ok(Self { 対応 })
     }
 
-    pub(super) fn 参照する(&self, 世界: 計測世界) -> Result<&絶対ディレクトリパス, 律速切り分けの計測Error> {
+    pub(super) fn try_参照する(&self, 世界: 計測世界) -> Result<&絶対ディレクトリパス, 律速切り分けの計測Error> {
         self.対応
             .iter()
             .find(|(登録済み, _)| *登録済み == 世界)

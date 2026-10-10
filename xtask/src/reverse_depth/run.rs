@@ -8,7 +8,7 @@ const シーン: 検収シーン名 = 検収シーン名::new("terrain_origin");
 const 枚数: 描画フレーム数 = 描画フレーム数::new(120);
 const 先読み半径の文字列: &str = "2";
 
-pub(super) fn 実行環境を作る(出力ルート: &検証の出力ルート, 出力先: 絶対ディレクトリパス) -> Result<描画検収の実行環境, 検収Error> {
+pub(super) fn try_実行環境を作る(出力ルート: &検証の出力ルート, 出力先: 絶対ディレクトリパス) -> Result<描画検収の実行環境, 検収Error> {
     描画検収の実行環境::try_new(
         アプリの起こし方::構築済みのリリース版を直に起動する,
         実行時アセットルート::fromディレクトリ(出力ルート.置き場().地形の世界の実行時形式().このディレクトリ().clone()),
@@ -28,15 +28,15 @@ fn 起動指定() -> アプリの起動指定 {
         .値を持つ選択肢を足す("--depth-prepass", "equal")
 }
 
-pub(super) fn 対照を採る(環境: &描画検収の実行環境) -> Result<(), 検収Error> {
-    撮る(環境, "reference_color", "reference_depth")
+pub(super) fn try_対照を採る(環境: &描画検収の実行環境) -> Result<(), 検収Error> {
+    try_撮る(環境, "reference_color", "reference_depth")
 }
 
-pub(super) fn 候補を採る(環境: &描画検収の実行環境) -> Result<(), 検収Error> {
-    撮る(環境, "candidate_color", "candidate_depth")
+pub(super) fn try_候補を採る(環境: &描画検収の実行環境) -> Result<(), 検収Error> {
+    try_撮る(環境, "candidate_color", "candidate_depth")
 }
 
-fn 撮る(環境: &描画検収の実行環境, 色名: &str, 深度名: &str) -> Result<(), 検収Error> {
+fn try_撮る(環境: &描画検収の実行環境, 色名: &str, 深度名: &str) -> Result<(), 検収Error> {
     環境.描いて読み戻す(検収の実行名::try_new(色名)?, &起動指定())?;
     環境.try_書き出させて報告を採る(検収の実行名::try_new(深度名)?, &起動指定(), 書き出しの形式::最終深度)?;
     let 再撮影名 = format!("{深度名}_repeat");

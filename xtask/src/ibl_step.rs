@@ -27,7 +27,7 @@ use error::間引きの段差の計測Error;
 
 use crate::acceptance::{アプリの起こし方, 描画検収の実行環境};
 
-use crate::sample_world_region::固定領域一覧を作る;
+use crate::sample_world_region::try_固定領域一覧を作る;
 use crate::verify::検証の出力ルート;
 
 pub fn 遠方環境更新境界を実測する() -> ExitCode {
@@ -52,7 +52,7 @@ fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String
         出力先.このディレクトリ().clone(),
     )?;
     let マスクの実行 = マスクの実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
-    let 領域一覧 = 固定領域一覧を作る(マスクの実行.画像())?;
+    let 領域一覧 = try_固定領域一覧を作る(マスクの実行.画像())?;
     let 跨ぎ一覧 = crossing::try_一覧を読む()?;
     let 撮影の実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
 

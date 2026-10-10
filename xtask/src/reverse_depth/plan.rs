@@ -9,7 +9,7 @@ pub(super) enum 実行の別 {
     計画を表示する,
 }
 
-pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<実行の別, 逆Z検収Error> {
+pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<実行の別, 逆Z検収Error> {
     match 引数一覧 {
         [引数] if 引数 == "--capture-reference" => Ok(実行の別::対照を採る),
         [引数] if 引数 == "--compare-candidate" => Ok(実行の別::候補を比較する),

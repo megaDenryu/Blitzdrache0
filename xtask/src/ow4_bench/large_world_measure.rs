@@ -12,12 +12,12 @@ const 反復回数: usize = 3;
 const 検査名: 検収の実行名 = 検収の実行名::from定数("large_world_validation");
 pub(super) fn try_測る(指定: &大規模世界の計測指定) -> Result<(), 物量計測Error> {
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
-    crate::release_build::計測用に構築する("large-world-bench").map_err(物量計測Error::計測用の構築が失敗した)?;
+    crate::release_build::try_計測用に構築する("large-world-bench").map_err(物量計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().大規模世界の固定経路の計測();
     出力先.このディレクトリ().try_ディレクトリを作る().map_err(|誤り| 物量計測Error::出力先を作れなかった {
         パス: 出力先.このディレクトリ().clone(), 誤り
     })?;
-    let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().大規模世界の固定経路の計測のシェーダー().このディレクトリ()).map_err(物量計測Error::シェーダーの一時コピーを作れなかった)?;
+    let シェーダー入口 = crate::shader_copy::try_一時コピーを作る(出力ルート.置き場().大規模世界の固定経路の計測のシェーダー().このディレクトリ()).map_err(物量計測Error::シェーダーの一時コピーを作れなかった)?;
     let 検査候補数 = try_デバッグ実行で検査する(指定, &シェーダー入口)?;
     let 引数一覧 = crate::large_world_bench::launch::起動引数を作る(指定, &シェーダー入口);
     let 実行一覧 = (1..=反復回数).map(|回| try_起動引数で走らせる(出力先, &format!("large_world_{回}"), &引数一覧)).collect::<Result<Vec<_>, _>>()?;

@@ -43,7 +43,7 @@ pub fn 多光源クラスタを確認する() -> ExitCode {
 fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, クラスタ多光源の検収Error> {
     world::try_夜の世界を用意する(出力ルート).map_err(クラスタ多光源の検収Error::検収世界を用意できなかった)?;
     world::try_屋内の世界を用意する(出力ルート).map_err(クラスタ多光源の検収Error::検収世界を用意できなかった)?;
-    crate::release_build::計測用に構築する("cluster-lights").map_err(クラスタ多光源の検収Error::計測用の構築が失敗した)?;
+    crate::release_build::try_計測用に構築する("cluster-lights").map_err(クラスタ多光源の検収Error::計測用の構築が失敗した)?;
     let 夜の実行環境 = world::try_夜の世界の実行環境を作る(出力ルート, 出力ルート.置き場().クラスタ多光源の検収().このディレクトリ().clone())?;
     let 屋内の実行環境 = world::try_屋内の世界の実行環境を作る(出力ルート, 出力ルート.置き場().クラスタ多光源の検収().このディレクトリ().clone())?;
 

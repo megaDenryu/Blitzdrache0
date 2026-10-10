@@ -10,7 +10,7 @@ pub(super) struct 深度画像 {
 }
 
 impl 深度画像 {
-    pub(super) fn バイト列から読む(バイト列: &[u8], 期待画素数: usize) -> Result<Self, 逆Z検収Error> {
+    pub(super) fn try_バイト列から読む(バイト列: &[u8], 期待画素数: usize) -> Result<Self, 逆Z検収Error> {
         let mut 塊一覧 = バイト列.chunks_exact(4);
         let mut 深度 = Vec::with_capacity(塊一覧.len());
         for 塊 in &mut 塊一覧 {
