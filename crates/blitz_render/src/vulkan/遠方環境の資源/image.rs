@@ -17,8 +17,6 @@ mod vulkanオブジェクト;
 use ash::vk;
 
 use crate::atmosphere::立方体の面数;
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(in crate::vulkan) struct 遠方環境の立方体画像 {
@@ -30,10 +28,6 @@ pub(in crate::vulkan) struct 遠方環境の立方体画像 {
 }
 
 impl 遠方環境の立方体画像 {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 面の一辺: u32) -> Result<Self, レンダラーError> {
-        create::try_生成する(確保係, 面の一辺)
-    }
-
     /// 全6層を1度に走査する計算の発行の大きさ。奥行きが面の層番号である。
     pub(in crate::vulkan) fn 範囲(&self) -> vk::Extent3D {
         vk::Extent3D {

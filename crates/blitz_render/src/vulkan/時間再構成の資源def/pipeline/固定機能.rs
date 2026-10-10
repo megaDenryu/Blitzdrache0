@@ -17,43 +17,43 @@ use crate::error::レンダラーError;
 use crate::vulkan::hdrターゲット::HDR形式;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 
-pub(super) fn try_二枚書きを組み立てる(
-    device: &ash::Device,
-    セットレイアウト: vk::DescriptorSetLayout,
-    頂点モジュール: vk::ShaderModule,
-    画素段モジュール: vk::ShaderModule,
-) -> Result<全画面パスのパイプライン, レンダラーError> {
-    let layout = try_時間再構成のパイプラインレイアウトを作る(device, セットレイアウト)?;
-    let ステージ一覧 = [
-        vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(c"vertexMain"),
-        vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(c"fragmentMain"),
-    ];
-    let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default();
-    let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);
-    let ビューポートstate = vk::PipelineViewportStateCreateInfo::default().viewport_count(1).scissor_count(1);
-    let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default().polygon_mode(vk::PolygonMode::FILL).cull_mode(vk::CullModeFlags::NONE).line_width(1.0);
-    let マルチサンプルstate = vk::PipelineMultisampleStateCreateInfo::default().rasterization_samples(vk::SampleCountFlags::TYPE_1);
-    let 添付の混合 = vk::PipelineColorBlendAttachmentState::default().color_write_mask(vk::ColorComponentFlags::RGBA);
-    let 混合の並び = [添付の混合, 添付の混合];
-    let カラーブレンドstate = vk::PipelineColorBlendStateCreateInfo::default().attachments(&混合の並び);
-    let 動的state一覧 = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
-    let 動的state = vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&動的state一覧);
-    let カラー形式一覧 = [HDR形式, 履歴の形式];
-    let mut rendering情報 = vk::PipelineRenderingCreateInfo::default().color_attachment_formats(&カラー形式一覧);
-    let create_info = vk::GraphicsPipelineCreateInfo::default()
-        .stages(&ステージ一覧)
-        .vertex_input_state(&頂点入力state)
-        .input_assembly_state(&入力アセンブリstate)
-        .viewport_state(&ビューポートstate)
-        .rasterization_state(&ラスタライズstate)
-        .multisample_state(&マルチサンプルstate)
-        .color_blend_state(&カラーブレンドstate)
-        .dynamic_state(&動的state)
-        .layout(layout)
-        .push_next(&mut rendering情報);
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
-    let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-    全画面パスのパイプライン::try_生成結果から取り出す(device, layout, 生成結果)
+impl 全画面パスのパイプライン {
+    /// 時間再構成が今のフレームの色と履歴の2枚へ同時に書くための全画面パスのパイプラインを組み立てる。
+    pub(super) fn try_from二枚書きのシェーダーモジュール(
+        device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout, 頂点モジュール: vk::ShaderModule, 画素段モジュール: vk::ShaderModule
+    ) -> Result<Self, レンダラーError> {
+        let layout = try_時間再構成のパイプラインレイアウトを作る(device, セットレイアウト)?;
+        let ステージ一覧 = [
+            vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(c"vertexMain"),
+            vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(c"fragmentMain"),
+        ];
+        let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default();
+        let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);
+        let ビューポートstate = vk::PipelineViewportStateCreateInfo::default().viewport_count(1).scissor_count(1);
+        let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default().polygon_mode(vk::PolygonMode::FILL).cull_mode(vk::CullModeFlags::NONE).line_width(1.0);
+        let マルチサンプルstate = vk::PipelineMultisampleStateCreateInfo::default().rasterization_samples(vk::SampleCountFlags::TYPE_1);
+        let 添付の混合 = vk::PipelineColorBlendAttachmentState::default().color_write_mask(vk::ColorComponentFlags::RGBA);
+        let 混合の並び = [添付の混合, 添付の混合];
+        let カラーブレンドstate = vk::PipelineColorBlendStateCreateInfo::default().attachments(&混合の並び);
+        let 動的state一覧 = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
+        let 動的state = vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&動的state一覧);
+        let カラー形式一覧 = [HDR形式, 履歴の形式];
+        let mut rendering情報 = vk::PipelineRenderingCreateInfo::default().color_attachment_formats(&カラー形式一覧);
+        let create_info = vk::GraphicsPipelineCreateInfo::default()
+            .stages(&ステージ一覧)
+            .vertex_input_state(&頂点入力state)
+            .input_assembly_state(&入力アセンブリstate)
+            .viewport_state(&ビューポートstate)
+            .rasterization_state(&ラスタライズstate)
+            .multisample_state(&マルチサンプルstate)
+            .color_blend_state(&カラーブレンドstate)
+            .dynamic_state(&動的state)
+            .layout(layout)
+            .push_next(&mut rendering情報);
+        // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+        let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
+        Self::try_生成結果から取り出す(device, layout, 生成結果)
+    }
 }
 
 fn try_時間再構成のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {

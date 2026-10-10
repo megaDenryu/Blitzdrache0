@@ -12,9 +12,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
 
 /// 即時定数のバイト数。`shaders/aerial_composite.slang`の`AerialCompositeCondition`(実数1つ)と一致させる。
 const 即時定数バイト数: u32 = 4;
@@ -25,12 +22,6 @@ pub(crate) struct 空中遠近合成パイプライン {
 }
 
 impl 空中遠近合成パイプライン {
-    /// `カラー形式`はシーンと同じ色アタッチメント(ポスト処理があればHDR中間画像)の形式である。
-    /// `ディスクリプタlayout一覧`はset0から順に並べたレイアウトである。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
-        create::try_空中遠近合成パイプラインを生成する(確保係, カラー形式, ディスクリプタlayout一覧, シェーダー)
-    }
-
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         // 安全性: handle・layoutはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。

@@ -20,8 +20,6 @@ pub(super) const 単一読みの宣言: 宣言した束縛List<1> = 宣言した
 /// 読み元2枚のセットの宣言。拡大が1段小さい結果と同じ段の縮小結果を混ぜるために使う。
 pub(super) const 二読みの宣言: 宣言した束縛List<2> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段), (束縛番号::new(1), 標本器つき, 画素段)]);
 
-pub(in crate::vulkan::bloom) use allocate::try_生成する;
-
 pub(crate) struct 光のにじみセット群 {
     プール: vk::DescriptorPool,
     pub(super) 前処理セット: 宣言から割り当てたセット<1>,

@@ -6,20 +6,22 @@ use ash::vk;
 use super::空パイプライン;
 use crate::error::レンダラーError;
 
-pub(super) fn try_パイプラインを取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<空パイプライン, レンダラーError> {
-    match 生成結果 {
-        Ok(一覧) => {
-            let Some(&handle) = 一覧.first() else {
-                // create_graphics_pipelinesが成功を返したのにパイプラインが0本なのは
-                // Vulkan実装がその契約を破っている状態であり回復不能。
-                panic!("create_graphics_pipelinesが成功したのに空パイプラインが0本だった");
-            };
-            Ok(空パイプライン { handle, layout })
-        }
-        Err((_, 誤り)) => {
-            // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
-            unsafe { device.destroy_pipeline_layout(layout, None) };
-            Err(誤り.into())
+impl 空パイプライン {
+    pub(super) fn try_from生成結果(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<Self, レンダラーError> {
+        match 生成結果 {
+            Ok(一覧) => {
+                let Some(&handle) = 一覧.first() else {
+                    // create_graphics_pipelinesが成功を返したのにパイプラインが0本なのは
+                    // Vulkan実装がその契約を破っている状態であり回復不能。
+                    panic!("create_graphics_pipelinesが成功したのに空パイプラインが0本だった");
+                };
+                Ok(Self { handle, layout })
+            }
+            Err((_, 誤り)) => {
+                // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
+                unsafe { device.destroy_pipeline_layout(layout, None) };
+                Err(誤り.into())
+            }
         }
     }
 }

@@ -15,8 +15,6 @@ mod vulkanオブジェクト;
 use ash::vk;
 
 use crate::atmosphere::立方体の面数;
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(in crate::vulkan) struct 派生の立方体画像 {
@@ -29,10 +27,6 @@ pub(in crate::vulkan) struct 派生の立方体画像 {
 }
 
 impl 派生の立方体画像 {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 最詳細段の一辺: u32, 段数: u32) -> Result<Self, レンダラーError> {
-        create::try_派生の立方体画像を生成する(確保係, 最詳細段の一辺, 段数)
-    }
-
     pub(in crate::vulkan) fn 段の一辺(&self, 段: u32) -> u32 {
         self.最詳細段の一辺 >> 段
     }

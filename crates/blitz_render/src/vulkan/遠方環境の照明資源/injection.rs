@@ -22,7 +22,6 @@ use ash::vk;
 
 use 注入元バッファdef::注入元バッファ;
 
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::派生表現の資源::派生表現の資源;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
@@ -49,10 +48,6 @@ pub(crate) struct 解析入力の注入資源 {
 }
 
 impl 解析入力の注入資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &crate::遠方環境::遠方環境の解析入力) -> Result<Self, crate::error::レンダラーError> {
-        create::try_解析入力の注入資源を生成する(確保係, 派生表現, 入力)
-    }
-
     /// そのフレームの転送の材料。範囲は焼いた画像の解像度が答えるため、注入する側が段の一辺を別に持たない。
     pub(crate) fn to転送の材料(&self, 派生表現: &派生表現の資源) -> 解析入力の注入 {
         let 鏡面 = 派生表現.鏡面畳込み画像();

@@ -8,8 +8,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 /// 反射率積分表の画素形式。第1成分が垂直入射の反射率に掛かる倍率、第2成分が反射率に依らず足す量である。
@@ -24,10 +22,6 @@ pub(in crate::vulkan) struct 反射率積分表の画像 {
 }
 
 impl 反射率積分表の画像 {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<Self, レンダラーError> {
-        create::try_反射率積分表の画像を生成する(確保係, 横, 縦)
-    }
-
     pub(in crate::vulkan) fn 範囲(&self) -> vk::Extent3D {
         vk::Extent3D { width: self.横, height: self.縦, depth: 1 }
     }

@@ -1,5 +1,5 @@
 //! 局所可視度の画像1枚ぶんの確保工程。受け取るのは寸法、返すのは画像・専用メモリ・画像ビューの組である。
-//! 2枚が同じ作り方を共有するため、枚数を知らないこの工程を1つだけ置く(`hdr_target/create.rs`と同じ様式)。
+//! 2枚が同じ作り方を共有するため、枚数を知らないこの工程を1つだけ置く(`hdrターゲット/create.rs`と同じ様式)。
 
 use ash::vk;
 
@@ -8,27 +8,29 @@ use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<局所可視度の画像, レンダラーError> {
-    let device = 確保係.論理デバイス();
-    let 画像 = try_局所可視度の画像を作る(確保係, 寸法)?;
-    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
-        Ok(memory) => memory,
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            return Err(誤り);
-        }
-    };
-    let 画像ビュー = match try_画像ビューを作る(確保係, 画像) {
-        Ok(view) => view,
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            device.メモリを解放する(memory);
-            return Err(誤り);
-        }
-    };
-    Ok(局所可視度の画像 { 画像, 画像ビュー, memory })
+impl 局所可視度の画像 {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let 画像 = try_局所可視度の画像を作る(確保係, 寸法)?;
+        let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+            Ok(memory) => memory,
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                return Err(誤り);
+            }
+        };
+        let 画像ビュー = match try_画像ビューを作る(確保係, 画像) {
+            Ok(view) => view,
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                device.メモリを解放する(memory);
+                return Err(誤り);
+            }
+        };
+        Ok(Self { 画像, 画像ビュー, memory })
+    }
 }
 
 /// 転送先を常に付けるのは、局所可視性補正を積まない世界のために遮蔽なしの符号値で埋める工程があるためである。

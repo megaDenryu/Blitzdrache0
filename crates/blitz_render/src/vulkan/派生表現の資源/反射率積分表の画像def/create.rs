@@ -9,24 +9,26 @@ use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn try_反射率積分表の画像を生成する(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<反射率積分表の画像, レンダラーError> {
-    let device = 確保係.論理デバイス();
-    let 画像 = try_画像を作る(確保係, 横, 縦)?;
-    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
-        Ok(memory) => memory,
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            return Err(誤り);
-        }
-    };
-    match try_ビューを作る(確保係, 画像) {
-        Ok(ビュー) => Ok(反射率積分表の画像 { 画像, ビュー, 横, 縦, memory }),
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            device.メモリを解放する(memory);
-            Err(誤り)
+impl 反射率積分表の画像 {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let 画像 = try_画像を作る(確保係, 横, 縦)?;
+        let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+            Ok(memory) => memory,
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                return Err(誤り);
+            }
+        };
+        match try_ビューを作る(確保係, 画像) {
+            Ok(ビュー) => Ok(Self { 画像, ビュー, 横, 縦, memory }),
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                device.メモリを解放する(memory);
+                Err(誤り)
+            }
         }
     }
 }

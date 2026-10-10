@@ -48,8 +48,8 @@ impl 局所可視度の画像組 {
     /// ぼかし後の生成に失敗したら生の側を片付ける。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let 生 = create::try_生成する(確保係, 寸法)?;
-        match create::try_生成する(確保係, 寸法) {
+        let 生 = 局所可視度の画像::try_new(確保係, 寸法)?;
+        match 局所可視度の画像::try_new(確保係, 寸法) {
             Ok(ぼかし後) => Ok(Self { 生, ぼかし後 }),
             Err(誤り) => {
                 生.破棄する(device);

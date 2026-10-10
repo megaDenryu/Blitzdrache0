@@ -22,7 +22,7 @@ impl 布の資源 {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = buffers::布バッファ::try_new(転送係, 素材)?;
-        let ディスクリプタ = match descriptor::try_布ディスクリプタを生成する(device, &バッファ, スキン済み頂点buffer) {
+        let ディスクリプタ = match descriptor::布ディスクリプタ::try_new(device, &バッファ, スキン済み頂点buffer) {
             Ok(一式) => 一式,
             Err(誤り) => {
                 バッファ.破棄する(device);
