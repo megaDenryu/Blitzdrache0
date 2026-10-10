@@ -23,7 +23,7 @@ pub(crate) struct 注視点の印 {
 }
 
 impl 注視点の印 {
-    pub(crate) fn まだ動かしていない() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             最後に視点を動かした時刻: None,
             この描画で出すか: false,
@@ -31,7 +31,7 @@ impl 注視点の印 {
     }
 
     /// 描く前に視点を整えた時刻を受け、この描画で印を出すかを決める。
-    pub(crate) fn この描画の時刻を受ける(&mut self, 今: Instant) {
+    pub(crate) fn setこの描画の時刻(&mut self, 今: Instant) {
         self.この描画で出すか = self.見えるか(今);
     }
 
@@ -44,7 +44,7 @@ impl 注視点の印 {
     }
 
     /// この描画の前に視点を回すか動かしたことを受ける。消す時刻がこの時刻から数え直しになる。
-    pub(crate) fn 視点を動かした(&mut self, 今: Instant) {
+    pub(crate) fn on視点を動かした(&mut self, 今: Instant) {
         self.最後に視点を動かした時刻 = Some(今);
     }
 
@@ -68,9 +68,9 @@ mod tests {
     #[test]
     fn 動かす前は見えず動かすと見えて0点5秒経つと消える() {
         let 始め = Instant::now();
-        let mut 印 = 注視点の印::まだ動かしていない();
+        let mut 印 = 注視点の印::new();
         assert!(!印.見えるか(始め));
-        印.視点を動かした(始め);
+        印.on視点を動かした(始め);
         assert!(印.見えるか(始め + Duration::from_millis(499)));
         assert!(!印.見えるか(始め + Duration::from_millis(500)));
         assert_eq!(印.消す時刻(), Some(始め + Duration::from_millis(500)));
@@ -79,9 +79,9 @@ mod tests {
     #[test]
     fn 出している間に動かし直すと消す時刻を数え直す() {
         let 始め = Instant::now();
-        let mut 印 = 注視点の印::まだ動かしていない();
-        印.視点を動かした(始め);
-        印.視点を動かした(始め + Duration::from_millis(400));
+        let mut 印 = 注視点の印::new();
+        印.on視点を動かした(始め);
+        印.on視点を動かした(始め + Duration::from_millis(400));
         assert!(印.見えるか(始め + Duration::from_millis(800)), "動かし直した後の0.5秒のうちに消えた");
         assert!(!印.見えるか(始め + Duration::from_millis(900)));
     }

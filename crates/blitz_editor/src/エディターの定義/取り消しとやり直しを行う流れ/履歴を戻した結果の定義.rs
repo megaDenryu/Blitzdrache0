@@ -35,7 +35,7 @@ impl 履歴を戻した結果 {
     }
 
     /// 変わった範囲の列を引き取る。
-    pub(super) fn 範囲の列を引き取る(self) -> Vec<チャンク編集の変更の範囲> {
+    pub(super) fn into範囲の列(self) -> Vec<チャンク編集の変更の範囲> {
         self.範囲の列
     }
 }

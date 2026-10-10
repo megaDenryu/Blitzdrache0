@@ -54,7 +54,7 @@ impl MValueObject for 軸の向き {}
 
 impl 軸の向き {
     /// 正の向きのキーと負の向きのキーを押しているかから決める。両方を押していれば打ち消し合って動かない。
-    pub(crate) fn 対のキーから決める(正の向きを押しているか: bool, 負の向きを押しているか: bool) -> Self {
+    pub(crate) fn from対のキー(正の向きを押しているか: bool, 負の向きを押しているか: bool) -> Self {
         match (正の向きを押しているか, 負の向きを押しているか) {
             (true, false) => Self::正,
             (false, true) => Self::負,
@@ -85,7 +85,7 @@ impl MValueObject for キーで求めた移動の向き {}
 
 impl キーで求めた移動の向き {
     /// 前後・左右・上下の軸の向きから作る。
-    pub(crate) fn 軸の向きから作る(前後: 軸の向き, 左右: 軸の向き, 上下: 軸の向き) -> Self {
+    pub(crate) fn from軸の向き(前後: 軸の向き, 左右: 軸の向き, 上下: 軸の向き) -> Self {
         Self { 前後, 左右, 上下 }
     }
 

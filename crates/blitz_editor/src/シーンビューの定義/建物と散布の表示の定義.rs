@@ -16,7 +16,7 @@ pub(crate) struct 建物と散布の表示 {
 
 impl 建物と散布の表示 {
     /// 建物も散布の個体も映していない表示。
-    pub(crate) fn 何も映していない() -> Self {
+    pub(crate) fn empty() -> Self {
         Self {
             建物: 建物の表示::default(),
             散布: 散布の個体List::empty(),

@@ -45,7 +45,7 @@ pub(crate) enum エディターのウィンドウ {
 
 impl エディターのウィンドウ {
     /// イベントループが終わった後に呼ぶ。止まったなら、その理由を返す。
-    pub(crate) fn 閉じた後の終わり方を返す(self) -> Result<閉じた後の終わり方, エディターが止まった理由> {
+    pub(crate) fn try_into閉じた後の終わり方(self) -> Result<閉じた後の終わり方, エディターが止まった理由> {
         match self {
             Self::止まった(理由) => Err(理由),
             Self::閉じた(終わり方) => Ok(終わり方),
@@ -57,7 +57,7 @@ impl エディターのウィンドウ {
     fn 描画を通す(エディター: &mut エディター, イベントループ: &ActiveEventLoop, 今: Instant) -> Option<Self> {
         let 次の状態 = match エディター.描画を1回行う(今) {
             Ok(None) => return None,
-            Ok(Some(結果)) => Self::閉じた(閉じた後の終わり方::決まった回数を描き終えた(Box::new(結果), エディター.検証カウンタを取得する())),
+            Ok(Some(結果)) => Self::閉じた(閉じた後の終わり方::決まった回数を描き終えた(Box::new(結果), エディター.検証カウンタ())),
             Err(誤り) => Self::止まった(誤り.into()),
         };
         イベントループ.exit();
@@ -99,7 +99,7 @@ impl ApplicationHandler for エディターのウィンドウ {
                 }
             }
             _ => {
-                if let Err(誤り) = エディター.ウィンドウの出来事を受ける(&ウィンドウの出来事, 今) {
+                if let Err(誤り) = エディター.onウィンドウの出来事(&ウィンドウの出来事, 今) {
                     イベントループ.exit();
                     *self = Self::止まった(誤り.into());
                 }

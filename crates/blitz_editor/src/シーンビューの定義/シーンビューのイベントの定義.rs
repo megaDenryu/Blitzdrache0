@@ -26,7 +26,7 @@ use winit::keyboard::{Key, NamedKey};
 use super::ウィンドウの中のカーソルの位置;
 use super::シーンビューのカメラの定義::視点のドラッグ;
 
-pub(crate) use カメラの操作意図への写し::目盛りの数から寄る意図を作る;
+pub(crate) use カメラの操作意図への写し::calc目盛りの数から寄る意図;
 pub(crate) use 修飾キーの状態の定義::修飾キーの状態;
 pub(crate) use 出来事の分け方の定義::シーンビューの出来事の分け方;
 
@@ -57,7 +57,7 @@ pub(crate) enum シーンビューのイベント<'出来事> {
 impl<'出来事> シーンビューのイベント<'出来事> {
     /// マウスのボタンでないウィンドウの出来事を、シーンビューが読む種類へ分ける。
     /// 前提: マウスのボタンの出来事はシーンビューの出来事の分け方が先に分けており、ここへは渡さない。渡されたら読まない出来事にする。
-    pub(super) fn ボタンでない出来事を分類する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
+    pub(super) fn ボタンでない出来事を判定する(ウィンドウの出来事: &'出来事 WindowEvent) -> Self {
         match ウィンドウの出来事 {
             WindowEvent::CursorMoved { position, .. } => ウィンドウの中のカーソルの位置::winitの位置から作る(*position).map_or(Self::読まない出来事, Self::カーソルの移動),
             WindowEvent::ModifiersChanged(修飾キー) => Self::シフトキーの変化(if 修飾キー.state().shift_key() {
