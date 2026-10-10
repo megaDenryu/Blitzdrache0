@@ -20,7 +20,7 @@ use crate::day_moment::代表時刻一覧;
 use crate::verify::検証の出力ルート;
 
 pub fn 目視見本の世界を目視確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] terrain-visual成功: {要約}");
             ExitCode::SUCCESS
@@ -32,9 +32,9 @@ pub fn 目視見本の世界を目視確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 目視見本の絵の撮影Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 目視見本の絵の撮影Error> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(目視見本の絵の撮影Error::目視見本世界を用意できなかった)?;
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().clone())?;
 
     let マスクの実行 = 実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
     let マスク = crate::sample_world_region::地面マスク::try_fromマスク(マスクの実行.画像())?;
@@ -42,7 +42,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let mut 絵の置き場一覧 = Vec::new();
     for 時刻 in &代表時刻一覧 {
         let 実行 = 実行環境.描いて読み戻す(検収の実行名::try_new(時刻.ファイル名)?, &run::時刻の起動指定を組み立てる(時刻.一日内秒))?;
-        帯の行一覧.push(band::破綻防止帯を判定する(時刻.名前, 実行.画像(), &マスク, &地面を照らす光を選ぶ(時刻))?);
+        帯の行一覧.push(band::try_破綻防止帯を判定する(時刻.名前, 実行.画像(), &マスク, &地面を照らす光を選ぶ(時刻))?);
         絵の置き場一覧.push(実行.書き出し先().try_to目視用の絵()?.to_string());
     }
     Ok(format!("5つの起動すべてで検証層の指摘0件、地面{}画素の破綻防止帯は{}。絵は{}", マスク.地面画素数, 帯の行一覧.join("、"), 絵の置き場一覧.join("と")))

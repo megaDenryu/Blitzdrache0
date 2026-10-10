@@ -19,7 +19,7 @@ use crate::verify::検証の出力ルート;
 
 pub fn スモークを実行する() -> ExitCode {
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
-    let アセットルート = match copy_setup::アセットを一時コピーする() {
+    let アセットルート = match copy_setup::try_アセットを一時コピーする() {
         Ok(ソースルート) => ソースルート,
         Err(誤り) => {
             eprintln!("[xtask] アセットの一時コピーに失敗した: {誤り}");

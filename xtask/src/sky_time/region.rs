@@ -54,7 +54,7 @@ impl 領域区分 {
         self.区分一覧.len()
     }
 
-    pub(super) fn 寸法が合うか(&self, 絵: &読み戻し画像) -> Result<(), 判定Error> {
+    pub(super) fn try_寸法が合うか(&self, 絵: &読み戻し画像) -> Result<(), 判定Error> {
         領域マスクと絵の画素数.try_一致を課す(絵.画素数(), self.画素数())
     }
 

@@ -27,7 +27,7 @@ use crate::verify::検証の出力ルート;
 use error::ブロック圧縮の検収Error;
 
 pub fn テクスチャ圧縮を確認する() -> ExitCode {
-    match ブロック圧縮の絵を撮って判定する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_ブロック圧縮の絵を撮って判定する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] texture-compression成功: {要約}");
             ExitCode::SUCCESS
@@ -39,12 +39,12 @@ pub fn テクスチャ圧縮を確認する() -> ExitCode {
     }
 }
 
-fn ブロック圧縮の絵を撮って判定する(出力ルート: &検証の出力ルート) -> Result<String, ブロック圧縮の検収Error> {
+fn try_ブロック圧縮の絵を撮って判定する(出力ルート: &検証の出力ルート) -> Result<String, ブロック圧縮の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
         return Err(ブロック圧縮の検収Error::検証用ソースアセットを生成できなかった);
     }
     let 出力先 = 出力ルート.置き場().テクスチャ圧縮の検収();
-    let mut 行一覧 = contrast_run::対照の板を検収する(出力ルート, 出力先.このディレクトリ())?;
-    行一覧.extend(helmet_run::ヘルメットの目視材料を作る(出力ルート, 出力先)?);
+    let mut 行一覧 = contrast_run::try_対照の板を検収する(出力ルート, 出力先.このディレクトリ())?;
+    行一覧.extend(helmet_run::try_ヘルメットの目視材料を作る(出力ルート, 出力先)?);
     Ok(行一覧.join("、"))
 }

@@ -8,7 +8,7 @@ use crate::report_line_key::報告の行の鍵;
 const 単位長の許容差: f64 = 1e-5;
 
 /// 数として読める項目がすべて有限であることを求める。読めない項目(影の有効性のような語)は数の判定の対象外である。
-pub(super) fn 有限値か(行: &状態行) -> Result<(), 判定Error> {
+pub(super) fn try_有限値か(行: &状態行) -> Result<(), 判定Error> {
     for (鍵, 値) in 行.項目一覧() {
         let Ok(数) = 値.parse::<f64>() else {
             continue;
@@ -18,10 +18,10 @@ pub(super) fn 有限値か(行: &状態行) -> Result<(), 判定Error> {
     Ok(())
 }
 
-pub(super) fn 単位長か(行: &状態行) -> Result<(), 検収Error> {
+pub(super) fn try_単位長か(行: &状態行) -> Result<(), 検収Error> {
     let mut 長さ二乗 = 0.0;
     for 鍵 in &方向の鍵一覧 {
-        let 成分 = 行.数値(鍵)?;
+        let 成分 = 行.try_数値(鍵)?;
         長さ二乗 += 成分 * 成分;
     }
     Ok(単位長の判定名(行).try_上限を課す((長さ二乗.sqrt() - 1.0).abs(), 単位長の許容差)?)

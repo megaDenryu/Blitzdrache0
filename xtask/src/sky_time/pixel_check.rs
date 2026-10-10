@@ -8,7 +8,7 @@ mod parse;
 
 use parse::代表画素行;
 
-use super::draw::描いて報告も得る;
+use super::draw::try_描いて報告も得る;
 use super::moment;
 use super::region::領域区分;
 use super::run::条件;
@@ -33,7 +33,7 @@ pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅:
     let 画素引数 = format!("{列},{}", 先頭 + 余白行数) + &format!(";{列},{}", 末尾 - 余白行数);
 
     let 正午 = &moment::代表時刻一覧[moment::再描画する添字];
-    let 実行 = 描いて報告も得る(
+    let 実行 = try_描いて報告も得る(
         実行環境,
         "pixel_check",
         &条件::時刻の絵 {
@@ -43,7 +43,7 @@ pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅:
         // sRGB符号化する(参照: `crates/blitz_app/src/reports/sky_pixel.rs`冒頭)。描画側もポスト処理を外す。
         &["--report-sky-pixel", &画素引数, "--no-post"],
     )?;
-    let 行一覧 = parse::読み取る(実行.報告())?;
+    let 行一覧 = parse::try_読み取る(実行.報告())?;
     空代表画素の行の本数.try_一致を課す(行一覧.len(), 代表画素の本数)?;
     for 行 in &行一覧 {
         check代表画素行(行)?;

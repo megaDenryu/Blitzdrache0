@@ -33,10 +33,10 @@ use std::process::ExitCode;
 use error::空のベイク済み画像の生成の検収Error;
 
 use crate::verify::検証の出力ルート;
-use time_of_day_argument::一日内秒を読む;
+use time_of_day_argument::try_一日内秒を読む;
 
 pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[String]) -> ExitCode {
-    let 時刻 = match 一日内秒を読む(引数一覧) {
+    let 時刻 = match try_一日内秒を読む(引数一覧) {
         Ok(時刻) => 時刻,
         Err(理由) => {
             eprintln!("[xtask] sky-lut失敗: {理由}");
@@ -59,15 +59,15 @@ fn try_検収する(出力ルート: &検証の出力ルート, 一日内秒: Op
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::地形世界を既定で生成する() {
         return Err(空のベイク済み画像の生成の検収Error::検証用アセットを生成できなかった);
     }
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().大気のベイク済み画像の検収().このディレクトリ().clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().大気のベイク済み画像の検収().このディレクトリ().clone())?;
 
-    let 停止 = run::描く(&実行環境, run::時計停止の実行名, run::条件::時計停止, 一日内秒)?;
-    let 進行 = run::描く(&実行環境, run::時計進行の実行名, run::条件::時計進行, 一日内秒)?;
-    let 合成なし = run::描く(&実行環境, run::合成なしの実行名, run::条件::合成なし, 一日内秒)?;
+    let 停止 = run::try_描く(&実行環境, run::時計停止の実行名, run::条件::時計停止, 一日内秒)?;
+    let 進行 = run::try_描く(&実行環境, run::時計進行の実行名, run::条件::時計進行, 一日内秒)?;
+    let 合成なし = run::try_描く(&実行環境, run::合成なしの実行名, run::条件::合成なし, 一日内秒)?;
     let 寸法 = readback_size_match::check三条件の寸法が一致すること(停止.画像(), 進行.画像(), 合成なし.画像())?;
-    let 停止の列 = pass_count::読む(停止.報告(), "時計停止")?;
-    let 進行の列 = pass_count::読む(進行.報告(), "時計進行")?;
-    let 合成なしの列 = pass_count::読む(合成なし.報告(), "合成なし")?;
+    let 停止の列 = pass_count::try_読む(停止.報告(), "時計停止")?;
+    let 進行の列 = pass_count::try_読む(進行.報告(), "時計進行")?;
+    let 合成なしの列 = pass_count::try_読む(合成なし.報告(), "合成なし")?;
 
     let 間接照明の要約 = indirect_pass_count::check三条件(停止.報告(), 進行.報告(), 合成なし.報告())?;
     series_integrity::check列の整合(&停止の列, "時計停止")?;
@@ -76,7 +76,7 @@ fn try_検収する(出力ルート: &検証の出力ルート, 一日内秒: Op
     judgment::check時計停止(&停止の列)?;
     judgment::check時計進行(&進行の列)?;
     let 最遠距離 = farthest_distance::check二条件が遠クリップと一致すること(停止.報告(), 進行.報告())?;
-    let 停止点 = stop_point::停止点を判定する(合成なし.報告(), &合成なしの列, 合成なし.画像().バイト列(), 停止.画像().バイト列())?;
+    let 停止点 = stop_point::try_停止点を判定する(合成なし.報告(), &合成なしの列, 合成なし.画像().バイト列(), 停止.画像().バイト列())?;
     let 計器 = gpu_time::try_区間を読む(停止.報告())?;
 
     let png = 停止.書き出し先().try_to目視用の絵()?;

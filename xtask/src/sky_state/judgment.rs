@@ -2,7 +2,7 @@
 //! 判定は5つ: 同一時刻の2回の導出の完全一致、日境界の循環、太陽方向の単位長、全出力の有限値、正午の最大と真夜中の最小。
 //! 各判定の中身は`row_check`(行ごと)、`series_check`(系列どうし)、`altitude_check`(高度)にある。
 
-use super::parse::{状態行, 系列を取る};
+use super::parse::{状態行, try_系列を取る};
 use super::{altitude_check, row_check, series_check};
 use crate::acceptance::{判定の名前, 判定Error, 検収Error};
 
@@ -10,21 +10,21 @@ use crate::acceptance::{判定の名前, 判定Error, 検収Error};
 const 必須の代表時刻: [&str; 4] = ["真夜中", "夜明け", "正午", "夕方"];
 
 pub(super) fn check全項目(行一覧: &[状態行]) -> Result<(), 検収Error> {
-    代表時刻がそろっているか(行一覧)?;
+    try_代表時刻がそろっているか(行一覧)?;
     for 行 in 行一覧 {
-        row_check::有限値か(行)?;
-        row_check::単位長か(行)?;
+        row_check::try_有限値か(行)?;
+        row_check::try_単位長か(行)?;
     }
     for 名前 in 名前一覧(行一覧) {
-        let 初回 = 系列を取る(行一覧, &名前, "初回")?;
-        series_check::完全一致か(初回, 系列を取る(行一覧, &名前, "再導出")?)?;
-        series_check::循環しているか(初回, 系列を取る(行一覧, &名前, "前日")?)?;
-        series_check::循環しているか(初回, 系列を取る(行一覧, &名前, "翌日")?)?;
+        let 初回 = try_系列を取る(行一覧, &名前, "初回")?;
+        series_check::try_完全一致か(初回, try_系列を取る(行一覧, &名前, "再導出")?)?;
+        series_check::try_循環しているか(初回, try_系列を取る(行一覧, &名前, "前日")?)?;
+        series_check::try_循環しているか(初回, try_系列を取る(行一覧, &名前, "翌日")?)?;
     }
-    altitude_check::最大と最小か(行一覧)
+    altitude_check::try_最大と最小か(行一覧)
 }
 
-fn 代表時刻がそろっているか(行一覧: &[状態行]) -> Result<(), 判定Error> {
+fn try_代表時刻がそろっているか(行一覧: &[状態行]) -> Result<(), 判定Error> {
     for 名前 in 必須の代表時刻 {
         if !行一覧.iter().any(|行| 行.名前 == 名前) {
             return Err(代表時刻の判定名(名前).あるはずのものが無い破れ());

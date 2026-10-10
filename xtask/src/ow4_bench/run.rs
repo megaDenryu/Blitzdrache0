@@ -73,7 +73,7 @@ fn try_読み取る(報告: &終了時報告, プロセス: メモリ最大) -> 
         確保: super::measure::try_vulkan確保を取り出す(報告)?,
         計数,
         世界メートル毎テクセル: super::measure::try_世界メートル毎テクセルを取り出す(報告)?,
-        要約: crate::streaming_report::取り出す(報告)?,
+        要約: crate::streaming_report::try_取り出す(報告)?,
         プロセス,
     })
 }

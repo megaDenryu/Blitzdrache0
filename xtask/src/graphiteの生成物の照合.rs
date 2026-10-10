@@ -15,7 +15,7 @@ use std::process::{Command, ExitCode};
 use blitz_file::絶対ディレクトリパス;
 
 use crate::conform::走査した原文の一覧::走査した原文List;
-use crate::type_metrics::走査対象の原文を集める;
+use crate::type_metrics::try_走査対象の原文を集める;
 use crate::リポジトリのパス::{リポジトリの中のパス, リポジトリの中の木を組み立てる};
 use graphiteに依存するパッケージ::Graphiteに依存するパッケージ;
 use 照合の失敗::Graphiteの生成物の照合Error;
@@ -60,7 +60,7 @@ impl Graphiteの生成物の照合 {
 
     fn check全部のパッケージ(&self) -> Result<(), Graphiteの生成物の照合Error> {
         let パッケージ一覧 = Graphiteに依存するパッケージ::try_クレートの置き場から集める(&self.リポジトリ)?;
-        let 原文一覧 = 走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合Error::原文を読めなかった { 破れ: 破れ.to_string() })?;
+        let 原文一覧 = try_走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合Error::原文を読めなかった { 破れ: 破れ.to_string() })?;
         let 生成物を持つ = 生成物を持つパッケージList::from原文一覧(&走査した原文List::new(原文一覧));
         println!(
             "[xtask] graphite-check: Graphiteに依存するパッケージ{}件を照合する(Graphiteの生成物を持つパッケージは{}件)",

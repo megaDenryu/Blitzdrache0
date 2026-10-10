@@ -43,7 +43,7 @@ pub(super) fn try_走らせる(
 ) -> Result<実行, 植生ストリーミング統合の検収Error> {
     let 実行結果 = 実行環境.描いて読み戻す(検収の実行名::try_new(名前)?, &起動指定を組み立てる(フレーム数, シェーダー入口, 追加の選択肢))?;
     実行結果.報告().画面へ流す();
-    let 要約 = crate::streaming_report::取り出す(実行結果.報告())?;
+    let 要約 = crate::streaming_report::try_取り出す(実行結果.報告())?;
     Ok(実行 {
         名前: 名前.to_string(),
         計数: crate::report_parse::try_終了時報告から計数報告を取り出す(実行結果.報告())?,

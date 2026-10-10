@@ -17,7 +17,7 @@ pub(super) fn ステージを実行する(実行名: 検収の実行名, 設定:
         return true;
     }
     println!("[xtask] {実行名}ステージ実行");
-    let 入力 = match 原本.ステージのために複製する(&実行名) {
+    let 入力 = match 原本.try_ステージのために複製する(&実行名) {
         Ok(入力) => 入力,
         Err(誤り) => {
             eprintln!("[xtask] smoke失敗: {実行名}ステージの入力を用意できなかった: {誤り}");

@@ -5,7 +5,7 @@ use crate::acceptance::{判定の名前, 判定Error};
 
 const 比べる2枚のバイト数: 判定の名前 = 判定の名前::from定数("比べる2枚のバイト数");
 
-pub(super) fn 食い違う画素を数える(左: &[u8], 右: &[u8]) -> Result<usize, 判定Error> {
+pub(super) fn try_食い違う画素を数える(左: &[u8], 右: &[u8]) -> Result<usize, 判定Error> {
     比べる2枚のバイト数.try_一致を課す(左.len(), 右.len())?;
     Ok(左.chunks_exact(4).zip(右.chunks_exact(4)).filter(|(左画素, 右画素)| 左画素 != 右画素).count())
 }

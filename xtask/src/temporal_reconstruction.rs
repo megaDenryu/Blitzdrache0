@@ -26,7 +26,7 @@ use error::時間再構成の検収Error;
 
 pub fn 時間再構成を確認する() -> ExitCode {
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
-    match 検収する(&出力ルート) {
+    match try_検収する(&出力ルート) {
         Ok(要約) => {
             println!("[xtask] temporal-reconstruction成功: {要約}");
             ExitCode::SUCCESS
@@ -38,12 +38,12 @@ pub fn 時間再構成を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の検収Error> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(時間再構成の検収Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート);
-    let 注入 = injection::取り出して判定する(&run::合成入力の観測を採る(&実行環境)?)?;
-    let 一回目 = observation::取り出す(&run::観測を採る(&実行環境, run::一回目の実行名, "1回目")?)?;
-    let 二回目 = observation::取り出す(&run::観測を採る(&実行環境, run::二回目の実行名, "2回目")?)?;
+    let 注入 = injection::try_取り出して判定する(&run::try_合成入力の観測を採る(&実行環境)?)?;
+    let 一回目 = observation::try_取り出す(&run::try_観測を採る(&実行環境, run::一回目の実行名, "1回目")?)?;
+    let 二回目 = observation::try_取り出す(&run::try_観測を採る(&実行環境, run::二回目の実行名, "2回目")?)?;
     judgment::check一回目と二回目の観測が一致すること(&一回目, &二回目)?;
     Ok(format!("{}、{}", injection::要約を組む(&注入), observation::要約を組む(&一回目)))
 }

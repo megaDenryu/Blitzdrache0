@@ -11,11 +11,11 @@ use crate::report_heading::報告の見出し;
 const 行の見出し: 報告の見出し = 報告の見出し::from定数("天空状態行 ");
 const 天空状態行: 判定の名前 = 判定の名前::from定数("報告の天空状態行");
 
-pub(super) fn 行一覧を取り出す(報告: &終了時報告) -> Result<Vec<状態行>, 検収Error> {
+pub(super) fn try_行一覧を取り出す(報告: &終了時報告) -> Result<Vec<状態行>, 検収Error> {
     let mut 一覧 = Vec::new();
     for 行 in 報告.見出しで始まる行の一覧(&行の見出し) {
         let 本文 = 行の見出し.見出しに続く本文(行.原文()).to_string();
-        一覧.push(状態行::取り込む(行, &本文)?);
+        一覧.push(状態行::try_取り込む(行, &本文)?);
     }
     if 一覧.is_empty() {
         return Err(天空状態行.あるはずのものが無い破れ().into());
@@ -23,7 +23,7 @@ pub(super) fn 行一覧を取り出す(報告: &終了時報告) -> Result<Vec<�
     Ok(一覧)
 }
 
-pub(super) fn 系列を取る<'行>(行一覧: &'行 [状態行], 名前: &str, 系列: &str) -> Result<&'行 状態行, 検収Error> {
+pub(super) fn try_系列を取る<'行>(行一覧: &'行 [状態行], 名前: &str, 系列: &str) -> Result<&'行 状態行, 検収Error> {
     行一覧.iter().find(|行| 行.名前 == 名前 && 行.系列 == 系列).ok_or_else(|| 系列の判定名(名前, 系列).あるはずのものが無い破れ().into())
 }
 

@@ -44,7 +44,7 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(布の明るさの時刻追従の検収Error::検証用アセットを生成できなかった);
     }
-    let 実行環境 = crate::vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().夜の布の検収().このディレクトリ().clone())?;
+    let 実行環境 = crate::vegetation_run::try_植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().夜の布の検収().このディレクトリ().clone())?;
     let 入口 = crate::shader_copy::try_一時コピーを作る(出力ルート.置き場().夜の布の検収のシェーダー().このディレクトリ()).map_err(布の明るさの時刻追従の検収Error::シェーダーの一時コピーを作れなかった)?;
 
     let (夜, 夜png) = try_布領域を測る(&実行環境, &入口, "night", 夜の一日内秒)?;

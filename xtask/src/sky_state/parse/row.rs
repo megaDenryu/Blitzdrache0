@@ -27,8 +27,8 @@ pub(in crate::sky_state) struct 状態行 {
 }
 
 impl 状態行 {
-    pub(in crate::sky_state) fn 取り込む(行: 報告の行, 見出しに続く本文: &str) -> Result<Self, 検収Error> {
-        let 項目 = 項目を切り出す(見出しに続く本文)?;
+    pub(in crate::sky_state) fn try_取り込む(行: 報告の行, 見出しに続く本文: &str) -> Result<Self, 検収Error> {
+        let 項目 = try_項目を切り出す(見出しに続く本文)?;
         Ok(Self {
             系列: 行.try_鍵に結ばれた文字列(&系列の鍵, 値の結ばれ方)?,
             名前: 行.try_鍵に結ばれた文字列(&名前の鍵, 値の結ばれ方)?,
@@ -38,12 +38,12 @@ impl 状態行 {
     }
 
     /// 鍵に結ばれた値を実数として読む。行が鍵を持たないことと数として読めないことを別の選択肢で返す。
-    pub(in crate::sky_state) fn 数値(&self, 鍵: &報告の行の鍵) -> Result<f64, 検収Error> {
+    pub(in crate::sky_state) fn try_数値(&self, 鍵: &報告の行の鍵) -> Result<f64, 検収Error> {
         self.行.try_鍵に結ばれた数(鍵, 値の結ばれ方)
     }
 
     /// 鍵に結ばれた値を文字列のまま読む。数でない値(影の有効性)がこの口を通る。
-    pub(in crate::sky_state) fn 文字列(&self, 鍵: &報告の行の鍵) -> Result<String, 検収Error> {
+    pub(in crate::sky_state) fn try_文字列(&self, 鍵: &報告の行の鍵) -> Result<String, 検収Error> {
         self.行.try_鍵に結ばれた文字列(鍵, 値の結ばれ方)
     }
 
@@ -64,7 +64,7 @@ impl 状態行 {
 }
 
 /// 見出しに続く本文を鍵と値の対の並びへ切る。系列と名前は行の素性であって項目でないため、この並びから外す。
-fn 項目を切り出す(本文: &str) -> Result<Vec<(報告の行の鍵, String)>, 検収Error> {
+fn try_項目を切り出す(本文: &str) -> Result<Vec<(報告の行の鍵, String)>, 検収Error> {
     let mut 項目 = Vec::new();
     for 語 in 本文.split_whitespace() {
         let Some((鍵, 値)) = 語.split_once('=') else {

@@ -49,7 +49,7 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(布のXPBD参照比較の検収Error::検証用アセットを生成できなかった);
     }
-    let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().布の拘束の基準解の検収().このディレクトリ().clone())?;
+    let 実行環境 = vegetation_run::try_植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().布の拘束の基準解の検収().このディレクトリ().clone())?;
     let シェーダー入口 = crate::shader_copy::try_一時コピーを作る(出力ルート.置き場().布の拘束の基準解の検収のシェーダー().このディレクトリ()).map_err(布のXPBD参照比較の検収Error::シェーダーの一時コピーを作れなかった)?;
 
     let mut 要約 = Vec::new();

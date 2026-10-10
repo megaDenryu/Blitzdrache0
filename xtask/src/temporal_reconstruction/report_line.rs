@@ -23,6 +23,6 @@ pub(super) fn check見送りが無いこと(報告: &終了時報告, 何の観�
     判定の名前::from組み立てた文字列(format!("{何の観測か}の読み戻しの見送り(行「{行の文字列}」)")).try_零件であることを課す(行一覧.len())
 }
 
-pub(super) fn 数を読む<数: std::str::FromStr>(行: &報告の行, 鍵の文字列: &str) -> Result<数, 検収Error> {
+pub(super) fn try_数を読む<数: std::str::FromStr>(行: &報告の行, 鍵の文字列: &str) -> Result<数, 検収Error> {
     行.try_鍵に結ばれた数(&報告の行の鍵::from組み立てた文字列(鍵の文字列.to_string()), 値の結ばれ方)
 }
