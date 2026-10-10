@@ -38,7 +38,7 @@ pub(crate) fn calc目盛りの数から寄る意図(奥へ回した目盛りの�
 fn calcホイールの差分から寄る意図(差分: &MouseScrollDelta) -> Option<カメラの操作意図> {
     let 目盛りの数 = match 差分 {
         MouseScrollDelta::LineDelta(_, 縦) => *縦,
-        MouseScrollDelta::PixelDelta(位置) => blitz_math::倍精度の無次元量を単精度へ狭める(位置.y / ホイールの1目盛りとみなす画素).ok()?,
+        MouseScrollDelta::PixelDelta(位置) => blitz_math::to単精度の無次元量(位置.y / ホイールの1目盛りとみなす画素).ok()?,
     };
     Some(calc目盛りの数から寄る意図(目盛りの数))
 }

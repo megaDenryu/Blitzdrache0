@@ -20,7 +20,7 @@ pub trait 地表の平面の実数: Copy + PartialOrd + Add<Output = Self> + Sub
     /// 無限大でも非数でもないか。
     fn 有限か(self) -> bool;
     /// 倍精度へ広げた値。単精度と倍精度のどちらの高さも同じ上限の値1つと比べるために使う。
-    fn 倍精度へ広げる(self) -> f64;
+    fn to倍精度(self) -> f64;
     /// 非負の平方根。
     fn 平方根(self) -> Self;
     /// 3つの成分を`blitz_math`の単位方向へ写す。倍精度で導いた向きが単精度へ狭まる境界がここである。
@@ -40,7 +40,7 @@ impl 地表の平面の実数 for f32 {
         self.is_finite()
     }
 
-    fn 倍精度へ広げる(self) -> f64 {
+    fn to倍精度(self) -> f64 {
         f64::from(self)
     }
 
@@ -66,7 +66,7 @@ impl 地表の平面の実数 for f64 {
         self.is_finite()
     }
 
-    fn 倍精度へ広げる(self) -> f64 {
+    fn to倍精度(self) -> f64 {
         self
     }
 

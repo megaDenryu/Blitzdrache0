@@ -23,7 +23,7 @@ impl 大域秒 {
 
     /// f64の秒をf32の秒へ狭める唯一の境界。標準ライブラリはf64からf32への型付き変換を持たないため、
     /// glamのベクタ縮小を1成分に使い、表現範囲を超えて無限大になった結果を型付きエラーにする。
-    pub fn 秒へ狭める(&self) -> Result<秒, 単位変換Error> {
+    pub fn to秒(&self) -> Result<秒, 単位変換Error> {
         if !self.0.is_finite() {
             return Err(単位変換Error::非有限値);
         }
@@ -65,19 +65,19 @@ mod tests {
 
     #[test]
     fn 一日ぶんの秒はf32へ正確に狭まる() {
-        let 狭めた = 大域秒::new(86_400.0).秒へ狭める();
+        let 狭めた = 大域秒::new(86_400.0).to秒();
         assert_eq!(狭めた.map(|値| 値.値()), Ok(86_400.0));
     }
 
     #[test]
     fn f32の表現範囲を超えたら型付きエラーになる() {
-        let 狭めた = 大域秒::new(f64::from(f32::MAX) * 2.0).秒へ狭める();
+        let 狭めた = 大域秒::new(f64::from(f32::MAX) * 2.0).to秒();
         assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::単精度範囲外));
     }
 
     #[test]
     fn 非有限値は型付きエラーになる() {
-        let 狭めた = 大域秒::new(f64::NAN).秒へ狭める();
+        let 狭めた = 大域秒::new(f64::NAN).to秒();
         assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::非有限値));
     }
 }

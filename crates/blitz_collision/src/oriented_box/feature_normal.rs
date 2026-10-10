@@ -16,7 +16,7 @@ use super::feature::直方体で当たった特徴;
 
 impl 任意姿勢の直方体の倍精度の幾何 {
     pub(super) fn calc特徴の外向きの単位法線(&self, 特徴: 直方体で当たった特徴) -> Result<方向<ローカル>, 直方体の問い合わせError> {
-        match self.calc特徴の外向きの向き(特徴).長さで正した方向へ狭める() {
+        match self.calc特徴の外向きの向き(特徴).to長さで正した方向() {
             Some(結果) => Ok(結果?),
             None => Err(直方体の問い合わせError::接触の単位法線が定まらない),
         }

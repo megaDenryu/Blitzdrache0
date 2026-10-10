@@ -6,7 +6,7 @@
 use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{倍精度の無次元量を単精度へ狭める, 単位変換Error};
+use blitz_math::{to単精度の無次元量, 単位変換Error};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
@@ -47,7 +47,7 @@ impl 動けた割合 {
 
     /// 世界側が答えた倍精度の割合から作る。狭める境界はここ1箇所である。
     pub fn 倍精度から生成する(値: f64) -> Result<Self, 動けた割合エラー> {
-        let 狭めた = 倍精度の無次元量を単精度へ狭める(値).map_err(動けた割合エラー::単精度へ狭められない)?;
+        let 狭めた = to単精度の無次元量(値).map_err(動けた割合エラー::単精度へ狭められない)?;
         Self::生成する(狭めた)
     }
 

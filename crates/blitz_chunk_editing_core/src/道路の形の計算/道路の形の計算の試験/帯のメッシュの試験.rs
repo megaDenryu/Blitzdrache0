@@ -85,5 +85,5 @@ fn 次の乱数(状態: &mut u64) -> f64 {
 }
 
 fn 単精度(値: f64) -> f32 {
-    blitz_math::倍精度の無次元量を単精度へ狭める(値).unwrap()
+    blitz_math::to単精度の無次元量(値).unwrap()
 }

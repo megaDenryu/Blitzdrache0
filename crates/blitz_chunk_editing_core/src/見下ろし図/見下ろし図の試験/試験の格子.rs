@@ -2,7 +2,7 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{メートル, 倍精度の無次元量を単精度へ狭める};
+use blitz_math::{メートル, to単精度の無次元量};
 
 use crate::ブラウザ版との照合の段取り::バイト列の照合の値;
 use crate::見下ろし図::{等高線, 等高線List, 等高線の形};
@@ -14,7 +14,7 @@ pub(super) fn 式で並べた高さ場(一辺の格子点の数: u16, 一辺の�
     let 一辺 = usize::from(一辺の格子点の数);
     let 添字 = |値: usize| f64::from(u16::try_from(値).unwrap());
     let 並び = (0..寸法.格子点の総数())
-        .map(|番号| メートル::new(倍精度の無次元量を単精度へ狭める(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap()))
+        .map(|番号| メートル::new(to単精度の無次元量(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap()))
         .collect();
     高さ場::try_from高さの並び(寸法, 並び).unwrap()
 }
@@ -41,7 +41,7 @@ pub(super) fn 等高線の一覧の照合の値(一覧: &等高線List) -> u64 {
     バイト列の照合の値(一覧.等高線の並び().iter().flat_map(|線| {
         let 閉じているか = u8::from(線.形() == 等高線の形::閉じた線);
         let 頂点の数 = f64::from(u32::try_from(線.頂点の並び().len()).unwrap());
-        let 見出し = 線.高さ().値().to_le_bytes().into_iter().chain([閉じているか]).chain(倍精度の無次元量を単精度へ狭める(頂点の数).unwrap().to_le_bytes());
+        let 見出し = 線.高さ().値().to_le_bytes().into_iter().chain([閉じているか]).chain(to単精度の無次元量(頂点の数).unwrap().to_le_bytes());
         見出し
             .chain(
                 線.頂点の並び()

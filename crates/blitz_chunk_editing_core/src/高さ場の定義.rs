@@ -62,7 +62,7 @@ impl 高さ場 {
         let 升目 = 升目の中の位置::try_from水平の位置(位置, self.寸法)?;
         let 一辺 = usize::from(self.寸法.一辺の格子点の数());
         let 高さ = 升目.格子点の高さを混ぜる(|南, 東| f64::from(self.高さの並び[usize::from(南) * 一辺 + usize::from(東)].値()));
-        blitz_math::倍精度の無次元量を単精度へ狭める(高さ).ok().map(メートル::new)
+        blitz_math::to単精度の無次元量(高さ).ok().map(メートル::new)
     }
 }
 
