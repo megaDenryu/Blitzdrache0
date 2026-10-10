@@ -59,7 +59,7 @@ pub enum Rustの項目Kind {
 
 impl Rustの項目Kind {
     /// ノードが持つ種類へ写す。
-    pub const fn to設計概念Kind(self) -> 設計概念Kind {
+    pub const fn to設計概念kind(self) -> 設計概念Kind {
         match self {
             Self::型 => 設計概念Kind::型,
             Self::トレイト => 設計概念Kind::トレイト,

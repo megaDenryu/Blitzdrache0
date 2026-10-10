@@ -49,9 +49,9 @@ impl 建物の格子ソース {
         let mut 組み手 = ベイ格子の組み手::empty();
         for 升目 in &self.格子.升目一覧 {
             let 宣言 = 升目.try_領域の宣言へ解く(建物定義)?;
-            組み手.try_升目を1つ置く(升目.座標.領域の座標へ解く(), 宣言).map_err(|原因| self.calc升目が成り立たないError(原因))?;
+            組み手.try_升目を1つ置く(升目.座標.領域の座標へ解く(), 宣言).map_err(|原因| self.calc升目が成り立たないerror(原因))?;
         }
-        let 格子 = 組み手.try_根を定めて閉じる(self.格子.根の升目.領域の座標へ解く()).map_err(|原因| self.calc升目が成り立たないError(原因))?;
+        let 格子 = 組み手.try_根を定めて閉じる(self.格子.根の升目.領域の座標へ解く()).map_err(|原因| self.calc升目が成り立たないerror(原因))?;
         Ok(格子由来の建物定義::from解けた材料(
             self.建物定義ID.clone(),
             self.表示名.clone(),
@@ -63,7 +63,7 @@ impl 建物の格子ソース {
         ))
     }
 
-    fn calc升目が成り立たないError(&self, 原因: blitz_assembly::ベイ格子の生成Error) -> 建物の格子のソースエラー {
+    fn calc升目が成り立たないerror(&self, 原因: blitz_assembly::ベイ格子の生成Error) -> 建物の格子のソースエラー {
         建物の格子のソースエラー::升目が成り立たない {
             建物定義: self.建物定義ID.文字列().to_string(),
             原因,

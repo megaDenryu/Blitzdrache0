@@ -51,7 +51,7 @@ pub(super) fn calc形状(スロット番号一覧: &[u32]) -> 描画形状 {
     })
 }
 
-pub(super) fn calcプリミティブ描画項目List(スロット番号一覧: &[u32], 描画対象添字: usize) -> Result<プリミティブ描画項目List, プリミティブ描画項目の組み立てError> {
+pub(super) fn calcプリミティブ描画項目list(スロット番号一覧: &[u32], 描画対象添字: usize) -> Result<プリミティブ描画項目List, プリミティブ描画項目の組み立てError> {
     let mut 一覧 = プリミティブ描画項目List::new();
     一覧.try_描画対象1つぶんを積む(&calc形状(スロット番号一覧), &二材質の集合(), 描画対象添字)?;
     Ok(一覧)

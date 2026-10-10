@@ -29,10 +29,10 @@ pub(super) fn check建物配置一覧(一覧: &[建物配置ソース], ファ�
     let mut 出会った配置識別子 = HashSet::new();
     for 配置 in 一覧 {
         if !出会った配置識別子.insert(配置.配置識別子.文字列()) {
-            return Err(ファイル.to読み込み失敗のError(format!("建物配置の識別子{}が重複している", 配置.配置識別子)));
+            return Err(ファイル.to読み込み失敗のerror(format!("建物配置の識別子{}が重複している", 配置.配置識別子)));
         }
         if !配置.チャンク原点からの東メートル.is_finite() || !配置.チャンク原点からの南メートル.is_finite() || !配置.向きラジアン.is_finite() {
-            return Err(ファイル.to読み込み失敗のError(format!("建物配置{}に有限でない数値がある", 配置.配置識別子)));
+            return Err(ファイル.to読み込み失敗のerror(format!("建物配置{}に有限でない数値がある", 配置.配置識別子)));
         }
     }
     Ok(())

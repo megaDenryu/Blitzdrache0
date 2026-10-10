@@ -43,9 +43,9 @@ impl 壁の外面の飾りソース {
             Self::付けない => Ok(壁の外面へ付ける飾り::付けない),
             Self::出窓を差し込む => Ok(壁の外面へ付ける飾り::出窓を差し込む),
             Self::煙突を立てる { 段数 } => {
-                let 段数 = usize::try_from(段数).map_err(|原因| calc欄が不正なError(建物定義, "煙突の段数", &原因.to_string()))?;
+                let 段数 = usize::try_from(段数).map_err(|原因| calc欄が不正なerror(建物定義, "煙突の段数", &原因.to_string()))?;
                 Ok(壁の外面へ付ける飾り::煙突を立てる {
-                    段数: 煙突の段数::try_new(段数).map_err(|原因| calc欄が不正なError(建物定義, "煙突の段数", &原因.to_string()))?,
+                    段数: 煙突の段数::try_new(段数).map_err(|原因| calc欄が不正なerror(建物定義, "煙突の段数", &原因.to_string()))?,
                 })
             }
         }
@@ -71,7 +71,7 @@ impl はめ口ソース {
     }
 }
 
-fn calc欄が不正なError(建物定義: &str, 欄: &'static str, 説明: &str) -> 建物の格子のソースエラー {
+fn calc欄が不正なerror(建物定義: &str, 欄: &'static str, 説明: &str) -> 建物の格子のソースエラー {
     建物の格子のソースエラー::欄が不正 {
         建物定義: 建物定義.to_string(),
         欄,

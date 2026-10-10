@@ -43,9 +43,9 @@ impl 建物の格子のファイル {
 
     pub fn try_読んで最新の形にする(&self) -> Result<建物の格子ソース, 建物の格子のソースエラー> {
         let 本文 = self.ファイル.try_文字列として読む().map_err(|原因| 建物の格子のソースエラー::ファイルを読めない { パス: self.パスの文字列(), 原因 })?;
-        let 名乗り: 形式版の名乗り = serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないError(原因))?;
+        let 名乗り: 形式版の名乗り = serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないerror(原因))?;
         match 名乗り.形式版 {
-            1 => serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないError(原因)),
+            1 => serde_json::from_str(&本文).map_err(|原因| self.calc解釈できないerror(原因)),
             未対応 => Err(建物の格子のソースエラー::形式版に対応していない {
                 パス: self.パスの文字列(),
                 版: 未対応,
@@ -59,18 +59,18 @@ impl 建物の格子のファイル {
         let 建物定義 = ソース.建物定義ID.文字列().to_string();
         let mut バイト列 = serde_json::to_vec_pretty(ソース).map_err(|原因| 建物の格子のソースエラー::Jsonを組み立てられない { 建物定義: 建物定義.clone(), 原因 })?;
         バイト列.push(b'\n');
-        self.ファイル.親のディレクトリを作って一時ファイル経由で書き込む(&バイト列).map_err(|原因| self.calc書き出せないError(&建物定義, 原因))
+        self.ファイル.try_親のディレクトリを作って一時ファイル経由で書き込む(&バイト列).map_err(|原因| self.calc書き出せないerror(&建物定義, 原因))
     }
 
     fn パスの文字列(&self) -> String {
         self.ファイル.to_string()
     }
 
-    fn calc解釈できないError(&self, 原因: serde_json::Error) -> 建物の格子のソースエラー {
+    fn calc解釈できないerror(&self, 原因: serde_json::Error) -> 建物の格子のソースエラー {
         建物の格子のソースエラー::Jsonを解釈できない { パス: self.パスの文字列(), 原因 }
     }
 
-    fn calc書き出せないError(&self, 建物定義: &str, 原因: std::io::Error) -> 建物の格子のソースエラー {
+    fn calc書き出せないerror(&self, 建物定義: &str, 原因: std::io::Error) -> 建物の格子のソースエラー {
         建物の格子のソースエラー::書き出せない {
             建物定義: 建物定義.to_string(), 原因
         }
