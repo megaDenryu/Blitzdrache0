@@ -36,7 +36,7 @@ mod 重ね描きの描画入力の組み立て;
 #[path = "描画段階資源def/間接照明の描画入力.rs"]
 mod 間接照明の描画入力;
 
-pub(super) use create::生成要求;
+pub(super) use create::描画段階資源の生成要求;
 
 use crate::error::レンダラーError;
 use crate::vulkan;
@@ -57,7 +57,7 @@ pub(super) struct 描画段階資源 {
 }
 
 impl 描画段階資源 {
-    pub(super) fn try_new(要求: 生成要求<'_>) -> Result<Self, レンダラーError> {
+    pub(super) fn try_new(要求: 描画段階資源の生成要求<'_>) -> Result<Self, レンダラーError> {
         要求.try_into描画段階資源()
     }
 

@@ -6,12 +6,12 @@
 //! (`照明問い合わせ契約::大気のベイク済み画像を作るか`)、ここで大気が無いのは組み立ての順序が壊れていることを意味する。
 //! 契約そのものが成立するかどうかは世界の間接照明の方式から契約を作る境界が既に確かめている。
 
-use super::super::生成要求;
+use super::super::描画段階資源の生成要求;
 use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::遠方環境の資源::遠方環境が借りる束縛先;
 
-impl 生成要求<'_> {
+impl 描画段階資源の生成要求<'_> {
     pub(super) fn try_to遠方環境の照明資源(
         &self, 大気: Option<&vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の資源>
     ) -> Result<Option<vulkan::遠方環境の照明資源::遠方環境の照明資源>, レンダラーError> {
