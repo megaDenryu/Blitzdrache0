@@ -49,7 +49,7 @@ impl MModelEvent for 目盛りEvent {}
 
 impl 目盛りを進める領域 {
     /// 上限の目盛りから領域を組む。
-    pub fn 生成する(上限の目盛り: u8) -> Self {
+    pub fn new(上限の目盛り: u8) -> Self {
         Self { 上限の目盛り }
     }
 }

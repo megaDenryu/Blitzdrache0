@@ -49,7 +49,7 @@ fn 二つの制御点の道の標本はブラウザ版と同じになる() {
 
 #[test]
 fn 制御点が二つ未満の道は曲線を持たない() {
-    assert_eq!(道路の曲線::制御点の列から作る(&[]), None);
+    assert_eq!(道路の曲線::from制御点の列(&[]), None);
     let 一つ = 道路の制御点::try_new(blitz_math::メートル::new(1.0), blitz_math::メートル::new(2.0), blitz_math::メートル::new(3.0)).unwrap();
-    assert_eq!(道路の曲線::制御点の列から作る(&[一つ]), None);
+    assert_eq!(道路の曲線::from制御点の列(&[一つ]), None);
 }

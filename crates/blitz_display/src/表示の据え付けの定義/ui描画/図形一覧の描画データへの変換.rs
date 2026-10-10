@@ -26,12 +26,12 @@ fn toメッシュ(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数
         })
         .collect();
     // 前提: eguiのクリップ矩形は非数の座標を持たない。クリップしないことを表す`Rect::EVERYTHING`の無限大は受け、丸めがウィンドウの端へ収める。
-    let クリップ矩形 = 論理座標の矩形::eguiの矩形から作る(項目.clip_rect).unwrap_or_else(|誤り| panic!("eguiのクリップ矩形を論理座標の矩形にできない(eguiの不変条件が破れている): {誤り}"));
+    let クリップ矩形 = 論理座標の矩形::from_eguiの矩形(項目.clip_rect).unwrap_or_else(|誤り| panic!("eguiのクリップ矩形を論理座標の矩形にできない(eguiの不変条件が破れている): {誤り}"));
     Some(blitz_render::UIメッシュ {
         頂点一覧,
         インデックス一覧: mesh.indices.clone(),
         テクスチャ識別子: テクスチャ識別子の変換::to_uiテクスチャid(mesh.texture_id),
-        シザー矩形px: クリップ矩形.uiシザー矩形pxへ写す(倍率),
+        シザー矩形px: クリップ矩形.to_uiシザー矩形px(倍率),
     })
 }
 

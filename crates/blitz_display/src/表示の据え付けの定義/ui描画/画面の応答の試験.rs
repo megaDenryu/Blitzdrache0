@@ -28,11 +28,11 @@ fn 複数回の実行の操作を連結せず最後の応答だけを返す() {
 
 #[test]
 fn 再描画の要求はeguiの特別な待ち時間を選択肢へ写し早い要求を選ぶ() {
-    let 待つ = 再描画の要求::eguiの待ち時間から作る(Duration::from_millis(10));
+    let 待つ = 再描画の要求::from_eguiの待ち時間(Duration::from_millis(10));
     assert!(matches!(待つ, 再描画の要求::待つ(_)));
-    assert_eq!(再描画の要求::eguiの待ち時間から作る(Duration::MAX), 再描画の要求::要求なし);
-    assert_eq!(再描画の要求::eguiの待ち時間から作る(Duration::ZERO), 再描画の要求::直ちに);
+    assert_eq!(再描画の要求::from_eguiの待ち時間(Duration::MAX), 再描画の要求::要求なし);
+    assert_eq!(再描画の要求::from_eguiの待ち時間(Duration::ZERO), 再描画の要求::直ちに);
     assert_eq!(再描画の要求::要求なし.早い方を選ぶ(待つ), 待つ);
     assert_eq!(待つ.早い方を選ぶ(再描画の要求::直ちに), 再描画の要求::直ちに);
-    assert_eq!(待つ.早い方を選ぶ(再描画の要求::eguiの待ち時間から作る(Duration::from_millis(3))), 再描画の要求::eguiの待ち時間から作る(Duration::from_millis(3)));
+    assert_eq!(待つ.早い方を選ぶ(再描画の要求::from_eguiの待ち時間(Duration::from_millis(3))), 再描画の要求::from_eguiの待ち時間(Duration::from_millis(3)));
 }

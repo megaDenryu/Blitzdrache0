@@ -22,7 +22,7 @@ impl 鏡像 {
     fn from全体の画像(画像: 画像の部分更新) -> Self {
         let [幅, 高さ] = 画像.寸法();
         Self {
-            幅, 高さ, rgba8: 画像.画素を引き取る()
+            幅, 高さ, rgba8: 画像.into画素()
         }
     }
 
@@ -56,7 +56,7 @@ impl テクスチャミラー {
 
     // 差分1件を鏡へ反映し、レンダラーへ送る更新を作る。鏡の寸法と同じ全体の差分と、鏡のある画像への部分の差分は部分の書き換えになり、それ以外は登録になる。
     fn 反映して更新を作る(&mut self, id: egui::TextureId, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
-        let パッチ = 画像の部分更新::生成する(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
+        let パッチ = 画像の部分更新::new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
         let 識別子 = テクスチャ識別子の変換::to_uiテクスチャid(id);
         let 書き込み位置 = match (差分.pos, self.表.get(&id)) {
             (Some(位置), Some(_)) => Some(位置),
@@ -71,10 +71,10 @@ impl テクスチャミラー {
             return Ok(UIテクスチャの更新::登録(識別子, 素材, 補間));
         };
         if let Some(鏡) = self.表.get_mut(&id) {
-            鏡.部分を書き込む(画像の書き込み位置::生成する(位置), &パッチ);
+            鏡.部分を書き込む(画像の書き込み位置::new(位置), &パッチ);
         }
         let [幅, 高さ] = パッチ.寸法();
-        let 素材 = blitz_render::UIテクスチャ素材::try_new(to_u32の画素数(幅), to_u32の画素数(高さ), パッチ.画素を引き取る())?;
+        let 素材 = blitz_render::UIテクスチャ素材::try_new(to_u32の画素数(幅), to_u32の画素数(高さ), パッチ.into画素())?;
         let 位置 = blitz_render::UIテクスチャの書き込み位置::new(to_u32の画素数(位置[0]), to_u32の画素数(位置[1]));
         Ok(UIテクスチャの更新::部分の書き換え(識別子, 位置, 素材))
     }
