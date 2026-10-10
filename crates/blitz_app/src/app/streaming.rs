@@ -48,12 +48,12 @@ impl ストリーミング配線 {
         &self.調停
     }
 
-    pub(super) fn チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録差し替えエラー> {
+    pub(super) fn チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録の差し替えError> {
         let 新一辺 = 新しい目録.一辺();
         if self.チャンク一辺 == 新一辺 {
             return Ok(());
         }
-        Err(blitz_engine::チャンク目録差し替えエラー::チャンク一辺変更 { 旧: self.チャンク一辺, 新: 新一辺 })
+        Err(blitz_engine::チャンク目録の差し替えError::チャンク一辺変更 { 旧: self.チャンク一辺, 新: 新一辺 })
     }
 
     /// 見送りフレーム数はレンダラーの計器であり配線は保持しないため、呼出し側が渡す。

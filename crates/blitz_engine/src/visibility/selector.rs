@@ -22,7 +22,7 @@ pub struct 可視個体と段の選別係 {
 }
 
 impl 可視個体と段の選別係 {
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self::default()
     }
 

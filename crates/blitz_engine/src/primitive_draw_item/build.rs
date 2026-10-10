@@ -10,24 +10,24 @@
 use crate::asset::{描画形状, 材質集合};
 
 use super::draw_range::プリミティブ描画範囲;
-use super::error::プリミティブ描画項目エラー;
+use super::error::プリミティブ描画項目の組み立てError;
 use super::fragment::静的描画片;
 use super::item::プリミティブ描画項目;
-use super::list::プリミティブ描画項目一覧;
+use super::list::プリミティブ描画項目List;
 use super::visible_interval::可視個体区間参照;
 
-impl プリミティブ描画項目一覧 {
+impl プリミティブ描画項目List {
     /// 描画対象1つぶんを展開して自分の末尾へ連ねる。失敗したときは途中まで積んだぶんが残るため、
     /// 呼び出し元は失敗を伝播して束ごと捨てる。
-    pub fn 描画対象1つぶんを積む(&mut self, 形状: &描画形状, 材質集合: &材質集合, 描画対象添字: usize) -> Result<(), プリミティブ描画項目エラー> {
+    pub fn 描画対象1つぶんを積む(&mut self, 形状: &描画形状, 材質集合: &材質集合, 描画対象添字: usize) -> Result<(), プリミティブ描画項目の組み立てError> {
         let 可視個体区間 = 可視個体区間参照::new(描画対象添字);
         for (詳細段番号, メッシュ) in 形状.全メッシュ().iter().enumerate() {
             if メッシュ.プリミティブ列.is_empty() {
-                return Err(プリミティブ描画項目エラー::プリミティブ列が空 { 詳細段番号 });
+                return Err(プリミティブ描画項目の組み立てError::プリミティブ列が空 { 詳細段番号 });
             }
             for (プリミティブ添字, プリミティブ) in メッシュ.プリミティブ列.iter().enumerate() {
                 if 材質集合.材質を参照する(プリミティブ.材質スロット).is_none() {
-                    return Err(プリミティブ描画項目エラー::材質スロット未定義 {
+                    return Err(プリミティブ描画項目の組み立てError::材質スロット未定義 {
                         番号: プリミティブ.材質スロット.番号を返す()
                     });
                 }

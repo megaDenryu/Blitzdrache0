@@ -1,4 +1,4 @@
-use crate::streaming::{チャンク目録, チャンク目録エラー, 実行時チャンク目録のファイル};
+use crate::streaming::{チャンク目録, チャンク目録の登録Error, 実行時チャンク目録のファイル};
 use crate::{アセットID, チャンク座標, チャンク目録を実行時形式へ格納する};
 
 #[test]
@@ -24,7 +24,7 @@ fn 同じ座標への二重登録を拒否する() {
     let Ok(アセット) = アセットID::try_new("別のアセット") else {
         panic!("試験用IDを生成できなかった");
     };
-    assert!(matches!(目録.登録する(チャンク座標::new(-2, 1), アセット), Err(チャンク目録エラー::座標重複(_))));
+    assert!(matches!(目録.登録する(チャンク座標::new(-2, 1), アセット), Err(チャンク目録の登録Error::座標重複(_))));
 }
 
 #[test]
@@ -46,7 +46,7 @@ fn 実行時目録をファイル経由で復元する() {
 }
 
 fn 試験用目録() -> チャンク目録 {
-    let mut 目録 = チャンク目録::from一辺(crate::streaming_chunk_world_fixture::チャンク一辺を作る());
+    let mut 目録 = チャンク目録::from一辺(crate::streaming_chunk_world_fixture::calcチャンク一辺());
     登録する(&mut 目録, チャンク座標::new(-2, 1), "chunk_x-2_z1");
     登録する(&mut 目録, チャンク座標::new(0, 0), "chunk_x0_z0");
     目録

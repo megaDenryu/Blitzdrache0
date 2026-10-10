@@ -9,7 +9,7 @@ use super::{overuse_eviction, priority_eviction};
 use crate::streaming::{
     chunk_diff::チャンク集合差分,
     chunk_ledger::チャンク台帳,
-    coordinator_error::ストリーミング調停エラー,
+    coordinator_error::ストリーミング調停Error,
     eviction_hysteresis::退避優位計数,
     memory_budget::ストリーミング予算,
     memory_candidate::チャンク予算候補,
@@ -23,7 +23,7 @@ pub(super) fn 必要集合を確定させる(
     中心: チャンク座標,
     優位計数: &mut 退避優位計数,
     解決済み一覧: Vec<チャンク予算候補>,
-) -> Result<(予算判定, チャンク集合差分), ストリーミング調停エラー> {
+) -> Result<(予算判定, チャンク集合差分), ストリーミング調停Error> {
     let 現在使用量 = 台帳.calc現在使用量()?;
     if 予算.上限を超えるか(現在使用量) {
         return overuse_eviction::退避へ倒す(予算, 台帳, 中心, 優位計数, 解決済み一覧);

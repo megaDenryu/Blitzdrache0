@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use super::{chunk_edge_length::チャンク一辺, directory_error::チャンク目録エラー};
+use super::{chunk_edge_length::チャンク一辺, directory_error::チャンク目録の登録Error};
 use crate::{アセットID, チャンク座標};
 
 #[derive(Debug)]
@@ -25,9 +25,9 @@ impl チャンク目録 {
     }
 
     /// 1つの座標へ2つのアセットを割り当てると、どちらを読むかが登録順に依存するため座標重複を拒否する。
-    pub fn 登録する(&mut self, チャンク: チャンク座標, アセット: アセットID) -> Result<(), チャンク目録エラー> {
+    pub fn 登録する(&mut self, チャンク: チャンク座標, アセット: アセットID) -> Result<(), チャンク目録の登録Error> {
         if self.登録一覧.contains_key(&チャンク) {
-            return Err(チャンク目録エラー::座標重複(チャンク));
+            return Err(チャンク目録の登録Error::座標重複(チャンク));
         }
         self.登録一覧.insert(チャンク, アセット);
         Ok(())

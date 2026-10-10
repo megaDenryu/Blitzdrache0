@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/チャンクストリーミング.md`「近い未収容チャンクのための退避」
 
 use crate::streaming::{
-    chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停エラー, eviction_hysteresis::退避優位計数, memory_amount::ストリーミングメモリ量, memory_candidate::チャンク予算候補
+    chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停Error, eviction_hysteresis::退避優位計数, memory_amount::ストリーミングメモリ量, memory_candidate::チャンク予算候補
 };
 use crate::チャンク座標;
 
@@ -15,7 +15,7 @@ pub(super) fn 収容余地を作る(
     上限: ストリーミングメモリ量,
     未収容の先頭: Option<チャンク予算候補>,
     計画済み: &[チャンク座標],
-) -> Result<Vec<チャンク座標>, ストリーミング調停エラー> {
+) -> Result<Vec<チャンク座標>, ストリーミング調停Error> {
     let Some(候補) = 未収容の先頭 else {
         優位計数.優位なしにする();
         return Ok(Vec::new());

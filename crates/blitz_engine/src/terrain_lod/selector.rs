@@ -10,7 +10,7 @@ use blitz_render::地形詳細段;
 
 use super::distance::チャンクとの最短距離;
 use super::error::地形LODエラー;
-use super::hysteresis::段を決める;
+use super::hysteresis::calc地形詳細段;
 use super::relaxation::隣接差を緩和する;
 use super::selection_settings::地形LOD選択設定;
 use crate::チャンク座標;
@@ -22,7 +22,7 @@ pub struct 地形LOD選択器 {
 }
 
 impl 地形LOD選択器 {
-    pub fn 生成する(設定: 地形LOD選択設定, 一辺: 大域メートル) -> Result<Self, 地形LODエラー> {
+    pub fn try_new(設定: 地形LOD選択設定, 一辺: 大域メートル) -> Result<Self, 地形LODエラー> {
         if !一辺.値().is_finite() || 一辺.値() <= 0.0 {
             return Err(地形LODエラー::一辺不正);
         }
@@ -35,7 +35,7 @@ impl 地形LOD選択器 {
         受け皿.clear();
         for 座標 in 常駐座標一覧 {
             let 距離 = チャンクとの最短距離(視点, *座標, self.一辺);
-            受け皿.push((*座標, 段を決める(self.前回の段.get(座標).copied(), 距離, self.設定)));
+            受け皿.push((*座標, calc地形詳細段(self.前回の段.get(座標).copied(), 距離, self.設定)));
         }
         受け皿.sort_by_key(|(座標, _)| (座標.x(), 座標.z()));
         self.前回の段.clear();

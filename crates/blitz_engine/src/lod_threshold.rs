@@ -7,4 +7,4 @@ mod band;
 mod error;
 
 pub use band::段閾値帯;
-pub use error::段閾値エラー;
+pub use error::段閾値帯の生成Error;

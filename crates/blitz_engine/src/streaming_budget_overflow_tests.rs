@@ -1,8 +1,8 @@
-use crate::{streaming_budget_tests::要求を作る, ストリーミングメモリ量, ストリーミング予算, チャンク予算候補, 予算判定};
+use crate::{streaming_budget_tests::calc要求, ストリーミングメモリ量, ストリーミング予算, チャンク予算候補, 予算判定};
 
 #[test]
 fn バイト数の加算オーバーフローをram超過として縮退する() {
-    let 要求 = 要求を作る()[0];
+    let 要求 = calc要求()[0];
     let 候補 = [チャンク予算候補::new(要求, ストリーミングメモリ量::new(u64::MAX, 1))];
     let Ok(予算) = ストリーミング予算::try_new(ストリーミングメモリ量::new(u64::MAX, 10)) else {
         panic!("試験用予算を作れなかった");

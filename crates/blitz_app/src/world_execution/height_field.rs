@@ -4,7 +4,7 @@
 //! 読むことと据えることを分けるのは、反映の準備が状態を1つも変えずに失敗しうる工程を全部終えてから据えるためである
 //! (参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」の`資源の配線`)。
 
-use blitz_engine::height_field::{高さ場の読み口, 高さ場読込エラー};
+use blitz_engine::height_field::{高さ場の読み口, 高さ場の読み込みError};
 use blitz_render::{レンダラーエラー, 描画束ID};
 use blitz_scene_conversion::束の描画入力;
 
@@ -13,7 +13,7 @@ use super::世界実行;
 
 impl 世界実行 {
     /// 遊ばない起動ではカタログを読まない。既存の検収の世界のカタログは高さ場を持たず、遊ばない起動は高さを1度も参照しない。
-    pub(crate) fn カタログから高さ場を読み込む(&self, カタログ: &blitz_engine::カタログ) -> Result<ゲーム用高さ場, 高さ場読込エラー> {
+    pub(crate) fn カタログから高さ場を読み込む(&self, カタログ: &blitz_engine::カタログ) -> Result<ゲーム用高さ場, 高さ場の読み込みError> {
         if !self.ゲーム配線.ゲームを遊ぶか() {
             return Ok(ゲーム用高さ場::遊ばない世界);
         }

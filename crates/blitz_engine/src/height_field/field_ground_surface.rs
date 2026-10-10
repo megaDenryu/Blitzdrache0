@@ -9,7 +9,7 @@ use blitz_collision::height_field::{升目の一辺, 升目の中の比, 升目�
 use blitz_math::{ワールド, 大域メートル, 大域ワールド位置, 方向};
 
 use super::cell_position::{升目の中の位置, calc升目の中の位置};
-use super::error::高さ場の広がりの外エラー;
+use super::error::高さ場の問い合わせError;
 use super::field::高さ場;
 use super::ground_surface::世界の地表の面;
 use super::triangle_location::地表の三角形の所在;
@@ -17,7 +17,7 @@ use super::triangle_location::地表の三角形の所在;
 impl 高さ場 {
     /// 大域ワールド位置の水平2成分(東と南)から、その点の地表の面を求める。
     /// 高さ場の広がりの外を問い合わせた場合は型付きエラーにし、水平な面へ落とさない。
-    pub fn calc大域の水平位置の地表の面(&self, 位置: 大域ワールド位置) -> Result<世界の地表の面, 高さ場の広がりの外エラー> {
+    pub fn calc大域の水平位置の地表の面(&self, 位置: 大域ワールド位置) -> Result<世界の地表の面, 高さ場の問い合わせError> {
         let 升目 = calc升目の中の位置(self.諸元(), 位置)?;
         let 面 = self.calc升目の中の地表の面(升目);
         Ok(calc世界の地表の面(

@@ -28,7 +28,7 @@ pub(super) struct 可視パス集合 {
 }
 
 impl 可視パス集合 {
-    pub(super) fn 判定から生成する(シーン可視: bool, 距離区分マスク: 距離区分マスク) -> Self {
+    pub(super) fn from判定(シーン可視: bool, 距離区分マスク: 距離区分マスク) -> Self {
         Self {
             パス別ビット列: u8::from(シーン可視) | (距離区分マスク.ビット列() << 影のビット開始),
         }

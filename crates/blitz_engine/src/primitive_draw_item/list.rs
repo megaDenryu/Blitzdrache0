@@ -6,11 +6,11 @@
 use super::item::プリミティブ描画項目;
 
 #[derive(Debug, Default)]
-pub struct プリミティブ描画項目一覧 {
+pub struct プリミティブ描画項目List {
     一覧: Vec<プリミティブ描画項目>,
 }
 
-impl プリミティブ描画項目一覧 {
+impl プリミティブ描画項目List {
     pub fn new() -> Self {
         Self::default()
     }

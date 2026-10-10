@@ -7,7 +7,7 @@ use blitz_math::{メートル, ワールド, 変位, 大域メートル, 大域�
 use super::capsule_query_result::掃引したカプセルが最初に触れる地表の問い合わせ結果;
 use super::field::高さ場;
 use super::ground_surface_query_result::地表の面の問い合わせ結果;
-use super::load_error::高さ場読込エラー;
+use super::load_error::高さ場の読み込みError;
 use super::query_result::地表高さの問い合わせ結果;
 use super::segment_query_result::線分が最初に当たる地表の問い合わせ結果;
 use super::stable_id::世界の高さ場の安定IDの文字列;
@@ -23,7 +23,7 @@ impl 高さ場の読み口 {
     /// カタログから世界の高さ場を読む。安定IDの登録が無い世界は「高さ場を持たない世界」になる。
     /// 登録があってファイルが読めない、あるいは形式が壊れている場合は型付きエラーにする。無言で持たない世界へ落とすと、
     /// 高さ場を焼いたはずの世界でキツネが地面へ沈む理由が読み取れなくなるためである。
-    pub fn カタログから読み込む(カタログ: &カタログ) -> Result<Self, 高さ場読込エラー> {
+    pub fn カタログから読み込む(カタログ: &カタログ) -> Result<Self, 高さ場の読み込みError> {
         let id = アセットID::try_new(世界の高さ場の安定IDの文字列)?;
         let Some(パス) = カタログ.パスを参照する(&id) else {
             return Ok(Self::高さ場を持たない世界);

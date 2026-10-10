@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 段閾値エラー {
+pub enum 段閾値帯の生成Error {
     #[error("基準距離が正の有限値でない")]
     基準距離不正,
     #[error("ヒステリシス幅が0以上の有限値でない")]

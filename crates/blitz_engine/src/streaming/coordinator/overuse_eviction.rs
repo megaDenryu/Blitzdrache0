@@ -6,7 +6,7 @@
 use super::priority_eviction;
 
 use crate::streaming::{
-    chunk_diff::チャンク集合差分, chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停エラー, eviction_hysteresis::退避優位計数, memory_budget::ストリーミング予算, memory_candidate::チャンク予算候補, memory_result::予算判定,
+    chunk_diff::チャンク集合差分, chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停Error, eviction_hysteresis::退避優位計数, memory_budget::ストリーミング予算, memory_candidate::チャンク予算候補, memory_result::予算判定,
 };
 use crate::チャンク座標;
 
@@ -16,7 +16,7 @@ pub(super) fn 退避へ倒す(
     中心: チャンク座標,
     優位計数: &mut 退避優位計数,
     解決済み一覧: Vec<チャンク予算候補>,
-) -> Result<(予算判定, チャンク集合差分), ストリーミング調停エラー> {
+) -> Result<(予算判定, チャンク集合差分), ストリーミング調停Error> {
     // このフレームは新規収容をしないため、台帳に無い候補はすべて未収容である。中心優先順の先頭が最も近い未収容チャンクになる。
     let 未収容の先頭 = 解決済み一覧.iter().copied().find(|候補| 台帳.状態を参照する(候補.要求().座標()).is_none());
     let 反映集合: Vec<_> = 解決済み一覧.into_iter().filter(|候補| 台帳.状態を参照する(候補.要求().座標()).is_some()).collect();

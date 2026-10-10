@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 高さ場エラー {
+pub enum 高さ場の生成Error {
     #[error("高さ場の格子原点が有限な大域メートルでない")]
     格子原点が有限でない,
     #[error("高さ場の格子間隔が正の有限値でない")]
@@ -32,7 +32,7 @@ pub enum 高さ場エラー {
 /// アセット実行時形式エラーへは畳み込まない。焼かれた高さ場を読む工程では起きず、実行中の問い合わせだけで起きる。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 #[error("問い合わせ位置が高さ場の広がりの外である: 東{東の大域メートル}、南{南の大域メートル}")]
-pub struct 高さ場の広がりの外エラー {
+pub struct 高さ場の問い合わせError {
     pub 東の大域メートル: f64,
     pub 南の大域メートル: f64,
 }

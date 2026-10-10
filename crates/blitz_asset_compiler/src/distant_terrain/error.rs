@@ -7,7 +7,7 @@ pub enum 遠景のコンパイルError {
     #[error("高さ場の組み立てに失敗した: {0}")]
     高さ場(#[from] crate::height_field::高さ場のコンパイルError),
     #[error("高さ場の参照に失敗した: {0}")]
-    高さ場参照(#[from] blitz_engine::height_field::高さ場エラー),
+    高さ場参照(#[from] blitz_engine::height_field::高さ場の生成Error),
     #[error("遠景の格子寸法が25メートル刻みと一致しない")]
     格子寸法不一致,
     #[error("遠景の安全幅が正の有限値でない: {0}")]

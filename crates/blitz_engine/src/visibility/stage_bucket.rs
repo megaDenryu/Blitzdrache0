@@ -63,15 +63,15 @@ impl 段別並べ替え {
     pub(super) fn 書き出す(&mut self, id列: &mut Vec<u32>, 段範囲列: &mut Vec<段別描画範囲>) {
         let 基準 = id列.len();
         let 総数 = self.集計.区間を据えて範囲を積む(段範囲列);
-        id列.resize(基準 + 数へ変換する(総数), 0);
+        id列.resize(基準 + calc書込位置のusize(総数), 0);
         for (添字, 判定) in self.個体別判定.iter().enumerate() {
-            let id = idへ変換する(添字);
+            let id = calc添字のid(添字);
             let 書込位置 = self.集計.段の書込位置(usize::from(判定.段番号));
             for (パス添字, 位置) in 書込位置.iter_mut().enumerate() {
                 if (判定.パス別ビット列 >> パス添字) & 1 == 0 {
                     continue;
                 }
-                let 書込先 = 基準 + 数へ変換する(*位置);
+                let 書込先 = 基準 + calc書込位置のusize(*位置);
                 *位置 = 位置.saturating_add(1);
                 match id列.get_mut(書込先) {
                     Some(枠) => *枠 = id,
@@ -82,11 +82,11 @@ impl 段別並べ替え {
     }
 }
 
-fn 数へ変換する(値: u32) -> usize {
+fn calc書込位置のusize(値: u32) -> usize {
     usize::try_from(値).unwrap_or_else(|_| panic!("パス別の書込位置がusizeに収まらない: {値}"))
 }
 
 /// 群可視材料の生成時に個体数がu32へ収まることを確かめてあるため、この変換は必ず成功する。
-fn idへ変換する(添字: usize) -> u32 {
+fn calc添字のid(添字: usize) -> u32 {
     u32::try_from(添字).unwrap_or_else(|_| panic!("群可視材料の個体数がu32に収まるという不変条件に違反した"))
 }

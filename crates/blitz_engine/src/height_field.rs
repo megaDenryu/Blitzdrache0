@@ -39,11 +39,11 @@ pub use blitz_collision::height_field::{カプセルの掃引の問い合わせE
 pub use capsule_contact::{カプセルと地表の接触, 掃引したカプセルが最初に触れる地表};
 pub use capsule_query_result::掃引したカプセルが最初に触れる地表の問い合わせ結果;
 pub use distant_stable_id::世界の遠景地形の安定IDの文字列;
-pub use error::高さ場エラー;
+pub use error::高さ場の生成Error;
 pub use field::高さ場;
 pub use ground_surface::世界の地表の面;
 pub use ground_surface_query_result::地表の面の問い合わせ結果;
-pub use load_error::高さ場読込エラー;
+pub use load_error::高さ場の読み込みError;
 pub use query_result::地表高さの問い合わせ結果;
 pub use reader::高さ場の読み口;
 pub use segment_hit::{線分が最初に当たる地表, 線分と地表の当たり};

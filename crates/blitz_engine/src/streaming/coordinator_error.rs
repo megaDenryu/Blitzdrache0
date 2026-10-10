@@ -2,12 +2,12 @@
 
 use crate::{アセットID, チャンク座標, 実行時シーンの読み込みError};
 
-use super::{error::チャンク格子エラー, ledger_error::チャンク台帳エラー, loader::チャンク読込エラー, memory_budget::ストリーミング予算エラー, memory_estimate::ストリーミング見積エラー};
+use super::{error::チャンク格子の計算Error, ledger_error::チャンク台帳エラー, loader::チャンク読込エラー, memory_budget::ストリーミング予算エラー, memory_estimate::ストリーミング見積エラー};
 
 #[derive(Debug, thiserror::Error)]
-pub enum ストリーミング調停エラー {
+pub enum ストリーミング調停Error {
     #[error("必要チャンク集合を計算できない: {0}")]
-    格子計算失敗(#[from] チャンク格子エラー),
+    格子計算失敗(#[from] チャンク格子の計算Error),
     #[error("チャンクの見積量を作れない: {0}")]
     見積失敗(#[from] ストリーミング見積エラー),
     #[error("ストリーミング予算を適用できない: {0}")]

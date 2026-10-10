@@ -1,7 +1,7 @@
 //! チャンク寸法と大域位置を格子へ変換するときの失敗。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum チャンク格子エラー {
+pub enum チャンク格子の計算Error {
     #[error("チャンクの一辺は0より大きい有限メートルでなければならない")]
     一辺不正,
     #[error("プレイヤーのXZ大域位置が有限値ではない")]

@@ -3,7 +3,7 @@
 //! 諸元が揃っていることと縁が一致することは、地形メッシュを焼く経路と共通の`edge_agreement`が確かめ、
 //! その型付きエラーをそのまま包んで運ぶ。
 
-use blitz_engine::height_field::{高さ場エラー, 高さ場の実行時形式の読み書きError};
+use blitz_engine::height_field::{高さ場の生成Error, 高さ場の実行時形式の読み書きError};
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -23,7 +23,7 @@ pub enum 高さ場のコンパイルError {
     #[error("隣り合うチャンクの縁が一致しない: {0}")]
     縁が一致しない(#[from] crate::edge_agreement::縁の一致の確認Error),
     #[error("貼り合わせた高さ場が条件を満たさない: {0}")]
-    高さ場不正(#[from] 高さ場エラー),
+    高さ場不正(#[from] 高さ場の生成Error),
     #[error("高さ場の実行時形式への格納に失敗した: {0}")]
     実行時形式への格納失敗(#[from] 高さ場の実行時形式の読み書きError),
 }

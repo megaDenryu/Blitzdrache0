@@ -23,7 +23,7 @@ pub(super) struct 光空間区間 {
 }
 
 impl 光空間区間 {
-    pub(super) fn 生成する(最小: [f32; 3], 最大: [f32; 3]) -> Self {
+    pub(super) fn new(最小: [f32; 3], 最大: [f32; 3]) -> Self {
         Self { 最小, 最大 }
     }
 

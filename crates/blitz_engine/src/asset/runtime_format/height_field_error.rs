@@ -5,12 +5,12 @@
 //! 種別ごとの検証はこの型のように種別ごとの語彙へ置き、共通ヘッダーの失敗を選択肢として畳み込む。
 
 use super::アセットの実行時形式の読み書きError;
-use crate::height_field::高さ場エラー;
+use crate::height_field::高さ場の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 高さ場の実行時形式の読み書きError {
     #[error(transparent)]
     共通形式の失敗(#[from] アセットの実行時形式の読み書きError),
     #[error(transparent)]
-    高さ場の内容の失敗(#[from] 高さ場エラー),
+    高さ場の内容の失敗(#[from] 高さ場の生成Error),
 }

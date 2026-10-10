@@ -2,7 +2,7 @@
 
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use super::{chunk_request::チャンク要求, error::チャンク格子エラー};
+use super::{chunk_request::チャンク要求, error::チャンク格子の計算Error};
 use crate::チャンク座標;
 
 #[derive(Debug, Clone, Copy)]
@@ -11,15 +11,15 @@ pub struct チャンク格子 {
 }
 
 impl チャンク格子 {
-    pub fn try_new(一辺: 大域メートル) -> Result<Self, チャンク格子エラー> {
+    pub fn try_new(一辺: 大域メートル) -> Result<Self, チャンク格子の計算Error> {
         let 値 = 一辺.値();
         if !値.is_finite() || 値 <= 0.0 {
-            return Err(チャンク格子エラー::一辺不正);
+            return Err(チャンク格子の計算Error::一辺不正);
         }
         Ok(Self { 一辺メートル: 値 })
     }
 
-    pub fn calc必要集合(self, プレイヤー位置: 大域ワールド位置, 先読み半径: u8) -> Result<Vec<チャンク要求>, チャンク格子エラー> {
+    pub fn calc必要集合(self, プレイヤー位置: 大域ワールド位置, 先読み半径: u8) -> Result<Vec<チャンク要求>, チャンク格子の計算Error> {
         let 中心 = self.calc所属座標(プレイヤー位置)?;
         check範囲(中心, 先読み半径)?;
         let 一辺件数 = usize::from(先読み半径) * 2 + 1;
@@ -32,18 +32,18 @@ impl チャンク格子 {
     }
 
     /// 大域位置が属するチャンク座標。必要集合の中心であり、退避で遠さを測る基準でもある。
-    pub fn calc所属座標(self, 位置: 大域ワールド位置) -> Result<チャンク座標, チャンク格子エラー> {
+    pub fn calc所属座標(self, 位置: 大域ワールド位置) -> Result<チャンク座標, チャンク格子の計算Error> {
         let x = calc軸座標(位置.x().値(), self.一辺メートル)?;
         let z = calc軸座標(位置.z().値(), self.一辺メートル)?;
         Ok(チャンク座標::new(x, z))
     }
 }
 
-fn check範囲(中心: チャンク座標, 半径: u8) -> Result<(), チャンク格子エラー> {
+fn check範囲(中心: チャンク座標, 半径: u8) -> Result<(), チャンク格子の計算Error> {
     let 半径 = i32::from(半径);
     for 値 in [中心.x(), 中心.z()] {
         if 値.checked_sub(半径).is_none() || 値.checked_add(半径).is_none() {
-            return Err(チャンク格子エラー::座標範囲外);
+            return Err(チャンク格子の計算Error::座標範囲外);
         }
     }
     Ok(())
@@ -60,15 +60,15 @@ fn 外周を追加する(出力: &mut Vec<チャンク要求>, 中心: チャン
     }
 }
 
-fn calc軸座標(位置: f64, 一辺: f64) -> Result<i32, チャンク格子エラー> {
+fn calc軸座標(位置: f64, 一辺: f64) -> Result<i32, チャンク格子の計算Error> {
     if !位置.is_finite() {
-        return Err(チャンク格子エラー::位置非有限);
+        return Err(チャンク格子の計算Error::位置非有限);
     }
     let 床値 = (位置 / 一辺).floor();
     if 床値 < f64::from(i32::MIN) || 床値 > f64::from(i32::MAX) {
-        return Err(チャンク格子エラー::座標範囲外);
+        return Err(チャンク格子の計算Error::座標範囲外);
     }
-    calc整数f64のi32(床値).ok_or(チャンク格子エラー::座標範囲外)
+    calc整数f64のi32(床値).ok_or(チャンク格子の計算Error::座標範囲外)
 }
 
 fn calc整数f64のi32(値: f64) -> Option<i32> {

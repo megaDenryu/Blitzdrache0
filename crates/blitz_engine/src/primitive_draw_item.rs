@@ -18,9 +18,9 @@ mod material_binding;
 mod visible_interval;
 
 pub use draw_range::プリミティブ描画範囲;
-pub use error::プリミティブ描画項目エラー;
+pub use error::プリミティブ描画項目の組み立てError;
 pub use fragment::静的描画片;
 pub use item::プリミティブ描画項目;
-pub use list::プリミティブ描画項目一覧;
+pub use list::プリミティブ描画項目List;
 pub use material_binding::材質束縛参照;
 pub use visible_interval::可視個体区間参照;

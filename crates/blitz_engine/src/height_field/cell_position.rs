@@ -6,7 +6,7 @@
 
 use blitz_math::大域ワールド位置;
 
-use super::error::高さ場の広がりの外エラー;
+use super::error::高さ場の問い合わせError;
 use super::grid_index::calc実数添字の床の格子添字;
 use super::specification::高さ場諸元;
 
@@ -19,10 +19,10 @@ pub(super) struct 升目の中の位置 {
     pub(super) 南の比: f64,
 }
 
-pub(super) fn calc升目の中の位置(諸元: 高さ場諸元, 位置: 大域ワールド位置) -> Result<升目の中の位置, 高さ場の広がりの外エラー> {
+pub(super) fn calc升目の中の位置(諸元: 高さ場諸元, 位置: 大域ワールド位置) -> Result<升目の中の位置, 高さ場の問い合わせError> {
     let 東の大域メートル = 位置.x().値();
     let 南の大域メートル = 位置.z().値();
-    let 範囲の外 = 高さ場の広がりの外エラー {
+    let 範囲の外 = 高さ場の問い合わせError {
         東の大域メートル, 南の大域メートル
     };
     let 格子間隔 = f64::from(諸元.格子間隔().値());
