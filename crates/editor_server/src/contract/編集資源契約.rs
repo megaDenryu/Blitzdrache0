@@ -13,8 +13,8 @@ use ts_rs::Config;
 
 pub fn 編集資源契約の本文を組み立てる() -> String {
     let 設定 = Config::new();
-    let mut 型宣言一覧 = world_editing_types::大域とチャンクの編集の型宣言の並び(&設定).to_vec();
-    型宣言一覧.extend(music_types::楽曲の型宣言の並び(&設定));
+    let mut 型宣言一覧 = 世界の編集の型::大域とチャンクの編集の型宣言の並び(&設定).to_vec();
+    型宣言一覧.extend(楽曲の型::楽曲の型宣言の並び(&設定));
     let mut 本文 = super::本文を組み立てる(&型宣言一覧);
     本文.push_str(&format!("export const 建物外形カタログ形式版 = {} as const;\n", crate::建物外形カタログの現在の形式版));
     本文.push_str(&format!("export const 建物の格子の形式版 = {} as const;\n", crate::建物の格子の現在の形式版));
