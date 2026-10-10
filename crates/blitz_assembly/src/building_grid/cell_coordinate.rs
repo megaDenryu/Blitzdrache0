@@ -22,7 +22,7 @@ pub struct 升目の座標 {
 
 impl 升目の座標 {
     /// 3つの軸からのみ作れるため、どの升目も指さない座標を作る経路が存在しない。
-    pub const fn 生成する(横: i32, 奥: i32, 階: u32) -> Self {
+    pub const fn new(横: i32, 奥: i32, 階: u32) -> Self {
         Self { 横, 奥, 階 }
     }
 

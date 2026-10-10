@@ -19,7 +19,7 @@ pub struct 升目の宣言 {
 
 impl 升目の宣言 {
     /// 骨格1件だけが据わり、壁も床も屋根も持たない宣言。
-    pub fn 骨格だけを置く() -> Self {
+    pub fn 骨格だけ() -> Self {
         Self {
             側面ごとのはめ口の値: [はめ口の値::入れない; 4],
             床: 升目の床::張らない,
@@ -27,19 +27,19 @@ impl 升目の宣言 {
         }
     }
 
-    pub fn 側面を定める(mut self, 側面: 升目の側面, 値: はめ口の値) -> Self {
+    pub fn with側面の値(mut self, 側面: 升目の側面, 値: はめ口の値) -> Self {
         if let Some(枠) = self.側面ごとのはめ口の値.get_mut(側面.添字()) {
             *枠 = 値;
         }
         self
     }
 
-    pub fn 床を定める(mut self, 床: 升目の床) -> Self {
+    pub fn with床(mut self, 床: 升目の床) -> Self {
         self.床 = 床;
         self
     }
 
-    pub fn 屋根を定める(mut self, 屋根: 升目の屋根) -> Self {
+    pub fn with屋根(mut self, 屋根: 升目の屋根) -> Self {
         self.屋根 = 屋根;
         self
     }

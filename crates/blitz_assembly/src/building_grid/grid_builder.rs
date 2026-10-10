@@ -11,7 +11,7 @@ use super::cell_coordinate::升目の座標;
 use super::cell_table::升目の表;
 use super::error::ベイ格子エラー;
 use super::grid::ベイ格子;
-use super::grid_validation::宣言の破れを拒む;
+use super::grid_validation::check宣言の破れ;
 use super::spanning_tree::升目をつなぐ木;
 
 pub struct ベイ格子の組み手 {
@@ -20,9 +20,9 @@ pub struct ベイ格子の組み手 {
 }
 
 impl ベイ格子の組み手 {
-    pub fn 空から始める() -> Self {
+    pub fn empty() -> Self {
         Self {
-            升目の表: 升目の表::空から始める(),
+            升目の表: 升目の表::empty(),
             最初に置いた升目: None,
         }
     }
@@ -49,8 +49,8 @@ impl ベイ格子の組み手 {
         if self.升目の表.空か() {
             return Err(ベイ格子エラー::升目が1つも無い);
         }
-        宣言の破れを拒む(&self.升目の表)?;
-        let つなぐ木 = 升目をつなぐ木::根から張る(&self.升目の表, 根)?;
-        Ok(ベイ格子::検査を終えた材料から生成する(self.升目の表, 根, つなぐ木))
+        check宣言の破れ(&self.升目の表)?;
+        let つなぐ木 = 升目をつなぐ木::try_from根(&self.升目の表, 根)?;
+        Ok(ベイ格子::from検査を終えた材料(self.升目の表, 根, つなぐ木))
     }
 }

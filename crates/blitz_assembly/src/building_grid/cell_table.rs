@@ -19,7 +19,7 @@ pub(super) struct 升目の表 {
 }
 
 impl 升目の表 {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn empty() -> Self {
         Self { 座標ごとの宣言: BTreeMap::new() }
     }
 
@@ -33,7 +33,7 @@ impl 升目の表 {
         Ok(())
     }
 
-    pub(super) fn 宣言を引く(&self, 座標: 升目の座標) -> Option<升目の宣言> {
+    pub(super) fn find宣言(&self, 座標: 升目の座標) -> Option<升目の宣言> {
         self.座標ごとの宣言.get(&座標).copied()
     }
 
@@ -55,7 +55,7 @@ impl 升目の表 {
     }
 
     /// 昇順の座標の並び。検査と木を張る走査がこの順を使う。
-    pub(super) fn 座標を昇順に数え上げる(&self) -> impl Iterator<Item = 升目の座標> + '_ {
+    pub(super) fn iter昇順の座標(&self) -> impl Iterator<Item = 升目の座標> + '_ {
         self.座標ごとの宣言.keys().copied()
     }
 
