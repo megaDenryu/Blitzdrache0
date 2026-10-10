@@ -11,6 +11,7 @@ use winit::event_loop::ActiveEventLoop;
 use crate::app::screen_installation::画面の据え付け;
 use crate::app::window_setup::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
 use crate::app::アプリ;
+use crate::error::起動Error;
 
 impl アプリ {
     // 起動時に一度だけ使う設定を消費し、ウィンドウとレンダラーを組み上げて据える。設定が消費済みなら何もしない。
@@ -34,18 +35,15 @@ impl アプリ {
             実表示計測要求: self.検収の起動設定.報告要求().実表示計測要求(),
         };
         let 組み上げ = crate::app::window_setup::try_ウィンドウとレンダラーを作る(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut self.世界実行);
-        match 組み上げ {
-            Ok(一式) => self.組み上げた一式を据える(event_loop, 一式),
-            Err(誤り) => {
-                self.起動時エラー = Some(誤り);
-                event_loop.exit();
-            }
+        // 組み上げと据え付けのどちらで失敗しても、起動時エラーを預かってイベントループを閉じる。
+        if let Err(誤り) = 組み上げ.and_then(|一式| self.try_組み上げた一式を据える(一式)) {
+            self.起動時エラー = Some(誤り);
+            event_loop.exit();
         }
     }
 
     // 組み上がった一式を自分のフィールドへ収め、描画束の台帳へ起動時シーンと遠景を登録する。
-    // 途中で失敗したときは起動時エラーを預かってイベントループを閉じる。
-    fn 組み上げた一式を据える(&mut self, event_loop: &ActiveEventLoop, 一式: 起動時に組み上げた一式) {
+    fn try_組み上げた一式を据える(&mut self, 一式: 起動時に組み上げた一式) -> Result<(), 起動Error> {
         let 起動時に組み上げた一式 {
             mut 表示,
             画面へ重ねるui,
@@ -62,21 +60,13 @@ impl アプリ {
         if let Some(状況) = self.検収の観測.レンダラーの計測を有効にする(表示.レンダラーmut(), self.検収の起動設定.報告要求()) {
             println!("実表示時刻計測: {}", 状況.名称());
         }
-        let 注入 = self.検収の起動設定.読み戻し検収().遠方環境の検収条件.map(|条件| 条件.try_レンダラーへ注入する(表示.レンダラーmut()));
-        if let Some(Err(誤り)) = 注入 {
-            self.起動時エラー = Some(crate::error::起動Error::from(誤り));
-            event_loop.exit();
-            return;
-        }
+        self.検収の起動設定.try_遠方環境の検収条件をレンダラーへ注入する(表示.レンダラーmut())?;
         // 距離区分の分け方はカタログを読んで初めて決まる。最初のフレームより前で確定させる。
         self.天空.距離区分の分け方を確定する(遠景.is_some());
-        if let Err(誤り) = self.描画束の台帳.try_起動時に登録する(表示.レンダラーmut(), 登録一式, 遠景, 地表の層のタイル) {
-            self.起動時エラー = Some(誤り);
-            event_loop.exit();
-            return;
-        }
+        self.描画束の台帳.try_起動時に登録する(表示.レンダラーmut(), 登録一式, 遠景, 地表の層のタイル)?;
         self.据え付け = Some(画面の据え付け::据える(表示, 画面へ重ねるui));
         self.アニメーション = アニメーション;
         self.布の配線.set起動時の布(布プリセット, 布の参照比較);
+        Ok(())
     }
 }
