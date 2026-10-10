@@ -28,11 +28,11 @@ pub(super) const 格子のセルの値の下限: u8 = 0;
 pub(super) const 格子のセルの値の上限: u8 = 4;
 
 /// パターンの小節数から、その格子の1行が持つべきステップ数(小節数×小節あたりのステップ数)を求める。
-pub(super) fn 小節数からステップ数を求める(小節数: u32) -> usize {
+pub(super) fn calc小節数のステップ数(小節数: u32) -> usize {
     usize::try_from(小節数).unwrap_or(usize::MAX).saturating_mul(小節あたりのステップ数)
 }
 
 /// ステップの位置は0から始まるため、格子の長さの1つ手前が上限である。数を別に持たず長さから導く。
 pub(super) fn ステップの位置の上限(小節数: u32) -> i64 {
-    i64::try_from(小節数からステップ数を求める(小節数)).unwrap_or(i64::MAX) - 1
+    i64::try_from(calc小節数のステップ数(小節数)).unwrap_or(i64::MAX) - 1
 }

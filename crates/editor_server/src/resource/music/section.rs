@@ -21,7 +21,7 @@ pub struct 曲の節 {
 }
 
 impl 曲の節 {
-    pub(super) fn 検証する(&self, パターンの名簿: &パターンの名簿<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, パターンの名簿: &パターンの名簿<'_>) -> Result<(), 資源の確認Error> {
         パターンの名簿.check名乗りが実在すること(&self.パターンの名乗り)?;
         check整数が範囲内であること("曲の節.繰り返し回数", i64::from(self.繰り返し回数), i64::from(曲の節の繰り返し回数の下限), i64::from(曲の節の繰り返し回数の上限))
     }

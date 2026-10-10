@@ -25,7 +25,7 @@ pub struct 打ち込みの対象 {
 
 impl 打ち込みの対象 {
     /// 指し先が実在することを確かめ、そのパターンの小節数を返す(呼び出し元がステップの範囲検査に要るため)。
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<u32, 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<u32, 資源の確認Error> {
         let パターン = 解決係.findパターン(&self.パターンの名乗り)?;
         let トラック = 解決係.findトラック(self.トラックの位置)?;
         let 行数 = i64::try_from(トラック.音の並び.行数()).unwrap_or(i64::MAX);

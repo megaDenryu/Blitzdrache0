@@ -21,7 +21,7 @@ pub struct コード進行 {
 impl コード進行 {
     /// 名前の空を拒むのは、名前が空のまま通ると`独自の進行 { 名前: "" }`という無名の参照が成立し、
     /// 画面の一覧でも他の進行と区別が付かなくなるためである。
-    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self) -> Result<(), 資源の確認Error> {
         check文字列が空でないこと("コード進行.名前", &self.名前)?;
         if self.和音一覧.is_empty() {
             return Err(資源の確認Error::最小件数を下回る {
@@ -29,7 +29,7 @@ impl コード進行 {
             });
         }
         for 和音 in &self.和音一覧 {
-            和音.検証する()?;
+            和音.check()?;
         }
         Ok(())
     }

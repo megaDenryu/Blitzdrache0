@@ -15,7 +15,7 @@ const ファイル名として使えない文字一覧: [char; 9] = ['/', '\\', 
 pub struct 楽曲ID(String);
 
 impl 楽曲ID {
-    pub fn 生成する(文字列: impl Into<String>) -> Result<Self, 資源の確認Error> {
+    pub fn try_new(文字列: impl Into<String>) -> Result<Self, 資源の確認Error> {
         let 文字列 = 文字列.into();
         if 文字列.trim().is_empty() {
             return Err(資源の確認Error::識別子が空);
@@ -45,6 +45,6 @@ impl std::fmt::Display for 楽曲ID {
 impl<'de> Deserialize<'de> for 楽曲ID {
     fn deserialize<入力元: Deserializer<'de>>(入力元: 入力元) -> Result<Self, 入力元::Error> {
         let 文字列 = String::deserialize(入力元)?;
-        Self::生成する(文字列).map_err(serde::de::Error::custom)
+        Self::try_new(文字列).map_err(serde::de::Error::custom)
     }
 }

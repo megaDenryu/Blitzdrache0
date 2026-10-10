@@ -34,19 +34,19 @@ pub struct 楽曲の表示名を変える {
 }
 
 impl テンポを変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self) -> Result<(), 資源の確認Error> {
         check整数が範囲内であること("楽曲編集コマンド.新しいテンポ", i64::from(self.新しいテンポ), i64::from(テンポの下限), i64::from(テンポの上限))
     }
 }
 
 impl ミキサー設定を変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        self.新しいミキサー設定.検証する()
+    pub(super) fn check(&self) -> Result<(), 資源の確認Error> {
+        self.新しいミキサー設定.check()
     }
 }
 
 impl 楽曲の表示名を変える {
-    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self) -> Result<(), 資源の確認Error> {
         check文字列が空でないこと("楽曲編集コマンド.新しい表示名", &self.新しい表示名)
     }
 }

@@ -24,14 +24,14 @@ pub struct 独自の進行を削除する {
 }
 
 impl 独自の進行を保存する {
-    pub(super) fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        self.進行.検証する()
+    pub(super) fn check(&self) -> Result<(), 資源の確認Error> {
+        self.進行.check()
     }
 }
 
 impl 独自の進行を削除する {
     /// 実在しない名前の削除を拒むのは、消したつもりの進行が残っていることに送り手が気づけないためである。
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.check独自の進行が実在すること(&self.名前)
     }
 }

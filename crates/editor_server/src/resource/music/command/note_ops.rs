@@ -58,35 +58,35 @@ pub struct パターンの打点を全部消す {
 }
 
 impl 打点を置く {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        let 小節数 = self.対象.検証する(解決係)?;
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+        let 小節数 = self.対象.check(解決係)?;
         checkステップの位置が格子の内側であること("楽曲編集コマンド.ステップ", self.ステップ, 小節数)
     }
 }
 
 impl 打点を消す {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        let 小節数 = self.対象.検証する(解決係)?;
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+        let 小節数 = self.対象.check(解決係)?;
         checkステップの位置が格子の内側であること("楽曲編集コマンド.ステップ", self.ステップ, 小節数)
     }
 }
 
 impl 音を伸ばす {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        let 小節数 = self.対象.検証する(解決係)?;
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+        let 小節数 = self.対象.check(解決係)?;
         check範囲(self.始まりのステップ, self.終わりのステップ, 小節数)
     }
 }
 
 impl 範囲の打点を消す {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        let 小節数 = self.対象.検証する(解決係)?;
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+        let 小節数 = self.対象.check(解決係)?;
         check範囲(self.始まりのステップ, self.終わりのステップ, 小節数)
     }
 }
 
 impl パターンの打点を全部消す {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.findパターン(&self.パターンの名乗り).map(|_| ())
     }
 }

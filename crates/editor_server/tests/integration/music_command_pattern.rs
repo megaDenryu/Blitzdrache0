@@ -8,7 +8,7 @@ use editor_server::{
 };
 
 fn 手本の楽曲で検証を通るか(コマンド: 楽曲編集コマンド) -> bool {
-    コマンド.検証する(&crate::common::楽曲の例()).is_ok()
+    コマンド.check(&crate::common::楽曲の例()).is_ok()
 }
 
 fn 登録済みの進行への参照() -> コード進行参照 {

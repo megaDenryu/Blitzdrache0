@@ -60,14 +60,14 @@ pub struct 曲の節を挿入する {
 }
 
 impl 曲の節を追加する {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.findパターン(&self.パターンの名乗り)?;
         check繰り返し回数("楽曲編集コマンド.繰り返し回数", self.繰り返し回数)
     }
 }
 
 impl 曲の節を挿入する {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.check節の挿入位置が曲構成の範囲内であること(self.節の位置)?;
         解決係.findパターン(&self.パターンの名乗り)?;
         check繰り返し回数("楽曲編集コマンド.繰り返し回数", self.繰り返し回数)
@@ -75,7 +75,7 @@ impl 曲の節を挿入する {
 }
 
 impl 曲の節を変える {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.check節の位置が曲構成の内側であること(self.節の位置)?;
         解決係.findパターン(&self.新しいパターンの名乗り)?;
         check繰り返し回数("楽曲編集コマンド.新しい繰り返し回数", self.新しい繰り返し回数)
@@ -83,14 +83,14 @@ impl 曲の節を変える {
 }
 
 impl 曲の節を削除する {
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.check節の位置が曲構成の内側であること(self.節の位置)
     }
 }
 
 impl 曲の節を並べ替える {
     /// 元と先が同じ位置でも拒まない。並びが変わらないだけであり、成り立たない指し先ではない。
-    pub(super) fn 検証する(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
+    pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
         解決係.check節の位置が曲構成の内側であること(self.元の位置)?;
         解決係.check節の位置が曲構成の内側であること(self.先の位置)
     }

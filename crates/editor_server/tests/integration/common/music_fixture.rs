@@ -7,11 +7,11 @@ use editor_server::{
 };
 
 pub fn 名乗りを作る(文字列: &str) -> 楽曲ID {
-    楽曲ID::生成する(文字列).unwrap()
+    楽曲ID::try_new(文字列).unwrap()
 }
 
 pub fn パターンの名乗りを作る(文字列: &str) -> パターンID {
-    パターンID::生成する(文字列).unwrap()
+    パターンID::try_new(文字列).unwrap()
 }
 
 /// 指定した行数ぶんの、既定の小節数(2、32ステップ)ぶん全てが打点なしの格子。
