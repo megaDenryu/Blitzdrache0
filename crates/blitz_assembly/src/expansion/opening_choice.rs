@@ -15,7 +15,7 @@
 
 use super::super::part::部品ID;
 use super::choice_index::calc添字;
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 use super::frame_ornament::壁の外面の飾りの指定;
 use super::instruction::{据えた部品の番号, 接合の指示};
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
@@ -66,9 +66,9 @@ pub struct はめ口の指定 {
 }
 
 impl はめ口の指定 {
-    pub fn try_new(はめ口: 接合点名, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<Self, 規則エラー> {
+    pub fn try_new(はめ口: 接合点名, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<Self, 規則の生成Error> {
         if 候補一覧.is_empty() {
-            return Err(規則エラー::はめ口の候補が空である { はめ口の名前: はめ口 });
+            return Err(規則の生成Error::はめ口の候補が空である { はめ口の名前: はめ口 });
         }
         Ok(Self { はめ口, 候補一覧 })
     }

@@ -8,7 +8,7 @@
 
 use blitz_math::メートル;
 
-use super::error::接合点エラー;
+use super::error::接合点の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 接合面上の位置 {
@@ -18,9 +18,9 @@ pub struct 接合面上の位置 {
 
 impl 接合面上の位置 {
     /// 非有限を型付きエラーで拒む。はみ出しの判定は接合を組む地点が行うため、ここでは大きさを見ない。
-    pub fn 生成する(横: メートル, 縦: メートル) -> Result<Self, 接合点エラー> {
-        有限かを確かめる("横", 横)?;
-        有限かを確かめる("縦", 縦)?;
+    pub fn try_new(横: メートル, 縦: メートル) -> Result<Self, 接合点の生成Error> {
+        check有限("横", 横)?;
+        check有限("縦", 縦)?;
         Ok(Self { 横, 縦 })
     }
 
@@ -48,9 +48,9 @@ impl 接合面上の位置 {
     }
 }
 
-fn 有限かを確かめる(成分名: &'static str, 値: メートル) -> Result<(), 接合点エラー> {
+fn check有限(成分名: &'static str, 値: メートル) -> Result<(), 接合点の生成Error> {
     if 値.値().is_finite() {
         return Ok(());
     }
-    Err(接合点エラー::接合面上の位置が有限でない { 成分名, 値: 値.値() })
+    Err(接合点の生成Error::接合面上の位置が有限でない { 成分名, 値: 値.値() })
 }

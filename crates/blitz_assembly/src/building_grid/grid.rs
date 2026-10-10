@@ -10,21 +10,21 @@
 use crate::expansion::組み立て手順;
 
 use super::cell_coordinate::升目の座標;
-use super::cell_table::升目の表;
+use super::cell_table::升目Map;
 use super::part_spelling::骨格方式の役割ごとの部品の識別子;
 use super::recipe_conversion::組み立て手順への写し取り;
 use super::spanning_tree::升目をつなぐ木;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ベイ格子 {
-    升目の表: 升目の表,
+    升目の表: 升目Map,
     根の升目: 升目の座標,
     つなぐ木: 升目をつなぐ木,
 }
 
 impl ベイ格子 {
     /// 組み手が宣言の破れと到達の破れを確かめてから呼ぶ口。
-    pub(super) fn from検査を終えた材料(升目の表: 升目の表, 根の升目: 升目の座標, つなぐ木: 升目をつなぐ木) -> Self {
+    pub(super) fn from検査を終えた材料(升目の表: 升目Map, 根の升目: 升目の座標, つなぐ木: 升目をつなぐ木) -> Self {
         Self { 升目の表, 根の升目, つなぐ木 }
     }
 
@@ -42,7 +42,7 @@ impl ベイ格子 {
         組み立て手順への写し取り::calc組み立て手順(self, 部品の識別子)
     }
 
-    pub(super) fn 升目の表(&self) -> &升目の表 {
+    pub(super) fn 升目の表(&self) -> &升目Map {
         &self.升目の表
     }
 

@@ -14,7 +14,7 @@ use super::cell::升目の宣言;
 use super::cell_coordinate::升目の座標;
 use super::grid::ベイ格子;
 use super::grid_builder::ベイ格子の組み手;
-use super::opening_fill::{はめ口の値, 壁の種類};
+use super::opening_fill::{はめ口の値, 壁Kind};
 use super::ornament::壁の外面へ付ける飾り;
 use super::part_role::骨格方式の部品の役割;
 use super::part_spelling::骨格方式の役割ごとの部品の識別子;
@@ -41,7 +41,7 @@ pub(crate) fn 試験の役割ごとの部品の識別子() -> 骨格方式の役
 }
 
 /// 外面に飾りを付けない壁のはめ口の値。
-pub(crate) fn 飾りを付けない壁(種類: 壁の種類) -> はめ口の値 {
+pub(crate) fn 飾りを付けない壁(種類: 壁Kind) -> はめ口の値 {
     はめ口の値::壁を入れる {
         種類,
         外面の飾り: 壁の外面へ付ける飾り::付けない,
@@ -68,7 +68,7 @@ fn 名指した側面だけを空けて平壁を入れた升目(空ける側面:
     升目の側面::全側面()
         .into_iter()
         .filter(|側面| Some(*側面) != 空ける側面)
-        .fold(升目の宣言::骨格だけ(), |宣言, 側面| 宣言.with側面の値(側面, 飾りを付けない壁(壁の種類::平壁)))
+        .fold(升目の宣言::骨格だけ(), |宣言, 側面| 宣言.with側面の値(側面, 飾りを付けない壁(壁Kind::平壁)))
 }
 
 /// 升目の並びを順に置き、最初に置いた升目を根にして閉じた格子。検査に落ちる並びを渡してはならない。

@@ -65,8 +65,8 @@ pub(crate) use instruction_list_builder::指示の並びの組み手;
 
 pub use aggregated_placements::部品ごとの配置の集約;
 pub use branch_choice::{節ごとの枝の候補, 節の枝};
-pub use error::展開エラー;
-pub use error_rule::規則エラー;
+pub use error::組み立て手順の展開Error;
+pub use error_rule::規則の生成Error;
 pub use expander::展開器;
 pub use frame_extension::{継ぎ足しの指定, 骨格へ継ぎ足すもの};
 pub use frame_floor::骨格へ張る床;

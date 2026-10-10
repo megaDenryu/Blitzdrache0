@@ -15,7 +15,7 @@
 
 use blitz_math::メートル;
 
-use super::error::接合点エラー;
+use super::error::接合点の生成Error;
 use super::positive_length::正で有限な長さ;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -25,16 +25,16 @@ pub enum 接合面の形と寸法 {
 }
 
 impl 接合面の形と寸法 {
-    pub fn 矩形を生成する(幅: メートル, 高さ: メートル) -> Result<Self, 接合点エラー> {
+    pub fn try_from矩形の幅と高さ(幅: メートル, 高さ: メートル) -> Result<Self, 接合点の生成Error> {
         Ok(Self::矩形 {
-            幅: 正で有限な長さ::生成する("幅", 幅)?,
-            高さ: 正で有限な長さ::生成する("高さ", 高さ)?,
+            幅: 正で有限な長さ::try_new("幅", 幅)?,
+            高さ: 正で有限な長さ::try_new("高さ", 高さ)?,
         })
     }
 
-    pub fn 円を生成する(直径: メートル) -> Result<Self, 接合点エラー> {
+    pub fn try_from円の直径(直径: メートル) -> Result<Self, 接合点の生成Error> {
         Ok(Self::円 {
-            直径: 正で有限な長さ::生成する("直径", 直径)?
+            直径: 正で有限な長さ::try_new("直径", 直径)?
         })
     }
 }

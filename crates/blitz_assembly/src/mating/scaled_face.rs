@@ -14,7 +14,7 @@ use blitz_math::{メートル, 方向, 部品ローカル};
 
 use crate::joint::{接合点, 接合面の形と寸法};
 
-use super::error::接合エラー;
+use super::error::接合の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) enum 接合面の実寸 {
@@ -23,7 +23,7 @@ pub(super) enum 接合面の実寸 {
 }
 
 impl 接合面の実寸 {
-    pub(super) fn try_from接合点と倍率(接合点: &接合点, 倍率: [f32; 3]) -> Result<Self, 接合エラー> {
+    pub(super) fn try_from接合点と倍率(接合点: &接合点, 倍率: [f32; 3]) -> Result<Self, 接合の生成Error> {
         let 姿勢 = 接合点.姿勢();
         let 横の伸び = calc軸に沿った伸び(姿勢.横軸(), 倍率);
         let 縦の伸び = calc軸に沿った伸び(姿勢.縦軸(), 倍率);
@@ -79,10 +79,10 @@ fn calc長さ(成分: [f32; 3]) -> f32 {
 
 /// 円の面が円のままでいられるか。許容差は伸びの大きいほうの位置で表せる最小の刻みを、
 /// 平方根と除算で丸めが数回積み上がることを見込んで広げたものである。
-fn check面内の伸びがそろうこと(横の伸び: f32, 縦の伸び: f32) -> Result<(), 接合エラー> {
+fn check面内の伸びがそろうこと(横の伸び: f32, 縦の伸び: f32) -> Result<(), 接合の生成Error> {
     let 許容差 = 横の伸び.max(縦の伸び) * f32::EPSILON * 8.0;
     if (横の伸び - 縦の伸び).abs() <= 許容差 {
         return Ok(());
     }
-    Err(接合エラー::円の接合面へ面内で異なる倍率が掛かっている { 横の伸び, 縦の伸び })
+    Err(接合の生成Error::円の接合面へ面内で異なる倍率が掛かっている { 横の伸び, 縦の伸び })
 }

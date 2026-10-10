@@ -9,7 +9,7 @@ use crate::joint::{接合の様式, 接合種別};
 
 use super::catalog::部品カタログ;
 use super::definition::部品定義;
-use super::error::{カタログエラー, 対の不足};
+use super::error::{部品カタログの生成Error, 対の不足};
 use super::part_id::部品ID;
 use super::stored_part::収蔵部品;
 
@@ -23,19 +23,19 @@ impl 部品カタログ組み立て器 {
     }
 
     /// 同じ識別子の部品を2件積むことを積んだ時点で拒む。組み上げまで待つと、どちらの定義が残ったのかが分からなくなる。
-    pub fn 部品を1つ積む(&mut self, 識別子: 部品ID, 定義: 部品定義) -> Result<(), カタログエラー> {
+    pub fn 部品を1つ積む(&mut self, 識別子: 部品ID, 定義: 部品定義) -> Result<(), 部品カタログの生成Error> {
         if self.積んだ部品一覧.iter().any(|部品| 部品.識別子() == &識別子) {
-            return Err(カタログエラー::部品IDが重複している { 部品の識別子: 識別子 });
+            return Err(部品カタログの生成Error::部品IDが重複している { 部品の識別子: 識別子 });
         }
         self.積んだ部品一覧.push(収蔵部品::new(識別子, 定義));
         Ok(())
     }
 
     /// 不足を1件目で止めず全件集める。1件直して再実行するたびに次の1件が出る形だと、直しの往復が件数だけ要る。
-    pub fn 組み上げる(self) -> Result<部品カタログ, カタログエラー> {
+    pub fn 組み上げる(self) -> Result<部品カタログ, 部品カタログの生成Error> {
         let 不足一覧 = self.find噛み合う相手が無い接合点();
         if !不足一覧.is_empty() {
-            return Err(カタログエラー::噛み合う相手がカタログに無い { 不足一覧 });
+            return Err(部品カタログの生成Error::噛み合う相手がカタログに無い { 不足一覧 });
         }
         Ok(部品カタログ::from検査済みの一覧(self.積んだ部品一覧))
     }

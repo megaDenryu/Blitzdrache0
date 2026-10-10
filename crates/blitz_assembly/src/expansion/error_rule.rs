@@ -5,7 +5,7 @@ use thiserror::Error;
 use crate::joint::接合点名;
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 規則エラー {
+pub enum 規則の生成Error {
     #[error("壁面「{接合点の名前}」の候補が空である。何も付けない場合も候補の1つとして並べる")]
     壁面の候補が空である { 接合点の名前: 接合点名 },
 

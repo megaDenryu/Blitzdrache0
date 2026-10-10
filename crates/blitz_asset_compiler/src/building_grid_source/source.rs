@@ -63,7 +63,7 @@ impl 建物の格子ソース {
         ))
     }
 
-    fn calc升目が成り立たないError(&self, 原因: blitz_assembly::ベイ格子エラー) -> 建物の格子のソースエラー {
+    fn calc升目が成り立たないError(&self, 原因: blitz_assembly::ベイ格子の生成Error) -> 建物の格子のソースエラー {
         建物の格子のソースエラー::升目が成り立たない {
             建物定義: self.建物定義ID.文字列().to_string(),
             原因,

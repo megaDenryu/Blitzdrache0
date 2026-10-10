@@ -25,7 +25,7 @@ mod joint_kind_style_tests;
 #[cfg(test)]
 mod joint_tests;
 
-pub use error::接合点エラー;
+pub use error::接合点の生成Error;
 pub use face_pose::接合面の姿勢;
 pub use face_position::接合面上の位置;
 pub use face_size::接合面の形と寸法;

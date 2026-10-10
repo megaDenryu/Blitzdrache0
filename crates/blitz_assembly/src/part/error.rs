@@ -33,7 +33,7 @@ impl fmt::Display for 対の不足 {
 }
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum カタログエラー {
+pub enum 部品カタログの生成Error {
     #[error("部品IDが空である")]
     部品IDが空,
 

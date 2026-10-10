@@ -14,7 +14,7 @@ use blitz_engine::個体配置;
 use blitz_math::{クォータニオン, メートル, 位置};
 
 use super::corner_transform::calc配置で写した角;
-use super::error::カタログエラー;
+use super::error::部品カタログの生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 部品の境界箱 {
@@ -24,10 +24,10 @@ pub struct 部品の境界箱 {
 
 impl 部品の境界箱 {
     /// 最小が最大を超える箱を型付きエラーで拒む。向きの壊れた箱は接触の判定を無意味にする。
-    pub fn try_from最小と最大(最小: [f32; 3], 最大: [f32; 3]) -> Result<Self, カタログエラー> {
+    pub fn try_from最小と最大(最小: [f32; 3], 最大: [f32; 3]) -> Result<Self, 部品カタログの生成Error> {
         for 軸 in 0..3 {
             if !最小[軸].is_finite() || !最大[軸].is_finite() || 最小[軸] > 最大[軸] {
-                return Err(カタログエラー::境界箱の最小が最大を超える { 軸 });
+                return Err(部品カタログの生成Error::境界箱の最小が最大を超える { 軸 });
             }
         }
         Ok(Self { 最小, 最大 })
@@ -52,7 +52,7 @@ impl 部品の境界箱 {
     /// 配置で写した、群のローカル座標系での任意姿勢の直方体。8つの角へ外接する軸平行の箱と違い、こちらは厳密である。
     /// 箱は部品のローカル座標系で軸平行であり、倍率も同じ座標系の軸に沿って掛かるため、回転を掛ける前は必ず軸平行の直方体のままだからである。
     /// 倍率の絶対値を取るのは、負の倍率が箱を裏返すだけで長さを変えないためである。
-    pub fn try_to任意姿勢の直方体(&self, 配置: &個体配置) -> Result<任意姿勢の直方体, カタログエラー> {
+    pub fn try_to任意姿勢の直方体(&self, 配置: &個体配置) -> Result<任意姿勢の直方体, 部品カタログの生成Error> {
         let 写した中心 = calc配置で写した角(配置, self.部品ローカルの中心());
         let 倍率 = 配置.スケール();
         let 半分 = [0, 1, 2].map(|軸| メートル::new((self.最大[軸] - self.最小[軸]) * 0.5 * 倍率[軸].abs()));

@@ -8,7 +8,7 @@ use blitz_math::メートル;
 
 use super::super::part::部品ID;
 use super::choice_index::calc添字;
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 use crate::joint::{接合点名, 法線方向のずらし};
 
 /// 壁面へ付けるものの1つの候補。
@@ -31,9 +31,9 @@ pub struct 壁面の指定 {
 }
 
 impl 壁面の指定 {
-    pub fn try_new(接合点: 接合点名, 候補一覧: Vec<壁面の飾り>) -> Result<Self, 規則エラー> {
+    pub fn try_new(接合点: 接合点名, 候補一覧: Vec<壁面の飾り>) -> Result<Self, 規則の生成Error> {
         if 候補一覧.is_empty() {
-            return Err(規則エラー::壁面の候補が空である { 接合点の名前: 接合点 });
+            return Err(規則の生成Error::壁面の候補が空である { 接合点の名前: 接合点 });
         }
         Ok(Self { 接合点, 候補一覧 })
     }

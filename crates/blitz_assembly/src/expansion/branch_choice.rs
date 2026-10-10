@@ -10,7 +10,7 @@
 use crate::joint::接合点名;
 
 use super::choice_index::calc添字;
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 
 /// 幹の1節から枝を生やすかどうかの1つの候補。
 #[derive(Debug, Clone, PartialEq)]
@@ -26,9 +26,9 @@ pub struct 節ごとの枝の候補 {
 }
 
 impl 節ごとの枝の候補 {
-    pub fn try_new(候補一覧: Vec<節の枝>) -> Result<Self, 規則エラー> {
+    pub fn try_new(候補一覧: Vec<節の枝>) -> Result<Self, 規則の生成Error> {
         if 候補一覧.is_empty() {
-            return Err(規則エラー::節の枝の候補が空である);
+            return Err(規則の生成Error::節の枝の候補が空である);
         }
         Ok(Self { 候補一覧 })
     }

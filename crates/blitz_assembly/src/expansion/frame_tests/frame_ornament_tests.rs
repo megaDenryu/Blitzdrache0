@@ -11,7 +11,7 @@
 
 use crate::joint::接合点名;
 
-use super::super::error_rule::規則エラー;
+use super::super::error_rule::規則の生成Error;
 use super::super::frame_ornament::壁の外面の飾りの指定;
 use super::frame_chain_fixture::{平行移動が近いか, 文字列ごとの配置};
 use super::frame_ornament_fixture::{背面の飾りが二択の規則, 背面へ必ず出窓を差し込む規則};
@@ -51,8 +51,8 @@ fn 壁の入らない面へ飾りは付かない() {
 /// 候補が空の飾りの指定を拒む。選べない選択肢は「選んだ結果が無い」という半端な状態を作る。
 #[test]
 fn 候補が空の飾りの指定を拒む() {
-    let 誤り = 壁の外面の飾りの指定::try_new(接合点名::生成する("外面の飾り取付").unwrap(), Vec::new()).unwrap_err();
-    assert!(matches!(誤り, 規則エラー::壁の外面の飾りの候補が空である { .. }), "得た誤り: {誤り}");
+    let 誤り = 壁の外面の飾りの指定::try_new(接合点名::try_new("外面の飾り取付").unwrap(), Vec::new()).unwrap_err();
+    assert!(matches!(誤り, 規則の生成Error::壁の外面の飾りの候補が空である { .. }), "得た誤り: {誤り}");
 }
 
 /// 4面とも壁を入れない規則。飾りの候補は壁の候補の中にしか置けないため、この規則には飾りが1つも現れない。

@@ -24,6 +24,6 @@ pub use bounding_box::{群ローカルの箱, 部品の境界箱};
 pub use catalog::{接合種別ごとの員数, 部品カタログ};
 pub use catalog_builder::部品カタログ組み立て器;
 pub use definition::部品定義;
-pub use error::{カタログエラー, 対の不足};
+pub use error::{部品カタログの生成Error, 対の不足};
 pub use part_id::部品ID;
 pub use stored_part::収蔵部品;

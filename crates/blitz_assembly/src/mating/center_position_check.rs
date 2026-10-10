@@ -7,13 +7,13 @@
 
 use crate::joint::接合面上の位置;
 
-use super::error::接合エラー;
+use super::error::接合の生成Error;
 
-pub(super) fn check一致の面上の位置が中心であること(面上の位置: 接合面上の位置) -> Result<(), 接合エラー> {
+pub(super) fn check一致の面上の位置が中心であること(面上の位置: 接合面上の位置) -> Result<(), 接合の生成Error> {
     if 面上の位置.中心か() {
         return Ok(());
     }
-    Err(接合エラー::一致の様式で面上の位置が中心でない {
+    Err(接合の生成Error::一致の様式で面上の位置が中心でない {
         横: 面上の位置.横().値(),
         縦: 面上の位置.縦().値(),
     })

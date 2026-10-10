@@ -8,7 +8,7 @@
 
 use crate::part::部品ID;
 
-use super::error::ベイ格子エラー;
+use super::error::ベイ格子の生成Error;
 use super::part_role::骨格方式の部品の役割;
 use super::part_spelling::骨格方式の役割ごとの部品の識別子;
 
@@ -32,13 +32,13 @@ impl 骨格方式の役割ごとの部品の識別子の組み手 {
 
     /// 8つの役割が揃っていれば識別子の表を完成させ、欠けていれば最初に見つけた役割を名指して拒む。
     /// **既定の識別子で黙って埋めない。** どの部品を使うかはBlender側の名前で決まり、この層は知らない。
-    pub fn 部品の識別子を揃えて閉じる(mut self) -> Result<骨格方式の役割ごとの部品の識別子, ベイ格子エラー> {
+    pub fn 部品の識別子を揃えて閉じる(mut self) -> Result<骨格方式の役割ごとの部品の識別子, ベイ格子の生成Error> {
         let 全役割 = 骨格方式の部品の役割::全役割();
         let mut 揃った並び = Vec::with_capacity(全役割.len());
         for 役割 in 全役割 {
             match self.役割ごとの預かり.get_mut(役割.添字()).and_then(Option::take) {
                 Some(識別子) => 揃った並び.push(識別子),
-                None => return Err(ベイ格子エラー::部品の識別子が定まっていない { 役割 }),
+                None => return Err(ベイ格子の生成Error::部品の識別子が定まっていない { 役割 }),
             }
         }
         match <[部品ID; 8]>::try_from(揃った並び) {

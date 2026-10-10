@@ -8,7 +8,7 @@ use crate::joint::{全接合種別, 接合種別};
 
 use super::catalog_builder::部品カタログ組み立て器;
 use super::definition::部品定義;
-use super::error::カタログエラー;
+use super::error::部品カタログの生成Error;
 use super::part_fixture::{基礎と2階のカタログを組む, 接合点を作る, 部品を作る};
 use super::part_id::部品ID;
 
@@ -29,7 +29,7 @@ fn 対の相手が無い接合点を全件集めて拒む() {
         )
         .unwrap();
     match 組み立て器.組み上げる() {
-        Err(カタログエラー::噛み合う相手がカタログに無い { 不足一覧 }) => assert_eq!(不足一覧.len(), 2),
+        Err(部品カタログの生成Error::噛み合う相手がカタログに無い { 不足一覧 }) => assert_eq!(不足一覧.len(), 2),
         その他 => panic!("対の相手の不足を全件集めるはずが: {その他:?}"),
     }
 }
@@ -48,7 +48,7 @@ fn 様式が未定の種別は対の相手の不足に数えない() {
 fn 同じ部品idを2件積むことを積んだ時点で拒む() {
     let mut 組み立て器 = 基礎と2階のカタログを組む();
     let 結果 = 組み立て器.部品を1つ積む(部品ID::try_new("基礎").unwrap(), 部品を作る(vec![]));
-    assert!(matches!(結果, Err(カタログエラー::部品IDが重複している { .. })));
+    assert!(matches!(結果, Err(部品カタログの生成Error::部品IDが重複している { .. })));
 }
 
 #[test]

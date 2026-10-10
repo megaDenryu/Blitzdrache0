@@ -8,7 +8,7 @@ use blitz_math::方向の生成Error;
 use thiserror::Error;
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 接合点エラー {
+pub enum 接合点の生成Error {
     #[error("接合点の名前が空である")]
     名前が空,
 

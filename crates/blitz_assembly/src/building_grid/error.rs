@@ -10,7 +10,7 @@ use super::part_role::骨格方式の部品の役割;
 use super::side_face::升目の側面;
 
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
-pub enum ベイ格子エラー {
+pub enum ベイ格子の生成Error {
     #[error("升目が1つも無い。骨格を1件も持たない建物は組み立てられない")]
     升目が1つも無い,
 

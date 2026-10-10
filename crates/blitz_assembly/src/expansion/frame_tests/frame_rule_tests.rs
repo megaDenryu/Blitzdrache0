@@ -8,7 +8,7 @@
 
 use crate::joint::接合点名;
 
-use super::super::error_rule::規則エラー;
+use super::super::error_rule::規則の生成Error;
 use super::super::opening_choice::{はめ口の指定, はめ口へ入れるもの};
 use super::super::placement_table::部品ごとの配置表;
 use super::super::rule::組み立て規則;
@@ -76,6 +76,6 @@ fn 入れない選択肢だけの候補では骨格だけが据わる() {
 /// 候補が空の指定を拒む。選べない選択肢は「選んだ結果が無い」という半端な状態を作る。
 #[test]
 fn 候補が空のはめ口の指定を拒む() {
-    let 誤り = はめ口の指定::try_new(接合点名::生成する("正面のはめ口").unwrap(), Vec::new()).unwrap_err();
-    assert!(matches!(誤り, 規則エラー::はめ口の候補が空である { .. }), "得た誤り: {誤り}");
+    let 誤り = はめ口の指定::try_new(接合点名::try_new("正面のはめ口").unwrap(), Vec::new()).unwrap_err();
+    assert!(matches!(誤り, 規則の生成Error::はめ口の候補が空である { .. }), "得た誤り: {誤り}");
 }

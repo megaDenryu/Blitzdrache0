@@ -15,7 +15,7 @@ use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし
 
 use super::super::part::部品ID;
 use super::choice_index::calc添字;
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 use super::instruction::{据えた部品の番号, 接合の指示};
 use super::ornament_stack::飾りの上へ積み足す部品;
 
@@ -68,9 +68,9 @@ pub struct 壁の外面の飾りの指定 {
 }
 
 impl 壁の外面の飾りの指定 {
-    pub fn try_new(飾り取付: 接合点名, 候補一覧: Vec<壁の外面の飾り>) -> Result<Self, 規則エラー> {
+    pub fn try_new(飾り取付: 接合点名, 候補一覧: Vec<壁の外面の飾り>) -> Result<Self, 規則の生成Error> {
         if 候補一覧.is_empty() {
-            return Err(規則エラー::壁の外面の飾りの候補が空である { 飾り取付の名前: 飾り取付 });
+            return Err(規則の生成Error::壁の外面の飾りの候補が空である { 飾り取付の名前: 飾り取付 });
         }
         Ok(Self { 飾り取付, 候補一覧 })
     }

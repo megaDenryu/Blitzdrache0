@@ -25,11 +25,11 @@ impl 据えた部品 {
     }
 }
 
-pub(super) struct 据えた部品の列 {
+pub(super) struct 据えた部品List {
     一覧: Vec<据えた部品>,
 }
 
-impl 据えた部品の列 {
+impl 据えた部品List {
     pub(super) fn from根(根の識別子: 部品ID, 根の配置: 個体配置) -> Self {
         Self {
             一覧: vec![据えた部品 {

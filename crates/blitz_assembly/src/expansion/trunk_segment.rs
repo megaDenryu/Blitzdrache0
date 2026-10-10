@@ -4,7 +4,7 @@
 //! 枝をどの節から出すかを指す番号を持たないのは、規則が節ごとに候補を1件引く形になり、
 //! 節を名指しする必要が無くなったためである(幹より高い節を指す誤りが構造的に起きない)。
 
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(transparent)]
@@ -12,9 +12,9 @@ pub struct 幹の節数(usize);
 
 impl 幹の節数 {
     /// 零を拒む。根の1節は必ず据わるため、節数の下限は1である。
-    pub fn try_new(節数: usize) -> Result<Self, 規則エラー> {
+    pub fn try_new(節数: usize) -> Result<Self, 規則の生成Error> {
         if 節数 == 0 {
-            return Err(規則エラー::幹の節数が零である);
+            return Err(規則の生成Error::幹の節数が零である);
         }
         Ok(Self(節数))
     }

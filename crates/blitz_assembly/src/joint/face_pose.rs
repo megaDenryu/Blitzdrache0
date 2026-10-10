@@ -9,7 +9,7 @@
 
 use blitz_math::{方向, 部品ローカル};
 
-use super::error::接合点エラー;
+use super::error::接合点の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 接合面の姿勢 {
@@ -21,8 +21,8 @@ pub struct 接合面の姿勢 {
 impl 接合面の姿勢 {
     /// 直交していない向きと上方向を型付きエラーで拒む。単位方向どうしの外積の長さはなす角の正弦であるから、
     /// 横軸を求める計算がそのまま直交性の検査になる。
-    pub fn 生成する(向き: 方向<部品ローカル>, 上方向: 方向<部品ローカル>) -> Result<Self, 接合点エラー> {
-        let 横軸 = 上方向.try_calc直交する方向(&向き).map_err(|誤り| 接合点エラー::向きと上方向が直交していない { 誤り })?;
+    pub fn try_new(向き: 方向<部品ローカル>, 上方向: 方向<部品ローカル>) -> Result<Self, 接合点の生成Error> {
+        let 横軸 = 上方向.try_calc直交する方向(&向き).map_err(|誤り| 接合点の生成Error::向きと上方向が直交していない { 誤り })?;
         Ok(Self { 法線: 向き, 縦軸: 上方向, 横軸 })
     }
 

@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_assembly::接合点エラー;
+use blitz_assembly::接合点の生成Error;
 use serde_json::json;
 
 use super::declaration_fixture::{基礎の上面の宣言, 読み取りの誤りを得る};
@@ -32,5 +32,5 @@ fn 幅も高さも直径も無い接合面を拒む() {
 fn 零の接合面の直径を拒む() {
     let mut 宣言 = 基礎の上面の宣言();
     宣言["接合面"] = json!({ "直径": 0.0 });
-    assert!(matches!(読み取りの誤りを得る(宣言), 接合点の読み取りError::接合点として成り立たない(接合点エラー::接合面の寸法が正で有限でない { 辺名: "直径", .. })));
+    assert!(matches!(読み取りの誤りを得る(宣言), 接合点の読み取りError::接合点として成り立たない(接合点の生成Error::接合面の寸法が正で有限でない { 辺名: "直径", .. })));
 }

@@ -16,7 +16,7 @@
 
 use blitz_math::メートル;
 
-use super::error::接合点エラー;
+use super::error::接合点の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
@@ -24,22 +24,22 @@ pub struct 法線方向のずらし(メートル);
 
 impl 法線方向のずらし {
     /// 非有限を型付きエラーで拒む。大きさを見ないのは、どこまで離してよいかを型が決めないためである。
-    pub fn 生成する(量: メートル) -> Result<Self, 接合点エラー> {
+    pub fn try_new(量: メートル) -> Result<Self, 接合点の生成Error> {
         if 量.値().is_finite() {
             return Ok(Self(量));
         }
-        Err(接合点エラー::法線方向のずらしが有限でない { 値: 量.値() })
+        Err(接合点の生成Error::法線方向のずらしが有限でない { 値: 量.値() })
     }
 
     /// 寄せない。面をぴったり向かい合わせる既定であり、食い込ませない接合がこれを使う。
-    pub fn 寄せない() -> Self {
+    pub fn zero() -> Self {
         Self(メートル::new(0.0))
     }
 
     /// 食い込ませる量から作る。正の値を渡して負のずらしを得る口であり、
     /// 呼び出し側が負号を書き忘れて逆へ離す誤りを避ける。
-    pub fn 食い込ませる量から生成する(量: メートル) -> Result<Self, 接合点エラー> {
-        Self::生成する(メートル::new(-量.値()))
+    pub fn try_from食い込ませる量(量: メートル) -> Result<Self, 接合点の生成Error> {
+        Self::try_new(メートル::new(-量.値()))
     }
 
     pub fn 値(self) -> メートル {

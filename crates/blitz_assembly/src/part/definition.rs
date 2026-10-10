@@ -4,7 +4,7 @@
 //! 規則が指す先が実行時まで決まらない。接合点が1件以上あることをここで求めないのは、その規則の正本が
 //! 入力契約の検査(`cargo xtask check-glb --part`)にあり、2箇所へ書くと片方だけを直した食い違いが出るためである。
 
-use crate::joint::{接合点, 接合点エラー, 接合点名};
+use crate::joint::{接合点, 接合点の生成Error, 接合点名};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 部品定義 {
@@ -12,11 +12,11 @@ pub struct 部品定義 {
 }
 
 impl 部品定義 {
-    pub fn try_new(接合点一覧: Vec<接合点>) -> Result<Self, 接合点エラー> {
+    pub fn try_new(接合点一覧: Vec<接合点>) -> Result<Self, 接合点の生成Error> {
         for (添字, 接合点) in 接合点一覧.iter().enumerate() {
             let 先に同名がある = 接合点一覧[..添字].iter().any(|先の接合点| 先の接合点.名前() == 接合点.名前());
             if 先に同名がある {
-                return Err(接合点エラー::接合点の名前が重複している {
+                return Err(接合点の生成Error::接合点の名前が重複している {
                     名前: 接合点.名前().文字列().to_string()
                 });
             }

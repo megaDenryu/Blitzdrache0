@@ -9,7 +9,7 @@
 
 use crate::joint::接合点名;
 
-use super::super::error_rule::規則エラー;
+use super::super::error_rule::規則の生成Error;
 use super::super::frame_extension::継ぎ足しの指定;
 use super::frame_chain_fixture::{屋根の文字列, 平行移動が近いか, 恒等の姿勢か, 文字列ごとの配置, 骨格の文字列};
 use super::frame_chain_rule_fixture::{上面が三択の規則, 屋根を載せた一間四方の家の規則, 屋根を載せた二段の家の規則};
@@ -70,6 +70,6 @@ fn 屋根を載せた先へは何も継がない() {
 /// 候補が空の継ぎ足しの指定を拒む。選べない選択肢は「選んだ結果が無い」という半端な状態を作る。
 #[test]
 fn 候補が空の継ぎ足しの指定を拒む() {
-    let 誤り = 継ぎ足しの指定::try_new(接合点名::生成する("骨格の上面").unwrap(), Vec::new()).unwrap_err();
-    assert!(matches!(誤り, 規則エラー::継ぎ足しの候補が空である { .. }), "得た誤り: {誤り}");
+    let 誤り = 継ぎ足しの指定::try_new(接合点名::try_new("骨格の上面").unwrap(), Vec::new()).unwrap_err();
+    assert!(matches!(誤り, 規則の生成Error::継ぎ足しの候補が空である { .. }), "得た誤り: {誤り}");
 }

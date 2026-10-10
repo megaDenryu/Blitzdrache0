@@ -12,7 +12,7 @@ use thiserror::Error;
 use crate::joint::接合種別;
 
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 接合エラー {
+pub enum 接合の生成Error {
     #[error("種別が噛み合わない: 親が{親の種別}、子が{子の種別}(親と噛み合うのは{}である)", .親の種別.噛み合う相手の文字列())]
     種別が噛み合わない { 親の種別: 接合種別, 子の種別: 接合種別 },
 

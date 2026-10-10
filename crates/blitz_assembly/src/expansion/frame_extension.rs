@@ -21,7 +21,7 @@ use crate::joint::接合点名;
 
 use super::super::part::部品ID;
 use super::choice_index::calc添字;
-use super::error_rule::規則エラー;
+use super::error_rule::規則の生成Error;
 use super::frame_floor::骨格へ張る床;
 use super::opening_choice::はめ口の指定;
 
@@ -57,9 +57,9 @@ pub struct 継ぎ足しの指定 {
 }
 
 impl 継ぎ足しの指定 {
-    pub fn try_new(直前の骨格の接合点: 接合点名, 候補一覧: Vec<骨格へ継ぎ足すもの>) -> Result<Self, 規則エラー> {
+    pub fn try_new(直前の骨格の接合点: 接合点名, 候補一覧: Vec<骨格へ継ぎ足すもの>) -> Result<Self, 規則の生成Error> {
         if 候補一覧.is_empty() {
-            return Err(規則エラー::継ぎ足しの候補が空である {
+            return Err(規則の生成Error::継ぎ足しの候補が空である {
                 直前の骨格の接合点の名前: 直前の骨格の接合点
             });
         }

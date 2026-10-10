@@ -10,24 +10,24 @@ use std::collections::BTreeMap;
 
 use super::cell::升目の宣言;
 use super::cell_coordinate::升目の座標;
-use super::error::ベイ格子エラー;
+use super::error::ベイ格子の生成Error;
 use super::side_face::升目の側面;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct 升目の表 {
+pub(super) struct 升目Map {
     座標ごとの宣言: BTreeMap<升目の座標, 升目の宣言>,
 }
 
-impl 升目の表 {
+impl 升目Map {
     pub(super) fn empty() -> Self {
         Self { 座標ごとの宣言: BTreeMap::new() }
     }
 
     /// 同じ座標へ2度置くのを拒む。1つの座標に据わる骨格は1件であり、後から置いたもので黙って上書きすると
     /// 人が消したつもりのない升目が消える。
-    pub(super) fn 升目を1つ置く(&mut self, 座標: 升目の座標, 宣言: 升目の宣言) -> Result<(), ベイ格子エラー> {
+    pub(super) fn 升目を1つ置く(&mut self, 座標: 升目の座標, 宣言: 升目の宣言) -> Result<(), ベイ格子の生成Error> {
         if self.座標ごとの宣言.contains_key(&座標) {
-            return Err(ベイ格子エラー::同じ座標へ升目を二重に置いた { 座標 });
+            return Err(ベイ格子の生成Error::同じ座標へ升目を二重に置いた { 座標 });
         }
         self.座標ごとの宣言.insert(座標, 宣言);
         Ok(())

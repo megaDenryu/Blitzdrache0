@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use super::error::カタログエラー;
+use super::error::部品カタログの生成Error;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 部品ID {
@@ -14,10 +14,10 @@ pub struct 部品ID {
 
 impl 部品ID {
     /// 空の識別子を拒む。前後の空白は落とす。
-    pub fn try_new(文字列: &str) -> Result<Self, カタログエラー> {
+    pub fn try_new(文字列: &str) -> Result<Self, 部品カタログの生成Error> {
         let 整えた文字列 = 文字列.trim();
         if 整えた文字列.is_empty() {
-            return Err(カタログエラー::部品IDが空);
+            return Err(部品カタログの生成Error::部品IDが空);
         }
         Ok(Self { 文字列: 整えた文字列.to_string() })
     }

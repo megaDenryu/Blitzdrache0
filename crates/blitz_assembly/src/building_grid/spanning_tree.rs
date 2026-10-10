@@ -10,8 +10,8 @@
 use std::collections::BTreeSet;
 
 use super::cell_coordinate::升目の座標;
-use super::cell_table::升目の表;
-use super::error::ベイ格子エラー;
+use super::cell_table::升目Map;
+use super::error::ベイ格子の生成Error;
 use super::tree_link::親からの継ぎ方;
 use super::tree_node::木に張った升目;
 
@@ -23,9 +23,9 @@ pub(super) struct 升目をつなぐ木 {
 
 impl 升目をつなぐ木 {
     /// 根から張り、1つでも到達できない升目が残れば型付きエラーで拒む。
-    pub(super) fn try_from根(表: &升目の表, 根: 升目の座標) -> Result<Self, ベイ格子エラー> {
+    pub(super) fn try_from根(表: &升目Map, 根: 升目の座標) -> Result<Self, ベイ格子の生成Error> {
         if !表.升目があるか(根) {
-            return Err(ベイ格子エラー::根に指した升目が格子に無い { 座標: 根 });
+            return Err(ベイ格子の生成Error::根に指した升目が格子に無い { 座標: 根 });
         }
         let mut 木 = Self::from根(根);
         木.張った升目の隣を順に足す(表);
@@ -47,7 +47,7 @@ impl 升目をつなぐ木 {
 
     /// 張った並びを先頭から走査し、まだ張っていない隣を継ぎ方の順に1つずつ足す。
     /// 走査の途中で並びが伸びるため、添字で追い、伸びが止まったところで終わる。
-    fn 張った升目の隣を順に足す(&mut self, 表: &升目の表) {
+    fn 張った升目の隣を順に足す(&mut self, 表: &升目Map) {
         let mut 走査位置 = 0;
         while let Some(親の座標) = self.順に張った升目.get(走査位置).map(木に張った升目::座標) {
             for 継ぎ方 in 親からの継ぎ方::全ての継ぎ方() {
@@ -58,7 +58,7 @@ impl 升目をつなぐ木 {
     }
 
     /// 名指した継ぎ方の先に升目があり、まだ張っていなければ1件足す。それ以外では何もしない。
-    fn 隣を1つ足す(&mut self, 表: &升目の表, 親の座標: 升目の座標, 継ぎ方: 親からの継ぎ方) {
+    fn 隣を1つ足す(&mut self, 表: &升目Map, 親の座標: 升目の座標, 継ぎ方: 親からの継ぎ方) {
         let Some(子の座標) = 継ぎ方.子の座標(親の座標) else {
             return;
         };
@@ -68,10 +68,10 @@ impl 升目をつなぐ木 {
         self.順に張った升目.push(木に張った升目::from座標と親の座標と継ぎ方(子の座標, 親の座標, 継ぎ方));
     }
 
-    fn check到達しなかった升目(&self, 表: &升目の表) -> Result<(), ベイ格子エラー> {
+    fn check到達しなかった升目(&self, 表: &升目Map) -> Result<(), ベイ格子の生成Error> {
         for 座標 in 表.iter昇順の座標() {
             if !self.張った座標.contains(&座標) {
-                return Err(ベイ格子エラー::根から到達できない升目がある { 座標 });
+                return Err(ベイ格子の生成Error::根から到達できない升目がある { 座標 });
             }
         }
         Ok(())

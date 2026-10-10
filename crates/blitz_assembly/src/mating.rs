@@ -35,5 +35,5 @@ mod oriel_placement_tests;
 #[cfg(test)]
 mod rotated_root_tests;
 
-pub use error::接合エラー;
+pub use error::接合の生成Error;
 pub use joint_fit::接合;

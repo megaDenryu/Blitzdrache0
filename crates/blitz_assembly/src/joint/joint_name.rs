@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use super::error::接合点エラー;
+use super::error::接合点の生成Error;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 接合点名 {
@@ -15,10 +15,10 @@ pub struct 接合点名 {
 impl 接合点名 {
     /// 空の名前を拒む。前後の空白は落とす。Blenderの生成スクリプトが文字列を組み立てる過程で
     /// 空白が混ざることがあり、それを別名として扱うと一意性の検査が空振りする。
-    pub fn 生成する(文字列: &str) -> Result<Self, 接合点エラー> {
+    pub fn try_new(文字列: &str) -> Result<Self, 接合点の生成Error> {
         let 整えた文字列 = 文字列.trim();
         if 整えた文字列.is_empty() {
-            return Err(接合点エラー::名前が空);
+            return Err(接合点の生成Error::名前が空);
         }
         Ok(Self { 文字列: 整えた文字列.to_string() })
     }

@@ -8,27 +8,27 @@
 
 use super::cell::升目の宣言;
 use super::cell_coordinate::升目の座標;
-use super::cell_table::升目の表;
-use super::error::ベイ格子エラー;
+use super::cell_table::升目Map;
+use super::error::ベイ格子の生成Error;
 use super::grid::ベイ格子;
 use super::grid_validation::check宣言の破れ;
 use super::spanning_tree::升目をつなぐ木;
 
 pub struct ベイ格子の組み手 {
-    升目の表: 升目の表,
+    升目の表: 升目Map,
     最初に置いた升目: Option<升目の座標>,
 }
 
 impl ベイ格子の組み手 {
     pub fn empty() -> Self {
         Self {
-            升目の表: 升目の表::empty(),
+            升目の表: 升目Map::empty(),
             最初に置いた升目: None,
         }
     }
 
     /// 名指した座標へ升目を1つ置く。同じ座標へ2度置くのは型付きエラーで拒む。
-    pub fn 升目を1つ置く(&mut self, 座標: 升目の座標, 宣言: 升目の宣言) -> Result<(), ベイ格子エラー> {
+    pub fn 升目を1つ置く(&mut self, 座標: 升目の座標, 宣言: 升目の宣言) -> Result<(), ベイ格子の生成Error> {
         self.升目の表.升目を1つ置く(座標, 宣言)?;
         if self.最初に置いた升目.is_none() {
             self.最初に置いた升目 = Some(座標);
@@ -37,17 +37,17 @@ impl ベイ格子の組み手 {
     }
 
     /// 最初に置いた升目を根にして閉じる。1つも置いていなければ型付きエラーで拒む。
-    pub fn 最初に置いた升目を根にして閉じる(self) -> Result<ベイ格子, ベイ格子エラー> {
+    pub fn 最初に置いた升目を根にして閉じる(self) -> Result<ベイ格子, ベイ格子の生成Error> {
         let Some(根) = self.最初に置いた升目 else {
-            return Err(ベイ格子エラー::升目が1つも無い);
+            return Err(ベイ格子の生成Error::升目が1つも無い);
         };
         self.根を定めて閉じる(根)
     }
 
     /// 人が選んだ升目を根にして閉じる。宣言の破れと、根から到達できない升目を型付きエラーで拒む。
-    pub fn 根を定めて閉じる(self, 根: 升目の座標) -> Result<ベイ格子, ベイ格子エラー> {
+    pub fn 根を定めて閉じる(self, 根: 升目の座標) -> Result<ベイ格子, ベイ格子の生成Error> {
         if self.升目の表.空か() {
-            return Err(ベイ格子エラー::升目が1つも無い);
+            return Err(ベイ格子の生成Error::升目が1つも無い);
         }
         check宣言の破れ(&self.升目の表)?;
         let つなぐ木 = 升目をつなぐ木::try_from根(&self.升目の表, 根)?;

@@ -7,7 +7,7 @@
 //! 読む側が区別できるようにするためである。
 //! 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断8」
 
-use blitz_assembly::{はめ口の値, 壁の外面へ付ける飾り, 壁の種類, 煙突の段数};
+use blitz_assembly::{はめ口の値, 壁の外面へ付ける飾り, 壁Kind, 煙突の段数};
 use serde::{Deserialize, Serialize};
 
 use super::error::建物の格子のソースエラー;
@@ -20,11 +20,11 @@ pub enum 壁の種類ソース {
 }
 
 impl 壁の種類ソース {
-    fn 領域の宣言へ解く(self) -> 壁の種類 {
+    fn 領域の宣言へ解く(self) -> 壁Kind {
         match self {
-            Self::平壁 => 壁の種類::平壁,
-            Self::窓壁 => 壁の種類::窓壁,
-            Self::扉枠付きの壁 => 壁の種類::扉枠付きの壁,
+            Self::平壁 => 壁Kind::平壁,
+            Self::窓壁 => 壁Kind::窓壁,
+            Self::扉枠付きの壁 => 壁Kind::扉枠付きの壁,
         }
     }
 }
