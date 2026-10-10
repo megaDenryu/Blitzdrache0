@@ -15,14 +15,14 @@ use blitz_render::クリアカラー;
 impl アプリ {
     /// チャンク目録の読込と読込ワーカーの起動を伴い失敗しうるため、結果を返す。
     pub(crate) fn try_new(起動設定: 起動設定, クリア色: クリアカラー) -> Result<Self, 起動Error> {
-        let 天空 = super::time_of_day::天空配線::起動設定から作る(&起動設定)?;
+        let 天空 = super::time_of_day::天空配線::try_from起動設定(&起動設定)?;
         let レンダラーの生成条件 = 天空.calcレンダラーの生成条件(&起動設定);
-        let 視点 = super::view_wiring::視点の配線::起動設定から作る(&起動設定, 天空.時間再構成方式());
+        let 視点 = super::view_wiring::視点の配線::from起動設定(&起動設定, 天空.時間再構成方式());
         let 表示設定 = crate::overlay_ui::表示設定::from起動設定(&起動設定);
         let ストリーミング = streaming::ストリーミング配線を構築する(&起動設定)?;
-        let 自己操作 = super::self_operation_wiring::自己操作の配線::起動設定から作る(&起動設定);
+        let 自己操作 = super::self_operation_wiring::自己操作の配線::from起動設定(&起動設定);
         let 報告要求 = super::report_requests::報告要求::from起動設定(&起動設定);
-        let 検収の観測 = super::verification_observation::検収の観測::起動設定から作る(&起動設定);
+        let 検収の観測 = super::verification_observation::検収の観測::from起動設定(&起動設定);
         // 読み戻し検収とフレームダンプ先は起動設定から動かす。これより後で起動設定を丸ごと借りる工程は無い。
         let 検収の起動設定 = super::verification_launch_settings::検収の起動設定::new(起動設定.読み戻し検収, 起動設定.フレームダンプ先, 報告要求);
         Ok(Self {

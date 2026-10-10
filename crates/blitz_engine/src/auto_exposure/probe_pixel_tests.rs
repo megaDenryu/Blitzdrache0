@@ -11,7 +11,7 @@
 
 use super::hdr_pixel::明るさの圧縮前のHDR画素;
 use super::histogram_boundary::境界の線形輝度;
-use super::luminance::相対輝度を求める;
+use super::luminance::calc相対輝度;
 use super::{ビンの添字, 画素の区分を判定する, 輝度の区分};
 
 /// 探り色の線形RGB。`xtask/src/auto_exposure/run.rs`の`探り色`と同じ値である。
@@ -39,8 +39,8 @@ fn 探り色は半精度で正確に表せる() {
 
 #[test]
 fn 探り色は境界ちょうどに落ちて上側のビンへ入る() {
-    let 画素 = 明るさの圧縮前のHDR画素::成分から生成する(探り色);
-    assert_eq!(相対輝度を求める(画素).値(), 境界の線形輝度[usize::from(探り色のビンの添字)], "探り色が境界ちょうどに落ちない");
+    let 画素 = 明るさの圧縮前のHDR画素::from成分(探り色);
+    assert_eq!(calc相対輝度(画素).値(), 境界の線形輝度[usize::from(探り色のビンの添字)], "探り色が境界ちょうどに落ちない");
     assert_eq!(画素の区分を判定する(画素), 輝度の区分::ビンへ入る(ビンの添字::try_new(探り色のビンの添字).unwrap()));
 }
 

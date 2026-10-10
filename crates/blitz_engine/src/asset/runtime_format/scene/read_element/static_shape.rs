@@ -19,7 +19,7 @@ const 衝突対象最小長: usize = 4 + 4 + 子形状長;
 pub(in crate::asset::runtime_format::scene) type 静的物理形状の節を読む工程 = fn(&mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError>;
 
 pub(in crate::asset::runtime_format::scene) fn 版6までの静的物理形状を読む(_入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError> {
-    Ok(チャンクの静的物理形状::空を作る())
+    Ok(チャンクの静的物理形状::empty())
 }
 
 pub(in crate::asset::runtime_format::scene) fn 版7の静的物理形状を読む(入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError> {

@@ -9,7 +9,7 @@ pub(super) struct 立体の格子 {
 }
 
 impl 立体の格子 {
-    pub(super) fn 空を作る() -> Self {
+    pub(super) fn empty() -> Self {
         Self {
             位置一覧: Vec::new(),
             法線一覧: Vec::new(),

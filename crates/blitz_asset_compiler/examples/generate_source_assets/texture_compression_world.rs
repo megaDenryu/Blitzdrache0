@@ -33,9 +33,9 @@ pub(crate) fn 対照素材のソースを書き出す(世界: &ブロック圧�
 
 fn 対照の素材を書き出す(世界: &ブロック圧縮の対照世界のソースのパス) -> Result<(), String> {
     let 一辺 = 対照の素材の一辺の画素数;
-    let グラデーション = image::RgbaImage::from_fn(一辺, 一辺, gradient_texture::滑らかなグラデーションの画素を求める);
+    let グラデーション = image::RgbaImage::from_fn(一辺, 一辺, gradient_texture::calc滑らかなグラデーションの画素);
     画像を保存する(世界.グラデーションの画像(), &グラデーション)?;
-    let 雑音 = image::RgbaImage::from_fn(一辺, 一辺, noise_texture::決定的な雑音の画素を求める);
+    let 雑音 = image::RgbaImage::from_fn(一辺, 一辺, noise_texture::calc決定的な雑音の画素);
     画像を保存する(世界.雑音の画像(), &雑音)
 }
 

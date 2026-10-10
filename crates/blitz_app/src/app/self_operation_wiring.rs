@@ -31,7 +31,7 @@ pub(in crate::app) struct 自己操作の配線 {
 }
 
 impl 自己操作の配線 {
-    pub(in crate::app) fn 起動設定から作る(設定: &起動設定) -> Self {
+    pub(in crate::app) fn from起動設定(設定: &起動設定) -> Self {
         Self {
             スモーク実行: スモーク実行::try_from起動設定(設定),
             個体詳細段探査: 個体詳細段探査::new(設定.個体詳細段探査刻み),
@@ -67,7 +67,7 @@ impl 自己操作の配線 {
     }
 
     /// 探査を持つ起動なら、奇数フレームで刻みぶん奥へ、偶数フレームで元へカメラの注視点を動かす。
-    pub(in crate::app) fn 探査をカメラへ適用する(&mut self, カメラ: &mut カメラ, 描画機会の番号: 描画機会の番号) {
+    pub(in crate::app) fn apply探査(&mut self, カメラ: &mut カメラ, 描画機会の番号: 描画機会の番号) {
         if let Some(探査) = &mut self.個体詳細段探査 {
             探査.適用する(カメラ, 描画機会の番号);
         }

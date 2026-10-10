@@ -33,7 +33,7 @@ const 平らな内側の半径メートル: f32 = 40.0;
 const 端の距離メートル: f32 = 50.0;
 pub(super) const 落差メートル: f32 = 5.0;
 
-pub(super) fn 大域高さを求める(添字x: i16, 添字z: i16) -> f32 {
+pub(super) fn calc大域高さ(添字x: i16, 添字z: i16) -> f32 {
     let x = 座標メートル(添字x);
     let z = 座標メートル(添字z);
     庭の起伏(x, z) + 外へ向かう下り(x, z)

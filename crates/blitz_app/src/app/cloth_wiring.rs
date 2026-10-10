@@ -46,7 +46,7 @@ impl 布の配線 {
         }
     }
 
-    pub(in crate::app) fn 起動時に据える(&mut self, プリセット: Option<布プリセット>, 参照比較: Option<布の参照比較>) {
+    pub(in crate::app) fn set起動時の布(&mut self, プリセット: Option<布プリセット>, 参照比較: Option<布の参照比較>) {
         self.プリセット = プリセット;
         self.参照比較 = 参照比較;
     }

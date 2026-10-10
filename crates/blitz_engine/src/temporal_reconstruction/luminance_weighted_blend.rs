@@ -11,14 +11,14 @@
 use super::current_frame_ratio::今のフレームの寄与率;
 use super::error::時間再構成の計算Error;
 use super::linear_color::線形色;
-use super::relative_luminance::相対輝度を求める;
+use super::relative_luminance::calc相対輝度;
 
 /// 注意: 重みを作る2つの割り算・重みの和・成分ごとの積和という演算の順そのものが、slangの写し
 /// (`shaders/temporal_reconstruction_blend.slang`)との一致契約である。積和融合を使うと結果が写しと最下位の桁で
 /// 食い違い、合成した入力の注入による突き合わせの許容を誤差が食い潰す。
 pub fn 輝度で重み付けて混ぜる(履歴: 線形色, 今のフレーム: 線形色, 寄与率: 今のフレームの寄与率) -> Result<線形色, 時間再構成の計算Error> {
-    let 履歴の重み = 寄与率.履歴の寄与率() / (1.0 + 相対輝度を求める(履歴).値());
-    let 今の重み = 寄与率.値() / (1.0 + 相対輝度を求める(今のフレーム).値());
+    let 履歴の重み = 寄与率.履歴の寄与率() / (1.0 + calc相対輝度(履歴).値());
+    let 今の重み = 寄与率.値() / (1.0 + calc相対輝度(今のフレーム).値());
     let 重みの和 = 履歴の重み + 今の重み;
     if !重みの和.is_finite() || 重みの和 <= 0.0 {
         return Err(時間再構成の計算Error::値域外("輝度で重み付けた混合の重みの和", 重みの和));

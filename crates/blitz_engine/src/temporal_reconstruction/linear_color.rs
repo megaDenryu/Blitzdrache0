@@ -27,7 +27,7 @@ impl 線形色 {
     }
 
     /// 3成分から作る。成分の並びは赤・緑・青である。
-    pub fn 成分から生成する(成分: [f32; 3]) -> Result<Self, 時間再構成の計算Error> {
+    pub fn try_from成分(成分: [f32; 3]) -> Result<Self, 時間再構成の計算Error> {
         Self::try_new(成分[0], 成分[1], 成分[2])
     }
 

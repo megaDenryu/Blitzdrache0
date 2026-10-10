@@ -75,7 +75,7 @@ pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Resul
 }
 
 impl 計測の題材 {
-    pub(super) fn 素材にする(&self) -> Result<XPBD計測素材, 起動Error> {
+    pub(super) fn try_to素材(&self) -> Result<XPBD計測素材, 起動Error> {
         Ok(XPBD計測素材::try_new(
             xpbd_gpu_layout::to点の状態バイト列(&self.グラフ),
             xpbd_gpu_layout::to拘束の引数バイト列(&self.グラフ),
