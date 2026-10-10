@@ -28,7 +28,7 @@ impl 木の走査のスタック {
         }
     }
 
-    pub(super) fn 積む(&mut self, 位置: 境界の木のノードの位置) -> Result<(), 三角形網の問い合わせError> {
+    pub(super) fn try_積む(&mut self, 位置: 境界の木のノードの位置) -> Result<(), 三角形網の問い合わせError> {
         let Some(積む先) = self.積んだ位置.get_mut(self.積んだ数) else {
             return Err(三角形網の問い合わせError::走査のスタックが上限を越えている);
         };
