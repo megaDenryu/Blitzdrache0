@@ -9,8 +9,8 @@ mod step;
 #[cfg(test)]
 mod step_tests;
 
-pub use density::粒子法流体の密度を計算する;
-pub use error::粒子法流体の計算条件エラー;
+pub use density::calc粒子法流体の密度;
+pub use error::粒子法流体の計算条件の生成Error;
 pub use particle::流体粒子;
 pub use spec::粒子法流体の計算条件;
 pub use step::粒子法流体を一ステップ進める;

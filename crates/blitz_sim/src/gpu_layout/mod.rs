@@ -13,5 +13,5 @@ pub mod xpbd;
 #[cfg(test)]
 mod xpbd_tests;
 
-pub use particle_bytes::粒子バイト列にする;
-pub use surface_bytes::表面流バイト列にする;
+pub use particle_bytes::to粒子バイト列;
+pub use surface_bytes::to表面流バイト列;

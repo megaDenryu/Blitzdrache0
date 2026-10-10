@@ -8,7 +8,7 @@ use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::contact::velocity_stage::{接触の速度段階の結果, calc接触点の法線の相対速度};
-use crate::rigid_body::{剛体, 剛体エラー};
+use crate::rigid_body::{剛体, 剛体の書き換えError};
 use crate::rigid_xpbd::姿勢自由度の参加者;
 
 impl 接触の解法ソルバー {
@@ -38,7 +38,7 @@ impl 接触の解法ソルバー {
             let Some(剛体) = 動的剛体一覧.iter_mut().find(|b| b.識別子 == id) else {
                 continue;
             };
-            let 台帳剛体 = 剛体一覧.get(id.配列添字()).ok_or(剛体エラー::剛体が登録されていない { 識別子: id })?;
+            let 台帳剛体 = 剛体一覧.get(id.配列添字()).ok_or(剛体の書き換えError::剛体が登録されていない { 識別子: id })?;
             let 参加者 = 姿勢自由度の参加者::動的(*剛体.予測.配置(), 台帳剛体.質量特性());
             let 参加点a = 拘束.速度段階の剛体の参加点(&参加者, 剛体.予測の運動状態);
             let 参加点b = 拘束.速度段階の静的世界の参加点();

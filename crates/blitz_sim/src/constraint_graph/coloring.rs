@@ -20,13 +20,13 @@ pub struct グラフ彩色 {
 }
 
 impl グラフ彩色 {
-    pub fn 生成する(グラフ: &拘束グラフ) -> Self {
+    pub fn new(グラフ: &拘束グラフ) -> Self {
         let 色一覧 = グラフ.拘束へ貪欲に色を割り当てる();
         let 色の数 = 色一覧.iter().map(|色| 色 + 1).max().unwrap_or(0);
         let mut 並べ替えた = Vec::with_capacity(グラフ.拘束の数());
         let mut 色の区間一覧 = Vec::with_capacity(色の数);
         for 色 in 0..色の数 {
-            let 開始 = 拘束添字::配列添字から生成する(並べ替えた.len());
+            let 開始 = 拘束添字::from配列添字(並べ替えた.len());
             for (拘束, 割り当て) in グラフ.拘束一覧().iter().zip(&色一覧) {
                 if *割り当て == 色 {
                     並べ替えた.push(*拘束);

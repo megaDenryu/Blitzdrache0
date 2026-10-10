@@ -28,8 +28,8 @@ impl 接触の二つの参加者 {
 
     pub(super) fn apply二つの補正(&self, 補正a: &姿勢自由度の補正, 補正b: &姿勢自由度の補正) -> Self {
         Self {
-            予測a: self.予測a.map(|予測| 予測.補正を適用する(補正a)),
-            予測b: self.予測b.map(|予測| 予測.補正を適用する(補正b)),
+            予測a: self.予測a.map(|予測| 予測.apply補正(補正a)),
+            予測b: self.予測b.map(|予測| 予測.apply補正(補正b)),
         }
     }
 }

@@ -7,7 +7,7 @@ use crate::xpbd::{コンプライアンスエラー, 静止角エラー, 静止�
 
 /// 拘束グラフの生成と題材の生成で起こりうる失敗。
 #[derive(Debug, Clone, PartialEq, Error)]
-pub enum 拘束グラフエラー {
+pub enum 拘束グラフの生成Error {
     #[error("拘束が指す点添字{添字:?}が点の数{点の数}の範囲外である")]
     点添字が範囲外 { 添字: 点添字, 点の数: usize },
     #[error("拘束が同じ点{点:?}を両側に持つ")]

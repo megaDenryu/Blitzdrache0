@@ -21,7 +21,7 @@ pub(super) struct 点の対 {
 pub(super) fn 近い点の対を選ぶ(生成器: &決定的な値の生成器, 位置一覧: &[位置<ワールド>], 上限: u32) -> Vec<点の対> {
     let mut 対の集合 = BTreeSet::new();
     for (添字, 位置) in 位置一覧.iter().enumerate() {
-        let 本数 = 本数を決める(生成器, 添字, 上限);
+        let 本数 = calc本数(生成器, 添字, 上限);
         for 相手 in 近い順の添字(位置一覧, 添字, 位置).into_iter().take(本数) {
             let (小, 大) = if 添字 < 相手 { (添字, 相手) } else { (相手, 添字) };
             対の集合.insert(点の対 { a: 添字へ(小), b: 添字へ(大) });
@@ -31,7 +31,7 @@ pub(super) fn 近い点の対を選ぶ(生成器: &決定的な値の生成器, 
 }
 
 /// 1から上限までの本数。生成器の値に上限を掛けて切り捨て、1を足す(上限を超えない)。
-fn 本数を決める(生成器: &決定的な値の生成器, 添字: usize, 上限: u32) -> usize {
+fn calc本数(生成器: &決定的な値の生成器, 添字: usize, 上限: u32) -> usize {
     let 値 = 生成器.calc零以上一未満の値(u64::try_from(添字).unwrap_or(0), 用途番号::from番号(本数の用途番号));
     let 上限の実数 = f32::from(u16::try_from(上限).unwrap_or_else(|_| panic!("接続数の上限がu16に収まらない: {上限}")));
     let mut 本数 = 1u16;
@@ -49,5 +49,5 @@ fn 近い順の添字(位置一覧: &[位置<ワールド>], 自分: usize, 位�
 }
 
 fn 添字へ(値: usize) -> 点添字 {
-    点添字::生成する(u32::try_from(値).unwrap_or_else(|_| panic!("点の添字がu32に収まらない: {値}")))
+    点添字::new(u32::try_from(値).unwrap_or_else(|_| panic!("点の添字がu32に収まらない: {値}")))
 }

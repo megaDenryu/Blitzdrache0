@@ -5,7 +5,7 @@
 
 use blitz_math::{キログラム, ローカル, 変位, 逆キログラム};
 
-use super::mass_properties_error::質量特性エラー;
+use super::mass_properties_error::質量特性の生成Error;
 use super::principal_inertia::主慣性と主軸;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -18,12 +18,12 @@ pub struct 質量特性 {
 
 impl 質量特性 {
     /// 質量0・負・非有限と、非有限の重心を型付きエラーで拒む。
-    pub fn 生成する(質量: キログラム, 物体原点から見た重心: 変位<ローカル>, 主慣性と主軸: 主慣性と主軸) -> Result<Self, 質量特性エラー> {
+    pub fn try_new(質量: キログラム, 物体原点から見た重心: 変位<ローカル>, 主慣性と主軸: 主慣性と主軸) -> Result<Self, 質量特性の生成Error> {
         if !(質量.値().is_finite() && 質量.値() > 0.0) {
-            return Err(質量特性エラー::質量が正でない { 質量 });
+            return Err(質量特性の生成Error::質量が正でない { 質量 });
         }
         if !物体原点から見た重心.長さ().値().is_finite() {
-            return Err(質量特性エラー::重心が非有限);
+            return Err(質量特性の生成Error::重心が非有限);
         }
         Ok(Self {
             質量,

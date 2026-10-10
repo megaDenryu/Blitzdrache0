@@ -5,7 +5,7 @@
 
 use blitz_math::{キログラム平方メートル, クォータニオン, ローカル, 主軸, 慣性テンソル, 逆キログラム平方メートル, 逆慣性テンソル};
 
-use super::mass_properties_error::質量特性エラー;
+use super::mass_properties_error::質量特性の生成Error;
 
 /// 主慣性の3値。第一から第三の順は主軸の回転の第一軸から第三軸に対応する。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -16,20 +16,20 @@ pub struct 主慣性 {
 }
 
 impl 主慣性 {
-    pub fn 生成する(第一: キログラム平方メートル, 第二: キログラム平方メートル, 第三: キログラム平方メートル) -> Self {
+    pub fn new(第一: キログラム平方メートル, 第二: キログラム平方メートル, 第三: キログラム平方メートル) -> Self {
         Self { 第一, 第二, 第三 }
     }
 
     // 正値と三角不等式を検査し、逆主慣性を導く。
-    fn 検査して逆主慣性を導く(&self) -> Result<[逆キログラム平方メートル; 3], 質量特性エラー> {
+    fn try_calc逆主慣性(&self) -> Result<[逆キログラム平方メートル; 3], 質量特性の生成Error> {
         for (軸番号, 値) in [(1u8, self.第一), (2, self.第二), (3, self.第三)] {
             if !(値.値().is_finite() && 値.値() > 0.0) {
-                return Err(質量特性エラー::主慣性が正でない { 軸番号, 値 });
+                return Err(質量特性の生成Error::主慣性が正でない { 軸番号, 値 });
             }
         }
         let [a, b, c] = self.成分一覧().map(|値| 値.値());
         if a + b < c || b + c < a || c + a < b {
-            return Err(質量特性エラー::主慣性が三角不等式を破る {
+            return Err(質量特性の生成Error::主慣性が三角不等式を破る {
                 第一: self.第一,
                 第二: self.第二,
                 第三: self.第三,
@@ -55,8 +55,8 @@ pub struct 主慣性と主軸 {
 
 impl 主慣性と主軸 {
     /// 正値と三角不等式の破れを型付きエラーで拒む。
-    pub fn 生成する(主慣性: 主慣性, 主軸: クォータニオン<主軸, ローカル>) -> Result<Self, 質量特性エラー> {
-        let 逆主慣性 = 主慣性.検査して逆主慣性を導く()?;
+    pub fn try_new(主慣性: 主慣性, 主軸: クォータニオン<主軸, ローカル>) -> Result<Self, 質量特性の生成Error> {
+        let 逆主慣性 = 主慣性.try_calc逆主慣性()?;
         Ok(Self {
             主慣性,
             逆主慣性,

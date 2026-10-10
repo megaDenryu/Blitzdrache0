@@ -12,7 +12,7 @@ use blitz_math::{ワールド, 位置, 逆キログラム};
 pub use schedule::{反復の更新の順序, 同時の緩和係数};
 
 use super::adjacency::点ごとの拘束の隣接表;
-use super::error::拘束グラフエラー;
+use super::error::拘束グラフの生成Error;
 use super::graph::拘束グラフ;
 use super::indexed_constraint::添字付き距離拘束;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅, 距離拘束の一刻みの係数};
@@ -32,7 +32,7 @@ pub struct 拘束グラフの参照計算 {
 
 impl 拘束グラフの参照計算 {
     /// 刻み幅を受けて全拘束の一刻みの係数を1度だけ導く(判断8の工程6)。
-    pub fn 生成する(グラフ: &拘束グラフ, 順序: 反復の更新の順序, 刻み幅: 刻み幅) -> Result<Self, 拘束グラフエラー> {
+    pub fn try_new(グラフ: &拘束グラフ, 順序: 反復の更新の順序, 刻み幅: 刻み幅) -> Result<Self, 拘束グラフの生成Error> {
         let mut 係数一覧 = Vec::with_capacity(グラフ.拘束の数());
         for 拘束 in グラフ.拘束一覧() {
             係数一覧.push(拘束.引数.刻み幅で解く係数を導く(刻み幅)?);
@@ -41,7 +41,7 @@ impl 拘束グラフの参照計算 {
         Ok(Self {
             拘束一覧: グラフ.拘束一覧().to_vec(),
             係数一覧,
-            隣接表: 点ごとの拘束の隣接表::生成する(グラフ),
+            隣接表: 点ごとの拘束の隣接表::new(グラフ),
             逆質量一覧: グラフ.点一覧().iter().map(|点| 点.逆質量).collect(),
             前の位置一覧: 位置一覧.clone(),
             乗数一覧: vec![ラグランジュ乗数::零(); グラフ.拘束の数()],

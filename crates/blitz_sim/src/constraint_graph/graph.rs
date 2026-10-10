@@ -1,7 +1,7 @@
 //! 拘束グラフの本体。点の一覧と拘束の一覧を持ち、生成で添字の範囲を検査する。
 //! 点と拘束の数がu32に収まることも生成が保証するため、GPUの添字と隣接表はそのまま32ビットで書ける。
 
-use super::error::拘束グラフエラー;
+use super::error::拘束グラフの生成Error;
 use super::indexed_constraint::添字付き距離拘束;
 use super::point_index::点添字;
 use super::point_state::点自由度の初期状態;
@@ -15,17 +15,17 @@ pub struct 拘束グラフ {
 
 impl 拘束グラフ {
     /// 範囲外の添字を持つ拘束と、u32に収まらない数を型付きエラーで拒む。
-    pub fn 生成する(点一覧: Vec<点自由度の初期状態>, 拘束一覧: Vec<添字付き距離拘束>) -> Result<Self, 拘束グラフエラー> {
+    pub fn try_new(点一覧: Vec<点自由度の初期状態>, 拘束一覧: Vec<添字付き距離拘束>) -> Result<Self, 拘束グラフの生成Error> {
         if u32::try_from(点一覧.len()).is_err() {
-            return Err(拘束グラフエラー::点の数が過大 { 点の数: 点一覧.len() });
+            return Err(拘束グラフの生成Error::点の数が過大 { 点の数: 点一覧.len() });
         }
         if u32::try_from(拘束一覧.len()).is_err() {
-            return Err(拘束グラフエラー::拘束の数が過大 { 拘束の数: 拘束一覧.len() });
+            return Err(拘束グラフの生成Error::拘束の数が過大 { 拘束の数: 拘束一覧.len() });
         }
         for 拘束 in &拘束一覧 {
             for 添字 in [拘束.a, 拘束.b] {
                 if 添字.配列添字() >= 点一覧.len() {
-                    return Err(拘束グラフエラー::点添字が範囲外 { 添字, 点の数: 点一覧.len() });
+                    return Err(拘束グラフの生成Error::点添字が範囲外 { 添字, 点の数: 点一覧.len() });
                 }
             }
         }
@@ -85,6 +85,6 @@ impl 拘束グラフ {
 
     /// 点の添字を配列の添字から作る。点の数がu32に収まることは生成が保証済みである。
     pub fn 点添字(&self, 配列添字: usize) -> 点添字 {
-        点添字::生成する(u32::try_from(配列添字).unwrap_or_else(|_| panic!("点の添字がu32に収まらない: {配列添字}")))
+        点添字::new(u32::try_from(配列添字).unwrap_or_else(|_| panic!("点の添字がu32に収まらない: {配列添字}")))
     }
 }

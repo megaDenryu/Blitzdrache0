@@ -6,5 +6,5 @@ mod encode;
 mod encode_tests;
 mod kind;
 
-pub use encode::バイト列にする;
+pub use encode::toバイト列;
 pub use kind::介入;

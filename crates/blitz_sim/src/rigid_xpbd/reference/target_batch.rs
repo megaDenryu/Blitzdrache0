@@ -4,7 +4,7 @@ use blitz_math::{ワールド, 位置};
 
 use super::super::body_target_constraint::{剛体の目標拘束の一刻みの係数, 剛体の目標拘束の引数};
 use super::super::body_target_result::剛体の目標拘束の一回の射影の結果;
-use super::super::error::剛体の参照計算エラー;
+use super::super::error::剛体の参照計算Error;
 use super::substep_body::細分の中の剛体;
 use crate::rigid_body::剛体の識別子;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
@@ -24,10 +24,10 @@ pub(super) struct 剛体の目標拘束のバッチ {
 }
 
 impl 剛体の目標拘束のバッチ {
-    pub(super) fn 生成する(拘束一覧: Vec<添字付き剛体の目標拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算エラー> {
+    pub(super) fn try_new(拘束一覧: Vec<添字付き剛体の目標拘束>, 刻み幅: 刻み幅) -> Result<Self, 剛体の参照計算Error> {
         let mut 係数一覧 = Vec::with_capacity(拘束一覧.len());
         for 拘束 in &拘束一覧 {
-            係数一覧.push(拘束.引数.刻み幅で解く係数を導く(刻み幅)?);
+            係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(刻み幅)?);
         }
         Ok(Self {
             乗数一覧: vec![ラグランジュ乗数::零(); 拘束一覧.len()],
@@ -36,7 +36,7 @@ impl 剛体の目標拘束のバッチ {
         })
     }
 
-    pub(super) fn 乗数を零にする(&mut self) {
+    pub(super) fn set乗数を零(&mut self) {
         self.乗数一覧.iter_mut().for_each(|乗数| *乗数 = ラグランジュ乗数::零());
     }
 

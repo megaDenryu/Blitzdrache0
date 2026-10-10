@@ -19,7 +19,7 @@ impl 曲げ拘束添字 {
         usize::try_from(self.0).unwrap_or_else(|_| panic!("曲げ拘束添字がusizeに収まらない: {}", self.0))
     }
 
-    fn 配列添字から生成する(添字: usize) -> Self {
+    fn from配列添字(添字: usize) -> Self {
         Self(u32::try_from(添字).unwrap_or_else(|_| panic!("曲げ拘束の数がu32に収まらない: {添字}")))
     }
 }
@@ -39,13 +39,13 @@ pub struct 曲げ拘束の彩色 {
 }
 
 impl 曲げ拘束の彩色 {
-    pub fn 生成する(バッチ: &曲げ拘束のバッチ) -> Self {
+    pub fn new(バッチ: &曲げ拘束のバッチ) -> Self {
         let 色一覧 = バッチ.拘束へ貪欲に色を割り当てる();
         let 色の数 = 色一覧.iter().map(|色| 色 + 1).max().unwrap_or(0);
         let mut 並べ替えた = Vec::with_capacity(バッチ.拘束の数());
         let mut 色の区間一覧 = Vec::with_capacity(色の数);
         for 色 in 0..色の数 {
-            let 開始 = 曲げ拘束添字::配列添字から生成する(並べ替えた.len());
+            let 開始 = 曲げ拘束添字::from配列添字(並べ替えた.len());
             for (拘束, 割り当て) in バッチ.拘束一覧().iter().zip(&色一覧) {
                 if *割り当て == 色 {
                     並べ替えた.push(*拘束);

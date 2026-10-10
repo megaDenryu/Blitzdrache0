@@ -9,7 +9,7 @@ use super::body_id::剛体の識別子;
 use super::body_transition::剛体の状態の変更;
 use super::motion_state::運動状態;
 use super::placement::配置;
-use super::transition_error::運動種別の状態遷移エラー;
+use super::transition_error::運動種別の状態遷移Error;
 
 /// 1件の運動種別の変更予約。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -55,18 +55,18 @@ impl 運動種別の状態遷移の予約 {
     }
 
     /// 工程1: 積まれた状態遷移の予約を順に反映し、状態遷移した剛体の識別子一覧(昇順・重複なし)を返す。
-    pub fn 反映する(&mut self, 剛体一覧: &mut [剛体], 基本刻み: 秒) -> Result<Vec<剛体の識別子>, 運動種別の状態遷移エラー> {
+    pub fn 反映する(&mut self, 剛体一覧: &mut [剛体], 基本刻み: 秒) -> Result<Vec<剛体の識別子>, 運動種別の状態遷移Error> {
         let 予約一覧 = std::mem::take(&mut self.待ち行列);
         let mut 状態遷移した剛体一覧 = Vec::with_capacity(予約一覧.len());
         for 予約 in 予約一覧 {
             let id = 予約.識別子();
-            let 剛体 = 剛体一覧.get_mut(id.配列添字()).ok_or(運動種別の状態遷移エラー::剛体が登録されていない { 識別子: id })?;
+            let 剛体 = 剛体一覧.get_mut(id.配列添字()).ok_or(運動種別の状態遷移Error::剛体が登録されていない { 識別子: id })?;
             match 予約 {
                 運動種別の状態遷移の予約項目::動的にする { 初速, .. } => {
                     剛体.状態を変更する(剛体の状態の変更::動的に状態遷移する { 初速 });
                 }
                 運動種別の状態遷移の予約項目::運動学的にする { 次の配置, .. } => {
-                    let 導出速度 = 剛体.配置().次の配置へ移る運動学的な速度を導く(&次の配置, 基本刻み)?;
+                    let 導出速度 = 剛体.配置().try_calc次の配置へ移る運動学的な速度(&次の配置, 基本刻み)?;
                     剛体.状態を変更する(剛体の状態の変更::運動学的に状態遷移する { 次の配置, 導出速度 });
                 }
                 運動種別の状態遷移の予約項目::静的にする { .. } => {

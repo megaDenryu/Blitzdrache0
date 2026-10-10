@@ -20,7 +20,7 @@ pub use point_distance_batch::添字付き点と剛体の距離拘束;
 pub use target_batch::添字付き剛体の目標拘束;
 pub use twist_batch::添字付きねじり拘束;
 
-use super::error::剛体の参照計算エラー;
+use super::error::剛体の参照計算Error;
 use super::predictor::細分の予測器;
 use super::rotational_lagrange_multiplier::回転のラグランジュ乗数;
 use crate::constraint_graph::点自由度の初期状態;
@@ -40,15 +40,15 @@ pub struct 剛体の参照計算 {
 
 impl 剛体の参照計算 {
     /// 予測器の刻み幅(細分1本の長さ)で全拘束の一刻みの係数を1度だけ導く。
-    pub fn 生成する(台帳: 剛体の台帳, 点一覧: &[点自由度の初期状態], 拘束: 剛体の拘束の一覧, 予測器: 細分の予測器, 反復回数: u32) -> Result<Self, 剛体の参照計算エラー> {
+    pub fn try_new(台帳: 剛体の台帳, 点一覧: &[点自由度の初期状態], 拘束: 剛体の拘束の一覧, 予測器: 細分の予測器, 反復回数: u32) -> Result<Self, 剛体の参照計算Error> {
         let 刻み幅 = 予測器.刻み幅();
         Ok(Self {
             台帳,
-            点一覧: 点一覧.iter().map(point_state::点の細分の状態::初期状態から生成する).collect(),
-            剛体の目標拘束: target_batch::剛体の目標拘束のバッチ::生成する(拘束.剛体の目標拘束, 刻み幅)?,
-            接続拘束: connection_batch::接続拘束のバッチ::生成する(拘束.接続拘束, 刻み幅)?,
-            ねじり拘束: twist_batch::ねじり拘束のバッチ::生成する(拘束.ねじり拘束, 刻み幅)?,
-            点と剛体の距離拘束: point_distance_batch::点と剛体の距離拘束のバッチ::生成する(拘束.点と剛体の距離拘束, 点一覧.len(), 刻み幅)?,
+            点一覧: 点一覧.iter().map(point_state::点の細分の状態::from初期状態).collect(),
+            剛体の目標拘束: target_batch::剛体の目標拘束のバッチ::try_new(拘束.剛体の目標拘束, 刻み幅)?,
+            接続拘束: connection_batch::接続拘束のバッチ::try_new(拘束.接続拘束, 刻み幅)?,
+            ねじり拘束: twist_batch::ねじり拘束のバッチ::try_new(拘束.ねじり拘束, 刻み幅)?,
+            点と剛体の距離拘束: point_distance_batch::点と剛体の距離拘束のバッチ::try_new(拘束.点と剛体の距離拘束, 点一覧.len(), 刻み幅)?,
             予測器,
             反復回数,
         })
@@ -60,7 +60,7 @@ impl 剛体の参照計算 {
 
     // ゲーム側の作用の投入に当たる口。検査が力と衝撃を剛体へ与えるために台帳を借りる。呼び手は検査だけであり、公開面には出さない。
     #[cfg(test)]
-    pub(crate) fn 台帳を書き換える(&mut self) -> &mut 剛体の台帳 {
+    pub(crate) fn 台帳mut(&mut self) -> &mut 剛体の台帳 {
         &mut self.台帳
     }
 

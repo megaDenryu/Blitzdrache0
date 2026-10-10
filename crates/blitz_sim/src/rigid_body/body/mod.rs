@@ -5,7 +5,7 @@
 mod state_change;
 
 use super::action_accumulator::一刻みの作用の蓄積器;
-use super::body_error::剛体エラー;
+use super::body_error::剛体の書き換えError;
 use super::body_id::剛体の識別子;
 use super::body_kind::運動種別;
 use super::execution_state::実行状態;
@@ -24,7 +24,7 @@ pub struct 剛体 {
 
 impl 剛体 {
     // 生成された剛体は起きた状態で始める(判断7・判断18)。まだ休止したことが無いため起きた理由は持たない。
-    pub(in crate::rigid_body) fn 生成する(識別子: 剛体の識別子, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動種別) -> Self {
+    pub(in crate::rigid_body) fn new(識別子: 剛体の識別子, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動種別) -> Self {
         Self {
             識別子,
             配置,
@@ -55,17 +55,17 @@ impl 剛体 {
     }
 
     /// 動的または運動学的の速度。静的な剛体からは型付きエラーで読めない。
-    pub fn 速度(&self) -> Result<運動状態, 剛体エラー> {
-        self.運動種別.速度().ok_or(剛体エラー::静的な剛体は速度を持たない { 識別子: self.識別子 })
+    pub fn 速度(&self) -> Result<運動状態, 剛体の書き換えError> {
+        self.運動種別.速度().ok_or(剛体の書き換えError::静的な剛体は速度を持たない { 識別子: self.識別子 })
     }
 
     // 作用の受け付けが蓄積器を借りるための口。触れるのは動的剛体の蓄積器だけである。
-    pub(in crate::rigid_body) fn 蓄積器を借りる(&mut self) -> Result<&mut 一刻みの作用の蓄積器, 剛体エラー> {
+    pub(in crate::rigid_body) fn 蓄積器を借りる(&mut self) -> Result<&mut 一刻みの作用の蓄積器, 剛体の書き換えError> {
         let 識別子 = self.識別子;
         match &mut self.運動種別 {
             運動種別::動的 { 作用の蓄積器, .. } => Ok(作用の蓄積器),
-            運動種別::運動学的 { .. } => Err(剛体エラー::運動学的な剛体へ作用を加えようとした { 識別子 }),
-            運動種別::静的 => Err(剛体エラー::静的な剛体へ作用を加えようとした { 識別子 }),
+            運動種別::運動学的 { .. } => Err(剛体の書き換えError::運動学的な剛体へ作用を加えようとした { 識別子 }),
+            運動種別::静的 => Err(剛体の書き換えError::静的な剛体へ作用を加えようとした { 識別子 }),
         }
     }
 }

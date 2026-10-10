@@ -4,7 +4,7 @@ use crate::surface_flow::表面流状態;
 
 const セル1件のバイト数: usize = 32;
 
-pub fn 表面流バイト列にする(状態: &表面流状態) -> Vec<u8> {
+pub fn to表面流バイト列(状態: &表面流状態) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(状態.セル一覧().len() * セル1件のバイト数);
     for セル in 状態.セル一覧() {
         let 速度 = セル.接線速度();

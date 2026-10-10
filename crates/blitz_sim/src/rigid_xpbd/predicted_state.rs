@@ -10,7 +10,7 @@ pub struct 予測の状態 {
 }
 
 impl 予測の状態 {
-    pub(super) fn 生成する(配置: 配置) -> Self {
+    pub(super) fn new(配置: 配置) -> Self {
         Self { 配置 }
     }
 
@@ -19,7 +19,7 @@ impl 予測の状態 {
     }
 
     /// 補正を足した予測の状態。並進は重心へ、回転は姿勢へ(正規化は姿勢の型が行う)。
-    pub fn 補正を適用する(&self, 補正: &姿勢自由度の補正) -> Self {
+    pub fn apply補正(&self, 補正: &姿勢自由度の補正) -> Self {
         Self {
             配置: 補正.配置へ適用する(&self.配置)
         }

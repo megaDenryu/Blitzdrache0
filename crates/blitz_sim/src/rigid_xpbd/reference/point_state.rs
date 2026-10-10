@@ -14,7 +14,7 @@ pub(super) struct 点の細分の状態 {
 }
 
 impl 点の細分の状態 {
-    pub(super) fn 初期状態から生成する(初期状態: &点自由度の初期状態) -> Self {
+    pub(super) fn from初期状態(初期状態: &点自由度の初期状態) -> Self {
         Self {
             位置: 初期状態.位置,
             前の位置: 初期状態.位置,

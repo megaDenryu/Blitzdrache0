@@ -46,7 +46,7 @@ pub use bending_batch::{曲げ拘束のバッチ, 添字付き曲げ拘束};
 pub use bending_coloring::{曲げの色の区間, 曲げ拘束の彩色, 曲げ拘束添字};
 pub use coloring::{グラフ彩色, 色の区間};
 pub use constraint_index::拘束添字;
-pub use error::拘束グラフエラー;
+pub use error::拘束グラフの生成Error;
 pub use graph::拘束グラフ;
 pub use grid::{規則格子の拘束グラフを作る, 規則格子の生成条件};
 pub use indexed_constraint::添字付き距離拘束;

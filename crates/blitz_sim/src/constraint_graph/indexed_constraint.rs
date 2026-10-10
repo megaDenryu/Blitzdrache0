@@ -1,6 +1,6 @@
 //! 参加する2点の添字を持つ距離拘束。`距離拘束の引数`が持たない参加点の添字を足したものであり、拘束グラフの拘束一覧の1件である。
 
-use super::error::拘束グラフエラー;
+use super::error::拘束グラフの生成Error;
 use super::point_index::点添字;
 use crate::xpbd::距離拘束の引数;
 
@@ -14,9 +14,9 @@ pub struct 添字付き距離拘束 {
 
 impl 添字付き距離拘束 {
     /// 同じ点を結ぶ拘束は型付きエラーで拒む。距離が常に0で向きが定まらず、反復の中で無言に無視され続けるためである。
-    pub fn 生成する(a: 点添字, b: 点添字, 引数: 距離拘束の引数) -> Result<Self, 拘束グラフエラー> {
+    pub fn try_new(a: 点添字, b: 点添字, 引数: 距離拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
         if a == b {
-            return Err(拘束グラフエラー::同じ点を結ぶ拘束 { 点: a });
+            return Err(拘束グラフの生成Error::同じ点を結ぶ拘束 { 点: a });
         }
         Ok(Self { a, b, 引数 })
     }

@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 
 use blitz_math::{メートル, 逆キログラム};
 
-use super::error::拘束グラフエラー;
+use super::error::拘束グラフの生成Error;
 use super::irregular::{不規則な拘束グラフを作る, 不規則グラフの生成条件};
 use crate::xpbd::コンプライアンス;
 
@@ -47,5 +47,5 @@ fn 同じ対は2度張られず静止長は初期の距離に等しい() {
 
 #[test]
 fn 接続数の上限以下の点の数は拒む() {
-    assert!(matches!(不規則な拘束グラフを作る(&検査の不規則の仕様(12)), Err(拘束グラフエラー::不規則グラフの点が少なすぎる { 点の数: 12, .. })));
+    assert!(matches!(不規則な拘束グラフを作る(&検査の不規則の仕様(12)), Err(拘束グラフの生成Error::不規則グラフの点が少なすぎる { 点の数: 12, .. })));
 }

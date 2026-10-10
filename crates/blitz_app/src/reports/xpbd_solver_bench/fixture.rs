@@ -52,7 +52,7 @@ pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Resul
     let 前計算の開始 = Instant::now();
     let (グラフ, 色の区間一覧) = match 指定.方式 {
         XPBD並列方式::グラフ彩色 => {
-            let 彩色 = グラフ彩色::生成する(&元のグラフ);
+            let 彩色 = グラフ彩色::new(&元のグラフ);
             let 区間一覧 = 彩色
                 .色の区間一覧()
                 .iter()
@@ -64,7 +64,7 @@ pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Resul
         }
         XPBD並列方式::原子加算 | XPBD並列方式::二段階 => (元のグラフ, Vec::new()),
     };
-    let 隣接表 = 点ごとの拘束の隣接表::生成する(&グラフ);
+    let 隣接表 = 点ごとの拘束の隣接表::new(&グラフ);
     Ok(計測の題材 {
         グラフ,
         色の区間一覧,
@@ -77,10 +77,10 @@ pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Resul
 impl 計測の題材 {
     pub(super) fn 素材にする(&self) -> Result<XPBD計測素材, 起動Error> {
         Ok(XPBD計測素材::生成する(
-            xpbd_gpu_layout::点の状態バイト列にする(&self.グラフ),
-            xpbd_gpu_layout::拘束の引数バイト列にする(&self.グラフ),
-            xpbd_gpu_layout::隣接の区間バイト列にする(&self.隣接表),
-            xpbd_gpu_layout::隣接の項目バイト列にする(&self.隣接表),
+            xpbd_gpu_layout::to点の状態バイト列(&self.グラフ),
+            xpbd_gpu_layout::to拘束の引数バイト列(&self.グラフ),
+            xpbd_gpu_layout::to隣接の区間バイト列(&self.隣接表),
+            xpbd_gpu_layout::to隣接の項目バイト列(&self.隣接表),
             self.色の区間一覧.clone(),
             to_u32の数(self.グラフ.点の数()),
             to_u32の数(self.グラフ.拘束の数()),

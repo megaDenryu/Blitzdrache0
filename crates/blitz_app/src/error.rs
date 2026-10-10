@@ -85,7 +85,7 @@ pub(crate) enum 起動Error {
     #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
-    XPBD計測の拘束グラフ不正(#[from] blitz_sim::constraint_graph::拘束グラフエラー),
+    XPBD計測の拘束グラフ不正(#[from] blitz_sim::constraint_graph::拘束グラフの生成Error),
     #[error("XPBDの計測素材の生成に失敗した: {0}")]
     XPBD計測素材不正(#[from] blitz_render::xpbd_solver_bench_probe::XPBD計測素材エラー),
     #[error("XPBDの計測の刻み幅を作れない: {0}")]

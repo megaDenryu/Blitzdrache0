@@ -16,15 +16,15 @@ pub struct 姿勢(クォータニオン<ローカル, ワールド>);
 
 impl 姿勢 {
     /// x・y・z・wの成分から生成する。非有限と、長さが1から`1e-4`以上ずれた値を型付きエラーで拒む(無言の正規化はしない)。
-    pub fn 生成する(x: f32, y: f32, z: f32, w: f32) -> Result<Self, 姿勢エラー> {
+    pub fn try_new(x: f32, y: f32, z: f32, w: f32) -> Result<Self, 姿勢の生成Error> {
         if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
-            return Err(姿勢エラー::非有限成分 { x, y, z, w });
+            return Err(姿勢の生成Error::非有限成分 { x, y, z, w });
         }
         let 長さ = (x * x + y * y + z * z + w * w).sqrt();
         if (長さ - 1.0).abs() > 単位長の許容差 {
-            return Err(姿勢エラー::単位長でない { 長さ });
+            return Err(姿勢の生成Error::単位長でない { 長さ });
         }
-        クォータニオン::try_new(x, y, z, w).map(Self).map_err(|_| 姿勢エラー::単位長でない { 長さ })
+        クォータニオン::try_new(x, y, z, w).map(Self).map_err(|_| 姿勢の生成Error::単位長でない { 長さ })
     }
 
     /// 重心局所座標がワールド座標と一致する姿勢。
@@ -33,7 +33,7 @@ impl 姿勢 {
     }
 
     /// 検証済みの回転から生成する。回転の型は生成が正規化を保証しているため、この生成は失敗しない。
-    pub fn 回転から生成する(回転: クォータニオン<ローカル, ワールド>) -> Self {
+    pub fn from回転(回転: クォータニオン<ローカル, ワールド>) -> Self {
         Self(回転)
     }
 
@@ -75,7 +75,7 @@ impl 姿勢 {
 
 /// 姿勢の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 姿勢エラー {
+pub enum 姿勢の生成Error {
     #[error("姿勢の成分が有限値でない(指定値: ({x}, {y}, {z}, {w}))")]
     非有限成分 { x: f32, y: f32, z: f32, w: f32 },
     #[error("姿勢の四元数の長さ{長さ}が1から{単位長の許容差}以上ずれている")]

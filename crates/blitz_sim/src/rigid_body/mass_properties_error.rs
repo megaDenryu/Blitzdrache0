@@ -4,7 +4,7 @@ use blitz_math::{キログラム, キログラム平方メートル, 質量の�
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 質量特性エラー {
+pub enum 質量特性の生成Error {
     #[error("質量は正の有限値でなければならない(指定値: {質量:?})")]
     質量が正でない { 質量: キログラム },
     #[error("質量を作れない: {0}")]

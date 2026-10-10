@@ -41,7 +41,7 @@ pub struct 点ごとの拘束の隣接表 {
 
 impl 点ごとの拘束の隣接表 {
     /// 拘束一覧を1度走査して、各点の区間へ拘束添字の昇順に項目を並べる。
-    pub fn 生成する(グラフ: &拘束グラフ) -> Self {
+    pub fn new(グラフ: &拘束グラフ) -> Self {
         let 接続数 = グラフ.点ごとの接続数();
         let mut 区間の開始一覧 = Vec::with_capacity(接続数.len() + 1);
         let mut 累積 = 0u32;
@@ -52,11 +52,11 @@ impl 点ごとの拘束の隣接表 {
         区間の開始一覧.push(累積);
         let mut 書き込み位置: Vec<usize> = 区間の開始一覧.iter().map(|開始| usize::try_from(*開始).unwrap_or(0)).collect();
         let 空 = 隣接の項目 {
-            拘束: 拘束添字::生成する(0), 側: 隣接の側::A
+            拘束: 拘束添字::new(0), 側: 隣接の側::A
         };
         let mut 項目一覧 = vec![空; usize::try_from(累積).unwrap_or(0)];
         for (配列添字, 拘束) in グラフ.拘束一覧().iter().enumerate() {
-            let 添字 = 拘束添字::配列添字から生成する(配列添字);
+            let 添字 = 拘束添字::from配列添字(配列添字);
             for (点, 側) in [(拘束.a, 隣接の側::A), (拘束.b, 隣接の側::B)] {
                 let 位置 = &mut 書き込み位置[点.配列添字()];
                 項目一覧[*位置] = 隣接の項目 { 拘束: 添字, 側 };

@@ -2,7 +2,7 @@
 //! 終了時の読み戻しと突き合わせる材料。担当するのは、題材を持つことと、その描画で進めた刻みの本数を数えることである。
 //! 突き合わせの行の文言は`reports::cloth_xpbd_reference`が持つ。
 
-use blitz_sim::constraint_graph::{拘束グラフエラー, 目標拘束のバッチ};
+use blitz_sim::constraint_graph::{拘束グラフの生成Error, 目標拘束のバッチ};
 use blitz_sim::{刻み幅, 布の参照計算, 布の参照計算の条件, 布の参照計算Error, 布の彩色済み拘束, 布の物性, 布データ, 曲げのコンプライアンス};
 
 use crate::cli::参照比較の題材の形;
@@ -82,7 +82,7 @@ impl 参照比較の題材 {
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 曲げを変えた参照計算Error {
     #[error("彩色済み拘束を作れない: {0}")]
-    拘束を作れない(#[from] 拘束グラフエラー),
+    拘束を作れない(#[from] 拘束グラフの生成Error),
     #[error("参照計算を作れない: {0}")]
     参照計算を作れない(#[from] 布の参照計算Error),
 }

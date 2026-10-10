@@ -6,7 +6,7 @@
 pub struct 点添字(u32);
 
 impl 点添字 {
-    pub fn 生成する(値: u32) -> Self {
+    pub fn new(値: u32) -> Self {
         Self(値)
     }
 

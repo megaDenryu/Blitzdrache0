@@ -2,10 +2,10 @@
 
 use thiserror::Error;
 
-use crate::rigid_body::{単位長の許容差, 姿勢エラー};
+use crate::rigid_body::{単位長の許容差, 姿勢の生成Error};
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 剛体レイアウトエラー {
+pub enum 剛体レイアウトの読み取りError {
     #[error("バイト列の長さ{バイト数}が1件{一件のバイト数}バイトの倍数でない")]
     バイト数が1件の倍数でない { バイト数: usize, 一件のバイト数: usize },
     #[error("{添字}件目の位置の成分が有限値でない")]
@@ -13,7 +13,7 @@ pub enum 剛体レイアウトエラー {
     #[error("{添字}件目の速度または角速度の成分が有限値でない")]
     速度が非有限 { 添字: usize },
     #[error("{添字}件目の姿勢を作れない: {誤り}")]
-    姿勢を作れない { 添字: usize, 誤り: 姿勢エラー },
+    姿勢を作れない { 添字: usize, 誤り: 姿勢の生成Error },
     #[error("{添字}件目の逆質量を作れない: {誤り}")]
     逆質量を作れない { 添字: usize, 誤り: blitz_math::質量の生成Error },
     #[error("{添字}件目の逆主慣性の第{軸番号}成分を作れない: {誤り}")]

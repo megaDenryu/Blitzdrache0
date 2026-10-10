@@ -6,7 +6,7 @@
 pub struct 拘束添字(u32);
 
 impl 拘束添字 {
-    pub fn 生成する(値: u32) -> Self {
+    pub fn new(値: u32) -> Self {
         Self(値)
     }
 
@@ -20,7 +20,7 @@ impl 拘束添字 {
     }
 
     /// 配列の添字から作る。拘束の数がu32に収まることは`拘束グラフ`の生成が保証する。
-    pub(super) fn 配列添字から生成する(添字: usize) -> Self {
+    pub(super) fn from配列添字(添字: usize) -> Self {
         Self(u32::try_from(添字).unwrap_or_else(|_| panic!("拘束の数がu32に収まらない: {添字}")))
     }
 }

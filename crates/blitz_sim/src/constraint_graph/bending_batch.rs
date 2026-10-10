@@ -3,7 +3,7 @@
 //! 反復の中で無言に無視され続ける)・本数がu32に収まること(GPUの添字が32ビットである)の3つである。
 //! 彩色(色ごとの並べ替え)は`bending_coloring`が持ち、このバッチから作る。
 
-use super::error::拘束グラフエラー;
+use super::error::拘束グラフの生成Error;
 use super::point_index::点添字;
 use crate::xpbd::曲げ拘束の引数;
 
@@ -19,11 +19,11 @@ pub struct 添字付き曲げ拘束 {
 
 impl 添字付き曲げ拘束 {
     /// 4点のうち2つが同じ点である拘束は型付きエラーで拒む。
-    pub fn 生成する(辺a: 点添字, 辺b: 点添字, 翼c: 点添字, 翼d: 点添字, 引数: 曲げ拘束の引数) -> Result<Self, 拘束グラフエラー> {
+    pub fn try_new(辺a: 点添字, 辺b: 点添字, 翼c: 点添字, 翼d: 点添字, 引数: 曲げ拘束の引数) -> Result<Self, 拘束グラフの生成Error> {
         let 点一覧 = [辺a, 辺b, 翼c, 翼d];
         for (先, 点) in 点一覧.iter().enumerate() {
             if 点一覧[先 + 1..].contains(点) {
-                return Err(拘束グラフエラー::曲げ拘束が同じ点を持つ { 点: *点 });
+                return Err(拘束グラフの生成Error::曲げ拘束が同じ点を持つ { 点: *点 });
             }
         }
         Ok(Self { 辺a, 辺b, 翼c, 翼d, 引数 })
@@ -43,14 +43,14 @@ pub struct 曲げ拘束のバッチ {
 
 impl 曲げ拘束のバッチ {
     /// 範囲外の点添字とu32に収まらない本数を型付きエラーで拒む。0本のバッチも許す(一辺2の格子には内側の辺が斜め1本しか無い)。
-    pub fn 生成する(点の数: usize, 拘束一覧: Vec<添字付き曲げ拘束>) -> Result<Self, 拘束グラフエラー> {
+    pub fn try_new(点の数: usize, 拘束一覧: Vec<添字付き曲げ拘束>) -> Result<Self, 拘束グラフの生成Error> {
         if u32::try_from(拘束一覧.len()).is_err() {
-            return Err(拘束グラフエラー::曲げ拘束の数が過大 { 拘束の数: 拘束一覧.len() });
+            return Err(拘束グラフの生成Error::曲げ拘束の数が過大 { 拘束の数: 拘束一覧.len() });
         }
         for 拘束 in &拘束一覧 {
             for 添字 in 拘束.点一覧() {
                 if 添字.配列添字() >= 点の数 {
-                    return Err(拘束グラフエラー::曲げ拘束の点添字が範囲外 { 添字, 点の数 });
+                    return Err(拘束グラフの生成Error::曲げ拘束の点添字が範囲外 { 添字, 点の数 });
                 }
             }
         }

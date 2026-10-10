@@ -6,7 +6,7 @@ use crate::constraint_graph::曲げ拘束の彩色;
 
 pub const 曲げ拘束1件のバイト数: usize = 24;
 
-pub fn 曲げ拘束の引数バイト列にする(彩色: &曲げ拘束の彩色) -> Vec<u8> {
+pub fn to曲げ拘束の引数バイト列(彩色: &曲げ拘束の彩色) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(彩色.拘束の数() * 曲げ拘束1件のバイト数);
     for 拘束 in 彩色.拘束一覧() {
         for 点 in 拘束.点一覧() {
