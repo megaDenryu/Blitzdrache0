@@ -2,9 +2,9 @@
 
 use ash::vk;
 
-use super::super::cpu区間時間::CPU区間時計;
 use super::super::presentation::取得済み提示;
 use super::super::レンダラー;
+use super::super::描画の計測def::CPU区間時計;
 use crate::error::レンダラーError;
 
 /// `cpu区間時計`は、CPU区間を計る3Dの描画だけが渡す。UIだけの描画は時計を持たない。

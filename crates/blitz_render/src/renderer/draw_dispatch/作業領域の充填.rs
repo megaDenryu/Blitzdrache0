@@ -8,9 +8,9 @@
 
 use blitz_math::大域ワールド位置;
 
-use super::super::cpu区間時間::CPU区間時計;
 use super::super::シーン描画資源def::作業領域更新入力;
 use super::super::レンダラー;
+use super::super::描画の計測def::CPU区間時計;
 use crate::error::レンダラーError;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;

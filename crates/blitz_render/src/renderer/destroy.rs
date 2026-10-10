@@ -37,9 +37,7 @@ impl レンダラー {
         if let Some(粒子) = &self.粒子 {
             粒子.破棄する(device);
         }
-        if let Some(計測) = &self.gpu計測 {
-            計測.破棄する(device);
-        }
+        self.計測.破棄する(device);
         self.描画段階資源.破棄する(device);
         self.スキンと布.破棄する(device);
         self.シーンの描画寸法の中間画像.破棄する(device);

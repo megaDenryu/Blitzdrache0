@@ -27,14 +27,10 @@ impl コア資源 {
             スキンと布: 資源.スキンと布,
             シーンの描画寸法の中間画像: 資源.シーンの描画寸法の中間画像,
             粒子: 資源.粒子,
-            gpu計測: 資源.gpu計測,
-            cpu区間計測: None,
-            生成パス数の記録: crate::renderer::生成パス数の集計::生成パス数の記録一式::new(),
-            実表示計測: self.実表示計測,
+            計測: crate::renderer::描画の計測def::描画の計測::new(資源.gpu計測, self.実表示計測),
             ui一式: 資源.ui一式,
             読み戻しバッファの置き場: crate::vulkan::readback::読み戻しバッファの置き場::default(),
             検証カウンタ: self.検証カウンタ,
-            記録の計器: crate::vulkan::frame::記録の計器::default(),
         }
     }
 }

@@ -10,7 +10,7 @@ mod clock;
 #[path = "cpu区間時間/store.rs"]
 mod store;
 
-pub(super) use clock::CPU区間時計;
+pub(in crate::renderer) use clock::CPU区間時計;
 pub(super) use store::CPU区間計測;
 
 /// 1フレームのレンダラーCPU区間時間。終了時の診断ログへ渡す安全な計測値である。
