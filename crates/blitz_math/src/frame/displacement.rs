@@ -24,36 +24,36 @@ pub struct 変位<空間種> {
 impl<空間種: 空間> 変位<空間種> {
     /// 方向へ長さぶんだけ進む変位。長さは負でもよく、そのときは方向の逆へ進む。
     pub fn 方向へ進む(方向: 方向<空間種>, 長さ: メートル) -> Self {
-        Self::内部から生成する(方向.内部ベクトル() * 長さ.値())
+        Self::from内部(方向.内部ベクトル() * 長さ.値())
     }
 
     /// 無次元の比で伸ばした変位。倍率の違う座標系へ変位を写すときに使う。
     /// 比が無次元であるから、伸ばした結果も同じ空間の変位のままである。
     pub fn 比で伸ばす(self, 比: f32) -> Self {
-        Self::内部から生成する(self.内部 * 比)
+        Self::from内部(self.内部 * 比)
     }
 
     pub fn 零() -> Self {
-        Self::内部から生成する(Vec3::ZERO)
+        Self::from内部(Vec3::ZERO)
     }
 
     pub fn x(&self) -> メートル {
-        メートル::生成する(self.内部.x)
+        メートル::new(self.内部.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::生成する(self.内部.y)
+        メートル::new(self.内部.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::生成する(self.内部.z)
+        メートル::new(self.内部.z)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {
         self.内部
     }
 
-    pub(crate) fn 内部から生成する(内部: Vec3) -> Self {
+    pub(crate) fn from内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
     }
 }
@@ -62,7 +62,7 @@ impl<空間種: 空間> Add for 変位<空間種> {
     type Output = Self;
 
     fn add(self, 右辺: Self) -> Self {
-        Self::内部から生成する(self.内部 + 右辺.内部)
+        Self::from内部(self.内部 + 右辺.内部)
     }
 }
 
@@ -70,7 +70,7 @@ impl<空間種: 空間> Sub for 変位<空間種> {
     type Output = Self;
 
     fn sub(self, 右辺: Self) -> Self {
-        Self::内部から生成する(self.内部 - 右辺.内部)
+        Self::from内部(self.内部 - 右辺.内部)
     }
 }
 
@@ -78,7 +78,7 @@ impl<空間種: 空間> Neg for 変位<空間種> {
     type Output = Self;
 
     fn neg(self) -> Self {
-        Self::内部から生成する(-self.内部)
+        Self::from内部(-self.内部)
     }
 }
 

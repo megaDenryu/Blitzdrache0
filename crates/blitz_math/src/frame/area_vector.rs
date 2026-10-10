@@ -8,7 +8,7 @@ use std::marker::PhantomData;
 use glam::Vec3;
 
 use super::direction::方向;
-use super::direction_error::方向エラー;
+use super::direction_error::方向の生成Error;
 use super::space::空間;
 use crate::units::平方メートル;
 
@@ -25,12 +25,12 @@ impl<空間種: 空間> 面積ベクトル<空間種> {
     }
 
     /// 面の単位法線。長さが0の面積ベクトル(潰れた三角形)は正規化で非有限になるため型付きエラーで拒む。
-    pub fn 単位方向(&self) -> Result<方向<空間種>, 方向エラー> {
+    pub fn 単位方向(&self) -> Result<方向<空間種>, 方向の生成Error> {
         let 正規化 = self.内部 / self.内部.length();
-        方向::生成する(正規化.x, 正規化.y, 正規化.z)
+        方向::try_new(正規化.x, 正規化.y, 正規化.z)
     }
 
-    pub(crate) fn 内部から生成する(内部: Vec3) -> Self {
+    pub(crate) fn from内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
     }
 }

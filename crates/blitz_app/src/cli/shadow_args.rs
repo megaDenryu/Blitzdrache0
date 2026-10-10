@@ -56,14 +56,14 @@ pub(super) fn max_shadow_distance引数を処理する(引数: &mut Iter<String>
     if !長さ.is_finite() || 長さ <= 0.0 {
         return Err(起動引数の解析Error::最大影距離不正(format!("有限かつ正でない: {値}")));
     }
-    Ok(メートル::生成する(長さ))
+    Ok(メートル::new(長さ))
 }
 
 /// `--shadow-caster-range <メートル>`の値を読む。正の有限であることは値オブジェクトが検証するため、ここは数の解釈と語の翻訳だけを行う。
 pub(super) fn shadow_caster_range引数を処理する(引数: &mut Iter<String>) -> Result<影の視距離, 起動引数の解析Error> {
     let 値 = 次の値を読む(引数, "--shadow-caster-range", 起動引数の解析Error::影の視距離不正)?;
     let 長さ = 値.parse::<f32>().map_err(|_| 起動引数の解析Error::影の視距離不正(値.clone()))?;
-    影の視距離::生成する(メートル::生成する(長さ)).map_err(|誤り| 起動引数の解析Error::影の視距離不正(format!("{値}: {誤り}")))
+    影の視距離::生成する(メートル::new(長さ)).map_err(|誤り| 起動引数の解析Error::影の視距離不正(format!("{値}: {誤り}")))
 }
 
 /// `--caster-margin <メートル>`の値を読む。0を許すのは、余白の寄与そのものを消した対照を計測が要るためである。
@@ -73,5 +73,5 @@ pub(super) fn caster_margin引数を処理する(引数: &mut Iter<String>) -> R
     if !長さ.is_finite() || 長さ < 0.0 {
         return Err(起動引数の解析Error::キャスター余白不正(format!("有限かつ0以上でない: {値}")));
     }
-    Ok(メートル::生成する(長さ))
+    Ok(メートル::new(長さ))
 }

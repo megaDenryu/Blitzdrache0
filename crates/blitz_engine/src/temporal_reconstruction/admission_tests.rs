@@ -11,7 +11,7 @@ use blitz_math::メートル;
 use super::{ビュー空間の奥行き, 出現領域の相対許容, 履歴の採否, 履歴を採るか判定する, 画面上の位置};
 
 fn 奥行き(値: f32) -> ビュー空間の奥行き {
-    ビュー空間の奥行き::try_new(メートル::生成する(値)).unwrap()
+    ビュー空間の奥行き::try_new(メートル::new(値)).unwrap()
 }
 
 fn 画面の内側() -> 画面上の位置 {
@@ -61,10 +61,10 @@ fn 画面の外は奥行きによらず捨てる() {
 
 #[test]
 fn 奥行きは正でない値と非有限を拒む() {
-    assert!(ビュー空間の奥行き::try_new(メートル::生成する(0.0)).is_err());
-    assert!(ビュー空間の奥行き::try_new(メートル::生成する(-1.0)).is_err());
-    assert!(ビュー空間の奥行き::try_new(メートル::生成する(f32::INFINITY)).is_err());
-    assert!(ビュー空間の奥行き::try_new(メートル::生成する(0.1)).is_ok());
+    assert!(ビュー空間の奥行き::try_new(メートル::new(0.0)).is_err());
+    assert!(ビュー空間の奥行き::try_new(メートル::new(-1.0)).is_err());
+    assert!(ビュー空間の奥行き::try_new(メートル::new(f32::INFINITY)).is_err());
+    assert!(ビュー空間の奥行き::try_new(メートル::new(0.1)).is_ok());
 }
 
 #[test]

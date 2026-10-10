@@ -4,7 +4,7 @@ use thiserror::Error;
 
 use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
 use blitz_collision::shape::直方体の生成Error;
-use blitz_math::方向エラー;
+use blitz_math::方向の生成Error;
 
 use crate::contact::generation_error::接触拘束の生成Error;
 use crate::contact::history::接触の履歴の併走Error;
@@ -40,10 +40,10 @@ pub enum 接触の工程Error {
     直方体の生成エラー(#[from] 直方体の生成Error),
 
     #[error("クォータニオンエラー: {0}")]
-    クォータニオンエラー(#[from] blitz_math::クォータニオンエラー),
+    クォータニオンエラー(#[from] blitz_math::クォータニオンの生成Error),
 
     #[error("方向エラー: {0}")]
-    方向エラー(#[from] 方向エラー),
+    方向エラー(#[from] 方向の生成Error),
 
     #[error("接触点集合の問い合わせエラー: {0}")]
     接触点集合の問い合わせエラー(#[from] blitz_collision::contact_set::接触点集合の問い合わせError),

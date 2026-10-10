@@ -7,7 +7,7 @@
 pub struct ニュートンメートル秒(f32);
 
 impl ニュートンメートル秒 {
-    pub const fn 生成する(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
         Self(値)
     }
 

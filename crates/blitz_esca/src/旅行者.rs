@@ -107,7 +107,7 @@ impl MStateMachineReadOnlyInput for 歩行の規則 {}
 impl 歩行の規則 {
     pub fn 標準() -> Self {
         Self {
-            一秒あたりの速さ: メートル毎秒::生成する(3.0)
+            一秒あたりの速さ: メートル毎秒::new(3.0)
         }
     }
 

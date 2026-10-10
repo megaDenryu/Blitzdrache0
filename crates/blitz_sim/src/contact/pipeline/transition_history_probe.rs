@@ -13,7 +13,7 @@ use super::tower_fixture::箱の塔の場面を作る;
 #[ignore = "計器であり合否を判定しない。実行は --ignored --nocapture を付ける"]
 fn 落ちた場面の刻み_箱三段の塔の履歴と休止を綴る() {
     let (mut 工程, mut 台帳, 箱id一覧, _) = 箱の塔の場面を作る(3, false);
-    let Ok(上向き) = 方向::<ワールド>::生成する(0.0, 1.0, 0.0) else {
+    let Ok(上向き) = 方向::<ワールド>::try_new(0.0, 1.0, 0.0) else {
         panic!("上向きを作れない");
     };
     for 刻み in 0..30 {

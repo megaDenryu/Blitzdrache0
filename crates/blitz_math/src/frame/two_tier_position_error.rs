@@ -5,12 +5,12 @@ use std::fmt;
 
 /// 二段の位置の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 二段の位置エラー {
+pub enum 二段の位置の生成Error {
     粗い位置が非有限,
     細かい位置が非有限,
 }
 
-impl fmt::Display for 二段の位置エラー {
+impl fmt::Display for 二段の位置の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::粗い位置が非有限 => write!(f, "二段の位置の粗い位置に有限でない成分がある"),
@@ -19,4 +19,4 @@ impl fmt::Display for 二段の位置エラー {
     }
 }
 
-impl std::error::Error for 二段の位置エラー {}
+impl std::error::Error for 二段の位置の生成Error {}

@@ -9,7 +9,7 @@
 
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
-use blitz_math::{方向, 方向エラー, 空間};
+use blitz_math::{方向, 方向の生成Error, 空間};
 
 /// 区分線形の計算が使う実数の能力。実装するのは単精度と倍精度の2つだけである。
 pub trait 地表の平面の実数: Copy + PartialOrd + Add<Output = Self> + Sub<Output = Self> + Mul<Output = Self> + Div<Output = Self> + Neg<Output = Self> {
@@ -24,7 +24,7 @@ pub trait 地表の平面の実数: Copy + PartialOrd + Add<Output = Self> + Sub
     /// 非負の平方根。
     fn 平方根(self) -> Self;
     /// 3つの成分を`blitz_math`の単位方向へ写す。倍精度で導いた向きが単精度へ狭まる境界がここである。
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向エラー>;
+    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error>;
 }
 
 impl 地表の平面の実数 for f32 {
@@ -48,8 +48,8 @@ impl 地表の平面の実数 for f32 {
         self.sqrt()
     }
 
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向エラー> {
-        方向::生成する(x, y, z)
+    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
+        方向::try_new(x, y, z)
     }
 }
 
@@ -74,7 +74,7 @@ impl 地表の平面の実数 for f64 {
         self.sqrt()
     }
 
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向エラー> {
-        方向::倍精度の成分から生成する(x, y, z)
+    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
+        方向::try_from倍精度の成分(x, y, z)
     }
 }

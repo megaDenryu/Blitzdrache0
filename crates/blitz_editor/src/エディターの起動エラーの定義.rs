@@ -2,7 +2,7 @@
 
 use blitz_chunk_editing_view::地面を表示できない理由;
 use blitz_display::表示の据え付けの定義::表示の据え付けエラー;
-use blitz_math::座標変換エラー;
+use blitz_math::座標変換Error;
 use thiserror::Error;
 
 use crate::起動の指定の定義::起動の指定の誤り;
@@ -21,5 +21,5 @@ pub(crate) enum エディターの起動エラー {
     #[error("チャンクの地面を表示できなかった: {0}")]
     チャンクの地面を表示できなかった(#[from] 地面を表示できない理由),
     #[error("カメラが注視するチャンクの中心を局所の位置へ狭められなかった: {0}")]
-    注視点を求められなかった(#[from] 座標変換エラー),
+    注視点を求められなかった(#[from] 座標変換Error),
 }

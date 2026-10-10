@@ -15,7 +15,7 @@ mod total_order;
 #[cfg(test)]
 mod statistics_tests;
 
-pub use ascending_samples::昇順に並べた標本列;
+pub use ascending_samples::昇順に並べた標本List;
 pub use percentile_rank::パーセンタイル順位;
 pub use rank_index_rule::順位から添字を選ぶ規則;
 pub use total_order::全順序で比べられる値;

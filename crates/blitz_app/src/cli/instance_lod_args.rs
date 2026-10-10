@@ -16,5 +16,5 @@ pub(super) fn 個体別lod探査刻みの引数を処理する(引数: &mut Iter
     if !刻み.is_finite() || 刻み < 0.0 {
         return Err(起動引数の解析Error::LOD探査刻み不正(format!("0以上の有限値でない: {値}")));
     }
-    Ok(メートル::生成する(刻み))
+    Ok(メートル::new(刻み))
 }

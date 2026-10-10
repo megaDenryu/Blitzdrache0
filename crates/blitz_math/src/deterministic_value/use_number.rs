@@ -11,7 +11,7 @@
 pub struct 用途番号(u64);
 
 impl 用途番号 {
-    pub fn 番号から生成する(番号: u64) -> Self {
+    pub fn from番号(番号: u64) -> Self {
         Self(番号)
     }
 

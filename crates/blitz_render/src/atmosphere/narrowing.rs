@@ -19,5 +19,5 @@ pub(in crate::atmosphere) fn 実数へ狭める(値: f64) -> f32 {
 }
 
 pub(in crate::atmosphere) fn 長さへ狭める(値: f64) -> メートル {
-    メートル::生成する(実数へ狭める(値))
+    メートル::new(実数へ狭める(値))
 }

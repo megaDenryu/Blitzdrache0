@@ -13,7 +13,7 @@ use super::秒;
 pub struct ラジアン毎秒(f32);
 
 impl ラジアン毎秒 {
-    pub fn 生成する(値: f32) -> Self {
+    pub fn new(値: f32) -> Self {
         Self(値)
     }
 
@@ -33,7 +33,7 @@ impl ラジアン毎秒 {
 impl Mul<メートル> for ラジアン毎秒 {
     type Output = メートル毎秒;
     fn mul(self, 半径: メートル) -> メートル毎秒 {
-        メートル毎秒::生成する(self.0 * 半径.値())
+        メートル毎秒::new(self.0 * 半径.値())
     }
 }
 
@@ -41,6 +41,6 @@ impl Mul<メートル> for ラジアン毎秒 {
 impl Mul<秒> for ラジアン毎秒 {
     type Output = ラジアン;
     fn mul(self, 経過時間: 秒) -> ラジアン {
-        ラジアン::生成する(self.0 * 経過時間.値())
+        ラジアン::new(self.0 * 経過時間.値())
     }
 }

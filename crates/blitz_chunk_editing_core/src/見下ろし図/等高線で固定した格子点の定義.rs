@@ -96,6 +96,6 @@ impl 等高線で固定した格子点 {
                 break;
             }
         }
-        高さの並び.into_iter().map(メートル::生成する).collect()
+        高さの並び.into_iter().map(メートル::new).collect()
     }
 }

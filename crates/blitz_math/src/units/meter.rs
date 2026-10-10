@@ -19,7 +19,7 @@ pub struct メートル(f32);
 
 impl メートル {
     #[inline(always)]
-    pub const fn 生成する(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
         Self(値)
     }
 
@@ -77,7 +77,7 @@ impl Div<秒> for メートル {
     type Output = メートル毎秒;
     #[inline(always)]
     fn div(self, 経過時間: 秒) -> メートル毎秒 {
-        メートル毎秒::生成する(self.0 / 経過時間.値())
+        メートル毎秒::new(self.0 / 経過時間.値())
     }
 }
 

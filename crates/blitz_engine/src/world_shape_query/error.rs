@@ -8,7 +8,7 @@
 use blitz_collision::height_field::{カプセルの掃引の問い合わせError, 線分の問い合わせError};
 use blitz_collision::oriented_box::直方体の問い合わせError;
 use blitz_collision::shape::{カプセルの生成Error, 形の局所座標の生成Error};
-use blitz_math::方向エラー;
+use blitz_math::方向の生成Error;
 
 use crate::static_shape::index::静的世界の候補の選別Error;
 
@@ -35,5 +35,5 @@ pub enum 世界の形への問い合わせエラー {
     建物の形を評価できない(#[from] 直方体の問い合わせError),
     /// 直方体が返した局所座標の単位法線を、世界の座標の単位方向として作れなかった。
     #[error("建物への接触の単位法線を世界の向きへ写せない: {0}")]
-    接触の単位法線を世界へ写せない(#[from] 方向エラー),
+    接触の単位法線を世界へ写せない(#[from] 方向の生成Error),
 }

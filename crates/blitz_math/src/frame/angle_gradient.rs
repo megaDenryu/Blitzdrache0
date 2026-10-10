@@ -22,20 +22,20 @@ pub struct 角の勾配<空間種> {
 
 impl<空間種: 空間> 角の勾配<空間種> {
     /// 方向へ大きさぶんの勾配。大きさは負でもよく、そのときは方向の逆を向く。
-    pub fn 方向へ生成する(方向: 方向<空間種>, 大きさ: 逆メートル) -> Self {
-        Self::内部から生成する(方向.内部ベクトル() * 大きさ.値())
+    pub fn from方向と大きさ(方向: 方向<空間種>, 大きさ: 逆メートル) -> Self {
+        Self::from内部(方向.内部ベクトル() * 大きさ.値())
     }
 
     pub fn 零() -> Self {
-        Self::内部から生成する(Vec3::ZERO)
+        Self::from内部(Vec3::ZERO)
     }
 
     /// 有効逆慣性へのこの自由度の寄与: 逆質量 × 勾配の2乗。
     pub fn 逆質量で重み付けた2乗の大きさ(&self, 逆質量: 逆キログラム) -> 逆キログラム平方メートル {
-        逆キログラム平方メートル::生成する(逆質量.値() * self.内部.length_squared()).unwrap_or_else(|誤り| panic!("逆質量と勾配は有限であるはずの不変条件の破れ: {誤り}"))
+        逆キログラム平方メートル::try_new(逆質量.値() * self.内部.length_squared()).unwrap_or_else(|誤り| panic!("逆質量と勾配は有限であるはずの不変条件の破れ: {誤り}"))
     }
 
-    fn 内部から生成する(内部: Vec3) -> Self {
+    fn from内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
     }
 }
@@ -44,28 +44,28 @@ impl<空間種: 空間> 角の勾配<空間種> {
 impl<空間種: 空間> Mul<平方メートル> for 角の勾配<空間種> {
     type Output = 変位<空間種>;
     fn mul(self, 倍率: 平方メートル) -> 変位<空間種> {
-        変位::内部から生成する(self.内部 * 倍率.値())
+        変位::from内部(self.内部 * 倍率.値())
     }
 }
 
 impl<空間種: 空間> Add for 角の勾配<空間種> {
     type Output = Self;
     fn add(self, 右辺: Self) -> Self {
-        Self::内部から生成する(self.内部 + 右辺.内部)
+        Self::from内部(self.内部 + 右辺.内部)
     }
 }
 
 impl<空間種: 空間> Sub for 角の勾配<空間種> {
     type Output = Self;
     fn sub(self, 右辺: Self) -> Self {
-        Self::内部から生成する(self.内部 - 右辺.内部)
+        Self::from内部(self.内部 - 右辺.内部)
     }
 }
 
 impl<空間種: 空間> Neg for 角の勾配<空間種> {
     type Output = Self;
     fn neg(self) -> Self {
-        Self::内部から生成する(-self.内部)
+        Self::from内部(-self.内部)
     }
 }
 

@@ -18,7 +18,7 @@ pub struct 位置<空間種> {
 
 impl<空間種: 空間> 位置<空間種> {
     /// x・y・z成分（メートル）から位置を生成する。
-    pub fn 生成する(x: メートル, y: メートル, z: メートル) -> Self {
+    pub fn new(x: メートル, y: メートル, z: メートル) -> Self {
         Self {
             内部: Vec3::new(x.値(), y.値(), z.値()),
             _空間: PhantomData,
@@ -26,22 +26,22 @@ impl<空間種: 空間> 位置<空間種> {
     }
 
     pub fn x(&self) -> メートル {
-        メートル::生成する(self.内部.x)
+        メートル::new(self.内部.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::生成する(self.内部.y)
+        メートル::new(self.内部.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::生成する(self.内部.z)
+        メートル::new(self.内部.z)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {
         self.内部
     }
 
-    pub(crate) fn 内部から生成する(内部: Vec3) -> Self {
+    pub(crate) fn from内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
     }
 }

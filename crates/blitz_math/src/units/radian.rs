@@ -9,7 +9,7 @@ use std::ops::{Add, Mul, Sub};
 pub struct ラジアン(f32);
 
 impl ラジアン {
-    pub fn 生成する(値: f32) -> Self {
+    pub fn new(値: f32) -> Self {
         Self(値)
     }
 

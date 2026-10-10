@@ -7,7 +7,7 @@
 pub struct キログラムメートル(f32);
 
 impl キログラムメートル {
-    pub const fn 生成する(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
         Self(値)
     }
 

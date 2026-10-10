@@ -23,8 +23,8 @@ impl From<crate::lighting_input::ライティング入力エラー> for レン�
     }
 }
 
-impl From<blitz_math::座標変換エラー> for レンダラーエラー {
-    fn from(誤り: blitz_math::座標変換エラー) -> Self {
+impl From<blitz_math::座標変換Error> for レンダラーエラー {
+    fn from(誤り: blitz_math::座標変換Error) -> Self {
         Self::カメラ相対変換失敗(誤り)
     }
 }

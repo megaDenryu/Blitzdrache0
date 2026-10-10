@@ -7,13 +7,13 @@ use blitz_math::{大域秒, 秒};
 use super::{一日の長さ, 世界時刻, 時刻の計算Error};
 
 fn 時刻(秒数: f64) -> 世界時刻 {
-    世界時刻::try_new(大域秒::生成する(秒数)).unwrap()
+    世界時刻::try_new(大域秒::new(秒数)).unwrap()
 }
 
 #[test]
 fn 非有限の世界時刻は拒む() {
-    assert_eq!(世界時刻::try_new(大域秒::生成する(f64::INFINITY)), Err(時刻の計算Error::世界時刻が非有限));
-    assert_eq!(世界時刻::try_new(大域秒::生成する(f64::NAN)), Err(時刻の計算Error::世界時刻が非有限));
+    assert_eq!(世界時刻::try_new(大域秒::new(f64::INFINITY)), Err(時刻の計算Error::世界時刻が非有限));
+    assert_eq!(世界時刻::try_new(大域秒::new(f64::NAN)), Err(時刻の計算Error::世界時刻が非有限));
 }
 
 #[test]

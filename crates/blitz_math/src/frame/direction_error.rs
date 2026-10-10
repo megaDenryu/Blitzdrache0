@@ -10,13 +10,13 @@ use std::fmt;
 /// `直交していない`が持つ`外積の長さ`は、2つの単位方向の外積の長さがなす角の正弦であることを使い、
 /// 1から離れていれば直交していないと判定する値である。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 方向エラー {
+pub enum 方向の生成Error {
     非有限成分 { 成分: &'static str },
     単位長でない { 長さ: f32 },
     直交していない { 外積の長さ: f32 },
 }
 
-impl fmt::Display for 方向エラー {
+impl fmt::Display for 方向の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限成分 { 成分 } => write!(f, "方向の{成分}成分が有限でない"),
@@ -28,4 +28,4 @@ impl fmt::Display for 方向エラー {
     }
 }
 
-impl std::error::Error for 方向エラー {}
+impl std::error::Error for 方向の生成Error {}

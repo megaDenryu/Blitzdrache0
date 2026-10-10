@@ -9,13 +9,13 @@
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum クォータニオンエラー {
+pub enum クォータニオンの生成Error {
     非有限成分 { x: f32, y: f32, z: f32, w: f32 },
     ゼロ長,
     軸の組が右手系でない { 行列式: f32 },
 }
 
-impl fmt::Display for クォータニオンエラー {
+impl fmt::Display for クォータニオンの生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限成分 { x, y, z, w } => {
@@ -29,4 +29,4 @@ impl fmt::Display for クォータニオンエラー {
     }
 }
 
-impl std::error::Error for クォータニオンエラー {}
+impl std::error::Error for クォータニオンの生成Error {}

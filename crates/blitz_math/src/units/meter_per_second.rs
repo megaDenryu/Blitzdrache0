@@ -11,7 +11,7 @@ use super::秒;
 pub struct メートル毎秒(f32);
 
 impl メートル毎秒 {
-    pub fn 生成する(値: f32) -> Self {
+    pub fn new(値: f32) -> Self {
         Self(値)
     }
 
@@ -49,6 +49,6 @@ impl Sub for メートル毎秒 {
 impl Mul<秒> for メートル毎秒 {
     type Output = メートル;
     fn mul(self, 経過時間: 秒) -> メートル {
-        メートル::生成する(self.0 * 経過時間.値())
+        メートル::new(self.0 * 経過時間.値())
     }
 }

@@ -50,7 +50,7 @@ impl 描画対象の境界球 {
     /// 判定に使う中心と半径。定まらない対象は値を持たないため、呼び出し元が常に候補として扱う。
     pub(in crate::renderer::scene_draw_resources) fn 中心と半径(self) -> Option<([f32; 3], メートル)> {
         match self {
-            Self::定まった球 { 中心, 半径 } => Some((中心, メートル::生成する(半径))),
+            Self::定まった球 { 中心, 半径 } => Some((中心, メートル::new(半径))),
             Self::毎フレーム変わるため定まらない => None,
         }
     }

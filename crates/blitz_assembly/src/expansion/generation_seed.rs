@@ -25,7 +25,7 @@ impl 生成の種 {
     }
 
     pub(super) fn 混合の生成器を作る(self) -> 決定的な値の生成器 {
-        決定的な値の生成器::種の値から生成する(self.0)
+        決定的な値の生成器::from種の値(self.0)
     }
 }
 
@@ -41,7 +41,7 @@ pub(super) enum 展開の用途 {
 
 impl 展開の用途 {
     pub(super) fn 番号(self) -> 用途番号 {
-        用途番号::番号から生成する(match self {
+        用途番号::from番号(match self {
             Self::壁面の飾りの選択 => 101,
             Self::節の枝の選択 => 102,
             Self::はめ口へ入れるものの選択 => 103,

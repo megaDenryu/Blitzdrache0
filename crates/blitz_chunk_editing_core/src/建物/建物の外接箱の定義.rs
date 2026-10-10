@@ -41,6 +41,6 @@ impl 建物の外接箱 {
     pub fn 基礎半径を求める(&self) -> メートル {
         let 東の半径 = self.最小.x().値().abs().max(self.最大.x().値().abs());
         let 南の半径 = self.最小.z().値().abs().max(self.最大.z().値().abs());
-        メートル::生成する(東の半径.hypot(南の半径))
+        メートル::new(東の半径.hypot(南の半径))
     }
 }

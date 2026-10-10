@@ -27,7 +27,7 @@ impl 画素内ずらし {
     }
 
     /// 画素を単位とするずらしから作る。1画素の幅は正規化装置座標で2を画素数で割った値であるから、その倍率で写す。
-    pub fn 画素から生成する(横画素: f32, 縦画素: f32, 横の画素数: u32, 縦の画素数: u32) -> Result<Self, 画素内ずらしエラー> {
+    pub fn try_from画素(横画素: f32, 縦画素: f32, 横の画素数: u32, 縦の画素数: u32) -> Result<Self, 画素内ずらしの生成Error> {
         Ok(Self {
             正規化装置座標の横: 一成分を写す(横画素, 横の画素数)?,
             正規化装置座標の縦: 一成分を写す(縦画素, 縦の画素数)?,
@@ -44,23 +44,23 @@ impl 画素内ずらし {
 }
 
 /// 1成分ぶんの写し。単精度への丸めが入るのはここだけであり、倍精度で組み立ててから狭める。
-fn 一成分を写す(画素: f32, 画素数: u32) -> Result<f32, 画素内ずらしエラー> {
+fn 一成分を写す(画素: f32, 画素数: u32) -> Result<f32, 画素内ずらしの生成Error> {
     if !画素.is_finite() || 画素.abs() >= 1.0 {
-        return Err(画素内ずらしエラー::一画素未満でない(画素));
+        return Err(画素内ずらしの生成Error::一画素未満でない(画素));
     }
     if 画素数 == 0 {
-        return Err(画素内ずらしエラー::画素数が零);
+        return Err(画素内ずらしの生成Error::画素数が零);
     }
     Ok(DVec2::splat(2.0 * f64::from(画素) / f64::from(画素数)).as_vec2().x)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 画素内ずらしエラー {
+pub enum 画素内ずらしの生成Error {
     一画素未満でない(f32),
     画素数が零,
 }
 
-impl fmt::Display for 画素内ずらしエラー {
+impl fmt::Display for 画素内ずらしの生成Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::一画素未満でない(値) => write!(formatter, "画素内ずらしの成分が有限かつ1画素未満でない: {値}"),
@@ -69,4 +69,4 @@ impl fmt::Display for 画素内ずらしエラー {
     }
 }
 
-impl std::error::Error for 画素内ずらしエラー {}
+impl std::error::Error for 画素内ずらしの生成Error {}

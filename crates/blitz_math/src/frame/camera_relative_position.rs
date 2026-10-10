@@ -11,30 +11,30 @@ use crate::units::メートル;
 pub struct カメラ相対位置(Vec3);
 
 impl カメラ相対位置 {
-    pub(crate) fn 内部から生成する(内部: Vec3) -> Self {
+    pub(crate) fn from内部(内部: Vec3) -> Self {
         Self(内部)
     }
 
     pub fn x(&self) -> メートル {
-        メートル::生成する(self.0.x)
+        メートル::new(self.0.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::生成する(self.0.y)
+        メートル::new(self.0.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::生成する(self.0.z)
+        メートル::new(self.0.z)
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 座標変換エラー {
+pub enum 座標変換Error {
     非有限値,
     単精度範囲外,
 }
 
-impl fmt::Display for 座標変換エラー {
+impl fmt::Display for 座標変換Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限値 => write!(formatter, "大域ワールド位置の差分が有限値でない"),
@@ -43,4 +43,4 @@ impl fmt::Display for 座標変換エラー {
     }
 }
 
-impl std::error::Error for 座標変換エラー {}
+impl std::error::Error for 座標変換Error {}
