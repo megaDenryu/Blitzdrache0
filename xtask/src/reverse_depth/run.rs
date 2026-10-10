@@ -46,7 +46,7 @@ fn 撮る(環境: &描画検収の実行環境, 色名: &str, 深度名: &str) -
 
 #[cfg(test)]
 mod tests {
-    use blitz_asset_compiler::チャンク目録ソースを読み込む;
+    use blitz_asset_compiler::try_チャンク目録ソースを読み込む;
 
     use super::先読み半径の文字列;
 
@@ -56,7 +56,7 @@ mod tests {
         const 旧遠クリップメートル: f32 = 2000.0;
         let ソースルート = crate::compile_assets::リポジトリのソースルート();
         let 目録 = ソースルート.宣言したパス().板の世界().チャンク目録ソース();
-        let 検収世界のチャンク一辺メートル = match チャンク目録ソースを読み込む(目録) {
+        let 検収世界のチャンク一辺メートル = match try_チャンク目録ソースを読み込む(目録) {
             Ok(目録) => 目録.一辺().f32値(),
             Err(誤り) => panic!("検収世界のチャンク目録を読めなかった: {誤り}"),
         };

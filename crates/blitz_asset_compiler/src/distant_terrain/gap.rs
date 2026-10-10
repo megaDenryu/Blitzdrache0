@@ -46,7 +46,7 @@ impl 隙間の集計 {
         self.正でない隙間数
     }
 
-    pub(super) fn 正でない隙間があれば失敗にする(&self) -> Result<(), 遠景のコンパイルError> {
+    pub(super) fn try_正でない隙間があれば失敗にする(&self) -> Result<(), 遠景のコンパイルError> {
         if self.正でない隙間数 == 0 {
             Ok(())
         } else {

@@ -28,14 +28,14 @@ pub fn try_標準の樫の木の手順() -> Result<組み立て手順, String> {
         try_継ぐ(7, "頂芽", 葉房, "葉房の根元")?,
         try_継ぐ(2, "幹頂部", 葉房, "幹基部")?,
     ];
-    Ok(組み立て手順::from根と指示(calc文字列の部品id(幹)?, 指示一覧))
+    Ok(組み立て手順::from根と指示(try_calc文字列の部品id(幹)?, 指示一覧))
 }
 
 fn try_継ぐ(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str) -> Result<接合の指示, String> {
     Ok(接合の指示 {
         親: 据えた部品の番号::from番号(親),
         親の接合点: try_calc文字列の接合点名(親の接合点)?,
-        子の部品: calc文字列の部品id(子の部品)?,
+        子の部品: try_calc文字列の部品id(子の部品)?,
         子の接合点: try_calc文字列の接合点名(子の接合点)?,
         面上の位置: 接合面上の位置::中心(),
         法線方向のずらし: 法線方向のずらし::zero(),
@@ -46,6 +46,6 @@ fn try_calc文字列の接合点名(文字列: &str) -> Result<接合点名, Str
     接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
-fn calc文字列の部品id(文字列: &str) -> Result<部品ID, String> {
+fn try_calc文字列の部品id(文字列: &str) -> Result<部品ID, String> {
     部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }

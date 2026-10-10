@@ -43,7 +43,7 @@ impl 標準サンプルの取得対象 {
     }
 
     fn 取得先の場所(&self) -> Result<絶対ファイルパス, blitz_asset_compiler::アセットの配置Error> {
-        本体のソースルート().宣言したソースのファイル(self.取得先)
+        本体のソースルート().try_宣言したソースのファイル(self.取得先)
     }
 
     fn 取得する(&self) -> ExitCode {

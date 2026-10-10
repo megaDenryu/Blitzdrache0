@@ -56,9 +56,9 @@ pub use blitz_terrain_bake::{
     地形の焼きError, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, try_高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元
 };
 pub use building_grid_source::*;
-pub use chunk_directory_source::{チャンク目録ソース, チャンク目録ソースを読み込む, チャンク目録ソース項目};
+pub use chunk_directory_source::{チャンク目録ソース, try_チャンク目録ソースを読み込む, チャンク目録ソース項目};
 pub use compile::コンパイル済みシーン;
-pub use distant_terrain::{コンパイル済み遠景, 遠景の沈み統計, 遠景アセットをコンパイルする, 遠景のコンパイルError};
+pub use distant_terrain::{コンパイル済み遠景, 遠景の沈み統計, try_遠景アセットをコンパイルする, 遠景のコンパイルError};
 pub use distant_terrain_bake::遠景地形の焼き方;
 pub use edge_agreement::{checkソースの高さ格子の重なり帯が一致すること, 縁の一致の確認Error};
 pub use error::アセットのコンパイルError;

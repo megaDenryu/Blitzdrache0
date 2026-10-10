@@ -27,11 +27,11 @@ impl 高さ格子のファイル {
     }
 
     /// 前提: 内容ハッシュはファイルを区切って読むため、標準ライブラリへ渡す生のパスを受け取る。
-    pub fn calc内容ハッシュ(&self) -> Result<Option<内容ハッシュ>, 生成台帳の読み書きError> {
+    pub fn try_calc内容ハッシュ(&self) -> Result<Option<内容ハッシュ>, 生成台帳の読み書きError> {
         内容ハッシュ::try_from存在するファイルの中身(self.0.外部の道具へ渡すパス())
     }
 
-    pub fn 読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
+    pub fn try_読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
         高さ格子を読み込む(&self.0)
     }
 
@@ -45,7 +45,7 @@ impl 高さ格子のファイル {
         self.0.外部の道具へ渡すパス().to_path_buf()
     }
 
-    pub fn 書き出す(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
+    pub fn try_書き出す(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
         self.0.try_一時ファイル経由で書き込む(バイト列).map_err(|誤り| アセットの配置Error::宣言したファイルへ書き出せなかった {
             ファイル: self.0.clone(),
             事由: 誤り.to_string(),

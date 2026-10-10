@@ -5,12 +5,12 @@ use crate::generation_ledger::マップ生成の乱数の種;
 use crate::アセットの配置Error;
 
 impl 場所巡りの世界のソースディレクトリ {
-    pub fn 生成に使った乱数の種を書き出す(&self, 種: マップ生成の乱数の種) -> Result<(), アセットの配置Error> {
-        Self::書き込む(self.パス.乱数の種(), format!("{}\n", 種.値()).as_bytes())
+    pub fn try_生成に使った乱数の種を書き出す(&self, 種: マップ生成の乱数の種) -> Result<(), アセットの配置Error> {
+        Self::try_書き込む(self.パス.乱数の種(), format!("{}\n", 種.値()).as_bytes())
     }
 
     /// 生成に使った乱数の種を書いたファイルの中身。
-    pub fn 生成に使った乱数の種を読む(&self) -> Result<マップ生成の乱数の種, アセットの配置Error> {
+    pub fn try_生成に使った乱数の種を読む(&self) -> Result<マップ生成の乱数の種, アセットの配置Error> {
         let ファイル = self.パス.乱数の種();
         let 文字列 = ファイル.try_文字列として読む().map_err(|誤り| アセットの配置Error::宣言したファイルを読めなかった {
             ファイル: ファイル.clone(),

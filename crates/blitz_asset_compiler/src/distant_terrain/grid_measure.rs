@@ -16,18 +16,18 @@ pub(super) fn 粗い格子の刻み幅() -> メートル {
 }
 
 /// 細分数を実数として読み直した値。細分点の位置比の分母がこれである。
-pub(super) fn to細分数の実数() -> Result<f32, 遠景のコンパイルError> {
-    to格子の数の実数(細分数)
+pub(super) fn try_to細分数の実数() -> Result<f32, 遠景のコンパイルError> {
+    try_to格子の数の実数(細分数)
 }
 
 /// セルの一辺に並ぶ細分点の数。両端を数えるため細分数より1つ多い。
-pub(super) fn セルの一辺の細分点の数() -> Result<usize, 遠景のコンパイルError> {
+pub(super) fn try_セルの一辺の細分点の数() -> Result<usize, 遠景のコンパイルError> {
     let 刻みの数 = usize::try_from(細分数).map_err(|_| 遠景のコンパイルError::格子添字表現不能)?;
     Ok(刻みの数 + 1)
 }
 
 /// 格子の点数・添字のような数え上げの値を単精度実数へ写す。単精度が1刻みで数え切れる範囲を超えたら失敗にする。
-pub(super) fn to格子の数の実数(値: u32) -> Result<f32, 遠景のコンパイルError> {
+pub(super) fn try_to格子の数の実数(値: u32) -> Result<f32, 遠景のコンパイルError> {
     let 収まる値 = u16::try_from(値).map_err(|_| 遠景のコンパイルError::格子添字表現不能)?;
     Ok(f32::from(収まる値))
 }

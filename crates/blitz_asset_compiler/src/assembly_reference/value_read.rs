@@ -9,29 +9,29 @@ use serde_json::Value;
 
 use super::error::正解表の読み込みError;
 
-pub(super) fn 文字列を読む<'値>(本体: &'値 Value, キー名: &'static str) -> Result<&'値 str, 正解表の読み込みError> {
+pub(super) fn try_文字列を読む<'値>(本体: &'値 Value, キー名: &'static str) -> Result<&'値 str, 正解表の読み込みError> {
     本体.get(キー名).ok_or(正解表の読み込みError::キーが無い { キー名 })?.as_str().ok_or(正解表の読み込みError::値の形が違う { キー名 })
 }
 
-pub(super) fn 三成分を読む(本体: &Value, キー名: &'static str) -> Result<[f32; 3], 正解表の読み込みError> {
-    let 読んだ = 成分列を読む(本体, キー名, 3)?;
+pub(super) fn try_三成分を読む(本体: &Value, キー名: &'static str) -> Result<[f32; 3], 正解表の読み込みError> {
+    let 読んだ = try_成分列を読む(本体, キー名, 3)?;
     Ok([読んだ[0], 読んだ[1], 読んだ[2]])
 }
 
-pub(super) fn 四成分を読む(本体: &Value, キー名: &'static str) -> Result<[f32; 4], 正解表の読み込みError> {
-    let 読んだ = 成分列を読む(本体, キー名, 4)?;
+pub(super) fn try_四成分を読む(本体: &Value, キー名: &'static str) -> Result<[f32; 4], 正解表の読み込みError> {
+    let 読んだ = try_成分列を読む(本体, キー名, 4)?;
     Ok([読んだ[0], 読んだ[1], 読んだ[2], 読んだ[3]])
 }
 
-fn 成分列を読む(本体: &Value, キー名: &'static str, 期待する件数: usize) -> Result<Vec<f32>, 正解表の読み込みError> {
+fn try_成分列を読む(本体: &Value, キー名: &'static str, 期待する件数: usize) -> Result<Vec<f32>, 正解表の読み込みError> {
     let 配列 = 本体.get(キー名).ok_or(正解表の読み込みError::キーが無い { キー名 })?.as_array().ok_or(正解表の読み込みError::値の形が違う { キー名 })?;
     if 配列.len() != 期待する件数 {
         return Err(正解表の読み込みError::値の形が違う { キー名 });
     }
-    配列.iter().map(|値| 数として解く(値, キー名)).collect()
+    配列.iter().map(|値| try_数として解く(値, キー名)).collect()
 }
 
-fn 数として解く(値: &Value, キー名: &'static str) -> Result<f32, 正解表の読み込みError> {
+fn try_数として解く(値: &Value, キー名: &'static str) -> Result<f32, 正解表の読み込みError> {
     let Value::Number(数) = 値 else {
         return Err(正解表の読み込みError::値の形が違う { キー名 });
     };

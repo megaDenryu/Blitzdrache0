@@ -16,7 +16,7 @@ impl セルごとの最大正偏差 {
         Self { 一覧 }
     }
 
-    pub(super) fn セルの偏差(&self, 添字: usize) -> Result<メートル, 遠景のコンパイルError> {
+    pub(super) fn try_セルの偏差(&self, 添字: usize) -> Result<メートル, 遠景のコンパイルError> {
         self.一覧.get(添字).copied().ok_or(遠景のコンパイルError::格子添字表現不能)
     }
 

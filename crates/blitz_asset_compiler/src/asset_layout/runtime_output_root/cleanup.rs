@@ -11,20 +11,20 @@ use crate::asset_layout::アセットの配置Error;
 
 impl 実行時形式の出力ルート {
     /// 置き場の直下を全部消す。置き場のディレクトリそのものは残す。
-    pub fn 生成物を削除する(&self) -> Result<(), アセットの配置Error> {
-        self.直下の項目のうち次を消す(|_| true)
+    pub fn try_生成物を削除する(&self) -> Result<(), アセットの配置Error> {
+        self.try_直下の項目のうち次を消す(|_| true)
     }
 
     /// カタログ・チャンク目録・生成台帳と、渡した安定IDの生成物を残し、置き場の直下のほかの項目を消す。
-    pub fn 現行対象外を削除する(&self, id一覧: &[アセットID]) -> Result<(), アセットの配置Error> {
+    pub fn try_現行対象外を削除する(&self, id一覧: &[アセットID]) -> Result<(), アセットの配置Error> {
         let mut 残すファイル: Vec<絶対ファイルパス> = vec![self.パス.カタログ().clone(), self.パス.チャンク目録().clone(), self.パス.生成台帳().clone()];
         for id in id一覧 {
-            残すファイル.push(self.アセットの書き出し先(id)?.ファイル().clone());
+            残すファイル.push(self.try_アセットの書き出し先(id)?.ファイル().clone());
         }
-        self.直下の項目のうち次を消す(|項目| !matches!(項目, ディレクトリの中の項目::ファイル(ファイル) if 残すファイル.contains(ファイル)))
+        self.try_直下の項目のうち次を消す(|項目| !matches!(項目, ディレクトリの中の項目::ファイル(ファイル) if 残すファイル.contains(ファイル)))
     }
 
-    fn 直下の項目のうち次を消す(&self, 消すか: impl Fn(&ディレクトリの中の項目) -> bool) -> Result<(), アセットの配置Error> {
+    fn try_直下の項目のうち次を消す(&self, 消すか: impl Fn(&ディレクトリの中の項目) -> bool) -> Result<(), アセットの配置Error> {
         let ディレクトリ = self.パス.このディレクトリ();
         ディレクトリ.try_直下の項目のうち次を消す(消すか).map_err(|誤り| アセットの配置Error::置き場の中身を消せなかった {
             ディレクトリ: ディレクトリ.clone(),
