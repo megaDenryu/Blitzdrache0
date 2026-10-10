@@ -17,7 +17,7 @@ impl M不変Data for 道路の中心線の標本 {}
 impl MValueObject for 道路の中心線の標本 {}
 
 impl 道路の中心線の標本 {
-    pub(super) fn 曲線の点から作る(点: 曲線の点) -> Self {
+    pub(super) fn from曲線の点(点: 曲線の点) -> Self {
         Self {
             水平の位置: チャンクの北西の角から測った水平の位置::from東と南へ測った長さ(大域メートル::new(点.東()), 大域メートル::new(点.南())),
             高さ: 大域メートル::new(点.高さ()),

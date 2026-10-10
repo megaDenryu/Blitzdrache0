@@ -14,7 +14,7 @@ impl M不変Data for 曲線の点 {}
 impl MValueObject for 曲線の点 {}
 
 impl 曲線の点 {
-    pub(crate) const fn 生成する(東: f64, 高さ: f64, 南: f64) -> Self {
+    pub(crate) const fn new(東: f64, 高さ: f64, 南: f64) -> Self {
         Self { 東, 高さ, 南 }
     }
 
@@ -32,7 +32,7 @@ impl 曲線の点 {
 
     // 端の外側を補う点。この点から見た相手の点の鏡像であり、three.js の `subVectors(この点, 相手).add(この点)` と同じ順で求める。
     pub(crate) fn 相手を映した点(&self, 相手: Self) -> Self {
-        Self::生成する(self.東 - 相手.東 + self.東, self.高さ - 相手.高さ + self.高さ, self.南 - 相手.南 + self.南)
+        Self::new(self.東 - 相手.東 + self.東, self.高さ - 相手.高さ + self.高さ, self.南 - 相手.南 + self.南)
     }
 
     // 相手の点との3次元の距離の2乗。

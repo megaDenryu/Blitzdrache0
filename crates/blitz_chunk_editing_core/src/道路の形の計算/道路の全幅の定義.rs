@@ -12,9 +12,9 @@ impl MValueObject for 道路の全幅 {}
 
 impl 道路の全幅 {
     /// 長さが正の有限値であることを確かめて作る。
-    pub fn 生成する(長さ: メートル) -> Result<Self, 道路の全幅の失敗> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 道路の全幅の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
-            return Err(道路の全幅の失敗::正の有限値でない { 長さ });
+            return Err(道路の全幅の生成Error::正の有限値でない { 長さ });
         }
         Ok(Self(長さ))
     }
@@ -32,7 +32,7 @@ impl 道路の全幅 {
 
 /// 道路の全幅の失敗とは、渡した長さが道路の全幅として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 道路の全幅の失敗 {
+pub enum 道路の全幅の生成Error {
     /// 全幅が0以下か有限でない。
     #[error("道路の全幅{長さ:?}が正の有限値でない")]
     正の有限値でない {
@@ -41,5 +41,5 @@ pub enum 道路の全幅の失敗 {
     },
 }
 
-impl M不変Data for 道路の全幅の失敗 {}
-impl MValueObject for 道路の全幅の失敗 {}
+impl M不変Data for 道路の全幅の生成Error {}
+impl MValueObject for 道路の全幅の生成Error {}

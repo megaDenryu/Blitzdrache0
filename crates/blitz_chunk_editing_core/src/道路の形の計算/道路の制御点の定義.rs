@@ -19,9 +19,9 @@ impl MValueObject for 道路の制御点 {}
 
 impl 道路の制御点 {
     /// どの成分も有限であることを確かめて制御点を作る。
-    pub fn 生成する(東へ測った長さ: メートル, 南へ測った長さ: メートル, 高さ: メートル) -> Result<Self, 道路の制御点の失敗> {
+    pub fn try_new(東へ測った長さ: メートル, 南へ測った長さ: メートル, 高さ: メートル) -> Result<Self, 道路の制御点の生成Error> {
         if [東へ測った長さ, 南へ測った長さ, 高さ].iter().any(|成分| !成分.値().is_finite()) {
-            return Err(道路の制御点の失敗::有限でない成分がある);
+            return Err(道路の制御点の生成Error::有限でない成分がある);
         }
         Ok(Self {
             東へ測った長さ, 南へ測った長さ, 高さ
@@ -44,8 +44,8 @@ impl 道路の制御点 {
     }
 
     // 曲線の計算に使う、倍精度へ広げた点。
-    pub(super) fn 曲線の点へ広げる(&self) -> 曲線の点 {
-        曲線の点::生成する(
+    pub(super) fn to曲線の点(&self) -> 曲線の点 {
+        曲線の点::new(
             大域メートル::メートルから広げる(self.東へ測った長さ).値(),
             大域メートル::メートルから広げる(self.高さ).値(),
             大域メートル::メートルから広げる(self.南へ測った長さ).値(),
@@ -55,11 +55,11 @@ impl 道路の制御点 {
 
 /// 道路の制御点の失敗とは、渡した成分が制御点として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 道路の制御点の失敗 {
+pub enum 道路の制御点の生成Error {
     /// 東・南・高さのどれかが有限でない。
     #[error("道路の制御点の東・南・高さのどれかが有限でない")]
     有限でない成分がある,
 }
 
-impl M不変Data for 道路の制御点の失敗 {}
-impl MValueObject for 道路の制御点の失敗 {}
+impl M不変Data for 道路の制御点の生成Error {}
+impl MValueObject for 道路の制御点の生成Error {}

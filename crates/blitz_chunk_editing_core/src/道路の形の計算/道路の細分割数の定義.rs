@@ -17,9 +17,9 @@ impl MValueObject for 道路の細分割数 {}
 
 impl 道路の細分割数 {
     /// 1以上であることを確かめて作る。
-    pub fn 生成する(数: u16) -> Result<Self, 道路の細分割数の失敗> {
+    pub fn try_new(数: u16) -> Result<Self, 道路の細分割数の生成Error> {
         if 数 == 0 {
-            return Err(道路の細分割数の失敗::零である);
+            return Err(道路の細分割数の生成Error::零である);
         }
         Ok(Self(数))
     }
@@ -58,11 +58,11 @@ impl 道路の細分割数 {
 
 /// 道路の細分割数の失敗とは、渡した数が細分割数として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 道路の細分割数の失敗 {
+pub enum 道路の細分割数の生成Error {
     /// 細分割数が0である。
     #[error("道路の細分割数が0である")]
     零である,
 }
 
-impl M不変Data for 道路の細分割数の失敗 {}
-impl MValueObject for 道路の細分割数の失敗 {}
+impl M不変Data for 道路の細分割数の生成Error {}
+impl MValueObject for 道路の細分割数の生成Error {}

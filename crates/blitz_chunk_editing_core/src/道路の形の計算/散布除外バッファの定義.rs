@@ -13,9 +13,9 @@ impl MValueObject for 散布除外バッファ {}
 
 impl 散布除外バッファ {
     /// 長さが0以上の有限値であることを確かめて作る。
-    pub fn 生成する(長さ: メートル) -> Result<Self, 散布除外バッファの失敗> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 散布除外バッファの生成Error> {
         if !長さ.値().is_finite() || 長さ.値() < 0.0 {
-            return Err(散布除外バッファの失敗::零以上の有限値でない { 長さ });
+            return Err(散布除外バッファの生成Error::零以上の有限値でない { 長さ });
         }
         Ok(Self(長さ))
     }
@@ -33,7 +33,7 @@ impl 散布除外バッファ {
 
 /// 散布除外バッファの失敗とは、渡した長さが散布除外バッファとして使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 散布除外バッファの失敗 {
+pub enum 散布除外バッファの生成Error {
     /// 長さが負か有限でない。
     #[error("散布除外バッファ{長さ:?}が0以上の有限値でない")]
     零以上の有限値でない {
@@ -42,5 +42,5 @@ pub enum 散布除外バッファの失敗 {
     },
 }
 
-impl M不変Data for 散布除外バッファの失敗 {}
-impl MValueObject for 散布除外バッファの失敗 {}
+impl M不変Data for 散布除外バッファの生成Error {}
+impl MValueObject for 散布除外バッファの生成Error {}
