@@ -14,8 +14,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
@@ -34,10 +32,6 @@ pub(crate) struct 大気のベイク済み画像標本の束縛先 {
 }
 
 impl 大気のベイク済み画像標本ディスクリプタ {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: &大気のベイク済み画像標本の束縛先) -> Result<Self, レンダラーError> {
-        create::try_大気のベイク済み画像標本ディスクリプタを生成する(確保係, 束縛先)
-    }
-
     pub(crate) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }

@@ -14,31 +14,33 @@ use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn try_シャドウマップの一式を確保する(確保係: &GPU資源の確保係<'_>, 一辺: 影の一辺解像度) -> Result<シャドウマップ, レンダラーError> {
-    let device = 確保係.論理デバイス();
-    let 画像 = try_シャドウマップの画像を作る(確保係, 一辺)?;
-    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
-        Ok(memory) => memory,
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            return Err(誤り);
-        }
-    };
-    match try_続きを生成する(確保係, 画像) {
-        Ok((配列ビュー, 距離区分別のビュー一覧, sampler)) => Ok(シャドウマップ {
-            一辺,
-            画像,
-            配列ビュー,
-            距離区分別のビュー一覧,
-            sampler,
-            memory,
-        }),
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`続きを生成する`が後始末済み。
-            unsafe { device.destroy_image(画像, None) };
-            device.メモリを解放する(memory);
-            Err(誤り)
+impl シャドウマップ {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 一辺: 影の一辺解像度) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let 画像 = try_シャドウマップの画像を作る(確保係, 一辺)?;
+        let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+            Ok(memory) => memory,
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                return Err(誤り);
+            }
+        };
+        match try_続きを生成する(確保係, 画像) {
+            Ok((配列ビュー, 距離区分別のビュー一覧, sampler)) => Ok(Self {
+                一辺,
+                画像,
+                配列ビュー,
+                距離区分別のビュー一覧,
+                sampler,
+                memory,
+            }),
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_続きを生成する`が後始末済み。
+                unsafe { device.destroy_image(画像, None) };
+                device.メモリを解放する(memory);
+                Err(誤り)
+            }
         }
     }
 }

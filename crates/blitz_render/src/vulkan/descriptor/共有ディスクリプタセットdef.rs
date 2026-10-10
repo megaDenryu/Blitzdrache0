@@ -12,11 +12,8 @@ mod create;
 
 use ash::vk;
 
-use super::シーンセットレイアウト;
-use crate::error::レンダラーError;
 use crate::vulkan::frame::記録の計器;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
-use crate::vulkan::uniform::フレームシェーダー定数;
 
 /// 描画発行で変わらない3つのセットを1組にした束縛先。ビューとパスのセット(set0)と照明問い合わせのセット(set3)は
 /// そのフレームスロットのもの、材質のセット(set2)はそのフレームが束縛する資源表世代のものである。
@@ -36,10 +33,6 @@ pub(crate) struct 共有ディスクリプタセット {
 }
 
 impl 共有ディスクリプタセット {
-    pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーError> {
-        create::try_共有ディスクリプタセットを生成する(device, レイアウト, シェーダー定数)
-    }
-
     /// そのフレームスロットのビューとパスのセット。空パスと空中遠近合成パスがset0へ束縛する。
     pub(crate) fn ビューとパス(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
         self.ビューとパス一覧[フレーム添字.配列添字()]

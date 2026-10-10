@@ -19,10 +19,8 @@ use ash::vk;
 
 pub(crate) use 空中遠近合成資源def::空中遠近合成資源;
 
-use crate::error::レンダラーError;
 use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::空シェーダー;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::pipeline::空パイプライン;
 use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の資源, 大気のベイク済み画像標本ディスクリプタ};
 
@@ -46,10 +44,6 @@ pub(crate) struct 空の処理位置の生成要求<'a> {
 }
 
 impl 空の処理位置の資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーError> {
-        create::try_空の処理位置の資源を確保する(確保係, 要求)
-    }
-
     /// 空中遠近ボリュームを参照する合成パスを持つか。ボリュームを焼くかどうかがこの1つで決まる。
     /// 誰も参照しないボリュームを焼く時間はそのまま無駄になるため、合成が無い構成では1枚も焼かない。
     pub(crate) fn 空中遠近合成があるか(&self) -> bool {

@@ -27,13 +27,10 @@ mod 注入の材料;
 #[path = "遠方環境の照明資源/生成の合成区間.rs"]
 mod 生成の合成区間;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::照明問い合わせのセット::遠方環境の束縛::遠方環境の束縛先;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::派生表現の資源::派生表現の資源;
-use crate::vulkan::遠方環境の資源::{遠方環境が借りる束縛先, 遠方環境の資源};
-use crate::遠方環境::遠方環境のシェーダー;
+use crate::vulkan::遠方環境の資源::遠方環境の資源;
 use crate::間接照明::{焼き上げ本数の見込み, 焼き始めの記録};
 
 pub(crate) use injection::{焼かせる注入, 解析入力の注入};
@@ -48,10 +45,6 @@ pub(crate) struct 遠方環境の照明資源 {
 }
 
 impl 遠方環境の照明資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<Self, レンダラーError> {
-        create::try_生成する(確保係, 借りる束縛先, シェーダー)
-    }
-
     /// 標準PBRが読む3つの画像のビュー。焼き直しても束縛先が変わらないため、照明問い合わせのセットは
     /// これを生成時に一度だけ結ぶ。
     pub(crate) fn 照明問い合わせへの束縛先(&self) -> 遠方環境の束縛先 {

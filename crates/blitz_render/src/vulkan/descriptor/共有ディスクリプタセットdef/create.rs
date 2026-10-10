@@ -10,16 +10,16 @@ use crate::vulkan::descriptor::{alloc, シーンセットレイアウト};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::uniform::フレームシェーダー定数;
 
-pub(super) fn try_共有ディスクリプタセットを生成する(
-    device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数
-) -> Result<共有ディスクリプタセット, レンダラーError> {
-    let pool = try_プールを生成する(device)?;
-    match try_割り当てて結ぶ(device, pool, レイアウト, シェーダー定数) {
-        Ok(ビューとパス一覧) => Ok(共有ディスクリプタセット { pool, ビューとパス一覧 }),
-        Err(誤り) => {
-            // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_descriptor_pool(pool, None) };
-            Err(誤り)
+impl 共有ディスクリプタセット {
+    pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーError> {
+        let pool = try_プールを生成する(device)?;
+        match try_割り当てて結ぶ(device, pool, レイアウト, シェーダー定数) {
+            Ok(ビューとパス一覧) => Ok(Self { pool, ビューとパス一覧 }),
+            Err(誤り) => {
+                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_descriptor_pool(pool, None) };
+                Err(誤り)
+            }
         }
     }
 }

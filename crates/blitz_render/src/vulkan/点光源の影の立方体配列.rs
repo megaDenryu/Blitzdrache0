@@ -16,8 +16,6 @@ mod 初期レイアウト;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::点光源の影::点光源の影の層の総数;
 
@@ -37,10 +35,6 @@ pub(crate) struct 点光源の影の立方体配列 {
 }
 
 impl 点光源の影の立方体配列 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
-        create::try_生成する(確保係)
-    }
-
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。

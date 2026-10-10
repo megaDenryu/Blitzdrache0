@@ -8,7 +8,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
@@ -19,10 +18,6 @@ pub(super) struct 透過率ディスクリプタ {
 }
 
 impl 透過率ディスクリプタ {
-    pub(super) fn try_new(device: &ash::Device, シェーダー定数一覧: [vk::Buffer; 進行中フレーム数], 書き込み先: vk::ImageView) -> Result<Self, レンダラーError> {
-        create::try_透過率ディスクリプタを生成する(device, シェーダー定数一覧, 書き込み先)
-    }
-
     pub(super) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }

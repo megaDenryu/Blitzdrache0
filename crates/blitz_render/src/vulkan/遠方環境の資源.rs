@@ -21,13 +21,9 @@ pub(crate) mod pass;
 #[path = "遠方環境の資源/probe.rs"]
 mod probe;
 
-use crate::atmosphere::遠方環境の解像度;
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::大気のベイク済み画像の資源::pipeline::生成パイプライン;
-use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 
 pub(in crate::vulkan) use image::遠方環境の立方体画像;
 pub(crate) use inputs::{calc計算の班数, 遠方環境が借りる束縛先, 遠方環境の即時定数, 遠方環境の生成入力, 遠方環境の画像入力};
@@ -40,12 +36,6 @@ pub(crate) struct 遠方環境の資源 {
 }
 
 impl 遠方環境の資源 {
-    pub(crate) fn try_new(
-        確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
-    ) -> Result<Self, レンダラーError> {
-        create::try_生成する(確保係, 解像度, 借りる束縛先, シェーダー)
-    }
-
     pub(crate) fn to画像入力(&self) -> 遠方環境の画像入力 {
         遠方環境の画像入力 {
             画像: self.画像.画像,

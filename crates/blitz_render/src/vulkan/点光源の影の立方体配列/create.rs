@@ -13,30 +13,32 @@ use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>) -> Result<点光源の影の立方体配列, レンダラーError> {
-    let device = 確保係.論理デバイス();
-    let 画像 = try_点光源の影の画像を作る(確保係)?;
-    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::点光源の影の立方体配列) {
-        Ok(memory) => memory,
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_image(画像, None) };
-            return Err(誤り);
-        }
-    };
-    match try_続きを生成する(確保係, 画像) {
-        Ok((立方体配列ビュー, 層別のビュー一覧, sampler)) => Ok(点光源の影の立方体配列 {
-            画像,
-            立方体配列ビュー,
-            層別のビュー一覧,
-            sampler,
-            memory,
-        }),
-        Err(誤り) => {
-            // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`続きを生成する`が後始末済み。
-            unsafe { device.destroy_image(画像, None) };
-            device.メモリを解放する(memory);
-            Err(誤り)
+impl 点光源の影の立方体配列 {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let 画像 = try_点光源の影の画像を作る(確保係)?;
+        let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::点光源の影の立方体配列) {
+            Ok(memory) => memory,
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_image(画像, None) };
+                return Err(誤り);
+            }
+        };
+        match try_続きを生成する(確保係, 画像) {
+            Ok((立方体配列ビュー, 層別のビュー一覧, sampler)) => Ok(Self {
+                画像,
+                立方体配列ビュー,
+                層別のビュー一覧,
+                sampler,
+                memory,
+            }),
+            Err(誤り) => {
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_続きを生成する`が後始末済み。
+                unsafe { device.destroy_image(画像, None) };
+                device.メモリを解放する(memory);
+                Err(誤り)
+            }
         }
     }
 }

@@ -14,30 +14,30 @@ const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
     (束縛番号::new(1), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE),
 ]);
 
-pub(super) fn try_透過率ディスクリプタを生成する(
-    device: &ash::Device, シェーダー定数一覧: [vk::Buffer; 進行中フレーム数], 書き込み先: vk::ImageView
-) -> Result<透過率ディスクリプタ, レンダラーError> {
-    let layout = try_レイアウトを作る(device)?;
-    let pool = match try_プールを作る(device) {
-        Ok(pool) => pool,
-        Err(誤り) => {
-            layout.破棄する(device);
-            return Err(誤り);
+impl 透過率ディスクリプタ {
+    pub(in crate::vulkan::大気のベイク済み画像の資源) fn try_new(device: &ash::Device, シェーダー定数一覧: [vk::Buffer; 進行中フレーム数], 書き込み先: vk::ImageView) -> Result<Self, レンダラーError> {
+        let layout = try_レイアウトを作る(device)?;
+        let pool = match try_プールを作る(device) {
+            Ok(pool) => pool,
+            Err(誤り) => {
+                layout.破棄する(device);
+                return Err(誤り);
+            }
+        };
+        let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
+            Ok(set一覧) => set一覧,
+            Err(誤り) => {
+                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_descriptor_pool(pool, None) };
+                layout.破棄する(device);
+                return Err(誤り);
+            }
+        };
+        for 添字 in フレームスロット添字::全スロット() {
+            書き込む(device, &set一覧[添字.配列添字()], シェーダー定数一覧[添字.配列添字()], 書き込み先);
         }
-    };
-    let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
-        Ok(set一覧) => set一覧,
-        Err(誤り) => {
-            // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_descriptor_pool(pool, None) };
-            layout.破棄する(device);
-            return Err(誤り);
-        }
-    };
-    for 添字 in フレームスロット添字::全スロット() {
-        書き込む(device, &set一覧[添字.配列添字()], シェーダー定数一覧[添字.配列添字()], 書き込み先);
+        Ok(Self { layout, pool, set一覧 })
     }
-    Ok(透過率ディスクリプタ { layout, pool, set一覧 })
 }
 
 fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {

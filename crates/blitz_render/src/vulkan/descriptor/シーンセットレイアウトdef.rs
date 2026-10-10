@@ -15,8 +15,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::texture::材質テクスチャ表のサンプラー::材質テクスチャ表のサンプラー;
 use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
 use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
@@ -33,11 +31,6 @@ pub(crate) struct シーンセットレイアウト {
 }
 
 impl シーンセットレイアウト {
-    /// 材質テクスチャ表の要素数を受け取るのは、それがレイアウトの一部だからである。世代の内容ではこの値を変えない。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト) -> Result<Self, レンダラーError> {
-        create::try_シーンセットレイアウトを組み立てる(確保係, 表容量, 照明束縛)
-    }
-
     pub(crate) fn 照明束縛(&self) -> 照明束縛レイアウト {
         self.照明束縛
     }

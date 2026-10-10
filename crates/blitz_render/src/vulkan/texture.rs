@@ -2,7 +2,7 @@
 //! 生成の局面は`create`が持ち、そこが縮小段の積み方の2系統(GPUのblitで作る / ファイルの全段を転送する)を選ぶ。
 //!
 //! サンプラーを画像ごとに持たないのは、材質テクスチャ表の全画像を1つの固定サンプラーで読むためである
-//! (参照: `table_sampler`)。
+//! (参照: `材質テクスチャ表のサンプラー`)。
 
 #[path = "texture/create.rs"]
 mod create;
@@ -28,11 +28,7 @@ pub(crate) use 縮小段の有無def::縮小段の有無;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::gpu環境::物理デバイス問い合わせ;
-use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::テクスチャ素材def::テクスチャ素材;
 
 pub(crate) struct テクスチャ {
     image: vk::Image,
@@ -41,10 +37,6 @@ pub(crate) struct テクスチャ {
 }
 
 impl テクスチャ {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無) -> Result<Self, レンダラーError> {
-        create::try_テクスチャを生成する(転送係, 問い合わせ, 素材, 縮小段の有無)
-    }
-
     fn from部品(image: vk::Image, memory: vk::DeviceMemory, image_view: vk::ImageView) -> Self {
         Self { image, memory, image_view }
     }

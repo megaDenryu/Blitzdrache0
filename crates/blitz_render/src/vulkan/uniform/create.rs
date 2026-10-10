@@ -7,23 +7,25 @@ use super::{ビュー定数のバイト列, フレームシェーダー定数, �
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn try_フレームシェーダー定数を生成する(確保係: &GPU資源の確保係<'_>) -> Result<フレームシェーダー定数, レンダラーError> {
-    let device = 確保係.論理デバイス();
-    let ビュー = 定数バッファ::try_new(確保係, ビュー定数のバイト列::バイト長)?;
-    let 多段影 = match 定数バッファ::try_new(確保係, 多段影定数のバイト列::バイト長) {
-        Ok(値) => 値,
-        Err(誤り) => {
-            ビュー.破棄する(device);
-            return Err(誤り);
-        }
-    };
-    let 空パス = match 定数バッファ::try_new(確保係, 空パス定数のバイト列::バイト長) {
-        Ok(値) => 値,
-        Err(誤り) => {
-            多段影.破棄する(device);
-            ビュー.破棄する(device);
-            return Err(誤り);
-        }
-    };
-    Ok(フレームシェーダー定数 { ビュー, 多段影, 空パス })
+impl フレームシェーダー定数 {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
+        let device = 確保係.論理デバイス();
+        let ビュー = 定数バッファ::try_new(確保係, ビュー定数のバイト列::バイト長)?;
+        let 多段影 = match 定数バッファ::try_new(確保係, 多段影定数のバイト列::バイト長) {
+            Ok(値) => 値,
+            Err(誤り) => {
+                ビュー.破棄する(device);
+                return Err(誤り);
+            }
+        };
+        let 空パス = match 定数バッファ::try_new(確保係, 空パス定数のバイト列::バイト長) {
+            Ok(値) => 値,
+            Err(誤り) => {
+                多段影.破棄する(device);
+                ビュー.破棄する(device);
+                return Err(誤り);
+            }
+        };
+        Ok(Self { ビュー, 多段影, 空パス })
+    }
 }

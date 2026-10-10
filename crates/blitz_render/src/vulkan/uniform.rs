@@ -39,7 +39,6 @@ mod 空パス定数の書込指示tests;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
 use 定数バッファdef::定数バッファ;
@@ -55,10 +54,6 @@ pub(crate) struct フレームシェーダー定数 {
 }
 
 impl フレームシェーダー定数 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
-        create::try_フレームシェーダー定数を生成する(確保係)
-    }
-
     pub(crate) fn ビュー定数のバッファ(&self, フレーム添字: フレームスロット添字) -> vk::Buffer {
         self.ビュー.フレームスロットのバッファ(フレーム添字)
     }
