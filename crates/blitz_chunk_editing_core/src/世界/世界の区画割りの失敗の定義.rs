@@ -5,7 +5,7 @@ use blitz_math::メートル;
 
 /// 世界の区画割りの失敗とは、渡したチャンクの1辺の長さ・チャンク数・格子解像度が世界の区画割りとして使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 世界の区画割りの失敗 {
+pub enum 世界の区画割りの生成Error {
     /// チャンクの1辺の長さが0以下か有限でない。
     #[error("チャンクの1辺の長さ{一辺の長さ:?}が正の有限値でない")]
     一辺の長さが正の有限値でない {
@@ -23,5 +23,5 @@ pub enum 世界の区画割りの失敗 {
     },
 }
 
-impl M不変Data for 世界の区画割りの失敗 {}
-impl MValueObject for 世界の区画割りの失敗 {}
+impl M不変Data for 世界の区画割りの生成Error {}
+impl MValueObject for 世界の区画割りの生成Error {}

@@ -10,7 +10,7 @@ use crate::{建物を確かめられない理由, 散布を確かめられない
 
 /// 世界のファイルのコマンドを確かめられない理由とは、世界のファイルのコマンドを今のファイルへ適用できない理由を、資源ごとの選択肢で表したもののことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 世界のファイルのコマンドを確かめられない理由 {
+pub enum 世界のファイルのコマンドの確認Error {
     /// 造成のコマンドを適用できない。
     #[error(transparent)]
     造成(#[from] 造成を確かめられない理由),
@@ -31,5 +31,5 @@ pub enum 世界のファイルのコマンドを確かめられない理由 {
     見下ろし図(#[from] 見下ろし図のコマンドを確かめられない理由),
 }
 
-impl M不変Data for 世界のファイルのコマンドを確かめられない理由 {}
-impl MValueObject for 世界のファイルのコマンドを確かめられない理由 {}
+impl M不変Data for 世界のファイルのコマンドの確認Error {}
+impl MValueObject for 世界のファイルのコマンドの確認Error {}

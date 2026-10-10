@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::地表材質::材質のコマンド;
 use blitz_chunk_editing_core::見下ろし図::見下ろし図のコマンド;
-use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのコマンド, 世界のファイルのコマンドを確かめられない理由};
+use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 世界のファイルのコマンドの確認Error};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{インスペクターのパネルを組む, 道具のボタンの説明};
 use sengen_egui::{ノード, 子};
@@ -34,7 +34,7 @@ impl チャンク編集のパネルが求める操作 {
     /// 開いているファイルの、材料の編集中のチャンクへ効く世界のファイルのコマンドにする。選んでいる建物へ効く操作で建物を選んでいなければ無い。コマンドを作れなければ理由を返す。
     pub fn 世界のファイルのコマンドにする(
         self, ファイル: &世界のファイル, 材料: &コマンドにするための入力
-    ) -> Result<Option<世界のファイルのコマンド>, 世界のファイルのコマンドを確かめられない理由> {
+    ) -> Result<Option<世界のファイルCommand>, 世界のファイルのコマンドの確認Error> {
         match self {
             Self::急勾配を岩肌へ焼く => Ok(Some(材質のコマンド::急勾配を岩肌へ焼く { 範囲: 材料.編集中().範囲() }.into())),
             Self::道路(道路の操作) => Ok(Some(道路の操作.into世界のファイルのコマンド(ファイル, 材料.編集中()))),

@@ -6,7 +6,7 @@ use crate::建物を確かめられない理由;
 
 /// 建物の区画を読めない理由とは、建物の区画の中の建物1件が、置ける建物の表に無い定義を指すか、識別子が UTF-8 でないか、値が配置の検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 建物の区画を読めない理由 {
+pub enum 建物の区画の読み込みError {
     /// 建物定義の識別子が、置ける建物の表に無い。
     #[error("チャンク({東西の番号}, {南北の番号})の{建物の番号}番目の建物は、置ける建物の表に無い未知の建物定義を指す")]
     未知の建物定義 {
@@ -32,5 +32,5 @@ pub enum 建物の区画を読めない理由 {
     値が不正(建物を確かめられない理由),
 }
 
-impl M不変Data for 建物の区画を読めない理由 {}
-impl MValueObject for 建物の区画を読めない理由 {}
+impl M不変Data for 建物の区画の読み込みError {}
+impl MValueObject for 建物の区画の読み込みError {}

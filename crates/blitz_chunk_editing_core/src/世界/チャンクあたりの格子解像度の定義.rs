@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::世界の区画割りの失敗;
+use crate::世界の区画割りの生成Error;
 
 /// チャンクあたりの格子解像度とは、1つのチャンクの1辺を区切る升目の数のことであり、2の冪である。チャンクの1辺の格子点の数は、これに1を足した数である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -14,9 +14,9 @@ impl MValueObject for チャンクあたりの格子解像度 {}
 
 impl チャンクあたりの格子解像度 {
     /// 升目の数が2の冪であることを確かめて作る。
-    pub fn 生成する(升目の数: u16) -> Result<Self, 世界の区画割りの失敗> {
+    pub fn try_new(升目の数: u16) -> Result<Self, 世界の区画割りの生成Error> {
         if !升目の数.is_power_of_two() {
-            return Err(世界の区画割りの失敗::格子解像度が2の冪でない { 升目の数 });
+            return Err(世界の区画割りの生成Error::格子解像度が2の冪でない { 升目の数 });
         }
         Ok(Self(升目の数))
     }

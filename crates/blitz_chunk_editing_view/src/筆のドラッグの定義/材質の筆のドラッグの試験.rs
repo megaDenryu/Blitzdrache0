@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_chunk_editing_core::地表材質::{地表材質の層, 材質のコマンド};
-use blitz_chunk_editing_core::{世界のファイルのコマンド, 書き換えた資源Kind};
+use blitz_chunk_editing_core::{世界のファイルCommand, 書き換えた資源Kind};
 
 use crate::筆の試験の段取り::{原点の編集中のチャンク, 平らなファイルを開く, 東の点};
 use crate::{シフトキーの状態, 使っている筆, 材質の筆の設定, 材質の筆の設定の変更, 筆のドラッグ, 筆の設定};
@@ -24,7 +24,7 @@ fn 材質の筆のドラッグは仮の材質だけを変え離すと材質の�
     assert_ne!(&仮の材質, 開いた.ファイル().材質の格子(), "押しても仮の材質が変わっていない");
 
     let コマンド = ドラッグ.離す(&開いた).unwrap().unwrap();
-    assert!(matches!(&コマンド, 世界のファイルのコマンド::材質(材質のコマンド::塗る { 筆跡, .. }) if 筆跡.押し当ての列().len() == 2));
+    assert!(matches!(&コマンド, 世界のファイルCommand::材質(材質のコマンド::塗る { 筆跡, .. }) if 筆跡.押し当ての列().len() == 2));
     開いた.applyコマンド(コマンド).unwrap();
     assert_eq!(開いた.ファイル().材質の格子(), &仮の材質);
 }

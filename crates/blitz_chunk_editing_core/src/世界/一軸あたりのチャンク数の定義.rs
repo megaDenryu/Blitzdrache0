@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::世界の区画割りの失敗;
+use crate::世界の区画割りの生成Error;
 
 /// 一軸あたりのチャンク数とは、世界の区画割りが東西と南北のそれぞれに並べるチャンクの数のことであり、1以上である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -13,9 +13,9 @@ impl MValueObject for 一軸あたりのチャンク数 {}
 
 impl 一軸あたりのチャンク数 {
     /// 数が1以上であることを確かめて作る。
-    pub fn 生成する(数: u16) -> Result<Self, 世界の区画割りの失敗> {
+    pub fn try_new(数: u16) -> Result<Self, 世界の区画割りの生成Error> {
         if 数 == 0 {
-            return Err(世界の区画割りの失敗::チャンク数が0);
+            return Err(世界の区画割りの生成Error::チャンク数が0);
         }
         Ok(Self(数))
     }
