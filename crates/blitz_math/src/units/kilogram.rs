@@ -10,7 +10,7 @@ pub struct キログラム(f32);
 
 impl キログラム {
     /// 負と非有限を型付きエラーで拒む。0は許す。
-    pub fn new(値: f32) -> Result<Self, 質量の生成Error> {
+    pub fn try_new(値: f32) -> Result<Self, 質量の生成Error> {
         質量の量として検査する(値).map(Self)
     }
 
@@ -31,17 +31,17 @@ mod tests {
 
     #[test]
     fn 正の質量の逆数は逆質量になる() {
-        assert_eq!(キログラム::new(4.0).and_then(|質量| 質量.逆質量()), 逆キログラム::new(0.25));
+        assert_eq!(キログラム::try_new(4.0).and_then(|質量| 質量.逆質量()), 逆キログラム::new(0.25));
     }
 
     #[test]
     fn 質量0の逆数は拒む() {
-        assert_eq!(キログラム::new(0.0).and_then(|質量| 質量.逆質量()), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
+        assert_eq!(キログラム::try_new(0.0).and_then(|質量| 質量.逆質量()), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
     }
 
     #[test]
     fn 負と非数を拒む() {
-        assert_eq!(キログラム::new(-1.0), Err(質量の生成Error::負の値 { 値: -1.0 }));
-        assert!(matches!(キログラム::new(f32::NAN), Err(質量の生成Error::非有限値 { .. })));
+        assert_eq!(キログラム::try_new(-1.0), Err(質量の生成Error::負の値 { 値: -1.0 }));
+        assert!(matches!(キログラム::try_new(f32::NAN), Err(質量の生成Error::非有限値 { .. })));
     }
 }

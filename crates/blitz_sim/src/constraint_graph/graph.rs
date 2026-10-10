@@ -15,7 +15,7 @@ pub struct 拘束グラフ {
 
 impl 拘束グラフ {
     /// 範囲外の添字を持つ拘束と、u32に収まらない数を型付きエラーで拒む。
-    pub fn new(点一覧: Vec<点自由度の初期状態>, 拘束一覧: Vec<添字付き距離拘束>) -> Result<Self, 拘束グラフの生成Error> {
+    pub fn try_new(点一覧: Vec<点自由度の初期状態>, 拘束一覧: Vec<添字付き距離拘束>) -> Result<Self, 拘束グラフの生成Error> {
         if u32::try_from(点一覧.len()).is_err() {
             return Err(拘束グラフの生成Error::点の数が過大 { 点の数: 点一覧.len() });
         }

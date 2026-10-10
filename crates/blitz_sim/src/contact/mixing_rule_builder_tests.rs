@@ -16,11 +16,11 @@ use super::surface_property::表面物性;
 #[test]
 fn 値域を破る係数の組を生成が拒む() {
     assert_eq!(
-        表面物性::new(摩擦係数::new(0.3).unwrap(), 摩擦係数::new(0.5).unwrap(), 反発係数::零()),
+        表面物性::try_new(摩擦係数::try_new(0.3).unwrap(), 摩擦係数::try_new(0.5).unwrap(), 反発係数::零()),
         Err(接触物性の生成Error::動摩擦係数が静止摩擦係数を超えている { 静止摩擦係数: 0.3, 動摩擦係数: 0.5 })
     );
-    assert_eq!(反発係数::new(1.5), Err(接触物性の生成Error::反発係数が値域の外 { 値: 1.5 }));
-    assert_eq!(摩擦係数::new(-0.1), Err(接触物性の生成Error::摩擦係数が値域の外 { 値: -0.1 }));
+    assert_eq!(反発係数::try_new(1.5), Err(接触物性の生成Error::反発係数が値域の外 { 値: 1.5 }));
+    assert_eq!(摩擦係数::try_new(-0.1), Err(接触物性の生成Error::摩擦係数が値域の外 { 値: -0.1 }));
 }
 
 #[test]

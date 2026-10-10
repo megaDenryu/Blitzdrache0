@@ -11,7 +11,7 @@ use super::error::直方体の生成Error;
 use super::half_extent::直方体の軸ごとの半分の長さ;
 
 fn 半分の長さを組む(成分: [f32; 3]) -> Result<直方体の軸ごとの半分の長さ, 直方体の生成Error> {
-    直方体の軸ごとの半分の長さ::new(成分.map(メートル::new))
+    直方体の軸ごとの半分の長さ::try_new(成分.map(メートル::new))
 }
 
 #[test]

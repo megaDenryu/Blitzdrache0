@@ -10,7 +10,7 @@ pub struct 流体粒子 {
 }
 
 impl 流体粒子 {
-    pub fn new(位置: [f32; 3], 速度: [f32; 3], 質量: f32) -> Result<Self, 粒子法流体の計算条件の生成Error> {
+    pub fn try_new(位置: [f32; 3], 速度: [f32; 3], 質量: f32) -> Result<Self, 粒子法流体の計算条件の生成Error> {
         if 位置.iter().any(|成分| !成分.is_finite()) {
             return Err(粒子法流体の計算条件の生成Error::粒子ベクトルが不正 { 項目: "位置" });
         }

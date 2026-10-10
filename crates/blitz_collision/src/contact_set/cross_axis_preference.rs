@@ -27,7 +27,7 @@ pub struct 外積の軸へ切り替える優位幅メートル {
 
 impl 外積の軸へ切り替える優位幅メートル {
     /// 0以上の有限値であることを確かめて作る。負の値と有限でない値は型付きエラーで拒む。
-    pub fn new(値: f64) -> Result<Self, 接触点集合の問い合わせError> {
+    pub fn try_new(値: f64) -> Result<Self, 接触点集合の問い合わせError> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(接触点集合の問い合わせError::外積の軸へ切り替える優位幅が負であるか有限でない);
         }

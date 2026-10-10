@@ -37,7 +37,7 @@ pub use colored_constraints::布の彩色済み拘束;
 pub use data::布データ;
 pub use distance_constraint::{距離拘束, 距離拘束Kind};
 pub use error::布の生成Error;
-pub use generate::布を生成する;
+pub use generate::try_from布の生成条件;
 pub use material::布の物性;
 pub use particle::粒子;
 pub use reference::{布の参照計算, 布の参照計算の条件, 布の参照計算Error, 曲げの違反の統計};

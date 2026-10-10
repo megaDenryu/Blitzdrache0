@@ -19,11 +19,11 @@ fn 変位を作る(x: f32, y: f32, z: f32) -> 変位<ローカル> {
 
 #[test]
 fn 単位長から離れた成分と非有限の成分を拒み単位長の成分を受け入れる() {
-    assert!(姿勢::new(0.0, 0.0, 0.0, 1.0).is_ok());
-    assert!(姿勢::new(0.0, 0.0, 0.0, 1.0 + 5.0e-5).is_ok());
-    assert!(matches!(姿勢::new(0.0, 0.0, 0.0, 1.001), Err(姿勢の生成Error::単位長でない { .. })));
-    assert!(matches!(姿勢::new(0.0, 0.0, 0.0, 0.0), Err(姿勢の生成Error::単位長でない { .. })));
-    assert!(matches!(姿勢::new(f32::NAN, 0.0, 0.0, 1.0), Err(姿勢の生成Error::非有限成分 { .. })));
+    assert!(姿勢::try_new(0.0, 0.0, 0.0, 1.0).is_ok());
+    assert!(姿勢::try_new(0.0, 0.0, 0.0, 1.0 + 5.0e-5).is_ok());
+    assert!(matches!(姿勢::try_new(0.0, 0.0, 0.0, 1.001), Err(姿勢の生成Error::単位長でない { .. })));
+    assert!(matches!(姿勢::try_new(0.0, 0.0, 0.0, 0.0), Err(姿勢の生成Error::単位長でない { .. })));
+    assert!(matches!(姿勢::try_new(f32::NAN, 0.0, 0.0, 1.0), Err(姿勢の生成Error::非有限成分 { .. })));
 }
 
 #[test]

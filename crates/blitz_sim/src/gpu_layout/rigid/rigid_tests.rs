@@ -18,9 +18,9 @@ const 剛体実行状態1件のバイト数の写し: usize = 16;
 pub(super) fn 三つの剛体の台帳() -> 剛体の台帳 {
     let 配置 = 配置::new(
         位置::<ワールド>::new(メートル::new(1.0), メートル::new(2.0), メートル::new(3.0)),
-        姿勢::new(0.0, std::f32::consts::FRAC_1_SQRT_2, 0.0, std::f32::consts::FRAC_1_SQRT_2).unwrap(),
+        姿勢::try_new(0.0, std::f32::consts::FRAC_1_SQRT_2, 0.0, std::f32::consts::FRAC_1_SQRT_2).unwrap(),
     );
-    let 質量特性 = 質量特性::一様な箱(キログラム::new(2.0).unwrap(), メートル::new(1.0), メートル::new(2.0), メートル::new(3.0)).unwrap();
+    let 質量特性 = 質量特性::一様な箱(キログラム::try_new(2.0).unwrap(), メートル::new(1.0), メートル::new(2.0), メートル::new(3.0)).unwrap();
     let 速度 = 運動状態::new(
         速度::成分から生成する(メートル毎秒::new(0.5), メートル毎秒::new(-1.0), メートル毎秒::new(0.0)),
         角速度::成分から生成する(ラジアン毎秒::new(0.0), ラジアン毎秒::new(3.0), ラジアン毎秒::new(0.25)),

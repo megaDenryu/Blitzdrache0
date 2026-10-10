@@ -15,7 +15,7 @@ pub struct 接触を解く品質の設定 {
 
 impl 接触を解く品質の設定 {
     /// 2つの回数から作る。どちらも0は解かないことを意味するため拒む。
-    pub fn new(位置の反復回数: u32, 速度段階の巡回数: u32) -> Result<Self, 接触を解く品質の生成Error> {
+    pub fn try_new(位置の反復回数: u32, 速度段階の巡回数: u32) -> Result<Self, 接触を解く品質の生成Error> {
         if 位置の反復回数 == 0 {
             return Err(接触を解く品質の生成Error::位置の反復回数が零);
         }

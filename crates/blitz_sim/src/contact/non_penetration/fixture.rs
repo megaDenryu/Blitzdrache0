@@ -34,7 +34,7 @@ pub(in crate::contact) fn 試験の特徴の識別() -> 接触の特徴の識別
 }
 
 pub(in crate::contact) fn 解き方を作る(コンプライアンスの値: f32) -> 非貫通の解き方 {
-    非貫通の解き方::new(コンプライアンス::new(コンプライアンスの値).unwrap(), 形の最小の厚み::new(メートル::new(試験の形の最小の厚み)).unwrap())
+    非貫通の解き方::new(コンプライアンス::try_new(コンプライアンスの値).unwrap(), 形の最小の厚み::try_new(メートル::new(試験の形の最小の厚み)).unwrap())
 }
 
 // 剛体第1と剛体第2の識別子を台帳から発行し、下向きの法線と硬い接触を持つ引数を作る。局所点と符号付き貫通量は呼び出し側が差し替える。
@@ -90,7 +90,7 @@ pub(in crate::contact) fn 姿勢と高さを持つ参加者(姿勢: 姿勢, 高�
 
 // z軸まわりに四分の一回転した姿勢。重心局所のx軸に置いた接触点の腕を、下向きの接触法線と平行な向きへ移す。
 pub(in crate::contact) fn z軸まわりの四分の一回転の姿勢() -> 姿勢 {
-    姿勢::new(0.0, 0.0, std::f32::consts::FRAC_1_SQRT_2, std::f32::consts::FRAC_1_SQRT_2).unwrap()
+    姿勢::try_new(0.0, 0.0, std::f32::consts::FRAC_1_SQRT_2, std::f32::consts::FRAC_1_SQRT_2).unwrap()
 }
 
 pub(in crate::contact) fn 動かせない参加者(高さ: f32) -> 姿勢自由度の参加者 {

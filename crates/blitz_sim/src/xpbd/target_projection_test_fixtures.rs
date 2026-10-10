@@ -19,8 +19,8 @@ pub(super) fn 逆質量を生成する(値: f32) -> 逆キログラム {
 }
 
 pub(super) fn 目標拘束の一刻みの係数を生成する(コンプライアンス: f32, 刻み幅の秒: f32) -> 目標拘束の一刻みの係数 {
-    let 引数 = 目標拘束の引数::new(コンプライアンス::new(コンプライアンス).unwrap_or_else(|誤り| panic!("{誤り}")));
-    let 刻み幅 = 刻み幅::new(秒::new(刻み幅の秒)).unwrap_or_else(|誤り| panic!("{誤り}"));
+    let 引数 = 目標拘束の引数::new(コンプライアンス::try_new(コンプライアンス).unwrap_or_else(|誤り| panic!("{誤り}")));
+    let 刻み幅 = 刻み幅::try_new(秒::new(刻み幅の秒)).unwrap_or_else(|誤り| panic!("{誤り}"));
     引数.try_calc刻み幅で解く係数(刻み幅).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
 

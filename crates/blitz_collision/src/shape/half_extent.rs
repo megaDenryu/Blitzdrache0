@@ -28,7 +28,7 @@ pub struct 直方体の軸ごとの半分の長さ {
 
 impl 直方体の軸ごとの半分の長さ {
     /// 負の長さ・有限でない長さ・上限を越えた長さ・2軸以上が0の退化した組を型付きエラーで拒む。
-    pub fn new(成分: [メートル; 3]) -> Result<Self, 直方体の生成Error> {
+    pub fn try_new(成分: [メートル; 3]) -> Result<Self, 直方体の生成Error> {
         for (軸, 値) in 軸名一覧.into_iter().zip(成分) {
             if !値.値().is_finite() || 値.値() < 0.0 {
                 return Err(直方体の生成Error::半分の長さが負か非有限 { 軸 });

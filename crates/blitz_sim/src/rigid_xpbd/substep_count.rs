@@ -7,7 +7,7 @@ use super::error::剛体の参照計算Error;
 pub struct 細分数(u32);
 
 impl 細分数 {
-    pub fn new(値: u32) -> Result<Self, 剛体の参照計算Error> {
+    pub fn try_new(値: u32) -> Result<Self, 剛体の参照計算Error> {
         if 値 == 0 {
             return Err(剛体の参照計算Error::細分数が零);
         }

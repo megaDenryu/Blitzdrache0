@@ -9,7 +9,7 @@ pub(super) struct 剛体のバイト列の読み手<'a> {
 }
 
 impl<'a> 剛体のバイト列の読み手<'a> {
-    pub(super) fn new(バイト列: &'a [u8], 件のバイト数: usize) -> Result<Self, 剛体レイアウトの読み取りError> {
+    pub(super) fn try_new(バイト列: &'a [u8], 件のバイト数: usize) -> Result<Self, 剛体レイアウトの読み取りError> {
         if !バイト列.len().is_multiple_of(件のバイト数) {
             return Err(剛体レイアウトの読み取りError::バイト数が1件の倍数でない {
                 バイト数: バイト列.len(),

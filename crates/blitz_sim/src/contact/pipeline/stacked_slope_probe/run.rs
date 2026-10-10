@@ -40,7 +40,7 @@ fn 下り向きの変位(場面: &坂の上の二段の箱の場面) -> (f32, f3
 }
 
 pub(in crate::contact::pipeline) fn 一つの適用規則を綴る(見出し: &str, 適用規則: 試験の許容差の適用規則) {
-    let Ok(摩擦) = 摩擦係数::new(0.6) else {
+    let Ok(摩擦) = 摩擦係数::try_new(0.6) else {
         panic!("摩擦係数を作れない");
     };
     let mut 場面 = 坂の上の二段の箱の場面::new(0.55, 摩擦);

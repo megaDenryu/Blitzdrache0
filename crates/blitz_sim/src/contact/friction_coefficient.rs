@@ -12,7 +12,7 @@ pub struct 摩擦係数(f32);
 
 impl 摩擦係数 {
     /// 負と非有限を型付きエラーで拒む。0は摩擦の無い表面として許す。
-    pub fn new(値: f32) -> Result<Self, 接触物性の生成Error> {
+    pub fn try_new(値: f32) -> Result<Self, 接触物性の生成Error> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(接触物性の生成Error::摩擦係数が値域の外 { 値 });
         }

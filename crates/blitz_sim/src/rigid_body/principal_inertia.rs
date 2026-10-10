@@ -55,7 +55,7 @@ pub struct 主慣性と主軸 {
 
 impl 主慣性と主軸 {
     /// 正値と三角不等式の破れを型付きエラーで拒む。
-    pub fn new(主慣性: 主慣性, 主軸: クォータニオン<主軸, ローカル>) -> Result<Self, 質量特性の生成Error> {
+    pub fn try_new(主慣性: 主慣性, 主軸: クォータニオン<主軸, ローカル>) -> Result<Self, 質量特性の生成Error> {
         let 逆主慣性 = 主慣性.try_calc逆主慣性()?;
         Ok(Self {
             主慣性,

@@ -15,7 +15,7 @@ pub struct 曲げのコンプライアンス(f32);
 
 impl 曲げのコンプライアンス {
     /// 負と非有限を型付きエラーで拒む。0は硬い曲げとして許す。
-    pub fn new(値: f32) -> Result<Self, 曲げのコンプライアンスの生成Error> {
+    pub fn try_new(値: f32) -> Result<Self, 曲げのコンプライアンスの生成Error> {
         if !値.is_finite() {
             return Err(曲げのコンプライアンスの生成Error::非有限値 { 値 });
         }
@@ -35,7 +35,7 @@ impl 曲げのコンプライアンス {
     pub fn 刻み依存量(&self, 刻み幅: 刻み幅) -> Result<逆キログラム平方メートル, 曲げのコンプライアンスの生成Error> {
         let 刻み = 刻み幅.秒().値();
         let 値 = self.0 / (刻み * 刻み);
-        逆キログラム平方メートル::new(値).map_err(|_| 曲げのコンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
+        逆キログラム平方メートル::try_new(値).map_err(|_| 曲げのコンプライアンスの生成Error::刻み依存量が範囲を外れた { 値 })
     }
 
     /// 境界向けの生値取り出し。ドメインAPI内部では使わない。
@@ -63,10 +63,10 @@ mod tests {
 
     #[test]
     fn 刻み依存量は刻み幅の2乗で割った量になり負と非有限は拒む() {
-        let 刻み幅 = 刻み幅::new(秒::new(0.5)).unwrap();
-        assert_eq!(曲げのコンプライアンス::new(0.5).unwrap().刻み依存量(刻み幅), Ok(逆キログラム平方メートル::new(2.0).unwrap()));
+        let 刻み幅 = 刻み幅::try_new(秒::new(0.5)).unwrap();
+        assert_eq!(曲げのコンプライアンス::try_new(0.5).unwrap().刻み依存量(刻み幅), Ok(逆キログラム平方メートル::try_new(2.0).unwrap()));
         assert!(曲げのコンプライアンス::硬い().刻み依存量(刻み幅).unwrap().零か());
-        assert_eq!(曲げのコンプライアンス::new(-0.1), Err(曲げのコンプライアンスの生成Error::負の値 { 値: -0.1 }));
-        assert!(matches!(曲げのコンプライアンス::new(f32::INFINITY), Err(曲げのコンプライアンスの生成Error::非有限値 { .. })));
+        assert_eq!(曲げのコンプライアンス::try_new(-0.1), Err(曲げのコンプライアンスの生成Error::負の値 { 値: -0.1 }));
+        assert!(matches!(曲げのコンプライアンス::try_new(f32::INFINITY), Err(曲げのコンプライアンスの生成Error::非有限値 { .. })));
     }
 }
