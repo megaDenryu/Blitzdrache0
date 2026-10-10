@@ -8,7 +8,8 @@ use std::collections::BTreeSet;
 use blitz_math::{メートル, 逆キログラム};
 
 use super::error::拘束グラフの生成Error;
-use super::irregular::{try_不規則な拘束グラフを作る, 不規則グラフの生成条件};
+use super::graph::拘束グラフ;
+use super::irregular::不規則グラフの生成条件;
 use crate::xpbd::コンプライアンス;
 
 pub(super) fn 検査の不規則の仕様(点の数: u32) -> 不規則グラフの生成条件 {
@@ -23,8 +24,8 @@ pub(super) fn 検査の不規則の仕様(点の数: u32) -> 不規則グラフ�
 
 #[test]
 fn 同じ種からは同じグラフが出て接続数は不均一である() {
-    let 一回目 = try_不規則な拘束グラフを作る(&検査の不規則の仕様(256)).unwrap();
-    let 二回目 = try_不規則な拘束グラフを作る(&検査の不規則の仕様(256)).unwrap();
+    let 一回目 = 拘束グラフ::try_from不規則グラフの生成条件(&検査の不規則の仕様(256)).unwrap();
+    let 二回目 = 拘束グラフ::try_from不規則グラフの生成条件(&検査の不規則の仕様(256)).unwrap();
     assert_eq!(一回目, 二回目);
     let 接続数 = 一回目.点ごとの接続数();
     let 種類: BTreeSet<u32> = 接続数.iter().copied().collect();
@@ -35,7 +36,7 @@ fn 同じ種からは同じグラフが出て接続数は不均一である() {
 
 #[test]
 fn 同じ対は2度張られず静止長は初期の距離に等しい() {
-    let グラフ = try_不規則な拘束グラフを作る(&検査の不規則の仕様(256)).unwrap();
+    let グラフ = 拘束グラフ::try_from不規則グラフの生成条件(&検査の不規則の仕様(256)).unwrap();
     let mut 対の集合 = BTreeSet::new();
     for 拘束 in グラフ.拘束一覧() {
         assert!(拘束.a < 拘束.b);
@@ -47,5 +48,8 @@ fn 同じ対は2度張られず静止長は初期の距離に等しい() {
 
 #[test]
 fn 接続数の上限以下の点の数は拒む() {
-    assert!(matches!(try_不規則な拘束グラフを作る(&検査の不規則の仕様(12)), Err(拘束グラフの生成Error::不規則グラフの点が少なすぎる { 点の数: 12, .. })));
+    assert!(matches!(
+        拘束グラフ::try_from不規則グラフの生成条件(&検査の不規則の仕様(12)),
+        Err(拘束グラフの生成Error::不規則グラフの点が少なすぎる { 点の数: 12, .. })
+    ));
 }

@@ -19,6 +19,3 @@ mod 表面流のバイト列;
 #[cfg(test)]
 #[path = "gpuレイアウト/表面流のバイト列tests.rs"]
 mod 表面流のバイト列tests;
-
-pub use 粒子のバイト列::to粒子バイト列;
-pub use 表面流のバイト列::to表面流バイト列;

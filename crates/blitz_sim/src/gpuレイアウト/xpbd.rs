@@ -14,8 +14,8 @@ mod target;
 #[path = "xpbd/目標拘束tests.rs"]
 mod 目標拘束tests;
 
-pub use bending::{to曲げ拘束の引数バイト列, 曲げ拘束1件のバイト数};
-pub use target::{to目標位置の初期バイト列, to目標拘束の引数バイト列, 目標位置1件のバイト数, 目標拘束1件のバイト数};
+pub use bending::曲げ拘束1件のバイト数;
+pub use target::{目標位置1件のバイト数, 目標拘束1件のバイト数};
 
 use crate::拘束グラフ::{拘束グラフ, 点ごとの拘束の隣接表};
 
@@ -23,26 +23,28 @@ pub const 点1件のバイト数: usize = 16;
 pub const 拘束1件のバイト数: usize = 16;
 pub const ラグランジュ乗数1件のバイト数: usize = 4;
 
-pub fn to点の状態バイト列(グラフ: &拘束グラフ) -> Vec<u8> {
-    let mut バイト列 = Vec::with_capacity(グラフ.点の数() * 点1件のバイト数);
-    for 点 in グラフ.点一覧() {
-        for 成分 in [点.位置.x(), 点.位置.y(), 点.位置.z()] {
-            バイト列.extend_from_slice(&成分.値().to_le_bytes());
+impl 拘束グラフ {
+    pub fn to点の状態バイト列(&self) -> Vec<u8> {
+        let mut バイト列 = Vec::with_capacity(self.点の数() * 点1件のバイト数);
+        for 点 in self.点一覧() {
+            for 成分 in [点.位置.x(), 点.位置.y(), 点.位置.z()] {
+                バイト列.extend_from_slice(&成分.値().to_le_bytes());
+            }
+            バイト列.extend_from_slice(&点.逆質量.値().to_le_bytes());
         }
-        バイト列.extend_from_slice(&点.逆質量.値().to_le_bytes());
+        バイト列
     }
-    バイト列
-}
 
-pub fn to拘束の引数バイト列(グラフ: &拘束グラフ) -> Vec<u8> {
-    let mut バイト列 = Vec::with_capacity(グラフ.拘束の数() * 拘束1件のバイト数);
-    for 拘束 in グラフ.拘束一覧() {
-        バイト列.extend_from_slice(&拘束.a.値().to_le_bytes());
-        バイト列.extend_from_slice(&拘束.b.値().to_le_bytes());
-        バイト列.extend_from_slice(&拘束.引数.静止長.値().値().to_le_bytes());
-        バイト列.extend_from_slice(&拘束.引数.コンプライアンス.値().to_le_bytes());
+    pub fn to拘束の引数バイト列(&self) -> Vec<u8> {
+        let mut バイト列 = Vec::with_capacity(self.拘束の数() * 拘束1件のバイト数);
+        for 拘束 in self.拘束一覧() {
+            バイト列.extend_from_slice(&拘束.a.値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.b.値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.引数.静止長.値().値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.引数.コンプライアンス.値().to_le_bytes());
+        }
+        バイト列
     }
-    バイト列
 }
 
 /// 拘束ごとのラグランジュ乗数の初期値。物理刻みの開始時にGPUが零へ戻すため、初期値も零である(判断5)。
@@ -51,14 +53,16 @@ pub fn toラグランジュ乗数の初期バイト列(拘束の数: usize) -> V
     vec![0u8; 拘束の数 * ラグランジュ乗数1件のバイト数]
 }
 
-/// 隣接表の区間の開始の並び。長さは点の数 + 1である。
-pub fn to隣接の区間バイト列(隣接表: &点ごとの拘束の隣接表) -> Vec<u8> {
-    to語の並びのバイト列(隣接表.区間の開始一覧().iter().copied())
-}
+impl 点ごとの拘束の隣接表 {
+    /// 隣接表の区間の開始の並び。長さは点の数 + 1である。
+    pub fn to隣接の区間バイト列(&self) -> Vec<u8> {
+        to語の並びのバイト列(self.区間の開始一覧().iter().copied())
+    }
 
-/// 隣接表の項目の並び。1語が拘束添字の2倍に側を足した値である(`隣接の項目::一語へ符号化する`)。
-pub fn to隣接の項目バイト列(隣接表: &点ごとの拘束の隣接表) -> Vec<u8> {
-    to語の並びのバイト列(隣接表.項目一覧().iter().map(|項目| 項目.一語へ符号化する()))
+    /// 隣接表の項目の並び。1語が拘束添字の2倍に側を足した値である(`隣接の項目::一語へ符号化する`)。
+    pub fn to隣接の項目バイト列(&self) -> Vec<u8> {
+        to語の並びのバイト列(self.項目一覧().iter().map(|項目| 項目.一語へ符号化する()))
+    }
 }
 
 fn to語の並びのバイト列(語一覧: impl Iterator<Item = u32>) -> Vec<u8> {

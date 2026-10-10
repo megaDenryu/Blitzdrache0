@@ -6,14 +6,16 @@ use crate::拘束グラフ::曲げ拘束の彩色;
 
 pub const 曲げ拘束1件のバイト数: usize = 24;
 
-pub fn to曲げ拘束の引数バイト列(彩色: &曲げ拘束の彩色) -> Vec<u8> {
-    let mut バイト列 = Vec::with_capacity(彩色.拘束の数() * 曲げ拘束1件のバイト数);
-    for 拘束 in 彩色.拘束一覧() {
-        for 点 in 拘束.点一覧() {
-            バイト列.extend_from_slice(&点.値().to_le_bytes());
+impl 曲げ拘束の彩色 {
+    pub fn to曲げ拘束の引数バイト列(&self) -> Vec<u8> {
+        let mut バイト列 = Vec::with_capacity(self.拘束の数() * 曲げ拘束1件のバイト数);
+        for 拘束 in self.拘束一覧() {
+            for 点 in 拘束.点一覧() {
+                バイト列.extend_from_slice(&点.値().to_le_bytes());
+            }
+            バイト列.extend_from_slice(&拘束.引数.静止角.値().値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.引数.コンプライアンス.値().to_le_bytes());
         }
-        バイト列.extend_from_slice(&拘束.引数.静止角.値().値().to_le_bytes());
-        バイト列.extend_from_slice(&拘束.引数.コンプライアンス.値().to_le_bytes());
+        バイト列
     }
-    バイト列
 }

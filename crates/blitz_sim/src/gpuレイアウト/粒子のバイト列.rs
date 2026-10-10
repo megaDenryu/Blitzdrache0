@@ -5,17 +5,19 @@ use crate::cloth::布データ;
 
 const 粒子1件のバイト数: usize = 32;
 
-pub fn to粒子バイト列(布: &布データ) -> Vec<u8> {
-    let mut バイト列 = Vec::with_capacity(布.粒子一覧.len() * 粒子1件のバイト数);
-    for 粒子 in &布.粒子一覧 {
-        バイト列.extend_from_slice(&粒子.位置[0].to_le_bytes());
-        バイト列.extend_from_slice(&粒子.位置[1].to_le_bytes());
-        バイト列.extend_from_slice(&粒子.位置[2].to_le_bytes());
-        バイト列.extend_from_slice(&粒子.逆質量.to_le_bytes());
-        バイト列.extend_from_slice(&0.0f32.to_le_bytes());
-        バイト列.extend_from_slice(&0.0f32.to_le_bytes());
-        バイト列.extend_from_slice(&0.0f32.to_le_bytes());
-        バイト列.extend_from_slice(&0.0f32.to_le_bytes());
+impl 布データ {
+    pub fn to粒子バイト列(&self) -> Vec<u8> {
+        let mut バイト列 = Vec::with_capacity(self.粒子一覧.len() * 粒子1件のバイト数);
+        for 粒子 in &self.粒子一覧 {
+            バイト列.extend_from_slice(&粒子.位置[0].to_le_bytes());
+            バイト列.extend_from_slice(&粒子.位置[1].to_le_bytes());
+            バイト列.extend_from_slice(&粒子.位置[2].to_le_bytes());
+            バイト列.extend_from_slice(&粒子.逆質量.to_le_bytes());
+            バイト列.extend_from_slice(&0.0f32.to_le_bytes());
+            バイト列.extend_from_slice(&0.0f32.to_le_bytes());
+            バイト列.extend_from_slice(&0.0f32.to_le_bytes());
+            バイト列.extend_from_slice(&0.0f32.to_le_bytes());
+        }
+        バイト列
     }
-    バイト列
 }

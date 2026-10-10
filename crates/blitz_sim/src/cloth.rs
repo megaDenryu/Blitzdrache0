@@ -58,7 +58,6 @@ mod 距離拘束def;
 
 pub use data::布データ;
 pub use error::布の生成Error;
-pub use generate::try_from布の生成条件;
 pub use material::布の物性;
 pub use particle::粒子;
 pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計};
