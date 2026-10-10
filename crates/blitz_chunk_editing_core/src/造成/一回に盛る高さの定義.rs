@@ -14,12 +14,12 @@ impl MValueObject for 一回に盛る高さ {}
 
 impl 一回に盛る高さ {
     /// 高さが0以上の有限値であることを確かめて作る。
-    pub fn 生成する(高さ: メートル) -> Result<Self, 一回に盛る高さの失敗> {
+    pub fn try_new(高さ: メートル) -> Result<Self, 一回に盛る高さの生成Error> {
         if !高さ.値().is_finite() {
-            return Err(一回に盛る高さの失敗::有限値でない { 高さ });
+            return Err(一回に盛る高さの生成Error::有限値でない { 高さ });
         }
         if 高さ.値() < 0.0 {
-            return Err(一回に盛る高さの失敗::負の高さである { 高さ });
+            return Err(一回に盛る高さの生成Error::負の高さである { 高さ });
         }
         Ok(Self { 高さ })
     }
@@ -32,7 +32,7 @@ impl 一回に盛る高さ {
 
 /// 一回に盛る高さの失敗とは、渡した高さが一回に盛る高さとして使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 一回に盛る高さの失敗 {
+pub enum 一回に盛る高さの生成Error {
     /// 盛る高さが負である。
     #[error("一回に盛る高さ{高さ:?}が負である")]
     負の高さである {
@@ -47,5 +47,5 @@ pub enum 一回に盛る高さの失敗 {
     },
 }
 
-impl M不変Data for 一回に盛る高さの失敗 {}
-impl MValueObject for 一回に盛る高さの失敗 {}
+impl M不変Data for 一回に盛る高さの生成Error {}
+impl MValueObject for 一回に盛る高さの生成Error {}

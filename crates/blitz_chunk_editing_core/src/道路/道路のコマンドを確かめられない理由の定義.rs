@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 道路のコマンドを確かめられない理由とは、道路のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 道路のコマンドを確かめられない理由 {
+pub enum 道路のコマンドの確認Error {
     /// コマンドの範囲が、ファイルと別の区画割りの範囲である。
     #[error("道路のコマンドの範囲の区画割りが世界のファイルの区画割りと違う")]
     範囲が世界の区画割りと違う,
@@ -34,5 +34,5 @@ pub enum 道路のコマンドを確かめられない理由 {
     },
 }
 
-impl M不変Data for 道路のコマンドを確かめられない理由 {}
-impl MValueObject for 道路のコマンドを確かめられない理由 {}
+impl M不変Data for 道路のコマンドの確認Error {}
+impl MValueObject for 道路のコマンドの確認Error {}

@@ -17,7 +17,7 @@ impl M不変Data for 造成の前の高さ {}
 impl MValueObject for 造成の前の高さ {}
 
 impl 造成の前の高さ {
-    pub(crate) fn 矩形の高さから作る(高さの並び: Vec<メートル>, 矩形: 格子点の矩形) -> Self {
+    pub(crate) fn from矩形の高さ(高さの並び: Vec<メートル>, 矩形: 格子点の矩形) -> Self {
         Self { 矩形, 高さの並び }
     }
 

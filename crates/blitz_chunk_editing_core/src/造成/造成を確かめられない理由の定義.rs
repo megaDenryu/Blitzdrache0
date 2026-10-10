@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 造成を確かめられない理由とは、造成のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 造成を確かめられない理由 {
+pub enum 造成の確認Error {
     /// 押し当ての列の高さの見積もりが安全な範囲に収まらない。
     #[error("{押し当てた場所の番号:?}番目の押し当てで高さが単精度の範囲を超えるおそれがある")]
     押し当てた高さが単精度に収まらないおそれがある {
@@ -23,5 +23,5 @@ pub enum 造成を確かめられない理由 {
     範囲が世界の区画割りと違う,
 }
 
-impl M不変Data for 造成を確かめられない理由 {}
-impl MValueObject for 造成を確かめられない理由 {}
+impl M不変Data for 造成の確認Error {}
+impl MValueObject for 造成の確認Error {}

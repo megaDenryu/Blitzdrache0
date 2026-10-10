@@ -5,12 +5,12 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use super::{世界の道路, 確かめた道路のコマンド, 道路のコマンドを確かめられない理由, 道路の下の泥を焼き直すか, 道路の変更};
+use super::{世界の道路, 確かめた道路のコマンド, 道路のコマンドの確認Error, 道路の下の泥を焼き直すか, 道路の変更};
 use crate::{チャンクの格子点の範囲, 世界の区画割り};
 
 /// 道路のコマンドとは、世界のファイルの1つのチャンクの道路の一覧か、その道路に沿った高さか泥を変える1回の操作のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub enum 道路のコマンド {
+pub enum 道路Command {
     /// 道路の一覧を変える。泥の焼き直しを伴うなら、同じ適用でそのチャンクの道路の下の泥を焼き直す。
     道路の一覧を変える {
         /// 道路のあるチャンクの格子点の範囲。
@@ -32,11 +32,11 @@ pub enum 道路のコマンド {
     },
 }
 
-impl M不変Data for 道路のコマンド {}
-impl MStateMachineCommandInput for 道路のコマンド {}
-impl MCommand for 道路のコマンド {}
+impl M不変Data for 道路Command {}
+impl MStateMachineCommandInput for 道路Command {}
+impl MCommand for 道路Command {}
 
-impl 道路のコマンド {
+impl 道路Command {
     /// コマンドが名指すチャンクの格子点の範囲。
     pub fn 範囲(&self) -> チャンクの格子点の範囲 {
         match self {
@@ -54,21 +54,21 @@ impl 道路のコマンド {
     }
 
     // 今のファイルの区画割りと道路で確かめる。
-    pub(crate) fn 確かめる(&self, 区画割り: 世界の区画割り, 道路: &世界の道路) -> Result<確かめた道路のコマンド, 道路のコマンドを確かめられない理由> {
+    pub(crate) fn check(&self, 区画割り: 世界の区画割り, 道路: &世界の道路) -> Result<確かめた道路のコマンド, 道路のコマンドの確認Error> {
         let 範囲 = self.範囲();
         if 範囲.区画割り() != 区画割り {
-            return Err(道路のコマンドを確かめられない理由::範囲が世界の区画割りと違う);
+            return Err(道路のコマンドの確認Error::範囲が世界の区画割りと違う);
         }
         let 一覧 = 道路.チャンクの道路の一覧(&範囲);
         match self {
-            Self::道路の一覧を変える { 変更, .. } => 変更.一覧で確かめる(一覧)?,
+            Self::道路の一覧を変える { 変更, .. } => 変更.check一覧(一覧)?,
             Self::道路に合わせて切土盛土する { .. } => {
                 if let Some(番号) = 一覧.並び().iter().position(|道路| 道路.切土盛土を求める().is_some_and(|切土盛土| !切土盛土.標本の高さが単精度に収まるか())) {
-                    return Err(道路のコマンドを確かめられない理由::曲線の高さが単精度に収まらない { 道路の番号: 番号 });
+                    return Err(道路のコマンドの確認Error::曲線の高さが単精度に収まらない { 道路の番号: 番号 });
                 }
             }
             Self::道路の下の泥を焼き直す { .. } => {}
         }
-        Ok(確かめた道路のコマンド::確かめ終えたコマンドから作る(self.clone()))
+        Ok(確かめた道路のコマンド::from確かめ終えたコマンド(self.clone()))
     }
 }

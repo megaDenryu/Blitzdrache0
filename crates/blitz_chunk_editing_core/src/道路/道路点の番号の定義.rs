@@ -12,7 +12,7 @@ impl MValueObject for 道路点の番号 {}
 
 impl 道路点の番号 {
     /// 制御点の列の中の添字から作る。
-    pub const fn 生成する(添字: usize) -> Self {
+    pub const fn new(添字: usize) -> Self {
         Self(添字)
     }
 
