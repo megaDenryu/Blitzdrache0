@@ -7,11 +7,11 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::局所光の件数の起動指定;
-use super::引数を処理する;
+use super::try_引数を処理する;
 
 fn 解析する(語一覧: &[&str]) -> Result<局所光の件数の起動指定, String> {
     let 引数一覧: Vec<String> = 語一覧.iter().map(|語| (*語).to_string()).collect();
-    引数を処理する(&mut 引数一覧.iter()).map_err(|誤り| 誤り.to_string())
+    try_引数を処理する(&mut 引数一覧.iter()).map_err(|誤り| 誤り.to_string())
 }
 
 #[test]

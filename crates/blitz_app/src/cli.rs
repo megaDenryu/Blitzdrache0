@@ -79,7 +79,7 @@ pub(crate) use game_operation_source::ゲーム操作の出どころ;
 pub(crate) use game_selection::遊ぶゲームの指定;
 pub(crate) use launch_request::起動要求;
 pub(crate) use modes::{参照比較の床の下の固定点, 布モード, 粒子表示モード};
-pub(crate) use parse::引数を解析する;
+pub(crate) use parse::try_引数を解析する;
 pub(crate) use placement_args::平行移動起動設定;
 pub(crate) use scene_selection::{
     世界Kind, 地形の夜灯り世界のシーン名, 地形世界Kind, 小物世界Kind, 差し替える生成物の対, 植生の検収世界Kind, 石の小屋の屋内の小物世界のシーン名, 起動時シーン

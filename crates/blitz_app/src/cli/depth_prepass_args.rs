@@ -15,7 +15,7 @@ const 積まない: &str = "none";
 const 色は近いか同値: &str = "near-or-equal";
 const 色は等値: &str = "equal";
 
-pub(super) fn 引数を処理する(残り: &mut Iter<String>) -> Result<深度プリパス方式, 起動Error> {
+pub(super) fn try_引数を処理する(残り: &mut Iter<String>) -> Result<深度プリパス方式, 起動Error> {
     let Some(語) = 残り.next() else {
         return Err(深度プリパス指定の不正のエラーを組む(format!("値が無い(使えるのは{積まない}と{色は近いか同値}と{色は等値}である)")));
     };

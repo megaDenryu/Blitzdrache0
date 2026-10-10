@@ -22,7 +22,7 @@ pub(super) struct 選択の条件<'a> {
     pub(super) 受け皿: &'a mut 可視選択受け皿,
 }
 
-pub(super) fn 一フレーム分を選ぶ(条件: &mut 選択の条件<'_>) -> Result<可視判定計数, 起動Error> {
+pub(super) fn try_一フレーム分を選ぶ(条件: &mut 選択の条件<'_>) -> Result<可視判定計数, 起動Error> {
     let mut 計数 = 可視判定計数::default();
     for (束id, 登録) in 条件.台帳.走査する() {
         // 基準原点をカメラ相対へ狭める境界はレンダラーの描画対象と同じであり、失敗する条件も同じである。

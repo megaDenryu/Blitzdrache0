@@ -4,12 +4,12 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use crate::cli::{引数を解析する, 起動モード, 起動要求, 起動設定};
+use crate::cli::{try_引数を解析する, 起動モード, 起動要求, 起動設定};
 
 // 描画実行の要求にならない引数は試験の書き誤りとして止める。
 pub(super) fn 起動引数から起動設定を作る(引数: &[&str]) -> 起動設定 {
     let 引数一覧: Vec<String> = 引数.iter().map(|語| (*語).to_string()).collect();
-    let 起動要求::描画実行(設定) = 引数を解析する(&引数一覧).unwrap() else {
+    let 起動要求::描画実行(設定) = try_引数を解析する(&引数一覧).unwrap() else {
         panic!("{引数:?}が描画実行の要求にならなかった");
     };
     *設定

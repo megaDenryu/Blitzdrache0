@@ -32,7 +32,7 @@ fn try_書き出す(画像: &深度読み戻し画像, 書き出し先: &フレ�
         バイト列.extend_from_slice(&深度.to_le_bytes());
     }
 
-    let 深度パス = 書き出し先.最終深度().map_err(|理由| 起動Error::フレームダンプ失敗(理由.to_string()))?;
+    let 深度パス = 書き出し先.try_最終深度().map_err(|理由| 起動Error::フレームダンプ失敗(理由.to_string()))?;
     try_ファイルへ書く(&深度パス, &バイト列)?;
     try_寸法を書く(画像.幅(), 画像.高さ(), 書き出し先)?;
     println!("[dump-depth-frame] 書き出した: {}", 深度パス);

@@ -30,7 +30,7 @@ use app::アプリ;
 use error::起動Error;
 
 fn main() -> ExitCode {
-    match 起動要求を解析して実行する() {
+    match try_起動要求を解析して実行する() {
         Ok(終了コード) => 終了コード,
         Err(誤り) => {
             eprintln!("起動に失敗した: {誤り}");
@@ -39,20 +39,20 @@ fn main() -> ExitCode {
     }
 }
 
-fn 起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
+fn try_起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
-    match cli::引数を解析する(&引数一覧)? {
+    match cli::try_引数を解析する(&引数一覧)? {
         cli::起動要求::天空状態報告 => Ok(reports::sky_state::天空状態表を出す()),
         cli::起動要求::大気のベイク済み画像報告 => Ok(reports::atmosphere_lut::大気のベイク済み画像表を出す()),
         cli::起動要求::遠方環境報告 => Ok(reports::distant_environment::遠方環境表を出す()),
         cli::起動要求::派生表現報告 => Ok(reports::derived_environment::派生表現表を出す()),
         cli::起動要求::太陽天頂区間の跨ぎ報告 => Ok(reports::sun_zenith_crossing::太陽天頂区間の跨ぎ表を出す()),
         cli::起動要求::XPBD並列方式計測(指定) => Ok(reports::xpbd_solver_bench::xpbd並列方式の計測表を出す(&指定)),
-        cli::起動要求::描画実行(起動設定) => 描画する(*起動設定),
+        cli::起動要求::描画実行(起動設定) => try_描画する(*起動設定),
     }
 }
 
-fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動Error> {
+fn try_描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動Error> {
     // M0のクリアカラー: 落ち着いた濃紺。検収の探り色が指定された実行だけ、背景をその線形RGBで埋める。
     let クリア色 = match 起動設定.読み戻し検収.自動露出の探り色 {
         Some([赤, 緑, 青]) => クリアカラー::try_new(赤, 緑, 青, 1.0)?,
@@ -69,14 +69,14 @@ fn 描画する(起動設定: cli::起動設定) -> Result<ExitCode, 起動Error
         return Err(誤り);
     }
 
-    終了処理する(アプリ)
+    try_終了処理する(アプリ)
 }
 
 // 検収が検証層の件数を読むための見出し。文字列は`xtask/src/validation_count.rs`の写しと一致していなければならず、
 // 食い違いは`cargo xtask conform`の文言の契約の検査が拒む。
 const 検証層の指摘件数の見出し: &str = "検証層のエラー・警告合計件数:";
 
-fn 終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動Error> {
+fn try_終了処理する(mut アプリ: アプリ) -> Result<ExitCode, 起動Error> {
     let 検証カウンタ = アプリ.検証カウンタを取得する();
     // 判断30: レンダラー内部(クエリプール・移動平均・作業領域)を読む報告は破棄より前に出す
     // (検証カウンタとは逆に、破棄後では読めない)。

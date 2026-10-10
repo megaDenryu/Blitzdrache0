@@ -2,11 +2,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{引数を処理する, 影を落とす灯の件数の起動指定};
+use super::{try_引数を処理する, 影を落とす灯の件数の起動指定};
 
 fn 解析する(値: &str) -> Result<影を落とす灯の件数の起動指定, String> {
     let 引数 = [値.to_owned()];
-    引数を処理する(&mut 引数.iter()).map_err(|誤り| 誤り.to_string())
+    try_引数を処理する(&mut 引数.iter()).map_err(|誤り| 誤り.to_string())
 }
 
 #[test]

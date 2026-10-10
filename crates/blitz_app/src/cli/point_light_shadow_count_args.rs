@@ -30,8 +30,8 @@ impl 影を落とす灯の件数の起動指定 {
     }
 }
 
-pub(super) fn 引数を処理する(引数: &mut Iter<String>) -> Result<影を落とす灯の件数の起動指定, 起動引数の解析Error> {
-    let 値 = value_args::次の値を読む(引数, "--point-light-shadow-count", 起動引数の解析Error::影を落とす灯の件数不正)?;
+pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<影を落とす灯の件数の起動指定, 起動引数の解析Error> {
+    let 値 = value_args::try_次の値を読む(引数, "--point-light-shadow-count", 起動引数の解析Error::影を落とす灯の件数不正)?;
     let 件数 = 値.parse::<usize>().map_err(|_| 起動引数の解析Error::影を落とす灯の件数不正(値.clone()))?;
     if 件数 > blitz_render::point_light_shadow::影を持てる灯の上限件数 {
         return Err(起動引数の解析Error::影を落とす灯の件数不正(format!("上限{}を超える: {件数}", blitz_render::point_light_shadow::影を持てる灯の上限件数)));

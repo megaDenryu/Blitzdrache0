@@ -9,7 +9,7 @@ use super::argument_error::起動引数の解析Error;
 pub(crate) struct 布の曲げのコンプライアンス指定(f32);
 
 impl 布の曲げのコンプライアンス指定 {
-    pub(crate) fn from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
+    pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
         let 値: f32 = 文字列.parse().map_err(|_| 起動引数の解析Error::布の曲げのコンプライアンス不正(format!("数として読めない({文字列})")))?;
         if !値.is_finite() || 値 < 0.0 {
             return Err(起動引数の解析Error::布の曲げのコンプライアンス不正(format!("0以上の有限値でない({値})")));

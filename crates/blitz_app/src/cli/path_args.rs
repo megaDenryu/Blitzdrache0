@@ -18,20 +18,20 @@ pub(super) const シェーダー入口の選択肢: &str = "--shader-source";
 /// 実行時アセットの置き場を渡す選択肢の文字列。
 pub(super) const アセットルートの選択肢: &str = "--asset-root";
 
-pub(super) fn シェーダー入口の指定の引数を処理する(引数: &mut Iter<String>) -> Result<監視するシェーダーの入口ファイル, 起動引数の解析Error> {
-    let 値 = value_args::次の値を読む(引数, シェーダー入口の選択肢, 起動引数の解析Error::シェーダーソース不正)?;
+pub(super) fn try_シェーダー入口の指定の引数を処理する(引数: &mut Iter<String>) -> Result<監視するシェーダーの入口ファイル, 起動引数の解析Error> {
+    let 値 = value_args::try_次の値を読む(引数, シェーダー入口の選択肢, 起動引数の解析Error::シェーダーソース不正)?;
     監視するシェーダーの入口ファイル::try_from文字列(値).map_err(|理由| 起動引数の解析Error::シェーダーソース不正(理由.to_string()))
 }
 
-pub(super) fn アセットルートの指定の引数を処理する(引数: &mut Iter<String>) -> Result<実行時アセットの置き場, 起動引数の解析Error> {
-    let 値 = value_args::次の値を読む(引数, アセットルートの選択肢, 起動引数の解析Error::アセットルート不正)?;
+pub(super) fn try_アセットルートの指定の引数を処理する(引数: &mut Iter<String>) -> Result<実行時アセットの置き場, 起動引数の解析Error> {
+    let 値 = value_args::try_次の値を読む(引数, アセットルートの選択肢, 起動引数の解析Error::アセットルート不正)?;
     実行時アセットの置き場::try_from文字列(値).map_err(|理由| 起動引数の解析Error::アセットルート不正(理由.to_string()))
 }
 
 /// 引数一覧に`--shader-source`があればその値を、無ければゲームの既定の置き場のシーン描画の入口を使う。
-pub(super) fn calcシェーダー入口(引数一覧: &[String], 既定: &ゲームの既定の置き場) -> Result<監視するシェーダーの入口ファイル, 起動引数の解析Error> {
+pub(super) fn try_calcシェーダー入口(引数一覧: &[String], 既定: &ゲームの既定の置き場) -> Result<監視するシェーダーの入口ファイル, 起動引数の解析Error> {
     match 選択肢の後ろの引数(引数一覧, シェーダー入口の選択肢) {
-        Some(mut 後ろ) => シェーダー入口の指定の引数を処理する(&mut 後ろ),
+        Some(mut 後ろ) => try_シェーダー入口の指定の引数を処理する(&mut 後ろ),
         None => 既定
             .シーン描画の入口()
             .map(|入口| 監視するシェーダーの入口ファイル::from既定の入口(入口.clone()))
@@ -42,9 +42,9 @@ pub(super) fn calcシェーダー入口(引数一覧: &[String], 既定: &ゲー
 }
 
 /// 引数一覧に`--asset-root`があればその値を、無ければゲームの既定の置き場の実行時アセットの置き場を使う。
-pub(super) fn calcアセットの置き場(引数一覧: &[String], 既定: &ゲームの既定の置き場) -> Result<実行時アセットの置き場, 起動引数の解析Error> {
+pub(super) fn try_calcアセットの置き場(引数一覧: &[String], 既定: &ゲームの既定の置き場) -> Result<実行時アセットの置き場, 起動引数の解析Error> {
     match 選択肢の後ろの引数(引数一覧, アセットルートの選択肢) {
-        Some(mut 後ろ) => アセットルートの指定の引数を処理する(&mut 後ろ),
+        Some(mut 後ろ) => try_アセットルートの指定の引数を処理する(&mut 後ろ),
         None => 既定
             .実行時アセットの置き場()
             .map(|パス| 実行時アセットの置き場::from既定の置き場(パス.clone()))

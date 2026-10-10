@@ -10,7 +10,7 @@ use std::slice::Iter;
 
 use blitz_render::local_visibility::{局所可視度の上書き, 局所可視度の符号値};
 
-use super::value_args::次の値を読む;
+use super::value_args::try_次の値を読む;
 use super::起動引数の解析Error;
 use crate::reports::local_visibility::合成深度の形;
 
@@ -40,8 +40,8 @@ impl 局所可視性の起動指定 {
     }
 }
 
-pub(in crate::cli) fn 形の引数を処理する(引数: &mut Iter<String>) -> Result<合成深度の形, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, "--local-visibility-shape", 起動引数の解析Error::局所可視性の検収指定不正)?;
+pub(in crate::cli) fn try_形の引数を処理する(引数: &mut Iter<String>) -> Result<合成深度の形, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, "--local-visibility-shape", 起動引数の解析Error::局所可視性の検収指定不正)?;
     match 値.as_str() {
         "plane" => Ok(合成深度の形::平面),
         "step" => Ok(合成深度の形::段差),
@@ -51,8 +51,8 @@ pub(in crate::cli) fn 形の引数を処理する(引数: &mut Iter<String>) -> 
     }
 }
 
-pub(in crate::cli) fn 固定の引数を処理する(引数: &mut Iter<String>) -> Result<局所可視度の上書き, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, "--local-visibility-fixed", 起動引数の解析Error::局所可視性の検収指定不正)?;
+pub(in crate::cli) fn try_固定の引数を処理する(引数: &mut Iter<String>) -> Result<局所可視度の上書き, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, "--local-visibility-fixed", 起動引数の解析Error::局所可視性の検収指定不正)?;
     let 符号値: u8 = 値.trim().parse().map_err(|誤り| 起動引数の解析Error::局所可視性の検収指定不正(format!("符号値を0から255の整数として読めない({値}): {誤り}")))?;
     Ok(局所可視度の上書き::固定符号値(局所可視度の符号値::from符号値(符号値)))
 }

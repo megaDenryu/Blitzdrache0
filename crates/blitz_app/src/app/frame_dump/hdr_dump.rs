@@ -50,7 +50,7 @@ fn try_書き出す(画像: &HDR読み戻し画像, 書き出し先: &フレー�
         バイト列.extend_from_slice(&成分.to_le_bytes());
     }
 
-    let hdrパス = 書き出し先.圧縮前のhdr画像().map_err(|理由| 起動Error::フレームダンプ失敗(理由.to_string()))?;
+    let hdrパス = 書き出し先.try_圧縮前のhdr画像().map_err(|理由| 起動Error::フレームダンプ失敗(理由.to_string()))?;
     try_ファイルへ書く(&hdrパス, &バイト列)?;
     try_寸法を書く(画像.幅(), 画像.高さ(), 書き出し先)?;
     println!("[dump-hdr-frame] 書き出した: {}", hdrパス);

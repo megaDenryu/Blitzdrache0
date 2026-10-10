@@ -58,22 +58,22 @@ impl フレームダンプの書き出し先 {
     }
 
     /// 提示画像のファイル。名前の頭がファイル名の規則を破れば作れない理由を返す。
-    pub(crate) fn 提示画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
+    pub(crate) fn try_提示画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.提示画像(&self.名前の頭)
     }
 
     /// 明るさの圧縮前のHDR中間画像のファイル。
-    pub(crate) fn 圧縮前のhdr画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
+    pub(crate) fn try_圧縮前のhdr画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.圧縮前のhdr画像(&self.名前の頭)
     }
 
     /// 最終深度のファイル。
-    pub(crate) fn 最終深度(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
+    pub(crate) fn try_最終深度(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.最終深度(&self.名前の頭)
     }
 
     /// 画像の幅と高さのファイル。
-    pub(crate) fn 寸法(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
+    pub(crate) fn try_寸法(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.寸法(&self.名前の頭)
     }
 }

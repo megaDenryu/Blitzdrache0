@@ -6,7 +6,7 @@
 
 use std::slice::Iter;
 
-use super::value_args::次の値を読む;
+use super::value_args::try_次の値を読む;
 use super::起動引数の解析Error;
 
 /// 読み戻し画像の中の1画素の位置。左上を原点に、横は右へ、縦は下へ数える。
@@ -16,11 +16,11 @@ pub(crate) struct 画面画素位置 {
     pub(crate) 縦: u32,
 }
 
-pub(super) fn report_sky_pixel引数を処理する(引数: &mut Iter<String>) -> Result<Vec<画面画素位置>, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, "--report-sky-pixel", 起動引数の解析Error::空の代表画素不正)?;
+pub(super) fn try_report_sky_pixel引数を処理する(引数: &mut Iter<String>) -> Result<Vec<画面画素位置>, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, "--report-sky-pixel", 起動引数の解析Error::空の代表画素不正)?;
     let mut 一覧 = Vec::new();
     for 組 in 値.split(';').filter(|語| !語.is_empty()) {
-        一覧.push(一組を読む(組)?);
+        一覧.push(try_一組を読む(組)?);
     }
     if 一覧.is_empty() {
         return Err(起動引数の解析Error::空の代表画素不正(format!("画素が1つも指定されていない: {値}")));
@@ -28,7 +28,7 @@ pub(super) fn report_sky_pixel引数を処理する(引数: &mut Iter<String>) -
     Ok(一覧)
 }
 
-fn 一組を読む(組: &str) -> Result<画面画素位置, 起動引数の解析Error> {
+fn try_一組を読む(組: &str) -> Result<画面画素位置, 起動引数の解析Error> {
     let 誤り = || 起動引数の解析Error::空の代表画素不正(format!("横,縦の形でない: {組}"));
     let (横, 縦) = 組.split_once(',').ok_or_else(誤り)?;
     Ok(画面画素位置 {

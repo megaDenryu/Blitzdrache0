@@ -10,25 +10,25 @@ use crate::ゲームの既定の置き場の定義::ゲームの既定の置き�
 
 /// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`または`--surface-flow`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
-pub(crate) fn 引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
+pub(crate) fn try_引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
     if let Some(指定) = xpbd_solver_bench_request::計測の要求を見分ける(引数一覧) {
         return Ok(起動要求::XPBD並列方式計測(指定?));
     }
     if let Some(要求) = report_only_request::報告だけの要求を見分ける(引数一覧) {
         return Ok(要求);
     }
-    Ok(起動要求::描画実行(Box::new(起動設定を解析する(引数一覧)?)))
+    Ok(起動要求::描画実行(Box::new(try_起動設定を解析する(引数一覧)?)))
 }
 
 /// 引数を全部読み終えてから、組み合わせの成立を確かめる。走査の途中で確かめられないのは、どの検査も
 /// 「後から来る引数が無いこと」を条件に含むためである。指定の順序で結果が変わる検査は、利用者が並べ方を
 /// 覚えていなければならない仕様になる。
-fn 起動設定を解析する(引数一覧: &[String]) -> Result<起動設定, 起動Error> {
-    let mut 起動設定 = 起動設定::既定値(引数一覧, &ゲームの既定の置き場::from実行ファイルの置き場())?;
+fn try_起動設定を解析する(引数一覧: &[String]) -> Result<起動設定, 起動Error> {
+    let mut 起動設定 = 起動設定::try_既定値(引数一覧, &ゲームの既定の置き場::from実行ファイルの置き場())?;
 
     let mut 引数 = 引数一覧.iter();
     while let Some(引数値) = 引数.next() {
-        setting_apply::apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
+        setting_apply::try_apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
     }
     types::check走査の書き出し先(起動設定.モード, &起動設定.フレームダンプ先)?;
     local_visibility_settings::check検収とフレームダンプの排他(起動設定.読み戻し検収.局所可視性の検収の形, &起動設定.フレームダンプ先)?;

@@ -10,14 +10,14 @@
 #![allow(clippy::unwrap_used)]
 
 use super::try_シーン初期ライティングを作る;
-use crate::cli::{引数を解析する, 起動要求};
+use crate::cli::{try_引数を解析する, 起動要求};
 
 const 既定ライティングと等しい地形世界のシーン名: [&str; 5] = ["terrain_editor_world", "terrain_origin", "terrain_visual", "terrain_fox_tour", "terrain_forest"];
 
 #[test]
 fn 上書きの無い地形世界の起動時の基準ライティングはエンジンの既定ライティングと等しい() {
     for シーン名 in 既定ライティングと等しい地形世界のシーン名 {
-        let 起動要求::描画実行(設定) = 引数を解析する(&["--scene".to_string(), シーン名.to_string()]).unwrap() else {
+        let 起動要求::描画実行(設定) = try_引数を解析する(&["--scene".to_string(), シーン名.to_string()]).unwrap() else {
             panic!("{シーン名}の起動引数が描画実行の要求にならなかった");
         };
         let 大域ずらし量 = 設定.平行移動.大域ずらし量;

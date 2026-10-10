@@ -5,13 +5,13 @@ use std::slice::Iter;
 use blitz_engine::チャンク読込設定;
 
 use super::streaming_settings::固定経路起動設定;
-use super::{value_args::次の値を読む, 起動引数の解析Error};
+use super::{value_args::try_次の値を読む, 起動引数の解析Error};
 
 #[cfg(test)]
 mod tests;
 
-pub(super) fn apply固定経路引数(設定: &mut 固定経路起動設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, 引数名, 起動引数の解析Error::固定経路不正)?;
+pub(super) fn try_apply固定経路引数(設定: &mut 固定経路起動設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, 引数名, 起動引数の解析Error::固定経路不正)?;
     let メートル値 = 値.parse::<f64>().map_err(|誤り| 起動引数の解析Error::固定経路不正(format!("{引数名}: {誤り}")))?;
     if !メートル値.is_finite() {
         return Err(起動引数の解析Error::固定経路不正(format!("{引数名}は有限値でなければならない")));
@@ -30,8 +30,8 @@ pub(super) fn apply固定経路引数(設定: &mut 固定経路起動設定, 引
     Ok(())
 }
 
-pub(super) fn apply読込引数(現在: チャンク読込設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<チャンク読込設定, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, 引数名, 起動引数の解析Error::チャンク読込設定不正)?;
+pub(super) fn try_apply読込引数(現在: チャンク読込設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<チャンク読込設定, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, 引数名, 起動引数の解析Error::チャンク読込設定不正)?;
     let 数 = 値.parse::<usize>().map_err(|誤り| 起動引数の解析Error::チャンク読込設定不正(format!("{引数名}: {誤り}")))?;
     let (ワーカー, 要求, 完了) = match 引数名 {
         "--streaming-loader-workers" => (数, 現在.要求キュー容量(), 現在.完了キュー容量()),

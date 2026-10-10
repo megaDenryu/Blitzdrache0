@@ -22,7 +22,7 @@ use blitz_render::提示の方式;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 
 // 表示の据え付けにウィンドウとレンダラーを作らせ、起動時の世界を描画束として載せ、開発用UIを生成する。
-pub(super) fn ウィンドウとレンダラーを作る(
+pub(super) fn try_ウィンドウとレンダラーを作る(
     event_loop: &ActiveEventLoop,
     世界: &読み込む世界の材料<'_>,
     作り方: &画面の作り方,

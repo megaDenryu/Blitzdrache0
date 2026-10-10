@@ -6,7 +6,7 @@ use blitz_shader_spirv::xpbdの並列方式の計測;
 use crate::error::起動Error;
 use blitz_display::埋め込みシェーダーの組み立ての定義;
 
-pub(crate) fn 埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー, 起動Error> {
+pub(crate) fn try_埋め込みxpbdシェーダーを生成する() -> Result<XPBDシェーダー, 起動Error> {
     Ok(XPBDシェーダー {
         積分: 埋め込みシェーダーの組み立ての定義::try_コンピュートシェーダーを生成する(&xpbdの並列方式の計測::積分SPIRV)?,
         乗数零化: 埋め込みシェーダーの組み立ての定義::try_コンピュートシェーダーを生成する(&xpbdの並列方式の計測::乗数零化SPIRV)?,

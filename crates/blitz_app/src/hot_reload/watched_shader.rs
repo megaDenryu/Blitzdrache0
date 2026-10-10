@@ -32,12 +32,12 @@ impl 監視するシェーダーの入口ファイル {
     }
 
     /// 入口ファイルの本文を読む。ファイルが無い起動(監視無効)もあるため、失敗は呼び出し側が扱う。
-    pub(crate) fn 本文を読む(&self) -> std::io::Result<String> {
+    pub(crate) fn try_本文を読む(&self) -> std::io::Result<String> {
         self.入口.文字列として読む()
     }
 
     /// 入口ファイルの本文を差し替える。
-    pub(crate) fn 本文を書き出す(&self, 本文: &str) -> std::io::Result<()> {
+    pub(crate) fn try_本文を書き出す(&self, 本文: &str) -> std::io::Result<()> {
         self.入口.一時ファイル経由で書き込む(本文.as_bytes())
     }
 

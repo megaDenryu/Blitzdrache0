@@ -1,10 +1,10 @@
 //! `--game`の解析の検証。指定が無い起動が「ゲームを遊ばない」のままであることと、知らない名前を黙って無視しないことを見る。
 
 use super::game_operation_source::ゲーム操作の出どころ;
-use super::{引数を解析する, 起動要求, 遊ぶゲームの指定};
+use super::{try_引数を解析する, 起動要求, 遊ぶゲームの指定};
 
 fn 遊ぶゲームを解析する(引数一覧: &[String]) -> 遊ぶゲームの指定 {
-    match 引数を解析する(引数一覧) {
+    match try_引数を解析する(引数一覧) {
         Ok(起動要求::描画実行(設定)) => 設定.遊ぶゲーム,
         Ok(報告) => panic!("描画実行の要求になるはず(報告の種別{})", 報告.呼び名()),
         Err(誤り) => panic!("有効な引数は解析できるはず: {誤り}"),
@@ -44,12 +44,12 @@ fn walk_onlyは歩くだけのゲームを選ぶ() {
 #[test]
 fn 知らないゲーム名は誤りになる() {
     let 引数 = ["--game".to_string(), "fox-tour".to_string()];
-    assert!(引数を解析する(&引数).is_err());
+    assert!(try_引数を解析する(&引数).is_err());
 }
 
 #[test]
 fn 値の無いgame引数は誤りになる() {
-    assert!(引数を解析する(&["--game".to_string()]).is_err());
+    assert!(try_引数を解析する(&["--game".to_string()]).is_err());
 }
 
 #[test]

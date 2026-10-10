@@ -5,12 +5,12 @@ use std::slice::Iter;
 
 use blitz_engine::time::時間倍率;
 
-use super::value_args::次の値を読む;
+use super::value_args::try_次の値を読む;
 use super::起動引数の解析Error;
 
 /// `--time-of-day <秒>`の値を読む。一日の始まりからの秒であり、一日の長さを超える値は翌日以降の同じ位相を指す。
-pub(super) fn time_of_day引数を処理する(引数: &mut Iter<String>) -> Result<f64, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, "--time-of-day", 起動引数の解析Error::一日内時刻不正)?;
+pub(super) fn try_time_of_day引数を処理する(引数: &mut Iter<String>) -> Result<f64, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, "--time-of-day", 起動引数の解析Error::一日内時刻不正)?;
     let 秒 = 値.parse::<f64>().map_err(|_| 起動引数の解析Error::一日内時刻不正(値.clone()))?;
     if !秒.is_finite() || 秒 < 0.0 {
         return Err(起動引数の解析Error::一日内時刻不正(format!("有限かつ0以上でない: {値}")));
@@ -19,8 +19,8 @@ pub(super) fn time_of_day引数を処理する(引数: &mut Iter<String>) -> Res
 }
 
 /// `--time-scale <倍率>`の値を読む。指定があると時計が進み始めるため、読み戻し画像の決定性は保てなくなる。
-pub(super) fn time_scale引数を処理する(引数: &mut Iter<String>) -> Result<時間倍率, 起動引数の解析Error> {
-    let 値 = 次の値を読む(引数, "--time-scale", 起動引数の解析Error::時間倍率不正)?;
+pub(super) fn try_time_scale引数を処理する(引数: &mut Iter<String>) -> Result<時間倍率, 起動引数の解析Error> {
+    let 値 = try_次の値を読む(引数, "--time-scale", 起動引数の解析Error::時間倍率不正)?;
     let 倍率 = 値.parse::<f64>().map_err(|_| 起動引数の解析Error::時間倍率不正(値.clone()))?;
     時間倍率::try_new(倍率).map_err(|誤り| 起動引数の解析Error::時間倍率不正(format!("{値}: {誤り}")))
 }
