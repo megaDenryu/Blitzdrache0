@@ -36,7 +36,7 @@ async fn 取得を要求する(一時: &crate::common::一時プロジェクト,
 
 #[tokio::test]
 async fn 未保存の楽曲はnullを返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("music_get_null");
+    let 一時 = crate::common::一時プロジェクト::new("music_get_null");
     let 応答 = 取得を要求する(&一時, "/api/楽曲/試験の楽曲").await;
     assert_eq!(応答.status(), StatusCode::OK);
     assert!(本文を読む(応答).await.is_null());
@@ -44,7 +44,7 @@ async fn 未保存の楽曲はnullを返す() {
 
 #[tokio::test]
 async fn 保存した楽曲を取得でき一覧にも並ぶ() {
-    let 一時 = crate::common::一時プロジェクト::生成する("music_put_get");
+    let 一時 = crate::common::一時プロジェクト::new("music_put_get");
     assert_eq!(保存を要求する(&一時, "試験の楽曲", &楽曲のjson()).await, StatusCode::NO_CONTENT);
 
     let 応答 = 取得を要求する(&一時, "/api/楽曲/試験の楽曲").await;
@@ -57,14 +57,14 @@ async fn 保存した楽曲を取得でき一覧にも並ぶ() {
 
 #[tokio::test]
 async fn 経路と本文の名乗りが食い違うと422を返し正本を作らない() {
-    let 一時 = crate::common::一時プロジェクト::生成する("music_put_mismatch");
+    let 一時 = crate::common::一時プロジェクト::new("music_put_mismatch");
     assert_eq!(保存を要求する(&一時, "別の名乗り", &楽曲のjson()).await, StatusCode::UNPROCESSABLE_ENTITY);
     assert!(本文を読む(取得を要求する(&一時, "/api/楽曲/別の名乗り").await).await.is_null());
 }
 
 #[tokio::test]
 async fn 検証に落ちる楽曲は422を返し種別と説明を持つ() {
-    let 一時 = crate::common::一時プロジェクト::生成する("music_put_invalid");
+    let 一時 = crate::common::一時プロジェクト::new("music_put_invalid");
     let mut 不正な楽曲 = 楽曲のjson();
     不正な楽曲["テンポ"] = serde_json::json!(10);
     let 応答 = crate::common::ルーターを作る(&一時)
@@ -79,7 +79,7 @@ async fn 検証に落ちる楽曲は422を返し種別と説明を持つ() {
 
 #[tokio::test]
 async fn 未対応の形式版は422を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("music_put_version");
+    let 一時 = crate::common::一時プロジェクト::new("music_put_version");
     let mut 未対応の版 = 楽曲のjson();
     未対応の版["形式版"] = serde_json::json!(editor_server::楽曲の現在の形式版 + 1);
     assert_eq!(保存を要求する(&一時, "試験の楽曲", &未対応の版).await, StatusCode::UNPROCESSABLE_ENTITY);

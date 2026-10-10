@@ -22,9 +22,9 @@ struct 読み取るチャンクソース {
 
 #[tokio::test]
 async fn 格子から作った建物は配置されて実行時の部品群まで焼かれる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("grid_building_bake");
+    let 一時 = crate::common::一時プロジェクト::new("grid_building_bake");
     let ルーター = crate::common::ルーターを作る(&一時);
-    let 保管庫 = editor_server::ファイル保管庫::生成する(&一時.プロジェクトルート());
+    let 保管庫 = editor_server::ファイル保管庫::new(&一時.プロジェクトルート());
     let 区画割り = crate::common::建物を据えられる区画割り();
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::零のマザーを保存する(&保管庫, 区画割り);

@@ -11,7 +11,7 @@ use crate::common::チャンク一辺頂点数;
 
 #[tokio::test]
 async fn 未保存のチャンクへはマザーの同じ格子点が配られる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_height_cutout_values");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_height_cutout_values");
     crate::common::大域を一意な値で用意する(&一時);
 
     let (状態, 本体) = crate::common::高さ格子を取得する(&一時, 1, 0).await;
@@ -28,7 +28,7 @@ async fn 未保存のチャンクへはマザーの同じ格子点が配られ�
 
 #[tokio::test]
 async fn 隣り合う未保存チャンクの縁は一致する() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_height_cutout_seam");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_height_cutout_seam");
     crate::common::大域を一意な値で用意する(&一時);
 
     let (_, 左の本体) = crate::common::高さ格子を取得する(&一時, 0, 0).await;
@@ -44,7 +44,7 @@ async fn 隣り合う未保存チャンクの縁は一致する() {
 
 #[tokio::test]
 async fn 大域が未保存なら従来どおり204を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_height_cutout_no_mother");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_height_cutout_no_mother");
     // 区画割りだけを保存し、マザーハイトマップは保存しない。
     crate::common::区画割りを保存する(&一時).await;
 
@@ -55,7 +55,7 @@ async fn 大域が未保存なら従来どおり204を返す() {
 
 #[tokio::test]
 async fn 大域の構造も未保存なら204を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_height_cutout_empty_project");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_height_cutout_empty_project");
 
     let (状態, _) = crate::common::高さ格子を取得する(&一時, 0, 0).await;
     assert_eq!(状態, StatusCode::NO_CONTENT);

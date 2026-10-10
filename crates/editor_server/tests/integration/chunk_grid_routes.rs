@@ -10,7 +10,7 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn 高さ格子と材質重みは頂点数どおりなら保存して取得できる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_grids_roundtrip");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_grids_roundtrip");
     crate::common::区画割りを保存する(&一時).await;
 
     let 頂点数: usize = 128 + 1;
@@ -39,7 +39,7 @@ async fn 高さ格子と材質重みは頂点数どおりなら保存して取�
 
 #[tokio::test]
 async fn 寸法が違う高さ格子は422を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_heightmap_wrong_dim");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_heightmap_wrong_dim");
     crate::common::区画割りを保存する(&一時).await;
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(Request::put("/api/チャンク/0/0/高さ格子").header("content-type", "application/octet-stream").body(Body::from(vec![0u8; 10])).unwrap())

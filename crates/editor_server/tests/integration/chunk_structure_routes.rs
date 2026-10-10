@@ -10,7 +10,7 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn チャンク構造の初期状態はnullを返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_structure_get_null");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_structure_get_null");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::get("/api/チャンク/0/0/構造").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::OK);
     let 本体 = axum::body::to_bytes(応答.into_body(), usize::MAX).await.unwrap();
@@ -20,7 +20,7 @@ async fn チャンク構造の初期状態はnullを返す() {
 
 #[tokio::test]
 async fn 負のチャンク座標でも構造を保存して取得できる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_structure_negative_coord");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_structure_negative_coord");
     let 送信データ = serde_json::json!({
         "道路一覧": [{ "制御点列": [], "全幅メートル": 8.0, "散布除外バッファメートル": 14.0, "細分割数": 80 }],
         "建物一覧": [],
@@ -47,7 +47,7 @@ async fn 負のチャンク座標でも構造を保存して取得できる() {
 
 #[tokio::test]
 async fn 配列でないJSONの構造保存は422を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("chunk_structure_bad_shape");
+    let 一時 = crate::common::一時プロジェクト::new("chunk_structure_bad_shape");
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(
             Request::put("/api/チャンク/0/0/構造")

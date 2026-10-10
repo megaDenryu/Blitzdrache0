@@ -12,19 +12,19 @@ use axum::{
 };
 
 use crate::failure_response::失敗応答を組み立てる;
-use crate::mother_height_cutout::{マザーからチャンクの高さ編集を切り出す, 高さの切り出しエラー};
+use crate::mother_height_cutout::{マザーからチャンクの高さ編集を切り出す, 高さの切り出しError};
 use crate::resource::チャンク座標;
 use crate::server_state::サーバー状態;
-use crate::storage::{プロジェクト保管庫, 読み込みエラー};
+use crate::storage::{プロジェクト保管庫, 読み込みError};
 
 /// チャンク高さ格子の取り出しエラーとは、チャンクの高さ格子を配る工程が返しうる失敗の区別のことである。
 #[derive(thiserror::Error, Debug)]
 pub(crate) enum チャンク高さ格子の取り出しError {
     #[error("保管庫の読み込みに失敗した: {0}")]
-    読み込みに失敗(#[from] 読み込みエラー),
+    読み込みに失敗(#[from] 読み込みError),
 
     #[error("マザーハイトマップからの切り出しに失敗した: {0}")]
-    切り出しに失敗(#[from] 高さの切り出しエラー),
+    切り出しに失敗(#[from] 高さの切り出しError),
 }
 
 impl IntoResponse for チャンク高さ格子の取り出しError {

@@ -29,7 +29,7 @@ async fn 書き出して焼く(一時: &crate::common::一時プロジェクト)
 }
 
 fn 焼ける世界を用意する(識別子: &str) -> crate::common::一時プロジェクト {
-    let 一時 = crate::common::一時プロジェクト::生成する(識別子);
+    let 一時 = crate::common::一時プロジェクト::new(識別子);
     crate::common::大域を一意な値で用意する(&一時);
     crate::common::フォックスのソースを配置する(&一時);
     crate::common::部品と小物の原型を配置する(&一時);

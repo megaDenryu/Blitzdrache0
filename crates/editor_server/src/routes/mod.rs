@@ -47,5 +47,5 @@ pub fn ルーターを組み立てる(状態: サーバー状態) -> 経路正�
         .route("/api/チャンク/{x}/{z}/材質重み", get(chunk_splat_weights_get::チャンク材質重みを返す).put(chunk_splat_weights_put::チャンク材質重みを保存する))
         .route("/api/書き出し/ソースアセット", post(source_asset_export_post::ソースアセットを書き出す));
     let ルーター = static_serve::静的配信を組み込む(ルーター, &静的配信ディレクトリ).with_state(状態);
-    経路正規化アプリ::組み立てる(ルーター)
+    経路正規化アプリ::from内側のルーター(ルーター)
 }

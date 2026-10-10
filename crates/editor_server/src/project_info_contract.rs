@@ -13,7 +13,7 @@ pub struct プロジェクト情報応答 {
 }
 
 impl プロジェクト情報応答 {
-    pub fn 生成する(ルートパス: String, プロジェクト名: String) -> Self {
+    pub fn new(ルートパス: String, プロジェクト名: String) -> Self {
         Self { ルートパス, プロジェクト名 }
     }
 }

@@ -25,7 +25,7 @@ pub(super) struct 平らな地面 {
 }
 
 impl 平らな地面 {
-    pub(super) fn 生成する() -> Result<Self, 書き出しError> {
+    pub(super) fn try_new() -> Result<Self, 書き出しError> {
         Ok(Self {
             諸元: 高さ格子諸元::try_new(高さ格子の辺分割数, 1, チャンク一辺メートル)?,
         })

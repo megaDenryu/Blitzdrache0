@@ -10,12 +10,12 @@ use crate::failure_response::失敗応答を組み立てる;
 
 impl IntoResponse for 書き出しError {
     fn into_response(self) -> Response {
-        let (状態, 種別) = 状態と種別を決める(&self);
+        let (状態, 種別) = 状態と種別を判定する(&self);
         失敗応答を組み立てる(状態, 種別, self.to_string())
     }
 }
 
-fn 状態と種別を決める(エラー: &書き出しError) -> (StatusCode, &'static str) {
+fn 状態と種別を判定する(エラー: &書き出しError) -> (StatusCode, &'static str) {
     match エラー {
         書き出しError::世界名が不正(_) => (StatusCode::BAD_REQUEST, "世界名エラー"),
         書き出しError::大域世界が未保存 => (StatusCode::UNPROCESSABLE_ENTITY, "前提条件エラー"),

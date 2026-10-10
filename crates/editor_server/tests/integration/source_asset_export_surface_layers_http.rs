@@ -33,8 +33,8 @@ fn 層割当を作る(草: &str, 泥: &str, 岩: &str, 砂: &str) -> 層割当 {
 }
 
 fn 一時プロジェクトを整える(識別子: &str) -> (crate::common::一時プロジェクト, editor_server::ファイル保管庫) {
-    let 一時 = crate::common::一時プロジェクト::生成する(識別子);
-    let 保管庫 = editor_server::ファイル保管庫::生成する(&一時.プロジェクトルート());
+    let 一時 = crate::common::一時プロジェクト::new(識別子);
+    let 保管庫 = editor_server::ファイル保管庫::new(&一時.プロジェクトルート());
     let 区画割り = crate::common::小さな区画割り();
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::零のマザーを保存する(&保管庫, 区画割り);

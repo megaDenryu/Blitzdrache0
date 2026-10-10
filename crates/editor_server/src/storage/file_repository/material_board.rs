@@ -4,9 +4,9 @@
 use super::data_directory::編集データディレクトリ;
 use super::json_io::{json構造体を保存する, json構造体を読む};
 use crate::resource::マテリアル台帳;
-use crate::storage::{保存要求Error, 読み込みエラー};
+use crate::storage::{保存要求Error, 読み込みError};
 
-pub(super) fn 読む(ディレクトリ: &編集データディレクトリ) -> Result<Option<マテリアル台帳>, 読み込みエラー> {
+pub(super) fn 読む(ディレクトリ: &編集データディレクトリ) -> Result<Option<マテリアル台帳>, 読み込みError> {
     json構造体を読む(ディレクトリ.マテリアル台帳のファイル())
 }
 

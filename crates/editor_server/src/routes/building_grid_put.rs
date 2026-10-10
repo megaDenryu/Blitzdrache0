@@ -19,17 +19,17 @@ pub async fn 建物の格子を保存する(State(状態): State<サーバー状
 /// 応答は`Response`本体を直接返すと`Result`全体が大きくなるため、拒否応答だけ`Box`で包む
 /// (`source_asset_export_post`と同じ規律)。
 fn 検査して保存する(状態: &サーバー状態, 識別子の文字列: &str, 本文: &[u8]) -> Result<(), Box<Response>> {
-    let 格子: 建物の格子 = serde_json::from_slice(本文).map_err(拒否応答へ写す)?;
+    let 格子: 建物の格子 = serde_json::from_slice(本文).map_err(to拒否応答)?;
     if 格子.建物定義ID.文字列() != 識別子の文字列 {
-        return Err(拒否応答へ写す(建物の格子の保存Error::経路と本文の識別子が食い違う {
+        return Err(to拒否応答(建物の格子の保存Error::経路と本文の識別子が食い違う {
             経路の識別子: 識別子の文字列.to_string(),
             本文の識別子: 格子.建物定義ID.文字列().to_string(),
         }));
     }
     let mut 保存係 = 状態.建物の格子の保存係を借りる()?;
-    保存係.検査して保存する(&格子).map_err(拒否応答へ写す)
+    保存係.検査して保存する(&格子).map_err(to拒否応答)
 }
 
-fn 拒否応答へ写す(誤り: impl Into<建物の格子の保存Error>) -> Box<Response> {
+fn to拒否応答(誤り: impl Into<建物の格子の保存Error>) -> Box<Response> {
     Box::new(誤り.into().into_response())
 }

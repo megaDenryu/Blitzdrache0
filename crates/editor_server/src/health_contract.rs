@@ -12,7 +12,7 @@ pub struct 生存確認応答 {
 
 impl 生存確認応答 {
     /// この応答は常に固定値であり、リポジトリの状態から導出しない。
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self { 稼働中: true }
     }
 }

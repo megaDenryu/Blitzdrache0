@@ -13,7 +13,7 @@ pub(crate) struct 高さ関数材料<'a> {
 }
 
 impl 高さ関数材料<'_> {
-    pub(crate) fn 高さを求める(&self, 添字x: i16, 添字z: i16) -> f32 {
+    pub(crate) fn calc高さ(&self, 添字x: i16, 添字z: i16) -> f32 {
         let ローカルx = calcローカル添字(添字x, self.チャンクx, self.解像度);
         let ローカルz = calcローカル添字(添字z, self.チャンクz, self.解像度);
         if let (Some(チャンク別), Some(行), Some(列)) = (self.チャンク別バイト列, コア範囲内(ローカルz, self.解像度), コア範囲内(ローカルx, self.解像度)) {

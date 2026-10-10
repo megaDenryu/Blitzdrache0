@@ -15,7 +15,7 @@ const 家屋の件数: usize = 3;
 #[test]
 fn 生成したカタログを編集サーバーの型で読み戻すと定義5件と家屋3件になる() {
     let 生成したカタログ = 実体から組み立てる();
-    let 一時 = crate::common::一時プロジェクト::生成する("building_outline_catalog_contract");
+    let 一時 = crate::common::一時プロジェクト::new("building_outline_catalog_contract");
     let ファイル = 建物外形カタログのファイル::fromリポジトリルート(一時.リポジトリルート().ディレクトリ());
     ファイル.書き出す(&生成したカタログ).unwrap();
 

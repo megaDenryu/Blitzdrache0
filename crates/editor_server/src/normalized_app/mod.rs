@@ -33,7 +33,7 @@ pub struct 経路正規化アプリ {
 }
 
 impl 経路正規化アプリ {
-    pub fn 組み立てる(内側のルーター: Router) -> Self {
+    pub fn from内側のルーター(内側のルーター: Router) -> Self {
         Self { 内側のルーター }
     }
 }

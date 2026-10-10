@@ -27,7 +27,7 @@ pub use building_grid_store::{建物の格子の保存Error, 建物の格子の�
 pub use contract::{契約ファイルの本文を組み立てる, 編集資源契約の本文を組み立てる};
 pub use export::{ソースアセット書き出しコマンド, 一棟だけの検証世界を書き出すコマンド, 世界ソース出力先, 出力世界名, 書き出しError, 書き出し結果};
 pub use health_contract::生存確認応答;
-pub use mother_height_cutout::高さの切り出しエラー;
+pub use mother_height_cutout::高さの切り出しError;
 pub use normalized_app::経路正規化アプリ;
 pub use project_info_contract::プロジェクト情報応答;
 pub use project_root::{プロジェクトルート, プロジェクトルートを解決する};

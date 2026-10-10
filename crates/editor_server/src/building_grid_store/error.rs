@@ -37,12 +37,12 @@ pub enum 建物の格子の保存Error {
 
 impl IntoResponse for 建物の格子の保存Error {
     fn into_response(self) -> Response {
-        let (状態, 種別) = 状態と種別を決める(&self);
+        let (状態, 種別) = 状態と種別を判定する(&self);
         失敗応答を組み立てる(状態, 種別, self.to_string())
     }
 }
 
-fn 状態と種別を決める(エラー: &建物の格子の保存Error) -> (StatusCode, &'static str) {
+fn 状態と種別を判定する(エラー: &建物の格子の保存Error) -> (StatusCode, &'static str) {
     match エラー {
         建物の格子の保存Error::Json解釈に失敗(_) => (StatusCode::BAD_REQUEST, "JSON解析エラー"),
         建物の格子の保存Error::検証に失敗(_) => (StatusCode::UNPROCESSABLE_ENTITY, "構造検証エラー"),

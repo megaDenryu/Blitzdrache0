@@ -9,7 +9,7 @@ pub(super) fn try_toチャンク添字(値: u32) -> Result<i32, 書き出しErro
 
 /// 倍精度で持っている編集資源の値を、実行時形式が読む単精度へ狭める。無限大と非数、
 /// および単精度の表現範囲を外れる値を明示の失敗にする。名前は失敗の文言へそのまま載せる。
-pub(super) fn 単精度へ狭める(名前: &str, 値: f64) -> Result<f32, 書き出しError> {
+pub(super) fn try_to単精度(名前: &str, 値: f64) -> Result<f32, 書き出しError> {
     if !値.is_finite() || 値 < f64::from(f32::MIN) || 値 > f64::from(f32::MAX) {
         return Err(書き出しError::数値変換に失敗(format!("{名前}{値}がf32へ収まらない")));
     }

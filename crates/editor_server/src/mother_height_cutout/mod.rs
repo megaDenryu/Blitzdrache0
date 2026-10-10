@@ -14,7 +14,7 @@ mod chunk_height_sample;
 mod error;
 mod specification;
 
-pub use error::高さの切り出しエラー;
+pub use error::高さの切り出しError;
 
 pub(crate) use chunk_height_edit::マザーからチャンクの高さ編集を切り出す;
 pub(crate) use chunk_height_sample::高さ関数材料;

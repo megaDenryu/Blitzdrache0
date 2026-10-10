@@ -12,7 +12,7 @@ pub struct 出力世界名(String, ディレクトリ名);
 
 impl 出力世界名 {
     /// `要求本文の世界名`が`None`または空文字なら既定の"editor_world"を使う。
-    pub fn 生成する(要求本文の世界名: Option<String>) -> Result<Self, 書き出しError> {
+    pub fn try_new(要求本文の世界名: Option<String>) -> Result<Self, 書き出しError> {
         let 候補 = 要求本文の世界名.filter(|名前| !名前.is_empty()).unwrap_or_else(|| blitz_asset_compiler::対象世界::エディターの世界名().to_string());
         let ディレクトリ名 = ディレクトリ名::try_new(候補.clone()).map_err(|理由| 書き出しError::世界名が不正(format!("{候補}: {理由}")))?;
         Ok(Self(候補, ディレクトリ名))
@@ -21,7 +21,7 @@ impl 出力世界名 {
     /// 建物1棟だけを焼いて確かめる検証の世界を指す名前。エディターの世界と別の名前にするのは、
     /// 1棟の確認のたびに書き直される使い捨てのソースが、エディターが保存した世界のソースを上書きしないためである。
     pub fn try_from建物一棟の検証世界() -> Result<Self, 書き出しError> {
-        Self::生成する(Some(blitz_asset_compiler::対象世界::建物一棟の検証世界名().to_string()))
+        Self::try_new(Some(blitz_asset_compiler::対象世界::建物一棟の検証世界名().to_string()))
     }
 
     pub fn 文字列(&self) -> &str {
@@ -45,33 +45,33 @@ mod tests {
 
     #[test]
     fn 無指定なら既定の世界名になる() {
-        assert_eq!(出力世界名::生成する(None).unwrap().文字列(), "editor_world");
+        assert_eq!(出力世界名::try_new(None).unwrap().文字列(), "editor_world");
     }
 
     #[test]
     fn 空文字も既定の世界名になる() {
-        assert_eq!(出力世界名::生成する(Some(String::new())).unwrap().文字列(), "editor_world");
+        assert_eq!(出力世界名::try_new(Some(String::new())).unwrap().文字列(), "editor_world");
     }
 
     #[test]
     fn 通常の文字列はそのまま受理する() {
-        assert_eq!(出力世界名::生成する(Some("my_world".to_string())).unwrap().文字列(), "my_world");
+        assert_eq!(出力世界名::try_new(Some("my_world".to_string())).unwrap().文字列(), "my_world");
     }
 
     #[test]
     fn 区切り文字を含む文字列は拒む() {
-        assert!(出力世界名::生成する(Some("a/b".to_string())).is_err());
+        assert!(出力世界名::try_new(Some("a/b".to_string())).is_err());
     }
 
     #[test]
     fn 上の場所を指す文字列は拒む() {
-        assert!(出力世界名::生成する(Some("..".to_string())).is_err());
+        assert!(出力世界名::try_new(Some("..".to_string())).is_err());
     }
 
     #[test]
     fn ファイルシステムが作れない名前は拒む() {
         for 名前 in ["a:b", "a*b", "a?b", "a\"b", "a<b", "a>b", "a|b", "a\u{7}b", "world.", "world ", "CON", "nul", "COM1", "lpt9.json"] {
-            assert!(出力世界名::生成する(Some(名前.to_string())).is_err(), "{名前:?}を受け取った");
+            assert!(出力世界名::try_new(Some(名前.to_string())).is_err(), "{名前:?}を受け取った");
         }
     }
 }

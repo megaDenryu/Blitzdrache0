@@ -7,7 +7,7 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn 建物外形カタログは形式版と定義一覧を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_outline_catalog_get");
+    let 一時 = crate::common::一時プロジェクト::new("building_outline_catalog_get");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::get("/api/建物外形カタログ").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), axum::http::StatusCode::OK);
     let 本体 = axum::body::to_bytes(応答.into_body(), usize::MAX).await.unwrap();

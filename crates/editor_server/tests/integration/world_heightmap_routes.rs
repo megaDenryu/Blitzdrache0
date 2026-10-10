@@ -10,7 +10,7 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn 区画割り未保存での高さ格子のPUT要求は400を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("world_heightmap_no_layout");
+    let 一時 = crate::common::一時プロジェクト::new("world_heightmap_no_layout");
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(Request::put("/api/大域世界/高さ格子").header("content-type", "application/octet-stream").body(Body::from(vec![0u8; 4])).unwrap())
         .await
@@ -20,7 +20,7 @@ async fn 区画割り未保存での高さ格子のPUT要求は400を返す() {
 
 #[tokio::test]
 async fn 高さ格子は区画割りの寸法どおりなら保存して取得できる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("world_heightmap_roundtrip");
+    let 一時 = crate::common::一時プロジェクト::new("world_heightmap_roundtrip");
     crate::common::区画割りを保存する(&一時).await;
 
     let 頂点数: usize = 4 * 128 + 1;
@@ -40,7 +40,7 @@ async fn 高さ格子は区画割りの寸法どおりなら保存して取得�
 
 #[tokio::test]
 async fn 高さ格子が未保存なら204を返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("world_heightmap_get_empty");
+    let 一時 = crate::common::一時プロジェクト::new("world_heightmap_get_empty");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::get("/api/大域世界/高さ格子").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::NO_CONTENT);
 }

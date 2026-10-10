@@ -17,7 +17,7 @@ fn 書き込めないカタログのファイルを構える(一時: &crate::com
 
 #[test]
 fn カタログを書けなかった保存は台帳を汚さない() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_grid_write_failure");
+    let 一時 = crate::common::一時プロジェクト::new("building_grid_write_failure");
     let ファイル = 書き込めないカタログのファイルを構える(&一時);
     let mut 保存係 = editor_server::建物の格子の保存係::from起動時の材料(&一時.プロジェクトルート(), 部品のソースルート(), ファイル, crate::common::建物外形カタログを作る()).unwrap();
     let 格子: 建物の格子 = serde_json::from_value(初期の格子のjson()).unwrap();

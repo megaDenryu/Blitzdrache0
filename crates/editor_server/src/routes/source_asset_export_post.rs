@@ -46,26 +46,26 @@ fn ソースアセットの書き出しとベイクを実行する(状態: &サ�
         .lock()
         .map_err(|誤り| Box::new(失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string())))?;
     let 要求 = 要求本体を解く(本文)?;
-    let 世界名 = 出力世界名::生成する(要求.出力先の世界名).map_err(|エラー| Box::new(エラー.into_response()))?;
+    let 世界名 = 出力世界名::try_new(要求.出力先の世界名).map_err(|エラー| Box::new(エラー.into_response()))?;
     if !世界名.エディターの世界か() {
         return Err(Box::new(失敗応答を組み立てる(StatusCode::BAD_REQUEST, "世界名エラー", "同期ベイクの対象はeditor_worldだけである".to_string())));
     }
-    let 出力先 = 世界ソース出力先::生成する(状態.リポジトリルート(), &世界名);
+    let 出力先 = 世界ソース出力先::new(状態.リポジトリルート(), &世界名);
     // カタログと格子を同じ錠の中で写し取るのは、書き出しの最中に保存が走っても、この1回が同じ世代のカタログと格子だけを見るようにするためである。
     let (カタログ, 格子の台帳) = {
         let 保存係 = 状態.建物の格子の保存係を借りる()?;
         (保存係.現在のカタログ().clone(), 保存係.格子の台帳().clone())
     };
-    let コマンド = ソースアセット書き出しコマンド::生成する(状態.保管庫().clone(), 出力先, カタログ, 格子の台帳);
+    let コマンド = ソースアセット書き出しコマンド::new(状態.保管庫().clone(), 出力先, カタログ, 格子の台帳);
     let 結果 = コマンド.実行する().map_err(|エラー| Box::new(エラー.into_response()))?;
-    状態.エディターの世界を焼く().map_err(ベイク失敗を応答へ写す)?;
+    状態.エディターの世界を焼く().map_err(toベイク失敗の応答)?;
     Ok(応答本体 {
         書いたファイル数: 結果.書いたファイル数(),
         出力先: 結果.出力先ディレクトリ().to_string(),
     })
 }
 
-fn ベイク失敗を応答へ写す(誤り: 実行時アセットのコンパイルError) -> Box<Response> {
+fn toベイク失敗の応答(誤り: 実行時アセットのコンパイルError) -> Box<Response> {
     let 状態 = match 誤り {
         実行時アセットのコンパイルError::ソース不正(_) => StatusCode::UNPROCESSABLE_ENTITY,
         実行時アセットのコンパイルError::入出力(_) => StatusCode::INTERNAL_SERVER_ERROR,

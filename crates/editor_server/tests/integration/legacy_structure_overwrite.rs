@@ -37,7 +37,7 @@ fn 建物を持たない最新のチャンク構造のjson() -> serde_json::Valu
 
 #[tokio::test]
 async fn 移行できない旧版が残るチャンクへの保存は拒まれ正本は残る() {
-    let 一時 = crate::common::一時プロジェクト::生成する("legacy_overwrite_guard");
+    let 一時 = crate::common::一時プロジェクト::new("legacy_overwrite_guard");
     let 構造パス = 一時.チャンクのパス(チャンク座標::生成する(0, 0)).構造().clone();
     let 旧版のバイト列 = serde_json::to_vec_pretty(&塔を持つ旧版のチャンク構造のjson()).unwrap();
     構造パス.親のディレクトリを作って一時ファイル経由で書き込む(&旧版のバイト列).unwrap();

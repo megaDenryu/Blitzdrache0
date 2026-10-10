@@ -22,7 +22,7 @@ fn 台帳のjson() -> serde_json::Value {
 
 #[tokio::test]
 async fn マテリアル台帳の初期状態はnullを返す() {
-    let 一時 = crate::common::一時プロジェクト::生成する("material_board_get_null");
+    let 一時 = crate::common::一時プロジェクト::new("material_board_get_null");
     let 応答 = crate::common::ルーターを作る(&一時).oneshot(Request::get("/api/マテリアル台帳").body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(応答.status(), StatusCode::OK);
     let 本体 = axum::body::to_bytes(応答.into_body(), usize::MAX).await.unwrap();
@@ -32,7 +32,7 @@ async fn マテリアル台帳の初期状態はnullを返す() {
 
 #[tokio::test]
 async fn マテリアル台帳を保存して取得できる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("material_board_put_get");
+    let 一時 = crate::common::一時プロジェクト::new("material_board_put_get");
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(Request::put("/api/マテリアル台帳").header("content-type", "application/json").body(Body::from(serde_json::to_vec(&台帳のjson()).unwrap())).unwrap())
         .await
@@ -48,7 +48,7 @@ async fn マテリアル台帳を保存して取得できる() {
 
 #[tokio::test]
 async fn 参照先が存在しない層割当は422を返し正本を変えない() {
-    let 一時 = crate::common::一時プロジェクト::生成する("material_board_reject");
+    let 一時 = crate::common::一時プロジェクト::new("material_board_reject");
     let mut 不正データ = 台帳のjson();
     不正データ["層割当"]["草"] = serde_json::json!("存在しない材質");
     let 応答 = crate::common::ルーターを作る(&一時)

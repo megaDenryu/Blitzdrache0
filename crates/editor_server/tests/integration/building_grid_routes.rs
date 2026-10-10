@@ -30,7 +30,7 @@ fn 格子のパス(一時: &crate::common::一時プロジェクト) -> blitz_as
 
 #[tokio::test]
 async fn 升目を1つも持たない格子は拒まれ正本が作られない() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_grid_empty");
+    let 一時 = crate::common::一時プロジェクト::new("building_grid_empty");
     let ルーター = crate::common::ルーターを作る(&一時);
     let 要求 = 格子を保存する要求(試験の建物定義の識別子, 升目を空にした格子のjson().to_string());
     let (状態, 本文) = 要求を送る(&ルーター, 要求).await;
@@ -40,7 +40,7 @@ async fn 升目を1つも持たない格子は拒まれ正本が作られない(
 
 #[tokio::test]
 async fn 経路と本文の建物定義の識別子が食い違う要求は拒まれる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_grid_id_mismatch");
+    let 一時 = crate::common::一時プロジェクト::new("building_grid_id_mismatch");
     let ルーター = crate::common::ルーターを作る(&一時);
     let 要求 = 格子を保存する要求("別の名前", 初期の格子のjson().to_string());
     let (状態, 本文) = 要求を送る(&ルーター, 要求).await;
@@ -49,7 +49,7 @@ async fn 経路と本文の建物定義の識別子が食い違う要求は拒�
 
 #[tokio::test]
 async fn 未保存の建物の格子はnullで返り一覧は空になる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_grid_absent");
+    let 一時 = crate::common::一時プロジェクト::new("building_grid_absent");
     let ルーター = crate::common::ルーターを作る(&一時);
     let 経路 = format!("/api/建物/{試験の建物定義の識別子}/格子");
     let (状態, 本文) = 要求を送る(&ルーター, Request::get(経路).body(Body::empty()).unwrap()).await;
@@ -63,7 +63,7 @@ async fn 未保存の建物の格子はnullで返り一覧は空になる() {
 /// 道具が作る初期の格子が保存の検査を通り、一覧とカタログの両方に現れることを確かめる。
 #[tokio::test]
 async fn 初期の格子は保存されて一覧とカタログに載る() {
-    let 一時 = crate::common::一時プロジェクト::生成する("building_grid_accept");
+    let 一時 = crate::common::一時プロジェクト::new("building_grid_accept");
     let ルーター = crate::common::ルーターを作る(&一時);
     let 要求 = 格子を保存する要求(試験の建物定義の識別子, 初期の格子のjson().to_string());
     let (状態, 本文) = 要求を送る(&ルーター, 要求).await;

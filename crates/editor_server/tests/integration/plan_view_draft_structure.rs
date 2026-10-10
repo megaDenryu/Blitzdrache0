@@ -65,7 +65,7 @@ fn 下書きを持たない旧版は空の下書きとして読める() {
 
 #[tokio::test]
 async fn 粗マスの一辺が格子解像度を割り切らない構造の保存は拒まれる() {
-    let 一時 = crate::common::一時プロジェクト::生成する("plan_view_draft_indivisible");
+    let 一時 = crate::common::一時プロジェクト::new("plan_view_draft_indivisible");
     crate::common::区画割りを保存する(&一時).await;
     let 応答 = crate::common::ルーターを作る(&一時)
         .oneshot(

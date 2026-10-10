@@ -17,7 +17,7 @@ pub enum 書き出しError {
     高さ格子処理に失敗(#[from] blitz_asset_compiler::高さ格子エラー),
 
     #[error("マザーからの高さの切り出しに失敗した: {0}")]
-    マザーからの切り出しに失敗(#[from] crate::mother_height_cutout::高さの切り出しエラー),
+    マザーからの切り出しに失敗(#[from] crate::mother_height_cutout::高さの切り出しError),
 
     #[error("地表材質の重み格子の諸元または組み立てに失敗した: {0}")]
     地表材質の重み格子処理に失敗(#[from] blitz_asset_compiler::地表材質の重み格子エラー),
@@ -38,7 +38,7 @@ pub enum 書き出しError {
     散布の個体数が上限を越えている { 件数: usize, 上限: usize },
 
     #[error("保管庫の読み込みに失敗した: {0}")]
-    読み込みに失敗(#[from] crate::storage::読み込みエラー),
+    読み込みに失敗(#[from] crate::storage::読み込みError),
 
     #[error("出力先ファイルへの書き込みに失敗した: {0}")]
     書き込みに失敗(#[from] std::io::Error),
