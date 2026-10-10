@@ -18,10 +18,12 @@ pub(super) fn 逆質量を生成する(値: f32) -> 逆キログラム {
     逆キログラム::try_new(値).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
 
-pub(super) fn 目標拘束の一刻みの係数を生成する(コンプライアンス: f32, 刻み幅の秒: f32) -> 目標拘束の一刻みの係数 {
-    let 引数 = 目標拘束の引数::new(コンプライアンス::try_new(コンプライアンス).unwrap_or_else(|誤り| panic!("{誤り}")));
-    let 刻み幅 = 刻み幅::try_new(秒::new(刻み幅の秒)).unwrap_or_else(|誤り| panic!("{誤り}"));
-    引数.try_calc刻み幅で解く係数(刻み幅).unwrap_or_else(|誤り| panic!("{誤り}"))
+impl 目標拘束の一刻みの係数 {
+    pub(super) fn from試験のコンプライアンスと刻み幅の値(コンプライアンス: f32, 刻み幅の秒: f32) -> Self {
+        let 引数 = 目標拘束の引数::new(コンプライアンス::try_new(コンプライアンス).unwrap_or_else(|誤り| panic!("{誤り}")));
+        let 刻み幅 = 刻み幅::try_new(秒::new(刻み幅の秒)).unwrap_or_else(|誤り| panic!("{誤り}"));
+        引数.try_calc刻み幅で解く係数(刻み幅).unwrap_or_else(|誤り| panic!("{誤り}"))
+    }
 }
 
 /// 1回の射影を当てて、補正後の位置と更新後の乗数を返す。退化の選択肢は検査の失敗である。

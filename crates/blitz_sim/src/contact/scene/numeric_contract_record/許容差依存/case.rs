@@ -12,7 +12,6 @@ use super::super::保持と滑走の分類def::保持と滑走の分類;
 use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::contact::scene::坂test準備::坂の場面を指定で組む;
 use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use crate::contact::摩擦係数def::摩擦係数;
@@ -50,7 +49,7 @@ impl 許容差依存の診断の場合 {
     pub(super) fn 場面を適用規則で組む(&self, 適用規則: 試験の許容差の適用規則) -> 一つの箱と静的な直方体の場面 {
         let 条件 = self.坂の場面の条件を組む();
         let 指定 = self.変更.組み立ての指定を作る(&条件, 適用規則);
-        let mut 場面 = 坂の場面を指定で組む(&条件, &指定);
+        let mut 場面 = 条件.to組み立ての指定どおりの場面(&指定);
         self.変更.組んだ場面を計測の始点へ進める(&mut 場面);
         場面
     }

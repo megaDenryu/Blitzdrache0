@@ -15,7 +15,7 @@ use blitz_math::メートル;
 use super::super::super::normal_tangential_system::試験の許容差の適用規則;
 use super::super::super::摩擦係数def::摩擦係数;
 use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use super::super::坂test準備::{一刻みの細分数, 坂の場面を移動と許容差の適用規則で組む};
+use super::super::坂test準備::一刻みの細分数;
 use super::super::坂の幾何::坂の場面の条件;
 use super::super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use super::保持と滑走の分類def::保持と滑走の分類;
@@ -34,7 +34,7 @@ pub(super) struct 数値契約の診断の一つの場合 {
 
 impl 数値契約の診断の一つの場合 {
     pub(super) fn 場面を組む(&self, 条件: &坂の場面の条件) -> 一つの箱と静的な直方体の場面 {
-        坂の場面を移動と許容差の適用規則で組む(条件, self.法線の向きへ動かす長さ, self.試験の許容差の適用規則)
+        条件.to移動と許容差の適用規則を指定した場面(self.法線の向きへ動かす長さ, self.試験の許容差の適用規則)
     }
 
     pub(super) fn 坂の場面の条件を組む(&self) -> 坂の場面の条件 {
