@@ -4,7 +4,7 @@
 #[path = "plan/引数の名前.rs"]
 mod 引数の名前;
 #[path = "plan/採取の条件.rs"]
-mod 採取の条件;
+pub(super) mod 採取の条件;
 #[path = "plan/視点の契約.rs"]
 mod 視点の契約;
 
