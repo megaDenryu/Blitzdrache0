@@ -1,5 +1,5 @@
 //! スキンとアニメーションの検査。見るのは先頭メッシュのスキンの有無と、そこから決まるアニメーションの扱いである。
-//! 由来は`loader::mesh::skin_vertex`がスキン付きプリミティブにJOINTS_0とWEIGHTS_0の両方を要求すること、
+//! 由来は`loader::mesh::スキンの頂点`がスキン付きプリミティブにJOINTS_0とWEIGHTS_0の両方を要求すること、
 //! `loader::animation`がCUBICSPLINE補間を拒むこと、および`loader::mod`がスキンの無いメッシュではアニメーション一覧を空にすることである。
 
 use super::inspection::開いた文書の契約検査;

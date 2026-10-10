@@ -2,7 +2,7 @@
 //! 位置→法線→接線→UV→インデックスの区間へ並べてバイト化することである。
 //! 面の張り方と格子の頂点そのものは`faces`が持つ。
 //!
-//! 区間の並び順は粗い原型と同じであり、`gltf_json`のbufferViewsへ`stage_amount`の量を通して一致させている。
+//! 区間の並び順は粗い原型と同じであり、`植生の原型のgltf文書`のbufferViewsへ`詳細段の中身の量`の量を通して一致させている。
 //! 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/植生の検証用の世界/geometry.rs`
 
 use super::super::geometry::直方体諸元;

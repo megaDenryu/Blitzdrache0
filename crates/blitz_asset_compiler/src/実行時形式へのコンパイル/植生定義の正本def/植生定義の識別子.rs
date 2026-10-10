@@ -1,7 +1,7 @@
 //! 植生定義IDの値オブジェクト。植生定義の正本1件を指す名前であり、空の文字列を持てない。
 //! JSONは裸の文字列として持つが、読み取りは生成の検査を必ず通す。エディターチャンクソースを書く側と
 //! 読む側の両方がこの型で植生定義を指す。建物定義IDと同じ様式である
-//! (参照: `runtime_compilation/building_outline_catalog/building_definition_id.rs`)。
+//! (参照: `実行時形式へのコンパイル/建物外形カタログdef/建物定義の識別子.rs`)。
 
 use serde::{Deserialize, Deserializer, Serialize};
 
