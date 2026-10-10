@@ -55,7 +55,7 @@ impl 粗マスの分割 {
             .collect()
     }
 
-    pub(crate) fn 粗マスの番号(&self, 位置: 粗マスの位置) -> Result<usize, 粗マスの計算Error> {
+    pub(crate) fn try_粗マスの番号(&self, 位置: 粗マスの位置) -> Result<usize, 粗マスの計算Error> {
         if 位置.列() >= self.一辺の粗マスの数 || 位置.行() >= self.一辺の粗マスの数 {
             return Err(粗マスの計算Error::塗りが格子の外を指す {
                 列: 位置.列(),

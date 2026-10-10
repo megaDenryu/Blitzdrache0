@@ -33,7 +33,7 @@ fn 縁をまたぐドラッグは仮の材質と確定が一致し隣を触っ�
         .into_iter()
         .fold(ドラッグ中の仮の材質::押した時点から始める(&開いた, 範囲(0, 0)), ドラッグ中の仮の材質::apply押し当て);
     let 仮の材質の格子 = 仮の材質.仮の材質の格子().clone();
-    let コマンド = 仮の材質.try_into材質Command(&開いた).unwrap().unwrap();
+    let コマンド = 仮の材質.try_into材質command(&開いた).unwrap().unwrap();
     assert!(matches!(&コマンド, 材質Command::塗る { 筆跡, .. } if 筆跡.押し当ての列().len() == 3), "世界の外の中心の押し当ては列に入れない");
 
     let 変更の範囲 = 開いた.try_applyコマンド(コマンド.into()).unwrap();

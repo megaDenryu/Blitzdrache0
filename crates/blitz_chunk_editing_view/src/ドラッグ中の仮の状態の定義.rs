@@ -86,10 +86,10 @@ impl ドラッグ中の仮の状態 {
     }
 
     /// 離したときの世界のファイルのコマンド。押し当てが無ければ無く、押した時点からファイルか履歴の位置が変わっていれば確定できない理由を返す。
-    pub fn 離して世界のファイルのコマンドにする(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<世界のファイルCommand>, 筆のドラッグを確定できない理由> {
+    pub fn try_離して世界のファイルのコマンドにする(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<世界のファイルCommand>, 筆のドラッグを確定できない理由> {
         match self {
-            Self::造成(仮の地形) => Ok(仮の地形.try_into造成Command(開いた)?.map(世界のファイルCommand::from)),
-            Self::材質(仮の材質) => Ok(仮の材質.try_into材質Command(開いた)?.map(世界のファイルCommand::from)),
+            Self::造成(仮の地形) => Ok(仮の地形.try_into造成command(開いた)?.map(世界のファイルCommand::from)),
+            Self::材質(仮の材質) => Ok(仮の材質.try_into材質command(開いた)?.map(世界のファイルCommand::from)),
         }
     }
 }

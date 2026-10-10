@@ -74,7 +74,7 @@ impl ドラッグ中の仮の材質 {
     }
 
     /// 筆を離したときのコマンドを返す。押し当てが無ければコマンドは無く、ファイルか履歴の位置が変わっていれば確定できない理由を返す。
-    pub fn try_into材質Command(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<材質Command>, 筆のドラッグを確定できない理由> {
+    pub fn try_into材質command(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<材質Command>, 筆のドラッグを確定できない理由> {
         self.押した時点.try_離したファイルと照合する(開いた)?;
         match 材質の筆跡::try_new(self.押し当ての列) {
             Ok(筆跡) => Ok(Some(材質Command::塗る { 範囲: self.押した範囲, 筆跡 })),

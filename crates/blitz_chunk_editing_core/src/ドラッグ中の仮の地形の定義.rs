@@ -89,7 +89,7 @@ impl ドラッグ中の仮の地形 {
     }
 
     /// 筆を離したときのコマンドを返す。押し当てが無ければコマンドは無く、ファイルか履歴の位置が変わっていれば確定できない理由を返す。
-    pub fn try_into造成Command(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<造成Command>, 筆のドラッグを確定できない理由> {
+    pub fn try_into造成command(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<造成Command>, 筆のドラッグを確定できない理由> {
         self.押した時点.try_離したファイルと照合する(開いた)?;
         match 造成の筆跡::try_new(self.押し当てた場所の列) {
             Ok(筆跡) => Ok(Some(造成Command::押し当てる { 範囲: self.押した範囲, 筆跡 })),

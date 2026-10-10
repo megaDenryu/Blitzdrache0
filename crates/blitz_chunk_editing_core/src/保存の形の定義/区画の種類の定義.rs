@@ -42,7 +42,7 @@ impl 区画Kind {
     }
 
     // 外枠の種類の番号を区画の種類にする。知らない番号は、新しいエディターが足した区画を黙って捨てて保存し直して失わないよう、未対応の区画として拒む。
-    pub(super) fn 番号から読む(番号: u16) -> Result<Self, 世界のファイルの読み込みError> {
+    pub(super) fn try_番号から読む(番号: u16) -> Result<Self, 世界のファイルの読み込みError> {
         match 番号 {
             1 => Ok(Self::高さ),
             2 => Ok(Self::材質),

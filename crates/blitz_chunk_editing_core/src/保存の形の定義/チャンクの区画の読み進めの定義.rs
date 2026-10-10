@@ -24,26 +24,26 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
     }
 
     // 先頭の N バイトを読む。足りなければ、区画の内容が足りない理由を返す。
-    pub(super) fn 固定の長さを読む<const N: usize>(&mut self) -> Result<[u8; N], 世界のファイルの読み込みError> {
+    pub(super) fn try_固定の長さを読む<const N: usize>(&mut self) -> Result<[u8; N], 世界のファイルの読み込みError> {
         self.読み進め.固定の長さを読む::<N>().ok_or(世界のファイルの読み込みError::区画の内容が足りない {
             区画の種類の番号: self.種類.番号()
         })
     }
 
     // 件数(u32)を読む。
-    pub(super) fn 件数を読む(&mut self) -> Result<u32, 世界のファイルの読み込みError> {
-        Ok(u32::from_le_bytes(self.固定の長さを読む()?))
+    pub(super) fn try_件数を読む(&mut self) -> Result<u32, 世界のファイルの読み込みError> {
+        Ok(u32::from_le_bytes(self.try_固定の長さを読む()?))
     }
 
     // 単精度の値を読む。
-    pub(super) fn 単精度の値を読む(&mut self) -> Result<f32, 世界のファイルの読み込みError> {
-        Ok(f32::from_le_bytes(self.固定の長さを読む()?))
+    pub(super) fn try_単精度の値を読む(&mut self) -> Result<f32, 世界のファイルの読み込みError> {
+        Ok(f32::from_le_bytes(self.try_固定の長さを読む()?))
     }
 
     // 先頭のチャンク座標を読み、区画割りの範囲にする。区画割りの外の座標は読めない理由を返す。
-    pub(super) fn 範囲を読む(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルの読み込みError> {
-        let 東西の番号 = i32::from_le_bytes(self.固定の長さを読む()?);
-        let 南北の番号 = i32::from_le_bytes(self.固定の長さを読む()?);
+    pub(super) fn try_範囲を読む(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルの読み込みError> {
+        let 東西の番号 = i32::from_le_bytes(self.try_固定の長さを読む()?);
+        let 南北の番号 = i32::from_le_bytes(self.try_固定の長さを読む()?);
         let 座標 = チャンク座標::原点().with東西の番号(東西の番号).with南北の番号(南北の番号);
         区画割り.チャンクの格子点の範囲(座標).ok_or(世界のファイルの読み込みError::区画のチャンク座標が世界の外 {
             区画の種類の番号: self.種類.番号(),

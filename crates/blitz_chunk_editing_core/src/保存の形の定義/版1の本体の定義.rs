@@ -24,7 +24,7 @@ impl MValueObject for 版1の本体 {}
 
 impl 版1の本体 {
     // 版1の本体のバイト列を読む。並びが版1の形に合わなければ、読めない理由を返す。
-    pub(super) fn 読む(本体: &[u8]) -> Result<Self, 世界のファイルの読み込みError> {
+    pub(super) fn try_読む(本体: &[u8]) -> Result<Self, 世界のファイルの読み込みError> {
         let 足りない = 世界のファイルの読み込みError::見出しが足りない;
         let (_東西, 残り) = 本体.split_first_chunk::<番号1つのバイト数>().ok_or(足りない)?;
         let (_南北, 残り) = 残り.split_first_chunk::<番号1つのバイト数>().ok_or(足りない)?;
