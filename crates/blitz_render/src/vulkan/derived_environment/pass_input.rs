@@ -6,10 +6,10 @@
 //! ディスクリプタセットもパイプラインも持たない。
 
 use super::inputs::{派生表現の即時定数, 派生表現の生成入力, calc立方体の計算の班数, calc表の計算の班数};
-use super::派生表現一式;
+use super::派生表現の資源;
 use crate::distant_environment::derived::粗さ段;
 
-impl 派生表現一式 {
+impl 派生表現の資源 {
     pub(in crate::vulkan) fn 拡散照度の生成入力(&self) -> 派生表現の生成入力 {
         let 画像 = &self.画像.拡散照度;
         派生表現の生成入力 {

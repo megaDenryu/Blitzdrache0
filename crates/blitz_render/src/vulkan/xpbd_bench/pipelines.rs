@@ -5,7 +5,7 @@ use ash::vk;
 
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::xpbd_solver_bench_probe::XPBDシェーダー一式;
+use crate::xpbd_solver_bench_probe::XPBDシェーダー;
 use crate::xpbd_solver_bench_probe::XPBD並列方式;
 
 /// 彩色の区間(開始と本数)をプッシュ定数で運ぶバイト数。
@@ -26,7 +26,7 @@ pub(super) struct XPBD計測パイプライン群 {
 }
 
 impl XPBD計測パイプライン群 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &XPBDシェーダー一式, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &XPBDシェーダー, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let レイアウト一覧 = [ディスクリプタレイアウト];
         let プッシュ定数 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(プッシュ定数のバイト数)];
@@ -72,7 +72,7 @@ impl XPBD計測パイプライン群 {
 }
 
 /// 共通の2本を先頭に、方式の工程を積む順に並べる。
-fn 方式の仕様一覧(シェーダー: &XPBDシェーダー一式, 方式: XPBD並列方式) -> Vec<(&[u8], &'static std::ffi::CStr)> {
+fn 方式の仕様一覧(シェーダー: &XPBDシェーダー, 方式: XPBD並列方式) -> Vec<(&[u8], &'static std::ffi::CStr)> {
     let mut 一覧 = vec![(シェーダー.積分.コード(), c"integrateMain"), (シェーダー.乗数零化.コード(), c"lambdaClearMain")];
     match 方式 {
         XPBD並列方式::原子加算 => {

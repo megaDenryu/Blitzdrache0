@@ -9,17 +9,17 @@ use super::descriptor::局所可視性のディスクリプタ;
 use super::setting::即時定数バイト数;
 use crate::compute_shader::コンピュートシェーダー;
 use crate::error::レンダラーエラー;
-use crate::local_visibility::局所可視性のシェーダー一式;
+use crate::local_visibility::局所可視性のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(crate) struct 局所可視性のパイプライン一式 {
+pub(crate) struct 局所可視性のパイプライン {
     pub(crate) 遮蔽の標本化: vk::Pipeline,
     pub(crate) 両側ぼかし: vk::Pipeline,
     pub(crate) レイアウト: vk::PipelineLayout, // 2本が共有する1つのレイアウト。セットレイアウトも即時定数の範囲も同じであるため分ける理由が無い
 }
 
-impl 局所可視性のパイプライン一式 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &局所可視性のディスクリプタ, シェーダー: &局所可視性のシェーダー一式) -> Result<Self, レンダラーエラー> {
+impl 局所可視性のパイプライン {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &局所可視性のディスクリプタ, シェーダー: &局所可視性のシェーダー) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let レイアウト = 局所可視性のパイプラインレイアウトを作る(device, ディスクリプタ.レイアウトのハンドル())?;
         match 両方を作る(確保係, レイアウト, シェーダー) {
@@ -44,7 +44,7 @@ impl 局所可視性のパイプライン一式 {
     }
 }
 
-fn 両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &局所可視性のシェーダー一式) -> Result<(vk::Pipeline, vk::Pipeline), レンダラーエラー> {
+fn 両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &局所可視性のシェーダー) -> Result<(vk::Pipeline, vk::Pipeline), レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let 遮蔽の標本化 = パイプラインを作る(確保係, レイアウト, &シェーダー.遮蔽の標本化)?;
     match パイプラインを作る(確保係, レイアウト, &シェーダー.両側ぼかし) {

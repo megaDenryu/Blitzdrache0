@@ -10,14 +10,14 @@ use super::descriptor::時間再構成のディスクリプタ;
 use super::history_state::履歴の状態;
 use super::images::時間再構成の画像組;
 use super::pipeline::時間再構成のパイプライン;
-use super::時間再構成一式;
+use super::時間再構成の資源;
 use crate::error::レンダラーエラー;
-use crate::temporal_reconstruction::{時間再構成のシェーダー一式, 時間再構成の描画設定};
+use crate::temporal_reconstruction::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn 組み上げる(
-    確保係: &GPU資源の確保係<'_>, シェーダー: &時間再構成のシェーダー一式, 設定: 時間再構成の描画設定, 画像組: 時間再構成の画像組
-) -> Result<時間再構成一式, レンダラーエラー> {
+    確保係: &GPU資源の確保係<'_>, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画像組: 時間再構成の画像組
+) -> Result<時間再構成の資源, レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let 標本器 = match 確保係.線形サンプラーを作る() {
         Ok(標本器) => 標本器,
@@ -35,7 +35,7 @@ pub(super) fn 組み上げる(
         }
     };
     match 時間再構成のパイプライン::try_new(確保係, ディスクリプタ.レイアウト(), &シェーダー.再構成) {
-        Ok(パイプライン) => Ok(時間再構成一式 {
+        Ok(パイプライン) => Ok(時間再構成の資源 {
             画像組,
             ディスクリプタ,
             パイプライン,

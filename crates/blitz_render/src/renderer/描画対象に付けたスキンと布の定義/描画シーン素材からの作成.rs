@@ -11,14 +11,14 @@ use crate::error::{レンダラーエラー, 布エラー, 生成要求不一致
 use crate::frame_composition::フレーム構成;
 use crate::render_scene_material::描画シーン素材;
 use crate::vulkan;
-use crate::vulkan::descriptor::シーンセットレイアウト一式;
-use crate::vulkan::skinning::スキニング一式;
+use crate::vulkan::descriptor::シーンセットレイアウト;
+use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 // 資源を作るために借りるもの。どれもレンダラーが生成のときに作り、描画束の追加をまたいで変わらない。
 pub(in crate::renderer) struct 付ける資源の材料<'a> {
     pub(in crate::renderer) 転送係: ステージング経由の転送係<'a>,
-    pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト一式,
+    pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト,
     pub(in crate::renderer) 構成: &'a フレーム構成,
 }
 
@@ -58,14 +58,14 @@ impl 描画対象に付けたスキンと布 {
         let Some(描画対象) = 素材.描画対象一覧().get(付ける.描画対象の添字().並び順を返す()) else {
             panic!("スキンを付ける描画対象{}が描画シーン素材の範囲外である(付けるときに範囲を確かめた不変条件に違反した)", 付ける.描画対象の添字().並び順を返す());
         };
-        let スキニング資源 = スキニング一式::try_new(転送係, 描画対象.最詳細段の頂点一覧(), 付ける.素材(), &self.スキニングのシェーダー)?;
+        let スキニング資源 = スキニングの資源::try_new(転送係, 描画対象.最詳細段の頂点一覧(), 付ける.素材(), &self.スキニングのシェーダー)?;
         Ok(Some(付けたスキン::new(描画束の中の対象::new(描画束の番号, 付ける.描画対象の添字()), スキニング資源)))
     }
 
     // 動く目標を持たない吊るし布(判断56)はスキンを要らない。動く目標を持つ布(マント)は同じ描画対象のスキンを要り、添字を検証する。
     fn 布を作る(
-        &self, 転送係: ステージング経由の転送係<'_>, セットレイアウト: &シーンセットレイアウト一式, 素材: &布素材, スキニング: Option<&スキニング一式>
-    ) -> Result<vulkan::cloth::布一式, レンダラーエラー> {
+        &self, 転送係: ステージング経由の転送係<'_>, セットレイアウト: &シーンセットレイアウト, 素材: &布素材, スキニング: Option<&スキニングの資源>
+    ) -> Result<vulkan::cloth::布の資源, レンダラーエラー> {
         let スキン済み頂点バッファ = if 素材.目標の更新対応一覧.is_empty() {
             None
         } else {
@@ -83,6 +83,6 @@ impl 描画対象に付けたスキンと布 {
             }
             Some(スキニング.出力バッファ())
         };
-        vulkan::cloth::布一式::try_new(転送係, self.シーンカラー形式, セットレイアウト, 素材, &self.布のシェーダー, スキン済み頂点バッファ)
+        vulkan::cloth::布の資源::try_new(転送係, self.シーンカラー形式, セットレイアウト, 素材, &self.布のシェーダー, スキン済み頂点バッファ)
     }
 }

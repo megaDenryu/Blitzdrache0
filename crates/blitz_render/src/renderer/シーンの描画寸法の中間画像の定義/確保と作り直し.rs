@@ -12,9 +12,9 @@ use crate::extent::シーンの描画寸法;
 use crate::renderer::{レンダラーの生成条件, 描画先構成};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::depth::深度バッファ;
-use crate::vulkan::local_visibility::{self, 局所可視性一式};
-use crate::vulkan::post_process::ポスト処理一式;
-use crate::vulkan::temporal_reconstruction::{self, 時間再構成一式};
+use crate::vulkan::local_visibility::{self, 局所可視性の資源};
+use crate::vulkan::post_process::ポスト処理の資源;
+use crate::vulkan::temporal_reconstruction::{self, 時間再構成の資源};
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -41,7 +41,7 @@ impl シーンの描画寸法の中間画像 {
             寸法: 範囲,
             深度ビュー: 深度バッファ.画像ビュー,
         };
-        let 局所可視性 = match 局所可視性一式::try_new(転送係.確保係(), 転送係.転送環境(), &シェーダー.局所可視性, 生成条件.局所可視性の描画設定(), 局所可視性の画面) {
+        let 局所可視性 = match 局所可視性の資源::try_new(転送係.確保係(), 転送係.転送環境(), &シェーダー.局所可視性, 生成条件.局所可視性の描画設定(), 局所可視性の画面) {
             Ok(値) => 値,
             Err(誤り) => {
                 ポスト処理を破棄する(device, ポスト処理.as_ref());
@@ -53,7 +53,7 @@ impl シーンの描画寸法の中間画像 {
             寸法: 範囲,
             深度ビュー: 深度バッファ.画像ビュー,
         };
-        match 時間再構成一式::try_new(転送係.確保係(), 転送係.転送環境(), &シェーダー.時間再構成, 生成条件.時間再構成の描画設定(), 時間再構成の画面) {
+        match 時間再構成の資源::try_new(転送係.確保係(), 転送係.転送環境(), &シェーダー.時間再構成, 生成条件.時間再構成の描画設定(), 時間再構成の画面) {
             Ok(時間再構成) => Ok(局所可視度を結ぶ前の中間画像::new(Self {
                 寸法,
                 深度バッファ,
@@ -103,7 +103,7 @@ impl シーンの描画寸法の中間画像 {
     }
 }
 
-fn ポスト処理を破棄する(device: &GPUデバイス, ポスト処理: Option<&ポスト処理一式>) {
+fn ポスト処理を破棄する(device: &GPUデバイス, ポスト処理: Option<&ポスト処理の資源>) {
     if let Some(ポスト処理) = ポスト処理 {
         ポスト処理.破棄する(device);
     }

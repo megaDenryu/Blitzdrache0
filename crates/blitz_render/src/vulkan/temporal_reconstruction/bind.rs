@@ -6,10 +6,10 @@
 
 use ash::vk;
 
-use super::時間再構成一式;
+use super::時間再構成の資源;
 use crate::vulkan::descriptor::結ぶ現物;
 
-impl 時間再構成一式 {
+impl 時間再構成の資源 {
     /// 前提: 呼び出し時点でGPUがこれらのセットを使用していないこと(生成直後またはdevice_wait_idle後)。
     pub(crate) fn 資源を束縛する(&self, device: &ash::Device, 深度ビュー: vk::ImageView) {
         for 読み添字 in 0..self.画像組.履歴.len() {

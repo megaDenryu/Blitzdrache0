@@ -13,11 +13,11 @@ use crate::vulkan::allocator::{GPU資源の確保係, フレームスロット�
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 
-pub(super) struct 媒体シェーダー定数一式 {
+pub(super) struct 媒体シェーダー定数 {
     スロットごとのバッファ: フレームスロットごとのバッファ,
 }
 
-impl 媒体シェーダー定数一式 {
+impl 媒体シェーダー定数 {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
         let 初期バイト列 = [0u8; medium_bytes::バイト長];
         let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&初期バイト列, vk::BufferUsageFlags::UNIFORM_BUFFER)?;

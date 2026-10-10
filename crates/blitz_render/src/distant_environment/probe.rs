@@ -9,7 +9,7 @@
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 天空放射輝度の尺度, 空中遠近観測条件, 遠方環境の解像度};
 use crate::compute_shader::コンピュートシェーダー;
 use crate::error::レンダラーエラー;
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::validation_counter::検証層の状況;
 use crate::vulkan::distant_environment;
 
@@ -21,7 +21,7 @@ pub struct 遠方環境の焼き上げ条件<'a> {
     pub 空中遠近条件: 空中遠近観測条件, // 焼かないが、大気の1フレーム入力が要求するため受け取る
     pub 遠方環境の解像度: 遠方環境の解像度,
     pub 尺度: 天空放射輝度の尺度,
-    pub 大気のシェーダー: &'a 大気のベイク済み画像のシェーダー一式,
+    pub 大気のシェーダー: &'a 大気のベイク済み画像のシェーダー,
     pub 遠方環境のシェーダー: &'a コンピュートシェーダー,
 }
 

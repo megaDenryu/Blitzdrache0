@@ -14,7 +14,7 @@ mod record;
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件, 遠方環境の解像度};
 use crate::compute_shader::コンピュートシェーダー;
 use crate::error::レンダラーエラー;
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::atmosphere_lut::probe::検証観測;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 
@@ -28,7 +28,7 @@ pub(crate) struct 遠方環境を焼く条件<'a> {
     pub(crate) 空中遠近条件: 空中遠近観測条件, // 空中遠近は焼かないが、大気の1フレーム入力が条件を要求するため受け取る(参照: `atmosphere_lut_input`)
     pub(crate) 遠方環境の解像度: 遠方環境の解像度,
     pub(crate) 即時定数: 遠方環境の即時定数,
-    pub(crate) 大気のシェーダー: &'a 大気のベイク済み画像のシェーダー一式,
+    pub(crate) 大気のシェーダー: &'a 大気のベイク済み画像のシェーダー,
     pub(crate) 遠方環境のシェーダー: &'a コンピュートシェーダー,
 }
 

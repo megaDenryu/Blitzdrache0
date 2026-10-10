@@ -19,7 +19,7 @@ mod setting;
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::temporal_reconstruction::{時間再構成のシェーダー一式, 時間再構成の描画設定};
+use crate::temporal_reconstruction::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -29,13 +29,13 @@ pub(crate) use images::動きベクトルの形式;
 pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力};
 pub(crate) use input::時間再構成描画入力;
 
-pub(crate) struct 時間再構成一式 {
+pub(crate) struct 時間再構成の資源 {
     画像組: images::時間再構成の画像組,
     ディスクリプタ: descriptor::時間再構成のディスクリプタ,
     パイプライン: pipeline::時間再構成のパイプライン,
     標本器: vk::Sampler, // 履歴を写し戻した位置で参照するための線形補間の標本器
     履歴の状態: history_state::履歴の状態,
-    合成入力の注入: Option<injection::合成入力の注入一式>, // 検収が合成入力を据えた実行だけ`Some`
+    合成入力の注入: Option<injection::合成入力の注入>, // 検収が合成入力を据えた実行だけ`Some`
     設定: 時間再構成の描画設定,
 }
 
@@ -46,9 +46,9 @@ pub(crate) struct 画面の入力 {
     pub(crate) 深度ビュー: vk::ImageView,
 }
 
-impl 時間再構成一式 {
+impl 時間再構成の資源 {
     pub(crate) fn try_new(
-        確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー一式, 設定: 時間再構成の描画設定, 画面: 画面の入力
+        確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画面: 画面の入力
     ) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let 画像組 = images::時間再構成の画像組::try_new(確保係, 画面.寸法)?;

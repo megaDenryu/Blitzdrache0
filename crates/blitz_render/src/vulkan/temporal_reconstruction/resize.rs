@@ -8,12 +8,12 @@
 //! 履歴の内容を引き継がず、履歴を無効へ戻すのは、寸法の変わった画像へ前の寸法の履歴を混ぜる意味が無いためである。
 
 use super::images::時間再構成の画像組;
-use super::{時間再構成一式, 画面の入力};
+use super::{時間再構成の資源, 画面の入力};
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::transfer::転送実行環境;
 
-impl 時間再構成一式 {
+impl 時間再構成の資源 {
     /// 前提: 呼び出し時点でGPUがこれらの画像とディスクリプタを使用していないこと(device_wait_idle後)。
     pub(crate) fn 寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 画面: 画面の入力) -> Result<(), レンダラーエラー> {
         let device = 確保係.論理デバイス();

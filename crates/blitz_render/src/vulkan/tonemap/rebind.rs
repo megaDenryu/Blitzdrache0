@@ -3,13 +3,13 @@
 
 use ash::vk;
 
-use super::明るさの圧縮一式;
+use super::明るさの圧縮の資源;
 use crate::vulkan::descriptor::結ぶ現物;
 
 /// 露出状態の並びの位置。作り直しの対象にならないため、他の2つと別の入口で結ぶ。
 const 露出状態の位置: usize = 2;
 
-impl 明るさの圧縮一式 {
+impl 明るさの圧縮の資源 {
     /// 生成直後と、スワップチェーン再構築でHDR/光のにじみ画像を作り直した後に呼ぶ。
     /// 前提: 呼び出し時点でGPUがこのディスクリプタセットを使用していないこと(生成直後またはdevice_wait_idle後)。
     pub(crate) fn ビューを再束縛する(&self, device: &ash::Device, hdrビュー: vk::ImageView, 光のにじみビュー: vk::ImageView) {

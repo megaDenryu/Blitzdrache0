@@ -12,9 +12,9 @@ pub(super) struct 段別資源 {
     pub(super) フレーム進行: フレーム進行,
     pub(super) 描画段階: 描画段階資源,
     pub(super) パイプライン台帳: vulkan::pipeline_ledger::材質描画族パイプライン台帳,
-    pub(super) 粒子: Option<vulkan::particles::粒子リソース一式>,
+    pub(super) 粒子: Option<vulkan::particles::粒子リソース>,
     pub(super) gpu計測: Option<vulkan::gpu_timing::パス別GPU計測>,
-    pub(super) ui一式: vulkan::ui::UIリソース一式,
+    pub(super) ui一式: vulkan::ui::UIリソース,
     pub(super) スキンと布: crate::renderer::描画対象に付けたスキンと布,
     pub(super) シーンの描画寸法の中間画像: crate::renderer::シーンの描画寸法の中間画像,
 }

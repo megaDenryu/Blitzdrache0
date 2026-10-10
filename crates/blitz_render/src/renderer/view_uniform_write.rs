@@ -6,7 +6,7 @@
 
 use blitz_math::大域ワールド位置;
 
-use crate::cascade::多段一式;
+use crate::cascade::多段;
 use crate::error::レンダラーエラー;
 use crate::view_input::描画視点;
 use crate::vulkan::uniform::ビュー定数内容;
@@ -30,7 +30,7 @@ impl ビュー射影の行列一式 {
     }
 }
 
-pub(super) fn ビュー定数内容を組み立てる(視点: &描画視点, 行列一式: &ビュー射影の行列一式, 多段: &多段一式) -> Result<ビュー定数内容, レンダラーエラー> {
+pub(super) fn ビュー定数内容を組み立てる(視点: &描画視点, 行列一式: &ビュー射影の行列一式, 多段: &多段) -> Result<ビュー定数内容, レンダラーエラー> {
     let 原点 = 視点.カメラ大域原点();
     let ずらし = 視点.射影の復元().画素内ずらし();
     Ok(ビュー定数内容 {

@@ -7,7 +7,7 @@
 
 use super::descriptors::ディスクリプタ五点;
 use crate::error::レンダラーエラー;
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::{即時定数の枠, 生成パイプライン};
 
@@ -18,7 +18,7 @@ const スカイビュー押し込みバイト数: u32 = 8;
 const 空中遠近押し込みバイト数: u32 = 64;
 
 pub(super) fn 五本の生成パイプラインを作る(
-    確保係: &GPU資源の確保係<'_>, ディスクリプタ: &ディスクリプタ五点, シェーダー: &大気のベイク済み画像のシェーダー一式
+    確保係: &GPU資源の確保係<'_>, ディスクリプタ: &ディスクリプタ五点, シェーダー: &大気のベイク済み画像のシェーダー
 ) -> Result<[生成パイプライン; 5], レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let 仕様一覧 = [

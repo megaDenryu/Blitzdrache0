@@ -11,11 +11,11 @@ use crate::vulkan::allocator::{GPU資源の確保係, フレームスロット�
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 
-pub(super) struct 定数バッファ一式 {
+pub(super) struct 定数バッファ {
     スロットごとのバッファ: フレームスロットごとのバッファ,
 }
 
-impl 定数バッファ一式 {
+impl 定数バッファ {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize) -> Result<Self, レンダラーエラー> {
         let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER)?;
         Ok(Self { スロットごとのバッファ })

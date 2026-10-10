@@ -15,13 +15,13 @@ mod timing;
 use crate::error::レンダラーエラー;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::xpbd_solver_bench_probe::XPBDシェーダー一式;
+use crate::xpbd_solver_bench_probe::XPBDシェーダー;
 use crate::xpbd_solver_bench_probe::XPBD計測の条件;
 use crate::xpbd_solver_bench_probe::{XPBD彩色の区間, XPBD計測素材};
 
 pub(crate) use run::走らせて読み戻す;
 
-pub(crate) struct XPBD計測一式 {
+pub(crate) struct XPBD計測の資源 {
     バッファ: buffers::XPBD計測バッファ,
     ディスクリプタ: descriptor::XPBD計測ディスクリプタ,
     パイプライン群: pipelines::XPBD計測パイプライン群,
@@ -30,8 +30,8 @@ pub(crate) struct XPBD計測一式 {
     拘束の数: u32,
 }
 
-impl XPBD計測一式 {
-    fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー一式) -> Result<Self, レンダラーエラー> {
+impl XPBD計測の資源 {
+    fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let バッファ = buffers::XPBD計測バッファ::try_new(転送係, 素材)?;
         let ディスクリプタ = match descriptor::XPBD計測ディスクリプタ::try_new(device, &バッファ) {

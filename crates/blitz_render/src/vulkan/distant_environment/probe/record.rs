@@ -7,8 +7,8 @@
 use crate::atmosphere_lut_input::大気のベイク済み画像の生成指示;
 use crate::error::レンダラーエラー;
 use crate::vulkan::atmosphere_lut::readback_buffer::ベイク済み画像の読み戻しバッファ;
-use crate::vulkan::atmosphere_lut::{大気のベイク済み画像一式, 描画入力の材料, 遠方環境用スカイビューの焼く条件};
-use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境一式};
+use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の資源, 描画入力の材料, 遠方環境用スカイビューの焼く条件};
+use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境の資源};
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
 
@@ -18,19 +18,19 @@ use super::{遠方環境の読み戻し, 遠方環境を焼く条件};
 pub(super) fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &遠方環境を焼く条件<'_>) -> Result<遠方環境の読み戻し, レンダラーエラー> {
     let device = 環境.device();
     let 確保係 = 環境.資源の確保係を貸す();
-    let 大気 = 大気のベイク済み画像一式::try_new(&確保係, 条件.大気の解像度, 条件.大気のシェーダー)?;
+    let 大気 = 大気のベイク済み画像の資源::try_new(&確保係, 条件.大気の解像度, 条件.大気のシェーダー)?;
     let 結果 = 大気の上で焼く(環境, &大気, 条件, &確保係);
     大気.破棄する(device);
     結果
 }
 
 fn 大気の上で焼く(
-    環境: &ウィンドウなし実行GPU環境, 大気: &大気のベイク済み画像一式, 条件: &遠方環境を焼く条件<'_>, 確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>
+    環境: &ウィンドウなし実行GPU環境, 大気: &大気のベイク済み画像の資源, 条件: &遠方環境を焼く条件<'_>, 確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>
 ) -> Result<遠方環境の読み戻し, レンダラーエラー> {
     let device = 環境.device();
     let 標本 = 大気.標本の束縛先();
     let シェーダー定数一覧 = 標本.シェーダー定数一覧;
-    let 遠方環境 = 遠方環境一式::try_new(
+    let 遠方環境 = 遠方環境の資源::try_new(
         確保係,
         条件.遠方環境の解像度,
         遠方環境が借りる束縛先 {
@@ -46,8 +46,8 @@ fn 大気の上で焼く(
 
 fn 受け皿を用意して焼く(
     環境: &ウィンドウなし実行GPU環境,
-    大気: &大気のベイク済み画像一式,
-    遠方環境: &遠方環境一式,
+    大気: &大気のベイク済み画像の資源,
+    遠方環境: &遠方環境の資源,
     条件: &遠方環境を焼く条件<'_>,
     確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>,
 ) -> Result<遠方環境の読み戻し, レンダラーエラー> {

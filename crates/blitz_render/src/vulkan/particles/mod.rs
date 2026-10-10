@@ -10,41 +10,41 @@ mod inputs;
 
 use buffer::粒子バッファ;
 use compute_pipeline::粒子コンピュートパイプライン;
-use descriptor::粒子ディスクリプタ一式;
+use descriptor::粒子ディスクリプタ;
 use draw_pipeline::粒子描画パイプライン;
 
 use ash::vk;
 
 use crate::error::レンダラーエラー;
 use crate::particle_material::粒子素材;
-use crate::particle_shader_set::粒子シェーダー一式;
+use crate::particle_shader_set::粒子シェーダー;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::vulkan::uniform::フレームシェーダー定数一式;
+use crate::vulkan::uniform::フレームシェーダー定数;
 
-pub(crate) struct 粒子リソース一式 {
+pub(crate) struct 粒子リソース {
     バッファ: 粒子バッファ,
-    ディスクリプタ: 粒子ディスクリプタ一式,
+    ディスクリプタ: 粒子ディスクリプタ,
     コンピュートパイプライン: 粒子コンピュートパイプライン,
     描画パイプライン: 粒子描画パイプライン,
     更新スレッド数: u32,
     描画要素数: u32,
 }
 
-impl 粒子リソース一式 {
+impl 粒子リソース {
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>,
         カラー形式: vk::Format,
         深度形式: vk::Format,
-        シェーダー定数: &フレームシェーダー定数一式,
-        シェーダー: &粒子シェーダー一式,
+        シェーダー定数: &フレームシェーダー定数,
+        シェーダー: &粒子シェーダー,
         素材: &粒子素材,
     ) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = 粒子バッファ::try_new(転送係, 素材)?;
-        let ディスクリプタ = match 粒子ディスクリプタ一式::try_new(device, バッファ.バッファのハンドル(), シェーダー定数) {
+        let ディスクリプタ = match 粒子ディスクリプタ::try_new(device, バッファ.バッファのハンドル(), シェーダー定数) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {
                 バッファ.破棄する(device);

@@ -11,7 +11,7 @@ use crate::cascade::影の一辺解像度;
 use crate::error::レンダラーエラー;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, 共有ディスクリプタセット};
+use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
 use crate::vulkan::lighting_query::照明問い合わせ資源束;
 use crate::vulkan::material_table::テクスチャ表レイアウト容量;
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
@@ -40,7 +40,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
         影の資源.破棄する(device);
         return Err(誤り);
     }
-    let シェーダー定数 = match vulkan::uniform::フレームシェーダー定数一式::try_new(確保係) {
+    let シェーダー定数 = match vulkan::uniform::フレームシェーダー定数::try_new(確保係) {
         Ok(値) => 値,
         Err(誤り) => {
             転送.破棄する();
@@ -48,7 +48,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
             return Err(誤り);
         }
     };
-    let セットレイアウト = match シーンセットレイアウト一式::try_new(確保係, 表容量, 照明束縛) {
+    let セットレイアウト = match シーンセットレイアウト::try_new(確保係, 表容量, 照明束縛) {
         Ok(値) => 値,
         Err(誤り) => {
             シェーダー定数.破棄する(device);

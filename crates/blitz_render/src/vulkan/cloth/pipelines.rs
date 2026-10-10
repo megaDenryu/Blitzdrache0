@@ -6,7 +6,7 @@ mod destroy;
 
 use ash::vk;
 
-use crate::cloth_shader_set::布シェーダー一式;
+use crate::cloth_shader_set::布シェーダー;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -31,7 +31,7 @@ pub(super) struct 布パイプライン群 {
 }
 
 pub(super) fn 布パイプライン群を生成する(
-    確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &布シェーダー一式
+    確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &布シェーダー
 ) -> Result<布パイプライン群, レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let ディスクリプタレイアウト一覧 = [ディスクリプタレイアウト];

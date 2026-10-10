@@ -11,11 +11,11 @@ use super::base_resources::大気のベイク済み画像の基盤資源;
 use super::march_descriptor::経路生成ディスクリプタ;
 use super::multiscatter_descriptor::多重散乱ディスクリプタ;
 use super::{pipeline, transmittance_descriptor};
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 
-pub(super) struct 大気のベイク済み画像の束縛一式 {
+pub(super) struct 大気のベイク済み画像の束縛 {
     透過率ディスクリプタ: transmittance_descriptor::透過率ディスクリプタ,
     多重散乱ディスクリプタ: 多重散乱ディスクリプタ,
     スカイビューディスクリプタ: 経路生成ディスクリプタ,
@@ -28,11 +28,11 @@ pub(super) struct 大気のベイク済み画像の束縛一式 {
     pub(super) 空中遠近パイプライン: pipeline::生成パイプライン,
 }
 
-impl 大気のベイク済み画像の束縛一式 {
+impl 大気のベイク済み画像の束縛 {
     pub(super) fn try_new(
-        確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源, シェーダー: &大気のベイク済み画像のシェーダー一式
+        確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源, シェーダー: &大気のベイク済み画像のシェーダー
     ) -> Result<Self, crate::error::レンダラーエラー> {
-        create::大気のベイク済み画像の束縛一式を生成する(確保係, 基盤, シェーダー)
+        create::大気のベイク済み画像の束縛を生成する(確保係, 基盤, シェーダー)
     }
 
     pub(super) fn 透過率セット(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {

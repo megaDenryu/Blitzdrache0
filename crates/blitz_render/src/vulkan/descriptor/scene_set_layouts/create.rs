@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use super::シーンセットレイアウト一式;
+use super::シーンセットレイアウト;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{empty_set, geometry_set, lighting_set, material_set, view_pass_set};
@@ -15,9 +15,9 @@ use crate::vulkan::texture::table_sampler::材質テクスチャ表のサンプ�
 /// 生成する5つのレイアウトの数。4つの役割に、役割を読まない位置を埋める空のレイアウトを足したものである。
 const レイアウト数: usize = 5;
 
-pub(super) fn シーンセットレイアウト一式を組み立てる(
+pub(super) fn シーンセットレイアウトを組み立てる(
     確保係: &GPU資源の確保係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト
-) -> Result<シーンセットレイアウト一式, レンダラーエラー> {
+) -> Result<シーンセットレイアウト, レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let 材質サンプラー = 材質テクスチャ表のサンプラー::確保する(確保係)?;
     let 一覧 = match 順に生成する(device, 表容量, 材質サンプラー.サンプラーのハンドル(), 照明束縛) {
@@ -27,7 +27,7 @@ pub(super) fn シーンセットレイアウト一式を組み立てる(
             return Err(誤り);
         }
     };
-    Ok(シーンセットレイアウト一式 {
+    Ok(シーンセットレイアウト {
         材質サンプラー,
         材質テクスチャ表容量: 表容量,
         照明束縛,

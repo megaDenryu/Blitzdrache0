@@ -11,7 +11,7 @@ mod material;
 mod shader_set;
 
 pub use material::{XPBD並列方式, XPBD彩色の区間, XPBD計測素材, XPBD計測素材の生成Error};
-pub use shader_set::XPBDシェーダー一式;
+pub use shader_set::XPBDシェーダー;
 
 use crate::error::レンダラーエラー;
 use crate::gpu_pass_timing::{パス時間の分布, フレーム別の標本};
@@ -45,7 +45,7 @@ pub struct XPBD計測の読み戻し {
     pub 検証件数: u64,
 }
 
-pub fn xpbdの並列方式をgpuで走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー一式) -> Result<XPBD計測の読み戻し, レンダラーエラー> {
+pub fn xpbdの並列方式をgpuで走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<XPBD計測の読み戻し, レンダラーエラー> {
     let (結果, 観測) = xpbd_bench::走らせて読み戻す(素材, 条件, シェーダー)?;
     Ok(XPBD計測の読み戻し {
         位置: 結果.位置,

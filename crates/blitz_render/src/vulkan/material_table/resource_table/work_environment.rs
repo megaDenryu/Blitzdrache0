@@ -5,7 +5,7 @@
 //! 引数として並べると1つ取り違えても型が通るためである。呼び出し元がレンダラーのフィールドから直に組み立てるのは、
 //! 材質資源表そのものを可変で借りる操作と借用が重ならないようにするためである。
 
-use crate::vulkan::descriptor::シーンセットレイアウト一式;
+use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::gpu_environment::物理デバイス問い合わせ;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
@@ -14,7 +14,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 pub(crate) struct 材質資源の作業環境<'環境> {
     pub(crate) 転送係: ステージング経由の転送係<'環境>,
     pub(crate) 問い合わせ: 物理デバイス問い合わせ<'環境>,
-    pub(crate) セットレイアウト: &'環境 シーンセットレイアウト一式,
+    pub(crate) セットレイアウト: &'環境 シーンセットレイアウト,
 }
 
 impl 材質資源の作業環境<'_> {

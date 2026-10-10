@@ -2,13 +2,13 @@
 //! この3つをここへまとめるのは、どれも同じ`粒子シェーダー一式`の形を持ち、粒子のシェーダーの種類が3つのうちの1つを選ぶ
 //! という1つの規約でだけ結ばれているためである。選ばない指定では1組も作らない。
 
-use blitz_render::粒子シェーダー一式;
+use blitz_render::粒子シェーダー;
 use blitz_shader_spirv::粒子;
 
 use super::super::{埋め込みシェーダーの組み立てError, 粒子のシェーダーKind};
 
 // 指定の種類の1組。種類を指定しないときは1組も作らない。
-pub(super) fn 粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーKind>) -> Result<Option<粒子シェーダー一式>, 埋め込みシェーダーの組み立てError> {
+pub(super) fn 粒子のシェーダーを種類に応じて組む(種類: Option<粒子のシェーダーKind>) -> Result<Option<粒子シェーダー>, 埋め込みシェーダーの組み立てError> {
     let 一式 = match 種類 {
         None => None,
         Some(粒子のシェーダーKind::粒子トイ) => Some(super::super::埋め込みシェーダーの組み立て::粒子シェーダー一式を生成する(

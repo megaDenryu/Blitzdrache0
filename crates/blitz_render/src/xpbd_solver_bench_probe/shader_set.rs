@@ -5,7 +5,7 @@ use crate::compute_shader::コンピュートシェーダー;
 
 /// `積分`と`乗数零化`はどの方式も積む。残りは方式ごとの工程であり、選ばれた方式のパイプラインだけを作る。
 #[derive(Debug, Clone)]
-pub struct XPBDシェーダー一式 {
+pub struct XPBDシェーダー {
     pub 積分: コンピュートシェーダー,
     pub 乗数零化: コンピュートシェーダー,
     pub 原子加算の拘束: コンピュートシェーダー,

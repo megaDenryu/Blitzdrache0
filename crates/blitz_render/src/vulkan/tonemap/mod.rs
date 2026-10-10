@@ -15,13 +15,13 @@ use crate::vulkan::fullscreen_pipeline::全画面パスのパイプライン;
 /// 明るさの圧縮が押し込む定数のバイト数。`shaders/tonemap.slang`の`ExposurePush`(単精度2つと32ビット1つ)と一致させる。
 pub(crate) const 露出プッシュ定数バイト数: u32 = 12;
 
-pub(crate) struct 明るさの圧縮一式 {
+pub(crate) struct 明るさの圧縮の資源 {
     pub(crate) パイプライン: 全画面パスのパイプライン,
     sampler: vk::Sampler,
     ディスクリプタ: descriptor::明るさの圧縮ディスクリプタ,
 }
 
-impl 明るさの圧縮一式 {
+impl 明るさの圧縮の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, スワップチェーン形式: vk::Format, シェーダー: &シェーダー一式, hdrビュー: vk::ImageView, 光のにじみビュー: vk::ImageView
     ) -> Result<Self, レンダラーエラー> {

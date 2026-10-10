@@ -20,7 +20,7 @@ use crate::error::レンダラーエラー;
 use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::空シェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::atmosphere_lut::{大気のベイク済み画像一式, 大気のベイク済み画像標本ディスクリプタ};
+use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の資源, 大気のベイク済み画像標本ディスクリプタ};
 use crate::vulkan::pipeline::空パイプライン;
 
 pub(crate) struct 空の処理位置の資源 {
@@ -38,7 +38,7 @@ pub(crate) struct 空の処理位置の生成要求<'a> {
     pub(crate) 深度形式: vk::Format,
     pub(crate) ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, // set0に結ぶビューとパスのセットのレイアウト
     pub(crate) シェーダー: &'a 空シェーダー,
-    pub(crate) 大気のベイク済み画像: &'a 大気のベイク済み画像一式, // set1から参照するベイク済み画像の持ち主
+    pub(crate) 大気のベイク済み画像: &'a 大気のベイク済み画像の資源, // set1から参照するベイク済み画像の持ち主
     pub(crate) 空中遠近合成: 空中遠近合成の有無,
 }
 

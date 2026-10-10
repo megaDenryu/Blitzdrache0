@@ -2,16 +2,16 @@
 //! 頂点だけを差し替え、描画束の解除がその描画束へ付けたスキンだけを外すためである。
 
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::vulkan::skinning::スキニング一式;
+use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::renderer) struct 付けたスキン {
     対象: 描画束の中の対象,
-    スキニング資源: スキニング一式,
+    スキニング資源: スキニングの資源,
 }
 
 impl 付けたスキン {
-    pub(in crate::renderer) fn new(対象: 描画束の中の対象, スキニング資源: スキニング一式) -> Self {
+    pub(in crate::renderer) fn new(対象: 描画束の中の対象, スキニング資源: スキニングの資源) -> Self {
         Self { 対象, スキニング資源 }
     }
 
@@ -19,7 +19,7 @@ impl 付けたスキン {
         self.対象
     }
 
-    pub(in crate::renderer) fn スキニング(&self) -> &スキニング一式 {
+    pub(in crate::renderer) fn スキニング(&self) -> &スキニングの資源 {
         &self.スキニング資源
     }
 

@@ -6,10 +6,10 @@
 
 use super::描画入力の材料;
 use crate::vulkan::atmosphere_lut::inputs::calc計算の班数;
-use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の生成入力, 大気のベイク済み画像一式, 生成の即時定数};
+use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の生成入力, 大気のベイク済み画像の資源, 生成の即時定数};
 use crate::vulkan::sync::フレームスロット添字;
 
-impl 大気のベイク済み画像一式 {
+impl 大気のベイク済み画像の資源 {
     pub(super) fn 透過率入力(&self, フレーム添字: フレームスロット添字) -> 大気のベイク済み画像の生成入力 {
         大気のベイク済み画像の生成入力 {
             pipeline: self.束縛.透過率パイプライン.handle,

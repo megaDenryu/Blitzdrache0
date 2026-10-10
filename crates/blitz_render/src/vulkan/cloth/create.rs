@@ -2,21 +2,21 @@
 
 use ash::vk;
 
-use super::{buffers, descriptor, params, pipelines, 布一式};
+use super::{buffers, descriptor, params, pipelines, 布の資源};
 use crate::cloth_material::布素材;
-use crate::cloth_shader_set::布シェーダー一式;
+use crate::cloth_shader_set::布シェーダー;
 use crate::error::レンダラーエラー;
 use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-impl 布一式 {
+impl 布の資源 {
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>,
         シーンカラー形式: vk::Format,
-        セットレイアウト: &crate::vulkan::descriptor::シーンセットレイアウト一式,
+        セットレイアウト: &crate::vulkan::descriptor::シーンセットレイアウト,
         素材: &布素材,
-        シェーダー: &布シェーダー一式,
+        シェーダー: &布シェーダー,
         スキン済み頂点buffer: Option<vk::Buffer>,
     ) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();

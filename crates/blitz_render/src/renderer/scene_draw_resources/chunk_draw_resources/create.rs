@@ -8,7 +8,7 @@ use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーエラー;
 use crate::render_object_material::描画対象素材;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, ジオメトリセット参照, 描画対象ディスクリプタプール};
+use crate::vulkan::descriptor::{シーンセットレイアウト, ジオメトリセット参照, 描画対象ディスクリプタプール};
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::visible_id::可視ID列バッファ;
 
@@ -57,7 +57,7 @@ impl チャンク描画資源 {
 
 fn ディスクリプタを生成する(
     device: &GPUデバイス,
-    セットレイアウト: &シーンセットレイアウト一式,
+    セットレイアウト: &シーンセットレイアウト,
     描画対象資源一覧: &[描画対象資源],
     単一個体用可視id列: &可視ID列バッファ,
 ) -> Result<描画対象ディスクリプタプール, レンダラーエラー> {

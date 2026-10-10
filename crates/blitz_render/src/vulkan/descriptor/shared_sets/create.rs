@@ -6,12 +6,12 @@ use ash::vk;
 use super::共有ディスクリプタセット;
 use crate::error::レンダラーエラー;
 use crate::vulkan::descriptor::view_pass_set::ビューとパスのセットの書き込み先;
-use crate::vulkan::descriptor::{alloc, シーンセットレイアウト一式};
+use crate::vulkan::descriptor::{alloc, シーンセットレイアウト};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
-use crate::vulkan::uniform::フレームシェーダー定数一式;
+use crate::vulkan::uniform::フレームシェーダー定数;
 
 pub(super) fn 共有ディスクリプタセットを生成する(
-    device: &ash::Device, レイアウト: &シーンセットレイアウト一式, シェーダー定数: &フレームシェーダー定数一式
+    device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数
 ) -> Result<共有ディスクリプタセット, レンダラーエラー> {
     let pool = プールを生成する(device)?;
     match 割り当てて結ぶ(device, pool, レイアウト, シェーダー定数) {
@@ -25,7 +25,7 @@ pub(super) fn 共有ディスクリプタセットを生成する(
 }
 
 fn 割り当てて結ぶ(
-    device: &ash::Device, pool: vk::DescriptorPool, レイアウト: &シーンセットレイアウト一式, シェーダー定数: &フレームシェーダー定数一式
+    device: &ash::Device, pool: vk::DescriptorPool, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数
 ) -> Result<[vk::DescriptorSet; 進行中フレーム数], レンダラーエラー> {
     let ビューとパス一覧 = alloc::ディスクリプタセットを割り当てる(device, pool, レイアウト.ビューとパス(), 進行中フレーム数)?;
     let ビューとパス一覧 = match <[vk::DescriptorSet; 進行中フレーム数]>::try_from(ビューとパス一覧) {

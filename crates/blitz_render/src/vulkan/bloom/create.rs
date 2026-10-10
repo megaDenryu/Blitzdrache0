@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use super::{descriptor, 光のにじみ一式};
+use super::{descriptor, 光のにじみの資源};
 use crate::error::レンダラーエラー;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -12,7 +12,7 @@ use crate::vulkan::hdr_target::HDR形式;
 
 pub(super) fn パイプライン部を生成する(
     確保係: &GPU資源の確保係<'_>, 前処理シェーダー: &シェーダー一式, 縮小シェーダー: &シェーダー一式, 拡大シェーダー: &シェーダー一式
-) -> Result<光のにじみ一式, レンダラーエラー> {
+) -> Result<光のにじみの資源, レンダラーエラー> {
     let device = 確保係.論理デバイス();
     let サンプラー = 確保係.線形サンプラーを作る()?;
     let (単一読みレイアウト, 二読みレイアウト) = match descriptor::レイアウト2種を作る(device) {
@@ -48,7 +48,7 @@ pub(super) fn パイプライン部を生成する(
     }
     let [前処理, 縮小, 拡大] = 一覧.try_into().unwrap_or_else(|_| panic!("全画面パスのパイプラインが仕様の本数ぶん揃わなかった"));
 
-    Ok(光のにじみ一式 {
+    Ok(光のにじみの資源 {
         前処理,
         縮小,
         拡大,

@@ -6,10 +6,10 @@
 
 use ash::vk;
 
-use super::局所可視性一式;
+use super::局所可視性の資源;
 use crate::vulkan::descriptor::結ぶ現物;
 
-impl 局所可視性一式 {
+impl 局所可視性の資源 {
     /// 前提: 呼び出し時点でGPUがこのセットを使用していないこと(生成直後またはdevice_wait_idle後)。
     ///
     /// 注意: 深度のレイアウトは`画像用途::深度コンピュート読み`が導くDEPTH_READ_ONLY_OPTIMALと一致させる。

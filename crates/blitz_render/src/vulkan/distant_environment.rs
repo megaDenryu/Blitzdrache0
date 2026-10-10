@@ -27,13 +27,13 @@ pub(in crate::vulkan) use image::遠方環境の立方体画像;
 pub(crate) use inputs::{calc計算の班数, 遠方環境が借りる束縛先, 遠方環境の即時定数, 遠方環境の生成入力, 遠方環境の画像入力};
 pub(crate) use probe::{遠方環境をgpuで焼いて読み戻す, 遠方環境を焼く条件};
 
-pub(crate) struct 遠方環境一式 {
+pub(crate) struct 遠方環境の資源 {
     画像: image::遠方環境の立方体画像,
     ディスクリプタ: descriptor::遠方環境ディスクリプタ,
     パイプライン: 生成パイプライン,
 }
 
-impl 遠方環境一式 {
+impl 遠方環境の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
     ) -> Result<Self, レンダラーエラー> {

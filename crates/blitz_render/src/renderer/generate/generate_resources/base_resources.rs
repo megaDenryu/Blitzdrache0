@@ -8,15 +8,15 @@ use crate::error::レンダラーエラー;
 use crate::renderer::scene_draw_resources::シーン描画資源;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, 共有ディスクリプタセット};
+use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
 use crate::vulkan::gpu_environment::GPU環境;
 use crate::vulkan::material_table::{テクスチャ表レイアウト容量, 材質資源表};
 
 pub(super) struct 基礎資源 {
     pub(super) 影の資源: vulkan::shadow_resources::影の資源の組,
     pub(super) 転送環境: vulkan::transfer::転送実行環境,
-    pub(super) シェーダー定数: vulkan::uniform::フレームシェーダー定数一式,
-    pub(super) セットレイアウト: シーンセットレイアウト一式,
+    pub(super) シェーダー定数: vulkan::uniform::フレームシェーダー定数,
+    pub(super) セットレイアウト: シーンセットレイアウト,
     pub(super) 共有ディスクリプタ: 共有ディスクリプタセット,
     pub(super) 照明問い合わせ: vulkan::lighting_query::照明問い合わせ資源束,
     pub(super) シーン描画資源: シーン描画資源,

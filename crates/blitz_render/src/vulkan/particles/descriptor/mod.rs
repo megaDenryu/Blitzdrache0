@@ -11,16 +11,16 @@ use ash::vk;
 use crate::error::レンダラーエラー;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
-use crate::vulkan::uniform::フレームシェーダー定数一式;
+use crate::vulkan::uniform::フレームシェーダー定数;
 
-pub(crate) struct 粒子ディスクリプタ一式 {
+pub(crate) struct 粒子ディスクリプタ {
     layout: 宣言から作ったセットレイアウト<2>,
     pool: vk::DescriptorPool,
     set一覧: [宣言から割り当てたセット<2>; 進行中フレーム数],
 }
 
-impl 粒子ディスクリプタ一式 {
-    pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数一式) -> Result<Self, レンダラーエラー> {
+impl 粒子ディスクリプタ {
+    pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーエラー> {
         let layout = layout::生成する(device)?;
         let pool = match pool::粒子のディスクリプタプールを生成する(device) {
             Ok(pool) => pool,

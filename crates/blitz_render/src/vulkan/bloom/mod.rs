@@ -18,7 +18,7 @@ use crate::vulkan::bloom_targets::光のにじみピラミッド;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::fullscreen_pipeline::全画面パスのパイプライン;
 
-pub(crate) struct 光のにじみ一式 {
+pub(crate) struct 光のにじみの資源 {
     pub(crate) 前処理: 全画面パスのパイプライン,
     pub(crate) 縮小: 全画面パスのパイプライン,
     pub(crate) 拡大: 全画面パスのパイプライン,
@@ -28,7 +28,7 @@ pub(crate) struct 光のにじみ一式 {
     セット群: Option<descriptor::光のにじみセット群>, // ピラミッドを作り直すたびに丸ごと入れ替える
 }
 
-impl 光のにじみ一式 {
+impl 光のにじみの資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>,
         前処理シェーダー: &シェーダー一式,

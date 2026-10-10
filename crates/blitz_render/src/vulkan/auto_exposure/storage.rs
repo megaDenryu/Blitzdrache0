@@ -21,13 +21,13 @@ pub(crate) fn ヒストグラムのバイト数() -> u64 {
 /// 露出状態1件のバイト数。`shaders/auto_exposure_state.slang`の`ExposureState`(4バイトの要素6つ)と一致させる。
 pub(crate) const 露出状態のバイト数: u64 = 24;
 
-pub(crate) struct 自動露出のバッファ一式 {
+pub(crate) struct 自動露出のバッファ {
     pub(crate) 境界: 記憶バッファ,
     pub(crate) ヒストグラム: 記憶バッファ,
     pub(crate) 露出状態: 記憶バッファ,
 }
 
-impl 自動露出のバッファ一式 {
+impl 自動露出のバッファ {
     pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 境界の線形輝度: &[f32; ビン数]) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let バイト列: Vec<u8> = 境界の線形輝度.iter().flat_map(|値| 値.to_le_bytes()).collect();

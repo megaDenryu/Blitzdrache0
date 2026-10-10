@@ -19,7 +19,7 @@ use ash::vk;
 use upload_buffer::注入元バッファ;
 
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::derived_environment::派生表現一式;
+use crate::vulkan::derived_environment::派生表現の資源;
 
 use crate::vulkan::tracked_device::GPUデバイス;
 pub(crate) use bake_source::{焼かせる注入, 焼かせる注入資源};
@@ -45,12 +45,12 @@ pub(crate) struct 解析入力の注入資源 {
 }
 
 impl 解析入力の注入資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現一式, 入力: &crate::distant_environment::遠方環境の解析入力) -> Result<Self, crate::error::レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &crate::distant_environment::遠方環境の解析入力) -> Result<Self, crate::error::レンダラーエラー> {
         create::解析入力の注入資源を生成する(確保係, 派生表現, 入力)
     }
 
     /// そのフレームの転送の材料。範囲は焼いた画像の解像度が答えるため、注入する側が段の一辺を別に持たない。
-    pub(crate) fn to転送の材料(&self, 派生表現: &派生表現一式) -> 解析入力の注入 {
+    pub(crate) fn to転送の材料(&self, 派生表現: &派生表現の資源) -> 解析入力の注入 {
         let 鏡面 = 派生表現.鏡面畳込み画像();
         解析入力の注入 {
             拡散照度の元: self.拡散照度.バッファのハンドル(),

@@ -5,14 +5,14 @@
 pub(super) mod create;
 
 use crate::vulkan;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, 共有ディスクリプタセット};
+use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
 use crate::vulkan::lighting_query::照明問い合わせ資源束;
 
 pub(super) struct 共有資源 {
     pub(super) 影の資源: vulkan::shadow_resources::影の資源の組,
     pub(super) 転送: vulkan::transfer::転送実行環境,
-    pub(super) シェーダー定数: vulkan::uniform::フレームシェーダー定数一式,
-    pub(super) セットレイアウト: シーンセットレイアウト一式,
+    pub(super) シェーダー定数: vulkan::uniform::フレームシェーダー定数,
+    pub(super) セットレイアウト: シーンセットレイアウト,
     pub(super) 共有ディスクリプタ: 共有ディスクリプタセット,
     pub(super) 照明問い合わせ: 照明問い合わせ資源束,
 }

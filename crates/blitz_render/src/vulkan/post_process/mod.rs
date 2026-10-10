@@ -16,23 +16,23 @@ use ash::vk;
 use crate::auto_exposure::自動露出の設定;
 use crate::error::レンダラーエラー;
 use crate::shader_bundle::シェーダー束;
-use crate::vulkan::auto_exposure::自動露出一式;
-use crate::vulkan::bloom::光のにじみ一式;
+use crate::vulkan::auto_exposure::自動露出の資源;
+use crate::vulkan::bloom::光のにじみの資源;
 use crate::vulkan::bloom_targets::光のにじみピラミッド;
 use crate::vulkan::hdr_target::HDRターゲット;
-use crate::vulkan::tonemap::明るさの圧縮一式;
+use crate::vulkan::tonemap::明るさの圧縮の資源;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-pub(crate) struct ポスト処理一式 {
+pub(crate) struct ポスト処理の資源 {
     hdrターゲット: HDRターゲット,
     光のにじみピラミッド: 光のにじみピラミッド,
-    光のにじみ: 光のにじみ一式,
-    明るさの圧縮: 明るさの圧縮一式,
-    自動露出: 自動露出一式,
+    光のにじみ: 光のにじみの資源,
+    明るさの圧縮: 明るさの圧縮の資源,
+    自動露出: 自動露出の資源,
 }
 
-impl ポスト処理一式 {
+impl ポスト処理の資源 {
     pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>, スワップチェーン画像形式: vk::Format, 寸法: vk::Extent2D, シェーダー: &シェーダー束, 自動露出の設定: 自動露出の設定
     ) -> Result<Self, レンダラーエラー> {

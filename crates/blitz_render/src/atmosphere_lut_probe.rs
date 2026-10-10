@@ -7,7 +7,7 @@
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件};
 use crate::error::レンダラーエラー;
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::validation_counter::検証層の状況;
 use crate::vulkan::atmosphere_lut;
 
@@ -62,7 +62,7 @@ pub fn 大気のベイク済み画像をgpuで焼いて読み戻す(
     解像度: 大気のベイク済み画像の解像度,
     スカイビュー条件: スカイビュー観測条件,
     空中遠近条件: 空中遠近観測条件,
-    シェーダー: &大気のベイク済み画像のシェーダー一式,
+    シェーダー: &大気のベイク済み画像のシェーダー,
 ) -> Result<大気のベイク済み画像の読み戻し, レンダラーエラー> {
     let (読み戻し, 検証) = atmosphere_lut::大気のベイク済み画像をgpuで焼いて読み戻す(atmosphere_lut::焼く条件 {
         媒体,

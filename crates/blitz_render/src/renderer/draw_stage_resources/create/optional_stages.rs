@@ -17,7 +17,7 @@ use crate::vulkan::sky_stage::空の処理位置の資源;
 
 pub(super) struct 任意段階の資源 {
     pub(super) 空: Option<空の処理位置の資源>,
-    pub(super) 大気のベイク済み画像: Option<vulkan::atmosphere_lut::大気のベイク済み画像一式>,
+    pub(super) 大気のベイク済み画像: Option<vulkan::atmosphere_lut::大気のベイク済み画像の資源>,
     pub(super) 遠方環境の照明: Option<vulkan::indirect_lighting::遠方環境の照明資源>,
     pub(super) 布シャドウ: Option<vulkan::cloth_shadow::布シャドウ資源>,
 }

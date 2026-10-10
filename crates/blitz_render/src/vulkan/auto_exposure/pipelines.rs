@@ -10,14 +10,14 @@ use crate::compute_shader::コンピュートシェーダー;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(crate) struct 自動露出のパイプライン一式 {
+pub(crate) struct 自動露出のパイプライン {
     pub(crate) 集計: vk::Pipeline,
     pub(crate) 集計レイアウト: vk::PipelineLayout,
     pub(crate) 導出: vk::Pipeline,
     pub(crate) 導出レイアウト: vk::PipelineLayout,
 }
 
-impl 自動露出のパイプライン一式 {
+impl 自動露出のパイプライン {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, ディスクリプタ: &自動露出のディスクリプタ, 集計シェーダー: &コンピュートシェーダー, 導出シェーダー: &コンピュートシェーダー
     ) -> Result<Self, レンダラーエラー> {

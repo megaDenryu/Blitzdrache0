@@ -3,7 +3,7 @@
 
 use blitz_math::秒;
 
-use super::ポスト処理一式;
+use super::ポスト処理の資源;
 use crate::vulkan::auto_exposure::自動露出描画入力;
 use crate::vulkan::frame::{HDR中間画像と光のにじみ画像, 光のにじみ描画入力, 光のにじみ画像, 明るさの圧縮描画入力, 画像とビュー};
 
@@ -14,7 +14,7 @@ pub(crate) struct ポスト描画入力 {
     pub(crate) 自動露出: Option<自動露出描画入力>, // 露出方式がヒストグラム自動の世界だけ`Some`。時刻別固定の世界ではパスを1本も積まない。
 }
 
-impl ポスト処理一式 {
+impl ポスト処理の資源 {
     pub(crate) fn to描画入力(&self, 露出: f32, 自動露出の経過秒: 秒) -> ポスト描画入力 {
         let (前処理set, 縮小set一覧, 拡大set一覧) = self.光のにじみ.確保済みのセット群().束縛するセットのハンドル();
         ポスト描画入力 {

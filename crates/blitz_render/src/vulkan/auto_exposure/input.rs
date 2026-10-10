@@ -4,7 +4,7 @@
 use ash::vk;
 use blitz_math::秒;
 
-use super::自動露出一式;
+use super::自動露出の資源;
 
 /// 集計と導出のパスが要るハンドルと即時定数。露出方式が時刻別固定の世界ではパスを積まないため使われない。
 #[derive(Clone)]
@@ -19,7 +19,7 @@ pub(crate) struct 自動露出描画入力 {
     pub(crate) 導出の即時定数: [f32; 6],  // 順は`shaders/auto_exposure_resolve.slang`の`ResolveSetting`と一致させる。
 }
 
-impl 自動露出一式 {
+impl 自動露出の資源 {
     /// 経過秒を単精度の生値へ戻すのは、導出の即時定数へ詰めるここだけである(GPU境界)。
     pub(crate) fn to描画入力(&self, 経過秒: 秒) -> 自動露出描画入力 {
         自動露出描画入力 {

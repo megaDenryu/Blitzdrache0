@@ -18,12 +18,12 @@ mod 描画シーン素材からの作成;
 
 use ash::vk;
 
-use crate::cloth_shader_set::布シェーダー一式;
+use crate::cloth_shader_set::布シェーダー;
 use crate::compute_shader::コンピュートシェーダー;
 use crate::draw_bundle_id::描画束ID;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
-use crate::vulkan::skinning::スキニング一式;
+use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::renderer) use スキンと布の資源の定義::スキンと布の資源;
@@ -35,7 +35,7 @@ pub(in crate::renderer) use 描画シーン素材からの作成::付ける資�
 // 描画対象へ付けたスキンと布と、付けるときに使う材料。どちらも付けていないあいだはGPU資源を1つも持たない。
 pub(in crate::renderer) struct 描画対象に付けたスキンと布 {
     スキニングのシェーダー: コンピュートシェーダー,
-    布のシェーダー: 布シェーダー一式,
+    布のシェーダー: 布シェーダー,
     シーンカラー形式: vk::Format, // 布をシーンへ描くパイプラインの色の形式。生成のときに描画先の構成から決まる
     付けたもの: スキンと布の資源,
 }
@@ -68,11 +68,11 @@ impl 描画対象に付けたスキンと布 {
         })
     }
 
-    pub(in crate::renderer) fn スキニング(&self) -> Option<&スキニング一式> {
+    pub(in crate::renderer) fn スキニング(&self) -> Option<&スキニングの資源> {
         self.付けたもの.スキン().map(|付けた| 付けた.スキニング())
     }
 
-    pub(in crate::renderer) fn 布(&self) -> Option<&vulkan::cloth::布一式> {
+    pub(in crate::renderer) fn 布(&self) -> Option<&vulkan::cloth::布の資源> {
         self.付けたもの.布().map(|付けた| 付けた.布())
     }
 

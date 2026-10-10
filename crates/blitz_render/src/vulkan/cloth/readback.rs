@@ -5,7 +5,7 @@
 use ash::vk;
 
 use super::readback_receptacle::読み戻しの受け皿;
-use super::布一式;
+use super::布の資源;
 use crate::cloth_material::布の読み戻し;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -14,7 +14,7 @@ use crate::vulkan::graph::{グラフ, グラフ実行器, バッファハンド�
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
 
-impl 布一式 {
+impl 布の資源 {
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている(直前のフレームの布の工程が粒子と乗数を書き終えている)。
     pub(crate) fn 粒子と乗数を読み戻す(&self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境) -> Result<布の読み戻し, レンダラーエラー> {
         let 受け皿 = 読み戻しの受け皿::確保する(確保係, self.固定部.粒子数, self.固定部.拘束の数, self.固定部.目標拘束の数, self.固定部.曲げ拘束の数)?;

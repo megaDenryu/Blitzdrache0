@@ -4,16 +4,16 @@
 //! 渡すため、その布とスキンは必ず同じ描画束に属し、描画束の解除で一緒に外れる。
 
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::vulkan::cloth::布一式;
+use crate::vulkan::cloth::布の資源;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::renderer) struct 付けた布 {
     対象: 描画束の中の対象,
-    布: 布一式,
+    布: 布の資源,
 }
 
 impl 付けた布 {
-    pub(in crate::renderer) fn new(対象: 描画束の中の対象, 布: 布一式) -> Self {
+    pub(in crate::renderer) fn new(対象: 描画束の中の対象, 布: 布の資源) -> Self {
         Self { 対象, 布 }
     }
 
@@ -21,7 +21,7 @@ impl 付けた布 {
         self.対象
     }
 
-    pub(in crate::renderer) fn 布(&self) -> &布一式 {
+    pub(in crate::renderer) fn 布(&self) -> &布の資源 {
         &self.布
     }
 

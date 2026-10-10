@@ -6,20 +6,20 @@ use blitz_math::{クリップ, メートル, ワールド, 位置, 変換, 大�
 
 use super::band::距離区分番号;
 use super::camera_frustum::カメラ視錐台;
-use super::cascade_set::多段一式;
+use super::cascade_set::多段;
 use super::resolution::影の一辺解像度;
 use super::settings::多段設定;
 use super::texel_density::影の解像度密度;
 use super::{bounding, ortho, snap, split, 距離区分数};
 use crate::lighting_input::{ライティング入力エラー, 影入力, 方向光入力};
 
-pub(crate) fn 多段一式を組み立てる(
+pub(crate) fn 多段を組み立てる(
     方向光: 方向光入力,
     格子の基準点: 大域ワールド位置,
     カメラ大域原点: 大域ワールド位置,
     カメラ相対ビュー射影: 変換<ワールド, クリップ>,
     設定: 多段設定,
-) -> Result<多段一式, ライティング入力エラー> {
+) -> Result<多段, ライティング入力エラー> {
     let 零 = メートル::new(0.0);
     let 視錐台 = カメラ視錐台::復元する(カメラ相対ビュー射影).ok_or(ライティング入力エラー::多段視錐台不正)?;
     let 軸 = 視錐台.軸();
@@ -50,7 +50,7 @@ pub(crate) fn 多段一式を組み立てる(
         距離区分一覧.push(ortho::正射影を作る(寄せた中心, 半幅, 半幅, 奥行き半幅, 設定.キャスター余白())?);
     }
 
-    Ok(多段一式 {
+    Ok(多段 {
         方向光,
         距離区分一覧: to配列(距離区分一覧),
         区間一覧: 分割.距離区分の区間一覧,

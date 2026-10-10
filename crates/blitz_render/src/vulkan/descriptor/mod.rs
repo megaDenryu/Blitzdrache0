@@ -27,7 +27,7 @@ pub(crate) use declared_bindings::{宣言から作ったセットレイアウト
 pub(crate) use lighting_set::{照明問い合わせのディスクリプタプール, 照明問い合わせのバッファ組, 照明問い合わせの割り当て済みセット};
 pub(crate) use material_set::材質の割り当て済みセット;
 pub(crate) use object_sets::{ジオメトリセット参照, 描画対象ディスクリプタプール};
-pub(crate) use scene_set_layouts::シーンセットレイアウト一式;
+pub(crate) use scene_set_layouts::シーンセットレイアウト;
 pub(crate) use shared_sets::{共有セット束縛, 共有ディスクリプタセット};
 
 /// 木の内側だけで使う低水準の書き込み先。`pub`を付けないため、この束縛は`descriptor`の子孫からしか見えない。

@@ -20,13 +20,13 @@ mod injection;
 mod injection_material;
 mod inputs;
 
-use crate::distant_environment::遠方環境のシェーダー一式;
+use crate::distant_environment::遠方環境のシェーダー;
 use crate::error::レンダラーエラー;
 use crate::indirect_lighting::{焼き上げ本数の見込み, 焼き始めの記録};
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::derived_environment::派生表現一式;
+use crate::vulkan::derived_environment::派生表現の資源;
 use crate::vulkan::descriptor::lighting_set::distant_environment::遠方環境の束縛先;
-use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境一式};
+use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境の資源};
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(crate) use generation_interval::合成区間を宣言する;
@@ -34,14 +34,14 @@ pub(crate) use injection::{焼かせる注入, 解析入力の注入};
 pub(crate) use inputs::{描画入力の材料, 登録する画像, 遠方環境用スカイビューの焼き上げ, 間接照明の描画入力, 間接照明の焼く組};
 
 pub(crate) struct 遠方環境の照明資源 {
-    遠方環境: 遠方環境一式,
-    派生表現: 派生表現一式,
+    遠方環境: 遠方環境の資源,
+    派生表現: 派生表現の資源,
     焼き始め: 焼き始めの記録,
     注入: Option<injection::検収の注入>, // 検収が中身を注入した実行だけが`Some`
 }
 
 impl 遠方環境の照明資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<Self, レンダラーエラー> {
         create::生成する(確保係, 借りる束縛先, シェーダー)
     }
 

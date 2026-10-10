@@ -9,7 +9,7 @@ use crate::error::レンダラーエラー;
 use crate::frame_composition::{フレームの処理位置, フレーム構成};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::hdr_target::HDR形式;
-use crate::vulkan::post_process::ポスト処理一式;
+use crate::vulkan::post_process::ポスト処理の資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 /// どちらの選択肢も、提示画像(スワップチェーンの画像)の形式を持つ。
@@ -42,9 +42,9 @@ impl 描画先構成 {
         範囲: vk::Extent2D,
         シェーダー: &シェーダー束,
         自動露出の設定: 自動露出の設定,
-    ) -> Result<Option<ポスト処理一式>, レンダラーエラー> {
+    ) -> Result<Option<ポスト処理の資源>, レンダラーエラー> {
         match self {
-            Self::HDR中間画像を経由する { 提示画像の形式 } => Ok(Some(ポスト処理一式::try_new(転送係, *提示画像の形式, 範囲, シェーダー, 自動露出の設定)?)),
+            Self::HDR中間画像を経由する { 提示画像の形式 } => Ok(Some(ポスト処理の資源::try_new(転送係, *提示画像の形式, 範囲, シェーダー, 自動露出の設定)?)),
             Self::スワップチェーンへ直接描く { .. } => Ok(None),
         }
     }

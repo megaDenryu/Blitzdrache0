@@ -9,12 +9,12 @@
 
 use ash::vk;
 
-use super::{fill, images::局所可視度の画像組, 局所可視性一式};
+use super::{fill, images::局所可視度の画像組, 局所可視性の資源};
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::transfer::転送実行環境;
 
-impl 局所可視性一式 {
+impl 局所可視性の資源 {
     /// 前提: 呼び出し時点でGPUがこれらの画像とディスクリプタを使用していないこと(device_wait_idle後)。
     /// 深度ビューは作り直された後の新しいものを渡す。
     pub(crate) fn 寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 寸法: vk::Extent2D, 深度ビュー: vk::ImageView) -> Result<(), レンダラーエラー> {

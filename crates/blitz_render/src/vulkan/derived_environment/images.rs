@@ -4,7 +4,7 @@
 //! 3つを1つの組にするのは、途中で失敗したときの巻き戻しを1箇所へ閉じるためである。画像・ディスクリプタ・
 //! パイプラインを1つの関数で順に作ると、後段の失敗ごとに前段の片付けが入れ子になって深くなる。
 
-use super::create::派生表現の解像度一式;
+use super::create::派生表現の解像度;
 use super::cube_image::派生の立方体画像;
 use super::table_image::反射率積分表の画像;
 use crate::error::レンダラーエラー;
@@ -18,7 +18,7 @@ pub(super) struct 派生表現の画像三点 {
 }
 
 impl 派生表現の画像三点 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度一式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let 拡散照度 = 派生の立方体画像::try_new(確保係, 解像度.拡散照度.面の一辺().値(), 1)?;
         let 鏡面 = 解像度.鏡面畳込み;

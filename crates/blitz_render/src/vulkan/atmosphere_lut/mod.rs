@@ -31,7 +31,7 @@ mod sample_descriptor;
 mod transmittance_descriptor;
 use crate::atmosphere::{大気のベイク済み画像の解像度, 大気散乱媒体};
 use crate::error::レンダラーエラー;
-use crate::shader_bundle::大気のベイク済み画像のシェーダー一式;
+use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -44,15 +44,15 @@ pub(crate) use probe::{大気のベイク済み画像をgpuで焼いて読み戻
 pub(crate) use sample_descriptor::{大気のベイク済み画像標本の束縛先, 大気のベイク済み画像標本ディスクリプタ};
 /// 解像度をこの型が覚えないのは、ベイク済み画像1枚ごとの形が`基盤`の画像そのものに付いており、計算の発行の大きさも
 /// 即時定数もその形から導くためである。同じ値を2箇所で持つと、画像を作った寸法と焼く寸法が食い違いうる。
-pub(crate) struct 大気のベイク済み画像一式 {
+pub(crate) struct 大気のベイク済み画像の資源 {
     基盤: base_resources::大気のベイク済み画像の基盤資源,
-    束縛: binding_set::大気のベイク済み画像の束縛一式,
+    束縛: binding_set::大気のベイク済み画像の束縛,
 }
-impl 大気のベイク済み画像一式 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度, シェーダー: &大気のベイク済み画像のシェーダー一式) -> Result<Self, レンダラーエラー> {
+impl 大気のベイク済み画像の資源 {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度, シェーダー: &大気のベイク済み画像のシェーダー) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let 基盤 = base_resources::大気のベイク済み画像の基盤資源::try_new(確保係, 解像度)?;
-        match binding_set::大気のベイク済み画像の束縛一式::try_new(確保係, &基盤, シェーダー) {
+        match binding_set::大気のベイク済み画像の束縛::try_new(確保係, &基盤, シェーダー) {
             Ok(束縛) => Ok(Self { 基盤, 束縛 }),
             Err(誤り) => {
                 基盤.破棄する(device);

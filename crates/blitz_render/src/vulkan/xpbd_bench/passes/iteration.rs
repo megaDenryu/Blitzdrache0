@@ -4,11 +4,11 @@
 use super::dispatch::{self, 発行の指定, 発行の束縛};
 use super::計測ハンドル;
 use crate::vulkan::graph::{グラフ, バッファ用途};
-use crate::vulkan::xpbd_bench::XPBD計測一式;
+use crate::vulkan::xpbd_bench::XPBD計測の資源;
 use crate::vulkan::xpbd_bench::pass_names;
 use crate::vulkan::xpbd_bench::pipelines::方式の工程;
 
-impl XPBD計測一式 {
+impl XPBD計測の資源 {
     pub(super) fn 一回の反復を積む<'a>(&'a self, グラフ: &mut グラフ<'a>, ハンドル: &計測ハンドル, 束縛: 発行の束縛) -> u32 {
         let 読み = バッファ用途::コンピュート読み;
         let 読み書き = バッファ用途::コンピュート読み書き;

@@ -83,7 +83,7 @@ pub use rotation::{全回転, 標本の回転, 標本の回転の本数, 画素�
 pub use same_surface_tolerance::同一面の許容倍率;
 pub use sample_count::遮蔽の標本数;
 pub use settings::局所可視性の設定;
-pub use shader_set::局所可視性のシェーダー一式;
+pub use shader_set::局所可視性のシェーダー;
 pub use synthetic_depth::合成深度を焼く;
 pub use synthetic_scene::合成深度の場面;
 pub use view_direction::{ビュー空間の向き, 外積の向き};

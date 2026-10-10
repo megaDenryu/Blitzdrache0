@@ -41,7 +41,7 @@ use ash::vk;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::lighting_set::distant_environment::遠方環境を読むサンプラー;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, 照明問い合わせのディスクリプタプール};
+use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのディスクリプタプール};
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::{pipeline_ledger::照明束縛レイアウト, shadow_resources::影の資源の組, tracked_device::GPUデバイス};
 use {pack::照明問い合わせのバイト列, slot_resources::スロット資源};
@@ -57,7 +57,7 @@ pub(crate) struct 照明問い合わせ資源束 {
 }
 
 impl 照明問い合わせ資源束 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, レイアウト: &シーンセットレイアウト一式, 影の資源: &影の資源の組) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, レイアウト: &シーンセットレイアウト, 影の資源: &影の資源の組) -> Result<Self, レンダラーエラー> {
         create::照明問い合わせ資源束を生成する(確保係, レイアウト, 影の資源)
     }
 

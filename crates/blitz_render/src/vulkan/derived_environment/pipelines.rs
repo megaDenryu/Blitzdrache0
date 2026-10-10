@@ -12,7 +12,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::{即時定数の枠, 生成パイプライン};
 
 /// 3本のシェーダーの借用。所有はしないため、一式より長く生きる呼び出し元が持つ。
-pub(in crate::vulkan) struct 派生表現のシェーダー一式<'a> {
+pub(in crate::vulkan) struct 派生表現のシェーダー<'a> {
     pub(in crate::vulkan) 拡散照度: &'a コンピュートシェーダー,
     pub(in crate::vulkan) 鏡面畳込み: &'a コンピュートシェーダー,
     pub(in crate::vulkan) 反射率積分表: &'a コンピュートシェーダー,
@@ -25,7 +25,7 @@ pub(super) struct 派生表現のパイプライン三点 {
 }
 
 impl 派生表現のパイプライン三点 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &派生表現のディスクリプタ三点, シェーダー: &派生表現のシェーダー一式<'_>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &派生表現のディスクリプタ三点, シェーダー: &派生表現のシェーダー<'_>) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let 拡散照度 = 生成パイプライン::try_new(確保係, ディスクリプタ.拡散照度.レイアウトのハンドル(), 即時定数の枠::無し, シェーダー.拡散照度.コード())?;
         let 鏡面畳込み = match 生成パイプライン::try_new(確保係, ディスクリプタ.鏡面畳込み.レイアウトのハンドル(), 即時定数の枠::バイト数(粗さの即時定数のバイト数), シェーダー.鏡面畳込み.コード())

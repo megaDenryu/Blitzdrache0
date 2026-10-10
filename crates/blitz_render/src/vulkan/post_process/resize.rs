@@ -4,11 +4,11 @@
 
 use ash::vk;
 
-use super::{sized_images, ポスト処理一式};
+use super::{sized_images, ポスト処理の資源};
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-impl ポスト処理一式 {
+impl ポスト処理の資源 {
     /// 前提: 呼び出し時点でGPUがこれらの画像とディスクリプタを使用していないこと(device_wait_idle後)。
     ///
     /// 新しい画像を作ってから古い画像を破棄するため、画像生成が失敗しても呼び出し前の一式がそのまま残り、

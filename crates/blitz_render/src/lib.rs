@@ -79,7 +79,7 @@ pub use lod_mesh::{メッシュ素材, 詳細段メッシュ列};
 pub use material::{マテリアル素材, 地表の層の重ね合わせ素材};
 pub use material_table_summary::材質資源表の要約;
 pub use particle_material::{粒子素材, 粒子素材の生成Error};
-pub use particle_shader_set::{粒子シェーダー一式, 粒子シェーダー一式エラー};
+pub use particle_shader_set::{粒子シェーダー, 粒子シェーダー一式エラー};
 pub use pbr_material::{マテリアル素材エラー, 金属粗さPBR素材};
 pub use present_display::{実表示観測, 実表示計測状況, 実表示計測要求};
 pub use readback_image::{HDR読み戻し画像, 動きベクトル読み戻し画像, 読み戻し結果};
@@ -88,7 +88,7 @@ pub use render_object_material::{個体変換列, 描画対象素材, 材質ス�
 pub use render_scene_material::{動く個体の宣言, 描画シーン素材, 重みの画像を書き換える描画対象の宣言, 頂点の原点からの距離の上限, 頂点を書き換える描画対象の宣言};
 pub use renderer::{CPU区間時間, ウィンドウのハンドルの元, パス別描画発行, レンダラー, レンダラーの作り方, レンダラーの生成条件, 大気のベイク済み画像生成パス数の記録};
 pub use renderer::{描画発行内訳, 段別個体数, 点光源の影の記録内訳, 空中遠近合成の有無, 記録側の計数, 間接照明生成パス数の記録};
-pub use shader_bundle::{シェーダー束, 大気のベイク済み画像のシェーダー一式, 空シェーダー};
+pub use shader_bundle::{シェーダー束, 大気のベイク済み画像のシェーダー, 空シェーダー};
 pub use shader_set::{シェーダー一式, シェーダー一式エラー, 位置の不変装飾を付ける, 位置の不変装飾エラー};
 pub use skin_mesh::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
 pub use terrain_detail::{地形詳細段, 地形詳細段選択};
@@ -103,5 +103,5 @@ pub use visible_instance_selection::{パス別描画範囲, 可視ID列を読む
 pub use visible_instance_selection::{可視個体選択, 可視個体選択一覧, 段別描画範囲};
 pub use vulkan_failure::Vulkan失敗コード;
 pub use 提示の方式の定義::提示の方式;
-pub use {cloth_shader_set::布シェーダー一式, compute_shader::コンピュートシェーダー, descriptor_indexing_limits::ディスクリプタ索引上限};
+pub use {cloth_shader_set::布シェーダー, compute_shader::コンピュートシェーダー, descriptor_indexing_limits::ディスクリプタ索引上限};
 pub use {ui_draw_data::UI描画データ, ui_mesh::UIメッシュ, ui_texture_id::UIテクスチャID, ui_vertex::UI頂点};

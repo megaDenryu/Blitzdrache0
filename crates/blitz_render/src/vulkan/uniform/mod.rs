@@ -29,21 +29,21 @@ use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
-use buffer_set::定数バッファ一式;
+use buffer_set::定数バッファ;
 
 pub(crate) use cascade_content::多段影定数内容;
 pub(crate) use sky_content::空パス定数内容;
 pub(crate) use view_content::ビュー定数内容;
 
-pub(crate) struct フレームシェーダー定数一式 {
-    ビュー: 定数バッファ一式,
-    多段影: 定数バッファ一式,
-    空パス: 定数バッファ一式,
+pub(crate) struct フレームシェーダー定数 {
+    ビュー: 定数バッファ,
+    多段影: 定数バッファ,
+    空パス: 定数バッファ,
 }
 
-impl フレームシェーダー定数一式 {
+impl フレームシェーダー定数 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
-        create::フレームシェーダー定数一式を生成する(確保係)
+        create::フレームシェーダー定数を生成する(確保係)
     }
 
     pub(crate) fn ビュー定数のバッファ(&self, フレーム添字: フレームスロット添字) -> vk::Buffer {

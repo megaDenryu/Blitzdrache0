@@ -26,13 +26,13 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 /// 提示が止まっている間に溜めてよい、外したテクスチャの破棄待ちの件数。ディスクリプタプールの枠(`descriptor::最大テクスチャ数`)を使い切る前に解放する。
 const 見送り中に溜めてよい破棄待ちの上限: usize = 8;
 
-pub(crate) struct UIリソース一式 {
+pub(crate) struct UIリソース {
     テクスチャ台帳: registry::UIテクスチャレジストリ,
     pipeline: pipeline::UIパイプライン,
     ジオメトリ: geometry::UIジオメトリバッファ,
 }
 
-impl UIリソース一式 {
+impl UIリソース {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let mut テクスチャ台帳 = registry::UIテクスチャレジストリ::try_new(確保係)?;

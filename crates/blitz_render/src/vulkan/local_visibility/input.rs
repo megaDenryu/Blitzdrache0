@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::setting::即時定数を組み立てる;
-use super::局所可視性一式;
+use super::局所可視性の資源;
 use crate::local_visibility::射影の復元;
 
 /// 遮蔽の標本化とぼかしのパスが要るハンドルと即時定数。拡散間接方式が環境のみの世界ではパスを積まないため使われない。
@@ -25,7 +25,7 @@ pub(crate) struct 局所可視性描画入力 {
     pub(crate) 即時定数: Vec<u8>,
 }
 
-impl 局所可視性一式 {
+impl 局所可視性の資源 {
     pub(crate) fn to描画入力(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> 局所可視性描画入力 {
         局所可視性描画入力 {
             生の画像: self.画像組.生.画像,

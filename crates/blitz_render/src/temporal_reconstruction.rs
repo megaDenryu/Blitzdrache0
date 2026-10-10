@@ -46,6 +46,6 @@ pub struct 時間再構成の描画設定 {
 
 /// 時間再構成のパスの頂点段と画素段。方式は実行時に世界が宣言するため、方式に関わらず常に受け取る。
 #[derive(Debug, Clone)]
-pub struct 時間再構成のシェーダー一式 {
+pub struct 時間再構成のシェーダー {
     pub 再構成: crate::shader_set::シェーダー一式,
 }

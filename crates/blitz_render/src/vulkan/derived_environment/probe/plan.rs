@@ -9,13 +9,13 @@ use ash::vk;
 use super::readback_set::受けバッファのテクセル数;
 use super::resources::{受けバッファの口, 登録する画像, 積む材料};
 use super::派生表現を焼く条件;
-use crate::vulkan::derived_environment::{派生表現の生成入力, 派生表現一式};
+use crate::vulkan::derived_environment::{派生表現の生成入力, 派生表現の資源};
 use crate::vulkan::distant_environment::遠方環境の立方体画像;
 
 /// 材料を組むのに要るものの束。引数の列が伸び続けるのを避けて1つにする。
 pub(super) struct 材料を組む元手<'a> {
     pub(super) 遠方環境画像: &'a 遠方環境の立方体画像,
-    pub(super) 一式: &'a 派生表現一式,
+    pub(super) 一式: &'a 派生表現の資源,
     pub(super) 書き込み元: vk::Buffer,
     pub(super) 受け: 受けバッファの口,
 }
@@ -32,7 +32,7 @@ pub(super) fn calcテクセル数(条件: &派生表現を焼く条件<'_>) -> �
 }
 
 /// 鏡面畳込みの粗さ段のうち、計算で焼く段(最詳細段を除く全段)の生成入力。並びは段番号の昇順である。
-pub(super) fn 鏡面畳込みの入力一覧(一式: &派生表現一式, 条件: &派生表現を焼く条件<'_>) -> Vec<派生表現の生成入力> {
+pub(super) fn 鏡面畳込みの入力一覧(一式: &派生表現の資源, 条件: &派生表現を焼く条件<'_>) -> Vec<派生表現の生成入力> {
     条件.鏡面畳込みの解像度.全段().into_iter().filter(|段| 段.番号() > 0).map(|段| 一式.鏡面畳込みの生成入力(段)).collect()
 }
 

@@ -18,11 +18,11 @@ use byte_layout::{半精度のバイト列へ写す, 単精度のバイト列へ
 use crate::temporal_reconstruction::時間再構成の合成入力;
 use crate::vulkan::tracked_device::GPUデバイス;
 
-impl super::時間再構成一式 {
+impl super::時間再構成の資源 {
     /// 検収が焼いた合成入力を据える。既に据えてあれば入れ替える。前提: 呼び出し元はGPUの全作業完了を待ってから呼ぶ(旧いバッファをその場で破棄するため)。
     pub(crate) fn set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーエラー> {
         let device = 確保係.論理デバイス();
-        let 新しい注入 = 合成入力の注入一式::try_new(確保係, 入力)?;
+        let 新しい注入 = 合成入力の注入::try_new(確保係, 入力)?;
         if let Some(旧い) = self.合成入力の注入.replace(新しい注入) {
             旧い.破棄する(device);
         }
@@ -31,17 +31,17 @@ impl super::時間再構成一式 {
 
     /// そのフレームの転送パスへ渡す入力。据えていなければ`None`であり、パスを1本も積まない。
     pub(crate) fn 合成入力の注入入力(&self) -> Option<合成入力の注入入力> {
-        self.合成入力の注入.as_ref().map(合成入力の注入一式::to描画入力)
+        self.合成入力の注入.as_ref().map(合成入力の注入::to描画入力)
     }
 }
 
 /// 4枚ぶんのホスト可視バッファと、その入力が焼かれた寸法。
-pub(crate) struct 合成入力の注入一式 {
+pub(crate) struct 合成入力の注入 {
     バッファ一覧: [専用メモリ付きバッファ; 4],
     寸法: vk::Extent2D,
 }
 
-impl 合成入力の注入一式 {
+impl 合成入力の注入 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let バイト列一覧 = [

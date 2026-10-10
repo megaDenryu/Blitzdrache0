@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use super::XPBD計測一式;
+use super::XPBD計測の資源;
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, パス宣言, パス種別};
@@ -72,7 +72,7 @@ impl 読み戻しの受け皿 {
     }
 }
 
-impl XPBD計測一式 {
+impl XPBD計測の資源 {
     pub(super) fn 読み戻しの受け皿を確保する(&self, 確保係: &GPU資源の確保係<'_>) -> Result<読み戻しの受け皿, レンダラーエラー> {
         読み戻しの受け皿::確保する(確保係, self.点の数, self.拘束の数)
     }

@@ -23,5 +23,5 @@ pub use analytic_input_error::遠方環境の解析入力エラー;
 pub use bake_source_input::遠方環境の焼かせる解析入力;
 pub use frame_input::遠方環境の入力;
 pub use pass_counts::間接照明生成パス数;
-pub use shader_set::遠方環境のシェーダー一式;
+pub use shader_set::遠方環境のシェーダー;
 pub use sun_direction::ワールドの太陽方向;

@@ -15,7 +15,7 @@ use crate::error::レンダラーエラー;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 
-pub(crate) struct スキニング一式 {
+pub(crate) struct スキニングの資源 {
     バッファ: buffers::スキニングバッファ,
     ディスクリプタ: descriptor::スキニングディスクリプタ,
     パイプライン: pipeline::スキニングパイプライン,
@@ -23,7 +23,7 @@ pub(crate) struct スキニング一式 {
     ジョイント数: usize,
 }
 
-impl スキニング一式 {
+impl スキニングの資源 {
     /// スキン済み頂点バッファ(シーン/シャドウパスが頂点入力として読む)。
     pub(crate) fn 出力バッファ(&self) -> vk::Buffer {
         self.バッファ.出力.バッファのハンドル()

@@ -1,13 +1,13 @@
 //! スキニングのバッファ、ディスクリプタ、パイプラインを順に生成する。
 
-use super::{buffers, descriptor, pipeline, スキニング一式};
+use super::{buffers, descriptor, pipeline, スキニングの資源};
 use crate::compute_shader::コンピュートシェーダー;
 use crate::error::レンダラーエラー;
 use crate::skin_mesh::スキンメッシュ素材;
 use crate::vertex::頂点;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-impl スキニング一式 {
+impl スキニングの資源 {
     pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], 素材: &スキンメッシュ素材, シェーダー: &コンピュートシェーダー) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();

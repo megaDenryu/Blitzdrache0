@@ -19,7 +19,7 @@ use crate::vulkan::material_table::テクスチャ表レイアウト容量;
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 use crate::vulkan::texture::table_sampler::材質テクスチャ表のサンプラー;
 
-pub(crate) struct シーンセットレイアウト一式 {
+pub(crate) struct シーンセットレイアウト {
     材質サンプラー: 材質テクスチャ表のサンプラー,
     材質テクスチャ表容量: テクスチャ表レイアウト容量,
     照明束縛: 照明束縛レイアウト, // 照明問い合わせのセットが宣言した選択肢
@@ -30,10 +30,10 @@ pub(crate) struct シーンセットレイアウト一式 {
     空きレイアウト: vk::DescriptorSetLayout,
 }
 
-impl シーンセットレイアウト一式 {
+impl シーンセットレイアウト {
     /// 材質テクスチャ表の要素数を受け取るのは、それがレイアウトの一部だからである。世代の内容ではこの値を変えない。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト) -> Result<Self, レンダラーエラー> {
-        create::シーンセットレイアウト一式を組み立てる(確保係, 表容量, 照明束縛)
+        create::シーンセットレイアウトを組み立てる(確保係, 表容量, 照明束縛)
     }
 
     pub(crate) fn 照明束縛(&self) -> 照明束縛レイアウト {

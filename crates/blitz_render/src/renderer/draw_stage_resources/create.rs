@@ -16,7 +16,7 @@ use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::cluster_light_assignment::クラスタ選別一式;
-use crate::vulkan::descriptor::{シーンセットレイアウト一式, 照明問い合わせのバッファ組};
+use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのバッファ組};
 
 /// 器を組み立てるのに要る材料一式。
 ///
@@ -29,7 +29,7 @@ pub(in crate::renderer) struct 生成要求<'a> {
     pub(in crate::renderer) 確保係: &'a GPU資源の確保係<'a>,
     pub(in crate::renderer) シーンカラー形式: vk::Format,
     pub(in crate::renderer) 提示の色形式: vk::Format, // 提示画像の形式。重ね描きは明るさの圧縮の後の提示画像へ描く
-    pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト一式,
+    pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト,
     pub(in crate::renderer) シェーダー: &'a シェーダー束,
     pub(in crate::renderer) 構成: フレーム構成,
     pub(in crate::renderer) 照明問い合わせ契約: 照明問い合わせ契約,

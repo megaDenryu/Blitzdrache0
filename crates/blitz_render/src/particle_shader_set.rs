@@ -15,13 +15,13 @@ pub enum 粒子シェーダー一式エラー {
 
 /// 粒子コンピュートパイプライン1本+粒子描画パイプライン1本ぶんのSPIR-Vを保持する値オブジェクト。
 #[derive(Debug, Clone)]
-pub struct 粒子シェーダー一式 {
+pub struct 粒子シェーダー {
     コンピュートspirv: Vec<u8>,
     頂点spirv: Vec<u8>,
     画素段spirv: Vec<u8>,
 }
 
-impl 粒子シェーダー一式 {
+impl 粒子シェーダー {
     /// 各バイト列が空でなく4の倍数長であることを検証して生成する。
     pub fn try_new(コンピュートspirv: Vec<u8>, 頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, 粒子シェーダー一式エラー> {
         for バイト列 in [&コンピュートspirv, &頂点spirv, &画素段spirv] {
