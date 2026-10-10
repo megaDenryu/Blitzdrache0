@@ -23,7 +23,7 @@ pub struct クラスタ格子の分割数 {
 }
 
 impl クラスタ格子の分割数 {
-    pub fn 生成する(横: u32, 縦: u32, 奥行き: u32) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(横: u32, 縦: u32, 奥行き: u32) -> Result<Self, クラスタ多光源入力エラー> {
         let 総数 = 横.checked_mul(縦).and_then(|積| 積.checked_mul(奥行き));
         match 総数 {
             Some(総数) if 総数 > 0 => Ok(Self { 横, 縦, 奥行き }),

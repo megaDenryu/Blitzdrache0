@@ -43,7 +43,7 @@ mod 毎フレーム書き換える段別ジオメトリの定義;
 use blitz_math::大域ワールド位置;
 
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::error::{レンダラーエラー, 頂点の書き換えエラー};
+use crate::error::{レンダラーエラー, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -74,7 +74,7 @@ impl 描画対象資源 {
     }
 
     /// 次に描くフレームから使う頂点を受け取る。頂点を書き換えると宣言していない対象と、宣言の形に合わない頂点を拒む。
-    pub(super) fn 新しい頂点を受け取る(&mut self, 対象: 描画束の中の対象, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えエラー> {
+    pub(super) fn 新しい頂点を受け取る(&mut self, 対象: 描画束の中の対象, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
         self.段別ジオメトリ.新しい頂点を受け取る(対象, 段ごとの頂点)
     }
 

@@ -34,7 +34,7 @@ mod time_step_width;
 pub use bending_check::布の曲げの彩色の色数上限;
 pub use coloring::{布の彩色の区間, 布の彩色の色数上限};
 pub use constants::{布の自己衝突, 布定数};
-pub use error::布素材エラー;
+pub use error::布素材の生成Error;
 pub use material_input::布素材の材料;
 pub use readback::布の読み戻し;
 pub use skin_vertex_index::スキン頂点添字;
@@ -42,7 +42,7 @@ pub use target_index::布の目標拘束添字;
 pub use target_update_pair::目標の更新対応;
 pub use time_step_width::布の刻み幅;
 
-use length_check::{添字を検証する, 長さを検証する};
+use length_check::{check添字, check長さ};
 
 /// 布の拘束の1刻みの反復回数。GPUは色ごとの計算の発行と目標拘束の計算の発行をこの回数繰り返し、CPUの参照計算は同じ拘束の並びをこの回数回す。
 pub const 布の拘束の反復回数: u32 = 4;
@@ -71,28 +71,28 @@ pub struct 布素材 {
 }
 
 impl 布素材 {
-    pub fn try_new(材料: 布素材の材料) -> Result<Self, 布素材エラー> {
+    pub fn try_new(材料: 布素材の材料) -> Result<Self, 布素材の生成Error> {
         if 材料.一辺粒子数 < 2 {
-            return Err(布素材エラー::一辺粒子数不足(材料.一辺粒子数));
+            return Err(布素材の生成Error::一辺粒子数不足(材料.一辺粒子数));
         }
         let 粒子数 = 材料.一辺粒子数 * 材料.一辺粒子数;
         let 粒子数usize = usize::try_from(粒子数).unwrap_or_else(|_| panic!("粒子数がusizeに収まらない"));
-        長さを検証する("粒子バイト列", 材料.粒子バイト列.len(), 粒子数usize * particle_check::粒子1件のバイト数)?;
-        particle_check::逆質量を検証する(&材料.粒子バイト列)?;
+        check長さ("粒子バイト列", 材料.粒子バイト列.len(), 粒子数usize * particle_check::粒子1件のバイト数)?;
+        particle_check::check逆質量(&材料.粒子バイト列)?;
         let 拘束の数 = coloring::拘束の数を読む(&材料.拘束の引数バイト列)?;
-        let 目標拘束の数 = target_check::目標拘束の内容を検証する(&材料.目標拘束の引数バイト列, &材料.目標位置の初期バイト列, 粒子数)?;
-        let 曲げ拘束の数 = bending_check::曲げ拘束の内容を検証する(&材料.曲げ拘束の引数バイト列, 粒子数, &材料.曲げの色の区間一覧)?;
-        長さを検証する(
+        let 目標拘束の数 = target_check::check目標拘束の内容(&材料.目標拘束の引数バイト列, &材料.目標位置の初期バイト列, 粒子数)?;
+        let 曲げ拘束の数 = bending_check::check曲げ拘束の内容(&材料.曲げ拘束の引数バイト列, 粒子数, &材料.曲げの色の区間一覧)?;
+        check長さ(
             "ラグランジュ乗数の初期バイト列",
             材料.ラグランジュ乗数の初期バイト列.len(),
             (拘束の数.配列の長さ() + 目標拘束の数.配列の長さ() + 曲げ拘束の数.配列の長さ()) * 4,
         )?;
-        coloring::色の区間を検証する(&材料.色の区間一覧, 拘束の数)?;
-        constraint_check::拘束の内容を検証する(&材料.拘束の引数バイト列, 粒子数, &材料.色の区間一覧)?;
+        coloring::check色の区間(&材料.色の区間一覧, 拘束の数)?;
+        constraint_check::check拘束の内容(&材料.拘束の引数バイト列, 粒子数, &材料.色の区間一覧)?;
         for &添字 in &材料.インデックス一覧 {
-            添字を検証する("インデックス一覧", 添字, 粒子数)?;
+            check添字("インデックス一覧", 添字, 粒子数)?;
         }
-        target_check::更新対応を検証する(&材料.目標の更新対応一覧, 目標拘束の数)?;
+        target_check::check更新対応(&材料.目標の更新対応一覧, 目標拘束の数)?;
         Ok(Self {
             粒子バイト列: 材料.粒子バイト列,
             拘束の引数バイト列: 材料.拘束の引数バイト列,

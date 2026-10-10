@@ -7,7 +7,7 @@
 //! (参照: `_doc/計画/ユビキタス言語.md`「遠方環境」)。
 
 use super::cube_side::立方体画像の一辺;
-use super::cube_texel_lookup::{向きから立方体テクセルを求める, 立方体テクセルの通し番号};
+use super::cube_texel_lookup::{calc向きから立方体テクセル, 立方体テクセルの通し番号};
 use super::error::派生表現エラー;
 use crate::cube_image::立方体の面;
 
@@ -20,7 +20,7 @@ pub struct 遠方環境の内容 {
 }
 
 impl 遠方環境の内容 {
-    pub fn 生成する(面の一辺: 立方体画像の一辺, テクセル一覧: Vec<[f64; 3]>) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(面の一辺: 立方体画像の一辺, テクセル一覧: Vec<[f64; 3]>) -> Result<Self, 派生表現エラー> {
         let 期待 = 面の一辺.全テクセル数();
         if テクセル一覧.len() != 期待 {
             return Err(派生表現エラー::要素数不一致("遠方環境の内容", 期待, テクセル一覧.len()));
@@ -56,12 +56,12 @@ impl 遠方環境の内容 {
     /// 入力の丸めが消え、残る差が写しの誤りだけになる。
     pub fn 半精度へ丸める(&self) -> Result<Self, 派生表現エラー> {
         let 丸めた = self.テクセル一覧.iter().map(|テクセル| テクセル.map(crate::numeric::half_precision::倍精度を半精度へ丸める)).collect();
-        Self::生成する(self.面の一辺, 丸めた)
+        Self::try_new(self.面の一辺, 丸めた)
     }
 
     /// 向き1本が指すテクセルの値。畳み込みが標本ごとにこれを呼ぶ。
     pub fn 向きの値を参照する(&self, 向き: [f64; 3]) -> [f64; 3] {
-        let (面, 横, 縦) = 向きから立方体テクセルを求める(向き, self.面の一辺.値());
+        let (面, 横, 縦) = calc向きから立方体テクセル(向き, self.面の一辺.値());
         self.テクセル(面, 横, 縦)
     }
 }

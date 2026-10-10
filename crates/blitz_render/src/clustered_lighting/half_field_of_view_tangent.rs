@@ -13,7 +13,7 @@ pub struct 視野の半角の正接 {
 }
 
 impl 視野の半角の正接 {
-    pub fn 生成する(横: f32, 縦: f32) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(横: f32, 縦: f32) -> Result<Self, クラスタ多光源入力エラー> {
         if !横.is_finite() || 横 <= 0.0 || !縦.is_finite() || 縦 <= 0.0 {
             return Err(クラスタ多光源入力エラー::視野の半角の正接不正 { 横, 縦 });
         }

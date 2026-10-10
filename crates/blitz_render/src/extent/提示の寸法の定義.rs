@@ -32,7 +32,7 @@ impl 提示の寸法 {
     }
 
     /// スワップチェーンの生成が決めた寸法から作る。
-    pub(crate) fn スワップチェーンが決めた範囲から作る(範囲: vk::Extent2D) -> Self {
+    pub(crate) fn fromスワップチェーンが決めた範囲(範囲: vk::Extent2D) -> Self {
         Self(範囲)
     }
 

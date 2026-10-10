@@ -8,10 +8,10 @@ use crate::lighting_input::光強度;
 use super::cutoff_threshold::打ち切りの閾値;
 use super::narrowing::単精度へ狭める;
 use super::point_light_radiance::距離の二乗へ足す微小量;
-use super::recommended_radius::強度と打ち切りの閾値から推奨の影響半径を求める;
+use super::recommended_radius::calc強度と打ち切りの閾値から推奨の影響半径;
 
 fn 推奨の半径(強度: f32, 閾値: f32) -> f32 {
-    強度と打ち切りの閾値から推奨の影響半径を求める(光強度::生成する(強度).unwrap(), 打ち切りの閾値::生成する(閾値).unwrap()).unwrap().長さ().値()
+    calc強度と打ち切りの閾値から推奨の影響半径(光強度::生成する(強度).unwrap(), 打ち切りの閾値::try_new(閾値).unwrap()).unwrap().長さ().値()
 }
 
 /// 強度100・閾値0.01なら、微小量を無視した半径は10000の平方根で100メートルになる。
@@ -45,14 +45,14 @@ fn 強度が上がるほど推奨の半径は伸びる() {
 /// 閾値に対して強度が小さすぎると正の半径が立たない。既定値を黙って入れず、失敗として返す。
 #[test]
 fn 強度が閾値に届かないときは推奨の半径を作れない() {
-    let 結果 = 強度と打ち切りの閾値から推奨の影響半径を求める(光強度::生成する(0.0).unwrap(), 打ち切りの閾値::生成する(1.0).unwrap());
+    let 結果 = calc強度と打ち切りの閾値から推奨の影響半径(光強度::生成する(0.0).unwrap(), 打ち切りの閾値::try_new(1.0).unwrap());
     assert!(結果.is_err());
 }
 
 #[test]
 fn 打ち切りの閾値は有限かつ正でなければ作れない() {
-    assert!(打ち切りの閾値::生成する(0.0).is_err());
-    assert!(打ち切りの閾値::生成する(-1.0).is_err());
-    assert!(打ち切りの閾値::生成する(f32::INFINITY).is_err());
-    assert!(打ち切りの閾値::生成する(f32::NAN).is_err());
+    assert!(打ち切りの閾値::try_new(0.0).is_err());
+    assert!(打ち切りの閾値::try_new(-1.0).is_err());
+    assert!(打ち切りの閾値::try_new(f32::INFINITY).is_err());
+    assert!(打ち切りの閾値::try_new(f32::NAN).is_err());
 }

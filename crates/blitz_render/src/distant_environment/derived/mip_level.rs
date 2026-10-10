@@ -13,7 +13,7 @@ pub struct 粗さ段 {
 
 impl 粗さ段 {
     /// 生成を`derived`の内側へ限るのは、番号の上限を知るのが鏡面畳込みの解像度だけだからである。
-    pub(super) fn 生成する(番号: u32) -> Self {
+    pub(super) fn new(番号: u32) -> Self {
         Self { 番号 }
     }
 

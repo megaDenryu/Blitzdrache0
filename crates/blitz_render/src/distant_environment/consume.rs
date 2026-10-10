@@ -16,6 +16,6 @@ mod specular;
 #[cfg(test)]
 mod consume_tests;
 
-pub use diffuse::{拡散の取り分を求める, 間接拡散の色を求める};
-pub use fresnel::{垂直入射の反射率を求める, 粗さ対応の反射率を求める, 誘電体の基準反射率};
-pub use specular::{粗さから縮小段の位置を求める, 間接鏡面の色を求める};
+pub use diffuse::{calc拡散の取り分, calc間接拡散の色};
+pub use fresnel::{calc垂直入射の反射率, calc粗さ対応の反射率, 誘電体の基準反射率};
+pub use specular::{calc粗さから縮小段の位置, calc間接鏡面の色};

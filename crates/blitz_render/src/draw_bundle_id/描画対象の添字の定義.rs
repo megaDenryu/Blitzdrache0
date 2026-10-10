@@ -10,7 +10,7 @@ pub struct 描画対象の添字 {
 
 impl 描画対象の添字 {
     /// 並び順をそのまま包む。範囲の検査は、描画対象の一覧を持つ側が名指された時点で行う。
-    pub const fn 生成する(並び順: usize) -> Self {
+    pub const fn new(並び順: usize) -> Self {
         Self { 並び順 }
     }
 

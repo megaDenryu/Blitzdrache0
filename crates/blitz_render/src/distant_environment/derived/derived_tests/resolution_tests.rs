@@ -5,8 +5,8 @@ use crate::distant_environment::derived::{反射率積分表の解像度, 拡散
 
 #[test]
 fn 一辺は2未満を拒む() {
-    assert!(立方体画像の一辺::生成する(1).is_err());
-    assert!(立方体画像の一辺::生成する(2).is_ok());
+    assert!(立方体画像の一辺::try_new(1).is_err());
+    assert!(立方体画像の一辺::try_new(2).is_ok());
 }
 
 #[test]
@@ -20,8 +20,8 @@ fn 既定の鏡面畳込みは128の6段である() {
 
 #[test]
 fn 最も粗い段が2テクセル未満になる段数を拒む() {
-    assert!(鏡面畳込みの解像度::生成する(8, 4).is_err());
-    assert!(鏡面畳込みの解像度::生成する(8, 3).is_ok());
+    assert!(鏡面畳込みの解像度::try_new(8, 4).is_err());
+    assert!(鏡面畳込みの解像度::try_new(8, 3).is_ok());
 }
 
 #[test]
@@ -39,8 +39,8 @@ fn 既定の反射率積分表は256の正方である() {
 
 #[test]
 fn 粗さは値域の外を拒み二乗を広がりに返す() {
-    assert!(粗さ::生成する(-0.1).is_err());
-    assert!(粗さ::生成する(1.1).is_err());
-    assert!(粗さ::生成する(f32::NAN).is_err());
-    assert!((粗さ::生成する(0.5).unwrap().分布の広がり() - 0.25).abs() < 1.0e-12);
+    assert!(粗さ::try_new(-0.1).is_err());
+    assert!(粗さ::try_new(1.1).is_err());
+    assert!(粗さ::try_new(f32::NAN).is_err());
+    assert!((粗さ::try_new(0.5).unwrap().分布の広がり() - 0.25).abs() < 1.0e-12);
 }

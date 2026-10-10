@@ -12,7 +12,7 @@ use thiserror::Error;
 use crate::clustered_lighting::クラスタ多光源入力エラー;
 
 #[derive(Debug, Clone, Copy, Error, PartialEq)]
-pub enum 照明問い合わせ梱包エラー {
+pub enum 照明問い合わせの梱包Error {
     #[error("方向光のヘッダ件数{件数}が実レコード数{レコード数}と一致しないか、容量{容量}を超えている")]
     方向光の件数不整合 { 件数: u32, レコード数: usize, 容量: usize },
     #[error("局所光のヘッダ件数{件数}が実レコード数{レコード数}と一致しないか、容量{容量}を超えている")]

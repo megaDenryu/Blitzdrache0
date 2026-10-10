@@ -12,7 +12,7 @@ mod 重みの控えと写した版の定義;
 use ash::vk;
 
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 重みの画像の書き換えエラー};
+use crate::error::{レンダラーエラー, 重みの画像の書き換えError};
 use crate::render_object_material::描画対象素材;
 use crate::render_scene_material::重みの画像を書き換える描画対象の宣言;
 use crate::texture_material::テクスチャ素材;
@@ -76,7 +76,7 @@ impl 重みの画像を書き換える資源 {
     }
 
     /// 次に描くフレームから使う重みを控えへ写し、版を1つ進める。長さが画像と違えば控えを1バイトも変えずに拒む。
-    pub(in crate::renderer::scene_draw_resources) fn 新しい重みを受け取る(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えエラー> {
+    pub(in crate::renderer::scene_draw_resources) fn 新しい重みを受け取る(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
         self.控えと写した版.新しい重みを受け取る(rgba8)
     }
 

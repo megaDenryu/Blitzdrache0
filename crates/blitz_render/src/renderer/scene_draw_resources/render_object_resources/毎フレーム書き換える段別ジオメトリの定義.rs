@@ -11,7 +11,7 @@ use ash::vk;
 
 use super::geometry_list::段の頂点とインデックス;
 use super::書き換える頂点の最新の内容の定義::書き換える頂点の最新の内容;
-use crate::error::{レンダラーエラー, 頂点の書き換えエラー};
+use crate::error::{レンダラーエラー, 頂点の書き換えError};
 use crate::lod_mesh::メッシュ素材;
 use crate::render_scene_material::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
@@ -75,7 +75,7 @@ impl 毎フレーム書き換える段別ジオメトリ {
         }
     }
 
-    pub(super) fn 新しい頂点を受け取る(&mut self, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えエラー> {
+    pub(super) fn 新しい頂点を受け取る(&mut self, 段ごとの頂点: &[&[頂点]]) -> Result<(), 頂点の書き換えError> {
         self.最新の内容.新しい頂点を受け取る(段ごとの頂点)
     }
 

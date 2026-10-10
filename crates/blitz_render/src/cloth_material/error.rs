@@ -5,7 +5,7 @@ use thiserror::Error;
 use super::target_index::布の目標拘束添字;
 
 #[derive(Debug, Error, Clone, Copy, PartialEq)]
-pub enum 布素材エラー {
+pub enum 布素材の生成Error {
     #[error("一辺粒子数{0}が2未満だった")]
     一辺粒子数不足(u32),
     #[error("{名前}のバイト列長{実際}が期待{期待}と一致しない")]

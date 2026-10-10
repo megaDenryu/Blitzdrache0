@@ -12,7 +12,7 @@ use super::input_error::クラスタ多光源入力エラー;
 pub struct 打ち切りの閾値(f32);
 
 impl 打ち切りの閾値 {
-    pub fn 生成する(値: f32) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, クラスタ多光源入力エラー> {
         if !値.is_finite() || 値 <= 0.0 {
             return Err(クラスタ多光源入力エラー::打ち切りの閾値不正(値));
         }

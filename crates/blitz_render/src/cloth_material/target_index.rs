@@ -11,7 +11,7 @@ pub struct 布の目標拘束添字(u32);
 
 impl 布の目標拘束添字 {
     /// blitz_simの目標拘束添字の値から写す。
-    pub const fn 生成する(値: u32) -> Self {
+    pub const fn new(値: u32) -> Self {
         Self(値)
     }
 

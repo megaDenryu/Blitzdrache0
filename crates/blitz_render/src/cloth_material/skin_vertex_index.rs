@@ -10,7 +10,7 @@ pub struct スキン頂点添字(u32);
 
 impl スキン頂点添字 {
     /// スキンメッシュ素材の頂点の並びの位置から作る。
-    pub const fn 生成する(値: u32) -> Self {
+    pub const fn new(値: u32) -> Self {
         Self(値)
     }
 

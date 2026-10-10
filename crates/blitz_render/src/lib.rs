@@ -63,14 +63,14 @@ pub mod xpbd_solver_bench_probe;
 #[path = "提示の方式の定義.rs"]
 mod 提示の方式の定義;
 pub use clear_color::{クリアカラー, クリアカラーの生成Error};
-pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材エラー};
+pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材の生成Error};
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
 pub use draw_result::{UIだけの描画の結果, 描画結果, 見送り理由};
-pub use error::{UIテクスチャの部分の書き換えエラー, レンダラーエラー, 布エラー, 重ね描きエラー, 重みの画像の書き換えエラー, 頂点の書き換えエラー};
-pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成エラー};
+pub use error::{UIテクスチャの部分の書き換えError, レンダラーエラー, 布エラー, 重ね描きエラー, 重みの画像の書き換えError, 頂点の書き換えError};
+pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成Error};
 pub use extent::{寸法を決めたシーンを描く場所, 提示の寸法, 提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置, 正規化装置座標でのカーソルの位置};
 pub use frame_composition::{フレームの処理位置, フレーム構成, フレーム構成の生成Error, 深度プリパス方式};
-pub use frame_input::{フレーム描画入力, 布の進める刻み数, 布フレーム入力, 空入力, 空入力の材料, 空入力エラー};
+pub use frame_input::{フレーム描画入力, 布の進める刻み数, 布フレーム入力, 空入力, 空入力の材料, 空入力の生成Error};
 pub use frame_input::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面, 重ね描きの色, 重ね描きの頂点};
 pub use gpu_memory_stats::{GPUメモリ用途, GPUメモリ用途別確保量, GPUメモリ統計};
 pub use lighting_input::{ライティング入力, ライティング入力エラー, 光強度, 光色, 影の落ち方};

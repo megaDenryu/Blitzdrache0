@@ -3,7 +3,7 @@
 
 use thiserror::Error;
 
-use crate::frame_input::空入力エラー;
+use crate::frame_input::空入力の生成Error;
 
 /// 空パス資源の有無とフレーム描画入力の空の有無が噛み合わないときの失敗。
 ///
@@ -17,5 +17,5 @@ pub enum 空エラー {
     #[error("ビュー射影行列の逆行列が有限でない")]
     逆行列が非有限,
     #[error("空入力の値が不変条件を破った: {0}")]
-    入力不正(#[from] 空入力エラー),
+    入力不正(#[from] 空入力の生成Error),
 }

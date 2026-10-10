@@ -16,7 +16,7 @@ use blitz_math::ラジアン;
 pub struct 読込時の向きから天頂軸まわりに回す角(ラジアン);
 
 impl 読込時の向きから天頂軸まわりに回す角 {
-    pub fn 生成する(角: ラジアン) -> Self {
+    pub fn new(角: ラジアン) -> Self {
         Self(角)
     }
 

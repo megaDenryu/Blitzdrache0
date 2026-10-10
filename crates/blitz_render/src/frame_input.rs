@@ -26,7 +26,7 @@ pub use moving_instance_turn::読込時の向きから天頂軸まわりに回�
 pub use primitive_issue::プリミティブ描画発行;
 pub use primitive_issue_tray::プリミティブ発行受け皿;
 pub use shadow_casters::影のキャスター指定;
-pub use sky_input::{空入力, 空入力の材料, 空入力エラー};
+pub use sky_input::{空入力, 空入力の材料, 空入力の生成Error};
 pub use 重ね描きの入力::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面, 重ね描きの色, 重ね描きの頂点};
 
 use crate::lighting_input::ライティング入力;

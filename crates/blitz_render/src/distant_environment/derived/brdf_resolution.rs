@@ -17,7 +17,7 @@ pub struct 反射率積分表の解像度 {
 }
 
 impl 反射率積分表の解像度 {
-    pub fn 生成する(横: u32, 縦: u32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(横: u32, 縦: u32) -> Result<Self, 派生表現エラー> {
         if 横 < 2 {
             return Err(派生表現エラー::整数値域外("反射率積分表の横", 横));
         }
@@ -28,7 +28,7 @@ impl 反射率積分表の解像度 {
     }
 
     pub fn 既定値() -> Self {
-        Self::生成する(256, 256).unwrap_or_else(|誤り| panic!("反射率積分表の既定の解像度が値域を外れた: {誤り}"))
+        Self::try_new(256, 256).unwrap_or_else(|誤り| panic!("反射率積分表の既定の解像度が値域を外れた: {誤り}"))
     }
 
     pub fn 横(self) -> u32 {

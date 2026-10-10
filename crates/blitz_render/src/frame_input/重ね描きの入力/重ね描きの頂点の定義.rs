@@ -14,7 +14,7 @@ pub struct 重ね描きの頂点 {
 }
 
 impl 重ね描きの頂点 {
-    pub const fn 生成する(位置: 大域ワールド位置, 色: 重ね描きの色) -> Self {
+    pub const fn new(位置: 大域ワールド位置, 色: 重ね描きの色) -> Self {
         Self { 位置, 色 }
     }
 

@@ -8,7 +8,7 @@ use crate::clustered_lighting::影響半径;
 use crate::cube_image::立方体の面;
 
 pub(super) fn 遠面を指定した契約(遠面: f32) -> 投影の契約 {
-    let 半径 = 影響半径::生成する(メートル::new(遠面)).unwrap_or_else(|誤り| panic!("検査の影響半径{遠面}を作れない: {誤り}"));
+    let 半径 = 影響半径::try_new(メートル::new(遠面)).unwrap_or_else(|誤り| panic!("検査の影響半径{遠面}を作れない: {誤り}"));
     投影の契約::影響半径から生成する(半径).unwrap_or_else(|誤り| panic!("検査の投影の契約を作れない: {誤り}"))
 }
 

@@ -30,7 +30,7 @@ pub struct 空入力 {
 }
 
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum 空入力エラー {
+pub enum 空入力の生成Error {
     #[error("{0}が有限でない")]
     非有限(&'static str),
     #[error("{0}が負である")]
@@ -46,8 +46,8 @@ pub enum 空入力エラー {
 }
 
 impl 空入力 {
-    pub fn 生成する(材料: 空入力の材料) -> Result<Self, 空入力エラー> {
-        validation::空入力の材料を確かめる(&材料)?;
+    pub fn try_new(材料: 空入力の材料) -> Result<Self, 空入力の生成Error> {
+        validation::check空入力の材料(&材料)?;
         Ok(Self {
             材料: 空入力の材料 {
                 太陽方向: validation::太陽方向を単位化する(材料.太陽方向)?,

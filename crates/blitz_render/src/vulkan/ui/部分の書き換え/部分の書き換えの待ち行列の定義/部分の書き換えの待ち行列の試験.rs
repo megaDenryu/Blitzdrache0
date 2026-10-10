@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::{部分の書き換えの待ち行列, 部分の書き換えを受けた結果};
-use crate::error::UIテクスチャの部分の書き換えエラー;
+use crate::error::UIテクスチャの部分の書き換えError;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材};
 use crate::vulkan::ui::部分の書き換え::待っている部分の書き換え;
@@ -57,7 +57,7 @@ fn テクスチャの外へ出る領域を拒み内側の領域を受ける() {
     assert_eq!(書き換え.テクスチャの内側か確かめる([2, 2]), Ok(()));
     assert_eq!(
         書き換え.テクスチャの内側か確かめる([2, 1]),
-        Err(UIテクスチャの部分の書き換えエラー::領域がテクスチャの外へ出る {
+        Err(UIテクスチャの部分の書き換えError::領域がテクスチャの外へ出る {
             テクスチャ: UIテクスチャID::new(7),
             位置: [0, 0],
             領域の寸法: [2, 2],

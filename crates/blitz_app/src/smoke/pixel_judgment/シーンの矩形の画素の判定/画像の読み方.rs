@@ -34,7 +34,7 @@ impl 画素を読める提示画像 for blitz_render::読み戻し画像 {
 
 impl 成分を読める圧縮前のhdr for HDR読み戻し画像 {
     fn 寸法(&self) -> シーンの描画寸法 {
-        シーンの描画寸法::生成する(self.幅(), self.高さ())
+        シーンの描画寸法::new(self.幅(), self.高さ())
     }
 
     fn 成分の並び(&self) -> &[f32] {

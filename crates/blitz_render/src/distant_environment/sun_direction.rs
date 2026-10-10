@@ -17,7 +17,7 @@ pub struct ワールドの太陽方向 {
 }
 
 impl ワールドの太陽方向 {
-    pub fn 生成する(東: f32, 天頂: f32, 南: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(東: f32, 天頂: f32, 南: f32) -> Result<Self, 大気数学Error> {
         let 成分 = [東, 天頂, 南];
         let 長さ二乗: f32 = 成分.iter().map(|値| 値 * 値).sum();
         if !長さ二乗.is_finite() || 長さ二乗 <= f32::EPSILON {

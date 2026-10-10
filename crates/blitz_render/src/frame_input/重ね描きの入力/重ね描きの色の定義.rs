@@ -11,7 +11,7 @@ pub struct 重ね描きの色 {
 
 impl 重ね描きの色 {
     /// `成分`はsRGBで符号化した赤・緑・青と不透明度の順である。
-    pub const fn 赤緑青と不透明度から作る(成分: [u8; 4]) -> Self {
+    pub const fn from赤緑青と不透明度(成分: [u8; 4]) -> Self {
         Self { 成分 }
     }
 

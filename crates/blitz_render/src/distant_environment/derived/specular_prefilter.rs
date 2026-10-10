@@ -14,10 +14,10 @@
 
 use super::environment_content::遠方環境の内容;
 use super::ggx_sample::{ggxの半ベクトルを標本する, 半ベクトルで反射させる};
-use super::hammersley::ハンマーズリー標本を求める;
+use super::hammersley::calcハンマーズリー標本;
 use super::mip_level::粗さ段;
 use super::specular_resolution::鏡面畳込みの解像度;
-use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, 面と面内位置から向きを求める};
+use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, calc面と面内位置から向き};
 
 /// 1テクセルあたりの標本数。
 /// 注意: `shaders/specular_prefilter.slang`の`specularPrefilterSampleCount`と一致させる(`cargo xtask conform`が検査する)。
@@ -30,7 +30,7 @@ pub fn 鏡面畳込みのテクセル値(環境: &遠方環境の内容, 解像�
         return 環境.テクセル(面, 横, 縦);
     }
     let 一辺 = 解像度.段の一辺(段).値();
-    let 向き = 面と面内位置から向きを求める(面, テクセル中心の面内位置(横, 一辺), テクセル中心の面内位置(縦, 一辺));
+    let 向き = calc面と面内位置から向き(面, テクセル中心の面内位置(横, 一辺), テクセル中心の面内位置(縦, 一辺));
     畳み込む(環境, 解像度.段の粗さ(段), 向き)
 }
 
@@ -54,7 +54,7 @@ fn 畳み込む(環境: &遠方環境の内容, 粗さ: super::roughness::粗さ
     let mut 合計 = [0.0_f64; 3];
     let mut 重みの総和 = 0.0_f64;
     for 添字 in 0..鏡面畳込みの標本数 {
-        let 標本 = ハンマーズリー標本を求める(添字, 鏡面畳込みの標本数);
+        let 標本 = calcハンマーズリー標本(添字, 鏡面畳込みの標本数);
         let 半ベクトル = ggxの半ベクトルを標本する(標本, 粗さ, 向き);
         let 光の向き = 半ベクトルで反射させる(向き, 半ベクトル);
         let 余弦 = 向き[0] * 光の向き[0] + 向き[1] * 光の向き[1] + 向き[2] * 光の向き[2];

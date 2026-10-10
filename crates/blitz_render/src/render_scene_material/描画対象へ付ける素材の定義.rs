@@ -9,7 +9,7 @@
 use super::描画シーン素材;
 use crate::cloth_material::布素材;
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 生成要求不一致エラー, 頂点の書き換えエラー};
+use crate::error::{レンダラーエラー, 生成要求不一致エラー, 頂点の書き換えError};
 use crate::frame_composition::フレームの処理位置;
 use crate::skin_mesh::スキンメッシュ素材;
 
@@ -38,7 +38,7 @@ impl 描画シーン素材 {
             return Err(生成要求不一致エラー::スキンは1つまで.into());
         }
         if self.頂点を書き換えると宣言してあるか(描画対象の添字) {
-            return Err(頂点の書き換えエラー::スキンを付けた描画対象への宣言(描画対象の添字.並び順を返す()).into());
+            return Err(頂点の書き換えError::スキンを付けた描画対象への宣言(描画対象の添字.並び順を返す()).into());
         }
         if 素材.属性一覧().len() != 頂点数 {
             return Err(生成要求不一致エラー::スキン属性数不一致 {

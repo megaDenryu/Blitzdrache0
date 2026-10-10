@@ -2,7 +2,7 @@
 
 use super::{フレームの処理位置, フレームの処理位置の数の上限, フレーム構成の生成Error};
 
-pub(super) fn フレームの処理位置の列を検証する(処理位置の一覧: &[フレームの処理位置]) -> Result<(), フレーム構成の生成Error> {
+pub(super) fn checkフレームの処理位置の列(処理位置の一覧: &[フレームの処理位置]) -> Result<(), フレーム構成の生成Error> {
     if 処理位置の一覧.is_empty() {
         return Err(フレーム構成の生成Error::空);
     }

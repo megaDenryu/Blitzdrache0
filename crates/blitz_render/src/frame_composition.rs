@@ -12,7 +12,7 @@ mod validation;
 
 pub use depth_prepass::深度プリパス方式;
 pub use stage::フレームの処理位置;
-use validation::フレームの処理位置の列を検証する;
+use validation::checkフレームの処理位置の列;
 
 const フレームの処理位置の数の上限: usize = 10;
 
@@ -24,7 +24,7 @@ pub struct フレーム構成 {
 
 impl フレーム構成 {
     pub fn try_new(処理位置の一覧: &[フレームの処理位置]) -> Result<Self, フレーム構成の生成Error> {
-        フレームの処理位置の列を検証する(処理位置の一覧)?;
+        checkフレームの処理位置の列(処理位置の一覧)?;
         let mut 格納先 = [None; フレームの処理位置の数の上限];
         for (添字, 処理位置) in 処理位置の一覧.iter().copied().enumerate() {
             格納先[添字] = Some(処理位置);

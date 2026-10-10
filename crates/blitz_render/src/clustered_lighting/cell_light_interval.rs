@@ -10,7 +10,7 @@ pub struct セルの光の区間 {
 }
 
 impl セルの光の区間 {
-    pub fn 生成する(開始位置: u32, 件数: u32) -> Self {
+    pub fn new(開始位置: u32, 件数: u32) -> Self {
         Self { 開始位置, 件数 }
     }
 

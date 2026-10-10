@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use crate::error::UIテクスチャの部分の書き換えエラー;
+use crate::error::UIテクスチャの部分の書き換えError;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材};
 
@@ -32,12 +32,12 @@ impl 待っている部分の書き換え {
     }
 
     /// 領域の右端と下端が、名指したテクスチャの寸法の内側に収まるかを確かめる。収まらない書き換えは転送が画像の外へ書くため拒む。
-    pub(crate) fn テクスチャの内側か確かめる(&self, テクスチャの寸法: [u32; 2]) -> Result<(), UIテクスチャの部分の書き換えエラー> {
+    pub(crate) fn テクスチャの内側か確かめる(&self, テクスチャの寸法: [u32; 2]) -> Result<(), UIテクスチャの部分の書き換えError> {
         let 右端 = self.位置.横().checked_add(self.素材.幅());
         let 下端 = self.位置.縦().checked_add(self.素材.高さ());
         match (右端, 下端) {
             (Some(右端), Some(下端)) if 右端 <= テクスチャの寸法[0] && 下端 <= テクスチャの寸法[1] => Ok(()),
-            _ => Err(UIテクスチャの部分の書き換えエラー::領域がテクスチャの外へ出る {
+            _ => Err(UIテクスチャの部分の書き換えError::領域がテクスチャの外へ出る {
                 テクスチャ: self.テクスチャ,
                 位置: [self.位置.横(), self.位置.縦()],
                 領域の寸法: [self.素材.幅(), self.素材.高さ()],

@@ -11,7 +11,7 @@ use super::influence_radius::影響半径;
 use super::narrowing::単精度へ狭める;
 
 fn 半径10メートル() -> 影響半径 {
-    影響半径::生成する(メートル::new(10.0)).unwrap()
+    影響半径::try_new(メートル::new(10.0)).unwrap()
 }
 
 fn 窓の係数(距離: f32) -> f32 {
@@ -62,8 +62,8 @@ fn 同じ入力からは同じ窓を返す() {
 
 #[test]
 fn 影響半径は有限かつ正でなければ作れない() {
-    assert!(影響半径::生成する(メートル::new(0.0)).is_err());
-    assert!(影響半径::生成する(メートル::new(-1.0)).is_err());
-    assert!(影響半径::生成する(メートル::new(f32::INFINITY)).is_err());
-    assert!(影響半径::生成する(メートル::new(f32::NAN)).is_err());
+    assert!(影響半径::try_new(メートル::new(0.0)).is_err());
+    assert!(影響半径::try_new(メートル::new(-1.0)).is_err());
+    assert!(影響半径::try_new(メートル::new(f32::INFINITY)).is_err());
+    assert!(影響半径::try_new(メートル::new(f32::NAN)).is_err());
 }

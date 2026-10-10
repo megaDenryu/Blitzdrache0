@@ -14,7 +14,7 @@ pub struct 粗さ {
 }
 
 impl 粗さ {
-    pub fn 生成する(値: f32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 派生表現エラー> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(派生表現エラー::値域外("粗さ", 値));
         }

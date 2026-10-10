@@ -14,10 +14,10 @@ use std::f64::consts::PI;
 
 use super::diffuse_resolution::拡散照度の解像度;
 use super::environment_content::遠方環境の内容;
-use super::hammersley::ハンマーズリー標本を求める;
+use super::hammersley::calcハンマーズリー標本;
 use super::spherical_direction::天頂余弦と方位の割合から接空間の向きを組む;
 use super::tangent_basis::{接基底の向きを戻す, 接基底を組む};
-use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, 面と面内位置から向きを求める};
+use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, calc面と面内位置から向き};
 
 /// 1テクセルあたりの標本数。値を上げると畳み込みのむらが減り、更新の費用が比例して増える。
 /// 注意: `shaders/diffuse_irradiance.slang`の`diffuseIrradianceSampleCount`と一致させる(`cargo xtask conform`が検査する)。
@@ -25,11 +25,11 @@ pub const 拡散照度の標本数: u32 = 256;
 
 pub fn 拡散照度のテクセル値(環境: &遠方環境の内容, 解像度: 拡散照度の解像度, 面: 立方体の面, 横: u32, 縦: u32) -> [f64; 3] {
     let 一辺 = 解像度.面の一辺().値();
-    let 法線 = 面と面内位置から向きを求める(面, テクセル中心の面内位置(横, 一辺), テクセル中心の面内位置(縦, 一辺));
+    let 法線 = calc面と面内位置から向き(面, テクセル中心の面内位置(横, 一辺), テクセル中心の面内位置(縦, 一辺));
     let 接基底 = 接基底を組む(法線);
     let mut 合計 = [0.0_f64; 3];
     for 添字 in 0..拡散照度の標本数 {
-        let 標本 = ハンマーズリー標本を求める(添字, 拡散照度の標本数);
+        let 標本 = calcハンマーズリー標本(添字, 拡散照度の標本数);
         let 向き = 接基底の向きを戻す(接基底, 法線, 余弦分布の接空間の向き(標本));
         let 値 = 環境.向きの値を参照する(向き);
         for 成分 in 0..3 {

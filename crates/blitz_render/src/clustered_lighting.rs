@@ -94,4 +94,4 @@ pub use input_error::クラスタ多光源入力エラー;
 pub use interval::区間;
 pub use light_sphere::局所光の影響範囲の球;
 pub use point_light_radiance::点光源の放射;
-pub use recommended_radius::強度と打ち切りの閾値から推奨の影響半径を求める;
+pub use recommended_radius::calc強度と打ち切りの閾値から推奨の影響半径;

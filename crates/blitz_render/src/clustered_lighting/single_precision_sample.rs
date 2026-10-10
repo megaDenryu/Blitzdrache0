@@ -7,7 +7,7 @@
 use blitz_math::メートル;
 
 use super::depth_range::クラスタの奥行き範囲;
-use super::single_precision_transcript::単精度で段の境界の奥行きを求める;
+use super::single_precision_transcript::calc単精度で段の境界の奥行き;
 
 pub(super) const 近: f32 = 0.1;
 pub(super) const 遠: f32 = 10000.0;
@@ -16,14 +16,14 @@ pub(super) const 奥行きの分割数: u32 = 24;
 pub(super) const 画素数と分割数の組一覧: [(u32, u32); 2] = [(1280, 16), (720, 8)];
 
 pub(super) fn 奥行き範囲() -> クラスタの奥行き範囲 {
-    クラスタの奥行き範囲::生成する(メートル::new(近), メートル::new(遠)).unwrap_or_else(|誤り| panic!("検査用の奥行き範囲を作れない: {誤り}"))
+    クラスタの奥行き範囲::try_new(メートル::new(近), メートル::new(遠)).unwrap_or_else(|誤り| panic!("検査用の奥行き範囲を作れない: {誤り}"))
 }
 
 /// 段の境界のすぐ上下と、範囲を対数で等分した点を並べた検査用の奥行きの列。
 pub(super) fn 検査する奥行き一覧() -> Vec<f32> {
     let mut 一覧 = Vec::new();
     for 番号 in 0..=奥行きの分割数 {
-        let 境界 = 単精度で段の境界の奥行きを求める(番号, 近, 遠, 奥行きの分割数);
+        let 境界 = calc単精度で段の境界の奥行き(番号, 近, 遠, 奥行きの分割数);
         for 段数 in 0..4 {
             一覧.push(値を最下位ビットぶん動かす(境界, -段数));
             一覧.push(値を最下位ビットぶん動かす(境界, 段数));

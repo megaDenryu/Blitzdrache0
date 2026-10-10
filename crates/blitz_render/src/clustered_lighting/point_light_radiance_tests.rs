@@ -13,7 +13,7 @@ use super::narrowing::単精度へ狭める;
 use super::point_light_radiance::点光源の放射;
 
 fn 半径10メートル() -> 影響半径 {
-    影響半径::生成する(メートル::new(10.0)).unwrap()
+    影響半径::try_new(メートル::new(10.0)).unwrap()
 }
 
 fn 放射の値(距離: f32, 強度: f32) -> f32 {

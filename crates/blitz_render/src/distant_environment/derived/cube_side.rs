@@ -17,7 +17,7 @@ pub struct 立方体画像の一辺 {
 }
 
 impl 立方体画像の一辺 {
-    pub fn 生成する(値: u32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(値: u32) -> Result<Self, 派生表現エラー> {
         if 値 < 2 {
             return Err(派生表現エラー::整数値域外("立方体画像の一辺", 値));
         }

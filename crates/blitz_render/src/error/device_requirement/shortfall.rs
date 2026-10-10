@@ -13,7 +13,7 @@ pub struct 機材別のディスクリプタ索引機能不足 {
 }
 
 impl 機材別のディスクリプタ索引機能不足 {
-    pub(crate) fn 生成する(機材名: String, 不足一覧: Vec<ディスクリプタ索引機能項目>) -> Self {
+    pub(crate) fn new(機材名: String, 不足一覧: Vec<ディスクリプタ索引機能項目>) -> Self {
         Self { 機材名, 不足一覧 }
     }
 

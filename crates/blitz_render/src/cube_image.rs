@@ -15,4 +15,4 @@ mod face_mapping;
 mod face_mapping_tests;
 
 pub use face::{立方体の全面, 立方体の面};
-pub use face_mapping::{テクセル中心の面内位置, 向きから面と面内位置を求める, 面と面内位置から向きを求める};
+pub use face_mapping::{テクセル中心の面内位置, calc向きから面と面内位置, calc面と面内位置から向き};
