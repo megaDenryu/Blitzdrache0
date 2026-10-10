@@ -4,7 +4,7 @@
 use blitz_engine::チャンク座標;
 
 use super::super::ground_preference::{傾きの好み, 地表への据え方};
-use super::super::calc配置列;
+use super::super::try_calc配置列;
 use super::fixture::{一定の傾きの格子, 必ず置く, 指定, 散らす, 検査用の通し番号, 検査用一辺メートル, calc配置の種};
 
 #[test]
@@ -23,7 +23,7 @@ fn 個体の天頂成分は最詳細段の面の高さと一致する() {
         let 様式 = 指定(必ず置く(), 傾きの好み::傾きを見ない, 据え方);
         let チャンク = チャンク座標::new(2, 2);
         let 格子 = 一定の傾きの格子(チャンク, 0.35);
-        for 配置 in calc配置列(&格子, チャンク, 検査用の通し番号(), calc配置の種(20260810), 様式).unwrap() {
+        for 配置 in try_calc配置列(&格子, チャンク, 検査用の通し番号(), calc配置の種(20260810), 様式).unwrap() {
             let 位置 = 配置.平行移動();
             let 面の高さ = 格子.try_calc地表高さ(位置[0], 位置[2]).unwrap();
             assert!((位置[1] - 面の高さ).abs() < 1e-4, "個体が面から離れている: {位置:?}と{面の高さ}");

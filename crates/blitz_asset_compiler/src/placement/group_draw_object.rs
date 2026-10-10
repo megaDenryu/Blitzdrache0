@@ -28,7 +28,7 @@ pub(crate) struct 原型1つ分の群 {
 }
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(crate) fn calc原型1つ分の群の描画対象(
+    pub(crate) fn try_calc原型1つ分の群の描画対象(
         &self,
         格子: &高さ格子,
         所有チャンク: チャンク座標,
@@ -36,7 +36,7 @@ impl ソースアセットのコンパイル係<'_> {
         通し番号: 配置の混合の通し番号,
         指定: &原型と置き方の指定,
     ) -> Result<Option<原型1つ分の群>, アセットのコンパイルError> {
-        let 配置一覧 = super::calc配置列(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.配置様式)?;
+        let 配置一覧 = super::try_calc配置列(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.配置様式)?;
         if 配置一覧.is_empty() {
             return Ok(None);
         }

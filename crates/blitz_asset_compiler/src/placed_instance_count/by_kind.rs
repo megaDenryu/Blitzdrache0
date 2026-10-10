@@ -37,16 +37,16 @@ impl 種類ごとの置いた個体の数 {
         Self { 一覧: BTreeMap::new() }
     }
 
-    pub fn 一種類ぶんを積む(&mut self, 名前: 散らした種類の名前, 数: 置いた個体の数) -> Result<(), アセットのコンパイルError> {
+    pub fn try_一種類ぶんを積む(&mut self, 名前: 散らした種類の名前, 数: 置いた個体の数) -> Result<(), アセットのコンパイルError> {
         let 既存 = self.一覧.get(&名前).copied().unwrap_or_else(置いた個体の数::零);
-        self.一覧.insert(名前, 既存.足す(数)?);
+        self.一覧.insert(名前, 既存.try_足す(数)?);
         Ok(())
     }
 
     /// 別の内訳を取り込む。チャンクごとの内訳を世界の内訳へ畳むときに使う。
-    pub fn 内訳を取り込む(&mut self, 他: &Self) -> Result<(), アセットのコンパイルError> {
+    pub fn try_内訳を取り込む(&mut self, 他: &Self) -> Result<(), アセットのコンパイルError> {
         for (名前, 数) in &他.一覧 {
-            self.一種類ぶんを積む(名前.clone(), *数)?;
+            self.try_一種類ぶんを積む(名前.clone(), *数)?;
         }
         Ok(())
     }

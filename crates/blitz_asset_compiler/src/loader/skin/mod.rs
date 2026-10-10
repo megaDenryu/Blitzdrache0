@@ -21,7 +21,7 @@ pub(super) struct 関節解決 {
 }
 
 /// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
-pub(super) fn スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, アセットのコンパイルError> {
+pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, アセットのコンパイルError> {
     let Some(スキン) = メッシュを持つノードのスキン(文書, 対象メッシュ添字) else {
         return Ok(None);
     };
@@ -31,7 +31,7 @@ pub(super) fn スキンを取り出す(文書: &開いた文書, 対象メッシ
     let 旧グローバル一覧: Vec<usize> = 旧ジョイントノード一覧.iter().map(gltf::Node::index).collect();
     let 並べ替え = joint_order::calcトポロジカル順(&旧グローバル一覧, &親ノード添字表);
     let ジョイント数 = 旧グローバル一覧.len();
-    let 逆バインド一覧 = inverse_bind::逆バインド行列一覧を読む(文書, &スキン, ジョイント数)?;
+    let 逆バインド一覧 = inverse_bind::try_逆バインド行列一覧を読む(文書, &スキン, ジョイント数)?;
 
     let mut ジョイント一覧 = Vec::with_capacity(ジョイント数);
     for 新添字 in 0..ジョイント数 {

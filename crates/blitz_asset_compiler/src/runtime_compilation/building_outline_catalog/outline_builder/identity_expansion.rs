@@ -13,9 +13,9 @@ use super::super::definition_material::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
 use crate::building_grid_source::建物の格子の台帳;
 use crate::loader::部品カタログの読み込み係;
-use crate::runtime_compilation::world::assembly_rule_choice::骨格方式の役割ごとの部品の識別子を組む;
+use crate::runtime_compilation::world::assembly_rule_choice::try_骨格方式の役割ごとの部品の識別子を組む;
 
-pub(super) fn 建物の組み立てを恒等の姿勢で展開する(
+pub(super) fn try_建物の組み立てを恒等の姿勢で展開する(
     ファイル一覧: &[blitz_file::絶対ファイルパス],
     材料: &建物定義の材料,
     格子の台帳: &建物の格子の台帳,
@@ -26,13 +26,13 @@ pub(super) fn 建物の組み立てを恒等の姿勢で展開する(
             建物定義: 材料.識別子の文字列().to_string(),
             原因: 原因.to_string(),
         })?;
-    let 文字列 = 骨格方式の役割ごとの部品の識別子を組む().map_err(|原因| 規則を組み立てられない(材料, 原因))?;
+    let 文字列 = try_骨格方式の役割ごとの部品の識別子を組む().map_err(|原因| 規則を組み立てられない(材料, 原因))?;
     let 骨格の識別子 = 文字列.役割の部品の識別子(骨格方式の部品の役割::骨格).clone();
     let 根 = 個体配置::try_new([0.0; 3], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).map_err(|原因| 展開できない(材料, &原因.to_string()))?;
     let 展開器 = 展開器::fromカタログ(カタログ);
     let 展開の結果: Result<部品ごとの配置List, 組み立て手順の展開Error> = match &材料.由来 {
         建物の組み立ての由来::宣言の規則 { 種類, .. } => {
-            let (規則, 種) = 種類.into規則と種の起点().map_err(|原因| 規則を組み立てられない(材料, 原因))?;
+            let (規則, 種) = 種類.try_into規則と種の起点().map_err(|原因| 規則を組み立てられない(材料, 原因))?;
             展開器.try_規則から展開する(&規則, 種, 根)
         }
         建物の組み立ての由来::ベイ格子 { 格子の識別子 } => {

@@ -48,7 +48,7 @@ impl 部品のglTFのファイル {
     pub fn try_境界箱を読み取る(&self) -> Result<部品の境界箱, 部品の読み取りError> {
         let 文書 = document::try_文書を開く(&self.ファイル).map_err(|誤り| 部品の読み取りError::ファイルを開けない(誤り.to_string()))?;
         let メッシュ = 文書.document.meshes().next().ok_or(部品の読み取りError::メッシュが1つも無い)?;
-        let 箱 = メッシュの境界箱::メッシュのアクセサの宣言から読む(&メッシュ).map_err(|_理由| 部品の読み取りError::境界箱を読めない)?;
+        let 箱 = メッシュの境界箱::try_メッシュのアクセサの宣言から読む(&メッシュ).map_err(|_理由| 部品の読み取りError::境界箱を読めない)?;
         Ok(部品の境界箱::try_from最小と最大(箱.最小の成分(), 箱.最大の成分())?)
     }
 }

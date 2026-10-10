@@ -25,13 +25,13 @@ impl 置いた個体の勘定 {
         }
     }
 
-    pub(super) fn 足す(&mut self, 数: 置いた個体の数) -> Result<(), String> {
-        self.合計 = self.合計.足す(数).map_err(|誤り| 誤り.to_string())?;
+    pub(super) fn try_足す(&mut self, 数: 置いた個体の数) -> Result<(), String> {
+        self.合計 = self.合計.try_足す(数).map_err(|誤り| 誤り.to_string())?;
         Ok(())
     }
 
-    pub(super) fn 内訳を取り込む(&mut self, 内訳: &種類ごとの置いた個体の数) -> Result<(), String> {
-        self.種類ごとの内訳.内訳を取り込む(内訳).map_err(|誤り| 誤り.to_string())
+    pub(super) fn try_内訳を取り込む(&mut self, 内訳: &種類ごとの置いた個体の数) -> Result<(), String> {
+        self.種類ごとの内訳.try_内訳を取り込む(内訳).map_err(|誤り| 誤り.to_string())
     }
 
     pub(super) fn to報告の行(&self) -> String {

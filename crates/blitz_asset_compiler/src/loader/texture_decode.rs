@@ -13,15 +13,15 @@ use super::document::開いた文書;
 use super::file::try_外部ファイルを読む;
 
 /// 戻り値の2番目は、外部画像ファイルを読んだ場合のそのパス(参照ファイル一覧用)。
-pub(super) fn デコードする(文書: &開いた文書, テクスチャ: &gltf::Texture<'_>) -> Result<(テクスチャデータ, Option<PathBuf>), アセットのコンパイルError> {
+pub(super) fn try_デコードする(文書: &開いた文書, テクスチャ: &gltf::Texture<'_>) -> Result<(テクスチャデータ, Option<PathBuf>), アセットのコンパイルError> {
     let 画像 = テクスチャ.source();
-    let (バイト列, 参照パス) = 画像バイト列を取り出す(文書, &画像)?;
+    let (バイト列, 参照パス) = try_画像バイト列を取り出す(文書, &画像)?;
 
     let 復号済み = try_画像のバイト列をrgba8へ復号する(&バイト列).map_err(|誤り| アセットのコンパイルError::画像デコード失敗(誤り.to_string()))?;
     Ok((復号済み, 参照パス))
 }
 
-fn 画像バイト列を取り出す(文書: &開いた文書, 画像: &gltf::image::Image<'_>) -> Result<(Vec<u8>, Option<PathBuf>), アセットのコンパイルError> {
+fn try_画像バイト列を取り出す(文書: &開いた文書, 画像: &gltf::image::Image<'_>) -> Result<(Vec<u8>, Option<PathBuf>), アセットのコンパイルError> {
     match 画像.source() {
         gltf::image::Source::Uri { uri, .. } => {
             if uri.starts_with("data:") {

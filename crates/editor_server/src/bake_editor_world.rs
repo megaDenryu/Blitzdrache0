@@ -15,7 +15,7 @@ impl サーバー状態 {
     pub(crate) fn try_エディターの世界を焼く(&self) -> Result<(), 実行時アセットのコンパイルError> {
         let 層割当 = self.try_地表材質の層割当を読む()?;
         let 指定 = blitz_asset_compiler::焼く世界の指定::エディターの世界を焼く(self.リポジトリルート().ソースルート(), self.リポジトリルート().エディター実行時形式の出力先(), 層割当);
-        blitz_asset_compiler::実行時アセットのコンパイル::始める(指定)?.世界を焼く()
+        blitz_asset_compiler::実行時アセットのコンパイル::try_始める(指定)?.try_世界を焼く()
     }
 
     fn try_地表材質の層割当を読む(&self) -> Result<地表材質の層割当, 実行時アセットのコンパイルError> {

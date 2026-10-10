@@ -27,7 +27,7 @@ use super::super::archetype_identity::原型の識別;
 
 /// ベイ格子の変換と建物外形カタログの組み立てが使う口。文字列と部品の一覧の正本はこの束の中にあり、
 /// 呼び出し側が自分で文字列を書かないようにここから配る。
-pub(crate) use frame_bay_part_spelling::骨格方式の役割ごとの部品の識別子を組む;
+pub(crate) use frame_bay_part_spelling::try_骨格方式の役割ごとの部品の識別子を組む;
 pub(crate) use part_list::骨格方式の全部品の一覧;
 
 /// どの規則で1件を組むか。
@@ -66,21 +66,21 @@ impl 部品の組み立て規則Kind {
     }
 
     /// その種類の規則と、展開の種の起点を組む。
-    pub(crate) fn into規則と種の起点(self) -> Result<(組み立て規則, 生成の種), String> {
+    pub(crate) fn try_into規則と種の起点(self) -> Result<(組み立て規則, 生成の種), String> {
         match self {
-            Self::酒場宿屋 => Ok((house_rule::酒場宿屋の規則()?, house_rule::家の並びの展開の種())),
+            Self::酒場宿屋 => Ok((house_rule::try_酒場宿屋の規則()?, house_rule::家の並びの展開の種())),
             Self::樫の木 => Ok((tree_rule::樫の木の規則()?, tree_rule::木の並びの展開の種())),
-            Self::一間四方の骨格 => Ok((frame_rule::一間四方の骨格の規則を組む()?, frame_rule::一間四方の骨格の並びの展開の種())),
-            Self::二段に積んだ骨格 => 骨格を連ねた規則へ種を添える(frame_chain_rule::二段に積んだ骨格の規則を組む()?),
-            Self::横に二ベイ継いだ骨格 => 骨格を連ねた規則へ種を添える(frame_chain_rule::横に二ベイ継いだ骨格の規則を組む()?),
-            Self::屋根を載せた一間四方の家 => 骨格を連ねた規則へ種を添える(frame_chain_rule::屋根を載せた一間四方の家の規則を組む()?),
-            Self::屋根を載せた二段の家 => 骨格を連ねた規則へ種を添える(frame_chain_rule::屋根を載せた二段の家の規則を組む()?),
-            Self::煙突を付けた一間四方の家 => 骨格を連ねた規則へ種を添える(frame_chain_rule::煙突を付けた一間四方の家の規則を組む()?),
+            Self::一間四方の骨格 => Ok((frame_rule::try_一間四方の骨格の規則を組む()?, frame_rule::一間四方の骨格の並びの展開の種())),
+            Self::二段に積んだ骨格 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_二段に積んだ骨格の規則を組む()?),
+            Self::横に二ベイ継いだ骨格 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_横に二ベイ継いだ骨格の規則を組む()?),
+            Self::屋根を載せた一間四方の家 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_屋根を載せた一間四方の家の規則を組む()?),
+            Self::屋根を載せた二段の家 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_屋根を載せた二段の家の規則を組む()?),
+            Self::煙突を付けた一間四方の家 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_煙突を付けた一間四方の家の規則を組む()?),
         }
     }
 }
 
 /// 骨格を連ねた見本は1ベイ1段と同じ部品の同じはめ口から壁を引くため、展開の種の起点を共有する。
-fn 骨格を連ねた規則へ種を添える(規則: 組み立て規則) -> Result<(組み立て規則, 生成の種), String> {
+fn try_骨格を連ねた規則へ種を添える(規則: 組み立て規則) -> Result<(組み立て規則, 生成の種), String> {
     Ok((規則, frame_rule::一間四方の骨格の並びの展開の種()))
 }

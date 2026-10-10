@@ -57,7 +57,7 @@ const 有効な文字列: [&str; 23] = [
     場所巡りの世界,
 ];
 
-pub(super) fn 解析する(引数名: &str) -> Result<対象世界, String> {
+pub(super) fn try_解析する(引数名: &str) -> Result<対象世界, String> {
     match 引数名 {
         板の世界 => Ok(対象世界::板の世界),
         地形の世界 => Ok(対象世界::地形の世界),

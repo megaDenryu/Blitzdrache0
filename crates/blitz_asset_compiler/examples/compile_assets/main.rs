@@ -18,5 +18,5 @@ fn main() {
 fn try_起動引数からコンパイルを実行する() -> Result<(), String> {
     let 全引数一覧: Vec<String> = std::env::args().skip(1).collect();
     let 指定 = arguments::try_引数一覧から焼く世界の指定を読む(&全引数一覧)?;
-    実行時アセットのコンパイル::始める(指定).and_then(実行時アセットのコンパイル::世界を焼く).map_err(|誤り| 誤り.to_string())
+    実行時アセットのコンパイル::try_始める(指定).and_then(実行時アセットのコンパイル::try_世界を焼く).map_err(|誤り| 誤り.to_string())
 }

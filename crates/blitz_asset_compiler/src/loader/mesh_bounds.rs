@@ -15,10 +15,10 @@ pub(crate) struct メッシュの境界箱 {
 
 impl メッシュの境界箱 {
     /// メッシュの全プリミティブの箱を合わせた1つの箱を読む。
-    pub(crate) fn メッシュのアクセサの宣言から読む(メッシュ: &gltf::Mesh<'_>) -> Result<Self, 境界箱の読み取りError> {
+    pub(crate) fn try_メッシュのアクセサの宣言から読む(メッシュ: &gltf::Mesh<'_>) -> Result<Self, 境界箱の読み取りError> {
         let mut 合わせた箱: Option<Self> = None;
         for プリミティブ in メッシュ.primitives() {
-            let 箱 = Self::プリミティブのアクセサの宣言から読む(&プリミティブ)?;
+            let 箱 = Self::try_プリミティブのアクセサの宣言から読む(&プリミティブ)?;
             合わせた箱 = Some(match 合わせた箱 {
                 Some(これまで) => これまで.合わせる(&箱),
                 None => 箱,
@@ -77,16 +77,16 @@ impl メッシュの境界箱 {
         Self { 最小, 最大 }
     }
 
-    fn プリミティブのアクセサの宣言から読む(プリミティブ: &gltf::Primitive<'_>) -> Result<Self, 境界箱の読み取りError> {
+    fn try_プリミティブのアクセサの宣言から読む(プリミティブ: &gltf::Primitive<'_>) -> Result<Self, 境界箱の読み取りError> {
         let 位置アクセサ = プリミティブ.get(&gltf::Semantic::Positions).ok_or(境界箱の読み取りError::頂点位置の属性が無い)?;
         Ok(Self {
-            最小: 宣言を3つの小数として読む(位置アクセサ.min())?,
-            最大: 宣言を3つの小数として読む(位置アクセサ.max())?,
+            最小: try_宣言を3つの小数として読む(位置アクセサ.min())?,
+            最大: try_宣言を3つの小数として読む(位置アクセサ.max())?,
         })
     }
 }
 
-fn 宣言を3つの小数として読む(宣言: Option<gltf::json::Value>) -> Result<[f32; 3], 境界箱の読み取りError> {
+fn try_宣言を3つの小数として読む(宣言: Option<gltf::json::Value>) -> Result<[f32; 3], 境界箱の読み取りError> {
     let 値 = 宣言.ok_or(境界箱の読み取りError::頂点位置の最小か最大の宣言が無い)?;
     gltf::json::deserialize::from_value(値).map_err(|_誤り| 境界箱の読み取りError::頂点位置の最小か最大を3つの小数として読めない)
 }

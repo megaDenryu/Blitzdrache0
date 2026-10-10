@@ -46,6 +46,6 @@ pub(super) fn 部品のアセット定義一覧を作る(部品一覧: &[原型�
 pub(crate) fn 部品で組んだ並びの指定を作る(宣言: 部品で組んだ並びの宣言) -> Result<部品で組んだ並びの指定, String> {
     let 安定id一覧 = 宣言.部品一覧().iter().map(|識別| アセットID::try_new(識別.安定id()).map_err(|誤り| 誤り.to_string())).collect::<Result<Vec<アセットID>, String>>()?;
     let 件数 = 部品で組んだ並びの件数::try_new(宣言.件数).map_err(|誤り| 誤り.to_string())?;
-    let (規則, 種の起点) = 宣言.規則の種類.into規則と種の起点()?;
+    let (規則, 種の起点) = 宣言.規則の種類.try_into規則と種の起点()?;
     部品で組んだ並びの指定::try_new(安定id一覧, 規則, 件数, 種の起点).map_err(|誤り| 誤り.to_string())
 }

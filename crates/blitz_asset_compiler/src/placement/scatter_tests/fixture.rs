@@ -10,7 +10,7 @@ use super::super::mixing_serial::配置の混合の通し番号;
 use super::super::scatter_ranges::{出現割合の範囲, 大きさの範囲};
 use super::super::scatter_specification::{密度場の指定, 密度場の散布};
 use super::super::seed::配置の種;
-use super::super::{calc配置列, 配置様式};
+use super::super::{try_calc配置列, 配置様式};
 use crate::generation_ledger::{マップ生成の乱数の種, 種の由来};
 use blitz_terrain_bake::{高さ格子, try_高さ格子を切り出す, 高さ格子諸元};
 
@@ -47,7 +47,7 @@ pub(super) fn 必ず置く() -> 出現割合の範囲 {
 }
 
 pub(super) fn 散らす(チャンク: チャンク座標, 種: 配置の種, 様式: 配置様式, 東の傾き: f32) -> Vec<個体配置> {
-    calc配置列(&一定の傾きの格子(チャンク, 東の傾き), チャンク, 検査用の通し番号(), 種, 様式).unwrap()
+    try_calc配置列(&一定の傾きの格子(チャンク, 東の傾き), チャンク, 検査用の通し番号(), 種, 様式).unwrap()
 }
 
 /// 検査が使う配置の混合の通し番号。散布どうしの並びの違いはここでは見ないため、1つの値へ固定する。

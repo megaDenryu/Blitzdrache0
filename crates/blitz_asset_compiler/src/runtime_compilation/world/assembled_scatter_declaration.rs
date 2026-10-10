@@ -20,18 +20,18 @@ pub(crate) struct 部品で組む散布の宣言 {
 }
 
 /// 宣言の並びを、コンパイラが受け取る指定の並びへ写す。
-pub(crate) fn 部品で組む散布の指定一覧を作る(宣言一覧: &[部品で組む散布の宣言]) -> Result<Vec<部品で組む散布の指定>, String> {
-    宣言一覧.iter().map(指定を1件作る).collect()
+pub(crate) fn try_部品で組む散布の指定一覧を作る(宣言一覧: &[部品で組む散布の宣言]) -> Result<Vec<部品で組む散布の指定>, String> {
+    宣言一覧.iter().map(try_指定を1件作る).collect()
 }
 
-fn 指定を1件作る(宣言: &部品で組む散布の宣言) -> Result<部品で組む散布の指定, String> {
+fn try_指定を1件作る(宣言: &部品で組む散布の宣言) -> Result<部品で組む散布の指定, String> {
     let 部品の安定id一覧 = 宣言
         .規則の種類
         .部品一覧()
         .iter()
         .map(|識別| アセットID::try_new(識別.安定id()).map_err(|誤り| 誤り.to_string()))
         .collect::<Result<Vec<アセットID>, String>>()?;
-    let (規則, 種の起点) = 宣言.規則の種類.into規則と種の起点()?;
+    let (規則, 種の起点) = 宣言.規則の種類.try_into規則と種の起点()?;
     Ok(部品で組む散布の指定 {
         種類の名前: 宣言.規則の種類.名前(),
         部品の安定id一覧,

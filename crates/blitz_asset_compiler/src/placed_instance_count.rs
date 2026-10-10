@@ -26,7 +26,7 @@ impl 置いた個体の数 {
         Ok(Self(数))
     }
 
-    pub fn 足す(self, 他: Self) -> Result<Self, アセットのコンパイルError> {
+    pub fn try_足す(self, 他: Self) -> Result<Self, アセットのコンパイルError> {
         let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(合計))
     }

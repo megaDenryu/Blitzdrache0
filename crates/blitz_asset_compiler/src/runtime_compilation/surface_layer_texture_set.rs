@@ -13,7 +13,7 @@ use crate::{地表層タイルの置き場, 地表層テクスチャ集アセッ
 use super::compilation::実行時アセットのコンパイル;
 
 impl 実行時アセットのコンパイル {
-    pub(super) fn 地表層テクスチャ集を焼いて登録する(&mut self, 層割当: &地表材質の層割当) -> Result<(), crate::実行時アセットのコンパイルError> {
+    pub(super) fn try_地表層テクスチャ集を焼いて登録する(&mut self, 層割当: &地表材質の層割当) -> Result<(), crate::実行時アセットのコンパイルError> {
         let id = アセットID::try_new(世界の地表層テクスチャ集の安定IDの文字列).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
         let 置き場 = 地表層タイルの置き場::fromソースルート(&self.ソースルート);
         let 結果 = 地表層テクスチャ集アセットをコンパイルする(&置き場, 層割当, self.テクスチャ格納の方式).map_err(|誤り| crate::実行時アセットのコンパイルError::ソースが不正(format!("{id}: {誤り}")))?;

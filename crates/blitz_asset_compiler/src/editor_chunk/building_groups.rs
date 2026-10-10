@@ -21,7 +21,7 @@ use crate::assembled_scatter::groups;
 use crate::assembly_parts::部品と原型の対応List;
 use crate::error::アセットのコンパイルError;
 use crate::placement::calc天頂まわりの回転;
-use crate::runtime_compilation::骨格方式の役割ごとの部品の識別子を組む;
+use crate::runtime_compilation::try_骨格方式の役割ごとの部品の識別子を組む;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::static_physics::{建物の静的物理形状の組み手, 部品ごとの境界箱List, 静的物理形状のコンパイルError};
 use blitz_terrain_bake::高さ格子;
@@ -66,7 +66,7 @@ fn try_calc建物の根の配置(配置: &建物配置ソース, 格子: &高さ
 fn try_建物1件を展開する(展開器: &展開器, 配置: &建物配置ソース, 実体: &チャンクが焼く建物<'_>, 根: 個体配置) -> Result<部品ごとの配置List, アセットのコンパイルError> {
     match 実体 {
         チャンクが焼く建物::宣言の規則(定義) => {
-            let (規則, 種の起点) = 定義.規則.into規則と種の起点().map_err(エディター建物のエラーを作る)?;
+            let (規則, 種の起点) = 定義.規則.try_into規則と種の起点().map_err(エディター建物のエラーを作る)?;
             let 種 = 種の起点.calc個体の番号で分けた種(calc配置識別子の混合の種(配置.配置識別子.文字列()));
             展開器.try_規則から展開する(&規則, 種, 根)
         }
@@ -76,6 +76,6 @@ fn try_建物1件を展開する(展開器: &展開器, 配置: &建物配置ソ
 }
 
 fn try_格子から手順を写す(定義: &crate::building_grid_source::格子由来の建物定義) -> Result<組み立て手順, アセットのコンパイルError> {
-    let 文字列 = 骨格方式の役割ごとの部品の識別子を組む().map_err(エディター建物のエラーを作る)?;
+    let 文字列 = try_骨格方式の役割ごとの部品の識別子を組む().map_err(エディター建物のエラーを作る)?;
     Ok(定義.格子().to組み立て手順(&文字列))
 }

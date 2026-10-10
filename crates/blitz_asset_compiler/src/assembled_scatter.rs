@@ -21,7 +21,7 @@ use blitz_engine::チャンク座標;
 use crate::assembly_parts::部品と原型の対応List;
 use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::散らした種類の名前;
-use crate::placement::{根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
+use crate::placement::{try_根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use blitz_terrain_bake::高さ格子;
 
@@ -55,7 +55,7 @@ impl ソースアセットのコンパイル係<'_> {
     pub(crate) fn try_部品で組む散布を展開する(
         &self, 格子: &高さ格子, 所有チャンク: チャンク座標, 通し番号: 配置の混合の通し番号, 指定: &部品で組む散布の指定
     ) -> Result<散らした部品の集約, アセットのコンパイルError> {
-        let 根の配置一覧 = 根の配置列を散らす(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.密度場の散布)?;
+        let 根の配置一覧 = try_根の配置列を散らす(格子, 所有チャンク, 通し番号, self.配置の種を貸す(), 指定.密度場の散布)?;
         let 部品一式 = 部品と原型の対応List::try_宣言から読み取る(self, &指定.部品の安定id一覧)?;
         let 集約 = 部品で組む散布の展開係::new(部品一式.try_カタログを組み上げる()?, 指定.種の起点).try_根の配置列を展開する(&指定.規則, &根の配置一覧)?;
         Ok(散らした部品の集約 {

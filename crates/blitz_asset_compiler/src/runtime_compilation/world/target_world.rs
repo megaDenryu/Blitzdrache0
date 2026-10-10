@@ -62,7 +62,7 @@ impl 対象世界 {
     }
 
     pub fn from引数名(引数名: &str) -> Result<Self, String> {
-        super::argument_name::解析する(引数名)
+        super::argument_name::try_解析する(引数名)
     }
 
     /// その世界のチャンクがどのソース形式で書かれているか。台帳は`chunk_source_kind`が持つ。

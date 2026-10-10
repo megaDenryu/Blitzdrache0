@@ -32,10 +32,10 @@ pub(super) struct アセット定義 {
 
 impl 実行時アセットのコンパイル {
     /// チャンク以外に焼く宣言をコンパイル時カタログへ写し、実行時形式を作る対象を並べる。
-    pub(super) fn アセット宣言をカタログへ写す(&mut self) -> Result<Vec<コンパイル対象>, String> {
+    pub(super) fn try_アセット宣言をカタログへ写す(&mut self) -> Result<Vec<コンパイル対象>, String> {
         let mut 対象一覧 = Vec::new();
         for 定義 in self.世界.アセット定義一覧() {
-            let Some(ソースのファイル) = self.宣言のソースを開ける形で参照する(&定義)? else {
+            let Some(ソースのファイル) = self.try_宣言のソースを開ける形で参照する(&定義)? else {
                 continue;
             };
             let id = アセットID::try_new(定義.名前).map_err(|誤り| 誤り.to_string())?;
@@ -48,7 +48,7 @@ impl 実行時アセットのコンパイル {
     }
 
     /// 未取得の任意の宣言は値なしを返して飛ばす。必須の宣言のソースが無ければ失敗にする。
-    fn 宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<絶対ファイルパス>, String> {
+    fn try_宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<絶対ファイルパス>, String> {
         let ソースのファイル = self.ソースルート.try_宣言したソースのファイル(定義.ソース).map_err(|誤り| 誤り.to_string())?;
         if ソースのファイル.在るか() {
             return Ok(Some(ソースのファイル));

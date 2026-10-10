@@ -20,7 +20,7 @@ pub(super) struct チャンク世界の取り込み結果 {
 }
 
 impl 実行時アセットのコンパイル {
-    pub(super) fn チャンク世界を取り込む(&mut self, 対象一覧: &mut Vec<コンパイル対象>) -> Result<チャンク世界の取り込み結果, String> {
+    pub(super) fn try_チャンク世界を取り込む(&mut self, 対象一覧: &mut Vec<コンパイル対象>) -> Result<チャンク世界の取り込み結果, String> {
         let 目録ソースの置き場 = チャンク目録ソースの置き場::from目録ソース(self.世界.チャンク目録ソース(self.ソースルート.宣言したパス()));
         let 目録ソース = 目録ソースの置き場.try_目録を読み込む().map_err(|誤り| 誤り.to_string())?;
         let チャンク一辺 = 目録ソース.一辺();
@@ -52,7 +52,7 @@ impl 実行時アセットのコンパイル {
         checkソースの高さ格子の重なり帯が一致すること(取り込み結果.目録.一辺(), &取り込み結果.チャンクごとのソース一覧).map_err(|誤り| 誤り.to_string())
     }
 
-    pub(super) fn チャンク目録を書き出す(&self, 目録: &チャンク目録) -> Result<(), crate::実行時アセットのコンパイルError> {
+    pub(super) fn try_チャンク目録を書き出す(&self, 目録: &チャンク目録) -> Result<(), crate::実行時アセットのコンパイルError> {
         let バイト列 = try_チャンク目録を実行時形式へ格納する(目録).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
         self.出力ルート.try_チャンク目録を書き出す(&バイト列, 目録.件数()).map_err(crate::実行時アセットのコンパイルError::入出力に失敗)
     }

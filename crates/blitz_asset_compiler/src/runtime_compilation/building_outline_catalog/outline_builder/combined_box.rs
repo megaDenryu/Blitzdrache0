@@ -6,7 +6,7 @@ use super::super::definition_material::建物定義の材料;
 use super::super::error::建物外形カタログの構築Error;
 use super::part_outlines::部品の外形;
 
-pub(super) fn 建物全体の箱を作る(材料: &建物定義の材料, 部品一覧: &[部品の外形], 配置表: &部品ごとの配置List) -> Result<群ローカルの箱, 建物外形カタログの構築Error> {
+pub(super) fn try_建物全体の箱を作る(材料: &建物定義の材料, 部品一覧: &[部品の外形], 配置表: &部品ごとの配置List) -> Result<群ローカルの箱, 建物外形カタログの構築Error> {
     let mut 全体: Option<群ローカルの箱> = None;
     for 据えた in 配置表.据えた順() {
         let 部品 = 部品一覧.iter().find(|部品| &部品.識別子 == 据えた.識別子()).ok_or_else(|| 建物外形カタログの構築Error::据えた部品の外形が無い {

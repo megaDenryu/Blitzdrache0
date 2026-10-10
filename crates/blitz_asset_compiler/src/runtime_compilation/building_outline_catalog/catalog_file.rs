@@ -6,7 +6,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::catalog::建物外形カタログ;
-use super::catalog_json::整形済みのバイト列を作る;
+use super::catalog_json::try_整形済みのバイト列を作る;
 use super::error::建物外形カタログの構築Error;
 
 blitz_file::パスの木! {
@@ -44,8 +44,8 @@ impl 建物外形カタログのファイル {
         &self.ファイル
     }
 
-    pub fn 書き出す(&self, カタログ: &建物外形カタログ) -> Result<(), 建物外形カタログの構築Error> {
-        let 内容 = 整形済みのバイト列を作る(カタログ)?;
+    pub fn try_書き出す(&self, カタログ: &建物外形カタログ) -> Result<(), 建物外形カタログの構築Error> {
+        let 内容 = try_整形済みのバイト列を作る(カタログ)?;
         self.ファイル.親のディレクトリを作って一時ファイル経由で書き込む(&内容).map_err(|原因| self.書き込みエラー(原因))
     }
 

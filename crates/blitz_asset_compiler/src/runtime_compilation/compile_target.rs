@@ -15,14 +15,14 @@ pub(crate) use entry::コンパイル対象;
 
 use super::chunk_ledger::対象1件の仕上げ係;
 use super::source_kind::ソースKind;
-use super::world::assembled_scatter_declaration::部品で組む散布の指定一覧を作る;
+use super::world::assembled_scatter_declaration::try_部品で組む散布の指定一覧を作る;
 use super::world::fixed_placement_declaration::据え付け一覧を作る;
 use super::world::part_row_declaration::部品で組んだ並びの指定を作る;
 use super::world::prop_group_declaration::原型と置き方の指定一覧を作る;
 use super::world::visual_sample_declaration::目視見本の指定を作る;
 
 impl 対象1件の仕上げ係<'_> {
-    pub(crate) fn 対象をコンパイルする(&self, 対象: &コンパイル対象) -> Result<コンパイル済みシーン, String> {
+    pub(crate) fn try_対象をコンパイルする(&self, 対象: &コンパイル対象) -> Result<コンパイル済みシーン, String> {
         let コンパイル係 = self.コンパイル係;
         let id = &対象.id;
         let 所有チャンク = 対象.所有チャンク;
@@ -33,7 +33,7 @@ impl 対象1件の仕上げ係<'_> {
                 コンパイル係.try_寸法を合わせる倍率を与えてソースシーンをコンパイルする(id, 所有チャンク, 倍率)
             }
             ソースKind::高さ格子 { 同居植生 } => {
-                let 指定 = 同居植生.map(同居植生の指定へ写す).transpose()?;
+                let 指定 = 同居植生.map(try_同居植生の指定へ写す).transpose()?;
                 コンパイル係.地形チャンクをコンパイルする(id, 所有チャンク, 指定.as_ref())
             }
             ソースKind::エディターチャンク => コンパイル係.try_エディターチャンクをコンパイルする(id, 所有チャンク),
@@ -48,7 +48,7 @@ impl 対象1件の仕上げ係<'_> {
             }
             ソースKind::部品で組んだ並び(宣言) => {
                 let 指定 = 部品で組んだ並びの指定を作る(宣言)?;
-                コンパイル係.部品で組んだ並びのチャンクをコンパイルする(id, 所有チャンク, &指定)
+                コンパイル係.try_部品で組んだ並びのチャンクをコンパイルする(id, 所有チャンク, &指定)
             }
             ソースKind::固定物を据えた高さ格子 {
                 据え付け一覧: 宣言一覧,
@@ -57,7 +57,7 @@ impl 対象1件の仕上げ係<'_> {
             } => {
                 let 据え付け一覧 = 据え付け一覧を作る(宣言一覧, 所有チャンク)?;
                 let 散布の指定一覧 = 原型と置き方の指定一覧を作る(散布一覧)?;
-                let 部品で組む散布の指定一覧 = 部品で組む散布の指定一覧を作る(部品で組む散布一覧)?;
+                let 部品で組む散布の指定一覧 = try_部品で組む散布の指定一覧を作る(部品で組む散布一覧)?;
                 コンパイル係.try_固定物を据えた地形チャンクをコンパイルする(id, 所有チャンク, &据え付け一覧, &散布の指定一覧, &部品で組む散布の指定一覧)
             }
             ソースKind::目視見本 {
@@ -75,7 +75,7 @@ impl 対象1件の仕上げ係<'_> {
 
 /// 宣言が持つ安定IDの文字列を検証済みのアセットIDへ写す。宣言側が`Copy`のまま安定IDを文字列で持つのは、
 /// `ソース種別`を`Copy`に保つためである。
-fn 同居植生の指定へ写す(宣言: super::catalog::同居植生宣言) -> Result<同居植生の指定, String> {
+fn try_同居植生の指定へ写す(宣言: super::catalog::同居植生宣言) -> Result<同居植生の指定, String> {
     Ok(同居植生の指定 {
         原型識別子: アセットID::try_new(宣言.原型の安定id).map_err(|誤り| 誤り.to_string())?,
         個体数: 宣言.個体数,

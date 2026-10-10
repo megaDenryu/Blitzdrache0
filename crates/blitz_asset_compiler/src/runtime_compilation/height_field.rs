@@ -12,7 +12,7 @@ use blitz_engine::アセットID;
 use super::compilation::実行時アセットのコンパイル;
 
 impl 実行時アセットのコンパイル {
-    pub(super) fn 高さ場を焼いて登録する(&mut self, チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<(), crate::実行時アセットのコンパイルError> {
+    pub(super) fn try_高さ場を焼いて登録する(&mut self, チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<(), crate::実行時アセットのコンパイルError> {
         let id = アセットID::try_new(世界の高さ場の安定IDの文字列).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
         let 結果 = try_高さ場アセットをコンパイルする(チャンクごとのソース一覧).map_err(|誤り| crate::実行時アセットのコンパイルError::ソースが不正(format!("{id}: {誤り}")))?;
         let 実行時パス = self.出力ルート.try_アセットを書き出す(&id, &結果.実行時バイト列).map_err(crate::実行時アセットのコンパイルError::入出力に失敗)?;
