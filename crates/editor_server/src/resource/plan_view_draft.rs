@@ -33,14 +33,14 @@ impl 見下ろし図の下書き {
         }
     }
 
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         check最小件数以上であること("見下ろし図の下書き.粗マスの一辺の升目数", self.粗マスの一辺の升目数, 1)?;
         for 等高線 in &self.等高線一覧 {
-            等高線.検証する()?;
+            等高線.check()?;
         }
         let mut 見た位置 = BTreeSet::new();
         for 塗り in &self.粗マスの塗り一覧 {
-            塗り.検証する()?;
+            塗り.check()?;
             if !見た位置.insert((塗り.列, 塗り.行)) {
                 return Err(資源の確認Error::組み合わせが成り立たない {
                     フィールド名: "見下ろし図の下書き.粗マスの塗り一覧",

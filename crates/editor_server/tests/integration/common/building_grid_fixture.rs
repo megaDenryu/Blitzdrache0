@@ -79,7 +79,7 @@ pub fn 格子の建物を1件置いた構造() -> チャンク構造 {
 }
 
 fn 試験の建物定義の識別子を作る() -> editor_server::建物定義ID {
-    match editor_server::建物定義ID::生成する(試験の建物定義の識別子) {
+    match editor_server::建物定義ID::try_new(試験の建物定義の識別子) {
         Ok(識別子) => 識別子,
         Err(原因) => panic!("試験の建物定義の識別子が空である: {原因}"),
     }

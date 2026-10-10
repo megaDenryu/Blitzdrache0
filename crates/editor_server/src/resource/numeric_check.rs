@@ -3,7 +3,7 @@
 
 use super::validation_error::資源の確認Error;
 
-pub(super) fn 有限であることを確かめる(フィールド名: &'static str, 値: f64) -> Result<(), 資源の確認Error> {
+pub(super) fn check有限であること(フィールド名: &'static str, 値: f64) -> Result<(), 資源の確認Error> {
     if 値.is_finite() { Ok(()) } else { Err(資源の確認Error::有限数でない { フィールド名, 値 }) }
 }
 

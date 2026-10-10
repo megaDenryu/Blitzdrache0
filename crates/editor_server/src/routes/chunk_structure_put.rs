@@ -16,7 +16,7 @@ pub async fn チャンク構造を保存する(State(状態): State<サーバー
         Ok(カタログ) => カタログ,
         Err(応答) => return *応答,
     };
-    match データを検証して保存する(&状態, &カタログ, チャンク座標::生成する(x, z), &本文) {
+    match データを検証して保存する(&状態, &カタログ, チャンク座標::new(x, z), &本文) {
         Ok(()) => StatusCode::NO_CONTENT.into_response(),
         Err(エラー) => エラー.into_response(),
     }

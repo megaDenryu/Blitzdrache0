@@ -30,13 +30,13 @@ pub(super) struct 種別を持つ旧版の建物配置 {
 }
 
 impl 種別を持つ旧版の建物配置 {
-    fn 最新の形へ変換する(self) -> Result<建物の配置, チャンク構造移行Error> {
+    fn try_into最新の形(self) -> Result<建物の配置, チャンク構造移行Error> {
         let 対応する建物定義が無い = || チャンク構造移行Error::対応する建物定義が無い {
             建物識別子: self.識別子.clone(),
             旧種別: format!("{:?}", self.種別),
         };
         let 移行先の建物定義 = match self.種別 {
-            旧版の建物Kind::家屋 => 建物定義ID::生成する(家屋の移行先ID).map_err(|_| 対応する建物定義が無い())?,
+            旧版の建物Kind::家屋 => 建物定義ID::try_new(家屋の移行先ID).map_err(|_| 対応する建物定義が無い())?,
             旧版の建物Kind::塔 | 旧版の建物Kind::宝箱 => return Err(対応する建物定義が無い()),
         };
         Ok(建物の配置 {
@@ -51,7 +51,7 @@ impl 種別を持つ旧版の建物配置 {
 }
 
 pub(super) fn try_into最新の形の建物一覧(旧一覧: Vec<種別を持つ旧版の建物配置>) -> Result<Vec<建物の配置>, チャンク構造移行Error> {
-    旧一覧.into_iter().map(種別を持つ旧版の建物配置::最新の形へ変換する).collect()
+    旧一覧.into_iter().map(種別を持つ旧版の建物配置::try_into最新の形).collect()
 }
 
 #[cfg(test)]

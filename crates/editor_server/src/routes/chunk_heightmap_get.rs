@@ -11,7 +11,7 @@ use axum::{
 use crate::{resource::チャンク座標, server_state::サーバー状態};
 
 pub async fn チャンクの高さ格子を返す(State(状態): State<サーバー状態>, Path((x, z)): Path<(i32, i32)>) -> Response {
-    match 状態.チャンクの高さ格子を読み未保存ならマザーから切り出す(チャンク座標::生成する(x, z)) {
+    match 状態.チャンクの高さ格子を読み未保存ならマザーから切り出す(チャンク座標::new(x, z)) {
         Ok(Some(バイト列)) => ([(header::CONTENT_TYPE, "application/octet-stream")], バイト列).into_response(),
         Ok(None) => StatusCode::NO_CONTENT.into_response(),
         Err(エラー) => エラー.into_response(),

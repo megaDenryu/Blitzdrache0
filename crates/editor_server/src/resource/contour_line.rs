@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::有限であることを確かめる;
+use super::numeric_check::check有限であること;
 use super::plane_position::平面の位置;
 use super::validation_error::資源の確認Error;
 
@@ -18,15 +18,15 @@ pub struct 等高線 {
 }
 
 impl 等高線 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        有限であることを確かめる("等高線.高さメートル", self.高さメートル)?;
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
+        check有限であること("等高線.高さメートル", self.高さメートル)?;
         if self.頂点列.is_empty() {
             return Err(資源の確認Error::最小件数を下回る {
                 フィールド名: "等高線.頂点列", 値: 0
             });
         }
         for 頂点 in &self.頂点列 {
-            頂点.検証する()?;
+            頂点.check()?;
         }
         Ok(())
     }

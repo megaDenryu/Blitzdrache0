@@ -43,7 +43,7 @@ fn 一棟検証の世界ソースを書き出す() -> Result<String, String> {
 /// 値のような「選択肢に続く値」を建物定義IDと取り違えないためである。
 fn 建物定義の識別子を引数から取り出す(引数一覧: &[String]) -> Result<建物定義ID, String> {
     match 引数一覧.first() {
-        Some(先頭) if !先頭.starts_with("--") => 建物定義ID::生成する(先頭.as_str()).map_err(|原因| 原因.to_string()),
+        Some(先頭) if !先頭.starts_with("--") => 建物定義ID::try_new(先頭.as_str()).map_err(|原因| 原因.to_string()),
         _ => Err("建物定義IDを先頭の引数として渡していない。使い方: bake_one_building <建物定義ID> [--project <ルート>]".to_string()),
     }
 }

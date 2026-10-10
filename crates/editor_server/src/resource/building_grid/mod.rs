@@ -18,7 +18,7 @@ use ts_rs::TS;
 
 use super::building_definition_id::建物定義ID;
 use super::building_outline_catalog::建物の入口方向;
-use super::numeric_check::有限であることを確かめる;
+use super::numeric_check::check有限であること;
 use super::validation_error::資源の確認Error;
 
 pub use cell::{升目の宣言, 升目の屋根, 升目の床, 升目の座標};
@@ -56,7 +56,7 @@ pub struct 建物の格子 {
 impl 建物の格子 {
     /// 形式版と表示名と入口方向の欄そのものを見る。升目の組み合わせが成り立つかは、
     /// アセットコンパイラのベイ格子への解決が受け持つ(検査の正本を2つ持たない)。
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         if self.形式版 != 建物の格子の現在の形式版 {
             return Err(資源の確認Error::参照先が存在しない {
                 フィールド名: "建物の格子.形式版",
@@ -66,8 +66,8 @@ impl 建物の格子 {
         if self.表示名.trim().is_empty() {
             return Err(資源の確認Error::識別子が空);
         }
-        有限であることを確かめる("建物の格子.入口のローカル方向.x", f64::from(self.入口のローカル方向.x))?;
-        有限であることを確かめる("建物の格子.入口のローカル方向.z", f64::from(self.入口のローカル方向.z))?;
+        check有限であること("建物の格子.入口のローカル方向.x", f64::from(self.入口のローカル方向.x))?;
+        check有限であること("建物の格子.入口のローカル方向.z", f64::from(self.入口のローカル方向.z))?;
         Ok(())
     }
 }

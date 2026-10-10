@@ -18,10 +18,10 @@ pub struct 大域世界構造 {
 }
 
 impl 大域世界構造 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        self.区画割り.検証する()?;
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
+        self.区画割り.check()?;
         for 道路 in &self.広域道路一覧 {
-            道路.検証する()?;
+            道路.check()?;
         }
         Ok(())
     }

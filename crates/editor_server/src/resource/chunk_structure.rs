@@ -31,18 +31,18 @@ pub struct チャンク構造 {
 }
 
 impl チャンク構造 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         for 道路 in &self.道路一覧 {
-            道路.検証する()?;
+            道路.check()?;
         }
         for 建物 in &self.建物一覧 {
-            建物.検証する()?;
+            建物.check()?;
         }
-        self.散布.検証する()?;
+        self.散布.check()?;
         for 個体 in &self.散布の個体一覧 {
-            個体.検証する()?;
+            個体.check()?;
         }
-        self.見下ろし図の下書き.検証する()?;
+        self.見下ろし図の下書き.check()?;
         Ok(())
     }
 }

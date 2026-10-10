@@ -9,7 +9,7 @@ use ts_rs::TS;
 
 use super::建物定義ID;
 
-pub use loading::建物外形カタログ読み込みエラー;
+pub use loading::建物外形カタログ読み込みError;
 
 pub const 建物外形カタログの現在の形式版: u32 = 1;
 

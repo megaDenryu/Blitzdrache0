@@ -15,7 +15,7 @@ pub struct チャンク座標 {
 }
 
 impl チャンク座標 {
-    pub fn 生成する(x: i32, z: i32) -> Self {
+    pub fn new(x: i32, z: i32) -> Self {
         Self { x, z }
     }
 

@@ -12,8 +12,8 @@ const 一頂点あたりバイト数: u32 = 4;
 pub struct マザーハイトマップ(正方形バイト格子);
 
 impl マザーハイトマップ {
-    pub fn 生成する(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
-        正方形バイト格子::生成する(一辺の頂点数, 一頂点あたりバイト数, バイト列).map(Self)
+    pub fn try_new(一辺の頂点数: u32, バイト列: Vec<u8>) -> Result<Self, 資源の確認Error> {
+        正方形バイト格子::try_new(一辺の頂点数, 一頂点あたりバイト数, バイト列).map(Self)
     }
 
     pub fn 一辺の頂点数(&self) -> u32 {
@@ -24,7 +24,7 @@ impl マザーハイトマップ {
         self.0.バイト列()
     }
 
-    pub fn バイト列を取り出す(self) -> Vec<u8> {
-        self.0.バイト列を取り出す()
+    pub fn intoバイト列(self) -> Vec<u8> {
+        self.0.intoバイト列()
     }
 }

@@ -58,12 +58,12 @@ fn マザーハイトマップを保存して読み戻すとバイト一致す�
     let 頂点数 = 区画割り例().マザーハイトマップの格子解像度().unwrap();
     let バイト長 = usize::try_from(頂点数).unwrap() * usize::try_from(頂点数).unwrap() * 4;
     let バイト列 = vec![7u8; バイト長];
-    let 格子 = マザーハイトマップ::生成する(頂点数, バイト列.clone()).unwrap();
+    let 格子 = マザーハイトマップ::try_new(頂点数, バイト列.clone()).unwrap();
     保管庫.大域世界の高さ格子を検証して保存する(格子).unwrap();
     assert_eq!(保管庫.大域世界の高さ格子を読む().unwrap(), Some(バイト列));
 }
 
 #[test]
 fn マザーハイトマップの寸法不一致は構築時に拒否される() {
-    assert!(マザーハイトマップ::生成する(513, vec![0u8; 10]).is_err());
+    assert!(マザーハイトマップ::try_new(513, vec![0u8; 10]).is_err());
 }

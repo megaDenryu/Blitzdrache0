@@ -57,7 +57,7 @@ pub fn 散布を載せたチャンク構造を保存する(保管庫: &editor_se
         道路一覧: vec![道路を作る()],
         建物一覧: vec![建物の配置 {
             識別子: "stable-house-1".to_string(),
-            建物定義ID: editor_server::建物定義ID::生成する(super::一間四方の家の識別子).unwrap(),
+            建物定義ID: editor_server::建物定義ID::try_new(super::一間四方の家の識別子).unwrap(),
             位置: 位置3次元 { x: 建物の東, y: 0.0, z: 建物の南 },
             向きラジアン: 0.0,
             基礎半径メートル: 建物の基礎半径メートル,

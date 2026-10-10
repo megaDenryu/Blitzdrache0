@@ -15,7 +15,7 @@ pub struct マテリアル定義 {
 }
 
 impl マテリアル定義 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         if self.エンジン材質名.trim().is_empty() {
             return Err(資源の確認Error::識別子が空);
         }
@@ -52,34 +52,34 @@ mod tests {
 
     #[test]
     fn 正しい形は検証を通る() {
-        例().検証する().unwrap();
+        例().check().unwrap();
     }
 
     #[test]
     fn 材質名が空なら拒否する() {
         let mut 対象 = 例();
         対象.エンジン材質名 = "  ".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 
     #[test]
     fn 識別色の桁数が足りないと拒否する() {
         let mut 対象 = 例();
         対象.識別色 = "#2d5a2".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 
     #[test]
     fn 識別色の先頭にシャープが無いと拒否する() {
         let mut 対象 = 例();
         対象.識別色 = "2d5a27".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 
     #[test]
     fn 識別色に16進数でない文字があると拒否する() {
         let mut 対象 = 例();
         対象.識別色 = "#2d5a2g".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 }

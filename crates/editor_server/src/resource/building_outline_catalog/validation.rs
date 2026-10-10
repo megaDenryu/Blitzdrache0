@@ -2,25 +2,25 @@
 
 use std::collections::HashSet;
 
-use super::{建物外形カタログ, 建物外形カタログの現在の形式版, 建物外形カタログ読み込みエラー, 建物外形定義};
+use super::{建物外形カタログ, 建物外形カタログの現在の形式版, 建物外形カタログ読み込みError, 建物外形定義};
 
 impl 建物外形カタログ {
-    pub(super) fn 検証する(&self) -> Result<(), 建物外形カタログ読み込みエラー> {
+    pub(super) fn check(&self) -> Result<(), 建物外形カタログ読み込みError> {
         if self.形式版 != 建物外形カタログの現在の形式版 {
-            return Err(建物外形カタログ読み込みエラー::未対応の形式版 {
+            return Err(建物外形カタログ読み込みError::未対応の形式版 {
                 実際: self.形式版,
                 対応: 建物外形カタログの現在の形式版,
             });
         }
         let mut 識別子一覧 = HashSet::new();
         for 定義 in &self.建物定義一覧 {
-            定義を検証する(定義, &mut 識別子一覧)?;
+            check定義(定義, &mut 識別子一覧)?;
         }
         Ok(())
     }
 }
 
-fn 定義を検証する(定義: &建物外形定義, 識別子一覧: &mut HashSet<String>) -> Result<(), 建物外形カタログ読み込みエラー> {
+fn check定義(定義: &建物外形定義, 識別子一覧: &mut HashSet<String>) -> Result<(), 建物外形カタログ読み込みError> {
     if !識別子一覧.insert(定義.識別子.文字列().to_string()) {
         return Err(検証不正のエラーを作る(format!("建物識別子が重複している: {:?}", 定義.識別子)));
     }
@@ -48,8 +48,8 @@ fn 入口方向を利用できるか(定義: &建物外形定義) -> bool {
     入口.x.is_finite() && 入口.z.is_finite() && (入口.x.powi(2) + 入口.z.powi(2)).sqrt() > 0.0
 }
 
-fn 検証不正のエラーを作る(説明: String) -> 建物外形カタログ読み込みエラー {
-    建物外形カタログ読み込みエラー::内容が不正(説明)
+fn 検証不正のエラーを作る(説明: String) -> 建物外形カタログ読み込みError {
+    建物外形カタログ読み込みError::内容が不正(説明)
 }
 
 #[cfg(test)]
@@ -59,6 +59,6 @@ mod tests {
     #[test]
     fn 未対応の形式版を明示的に拒否する() {
         let カタログ = 建物外形カタログ { 形式版: 99, 建物定義一覧: Vec::new() };
-        assert!(matches!(カタログ.検証する(), Err(建物外形カタログ読み込みエラー::未対応の形式版 { 実際: 99, .. })));
+        assert!(matches!(カタログ.check(), Err(建物外形カタログ読み込みError::未対応の形式版 { 実際: 99, .. })));
     }
 }

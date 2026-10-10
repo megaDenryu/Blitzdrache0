@@ -7,7 +7,7 @@ use thiserror::Error;
 use super::建物外形カタログ;
 
 #[derive(Debug, Error)]
-pub enum 建物外形カタログ読み込みエラー {
+pub enum 建物外形カタログ読み込みError {
     #[error("建物外形カタログを読めない: {パス}: {原因}")]
     ファイルを読めない {
         パス: String,
@@ -27,10 +27,10 @@ pub enum 建物外形カタログ読み込みエラー {
 }
 
 impl 建物外形カタログ {
-    pub fn ファイルから読み取る(ファイル: &絶対ファイルパス) -> Result<Self, 建物外形カタログ読み込みエラー> {
-        let バイト列 = ファイル.読む().map_err(|原因| 建物外形カタログ読み込みエラー::ファイルを読めない { パス: ファイル.to_string(), 原因 })?;
-        let カタログ: Self = serde_json::from_slice(&バイト列).map_err(|原因| 建物外形カタログ読み込みエラー::JSONが不正 { パス: ファイル.to_string(), 原因 })?;
-        カタログ.検証する()?;
+    pub fn ファイルから読み取る(ファイル: &絶対ファイルパス) -> Result<Self, 建物外形カタログ読み込みError> {
+        let バイト列 = ファイル.読む().map_err(|原因| 建物外形カタログ読み込みError::ファイルを読めない { パス: ファイル.to_string(), 原因 })?;
+        let カタログ: Self = serde_json::from_slice(&バイト列).map_err(|原因| 建物外形カタログ読み込みError::JSONが不正 { パス: ファイル.to_string(), 原因 })?;
+        カタログ.check()?;
         Ok(カタログ)
     }
 }

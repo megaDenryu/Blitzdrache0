@@ -18,7 +18,7 @@ pub struct マテリアル台帳 {
 }
 
 impl マテリアル台帳 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         let 登録済み材質名一覧 = self.check登録済み材質名一覧()?;
         for 参照先 in self.層割当.参照する材質名一覧() {
             if !登録済み材質名一覧.contains(&参照先) {
@@ -35,7 +35,7 @@ impl マテリアル台帳 {
     fn check登録済み材質名一覧(&self) -> Result<Vec<&str>, 資源の確認Error> {
         let mut 材質名一覧: Vec<&str> = Vec::new();
         for マテリアル in &self.マテリアル一覧 {
-            マテリアル.検証する()?;
+            マテリアル.check()?;
             if 材質名一覧.contains(&マテリアル.エンジン材質名.as_str()) {
                 return Err(資源の確認Error::名前が重複している {
                     フィールド名: "マテリアル台帳.マテリアル一覧.エンジン材質名",
@@ -74,27 +74,27 @@ mod tests {
 
     #[test]
     fn 参照が揃っていれば検証を通る() {
-        台帳().検証する().unwrap();
+        台帳().check().unwrap();
     }
 
     #[test]
     fn 材質名が重複していると拒否する() {
         let mut 対象 = 台帳();
         対象.マテリアル一覧.push(定義("grass_a"));
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 
     #[test]
     fn 層割当が一覧に無い材質名を参照していると拒否する() {
         let mut 対象 = 台帳();
         対象.層割当.草 = "存在しない材質".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 
     #[test]
     fn マテリアル定義自体が不正なら拒否する() {
         let mut 対象 = 台帳();
         対象.マテリアル一覧[0].識別色 = "不正".to_string();
-        assert!(対象.検証する().is_err());
+        assert!(対象.check().is_err());
     }
 }

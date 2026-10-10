@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::building_definition_id::建物定義ID;
-use super::numeric_check::{有限であることを確かめる, check正の有限数であること};
+use super::numeric_check::{check有限であること, check正の有限数であること};
 use super::position::位置3次元;
 use super::validation_error::資源の確認Error;
 
@@ -25,12 +25,12 @@ pub struct 建物の配置 {
 }
 
 impl 建物の配置 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         if self.識別子.trim().is_empty() {
             return Err(資源の確認Error::識別子が空);
         }
-        self.位置.検証する()?;
-        有限であることを確かめる("建物の配置.向きラジアン", self.向きラジアン)?;
+        self.位置.check()?;
+        check有限であること("建物の配置.向きラジアン", self.向きラジアン)?;
         check正の有限数であること("建物の配置.基礎半径メートル", self.基礎半径メートル)?;
         check正の有限数であること("建物の配置.なじみ半径メートル", self.なじみ半径メートル)?;
         if self.なじみ半径メートル < self.基礎半径メートル {

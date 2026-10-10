@@ -9,7 +9,7 @@ use crate::resource::{ベイ構造, 位置3次元, 建物の入口方向, 建物
 const 家屋の識別子: &str = "frame_house_one_bay";
 
 fn 建物定義の識別子を作る() -> 建物定義ID {
-    match 建物定義ID::生成する(家屋の識別子) {
+    match 建物定義ID::try_new(家屋の識別子) {
         Ok(識別子) => 識別子,
         Err(原因) => panic!("試験に使う建物定義の識別子を作れない: {原因}"),
     }

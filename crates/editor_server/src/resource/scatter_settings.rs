@@ -16,7 +16,7 @@ pub struct 散布の設定 {
 }
 
 impl 散布の設定 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         check正の有限数であること("散布の設定.最小間隔メートル", self.最小間隔メートル)?;
         Ok(())
     }

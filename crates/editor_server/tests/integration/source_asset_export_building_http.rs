@@ -22,12 +22,12 @@ async fn 保存した家屋は中心基準座標を変換して高さ格子上�
     crate::common::地表層のタイルを配置する(&一時);
     保管庫
         .チャンクの構造を検証して保存する(
-            チャンク座標::生成する(0, 0),
+            チャンク座標::new(0, 0),
             チャンク構造 {
                 道路一覧: Vec::new(),
                 建物一覧: vec![建物の配置 {
                     識別子: "stable-house-1".to_string(),
-                    建物定義ID: editor_server::建物定義ID::生成する(crate::common::一間四方の家の識別子).unwrap(),
+                    建物定義ID: editor_server::建物定義ID::try_new(crate::common::一間四方の家の識別子).unwrap(),
                     位置: 位置3次元 { x: 0.0, y: 999.0, z: 0.0 },
                     向きラジアン: 0.25,
                     基礎半径メートル: 4.0,

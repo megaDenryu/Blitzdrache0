@@ -63,7 +63,7 @@ pub(crate) enum 読み込んだチャンク構造の版 {
 }
 
 impl 読み込んだチャンク構造の版 {
-    pub fn 最新の形へ変換する(self) -> Result<チャンク構造, チャンク構造移行Error> {
+    pub fn try_into最新の形(self) -> Result<チャンク構造, チャンク構造移行Error> {
         let 空の下書き = 見下ろし図の下書き::空の下書きを作る(既定の粗マスの一辺の升目数);
         match self {
             Self::最新(構造) => Ok(構造),

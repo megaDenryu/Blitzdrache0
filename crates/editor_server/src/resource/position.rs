@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::有限であることを確かめる;
+use super::numeric_check::check有限であること;
 use super::validation_error::資源の確認Error;
 
 /// 位置3次元とは、ワールド座標系でメートル単位の1点を表す値のことである。
@@ -16,10 +16,10 @@ pub struct 位置3次元 {
 }
 
 impl 位置3次元 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        有限であることを確かめる("位置3次元.x", self.x)?;
-        有限であることを確かめる("位置3次元.y", self.y)?;
-        有限であることを確かめる("位置3次元.z", self.z)?;
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
+        check有限であること("位置3次元.x", self.x)?;
+        check有限であること("位置3次元.y", self.y)?;
+        check有限であること("位置3次元.z", self.z)?;
         Ok(())
     }
 }

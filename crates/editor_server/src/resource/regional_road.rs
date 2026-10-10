@@ -19,9 +19,9 @@ pub struct 広域道路 {
 }
 
 impl 広域道路 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
         for 制御点 in &self.制御点列 {
-            制御点.検証する()?;
+            制御点.check()?;
         }
         check正の有限数であること("広域道路.全幅メートル", self.全幅メートル)?;
         check最小件数以上であること("広域道路.細分割数", self.細分割数, 1)?;

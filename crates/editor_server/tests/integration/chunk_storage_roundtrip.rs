@@ -17,7 +17,7 @@ fn 区画割り例() -> 世界の区画割り {
 #[test]
 fn チャンク構造を保存して読み戻すと一致する() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("chunk_structure_roundtrip");
-    let 座標 = チャンク座標::生成する(2, -1);
+    let 座標 = チャンク座標::new(2, -1);
     let 構造 = チャンク構造 {
         道路一覧: vec![チャンクの道路 {
             制御点列: vec![位置3次元 { x: 1.0, y: 0.0, z: 1.0 }],
@@ -27,7 +27,7 @@ fn チャンク構造を保存して読み戻すと一致する() {
         }],
         建物一覧: vec![建物の配置 {
             識別子: "poi_house_0001".to_string(),
-            建物定義ID: editor_server::建物定義ID::生成する("frame_house_one_bay").unwrap(),
+            建物定義ID: editor_server::建物定義ID::try_new("frame_house_one_bay").unwrap(),
             位置: 位置3次元 { x: 5.0, y: 0.0, z: 5.0 },
             向きラジアン: 0.5,
             基礎半径メートル: 7.0,
@@ -50,7 +50,7 @@ fn チャンク構造を保存して読み戻すと一致する() {
 #[test]
 fn 建物のなじみ半径が基礎半径未満なら保存を拒む() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("chunk_structure_building_invalid");
-    let 座標 = チャンク座標::生成する(0, 0);
+    let 座標 = チャンク座標::new(0, 0);
     let 不正な構造 = チャンク構造 {
         道路一覧: vec![チャンクの道路 {
             制御点列: vec![],
@@ -60,7 +60,7 @@ fn 建物のなじみ半径が基礎半径未満なら保存を拒む() {
         }],
         建物一覧: vec![建物の配置 {
             識別子: "poi_tower_0001".to_string(),
-            建物定義ID: editor_server::建物定義ID::生成する("frame_house_two_story").unwrap(),
+            建物定義ID: editor_server::建物定義ID::try_new("frame_house_two_story").unwrap(),
             位置: 位置3次元 { x: 0.0, y: 0.0, z: 0.0 },
             向きラジアン: 0.0,
             基礎半径メートル: 10.0,
@@ -79,17 +79,17 @@ fn 建物のなじみ半径が基礎半径未満なら保存を拒む() {
 #[test]
 fn チャンクの高さ格子と材質重みを保存して読み戻すとバイト一致する() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("chunk_grids_storage_roundtrip");
-    let 座標 = チャンク座標::生成する(1, 1);
+    let 座標 = チャンク座標::new(1, 1);
     let 頂点数 = 区画割り例().チャンク格子の頂点数().unwrap();
     let 頂点数のusize値 = usize::try_from(頂点数).unwrap();
 
     let 高さバイト列 = vec![3u8; 頂点数のusize値 * 頂点数のusize値 * 4];
-    let 高さ格子 = チャンクの高さ編集::生成する(頂点数, 高さバイト列.clone()).unwrap();
+    let 高さ格子 = チャンクの高さ編集::try_new(頂点数, 高さバイト列.clone()).unwrap();
     保管庫.チャンクの高さ格子を検証して保存する(座標, 高さ格子).unwrap();
     assert_eq!(保管庫.チャンクの高さ格子を読む(座標).unwrap(), Some(高さバイト列));
 
     let 重みバイト列 = [255u8, 0, 0, 0].repeat(頂点数のusize値 * 頂点数のusize値);
-    let 重み = 地表材質の重み::生成する(頂点数, 重みバイト列.clone()).unwrap();
+    let 重み = 地表材質の重み::try_new(頂点数, 重みバイト列.clone()).unwrap();
     保管庫.チャンクの材質重みを検証して保存する(座標, 重み).unwrap();
     assert_eq!(保管庫.チャンクの材質重みを読む(座標).unwrap(), Some(重みバイト列));
 }

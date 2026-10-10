@@ -4,7 +4,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::有限であることを確かめる;
+use super::numeric_check::check有限であること;
 use super::validation_error::資源の確認Error;
 
 /// 平面の位置とは、チャンク中心を原点とする見下ろし図の上のメートル単位の1点のことである。
@@ -16,9 +16,9 @@ pub struct 平面の位置 {
 }
 
 impl 平面の位置 {
-    pub fn 検証する(&self) -> Result<(), 資源の確認Error> {
-        有限であることを確かめる("平面の位置.x", self.x)?;
-        有限であることを確かめる("平面の位置.z", self.z)?;
+    pub fn check(&self) -> Result<(), 資源の確認Error> {
+        check有限であること("平面の位置.x", self.x)?;
+        check有限であること("平面の位置.z", self.z)?;
         Ok(())
     }
 }
