@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 
-use crate::{server_state::サーバー状態, storage::プロジェクト保管庫};
+use crate::{サーバー状態def::サーバー状態, storage::プロジェクト保管庫};
 
 pub async fn 楽曲一覧を返す(State(状態): State<サーバー状態>) -> Response {
     match 状態.保管庫().try_楽曲の一覧を読む() {

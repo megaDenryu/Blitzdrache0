@@ -2,36 +2,47 @@
 //! 統合テストがルーターを直接組み立てて使えるよう、状態とルーター構築だけを公開する。
 #![forbid(unsafe_code)]
 
-mod bake_editor_world;
-mod building_grid_store;
-mod chunk_height_supply;
+#[path = "エディターの世界の焼き込み.rs"]
+mod エディターの世界の焼き込み;
+#[path = "建物の格子の保存係def.rs"]
+mod 建物の格子の保存係def;
+#[path = "チャンクの高さの供給.rs"]
+mod チャンクの高さの供給;
 #[cfg(feature = "typescript")]
 mod contract;
 mod export;
-mod failure_response;
-mod health_contract;
-mod mother_height_cutout;
-mod normalized_app;
-mod project_info_contract;
-mod project_root;
-mod repository_root;
+#[path = "失敗の応答.rs"]
+mod 失敗の応答;
+#[path = "生存確認の契約.rs"]
+mod 生存確認の契約;
+#[path = "マザーハイトマップの切り抜き.rs"]
+mod マザーハイトマップの切り抜き;
+#[path = "経路正規化アプリdef.rs"]
+mod 経路正規化アプリdef;
+#[path = "プロジェクト情報の契約.rs"]
+mod プロジェクト情報の契約;
+#[path = "プロジェクトのルート.rs"]
+mod プロジェクトのルート;
+#[path = "リポジトリのルート.rs"]
+mod リポジトリのルート;
 mod resource;
 mod routes;
-mod server_state;
+#[path = "サーバー状態def.rs"]
+mod サーバー状態def;
 mod storage;
 #[path = "リポジトリの中のパスの宣言.rs"]
 mod リポジトリの中のパスの宣言;
 
-pub use building_grid_store::{建物の格子の保存Error, 建物の格子の保存係};
+pub use 建物の格子の保存係def::{建物の格子の保存Error, 建物の格子の保存係};
 #[cfg(feature = "typescript")]
 pub use contract::{契約ファイルの本文を組み立てる, 編集資源契約の本文を組み立てる};
 pub use export::{ソースアセット書き出しコマンド, 一棟だけの検証世界を書き出すコマンド, 世界ソース出力先, 出力世界名, 書き出しError, 書き出し結果};
-pub use health_contract::生存確認応答;
-pub use mother_height_cutout::高さの切り出しError;
-pub use normalized_app::経路正規化アプリ;
-pub use project_info_contract::プロジェクト情報応答;
-pub use project_root::{try_プロジェクトルートを解決する, プロジェクトルート};
-pub use repository_root::リポジトリルート;
+pub use 生存確認の契約::生存確認応答;
+pub use マザーハイトマップの切り抜き::高さの切り出しError;
+pub use 経路正規化アプリdef::経路正規化アプリ;
+pub use プロジェクト情報の契約::プロジェクト情報応答;
+pub use プロジェクトのルート::{try_プロジェクトルートを解決する, プロジェクトルート};
+pub use リポジトリのルート::リポジトリルート;
 pub use resource::{
     はめ口の値, コード進行, コード進行参照, チャンクの道路, チャンクの高さ編集, チャンク座標, チャンク構造, テンポの上限, テンポの下限, テンポを変える, トラックKind, トラックの格子, トラックの楽器を変える, トラックの進行の割り当てを変える,
     トラックの音量を変える, トラック定義, パターン, パターンID, パターンの小節数の上限, パターンの小節数を変える, パターンの打点を全部消す, パターンの表示名を変える, パターンの進行を変える, パターンを削除する, パターンを追加する, ベイ構造,
@@ -45,6 +56,6 @@ pub use resource::{
     道路点を挿入する, 道路点を移動する, 道路点を追加する, 音の並び, 音を伸ばす, 音量と効果の比の上限, 音量と効果の比の下限, 音高番号の上限, 音高番号の下限, 高さ場から等高線を導く, 高さ場から粗マスを導く,
 };
 pub use routes::ルーターを組み立てる;
-pub use server_state::サーバー状態;
+pub use サーバー状態def::サーバー状態;
 pub use storage::{チャンクのパス, ファイル保管庫, プロジェクトの中のパス, プロジェクト保管庫};
 pub use リポジトリの中のパスの宣言::リポジトリの中のパス;

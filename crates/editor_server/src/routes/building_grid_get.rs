@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::Path, extract::State, response::IntoResponse, response::Response};
 
-use crate::{failure_response::失敗応答を組み立てる, server_state::サーバー状態};
+use crate::{失敗の応答::失敗応答を組み立てる, サーバー状態def::サーバー状態};
 
 pub async fn 建物の格子を返す(State(状態): State<サーバー状態>, Path(識別子の文字列): Path<String>) -> Response {
     let 識別子 = match crate::resource::建物定義ID::try_new(識別子の文字列) {

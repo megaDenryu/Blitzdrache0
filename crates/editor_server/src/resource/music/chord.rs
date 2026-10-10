@@ -5,9 +5,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::check整数が範囲内であること;
-use super::super::validation_error::資源の確認Error;
-use super::value_range::{和音の根音の上限, 和音の根音の下限, 和音の続くステップ数の上限, 和音の続くステップ数の下限};
+use super::super::数値の確認::check整数が範囲内であること;
+use super::super::検証error::資源の確認Error;
+use super::値の範囲::{和音の根音の上限, 和音の根音の下限, 和音の続くステップ数の上限, 和音の続くステップ数の下限};
 
 /// 和音の種類とは、根音の上へ積む音程の組み合わせの名前のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

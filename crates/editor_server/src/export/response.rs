@@ -6,7 +6,7 @@ use axum::{
 };
 
 use super::error::書き出しError;
-use crate::failure_response::失敗応答を組み立てる;
+use crate::失敗の応答::失敗応答を組み立てる;
 
 impl IntoResponse for 書き出しError {
     fn into_response(self) -> Response {

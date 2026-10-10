@@ -5,10 +5,10 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::building_definition_id::建物定義ID;
-use super::numeric_check::{check有限であること, check正の有限数であること};
+use super::建物定義の識別子::建物定義ID;
+use super::数値の確認::{check有限であること, check正の有限数であること};
 use super::position::位置3次元;
-use super::validation_error::資源の確認Error;
+use super::検証error::資源の確認Error;
 
 /// 建物の配置とは、1件の建物をチャンクへ据える指定のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

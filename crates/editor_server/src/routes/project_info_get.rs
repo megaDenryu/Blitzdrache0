@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::State};
 
-use crate::{project_info_contract::プロジェクト情報応答, server_state::サーバー状態};
+use crate::{プロジェクト情報の契約::プロジェクト情報応答, サーバー状態def::サーバー状態};
 
 pub async fn プロジェクト情報を返す(State(状態): State<サーバー状態>) -> Json<プロジェクト情報応答> {
     Json(状態.プロジェクト情報().clone())

@@ -8,10 +8,10 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
-use super::world_layout_lookup::try_保存済み区画割りを読む;
+use super::世界の区画割りの参照::try_保存済み区画割りを読む;
 use crate::{
     resource::{チャンク座標, 地表材質の重み},
-    server_state::サーバー状態,
+    サーバー状態def::サーバー状態,
     storage::プロジェクト保管庫,
     storage::保存要求Error,
 };

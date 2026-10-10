@@ -5,11 +5,11 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::check整数が範囲内であること;
-use super::super::validation_error::資源の確認Error;
-use super::pattern_id::パターンID;
-use super::pattern_roster::パターンの名簿;
-use super::value_range::{曲の節の繰り返し回数の上限, 曲の節の繰り返し回数の下限};
+use super::super::数値の確認::check整数が範囲内であること;
+use super::super::検証error::資源の確認Error;
+use super::パターンの識別子::パターンID;
+use super::パターンの名簿::パターンの名簿;
+use super::値の範囲::{曲の節の繰り返し回数の上限, 曲の節の繰り返し回数の下限};
 
 /// 曲の節とは、1つのパターンを何回続けて鳴らすかの指定のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

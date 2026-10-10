@@ -5,9 +5,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::{check小数が範囲内であること, check整数が範囲内であること};
-use super::super::validation_error::資源の確認Error;
-use super::value_range::{遅延のステップ数の上限, 遅延のステップ数の下限, 音量と効果の比の上限, 音量と効果の比の下限};
+use super::super::数値の確認::{check小数が範囲内であること, check整数が範囲内であること};
+use super::super::検証error::資源の確認Error;
+use super::値の範囲::{遅延のステップ数の上限, 遅延のステップ数の下限, 音量と効果の比の上限, 音量と効果の比の下限};
 
 /// ミキサー設定とは、曲全体へまとめて掛かる音量と効果の量の指定のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]

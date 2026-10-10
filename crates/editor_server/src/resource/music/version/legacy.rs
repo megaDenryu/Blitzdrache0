@@ -3,9 +3,9 @@
 
 use serde::Deserialize;
 
-use super::super::chord_progression::コード進行;
+use super::super::コード進行def::コード進行;
 use super::super::mixer::ミキサー設定;
-use super::super::music_id::楽曲ID;
+use super::super::楽曲の識別子::楽曲ID;
 use super::super::section::曲の節;
 use super::super::track::トラック定義;
 use super::super::楽曲;

@@ -17,7 +17,7 @@ pub enum 書き出しError {
     高さ格子処理に失敗(#[from] blitz_asset_compiler::高さ格子エラー),
 
     #[error("マザーからの高さの切り出しに失敗した: {0}")]
-    マザーからの切り出しに失敗(#[from] crate::mother_height_cutout::高さの切り出しError),
+    マザーからの切り出しに失敗(#[from] crate::マザーハイトマップの切り抜き::高さの切り出しError),
 
     #[error("地表材質の重み格子の諸元または組み立てに失敗した: {0}")]
     地表材質の重み格子処理に失敗(#[from] blitz_asset_compiler::地表材質の重み格子エラー),

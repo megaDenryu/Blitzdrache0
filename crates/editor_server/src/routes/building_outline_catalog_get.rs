@@ -2,7 +2,7 @@
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 
-use crate::server_state::サーバー状態;
+use crate::サーバー状態def::サーバー状態;
 
 pub async fn 建物外形カタログを返す(State(状態): State<サーバー状態>) -> Response {
     match 状態.try_建物外形カタログの写しを取る() {

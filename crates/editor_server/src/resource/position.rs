@@ -3,8 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::numeric_check::check有限であること;
-use super::validation_error::資源の確認Error;
+use super::数値の確認::check有限であること;
+use super::検証error::資源の確認Error;
 
 /// 位置3次元とは、ワールド座標系でメートル単位の1点を表す値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]

@@ -6,10 +6,10 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::reference_resolution::コマンドの指し先の解決係;
-use crate::resource::music::value_range::ステップの位置の上限;
-use crate::resource::numeric_check::check整数が範囲内であること;
-use crate::resource::validation_error::資源の確認Error;
+use super::指し先の解決::コマンドの指し先の解決係;
+use crate::resource::music::値の範囲::ステップの位置の上限;
+use crate::resource::数値の確認::check整数が範囲内であること;
+use crate::resource::検証error::資源の確認Error;
 use crate::resource::パターンID;
 
 /// 打ち込みの対象とは、操作コマンドが作用する格子の1行を、パターンの名乗りとトラックの位置と行の位置で

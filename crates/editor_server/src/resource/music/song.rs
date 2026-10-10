@@ -5,18 +5,18 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::super::numeric_check::check整数が範囲内であること;
-use super::super::text_check::check文字列が空でないこと;
-use super::super::validation_error::資源の確認Error;
-use super::chord_progression::コード進行;
+use super::super::数値の確認::check整数が範囲内であること;
+use super::super::文字列の確認::check文字列が空でないこと;
+use super::super::検証error::資源の確認Error;
+use super::コード進行def::コード進行;
 use super::mixer::ミキサー設定;
-use super::music_id::楽曲ID;
+use super::楽曲の識別子::楽曲ID;
 use super::pattern::パターン;
-use super::pattern_roster::パターンの名簿;
-use super::progression_roster::進行の名簿;
+use super::パターンの名簿::パターンの名簿;
+use super::進行の名簿::進行の名簿;
 use super::section::曲の節;
 use super::track::トラック定義;
-use super::value_range::{テンポの上限, テンポの下限};
+use super::値の範囲::{テンポの上限, テンポの下限};
 
 pub const 楽曲の現在の形式版: u32 = 2;
 

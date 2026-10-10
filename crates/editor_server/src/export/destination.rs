@@ -7,8 +7,8 @@
 use blitz_asset_compiler::世界のソースのパス;
 use blitz_file::{相対ディレクトリパス, 絶対ファイルパス};
 
-use super::world_name::出力世界名;
-use crate::repository_root::リポジトリルート;
+use super::出力世界名def::出力世界名;
+use crate::リポジトリのルート::リポジトリルート;
 
 /// 世界ソース出力先とは、1回の書き出しが対象とする、世界名で決まる出力先ディレクトリのことである。
 pub struct 世界ソース出力先(世界のソースのパス);

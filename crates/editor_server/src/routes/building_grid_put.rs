@@ -6,7 +6,7 @@
 
 use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
-use crate::{building_grid_store::建物の格子の保存Error, failure_response::失敗応答を組み立てる, resource::建物の格子, server_state::サーバー状態};
+use crate::{建物の格子の保存係def::建物の格子の保存Error, 失敗の応答::失敗応答を組み立てる, resource::建物の格子, サーバー状態def::サーバー状態};
 
 pub async fn 建物の格子を保存する(State(状態): State<サーバー状態>, Path(識別子の文字列): Path<String>, 本文: Bytes) -> Response {
     match tokio::task::spawn_blocking(move || try_検査して保存する(&状態, &識別子の文字列, &本文)).await {

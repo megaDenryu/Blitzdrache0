@@ -6,7 +6,7 @@ use axum::{
 };
 
 use super::{保存要求Error, 読み込みError};
-use crate::failure_response::失敗応答を組み立てる;
+use crate::失敗の応答::失敗応答を組み立てる;
 
 impl IntoResponse for 読み込みError {
     fn into_response(self) -> Response {

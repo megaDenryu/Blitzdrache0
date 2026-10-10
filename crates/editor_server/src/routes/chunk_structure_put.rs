@@ -6,7 +6,7 @@ use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, respons
 
 use crate::{
     resource::{チャンク座標, チャンク構造, 建物外形カタログ, 見下ろし図の下書き, 資源の確認Error},
-    server_state::サーバー状態,
+    サーバー状態def::サーバー状態,
     storage::プロジェクト保管庫,
     storage::保存要求Error,
 };
