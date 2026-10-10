@@ -23,10 +23,12 @@ impl 画素件数 {
 
     /// 1件数える。上限で頭打ちにするのは、件数が巻き戻ると分布が別物になるためである。
     /// 前提: 1フレームの画素数は32ビット整数の上限より桁違いに少ない。
+    #[must_use]
     pub fn 増やす(&self) -> Self {
         Self(self.0.saturating_add(1))
     }
 
+    #[must_use]
     pub fn 足す(&self, 相手: Self) -> Self {
         Self(self.0.saturating_add(相手.0))
     }

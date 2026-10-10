@@ -26,6 +26,7 @@ impl 編集対象の見出し {
     }
 
     /// 大きさの文を置き換えた値を返す。
+    #[must_use]
     pub fn with大きさの文(&self, 文: impl Into<String>) -> Self {
         Self {
             大きさの文: Some(文.into()), ..self.clone()

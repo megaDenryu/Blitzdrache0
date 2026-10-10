@@ -22,21 +22,25 @@ impl 操作の表示に使う値 {
     }
 
     /// 選んでいるものの有無を替えた値を返す。
+    #[must_use]
     pub fn with選んでいるものの有無(self, 選んでいるものがあるか: bool) -> Self {
         Self { 選んでいるものがあるか, ..self }
     }
 
     /// 建物の選択の有無を替えた値を返す。
+    #[must_use]
     pub fn with建物の選択の有無(self, 建物を選んでいるか: bool) -> Self {
         Self { 建物を選んでいるか, ..self }
     }
 
     /// 地面に沿わせる働きの入り切りを替えた値を返す。
+    #[must_use]
     pub fn with地面に沿わせるか(self, 地面に沿わせているか: bool) -> Self {
         Self { 地面に沿わせているか, ..self }
     }
 
     /// 表示の値は次の履歴の項目を替えた値を返す。ファイルを開いていなければ項目の組が無い。
+    #[must_use]
     pub fn with次の履歴の項目(self, 次の履歴の項目: Option<次の履歴の項目>) -> Self {
         Self { 次の履歴の項目, ..self }
     }
