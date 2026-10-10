@@ -17,11 +17,11 @@ impl M不変Data for 水平の速度 {}
 impl MValueObject for 水平の速度 {}
 
 impl 水平の速度 {
-    pub fn 零() -> Self {
-        Self::成分から生成する(メートル毎秒::new(0.0), メートル毎秒::new(0.0))
+    pub fn zero() -> Self {
+        Self::from成分(メートル毎秒::new(0.0), メートル毎秒::new(0.0))
     }
 
-    pub fn 成分から生成する(東成分: メートル毎秒, 南成分: メートル毎秒) -> Self {
+    pub fn from成分(東成分: メートル毎秒, 南成分: メートル毎秒) -> Self {
         Self { 東成分, 南成分 }
     }
 
@@ -33,7 +33,7 @@ impl 水平の速度 {
     }
 
     /// この速度で刻みの時間だけ進む変位。天頂成分は0である。
-    pub fn 刻みぶんの変位を求める(&self, 刻み: 秒) -> 変位<ワールド> {
+    pub fn calc刻みぶんの変位(&self, 刻み: 秒) -> 変位<ワールド> {
         変位::from成分(self.東成分 * 刻み, メートル::new(0.0), self.南成分 * 刻み)
     }
 }
@@ -42,6 +42,6 @@ impl Add for 水平の速度 {
     type Output = Self;
 
     fn add(self, 右辺: Self) -> Self {
-        Self::成分から生成する(self.東成分 + 右辺.東成分, self.南成分 + 右辺.南成分)
+        Self::from成分(self.東成分 + 右辺.東成分, self.南成分 + 右辺.南成分)
     }
 }

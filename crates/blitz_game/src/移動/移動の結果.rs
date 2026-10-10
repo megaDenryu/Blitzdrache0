@@ -17,7 +17,7 @@ impl M不変Data for 胴体の移動の結果 {}
 impl MValueObject for 胴体の移動の結果 {}
 
 impl 胴体の移動の結果 {
-    pub(crate) fn 生成する(足元: 大域ワールド位置, 移動状態: 移動状態, 観測: 移動の観測) -> Self {
+    pub(crate) fn new(足元: 大域ワールド位置, 移動状態: 移動状態, 観測: 移動の観測) -> Self {
         Self { 足元, 移動状態, 観測 }
     }
 

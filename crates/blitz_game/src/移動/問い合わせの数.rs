@@ -10,11 +10,11 @@ impl M不変Data for 問い合わせ件数 {}
 impl MValueObject for 問い合わせ件数 {}
 
 impl 問い合わせ件数 {
-    pub fn 零() -> Self {
+    pub fn zero() -> Self {
         Self(0)
     }
 
-    pub fn 一件数える(self) -> Self {
+    pub fn calc一件数えた件数(self) -> Self {
         Self(self.0.saturating_add(1))
     }
 
