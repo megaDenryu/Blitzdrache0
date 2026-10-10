@@ -11,7 +11,7 @@ use crate::error::起動Error;
 
 impl スモーク実行 {
     /// 置き場のカタログを読み直し、起動時のシーンを読み込む。カタログに起動時のシーンが無ければ型付きのエラーを返す。
-    pub(crate) fn 起動時シーンを読み直す(&self) -> Result<シーンデータ, 起動Error> {
+    pub(crate) fn try_起動時シーンを読み直す(&self) -> Result<シーンデータ, 起動Error> {
         let カタログ = self.アセットの置き場.カタログのファイル().try_読み込む().map_err(起動Error::カタログ読込失敗)?;
         実行時シーンのファイル::fromカタログの安定id(&カタログ, &self.起動時シーンの安定id)
             .ok_or_else(|| 実行時シーンの読み込みError::カタログ未登録(self.起動時シーンの安定id.clone()))

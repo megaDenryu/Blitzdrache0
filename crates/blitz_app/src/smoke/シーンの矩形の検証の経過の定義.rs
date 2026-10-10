@@ -33,12 +33,12 @@ impl シーンの矩形の検証の経過 {
         Ok(())
     }
 
-    pub(crate) fn 原点を動かした圧縮前のhdrを比べる(&self, 今: &HDR読み戻し画像) -> Result<(), 起動Error> {
+    pub(crate) fn try_原点を動かした圧縮前のhdrを比べる(&self, 今: &HDR読み戻し画像) -> Result<(), 起動Error> {
         let 基準 = self.基準の圧縮前のhdr.as_ref().ok_or_else(|| 基準が未保存のエラーを作る("圧縮前のHDR"))?;
         シーンの矩形の画素の判定::check圧縮前のhdrがビットまで一致(基準, 今)
     }
 
-    pub(crate) fn 原点を動かした提示画像を比べる(&self, 今: 読み戻し画像, 今の矩形: シーンを描く矩形) -> Result<(), 起動Error> {
+    pub(crate) fn try_原点を動かした提示画像を比べる(&self, 今: 読み戻し画像, 今の矩形: シーンを描く矩形) -> Result<(), 起動Error> {
         let 基準 = self.基準の提示画像.as_ref().ok_or_else(|| 基準が未保存のエラーを作る("提示画像"))?;
         シーンの矩形の画素の判定::check矩形の中が一致し外が黒い(基準, &矩形つきの提示画像::try_new(今, 今の矩形)?)
     }

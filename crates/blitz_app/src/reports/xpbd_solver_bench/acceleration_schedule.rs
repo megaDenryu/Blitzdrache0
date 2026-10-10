@@ -14,7 +14,7 @@ const 重力の加速度: f32 = -9.8;
 const 外力の加速度: f32 = 20.0;
 const 外力を掛ける刻み数: u32 = 30;
 
-pub(super) fn 刻み幅() -> Result<刻み幅, 起動Error> {
+pub(super) fn try_刻み幅() -> Result<刻み幅, 起動Error> {
     Ok(刻み幅::try_new(秒::new(刻み幅の秒))?)
 }
 

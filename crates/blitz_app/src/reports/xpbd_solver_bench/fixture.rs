@@ -29,7 +29,7 @@ pub(super) struct 計測の題材 {
     pub(super) 前計算ミリ秒: f64,
 }
 
-pub(super) fn 題材を作る(指定: &XPBD並列方式計測の指定) -> Result<計測の題材, 起動Error> {
+pub(super) fn try_題材を作る(指定: &XPBD並列方式計測の指定) -> Result<計測の題材, 起動Error> {
     let 逆質量 = 逆キログラム::try_new(一点の逆質量)?;
     let コンプライアンス = コンプライアンス::try_new(コンプライアンスの値)?;
     let 生成の開始 = Instant::now();

@@ -75,6 +75,6 @@ impl 自己操作の配線 {
 
     /// 決めた自己操作のうちシェーダーまたはアセットの書き換えを適用する。
     pub(in crate::app) fn try_apply書き換え(&self, アクション: スモークアクション) -> Result<(), 起動Error> {
-        self.スモーク実行.as_ref().map_or(Ok(()), |実行| 実行.apply書き換え(アクション))
+        self.スモーク実行.as_ref().map_or(Ok(()), |実行| 実行.try_apply書き換え(アクション))
     }
 }

@@ -4,7 +4,7 @@
 pub(crate) struct 生成台帳の公開内容(Vec<u8>);
 
 impl 生成台帳の公開内容 {
-    pub(super) fn ファイルから読む(生成台帳: &blitz_file::絶対ファイルパス) -> Result<Self, std::io::Error> {
+    pub(super) fn try_ファイルから読む(生成台帳: &blitz_file::絶対ファイルパス) -> Result<Self, std::io::Error> {
         生成台帳.読む().map(Self)
     }
 }

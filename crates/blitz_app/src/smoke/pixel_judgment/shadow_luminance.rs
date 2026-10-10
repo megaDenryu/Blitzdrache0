@@ -17,10 +17,10 @@ const 影の輝度上限倍率: f32 = 0.7;
 const 影外最低輝度: f32 = 110.0;
 
 pub(super) fn check影の相対輝度(画像: &読み戻し画像) -> Result<(), 起動Error> {
-    let 影内輝度 = calc輝度(画像, 影内座標.0, 影内座標.1, "影内")?;
+    let 影内輝度 = try_calc輝度(画像, 影内座標.0, 影内座標.1, "影内")?;
     let mut 影外最小 = f32::MAX;
     for (番号, (x, y)) in 影外座標一覧.into_iter().enumerate() {
-        let 輝度 = calc輝度(画像, x, y, "影外")?;
+        let 輝度 = try_calc輝度(画像, x, y, "影外")?;
         println!("[smoke] 影外{}({x},{y})の輝度: {輝度:.1}", 番号 + 1);
         if 輝度 < 影外最低輝度 {
             return Err(起動Error::ピクセル判定失敗(format!("影外{}({x},{y})の輝度{輝度:.1}が下限{影外最低輝度}未満(床が照らされていない可能性)", 番号 + 1)));
@@ -38,7 +38,7 @@ pub(super) fn check影の相対輝度(画像: &読み戻し画像) -> Result<(),
     }
 }
 
-fn calc輝度(画像: &読み戻し画像, x: u32, y: u32, ラベル: &str) -> Result<f32, 起動Error> {
+fn try_calc輝度(画像: &読み戻し画像, x: u32, y: u32, ラベル: &str) -> Result<f32, 起動Error> {
     let Some(実測) = 画像.ピクセル(x, y) else {
         return Err(起動Error::ピクセル判定失敗(format!("{ラベル}: 座標({x},{y})が画像範囲外だった")));
     };

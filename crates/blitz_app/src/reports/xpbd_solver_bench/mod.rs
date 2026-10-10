@@ -25,7 +25,7 @@ use crate::cli::XPBD並列方式計測の指定;
 use crate::error::起動Error;
 
 pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計測の指定) -> ExitCode {
-    match 報告する(指定) {
+    match try_報告する(指定) {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
             eprintln!("XPBDの並列方式の計測の報告に失敗した: {誤り}");
@@ -34,10 +34,10 @@ pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計
     }
 }
 
-fn 報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動Error> {
+fn try_報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動Error> {
     let シェーダー = crate::embedded_xpbd_shaders::try_埋め込みxpbdシェーダーを生成する()?;
-    let 題材 = fixture::題材を作る(指定)?;
-    let 刻み幅 = acceleration_schedule::刻み幅()?;
+    let 題材 = fixture::try_題材を作る(指定)?;
+    let 刻み幅 = acceleration_schedule::try_刻み幅()?;
     let 条件 = XPBD計測の条件 {
         方式: 指定.方式,
         反復回数: 指定.反復回数,
@@ -53,8 +53,8 @@ fn 報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起動Er
     let 一回目 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &条件, &シェーダー)?;
     let 二回目 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &条件, &シェーダー)?;
     let 比較用 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &比較の条件, &シェーダー)?;
-    let 参照 = cpu_reference::参照計算を回す(&題材, 指定.方式, 指定.刻み数, 指定.反復回数, 刻み幅)?;
-    let 比較用の参照 = cpu_reference::参照計算を回す(&題材, 指定.方式, 指定.比較の刻み数, 指定.反復回数, 刻み幅)?;
+    let 参照 = cpu_reference::try_参照計算を回す(&題材, 指定.方式, 指定.刻み数, 指定.反復回数, 刻み幅)?;
+    let 比較用の参照 = cpu_reference::try_参照計算を回す(&題材, 指定.方式, 指定.比較の刻み数, 指定.反復回数, 刻み幅)?;
     let 突き合わせ = comparison::突き合わせる(&題材, &一回目, &二回目, &参照);
     let 短い突き合わせ = comparison::突き合わせる(&題材, &比較用, &比較用, &比較用の参照);
     lines::検証を出す(&[&一回目, &二回目, &比較用]);

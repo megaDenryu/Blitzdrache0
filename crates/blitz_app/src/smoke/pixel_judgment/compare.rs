@@ -6,7 +6,7 @@ use super::expected_color::許容誤差;
 use super::srgb_convert::to_srgb8bit相当;
 use crate::error::起動Error;
 
-pub(super) fn 比較する(画像: &読み戻し画像, x: u32, y: u32, 期待線形色: [f32; 3], ラベル: &str) -> Result<(), 起動Error> {
+pub(super) fn try_比較する(画像: &読み戻し画像, x: u32, y: u32, 期待線形色: [f32; 3], ラベル: &str) -> Result<(), 起動Error> {
     let Some(実測) = 画像.ピクセル(x, y) else {
         return Err(起動Error::ピクセル判定失敗(format!("{ラベル}: 座標({x},{y})が画像範囲外だった")));
     };
