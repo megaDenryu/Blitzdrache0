@@ -3,7 +3,7 @@
 //! このクレートが持つのは、役割の名前と、役割が取る型引数の数だけである。この2つは関数の役割の宣言という宣言の形を決める。
 //! 型引数の位置ごとにどの設計の関係を出すかは役割の定義の知識であり、`定義の式` の規則が持つ。
 //! 役割の型を定義するモジュールの在り処は抽出器が知ることであり、このクレートは持たない。
-//! 参照: `crates/blitz_design/src/function_role.rs`・`crates/blitz_design/src/状態遷移関数.rs`・`crates/blitz_design/src/出来事も失敗も無い状態遷移関数.rs`・`crates/blitz_design/src/問い合わせを伴う関数.rs`・
+//! 参照: `crates/blitz_design/src/関数の役割.rs`・`crates/blitz_design/src/状態遷移関数.rs`・`crates/blitz_design/src/出来事も失敗も無い状態遷移関数.rs`・`crates/blitz_design/src/問い合わせを伴う関数.rs`・
 //! `crates/blitz_design/src/ステートマシンを通さない書き換え関数.rs`。
 
 /// 関数の設計上の役割。

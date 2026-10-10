@@ -22,7 +22,7 @@ mod tests {
     #[test]
     fn 正本のファイルのパスだけを正本と答える() {
         assert!(設計解釈マーカーの正本のファイルか(Path::new("crates/blitz_design/src/設計解釈マーカー.rs")));
-        assert!(!設計解釈マーカーの正本のファイルか(Path::new("crates/blitz_design/src/function_role.rs")));
+        assert!(!設計解釈マーカーの正本のファイルか(Path::new("crates/blitz_design/src/関数の役割.rs")));
         assert!(!設計解釈マーカーの正本のファイルか(Path::new("crates/blitz_esca/src/marker.rs")));
     }
 }
