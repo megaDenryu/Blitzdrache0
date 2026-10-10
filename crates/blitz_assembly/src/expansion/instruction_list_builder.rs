@@ -14,18 +14,18 @@ pub(crate) struct 指示の並びの組み手 {
 }
 
 impl 指示の並びの組み手 {
-    pub(crate) fn 空から始める() -> Self {
+    pub(crate) fn empty() -> Self {
         Self { 指示一覧: Vec::new() }
     }
 
     /// 指示を1つ積み、そこで据わる部品の番号を返す。根が0であるため、番号は積んだ後の件数と等しい。
     pub(crate) fn 接合を1つ積む(&mut self, 指示: 接合の指示) -> 据えた部品の番号 {
         self.指示一覧.push(指示);
-        据えた部品の番号::番号から生成する(self.指示一覧.len())
+        据えた部品の番号::from番号(self.指示一覧.len())
     }
 
     /// 組み立てた指示の列を取り出して閉じる。以降この組み手は使えない。
-    pub(crate) fn 指示一覧へ畳む(self) -> Vec<接合の指示> {
+    pub(crate) fn into指示一覧(self) -> Vec<接合の指示> {
         self.指示一覧
     }
 }

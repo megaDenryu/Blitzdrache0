@@ -79,7 +79,7 @@ pub(super) fn check部品識別子(文字列: &str) -> Result<部品ID, String> 
 }
 
 fn 指定を組む(はめ口の文字列: &str, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<はめ口の指定, String> {
-    はめ口の指定::生成する(check接合点名(はめ口の文字列)?, 候補一覧).map_err(|誤り| 誤り.to_string())
+    はめ口の指定::try_new(check接合点名(はめ口の文字列)?, 候補一覧).map_err(|誤り| 誤り.to_string())
 }
 
 fn 壁をはめる(部品の識別子: &str, 外面の飾り: 壁の外面の飾りの指定) -> Result<はめ口へ入れるもの, String> {

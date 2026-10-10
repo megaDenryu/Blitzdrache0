@@ -18,7 +18,7 @@ pub struct 部品ごとの配置 {
 }
 
 impl 部品ごとの配置 {
-    pub(super) fn 識別子から空で始める(識別子: 部品ID) -> Self {
+    pub(super) fn from識別子(識別子: 部品ID) -> Self {
         Self { 識別子, 配置一覧: Vec::new() }
     }
 

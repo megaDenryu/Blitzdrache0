@@ -36,7 +36,7 @@ pub struct 部品ごとの配置表 {
 }
 
 impl 部品ごとの配置表 {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn empty() -> Self {
         Self { 据えた順: Vec::new() }
     }
 
@@ -56,7 +56,7 @@ impl 部品ごとの配置表 {
             match 一覧.iter_mut().find(|項目| 項目.識別子() == 据えた.識別子()) {
                 Some(項目) => 項目.配置を1件足す(据えた.配置()),
                 None => {
-                    let mut 項目 = 部品ごとの配置::識別子から空で始める(据えた.識別子().clone());
+                    let mut 項目 = 部品ごとの配置::from識別子(据えた.識別子().clone());
                     項目.配置を1件足す(据えた.配置());
                     一覧.push(項目);
                 }

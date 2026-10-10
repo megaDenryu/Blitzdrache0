@@ -23,17 +23,17 @@ const 幹の節数の値: usize = 3;
 const 生え口の名前一覧: [&str; 3] = ["生え口1", "生え口2", "生え口3"];
 
 pub(super) fn 木の並びの展開の種() -> 生成の種 {
-    生成の種::値から生成する(種の値)
+    生成の種::from値(種の値)
 }
 
 pub(super) fn 樫の木の規則() -> Result<組み立て規則, String> {
-    let 規則 = 木の規則::生成する(
+    let 規則 = 木の規則::new(
         幹の指定 {
             部品: check部品識別子("Mod_Tree_Oak_Trunk_Segment")?,
             基部: check接合点名("幹基部")?,
             頂部: check接合点名("幹頂部")?,
         },
-        幹の節数::生成する(幹の節数の値).map_err(|誤り| 誤り.to_string())?,
+        幹の節数::try_new(幹の節数の値).map_err(|誤り| 誤り.to_string())?,
         節ごとの枝の候補を組む()?,
         枝の指定 {
             部品: check部品識別子("Mod_Tree_Oak_Branch_Large")?,
@@ -56,7 +56,7 @@ fn 節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, Strin
             生え口: check接合点名(文字列)?
         });
     }
-    節ごとの枝の候補::生成する(候補一覧).map_err(|誤り| 誤り.to_string())
+    節ごとの枝の候補::try_new(候補一覧).map_err(|誤り| 誤り.to_string())
 }
 
 fn check接合点名(文字列: &str) -> Result<接合点名, String> {

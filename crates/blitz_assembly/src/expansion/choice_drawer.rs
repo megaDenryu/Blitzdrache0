@@ -15,13 +15,13 @@ pub(super) struct 候補を引く器 {
 }
 
 impl 候補を引く器 {
-    pub(super) fn 種と用途から始める(種: 生成の種, 用途: 展開の用途) -> Self {
+    pub(super) fn from種と用途(種: 生成の種, 用途: 展開の用途) -> Self {
         Self { 種, 用途, 通し番号: 0 }
     }
 
     /// 次の0以上1未満の値を引き、通し番号を1つ進める。
-    pub(super) fn 次の値を引く(&mut self) -> f32 {
-        let 値 = self.種.混合の生成器を作る().calc零以上一未満の値(self.通し番号, self.用途.番号());
+    pub(super) fn calc次の値(&mut self) -> f32 {
+        let 値 = self.種.to混合の生成器().calc零以上一未満の値(self.通し番号, self.用途.番号());
         self.通し番号 += 1;
         値
     }

@@ -7,7 +7,7 @@
 use blitz_math::メートル;
 
 use super::super::part::部品ID;
-use super::choice_index::添字へ写す;
+use super::choice_index::calc添字;
 use super::error_rule::規則エラー;
 use crate::joint::{接合点名, 法線方向のずらし};
 
@@ -31,7 +31,7 @@ pub struct 壁面の指定 {
 }
 
 impl 壁面の指定 {
-    pub fn 生成する(接合点: 接合点名, 候補一覧: Vec<壁面の飾り>) -> Result<Self, 規則エラー> {
+    pub fn try_new(接合点: 接合点名, 候補一覧: Vec<壁面の飾り>) -> Result<Self, 規則エラー> {
         if 候補一覧.is_empty() {
             return Err(規則エラー::壁面の候補が空である { 接合点の名前: 接合点 });
         }
@@ -43,8 +43,8 @@ impl 壁面の指定 {
     }
 
     /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確かめてあるため、必ず1つ選べる。
-    pub(super) fn 値から選ぶ(&self, 零以上一未満: f32) -> &壁面の飾り {
-        let 添字 = 添字へ写す(零以上一未満, self.候補一覧.len());
+    pub(super) fn find候補(&self, 零以上一未満: f32) -> &壁面の飾り {
+        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
         match self.候補一覧.get(添字) {
             Some(候補) => 候補,
             None => panic!("候補が空でないという不変条件に違反した"),

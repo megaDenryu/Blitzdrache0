@@ -14,7 +14,7 @@
 //! 参照: `_doc/設計/部品カタログと接合点.md`「骨格と壁の対、扉の対」
 
 use super::super::part::部品ID;
-use super::choice_index::添字へ写す;
+use super::choice_index::calc添字;
 use super::error_rule::規則エラー;
 use super::frame_ornament::壁の外面の飾りの指定;
 use super::instruction::{据えた部品の番号, 接合の指示};
@@ -43,7 +43,7 @@ impl はめ口へ入れるもの {
 
     /// 名指した骨格の名指したはめ口へこの候補を入れる指示。入れない候補では指示が1件も出ない。
     /// **一致の様式であるため、面上の位置は中心のほかに置きようがない。**
-    pub(super) fn 指示にする(&self, 親: 据えた部品の番号, はめ口: &接合点名) -> Option<接合の指示> {
+    pub(super) fn to接合の指示(&self, 親: 据えた部品の番号, はめ口: &接合点名) -> Option<接合の指示> {
         let Self::壁をはめる { 部品, 外枠, 法線方向のずらし, .. } = self else {
             return None;
         };
@@ -66,7 +66,7 @@ pub struct はめ口の指定 {
 }
 
 impl はめ口の指定 {
-    pub fn 生成する(はめ口: 接合点名, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<Self, 規則エラー> {
+    pub fn try_new(はめ口: 接合点名, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<Self, 規則エラー> {
         if 候補一覧.is_empty() {
             return Err(規則エラー::はめ口の候補が空である { はめ口の名前: はめ口 });
         }
@@ -78,8 +78,8 @@ impl はめ口の指定 {
     }
 
     /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確かめてあるため、必ず1つ選べる。
-    pub(super) fn 値から選ぶ(&self, 零以上一未満: f32) -> &はめ口へ入れるもの {
-        let 添字 = 添字へ写す(零以上一未満, self.候補一覧.len());
+    pub(super) fn find候補(&self, 零以上一未満: f32) -> &はめ口へ入れるもの {
+        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
         match self.候補一覧.get(添字) {
             Some(候補) => 候補,
             None => panic!("候補が空でないという不変条件に違反した"),

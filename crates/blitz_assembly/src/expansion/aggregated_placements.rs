@@ -19,7 +19,7 @@ pub struct 部品ごとの配置の集約 {
 }
 
 impl 部品ごとの配置の集約 {
-    pub fn 空から始める() -> Self {
+    pub fn empty() -> Self {
         Self { 項目一覧: Vec::new() }
     }
 
@@ -49,7 +49,7 @@ impl 部品ごとの配置の集約 {
         let 位置 = match self.項目一覧.iter().position(|項目| 項目.識別子() == 識別子) {
             Some(位置) => 位置,
             None => {
-                self.項目一覧.push(部品ごとの配置::識別子から空で始める(識別子.clone()));
+                self.項目一覧.push(部品ごとの配置::from識別子(識別子.clone()));
                 self.項目一覧.len() - 1
             }
         };

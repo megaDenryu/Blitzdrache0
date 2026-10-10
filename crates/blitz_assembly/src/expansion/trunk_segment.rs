@@ -12,7 +12,7 @@ pub struct 幹の節数(usize);
 
 impl 幹の節数 {
     /// 零を拒む。根の1節は必ず据わるため、節数の下限は1である。
-    pub fn 生成する(節数: usize) -> Result<Self, 規則エラー> {
+    pub fn try_new(節数: usize) -> Result<Self, 規則エラー> {
         if 節数 == 0 {
             return Err(規則エラー::幹の節数が零である);
         }
