@@ -9,7 +9,7 @@ const 項目一覧: [未是正の自由関数; 14] = [
     未是正の自由関数::new("blitz_asset_compiler/src/loader/contract/archetype_fixture.rs", "原型の文書jsonを作る", "原型の文書の指定"),
     未是正の自由関数::new("blitz_asset_compiler/src/loader/contract/fixture_json.rs", "文書jsonを作る", "文書の指定"),
     未是正の自由関数::new("blitz_asset_compiler/src/runtime_compilation/world/assembled_scatter_declaration.rs", "指定を1件作る", "部品で組む散布の宣言"),
-    未是正の自由関数::new("blitz_collision/src/height_field/segment_query_fixture.rs", "当たりを求める", "検査用の四隅の供給元"),
+    未是正の自由関数::new("blitz_collision/src/height_field/segment_query_fixture.rs", "calc当たり", "検査用の四隅の供給元"),
     未是正の自由関数::new("blitz_engine/src/streaming/chunk_ledger/eviction.rs", "目標使用量", "チャンク台帳"),
     未是正の自由関数::new("blitz_engine/src/streaming/chunk_ledger/eviction.rs", "退避を計画する", "チャンク台帳"),
     未是正の自由関数::new("blitz_engine/src/streaming/chunk_ledger/eviction_victim.rs", "次の犠牲を選ぶ", "チャンク台帳"),
