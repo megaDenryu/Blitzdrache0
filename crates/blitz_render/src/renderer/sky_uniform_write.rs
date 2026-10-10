@@ -9,7 +9,7 @@ use super::レンダラー;
 use crate::error::{レンダラーError, 空Error};
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::uniform::sky_write_order::{空パス定数の書込指示, try_calc空パス定数の書込指示};
+use crate::vulkan::uniform::sky_write_order::{try_calc空パス定数の書込指示, 空パス定数の書込指示};
 use crate::vulkan::uniform::空パス定数内容;
 
 impl レンダラー {

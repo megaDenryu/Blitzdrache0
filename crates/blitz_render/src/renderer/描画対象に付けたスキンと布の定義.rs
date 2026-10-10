@@ -25,6 +25,7 @@ use crate::error::{レンダラーError, 布Error};
 use crate::frame_input::布フレーム入力;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
+use crate::vulkan::frame::{布シャドウ描画入力, 布描画の外部資源, 布描画入力};
 use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 use crate::vulkan::skinning::スキニングの資源;
 use crate::vulkan::sync::フレームスロット添字;
@@ -105,18 +106,18 @@ impl 描画対象に付けたスキンと布 {
     // 布の1フレーム描画入力。布を付けていなければ`None`である。布が束縛する布専用シャドウは布一式の外にあるため、呼び出し元が集めて渡す。
     // シャドウ側もシーン側も描画対象からセットを借りないため、束が1つも無いフレームでも布は同じ位置に描かれる。
     pub(in crate::renderer) fn try_to布描画入力(
-        &self, フレーム添字: フレームスロット添字, 布入力: Option<&布フレーム入力>, 相対の基準原点: カメラ相対の基準原点, シャドウ: Option<vulkan::frame::布シャドウ描画入力>
-    ) -> Result<Option<vulkan::frame::布描画入力>, レンダラーError> {
+        &self,
+        フレーム添字: フレームスロット添字,
+        布入力: Option<&布フレーム入力>,
+        基準原点: カメラ相対の基準原点,
+        シャドウ: Option<布シャドウ描画入力>,
+    ) -> Result<Option<布描画入力>, レンダラーError> {
         let Some(一式) = self.布() else {
             return Ok(None);
         };
-        let Some(布入力) = 布入力 else {
-            return Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into());
-        };
-        let Some(シャドウ) = シャドウ else {
-            return Err(布Error::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()).into());
-        };
-        Ok(Some(一式.to描画入力(フレーム添字, 布入力, 相対の基準原点, vulkan::frame::布描画の外部資源 { シャドウ })))
+        let 布入力 = 布入力.ok_or_else(|| 布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()))?;
+        let シャドウ = シャドウ.ok_or_else(|| 布Error::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()))?;
+        Ok(Some(一式.to描画入力(フレーム添字, 布入力, 基準原点, 布描画の外部資源 { シャドウ })))
     }
 
     // その番号の描画束の描画対象へスキンを付けているか。スキンを付けた束は差し替えられない。
