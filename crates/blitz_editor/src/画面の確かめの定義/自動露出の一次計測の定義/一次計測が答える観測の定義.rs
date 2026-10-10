@@ -17,7 +17,7 @@ impl M観測結果 for 落ち着くまでの経過 {}
 
 impl 落ち着くまでの経過 {
     /// 区間の始まりから数えた描画の数と経過時間から作る。
-    pub(crate) fn 生成する(描画の数: usize, 経過時間: Duration) -> Self {
+    pub(crate) fn new(描画の数: usize, 経過時間: Duration) -> Self {
         Self { 描画の数, 経過時間 }
     }
 
@@ -44,7 +44,7 @@ impl M観測結果 for 補正段の範囲 {}
 
 impl 補正段の範囲 {
     /// 補正段1つだけの範囲。
-    pub(crate) fn 補正段1つから作る(補正段: 露出補正段) -> Self {
+    pub(crate) fn from補正段1つ(補正段: 露出補正段) -> Self {
         Self { 最小: 補正段, 最大: 補正段 }
     }
 

@@ -13,7 +13,7 @@ impl MValueObject for 通しの確かめの食い違い {}
 
 impl 通しの確かめの食い違い {
     /// 説明の文から作る。
-    pub(crate) fn 生成する(説明: impl Into<String>) -> Self {
+    pub(crate) fn new(説明: impl Into<String>) -> Self {
         Self { 説明: 説明.into() }
     }
 

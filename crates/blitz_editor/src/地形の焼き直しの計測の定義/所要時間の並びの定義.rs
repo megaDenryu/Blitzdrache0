@@ -29,7 +29,7 @@ impl 所要時間の並び {
     }
 
     /// 並びを手放して、中央値と上位1パーセントの値と最大を求める。1件も無ければ無い。
-    pub(crate) fn 中央値と上位1パーセントと最大を求める(mut self) -> Option<中央値と上位1パーセントと最大> {
+    pub(crate) fn calc中央値と上位1パーセントと最大(mut self) -> Option<中央値と上位1パーセントと最大> {
         let 標本 = 昇順に並べた標本List::from値一覧を並べ替え(&mut self.並び);
         let 規則 = 順位から添字を選ぶ規則::最後の添字を基準にした四捨五入;
         Some(中央値と上位1パーセントと最大 {
@@ -85,8 +85,8 @@ mod tests {
         let mut 並び = 所要時間の並び::default();
         (1..=200).rev().for_each(|ミリ| 並び.足す(Duration::from_millis(ミリ)));
         assert_eq!(並び.長さを超えた件数(Duration::from_millis(190)), 10);
-        let 結果 = 並び.中央値と上位1パーセントと最大を求める().unwrap();
+        let 結果 = 並び.calc中央値と上位1パーセントと最大().unwrap();
         assert_eq!(結果.表記(), "中央値101.000ミリ秒・上位1パーセント198.000ミリ秒・最大200.000ミリ秒");
-        assert!(所要時間の並び::default().中央値と上位1パーセントと最大を求める().is_none());
+        assert!(所要時間の並び::default().calc中央値と上位1パーセントと最大().is_none());
     }
 }

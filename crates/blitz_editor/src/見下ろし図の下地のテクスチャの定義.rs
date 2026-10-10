@@ -27,7 +27,7 @@ pub(crate) struct 見下ろし図の下地のテクスチャ {
 }
 
 impl 見下ろし図の下地のテクスチャ {
-    pub(crate) fn 何も作っていない() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             テクスチャ: None,
             表示内容を作ったチャンク: None,

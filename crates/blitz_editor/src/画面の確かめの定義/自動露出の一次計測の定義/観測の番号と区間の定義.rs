@@ -18,7 +18,7 @@ impl 観測の番号 {
     pub(crate) const 最初: Self = Self(0);
 
     /// 記録した観測の件数を、次に記録する観測の番号にする。
-    pub(super) fn 記録の件数から作る(件数: usize) -> Self {
+    pub(super) fn from記録の件数(件数: usize) -> Self {
         Self(件数)
     }
 }

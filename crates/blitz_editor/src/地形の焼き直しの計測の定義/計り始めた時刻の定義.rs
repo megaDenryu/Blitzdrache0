@@ -20,7 +20,7 @@ impl 計り始めた時刻 {
     }
 
     /// 呼び出し側が先に読んだ時刻から区間を測り始める。区間の始めがイベントループの出来事を受けた時刻であるときに使う。
-    pub(crate) fn 時刻から計り始める(時刻: Instant) -> Self {
+    pub(crate) fn from時刻(時刻: Instant) -> Self {
         Self(時刻)
     }
 

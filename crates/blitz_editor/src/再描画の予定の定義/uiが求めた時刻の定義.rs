@@ -15,7 +15,7 @@ impl MValueObject for UIが求めた時刻 {}
 
 impl UIが求めた時刻 {
     /// 時間を置いた再描画を求めていない値。
-    pub(super) fn 無し() -> Self {
+    pub(super) fn empty() -> Self {
         Self(None)
     }
 
@@ -25,7 +25,7 @@ impl UIが求めた時刻 {
     }
 
     /// eguiの再描画の要求を受けた値。時間を置く要求は、すでに受けた要求と早い方を残す。待つ時刻が表せないほど先なら、要求が無いのと同じに扱う。直ちに描き直す要求は時刻を持たないため、受けても値を変えない(描き直しは再描画の予定が受ける)。
-    pub(super) fn 要求を受けた値(self, 要求: 再描画の要求, 今: Instant) -> Self {
+    pub(super) fn with要求(self, 要求: 再描画の要求, 今: Instant) -> Self {
         let 再描画の要求::待つ(待ち時間) = 要求 else {
             return self;
         };

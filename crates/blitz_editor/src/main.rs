@@ -72,7 +72,7 @@ fn main() -> ExitCode {
 
 // 起動の引数を読み、待機型のイベントループを回して、ウィンドウが閉じられた後の終わり方を返す。
 fn エディターを開いて閉じられるまで待つ() -> Result<閉じた後の終わり方, エディターが止まった理由> {
-    let 指定 = 起動の指定::起動の引数から読む(std::env::args().skip(1)).map_err(エディターの起動エラー::from)?;
+    let 指定 = 起動の指定::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動エラー::from)?;
     let イベントループ = EventLoop::new().map_err(エディターの起動エラー::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
     let mut ウィンドウ = エディターのウィンドウ::開く前(指定);

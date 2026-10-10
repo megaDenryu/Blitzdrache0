@@ -47,7 +47,7 @@ impl エディター {
         let Some(確かめ) = self.動作の種類.画面の確かめmut() else {
             return Ok(());
         };
-        let Some(開いた) = self.ファイル.開いているファイル().filter(|_| 確かめ.通しの確かめを見る().地面の絵を確かめる番か()) else {
+        let Some(開いた) = self.ファイル.開いているファイル().filter(|_| 確かめ.通しの確かめ().地面の絵を確かめる番か()) else {
             return Ok(());
         };
         if let Some(観測) = self.シーンビュー.矩形の中心の地面の絵を観測する(開いた.ファイル())? {

@@ -18,7 +18,7 @@ impl M観測結果 for GPUメモリの標本 {}
 
 impl GPUメモリの標本 {
     /// レンダラーのGPUメモリ統計から、確保数と用途を合わせた確保量を読む。
-    pub(crate) fn 統計から読む(統計: &GPUメモリ統計) -> Self {
+    pub(crate) fn from統計(統計: &GPUメモリ統計) -> Self {
         Self {
             確保数: 統計.現在確保数(),
             確保量のバイト数: 統計.用途別確保量().iter().map(|用途| 用途.バイト数()).sum(),
