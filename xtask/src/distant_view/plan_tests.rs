@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::plan::{実行の別, 引数を読む, check構図};
+use super::plan::{実行の別, try_引数を読む, check構図};
 use crate::acceptance::{検収の実行名, 終了時報告};
 
 #[test]
@@ -23,7 +23,7 @@ fn 全ての実行の別を一つずつ受け付ける() {
         ("--print-plan", 実行の別::計画を表示する),
         ("--judge", 実行の別::判定する),
     ] {
-        assert_eq!(引数を読む(&[文字列.to_string()]).unwrap(), 期待);
+        assert_eq!(try_引数を読む(&[文字列.to_string()]).unwrap(), 期待);
     }
 }
 
@@ -45,7 +45,7 @@ fn 後処理なしの採取だけが後処理を切る() {
 #[test]
 fn 複数の実行指定を拒む() {
     let 引数 = ["--capture-reference".to_string(), "--capture-candidate".to_string()];
-    assert!(引数を読む(&引数).is_err());
+    assert!(try_引数を読む(&引数).is_err());
 }
 
 #[test]

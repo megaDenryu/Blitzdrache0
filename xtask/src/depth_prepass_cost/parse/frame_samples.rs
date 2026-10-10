@@ -27,11 +27,11 @@ pub(crate) struct 生標本の読み取り {
     pub(crate) 生値一覧: Vec<フレーム別の生値>,
 }
 
-pub(crate) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収Error> {
+pub(crate) fn try_読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収Error> {
     let 窓の標本数 = 報告.try_見出しの1行(&見出し)?.try_鍵に結ばれた数(&窓の標本数の鍵, 鍵に値が結ばれる形::等号の後ろが値である)?;
     let mut 生値一覧 = Vec::new();
     for 行 in 報告.見出しで始まる行の一覧(&生値の行の見出し) {
-        生値一覧.push(一行を読む(&行)?);
+        生値一覧.push(try_一行を読む(&行)?);
     }
     if 生値一覧.is_empty() {
         return Err(生値の行の判定名(条件名).あるはずのものが無い破れ().into());
@@ -39,7 +39,7 @@ pub(crate) fn 読む(報告: &終了時報告, 条件名: &str) -> Result<生標
     Ok(生標本の読み取り { 窓の標本数, 生値一覧 })
 }
 
-fn 一行を読む(行: &報告の行) -> Result<フレーム別の生値, 検収Error> {
+fn try_一行を読む(行: &報告の行) -> Result<フレーム別の生値, 検収Error> {
     let 判定名 = 生値の1行の判定名(行);
     let 語一覧: Vec<&str> = 行.原文().trim_start().split('\t').collect();
     判定名.try_一致を課す(語一覧.len(), 生値の行の語の数)?;

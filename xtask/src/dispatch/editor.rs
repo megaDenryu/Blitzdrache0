@@ -12,8 +12,8 @@ use crate::エディターの画面の確かめ;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
-        "editor" => Some(to終了コード(editor::エディターサーバーを起動する(引数一覧))),
-        "building-outline-catalog" => Some(to終了コード(building_outline_catalog::建物外形カタログを書き出す(引数一覧))),
+        "editor" => Some(to終了コード(editor::try_エディターサーバーを起動する(引数一覧))),
+        "building-outline-catalog" => Some(to終了コード(building_outline_catalog::try_建物外形カタログを書き出す(引数一覧))),
         "bake-building" => Some(bake_building::建物1棟を焼いて起動する(引数一覧)),
         "contract-export" => Some(to終了コード(contract_export::try_型契約を書き出す())),
         "installer" => Some(to終了コード(

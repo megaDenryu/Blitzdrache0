@@ -58,7 +58,7 @@ impl 散布の幾何の実測 {
         実測
     }
 
-    pub(super) fn 課す(&self) -> Result<String, 判定Error> {
+    pub(super) fn try_課す(&self) -> Result<String, 判定Error> {
         let 文字列 = self.文字列();
         幾何契約の判定名("幾何が背景へ変わった画素", &文字列).try_零件であることを課す(self.幾何が消えた)?;
         幾何契約の判定名("有限でない深度の画素", &文字列).try_零件であることを課す(self.非有限)?;

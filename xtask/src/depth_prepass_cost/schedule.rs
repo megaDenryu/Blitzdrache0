@@ -43,7 +43,7 @@ pub(super) struct 実行条件 {
 
 impl 実行条件 {
     /// この条件の実行を指す名前。条件の名前は1文字のASCIIであり、そのまま書き出しの基準名になる。
-    pub(super) fn 実行名を組む(&self, 前置き: &str) -> Result<検収の実行名, 検収Error> {
+    pub(super) fn try_実行名を組む(&self, 前置き: &str) -> Result<検収の実行名, 検収Error> {
         検収の実行名::try_new(&format!("{前置き}_{}", self.名前))
     }
 }

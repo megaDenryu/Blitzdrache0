@@ -21,13 +21,13 @@ pub(super) struct 検収画像 {
 }
 
 impl 検収画像 {
-    pub(super) fn 読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りError> {
+    pub(super) fn try_読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りError> {
         let 名前の破れ = |理由: 名前の生成Error| 採取の読み取りError::名前をファイル名にできない { 名前: 名前.to_string(), 理由 };
         let 鍵 = 名前.to_string();
         let 寸法のパス = 置き場.提示色の寸法(&鍵).map_err(名前の破れ)?;
-        let (幅, 高さ) = size_file::幅と高さを読む(&寸法のパス)?;
-        let 色 = size_file::バイト列を読む(&置き場.提示色の画素(&鍵).map_err(名前の破れ)?)?;
-        let 深度バイト = size_file::バイト列を読む(&置き場.最終深度(&鍵).map_err(名前の破れ)?)?;
+        let (幅, 高さ) = size_file::try_幅と高さを読む(&寸法のパス)?;
+        let 色 = size_file::try_バイト列を読む(&置き場.提示色の画素(&鍵).map_err(名前の破れ)?)?;
+        let 深度バイト = size_file::try_バイト列を読む(&置き場.最終深度(&鍵).map_err(名前の破れ)?)?;
         let 画素数 = 幅.checked_mul(高さ).ok_or(採取の読み取りError::画素数が桁あふれした { パス: 寸法のパス, 幅, 高さ })?;
         if 色.len() != 画素数 * 4 || 深度バイト.len() != 画素数 * 4 {
             return Err(採取の読み取りError::寸法とバイト長が食い違う {
@@ -41,7 +41,7 @@ impl 検収画像 {
         Ok(Self { 幅, 高さ, 色, 深度 })
     }
 
-    pub(super) fn 同じ寸法を課す(&self, 相手: &Self) -> Result<(), 判定Error> {
+    pub(super) fn try_同じ寸法を課す(&self, 相手: &Self) -> Result<(), 判定Error> {
         突き合わせる二枚の絵の寸法.try_文字列の一致を課す(&相手.寸法の文字列(), &self.寸法の文字列())
     }
 

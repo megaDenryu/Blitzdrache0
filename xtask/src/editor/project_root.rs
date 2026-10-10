@@ -15,7 +15,7 @@ pub(crate) struct プロジェクトルート(絶対ディレクトリパス);
 
 impl プロジェクトルート {
     /// `--project <ルート>`の次の引数を開くルートにする。指定が無ければ既定ルート(リポジトリルート)を使う。指定は起動引数として、作る時点で絶対パスへ直す。
-    pub(crate) fn 引数から解く(引数一覧: &[String], 既定ルート: &絶対ディレクトリパス) -> Result<Self, ルートの生成Error> {
+    pub(crate) fn try_引数から解く(引数一覧: &[String], 既定ルート: &絶対ディレクトリパス) -> Result<Self, ルートの生成Error> {
         let 指定 = 引数一覧.iter().position(|引数| 引数 == "--project").and_then(|添字| 引数一覧.get(添字 + 1));
         match 指定 {
             Some(指定) => Ok(Self(絶対ディレクトリパス::try_from起動引数(指定.as_str())?)),
@@ -42,12 +42,12 @@ mod tests {
     #[test]
     fn projectの指定が無ければ既定ルートを使う() {
         let 既定 = ディレクトリ("/repo");
-        assert!(matches!(プロジェクトルート::引数から解く(&[], &既定), Ok(ルート) if ルート.ディレクトリ() == &既定));
+        assert!(matches!(プロジェクトルート::try_引数から解く(&[], &既定), Ok(ルート) if ルート.ディレクトリ() == &既定));
     }
 
     #[test]
     fn projectの次の引数をプロジェクトルートにする() {
         let 引数一覧 = vec!["--project".to_string(), "/game".to_string()];
-        assert!(matches!(プロジェクトルート::引数から解く(&引数一覧, &ディレクトリ("/repo")), Ok(ルート) if ルート.ディレクトリ() == &ディレクトリ("/game")));
+        assert!(matches!(プロジェクトルート::try_引数から解く(&引数一覧, &ディレクトリ("/repo")), Ok(ルート) if ルート.ディレクトリ() == &ディレクトリ("/game")));
     }
 }

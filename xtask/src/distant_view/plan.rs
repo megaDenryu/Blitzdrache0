@@ -5,7 +5,7 @@ mod argument_name;
 mod capture_condition;
 mod view_contract;
 
-pub(super) use argument_name::引数を読む;
+pub(super) use argument_name::try_引数を読む;
 pub(super) use capture_condition::{採取条件, 読むアセットルート};
 pub(super) use view_contract::check構図;
 

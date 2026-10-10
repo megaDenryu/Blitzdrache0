@@ -5,7 +5,7 @@
 use super::実行の別;
 use crate::distant_view::error::遠景構図の検収Error;
 
-pub(in crate::distant_view) fn 引数を読む(引数一覧: &[String]) -> Result<実行の別, 遠景構図の検収Error> {
+pub(in crate::distant_view) fn try_引数を読む(引数一覧: &[String]) -> Result<実行の別, 遠景構図の検収Error> {
     let [引数] = 引数一覧 else {
         return Err(遠景構図の検収Error::引数が不正(引数一覧.join(" ")));
     };

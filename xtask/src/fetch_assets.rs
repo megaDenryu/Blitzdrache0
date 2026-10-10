@@ -39,15 +39,15 @@ const 取得対象一覧: [&標準サンプルの取得対象; 2] = [&ヘルメ�
 impl 標準サンプルの取得対象 {
     /// 既に取得してあるか。取得していない世界でステージを走らせないための判定である。
     pub fn 取得済みか(&self) -> bool {
-        self.取得先の場所().is_ok_and(|ファイル| ファイル.在るか())
+        self.try_取得先の場所().is_ok_and(|ファイル| ファイル.在るか())
     }
 
-    fn 取得先の場所(&self) -> Result<絶対ファイルパス, blitz_asset_compiler::アセットの配置Error> {
+    fn try_取得先の場所(&self) -> Result<絶対ファイルパス, blitz_asset_compiler::アセットの配置Error> {
         本体のソースルート().try_宣言したソースのファイル(self.取得先)
     }
 
     fn 取得する(&self) -> ExitCode {
-        let 取得先 = match self.取得先の場所() {
+        let 取得先 = match self.try_取得先の場所() {
             Ok(ファイル) => ファイル,
             Err(誤り) => {
                 eprintln!("[xtask] 取得先を決められない: {誤り}");

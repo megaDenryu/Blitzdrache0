@@ -11,7 +11,7 @@ use launch_options::起動指定;
 
 /// 散布の検査点の対照だけが別のアセットルートを読む。散布の有無は焼き方の指定であり起動の旗ではないため、
 /// 同じバイナリで旗を分ける形にはできず、別のルートを焼いて読む形になる。
-pub(super) fn 実行環境を作る(出力先: 絶対ディレクトリパス, 読むルート: 読むアセットルート) -> Result<描画検収の実行環境, 遠景構図の検収Error> {
+pub(super) fn try_実行環境を作る(出力先: 絶対ディレクトリパス, 読むルート: 読むアセットルート) -> Result<描画検収の実行環境, 遠景構図の検収Error> {
     let アセット = match 読むルート {
         読むアセットルート::計測入力 => crate::game_fox_tour::map_generation_check::大規模世界の計測入力パス(),
         読むアセットルート::散布を焼かない対照 => crate::game_fox_tour::map_generation_check::散布対照の実行時形式パス(),
@@ -23,11 +23,11 @@ pub(super) fn 実行環境を作る(出力先: 絶対ディレクトリパス, �
     )?)
 }
 
-pub(super) fn 固定構図を二回採る(環境: &描画検収の実行環境, 条件: &super::plan::採取条件) -> Result<String, 遠景構図の検収Error> {
+pub(super) fn try_固定構図を二回採る(環境: &描画検収の実行環境, 条件: &super::plan::採取条件) -> Result<String, 遠景構図の検収Error> {
     let 名前 = 条件.名前;
     let 指定 = 起動指定(条件);
-    let 色名 = 実行名(&format!("{名前}_color"))?;
-    let 色の再撮影名 = 実行名(&format!("{名前}_color_repeat"))?;
+    let 色名 = try_実行名(&format!("{名前}_color"))?;
+    let 色の再撮影名 = try_実行名(&format!("{名前}_color_repeat"))?;
     let 色 = 環境.描いて読み戻す(色名.clone(), &指定)?;
     let 色の再撮影 = 環境.描いて読み戻す(色の再撮影名, &指定)?;
     let 構図 = super::plan::check構図(色.報告()).map_err(遠景構図の検収Error::構図契約が失敗した)?;
@@ -38,8 +38,8 @@ pub(super) fn 固定構図を二回採る(環境: &描画検収の実行環境, 
     if 色.画像().バイト列() != 色の再撮影.画像().バイト列() {
         return Err(遠景構図の検収Error::再撮影が一致しない("提示色"));
     }
-    let 深度名 = 実行名(&format!("{名前}_depth"))?;
-    let 深度の再撮影名 = 実行名(&format!("{名前}_depth_repeat"))?;
+    let 深度名 = try_実行名(&format!("{名前}_depth"))?;
+    let 深度の再撮影名 = try_実行名(&format!("{名前}_depth_repeat"))?;
     let 深度報告 = 環境.try_書き出させて報告を採る(深度名.clone(), &指定, 書き出しの形式::最終深度)?;
     let 深度の再撮影報告 = 環境.try_書き出させて報告を採る(深度の再撮影名.clone(), &指定, 書き出しの形式::最終深度)?;
     for 報告 in [&深度報告, &深度の再撮影報告] {
@@ -56,6 +56,6 @@ pub(super) fn 固定構図を二回採る(環境: &描画検収の実行環境, 
     Ok(format!("{構図}、提示色{}画素と最終深度が再撮影とバイト一致し、絵を{絵}へ保存した", 色.画像().画素数()))
 }
 
-fn 実行名(名前: &str) -> Result<検収の実行名, 遠景構図の検収Error> {
+fn try_実行名(名前: &str) -> Result<検収の実行名, 遠景構図の検収Error> {
     Ok(検収の実行名::try_new(名前)?)
 }

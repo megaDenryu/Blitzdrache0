@@ -12,8 +12,8 @@ const 視点高メートル: f64 = 1.5;
 const 丸め許容メートル: f64 = 0.000_002;
 
 pub(in crate::distant_view) fn check構図(報告: &終了時報告) -> Result<String, String> {
-    let 地表高 = 天頂成分を読む(報告.try_見出しに続く本文(&プレイヤー位置).map_err(|誤り| 誤り.to_string())?)?;
-    let カメラ高 = 天頂成分を読む(報告.try_見出しに続く本文(&カメラ位置).map_err(|誤り| 誤り.to_string())?)?;
+    let 地表高 = try_天頂成分を読む(報告.try_見出しに続く本文(&プレイヤー位置).map_err(|誤り| 誤り.to_string())?)?;
+    let カメラ高 = try_天頂成分を読む(報告.try_見出しに続く本文(&カメラ位置).map_err(|誤り| 誤り.to_string())?)?;
     let 差 = カメラ高 - 地表高;
     if (差 - 視点高メートル).abs() > 丸め許容メートル {
         return Err(format!("カメラ高{カメラ高:.6}mが地表高{地表高:.6}m+{視点高メートル:.1}mではない"));
@@ -21,7 +21,7 @@ pub(in crate::distant_view) fn check構図(報告: &終了時報告) -> Result<S
     Ok(format!("地表高{地表高:.6}m・カメラ高{カメラ高:.6}m・視点高{差:.6}m"))
 }
 
-fn 天頂成分を読む(本文: &str) -> Result<f64, String> {
+fn try_天頂成分を読む(本文: &str) -> Result<f64, String> {
     本文
         .split_whitespace()
         .find_map(|語| 語.strip_prefix("天頂"))

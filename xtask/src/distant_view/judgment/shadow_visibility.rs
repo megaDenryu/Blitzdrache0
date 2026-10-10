@@ -26,15 +26,15 @@ pub(super) struct 影可視度の対 {
 }
 
 impl 影可視度の対 {
-    pub(super) fn 読む(置き場: &遠景の検収のパス) -> Result<Self, 採取の読み取りError> {
+    pub(super) fn try_読む(置き場: &遠景の検収のパス) -> Result<Self, 採取の読み取りError> {
         Ok(Self {
-            対照: 診断の絵を読む(置き場, "shadow_reference_visibility")?,
-            候補: 診断の絵を読む(置き場, "shadow_candidate_visibility")?,
+            対照: try_診断の絵を読む(置き場, "shadow_reference_visibility")?,
+            候補: try_診断の絵を読む(置き場, "shadow_candidate_visibility")?,
         })
     }
 
     /// 色の対と同じ画素数であることを課す。違えば同じ添字が2枚で別の位置を指す。
-    pub(super) fn 同じ画素数であることを課す(&self, 色の画素数: usize) -> Result<(), 判定Error> {
+    pub(super) fn try_同じ画素数であることを課す(&self, 色の画素数: usize) -> Result<(), 判定Error> {
         let 名前 = 影可視度の診断の画素数の判定名(色の画素数, self.対照.画素数(), self.候補.画素数());
         名前.try_一致を課す(self.対照.画素数(), 色の画素数)?;
         名前.try_一致を課す(self.候補.画素数(), 色の画素数)
@@ -57,8 +57,8 @@ impl 影可視度の対 {
 }
 
 /// 採取が書いた提示色の対の2ファイルを、起動を伴わずにそのまま読み直して診断として復号する。
-fn 診断の絵を読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<診断画像, 採取の読み取りError> {
-    let 絵 = 検収画像::読む(置き場, 名前)?;
+fn try_診断の絵を読む(置き場: &遠景の検収のパス, 名前: &str) -> Result<診断画像, 採取の読み取りError> {
+    let 絵 = 検収画像::try_読む(置き場, 名前)?;
     Ok(診断画像::rgba8から読み取る(絵.幅, 絵.高さ, &絵.色))
 }
 
