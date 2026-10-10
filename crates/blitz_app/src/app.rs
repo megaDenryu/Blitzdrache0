@@ -28,8 +28,6 @@ mod シーンの初期ライティング;
 pub(crate) mod シーンの読み込み;
 #[path = "app/スキンと布の入力の出どころdef.rs"]
 mod スキンと布の入力の出どころdef;
-#[path = "app/フレームの書き出し.rs"]
-mod フレームの書き出し;
 #[path = "app/フレーム間隔計測def.rs"]
 mod フレーム間隔計測def;
 #[path = "app/報告要求def.rs"]
