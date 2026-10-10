@@ -16,7 +16,7 @@ use crate::世界への問い合わせ::{世界問い合わせ結果, 問い合�
 use super::composition::{calc畳んだ完全性, 地形と建物のどちらが先か};
 use super::error::世界の形への問い合わせError;
 use super::query::世界の形への問い合わせ;
-use super::segment_hit::線分が最初に当たる世界の形;
+use super::線分が最初に当たる世界の形def::線分が最初に当たる世界の形;
 use super::切り詰めた当たりの確認::切り詰めて問い直す必要があるか;
 
 impl<'世界> 世界の形への問い合わせ<'世界> {

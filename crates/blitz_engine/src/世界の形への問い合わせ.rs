@@ -64,4 +64,4 @@ pub use 建物の子形状の所在def::建物の子形状の所在;
 pub use 掃引したカプセルが最初に触れる世界の形def::掃引したカプセルが最初に触れる世界の形;
 pub use error::世界の形への問い合わせError;
 pub use query::世界の形への問い合わせ;
-pub use segment_hit::線分が最初に当たる世界の形;
+pub use 線分が最初に当たる世界の形def::線分が最初に当たる世界の形;
