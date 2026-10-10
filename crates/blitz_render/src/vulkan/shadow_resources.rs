@@ -7,8 +7,8 @@
 use super::point_light_shadow_map::点光源の影の立方体配列;
 use super::shadow_map::シャドウマップ;
 use super::tracked_device::GPUデバイス;
-use crate::cascade::影の一辺解像度;
-use crate::error::レンダラーError;
+use crate::cascade::{多段, 影の一辺解像度};
+use crate::error::{レンダラーError, 多段Error};
 use crate::vulkan::allocator::GPU資源の確保係;
 
 /// 生成時に1度だけ確保する影の資源の組。
@@ -28,6 +28,17 @@ impl 影の資源の組 {
                 Err(誤り)
             }
         }
+    }
+
+    /// 多段の構築が使った一辺と、確保した多段影の一辺の一致を確かめる。
+    /// この2つは起動指定から作られる別々の経路で運ばれるため、型だけでは同じ値であることを保証できない。
+    pub(crate) fn check多段の一辺(&self, 多段: &多段) -> Result<(), 多段Error> {
+        let 設定 = 多段.解像度().テクセル数();
+        let 資源 = self.多段影.一辺().テクセル数();
+        if 設定 == 資源 {
+            return Ok(());
+        }
+        Err(多段Error::一辺解像度不一致 { 設定, 資源 })
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
