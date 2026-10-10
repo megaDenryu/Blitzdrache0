@@ -6,8 +6,8 @@
 //! 参照: `.claude/global-reference/全プロジェクト共通CLAUDE.md`「検査器は解析できなかった入力を黙って対象から外してはならない」。
 
 #[cfg(test)]
-#[path = "共有の層の包含の検査/試験.rs"]
-mod 試験;
+#[path = "共有の層の包含の検査/共有の層の包含の検査tests.rs"]
+mod 共有の層の包含の検査tests;
 
 use std::path::Path;
 
