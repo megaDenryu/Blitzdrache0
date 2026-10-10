@@ -13,7 +13,7 @@ pub struct 方向光入力 {
 }
 
 impl 方向光入力 {
-    pub fn 生成する(x: f32, y: f32, z: f32, 色: 光色, 強度: 光強度) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(x: f32, y: f32, z: f32, 色: 光色, 強度: 光強度) -> Result<Self, ライティング入力エラー> {
         let 長さ二乗 = x * x + y * y + z * z;
         if !長さ二乗.is_finite() || 長さ二乗 <= f32::EPSILON {
             return Err(ライティング入力エラー::方向不正);

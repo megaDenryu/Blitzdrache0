@@ -20,7 +20,7 @@ pub struct 同一面の許容倍率 {
 }
 
 impl 同一面の許容倍率 {
-    pub fn 生成する(値: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 局所可視性エラー> {
         if !値.is_finite() || 値 <= 1.0 {
             return Err(局所可視性エラー::値域外("同一面の許容倍率", 値));
         }

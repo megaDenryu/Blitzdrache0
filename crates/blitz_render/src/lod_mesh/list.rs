@@ -9,7 +9,7 @@ pub struct 詳細段メッシュ列 {
 }
 
 impl 詳細段メッシュ列 {
-    pub fn 生成する(最詳細段: メッシュ素材, より粗い段一覧: Vec<メッシュ素材>) -> Self {
+    pub fn new(最詳細段: メッシュ素材, より粗い段一覧: Vec<メッシュ素材>) -> Self {
         let mut 段一覧 = Vec::with_capacity(1 + より粗い段一覧.len());
         段一覧.push(最詳細段);
         段一覧.extend(より粗い段一覧);

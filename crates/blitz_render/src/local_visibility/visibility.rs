@@ -14,7 +14,7 @@ pub struct 局所可視度 {
 }
 
 impl 局所可視度 {
-    pub fn 生成する(値: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 局所可視性エラー> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(局所可視性エラー::値域外("局所可視度", 値));
         }

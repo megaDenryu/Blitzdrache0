@@ -16,7 +16,7 @@ pub struct 画像の寸法 {
 }
 
 impl 画像の寸法 {
-    pub fn 生成する(幅: u32, 高さ: u32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(幅: u32, 高さ: u32) -> Result<Self, 局所可視性エラー> {
         if 幅 < 2 {
             return Err(局所可視性エラー::整数値域外("画像の幅", 幅));
         }

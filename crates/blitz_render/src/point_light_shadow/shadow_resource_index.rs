@@ -15,7 +15,7 @@ pub struct 影資源添字(u32);
 impl 影資源添字 {
     /// 影付きの灯を宣言の順に数えた番号から作る。上限に達したあとの灯は値なしで返し、
     /// 呼び出し元が件数と上限を添えた型付きの失敗へ写す。
-    pub(crate) fn 宣言の順番から生成する(順番: usize) -> Option<Self> {
+    pub(crate) fn from宣言の順番(順番: usize) -> Option<Self> {
         if 順番 >= 影を持てる灯の上限件数 {
             return None;
         }
@@ -29,7 +29,7 @@ impl 影資源添字 {
     }
 
     /// この立方体のその面が使う、立方体配列の層番号。立方体1つが6層を連続して占める。
-    pub fn 面の層番号を求める(self, 面: 立方体の面) -> u32 {
+    pub fn calc面の層番号(self, 面: 立方体の面) -> u32 {
         let 面数 = u32::try_from(crate::cube_image::立方体の全面.len()).unwrap_or_else(|_| panic!("立方体の面数がu32に収まらない"));
         self.0 * 面数 + 面.層番号()
     }
@@ -37,9 +37,9 @@ impl 影資源添字 {
 
 /// 層番号から、その層を使う立方体の番号と面を復元する。`面の層番号を求める`の逆写像である。
 /// 層の総数の外は値なしで返す。
-pub fn 層番号から影資源添字と面を求める(層番号: u32) -> Option<(影資源添字, 立方体の面)> {
+pub fn calc層番号から影資源添字と面(層番号: u32) -> Option<(影資源添字, 立方体の面)> {
     let 面数 = u32::try_from(crate::cube_image::立方体の全面.len()).unwrap_or_else(|_| panic!("立方体の面数がu32に収まらない"));
     let 面 = 立方体の面::層番号から求める(層番号 % 面数)?;
-    let 添字 = 影資源添字::宣言の順番から生成する(usize::try_from(層番号 / 面数).unwrap_or(usize::MAX))?;
+    let 添字 = 影資源添字::from宣言の順番(usize::try_from(層番号 / 面数).unwrap_or(usize::MAX))?;
     Some((添字, 面))
 }

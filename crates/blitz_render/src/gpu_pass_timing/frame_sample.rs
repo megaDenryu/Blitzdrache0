@@ -12,7 +12,7 @@ pub struct フレーム別の標本 {
 }
 
 impl フレーム別の標本 {
-    pub(crate) const fn 生成する(読み取り順: u64, 区間名: &'static str, 経過ミリ秒: f64) -> Self {
+    pub(crate) const fn new(読み取り順: u64, 区間名: &'static str, 経過ミリ秒: f64) -> Self {
         Self { 読み取り順, 区間名, 経過ミリ秒 }
     }
 

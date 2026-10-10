@@ -8,7 +8,7 @@
 
 use blitz_math::メートル;
 
-use super::face_basis::面の直交基底を求める;
+use super::face_basis::calc面の直交基底;
 use super::projection_contract::投影の契約;
 use super::test_fixture::{遠面を指定した契約, 面へ写す};
 use crate::clustered_lighting::影響半径;
@@ -18,7 +18,7 @@ use crate::cube_image::{calc向きから面と面内位置, 立方体の全面, 
 #[test]
 fn 影響半径が近面以下なら契約を作れない() {
     let 半径 = 影響半径::try_new(メートル::new(0.01)).unwrap();
-    assert!(投影の契約::影響半径から生成する(半径).is_err());
+    assert!(投影の契約::try_from影響半径(半径).is_err());
 }
 
 /// 面の中心へ向かう向きは、その面の正規化装置座標の中心へ写る。
@@ -55,7 +55,7 @@ fn 面ごとの投影と立方体の写像が同じ面内位置を指す() {
 }
 
 fn 突き合わせる(契約: 投影の契約, 面: 立方体の面, 横: f32, 縦: f32) {
-    let 基底 = 面の直交基底を求める(面);
+    let 基底 = calc面の直交基底(面);
     let 面までの距離 = 4.0_f32;
     let (前, 右, 上) = (基底.前方向き(), 基底.右向き(), 基底.上向き());
     let 相対位置 = [

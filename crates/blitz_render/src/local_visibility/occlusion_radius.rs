@@ -15,7 +15,7 @@ pub struct 遮蔽半径 {
 }
 
 impl 遮蔽半径 {
-    pub fn 生成する(長さ: メートル) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 局所可視性エラー> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
             return Err(局所可視性エラー::値域外("遮蔽半径", 長さ.値()));
         }

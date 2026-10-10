@@ -10,7 +10,7 @@ pub struct 材質スロット素材一覧 {
 }
 
 impl 材質スロット素材一覧 {
-    pub fn 生成する(先頭: 材質スロット素材, 残り: Vec<材質スロット素材>) -> Self {
+    pub fn new(先頭: 材質スロット素材, 残り: Vec<材質スロット素材>) -> Self {
         let mut 一覧 = Vec::with_capacity(1 + 残り.len());
         一覧.push(先頭);
         一覧.extend(残り);

@@ -8,7 +8,7 @@ pub struct メッシュ素材 {
 }
 
 impl メッシュ素材 {
-    pub fn 生成する(頂点一覧: Vec<頂点>, インデックス一覧: Vec<u32>) -> Self {
+    pub fn new(頂点一覧: Vec<頂点>, インデックス一覧: Vec<u32>) -> Self {
         Self { 頂点一覧, インデックス一覧 }
     }
 

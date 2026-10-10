@@ -18,7 +18,7 @@ pub struct 遮蔽の標本数 {
 }
 
 impl 遮蔽の標本数 {
-    pub fn 生成する(値: u32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(値: u32) -> Result<Self, 局所可視性エラー> {
         if 値 == 0 || 値 > 標本数の上限 {
             return Err(局所可視性エラー::整数値域外("遮蔽の標本数", 値));
         }

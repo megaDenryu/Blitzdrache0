@@ -22,7 +22,7 @@ pub struct 深度画像 {
 }
 
 impl 深度画像 {
-    pub fn 生成する(寸法: 画像の寸法, 深度一覧: Vec<f32>) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(寸法: 画像の寸法, 深度一覧: Vec<f32>) -> Result<Self, 局所可視性エラー> {
         let 期待 = 寸法.画素数();
         if 深度一覧.len() != 期待 {
             return Err(局所可視性エラー::要素数不一致("深度画像", 期待, 深度一覧.len()));

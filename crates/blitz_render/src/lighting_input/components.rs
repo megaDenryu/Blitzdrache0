@@ -2,13 +2,13 @@
 
 use thiserror::Error;
 
-use crate::point_light_shadow::点光源の影の入力エラー;
+use crate::point_light_shadow::点光源の影の入力の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 光色([f32; 3]);
 
 impl 光色 {
-    pub fn 生成する(r: f32, g: f32, b: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(r: f32, g: f32, b: f32) -> Result<Self, ライティング入力エラー> {
         let 値 = [r, g, b];
         if 値.iter().any(|成分| !成分.is_finite() || *成分 < 0.0) {
             return Err(ライティング入力エラー::色不正);
@@ -25,7 +25,7 @@ impl 光色 {
 pub struct 光強度(f32);
 
 impl 光強度 {
-    pub fn 生成する(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(ライティング入力エラー::強度不正);
         }
@@ -41,7 +41,7 @@ impl 光強度 {
 pub struct 環境光係数(f32);
 
 impl 環境光係数 {
-    pub fn 生成する(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(ライティング入力エラー::環境光係数不正);
         }
@@ -71,7 +71,7 @@ pub enum ライティング入力エラー {
     #[error("影を落とす点光源の件数{件数}が立方体配列の持てる件数{上限}を超えている")]
     影を落とす点光源の件数が上限を超えた { 件数: usize, 上限: usize },
     #[error("影を落とす点光源の宣言を受理できない: {0}")]
-    影を落とす点光源の宣言が不正(#[from] 点光源の影の入力エラー),
+    影を落とす点光源の宣言が不正(#[from] 点光源の影の入力の生成Error),
     #[error("影の注視点の全成分は有限でなければならない")]
     影注視点不正,
     #[error("影の光源距離は有限かつ正でなければならない")]

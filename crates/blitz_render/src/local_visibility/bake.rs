@@ -16,7 +16,7 @@
 use super::bilateral_blur::両側ぼかしを掛ける;
 use super::depth_image::深度画像;
 use super::error::局所可視性エラー;
-use super::occlusion_sampling::画素の局所可視度を求める;
+use super::occlusion_sampling::calc画素の局所可視度;
 use super::occlusion_settings::遮蔽の設定;
 use super::projection::射影の復元;
 use super::settings::局所可視性の設定;
@@ -28,10 +28,10 @@ pub fn 生の局所可視度を焼く(深度画像: &深度画像, 射影: 射�
     let mut 可視度一覧 = Vec::with_capacity(寸法.画素数());
     for 縦 in 0..寸法.高さ() {
         for 横 in 0..寸法.幅() {
-            可視度一覧.push(画素の局所可視度を求める(深度画像, 射影, 設定, 横, 縦));
+            可視度一覧.push(calc画素の局所可視度(深度画像, 射影, 設定, 横, 縦));
         }
     }
-    局所可視度画像::生成する(寸法, 可視度一覧).unwrap_or_else(|誤り| panic!("生の可視度の並びが寸法と合わない: {誤り}"))
+    局所可視度画像::try_new(寸法, 可視度一覧).unwrap_or_else(|誤り| panic!("生の可視度の並びが寸法と合わない: {誤り}"))
 }
 
 /// 2工程を通した局所可視度画像。拡散間接照度へ掛かるのはこの画像である。

@@ -10,7 +10,7 @@
 pub(crate) struct 多段影資源添字(u32);
 
 impl 多段影資源添字 {
-    pub(crate) fn 生成する(値: u32) -> Self {
+    pub(crate) fn new(値: u32) -> Self {
         Self(値)
     }
 
@@ -30,7 +30,7 @@ impl 直接光の可視性 {
     /// 多段影の資源を指す選択肢を作る。渡すのは実在する資源の位置であり、「無し」を表す番兵ではない。
     pub(crate) fn 多段影を指す(資源添字: u32) -> Self {
         Self::多段影 {
-            資源添字: 多段影資源添字::生成する(資源添字)
+            資源添字: 多段影資源添字::new(資源添字)
         }
     }
 }
@@ -44,7 +44,7 @@ pub(crate) struct 直接影入力 {
 const 唯一の多段影資源添字: u32 = 0;
 
 impl 直接影入力 {
-    pub(crate) fn 生成する(方向光が影を落とすか: bool) -> Self {
+    pub(crate) fn new(方向光が影を落とすか: bool) -> Self {
         let 方向光の可視性 = if 方向光が影を落とすか {
             直接光の可視性::多段影を指す(唯一の多段影資源添字)
         } else {

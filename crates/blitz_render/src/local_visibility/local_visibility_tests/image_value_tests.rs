@@ -11,9 +11,9 @@ use super::検査する寸法;
 
 #[test]
 fn 画像の寸法は2画素に満たない辺を拒む() {
-    assert!(画像の寸法::生成する(1, 8).is_err());
-    assert!(画像の寸法::生成する(8, 0).is_err());
-    assert!(画像の寸法::生成する(2, 2).is_ok());
+    assert!(画像の寸法::try_new(1, 8).is_err());
+    assert!(画像の寸法::try_new(8, 0).is_err());
+    assert!(画像の寸法::try_new(2, 2).is_ok());
 }
 
 #[test]
@@ -22,30 +22,30 @@ fn 射影は順序の逆と開いていない視野角を拒む() {
     let 遠 = メートル::new(100.0);
     let 視野角 = ラジアン::new(1.0);
     let 無ずらし = 画素内ずらし::ずらさない();
-    assert!(射影の復元::生成する(メートル::new(0.0), 遠, 視野角, 1.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(遠, 近, 視野角, 1.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(近, 遠, ラジアン::new(0.0), 1.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(近, 遠, ラジアン::new(std::f32::consts::PI), 1.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(近, 遠, ラジアン::new(-1.0), 1.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(近, 遠, 視野角, 0.0, 無ずらし).is_err());
-    assert!(射影の復元::生成する(近, 遠, 視野角, 1.0, 無ずらし).is_ok());
+    assert!(射影の復元::try_new(メートル::new(0.0), 遠, 視野角, 1.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(遠, 近, 視野角, 1.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(近, 遠, ラジアン::new(0.0), 1.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(近, 遠, ラジアン::new(std::f32::consts::PI), 1.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(近, 遠, ラジアン::new(-1.0), 1.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(近, 遠, 視野角, 0.0, 無ずらし).is_err());
+    assert!(射影の復元::try_new(近, 遠, 視野角, 1.0, 無ずらし).is_ok());
 }
 
 #[test]
 fn 深度画像は要素数と値域の違反を拒む() {
-    let 寸法 = 画像の寸法::生成する(2, 2).unwrap();
-    assert!(深度画像::生成する(寸法, vec![0.5; 3]).is_err());
-    assert!(深度画像::生成する(寸法, vec![0.5, 0.5, 1.5, 0.5]).is_err());
-    assert!(深度画像::生成する(寸法, vec![0.5, 0.5, f32::NAN, 0.5]).is_err());
-    assert!(深度画像::生成する(寸法, vec![0.5; 4]).is_ok());
+    let 寸法 = 画像の寸法::try_new(2, 2).unwrap();
+    assert!(深度画像::try_new(寸法, vec![0.5; 3]).is_err());
+    assert!(深度画像::try_new(寸法, vec![0.5, 0.5, 1.5, 0.5]).is_err());
+    assert!(深度画像::try_new(寸法, vec![0.5, 0.5, f32::NAN, 0.5]).is_err());
+    assert!(深度画像::try_new(寸法, vec![0.5; 4]).is_ok());
 }
 
 #[test]
 fn 局所可視度画像は要素数の違反を拒む() {
-    let 寸法 = 画像の寸法::生成する(2, 2).unwrap();
+    let 寸法 = 画像の寸法::try_new(2, 2).unwrap();
     let 遮蔽なし = 局所可視度::遮蔽なし();
-    assert!(局所可視度画像::生成する(寸法, vec![遮蔽なし; 3]).is_err());
-    assert!(局所可視度画像::生成する(寸法, vec![遮蔽なし; 4]).is_ok());
+    assert!(局所可視度画像::try_new(寸法, vec![遮蔽なし; 3]).is_err());
+    assert!(局所可視度画像::try_new(寸法, vec![遮蔽なし; 4]).is_ok());
 }
 
 #[test]

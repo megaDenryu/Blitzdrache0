@@ -13,7 +13,7 @@ pub struct 深度読み戻し画像 {
 
 impl 深度読み戻し画像 {
     /// 前提: `深度` は `幅 * 高さ` 要素の、行優先に並んだ単精度の列であること。
-    pub(crate) fn 生成する(幅: u32, 高さ: u32, 深度: Vec<f32>) -> Self {
+    pub(crate) fn new(幅: u32, 高さ: u32, 深度: Vec<f32>) -> Self {
         Self { 幅, 高さ, 深度 }
     }
 

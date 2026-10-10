@@ -20,7 +20,7 @@ pub struct 遮蔽の深度バイアス {
 }
 
 impl 遮蔽の深度バイアス {
-    pub fn 生成する(倍率: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(倍率: f32) -> Result<Self, 局所可視性エラー> {
         if !倍率.is_finite() || 倍率 < 0.0 {
             return Err(局所可視性エラー::値域外("遮蔽の深度バイアスの倍率", 倍率));
         }

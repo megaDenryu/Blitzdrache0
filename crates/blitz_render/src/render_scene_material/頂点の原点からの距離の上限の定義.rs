@@ -18,7 +18,7 @@ pub struct 頂点の原点からの距離の上限 {
 
 impl 頂点の原点からの距離の上限 {
     /// 0以下・非数・無限大の上限は境界球の半径にならないため拒む。
-    pub fn 生成する(上限: メートル) -> Result<Self, 頂点の書き換えError> {
+    pub fn try_new(上限: メートル) -> Result<Self, 頂点の書き換えError> {
         if 上限.値().is_finite() && 上限.値() > 0.0 {
             return Ok(Self { 上限 });
         }

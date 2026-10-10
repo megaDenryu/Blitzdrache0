@@ -49,7 +49,7 @@ pub struct 局所光源列 {
 impl 局所光源列 {
     pub const 上限件数: usize = 局所光源の上限件数;
 
-    pub fn 生成する(点光源一覧: &[点光源入力]) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(点光源一覧: &[点光源入力]) -> Result<Self, ライティング入力エラー> {
         if 点光源一覧.len() > Self::上限件数 {
             return Err(ライティング入力エラー::局所光源列の件数が上限を超えた {
                 件数: 点光源一覧.len(), 上限: Self::上限件数

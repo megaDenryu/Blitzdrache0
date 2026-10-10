@@ -14,7 +14,7 @@ use super::image_size::画像の寸法;
 use super::projection::射影の復元;
 use super::same_surface_tolerance::同一面の許容倍率;
 use super::view_displacement::ビュー空間の変位;
-use super::view_position::{カメラからの奥行き, 画素が覆う幅を求める, 画素中心の位置を復元する};
+use super::view_position::{カメラからの奥行き, calc画素が覆う幅, 画素中心の位置を復元する};
 
 /// 中央差分を採る軸。縦は画面の下向きが正である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -45,7 +45,7 @@ pub fn 軸の隣点を選ぶ(深度画像: &深度画像, 射影: 射影の復�
         (Some(片方), None) | (None, Some(片方)) => 片方,
         (None, None) => return 隣点の選択::同じ面の隣点が無い,
     };
-    let 覆う幅 = 画素が覆う幅を求める(射影, 深度画像.寸法(), カメラからの奥行き(標点));
+    let 覆う幅 = calc画素が覆う幅(射影, 深度画像.寸法(), カメラからの奥行き(標点));
     if 選んだ.長さ().値() > 許容.距離の上限(覆う幅).値() {
         return 隣点の選択::同じ面の隣点が無い;
     }
