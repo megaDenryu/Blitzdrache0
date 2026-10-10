@@ -68,7 +68,7 @@ impl<状態: MModelState, コマンド: MStateMachineCommandInput, 規則: MStat
     M問い合わせを伴う状態遷移関数<状態, コマンド, 規則, パラメータ, 問い合わせ先, 観測, 失敗>
 {
     /// 関数を問い合わせを伴う状態遷移の役割で包む。
-    pub const fn 生成する(関数: 問い合わせを伴う状態遷移の関数ポインタ<状態, コマンド, 規則, パラメータ, 問い合わせ先, 観測, 失敗>) -> Self {
+    pub const fn new(関数: 問い合わせを伴う状態遷移の関数ポインタ<状態, コマンド, 規則, パラメータ, 問い合わせ先, 観測, 失敗>) -> Self {
         Self(関数)
     }
 
@@ -90,7 +90,7 @@ impl<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: M
     M読むだけの入力で決まる問い合わせを伴う状態遷移関数<状態, 規則, パラメータ, 問い合わせ先, 観測, 失敗>
 {
     /// 関数をコマンドを受けない問い合わせを伴う状態遷移の役割で包む。
-    pub const fn 生成する(関数: 読むだけの入力で決まる問い合わせを伴う状態遷移の関数ポインタ<状態, 規則, パラメータ, 問い合わせ先, 観測, 失敗>) -> Self {
+    pub const fn new(関数: 読むだけの入力で決まる問い合わせを伴う状態遷移の関数ポインタ<状態, 規則, パラメータ, 問い合わせ先, 観測, 失敗>) -> Self {
         Self(関数)
     }
 
@@ -107,7 +107,7 @@ pub struct M問い合わせを伴う評価関数<規則: MStateMachineReadOnlyIn
 
 impl<規則: MStateMachineReadOnlyInput, パラメータ: MParameter, 問い合わせ先: ?Sized, 結果: M不変Data, 失敗: std::error::Error> M問い合わせを伴う評価関数<規則, パラメータ, 問い合わせ先, 結果, 失敗> {
     /// 関数を問い合わせを伴う評価の役割で包む。
-    pub const fn 生成する(関数: fn(&規則, パラメータ, &mut 問い合わせ先) -> Result<結果, 失敗>) -> Self {
+    pub const fn new(関数: fn(&規則, パラメータ, &mut 問い合わせ先) -> Result<結果, 失敗>) -> Self {
         Self(関数)
     }
 
