@@ -6,7 +6,7 @@ import { 側面のはめ口を読む } from './升目の側面.ts'
 
 // 道具が拒まれる格子を作れないことを確かめる。サーバーのベイ格子の検査が拒む形
 // (真下に升目が無い・升目が1つも無い・根から到達できない・隣を継ぐ面へ壁)を、編集の途中で作れてはならない。
-// 参照: `crates/blitz_assembly/src/building_grid/grid_validation.rs`・`spanning_tree.rs`
+// 参照: `crates/blitz_assembly/src/ベイ格子def/ベイ格子の検査.rs`・`spanning_tree.rs`
 describe('升目の置き消しの拒み', () => {
     const 新しいモデル = (): 建物の格子の編集モデル =>
         建物の格子の編集モデル.from契約の値(初期の建物の格子を作る('grid_building_1', '新しい建物'))

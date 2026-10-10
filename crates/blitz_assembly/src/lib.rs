@@ -14,19 +14,23 @@
 
 #![forbid(unsafe_code)]
 
-mod building_grid;
+#[path = "ベイ格子def.rs"]
+mod ベイ格子def;
 mod expansion;
 mod joint;
 mod mating;
 mod part;
 
 #[cfg(test)]
-mod tree_catalog_fixture;
+#[path = "木のカタログtest準備.rs"]
+mod 木のカタログtest準備;
 #[cfg(test)]
-mod tree_fixture;
-mod tree_foliage_fixture;
+#[path = "木test準備.rs"]
+mod 木test準備;
+#[path = "木の葉群test準備.rs"]
+mod 木の葉群test準備;
 
-pub use building_grid::{
+pub use ベイ格子def::{
     はめ口の値, ベイ格子, ベイ格子の生成Error, ベイ格子の組み手, 升目の側面, 升目の宣言, 升目の屋根, 升目の床, 升目の座標, 壁Kind, 壁の外面へ付ける飾り, 煙突の段数, 骨格方式の役割ごとの部品の識別子, 骨格方式の役割ごとの部品の識別子の組み手,
     骨格方式の部品の役割,
 };

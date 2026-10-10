@@ -4,26 +4,34 @@
 //! カタログは全部品を読み終えるまで不変条件を検査できないため、組み立て器を通してのみ完成させる。
 //! 参照: `_doc/設計/部品カタログと接合点.md`「部品カタログと展開器」
 
-mod bounding_box;
+#[path = "part/部品の境界箱def.rs"]
+mod 部品の境界箱def;
 mod catalog;
-mod catalog_builder;
-mod corner_transform;
+#[path = "part/部品カタログ組み立て器def.rs"]
+mod 部品カタログ組み立て器def;
+#[path = "part/角の変換.rs"]
+mod 角の変換;
 mod definition;
 mod error;
-mod part_id;
-mod stored_part;
+#[path = "part/部品の識別子.rs"]
+mod 部品の識別子;
+#[path = "part/収蔵部品def.rs"]
+mod 収蔵部品def;
 
 #[cfg(test)]
-mod oriented_box_tests;
+#[path = "part/向き付きの直方体tests.rs"]
+mod 向き付きの直方体tests;
 #[cfg(test)]
-mod part_fixture;
+#[path = "part/部品test準備.rs"]
+mod 部品test準備;
 #[cfg(test)]
-mod part_tests;
+#[path = "part/部品tests.rs"]
+mod 部品tests;
 
-pub use bounding_box::{群ローカルの箱, 部品の境界箱};
+pub use 部品の境界箱def::{群ローカルの箱, 部品の境界箱};
 pub use catalog::{接合種別ごとの員数, 部品カタログ};
-pub use catalog_builder::部品カタログ組み立て器;
+pub use 部品カタログ組み立て器def::部品カタログ組み立て器;
 pub use definition::部品定義;
 pub use error::{対の不足, 部品カタログの生成Error};
-pub use part_id::部品ID;
-pub use stored_part::収蔵部品;
+pub use 部品の識別子::部品ID;
+pub use 収蔵部品def::収蔵部品;

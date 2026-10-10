@@ -9,7 +9,7 @@ use thiserror::Error;
 
 use crate::joint::{接合点名, 接合種別};
 
-use super::part_id::部品ID;
+use super::部品の識別子::部品ID;
 
 /// 噛み合う相手がカタログに無い接合点1件。どの部品のどの接合点が、どの種別の相手を探して見つからなかったかを持つ。
 #[derive(Debug, Clone, PartialEq)]

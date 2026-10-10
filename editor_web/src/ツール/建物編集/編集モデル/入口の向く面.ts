@@ -7,7 +7,7 @@ import { 全側面, type 升目の側面 } from './升目の側面.ts'
 // 部品ローカルの軸との対応は骨格の側面の宣言が決めている。横は右面の法線の向き(ローカルのxが増える向き)、
 // 奥は背面の法線の向き(ローカルのzが減る向き)である。よって正面は{x:0, z:1}であり、
 // 新しい建物の既定の入口方向と、初期の升目が扉枠付きの壁を入れる面が同じ正面で一致する。
-// 参照: `crates/blitz_assembly/src/building_grid/cell_coordinate.rs`
+// 参照: `crates/blitz_assembly/src/ベイ格子def/升目の座標def.rs`
 
 export function to入口方向(側面: 升目の側面): 建物の入口方向 {
     switch (側面) {

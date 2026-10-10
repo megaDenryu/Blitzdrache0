@@ -14,8 +14,8 @@ use blitz_math::メートル;
 use crate::joint::接合点;
 
 use super::error::接合の生成Error;
-use super::scaled_face::接合面の実寸;
-use super::size_match_check::check実寸がそろうこと;
+use super::接合面の実寸def::接合面の実寸;
+use super::寸法の一致の確認::check実寸がそろうこと;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 子の倍率 {

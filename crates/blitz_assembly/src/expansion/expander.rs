@@ -13,10 +13,10 @@ use crate::mating::接合;
 
 use super::super::part::{部品ID, 部品カタログ, 部品定義};
 use super::error::組み立て手順の展開Error;
-use super::generation_seed::生成の種;
+use super::生成の種def::生成の種;
 use super::instruction::{接合の指示, 組み立て手順};
-use super::placed_parts::据えた部品List;
-use super::placement_table::部品ごとの配置List;
+use super::据えた部品def::据えた部品List;
+use super::部品ごとの配置表::部品ごとの配置List;
 use super::rule::組み立て規則;
 
 pub struct 展開器 {

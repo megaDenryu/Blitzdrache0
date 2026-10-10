@@ -10,11 +10,11 @@ use blitz_math::メートル;
 
 use crate::joint::接合面上の位置;
 
-use super::mating_fixture::{try_寄せずに組む, 原点の配置};
-use super::scaled_face::接合面の実寸;
-use super::size_match_check::check実寸がそろうこと;
-use crate::tree_fixture::{幹の基部, 幹の頂部, 生え口};
-use crate::tree_foliage_fixture::{枝の根元, 葉房の根元, 頂芽};
+use super::接合test準備::{try_寄せずに組む, 原点の配置};
+use super::接合面の実寸def::接合面の実寸;
+use super::寸法の一致の確認::check実寸がそろうこと;
+use crate::木test準備::{幹の基部, 幹の頂部, 生え口};
+use crate::木の葉群test準備::{枝の根元, 葉房の根元, 頂芽};
 
 fn 倍率が近いか(得た: [f32; 3], 期待: f32) -> bool {
     得た.iter().all(|成分| (成分 - 期待).abs() < 1.0e-5)
