@@ -17,7 +17,7 @@ impl M不変Data for 掃引の答え {}
 impl MValueObject for 掃引の答え {}
 
 impl 掃引の答え {
-    pub fn 生成する(面: 掃引が最初に触れる面, 完全性: 掃引の完全性) -> Self {
+    pub fn new(面: 掃引が最初に触れる面, 完全性: 掃引の完全性) -> Self {
         Self { 面, 完全性 }
     }
 

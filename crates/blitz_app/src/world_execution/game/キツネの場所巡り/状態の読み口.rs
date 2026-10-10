@@ -17,7 +17,7 @@ impl キツネの場所巡りの配線 {
     }
 
     pub(in crate::world_execution::game) fn プレイヤーの位置と向き(&self) -> プレイヤーの位置と向き {
-        プレイヤーの位置と向き::生成する(self.状態.プレイヤーの大域位置(), self.状態.プレイヤーの向き())
+        プレイヤーの位置と向き::new(self.状態.プレイヤーの大域位置(), self.状態.プレイヤーの向き())
     }
 
     pub(in crate::world_execution::game) fn プレイヤーの移動状態(&self) -> 移動状態 {

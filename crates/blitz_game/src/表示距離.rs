@@ -17,7 +17,7 @@ impl MValueObject for 表示距離の決定 {}
 impl M観測結果 for 表示距離の決定 {}
 
 impl 表示距離の決定 {
-    pub(crate) fn 生成する(表示距離: メートル, 判定: 遮蔽の判定) -> Self {
+    pub(crate) fn new(表示距離: メートル, 判定: 遮蔽の判定) -> Self {
         Self { 表示距離, 判定 }
     }
 

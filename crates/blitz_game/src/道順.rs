@@ -40,7 +40,7 @@ impl MStateMachineReadOnlyInput for 場所巡りの道順 {}
 impl 場所巡りの道順 {
     /// 注意: 目的地の列は非空でなければならない。空の道順は最初から全踏破であり、巡るという遊びが成立しない。
     /// 到達したらバグである状態のためpanicで止める。
-    pub fn 生成する(目的地の列: Vec<目的地>) -> Self {
+    pub fn new(目的地の列: Vec<目的地>) -> Self {
         assert!(!目的地の列.is_empty(), "場所巡りの道順の目的地の列は非空でなければならない");
         Self { 目的地の列 }
     }
