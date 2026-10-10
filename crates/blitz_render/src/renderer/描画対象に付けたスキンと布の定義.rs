@@ -21,9 +21,13 @@ use ash::vk;
 use crate::cloth_shader_set::布シェーダー;
 use crate::compute_shader::コンピュートシェーダー;
 use crate::draw_bundle_id::描画束ID;
+use crate::error::{レンダラーError, 布Error};
+use crate::frame_input::布フレーム入力;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
+use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 use crate::vulkan::skinning::スキニングの資源;
+use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::renderer) use スキンと布の資源の定義::スキンと布の資源;
@@ -74,6 +78,45 @@ impl 描画対象に付けたスキンと布 {
 
     pub(in crate::renderer) fn 布(&self) -> Option<&vulkan::cloth::布の資源> {
         self.付けたもの.布().map(|付けた| 付けた.布())
+    }
+
+    // そのフレームのスキン行列を書き込む(判断44)。付けたスキンの有無とスキン行列の有無は常に一致し、不一致は型付きエラーにする。
+    // 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
+    pub(in crate::renderer) fn try_スキン行列を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 行列一覧: Option<&[[f32; 16]]>) -> Result<(), レンダラーError> {
+        match (self.スキニング(), 行列一覧) {
+            (Some(スキニング), Some(行列一覧)) => スキニング.try_行列を書き込む(device, フレーム添字, 行列一覧),
+            (None, None) => Ok(()),
+            (Some(_), None) => Err(レンダラーError::スキン行列不一致("スキン付きシーンなのにスキン行列が未指定".to_string())),
+            (None, Some(_)) => Err(レンダラーError::スキン行列不一致("スキン無しシーンにスキン行列が指定された".to_string())),
+        }
+    }
+
+    // そのフレームの布フレーム入力(介入・カプセル定数)を書き込む(判断53・54)。付けた布の有無と布の入力の有無は常に一致し、不一致は型付きエラーにする。
+    // 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
+    pub(in crate::renderer) fn try_布フレームを書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 布入力: Option<&布フレーム入力>) -> Result<(), レンダラーError> {
+        match (self.布(), 布入力) {
+            (Some(布), Some(布入力)) => 布.try_フレーム入力を書き込む(device, フレーム添字, 布入力),
+            (None, None) => Ok(()),
+            (Some(_), None) => Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into()),
+            (None, Some(_)) => Err(布Error::入力不一致("布無しレンダラーに布入力が指定された".to_string()).into()),
+        }
+    }
+
+    // 布の1フレーム描画入力。布を付けていなければ`None`である。布が束縛する布専用シャドウは布一式の外にあるため、呼び出し元が集めて渡す。
+    // シャドウ側もシーン側も描画対象からセットを借りないため、束が1つも無いフレームでも布は同じ位置に描かれる。
+    pub(in crate::renderer) fn try_to布描画入力(
+        &self, フレーム添字: フレームスロット添字, 布入力: Option<&布フレーム入力>, 相対の基準原点: カメラ相対の基準原点, シャドウ: Option<vulkan::frame::布シャドウ描画入力>
+    ) -> Result<Option<vulkan::frame::布描画入力>, レンダラーError> {
+        let Some(一式) = self.布() else {
+            return Ok(None);
+        };
+        let Some(布入力) = 布入力 else {
+            return Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into());
+        };
+        let Some(シャドウ) = シャドウ else {
+            return Err(布Error::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()).into());
+        };
+        Ok(Some(一式.to描画入力(フレーム添字, 布入力, 相対の基準原点, vulkan::frame::布描画の外部資源 { シャドウ })))
     }
 
     // その番号の描画束の描画対象へスキンを付けているか。スキンを付けた束は差し替えられない。

@@ -3,7 +3,6 @@
 mod cascade_uniform_write;
 mod chunk_bundle;
 mod cloth_readback;
-mod cloth_write;
 mod cpu_timing;
 mod destroy;
 mod draw_dispatch;
@@ -26,7 +25,6 @@ mod reconstruct;
 mod replace_scene;
 mod replace_shader;
 mod scene_draw_resources;
-mod skin_write;
 mod sky_uniform_write;
 mod ui_dispatch;
 mod ui_texture;
