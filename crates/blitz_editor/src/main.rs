@@ -50,8 +50,8 @@ use std::process::ExitCode;
 
 use winit::event_loop::{ControlFlow, EventLoop};
 
-use エディターのウィンドウの定義::{エディターが止まった理由, エディターのウィンドウ, 閉じた後の終わり方};
-use エディターの起動エラーの定義::エディターの起動エラー;
+use エディターのウィンドウの定義::{エディターの停止Error, エディターのウィンドウ, 閉じた後の終わり方};
+use エディターの起動エラーの定義::エディターの起動Error;
 use 起動の指定の定義::起動の指定;
 
 fn main() -> ExitCode {
@@ -71,11 +71,11 @@ fn main() -> ExitCode {
 }
 
 // 起動の引数を読み、待機型のイベントループを回して、ウィンドウが閉じられた後の終わり方を返す。
-fn エディターを開いて閉じられるまで待つ() -> Result<閉じた後の終わり方, エディターが止まった理由> {
-    let 指定 = 起動の指定::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動エラー::from)?;
-    let イベントループ = EventLoop::new().map_err(エディターの起動エラー::from)?;
+fn エディターを開いて閉じられるまで待つ() -> Result<閉じた後の終わり方, エディターの停止Error> {
+    let 指定 = 起動の指定::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動Error::from)?;
+    let イベントループ = EventLoop::new().map_err(エディターの起動Error::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
     let mut ウィンドウ = エディターのウィンドウ::開く前(指定);
-    イベントループ.run_app(&mut ウィンドウ).map_err(エディターの起動エラー::from)?;
+    イベントループ.run_app(&mut ウィンドウ).map_err(エディターの起動Error::from)?;
     ウィンドウ.try_into閉じた後の終わり方()
 }

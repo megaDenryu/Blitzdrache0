@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::再描画の予定の定義::{再描画の予定, 次の描画の時期};
+use crate::再描画の予定の定義::{再描画の予定, 次の描画の時期Result};
 
 /// 描画の続け方とは、描く理由に従うか、直ちに描き続けるか、前の描画から最短間隔を空けて描き続けるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,10 +21,10 @@ impl MValueObject for 描画の続け方 {}
 
 impl 描画の続け方 {
     /// この続け方で、再描画の予定から次の描画の時期を決める。描く理由に従うなら予定の答えのままであり、描き続けるなら描く理由を問わず描く。
-    pub(crate) fn 次の描画の時期を判定する(self, 予定: &再描画の予定, 今: Instant) -> 次の描画の時期 {
+    pub(crate) fn 次の描画の時期を判定する(self, 予定: &再描画の予定, 今: Instant) -> 次の描画の時期Result {
         match self {
             Self::描く理由に従う => 予定.次の描画の時期(今),
-            Self::直ちに描き続ける => 次の描画の時期::直ちに,
+            Self::直ちに描き続ける => 次の描画の時期Result::直ちに,
             Self::最短間隔を空けて描き続ける => 予定.最短間隔だけ空けて描く時期(今),
         }
     }

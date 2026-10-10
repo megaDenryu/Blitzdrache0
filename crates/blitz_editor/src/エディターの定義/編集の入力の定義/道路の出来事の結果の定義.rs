@@ -6,12 +6,12 @@ use blitz_design::{MResult, MValueObject, M不変Data};
 
 /// 道路の出来事の結果とは、出来事が絵を変えないか、絵を変えたか(点をつかんだ・動かした・中止した・選択を変えた・知らせを出した)、道路のコマンドを適用してファイルの範囲を変えたかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(in super::super) enum 道路の出来事の結果 {
+pub(in super::super) enum 道路の出来事Result {
     絵は変わらない,
     絵が変わる,
     ファイルの範囲を変えた(チャンク編集の変更の範囲),
 }
 
-impl M不変Data for 道路の出来事の結果 {}
-impl MValueObject for 道路の出来事の結果 {}
-impl MResult for 道路の出来事の結果 {}
+impl M不変Data for 道路の出来事Result {}
+impl MValueObject for 道路の出来事Result {}
+impl MResult for 道路の出来事Result {}

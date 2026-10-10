@@ -5,13 +5,13 @@ use blitz_display::表示の据え付けの定義::表示の据え付けError;
 use blitz_math::座標変換Error;
 use thiserror::Error;
 
-use crate::起動の指定の定義::起動の指定の誤り;
+use crate::起動の指定の定義::起動の指定の読み込みError;
 
 /// エディターの起動エラーとは、起動の引数・イベントループ・天空の見え方・表示の据え付け・チャンクの地面・カメラの注視点のどれかを作れなかったか、イベントループが失敗したことである。
 #[derive(Debug, Error)]
-pub(crate) enum エディターの起動エラー {
+pub(crate) enum エディターの起動Error {
     #[error("起動の引数を読めなかった: {0}")]
-    起動の引数を読めなかった(#[from] 起動の指定の誤り),
+    起動の引数を読めなかった(#[from] 起動の指定の読み込みError),
     #[error("イベントループを作れなかったか、イベントループが失敗した: {0}")]
     イベントループの失敗(#[from] winit::error::EventLoopError),
     #[error("レンダラーの生成条件を作るための天空の見え方を作れなかった: {0}")]

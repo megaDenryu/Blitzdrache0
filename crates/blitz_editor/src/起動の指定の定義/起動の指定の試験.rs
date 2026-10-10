@@ -1,10 +1,10 @@
 //! 起動の指定の試験。起動の引数の語の並びから、編集する起動・画面の確かめの起動(置き場と描く回数)・地形の焼き直しの計測の起動(丘を置く場所と描く回数)を読み、読めない並びを理由を付けて拒むことを確かめる。
 #![allow(clippy::unwrap_used)]
 
-use super::{起動の指定, 起動の指定の誤り, 通しの確かめの置き場};
+use super::{起動の指定, 起動の指定の読み込みError, 通しの確かめの置き場};
 use crate::地形の焼き直しの計測の定義::丘を置く場所;
 
-fn 読む(語の列: &[&str]) -> Result<起動の指定, 起動の指定の誤り> {
+fn 読む(語の列: &[&str]) -> Result<起動の指定, 起動の指定の読み込みError> {
     起動の指定::try_from起動の引数(語の列.iter().map(|語| (*語).to_string()))
 }
 
@@ -32,12 +32,12 @@ fn 引数が無ければ編集し画面の確かめは置き場と回数か既�
 
 #[test]
 fn 読めない引数は理由を付けて拒む() {
-    assert!(matches!(読む(&["--edit"]), Err(起動の指定の誤り::知らない引数(_))));
-    assert!(matches!(読む(&["--screen-check"]), Err(起動の指定の誤り::通しの確かめの置き場が無い)));
-    assert!(matches!(読む(&["--screen-check", ""]), Err(起動の指定の誤り::通しの確かめの置き場が無い)));
-    assert!(matches!(読む(&["--screen-check", "置き場", "多い"]), Err(起動の指定の誤り::描く回数を読めない(_))));
-    assert!(matches!(読む(&["--screen-check", "置き場", "3"]), Err(起動の指定の誤り::描く回数が少ない(_))));
-    assert!(matches!(読む(&["--screen-check", "置き場", "900", "余り"]), Err(起動の指定の誤り::知らない引数(_))));
-    assert!(matches!(読む(&["--terrain-rebake", "900", "余り"]), Err(起動の指定の誤り::知らない引数(_))));
-    assert!(matches!(読む(&["--terrain-rebake", "900", "--chunk-corner"]), Err(起動の指定の誤り::知らない引数(_))));
+    assert!(matches!(読む(&["--edit"]), Err(起動の指定の読み込みError::知らない引数(_))));
+    assert!(matches!(読む(&["--screen-check"]), Err(起動の指定の読み込みError::通しの確かめの置き場が無い)));
+    assert!(matches!(読む(&["--screen-check", ""]), Err(起動の指定の読み込みError::通しの確かめの置き場が無い)));
+    assert!(matches!(読む(&["--screen-check", "置き場", "多い"]), Err(起動の指定の読み込みError::描く回数を読めない(_))));
+    assert!(matches!(読む(&["--screen-check", "置き場", "3"]), Err(起動の指定の読み込みError::描く回数が少ない(_))));
+    assert!(matches!(読む(&["--screen-check", "置き場", "900", "余り"]), Err(起動の指定の読み込みError::知らない引数(_))));
+    assert!(matches!(読む(&["--terrain-rebake", "900", "余り"]), Err(起動の指定の読み込みError::知らない引数(_))));
+    assert!(matches!(読む(&["--terrain-rebake", "900", "--chunk-corner"]), Err(起動の指定の読み込みError::知らない引数(_))));
 }

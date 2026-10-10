@@ -22,16 +22,16 @@ impl MValueObject for 描く回数 {}
 /// 描く回数が少ないとは、描く回数として渡された数が描く回数の最小より少ないことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 #[error("描く回数{0}が最小の{描く回数の最小}より少ない")]
-pub(crate) struct 描く回数が少ない(u32);
+pub(crate) struct 描く回数の生成Error(u32);
 
-impl M不変Data for 描く回数が少ない {}
-impl MValueObject for 描く回数が少ない {}
+impl M不変Data for 描く回数の生成Error {}
+impl MValueObject for 描く回数の生成Error {}
 
 impl 描く回数 {
     /// 数を確かめて描く回数にする。最小より少なければ拒む。
-    pub(crate) fn try_new(回数: u32) -> Result<Self, 描く回数が少ない> {
+    pub(crate) fn try_new(回数: u32) -> Result<Self, 描く回数の生成Error> {
         if 回数 < 描く回数の最小 {
-            return Err(描く回数が少ない(回数));
+            return Err(描く回数の生成Error(回数));
         }
         Ok(Self { 回数 })
     }
@@ -66,11 +66,11 @@ impl 描く回数 {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use super::{描く回数, 描く回数が少ない, 描く回数の最小};
+    use super::{描く回数, 描く回数の生成Error, 描く回数の最小};
 
     #[test]
     fn 最小より少ない回数を拒み最小以上を受ける() {
-        assert_eq!(描く回数::try_new(描く回数の最小 - 1), Err(描く回数が少ない(描く回数の最小 - 1)));
+        assert_eq!(描く回数::try_new(描く回数の最小 - 1), Err(描く回数の生成Error(描く回数の最小 - 1)));
         assert_eq!(描く回数::try_new(描く回数の最小).unwrap().数(), 描く回数の最小);
     }
 
