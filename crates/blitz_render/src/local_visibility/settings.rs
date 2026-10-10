@@ -19,8 +19,8 @@ impl 局所可視性の設定 {
     }
 
     /// 仮置きの初期値。内訳の根拠はそれぞれの設定の側にある。
-    pub fn 既定() -> Self {
-        Self::new(遮蔽の設定::既定(), 両側ぼかしの設定::既定())
+    pub fn default() -> Self {
+        Self::new(遮蔽の設定::default(), 両側ぼかしの設定::default())
     }
 
     pub fn 遮蔽(self) -> 遮蔽の設定 {

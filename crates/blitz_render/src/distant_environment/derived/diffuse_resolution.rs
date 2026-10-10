@@ -22,7 +22,7 @@ impl 拡散照度の解像度 {
         })
     }
 
-    pub fn 既定値() -> Self {
+    pub fn default() -> Self {
         Self { 面の一辺: 既定の面の一辺() }
     }
 

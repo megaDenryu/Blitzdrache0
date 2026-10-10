@@ -39,14 +39,14 @@ impl 距離区分の重なり率 {
 
 impl 実用分割混合率 {
     /// 設計正本が初期値として定めた0.6。
-    pub(super) fn 既定() -> Self {
+    pub(super) fn default() -> Self {
         Self(0.6)
     }
 }
 
 impl 距離区分の重なり率 {
     /// 設計正本が定めた5パーセントから10パーセントの範囲の中央付近。
-    pub(super) fn 既定() -> Self {
+    pub(super) fn default() -> Self {
         Self(0.07)
     }
 }

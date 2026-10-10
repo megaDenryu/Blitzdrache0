@@ -33,7 +33,7 @@ impl 鏡面畳込みの解像度 {
         Ok(Self { 最詳細段の一辺, 粗さ段数 })
     }
 
-    pub fn 既定値() -> Self {
+    pub fn default() -> Self {
         Self::try_new(128, 6).unwrap_or_else(|誤り| panic!("鏡面畳込みの既定の解像度が値域を外れた: {誤り}"))
     }
 

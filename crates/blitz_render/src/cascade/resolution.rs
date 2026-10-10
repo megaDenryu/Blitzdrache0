@@ -29,7 +29,7 @@ impl 影の一辺解像度 {
         Ok(Self(収まる値))
     }
 
-    pub fn 既定() -> Self {
+    pub fn default() -> Self {
         Self(既定のテクセル数)
     }
 
@@ -56,8 +56,8 @@ mod tests {
 
     #[test]
     fn 既定は二千四十八であり本番の品質要件と一致する() {
-        assert_eq!(影の一辺解像度::既定().テクセル数(), 2048);
-        assert_eq!(影の一辺解像度::既定(), 影の一辺解像度::try_new(2048).unwrap());
+        assert_eq!(影の一辺解像度::default().テクセル数(), 2048);
+        assert_eq!(影の一辺解像度::default(), 影の一辺解像度::try_new(2048).unwrap());
     }
 
     #[test]
@@ -77,6 +77,6 @@ mod tests {
     #[test]
     fn テクセル尺度は逆数であり誤差を持たない() {
         assert_eq!(影の一辺解像度::try_new(1024).unwrap().テクセル尺度(), 1.0 / 1024.0);
-        assert_eq!(影の一辺解像度::既定().テクセル尺度(), 0.000_488_281_25);
+        assert_eq!(影の一辺解像度::default().テクセル尺度(), 0.000_488_281_25);
     }
 }
