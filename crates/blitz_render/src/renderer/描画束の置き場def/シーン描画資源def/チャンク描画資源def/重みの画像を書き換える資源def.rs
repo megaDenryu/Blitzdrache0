@@ -22,7 +22,7 @@ use crate::描画シーン素材def::重みの画像を書き換える描画対�
 use crate::描画対象素材def::描画対象素材;
 use 重みの控えと写した版def::重みの控えと写した版;
 
-pub(in crate::renderer::シーン描画資源def) struct 重みの画像を書き換える資源 {
+pub(in crate::renderer::描画束の置き場def::シーン描画資源def) struct 重みの画像を書き換える資源 {
     描画対象の添字: 描画対象の添字,
     寸法: vk::Extent2D, // 重みの画像の幅と高さ。読込時から変えない
     控えと写した版: 重みの控えと写した版,
@@ -32,8 +32,10 @@ pub(in crate::renderer::シーン描画資源def) struct 重みの画像を書�
 impl 重みの画像を書き換える資源 {
     /// 宣言ごとに1つずつ作る。途中で失敗したときは、そこまでに作ったぶんをすべて解放してからエラーを返す。
     /// 前提: 宣言は描画シーン素材が受け付けたものであり、宣言した描画対象は地表の層の重みの画像を1枚以上持つ。
-    pub(in crate::renderer::シーン描画資源def) fn try_宣言ごとに生成する(
-        確保係: &GPU資源の確保係<'_>, 宣言一覧: &[重みの画像を書き換える描画対象の宣言], 描画対象一覧: &[描画対象素材]
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn try_宣言ごとに生成する(
+        確保係: &GPU資源の確保係<'_>,
+        宣言一覧: &[重みの画像を書き換える描画対象の宣言],
+        描画対象一覧: &[描画対象素材],
     ) -> Result<Vec<Self>, レンダラーError> {
         let mut 一覧 = Vec::with_capacity(宣言一覧.len());
         for 宣言 in 宣言一覧 {
@@ -67,24 +69,27 @@ impl 重みの画像を書き換える資源 {
         })
     }
 
-    pub(in crate::renderer::シーン描画資源def) fn 描画対象の添字(&self) -> 描画対象の添字 {
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn 描画対象の添字(&self) -> 描画対象の添字 {
         self.描画対象の添字
     }
 
-    pub(in crate::renderer::シーン描画資源def) fn 寸法(&self) -> vk::Extent2D {
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn 寸法(&self) -> vk::Extent2D {
         self.寸法
     }
 
     /// 次に描くフレームから使う重みを控えへ写し、版を1つ進める。長さが画像と違えば控えを1バイトも変えずに拒む。
-    pub(in crate::renderer::シーン描画資源def) fn try_set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn try_set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
         self.控えと写した版.try_set重み(rgba8)
     }
 
     /// このフレームが束縛する世代の画像が最新の版を持っていなければ、控えをこのスロットの書き込み元へ写し、転送の元のバッファを返す。
     /// 持っていれば何も書かずに`None`を返す。返したときは、呼び出し元がそのフレームの中で転送を積む。
     /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの書き込み元を読んでいない。
-    pub(in crate::renderer::シーン描画資源def) fn try_要ならスロットへ写す(
-        &mut self, device: &ash::Device, スロット: フレームスロット添字, 世代id: 資源表世代ID
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn try_要ならスロットへ写す(
+        &mut self,
+        device: &ash::Device,
+        スロット: フレームスロット添字,
+        世代id: 資源表世代ID,
     ) -> Result<Option<vk::Buffer>, レンダラーError> {
         let Some(控え) = self.控えと写した版.世代の画像へ写す控え(世代id) else {
             return Ok(None);
@@ -95,7 +100,7 @@ impl 重みの画像を書き換える資源 {
     }
 
     /// 前提: 呼び出し元がGPU側の使用完了を保証する。
-    pub(in crate::renderer::シーン描画資源def) fn 破棄する(&self, device: &GPUデバイス) {
+    pub(in crate::renderer::描画束の置き場def::シーン描画資源def) fn 破棄する(&self, device: &GPUデバイス) {
         self.スロットごとの書き込み元.破棄する(device);
     }
 }

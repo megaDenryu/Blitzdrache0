@@ -1,8 +1,8 @@
 //! 提示側の資源の生成後に組み立てる残り資源の束。組み立て手順は
 //! `フレーム資源の組み立て::組み立てる` が担う。
 
-use crate::renderer::シーン描画資源def::シーン描画資源;
 use crate::renderer::フレーム進行def::フレーム進行;
+use crate::renderer::描画束の置き場def::{シーン描画資源, 描画対象に付けたスキンと布};
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan;
 
@@ -21,6 +21,6 @@ pub(super) struct フレーム資源 {
     pub(super) 粒子: Option<vulkan::particles::粒子リソース>,
     pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
     pub(super) ui一式: vulkan::ui::UIリソース,
-    pub(super) スキンと布: crate::renderer::描画対象に付けたスキンと布,
+    pub(super) スキンと布: 描画対象に付けたスキンと布,
     pub(super) シーンの描画寸法の中間画像: crate::renderer::シーンの描画寸法の中間画像,
 }

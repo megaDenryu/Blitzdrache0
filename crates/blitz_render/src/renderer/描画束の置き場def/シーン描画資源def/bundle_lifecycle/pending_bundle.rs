@@ -7,7 +7,7 @@
 
 use super::super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::描画束ID;
-use crate::renderer::描画対象に付けたスキンと布def::スキンと布の資源;
+use crate::renderer::描画束の置き場def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;
 

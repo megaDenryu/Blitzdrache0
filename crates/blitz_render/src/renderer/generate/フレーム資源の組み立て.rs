@@ -14,8 +14,9 @@ mod 粒子資源の組み立て;
 use super::フレーム資源::フレーム資源;
 use crate::error::レンダラーError;
 use crate::renderer::フレーム進行def::フレーム進行;
+use crate::renderer::描画束の置き場def::描画対象に付けたスキンと布;
 use crate::renderer::描画段階資源def::{描画段階資源, 描画段階資源の生成要求};
-use crate::renderer::{シーンの描画寸法の中間画像, 描画先構成, 描画対象に付けたスキンと布};
+use crate::renderer::{シーンの描画寸法の中間画像, 描画先構成};
 use crate::vulkan;
 use crate::vulkan::transfer::ステージング経由の転送係;
 

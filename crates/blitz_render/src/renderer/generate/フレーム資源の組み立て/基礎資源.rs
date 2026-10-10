@@ -6,7 +6,7 @@
 mod shared;
 
 use crate::error::レンダラーError;
-use crate::renderer::シーン描画資源def::シーン描画資源;
+use crate::renderer::描画束の置き場def::シーン描画資源;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
