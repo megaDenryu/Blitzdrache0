@@ -8,7 +8,7 @@ use blitz_engine::{個体別段状態, 可視判定材料の生成Error, 描画�
 use blitz_math::{ローカル, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{レンダラーError, 描画対象の添字};
 
-use super::super::群可視材料の登録の定義::群可視材料の登録;
+use super::super::群可視材料の登録def::群可視材料の登録;
 use super::描画入力の変換Error;
 
 pub(super) fn try_群可視材料の登録を作る(

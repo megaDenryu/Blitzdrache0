@@ -13,14 +13,15 @@ use blitz_render::描画束ID;
 use crate::描画入力の変換Error;
 
 #[cfg(test)]
-mod reader_tests;
-#[path = "primitive_draw_item_registry/台帳へ戻す発行受け皿の定義.rs"]
-mod 台帳へ戻す発行受け皿の定義;
+#[path = "プリミティブ描画項目台帳def/読み手tests.rs"]
+mod 読み手tests;
+#[path = "プリミティブ描画項目台帳def/台帳へ戻す発行受け皿def.rs"]
+mod 台帳へ戻す発行受け皿def;
 #[cfg(test)]
-#[path = "primitive_draw_item_registry/台帳へ戻す発行受け皿の試験.rs"]
-mod 台帳へ戻す発行受け皿の試験;
+#[path = "プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs"]
+mod 台帳へ戻す発行受け皿tests;
 
-pub use 台帳へ戻す発行受け皿の定義::台帳へ戻す発行受け皿;
+pub use 台帳へ戻す発行受け皿def::台帳へ戻す発行受け皿;
 
 /// 束ごとのプリミティブ描画項目と、それを詰め直した発行の受け皿。束の登録と解除で書き換わるため、設計解釈マーカーを付けない。
 #[derive(Default)]

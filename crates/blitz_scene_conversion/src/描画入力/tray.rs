@@ -7,9 +7,9 @@ use blitz_engine::描画対象データ;
 use blitz_math::{ローカル, ワールド, 変換, 大域ワールド位置};
 use blitz_render::{描画シーン素材, 描画対象の添字, 描画対象素材};
 
-use super::super::surface_layer_tiles::地表の層ごとのタイル素材;
-use super::super::群可視材料の登録の定義::群可視材料の登録;
-use super::{convert, instance_transforms, material_slots, visibility_material};
+use super::super::地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
+use super::super::群可視材料の登録def::群可視材料の登録;
+use super::{convert, 個体変換列, 材質スロット, 可視判定の材料};
 use super::{可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 束の描画入力};
 
 pub(super) struct 変換の受け皿 {
@@ -39,11 +39,11 @@ impl 変換の受け皿 {
         self.プリミティブ描画項目一覧.try_描画対象1つぶんを積む(元.形状(), 元.材質集合(), 位置.並び順を返す())?;
         self.素材一覧.push(描画対象素材::new(
             大域の基準原点,
-            instance_transforms::個体変換列を組み立てる(元.形状(), ローカルからワールド),
+            個体変換列::個体変換列を組み立てる(元.形状(), ローカルからワールド),
             convert::to詳細段メッシュ列(元.形状()),
-            material_slots::try_to材質スロット素材一覧(元.材質集合(), 地表の層のタイル)?,
+            材質スロット::try_to材質スロット素材一覧(元.材質集合(), 地表の層のタイル)?,
         ));
-        if let Some(登録) = visibility_material::try_群可視材料の登録を作る(元.形状(), 位置, 大域の基準原点, ローカルからワールド)? {
+        if let Some(登録) = 可視判定の材料::try_群可視材料の登録を作る(元.形状(), 位置, 大域の基準原点, ローカルからワールド)? {
             self.可視材料一覧.push(登録);
         }
         Ok(())

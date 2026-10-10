@@ -2,29 +2,29 @@
 //! 3つを同じ走査で作るのは、可視個体選択もプリミティブ描画項目の可視個体区間参照も束の中での描画対象添字で引かれ、その添字がここで決まる並び順そのものだからである。
 //! 走査順と配置の複製だけをここが決め、描画対象1つぶんを3つへ写す工程は`tray`が持つ。
 
-#[path = "render_input/anchor.rs"]
+#[path = "描画入力/anchor.rs"]
 mod anchor;
 #[cfg(test)]
-#[path = "render_input/anchor_tests.rs"]
-mod anchor_tests;
-#[path = "render_input/error.rs"]
+#[path = "描画入力/基準点tests.rs"]
+mod 基準点tests;
+#[path = "描画入力/error.rs"]
 mod error;
-#[path = "render_input/instance_transforms.rs"]
-mod instance_transforms;
-#[path = "render_input/layout.rs"]
+#[path = "描画入力/個体変換列.rs"]
+mod 個体変換列;
+#[path = "描画入力/layout.rs"]
 mod layout;
 #[cfg(test)]
-#[path = "render_input/layout_tests.rs"]
-mod layout_tests;
-#[path = "render_input/material_slots.rs"]
-mod material_slots;
-#[path = "render_input/tray.rs"]
+#[path = "描画入力/格子配置tests.rs"]
+mod 格子配置tests;
+#[path = "描画入力/材質スロット.rs"]
+mod 材質スロット;
+#[path = "描画入力/tray.rs"]
 mod tray;
 #[cfg(test)]
-#[path = "render_input/tray_tests.rs"]
-mod tray_tests;
-#[path = "render_input/visibility_material.rs"]
-mod visibility_material;
+#[path = "描画入力/描画入力tests.rs"]
+mod 描画入力tests;
+#[path = "描画入力/可視判定の材料.rs"]
+mod 可視判定の材料;
 
 use blitz_engine::primitive_draw_item::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};
@@ -32,11 +32,11 @@ use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン�
 
 pub use error::描画入力の変換Error;
 
-use super::conversion_materials::シーンを描画入力へ写す材料;
+use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
 use super::convert;
-use super::draw_object_layout::描画対象の並べ方;
-use super::object_count::描画対象数;
-use super::群可視材料の登録の定義::群可視材料の登録;
+use super::描画対象の並べ方def::描画対象の並べ方;
+use super::描画対象数def::描画対象数;
+use super::群可視材料の登録def::群可視材料の登録;
 
 /// 1つの束へ載せる描画入力の一式。描画シーン素材はレンダラーが、登録一式はアプリが持つ2つの台帳が受け取る。
 /// 注意: 描画シーン素材と登録一式は、同じ描画対象の添字(束の中での並び順)で対になる。フィールドを私有にし、作るのを変換だけに限り、

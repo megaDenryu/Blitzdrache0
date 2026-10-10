@@ -13,9 +13,9 @@ use blitz_engine::surface_layer_textures::{地表層の数, 地表層テクス�
 use blitz_math::大域ワールド位置;
 use blitz_render::{テクスチャ用途, テクスチャ素材};
 
-use super::conversion_materials::シーンを描画入力へ写す材料;
+use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
 use super::convert;
-use super::render_input::描画入力の変換Error;
+use super::描画入力::描画入力の変換Error;
 
 /// 世界に1つだけ置く地表層テクスチャ集の層ごとのタイル素材。タイルを持たない世界はその選択肢で表す。
 // 注意: CloneはM不変Dataの上位トレイトが要求するため導出している。世代を替えるときは値全体を据え直し、複製する箇所は無い。

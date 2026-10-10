@@ -9,7 +9,7 @@
 
 use blitz_math::大域ワールド位置;
 
-use super::surface_layer_tiles::地表の層ごとのタイル素材;
+use super::地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
 
 /// シーンを描画入力へ写すときに、シーンの外から要る大域平行移動・チャンク一辺・地表の層のタイルの組。
 #[derive(Clone, Copy)]

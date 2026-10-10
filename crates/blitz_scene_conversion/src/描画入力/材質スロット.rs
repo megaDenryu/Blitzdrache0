@@ -7,7 +7,7 @@
 use blitz_engine::材質集合;
 use blitz_render::{材質スロット素材, 材質スロット素材一覧};
 
-use super::super::surface_layer_tiles::地表の層ごとのタイル素材;
+use super::super::地表の層ごとのタイル素材def::地表の層ごとのタイル素材;
 use super::convert;
 use super::描画入力の変換Error;
 
