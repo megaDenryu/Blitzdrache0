@@ -15,7 +15,7 @@ use blitz_chunk_editing_view::チャンク編集のパネルの変更;
 use blitz_editor_view::{お知らせ, 履歴の操作};
 
 use super::エディター;
-use super::ファイルの操作を行う流れ::ファイルの変更Kind;
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 use 履歴を戻した結果の定義::履歴を戻した結果;
 
 pub(super) use 履歴の次の操作の定義::履歴の次の操作;

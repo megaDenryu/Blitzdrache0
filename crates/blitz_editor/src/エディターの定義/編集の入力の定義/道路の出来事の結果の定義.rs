@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 建物の識別子};
 use blitz_design::{MResult, MValueObject, M不変Data};
 
-use super::super::ファイルの操作を行う流れ::ファイルの変更Kind;
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 
 /// 道路の出来事の結果とは、出来事が絵を変えないか、絵を変えたか(点をつかんだ・動かした・中止した・選択を変えた・知らせを出した)、コマンドを適用してファイルを変えたか(変えた種類を持つ)、建物を置くか複製するコマンドを適用したかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]

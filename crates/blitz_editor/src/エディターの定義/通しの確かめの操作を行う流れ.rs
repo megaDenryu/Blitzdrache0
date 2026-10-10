@@ -14,8 +14,8 @@ mod 道具の画面の操作の工程;
 use std::time::Instant;
 
 use super::エディター;
-use super::ファイルの操作を行う流れ::ファイルの変更Kind;
 use crate::エディターの描画エラーの定義::エディターの描画Error;
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 use crate::画面の確かめの定義::通しの確かめの操作;
 
 impl エディター {

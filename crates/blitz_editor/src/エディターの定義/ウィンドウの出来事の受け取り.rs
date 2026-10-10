@@ -19,10 +19,10 @@ use winit::event_loop::{ActiveEventLoop, ControlFlow};
 
 use super::エディター;
 use super::ファイルに揃える表示の定義::表示を揃える先;
-use super::ファイルの操作を行う流れ::ファイルの変更Kind;
 use super::編集の入力の定義::{編集の出来事の受け取り, 道路の出来事Result};
 use crate::エディターの描画エラーの定義::エディターの描画Error;
 use crate::シーンビューの定義::{ウィンドウイベントの結果, シーンビューのイベント};
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 use crate::再描画の予定の定義::次の描画の時期Result;
 
 impl エディター {

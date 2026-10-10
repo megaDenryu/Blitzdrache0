@@ -10,9 +10,9 @@ use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの
 use blitz_chunk_editing_view::{チャンク編集のパネルの変更, 編集モード, 選んでいるもの};
 use blitz_editor_core::開いている編集ファイル;
 
-use super::super::ファイルの操作を行う流れ::ファイルの変更Kind;
 use super::{編集の出来事の受け取り, 道路の出来事Result};
 use crate::シーンビューの定義::{シーンビューのイベント, 押したボタン};
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 
 impl 編集の出来事の受け取り<'_> {
     /// 選択と建物のモードの出来事を受ける。ほかのモードで建物を押していなければ何もしない。
