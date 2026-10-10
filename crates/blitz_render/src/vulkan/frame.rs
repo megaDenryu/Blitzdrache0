@@ -1,6 +1,6 @@
 //! 1フレームの記録・送信・提示。dynamic rendering + synchronization2で行う。
 //! 記録を頼む側がデバイスとキューとコマンドバッファを運ばずに済むよう、局面はセッション型のメソッドとして開ける
-//! (積み始めは`environment`と`session`、積むのは`record`、閉じて送信し提示するのは`submit_present`)。
+//! (積み始めは`environment`と`session`、積むのは`record`、閉じて送信し提示するのは`送信と提示`)。
 
 #[path = "frame/copy.rs"]
 mod copy;

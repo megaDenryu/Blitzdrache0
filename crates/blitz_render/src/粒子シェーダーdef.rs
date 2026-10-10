@@ -4,7 +4,7 @@
 
 use thiserror::Error;
 
-/// `粒子シェーダー一式::生成する` が失敗したときのエラー。
+/// `粒子シェーダー::try_new` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
 pub enum 粒子シェーダーError {
     #[error("粒子シェーダーのSPIR-Vバイト列が空だった")]

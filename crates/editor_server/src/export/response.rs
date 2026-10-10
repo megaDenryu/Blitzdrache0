@@ -1,4 +1,4 @@
-//! `書き出しエラー`のIntoResponse実装。参照: `failure_response`。
+//! `書き出しエラー`のIntoResponse実装。参照: `失敗の応答`。
 
 use axum::{
     http::StatusCode,

@@ -50,7 +50,7 @@ pub(super) fn 粒子描画パスを宣言する<'a>(カラー: 画像ハンド�
 
 /// ウィンドウ寸法(u32、実運用では65535を超えない)をVkViewport用のf32へ変換する。
 /// u32→f32はFrom/TryFromが無いため、u16を経由してasキャストを避ける
-/// (`vulkan::frame::draw_commands`と同じ変換の規則)。
+/// (`vulkan::frame::描画コマンド`と同じ変換の規則)。
 fn to_f32の寸法幅(値: u32) -> f32 {
     let 値u16 = u16::try_from(値).unwrap_or_else(|_| panic!("ウィンドウ寸法がu16に収まらない: {値}"));
     f32::from(値u16)

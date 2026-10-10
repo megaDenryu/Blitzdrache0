@@ -39,7 +39,7 @@ pub(super) fn ボリュームを書き込む(device: &ash::Device, セット: &�
     書き込む(device, セット, ボリュームの位置, sampler, 束縛先.空中遠近ビュー, vk::ImageLayout::GENERAL);
 }
 
-/// 深度を結ぶ。毎フレーム呼ぶ理由は`composite_descriptor`の冒頭にある。
+/// 深度を結ぶ。毎フレーム呼ぶ理由は`空中遠近合成ディスクリプタdef`の冒頭にある。
 pub(super) fn 深度を書き込む(device: &ash::Device, セット: &宣言から割り当てたセット<2>, sampler: vk::Sampler, 深度ビュー: vk::ImageView) {
     書き込む(device, セット, 深度の位置, sampler, 深度ビュー, vk::ImageLayout::DEPTH_READ_ONLY_OPTIMAL);
 }

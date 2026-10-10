@@ -1,8 +1,8 @@
 //! チャンク目録ソースのテキストを組み立てる工程。書式(先頭行の形式宣言+1行4欄「x z アセットID 相対パス」)の
-//! 正本は、blitz_asset_compilerの`チャンク目録ソースを読み込む`(読み手、`entry.rs`の`行から解析する`)が持つ。
-//! 対応する公開の書き手はそのクレートに無い(書き手は`examples/generate_source_assets/directory_source.rs`に
+//! 正本は、blitz_asset_compilerの`try_チャンク目録ソースを読み込む`(読み手、`entry.rs`の`try_from行`)が持つ。
+//! 対応する公開の書き手はそのクレートに無い(書き手は`examples/ソースアセットの生成/チャンク目録ソース.rs`に
 //! あるが`pub(crate)`でexamplesの外から届かない)ため、この書き手をここへ置く。書式が読み手とずれないことは
-//! `tests/source_asset_export_http.rs`で、書き出した本文を実際に`チャンク目録ソースを読み込む`へ通す往復試験として検査する。
+//! `tests/integration/ソースアセットの書き出しの境界tests.rs`で、書き出した本文を実際に`try_チャンク目録ソースを読み込む`へ通す往復試験として検査する。
 
 pub(super) struct 目録項目 {
     pub(super) x: i32,

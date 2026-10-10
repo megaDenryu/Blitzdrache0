@@ -1,5 +1,5 @@
 //! 固定機能ステートの組み立てとVkPipelineの生成。頂点入力・TRIANGLE_LIST・深度テスト・
-//! dynamic rendering・動的ビューポート/シザー。頂点入力記述は`vertex_input`、生成結果の取り出しは`finish`に委ねる。
+//! dynamic rendering・動的ビューポート/シザー。頂点入力記述は`頂点入力`、生成結果の取り出しは`finish`に委ねる。
 //! パイプラインレイアウトは呼び出し元が所有するものを借りる(参照: `vulkan::pipeline::layout`)。
 
 #[path = "グラフィックスパイプライン/finish.rs"]

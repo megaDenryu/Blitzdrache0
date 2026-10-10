@@ -6,7 +6,7 @@
 //! 生成と作り直しは`create`、破棄は`destroy`にある。
 //!
 //! 注意: サーフェスと論理デバイスはこの束に入れない。それらはvkDestroyDeviceを挟む破棄順序の制約を持つ
-//! `vulkan::gpu_environment::GPU環境`の担当であり、混ぜるとこの束の破棄の途中にvkDestroyDeviceが挟まる。
+//! `vulkan::gpu環境::GPU環境`の担当であり、混ぜるとこの束の破棄の途中にvkDestroyDeviceが挟まる。
 
 #[path = "提示資源/create.rs"]
 mod create;

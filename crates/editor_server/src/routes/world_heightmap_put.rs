@@ -1,6 +1,6 @@
 //! `PUT /api/大域世界/高さ格子`: マザーハイトマップの生バイト列を保存する。
 //! 寸法はクエリでなく、保存済みの大域世界構造(区画割り)と突き合わせて検証する
-//! (`world_layout_lookup`)。
+//! (`世界の区画割りの参照`)。
 
 use axum::{body::Bytes, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 

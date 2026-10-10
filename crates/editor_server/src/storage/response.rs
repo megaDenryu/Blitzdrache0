@@ -1,4 +1,4 @@
-//! `読み込みエラー`・`保存要求Error`のIntoResponse実装。参照: `failure_response`。
+//! `読み込みError`・`保存要求Error`のIntoResponse実装。参照: `失敗の応答`。
 
 use axum::{
     http::StatusCode,

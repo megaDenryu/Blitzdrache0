@@ -10,7 +10,7 @@ use crate::error::レンダラーError;
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 /// 画面寸法(幅・高さのf32、判断33)をVERTEX段へ渡すプッシュ定数のバイト数。
-/// `crate::vulkan::frame::record::ui_pass`が組み立てる`[u8; 8]`と一致させること。
+/// `crate::vulkan::frame::record::ui描画パス`が組み立てる`[u8; 8]`と一致させること。
 const 画面寸法プッシュ定数バイト数: u32 = 8;
 
 pub(super) fn try_uiパイプラインを組み立てる(

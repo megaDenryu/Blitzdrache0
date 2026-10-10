@@ -1,5 +1,5 @@
 //! パターンと独自の進行を増やし減らす7つの操作コマンドの検証を確かめる。小節数に掛かる2つは
-//! 兄弟の`music_command_pattern_bar_count`が持つ。
+//! 兄弟の`楽曲のパターンの小節数のコマンドtests`が持つ。
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 

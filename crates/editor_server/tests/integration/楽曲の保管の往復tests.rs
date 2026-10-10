@@ -1,5 +1,5 @@
 //! `ファイル保管庫`の楽曲の保存往復と、置き場の一覧・名乗りの食い違いの拒みを確かめる。
-//! 版ごとの読み込みの挙動は兄弟の`music_storage_version_migration`が持つ。
+//! 版ごとの読み込みの挙動は兄弟の`楽曲の保管の版の移行tests`が持つ。
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 

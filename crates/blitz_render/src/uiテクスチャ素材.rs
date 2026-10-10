@@ -3,7 +3,7 @@
 
 use thiserror::Error;
 
-/// `UIテクスチャ素材::生成する` が失敗したときのエラー。
+/// `UIテクスチャ素材::try_new` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
 pub enum UIテクスチャ素材の生成Error {
     #[error("UIテクスチャのrgba8バイト長が幅*高さ*4と一致しない: 期待{期待バイト数}, 実際{実バイト数}")]

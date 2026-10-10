@@ -8,7 +8,7 @@ use crate::resource::{マザーハイトマップ, 大域世界構造, 読み込
 use crate::storage::{保存要求Error, 読み込みError};
 
 /// 保存済みのJSONは広域道路が1本だけだった頃の形のこともあるため、版を判別してから最新の形へ変換する
-/// (参照: `resource/world_structure_version.rs`)。
+/// (参照: `resource/大域世界構造の版.rs`)。
 pub(super) fn try_構造を読む(ディレクトリ: &編集データディレクトリ) -> Result<Option<大域世界構造>, 読み込みError> {
     let 読み込んだ版: Option<読み込んだ大域世界構造の版> = try_json構造体を読む(ディレクトリ.大域世界構造のファイル())?;
     Ok(読み込んだ版.map(読み込んだ大域世界構造の版::into最新の形))

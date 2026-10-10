@@ -1,6 +1,6 @@
 //! 明るさの圧縮パス一式(判断38・39): 全画面三角形パイプライン、HDR画像と光のにじみ結果を
 //! 読むディスクリプタとサンプラー。ポストプロセス有効時のみ生成する。
-//! パイプラインの固定機能は`fullscreen_pipeline`、ビューの束縛は`rebind`にある。
+//! パイプラインの固定機能は`全画面パスのパイプライン`、ビューの束縛は`rebind`にある。
 
 #[path = "tonemap/descriptor.rs"]
 mod descriptor;
@@ -29,7 +29,7 @@ impl 明るさの圧縮の資源 {
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let sampler = 確保係.try_線形サンプラーを作る()?;
-        let ディスクリプタ = match descriptor::try_生成する(device) {
+        let ディスクリプタ = match descriptor::明るさの圧縮ディスクリプタ::try_new(device) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {
                 // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。

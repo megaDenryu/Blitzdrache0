@@ -29,8 +29,8 @@ pub(super) fn try_スワップチェーンを確保する(
     let 対応する提示モード = unsafe { surface_loader.get_physical_device_surface_present_modes(物理デバイス, surface)? };
     let 提示モード = select::提示モードを選ぶ(提示の方式, &対応する提示モード);
     // 読み戻し(判断9)のため、対応していればTRANSFER_SRCを追加する。
-    // 非対応環境では`一フレーム描画して読み戻す`のコピーコマンドが検証エラーになりうるが、
-    // 通常描画(`一フレーム描画する`)には影響しない。
+    // 非対応環境では`try_一フレーム描画して読み戻す`のコピーコマンドが検証エラーになりうるが、
+    // 通常描画(`try_一フレーム描画する`)には影響しない。
     let 読み戻し対応 = 能力.supported_usage_flags.contains(vk::ImageUsageFlags::TRANSFER_SRC);
     let mut 画像用途 = vk::ImageUsageFlags::COLOR_ATTACHMENT;
     if 読み戻し対応 {
@@ -71,7 +71,7 @@ pub(super) fn try_スワップチェーンを確保する(
 
 /// 画像ビューの確保がGPU資源の確保係を通らない唯一の箇所である。スワップチェーンの画像はローダーから借りる画像であり、
 /// 確保係が作る所有画像ではない。ビューの生成はスワップチェーンのハンドルと形式と画像一覧を一体で組む局面であるため、
-/// 3つを組む同じ型がビューも作る。論理デバイスは`GPU環境::スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
+/// 3つを組む同じ型がビューも作る。論理デバイスは`GPU環境::try_スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
 fn try_画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
 

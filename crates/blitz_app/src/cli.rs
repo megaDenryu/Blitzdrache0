@@ -1,5 +1,5 @@
 //! CLI引数の解析。CLIはプロセス境界のため、引数名はASCIIのまま扱う。
-//! 型定義は`types`、値を伴う引数の個別処理は`value_args`、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
+//! 型定義は`types`、値を伴う引数の個別処理は`値の引数`、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
 
 #[cfg(test)]
 mod ibl_step_scan_args_tests;

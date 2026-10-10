@@ -2,7 +2,7 @@
 //! GPU側(shaders/sky_pass_uniform.slangのSkyPassUniform)と1対1に対応する値の束を作る」ことである。
 //!
 //! 空の処理位置を持たないフレーム構成ではこの内容を1つも作らず、GPU側のバッファも書かない。
-//! 書くか書かないかの判断は`sky_write_order`が持つ。
+//! 書くか書かないかの判断は`空パス定数の書込指示`が持つ。
 //!
 //! 注意: フィールド順序はshaders/sky_pass_uniform.slangの宣言順と完全に一致させること。
 

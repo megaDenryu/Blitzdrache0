@@ -3,7 +3,7 @@
 //! GPU側(shaders/cascade_shadow_uniform.slangのCascadeShadowUniform)と1対1に対応させる(判断24)。
 //!
 //! 注意: フィールド順序はshaders/cascade_shadow_uniform.slangの宣言順と完全に一致させること。
-//! ここを崩すと`cascade_bytes::バイト列にする`の開始位置がシェーダー側とずれ、値化けとして現れる。
+//! ここを崩すと`多段影定数のバイト列::toバイト列`の開始位置がシェーダー側とずれ、値化けとして現れる。
 
 use crate::cascade::{画素診断, 距離区分の境界数, 距離区分数};
 

@@ -2,7 +2,7 @@
 //! 束の読込時に1度だけ走る確保とは呼び出し頻度が違う。触れるのは可視ID列と個体変換の2つの置き場だけである。
 //!
 //! 前提: このフレームスロットの描画完了フェンスは待機済みであり、GPUはどちらのバッファも読んでいない
-//! (待機は`renderer/draw_execute/prepare.rs`が行う)。
+//! (待機は`renderer/一フレームの描画/prepare.rs`が行う)。
 
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::vulkan::sync::フレームスロット添字;

@@ -8,7 +8,7 @@ use crate::resource::{チャンクの高さ編集, チャンク座標, チャン
 use crate::storage::{保存要求Error, 読み込みError};
 
 /// 保存済みのJSONは道路が1本だけだった頃の形のこともあるため、版を判別してから最新の形へ変換する
-/// (参照: `resource/chunk_structure_version.rs`)。
+/// (参照: `resource/チャンクの構造の版.rs`)。
 pub(super) fn try_構造を読む(ディレクトリ: &編集データディレクトリ, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError> {
     let 読み込んだ版: Option<読み込んだチャンク構造の版> = try_json構造体を読む(ディレクトリ.チャンク(座標).構造())?;
     読み込んだ版.map(読み込んだチャンク構造の版::try_into最新の形).transpose().map_err(Into::into)

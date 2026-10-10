@@ -1,5 +1,5 @@
 //! 物理デバイスとキューファミリの選定。全候補を列挙し、基礎要件を満たすものを選定候補へ写して選ぶ規則へ渡す。
-//! 基礎要件の判定は`base_requirement`、候補の材料は`candidate`、選ぶ規則は`choose`が持つ。
+//! 基礎要件の判定は`基本の要件`、候補の材料は`candidate`、選ぶ規則は`choose`が持つ。
 
 #[path = "物理デバイスの選定/candidate.rs"]
 mod candidate;

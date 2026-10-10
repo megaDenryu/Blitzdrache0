@@ -3,7 +3,7 @@
 //! これがベイク済み画像の内容の正本であり、`shaders/atmosphere_multiscatter.slang`はこの式の写しである。
 //!
 //! 無限回の散乱を、64本の向きで測った「1回の散乱を経ても残る割合」を公比とする等比級数の和として閉じる。
-//! 級数を閉じる操作と公比の上限は`multiscatter_series`が持つ。
+//! 級数を閉じる操作と公比の上限は`多重散乱の等比級数`が持つ。
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
 //! `NewMultiScattCS`(`MULTI_SCATTERING_POWER_SERIE`の選択肢)。
 
