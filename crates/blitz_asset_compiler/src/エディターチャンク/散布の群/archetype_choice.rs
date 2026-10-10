@@ -40,19 +40,15 @@ mod tests {
     use super::try_植生定義の識別子から焼く原型を引く;
     use crate::実行時形式へのコンパイル::植生定義ID;
 
-    fn 識別子を作る(文字列: &str) -> 植生定義ID {
-        植生定義ID::try_new(文字列).unwrap()
-    }
-
     #[test]
     fn 正本に在る針葉樹は原型として引ける() {
-        let 引いた = try_植生定義の識別子から焼く原型を引く(&識別子を作る("conifer")).unwrap();
+        let 引いた = try_植生定義の識別子から焼く原型を引く(&植生定義ID::try_new("conifer").unwrap()).unwrap();
         assert_eq!(引いた.原型の安定識別子.文字列を返す(), "editor_conifer");
     }
 
     #[test]
     fn 未知の植生定義idは型付きエラーで拒む() {
-        let 結果 = try_植生定義の識別子から焼く原型を引く(&識別子を作る("存在しない木"));
+        let 結果 = try_植生定義の識別子から焼く原型を引く(&植生定義ID::try_new("存在しない木").unwrap());
         assert!(結果.is_err());
     }
 }
