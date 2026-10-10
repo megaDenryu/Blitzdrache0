@@ -1,24 +1,7 @@
+// 型検査の範囲を2つのプロジェクトに分ける。画面のコードはブラウザで動くため、Node.js の型(@types/node)を入れると
+// `process` や Node.js 版の `setTimeout` の型が画面のコードへ混ざる。試験は `node --test` で動き `node:test` を読むため、Node.js の型が要る。
+// この tsconfig.json は2つを束ねるだけであり、TypeScript の言語サーバーはここから両方を見つけるので、改名が試験にも届く。
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "strictPropertyInitialization": false,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
-    "baseUrl": ".",
-    "paths": {
-      "sengen-ui": ["submodules/SengenUI/index.ts"],
-      "sengen-ui/*": ["submodules/SengenUI/*"],
-      "VscodeShellLayout": ["submodules/VscodeShellLayout/src/index.ts"],
-      "SengenThree": ["submodules/SengenThree/src/index.ts"],
-      "SengenAudio": ["submodules/SengenAudio/src/index.ts"]
-    }
-  },
-  "include": ["src"],
-  "exclude": ["src/**/*.test.ts"]
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.test.json" }]
 }
