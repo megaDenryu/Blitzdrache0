@@ -12,7 +12,7 @@ const 行一覧: [台帳の行; 14] = [
     台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界のファイルの定義.rs", "世界のファイル", 1, 5, 18),
     台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界の高さの格子の定義.rs", "世界の高さの格子", 1, 0, 16),
     台帳の行::列挙("blitz_chunk_editing_core/src/世界/操作の名前の定義.rs", "操作の名前", 1, 29, 1),
-    台帳の行::列挙("blitz_chunk_editing_core/src/保存の形の定義/世界のファイルを読めない理由の定義.rs", "世界のファイルを読めない理由", 1, 27, 0),
+    台帳の行::列挙("blitz_chunk_editing_core/src/保存の形の定義/世界のファイルを読めない理由の定義.rs", "世界のファイルの読み込みError", 1, 27, 0),
     台帳の行::構造体("blitz_chunk_editing_view/src/チャンク編集のパネルの定義.rs", "チャンク編集のパネル", 5, 8, 30),
     台帳の行::構造体("blitz_chunk_editing_view/src/見下ろし図の編集/見下ろし図のパネルの定義.rs", "見下ろし図のパネル", 2, 4, 16),
     台帳の行::構造体("blitz_chunk_editing_view/src/見下ろし図の編集/見下ろし図の下書きの編集の定義.rs", "見下ろし図の下書きの編集", 2, 3, 16),

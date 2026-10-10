@@ -10,10 +10,10 @@ const モジュールの根: &str = "crates/blitz_render/src";
 
 const 行一覧: [台帳の行; 28] = [
     台帳の行::構造体("cloth_material.rs", "布素材", 1, 16, 1),
-    台帳の行::列挙("cloth_material/error.rs", "布素材エラー", 0, 29, 0),
+    台帳の行::列挙("cloth_material/error.rs", "布素材の生成Error", 0, 29, 0),
     台帳の行::構造体("cloth_material/material_input.rs", "布素材の材料", 0, 12, 0),
-    台帳の行::構造体("cloth_shader_set.rs", "布シェーダー一式", 0, 15, 0),
-    台帳の行::列挙("error/renderer_error.rs", "レンダラーエラー", 1, 32, 6),
+    台帳の行::構造体("cloth_shader_set.rs", "布シェーダー", 0, 15, 0),
+    台帳の行::列挙("error/renderer_error.rs", "レンダラーError", 1, 32, 6),
     台帳の行::構造体("frame_input.rs", "フレーム描画入力", 1, 18, 1),
     台帳の行::構造体("render_scene_material/mod.rs", "描画シーン素材", 4, 6, 17),
     台帳の行::構造体("renderer/draw_stage_resources.rs", "描画段階資源", 8, 8, 22),
@@ -36,7 +36,7 @@ const 行一覧: [台帳の行; 28] = [
     台帳の行::構造体("vulkan/frame/shadow_types.rs", "シャドウ描画入力", 0, 11, 0),
     台帳の行::構造体("vulkan/frame/types.rs", "ジオメトリ入力", 0, 14, 0),
     台帳の行::構造体("vulkan/gpu_environment/mod.rs", "GPU環境", 4, 11, 14),
-    台帳の行::構造体("vulkan/temporal_reconstruction.rs", "時間再構成一式", 6, 7, 12),
+    台帳の行::構造体("vulkan/temporal_reconstruction.rs", "時間再構成の資源", 6, 7, 12),
 ];
 
 pub fn 一覧() -> 区画の一覧 {
