@@ -6,6 +6,9 @@ mod frame_composition_tests;
 
 use thiserror::Error;
 
+use crate::error::フレーム入力不一致Error;
+use crate::vulkan::readback::読み戻し対象;
+
 mod depth_prepass;
 mod stage;
 mod validation;
@@ -55,6 +58,22 @@ impl フレーム構成 {
 
     pub fn 含むか(&self, 対象: フレームの処理位置) -> bool {
         self.処理位置の一覧().any(|処理位置| 処理位置 == 対象)
+    }
+
+    /// UIの処理位置を持たない構成はUIのパスを積まない。呼び出し側はこれが偽ならUIの入力を組まない。組むと、待っているUIテクスチャの部分の書き換えを写したまま積まずに失う。
+    pub(crate) fn uiのパスを積むか(&self) -> bool {
+        self.含むか(フレームの処理位置::UI)
+    }
+
+    /// 読み戻し対象を作る処理位置をこの構成が持つかを確かめる。ポスト処理が無い構成ではシーンが直接スワップチェーンへ描くため、圧縮前のHDR中間画像そのものが存在しない。
+    pub(crate) fn check読み戻し対象の処理位置(&self, 対象: 読み戻し対象) -> Result<(), フレーム入力不一致Error> {
+        if !self.含むか(フレームの処理位置::読み戻し) {
+            return Err(フレーム入力不一致Error::読み戻しの処理位置なし);
+        }
+        if 対象 == 読み戻し対象::圧縮前のHDR && !self.含むか(フレームの処理位置::光のにじみと明るさの圧縮) {
+            return Err(フレーム入力不一致Error::圧縮前のHDRの読み戻しにポスト処理が要る);
+        }
+        Ok(())
     }
 
     /// 処理位置を順位どおりの場所へ足した構成を返す。既に持っていればそのまま返す。深度プリパスの方式は変えない。
