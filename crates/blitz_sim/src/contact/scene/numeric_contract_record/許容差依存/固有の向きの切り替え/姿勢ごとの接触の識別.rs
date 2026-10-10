@@ -19,11 +19,11 @@
 #![cfg(test)]
 
 use super::super::case::許容差依存の診断の場合;
-use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::super::substep_record::許容差依存の細分の記録;
+use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::接線の雑音の床::回しを付けた緩い坂の場合;
-use crate::contact::接触の特徴の識別def::接触の特徴の識別;
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
+use crate::contact::接触の特徴の識別def::接触の特徴の識別;
 
 const 綴る細分の本数: usize = 64;
 

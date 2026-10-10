@@ -7,9 +7,9 @@ use std::f32::consts::FRAC_PI_2;
 
 use blitz_math::{ラジアン, 秒};
 
-use super::運動状態def::運動状態;
 use super::placement::配置;
 use super::transition_error::運動種別の状態遷移Error;
+use super::運動状態def::運動状態;
 
 /// 1刻みで与えられる回転量の上限(π/2ラジアン)。半回転に近づくと対数写像が不定になるため拒む(判断7)。
 pub fn 運動学的回転量の上限() -> ラジアン {

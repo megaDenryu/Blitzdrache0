@@ -5,20 +5,20 @@
 #[cfg(test)]
 #[path = "gpuレイアウト/gpuレイアウトtests.rs"]
 mod gpuレイアウトtests;
-#[path = "gpuレイアウト/粒子のバイト列.rs"]
-mod 粒子のバイト列;
 #[path = "gpuレイアウト/rigid.rs"]
 pub mod rigid;
-#[path = "gpuレイアウト/表面流のバイト列.rs"]
-mod 表面流のバイト列;
-#[cfg(test)]
-#[path = "gpuレイアウト/表面流のバイト列tests.rs"]
-mod 表面流のバイト列tests;
 #[path = "gpuレイアウト/xpbd.rs"]
 pub mod xpbd;
 #[cfg(test)]
 #[path = "gpuレイアウト/拘束グラフの表現tests.rs"]
 mod 拘束グラフの表現tests;
+#[path = "gpuレイアウト/粒子のバイト列.rs"]
+mod 粒子のバイト列;
+#[path = "gpuレイアウト/表面流のバイト列.rs"]
+mod 表面流のバイト列;
+#[cfg(test)]
+#[path = "gpuレイアウト/表面流のバイト列tests.rs"]
+mod 表面流のバイト列tests;
 
 pub use 粒子のバイト列::to粒子バイト列;
 pub use 表面流のバイト列::to表面流バイト列;

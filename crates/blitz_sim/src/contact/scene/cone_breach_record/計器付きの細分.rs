@@ -8,8 +8,8 @@
 
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::一刻みの入力;
 use crate::剛体のxpbd::予測の状態;
+use crate::剛体の状態と作用::一刻みの入力;
 
 impl 一つの箱と静的な直方体の場面 {
     // 次の1細分を、位置の反復の3つの地点で記録しながら回す。細分の結果は場面へ書き戻さない。

@@ -10,8 +10,8 @@
 use thiserror::Error;
 
 use crate::capsule::カプセルの問い合わせError;
-use crate::任意姿勢の直方体への詳細判定::直方体の問い合わせError;
 use crate::shape::形の局所座標の生成Error;
+use crate::任意姿勢の直方体への詳細判定::直方体の問い合わせError;
 
 /// 動く形の対への問い合わせが拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]

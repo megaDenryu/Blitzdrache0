@@ -4,8 +4,8 @@
 //! 参照: `crates/blitz_collision/src/solver/approach.rs`
 
 use super::super::高さ場の中の変位def::高さ場の中の変位;
-use super::触れた場所def::触れた場所;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
+use super::触れた場所def::触れた場所;
 use crate::solver::掃引が面へ向かうかの判定;
 
 impl カプセルと三角形の接触の求解<'_> {

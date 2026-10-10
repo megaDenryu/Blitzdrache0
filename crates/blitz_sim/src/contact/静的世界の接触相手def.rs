@@ -7,9 +7,9 @@
 use blitz_collision::shape::形の局所座標の位置;
 use blitz_math::{ワールド, 二段の位置};
 
+use super::形の最小の厚みdef::形の最小の厚み;
 use super::接触拘束の生成errordef::接触拘束の生成Error;
 use super::材質の識別子def::材質の識別子;
-use super::形の最小の厚みdef::形の最小の厚み;
 use super::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;
 use super::静的世界の接触相手の識別子def::静的世界の接触相手の識別子;
 

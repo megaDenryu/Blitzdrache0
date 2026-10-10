@@ -3,15 +3,15 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断9」「判断12」「判断13」「判断14」「判断17」。
 
 use super::接触の工程errordef::接触の工程Error;
-use super::解法の計器::解法の計器;
 use super::細分の予測::細分の動的剛体;
+use super::解法の計器::解法の計器;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島;
 use crate::contact::接触を解く品質の設定def::接触を解く品質の設定;
 use crate::contact::速度段階::接触の速度段階;
-use crate::剛体の状態と作用::{一刻みの入力, 剛体, 質量特性, 運動状態, 配置};
-use crate::剛体のxpbd::{予測の状態, 前の状態, 細分の予測器};
 use crate::xpbd::刻み幅;
+use crate::剛体のxpbd::{予測の状態, 前の状態, 細分の予測器};
+use crate::剛体の状態と作用::{一刻みの入力, 剛体, 質量特性, 運動状態, 配置};
 
 pub struct 接触の解法ソルバー {
     pub(super) 予測器: 細分の予測器,

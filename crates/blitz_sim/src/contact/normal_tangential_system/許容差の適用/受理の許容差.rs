@@ -8,8 +8,8 @@
 use blitz_math::メートル;
 
 use super::super::super::接触の射影の行::一行の二つの符号付き勾配;
-use super::super::許容差の候補::解けたと見なす許容差を導く座標の由来;
 use super::super::受理の倍率の届く先def::受理の倍率の届く先;
+use super::super::許容差の候補::解けたと見なす許容差を導く座標の由来;
 use super::試験の許容差の適用規則;
 
 impl 試験の許容差の適用規則 {

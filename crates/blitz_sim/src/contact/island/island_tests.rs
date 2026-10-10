@@ -6,8 +6,8 @@ use super::super::積み上げた箱test準備::上下の箱の接触点集合;
 use super::island_builder::接触島の一覧を構築する;
 use super::previous_islands::直前の細分の接触島List;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
 use crate::xpbd::コンプライアンス;
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
 use blitz_math::{メートル, ワールド, 位置};
 
 fn 位置(x: f32, y: f32, z: f32) -> 位置<ワールド> {

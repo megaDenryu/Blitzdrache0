@@ -2,12 +2,12 @@
 
 use super::data::布データ;
 use super::error::布の生成Error;
-use super::格子の曲げ拘束::曲げ拘束一覧を作る;
-use super::格子の距離拘束::距離拘束一覧を作る;
-use super::格子の描画用インデックス::{インデックス一覧を作る, 上端行を作る};
-use super::格子の粒子::粒子一覧を作る;
-use super::添字の変換::usizeへ;
 use super::spec::布の生成条件;
+use super::格子の描画用インデックス::{インデックス一覧を作る, 上端行を作る};
+use super::格子の曲げ拘束::曲げ拘束一覧を作る;
+use super::格子の粒子::粒子一覧を作る;
+use super::格子の距離拘束::距離拘束一覧を作る;
+use super::添字の変換::usizeへ;
 
 /// 布の生成条件から布データ一式を組み立てる(判断52)。
 pub fn try_from布の生成条件(仕様: &布の生成条件) -> Result<布データ, 布の生成Error> {

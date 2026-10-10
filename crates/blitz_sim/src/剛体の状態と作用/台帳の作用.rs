@@ -3,11 +3,11 @@
 
 use blitz_math::{ワールド, 力, 回転力, 回転衝撃, 衝撃};
 
+use super::ledger::剛体の台帳;
 use super::作用点def::作用点;
+use super::刻みの入力::{一刻みの入力, 一度だけ適用する衝撃};
 use super::剛体の操作errordef::剛体の操作Error;
 use super::剛体の識別子def::剛体の識別子;
-use super::ledger::剛体の台帳;
-use super::刻みの入力::{一刻みの入力, 一度だけ適用する衝撃};
 
 impl 剛体の台帳 {
     pub fn try_重心へ力を加える(&mut self, 識別子: 剛体の識別子, 力: 力<ワールド>) -> Result<(), 剛体の操作Error> {

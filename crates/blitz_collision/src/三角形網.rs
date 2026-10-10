@@ -22,76 +22,76 @@
 //! (3)組み立ては生成の1回だけであり、実行中に組み直さない。(4)網が住むのは形の局所座標系であり、世界座標へ写す
 //! のは呼び出し側である。(5)階層はこのモジュールの外へ出ない。公開するのは網と、問い合わせの答えだけである。
 
-#[cfg(test)]
-#[path = "三角形網/総当たりとの一致tests.rs"]
-mod 総当たりとの一致tests;
-#[cfg(test)]
-#[path = "三角形網/総当たりtest準備.rs"]
-mod 総当たりtest準備;
-#[cfg(test)]
-#[path = "三角形網/組み立ての決定性tests.rs"]
-mod 組み立ての決定性tests;
-#[path = "三角形網/覆いに触れる三角形の走査def.rs"]
-mod 覆いに触れる三角形の走査def;
-#[cfg(test)]
-#[path = "三角形網/覆いに触れる三角形の走査tests.rs"]
-mod 覆いに触れる三角形の走査tests;
 #[path = "三角形網/error.rs"]
 mod error;
 #[path = "三角形網/hierarchy.rs"]
 mod hierarchy;
-#[path = "三角形網/三角形網の階層の構築def.rs"]
-mod 三角形網の階層の構築def;
-#[path = "三角形網/階層の分割.rs"]
-mod 階層の分割;
-#[cfg(test)]
-#[path = "三角形網/階層tests.rs"]
-mod 階層tests;
-#[cfg(test)]
-#[path = "三角形網/階層を辿るtest準備.rs"]
-mod 階層を辿るtest準備;
 #[path = "三角形網/mesh.rs"]
 mod mesh;
+#[path = "三角形網/node.rs"]
+mod node;
+#[path = "三角形網/number.rs"]
+mod number;
 #[path = "三角形網/カプセルが三角形網に最初に触れる点def.rs"]
 mod カプセルが三角形網に最初に触れる点def;
 #[cfg(test)]
 #[path = "三角形網/三角形網test準備.rs"]
 mod 三角形網test準備;
-#[path = "三角形網/線分が三角形網に最初に当たる点def.rs"]
-mod 線分が三角形網に最初に当たる点def;
-#[path = "三角形網/頂点の番号で表した三角形def.rs"]
-mod 頂点の番号で表した三角形def;
 #[path = "三角形網/三角形網の検証.rs"]
 mod 三角形網の検証;
 #[cfg(test)]
 #[path = "三角形網/三角形網の検証tests.rs"]
 mod 三角形網の検証tests;
-#[path = "三角形網/node.rs"]
-mod node;
-#[path = "三角形網/number.rs"]
-mod number;
-#[cfg(test)]
-#[path = "三角形網/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
+#[path = "三角形網/三角形網の階層の構築def.rs"]
+mod 三角形網の階層の構築def;
 #[cfg(test)]
 #[path = "三角形網/問い合わせtests.rs"]
 mod 問い合わせtests;
 #[cfg(test)]
-#[path = "三角形網/回転した共有辺test準備.rs"]
-mod 回転した共有辺test準備;
+#[path = "三角形網/問い合わせtest準備.rs"]
+mod 問い合わせtest準備;
 #[cfg(test)]
 #[path = "三角形網/回転した共有辺tests.rs"]
 mod 回転した共有辺tests;
-#[path = "三角形網/線分の問い合わせ.rs"]
-mod 線分の問い合わせ;
+#[cfg(test)]
+#[path = "三角形網/回転した共有辺test準備.rs"]
+mod 回転した共有辺test準備;
 #[path = "三角形網/掃引の問い合わせ.rs"]
 mod 掃引の問い合わせ;
 #[path = "三角形網/木の走査のスタックdef.rs"]
 mod 木の走査のスタックdef;
+#[cfg(test)]
+#[path = "三角形網/組み立ての決定性tests.rs"]
+mod 組み立ての決定性tests;
+#[cfg(test)]
+#[path = "三角形網/総当たりtest準備.rs"]
+mod 総当たりtest準備;
+#[cfg(test)]
+#[path = "三角形網/総当たりとの一致tests.rs"]
+mod 総当たりとの一致tests;
+#[path = "三角形網/線分が三角形網に最初に当たる点def.rs"]
+mod 線分が三角形網に最初に当たる点def;
+#[path = "三角形網/線分の問い合わせ.rs"]
+mod 線分の問い合わせ;
+#[path = "三角形網/覆いに触れる三角形の走査def.rs"]
+mod 覆いに触れる三角形の走査def;
+#[cfg(test)]
+#[path = "三角形網/覆いに触れる三角形の走査tests.rs"]
+mod 覆いに触れる三角形の走査tests;
+#[cfg(test)]
+#[path = "三角形網/階層tests.rs"]
+mod 階層tests;
+#[path = "三角形網/階層の分割.rs"]
+mod 階層の分割;
+#[cfg(test)]
+#[path = "三角形網/階層を辿るtest準備.rs"]
+mod 階層を辿るtest準備;
+#[path = "三角形網/頂点の番号で表した三角形def.rs"]
+mod 頂点の番号で表した三角形def;
 
 pub use error::{三角形網の問い合わせError, 三角形網の生成Error};
 pub use mesh::三角形網;
+pub use number::{三角形網の三角形の番号, 三角形網の頂点の番号};
 pub use カプセルが三角形網に最初に触れる点def::{カプセルが三角形網に最初に触れる点, 掃引したカプセルの三角形網への接触};
 pub use 線分が三角形網に最初に当たる点def::{三角形網への最初の当たり, 線分が三角形網に最初に当たる点};
 pub use 頂点の番号で表した三角形def::頂点の番号で表した三角形;
-pub use number::{三角形網の三角形の番号, 三角形網の頂点の番号};

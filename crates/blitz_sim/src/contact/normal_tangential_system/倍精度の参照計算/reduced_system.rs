@@ -7,13 +7,13 @@
 #![cfg(test)]
 
 use super::super::super::symmetric_system::法線と接線の連立方程式の行の上限;
-use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::gradient::倍精度の一行の二つの符号付き勾配;
 use super::jacobi::倍精度の対称な連立方程式の固有分解;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
-use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
-use super::倍精度の抜き出した行の並びdef::倍精度の抜き出した行の並び;
 use super::solution::倍精度の接触点集合の同時解;
+use super::倍精度の抜き出した行の並びdef::倍精度の抜き出した行の並び;
+use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
+use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 
 /// 倍精度の、有効集合の行だけを抜き出した対称な連立方程式。
 pub(in crate::contact) struct 倍精度の抜き出した連立方程式 {

@@ -19,64 +19,64 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-#[path = "倍精度の参照計算/倍精度の連立方程式の有効集合def.rs"]
-mod 倍精度の連立方程式の有効集合def;
 #[path = "倍精度の参照計算/complementarity.rs"]
 mod complementarity;
-#[path = "倍精度の参照計算/倍精度の円錐の判定def.rs"]
-mod 倍精度の円錐の判定def;
-#[path = "倍精度の参照計算/拘束違反tests.rs"]
-mod 拘束違反tests;
-#[path = "倍精度の参照計算/倍精度の参照計算test準備.rs"]
-mod 倍精度の参照計算test準備;
 #[path = "倍精度の参照計算/gradient.rs"]
 mod gradient;
-#[path = "倍精度の参照計算/倍精度のワールドの逆慣性def.rs"]
-mod 倍精度のワールドの逆慣性def;
 #[path = "倍精度の参照計算/jacobi.rs"]
 mod jacobi;
 #[path = "倍精度の参照計算/manifold_system.rs"]
 mod manifold_system;
-#[path = "倍精度の参照計算/乗数tests.rs"]
-mod 乗数tests;
-#[path = "倍精度の参照計算/倍精度の法線の一行def.rs"]
-mod 倍精度の法線の一行def;
 #[path = "倍精度の参照計算/orientation.rs"]
 mod orientation;
 #[path = "倍精度の参照計算/participant.rs"]
 mod participant;
-#[path = "倍精度の参照計算/倍精度の接触の射影に参加する点def.rs"]
-mod 倍精度の接触の射影に参加する点def;
 #[path = "倍精度の参照計算/placement.rs"]
 mod placement;
-#[path = "倍精度の参照計算/擬似逆行列.rs"]
-mod 擬似逆行列;
 #[path = "倍精度の参照計算/reduced_system.rs"]
 mod reduced_system;
-#[path = "倍精度の参照計算/倍精度の参照の解def.rs"]
-mod 倍精度の参照の解def;
-#[path = "倍精度の参照計算/外した点の解放の効果.rs"]
-mod 外した点の解放の効果;
 #[path = "倍精度の参照計算/residual.rs"]
 mod residual;
-#[path = "倍精度の参照計算/倍精度の抜き出した行の並びdef.rs"]
-mod 倍精度の抜き出した行の並びdef;
-#[path = "倍精度の参照計算/単精度からの橋渡し.rs"]
-mod 単精度からの橋渡し;
 #[path = "倍精度の参照計算/solution.rs"]
 mod solution;
-#[path = "倍精度の参照計算/倍精度の解の内訳def.rs"]
-mod 倍精度の解の内訳def;
-#[path = "倍精度の参照計算/部分集合の探索.rs"]
-mod 部分集合の探索;
-#[path = "倍精度の参照計算/倍精度の接線の一行def.rs"]
-mod 倍精度の接線の一行def;
-#[path = "倍精度の参照計算/参照計算の許容差の由来def.rs"]
-mod 参照計算の許容差の由来def;
 #[path = "倍精度の参照計算/vector.rs"]
 mod vector;
+#[path = "倍精度の参照計算/乗数tests.rs"]
+mod 乗数tests;
+#[path = "倍精度の参照計算/倍精度のワールドの逆慣性def.rs"]
+mod 倍精度のワールドの逆慣性def;
+#[path = "倍精度の参照計算/倍精度の円錐の判定def.rs"]
+mod 倍精度の円錐の判定def;
+#[path = "倍精度の参照計算/倍精度の参照の解def.rs"]
+mod 倍精度の参照の解def;
+#[path = "倍精度の参照計算/倍精度の参照計算test準備.rs"]
+mod 倍精度の参照計算test準備;
+#[path = "倍精度の参照計算/倍精度の抜き出した行の並びdef.rs"]
+mod 倍精度の抜き出した行の並びdef;
+#[path = "倍精度の参照計算/倍精度の接線の一行def.rs"]
+mod 倍精度の接線の一行def;
+#[path = "倍精度の参照計算/倍精度の接触の射影に参加する点def.rs"]
+mod 倍精度の接触の射影に参加する点def;
+#[path = "倍精度の参照計算/倍精度の法線の一行def.rs"]
+mod 倍精度の法線の一行def;
+#[path = "倍精度の参照計算/倍精度の解の内訳def.rs"]
+mod 倍精度の解の内訳def;
+#[path = "倍精度の参照計算/倍精度の連立方程式の有効集合def.rs"]
+mod 倍精度の連立方程式の有効集合def;
+#[path = "倍精度の参照計算/単精度からの橋渡し.rs"]
+mod 単精度からの橋渡し;
 #[path = "倍精度の参照計算/単精度の法線の行から広げた量def.rs"]
 mod 単精度の法線の行から広げた量def;
+#[path = "倍精度の参照計算/参照計算の許容差の由来def.rs"]
+mod 参照計算の許容差の由来def;
+#[path = "倍精度の参照計算/外した点の解放の効果.rs"]
+mod 外した点の解放の効果;
+#[path = "倍精度の参照計算/拘束違反tests.rs"]
+mod 拘束違反tests;
+#[path = "倍精度の参照計算/擬似逆行列.rs"]
+mod 擬似逆行列;
+#[path = "倍精度の参照計算/部分集合の探索.rs"]
+mod 部分集合の探索;
 
 pub(in crate::contact) use 倍精度の円錐の判定def::倍精度の円錐の判定;
 pub(in crate::contact) use 倍精度の参照の解def::倍精度の参照の結末;

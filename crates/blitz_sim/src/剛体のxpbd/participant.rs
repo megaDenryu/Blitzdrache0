@@ -11,8 +11,8 @@ use blitz_math::{ワールド, 変位, 方向, 符号付き逆キログラム, �
 
 use super::correction::姿勢自由度の補正;
 use super::回転のラグランジュ乗数def::回転のラグランジュ乗数;
-use crate::剛体の状態と作用::{質量特性, 配置};
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体の状態と作用::{質量特性, 配置};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 姿勢自由度の参加者 {

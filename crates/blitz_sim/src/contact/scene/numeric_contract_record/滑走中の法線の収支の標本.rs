@@ -10,8 +10,8 @@
 
 use blitz_math::{メートル, 変位};
 
-use super::super::坂の幾何::坂の場面の条件;
 use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use super::super::坂の幾何::坂の場面の条件;
 
 const 坂の半分の長さ: f64 = 20.0;
 const 部分平均の最短の長さ: usize = 120;

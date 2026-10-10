@@ -11,17 +11,17 @@ mod 履歴と摩擦;
 #[path = "剛体と静的世界の接触拘束def/速度段階.rs"]
 mod 速度段階;
 
+use super::normal_tangential_system::接触点集合の法線と接線の連立方程式;
 use super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
 use super::接触の射影の行::接触の射影に参加する点;
+use super::静止摩擦::静止摩擦の一細分の解の状態;
+use super::静止摩擦::{剛体と静的世界の静止摩擦の錨, 静止摩擦の錨};
 use super::非貫通::非貫通の一刻みの係数;
 use super::非貫通::非貫通の一回の射影の結果;
 use super::非貫通::非貫通の一細分の解の状態;
 use super::非貫通::非貫通の接触点集合の一行;
-use super::normal_tangential_system::接触点集合の法線と接線の連立方程式;
-use super::静止摩擦::静止摩擦の一細分の解の状態;
-use super::静止摩擦::{剛体と静的世界の静止摩擦の錨, 静止摩擦の錨};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::{コンプライアンスの生成Error, ラグランジュ乗数, 刻み幅};
+use crate::剛体のxpbd::姿勢自由度の参加者;
 
 /// 剛体と静的世界の接触拘束のバッチの1件。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -3,10 +3,10 @@
 
 use blitz_math::{クォータニオン, メートル, ラジアン, ローカル, ワールド, 位置, 回転ベクトル, 秒};
 
-use super::運動学的な速度::運動学的回転量の上限;
 use super::orientation::姿勢;
 use super::placement::配置;
 use super::transition_error::運動種別の状態遷移Error;
+use super::運動学的な速度::運動学的回転量の上限;
 
 fn テスト用の位置() -> 位置<ワールド> {
     位置::<ワールド>::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0))

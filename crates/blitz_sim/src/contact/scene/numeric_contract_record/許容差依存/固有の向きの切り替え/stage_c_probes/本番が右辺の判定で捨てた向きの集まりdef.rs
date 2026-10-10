@@ -9,8 +9,8 @@
 
 #![cfg(test)]
 
-use super::条件の悪い向き一本の読み取りdef::条件の悪い向き一本の読み取り;
 use super::条件の悪い向きの集まりdef::条件の悪い向きの集まり;
+use super::条件の悪い向き一本の読み取りdef::条件の悪い向き一本の読み取り;
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 桁ごとの度数};
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
 

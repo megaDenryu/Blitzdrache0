@@ -7,16 +7,17 @@
 //! 判断19が n = 16 を箱の塔の実測だけで確定していたため、接線の荷重を持つ場面での検収がこの試験である。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
+#![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
 use std::f32::consts::PI;
 
-use super::super::摩擦係数def::摩擦係数;
 use super::super::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
+use super::super::摩擦係数def::摩擦係数;
 use super::坂test準備::坂の場面を指定で組む;
+use super::坂の場面の組み立ての指定def::{坂の場面の一刻みの細分数, 坂の場面の組み立ての指定};
 use super::坂の幾何::坂の場面の条件;
 use super::坂の箱の保持と滑走def::坂の箱の保持と滑走;
-use super::坂の場面の組み立ての指定def::{坂の場面の一刻みの細分数, 坂の場面の組み立ての指定};
 use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 
 const 保持を見る刻み数: usize = 600;

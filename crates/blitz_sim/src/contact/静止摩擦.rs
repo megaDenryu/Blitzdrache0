@@ -11,9 +11,22 @@
 
 #[path = "静止摩擦/anchor.rs"]
 mod anchor;
+#[path = "静止摩擦/projection.rs"]
+mod projection;
+#[path = "静止摩擦/result.rs"]
+mod result;
 #[cfg(test)]
-#[path = "静止摩擦/等方性tests.rs"]
-mod 等方性tests;
+#[path = "静止摩擦/射影tests.rs"]
+mod 射影tests;
+#[cfg(test)]
+#[path = "静止摩擦/射影test準備.rs"]
+mod 射影test準備;
+#[path = "静止摩擦/接線のラグランジュ乗数def.rs"]
+mod 接線のラグランジュ乗数def;
+#[path = "静止摩擦/接触点の仮の接線の乗数def.rs"]
+mod 接触点の仮の接線の乗数def;
+#[path = "静止摩擦/接触点集合の仮の乗数の集まりdef.rs"]
+mod 接触点集合の仮の乗数の集まりdef;
 #[path = "静止摩擦/接触点集合の円錐.rs"]
 mod 接触点集合の円錐;
 #[cfg(test)]
@@ -21,32 +34,19 @@ mod 接触点集合の円錐;
 mod 接触点集合の円錐tests;
 #[path = "静止摩擦/接触点集合の行の組み立て.rs"]
 mod 接触点集合の行の組み立て;
-#[path = "静止摩擦/静止摩擦の連立方程式へ点を入れた結果def.rs"]
-mod 静止摩擦の連立方程式へ点を入れた結果def;
-#[path = "静止摩擦/接触点集合の仮の乗数の集まりdef.rs"]
-mod 接触点集合の仮の乗数の集まりdef;
-#[path = "静止摩擦/projection.rs"]
-mod projection;
 #[cfg(test)]
-#[path = "静止摩擦/射影test準備.rs"]
-mod 射影test準備;
-#[cfg(test)]
-#[path = "静止摩擦/射影tests.rs"]
-mod 射影tests;
-#[path = "静止摩擦/result.rs"]
-mod result;
+#[path = "静止摩擦/等方性tests.rs"]
+mod 等方性tests;
 #[path = "静止摩擦/静止摩擦の一細分の解の状態def.rs"]
 mod 静止摩擦の一細分の解の状態def;
-#[path = "静止摩擦/接線のラグランジュ乗数def.rs"]
-mod 接線のラグランジュ乗数def;
-#[path = "静止摩擦/接触点の仮の接線の乗数def.rs"]
-mod 接触点の仮の接線の乗数def;
+#[path = "静止摩擦/静止摩擦の連立方程式へ点を入れた結果def.rs"]
+mod 静止摩擦の連立方程式へ点を入れた結果def;
 
 pub use anchor::{剛体と静的世界の静止摩擦の錨, 剛体どうしの静止摩擦の錨, 静止摩擦の錨};
-pub use 接触点集合の円錐::接触点集合の静止摩擦の仮の集計;
-pub use 静止摩擦の連立方程式へ点を入れた結果def::静止摩擦の連立方程式へ点を入れた結果;
-pub use 接触点集合の仮の乗数の集まりdef::接触点集合の仮の乗数の集まり;
 pub use result::静止摩擦の一回の仮の射影の結果;
-pub use 静止摩擦の一細分の解の状態def::静止摩擦の一細分の解の状態;
 pub use 接線のラグランジュ乗数def::接線のラグランジュ乗数;
 pub use 接触点の仮の接線の乗数def::接触点の仮の接線の乗数;
+pub use 接触点集合の仮の乗数の集まりdef::接触点集合の仮の乗数の集まり;
+pub use 接触点集合の円錐::接触点集合の静止摩擦の仮の集計;
+pub use 静止摩擦の一細分の解の状態def::静止摩擦の一細分の解の状態;
+pub use 静止摩擦の連立方程式へ点を入れた結果def::静止摩擦の連立方程式へ点を入れた結果;

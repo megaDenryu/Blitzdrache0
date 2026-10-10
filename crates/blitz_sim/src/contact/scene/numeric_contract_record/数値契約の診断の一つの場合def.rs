@@ -12,14 +12,14 @@
 
 use blitz_math::メートル;
 
-use super::super::super::摩擦係数def::摩擦係数;
 use super::super::super::normal_tangential_system::試験の許容差の適用規則;
+use super::super::super::摩擦係数def::摩擦係数;
+use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::super::坂test準備::{一刻みの細分数, 坂の場面を移動と許容差の適用規則で組む};
 use super::super::坂の幾何::坂の場面の条件;
 use super::super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use super::比較の細分::二つの精度の読み取り;
 use super::保持と滑走の分類def::保持と滑走の分類;
+use super::比較の細分::二つの精度の読み取り;
 
 pub(super) const 静止摩擦係数の値: f32 = 0.6;
 const 動摩擦係数の値: f32 = 0.2;

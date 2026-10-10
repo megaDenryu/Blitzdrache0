@@ -8,10 +8,10 @@ use std::f32::consts::PI;
 
 use blitz_math::ラジアン;
 
+use super::曲げtest準備::曲げの係数;
 use super::曲げのラグランジュ乗数def::曲げのラグランジュ乗数;
 use super::曲げの射影の結果::面の曲げ拘束の一回の射影の結果;
 use super::曲げの面の射影tests::{参加点一覧, 四点};
-use super::曲げtest準備::曲げの係数;
 
 #[test]
 fn 静止角が正負の半周でも現在の角が零なら違反は正の半周に決まる() {

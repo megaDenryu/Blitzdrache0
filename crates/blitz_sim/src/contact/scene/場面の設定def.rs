@@ -10,9 +10,9 @@ use super::super::normal_tangential_system::試験の許容差の適用規則;
 use super::super::接触を解く品質の設定def::接触を解く品質の設定;
 use super::super::表面物性def::表面物性;
 use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use crate::拘束グラフ::一様な加速度;
-use crate::剛体の状態と作用::配置;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
+use crate::剛体の状態と作用::配置;
+use crate::拘束グラフ::一様な加速度;
 
 // 場面を組み立てる設定。欄が同じ型の値を多く持つため、位置でなく名前で渡す。
 pub(super) struct 場面の設定 {

@@ -10,10 +10,10 @@
 #![allow(clippy::unwrap_used)]
 
 use super::derivation::try_calc細分の運動から接触生成の余白;
+use super::motion::接触生成の余白を導く形の運動;
 use super::導出test準備::{
     calc二つの外接半径から静穏の下限, 上下に並進する運動状態, 上下の立方体の余白, 厚みの無い板, 厚みの無い板の外接半径, 反証が写した休止と判定する並進速度の閾値, 比較の許容差, 立方体, 立方体の外接半径, 試験の刻み幅, 静穏の閾値から求めた下限,
 };
-use super::motion::接触生成の余白を導く形の運動;
 use crate::剛体の状態と作用::運動状態;
 
 #[test]

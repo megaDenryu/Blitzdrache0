@@ -17,8 +17,8 @@ use crate::solver::掃引の2次方程式;
 use crate::solver::軸の端;
 
 use super::error::三角形の問い合わせError;
-use super::三角形で触れた場所def::軸と特徴の最近接;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
+use super::三角形で触れた場所def::軸と特徴の最近接;
 
 impl カプセルと三角形の接触の求解<'_> {
     pub(super) fn 辺と軸の内側の方程式を組む(&self, 始まりの頂点: 三角形の頂点の番号) -> Option<掃引の2次方程式> {

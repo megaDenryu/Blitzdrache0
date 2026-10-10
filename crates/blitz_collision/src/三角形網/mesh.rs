@@ -17,10 +17,10 @@ use crate::shape::{三角形の面の向き, 三角形の頂点の番号, 局所
 
 use super::error::三角形網の生成Error;
 use super::hierarchy::三角形網の境界の木;
+use super::number::三角形網の三角形の番号;
+use super::三角形網の検証::try_三角形ごとの幾何を組みながら検査する;
 use super::三角形網の階層の構築def::三角形網の階層の構築;
 use super::頂点の番号で表した三角形def::頂点の番号で表した三角形;
-use super::三角形網の検証::try_三角形ごとの幾何を組みながら検査する;
-use super::number::三角形網の三角形の番号;
 
 /// 頂点の列と三角形の列と境界の木を持つ、静的で複雑な形。
 pub struct 三角形網 {

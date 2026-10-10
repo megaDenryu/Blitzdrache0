@@ -5,13 +5,13 @@
 
 use blitz_math::{キログラム, ニュートン, メートル, ワールド, 位置, 力};
 
-use super::剛体の操作errordef::剛体の操作Error;
-use super::運動kinddef::運動Kind;
 use super::ledger::剛体の台帳;
-use super::質量特性def::質量特性;
-use super::運動状態def::運動状態;
 use super::orientation::姿勢;
 use super::placement::配置;
+use super::剛体の操作errordef::剛体の操作Error;
+use super::質量特性def::質量特性;
+use super::運動kinddef::運動Kind;
+use super::運動状態def::運動状態;
 
 fn 配置と質量特性() -> (配置, 質量特性) {
     (

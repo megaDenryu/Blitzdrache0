@@ -10,8 +10,8 @@ use crate::shape::{形の局所座標の位置, 形の局所座標の変位, 形
 
 use super::error::三角形網の生成Error;
 use super::mesh::三角形網;
-use super::頂点の番号で表した三角形def::頂点の番号で表した三角形;
 use super::number::三角形網の頂点の番号;
+use super::頂点の番号で表した三角形def::頂点の番号で表した三角形;
 
 pub(super) fn 局所の点(成分: [f64; 3]) -> 形の局所座標の位置 {
     match 形の局所座標の位置::try_new(成分[0], 成分[1], 成分[2]) {

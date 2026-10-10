@@ -10,9 +10,9 @@
 
 use super::candidate::接触の特徴の候補;
 use super::capsule::高さ場を掃引するカプセル;
-use super::触れ始める候補def::{触れ始める候補, 軸と特徴の最近接};
 use super::error::カプセルの掃引の問い合わせError;
 use super::升目の地表の三角形def::升目の地表の三角形;
+use super::触れ始める候補def::{触れ始める候補, 軸と特徴の最近接};
 use crate::solver::掃引で動けた割合;
 use crate::solver::最も小さい量の候補だけを覚える器;
 

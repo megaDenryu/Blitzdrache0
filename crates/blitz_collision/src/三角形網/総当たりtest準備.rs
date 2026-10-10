@@ -15,9 +15,9 @@ use crate::shape::{形を掃引するカプセル, 形を貫く線分};
 
 use super::error::三角形網の問い合わせError;
 use super::mesh::三角形網;
+use super::number::三角形網の三角形の番号;
 use super::カプセルが三角形網に最初に触れる点def::{カプセルが三角形網に最初に触れる点, 掃引したカプセルの三角形網への接触};
 use super::線分が三角形網に最初に当たる点def::{三角形網への最初の当たり, 線分が三角形網に最初に当たる点};
-use super::number::三角形網の三角形の番号;
 
 pub(super) fn calc総当たりで線分の当たり(網: &三角形網, 線分: &形を貫く線分) -> Result<線分が三角形網に最初に当たる点, 三角形網の問い合わせError> {
     let mut 最小 = 最も小さい量の候補だけを覚える器::default();

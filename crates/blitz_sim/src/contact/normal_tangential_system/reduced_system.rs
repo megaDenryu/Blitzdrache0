@@ -8,13 +8,13 @@
 //! (理由の全文は `crates/blitz_sim/src/contact/symmetric_system/擬似逆行列.rs` にある)。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-use super::super::接触の射影の行::一行の二つの符号付き勾配;
 #[cfg(test)]
 use super::super::symmetric_system::本番の代わりに置く右辺の向きの捨て方;
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 擬似逆行列で解いた増分と捨てた右辺, 法線と接線の連立方程式の行の上限};
-use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
-use super::抜き出した行の並びdef::抜き出した行の並び;
+use super::super::接触の射影の行::一行の二つの符号付き勾配;
 use super::system::接触点集合の法線と接線の連立方程式;
+use super::抜き出した行の並びdef::抜き出した行の並び;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 #[cfg(test)]
 use super::許容差の候補::偽の固有値の下限を導く取り決め;
 

@@ -4,11 +4,11 @@
 
 use glam::Vec3;
 
-use super::面積ベクトルdef::面積ベクトル;
 use super::direction::方向;
-use super::方向の生成errordef::方向の生成Error;
 use super::displacement::変位;
 use super::space::{ワールド, 空間};
+use super::方向の生成errordef::方向の生成Error;
+use super::面積ベクトルdef::面積ベクトル;
 use crate::units::メートル;
 
 impl<空間種: 空間> 変位<空間種> {

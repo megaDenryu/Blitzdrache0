@@ -13,25 +13,25 @@
 //! 相対座標の点と法線と貫通量を単精度へ狭める `shared_frame` である。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断3」「判断11」
 
-#[cfg(test)]
-#[path = "衝突の問い合わせの基準原点def/繰り上がりtests.rs"]
-mod 繰り上がりtests;
+#[path = "衝突の問い合わせの基準原点def/共有の座標系.rs"]
+pub(super) mod 共有の座標系;
 #[cfg(test)]
 #[path = "衝突の問い合わせの基準原点def/写像tests.rs"]
 mod 写像tests;
 #[cfg(test)]
-#[path = "衝突の問い合わせの基準原点def/対tests.rs"]
-mod 対tests;
+#[path = "衝突の問い合わせの基準原点def/基準原点test準備.rs"]
+mod 基準原点test準備;
 #[path = "衝突の問い合わせの基準原点def/大域原点に相対な直方体def.rs"]
 mod 大域原点に相対な直方体def;
-#[path = "衝突の問い合わせの基準原点def/共有の座標系.rs"]
-pub(super) mod 共有の座標系;
+#[cfg(test)]
+#[path = "衝突の問い合わせの基準原点def/対tests.rs"]
+mod 対tests;
+#[cfg(test)]
+#[path = "衝突の問い合わせの基準原点def/繰り上がりtests.rs"]
+mod 繰り上がりtests;
 #[cfg(test)]
 #[path = "衝突の問い合わせの基準原点def/静的世界tests.rs"]
 mod 静的世界tests;
-#[cfg(test)]
-#[path = "衝突の問い合わせの基準原点def/基準原点test準備.rs"]
-mod 基準原点test準備;
 
 pub use 大域原点に相対な直方体def::大域原点に相対な直方体;
 

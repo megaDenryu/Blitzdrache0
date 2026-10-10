@@ -12,8 +12,8 @@
 
 #![cfg(test)]
 
-use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
 use super::休止の質の読み取り::一刻みの休止の質の読み取り;
+use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
 use crate::contact::normal_tangential_system::{擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則, 試験の許容差の適用規則};
 use crate::contact::symmetric_system::本番の代わりに置く右辺の向きの捨て方;
 

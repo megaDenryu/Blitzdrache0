@@ -8,13 +8,13 @@
 
 #![cfg(test)]
 
+use crate::contact::normal_tangential_system::接触点集合の法線と接線の連立方程式;
+use crate::contact::symmetric_system::{対称な連立方程式の固有分解, 法線と接線の連立方程式の行の上限};
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::接触の射影の行::一行の二つの符号付き勾配;
-use crate::contact::normal_tangential_system::接触点集合の法線と接線の連立方程式;
 use crate::contact::静止摩擦::接線のラグランジュ乗数;
-use crate::contact::symmetric_system::{対称な連立方程式の固有分解, 法線と接線の連立方程式の行の上限};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の参加者;
 
 /// 記録の1地点の法線と接線の連立方程式と、それを解いた結果。
 pub(super) struct 接線の連立方程式の観測 {

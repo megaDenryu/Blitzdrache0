@@ -10,15 +10,6 @@
 
 #[path = "rigid/error.rs"]
 mod error;
-#[path = "rigid/実行状態のバイト列.rs"]
-mod 実行状態のバイト列;
-#[cfg(test)]
-#[path = "rigid/質量特性の主軸tests.rs"]
-mod 質量特性の主軸tests;
-#[path = "rigid/質量特性のバイト列.rs"]
-mod 質量特性のバイト列;
-#[path = "rigid/運動状態のバイト列.rs"]
-mod 運動状態のバイト列;
 #[path = "rigid/前の状態のバイト列.rs"]
 mod 前の状態のバイト列;
 #[cfg(test)]
@@ -26,12 +17,21 @@ mod 前の状態のバイト列;
 mod 剛体tests;
 #[path = "rigid/剛体のバイト列の読み手def.rs"]
 mod 剛体のバイト列の読み手def;
+#[path = "rigid/実行状態のバイト列.rs"]
+mod 実行状態のバイト列;
+#[path = "rigid/質量特性のバイト列.rs"]
+mod 質量特性のバイト列;
+#[cfg(test)]
+#[path = "rigid/質量特性の主軸tests.rs"]
+mod 質量特性の主軸tests;
+#[path = "rigid/運動状態のバイト列.rs"]
+mod 運動状態のバイト列;
 
 pub use error::剛体レイアウトの読み取りError;
+pub use 前の状態のバイト列::{to剛体前状態バイト列, try_剛体前状態をバイト列から読む};
 pub use 実行状態のバイト列::{to剛体実行状態バイト列, try_剛体実行状態をバイト列から読む, 剛体実行状態の読み取り, 運動種別の符号};
 pub use 質量特性のバイト列::{to剛体質量特性バイト列, try_剛体質量特性をバイト列から読む, 剛体質量特性の読み取り};
 pub use 運動状態のバイト列::{to剛体運動状態バイト列, try_剛体運動状態をバイト列から読む, 剛体運動状態の読み取り};
-pub use 前の状態のバイト列::{to剛体前状態バイト列, try_剛体前状態をバイト列から読む};
 
 pub const 剛体運動状態1件のバイト数: usize = 64;
 pub const 剛体前状態1件のバイト数: usize = 32;

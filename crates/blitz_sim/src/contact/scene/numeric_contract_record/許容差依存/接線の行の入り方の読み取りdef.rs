@@ -9,12 +9,12 @@
 
 #![cfg(test)]
 
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::normal_tangential_system::単精度の解の内訳;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::静止摩擦::静止摩擦の連立方程式へ点を入れた結果;
-use crate::剛体の状態と作用::配置;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::配置;
 
 /// 接触点1つの接線の行が、第一反復の入口で連立方程式へどう入ったか。
 pub(super) struct 接線の行の入り方の読み取り {

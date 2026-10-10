@@ -11,11 +11,11 @@
 
 use super::super::粘着の候補の読み取りdef::粘着の候補の読み取り;
 use super::実測の残差の下限メートル;
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::normal_tangential_system::{倍精度の解の内訳, 単精度の解の内訳, 参照計算の許容差の由来, 相補条件を満たす有効集合を探した結末, 解けたと見なす許容差の倍率};
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::配置;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::配置;
 
 /// 第一反復の入口の読み取り。
 pub(super) struct 第一反復の入口の読み取り {

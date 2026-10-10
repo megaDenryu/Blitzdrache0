@@ -30,80 +30,80 @@
 
 mod error;
 mod feature;
+mod sweep_dispatch;
+#[path = "triangle/カプセルが三角形に最初に触れる点def.rs"]
+mod カプセルが三角形に最初に触れる点def;
+#[path = "triangle/カプセルと三角形の接触の求解def.rs"]
+mod カプセルと三角形の接触の求解def;
+#[path = "triangle/三角形で触れた場所def.rs"]
+mod 三角形で触れた場所def;
+#[path = "triangle/三角形との接触の特徴の候補def.rs"]
+mod 三角形との接触の特徴の候補def;
+#[path = "triangle/三角形のカプセルの掃引の問い合わせdef.rs"]
+mod 三角形のカプセルの掃引の問い合わせdef;
+#[path = "triangle/三角形の線分の問い合わせdef.rs"]
+mod 三角形の線分の問い合わせdef;
+#[cfg(test)]
+#[path = "triangle/傾いた平面の線分tests.rs"]
+mod 傾いた平面の線分tests;
 #[cfg(test)]
 #[path = "triangle/問い合わせtest準備.rs"]
 mod 問い合わせtest準備;
-#[path = "triangle/平面を横切る線分の当たり.rs"]
-mod 平面を横切る線分の当たり;
-#[path = "triangle/線分が当たった特徴.rs"]
-mod 線分が当たった特徴;
-#[cfg(test)]
-#[path = "triangle/線分が当たった特徴tests.rs"]
-mod 線分が当たった特徴tests;
-#[path = "triangle/線分が三角形に最初に当たる点def.rs"]
-mod 線分が三角形に最初に当たる点def;
 #[path = "triangle/平面の中を走る線分.rs"]
 mod 平面の中を走る線分;
 #[cfg(test)]
 #[path = "triangle/平面の中を走る線分tests.rs"]
 mod 平面の中を走る線分tests;
-#[path = "triangle/線分と平面の関わりdef.rs"]
-mod 線分と平面の関わりdef;
-#[path = "triangle/三角形の線分の問い合わせdef.rs"]
-mod 三角形の線分の問い合わせdef;
-#[path = "triangle/線分に合わせた剪断の座標枠def.rs"]
-mod 線分に合わせた剪断の座標枠def;
+#[path = "triangle/平面を横切る線分の当たり.rs"]
+mod 平面を横切る線分の当たり;
+#[cfg(test)]
+#[path = "triangle/掃引tests.rs"]
+mod 掃引tests;
+#[cfg(test)]
+#[path = "triangle/掃引test準備.rs"]
+mod 掃引test準備;
+#[path = "triangle/掃引の向き.rs"]
+mod 掃引の向き;
+#[cfg(test)]
+#[path = "triangle/掃引の始まりtests.rs"]
+mod 掃引の始まりtests;
+#[path = "triangle/掃引の始まりの重なり.rs"]
+mod 掃引の始まりの重なり;
+#[path = "triangle/掃引の幾何.rs"]
+mod 掃引の幾何;
 #[cfg(test)]
 #[path = "triangle/線分tests.rs"]
 mod 線分tests;
+#[path = "triangle/線分が三角形に最初に当たる点def.rs"]
+mod 線分が三角形に最初に当たる点def;
+#[path = "triangle/線分が当たった特徴.rs"]
+mod 線分が当たった特徴;
 #[cfg(test)]
-#[path = "triangle/傾いた平面の線分tests.rs"]
-mod 傾いた平面の線分tests;
-#[cfg(test)]
-#[path = "triangle/長さが零の線分tests.rs"]
-mod 長さが零の線分tests;
+#[path = "triangle/線分が当たった特徴tests.rs"]
+mod 線分が当たった特徴tests;
+#[path = "triangle/線分と平面の関わりdef.rs"]
+mod 線分と平面の関わりdef;
+#[path = "triangle/線分に合わせた剪断の座標枠def.rs"]
+mod 線分に合わせた剪断の座標枠def;
 #[path = "triangle/線分の枠へ写した三角形def.rs"]
 mod 線分の枠へ写した三角形def;
 #[path = "triangle/線分の枠へ写した頂点def.rs"]
 mod 線分の枠へ写した頂点def;
-#[path = "triangle/三角形との接触の特徴の候補def.rs"]
-mod 三角形との接触の特徴の候補def;
-#[path = "triangle/カプセルが三角形に最初に触れる点def.rs"]
-mod カプセルが三角形に最初に触れる点def;
-#[path = "triangle/掃引の向き.rs"]
-mod 掃引の向き;
-mod sweep_dispatch;
-#[cfg(test)]
-#[path = "triangle/掃引test準備.rs"]
-mod 掃引test準備;
-#[path = "triangle/掃引の幾何.rs"]
-mod 掃引の幾何;
-#[path = "triangle/三角形で触れた場所def.rs"]
-mod 三角形で触れた場所def;
-#[path = "triangle/三角形のカプセルの掃引の問い合わせdef.rs"]
-mod 三角形のカプセルの掃引の問い合わせdef;
-#[path = "triangle/辺と軸の端の求解.rs"]
-mod 辺と軸の端の求解;
 #[path = "triangle/辺と軸の内側の求解.rs"]
 mod 辺と軸の内側の求解;
+#[path = "triangle/辺と軸の端の求解.rs"]
+mod 辺と軸の端の求解;
+#[cfg(test)]
+#[path = "triangle/長さが零の線分tests.rs"]
+mod 長さが零の線分tests;
 #[path = "triangle/面と軸の端の求解.rs"]
 mod 面と軸の端の求解;
 #[path = "triangle/頂点の求解.rs"]
 mod 頂点の求解;
-#[path = "triangle/カプセルと三角形の接触の求解def.rs"]
-mod カプセルと三角形の接触の求解def;
-#[path = "triangle/掃引の始まりの重なり.rs"]
-mod 掃引の始まりの重なり;
-#[cfg(test)]
-#[path = "triangle/掃引の始まりtests.rs"]
-mod 掃引の始まりtests;
-#[cfg(test)]
-#[path = "triangle/掃引tests.rs"]
-mod 掃引tests;
 
 pub use error::三角形の問い合わせError;
 pub use feature::三角形で当たった特徴;
-pub use 線分が三角形に最初に当たる点def::{三角形への最初の当たり, 線分が三角形に最初に当たる点};
-pub use 三角形の線分の問い合わせdef::三角形の線分の問い合わせ;
 pub use カプセルが三角形に最初に触れる点def::{カプセルが三角形に最初に触れる点, 掃引したカプセルの三角形への接触};
 pub use 三角形のカプセルの掃引の問い合わせdef::三角形のカプセルの掃引の問い合わせ;
+pub use 三角形の線分の問い合わせdef::三角形の線分の問い合わせ;
+pub use 線分が三角形に最初に当たる点def::{三角形への最初の当たり, 線分が三角形に最初に当たる点};

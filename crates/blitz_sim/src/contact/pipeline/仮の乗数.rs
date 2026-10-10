@@ -6,9 +6,9 @@
 
 use blitz_collision::接触点集合::接触点の上限;
 
+use crate::contact::normal_tangential_system::{接触点集合の法線と接線の同時解, 接触点集合の法線と接線の連立方程式};
 use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
-use crate::contact::normal_tangential_system::{接触点集合の法線と接線の同時解, 接触点集合の法線と接線の連立方程式};
 use crate::contact::静止摩擦::{接触点の仮の接線の乗数, 接触点集合の仮の乗数の集まり, 静止摩擦の一細分の解の状態, 静止摩擦の連立方程式へ点を入れた結果};
 use crate::xpbd::ラグランジュ乗数;
 

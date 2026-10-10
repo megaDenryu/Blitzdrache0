@@ -9,20 +9,20 @@
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{キログラム, キログラム平方メートル, クォータニオン, メートル, ローカル, ワールド, 位置, 変位, 秒};
 
+use super::反発係数def::反発係数;
+use super::形の最小の厚みdef::形の最小の厚み;
 use super::接触に参加する剛体def::接触に参加する剛体;
 use super::摩擦係数def::摩擦係数;
 use super::材質の識別子def::材質の識別子;
-use super::形の最小の厚みdef::形の最小の厚み;
 use super::混合則def::混合則;
 use super::混合則の組み立てdef::混合則の組み立て;
 use super::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;
-use super::反発係数def::反発係数;
+use super::表面物性def::表面物性;
 use super::静的世界の接触相手def::静的世界の接触相手;
 use super::静的世界の接触相手の識別子def::静的世界の接触相手の識別子;
-use super::表面物性def::表面物性;
-use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::刻み幅;
+use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 pub(super) const 試験の材質: u32 = 0;
 

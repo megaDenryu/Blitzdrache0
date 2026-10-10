@@ -11,8 +11,8 @@
 #![cfg(test)]
 
 use super::super::case::許容差依存の診断の場合;
-use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::super::substep_record::許容差依存の細分の記録;
+use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::alternative_discard_record::{三つの捨て方, 捨て方を当てた適用規則};
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 接線の行への許容差の適用規則, 試験の許容差の適用規則};
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;

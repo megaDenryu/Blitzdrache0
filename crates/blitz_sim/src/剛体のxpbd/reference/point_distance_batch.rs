@@ -5,9 +5,9 @@ use super::super::点と剛体の距離拘束::{点と剛体の距離拘束の�
 use super::super::点と剛体の距離拘束の一回の射影の結果def::点と剛体の距離拘束の一回の射影の結果;
 use super::点の細分の状態def::点の細分の状態;
 use super::細分の中の剛体def::細分の中の剛体;
-use crate::拘束グラフ::点添字;
-use crate::剛体の状態と作用::剛体の識別子;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
+use crate::剛体の状態と作用::剛体の識別子;
+use crate::拘束グラフ::点添字;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 添字付き点と剛体の距離拘束 {

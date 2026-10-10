@@ -6,8 +6,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
 use blitz_collision::shape::形の局所座標の位置;
+use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
 
 use super::super::batch_builder::接触拘束のバッチの組み立て;
 use super::super::接触test準備::{単一の材質の混合則, 局所の変位を作る, 試験の刻み幅};
@@ -15,8 +15,8 @@ use super::super::接触拘束の生成errordef::接触拘束の生成Error;
 use super::super::混合則def::混合則;
 use super::基準原点test準備::{二十メートルの帯の刻み, 半分の長さ, 参加者を作る, 新形で問い合わせる, 立方体の半分の長さ, 細かい位置を持つ配置};
 use super::衝突の問い合わせの基準原点;
-use crate::剛体の状態と作用::{剛体の台帳, 配置};
 use crate::xpbd::コンプライアンス;
+use crate::剛体の状態と作用::{剛体の台帳, 配置};
 
 fn 上下の箱の接触点集合(上: &配置, 下: &配置) -> 接触点集合<直方体どうしの接触の特徴の対> {
     let 二つの直方体の重なりの接触点集合::二つの直方体が重なっている(集合) = 新形で問い合わせる(上, 下, 半分の長さ(立方体の半分の長さ)) else {

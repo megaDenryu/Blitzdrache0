@@ -5,8 +5,8 @@
 use std::collections::BTreeSet;
 
 use super::bending_batch::{曲げ拘束のバッチ, 添字付き曲げ拘束};
-use super::曲げ拘束の彩色def::曲げ拘束の彩色;
 use super::error::拘束グラフの生成Error;
+use super::曲げ拘束の彩色def::曲げ拘束の彩色;
 use super::点添字def::点添字;
 use crate::xpbd::{曲げのコンプライアンス, 曲げ拘束の引数, 静止角};
 

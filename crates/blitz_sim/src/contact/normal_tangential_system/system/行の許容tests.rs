@@ -8,8 +8,8 @@
 
 use blitz_math::{メートル, ワールド, 変位, 方向};
 
-use super::super::super::接触の射影の行::接触の射影に参加する点;
 use super::super::super::接触test準備::{世界の位置を作る, 動的な参加者を作る};
+use super::super::super::接触の射影の行::接触の射影に参加する点;
 use super::super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 use super::接触点集合の法線と接線の連立方程式;
 use crate::剛体の状態と作用::{姿勢, 配置};

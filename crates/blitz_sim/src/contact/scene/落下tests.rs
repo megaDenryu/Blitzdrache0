@@ -8,18 +8,18 @@
 
 use blitz_math::{try_to単精度の無次元量, キログラム, メートル, メートル毎秒毎秒, 秒, 速度};
 
-use super::super::摩擦係数def::摩擦係数;
 use super::super::normal_tangential_system::試験の許容差の適用規則;
 use super::super::反発係数def::反発係数;
 use super::super::接触を解く品質の設定def::接触を解く品質の設定;
+use super::super::摩擦係数def::摩擦係数;
 use super::super::表面物性def::表面物性;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::場面の幾何::世界の位置;
 use super::場面の設定def::場面の設定;
 use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::拘束グラフ::一様な加速度;
-use crate::剛体の状態と作用::{姿勢, 配置};
 use crate::xpbd::刻み幅;
+use crate::剛体の状態と作用::{姿勢, 配置};
+use crate::拘束グラフ::一様な加速度;
 
 const 箱の半分の長さの値: f32 = 0.5;
 const 床の半分の長さの値: f32 = 5.0;

@@ -8,8 +8,8 @@
 
 use blitz_collision::接触点集合::{接触点集合, 直方体どうしの接触の特徴の対};
 
-use super::接触点集合test準備::{calc二つの形の運動から接触生成の余白, calc直方体どうしの接触点集合};
 use super::接触test準備::{世界の位置を作る, 形の位置を作る, 直方体を作る};
+use super::接触点集合test準備::{calc二つの形の運動から接触生成の余白, calc直方体どうしの接触点集合};
 use crate::剛体の状態と作用::{姿勢, 運動状態, 配置};
 
 pub(super) const 半分の長さ: f32 = 0.5;

@@ -7,8 +7,8 @@
 #![allow(clippy::unwrap_used)]
 
 use super::direction::方向;
-use super::方向の生成errordef::方向の生成Error;
 use super::space::部品ローカル;
+use super::方向の生成errordef::方向の生成Error;
 
 fn 方向を作る(x: f32, y: f32, z: f32) -> 方向<部品ローカル> {
     方向::try_new(x, y, z).unwrap()

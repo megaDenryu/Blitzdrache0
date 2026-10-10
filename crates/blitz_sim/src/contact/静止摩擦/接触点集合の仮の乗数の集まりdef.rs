@@ -7,9 +7,9 @@
 use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::接触物性def::接触物性;
-use super::接触点集合の円錐::接触点集合の静止摩擦の仮の集計;
 use super::接線のラグランジュ乗数def::接線のラグランジュ乗数;
 use super::接触点の仮の接線の乗数def::接触点の仮の接線の乗数;
+use super::接触点集合の円錐::接触点集合の静止摩擦の仮の集計;
 use crate::xpbd::ラグランジュ乗数;
 
 /// 接触点集合1つの仮の乗数の集まり。

@@ -11,20 +11,20 @@
 
 #![cfg(test)]
 
-#[path = "許容差の適用/受理の許容差.rs"]
-mod 受理の許容差;
 #[path = "許容差の適用/spelling.rs"]
 mod spelling;
 #[path = "許容差の適用/variants.rs"]
 mod variants;
+#[path = "許容差の適用/受理の許容差.rs"]
+mod 受理の許容差;
 
 use blitz_math::メートル;
 
 use super::acceptance::残差と受理の許容差;
-use super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
-use super::許容差の候補::{偽の固有値の下限を導く取り決め, 擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則, 解けたと見なす許容差を導く座標の由来};
-use super::受理の倍率の届く先def::{受理の倍率の届く先, 行を積む閾値の倍率};
 use super::tolerance_scale::解けたと見なす許容差の倍率;
+use super::受理の倍率の届く先def::{受理の倍率の届く先, 行を積む閾値の倍率};
+use super::許容差の候補::{偽の固有値の下限を導く取り決め, 擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則, 解けたと見なす許容差を導く座標の由来};
+use super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 
 /// 接線の行へ許容差 δ を当てる先。行を積むかどうかと、積んだ行の右辺の2つが候補で決まる。
 #[derive(Debug, Clone, Copy, PartialEq)]

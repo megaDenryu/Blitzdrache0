@@ -12,8 +12,8 @@ use crate::solver::軸の端;
 
 use super::error::直方体の問い合わせError;
 use super::feature::{直方体で当たった特徴, 直方体の面};
-use super::直方体で触れた場所def::{直方体で触れた場所, 軸と特徴の最近接};
 use super::カプセルと直方体の接触の求解def::カプセルと直方体の接触の求解;
+use super::直方体で触れた場所def::{直方体で触れた場所, 軸と特徴の最近接};
 
 impl カプセルと直方体の接触の求解<'_> {
     pub(super) fn 面と軸の端の方程式を組む(&self, 端: 軸の端, 面: 直方体の面) -> 掃引の2次方程式 {

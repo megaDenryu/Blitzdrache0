@@ -8,10 +8,10 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::摩擦係数def::摩擦係数;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::坂test準備::{一刻みの細分数, 坂の場面を組む};
 use super::坂の幾何::{坂の場面の条件, 重力の大きさ};
 use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use crate::剛体の状態と作用::一刻みの入力;
 
 const 測る傾きの正接: f32 = 0.9;

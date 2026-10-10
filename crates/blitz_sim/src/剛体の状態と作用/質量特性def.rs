@@ -5,8 +5,8 @@
 
 use blitz_math::{キログラム, ローカル, 変位, 逆キログラム};
 
-use super::質量特性の生成errordef::質量特性の生成Error;
 use super::主慣性def::主慣性と主軸;
+use super::質量特性の生成errordef::質量特性の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 質量特性 {

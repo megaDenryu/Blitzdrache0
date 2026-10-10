@@ -11,8 +11,8 @@ use blitz_math::{キログラム平方メートル, ワールド, 二段の位�
 use super::接触点の観測def::接触点の観測;
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::静止摩擦::接線のラグランジュ乗数;
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の参加者;
 
 /// 記録の1地点で接触点集合1つから読んだ集計。
 pub(super) struct 接触点集合の観測 {

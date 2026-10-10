@@ -6,8 +6,8 @@
 #![cfg(test)]
 
 use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
-use super::増幅器の式def::増幅器の式;
 use super::場合を組む;
+use super::増幅器の式def::増幅器の式;
 
 const 振る傾きの正接: &[f32] = &[0.56, 0.58, 0.60];
 const 細分の刻み幅の秒: f32 = 1.0 / 480.0;

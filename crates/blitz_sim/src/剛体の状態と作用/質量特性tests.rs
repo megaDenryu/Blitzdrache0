@@ -5,9 +5,9 @@
 
 use blitz_math::{キログラム, キログラム平方メートル, クォータニオン, メートル, 変位};
 
+use super::主慣性def::{主慣性, 主慣性と主軸};
 use super::質量特性def::質量特性;
 use super::質量特性の生成errordef::質量特性の生成Error;
-use super::主慣性def::{主慣性, 主慣性と主軸};
 
 fn 主慣性を作る(a: f32, b: f32, c: f32) -> 主慣性 {
     主慣性::new(キログラム平方メートル::new(a), キログラム平方メートル::new(b), キログラム平方メートル::new(c))

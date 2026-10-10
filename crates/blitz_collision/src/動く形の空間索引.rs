@@ -35,71 +35,71 @@
 //! **ここに無いもの。** 実体どうしが本当に重なるかは答えない。答えるのは箱の重なりまでであり、そこから先は
 //! 形の種類ごとの詳細判定が受け持つ。世界のどこに属する形かも持たない。索引が持つのは利用者が与えた識別子だけである。
 
-#[path = "動く形の空間索引/箱の端の確認.rs"]
-mod 箱の端の確認;
 #[path = "動く形の空間索引/error.rs"]
 mod error;
 #[path = "動く形の空間索引/identifier.rs"]
 mod identifier;
 #[path = "動く形の空間索引/index.rs"]
 mod index;
-#[path = "動く形の空間索引/索引の問い合わせ.rs"]
-mod 索引の問い合わせ;
-#[path = "動く形の空間索引/覆いに触れる葉の走査def.rs"]
-mod 覆いに触れる葉の走査def;
 #[path = "動く形の空間索引/margin.rs"]
 mod margin;
 #[path = "動く形の空間索引/node.rs"]
 mod node;
-#[path = "動く形の空間索引/動く形の木のノードの置き場def.rs"]
-mod 動く形の木のノードの置き場def;
 #[path = "動く形の空間索引/pair.rs"]
 mod pair;
-#[path = "動く形の空間索引/対の問い合わせ.rs"]
-mod 対の問い合わせ;
-#[path = "動く形の空間索引/動く形の木の走査のスタックdef.rs"]
-mod 動く形の木の走査のスタックdef;
 #[path = "動く形の空間索引/tree.rs"]
 mod tree;
+#[path = "動く形の空間索引/動く形の木のノードの置き場def.rs"]
+mod 動く形の木のノードの置き場def;
+#[path = "動く形の空間索引/動く形の木の走査のスタックdef.rs"]
+mod 動く形の木の走査のスタックdef;
+#[path = "動く形の空間索引/対の問い合わせ.rs"]
+mod 対の問い合わせ;
 #[path = "動く形の空間索引/箱の更新で木を組み替えたかdef.rs"]
 mod 箱の更新で木を組み替えたかdef;
+#[path = "動く形の空間索引/箱の端の確認.rs"]
+mod 箱の端の確認;
+#[path = "動く形の空間索引/索引の問い合わせ.rs"]
+mod 索引の問い合わせ;
+#[path = "動く形の空間索引/覆いに触れる葉の走査def.rs"]
+mod 覆いに触れる葉の走査def;
 
-#[cfg(test)]
-#[path = "動く形の空間索引/境界tests.rs"]
-mod 境界tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/総当たりtest準備.rs"]
-mod 総当たりtest準備;
-#[cfg(test)]
-#[path = "動く形の空間索引/総当たりtests.rs"]
-mod 総当たりtests;
-#[cfg(test)]
-#[path = "動く形の空間索引/包含tests.rs"]
-mod 包含tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/退化tests.rs"]
-mod 退化tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/決定性tests.rs"]
-mod 決定性tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/極値の座標tests.rs"]
-mod 極値の座標tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/不変条件test準備.rs"]
-mod 不変条件test準備;
 #[cfg(test)]
 #[path = "動く形の空間索引/ゆとりtests.rs"]
 mod ゆとりtests;
 #[cfg(test)]
+#[path = "動く形の空間索引/不変条件test準備.rs"]
+mod 不変条件test準備;
+#[cfg(test)]
+#[path = "動く形の空間索引/包含tests.rs"]
+mod 包含tests;
+#[cfg(test)]
+#[path = "動く形の空間索引/境界tests.rs"]
+mod 境界tests;
+#[cfg(test)]
 #[path = "動く形の空間索引/往復tests.rs"]
 mod 往復tests;
+#[cfg(test)]
+#[path = "動く形の空間索引/木の形の書き出しtest準備.rs"]
+mod 木の形の書き出しtest準備;
+#[cfg(test)]
+#[path = "動く形の空間索引/極値の座標tests.rs"]
+mod 極値の座標tests;
+#[cfg(test)]
+#[path = "動く形の空間索引/決定性tests.rs"]
+mod 決定性tests;
+#[cfg(test)]
+#[path = "動く形の空間索引/総当たりtests.rs"]
+mod 総当たりtests;
+#[cfg(test)]
+#[path = "動く形の空間索引/総当たりtest準備.rs"]
+mod 総当たりtest準備;
 #[cfg(test)]
 #[path = "動く形の空間索引/見本test準備.rs"]
 mod 見本test準備;
 #[cfg(test)]
-#[path = "動く形の空間索引/木の形の書き出しtest準備.rs"]
-mod 木の形の書き出しtest準備;
+#[path = "動く形の空間索引/退化tests.rs"]
+mod 退化tests;
 
 pub use error::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error, 箱に持たせるゆとりの幅の生成Error};
 pub use identifier::動く形の識別子;

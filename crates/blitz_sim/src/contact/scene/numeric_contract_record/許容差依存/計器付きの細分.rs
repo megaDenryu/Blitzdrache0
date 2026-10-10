@@ -8,14 +8,14 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use super::錨からの変位::{calc合計, 錨からの接線変位の長さの並び};
-use super::接触点一つの細分の終わりの読み取りdef::接触点ごとの細分の終わりを読む;
-use super::反復の後の読み取りdef::反復の後の読み取り;
 use super::substep_record::許容差依存の細分の記録;
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::反復の後の読み取りdef::反復の後の読み取り;
+use super::接触点一つの細分の終わりの読み取りdef::接触点ごとの細分の終わりを読む;
+use super::錨からの変位::{calc合計, 錨からの接線変位の長さの並び};
 use crate::contact::normal_tangential_system::部分集合を解いた回数;
-use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::scene::坂の幾何::坂の場面の条件;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::剛体の状態と作用::一刻みの入力;
 
 impl 一つの箱と静的な直方体の場面 {

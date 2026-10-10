@@ -15,15 +15,15 @@ use super::super::剛体と静的世界の接触拘束def::剛体と静的世界
 use super::super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
 use super::super::接触test準備::試験の刻み幅;
 use super::super::摩擦係数def::摩擦係数;
-use super::super::非貫通::非貫通test準備::剛体と静的世界の基本の引数;
 use super::super::静止摩擦::接線のラグランジュ乗数;
+use super::super::非貫通::非貫通test準備::剛体と静的世界の基本の引数;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::坂test準備::坂の場面を組む;
 use super::坂の幾何::坂の場面の条件;
 use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::一刻みの入力;
-use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
+use crate::剛体の状態と作用::一刻みの入力;
 
 const 四隅の数: usize = 4;
 pub(super) const 離れる点の番号: usize = 3;

@@ -10,8 +10,8 @@
 use blitz_math::メートル;
 
 use super::super::case::許容差依存の診断の場合;
-use super::super::行の許容::刻みを二倍にする長さ;
 use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
+use super::super::行の許容::刻みを二倍にする長さ;
 use super::classification::分類と退避を適用規則で綴る;
 use crate::contact::normal_tangential_system::{受理の倍率の届く先, 接線の行への許容差の適用規則, 行を積む閾値の倍率, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
 

@@ -9,28 +9,28 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-#[path = "説明されない軸/増幅器の式def.rs"]
-mod 増幅器の式def;
 #[path = "説明されない軸/doubled_ulp_translation.rs"]
 mod doubled_ulp_translation;
+#[path = "説明されない軸/上端の正接の走査.rs"]
+mod 上端の正接の走査;
+#[path = "説明されない軸/休止の後の傾き.rs"]
+mod 休止の後の傾き;
+#[path = "説明されない軸/十六本の細分.rs"]
+mod 十六本の細分;
 #[path = "説明されない軸/右辺の許容差の零.rs"]
 mod 右辺の許容差の零;
-#[path = "説明されない軸/軸をまたぐ右辺の零.rs"]
-mod 軸をまたぐ右辺の零;
 #[path = "説明されない軸/右辺の零の失敗の所在.rs"]
 mod 右辺の零の失敗の所在;
 #[path = "説明されない軸/回転済みの受理.rs"]
 mod 回転済みの受理;
-#[path = "説明されない軸/十六本の細分.rs"]
-mod 十六本の細分;
-#[path = "説明されない軸/休止の後の傾き.rs"]
-mod 休止の後の傾き;
-#[path = "説明されない軸/上端の正接の走査.rs"]
-mod 上端の正接の走査;
+#[path = "説明されない軸/増幅器の式def.rs"]
+mod 増幅器の式def;
+#[path = "説明されない軸/軸をまたぐ右辺の零.rs"]
+mod 軸をまたぐ右辺の零;
 
 use super::case::許容差依存の診断の場合;
-use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::substep_record::許容差依存の細分の記録;
+use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use crate::contact::normal_tangential_system::接線の行への許容差の適用規則;
 
 const 静止摩擦係数の値: f32 = 0.6;

@@ -5,12 +5,12 @@
 
 use blitz_math::{キログラム, ニュートン, ニュートン秒, メートル, ワールド, 位置, 力, 変位, 衝撃};
 
+use super::orientation::姿勢;
+use super::placement::配置;
 use super::作用の蓄積器::一刻みの作用の蓄積器;
 use super::作用点def::作用点;
 use super::質量特性def::質量特性;
 use super::運動状態def::運動状態;
-use super::orientation::姿勢;
-use super::placement::配置;
 
 fn 原点の配置() -> 配置 {
     配置::new(位置::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0)), 姿勢::恒等())

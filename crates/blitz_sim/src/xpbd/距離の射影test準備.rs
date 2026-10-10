@@ -4,13 +4,13 @@
 use blitz_math::{メートル, ワールド, 位置, 秒, 逆キログラム};
 
 use super::compliance::コンプライアンス;
-use super::距離の正典の射影::距離拘束の一刻みの係数;
-use super::距離拘束の引数def::距離拘束の引数;
-use super::距離拘束の参加点def::距離拘束の参加点;
-use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
 use super::ラグランジュ乗数def::ラグランジュ乗数;
-use super::静止長def::静止長;
 use super::刻み幅def::刻み幅;
+use super::距離の正典の射影::距離拘束の一刻みの係数;
+use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
+use super::距離拘束の参加点def::距離拘束の参加点;
+use super::距離拘束の引数def::距離拘束の引数;
+use super::静止長def::静止長;
 
 /// x軸上の点。逆質量0は固定した点を表す。
 pub(super) fn 点(x: f32, 逆質量: f32) -> 距離拘束の参加点 {

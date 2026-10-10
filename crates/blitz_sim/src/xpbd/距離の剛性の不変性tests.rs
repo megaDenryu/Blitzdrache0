@@ -7,9 +7,9 @@
 use blitz_math::{メートル, メートル毎秒毎秒, 秒, 逆キログラム};
 
 use super::compliance::コンプライアンス;
+use super::刻み幅def::刻み幅;
 use super::吊り下げの検査def::吊り下げの検査;
 use super::静止長def::静止長;
-use super::刻み幅def::刻み幅;
 
 const 重力の大きさ: f32 = 9.8;
 const 検査するコンプライアンス: f32 = 0.001;

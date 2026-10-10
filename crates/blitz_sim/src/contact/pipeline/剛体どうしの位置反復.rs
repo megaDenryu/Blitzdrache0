@@ -10,13 +10,13 @@ mod 参加者の検索;
 
 use 参加者の検索::{find予測, try_台帳から引く, 予測を書き戻す};
 
+use super::仮の乗数::calc仮の乗数の集まり;
 use super::剛体どうしの行::{接触の二つの参加者, 法線だけを同時に解く, 法線と接線の連立方程式を組む};
 use super::接触の工程errordef::接触の工程Error;
 use super::接触の解法ソルバーdef::接触の解法ソルバー;
 use super::細分の予測::細分の動的剛体;
-use super::仮の乗数::calc仮の乗数の集まり;
-use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
 use crate::contact::normal_tangential_system::{混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末};
+use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
 use crate::contact::静止摩擦::接触点集合の仮の乗数の集まり;
 use crate::剛体の状態と作用::剛体;
 

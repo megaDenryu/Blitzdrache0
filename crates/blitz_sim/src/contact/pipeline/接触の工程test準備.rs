@@ -1,27 +1,27 @@
 //! 剛体の接触の一刻みの工程の単体試験が使う場面の組み立て(判断19)。
 //! 試験そのもの(`pipeline_tests`)と分けているのは、こちらが場面を組む工程であり、あちらが測って判定する工程だからである。
 
-use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_math::{キログラム, メートル, ワールド, 位置, 秒};
 
 use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
-use super::接触履歴の保持def::接触履歴の保持;
-use super::接触の解法ソルバーdef::接触の解法ソルバー;
-use super::接触の空間と世界def::接触の空間と世界;
 use super::接触の品質と時間の構成値def::接触の品質と時間の構成値;
-use crate::拘束グラフ::一様な加速度;
+use super::接触の空間と世界def::接触の空間と世界;
+use super::接触の解法ソルバーdef::接触の解法ソルバー;
+use super::接触履歴の保持def::接触履歴の保持;
+use crate::contact::反発係数def::反発係数;
+use crate::contact::接触を解く品質の設定def::接触を解く品質の設定;
 use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::材質の識別子def::材質の識別子;
 use crate::contact::混合則def::混合則;
 use crate::contact::混合則の組み立てdef::混合則の組み立て;
-use crate::contact::反発係数def::反発係数;
-use crate::contact::接触を解く品質の設定def::接触を解く品質の設定;
 use crate::contact::表面物性def::表面物性;
 use crate::contact::速度段階::接触の速度段階;
-use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
-use crate::剛体のxpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
 use crate::xpbd::刻み幅;
+use crate::剛体のxpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
+use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
+use crate::拘束グラフ::一様な加速度;
 
 pub(super) const 基本刻みの秒: f32 = 1.0 / 60.0;
 

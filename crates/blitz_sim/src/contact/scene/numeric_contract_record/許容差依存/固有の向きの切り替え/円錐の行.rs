@@ -6,8 +6,8 @@
 
 #![cfg(test)]
 
-use super::super::反復の後の読み取りdef::反復の後の読み取り;
 use super::super::substep_record::許容差依存の細分の記録;
+use super::super::反復の後の読み取りdef::反復の後の読み取り;
 
 impl 許容差依存の細分の記録 {
     /// 反復ごとの Σλ_n・‖Σλ_t‖・円錐の比・滑走中の点の数を1行に綴る。

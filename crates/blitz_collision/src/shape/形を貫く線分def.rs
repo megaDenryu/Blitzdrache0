@@ -18,9 +18,9 @@
 
 use crate::solver::線分の媒介変数;
 
+use super::形の局所座標の位置def::形の局所座標の位置;
 use super::形の局所座標の変位def::形の局所座標の変位;
 use super::形の局所座標の生成errordef::形の局所座標の生成Error;
-use super::形の局所座標の位置def::形の局所座標の位置;
 
 /// 形に当たるかを問い合わせる、始点と終点で決まる線分。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -7,8 +7,8 @@
 //! 接触点から軸の最近接点へ向かう変位を長さ1に正した向きである。
 //! 隔たりが0でこの向きが定まらない場合は、地表の上向きの単位法線を代わりに使う。
 
-use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::super::地表の単位向きdef::地表の単位向き;
+use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::feature::地表に触れた特徴;
 
 #[derive(Debug, Clone, Copy, PartialEq)]

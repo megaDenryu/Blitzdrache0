@@ -12,8 +12,8 @@
 
 #![cfg(test)]
 
-use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
 use super::判定ごとの捨てた本数の数えdef::判定ごとの捨てた本数の数え;
+use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 試験の許容差の適用規則};
 
 const 塔の段数: u16 = 10;

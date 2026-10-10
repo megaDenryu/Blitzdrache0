@@ -8,8 +8,8 @@
 use blitz_math::{ローカル, ワールド, 二段の位置, 変位, 方向, 衝撃, 逆キログラム, 速度};
 
 use super::super::接触の射影の行::接触の射影に参加する点;
-use crate::剛体の状態と作用::運動状態;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::運動状態;
 
 /// 速度段階の片側。接触点と、そこへ衝撃が掛かる参加者の運動状態を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

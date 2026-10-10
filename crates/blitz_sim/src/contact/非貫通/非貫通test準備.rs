@@ -10,16 +10,16 @@ use blitz_math::{メートル, ワールド, 二段の位置, 変位, 方向};
 
 use super::super::剛体と剛体の接触拘束の引数def::剛体と剛体の接触拘束の引数;
 use super::super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
+use super::super::形の最小の厚みdef::形の最小の厚み;
 use super::super::接触test準備::{世界の位置を作る, 動的な参加者を作る, 単一の材質の混合則, 台帳へ登録する};
 use super::super::接触の特徴の識別def::接触の特徴の識別;
-use super::super::形の最小の厚みdef::形の最小の厚み;
-use super::super::符号付き貫通量def::符号付き貫通量;
 use super::super::積み上げた箱test準備::上下の箱の接触点集合;
+use super::super::符号付き貫通量def::符号付き貫通量;
 use super::super::静的世界の接触相手の識別子def::静的世界の接触相手の識別子;
 use super::coefficients::非貫通の解き方;
-use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::コンプライアンス;
+use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢, 配置};
 
 pub(in crate::contact) const 試験の形の最小の厚み: f32 = 1.0;
 

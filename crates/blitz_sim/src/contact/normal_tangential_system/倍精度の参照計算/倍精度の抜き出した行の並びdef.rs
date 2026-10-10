@@ -10,9 +10,9 @@
 
 use blitz_collision::接触点集合::接触点の上限;
 
-use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::gradient::倍精度の一行の二つの符号付き勾配;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
+use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 
 /// 抜き出した連立方程式の1行が、どの接触点のどちらの拘束から来たか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

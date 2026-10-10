@@ -11,12 +11,12 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::normal_tangential_system::{混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末};
-use super::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::unsolved_system_reading::解けなかった連立方程式の読み取り;
 use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::一回の反復の結果def::一回の反復の結果;
-use super::unsolved_system_reading::解けなかった連立方程式の読み取り;
+use super::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
 use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
 
 impl 一つの箱と静的な直方体の場面 {

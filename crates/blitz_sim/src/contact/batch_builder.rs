@@ -6,9 +6,9 @@
 
 use blitz_collision::接触点集合::接触点の上限;
 
+use super::contact_batches::接触拘束の二つのバッチ;
 use super::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
 use super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
-use super::contact_batches::接触拘束の二つのバッチ;
 use super::接触点集合の占める範囲def::接触点集合の占める範囲;
 use super::混合則def::混合則;
 use crate::xpbd::{コンプライアンス, 刻み幅};

@@ -9,15 +9,15 @@
 
 use blitz_math::メートル毎秒;
 
-use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::super::history::接触の対応付け;
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::速度段階::calc接触点の法線の相対速度;
-use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::一回の反復の結果def::一回の反復の結果;
-use crate::剛体の状態と作用::{運動状態, 配置};
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
+use crate::剛体の状態と作用::{運動状態, 配置};
 
 impl 一つの箱と静的な直方体の場面 {
     // 併走の対応付けを拘束へ配り、開始した接触点の数を返す。

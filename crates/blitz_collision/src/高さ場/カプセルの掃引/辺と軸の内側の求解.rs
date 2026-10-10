@@ -11,9 +11,9 @@
 //! 外積であるため、長さの絶対値の上限をBと書くと2次方程式の係数がBの6乗・判別式がBの12乗まで育つ。
 //! 参照: `crates/blitz_collision/src/高さ場/長さの上限.rs`
 
-use super::触れ始める候補def::軸と特徴の最近接;
-use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
 use super::error::カプセルの掃引の問い合わせError;
+use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
+use super::触れ始める候補def::軸と特徴の最近接;
 use crate::solver::二つの直線の最近接の媒介変数;
 use crate::solver::掃引の2次方程式;
 use crate::solver::軸の端;

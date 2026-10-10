@@ -6,8 +6,8 @@
 #![cfg(test)]
 
 use super::case::許容差依存の診断の場合;
-use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::並べる細分の本数;
+use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use crate::contact::normal_tangential_system::接線の行への許容差の適用規則;
 
 #[test]

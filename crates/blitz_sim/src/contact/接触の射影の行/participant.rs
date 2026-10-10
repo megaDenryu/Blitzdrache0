@@ -8,9 +8,9 @@
 
 use blitz_math::{メートル, ローカル, ワールド, 二段の位置, 位置, 変位, 方向, 符号付き逆キログラム, 逆キログラム};
 
-use crate::剛体の状態と作用::{姿勢, 配置};
-use crate::剛体のxpbd::{姿勢自由度の参加者, 姿勢自由度の補正};
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::{姿勢自由度の参加者, 姿勢自由度の補正};
+use crate::剛体の状態と作用::{姿勢, 配置};
 
 /// 接触の射影の片側。参加者とその重心局所の点を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

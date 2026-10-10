@@ -7,8 +7,8 @@
 #![cfg(test)]
 
 use super::super::case::許容差依存の診断の場合;
-use super::一本の軌道の集計def::一本の軌道の集計;
 use super::window::細分を綴る窓;
+use super::一本の軌道の集計def::一本の軌道の集計;
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 
 const 分類を見る刻み数: usize = 600;

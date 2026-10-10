@@ -10,8 +10,8 @@ use blitz_math::{メートル, ワールド, 二段の位置, 変位};
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::接触の特徴の識別def::接触の特徴の識別;
 use crate::contact::静止摩擦::接線のラグランジュ乗数;
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の参加者;
 
 /// 記録の1地点で接触点1つから読んだ量。
 pub(super) struct 接触点の観測 {

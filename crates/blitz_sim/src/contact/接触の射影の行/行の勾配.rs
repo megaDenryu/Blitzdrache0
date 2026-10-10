@@ -16,8 +16,8 @@ mod 問い合わせの基準原点の許容差;
 use blitz_math::{メートル, ワールド, 方向, 符号付き逆キログラム, 逆キログラム};
 
 use super::participant::接触の射影に参加する点;
-use crate::剛体のxpbd::姿勢自由度の補正;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の補正;
 
 /// 連立方程式の1行が持つ、2つの参加者に対する符号付きの勾配。
 #[derive(Debug, Clone, Copy, PartialEq)]

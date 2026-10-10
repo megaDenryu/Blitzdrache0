@@ -7,9 +7,9 @@
 
 #![cfg(test)]
 
-use super::倍精度のワールドの逆慣性def::倍精度のワールドの逆慣性;
 use super::placement::倍精度の剛体の配置;
 use super::vector::倍精度の三次元ベクトル;
+use super::倍精度のワールドの逆慣性def::倍精度のワールドの逆慣性;
 use crate::剛体の状態と作用::{質量特性, 配置};
 
 /// 倍精度の、拘束の射影が読む剛体の3つの量。

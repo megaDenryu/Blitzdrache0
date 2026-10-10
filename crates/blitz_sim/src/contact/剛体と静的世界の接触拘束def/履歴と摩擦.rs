@@ -3,18 +3,18 @@
 //! 2つのモジュールへ開くためである。細分の中で錨が変わるのは接触点集合が円錐を超えた反復だけであり、その置き直しもここが行う。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-use super::super::接触の射影の行::接触の射影に参加する点;
 use super::super::history::剛体と静的世界の接触の鍵;
 use super::super::history::接触の継続の記録;
 use super::super::history::{剛体と静的世界の接触の履歴の項目, 剛体と静的世界の接触の継続の記録};
 use super::super::normal_tangential_system::接触点集合の法線と接線の連立方程式;
+use super::super::接触の射影の行::接触の射影に参加する点;
 use super::super::静止摩擦::接線のラグランジュ乗数;
 use super::super::静止摩擦::静止摩擦の一回の仮の射影の結果;
 use super::super::静止摩擦::静止摩擦の連立方程式へ点を入れた結果;
 use super::super::静止摩擦::静止摩擦の錨;
 use super::剛体と静的世界の接触拘束;
-use crate::剛体の状態と作用::配置;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::配置;
 
 impl 剛体と静的世界の接触拘束 {
     /// 接触の履歴がこの接触点を指す鍵。

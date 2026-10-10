@@ -6,8 +6,8 @@
 
 #![cfg(test)]
 
-use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::super::normal_tangential_system::{倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 参照計算の許容差の由来};
+use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::粘着の候補の読み取りdef::粘着の候補の読み取り;
 use crate::剛体の状態と作用::配置;

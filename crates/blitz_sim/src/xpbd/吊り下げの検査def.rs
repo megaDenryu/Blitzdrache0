@@ -5,13 +5,13 @@
 use blitz_math::{メートル, メートル毎秒毎秒, ワールド, 位置, 変位, 逆キログラム};
 
 use super::compliance::コンプライアンス;
-use super::距離拘束の引数def::距離拘束の引数;
-use super::距離拘束の参加点def::距離拘束の参加点;
-use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
-use super::ラグランジュ乗数def::ラグランジュ乗数;
 use super::pbd_distance_distribution::距離の誤差を逆質量の比で分配する;
-use super::静止長def::静止長;
+use super::ラグランジュ乗数def::ラグランジュ乗数;
 use super::刻み幅def::刻み幅;
+use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
+use super::距離拘束の参加点def::距離拘束の参加点;
+use super::距離拘束の引数def::距離拘束の引数;
+use super::静止長def::静止長;
 
 pub(super) struct 吊り下げの検査 {
     pub 静止長: 静止長,

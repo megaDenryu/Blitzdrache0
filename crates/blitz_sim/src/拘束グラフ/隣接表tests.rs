@@ -4,8 +4,8 @@
 #![allow(clippy::unwrap_used)]
 
 use super::adjacency::{点ごとの拘束の隣接表, 隣接の側};
-use super::点添字def::点添字;
 use super::拘束グラフtest準備::三角形と尾のグラフ;
+use super::点添字def::点添字;
 
 #[test]
 fn 区間の開始は接続数の累積である() {

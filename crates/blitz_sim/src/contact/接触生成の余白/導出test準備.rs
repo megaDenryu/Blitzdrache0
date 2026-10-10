@@ -12,8 +12,8 @@ use blitz_math::{クォータニオン, メートル, メートル毎秒, ラジ
 
 use super::derivation::try_calc細分の運動から接触生成の余白;
 use super::motion::接触生成の余白を導く形の運動;
-use crate::剛体の状態と作用::運動状態;
 use crate::xpbd::刻み幅;
+use crate::剛体の状態と作用::運動状態;
 
 const 半分の長さ: f32 = 0.5;
 pub(super) const 立方体の外接半径: f64 = 0.866_025_4;

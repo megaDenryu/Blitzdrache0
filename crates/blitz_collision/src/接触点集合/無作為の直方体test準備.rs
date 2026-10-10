@@ -12,8 +12,8 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use crate::擬似乱数test準備::決まった種から進む擬似乱数;
 use crate::shape::任意姿勢の直方体;
+use crate::擬似乱数test準備::決まった種から進む擬似乱数;
 
 use super::問い合わせtest準備::{直方体を作る, 軸まわりの回転};
 

@@ -8,19 +8,19 @@
 
 #[path = "接触生成の余白/derivation.rs"]
 mod derivation;
+#[path = "接触生成の余白/motion.rs"]
+mod motion;
+#[cfg(test)]
+#[path = "接触生成の余白/導出test準備.rs"]
+mod 導出test準備;
 #[cfg(test)]
 #[path = "接触生成の余白/導出の下限tests.rs"]
 mod 導出の下限tests;
 #[cfg(test)]
 #[path = "接触生成の余白/導出の運動tests.rs"]
 mod 導出の運動tests;
-#[cfg(test)]
-#[path = "接触生成の余白/導出test準備.rs"]
-mod 導出test準備;
 #[path = "接触生成の余白/接触点集合の生成が読む長さdef.rs"]
 mod 接触点集合の生成が読む長さdef;
-#[path = "接触生成の余白/motion.rs"]
-mod motion;
 
 pub(in crate::contact) use derivation::try_calc細分の運動から接触点集合の生成が読む長さ;
 // 余白だけを導く口は、余白を単独で固定する反証の材料が読む。本番の経路は上の対で導く口だけを通る。

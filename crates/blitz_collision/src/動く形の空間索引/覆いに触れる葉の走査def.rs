@@ -16,8 +16,8 @@ use crate::shape::大域の軸平行の直方体;
 use super::error::動く形の空間索引の問い合わせError;
 use super::identifier::動く形の識別子;
 use super::node::ノードの中身;
-use super::動く形の木の走査のスタックdef::動く形の木の走査のスタック;
 use super::tree::動く形の境界箱の木;
+use super::動く形の木の走査のスタックdef::動く形の木の走査のスタック;
 
 pub(super) struct 覆いに触れる葉の走査<'木> {
     木: &'木 動く形の境界箱の木,

@@ -5,11 +5,11 @@
 use std::ops::{Div, Mul};
 
 use super::direction::方向;
-use super::方向の生成errordef::方向の生成Error;
 use super::displacement::変位;
 use super::impulse::衝撃;
 use super::space::空間;
 use super::ベクトル量::三成分の量を定義する;
+use super::方向の生成errordef::方向の生成Error;
 use crate::units::{メートル毎秒, 秒, 逆キログラム};
 
 三成分の量を定義する! {

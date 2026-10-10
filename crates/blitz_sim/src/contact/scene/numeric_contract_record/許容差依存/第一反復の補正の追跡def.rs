@@ -14,11 +14,11 @@
 use blitz_math::{ワールド, 変位};
 
 use super::錨からの変位::錨からの接線変位の長さの並び;
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::normal_tangential_system::相補条件を満たす有効集合を探した結末;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::配置;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
+use crate::剛体の状態と作用::配置;
 
 /// 第一反復の補正の追跡。解が定まらなかった細分では無しである。
 pub(super) struct 第一反復の補正の追跡 {

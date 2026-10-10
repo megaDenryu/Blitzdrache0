@@ -9,9 +9,9 @@
 //! 覆いは面であり升目を接触の時刻の順に並べられないため、答えられない升目にもっと早い接触がありうるからである。
 //! 線分の走査が「答えられない升目に達した時点で止める」ことで同じ確定性を得ているのと、至る道が違う。
 
+use super::super::triangle::升目の三角形;
 use super::super::升目の一辺def::升目の一辺;
 use super::super::升目の四隅の高さの供給元def::升目の四隅の高さの供給元;
-use super::super::triangle::升目の三角形;
 use super::capsule::高さ場を掃引するカプセル;
 use super::covering::掃引の水平の覆い;
 use super::error::カプセルの掃引の問い合わせError;

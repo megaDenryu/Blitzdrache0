@@ -8,11 +8,11 @@
 
 use std::cmp::Ordering;
 
-use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
 use super::reduced_system::倍精度の抜き出した連立方程式;
 use super::residual::倍精度の解いた行の残差と補正の大きさ;
 use super::solution::倍精度の接触点集合の同時解;
+use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 
 /// 倍精度の参照計算が、相補条件を満たす有効集合を探した結末。
 #[derive(Debug, Clone, Copy, PartialEq)]

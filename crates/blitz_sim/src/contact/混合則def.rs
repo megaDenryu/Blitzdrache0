@@ -8,9 +8,9 @@
 use std::collections::BTreeMap;
 
 use super::接触物性def::接触物性;
-use super::材質の識別子def::材質の識別子;
-use super::材質の対def::材質の対;
 use super::接触物性の生成errordef::接触物性の生成Error;
+use super::材質の対def::材質の対;
+use super::材質の識別子def::材質の識別子;
 use super::表面物性def::表面物性;
 
 /// 2つの材質の識別子から接触1つの接触物性を決める規則。接触拘束の生成だけがこれを読む。

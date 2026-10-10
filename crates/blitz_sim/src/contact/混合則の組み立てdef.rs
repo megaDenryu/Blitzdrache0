@@ -7,10 +7,10 @@ use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
 
 use super::接触物性def::接触物性;
-use super::材質の識別子def::材質の識別子;
-use super::材質の対def::材質の対;
-use super::混合則def::混合則;
 use super::接触物性の生成errordef::接触物性の生成Error;
+use super::材質の対def::材質の対;
+use super::材質の識別子def::材質の識別子;
+use super::混合則def::混合則;
 use super::表面物性def::表面物性;
 
 /// 混合則を作るための積み上げ。二重登録はその場で拒み(先に登録した値は残す)、対の材質の実在は組み立てで拒む。

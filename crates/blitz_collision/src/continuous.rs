@@ -15,28 +15,28 @@
 //! 静止させる側に選ぶかで符号が反転するため、受け取る側は自分がどちらを静止させたかを知っている必要がある。
 //! 接触の時刻と接触の位置は選び方に依らない。
 
-#[path = "continuous/動く直方体への動くカプセルの接触の問い合わせdef.rs"]
-mod 動く直方体への動くカプセルの接触の問い合わせdef;
-#[path = "continuous/動くカプセルどうしの接触の問い合わせdef.rs"]
-mod 動くカプセルどうしの接触の問い合わせdef;
+mod contact;
+mod error;
+mod reduction;
 #[cfg(test)]
 #[path = "continuous/カプセルどうしtests.rs"]
 mod カプセルどうしtests;
-mod contact;
-mod error;
+#[path = "continuous/動くカプセルどうしの接触の問い合わせdef.rs"]
+mod 動くカプセルどうしの接触の問い合わせdef;
 #[cfg(test)]
 #[path = "continuous/動く形の対test準備.rs"]
 mod 動く形の対test準備;
-mod reduction;
-#[cfg(test)]
-#[path = "continuous/相対運動への還元tests.rs"]
-mod 相対運動への還元tests;
+#[path = "continuous/動く直方体への動くカプセルの接触の問い合わせdef.rs"]
+mod 動く直方体への動くカプセルの接触の問い合わせdef;
 #[cfg(test)]
 #[path = "continuous/対称性tests.rs"]
 mod 対称性tests;
+#[cfg(test)]
+#[path = "continuous/相対運動への還元tests.rs"]
+mod 相対運動への還元tests;
 
-pub use 動く直方体への動くカプセルの接触の問い合わせdef::動く直方体への動くカプセルの接触の問い合わせ;
-pub use 動くカプセルどうしの接触の問い合わせdef::動くカプセルどうしの接触の問い合わせ;
 pub use contact::{動く形どうしが最初に触れる点, 動く形どうしの接触};
 pub use error::動く形の対の問い合わせError;
 pub use reduction::動く形の対を片側の掃引へ写す還元;
+pub use 動くカプセルどうしの接触の問い合わせdef::動くカプセルどうしの接触の問い合わせ;
+pub use 動く直方体への動くカプセルの接触の問い合わせdef::動く直方体への動くカプセルの接触の問い合わせ;

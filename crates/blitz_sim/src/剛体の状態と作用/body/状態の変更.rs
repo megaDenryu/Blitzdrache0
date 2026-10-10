@@ -3,12 +3,12 @@
 //! 注意: 休止させる操作は速度を零にし、起こす操作は静穏が続いた細分の本数を零へ戻す。この対を崩すと、休止した島が速度を持ったまま止まるか、起きた直後の剛体が古い本数で再び休止する。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断7」「判断18」。
 
-use super::super::剛体の操作errordef::剛体の操作Error;
-use super::super::運動kinddef::運動Kind;
 use super::super::body_transition::剛体の状態の変更;
-use super::super::実行状態def::実行状態;
-use super::super::運動状態def::運動状態;
 use super::super::placement::配置;
+use super::super::剛体の操作errordef::剛体の操作Error;
+use super::super::実行状態def::実行状態;
+use super::super::運動kinddef::運動Kind;
+use super::super::運動状態def::運動状態;
 use super::super::静穏が続いた細分の本数def::静穏が続いた細分の本数;
 use super::剛体;
 

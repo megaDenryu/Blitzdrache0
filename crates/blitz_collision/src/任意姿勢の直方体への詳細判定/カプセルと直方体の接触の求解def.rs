@@ -11,8 +11,8 @@ use crate::shape::{任意姿勢の直方体の倍精度の幾何, 形を掃引�
 use crate::solver::最も小さい量の候補だけを覚える器;
 
 use super::error::直方体の問い合わせError;
-use super::直方体との接触の特徴の候補def::直方体との接触の特徴の候補;
 use super::直方体で触れた場所def::{触れ始める候補, 軸と特徴の最近接};
+use super::直方体との接触の特徴の候補def::直方体との接触の特徴の候補;
 use crate::solver::掃引で動けた割合;
 
 pub(super) struct カプセルと直方体の接触の求解<'掃引> {

@@ -20,14 +20,6 @@ mod candidate_dispatch;
 mod capsule;
 #[path = "カプセルの掃引/contact.rs"]
 mod contact;
-#[path = "カプセルの掃引/触れ始める候補def.rs"]
-mod 触れ始める候補def;
-#[path = "カプセルの掃引/接触の向き.rs"]
-mod 接触の向き;
-#[path = "カプセルの掃引/触れた場所def.rs"]
-mod 触れた場所def;
-#[path = "カプセルの掃引/カプセルと三角形の接触の求解def.rs"]
-mod カプセルと三角形の接触の求解def;
 #[path = "カプセルの掃引/covering.rs"]
 mod covering;
 #[path = "カプセルの掃引/crossing.rs"]
@@ -36,63 +28,71 @@ mod crossing;
 mod error;
 #[path = "カプセルの掃引/feature.rs"]
 mod feature;
-#[cfg(test)]
-#[path = "カプセルの掃引/長さの上限の算術tests.rs"]
-mod 長さの上限の算術tests;
+#[path = "カプセルの掃引/カプセルが地表に最初に触れる点def.rs"]
+mod カプセルが地表に最初に触れる点def;
+#[path = "カプセルの掃引/カプセルと三角形の接触の求解def.rs"]
+mod カプセルと三角形の接触の求解def;
+#[path = "カプセルの掃引/カプセルの掃引と高さ場の接触の結果def.rs"]
+mod カプセルの掃引と高さ場の接触の結果def;
+#[path = "カプセルの掃引/三角形の中の接触def.rs"]
+mod 三角形の中の接触def;
+#[path = "カプセルの掃引/升目の中の掃引の問い合わせ.rs"]
+mod 升目の中の掃引の問い合わせ;
+#[path = "カプセルの掃引/升目の地表の三角形def.rs"]
+mod 升目の地表の三角形def;
 #[path = "カプセルの掃引/半径の下限.rs"]
 mod 半径の下限;
 #[cfg(test)]
 #[path = "カプセルの掃引/半径の下限tests.rs"]
 mod 半径の下限tests;
-#[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]
-mod 掃引の走査が調べた範囲def;
-#[path = "カプセルの掃引/辺と軸の端の求解.rs"]
-mod 辺と軸の端の求解;
-#[path = "カプセルの掃引/辺と軸の内側の求解.rs"]
-mod 辺と軸の内側の求解;
-#[path = "カプセルの掃引/面と軸の端の求解.rs"]
-mod 面と軸の端の求解;
-#[path = "カプセルの掃引/頂点の求解.rs"]
-mod 頂点の求解;
-#[path = "カプセルの掃引/求解の幾何.rs"]
-mod 求解の幾何;
-#[path = "カプセルの掃引/升目の地表の三角形def.rs"]
-mod 升目の地表の三角形def;
 #[path = "カプセルの掃引/地表の三角形の内側.rs"]
 mod 地表の三角形の内側;
 #[cfg(test)]
-#[path = "カプセルの掃引/掃引の終わりtests.rs"]
-mod 掃引の終わりtests;
-#[cfg(test)]
-#[path = "カプセルの掃引/掃引の特徴tests.rs"]
-mod 掃引の特徴tests;
-#[path = "カプセルの掃引/カプセルが地表に最初に触れる点def.rs"]
-mod カプセルが地表に最初に触れる点def;
-#[path = "カプセルの掃引/高さ場のカプセルの掃引の問い合わせdef.rs"]
-mod 高さ場のカプセルの掃引の問い合わせdef;
-#[path = "カプセルの掃引/升目の中の掃引の問い合わせ.rs"]
-mod 升目の中の掃引の問い合わせ;
+#[path = "カプセルの掃引/掃引の問い合わせtests.rs"]
+mod 掃引の問い合わせtests;
 #[cfg(test)]
 #[path = "カプセルの掃引/掃引の問い合わせtest準備.rs"]
 mod 掃引の問い合わせtest準備;
 #[cfg(test)]
-#[path = "カプセルの掃引/掃引の問い合わせtests.rs"]
-mod 掃引の問い合わせtests;
-#[path = "カプセルの掃引/カプセルの掃引と高さ場の接触の結果def.rs"]
-mod カプセルの掃引と高さ場の接触の結果def;
-#[cfg(test)]
 #[path = "カプセルの掃引/掃引の始まりtests.rs"]
 mod 掃引の始まりtests;
-#[path = "カプセルの掃引/三角形の中の接触def.rs"]
-mod 三角形の中の接触def;
+#[cfg(test)]
+#[path = "カプセルの掃引/掃引の特徴tests.rs"]
+mod 掃引の特徴tests;
+#[cfg(test)]
+#[path = "カプセルの掃引/掃引の終わりtests.rs"]
+mod 掃引の終わりtests;
+#[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]
+mod 掃引の走査が調べた範囲def;
+#[path = "カプセルの掃引/接触の向き.rs"]
+mod 接触の向き;
+#[path = "カプセルの掃引/求解の幾何.rs"]
+mod 求解の幾何;
+#[path = "カプセルの掃引/触れた場所def.rs"]
+mod 触れた場所def;
+#[path = "カプセルの掃引/触れ始める候補def.rs"]
+mod 触れ始める候補def;
+#[path = "カプセルの掃引/辺と軸の内側の求解.rs"]
+mod 辺と軸の内側の求解;
+#[path = "カプセルの掃引/辺と軸の端の求解.rs"]
+mod 辺と軸の端の求解;
+#[cfg(test)]
+#[path = "カプセルの掃引/長さの上限の算術tests.rs"]
+mod 長さの上限の算術tests;
+#[path = "カプセルの掃引/面と軸の端の求解.rs"]
+mod 面と軸の端の求解;
+#[path = "カプセルの掃引/頂点の求解.rs"]
+mod 頂点の求解;
+#[path = "カプセルの掃引/高さ場のカプセルの掃引の問い合わせdef.rs"]
+mod 高さ場のカプセルの掃引の問い合わせdef;
 
 pub use crate::solver::掃引で動けた割合;
 pub use capsule::高さ場を掃引するカプセル;
 pub use contact::掃引したカプセルの地表への接触;
 pub use error::カプセルの掃引の問い合わせError;
 pub use feature::地表に触れた特徴;
+pub use カプセルが地表に最初に触れる点def::カプセルが地表に最初に触れる点;
+pub use カプセルの掃引と高さ場の接触の結果def::カプセルの掃引と高さ場の接触の結果;
 pub use 半径の下限::高さ場を掃引するカプセルの半径の下限メートル;
 pub use 掃引の走査が調べた範囲def::掃引の走査が調べた範囲;
-pub use カプセルが地表に最初に触れる点def::カプセルが地表に最初に触れる点;
 pub use 高さ場のカプセルの掃引の問い合わせdef::高さ場のカプセルの掃引の問い合わせ;
-pub use カプセルの掃引と高さ場の接触の結果def::カプセルの掃引と高さ場の接触の結果;

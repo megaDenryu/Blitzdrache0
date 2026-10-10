@@ -5,35 +5,35 @@
 
 #[path = "reference/connection_batch.rs"]
 mod connection_batch;
-#[path = "reference/剛体の拘束の一覧def.rs"]
-mod 剛体の拘束の一覧def;
 #[path = "reference/point_distance_batch.rs"]
 mod point_distance_batch;
-#[path = "reference/点の細分の状態def.rs"]
-mod 点の細分の状態def;
 #[path = "reference/step.rs"]
 mod step;
-#[path = "reference/細分の中の剛体def.rs"]
-mod 細分の中の剛体def;
 #[path = "reference/target_batch.rs"]
 mod target_batch;
 #[path = "reference/twist_batch.rs"]
 mod twist_batch;
+#[path = "reference/剛体の拘束の一覧def.rs"]
+mod 剛体の拘束の一覧def;
+#[path = "reference/点の細分の状態def.rs"]
+mod 点の細分の状態def;
+#[path = "reference/細分の中の剛体def.rs"]
+mod 細分の中の剛体def;
 
 use blitz_math::{ワールド, 位置};
 
 pub use connection_batch::添字付き接続拘束;
-pub use 剛体の拘束の一覧def::剛体の拘束の一覧;
 pub use point_distance_batch::添字付き点と剛体の距離拘束;
 pub use target_batch::添字付き剛体の目標拘束;
 pub use twist_batch::添字付きねじり拘束;
+pub use 剛体の拘束の一覧def::剛体の拘束の一覧;
 
 use super::error::剛体の参照計算Error;
 use super::predictor::細分の予測器;
 use super::回転のラグランジュ乗数def::回転のラグランジュ乗数;
-use crate::拘束グラフ::点自由度の初期状態;
-use crate::剛体の状態と作用::剛体の台帳;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体の状態と作用::剛体の台帳;
+use crate::拘束グラフ::点自由度の初期状態;
 
 pub struct 剛体の参照計算 {
     台帳: 剛体の台帳,

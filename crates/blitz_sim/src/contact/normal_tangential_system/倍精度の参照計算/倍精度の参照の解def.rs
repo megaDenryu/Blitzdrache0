@@ -8,14 +8,14 @@
 #![cfg(test)]
 
 use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
-use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
-use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 use super::reduced_system::倍精度の抜き出した連立方程式;
 use super::solution::倍精度の接触点集合の同時解;
-use super::部分集合の探索::倍精度の有効集合を探した結末;
-use super::参照計算の許容差の由来def::参照計算の許容差の由来;
 use super::vector::倍精度の三次元ベクトル;
+use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
+use super::参照計算の許容差の由来def::参照計算の許容差の由来;
+use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
+use super::部分集合の探索::倍精度の有効集合を探した結末;
 use crate::剛体の状態と作用::{質量特性, 配置};
 
 /// 倍精度の参照計算が1つの接触点集合について求めた解。

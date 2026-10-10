@@ -2,9 +2,9 @@
 //! 静止長とコンプライアンスはどちらも生成で定義域を検査した型であるため、この型の生成は失敗しない。
 
 use super::compliance::{コンプライアンス, コンプライアンスの生成Error};
+use super::刻み幅def::刻み幅;
 use super::距離の正典の射影::距離拘束の一刻みの係数;
 use super::静止長def::静止長;
-use super::刻み幅def::刻み幅;
 
 /// 距離拘束の静的な引数。参加点の添字は持たない(参加点は射影のたびに位置と逆質量として渡す)。
 #[derive(Debug, Clone, Copy, PartialEq)]

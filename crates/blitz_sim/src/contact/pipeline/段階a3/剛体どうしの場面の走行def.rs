@@ -7,12 +7,12 @@
 
 #![cfg(test)]
 
+use super::super::tower_fixture::箱の塔の場面を作る;
 use super::super::剛体の接触の工程def::剛体の接触の一刻みの工程;
 use super::super::坂の上の二段の箱test準備::坂の上の二段の箱の場面;
-use super::super::tower_fixture::箱の塔の場面を作る;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
-use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 試験の許容差の適用規則};
+use crate::contact::摩擦係数def::摩擦係数;
 use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子};
 
 /// 剛体どうしの接触の場面の走行。始める口が場面を組み、`一刻み進める`が刻みを1つ進める。

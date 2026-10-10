@@ -14,8 +14,8 @@
 
 use super::super::super::substep_record::許容差依存の細分の記録;
 use super::super::最初に円錐を超えた細分::{傾きの正接, 振る回しの度, 細分十六本の場合, 走らせる刻みの数};
-use super::長い走行の溜まりdef::長い走行の溜まり;
 use super::ulp_perturbation::箱の姿勢へ一刻みの摂動を入れる;
+use super::長い走行の溜まりdef::長い走行の溜まり;
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 
 fn 反復零の後の円錐の比(記録: &許容差依存の細分の記録) -> f64 {

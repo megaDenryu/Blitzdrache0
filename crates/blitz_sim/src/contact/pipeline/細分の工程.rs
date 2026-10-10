@@ -7,15 +7,15 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断19: 剛体は基本刻みを整数nで細分し、細分1本の中で予測・接触・反復・速度再構成・速度段階を回す」。
 
 use super::pipeline_contact_batch::try_接触拘束の二つのバッチを構築する;
+use super::刻みの初めに取り出した作用def::刻みの初めに取り出した作用;
 use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
 use super::接触の工程errordef::接触の工程Error;
-use super::刻みの初めに取り出した作用def::刻みの初めに取り出した作用;
-use super::細分の配置::細分の予測の結果;
 use super::細分の予測::{try_calc始点と終点の配置から大域の箱, 細分の動的剛体};
 use super::細分の休止の判定::休止の判定の実施;
-use crate::contact::粗い選別::try_剛体どうしの候補対を絞り込む;
+use super::細分の配置::細分の予測の結果;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島の一覧を構築する;
+use crate::contact::粗い選別::try_剛体どうしの候補対を絞り込む;
 use crate::剛体の状態と作用::{剛体の台帳, 運動Kind, 運動状態};
 
 impl 剛体の接触の一刻みの工程 {

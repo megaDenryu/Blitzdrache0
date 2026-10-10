@@ -3,9 +3,9 @@
 use thiserror::Error;
 
 use super::rotational_compliance::回転のコンプライアンスの生成Error;
-use crate::拘束グラフ::点添字;
-use crate::剛体の状態と作用::{剛体の操作Error, 剛体の識別子};
 use crate::xpbd::コンプライアンスの生成Error;
+use crate::剛体の状態と作用::{剛体の操作Error, 剛体の識別子};
+use crate::拘束グラフ::点添字;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 剛体の参照計算Error {

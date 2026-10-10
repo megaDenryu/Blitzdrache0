@@ -7,18 +7,18 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::batch_builder::接触拘束のバッチの組み立て;
-use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::contact_batches::接触拘束の二つのバッチ;
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
+use super::super::形の最小の厚みdef::形の最小の厚み;
 use super::super::接触に参加する剛体def::接触に参加する剛体;
 use super::super::接触生成の余白::{try_calc細分の運動から接触点集合の生成が読む長さ, 接触生成の余白を導く形の運動};
 use super::super::材質の識別子def::材質の識別子;
-use super::super::形の最小の厚みdef::形の最小の厚み;
 use super::super::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;
-use super::場面の幾何::{場面の材質, 立方体の半分の長さ};
 use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::一刻みの入力;
-use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
+use super::場面の幾何::{場面の材質, 立方体の半分の長さ};
 use crate::xpbd::コンプライアンス;
+use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
+use crate::剛体の状態と作用::一刻みの入力;
 use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
 use blitz_math::メートル;
 

@@ -5,12 +5,12 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
+use super::反発係数def::反発係数;
 use super::接触物性def::接触物性;
 use super::摩擦係数def::摩擦係数;
 use super::材質の識別子def::材質の識別子;
 use super::混合則def::混合則;
 use super::混合則の組み立てdef::混合則の組み立て;
-use super::反発係数def::反発係数;
 use super::表面物性def::表面物性;
 
 // 材質の見本。番号・静止摩擦・動摩擦・反発の順で、木(0.6/0.4/0.2)・氷(0.05/0.02/0.1)・ゴム(1.2/1.0/0.9)を表す。

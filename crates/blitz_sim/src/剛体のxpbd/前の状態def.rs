@@ -4,8 +4,8 @@
 
 use blitz_math::{ワールド, 二段の位置};
 
-use crate::剛体の状態と作用::{姿勢, 運動状態, 配置};
 use crate::xpbd::刻み幅;
+use crate::剛体の状態と作用::{姿勢, 運動状態, 配置};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 前の状態 {

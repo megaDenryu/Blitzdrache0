@@ -10,6 +10,9 @@
 //! 錨の接線変位が反復のたびに作り直されて接線の乗数が積み増される。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
+#[cfg(test)]
+#[path = "system/tolerance_scale_entry.rs"]
+mod tolerance_scale_entry;
 #[path = "system/抜き出しの読み取り.rs"]
 mod 抜き出しの読み取り;
 #[path = "system/行の許容.rs"]
@@ -17,18 +20,15 @@ mod 行の許容;
 #[cfg(test)]
 #[path = "system/行の許容tests.rs"]
 mod 行の許容tests;
-#[cfg(test)]
-#[path = "system/tolerance_scale_entry.rs"]
-mod tolerance_scale_entry;
 
 use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::非貫通::非貫通の接触点集合の一行;
 use super::acceptance::残差と受理の許容差;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
-use super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 #[cfg(test)]
 use super::許容差の適用::試験の許容差の適用規則;
+use super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 
 /// 接触点集合1つの法線と接線の連立方程式。点ごとに法線の行と接線の行を持ち、どちらも無い点が混ざる。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -7,10 +7,10 @@
 use super::接触の工程errordef::接触の工程Error;
 use super::接触履歴の保持def::接触履歴の保持;
 use super::細分の配置::細分の予測の前の配置Map;
-use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::history::接触の対応付け;
+use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 
 impl 接触履歴の保持 {
     /// 前の細分の錨を継続した接触点へ配り、この細分で始まった接触点の錨を予測の前の配置へ置く(判断13・16)。

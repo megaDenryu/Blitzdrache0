@@ -10,8 +10,8 @@
 //! 上限とその算術は `crates/blitz_collision/src/任意姿勢の直方体への詳細判定.rs` にある。
 
 use super::座標の上限::形状の座標の絶対値の上限メートル;
-use super::形の局所座標の軸def::形の局所座標の軸;
 use super::形の局所座標の生成errordef::形の局所座標の生成Error;
+use super::形の局所座標の軸def::形の局所座標の軸;
 
 /// 形が共有する局所座標系での、2つの位置の差。成分の並びはx・y・zであり、単位はメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -8,8 +8,8 @@ use std::marker::PhantomData;
 use glam::Vec3;
 
 use super::direction::方向;
-use super::方向の生成errordef::方向の生成Error;
 use super::space::空間;
+use super::方向の生成errordef::方向の生成Error;
 use crate::units::平方メートル;
 
 #[repr(transparent)]

@@ -11,8 +11,8 @@
 
 #![cfg(test)]
 
-use super::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
 use super::unsolved_system_reading::解けなかった連立方程式の読み取り;
+use super::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
 use crate::contact::normal_tangential_system::部分集合を解いた回数;
 use crate::剛体のxpbd::予測の状態;
 

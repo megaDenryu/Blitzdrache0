@@ -3,12 +3,12 @@
 
 use blitz_math::{キログラム, メートル, メートル毎秒, ラジアン毎秒, ワールド, 位置, 秒, 角速度, 速度};
 
-use super::運動kinddef::運動Kind;
 use super::ledger::剛体の台帳;
-use super::質量特性def::質量特性;
-use super::運動状態def::運動状態;
 use super::orientation::姿勢;
 use super::placement::配置;
+use super::質量特性def::質量特性;
+use super::運動kinddef::運動Kind;
+use super::運動状態def::運動状態;
 
 fn テスト用の位置() -> 位置<ワールド> {
     位置::<ワールド>::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0))

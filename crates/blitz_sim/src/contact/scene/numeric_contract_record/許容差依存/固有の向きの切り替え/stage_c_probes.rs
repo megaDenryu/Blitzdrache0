@@ -23,43 +23,43 @@
 
 #![cfg(test)]
 
-#[path = "stage_c_probes/ビットの比較.rs"]
-mod ビットの比較;
-#[path = "stage_c_probes/細分の終わりに持ち越される状態def.rs"]
-mod 細分の終わりに持ち越される状態def;
 #[path = "stage_c_probes/carried_state_window.rs"]
 mod carried_state_window;
-#[path = "stage_c_probes/本番が右辺の判定で捨てた向きの集まりdef.rs"]
-mod 本番が右辺の判定で捨てた向きの集まりdef;
-#[path = "stage_c_probes/捨てた向きの総数調べの走行.rs"]
-mod 捨てた向きの総数調べの走行;
 #[path = "stage_c_probes/discrete_mark_divergence.rs"]
 mod discrete_mark_divergence;
 #[path = "stage_c_probes/first_substep_only_window.rs"]
 mod first_substep_only_window;
-#[path = "stage_c_probes/条件の悪い向き一本の読み取りdef.rs"]
-mod 条件の悪い向き一本の読み取りdef;
-#[path = "stage_c_probes/条件の悪い向きの集まりdef.rs"]
-mod 条件の悪い向きの集まりdef;
-#[path = "stage_c_probes/長い走行の溜まりdef.rs"]
-mod 長い走行の溜まりdef;
 #[path = "stage_c_probes/long_run_window.rs"]
 mod long_run_window;
-#[path = "stage_c_probes/対にした二つの走行def.rs"]
-mod 対にした二つの走行def;
 #[path = "stage_c_probes/perturbation_control_window.rs"]
 mod perturbation_control_window;
-#[path = "stage_c_probes/姿勢の摂動.rs"]
-mod 姿勢の摂動;
-#[path = "stage_c_probes/再構成の床.rs"]
-mod 再構成の床;
-#[path = "stage_c_probes/再構成の対の行.rs"]
-mod 再構成の対の行;
-#[path = "stage_c_probes/一細分の再構成の読み取りdef.rs"]
-mod 一細分の再構成の読み取りdef;
 #[path = "stage_c_probes/reconstruction_window.rs"]
 mod reconstruction_window;
-#[path = "stage_c_probes/規則の切り替えの追跡.rs"]
-mod 規則の切り替えの追跡;
 #[path = "stage_c_probes/ulp_perturbation.rs"]
 mod ulp_perturbation;
+#[path = "stage_c_probes/ビットの比較.rs"]
+mod ビットの比較;
+#[path = "stage_c_probes/一細分の再構成の読み取りdef.rs"]
+mod 一細分の再構成の読み取りdef;
+#[path = "stage_c_probes/再構成の対の行.rs"]
+mod 再構成の対の行;
+#[path = "stage_c_probes/再構成の床.rs"]
+mod 再構成の床;
+#[path = "stage_c_probes/姿勢の摂動.rs"]
+mod 姿勢の摂動;
+#[path = "stage_c_probes/対にした二つの走行def.rs"]
+mod 対にした二つの走行def;
+#[path = "stage_c_probes/捨てた向きの総数調べの走行.rs"]
+mod 捨てた向きの総数調べの走行;
+#[path = "stage_c_probes/本番が右辺の判定で捨てた向きの集まりdef.rs"]
+mod 本番が右辺の判定で捨てた向きの集まりdef;
+#[path = "stage_c_probes/条件の悪い向きの集まりdef.rs"]
+mod 条件の悪い向きの集まりdef;
+#[path = "stage_c_probes/条件の悪い向き一本の読み取りdef.rs"]
+mod 条件の悪い向き一本の読み取りdef;
+#[path = "stage_c_probes/細分の終わりに持ち越される状態def.rs"]
+mod 細分の終わりに持ち越される状態def;
+#[path = "stage_c_probes/規則の切り替えの追跡.rs"]
+mod 規則の切り替えの追跡;
+#[path = "stage_c_probes/長い走行の溜まりdef.rs"]
+mod 長い走行の溜まりdef;

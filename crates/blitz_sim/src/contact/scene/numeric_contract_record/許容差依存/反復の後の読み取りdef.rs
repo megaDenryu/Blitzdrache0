@@ -8,8 +8,8 @@
 use super::錨からの変位::{calc合計, 錨からの接線変位の長さの並び};
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::静止摩擦::接線のラグランジュ乗数;
-use crate::剛体の状態と作用::配置;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体の状態と作用::配置;
 
 /// 反復1回を終えた直後の読み取り。
 pub(super) struct 反復の後の読み取り {

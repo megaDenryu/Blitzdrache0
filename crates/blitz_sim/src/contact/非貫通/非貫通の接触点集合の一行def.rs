@@ -13,8 +13,8 @@ use super::super::接触の射影の行::一行の二つの符号付き勾配;
 use super::super::接触の射影の行::接触の射影に参加する点;
 use super::coefficients::非貫通の一刻みの係数;
 use super::非貫通の一細分の解の状態def::非貫通の一細分の解の状態;
-use crate::剛体のxpbd::姿勢自由度の補正;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の補正;
 
 /// 接触点集合の法線の連立方程式の1行。
 #[derive(Debug, Clone, Copy, PartialEq)]

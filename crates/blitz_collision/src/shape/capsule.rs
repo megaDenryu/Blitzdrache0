@@ -9,11 +9,11 @@
 //! 形ごとの詳細判定が持つ。下限を課すのは、求解が作る半径の和の二乗が非正規化数へ落ちて0へ潰れないことを
 //! 保証するためである。下限とその算術は `crates/blitz_collision/src/shape/カプセルの半径の下限.rs` にある。
 
-use super::カプセルの生成errordef::カプセルの生成Error;
 use super::カプセルの半径の下限::カプセルの半径の下限メートル;
+use super::カプセルの生成errordef::カプセルの生成Error;
 use super::座標の上限::形状の座標の絶対値の上限メートル;
-use super::形の局所座標の変位def::形の局所座標の変位;
 use super::形の局所座標の位置def::形の局所座標の位置;
+use super::形の局所座標の変位def::形の局所座標の変位;
 
 /// 両端が半球になった円柱。軸の2つの端と、軸から測った半径で表す。
 #[derive(Debug, Clone, Copy, PartialEq)]

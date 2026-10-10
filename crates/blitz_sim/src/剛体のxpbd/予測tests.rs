@@ -5,8 +5,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::ジャイロ項の扱いdef::ジャイロ項の扱い;
 use super::reference::剛体の参照計算;
+use super::ジャイロ項の扱いdef::ジャイロ項の扱い;
 use blitz_math::速度;
 
 use super::参照計算test準備::{主慣性123の質量特性, 予測器を作る, 判断8の刻み幅の秒, 原点の配置, 局所の中間軸の角速度, 自由回転の参照計算, 角速度を作る, 角運動量の大きさ};

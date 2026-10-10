@@ -6,8 +6,8 @@
 
 use blitz_math::ニュートン秒;
 
-use super::衝撃test準備::{刻み幅の秒, 適用する};
 use super::result::接触の速度段階の結果;
+use super::衝撃test準備::{刻み幅の秒, 適用する};
 
 #[test]
 fn 動摩擦の上限が効くのは接線の相対速度を零にする衝撃より小さいときだけである() {

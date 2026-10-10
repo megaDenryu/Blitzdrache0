@@ -7,12 +7,12 @@
 use blitz_collision::接触点集合::接触点の上限;
 
 use super::解法の計器::解法の計器;
-use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
-use crate::contact::非貫通::接触点集合の法線の同時解;
 use crate::contact::normal_tangential_system::接触点集合の法線と接線の連立方程式;
+use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
 use crate::contact::静止摩擦::静止摩擦の連立方程式へ点を入れた結果;
-use crate::剛体の状態と作用::剛体;
+use crate::contact::非貫通::接触点集合の法線の同時解;
 use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者, 姿勢自由度の補正};
+use crate::剛体の状態と作用::剛体;
 
 /// 接触に参加する2つの剛体の、この反復の予測と台帳の状態の組。予測を持たない側は動かせない参加者になる。
 #[derive(Clone, Copy)]

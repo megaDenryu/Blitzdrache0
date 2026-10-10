@@ -10,12 +10,12 @@ use blitz_math::ラジアン;
 
 use super::super::保持と滑走の分類def::保持と滑走の分類;
 use super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
-use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
+use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use crate::contact::scene::坂test準備::坂の場面を指定で組む;
 use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
-use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::摩擦係数def::摩擦係数;
 
 const 動摩擦係数の値: f32 = 0.2;
 

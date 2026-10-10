@@ -27,9 +27,9 @@ mod 定まった解の内訳の数えdef;
 pub(super) mod 解けなかった結末の数えdef;
 
 #[cfg(test)]
-use super::受理の破れの読み取りdef::受理の破れの読み取り;
-#[cfg(test)]
 use super::受理の破れの数えdef::受理の破れの数え;
+#[cfg(test)]
+use super::受理の破れの読み取りdef::受理の破れの読み取り;
 #[cfg(test)]
 use crate::contact::normal_tangential_system::{
     接触点集合の法線と接線の連立方程式, 混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末, 試験の許容差の適用規則, 部分集合を解いた回数

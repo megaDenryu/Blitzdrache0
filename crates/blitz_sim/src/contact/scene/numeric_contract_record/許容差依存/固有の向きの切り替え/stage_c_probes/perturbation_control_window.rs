@@ -13,8 +13,8 @@
 
 use super::super::alternative_discard_record::{代表の代わりの捨て方, 捨て方を当てた適用規則};
 use super::super::最初に円錐を超えた細分::{find最初に滑走した細分, 傾きの正接, 振る回しの度, 細分十六本の場合};
-use super::対にした二つの走行def::対にした二つの走行;
 use super::姿勢の摂動::{摂動の角のラジアン, 摂動を回す軸の文字列, 箱の姿勢を摂動で回す};
+use super::対にした二つの走行def::対にした二つの走行;
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 
 fn 一つの回しの三つの対を綴る(鉛直軸まわりの回しの度: f32) {

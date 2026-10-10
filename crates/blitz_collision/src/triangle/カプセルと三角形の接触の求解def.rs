@@ -15,8 +15,8 @@ use crate::solver::掃引で動けた割合;
 use crate::solver::最も小さい量の候補だけを覚える器;
 
 use super::error::三角形の問い合わせError;
-use super::三角形との接触の特徴の候補def::三角形との接触の特徴の候補;
 use super::三角形で触れた場所def::{触れ始める候補, 軸と特徴の最近接};
+use super::三角形との接触の特徴の候補def::三角形との接触の特徴の候補;
 
 pub(super) struct カプセルと三角形の接触の求解<'掃引> {
     カプセル: &'掃引 形を掃引するカプセル,

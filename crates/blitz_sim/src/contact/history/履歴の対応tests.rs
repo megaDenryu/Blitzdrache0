@@ -11,15 +11,15 @@ use blitz_math::{二段の位置, 変位};
 use super::super::batch_builder::接触拘束のバッチの組み立て;
 use super::super::接触test準備::{世界の位置を作る, 単一の材質の混合則, 台帳へ登録する, 接触に参加する剛体を作る, 試験の刻み幅, 静的世界の接触相手を作る};
 use super::super::接触の特徴の識別def::接触の特徴の識別;
-use super::super::非貫通::非貫通test準備::下向きの接触法線;
 use super::super::積み上げた箱test準備::{上の箱の配置, 上下の箱の接触点集合};
 use super::super::静止摩擦::静止摩擦の錨;
 use super::super::静的世界の接触相手の識別子def::静的世界の接触相手の識別子;
-use super::剛体と静的世界の接触の鍵def::剛体と静的世界の接触の鍵;
+use super::super::非貫通::非貫通test準備::下向きの接触法線;
 use super::continuation_record::接触の継続の記録;
 use super::kinds::{剛体と静的世界の接触の履歴, 剛体と静的世界の接触の履歴の項目, 剛体と静的世界の接触の継続の記録};
-use crate::剛体の状態と作用::{剛体の台帳, 姿勢};
+use super::剛体と静的世界の接触の鍵def::剛体と静的世界の接触の鍵;
 use crate::xpbd::コンプライアンス;
+use crate::剛体の状態と作用::{剛体の台帳, 姿勢};
 
 const 静的世界の番号: u32 = 3;
 const 見込みの接触点の数: usize = 8;

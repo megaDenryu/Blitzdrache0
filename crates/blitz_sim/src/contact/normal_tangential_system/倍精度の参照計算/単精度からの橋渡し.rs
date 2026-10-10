@@ -11,15 +11,15 @@
 use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::system::接触点集合の法線と接線の連立方程式;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
-use super::倍精度の法線の一行def::倍精度の法線の一行;
 use super::participant::倍精度の姿勢自由度の参加者;
-use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
-use super::倍精度の接線の一行def::倍精度の接線の一行;
-use super::参照計算の許容差の由来def::参照計算の許容差の由来;
 use super::vector::倍精度の三次元ベクトル;
+use super::倍精度の接線の一行def::倍精度の接線の一行;
+use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
+use super::倍精度の法線の一行def::倍精度の法線の一行;
 use super::単精度の法線の行から広げた量def::単精度の法線の行から広げた量;
-use crate::剛体の状態と作用::{質量特性, 配置};
+use super::参照計算の許容差の由来def::参照計算の許容差の由来;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{質量特性, 配置};
 
 impl 倍精度の接触点集合の連立方程式 {
     /// 単精度の接触点集合と、その反復の予測の配置から倍精度の連立方程式を組む。

@@ -17,10 +17,10 @@
 
 use blitz_math::{クォータニオン, ローカル};
 
-use super::直方体自身の座標軸def::直方体自身の座標軸;
-use super::形の局所座標の変位def::形の局所座標の変位;
-use super::形の局所座標の位置def::形の局所座標の位置;
 use super::任意姿勢の直方体def::任意姿勢の直方体;
+use super::形の局所座標の位置def::形の局所座標の位置;
+use super::形の局所座標の変位def::形の局所座標の変位;
+use super::直方体自身の座標軸def::直方体自身の座標軸;
 
 /// 単精度で持つ直方体を、中心と3本の単位軸と軸ごとの半分の長さという倍精度の形に読み直したもの。
 #[derive(Debug, Clone, Copy, PartialEq)]

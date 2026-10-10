@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use super::super::受理の破れの読み取りdef::受理の破れの読み取り;
 use super::super::坂の上の二段の箱test準備::坂の上の二段の箱の場面;
 use super::super::坂の上の二段の箱の幾何def::原点;
-use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{混合連立方程式の受理の結果, 試験の許容差の適用規則};
+use crate::contact::摩擦係数def::摩擦係数;
 
 const 綴る刻みの数: usize = 600;
 const 内訳を綴る刻みの数: usize = 3;

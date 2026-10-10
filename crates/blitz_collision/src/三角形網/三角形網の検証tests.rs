@@ -4,8 +4,8 @@
 //! ずれていれば、引いた幾何の頂点が別の点になって落ちる。
 
 use super::error::三角形網の生成Error;
-use super::三角形網test準備::{四面体の網, 局所の点, 網を作る, 網を組む};
 use super::number::{三角形網の三角形の番号, 三角形網の頂点の番号};
+use super::三角形網test準備::{四面体の網, 局所の点, 網を作る, 網を組む};
 use crate::shape::三角形の頂点の番号;
 
 #[test]

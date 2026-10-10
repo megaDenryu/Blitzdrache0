@@ -10,20 +10,20 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-#[path = "cone_breach_record/固有の向きの読み手.rs"]
-mod 固有の向きの読み手;
-#[path = "cone_breach_record/計器付きの細分.rs"]
-mod 計器付きの細分;
-#[path = "cone_breach_record/接触点集合の観測def.rs"]
-mod 接触点集合の観測def;
-#[path = "cone_breach_record/接触点の観測def.rs"]
-mod 接触点の観測def;
 #[path = "cone_breach_record/record_line.rs"]
 mod record_line;
-#[path = "cone_breach_record/記録する一つの場合def.rs"]
-mod 記録する一つの場合def;
 #[path = "cone_breach_record/tangential_system_observation.rs"]
 mod tangential_system_observation;
+#[path = "cone_breach_record/固有の向きの読み手.rs"]
+mod 固有の向きの読み手;
+#[path = "cone_breach_record/接触点の観測def.rs"]
+mod 接触点の観測def;
+#[path = "cone_breach_record/接触点集合の観測def.rs"]
+mod 接触点集合の観測def;
+#[path = "cone_breach_record/計器付きの細分.rs"]
+mod 計器付きの細分;
+#[path = "cone_breach_record/記録する一つの場合def.rs"]
+mod 記録する一つの場合def;
 
 use 記録する一つの場合def::記録する一つの場合;
 

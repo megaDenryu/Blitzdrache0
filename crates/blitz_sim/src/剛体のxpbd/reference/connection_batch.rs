@@ -1,11 +1,11 @@
 //! 剛体と剛体の接続拘束の密なバッチ(判断10): 2つの剛体の識別子と局所点とコンプライアンスと一細分内の乗数を同じ添字で持つ。
 
+use super::super::error::剛体の参照計算Error;
 use super::super::接続拘束::{接続拘束の一刻みの係数, 接続拘束の引数};
 use super::super::接続拘束の一回の射影の結果def::接続拘束の一回の射影の結果;
-use super::super::error::剛体の参照計算Error;
 use super::細分の中の剛体def::細分の中の剛体;
-use crate::剛体の状態と作用::剛体の識別子;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
+use crate::剛体の状態と作用::剛体の識別子;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 添字付き接続拘束 {

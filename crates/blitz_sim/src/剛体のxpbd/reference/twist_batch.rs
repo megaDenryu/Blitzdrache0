@@ -1,12 +1,12 @@
 //! 剛体と剛体のねじり拘束の密なバッチ(判断10): 2つの剛体の識別子と静止の相対姿勢と軸とコンプライアンスと一細分内の回転の乗数を同じ添字で持つ。
 
 use super::super::error::剛体の参照計算Error;
-use super::super::回転のラグランジュ乗数def::回転のラグランジュ乗数;
 use super::super::ねじり拘束::{ねじり拘束の一刻みの係数, ねじり拘束の引数};
 use super::super::ねじり拘束の一回の射影の結果def::ねじり拘束の一回の射影の結果;
+use super::super::回転のラグランジュ乗数def::回転のラグランジュ乗数;
 use super::細分の中の剛体def::細分の中の剛体;
-use crate::剛体の状態と作用::剛体の識別子;
 use crate::xpbd::刻み幅;
+use crate::剛体の状態と作用::剛体の識別子;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 添字付きねじり拘束 {

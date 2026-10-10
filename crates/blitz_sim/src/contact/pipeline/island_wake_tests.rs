@@ -6,8 +6,8 @@
 
 use blitz_math::{ニュートン秒, 衝撃};
 
-use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
 use super::side_by_side_fixture::側面で接する箱の列の場面を作る;
+use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
 use super::細分の休止の判定::休止の判定の実施;
 use crate::剛体の状態と作用::{休止から起きた理由, 剛体の台帳, 剛体の識別子};
 

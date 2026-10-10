@@ -6,15 +6,15 @@
 
 #![cfg(test)]
 
-use super::錨からの変位::calc合計;
+use super::反復の後の読み取りdef::反復の後の読み取り;
+use super::接線の行の入り方の読み取りdef::接線の行の入り方の読み取り;
 use super::接触点一つの細分の終わりの読み取りdef::接触点一つの細分の終わりの読み取り;
 use super::第一反復の入口の読み取りdef::第一反復の入口の読み取り;
 use super::第一反復の補正の追跡def::第一反復の補正の追跡;
-use super::反復の後の読み取りdef::反復の後の読み取り;
-use super::接線の行の入り方の読み取りdef::接線の行の入り方の読み取り;
+use super::錨からの変位::calc合計;
 use crate::contact::normal_tangential_system::部分集合を解いた回数;
-use crate::contact::scene::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
 use crate::contact::scene::unsolved_system_reading::解けなかった連立方程式の読み取り;
+use crate::contact::scene::円錐を超えた接触点集合の読み取りdef::円錐を超えた接触点集合の読み取り;
 
 /// 細分1本の記録。
 pub(super) struct 許容差依存の細分の記録 {

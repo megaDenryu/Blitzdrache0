@@ -11,9 +11,9 @@ use blitz_math::{ワールド, 変位, 角速度, 速度};
 use super::ジャイロ項の扱いdef::ジャイロ項の扱い;
 use super::予測の状態def::予測の状態;
 use super::前の状態def::前の状態;
-use crate::拘束グラフ::一様な加速度;
-use crate::剛体の状態と作用::{一刻みの入力, 質量特性, 運動状態, 配置};
 use crate::xpbd::刻み幅;
+use crate::剛体の状態と作用::{一刻みの入力, 質量特性, 運動状態, 配置};
+use crate::拘束グラフ::一様な加速度;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 細分の予測器 {

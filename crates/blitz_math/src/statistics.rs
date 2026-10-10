@@ -7,20 +7,20 @@
 //! 順位(50・95・99など)を識別子の文字列へ焼き込まず、値として受け渡すのもこの層の役目である。
 //! 焼き込むと、順位を1つ足すたびに型のフィールドと関数が1つずつ増え、99.9のように整数でない順位を指せない。
 
-#[path = "statistics/昇順に並べた標本listdef.rs"]
-mod 昇順に並べた標本listdef;
 #[path = "statistics/パーセンタイル順位def.rs"]
 mod パーセンタイル順位def;
-#[path = "statistics/順位から添字を選ぶ規則def.rs"]
-mod 順位から添字を選ぶ規則def;
 #[path = "statistics/全順序で比べられる値def.rs"]
 mod 全順序で比べられる値def;
+#[path = "statistics/昇順に並べた標本listdef.rs"]
+mod 昇順に並べた標本listdef;
+#[path = "statistics/順位から添字を選ぶ規則def.rs"]
+mod 順位から添字を選ぶ規則def;
 
 #[cfg(test)]
 #[path = "statistics/統計tests.rs"]
 mod 統計tests;
 
-pub use 昇順に並べた標本listdef::昇順に並べた標本List;
 pub use パーセンタイル順位def::パーセンタイル順位;
-pub use 順位から添字を選ぶ規則def::順位から添字を選ぶ規則;
 pub use 全順序で比べられる値def::全順序で比べられる値;
+pub use 昇順に並べた標本listdef::昇順に並べた標本List;
+pub use 順位から添字を選ぶ規則def::順位から添字を選ぶ規則;

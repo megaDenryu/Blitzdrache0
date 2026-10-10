@@ -5,13 +5,13 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 
-use super::接触の試験のパイプラインの場面::試験の材質;
 use super::pipeline_contact_batch::{find候補対の配置, try_候補対の参加者を組む};
 use super::接触の空間と世界def::接触の空間と世界;
+use super::接触の試験のパイプラインの場面::試験の材質;
 use super::細分の配置::細分の予測の結果;
 use crate::contact::粗い選別::剛体どうしの候補対;
 use crate::contact::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;

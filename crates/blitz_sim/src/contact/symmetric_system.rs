@@ -8,32 +8,32 @@
 //! 実測で確かめたためである。正則化で解くとその成分が正則化で割られて乗数だけが桁で膨れ、クーロン円錐の判定が壊れる。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-#[cfg(test)]
-#[path = "symmetric_system/本番の代わりに置く右辺の向きの捨て方def.rs"]
-mod 本番の代わりに置く右辺の向きの捨て方def;
+#[path = "symmetric_system/factorization.rs"]
+mod factorization;
 #[cfg(test)]
 #[path = "symmetric_system/代わりの捨て方の表記.rs"]
 mod 代わりの捨て方の表記;
-#[path = "symmetric_system/擬似逆行列が固有の向きを捨てた理由def.rs"]
-mod 擬似逆行列が固有の向きを捨てた理由def;
-#[path = "symmetric_system/factorization.rs"]
-mod factorization;
 #[path = "symmetric_system/対称な連立方程式の固有分解def.rs"]
 mod 対称な連立方程式の固有分解def;
 #[path = "symmetric_system/擬似逆行列.rs"]
 mod 擬似逆行列;
+#[path = "symmetric_system/擬似逆行列が固有の向きを捨てた理由def.rs"]
+mod 擬似逆行列が固有の向きを捨てた理由def;
 #[path = "symmetric_system/擬似逆行列で解いた増分と捨てた右辺def.rs"]
 mod 擬似逆行列で解いた増分と捨てた右辺def;
+#[cfg(test)]
+#[path = "symmetric_system/本番の代わりに置く右辺の向きの捨て方def.rs"]
+mod 本番の代わりに置く右辺の向きの捨て方def;
 
 use blitz_collision::接触点集合::接触点の上限;
 
-#[cfg(test)]
-pub(in crate::contact) use 本番の代わりに置く右辺の向きの捨て方def::本番の代わりに置く右辺の向きの捨て方;
-#[cfg(test)]
-pub(in crate::contact) use 擬似逆行列が固有の向きを捨てた理由def::擬似逆行列が固有の向きを捨てた理由;
 pub(in crate::contact) use factorization::対称な連立方程式の分解;
 pub(in crate::contact) use 対称な連立方程式の固有分解def::対称な連立方程式の固有分解;
+#[cfg(test)]
+pub(in crate::contact) use 擬似逆行列が固有の向きを捨てた理由def::擬似逆行列が固有の向きを捨てた理由;
 pub(in crate::contact) use 擬似逆行列で解いた増分と捨てた右辺def::擬似逆行列で解いた増分と捨てた右辺;
+#[cfg(test)]
+pub(in crate::contact) use 本番の代わりに置く右辺の向きの捨て方def::本番の代わりに置く右辺の向きの捨て方;
 
 /// 法線と接線を同じ連立方程式へ入れたときの行の上限。接触点1つが法線の行と接線の行を1つずつ持つ。
 /// 固有分解の受け皿の大きさがこれであり、法線だけを解く LDLᵀ の側は接触点の上限のままである。

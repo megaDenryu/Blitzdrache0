@@ -6,8 +6,8 @@
 
 #![cfg(test)]
 
-use super::super::受理の破れの読み取りdef::受理の破れの読み取り;
 use super::super::受理の破れの数えdef::受理の破れの数え;
+use super::super::受理の破れの読み取りdef::受理の破れの読み取り;
 use super::解けなかった結末の数えdef::解けなかった結末の数え;
 use super::解法の計器;
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 混合連立方程式の受理の結果, 部分集合を解いた回数};

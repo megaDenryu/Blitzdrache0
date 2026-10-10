@@ -5,10 +5,10 @@
 
 use std::ops::Div;
 
-use super::逆キログラムdef::逆キログラム;
+use super::second::秒;
 use super::キログラムメートルdef::キログラムメートル;
 use super::メートル毎秒def::メートル毎秒;
-use super::second::秒;
+use super::逆キログラムdef::逆キログラム;
 
 /// ニュートン秒単位の衝撃の大きさ。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]

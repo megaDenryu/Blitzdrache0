@@ -10,18 +10,18 @@
 //! いない角に力を掛ける接触点ができる。余白の内側で離れている頂点を残す理由は
 //! `crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs` にある。
 
-use crate::任意姿勢の直方体への詳細判定::直方体で当たった特徴;
 use crate::shape::任意姿勢の直方体の倍精度の幾何;
+use crate::任意姿勢の直方体への詳細判定::直方体で当たった特徴;
 
+use super::error::接触点集合の問い合わせError;
+use super::参照にした側def::参照にした側;
+use super::接触生成の余白メートルdef::接触生成の余白メートル;
+use super::接触解法の候補点def::接触解法の候補点;
+use super::接触解法の候補点を積む器def::接触解法の候補点を積む器;
+use super::最小の貫通の軸def::最小の貫通の軸;
 use super::直方体どうしの分離軸def::直方体どうしの分離軸;
 use super::直方体どうしの接触の特徴の対def::直方体どうしの接触の特徴の対;
-use super::最小の貫通の軸def::最小の貫通の軸;
 use super::辺どうしの接触点を組む工程def::辺どうしの接触点を組む工程;
-use super::error::接触点集合の問い合わせError;
-use super::接触生成の余白メートルdef::接触生成の余白メートル;
-use super::接触解法の候補点を積む器def::接触解法の候補点を積む器;
-use super::参照にした側def::参照にした側;
-use super::接触解法の候補点def::接触解法の候補点;
 
 pub(super) struct 直方体どうしの接触点を組む工程<'幾何の寿命> {
     第1の幾何: &'幾何の寿命 任意姿勢の直方体の倍精度の幾何,

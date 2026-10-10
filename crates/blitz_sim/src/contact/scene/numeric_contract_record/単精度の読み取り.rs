@@ -6,13 +6,13 @@
 
 #![cfg(test)]
 
-use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::super::normal_tangential_system::{相補条件を満たす有効集合を探した結末, 試験の許容差の適用規則};
+use super::super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::super::静止摩擦::接線のラグランジュ乗数;
 use super::super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use super::粘着の候補の読み取りdef::粘着の候補の読み取り;
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の参加者;
 
 impl 一つの箱と静的な直方体の場面 {
     /// 単精度の本番の経路で接触点集合1つの粘着の候補を解き、比べる量を読み取る。状態は書き換えない。

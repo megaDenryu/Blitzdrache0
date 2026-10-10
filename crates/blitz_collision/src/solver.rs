@@ -11,27 +11,27 @@
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断14: 決定性の維持」
 
 mod approach;
-#[path = "solver/軸の端def.rs"]
-mod 軸の端def;
 mod displacement;
 mod error;
+mod quadratic;
+mod ratio;
+mod smallest;
 #[path = "solver/二つの直線の最近接の媒介変数def.rs"]
 mod 二つの直線の最近接の媒介変数def;
-mod quadratic;
 #[path = "solver/幾何からの2次方程式.rs"]
 mod 幾何からの2次方程式;
-mod ratio;
 #[path = "solver/線分の媒介変数def.rs"]
 mod 線分の媒介変数def;
-mod smallest;
+#[path = "solver/軸の端def.rs"]
+mod 軸の端def;
 
-pub use 軸の端def::軸の端;
 pub use error::無次元の媒介変数の生成Error;
 pub use ratio::掃引で動けた割合;
 pub use 線分の媒介変数def::線分の媒介変数;
+pub use 軸の端def::軸の端;
 
 pub(crate) use approach::掃引が面へ向かうかの判定;
 pub(crate) use displacement::求解が扱う変位;
-pub(crate) use 二つの直線の最近接の媒介変数def::二つの直線の最近接の媒介変数;
 pub(crate) use quadratic::掃引の2次方程式;
 pub(crate) use smallest::最も小さい量の候補だけを覚える器;
+pub(crate) use 二つの直線の最近接の媒介変数def::二つの直線の最近接の媒介変数;

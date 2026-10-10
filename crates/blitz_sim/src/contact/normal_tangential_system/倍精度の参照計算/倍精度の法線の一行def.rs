@@ -8,10 +8,10 @@
 #![cfg(test)]
 
 use super::gradient::倍精度の一行の二つの符号付き勾配;
-use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
-use super::参照計算の許容差の由来def::参照計算の許容差の由来;
 use super::vector::倍精度の三次元ベクトル;
+use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
 use super::単精度の法線の行から広げた量def::単精度の法線の行から広げた量;
+use super::参照計算の許容差の由来def::参照計算の許容差の由来;
 
 /// 倍精度の法線の1行。この細分で積んだ法線の乗数と、その乗数の上限と刻み依存量を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

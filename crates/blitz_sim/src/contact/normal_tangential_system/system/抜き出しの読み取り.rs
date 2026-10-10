@@ -8,8 +8,8 @@
 use blitz_math::メートル;
 
 use super::super::super::接触の射影の行::一行の二つの符号付き勾配;
-use super::super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::super::抜き出した行の並びdef::抜き出した行の持ち主;
+use super::super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::接触点集合の法線と接線の連立方程式;
 use crate::xpbd::ラグランジュ乗数;
 

@@ -6,9 +6,9 @@
 
 use blitz_math::メートル;
 
+use super::result::混合連立方程式の受理の結果;
 use super::受理の判定test準備::{全部を満たす材料, 破る残差, 許容差の値};
 use super::残差と受理の許容差def::残差と受理の許容差;
-use super::result::混合連立方程式の受理の結果;
 
 #[test]
 fn 全部の契約を満たす材料は受理される() {

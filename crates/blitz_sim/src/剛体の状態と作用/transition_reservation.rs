@@ -5,11 +5,11 @@
 use blitz_math::秒;
 
 use super::body::剛体;
-use super::剛体の識別子def::剛体の識別子;
 use super::body_transition::剛体の状態の変更;
-use super::運動状態def::運動状態;
 use super::placement::配置;
 use super::transition_error::運動種別の状態遷移Error;
+use super::剛体の識別子def::剛体の識別子;
+use super::運動状態def::運動状態;
 
 /// 1件の運動種別の変更予約。
 #[derive(Debug, Clone, Copy, PartialEq)]

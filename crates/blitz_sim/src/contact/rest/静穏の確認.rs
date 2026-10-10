@@ -5,8 +5,8 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断18: 休止は島の単位で行い、物理の結果を変えない最適化として再開の条件を型で持つ」
 
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
-use crate::contact::接触の閾値::休止と判定する接触余白;
 use crate::contact::island::接触島;
+use crate::contact::接触の閾値::休止と判定する接触余白;
 use crate::剛体の状態と作用::剛体;
 
 impl 接触島 {

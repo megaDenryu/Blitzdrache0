@@ -9,8 +9,8 @@
 
 use super::坂の上の二段の箱test準備::坂の上の二段の箱の場面;
 use super::坂の上の二段の箱の幾何def::原点;
-use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, 試験の許容差の適用規則};
+use crate::contact::摩擦係数def::摩擦係数;
 use crate::剛体の状態と作用::剛体の識別子;
 
 const 綴る刻みの数: usize = 600;

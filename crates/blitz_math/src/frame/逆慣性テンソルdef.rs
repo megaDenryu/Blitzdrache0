@@ -8,13 +8,13 @@ use std::marker::PhantomData;
 
 use glam::Mat3;
 
-use super::回転衝撃def::回転衝撃;
-use super::角速度def::角速度;
 use super::direction::方向;
 use super::displacement::変位;
 use super::rotation::クォータニオン;
-use super::回転ベクトルdef::回転ベクトル;
 use super::space::空間;
+use super::回転ベクトルdef::回転ベクトル;
+use super::回転衝撃def::回転衝撃;
+use super::角速度def::角速度;
 use crate::units::{キログラムメートル, キログラム平方メートル, 符号付き逆キログラム, 逆キログラム, 逆キログラム平方メートル};
 
 #[repr(transparent)]

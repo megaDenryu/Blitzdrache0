@@ -3,10 +3,10 @@
 //! 既定則は摩擦が相乗平均、反発が最大値であり、どちらも引数の順で結果が変わらない。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断15: 接触物性は両表面の物性から混合則で決め、既定則と材質対の上書き表を持つ」
 
-use super::接触物性def::接触物性;
-use super::摩擦係数def::摩擦係数;
-use super::接触物性の生成errordef::接触物性の生成Error;
 use super::反発係数def::反発係数;
+use super::接触物性def::接触物性;
+use super::接触物性の生成errordef::接触物性の生成Error;
+use super::摩擦係数def::摩擦係数;
 
 /// 1つの表面が持つ摩擦と反発の3つの係数。生成が 0 ≤ μ_d ≤ μ_s と 0 ≤ e ≤ 1 を検査する。
 #[derive(Debug, Clone, Copy, PartialEq)]

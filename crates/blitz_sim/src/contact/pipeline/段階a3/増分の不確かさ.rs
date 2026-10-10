@@ -12,8 +12,8 @@
 #![cfg(test)]
 
 use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
-use crate::contact::摩擦係数def::摩擦係数;
 use crate::contact::normal_tangential_system::{増分と不確かさの率の広がり, 試験の許容差の適用規則};
+use crate::contact::摩擦係数def::摩擦係数;
 
 const 塔の段数: u16 = 10;
 const 二段の箱の傾きの正接: f32 = 0.55;

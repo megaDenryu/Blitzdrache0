@@ -10,8 +10,8 @@
 //! 二重に持つことになる。
 //! 参照: `crates/blitz_collision/src/三角形網/mesh.rs`
 
-use super::形の局所座標の変位def::形の局所座標の変位;
 use super::triangle::局所座標の三角形;
+use super::形の局所座標の変位def::形の局所座標の変位;
 
 /// 三角形の面の向き。面に垂直な変位と、それを長さ1に正した単位法線の変位を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

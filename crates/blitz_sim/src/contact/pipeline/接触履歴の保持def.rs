@@ -7,10 +7,10 @@
 use std::collections::BTreeMap;
 
 use super::接触の工程errordef::接触の工程Error;
-use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::history::{剛体と静的世界の接触の履歴, 剛体どうしの接触の履歴};
+use crate::contact::剛体と剛体の接触拘束def::剛体と剛体の接触拘束;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::剛体の状態と作用::{剛体, 剛体の識別子, 配置};
 
 pub struct 接触履歴の保持 {

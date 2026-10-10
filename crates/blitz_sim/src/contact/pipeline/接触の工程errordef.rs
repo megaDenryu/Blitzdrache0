@@ -2,12 +2,12 @@
 
 use thiserror::Error;
 
-use blitz_collision::動く形の空間索引::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
 use blitz_collision::shape::直方体の生成Error;
+use blitz_collision::動く形の空間索引::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
 use blitz_math::方向の生成Error;
 
-use crate::contact::接触拘束の生成errordef::接触拘束の生成Error;
 use crate::contact::history::接触の履歴の併走Error;
+use crate::contact::接触拘束の生成errordef::接触拘束の生成Error;
 use crate::剛体の状態と作用::{剛体の操作Error, 剛体の識別子, 運動種別の状態遷移Error};
 
 #[derive(Debug, Error)]

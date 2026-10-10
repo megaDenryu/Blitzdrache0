@@ -3,12 +3,12 @@
 
 use blitz_math::{メートル, ラジアン, ワールド, 位置, 平方メートル, 秒, 角の勾配, 逆キログラム};
 
-use super::曲げの正典の射影::曲げ拘束の一刻みの係数;
 use super::bending_compliance::曲げのコンプライアンス;
+use super::刻み幅def::刻み幅;
+use super::曲げの正典の射影::曲げ拘束の一刻みの係数;
 use super::曲げ拘束の引数def::曲げ拘束の引数;
 use super::距離拘束の参加点def::距離拘束の参加点;
 use super::静止角def::静止角;
-use super::刻み幅def::刻み幅;
 
 pub(super) fn ワールドの位置を生成する(x: f32, y: f32, z: f32) -> 位置<ワールド> {
     位置::new(メートル::new(x), メートル::new(y), メートル::new(z))

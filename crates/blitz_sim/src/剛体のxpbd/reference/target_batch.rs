@@ -2,12 +2,12 @@
 
 use blitz_math::{ワールド, 位置};
 
+use super::super::error::剛体の参照計算Error;
 use super::super::剛体の目標拘束::{剛体の目標拘束の一刻みの係数, 剛体の目標拘束の引数};
 use super::super::剛体の目標拘束の一回の射影の結果def::剛体の目標拘束の一回の射影の結果;
-use super::super::error::剛体の参照計算Error;
 use super::細分の中の剛体def::細分の中の剛体;
-use crate::剛体の状態と作用::剛体の識別子;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
+use crate::剛体の状態と作用::剛体の識別子;
 
 /// バッチの1本。目標位置は世界固定点として持つ(動く目標は毎刻みの入力の確定で差し替える)。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -12,10 +12,10 @@ use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::{メートル, ラジアン};
 
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 法線と接線の連立方程式の行の上限};
-use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::reduced_system::有効な行だけを抜き出した連立方程式;
 use super::solution::接触点集合の法線と接線の同時解;
 use super::system::接触点集合の法線と接線の連立方程式;
+use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use crate::xpbd::ラグランジュ乗数;
 
 /// 乗数の増分 Δλ が剛体の一般化自由度へ入れる補正の大きさ。並進と回転を別々の単位で持つ。

@@ -6,8 +6,8 @@ use blitz_math::{メートル, ワールド, 位置};
 use super::error::剛体レイアウトの読み取りError;
 use super::剛体のバイト列の読み手def::剛体のバイト列の読み手;
 use super::{剛体前状態1件のバイト数, 単精度3つと詰め物を書く, 単精度4つを書く};
-use crate::剛体の状態と作用::{姿勢, 配置};
 use crate::剛体のxpbd::前の状態;
+use crate::剛体の状態と作用::{姿勢, 配置};
 
 pub fn to剛体前状態バイト列(前の状態一覧: &[前の状態]) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(前の状態一覧.len() * 剛体前状態1件のバイト数);

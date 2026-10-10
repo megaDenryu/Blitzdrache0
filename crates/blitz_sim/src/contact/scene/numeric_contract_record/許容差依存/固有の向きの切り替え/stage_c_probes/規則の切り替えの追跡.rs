@@ -14,8 +14,8 @@
 use super::super::alternative_discard_record::{代表の代わりの捨て方, 捨て方を当てた適用規則};
 use super::super::最初に円錐を超えた細分::{傾きの正接, 振る回しの度, 細分十六本の場合};
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
-use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
 
 const 綴る細分の本数: usize = 6;

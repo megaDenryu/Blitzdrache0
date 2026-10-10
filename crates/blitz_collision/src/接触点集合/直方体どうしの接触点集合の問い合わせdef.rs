@@ -17,13 +17,13 @@ use blitz_math::ローカル;
 
 use crate::shape::{任意姿勢の直方体, 任意姿勢の直方体の倍精度の幾何};
 
+use super::error::接触点集合の問い合わせError;
+use super::manifold::接触点集合;
+use super::外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;
+use super::接触生成の余白メートルdef::接触生成の余白メートル;
 use super::直方体どうしの分離軸の走査def::直方体どうしの分離軸の走査;
 use super::直方体どうしの接触の特徴の対def::直方体どうしの接触の特徴の対;
 use super::直方体どうしの接触点を組む工程def::直方体どうしの接触点を組む工程;
-use super::外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;
-use super::error::接触点集合の問い合わせError;
-use super::接触生成の余白メートルdef::接触生成の余白メートル;
-use super::manifold::接触点集合;
 
 /// 2つの直方体が重なっているかと、重なっているならその接触点集合。
 ///

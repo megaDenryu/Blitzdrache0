@@ -9,11 +9,11 @@
 
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::super::静止摩擦::接線のラグランジュ乗数;
-use super::場面の設定def::細分の観測;
 use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use super::場面の設定def::細分の観測;
 use super::細分の速度段階::速度段階の結果と衝撃の集計;
-use crate::剛体のxpbd::予測の状態;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::予測の状態;
 
 impl 一つの箱と静的な直方体の場面 {
     pub(super) fn 細分の観測を作る(&self, バッチ: &接触拘束の二つのバッチ, 予測: &予測の状態, 開始した接触点の数: usize, 速度段階: &速度段階の結果と衝撃の集計) -> 細分の観測 {

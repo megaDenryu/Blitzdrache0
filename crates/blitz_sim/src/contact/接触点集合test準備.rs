@@ -7,10 +7,10 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
+use blitz_collision::shape::任意姿勢の直方体;
 use blitz_collision::接触点集合::{
     二つの直方体の重なりの接触点集合, 外積の軸へ切り替える優位幅メートル, 接触点集合, 接触生成の余白メートル, 直方体どうしの接触の特徴の対, 直方体どうしの接触点集合の問い合わせ
 };
-use blitz_collision::shape::任意姿勢の直方体;
 
 use super::接触test準備::試験の刻み幅;
 use super::接触生成の余白::{try_calc細分の運動から接触生成の余白, 接触生成の余白を導く形の運動};

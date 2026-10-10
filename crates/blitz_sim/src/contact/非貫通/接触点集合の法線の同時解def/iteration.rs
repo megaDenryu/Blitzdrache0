@@ -10,8 +10,8 @@
 use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::{メートル, 逆キログラム};
 
-use super::super::法線の有効集合def::法線の有効集合;
 use super::super::接触点集合の法線の有効逆質量行列def::接触点集合の法線の有効逆質量行列;
+use super::super::法線の有効集合def::法線の有効集合;
 use super::super::非貫通の接触点集合の一行def::非貫通の接触点集合の一行;
 use crate::xpbd::ラグランジュ乗数;
 

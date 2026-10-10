@@ -7,14 +7,14 @@
 //! 3頂点の並びは奥側が手前左・奥左・奥右、手前側が手前左・手前右・奥右である。この並びの巻き方向は
 //! 2つの三角形で揃っていないため、面の裏表の判定にはこの並びから求めた向きでなく上向きの単位法線を使う。
 
-use super::super::升目の隅def::升目の隅;
-use super::super::升目の四隅の高さdef::升目の四隅の高さ;
-use super::super::升目の一辺def::升目の一辺;
-use super::super::升目の格子添字def::升目の格子添字;
-use super::super::升目の中の比def::升目の中の比;
-use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::super::triangle::升目の三角形;
+use super::super::升目の一辺def::升目の一辺;
+use super::super::升目の中の比def::升目の中の比;
+use super::super::升目の四隅の高さdef::升目の四隅の高さ;
+use super::super::升目の格子添字def::升目の格子添字;
+use super::super::升目の隅def::升目の隅;
 use super::super::地表の単位向きdef::地表の単位向き;
+use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::error::カプセルの掃引の問い合わせError;
 
 pub(super) struct 升目の地表の三角形 {

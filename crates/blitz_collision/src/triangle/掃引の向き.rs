@@ -8,8 +8,8 @@
 
 use crate::solver::掃引が面へ向かうかの判定;
 
-use super::三角形で触れた場所def::三角形で触れた場所;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
+use super::三角形で触れた場所def::三角形で触れた場所;
 
 impl カプセルと三角形の接触の求解<'_> {
     pub(super) fn 面へ向かう接触か(&self, 場所: &三角形で触れた場所) -> bool {

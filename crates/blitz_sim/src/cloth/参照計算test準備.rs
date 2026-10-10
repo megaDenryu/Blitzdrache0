@@ -6,14 +6,14 @@
 
 use blitz_math::{メートル毎秒毎秒, 秒};
 
-use super::布の彩色済み拘束def::布の彩色済み拘束;
 use super::data::布データ;
 use super::generate::try_from布の生成条件;
 use super::material::布の物性;
 use super::reference::{布の参照計算, 布の参照計算の条件};
 use super::spec::布の生成条件;
-use crate::拘束グラフ::{一様な加速度, 添字付き目標拘束, 点添字, 目標拘束のバッチ, 目標拘束の目標};
+use super::布の彩色済み拘束def::布の彩色済み拘束;
 use crate::xpbd::{刻み幅, 目標拘束の引数};
+use crate::拘束グラフ::{一様な加速度, 添字付き目標拘束, 点添字, 目標拘束のバッチ, 目標拘束の目標};
 
 pub(super) const 間隔: f32 = 0.05;
 

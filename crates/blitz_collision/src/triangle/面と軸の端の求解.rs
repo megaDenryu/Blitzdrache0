@@ -13,8 +13,8 @@ use crate::solver::軸の端;
 
 use super::error::三角形の問い合わせError;
 use super::feature::三角形で当たった特徴;
-use super::三角形で触れた場所def::{三角形で触れた場所, 軸と特徴の最近接};
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
+use super::三角形で触れた場所def::{三角形で触れた場所, 軸と特徴の最近接};
 
 impl カプセルと三角形の接触の求解<'_> {
     pub(super) fn 面と軸の端の方程式を組む(&self, 端: 軸の端) -> 掃引の2次方程式 {

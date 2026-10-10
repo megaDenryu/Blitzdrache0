@@ -6,8 +6,8 @@
 
 #![cfg(test)]
 
-use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
 use super::vector::倍精度の三次元ベクトル;
+use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
 
 /// 倍精度の、1行が持つ2つの参加者に対する符号付きの勾配。
 #[derive(Debug, Clone, Copy, PartialEq)]

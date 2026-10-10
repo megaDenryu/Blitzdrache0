@@ -4,11 +4,11 @@
 
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
 use crate::contact::接触の閾値::{try_休止と判定する連続静穏の細分の本数, 休止と判定する細分の本数の生成Error};
-use crate::contact::混合則def::混合則;
 use crate::contact::接触を解く品質の設定def::接触を解く品質の設定;
-use crate::剛体の状態と作用::静穏が続いた細分の本数;
-use crate::剛体のxpbd::細分数;
+use crate::contact::混合則def::混合則;
 use crate::xpbd::{コンプライアンス, 刻み幅};
+use crate::剛体のxpbd::細分数;
+use crate::剛体の状態と作用::静穏が続いた細分の本数;
 
 /// 起動時に決まり刻みを跨いで不変の時間刻みとソルバー品質の設定群。
 #[derive(Debug, Clone, PartialEq)]

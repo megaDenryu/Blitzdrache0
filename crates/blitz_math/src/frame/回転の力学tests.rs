@@ -4,13 +4,13 @@
 
 #![allow(clippy::unwrap_used)]
 
+use super::rotation::クォータニオン;
+use super::space::{ローカル, ワールド};
+use super::回転ベクトルdef::回転ベクトル;
 use super::角速度def::角速度;
 use super::逆慣性テンソルdef::逆慣性テンソル;
-use super::rotation::クォータニオン;
-use super::回転ベクトルdef::回転ベクトル;
-use super::space::{ローカル, ワールド};
-use crate::決定的な値::{決定的な値の生成器, 用途番号};
 use crate::units::{ラジアン, ラジアン毎秒, 秒, 逆キログラム平方メートル};
+use crate::決定的な値::{決定的な値の生成器, 用途番号};
 
 fn 回転ベクトルを作る(x: f32, y: f32, z: f32) -> 回転ベクトル<ワールド> {
     回転ベクトル::成分から生成する(ラジアン::new(x), ラジアン::new(y), ラジアン::new(z))

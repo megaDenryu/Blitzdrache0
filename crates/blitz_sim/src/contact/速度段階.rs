@@ -4,23 +4,23 @@
 
 #[path = "速度段階/condition.rs"]
 mod condition;
-#[path = "速度段階/動摩擦.rs"]
-mod 動摩擦;
-#[cfg(test)]
-#[path = "速度段階/衝撃test準備.rs"]
-mod 衝撃test準備;
-#[cfg(test)]
-#[path = "速度段階/衝撃tests.rs"]
-mod 衝撃tests;
 #[path = "速度段階/participant.rs"]
 mod participant;
-#[cfg(test)]
-#[path = "速度段階/反発tests.rs"]
-mod 反発tests;
 #[path = "速度段階/result.rs"]
 mod result;
 #[path = "速度段階/stage.rs"]
 mod stage;
+#[path = "速度段階/動摩擦.rs"]
+mod 動摩擦;
+#[cfg(test)]
+#[path = "速度段階/反発tests.rs"]
+mod 反発tests;
+#[cfg(test)]
+#[path = "速度段階/衝撃tests.rs"]
+mod 衝撃tests;
+#[cfg(test)]
+#[path = "速度段階/衝撃test準備.rs"]
+mod 衝撃test準備;
 
 pub use condition::速度段階の接触点の条件;
 pub use participant::速度段階の参加点;

@@ -8,8 +8,8 @@
 #![cfg(test)]
 
 use super::super::super::symmetric_system::法線と接線の連立方程式の行の上限;
-use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 use super::reduced_system::倍精度の抜き出した連立方程式;
+use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 
 /// 倍精度の、1つの有効集合で解いた結果の質。
 #[derive(Debug, Clone, Copy, PartialEq)]

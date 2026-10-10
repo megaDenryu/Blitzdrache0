@@ -3,8 +3,8 @@
 
 use blitz_math::{ワールド, 位置, 変位, 逆キログラム};
 
-use crate::拘束グラフ::点自由度の初期状態;
 use crate::xpbd::距離拘束の参加点;
+use crate::拘束グラフ::点自由度の初期状態;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 点の細分の状態 {

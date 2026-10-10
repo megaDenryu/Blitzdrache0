@@ -2,10 +2,10 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::曲げ拘束def::曲げ拘束;
-use super::距離拘束def::距離拘束Kind;
 use super::generate::try_from布の生成条件;
 use super::spec::布の生成条件;
+use super::曲げ拘束def::曲げ拘束;
+use super::距離拘束def::距離拘束Kind;
 
 fn 試験用仕様(一辺粒子数: u32) -> 布の生成条件 {
     布の生成条件::try_new(一辺粒子数, 1.0, 10.0, [0.0, 0.0, 0.0]).unwrap()

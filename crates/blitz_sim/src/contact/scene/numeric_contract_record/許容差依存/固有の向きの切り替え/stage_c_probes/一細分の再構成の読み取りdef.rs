@@ -8,8 +8,8 @@
 
 #![cfg(test)]
 
-use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::剛体のxpbd::前の状態;
 
 /// 1本の走行の細分1本について読んだ、速度の再構成の前と後の量。

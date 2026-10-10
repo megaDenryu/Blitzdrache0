@@ -12,8 +12,8 @@
 use blitz_math::メートル;
 
 use super::super::case::許容差依存の診断の場合;
-use super::super::行の許容::刻みを二倍にする長さ;
 use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
+use super::super::行の許容::刻みを二倍にする長さ;
 use crate::contact::normal_tangential_system::{固有値を最大で割った相対値の広がり, 接線の行への許容差の適用規則, 試験の許容差の適用規則};
 
 const 綴る細分の本数: usize = 16;

@@ -11,8 +11,8 @@
 
 use super::capsule::カプセル;
 use super::カプセルの生成errordef::カプセルの生成Error;
-use super::形の局所座標の変位def::形の局所座標の変位;
 use super::形の局所座標の位置def::形の局所座標の位置;
+use super::形の局所座標の変位def::形の局所座標の変位;
 
 /// 形を掃引するカプセル。カプセルの形と、それを動かす変位を1つにまとめて持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

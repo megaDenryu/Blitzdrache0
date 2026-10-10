@@ -9,8 +9,8 @@ use super::細分の予測::細分の動的剛体;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島;
 use crate::contact::速度段階::{calc接触点の法線の相対速度, 接触の速度段階の結果};
-use crate::剛体の状態と作用::{剛体, 剛体の操作Error, 剛体の識別子, 運動状態};
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{剛体, 剛体の操作Error, 剛体の識別子, 運動状態};
 
 impl 接触の解法ソルバー {
     pub(super) fn try_島の剛体どうしの速度段階を解く(

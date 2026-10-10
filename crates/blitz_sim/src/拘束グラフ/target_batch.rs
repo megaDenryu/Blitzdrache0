@@ -4,8 +4,8 @@
 
 use super::error::拘束グラフの生成Error;
 use super::添字付き目標拘束def::添字付き目標拘束;
-use super::目標拘束添字def::目標拘束添字;
 use super::目標拘束の目標def::目標拘束の目標;
+use super::目標拘束添字def::目標拘束添字;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 目標拘束のバッチ {

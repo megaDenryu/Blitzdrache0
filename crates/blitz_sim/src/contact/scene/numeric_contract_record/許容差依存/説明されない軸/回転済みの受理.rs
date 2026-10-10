@@ -5,8 +5,8 @@
 
 #![cfg(test)]
 
-use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::super::並べる細分の本数;
+use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
 use super::場合を組む;
 
 const 傾きの正接: f32 = 0.55;

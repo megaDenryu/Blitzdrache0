@@ -13,13 +13,13 @@ use std::collections::BTreeMap;
 
 use crate::shape::大域の軸平行の直方体;
 
-use super::箱の端の確認::{checkゆとり付きの箱の端が有限, check実体の箱が端を組める値};
 use super::error::動く形の空間索引の操作Error;
 use super::identifier::動く形の識別子;
 use super::margin::箱に持たせるゆとりの幅;
 use super::node::動く形の木のノードの位置;
 use super::tree::動く形の境界箱の木;
 use super::箱の更新で木を組み替えたかdef::箱の更新で木を組み替えたか;
+use super::箱の端の確認::{checkゆとり付きの箱の端が有限, check実体の箱が端を組める値};
 
 /// 動く物体の外接する箱を保持し、覆いに触れうる形と重なりうる形の対を挙げる空間索引。
 pub struct 動く形の空間索引 {

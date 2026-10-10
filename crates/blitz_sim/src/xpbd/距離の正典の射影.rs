@@ -15,9 +15,9 @@
 
 use blitz_math::{メートル, 逆キログラム};
 
-use super::距離拘束の参加点def::距離拘束の参加点;
-use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
 use super::ラグランジュ乗数def::ラグランジュ乗数;
+use super::距離拘束の一回の射影の結果def::距離拘束の一回の射影の結果;
+use super::距離拘束の参加点def::距離拘束の参加点;
 use super::静止長def::静止長;
 
 // 2点の距離の下限の値(メートル)。裸の数で置くのは、GPUの写し(`shaders/xpbd_projection.slang`と`shaders/xpbd_bending_projection.slang`)が同じ表記の定数を持ち、`cargo xtask conform`が値を突き合わせるためである。

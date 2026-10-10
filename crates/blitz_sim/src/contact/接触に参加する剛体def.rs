@@ -8,9 +8,9 @@
 use blitz_collision::shape::{任意姿勢の直方体, 形の局所座標の位置, 直方体の軸ごとの半分の長さ};
 use blitz_math::{ローカル, 位置, 変位};
 
+use super::形の最小の厚みdef::形の最小の厚み;
 use super::接触拘束の生成errordef::接触拘束の生成Error;
 use super::材質の識別子def::材質の識別子;
-use super::形の最小の厚みdef::形の最小の厚み;
 use super::衝突の問い合わせの基準原点def::共有の座標系::try_接触点を渡した相対の中心からの変位へ写す;
 use super::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;
 use crate::剛体の状態と作用::{剛体の識別子, 配置};

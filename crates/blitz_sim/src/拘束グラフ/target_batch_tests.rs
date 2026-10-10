@@ -4,13 +4,13 @@
 
 use blitz_math::{メートル, ワールド, 位置};
 
+use super::target_batch::目標拘束のバッチ;
 use super::添字付き目標拘束def::添字付き目標拘束;
 use super::点添字def::点添字;
-use super::target_batch::目標拘束のバッチ;
-use super::目標拘束添字def::目標拘束添字;
 use super::目標拘束の目標def::{目標拘束の有効, 目標拘束の目標};
-use crate::拘束グラフ::拘束グラフの生成Error;
+use super::目標拘束添字def::目標拘束添字;
 use crate::xpbd::目標拘束の引数;
+use crate::拘束グラフ::拘束グラフの生成Error;
 
 fn 添字付き目標拘束と目標拘束の目標を生成する(点: u32, 有効か: bool) -> (添字付き目標拘束, 目標拘束の目標) {
     let 位置 = 位置::<ワールド>::new(メートル::new(1.0), メートル::new(2.0), メートル::new(3.0));

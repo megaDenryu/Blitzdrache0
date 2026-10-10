@@ -9,8 +9,8 @@
 use super::solution::接触点集合の法線と接線の同時解;
 use super::system::接触点集合の法線と接線の連立方程式;
 use crate::contact::接触の射影の行::一行の二つの符号付き勾配;
-use crate::剛体のxpbd::姿勢自由度の補正;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の補正;
 
 // 補正を受け取る側の参加者。1行の勾配は2つの参加者へ符号違いで分配されるため、どちらへ配るかをこの列挙が表す。
 #[derive(Clone, Copy)]

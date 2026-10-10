@@ -8,10 +8,10 @@ use std::ops::Sub;
 
 use super::direction::方向;
 use super::displacement::変位;
-use super::大域ワールド位置def::大域ワールド位置;
 use super::position::位置;
 use super::space::空間;
 use super::two_tier_position::二段の位置;
+use super::大域ワールド位置def::大域ワールド位置;
 use crate::units::{メートル, 大域メートル};
 
 impl<空間種: 空間> 二段の位置<空間種> {

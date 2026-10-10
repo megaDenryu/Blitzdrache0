@@ -5,9 +5,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::材質の識別子def::材質の識別子;
-use super::接触物性の生成errordef::接触物性の生成Error;
 use super::接触物性test準備::{接触物性を作る, 見本の混合則を組み立てる, 見本を登録した組み立てを作る, 見本一覧};
+use super::接触物性の生成errordef::接触物性の生成Error;
+use super::材質の識別子def::材質の識別子;
 
 #[test]
 fn 既定則は摩擦の相乗平均と反発の最大値であり可換である() {

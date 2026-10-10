@@ -10,8 +10,8 @@
 use crate::shape::{直方体の面の向き, 直方体自身の座標軸};
 
 use super::feature::{直方体で当たった特徴, 直方体の面};
-use super::問い合わせtest準備::{位置の成分, 方向の成分};
 use super::カプセルが直方体に最初に触れる点def::カプセルが直方体に最初に触れる点;
+use super::問い合わせtest準備::{位置の成分, 方向の成分};
 use super::掃引test準備::{calc単位の立方体への接触, 接触を取り出す};
 
 #[test]

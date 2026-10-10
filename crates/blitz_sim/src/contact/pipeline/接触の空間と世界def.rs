@@ -4,13 +4,13 @@
 
 use std::collections::BTreeMap;
 
-use blitz_collision::動く形の空間索引::{動く形の空間索引, 重なりうる形の対};
 use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 直方体の軸ごとの半分の長さ};
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 重なりうる形の対};
 
 use super::接触の工程errordef::接触の工程Error;
 use super::細分の予測::try_calc始点と終点の配置から大域の箱;
-use crate::contact::材質の識別子def::材質の識別子;
 use crate::contact::形の最小の厚みdef::形の最小の厚み;
+use crate::contact::材質の識別子def::材質の識別子;
 use crate::contact::静的世界の接触相手def::静的世界の接触相手;
 use crate::剛体の状態と作用::{剛体の識別子, 配置};
 

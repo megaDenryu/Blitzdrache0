@@ -12,8 +12,8 @@ use blitz_math::{メートル, メートル毎秒毎秒, ワールド, 方向, �
 
 use super::super::normal_tangential_system::試験の許容差の適用規則;
 use super::坂の幾何::重力の大きさ;
-use crate::拘束グラフ::一様な加速度;
 use crate::xpbd::刻み幅;
+use crate::拘束グラフ::一様な加速度;
 
 // 判断19の品質の設定。位置の反復回数2の由来は正本の判断19の実装の細目にある。
 pub(super) const 既定の位置の反復回数: u32 = 2;

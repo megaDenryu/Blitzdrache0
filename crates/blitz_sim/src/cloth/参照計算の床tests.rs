@@ -5,10 +5,10 @@
 
 use super::generate::try_from布の生成条件;
 use super::material::布の物性;
-use super::参照計算test準備::{吊るした布, 間隔};
 use super::spec::布の生成条件;
-use crate::拘束グラフ::{添字付き目標拘束, 点添字, 目標拘束の目標};
+use super::参照計算test準備::{吊るした布, 間隔};
 use crate::xpbd::目標拘束の引数;
+use crate::拘束グラフ::{添字付き目標拘束, 点添字, 目標拘束の目標};
 
 #[test]
 fn 床より下へ出た粒子は床の高さへ戻る() {

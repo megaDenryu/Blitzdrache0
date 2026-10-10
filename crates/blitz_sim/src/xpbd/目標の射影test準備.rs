@@ -3,12 +3,12 @@
 use blitz_math::{メートル, ワールド, 位置, 秒, 逆キログラム};
 
 use super::compliance::コンプライアンス;
-use super::距離拘束の参加点def::距離拘束の参加点;
 use super::ラグランジュ乗数def::ラグランジュ乗数;
-use super::目標の正典の射影::目標拘束の一刻みの係数;
-use super::目標拘束の引数def::目標拘束の引数;
-use super::目標拘束の一回の射影の結果def::目標拘束の一回の射影の結果;
 use super::刻み幅def::刻み幅;
+use super::目標の正典の射影::目標拘束の一刻みの係数;
+use super::目標拘束の一回の射影の結果def::目標拘束の一回の射影の結果;
+use super::目標拘束の引数def::目標拘束の引数;
+use super::距離拘束の参加点def::距離拘束の参加点;
 
 pub(super) fn ワールドの位置を生成する(x: f32, y: f32) -> 位置<ワールド> {
     位置::new(メートル::new(x), メートル::new(y), メートル::new(0.0))

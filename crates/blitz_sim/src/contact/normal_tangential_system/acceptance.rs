@@ -8,24 +8,24 @@
 //! わざと δ を破る材料で判定が落ちることを、連立方程式を組まずに固定するためである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
+#[path = "acceptance/material.rs"]
+mod material;
+#[path = "acceptance/result.rs"]
+mod result;
 #[cfg(test)]
 #[path = "acceptance/受理tests.rs"]
 mod 受理tests;
 #[cfg(test)]
-#[path = "acceptance/契約の破れtests.rs"]
-mod 契約の破れtests;
-#[path = "acceptance/material.rs"]
-mod material;
-#[cfg(test)]
 #[path = "acceptance/受理の判定test準備.rs"]
 mod 受理の判定test準備;
+#[cfg(test)]
+#[path = "acceptance/契約の破れtests.rs"]
+mod 契約の破れtests;
 #[path = "acceptance/残差と受理の許容差def.rs"]
 mod 残差と受理の許容差def;
-#[path = "acceptance/result.rs"]
-mod result;
 
 pub use material::混合連立方程式の受理の材料;
-pub use 残差と受理の許容差def::残差と受理の許容差;
 #[cfg(test)]
 pub use result::受理の契約を破った理由;
 pub use result::混合連立方程式の受理の結果;
+pub use 残差と受理の許容差def::残差と受理の許容差;

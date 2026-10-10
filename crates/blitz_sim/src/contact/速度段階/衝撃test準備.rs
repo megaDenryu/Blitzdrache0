@@ -8,16 +8,16 @@
 
 use blitz_math::{キログラム, キログラム平方メートル, クォータニオン, メートル, メートル毎秒, ワールド, 二段の位置, 位置, 変位, 方向, 秒, 角速度, 逆キログラム, 速度};
 
+use super::super::反発係数def::反発係数;
 use super::super::接触物性def::接触物性;
 use super::super::摩擦係数def::摩擦係数;
-use super::super::反発係数def::反発係数;
 use super::condition::速度段階の接触点の条件;
 use super::participant::速度段階の参加点;
 use super::result::接触の速度段階の結果;
 use super::stage::接触の速度段階;
-use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 姿勢, 質量特性, 運動状態, 配置};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::{ラグランジュ乗数, 刻み幅};
+use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 姿勢, 質量特性, 運動状態, 配置};
 
 pub(super) const 刻み幅の秒: f32 = 1.0 / 480.0;
 pub(super) const 抑制の閾値: f32 = 0.05;

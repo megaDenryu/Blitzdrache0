@@ -7,9 +7,9 @@
 #![cfg(test)]
 
 use super::gradient::倍精度の一行の二つの符号付き勾配;
+use super::vector::倍精度の三次元ベクトル;
 use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
 use super::参照計算の許容差の由来def::参照計算の許容差の由来;
-use super::vector::倍精度の三次元ベクトル;
 
 /// 倍精度の接線の1行。この反復で拘束する接線の向きと、錨からの接線変位の長さを持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

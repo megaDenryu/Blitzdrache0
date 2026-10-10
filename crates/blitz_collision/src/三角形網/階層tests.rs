@@ -9,12 +9,12 @@
 use crate::shape::三角形の頂点の番号;
 
 use super::hierarchy::三角形網の境界の木;
-use super::三角形網の階層の構築def::葉に入れる三角形の上限;
-use super::階層を辿るtest準備::配下の三角形を並べる;
 use super::mesh::三角形網;
-use super::三角形網test準備::{二かける二の格子の面の網, 四面体の網};
 use super::node::{ノードの中身, 境界の木のノードの位置};
 use super::number::三角形網の三角形の番号;
+use super::三角形網test準備::{二かける二の格子の面の網, 四面体の網};
+use super::三角形網の階層の構築def::葉に入れる三角形の上限;
+use super::階層を辿るtest準備::配下の三角形を並べる;
 
 fn checkノードが配下を包むこと(網: &三角形網, 位置: 境界の木のノードの位置) {
     let 木 = 網.境界の木();

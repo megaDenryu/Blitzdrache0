@@ -10,8 +10,8 @@
 #![cfg(test)]
 
 use super::super::super::substep_record::許容差依存の細分の記録;
-use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::scene::坂の幾何::坂の場面の条件;
 
 /// 同じ窓を同時に進める2本の走行。
 pub(super) struct 対にした二つの走行 {

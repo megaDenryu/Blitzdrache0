@@ -15,11 +15,11 @@ use super::super::normal_tangential_system::試験の許容差の適用規則;
 use super::super::反発係数def::反発係数;
 use super::super::接触を解く品質の設定def::接触を解く品質の設定;
 use super::super::表面物性def::表面物性;
+use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use super::坂の場面の組み立ての指定def::坂の場面の組み立ての指定;
+use super::坂の幾何::坂の場面の条件;
 use super::場面の幾何::世界の位置;
 use super::場面の設定def::場面の設定;
-use super::坂の幾何::坂の場面の条件;
-use super::坂の場面の組み立ての指定def::坂の場面の組み立ての指定;
-use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use crate::剛体の状態と作用::配置;
 
 // 既定の指定の細分数。指定を持たない検収がこの本数で刻みを細分へ換える。

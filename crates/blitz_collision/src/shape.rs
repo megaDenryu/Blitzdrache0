@@ -16,121 +16,121 @@
 //! ある。高さ場への入力は格子原点を基準にした別の座標系に住むため、この統合の対象ではない。
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「層の定義」「判断5: 形状の目録を先に確定する(物理形状と描画形状は別物)」
 
-#[path = "shape/軸平行の直方体def.rs"]
-mod 軸平行の直方体def;
-#[cfg(test)]
-#[path = "shape/軸平行の直方体tests.rs"]
-mod 軸平行の直方体tests;
-#[path = "shape/直方体自身の座標軸def.rs"]
-mod 直方体自身の座標軸def;
 mod box_face_side;
 mod capsule;
-#[path = "shape/カプセルの生成errordef.rs"]
-mod カプセルの生成errordef;
+mod error;
+mod triangle;
 #[path = "shape/カプセルの半径の下限.rs"]
 mod カプセルの半径の下限;
 #[cfg(test)]
 #[path = "shape/カプセルの半径の下限tests.rs"]
 mod カプセルの半径の下限tests;
-#[path = "shape/座標の上限.rs"]
-mod 座標の上限;
-#[path = "shape/覆いの丸めの余白.rs"]
-mod 覆いの丸めの余白;
-mod error;
-#[path = "shape/大域の軸平行の直方体def.rs"]
-mod 大域の軸平行の直方体def;
-#[path = "shape/大域の箱の成分.rs"]
-mod 大域の箱の成分;
-#[path = "shape/大域の箱の覆い.rs"]
-mod 大域の箱の覆い;
+#[path = "shape/カプセルの生成errordef.rs"]
+mod カプセルの生成errordef;
 #[cfg(test)]
-#[path = "shape/大域の箱の丸めの余白tests.rs"]
-mod 大域の箱の丸めの余白tests;
-#[path = "shape/直方体の軸ごとの半分の長さdef.rs"]
-mod 直方体の軸ごとの半分の長さdef;
-#[cfg(test)]
-#[path = "shape/半分の長さtests.rs"]
-mod 半分の長さtests;
-#[path = "shape/形の局所座標の軸def.rs"]
-mod 形の局所座標の軸def;
-#[path = "shape/局所座標の軸平行の直方体def.rs"]
-mod 局所座標の軸平行の直方体def;
-#[cfg(test)]
-#[path = "shape/局所座標の軸平行の直方体tests.rs"]
-mod 局所座標の軸平行の直方体tests;
-#[path = "shape/局所の箱の覆い.rs"]
-mod 局所の箱の覆い;
-#[path = "shape/形の局所座標の変位def.rs"]
-mod 形の局所座標の変位def;
-#[path = "shape/局所の変位の方向.rs"]
-mod 局所の変位の方向;
-#[path = "shape/局所の変位の求解.rs"]
-mod 局所の変位の求解;
-#[path = "shape/形の局所座標の生成errordef.rs"]
-mod 形の局所座標の生成errordef;
-#[path = "shape/形の局所座標の位置def.rs"]
-mod 形の局所座標の位置def;
-#[path = "shape/動く任意姿勢の直方体def.rs"]
-mod 動く任意姿勢の直方体def;
+#[path = "shape/三角形tests.rs"]
+mod 三角形tests;
+#[path = "shape/三角形の内側.rs"]
+mod 三角形の内側;
+#[path = "shape/三角形の面の向きdef.rs"]
+mod 三角形の面の向きdef;
+#[path = "shape/三角形の頂点の番号def.rs"]
+mod 三角形の頂点の番号def;
 #[path = "shape/任意姿勢の直方体def.rs"]
 mod 任意姿勢の直方体def;
+#[path = "shape/任意姿勢の直方体の倍精度の幾何def.rs"]
+mod 任意姿勢の直方体の倍精度の幾何def;
 #[path = "shape/任意姿勢の直方体の外接する箱.rs"]
 mod 任意姿勢の直方体の外接する箱;
+#[cfg(test)]
+#[path = "shape/任意姿勢の直方体の外接する箱tests.rs"]
+mod 任意姿勢の直方体の外接する箱tests;
 #[cfg(test)]
 #[path = "shape/任意姿勢の直方体の外接する箱test準備.rs"]
 mod 任意姿勢の直方体の外接する箱test準備;
 #[cfg(test)]
 #[path = "shape/任意姿勢の直方体の外接する箱の余白tests.rs"]
 mod 任意姿勢の直方体の外接する箱の余白tests;
+#[path = "shape/動く任意姿勢の直方体def.rs"]
+mod 動く任意姿勢の直方体def;
 #[cfg(test)]
-#[path = "shape/任意姿勢の直方体の外接する箱tests.rs"]
-mod 任意姿勢の直方体の外接する箱tests;
-#[path = "shape/任意姿勢の直方体の倍精度の幾何def.rs"]
-mod 任意姿勢の直方体の倍精度の幾何def;
+#[path = "shape/半分の長さtests.rs"]
+mod 半分の長さtests;
 #[path = "shape/外向きに丸めて狭める.rs"]
 mod 外向きに丸めて狭める;
 #[cfg(test)]
 #[path = "shape/外向きに丸めて狭めるtests.rs"]
 mod 外向きに丸めて狭めるtests;
-#[path = "shape/形を貫く線分def.rs"]
-mod 形を貫く線分def;
+#[cfg(test)]
+#[path = "shape/大域の箱の丸めの余白tests.rs"]
+mod 大域の箱の丸めの余白tests;
+#[path = "shape/大域の箱の成分.rs"]
+mod 大域の箱の成分;
+#[path = "shape/大域の箱の覆い.rs"]
+mod 大域の箱の覆い;
+#[path = "shape/大域の軸平行の直方体def.rs"]
+mod 大域の軸平行の直方体def;
+#[path = "shape/局所の変位の方向.rs"]
+mod 局所の変位の方向;
+#[path = "shape/局所の変位の求解.rs"]
+mod 局所の変位の求解;
+#[path = "shape/局所の箱の覆い.rs"]
+mod 局所の箱の覆い;
+#[path = "shape/局所座標の軸平行の直方体def.rs"]
+mod 局所座標の軸平行の直方体def;
+#[cfg(test)]
+#[path = "shape/局所座標の軸平行の直方体tests.rs"]
+mod 局所座標の軸平行の直方体tests;
+#[path = "shape/座標の上限.rs"]
+mod 座標の上限;
+#[path = "shape/形の局所座標の位置def.rs"]
+mod 形の局所座標の位置def;
+#[path = "shape/形の局所座標の変位def.rs"]
+mod 形の局所座標の変位def;
+#[path = "shape/形の局所座標の生成errordef.rs"]
+mod 形の局所座標の生成errordef;
+#[path = "shape/形の局所座標の軸def.rs"]
+mod 形の局所座標の軸def;
 #[path = "shape/形を掃引するカプセルdef.rs"]
 mod 形を掃引するカプセルdef;
-mod triangle;
-#[path = "shape/三角形の面の向きdef.rs"]
-mod 三角形の面の向きdef;
-#[path = "shape/三角形の内側.rs"]
-mod 三角形の内側;
+#[path = "shape/形を貫く線分def.rs"]
+mod 形を貫く線分def;
+#[path = "shape/直方体の軸ごとの半分の長さdef.rs"]
+mod 直方体の軸ごとの半分の長さdef;
+#[path = "shape/直方体自身の座標軸def.rs"]
+mod 直方体自身の座標軸def;
+#[path = "shape/覆いの丸めの余白.rs"]
+mod 覆いの丸めの余白;
+#[path = "shape/軸平行の直方体def.rs"]
+mod 軸平行の直方体def;
 #[cfg(test)]
-#[path = "shape/三角形tests.rs"]
-mod 三角形tests;
-#[path = "shape/三角形の頂点の番号def.rs"]
-mod 三角形の頂点の番号def;
+#[path = "shape/軸平行の直方体tests.rs"]
+mod 軸平行の直方体tests;
 #[path = "shape/面の向きを備えた三角形def.rs"]
 mod 面の向きを備えた三角形def;
 
-pub use 軸平行の直方体def::軸平行の直方体;
-pub use 直方体自身の座標軸def::直方体自身の座標軸;
 pub use box_face_side::直方体の面の向き;
 pub use capsule::カプセル;
-pub use カプセルの生成errordef::カプセルの生成Error;
-pub use カプセルの半径の下限::カプセルの半径の下限メートル;
-pub use 座標の上限::形状の座標の絶対値の上限メートル;
 pub use error::直方体の生成Error;
-pub use 大域の軸平行の直方体def::大域の軸平行の直方体;
-pub use 直方体の軸ごとの半分の長さdef::直方体の軸ごとの半分の長さ;
-pub use 局所座標の軸平行の直方体def::局所座標の軸平行の直方体;
-pub use 形の局所座標の変位def::形の局所座標の変位;
-pub use 形の局所座標の生成errordef::形の局所座標の生成Error;
-pub use 形の局所座標の位置def::形の局所座標の位置;
-pub use 動く任意姿勢の直方体def::動く任意姿勢の直方体;
-pub use 任意姿勢の直方体def::任意姿勢の直方体;
-pub use 任意姿勢の直方体の倍精度の幾何def::任意姿勢の直方体の倍精度の幾何;
-pub use 形を貫く線分def::形を貫く線分;
-pub use 形を掃引するカプセルdef::形を掃引するカプセル;
 pub use triangle::局所座標の三角形;
+pub use カプセルの半径の下限::カプセルの半径の下限メートル;
+pub use カプセルの生成errordef::カプセルの生成Error;
 pub use 三角形の面の向きdef::三角形の面の向き;
 pub use 三角形の頂点の番号def::三角形の頂点の番号;
+pub use 任意姿勢の直方体def::任意姿勢の直方体;
+pub use 任意姿勢の直方体の倍精度の幾何def::任意姿勢の直方体の倍精度の幾何;
+pub use 動く任意姿勢の直方体def::動く任意姿勢の直方体;
+pub use 大域の軸平行の直方体def::大域の軸平行の直方体;
+pub use 局所座標の軸平行の直方体def::局所座標の軸平行の直方体;
+pub use 座標の上限::形状の座標の絶対値の上限メートル;
+pub use 形の局所座標の位置def::形の局所座標の位置;
+pub use 形の局所座標の変位def::形の局所座標の変位;
+pub use 形の局所座標の生成errordef::形の局所座標の生成Error;
+pub use 形を掃引するカプセルdef::形を掃引するカプセル;
+pub use 形を貫く線分def::形を貫く線分;
+pub use 直方体の軸ごとの半分の長さdef::直方体の軸ごとの半分の長さ;
+pub use 直方体自身の座標軸def::直方体自身の座標軸;
+pub use 軸平行の直方体def::軸平行の直方体;
 pub use 面の向きを備えた三角形def::面の向きを備えた三角形;
 
 pub(crate) use 形の局所座標の軸def::形の局所座標の軸;

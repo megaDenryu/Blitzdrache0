@@ -5,12 +5,12 @@
 
 #![allow(clippy::unwrap_used)]
 
+use super::反発係数def::反発係数;
+use super::接触物性test準備::{接触物性を作る, 表面物性を作る};
+use super::接触物性の生成errordef::接触物性の生成Error;
 use super::摩擦係数def::摩擦係数;
 use super::材質の識別子def::材質の識別子;
 use super::混合則の組み立てdef::混合則の組み立て;
-use super::接触物性の生成errordef::接触物性の生成Error;
-use super::接触物性test準備::{接触物性を作る, 表面物性を作る};
-use super::反発係数def::反発係数;
 use super::表面物性def::表面物性;
 
 #[test]

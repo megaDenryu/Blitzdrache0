@@ -7,13 +7,13 @@
 
 use blitz_math::{ニュートン秒, メートル毎秒};
 
-use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::contact_batches::接触拘束の二つのバッチ;
+use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::速度段階::{接触の速度段階の結果, 速度段階の接触点の条件};
-use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use super::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::運動状態;
+use super::場面の静止摩擦の解き方def::場面の静止摩擦の解き方;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::運動状態;
 
 /// 速度段階を終えた運動状態と、その細分に与えた衝撃の集計。計器が法線の収支を読む。
 pub(super) struct 速度段階の結果と衝撃の集計 {

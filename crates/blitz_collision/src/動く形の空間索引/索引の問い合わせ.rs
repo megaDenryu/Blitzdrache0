@@ -16,10 +16,10 @@
 
 use crate::shape::大域の軸平行の直方体;
 
-use super::箱の端の確認::箱の両端の6成分を軸の順に並べる;
 use super::error::動く形の空間索引の問い合わせError;
 use super::identifier::動く形の識別子;
 use super::index::動く形の空間索引;
+use super::箱の端の確認::箱の両端の6成分を軸の順に並べる;
 use super::覆いに触れる葉の走査def::覆いに触れる葉の走査;
 
 impl 動く形の空間索引 {

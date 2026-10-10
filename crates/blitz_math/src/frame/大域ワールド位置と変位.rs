@@ -5,8 +5,8 @@
 use glam::DVec3;
 
 use super::displacement::変位;
-use super::大域ワールド位置def::大域ワールド位置;
 use super::space::ワールド;
+use super::大域ワールド位置def::大域ワールド位置;
 
 impl 大域ワールド位置 {
     /// 局所の変位のぶんだけ動かした大域位置。変位は単精度であり、足す先の倍精度へ広げるだけで丸めは入らない。

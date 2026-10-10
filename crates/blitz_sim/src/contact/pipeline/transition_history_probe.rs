@@ -6,8 +6,8 @@
 
 use blitz_math::{ワールド, 方向};
 
-use super::坂の上の二段の箱の幾何def::原点;
 use super::tower_fixture::箱の塔の場面を作る;
+use super::坂の上の二段の箱の幾何def::原点;
 
 #[test]
 #[ignore = "計器であり合否を判定しない。実行は --ignored --nocapture を付ける"]

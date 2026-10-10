@@ -13,9 +13,9 @@
 
 #[path = "stage_c/classification.rs"]
 pub(super) mod classification;
-#[path = "stage_c/失敗の計器.rs"]
-mod 失敗の計器;
 #[path = "stage_c/matrix.rs"]
 mod matrix;
 #[path = "stage_c/variants.rs"]
 mod variants;
+#[path = "stage_c/失敗の計器.rs"]
+mod 失敗の計器;

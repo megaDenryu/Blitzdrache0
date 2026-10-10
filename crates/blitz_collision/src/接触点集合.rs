@@ -29,12 +29,59 @@
 //! 符号付き貫通量を持つ接触点として残す。余白を持たない問い合わせは食い込んでいる角だけを残す。理由と、余白を
 //! 外した反証が塔の場面で何を落とすかは `crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs` にある。
 
-#[path = "接触点集合/軸への射影の区間def.rs"]
-mod 軸への射影の区間def;
 #[path = "接触点集合/box_clip_parts.rs"]
 mod box_clip_parts;
-#[path = "接触点集合/直方体の特徴の支持.rs"]
-mod 直方体の特徴の支持;
+#[path = "接触点集合/clip_feature_pair.rs"]
+mod clip_feature_pair;
+#[path = "接触点集合/clip_plane.rs"]
+mod clip_plane;
+#[path = "接触点集合/clip_polygon.rs"]
+mod clip_polygon;
+#[path = "接触点集合/clip_reference_feature.rs"]
+mod clip_reference_feature;
+#[path = "接触点集合/error.rs"]
+mod error;
+#[path = "接触点集合/manifold.rs"]
+mod manifold;
+#[path = "接触点集合/triangle_clip_parts.rs"]
+mod triangle_clip_parts;
+#[path = "接触点集合/三角形の射影.rs"]
+mod 三角形の射影;
+#[path = "接触点集合/二つの線分の最近接の点def.rs"]
+mod 二つの線分の最近接の点def;
+#[path = "接触点集合/参照にした側def.rs"]
+mod 参照にした側def;
+#[path = "接触点集合/参照の面の枠def.rs"]
+mod 参照の面の枠def;
+#[path = "接触点集合/外積の軸の余白.rs"]
+mod 外積の軸の余白;
+#[path = "接触点集合/外積の軸へ切り替える優位幅メートルdef.rs"]
+mod 外積の軸へ切り替える優位幅メートルdef;
+#[path = "接触点集合/接触点集合の容量.rs"]
+mod 接触点集合の容量;
+#[path = "接触点集合/接触生成の余白メートルdef.rs"]
+mod 接触生成の余白メートルdef;
+#[path = "接触点集合/接触解法の候補点def.rs"]
+mod 接触解法の候補点def;
+#[path = "接触点集合/接触解法の候補点を積む器def.rs"]
+mod 接触解法の候補点を積む器def;
+#[path = "接触点集合/最小の貫通の軸def.rs"]
+mod 最小の貫通の軸def;
+#[cfg(test)]
+#[path = "接触点集合/直方体と三角形の余白tests.rs"]
+mod 直方体と三角形の余白tests;
+#[path = "接触点集合/直方体と三角形の分離軸def.rs"]
+mod 直方体と三角形の分離軸def;
+#[path = "接触点集合/直方体と三角形の分離軸の走査def.rs"]
+mod 直方体と三角形の分離軸の走査def;
+#[path = "接触点集合/直方体と三角形の接触の特徴の対def.rs"]
+mod 直方体と三角形の接触の特徴の対def;
+#[path = "接触点集合/直方体と三角形の接触点を組む工程def.rs"]
+mod 直方体と三角形の接触点を組む工程def;
+#[path = "接触点集合/直方体と三角形の接触点集合の問い合わせdef.rs"]
+mod 直方体と三角形の接触点集合の問い合わせdef;
+#[path = "接触点集合/直方体と三角形の面の切り抜きの工程def.rs"]
+mod 直方体と三角形の面の切り抜きの工程def;
 #[path = "接触点集合/直方体どうしの分離軸def.rs"]
 mod 直方体どうしの分離軸def;
 #[path = "接触点集合/直方体どうしの分離軸の走査def.rs"]
@@ -47,85 +94,32 @@ mod 直方体どうしの接触点を組む工程def;
 mod 直方体どうしの接触点集合の問い合わせdef;
 #[path = "接触点集合/直方体の射影.rs"]
 mod 直方体の射影;
-#[path = "接触点集合/直方体と三角形の分離軸def.rs"]
-mod 直方体と三角形の分離軸def;
-#[path = "接触点集合/直方体と三角形の分離軸の走査def.rs"]
-mod 直方体と三角形の分離軸の走査def;
+#[path = "接触点集合/直方体の特徴の支持.rs"]
+mod 直方体の特徴の支持;
 #[path = "接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs"]
 mod 直方体の辺と三角形の辺の接触点を組む工程def;
-#[path = "接触点集合/直方体と三角形の面の切り抜きの工程def.rs"]
-mod 直方体と三角形の面の切り抜きの工程def;
-#[path = "接触点集合/直方体と三角形の接触の特徴の対def.rs"]
-mod 直方体と三角形の接触の特徴の対def;
-#[path = "接触点集合/直方体と三角形の接触点を組む工程def.rs"]
-mod 直方体と三角形の接触点を組む工程def;
-#[cfg(test)]
-#[path = "接触点集合/直方体と三角形の余白tests.rs"]
-mod 直方体と三角形の余白tests;
-#[path = "接触点集合/直方体と三角形の接触点集合の問い合わせdef.rs"]
-mod 直方体と三角形の接触点集合の問い合わせdef;
-#[path = "接触点集合/clip_feature_pair.rs"]
-mod clip_feature_pair;
-#[path = "接触点集合/clip_plane.rs"]
-mod clip_plane;
-#[path = "接触点集合/clip_polygon.rs"]
-mod clip_polygon;
-#[path = "接触点集合/clip_reference_feature.rs"]
-mod clip_reference_feature;
-#[path = "接触点集合/外積の軸の余白.rs"]
-mod 外積の軸の余白;
-#[path = "接触点集合/外積の軸へ切り替える優位幅メートルdef.rs"]
-mod 外積の軸へ切り替える優位幅メートルdef;
-#[path = "接触点集合/最小の貫通の軸def.rs"]
-mod 最小の貫通の軸def;
-#[path = "接触点集合/辺どうしの接触点を組む工程def.rs"]
-mod 辺どうしの接触点を組む工程def;
-#[path = "接触点集合/error.rs"]
-mod error;
-#[path = "接触点集合/接触生成の余白メートルdef.rs"]
-mod 接触生成の余白メートルdef;
-#[path = "接触点集合/manifold.rs"]
-mod manifold;
-#[path = "接触点集合/接触解法の候補点を積む器def.rs"]
-mod 接触解法の候補点を積む器def;
-#[path = "接触点集合/接触点集合の容量.rs"]
-mod 接触点集合の容量;
 #[path = "接触点集合/符号付き貫通量メートルdef.rs"]
 mod 符号付き貫通量メートルdef;
-#[path = "接触点集合/参照の面の枠def.rs"]
-mod 参照の面の枠def;
-#[path = "接触点集合/参照にした側def.rs"]
-mod 参照にした側def;
-#[path = "接触点集合/二つの線分の最近接の点def.rs"]
-mod 二つの線分の最近接の点def;
-#[path = "接触点集合/接触解法の候補点def.rs"]
-mod 接触解法の候補点def;
-#[path = "接触点集合/triangle_clip_parts.rs"]
-mod triangle_clip_parts;
-#[path = "接触点集合/三角形の射影.rs"]
-mod 三角形の射影;
+#[path = "接触点集合/軸への射影の区間def.rs"]
+mod 軸への射影の区間def;
+#[path = "接触点集合/辺どうしの接触点を組む工程def.rs"]
+mod 辺どうしの接触点を組む工程def;
 
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの答えtest準備.rs"]
-mod 直方体どうしの答えtest準備;
+#[path = "接触点集合/問い合わせtest準備.rs"]
+mod 問い合わせtest準備;
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの軸の優位幅tests.rs"]
-mod 直方体どうしの軸の優位幅tests;
+#[path = "接触点集合/決定性tests.rs"]
+mod 決定性tests;
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの完全性tests.rs"]
-mod 直方体どうしの完全性tests;
+#[path = "接触点集合/無作為の直方体test準備.rs"]
+mod 無作為の直方体test準備;
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの辺tests.rs"]
-mod 直方体どうしの辺tests;
+#[path = "接触点集合/特徴の順序tests.rs"]
+mod 特徴の順序tests;
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの面tests.rs"]
-mod 直方体どうしの面tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの不変条件tests.rs"]
-mod 直方体どうしの不変条件tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの積み重ねtests.rs"]
-mod 直方体どうしの積み重ねtests;
+#[path = "接触点集合/直方体と三角形tests.rs"]
+mod 直方体と三角形tests;
 #[cfg(test)]
 #[path = "接触点集合/直方体と三角形の答えtest準備.rs"]
 mod 直方体と三角形の答えtest準備;
@@ -133,32 +127,38 @@ mod 直方体と三角形の答えtest準備;
 #[path = "接触点集合/直方体と三角形の軸の優位幅tests.rs"]
 mod 直方体と三角形の軸の優位幅tests;
 #[cfg(test)]
-#[path = "接触点集合/直方体と三角形tests.rs"]
-mod 直方体と三角形tests;
+#[path = "接触点集合/直方体どうしの不変条件tests.rs"]
+mod 直方体どうしの不変条件tests;
 #[cfg(test)]
-#[path = "接触点集合/決定性tests.rs"]
-mod 決定性tests;
+#[path = "接触点集合/直方体どうしの完全性tests.rs"]
+mod 直方体どうしの完全性tests;
 #[cfg(test)]
-#[path = "接触点集合/特徴の順序tests.rs"]
-mod 特徴の順序tests;
+#[path = "接触点集合/直方体どうしの積み重ねtests.rs"]
+mod 直方体どうしの積み重ねtests;
+#[cfg(test)]
+#[path = "接触点集合/直方体どうしの答えtest準備.rs"]
+mod 直方体どうしの答えtest準備;
+#[cfg(test)]
+#[path = "接触点集合/直方体どうしの軸の優位幅tests.rs"]
+mod 直方体どうしの軸の優位幅tests;
+#[cfg(test)]
+#[path = "接触点集合/直方体どうしの辺tests.rs"]
+mod 直方体どうしの辺tests;
+#[cfg(test)]
+#[path = "接触点集合/直方体どうしの面tests.rs"]
+mod 直方体どうしの面tests;
 #[cfg(test)]
 #[path = "接触点集合/符号付き貫通量tests.rs"]
 mod 符号付き貫通量tests;
-#[cfg(test)]
-#[path = "接触点集合/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
-#[cfg(test)]
-#[path = "接触点集合/無作為の直方体test準備.rs"]
-mod 無作為の直方体test準備;
 
-pub use 直方体どうしの接触の特徴の対def::直方体どうしの接触の特徴の対;
-pub use 直方体どうしの接触点集合の問い合わせdef::{二つの直方体の重なりの接触点集合, 直方体どうしの接触点集合の問い合わせ};
+pub use error::接触点集合の問い合わせError;
+pub use manifold::接触点集合;
+pub use 外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;
+pub use 接触点集合の容量::接触点の上限;
+pub use 接触生成の余白メートルdef::接触生成の余白メートル;
+pub use 接触解法の候補点def::接触解法の候補点;
 pub use 直方体と三角形の接触の特徴の対def::直方体と三角形の接触の特徴の対;
 pub use 直方体と三角形の接触点集合の問い合わせdef::{直方体と三角形の接触点集合の問い合わせ, 直方体と三角形の重なりの接触点集合};
-pub use 外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;
-pub use error::接触点集合の問い合わせError;
-pub use 接触生成の余白メートルdef::接触生成の余白メートル;
-pub use manifold::接触点集合;
-pub use 接触点集合の容量::接触点の上限;
+pub use 直方体どうしの接触の特徴の対def::直方体どうしの接触の特徴の対;
+pub use 直方体どうしの接触点集合の問い合わせdef::{二つの直方体の重なりの接触点集合, 直方体どうしの接触点集合の問い合わせ};
 pub use 符号付き貫通量メートルdef::符号付き貫通量メートル;
-pub use 接触解法の候補点def::接触解法の候補点;

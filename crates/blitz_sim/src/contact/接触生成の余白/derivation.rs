@@ -34,8 +34,8 @@
 use blitz_collision::接触点集合::{外積の軸へ切り替える優位幅メートル, 接触点集合の問い合わせError, 接触生成の余白メートル};
 use blitz_math::メートル;
 
-use super::接触点集合の生成が読む長さdef::接触点集合の生成が読む長さ;
 use super::motion::接触生成の余白を導く形の運動;
+use super::接触点集合の生成が読む長さdef::接触点集合の生成が読む長さ;
 use crate::contact::接触の閾値::{休止と判定する並進速度の閾値, 休止と判定する角速度の閾値};
 use crate::xpbd::刻み幅;
 

@@ -14,9 +14,9 @@
 use blitz_math::メートル;
 
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
-use crate::contact::scene::坂の幾何::坂の場面の条件;
-use crate::contact::scene::坂の場面の組み立ての指定def::{向きへ掛かる重力, 坂の場面の一刻みの細分数, 坂の場面の組み立ての指定, 鉛直下向きの重力};
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
+use crate::contact::scene::坂の場面の組み立ての指定def::{向きへ掛かる重力, 坂の場面の一刻みの細分数, 坂の場面の組み立ての指定, 鉛直下向きの重力};
+use crate::contact::scene::坂の幾何::坂の場面の条件;
 use crate::剛体のxpbd::{ジャイロ項の扱い, 細分の予測器};
 
 // 法線の逆向きの重力で休ませる細分の本数。段階A1の表1では細分2以降で速度が零へ戻るため、3刻みぶんで定常に足りる。

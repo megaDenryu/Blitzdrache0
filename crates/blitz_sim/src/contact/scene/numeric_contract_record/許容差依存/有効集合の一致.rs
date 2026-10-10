@@ -9,11 +9,11 @@
 
 #![cfg(test)]
 
-use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::contact::normal_tangential_system::接線の行への許容差の適用規則;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
-use crate::剛体の状態と作用::配置;
+use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::配置;
 
 impl 一つの箱と静的な直方体の場面 {
     /// この配置で、場面の適用規則と設計候補(i)(右辺の δ を零にする)の勝った有効集合が違うか。

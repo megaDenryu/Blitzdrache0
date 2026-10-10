@@ -5,13 +5,13 @@
 
 use glam::{Mat3, Quat, Vec3};
 
+use super::rotation::クォータニオン;
+use super::space::空間;
+use super::torque::回転力;
+use super::回転ベクトルdef::回転ベクトル;
 use super::回転衝撃def::回転衝撃;
 use super::角速度def::角速度;
 use super::逆慣性テンソルdef::逆慣性テンソル;
-use super::rotation::クォータニオン;
-use super::回転ベクトルdef::回転ベクトル;
-use super::space::空間;
-use super::torque::回転力;
 
 // 回転ベクトルの長さがこれより短い単位四元数は回転なしとして零の回転ベクトルへ写す(対数写像の0÷0を避ける。判断7)。
 const 対数写像で軸が定まる最小のベクトル部の長さ: f32 = 1.0e-8;

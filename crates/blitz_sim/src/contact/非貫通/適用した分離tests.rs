@@ -9,9 +9,9 @@
 
 use blitz_math::メートル;
 
+use super::result::非貫通の一回の射影の結果;
 use super::適用した分離test準備::{局所接触点と解き方を持つ拘束, 補正を配置へ適用して追う剛体};
 use super::非貫通test準備::{解き方を作る, 試験の形の最小の厚み};
-use super::result::非貫通の一回の射影の結果;
 
 const 測る反復の回数: usize = 8;
 

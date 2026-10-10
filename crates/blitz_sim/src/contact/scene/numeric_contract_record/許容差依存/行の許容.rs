@@ -14,10 +14,10 @@
 mod acceptance_scale;
 #[path = "行の許容/六本の軸.rs"]
 mod 六本の軸;
-#[path = "行の許容/重ねた反例.rs"]
-mod 重ねた反例;
 #[path = "行の許容/解けなかった細分の所在.rs"]
 mod 解けなかった細分の所在;
+#[path = "行の許容/重ねた反例.rs"]
+mod 重ねた反例;
 
 use super::case::許容差依存の診断の場合;
 use super::substep_record::許容差依存の細分の記録;

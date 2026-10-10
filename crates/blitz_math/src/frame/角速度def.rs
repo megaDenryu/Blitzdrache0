@@ -4,10 +4,10 @@
 use std::ops::Mul;
 
 use super::displacement::変位;
-use super::回転ベクトルdef::回転ベクトル;
 use super::space::空間;
-use super::ベクトル量::三成分の量を定義する;
 use super::velocity::速度;
+use super::ベクトル量::三成分の量を定義する;
+use super::回転ベクトルdef::回転ベクトル;
 use crate::units::{ラジアン毎秒, 秒};
 
 三成分の量を定義する! {

@@ -2,18 +2,18 @@
 //! 休止からの再開はここでは行わない。起こす単位が島であり、島の分割はこの工程が組むバッチの後にしか決まらないためである(判断18)。
 //! 衝突数学層へ渡す2つの形は、第1の参加者の粗い位置を衝突の問い合わせの基準原点にした相対の直方体である(判断3)。
 
-use blitz_collision::接触点集合::二つの直方体の重なりの接触点集合;
 use blitz_collision::shape::任意姿勢の直方体;
+use blitz_collision::接触点集合::二つの直方体の重なりの接触点集合;
 
+use super::接触の品質と時間の構成値def::接触の品質と時間の構成値;
 use super::接触の工程errordef::接触の工程Error;
 use super::接触の空間と世界def::接触の空間と世界;
 use super::細分の配置::接触点集合を作る配置;
-use super::接触の品質と時間の構成値def::接触の品質と時間の構成値;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::contact::粗い選別::剛体どうしの候補対;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::接触に参加する剛体def::接触に参加する剛体;
 use crate::contact::接触生成の余白::{try_calc細分の運動から接触点集合の生成が読む長さ, 接触生成の余白を導く形の運動};
+use crate::contact::粗い選別::剛体どうしの候補対;
 
 pub fn try_接触拘束の二つのバッチを構築する(
     品質と時間の構成値: &接触の品質と時間の構成値,

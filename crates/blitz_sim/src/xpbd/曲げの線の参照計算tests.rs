@@ -6,8 +6,8 @@
 
 use blitz_math::{メートル, メートル毎秒毎秒, 変位, 秒, 逆キログラム};
 
-use super::留めた線の参照計算def::留めた線の参照計算;
 use super::曲げtest準備::曲げの係数;
+use super::留めた線の参照計算def::留めた線の参照計算;
 use super::距離の射影test準備::係数 as 距離の係数;
 
 const 点数: usize = 16;

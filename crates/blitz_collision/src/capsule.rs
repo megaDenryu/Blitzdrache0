@@ -46,34 +46,34 @@
 
 mod error;
 mod feature;
-#[path = "capsule/静止したカプセルとの接触の特徴の候補def.rs"]
-mod 静止したカプセルとの接触の特徴の候補def;
-#[path = "capsule/カプセルが静止したカプセルに最初に触れる点def.rs"]
-mod カプセルが静止したカプセルに最初に触れる点def;
 mod sweep_dispatch;
 #[cfg(test)]
-#[path = "capsule/掃引test準備.rs"]
-mod 掃引test準備;
-#[path = "capsule/掃引の幾何.rs"]
-mod 掃引の幾何;
-#[path = "capsule/静止したカプセルで触れた場所def.rs"]
-mod 静止したカプセルで触れた場所def;
-#[path = "capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs"]
-mod 静止したカプセルへのカプセルの掃引の問い合わせdef;
-#[path = "capsule/軸の端の求解.rs"]
-mod 軸の端の求解;
-#[path = "capsule/軸の内側の求解.rs"]
-mod 軸の内側の求解;
+mod sweep_tiny_scale_tests;
+#[path = "capsule/カプセルが静止したカプセルに最初に触れる点def.rs"]
+mod カプセルが静止したカプセルに最初に触れる点def;
 #[path = "capsule/カプセルどうしの接触の求解def.rs"]
 mod カプセルどうしの接触の求解def;
-#[cfg(test)]
-#[path = "capsule/掃引の始まりtests.rs"]
-mod 掃引の始まりtests;
 #[cfg(test)]
 #[path = "capsule/掃引tests.rs"]
 mod 掃引tests;
 #[cfg(test)]
-mod sweep_tiny_scale_tests;
+#[path = "capsule/掃引test準備.rs"]
+mod 掃引test準備;
+#[cfg(test)]
+#[path = "capsule/掃引の始まりtests.rs"]
+mod 掃引の始まりtests;
+#[path = "capsule/掃引の幾何.rs"]
+mod 掃引の幾何;
+#[path = "capsule/軸の内側の求解.rs"]
+mod 軸の内側の求解;
+#[path = "capsule/軸の端の求解.rs"]
+mod 軸の端の求解;
+#[path = "capsule/静止したカプセルで触れた場所def.rs"]
+mod 静止したカプセルで触れた場所def;
+#[path = "capsule/静止したカプセルとの接触の特徴の候補def.rs"]
+mod 静止したカプセルとの接触の特徴の候補def;
+#[path = "capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs"]
+mod 静止したカプセルへのカプセルの掃引の問い合わせdef;
 
 pub use error::カプセルの問い合わせError;
 pub use feature::静止したカプセルで触れた特徴;

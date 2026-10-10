@@ -8,15 +8,15 @@
 
 use blitz_math::{キログラム, キログラム平方メートル, クォータニオン, メートル, ワールド, 位置, 変位, 方向, 逆キログラム};
 
+use super::super::反発係数def::反発係数;
 use super::super::接触の射影の行::接触の射影に参加する点;
 use super::super::接触物性def::接触物性;
 use super::super::摩擦係数def::摩擦係数;
-use super::super::反発係数def::反発係数;
 use super::result::静止摩擦の一回の仮の射影の結果;
 use super::静止摩擦の一細分の解の状態def::静止摩擦の一細分の解の状態;
-use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 姿勢, 質量特性, 配置};
-use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::xpbd::ラグランジュ乗数;
+use crate::剛体のxpbd::姿勢自由度の参加者;
+use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 姿勢, 質量特性, 配置};
 
 pub(super) const 接線変位の長さ: f32 = 0.01;
 pub(super) const 静止摩擦係数の値: f32 = 0.5;

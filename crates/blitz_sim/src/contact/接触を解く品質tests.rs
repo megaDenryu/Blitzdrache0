@@ -3,8 +3,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::接触を解く品質の設定def::接触を解く品質の設定;
 use super::接触を解く品質の生成errordef::接触を解く品質の生成Error;
+use super::接触を解く品質の設定def::接触を解く品質の設定;
 
 #[test]
 fn 回数が零の品質の設定は型付きエラーで拒まれる() {

@@ -8,13 +8,13 @@
 
 use blitz_math::{メートル, メートル毎秒, ローカル, 変位};
 
+use super::super::history::接触の継続の記録;
 use super::super::剛体と剛体の接触拘束の引数def::剛体と剛体の接触拘束の引数;
 use super::super::接触test準備::試験の刻み幅;
-use super::super::history::接触の継続の記録;
+use super::super::速度段階::calc接触点の法線の相対速度;
+use super::super::静止摩擦::{静止摩擦の一回の仮の射影の結果, 静止摩擦の錨};
 use super::super::非貫通::非貫通test準備::{剛体どうしの基本の引数, 高さの参加者};
 use super::super::非貫通::非貫通の一回の射影の結果;
-use super::super::静止摩擦::{静止摩擦の一回の仮の射影の結果, 静止摩擦の錨};
-use super::super::速度段階::calc接触点の法線の相対速度;
 use super::剛体と剛体の接触拘束;
 use crate::剛体の状態と作用::運動状態;
 
