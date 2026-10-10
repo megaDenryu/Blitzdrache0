@@ -21,7 +21,7 @@ impl fmt::Display for 引数の行の分割Error {
 impl std::error::Error for 引数の行の分割Error {}
 
 /// 1行を引用符の外の空白で区切り、語の列へ分ける。空の引用符`""`は空の語になる。
-pub(super) fn 語へ分ける(行: &str) -> Result<Vec<String>, 引数の行の分割Error> {
+pub(super) fn try_語へ分ける(行: &str) -> Result<Vec<String>, 引数の行の分割Error> {
     let mut 語一覧 = Vec::new();
     let mut 現在の語: Option<String> = None;
     let mut 引用符の中か = false;
@@ -57,31 +57,31 @@ mod tests {
 
     #[test]
     fn 空白入りの引用符区間は1語になる() {
-        assert_eq!(語へ分ける(r#"a "b c" d"#).unwrap(), vec!["a", "b c", "d"]);
+        assert_eq!(try_語へ分ける(r#"a "b c" d"#).unwrap(), vec!["a", "b c", "d"]);
     }
 
     #[test]
     fn 語の途中の引用符は空白を保護したまま1語へ繋がる() {
-        assert_eq!(語へ分ける(r#"--path="C:\a b""#).unwrap(), vec![r"--path=C:\a b"]);
+        assert_eq!(try_語へ分ける(r#"--path="C:\a b""#).unwrap(), vec![r"--path=C:\a b"]);
     }
 
     #[test]
     fn 閉じ忘れた引用符は破れになる() {
-        assert!(matches!(語へ分ける(r#""C:\foo"#), Err(引数の行の分割Error::引用符が閉じていない)));
+        assert!(matches!(try_語へ分ける(r#""C:\foo"#), Err(引数の行の分割Error::引用符が閉じていない)));
     }
 
     #[test]
     fn 空行は空の語一覧になる() {
-        assert_eq!(語へ分ける("\r\n").unwrap(), Vec::<String>::new());
+        assert_eq!(try_語へ分ける("\r\n").unwrap(), Vec::<String>::new());
     }
 
     #[test]
     fn 引用符ありと無しの引数が混在できる() {
-        assert_eq!(語へ分ける(r#"--flag "a b" --other=1"#).unwrap(), vec!["--flag", "a b", "--other=1"]);
+        assert_eq!(try_語へ分ける(r#"--flag "a b" --other=1"#).unwrap(), vec!["--flag", "a b", "--other=1"]);
     }
 
     #[test]
     fn 空の引用符は空の語になる() {
-        assert_eq!(語へ分ける(r#"a "" b"#).unwrap(), vec!["a", "", "b"]);
+        assert_eq!(try_語へ分ける(r#"a "" b"#).unwrap(), vec!["a", "", "b"]);
     }
 }

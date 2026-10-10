@@ -16,7 +16,7 @@ pub(super) struct 突き合わせ {
     pub(super) 全バイト数: usize,
 }
 
-pub(super) fn 突き合わせる(基準の並び: &[u8], 相手の並び: &[u8]) -> Result<突き合わせ, 判定Error> {
+pub(super) fn try_突き合わせる(基準の並び: &[u8], 相手の並び: &[u8]) -> Result<突き合わせ, 判定Error> {
     突き合わせる2つの書き出しのバイト長.try_一致を課す(相手の並び.len(), 基準の並び.len())?;
     let 食い違いバイト数 = 基準の並び.iter().zip(相手の並び).filter(|(左, 右)| 左 != 右).count();
     Ok(突き合わせ {

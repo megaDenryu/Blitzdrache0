@@ -22,7 +22,7 @@ impl 布の一刻みのGPU時間 {
     }
 }
 
-pub(super) fn 布の一刻みを読む(報告: &終了時報告) -> Result<布の一刻みのGPU時間, 検収Error> {
+pub(super) fn try_布の一刻みを読む(報告: &終了時報告) -> Result<布の一刻みのGPU時間, 検収Error> {
     let 表 = 報告.try_見出しの区画(表の見出し)?;
     let mut パス別のp50ミリ秒 = Vec::new();
     for 行 in 表.行一覧() {

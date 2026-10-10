@@ -21,14 +21,14 @@ const 定義ファイル: &str = "lighting_query/mod.rs";
 /// 唯一の呼び出し元。フェンス待ちの後に呼ばれることをこのファイルの冒頭が述べる。
 const 唯一の呼び出し元: &str = "renderer/uniform_write.rs";
 
-pub fn 照明問い合わせスロットへの書き込み元を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
+pub fn try_照明問い合わせスロットへの書き込み元を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let ファイル一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.クレートの置き場().このディレクトリ()], &走査対象拡張子一覧)?;
     let mut 違反一覧 = Vec::new();
     let mut 呼び出し元を見たか = false;
     for パス in &ファイル一覧 {
         let 表示 = パス.display().to_string().replace(std::path::MAIN_SEPARATOR, "/");
-        let 内容 = 読み手.読む(パス)?;
+        let 内容 = 読み手.try_読む(パス)?;
         if !内容.contains(書き込みの名前) || 表示.ends_with(定義ファイル) {
             continue;
         }

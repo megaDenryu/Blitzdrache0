@@ -45,8 +45,8 @@ impl クレート依存の一覧 {
     }
 
     /// クレートの置き場とツールの入口のパッケージ宣言を全部読む。読めない宣言と解析できない宣言は、解析の違反として持つ。
-    pub(super) fn ワークスペースから読む(読み手: &リポジトリの中のソースの読み手) -> Result<Self, 規約検査Error> {
-        Ok(Self::from宣言の一覧(読み手, dependency_whitelist::パッケージ宣言の一覧を集める(読み手)?))
+    pub(super) fn try_ワークスペースから読む(読み手: &リポジトリの中のソースの読み手) -> Result<Self, 規約検査Error> {
+        Ok(Self::from宣言の一覧(読み手, dependency_whitelist::try_パッケージ宣言の一覧を集める(読み手)?))
     }
 
     /// 宣言を1つずつ読む。宣言の表記(違反が指す場所と、クレートの置き場所の求め方)は読み手が作る。
@@ -64,7 +64,7 @@ impl クレート依存の一覧 {
 
     pub(super) fn 宣言を足す(&mut self, パス: &Path, 内容: &str) {
         self.宣言の件数 += 1;
-        match クレートの依存宣言::パッケージ宣言から読む(パス, 内容) {
+        match クレートの依存宣言::try_パッケージ宣言から読む(パス, 内容) {
             Ok(宣言) => match self.宣言一覧.entry(宣言.名前().clone()) {
                 Entry::Occupied(登録済み) => self.解析の違反一覧.push(違反::ファイル単位(パス.to_path_buf(), format!("クレート名が重複している: {}", 登録済み.key()))),
                 Entry::Vacant(登録先) => {

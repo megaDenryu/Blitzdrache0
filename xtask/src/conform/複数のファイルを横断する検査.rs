@@ -14,36 +14,36 @@ use super::{
 };
 use crate::設計関係のモデル::設計関係グラフを抽出する;
 
-pub fn 複数ファイルを横断する検査の違反一覧を集める(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
+pub fn try_複数ファイルを横断する検査の違反一覧を集める(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
-    違反一覧.extend(dependency_whitelist::全クレートを検査する(読み手)?);
-    違反一覧.extend(workspace_dependency_features::全依存を検査する(読み手)?);
-    違反一覧.extend(depth_contract::全接点を検査する(読み手)?);
-    違反一覧.extend(doc_section::全文書を検査する(読み手)?);
-    違反一覧.extend(shader_constant::全定数を検査する(読み手)?);
-    違反一覧.extend(shader_binding::全束縛番号を検査する(読み手)?);
-    違反一覧.extend(shader_form::全シェーダーの原文の形を検査する(読み手)?);
-    違反一覧.extend(duplicate_file_literal::全ファイルを検査する(読み手)?);
-    違反一覧.extend(wording_contract::全文言を検査する(読み手)?);
-    違反一覧.extend(sample_bodies_consistency::全宣言を検査する(読み手)?);
-    違反一覧.extend(shader_uniform_alias::全シェーダーを検査する(読み手)?);
-    違反一覧.extend(lighting_query_declaration::全シェーダーを検査する(読み手)?);
-    違反一覧.extend(removed_object_uniform::全ファイルを検査する(読み手)?);
-    違反一覧.extend(removed_view_pass_lighting::全ファイルを検査する(読み手)?);
-    違反一覧.extend(removed_slot_material_set::全ファイルを検査する(読み手)?);
-    違反一覧.extend(reload_without_device_wait::シーン差し替えのgpu全作業完了待ちを検査する(読み手)?);
-    違反一覧.extend(single_lighting_slot_write::照明問い合わせスロットへの書き込み元を検査する(読み手)?);
-    違反一覧.extend(verify_output_place::全ファイルを検査する(読み手)?);
+    違反一覧.extend(dependency_whitelist::try_全クレートを検査する(読み手)?);
+    違反一覧.extend(workspace_dependency_features::try_全依存を検査する(読み手)?);
+    違反一覧.extend(depth_contract::try_全接点を検査する(読み手)?);
+    違反一覧.extend(doc_section::try_全文書を検査する(読み手)?);
+    違反一覧.extend(shader_constant::try_全定数を検査する(読み手)?);
+    違反一覧.extend(shader_binding::try_全束縛番号を検査する(読み手)?);
+    違反一覧.extend(shader_form::try_全シェーダーの原文の形を検査する(読み手)?);
+    違反一覧.extend(duplicate_file_literal::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(wording_contract::try_全文言を検査する(読み手)?);
+    違反一覧.extend(sample_bodies_consistency::try_全宣言を検査する(読み手)?);
+    違反一覧.extend(shader_uniform_alias::try_全シェーダーを検査する(読み手)?);
+    違反一覧.extend(lighting_query_declaration::try_全シェーダーを検査する(読み手)?);
+    違反一覧.extend(removed_object_uniform::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(removed_view_pass_lighting::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(removed_slot_material_set::try_全ファイルを検査する(読み手)?);
+    違反一覧.extend(reload_without_device_wait::try_シーン差し替えのgpu全作業完了待ちを検査する(読み手)?);
+    違反一覧.extend(single_lighting_slot_write::try_照明問い合わせスロットへの書き込み元を検査する(読み手)?);
+    違反一覧.extend(verify_output_place::try_全ファイルを検査する(読み手)?);
     違反一覧.extend(パスの組み立ての検査::台帳の消えたファイルを検査する(読み手));
-    違反一覧.extend(裁定待ちの語の短い版の古さの検査::短い版が元の一覧と一致するかを検査する(読み手)?);
+    違反一覧.extend(裁定待ちの語の短い版の古さの検査::try_短い版が元の一覧と一致するかを検査する(読み手)?);
     let 抽出したもの = 設計関係グラフを抽出する(読み手.リポジトリ())?;
     違反一覧.extend(抽出器が受理する正規形の検査::抽出したものを検査する(&抽出したもの));
     違反一覧.extend(射影関数の宣言の検査::抽出したものを検査する(&抽出したもの));
     Ok(検査の報告::new(違反一覧, Vec::new())
         .合わせる(dependency_whitelist::共有の層の包含を検査する())
-        .合わせる(super::エディターのコアの描画依存の検査::コアの依存を検査する(読み手)?)
-        .合わせる(エディターがリポジトリを読まないことの検査::エディターのソースを検査する(読み手)?)
-        .合わせる(type_metrics_ledger::全型の分量を台帳と照合する(読み手)?)
-        .合わせる(free_function_whole_type::全ファイルの自由関数を検査する(読み手)?)
-        .合わせる(設計オントロジーの規約検査::全ファイルを検査する(読み手)?))
+        .合わせる(super::エディターのコアの描画依存の検査::try_コアの依存を検査する(読み手)?)
+        .合わせる(エディターがリポジトリを読まないことの検査::try_エディターのソースを検査する(読み手)?)
+        .合わせる(type_metrics_ledger::try_全型の分量を台帳と照合する(読み手)?)
+        .合わせる(free_function_whole_type::try_全ファイルの自由関数を検査する(読み手)?)
+        .合わせる(設計オントロジーの規約検査::try_全ファイルを検査する(読み手)?))
 }

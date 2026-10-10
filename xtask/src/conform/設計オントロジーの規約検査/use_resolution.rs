@@ -7,7 +7,7 @@
 
 use super::macro_metavariable::メタ変数を含むか;
 use super::statement_span::セミコロンまで繋いだ本文;
-use super::use_group_expansion::群を展開した項目一覧;
+use super::use_group_expansion::try_群を展開した項目一覧;
 use super::属性と可視性の前置き::属性と可視性を読み飛ばす;
 
 /// `use` 文を展開した1項目。書かれたパス(`crate::a::型`・`a::*`)と、`as` の別名を持つ。
@@ -83,7 +83,7 @@ fn 取り込みの文を読む(行一覧: &[String], 添字: usize) -> Option<�
     let Some(本文) = セミコロンまで繋いだ本文(残り, 行一覧.get(添字 + 1..).unwrap_or_default()) else {
         return Some(取り込みの文の読み取り::読み切れない { 読めた範囲の表記: 残り.to_string() });
     };
-    let 項目一覧 = 群を展開した項目一覧(&本文)
+    let 項目一覧 = try_群を展開した項目一覧(&本文)
         .ok()
         .and_then(|表記一覧| 表記一覧.iter().map(|表記| 取り込みの項目::表記から読む(表記)).collect::<Option<Vec<_>>>())
         .filter(|項目一覧| !項目一覧.iter().any(取り込みの項目::名前にメタ変数を含むか));

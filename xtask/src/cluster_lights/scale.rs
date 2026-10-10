@@ -36,11 +36,11 @@ pub(super) struct 件数ごとの結果 {
     pub(super) 割り当て: 割り当ての統計,
 }
 
-pub(super) fn 光の件数を振って測る(実行環境: &描画検収の実行環境) -> Result<Vec<件数ごとの結果>, 検収Error> {
-    光の件数一覧.iter().map(|件数| 一件数を測る(実行環境, *件数)).collect()
+pub(super) fn try_光の件数を振って測る(実行環境: &描画検収の実行環境) -> Result<Vec<件数ごとの結果>, 検収Error> {
+    光の件数一覧.iter().map(|件数| try_一件数を測る(実行環境, *件数)).collect()
 }
 
-fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: usize) -> Result<件数ごとの結果, 検収Error> {
+fn try_一件数を測る(実行環境: &描画検収の実行環境, 光の件数: usize) -> Result<件数ごとの結果, 検収Error> {
     let 件数文字列 = 光の件数.to_string();
     let mut 選別一覧 = Vec::with_capacity(反復回数);
     let mut シーン描画一覧 = Vec::with_capacity(反復回数);
@@ -55,10 +55,10 @@ fn 一件数を測る(実行環境: &描画検収の実行環境, 光の件数: 
                 &["--sky", "--time-of-day", world::夜の一日内秒, "--local-light-count", &件数文字列, "--report-gpu-times", "--report-cluster-assignment"],
             ),
         )?;
-        let 区間の中央値 { 選別ms, シーン描画ms } = gpu_time::区間の中央値を取り出す(結果.報告())?;
+        let 区間の中央値 { 選別ms, シーン描画ms } = gpu_time::try_区間の中央値を取り出す(結果.報告())?;
         選別一覧.push(選別ms);
         シーン描画一覧.push(シーン描画ms);
-        最後の割り当て = Some(assignment::割り当ての統計を取り出す(結果.報告())?);
+        最後の割り当て = Some(assignment::try_割り当ての統計を取り出す(結果.報告())?);
     }
     let 割り当て = 最後の割り当て.ok_or_else(|| 検収Error::from(反復の実行.あるはずのものが無い破れ()))?;
     check宣言された件数(&割り当て, 光の件数)?;

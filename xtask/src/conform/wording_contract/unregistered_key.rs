@@ -19,10 +19,10 @@ use super::super::violation::違反;
 /// 鍵と見なす文言の終わりの字。
 const 鍵の終わりの字: char = '=';
 
-pub(super) fn find登録の無い鍵(読み手: &リポジトリの中のソースの読み手, 登録済みの文言一覧: &[&str], 対象ファイル一覧: &[&str]) -> Result<Vec<違反>, 規約検査Error> {
+pub(super) fn try_find登録の無い鍵(読み手: &リポジトリの中のソースの読み手, 登録済みの文言一覧: &[&str], 対象ファイル一覧: &[&str]) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for パス in 対象ファイル一覧 {
-        let 内容 = 読み手.読む(Path::new(パス))?;
+        let 内容 = 読み手.try_読む(Path::new(パス))?;
         for 鍵 in 鍵らしい文言を集める(&内容) {
             if !登録済みの文言一覧.contains(&鍵.as_str()) {
                 違反一覧.push(違反::ファイル単位(PathBuf::from(*パス), format!("鍵の文言「{鍵}」が文言の契約の台帳に無い(鍵を台帳へ登録するか、出す側の文言と揃える)")));

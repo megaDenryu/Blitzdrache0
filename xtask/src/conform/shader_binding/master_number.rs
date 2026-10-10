@@ -9,8 +9,8 @@ use std::path::Path;
 
 use crate::conform::error::規約検査Error;
 
-pub(super) fn 正本の束縛番号を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<u32, 規約検査Error> {
-    let 内容 = 読み手.読む(Path::new(パス))?;
+pub(super) fn try_正本の束縛番号を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<u32, 規約検査Error> {
+    let 内容 = 読み手.try_読む(Path::new(パス))?;
     番号を取り出す(&内容, 前置き).ok_or(規約検査Error::束縛番号を読めない { パス, 前置き })
 }
 

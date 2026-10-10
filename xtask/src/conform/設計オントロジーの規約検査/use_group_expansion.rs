@@ -6,7 +6,7 @@
 use super::declaration_brackets::最上位のカンマで分ける;
 
 /// 波括弧の群を入れ子ごと展開した項目の一覧。展開しきれなければ読み切れない理由である。
-pub fn 群を展開した項目一覧(文: &str) -> Result<Vec<String>, &'static str> {
+pub fn try_群を展開した項目一覧(文: &str) -> Result<Vec<String>, &'static str> {
     let 文 = 文.trim();
     let Some(開き) = 文.find('{') else {
         return if 文.contains('}') { Err("対応する `{` の無い `}` がある") } else { Ok(vec![文.to_string()]) };
@@ -19,7 +19,7 @@ pub fn 群を展開した項目一覧(文: &str) -> Result<Vec<String>, &'static
     let 中身 = 文.get(開き + 1..閉じ).unwrap_or_default();
     let mut 一覧 = Vec::new();
     for 項目 in 最上位のカンマで分ける(中身).into_iter().map(str::trim).filter(|項目| !項目.is_empty()) {
-        一覧.extend(群を展開した項目一覧(&群の項目を繋ぐ(接頭辞, 項目))?);
+        一覧.extend(try_群を展開した項目一覧(&群の項目を繋ぐ(接頭辞, 項目))?);
     }
     Ok(一覧)
 }
@@ -52,19 +52,19 @@ fn 群の項目を繋ぐ(接頭辞: &str, 項目: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::群を展開した項目一覧;
+    use super::try_群を展開した項目一覧;
 
     #[test]
     fn 入れ子の群を再帰で展開する() {
-        assert_eq!(群を展開した項目一覧("a::{b::{c, d}, e}"), Ok(vec!["a::b::c".to_string(), "a::b::d".to_string(), "a::e".to_string()]));
-        assert_eq!(群を展開した項目一覧("std::fmt::{self, Display}"), Ok(vec!["std::fmt".to_string(), "std::fmt::Display".to_string()]));
-        assert_eq!(群を展開した項目一覧("crate::x::規則"), Ok(vec!["crate::x::規則".to_string()]));
+        assert_eq!(try_群を展開した項目一覧("a::{b::{c, d}, e}"), Ok(vec!["a::b::c".to_string(), "a::b::d".to_string(), "a::e".to_string()]));
+        assert_eq!(try_群を展開した項目一覧("std::fmt::{self, Display}"), Ok(vec!["std::fmt".to_string(), "std::fmt::Display".to_string()]));
+        assert_eq!(try_群を展開した項目一覧("crate::x::規則"), Ok(vec!["crate::x::規則".to_string()]));
     }
 
     #[test]
     fn 展開しきれない文字列は読み切れない理由を返す() {
-        assert!(群を展開した項目一覧("a::{b, c").is_err());
-        assert!(群を展開した項目一覧("a::{b}::c").is_err());
-        assert!(群を展開した項目一覧("a::b}").is_err());
+        assert!(try_群を展開した項目一覧("a::{b, c").is_err());
+        assert!(try_群を展開した項目一覧("a::{b}::c").is_err());
+        assert!(try_群を展開した項目一覧("a::b}").is_err());
     }
 }

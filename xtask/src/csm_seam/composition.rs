@@ -21,7 +21,7 @@ pub(super) enum 継ぎ目を見る構図 {
 }
 
 impl 継ぎ目を見る構図 {
-    pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<Self, 距離区分の継ぎ目の検収Error> {
+    pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<Self, 距離区分の継ぎ目の検収Error> {
         match 引数一覧 {
             [] => Ok(Self::検証用地形世界),
             [引数] if 引数 == "--large-world" => Ok(Self::大規模世界),

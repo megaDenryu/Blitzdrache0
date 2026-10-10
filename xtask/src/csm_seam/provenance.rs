@@ -13,7 +13,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use super::composition::継ぎ目を見る構図;
 use super::error::距離区分の継ぎ目の検収Error;
 
-pub(super) fn 書く(パス: &絶対ファイルパス, 構図: 継ぎ目を見る構図, アセットルート: &絶対ディレクトリパス, 分け方の行: &str) -> Result<(), 距離区分の継ぎ目の検収Error> {
+pub(super) fn try_書く(パス: &絶対ファイルパス, 構図: 継ぎ目を見る構図, アセットルート: &絶対ディレクトリパス, 分け方の行: &str) -> Result<(), 距離区分の継ぎ目の検収Error> {
     let 行一覧 = [
         format!("csm-seam-contract=v1 構図={}", 構図.呼び名()),
         format!("アセットルート={アセットルート}"),

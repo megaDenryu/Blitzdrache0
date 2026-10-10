@@ -11,11 +11,11 @@ pub(super) struct クレートの依存宣言 {
 }
 
 impl クレートの依存宣言 {
-    pub(super) fn パッケージ宣言から読む(パス: &Path, 内容: &str) -> Result<Self, String> {
+    pub(super) fn try_パッケージ宣言から読む(パス: &Path, 内容: &str) -> Result<Self, String> {
         if パス.parent().is_none() {
             return Err("パッケージ宣言のパスから置き場所を求められない".to_string());
         }
-        let (名前, 依存一覧) = 宣言の解析::名前と依存を取り出す(内容)?;
+        let (名前, 依存一覧) = 宣言の解析::try_名前と依存を取り出す(内容)?;
         Ok(Self {
             名前: クレート名::from宣言の名前(&名前),
             パス: パス.to_path_buf(),

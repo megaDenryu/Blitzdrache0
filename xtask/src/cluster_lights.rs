@@ -28,7 +28,7 @@ use crate::multi_light_world::world;
 use crate::verify::検証の出力ルート;
 
 pub fn 多光源クラスタを確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cluster-lights成功: {要約}");
             ExitCode::SUCCESS
@@ -40,7 +40,7 @@ pub fn 多光源クラスタを確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, クラスタ多光源の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, クラスタ多光源の検収Error> {
     world::夜の世界を用意する(出力ルート).map_err(クラスタ多光源の検収Error::検収世界を用意できなかった)?;
     world::屋内の世界を用意する(出力ルート).map_err(クラスタ多光源の検収Error::検収世界を用意できなかった)?;
     crate::release_build::計測用に構築する("cluster-lights").map_err(クラスタ多光源の検収Error::計測用の構築が失敗した)?;
@@ -48,9 +48,9 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 屋内の実行環境 = world::屋内の世界の実行環境を作る(出力ルート, 出力ルート.置き場().クラスタ多光源の検収().このディレクトリ().clone())?;
 
     let 夜の絵 = determinism::check同一起動の2枚の一致(&夜の実行環境)?;
-    let 結果一覧 = scale::光の件数を振って測る(&夜の実行環境)?;
-    let 屋内 = interior::屋内の明るさを測る(&屋内の実行環境)?;
-    interior_judgment::明るさの比を判定する(屋内.灯ありの平均輝度, 屋内.灯なしの平均輝度)?;
+    let 結果一覧 = scale::try_光の件数を振って測る(&夜の実行環境)?;
+    let 屋内 = interior::try_屋内の明るさを測る(&屋内の実行環境)?;
+    interior_judgment::try_明るさの比を判定する(屋内.灯ありの平均輝度, 屋内.灯なしの平均輝度)?;
     summary::表を表示する(&結果一覧);
     Ok(summary::要約を組む(&結果一覧, &屋内, &夜の絵))
 }

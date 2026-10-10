@@ -25,10 +25,10 @@ use super::{allow_lint, declaration_comment_line, doc_reference, drop_impl, ecs_
 /// 生成物と認めたファイルから外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "行数・1つの宣言へ2行以上積んだ説明の注釈・参照パスの実在";
 
-pub fn ファイル単位の検査を行う(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<検査の報告, 規約検査Error> {
+pub fn try_ファイル単位の検査を行う(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<検査の報告, 規約検査Error> {
     let mut 並び = Vec::with_capacity(ファイル一覧.len());
     for パス in ファイル一覧 {
-        let 内容 = 読み手.読む(パス)?;
+        let 内容 = 読み手.try_読む(パス)?;
         並び.push((パス.clone(), 内容));
     }
     let 原文一覧 = 走査した原文List::new(並び);

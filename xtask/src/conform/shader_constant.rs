@@ -16,11 +16,11 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::violation::違反;
 
-pub fn 全定数を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
+pub fn try_全定数を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 組 in table::領域一覧.iter().copied().flatten() {
-        let 正本 = 値を読む(読み手, 組.正本パス, 組.正本の前置き)?;
-        let 写し = 値を読む(読み手, 組.写しパス, 組.写しの前置き)?;
+        let 正本 = try_値を読む(読み手, 組.正本パス, 組.正本の前置き)?;
+        let 写し = try_値を読む(読み手, 組.写しパス, 組.写しの前置き)?;
         if 正本 != 写し {
             違反一覧.push(違反::ファイル単位(
                 PathBuf::from(組.写しパス),
@@ -50,8 +50,8 @@ impl fmt::Display for 定数の値 {
 /// 前置きで始まる行を1本見つけ、引用符で始まるなら次の引用符までを文字列として、そうでなければセミコロンまでを数として読む。
 /// 見つからない場合を違反でなく失敗として扱うのは、宣言の消失を「一致した」と読み替えないためである。
 /// 文字列は逃がし記号を解かずに読む。突き合わせる文字列の定数が、逃がし記号も引用符も含まない語だけであるためである。
-fn 値を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<定数の値, 規約検査Error> {
-    let 内容 = 読み手.読む(Path::new(パス))?;
+fn try_値を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 前置き: &'static str) -> Result<定数の値, 規約検査Error> {
+    let 内容 = 読み手.try_読む(Path::new(パス))?;
     let 行 = 内容.lines().find(|行| 行.trim_start().starts_with(前置き)).ok_or(規約検査Error::定数の宣言が無い { パス, 前置き })?;
     let 値の表記 = 行.trim_start().trim_start_matches(前置き).trim_start();
     if let Some(引用符の後) = 値の表記.strip_prefix('"') {
@@ -59,14 +59,14 @@ fn 値を読む(読み手: &リポジトリの中のソースの読み手, パ�
         return Ok(定数の値::文字列(文字列.to_string()));
     }
     let 数値 = 値の表記.split(';').next().unwrap_or("").trim();
-    数値を読む(数値).map(定数の値::数).map_err(|誤り| 規約検査Error::定数の値を数として読めない {
+    try_数値を読む(数値).map(定数の値::数).map_err(|誤り| 規約検査Error::定数の値を数として読めない {
         パス, 前置き, 文字列: 数値.to_string(), 誤り
     })
 }
 
 /// 数の表記と、`1.0 / 60.0`のような2つの数の商を読む。商を許すのは、基本刻みのように分母で書くのが正本の自然な表記である
 /// 定数を、写しと突き合わせるために小数へ書き直させないためである。
-fn 数値を読む(文字列: &str) -> Result<f64, std::num::ParseFloatError> {
+fn try_数値を読む(文字列: &str) -> Result<f64, std::num::ParseFloatError> {
     match 文字列.split_once('/') {
         Some((分子, 分母)) => Ok(分子.trim().parse::<f64>()? / 分母.trim().parse::<f64>()?),
         None => 文字列.parse::<f64>(),

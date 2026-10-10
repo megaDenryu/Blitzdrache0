@@ -34,16 +34,16 @@ use super::source_lexing;
 use super::violation::違反;
 use tally::検査の集計;
 
-pub fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
+pub fn try_全ファイルを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
-    let ファイル一覧 = scan_scope::走査するファイル一覧を集める(リポジトリ)?;
+    let ファイル一覧 = scan_scope::try_走査するファイル一覧を集める(リポジトリ)?;
     let mut 集計 = 検査の集計::new();
-    for (文字列, 出現箇所一覧) in 出現箇所を集める(読み手, &ファイル一覧)? {
+    for (文字列, 出現箇所一覧) in try_出現箇所を集める(読み手, &ファイル一覧)? {
         集計.文字列1つを見る(&文字列, &出現箇所一覧);
     }
     let mut 違反一覧 = 集計.into違反一覧();
-    違反一覧.extend(builtin_include_bytes::全ファイルを検査する(読み手, &ファイル一覧)?);
-    違反一覧.extend(self_reference::一覧の陳腐化を検査する(読み手)?);
+    違反一覧.extend(builtin_include_bytes::try_全ファイルを検査する(読み手, &ファイル一覧)?);
+    違反一覧.extend(self_reference::try_一覧の陳腐化を検査する(読み手)?);
     Ok(違反一覧)
 }
 
@@ -54,10 +54,10 @@ pub(super) struct 出現箇所 {
     pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元の置き場から解いたファイル
 }
 
-fn 出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査Error> {
+fn try_出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査Error> {
     let mut 出現表: BTreeMap<String, Vec<出現箇所>> = BTreeMap::new();
     for パス in ファイル一覧 {
-        let 内容 = 読み手.読む(パス)?;
+        let 内容 = 読み手.try_読む(パス)?;
         for (文字列, 行番号, 取り込みの引数か, 属性の値) in ファイル内の出現を集める(&内容) {
             出現表.entry(文字列).or_default().push(出現箇所 {
                 パス: パス.to_path_buf(),

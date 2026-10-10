@@ -11,17 +11,17 @@ use super::error::メニューの端末制御Error;
 use super::terminal_session::端末セッション;
 
 /// 対話モードで1件を選ぶ。選ばずに終了したときは`Ok(None)`を返す。
-pub(crate) fn 項目一覧から1件を選ぶ(項目一覧: &[コマンド項目]) -> Result<Option<usize>, メニューの端末制御Error> {
+pub(crate) fn try_項目一覧から1件を選ぶ(項目一覧: &[コマンド項目]) -> Result<Option<usize>, メニューの端末制御Error> {
     if 項目一覧.is_empty() {
         return Ok(None);
     }
-    let mut セッション = 端末セッション::開始する()?;
+    let mut セッション = 端末セッション::try_開始する()?;
     let mut 状態 = メニュー表示状態::new(項目一覧.len());
     loop {
         let 可視行数 = セッション.可視行数();
         状態.表示窓を追従させる(可視行数);
-        セッション.画面を描く(項目一覧, &状態, 可視行数)?;
-        let キー = セッション.キー入力を待つ()?;
+        セッション.try_画面を描く(項目一覧, &状態, 可視行数)?;
+        let キー = セッション.try_キー入力を待つ()?;
         if キー.modifiers.contains(KeyModifiers::CONTROL) && キー.code == KeyCode::Char('c') {
             return Ok(None);
         }

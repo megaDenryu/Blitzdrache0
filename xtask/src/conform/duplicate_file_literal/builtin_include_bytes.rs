@@ -18,10 +18,10 @@ const 定義の文字列: [&str; 2] = ["macro_rules!", concat!("include_", "byte
 const 取り込みの文字列: [&str; 2] = ["use ", concat!("include_", "bytes")];
 const 禁じる理由: &str = "組み込みの取り込みの名前を奪う宣言である(ビルド時の成果物の文字列を許す規則の根拠を壊すため禁じる)";
 
-pub(super) fn 全ファイルを検査する(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<Vec<違反>, 規約検査Error> {
+pub(super) fn try_全ファイルを検査する(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for パス in ファイル一覧 {
-        let 内容 = 読み手.読む(パス)?;
+        let 内容 = 読み手.try_読む(パス)?;
         違反一覧.extend(ファイル1つを検査する(パス, &内容));
     }
     Ok(違反一覧)

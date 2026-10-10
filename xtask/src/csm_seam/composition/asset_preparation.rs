@@ -10,7 +10,7 @@ use super::継ぎ目を見る構図;
 use crate::csm_seam::error::距離区分の継ぎ目の検収Error;
 
 impl 継ぎ目を見る構図 {
-    pub(in crate::csm_seam) fn 要るアセットを用意する(self) -> Result<(), 距離区分の継ぎ目の検収Error> {
+    pub(in crate::csm_seam) fn try_要るアセットを用意する(self) -> Result<(), 距離区分の継ぎ目の検収Error> {
         if self == Self::大規模世界 {
             return Ok(());
         }

@@ -39,7 +39,7 @@ pub(super) fn check参照比較(名前: &str, 観測: &参照比較の観測) ->
     判定名(名前, "CPUの拘束違反の二乗平均平方根").try_有限であることを課す(観測.cpuの拘束違反)
 }
 
-pub(super) fn 一刻みのgpu時間を判定する(一刻み: &布の一刻みのGPU時間) -> Result<(), 判定Error> {
+pub(super) fn try_一刻みのgpu時間を判定する(一刻み: &布の一刻みのGPU時間) -> Result<(), 判定Error> {
     for (パス名, 値) in &一刻み.パス別のp50ミリ秒 {
         判定名("gpu_time", &format!("{パス名}のp50")).try_有限であることを課す(*値)?;
     }

@@ -19,17 +19,17 @@ use super::error::規約検査Error;
 use super::violation::違反;
 use table::束縛番号の組;
 
-pub fn 全束縛番号を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
+pub fn try_全束縛番号を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let mut 違反一覧 = Vec::new();
     for 組 in table::領域ごとの台帳の一覧.iter().copied().flatten() {
-        違反一覧.extend(組1つを検査する(読み手, 組)?);
+        違反一覧.extend(try_組1つを検査する(読み手, 組)?);
     }
     Ok(違反一覧)
 }
 
-fn 組1つを検査する(読み手: &リポジトリの中のソースの読み手, 組: &束縛番号の組) -> Result<Vec<違反>, 規約検査Error> {
-    let 正本の番号 = master_number::正本の束縛番号を読む(読み手, 組.正本パス, 組.正本の前置き)?;
-    let 属性 = shader_attribute::写しの束縛の属性を読む(読み手, 組.写しパス, 組.写しの変数名)?;
+fn try_組1つを検査する(読み手: &リポジトリの中のソースの読み手, 組: &束縛番号の組) -> Result<Vec<違反>, 規約検査Error> {
+    let 正本の番号 = master_number::try_正本の束縛番号を読む(読み手, 組.正本パス, 組.正本の前置き)?;
+    let 属性 = shader_attribute::try_写しの束縛の属性を読む(読み手, 組.写しパス, 組.写しの変数名)?;
     let mut 違反一覧 = Vec::new();
     if 属性.番号 != 正本の番号 {
         違反一覧.push(違反::ファイル単位(

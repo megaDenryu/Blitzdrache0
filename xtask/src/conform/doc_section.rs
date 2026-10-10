@@ -16,13 +16,13 @@ use super::section_reference::節名を抽出する;
 use super::violation::違反;
 use crate::file_scan;
 
-pub fn 全文書を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
+pub fn try_全文書を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {
     let リポジトリ = 読み手.リポジトリ();
     let mut 対象一覧 = file_scan::リポジトリの中の木の下を集める(リポジトリ, &[リポジトリ.文書の置き場().このディレクトリ()], &["md"])?;
     対象一覧.push(file_scan::リポジトリの中のファイルの相対のパス(リポジトリ, リポジトリ.説明書()));
     let mut 違反一覧 = Vec::new();
     for パス in 対象一覧.iter().filter(|パス| 対象文書か(パス)) {
-        let 内容 = 読み手.読む(パス)?;
+        let 内容 = 読み手.try_読む(パス)?;
         違反一覧.extend(検査する(パス, &内容));
     }
     Ok(違反一覧)
