@@ -18,7 +18,7 @@ use crate::walking_direction::歩行方向;
 use crate::旅行者::{旅行者の意図Command, 旅行者の現在地};
 
 fn 現在地(東: f32, 北: f32) -> 旅行者の現在地 {
-    旅行者の現在地::生成する(メートル::new(東), メートル::new(北)).unwrap()
+    旅行者の現在地::new(メートル::new(東), メートル::new(北)).unwrap()
 }
 
 #[test]

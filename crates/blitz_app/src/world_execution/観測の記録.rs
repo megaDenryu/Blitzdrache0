@@ -11,7 +11,7 @@
 
 use std::time::Duration;
 
-use blitz_game::{移動の観測, 移動状態};
+use blitz_game::{移動の観測結果, 移動状態};
 
 use super::instrument::{直前の刻みの移動, 移動の計器};
 use super::query_count_distribution::{問い合わせ件数の分布, 問い合わせ件数の要約};
@@ -48,7 +48,7 @@ impl 移動の観測の記録 {
         }
     }
 
-    pub(super) fn 刻みの観測を記録する(&mut self, 観測: 移動の観測) {
+    pub(super) fn 刻みの観測を記録する(&mut self, 観測: 移動の観測結果) {
         if 観測.完全性で動かなかったか() {
             self.評価が終わらずに動かなかった刻みの数 = self.評価が終わらずに動かなかった刻みの数.saturating_add(1);
         }

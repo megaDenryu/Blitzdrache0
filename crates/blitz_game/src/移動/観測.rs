@@ -11,17 +11,17 @@ use blitz_math::{メートル, メートル毎秒, ワールド, 変位, 大域�
 use super::問い合わせの数::問い合わせ件数;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 移動の観測 {
+pub struct 移動の観測結果 {
     問い合わせ件数: 問い合わせ件数,
     完全性で動かなかったか: bool, // 問い合わせの完全性が評価できない領域を含み、位置も移動状態も動かさなかった刻み
     水平の速さ: メートル毎秒,
 }
 
-impl M不変Data for 移動の観測 {}
-impl MValueObject for 移動の観測 {}
-impl M観測結果 for 移動の観測 {}
+impl M不変Data for 移動の観測結果 {}
+impl MValueObject for 移動の観測結果 {}
+impl M観測結果 for 移動の観測結果 {}
 
-impl 移動の観測 {
+impl 移動の観測結果 {
     /// 移動を行わなかった刻み(タイトルや終了確認の裏)の観測。問い合わせは0件である。
     pub fn 移動を行わなかった刻み() -> Self {
         Self {

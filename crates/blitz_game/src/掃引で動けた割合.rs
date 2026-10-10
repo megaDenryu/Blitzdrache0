@@ -17,15 +17,15 @@ impl MValueObject for 動けた割合 {}
 
 /// 動けた割合として受理できない値の理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 動けた割合エラー {
+pub enum 動けた割合の生成Error {
     範囲外,                               // 0以上1以下の有限値でない
     単精度へ狭められない(単位変換Error), // 倍精度の値を単精度へ狭めた結果が有限でない
 }
 
-impl M不変Data for 動けた割合エラー {}
-impl MValueObject for 動けた割合エラー {}
+impl M不変Data for 動けた割合の生成Error {}
+impl MValueObject for 動けた割合の生成Error {}
 
-impl fmt::Display for 動けた割合エラー {
+impl fmt::Display for 動けた割合の生成Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::範囲外 => write!(formatter, "動けた割合が0以上1以下の有限値でない"),
@@ -34,20 +34,20 @@ impl fmt::Display for 動けた割合エラー {
     }
 }
 
-impl std::error::Error for 動けた割合エラー {}
+impl std::error::Error for 動けた割合の生成Error {}
 
 impl 動けた割合 {
     /// 0以上1以下の有限値だけを受け付ける。
-    pub fn 生成する(値: f32) -> Result<Self, 動けた割合エラー> {
+    pub fn 生成する(値: f32) -> Result<Self, 動けた割合の生成Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(動けた割合エラー::範囲外);
+            return Err(動けた割合の生成Error::範囲外);
         }
         Ok(Self(値))
     }
 
     /// 世界側が答えた倍精度の割合から作る。狭める境界はここ1箇所である。
-    pub fn 倍精度から生成する(値: f64) -> Result<Self, 動けた割合エラー> {
-        let 狭めた = to単精度の無次元量(値).map_err(動けた割合エラー::単精度へ狭められない)?;
+    pub fn from倍精度(値: f64) -> Result<Self, 動けた割合の生成Error> {
+        let 狭めた = to単精度の無次元量(値).map_err(動けた割合の生成Error::単精度へ狭められない)?;
         Self::生成する(狭めた)
     }
 
@@ -73,7 +73,7 @@ mod tests {
     #[test]
     fn 範囲の内側の値を受理する() {
         assert_eq!(動けた割合::生成する(0.25).map(動けた割合::値), Ok(0.25));
-        assert_eq!(動けた割合::倍精度から生成する(1.0).map(動けた割合::値), Ok(1.0));
+        assert_eq!(動けた割合::from倍精度(1.0).map(動けた割合::値), Ok(1.0));
     }
 
     #[test]
@@ -86,8 +86,8 @@ mod tests {
 
     #[test]
     fn 範囲の外と非有限を拒む() {
-        assert_eq!(動けた割合::生成する(1.5), Err(動けた割合エラー::範囲外));
-        assert_eq!(動けた割合::生成する(-0.1), Err(動けた割合エラー::範囲外));
-        assert_eq!(動けた割合::倍精度から生成する(f64::NAN), Err(動けた割合エラー::単精度へ狭められない(単位変換Error::非有限値)));
+        assert_eq!(動けた割合::生成する(1.5), Err(動けた割合の生成Error::範囲外));
+        assert_eq!(動けた割合::生成する(-0.1), Err(動けた割合の生成Error::範囲外));
+        assert_eq!(動けた割合::from倍精度(f64::NAN), Err(動けた割合の生成Error::単精度へ狭められない(単位変換Error::非有限値)));
     }
 }

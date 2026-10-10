@@ -13,16 +13,16 @@ use crate::確定済みの入力::確定済みの操作入力;
 
 /// 胴体を1刻みにどう動かすかの、同じ刻みに届いた命令の全体。水平にどう動くかと、ジャンプするかを持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 胴体の移動の命令の組 {
+pub struct 胴体の移動Commands {
     水平移動の操作: 水平移動の操作,
     ジャンプの操作: ジャンプCommand,
 }
 
-impl M不変Data for 胴体の移動の命令の組 {}
-impl MStateMachineCommandInput for 胴体の移動の命令の組 {}
-impl MCommandTuple for 胴体の移動の命令の組 {}
+impl M不変Data for 胴体の移動Commands {}
+impl MStateMachineCommandInput for 胴体の移動Commands {}
+impl MCommandTuple for 胴体の移動Commands {}
 
-impl 胴体の移動の命令の組 {
+impl 胴体の移動Commands {
     pub fn new(水平移動の操作: 水平移動の操作, ジャンプの操作: ジャンプCommand) -> Self {
         Self { 水平移動の操作, ジャンプの操作 }
     }
@@ -37,7 +37,7 @@ impl 胴体の移動の命令の組 {
         Self::new(水平移動の操作::確定済みの操作入力から変換する(入力), ジャンプCommand::確定済みの操作入力から変換する(入力))
     }
 
-    pub fn 水平移動の操作(&self) -> 水平移動の操作 {
+    pub fn 水平移動Command(&self) -> 水平移動の操作 {
         self.水平移動の操作
     }
 

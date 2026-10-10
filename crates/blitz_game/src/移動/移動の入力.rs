@@ -9,15 +9,15 @@ use blitz_math::秒;
 use crate::前へ進む向き::前へ進む向きの方位角;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 胴体の移動の状態遷移パラメータ {
+pub struct 胴体の移動の状態遷移Parameter {
     刻み: 秒,
     前へ進む向き: 前へ進む向きの方位角,
 }
 
-impl M不変Data for 胴体の移動の状態遷移パラメータ {}
-impl MParameter for 胴体の移動の状態遷移パラメータ {}
+impl M不変Data for 胴体の移動の状態遷移Parameter {}
+impl MParameter for 胴体の移動の状態遷移Parameter {}
 
-impl 胴体の移動の状態遷移パラメータ {
+impl 胴体の移動の状態遷移Parameter {
     pub fn new(刻み: 秒, 前へ進む向き: 前へ進む向きの方位角) -> Self {
         Self { 刻み, 前へ進む向き }
     }

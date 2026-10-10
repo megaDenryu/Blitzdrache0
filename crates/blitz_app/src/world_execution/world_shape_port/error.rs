@@ -3,7 +3,7 @@
 
 use blitz_engine::static_shape::index::静的世界の候補の選別Error;
 use blitz_engine::world_shape_query::世界の形への問い合わせError;
-use blitz_game::動けた割合エラー;
+use blitz_game::動けた割合の生成Error;
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 世界の形を尋ねる口の実装Error {
@@ -12,5 +12,5 @@ pub(crate) enum 世界の形を尋ねる口の実装Error {
     #[error("世界の形への問い合わせが失敗した: {0}")]
     問い合わせが失敗した(#[from] 世界の形への問い合わせError),
     #[error("世界の形が答えた動けた割合をゲームの語彙へ写せない: {0}")]
-    動けた割合を写せない(#[from] 動けた割合エラー),
+    動けた割合を写せない(#[from] 動けた割合の生成Error),
 }

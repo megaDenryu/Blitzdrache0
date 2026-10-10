@@ -12,10 +12,10 @@ use blitz_math::{メートル毎秒, ワールド, 変位};
 
 use super::世界の軸の倒し量::世界の軸で見た倒し量;
 use super::動き方::移動状態;
-use super::移動の入力::胴体の移動の状態遷移パラメータ;
+use super::移動の入力::胴体の移動の状態遷移Parameter;
 use super::胴体の移動の規則::胴体の移動;
 use super::速度::胴体の速度;
-use crate::操作意図の命令::胴体の移動の命令の組;
+use crate::操作意図の命令::胴体の移動Commands;
 
 // この刻みに掃引する動き。
 #[derive(Clone, PartialEq)]
@@ -43,8 +43,8 @@ impl 望みの動き {
 }
 
 impl 胴体の移動 {
-    pub(crate) fn calc望みの動き(&self, 状態: 移動状態, 操作: &胴体の移動の命令の組, 入力: &胴体の移動の状態遷移パラメータ) -> 望みの動き {
-        let 水平移動 = 操作.水平移動の操作();
+    pub(crate) fn calc望みの動き(&self, 状態: 移動状態, 操作: &胴体の移動Commands, 入力: &胴体の移動の状態遷移Parameter) -> 望みの動き {
+        let 水平移動 = 操作.水平移動Command();
         let 倒し = 世界の軸で見た倒し量::new(水平移動.前後左右の操作量(), 入力.前へ進む向き());
         match 状態 {
             移動状態::接地中 { 接地面の単位法線 } => {

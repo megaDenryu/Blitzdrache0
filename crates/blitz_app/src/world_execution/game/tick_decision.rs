@@ -7,7 +7,7 @@
 //! 「まだ決まっていない」を値の不在や偶然の値に密輸すると、処理位置の順序の誤りが黙って通るためである。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断13」。
 
-use blitz_game::{ゲームの操作意図, 胴体の移動の命令の組, 胴体の移動の状態遷移パラメータ};
+use blitz_game::{ゲームの操作意図, 胴体の移動Commands, 胴体の移動の状態遷移Parameter};
 
 pub(in crate::world_execution) enum この刻みで規則が行うこと {
     まだ決まっていない,                         // 処理位置の並びの先頭から操作入力の適用と操作で決まる状態遷移の処理位置までの値
@@ -20,8 +20,8 @@ pub(in crate::world_execution) enum この刻みで規則が行うこと {
 /// 2つを別の位置で渡すのは、状態遷移が命令の組をコマンドの位置で受け、状態遷移パラメータへ混ぜないためである(設計オントロジー 3.5.1)。
 #[derive(Clone, Copy)]
 pub(in crate::world_execution) struct この刻みの移動の入力 {
-    pub(in crate::world_execution) 操作: 胴体の移動の命令の組,
-    pub(in crate::world_execution) 状態遷移パラメータ: 胴体の移動の状態遷移パラメータ,
+    pub(in crate::world_execution) 操作: 胴体の移動Commands,
+    pub(in crate::world_execution) 状態遷移パラメータ: 胴体の移動の状態遷移Parameter,
 }
 
 impl この刻みで規則が行うこと {

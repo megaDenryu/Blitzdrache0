@@ -8,14 +8,14 @@ use blitz_math::大域ワールド位置;
 
 /// 目的地への到達の判定が受け取る状態遷移パラメータ。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 到達の判定の状態遷移パラメータ {
+pub struct 到達の判定の状態遷移Parameter {
     プレイヤーの大域位置: 大域ワールド位置,
 }
 
-impl M不変Data for 到達の判定の状態遷移パラメータ {}
-impl MParameter for 到達の判定の状態遷移パラメータ {}
+impl M不変Data for 到達の判定の状態遷移Parameter {}
+impl MParameter for 到達の判定の状態遷移Parameter {}
 
-impl 到達の判定の状態遷移パラメータ {
+impl 到達の判定の状態遷移Parameter {
     /// 今のプレイヤーの大域位置から組む。
     pub fn new(プレイヤーの大域位置: 大域ワールド位置) -> Self {
         Self { プレイヤーの大域位置 }

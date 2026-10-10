@@ -3,7 +3,7 @@
 //! 直前の描画のカメラ・評価が終わらずに保った描画の数である。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断13」
 
-use blitz_game::{移動の観測, 移動状態, 遮蔽の判定};
+use blitz_game::{移動の観測結果, 移動状態, 遮蔽の判定};
 use blitz_math::メートル;
 
 use super::camera_system::カメラの系統;
@@ -25,7 +25,7 @@ pub(crate) struct 移動の計器 {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum 直前の刻みの移動 {
     まだ刻んでいない,
-    刻んだ { 観測: 移動の観測 },
+    刻んだ { 観測: 移動の観測結果 },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
