@@ -63,7 +63,7 @@ export const 音色を持つ楽器一覧: readonly 楽器[] = [
 ]
 
 // 楽器の音の種類とは、楽器が音高を持つ音源か打楽器の音源かの区別のことである。値の名前はRustの正本
-// `楽器の音の種類`(crates/editor_server/src/resource/music/instrument.rs)と揃え、区別そのものは別の表を持たずに
+// `楽器の音Kind`(crates/editor_server/src/resource/music/instrument.rs)と揃え、区別そのものは別の表を持たずに
 // 上の音色の対応表の鳴らし方から導く。楽器を足せば対応表の網羅でコンパイルが落ちるため、区別も必ず追随する。
 type 楽器の音Kind = '音高' | '打楽器'
 
