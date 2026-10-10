@@ -92,7 +92,7 @@ impl 束縛の割り当て {
     }
 
     /// 反例の再現の材料へ入れる、束縛変数の名前と概念の表記の対の並び。
-    pub fn 再現の材料へ写す(&self) -> Vec<(String, String)> {
+    pub fn to再現の材料(&self) -> Vec<(String, String)> {
         self.対応.iter().map(|(束縛, 概念)| (束縛.名前().to_string(), 概念.表記())).collect()
     }
 }

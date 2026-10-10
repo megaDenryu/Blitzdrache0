@@ -26,7 +26,7 @@ impl 割り当てごとの検証結果一覧 {
 
     /// 存在が1件で成立したときの証拠を組む。どの割り当てで成立したかを説明へ残す。
     pub(super) fn 存在の証拠を組む(&self, 本体の説明: &str, 割り当て: &束縛の割り当て) -> 証拠 {
-        let 材料 = 割り当て.再現の材料へ写す().into_iter().map(|(名前, 値)| format!("?{名前}={値}")).collect::<Vec<String>>().join(", ");
+        let 材料 = 割り当て.to再現の材料().into_iter().map(|(名前, 値)| format!("?{名前}={値}")).collect::<Vec<String>>().join(", ");
         証拠::new(
             self.方式,
             self.検証結果一覧.len(),

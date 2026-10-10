@@ -25,7 +25,7 @@ impl 未検証の地図 {
     /// 4つの不変条件を確かめ、通り口の一覧と一緒に地図にする。最初に見つけた破れを失敗として返す。
     pub(super) fn try_into地点と経路のグラフ(self) -> Result<地点と経路のグラフ, 地図の生成Error> {
         self.check区域どうしが重ならないこと()?;
-        let 通り口一覧 = self.つながり.経路_iter().map(|経路| self.経路を確かめる(経路)).collect::<Result<Vec<_>, _>>()?;
+        let 通り口一覧 = self.つながり.経路_iter().map(|経路| self.check経路(経路)).collect::<Result<Vec<_>, _>>()?;
         通り口どうしの重なりを確かめる(&通り口一覧)?;
         Ok(地点と経路のグラフ::from確かめた部品(self.つながり, 通り口一覧))
     }
@@ -46,7 +46,7 @@ impl 未検証の地図 {
     }
 
     // 経路1本の両端・種類と予定・通り口を確かめ、確かめた通り口にする。
-    fn 経路を確かめる(&self, 経路: 経路Ref<'_>) -> Result<確かめた通り口, 地図の生成Error> {
+    fn check経路(&self, 経路: 経路Ref<'_>) -> Result<確かめた通り口, 地図の生成Error> {
         let 識別子 = 経路の識別子::from確かめた図式の識別子(経路.id().clone());
         let (一方, もう一方) = 経路.endpoints();
         if 一方.id() == もう一方.id() {
