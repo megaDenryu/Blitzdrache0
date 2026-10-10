@@ -56,7 +56,7 @@ impl テクスチャミラー {
 
     // 差分1件を鏡へ反映し、レンダラーへ送る更新を作る。鏡の寸法と同じ全体の差分と、鏡のある画像への部分の差分は部分の書き換えになり、それ以外は登録になる。
     fn try_反映して更新を作る(&mut self, id: egui::TextureId, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
-        let パッチ = 画像の部分更新::new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
+        let パッチ = 画像の部分更新::try_new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
         let 識別子 = テクスチャ識別子の変換::to_uiテクスチャid(id);
         let 書き込み位置 = match (差分.pos, self.表.get(&id)) {
             (Some(位置), Some(_)) => Some(位置),

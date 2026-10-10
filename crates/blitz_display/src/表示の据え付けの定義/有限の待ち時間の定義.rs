@@ -27,7 +27,7 @@ impl MValueObject for 有限の待ち時間Error {}
 
 impl 有限の待ち時間 {
     /// ゼロとDuration::MAXを拒んで有限の待ち時間を作る。
-    pub fn new(長さ: Duration) -> Result<Self, 有限の待ち時間Error> {
+    pub fn try_new(長さ: Duration) -> Result<Self, 有限の待ち時間Error> {
         if 長さ.is_zero() {
             return Err(有限の待ち時間Error::ゼロの待ち時間);
         }

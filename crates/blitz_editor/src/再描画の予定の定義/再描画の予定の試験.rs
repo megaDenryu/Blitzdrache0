@@ -23,7 +23,7 @@ fn 落ち着いた予定() -> (再描画の予定, Instant) {
 }
 
 fn 待つ(秒: u64) -> 再描画の要求 {
-    再描画の要求::待つ(有限の待ち時間::new(Duration::from_secs(秒)).unwrap())
+    再描画の要求::待つ(有限の待ち時間::try_new(Duration::from_secs(秒)).unwrap())
 }
 
 #[test]

@@ -41,7 +41,7 @@ impl MValueObject for 論理座標の矩形Error {}
 
 impl 論理座標の矩形 {
     /// eguiの論理座標の矩形(最小の角が左上、最大の角が右下)から作る。角の座標のどれかが非数なら拒む。
-    pub fn from_eguiの矩形(eguiの矩形: egui::Rect) -> Result<Self, 論理座標の矩形Error> {
+    pub fn try_from_eguiの矩形(eguiの矩形: egui::Rect) -> Result<Self, 論理座標の矩形Error> {
         let 角の座標 = [eguiの矩形.min.x, eguiの矩形.min.y, eguiの矩形.max.x, eguiの矩形.max.y];
         if 角の座標.iter().any(|座標| 座標.is_nan()) {
             return Err(論理座標の矩形Error::非数の座標(eguiの矩形));

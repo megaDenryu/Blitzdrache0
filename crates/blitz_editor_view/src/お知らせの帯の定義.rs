@@ -79,7 +79,7 @@ impl お知らせの帯 {
         let Some(消える時刻) = self.出しているお知らせ.as_ref().and_then(お知らせ::消える時刻) else {
             return 再描画の要求::要求なし;
         };
-        match 有限の待ち時間::new(消える時刻.saturating_duration_since(今)) {
+        match 有限の待ち時間::try_new(消える時刻.saturating_duration_since(今)) {
             Ok(待ち時間) => 再描画の要求::待つ(待ち時間),
             Err(有限の待ち時間Error::ゼロの待ち時間) => 再描画の要求::直ちに,
             Err(有限の待ち時間Error::最大の待ち時間) => 再描画の要求::要求なし,

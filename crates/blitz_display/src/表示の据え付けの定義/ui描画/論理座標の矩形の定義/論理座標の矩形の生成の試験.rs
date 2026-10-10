@@ -9,13 +9,13 @@ use super::{論理座標の矩形, 論理座標の矩形Error};
 fn 非数の座標を持つ矩形は型付きのエラーで拒む() {
     for 角の座標 in [[f32::NAN, 0.0, 10.0, 10.0], [0.0, f32::NAN, 10.0, 10.0], [0.0, 0.0, f32::NAN, 10.0], [0.0, 0.0, 10.0, f32::NAN]] {
         let eguiの矩形 = egui::Rect::from_min_max(egui::pos2(角の座標[0], 角の座標[1]), egui::pos2(角の座標[2], 角の座標[3]));
-        assert!(matches!(論理座標の矩形::from_eguiの矩形(eguiの矩形), Err(論理座標の矩形Error::非数の座標(_))), "{角の座標:?}");
+        assert!(matches!(論理座標の矩形::try_from_eguiの矩形(eguiの矩形), Err(論理座標の矩形Error::非数の座標(_))), "{角の座標:?}");
     }
 }
 
 #[test]
 fn クリップしないことを表す無限大の矩形はウィンドウ全体へ切り詰める() {
-    let 論理 = 論理座標の矩形::from_eguiの矩形(egui::Rect::EVERYTHING).unwrap_or_else(|誤り| panic!("無限大の矩形を拒んだ: {誤り}"));
+    let 論理 = 論理座標の矩形::try_from_eguiの矩形(egui::Rect::EVERYTHING).unwrap_or_else(|誤り| panic!("無限大の矩形を拒んだ: {誤り}"));
     let Some(決めた矩形) = 論理.calcウィンドウの中のシーンを描く矩形(点あたり画素数::from_eguiの実行の倍率(1.5), ウィンドウ寸法::new(800, 600)) else {
         panic!("無限大の矩形でシーンを描く矩形が決まらなかった");
     };
