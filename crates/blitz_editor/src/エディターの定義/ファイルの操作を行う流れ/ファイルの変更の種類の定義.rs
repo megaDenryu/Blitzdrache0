@@ -9,17 +9,17 @@ use blitz_editor_view::ファイルの操作Result;
 
 /// ファイルの変更の種類とは、1つの操作が開いているファイルを、別のファイルへ替えたか、範囲を変えたか、筆の仮の地形どおりに変えたか(筆が適用した範囲の列を持ち、適用しなかったなら空である)、絵の変わらない形で変えたか(または変えなかったか)の区別のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) enum ファイルの変更の種類 {
+pub(crate) enum ファイルの変更Kind {
     ファイルが替わった,
     範囲が変わった(Vec<チャンク編集の変更の範囲>),
     筆の仮の地形どおりに変わった(Vec<チャンク編集の変更の範囲>),
     絵は変わらない,
 }
 
-impl M不変Data for ファイルの変更の種類 {}
-impl MValueObject for ファイルの変更の種類 {}
+impl M不変Data for ファイルの変更Kind {}
+impl MValueObject for ファイルの変更Kind {}
 
-impl ファイルの変更の種類 {
+impl ファイルの変更Kind {
     /// ファイルを開いたか閉じたならファイルが替わり、ほかの結果では絵は変わらない。
     pub(crate) fn fromファイルの操作の結果(結果: &ファイルの操作Result<世界のファイルの読み込みError>) -> Self {
         match 結果 {

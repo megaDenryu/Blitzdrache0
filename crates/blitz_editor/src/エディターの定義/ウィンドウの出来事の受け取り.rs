@@ -18,7 +18,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow};
 
 use super::エディター;
-use super::ファイルの操作を行う流れ::ファイルの変更の種類;
+use super::ファイルの操作を行う流れ::ファイルの変更Kind;
 use super::編集の入力の定義::道路の出来事Result;
 use crate::エディターの描画エラーの定義::エディターの描画Error;
 use crate::シーンビューの定義::{ウィンドウイベントの結果, シーンビューのイベント};
@@ -85,7 +85,7 @@ impl エディター {
         match 結果 {
             道路の出来事Result::絵は変わらない => return Ok(()),
             道路の出来事Result::絵が変わる => {}
-            道路の出来事Result::ファイルの範囲を変えた(範囲) => self.ファイルを変えた後に絵と題名を揃える(ファイルの変更の種類::範囲が変わった(vec![範囲]), 今)?,
+            道路の出来事Result::ファイルの範囲を変えた(範囲) => self.ファイルを変えた後に絵と題名を揃える(ファイルの変更Kind::範囲が変わった(vec![範囲]), 今)?,
         }
         self.予定.on絵を変える出来事(今);
         Ok(())
