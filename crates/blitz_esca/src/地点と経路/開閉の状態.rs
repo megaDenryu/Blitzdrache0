@@ -26,7 +26,7 @@ use super::開閉の出来事::経路の開閉Event;
 use super::開閉の命令::経路の開閉Command;
 use super::開閉の状態の指定::経路の開閉の状態Parameter;
 use super::開閉の規則::経路の開閉の規則;
-use crate::transition_parameter::状態遷移パラメータ;
+use crate::transition_parameter::状態遷移Parameter;
 
 /// 閉じている経路の集合。集合に無い地図の経路は開いている。フィールドは私有であり、規則が地図で確かめる口を通らずには作れない。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -87,7 +87,7 @@ impl 経路の開閉の状態 {
         self,
         命令: &経路の開閉Command,
         規則: &経路の開閉の規則,
-        パラメータ: 状態遷移パラメータ,
+        パラメータ: 状態遷移Parameter,
     ) -> Result<状態遷移成功結果<経路の開閉の状態, 経路の開閉Event>, 状態遷移失敗結果<経路の開閉の状態, Infallible>> {
         if let Err(失敗) = 規則.check状態と命令が指す経路(&self, 命令) {
             panic!("経路の開閉の状態遷移が規則の地図に無い経路を受け取った(状態と命令が指す経路は、規則の地図に在る封鎖できる経路でなければならない): {失敗}");
@@ -119,4 +119,4 @@ impl 経路の開閉の状態 {
 }
 
 // 開閉を状態遷移させる が状態遷移の役割(MModelState・MCommand・MStateMachineReadOnlyInput から MModelState・MModelEvent、失敗しない)を満たすことをコンパイラに確かめさせる。
-const _: M状態遷移関数<経路の開閉の状態, 経路の開閉Command, 経路の開閉の規則, 状態遷移パラメータ, 経路の開閉Event, std::convert::Infallible> = M状態遷移関数::new(経路の開閉の状態::開閉を状態遷移させる);
+const _: M状態遷移関数<経路の開閉の状態, 経路の開閉Command, 経路の開閉の規則, 状態遷移Parameter, 経路の開閉Event, std::convert::Infallible> = M状態遷移関数::new(経路の開閉の状態::開閉を状態遷移させる);

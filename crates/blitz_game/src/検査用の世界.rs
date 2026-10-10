@@ -78,14 +78,14 @@ impl 平面と段と壁の世界 {
 }
 
 impl 世界の形を尋ねる口 for 平面と段と壁の世界 {
-    type 問い合わせエラー = std::convert::Infallible;
+    type 問い合わせError = std::convert::Infallible;
 
-    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         let 両端 = [成分(胴体.軸の下端の大域位置()), 成分(胴体.軸の上端の大域位置())];
         Ok(self.calc答え(&両端, f64::from(胴体.半径().値()), 変位の成分(掃引の変位)))
     }
 
-    fn try_find掃引した球が最初に触れる面(&mut self, 中心: 大域ワールド位置, 半径: メートル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した球が最初に触れる面(&mut self, 中心: 大域ワールド位置, 半径: メートル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         Ok(self.calc答え(&[成分(中心)], f64::from(半径.値()), 変位の成分(掃引の変位)))
     }
 }

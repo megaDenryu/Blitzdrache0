@@ -7,15 +7,15 @@ use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置, �
 pub(super) struct 常に半分で触れる口;
 
 impl 世界の形を尋ねる口 for 常に半分で触れる口 {
-    type 問い合わせエラー = std::convert::Infallible;
+    type 問い合わせError = std::convert::Infallible;
 
-    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         self.try_find掃引した球が最初に触れる面(胴体.足元の位置(), 胴体.半径(), 掃引の変位)
     }
 
-    fn try_find掃引した球が最初に触れる面(&mut self, 中心: 大域ワールド位置, _半径: メートル, _掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した球が最初に触れる面(&mut self, 中心: 大域ワールド位置, _半径: メートル, _掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         let 法線 = 方向::try_new(0.0, 0.0, -1.0).unwrap_or_else(|誤り| panic!("検査の法線を作れない: {誤り}"));
-        let 割合 = 動けた割合::生成する(0.5).unwrap_or_else(|誤り| panic!("検査の割合を作れない: {誤り}"));
+        let 割合 = 動けた割合::try_new(0.5).unwrap_or_else(|誤り| panic!("検査の割合を作れない: {誤り}"));
         Ok(掃引の答え::new(掃引が最初に触れる面::触れる(掃引の接触::new(割合, 中心, 法線)), 掃引の完全性::対象範囲を完全に評価できた))
     }
 }
@@ -24,13 +24,13 @@ impl 世界の形を尋ねる口 for 常に半分で触れる口 {
 pub(super) struct 常に評価できない口;
 
 impl 世界の形を尋ねる口 for 常に評価できない口 {
-    type 問い合わせエラー = std::convert::Infallible;
+    type 問い合わせError = std::convert::Infallible;
 
-    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した胴体が最初に触れる面(&mut self, 胴体: 胴体カプセル, 掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         self.try_find掃引した球が最初に触れる面(胴体.足元の位置(), 胴体.半径(), 掃引の変位)
     }
 
-    fn try_find掃引した球が最初に触れる面(&mut self, _中心: 大域ワールド位置, _半径: メートル, _掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせエラー> {
+    fn try_find掃引した球が最初に触れる面(&mut self, _中心: 大域ワールド位置, _半径: メートル, _掃引の変位: 変位<ワールド>) -> Result<掃引の答え, Self::問い合わせError> {
         Ok(掃引の答え::new(掃引が最初に触れる面::何にも触れない, 掃引の完全性::評価できない領域を含む))
     }
 }

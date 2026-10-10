@@ -10,7 +10,7 @@ use std::sync::Arc;
 use blitz_math::{メートル, 秒};
 
 use crate::elapsed_time::経過時間;
-use crate::transition_parameter::状態遷移パラメータ;
+use crate::transition_parameter::状態遷移Parameter;
 use crate::地点と経路::地点と経路の図式::地点Id;
 use crate::地点と経路::{区域, 区域Parameter, 区域の空間制約, 区域の頂点, 地点, 地点と経路のグラフ, 地点と経路の図式, 経路の開閉の規則};
 use crate::居場所::旅行者の居場所;
@@ -88,6 +88,6 @@ pub fn 現在地(東: f32, 北: f32) -> 旅行者の現在地 {
 }
 
 /// 世界の始まりから、与えた秒数だけ進む状態遷移パラメータ。
-pub fn 経過(秒数: f32) -> 状態遷移パラメータ {
-    状態遷移パラメータ::最初の刻みを生成する(世界の時刻::世界の始まり(), 経過時間::new(秒::new(秒数)).expect("有限な0以上の秒数は経過時間になるべきである"))
+pub fn 経過(秒数: f32) -> 状態遷移Parameter {
+    状態遷移Parameter::最初の刻みを生成する(世界の時刻::世界の始まり(), 経過時間::new(秒::new(秒数)).expect("有限な0以上の秒数は経過時間になるべきである"))
 }

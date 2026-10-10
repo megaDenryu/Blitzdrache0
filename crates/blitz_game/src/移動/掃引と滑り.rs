@@ -16,7 +16,7 @@ use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
 use super::問い合わせの数::問い合わせ件数;
 use super::接地判定::接地の規則;
-use super::滑りの答えの型::{壁のような面への接触, 滑りの答え, 滑りの結果};
+use super::滑りの答えの型::{壁のような面への接触, 滑りResult, 滑りの結果};
 use super::速度::胴体の速度;
 use crate::世界の形::世界の形を尋ねる口;
 use crate::完全性::掃引の完全性;
@@ -34,12 +34,12 @@ pub(crate) struct 掃引と滑りの反復 {
     壁のような面への接触: 壁のような面への接触,
 }
 
-enum 反復の続き {
+enum 反復の続きResult {
     続ける,
-    打ち切る(滑りの答え),
+    打ち切る(滑りResult),
 }
 
-impl MResult for 反復の続き {}
+impl MResult for 反復の続きResult {}
 
 impl 掃引と滑りの反復 {
     pub(crate) fn from足元と変位と速度と接地(足元: 大域ワールド位置, 変位: 変位<ワールド>, 速度: 胴体の速度, 接地: 接地の規則) -> Self {
@@ -55,23 +55,23 @@ impl 掃引と滑りの反復 {
     }
 
     // 残りが尽きるか上限の回数に達するまで掃引を繰り返す。零の変位では1件も問い合わせない。
-    pub(crate) fn 上限まで反復する<口: 世界の形を尋ねる口 + ?Sized>(mut self, 口: &mut 口, 上限: u32) -> Result<滑りの答え, 口::問い合わせエラー> {
+    pub(crate) fn 上限まで反復する<口: 世界の形を尋ねる口 + ?Sized>(mut self, 口: &mut 口, 上限: u32) -> Result<滑りResult, 口::問い合わせError> {
         for _ in 0..上限 {
             if self.残りの変位.零か() {
                 break;
             }
-            if let 反復の続き::打ち切る(答え) = self.一回掃引する(口)? {
+            if let 反復の続きResult::打ち切る(答え) = self.一回掃引する(口)? {
                 return Ok(答え);
             }
         }
-        Ok(滑りの答え::動いた(滑りの結果::new(self.足元, self.速度, self.件数, self.壁のような面への接触)))
+        Ok(滑りResult::動いた(滑りの結果::new(self.足元, self.速度, self.件数, self.壁のような面への接触)))
     }
 
-    fn 一回掃引する<口: 世界の形を尋ねる口 + ?Sized>(&mut self, 口: &mut 口) -> Result<反復の続き, 口::問い合わせエラー> {
+    fn 一回掃引する<口: 世界の形を尋ねる口 + ?Sized>(&mut self, 口: &mut 口) -> Result<反復の続きResult, 口::問い合わせError> {
         let 答え = 口.try_find掃引した胴体が最初に触れる面(胴体カプセル::from足元の位置(self.足元), self.残りの変位)?;
         self.件数 = self.件数.calc一件数えた件数();
         if 答え.完全性() == 掃引の完全性::評価できない領域を含む {
-            return Ok(反復の続き::打ち切る(滑りの答え::評価できない領域を含んだ { 件数: self.件数 }));
+            return Ok(反復の続きResult::打ち切る(滑りResult::評価できない領域を含んだ { 件数: self.件数 }));
         }
         match 答え.面() {
             掃引が最初に触れる面::何にも触れない => {
@@ -80,7 +80,7 @@ impl 掃引と滑りの反復 {
             }
             掃引が最初に触れる面::触れる(接触) => self.触れた面に沿わせる(接触),
         }
-        Ok(反復の続き::続ける)
+        Ok(反復の続きResult::続ける)
     }
 
     fn 触れた面に沿わせる(&mut self, 接触: 掃引の接触) {

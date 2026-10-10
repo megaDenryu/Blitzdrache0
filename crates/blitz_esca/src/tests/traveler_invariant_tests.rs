@@ -10,7 +10,7 @@ use blitz_design::M状態遷移関数;
 use blitz_math::{メートル, メートル毎秒};
 
 use super::一つの区域の試料::{現在地, 経過, 長方形の端};
-use crate::transition_parameter::状態遷移パラメータ;
+use crate::transition_parameter::状態遷移Parameter;
 use crate::traveler_error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
 use crate::walking_direction::歩行方向;
 use crate::居場所::旅行者の居場所;
@@ -61,7 +61,7 @@ fn 歩行の状態遷移_有限な速さと経過時間の積が表現範囲を�
 
 #[test]
 fn 状態遷移関数の役割_失敗しない状態遷移を役割を通して呼ぶと次の居場所を返す() {
-    let 状態遷移: M状態遷移関数<旅行者の居場所, 旅行者の意図Command, 歩行の状態遷移の規則, 状態遷移パラメータ, 旅行者Event, Infallible> = M状態遷移関数::new(旅行者の居場所::歩行を状態遷移させる);
+    let 状態遷移: M状態遷移関数<旅行者の居場所, 旅行者の意図Command, 歩行の状態遷移の規則, 状態遷移Parameter, 旅行者Event, Infallible> = M状態遷移関数::new(旅行者の居場所::歩行を状態遷移させる);
     let 規則 = 広い広場().歩行の規則を組む(歩行の規則::new(メートル毎秒::new(2.0)).expect("有限な正の速さは規則になるべきである"));
     let 成功 = match 状態遷移.呼び出す(広い広場().広場の居場所(現在地(-4.0, 7.0)), &旅行者の意図Command::歩く { 方向: 歩行方向::北() }, &規則, 経過(1.0)) {
         Ok(成功) => 成功,

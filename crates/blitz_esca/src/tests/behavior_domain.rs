@@ -15,7 +15,7 @@ use blitz_design_verification::{探索が組んだ状態遷移モデルと網羅
 use super::behavior_landmark::広場の端のメートル;
 use super::behavior_naming::{旅行者の意図を名指す, 旅行者の現在地を名指す};
 use super::一つの区域の試料::{経過, 長方形の端};
-use crate::transition_parameter::状態遷移パラメータ;
+use crate::transition_parameter::状態遷移Parameter;
 use crate::walking_direction::歩行方向;
 use crate::居場所::旅行者の居場所;
 use crate::旅行者::{旅行者の意図Command, 旅行者の現在地, 歩行の規則};
@@ -28,7 +28,7 @@ const 一回の状態遷移の秒数: f32 = 1.0;
 pub struct 旅行者の歩行を数え上げる領域 {
     広場: 長方形の端,
     規則: 歩行の状態遷移の規則,
-    パラメータ: 状態遷移パラメータ,
+    パラメータ: 状態遷移Parameter,
 }
 
 impl 旅行者の歩行を数え上げる領域 {

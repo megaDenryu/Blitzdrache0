@@ -18,7 +18,7 @@ use super::開閉の予定::経路の開閉;
 use super::開閉の命令::経路の開閉Command;
 use super::開閉の状態::経路の開閉の状態;
 use super::開閉の状態の指定::経路の開閉の状態Parameter;
-use crate::transition_parameter::状態遷移パラメータ;
+use crate::transition_parameter::状態遷移Parameter;
 
 /// 開閉の状態遷移の規則。
 #[derive(Clone)]
@@ -111,7 +111,7 @@ impl 経路の開閉の規則 {
     /// 状態遷移パラメータの刻みに来た時刻の予定が起こす変化を、同じ経路の中では時刻の順に並べて返す。
     /// 経路どうしの順は結果に効かない(経路1本の変化は他の経路の開閉を読まない)ため、地図が経路を並べる順のままにする。
     /// 刻みごとに呼ばれるため、経路を並べ替えず、変化の無い経路については識別子を作らない。
-    pub(super) fn この刻みに時刻が起こす変化一覧(&self, パラメータ: 状態遷移パラメータ) -> Vec<経路の開閉の変化> {
+    pub(super) fn この刻みに時刻が起こす変化一覧(&self, パラメータ: 状態遷移Parameter) -> Vec<経路の開閉の変化> {
         let mut 変化一覧 = Vec::new();
         for (図式の識別子, 予定) in self.地図.iter封鎖できる経路と予定() {
             for 変わる先 in 予定.iterこの刻みに来る変化(パラメータ) {

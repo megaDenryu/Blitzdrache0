@@ -13,15 +13,15 @@ use crate::時刻::{世界の時刻, 世界の時刻の生成Error};
 
 /// 状態遷移関数へ渡す必須入力の束。この刻みが進める経過時間と、この刻みが始まった世界の時刻を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 状態遷移パラメータ {
+pub struct 状態遷移Parameter {
     経過時間: 経過時間,
     刻みの始まりの時刻: 世界の時刻,
 }
 
-impl M不変Data for 状態遷移パラメータ {}
-impl MParameter for 状態遷移パラメータ {}
+impl M不変Data for 状態遷移Parameter {}
+impl MParameter for 状態遷移Parameter {}
 
-impl 状態遷移パラメータ {
+impl 状態遷移Parameter {
     /// 世界の始まりの時刻から始まり、与えた経過時間だけ進む最初の刻み。2つ目からの刻みは `次の刻みへ進める` で作る。
     pub fn 最初の刻みを生成する(世界の始まりの時刻: 世界の時刻, 経過時間: 経過時間) -> Self {
         Self {

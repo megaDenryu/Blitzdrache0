@@ -8,12 +8,12 @@ use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 use super::問い合わせの数::問い合わせ件数;
 use super::速度::胴体の速度;
 
-pub(crate) enum 滑りの答え {
+pub(crate) enum 滑りResult {
     動いた(滑りの結果),
     評価できない領域を含んだ { 件数: 問い合わせ件数 },
 }
 
-impl MResult for 滑りの答え {}
+impl MResult for 滑りResult {}
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 滑りの結果 {

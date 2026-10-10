@@ -32,7 +32,7 @@ pub mod 経路の開閉と旅行者の歩行;
 mod tests;
 
 pub use elapsed_time::{経過時間, 経過時間の生成Error};
-pub use transition_parameter::状態遷移パラメータ;
+pub use transition_parameter::状態遷移Parameter;
 pub use traveler_error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
 pub use walking_direction::歩行方向;
 pub use キーボードの入力::キーボード歩行入力;
@@ -41,5 +41,5 @@ pub use 旅行者::{旅行者Event, 旅行者の意図Command, 旅行者の現�
 pub use 時刻::{世界の時刻, 世界の時刻の生成Error};
 pub use 歩行の状態遷移::{旅行者の描画位置, 歩行の状態遷移の規則};
 pub use 経路の開閉と旅行者の歩行::{
-    経路の開閉と旅行者の歩行Event, 経路の開閉と旅行者の歩行の更新への入力, 経路の開閉と旅行者の歩行の状態, 経路の開閉と旅行者の歩行の規則
+    経路の開閉と旅行者の歩行Event, 経路の開閉と旅行者の歩行の更新Commands, 経路の開閉と旅行者の歩行の状態, 経路の開閉と旅行者の歩行の規則
 };

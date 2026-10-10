@@ -18,7 +18,7 @@ impl MCommand for ジャンプCommand {}
 
 impl ジャンプCommand {
     /// ジャンプを押した瞬間ならジャンプする、そうでなければジャンプしないである。
-    pub fn 確定済みの操作入力から変換する(入力: &確定済みの操作入力) -> Self {
+    pub fn from確定済みの操作入力(入力: &確定済みの操作入力) -> Self {
         if 入力.押した瞬間の操作().ジャンプ操作を押した瞬間か() {
             Self::ジャンプする
         } else {
@@ -35,5 +35,5 @@ impl ジャンプCommand {
     }
 }
 
-// 確定済みの操作入力から変換する が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<確定済みの操作入力, ジャンプCommand> = M解釈関数::生成する(ジャンプCommand::確定済みの操作入力から変換する);
+// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
+const _: M解釈関数<確定済みの操作入力, ジャンプCommand> = M解釈関数::生成する(ジャンプCommand::from確定済みの操作入力);

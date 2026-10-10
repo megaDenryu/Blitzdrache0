@@ -10,17 +10,17 @@ use crate::旅行者::{旅行者Event, 旅行者の意図Command, 歩行の規�
 
 /// 1刻みに与える入力。開閉の命令(出来事から作られる)と、旅行者の意図である。2つの `MCommand` だけを並べた構造体であるため、`MParameter` でなく `MCommandTuple` を名乗る。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 経路の開閉と旅行者の歩行の更新への入力 {
+pub struct 経路の開閉と旅行者の歩行の更新Commands {
     開閉の命令: 経路の開閉Command,
     旅行者の意図: 旅行者の意図Command,
 }
 
-impl M不変Data for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl MStateMachineCommandInput for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl MCommandTuple for 経路の開閉と旅行者の歩行の更新への入力 {}
-impl MValueObject for 経路の開閉と旅行者の歩行の更新への入力 {}
+impl M不変Data for 経路の開閉と旅行者の歩行の更新Commands {}
+impl MStateMachineCommandInput for 経路の開閉と旅行者の歩行の更新Commands {}
+impl MCommandTuple for 経路の開閉と旅行者の歩行の更新Commands {}
+impl MValueObject for 経路の開閉と旅行者の歩行の更新Commands {}
 
-impl 経路の開閉と旅行者の歩行の更新への入力 {
+impl 経路の開閉と旅行者の歩行の更新Commands {
     pub fn new(開閉の命令: 経路の開閉Command, 旅行者の意図: 旅行者の意図Command) -> Self {
         Self { 開閉の命令, 旅行者の意図 }
     }
