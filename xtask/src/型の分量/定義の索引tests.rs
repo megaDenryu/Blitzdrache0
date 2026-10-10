@@ -6,7 +6,8 @@
 //! 実装ブロック自身のファイルに同名の定義がある形も同じ理由で並べる。同じファイルの定義を経路より先に
 //! 確定根拠にする実装は、`impl crate::far::def::設定`をそのファイルの`設定`へ誤って加算するためである。
 
-use super::定義の索引test準備::{実装ブロック1件を引き当てる, 決まった所在の文字列, 設定を定義したファイル一覧から索引を組む};
+use super::定義の索引test準備::{実装ブロック1件を引き当てる, 決まった所在の文字列, 種類を指定した実装ブロック1件を引き当てる, 設定を定義したファイル一覧から索引を組む};
+use super::実装の行::実装Kind;
 use super::実装ブロックの引き当てdef::実装ブロックの引き当て;
 
 #[test]
@@ -89,20 +90,26 @@ fn 実装ブロックと同じファイルの定義は自己型も取り込み�
 #[test]
 fn xtaskの外のimplはxtaskの中の同名の定義を候補にしない() {
     let 索引 = 設定を定義したファイル一覧から索引を組む(&["crates/a/src/def.rs", "xtask/src/def.rs"]);
-    let 引き当て = 実装ブロック1件を引き当てる(
-        &索引,
-        "crates/b/src/impl.rs",
-        "設定",
-        "use a::設定;
-",
-    );
+    let 引き当て = 種類を指定した実装ブロック1件を引き当てる(&索引, 実装Kind::トレイト, "crates/b/src/impl.rs", "設定", "use a::設定;\n");
     assert_eq!(決まった所在の文字列(引き当て), "crates/a/src/def.rs::設定");
-    let xtaskの中の引き当て = 実装ブロック1件を引き当てる(
-        &索引,
-        "xtask/src/impl.rs",
-        "設定",
-        "use a::設定;
-",
-    );
+    let xtaskの中の引き当て = 種類を指定した実装ブロック1件を引き当てる(&索引, 実装Kind::トレイト, "xtask/src/impl.rs", "設定", "use a::設定;\n");
     assert!(matches!(xtaskの中の引き当て, 実装ブロックの引き当て::定義の候補を1つに絞れない(_)));
+}
+
+// 反証: 固有の実装の候補に別のクレートの同名の定義を残すと、再公開の経路で取り込んだ型のimplを絞れずに計測から落とす。
+#[test]
+fn 固有の実装は別のクレートに同名の定義があっても同じクレートの定義へ帰属する() {
+    let 索引 = 設定を定義したファイル一覧から索引を組む(&["crates/a/src/far/def.rs", "crates/b/src/def.rs"]);
+    let 引き当て = 実装ブロック1件を引き当てる(&索引, "crates/a/src/near/impl.rs", "設定", "use crate::far::設定;\n");
+    assert_eq!(決まった所在の文字列(引き当て), "crates/a/src/far/def.rs::設定");
+}
+
+#[test]
+fn 固有の実装でも同じクレートに同名の定義が2つあれば絞れないと報告する() {
+    let 索引 = 設定を定義したファイル一覧から索引を組む(&["crates/a/src/left/def.rs", "crates/a/src/right/def.rs", "crates/b/src/def.rs"]);
+    let 引き当て = 実装ブロック1件を引き当てる(&索引, "crates/a/src/near/impl.rs", "設定", "use crate::reexport::設定;\n");
+    let 実装ブロックの引き当て::定義の候補を1つに絞れない(実装ブロック) = 引き当て else {
+        panic!("同じクレートに同名の定義が2つあるのに1つへ寄せた");
+    };
+    assert_eq!(実装ブロック.候補の文字列(), "crates/a/src/left/def.rs::設定 / crates/a/src/right/def.rs::設定");
 }

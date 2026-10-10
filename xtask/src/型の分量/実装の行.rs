@@ -3,6 +3,11 @@
 //! `crate::far::設定`のように段が書かれていれば段ごと返す。段を落として型名だけにすると、同じ名前の定義が
 //! 複数あるときにどの定義のimplかを言えなくなる。段の意味を解くのは`型の経路`が行う。
 
+#[path = "実装の行/実装kinddef.rs"]
+mod 実装kinddef;
+
+pub use 実装kinddef::実装Kind;
+
 const 経路の終端文字: [char; 4] = ['<', '{', ' ', '('];
 
 pub fn 実装対象の経路の文字列(行: &str) -> Option<String> {
@@ -18,6 +23,12 @@ pub fn 実装対象の経路の文字列(行: &str) -> Option<String> {
     let 対象 = 型部.rsplit_once(" for ").map_or(型部, |(_, 後ろ)| 後ろ);
     let 文字列 = 経路を切り出す(対象);
     if 文字列.is_empty() { None } else { Some(文字列) }
+}
+
+/// implブロックの開始行がトレイトの実装か固有の実装か。実装対象の前に`for`を挟むならトレイトの実装である。
+pub fn 実装Kindを読み取る(行: &str) -> 実装Kind {
+    let 型部 = ジェネリクス引数を飛ばす(行.trim().strip_prefix("impl").unwrap_or_default().trim_start());
+    if 型部.contains(" for ") { 実装Kind::トレイト } else { 実装Kind::固有 }
 }
 
 /// `impl<'a, T: Into<U>>` の山括弧を釣り合いで数えて読み飛ばす。
@@ -59,6 +70,12 @@ mod tests {
     #[test]
     fn トレイト実装はforの後ろを対象にする() {
         assert_eq!(実装対象の経路の文字列("impl fmt::Display for 違反 {").unwrap(), "違反");
+    }
+
+    #[test]
+    fn forを挟む実装だけをトレイトの実装と読む() {
+        assert_eq!(実装Kindを読み取る("impl<T: Copy> fmt::Display for 違反<T> {"), 実装Kind::トレイト);
+        assert_eq!(実装Kindを読み取る("impl<T: Copy> 台帳<T> {"), 実装Kind::固有);
     }
 
     #[test]
