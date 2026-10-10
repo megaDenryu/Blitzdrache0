@@ -7,7 +7,7 @@ mod combined_box;
 mod identity_expansion;
 mod part_outlines;
 
-use blitz_assembly::部品ごとの配置表;
+use blitz_assembly::部品ごとの配置List;
 
 use self::acceptance::check受理条件;
 use self::bay_structure::calc据えた骨格のベイ構造;
@@ -60,7 +60,7 @@ fn 建物定義を実体から組み立てる(部品のソースルート: &ソ�
 
 /// 宣言した部品ではなく、実際に据わった部品だけを、据えた順のまま重複を除いて並べる。
 /// 規則が候補として持つだけで1件も据えなかった部品を、編集画面へ「使う部品」として見せないためである。
-fn 据えた部品の識別子一覧を作る(配置表: &部品ごとの配置表) -> Vec<String> {
+fn 据えた部品の識別子一覧を作る(配置表: &部品ごとの配置List) -> Vec<String> {
     let mut 一覧: Vec<String> = Vec::new();
     for 据えた in 配置表.据えた順() {
         let 識別子 = 据えた.識別子().文字列().to_string();

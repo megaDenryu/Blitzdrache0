@@ -14,7 +14,7 @@ use super::super::expander::展開器;
 use super::super::frame_floor::骨格へ張る床;
 use super::super::frame_rule::一間四方の骨格の規則;
 use super::super::opening_choice::はめ口の指定;
-use super::super::placement_table::部品ごとの配置表;
+use super::super::placement_table::部品ごとの配置List;
 use super::super::rule::組み立て規則;
 use super::frame_fixture::{一間四方の骨格のカタログ, 名前, 骨格の部品};
 use super::frame_rule_fixture::{原点の配置, 壁をはめる候補};
@@ -22,7 +22,7 @@ use super::frame_rule_fixture::{原点の配置, 壁をはめる候補};
 /// 候補を1つに固定した規則と突き合わせるため、どの種でも同じ組み立てが出る。
 pub(super) const 突き合わせに使う種: u64 = 1;
 
-pub(super) fn 格子を展開する(格子: &ベイ格子) -> 部品ごとの配置表 {
+pub(super) fn 格子を展開する(格子: &ベイ格子) -> 部品ごとの配置List {
     let 手順 = 格子.to組み立て手順(&試験の役割ごとの部品の識別子());
     展開器::fromカタログ(一間四方の骨格のカタログ()).手順を展開する(&手順, 原点の配置()).unwrap()
 }

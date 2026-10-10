@@ -6,7 +6,7 @@
 //! 由来が宣言の規則でも格子でも同じ導き方を使う。導き方が2つあると、同じ形の建物が由来ごとに違う
 //! ベイ構造を名乗ることが起こる。宣言の側は手で当てた期待値との一致を`acceptance`が確かめる。
 
-use blitz_assembly::{部品ID, 部品ごとの配置表};
+use blitz_assembly::{部品ID, 部品ごとの配置List};
 
 use super::super::catalog::ベイ構造;
 use super::super::definition_material::建物定義の材料;
@@ -16,7 +16,7 @@ use super::super::error::建物外形カタログの構築Error;
 /// 3桁小さく、別の列を同じ列と数え違えることはない。
 const 同じ列とみなす許容メートル: f32 = 0.001;
 
-pub(super) fn calc据えた骨格のベイ構造(材料: &建物定義の材料, 配置表: &部品ごとの配置表, 骨格の識別子: &部品ID) -> Result<ベイ構造, 建物外形カタログの構築Error> {
+pub(super) fn calc据えた骨格のベイ構造(材料: &建物定義の材料, 配置表: &部品ごとの配置List, 骨格の識別子: &部品ID) -> Result<ベイ構造, 建物外形カタログの構築Error> {
     let 骨格の位置一覧: Vec<[f32; 3]> = 配置表.据えた順().iter().filter(|据えた| 据えた.識別子() == 骨格の識別子).map(|据えた| 据えた.配置().平行移動()).collect();
     if 骨格の位置一覧.is_empty() {
         return Err(建物外形カタログの構築Error::骨格が1件も据わらない {

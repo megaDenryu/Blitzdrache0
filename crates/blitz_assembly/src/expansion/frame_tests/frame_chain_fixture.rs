@@ -10,7 +10,7 @@
 use blitz_engine::個体配置;
 
 use super::super::opening_choice::はめ口の指定;
-use super::super::placement_table::部品ごとの配置表;
+use super::super::placement_table::部品ごとの配置List;
 use super::frame_bay_joint_fixture::はめ口の宣言一覧;
 use super::frame_fixture::{名前, 識別子};
 use super::frame_rule_fixture::壁をはめる候補;
@@ -21,7 +21,7 @@ pub(super) const 屋根の文字列: &str = "切妻屋根";
 pub(super) const 床板の文字列: &str = "床板";
 
 /// 配置表から、名指した部品の配置を据えた順に取り出す。
-pub(super) fn 文字列ごとの配置(配置表: &部品ごとの配置表, 文字列: &str) -> Vec<個体配置> {
+pub(super) fn 文字列ごとの配置(配置表: &部品ごとの配置List, 文字列: &str) -> Vec<個体配置> {
     配置表.据えた順().iter().filter(|据えた| 据えた.識別子() == &識別子(文字列)).map(|据えた| 据えた.配置()).collect()
 }
 

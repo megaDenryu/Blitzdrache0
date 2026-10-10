@@ -11,7 +11,7 @@ use super::expander::展開器;
 use super::expansion_fixture::{原点の配置, 名前, 識別子};
 use super::generation_seed::生成の種;
 use super::house_rule::家の規則;
-use super::placement_table::部品ごとの配置表;
+use super::placement_table::部品ごとの配置List;
 use super::rule::組み立て規則;
 use super::wall_choice::{壁面の指定, 壁面の飾り};
 use crate::joint::法線方向のずらし;
@@ -42,7 +42,7 @@ fn 四面に出窓を選ぶ規則() -> 組み立て規則 {
     組み立て規則::家(家の規則::new(識別子("土台"), 壁面一覧, Vec::new()))
 }
 
-fn 種で展開する(種の値: u64) -> 部品ごとの配置表 {
+fn 種で展開する(種の値: u64) -> 部品ごとの配置List {
     展開器::fromカタログ(出窓つきのカタログ())
         .規則から展開する(&四面に出窓を選ぶ規則(), 生成の種::from値(種の値), 原点の配置())
         .unwrap()
@@ -58,7 +58,7 @@ fn 同じ種からは同じ配置表が出る() {
 /// 種を変えると選ばれる選択肢が変わる。全部の種で同じ結果になるなら、種が届いていない。
 #[test]
 fn 種を変えると配置列が変わる() {
-    let 一覧: Vec<部品ごとの配置表> = (1..40_u64).map(種で展開する).collect();
+    let 一覧: Vec<部品ごとの配置List> = (1..40_u64).map(種で展開する).collect();
     let 先頭 = &一覧[0];
     assert!(一覧.iter().any(|配置表| 配置表 != 先頭), "39個の種のどれでも同じ配置表になった。種が選択へ届いていない");
 }

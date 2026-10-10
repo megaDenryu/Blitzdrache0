@@ -7,7 +7,7 @@ use crate::編集モード;
 #[test]
 fn 番号の1から8は全部の並びの順のモードを選ぶ() {
     for (位置, 期待) in 編集モード::全部.iter().enumerate() {
-        let 番号 = 編集モードの番号::生成する(u8::try_from(位置 + 1).unwrap_or_else(|誤り| panic!("{誤り}"))).unwrap_or_else(|| panic!("{位置} + 1 は番号の範囲の外"));
+        let 番号 = 編集モードの番号::new(u8::try_from(位置 + 1).unwrap_or_else(|誤り| panic!("{誤り}"))).unwrap_or_else(|| panic!("{位置} + 1 は番号の範囲の外"));
         assert_eq!(編集モード::番号から選ぶ(番号), Some(*期待));
     }
 }

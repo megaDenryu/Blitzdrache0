@@ -7,7 +7,7 @@ use blitz_engine::個体配置;
 
 use super::super::part::部品ID;
 use super::instruction::据えた部品の番号;
-use super::placement_table::部品ごとの配置表;
+use super::placement_table::部品ごとの配置List;
 
 /// 据わった部品1件。どの部品がどこに置かれたかの組である。
 pub(super) struct 据えた部品 {
@@ -52,8 +52,8 @@ impl 据えた部品List {
     }
 
     /// 据えた順の列を、部品ごとにまとめた配置表へ畳む。ここから先は据えた順が見えなくなる。
-    pub(super) fn into配置表(self) -> 部品ごとの配置表 {
-        let mut 表 = 部品ごとの配置表::empty();
+    pub(super) fn into配置表(self) -> 部品ごとの配置List {
+        let mut 表 = 部品ごとの配置List::empty();
         for 部品 in self.一覧 {
             表.配置を1件足す(部品.識別子, 部品.配置);
         }

@@ -20,7 +20,7 @@ pub(crate) struct 候補のセルの格子 {
 
 impl 候補のセルの格子 {
     // 一辺のセルの数は `ceil(チャンクの1辺 ÷ セルの一辺)` である。セルの数が整数で表せないほど多いときは格子を作らない。
-    pub(crate) fn 作る(チャンクの一辺: f64, 最小間隔: f64) -> Option<Self> {
+    pub(crate) fn new(チャンクの一辺: f64, 最小間隔: f64) -> Option<Self> {
         let セルの一辺 = 最小間隔 / std::f64::consts::SQRT_2;
         let 一辺のセルの数 = calc実数の整数の床((チャンクの一辺 / セルの一辺).ceil())?;
         let セルの総数 = usize::try_from(一辺のセルの数).ok()?.checked_mul(usize::try_from(一辺のセルの数).ok()?)?;

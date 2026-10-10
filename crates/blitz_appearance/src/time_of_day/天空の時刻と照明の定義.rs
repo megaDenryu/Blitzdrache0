@@ -43,11 +43,11 @@ impl 天空の時刻と照明 {
     }
 
     // 受け取ったゲームの時間ぶん時計を進め、時刻が動いたぶんだけライティングを導き直す。空を持たない世界では何もしない。
-    pub(crate) fn 進める(&mut self, 経過: 秒) {
+    pub(crate) fn update時計(&mut self, 経過: 秒) {
         let Some(空) = &mut self.時間帯と大気 else {
             return;
         };
-        空.進める(経過);
+        空.update時計(経過);
         self.ライティングを導き直す();
     }
 

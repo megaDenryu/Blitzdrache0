@@ -39,7 +39,7 @@ impl 時間帯 {
     }
 
     // 受け取ったゲームの時間ぶん時計を進め、時刻が動いたぶんだけ天空状態と空入力を導き直す。停止中は何もしない。
-    pub(super) fn 進める(&mut self, 経過: 秒) {
+    pub(super) fn update時計(&mut self, 経過: 秒) {
         if self.時計.進行状態() == 時計進行状態::停止中 {
             return;
         }

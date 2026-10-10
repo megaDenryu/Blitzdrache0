@@ -7,7 +7,7 @@
 
 use blitz_design::{MCommandTuple, MStateMachineCommandInput, M不変Data};
 
-use super::ジャンプ::ジャンプの操作;
+use super::ジャンプ::ジャンプCommand;
 use super::水平移動::水平移動の操作;
 use crate::確定済みの入力::確定済みの操作入力;
 
@@ -15,7 +15,7 @@ use crate::確定済みの入力::確定済みの操作入力;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 胴体の移動の命令の組 {
     水平移動の操作: 水平移動の操作,
-    ジャンプの操作: ジャンプの操作,
+    ジャンプの操作: ジャンプCommand,
 }
 
 impl M不変Data for 胴体の移動の命令の組 {}
@@ -23,25 +23,25 @@ impl MStateMachineCommandInput for 胴体の移動の命令の組 {}
 impl MCommandTuple for 胴体の移動の命令の組 {}
 
 impl 胴体の移動の命令の組 {
-    pub fn new(水平移動の操作: 水平移動の操作, ジャンプの操作: ジャンプの操作) -> Self {
+    pub fn new(水平移動の操作: 水平移動の操作, ジャンプの操作: ジャンプCommand) -> Self {
         Self { 水平移動の操作, ジャンプの操作 }
     }
 
     /// 何も操作しなかった刻みの命令の組。止まったままジャンプしない。
     pub fn 何もしない() -> Self {
-        Self::new(水平移動の操作::止まる, ジャンプの操作::ジャンプしない)
+        Self::new(水平移動の操作::止まる, ジャンプCommand::ジャンプしない)
     }
 
     /// 確定済みの操作入力を、命令ごとの解釈で読み替えて組にする。
     pub fn 確定済みの操作入力から組む(入力: &確定済みの操作入力) -> Self {
-        Self::new(水平移動の操作::確定済みの操作入力から変換する(入力), ジャンプの操作::確定済みの操作入力から変換する(入力))
+        Self::new(水平移動の操作::確定済みの操作入力から変換する(入力), ジャンプCommand::確定済みの操作入力から変換する(入力))
     }
 
     pub fn 水平移動の操作(&self) -> 水平移動の操作 {
         self.水平移動の操作
     }
 
-    pub fn ジャンプの操作(&self) -> ジャンプの操作 {
+    pub fn ジャンプの操作(&self) -> ジャンプCommand {
         self.ジャンプの操作
     }
 }

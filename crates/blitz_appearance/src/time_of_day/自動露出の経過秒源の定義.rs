@@ -37,7 +37,7 @@ impl 自動露出の経過秒源 {
     }
 
     // 天空の見え方は1描画の見え方の手順を始めるときに1度だけ進め、経過秒源は実時間をこの操作だけで読む。
-    pub(crate) fn 進める(&mut self) {
+    pub(crate) fn update経過秒(&mut self) {
         let 刻みの決め方::実フレーム時間 { 前回の実時刻 } = &mut self.決め方 else {
             self.このフレームの経過秒 = 秒::new(検収の固定の刻み秒);
             return;

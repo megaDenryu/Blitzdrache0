@@ -15,8 +15,8 @@ mod 胴体の移動;
 #[path = "操作意図の命令/進行.rs"]
 mod 進行;
 
-pub use ジャンプ::ジャンプの操作;
+pub use ジャンプ::ジャンプCommand;
 pub use 前後左右::前後左右の操作量;
 pub use 水平移動::水平移動の操作;
 pub use 胴体の移動::胴体の移動の命令の組;
-pub use 進行::進行の操作;
+pub use 進行::進行Command;

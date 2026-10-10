@@ -78,7 +78,7 @@ pub use instruction::{据えた部品の番号, 接合の指示, 組み立て手
 pub use opening_choice::{はめ口の指定, はめ口へ入れるもの};
 pub use ornament_stack::飾りの上へ積み足す部品;
 pub use per_part_placements::部品ごとの配置;
-pub use placement_table::{据えた配置, 部品ごとの配置表};
+pub use placement_table::{据えた配置, 部品ごとの配置List};
 pub use rule::組み立て規則;
 pub use tree_parts::{幹の指定, 枝の指定, 葉房の指定};
 pub use tree_rule::木の規則;

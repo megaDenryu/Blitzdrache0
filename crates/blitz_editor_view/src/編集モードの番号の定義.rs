@@ -19,7 +19,7 @@ impl 編集モードの番号 {
     pub const 上限: u8 = 8;
 
     /// 1以上8以下の数から作る。範囲の外なら無い。
-    pub fn 生成する(番号: u8) -> Option<Self> {
+    pub fn new(番号: u8) -> Option<Self> {
         (1..=Self::上限).contains(&番号).then_some(Self { 番号 })
     }
 

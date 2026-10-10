@@ -23,14 +23,14 @@ pub struct 目盛りの位置 {
 
 /// この領域のコマンド。進めるか止まるかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 目盛りの操作 {
+pub enum 目盛りCommand {
     進める,
     止まる,
 }
 
 /// この領域の出来事。目盛りが1つ進んだことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 目盛りの出来事 {
+pub enum 目盛りEvent {
     目盛りが1つ進んだ,
 }
 
@@ -41,11 +41,11 @@ pub struct 目盛りを進める領域 {
 
 impl M不変Data for 目盛りの位置 {}
 impl MModelState for 目盛りの位置 {}
-impl M不変Data for 目盛りの操作 {}
-impl MCommand for 目盛りの操作 {}
-impl MStateMachineCommandInput for 目盛りの操作 {}
-impl M不変Data for 目盛りの出来事 {}
-impl MModelEvent for 目盛りの出来事 {}
+impl M不変Data for 目盛りCommand {}
+impl MCommand for 目盛りCommand {}
+impl MStateMachineCommandInput for 目盛りCommand {}
+impl M不変Data for 目盛りEvent {}
+impl MModelEvent for 目盛りEvent {}
 
 impl 目盛りを進める領域 {
     /// 上限の目盛りから領域を組む。
@@ -56,8 +56,8 @@ impl 目盛りを進める領域 {
 
 impl 有限に数え上げられる領域 for 目盛りを進める領域 {
     type 状態 = 目盛りの位置;
-    type コマンド = 目盛りの操作;
-    type 出来事 = 目盛りの出来事;
+    type コマンド = 目盛りCommand;
+    type 出来事 = 目盛りEvent;
     type 状態の識別用情報 = 目盛りの位置;
 
     fn 初期状態を数え上げる(&self) -> 数え上げ<Self::状態> {
@@ -66,22 +66,22 @@ impl 有限に数え上げられる領域 for 目盛りを進める領域 {
 
     fn 状態で試すコマンドを数え上げる(&self, _状態: &Self::状態) -> 数え上げ<Self::コマンド> {
         数え上げ::連続量を含む標本 {
-            標本: vec![目盛りの操作::進める, 目盛りの操作::止まる],
+            標本: vec![目盛りCommand::進める, 目盛りCommand::止まる],
             連続量の説明: "進める量が連続量であると仮に名乗らせたfixtureである".to_string(),
         }
     }
 
     fn 一回の状態遷移を行う(&self, 状態: &Self::状態, コマンド: &Self::コマンド) -> 状態遷移の帰結<Self::状態, Self::出来事> {
         match コマンド {
-            目盛りの操作::止まる => 状態遷移の帰結::成功 {
+            目盛りCommand::止まる => 状態遷移の帰結::成功 {
                 次の状態: 状態.clone(),
                 出来事一覧: Vec::new(),
             },
-            目盛りの操作::進める if 状態.目盛り < self.上限の目盛り => 状態遷移の帰結::成功 {
+            目盛りCommand::進める if 状態.目盛り < self.上限の目盛り => 状態遷移の帰結::成功 {
                 次の状態: 目盛りの位置 { 目盛り: 状態.目盛り.saturating_add(1) },
-                出来事一覧: vec![目盛りの出来事::目盛りが1つ進んだ],
+                出来事一覧: vec![目盛りEvent::目盛りが1つ進んだ],
             },
-            目盛りの操作::進める => 状態遷移の帰結::失敗 {
+            目盛りCommand::進める => 状態遷移の帰結::失敗 {
                 元の状態: 状態.clone(),
                 説明: format!("目盛り{}は上限{}であり、これ以上進めない", 状態.目盛り, self.上限の目盛り),
             },
@@ -99,8 +99,8 @@ impl 有限に数え上げられる領域 for 目盛りを進める領域 {
 
     fn コマンドを名指す(&self, コマンド: &Self::コマンド) -> 設計概念の識別用情報 {
         let 語 = match コマンド {
-            目盛りの操作::進める => "進める",
-            目盛りの操作::止まる => "止まる",
+            目盛りCommand::進める => "進める",
+            目盛りCommand::止まる => "止まる",
         };
         設計概念の識別用情報::from実行時のドメイン概念の名前の空間と名前(目盛りの名前の空間, &format!("目盛りの操作({語})"))
     }

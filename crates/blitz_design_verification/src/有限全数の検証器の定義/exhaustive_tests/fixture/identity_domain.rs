@@ -24,14 +24,14 @@ pub struct 歩数(u8);
 
 /// この領域のコマンド。1歩進むか1歩戻るかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 歩数の操作 {
+pub enum 歩数Command {
     進む,
     戻る,
 }
 
 /// この領域の出来事。歩数が1つ動いたことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 歩数の出来事 {
+pub enum 歩数Event {
     歩数が1つ動いた,
 }
 
@@ -62,11 +62,11 @@ pub struct 歩数を動かす領域 {
 
 impl M不変Data for 歩数 {}
 impl MModelState for 歩数 {}
-impl M不変Data for 歩数の操作 {}
-impl MCommand for 歩数の操作 {}
-impl MStateMachineCommandInput for 歩数の操作 {}
-impl M不変Data for 歩数の出来事 {}
-impl MModelEvent for 歩数の出来事 {}
+impl M不変Data for 歩数Command {}
+impl MCommand for 歩数Command {}
+impl MStateMachineCommandInput for 歩数Command {}
+impl M不変Data for 歩数Event {}
+impl MModelEvent for 歩数Event {}
 
 impl 歩数を動かす領域 {
     /// 上限の歩数と名指し方と識別用情報への変換の仕方から領域を組む。
@@ -77,8 +77,8 @@ impl 歩数を動かす領域 {
 
 impl 有限に数え上げられる領域 for 歩数を動かす領域 {
     type 状態 = 歩数;
-    type コマンド = 歩数の操作;
-    type 出来事 = 歩数の出来事;
+    type コマンド = 歩数Command;
+    type 出来事 = 歩数Event;
     type 状態の識別用情報 = u8;
 
     fn 初期状態を数え上げる(&self) -> 数え上げ<Self::状態> {
@@ -86,18 +86,18 @@ impl 有限に数え上げられる領域 for 歩数を動かす領域 {
     }
 
     fn 状態で試すコマンドを数え上げる(&self, _状態: &Self::状態) -> 数え上げ<Self::コマンド> {
-        数え上げ::全件(vec![歩数の操作::進む, 歩数の操作::戻る])
+        数え上げ::全件(vec![歩数Command::進む, 歩数Command::戻る])
     }
 
     fn 一回の状態遷移を行う(&self, 状態: &Self::状態, コマンド: &Self::コマンド) -> 状態遷移の帰結<Self::状態, Self::出来事> {
         let 動けた先の歩数 = match コマンド {
-            歩数の操作::進む => (状態.0 < self.上限の歩数).then(|| 状態.0.saturating_add(1)),
-            歩数の操作::戻る => (状態.0 > 0).then(|| 状態.0.saturating_sub(1)),
+            歩数Command::進む => (状態.0 < self.上限の歩数).then(|| 状態.0.saturating_add(1)),
+            歩数Command::戻る => (状態.0 > 0).then(|| 状態.0.saturating_sub(1)),
         };
         match 動けた先の歩数 {
             Some(次の歩数) => 状態遷移の帰結::成功 {
                 次の状態: 歩数(次の歩数),
-                出来事一覧: vec![歩数の出来事::歩数が1つ動いた],
+                出来事一覧: vec![歩数Event::歩数が1つ動いた],
             },
             None => 状態遷移の帰結::失敗 {
                 元の状態: *状態,
@@ -123,8 +123,8 @@ impl 有限に数え上げられる領域 for 歩数を動かす領域 {
 
     fn コマンドを名指す(&self, コマンド: &Self::コマンド) -> 設計概念の識別用情報 {
         let 語 = match コマンド {
-            歩数の操作::進む => "進む",
-            歩数の操作::戻る => "戻る",
+            歩数Command::進む => "進む",
+            歩数Command::戻る => "戻る",
         };
         設計概念の識別用情報::from実行時のドメイン概念の名前の空間と名前(歩数の名前の空間, &format!("歩数の操作({語})"))
     }

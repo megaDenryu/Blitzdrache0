@@ -31,11 +31,11 @@ impl 据えた配置 {
 }
 
 #[derive(Debug, Clone, PartialEq)]
-pub struct 部品ごとの配置表 {
+pub struct 部品ごとの配置List {
     据えた順: Vec<据えた配置>,
 }
 
-impl 部品ごとの配置表 {
+impl 部品ごとの配置List {
     pub(super) fn empty() -> Self {
         Self { 据えた順: Vec::new() }
     }

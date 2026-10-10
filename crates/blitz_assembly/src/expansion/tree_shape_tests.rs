@@ -10,10 +10,10 @@ use crate::tree_catalog_fixture::{文字列から識別子を生成する, 樫�
 
 use super::expander::展開器;
 use super::generation_seed::生成の種;
-use super::placement_table::部品ごとの配置表;
+use super::placement_table::部品ごとの配置List;
 use super::tree_rule_fixture::{枝を出さない候補, 根の配置, 樫の木の規則, 樫の木を展開する, 種を決めて樫の木を展開する};
 
-fn 件数を数える(配置表: &部品ごとの配置表, 文字列: &str) -> usize {
+fn 件数を数える(配置表: &部品ごとの配置List, 文字列: &str) -> usize {
     配置表.据えた順().iter().filter(|据えた| 据えた.識別子() == &文字列から識別子を生成する(文字列)).count()
 }
 

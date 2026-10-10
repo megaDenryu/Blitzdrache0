@@ -11,7 +11,7 @@ impl MValueObject for 曲線を区切る数 {}
 
 impl 曲線を区切る数 {
     /// 1以上であることを確かめて作る。0では区間の長さが決まらないため作らない。
-    pub fn 生成する(数: u32) -> Option<Self> {
+    pub fn new(数: u32) -> Option<Self> {
         if 数 == 0 { None } else { Some(Self(数)) }
     }
 

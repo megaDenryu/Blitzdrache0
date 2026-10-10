@@ -16,7 +16,7 @@ use super::error::組み立て手順の展開Error;
 use super::generation_seed::生成の種;
 use super::instruction::{接合の指示, 組み立て手順};
 use super::placed_parts::据えた部品List;
-use super::placement_table::部品ごとの配置表;
+use super::placement_table::部品ごとの配置List;
 use super::rule::組み立て規則;
 
 pub struct 展開器 {
@@ -29,7 +29,7 @@ impl 展開器 {
     }
 
     /// 根を据えてから、指示を順に実行する。1件でも組めなければ、どの指示で止まったかを添えて型付きエラーで返す。
-    pub fn 手順を展開する(&self, 手順: &組み立て手順, 根の配置: 個体配置) -> Result<部品ごとの配置表, 組み立て手順の展開Error> {
+    pub fn 手順を展開する(&self, 手順: &組み立て手順, 根の配置: 個体配置) -> Result<部品ごとの配置List, 組み立て手順の展開Error> {
         self.try_find部品(手順.根の部品())?;
         let mut 据えた列 = 据えた部品List::from根(手順.根の部品().clone(), 根の配置);
         for (添字, 指示) in 手順.指示一覧().iter().enumerate() {
@@ -41,7 +41,7 @@ impl 展開器 {
 
     /// 規則と種から手順を生んでから展開する。**同じ種と同じ規則からは常に同じ配置表が出る。**
     /// 規則を手順へ写してから展開するのは、生まれた手順をそのまま検査でき、規則が増えても展開の側が変わらないためである。
-    pub fn 規則から展開する(&self, 規則: &組み立て規則, 種: 生成の種, 根の配置: 個体配置) -> Result<部品ごとの配置表, 組み立て手順の展開Error> {
+    pub fn 規則から展開する(&self, 規則: &組み立て規則, 種: 生成の種, 根の配置: 個体配置) -> Result<部品ごとの配置List, 組み立て手順の展開Error> {
         self.手順を展開する(&規則.calc組み立て手順(種), 根の配置)
     }
 

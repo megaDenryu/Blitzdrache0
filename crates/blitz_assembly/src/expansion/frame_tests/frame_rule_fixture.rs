@@ -19,7 +19,7 @@ use super::super::frame_floor::骨格へ張る床;
 use super::super::frame_rule::一間四方の骨格の規則;
 use super::super::generation_seed::生成の種;
 use super::super::opening_choice::{はめ口の指定, はめ口へ入れるもの};
-use super::super::placement_table::部品ごとの配置表;
+use super::super::placement_table::部品ごとの配置List;
 use super::super::rule::組み立て規則;
 use super::frame_bay_joint_fixture::はめ口の宣言一覧;
 use super::frame_fixture::{一間四方の骨格のカタログ, 名前, 骨格の部品};
@@ -59,6 +59,6 @@ pub(super) fn 原点の配置() -> 個体配置 {
     個体配置::try_new([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).unwrap()
 }
 
-pub(super) fn 規則と種で展開する(規則: &組み立て規則, 種の値: u64) -> 部品ごとの配置表 {
+pub(super) fn 規則と種で展開する(規則: &組み立て規則, 種の値: u64) -> 部品ごとの配置List {
     展開器::fromカタログ(一間四方の骨格のカタログ()).規則から展開する(規則, 生成の種::from値(種の値), 原点の配置()).unwrap()
 }

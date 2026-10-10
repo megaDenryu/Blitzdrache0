@@ -17,7 +17,7 @@ use crate::tree_catalog_fixture::{幹の部品, 枝の部品, 樫の木のカタ
 use super::branch_choice::{節ごとの枝の候補, 節の枝};
 use super::expander::展開器;
 use super::generation_seed::生成の種;
-use super::placement_table::部品ごとの配置表;
+use super::placement_table::部品ごとの配置List;
 use super::rule::組み立て規則;
 use super::tree_parts::{幹の指定, 枝の指定, 葉房の指定};
 use super::tree_rule::木の規則;
@@ -70,11 +70,11 @@ pub(super) fn 樫の木の規則(節数: usize, 候補: 節ごとの枝の候補
     組み立て規則::木(木の規則::new(幹の指定を作る(), 幹の節数::try_new(節数).unwrap(), 候補, 枝の指定を作る(), 葉房の指定を作る()))
 }
 
-pub(super) fn 樫の木を展開する(節数: usize) -> 部品ごとの配置表 {
+pub(super) fn 樫の木を展開する(節数: usize) -> 部品ごとの配置List {
     種を決めて樫の木を展開する(節数, 7)
 }
 
-pub(super) fn 種を決めて樫の木を展開する(節数: usize, 種の値: u64) -> 部品ごとの配置表 {
+pub(super) fn 種を決めて樫の木を展開する(節数: usize, 種の値: u64) -> 部品ごとの配置List {
     展開器::fromカタログ(樫の木のカタログ())
         .規則から展開する(&樫の木の規則(節数, 必ず枝を出す候補()), 生成の種::from値(種の値), 根の配置())
         .unwrap()

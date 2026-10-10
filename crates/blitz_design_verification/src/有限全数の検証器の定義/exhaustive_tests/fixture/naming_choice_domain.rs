@@ -29,14 +29,14 @@ pub enum 地点 {
 
 /// この領域のコマンド。どちらの地点へ動くかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 地点の操作 {
+pub enum 地点Command {
     甲へ動く,
     乙へ動く,
 }
 
 /// この領域の出来事。どちらの地点へ動いたかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 地点の出来事 {
+pub enum 地点Event {
     甲へ動いた,
     乙へ動いた,
 }
@@ -85,11 +85,11 @@ pub struct 名指しを選ぶ領域 {
 
 impl M不変Data for 地点 {}
 impl MModelState for 地点 {}
-impl M不変Data for 地点の操作 {}
-impl MCommand for 地点の操作 {}
-impl MStateMachineCommandInput for 地点の操作 {}
-impl M不変Data for 地点の出来事 {}
-impl MModelEvent for 地点の出来事 {}
+impl M不変Data for 地点Command {}
+impl MCommand for 地点Command {}
+impl MStateMachineCommandInput for 地点Command {}
+impl M不変Data for 地点Event {}
+impl MModelEvent for 地点Event {}
 
 impl 名指しを選ぶ領域 {
     /// 構成から領域を組む。
