@@ -14,13 +14,17 @@ pub fn 不正allowを含むか(行: &str) -> Option<&'static str> {
 
 // 試験だけを収めたファイルの名前の末尾。英語の名前の`_tests.rs`、日本語の名前の`〜の試験.rs`、試験の準備だけを収めた`〜test準備.rs`の3つである。
 // 日本語の側を認めるのは、`_tests.rs`を日本語の名前へ改めたファイルが、名前を変えただけで試験の外として扱われないためである。
-// 日本語の名前へ英語1語の接尾辞として付ける`tests`(`カメラの操作意図tests.rs`)は、直前が日本語の文字であるものだけを認め、英語の語の末尾が`tests`になる名前(`contests.rs`)を試験とみなさない。
+// 日本語の名前へ英語1語の接尾辞として付ける`tests`(`カメラの操作意図tests.rs`)は、直前が日本語の文字か数字であるものだけを認め、英語の語の末尾が`tests`になる名前(`contests.rs`)を試験とみなさない。
+// 数字を認めるのは、日本語の名前が数字で終わること(`坂の細分16tests.rs`)が普通にあるためである。
 const 試験のファイル名の末尾一覧: [&str; 3] = ["_tests.rs", "の試験.rs", "test準備.rs"];
 const 日本語の名前に付く試験の接尾辞: &str = "tests";
 
-// 拡張子を除いた名前が、日本語の文字の直後に`tests`を付けた形(`建物tests`)かを見分ける。ファイル名とディレクトリ名の両方の判定が使う。
+// 拡張子を除いた名前が、日本語の文字か数字の直後に`tests`を付けた形(`建物tests`・`坂の細分16tests`)かを見分ける。ファイル名とディレクトリ名の両方の判定が使う。
 fn 日本語の名前にtestsを付けたか(拡張子を除いた名前: &str) -> bool {
-    拡張子を除いた名前.strip_suffix(日本語の名前に付く試験の接尾辞).and_then(|前| 前.chars().last()).is_some_and(|文字| !文字.is_ascii())
+    拡張子を除いた名前
+        .strip_suffix(日本語の名前に付く試験の接尾辞)
+        .and_then(|前| 前.chars().last())
+        .is_some_and(|文字| !文字.is_ascii() || 文字.is_ascii_digit())
 }
 
 fn 試験のファイル名か(名前: &str) -> bool {
@@ -96,6 +100,12 @@ mod tests {
         for パス in ["crates/blitz_app/src/input/カメラの操作意図tests.rs", "crates/foo/src/建物tests.rs", "crates/foo/src/建物test準備.rs"] {
             assert!(不正なallowの緩和を検査する(Path::new(パス), 内容).is_empty(), "{パス}");
         }
+    }
+
+    #[test]
+    fn 数字で終わる日本語の名前にtestsを付けたファイル名なら許容する() {
+        let 内容 = "#![allow(clippy::unwrap_used)]";
+        assert!(不正なallowの緩和を検査する(Path::new("crates/blitz_sim/src/contact/scene/坂の細分16tests.rs"), 内容).is_empty());
     }
 
     // 反証: 型の定義のファイル(`〜def.rs`)と、英語の語の末尾が`tests`になるだけのファイルを試験とみなすと、本番のファイルの緩和が試験の名目で通る。
