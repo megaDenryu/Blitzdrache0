@@ -2068,3 +2068,76 @@ PR #177 は `M不変Data` の自己変更の禁止の検査を足したが、202
 | アイコンのリソースの番号(型の名前)・アプリのアイコン(関連定数の名前) | エディター | アイコンのリソースの番号とは、実行ファイルの中で1つのアイコンを指す Windows のリソースの番号のことである | `crates/blitz_editor/src/アイコンのリソースの番号の定義.rs`・`crates/blitz_editor/build.rs` | ビルドスクリプトが埋め込むときと本体が読むときで同じ番号を使うため、番号を1か所に置く型が要った |
 | アプリのアイコン(型の名前)・読めた・読めなかった(選択肢の名前)・実行ファイルから読む・ウィンドウの属性へ付ける(メソッドの名前) | エディター | アプリのアイコンとは、実行ファイルに埋め込んだアプリのアイコンを読めたか、読めなかったかの区別のことである | `crates/blitz_editor/src/アプリのアイコンの定義.rs`・`crates/blitz_editor/src/エディターの定義.rs` | ウィンドウの題名の帯とタスクバーのアイコンを付けるのに、読めなかったときもウィンドウを開くため、読めたかどうかを型で分ける必要があった |
 | アイコンのファイルのパス・アイコンの埋め込みのエラー(ビルドスクリプトの型の名前) | エディター | アイコンのファイルのパスとは、ビルドスクリプトが実行ファイルへ埋め込むアプリのアイコン(複数の大きさを持つ ico)の絶対パスのことである | `crates/blitz_editor/build.rs` | アイコンを埋め込むビルドスクリプトを新しく作り、埋め込むファイルの場所と埋め込めなかった理由を型で表す必要があった |
+
+## issue #233 の改名で残した名前(2026-10-10)
+
+この節は表で書く。issue #233 の改名(Result を返す関数への try_ の付与と、操作の言葉の表の当てはめ)で、規則から名前が決まらず今の名前のまま残した語であり、1件ずつの箇条書きにすると「操作の言葉の表に当たる語が無い」という同じ理由が並ぶためである。
+
+動作の言葉(組む・据える・当てる・積む・置く など)は、語ごとに1行にまとめ、その語を使う識別子を使っている場所に並べた。識別子ごとの行にしていない。Result を返す関数は、実際の識別子に `try_` が付いているが、表の語の欄では `try_` を省いて書く。
+
+試験の補助関数の名前(`#[cfg(test)]` の中だけで使う `接合点を作る`・`方向を作る`・`部品を作る`・`樫の木を展開する`・`壁を置く` など)は、利用者の言葉ではなく数も多いため登録しない。登録しなかった名前は32件であり、`blitz_assembly` の試験の補助が19件、`blitz_game` の `検査用の世界` の組み立てが13件である。
+
+assembly の語(部品の組み立て)は、8つの区切られたドメインのどれに置くかが決まらないため、仮にゲーム実行へ置いた。
+
+### 描画
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| ディスクリプタ五点を作る(関数の名前) | 描画 | ディスクリプタ五点を作るとは、大気のベイク済み画像を作る計算パスが使う5つのディスクリプタの組を作る処理のことである | `crates/blitz_render/src/vulkan/atmosphere_lut/binding_set/create/descriptors.rs:40` | 操作の言葉の表に当たる語が無い。「五点」が5つの組を指す数え方であり、代わりの語が未決定である |
+| 三族の表(型の別名の名前) | 描画 | 三族の表とは、パイプラインの3つの族ごとの記載表を並べた3つ組のことである | `crates/blitz_render/src/vulkan/pipeline_ledger/build_tables.rs:21` | 3つの族の呼び名と「族」の語が裁定を受けておらず、代わりの語が未決定である |
+| 続きを生成する(関数の名前) | 描画 | 続きを生成するとは、画像を生成した後に、その画像のビューとサンプラーを作る後半の工程のことである | `crates/blitz_render/src/vulkan/point_light_shadow_map/create.rs:44`、`crates/blitz_render/src/vulkan/shadow_map/create.rs:46` | 「続き」が何の続きかを名前が答えない。受理テストに合格する代わりの名前が未決定である |
+| 二枚書きを組み立てる(関数の名前) | 描画 | 二枚書きを組み立てるとは、履歴と現在の2枚へ同時に書く全画面パスのパイプラインを作る処理のことである | `crates/blitz_render/src/vulkan/temporal_reconstruction/pipeline/fixed_function.rs:20` | 「二枚書き」が2枚の画像へ同時に書く描画先の指定を指す語であり、操作の言葉の表に当たる語が無い |
+| 空の処理位置の資源を確保する(関数の名前) | 描画 | 空の処理位置の資源を確保するとは、空を置く処理位置が使う資源をまとめて確保する処理のことである | `crates/blitz_render/src/vulkan/sky_stage/create.rs:13` | 「資源をまとめて確保する」を表す動詞が操作の言葉の表に無い |
+| 巻き戻せる確保の台帳(型の名前) | 描画 | 巻き戻せる確保の台帳とは、確保したバッファの控えを持ち、確保に失敗したら確保を巻き戻す型のことである | `crates/blitz_render/src/vulkan/allocator/rollback_ledger.rs:10` | 「台帳」は控えの一覧と巻き戻しの責務を併せ持つ型を指し、役割の抽象名詞ではないかを裁定されていない |
+| 段を決める(関数の名前) | 描画 | 段を決めるとは、前回の個体詳細段を読んで切り替え回数を書き換え、今回の個体詳細段を返す処理のことである | `crates/blitz_engine/src/instance_lod/state.rs:47`、`crates/blitz_engine/src/visibility/combined_select.rs:64` | 「段」が漢字1文字の非推奨語であり、個体詳細段の「段」を何に改めるかが未決定である |
+
+### 共通
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| 一式(名前の末尾に付く語) | 共通 | 一式とは、型の名前の末尾に付けて、必要な値が過不足なく揃った組を表す語のことである。非推奨語であり、外して意味が変わるものだけが残っている | `crates/blitz_render/src/renderer/view_uniform_write.rs:17`(ビュー射影の行列一式。描画1回のビュー・射影などの行列の組)、`crates/blitz_render/src/vulkan/atmosphere_lut/probe/readback_set.rs:12`(受け皿一式。大気の探針の読み戻し先の資源の組)、`crates/blitz_render/src/vulkan/headless/create.rs:18`(デバイス一式。ウィンドウなし実行で作る論理デバイスと関連資源の組)、`crates/blitz_render/src/renderer/pass_tally.rs:14`(生成パス数の記録一式。生成したパスの数の集計)、`crates/blitz_render/src/vulkan/allocator/frame_commands.rs:14`(フレーム記録のコマンド一式。1フレームの命令の積み込み先の組)、`crates/blitz_render/src/vulkan/frame/images.rs:22`(フレーム画像一式)、`crates/blitz_render/src/shader_set.rs:26`(シェーダー一式。全シェーダーの組)、`crates/blitz_app/src/hot_reload/asset_reload_error.rs:4`(実行時アセット一式の再読込エラー)、`crates/blitz_app/src/hot_reload/reload_result.rs`(公開済みの実行時アセット一式) | 一式を外すと、ビュー射影の行列一式は単一の行列に、シェーダー一式は単一のシェーダーに読める。受け皿一式は外すと「受け皿」だけで何かが読めない。生成パス数の記録一式とフレーム記録のコマンド一式は「記録」も非推奨語であり、二重に改名が要る。実行時アセット一式の再読込エラーの案は「実行時アセットの再読込Error」、公開済みの実行時アセット一式の案は「公開済みの実行時アセット」である |
+
+### ゲーム実行
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| 求める(要求するの意味。スモークアクションの名前) | ゲーム実行 | 求めるとは、スモークアクションが、そのフレームで行うよう計画が要求する操作を取り出す、という意味で使っている語のことである | `crates/blitz_app/src/smoke/action_demand.rs:36`(求めるウィンドウ操作)、`crates/blitz_app/src/smoke/action_demand.rs:63`(求める書き換え)、`crates/blitz_app/src/smoke/action_demand.rs:91`(求める描画束の操作) | 計算の意味の「求める」の規則に当たらず、要求の意味の代わりの語が未決定である |
+| 2つの動作をつないだ名前(複合動詞の名前の形) | ゲーム実行 | 2つの動作をつないだ名前とは、確かめる・判定する と、作る・進める・当てる・積む・閉じる などをつないで1つの関数名にした名前のことである | `crates/blitz_esca/src/地点と経路/地図.rs:56`(検証して生成する)、`crates/blitz_esca/src/地点と経路/開閉の規則.rs:86`(指定を地図で確かめて状態を作る)、`crates/blitz_esca/src/地点と経路/通り口の照合.rs:28`(経路の両端の区域と照らして当てる)、`crates/blitz_game/src/ゲームの状態.rs:81`(目的地への到達を判定して場所巡りの進行を進めた状態を返す)、`crates/blitz_game/src/巡りの進行.rs:38`(到達を判定して進めた進行を返す)、`crates/blitz_game/src/前の描画.rs:33`(遮蔽を判定して次の描画の表示距離へ進める)、`crates/blitz_assembly/src/mating/fit_check.rs:19`(噛み合いを確かめて子の倍率を決める)、`crates/blitz_assembly/src/expansion/aggregated_placements.rs:48`(項目を引くか作る)、`crates/blitz_assembly/src/expansion/frame_wall_step.rs:63`(壁を1枚はめて外面へ飾りを差し込む)、`crates/blitz_assembly/src/expansion/frame_wall_step.rs:52`(床と壁と飾りを積む)、`crates/blitz_assembly/src/building_grid/grid_builder.rs:40`(最初に置いた升目を根にして閉じる)、`crates/blitz_assembly/src/building_grid/grid_builder.rs:48`(根を定めて閉じる)、`crates/blitz_assembly/src/building_grid/part_spelling_builder.rs:35`(部品の識別子を揃えて閉じる) | 操作の言葉の表は1つの動作に1つの語を当てるが、これらは2つ以上の動作をつないでおり、表に当たる語が無い。1つの動作へ分けるか複合のまま認めるかが未決定である |
+| 状態遷移する関数の名前(〜を状態遷移させる・〜から移る・1回更新する) | ゲーム実行 | 状態遷移する関数とは、状態を値で受け取り、次の状態(と出来事)を返す純粋計算のことである。型の署名は `M状態遷移関数` を満たす | `crates/blitz_esca/src/経路の開閉と旅行者の歩行/状態.rs:48`(経路の開閉と旅行者の歩行を1回更新する)、`crates/blitz_esca/src/居場所.rs:48`(歩行を状態遷移させる)、`crates/blitz_esca/src/地点と経路/開閉の状態.rs:86`(開閉を状態遷移させる)、`crates/blitz_game/src/進行段階.rs:60`(タイトル表示中から移る)、`crates/blitz_game/src/進行段階.rs:70`(場所巡り中から移る)、`crates/blitz_game/src/進行段階.rs:79`(終了確認中から移る) | 「状態遷移させる」「移る」「更新する」が同じ種類の関数を別の動詞で呼んでおり、操作の言葉の表に当たる語が無い |
+| 進める(区域の中の移動の名前) | ゲーム実行 | 進めるとは、区域の中の移動の状態を、終点へ向かって進める操作のことである。始める・着くまで進める・一区切り進めるを含む | `crates/blitz_esca/src/地点と経路/区域の中の移動.rs:44`(始める)、`crates/blitz_esca/src/地点と経路/区域の中の移動.rs:59`(着くまで進める)、`crates/blitz_esca/src/地点と経路/区域の中の移動.rs:71`(一区切り進める) | 目的語は型名の区域の中の移動で補われるが、「一区切り」の指す単位が未定義である |
+| 生成する(型名で目的語が補えない関連関数の名前) | ゲーム実行 | 生成するとは、材料や条件を名前に含めた関連関数のうち、名前だけでは何を作るかが決まらないもののことである | `crates/blitz_esca/src/transition_parameter.rs:26`(最初の刻みを生成する。世界の始まりの時刻から始まり、与えた経過時間だけ進む最初の刻み)、`crates/blitz_esca/src/地点と経路/積み荷.rs:29`(予定を持たずに生成する。はじめに開いていて時間帯を持たない予定の積み荷) | 裸の動詞ではないが、材料・条件の格(最初の刻み・予定を持たず)の言い方が未決定である |
+| 射影する(描画位置の取り出し) | ゲーム実行 | 描画位置を射影するとは、居場所から描画用のデータを取り出す、一方向の変換のことである。型の署名は `M射影関数` を満たす | `crates/blitz_esca/src/居場所.rs:85`(描画位置を射影する) | 設計関係の「射影する」と、取り出す操作の言葉の関係が決まっていない |
+| 足す・倍する・平行移動する(点の演算の名前) | ゲーム実行 | 足す・倍する・平行移動するとは、平面の点へ別の点を足す・倍率を掛ける・変位を足した現在地を作る演算のことである | `crates/blitz_esca/src/平面の幾何/点と線分.rs:37`(足す)、`crates/blitz_esca/src/平面の幾何/点と線分.rs:43`(倍する)、`crates/blitz_esca/src/旅行者.rs:69`(平行移動する) | 演算の名前は受け手の型が補えるが、操作の言葉の表に「足す」「倍する」に当たる語が無い |
+| 作る(自由関数・関連関数の名前) | ゲーム実行 | 作るとは、材料から値を1つ作る処理の名前の動詞のことである | `crates/blitz_game/src/キツネの場所巡りの道順.rs:22`(キツネの場所巡りの道順を作る)、`crates/blitz_game/src/キツネの場所巡りの道順.rs:27`(東と南のメートルから目的地を作る)、`crates/blitz_assembly/src/building_grid/joint_spelling.rs:43`(接合点名を作る) | 値を作る処理を new・from・生成するのどれに当てるかが、操作の言葉の表では決まらない |
+| 参照する(番号から目的地を返す名前) | ゲーム実行 | 番号の目的地を参照するとは、目的地の番号が指す目的地を返す処理のことである | `crates/blitz_game/src/道順.rs:58`(番号の目的地を参照する) | 「参照する」は読み出すの意味で表にあるが、番号から値を返す関数を読み出しのメソッドにしてよいかが決まらない |
+| 掃引の段取りの動詞(探る・反復する・掃引する・進める) | ゲーム実行 | 掃引の段取りの動詞とは、歩行の移動の判定で、胴体カプセルを変位に沿って掃引する工程の名前に使う動詞のことである | `crates/blitz_game/src/移動/接地判定.rs:88`(下へ探る)、`crates/blitz_game/src/移動/掃引と滑り.rs:58`(上限まで反復する)、`crates/blitz_game/src/移動/掃引と滑り.rs:70`(一回掃引する)、`crates/blitz_game/src/移動/段差の持ち上げの掃引.rs:47`(上へ前へ下へ掃引する)、`crates/blitz_game/src/移動/段差の持ち上げの掃引.rs:62`(余白を残して進める)、`crates/blitz_game/src/移動/段差の持ち上げの掃引.rs:79`(下へ掃引する) | 「探る」「反復する」「進める」が掃引の各工程を別の動詞で呼んでおり、操作の言葉の表に当たる語が無い |
+| 置く(升目を置く) | ゲーム実行 | 置くとは、建物の格子へ升目を座標を指して1つ入れる操作のことである。同じ座標へ2度置くのを拒む | `crates/blitz_assembly/src/building_grid/cell_table.rs:28`、`crates/blitz_assembly/src/building_grid/grid_builder.rs:31`(升目を1つ置く) | 操作の言葉の表に「置く」に当たる語が無い |
+| 据える(部品を据える) | ゲーム実行 | 据えるとは、展開の途中の部品を配置表の1件として固定する操作のことである | `crates/blitz_assembly/src/building_grid/recipe_conversion.rs:65`(骨格を据える)、`crates/blitz_assembly/src/expansion/placed_parts.rs:50`(部品を1件据える) | 操作の言葉の表に「据える」に当たる語が無い。「据えた部品の番号」という型名にも使っている |
+| 足す(手順や配置の末尾へ足す) | ゲーム実行 | 足すとは、組み立ての途中の並びや表の末尾へ、1件を加える操作のことである | `crates/blitz_assembly/src/building_grid/spanning_tree.rs:50`(張った升目の隣を順に足す)、`crates/blitz_assembly/src/building_grid/spanning_tree.rs:61`(隣を1つ足す)、`crates/blitz_assembly/src/expansion/per_part_placements.rs:25`・`crates/blitz_assembly/src/expansion/placement_table.rs:43`(配置を1件足す)、`crates/blitz_assembly/src/expansion/step_builder.rs:51`(壁面の飾りを足す)、`crates/blitz_assembly/src/expansion/tree_step_builder.rs:39`(節へ枝と葉房を足す) | 操作の言葉の表に「足す」に当たる語が無い。点の演算の「足す」とは別の意味で、1語1義が破れる |
+| 積む(指示や部品の並びへ積む) | ゲーム実行 | 積むとは、組み立ての指示や部品の定義の並びへ、1件を順に加える操作のことである | `crates/blitz_assembly/src/building_grid/wall_step.rs:43`(壁の外面へ飾りを積む)、`crates/blitz_assembly/src/expansion/step_builder.rs:39`(階を積む)、`crates/blitz_assembly/src/expansion/instruction_list_builder.rs:22`(接合を1つ積む)、`crates/blitz_assembly/src/part/catalog_builder.rs:26`(部品を1つ積む。同じ識別子の部品を2件積むことを拒む) | 操作の言葉の表に「積む」に当たる語が無い。描画の「命令を積む」と同じ表記で、別の区切られたドメインの意味と重なる |
+| 継ぐ・実行する(継ぎ足しの名前) | ゲーム実行 | 継ぐとは、直前の節や継ぎ足しの先へ、次の節や部品を連ねる操作のことである | `crates/blitz_assembly/src/expansion/tree_step_builder.rs:34`(幹を1節継ぐ)、`crates/blitz_assembly/src/expansion/frame_step_builder.rs:52`(継ぎ足しを1つ実行する) | 操作の言葉の表に「継ぐ」に当たる語が無い |
+| 組む・組み上げる(升目や部品カタログの名前) | ゲーム実行 | 組む・組み上げるとは、升目を1つ組む操作と、部品カタログの積み上げを閉じて不足を全件集める操作のことである | `crates/blitz_assembly/src/building_grid/recipe_conversion.rs:45`(升目を1つ組む)、`crates/blitz_assembly/src/part/catalog_builder.rs:35`(組み上げる) | 操作の言葉の表に当たる語が無い。ビルダーを完成させる操作の名前(閉じる・組み上げる)の言い方も揃っていない |
+| 取り込む(配置表の名前) | ゲーム実行 | 配置表を1件取り込むとは、個体1件を展開した配置表を、集計の配置表へ加える操作のことである | `crates/blitz_assembly/src/expansion/aggregated_placements.rs:27`(配置表を1件取り込む) | 操作の言葉の表に当たる語が無い |
+| 展開する(手順と規則の名前) | ゲーム実行 | 展開するとは、根を据えてから組み立ての指示を順に実行して、部品ごとの配置の一覧を得る操作のことである | `crates/blitz_assembly/src/expansion/expander.rs:32`(手順を展開する)、`crates/blitz_assembly/src/expansion/expander.rs:44`(規則から展開する。規則と種から手順を生んでから展開する) | 操作の言葉の表に当たる語が無い |
+| 定める(部品の識別子を預ける) | ゲーム実行 | 部品を1つ定めるとは、骨格方式の役割へ部品の識別子を預ける操作のことである。同じ役割へ2度預けると後の識別子が残る | `crates/blitz_assembly/src/building_grid/part_spelling_builder.rs:27`(部品を1つ定める) | 操作の言葉の表に当たる語が無い |
+
+### 資産・ストリーミング
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| 優位を進める(関数の名前) | 資産・ストリーミング | 優位を進めるとは、チャンク座標ごとの退避の優位を1つ進める処理のことである | `crates/blitz_engine/src/streaming/eviction_hysteresis.rs:27` | 「進める」が数を1つ増やす意味で使われており、操作の言葉の表に当たる語が無い |
+
+### エディター
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| 求める(パネルが外の層へ要求する操作の名前) | エディター | 求めるとは、パネルが外の層へ「やってほしい」と要求する操作を、型や読み出しの名前に使う語のことである | `crates/blitz_chunk_editing_view/src/チャンク編集のパネルの定義/道具へ渡す操作の受け方.rs:57`(選んだ建物への操作を求める)、`crates/blitz_editor_view/src/道具のパネルの定義.rs:22`・`crates/blitz_editor_view/src/道具のパネルの新しい値と求める操作の定義.rs:29`(求める操作)、`crates/blitz_chunk_editing_view/src/チャンク編集のパネルが求める操作の定義.rs:47`・`crates/blitz_chunk_editing_view/src/建物と散布/建物と散布のパネルが求める操作の定義.rs:60`(視野の中心を求める先) | 計算の意味の「求める」の規則に当たらず、要求の意味の代わりの語が未決定である |
+| 描く前に押し当てる(関数の名前) | エディター | 描く前に押し当てるとは、描く直前に、指している点への筆の押し当てを、ドラッグの状態へ当てる動作のことである | `crates/blitz_chunk_editing_view/src/筆のドラッグの定義.rs:98`、`crates/blitz_chunk_editing_view/src/筆の操作の状態の定義.rs:57` | 描く直前に状態へ当てる動作を指す動詞が操作の言葉の表に無い |
+| 今から計り始める(関連関数の名前) | エディター | 今から計り始めるとは、今の時刻を読んで地形の焼き直しの計測の開始時刻を作る関連関数のことである | `crates/blitz_editor/src/地形の焼き直しの計測の定義/計り始めた時刻の定義.rs:18` | new と now のどちらにも当たらず、今の時刻を読む操作の言葉が表に無い |
+
+### 開発基盤
+
+| 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
+|---|---|---|---|---|
+| 値を求める(コマンド行の引数の次の語を取り出す関数の名前) | 開発基盤 | 値を求めるとは、コマンド行の引数名の次の語を取り出し、無ければ起動引数の解析 Error を返す処理のことである。計算でも要求でもない | `xtask/src/depth_prepass_cost/plan.rs:50`・`xtask/src/indirect_cost/plan.rs:50`・`xtask/src/xpbd_solver_bench/plan.rs:78`(値の語を求める)、`crates/blitz_app/src/cli/xpbd_solver_bench_request.rs:101`(値を求める。ゲーム実行の区画にあるが同じ語であるためこの行にまとめた) | 「求める」が計算でも要求でもなく「取り出す」の意味で使われており、代わりの語が未決定である |
+| 求める(Self を作る関連関数の名前) | 開発基盤 | 求めるとは、対照の画像と候補の画像などの材料から、遠景の判定の値(画素の分類・散乱の分類・にじみの足跡)を作る関連関数の名前のことである | `xtask/src/distant_view/judgment/pixel_class.rs:20`、`xtask/src/distant_view/judgment/scatter_class.rs:29`(対照の画像と候補の画像から作る)、`xtask/src/distant_view/judgment/bloom_footprint.rs:43`(幅・高さ・発生源の真偽列から作る) | 材料から計算で値を作るため、from にするか calc にするかが親の規則で決まらず残した |
