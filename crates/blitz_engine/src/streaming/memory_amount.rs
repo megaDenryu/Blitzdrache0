@@ -7,7 +7,7 @@ pub struct ストリーミングメモリ量 {
 }
 
 impl ストリーミングメモリ量 {
-    pub fn 生成する(ramバイト数: u64, vramバイト数: u64) -> Self {
+    pub fn new(ramバイト数: u64, vramバイト数: u64) -> Self {
         Self { ramバイト数, vramバイト数 }
     }
 

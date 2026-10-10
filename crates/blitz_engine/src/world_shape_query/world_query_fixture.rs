@@ -12,7 +12,7 @@
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{クォータニオン, メートル, ローカル, 位置, 大域メートル, 大域ワールド位置};
 
-use crate::height_field::height_field_tests::検査用の高さ場を作る;
+use crate::height_field::height_field_tests::calc検査用の高さ場;
 use crate::height_field::高さ場の読み口;
 use crate::static_shape::index::静的世界の候補の選別;
 use crate::static_shape::{チャンクごとの静的物理形状の保管, チャンクの静的物理形状, 子形状識別子, 衝突対象の子形状, 衝突対象の安定識別子, 静的な衝突対象};
@@ -28,7 +28,7 @@ pub(super) fn 大域位置(東: f64, 天頂: f64, 南: f64) -> 大域ワール�
 }
 
 pub(super) fn 地形を持つ読み口() -> 高さ場の読み口 {
-    高さ場の読み口::高さ場を持つ世界(検査用の高さ場を作る())
+    高さ場の読み口::高さ場を持つ世界(calc検査用の高さ場())
 }
 
 pub(super) fn 地形を持たない読み口() -> 高さ場の読み口 {
@@ -47,7 +47,7 @@ pub(super) fn 箱を1つ置いた保管(中心: [f32; 3], 半分: [f32; 3]) -> �
 }
 
 pub(super) fn 問い合わせを組む<'世界>(読み口: &'世界 高さ場の読み口, 保管: &'世界 チャンクごとの静的物理形状の保管) -> 世界の形への問い合わせ<'世界> {
-    let 一辺 = match チャンク一辺::生成する(64.0) {
+    let 一辺 = match チャンク一辺::try_new(64.0) {
         Ok(一辺) => 一辺,
         Err(誤り) => panic!("試験用のチャンクの一辺を作れなかった: {誤り}"),
     };

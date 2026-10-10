@@ -10,7 +10,7 @@ pub struct 可視個体区間参照 {
 }
 
 impl 可視個体区間参照 {
-    pub fn 生成する(描画対象添字: usize) -> Self {
+    pub fn new(描画対象添字: usize) -> Self {
         Self { 描画対象添字 }
     }
 

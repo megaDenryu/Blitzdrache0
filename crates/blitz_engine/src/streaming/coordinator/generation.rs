@@ -12,7 +12,7 @@ pub(super) enum 世代状態 {
 }
 
 impl 世代状態 {
-    pub(super) fn 最初を作る() -> Self {
+    pub(super) fn new() -> Self {
         Self::有効(リセット世代::最初を作る())
     }
 

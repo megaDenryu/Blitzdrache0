@@ -18,7 +18,7 @@ pub struct 退避優位計数 {
 }
 
 impl 退避優位計数 {
-    pub fn 空を作る() -> Self {
+    pub fn empty() -> Self {
         Self { 連続フレーム数: HashMap::new() }
     }
 

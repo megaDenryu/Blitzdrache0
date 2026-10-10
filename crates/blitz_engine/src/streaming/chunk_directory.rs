@@ -14,7 +14,7 @@ pub struct チャンク目録 {
 }
 
 impl チャンク目録 {
-    pub fn 空を作る(チャンク一辺: チャンク一辺) -> Self {
+    pub fn from一辺(チャンク一辺: チャンク一辺) -> Self {
         Self {
             チャンク一辺, 登録一覧: HashMap::new()
         }
@@ -47,7 +47,7 @@ impl チャンク目録 {
     }
 
     /// 永続化と検証のために全登録を列挙する。HashMapの走査順は不定であり、順序が要る側が整列する。
-    pub fn 全登録を走査する(&self) -> impl Iterator<Item = (チャンク座標, &アセットID)> {
+    pub fn iter全登録(&self) -> impl Iterator<Item = (チャンク座標, &アセットID)> {
         self.登録一覧.iter().map(|(チャンク, アセット)| (*チャンク, アセット))
     }
 }

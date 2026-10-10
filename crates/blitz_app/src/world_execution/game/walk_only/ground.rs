@@ -22,6 +22,6 @@ impl 歩くだけの配線 {
     }
 
     fn calc足元の地面の高さ(&self, 読み口: &高さ場の読み口) -> 足元の地面の高さ {
-        crate::world_execution::ground_height::足元の地面の高さへ写す(読み口.大域の水平位置から地表高さを求める(self.状態.プレイヤーの位置と向き().大域位置()))
+        crate::world_execution::ground_height::足元の地面の高さへ写す(読み口.calc大域の水平位置の地表高さ(self.状態.プレイヤーの位置と向き().大域位置()))
     }
 }

@@ -11,7 +11,7 @@ pub struct プリミティブ描画項目一覧 {
 }
 
 impl プリミティブ描画項目一覧 {
-    pub fn 生成する() -> Self {
+    pub fn new() -> Self {
         Self::default()
     }
 

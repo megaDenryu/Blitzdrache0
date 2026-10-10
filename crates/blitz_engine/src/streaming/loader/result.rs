@@ -20,7 +20,7 @@ pub struct チャンク読込完了 {
 }
 
 impl チャンク読込完了 {
-    pub(super) fn 生成する(チャンク: チャンク座標, 世代: リセット世代, 結果: Result<チャンク読込成果, 実行時シーンの読み込みError>) -> Self {
+    pub(super) fn new(チャンク: チャンク座標, 世代: リセット世代, 結果: Result<チャンク読込成果, 実行時シーンの読み込みError>) -> Self {
         Self { チャンク, 世代, 結果 }
     }
 

@@ -1,12 +1,12 @@
 use blitz_render::フレームの処理位置;
 
-use crate::既定フレーム構成を作る;
+use crate::calc既定フレーム構成;
 
 #[test]
 fn ポスト処理と空の有無だけを切り替える() {
-    let 全部あり = 既定フレーム構成を作る(true, true);
-    let ポストなし = 既定フレーム構成を作る(false, true);
-    let 空なし = 既定フレーム構成を作る(true, false);
+    let 全部あり = calc既定フレーム構成(true, true);
+    let ポストなし = calc既定フレーム構成(false, true);
+    let 空なし = calc既定フレーム構成(true, false);
 
     assert!(全部あり.含むか(フレームの処理位置::光のにじみと明るさの圧縮));
     assert!(!ポストなし.含むか(フレームの処理位置::光のにじみと明るさの圧縮));

@@ -12,7 +12,7 @@ impl 個体詳細段 {
         Self(0)
     }
 
-    pub const fn 番号から生成する(番号: u8) -> Self {
+    pub const fn from番号(番号: u8) -> Self {
         Self(番号)
     }
 

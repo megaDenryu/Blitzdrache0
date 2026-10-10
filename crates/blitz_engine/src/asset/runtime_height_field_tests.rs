@@ -6,18 +6,18 @@ use super::runtime_format::{
     アセットの実行時形式の読み書きError, アセット形式版, カタログを実行時形式へ格納する, 実行時アセットを格納する, 実行時アセットKind, 実行時形式から高さ場を読む, 高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError
 };
 use crate::asset::catalog::カタログ;
-use crate::height_field::height_field_tests::検査用の高さ場を作る;
+use crate::height_field::height_field_tests::calc検査用の高さ場;
 
 #[test]
 fn 高さ場は往復して同じ値になる() {
-    let 高さ場 = 検査用の高さ場を作る();
+    let 高さ場 = calc検査用の高さ場();
     let バイト列 = 高さ場を実行時形式へ格納する(&高さ場).unwrap();
     assert_eq!(実行時形式から高さ場を読む(&バイト列).unwrap(), 高さ場);
 }
 
 #[test]
 fn 同じ高さ場は同じバイト列になる() {
-    let 高さ場 = 検査用の高さ場を作る();
+    let 高さ場 = calc検査用の高さ場();
     let 一回目 = 高さ場を実行時形式へ格納する(&高さ場).unwrap();
     let 二回目 = 高さ場を実行時形式へ格納する(&高さ場).unwrap();
     assert_eq!(一回目, 二回目);
@@ -25,7 +25,7 @@ fn 同じ高さ場は同じバイト列になる() {
 
 #[test]
 fn 高さ場のヘッダーは種別4の版1である() {
-    let バイト列 = 高さ場を実行時形式へ格納する(&検査用の高さ場を作る()).unwrap();
+    let バイト列 = 高さ場を実行時形式へ格納する(&calc検査用の高さ場()).unwrap();
     let アセット = super::runtime_format::実行時アセットを開く(&バイト列).unwrap();
     assert_eq!(アセット.種別, 実行時アセットKind::高さ場);
     assert_eq!(アセット.種別.番号(), 4);

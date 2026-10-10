@@ -9,7 +9,7 @@ pub struct 退避結果 {
 }
 
 impl 退避結果 {
-    pub(super) fn 生成する(退避一覧: Vec<チャンク座標>, 退避後も超過: bool) -> Self {
+    pub(super) fn new(退避一覧: Vec<チャンク座標>, 退避後も超過: bool) -> Self {
         Self { 退避一覧, 退避後も超過 }
     }
 

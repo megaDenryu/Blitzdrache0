@@ -5,7 +5,7 @@ use super::super::アセットの実行時形式の読み書きError;
 use crate::streaming::チャンク目録;
 
 pub(super) fn チャンク目録内容を書く(目録: &チャンク目録) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
-    let mut 一覧: Vec<_> = 目録.全登録を走査する().collect();
+    let mut 一覧: Vec<_> = 目録.iter全登録().collect();
     一覧.sort_by_key(|(チャンク, _)| (チャンク.x(), チャンク.z()));
     let mut 出力 = 書込先::new();
     出力.f32(目録.一辺().f32値())?;

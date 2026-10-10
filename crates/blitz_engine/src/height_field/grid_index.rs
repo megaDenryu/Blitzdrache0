@@ -5,7 +5,7 @@
 //! 参照: `crates/blitz_engine/src/streaming/chunk_grid.rs`の同型の変換
 
 /// 非負の実数添字の床を、格子添字として使える整数へ写す。負の値・非有限・u32の範囲を超える値は`None`を返す。
-pub(super) fn 実数添字の床を格子添字へ変換する(実数添字: f64) -> Option<u32> {
+pub(super) fn calc実数添字の床の格子添字(実数添字: f64) -> Option<u32> {
     if !実数添字.is_finite() || !(0.0..4_294_967_296.0).contains(&実数添字) {
         return None;
     }

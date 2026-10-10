@@ -11,7 +11,7 @@ pub struct チャンク集合差分 {
 }
 
 impl チャンク集合差分 {
-    pub(super) fn 生成する(読込要求一覧: Vec<チャンク要求>, 解除要求一覧: Vec<チャンク座標>) -> Self {
+    pub(super) fn new(読込要求一覧: Vec<チャンク要求>, 解除要求一覧: Vec<チャンク座標>) -> Self {
         Self { 読込要求一覧, 解除要求一覧 }
     }
 

@@ -29,7 +29,7 @@ struct チャンク記録 {
 }
 
 impl チャンク台帳 {
-    pub fn 空を作る() -> Self {
+    pub fn empty() -> Self {
         Self { 登録一覧: HashMap::new() }
     }
 

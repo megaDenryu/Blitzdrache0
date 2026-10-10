@@ -19,7 +19,7 @@ pub struct 高さ場諸元 {
 }
 
 impl 高さ場諸元 {
-    pub fn 生成する(格子原点の東成分: 大域メートル, 格子原点の南成分: 大域メートル, 格子間隔: メートル, 東方向の格子点数: u32, 南方向の格子点数: u32) -> Result<Self, 高さ場エラー> {
+    pub fn try_new(格子原点の東成分: 大域メートル, 格子原点の南成分: 大域メートル, 格子間隔: メートル, 東方向の格子点数: u32, 南方向の格子点数: u32) -> Result<Self, 高さ場エラー> {
         if !格子原点の東成分.値().is_finite() || !格子原点の南成分.値().is_finite() {
             return Err(高さ場エラー::格子原点が有限でない);
         }
@@ -74,7 +74,7 @@ impl 高さ場諸元 {
         self.東方向の格子点数 * self.南方向の格子点数
     }
 
-    pub(super) fn 標本数をusizeへ変換する(&self) -> Result<usize, 高さ場エラー> {
+    pub(super) fn calc標本数のusize(&self) -> Result<usize, 高さ場エラー> {
         usize::try_from(self.標本数()).map_err(|_| 高さ場エラー::標本数表現不能(self.標本数()))
     }
 }

@@ -18,8 +18,8 @@ pub struct 高さ場 {
 }
 
 impl 高さ場 {
-    pub fn 生成する(諸元: 高さ場諸元, 高さ一覧: Vec<メートル>) -> Result<Self, 高さ場エラー> {
-        let 期待 = 諸元.標本数をusizeへ変換する()?;
+    pub fn try_new(諸元: 高さ場諸元, 高さ一覧: Vec<メートル>) -> Result<Self, 高さ場エラー> {
+        let 期待 = 諸元.calc標本数のusize()?;
         if 高さ一覧.len() != 期待 {
             return Err(高さ場エラー::標本数不一致 { 期待, 実際: 高さ一覧.len() });
         }
@@ -59,7 +59,7 @@ impl 高さ場 {
     ///
     /// 地表の面の問い合わせと同じ工程を通すのは、高さを求めた三角形と法線を求めた三角形を食い違わせないためである。
     /// 参照: `crates/blitz_engine/src/height_field/field_ground_surface.rs`
-    pub fn 大域の水平位置から地表高さを求める(&self, 位置: 大域ワールド位置) -> Result<大域メートル, 高さ場の広がりの外エラー> {
-        Ok(self.大域の水平位置から地表の面を求める(位置)?.地表の大域位置().y())
+    pub fn calc大域の水平位置の地表高さ(&self, 位置: 大域ワールド位置) -> Result<大域メートル, 高さ場の広がりの外エラー> {
+        Ok(self.calc大域の水平位置の地表の面(位置)?.地表の大域位置().y())
     }
 }

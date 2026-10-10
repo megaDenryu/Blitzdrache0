@@ -66,8 +66,8 @@ fn 重複内容を組み立てる() -> Vec<u8> {
 }
 
 fn 試験用目録() -> チャンク目録 {
-    let 一辺 = crate::チャンク一辺::生成する(256.0).unwrap_or_else(|誤り| panic!("検査用チャンク一辺が不正だった: {誤り}"));
-    let mut 目録 = チャンク目録::空を作る(一辺);
+    let 一辺 = crate::チャンク一辺::try_new(256.0).unwrap_or_else(|誤り| panic!("検査用チャンク一辺が不正だった: {誤り}"));
+    let mut 目録 = チャンク目録::from一辺(一辺);
     for (x, z) in [(-2, -1), (0, 0), (2, 2)] {
         let Ok(アセット) = アセットID::try_new(&format!("chunk_x{x}_z{z}")) else {
             panic!("試験用IDを生成できなかった");

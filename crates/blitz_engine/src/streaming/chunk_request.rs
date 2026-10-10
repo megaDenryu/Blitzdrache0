@@ -9,7 +9,7 @@ pub struct チャンク要求 {
 }
 
 impl チャンク要求 {
-    pub(super) fn 生成する(座標: チャンク座標, 優先距離: u8) -> Self {
+    pub(super) fn new(座標: チャンク座標, 優先距離: u8) -> Self {
         Self { 座標, 優先距離 }
     }
 

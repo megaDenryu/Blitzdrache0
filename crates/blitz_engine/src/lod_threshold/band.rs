@@ -14,7 +14,7 @@ pub struct 段閾値帯 {
 }
 
 impl 段閾値帯 {
-    pub fn 生成する(基準距離: f64, ヒステリシス幅: f64) -> Result<Self, 段閾値エラー> {
+    pub fn try_new(基準距離: f64, ヒステリシス幅: f64) -> Result<Self, 段閾値エラー> {
         if !基準距離.is_finite() || 基準距離 <= 0.0 {
             return Err(段閾値エラー::基準距離不正);
         }
@@ -43,14 +43,14 @@ impl 段閾値帯 {
     }
 
     /// 前回の段番号があるときの今回の段番号。無ければ初回の段番号を返す。
-    pub fn 段番号を決める(self, 前回: Option<u8>, 距離: f64, 最粗段番号: u8) -> u8 {
+    pub fn calc段番号(self, 前回: Option<u8>, 距離: f64, 最粗段番号: u8) -> u8 {
         let Some(前回) = 前回 else {
             return self.初回の段番号(距離, 最粗段番号);
         };
-        self.細かい側へ戻す(self.粗い側へ進める(前回, 距離, 最粗段番号), 距離)
+        self.calc細かい側へ戻した段番号(self.calc粗い側へ進めた段番号(前回, 距離, 最粗段番号), 距離)
     }
 
-    fn 粗い側へ進める(self, 前回: u8, 距離: f64, 最粗段番号: u8) -> u8 {
+    fn calc粗い側へ進めた段番号(self, 前回: u8, 距離: f64, 最粗段番号: u8) -> u8 {
         let mut 段番号 = 前回;
         while 段番号 < 最粗段番号 && 距離 > self.境界距離(段番号) + self.ヒステリシス幅 {
             段番号 += 1;
@@ -58,7 +58,7 @@ impl 段閾値帯 {
         段番号
     }
 
-    fn 細かい側へ戻す(self, 前回: u8, 距離: f64) -> u8 {
+    fn calc細かい側へ戻した段番号(self, 前回: u8, 距離: f64) -> u8 {
         let mut 段番号 = 前回;
         while let Some(細かい段番号) = 段番号.checked_sub(1) {
             if 距離 >= self.境界距離(細かい段番号) - self.ヒステリシス幅 {

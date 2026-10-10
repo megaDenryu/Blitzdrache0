@@ -3,7 +3,7 @@
 //! 付ける量はカタログ由来の見積であり、過去に読んで観測を覚えている座標だけは見積と観測の大きいほうへそろえる。
 
 use crate::streaming::{
-    chunk_directory::チャンク目録, chunk_request::チャンク要求, coordinator_error::ストリーミング調停エラー, memory_candidate::チャンク予算候補, memory_estimate::チャンクメモリ量を見積もる, observed_read_size::観測済み読込量
+    chunk_directory::チャンク目録, chunk_request::チャンク要求, coordinator_error::ストリーミング調停エラー, memory_candidate::チャンク予算候補, memory_estimate::calcチャンクメモリ量の見積, observed_read_size::観測済み読込量
 };
 use crate::カタログ;
 
@@ -18,9 +18,9 @@ pub(super) fn 目録とカタログで解決する(
             continue;
         };
         let 項目 = カタログ.項目を参照する(アセット).ok_or_else(|| ストリーミング調停エラー::カタログ未登録(アセット.clone()))?;
-        let 見積 = チャンクメモリ量を見積もる(項目.メタデータ())?;
+        let 見積 = calcチャンクメモリ量の見積(項目.メタデータ())?;
         let メモリ量 = 観測済み読込量.見積を補正する(要求.座標(), 見積);
-        候補一覧.push(チャンク予算候補::生成する(*要求, メモリ量));
+        候補一覧.push(チャンク予算候補::new(*要求, メモリ量));
     }
     Ok(候補一覧)
 }

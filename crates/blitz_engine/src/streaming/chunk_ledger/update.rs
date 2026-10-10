@@ -8,8 +8,8 @@ use crate::チャンク座標;
 use crate::streaming::{chunk_diff::チャンク集合差分, chunk_request::チャンク要求, chunk_state::チャンク状態, ledger_error::チャンク台帳エラー, memory_candidate::チャンク予算候補};
 
 impl チャンク台帳 {
-    pub fn 必要集合を反映する(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳エラー> {
-        重複を検査する(必要集合)?;
+    pub fn apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳エラー> {
+        check重複(必要集合)?;
         for 記録 in self.登録一覧.values_mut() {
             記録.必要 = false;
         }
@@ -17,8 +17,8 @@ impl チャンク台帳 {
         for 候補 in 必要集合 {
             self.必要にする(*候補, &mut 読込要求一覧);
         }
-        let 解除要求一覧 = self.不要を反映する();
-        Ok(チャンク集合差分::生成する(読込要求一覧, 解除要求一覧))
+        let 解除要求一覧 = self.apply不要();
+        Ok(チャンク集合差分::new(読込要求一覧, 解除要求一覧))
     }
 
     /// 注意: 既存記録のメモリ量は更新しない。準備完了で実測へ置き換えた値を、再要求に付いた見積で上書きしてしまうためである。
@@ -46,7 +46,7 @@ impl チャンク台帳 {
         }
     }
 
-    fn 不要を反映する(&mut self) -> Vec<チャンク座標> {
+    fn apply不要(&mut self) -> Vec<チャンク座標> {
         let mut 即時削除 = Vec::new();
         let mut 解除要求一覧 = Vec::new();
         for (座標, 記録) in &mut self.登録一覧 {
@@ -70,7 +70,7 @@ impl チャンク台帳 {
     }
 }
 
-fn 重複を検査する(必要集合: &[チャンク予算候補]) -> Result<(), チャンク台帳エラー> {
+fn check重複(必要集合: &[チャンク予算候補]) -> Result<(), チャンク台帳エラー> {
     let mut 座標一覧 = HashSet::with_capacity(必要集合.len());
     for 候補 in 必要集合 {
         let 座標 = 候補.要求().座標();
