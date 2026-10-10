@@ -73,8 +73,8 @@ fn 検収する(出力ルート: &検証の出力ルート, 一日内秒: Option
     series_integrity::check列の整合(&停止の列, "時計停止")?;
     series_integrity::check列の整合(&進行の列, "時計進行")?;
     series_integrity::check列の整合(&合成なしの列, "合成なし")?;
-    judgment::時計停止を判定する(&停止の列)?;
-    judgment::時計進行を判定する(&進行の列)?;
+    judgment::check時計停止(&停止の列)?;
+    judgment::check時計進行(&進行の列)?;
     let 最遠距離 = farthest_distance::check二条件が遠クリップと一致すること(停止.報告(), 進行.報告())?;
     let 停止点 = stop_point::停止点を判定する(合成なし.報告(), &合成なしの列, 合成なし.画像().バイト列(), 停止.画像().バイト列())?;
     let 計器 = gpu_time::区間を読む(停止.報告())?;

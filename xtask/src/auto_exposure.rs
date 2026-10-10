@@ -49,9 +49,9 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 一回目 = run::描画して報告を読む(&実行環境, "noon_first", 正午の一日内秒, &run::探り色の扱い::流さない)?;
     let 二回目 = run::描画して報告を読む(&実行環境, "noon_second", 正午の一日内秒, &run::探り色の扱い::流さない)?;
     let 探り = run::描画して報告を読む(&実行環境, "noon_probe", 正午の一日内秒, &run::探り色の扱い::背景へ流す)?;
-    judgment::一致を判定する(&一回目)?;
-    judgment::二実行の一致を判定する(&一回目, &二回目)?;
-    judgment::一致を判定する(&探り)?;
-    judgment::探り色を判定する(&探り)?;
+    judgment::check一致(&一回目)?;
+    judgment::check二実行の一致(&一回目, &二回目)?;
+    judgment::check一致(&探り)?;
+    judgment::check探り色(&探り)?;
     Ok(summary::要約を組む(&一回目, &探り, &出力先))
 }

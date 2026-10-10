@@ -6,7 +6,7 @@
 use super::{二フレーム目以降, 全部の本数, check初回が全部であること, 生成パス数の列};
 use crate::acceptance::{判定の名前, 判定Error};
 
-pub(in crate::sky_lut) fn 時計停止を判定する(列: &生成パス数の列) -> Result<(), 判定Error> {
+pub(in crate::sky_lut) fn check時計停止(列: &生成パス数の列) -> Result<(), 判定Error> {
     check初回が全部であること(列, "時計停止")?;
     let 例外: Vec<(usize, u32)> = 二フレーム目以降(列).filter(|(_, 本数)| *本数 != 0).collect();
     零本でないフレームの判定名(&例外).零件であることを課す(例外.len())
@@ -24,14 +24,14 @@ mod tests {
 
     #[test]
     fn 初回だけ四本を許す() {
-        assert!(時計停止を判定する(&列を作る(vec![4, 0, 0])).is_ok());
-        assert!(時計停止を判定する(&列を作る(vec![4, 2, 0])).is_err());
-        assert!(時計停止を判定する(&列を作る(vec![0, 0, 0])).is_err());
+        assert!(check時計停止(&列を作る(vec![4, 0, 0])).is_ok());
+        assert!(check時計停止(&列を作る(vec![4, 2, 0])).is_err());
+        assert!(check時計停止(&列を作る(vec![0, 0, 0])).is_err());
     }
 
     /// カメラだけが動いた1本のフレームも、時計停止では鍵が動かないはずであるため不合格である。
     #[test]
     fn 空中遠近だけの一本も落とす() {
-        assert!(時計停止を判定する(&列を作る(vec![4, 1, 0])).is_err());
+        assert!(check時計停止(&列を作る(vec![4, 1, 0])).is_err());
     }
 }

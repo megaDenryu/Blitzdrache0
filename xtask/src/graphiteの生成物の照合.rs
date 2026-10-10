@@ -36,7 +36,7 @@ mod 生成器の版のファイル;
 mod 生成物を持つパッケージ;
 
 pub fn 生成物を宣言から生成し直した結果と照合する() -> ExitCode {
-    match Graphiteの生成物の照合::リポジトリから組む().and_then(|照合| 照合.全部のパッケージを照合する()) {
+    match Graphiteの生成物の照合::リポジトリから組む().and_then(|照合| 照合.check全部のパッケージ()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(失敗) => {
             eprintln!("[xtask] graphite-check: {失敗}");
@@ -58,7 +58,7 @@ impl Graphiteの生成物の照合 {
         Ok(Self { リポジトリ, 入れた生成器 })
     }
 
-    fn 全部のパッケージを照合する(&self) -> Result<(), Graphiteの生成物の照合Error> {
+    fn check全部のパッケージ(&self) -> Result<(), Graphiteの生成物の照合Error> {
         let パッケージ一覧 = Graphiteに依存するパッケージ::クレートの置き場から集める(&self.リポジトリ)?;
         let 原文一覧 = 走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合Error::原文を読めなかった { 破れ: 破れ.to_string() })?;
         let 生成物を持つ = 生成物を持つパッケージList::from原文一覧(&走査した原文List::new(原文一覧));
@@ -77,14 +77,14 @@ impl Graphiteの生成物の照合 {
         }
         self.入れた生成器.check固定の版()?;
         for パッケージ in &パッケージ一覧 {
-            self.パッケージを1つ照合する(パッケージ.ディレクトリ())?;
+            self.checkパッケージ1つ(パッケージ.ディレクトリ())?;
         }
         println!("[xtask] graphite-check: 成功(照合したパッケージ{}件)", パッケージ一覧.len());
         Ok(())
     }
 
     // パッケージの置き場で生成器の照合を1回走らせる。
-    fn パッケージを1つ照合する(&self, パッケージ: &絶対ディレクトリパス) -> Result<(), Graphiteの生成物の照合Error> {
+    fn checkパッケージ1つ(&self, パッケージ: &絶対ディレクトリパス) -> Result<(), Graphiteの生成物の照合Error> {
         println!("[xtask] graphite-check: {パッケージ} で cargo graphite generate --check を実行");
         let 終了状態 = Command::new("cargo")
             .args(["graphite", "generate", "--check"])

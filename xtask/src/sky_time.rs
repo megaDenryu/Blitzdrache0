@@ -63,11 +63,11 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     let 名前一覧: Vec<&str> = moment::代表時刻一覧.iter().map(|時刻| 時刻.名前).collect();
     report::表を出す(&名前一覧, &実測一覧);
 
-    image_judgment::決定性を判定する(&絵)?;
-    judgment::時刻間の変化を判定する(&名前一覧, &実測一覧, 区分.幾何画素数)?;
-    judgment::夜明けと夕方の対称性を判定する(&実測一覧)?;
-    judgment::夜を判定する(&実測一覧[moment::夜の添字])?;
-    judgment::空の飽和を判定する(&名前一覧, &実測一覧)?;
+    image_judgment::check決定性(&絵)?;
+    judgment::check時刻間の変化(&名前一覧, &実測一覧, 区分.幾何画素数)?;
+    judgment::check夜明けと夕方の対称性(&実測一覧)?;
+    judgment::check夜(&実測一覧[moment::夜の添字])?;
+    judgment::check空の飽和(&名前一覧, &実測一覧)?;
     let 地形の帯 = terrain_band::破綻防止帯を判定する(&名前一覧, &実測一覧, 区分.幾何画素数)?;
     let 円盤の差分画素数 = image_judgment::太陽円盤を判定する(絵.円盤.ポストあり(), 絵.円盤.ポストあり対照())?;
     let 円盤の不変 = sun_disk_invariance::円盤が動かさないものを判定する(&絵.円盤)?;

@@ -10,7 +10,7 @@ mod negative_control;
 #[cfg(test)]
 mod judgment_tests;
 
-pub(super) use negative_control::負の対照を判定する;
+pub(super) use negative_control::check負の対照;
 
 use super::candidate_axis::{候補の計測指定, 計測軸};
 use super::compare::比較結果;

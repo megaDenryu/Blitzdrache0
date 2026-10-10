@@ -51,18 +51,18 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
 
     let 屋内 = interior_measure::屋内を3条件で撮る(&屋内の実行環境)?;
     summary::屋内の領域の表を表示する(&屋内.領域一覧);
-    interior_judgment::屋内の領域を判定する(&屋内.領域一覧)?;
+    interior_judgment::check屋内の領域(&屋内.領域一覧)?;
 
     let 夜 = night_measure::夜の世界を影付きの件数3つで撮る(&夜の実行環境)?;
     summary::夜の領域の表を表示する(&夜.領域一覧);
-    night_judgment::夜の領域を判定する(&夜.領域一覧)?;
-    instrument_judgment::点光源の影の計器を判定する(&夜.影付き2件の計器)?;
-    instrument_judgment::夜の世界の絞りが落としたかを判定する(&夜.影付き2件の計器)?;
+    night_judgment::check夜の領域(&夜.領域一覧)?;
+    instrument_judgment::check点光源の影の計器(&夜.影付き2件の計器)?;
+    instrument_judgment::check夜の世界の絞りが落としたか(&夜.影付き2件の計器)?;
 
     let 計器一覧 = shadow_count_scale::影付きの件数を振って点光源の影の計器を採る(&屋内の実行環境)?;
     summary::点光源の影の計器の表を表示する(&計器一覧);
     for 計器 in &計器一覧 {
-        instrument_judgment::点光源の影の計器を判定する(計器)?;
+        instrument_judgment::check点光源の影の計器(計器)?;
     }
     Ok(summary::検収の要約を組む(&夜.影付き2件の計器, &[&屋内.影付きの絵, &屋内.影なしの絵, &夜.絵]))
 }

@@ -32,8 +32,8 @@ fn 検収の長さを数えた列を通す() {
 /// 停止列[4]や進行列[4, 2]のように短い実行は、本数の並びを見る更新判定だけなら通ってしまう。
 #[test]
 fn 不足フレーム数で落ちる() {
-    assert!(judgment::時計停止を判定する(&整合した列(vec![4])).is_ok());
-    assert!(judgment::時計進行を判定する(&整合した列(vec![4, 2])).is_ok());
+    assert!(judgment::check時計停止(&整合した列(vec![4])).is_ok());
+    assert!(judgment::check時計進行(&整合した列(vec![4, 2])).is_ok());
     assert!(check列の整合(&整合した列(vec![4]), "標本").is_err());
     assert!(check列の整合(&整合した列(vec![4, 2]), "標本").is_err());
 }

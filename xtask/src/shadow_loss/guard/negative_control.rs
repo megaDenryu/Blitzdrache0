@@ -23,15 +23,15 @@ const 近距離対照の影の領域にある基準の影の画素: 判定の名
 
 /// 負の対照として作った構図だけを判定する。遠方キャスターの影が落ちる領域と近距離対照の影が落ちる領域を
 /// 別々に数え、前者で欠落が支配的であることと、後者で影が残ることを直接見る。
-pub(in crate::shadow_loss) fn 負の対照を判定する(構図: scene_choice::構図, 比較: &比較結果) -> Result<(), 判定Error> {
+pub(in crate::shadow_loss) fn check負の対照(構図: scene_choice::構図, 比較: &比較結果) -> Result<(), 判定Error> {
     if 構図.期待() != scene_choice::構図の期待::負の対照として判定する {
         return Ok(());
     }
     range_world::check画面の寸法(比較.幅, 比較.高さ)?;
-    領域別に判定する(比較)
+    check領域別(比較)
 }
 
-fn 領域別に判定する(比較: &比較結果) -> Result<(), 判定Error> {
+fn check領域別(比較: &比較結果) -> Result<(), 判定Error> {
     let 遠方 = range_world::遠方キャスターの影の領域.数える(比較)?;
     let 近距離 = range_world::近距離対照の影の領域.数える(比較)?;
     let 遠方の欠落 = calc百分率(遠方.欠落画素数, 遠方.基準の影画素数, &遠方キャスターの影の領域にある基準の影の画素)?;

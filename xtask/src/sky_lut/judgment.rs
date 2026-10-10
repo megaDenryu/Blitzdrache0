@@ -10,8 +10,8 @@
 mod clock_advancing;
 mod clock_stopped;
 
-pub(super) use clock_advancing::時計進行を判定する;
-pub(super) use clock_stopped::時計停止を判定する;
+pub(super) use clock_advancing::check時計進行;
+pub(super) use clock_stopped::check時計停止;
 
 use super::pass_count::生成パス数の列;
 use crate::acceptance::{判定の名前, 判定Error};
