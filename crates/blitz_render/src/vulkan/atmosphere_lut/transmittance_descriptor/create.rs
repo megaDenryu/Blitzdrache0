@@ -14,11 +14,11 @@ const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
     (束縛番号::new(1), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE),
 ]);
 
-pub(super) fn 透過率ディスクリプタを生成する(
+pub(super) fn try_透過率ディスクリプタを生成する(
     device: &ash::Device, シェーダー定数一覧: [vk::Buffer; 進行中フレーム数], 書き込み先: vk::ImageView
 ) -> Result<透過率ディスクリプタ, レンダラーError> {
-    let layout = レイアウトを作る(device)?;
-    let pool = match プールを作る(device) {
+    let layout = try_レイアウトを作る(device)?;
+    let pool = match try_プールを作る(device) {
         Ok(pool) => pool,
         Err(誤り) => {
             layout.破棄する(device);
@@ -40,11 +40,11 @@ pub(super) fn 透過率ディスクリプタを生成する(
     Ok(透過率ディスクリプタ { layout, pool, set一覧 })
 }
 
-fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
+fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
     宣言.セットレイアウトを確保する(device)
 }
 
-fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
+fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let セット数 = descriptor_common::セット数();
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);

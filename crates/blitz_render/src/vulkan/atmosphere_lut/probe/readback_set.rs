@@ -14,7 +14,7 @@ pub(super) struct 受け皿一式 {
 }
 
 impl 受け皿一式 {
-    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>, テクセル数一覧: [usize; 4]) -> Result<Self, レンダラーError> {
+    pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>, テクセル数一覧: [usize; 4]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 作った: Vec<ベイク済み画像の読み戻しバッファ> = Vec::with_capacity(テクセル数一覧.len());
         for テクセル数 in テクセル数一覧 {

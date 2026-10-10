@@ -19,7 +19,7 @@ pub(super) fn スキニングパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>, ディスクリプタのレイアウト: vk::DescriptorSetLayout, コンピュートの中間表現: &[u8]
 ) -> Result<スキニングパイプライン, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let モジュール = 確保係.シェーダーモジュールを生成する(コンピュートの中間表現)?;
+    let モジュール = 確保係.try_シェーダーモジュールを生成する(コンピュートの中間表現)?;
 
     let プッシュ定数範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(頂点数プッシュ定数バイト数)];
     let ディスクリプタのレイアウト一覧 = [ディスクリプタのレイアウト];

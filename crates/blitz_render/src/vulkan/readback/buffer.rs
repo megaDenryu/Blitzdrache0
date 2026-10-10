@@ -18,7 +18,7 @@ pub(crate) struct 読み戻しバッファ {
 impl 読み戻しバッファ {
     /// 転送元の画像の寸法と読み戻し対象のぶんの容量を確保し、その寸法を記録する。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D, 対象: 読み戻し対象) -> Result<Self, レンダラーError> {
-        let バッファ = 確保係.読み戻し先のホスト可視バッファを確保する(対象.寸法の画像を写すのに要るバイト数(寸法), vk::BufferUsageFlags::TRANSFER_DST)?;
+        let バッファ = 確保係.try_読み戻し先のホスト可視バッファを確保する(対象.寸法の画像を写すのに要るバイト数(寸法), vk::BufferUsageFlags::TRANSFER_DST)?;
         Ok(Self { バッファ, 寸法 })
     }
 
@@ -43,7 +43,7 @@ impl 読み戻しバッファ {
 
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
     pub(crate) fn バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーError> {
-        self.バッファ.ホスト可視のバイト列を写し取る(device, バイト数)
+        self.バッファ.try_ホスト可視のバイト列を写し取る(device, バイト数)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元(読み戻しは同期的にfence待機済み)が保証する。

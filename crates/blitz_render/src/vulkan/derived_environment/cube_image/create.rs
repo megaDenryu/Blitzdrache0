@@ -12,7 +12,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 pub(super) fn 派生の立方体画像を生成する(確保係: &GPU資源の確保係<'_>, 最詳細段の一辺: u32, 段数: u32) -> Result<派生の立方体画像, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = 画像を作る(確保係, 最詳細段の一辺, 段数)?;
-    let memory = match 確保係.画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
         Ok(memory) => memory,
         Err(誤り) => {
             // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。

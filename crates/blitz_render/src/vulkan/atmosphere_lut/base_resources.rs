@@ -42,7 +42,7 @@ impl 大気のベイク済み画像の基盤資源 {
                 奥行き: 解像度.空中遠近の奥行き(),
             },
         ];
-        let [透過率, 多重散乱, スカイビュー, 遠方環境用スカイビュー, 空中遠近] = images::順に作る(確保係, 形一覧)?;
+        let [透過率, 多重散乱, スカイビュー, 遠方環境用スカイビュー, 空中遠近] = images::try_順に作る(確保係, 形一覧)?;
         match medium_uniform::媒体シェーダー定数::try_new(確保係) {
             Ok(媒体シェーダー定数) => Ok(Self {
                 透過率,
@@ -73,8 +73,8 @@ impl 大気のベイク済み画像の基盤資源 {
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(super) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.媒体シェーダー定数.書き込む(device, フレーム添字, 媒体)
+    pub(super) fn try_媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.媒体シェーダー定数.try_書き込む(device, フレーム添字, 媒体)
     }
 
     pub(super) fn 破棄する(&self, device: &GPUデバイス) {

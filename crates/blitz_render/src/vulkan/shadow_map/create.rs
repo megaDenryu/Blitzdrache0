@@ -16,7 +16,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 pub(super) fn シャドウマップの一式を確保する(確保係: &GPU資源の確保係<'_>, 一辺: 影の一辺解像度) -> Result<シャドウマップ, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = シャドウマップの画像を作る(確保係, 一辺)?;
-    let memory = match 確保係.画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
         Ok(memory) => memory,
         Err(誤り) => {
             // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。

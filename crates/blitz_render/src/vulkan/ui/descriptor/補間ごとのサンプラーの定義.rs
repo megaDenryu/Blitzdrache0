@@ -76,7 +76,7 @@ fn サンプラーを作る(確保係: &GPU資源の確保係<'_>, 拡大: 画�
         .max_lod(0.0)
         .border_color(vk::BorderColor::INT_OPAQUE_BLACK)
         .unnormalized_coordinates(false);
-    確保係.標本の取り方からサンプラーを確保する(&create_info)
+    確保係.try_標本の取り方からサンプラーを確保する(&create_info)
 }
 
 #[cfg(test)]

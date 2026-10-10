@@ -19,7 +19,7 @@ pub(super) const 単一読みの宣言: 宣言した束縛List<1> = 宣言した
 /// 読み元2枚のセットの宣言。拡大が1段小さい結果と同じ段の縮小結果を混ぜるために使う。
 pub(super) const 二読みの宣言: 宣言した束縛List<2> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段), (束縛番号::new(1), 標本器つき, 画素段)]);
 
-pub(in crate::vulkan::bloom) use allocate::生成する;
+pub(in crate::vulkan::bloom) use allocate::try_生成する;
 
 pub(crate) struct 光のにじみセット群 {
     プール: vk::DescriptorPool,
@@ -57,7 +57,7 @@ impl 光のにじみセット群 {
 }
 
 /// 単一読み(前処理・縮小用)と二読み(拡大用)のレイアウトを作る。失敗時は前者を片付ける。
-pub(super) fn レイアウト2種を作る(device: &ash::Device) -> Result<(宣言から作ったセットレイアウト<1>, 宣言から作ったセットレイアウト<2>), レンダラーError> {
+pub(super) fn try_レイアウト2種を作る(device: &ash::Device) -> Result<(宣言から作ったセットレイアウト<1>, 宣言から作ったセットレイアウト<2>), レンダラーError> {
     let 単一読み = 単一読みの宣言.セットレイアウトを確保する(device)?;
     match 二読みの宣言.セットレイアウトを確保する(device) {
         Ok(二読み) => Ok((単一読み, 二読み)),

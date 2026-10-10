@@ -10,19 +10,19 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 
-pub(super) fn 空中遠近合成ディスクリプタを生成する(確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<空中遠近合成ディスクリプタ, レンダラーError> {
+pub(super) fn try_空中遠近合成ディスクリプタを生成する(確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<空中遠近合成ディスクリプタ, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let 深度サンプラー = 確保係.最近傍サンプラーを作る()?;
-    let ボリュームサンプラー = match 確保係.線形サンプラーを作る() {
+    let 深度サンプラー = 確保係.try_最近傍サンプラーを作る()?;
+    let ボリュームサンプラー = match 確保係.try_線形サンプラーを作る() {
         Ok(sampler) => sampler,
         Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &[深度サンプラー], 誤り)),
     };
     let 二本 = [深度サンプラー, ボリュームサンプラー];
-    let layout = match binding::レイアウトを作る(device) {
+    let layout = match binding::try_レイアウトを作る(device) {
         Ok(layout) => layout,
         Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り)),
     };
-    let pool = match binding::プールを作る(device) {
+    let pool = match binding::try_プールを作る(device) {
         Ok(pool) => pool,
         Err(誤り) => {
             layout.破棄する(device);

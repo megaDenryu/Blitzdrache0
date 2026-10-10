@@ -36,7 +36,7 @@ impl XPBD計測パイプライン群 {
         let 仕様一覧: Vec<(&[u8], &std::ffi::CStr)> = 方式の仕様一覧(シェーダー, 方式);
         let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(仕様一覧.len());
         for (spirv, エントリ名) in 仕様一覧 {
-            match 確保係.コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
+            match 確保係.try_コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
                 Ok(handle) => 生成済み.push(handle),
                 Err(誤り) => {
                     破棄する(device, レイアウト, &生成済み);

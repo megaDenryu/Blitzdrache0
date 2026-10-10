@@ -30,7 +30,7 @@ pub(super) fn 画像を作る(確保係: &GPU資源の確保係<'_>, 最詳細�
         .usage(vk::ImageUsageFlags::STORAGE | vk::ImageUsageFlags::SAMPLED | vk::ImageUsageFlags::TRANSFER_SRC | vk::ImageUsageFlags::TRANSFER_DST)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    確保係.画像の作り方から画像を確保する(&create_info)
+    確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
 /// 1つの縮小段だけを指す2次元配列ビュー。コンピュートが書き込み先に取る。
@@ -51,5 +51,5 @@ fn ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 
         .base_array_layer(0)
         .layer_count(立方体の面数);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(種別).format(大気のベイク済み画像形式).subresource_range(部分範囲);
-    確保係.画像の見え方から画像ビューを確保する(&create_info)
+    確保係.try_画像の見え方から画像ビューを確保する(&create_info)
 }

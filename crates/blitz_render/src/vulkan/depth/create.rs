@@ -10,7 +10,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<深度バッファ, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = 深度画像を作る(確保係, 寸法)?;
-    let memory = match 確保係.画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
+    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
         Ok(memory) => memory,
         Err(誤り) => {
             // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
@@ -49,11 +49,11 @@ fn 深度画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: vk::Exte
         .usage(vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT | vk::ImageUsageFlags::SAMPLED | vk::ImageUsageFlags::TRANSFER_SRC | vk::ImageUsageFlags::TRANSFER_DST)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    確保係.画像の作り方から画像を確保する(&create_info)
+    確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
 fn 画像ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<vk::ImageView, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::DEPTH).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(vk::ImageViewType::TYPE_2D).format(深度形式).subresource_range(部分範囲);
-    確保係.画像の見え方から画像ビューを確保する(&create_info)
+    確保係.try_画像の見え方から画像ビューを確保する(&create_info)
 }

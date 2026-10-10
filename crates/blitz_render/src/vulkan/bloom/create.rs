@@ -10,12 +10,12 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::fullscreen_pipeline::全画面パスのパイプライン;
 use crate::vulkan::hdr_target::HDR形式;
 
-pub(super) fn パイプライン部を生成する(
+pub(super) fn try_パイプライン部を生成する(
     確保係: &GPU資源の確保係<'_>, 前処理シェーダー: &シェーダー一式, 縮小シェーダー: &シェーダー一式, 拡大シェーダー: &シェーダー一式
 ) -> Result<光のにじみの資源, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let サンプラー = 確保係.線形サンプラーを作る()?;
-    let (単一読みレイアウト, 二読みレイアウト) = match descriptor::レイアウト2種を作る(device) {
+    let サンプラー = 確保係.try_線形サンプラーを作る()?;
+    let (単一読みレイアウト, 二読みレイアウト) = match descriptor::try_レイアウト2種を作る(device) {
         Ok(組) => 組,
         Err(誤り) => {
             // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。

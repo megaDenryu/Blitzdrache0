@@ -16,7 +16,7 @@ pub(super) struct 書き換えバッファ {
 
 impl 書き換えバッファ {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize, 用途: vk::BufferUsageFlags) -> Result<Self, レンダラーError> {
-        let バッファ = 確保係.ホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], 用途)?;
+        let バッファ = 確保係.try_ホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], 用途)?;
         Ok(Self { バッファ })
     }
 
@@ -25,7 +25,7 @@ impl 書き換えバッファ {
     }
 
     pub(super) fn 書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
-        self.バッファ.ホスト可視の中身を書き換える(device, バイト列)
+        self.バッファ.try_ホスト可視の中身を書き換える(device, バイト列)
     }
 
     /// 前提: 破棄時点でGPU側の使用完了を呼び出し元が保証する。

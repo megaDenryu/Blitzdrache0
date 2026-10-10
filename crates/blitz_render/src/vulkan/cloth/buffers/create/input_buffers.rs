@@ -14,5 +14,5 @@ pub(super) fn 布の描画インデックスのバッファを生成する(
     for 添字 in &素材.インデックス一覧 {
         インデックスバイト列.extend_from_slice(&添字.to_le_bytes());
     }
-    台帳.積む(転送係.データからデバイスローカルバッファを確保する(&インデックスバイト列, vk::BufferUsageFlags::INDEX_BUFFER))
+    台帳.try_積む(転送係.データからデバイスローカルバッファを確保する(&インデックスバイト列, vk::BufferUsageFlags::INDEX_BUFFER))
 }

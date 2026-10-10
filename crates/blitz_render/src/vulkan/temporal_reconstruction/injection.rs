@@ -52,7 +52,7 @@ impl 合成入力の注入 {
         ];
         let mut 確保済み = Vec::with_capacity(バイト列一覧.len());
         for バイト列 in &バイト列一覧 {
-            let 結果 = 確保係.ホスト可視バッファを確保して書き込む(バイト列, vk::BufferUsageFlags::TRANSFER_SRC);
+            let 結果 = 確保係.try_ホスト可視バッファを確保して書き込む(バイト列, vk::BufferUsageFlags::TRANSFER_SRC);
             match 結果 {
                 Ok(組) => 確保済み.push(組),
                 Err(誤り) => {

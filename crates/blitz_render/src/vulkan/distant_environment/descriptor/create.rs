@@ -11,7 +11,7 @@ use crate::vulkan::sync::フレームスロット添字;
 
 pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 束縛先: 遠方環境の束縛先<'_>) -> Result<遠方環境ディスクリプタ, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let sampler = 確保係.線形サンプラーを作る()?;
+    let sampler = 確保係.try_線形サンプラーを作る()?;
     let layout = match binding::遠方環境ディスクリプタのセットレイアウトを作る(device) {
         Ok(layout) => layout,
         Err(誤り) => return Err(サンプラーを片付けて返す(device, sampler, 誤り)),

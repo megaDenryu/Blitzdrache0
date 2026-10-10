@@ -25,7 +25,7 @@ pub(super) struct XPBD計測バッファ {
 impl XPBD計測バッファ {
     /// 前提: 呼び出しは直前の送信の完了後(刻みごとにフェンスで待つ)。
     pub(super) fn 定数を書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
-        self.定数.ホスト可視の中身を書き換える(device, バイト列)
+        self.定数.try_ホスト可視の中身を書き換える(device, バイト列)
     }
 
     /// その方式が読み書きするバッファの確保量の合計。定数UBOは含めない(方式で変わらない)。

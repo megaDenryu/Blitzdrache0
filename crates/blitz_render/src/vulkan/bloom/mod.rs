@@ -38,7 +38,7 @@ impl 光のにじみの資源 {
         ピラミッド: &光のにじみピラミッド,
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let mut 一式 = create::パイプライン部を生成する(確保係, 前処理シェーダー, 縮小シェーダー, 拡大シェーダー)?;
+        let mut 一式 = create::try_パイプライン部を生成する(確保係, 前処理シェーダー, 縮小シェーダー, 拡大シェーダー)?;
         if let Err(誤り) = 一式.ディスクリプタを作り直す(device, hdrビュー, ピラミッド) {
             一式.破棄する(device);
             return Err(誤り);
@@ -54,7 +54,7 @@ impl 光のにじみの資源 {
         if let Some(旧い) = self.セット群.take() {
             旧い.破棄する(device);
         }
-        self.セット群 = Some(descriptor::生成する(device, &self.単一読みレイアウト, &self.二読みレイアウト, ピラミッド.縮小一覧.len())?);
+        self.セット群 = Some(descriptor::try_生成する(device, &self.単一読みレイアウト, &self.二読みレイアウト, ピラミッド.縮小一覧.len())?);
         self.ビューを書く(device, hdrビュー, ピラミッド);
         Ok(())
     }

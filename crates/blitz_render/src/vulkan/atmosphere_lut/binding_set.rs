@@ -32,7 +32,7 @@ impl 大気のベイク済み画像の束縛 {
     pub(super) fn try_new(
         確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源, シェーダー: &大気のベイク済み画像のシェーダー
     ) -> Result<Self, crate::error::レンダラーError> {
-        create::大気のベイク済み画像の束縛を生成する(確保係, 基盤, シェーダー)
+        create::try_大気のベイク済み画像の束縛を生成する(確保係, 基盤, シェーダー)
     }
 
     pub(super) fn 透過率セット(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {

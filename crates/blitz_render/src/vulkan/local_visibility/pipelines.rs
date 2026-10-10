@@ -58,7 +58,7 @@ fn 両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::P
 }
 
 fn パイプラインを作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &コンピュートシェーダー) -> Result<vk::Pipeline, レンダラーError> {
-    確保係.コンピュートパイプラインを生成する(レイアウト, シェーダー.コード(), c"computeMain")
+    確保係.try_コンピュートパイプラインを生成する(レイアウト, シェーダー.コード(), c"computeMain")
 }
 
 fn 局所可視性のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {

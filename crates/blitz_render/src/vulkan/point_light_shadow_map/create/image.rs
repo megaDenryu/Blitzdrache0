@@ -26,7 +26,7 @@ pub(super) fn 点光源の影の画像を作る(確保係: &GPU資源の確保�
         .usage(vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT | vk::ImageUsageFlags::SAMPLED)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    確保係.画像の作り方から画像を確保する(&create_info)
+    確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
 /// 全層を1つの立方体の配列として見るビュー。画素段が影資源添字で立方体を選ぶために使う。
@@ -47,5 +47,5 @@ fn 点光源の影の画像のビューを作る(確保係: &GPU資源の確保�
         .base_array_layer(開始層)
         .layer_count(層数);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(種別).format(点光源の影の形式).subresource_range(部分範囲);
-    確保係.画像の見え方から画像ビューを確保する(&create_info)
+    確保係.try_画像の見え方から画像ビューを確保する(&create_info)
 }

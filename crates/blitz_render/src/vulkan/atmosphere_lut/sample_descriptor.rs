@@ -33,7 +33,7 @@ pub(crate) struct 大気のベイク済み画像標本の束縛先 {
 
 impl 大気のベイク済み画像標本ディスクリプタ {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: &大気のベイク済み画像標本の束縛先) -> Result<Self, レンダラーError> {
-        create::大気のベイク済み画像標本ディスクリプタを生成する(確保係, 束縛先)
+        create::try_大気のベイク済み画像標本ディスクリプタを生成する(確保係, 束縛先)
     }
 
     pub(crate) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {

@@ -5,7 +5,7 @@
 
 mod position_invariant;
 
-pub use position_invariant::{位置の不変装飾を付ける, 位置の不変装飾Error};
+pub use position_invariant::{try_位置の不変装飾を付ける, 位置の不変装飾Error};
 
 use thiserror::Error;
 

@@ -57,7 +57,7 @@ pub(super) fn 布パイプライン群を生成する(
     ];
     let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(仕様一覧.len());
     for (spirv, エントリ名) in 仕様一覧 {
-        match 確保係.コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
+        match 確保係.try_コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
             Ok(handle) => 生成済み.push(handle),
             Err(誤り) => {
                 // 安全性: 生成済みパイプラインとレイアウトはこのスコープの唯一の所有者で、以降使用しない。

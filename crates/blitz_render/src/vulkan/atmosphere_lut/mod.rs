@@ -40,7 +40,7 @@ pub(crate) use distant_skyview::遠方環境用スカイビューの焼く条件
 pub(crate) use draw_input::描画入力の材料;
 pub(crate) use inputs::{大気のベイク済み画像の描画入力, 大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力, 生成する組, 生成の即時定数};
 pub(crate) use lut_extent::大気のベイク済み画像の形;
-pub(crate) use probe::{大気のベイク済み画像をgpuで焼いて読み戻す, 焼く条件};
+pub(crate) use probe::{try_大気のベイク済み画像をgpuで焼いて読み戻す, 焼く条件};
 pub(crate) use sample_descriptor::{大気のベイク済み画像標本の束縛先, 大気のベイク済み画像標本ディスクリプタ};
 /// 解像度をこの型が覚えないのは、ベイク済み画像1枚ごとの形が`基盤`の画像そのものに付いており、計算の発行の大きさも
 /// 即時定数もその形から導くためである。同じ値を2箇所で持つと、画像を作った寸法と焼く寸法が食い違いうる。
@@ -76,8 +76,8 @@ impl 大気のベイク済み画像の資源 {
         }
     }
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(crate) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.基盤.媒体を書き込む(device, フレーム添字, 媒体)
+    pub(crate) fn try_媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.基盤.try_媒体を書き込む(device, フレーム添字, 媒体)
     }
     /// 束縛する側を先に、GPUメモリを占める側を後に破棄する。生成の逆順で片付ける。
     /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この一式は`描画段階資源`の1段として呼ばれる(GPU待機済み)。

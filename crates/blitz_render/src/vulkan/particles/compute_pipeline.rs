@@ -16,7 +16,7 @@ pub(crate) struct 粒子コンピュートパイプライン {
 impl 粒子コンピュートパイプライン {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, コンピュートspirv: &[u8]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let モジュール = 確保係.シェーダーモジュールを生成する(コンピュートspirv)?;
+        let モジュール = 確保係.try_シェーダーモジュールを生成する(コンピュートspirv)?;
 
         let ディスクリプタlayout一覧 = [ディスクリプタlayout];
         let layout_create_info = vk::PipelineLayoutCreateInfo::default().set_layouts(&ディスクリプタlayout一覧);

@@ -9,14 +9,14 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 
-pub(super) fn 多重散乱ディスクリプタを生成する(確保係: &GPU資源の確保係<'_>, 束縛先: 多重散乱の束縛先<'_>) -> Result<多重散乱ディスクリプタ, レンダラーError> {
+pub(super) fn try_多重散乱ディスクリプタを生成する(確保係: &GPU資源の確保係<'_>, 束縛先: 多重散乱の束縛先<'_>) -> Result<多重散乱ディスクリプタ, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let sampler = 確保係.線形サンプラーを作る()?;
-    let layout = match binding::レイアウトを作る(device) {
+    let sampler = 確保係.try_線形サンプラーを作る()?;
+    let layout = match binding::try_レイアウトを作る(device) {
         Ok(layout) => layout,
         Err(誤り) => return Err(サンプラーを片付けて返す(device, sampler, 誤り)),
     };
-    let pool = match binding::プールを作る(device) {
+    let pool = match binding::try_プールを作る(device) {
         Ok(pool) => pool,
         Err(誤り) => {
             layout.破棄する(device);

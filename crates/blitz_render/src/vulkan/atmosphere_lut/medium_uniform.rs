@@ -20,7 +20,7 @@ pub(super) struct 媒体シェーダー定数 {
 impl 媒体シェーダー定数 {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let 初期バイト列 = [0u8; medium_bytes::バイト長];
-        let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&初期バイト列, vk::BufferUsageFlags::UNIFORM_BUFFER)?;
+        let スロットごとのバッファ = 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&初期バイト列, vk::BufferUsageFlags::UNIFORM_BUFFER)?;
         Ok(Self { スロットごとのバッファ })
     }
 
@@ -29,8 +29,8 @@ impl 媒体シェーダー定数 {
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(super) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.スロットごとのバッファ.スロットの中身を書き換える(device, フレーム添字, &medium_bytes::toバイト列(媒体))
+    pub(super) fn try_書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.スロットごとのバッファ.try_スロットの中身を書き換える(device, フレーム添字, &medium_bytes::toバイト列(媒体))
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。

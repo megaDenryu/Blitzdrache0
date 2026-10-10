@@ -23,7 +23,7 @@ pub(super) fn シャドウマップの画像を作る(確保係: &GPU資源の�
         .usage(vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT | vk::ImageUsageFlags::SAMPLED)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    確保係.画像の作り方から画像を確保する(&create_info)
+    確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
 /// 全層を1つの2D配列として見るビュー。シーンの画素段が距離区分を添字で選ぶために使う。
@@ -44,5 +44,5 @@ fn シャドウマップの画像のビューを作る(確保係: &GPU資源の�
         .base_array_layer(開始層)
         .layer_count(層数);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(種別).format(シャドウマップ形式).subresource_range(部分範囲);
-    確保係.画像の見え方から画像ビューを確保する(&create_info)
+    確保係.try_画像の見え方から画像ビューを確保する(&create_info)
 }

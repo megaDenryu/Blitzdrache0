@@ -26,7 +26,7 @@ impl 明るさの圧縮の資源 {
         確保係: &GPU資源の確保係<'_>, スワップチェーン形式: vk::Format, シェーダー: &シェーダー一式, hdrビュー: vk::ImageView, 光のにじみビュー: vk::ImageView
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let sampler = 確保係.線形サンプラーを作る()?;
+        let sampler = 確保係.try_線形サンプラーを作る()?;
         let ディスクリプタ = match descriptor::生成する(device) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {

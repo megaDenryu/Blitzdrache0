@@ -12,7 +12,7 @@ use crate::vulkan::atmosphere_lut::base_resources::大気のベイク済み画�
 use crate::vulkan::atmosphere_lut::march_descriptor::{経路生成の束縛先, 経路生成ディスクリプタ};
 use crate::vulkan::sync::進行中フレーム数;
 
-pub(super) fn 経路生成を順に作る<const 個数: usize>(
+pub(super) fn try_経路生成を順に作る<const 個数: usize>(
     確保係: &GPU資源の確保係<'_>,
     基盤: &大気のベイク済み画像の基盤資源,
     シェーダー定数一覧: &[vk::Buffer; 進行中フレーム数],

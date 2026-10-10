@@ -89,7 +89,7 @@ pub use render_scene_material::{動く個体の宣言, 描画シーン素材, �
 pub use renderer::{CPU区間時間, ウィンドウのハンドルの元, パス別描画発行, レンダラー, レンダラーの作り方, レンダラーの生成条件, 大気のベイク済み画像生成パス数の記録};
 pub use renderer::{描画発行内訳, 段別個体数, 点光源の影の記録内訳, 空中遠近合成の有無, 記録側の計数, 間接照明生成パス数の記録};
 pub use shader_bundle::{シェーダー束, 大気のベイク済み画像のシェーダー, 空シェーダー};
-pub use shader_set::{シェーダー一式, シェーダーError, 位置の不変装飾を付ける, 位置の不変装飾Error};
+pub use shader_set::{シェーダー一式, シェーダーError, try_位置の不変装飾を付ける, 位置の不変装飾Error};
 pub use skin_mesh::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
 pub use terrain_detail::{地形詳細段, 地形詳細段選択};
 pub use texture_material::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材の生成Error};

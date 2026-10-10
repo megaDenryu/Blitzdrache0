@@ -28,8 +28,8 @@ pub(crate) struct 自動露出のディスクリプタ {
 
 impl 自動露出のディスクリプタ {
     pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
-        let レイアウト = 自動露出のセットレイアウトを作る(device)?;
-        match プールから割り当てる(device, &レイアウト) {
+        let レイアウト = try_自動露出のセットレイアウトを作る(device)?;
+        match try_プールから割り当てる(device, &レイアウト) {
             Ok((pool, セット)) => Ok(Self { レイアウト, pool, セット }),
             Err(誤り) => {
                 レイアウト.破棄する(device);
@@ -55,11 +55,11 @@ impl 自動露出のディスクリプタ {
     }
 }
 
-fn 自動露出のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
+fn try_自動露出のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
     束縛の宣言.セットレイアウトを確保する(device)
 }
 
-fn プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<4>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<4>), レンダラーError> {
+fn try_プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<4>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<4>), レンダラーError> {
     let 大きさ一覧 = 束縛の宣言.プールの内訳(1);
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&大きさ一覧);
     // 安全性: deviceは生成済みで有効。

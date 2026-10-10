@@ -15,7 +15,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>) -> Result<点光源の影の立方体配列, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = 点光源の影の画像を作る(確保係)?;
-    let memory = match 確保係.画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::点光源の影の立方体配列) {
+    let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::点光源の影の立方体配列) {
         Ok(memory) => memory,
         Err(誤り) => {
             // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。

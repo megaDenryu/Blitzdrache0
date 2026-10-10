@@ -27,7 +27,7 @@ impl 材質テクスチャ表のサンプラー {
             .max_lod(vk::LOD_CLAMP_NONE)
             .border_color(vk::BorderColor::INT_OPAQUE_BLACK)
             .unnormalized_coordinates(false);
-        Ok(Self(確保係.標本の取り方からサンプラーを確保する(&create_info)?))
+        Ok(Self(確保係.try_標本の取り方からサンプラーを確保する(&create_info)?))
     }
 
     /// セットレイアウトの固定サンプラーの宣言へ渡す境界。

@@ -49,7 +49,7 @@ impl 描画段階資源 {
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
     pub(in crate::renderer) fn try_大気媒体を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
         match &self.大気のベイク済み画像 {
-            Some(一式) => 一式.媒体を書き込む(device, フレーム添字, 媒体),
+            Some(一式) => 一式.try_媒体を書き込む(device, フレーム添字, 媒体),
             None => Ok(()),
         }
     }

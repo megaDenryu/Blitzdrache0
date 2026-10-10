@@ -9,7 +9,7 @@ use super::光のにじみセット群;
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 
-pub(in crate::vulkan::bloom) fn 生成する(
+pub(in crate::vulkan::bloom) fn try_生成する(
     device: &ash::Device,
     単一読みレイアウト: &宣言から作ったセットレイアウト<1>,
     二読みレイアウト: &宣言から作ったセットレイアウト<2>,

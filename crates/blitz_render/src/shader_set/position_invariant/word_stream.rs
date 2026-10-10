@@ -9,7 +9,7 @@ use super::error::位置の不変装飾Error;
 const 魔法数: u32 = 0x0723_0203;
 const ヘッダ語数: usize = 5;
 
-pub(super) fn 語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の不変装飾Error> {
+pub(super) fn try_語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の不変装飾Error> {
     if !spirv.len().is_multiple_of(4) || spirv.len() < ヘッダ語数 * 4 {
         return Err(位置の不変装飾Error::語の並びとして読めない(spirv.len()));
     }

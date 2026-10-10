@@ -64,7 +64,7 @@ pub fn try_大気のベイク済み画像をgpuで焼いて読み戻す(
     空中遠近条件: 空中遠近観測条件,
     シェーダー: &大気のベイク済み画像のシェーダー,
 ) -> Result<大気のベイク済み画像の読み戻し, レンダラーError> {
-    let (読み戻し, 検証) = atmosphere_lut::大気のベイク済み画像をgpuで焼いて読み戻す(atmosphere_lut::焼く条件 {
+    let (読み戻し, 検証) = atmosphere_lut::try_大気のベイク済み画像をgpuで焼いて読み戻す(atmosphere_lut::焼く条件 {
         媒体,
         解像度,
         スカイビュー条件,

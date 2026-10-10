@@ -28,7 +28,7 @@ pub(super) fn 遠方環境の立方体画像を作る(確保係: &GPU資源の�
         .usage(vk::ImageUsageFlags::STORAGE | vk::ImageUsageFlags::SAMPLED | vk::ImageUsageFlags::TRANSFER_SRC | vk::ImageUsageFlags::TRANSFER_DST)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    確保係.画像の作り方から画像を確保する(&create_info)
+    確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
 pub(super) fn 遠方環境の立方体画像のビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 種別: vk::ImageViewType) -> Result<vk::ImageView, レンダラーError> {
@@ -39,5 +39,5 @@ pub(super) fn 遠方環境の立方体画像のビューを作る(確保係: &GP
         .base_array_layer(0)
         .layer_count(立方体の面数);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(種別).format(大気のベイク済み画像形式).subresource_range(部分範囲);
-    確保係.画像の見え方から画像ビューを確保する(&create_info)
+    確保係.try_画像の見え方から画像ビューを確保する(&create_info)
 }
