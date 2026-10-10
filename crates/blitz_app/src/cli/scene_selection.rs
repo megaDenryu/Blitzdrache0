@@ -28,7 +28,7 @@ pub(crate) struct 起動時シーン {
 
 impl 起動時シーン {
     /// `--scene`の文字列から起動時シーンを解く。空の文字列は安定idになれないため、ここで型付きの失敗になる。
-    pub(crate) fn 文字列から解析する(文字列: &str) -> Result<Self, 起動引数の解析Error> {
+    pub(crate) fn from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
         let 安定id = アセットID::try_new(文字列).map_err(|誤り| 起動引数の解析Error::シーン名不正(誤り.to_string()))?;
         Ok(Self {
             安定id,
@@ -38,7 +38,7 @@ impl 起動時シーン {
 
     /// `--scene`の指定が無い起動が読むシーン。
     pub(crate) fn 既定() -> Self {
-        Self::文字列から解析する(scene_name::平面板のシーン名).unwrap_or_else(|誤り| panic!("既定のシーンの文字列の定数が不正だった: {誤り}"))
+        Self::from文字列(scene_name::平面板のシーン名).unwrap_or_else(|誤り| panic!("既定のシーンの文字列の定数が不正だった: {誤り}"))
     }
 
     pub(crate) fn 安定id(&self) -> &アセットID {
@@ -51,6 +51,6 @@ impl 起動時シーン {
 
     /// ホットリロードの検収がこの世界で上書きする生成物の対。
     pub(crate) fn 差し替える生成物の対(&self) -> 差し替える生成物の対 {
-        差し替える生成物の対::世界の種別から選ぶ(self.種別)
+        差し替える生成物の対::from世界の種別(self.種別)
     }
 }

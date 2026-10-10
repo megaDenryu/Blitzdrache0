@@ -37,7 +37,7 @@ impl 進める刻み数 {
     }
 
     /// 本数ぶんの倍率。基本刻みへ掛けてその描画で進む時間を作る。
-    pub(in crate::app) fn 倍率へ写す(self) -> f32 {
+    pub(in crate::app) fn to倍率(self) -> f32 {
         f32::from(self.0)
     }
 

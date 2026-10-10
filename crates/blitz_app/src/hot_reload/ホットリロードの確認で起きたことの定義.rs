@@ -6,7 +6,7 @@ use blitz_design::MResult;
 
 /// 1回のホットリロードの確認で起きたこと。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum ホットリロードの確認で起きたこと {
+pub(crate) enum ホットリロードの確認Result {
     何も適用しなかった,
     シェーダーを差し替えた,
     シェーダーを差し替えられなかった, // 再コンパイルの失敗とパイプラインの差し替えの失敗の両方
@@ -14,9 +14,9 @@ pub(crate) enum ホットリロードの確認で起きたこと {
     実行時アセット一式を反映できなかった, // 再読込の失敗と反映の失敗の両方
 }
 
-impl MResult for ホットリロードの確認で起きたこと {}
+impl MResult for ホットリロードの確認Result {}
 
-impl ホットリロードの確認で起きたこと {
+impl ホットリロードの確認Result {
     /// その確認がディスクから実行時シーンを読んだか。実行時アセット一式の再読込は、成否によらずディスクを読む。
     pub(crate) fn 実行時シーンをディスクから読んだか(self) -> bool {
         match self {

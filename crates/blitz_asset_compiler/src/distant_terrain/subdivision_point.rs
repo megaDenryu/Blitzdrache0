@@ -1,7 +1,7 @@
 //! 粗いセルの一辺を等分する細分点の表。細分点の位置比を持ち、走査へ配る。
 
 use super::error::遠景のコンパイルError;
-use super::grid_measure::{格子の数を実数へ写す, 細分数, 細分数を実数へ写す};
+use super::grid_measure::{to格子の数の実数, 細分数, to細分数の実数};
 
 /// セルの一辺を等分した点1つ。番号はセルの北西の隅から数えた並び、位置比はセルの一辺を1とした無次元の位置である。
 #[derive(Debug, Clone, Copy)]
@@ -20,12 +20,12 @@ pub(super) struct 細分点List {
 
 impl 細分点List {
     pub(super) fn try_new() -> Result<Self, 遠景のコンパイルError> {
-        let 分母 = 細分数を実数へ写す()?;
+        let 分母 = to細分数の実数()?;
         let mut 一覧 = Vec::with_capacity(usize::try_from(細分数).map_err(|_| 遠景のコンパイルError::格子添字表現不能)? + 1);
         for 番号 in 0..=細分数 {
             一覧.push(細分点 {
                 番号,
-                位置比: 格子の数を実数へ写す(番号)? / 分母,
+                位置比: to格子の数の実数(番号)? / 分母,
             });
         }
         Ok(Self { 一覧 })

@@ -19,7 +19,7 @@ pub(crate) use compile_error::シェーダーの再コンパイルError;
 pub(crate) use reload_result::{ホットリロード結果, 公開済みの実行時アセット一式, 起動時シーンの更新};
 use shader_watch::{シェーダー変化結果, シェーダー監視状態};
 pub(crate) use watched_shader::監視するシェーダーの入口ファイル;
-pub(crate) use ホットリロードの確認で起きたことの定義::ホットリロードの確認で起きたこと;
+pub(crate) use ホットリロードの確認で起きたことの定義::ホットリロードの確認Result;
 
 const 確認間隔: Duration = Duration::from_millis(500);
 

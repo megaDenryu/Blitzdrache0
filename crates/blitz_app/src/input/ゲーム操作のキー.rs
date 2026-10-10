@@ -33,7 +33,7 @@ pub(super) struct ゲーム操作のキー状態 {
 
 impl ゲーム操作のキー状態 {
     /// カメラ操作が読まなかったキーコードだけがここへ来る。割り当ての無いキーは読み飛ばす。
-    pub(super) fn キーコードを反映する(&mut self, コード: KeyCode, 押下中: bool) {
+    pub(super) fn applyキーコード(&mut self, コード: KeyCode, 押下中: bool) {
         match コード {
             KeyCode::ArrowUp => self.前へ進むキー押下中 = 押下中,
             KeyCode::ArrowDown => self.後ろへ下がるキー押下中 = 押下中,

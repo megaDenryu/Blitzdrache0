@@ -15,7 +15,7 @@ const 予約された装置の名前: [&str; 22] = [
 ];
 
 /// ファイルシステムが作れない名前かを確かめる。空でなく区切り文字を含まない名前を受け取る。
-pub(super) const fn 確かめる(バイト列: &[u8]) -> Result<(), 名前の生成Error> {
+pub(super) const fn check名前(バイト列: &[u8]) -> Result<(), 名前の生成Error> {
     let mut 位置 = 0;
     while 位置 < バイト列.len() {
         let バイト = バイト列[位置];

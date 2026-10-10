@@ -66,7 +66,7 @@ impl 部品の組み立て規則Kind {
     }
 
     /// その種類の規則と、展開の種の起点を組む。
-    pub(crate) fn 規則と種の起点を組む(self) -> Result<(組み立て規則, 生成の種), String> {
+    pub(crate) fn into規則と種の起点(self) -> Result<(組み立て規則, 生成の種), String> {
         match self {
             Self::酒場宿屋 => Ok((house_rule::酒場宿屋の規則()?, house_rule::家の並びの展開の種())),
             Self::樫の木 => Ok((tree_rule::樫の木の規則()?, tree_rule::木の並びの展開の種())),

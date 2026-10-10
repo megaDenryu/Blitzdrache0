@@ -28,7 +28,7 @@ fn 起動設定を解析する(引数一覧: &[String]) -> Result<起動設定, 
 
     let mut 引数 = 引数一覧.iter();
     while let Some(引数値) = 引数.next() {
-        setting_apply::反映する(&mut 起動設定, 引数値, &mut 引数)?;
+        setting_apply::apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
     }
     types::check走査の書き出し先(起動設定.モード, &起動設定.フレームダンプ先)?;
     local_visibility_settings::check検収とフレームダンプの排他(起動設定.読み戻し検収.局所可視性の検収の形, &起動設定.フレームダンプ先)?;

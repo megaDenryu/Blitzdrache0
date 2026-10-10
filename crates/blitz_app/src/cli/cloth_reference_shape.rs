@@ -18,7 +18,7 @@ impl 参照比較の題材の形 {
         Self::垂直に吊るして上端の行を固定
     }
 
-    pub(crate) fn 文字列から解析する(文字列: &str) -> Result<Self, 起動引数の解析Error> {
+    pub(crate) fn from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
         match 文字列 {
             "vertical-top-row" => Ok(Self::垂直に吊るして上端の行を固定),
             "horizontal-top-row" => Ok(Self::水平に敷いて上端の行を固定),

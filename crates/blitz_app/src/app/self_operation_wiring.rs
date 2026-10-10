@@ -60,7 +60,7 @@ impl 自己操作の配線 {
     }
 
     /// 決めた自己操作のうちウィンドウを動かすもの(寸法の変更・最小化・復帰)を適用する。
-    pub(in crate::app) fn ウィンドウへ適用する(&self, window: &Window, アクション: スモークアクション) {
+    pub(in crate::app) fn applyスモークアクション(&self, window: &Window, アクション: スモークアクション) {
         if let Some(実行) = &self.スモーク実行 {
             実行.applyウィンドウへの自己操作(window, アクション);
         }

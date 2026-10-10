@@ -15,7 +15,7 @@ use crate::world_execution::世界実行;
 
 fn 決定を押した入力状態() -> 入力状態 {
     let mut 状態 = 入力状態::new(カメラ操作の適用の方式::from起動モード(起動モード::無期限実行));
-    状態.ゲーム操作のキー.キーコードを反映する(KeyCode::Enter, true);
+    状態.ゲーム操作のキー.applyキーコード(KeyCode::Enter, true);
     状態
 }
 

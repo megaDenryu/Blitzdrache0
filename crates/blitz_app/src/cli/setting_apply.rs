@@ -10,7 +10,7 @@ use super::{
 };
 use crate::error::起動Error;
 
-pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動Error> {
+pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動Error> {
     match 引数値 {
         "--frames" => 設定.モード = value_args::frames引数を処理する(残り)?,
         "--benchmark-frames" => 設定.モード = value_args::benchmark_frames引数を処理する(残り)?,
@@ -20,7 +20,7 @@ pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &
         "--game" => 設定.遊ぶゲーム = game_selection::遊ぶゲームの指定の引数を処理する(残り)?,
         path_args::アセットルートの選択肢 => 設定.アセットの置き場 = path_args::アセットルートの指定の引数を処理する(残り)?,
         "--object-count" => 設定.描画対象の並べ方 = 設定.描画対象の並べ方.with件数(value_args::object_count引数を処理する(残り)?),
-        "--dump-frame" | "--dump-hdr-frame" | "--dump-depth-frame" => value_args::フレームダンプ引数を反映する(&mut 設定.フレームダンプ先, 残り, 引数値)?,
+        "--dump-frame" | "--dump-hdr-frame" | "--dump-depth-frame" => value_args::applyフレームダンプ引数(&mut 設定.フレームダンプ先, 残り, 引数値)?,
         "--report-sky-pixel" => 設定.読み戻し検収.空の代表画素 = screen_pixel_args::report_sky_pixel引数を処理する(残り)?,
         "--auto-exposure-probe" => 設定.読み戻し検収.自動露出の探り色 = Some(auto_exposure_probe_args::引数を処理する(残り)?),
         "--report-auto-exposure" => 設定.読み戻し検収.自動露出を報告するか = true,
@@ -62,15 +62,15 @@ pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str, 残り: &
             設定.ストリーミング.先読み半径 = value_args::先読み半径引数を処理する(残り)?;
         }
         "--streaming-route-start-east-meters" | "--streaming-route-start-south-meters" | "--streaming-route-end-east-meters" | "--streaming-route-end-south-meters" | "--streaming-route-meters-per-frame" => {
-            streaming_value_args::固定経路引数を反映する(&mut 設定.ストリーミング.固定経路, 残り, 引数値)?;
+            streaming_value_args::apply固定経路引数(&mut 設定.ストリーミング.固定経路, 残り, 引数値)?;
         }
         "--streaming-loader-workers" | "--streaming-request-capacity" | "--streaming-completion-capacity" => {
-            設定.ストリーミング.読込 = streaming_value_args::読込引数を反映する(設定.ストリーミング.読込, 残り, 引数値)?;
+            設定.ストリーミング.読込 = streaming_value_args::apply読込引数(設定.ストリーミング.読込, 残り, 引数値)?;
         }
         "--depth-prepass" => 設定.深度プリパス方式 = Some(depth_prepass_args::引数を処理する(残り)?),
         "--local-visibility-shape" => 設定.読み戻し検収.局所可視性の検収の形 = Some(local_visibility_settings::形の引数を処理する(残り)?),
         "--local-visibility-fixed" => 設定.局所可視性.可視度の固定 = local_visibility_settings::固定の引数を処理する(残り)?,
-        _ => flags::反映する(設定, 引数値),
+        _ => flags::apply引数値(設定, 引数値),
     }
     Ok(())
 }

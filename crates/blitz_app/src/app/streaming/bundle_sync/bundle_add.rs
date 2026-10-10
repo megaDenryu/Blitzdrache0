@@ -22,7 +22,7 @@ impl ストリーミング配線 {
             return Err(起動Error::ストリーミング準備済みデータ不在(座標));
         };
         let 描画入力 = {
-            let 材料 = 台帳.シーンを写す材料を組む(大域ずらし量, Some(self.チャンク一辺));
+            let 材料 = 台帳.toシーンを写す材料(大域ずらし量, Some(self.チャンク一辺));
             blitz_scene_conversion::try_to束の描画入力(&シーン, blitz_scene_conversion::描画対象の並べ方::そのまま読む(), 座標, 材料)?
         };
         描画束の出し入れ::new(レンダラー, 台帳).追加する(束id, 描画入力)?;

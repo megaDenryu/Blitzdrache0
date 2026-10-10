@@ -34,7 +34,7 @@ pub(crate) enum 遠方環境の検収条件 {
 
 impl 遠方環境の検収条件 {
     /// 起動引数の語から条件を選ぶ。知らない語は`None`にして、呼び出し元が起動引数の失敗として扱う。
-    pub(crate) fn 語から選ぶ(語: &str) -> Option<Self> {
+    pub(crate) fn from語(語: &str) -> Option<Self> {
         match 語 {
             "diffuse" => Some(Self::拡散だけの定数),
             "specular-level" => Some(Self::鏡面の段別定数色),

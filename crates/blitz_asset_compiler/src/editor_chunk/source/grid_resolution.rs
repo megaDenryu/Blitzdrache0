@@ -9,5 +9,5 @@ use crate::building_grid_source::{建物の格子ソース, 格子由来の建�
 use crate::error::アセットのコンパイルError;
 
 pub(super) fn 格子のソース一覧を解く(ソース一覧: &[建物の格子ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<Vec<格子由来の建物定義>, アセットのコンパイルError> {
-    ソース一覧.iter().map(|ソース| ソース.格子由来の建物定義へ解く().map_err(|原因| ファイル.読み込み失敗のエラーを作る(原因.to_string()))).collect()
+    ソース一覧.iter().map(|ソース| ソース.格子由来の建物定義へ解く().map_err(|原因| ファイル.to読み込み失敗のError(原因.to_string()))).collect()
 }

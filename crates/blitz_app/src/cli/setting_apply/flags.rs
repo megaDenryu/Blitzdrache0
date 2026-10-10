@@ -6,7 +6,7 @@ use super::super::streaming_settings::プレイヤー位置源;
 use super::super::temporal_reconstruction_settings::時間再構成方式の起動上書き;
 use super::super::{布モード, 描画対象の走査順, 検証計画指定, 粒子表示モード, 起動設定};
 
-pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str) {
+pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
     match 引数値 {
         "--unlit" => 設定.ライティング.有効 = false,
         "--particles" => 設定.粒子表示 = 粒子表示モード::粒子トイ,
@@ -41,7 +41,7 @@ pub(super) fn 反映する(設定: &mut 起動設定, 引数値: &str) {
         "--dev-ui" => 設定.開発ui初期有効 = true,
         "--debug-cascade-bands" => 設定.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
         "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影の欠落計器,
-        _ if super::super::time_of_day_flags::反映する(&mut 設定.時間帯, 引数値) => {}
+        _ if super::super::time_of_day_flags::apply引数値(&mut 設定.時間帯, 引数値) => {}
         "--no-post" => 設定.ポスト処理有効 = false,
         "--cloth" => 設定.布モード = 布モード::吊るし布,
         "--cloth-cape" => 設定.布モード = 布モード::マント,

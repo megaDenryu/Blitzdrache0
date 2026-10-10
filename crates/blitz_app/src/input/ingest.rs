@@ -14,23 +14,23 @@ const ピクセルあたりの行相当: f32 = 20.0;
 
 pub(super) fn winit事象を入力状態へ反映する(状態: &mut 入力状態, event: &WindowEvent) {
     match event {
-        WindowEvent::MouseInput { state, button: MouseButton::Left, .. } => 左ボタンを反映する(状態, *state),
+        WindowEvent::MouseInput { state, button: MouseButton::Left, .. } => apply左ボタン(状態, *state),
         WindowEvent::MouseInput { state, button: MouseButton::Right, .. } => 状態.右ボタン押下中 = *state == ElementState::Pressed,
-        WindowEvent::CursorMoved { position, .. } => カーソル移動を反映する(状態, *position),
-        WindowEvent::MouseWheel { delta, .. } => ホイールを反映する(状態, delta),
-        WindowEvent::KeyboardInput { event, .. } => キー入力を反映する(状態, event),
+        WindowEvent::CursorMoved { position, .. } => applyカーソル移動(状態, *position),
+        WindowEvent::MouseWheel { delta, .. } => applyホイール(状態, delta),
+        WindowEvent::KeyboardInput { event, .. } => applyキー入力(状態, event),
         _ => {}
     }
 }
 
-fn 左ボタンを反映する(状態: &mut 入力状態, state: ElementState) {
+fn apply左ボタン(状態: &mut 入力状態, state: ElementState) {
     状態.左ボタン押下中 = state == ElementState::Pressed;
     if !状態.左ボタン押下中 {
         状態.直前カーソル位置 = None;
     }
 }
 
-pub(super) fn カーソル移動を反映する(状態: &mut 入力状態, 位置: PhysicalPosition<f64>) {
+pub(super) fn applyカーソル移動(状態: &mut 入力状態, 位置: PhysicalPosition<f64>) {
     let 位置f32 = 位置.cast::<f32>();
     状態.現在カーソル位置 = Some(提示画像の中のカーソルの位置::左上の角().横の位置を置き換える(位置f32.x).縦の位置を置き換える(位置f32.y));
     if !状態.左ボタン押下中 {
@@ -44,7 +44,7 @@ pub(super) fn カーソル移動を反映する(状態: &mut 入力状態, 位�
     状態.直前カーソル位置 = Some((位置f32.x, 位置f32.y));
 }
 
-fn ホイールを反映する(状態: &mut 入力状態, delta: &MouseScrollDelta) {
+fn applyホイール(状態: &mut 入力状態, delta: &MouseScrollDelta) {
     match delta {
         MouseScrollDelta::LineDelta(_, y) => 状態.ホイール蓄積 += y,
         MouseScrollDelta::PixelDelta(位置) => {
@@ -53,7 +53,7 @@ fn ホイールを反映する(状態: &mut 入力状態, delta: &MouseScrollDel
     }
 }
 
-fn キー入力を反映する(状態: &mut 入力状態, event: &KeyEvent) {
+fn applyキー入力(状態: &mut 入力状態, event: &KeyEvent) {
     let PhysicalKey::Code(コード) = event.physical_key else {
         return;
     };
@@ -65,6 +65,6 @@ fn キー入力を反映する(状態: &mut 入力状態, event: &KeyEvent) {
         KeyCode::KeyS => 状態.s押下中 = 押下中,
         KeyCode::KeyQ => 状態.q押下中 = 押下中,
         KeyCode::KeyE => 状態.e押下中 = 押下中,
-        カメラが読まないコード => 状態.ゲーム操作のキー.キーコードを反映する(カメラが読まないコード, 押下中),
+        カメラが読まないコード => 状態.ゲーム操作のキー.applyキーコード(カメラが読まないコード, 押下中),
     }
 }

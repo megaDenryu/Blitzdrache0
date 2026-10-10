@@ -8,7 +8,7 @@ use blitz_render::提示画像の中のカーソルの位置;
 
 fn カーソルを動かした入力状態() -> 入力状態 {
     let mut 状態 = 入力状態::new(カメラ操作の適用の方式::対話入力を適用する);
-    ingest::カーソル移動を反映する(&mut 状態, PhysicalPosition::new(110.5, 70.25));
+    ingest::applyカーソル移動(&mut 状態, PhysicalPosition::new(110.5, 70.25));
     状態
 }
 

@@ -23,7 +23,7 @@ pub(super) fn benchmark_frames引数を処理する(引数: &mut Iter<String>) -
 }
 
 pub(super) fn scene引数を処理する(引数: &mut Iter<String>) -> Result<super::起動時シーン, 起動引数の解析Error> {
-    super::起動時シーン::文字列から解析する(次の値を読む(引数, "--scene", 起動引数の解析Error::シーン名不正)?)
+    super::起動時シーン::from文字列(次の値を読む(引数, "--scene", 起動引数の解析Error::シーン名不正)?)
 }
 
 pub(super) fn object_count引数を処理する(引数: &mut Iter<String>) -> Result<描画対象数, 起動引数の解析Error> {
@@ -34,10 +34,10 @@ pub(super) fn object_count引数を処理する(引数: &mut Iter<String>) -> Re
 
 /// `--dump-frame`と`--dump-hdr-frame`と`--dump-depth-frame`は値の読み方が同じであるため、どれもこの1つが受ける。
 /// どの画像を選ぶかと、既に選ばれていたときに失敗させるかは指定の型が決める。
-pub(super) fn フレームダンプ引数を反映する(指定: &mut フレームダンプ指定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), 起動引数の解析Error> {
+pub(super) fn applyフレームダンプ引数(指定: &mut フレームダンプ指定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), 起動引数の解析Error> {
     let 値 = 次の値を読む(引数, 引数名, 起動引数の解析Error::フレームダンプ不正)?;
     let 基準名 = フレームダンプの書き出し先::try_from起動引数(値).map_err(|理由| 起動引数の解析Error::フレームダンプ不正(format!("{引数名}: {理由}")))?;
-    指定.引数から設定する(引数名, 基準名)
+    指定.apply引数(引数名, 基準名)
 }
 
 /// `--streaming-ram-limit` `--streaming-vram-limit`のバイト数を読む。予算は1バイト以上でなければ生成できないため0を拒否する。

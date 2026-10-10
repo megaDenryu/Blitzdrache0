@@ -16,7 +16,7 @@ const 影の輝度上限倍率: f32 = 0.7;
 /// 影外の絶対下限(8bit輝度)。クリア色の輝度は約77のため、方向光が床に届いていればこれを大きく超える。
 const 影外最低輝度: f32 = 110.0;
 
-pub(super) fn 影の相対輝度を判定する(画像: &読み戻し画像) -> Result<(), 起動Error> {
+pub(super) fn check影の相対輝度(画像: &読み戻し画像) -> Result<(), 起動Error> {
     let 影内輝度 = calc輝度(画像, 影内座標.0, 影内座標.1, "影内")?;
     let mut 影外最小 = f32::MAX;
     for (番号, (x, y)) in 影外座標一覧.into_iter().enumerate() {
