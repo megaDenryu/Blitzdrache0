@@ -48,7 +48,7 @@ fn 書き出したテンポの境目は検証の境目と一致する() {
     let 通す = |テンポ: u32| {
         let mut 対象 = 楽曲の例();
         対象.テンポ = テンポ;
-        対象.検証する().is_ok()
+        対象.check().is_ok()
     };
     assert!(通す(editor_server::テンポの下限));
     assert!(通す(editor_server::テンポの上限));
