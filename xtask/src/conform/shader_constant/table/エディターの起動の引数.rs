@@ -6,19 +6,19 @@ use super::定数の組;
 
 pub(super) const 定数一覧: [定数の組; 3] = [
     定数の組 {
-        正本パス: "crates/blitz_editor/src/起動の指定の定義.rs",
+        正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const 画面の確かめの語: &str = ",
         写しパス: "xtask/src/エディターの画面の確かめ.rs",
         写しの前置き: "const 画面の確かめの引数: &str = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_editor/src/起動の指定の定義.rs",
+        正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const 地形の焼き直しの計測の語: &str = ",
         写しパス: "xtask/src/エディターの地形の焼き直しの計測.rs",
         写しの前置き: "const 地形の焼き直しの計測の引数: &str = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_editor/src/起動の指定の定義.rs",
+        正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const 四つのチャンクの角の語: &str = ",
         写しパス: "xtask/src/エディターの地形の焼き直しの計測.rs",
         写しの前置き: "const 四つのチャンクの角の引数: &str = ",
