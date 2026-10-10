@@ -32,7 +32,7 @@ impl 動く形の木の走査のスタック {
         }
     }
 
-    pub(super) fn 積む(&mut self, 位置: 動く形の木のノードの位置) -> Result<(), 動く形の空間索引の問い合わせError> {
+    pub(super) fn try_積む(&mut self, 位置: 動く形の木のノードの位置) -> Result<(), 動く形の空間索引の問い合わせError> {
         let Some(積む先) = self.積んだ位置.get_mut(self.積んだ数) else {
             return Err(動く形の空間索引の問い合わせError::走査のスタックが上限を越えている);
         };

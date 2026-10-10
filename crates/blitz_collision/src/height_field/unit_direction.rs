@@ -51,7 +51,7 @@ impl<数: 地表の平面の実数> 地表の単位向き<数> {
     }
 
     /// `blitz_math`の単位方向へ写す。東成分・天頂成分・南成分がそのままx・y・zになる。
-    pub fn to方向<空間種: 空間>(&self) -> Result<方向<空間種>, 方向の生成Error> {
-        数::成分を方向へ狭める(self.東成分, self.天頂成分, self.南成分)
+    pub fn try_to方向<空間種: 空間>(&self) -> Result<方向<空間種>, 方向の生成Error> {
+        数::try_成分を方向へ狭める(self.東成分, self.天頂成分, self.南成分)
     }
 }

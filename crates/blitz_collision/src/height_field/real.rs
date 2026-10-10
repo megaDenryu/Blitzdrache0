@@ -24,7 +24,7 @@ pub trait 地表の平面の実数: Copy + PartialOrd + Add<Output = Self> + Sub
     /// 非負の平方根。
     fn 平方根(self) -> Self;
     /// 3つの成分を`blitz_math`の単位方向へ写す。倍精度で導いた向きが単精度へ狭まる境界がここである。
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error>;
+    fn try_成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error>;
 }
 
 impl 地表の平面の実数 for f32 {
@@ -48,7 +48,7 @@ impl 地表の平面の実数 for f32 {
         self.sqrt()
     }
 
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
+    fn try_成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
         方向::try_new(x, y, z)
     }
 }
@@ -74,7 +74,7 @@ impl 地表の平面の実数 for f64 {
         self.sqrt()
     }
 
-    fn 成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
+    fn try_成分を方向へ狭める<空間種: 空間>(x: Self, y: Self, z: Self) -> Result<方向<空間種>, 方向の生成Error> {
         方向::try_from倍精度の成分(x, y, z)
     }
 }

@@ -16,7 +16,7 @@ use super::feature::地表に触れた特徴;
 use crate::solver::軸の端;
 
 impl カプセルと三角形の接触の求解<'_> {
-    pub(super) fn calc軸が三角形を貫く場所(&self) -> Result<Option<軸と特徴の最近接>, カプセルの掃引の問い合わせError> {
+    pub(super) fn try_calc軸が三角形を貫く場所(&self) -> Result<Option<軸と特徴の最近接>, カプセルの掃引の問い合わせError> {
         let 法線 = self.上向きの法線の変位();
         let 始点の隔たり = self.頂点から時刻の軸の端への変位(0, 軸の端::始点の側, 0.0).内積(法線);
         let 終点の隔たり = self.頂点から時刻の軸の端への変位(0, 軸の端::終点の側, 0.0).内積(法線);
@@ -24,7 +24,7 @@ impl カプセルと三角形の接触の求解<'_> {
             return Ok(None);
         }
         let 貫く比 = calc平面を横切る比(始点の隔たり, 終点の隔たり);
-        let 貫いた位置 = self.軸の端の位置(軸の端::始点の側).calc変位だけ進んだ位置(self.軸の変位().実数倍する(貫く比))?;
+        let 貫いた位置 = self.軸の端の位置(軸の端::始点の側).try_calc変位だけ進んだ位置(self.軸の変位().実数倍する(貫く比))?;
         if !self.三角形().面の上の点が内側にあるか(貫いた位置) {
             return Ok(None);
         }

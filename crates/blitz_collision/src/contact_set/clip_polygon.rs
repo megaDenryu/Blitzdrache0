@@ -57,7 +57,7 @@ impl<参照側の特徴: Copy, 入射側の特徴: Copy> 切り抜き中の多�
         Self { 頂点: [None; 接触点の上限], 件数: 0 }
     }
 
-    pub(super) fn 頂点を1つ積む(&mut self, 頂点: 多角形の頂点<参照側の特徴, 入射側の特徴>) -> Result<(), 接触点集合の問い合わせError> {
+    pub(super) fn try_頂点を1つ積む(&mut self, 頂点: 多角形の頂点<参照側の特徴, 入射側の特徴>) -> Result<(), 接触点集合の問い合わせError> {
         let Some(置き場) = self.頂点.get_mut(self.件数) else {
             return Err(接触点集合の問い合わせError::受け皿の上限を越えた { 上限: 接触点の上限 });
         };

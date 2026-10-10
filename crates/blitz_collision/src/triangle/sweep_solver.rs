@@ -56,7 +56,7 @@ impl<'掃引> カプセルと三角形の接触の求解<'掃引> {
     pub(super) fn calc掃引の始まりで触れている最も近い特徴(&self) -> Result<Option<軸と特徴の最近接>, 三角形の問い合わせError> {
         let mut 最小 = 最も小さい量の候補だけを覚える器::empty();
         for 候補 in 三角形との接触の特徴の候補::並べる() {
-            if let Some(最近接) = self.calc候補の最近接(候補, 0.0)?
+            if let Some(最近接) = self.try_calc候補の最近接(候補, 0.0)?
                 && 最近接.隔たりの二乗() <= self.半径の二乗()
                 && self.面へ向かう接触か(&最近接.場所())
             {
@@ -78,7 +78,7 @@ impl<'掃引> カプセルと三角形の接触の求解<'掃引> {
             let Some(動けた割合) = 掃引で動けた割合::根を端へ寄せて受理する(根) else {
                 continue;
             };
-            if let Some(最近接) = self.calc候補の最近接(候補, 動けた割合.値())?
+            if let Some(最近接) = self.try_calc候補の最近接(候補, 動けた割合.値())?
                 && self.面へ向かう接触か(&最近接.場所())
             {
                 return Ok(Some(触れ始める候補::new(動けた割合, 最近接.場所())));
