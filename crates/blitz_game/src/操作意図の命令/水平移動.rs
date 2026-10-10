@@ -1,7 +1,7 @@
 //! 水平移動の操作。胴体の移動の状態遷移が命令の組(`胴体の移動の命令の組`)を通して読む、止まる・歩く・走るの命令と、確定済みの操作入力からの解釈を所有する。
 //!
 //! 解釈の関数(`from確定済みの操作入力`)は、倒していないときに走るを作らない。倒していない刻みに走る操作を押しても速さを掛ける向きが無く、止まると同じ動きになるためである。
-//! 型はこれを保証しない。`水平移動の操作::走る(前後左右の操作量::中立())` も作れる。
+//! 型はこれを保証しない。`水平移動Command::走る(前後左右の操作量::中立())` も作れる。
 //! 前後と左右の両方を同時に押した軸は打ち消し合って中立になり、前後と左右とも中立なら止まるである。
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data, M解釈関数};
@@ -12,17 +12,17 @@ use crate::確定済みの入力::確定済みの操作入力;
 
 /// 胴体を水平にどう動かすかの命令。歩くと走るは前後左右の操作量を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 水平移動の操作 {
+pub enum 水平移動Command {
     止まる,
     歩く(前後左右の操作量),
     走る(前後左右の操作量),
 }
 
-impl M不変Data for 水平移動の操作 {}
-impl MStateMachineCommandInput for 水平移動の操作 {}
-impl MCommand for 水平移動の操作 {}
+impl M不変Data for 水平移動Command {}
+impl MStateMachineCommandInput for 水平移動Command {}
+impl MCommand for 水平移動Command {}
 
-impl 水平移動の操作 {
+impl 水平移動Command {
     /// 移動の4つの押下から前後左右の操作量を組み、前後と左右とも中立なら止まる、倒していて走る操作を押していれば走る、押していなければ歩くとする。
     pub fn from確定済みの操作入力(入力: &確定済みの操作入力) -> Self {
         let 押下が続く操作 = 入力.押下が続く操作();
@@ -55,4 +55,4 @@ impl 水平移動の操作 {
 }
 
 // from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<確定済みの操作入力, 水平移動の操作> = M解釈関数::new(水平移動の操作::from確定済みの操作入力);
+const _: M解釈関数<確定済みの操作入力, 水平移動Command> = M解釈関数::new(水平移動Command::from確定済みの操作入力);

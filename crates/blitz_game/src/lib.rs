@@ -130,7 +130,7 @@ pub use 掃引で動けた割合::{動けた割合, 動けた割合の生成Erro
 pub use 掃引の答えの対::掃引の答え;
 pub use 接触::掃引の接触;
 pub use 操作意図::ゲームの操作意図;
-pub use 操作意図の命令::{ジャンプCommand, 前後左右の操作量, 水平移動の操作, 胴体の移動Commands, 進行Command};
+pub use 操作意図の命令::{ジャンプCommand, 前後左右の操作量, 水平移動Command, 胴体の移動Commands, 進行Command};
 pub use 操作軸::操作軸の倒し量;
 pub use 最初に触れる面::掃引が最初に触れる面;
 pub use 歩くだけのゲーム::歩くだけのゲームの状態;

@@ -17,6 +17,6 @@ mod 進行;
 
 pub use ジャンプ::ジャンプCommand;
 pub use 前後左右::前後左右の操作量;
-pub use 水平移動::水平移動の操作;
+pub use 水平移動::水平移動Command;
 pub use 胴体の移動::胴体の移動Commands;
 pub use 進行::進行Command;
