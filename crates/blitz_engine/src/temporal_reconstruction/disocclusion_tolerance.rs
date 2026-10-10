@@ -17,17 +17,19 @@ pub struct 出現領域の相対許容 {
     値: f32,
 }
 
+impl Default for 出現領域の相対許容 {
+    /// 誤差の大きさと奥行きの跳びの大きさの隔たりから採った既定の割合。根拠は定数の宣言に書いてある。
+    fn default() -> Self {
+        Self { 値: 既定の出現領域の相対許容 }
+    }
+}
+
 impl 出現領域の相対許容 {
     pub fn try_new(値: f32) -> Result<Self, 時間再構成の計算Error> {
         if !値.is_finite() || 値 <= 0.0 || 値 >= 1.0 {
             return Err(時間再構成の計算Error::値域外("出現領域の相対許容", 値));
         }
         Ok(Self { 値 })
-    }
-
-    /// 誤差の大きさと奥行きの跳びの大きさの隔たりから採った既定の割合。根拠は定数の宣言に書いてある。
-    pub fn default() -> Self {
-        Self { 値: 既定の出現領域の相対許容 }
     }
 
     pub fn 値(self) -> f32 {

@@ -12,12 +12,14 @@ pub(crate) enum 参照比較の題材の形 {
     水平に敷いて上端の左の一点を固定,
 }
 
-impl 参照比較の題材の形 {
+impl Default for 参照比較の題材の形 {
     /// `--cloth-xpbd-reference <コンプライアンス>`だけを指定した起動が採る形。実装順3から続く吊るし布の題材である。
-    pub(crate) fn default() -> Self {
+    fn default() -> Self {
         Self::垂直に吊るして上端の行を固定
     }
+}
 
+impl 参照比較の題材の形 {
     pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
         match 文字列 {
             "vertical-top-row" => Ok(Self::垂直に吊るして上端の行を固定),

@@ -10,14 +10,16 @@ const 既定の線形輝度: f32 = 0.18;
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct 目標中間灰(正の相対輝度);
 
+impl Default for 目標中間灰 {
+    /// 定数から作るため、ここでの失敗は定数が不正であることを意味する(プログラムのバグ)。
+    fn default() -> Self {
+        Self::try_new(既定の線形輝度).unwrap_or_else(|誤り| panic!("目標中間灰の既定値が不正だった: {誤り}"))
+    }
+}
+
 impl 目標中間灰 {
     pub fn try_new(線形輝度: f32) -> Result<Self, 自動露出の計算Error> {
         Ok(Self(正の相対輝度::try_new(線形輝度)?))
-    }
-
-    /// 定数から作るため、ここでの失敗は定数が不正であることを意味する(プログラムのバグ)。
-    pub fn default() -> Self {
-        Self::try_new(既定の線形輝度).unwrap_or_else(|誤り| panic!("目標中間灰の既定値が不正だった: {誤り}"))
     }
 
     pub fn 相対輝度(&self) -> 正の相対輝度 {

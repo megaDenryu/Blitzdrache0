@@ -47,9 +47,3 @@ impl 大気のベイク済み画像の解像度 {
         })
     }
 }
-
-impl Default for 大気のベイク済み画像の解像度 {
-    fn default() -> Self {
-        default_resolution::既定値()
-    }
-}

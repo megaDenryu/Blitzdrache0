@@ -39,10 +39,6 @@ impl 空の描画設定 {
         })
     }
 
-    pub fn default() -> Self {
-        default::既定値()
-    }
-
     pub fn 夜空放射輝度(&self) -> 放射輝度色 {
         self.夜空放射輝度
     }

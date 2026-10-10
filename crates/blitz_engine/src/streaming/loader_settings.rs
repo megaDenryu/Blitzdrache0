@@ -19,6 +19,16 @@ pub enum チャンク読込設定の生成Error {
     完了キュー容量が零,
 }
 
+impl Default for チャンク読込設定 {
+    fn default() -> Self {
+        Self {
+            ワーカー本数: 1,
+            要求キュー容量: 64,
+            完了キュー容量: 4,
+        }
+    }
+}
+
 impl チャンク読込設定 {
     pub const fn try_new(ワーカー本数: usize, 要求キュー容量: usize, 完了キュー容量: usize) -> Result<Self, チャンク読込設定の生成Error> {
         if ワーカー本数 == 0 {
@@ -31,14 +41,6 @@ impl チャンク読込設定 {
             Ok(Self {
                 ワーカー本数, 要求キュー容量, 完了キュー容量
             })
-        }
-    }
-
-    pub const fn default() -> Self {
-        Self {
-            ワーカー本数: 1,
-            要求キュー容量: 64,
-            完了キュー容量: 4,
         }
     }
 

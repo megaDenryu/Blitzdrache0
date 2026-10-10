@@ -12,8 +12,8 @@ pub(crate) struct 固定経路起動設定 {
     pub(crate) 一フレーム移動量メートル: f64,
 }
 
-impl 固定経路起動設定 {
-    pub(crate) const fn default() -> Self {
+impl Default for 固定経路起動設定 {
+    fn default() -> Self {
         Self {
             始点東メートル: -150.0,
             始点南メートル: 0.0,
@@ -22,7 +22,9 @@ impl 固定経路起動設定 {
             一フレーム移動量メートル: 5.0,
         }
     }
+}
 
+impl 固定経路起動設定 {
     pub(crate) fn try_into固定経路(self) -> Result<固定経路, blitz_engine::固定経路の生成Error> {
         固定経路::try_new(
             経路端点を組み立てる(self.始点東メートル, self.始点南メートル),

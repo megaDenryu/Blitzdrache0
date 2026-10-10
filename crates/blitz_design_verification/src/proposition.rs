@@ -51,6 +51,7 @@ impl 命題 {
     }
 
     /// この命題の否定を組む。
+    #[must_use]
     pub fn 否定する(self) -> Self {
         Self::否定(Box::new(self))
     }

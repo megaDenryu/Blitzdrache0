@@ -15,8 +15,8 @@ pub(crate) struct ライティング起動設定 {
     pub(crate) 影を落とす灯の件数: 影を落とす灯の件数の起動指定, // --point-light-shadow-count <件数>。既定は世界の宣言に従う
 }
 
-impl ライティング起動設定 {
-    pub(super) fn default() -> Self {
+impl Default for ライティング起動設定 {
+    fn default() -> Self {
         Self {
             有効: true,
             局所光の件数: 局所光の件数の起動指定::世界の宣言に従う,

@@ -25,6 +25,7 @@ use crate::reports::local_visibility::合成深度の形;
 /// - `時間再構成の合成入力を突き合わせるか`: `--report-temporal-reconstruction-injection`指定で、動きベクトル・履歴・今のフレームの色・深度を検収が決めた値へ差し替え、GPUが書いた再構成後の色をCPU正本と突き合わせる。
 /// - `クラスタ選別の割り当てを報告するか`: `--report-cluster-assignment`指定で、クラスタの選別が書いた区間表と添字列を読み戻し、セルごとの割り当て件数の統計と、厳密な交差判定で数えた偽陽性の件数を1行で出す。
 /// - `先行フレームも書き出すか`: `--dump-preceding-frame`指定で、最終フレームの1つ前も`<ベース名>_preceding`へ書き出す。同一起動の中で撮った2枚を突き合わせると、読み戻しがその起動の中で決定的であることを起動をまたがずに言える。
+#[derive(Default)]
 pub(crate) struct 読み戻し検収起動設定 {
     pub(crate) 空の代表画素: Vec<画面画素位置>,                // --report-sky-pixel <横,縦;...>。既定は空(報告しない)
     pub(crate) 遠方環境の検収条件: Option<遠方環境の検収条件>, // --indirect-probe <条件>。既定はなし
@@ -36,21 +37,4 @@ pub(crate) struct 読み戻し検収起動設定 {
     pub(crate) 時間再構成の合成入力を突き合わせるか: bool,     // --report-temporal-reconstruction-injection
     pub(crate) クラスタ選別の割り当てを報告するか: bool,       // --report-cluster-assignment
     pub(crate) 先行フレームも書き出すか: bool,                 // --dump-preceding-frame
-}
-
-impl 読み戻し検収起動設定 {
-    pub(super) fn default() -> Self {
-        Self {
-            空の代表画素: Vec::new(),
-            遠方環境の検収条件: None,
-            自動露出を報告するか: false,
-            自動露出の探り色: None,
-            局所可視性の検収の形: None,
-            動きベクトルを報告するか: false,
-            時間再構成を報告するか: false,
-            時間再構成の合成入力を突き合わせるか: false,
-            クラスタ選別の割り当てを報告するか: false,
-            先行フレームも書き出すか: false,
-        }
-    }
 }

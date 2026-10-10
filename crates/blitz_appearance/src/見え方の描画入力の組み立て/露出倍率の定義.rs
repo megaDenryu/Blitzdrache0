@@ -34,6 +34,13 @@ pub enum 露出倍率Error {
 #[repr(transparent)]
 pub struct 露出倍率(f32);
 
+impl Default for 露出倍率 {
+    /// 起動指定が無いときの倍率。明るさを1つも動かさない。
+    fn default() -> Self {
+        Self(1.0)
+    }
+}
+
 impl 露出倍率 {
     /// 正の有限値だけを受け取る。
     pub fn try_new(値: f32) -> Result<Self, 露出倍率Error> {
@@ -41,11 +48,6 @@ impl 露出倍率 {
             return Err(露出倍率Error::正の有限値でない { 実測: 値 });
         }
         Ok(Self(値))
-    }
-
-    /// 起動指定が無いときの倍率。明るさを1つも動かさない。
-    pub fn default() -> Self {
-        Self(1.0)
     }
 
     /// 天空状態の露出補正段を2の冪として掛けた倍率。時刻別固定の選択肢が使う。

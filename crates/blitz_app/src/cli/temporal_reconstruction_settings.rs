@@ -11,8 +11,8 @@ pub(crate) enum 時間再構成方式の起動上書き {
     使わないで描く, // --no-taa。世界が履歴混合を宣言していても、今のフレームの結果をそのまま出す
 }
 
-impl 時間再構成方式の起動上書き {
-    pub(crate) fn default() -> Self {
+impl Default for 時間再構成方式の起動上書き {
+    fn default() -> Self {
         Self::宣言に従う
     }
 }

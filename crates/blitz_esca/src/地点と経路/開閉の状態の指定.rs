@@ -27,6 +27,7 @@ impl 経路の開閉の状態Parameter {
     }
 
     /// 出来事が触れた経路を置き換えた指定。
+    #[must_use]
     pub fn with出来事が触れた経路(self, 出来事が触れた経路: Vec<封鎖できる経路の識別子>) -> Self {
         Self { 出来事が触れた経路, ..self }
     }

@@ -47,8 +47,8 @@ pub(crate) struct ストリーミング起動設定 {
     pub(crate) 読込: チャンク読込設定,
 }
 
-impl ストリーミング起動設定 {
-    pub(crate) fn default() -> Self {
+impl Default for ストリーミング起動設定 {
+    fn default() -> Self {
         Self {
             有効: false,
             上限: ストリーミングメモリ量::new(既定RAM上限バイト数, 既定VRAM上限バイト数),

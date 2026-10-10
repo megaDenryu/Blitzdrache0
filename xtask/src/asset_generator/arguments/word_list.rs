@@ -8,13 +8,10 @@ use std::path::Path;
 
 use super::super::error::生成器の起動Error;
 
+#[derive(Default)]
 pub(super) struct 語List(Vec<OsString>);
 
 impl 語List {
-    pub(super) fn default() -> Self {
-        Self(Vec::new())
-    }
-
     pub(super) fn 語を足す(&mut self, 語: &str) {
         self.0.push(OsString::from(語));
     }

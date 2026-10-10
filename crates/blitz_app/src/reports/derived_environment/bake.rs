@@ -9,21 +9,11 @@ use blitz_render::distant_environment::derived_probe::{try_派生表現をgpuで
 use super::report_error::派生表現の報告Error;
 
 // 検査に使う3つの解像度。既定値をそのまま採るのは、本番が焼くのと同じ寸法で判定するためである。
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 pub(super) struct 検査する解像度 {
     pub(super) 拡散照度: 拡散照度の解像度,
     pub(super) 鏡面畳込み: 鏡面畳込みの解像度,
     pub(super) 反射率積分表: 反射率積分表の解像度,
-}
-
-impl 検査する解像度 {
-    pub(super) fn default() -> Self {
-        Self {
-            拡散照度: 拡散照度の解像度::default(),
-            鏡面畳込み: 鏡面畳込みの解像度::default(),
-            反射率積分表: 反射率積分表の解像度::default(),
-        }
-    }
 }
 
 pub(super) fn try_焼く(環境: &遠方環境の内容, 解像度: 検査する解像度) -> Result<派生表現の読み戻し, 派生表現の報告Error> {

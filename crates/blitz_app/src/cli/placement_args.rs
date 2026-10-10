@@ -21,8 +21,8 @@ pub(crate) struct 平行移動起動設定 {
     pub(crate) カメラ方位差分: ラジアン,       // --camera-yaw <度>。シーン既定の姿勢へさらに加える方位角。既定は0
 }
 
-impl 平行移動起動設定 {
-    pub(super) fn default() -> Self {
+impl Default for 平行移動起動設定 {
+    fn default() -> Self {
         Self {
             大域ずらし量: 大域ワールド位置::原点(),
             カメラずれ: メートル::new(0.0),

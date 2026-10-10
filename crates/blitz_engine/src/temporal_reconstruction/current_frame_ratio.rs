@@ -13,17 +13,19 @@ pub struct 今のフレームの寄与率 {
     値: f32,
 }
 
+impl Default for 今のフレームの寄与率 {
+    /// 列の長さと釣り合わせた既定の割合。根拠は定数の宣言に書いてある。
+    fn default() -> Self {
+        Self { 値: 既定の今のフレームの寄与率 }
+    }
+}
+
 impl 今のフレームの寄与率 {
     pub fn try_new(値: f32) -> Result<Self, 時間再構成の計算Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(時間再構成の計算Error::値域外("今のフレームの寄与率", 値));
         }
         Ok(Self { 値 })
-    }
-
-    /// 列の長さと釣り合わせた既定の割合。根拠は定数の宣言に書いてある。
-    pub fn default() -> Self {
-        Self { 値: 既定の今のフレームの寄与率 }
     }
 
     pub fn 値(self) -> f32 {

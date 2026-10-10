@@ -24,17 +24,19 @@ pub(crate) struct アニメーションのブレンド係数(f32);
 const スライダーの下限: f32 = 0.0;
 const スライダーの上限: f32 = 1.0;
 
+impl Default for アニメーションのブレンド係数 {
+    /// 起動指定が無いときの割合。1本目のクリップだけを使う。
+    fn default() -> Self {
+        Self(スライダーの下限)
+    }
+}
+
 impl アニメーションのブレンド係数 {
     pub(crate) fn try_new(値: f32) -> Result<Self, ブレンド係数の生成Error> {
         if !(スライダーの下限..=スライダーの上限).contains(&値) {
             return Err(ブレンド係数の生成Error::範囲の外 { 実測: 値 });
         }
         Ok(Self(値))
-    }
-
-    /// 起動指定が無いときの割合。1本目のクリップだけを使う。
-    pub(crate) fn default() -> Self {
-        Self(スライダーの下限)
     }
 
     /// 2本目のクリップが1画素も混ざらないか。混ざらない割合では2本目の姿勢を評価しない。

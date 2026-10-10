@@ -23,18 +23,22 @@ impl MUninterpretedInput for キーボード歩行入力 {}
 impl MRawInput for キーボード歩行入力 {}
 
 impl キーボード歩行入力 {
+    #[must_use]
     pub fn with上を押しているか(self, 押しているか: bool) -> Self {
         Self { 上: 押しているか, ..self }
     }
 
+    #[must_use]
     pub fn with下を押しているか(self, 押しているか: bool) -> Self {
         Self { 下: 押しているか, ..self }
     }
 
+    #[must_use]
     pub fn with左を押しているか(self, 押しているか: bool) -> Self {
         Self { 左: 押しているか, ..self }
     }
 
+    #[must_use]
     pub fn with右を押しているか(self, 押しているか: bool) -> Self {
         Self { 右: 押しているか, ..self }
     }

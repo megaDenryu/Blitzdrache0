@@ -20,6 +20,7 @@ pub struct 子の命題の検証結果一覧 {
 
 impl 検証結果 {
     /// 証明済みと反証済みを入れ替える。未決定は理由のまま未決定である。
+    #[must_use]
     pub fn 否定へ反転する(self) -> Self {
         match self {
             Self::証明済み(証拠) => Self::反証済み(反例::new(証拠.方式(), format!("否定の本体が成立した: {}", 証拠.説明()), Vec::new())),
