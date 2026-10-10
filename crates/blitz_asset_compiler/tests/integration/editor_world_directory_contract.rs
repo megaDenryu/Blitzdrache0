@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_asset_compiler::チャンク目録ソースの置き場;
-use blitz_engine::{チャンク目録, try_チャンク目録を実行時形式へ格納する, try_実行時形式からチャンク目録を読む};
+use blitz_engine::{try_チャンク目録を実行時形式へ格納する, try_実行時形式からチャンク目録を読む, チャンク目録};
 
 #[test]
 fn 十六チャンクの原点を実行時目録の一辺から導出する() {

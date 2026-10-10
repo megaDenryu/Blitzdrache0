@@ -25,8 +25,7 @@ pub(super) struct 実時間の蓄積器 {
 impl 実時間の蓄積器 {
     pub(super) fn new() -> Self {
         Self {
-            前回の実時刻: None,
-            貯めた秒: 秒::new(0.0),
+            前回の実時刻: None, 貯めた秒: 秒::new(0.0)
         }
     }
 

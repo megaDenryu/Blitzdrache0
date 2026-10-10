@@ -20,11 +20,7 @@ impl 採取の旗の行 {
     pub(super) fn try_由来ファイルから読み出す(置き場: &遠景の検収のパス, 名前: &str) -> Result<Self, 採取の読み取りError> {
         let パス = 置き場.由来(&名前.to_string()).map_err(|理由| 採取の読み取りError::名前をファイル名にできない { 名前: 名前.to_string(), 理由 })?;
         let 内容 = パス.try_文字列として読む().map_err(|誤り| 採取の読み取りError::ファイルを読めなかった { パス: パス.clone(), 誤り })?;
-        let 本文 = 内容
-            .lines()
-            .find_map(|行| 行.strip_prefix(旗の行の前置き))
-            .ok_or_else(|| 採取の読み取りError::採取の旗の行が無い { パス: パス.clone() })?
-            .to_string();
+        let 本文 = 内容.lines().find_map(|行| 行.strip_prefix(旗の行の前置き)).ok_or_else(|| 採取の読み取りError::採取の旗の行が無い { パス: パス.clone() })?.to_string();
         Ok(Self { パス, 本文 })
     }
 

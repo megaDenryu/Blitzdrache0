@@ -7,7 +7,7 @@
 
 use super::condition::条件;
 use super::observation::観測;
-use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 描画フレーム数, 検収の実行名, 検収Error};
+use crate::acceptance::{アプリの起こし方, アプリの起動指定, 世界を読ませて報告を採る実行環境, 描画フレーム数, 検収Error, 検収の実行名};
 use crate::verify::検証の出力ルート;
 use crate::visual_sample_world::{目視見本世界のアセットルートを作る, 目視見本世界のシーン名};
 

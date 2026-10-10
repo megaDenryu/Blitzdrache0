@@ -12,7 +12,7 @@ mod parse_tests;
 
 mod parse;
 
-use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収Error, 検収の実行名};
 
 pub(super) use parse::跨ぎ;
 

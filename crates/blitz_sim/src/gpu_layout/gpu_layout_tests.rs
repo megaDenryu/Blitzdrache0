@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::cloth::{布の生成条件, try_from布の生成条件, 布データ};
+use crate::cloth::{try_from布の生成条件, 布の生成条件, 布データ};
 
 use super::particle_bytes::to粒子バイト列;
 

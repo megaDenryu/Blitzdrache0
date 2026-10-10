@@ -65,7 +65,7 @@ pub use motion_vector::動きベクトル;
 pub use neighborhood_range::近傍の色の範囲;
 pub use pixel_offset::画素を単位とするずらし;
 pub use pixel_reconstruction::try_一画素を再構成する;
-pub use relative_luminance::{相対輝度, calc相対輝度};
+pub use relative_luminance::{calc相対輝度, 相対輝度};
 pub use screen_position::画面上の位置;
 pub use sequence_index::ずらしの列の添字;
 pub use view_depth::ビュー空間の奥行き;

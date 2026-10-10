@@ -10,7 +10,7 @@ use blitz_math::{キログラム, メートル, ワールド, 位置};
 
 use super::contact_test_pipeline_scene::{試験の接触の一刻みの工程を組む, 試験の材質};
 use super::pipeline_def::剛体の接触の一刻みの工程;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 const 箱の半分の長さ: f32 = 0.5;
 

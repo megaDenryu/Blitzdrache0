@@ -1,6 +1,6 @@
 //! 実行時シーンの格納バイト列を、読み元のファイルと組にして比較・復元できる値として持つ。
 
-use super::{シーンデータ, 実行時シーンの読み込みError, try_実行時形式からシーンを読む};
+use super::{try_実行時形式からシーンを読む, シーンデータ, 実行時シーンの読み込みError};
 use crate::asset::runtime_file::実行時形式のファイル;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

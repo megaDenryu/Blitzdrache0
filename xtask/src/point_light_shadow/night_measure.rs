@@ -6,10 +6,10 @@
 
 use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::{判定Error, 描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{判定Error, 描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::multi_light_world::{run, world};
 
-use super::instrument::{点光源の影の計器, try_点光源の影の計器を取り出す};
+use super::instrument::{try_点光源の影の計器を取り出す, 点光源の影の計器};
 use super::night_region::夜の判定領域の一覧;
 use super::region::try_矩形の平均輝度を採る;
 

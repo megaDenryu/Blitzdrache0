@@ -4,7 +4,7 @@
 //! 写しは`shaders/atmosphere_aerial_mapping.slang`にある。
 
 use crate::atmosphere::mapping::aerial_mapping::{
-    calc空中遠近ボリュームの奥行き位置, 空中遠近ボリュームの奥行き添字の位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離
+    calc空中遠近ボリュームの奥行き位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離, 空中遠近ボリュームの奥行き添字の位置
 };
 
 const 一辺: u32 = 32;

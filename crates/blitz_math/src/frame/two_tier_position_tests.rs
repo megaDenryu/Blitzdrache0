@@ -10,7 +10,7 @@ use super::position::位置;
 use super::space::ワールド;
 use super::two_tier_position::二段の位置;
 use super::two_tier_position_error::二段の位置の生成Error;
-use crate::units::{メートル, try_to単精度の無次元量};
+use crate::units::{try_to単精度の無次元量, メートル};
 
 pub(super) fn 位置を作る(x: f32, y: f32, z: f32) -> 位置<ワールド> {
     位置::new(メートル::new(x), メートル::new(y), メートル::new(z))

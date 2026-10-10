@@ -10,7 +10,7 @@ use blitz_engine::texture_storage::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
 use crate::error::アセットのコンパイルError;
-use crate::texture_storage::{テクスチャ格納の方式, try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, 材質テクスチャ役割};
+use crate::texture_storage::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
 
 use super::document::開いた文書;
 use super::texture_decode;

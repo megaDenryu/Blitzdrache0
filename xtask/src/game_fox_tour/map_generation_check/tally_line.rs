@@ -11,7 +11,7 @@
 #[cfg(test)]
 mod tally_line_tests;
 
-use crate::acceptance::{判定の名前, 検収の実行名, 検収Error, 終了時報告};
+use crate::acceptance::{判定の名前, 検収Error, 検収の実行名, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 

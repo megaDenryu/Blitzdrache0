@@ -11,7 +11,7 @@ use blitz_math::{パーセンタイル順位, 昇順に並べた標本List, 順�
 use super::assignment::割り当ての統計;
 use super::gpu_time::区間の中央値;
 use super::{assignment, gpu_time};
-use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::multi_light_world::{run, world};
 
 /// 中央の値が読む順位と、添字を選ぶ規則。寄せる前は`件数 ÷ 2`の添字であり、この規則がその式に当たる。

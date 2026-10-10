@@ -4,7 +4,7 @@ use blitz_asset_compiler::try_高さ場アセットをコンパイルする;
 use blitz_engine::height_field::try_実行時形式から高さ場を読む;
 use blitz_math::大域メートル;
 
-use super::{チャンクの一辺メートル, 地形の世界のソース一覧, to端からの大域添字, 端のチャンク};
+use super::{to端からの大域添字, チャンクの一辺メートル, 地形の世界のソース一覧, 端のチャンク};
 
 #[test]
 fn 地形の世界の高さ格子から焼いた高さ場が元の標本へ戻る() {

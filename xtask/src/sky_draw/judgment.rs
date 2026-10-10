@@ -6,7 +6,7 @@
 //! 帯ごとの色の測り方は`gradient`にある。
 
 use super::gradient;
-use crate::acceptance::{判定の名前, 判定Error, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 
 /// 天頂と地平で求める青みの差の下限。これを下回るときは勾配が無いか、勾配の向きが逆である。
 const 青み差の下限: i32 = 10;

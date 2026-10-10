@@ -5,7 +5,7 @@
 //! 周回番号と順序位置を生標本へ残すのは、順序の効果が残っていないかを後から読み手が確かめられるようにするためである。
 
 use super::plan::実行の指定;
-use crate::acceptance::{検収の実行名, 検収Error};
+use crate::acceptance::{検収Error, 検収の実行名};
 
 /// 比べる並列方式。値はblitz_appの`--xpbd-method`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

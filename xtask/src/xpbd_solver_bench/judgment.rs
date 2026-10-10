@@ -14,7 +14,7 @@
 use super::intervals;
 use super::record::一標本;
 use super::schedule::方式;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::depth_prepass_cost::quantile_check::順位の値;
 
 const 位置の許容メートル: f64 = 1.0e-4;

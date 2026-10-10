@@ -7,7 +7,7 @@
 //! ただし無言では通さない。指摘0件が保証になるのは層が有効だった実行だけである。
 
 use super::parse::検証行;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 有効の語: &str = "有効";
 

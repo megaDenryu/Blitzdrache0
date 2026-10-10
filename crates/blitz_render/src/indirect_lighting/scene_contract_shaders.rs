@@ -22,7 +22,7 @@ mod variant_stages;
 
 pub(crate) use variant_stages::材質変種別の画素段;
 
-use crate::shader_set::{シェーダーError, try_位置の不変装飾を付ける};
+use crate::shader_set::{try_位置の不変装飾を付ける, シェーダーError};
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 
 /// 契約と材質変種の組ごとの画素段のSPIR-V。4本を1つの値で受け取るのは、1本でも欠けた組で台帳を作れないためである。

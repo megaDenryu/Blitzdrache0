@@ -52,9 +52,7 @@ pub(super) fn try_樫の木の規則() -> Result<組み立て規則, String> {
 fn try_節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, String> {
     let mut 候補一覧 = Vec::with_capacity(生え口の名前一覧.len());
     for 文字列 in 生え口の名前一覧 {
-        候補一覧.push(節の枝::生やす {
-            生え口: check接合点名(文字列)?
-        });
+        候補一覧.push(節の枝::生やす { 生え口: check接合点名(文字列)? });
     }
     節ごとの枝の候補::try_new(候補一覧).map_err(|誤り| 誤り.to_string())
 }

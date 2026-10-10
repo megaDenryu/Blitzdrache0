@@ -34,7 +34,7 @@ impl 方式 {
     }
 }
 
-use crate::acceptance::{検収の実行名, 検収Error};
+use crate::acceptance::{検収Error, 検収の実行名};
 
 pub(super) struct 実行条件 {
     pub(super) 名前: &'static str,

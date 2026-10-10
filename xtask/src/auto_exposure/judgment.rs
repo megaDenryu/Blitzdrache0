@@ -6,7 +6,7 @@
 
 use super::parse::自動露出の報告;
 use super::step_tolerance::check近さ;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 枠の一致: 判定の名前 = 判定の名前::from定数("CPU正本とGPUの0以下または非有限の件数の一致");
 /// 整数であるため足す順にも結合の順にも依存せず、食い違いは写しの誤りを意味する。

@@ -3,7 +3,7 @@
 use blitz_math::大域メートル;
 use blitz_render::地形詳細段;
 
-use super::fixture::{一辺, 視点, calc選択器};
+use super::fixture::{calc選択器, 一辺, 視点};
 use crate::{チャンク座標, 地形LOD選択器, 地形LOD選択設定};
 
 /// 基準距離を格子の一辺より小さくすると、隣り合うチャンクの距離差が1段を超える。緩和を通っていなければこの並びは段差2以上のまま残る。

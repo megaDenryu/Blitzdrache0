@@ -5,7 +5,7 @@ mod read;
 mod write;
 
 use super::height_field_error::高さ場の実行時形式の読み書きError;
-use super::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを格納する, try_実行時アセットを開く, 実行時アセットKind};
+use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::height_field::高さ場;
 
 pub fn try_高さ場を実行時形式へ格納する(高さ場: &高さ場) -> Result<Vec<u8>, 高さ場の実行時形式の読み書きError> {

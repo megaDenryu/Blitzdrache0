@@ -12,7 +12,7 @@
 use super::cell_interval_end::{区間の端での軸の比, 升目に居る区間の端};
 use super::cell_segment_intersection::升目の中の線分の1次式;
 use super::linear_in_parameter::媒介変数の1次式;
-use super::segment_query_fixture::{位置, 反例の境界に尾根がある地形を作る, 反例の境界の東添字, 反例の始点の東の実数添字, 反例の終点の東の実数添字, 当たりを取り出す, calc当たり};
+use super::segment_query_fixture::{calc当たり, 位置, 反例の境界に尾根がある地形を作る, 反例の境界の東添字, 反例の始点の東の実数添字, 反例の終点の東の実数添字, 当たりを取り出す};
 use super::{升目の一辺, 升目の四隅の高さ};
 
 // 反例の線分が境界へ達する時刻。走査が求めるのとまったく同じ割り算であり、この値がそのまま当たりの時刻に

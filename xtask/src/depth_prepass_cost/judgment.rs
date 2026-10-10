@@ -9,7 +9,7 @@
 
 use super::intervals;
 use super::record::{一標本, 区間の観測};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {

@@ -2,7 +2,9 @@
 
 use crate::{アセットID, チャンク座標, 実行時シーンの読み込みError};
 
-use super::{error::チャンク格子の計算Error, ledger_error::チャンク台帳の更新Error, loader::チャンクの読み込みError, memory_budget::ストリーミング予算の確認Error, memory_estimate::ストリーミング見積の計算Error};
+use super::{
+    error::チャンク格子の計算Error, ledger_error::チャンク台帳の更新Error, loader::チャンクの読み込みError, memory_budget::ストリーミング予算の確認Error, memory_estimate::ストリーミング見積の計算Error
+};
 
 #[derive(Debug, thiserror::Error)]
 pub enum ストリーミング調停Error {

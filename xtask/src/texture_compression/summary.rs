@@ -4,7 +4,7 @@
 //! 判定値との突き合わせに丸めが入る。
 
 use super::difference::{度数分布の区分の下限, 画素の成分差の統計};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(super) fn 統計の行を作る(素材名: &str, 統計: &画素の成分差の統計) -> String {
     format!(

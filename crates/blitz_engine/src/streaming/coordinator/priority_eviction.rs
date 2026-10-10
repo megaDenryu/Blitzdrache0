@@ -3,9 +3,7 @@
 //! 発火の条件、すなわち距離0は即時で距離1以上は連続優位の閾値、をここが持ち、どの記録を犠牲にするかの規則は台帳が持つ。
 //! 参照: `_doc/設計/チャンクストリーミング.md`「近い未収容チャンクのための退避」
 
-use crate::streaming::{
-    chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停Error, eviction_hysteresis::退避優位計数, memory_amount::ストリーミングメモリ量, memory_candidate::チャンク予算候補
-};
+use crate::streaming::{chunk_ledger::チャンク台帳, coordinator_error::ストリーミング調停Error, eviction_hysteresis::退避優位計数, memory_amount::ストリーミングメモリ量, memory_candidate::チャンク予算候補};
 use crate::チャンク座標;
 
 pub(super) fn try_収容余地を作る(

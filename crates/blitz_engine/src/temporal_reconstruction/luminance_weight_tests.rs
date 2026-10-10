@@ -7,7 +7,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{今のフレームの寄与率, try_指数移動平均で混ぜる, 相対輝度, calc相対輝度, 線形色, try_輝度で重み付けて混ぜる};
+use super::{calc相対輝度, try_指数移動平均で混ぜる, try_輝度で重み付けて混ぜる, 今のフレームの寄与率, 相対輝度, 線形色};
 
 const 許容: f32 = 1.0e-5;
 

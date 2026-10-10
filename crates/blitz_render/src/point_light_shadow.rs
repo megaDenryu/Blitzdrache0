@@ -30,7 +30,7 @@ mod test_fixture;
 
 pub use capacity::{影を持てる灯の上限件数, 点光源の影の層の総数, 点光源の影の面の一辺};
 pub use depth_bias::点光源の影の深度の偏りのメートル;
-pub use face_basis::{面の直交基底, calc面の直交基底};
+pub use face_basis::{calc面の直交基底, 面の直交基底};
 pub use face_frustum::面の錐台;
 pub use input_error::点光源の影の入力の生成Error;
 pub use major_axis_distance::calc光から表面へのベクトルの主軸の距離;

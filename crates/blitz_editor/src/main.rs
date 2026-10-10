@@ -52,7 +52,7 @@ use std::process::ExitCode;
 
 use winit::event_loop::{ControlFlow, EventLoop};
 
-use エディターのウィンドウの定義::{エディターの停止Error, エディターのウィンドウ, 閉じた後の終わり方};
+use エディターのウィンドウの定義::{エディターのウィンドウ, エディターの停止Error, 閉じた後の終わり方};
 use エディターの起動エラーの定義::エディターの起動Error;
 use 起動の指定の定義::起動の指定;
 

@@ -13,7 +13,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収Error, 画素の横位置, 画素の縦位置};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名, 画素の横位置, 画素の縦位置};
 use crate::multi_light_world::{run, world};
 
 /// 屋内を測る矩形の、画面の幅と高さに対する半分の割合を百分率で置く。戸口の内側だけを含み、小屋の外壁を含まない大きさである。

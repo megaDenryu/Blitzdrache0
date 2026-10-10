@@ -19,7 +19,7 @@ use crate::contact::restitution_coefficient::反発係数;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::contact::surface_property::表面物性;
 use crate::contact::velocity_stage::接触の速度段階;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 use crate::rigid_xpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
 use crate::xpbd::刻み幅;
 
@@ -61,12 +61,7 @@ pub(super) fn テスト工程を作る(細分の数: u32) -> (剛体の接触の
     let Ok(品質と時間の構成値) = 接触の品質と時間の構成値::try_new(基本幅, n, 細分幅, 品質, 混合則) else {
         panic!("休止の閾値を細分の本数へ写せない刻み幅である");
     };
-    let mut 工程 = 剛体の接触の一刻みの工程::new(
-        品質と時間の構成値,
-        接触の空間と世界::new(空間索引),
-        接触履歴の保持::from見込みの接触点の数(8),
-        接触の解法ソルバー::new(予測器, 速度段階),
-    );
+    let mut 工程 = 剛体の接触の一刻みの工程::new(品質と時間の構成値, 接触の空間と世界::new(空間索引), 接触履歴の保持::from見込みの接触点の数(8), 接触の解法ソルバー::new(予測器, 速度段階));
     let Ok(半分) = 直方体の軸ごとの半分の長さ::try_new([メートル::new(0.5); 3]) else {
         panic!();
     };

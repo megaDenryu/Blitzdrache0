@@ -12,8 +12,8 @@ use blitz_design::{MModelState, Mコマンドで決まる状態遷移関数, M�
 use blitz_editor_core::{ファイルの拡張子, 戻した結果, 編集できるファイル, 適用した結果};
 
 use crate::保存の形の定義::世界のファイルの点を除いた拡張子;
-use crate::{チャンク編集の変更の範囲, 世界のファイルCommand, 世界のファイルのコマンドの確認Error, 世界のファイルの取り消しの材料};
 use crate::確かめた世界のファイルのコマンド;
+use crate::{チャンク編集の変更の範囲, 世界のファイルCommand, 世界のファイルのコマンドの確認Error, 世界のファイルの取り消しの材料};
 use crate::{世界の区画割り, 世界の地表, 世界の建物, 世界の散布の設定, 世界の材質の格子, 世界の高さの格子, 建物Command, 散布Command, 造成Command};
 use crate::{地表材質::材質Command, 見下ろし図::世界の見下ろし図, 見下ろし図::見下ろし図Command, 道路::世界の道路, 道路::道路Command};
 

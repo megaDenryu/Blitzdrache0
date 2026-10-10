@@ -12,7 +12,7 @@ pub(crate) use pass::{合成入力の書き戻し先, 合成入力の注入を�
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use buffers::{注入のバッファ一覧を片付ける, to配列};
+use buffers::{to配列, 注入のバッファ一覧を片付ける};
 use byte_layout::{半精度のバイト列へ写す, 単精度のバイト列へ写す};
 
 use crate::temporal_reconstruction::時間再構成の合成入力;

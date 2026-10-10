@@ -6,7 +6,7 @@
 #[cfg(test)]
 mod step_tolerance_tests;
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 目標補正段に許す食い違い(EV)。整数の中間値が一致した後の、浮動小数の境界ぶんだけの余地である。
 /// 2語から実数への変換と合成・除算・1次式にCPUとGPUの差の余地があり、とりわけ単精度の除算はVulkanが厳密な丸めを要求しない。

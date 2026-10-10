@@ -6,7 +6,7 @@
 
 mod judgment;
 
-use super::report_line::{try_数を読む, check見送りが無いこと};
+use super::report_line::{check見送りが無いこと, try_数を読む};
 use crate::acceptance::{検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 

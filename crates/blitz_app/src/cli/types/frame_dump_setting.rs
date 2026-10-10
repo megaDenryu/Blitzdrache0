@@ -41,7 +41,9 @@ pub(in crate::cli) fn check走査の書き出し先(モード: 起動モード, 
     if 指定.書き出すか() {
         return Ok(());
     }
-    Err(起動引数の解析Error::段差走査範囲不正("段差の走査には--dump-hdr-frameか--dump-frameが要る(書き出し先が無いと絵が1枚も残らない)".to_string()))
+    Err(起動引数の解析Error::段差走査範囲不正(
+        "段差の走査には--dump-hdr-frameか--dump-frameが要る(書き出し先が無いと絵が1枚も残らない)".to_string(),
+    ))
 }
 
 impl フレームダンプ指定 {

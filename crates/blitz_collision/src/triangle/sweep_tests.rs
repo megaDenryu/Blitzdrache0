@@ -11,7 +11,7 @@
 use super::feature::三角形で当たった特徴;
 use super::query_fixture::{check三成分が近いこと, 位置の成分, 方向の成分};
 use super::sweep_contact::カプセルが三角形に最初に触れる点;
-use super::sweep_fixture::{掃引の反証が許す幅, 掃引の接触を取り出す, calc見本の三角形への掃引の接触};
+use super::sweep_fixture::{calc見本の三角形への掃引の接触, 掃引の反証が許す幅, 掃引の接触を取り出す};
 use crate::shape::三角形の頂点の番号;
 
 #[test]

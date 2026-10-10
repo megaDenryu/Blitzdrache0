@@ -4,7 +4,7 @@ use thiserror::Error;
 
 use super::rotational_compliance::回転のコンプライアンスの生成Error;
 use crate::constraint_graph::点添字;
-use crate::rigid_body::{剛体の識別子, 剛体の操作Error};
+use crate::rigid_body::{剛体の操作Error, 剛体の識別子};
 use crate::xpbd::コンプライアンスの生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]

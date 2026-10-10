@@ -6,7 +6,7 @@
 
 use blitz_math::メートル;
 
-use super::{ヘッダの間接照明, 照明問い合わせヘッダ内容, to照明問い合わせヘッダ内容のバイト列};
+use super::{to照明問い合わせヘッダ内容のバイト列, ヘッダの間接照明, 照明問い合わせヘッダ内容};
 use crate::clustered_lighting::{クラスタの奥行き範囲, クラスタ写像, クラスタ格子の分割数, 視野の半角の正接};
 use crate::distant_environment::ワールドの太陽方向;
 use crate::extent::シーンの描画寸法;

@@ -6,7 +6,7 @@
 
 use super::condition::条件;
 use super::observation::観測;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 非有限の画素: 判定の名前 = 判定の名前::from定数("動きベクトルの非数か無限大の画素");
 const 二条件の画素数: 判定の名前 = 判定の名前::from定数("静止と移動の2条件の画素数");

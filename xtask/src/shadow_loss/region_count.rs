@@ -5,7 +5,7 @@
 //! どの矩形をどう解釈するかは`range_world`が持つ。
 
 use super::compare::比較結果;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 受光面の画素矩形。終端は含まない。
 pub(super) struct 受光面の領域 {

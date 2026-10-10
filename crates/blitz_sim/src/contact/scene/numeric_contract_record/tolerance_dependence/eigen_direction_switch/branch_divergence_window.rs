@@ -17,7 +17,7 @@ use super::super::substep_record::許容差依存の細分の記録;
 use super::alternative_discard_record::捨て方を当てた適用規則;
 use super::branch_direction_line::{判定が退けた集合を綴る, 反復ごとを綴る, 向きごとを綴る, 接触点ごとを綴る, 行ごとを綴る};
 use super::branch_substep_quantities::細分一本から読んだ名前つきの量List;
-use super::first_cone_crossing::{傾きの正接, 振る回しの度, find最初に滑走した細分, 細分十六本の場合};
+use super::first_cone_crossing::{find最初に滑走した細分, 傾きの正接, 振る回しの度, 細分十六本の場合};
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 use crate::contact::symmetric_system::本番の代わりに置く右辺の向きの捨て方;
 

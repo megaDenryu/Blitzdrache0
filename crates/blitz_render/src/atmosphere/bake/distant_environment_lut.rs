@@ -11,7 +11,7 @@
 use crate::atmosphere::mapping::distant_environment_resolution::遠方環境の解像度;
 use crate::atmosphere::supply::sky_radiance::天空放射輝度供給;
 use crate::atmosphere::{単位方向, 大気数学Error, 天空放射輝度RGB};
-use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, 立方体の面, calc面と面内位置から向き};
+use crate::cube_image::{calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面, 立方体の面};
 
 /// 1テクセルの値。テクセル中心の向きを1本だけ標本する。立体角の平均を取らないのは、遠方環境が
 /// 拡散・鏡面の畳み込みの入力であり、畳み込みの側が広い立体角で平均を取るためである。

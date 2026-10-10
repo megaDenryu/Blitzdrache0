@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{建物の識別子, 建物の配置, 建物の確認Error, 建物定義の識別子};
+use crate::{建物の確認Error, 建物の識別子, 建物の配置, 建物定義の識別子};
 
 /// チャンクの建物の一覧とは、1つのチャンクに置いた建物の配置の、識別子が重複しない並びのことである。
 #[derive(Debug, Clone, PartialEq, Default)]

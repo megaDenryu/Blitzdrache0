@@ -34,6 +34,6 @@ pub use draw_object_layout::描画対象の並べ方;
 pub use draw_object_order::描画対象の走査順;
 pub use object_count::{描画対象数, 描画対象数の生成Error};
 pub use primitive_draw_item_registry::{プリミティブ描画項目台帳, 台帳へ戻す発行受け皿};
-pub use render_input::{try_to束の描画入力, 描画入力の変換Error, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
+pub use render_input::{try_to束の描画入力, 可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 束の描画入力};
 pub use surface_layer_tiles::地表の層ごとのタイル素材;
 pub use 群可視材料の登録の定義::群可視材料の登録;

@@ -50,9 +50,7 @@ impl 粗マスの分割 {
 
     // 北西の角から、行を外側・列を内側にして並べた全ての粗マスの位置。粗マスの番号はこの並びの順である。
     pub(crate) fn 粗マスの位置の並び(&self) -> Vec<粗マスの位置> {
-        (0..self.一辺の粗マスの数)
-            .flat_map(|行| (0..self.一辺の粗マスの数).map(move |列| 粗マスの位置::北西の角の粗マス().with列(列).with行(行)))
-            .collect()
+        (0..self.一辺の粗マスの数).flat_map(|行| (0..self.一辺の粗マスの数).map(move |列| 粗マスの位置::北西の角の粗マス().with列(列).with行(行))).collect()
     }
 
     pub(crate) fn try_粗マスの番号(&self, 位置: 粗マスの位置) -> Result<usize, 粗マスの計算Error> {

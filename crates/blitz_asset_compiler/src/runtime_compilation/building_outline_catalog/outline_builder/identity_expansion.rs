@@ -5,7 +5,7 @@
 //! 由来ごとに違うのは手順の作り方だけである。宣言の規則は候補を種から引いて手順を生み、ベイ格子は人が置いた
 //! 升目を写して手順を生む。どちらの手順も同じ展開器が同じ規律で展開する。
 
-use blitz_assembly::{組み立て手順の展開Error, 展開器, 部品ID, 部品ごとの配置List, 骨格方式の部品の役割};
+use blitz_assembly::{展開器, 組み立て手順の展開Error, 部品ID, 部品ごとの配置List, 骨格方式の部品の役割};
 use blitz_engine::個体配置;
 
 use super::super::assembly_origin::建物の組み立ての由来;

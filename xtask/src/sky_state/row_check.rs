@@ -1,7 +1,7 @@
 //! 状態行1件だけで閉じる判定。受け取るのは1行、返すのは合否である。全出力の有限値と太陽方向の単位長を見る。
 
 use super::parse::{方向の鍵一覧, 状態行};
-use crate::acceptance::{判定の名前, 判定Error, 検収Error};
+use crate::acceptance::{判定Error, 判定の名前, 検収Error};
 use crate::report_line_key::報告の行の鍵;
 
 /// 太陽方向の長さ1からの許容ずれ。f32の三角関数と正規化の丸めがこの桁に収まる。

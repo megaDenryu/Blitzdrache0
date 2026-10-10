@@ -16,7 +16,7 @@ use super::substep_rest_judgment::休止の判定の実施;
 use crate::contact::broad_phase::try_剛体どうしの候補対を絞り込む;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島の一覧を構築する;
-use crate::rigid_body::{剛体の台帳, 運動状態, 運動Kind};
+use crate::rigid_body::{剛体の台帳, 運動Kind, 運動状態};
 
 impl 剛体の接触の一刻みの工程 {
     /// 細分1本を回し、この細分が組んだ接触拘束のバッチを返す。組み直した島の分割は工程が持ち越すため戻り値に出さない。

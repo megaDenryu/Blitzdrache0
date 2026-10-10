@@ -18,13 +18,7 @@ use crate::vulkan::command_sink::GPU命令の積み先;
 pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, ジオメトリ一覧: &[ジオメトリ入力], 共有: 共有セット束縛<'_>) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
-    let viewport = vk::Viewport::default()
-        .x(0.0)
-        .y(0.0)
-        .width(to_f32丸めず(寸法.width))
-        .height(to_f32丸めず(寸法.height))
-        .min_depth(0.0)
-        .max_depth(1.0);
+    let viewport = vk::Viewport::default().x(0.0).y(0.0).width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0);
     let シザー = vk::Rect2D {
         offset: vk::Offset2D { x: 0, y: 0 },
         extent: 寸法,

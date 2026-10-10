@@ -7,7 +7,7 @@
 use super::bending_lagrange_multiplier::曲げのラグランジュ乗数;
 use super::bending_line_projection::線の折れ角の幾何;
 use super::bending_projection_result::線の曲げ拘束の一回の射影の結果;
-use super::bending_test_fixtures::{ワールドの位置を生成する, check勾配が数値微分と一致すること, 参加点, 曲げの係数};
+use super::bending_test_fixtures::{check勾配が数値微分と一致すること, ワールドの位置を生成する, 参加点, 曲げの係数};
 
 #[test]
 fn 折れ角は真っ直ぐで零で直角で四分の一周であり勾配は数値微分と一致する() {

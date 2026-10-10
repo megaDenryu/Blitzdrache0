@@ -7,7 +7,7 @@ use super::substep_predict::細分の動的剛体;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島;
 use crate::contact::solver_quality::接触を解く品質の設定;
-use crate::contact::velocity_stage::{接触の速度段階の結果, calc接触点の法線の相対速度};
+use crate::contact::velocity_stage::{calc接触点の法線の相対速度, 接触の速度段階の結果};
 use crate::rigid_body::{剛体, 剛体の操作Error};
 use crate::rigid_xpbd::姿勢自由度の参加者;
 

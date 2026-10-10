@@ -5,7 +5,7 @@ use blitz_math::{クォータニオン, ローカル, 秒};
 
 use crate::asset::{チャンネル, 補間Kind};
 
-use super::keyframe_interpolation::{区間, calc区間};
+use super::keyframe_interpolation::{calc区間, 区間};
 
 pub(super) fn vec3を評価する(チャンネル: &チャンネル<[f32; 3]>, 時刻: 秒) -> [f32; 3] {
     match calc区間(&チャンネル.時刻列, 時刻) {

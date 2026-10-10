@@ -5,7 +5,7 @@
 
 use super::ontology_scope::適用範囲のクレートのパスか;
 use super::本番の行::本番の行を選ぶ;
-use super::{保証範囲の外の構文, 設計関係の抽出Error, 抽出できなかった行};
+use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
 use crate::conform::設計オントロジーの規約検査::module_declaration::{モジュール宣言, 置き場の指定};
 use crate::conform::設計オントロジーの規約検査::module_declaration_extract::モジュール宣言の抽出;

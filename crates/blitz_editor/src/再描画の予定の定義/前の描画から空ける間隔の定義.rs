@@ -81,7 +81,10 @@ mod tests {
         let 描いてよい時刻 = 始まり + 十六ミリ秒;
         assert_eq!(間隔.最短間隔まで遅らせる(次の描画の時期Result::直ちに, 始まり + Duration::from_millis(5)), 次の描画の時期Result::時刻まで待つ(描いてよい時刻));
         assert_eq!(間隔.最短間隔まで遅らせる(次の描画の時期Result::直ちに, 描いてよい時刻), 次の描画の時期Result::直ちに);
-        assert_eq!(間隔.最短間隔まで遅らせる(次の描画の時期Result::時刻まで待つ(始まり + Duration::from_millis(3)), 始まり), 次の描画の時期Result::時刻まで待つ(描いてよい時刻));
+        assert_eq!(
+            間隔.最短間隔まで遅らせる(次の描画の時期Result::時刻まで待つ(始まり + Duration::from_millis(3)), 始まり),
+            次の描画の時期Result::時刻まで待つ(描いてよい時刻)
+        );
         let 遅い時刻 = 始まり + Duration::from_secs(2);
         assert_eq!(間隔.最短間隔まで遅らせる(次の描画の時期Result::時刻まで待つ(遅い時刻), 始まり), 次の描画の時期Result::時刻まで待つ(遅い時刻));
         assert_eq!(間隔.最短間隔まで遅らせる(次の描画の時期Result::求めない, 始まり), 次の描画の時期Result::求めない);

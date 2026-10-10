@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{ずらしの列の添字, try_calc画素を単位とするずらし};
+use super::{try_calc画素を単位とするずらし, ずらしの列の添字};
 
 const 許容: f32 = 1.0e-6;
 /// 列の重心が画素の中心からどれだけ離れてよいか。8点の低食い違い列の重心はこの範囲へ入る。

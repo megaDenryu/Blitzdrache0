@@ -10,7 +10,7 @@
 //! 在ってどちら側から来たかが定まらないためである。
 
 use super::feature::三角形で当たった特徴;
-use super::query_fixture::{位置の成分, 方向の成分, 線分の当たりを取り出す, calc見本の三角形への線分の当たり};
+use super::query_fixture::{calc見本の三角形への線分の当たり, 位置の成分, 方向の成分, 線分の当たりを取り出す};
 use super::segment_hit::線分が三角形に最初に当たる点;
 
 #[test]

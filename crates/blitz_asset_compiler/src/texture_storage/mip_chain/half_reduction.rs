@@ -10,7 +10,7 @@ use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;
 
-use super::super::level_pixels::{不透明度の位置, try_寸法を添字の型へ広げる, 緑の位置, 縮小段の画素の読み出し口, 赤の位置, 青の位置};
+use super::super::level_pixels::{try_寸法を添字の型へ広げる, 不透明度の位置, 緑の位置, 縮小段の画素の読み出し口, 赤の位置, 青の位置};
 use super::srgb_linear_table::{srgbの符号値を線形値へ復号する, 線形値をsrgbの符号値へ符号化する};
 
 pub fn try_srgbの色として縦横を半分に縮める(段: &テクスチャデータ) -> Result<テクスチャデータ, アセットのコンパイルError> {

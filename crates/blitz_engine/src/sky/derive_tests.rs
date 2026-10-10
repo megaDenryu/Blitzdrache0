@@ -4,7 +4,7 @@
 
 use blitz_math::大域秒;
 
-use super::{天空状態, try_calc天空状態, 影の有効性, 空と太陽の設定};
+use super::{try_calc天空状態, 天空状態, 影の有効性, 空と太陽の設定};
 use crate::time::世界時刻;
 
 /// 一日の秒数。代表時刻を「何時」で書くための換算に使う。

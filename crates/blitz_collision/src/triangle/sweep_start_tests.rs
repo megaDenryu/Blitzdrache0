@@ -8,7 +8,7 @@
 use super::feature::三角形で当たった特徴;
 use super::query_fixture::{位置の成分, 方向の成分};
 use super::sweep_contact::カプセルが三角形に最初に触れる点;
-use super::sweep_fixture::{掃引の接触を取り出す, calc見本の三角形への掃引の接触};
+use super::sweep_fixture::{calc見本の三角形への掃引の接触, 掃引の接触を取り出す};
 
 #[test]
 fn 始まりから半径以内に居て面へ向かうカプセルは動けた割合0で返る() {

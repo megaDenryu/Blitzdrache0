@@ -16,7 +16,7 @@ use std::process::ExitCode;
 
 use error::場所巡りの通しの検収Error;
 
-use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::verify::検証の出力ルート;
 
 use shot_plan::{タイトルの撮影, プレイ中の撮影, 台本なしの実行, 撮影の条件, 目的地付近の二度目の撮影, 目的地付近の撮影, 終了までの実行, 終了確認の撮影};

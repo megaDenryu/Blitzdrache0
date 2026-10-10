@@ -17,7 +17,7 @@ use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::pipeline::描画の標本数;
 use crate::vulkan::shadow_map::シャドウマップ形式;
 
-use super::build_tables::{三族の表, try_三族の表を構築する};
+use super::build_tables::{try_三族の表を構築する, 三族の表};
 use super::layouts::材質描画族のレイアウト;
 use super::lighting_binding_layout::照明束縛レイアウト;
 use super::render_target::描画先の一意化;

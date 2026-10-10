@@ -9,7 +9,7 @@ mod soundness;
 
 use super::rows::報告;
 use super::thresholds::検証層が有効な語;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 検証層の行: 判定の名前 = 判定の名前::from定数("報告の検証層の行");
 

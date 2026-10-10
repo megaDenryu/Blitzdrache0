@@ -3,7 +3,7 @@
 //! 行が1本も無いことを失敗にするのは、観測が1度も走らなかった実行を「差が無かった」と読み替えないためである。
 //! 見送りの行も同じ理由で失敗にする。見送りの探し方と鍵に結ばれた数の読み方は`report_line`が持つ。
 
-use super::report_line::{try_数を読む, check見送りが無いこと};
+use super::report_line::{check見送りが無いこと, try_数を読む};
 use crate::acceptance::{判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};

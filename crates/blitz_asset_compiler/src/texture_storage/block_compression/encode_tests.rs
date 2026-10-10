@@ -12,7 +12,7 @@ use super::block_scan::try_rgba8の縮小段をbc1のバイト列へ符号化す
 use super::reference_decode::bc1の8バイトをブロックの16画素へ復号する;
 use super::rgb565::RGB565の端点色;
 
-use super::encode_test_fixture::{calc一様な段, calc二色の縦縞のブロック, calc単色のブロック, 段の色を並べる, calc縦縞の段};
+use super::encode_test_fixture::{calc一様な段, calc二色の縦縞のブロック, calc単色のブロック, calc縦縞の段, 段の色を並べる};
 
 /// 左半分が黒、右半分が白のブロック。端点は黒と白であり、4色モードの順序へ入れ替わる。
 #[test]

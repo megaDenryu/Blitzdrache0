@@ -1,5 +1,5 @@
 use crate::streaming_chunk_world_fixture::{世界を作る, 後始末する};
-use crate::streaming_coordinator_fixture::{準備完了を待つ, calc見積量, calc読込バイト数, 起動する, 進める};
+use crate::streaming_coordinator_fixture::{calc見積量, calc読込バイト数, 準備完了を待つ, 起動する, 進める};
 use crate::{ストリーミングメモリ量, チャンク座標, 観測済み読込量};
 
 /// 見積は版付きファイルの固定部分を数えないため、観測より必ず小さい。この差が読込後の上限超過を生む。

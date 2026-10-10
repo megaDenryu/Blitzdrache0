@@ -5,7 +5,7 @@ use blitz_math::{メートル, 逆キログラム};
 
 use super::error::拘束グラフの生成Error;
 use super::graph::拘束グラフ;
-use crate::cloth::{布の物性, 布の生成条件, try_from布の生成条件};
+use crate::cloth::{try_from布の生成条件, 布の物性, 布の生成条件};
 use crate::xpbd::{コンプライアンス, 曲げのコンプライアンス};
 
 /// 規則格子の題材の仕様。点の数は一辺の2乗でなければならない。

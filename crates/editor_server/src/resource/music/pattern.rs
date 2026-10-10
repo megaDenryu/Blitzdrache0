@@ -14,7 +14,7 @@ use super::progression_reference::コード進行参照;
 use super::progression_roster::進行の名簿;
 use super::track::トラック定義;
 use super::track_grid::トラックの格子;
-use super::value_range::{パターンの小節数の上限, calc小節数のステップ数};
+use super::value_range::{calc小節数のステップ数, パターンの小節数の上限};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

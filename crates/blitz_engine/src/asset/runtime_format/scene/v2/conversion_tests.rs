@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
 use crate::asset::draw_shape::描画形状;
 use crate::asset::runtime_format::try_実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::静的シーンを作る;

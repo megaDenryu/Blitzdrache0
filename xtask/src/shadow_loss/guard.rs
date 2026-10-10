@@ -16,7 +16,7 @@ use super::candidate_axis::{候補の計測指定, 計測軸};
 use super::compare::比較結果;
 use super::range_world;
 use super::scene_choice;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 幾何の食い違い画素数: 判定の名前 = 判定の名前::from定数("基準と候補で幾何の食い違った画素数(1画素でもあれば同じカメラと同じ幾何を描いておらず、比較が成立しない)");
 const 帯の食い違い画素数: 判定の名前 = 判定の名前::from定数("基準と候補で受光距離帯の食い違った画素数(固定刻みの帯は候補の指定で動かないため、1画素でもあれば比較が成立しない)");

@@ -9,7 +9,7 @@
 
 mod distribution;
 
-pub(super) use distribution::{分布, try_分布を採る};
+pub(super) use distribution::{try_分布を採る, 分布};
 
 /// 全跨ぎにわたる最大と、それが出た跨ぎ。跨ぎを番号で持つのは、区間識別だけでは上りと下りを区別できないためである。
 pub(super) struct 最大の記録 {

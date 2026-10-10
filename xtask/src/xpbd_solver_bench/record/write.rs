@@ -69,5 +69,7 @@ pub(in super::super) fn try_窓の集約を書く(書き先: &絶対ファイル
 }
 
 fn try_書く(書き先: &絶対ファイルパス, 本文: &str) -> Result<(), XPBDの並列方式の計測Error> {
-    書き先.try_一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| XPBDの並列方式の計測Error::計測の結果を書けなかった { パス: 書き先.clone(), 誤り })
+    書き先
+        .try_一時ファイル経由で書き込む(本文.as_bytes())
+        .map_err(|誤り| XPBDの並列方式の計測Error::計測の結果を書けなかった { パス: 書き先.clone(), 誤り })
 }

@@ -10,12 +10,12 @@ use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 
 use super::contact_test_pipeline_scene::試験の材質;
-use super::pipeline_contact_batch::{try_候補対の参加者を組む, find候補対の配置};
+use super::pipeline_contact_batch::{find候補対の配置, try_候補対の参加者を組む};
 use super::pipeline_space::接触の空間と世界;
 use super::substep_placement::細分の予測の結果;
 use crate::contact::broad_phase::剛体どうしの候補対;
 use crate::contact::query_origin::衝突の問い合わせの基準原点;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 fn 高さに置いた配置(高さ: f32) -> 配置 {
     let 零 = メートル::new(0.0);

@@ -9,7 +9,7 @@ use blitz_file::絶対ファイルパス;
 
 use crate::asset::runtime_scene_tests::静的シーンを作る;
 use crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス;
-use crate::{アセットID, アセットメタデータ, カタログ, try_シーンを実行時形式へ格納する, シーンデータ, チャンク座標, チャンク目録};
+use crate::{try_シーンを実行時形式へ格納する, アセットID, アセットメタデータ, カタログ, シーンデータ, チャンク座標, チャンク目録};
 
 pub(super) use edge_length::calcチャンク一辺;
 use pixels::既定画素;

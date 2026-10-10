@@ -8,7 +8,7 @@ mod v2;
 mod v3;
 mod v4;
 
-use super::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを格納する, try_実行時アセットを開く, 実行時アセットKind};
+use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::asset::catalog::ファイルに書くカタログ;
 
 pub fn try_カタログを実行時形式へ格納する(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {

@@ -16,7 +16,7 @@ use blitz_math::メートル;
 
 use super::frame_bay_face::ベイの面;
 use super::frame_bay_spelling::{
-    はめる壁Kind, try_切妻屋根の部品id, try_壁の外枠の接合点名, try_屋根の下面の接合点名, try_床のはめ口の接合点名, try_床の外枠の接合点名, try_床板の部品id, try_骨格の上面の接合点名, try_骨格の下面の接合点名, try_骨格の部品id
+    try_切妻屋根の部品id, try_壁の外枠の接合点名, try_屋根の下面の接合点名, try_床のはめ口の接合点名, try_床の外枠の接合点名, try_床板の部品id, try_骨格の上面の接合点名, try_骨格の下面の接合点名, try_骨格の部品id, はめる壁Kind,
 };
 
 /// 壁を骨格の面へ食い込ませる量。部品の寸法から導出できない配置の決定であり、2026-08-18の親の目視が確定した。

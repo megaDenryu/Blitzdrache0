@@ -17,7 +17,7 @@ use std::process::ExitCode;
 
 use error::天空状態の検収Error;
 
-use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収の実行名, 検収Error, 終了時報告};
+use crate::acceptance::{アプリの起こし方, 世界を読まずに報告を採る実行環境, 検収Error, 検収の実行名, 終了時報告};
 
 /// この実行を指す名前。絵は書き出さないが、失敗の文面がどの実行かを名指すために要る。
 const 天空状態の実行名: 検収の実行名 = 検収の実行名::from定数("sky_state");

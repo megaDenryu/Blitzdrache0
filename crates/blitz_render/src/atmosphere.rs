@@ -30,7 +30,7 @@ mod table;
 mod atmosphere_tests;
 
 pub use bake::aerial_condition::空中遠近観測条件;
-pub use bake::aerial_lut::{try_空中遠近ボリュームのボクセル値, 空中遠近ボリュームの材料, try_空中遠近ボリュームを焼く};
+pub use bake::aerial_lut::{try_空中遠近ボリュームのボクセル値, try_空中遠近ボリュームを焼く, 空中遠近ボリュームの材料};
 pub use bake::distant_environment_lut::{try_遠方環境のテクセル値, try_遠方環境を焼く};
 pub use bake::multiscatter_lut::{try_多重散乱のベイク済み画像のテクセル値, try_多重散乱のベイク済み画像を焼く};
 pub use bake::skyview_condition::スカイビュー観測条件;
@@ -44,15 +44,15 @@ pub use integration::phase::{ミー位相関数, レイリー位相関数};
 pub use integration::sun_visibility;
 pub use integration::transmittance::上端までの透過率;
 pub use mapping::aerial_mapping::{
-    calc空中遠近ボリュームの奥行き位置, 空中遠近ボリュームの奥行き添字の位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離
+    calc空中遠近ボリュームの奥行き位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離, 空中遠近ボリュームの奥行き添字の位置
 };
 pub use mapping::distant_environment_resolution::{立方体の面数, 遠方環境の解像度};
 pub use mapping::lut_resolution::大気のベイク済み画像の解像度;
-pub use mapping::multiscatter_mapping::{calc多重散乱のベイク済み画像の単位位置, 多重散乱のベイク済み画像の条件, try_calc多重散乱のベイク済み画像の条件};
+pub use mapping::multiscatter_mapping::{calc多重散乱のベイク済み画像の単位位置, try_calc多重散乱のベイク済み画像の条件, 多重散乱のベイク済み画像の条件};
 pub use mapping::skyview_lookup::try_calcワールドの視線からスカイビューのベイク済み画像の視線;
-pub use mapping::skyview_mapping::{calcスカイビューのベイク済み画像の単位位置, スカイビューのベイク済み画像の視線, try_calcスカイビューのベイク済み画像の視線};
+pub use mapping::skyview_mapping::{calcスカイビューのベイク済み画像の単位位置, try_calcスカイビューのベイク済み画像の視線, スカイビューのベイク済み画像の視線};
 pub use mapping::sun_relative_frame::{太陽相対フレーム, 太陽相対座標の太陽方向};
-pub use mapping::transmittance_mapping::{テクセル中心のuv, calc透過率のベイク済み画像のuv, 透過率のベイク済み画像の視線, try_calc透過率のベイク済み画像の視線};
+pub use mapping::transmittance_mapping::{calc透過率のベイク済み画像のuv, try_calc透過率のベイク済み画像の視線, テクセル中心のuv, 透過率のベイク済み画像の視線};
 pub use mapping::unit_texel::{単位位置からテクセル中心のuv, 端から端への単位位置};
 pub use medium::density::calc規格化密度;
 pub use medium::density_layer::密度分布層;

@@ -9,7 +9,7 @@ use crate::verify::検証の出力ルート;
 use blitz_file::絶対ディレクトリパス;
 
 use super::scene_choice::構図;
-use crate::acceptance::{アプリの起こし方, アプリの起動指定, 描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{アプリの起こし方, アプリの起動指定, 描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::shadow_diagnostic_image::診断画像;
 
 const 診断選択肢: [&str; 4] = ["--no-sky", "--no-post", "--no-taa", "--debug-shadow-loss"];

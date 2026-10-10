@@ -8,7 +8,7 @@
 
 use blitz_math::大域秒;
 
-use super::{天空状態, try_calc天空状態, 空と太陽の設定};
+use super::{try_calc天空状態, 天空状態, 空と太陽の設定};
 use crate::time::世界時刻;
 
 const 一時間の秒数: f64 = 3_600.0;

@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::parse::try_一覧を読む;
-use crate::acceptance::{検収の実行名, 検収Error, 終了時報告};
+use crate::acceptance::{検収Error, 検収の実行名, 終了時報告};
 
 const 試験の実行名: 検収の実行名 = 検収の実行名::from定数("sun_zenith_crossings_test");
 

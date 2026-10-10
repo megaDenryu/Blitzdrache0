@@ -6,7 +6,7 @@
 //! 定数の組が正本と突き合わせる。
 
 use super::coloring::拘束1件のバイト数;
-use super::length_check::{四バイトを読む, to_usizeの添字};
+use super::length_check::{to_usizeの添字, 四バイトを読む};
 use super::{布の彩色の区間, 布素材の生成Error};
 
 /// 前提: バイト列の長さは拘束1件のバイト数の倍数であり、区間一覧は先頭から隙間なく拘束を覆う(どちらも`coloring`が先に検証する)。

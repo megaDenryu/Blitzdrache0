@@ -11,7 +11,7 @@
 //! (参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断h」)。
 
 use super::instrument::点光源の影の計器;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 立方体の面の数。正本は`crates/blitz_render/src/cube_image.rs`の`立方体の全面`である。値は立方体という形が決める。
 const 立方体の面の数: u64 = 6;

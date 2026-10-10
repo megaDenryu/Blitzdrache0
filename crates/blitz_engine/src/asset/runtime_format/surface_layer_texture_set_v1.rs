@@ -6,7 +6,7 @@ mod read;
 mod write;
 
 use super::surface_layer_texture_set_error::地表層テクスチャ集の実行時形式の読み書きError;
-use super::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを格納する, try_実行時アセットを開く, 実行時アセットKind};
+use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::surface_layer_textures::地表層テクスチャ集;
 
 pub fn try_地表層テクスチャ集を実行時形式へ格納する(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, 地表層テクスチャ集の実行時形式の読み書きError> {

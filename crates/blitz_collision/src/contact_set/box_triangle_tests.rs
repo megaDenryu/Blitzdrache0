@@ -17,7 +17,7 @@ use crate::oriented_box::直方体で当たった特徴;
 use crate::shape::局所座標の三角形;
 use crate::triangle::三角形で当たった特徴;
 
-use super::box_triangle_answer_fixture::{余白なしの問い合わせを組む, calc余白なしの重なりの集合, calc余白なしの重なり};
+use super::box_triangle_answer_fixture::{calc余白なしの重なり, calc余白なしの重なりの集合, 余白なしの問い合わせを組む};
 use super::query_fixture::{三角形を作る, 位置の成分, 回転なし, 直方体を作る, 軸まわりの回転};
 
 // 高さ0の平面に置いた大きな三角形。頂点の並びが決める面に垂直な向きは真下である。

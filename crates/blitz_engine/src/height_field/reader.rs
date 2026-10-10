@@ -11,7 +11,7 @@ use super::load_error::高さ場の読み込みError;
 use super::query_result::地表高さの問い合わせ結果;
 use super::segment_query_result::線分が最初に当たる地表の問い合わせ結果;
 use super::stable_id::世界の高さ場の安定IDの文字列;
-use crate::asset::{アセットID, カタログ, try_実行時形式から高さ場を読む, 実行時形式のファイル};
+use crate::asset::{try_実行時形式から高さ場を読む, アセットID, カタログ, 実行時形式のファイル};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 高さ場の読み口 {

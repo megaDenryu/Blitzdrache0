@@ -5,7 +5,7 @@
 use blitz_math::メートル;
 
 use super::error::個体詳細段選択設定の生成Error;
-use crate::lod_threshold::{段閾値帯の生成Error, 段閾値帯};
+use crate::lod_threshold::{段閾値帯, 段閾値帯の生成Error};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 個体詳細段選択設定 {

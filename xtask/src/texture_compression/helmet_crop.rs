@@ -10,7 +10,7 @@ use blitz_file::絶対ファイルパス;
 use std::process::Command;
 
 use super::error::ブロック圧縮の検収Error;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 切り取る区画。既定カメラで撮ったヘルメットの、面の広い金属板と暗い外殻が同時に入る位置である。
 /// 明るい面はベースカラーの段差が、暗い外殻は端点の丸めによる色の偏りが出やすい。

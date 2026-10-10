@@ -7,7 +7,7 @@
 
 use super::super::rows::報告;
 use super::super::thresholds::{代表の相対許容, 代表の絶対許容, 反射率積分表の相対許容};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 代表テクセルの行: 判定の名前 = 判定の名前::from定数("報告の代表テクセルの行");
 

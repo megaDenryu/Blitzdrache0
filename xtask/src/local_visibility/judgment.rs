@@ -5,7 +5,7 @@
 
 use super::parse::形の行;
 use super::tolerance;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(super) fn try_共通の判定を行う(行: &形の行) -> Result<(), 判定Error> {
     形ごとの判定名(行, "正本と写しの符号値の最大絶対誤差").try_上限を課す(行.最大絶対誤差, tolerance::最大絶対誤差の許容)?;

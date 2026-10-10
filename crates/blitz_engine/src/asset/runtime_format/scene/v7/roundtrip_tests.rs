@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::asset::runtime_scene_tests::静的シーンを作る;
-use crate::asset::{アセットの実行時形式の読み書きError, try_シーンを実行時形式へ格納する, シーンデータ, try_実行時形式からシーンを読む};
+use crate::asset::{try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, アセットの実行時形式の読み書きError, シーンデータ};
 use crate::static_shape::shape_fixture::{calc建物1棟の静的物理形状, calc文字列一覧の静的物理形状};
 use crate::static_shape::静的物理形状の生成Error;
 

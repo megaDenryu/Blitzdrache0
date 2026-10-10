@@ -11,8 +11,8 @@
 use crate::verify::検証の出力ルート;
 use blitz_file::絶対ディレクトリパス;
 
-use super::parse::{自動露出の報告, try_読み解く};
-use crate::acceptance::{アプリの起こし方, アプリの起動指定, 描画フレーム数, 描画検収の実行環境, 書き出しの形式, 検収の実行名, 検収Error};
+use super::parse::{try_読み解く, 自動露出の報告};
+use crate::acceptance::{アプリの起こし方, アプリの起動指定, 描画フレーム数, 描画検収の実行環境, 書き出しの形式, 検収Error, 検収の実行名};
 use crate::visual_sample_world::{目視見本世界のアセットルートを作る, 目視見本世界のシーン名};
 
 /// 積和融合の有無でビンが変わる線形RGB。融合しない計算では相対輝度がちょうど添字74の境界0.18460327になり、

@@ -17,7 +17,7 @@
 use super::mesh::三角形網;
 use super::mesh_fixture::{二かける二の格子の面の網, 四面体の網, 回した二かける二の格子の面の網, 座標軸に平行でない向きへ回した点, 線分を作る};
 use super::mesh_hit::線分が三角形網に最初に当たる点;
-use super::query_fixture::{calc掃引の接触, 掃引の組, calc総当たりの掃引の接触, calc総当たりの線分の当たり, calc線分の当たり, 線分の組};
+use super::query_fixture::{calc掃引の接触, calc総当たりの掃引の接触, calc総当たりの線分の当たり, calc線分の当たり, 掃引の組, 線分の組};
 
 #[test]
 fn 階層ありの線分の答えは総当たりと一致する() {

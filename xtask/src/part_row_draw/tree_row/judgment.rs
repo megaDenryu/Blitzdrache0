@@ -7,7 +7,7 @@
 //! 複数の個体になることがこの路線の要であり、1本が1個体のままなら展開が働いていない。何個体になるかは規則が
 //! 決めるため、その数を検収の側へ書かない。
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::part_row_draw::tally_line::焼いた並びの勘定;
 use crate::report_parse::計数報告;
 

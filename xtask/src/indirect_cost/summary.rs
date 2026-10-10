@@ -7,7 +7,7 @@ use blitz_file::絶対ディレクトリパス;
 
 use super::record::一標本;
 use super::{drift, intervals};
-use crate::acceptance::{判定の名前, 判定Error, 描画フレーム数};
+use crate::acceptance::{判定Error, 判定の名前, 描画フレーム数};
 
 /// 焼き直しのフレームに必ず積まれる、鏡面畳込み以外の生成パスの本数。遠方環境・最詳細段の複製・拡散照度の3本である。
 const 鏡面以外の生成本数: u64 = 3;

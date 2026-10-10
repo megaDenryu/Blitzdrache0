@@ -4,7 +4,7 @@
 //! CPU側に正本を置くのは、写像の逆写像との往復・値域・単調性をユニットテストで検査できるようにするためである
 //! (多段シャドウの距離区分のブレンドで`cascade/blend.rs`が正本、`shaders/cascade_shadow.slang`が写しであるのと同じ関係)。
 
-use crate::atmosphere::mapping::transmittance_mapping::{テクセル中心のuv, try_calc透過率のベイク済み画像の視線};
+use crate::atmosphere::mapping::transmittance_mapping::{try_calc透過率のベイク済み画像の視線, テクセル中心のuv};
 use crate::atmosphere::{上端までの透過率, 大気のベイク済み画像の解像度, 大気数学Error, 消散媒体, 積分標本数, 透過率RGB};
 
 /// 透過率のベイク済み画像を焼くときに経路を刻む区間の数。Hillaire 2020実装の透過率のベイク済み画像と同じ40区間を採る。

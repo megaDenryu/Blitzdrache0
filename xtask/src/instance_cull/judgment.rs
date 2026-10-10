@@ -14,7 +14,7 @@
 mod common;
 
 use super::pixel_check;
-use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 読み戻し画像};
 use crate::report_parse::{全パスを並べる, 計数報告};
 
 /// 負対照の世界で影の範囲から落ちる個体の数。ライト視錐台の外に置いた番兵1体だけである。

@@ -26,7 +26,7 @@ pub(super) use material_set::try_読む as 材質集合を読む;
 pub(super) use matrix::try_行列を読む;
 pub(super) use mesh::{try_旧版を読む as 旧版のメッシュを読む, try_読む as メッシュを読む};
 pub(super) use mesh_list::try_読む as メッシュ列を読む;
-pub(super) use skin::{try_読む as スキンを読む, check頂点属性};
+pub(super) use skin::{check頂点属性, try_読む as スキンを読む};
 pub(in crate::asset::runtime_format) use texture::try_版5のテクスチャを読む;
 pub(super) use version_codec::版ごとの要素の読み方;
 

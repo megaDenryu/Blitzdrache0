@@ -6,7 +6,7 @@
 //! 補間の規則(テクセル中心を標本点とし、外側は端のテクセルへ張り付ける)は`bilinear`が持つ。
 
 use super::bilinear;
-use crate::atmosphere::{大気のベイク済み画像の解像度, 大気数学Error, 消散媒体, 透過率RGB, try_透過率のベイク済み画像を焼く};
+use crate::atmosphere::{try_透過率のベイク済み画像を焼く, 大気のベイク済み画像の解像度, 大気数学Error, 消散媒体, 透過率RGB};
 
 pub struct 透過率表 {
     解像度: 大気のベイク済み画像の解像度,

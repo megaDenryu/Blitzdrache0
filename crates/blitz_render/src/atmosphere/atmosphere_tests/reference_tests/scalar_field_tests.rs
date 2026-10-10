@@ -1,6 +1,6 @@
 //! 視線を持たない量の参照一致検査。高度だけで決まる密度と、散乱角だけで決まる位相関数を見る。
 
-use super::super::super::{ミー位相関数, レイリー位相関数, 位相非対称係数, 散乱角余弦, calc規格化密度};
+use super::super::super::{calc規格化密度, ミー位相関数, レイリー位相関数, 位相非対称係数, 散乱角余弦};
 use super::super::reference_record::参照レコード;
 use super::super::{メートルに包む, 地球標準の媒体};
 use super::{一致するか, 参照レコード一覧, 相対誤差};

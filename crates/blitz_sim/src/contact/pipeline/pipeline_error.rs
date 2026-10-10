@@ -8,7 +8,7 @@ use blitz_math::方向の生成Error;
 
 use crate::contact::generation_error::接触拘束の生成Error;
 use crate::contact::history::接触の履歴の併走Error;
-use crate::rigid_body::{剛体の識別子, 剛体の操作Error, 運動種別の状態遷移Error};
+use crate::rigid_body::{剛体の操作Error, 剛体の識別子, 運動種別の状態遷移Error};
 
 #[derive(Debug, Error)]
 pub enum 接触の工程Error {

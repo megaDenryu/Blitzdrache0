@@ -5,7 +5,7 @@
 use blitz_engine::実行時アセットのパス;
 use blitz_file::絶対ディレクトリパス;
 
-use super::path_args::{try_calcアセットの置き場, アセットルートの選択肢, シェーダー入口の選択肢, try_calcシェーダー入口};
+use super::path_args::{try_calcアセットの置き場, try_calcシェーダー入口, アセットルートの選択肢, シェーダー入口の選択肢};
 use crate::ゲームの既定の置き場の定義::ゲームの既定の置き場;
 use crate::チェックアウトのパスの宣言::{チェックアウトのパス, ビルドの出力のパス};
 

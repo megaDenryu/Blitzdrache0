@@ -16,7 +16,7 @@
 
 use super::super::super::substep_record::許容差依存の細分の記録;
 use super::super::alternative_discard_record::{代表の代わりの捨て方, 捨て方を当てた適用規則};
-use super::super::first_cone_crossing::{傾きの正接, 振る回しの度, find最初に滑走した細分, 細分十六本の場合};
+use super::super::first_cone_crossing::{find最初に滑走した細分, 傾きの正接, 振る回しの度, 細分十六本の場合};
 use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 use crate::contact::scene::substep_harness::一つの箱と静的な直方体の場面;
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;

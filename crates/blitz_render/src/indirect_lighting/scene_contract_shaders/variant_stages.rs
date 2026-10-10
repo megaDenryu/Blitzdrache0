@@ -5,7 +5,7 @@
 //! 4層のタイルを重みで混ぜて作るためである。同じ照明式へ渡す入力の組み立てが相互排他に変わるため、
 //! 実行時の分岐でなく別のシェーダーにする(参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」)。
 
-use crate::shader_set::{シェーダー一式, シェーダーError};
+use crate::shader_set::{シェーダーError, シェーダー一式};
 use crate::vulkan::material_variant::材質変種キー;
 
 #[derive(Debug, Clone)]

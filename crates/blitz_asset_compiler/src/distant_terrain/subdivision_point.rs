@@ -1,7 +1,7 @@
 //! 粗いセルの一辺を等分する細分点の表。細分点の位置比を持ち、走査へ配る。
 
 use super::error::遠景のコンパイルError;
-use super::grid_measure::{try_to格子の数の実数, 細分数, try_to細分数の実数};
+use super::grid_measure::{try_to格子の数の実数, try_to細分数の実数, 細分数};
 
 /// セルの一辺を等分した点1つ。番号はセルの北西の隅から数えた並び、位置比はセルの一辺を1とした無次元の位置である。
 #[derive(Debug, Clone, Copy)]

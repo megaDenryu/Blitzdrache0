@@ -5,7 +5,7 @@
 //!
 //! 区間の集合は実行の構成で変わるため、名前を型で数え上げず表として持つ。
 
-use crate::acceptance::{判定の名前, 判定Error, 検収Error, 終了時報告};
+use crate::acceptance::{判定Error, 判定の名前, 検収Error, 終了時報告};
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 

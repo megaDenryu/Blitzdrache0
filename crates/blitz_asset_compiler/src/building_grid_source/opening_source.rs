@@ -7,7 +7,7 @@
 //! 読む側が区別できるようにするためである。
 //! 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断8」
 
-use blitz_assembly::{はめ口の値, 壁の外面へ付ける飾り, 壁Kind, 煙突の段数};
+use blitz_assembly::{はめ口の値, 壁Kind, 壁の外面へ付ける飾り, 煙突の段数};
 use serde::{Deserialize, Serialize};
 
 use super::error::建物の格子のソースエラー;

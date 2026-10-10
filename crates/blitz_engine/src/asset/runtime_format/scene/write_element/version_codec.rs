@@ -3,13 +3,13 @@
 
 #[cfg(test)]
 use super::material_kind::版5までの材質1件を書く;
-use super::material_kind::{材質1件を書く工程, try_版6の材質1件を書く};
+use super::material_kind::{try_版6の材質1件を書く, 材質1件を書く工程};
 #[cfg(test)]
 use super::static_shape::版6までの静的物理形状を書く;
 use super::static_shape::{try_版7の静的物理形状を書く, 静的物理形状の節を書く工程};
 #[cfg(test)]
 use super::texture::版4までのテクスチャを書く;
-use super::texture::{テクスチャを書く工程, try_版5のテクスチャを書く};
+use super::texture::{try_版5のテクスチャを書く, テクスチャを書く工程};
 
 #[derive(Clone, Copy)]
 pub(in crate::asset::runtime_format::scene) struct 版ごとの要素の書き方 {

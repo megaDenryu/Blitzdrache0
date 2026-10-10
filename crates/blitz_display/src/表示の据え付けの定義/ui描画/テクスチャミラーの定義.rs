@@ -21,9 +21,7 @@ struct 鏡像 {
 impl 鏡像 {
     fn from全体の画像(画像: 画像の部分更新) -> Self {
         let [幅, 高さ] = 画像.寸法();
-        Self {
-            幅, 高さ, rgba8: 画像.into画素()
-        }
+        Self { 幅, 高さ, rgba8: 画像.into画素() }
     }
 
     fn 寸法(&self) -> [usize; 2] {

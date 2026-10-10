@@ -8,7 +8,7 @@
 
 use blitz_collision::contact_set::{二つの直方体の重なりの接触点集合, 外積の軸へ切り替える優位幅メートル, 接触生成の余白メートル, 直方体どうしの接触点集合の問い合わせ};
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
-use blitz_math::{メートル, ローカル, ワールド, 二段の位置, 位置, try_to単精度の無次元量, 変位};
+use blitz_math::{try_to単精度の無次元量, メートル, ローカル, ワールド, 二段の位置, 位置, 変位};
 
 use super::super::contact_test_fixtures::{台帳へ登録する, 試験の材質};
 use super::super::contacting_body::接触に参加する剛体;

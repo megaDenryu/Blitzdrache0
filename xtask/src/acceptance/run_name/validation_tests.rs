@@ -9,7 +9,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::validation::{実行名の確認Error, check実行名};
+use super::validation::{check実行名, 実行名の確認Error};
 use super::検収の実行名;
 
 #[test]

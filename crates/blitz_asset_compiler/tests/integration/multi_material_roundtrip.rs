@@ -4,7 +4,7 @@
 
 use crate::multi_material_fixture as fixture;
 use blitz_asset_compiler::{コンパイル時カタログ, ソースアセットのコンパイル係, テクスチャ格納の方式, 種の由来, 配置の種};
-use blitz_engine::{アセットID, チャンク座標, try_実行時形式からシーンを読む, 描画形状};
+use blitz_engine::{try_実行時形式からシーンを読む, アセットID, チャンク座標, 描画形状};
 
 fn 試験用カタログ() -> (コンパイル時カタログ, アセットID) {
     let id = match アセットID::try_new("multi_material") {

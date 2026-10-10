@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::runtime_format::{
-    アセットの実行時形式の読み書きError, アセット形式版, try_カタログを実行時形式へ格納する, try_実行時アセットを格納する, 実行時アセットKind, try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError
+    try_カタログを実行時形式へ格納する, try_実行時アセットを格納する, try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind, 高さ場の実行時形式の読み書きError,
 };
 use crate::asset::catalog::カタログ;
 use crate::height_field::height_field_tests::calc検査用の高さ場;
@@ -50,5 +50,8 @@ fn 標本の実体より大きい格子点数を確保前に拒む() {
     内容.extend_from_slice(&60_000_u32.to_le_bytes());
     内容.extend_from_slice(&60_000_u32.to_le_bytes());
     let バイト列 = try_実行時アセットを格納する(アセット形式版::V1, 実行時アセットKind::高さ場, &内容).unwrap();
-    assert!(matches!(try_実行時形式から高さ場を読む(&バイト列), Err(高さ場の実行時形式の読み書きError::共通形式の失敗(アセットの実行時形式の読み書きError::件数過大 { .. }))));
+    assert!(matches!(
+        try_実行時形式から高さ場を読む(&バイト列),
+        Err(高さ場の実行時形式の読み書きError::共通形式の失敗(アセットの実行時形式の読み書きError::件数過大 { .. }))
+    ));
 }

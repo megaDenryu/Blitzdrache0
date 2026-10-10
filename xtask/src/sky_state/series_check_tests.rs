@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::parse::{状態行, try_行一覧を取り出す};
+use super::parse::{try_行一覧を取り出す, 状態行};
 use super::series_check::{try_完全一致か, try_循環しているか};
 use crate::acceptance::{検収の実行名, 終了時報告};
 

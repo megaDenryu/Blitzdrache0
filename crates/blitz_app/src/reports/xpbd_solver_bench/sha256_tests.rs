@@ -14,8 +14,5 @@ fn abcの指紋は既知の値である() {
 
 #[test]
 fn 二塊にまたがる入力の指紋は既知の値である() {
-    assert_eq!(
-        calc十六進の指紋(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"),
-        "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
-    );
+    assert_eq!(calc十六進の指紋(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"), "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
 }

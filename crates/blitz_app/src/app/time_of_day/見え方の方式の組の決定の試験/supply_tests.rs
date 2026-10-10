@@ -11,7 +11,7 @@ use blitz_engine::sky::{世界の間接照明の方式, 露出補正段};
 use blitz_engine::temporal_reconstruction::時間再構成方式;
 use blitz_render::深度プリパス方式;
 
-use super::{世界の見え方, calc見え方};
+use super::{calc見え方, 世界の見え方};
 use crate::cli::起動引数の解析Error;
 use crate::error::起動Error;
 use blitz_render::空中遠近合成の有無;

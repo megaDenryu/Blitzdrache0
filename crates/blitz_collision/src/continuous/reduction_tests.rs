@@ -10,9 +10,7 @@ use crate::capsule::{カプセルが静止したカプセルに最初に触れ�
 use crate::shape::形の局所座標の変位;
 
 use super::error::動く形の対の問い合わせError;
-use super::pair_fixture::{
-    calcカプセルの対の接触, カプセルの対の接触を確かめて求める, check三成分が近いこと, 位置の成分, 動くカプセルを作る, 局所の変位, 接触を取り出す, 方向の成分
-};
+use super::pair_fixture::{calcカプセルの対の接触, check三成分が近いこと, カプセルの対の接触を確かめて求める, 位置の成分, 動くカプセルを作る, 局所の変位, 接触を取り出す, 方向の成分};
 use super::reduction::動く形の対を片側の掃引へ写す還元;
 
 #[test]

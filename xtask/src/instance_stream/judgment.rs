@@ -8,7 +8,7 @@ mod lifecycle;
 pub(super) use invariance::{check可視の変動が資源を動かさないこと, check実行ごとの上限, check段が実際に変わること};
 pub(super) use lifecycle::{check束が出入りすること, check残留がないこと};
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 常駐する25チャンク。台帳と可視材料の期待値をこの数から決める。
 const 常駐チャンク数: u64 = 25;

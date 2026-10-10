@@ -14,9 +14,7 @@ use crate::vulkan::visible_id::可視ID列バッファ;
 
 impl チャンク描画資源 {
     /// 失敗したときは生成途中のGPU資源をすべて解放してからエラーを返すため、呼び出し元は自分が保持中の束をそのまま使い続けられる。
-    pub(in crate::renderer::scene_draw_resources) fn try_new(
-        確保係: &GPU資源の確保係<'_>, 材料: チャンク描画資源生成材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]
-    ) -> Result<Self, レンダラーError> {
+    pub(in crate::renderer::scene_draw_resources) fn try_new(確保係: &GPU資源の確保係<'_>, 材料: チャンク描画資源生成材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 影の出し方 = 材料.影の出し方;
         let 描画対象資源一覧 = render_object_resources::try_描画対象資源一覧を生成する(材料.転送係, 描画対象一覧, 材料.材質id一覧, 材料.動く個体一覧, 材料.頂点を書き換える描画対象一覧)?;

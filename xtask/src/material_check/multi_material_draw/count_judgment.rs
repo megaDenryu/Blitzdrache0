@@ -6,7 +6,7 @@
 
 mod resource_table;
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::report_parse::計数報告;
 
 const シーンパスの可視数: 判定の名前 = 判定の名前::from定数("材質を分けた2材質のシーンパスの可視数(1材質と一致するはずである)");

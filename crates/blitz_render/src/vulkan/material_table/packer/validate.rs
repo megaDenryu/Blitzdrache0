@@ -12,9 +12,7 @@ use crate::vulkan::material_table::texture_role::材質テクスチャ役割;
 
 use super::fallback_slots::正準の既定テクスチャの解決;
 
-pub(super) fn check梱包した材質レコードの整合(
-    材質id: 大域材質ID, レコード: &世代内材質レコード, 正準の既定テクスチャ: &正準の既定テクスチャの解決
-) -> Result<(), 材質資源表Error> {
+pub(super) fn check梱包した材質レコードの整合(材質id: 大域材質ID, レコード: &世代内材質レコード, 正準の既定テクスチャ: &正準の既定テクスチャの解決) -> Result<(), 材質資源表Error> {
     for 係数 in レコード.全係数() {
         if !係数.is_finite() || !(0.0..=1.0).contains(&係数) {
             return Err(材質資源表Error::係数の範囲外 { 材質id: 材質id.値(), 係数 });

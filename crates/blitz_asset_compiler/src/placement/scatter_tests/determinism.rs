@@ -4,7 +4,7 @@
 use blitz_engine::チャンク座標;
 
 use super::super::ground_preference::{傾きの好み, 地表への据え方};
-use super::fixture::{必ず置く, 指定, 散らす, calc配置の種};
+use super::fixture::{calc配置の種, 必ず置く, 指定, 散らす};
 
 #[test]
 fn 同じ種と同じ座標からは同じ配置列が出る() {

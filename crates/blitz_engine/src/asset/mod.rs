@@ -84,8 +84,9 @@ pub use render_object_id::描画対象ID;
 pub use runtime_file::*;
 pub(crate) use runtime_format::mesh_layout;
 pub use runtime_format::{
-    アセットの実行時形式の読み書きError, アセット形式版, try_カタログを実行時形式へ格納する, try_シーンを実行時形式へ格納する, try_チャンク目録を実行時形式へ格納する, 実行時アセット, try_実行時アセットを格納する, try_実行時アセットを開く, 実行時アセットKind,
-    try_実行時形式からカタログを読む, try_実行時形式からシーンを読む, try_実行時形式からチャンク目録を読む, try_実行時形式から高さ場を読む, 材質割当の確認Error, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError,
+    try_カタログを実行時形式へ格納する, try_シーンを実行時形式へ格納する, try_チャンク目録を実行時形式へ格納する, try_実行時アセットを格納する, try_実行時アセットを開く, try_実行時形式からカタログを読む, try_実行時形式からシーンを読む,
+    try_実行時形式からチャンク目録を読む, try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセット, 実行時アセットKind, 材質割当の確認Error,
+    高さ場の実行時形式の読み書きError,
 };
 pub use runtime_load_error::実行時シーンの読み込みError;
 pub use scene_data::シーンデータ;

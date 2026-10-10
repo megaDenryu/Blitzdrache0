@@ -6,7 +6,7 @@
 //! 帯の閾値と割合の上限は`xtask/src/damage_band.rs`が持つ台帳から引く。帯を広く取る理由もその台帳が述べており、
 //! 明るさの自然さはオーナーの目視に残して機械条件は破綻の有無だけを見る。
 
-use crate::acceptance::{判定の名前, 判定Error, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 use crate::damage_band::{calc割合, 飽和の下限, 飽和割合の上限, 黒潰れの上限, 黒潰れ割合の上限};
 use crate::pixel_region::画面領域;
 

@@ -6,7 +6,7 @@ use blitz_engine::チャンク座標;
 use super::super::ground_preference::{傾きの好み, 地表への据え方};
 use super::super::scatter_ranges::出現割合の範囲;
 use super::super::seed::配置の種;
-use super::fixture::{升目の標本数, 層のずらし, 必ず置く, 指定, 散らす, 検査用辺分割数, calc配置の種, 走査の列数};
+use super::fixture::{calc配置の種, 升目の標本数, 層のずらし, 必ず置く, 指定, 散らす, 検査用辺分割数, 走査の列数};
 use crate::lattice_noise::格子雑音の値;
 
 #[test]

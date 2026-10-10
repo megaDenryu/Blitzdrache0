@@ -4,7 +4,7 @@ use blitz_file::絶対ファイルパス;
 
 use crate::試験の一時ファイルのパスの宣言::試験の一時ファイルのパス;
 use crate::{
-    asset::runtime_scene_tests::静的シーンを作る, streaming_ledger_tests::calc候補集合, アセットID, カタログ, try_シーンを実行時形式へ格納する, チャンク台帳, チャンクの読み込みError, チャンク読込器, チャンク読込完了, チャンク読込設定, リセット世代,
+    asset::runtime_scene_tests::静的シーンを作る, streaming_ledger_tests::calc候補集合, try_シーンを実行時形式へ格納する, アセットID, カタログ, チャンクの読み込みError, チャンク台帳, チャンク読込器, チャンク読込完了, チャンク読込設定, リセット世代,
     実行時シーンの読み込みError, 準備完了結果,
 };
 

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use blitz_file::相対ファイルパス;
 
-use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
 use crate::asset::runtime_format::try_実行時形式からカタログを読む;
 use crate::asset::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 

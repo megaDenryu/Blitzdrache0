@@ -3,7 +3,7 @@
 
 use blitz_math::メートル;
 
-use crate::{個体詳細段選択設定の生成Error, 個体詳細段選択設定};
+use crate::{個体詳細段選択設定, 個体詳細段選択設定の生成Error};
 
 use super::fixture::{ヒステリシス幅, 基準距離, 状態, 設定};
 

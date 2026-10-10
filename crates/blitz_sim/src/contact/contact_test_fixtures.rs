@@ -20,7 +20,7 @@ use super::restitution_coefficient::反発係数;
 use super::static_world_partner::静的世界の接触相手;
 use super::static_world_partner_id::静的世界の接触相手の識別子;
 use super::surface_property::表面物性;
-use crate::rigid_body::{主慣性, 主慣性と主軸, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{主慣性, 主慣性と主軸, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 use crate::rigid_xpbd::姿勢自由度の参加者;
 use crate::xpbd::刻み幅;
 

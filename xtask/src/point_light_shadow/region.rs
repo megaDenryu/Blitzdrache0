@@ -9,7 +9,7 @@
 //!
 //! 向きを文字列でなく選択肢で持つのは、横の千分率を縦の画面の長さで割る取り違えが、文字列の組では型を通ってしまうためである。
 
-use crate::acceptance::{判定の名前, 判定Error, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 
 pub(super) struct 画面の矩形 {
     pub(super) 横の千分率: (usize, usize),

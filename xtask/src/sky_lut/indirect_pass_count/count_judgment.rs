@@ -6,7 +6,7 @@
 
 use super::rows::{実測, 見込み};
 use super::焼き方;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(crate) fn check本数(実測: 実測, 見込み: 見込み, 条件名: &str, 焼き方: 焼き方, 区間の変化回数: u64) -> Result<(), 判定Error> {
     // 1フレームも数えていない実行は、初回のフレームが焼いたかどうかを判定できない。総数0を素通しにしない。

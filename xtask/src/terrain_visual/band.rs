@@ -11,7 +11,7 @@
 //! 注意: RGBA8の読み戻しからは非有限値をそのまま観測できない。明るさの圧縮とsRGB符号化を通った後の値が帯に
 //! 収まることを、有限性の観測できる代理として置く。
 
-use crate::acceptance::{判定の名前, 判定Error, 画素の番号, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の番号, 読み戻し画像};
 use crate::damage_band::{calc割合, 飽和の下限, 飽和割合の上限, 黒潰れの上限, 黒潰れ割合の上限};
 use crate::sample_world_region::地面マスク;
 

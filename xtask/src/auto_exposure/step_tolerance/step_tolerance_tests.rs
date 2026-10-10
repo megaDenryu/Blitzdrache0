@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{許容する段の差, check近さ};
+use super::{check近さ, 許容する段の差};
 
 #[test]
 fn 許容の内側は合格する() {

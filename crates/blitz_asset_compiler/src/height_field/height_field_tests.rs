@@ -9,7 +9,7 @@ use blitz_math::{大域メートル, 大域ワールド位置};
 use super::{try_チャンクごとの高さ格子から高さ場を組み立てる, 高さ場のコンパイルError};
 use crate::asset_layout::チャンクの高さ格子;
 use crate::edge_agreement::縁の一致の確認Error;
-use blitz_terrain_bake::{高さ格子, try_高さ格子を切り出す, 高さ格子諸元};
+use blitz_terrain_bake::{try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};
 
 /// 1チャンクを4分割し、重なり幅1、一辺100メートルの格子を切り出す。大域サンプル添字から決まる高さは
 /// 東と南でそれぞれ重みの違う一次式であり、隣り合うチャンクの縁が同じ値になることを値の並びから判定できる。

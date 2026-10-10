@@ -4,7 +4,7 @@
 //! 2箇所で別々に既定値を読むと、片方だけ解像度を変えたときに検査が一致しない理由を説明できなくなる。
 
 use blitz_render::distant_environment::derived::{反射率積分表の解像度, 拡散照度の解像度, 遠方環境の内容, 鏡面畳込みの解像度};
-use blitz_render::distant_environment::derived_probe::{派生表現の焼き上げ条件, 派生表現の読み戻し, try_派生表現をgpuで焼いて読み戻す};
+use blitz_render::distant_environment::derived_probe::{try_派生表現をgpuで焼いて読み戻す, 派生表現の焼き上げ条件, 派生表現の読み戻し};
 
 use super::report_error::派生表現の報告Error;
 

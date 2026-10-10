@@ -10,7 +10,7 @@
 
 use blitz_collision::contact_set::符号付き貫通量メートル;
 use blitz_collision::shape::形の局所座標の位置;
-use blitz_math::{メートル, ローカル, ワールド, 位置, try_to単精度の無次元量, 変位, 方向};
+use blitz_math::{try_to単精度の無次元量, メートル, ローカル, ワールド, 位置, 変位, 方向};
 
 use super::super::generation_error::接触拘束の生成Error;
 use super::super::penetration_depth::符号付き貫通量;

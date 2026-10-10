@@ -1,4 +1,4 @@
-use super::runtime_format::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを格納する, try_実行時アセットを開く, 実行時アセットKind};
+use super::runtime_format::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 
 #[test]
 fn 同じ内容は同じバイト列になる() {

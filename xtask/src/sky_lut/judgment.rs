@@ -14,7 +14,7 @@ pub(super) use clock_advancing::check時計進行;
 pub(super) use clock_stopped::check時計停止;
 
 use super::pass_count::生成パス数の列;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 4枚すべてを焼く本数(透過率・多重散乱・スカイビュー・空中遠近)。
 const 全部の本数: u32 = 4;

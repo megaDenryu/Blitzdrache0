@@ -11,7 +11,7 @@ use blitz_engine::{アセットID, カタログ, シーンデータ, チャン�
 
 use crate::error::起動Error;
 use crate::runtime_assets::実行時アセットの置き場;
-use blitz_scene_conversion::{シーンを描画入力へ写す材料, try_to束の描画入力, 描画対象の並べ方, 束の描画入力};
+use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 描画対象の並べ方, 束の描画入力};
 
 /// 起動時シーンはストリーミング対象でないため世界の原点チャンクに属する。
 /// 参照: `_doc/計画/ユビキタス言語.md`「所有チャンク」

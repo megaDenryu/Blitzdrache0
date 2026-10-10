@@ -17,7 +17,7 @@ use super::projection::射影の復元;
 use super::rotation::{標本の回転, 画素位置から回転を選ぶ};
 use super::view_direction::ビュー空間の向き;
 use super::view_displacement::ビュー空間の変位;
-use super::view_position::{カメラからの奥行き, calc位置が落ちる画素, calc画素が覆う幅, 画素中心の位置を復元する};
+use super::view_position::{calc位置が落ちる画素, calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
 use super::visibility::局所可視度;
 
 /// 標本を撒く起点。標点の位置と法線と回転、そして標点の奥行きで決めた奥行きの差の下限を持つ。

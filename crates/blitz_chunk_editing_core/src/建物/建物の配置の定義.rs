@@ -6,7 +6,7 @@
 use blitz_design::{MEntity, M不変Data, M不変Entity};
 use blitz_math::{メートル, ラジアン};
 
-use crate::{建物の位置, 建物の基礎の半径, 建物の識別子, 建物の確認Error, 建物外形定義, 建物定義の識別子};
+use crate::{建物の位置, 建物の基礎の半径, 建物の確認Error, 建物の識別子, 建物外形定義, 建物定義の識別子};
 
 /// 建物の配置とは、建物の識別子と、建物定義の識別子と、建物の位置と、有限の向きと、建物の基礎の半径の組のことである。
 #[derive(Debug, Clone, PartialEq)]

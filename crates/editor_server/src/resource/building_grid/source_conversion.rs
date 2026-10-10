@@ -12,7 +12,7 @@ use blitz_asset_compiler::{
 };
 
 use super::cell::{升目の宣言, 升目の屋根, 升目の床, 升目の座標};
-use super::opening::{はめ口の値, 壁の外面の飾り, 壁Kind};
+use super::opening::{はめ口の値, 壁Kind, 壁の外面の飾り};
 use super::建物の格子;
 
 impl 建物の格子 {

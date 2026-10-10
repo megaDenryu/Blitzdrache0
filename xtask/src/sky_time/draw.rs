@@ -6,7 +6,7 @@ pub(super) mod sun_disk_pair;
 
 use super::moment;
 use super::run::{条件, 起動指定を組み立てる};
-use crate::acceptance::{描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収Error, 読み戻し画像};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の1回の実行, 検収の実行名, 読み戻し画像};
 use sun_disk_pair::円盤の対;
 
 pub(super) struct 絵の束 {

@@ -10,7 +10,7 @@
 
 mod enumeration;
 
-use blitz_design_verification::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 有限全数の検証器, 状態遷移モデル, 設計概念の識別用情報, try_領域から状態遷移モデルを組む};
+use blitz_design_verification::{try_領域から状態遷移モデルを組む, 探索が組んだ状態遷移モデルと網羅性, 探索の上限, 有限全数の検証器, 状態遷移モデル, 設計概念の識別用情報};
 
 use super::behavior_landmark::広場の端のメートル;
 use super::behavior_naming::{旅行者の意図を名指す, 旅行者の現在地を名指す};

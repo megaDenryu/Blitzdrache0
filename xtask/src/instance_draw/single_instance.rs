@@ -12,7 +12,7 @@ mod pixel_check;
 use blitz_file::絶対ファイルパス;
 
 use super::error::植生インスタンス描画の検収Error;
-use crate::acceptance::{判定の名前, 判定Error, 描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
+use crate::acceptance::{判定Error, 判定の名前, 描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
 use crate::report_parse::計数報告;
 use crate::vegetation_run;
 

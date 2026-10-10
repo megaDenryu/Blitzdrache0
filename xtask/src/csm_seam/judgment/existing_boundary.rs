@@ -19,7 +19,7 @@
 
 use super::super::band_map::距離区分の地図;
 use super::super::{boundary, 境界の数, 近傍の幅};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 境界1つの実在の別。実在するなら両側の影の画素数を持ち、しないなら数えた結果をそのまま持つ。
 /// `間引く構図か`が偽の構図では、影が無くても判定の対象に残す。

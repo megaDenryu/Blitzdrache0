@@ -6,7 +6,7 @@
 //! JSONの解析の失敗を文字列で持つのは、`serde_json::Error`が複製できず、この型が複製できないと
 //! 契約検査が指摘を集めて並べられなくなるためである。位置の情報は文面に含まれる。
 
-use blitz_assembly::{部品カタログの生成Error, 接合点の生成Error};
+use blitz_assembly::{接合点の生成Error, 部品カタログの生成Error};
 use thiserror::Error;
 
 #[derive(Debug, Clone, PartialEq, Error)]

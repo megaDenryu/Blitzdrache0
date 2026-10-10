@@ -6,7 +6,7 @@
 
 use std::num::NonZeroU16;
 
-use super::{try_一日の区間の跨ぎを列挙する, try_calc天空状態, 太陽天頂区間, 空と太陽の設定, 跨ぎの方向, 間引きの刻みの設定};
+use super::{try_calc天空状態, try_一日の区間の跨ぎを列挙する, 太陽天頂区間, 空と太陽の設定, 跨ぎの方向, 間引きの刻みの設定};
 use crate::time::世界時刻;
 use blitz_math::大域秒;
 use blitz_render::atmosphere::天頂余弦;

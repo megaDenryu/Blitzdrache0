@@ -4,7 +4,7 @@ use blitz_engine::height_field::{高さ場, 高さ場諸元};
 use blitz_math::メートル;
 
 use super::error::遠景のコンパイルError;
-use super::grid_measure::{try_セルの一辺の細分点の数, 粗い格子の刻み幅, 細分数, try_to細分数の実数};
+use super::grid_measure::{try_to細分数の実数, try_セルの一辺の細分点の数, 粗い格子の刻み幅, 細分数};
 
 /// 刻みの一致を確かめるときに見逃す差。格子間隔を単精度で持ったことによる丸めだけを吸収する幅である。
 const 刻みの許容差: f32 = 1.0e-6;

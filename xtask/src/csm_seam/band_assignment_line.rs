@@ -9,7 +9,7 @@
 //! `cargo xtask conform`の文字列の台帳が両側を結んでいる。
 
 use super::composition::継ぎ目を見る構図;
-use crate::acceptance::{判定の名前, 判定Error, 終了時報告};
+use crate::acceptance::{判定Error, 判定の名前, 終了時報告};
 use crate::report_heading::報告の見出し;
 
 const 分け方の見出し: 報告の見出し = 報告の見出し::from定数("影の距離区分の分け方:");

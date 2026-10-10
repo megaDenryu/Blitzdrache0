@@ -11,7 +11,7 @@
 use super::cube_side::立方体画像の一辺;
 use super::environment_content::遠方環境の内容;
 use super::error::派生表現Error;
-use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, calc面と面内位置から向き};
+use crate::cube_image::{calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面};
 
 /// 方向性の強い環境が全方向へ持つ下限の放射輝度。成分ごとに違えるのは、赤と青を取り違える写しの誤りを
 /// 判定に出すためである。

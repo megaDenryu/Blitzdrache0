@@ -26,13 +26,7 @@ pub(super) fn 粒子描画パスを宣言する<'a>(カラー: 画像ハンド�
             let device = 積み先.論理デバイス();
             let command_buffer = 積み先.コマンドバッファ();
             let set一覧 = [粒子入力.ディスクリプタセット];
-            let viewport = vk::Viewport::default()
-                .x(0.0)
-                .y(0.0)
-                .width(to_f32の寸法幅(寸法.width))
-                .height(to_f32の寸法幅(寸法.height))
-                .min_depth(0.0)
-                .max_depth(1.0);
+            let viewport = vk::Viewport::default().x(0.0).y(0.0).width(to_f32の寸法幅(寸法.width)).height(to_f32の寸法幅(寸法.height)).min_depth(0.0).max_depth(1.0);
             let シザー = vk::Rect2D {
                 offset: vk::Offset2D { x: 0, y: 0 },
                 extent: 寸法,

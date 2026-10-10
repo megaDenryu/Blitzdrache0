@@ -2,7 +2,7 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{メートル, try_to単精度の無次元量};
+use blitz_math::{try_to単精度の無次元量, メートル};
 
 use crate::ブラウザ版との照合の段取り::バイト列の照合の値;
 use crate::見下ろし図::{等高線, 等高線List, 等高線の形};
@@ -13,9 +13,7 @@ pub(super) fn 式で並べた高さ場(一辺の格子点の数: u16, 一辺の�
     let 寸法 = 高さ場の格子の寸法::try_new(一辺の格子点の数, メートル::new(一辺の長さ)).unwrap();
     let 一辺 = usize::from(一辺の格子点の数);
     let 添字 = |値: usize| f64::from(u16::try_from(値).unwrap());
-    let 並び = (0..寸法.格子点の総数())
-        .map(|番号| メートル::new(try_to単精度の無次元量(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap()))
-        .collect();
+    let 並び = (0..寸法.格子点の総数()).map(|番号| メートル::new(try_to単精度の無次元量(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap())).collect();
     高さ場::try_from高さの並び(寸法, 並び).unwrap()
 }
 

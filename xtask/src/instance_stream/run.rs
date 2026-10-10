@@ -6,7 +6,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::error::植生ストリーミング統合の検収Error;
-use crate::acceptance::{アプリの起こし方, アプリの起動指定, 実行時アセットルート, 描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収Error, 検収シーン名, 読み戻し画像};
+use crate::acceptance::{アプリの起こし方, アプリの起動指定, 実行時アセットルート, 描画フレーム数, 描画検収の実行環境, 検収Error, 検収の実行名, 検収シーン名, 読み戻し画像};
 use crate::report_parse::計数報告;
 use crate::streaming_report::ストリーミング要約報告;
 use crate::verify::検証の出力ルート;

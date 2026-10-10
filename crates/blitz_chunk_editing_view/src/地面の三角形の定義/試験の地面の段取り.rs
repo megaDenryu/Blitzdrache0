@@ -5,7 +5,7 @@
 
 use blitz_engine::{チャンク座標, メッシュデータ};
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_terrain_bake::{calc地形の単色材質, 草地のベースカラー係数, 高さ格子, try_calc高さ格子の地面の描画対象, 高さ格子諸元};
+use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, 草地のベースカラー係数, 高さ格子, 高さ格子諸元};
 
 use super::地面の三角形;
 use super::線形に走査する参照の実装::線形に走査する地面;

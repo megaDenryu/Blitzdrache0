@@ -7,9 +7,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use crate::地表材質::材質Command;
 use crate::見下ろし図::{確かめた見下ろし図のコマンド, 見下ろし図Command};
 use crate::道路::道路Command;
-use crate::{
-    世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた世界のファイルのコマンド, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 造成Command
-};
+use crate::{世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた世界のファイルのコマンド, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 造成Command};
 use crate::{建物Command, 建物の識別子, 散布Command};
 
 /// 世界のファイルのコマンドとは、世界のファイルを変える1回の操作を、資源ごとのコマンドの選択肢で表したもののことである。

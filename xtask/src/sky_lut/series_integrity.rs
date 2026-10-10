@@ -9,7 +9,7 @@ mod integrity_tests;
 
 use super::pass_count::生成パス数の列;
 use super::run::フレーム数;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(super) fn check列の整合(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定Error> {
     数えたフレーム数の判定名(条件名).try_一致を課す(列.数えたフレーム数, フレーム数)?;

@@ -10,7 +10,7 @@ mod 型の名前の定義の探索の実装;
 
 use std::path::{Component, Path, PathBuf};
 
-use super::抽出できなかった行の定義::{設計関係の抽出Error, 抽出できなかった行};
+use super::抽出できなかった行の定義::{抽出できなかった行, 設計関係の抽出Error};
 use super::本番のソース::本番のソース;
 use crate::conform::error::規約検査Error;
 use crate::conform::設計オントロジーの規約検査::module_path::モジュールパス;

@@ -4,7 +4,7 @@
 //! 前者は焼く側の写像と参照する側の写像が互いの逆であることの証拠であり、これが崩れると畳み込みが
 //! 隣のテクセルを読み続ける。
 
-use crate::cube_image::{テクセル中心の面内位置, 立方体の全面, calc面と面内位置から向き};
+use crate::cube_image::{calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面};
 use crate::distant_environment::derived::{calc向きから立方体テクセル, 立方体テクセルの通し番号};
 
 #[test]

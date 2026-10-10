@@ -13,7 +13,7 @@ use super::super::moment;
 use super::super::region::領域区分;
 use super::super::run::条件;
 use super::{try_描いて報告も得る, try_描く};
-use crate::acceptance::{描画検収の実行環境, 検収の1回の実行, 検収Error, 終了時報告, 読み戻し画像};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の1回の実行, 終了時報告, 読み戻し画像};
 
 /// 円盤の明るさだけが違う対と、その構図の領域区分。
 pub(in crate::sky_time) struct 円盤の対 {

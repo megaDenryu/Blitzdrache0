@@ -33,13 +33,7 @@ pub(super) fn 空パスを宣言する<'a>(
             let 積み先 = 積み先と取り出し口.積み先();
             let device = 積み先.論理デバイス();
             let command_buffer = 積み先.コマンドバッファ();
-            let viewport一覧 = [vk::Viewport::default()
-                .x(0.0)
-                .y(0.0)
-                .width(to_f32丸めず(寸法.width))
-                .height(to_f32丸めず(寸法.height))
-                .min_depth(0.0)
-                .max_depth(1.0)];
+            let viewport一覧 = [vk::Viewport::default().x(0.0).y(0.0).width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0)];
             let シザー一覧 = [vk::Rect2D {
                 offset: vk::Offset2D { x: 0, y: 0 },
                 extent: 寸法,

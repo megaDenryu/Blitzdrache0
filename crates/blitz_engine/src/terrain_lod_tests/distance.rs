@@ -2,7 +2,7 @@
 
 use blitz_render::地形詳細段;
 
-use super::fixture::{ヒステリシス幅, 単独の段, 基準距離, 視点, calc選択器};
+use super::fixture::{calc選択器, ヒステリシス幅, 単独の段, 基準距離, 視点};
 use crate::チャンク座標;
 
 #[test]

@@ -4,7 +4,7 @@
 //! こちらは「どの面を参照したか」という参照先の性質だけを見る。
 
 use super::parse::板の行;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 面の端からの余裕の下限。立方体の補間が隣の面を混ぜない距離を確保する。
 const 面の端からの余裕の下限: f64 = 0.05;

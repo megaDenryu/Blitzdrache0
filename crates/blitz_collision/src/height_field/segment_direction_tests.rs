@@ -9,7 +9,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::segment_query_fixture::{位置, 平らな地形を作る, 当たりを取り出す, calc当たり};
+use super::segment_query_fixture::{calc当たり, 位置, 平らな地形を作る, 当たりを取り出す};
 use super::{升目の三角形, 線分の走査が調べた範囲};
 
 // 東1.75メートルから0.25メートルへ、添字が減る向きへ進みながら高さ1メートルから-3メートルへ降りる線分。

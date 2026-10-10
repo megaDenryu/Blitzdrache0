@@ -6,7 +6,7 @@ use crate::acceptance::検収シーン名;
 
 mod value_read;
 
-use value_read::{try_シーンを読む, 数が読めない誤り文を組み立てる, try_有限値を読む, try_正の数を読む, try_正の有限値を読む};
+use value_read::{try_シーンを読む, try_有限値を読む, try_正の数を読む, try_正の有限値を読む, 数が読めない誤り文を組み立てる};
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 大規模世界の計測指定 {

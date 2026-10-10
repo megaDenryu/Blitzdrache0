@@ -14,7 +14,7 @@ use crate::contact::material_id::材質の識別子;
 use crate::contact::mixing_rule_builder::混合則の組み立て;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::contact::velocity_stage::接触の速度段階;
-use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 use crate::rigid_xpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
 use crate::xpbd::刻み幅;
 
@@ -85,10 +85,5 @@ fn 重力も接触の物性も持たない細分数4の工程を組む() -> 剛�
     let 予測器 = 細分の予測器::new(細分幅, 一様な加速度::零(), ジャイロ項の扱い::陰的に一段解く);
     let 速度段階 = 接触の速度段階::new(細分幅, メートル毎秒::new(0.01));
     let 空間索引 = 動く形の空間索引::fromゆとりの幅(箱に持たせるゆとりの幅::人型と家具の大きさに見合う既定の幅());
-    剛体の接触の一刻みの工程::new(
-        品質と時間の構成値,
-        接触の空間と世界::new(空間索引),
-        接触履歴の保持::from見込みの接触点の数(16),
-        接触の解法ソルバー::new(予測器, 速度段階),
-    )
+    剛体の接触の一刻みの工程::new(品質と時間の構成値, 接触の空間と世界::new(空間索引), 接触履歴の保持::from見込みの接触点の数(16), 接触の解法ソルバー::new(予測器, 速度段階))
 }

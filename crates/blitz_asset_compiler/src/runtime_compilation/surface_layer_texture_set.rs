@@ -8,7 +8,7 @@
 use blitz_engine::surface_layer_textures::世界の地表層テクスチャ集の安定IDの文字列;
 use blitz_engine::アセットID;
 
-use crate::{地表層タイルの置き場, try_地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
+use crate::{try_地表層テクスチャ集アセットをコンパイルする, 地表層タイルの置き場, 地表材質の層割当};
 
 use super::compilation::実行時アセットのコンパイル;
 

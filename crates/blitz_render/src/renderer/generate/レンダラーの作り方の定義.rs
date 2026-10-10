@@ -12,7 +12,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断16」のC
 
 use super::粒子と重ね描きの指定の定義::{粒子の素材の指定, 重ね描きの指定};
-use super::{assemble, core_setup, generate_resources, checkフレーム構成が素材の要る処理位置を持つか, レンダラーの生成条件};
+use super::{assemble, checkフレーム構成が素材の要る処理位置を持つか, core_setup, generate_resources, レンダラーの生成条件};
 use crate::error::{レンダラーError, 生成要求不一致Error};
 use crate::extent::ウィンドウ寸法;
 use crate::frame_composition::フレームの処理位置;

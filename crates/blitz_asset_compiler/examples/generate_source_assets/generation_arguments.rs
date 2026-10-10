@@ -31,7 +31,7 @@ pub(crate) enum 書き出す対象 {
 pub(crate) fn try_引数一覧から書き出す対象を読む(引数一覧: &[String]) -> Result<書き出す対象, String> {
     if 引数一覧.is_empty() {
         return Ok(書き出す対象::検証用の世界 {
-            ソースルート: try_ソースルートを組み立てる(None)?
+            ソースルート: try_ソースルートを組み立てる(None)?,
         });
     }
     let mut 読んだ種 = None;
@@ -97,7 +97,5 @@ fn try_広がりを組み立てる(東西: Option<u16>, 南北: Option<u16>) -> 
 }
 
 fn try_種を解析する(値: &str) -> Result<マップ生成の乱数の種, String> {
-    値.parse::<u32>()
-        .map(マップ生成の乱数の種::new)
-        .map_err(|誤り| format!("{種の選択肢の文字列}の値を32ビットの非負整数として読めない({値}): {誤り}"))
+    値.parse::<u32>().map(マップ生成の乱数の種::new).map_err(|誤り| format!("{種の選択肢の文字列}の値を32ビットの非負整数として読めない({値}): {誤り}"))
 }

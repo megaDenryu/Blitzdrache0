@@ -3,7 +3,7 @@
 //! 諸元が揃っていることと縁が一致することは、地形メッシュを焼く経路と共通の`edge_agreement`が確かめ、
 //! その型付きエラーをそのまま包んで運ぶ。
 
-use blitz_engine::height_field::{高さ場の生成Error, 高さ場の実行時形式の読み書きError};
+use blitz_engine::height_field::{高さ場の実行時形式の読み書きError, 高さ場の生成Error};
 use thiserror::Error;
 
 #[derive(Debug, Error)]

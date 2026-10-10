@@ -7,7 +7,7 @@
 use super::super::parse::{代表行, 報告, 透過率行};
 use super::super::thresholds::空中遠近の透過率の相対許容;
 use super::super::tolerance_choice::見出しから許容を選ぶ;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 一致の検査が観測した誤差の要約。3つとも代表の比較からしか出ないため、この工程が所有する。
 pub struct 判定結果 {

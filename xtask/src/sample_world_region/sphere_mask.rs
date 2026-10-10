@@ -9,7 +9,7 @@
 //! 左から右への並びが宣言の並びと一致するためである。
 
 use super::sample_bodies::球の材質;
-use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 読み戻し画像};
 
 pub(super) fn try_球ごとの画素を分ける(画像: &読み戻し画像, 色: [u8; 3], 材質: 球の材質, 期待する球の数: usize) -> Result<Vec<Vec<usize>>, 判定Error> {
     let 該当か = 該当画素の表を作る(画像, 色);

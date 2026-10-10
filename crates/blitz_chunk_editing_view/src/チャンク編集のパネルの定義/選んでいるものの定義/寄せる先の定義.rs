@@ -7,7 +7,7 @@
 
 use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, チャンク中心から測った水平の位置, ファイルの中の編集中のチャンク};
-use blitz_math::{メートル, ワールド, 位置, try_to単精度の無次元量, 大域メートル};
+use blitz_math::{try_to単精度の無次元量, メートル, ワールド, 位置, 大域メートル};
 
 use super::選んでいるもの;
 use crate::建物の箱;

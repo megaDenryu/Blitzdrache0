@@ -6,7 +6,7 @@
 //! `cargo xtask conform`の定数の組が正本と突き合わせる。0本の布(一辺2の格子は斜め1本を持つが、検査の最小の材料は持たない)も許す。
 
 use super::coloring::check区間の並び;
-use super::length_check::{四バイトを読む, to_usizeの添字};
+use super::length_check::{to_usizeの添字, 四バイトを読む};
 use super::{布の彩色の区間, 布素材の生成Error};
 
 pub(super) const 曲げ拘束1件のバイト数: usize = 24;

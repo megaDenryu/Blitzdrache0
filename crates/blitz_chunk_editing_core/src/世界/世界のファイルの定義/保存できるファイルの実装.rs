@@ -4,8 +4,8 @@
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 
 use super::世界のファイル;
-use crate::保存の形の定義::{保存の形の書き出し, 保存の形の読み取り};
 use crate::世界のファイルの読み込みError;
+use crate::保存の形の定義::{保存の形の書き出し, 保存の形の読み取り};
 
 impl 保存できるファイル for 世界のファイル {
     type 保存の内容の読み込みError = 世界のファイルの読み込みError;

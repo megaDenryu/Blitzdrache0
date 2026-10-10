@@ -48,12 +48,7 @@ fn 台帳の文字列が固定の書式と一致する() {
 /// 種を持たない台帳の文字列も固定する。欄を空にせず`none`と書くのは、種の欄が消えると行の位置が動くためである。
 #[test]
 fn 種を持たない台帳の文字列が固定の書式と一致する() {
-    let 見出し = 生成台帳の見出し::from読み取った値(
-        種の由来::種を持たない,
-        生成器の版::new(1),
-        内容ハッシュ::fromバイト列(b"generator image"),
-        内容ハッシュ::fromバイト列(b"bake options"),
-    );
+    let 見出し = 生成台帳の見出し::from読み取った値(種の由来::種を持たない, 生成器の版::new(1), 内容ハッシュ::fromバイト列(b"generator image"), 内容ハッシュ::fromバイト列(b"bake options"));
     let 文字列 = 生成台帳の本文::組み立てる(見出し, &BTreeMap::new());
     assert_eq!(文字列.文字列(), "blitz_generation_ledger 1\nseed none\ngenerator_version 1\ngenerator_image dd041024dfeb38eb\nbake_options 4fb560225adbe2fe\n");
 }

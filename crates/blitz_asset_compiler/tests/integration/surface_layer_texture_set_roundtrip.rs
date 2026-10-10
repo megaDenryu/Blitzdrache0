@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use blitz_asset_compiler::{テクスチャ格納の方式, 地表層タイルの置き場, try_地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
+use blitz_asset_compiler::{try_地表層テクスチャ集アセットをコンパイルする, テクスチャ格納の方式, 地表層タイルの置き場, 地表材質の層割当};
 use blitz_engine::surface_layer_textures::try_実行時形式から地表層テクスチャ集を読む;
 
 /// 生成器が書き出す4層の純色。`examples/generate_source_assets/surface_layer_tiles.rs`の写しであり、

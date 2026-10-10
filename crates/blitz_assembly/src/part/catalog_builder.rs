@@ -9,7 +9,7 @@ use crate::joint::{接合の様式, 接合種別};
 
 use super::catalog::部品カタログ;
 use super::definition::部品定義;
-use super::error::{部品カタログの生成Error, 対の不足};
+use super::error::{対の不足, 部品カタログの生成Error};
 use super::part_id::部品ID;
 use super::stored_part::収蔵部品;
 

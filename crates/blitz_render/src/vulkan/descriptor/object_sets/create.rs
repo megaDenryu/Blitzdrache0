@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use super::{ジオメトリセット参照, calc位置, 描画対象ディスクリプタプール};
+use super::{calc位置, ジオメトリセット参照, 描画対象ディスクリプタプール};
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::geometry_set::ジオメトリと可視のセットの書き込み先;
 use crate::vulkan::descriptor::{alloc, シーンセットレイアウト};

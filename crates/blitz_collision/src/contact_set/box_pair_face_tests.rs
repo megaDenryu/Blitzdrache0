@@ -13,7 +13,7 @@
 use crate::oriented_box::{直方体で当たった特徴, 直方体の面};
 use crate::shape::{直方体の面の向き, 直方体自身の座標軸};
 
-use super::box_pair_answer_fixture::{床を作る, 貫通量を並べる, calc重なりの集合};
+use super::box_pair_answer_fixture::{calc重なりの集合, 床を作る, 貫通量を並べる};
 use super::query_fixture::{位置の成分, 回転なし, 直方体を作る, 軸まわりの回転};
 
 #[test]

@@ -5,7 +5,7 @@ use blitz_math::大域メートル;
 use blitz_render::地形詳細段;
 
 use super::error::地形LOD選択の生成Error;
-use crate::lod_threshold::{段閾値帯の生成Error, 段閾値帯};
+use crate::lod_threshold::{段閾値帯, 段閾値帯の生成Error};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 地形LOD選択設定 {

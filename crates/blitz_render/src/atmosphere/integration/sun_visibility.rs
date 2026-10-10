@@ -10,7 +10,7 @@
 
 use crate::atmosphere::geometry::intersect::{最近の球交差距離, 視線が惑星と交差するか};
 use crate::atmosphere::geometry::vector3::{内積, 単位化, 長さ};
-use crate::atmosphere::mapping::transmittance_mapping::{透過率のベイク済み画像のuvの生値, calc透過率のベイク済み画像のuv};
+use crate::atmosphere::mapping::transmittance_mapping::{calc透過率のベイク済み画像のuv, 透過率のベイク済み画像のuvの生値};
 use crate::atmosphere::narrowing;
 use crate::atmosphere::table::transmittance_table::透過率表;
 use crate::atmosphere::{大気内観測点, 大気散乱媒体, 天頂余弦, 透過率RGB};

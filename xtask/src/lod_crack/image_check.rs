@@ -2,7 +2,7 @@
 //! 投影座標は`terrain_origin`の初期カメラと1280×720画面を前提とし、向きごとにラスタライズで所有される共有辺側の1画素帯へ固定する。
 
 use super::cases::継ぎ目方向;
-use crate::acceptance::{判定の名前, 判定Error, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 
 const 背景RGB: [u8; 3] = [63, 75, 97];
 const 帯半幅画素: f64 = 0.49;

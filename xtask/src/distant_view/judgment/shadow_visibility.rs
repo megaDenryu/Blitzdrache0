@@ -16,7 +16,7 @@
 use crate::verify::遠景の検収のパス;
 
 use super::image_pair::検収画像;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::distant_view::error::採取の読み取りError;
 use crate::shadow_diagnostic_image::診断画像;
 

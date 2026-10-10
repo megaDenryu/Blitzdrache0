@@ -23,7 +23,7 @@ use super::validation_error::資源の確認Error;
 
 pub use cell::{升目の宣言, 升目の屋根, 升目の床, 升目の座標};
 pub use listing::建物の格子の一覧項目;
-pub use opening::{はめ口の値, 壁の外面の飾り, 壁Kind};
+pub use opening::{はめ口の値, 壁Kind, 壁の外面の飾り};
 
 pub const 建物の格子の現在の形式版: u32 = 1;
 

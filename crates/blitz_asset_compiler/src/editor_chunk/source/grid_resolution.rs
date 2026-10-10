@@ -8,6 +8,8 @@ use super::manifest_file::エディターチャンクソースのファイル;
 use crate::building_grid_source::{建物の格子ソース, 格子由来の建物定義};
 use crate::error::アセットのコンパイルError;
 
-pub(super) fn try_格子のソース一覧を解く(ソース一覧: &[建物の格子ソース], ファイル: &エディターチャンクソースのファイル<'_>) -> Result<Vec<格子由来の建物定義>, アセットのコンパイルError> {
+pub(super) fn try_格子のソース一覧を解く(
+    ソース一覧: &[建物の格子ソース], ファイル: &エディターチャンクソースのファイル<'_>
+) -> Result<Vec<格子由来の建物定義>, アセットのコンパイルError> {
     ソース一覧.iter().map(|ソース| ソース.try_格子由来の建物定義へ解く().map_err(|原因| ファイル.to読み込み失敗のerror(原因.to_string()))).collect()
 }

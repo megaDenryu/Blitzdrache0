@@ -7,7 +7,7 @@ use super::{建物の区画の読み込みError, 見下ろし図の下書きの�
 use crate::地表材質::層の重みの生成Error;
 use crate::散布の位置の計算::散布の最小間隔の生成Error;
 use crate::道路の形の計算::{散布除外バッファの生成Error, 道路の全幅の生成Error, 道路の制御点の生成Error, 道路の細分割数の生成Error};
-use crate::{世界の区画割りの生成Error, 高さ場の生成Error, 高さ場の格子の寸法の生成Error};
+use crate::{世界の区画割りの生成Error, 高さ場の格子の寸法の生成Error, 高さ場の生成Error};
 
 /// 世界のファイルを読めない理由とは、保存の内容が世界のファイルの保存の形に合わない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]

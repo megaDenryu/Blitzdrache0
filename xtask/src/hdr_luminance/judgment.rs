@@ -7,7 +7,7 @@
 //! 件数を対象外にするのは、0以下の輝度の画素の計数が0でも意味を持つためである。
 
 use super::statistics::輝度統計;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 報告する値がすべて有限であることを確かめる。
 pub(super) fn check値が有限であること(統計: &輝度統計, 時刻名: &str) -> Result<(), 判定Error> {

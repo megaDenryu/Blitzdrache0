@@ -3,7 +3,7 @@
 //! 突き合わせの行の文言は`reports::cloth_xpbd_reference`が持つ。
 
 use blitz_sim::constraint_graph::{拘束グラフの生成Error, 目標拘束のバッチ};
-use blitz_sim::{刻み幅, 布の参照計算, 布の参照計算の条件, 布の参照計算Error, 布の彩色済み拘束, 布の物性, 布データ, 曲げのコンプライアンス};
+use blitz_sim::{刻み幅, 布の参照計算, 布の参照計算Error, 布の参照計算の条件, 布の彩色済み拘束, 布の物性, 布データ, 曲げのコンプライアンス};
 
 use crate::cli::参照比較の題材の形;
 

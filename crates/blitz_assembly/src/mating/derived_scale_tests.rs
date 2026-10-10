@@ -10,7 +10,7 @@ use blitz_math::メートル;
 
 use crate::joint::接合面上の位置;
 
-use super::mating_fixture::{原点の配置, try_寄せずに組む};
+use super::mating_fixture::{try_寄せずに組む, 原点の配置};
 use super::scaled_face::接合面の実寸;
 use super::size_match_check::check実寸がそろうこと;
 use crate::tree_fixture::{幹の基部, 幹の頂部, 生え口};

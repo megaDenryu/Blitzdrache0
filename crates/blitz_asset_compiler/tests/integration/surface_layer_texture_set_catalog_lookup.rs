@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use blitz_asset_compiler::{テクスチャ格納の方式, 地表層タイルの置き場, try_地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
+use blitz_asset_compiler::{try_地表層テクスチャ集アセットをコンパイルする, テクスチャ格納の方式, 地表層タイルの置き場, 地表材質の層割当};
 use blitz_engine::surface_layer_textures::{世界の地表層テクスチャ集の安定IDの文字列, 地表層テクスチャ集の読み口};
 use blitz_engine::{アセットID, カタログ, 実行時アセットのパス};
 

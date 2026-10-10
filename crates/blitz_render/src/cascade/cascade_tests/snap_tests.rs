@@ -9,7 +9,7 @@ use blitz_math::{ワールド, 位置, 大域ワールド位置};
 use super::super::band::距離区分番号;
 use super::super::resolution::影の一辺解像度;
 use super::super::settings::多段設定;
-use super::super::{snap, 多段, try_多段を組み立てる};
+use super::super::{snap, try_多段を組み立てる, 多段};
 use super::{m, ビュー射影, 大域, 方向光};
 
 /// 同じテクセルへ落ちたとみなす許容差(テクセル)。行列と相対座標をf32で組み立てる経路の丸めだけを許し、

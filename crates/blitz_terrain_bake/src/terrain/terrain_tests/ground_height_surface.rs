@@ -4,7 +4,7 @@
 
 use blitz_engine::チャンク座標;
 
-use super::super::surface::{地形メッシュ組み立て, try_表面を組み立てる};
+use super::super::surface::{try_表面を組み立てる, 地形メッシュ組み立て};
 use crate::高さ格子;
 
 use super::fixture::{検査用諸元, 検査用辺分割数, 段一覧, 鞍型格子を切り出す};

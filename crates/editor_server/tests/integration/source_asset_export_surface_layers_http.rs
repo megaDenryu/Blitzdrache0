@@ -7,7 +7,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use blitz_engine::surface_layer_textures::{世界の地表層テクスチャ集の安定IDの文字列, 地表層テクスチャ集, try_実行時形式から地表層テクスチャ集を読む};
+use blitz_engine::surface_layer_textures::{try_実行時形式から地表層テクスチャ集を読む, 世界の地表層テクスチャ集の安定IDの文字列, 地表層テクスチャ集};
 use editor_server::{プロジェクト保管庫, マテリアル台帳, マテリアル定義, 層割当};
 use tower::ServiceExt;
 

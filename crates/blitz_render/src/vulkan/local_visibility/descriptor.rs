@@ -13,11 +13,7 @@ const 記憶画像: vk::DescriptorType = vk::DescriptorType::STORAGE_IMAGE;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 
 /// 束縛の並び。深度画像・生の可視度・ぼかし後の可視度の順である。
-pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
-    (束縛番号::new(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段),
-    (束縛番号::new(1), 記憶画像, 計算段),
-    (束縛番号::new(2), 記憶画像, 計算段),
-]);
+pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段), (束縛番号::new(1), 記憶画像, 計算段), (束縛番号::new(2), 記憶画像, 計算段)]);
 
 pub(crate) struct 局所可視性のディスクリプタ {
     レイアウト: 宣言から作ったセットレイアウト<3>,

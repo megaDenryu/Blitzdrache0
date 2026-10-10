@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::plan::{実行の別, try_引数を読む, check構図};
+use super::plan::{check構図, try_引数を読む, 実行の別};
 use crate::acceptance::{検収の実行名, 終了時報告};
 
 #[test]

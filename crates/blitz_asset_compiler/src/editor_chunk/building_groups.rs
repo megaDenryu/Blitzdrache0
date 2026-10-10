@@ -9,12 +9,12 @@
 //! 由来ごとに違うのは組み立て手順の作り方だけである。宣言の規則は配置の安定識別子から作った種で候補を引き、
 //! 格子は人が置いた升目をそのまま写す。格子の由来が種を使わないのは、升目1つずつが既に人の決定だからである。
 
-use blitz_assembly::{展開器, 組み立て手順, 部品ごとの配置の集約, 部品ごとの配置List};
+use blitz_assembly::{展開器, 組み立て手順, 部品ごとの配置List, 部品ごとの配置の集約};
 use blitz_engine::static_shape::衝突対象の安定識別子;
 use blitz_engine::{チャンク座標, 個体配置};
 
 use super::building_bake_result::建物を焼いた結果;
-use super::building_definitions::{エディター建物のエラーを作る, チャンクが焼く建物, try_建物の実体一覧が使う部品の識別子一覧を作る, try_建物配置一覧が指す建物の実体を引く};
+use super::building_definitions::{try_建物の実体一覧が使う部品の識別子一覧を作る, try_建物配置一覧が指す建物の実体を引く, エディター建物のエラーを作る, チャンクが焼く建物};
 use super::identifier_seed::calc配置識別子の混合の種;
 use super::source::{エディターチャンクソース, 建物配置ソース};
 use crate::assembled_scatter::groups;

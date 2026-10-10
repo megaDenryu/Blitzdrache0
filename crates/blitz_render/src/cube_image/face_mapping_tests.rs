@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{テクセル中心の面内位置, calc向きから面と面内位置, 立方体の全面, 立方体の面, calc面と面内位置から向き};
+use super::{calc向きから面と面内位置, calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面, 立方体の面};
 use crate::atmosphere::遠方環境の解像度;
 
 fn 単位化した(向き: [f64; 3]) -> [f64; 3] {

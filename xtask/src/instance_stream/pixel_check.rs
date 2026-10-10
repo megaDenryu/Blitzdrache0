@@ -12,7 +12,7 @@
 
 mod color;
 
-use crate::acceptance::{判定の名前, 判定Error, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 
 pub(super) fn check地形の外への逸脱がないこと(画像: &読み戻し画像, 可視個体数: u64) -> Result<u64, 判定Error> {
     let 植生画素数 = 数える(画像, color::植生か);

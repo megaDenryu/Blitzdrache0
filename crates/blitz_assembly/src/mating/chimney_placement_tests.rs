@@ -25,7 +25,7 @@ use crate::joint::{接合種別, 接合面上の位置, 法線方向のずらし
 
 use super::error::接合の生成Error;
 use super::joint_fit::接合;
-use super::mating_fixture::{原点の配置, 壁の接合点を作る, try_寄せずに組む, 接合点を作る};
+use super::mating_fixture::{try_寄せずに組む, 原点の配置, 壁の接合点を作る, 接合点を作る};
 use super::mating_fixture::{天頂軸まわりに半回転した姿勢か, 平行移動が近いか};
 
 /// 骨格の面へ壁を食い込ませる量。2026-08-18の親の目視が確定した値である。

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断5」「判断11」「判断12」「判断14」。
 
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::contact::contact_thresholds::{休止と判定する細分の本数の生成Error, try_休止と判定する連続静穏の細分の本数};
+use crate::contact::contact_thresholds::{try_休止と判定する連続静穏の細分の本数, 休止と判定する細分の本数の生成Error};
 use crate::contact::mixing_rule::混合則;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::rigid_body::静穏が続いた細分の本数;

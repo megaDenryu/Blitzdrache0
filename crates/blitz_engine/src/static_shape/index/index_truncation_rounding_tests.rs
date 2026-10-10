@@ -16,7 +16,7 @@ use blitz_math::メートル;
 
 use super::super::storage::チャンクごとの静的物理形状の保管;
 use super::index_fixture::{保管を組む, 衝突対象を作る};
-use super::index_probe_fixture::{大域の位置, 東へ進む変位, calc選別};
+use super::index_probe_fixture::{calc選別, 大域の位置, 東へ進む変位};
 use crate::world_query::問い合わせ完全性;
 use crate::チャンク座標;
 

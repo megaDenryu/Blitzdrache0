@@ -9,7 +9,10 @@ use crate::asset::{interpolation_kind::補間Kind, keyframe_channel::チャン�
 const 時刻長: usize = 4;
 
 pub(super) fn try_読む<値>(
-    入力: &mut 読取位置<'_>, 値バイト長: usize, 継続秒: f32, mut 値を読む: impl FnMut(&mut 読取位置<'_>) -> Result<値, アセットの実行時形式の読み書きError>
+    入力: &mut 読取位置<'_>,
+    値バイト長: usize,
+    継続秒: f32,
+    mut 値を読む: impl FnMut(&mut 読取位置<'_>) -> Result<値, アセットの実行時形式の読み書きError>,
 ) -> Result<Option<チャンネル<値>>, アセットの実行時形式の読み書きError> {
     match 入力.try_u8()? {
         0 => Ok(None),

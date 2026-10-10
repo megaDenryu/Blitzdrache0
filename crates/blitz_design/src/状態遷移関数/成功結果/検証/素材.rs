@@ -34,10 +34,7 @@ impl MParameter for 検証用の状態遷移Parameter {}
 
 impl 検証用の状態 {
     pub(super) fn try_配列の出来事を返す(
-        self,
-        _: &検証用Command,
-        _: &検証用の規則,
-        _: 検証用の状態遷移Parameter,
+        self, _: &検証用Command, _: &検証用の規則, _: 検証用の状態遷移Parameter
     ) -> Result<状態遷移成功結果<Self, 検証用Event, [検証用Event; 1]>, 状態遷移失敗結果<Self, Infallible>> {
         Ok(状態遷移成功結果::new(self, [検証用Event::開始した]))
     }

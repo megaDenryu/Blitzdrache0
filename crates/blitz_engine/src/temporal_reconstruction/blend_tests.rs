@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::{今のフレームの寄与率, try_指数移動平均で混ぜる, 線形色};
+use super::{try_指数移動平均で混ぜる, 今のフレームの寄与率, 線形色};
 
 const 許容: f32 = 1.0e-6;
 

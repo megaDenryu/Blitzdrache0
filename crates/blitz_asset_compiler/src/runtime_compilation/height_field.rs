@@ -5,7 +5,7 @@
 //! (文字列は`crates/blitz_engine/src/height_field/stable_id.rs`が持ち、ここはそれを参照する)。
 //! 高さ場はチャンク目録に載らない。チャンク目録が1つの座標へ1つのアセットIDしか持てず、高さ場が矩形全体を1枚で覆うためである。
 
-use crate::{チャンクの高さ格子ソース, try_高さ場アセットをコンパイルする};
+use crate::{try_高さ場アセットをコンパイルする, チャンクの高さ格子ソース};
 use blitz_engine::height_field::世界の高さ場の安定IDの文字列;
 use blitz_engine::アセットID;
 

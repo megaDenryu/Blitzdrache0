@@ -8,7 +8,7 @@ use blitz_math::{ワールド, 位置, 平方メートル, 角の勾配};
 use super::bending_lagrange_multiplier::曲げのラグランジュ乗数;
 use super::bending_projection_result::面の曲げ拘束の一回の射影の結果;
 use super::bending_surface_projection::二面角の幾何;
-use super::bending_test_fixtures::{ワールドの位置を生成する, check勾配が数値微分と一致すること, 参加点, 曲げの係数};
+use super::bending_test_fixtures::{check勾配が数値微分と一致すること, ワールドの位置を生成する, 参加点, 曲げの係数};
 use super::distance_constraint_participant::距離拘束の参加点;
 
 /// 共有する辺をx軸に置き、翼cを+y側、翼dを−y側に置いた4点。翼の高さを与えると法線(+z)の側へ折れる。

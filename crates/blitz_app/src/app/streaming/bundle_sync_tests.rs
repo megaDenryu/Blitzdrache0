@@ -2,7 +2,7 @@
 
 use blitz_engine::チャンク座標;
 
-use super::bundle_sync::{座標番号の符号ビット, try_束idを作る};
+use super::bundle_sync::{try_束idを作る, 座標番号の符号ビット};
 
 #[test]
 fn 予約束0へ写る座標を拒む() {

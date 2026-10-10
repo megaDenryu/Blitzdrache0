@@ -22,7 +22,7 @@ use blitz_engine::テクスチャデータ;
 use crate::error::アセットのコンパイルError;
 
 pub use block_compression::try_rgba8の縮小段をbc1のバイト列へ符号化する;
-pub use mip_chain::{try_srgbの色として縦横を半分に縮める, try_calc_srgbの色としての縮小段の連なり};
+pub use mip_chain::{try_calc_srgbの色としての縮小段の連なり, try_srgbの色として縦横を半分に縮める};
 pub use テクスチャ格納の方式の定義::{テクスチャ格納の方式, 材質テクスチャ役割};
 pub use 格納の方式に従う焼き込み::try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;
 

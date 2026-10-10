@@ -5,7 +5,7 @@
 
 use super::super::parse::代表行;
 use super::super::thresholds::{代表の相対許容, 代表の絶対許容};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 代表の行: 判定の名前 = 判定の名前::from定数("遠方環境代表の行");
 

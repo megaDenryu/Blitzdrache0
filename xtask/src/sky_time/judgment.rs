@@ -9,7 +9,7 @@
 
 use super::moment;
 use super::stats::領域別実測;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 隣り合う時刻の間で空の平均色に求める変化量。3成分の差の合計で測る。
 const 空色の変化下限: i32 = 20;

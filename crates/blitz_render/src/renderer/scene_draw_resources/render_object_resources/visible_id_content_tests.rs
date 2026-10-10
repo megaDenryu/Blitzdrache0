@@ -6,7 +6,7 @@
 
 use super::visible_id_content::可視ID列の内容検査;
 use crate::cascade::距離区分番号;
-use crate::visible_instance_selection::{パス別描画範囲, 可視ID列を読むパス数, 可視ID列Error, 可視パス, 段別描画範囲};
+use crate::visible_instance_selection::{パス別描画範囲, 可視ID列Error, 可視ID列を読むパス数, 可視パス, 段別描画範囲};
 
 /// パスごとの可視IDの並びから、段を1つだけ持つ計画を作る。列は正典順に連結し、区間はその位置と件数を指す。
 fn 単段の計画(個体数: u32, パス別id: &[&[u32]; 可視ID列を読むパス数]) -> (Vec<u32>, Vec<段別描画範囲>) {
@@ -61,10 +61,7 @@ fn 個体数の外を指すidを拒否する() {
 #[test]
 fn 段別個体数の合計が個体数に足りなければ拒否する() {
     let (列, _) = 単段の計画(3, &[&[0, 1, 2], &[], &[], &[], &[]]);
-    let 段範囲一覧 = vec![段別描画範囲::new(
-        3,
-        std::array::from_fn(|添字| if 添字 == 0 { パス別描画範囲::new(0, 3) } else { パス別描画範囲::new(3, 0) }),
-    )];
+    let 段範囲一覧 = vec![段別描画範囲::new(3, std::array::from_fn(|添字| if 添字 == 0 { パス別描画範囲::new(0, 3) } else { パス別描画範囲::new(3, 0) }))];
     assert_eq!(可視ID列の内容検査::new(4).check(&列, &段範囲一覧), Err(可視ID列Error::段別個体数の合計不一致 { 合計: 3, 個体数: 4 }));
 }
 

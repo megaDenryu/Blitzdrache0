@@ -18,7 +18,7 @@ use dump_run::ダンプの別;
 use super::plan::実行の指定;
 use super::schedule::{三条件, 実行条件};
 use super::world;
-use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収Error, 検収の実行名};
 
 /// 撮影に使うフレーム数。ストリーミングが定常へ入り、絵が条件だけで決まる状態まで進める本数である。
 const 撮影のフレーム数: 描画フレーム数 = 描画フレーム数::new(120);

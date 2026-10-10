@@ -8,7 +8,7 @@
 use super::super::compare::比較結果;
 use super::super::range_world;
 use super::super::scene_choice;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 遠方キャスターの領域で欠落が支配的だとみなす百分率の下限。
 const 遠方キャスターの欠落の下限百分率: u64 = 90;

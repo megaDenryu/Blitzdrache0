@@ -5,7 +5,7 @@
 
 use super::super::surface_layer_fixture::{地表の層の重ね合わせの静的シーンを作る, 層ごとのタイル倍率, 非対称な重みの画素列};
 use crate::asset::runtime_scene_tests::原寸だけのrgba8テクスチャを作る;
-use crate::asset::{try_シーンを実行時形式へ格納する, マテリアルデータ, 地表の層の重ね合わせデータ, 地表の層の重ね合わせデータの生成Error, try_実行時形式からシーンを読む};
+use crate::asset::{try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, マテリアルデータ, 地表の層の重ね合わせデータ, 地表の層の重ね合わせデータの生成Error};
 
 #[test]
 fn 地表の層の重ね合わせのシーンを決定的に往復する() {

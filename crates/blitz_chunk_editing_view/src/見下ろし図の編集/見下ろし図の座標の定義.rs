@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「見下ろし図の約束」の規則の冒頭の座標と寸法。
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
-use blitz_math::{メートル, try_to単精度の無次元量};
+use blitz_math::{try_to単精度の無次元量, メートル};
 use sengen_egui::図の点;
 
 /// チャンク中心から測った水平の位置を、見下ろし図の図の点へ写す。

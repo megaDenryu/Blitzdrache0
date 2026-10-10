@@ -5,7 +5,7 @@
 use super::draw::絵の束;
 use super::moment;
 use super::sun_disk_diff;
-use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 読み戻し画像};
 
 /// 太陽円盤ありと対照の差分画素数に許す帯。角半径0.27度の円盤は、縦視野60度を720画素で割った
 /// 1度あたり12画素相当を半径に掛けた幾何面積がπ×(0.27×12)^2≈33画素であり、2026-07-30の実測(32画素)と

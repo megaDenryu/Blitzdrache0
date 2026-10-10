@@ -16,7 +16,7 @@ mod source_fixture;
 #[cfg(test)]
 mod tests;
 
-pub(super) use cleanup::{大規模世界の計測入力パス, try_大規模世界の計測入力以外を掃除する};
+pub(super) use cleanup::{try_大規模世界の計測入力以外を掃除する, 大規模世界の計測入力パス};
 pub(super) use parent::生成検収の親ディレクトリ;
 
 use super::super::error::場所巡りの通しの検収Error;

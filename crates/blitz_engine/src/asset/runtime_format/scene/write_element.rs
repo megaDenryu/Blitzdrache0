@@ -26,9 +26,9 @@ pub(super) use instance::{try_境界を書く, try_配置列を書く};
 pub(super) use material::書く as マテリアルを書く;
 pub(super) use material_set::try_書く as 材質集合を書く;
 pub(super) use matrix::try_行列を書く;
+pub(super) use mesh::try_書く as メッシュを書く;
 #[cfg(test)]
 pub(super) use mesh::旧版を書く as 旧版のメッシュを書く;
-pub(super) use mesh::try_書く as メッシュを書く;
 pub(super) use mesh_list::try_書く as メッシュ列を書く;
 pub(super) use skin::try_書く as スキンを書く;
 pub(in crate::asset::runtime_format) use texture::try_版5のテクスチャを書く;

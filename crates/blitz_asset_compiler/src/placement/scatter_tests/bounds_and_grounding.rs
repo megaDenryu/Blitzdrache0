@@ -5,7 +5,7 @@ use blitz_engine::チャンク座標;
 
 use super::super::ground_preference::{傾きの好み, 地表への据え方};
 use super::super::try_calc配置列;
-use super::fixture::{一定の傾きの格子, 必ず置く, 指定, 散らす, 検査用の通し番号, 検査用一辺メートル, calc配置の種};
+use super::fixture::{calc配置の種, 一定の傾きの格子, 必ず置く, 指定, 散らす, 検査用の通し番号, 検査用一辺メートル};
 
 #[test]
 fn 個体はチャンクの内側に収まる() {

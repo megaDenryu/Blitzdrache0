@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::segment_query_fixture::{位置, 平らな地形を作る, 当たりを取り出す, calc当たり};
+use super::segment_query_fixture::{calc当たり, 位置, 平らな地形を作る, 当たりを取り出す};
 use super::{升目の三角形, 線分が地表に最初に当たる点, 線分の走査が調べた範囲};
 
 // 高さ1メートルから高さ-1メートルへ降りる線分は、高さの差が2メートル縮む間に1メートルぶん降りた時点で

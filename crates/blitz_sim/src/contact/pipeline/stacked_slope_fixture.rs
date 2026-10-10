@@ -13,7 +13,7 @@ use super::contact_test_pipeline_scene::{確定した細分数, 細分数と摩�
 use super::pipeline_def::剛体の接触の一刻みの工程;
 use super::stacked_slope_spec::{原点, 坂の上の二段の箱の幾何, 床の半分の厚み, 箱の下り向きの半分の長さ, 箱の横向きの半分の長さ, 箱の法線向きの半分の厚み};
 use crate::contact::friction_coefficient::摩擦係数;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 /// 坂の上の2段の箱の場面。
 pub(super) struct 坂の上の二段の箱の場面 {
@@ -74,8 +74,7 @@ fn 箱を置く(工程: &mut 剛体の接触の一刻みの工程, 台帳: &mut 
     let Ok(id) = 台帳.try_登録する(配置, 特性, 運動Kind::動的で始める(運動状態::静止())) else {
         panic!("箱を台帳へ登録できない");
     };
-    let Ok(半分) = 直方体の軸ごとの半分の長さ::try_new([メートル::new(箱の横向きの半分の長さ), メートル::new(箱の法線向きの半分の厚み), メートル::new(箱の下り向きの半分の長さ)])
-    else {
+    let Ok(半分) = 直方体の軸ごとの半分の長さ::try_new([メートル::new(箱の横向きの半分の長さ), メートル::new(箱の法線向きの半分の厚み), メートル::new(箱の下り向きの半分の長さ)]) else {
         panic!("箱の半分の長さを作れない");
     };
     let Ok(()) = 工程.try_剛体を登録する(id, &配置, 半分, 試験の材質()) else {

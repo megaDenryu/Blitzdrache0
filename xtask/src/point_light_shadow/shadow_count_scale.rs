@@ -5,10 +5,10 @@
 //! 撮る枚数をGPU時間の窓が満ちる枚数にするのは、件数ごとのp50を並べて読めるようにするためである。
 //! 窓が満ちていない実行のp50は「直近60フレームの中央値」ではなく、撮った枚数ぶんだけの中央値になる。
 
-use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::multi_light_world::{run, world};
 
-use super::instrument::{点光源の影の計器, try_点光源の影の計器を取り出す};
+use super::instrument::{try_点光源の影の計器を取り出す, 点光源の影の計器};
 
 /// 振る件数。屋内の世界が置く灯は3件であり、0件がこの世界の影なしの対照である。
 pub(super) const 振る影付きの灯の件数一覧: [u64; 4] = [0, 1, 2, 3];

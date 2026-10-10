@@ -6,7 +6,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use crate::acceptance::{判定Error, 描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{判定Error, 描画検収の実行環境, 検収Error, 検収の実行名};
 use crate::multi_light_world::{run, world};
 
 use super::interior_region::屋内の判定領域の一覧;

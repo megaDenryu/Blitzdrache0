@@ -36,7 +36,11 @@ pub(super) fn try_ヘルメットの目視材料を作る(出力ルート: &検�
     let 圧縮の拡大 = helmet_crop::try_ヘルメットの区画を切り取って拡大する(&圧縮.png, 出力先.ヘルメットのブロック圧縮の拡大())?;
     Ok(vec![
         format!("DamagedHelmetの{}(判定値なしの観測)", summary::統計の行を作る("絵の差", &統計)),
-        summary::try_格納バイト数の行を作る("DamagedHelmet", baked_scene::try_ヘルメットの格納バイト数を読む(&ルート.非圧縮)?, baked_scene::try_ヘルメットの格納バイト数を読む(&ルート.ブロック圧縮)?)?,
+        summary::try_格納バイト数の行を作る(
+            "DamagedHelmet",
+            baked_scene::try_ヘルメットの格納バイト数を読む(&ルート.非圧縮)?,
+            baked_scene::try_ヘルメットの格納バイト数を読む(&ルート.ブロック圧縮)?,
+        )?,
         format!("DamagedHelmetの絵は{}と{}(拡大は{非圧縮の拡大}と{圧縮の拡大})", 非圧縮.png, 圧縮.png),
     ])
 }

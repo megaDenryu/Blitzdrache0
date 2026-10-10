@@ -10,7 +10,7 @@
 #[cfg(test)]
 mod tests;
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::sky_lut::indirect_pass_count::{check本数, 焼き方};
 
 use super::intervals;

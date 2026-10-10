@@ -3,7 +3,7 @@
 //! 資源が動かないことは`resource`が見る。
 
 use super::実行;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::instance_lod::pixel_check;
 use crate::report_parse::全パスを並べる;
 

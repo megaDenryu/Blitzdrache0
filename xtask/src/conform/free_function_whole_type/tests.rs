@@ -56,10 +56,7 @@ fn 丸ごとでない受け取り方は読み取らない() {
 }
 
 fn 索引() -> 型の定義の索引 {
-    let 観測一覧 = vec![ファイルの観測::fromファイルの内容(
-        PathBuf::from("crates/blitz_app/src/app/mod.rs"),
-        "pub struct アプリ {\n    値: usize,\n}\n",
-    )];
+    let 観測一覧 = vec![ファイルの観測::fromファイルの内容(PathBuf::from("crates/blitz_app/src/app/mod.rs"), "pub struct アプリ {\n    値: usize,\n}\n")];
     型の定義の索引::from観測(&観測一覧)
 }
 

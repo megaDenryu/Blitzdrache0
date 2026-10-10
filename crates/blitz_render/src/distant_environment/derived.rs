@@ -33,7 +33,7 @@ mod tangent_basis;
 mod derived_tests;
 
 pub use brdf_axis::{calc法線と視線の余弦, try_calc粗さ};
-pub use brdf_integration::{try_反射率積分表のテクセル値, 反射率積分表の標本数, try_反射率積分表を焼く, 積分する};
+pub use brdf_integration::{try_反射率積分表のテクセル値, try_反射率積分表を焼く, 反射率積分表の標本数, 積分する};
 pub use brdf_resolution::反射率積分表の解像度;
 pub use check_environment::{try_定数の遠方環境, try_方向性の強い遠方環境};
 pub use cube_side::立方体画像の一辺;

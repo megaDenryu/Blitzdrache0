@@ -18,10 +18,10 @@ use blitz_assembly::{据えた部品の番号, 接合の指示, 組み立て手�
 
 use super::frame_bay_face::ベイの面::{右面, 左面, 正面, 背面};
 use super::frame_bay_instruction::{try_calc壁をはめる指示, try_calc屋根を載せる指示, try_calc床を張る指示, try_calc隣のベイを横へ継ぐ指示};
-use super::frame_bay_spelling::はめる壁Kind::{平壁, 扉枠付きの壁, 窓壁};
 use super::frame_bay_spelling::try_骨格の部品id;
+use super::frame_bay_spelling::はめる壁Kind::{平壁, 扉枠付きの壁, 窓壁};
 use super::frame_chimney_instruction::{try_calc煙突を上へ積む指示, try_calc煙突を壁の外面へ差し込む指示};
-use super::frame_shared_layout::{一段目の煙突の番号, try_二段に積んだ骨格の指示一覧, 二階の番号, 右面の壁の番号};
+use super::frame_shared_layout::{try_二段に積んだ骨格の指示一覧, 一段目の煙突の番号, 二階の番号, 右面の壁の番号};
 use super::frame_shared_layout::{try_壁をはめた一間四方の骨格の指示一覧, try_屋根を載せた一間四方の家の指示一覧};
 
 /// 正面へ扉枠付きの壁、背面と右面へ平壁、左面へ窓壁をはめた1棟。床も屋根も持たない。

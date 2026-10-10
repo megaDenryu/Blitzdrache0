@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use super::空のパス;
-use crate::vulkan::graph::barrier_derivation::{バリアを導出する, 地点別バリア, calc差分};
+use crate::vulkan::graph::barrier_derivation::{calc差分, バリアを導出する, 地点別バリア};
 use crate::vulkan::graph::handle::画像ハンドル;
 use crate::vulkan::graph::initial_state::取得直後の色画像状態;
 use crate::vulkan::graph::usage::画像用途;

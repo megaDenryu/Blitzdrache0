@@ -4,7 +4,7 @@
 //! 固定していない内側の格子点は、上下左右の平均へその場で置き換える反復(ガウス・ザイデル法)で解く。外周の格子点は変えず、隣のチャンクとの縁の一致を壊さない。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{メートル, try_to単精度の無次元量};
+use blitz_math::{try_to単精度の無次元量, メートル};
 
 use super::等高線から高さ場を生成できない理由の定義::等高線からの高さ場の生成Error;
 use super::等高線の定義::等高線;

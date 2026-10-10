@@ -8,7 +8,7 @@ use std::path::Path;
 use blitz_file::{相対ファイルパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::error::アセットの配置Error;
-use crate::chunk_directory_source::{チャンク目録ソース, try_チャンク目録ソースを読み込む};
+use crate::chunk_directory_source::{try_チャンク目録ソースを読み込む, チャンク目録ソース};
 use crate::error::アセットのコンパイルError;
 use crate::source_asset_paths::{ソースアセットのパス, リポジトリの中のソースルートのパス, 宣言したソース};
 

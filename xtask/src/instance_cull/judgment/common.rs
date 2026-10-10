@@ -7,7 +7,7 @@
 //! 重なった範囲が一致しただけの2枚を一致と読んでしまうためである。
 
 use super::実行の対;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::report_parse::全パスを並べる;
 
 pub(super) fn check両方の実行に共通の条件(対: &実行の対) -> Result<(), 判定Error> {

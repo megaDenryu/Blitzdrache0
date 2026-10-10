@@ -15,7 +15,7 @@ use super::normal_reconstruction::{ビュー空間法線を再構成する, 法�
 use super::projection::射影の復元;
 use super::settings::局所可視性の設定;
 use super::view_displacement::ビュー空間の変位;
-use super::view_position::{カメラからの奥行き, calc画素が覆う幅, 画素中心の位置を復元する};
+use super::view_position::{calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
 use super::visibility::局所可視度;
 use super::visibility_image::局所可視度画像;
 

@@ -18,9 +18,9 @@ use blitz_display::表示の据え付けの定義::表示の据え付け;
 use blitz_editor_view::エディターの画面;
 use sengen_egui::登録したテクスチャの参照;
 
-use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 use crate::エディターの描画エラーの定義::エディターの描画Error;
 use crate::シーンビューの定義::{シーンビュー, 建物と散布の表示};
+use crate::ファイルの変更の種類の定義::ファイルの変更Kind;
 use crate::見下ろし図の下地のテクスチャの定義::見下ろし図の下地のテクスチャ;
 
 pub(super) use 表示を揃える先の定義::表示を揃える先;

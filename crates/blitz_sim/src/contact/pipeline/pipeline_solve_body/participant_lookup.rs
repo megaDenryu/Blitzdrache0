@@ -4,7 +4,7 @@
 
 use super::super::substep_predict::細分の動的剛体;
 use crate::contact::pipeline::pipeline_error::接触の工程Error;
-use crate::rigid_body::{剛体, 剛体の識別子, 剛体の操作Error};
+use crate::rigid_body::{剛体, 剛体の操作Error, 剛体の識別子};
 
 pub(super) fn try_台帳から引く(剛体一覧: &[剛体], 識別子: 剛体の識別子) -> Result<&剛体, 接触の工程Error> {
     Ok(剛体一覧.get(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })?)

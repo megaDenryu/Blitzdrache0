@@ -3,7 +3,7 @@
 use super::実行時形式の出力ルート;
 use crate::asset_layout::アセットの配置Error;
 use crate::generation_ledger::マップ生成の乱数の種;
-use blitz_engine::{ファイルに書くカタログ, 世界の由来, try_実行時形式からカタログを読む};
+use blitz_engine::{try_実行時形式からカタログを読む, ファイルに書くカタログ, 世界の由来};
 
 impl 実行時形式の出力ルート {
     /// 前回の実行時カタログ。読めなければ値なしを返す。初回の生成にはカタログが無く、

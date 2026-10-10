@@ -9,7 +9,7 @@ use blitz_render::{テクスチャ用途, マテリアル素材, 地表の層の
 
 use super::super::render_input::描画入力の変換Error;
 use super::super::surface_layer_tiles::地表の層ごとのタイル素材;
-use super::{try_to省略可能なテクスチャ素材, try_toテクスチャ素材};
+use super::{try_toテクスチャ素材, try_to省略可能なテクスチャ素材};
 
 /// 判断23: 用途(色か線形データか)を役割ごとに明示してから`マテリアル素材`を組み立てる。
 /// 無いテクスチャをここで既定の画素へ置き換えないのは、レンダラーの材質テクスチャ表が「無し」を特徴ビットと

@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::super::super::{アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use super::super::super::{try_実行時アセットを格納する, アセット形式版, 実行時アセットKind};
 use crate::asset::runtime_format::try_実行時形式からシーンを読む;
 use crate::asset::runtime_scene_tests::{ベースカラーを指定して静的シーンを作る, 静的シーンを作る};
 use crate::asset::texture_storage::{テクスチャ格納形式, 格納済みテクスチャ};

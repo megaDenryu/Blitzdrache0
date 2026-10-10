@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use blitz_engine::{シーンデータ, チャンク座標, メッシュデータ, メッシュ頂点属性, 描画形状};
 
 use super::super::lod_level::地形段諸元;
-use crate::{calc地形の単色材質, 高さ格子, try_calc高さ格子の地面の描画対象, try_高さ格子を切り出す, 高さ格子諸元};
+use crate::{calc地形の単色材質, try_calc高さ格子の地面の描画対象, try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};
 
 pub(super) const 検査用辺分割数: u16 = 16;
 pub(super) const 検査用一辺メートル: f32 = 100.0;

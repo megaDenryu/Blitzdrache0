@@ -14,7 +14,7 @@ use blitz_math::大域ワールド位置;
 use super::building_hit::線分と建物の当たり;
 use super::building_place::建物の子形状の所在;
 use super::error::世界の形への問い合わせError;
-use super::local_frame::{try_calcチャンクの局所座標の位置, calc大域位置, try_calc世界の方向};
+use super::local_frame::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向};
 use super::query::世界の形への問い合わせ;
 use crate::static_shape::index::静的な子形状の候補;
 

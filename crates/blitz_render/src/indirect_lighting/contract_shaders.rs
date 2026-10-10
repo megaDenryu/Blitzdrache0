@@ -15,7 +15,7 @@
 //! ホットリロードの再コンパイルもここを通るため、装飾の付いていない頂点段でパイプラインが作られる経路が構造として存在しなくなる
 //! (参照: `crates/blitz_render/src/shader_set/position_invariant.rs`)。
 
-use crate::shader_set::{シェーダー一式, シェーダーError, try_位置の不変装飾を付ける};
+use crate::shader_set::{try_位置の不変装飾を付ける, シェーダーError, シェーダー一式};
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 
 #[derive(Debug, Clone)]

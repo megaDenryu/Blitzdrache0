@@ -3,7 +3,7 @@
 
 use super::super::run::実行;
 use super::{try_実行どうしで同じ数であることを課す, try_実行の数が期待どおりであることを課す};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 地形詳細段が変わったフレーム: 判定の名前 = 判定の名前::from定数("往復の実行で地形詳細段が変わったフレーム(これが無いと段変更時の読込判定は空振りである)");
 

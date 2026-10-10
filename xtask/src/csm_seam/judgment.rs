@@ -11,8 +11,8 @@ mod verdict_names;
 use super::band_map::距離区分の地図;
 use super::影画素数の下限;
 use crate::acceptance::判定Error;
-pub(in crate::csm_seam) use existing_boundary::{境界ごとに数える, 境界の実在, 対象から外した境界の文字列, check継ぎ目を見られる境界があること};
-pub(in crate::csm_seam) use luminance_step::{境界の段差, check実在する境界の輝度段差};
+pub(in crate::csm_seam) use existing_boundary::{check継ぎ目を見られる境界があること, 境界ごとに数える, 境界の実在, 対象から外した境界の文字列};
+pub(in crate::csm_seam) use luminance_step::{check実在する境界の輝度段差, 境界の段差};
 use verdict_names::{境界の近傍の判定名, 距離区分の受光画素の判定名, 距離区分の影の画素の判定名};
 
 pub(super) fn check全距離区分に影があること(地図: &距離区分の地図) -> Result<[usize; 4], 判定Error> {

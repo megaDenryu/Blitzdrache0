@@ -16,7 +16,7 @@ use super::child_origin::calc親ローカルでの子の原点;
 use super::error::接合の生成Error;
 use super::facing_frame::try_calc子から親への回転;
 use super::fit_check::try_噛み合いを確かめて子の倍率を決める;
-use super::parent_transform::{try_calc親の回転, calc親の変換};
+use super::parent_transform::{calc親の変換, try_calc親の回転};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 接合 {

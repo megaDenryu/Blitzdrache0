@@ -17,7 +17,7 @@
 
 use blitz_assembly::{据えた部品の番号, 接合の指示, 接合面上の位置, 法線方向のずらし, 部品ID};
 
-use super::frame_bay_spelling::{try_壁の外面の飾り取付の接合点名, try_calc接合点名, try_calc部品id};
+use super::frame_bay_spelling::{try_calc接合点名, try_calc部品id, try_壁の外面の飾り取付の接合点名};
 
 const 煙突セグメントの文字列: &str = "Mod_Frame_Chimney_Segment";
 const 壁面密着面の文字列: &str = "壁面密着面";

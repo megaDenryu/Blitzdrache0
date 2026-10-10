@@ -7,7 +7,7 @@
 
 use super::night_measure::夜の領域ごとの平均輝度;
 use super::night_region::{夜の判定領域の一覧, 夜の領域の期待};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 2つの条件の平均輝度が一致すると認める差。制定時(2026-08-11)の実測は、暗くならないはずの2領域も、
 /// 暗くするはずでない灯を足したときの領域も、小数点以下2桁まで完全に一致していた。

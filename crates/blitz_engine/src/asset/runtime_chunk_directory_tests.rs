@@ -1,5 +1,5 @@
 use super::{
-    runtime_scene_tests::静的シーンを作る, アセットID, アセットの実行時形式の読み書きError, try_シーンを実行時形式へ格納する, try_チャンク目録を実行時形式へ格納する, try_実行時形式からカタログを読む, try_実行時形式からチャンク目録を読む
+    runtime_scene_tests::静的シーンを作る, try_シーンを実行時形式へ格納する, try_チャンク目録を実行時形式へ格納する, try_実行時形式からカタログを読む, try_実行時形式からチャンク目録を読む, アセットID, アセットの実行時形式の読み書きError
 };
 use crate::streaming::チャンク目録;
 use crate::チャンク座標;

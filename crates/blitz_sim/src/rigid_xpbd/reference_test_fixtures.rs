@@ -7,7 +7,7 @@ use super::gyroscopic_treatment::ジャイロ項の扱い;
 use super::predictor::細分の予測器;
 use super::reference::{剛体の参照計算, 剛体の拘束の一覧};
 use super::substep_count::細分数;
-use crate::rigid_body::{主慣性, 主慣性と主軸, 剛体, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{主慣性, 主慣性と主軸, 剛体, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 use crate::xpbd::刻み幅;
 
 pub(super) const 判断8の刻み幅の秒: f32 = 1.0 / 480.0;

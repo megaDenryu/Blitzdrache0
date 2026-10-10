@@ -3,7 +3,7 @@
 //! 再帰でなく区間の山で回すのは、頂点が数千に及ぶ長い等値線でも呼び出しの深さに依らないためである。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{メートル, try_to単精度の無次元量};
+use blitz_math::{try_to単精度の無次元量, メートル};
 
 use super::倍精度の平面の位置の定義::倍精度の平面の位置;
 use super::等高線の定義::{等高線, 等高線の形};

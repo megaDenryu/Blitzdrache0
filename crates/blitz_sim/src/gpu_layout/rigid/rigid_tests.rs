@@ -7,7 +7,7 @@
 use blitz_math::{キログラム, メートル, メートル毎秒, ラジアン毎秒, ワールド, 位置, 角速度, 速度};
 
 use super::*;
-use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 use crate::rigid_xpbd::前の状態;
 
 const 剛体運動状態1件のバイト数の写し: usize = 64;

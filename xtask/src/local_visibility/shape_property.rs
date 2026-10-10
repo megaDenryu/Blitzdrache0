@@ -11,7 +11,7 @@
 
 use super::parse::形の行;
 use super::tolerance;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 判定できる形の名前。正本は`crates/blitz_app/src/reports/local_visibility.rs`が出す文字列である。
 const 判定できる形の名前: &str = "平面・段差・球・凹面のいずれか";

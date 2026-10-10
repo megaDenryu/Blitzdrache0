@@ -4,7 +4,7 @@
 
 use blitz_collision::dynamic_index::重なりうる形の対;
 
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 剛体の操作Error, 運動Kind};
+use crate::rigid_body::{剛体の台帳, 剛体の操作Error, 剛体の識別子, 運動Kind};
 
 /// 粗い選別を通過した、剛体2つの昇順の候補対。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

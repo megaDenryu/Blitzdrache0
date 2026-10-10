@@ -4,7 +4,7 @@
 use blitz_math::メートル;
 
 use super::index_fixture::{保管を組む, 東西に2棟を置いた保管, 衝突対象を作る};
-use super::index_probe_fixture::{候補を組へ落とす, 大域の位置, 東へ進む変位, calc選別};
+use super::index_probe_fixture::{calc選別, 候補を組へ落とす, 大域の位置, 東へ進む変位};
 use super::静的世界の候補の選別Error;
 use crate::world_query::問い合わせ完全性;
 use crate::チャンク座標;

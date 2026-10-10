@@ -11,7 +11,7 @@ pub use representative_match::判定結果;
 
 use super::heading;
 use super::parse::{報告, 統計行};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::report_heading::報告の見出し;
 
 /// 平面のベイク済み画像の統計の行が並ぶ本数。透過率・多重散乱・スカイビューの3枚ぶんである。

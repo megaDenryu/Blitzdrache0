@@ -8,7 +8,7 @@
 
 use super::super::rows::報告;
 use super::super::thresholds::定数環境の相対許容;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 定数環境の行: 判定の名前 = 判定の名前::from定数("報告の定数環境の行");
 const ばらつきの行数: 判定の名前 = 判定の名前::from定数("鏡面段ばらつきの行数");

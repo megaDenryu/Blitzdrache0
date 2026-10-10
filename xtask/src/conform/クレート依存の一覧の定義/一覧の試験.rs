@@ -77,9 +77,6 @@ fn 辿れるクレートは循環を止め開発用と組み立て用と外部�
     assert!(一覧.辿れるクレートを集める(&クレート名::from宣言の名前("missing")).is_empty());
     assert!(一覧.起点から辿る(&起点).find終点までの経路(&クレート名::from宣言の名前("dev_only")).is_none());
     assert!(一覧.起点から辿る(&起点).find終点までの経路(&クレート名::from宣言の名前("unrelated")).is_none());
-    let 経路 = 一覧
-        .起点から辿る(&起点)
-        .find終点までの経路(&クレート名::from宣言の名前("leaf"))
-        .map(|経路| 経路.iter().map(ToString::to_string).collect::<Vec<_>>());
+    let 経路 = 一覧.起点から辿る(&起点).find終点までの経路(&クレート名::from宣言の名前("leaf")).map(|経路| 経路.iter().map(ToString::to_string).collect::<Vec<_>>());
     assert_eq!(経路, Some(vec!["start".to_string(), "middle".to_string(), "leaf".to_string()]));
 }

@@ -40,5 +40,5 @@ pub use error::布の生成Error;
 pub use generate::try_from布の生成条件;
 pub use material::布の物性;
 pub use particle::粒子;
-pub use reference::{布の参照計算, 布の参照計算の条件, 布の参照計算Error, 曲げの違反の統計};
+pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計};
 pub use spec::{布の敷き方, 布の生成条件, 既定一辺粒子数};

@@ -4,7 +4,7 @@
 //! 平面のベイク済み画像と別に持つのは、参照する添字が3次元であり、4成分目が予約でなく代表透過率だからである。
 //! 代表透過率は散乱と許容の見方が違うため、散乱3成分の行とは別の行として出す。
 
-use blitz_render::atmosphere::{大気数学Error, try_空中遠近ボリュームのボクセル値, 空中遠近ボリュームの材料};
+use blitz_render::atmosphere::{try_空中遠近ボリュームのボクセル値, 大気数学Error, 空中遠近ボリュームの材料};
 
 use super::representative_line::代表行を出す;
 

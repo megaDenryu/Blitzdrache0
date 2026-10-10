@@ -4,7 +4,7 @@
 //! 収束を見るのは、検収がGPUの256標本を高い標本数のCPU参照と突き合わせるためである。収束していなければ、
 //! GPUとCPUの差が写しの誤りなのか標本数の違いなのか区別できない。
 
-use crate::distant_environment::derived::{try_反射率積分表のテクセル値, 反射率積分表の解像度, try_反射率積分表を焼く, calc法線と視線の余弦, 積分する, try_calc粗さ};
+use crate::distant_environment::derived::{calc法線と視線の余弦, try_calc粗さ, try_反射率積分表のテクセル値, try_反射率積分表を焼く, 反射率積分表の解像度, 積分する};
 
 /// 収束の参照に使う標本数。焼き上げの256に対して16倍を取る。
 const 高い標本数: u32 = 4096;

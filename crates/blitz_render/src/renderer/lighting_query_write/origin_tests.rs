@@ -9,7 +9,7 @@ mod fixture;
 
 use fixture::{クラスタ写像を作る, 平行移動メートル, 照明を作る, 視点を作る};
 
-use super::{照明問い合わせの書き込み内容, try_照明問い合わせの書き込み内容を組み立てる};
+use super::{try_照明問い合わせの書き込み内容を組み立てる, 照明問い合わせの書き込み内容};
 use crate::vulkan::lighting_query::{directional_bytes, local_bytes, 局所光レコード内容};
 
 #[test]

@@ -8,7 +8,7 @@
 //! 値0以外を含む選択と、容量を超える長さの選択は呼び出し元の作り方の誤りであり、
 //! 共有列を書き換えると他の対象まで壊れるため受理しない。
 
-use crate::visible_instance_selection::{可視ID列を読むパス数, 可視ID列Error};
+use crate::visible_instance_selection::{可視ID列Error, 可視ID列を読むパス数};
 
 /// 単一個体の対象が読む共有列の要素。唯一の個体を指す値である。
 const 共有列のID: u32 = 0;

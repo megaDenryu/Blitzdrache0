@@ -76,11 +76,11 @@ mod velocity_stage;
 
 pub use body_body_contact::剛体と剛体の接触拘束;
 pub use body_static_contact::剛体と静的世界の接触拘束;
-pub use broad_phase::{剛体どうしの候補対, try_剛体どうしの候補対を絞り込む};
+pub use broad_phase::{try_剛体どうしの候補対を絞り込む, 剛体どうしの候補対};
 pub use contact_batches::接触拘束の二つのバッチ;
 pub use contact_property::接触物性;
 pub use contact_thresholds::{
-    休止と判定する並進速度の閾値, 休止と判定する接触余白, 休止と判定する細分の本数の生成Error, 休止と判定する角速度の閾値, 休止と判定する連続静穏の時間, try_休止と判定する連続静穏の細分の本数, 反発を抑制する法線相対速度の閾値
+    try_休止と判定する連続静穏の細分の本数, 休止と判定する並進速度の閾値, 休止と判定する接触余白, 休止と判定する細分の本数の生成Error, 休止と判定する角速度の閾値, 休止と判定する連続静穏の時間, 反発を抑制する法線相対速度の閾値,
 };
 pub use friction_coefficient::摩擦係数;
 pub use generation_error::接触拘束の生成Error;
@@ -99,4 +99,4 @@ pub use static_friction::接触点集合の静止摩擦の仮の集計;
 pub use static_world_partner::静的世界の接触相手;
 pub use static_world_partner_id::静的世界の接触相手の識別子;
 pub use surface_property::表面物性;
-pub use velocity_stage::{接触の速度段階, 接触の速度段階の結果, calc接触点の法線の相対速度, 速度段階の参加点, 速度段階の接触点の条件};
+pub use velocity_stage::{calc接触点の法線の相対速度, 接触の速度段階, 接触の速度段階の結果, 速度段階の参加点, 速度段階の接触点の条件};

@@ -6,7 +6,7 @@
 
 use super::super::rows::報告;
 use super::super::thresholds::面境界の相対許容;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 見る種別。3つそろっていることも同時に確かめる。
 const 期待する統計の種別: [&str; 3] = ["拡散", "鏡面", "反射率積分表"];

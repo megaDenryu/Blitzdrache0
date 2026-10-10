@@ -9,7 +9,7 @@ use representative_match::check代表テクセル;
 
 use super::parse::報告;
 use super::thresholds::{期待する鍵の並び, 検証層が有効な語, 面境界の相対許容};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 鍵の判定の行数: 判定の名前 = 判定の名前::from定数("鍵の判定の行数");
 const 円盤対照で動いたテクセル: 判定の名前 = 判定の名前::from定数("太陽円盤放射輝度だけを変えた対で動いた遠方環境のテクセル(円盤を二重に計上している)");

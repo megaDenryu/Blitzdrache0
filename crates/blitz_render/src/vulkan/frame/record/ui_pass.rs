@@ -48,13 +48,7 @@ fn パスを積む<'a>(グラフ: &mut グラフ<'a>, 名前: &'static str, カ�
 fn 記録する(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力, 寸法: vk::Extent2D) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
-    let viewport = vk::Viewport::default()
-        .x(0.0)
-        .y(0.0)
-        .width(to_f32の寸法幅(寸法.width))
-        .height(to_f32の寸法幅(寸法.height))
-        .min_depth(0.0)
-        .max_depth(1.0);
+    let viewport = vk::Viewport::default().x(0.0).y(0.0).width(to_f32の寸法幅(寸法.width)).height(to_f32の寸法幅(寸法.height)).min_depth(0.0).max_depth(1.0);
     let viewport一覧 = [viewport];
     let 画面寸法バイト列 = to画面寸法プッシュ定数バイト列(寸法);
     let 頂点バッファ一覧 = [ui入力.頂点バッファ];

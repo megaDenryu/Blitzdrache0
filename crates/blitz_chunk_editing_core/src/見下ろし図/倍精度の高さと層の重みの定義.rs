@@ -2,7 +2,7 @@
 //! ブラウザ版はこれらを倍精度で持ち、単精度の高さと合計255の重みへ写すのは格子点へ書くときだけである。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{メートル, try_to単精度の無次元量};
+use blitz_math::{try_to単精度の無次元量, メートル};
 
 use crate::地表材質::正規化する前の層の重み;
 

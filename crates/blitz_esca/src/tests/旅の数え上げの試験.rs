@@ -14,7 +14,7 @@
 
 #![allow(clippy::expect_used)]
 
-use blitz_design_verification::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 数え上げの網羅性, try_領域から状態遷移モデルを組む};
+use blitz_design_verification::{try_領域から状態遷移モデルを組む, 探索が組んだ状態遷移モデルと網羅性, 探索の上限, 数え上げの網羅性};
 
 use super::旅の数え上げ::旅を数え上げる領域;
 

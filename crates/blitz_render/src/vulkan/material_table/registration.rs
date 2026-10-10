@@ -32,8 +32,7 @@ pub(in crate::vulkan::material_table) struct 材質登録簿 {
 impl 材質登録簿 {
     pub(in crate::vulkan::material_table) fn new() -> Self {
         Self {
-            束別: Vec::new(),
-            発番: 安定IDの発番::new(),
+            束別: Vec::new(), 発番: 安定IDの発番::new()
         }
     }
 

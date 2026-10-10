@@ -9,9 +9,7 @@
 
 use blitz_render::atmosphere::{単位方向, 太陽相対フレーム};
 use blitz_render::cube_image::calc向きから面と面内位置;
-use blitz_render::distant_environment::consume::{
-    calc垂直入射の反射率, calc拡散の取り分, calc粗さから縮小段の位置, calc粗さ対応の反射率, calc間接拡散の色, calc間接鏡面の色
-};
+use blitz_render::distant_environment::consume::{calc垂直入射の反射率, calc拡散の取り分, calc粗さから縮小段の位置, calc粗さ対応の反射率, calc間接拡散の色, calc間接鏡面の色};
 use blitz_render::distant_environment::derived::鏡面畳込みの解像度;
 
 use super::plates::板の宣言;

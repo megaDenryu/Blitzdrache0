@@ -2,7 +2,7 @@
 //! 単一個体のインスタンス群も可視判定と段選択の対象になるため、値0だけの列は本番で毎フレーム渡る。
 
 use super::shared_single_column::try_書き込み要求を受理する;
-use crate::visible_instance_selection::{可視ID列を読むパス数, 可視ID列Error};
+use crate::visible_instance_selection::{可視ID列Error, 可視ID列を読むパス数};
 
 /// 全パスへ現れるフレームはパス数ぶんの件数、一部のパスだけのフレームはその件数になる。どちらも中身は値0だけである。
 #[test]

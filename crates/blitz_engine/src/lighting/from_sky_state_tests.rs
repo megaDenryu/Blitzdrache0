@@ -6,7 +6,7 @@
 use blitz_math::{大域ワールド位置, 大域秒};
 
 use super::{try_天空状態をライティングへ写す, 既定ライティングを作る};
-use crate::sky::{世界の空の宣言, try_calc天空状態, 空と太陽の設定};
+use crate::sky::{try_calc天空状態, 世界の空の宣言, 空と太陽の設定};
 use crate::time::世界時刻;
 
 fn 天空状態を作る(一日内秒: f64) -> crate::sky::天空状態 {

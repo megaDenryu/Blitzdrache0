@@ -17,12 +17,7 @@ const 標本器つき: vk::DescriptorType = vk::DescriptorType::COMBINED_IMAGE_S
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
 
 /// 束縛の並び。今のフレームの色・履歴・動きベクトル・深度の順である。
-pub(super) const 束縛の宣言: 宣言した束縛List<4> = 宣言した束縛List::new([
-    (束縛番号::new(0), 標本, 画素段),
-    (束縛番号::new(1), 標本器つき, 画素段),
-    (束縛番号::new(2), 標本, 画素段),
-    (束縛番号::new(3), 標本, 画素段),
-]);
+pub(super) const 束縛の宣言: 宣言した束縛List<4> = 宣言した束縛List::new([(束縛番号::new(0), 標本, 画素段), (束縛番号::new(1), 標本器つき, 画素段), (束縛番号::new(2), 標本, 画素段), (束縛番号::new(3), 標本, 画素段)]);
 
 pub(super) struct 時間再構成のディスクリプタ {
     レイアウト: 宣言から作ったセットレイアウト<4>,

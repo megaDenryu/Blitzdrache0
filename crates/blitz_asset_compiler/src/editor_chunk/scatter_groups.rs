@@ -19,7 +19,7 @@ use super::source::散布の群ソース;
 use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::置いた個体の数;
 use crate::placement::deterministic_value::{用途, 零以上一未満};
-use crate::placement::{大きさの範囲, calc天頂まわりの回転};
+use crate::placement::{calc天頂まわりの回転, 大きさの範囲};
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::group_object;
 use blitz_terrain_bake::高さ格子;

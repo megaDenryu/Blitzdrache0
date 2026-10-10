@@ -11,7 +11,7 @@
 //! 収まることを、有限性の観測できる代理として置く(`judgment::夜を判定する`と同じ扱い)。
 
 use super::stats::領域別実測;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::damage_band::{calc割合, 飽和割合の上限, 黒潰れ割合の上限};
 
 const 破綻防止帯の判定領域の画素: 判定の名前 = 判定の名前::from定数("破綻防止帯の判定領域の画素");

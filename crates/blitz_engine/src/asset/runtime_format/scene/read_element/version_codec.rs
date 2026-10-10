@@ -4,9 +4,9 @@
 //! 3つを別々の引数で配らないのは、版6の材質の読み方へ版4のテクスチャの読み方を渡す組み合わせが、
 //! 呼び出し側の書き間違いだけで成立してしまうためである。
 
-use super::material_kind::{材質1件を読む工程, try_版5までの材質1件を読む, try_版6の材質1件を読む};
+use super::material_kind::{try_版5までの材質1件を読む, try_版6の材質1件を読む, 材質1件を読む工程};
 use super::static_shape::{try_版6までの静的物理形状を読む, try_版7の静的物理形状を読む, 静的物理形状の節を読む工程};
-use super::texture::{テクスチャを読む工程, try_版4までのテクスチャを読む, try_版5のテクスチャを読む};
+use super::texture::{try_版4までのテクスチャを読む, try_版5のテクスチャを読む, テクスチャを読む工程};
 
 #[derive(Clone, Copy)]
 pub(in crate::asset::runtime_format::scene) struct 版ごとの要素の読み方 {

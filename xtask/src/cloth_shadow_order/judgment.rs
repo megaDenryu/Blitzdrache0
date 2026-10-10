@@ -8,7 +8,7 @@
 
 use std::collections::HashSet;
 
-use crate::acceptance::{判定の名前, 判定Error, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 読み戻し画像};
 
 /// 布の色(0.55, 0.1, 0.12)を受け手の色と分ける差。受け手の板は緑一色のため、この差で2つは確実に分かれる。
 const 赤の突出しきい値: u16 = 20;

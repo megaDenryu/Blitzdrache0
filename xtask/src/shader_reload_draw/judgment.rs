@@ -3,7 +3,7 @@
 //! 成功の行を数えるのは、絵が動かないことだけでは「差し替えが1度も起きなかった実行」と区別できないためである。
 //! 行の文言は`crates/blitz_app/src/app/resource_wiring/hot_reload_check.rs`の出力と一致させている。
 
-use crate::acceptance::{判定の名前, 判定Error, 検収の1回の実行, 検収Error, 終了時報告, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定の名前, 検収Error, 検収の1回の実行, 終了時報告, 読み戻し画像};
 use crate::report_heading::報告の見出し;
 
 /// 差し替えが成立したときにアプリが1回だけ出す行。

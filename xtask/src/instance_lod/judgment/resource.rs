@@ -3,7 +3,7 @@
 //! 段が切り替わってもディスクI/OもGPU確保も起こさないという不変条件をこの3つで示す。段の立ち方は`tier`が見る。
 
 use super::実行;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 比べる実行: 判定の名前 = 判定の名前::from定数("GPU確保数を突き合わせる実行");
 

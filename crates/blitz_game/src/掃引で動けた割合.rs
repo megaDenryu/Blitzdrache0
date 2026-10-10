@@ -18,7 +18,7 @@ impl MValueObject for 動けた割合 {}
 /// 動けた割合として受理できない値の理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 動けた割合の生成Error {
-    範囲外,                               // 0以上1以下の有限値でない
+    範囲外,                              // 0以上1以下の有限値でない
     単精度へ狭められない(単位変換Error), // 倍精度の値を単精度へ狭めた結果が有限でない
 }
 

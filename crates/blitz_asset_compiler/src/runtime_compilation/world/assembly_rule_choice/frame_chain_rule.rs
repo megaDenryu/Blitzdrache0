@@ -13,7 +13,7 @@
 
 use blitz_assembly::{はめ口の指定, 一間四方の骨格の規則, 組み立て規則, 継ぎ足しの指定, 骨格へ張る床, 骨格へ継ぎ足すもの};
 
-use super::frame_bay_choice::{try_屋根を載せる候補, try_床を張る宣言, check接合点名, check部品識別子, 骨格の文字列};
+use super::frame_bay_choice::{check接合点名, check部品識別子, try_屋根を載せる候補, try_床を張る宣言, 骨格の文字列};
 use super::frame_wall_assignment::try_背面へ出窓と右面へ煙突を付ける一階のはめ口一覧;
 use super::frame_wall_assignment::{try_一階のはめ口一覧, try_二階のはめ口一覧, try_右のベイのはめ口一覧};
 use super::frame_wall_assignment::{try_左のベイのはめ口一覧, try_背面へ出窓を差し込む一階のはめ口一覧};

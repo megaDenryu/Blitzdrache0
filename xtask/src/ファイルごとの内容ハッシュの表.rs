@@ -22,7 +22,7 @@ use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 use blitz_file::{ディレクトリ名, 相対ファイルパス, 絶対ディレクトリパス};
 use std::collections::BTreeMap;
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 pub(crate) use 表のエラー::内容ハッシュの表の生成Error;
 pub(crate) use 食い違い::内容ハッシュの食い違い;

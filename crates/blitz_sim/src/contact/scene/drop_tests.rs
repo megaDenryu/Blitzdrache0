@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{キログラム, メートル, メートル毎秒毎秒, try_to単精度の無次元量, 秒, 速度};
+use blitz_math::{try_to単精度の無次元量, キログラム, メートル, メートル毎秒毎秒, 秒, 速度};
 
 use super::super::friction_coefficient::摩擦係数;
 use super::super::normal_tangential_system::試験の許容差の適用規則;

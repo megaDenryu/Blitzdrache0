@@ -16,7 +16,7 @@ mod judgment_tests;
 
 use super::gpu_time;
 use super::pass_count::生成パス数の列;
-use crate::acceptance::{判定の名前, 判定Error, 検収Error, 終了時報告};
+use crate::acceptance::{判定Error, 判定の名前, 検収Error, 終了時報告};
 
 /// 合成を切った実行に現れてはならない区間。どちらもこの段で足したパスの名前である。
 const 現れてはならない区間: [&str; 2] = ["空中遠近合成", "空中遠近生成"];

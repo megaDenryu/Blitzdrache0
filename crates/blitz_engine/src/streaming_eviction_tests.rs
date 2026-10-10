@@ -1,6 +1,6 @@
 use crate::streaming_chunk_world_fixture::{世界を作る, 後始末する, 試験メタデータ};
 use crate::streaming_coordinator_fixture::{常駐まで進める, 準備完了を待つ, 起動する, 進める};
-use crate::{ストリーミングメモリ量, try_calcチャンクメモリ量の見積, チャンク座標, 予算判定};
+use crate::{try_calcチャンクメモリ量の見積, ストリーミングメモリ量, チャンク座標, 予算判定};
 
 /// 常駐1件が数えるVRAM見積。読込中はVRAMを数えないため、見積で収容した集合が常駐へ揃った時点で上限を超えうる。
 fn 見積vramバイト数() -> u64 {

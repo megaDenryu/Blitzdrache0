@@ -16,7 +16,7 @@ use blitz_render::{レンダラー, 描画束ID, 描画束の影の出し方};
 
 use super::draw_bundle_ledger::束ごとの台帳の対;
 use crate::error::起動Error;
-use blitz_scene_conversion::{シーンを描画入力へ写す材料, try_to束の描画入力, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
+use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力};
 
 pub(super) const 遠景の束ID: 描画束ID = 描画束ID::new(1);
 
@@ -44,7 +44,11 @@ impl 永続束の状態 {
     /// 起動時に1度だけ、遠景のシーンと描画入力を受け取って登録する。シーンを預かるのと登録するのを同じ呼び出しで
     /// 行うのは、2つが別々に起きると旗とシーンが食い違うためである。
     pub(super) fn try_起動時に登録する(
-        &mut self, レンダラー: &mut レンダラー, 束ごとの台帳: &mut 束ごとの台帳の対, 登録一式: 可視材料とプリミティブ描画項目の登録, 遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>
+        &mut self,
+        レンダラー: &mut レンダラー,
+        束ごとの台帳: &mut 束ごとの台帳の対,
+        登録一式: 可視材料とプリミティブ描画項目の登録,
+        遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>,
     ) -> Result<(), 起動Error> {
         let (遠景シーン, 遠景入力) = match 遠景 {
             Some((シーン, 入力)) => (Some(シーン), Some(入力)),

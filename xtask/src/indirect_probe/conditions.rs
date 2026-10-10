@@ -3,7 +3,7 @@
 
 use super::run::注入の指定;
 use super::{band, judgment, parse, run};
-use crate::acceptance::{描画検収の実行環境, 検収の実行名, 検収Error};
+use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名};
 
 /// 破綻防止帯を測る実行の書き出しの基準名。
 const 破綻防止帯の実行名: 検収の実行名 = 検収の実行名::from定数("band");

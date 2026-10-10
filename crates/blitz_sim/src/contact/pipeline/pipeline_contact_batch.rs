@@ -13,7 +13,7 @@ use crate::contact::batch_builder::接触拘束のバッチの組み立て;
 use crate::contact::broad_phase::剛体どうしの候補対;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::contacting_body::接触に参加する剛体;
-use crate::contact::generation_margin::{接触生成の余白を導く形の運動, try_calc細分の運動から接触点集合の生成が読む長さ};
+use crate::contact::generation_margin::{try_calc細分の運動から接触点集合の生成が読む長さ, 接触生成の余白を導く形の運動};
 
 pub fn try_接触拘束の二つのバッチを構築する(
     品質と時間の構成値: &接触の品質と時間の構成値,

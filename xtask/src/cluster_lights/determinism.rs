@@ -12,7 +12,7 @@
 use blitz_file::絶対ファイルパス;
 
 use super::assignment;
-use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収の実行名, 検収Error, 終了時報告};
+use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収Error, 検収の実行名, 終了時報告};
 use crate::multi_light_world::{run, world};
 
 /// 最終フレームの書き出しの基準名。

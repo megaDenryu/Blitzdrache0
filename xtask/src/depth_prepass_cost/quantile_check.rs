@@ -16,7 +16,7 @@ mod quantile_check_tests;
 
 use super::intervals;
 use super::record::{一標本, 区間の観測};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 4桁で書かれた値どうしの比較であるため、食い違いは丸めの誤差でなく計算の誤りである。
 const 許容: f64 = 1.0e-9;

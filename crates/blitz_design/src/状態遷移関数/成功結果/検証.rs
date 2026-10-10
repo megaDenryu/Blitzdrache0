@@ -1,7 +1,7 @@
 use super::状態遷移成功結果;
 #[path = "検証/素材.rs"]
 mod 素材;
-use 素材::{検証用Event, 検証用Command, 検証用の状態, 検証用の状態遷移Parameter, 検証用の規則};
+use 素材::{検証用Command, 検証用Event, 検証用の状態, 検証用の状態遷移Parameter, 検証用の規則};
 
 #[test]
 fn 固定長配列の出来事を順序と所有権を保って返す() {

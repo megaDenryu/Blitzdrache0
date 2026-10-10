@@ -5,7 +5,7 @@
 
 use super::super::schedule::実行条件;
 use super::super::world;
-use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 書き出しの形式, 検収の実行名, 検収Error};
+use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 書き出しの形式, 検収Error, 検収の実行名};
 
 /// 撮る画像の別。1回の起動で1枚だけ撮る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

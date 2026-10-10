@@ -11,7 +11,7 @@ mod obstacle;
 mod obstacle_gltf_json;
 mod obstacle_shape;
 
-use blitz_asset_compiler::{夜の多光源の世界のソースのパス, try_高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元};
+use blitz_asset_compiler::{try_高さ格子を切り出す, 夜の多光源の世界のソースのパス, 高さ格子を格納する, 高さ格子諸元};
 use blitz_engine::チャンク座標;
 
 use crate::directory_source::{目録ソースを作る, 目録項目};

@@ -19,7 +19,7 @@ mod v6;
 mod v7;
 pub(super) mod write_element;
 
-use super::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを開く, 実行時アセットKind};
+use super::{try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::asset::scene_data::シーンデータ;
 
 pub fn try_シーンを実行時形式へ格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {

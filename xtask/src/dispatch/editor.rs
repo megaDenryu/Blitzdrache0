@@ -16,9 +16,7 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
         "building-outline-catalog" => Some(to終了コード(building_outline_catalog::try_建物外形カタログを書き出す(引数一覧))),
         "bake-building" => Some(bake_building::建物1棟を焼いて起動する(引数一覧)),
         "contract-export" => Some(to終了コード(contract_export::try_型契約を書き出す())),
-        "installer" => Some(to終了コード(
-            インストーラーの組み立ての材料::check揃っていること().and_then(|材料| 材料.try_インストーラーを組み立てる()),
-        )),
+        "installer" => Some(to終了コード(インストーラーの組み立ての材料::check揃っていること().and_then(|材料| 材料.try_インストーラーを組み立てる()))),
         "editor-smoke" => Some(エディターの画面の確かめ::checkエディターの画面()),
         "editor-terrain-rebake" => Some(エディターの地形の焼き直しの計測::エディターの地形の焼き直しを計測する(引数一覧)),
         _ => None,

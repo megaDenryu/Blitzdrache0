@@ -2,9 +2,9 @@
 //! 判定は5つ: 同一時刻の2回の導出の完全一致、日境界の循環、太陽方向の単位長、全出力の有限値、正午の最大と真夜中の最小。
 //! 各判定の中身は`row_check`(行ごと)、`series_check`(系列どうし)、`altitude_check`(高度)にある。
 
-use super::parse::{状態行, try_系列を取る};
+use super::parse::{try_系列を取る, 状態行};
 use super::{altitude_check, row_check, series_check};
-use crate::acceptance::{判定の名前, 判定Error, 検収Error};
+use crate::acceptance::{判定Error, 判定の名前, 検収Error};
 
 /// 検収が必ず含むことを求める代表時刻。
 const 必須の代表時刻: [&str; 4] = ["真夜中", "夜明け", "正午", "夕方"];

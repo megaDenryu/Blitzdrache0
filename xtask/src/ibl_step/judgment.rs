@@ -6,7 +6,7 @@
 use super::crossing::跨ぎ;
 use super::summary::領域の集計;
 use super::{control, scan};
-use crate::acceptance::{判定の名前, 判定Error, 描画検収の実行環境, 検収Error};
+use crate::acceptance::{判定Error, 判定の名前, 描画検収の実行環境, 検収Error};
 
 const 地面の集計: 判定の名前 = 判定の名前::from定数("固定領域の一覧の中の地面の集計");
 

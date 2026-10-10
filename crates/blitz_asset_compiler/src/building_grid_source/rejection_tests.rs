@@ -8,7 +8,7 @@
 use blitz_assembly::ベイ格子の生成Error;
 
 use super::error::建物の格子のソースエラー;
-use super::source_fixture::{原点の座標, 四面へ壁を入れた升目, 平壁を入れる, calc座標, 道具が作る初期の格子, 骨格だけの升目};
+use super::source_fixture::{calc座標, 原点の座標, 四面へ壁を入れた升目, 平壁を入れる, 道具が作る初期の格子, 骨格だけの升目};
 
 fn 升目の破れを取り出す(結果: Result<super::grid_definition::格子由来の建物定義, 建物の格子のソースエラー>) -> ベイ格子の生成Error {
     match 結果 {

@@ -6,7 +6,7 @@
 #[cfg(test)]
 mod roundtrip_tests;
 
-use super::super::{アセットの実行時形式の読み書きError, アセット形式版, try_実行時アセットを格納する, 実行時アセットKind};
+use super::super::{try_実行時アセットを格納する, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use super::multi_material_body;
 use super::read_element::版ごとの要素の読み方;
 use super::write_element::版ごとの要素の書き方;

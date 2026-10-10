@@ -8,7 +8,7 @@
 use super::bilinear;
 use crate::atmosphere::mapping::multiscatter_mapping::calc多重散乱のベイク済み画像の単位位置;
 use crate::atmosphere::mapping::unit_texel::単位位置からテクセル中心のuv;
-use crate::atmosphere::{多重散乱RGB, try_多重散乱のベイク済み画像を焼く, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
+use crate::atmosphere::{try_多重散乱のベイク済み画像を焼く, 多重散乱RGB, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
 pub struct 多重散乱表 {
     解像度: 大気のベイク済み画像の解像度,

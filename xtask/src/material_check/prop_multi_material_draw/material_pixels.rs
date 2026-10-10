@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 
-use crate::acceptance::{判定が比べる値, 判定の名前, 判定Error, 判定ErrorKind, 画素の横位置, 画素の縦位置, 読み戻し画像};
+use crate::acceptance::{判定Error, 判定ErrorKind, 判定が比べる値, 判定の名前, 画素の横位置, 画素の縦位置, 読み戻し画像};
 
 /// 隅として読む位置の、辺からの距離。境界の1画素は隣接パスの縁が乗りうるため内側へ寄せる。
 const 隅の内寄せ: usize = 3;

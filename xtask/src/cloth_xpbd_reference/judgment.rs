@@ -15,7 +15,7 @@
 
 use super::gpu_time::布の一刻みのGPU時間;
 use super::parse::参照比較の観測;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 位置の許容メートル: f64 = 1.0e-4;
 const 乗数の許容: f64 = 1.0e-6;

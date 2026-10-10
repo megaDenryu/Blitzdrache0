@@ -7,7 +7,7 @@
 //! 設計正本が第6段の検収へ求める「発行数とID数の一致」がこの検査である
 //! (参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「可視ID列の距離区分別の区間(4区分並べの後継)」)。
 
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::report_parse::{可視個体の選別の計数, 計数報告};
 
 pub fn check計数の整合(実行名: &str, 計数: &計数報告) -> Result<(), 判定Error> {

@@ -4,7 +4,7 @@
 
 use super::super::scan::地面の領域番号;
 use super::super::summary::領域の集計;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 /// 鏡の金属の領域の並び順。地面の次が金属の粗さの昇順であるため、その次が粗さ0の球である。
 const 鏡の金属の領域番号: usize = 1;

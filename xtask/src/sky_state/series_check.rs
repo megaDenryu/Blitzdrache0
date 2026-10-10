@@ -2,7 +2,7 @@
 //! 決定性は世界時刻を含む完全一致で、日境界の循環は世界時刻だけが違う一致で見る。
 
 use super::parse::{世界時刻の鍵, 状態行};
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 use crate::report_line_key::報告の行の鍵;
 
 /// 片方の行にしか無い鍵を文面へ出すときの語。

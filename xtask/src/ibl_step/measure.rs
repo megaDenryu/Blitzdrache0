@@ -8,7 +8,7 @@ use super::crossing::跨ぎ;
 use super::error::間引きの段差の計測Error;
 use super::summary::領域の集計;
 use super::{difference, record, run, summary};
-use crate::acceptance::{判定の名前, 判定Error, 圧縮前のHDR画像, 描画検収の実行環境};
+use crate::acceptance::{判定Error, 判定の名前, 圧縮前のHDR画像, 描画検収の実行環境};
 use crate::sample_world_region::固定領域;
 
 /// 1つの跨ぎを測るのに要る材料。引数の列が伸び続けるのを避けて1つに束ねる。

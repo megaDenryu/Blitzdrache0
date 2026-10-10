@@ -9,7 +9,7 @@
 //! `CameraVolumeRayMarchCS`。
 
 use super::aerial_condition::空中遠近観測条件;
-use crate::atmosphere::integration::aerial_march::{スライスあたりの標本区間数, 代表透過率へ丸める, try_視線を区間数ぶん積む};
+use crate::atmosphere::integration::aerial_march::{try_視線を区間数ぶん積む, スライスあたりの標本区間数, 代表透過率へ丸める};
 use crate::atmosphere::integration::skyview_step::視線の幾何;
 use crate::atmosphere::mapping::aerial_mapping::calc空中遠近ボリュームの画面位置;
 use crate::atmosphere::narrowing;

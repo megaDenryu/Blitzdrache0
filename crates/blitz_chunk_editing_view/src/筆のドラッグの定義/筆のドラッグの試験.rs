@@ -5,7 +5,7 @@ use blitz_chunk_editing_core::世界のファイル;
 use blitz_editor_core::開いている編集ファイル;
 
 use crate::筆の試験の段取り::{原点の編集中のチャンク, 平らなファイルを開く, 東の点, 造成のコマンドへ, 造成の種類の名前};
-use crate::{シフトキーの状態, 筆のドラッグ, 筆Kind, 筆の設定};
+use crate::{シフトキーの状態, 筆Kind, 筆のドラッグ, 筆の設定};
 
 fn 離したコマンドの造成の種類(ドラッグ: &mut 筆のドラッグ, 開いた: &開いている編集ファイル<世界のファイル>) -> Vec<&'static str> {
     let コマンド = 造成のコマンドへ(ドラッグ.try_離す(開いた).unwrap().unwrap());

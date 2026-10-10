@@ -7,7 +7,7 @@
 
 mod participant_lookup;
 
-use participant_lookup::{find予測, 予測を書き戻す, try_台帳から引く};
+use participant_lookup::{find予測, try_台帳から引く, 予測を書き戻す};
 
 use super::pipeline_body_rows::{接触の二つの参加者, 法線だけを同時に解く, 法線と接線の連立方程式を組む};
 use super::pipeline_error::接触の工程Error;

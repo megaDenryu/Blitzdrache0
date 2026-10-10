@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use blitz_display::表示の据え付けの定義::{再描画の要求, 有限の待ち時間};
 
-use crate::{お知らせ, お知らせの帯, お知らせKind};
+use crate::{お知らせ, お知らせKind, お知らせの帯};
 
 #[test]
 fn 新しいお知らせは前のお知らせを置き換える() {

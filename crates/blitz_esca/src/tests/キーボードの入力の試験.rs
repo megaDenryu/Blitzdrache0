@@ -21,10 +21,6 @@ fn 入力解釈_単一方向キーで該当方角へ歩く意図になる() {
 
 #[test]
 fn 入力解釈_相反するキー同時押しは相殺されて静止になる() {
-    let 入力 = キーボード歩行入力::default()
-        .with上を押しているか(true)
-        .with下を押しているか(true)
-        .with左を押しているか(true)
-        .with右を押しているか(true);
+    let 入力 = キーボード歩行入力::default().with上を押しているか(true).with下を押しているか(true).with左を押しているか(true).with右を押しているか(true);
     assert_eq!(入力.to旅行者の意図(), 旅行者の意図Command::静止);
 }

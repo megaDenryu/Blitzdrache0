@@ -6,14 +6,14 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::surface_layer_textures::{エンジン材質名, 地表層のタイル, 地表層テクスチャ集, try_地表層テクスチャ集を実行時形式へ格納する};
+use blitz_engine::surface_layer_textures::{try_地表層テクスチャ集を実行時形式へ格納する, エンジン材質名, 地表層のタイル, 地表層テクスチャ集};
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::error::地表層テクスチャ集のコンパイルError;
 use super::layer_assignment::地表材質の層割当;
 use super::tile_directory::地表層タイルの置き場;
 use crate::loader::image_decode::try_画像のバイト列をrgba8へ復号する;
-use crate::texture_storage::{テクスチャ格納の方式, try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, 材質テクスチャ役割};
+use crate::texture_storage::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
 
 pub struct コンパイル済み地表層テクスチャ集 {
     pub 実行時バイト列: Vec<u8>,

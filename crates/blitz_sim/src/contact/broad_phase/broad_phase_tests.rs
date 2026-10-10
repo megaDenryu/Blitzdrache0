@@ -4,9 +4,9 @@ use blitz_collision::dynamic_index::{動く形の空間索引, 箱に持たせ�
 use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{キログラム, クォータニオン, メートル, ローカル, 位置, 大域ワールド位置};
 
-use super::candidate_filter::{剛体どうしの候補対, try_剛体どうしの候補対を絞り込む};
+use super::candidate_filter::{try_剛体どうしの候補対を絞り込む, 剛体どうしの候補対};
 use crate::contact::query_origin::{大域原点に相対な直方体, 衝突の問い合わせの基準原点};
-use crate::rigid_body::{剛体の台帳, 剛体の状態の変更, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の状態の変更, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 fn 直方体を作る(中心x: f32, 半分の長さ: f32) -> 任意姿勢の直方体 {
     let 中心 = 位置::<ローカル>::new(メートル::new(中心x), メートル::new(0.0), メートル::new(0.0));

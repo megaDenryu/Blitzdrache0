@@ -8,8 +8,8 @@ use super::pipeline_solver::接触の解法ソルバー;
 use super::substep_predict::細分の動的剛体;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島;
-use crate::contact::velocity_stage::{接触の速度段階の結果, calc接触点の法線の相対速度};
-use crate::rigid_body::{剛体, 剛体の識別子, 剛体の操作Error, 運動状態};
+use crate::contact::velocity_stage::{calc接触点の法線の相対速度, 接触の速度段階の結果};
+use crate::rigid_body::{剛体, 剛体の操作Error, 剛体の識別子, 運動状態};
 use crate::rigid_xpbd::姿勢自由度の参加者;
 
 impl 接触の解法ソルバー {

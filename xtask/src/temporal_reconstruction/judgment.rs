@@ -6,7 +6,7 @@
 //! (`参照: _doc/設計/時間再構成.md`「検収戦略(判断g)」の3)。
 
 use super::observation::観測;
-use crate::acceptance::{判定の名前, 判定Error};
+use crate::acceptance::{判定Error, 判定の名前};
 
 const 二実行のダイジェスト: 判定の名前 = 判定の名前::from定数("同じ条件の2実行の再構成後のダイジェスト");
 

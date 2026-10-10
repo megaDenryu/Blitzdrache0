@@ -14,7 +14,7 @@ use super::image_size::画像の寸法;
 use super::projection::射影の復元;
 use super::same_surface_tolerance::同一面の許容倍率;
 use super::view_displacement::ビュー空間の変位;
-use super::view_position::{カメラからの奥行き, calc画素が覆う幅, 画素中心の位置を復元する};
+use super::view_position::{calc画素が覆う幅, カメラからの奥行き, 画素中心の位置を復元する};
 
 /// 中央差分を採る軸。縦は画面の下向きが正である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

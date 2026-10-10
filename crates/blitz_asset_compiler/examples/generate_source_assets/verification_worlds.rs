@@ -8,8 +8,8 @@ use blitz_asset_compiler::ソースルート;
 use blitz_file::絶対ディレクトリパス;
 
 use crate::{
-    chunk_world, night_lights_world, part_frame_row_world, part_house_row_world, part_tree_row_world, smoke_assets, stone_hut_world, surface_layer_tiles, terrain_visual_world, terrain_world, texture_compression_world, vegetation_world,
-    village_world, try_ディレクトリを作る,
+    chunk_world, night_lights_world, part_frame_row_world, part_house_row_world, part_tree_row_world, smoke_assets, stone_hut_world, surface_layer_tiles, terrain_visual_world, terrain_world, texture_compression_world, try_ディレクトリを作る,
+    vegetation_world, village_world,
 };
 
 pub(crate) fn try_検証用の世界のソースを書き出す(ソースルート: &ソースルート) -> Result<(), String> {

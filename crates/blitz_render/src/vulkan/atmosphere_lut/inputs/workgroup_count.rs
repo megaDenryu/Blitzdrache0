@@ -27,7 +27,7 @@ pub(in crate::vulkan::atmosphere_lut) fn calc計算の班数(形: 大気のベ�
 
 #[cfg(test)]
 mod tests {
-    use super::{大気のベイク済み画像の形, calc計算の班数};
+    use super::{calc計算の班数, 大気のベイク済み画像の形};
 
     #[test]
     fn 空中遠近は横縦だけへ班を並べる() {

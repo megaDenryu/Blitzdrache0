@@ -1,5 +1,5 @@
 use crate::streaming_chunk_world_fixture::{世界を作る, 後始末する};
-use crate::streaming_coordinator_fixture::{常駐まで進める, calc見積量, calc読込バイト数, 起動する, 進める};
+use crate::streaming_coordinator_fixture::{calc見積量, calc読込バイト数, 常駐まで進める, 起動する, 進める};
 use crate::{ストリーミングメモリ量, チャンク座標, 予算判定};
 
 fn 優先度退避を取り出す(判定: &予算判定) -> (チャンク座標, Vec<チャンク座標>) {

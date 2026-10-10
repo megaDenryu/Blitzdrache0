@@ -10,7 +10,7 @@ use super::super::batch_builder::接触拘束のバッチの組み立て;
 use super::super::body_static_contact::剛体と静的世界の接触拘束;
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::super::contacting_body::接触に参加する剛体;
-use super::super::generation_margin::{接触生成の余白を導く形の運動, try_calc細分の運動から接触点集合の生成が読む長さ};
+use super::super::generation_margin::{try_calc細分の運動から接触点集合の生成が読む長さ, 接触生成の余白を導く形の運動};
 use super::super::material_id::材質の識別子;
 use super::super::minimum_thickness::形の最小の厚み;
 use super::super::query_origin::衝突の問い合わせの基準原点;
