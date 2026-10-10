@@ -36,12 +36,12 @@ impl チャンクの矩形 {
     }
 
     /// 東西と南北それぞれのチャンク数。矩形の検査を通った後は1以上である。
-    pub(super) fn 東方向のチャンク数(&self) -> Result<u32, 高さ場のコンパイルError> {
-        calc最小と最大のチャンク数(self.最小.x(), self.最大.x())
+    pub(super) fn try_東方向のチャンク数(&self) -> Result<u32, 高さ場のコンパイルError> {
+        try_calc最小と最大のチャンク数(self.最小.x(), self.最大.x())
     }
 
-    pub(super) fn 南方向のチャンク数(&self) -> Result<u32, 高さ場のコンパイルError> {
-        calc最小と最大のチャンク数(self.最小.z(), self.最大.z())
+    pub(super) fn try_南方向のチャンク数(&self) -> Result<u32, 高さ場のコンパイルError> {
+        try_calc最小と最大のチャンク数(self.最小.z(), self.最大.z())
     }
 
     fn check欠けが無いこと(&self, 既出: &HashSet<チャンク座標>) -> Result<(), 高さ場のコンパイルError> {
@@ -56,6 +56,6 @@ impl チャンクの矩形 {
     }
 }
 
-fn calc最小と最大のチャンク数(最小: i32, 最大: i32) -> Result<u32, 高さ場のコンパイルError> {
+fn try_calc最小と最大のチャンク数(最小: i32, 最大: i32) -> Result<u32, 高さ場のコンパイルError> {
     最大.checked_sub(最小).and_then(|差| u32::try_from(差).ok()).and_then(|差| 差.checked_add(1)).ok_or(高さ場のコンパイルError::格子点数が表現できない)
 }

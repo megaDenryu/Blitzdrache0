@@ -5,7 +5,7 @@
 //! (文字列は`crates/blitz_engine/src/height_field/stable_id.rs`が持ち、ここはそれを参照する)。
 //! 高さ場はチャンク目録に載らない。チャンク目録が1つの座標へ1つのアセットIDしか持てず、高さ場が矩形全体を1枚で覆うためである。
 
-use crate::{チャンクの高さ格子ソース, 高さ場アセットをコンパイルする};
+use crate::{チャンクの高さ格子ソース, try_高さ場アセットをコンパイルする};
 use blitz_engine::height_field::世界の高さ場の安定IDの文字列;
 use blitz_engine::アセットID;
 
@@ -14,7 +14,7 @@ use super::compilation::実行時アセットのコンパイル;
 impl 実行時アセットのコンパイル {
     pub(super) fn 高さ場を焼いて登録する(&mut self, チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<(), crate::実行時アセットのコンパイルError> {
         let id = アセットID::try_new(世界の高さ場の安定IDの文字列).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
-        let 結果 = 高さ場アセットをコンパイルする(チャンクごとのソース一覧).map_err(|誤り| crate::実行時アセットのコンパイルError::ソースが不正(format!("{id}: {誤り}")))?;
+        let 結果 = try_高さ場アセットをコンパイルする(チャンクごとのソース一覧).map_err(|誤り| crate::実行時アセットのコンパイルError::ソースが不正(format!("{id}: {誤り}")))?;
         let 実行時パス = self.出力ルート.try_アセットを書き出す(&id, &結果.実行時バイト列).map_err(crate::実行時アセットのコンパイルError::入出力に失敗)?;
         self.実行時カタログ.詳細を登録する(id, 実行時パス, 結果.ソース依存一覧, 結果.メタデータ);
         Ok(())

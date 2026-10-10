@@ -24,24 +24,24 @@ impl<'パス> エディターチャンクソースのファイル<'パス> {
         Self { ファイル }
     }
 
-    pub(super) fn 本文を読む(&self) -> Result<String, アセットのコンパイルError> {
+    pub(super) fn try_本文を読む(&self) -> Result<String, アセットのコンパイルError> {
         self.ファイル.try_文字列として読む().map_err(|原因| self.to読み込み失敗のError(原因.to_string()))
     }
 
     /// 本文を版の型として解析する。失敗の文字列をこの1箇所へ集めるため、版ごとに書き分けない。
-    pub(super) fn 版の型として解析する<版の型: for<'本文> Deserialize<'本文>>(&self, 本文: &str) -> Result<版の型, アセットのコンパイルError> {
+    pub(super) fn try_版の型として解析する<版の型: for<'本文> Deserialize<'本文>>(&self, 本文: &str) -> Result<版の型, アセットのコンパイルError> {
         serde_json::from_str(本文).map_err(|原因| self.to読み込み失敗のError(format!("JSONが不正である: {原因}")))
     }
 
     /// 本文が名乗る形式版を読む。どの版の型で解析するかを決めるのに先立って要る、ただ1つの欄である。
-    pub(super) fn 形式版を読む(&self, 本文: &str) -> Result<u32, アセットのコンパイルError> {
-        let 宣言: 形式版の宣言 = self.版の型として解析する(本文)?;
+    pub(super) fn try_形式版を読む(&self, 本文: &str) -> Result<u32, アセットのコンパイルError> {
+        let 宣言: 形式版の宣言 = self.try_版の型として解析する(本文)?;
         Ok(宣言.形式版)
     }
 
     /// このファイルと同じディレクトリに並ぶ素材のファイル。区切り文字や親へ遡る名前は、
     /// ソースディレクトリの外を指す経路になるため型付きの失敗にする。
-    pub(super) fn 直下の相対パスを解決する(&self, 相対: &str) -> Result<絶対ファイルパス, アセットのコンパイルError> {
+    pub(super) fn try_直下の相対パスを解決する(&self, 相対: &str) -> Result<絶対ファイルパス, アセットのコンパイルError> {
         let 名前 = ファイル名::try_new(相対.to_string()).map_err(|理由| self.to読み込み失敗のError(format!("素材の名前が不正である: {相対}: {理由}")))?;
         Ok(self.ファイル.入っているディレクトリ().相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(名前)))
     }

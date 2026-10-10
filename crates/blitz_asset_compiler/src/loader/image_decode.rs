@@ -11,7 +11,7 @@ use thiserror::Error;
 #[error("画像のバイト列をRGBA8へ復号できない: {0}")]
 pub struct 画像の復号Error(String);
 
-pub(crate) fn 画像のバイト列をrgba8へ復号する(バイト列: &[u8]) -> Result<テクスチャデータ, 画像の復号Error> {
+pub(crate) fn try_画像のバイト列をrgba8へ復号する(バイト列: &[u8]) -> Result<テクスチャデータ, 画像の復号Error> {
     let 復号画像 = image::load_from_memory(バイト列).map_err(|誤り| 画像の復号Error(誤り.to_string()))?.into_rgba8();
     let (幅, 高さ) = 復号画像.dimensions();
     Ok(テクスチャデータ { 幅, 高さ, rgba8: 復号画像.into_raw() })

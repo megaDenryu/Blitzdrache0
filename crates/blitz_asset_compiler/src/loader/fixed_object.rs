@@ -15,7 +15,7 @@ use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(crate) fn 固定物の描画対象を読み込む(
+    pub(crate) fn try_固定物の描画対象を読み込む(
         &self,
         id: &アセットID,
         所有チャンク: チャンク座標,
@@ -23,13 +23,13 @@ impl ソースアセットのコンパイル係<'_> {
         ローカルからワールド: 変換<ローカル, ワールド>,
     ) -> Result<(描画対象データ, Vec<PathBuf>), アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
-        let 開いた文書 = document::文書を開く(パス)?;
+        let 開いた文書 = document::try_文書を開く(パス)?;
         let 対象メッシュ = 開いた文書.document.meshes().next().ok_or(アセットのコンパイルError::メッシュなし)?;
         if 対象メッシュ.primitives().next().is_none() {
             return Err(アセットのコンパイルError::プリミティブなし);
         }
-        let 材質スロット = material_slots::解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式())?;
-        let メッシュ実体 = mesh::メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
+        let 材質スロット = material_slots::try_解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式())?;
+        let メッシュ実体 = mesh::try_メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
         let mut 参照ファイル一覧 = 開いた文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);
         let 描画対象 = 描画対象データ::new(描画対象ID::new(描画対象番号), 所有チャンク, ローカルからワールド, 描画形状::通常メッシュ(メッシュ実体), 材質スロット.材質集合);

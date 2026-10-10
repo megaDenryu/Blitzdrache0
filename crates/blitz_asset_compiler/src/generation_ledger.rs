@@ -30,7 +30,7 @@ mod rebake_tally;
 mod 生成台帳のファイルの定義;
 
 pub use content_hash::内容ハッシュ;
-pub use dependency_digest::calc今回の宣言と依存の内容ハッシュ;
+pub use dependency_digest::try_calc今回の宣言と依存の内容ハッシュ;
 pub use error::生成台帳の読み書きError;
 pub use heading::生成台帳の見出し;
 pub use ledger::{チャンクの焼き直し判定, 生成台帳};

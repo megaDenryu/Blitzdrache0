@@ -16,7 +16,7 @@ pub(super) struct 焼く原型 {
     pub(super) 大きさの範囲: 大きさの範囲,
 }
 
-pub(super) fn 植生定義の識別子から焼く原型を引く(植生定義識別子: &植生定義ID) -> Result<焼く原型, アセットのコンパイルError> {
+pub(super) fn try_植生定義の識別子から焼く原型を引く(植生定義識別子: &植生定義ID) -> Result<焼く原型, アセットのコンパイルError> {
     let 定義 = 識別子から植生定義を参照する(植生定義識別子).ok_or_else(|| アセットのコンパイルError::エディター散布不正(format!("未知の植生定義ID: {植生定義識別子}(正本に在るのは{})", 正本に在る植生定義の文字列())))?;
     match 定義.実体 {
         植生の実体::原型を散らす(識別) => Ok(焼く原型 {
@@ -37,7 +37,7 @@ fn 正本に在る植生定義の文字列() -> String {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use super::植生定義の識別子から焼く原型を引く;
+    use super::try_植生定義の識別子から焼く原型を引く;
     use crate::runtime_compilation::植生定義ID;
 
     fn 識別子を作る(文字列: &str) -> 植生定義ID {
@@ -46,13 +46,13 @@ mod tests {
 
     #[test]
     fn 正本に在る針葉樹は原型として引ける() {
-        let 引いた = 植生定義の識別子から焼く原型を引く(&識別子を作る("conifer")).unwrap();
+        let 引いた = try_植生定義の識別子から焼く原型を引く(&識別子を作る("conifer")).unwrap();
         assert_eq!(引いた.原型の安定識別子.文字列を返す(), "editor_conifer");
     }
 
     #[test]
     fn 未知の植生定義idは型付きエラーで拒む() {
-        let 結果 = 植生定義の識別子から焼く原型を引く(&識別子を作る("存在しない木"));
+        let 結果 = try_植生定義の識別子から焼く原型を引く(&識別子を作る("存在しない木"));
         assert!(結果.is_err());
     }
 }

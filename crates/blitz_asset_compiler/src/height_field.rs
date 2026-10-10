@@ -11,6 +11,6 @@ mod error;
 mod height_field_tests;
 mod sample_layout;
 
-pub use assemble::チャンクごとの高さ格子から高さ場を組み立てる;
-pub use compile::{コンパイル済み高さ場, 高さ場アセットをコンパイルする};
+pub use assemble::try_チャンクごとの高さ格子から高さ場を組み立てる;
+pub use compile::{コンパイル済み高さ場, try_高さ場アセットをコンパイルする};
 pub use error::高さ場のコンパイルError;

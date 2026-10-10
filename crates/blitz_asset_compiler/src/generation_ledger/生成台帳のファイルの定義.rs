@@ -33,7 +33,7 @@ impl 生成台帳のファイル {
         self.0.try_文字列として読む().ok().map(生成台帳の本文::from読み取った文字列)
     }
 
-    pub(super) fn 台帳の本文を書く(&self, 本文: &生成台帳の本文) -> Result<(), 生成台帳の読み書きError> {
+    pub(super) fn try_台帳の本文を書く(&self, 本文: &生成台帳の本文) -> Result<(), 生成台帳の読み書きError> {
         self.0.try_一時ファイル経由で書き込む(本文.文字列().as_bytes()).map_err(|誤り| 生成台帳の読み書きError::ファイルの書き出しに失敗した {
             ファイル: self.0.clone(),
             事由: 誤り.to_string(),

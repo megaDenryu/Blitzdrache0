@@ -14,7 +14,7 @@ use blitz_engine::{アセットID, チャンク座標};
 
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::height_grid::高さ格子を読み込む;
+use crate::height_grid::try_高さ格子を読み込む;
 use crate::placement::原型と置き方の指定;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
@@ -23,7 +23,7 @@ impl ソースアセットのコンパイル係<'_> {
         &self, id: &アセットID, 所有チャンク: チャンク座標, 群一覧: &[原型と置き方の指定]
     ) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
-        let 格子 = 高さ格子を読み込む(パス)?;
+        let 格子 = try_高さ格子を読み込む(パス)?;
         let 組み立て = self.見本の集落のシーンを組み立てる(&格子, 所有チャンク, パス.外部の道具へ渡すパス().to_path_buf(), 群一覧)?;
         コンパイル済みシーン::try_組み立てたシーンから焼く(組み立て)
     }

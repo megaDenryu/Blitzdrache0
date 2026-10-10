@@ -7,7 +7,7 @@ use crate::error::アセットのコンパイルError;
 use super::super::document::開いた文書;
 use super::super::skin::関節解決;
 
-pub(super) fn プリミティブのスキン属性を取り出す(
+pub(super) fn try_プリミティブのスキン属性を取り出す(
     文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 関節解決: &関節解決, 頂点数: usize
 ) -> Result<Vec<スキン頂点属性>, アセットのコンパイルError> {
     let 読み取り器 = プリミティブ.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
@@ -19,10 +19,10 @@ pub(super) fn プリミティブのスキン属性を取り出す(
         return Err(アセットのコンパイルError::解析失敗("JOINTS_0/WEIGHTS_0の要素数が頂点数と一致しない".to_string()));
     }
 
-    旧ジョイント一覧.into_iter().zip(ウェイト一覧).map(|(旧添字組, ウェイト)| 新添字組へ変換する(旧添字組, ウェイト, 関節解決)).collect()
+    旧ジョイント一覧.into_iter().zip(ウェイト一覧).map(|(旧添字組, ウェイト)| try_新添字組へ変換する(旧添字組, ウェイト, 関節解決)).collect()
 }
 
-fn 新添字組へ変換する(旧添字組: [u16; 4], ウェイト: [f32; 4], 関節解決: &関節解決) -> Result<スキン頂点属性, アセットのコンパイルError> {
+fn try_新添字組へ変換する(旧添字組: [u16; 4], ウェイト: [f32; 4], 関節解決: &関節解決) -> Result<スキン頂点属性, アセットのコンパイルError> {
     let mut 新添字組 = [0u16; 4];
     for (出力, &旧添字) in 新添字組.iter_mut().zip(旧添字組.iter()) {
         let 旧添字usize = usize::from(旧添字);

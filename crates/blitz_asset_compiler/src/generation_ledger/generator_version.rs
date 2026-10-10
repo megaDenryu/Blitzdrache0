@@ -20,7 +20,7 @@ impl 生成器の版 {
         self.0
     }
 
-    pub const fn 世界の生成器の版へ写す(self) -> Result<blitz_engine::世界の生成器の版, blitz_engine::アセットの実行時形式の読み書きError> {
+    pub const fn try_世界の生成器の版へ写す(self) -> Result<blitz_engine::世界の生成器の版, blitz_engine::アセットの実行時形式の読み書きError> {
         blitz_engine::世界の生成器の版::try_new(self.0)
     }
 

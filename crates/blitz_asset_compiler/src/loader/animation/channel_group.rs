@@ -8,7 +8,7 @@ use super::super::document::開いた文書;
 use super::super::skin::関節解決;
 use super::property;
 
-pub(super) fn ジョイントチャンネル一覧を取り出す(
+pub(super) fn try_ジョイントチャンネル一覧を取り出す(
     文書: &開いた文書,
     アニメーション: &gltf::Animation<'_>,
     関節解決: &関節解決,
@@ -23,7 +23,7 @@ pub(super) fn ジョイントチャンネル一覧を取り出す(
         };
 
         let 読み取り器 = チャンネル.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
-        property::プロパティを反映する(読み取り器, チャンネル.target().property(), チャンネル.sampler().interpolation(), &mut 一覧[ジョイント添字])?;
+        property::try_プロパティを反映する(読み取り器, チャンネル.target().property(), チャンネル.sampler().interpolation(), &mut 一覧[ジョイント添字])?;
     }
 
     Ok(一覧)

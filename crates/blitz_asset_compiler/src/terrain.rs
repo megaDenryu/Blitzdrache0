@@ -8,7 +8,7 @@ use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 use crate::assembled_scene::組み立てたシーン;
 use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
-use crate::height_grid::高さ格子を読み込む;
+use crate::height_grid::try_高さ格子を読み込む;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::同居植生の指定;
@@ -26,7 +26,7 @@ const 検収の地面のベースカラー係数: [f32; 4] = [1.0, 1.0, 1.0, 1.0
 impl ソースアセットのコンパイル係<'_> {
     pub fn 地形チャンクをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標, 同居植生: Option<&同居植生の指定>) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
-        let 格子 = 高さ格子を読み込む(パス)?;
+        let 格子 = try_高さ格子を読み込む(パス)?;
         let 組み立て = self.地形のシーンを組み立てる(&格子, 所有チャンク, パス.外部の道具へ渡すパス().to_path_buf(), 同居植生)?;
         コンパイル済みシーン::try_組み立てたシーンから焼く(組み立て)
     }

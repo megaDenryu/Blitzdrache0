@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used)]
 #![allow(non_snake_case)]
 
-use blitz_asset_compiler::高さ格子を読み込む;
+use blitz_asset_compiler::try_高さ格子を読み込む;
 use editor_server::{ソースアセット書き出しコマンド, チャンクの高さ編集, プロジェクト保管庫, 世界ソース出力先, 出力世界名};
 
 fn 書き出す(一時: &crate::common::一時プロジェクト) {
@@ -20,7 +20,7 @@ fn 書き出す(一時: &crate::common::一時プロジェクト) {
 
 fn チャンクを読み込む(一時: &crate::common::一時プロジェクト, x: i32, z: i32) -> blitz_asset_compiler::高さ格子 {
     let ファイル = 一時.リポジトリルート().ソースルート().宣言したパス().エディターの世界().チャンクの高さ格子(&format!("editor_terrain_x{x}_z{z}")).unwrap();
-    高さ格子を読み込む(&ファイル).unwrap()
+    try_高さ格子を読み込む(&ファイル).unwrap()
 }
 
 #[test]

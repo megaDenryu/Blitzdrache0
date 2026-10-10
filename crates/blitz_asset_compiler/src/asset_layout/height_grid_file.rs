@@ -10,7 +10,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::error::アセットの配置Error;
 use crate::generation_ledger::{内容ハッシュ, 生成台帳の読み書きError};
-use crate::height_grid::{高さ格子を読み込む, 高さ格子ファイルの読み込みError};
+use crate::height_grid::{try_高さ格子を読み込む, 高さ格子ファイルの読み込みError};
 use blitz_terrain_bake::高さ格子;
 
 #[repr(transparent)]
@@ -32,7 +32,7 @@ impl 高さ格子のファイル {
     }
 
     pub fn try_読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
-        高さ格子を読み込む(&self.0)
+        try_高さ格子を読み込む(&self.0)
     }
 
     /// チャンク目録ソースの1行がこのファイルを指すときに書く名前。目録の1行は目録の並ぶディレクトリからの名前でチャンクのソースを指す。

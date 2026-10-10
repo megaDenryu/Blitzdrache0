@@ -6,18 +6,18 @@ use std::path::PathBuf;
 
 use blitz_engine::テクスチャデータ;
 
-use super::image_decode::画像のバイト列をrgba8へ復号する;
+use super::image_decode::try_画像のバイト列をrgba8へ復号する;
 use crate::error::アセットのコンパイルError;
 
 use super::document::開いた文書;
-use super::file::外部ファイルを読む;
+use super::file::try_外部ファイルを読む;
 
 /// 戻り値の2番目は、外部画像ファイルを読んだ場合のそのパス(参照ファイル一覧用)。
 pub(super) fn デコードする(文書: &開いた文書, テクスチャ: &gltf::Texture<'_>) -> Result<(テクスチャデータ, Option<PathBuf>), アセットのコンパイルError> {
     let 画像 = テクスチャ.source();
     let (バイト列, 参照パス) = 画像バイト列を取り出す(文書, &画像)?;
 
-    let 復号済み = 画像のバイト列をrgba8へ復号する(&バイト列).map_err(|誤り| アセットのコンパイルError::画像デコード失敗(誤り.to_string()))?;
+    let 復号済み = try_画像のバイト列をrgba8へ復号する(&バイト列).map_err(|誤り| アセットのコンパイルError::画像デコード失敗(誤り.to_string()))?;
     Ok((復号済み, 参照パス))
 }
 
@@ -27,7 +27,7 @@ fn 画像バイト列を取り出す(文書: &開いた文書, 画像: &gltf::im
             if uri.starts_with("data:") {
                 return Err(アセットのコンパイルError::未対応画像形式);
             }
-            let (バイト列, パス) = 外部ファイルを読む(&文書.基準ディレクトリ, uri)?;
+            let (バイト列, パス) = try_外部ファイルを読む(&文書.基準ディレクトリ, uri)?;
             Ok((バイト列, Some(パス)))
         }
         gltf::image::Source::View { view, .. } => {

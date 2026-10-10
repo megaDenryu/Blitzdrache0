@@ -12,7 +12,7 @@ use super::error::接合点の読み取りError;
 const 接合点のキー: &str = "接合点";
 
 /// extrasが無い、または接合点のキーが無いときは空の並びを返す。
-pub(super) fn 接合点の宣言の並びを取り出す(ノード: &gltf::Node<'_>) -> Result<Vec<Value>, 接合点の読み取りError> {
+pub(super) fn try_接合点の宣言の並びを取り出す(ノード: &gltf::Node<'_>) -> Result<Vec<Value>, 接合点の読み取りError> {
     let Some(宣言の文字列) = ノード.extras().as_ref() else {
         return Ok(Vec::new());
     };

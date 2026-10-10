@@ -8,7 +8,7 @@ mod write;
 #[path = "height_grid/高さ格子ファイルの読み込みエラーの定義.rs"]
 mod 高さ格子ファイルの読み込みエラーの定義;
 
-pub use read::高さ格子を読み込む;
+pub use read::try_高さ格子を読み込む;
 pub use write::高さ格子を格納する;
 pub use 高さ格子ファイルの読み込みエラーの定義::高さ格子ファイルの読み込みError;
 

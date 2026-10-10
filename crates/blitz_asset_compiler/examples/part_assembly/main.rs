@@ -60,7 +60,7 @@ fn try_突き合わせを走らせる(正解表のパス: &str, 部品のパス�
     let 正解表のファイル = 絶対ファイルパス::try_from起動引数(正解表のパス).map_err(|誤り| 誤り.to_string())?;
     let 正解表 = 組み立ての正解表のファイル::new(&正解表のファイル).try_正解表を読み取る().map_err(|誤り| 誤り.to_string())?;
     let パス一覧 = 部品のパス一覧.iter().map(絶対ファイルパス::try_from起動引数).collect::<Result<Vec<_>, _>>().map_err(|誤り| 誤り.to_string())?;
-    let カタログ = 部品カタログの読み込み係::fromファイルの並び(&パス一覧).組み上げる().map_err(|誤り| 誤り.to_string())?;
+    let カタログ = 部品カタログの読み込み係::fromファイルの並び(&パス一覧).try_組み上げる().map_err(|誤り| 誤り.to_string())?;
     let 手順 = try_正解表の識別子から手順を選ぶ(正解表.組み立ての識別子())?;
     let 根の配置 = 個体配置::try_new([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).map_err(|誤り| 誤り.to_string())?;
     let 配置表 = 展開器::fromカタログ(カタログ).try_手順を展開する(&手順, 根の配置).map_err(|誤り| 誤り.to_string())?;
@@ -78,7 +78,7 @@ fn try_境界箱を全件読む(パス一覧: &[絶対ファイルパス]) -> Re
     for パス in パス一覧 {
         let ファイル = 部品のglTFのファイル::new(パス);
         let 識別子 = ファイル.try_to部品id().map_err(|誤り| 誤り.to_string())?;
-        let 箱 = ファイル.境界箱を読み取る().map_err(|誤り| 誤り.to_string())?;
+        let 箱 = ファイル.try_境界箱を読み取る().map_err(|誤り| 誤り.to_string())?;
         表.insert(識別子.文字列().to_string(), 箱);
     }
     Ok(表)

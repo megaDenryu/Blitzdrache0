@@ -7,7 +7,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use blitz_asset_compiler::{地表材質の重み格子を読み込む, 高さ格子を読み込む};
+use blitz_asset_compiler::{地表材質の重み格子を読み込む, try_高さ格子を読み込む};
 use tower::ServiceExt;
 
 #[tokio::test]
@@ -40,7 +40,7 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
         assert_eq!(ソース["建物の格子一覧"], serde_json::json!([]));
         assert_eq!(ソース["散布の群一覧"], serde_json::json!([]));
         let 素材の置き場 = ソースのファイル.入っているディレクトリ();
-        let 格子 = 高さ格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["高さ格子"].as_str().unwrap())).unwrap();
+        let 格子 = try_高さ格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["高さ格子"].as_str().unwrap())).unwrap();
         assert_eq!(格子.諸元().格子点数(), 3);
         let 重み格子 = 地表材質の重み格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["地表材質の重み格子"].as_str().unwrap())).unwrap();
         assert_eq!(重み格子.諸元().一辺の標本数(), 格子.諸元().格子点数());

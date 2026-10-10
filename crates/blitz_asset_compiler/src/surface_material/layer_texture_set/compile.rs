@@ -12,7 +12,7 @@ use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 use super::error::地表層テクスチャ集のコンパイルError;
 use super::layer_assignment::地表材質の層割当;
 use super::tile_directory::地表層タイルの置き場;
-use crate::loader::image_decode::画像のバイト列をrgba8へ復号する;
+use crate::loader::image_decode::try_画像のバイト列をrgba8へ復号する;
 use crate::texture_storage::{テクスチャ格納の方式, テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, 材質テクスチャ役割};
 
 pub struct コンパイル済み地表層テクスチャ集 {
@@ -49,7 +49,7 @@ pub fn 地表層テクスチャ集アセットをコンパイルする(
 
 /// タイルの絵は人の目に見える色であるため、格納形式の選択はベースカラーの役割で決める。
 fn タイル1枚を焼く(材質名: &エンジン材質名, バイト列: &[u8], 格納の方式: テクスチャ格納の方式) -> Result<地表層のタイル, 地表層テクスチャ集のコンパイルError> {
-    let 原寸 = 画像のバイト列をrgba8へ復号する(バイト列).map_err(|原因| 地表層テクスチャ集のコンパイルError::タイル画像の復号に失敗 {
+    let 原寸 = try_画像のバイト列をrgba8へ復号する(バイト列).map_err(|原因| 地表層テクスチャ集のコンパイルError::タイル画像の復号に失敗 {
         材質名: 材質名.to_string(),
         原因: 原因.to_string(),
     })?;

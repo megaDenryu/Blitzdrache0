@@ -14,14 +14,14 @@ use crate::error::アセットのコンパイルError;
 use super::document::開いた文書;
 use super::skin::関節解決;
 
-pub(super) fn アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, アセットのコンパイルError> {
+pub(super) fn try_アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, アセットのコンパイルError> {
     文書
         .document
         .animations()
         .enumerate()
         .map(|(添字, アニメーション)| {
             let 名前 = アニメーション.name().map(str::to_string).unwrap_or_else(|| format!("animation_{添字}"));
-            let ジョイントチャンネル一覧 = channel_group::ジョイントチャンネル一覧を取り出す(文書, &アニメーション, 関節解決, ジョイント数)?;
+            let ジョイントチャンネル一覧 = channel_group::try_ジョイントチャンネル一覧を取り出す(文書, &アニメーション, 関節解決, ジョイント数)?;
             let 継続秒 = calc継続秒(&ジョイントチャンネル一覧);
             Ok(アニメーションクリップ {
                 名前, 継続秒, ジョイントチャンネル一覧

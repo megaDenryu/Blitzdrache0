@@ -46,7 +46,7 @@ impl 実行時アセットのコンパイル {
     pub(super) fn 台帳を見ながら対象一覧を焼く(&mut self, 対象一覧: &[コンパイル対象]) -> Result<対象一覧を焼いた結果, crate::実行時アセットのコンパイルError> {
         let 文字列 = self.to焼き方の指定().to文字列();
         let 見出し = 生成台帳の見出し::try_from実行中の生成器(self.種の由来, &文字列).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
-        self.実行時カタログ.set世界の由来(見出し.世界の由来().map_err(crate::実行時アセットのコンパイルError::ソースが不正)?);
+        self.実行時カタログ.set世界の由来(見出し.try_世界の由来().map_err(crate::実行時アセットのコンパイルError::ソースが不正)?);
         let 仕上がり一覧 = self.対象一覧を並列に仕上げる(対象一覧, 見出し)?;
         let mut 今回の台帳 = 生成台帳::from見出し(見出し);
         let mut 判定一覧 = Vec::with_capacity(仕上がり一覧.len());

@@ -8,9 +8,9 @@ use blitz_file::絶対ディレクトリパス;
 
 use crate::error::アセットのコンパイルError;
 
-use super::file::外部ファイルを読む;
+use super::file::try_外部ファイルを読む;
 
-pub(super) fn バッファ一覧を解決する(
+pub(super) fn try_バッファ一覧を解決する(
     文書: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>
 ) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), アセットのコンパイルError> {
     let mut 結果 = Vec::with_capacity(文書.buffers().len());
@@ -22,7 +22,7 @@ pub(super) fn バッファ一覧を解決する(
                 if uri.starts_with("data:") {
                     return Err(アセットのコンパイルError::未対応バッファ形式);
                 }
-                let (バイト列, パス) = 外部ファイルを読む(基準ディレクトリ, uri)?;
+                let (バイト列, パス) = try_外部ファイルを読む(基準ディレクトリ, uri)?;
                 参照パス一覧.push(パス);
                 バイト列
             }

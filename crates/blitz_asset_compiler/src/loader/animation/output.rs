@@ -2,7 +2,7 @@
 
 use crate::error::アセットのコンパイルError;
 
-pub(super) fn 平行移動出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, アセットのコンパイルError>
+pub(super) fn try_平行移動出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, アセットのコンパイルError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
@@ -12,7 +12,7 @@ where
     }
 }
 
-pub(super) fn スケール出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, アセットのコンパイルError>
+pub(super) fn try_スケール出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, アセットのコンパイルError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
@@ -22,7 +22,7 @@ where
     }
 }
 
-pub(super) fn 回転出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 4]>, アセットのコンパイルError>
+pub(super) fn try_回転出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 4]>, アセットのコンパイルError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {

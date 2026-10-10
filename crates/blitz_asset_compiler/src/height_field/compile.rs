@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_engine::height_field::try_高さ場を実行時形式へ格納する;
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
-use super::assemble::チャンクごとの高さ格子から高さ場を組み立てる;
+use super::assemble::try_チャンクごとの高さ格子から高さ場を組み立てる;
 use super::error::高さ場のコンパイルError;
 use crate::asset_layout::チャンクの高さ格子ソース;
 
@@ -19,14 +19,14 @@ pub struct コンパイル済み高さ場 {
     pub メタデータ: アセットメタデータ,
 }
 
-pub fn 高さ場アセットをコンパイルする(チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<コンパイル済み高さ場, 高さ場のコンパイルError> {
+pub fn try_高さ場アセットをコンパイルする(チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<コンパイル済み高さ場, 高さ場のコンパイルError> {
     let mut 格子一覧 = Vec::with_capacity(チャンクごとのソース一覧.len());
     let mut ソース依存一覧 = Vec::with_capacity(チャンクごとのソース一覧.len());
     for ソース in チャンクごとのソース一覧 {
         格子一覧.push(ソース.try_読み込む()?);
         ソース依存一覧.push(ソース.依存一覧へ載せるパス());
     }
-    let 高さ場 = チャンクごとの高さ格子から高さ場を組み立てる(&格子一覧)?;
+    let 高さ場 = try_チャンクごとの高さ格子から高さ場を組み立てる(&格子一覧)?;
     Ok(コンパイル済み高さ場 {
         実行時バイト列: try_高さ場を実行時形式へ格納する(&高さ場)?,
         ソース依存一覧,

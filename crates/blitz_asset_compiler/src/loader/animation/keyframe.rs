@@ -7,7 +7,7 @@ use blitz_engine::補間Kind;
 use crate::error::アセットのコンパイルError;
 
 /// CUBICSPLINEは判断42により型付きエラーで拒否する。
-pub(super) fn 補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, アセットのコンパイルError> {
+pub(super) fn try_補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, アセットのコンパイルError> {
     match 補間 {
         gltf::animation::Interpolation::Linear => Ok(補間Kind::線形),
         gltf::animation::Interpolation::Step => Ok(補間Kind::ステップ),

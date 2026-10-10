@@ -45,8 +45,8 @@ impl 生成台帳の本文 {
         Self(文字列)
     }
 
-    pub(super) fn 解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {
-        parse::台帳のテキストを解析する(&self.0)
+    pub(super) fn try_解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {
+        parse::try_台帳のテキストを解析する(&self.0)
     }
 
     /// 書き出す側だけが文字列へ戻す。ファイルへ書く1箇所のための口である。

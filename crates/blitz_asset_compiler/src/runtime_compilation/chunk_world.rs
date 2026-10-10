@@ -31,7 +31,7 @@ impl 実行時アセットのコンパイル {
         for 項目 in 項目一覧 {
             let ソースのファイル = 目録ソースの置き場.try_目録が指すチャンクのソース(項目.ソース相対パス()).map_err(|誤り| 誤り.to_string())?;
             let 高さ格子 = if matches!(チャンクのソース種別, super::source_kind::ソースKind::エディターチャンク) {
-                crate::editor_chunk::エディターチャンクソース::ファイルから読む(&ソースのファイル).map_err(|誤り| 誤り.to_string())?.高さ格子のファイル().clone()
+                crate::editor_chunk::エディターチャンクソース::try_ファイルから読む(&ソースのファイル).map_err(|誤り| 誤り.to_string())?.高さ格子のファイル().clone()
             } else {
                 ソースのファイル.clone()
             };

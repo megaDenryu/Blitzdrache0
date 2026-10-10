@@ -15,16 +15,16 @@ use crate::texture_storage::{テクスチャ格納の方式, テクスチャ格�
 use super::document::開いた文書;
 use super::texture_decode;
 
-pub(super) fn マテリアルを取り出す(
+pub(super) fn try_マテリアルを取り出す(
     文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 格納の方式: テクスチャ格納の方式
 ) -> Result<(金属粗さPBRデータ, Vec<PathBuf>), アセットのコンパイルError> {
     let マテリアル = プリミティブ.material();
     let pbr = マテリアル.pbr_metallic_roughness();
     let mut 参照ファイル一覧 = Vec::new();
 
-    let ベースカラー = 情報から取り出す(文書, pbr.base_color_texture(), &mut 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::ベースカラー)?;
-    let 金属粗さ = 情報から取り出す(文書, pbr.metallic_roughness_texture(), &mut 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::金属粗さ)?;
-    let 法線マップ = 法線情報から取り出す(文書, マテリアル.normal_texture(), &mut 参照ファイル一覧, 格納の方式)?;
+    let ベースカラー = try_情報から取り出す(文書, pbr.base_color_texture(), &mut 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::ベースカラー)?;
+    let 金属粗さ = try_情報から取り出す(文書, pbr.metallic_roughness_texture(), &mut 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::金属粗さ)?;
+    let 法線マップ = try_法線情報から取り出す(文書, マテリアル.normal_texture(), &mut 参照ファイル一覧, 格納の方式)?;
 
     Ok((
         金属粗さPBRデータ {
@@ -39,7 +39,7 @@ pub(super) fn マテリアルを取り出す(
     ))
 }
 
-fn 情報から取り出す(
+fn try_情報から取り出す(
     文書: &開いた文書,
     情報: Option<gltf::texture::Info<'_>>,
     参照ファイル一覧: &mut Vec<PathBuf>,
@@ -49,10 +49,10 @@ fn 情報から取り出す(
     let Some(情報) = 情報 else {
         return Ok(None);
     };
-    焼いて参照を足す(文書, &情報.texture(), 参照ファイル一覧, 格納の方式, 役割).map(Some)
+    try_焼いて参照を足す(文書, &情報.texture(), 参照ファイル一覧, 格納の方式, 役割).map(Some)
 }
 
-fn 法線情報から取り出す(
+fn try_法線情報から取り出す(
     文書: &開いた文書,
     情報: Option<gltf::material::NormalTexture<'_>>,
     参照ファイル一覧: &mut Vec<PathBuf>,
@@ -61,10 +61,10 @@ fn 法線情報から取り出す(
     let Some(情報) = 情報 else {
         return Ok(None);
     };
-    焼いて参照を足す(文書, &情報.texture(), 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::法線マップ).map(Some)
+    try_焼いて参照を足す(文書, &情報.texture(), 参照ファイル一覧, 格納の方式, 材質テクスチャ役割::法線マップ).map(Some)
 }
 
-fn 焼いて参照を足す(
+fn try_焼いて参照を足す(
     文書: &開いた文書,
     テクスチャ: &gltf::Texture<'_>,
     参照ファイル一覧: &mut Vec<PathBuf>,

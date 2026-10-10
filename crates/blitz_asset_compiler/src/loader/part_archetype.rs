@@ -24,14 +24,14 @@ impl ソースアセットのコンパイル係<'_> {
     /// 材質スロットの語彙を全段のプリミティブから作るのは、遠距離段が近距離段の材質の一部だけを使う形を許すためである。
     pub fn 部品の原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットのコンパイルError> {
         let パス = self.安定idが指すソースのファイルを参照する(id)?;
-        let 文書 = document::文書を開く(パス)?;
+        let 文書 = document::try_文書を開く(パス)?;
         if 文書.document.meshes().next().is_none() {
             return Err(アセットのコンパイルError::部品にメッシュが1つも無い);
         }
-        let 材質スロット = material_slots::解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
+        let 材質スロット = material_slots::try_解決する(&文書, 文書.document.meshes(), self.テクスチャ格納の方式())?;
         let mut 段一覧 = Vec::new();
         for メッシュ in 文書.document.meshes() {
-            段一覧.push(mesh::メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);
+            段一覧.push(mesh::try_メッシュデータを取り出す(&文書, &メッシュ, None, &材質スロット.語彙)?);
         }
         let mut 参照ファイル一覧 = 文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);

@@ -31,7 +31,7 @@ impl 段の描画条件 {
 }
 
 /// 段番号は文書が並べたメッシュの順であり、先頭が最詳細段である。
-pub(super) fn 全段が同じ描画条件かを検査する(document: &gltf::Document) -> Result<(), アセットのコンパイルError> {
+pub(super) fn try_全段が同じ描画条件かを検査する(document: &gltf::Document) -> Result<(), アセットのコンパイルError> {
     let mut 先頭段の条件: Option<段の描画条件> = None;
     for (段番号, メッシュ) in document.meshes().enumerate() {
         for プリミティブ in メッシュ.primitives() {
@@ -40,13 +40,13 @@ pub(super) fn 全段が同じ描画条件かを検査する(document: &gltf::Doc
                 先頭段の条件 = Some(条件);
                 continue;
             };
-            段と先頭を突き合わせる(段番号, 先頭, 条件)?;
+            try_段と先頭を突き合わせる(段番号, 先頭, 条件)?;
         }
     }
     Ok(())
 }
 
-fn 段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画条件, 条件: 段の描画条件) -> Result<(), アセットのコンパイルError> {
+fn try_段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画条件, 条件: 段の描画条件) -> Result<(), アセットのコンパイルError> {
     if 先頭.マテリアル番号 != 条件.マテリアル番号 {
         return Err(アセットのコンパイルError::原型の段間マテリアル不一致 { 段番号 });
     }
