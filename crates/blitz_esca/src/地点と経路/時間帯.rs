@@ -18,7 +18,7 @@ impl MParameter for 閉じている時間帯Parameter {}
 impl MValueObject for 閉じている時間帯Parameter {}
 
 impl 閉じている時間帯Parameter {
-    pub fn 生成する(始まり: 世界の時刻, 終わり: 世界の時刻) -> Self {
+    pub fn new(始まり: 世界の時刻, 終わり: 世界の時刻) -> Self {
         Self { 始まり, 終わり }
     }
 
@@ -31,7 +31,7 @@ impl 閉じている時間帯Parameter {
     }
 
     /// 始まりが終わりより前であることを確かめて閉じている時間帯を作る。長さ0の時間帯は、閉じてすぐ開く予定であり何も表さないため拒む。
-    pub fn 検証する(self) -> Result<閉じている時間帯, 閉じている時間帯の生成Error> {
+    pub fn try_into閉じている時間帯(self) -> Result<閉じている時間帯, 閉じている時間帯の生成Error> {
         if self.始まり >= self.終わり {
             return Err(閉じている時間帯の生成Error::始まりが終わりより前でない {
                 始まり: self.始まり, 終わり: self.終わり

@@ -30,7 +30,7 @@ impl MParameter for 区域Parameter {}
 impl MValueObject for 区域Parameter {}
 
 impl 区域Parameter {
-    pub fn 生成する(頂点一覧: Vec<区域の頂点>) -> Self {
+    pub fn new(頂点一覧: Vec<区域の頂点>) -> Self {
         Self { 頂点一覧 }
     }
 
@@ -39,8 +39,8 @@ impl 区域Parameter {
     }
 
     /// 頂点の並びが単純多角形であることを確かめて区域を作る。
-    pub fn 検証する(self) -> Result<区域, 単純多角形の生成Error> {
-        let 頂点一覧 = self.頂点一覧.iter().map(区域の頂点::平面の点へ広げる).collect();
+    pub fn try_into区域(self) -> Result<区域, 単純多角形の生成Error> {
+        let 頂点一覧 = self.頂点一覧.iter().map(区域の頂点::to平面の点).collect();
         Ok(区域 {
             多角形: 単純多角形::検証する(頂点一覧)?
         })
@@ -48,7 +48,7 @@ impl 区域Parameter {
 }
 
 impl 区域の頂点 {
-    pub fn 生成する(東: メートル, 北: メートル) -> Self {
+    pub fn new(東: メートル, 北: メートル) -> Self {
         Self { 東, 北 }
     }
 
@@ -60,7 +60,7 @@ impl 区域の頂点 {
         self.北
     }
 
-    fn 平面の点へ広げる(&self) -> 平面の点 {
+    fn to平面の点(&self) -> 平面の点 {
         平面の点 {
             東: 大域メートル::メートルから広げる(self.東),
             北: 大域メートル::メートルから広げる(self.北),

@@ -16,7 +16,7 @@ impl M不変Data for 区域の辺の番号 {}
 impl MValueObject for 区域の辺の番号 {}
 
 impl 区域の辺の番号 {
-    pub const fn 生成する(始まりの頂点の番号: usize) -> Self {
+    pub const fn new(始まりの頂点の番号: usize) -> Self {
         Self(始まりの頂点の番号)
     }
 
@@ -36,7 +36,7 @@ impl M不変Data for 通り口の指定 {}
 impl MValueObject for 通り口の指定 {}
 
 impl 通り口の指定 {
-    pub fn 生成する(片方の区域の辺: 区域の辺の番号, もう片方の区域の辺: 区域の辺の番号) -> Self {
+    pub fn new(片方の区域の辺: 区域の辺の番号, もう片方の区域の辺: 区域の辺の番号) -> Self {
         Self {
             片方の区域の辺, もう片方の区域の辺
         }
@@ -62,7 +62,7 @@ impl M不変Data for 区域の辺の所在 {}
 impl MValueObject for 区域の辺の所在 {}
 
 impl 区域の辺の所在 {
-    pub fn 生成する(地点: 地点の識別子, 辺: 区域の辺の番号) -> Self {
+    pub fn new(地点: 地点の識別子, 辺: 区域の辺の番号) -> Self {
         Self { 地点, 辺 }
     }
 
@@ -99,7 +99,7 @@ impl M不変Data for 確かめた通り口 {}
 impl MValueObject for 確かめた通り口 {}
 
 impl 確かめた通り口 {
-    pub(super) fn 生成する(経路: 経路の識別子, 一方の辺: 区域の辺の所在, もう一方の辺: 区域の辺の所在, 開閉の対象: 通り口の開閉の対象) -> Self {
+    pub(super) fn new(経路: 経路の識別子, 一方の辺: 区域の辺の所在, もう一方の辺: 区域の辺の所在, 開閉の対象: 通り口の開閉の対象) -> Self {
         Self {
             経路, 一方の辺, もう一方の辺, 開閉の対象
         }
@@ -119,7 +119,7 @@ impl 確かめた通り口 {
     }
 
     /// その辺から通り口を抜けた先の地点。その辺がこの通り口の片側でなければ無しである。
-    pub fn その辺から抜けた先(&self, 辺: &区域の辺の所在) -> Option<&地点の識別子> {
+    pub fn find辺から抜けた先(&self, 辺: &区域の辺の所在) -> Option<&地点の識別子> {
         if &self.一方の辺 == 辺 {
             Some(&self.もう一方の辺.地点)
         } else if &self.もう一方の辺 == 辺 {

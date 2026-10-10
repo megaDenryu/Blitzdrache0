@@ -20,7 +20,7 @@ impl M不変Data for 地点 {}
 impl MValueObject for 地点 {}
 
 impl 地点 {
-    pub fn 区域で生成する(区域: 区域) -> Self {
+    pub fn from区域(区域: 区域) -> Self {
         Self { 区域 }
     }
 

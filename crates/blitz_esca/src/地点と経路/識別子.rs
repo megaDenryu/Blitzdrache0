@@ -23,7 +23,7 @@ impl MValueObject for 地点の識別子 {}
 
 impl 地点の識別子 {
     /// 地図が自分の中から取り出した図式の識別子を包む。呼ぶのは地図だけである。
-    pub(super) fn 確かめた図式の識別子から作る(識別子: 地点Id) -> Self {
+    pub(super) fn from確かめた図式の識別子(識別子: 地点Id) -> Self {
         Self(識別子)
     }
 
@@ -60,7 +60,7 @@ impl MValueObject for 経路の識別子 {}
 
 impl 経路の識別子 {
     /// 地図が自分の中から取り出した図式の識別子を包む。呼ぶのは地図と開閉の規則だけである(モジュールの冒頭を見る)。
-    pub(super) fn 確かめた図式の識別子から作る(識別子: 経路Id) -> Self {
+    pub(super) fn from確かめた図式の識別子(識別子: 経路Id) -> Self {
         Self(識別子)
     }
 

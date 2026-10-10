@@ -21,7 +21,7 @@ impl M不変Data for 経路の積み荷 {}
 impl MValueObject for 経路の積み荷 {}
 
 impl 経路の積み荷 {
-    pub fn 生成する(種類: 経路の種類, 通り口: 通り口の指定, 予定: 経路の開閉の予定) -> Self {
+    pub fn new(種類: 経路の種類, 通り口: 通り口の指定, 予定: 経路の開閉の予定) -> Self {
         Self { 種類, 通り口, 予定 }
     }
 

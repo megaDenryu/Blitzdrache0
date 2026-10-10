@@ -23,19 +23,19 @@ impl MUninterpretedInput for キーボード歩行入力 {}
 impl MRawInput for キーボード歩行入力 {}
 
 impl キーボード歩行入力 {
-    pub fn 上を押しているかを置き換えた入力(self, 押しているか: bool) -> Self {
+    pub fn with上を押しているか(self, 押しているか: bool) -> Self {
         Self { 上: 押しているか, ..self }
     }
 
-    pub fn 下を押しているかを置き換えた入力(self, 押しているか: bool) -> Self {
+    pub fn with下を押しているか(self, 押しているか: bool) -> Self {
         Self { 下: 押しているか, ..self }
     }
 
-    pub fn 左を押しているかを置き換えた入力(self, 押しているか: bool) -> Self {
+    pub fn with左を押しているか(self, 押しているか: bool) -> Self {
         Self { 左: 押しているか, ..self }
     }
 
-    pub fn 右を押しているかを置き換えた入力(self, 押しているか: bool) -> Self {
+    pub fn with右を押しているか(self, 押しているか: bool) -> Self {
         Self { 右: 押しているか, ..self }
     }
 
@@ -74,8 +74,8 @@ impl キーボード歩行入力 {
     }
 
     /// キーの押下状態から旅行者の歩行の意図を導く。向きが導けなければ静止である。
-    pub fn 歩行入力を解釈する(&self) -> 旅行者の意図Command {
-        match 歩行方向::キー入力から導く(self) {
+    pub fn to旅行者の意図(&self) -> 旅行者の意図Command {
+        match 歩行方向::fromキー入力(self) {
             Some(方向) => 旅行者の意図Command::歩く { 方向 },
             None => 旅行者の意図Command::静止,
         }
@@ -83,4 +83,4 @@ impl キーボード歩行入力 {
 }
 
 // 歩行入力を解釈する が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<キーボード歩行入力, 旅行者の意図Command> = M解釈関数::生成する(キーボード歩行入力::歩行入力を解釈する);
+const _: M解釈関数<キーボード歩行入力, 旅行者の意図Command> = M解釈関数::生成する(キーボード歩行入力::to旅行者の意図);
