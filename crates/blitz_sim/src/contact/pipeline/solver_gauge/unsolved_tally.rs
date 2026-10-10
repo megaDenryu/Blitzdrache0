@@ -9,18 +9,10 @@
 use crate::contact::normal_tangential_system::相補条件を満たす有効集合を探した結末;
 
 /// 粘着の候補が解けずに退避した延べ数と、そのうち表現の精度が不足した延べ数。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default)]
 pub(in crate::contact::pipeline) struct 解けなかった結末の数え {
     延べ数: usize,
     表現の精度が不足した延べ数: usize,
-}
-
-impl Default for 解けなかった結末の数え {
-    fn default() -> Self {
-        Self {
-            延べ数: 0, 表現の精度が不足した延べ数: 0
-        }
-    }
 }
 
 impl 解けなかった結末の数え {

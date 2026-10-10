@@ -12,22 +12,12 @@ use super::ill_conditioned_direction_reading::条件の悪い向き一本の読�
 const 一本ずつ綴る上限: usize = 20;
 
 /// 条件の悪い向きの集まり。
+#[derive(Default)]
 pub(super) struct 条件の悪い向きの集まり {
     延べ本数: usize,
     剛体へ入る並進の並び: Vec<f64>,
     最も強い向きの並進への比の並び: Vec<f64>,
     現れた細分の番号: Vec<usize>,
-}
-
-impl Default for 条件の悪い向きの集まり {
-    fn default() -> Self {
-        Self {
-            延べ本数: 0,
-            剛体へ入る並進の並び: Vec::new(),
-            最も強い向きの並進への比の並び: Vec::new(),
-            現れた細分の番号: Vec::new(),
-        }
-    }
 }
 
 impl 条件の悪い向きの集まり {

@@ -11,17 +11,10 @@
 use crate::contact::normal_tangential_system::{単精度の解の内訳, 接触点集合の法線と接線の連立方程式};
 
 /// 求解ごとの定まった解の内訳を、数える印が立っているあいだだけ溜める受け皿。
+#[derive(Default)]
 pub(super) struct 定まった解の内訳の数え {
     数えるか: bool,
     溜まった内訳: Vec<単精度の解の内訳>,
-}
-
-impl Default for 定まった解の内訳の数え {
-    fn default() -> Self {
-        Self {
-            数えるか: false, 溜まった内訳: Vec::new()
-        }
-    }
 }
 
 impl 定まった解の内訳の数え {

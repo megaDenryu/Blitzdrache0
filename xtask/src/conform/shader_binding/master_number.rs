@@ -28,7 +28,7 @@ fn 番号を取り出す(内容: &str, 前置き: &str) -> Option<u32> {
 mod tests {
     use super::*;
 
-    const 前置き: &str = "pub(crate) const 局所可視度の束縛番号: 束縛番号 = 束縛番号::生成する";
+    const 前置き: &str = "pub(crate) const 局所可視度の束縛番号: 束縛番号 = 束縛番号::new";
 
     #[test]
     fn 生成の丸括弧の中の番号を読む() {

@@ -11,14 +11,9 @@ use crate::contact::normal_tangential_system::試験の許容差の適用規則;
 const 分類を見る刻み数: usize = 600;
 
 /// 1組の走行から読んだ、退避の理由ごとの延べ数。
+#[derive(Default)]
 pub(super) struct 退避の理由の内訳 {
     理由ごとの延べ数: BTreeMap<&'static str, usize>,
-}
-
-impl Default for 退避の理由の内訳 {
-    fn default() -> Self {
-        Self { 理由ごとの延べ数: BTreeMap::new() }
-    }
 }
 
 impl 退避の理由の内訳 {
