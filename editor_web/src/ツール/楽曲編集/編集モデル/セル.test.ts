@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-    セルを数値へ変換する,
-    数値からセルへ変換する,
+    to数値,
+    from数値,
     type セル,
 } from './セル.ts'
 
@@ -16,15 +16,15 @@ describe('セルの相互変換と判別共用体のテスト', () => {
             { 数値: 4, セル: { 種類: '音の継続', 進行に従うか: false } },
         ]
         for (const { 数値, セル } of 対象一覧) {
-            assert.deepEqual(数値からセルへ変換する(数値), セル)
-            assert.equal(セルを数値へ変換する(セル), 数値)
+            assert.deepEqual(from数値(数値), セル)
+            assert.equal(to数値(セル), 数値)
         }
     })
 
     it('範囲外の数値は明示の失敗（例外）になること', () => {
         const 不正値一覧 = [-1, 5, 10, 1.5, NaN]
         for (const 不正値 of 不正値一覧) {
-            assert.throws(() => 数値からセルへ変換する(不正値))
+            assert.throws(() => from数値(不正値))
         }
     })
 

@@ -39,8 +39,8 @@ describe('編集領域の登録', () => {
     })
 
     it('空の識別子・表示名・アイコンの文字を拒むこと', () => {
-        assert.throws(() => 編集領域の名乗り.生成する('', '世界', '世'))
-        assert.throws(() => 編集領域の名乗り.生成する('world', '', '世'))
-        assert.throws(() => 編集領域の名乗り.生成する('world', '世界', ''))
+        assert.throws(() => 編集領域の名乗り.create('', '世界', '世'))
+        assert.throws(() => 編集領域の名乗り.create('world', '', '世'))
+        assert.throws(() => 編集領域の名乗り.create('world', '世界', ''))
     })
 })

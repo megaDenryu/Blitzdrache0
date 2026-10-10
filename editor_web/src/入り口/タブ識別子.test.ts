@@ -5,7 +5,7 @@ import { タブ識別子 } from './タブ識別子.ts'
 describe('タブ識別子の相互変換テスト', () => {
     it('チャンク座標からタブ識別子を生成し正しく座標を復元できること', () => {
         const 座標 = { x: 2, z: 3 }
-        const 識別子 = タブ識別子.チャンクから生成する(座標)
+        const 識別子 = タブ識別子.fromチャンク座標(座標)
         assert.strictEqual(識別子.文字列(), 'チャンク_2_3')
 
         const 復元 = 識別子.チャンク座標を復元する()
@@ -16,7 +16,7 @@ describe('タブ識別子の相互変換テスト', () => {
 
     it('負の座標を含むチャンク座標でも往復できること', () => {
         const 座標 = { x: -1, z: -4 }
-        const 識別子 = タブ識別子.チャンクから生成する(座標)
+        const 識別子 = タブ識別子.fromチャンク座標(座標)
         assert.strictEqual(識別子.文字列(), 'チャンク_-1_-4')
 
         const 復元 = 識別子.チャンク座標を復元する()
@@ -27,8 +27,8 @@ describe('タブ識別子の相互変換テスト', () => {
 
     it('大域世界タブ識別子や不正な文字列ではnullを返すこと', () => {
         assert.strictEqual(タブ識別子.大域世界().チャンク座標を復元する(), null)
-        assert.strictEqual(タブ識別子.文字列から復元する('unknown_tab').チャンク座標を復元する(), null)
-        assert.strictEqual(タブ識別子.文字列から復元する('チャンク_abc_def').チャンク座標を復元する(), null)
+        assert.strictEqual(タブ識別子.from文字列('unknown_tab').チャンク座標を復元する(), null)
+        assert.strictEqual(タブ識別子.from文字列('チャンク_abc_def').チャンク座標を復元する(), null)
     })
 
     it('マテリアルタブ識別子はチャンク座標を持たないこと', () => {

@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import type { 等高線 } from '../../../../../生成/編集資源契約.ts'
-import { 始点で閉じるか, 点と線分の距離, 線分の列を作る, 辺の当たりを探す, 頂点の当たりを探す } from './等高線の当たり判定.ts'
+import { 始点で閉じるか, 点と線分の距離, 線分の列を作る, find辺の当たり, find頂点の当たり } from './等高線の当たり判定.ts'
 
 const 開いた線: 等高線 = { 高さメートル: 10, 頂点列: [{ x: 0, z: 0 }, { x: 10, z: 0 }, { x: 10, z: 10 }], 閉じている: false }
 const 閉じた線: 等高線 = { 高さメートル: 20, 頂点列: [{ x: 50, z: 50 }, { x: 60, z: 50 }, { x: 60, z: 60 }], 閉じている: true }
@@ -23,11 +23,11 @@ describe('点と線分の距離', () => {
 
 describe('頂点の当たりを探す', () => {
     it('半径の中で最も近い頂点を返すこと', () => {
-        assert.deepStrictEqual(頂点の当たりを探す(一覧, { x: 60.5, z: 59.5 }, 1), { 線の添字: 1, 頂点の添字: 2 })
+        assert.deepStrictEqual(find頂点の当たり(一覧, { x: 60.5, z: 59.5 }, 1), { 線の添字: 1, 頂点の添字: 2 })
     })
 
     it('半径の外なら当たらないこと', () => {
-        assert.strictEqual(頂点の当たりを探す(一覧, { x: 30, z: 30 }, 1), null)
+        assert.strictEqual(find頂点の当たり(一覧, { x: 30, z: 30 }, 1), null)
     })
 })
 
@@ -49,15 +49,15 @@ describe('線分の列を作る', () => {
 
 describe('辺の当たりを探す', () => {
     it('線分の近くをクリックするとその線の添字と両端の頂点添字を返すこと', () => {
-        assert.deepStrictEqual(辺の当たりを探す(一覧, { x: 5, z: 0.5 }, 1), { 線の添字: 0, 頂点の添字甲: 0, 頂点の添字乙: 1 })
+        assert.deepStrictEqual(find辺の当たり(一覧, { x: 5, z: 0.5 }, 1), { 線の添字: 0, 頂点の添字甲: 0, 頂点の添字乙: 1 })
     })
 
     it('閉じた線の戻りの線分にも当たり、末尾と先頭の頂点添字を返すこと', () => {
-        assert.deepStrictEqual(辺の当たりを探す(一覧, { x: 55, z: 55.5 }, 1), { 線の添字: 1, 頂点の添字甲: 2, 頂点の添字乙: 0 })
+        assert.deepStrictEqual(find辺の当たり(一覧, { x: 55, z: 55.5 }, 1), { 線の添字: 1, 頂点の添字甲: 2, 頂点の添字乙: 0 })
     })
 
     it('どの辺からも遠いときは当たらないこと', () => {
-        assert.strictEqual(辺の当たりを探す(一覧, { x: 30, z: 30 }, 1), null)
+        assert.strictEqual(find辺の当たり(一覧, { x: 30, z: 30 }, 1), null)
     })
 })
 
