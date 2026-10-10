@@ -19,7 +19,7 @@ pub enum 経路の開閉 {
 impl M不変Data for 経路の開閉 {}
 impl MValueObject for 経路の開閉 {}
 
-/// 経路1本の開閉の予定。フィールドは私有であり、`生成する` の検証を通らずには作れない。
+/// 経路1本の開閉の予定。フィールドは私有であり、`try_new` の検証を通らずには作れない。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 経路の開閉の予定 {
     はじめの開閉: 経路の開閉,

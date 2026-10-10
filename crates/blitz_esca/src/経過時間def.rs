@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::秒;
 
-/// 状態遷移関数へ渡す、有限かつ0以上の経過時間。`生成する` を通らずには作れない。
+/// 状態遷移関数へ渡す、有限かつ0以上の経過時間。`new` を通らずには作れない。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 経過時間(秒);
 

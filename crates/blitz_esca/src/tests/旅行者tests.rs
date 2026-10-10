@@ -1,5 +1,5 @@
 //! 旅行者の歩行の状態遷移の計算と描画射影の機能テスト(Issue #137。Issue #187 の作業G2で、長方形の移動可能範囲を1つの区域へ置き換えた)。
-//! 生成の口の不変条件は `traveler_invariant_tests.rs` が固定する。
+//! 生成の口の不変条件は `旅行者の不変条件tests.rs` が固定する。
 
 #![allow(clippy::expect_used)]
 
