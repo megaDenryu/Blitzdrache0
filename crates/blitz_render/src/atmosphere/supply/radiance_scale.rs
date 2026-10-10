@@ -15,7 +15,7 @@ pub struct 天空放射輝度の尺度 {
 }
 
 impl 天空放射輝度の尺度 {
-    pub fn 生成する(太陽放射照度: f32, 夜空放射輝度: [f32; 3]) -> Result<Self, 大気数学Error> {
+    pub fn try_new(太陽放射照度: f32, 夜空放射輝度: [f32; 3]) -> Result<Self, 大気数学Error> {
         if !太陽放射照度.is_finite() || 太陽放射照度 <= 0.0 {
             return Err(大気数学Error::値域外("天空放射輝度の太陽放射照度", 太陽放射照度));
         }

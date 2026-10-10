@@ -7,7 +7,7 @@ pub struct UIテクスチャID(u64);
 
 impl UIテクスチャID {
     /// 呼び出し側が一意に管理する値からIDを生成する。
-    pub fn 生成する(値: u64) -> Self {
+    pub fn new(値: u64) -> Self {
         Self(値)
     }
 }

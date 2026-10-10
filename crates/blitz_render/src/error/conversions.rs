@@ -11,7 +11,7 @@ impl From<ash::LoadingError> for レンダラーエラー {
 
 impl From<ash::vk::Result> for レンダラーエラー {
     fn from(結果: ash::vk::Result) -> Self {
-        Self::Vulkan呼び出し失敗(Vulkan失敗コード::生成する(結果))
+        Self::Vulkan呼び出し失敗(Vulkan失敗コード::new(結果))
     }
 }
 

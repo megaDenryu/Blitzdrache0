@@ -20,7 +20,7 @@ pub struct 単位方向 {
 }
 
 impl 単位方向 {
-    pub fn 生成する(東: f32, 天頂: f32, 南: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(東: f32, 天頂: f32, 南: f32) -> Result<Self, 大気数学Error> {
         let 成分 = [f64::from(東), f64::from(天頂), f64::from(南)];
         let 長さ二乗: f64 = 成分.iter().map(|値| 値 * 値).sum();
         if !長さ二乗.is_finite() || 長さ二乗 <= 0.0 {
@@ -54,7 +54,7 @@ impl 単位方向 {
 
     /// 前提: 成分は有限であり、長さが1である。この入口は検証をせず、検証を呼び出し元に任せる。
     /// 太陽相対座標の太陽(天頂余弦の型から水平成分を求める)のように、定義から長さ1が保証される導出だけがこの入口を使う。
-    pub(in crate::atmosphere) fn 検証済みの生値から生成する(成分: [f64; 3]) -> Self {
+    pub(in crate::atmosphere) fn from検証済みの生値(成分: [f64; 3]) -> Self {
         Self { 成分 }
     }
 

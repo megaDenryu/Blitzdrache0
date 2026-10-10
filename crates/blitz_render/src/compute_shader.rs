@@ -10,7 +10,7 @@ pub struct コンピュートシェーダー {
 
 impl コンピュートシェーダー {
     /// バイト列が空でなく4の倍数長であることを検証して生成する。
-    pub fn 生成する(spirv: Vec<u8>) -> Result<Self, シェーダー一式エラー> {
+    pub fn try_new(spirv: Vec<u8>) -> Result<Self, シェーダー一式エラー> {
         if spirv.is_empty() {
             return Err(シェーダー一式エラー::空のバイト列);
         }

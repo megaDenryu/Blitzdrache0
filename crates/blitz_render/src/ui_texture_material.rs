@@ -5,7 +5,7 @@ use thiserror::Error;
 
 /// `UIテクスチャ素材::生成する` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum UIテクスチャ素材エラー {
+pub enum UIテクスチャ素材の生成Error {
     #[error("UIテクスチャのrgba8バイト長が幅*高さ*4と一致しない: 期待{期待バイト数}, 実際{実バイト数}")]
     バイト長不一致 { 期待バイト数: usize, 実バイト数: usize }, // rgba8のバイト長が幅*高さ*4と一致しなかった
 }
@@ -20,11 +20,11 @@ pub struct UIテクスチャ素材 {
 
 impl UIテクスチャ素材 {
     /// `rgba8.len() == 幅 * 高さ * 4`であることを検証して生成する。
-    pub fn 生成する(幅: u32, 高さ: u32, rgba8: Vec<u8>) -> Result<Self, UIテクスチャ素材エラー> {
+    pub fn try_new(幅: u32, 高さ: u32, rgba8: Vec<u8>) -> Result<Self, UIテクスチャ素材の生成Error> {
         let 期待バイト数の64ビット中間値 = u64::from(幅) * u64::from(高さ) * 4;
         let 期待バイト数 = usize::try_from(期待バイト数の64ビット中間値).unwrap_or_else(|_| panic!("UIテクスチャの期待バイト数がusizeに収まらない: {期待バイト数の64ビット中間値}"));
         if rgba8.len() != 期待バイト数 {
-            return Err(UIテクスチャ素材エラー::バイト長不一致 {
+            return Err(UIテクスチャ素材の生成Error::バイト長不一致 {
                 期待バイト数, 実バイト数: rgba8.len()
             });
         }
@@ -54,7 +54,7 @@ pub struct UIテクスチャの書き込み位置 {
 
 impl UIテクスチャの書き込み位置 {
     /// 横と縦の画素の位置から作る。テクスチャに収まるかは書き換えを受け取るレンダラーが確かめる。
-    pub fn 生成する(横: u32, 縦: u32) -> Self {
+    pub fn new(横: u32, 縦: u32) -> Self {
         Self { 横, 縦 }
     }
 

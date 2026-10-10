@@ -28,8 +28,8 @@ pub fn calcワールドの視線からスカイビューのベイク済み画像
     let 天頂余弦の値 = 視線[1].clamp(-1.0, 1.0);
     let 方位余弦の値 = calc太陽との方位余弦(視線, 太陽方向.生値());
     Ok(スカイビューのベイク済み画像の視線 {
-        視線天頂余弦: 天頂余弦::生成する(crate::atmosphere::narrowing::実数へ狭める(天頂余弦の値))?,
-        太陽方位余弦: 方位余弦::生成する(crate::atmosphere::narrowing::実数へ狭める(方位余弦の値))?,
+        視線天頂余弦: 天頂余弦::try_new(crate::atmosphere::narrowing::実数へ狭める(天頂余弦の値))?,
+        太陽方位余弦: 方位余弦::try_new(crate::atmosphere::narrowing::実数へ狭める(方位余弦の値))?,
     })
 }
 

@@ -6,5 +6,5 @@ pub(super) fn to_uiテクスチャid(id: egui::TextureId) -> blitz_render::UIテ
         egui::TextureId::Managed(番号) => 番号.saturating_mul(2),
         egui::TextureId::User(番号) => 番号.saturating_mul(2).saturating_add(1),
     };
-    blitz_render::UIテクスチャID::生成する(値)
+    blitz_render::UIテクスチャID::new(値)
 }

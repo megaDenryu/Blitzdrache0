@@ -10,7 +10,7 @@ use crate::atmosphere::大気数学Error;
 pub struct 積分標本数(u32);
 
 impl 積分標本数 {
-    pub fn 生成する(値: u32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(値: u32) -> Result<Self, 大気数学Error> {
         if 値 == 0 {
             return Err(大気数学Error::整数値域外("積分標本数", 値));
         }

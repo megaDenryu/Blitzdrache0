@@ -13,7 +13,7 @@ use crate::atmosphere::大気数学Error;
 pub struct 方位余弦(f32);
 
 impl 方位余弦 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || !(-1.0..=1.0).contains(&値) {
             return Err(大気数学Error::値域外("方位余弦", 値));
         }

@@ -23,7 +23,7 @@ pub struct フレーム構成 {
 }
 
 impl フレーム構成 {
-    pub fn 生成する(処理位置の一覧: &[フレームの処理位置]) -> Result<Self, フレーム構成エラー> {
+    pub fn try_new(処理位置の一覧: &[フレームの処理位置]) -> Result<Self, フレーム構成の生成Error> {
         フレームの処理位置の列を検証する(処理位置の一覧)?;
         let mut 格納先 = [None; フレームの処理位置の数の上限];
         for (添字, 処理位置) in 処理位置の一覧.iter().copied().enumerate() {
@@ -65,13 +65,13 @@ impl フレーム構成 {
         }
         let mut 処理位置の列: Vec<フレームの処理位置> = self.処理位置の一覧().chain([足す処理位置]).collect();
         処理位置の列.sort_by_key(|処理位置| 処理位置.順位());
-        let 足した = Self::生成する(&処理位置の列).unwrap_or_else(|誤り| panic!("検証を通った構成へ処理位置を順位どおりに足した列が検証に落ちた: {誤り}"));
+        let 足した = Self::try_new(&処理位置の列).unwrap_or_else(|誤り| panic!("検証を通った構成へ処理位置を順位どおりに足した列が検証に落ちた: {誤り}"));
         足した.深度プリパス方式を据えた(self.深度プリパス方式)
     }
 }
 
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum フレーム構成エラー {
+pub enum フレーム構成の生成Error {
     #[error("フレーム構成は処理位置を1つ以上持たなければならない")]
     空,
     #[error("フレーム構成が持てる処理位置は10以下である")]

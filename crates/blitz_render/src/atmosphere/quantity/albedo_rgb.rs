@@ -10,7 +10,7 @@ pub struct 地表反射率RGB {
 }
 
 impl 地表反射率RGB {
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
         let 成分 = [赤, 緑, 青];
         for 値 in 成分 {
             if !値.is_finite() || !(0.0..=1.0).contains(&値) {

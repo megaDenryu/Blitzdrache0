@@ -17,17 +17,17 @@ pub(crate) enum 起動Error {
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーエラー),
     #[error("クリアカラーの生成に失敗した: {0}")]
-    クリアカラー不正(#[from] blitz_render::クリアカラーエラー),
+    クリアカラー不正(#[from] blitz_render::クリアカラーの生成Error),
     #[error("シェーダー一式の生成に失敗した: {0}")]
     シェーダー一式不正(#[from] blitz_render::シェーダー一式エラー),
     #[error("粒子シェーダー一式の生成に失敗した: {0}")]
     粒子シェーダー一式不正(#[from] blitz_render::粒子シェーダー一式エラー),
     #[error("粒子素材の生成に失敗した: {0}")]
-    粒子素材不正(#[from] blitz_render::粒子素材エラー),
+    粒子素材不正(#[from] blitz_render::粒子素材の生成Error),
     #[error("表面流初期状態の生成に失敗した: {0}")]
     表面流の計算条件不正(#[from] blitz_sim::表面流の計算条件の生成Error),
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
-    UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材エラー),
+    UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),
     #[error("シーン名の生成に失敗した: {0}")]
     シーン名不正(#[from] blitz_engine::アセットIDの生成Error),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
@@ -61,7 +61,7 @@ pub(crate) enum 起動Error {
     #[error("束の描画入力を組み立てられない: {0}")]
     描画入力不正(#[from] blitz_scene_conversion::描画入力の変換Error),
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
-    スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材エラー),
+    スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材の生成Error),
     #[error("布の構築に失敗した: {0}")]
     布の構築失敗(#[from] crate::app::cloth_setup::布の構築Error),
     #[error("シーンのスキン情報が不整合だった: {0}")]

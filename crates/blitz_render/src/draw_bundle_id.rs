@@ -22,7 +22,7 @@ pub struct 描画束ID(u64);
 
 impl 描画束ID {
     /// レンダラーにとって番号は不透明であり、すべてのu64が有効な識別子である。
-    pub const fn 生成する(番号: u64) -> Self {
+    pub const fn new(番号: u64) -> Self {
         Self(番号)
     }
 

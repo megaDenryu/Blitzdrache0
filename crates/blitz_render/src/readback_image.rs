@@ -29,7 +29,7 @@ pub struct 読み戻し画像 {
 impl 読み戻し画像 {
     /// 前提: `rgba` は `幅 * 高さ * 4` バイトのRGBA8並び済みデータであること
     /// （BGRA等からの並び替えは呼び出し元のvulkan層が済ませる）。
-    pub(crate) fn 生成する(幅: u32, 高さ: u32, rgba: Vec<u8>) -> Self {
+    pub(crate) fn new(幅: u32, 高さ: u32, rgba: Vec<u8>) -> Self {
         Self { 幅, 高さ, rgba }
     }
 
@@ -70,7 +70,7 @@ pub struct HDR読み戻し画像 {
 
 impl HDR読み戻し画像 {
     /// 前提: `成分` は `幅 * 高さ * 4` 要素の、行優先でRGBAの順に並んだ単精度の列であること。
-    pub(crate) fn 生成する(幅: u32, 高さ: u32, 成分: Vec<f32>) -> Self {
+    pub(crate) fn new(幅: u32, 高さ: u32, 成分: Vec<f32>) -> Self {
         Self { 幅, 高さ, 成分 }
     }
 

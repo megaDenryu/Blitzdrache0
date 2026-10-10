@@ -11,7 +11,7 @@ pub struct UIシザー矩形px {
 }
 
 impl UIシザー矩形px {
-    pub fn 生成する(x: u32, y: u32, 幅: u32, 高さ: u32) -> Self {
+    pub fn new(x: u32, y: u32, 幅: u32, 高さ: u32) -> Self {
         Self { x, y, 幅, 高さ }
     }
 

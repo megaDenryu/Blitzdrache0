@@ -126,5 +126,5 @@ impl 表示の据え付け {
 
 fn ウィンドウの物理寸法(ウィンドウ: &Window) -> ウィンドウ寸法 {
     let 寸法 = ウィンドウ.inner_size();
-    ウィンドウ寸法::生成する(寸法.width, 寸法.height)
+    ウィンドウ寸法::new(寸法.width, 寸法.height)
 }

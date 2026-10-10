@@ -8,7 +8,7 @@ use crate::lighting_input::ライティング入力エラー;
 pub struct 実用分割混合率(f32);
 
 impl 実用分割混合率 {
-    pub fn 生成する(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(ライティング入力エラー::混合率不正);
         }
@@ -25,7 +25,7 @@ impl 実用分割混合率 {
 pub struct 距離区分の重なり率(f32);
 
 impl 距離区分の重なり率 {
-    pub fn 生成する(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
         if !値.is_finite() || !(0.05..=0.10).contains(&値) {
             return Err(ライティング入力エラー::重なり率不正);
         }

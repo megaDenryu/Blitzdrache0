@@ -13,7 +13,7 @@ pub struct スキン頂点属性 {
 }
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum スキンメッシュ素材エラー {
+pub enum スキンメッシュ素材の生成Error {
     #[error("スキン属性が空だった")]
     属性が空,
     #[error("ジョイント数が0だった")]
@@ -32,17 +32,17 @@ pub struct スキンメッシュ素材 {
 
 impl スキンメッシュ素材 {
     /// 属性が空でなく、全ジョイント参照が範囲内であることを検証して生成する。
-    pub fn 生成する(属性一覧: Vec<スキン頂点属性>, ジョイント数: usize) -> Result<Self, スキンメッシュ素材エラー> {
+    pub fn try_new(属性一覧: Vec<スキン頂点属性>, ジョイント数: usize) -> Result<Self, スキンメッシュ素材の生成Error> {
         if 属性一覧.is_empty() {
-            return Err(スキンメッシュ素材エラー::属性が空);
+            return Err(スキンメッシュ素材の生成Error::属性が空);
         }
         if ジョイント数 == 0 {
-            return Err(スキンメッシュ素材エラー::ジョイント数が0);
+            return Err(スキンメッシュ素材の生成Error::ジョイント数が0);
         }
         for (頂点添字, 属性) in 属性一覧.iter().enumerate() {
             for &参照 in &属性.ジョイント {
                 if usize::try_from(参照).map_or(true, |添字| 添字 >= ジョイント数) {
-                    return Err(スキンメッシュ素材エラー::ジョイント参照が範囲外 { 頂点添字, 参照, ジョイント数 });
+                    return Err(スキンメッシュ素材の生成Error::ジョイント参照が範囲外 { 頂点添字, 参照, ジョイント数 });
                 }
             }
         }

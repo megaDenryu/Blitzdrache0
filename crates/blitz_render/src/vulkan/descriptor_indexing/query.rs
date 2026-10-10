@@ -21,5 +21,5 @@ pub(crate) fn 機能を採取する(instance: &ash::Instance, 物理デバイス
 pub(crate) fn 上限を採取する(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> ディスクリプタ索引上限 {
     // 安全性: instance・物理デバイスは選定済みで、instanceの生存中に問い合わせる。
     let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
-    ディスクリプタ索引上限::生成する(性質.limits.max_per_stage_descriptor_sampled_images, 性質.limits.max_descriptor_set_sampled_images, 性質.limits.max_per_stage_resources)
+    ディスクリプタ索引上限::new(性質.limits.max_per_stage_descriptor_sampled_images, 性質.limits.max_descriptor_set_sampled_images, 性質.limits.max_per_stage_resources)
 }

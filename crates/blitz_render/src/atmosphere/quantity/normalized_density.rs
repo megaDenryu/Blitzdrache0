@@ -10,7 +10,7 @@ use crate::atmosphere::大気数学Error;
 pub struct 規格化密度(f32);
 
 impl 規格化密度 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
             return Err(大気数学Error::値域外("規格化密度", 値));
         }
@@ -18,7 +18,7 @@ impl 規格化密度 {
     }
 
     /// 前提: 値は0以上1以下へ切り詰め済みである。層の式を評価した直後の切り詰めだけがこの入口を使う。
-    pub(in crate::atmosphere) fn 検証済みの値から生成する(値: f32) -> Self {
+    pub(in crate::atmosphere) fn from検証済みの値(値: f32) -> Self {
         Self(値)
     }
 

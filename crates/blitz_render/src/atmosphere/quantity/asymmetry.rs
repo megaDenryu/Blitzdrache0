@@ -8,7 +8,7 @@ use crate::atmosphere::大気数学Error;
 pub struct 位相非対称係数(f32);
 
 impl 位相非対称係数 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || 値 <= -1.0 || 値 >= 1.0 {
             return Err(大気数学Error::値域外("位相非対称係数", 値));
         }

@@ -18,7 +18,7 @@ use super::draw_bundle_ledger::束ごとの台帳の対;
 use crate::error::起動Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, try_to束の描画入力, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力, 可視材料とプリミティブ描画項目の登録};
 
-pub(super) const 遠景の束ID: 描画束ID = 描画束ID::生成する(1);
+pub(super) const 遠景の束ID: 描画束ID = 描画束ID::new(1);
 
 /// 常駐する束の状態。遠景を持たない世界では遠景シーンが無いまま起動から終了まで動く。
 pub(super) struct 永続束の状態 {

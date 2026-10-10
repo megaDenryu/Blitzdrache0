@@ -28,7 +28,7 @@ impl 物理画素へ丸めた矩形 {
     pub(super) fn to_uiシザー矩形px(self) -> UIシザー矩形px {
         let 左 = self.左上の角.横();
         let 上 = self.左上の角.縦();
-        UIシザー矩形px::生成する(左, 上, self.右下の角.横().saturating_sub(左), self.右下の角.縦().saturating_sub(上))
+        UIシザー矩形px::new(左, 上, self.右下の角.横().saturating_sub(左), self.右下の角.縦().saturating_sub(上))
     }
 
     // 両方の角をウィンドウの右端と下端で切り詰め、残った面積が0ならシーンを表示しない。

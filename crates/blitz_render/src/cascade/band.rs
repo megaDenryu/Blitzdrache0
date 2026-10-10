@@ -58,7 +58,7 @@ pub struct 距離区分の区間 {
 }
 
 impl 距離区分の区間 {
-    pub(super) fn 生成する(近深度: メートル, 遠深度: メートル) -> Self {
+    pub(super) fn new(近深度: メートル, 遠深度: メートル) -> Self {
         Self { 近深度, 遠深度 }
     }
 

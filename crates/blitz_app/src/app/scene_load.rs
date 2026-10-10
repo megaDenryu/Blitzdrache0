@@ -19,7 +19,7 @@ pub(super) const 起動時シーンの所有チャンク: チャンク座標 = �
 
 /// ゲームが起動時のシーンへ割り当てる描画束の番号。レンダラーは番号を予約しないため、この番号を決めるのはゲームである。
 /// ゲームは遠景へ1を割り当て(`persistent_bundles::遠景の束ID`)、チャンクの束の番号がこの2つと重ならないことを`streaming::bundle_sync`が確かめる。
-pub(crate) const 起動時シーンの束ID: blitz_render::描画束ID = blitz_render::描画束ID::生成する(0);
+pub(crate) const 起動時シーンの束ID: blitz_render::描画束ID = blitz_render::描画束ID::new(0);
 
 /// ゲームが起動時のシーンのスキンと布を付ける描画対象の、束の中での並び順。起動時シーンの形式はスキン頂点属性を
 /// 先頭の描画対象に持つ(`スキン素材へ変換する`が`シーンデータ::先頭の描画対象`から読む)ため、先頭を指す。
@@ -42,7 +42,7 @@ pub(super) fn スキン素材へ変換する(シーン: &シーンデータ) -> 
                     ウェイト: 属性.ウェイト,
                 })
                 .collect();
-            Ok(Some(blitz_render::スキンメッシュ素材::生成する(変換済み, スキン.ジョイント一覧.len())?))
+            Ok(Some(blitz_render::スキンメッシュ素材::try_new(変換済み, スキン.ジョイント一覧.len())?))
         }
         (None, None) => Ok(None),
         (Some(_), None) => Err(起動Error::スキン整合性不正("スキンはあるがスキン頂点属性が無い".to_string())),

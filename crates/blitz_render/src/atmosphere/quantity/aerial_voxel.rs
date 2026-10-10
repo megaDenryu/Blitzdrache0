@@ -19,7 +19,7 @@ pub struct 空中遠近ボクセル値 {
 }
 
 impl 空中遠近ボクセル値 {
-    pub fn 生成する(散乱: [f32; 3], 代表透過率: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(散乱: [f32; 3], 代表透過率: f32) -> Result<Self, 大気数学Error> {
         for 値 in 散乱 {
             if !値.is_finite() || 値 < 0.0 {
                 return Err(大気数学Error::値域外("空中遠近の散乱", 値));

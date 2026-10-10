@@ -28,7 +28,7 @@ pub struct 金属粗さPBR素材 {
 
 impl 金属粗さPBR素材 {
     #[allow(clippy::too_many_arguments)]
-    pub fn 生成する(
+    pub fn try_new(
         ベースカラー: Option<テクスチャ素材>, 金属粗さ: Option<テクスチャ素材>, 法線マップ: Option<テクスチャ素材>, ベースカラー係数: [f32; 4], 金属度係数: f32, 粗さ係数: f32
     ) -> Result<Self, マテリアル素材エラー> {
         for 成分 in ベースカラー係数.into_iter().chain([金属度係数, 粗さ係数]) {

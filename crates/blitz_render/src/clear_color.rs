@@ -7,7 +7,7 @@ use thiserror::Error;
 /// （生成する 段階ではレンダラーがまだ存在しないため）。
 #[derive(Debug, Error, Clone, Copy, PartialEq)]
 #[error("クリアカラーの成分が0.0から1.0の範囲外だった: {0}")]
-pub struct クリアカラーエラー(pub f32);
+pub struct クリアカラーの生成Error(pub f32);
 
 /// フレーム先頭でカラーアタッチメントをクリアする色。rgba各成分は0.0〜1.0。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -20,10 +20,10 @@ pub struct クリアカラー {
 
 impl クリアカラー {
     /// 各成分が0.0〜1.0であることを検証して生成する。
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32, 不透明度: f32) -> Result<Self, クリアカラーエラー> {
+    pub fn try_new(赤: f32, 緑: f32, 青: f32, 不透明度: f32) -> Result<Self, クリアカラーの生成Error> {
         for 成分 in [赤, 緑, 青, 不透明度] {
             if !(0.0..=1.0).contains(&成分) {
-                return Err(クリアカラーエラー(成分));
+                return Err(クリアカラーの生成Error(成分));
             }
         }
         Ok(Self { 赤, 緑, 青, 不透明度 })

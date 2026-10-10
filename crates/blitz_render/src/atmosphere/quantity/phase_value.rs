@@ -9,7 +9,7 @@ use crate::atmosphere::大気数学Error;
 pub struct 位相関数値(f32);
 
 impl 位相関数値 {
-    pub fn 生成する(値: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(値: f32) -> Result<Self, 大気数学Error> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(大気数学Error::値域外("位相関数値", 値));
         }
@@ -17,7 +17,7 @@ impl 位相関数値 {
     }
 
     /// 前提: 値は有限かつ0以上である。位相関数の評価だけがこの入口を使う。
-    pub(in crate::atmosphere) fn 検証済みの値から生成する(値: f32) -> Self {
+    pub(in crate::atmosphere) fn from検証済みの値(値: f32) -> Self {
         Self(値)
     }
 

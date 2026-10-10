@@ -13,7 +13,7 @@ pub struct Vulkan失敗コード {
 }
 
 impl Vulkan失敗コード {
-    pub(crate) fn 生成する(結果: ash::vk::Result) -> Self {
+    pub(crate) fn new(結果: ash::vk::Result) -> Self {
         Self {
             コード番号: 結果.as_raw(),
             コード名: 結果.to_string(),

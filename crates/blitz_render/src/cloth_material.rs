@@ -71,7 +71,7 @@ pub struct 布素材 {
 }
 
 impl 布素材 {
-    pub fn 生成する(材料: 布素材の材料) -> Result<Self, 布素材エラー> {
+    pub fn try_new(材料: 布素材の材料) -> Result<Self, 布素材エラー> {
         if 材料.一辺粒子数 < 2 {
             return Err(布素材エラー::一辺粒子数不足(材料.一辺粒子数));
         }

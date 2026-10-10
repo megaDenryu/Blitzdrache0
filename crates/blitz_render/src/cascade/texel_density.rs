@@ -13,7 +13,7 @@ use super::距離区分数;
 pub struct 影の解像度密度([メートル; 距離区分数]);
 
 impl 影の解像度密度 {
-    pub(super) fn 生成する(距離区分ごと: [メートル; 距離区分数]) -> Self {
+    pub(super) fn new(距離区分ごと: [メートル; 距離区分数]) -> Self {
         Self(距離区分ごと)
     }
 

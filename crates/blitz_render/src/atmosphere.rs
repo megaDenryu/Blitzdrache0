@@ -44,7 +44,7 @@ pub use integration::phase::{ミー位相関数, レイリー位相関数};
 pub use integration::sun_visibility;
 pub use integration::transmittance::上端までの透過率;
 pub use mapping::aerial_mapping::{
-    calc空中遠近ボリュームの奥行き位置, 空中遠近ボリュームの奥行き添字の位置, 空中遠近ボリュームの標本座標を求める, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離
+    calc空中遠近ボリュームの奥行き位置, 空中遠近ボリュームの奥行き添字の位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離
 };
 pub use mapping::distant_environment_resolution::{立方体の面数, 遠方環境の解像度};
 pub use mapping::lut_resolution::大気のベイク済み画像の解像度;

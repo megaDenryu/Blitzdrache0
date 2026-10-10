@@ -13,7 +13,7 @@ pub struct GPUメモリ用途別確保量 {
 }
 
 impl GPUメモリ用途別確保量 {
-    pub(crate) fn 生成する(用途: GPUメモリ用途, バイト数: u64) -> Self {
+    pub(crate) fn new(用途: GPUメモリ用途, バイト数: u64) -> Self {
         Self { 用途, バイト数 }
     }
 
@@ -36,12 +36,12 @@ pub struct GPUメモリ統計 {
 }
 
 impl GPUメモリ統計 {
-    pub(crate) fn 生成する(現在確保数: usize, 最大同時確保数: usize, デバイス上限: u32, 用途別確保量: [u64; 6]) -> Self {
+    pub(crate) fn new(現在確保数: usize, 最大同時確保数: usize, デバイス上限: u32, 用途別確保量: [u64; 6]) -> Self {
         Self {
             現在確保数,
             最大同時確保数,
             デバイス上限,
-            用途別確保量: GPUメモリ用途::一覧.map(|用途| GPUメモリ用途別確保量::生成する(用途, 用途別確保量[用途.添字()])),
+            用途別確保量: GPUメモリ用途::一覧.map(|用途| GPUメモリ用途別確保量::new(用途, 用途別確保量[用途.添字()])),
         }
     }
 

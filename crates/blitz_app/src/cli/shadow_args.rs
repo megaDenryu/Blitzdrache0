@@ -45,7 +45,7 @@ impl シャドウ計測起動設定 {
 pub(super) fn shadow_resolution引数を処理する(引数: &mut Iter<String>) -> Result<影の一辺解像度, 起動引数の解析Error> {
     let 値 = 次の値を読む(引数, "--shadow-resolution", 起動引数の解析Error::影の一辺解像度不正)?;
     let テクセル数 = 値.parse::<u32>().map_err(|_| 起動引数の解析Error::影の一辺解像度不正(値.clone()))?;
-    影の一辺解像度::生成する(テクセル数).map_err(|誤り| 起動引数の解析Error::影の一辺解像度不正(format!("{値}: {誤り}")))
+    影の一辺解像度::try_new(テクセル数).map_err(|誤り| 起動引数の解析Error::影の一辺解像度不正(format!("{値}: {誤り}")))
 }
 
 /// `--max-shadow-distance <メートル>`の値を読む。正の有限であることは多段設定の`最大影距離を差し替える`が不変条件として持つが、

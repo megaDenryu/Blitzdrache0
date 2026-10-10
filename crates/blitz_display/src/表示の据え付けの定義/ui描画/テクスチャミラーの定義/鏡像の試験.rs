@@ -42,14 +42,14 @@ fn 差分1件を反映する(ミラー: &mut テクスチャミラー, 差分: e
 fn 部分の差分は全体の登録へ畳まず部分の書き換えのまま渡す() {
     let mut ミラー = テクスチャミラー::new();
     let 初回 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(4, 0), egui::TextureOptions::NEAREST));
-    let 最近傍 = blitz_render::UIテクスチャの補間::生成する(blitz_render::画素の補間::最近傍, blitz_render::画素の補間::最近傍);
+    let 最近傍 = blitz_render::UIテクスチャの補間::new(blitz_render::画素の補間::最近傍, blitz_render::画素の補間::最近傍);
     assert!(matches!(初回.as_slice(), [UIテクスチャの更新::登録(_, _, 補間)] if *補間 == 最近傍), "初めての画像をeguiが指定した最近傍の補間で登録しなかった");
     let 部分 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::partial([1, 2], 塗った画像(2, 9), egui::TextureOptions::NEAREST));
     let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 部分.as_slice() else {
         panic!("部分の差分を部分の書き換えのまま渡さなかった: {部分:?}");
     };
-    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::生成する(1, 2));
-    assert_eq!(*素材, blitz_render::UIテクスチャ素材::生成する(2, 2, vec![9; 16]).unwrap_or_else(|誤り| panic!("{誤り}")));
+    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::new(1, 2));
+    assert_eq!(*素材, blitz_render::UIテクスチャ素材::try_new(2, 2, vec![9; 16]).unwrap_or_else(|誤り| panic!("{誤り}")));
 }
 
 #[test]
@@ -60,8 +60,8 @@ fn 寸法の変わらない全体の差分は全体を覆う部分の書き換�
     let [UIテクスチャの更新::部分の書き換え(_, 位置, 素材)] = 同じ寸法.as_slice() else {
         panic!("寸法の変わらない全体の差分を部分の書き換えにしなかった: {同じ寸法:?}");
     };
-    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::生成する(0, 0));
-    assert_eq!(*素材, blitz_render::UIテクスチャ素材::生成する(4, 4, vec![5; 64]).unwrap_or_else(|誤り| panic!("{誤り}")));
+    assert_eq!(*位置, blitz_render::UIテクスチャの書き込み位置::new(0, 0));
+    assert_eq!(*素材, blitz_render::UIテクスチャ素材::try_new(4, 4, vec![5; 64]).unwrap_or_else(|誤り| panic!("{誤り}")));
     let 違う寸法 = 差分1件を反映する(&mut ミラー, egui::epaint::ImageDelta::full(塗った画像(8, 1), egui::TextureOptions::NEAREST));
     assert!(matches!(違う寸法.as_slice(), [UIテクスチャの更新::登録(..)]), "寸法の変わる全体の差分を登録し直さなかった");
 }

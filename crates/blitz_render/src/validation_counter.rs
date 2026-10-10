@@ -42,7 +42,7 @@ pub struct 検証カウンタ {
 
 impl 検証カウンタ {
     /// ゼロで初期化したカウンタを生成する。
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self { 件数: Arc::new(AtomicU64::new(0)) }
     }
 

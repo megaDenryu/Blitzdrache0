@@ -11,7 +11,7 @@ pub struct 透過率RGB {
 }
 
 impl 透過率RGB {
-    pub fn 生成する(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
+    pub fn try_new(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
         let 成分 = [赤, 緑, 青];
         for 値 in 成分 {
             if !値.is_finite() || !(0.0..=1.0).contains(&値) {
@@ -22,7 +22,7 @@ impl 透過率RGB {
     }
 
     /// 前提: 3成分とも0以上1以下である。光学的深さの指数からの導出だけがこの入口を使う。
-    pub(in crate::atmosphere) fn 検証済みの成分から生成する(成分: [f32; 3]) -> Self {
+    pub(in crate::atmosphere) fn from検証済みの成分(成分: [f32; 3]) -> Self {
         Self { 成分 }
     }
 

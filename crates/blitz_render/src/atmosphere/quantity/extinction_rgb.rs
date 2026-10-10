@@ -12,7 +12,7 @@ pub struct 消散係数RGB {
 }
 
 impl 消散係数RGB {
-    pub fn 生成する(赤: 逆メートル, 緑: 逆メートル, 青: 逆メートル) -> Result<Self, 大気数学Error> {
+    pub fn try_new(赤: 逆メートル, 緑: 逆メートル, 青: 逆メートル) -> Result<Self, 大気数学Error> {
         let 成分 = [赤, 緑, 青];
         for 値 in 成分 {
             if !値.値().is_finite() || 値.値() < 0.0 {
@@ -24,7 +24,7 @@ impl 消散係数RGB {
 
     /// 毎メートル単位の3つの生値から作る。文献値がこの単位で表になっているため、変換の手間を境界1箇所へ閉じる。
     pub fn 毎メートルから(赤: f32, 緑: f32, 青: f32) -> Result<Self, 大気数学Error> {
-        Self::生成する(逆メートル::new(赤), 逆メートル::new(緑), 逆メートル::new(青))
+        Self::try_new(逆メートル::new(赤), 逆メートル::new(緑), 逆メートル::new(青))
     }
 
     pub fn 成分(&self) -> [逆メートル; 3] {

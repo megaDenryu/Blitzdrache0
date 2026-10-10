@@ -19,7 +19,7 @@ use crate::lighting_input::ライティング入力エラー;
 pub struct 明示の距離区分境界([メートル; 距離区分の境界数]);
 
 impl 明示の距離区分境界 {
-    pub fn 生成する(境界: [メートル; 距離区分の境界数]) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(境界: [メートル; 距離区分の境界数]) -> Result<Self, ライティング入力エラー> {
         let mut 手前 = 0.0;
         for 距離 in 境界 {
             if !距離.値().is_finite() || 距離.値() <= 手前 {
