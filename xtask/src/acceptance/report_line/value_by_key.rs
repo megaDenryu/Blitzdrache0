@@ -12,23 +12,23 @@ use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形, �
 
 impl 報告の行 {
     /// 鍵に結ばれた値を数として読む。読む数の型は受け取る側が決める。
-    pub fn 鍵に結ばれた数<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
-        self.語を数へ写す(鍵, 形, |語| 語)
+    pub fn try_鍵に結ばれた数<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
+        self.try_語を数へ写す(鍵, 形, |語| 語)
     }
 
     /// 鍵に結ばれた値から、前後に付いた数字でない飾り(単位や閉じ括弧)を落として数として読む。
-    pub fn 鍵に結ばれた語から数字だけを読む<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
-        self.語を数へ写す(鍵, 形, |語| 語.trim_matches(|文字: char| !文字.is_ascii_digit()))
+    pub fn try_鍵に結ばれた語から数字だけを読む<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
+        self.try_語を数へ写す(鍵, 形, |語| 語.trim_matches(|文字: char| !文字.is_ascii_digit()))
     }
 
     /// 鍵に結ばれた値をそのままの文字列で取り出す。数でも真偽でもない値(表記を保つ段や名前)がこの口を通る。
-    pub fn 鍵に結ばれた文字列(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<String, 検収Error> {
-        Ok(self.語を取り出す(鍵, 形)?.to_string())
+    pub fn try_鍵に結ばれた文字列(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<String, 検収Error> {
+        Ok(self.try_語を取り出す(鍵, 形)?.to_string())
     }
 
     /// 鍵に結ばれた値を真偽として読む。アプリは「真」と「偽」の文字列で答える。
-    pub fn 鍵に結ばれた真偽(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<bool, 検収Error> {
-        let 語 = self.語を取り出す(鍵, 形)?;
+    pub fn try_鍵に結ばれた真偽(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<bool, 検収Error> {
+        let 語 = self.try_語を取り出す(鍵, 形)?;
         match 語 {
             "真" => Ok(true),
             "偽" => Ok(false),
@@ -40,8 +40,8 @@ impl 報告の行 {
         }
     }
 
-    fn 語を数へ写す<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形, 整える: impl Fn(&str) -> &str) -> Result<数, 検収Error> {
-        let 語 = 整える(self.語を取り出す(鍵, 形)?);
+    fn try_語を数へ写す<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形, 整える: impl Fn(&str) -> &str) -> Result<数, 検収Error> {
+        let 語 = 整える(self.try_語を取り出す(鍵, 形)?);
         語.parse().map_err(|_| {
             self.破れを包む(報告の読み取りError::鍵に続く語を数として読めない {
                 行: self.原文().to_string(),
@@ -51,7 +51,7 @@ impl 報告の行 {
         })
     }
 
-    fn 語を取り出す(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<&str, 検収Error> {
+    fn try_語を取り出す(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<&str, 検収Error> {
         match 鍵.find結ばれた語(self.原文(), 形) {
             鍵に結ばれた語の在り処::見つかった(語) => Ok(語),
             鍵に結ばれた語の在り処::鍵が無い => Err(self.破れを包む(報告の読み取りError::行に鍵が無い {

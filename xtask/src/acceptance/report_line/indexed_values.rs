@@ -13,14 +13,14 @@ use crate::report_heading::報告の見出し;
 const 項が無いことの文字列: &str = "なし";
 
 impl 報告の行 {
-    pub fn 見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
+    pub fn try_見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
         let 本文 = 見出し.見出しに続く本文(self.原文());
         if 本文 == 項が無いことの文字列 {
             return Ok(Vec::new());
         }
         let mut 一覧 = Vec::new();
         for 項 in 本文.split_whitespace() {
-            let (添字, 値) = self.項を添字と値へ切る(見出し, 項)?;
+            let (添字, 値) = self.try_項を添字と値へ切る(見出し, 項)?;
             if 一覧.len() != 添字 {
                 return Err(self.破れを包む(報告の読み取りError::見出しに続く添字が0から昇順に並んでいない {
                     見出し: 見出し.clone(),
@@ -32,7 +32,7 @@ impl 報告の行 {
         Ok(一覧)
     }
 
-    fn 項を添字と値へ切る<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収Error> {
+    fn try_項を添字と値へ切る<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収Error> {
         let 対でない = || {
             self.破れを包む(報告の読み取りError::見出しに続く項が添字と値の対でない {
                 見出し: 見出し.clone(), 項: 項.to_string()

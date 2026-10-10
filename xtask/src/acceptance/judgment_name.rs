@@ -43,7 +43,7 @@ impl 判定の名前 {
     }
 
     /// 判定の材料に置いた文字列を数として読み、読めなければ破れにする。報告が文字列のまま運ぶ値がこの口を通る。
-    pub fn 材料を数として読む<数: std::str::FromStr>(&self, 材料: &str) -> Result<数, 判定Error> {
+    pub fn try_材料を数として読む<数: std::str::FromStr>(&self, 材料: &str) -> Result<数, 判定Error> {
         材料.parse().map_err(|_| {
             self.破れを組む(判定ErrorKind::材料を数として読めない {
                 材料: 判定が比べる値::文字列(材料.to_string()),

@@ -20,6 +20,6 @@ pub(super) fn 一日内秒を読む(引数一覧: &[String]) -> Result<Option<St
     let Some(値) = 引数一覧.get(位置 + 1) else {
         return Err(選択肢に続く値.あるはずのものが無い破れ());
     };
-    let _: f64 = 選択肢へ渡された文字列.材料を数として読む(値)?;
+    let _: f64 = 選択肢へ渡された文字列.try_材料を数として読む(値)?;
     Ok(Some(値.clone()))
 }

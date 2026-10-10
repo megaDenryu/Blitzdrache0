@@ -13,12 +13,12 @@ const 見出し: 報告の見出し = 報告の見出し::from定数("パス別G
 
 pub(super) fn 読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Error> {
     let mut 表 = Vec::new();
-    for 行 in 報告.見出しの区画(見出し)?.行一覧() {
+    for 行 in 報告.try_見出しの区画(見出し)?.行一覧() {
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
             continue;
         };
         let 鍵 = 報告の行の鍵::from組み立てた文字列(format!("{名前}:"));
-        表.push((名前.to_string(), 行.鍵に結ばれた数(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
+        表.push((名前.to_string(), 行.try_鍵に結ばれた数(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
     }
     Ok(表)
 }

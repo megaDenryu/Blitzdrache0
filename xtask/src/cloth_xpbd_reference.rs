@@ -33,7 +33,7 @@ const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::n
 const 計測のフレーム数: 描画フレーム数 = 描画フレーム数::new(120);
 const 共通の引数: [&str; 1] = ["--no-post"];
 pub fn 布のxpbd参照比較を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-xpbd-reference成功: {要約}");
             ExitCode::SUCCESS
@@ -45,7 +45,7 @@ pub fn 布のxpbd参照比較を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 布のXPBD参照比較の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 布のXPBD参照比較の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(布のXPBD参照比較の検収Error::検証用アセットを生成できなかった);
     }

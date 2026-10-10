@@ -21,7 +21,7 @@ use crate::acceptance::judgment_value::判定で比べられる値;
 
 impl 判定の名前 {
     /// 実測が上限以下であることを課す。
-    pub fn 上限を課す<値: 判定で比べられる値>(&self, 実測: 値, 上限: 値) -> Result<(), 判定Error> {
+    pub fn try_上限を課す<値: 判定で比べられる値>(&self, 実測: 値, 上限: 値) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)?;
         match 実測.partial_cmp(&上限) {
             None => Err(self.有限でない破れを組む(実測)),
@@ -34,7 +34,7 @@ impl 判定の名前 {
     }
 
     /// 実測が下限以上であることを課す。
-    pub fn 下限を課す<値: 判定で比べられる値>(&self, 実測: 値, 下限: 値) -> Result<(), 判定Error> {
+    pub fn try_下限を課す<値: 判定で比べられる値>(&self, 実測: 値, 下限: 値) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)?;
         match 実測.partial_cmp(&下限) {
             None => Err(self.有限でない破れを組む(実測)),
@@ -47,7 +47,7 @@ impl 判定の名前 {
     }
 
     /// 実測が下限以上かつ上限以下であることを課す。片側だけの破れも同じ選択肢で返し、両端を文面へ出す。
-    pub fn 許容の範囲を課す<値: 判定で比べられる値>(&self, 実測: 値, 下限: 値, 上限: 値) -> Result<(), 判定Error> {
+    pub fn try_許容の範囲を課す<値: 判定で比べられる値>(&self, 実測: 値, 下限: 値, 上限: 値) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)?;
         let (Some(下との順序), Some(上との順序)) = (実測.partial_cmp(&下限), 実測.partial_cmp(&上限)) else {
             return Err(self.有限でない破れを組む(実測));
@@ -63,12 +63,12 @@ impl 判定の名前 {
     }
 
     /// 実測が有限であることを課す。比の材料や統計の入力になる実数がこの口を通る。
-    pub fn 有限であることを課す(&self, 実測: f64) -> Result<(), 判定Error> {
+    pub fn try_有限であることを課す(&self, 実測: f64) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)
     }
 
     /// 実測が正であることを課す。零を分母に置いた比は無限大になり、上限にも下限にも収まらない。
-    pub fn 正であることを課す(&self, 実測: f64) -> Result<(), 判定Error> {
+    pub fn try_正であることを課す(&self, 実測: f64) -> Result<(), 判定Error> {
         if 実測 > 0.0 {
             return Ok(());
         }

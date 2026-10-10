@@ -9,7 +9,7 @@ use crate::acceptance::{判定の名前, 判定Error};
 pub(in crate::sky_lut) fn check時計停止(列: &生成パス数の列) -> Result<(), 判定Error> {
     check初回が全部であること(列, "時計停止")?;
     let 例外: Vec<(usize, u32)> = 二フレーム目以降(列).filter(|(_, 本数)| *本数 != 0).collect();
-    零本でないフレームの判定名(&例外).零件であることを課す(例外.len())
+    零本でないフレームの判定名(&例外).try_零件であることを課す(例外.len())
 }
 
 fn 零本でないフレームの判定名(例外: &[(usize, u32)]) -> 判定の名前 {

@@ -7,17 +7,17 @@ use blitz_file::絶対ファイルパス;
 use super::super::dump_format::書き出しの形式;
 use super::super::error::{検収Error, 読み戻しError};
 use super::super::readback_dump::読み戻しの書き出し先;
-use super::super::readback_size::幅と高さを読む;
+use super::super::readback_size::try_幅と高さを読む;
 use super::圧縮前のHDR画像;
 
 /// 1成分あたりのバイト数。単精度の4バイトである。
 const 成分あたりのバイト数: usize = 4;
 
-pub(super) fn 対の2ファイルから読み込む(書き出し先: &読み戻しの書き出し先) -> Result<圧縮前のHDR画像, 検収Error> {
-    let (幅, 高さ) = 幅と高さを読む(書き出し先)?;
+pub(super) fn try_対の2ファイルから読み込む(書き出し先: &読み戻しの書き出し先) -> Result<圧縮前のHDR画像, 検収Error> {
+    let (幅, 高さ) = try_幅と高さを読む(書き出し先)?;
     let 画素のパス = 書き出し先.形式のパス(書き出しの形式::明るさの圧縮前);
     let バイト列 = 画素のパス.読む().map_err(|誤り| 検収Error::読み戻しが破れた(読み戻しError::ファイルを読めない { パス: 画素のパス.clone(), 誤り }))?;
-    圧縮前のHDR画像::try_new(幅, 高さ, 単精度へ開く(&バイト列, &画素のパス)?)
+    圧縮前のHDR画像::try_new(幅, 高さ, try_単精度へ開く(&バイト列, &画素のパス)?)
 }
 
 /// リトルエンディアンの4バイトずつを単精度として読む。
@@ -25,7 +25,7 @@ pub(super) fn 対の2ファイルから読み込む(書き出し先: &読み戻�
 /// 注意: 端数のバイトを捨ててはならない。捨てると、正しい長さへ1から3バイト足されたファイルが、
 /// 端数を落とした後の成分数で寸法と一致し、壊れた書き出しのまま構築を通ってしまう。
 /// 4の倍数で終わっていないことは書き出しの破れであり、成分へ開く前にここで落とす。
-pub(super) fn 単精度へ開く(バイト列: &[u8], パス: &絶対ファイルパス) -> Result<Vec<f32>, 検収Error> {
+pub(super) fn try_単精度へ開く(バイト列: &[u8], パス: &絶対ファイルパス) -> Result<Vec<f32>, 検収Error> {
     if !バイト列.len().is_multiple_of(成分あたりのバイト数) {
         return Err(検収Error::読み戻しが破れた(読み戻しError::バイト長が成分の境界で終わっていない {
             パス: パス.clone(),

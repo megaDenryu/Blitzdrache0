@@ -15,7 +15,7 @@ pub struct 検査するファイルList(Vec<絶対ファイルパス>);
 
 impl 検査するファイルList {
     /// コマンド行で受け取った語の並びから作る。1件も無い並びと、ファイルを指さない語は型付きエラーで返す。
-    pub fn fromコマンド行の語(語一覧: &[String]) -> Result<Self, 生成器の起動Error> {
+    pub fn try_fromコマンド行の語(語一覧: &[String]) -> Result<Self, 生成器の起動Error> {
         if 語一覧.is_empty() {
             return Err(生成器の起動Error::検査するファイルが1つも無い);
         }

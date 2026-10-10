@@ -71,5 +71,5 @@ fn 表を出す(報告: &rows::報告) {
 fn 報告を採る() -> Result<終了時報告, 検収Error> {
     println!("[xtask] blitz_appの派生表現報告を実行");
     let 実行環境 = 世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させて起動する);
-    実行環境.報告を採る(派生表現の実行名, &["--report-derived-environment"])
+    実行環境.try_報告を採る(派生表現の実行名, &["--report-derived-environment"])
 }

@@ -17,7 +17,7 @@ pub struct 報告の区画 {
 }
 
 impl 報告の区画 {
-    pub(super) fn 切り出す(実行名: &検収の実行名, 見出し: 報告の見出し, 標準出力: &str) -> Result<Self, 検収Error> {
+    pub(super) fn try_切り出す(実行名: &検収の実行名, 見出し: 報告の見出し, 標準出力: &str) -> Result<Self, 検収Error> {
         let mut 残り = 標準出力.lines().skip_while(|行| !見出し.行の始まりか(行));
         let Some(見出し行) = 残り.next() else {
             return Err(検収Error::報告の読み取りが破れた {
@@ -33,7 +33,7 @@ impl 報告の区画 {
     }
 
     /// 区画の中で、指定した接頭辞で始まる最初の行。
-    pub fn 接頭辞の行(&self, 接頭辞: &報告の見出し) -> Result<&報告の行, 検収Error> {
+    pub fn try_接頭辞の行(&self, 接頭辞: &報告の見出し) -> Result<&報告の行, 検収Error> {
         self.行一覧.iter().find(|行| 接頭辞.行の始まりか(行.原文())).ok_or_else(|| 検収Error::報告の読み取りが破れた {
             実行名: self.実行名.clone(),
             破れ: 報告の読み取りError::区画に接頭辞の行が無い {

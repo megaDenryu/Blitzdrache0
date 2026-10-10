@@ -11,7 +11,7 @@ use super::アプリの起動;
 impl アプリの起動 {
     /// 積み終えた指定で走らせ、標準出力も標準エラーもそのまま画面へ流したまま終わりを待つ。
     /// 人が画面を閉じるまで続く実行と、進み具合を見ながら通す長い実行がこれを通る。
-    pub(in crate::acceptance) fn 画面へ流したまま走らせて終わりを待つ(mut self) -> Result<(), 検収Error> {
+    pub(in crate::acceptance) fn try_画面へ流したまま走らせて終わりを待つ(mut self) -> Result<(), 検収Error> {
         self.終了済みか = true;
         let 終了状態 = self.コマンド.status().map_err(|誤り| 検収Error::アプリを起こせなかった {
             実行名: self.実行名.clone(),
@@ -28,7 +28,7 @@ impl アプリの起動 {
     }
 
     /// 積み終えた指定で走らせ、終了時報告を得る。失敗した実行は報告を画面へ流してから落とす。
-    pub(in crate::acceptance) fn 走らせて終了時報告を得る(mut self) -> Result<終了時報告, 検収Error> {
+    pub(in crate::acceptance) fn try_走らせて終了時報告を得る(mut self) -> Result<終了時報告, 検収Error> {
         self.終了済みか = true;
         let 出力 = self.コマンド.output().map_err(|誤り| 検収Error::アプリを起こせなかった {
             実行名: self.実行名.clone(),

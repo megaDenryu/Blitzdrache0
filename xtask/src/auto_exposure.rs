@@ -29,7 +29,7 @@ use error::自動露出の検収Error;
 const 正午の一日内秒: &str = "43200";
 
 pub(crate) fn 自動露出を判定する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] auto-exposure成功: {要約}");
             ExitCode::SUCCESS
@@ -41,14 +41,14 @@ pub(crate) fn 自動露出を判定する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 自動露出の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 自動露出の検収Error> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(自動露出の検収Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().自動露出の検収().このディレクトリ().clone();
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力先.clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.clone())?;
 
-    let 一回目 = run::描画して報告を読む(&実行環境, "noon_first", 正午の一日内秒, &run::探り色の扱い::流さない)?;
-    let 二回目 = run::描画して報告を読む(&実行環境, "noon_second", 正午の一日内秒, &run::探り色の扱い::流さない)?;
-    let 探り = run::描画して報告を読む(&実行環境, "noon_probe", 正午の一日内秒, &run::探り色の扱い::背景へ流す)?;
+    let 一回目 = run::try_描画して報告を読む(&実行環境, "noon_first", 正午の一日内秒, &run::探り色の扱い::流さない)?;
+    let 二回目 = run::try_描画して報告を読む(&実行環境, "noon_second", 正午の一日内秒, &run::探り色の扱い::流さない)?;
+    let 探り = run::try_描画して報告を読む(&実行環境, "noon_probe", 正午の一日内秒, &run::探り色の扱い::背景へ流す)?;
     judgment::check一致(&一回目)?;
     judgment::check二実行の一致(&一回目, &二回目)?;
     judgment::check一致(&探り)?;

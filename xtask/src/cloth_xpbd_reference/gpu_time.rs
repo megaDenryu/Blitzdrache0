@@ -23,14 +23,14 @@ impl 布の一刻みのGPU時間 {
 }
 
 pub(super) fn 布の一刻みを読む(報告: &終了時報告) -> Result<布の一刻みのGPU時間, 検収Error> {
-    let 表 = 報告.見出しの区画(表の見出し)?;
+    let 表 = 報告.try_見出しの区画(表の見出し)?;
     let mut パス別のp50ミリ秒 = Vec::new();
     for 行 in 表.行一覧() {
         let 原文 = 行.原文().trim_start();
         let Some(名前) = 原文.strip_prefix(布のパスの接頭辞).and_then(|残り| 残り.split(':').next()) else {
             continue;
         };
-        let p50 = 行.鍵に結ばれた数(&中央値の鍵, 鍵に値が結ばれる形::この文字列で終わる語の次が値である)?;
+        let p50 = 行.try_鍵に結ばれた数(&中央値の鍵, 鍵に値が結ばれる形::この文字列で終わる語の次が値である)?;
         パス別のp50ミリ秒.push((format!("{布のパスの接頭辞}{名前}"), p50));
     }
     if パス別のp50ミリ秒.is_empty() {

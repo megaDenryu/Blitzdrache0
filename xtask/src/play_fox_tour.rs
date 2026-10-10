@@ -18,7 +18,7 @@ pub fn クソゲー1本目を起動する() -> ExitCode {
     println!("[xtask] キツネの場所巡りを起動する(Enterではじめる、矢印キーで歩く、Escで終了確認)");
     let 実行環境 = crate::fox_tour_launch::場所巡りの世界を遊ぶ実行環境を作る();
     let 指定 = crate::fox_tour_launch::人が終えるまで世界を開く().値を持つ選択肢を足す("--game", "fox_tour");
-    match 実行環境.画面へ流したまま走らせる(遊ぶ起動の実行名, &指定) {
+    match 実行環境.try_画面へ流したまま走らせる(遊ぶ起動の実行名, &指定) {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
             eprintln!("[xtask] {誤り}");

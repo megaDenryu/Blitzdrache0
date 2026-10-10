@@ -40,7 +40,7 @@ pub fn 原点移動と地形段を一括計測する() -> ExitCode {
         eprintln!("[xtask] ow3-dod失敗: {}", 計測.要約文());
         return ExitCode::FAILURE;
     }
-    let png絶対パス = match 実行結果.書き出し先().to目視用の絵() {
+    let png絶対パス = match 実行結果.書き出し先().try_to目視用の絵() {
         Ok(パス) => パス,
         Err(誤り) => {
             eprintln!("[xtask] ow3-dod失敗: {誤り}");

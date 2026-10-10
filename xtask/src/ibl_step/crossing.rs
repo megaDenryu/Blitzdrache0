@@ -21,6 +21,6 @@ const 跨ぎの報告の実行名: 検収の実行名 = 検収の実行名::from
 
 pub(super) fn 一覧を読む() -> Result<Vec<跨ぎ>, 検収Error> {
     let 実行環境 = 世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させ構築の知らせを伏せて起動する);
-    let 報告 = 実行環境.報告を採る(跨ぎの報告の実行名, &["--report-sun-zenith-crossings"])?;
+    let 報告 = 実行環境.try_報告を採る(跨ぎの報告の実行名, &["--report-sun-zenith-crossings"])?;
     parse::一覧を読む(&報告)
 }

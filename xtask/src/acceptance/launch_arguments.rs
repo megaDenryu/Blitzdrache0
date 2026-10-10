@@ -28,7 +28,7 @@ pub(super) struct 完成した起動引数(Vec<OsString>);
 
 impl 完成した起動引数 {
     /// 世界を描く起動の引数列。シーンと描き終わりは型が組み立て、汎用の口から積まれた選択肢だけを検証する。
-    pub(super) fn from世界を描く起動(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収Error> {
+    pub(super) fn try_from世界を描く起動(シーン名: 検収シーン名, 描き終わり: &描き終わりの決め方, 汎用の口から積まれた選択肢: &[OsString]) -> Result<Self, 検収Error> {
         check予約が混じっていないこと(汎用の口から積まれた選択肢.iter().map(OsString::as_os_str))?;
         let mut 並び = vec![OsString::from(シーンの選択肢の文字列), OsString::from(シーン名.文字列())];
         描き終わり.引数列へ足す(&mut 並び);
@@ -38,7 +38,7 @@ impl 完成した起動引数 {
 
     /// 世界を読まない起動の引数列。報告の求めだけを渡す経路が構造用の選択肢を素通しできないよう、
     /// 生の語をここで検証する。
-    pub(super) fn from報告の求め(報告の求め: &[&str]) -> Result<Self, 検収Error> {
+    pub(super) fn try_from報告の求め(報告の求め: &[&str]) -> Result<Self, 検収Error> {
         check予約が混じっていないこと(報告の求め.iter().map(OsStr::new))?;
         Ok(Self(報告の求め.iter().map(OsString::from).collect()))
     }

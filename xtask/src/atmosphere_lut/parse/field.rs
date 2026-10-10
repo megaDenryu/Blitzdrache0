@@ -7,19 +7,19 @@ use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 /// この報告の行は全項目が「鍵=値」の形で並ぶ。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::等号の後ろが値である;
 
-pub(super) fn 語句値(行: &報告の行, 鍵: &'static str) -> Result<String, 検収Error> {
-    行.鍵に結ばれた文字列(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
+pub(super) fn try_語句値(行: &報告の行, 鍵: &'static str) -> Result<String, 検収Error> {
+    行.try_鍵に結ばれた文字列(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }
 
-pub(super) fn 整数値(行: &報告の行, 鍵: &'static str) -> Result<usize, 検収Error> {
-    行.鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
+pub(super) fn try_整数値(行: &報告の行, 鍵: &'static str) -> Result<usize, 検収Error> {
+    行.try_鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }
 
-pub(super) fn 実数値(行: &報告の行, 鍵: &'static str) -> Result<f64, 検収Error> {
-    行.鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
+pub(super) fn try_実数値(行: &報告の行, 鍵: &'static str) -> Result<f64, 検収Error> {
+    行.try_鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }
 
 /// テクセルやボクセルの座標。報告が出す添字はu32であり、u32へ収まらない文字列は報告そのものが壊れていることを意味する。
-pub(super) fn 添字値(行: &報告の行, 鍵: &'static str) -> Result<u32, 検収Error> {
-    行.鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
+pub(super) fn try_添字値(行: &報告の行, 鍵: &'static str) -> Result<u32, 検収Error> {
+    行.try_鍵に結ばれた数(&報告の行の鍵::from定数(鍵), 値の結ばれ方)
 }

@@ -20,7 +20,7 @@ pub(super) fn エディター世界を起動する() -> ExitCode {
         .選択肢を足す("--streaming")
         .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
         .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト);
-    match 環境.画面へ流したまま走らせる(実行名, &指定) {
+    match 環境.try_画面へ流したまま走らせる(実行名, &指定) {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
             eprintln!("[xtask] {誤り}");
