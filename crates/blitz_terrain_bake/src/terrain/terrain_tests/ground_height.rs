@@ -16,8 +16,8 @@ fn 格子点の上では標本そのものを返す() {
     let 刻み = 刻みメートル();
     for 格子添字z in 0..=4 {
         for 格子添字x in 0..=4 {
-            let 期待 = 格子.高さ(格子添字x, 格子添字z).unwrap();
-            let 実際 = 格子.calc地表高さ(f32::from(i16::try_from(格子添字x).unwrap()) * 刻み, f32::from(i16::try_from(格子添字z).unwrap()) * 刻み).unwrap();
+            let 期待 = 格子.try_高さ(格子添字x, 格子添字z).unwrap();
+            let 実際 = 格子.try_calc地表高さ(f32::from(i16::try_from(格子添字x).unwrap()) * 刻み, f32::from(i16::try_from(格子添字z).unwrap()) * 刻み).unwrap();
             assert!((実際 - 期待).abs() < 1.0e-3, "格子点({格子添字x},{格子添字z})で{実際}が標本{期待}と違う");
         }
     }
@@ -27,10 +27,10 @@ fn 格子点の上では標本そのものを返す() {
 fn 升目の中では四隅の最小と最大の間に収まる() {
     let 格子 = 格子を切り出す(チャンク座標::new(0, 0));
     let 刻み = 刻みメートル();
-    let 四隅: Vec<f32> = [(3, 5), (4, 5), (3, 6), (4, 6)].into_iter().map(|(x, z)| 格子.高さ(x, z).unwrap()).collect();
+    let 四隅: Vec<f32> = [(3, 5), (4, 5), (3, 6), (4, 6)].into_iter().map(|(x, z)| 格子.try_高さ(x, z).unwrap()).collect();
     let 最小 = 四隅.iter().copied().fold(f32::INFINITY, f32::min);
     let 最大 = 四隅.iter().copied().fold(f32::NEG_INFINITY, f32::max);
-    let 実際 = 格子.calc地表高さ(3.5 * 刻み, 5.25 * 刻み).unwrap();
+    let 実際 = 格子.try_calc地表高さ(3.5 * 刻み, 5.25 * 刻み).unwrap();
     assert!((最小..=最大).contains(&実際), "{実際}が四隅の範囲{最小}..={最大}の外にある");
 }
 
@@ -46,13 +46,13 @@ fn 隣接チャンクの共有境界の上で高さが一致する() {
     for 刻み数 in 0_i16..=40 {
         let 沿い = f32::from(刻み数) * 検査用一辺メートル / 40.0;
         assert_eq!(
-            左.calc地表高さ(検査用一辺メートル, 沿い).unwrap(),
-            右.calc地表高さ(0.0, 沿い).unwrap(),
+            左.try_calc地表高さ(検査用一辺メートル, 沿い).unwrap(),
+            右.try_calc地表高さ(0.0, 沿い).unwrap(),
             "X境界のZ={沿い}メートルで左右のチャンクの地表高さが違う"
         );
         assert_eq!(
-            手前.calc地表高さ(沿い, 検査用一辺メートル).unwrap(),
-            奥.calc地表高さ(沿い, 0.0).unwrap(),
+            手前.try_calc地表高さ(沿い, 検査用一辺メートル).unwrap(),
+            奥.try_calc地表高さ(沿い, 0.0).unwrap(),
             "Z境界のX={沿い}メートルで手前と奥のチャンクの地表高さが違う"
         );
     }
@@ -61,5 +61,5 @@ fn 隣接チャンクの共有境界の上で高さが一致する() {
 #[test]
 fn 負の座標を型付きエラーで拒む() {
     let 格子 = 格子を切り出す(チャンク座標::new(0, 0));
-    assert!(格子.calc地表高さ(-1.0, 0.0).is_err());
+    assert!(格子.try_calc地表高さ(-1.0, 0.0).is_err());
 }

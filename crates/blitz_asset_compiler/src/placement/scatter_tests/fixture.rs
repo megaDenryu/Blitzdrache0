@@ -12,7 +12,7 @@ use super::super::scatter_specification::{密度場の指定, 密度場の散布
 use super::super::seed::配置の種;
 use super::super::{calc配置列, 配置様式};
 use crate::generation_ledger::{マップ生成の乱数の種, 種の由来};
-use blitz_terrain_bake::{高さ格子, 高さ格子を切り出す, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, try_高さ格子を切り出す, 高さ格子諸元};
 
 pub(super) const 検査用辺分割数: u16 = 64;
 pub(super) const 検査用一辺メートル: f32 = 100.0;
@@ -28,7 +28,7 @@ pub(super) fn 諸元() -> 高さ格子諸元 {
 /// 東へ一定の傾きで上がる斜面。傾きを引数で決めるため、傾きの好みの両側を1つの作り方で試せる。
 pub(super) fn 一定の傾きの格子(チャンク: チャンク座標, 東の傾き: f32) -> 高さ格子 {
     let 刻み = 諸元().刻みメートル();
-    高さ格子を切り出す(諸元(), チャンク, |添字x, _| f32::from(添字x) * 刻み * 東の傾き).unwrap()
+    try_高さ格子を切り出す(諸元(), チャンク, |添字x, _| f32::from(添字x) * 刻み * 東の傾き).unwrap()
 }
 
 pub(super) fn 指定(出現の割合: 出現割合の範囲, 傾きの好み: 傾きの好み, 据え方: 地表への据え方) -> 配置様式 {

@@ -12,7 +12,7 @@ use crate::height_grid::高さ格子を読み込む;
 use crate::placed_instance_count::置いた個体の数;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 use crate::vegetation::同居植生の指定;
-use blitz_terrain_bake::{calc地形の単色材質, 高さ格子, calc高さ格子の地面の描画対象};
+use blitz_terrain_bake::{calc地形の単色材質, 高さ格子, try_calc高さ格子の地面の描画対象};
 
 /// 地形の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値である。
 const 地形描画対象番号: u64 = 0;
@@ -34,12 +34,12 @@ impl ソースアセットのコンパイル係<'_> {
     pub(crate) fn 地形のシーンを組み立てる(
         &self, 格子: &高さ格子, 所有チャンク: チャンク座標, ソースパス: std::path::PathBuf, 同居植生: Option<&同居植生の指定>
     ) -> Result<組み立てたシーン, アセットのコンパイルError> {
-        let 地形 = calc高さ格子の地面の描画対象(格子, 所有チャンク, 地形描画対象番号, calc地形の単色材質(検収の地面のベースカラー係数))?;
+        let 地形 = try_calc高さ格子の地面の描画対象(格子, 所有チャンク, 地形描画対象番号, calc地形の単色材質(検収の地面のベースカラー係数))?;
         let mut 参照ファイル一覧 = vec![ソースパス];
         let mut 残りの描画対象 = Vec::new();
         let mut 置いた個体の数 = 置いた個体の数::零();
         if let Some(指定) = 同居植生 {
-            let 地表高さを求める = |x, z| 格子.calc地表高さ(x, z).map_err(アセットのコンパイルError::from);
+            let 地表高さを求める = |x, z| 格子.try_calc地表高さ(x, z).map_err(アセットのコンパイルError::from);
             let 群 = self.calc地形同居の群(指定, 所有チャンク, 植生描画対象番号, 地表高さを求める)?;
             置いた個体の数 = 群.置いた個体の数;
             参照ファイル一覧.extend(群.参照ファイル一覧);

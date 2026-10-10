@@ -5,7 +5,7 @@
 //! 格子点は同じ大域サンプル添字から読まれ、切り出しだけで必ず一致する。重なりの帯は
 //! チャンク単独の編集格子に含まれないため、切り出した窓のうちコアの範囲だけを写す。
 
-use blitz_asset_compiler::高さ格子を切り出す;
+use blitz_asset_compiler::try_高さ格子を切り出す;
 
 use super::chunk_height_sample::高さ関数材料;
 use super::error::高さの切り出しError;
@@ -23,14 +23,14 @@ pub(crate) fn try_マザーからチャンクの高さ編集を切り出す(区�
         チャンク別バイト列: None,
     };
     let エンジン座標 = blitz_engine::チャンク座標::new(座標.x, 座標.z);
-    let 窓 = 高さ格子を切り出す(諸元, エンジン座標, |添字x, 添字z| 材料.calc高さ(添字x, 添字z))?;
+    let 窓 = try_高さ格子を切り出す(諸元, エンジン座標, |添字x, 添字z| 材料.calc高さ(添字x, 添字z))?;
 
     let 頂点数 = 区画割り.try_チャンク格子の頂点数()?;
     let コアの上限 = i32::from(諸元.辺分割数());
     let mut バイト列 = Vec::with_capacity(バイト長を見積もる(頂点数));
     for 格子添字z in 0..=コアの上限 {
         for 格子添字x in 0..=コアの上限 {
-            バイト列.extend_from_slice(&窓.高さ(格子添字x, 格子添字z)?.to_le_bytes());
+            バイト列.extend_from_slice(&窓.try_高さ(格子添字x, 格子添字z)?.to_le_bytes());
         }
     }
     Ok(チャンクの高さ編集::try_new(頂点数, バイト列)?)

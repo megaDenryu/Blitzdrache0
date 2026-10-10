@@ -30,7 +30,7 @@ mod vertex;
 #[path = "terrain/頂点だけの焼きの定義.rs"]
 mod 頂点だけの焼きの定義;
 
-pub use ground_material::calc地表の層の重ね合わせの材質;
-pub use ground_object::{calc地形の単色材質, 草地のベースカラー係数, calc高さ格子の地面の描画対象};
-pub use lod_bake::段別メッシュを焼く;
+pub use ground_material::try_calc地表の層の重ね合わせの材質;
+pub use ground_object::{calc地形の単色材質, 草地のベースカラー係数, try_calc高さ格子の地面の描画対象};
+pub use lod_bake::try_段別メッシュを焼く;
 pub use 頂点だけの焼きの定義::頂点だけの焼き;

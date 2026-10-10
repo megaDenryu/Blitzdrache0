@@ -18,8 +18,8 @@ mod terrain;
 #[path = "地形の焼きのエラーの定義.rs"]
 mod 地形の焼きのエラーの定義;
 
-pub use height_grid::{高さ格子, 高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元};
+pub use height_grid::{高さ格子, try_高さ格子を切り出す, 高さ格子エラー, 高さ格子諸元};
 pub use nonnegative_floor::負でない床をu16にする;
 pub use surface_weights::{地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元};
-pub use terrain::{calc地形の単色材質, calc地表の層の重ね合わせの材質, 段別メッシュを焼く, 草地のベースカラー係数, 頂点だけの焼き, calc高さ格子の地面の描画対象};
+pub use terrain::{calc地形の単色材質, try_calc地表の層の重ね合わせの材質, try_段別メッシュを焼く, 草地のベースカラー係数, 頂点だけの焼き, try_calc高さ格子の地面の描画対象};
 pub use 地形の焼きのエラーの定義::地形の焼きError;

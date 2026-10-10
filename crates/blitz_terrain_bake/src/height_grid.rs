@@ -12,7 +12,7 @@ mod 高さ格子エラーの定義;
 #[path = "height_grid/高さ格子諸元の定義.rs"]
 mod 高さ格子諸元の定義;
 
-pub use cutout::高さ格子を切り出す;
+pub use cutout::try_高さ格子を切り出す;
 pub use 高さ格子の定義::高さ格子;
 pub use 高さ格子エラーの定義::高さ格子エラー;
 pub use 高さ格子諸元の定義::高さ格子諸元;

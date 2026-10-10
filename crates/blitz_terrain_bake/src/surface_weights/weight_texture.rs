@@ -24,12 +24,12 @@ impl 地表材質の重み格子諸元 {
 
 impl 地表材質の重み格子 {
     /// 重み格子を、行を南北で逆順に並べたRGBA8の原寸1枚の格納済みテクスチャへ写す。
-    pub fn toテクスチャ(&self) -> Result<格納済みテクスチャ, 地表材質の重み格子エラー> {
+    pub fn try_toテクスチャ(&self) -> Result<格納済みテクスチャ, 地表材質の重み格子エラー> {
         let 一辺 = self.諸元().一辺の標本数();
-        let mut 画素列 = Vec::with_capacity(self.諸元().本体のバイト数()?);
+        let mut 画素列 = Vec::with_capacity(self.諸元().try_本体のバイト数()?);
         for 標本添字z in self.諸元().テクスチャの行の順の標本添字z() {
             for 標本添字x in 0..一辺 {
-                画素列.extend_from_slice(&self.標本の重み(標本添字x, 標本添字z)?);
+                画素列.extend_from_slice(&self.try_標本の重み(標本添字x, 標本添字z)?);
             }
         }
         格納済みテクスチャ::try_new(一辺, 一辺, テクスチャ格納形式::RGBA8, vec![画素列]).map_err(|誤り| 地表材質の重み格子エラー::テクスチャへ写せない(誤り.to_string()))

@@ -15,7 +15,7 @@ use crate::error::アセットのコンパイルError;
 use crate::placed_instance_count::置いた個体の数;
 use crate::placement::配置の混合の通し番号;
 use crate::scene_compiler::ソースアセットのコンパイル係;
-use blitz_terrain_bake::段別メッシュを焼く;
+use blitz_terrain_bake::try_段別メッシュを焼く;
 use blitz_terrain_bake::高さ格子;
 
 /// 庭の地面の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値であり、固定物と群はこの次から番号を取る。
@@ -29,7 +29,7 @@ impl ソースアセットのコンパイル係<'_> {
             描画対象ID::new(庭の地面の描画対象番号),
             所有チャンク,
             blitz_math::変換::原点と軸が一致する変換(),
-            描画形状::地形LODメッシュ群(段別メッシュを焼く(格子)?),
+            描画形状::地形LODメッシュ群(try_段別メッシュを焼く(格子)?),
             材質集合::from単一材質(calc庭の地面のマテリアル()),
         );
         let (mut 残りの描画対象, 固定物の参照一覧) = self.庭の地面へ固定物を据える(格子, 所有チャンク, 指定)?;

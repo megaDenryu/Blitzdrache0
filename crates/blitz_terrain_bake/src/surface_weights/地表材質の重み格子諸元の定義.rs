@@ -35,7 +35,7 @@ impl 地表材質の重み格子諸元 {
     }
 
     /// 本体に並べる重みのバイト数。1標本につき層数ぶんのu8を持つ。
-    pub fn 本体のバイト数(self) -> Result<usize, 地表材質の重み格子エラー> {
+    pub fn try_本体のバイト数(self) -> Result<usize, 地表材質の重み格子エラー> {
         let 一辺 = usize::try_from(self.一辺の標本数).map_err(|_| 地表材質の重み格子エラー::バイト数表現不能 { 一辺の標本数: self.一辺の標本数 })?;
         一辺
             .checked_mul(一辺)

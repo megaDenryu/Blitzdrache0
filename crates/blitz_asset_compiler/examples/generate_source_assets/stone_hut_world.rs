@@ -6,7 +6,7 @@
 //! 壁の下の隙間から漏れる。屋内が点光源だけで照らされていることを画素で見る検収であるから、
 //! 意図しない漏れ口を1つも作らない。
 
-use blitz_asset_compiler::{高さ格子の世界のソースのパス, 高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元};
+use blitz_asset_compiler::{高さ格子の世界のソースのパス, try_高さ格子を切り出す, 高さ格子を格納する, 高さ格子諸元};
 use blitz_engine::チャンク座標;
 
 use crate::directory_source::{目録ソースを作る, 目録項目};
@@ -33,7 +33,7 @@ const 格子の名前: &str = "prop_stone_hut_interior";
 pub(crate) fn 屋内検収世界のソースを書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
     let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let 座標 = チャンク座標::new(チャンクのX, チャンクのZ);
-    let 格子 = 高さ格子を切り出す(諸元, 座標, calc平らな地面の高さ).map_err(|誤り| 誤り.to_string())?;
+    let 格子 = try_高さ格子を切り出す(諸元, 座標, calc平らな地面の高さ).map_err(|誤り| 誤り.to_string())?;
     let 格子のファイル = 世界.高さ格子(&格子の名前.to_string()).map_err(|誤り| 誤り.to_string())?;
     ファイルへ書き込む(&格子のファイル, &高さ格子を格納する(&格子))?;
     let 項目一覧 = vec![目録項目 {

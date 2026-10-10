@@ -2,7 +2,7 @@
 
 use blitz_engine::チャンク座標;
 
-use super::super::surface::calc頂点添字;
+use super::super::surface::try_calc頂点添字;
 use super::fixture::{段の頂点一覧, 段一覧};
 
 #[test]
@@ -14,13 +14,13 @@ fn 隣接チャンクの共有辺で高さと法線が全段一致する() {
         let 手前 = 段の頂点一覧(チャンク座標::new(0, 0), 段番号);
         let 奥 = 段の頂点一覧(チャンク座標::new(0, 1), 段番号);
         for 格子添字z in 0..=分割数 {
-            let 左端 = usize::try_from(calc頂点添字(*段諸元, 分割数, 格子添字z).unwrap()).unwrap();
-            let 右端 = usize::try_from(calc頂点添字(*段諸元, 0, 格子添字z).unwrap()).unwrap();
+            let 左端 = usize::try_from(try_calc頂点添字(*段諸元, 分割数, 格子添字z).unwrap()).unwrap();
+            let 右端 = usize::try_from(try_calc頂点添字(*段諸元, 0, 格子添字z).unwrap()).unwrap();
             assert_eq!(左[左端].位置[1], 右[右端].位置[1], "段{段番号}のZ={格子添字z}の共有頂点の高さ");
             assert_eq!(左[左端].法線, 右[右端].法線, "段{段番号}のZ={格子添字z}の共有頂点の法線");
             assert_eq!(左[左端].接線, 右[右端].接線, "段{段番号}のZ={格子添字z}の共有頂点の接線");
-            let 手前端 = usize::try_from(calc頂点添字(*段諸元, 格子添字z, 分割数).unwrap()).unwrap();
-            let 奥端 = usize::try_from(calc頂点添字(*段諸元, 格子添字z, 0).unwrap()).unwrap();
+            let 手前端 = usize::try_from(try_calc頂点添字(*段諸元, 格子添字z, 分割数).unwrap()).unwrap();
+            let 奥端 = usize::try_from(try_calc頂点添字(*段諸元, 格子添字z, 0).unwrap()).unwrap();
             assert_eq!(手前[手前端].位置[1], 奥[奥端].位置[1], "段{段番号}のX={格子添字z}の共有頂点の高さ");
             assert_eq!(手前[手前端].法線, 奥[奥端].法線, "段{段番号}のX={格子添字z}の共有頂点の法線");
         }
@@ -53,6 +53,6 @@ fn 四辺の添字(粗端: i32, 細端: i32, 粗: i32, 細: i32) -> [(i32, i32, 
 }
 
 fn 位置を参照する(頂点一覧: &[blitz_engine::メッシュ頂点属性], 段諸元: super::super::lod_level::地形段諸元, 格子添字x: i32, 格子添字z: i32) -> [f32; 3] {
-    let 添字 = usize::try_from(calc頂点添字(段諸元, 格子添字x, 格子添字z).unwrap()).unwrap();
+    let 添字 = usize::try_from(try_calc頂点添字(段諸元, 格子添字x, 格子添字z).unwrap()).unwrap();
     頂点一覧[添字].位置
 }
