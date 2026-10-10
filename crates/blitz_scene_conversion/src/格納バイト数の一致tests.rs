@@ -9,7 +9,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_engine::texture_storage::{テクスチャ格納形式 as 正本の格納形式, 縮小段の寸法};
+use blitz_engine::テクスチャの格納::{テクスチャ格納形式 as 正本の格納形式, 縮小段の寸法};
 use blitz_render::テクスチャ格納形式 as レンダラーの格納形式;
 
 /// 突き合わせる寸法。ブロックの一辺4の倍数・その前後・1と2の極小・大きな2の冪・4の倍数でない大きな値を含める。

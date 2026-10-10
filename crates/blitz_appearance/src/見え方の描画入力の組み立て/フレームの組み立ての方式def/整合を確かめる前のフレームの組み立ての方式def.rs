@@ -6,8 +6,8 @@
 //! 確かめた値は、`見え方の方式の組::生成する`が整合を確かめて初めて得られる。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」・`_doc/設計/時間再構成.md`「判断d」
 
-use blitz_engine::local_visibility::拡散間接方式;
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::局所可視性::拡散間接方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_render::{深度プリパス方式, 空中遠近合成の有無};
 
 use super::フレームの組み立ての方式;
