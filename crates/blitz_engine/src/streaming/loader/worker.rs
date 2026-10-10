@@ -1,6 +1,6 @@
 //! 設定された本数のワーカーでファイル読込と形式検査を行う。要求順を保つのは1本の場合だけである。
 //! 完了順に依存せず、座標とリセット世代で対応づけて反映する。`読込ジョブ`の`世代`は完了通知がそのまま持ち帰り、呼出し側が古い世代の完了を退ける根拠になる。
-//! 参照: `streaming/coordinator/prepared_data.rs`
+//! 参照: `streaming/coordinator/準備済みデータ.rs`
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError};
