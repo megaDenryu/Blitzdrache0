@@ -20,7 +20,7 @@ use crate::vulkan::tracked_device::GPUデバイス;
 
 impl super::時間再構成の資源 {
     /// 検収が焼いた合成入力を据える。既に据えてあれば入れ替える。前提: 呼び出し元はGPUの全作業完了を待ってから呼ぶ(旧いバッファをその場で破棄するため)。
-    pub(crate) fn set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーError> {
+    pub(crate) fn try_set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーError> {
         let device = 確保係.論理デバイス();
         let 新しい注入 = 合成入力の注入::try_new(確保係, 入力)?;
         if let Some(旧い) = self.合成入力の注入.replace(新しい注入) {

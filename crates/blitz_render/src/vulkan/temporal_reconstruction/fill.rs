@@ -20,10 +20,10 @@ fn 部分範囲() -> vk::ImageSubresourceRange {
 }
 
 /// 前提: 2枚とも確保直後でレイアウトはUNDEFINEDであり、GPUはまだどちらも使っていない。
-pub(super) fn 履歴を零で埋める(転送環境: &転送実行環境, 画像組: &時間再構成の画像組) -> Result<(), レンダラーError> {
+pub(super) fn try_履歴を零で埋める(転送環境: &転送実行環境, 画像組: &時間再構成の画像組) -> Result<(), レンダラーError> {
     let 色 = vk::ClearColorValue { float32: [0.0; 4] };
     let 画像一覧: Vec<vk::Image> = 画像組.履歴.iter().map(|履歴| 履歴.画像).collect();
-    let 一時 = 転送環境.転送コマンドを積み始める()?;
+    let 一時 = 転送環境.try_転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
@@ -36,7 +36,7 @@ pub(super) fn 履歴を零で埋める(転送環境: &転送実行環境, 画像
             device.cmd_clear_color_image(command_buffer, *画像, vk::ImageLayout::GENERAL, &色, &[部分範囲()]);
         }
     }
-    一時.送信して完了を待つ()
+    一時.try_送信して完了を待つ()
 }
 
 /// 消去の宛先にもカラー添付の書き込みにも標本にも使えるGENERALへ移す。以降このレイアウトから二度と動かさない。

@@ -15,10 +15,10 @@ use crate::vulkan::transfer::転送実行環境;
 
 impl 時間再構成の資源 {
     /// 前提: 呼び出し時点でGPUがこれらの画像とディスクリプタを使用していないこと(device_wait_idle後)。
-    pub(crate) fn 寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 画面: 画面の入力) -> Result<(), レンダラーError> {
+    pub(crate) fn try_寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 画面: 画面の入力) -> Result<(), レンダラーError> {
         let device = 確保係.論理デバイス();
         let 新画像組 = 時間再構成の画像組::try_new(確保係, 画面.寸法)?;
-        if let Err(誤り) = self.履歴の初期値を書く(転送環境, &新画像組) {
+        if let Err(誤り) = self.try_履歴の初期値を書く(転送環境, &新画像組) {
             新画像組.破棄する(device);
             return Err(誤り);
         }

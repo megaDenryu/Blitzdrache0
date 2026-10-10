@@ -21,14 +21,14 @@ impl UIテクスチャ {
     pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &UIテクスチャ素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let device = 確保係.論理デバイス();
-        let (image, memory) = image::uiテクスチャの画像を生成する(確保係, 素材.幅(), 素材.高さ())?;
+        let (image, memory) = image::try_uiテクスチャの画像を生成する(確保係, 素材.幅(), 素材.高さ())?;
 
-        if let Err(誤り) = upload::ホストの画素列を画像へ転送する(転送係, image, 素材.幅(), 素材.高さ(), 素材.rgba8()) {
+        if let Err(誤り) = upload::try_ホストの画素列を画像へ転送する(転送係, image, 素材.幅(), 素材.高さ(), 素材.rgba8()) {
             画像を破棄する(device, image, memory);
             return Err(誤り);
         }
 
-        let image_view = match view::画像ビューを作る(確保係, image) {
+        let image_view = match view::try_画像ビューを作る(確保係, image) {
             Ok(view) => view,
             Err(誤り) => {
                 画像を破棄する(device, image, memory);

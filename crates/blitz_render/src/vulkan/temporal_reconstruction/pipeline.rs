@@ -27,7 +27,7 @@ impl 時間再構成のパイプライン {
                 return Err(誤り);
             }
         };
-        let 結果 = fixed_function::二枚書きを組み立てる(device, セットレイアウト, 頂点モジュール, 画素段モジュール);
+        let 結果 = fixed_function::try_二枚書きを組み立てる(device, セットレイアウト, 頂点モジュール, 画素段モジュール);
         // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
         unsafe {
             device.destroy_shader_module(頂点モジュール, None);

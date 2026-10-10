@@ -62,11 +62,11 @@ impl 実表示計測 {
         }
     }
 
-    pub(crate) fn 表示を待って記録する(&mut self, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーError> {
+    pub(crate) fn try_表示を待って記録する(&mut self, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーError> {
         let Self::使用可能 { 待機, 記録: Some(記録) } = self else {
             return Ok(());
         };
-        wait::表示を待って記録する(待機, 記録, swapchain)
+        wait::try_表示を待って記録する(待機, 記録, swapchain)
     }
 
     /// 提示IDはスワップチェーンごとに単調増加する必要があるため、作り直したら追跡を捨てる。

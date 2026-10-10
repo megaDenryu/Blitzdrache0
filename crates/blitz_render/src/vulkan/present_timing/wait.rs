@@ -21,13 +21,13 @@ enum 待機判定 {
 /// timeout=0での判定を先に置き、描画ループを止める必要があるときだけ止める設計だが、
 /// 実測ではNVIDIAドライバー(596.21)がtimeout=0でも表示まで停止した。停止した長さは観測ごとの停止時間msに残るため、
 /// 観測時刻が実表示時刻かどうかは停止時間msの分布で判定すること。
-pub(super) fn 表示を待って記録する(待機: &ash::khr::present_wait::Device, 記録: &mut 表示時刻記録, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーError> {
+pub(super) fn try_表示を待って記録する(待機: &ash::khr::present_wait::Device, 記録: &mut 表示時刻記録, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーError> {
     let Some(対象id) = 記録.待機対象id() else {
         return Ok(());
     };
     let 開始 = Instant::now();
     // 安全性: swapchainは現行のもので、待機ローダーはその生成元デバイスから作られている。
-    let 即時判定 = 提示結果を待機判定へ判定する(unsafe { 待機.wait_for_present(swapchain, 対象id, 0) })?;
+    let 即時判定 = try_提示結果を待機判定へ判定する(unsafe { 待機.wait_for_present(swapchain, 対象id, 0) })?;
     match 即時判定 {
         待機判定::表示された => {
             記録.観測を加える(待機結末::表示された { 停止時間ms: 経過ms(開始) }, Instant::now());
@@ -43,7 +43,7 @@ pub(super) fn 表示を待って記録する(待機: &ash::khr::present_wait::De
 
 fn 待ち直して観測する(待機: &ash::khr::present_wait::Device, 記録: &mut 表示時刻記録, swapchain: vk::SwapchainKHR, 対象id: u64, 開始: Instant) -> Result<(), レンダラーError> {
     // 安全性: 即時判定と同じ引数であり、swapchainとローダーの対応は呼び出し元が保証する。
-    let 判定 = 提示結果を待機判定へ判定する(unsafe { 待機.wait_for_present(swapchain, 対象id, 待機上限NS) })?;
+    let 判定 = try_提示結果を待機判定へ判定する(unsafe { 待機.wait_for_present(swapchain, 対象id, 待機上限NS) })?;
     let 完了 = Instant::now();
     let 停止時間ms = 完了.duration_since(開始).as_secs_f64() * 1000.0;
     match 判定 {
@@ -58,7 +58,7 @@ fn 経過ms(開始: Instant) -> f64 {
     Instant::now().duration_since(開始).as_secs_f64() * 1000.0
 }
 
-fn 提示結果を待機判定へ判定する(結果: ash::prelude::VkResult<()>) -> Result<待機判定, レンダラーError> {
+fn try_提示結果を待機判定へ判定する(結果: ash::prelude::VkResult<()>) -> Result<待機判定, レンダラーError> {
     match 結果 {
         // 劣化(SUBOPTIMAL)は表示自体には成功しているため、表示された側へ畳む。
         Ok(()) | Err(vk::Result::SUBOPTIMAL_KHR) => Ok(待機判定::表示された),

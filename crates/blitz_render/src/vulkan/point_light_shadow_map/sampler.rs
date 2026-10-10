@@ -11,7 +11,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 /// 端の扱いをCLAMP_TO_EDGEにするのは、立方体として標本する限り面の境界がハードウェアの側で
 /// 隣の面へつながり、範囲の外という状態がそもそも現れないためである。多段影が使う「範囲外は影なし」の
 /// 縁の色は、正射影の外側を持つあちら固有の必要である(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断o」)。
-pub(super) fn 比較サンプラーを作る(確保係: &GPU資源の確保係<'_>) -> Result<vk::Sampler, レンダラーError> {
+pub(super) fn try_比較サンプラーを作る(確保係: &GPU資源の確保係<'_>) -> Result<vk::Sampler, レンダラーError> {
     let create_info = vk::SamplerCreateInfo::default()
         .mag_filter(vk::Filter::LINEAR)
         .min_filter(vk::Filter::LINEAR)

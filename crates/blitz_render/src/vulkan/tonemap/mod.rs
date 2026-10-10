@@ -27,7 +27,7 @@ impl 明るさの圧縮の資源 {
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let sampler = 確保係.try_線形サンプラーを作る()?;
-        let ディスクリプタ = match descriptor::生成する(device) {
+        let ディスクリプタ = match descriptor::try_生成する(device) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {
                 // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。

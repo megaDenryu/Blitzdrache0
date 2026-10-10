@@ -34,9 +34,9 @@ pub(crate) struct UIテクスチャのディスクリプタ資源 {
 }
 
 impl UIテクスチャのディスクリプタ資源 {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let サンプラー = 補間ごとのサンプラー::確保する(確保係)?;
+        let サンプラー = 補間ごとのサンプラー::try_確保する(確保係)?;
         let layout = match 束縛の宣言.try_セットレイアウトを確保する(device) {
             Ok(layout) => layout,
             Err(誤り) => {
@@ -44,7 +44,7 @@ impl UIテクスチャのディスクリプタ資源 {
                 return Err(誤り);
             }
         };
-        match uiテクスチャのディスクリプタプールを作る(device) {
+        match try_uiテクスチャのディスクリプタプールを作る(device) {
             Ok(pool) => Ok(Self { layout, pool, サンプラー }),
             Err(誤り) => {
                 layout.破棄する(device);
@@ -79,7 +79,7 @@ impl UIテクスチャのディスクリプタ資源 {
     }
 }
 
-fn uiテクスチャのディスクリプタプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
+fn try_uiテクスチャのディスクリプタプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 束縛の宣言.プールの内訳(最大テクスチャ数);
     let create_info = vk::DescriptorPoolCreateInfo::default()
         .flags(vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET)

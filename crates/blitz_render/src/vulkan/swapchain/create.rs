@@ -8,7 +8,7 @@ use crate::extent::ウィンドウ寸法;
 use crate::提示の方式の定義::提示の方式;
 
 #[allow(clippy::too_many_arguments)]
-pub(super) fn スワップチェーンを確保する(
+pub(super) fn try_スワップチェーンを確保する(
     物理デバイス: vk::PhysicalDevice,
     device: &ash::Device,
     surface_loader: &ash::khr::surface::Instance,
@@ -22,7 +22,7 @@ pub(super) fn スワップチェーンを確保する(
     let 能力 = unsafe { surface_loader.get_physical_device_surface_capabilities(物理デバイス, surface)? };
     // 安全性: 同上。
     let 形式候補一覧 = unsafe { surface_loader.get_physical_device_surface_formats(物理デバイス, surface)? };
-    let 形式 = select::形式を選ぶ(&形式候補一覧)?;
+    let 形式 = select::try_形式を選ぶ(&形式候補一覧)?;
     let 寸法 = select::calc寸法(&能力, 要求寸法);
     let 画像数 = select::calc画像数(&能力);
     // 安全性: 同上。
@@ -57,7 +57,7 @@ pub(super) fn スワップチェーンを確保する(
     let handle = unsafe { swapchain_loader.create_swapchain(&create_info, None)? };
     // 安全性: handleは直前に生成済み。
     let 画像一覧 = unsafe { swapchain_loader.get_swapchain_images(handle)? };
-    let 画像ビュー一覧 = 画像ビュー一覧を作る(device, &画像一覧, 形式.format)?;
+    let 画像ビュー一覧 = try_画像ビュー一覧を作る(device, &画像一覧, 形式.format)?;
 
     Ok(スワップチェーン {
         handle,
@@ -72,7 +72,7 @@ pub(super) fn スワップチェーンを確保する(
 /// 画像ビューの確保がGPU資源の確保係を通らない唯一の箇所である。スワップチェーンの画像はローダーから借りる画像であり、
 /// 確保係が作る所有画像ではない。ビューの生成はスワップチェーンのハンドルと形式と画像一覧を一体で組む局面であるため、
 /// 3つを組む同じ型がビューも作る。論理デバイスは`GPU環境::スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
-fn 画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーError> {
+fn try_画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
 
     let mut 結果 = Vec::with_capacity(画像一覧.len());

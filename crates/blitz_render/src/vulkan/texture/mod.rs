@@ -36,7 +36,7 @@ impl テクスチャ {
     pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無
     ) -> Result<Self, レンダラーError> {
-        create::テクスチャを生成する(転送係, 問い合わせ, 素材, 縮小段の有無)
+        create::try_テクスチャを生成する(転送係, 問い合わせ, 素材, 縮小段の有無)
     }
 
     fn from部品(image: vk::Image, memory: vk::DeviceMemory, image_view: vk::ImageView) -> Self {

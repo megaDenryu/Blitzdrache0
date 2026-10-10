@@ -32,7 +32,7 @@ impl 明るさの圧縮ディスクリプタ {
     }
 }
 
-pub(super) fn 生成する(device: &ash::Device) -> Result<明るさの圧縮ディスクリプタ, レンダラーError> {
+pub(super) fn try_生成する(device: &ash::Device) -> Result<明るさの圧縮ディスクリプタ, レンダラーError> {
     let layout = 束縛の宣言.try_セットレイアウトを確保する(device)?;
 
     let pool_size一覧 = [

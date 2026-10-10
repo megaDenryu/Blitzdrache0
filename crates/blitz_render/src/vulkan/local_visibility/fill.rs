@@ -25,7 +25,7 @@ fn 部分範囲() -> vk::ImageSubresourceRange {
 pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環境, 画像組: &局所可視度の画像組, 符号値: 局所可視度の符号値) -> Result<(), レンダラーError> {
     let 色 = 消去色へ写す(符号値);
     let 画像一覧 = [画像組.生.画像, 画像組.ぼかし後.画像];
-    let 一時 = 転送環境.転送コマンドを積み始める()?;
+    let 一時 = 転送環境.try_転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
@@ -38,7 +38,7 @@ pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環�
             device.cmd_clear_color_image(command_buffer, 画像, vk::ImageLayout::GENERAL, &色, &[部分範囲()]);
         }
     }
-    一時.送信して完了を待つ()
+    一時.try_送信して完了を待つ()
 }
 
 /// 消去の宛先にも記憶画像の書き込みにも使えるGENERALへ移す。以降このレイアウトから二度と動かさない。

@@ -15,7 +15,7 @@ use crate::error::レンダラーError;
 use crate::temporal_reconstruction::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 組み上げる(
+pub(super) fn try_組み上げる(
     確保係: &GPU資源の確保係<'_>, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画像組: 時間再構成の画像組
 ) -> Result<時間再構成の資源, レンダラーError> {
     let device = 確保係.論理デバイス();

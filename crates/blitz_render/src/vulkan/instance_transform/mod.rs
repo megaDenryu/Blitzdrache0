@@ -35,7 +35,7 @@ impl 個体変換バッファ {
         for 内容 in 内容一覧 {
             バイト列.extend_from_slice(&bytes::toバイト列(内容));
         }
-        let バッファ = 転送係.データからデバイスローカルバッファを確保する(&バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
+        let バッファ = 転送係.try_データからデバイスローカルバッファを確保する(&バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
         let 範囲 = u64::try_from(バイト列.len()).unwrap_or_else(|_| panic!("個体変換バッファの長さがu64に収まらない"));
         Ok(Self { バッファ, 範囲 })
     }

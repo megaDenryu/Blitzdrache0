@@ -42,7 +42,7 @@ impl 読み戻しバッファ {
     }
 
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
-    pub(crate) fn バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーError> {
+    pub(crate) fn try_バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーError> {
         self.バッファ.try_ホスト可視のバイト列を写し取る(device, バイト数)
     }
 

@@ -47,7 +47,7 @@ impl スキニングディスクリプタ {
     }
 }
 
-pub(super) fn スキニングディスクリプタを確保する(device: &ash::Device, バッファ: &スキニングバッファ) -> Result<スキニングディスクリプタ, レンダラーError> {
+pub(super) fn try_スキニングディスクリプタを確保する(device: &ash::Device, バッファ: &スキニングバッファ) -> Result<スキニングディスクリプタ, レンダラーError> {
     let layout = 束縛の宣言.try_セットレイアウトを確保する(device)?;
 
     let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));

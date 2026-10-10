@@ -19,11 +19,11 @@ pub(super) struct 補間ごとのサンプラー {
 
 impl 補間ごとのサンプラー {
     /// 4通りの補間のサンプラーを作る。途中で失敗したら、それまでに作ったものを捨ててからエラーを返す。
-    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
+    pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let mut 一覧 = [[vk::Sampler::null(); 2]; 2];
         for (拡大の位置, 拡大) in 補間の並び.into_iter().enumerate() {
             for (縮小の位置, 縮小) in 補間の並び.into_iter().enumerate() {
-                match サンプラーを作る(確保係, 拡大, 縮小) {
+                match try_サンプラーを作る(確保係, 拡大, 縮小) {
                     Ok(サンプラー) => 一覧[拡大の位置][縮小の位置] = サンプラー,
                     Err(誤り) => {
                         Self { 一覧 }.破棄する(確保係.論理デバイス());
@@ -64,7 +64,7 @@ fn vulkanのフィルターへ変換する(補間: 画素の補間) -> vk::Filte
     }
 }
 
-fn サンプラーを作る(確保係: &GPU資源の確保係<'_>, 拡大: 画素の補間, 縮小: 画素の補間) -> Result<vk::Sampler, レンダラーError> {
+fn try_サンプラーを作る(確保係: &GPU資源の確保係<'_>, 拡大: 画素の補間, 縮小: 画素の補間) -> Result<vk::Sampler, レンダラーError> {
     let create_info = vk::SamplerCreateInfo::default()
         .mag_filter(vulkanのフィルターへ変換する(拡大))
         .min_filter(vulkanのフィルターへ変換する(縮小))

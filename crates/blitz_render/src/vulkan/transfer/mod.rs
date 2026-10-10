@@ -30,7 +30,7 @@ pub(crate) struct 転送実行環境 {
 
 impl 転送実行環境 {
     pub(crate) fn try_new(device: &ash::Device, queue: vk::Queue, キューファミリ添字: u32) -> Result<Self, レンダラーError> {
-        let command_pool = pool::生成する(device, キューファミリ添字)?;
+        let command_pool = pool::try_生成する(device, キューファミリ添字)?;
         Ok(Self {
             device: device.clone(),
             queue,
@@ -42,8 +42,8 @@ impl 転送実行環境 {
 
     /// 一時コマンドバッファを1本確保して積み込みを開始する。
     /// 返る値は`送信して完了を待つ`で必ず閉じる。閉じないまま捨てると`破棄する`が止める。
-    pub(crate) fn 転送コマンドを積み始める(&self) -> Result<session::転送コマンドを積む一時コマンドバッファ<'_>, レンダラーError> {
-        session::転送コマンドを積む一時コマンドバッファ::積み始める(self)
+    pub(crate) fn try_転送コマンドを積み始める(&self) -> Result<session::転送コマンドを積む一時コマンドバッファ<'_>, レンダラーError> {
+        session::転送コマンドを積む一時コマンドバッファ::try_積み始める(self)
     }
 
     /// 生成してから、一時コマンドバッファを送信して完了を待った回数の累計。待ちが失敗した回も数える。

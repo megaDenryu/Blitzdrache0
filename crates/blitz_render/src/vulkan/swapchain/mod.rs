@@ -33,7 +33,7 @@ impl スワップチェーン {
         旧スワップチェーン: vk::SwapchainKHR,
         提示の方式: 提示の方式,
     ) -> Result<Self, レンダラーError> {
-        create::スワップチェーンを確保する(物理デバイス, device, surface_loader, surface, swapchain_loader, 要求寸法, 旧スワップチェーン, 提示の方式)
+        create::try_スワップチェーンを確保する(物理デバイス, device, surface_loader, surface, swapchain_loader, 要求寸法, 旧スワップチェーン, 提示の方式)
     }
 
     pub(crate) fn 画像数(&self) -> usize {

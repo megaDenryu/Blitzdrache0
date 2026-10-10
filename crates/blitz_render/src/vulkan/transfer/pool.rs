@@ -6,7 +6,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 
-pub(super) fn 生成する(device: &ash::Device, キューファミリ添字: u32) -> Result<vk::CommandPool, レンダラーError> {
+pub(super) fn try_生成する(device: &ash::Device, キューファミリ添字: u32) -> Result<vk::CommandPool, レンダラーError> {
     let create_info = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::TRANSIENT).queue_family_index(キューファミリ添字);
     // 安全性: deviceは生成済みで有効。キューファミリ添字は選定済みの正当な値。
     Ok(unsafe { device.create_command_pool(&create_info, None)? })

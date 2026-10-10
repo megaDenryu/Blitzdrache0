@@ -13,7 +13,7 @@ const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 /// `crate::vulkan::frame::record::ui_pass`が組み立てる`[u8; 8]`と一致させること。
 const 画面寸法プッシュ定数バイト数: u32 = 8;
 
-pub(super) fn uiパイプラインを組み立てる(
+pub(super) fn try_uiパイプラインを組み立てる(
     device: &ash::Device,
     カラー形式: vk::Format,
     ディスクリプタlayout: vk::DescriptorSetLayout,
@@ -62,7 +62,7 @@ pub(super) fn uiパイプラインを組み立てる(
 
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-    finish::パイプラインを取り出す(device, layout, 生成結果)
+    finish::try_パイプラインを取り出す(device, layout, 生成結果)
 }
 
 fn 事前乗算アルファのブレンド状態() -> vk::PipelineColorBlendAttachmentState {

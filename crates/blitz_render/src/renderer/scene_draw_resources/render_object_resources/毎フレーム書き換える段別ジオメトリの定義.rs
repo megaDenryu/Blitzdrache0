@@ -46,7 +46,7 @@ impl 毎フレーム書き換える段別ジオメトリ {
 
     fn try_段を1つ足す(&mut self, 転送係: ステージング経由の転送係<'_>, メッシュ: &メッシュ素材) -> Result<(), レンダラーError> {
         let インデックス列 = bytes::toインデックスのバイト列(メッシュ.インデックス一覧());
-        let インデックス = 転送係.データからデバイスローカルバッファを確保する(&インデックス列, vk::BufferUsageFlags::INDEX_BUFFER)?;
+        let インデックス = 転送係.try_データからデバイスローカルバッファを確保する(&インデックス列, vk::BufferUsageFlags::INDEX_BUFFER)?;
         let 頂点列 = bytes::to頂点のバイト列(メッシュ.頂点一覧());
         let 頂点 = match 転送係.確保係().try_フレームスロットごとのホスト可視バッファを確保して書き込む(&頂点列, vk::BufferUsageFlags::VERTEX_BUFFER) {
             Ok(値) => 値,

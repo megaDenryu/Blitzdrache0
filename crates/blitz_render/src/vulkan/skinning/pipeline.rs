@@ -15,7 +15,7 @@ pub(super) struct スキニングパイプライン {
     pub(super) layout: vk::PipelineLayout,
 }
 
-pub(super) fn スキニングパイプラインを生成する(
+pub(super) fn try_スキニングパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>, ディスクリプタのレイアウト: vk::DescriptorSetLayout, コンピュートの中間表現: &[u8]
 ) -> Result<スキニングパイプライン, レンダラーError> {
     let device = 確保係.論理デバイス();

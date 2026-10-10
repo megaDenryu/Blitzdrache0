@@ -25,7 +25,7 @@ pub(in crate::renderer::generate) fn try_共有資源を確保する(
     照明束縛: 照明束縛レイアウト,
 ) -> Result<共有資源, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let 影の資源 = vulkan::shadow_resources::影の資源の組::確保する(確保係, 影の一辺)?;
+    let 影の資源 = vulkan::shadow_resources::影の資源の組::try_確保する(確保係, 影の一辺)?;
     let 転送 = match vulkan::transfer::転送実行環境::try_new(device, queue, queue_family_index) {
         Ok(値) => 値,
         Err(誤り) => {
@@ -35,7 +35,7 @@ pub(in crate::renderer::generate) fn try_共有資源を確保する(
     };
     // 立方体配列を生成直後に深度読み取りのレイアウトへ移す。影を落とす灯を1件も持たない世界はこの画像へ
     // 1本もパスを積まず、レンダーグラフがバリアを1つも出さないためである(未定義のレイアウトのまま束縛される)。
-    if let Err(誤り) = 影の資源.点光源の影.初期レイアウトを深度読み取りへ整える(&転送) {
+    if let Err(誤り) = 影の資源.点光源の影.try_初期レイアウトを深度読み取りへ整える(&転送) {
         転送.破棄する();
         影の資源.破棄する(device);
         return Err(誤り);

@@ -19,8 +19,8 @@ use crate::vulkan::command_sink::積み込みを開始したコマンドバッ�
 use crate::vulkan::transfer::転送実行環境;
 
 impl 点光源の影の立方体配列 {
-    pub(crate) fn 初期レイアウトを深度読み取りへ整える(&self, 転送環境: &転送実行環境) -> Result<(), レンダラーError> {
-        let セッション = 転送環境.転送コマンドを積み始める()?;
+    pub(crate) fn try_初期レイアウトを深度読み取りへ整える(&self, 転送環境: &転送実行環境) -> Result<(), レンダラーError> {
+        let セッション = 転送環境.try_転送コマンドを積み始める()?;
         let 部分範囲 = vk::ImageSubresourceRange::default()
             .aspect_mask(vk::ImageAspectFlags::DEPTH)
             .base_mip_level(0)
@@ -45,6 +45,6 @@ impl 点光源の影の立方体配列 {
         unsafe {
             積み先.論理デバイス().cmd_pipeline_barrier2(積み先.コマンドバッファ(), &依存情報);
         }
-        セッション.送信して完了を待つ()
+        セッション.try_送信して完了を待つ()
     }
 }

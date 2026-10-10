@@ -32,8 +32,8 @@ pub(super) struct 時間再構成のディスクリプタ {
 
 impl 時間再構成のディスクリプタ {
     pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
-        let レイアウト = 時間再構成のセットレイアウトを作る(device)?;
-        match 時間再構成のプールを作ってセットを割り当てる(device, &レイアウト) {
+        let レイアウト = try_時間再構成のセットレイアウトを作る(device)?;
+        match try_時間再構成のプールを作ってセットを割り当てる(device, &レイアウト) {
             Ok((pool, セット一覧)) => Ok(Self { レイアウト, pool, セット一覧 }),
             Err(誤り) => {
                 レイアウト.破棄する(device);
@@ -53,11 +53,11 @@ impl 時間再構成のディスクリプタ {
     }
 }
 
-fn 時間再構成のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
+fn try_時間再構成のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
     束縛の宣言.try_セットレイアウトを確保する(device)
 }
 
-fn 時間再構成のプールを作ってセットを割り当てる(
+fn try_時間再構成のプールを作ってセットを割り当てる(
     device: &ash::Device,
     レイアウト: &宣言から作ったセットレイアウト<4>,
 ) -> Result<(vk::DescriptorPool, [宣言から割り当てたセット<4>; 履歴の枚数]), レンダラーError> {

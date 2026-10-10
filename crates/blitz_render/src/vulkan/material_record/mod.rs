@@ -35,7 +35,7 @@ impl 材質レコードバッファ {
             let 開始 = 添字 * bytes::バイト長;
             バイト列[開始..開始 + bytes::バイト長].copy_from_slice(&bytes::toバイト列(レコード));
         }
-        let バッファ = 転送係.データからデバイスローカルバッファを確保する(&バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
+        let バッファ = 転送係.try_データからデバイスローカルバッファを確保する(&バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
         let 範囲 = u64::try_from(バイト列.len()).unwrap_or_else(|_| panic!("材質レコードバッファの長さがu64に収まらない"));
         Ok(Self { バッファ, 範囲 })
     }
