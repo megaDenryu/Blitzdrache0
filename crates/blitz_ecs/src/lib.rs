@@ -17,37 +17,53 @@
 #![warn(missing_docs)]
 
 mod borrow;
-mod component_count;
-mod component_marker;
-mod component_storage;
-mod erased_storage;
-mod liveness_error;
-mod liveness_ledger;
+#[path = "個体構成要素の型ごとの件数と占有量def.rs"]
+mod 個体構成要素の型ごとの件数と占有量def;
+#[path = "個体構成要素def.rs"]
+mod 個体構成要素def;
+#[path = "個体構成要素の置き場def/mod.rs"]
+mod 個体構成要素の置き場def;
+#[path = "型を消した置き場def.rs"]
+mod 型を消した置き場def;
+#[path = "生存台帳エラーdef.rs"]
+mod 生存台帳エラーdef;
+#[path = "生存台帳def.rs"]
+mod 生存台帳def;
 #[cfg(test)]
-mod liveness_ledger_tests;
-mod liveness_slot;
-mod liveness_state;
+#[path = "生存台帳tests.rs"]
+mod 生存台帳tests;
+#[path = "生存台帳のスロットdef.rs"]
+mod 生存台帳のスロットdef;
+#[path = "個体の生存状態def.rs"]
+mod 個体の生存状態def;
 #[cfg(test)]
-mod naive_baseline;
+#[path = "素朴な個体構成要素の置き場def.rs"]
+mod 素朴な個体構成要素の置き場def;
 #[cfg(test)]
-mod naive_baseline_measurement;
+#[path = "素朴な置き場の計測.rs"]
+mod 素朴な置き場の計測;
 #[cfg(test)]
-mod naive_baseline_samples;
+#[path = "素朴な置き場の見本.rs"]
+mod 素朴な置き場の見本;
 #[cfg(test)]
-mod naive_baseline_tests;
+#[path = "素朴な置き場tests.rs"]
+mod 素朴な置き場tests;
 mod population;
-mod runtime_entity_id;
+#[path = "ゲーム世界の実行時個体iddef.rs"]
+mod ゲーム世界の実行時個体iddef;
 #[cfg(test)]
-mod sparse_set_measurement;
-mod storage_collection;
+#[path = "疎な集合の計測/mod.rs"]
+mod 疎な集合の計測;
+#[path = "個体構成要素の置き場listdef.rs"]
+mod 個体構成要素の置き場listdef;
 
 pub use borrow::{一型を可変に借りる借り, 一型を読みもう一型を可変に借りる借り, 一型を読む借り, 二型を可変に借りる借り, 二型を読む借り};
-pub use component_count::個体構成要素の型ごとの件数と占有量;
-pub use component_marker::個体構成要素;
-pub use component_storage::{個体構成要素の置き場, 個体構成要素の追加Error};
-pub use liveness_error::生存台帳エラー;
-pub use liveness_ledger::生存台帳;
-pub use liveness_state::個体の生存状態;
-pub use population::structural_change::{構造変更の予約, 構造変更の予約Error, 構造変更の反映, 構造変更の反映の結果};
+pub use 個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
+pub use 個体構成要素def::個体構成要素;
+pub use 個体構成要素の置き場def::{個体構成要素の置き場, 個体構成要素の追加Error};
+pub use 生存台帳エラーdef::生存台帳エラー;
+pub use 生存台帳def::生存台帳;
+pub use 個体の生存状態def::個体の生存状態;
+pub use population::構造変更::{構造変更の予約, 構造変更の予約Error, 構造変更の反映, 構造変更の反映の結果};
 pub use population::{ゲーム世界の個体群, 実行時個体IDの発行口, 読みながら構造変更を予約する借り};
-pub use runtime_entity_id::ゲーム世界の実行時個体ID;
+pub use ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;

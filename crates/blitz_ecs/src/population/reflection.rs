@@ -5,11 +5,11 @@
 //! 追加・削除・破棄の予約は `&ゲーム世界の個体群` と `&mut 構造変更の予約` で積める。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断7」。
 
-use super::id_issuer::実行時個体IDの発行口;
-use super::reserving_reader::読みながら構造変更を予約する借り;
-use super::structural_change::{構造変更の予約, 構造変更の反映};
+use super::実行時個体idの発行口def::実行時個体IDの発行口;
+use super::読みながら構造変更を予約する借りdef::読みながら構造変更を予約する借り;
+use super::構造変更::{構造変更の予約, 構造変更の反映};
 use super::ゲーム世界の個体群;
-use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
+use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 
 impl ゲーム世界の個体群 {
     /// 新しい個体の生成を予約へ積み、発行した実行時個体IDを返す。個体は反映まで反映待ちであり問い合わせに現れない。

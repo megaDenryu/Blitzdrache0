@@ -12,27 +12,33 @@
 
 mod borrowing;
 #[cfg(test)]
-mod borrowing_tests;
-mod id_issuer;
+#[path = "借りtests.rs"]
+mod 借りtests;
+#[path = "実行時個体idの発行口def.rs"]
+mod 実行時個体idの発行口def;
 mod reflection;
-mod reserving_reader;
+#[path = "読みながら構造変更を予約する借りdef.rs"]
+mod 読みながら構造変更を予約する借りdef;
 #[cfg(test)]
-mod reserving_reader_tests;
-pub(crate) mod structural_change;
+#[path = "読みながら構造変更を予約する借りtests.rs"]
+mod 読みながら構造変更を予約する借りtests;
+#[path = "構造変更/mod.rs"]
+pub(crate) mod 構造変更;
 #[cfg(test)]
 mod tests;
-mod unclosed_reflection_count;
+#[path = "未閉の反映のセッションの件数def.rs"]
+mod 未閉の反映のセッションの件数def;
 
-use crate::component_count::個体構成要素の型ごとの件数と占有量;
-use crate::component_marker::個体構成要素;
-use crate::liveness_ledger::生存台帳;
-use crate::liveness_state::個体の生存状態;
-use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
-use crate::storage_collection::個体構成要素の置き場List;
-use unclosed_reflection_count::未閉の反映のセッションの件数;
+use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
+use crate::個体構成要素def::個体構成要素;
+use crate::生存台帳def::生存台帳;
+use crate::個体の生存状態def::個体の生存状態;
+use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
+use crate::個体構成要素の置き場listdef::個体構成要素の置き場List;
+use 未閉の反映のセッションの件数def::未閉の反映のセッションの件数;
 
-pub use id_issuer::実行時個体IDの発行口;
-pub use reserving_reader::読みながら構造変更を予約する借り;
+pub use 実行時個体idの発行口def::実行時個体IDの発行口;
+pub use 読みながら構造変更を予約する借りdef::読みながら構造変更を予約する借り;
 
 /// 実行時個体IDと個体構成要素の組み合わせを保持する、ゲーム世界の個体の集まり。
 pub struct ゲーム世界の個体群 {

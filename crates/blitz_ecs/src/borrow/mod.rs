@@ -3,15 +3,21 @@
 //! 2型の走査は、両方の置き場の密な列がIDの昇順である(契約25)ことに依る合流走査で行う。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断6」。
 
-mod merge_walk;
-mod read_one;
-mod read_two;
-mod read_write;
-mod write_one;
-mod write_two;
+#[path = "実行時個体idの昇順の合流走査def.rs"]
+mod 実行時個体idの昇順の合流走査def;
+#[path = "一型を読む借りdef.rs"]
+mod 一型を読む借りdef;
+#[path = "二型を読む借りdef.rs"]
+mod 二型を読む借りdef;
+#[path = "一型を読みもう一型を可変に借りる借りdef.rs"]
+mod 一型を読みもう一型を可変に借りる借りdef;
+#[path = "一型を可変に借りる借りdef.rs"]
+mod 一型を可変に借りる借りdef;
+#[path = "二型を可変に借りる借りdef.rs"]
+mod 二型を可変に借りる借りdef;
 
-pub use read_one::一型を読む借り;
-pub use read_two::二型を読む借り;
-pub use read_write::一型を読みもう一型を可変に借りる借り;
-pub use write_one::一型を可変に借りる借り;
-pub use write_two::二型を可変に借りる借り;
+pub use 一型を読む借りdef::一型を読む借り;
+pub use 二型を読む借りdef::二型を読む借り;
+pub use 一型を読みもう一型を可変に借りる借りdef::一型を読みもう一型を可変に借りる借り;
+pub use 一型を可変に借りる借りdef::一型を可変に借りる借り;
+pub use 二型を可変に借りる借りdef::二型を可変に借りる借り;
