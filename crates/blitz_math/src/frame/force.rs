@@ -7,7 +7,7 @@ use super::displacement::変位;
 use super::impulse::衝撃;
 use super::space::空間;
 use super::torque::回転力;
-use super::vector_quantity::三成分の量を定義する;
+use super::ベクトル量::三成分の量を定義する;
 use crate::units::{ニュートン, 秒};
 
 三成分の量を定義する! {

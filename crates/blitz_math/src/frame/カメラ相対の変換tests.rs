@@ -2,8 +2,8 @@
 //! 差が残ること(f64で差し引いてからf32へ落とす順序が守られていること)と、f32の表現範囲を超える差が
 //! 型付きエラーになることの2つを固定することである。
 
-use super::camera_relative_position::座標変換Error;
-use super::global_world_position::大域ワールド位置;
+use super::カメラ相対位置def::座標変換Error;
+use super::大域ワールド位置def::大域ワールド位置;
 use crate::units::大域メートル;
 
 #[test]

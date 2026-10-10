@@ -1,8 +1,8 @@
 //! 慣性の単位型。剛体の主慣性の成分と、回転だけに作用するXPBD拘束のラグランジュ乗数がこの次元を持つ。
 //! 乗数は符号が任意であるため、この型そのものは検証を持たない。主慣性が正であることは剛体の側の型が生成で検査する。
 
-use super::inverse_kilogram_square_meter::逆キログラム平方メートル;
-use super::mass_error::質量の生成Error;
+use super::逆キログラム平方メートルdef::逆キログラム平方メートル;
+use super::質量の生成errordef::質量の生成Error;
 
 /// キログラム平方メートル単位の慣性の量。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]

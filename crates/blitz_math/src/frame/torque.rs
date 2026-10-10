@@ -3,9 +3,9 @@
 
 use std::ops::Mul;
 
-use super::angular_impulse::回転衝撃;
+use super::回転衝撃def::回転衝撃;
 use super::space::空間;
-use super::vector_quantity::三成分の量を定義する;
+use super::ベクトル量::三成分の量を定義する;
 use crate::units::{ニュートンメートル, 秒};
 
 三成分の量を定義する! {

@@ -5,7 +5,7 @@
 //! 正規化デバイス座標から直に求める。
 //!
 //! 注意: 遠平面の深度は逆向き深度の規約に従って0である。頂点段が`float4(ndc, 0.0, 1.0)`を掛けるのと同じ値であり、
-//! 片側だけを1に戻すと写しが正本と別の平面を指す(参照: `crates/blitz_math/src/frame/transform_construct.rs`の
+//! 片側だけを1に戻すと写しが正本と別の平面を指す(参照: `crates/blitz_math/src/frame/変換の生成.rs`の
 //! `逆向き深度の透視投影`)。
 
 use super::report_error::空代表画素の照合Error;

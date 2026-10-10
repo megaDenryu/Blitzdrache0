@@ -12,13 +12,13 @@ pub(super) const 接点一覧: [接点; 7] = [
     接点 {
         契約: &光源影深度,
         項目: "方向光の標準投影",
-        パス: "crates/blitz_math/src/frame/transform_construct.rs",
+        パス: "crates/blitz_math/src/frame/変換の生成.rs",
         期待する文字列: "近クリップ.値(), 遠クリップ.値())",
     },
     接点 {
         契約: &光源影深度,
         項目: "点光源の標準投影",
-        パス: "crates/blitz_math/src/frame/transform_construct_cube_face.rs",
+        パス: "crates/blitz_math/src/frame/立方体の面の変換の生成.rs",
         期待する文字列: "Mat4::perspective_rh(面の視野の全角, 1.0, 近面.値(), 遠面.値())",
     },
     接点 {

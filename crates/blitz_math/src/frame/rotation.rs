@@ -5,7 +5,7 @@ use std::marker::PhantomData;
 
 use glam::Quat;
 
-pub(super) use super::rotation_error::クォータニオンの生成Error;
+pub(super) use super::クォータニオンの生成errordef::クォータニオンの生成Error;
 use super::space::空間;
 
 /// `入力空間`から`出力空間`への回転(判断43: 数学DDD)。`変換`と対になる幻影型様式で、

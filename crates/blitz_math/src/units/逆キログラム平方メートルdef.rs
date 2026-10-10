@@ -3,7 +3,7 @@
 
 use std::ops::Add;
 
-use super::mass_error::{try_質量の量として検査する, 質量の生成Error};
+use super::質量の生成errordef::{try_質量の量として検査する, 質量の生成Error};
 
 /// 毎キログラム平方メートル単位の逆慣性。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

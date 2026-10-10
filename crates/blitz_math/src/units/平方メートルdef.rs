@@ -4,7 +4,7 @@
 use std::cmp::Ordering;
 use std::ops::{Div, Mul};
 
-use super::inverse_meter::逆メートル;
+use super::逆メートルdef::逆メートル;
 use super::meter::メートル;
 
 /// 平方メートル単位の面積。生値の取り出しは境界(GPU・外部API)専用と明示する。

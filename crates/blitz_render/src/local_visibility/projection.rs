@@ -5,7 +5,7 @@
 //! 4つの量なら不変条件(近が正で遠より手前、視野角が開いている)を型が守れるが、行列では守れない。
 //!
 //! 深度はカメラの逆Z規約であり、1が近クリップ面、0が遠クリップ面である
-//! (`crates/blitz_math/src/frame/transform_construct.rs`の逆Z透視投影が正本)。
+//! (`crates/blitz_math/src/frame/変換の生成.rs`の逆Z透視投影が正本)。
 
 use blitz_math::{メートル, ラジアン, 画素内ずらし};
 

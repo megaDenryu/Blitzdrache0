@@ -7,8 +7,8 @@ use std::marker::PhantomData;
 
 use glam::Mat3;
 
-use super::angular_impulse::回転衝撃;
-use super::angular_velocity::角速度;
+use super::回転衝撃def::回転衝撃;
+use super::角速度def::角速度;
 use super::rotation::クォータニオン;
 use super::space::空間;
 use crate::units::{キログラム平方メートル, 秒};

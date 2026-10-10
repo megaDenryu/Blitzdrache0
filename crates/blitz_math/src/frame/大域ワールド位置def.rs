@@ -3,7 +3,7 @@
 
 use glam::DVec3;
 
-use super::camera_relative_position::{カメラ相対位置, 座標変換Error};
+use super::カメラ相対位置def::{カメラ相対位置, 座標変換Error};
 use super::position::位置;
 use super::space::ワールド;
 use crate::units::{メートル, 大域メートル};

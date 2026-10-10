@@ -3,7 +3,7 @@
 
 use glam::{Mat4, Vec3};
 
-use super::pixel_jitter::画素内ずらし;
+use super::画素内ずらしdef::画素内ずらし;
 use super::position::位置;
 use super::space::{クリップ, ビュー, ワールド, 光源クリップ, 空間};
 use super::transform::変換;

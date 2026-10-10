@@ -8,12 +8,13 @@
 
 #![forbid(unsafe_code)]
 
-mod deterministic_value;
+#[path = "決定的な値.rs"]
+mod 決定的な値;
 mod frame;
 mod statistics;
 mod units;
 
-pub use deterministic_value::{決定的な値の生成器, 用途番号};
+pub use 決定的な値::{決定的な値の生成器, 用途番号};
 pub use frame::{
     カメラ相対位置, クォータニオン, クォータニオンの生成Error, クリップ, ビュー, ローカル, ワールド, 主軸, 二段の位置, 二段の位置の生成Error, 位置, 光源クリップ, 力, 回転ベクトル, 回転力, 回転衝撃, 変位, 変換, 大域ワールド位置, 座標変換Error,
     慣性テンソル, 方向, 方向の生成Error, 点光源の面クリップ, 画素内ずらし, 画素内ずらしの生成Error, 空間, 符号付きの座標軸, 衝撃, 角の勾配, 角速度, 逆慣性テンソル, 速度, 部品ローカル, 面積ベクトル,

@@ -6,7 +6,7 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "投影の近遠順",
-        パス: "crates/blitz_math/src/frame/transform_construct.rs",
+        パス: "crates/blitz_math/src/frame/変換の生成.rs",
         期待する文字列: "Mat4::perspective_rh(縦視野角.値(), アスペクト比, 遠クリップ.値(), 近クリップ.値())",
     },
     接点 {

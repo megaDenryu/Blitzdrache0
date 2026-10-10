@@ -5,9 +5,9 @@
 
 use std::ops::Div;
 
-use super::inverse_kilogram::逆キログラム;
-use super::kilogram_meter::キログラムメートル;
-use super::meter_per_second::メートル毎秒;
+use super::逆キログラムdef::逆キログラム;
+use super::キログラムメートルdef::キログラムメートル;
+use super::メートル毎秒def::メートル毎秒;
 use super::second::秒;
 
 /// ニュートン秒単位の衝撃の大きさ。生値の取り出しは境界(GPU・外部API)専用と明示する。

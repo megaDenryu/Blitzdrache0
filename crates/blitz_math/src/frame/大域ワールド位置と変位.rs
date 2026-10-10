@@ -5,7 +5,7 @@
 use glam::DVec3;
 
 use super::displacement::変位;
-use super::global_world_position::大域ワールド位置;
+use super::大域ワールド位置def::大域ワールド位置;
 use super::space::ワールド;
 
 impl 大域ワールド位置 {

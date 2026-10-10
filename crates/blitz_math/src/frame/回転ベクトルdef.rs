@@ -4,9 +4,9 @@
 
 use std::ops::Div;
 
-use super::angular_velocity::角速度;
+use super::角速度def::角速度;
 use super::space::空間;
-use super::vector_quantity::三成分の量を定義する;
+use super::ベクトル量::三成分の量を定義する;
 use crate::units::{ラジアン, 秒};
 
 三成分の量を定義する! {

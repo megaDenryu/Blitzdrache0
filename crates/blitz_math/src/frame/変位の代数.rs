@@ -4,9 +4,9 @@
 
 use glam::Vec3;
 
-use super::area_vector::面積ベクトル;
+use super::面積ベクトルdef::面積ベクトル;
 use super::direction::方向;
-use super::direction_error::方向の生成Error;
+use super::方向の生成errordef::方向の生成Error;
 use super::displacement::変位;
 use super::space::{ワールド, 空間};
 use crate::units::メートル;

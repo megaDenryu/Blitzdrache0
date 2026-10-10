@@ -7,12 +7,14 @@
 //! どちらか一方が写しを持つと、同じ種から違う配置が出る形の食い違いが生まれるためである。
 //! 種の意味(その世界の乱数の種から導いた値か、生成の種か)は使う層が持ち、この層は生の値だけを受け取る。
 
-mod use_number;
+#[path = "決定的な値/用途番号def.rs"]
+mod 用途番号def;
 
 #[cfg(test)]
-mod deterministic_value_tests;
+#[path = "決定的な値/決定的な値tests.rs"]
+mod 決定的な値tests;
 
-pub use use_number::用途番号;
+pub use 用途番号def::用途番号;
 
 /// 種を保持し、添字と用途から0以上1未満の値を答える生成器。
 ///

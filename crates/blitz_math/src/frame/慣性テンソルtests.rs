@@ -3,11 +3,11 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::angular_velocity::角速度;
+use super::角速度def::角速度;
 use super::direction::方向;
 use super::displacement::変位;
-use super::inertia_tensor::慣性テンソル;
-use super::inverse_inertia_tensor::逆慣性テンソル;
+use super::慣性テンソルdef::慣性テンソル;
+use super::逆慣性テンソルdef::逆慣性テンソル;
 use super::rotation::クォータニオン;
 use super::space::ローカル;
 use crate::units::{キログラムメートル, キログラム平方メートル, メートル, ラジアン毎秒, 秒, 逆キログラム平方メートル};

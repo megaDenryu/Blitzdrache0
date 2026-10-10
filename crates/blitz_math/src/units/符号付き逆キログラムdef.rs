@@ -4,8 +4,8 @@
 
 use std::ops::Add;
 
-use super::inverse_kilogram::逆キログラム;
-use super::mass_error::質量の生成Error;
+use super::逆キログラムdef::逆キログラム;
+use super::質量の生成errordef::質量の生成Error;
 
 /// 毎キログラム単位の符号を持つ量。生値の取り出しは境界(GPU・外部API)専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

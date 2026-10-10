@@ -5,11 +5,11 @@
 
 use glam::{Mat3, Quat, Vec3};
 
-use super::angular_impulse::回転衝撃;
-use super::angular_velocity::角速度;
-use super::inverse_inertia_tensor::逆慣性テンソル;
+use super::回転衝撃def::回転衝撃;
+use super::角速度def::角速度;
+use super::逆慣性テンソルdef::逆慣性テンソル;
 use super::rotation::クォータニオン;
-use super::rotation_vector::回転ベクトル;
+use super::回転ベクトルdef::回転ベクトル;
 use super::space::空間;
 use super::torque::回転力;
 

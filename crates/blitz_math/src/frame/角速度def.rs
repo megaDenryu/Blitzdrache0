@@ -4,9 +4,9 @@
 use std::ops::Mul;
 
 use super::displacement::変位;
-use super::rotation_vector::回転ベクトル;
+use super::回転ベクトルdef::回転ベクトル;
 use super::space::空間;
-use super::vector_quantity::三成分の量を定義する;
+use super::ベクトル量::三成分の量を定義する;
 use super::velocity::速度;
 use crate::units::{ラジアン毎秒, 秒};
 

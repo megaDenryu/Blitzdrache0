@@ -4,12 +4,12 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::angular_velocity::角速度;
-use super::inverse_inertia_tensor::逆慣性テンソル;
+use super::角速度def::角速度;
+use super::逆慣性テンソルdef::逆慣性テンソル;
 use super::rotation::クォータニオン;
-use super::rotation_vector::回転ベクトル;
+use super::回転ベクトルdef::回転ベクトル;
 use super::space::{ローカル, ワールド};
-use crate::deterministic_value::{決定的な値の生成器, 用途番号};
+use crate::決定的な値::{決定的な値の生成器, 用途番号};
 use crate::units::{ラジアン, ラジアン毎秒, 秒, 逆キログラム平方メートル};
 
 fn 回転ベクトルを作る(x: f32, y: f32, z: f32) -> 回転ベクトル<ワールド> {

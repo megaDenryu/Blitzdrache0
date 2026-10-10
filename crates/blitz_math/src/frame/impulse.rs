@@ -2,10 +2,10 @@
 //! 衝撃 × 逆質量 = 速度は速度の側(`velocity.rs`)が持つ。力と別の型にするのは、ゲーム側が力を毎刻み加えるつもりで衝撃を加える誤りを型で止めるためである
 //! (参照: `_doc/設計/剛体の状態と接触.md`「判断5」「判断6」)。
 
-use super::angular_impulse::回転衝撃;
+use super::回転衝撃def::回転衝撃;
 use super::displacement::変位;
 use super::space::空間;
-use super::vector_quantity::三成分の量を定義する;
+use super::ベクトル量::三成分の量を定義する;
 use crate::units::ニュートン秒;
 
 三成分の量を定義する! {
