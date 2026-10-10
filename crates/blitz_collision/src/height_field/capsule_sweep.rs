@@ -56,7 +56,7 @@ mod triangle_answer;
 pub use crate::solver::掃引で動けた割合;
 pub use capsule::高さ場を掃引するカプセル;
 pub use contact::掃引したカプセルの地表への接触;
-pub use error::カプセルの掃引の問い合わせエラー;
+pub use error::カプセルの掃引の問い合わせError;
 pub use feature::地表に触れた特徴;
 pub use radius_lower_limit::高さ場を掃引するカプセルの半径の下限メートル;
 pub use scanned_range::掃引の走査が調べた範囲;

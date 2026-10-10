@@ -9,7 +9,7 @@ pub(super) struct 升目の中の当たり {
 }
 
 impl 升目の中の当たり {
-    pub(super) fn 生成する(媒介変数: f64, 地表の面: 升目の地表の面<f64>) -> Self {
+    pub(super) fn new(媒介変数: f64, 地表の面: 升目の地表の面<f64>) -> Self {
         Self { 媒介変数, 地表の面 }
     }
 

@@ -10,16 +10,16 @@ pub(super) struct 媒介変数の1次式 {
 }
 
 impl 媒介変数の1次式 {
-    pub(super) fn 生成する(始値: f64, 全体の変化量: f64) -> Self {
+    pub(super) fn new(始値: f64, 全体の変化量: f64) -> Self {
         Self { 始値, 全体の変化量 }
     }
 
     // 始点の値と終点の値から作る。線分の両端で決まる量はこの入口を通す。
-    pub(super) fn 両端の値から生成する(始点の値: f64, 終点の値: f64) -> Self {
-        Self::生成する(始点の値, 終点の値 - 始点の値)
+    pub(super) fn from両端の値(始点の値: f64, 終点の値: f64) -> Self {
+        Self::new(始点の値, 終点の値 - 始点の値)
     }
 
-    pub(super) fn 値を求める(&self, 媒介変数: f64) -> f64 {
+    pub(super) fn calc値(&self, 媒介変数: f64) -> f64 {
         self.始値 + self.全体の変化量 * 媒介変数
     }
 }

@@ -5,7 +5,7 @@ use thiserror::Error;
 
 /// 升目を表す値の生成で破れる条件。四隅の高さ・升目の中の比・升目の一辺・升目の地表の面のそれぞれが守る条件である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 升目の値の生成エラー {
+pub enum 升目の値の生成Error {
     /// 四隅のどれかが有限でない値だった。
     #[error("升目の四隅の高さに有限でない値が含まれる")]
     四隅の高さが有限でない,

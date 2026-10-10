@@ -10,7 +10,7 @@
 //! 上限とその算術は `crates/blitz_collision/src/height_field/length_limit.rs` にある。
 
 use super::length_limit::高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;
-use super::position_error::高さ場の位置の生成エラー;
+use super::position_error::高さ場の位置の生成Error;
 use super::unit_direction::地表の単位向き;
 
 /// 高さ場の格子原点を基準にした2つの位置の差。成分の並びは東・天頂・南であり、単位はメートルである。
@@ -23,12 +23,12 @@ pub struct 高さ場の中の変位 {
 
 impl 高さ場の中の変位 {
     /// 成分が有限でありその絶対値が上限に収まることを確かめて作る。
-    pub fn 生成する(東のメートル: f64, 天頂のメートル: f64, 南のメートル: f64) -> Result<Self, 高さ場の位置の生成エラー> {
+    pub fn try_new(東のメートル: f64, 天頂のメートル: f64, 南のメートル: f64) -> Result<Self, 高さ場の位置の生成Error> {
         if [東のメートル, 天頂のメートル, 南のメートル].into_iter().any(|値| !値.is_finite()) {
-            return Err(高さ場の位置の生成エラー::変位の成分が有限でない);
+            return Err(高さ場の位置の生成Error::変位の成分が有限でない);
         }
         if [東のメートル, 天頂のメートル, 南のメートル].into_iter().any(|値| 値.abs() > 高さ場の問い合わせが受け付ける長さの絶対値の上限メートル) {
-            return Err(高さ場の位置の生成エラー::変位の成分の絶対値が上限を越えている);
+            return Err(高さ場の位置の生成Error::変位の成分の絶対値が上限を越えている);
         }
         Ok(Self::演算の結果から組む(東のメートル, 天頂のメートル, 南のメートル))
     }
@@ -89,7 +89,7 @@ impl 高さ場の中の変位 {
 
     // 長さを1に正した向き。長さが0または有限でない変位は向きを持たないため`None`を返す。
     // 呼び出し側は、接触の隔たりが0のときに代わりの向き(地表の上向きの単位法線)を選ぶ。
-    pub(super) fn 長さで正した単位向きを求める(self) -> Option<地表の単位向き<f64>> {
+    pub(super) fn calc長さで正した単位向き(self) -> Option<地表の単位向き<f64>> {
         if !self.長さの二乗().is_finite() || self.長さの二乗() <= 0.0 {
             return None;
         }

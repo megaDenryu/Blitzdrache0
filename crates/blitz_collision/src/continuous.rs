@@ -32,5 +32,5 @@ mod symmetry_tests;
 pub use box_pair_query::動く直方体への動くカプセルの接触の問い合わせ;
 pub use capsule_pair_query::動くカプセルどうしの接触の問い合わせ;
 pub use contact::{動く形どうしが最初に触れる点, 動く形どうしの接触};
-pub use error::動く形の対の問い合わせエラー;
+pub use error::動く形の対の問い合わせError;
 pub use reduction::動く形の対を片側の掃引へ写す還元;

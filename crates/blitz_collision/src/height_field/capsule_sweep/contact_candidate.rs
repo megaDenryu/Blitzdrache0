@@ -19,7 +19,7 @@ pub(super) struct 軸と特徴の最近接 {
 }
 
 impl 軸と特徴の最近接 {
-    pub(super) fn 生成する(隔たりの二乗: f64, 場所: 触れた場所) -> Self {
+    pub(super) fn new(隔たりの二乗: f64, 場所: 触れた場所) -> Self {
         Self { 隔たりの二乗, 場所 }
     }
 
@@ -40,7 +40,7 @@ pub(super) struct 触れ始める候補 {
 }
 
 impl 触れ始める候補 {
-    pub(super) fn 生成する(動けた割合: 掃引で動けた割合, 場所: 触れた場所) -> Self {
+    pub(super) fn new(動けた割合: 掃引で動けた割合, 場所: 触れた場所) -> Self {
         Self { 動けた割合, 場所 }
     }
 

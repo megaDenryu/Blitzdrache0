@@ -13,7 +13,7 @@
 
 use super::contact_candidate::軸と特徴の最近接;
 use super::contact_solver::カプセルと三角形の接触の求解;
-use super::error::カプセルの掃引の問い合わせエラー;
+use super::error::カプセルの掃引の問い合わせError;
 use crate::solver::二つの直線の最近接の媒介変数;
 use crate::solver::掃引の2次方程式;
 use crate::solver::軸の端;
@@ -30,7 +30,7 @@ impl カプセルと三角形の接触の求解<'_> {
     }
 
     // 時刻での、辺の直線と軸の直線の最近接。どちらかの最近接点がその範囲の外にあるなら`None`を返す。
-    pub(super) fn 辺と軸の内側の最近接を求める(&self, 辺の並びの位置: usize, 時刻: f64) -> Result<Option<軸と特徴の最近接>, カプセルの掃引の問い合わせエラー> {
+    pub(super) fn calc辺と軸の内側の最近接(&self, 辺の並びの位置: usize, 時刻: f64) -> Result<Option<軸と特徴の最近接>, カプセルの掃引の問い合わせError> {
         let 軸 = self.軸の変位();
         let 辺 = self.辺の変位(辺の並びの位置);
         let 辺の始点から軸の始点へ = self.頂点から時刻の軸の端への変位(辺の並びの位置, 軸の端::始点の側, 時刻);

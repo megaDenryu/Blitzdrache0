@@ -64,7 +64,7 @@ mod unit_direction;
 
 pub use crate::solver::線分の媒介変数;
 pub use capsule_sweep::{
-    カプセルが地表に最初に触れる点, カプセルの掃引と高さ場の接触の結果, カプセルの掃引の問い合わせエラー, 地表に触れた特徴, 掃引したカプセルの地表への接触, 掃引で動けた割合, 掃引の走査が調べた範囲, 高さ場のカプセルの掃引の問い合わせ,
+    カプセルが地表に最初に触れる点, カプセルの掃引と高さ場の接触の結果, カプセルの掃引の問い合わせError, 地表に触れた特徴, 掃引したカプセルの地表への接触, 掃引で動けた割合, 掃引の走査が調べた範囲, 高さ場のカプセルの掃引の問い合わせ,
     高さ場を掃引するカプセル, 高さ場を掃引するカプセルの半径の下限メートル,
 };
 pub use cell_corner::升目の隅;
@@ -73,16 +73,16 @@ pub use cell_edge::升目の一辺;
 pub use cell_index::升目の格子添字;
 pub use cell_ratio::升目の中の比;
 pub use corner_source::升目の四隅の高さの供給元;
-pub use error::升目の値の生成エラー;
+pub use error::升目の値の生成Error;
 pub use grid_origin_displacement::高さ場の中の変位;
 pub use grid_origin_position::高さ場の格子原点からの位置;
 pub use ground_plane::升目の地表の面;
 pub use length_limit::高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;
-pub use position_error::高さ場の位置の生成エラー;
+pub use position_error::高さ場の位置の生成Error;
 pub use real::地表の平面の実数;
 pub use scanned_range::線分の走査が調べた範囲;
 pub use segment::高さ場を貫く線分;
-pub use segment_error::線分の問い合わせエラー;
+pub use segment_error::線分の問い合わせError;
 pub use segment_hit::{地表への最初の当たり, 線分が地表に最初に当たる点};
 pub use segment_query::高さ場の線分の問い合わせ;
 pub use segment_query_result::線分と高さ場の当たりの結果;
