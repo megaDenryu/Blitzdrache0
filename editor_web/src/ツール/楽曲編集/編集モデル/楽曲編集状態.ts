@@ -63,7 +63,7 @@ export class 楽曲編集状態 {
         this.選択中パターンの名乗り = 先頭のパターン === undefined ? null : 先頭のパターン.名乗り
     }
 
-    public 状態を上書きする(新楽曲: 楽曲): void {
+    public set状態(新楽曲: 楽曲): void {
         this.楽曲 = 楽曲編集状態.楽曲を複製する(新楽曲)
         this.選択中パターンが失われていたら選び直す()
     }

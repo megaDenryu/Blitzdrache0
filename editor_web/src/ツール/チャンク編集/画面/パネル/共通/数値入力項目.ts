@@ -24,7 +24,7 @@ export class 数値入力項目 extends LV2HtmlComponentBase implements I配線�
             div({ class: ラベル行 }).childs([
                 span({ text: ラベル名 }).setTooltip(ラベル名),
                 span({ text: 接尾辞 })]),
-            this._入力欄.onChange(() => this._入力が決まった())])
+            this._入力欄.onChange(() => this._on入力確定())])
     }
 
     public 配線する(配線: I数値入力配線): this {
@@ -42,7 +42,7 @@ export class 数値入力項目 extends LV2HtmlComponentBase implements I配線�
         this._入力欄.setDisabled(!操作できるか)
     }
 
-    private _入力が決まった(): void {
+    private _on入力確定(): void {
         const 数値 = Number.parseFloat(this._入力欄.getValue())
         if (!Number.isFinite(数値)) {
             this._入力欄.setValue(this._直前の値.toString())
