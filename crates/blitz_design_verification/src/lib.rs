@@ -25,6 +25,9 @@ mod ルールdef;
 mod 原子命題def;
 #[path = "各型に付いているマーカーの一覧def.rs"]
 mod 各型に付いているマーカーの一覧def;
+#[cfg(test)]
+#[path = "命題test準備.rs"]
+mod 命題test準備;
 #[path = "命題が問う答え.rs"]
 mod 命題が問う答え;
 #[cfg(test)]
