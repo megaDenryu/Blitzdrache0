@@ -22,7 +22,7 @@ mod segment_parameter;
 mod smallest;
 
 pub use axis_end::軸の端;
-pub use error::無次元の媒介変数の生成エラー;
+pub use error::無次元の媒介変数の生成Error;
 pub use ratio::掃引で動けた割合;
 pub use segment_parameter::線分の媒介変数;
 

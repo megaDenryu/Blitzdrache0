@@ -71,7 +71,7 @@ mod sweep_start_tests;
 #[cfg(test)]
 mod sweep_tests;
 
-pub use error::三角形の問い合わせエラー;
+pub use error::三角形の問い合わせError;
 pub use feature::三角形で当たった特徴;
 pub use segment_hit::{三角形への最初の当たり, 線分が三角形に最初に当たる点};
 pub use segment_query::三角形の線分の問い合わせ;

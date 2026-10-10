@@ -62,7 +62,7 @@ mod segment_query;
 mod sweep_query;
 mod traversal_stack;
 
-pub use error::{三角形網の問い合わせエラー, 三角形網の生成エラー};
+pub use error::{三角形網の問い合わせError, 三角形網の生成Error};
 pub use mesh::三角形網;
 pub use mesh_contact::{カプセルが三角形網に最初に触れる点, 掃引したカプセルの三角形網への接触};
 pub use mesh_hit::{三角形網への最初の当たり, 線分が三角形網に最初に当たる点};

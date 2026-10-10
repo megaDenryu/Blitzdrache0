@@ -23,7 +23,7 @@
 
 use crate::shape::局所座標の軸平行の直方体;
 
-use super::error::三角形網の問い合わせエラー;
+use super::error::三角形網の問い合わせError;
 use super::hierarchy::三角形網の境界の木;
 use super::node::{ノードの中身, 境界の木のノードの位置};
 use super::number::三角形網の三角形の番号;
@@ -55,7 +55,7 @@ impl<'網> 覆いに触れる三角形の走査<'網> {
     }
 
     // 次の候補の三角形。覆いに触れる葉をすべて出し切ったら値なしを返す。
-    pub(super) fn 次の三角形の番号を取り出す(&mut self) -> Result<Option<三角形網の三角形の番号>, 三角形網の問い合わせエラー> {
+    pub(super) fn 次の三角形の番号を取り出す(&mut self) -> Result<Option<三角形網の三角形の番号>, 三角形網の問い合わせError> {
         loop {
             if let Some(位置) = self.今の葉の残り.next() {
                 return Ok(Some(self.木.並べ替えの位置が指す三角形(位置)));
@@ -69,7 +69,7 @@ impl<'網> 覆いに触れる三角形の走査<'網> {
 
     // ノード1つを調べる。境界が覆いと交わらないノードは配下ごと捨て、交わる内部ノードは子を積み、交わる葉は
     // その三角形の範囲を次に出す並びにする。
-    fn ノードを1つ調べる(&mut self, 位置: 境界の木のノードの位置) -> Result<(), 三角形網の問い合わせエラー> {
+    fn ノードを1つ調べる(&mut self, 位置: 境界の木のノードの位置) -> Result<(), 三角形網の問い合わせError> {
         let ノード = self.木.ノードを読む(位置);
         if !ノード.境界().相手と交わるか(&self.覆い) {
             return Ok(());

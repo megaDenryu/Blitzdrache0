@@ -8,7 +8,7 @@
 
 use crate::shape::{形の局所座標の位置, 形の局所座標の変位, 形を掃引するカプセル, 形を貫く線分};
 
-use super::error::三角形網の生成エラー;
+use super::error::三角形網の生成Error;
 use super::mesh::三角形網;
 use super::mesh_triangle::頂点の番号で表した三角形;
 use super::number::三角形網の頂点の番号;
@@ -20,10 +20,10 @@ pub(super) fn 局所の点(成分: [f64; 3]) -> 形の局所座標の位置 {
     }
 }
 
-pub(super) fn 網を組む(頂点: &[[f64; 3]], 三角形: &[[usize; 3]]) -> Result<三角形網, 三角形網の生成エラー> {
-    三角形網::頂点と三角形の列から生成する(
+pub(super) fn 網を組む(頂点: &[[f64; 3]], 三角形: &[[usize; 3]]) -> Result<三角形網, 三角形網の生成Error> {
+    三角形網::try_from頂点と三角形の列(
         頂点.iter().map(|成分| 局所の点(*成分)).collect(),
-        三角形.iter().map(|番号| 頂点の番号で表した三角形::三つの頂点の番号から生成する(番号.map(三角形網の頂点の番号::生成する))).collect(),
+        三角形.iter().map(|番号| 頂点の番号で表した三角形::from三つの頂点の番号(番号.map(三角形網の頂点の番号::new))).collect(),
     )
 }
 

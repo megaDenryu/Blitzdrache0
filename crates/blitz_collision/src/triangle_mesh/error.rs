@@ -8,13 +8,13 @@
 
 use thiserror::Error;
 
-use crate::triangle::三角形の問い合わせエラー;
+use crate::triangle::三角形の問い合わせError;
 
 use super::number::{三角形網の三角形の番号, 三角形網の頂点の番号};
 
 /// 三角形網の生成が拒む理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
-pub enum 三角形網の生成エラー {
+pub enum 三角形網の生成Error {
     /// 三角形が1件も無かった。
     #[error("三角形網に三角形が1件も無い")]
     三角形が1件も無い,
@@ -39,10 +39,10 @@ pub enum 三角形網の生成エラー {
 
 /// 三角形網への問い合わせで破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 三角形網の問い合わせエラー {
+pub enum 三角形網の問い合わせError {
     /// 葉の三角形1枚への詳細判定が失敗した。
     #[error("三角形網の中の三角形への問い合わせが失敗した: {0}")]
-    三角形への問い合わせが失敗した(#[from] 三角形の問い合わせエラー),
+    三角形への問い合わせが失敗した(#[from] 三角形の問い合わせError),
     /// 階層を辿るスタックが上限を越えた。木の深さが上限に収まることを組み立てが保証するため、到達したら階層が壊れている。
     #[error("三角形網の階層を辿るスタックが上限を越えた")]
     走査のスタックが上限を越えている,

@@ -14,7 +14,7 @@ pub struct 三角形網の頂点の番号(usize);
 
 impl 三角形網の頂点の番号 {
     /// 列の中の位置から作る。範囲に収まるかは、頂点の列を持つ三角形網の生成が確かめる。
-    pub fn 生成する(列の中の位置: usize) -> Self {
+    pub fn new(列の中の位置: usize) -> Self {
         Self(列の中の位置)
     }
 
@@ -30,7 +30,7 @@ pub struct 三角形網の三角形の番号(usize);
 
 impl 三角形網の三角形の番号 {
     /// 列の中の位置から作る。範囲に収まるかは、三角形の列を持つ三角形網の生成が確かめる。
-    pub fn 生成する(列の中の位置: usize) -> Self {
+    pub fn new(列の中の位置: usize) -> Self {
         Self(列の中の位置)
     }
 

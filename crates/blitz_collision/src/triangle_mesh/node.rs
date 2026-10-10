@@ -17,7 +17,7 @@ use crate::shape::局所座標の軸平行の直方体;
 pub(super) struct 境界の木のノードの位置(usize);
 
 impl 境界の木のノードの位置 {
-    pub(super) fn 生成する(列の中の位置: usize) -> Self {
+    pub(super) fn new(列の中の位置: usize) -> Self {
         Self(列の中の位置)
     }
 
@@ -34,7 +34,7 @@ pub(super) struct 葉が持つ三角形の範囲 {
 }
 
 impl 葉が持つ三角形の範囲 {
-    pub(super) fn 二つの位置から生成する(始まりの位置: usize, 終わりの位置: usize) -> Self {
+    pub(super) fn from二つの位置(始まりの位置: usize, 終わりの位置: usize) -> Self {
         Self { 始まりの位置, 終わりの位置 }
     }
 
@@ -55,7 +55,7 @@ pub(super) struct 境界の木のノード {
 }
 
 impl 境界の木のノード {
-    pub(super) fn 生成する(境界: 局所座標の軸平行の直方体, 中身: ノードの中身) -> Self {
+    pub(super) fn new(境界: 局所座標の軸平行の直方体, 中身: ノードの中身) -> Self {
         Self { 境界, 中身 }
     }
 
