@@ -12,6 +12,8 @@
 
 #![cfg(test)]
 
+use blitz_math::メートル;
+
 use super::休止の質の読み取り::一刻みの休止の質の読み取り;
 use super::剛体どうしの場面の走行def::剛体どうしの場面の走行;
 use crate::contact::normal_tangential_system::{擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則, 試験の許容差の適用規則};
@@ -31,7 +33,11 @@ fn 一つの適用規則の休止の質を綴る(見出し: &str, 適用規則: 
     for _ in 0..綴る刻みの数 {
         let 刻み = 走行.終えた刻みの数();
         走行.一刻み進める();
-        let 残差の最大 = 走行.定まった解の内訳を読む().iter().map(crate::contact::normal_tangential_system::単精度の解の内訳::行ごとの残差の最大).fold(0.0, f32::max);
+        let 残差の最大 = 走行
+            .定まった解の内訳を読む()
+            .iter()
+            .map(crate::contact::normal_tangential_system::単精度の解の内訳::行ごとの残差の最大)
+            .fold(メートル::new(0.0), |最大, 残差| if 残差 > 最大 { 残差 } else { 最大 });
         let (台帳, 箱id一覧) = 走行.台帳と箱の識別子();
         let 読み取り = 一刻みの休止の質の読み取り::台帳から読む(台帳, 箱id一覧, 残差の最大);
         println!("  Q 刻み{刻み} {}", 読み取り.要約の文字列());
