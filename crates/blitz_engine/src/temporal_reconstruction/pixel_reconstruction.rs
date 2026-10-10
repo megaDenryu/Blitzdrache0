@@ -23,17 +23,17 @@ use super::current_frame_ratio::今のフレームの寄与率;
 use super::error::時間再構成の計算Error;
 use super::history_admission::履歴の採否;
 use super::linear_color::線形色;
-use super::luminance_weighted_blend::輝度で重み付けて混ぜる;
+use super::luminance_weighted_blend::try_輝度で重み付けて混ぜる;
 use super::neighborhood_range::近傍の色の範囲;
 
-pub fn 一画素を再構成する(
+pub fn try_一画素を再構成する(
     今のフレームの色: 線形色, 履歴の色: 線形色, 近傍の範囲: 近傍の色の範囲, 採否: 履歴の採否, 寄与率: 今のフレームの寄与率
 ) -> Result<線形色, 時間再構成の計算Error> {
     match 採否 {
         履歴の採否::画面の外だから捨てる | 履歴の採否::出現領域だから捨てる => Ok(今のフレームの色),
         履歴の採否::採る => {
-            let 収めた履歴 = 近傍の範囲.収める(履歴の色)?;
-            輝度で重み付けて混ぜる(収めた履歴, 今のフレームの色, 寄与率)
+            let 収めた履歴 = 近傍の範囲.try_収める(履歴の色)?;
+            try_輝度で重み付けて混ぜる(収めた履歴, 今のフレームの色, 寄与率)
         }
     }
 }

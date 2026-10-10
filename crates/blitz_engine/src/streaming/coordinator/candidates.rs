@@ -3,13 +3,13 @@
 //! 付ける量はカタログ由来の見積であり、過去に読んで観測を覚えている座標だけは見積と観測の大きいほうへそろえる。
 
 use crate::streaming::{
-    chunk_directory::チャンク目録, chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, memory_candidate::チャンク予算候補, memory_estimate::calcチャンクメモリ量の見積, observed_read_size::観測済み読込量
+    chunk_directory::チャンク目録, chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, memory_candidate::チャンク予算候補, memory_estimate::try_calcチャンクメモリ量の見積, observed_read_size::観測済み読込量
 };
 use crate::カタログ;
 
 /// 目録に無い座標は世界の端であって異常ではないため、候補から落として読込要求を出さない。
 /// 目録が解決したアセットIDがカタログに無い場合は、世界の形とアセットの所在が食い違う不整合であるため型付きエラーにする。
-pub(super) fn 目録とカタログで解決する(
+pub(super) fn try_目録とカタログで解決する(
     目録: &チャンク目録, カタログ: &カタログ, 観測済み読込量: &観測済み読込量, 要求一覧: &[チャンク要求]
 ) -> Result<Vec<チャンク予算候補>, ストリーミング調停Error> {
     let mut 候補一覧 = Vec::with_capacity(要求一覧.len());
@@ -18,7 +18,7 @@ pub(super) fn 目録とカタログで解決する(
             continue;
         };
         let 項目 = カタログ.項目を参照する(アセット).ok_or_else(|| ストリーミング調停Error::カタログ未登録(アセット.clone()))?;
-        let 見積 = calcチャンクメモリ量の見積(項目.メタデータ())?;
+        let 見積 = try_calcチャンクメモリ量の見積(項目.メタデータ())?;
         let メモリ量 = 観測済み読込量.calc補正した見積(要求.座標(), 見積);
         候補一覧.push(チャンク予算候補::new(*要求, メモリ量));
     }

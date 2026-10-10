@@ -11,17 +11,17 @@ impl ストリーミング調停 {
         self.転送量
     }
 
-    pub(super) fn ディスク読込を記録する(&mut self, バイト数: u64) -> Result<(), ストリーミング調停Error> {
+    pub(super) fn try_ディスク読込を記録する(&mut self, バイト数: u64) -> Result<(), ストリーミング調停Error> {
         self.転送量 = self.転送量.ディスク読込を足す(バイト数).ok_or(ストリーミング調停Error::転送量超過)?;
         Ok(())
     }
 
-    pub(super) fn gpu転送を記録する(&mut self, バイト数: u64) -> Result<(), ストリーミング調停Error> {
+    pub(super) fn try_gpu転送を記録する(&mut self, バイト数: u64) -> Result<(), ストリーミング調停Error> {
         self.転送量 = self.転送量.gpu転送を足す(バイト数).ok_or(ストリーミング調停Error::転送量超過)?;
         Ok(())
     }
 
-    pub(super) fn gpu解除を記録する(&mut self) -> Result<(), ストリーミング調停Error> {
+    pub(super) fn try_gpu解除を記録する(&mut self) -> Result<(), ストリーミング調停Error> {
         self.転送量 = self.転送量.gpu解除を足す().ok_or(ストリーミング調停Error::転送量超過)?;
         Ok(())
     }

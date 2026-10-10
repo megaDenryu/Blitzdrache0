@@ -58,7 +58,7 @@ pub use loader_settings::{チャンク読込設定, チャンク読込設定の�
 pub use memory_amount::ストリーミングメモリ量;
 pub use memory_budget::{ストリーミング予算, ストリーミング予算の確認Error};
 pub use memory_candidate::チャンク予算候補;
-pub use memory_estimate::{ストリーミング見積の計算Error, calcチャンクメモリ量の見積};
+pub use memory_estimate::{ストリーミング見積の計算Error, try_calcチャンクメモリ量の見積};
 pub use memory_result::{ストリーミング予算結果, 予算判定};
 pub use observed_read_size::観測済み読込量;
 pub use reset_generation::リセット世代;

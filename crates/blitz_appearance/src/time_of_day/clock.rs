@@ -43,7 +43,7 @@ impl 時間帯 {
         if self.時計.進行状態() == 時計進行状態::停止中 {
             return;
         }
-        if let Err(誤り) = self.時計.進める(大域秒::new(f64::from(経過.値()))) {
+        if let Err(誤り) = self.時計.try_進める(大域秒::new(f64::from(経過.値()))) {
             panic!("ゲーム時計の進行で不変条件が破れた: {誤り}");
         }
         self.状態 = sky_input::calc天空状態(&self.空と太陽の設定, self.時計.現在時刻());

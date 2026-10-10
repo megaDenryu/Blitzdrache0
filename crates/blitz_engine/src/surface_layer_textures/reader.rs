@@ -17,7 +17,7 @@ pub enum 地表層テクスチャ集の読み口 {
 }
 
 impl 地表層テクスチャ集の読み口 {
-    pub fn カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集の読み込みError> {
+    pub fn try_カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集の読み込みError> {
         let id = アセットID::try_new(世界の地表層テクスチャ集の安定IDの文字列)?;
         let Some(パス) = カタログ.パスを参照する(&id) else {
             return Ok(Self::テクスチャ集を持たない世界);

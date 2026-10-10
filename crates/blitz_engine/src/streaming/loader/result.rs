@@ -33,7 +33,7 @@ impl チャンク読込完了 {
         self.世代
     }
 
-    pub fn 結果(self) -> Result<チャンク読込成果, 実行時シーンの読み込みError> {
+    pub fn try_結果(self) -> Result<チャンク読込成果, 実行時シーンの読み込みError> {
         self.結果
     }
 }

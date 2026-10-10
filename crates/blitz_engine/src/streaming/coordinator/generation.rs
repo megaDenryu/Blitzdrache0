@@ -27,7 +27,7 @@ impl 世代状態 {
         }
     }
 
-    pub(super) fn 現在(self) -> Result<リセット世代, ストリーミング調停Error> {
+    pub(super) fn try_現在(self) -> Result<リセット世代, ストリーミング調停Error> {
         match self {
             Self::有効(世代) => Ok(世代),
             Self::溢れ => Err(ストリーミング調停Error::リセット世代超過),

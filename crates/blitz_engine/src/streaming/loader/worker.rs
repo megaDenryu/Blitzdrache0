@@ -20,14 +20,14 @@ pub(super) struct 読込ジョブ {
     pub(super) 世代: リセット世代, // 投入した時点のリセット世代
 }
 
-pub(super) fn 起動する(設定: チャンク読込設定) -> Result<チャンク読込器, チャンクの読み込みError> {
+pub(super) fn try_起動する(設定: チャンク読込設定) -> Result<チャンク読込器, チャンクの読み込みError> {
     let (要求送信, 要求受信) = mpsc::sync_channel::<読込ジョブ>(設定.要求キュー容量());
     let (完了送信, 完了受信) = mpsc::sync_channel(設定.完了キュー容量());
     let 停止 = Arc::new(AtomicBool::new(false));
     let 共有要求受信 = Arc::new(Mutex::new(要求受信));
     let mut スレッド一覧 = Vec::with_capacity(設定.ワーカー本数());
     for 番号 in 0..設定.ワーカー本数() {
-        スレッド一覧.push(ワーカーを起動する(番号, Arc::clone(&共有要求受信), 完了送信.clone(), Arc::clone(&停止))?);
+        スレッド一覧.push(try_ワーカーを起動する(番号, Arc::clone(&共有要求受信), 完了送信.clone(), Arc::clone(&停止))?);
     }
     Ok(チャンク読込器 {
         要求送信,
@@ -37,7 +37,7 @@ pub(super) fn 起動する(設定: チャンク読込設定) -> Result<チャン
     })
 }
 
-fn ワーカーを起動する(
+fn try_ワーカーを起動する(
     番号: usize, 要求受信: Arc<Mutex<mpsc::Receiver<読込ジョブ>>>, 完了送信: mpsc::SyncSender<チャンク読込完了>, 停止: Arc<AtomicBool>
 ) -> Result<std::thread::JoinHandle<()>, チャンクの読み込みError> {
     std::thread::Builder::new()

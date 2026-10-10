@@ -8,7 +8,7 @@ use crate::streaming::{
 };
 use crate::チャンク座標;
 
-pub(super) fn 収容余地を作る(
+pub(super) fn try_収容余地を作る(
     台帳: &チャンク台帳,
     中心: チャンク座標,
     優位計数: &mut 退避優位計数,
