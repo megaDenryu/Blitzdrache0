@@ -34,7 +34,7 @@ pub(super) struct 一本の軌道の集計 {
 }
 
 impl 一本の軌道の集計 {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn zero() -> Self {
         Self {
             退避の理由ごとの延べ数: BTreeMap::new(),
             最初に滑走した細分: None,

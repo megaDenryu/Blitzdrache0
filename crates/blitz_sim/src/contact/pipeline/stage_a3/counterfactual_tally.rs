@@ -25,7 +25,7 @@ pub(super) struct 判定ごとの捨てた本数の数え {
 }
 
 impl 判定ごとの捨てた本数の数え {
-    pub(super) fn 出発点から始める() -> Self {
+    pub(super) fn zero() -> Self {
         Self {
             数えた求解の数: 0,
             数えた向きの本数: 0,

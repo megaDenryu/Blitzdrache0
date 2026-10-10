@@ -19,7 +19,7 @@ pub(super) struct 円錐の比の振れ {
 }
 
 impl 円錐の比の振れ {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn zero() -> Self {
         Self {
             数えた細分: 0,
             最小: f64::INFINITY,

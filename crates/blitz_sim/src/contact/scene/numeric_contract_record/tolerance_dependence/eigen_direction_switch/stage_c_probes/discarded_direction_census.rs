@@ -28,7 +28,7 @@ pub(super) struct 本番が右辺の判定で捨てた向きの集まり {
 }
 
 impl 本番が右辺の判定で捨てた向きの集まり {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn zero() -> Self {
         Self {
             数えた細分の数: 0,
             捨てた向きの延べ本数: 0,
