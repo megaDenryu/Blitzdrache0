@@ -20,7 +20,7 @@ use blitz_terrain_bake::高さ格子;
 const 地面の描画対象番号: u64 = 0;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(super) fn 見本の集落のシーンを組み立てる(
+    pub(super) fn try_見本の集落のシーンを組み立てる(
         &self, 格子: &高さ格子, 所有チャンク: チャンク座標, ソースパス: PathBuf, 群一覧: &[原型と置き方の指定]
     ) -> Result<組み立てたシーン, アセットのコンパイルError> {
         if 群一覧.is_empty() {

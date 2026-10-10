@@ -21,13 +21,13 @@ use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;
 
-pub use block_compression::rgba8の縮小段をbc1のバイト列へ符号化する;
-pub use mip_chain::{srgbの色として縦横を半分に縮める, calc_srgbの色としての縮小段の連なり};
+pub use block_compression::try_rgba8の縮小段をbc1のバイト列へ符号化する;
+pub use mip_chain::{try_srgbの色として縦横を半分に縮める, try_calc_srgbの色としての縮小段の連なり};
 pub use テクスチャ格納の方式の定義::{テクスチャ格納の方式, 材質テクスチャ役割};
-pub use 格納の方式に従う焼き込み::テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;
+pub use 格納の方式に従う焼き込み::try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;
 
 /// 原寸のsRGBの色から全ての縮小段を焼き、段0から順に各段をBC1のバイト列へ符号化する。
 /// ブロック圧縮の格納は全段をファイルが持つため、実行時の縮小段の生成を1度も通らない。
-pub fn srgbの色の全段をbc1のバイト列へ符号化する(原寸: &テクスチャデータ) -> Result<Vec<Vec<u8>>, アセットのコンパイルError> {
-    calc_srgbの色としての縮小段の連なり(原寸)?.iter().map(rgba8の縮小段をbc1のバイト列へ符号化する).collect()
+pub fn try_srgbの色の全段をbc1のバイト列へ符号化する(原寸: &テクスチャデータ) -> Result<Vec<Vec<u8>>, アセットのコンパイルError> {
+    try_calc_srgbの色としての縮小段の連なり(原寸)?.iter().map(try_rgba8の縮小段をbc1のバイト列へ符号化する).collect()
 }

@@ -7,19 +7,19 @@ use blitz_math::{メートル, ローカル, 位置};
 
 use crate::error::アセットのコンパイルError;
 
-pub(crate) fn calc境界(段一覧: &[メッシュデータ], 配置一覧: &[個体配置]) -> Result<群境界, アセットのコンパイルError> {
-    let (最小, 最大) = calc頂点の包囲(段一覧)?;
+pub(crate) fn try_calc境界(段一覧: &[メッシュデータ], 配置一覧: &[個体配置]) -> Result<群境界, アセットのコンパイルError> {
+    let (最小, 最大) = try_calc頂点の包囲(段一覧)?;
     let 中心 = [0, 1, 2].map(|軸| (最小[軸] + 最大[軸]) * 0.5);
     let 半径 = 段一覧.iter().flat_map(|段| &段.頂点一覧).map(|頂点| calc距離(頂点.位置, 中心)).fold(0.0_f32, f32::max);
     if 半径 <= 0.0 {
         return Err(アセットのコンパイルError::植生原型の広がりなし);
     }
     let 球 = 境界球::try_new(中心, 半径)?;
-    Ok(群境界::new(calc群の包囲領域(中心, 半径, 配置一覧)?, 球))
+    Ok(群境界::new(try_calc群の包囲領域(中心, 半径, 配置一覧)?, 球))
 }
 
 /// 個体ごとに原型の境界球を配置で写し、その球を覆う直方体の和集合を取る。回転で向きが変わっても球は変わらないため、球のまま覆えば保守的である。
-fn calc群の包囲領域(中心: [f32; 3], 半径: f32, 配置一覧: &[個体配置]) -> Result<軸平行包囲領域, アセットのコンパイルError> {
+fn try_calc群の包囲領域(中心: [f32; 3], 半径: f32, 配置一覧: &[個体配置]) -> Result<軸平行包囲領域, アセットのコンパイルError> {
     let mut 最小 = [f32::INFINITY; 3];
     let mut 最大 = [f32::NEG_INFINITY; 3];
     for 配置 in 配置一覧 {
@@ -34,7 +34,7 @@ fn calc群の包囲領域(中心: [f32; 3], 半径: f32, 配置一覧: &[個体�
     Ok(軸平行包囲領域::try_new(最小, 最大)?)
 }
 
-fn calc頂点の包囲(段一覧: &[メッシュデータ]) -> Result<([f32; 3], [f32; 3]), アセットのコンパイルError> {
+fn try_calc頂点の包囲(段一覧: &[メッシュデータ]) -> Result<([f32; 3], [f32; 3]), アセットのコンパイルError> {
     let mut 最小 = [f32::INFINITY; 3];
     let mut 最大 = [f32::NEG_INFINITY; 3];
     let mut 頂点数 = 0usize;

@@ -8,7 +8,7 @@ use blitz_engine::テクスチャデータ;
 
 use super::super::pixel_color::ブロックの画素色;
 use super::block_encode::ブロックの画素をbc1の8バイトへ符号化する;
-use super::block_scan::rgba8の縮小段をbc1のバイト列へ符号化する;
+use super::block_scan::try_rgba8の縮小段をbc1のバイト列へ符号化する;
 use super::reference_decode::bc1の8バイトをブロックの16画素へ復号する;
 use super::rgb565::RGB565の端点色;
 
@@ -43,7 +43,7 @@ fn 単色のブロックは全画素が量子化した1色へ復号される() {
 fn 段のバイト数はエンジンの算術と一致する() {
     for (幅, 高さ) in [(4, 4), (5, 3), (1, 1), (16, 16), (7, 9)] {
         let 段 = calc一様な段(幅, 高さ, [10, 200, 30, 255]);
-        let バイト列 = rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
+        let バイト列 = try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
         let 期待 = テクスチャ格納形式::BC1.try_calc縮小段の格納バイト数(縮小段の寸法::try_new(幅, 高さ).unwrap()).unwrap();
         assert_eq!(u64::try_from(バイト列.len()).unwrap(), 期待);
     }
@@ -53,7 +53,7 @@ fn 段のバイト数はエンジンの算術と一致する() {
 #[test]
 fn 端の画素の複製でブロックを埋める() {
     let 段 = calc縦縞の段(5, 3);
-    let バイト列 = rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
+    let バイト列 = try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
     let 右のブロック: [u8; 8] = バイト列[8..16].try_into().unwrap();
     let 端の色 = 段の色を並べる(&段)[4];
     let 期待する色 = RGB565の端点色::画素の色から量子化する(端の色).画素の色へ復元する();
@@ -79,8 +79,8 @@ fn 二色のブロックの往復の誤差は量子化の半段に収まる() {
 #[test]
 fn 同じ入力からは常に同じバイト列が出る() {
     let 段 = calc縦縞の段(16, 16);
-    let 一度目 = rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
-    let 二度目 = rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
+    let 一度目 = try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
+    let 二度目 = try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
     assert_eq!(一度目, 二度目);
 }
 
@@ -89,5 +89,5 @@ fn 寸法と食い違う画素列を拒む() {
     let 段 = テクスチャデータ {
         幅: 4, 高さ: 4, rgba8: vec![0; 4 * 4 * 4 - 1]
     };
-    assert!(rgba8の縮小段をbc1のバイト列へ符号化する(&段).is_err());
+    assert!(try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).is_err());
 }

@@ -91,11 +91,11 @@ pub use source_asset_paths::{
 };
 pub use static_physics::静的物理形状のコンパイルError;
 pub use surface_material::layer_texture_set::{
-    コンパイル済み地表層テクスチャ集, 地表層タイルの置き場, 地表層テクスチャ集の焼き方, 地表層テクスチャ集アセットをコンパイルする, 地表層テクスチャ集のコンパイルError, 地表材質の層割当
+    コンパイル済み地表層テクスチャ集, 地表層タイルの置き場, 地表層テクスチャ集の焼き方, try_地表層テクスチャ集アセットをコンパイルする, 地表層テクスチャ集のコンパイルError, 地表材質の層割当
 };
-pub use surface_material::weights::{地表材質の重み格子を格納する, 地表材質の重み格子を読み込む, 地表材質の重み格子ファイルの読み込みError};
+pub use surface_material::weights::{地表材質の重み格子を格納する, try_地表材質の重み格子を読み込む, 地表材質の重み格子ファイルの読み込みError};
 pub use texture_storage::{
-    rgba8の縮小段をbc1のバイト列へ符号化する, srgbの色として縦横を半分に縮める, calc_srgbの色としての縮小段の連なり, srgbの色の全段をbc1のバイト列へ符号化する, テクスチャ格納の方式, テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く,
+    try_rgba8の縮小段をbc1のバイト列へ符号化する, try_srgbの色として縦横を半分に縮める, try_calc_srgbの色としての縮小段の連なり, try_srgbの色の全段をbc1のバイト列へ符号化する, テクスチャ格納の方式, try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く,
     材質テクスチャ役割,
 };
 pub use uniform_scale::寸法を合わせる一様倍率;

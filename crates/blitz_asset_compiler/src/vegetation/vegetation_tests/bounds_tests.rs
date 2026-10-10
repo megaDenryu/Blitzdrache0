@@ -11,8 +11,8 @@ use crate::vegetation::{bounds, placement};
 #[test]
 fn 境界は全個体の境界球を3軸で覆う() {
     let 段一覧 = vec![calc箱()];
-    let 配置一覧 = placement::calc配置列(16).unwrap();
-    let 境界 = bounds::calc境界(&段一覧, &配置一覧).unwrap();
+    let 配置一覧 = placement::try_calc配置列(16).unwrap();
+    let 境界 = bounds::try_calc境界(&段一覧, &配置一覧).unwrap();
     let 包囲 = 境界.群の包囲領域();
     let 球 = 境界.原型の境界球();
     assert!(球.半径() > 0.0);
@@ -30,8 +30,8 @@ fn 境界は全個体の境界球を3軸で覆う() {
 #[test]
 fn 原型の境界球は全頂点を覆う() {
     let 段一覧 = vec![calc箱()];
-    let 配置一覧 = placement::calc配置列(4).unwrap();
-    let 球 = bounds::calc境界(&段一覧, &配置一覧).unwrap().原型の境界球();
+    let 配置一覧 = placement::try_calc配置列(4).unwrap();
+    let 球 = bounds::try_calc境界(&段一覧, &配置一覧).unwrap().原型の境界球();
     for 段 in &段一覧 {
         for 頂点 in &段.頂点一覧 {
             let 差 = [0, 1, 2].map(|軸| 頂点.位置[軸] - 球.中心()[軸]);
@@ -45,7 +45,7 @@ fn 原型の境界球は全頂点を覆う() {
 fn 広がりを持たない原型を拒否する() {
     let 一点 = メッシュデータ::from単一プリミティブ(vec![calc頂点([0.0, 0.0, 0.0])], vec![0], None);
     let 配置一覧 = vec![個体配置::try_new([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).unwrap()];
-    assert!(bounds::calc境界(&[一点], &配置一覧).is_err());
+    assert!(bounds::try_calc境界(&[一点], &配置一覧).is_err());
 }
 
 fn 写した中心(配置: &個体配置, 中心: [f32; 3]) -> [f32; 3] {

@@ -27,7 +27,7 @@ pub(crate) struct 部品ごとの境界箱List {
 
 impl 部品ごとの境界箱List {
     /// 組み立てに使う部品一式が挙げる部品を1件ずつ開き、アクセサの宣言から境界箱を読む。
-    pub(crate) fn 部品一式から読む(部品一式: &部品と原型の対応List) -> Result<Self, 静的物理形状のコンパイルError> {
+    pub(crate) fn try_部品一式から読む(部品一式: &部品と原型の対応List) -> Result<Self, 静的物理形状のコンパイルError> {
         let mut 一覧 = Vec::new();
         for (識別子, 置き場) in 部品一式.部品とソースの置き場を数え上げる() {
             let 境界箱 = 部品のglTFのファイル::new(置き場).try_境界箱を読み取る().map_err(|原因| 静的物理形状のコンパイルError::部品の境界箱を読めない {
@@ -48,7 +48,7 @@ impl 部品ごとの境界箱List {
     }
 
     /// その部品の境界箱。表に無い部品は型付きエラーで拒む。
-    pub(crate) fn 識別子で参照する(&self, 識別子: &部品ID) -> Result<部品の境界箱, 静的物理形状のコンパイルError> {
+    pub(crate) fn try_識別子で参照する(&self, 識別子: &部品ID) -> Result<部品の境界箱, 静的物理形状のコンパイルError> {
         self.一覧.iter().find(|対| &対.識別子 == 識別子).map(|対| 対.境界箱).ok_or_else(|| 静的物理形状のコンパイルError::据えた部品の境界箱が無い {
             部品の識別子: 識別子.文字列().to_string()
         })

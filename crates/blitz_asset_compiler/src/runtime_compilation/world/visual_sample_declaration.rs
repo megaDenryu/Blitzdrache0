@@ -12,7 +12,7 @@ use blitz_engine::アセットID;
 use super::super::catalog::アセット定義;
 use super::super::source_kind::原型と置き方の宣言;
 use super::definition_kind::ソース専用定義;
-use super::prop_group_declaration::{原型と置き方の指定一覧を作る, 小物, 輪, 集まり};
+use super::prop_group_declaration::{try_原型と置き方の指定一覧を作る, 小物, 輪, 集まり};
 
 /// 材質見本の立体を指す安定ID。庭の地面のチャンクが素材として読むだけであり、実行時形式は作らない。
 pub(super) const 材質見本の立体: &str = "terrain_visual_sample_bodies";
@@ -39,10 +39,10 @@ pub(super) fn 目視見本の世界のアセット定義一覧を組む() -> Vec
 }
 
 /// 宣言をコンパイラが受け取る指定へ写す。材質見本の立体の安定IDと小物群の宣言を1つの指定へまとめる。
-pub(crate) fn 目視見本の指定を作る(材質見本の立体の安定id: &str, 遠景地面の安定id: &str, 群一覧: &[原型と置き方の宣言]) -> Result<目視見本の指定, String> {
+pub(crate) fn try_目視見本の指定を作る(材質見本の立体の安定id: &str, 遠景地面の安定id: &str, 群一覧: &[原型と置き方の宣言]) -> Result<目視見本の指定, String> {
     Ok(目視見本の指定 {
         材質見本の立体id: アセットID::try_new(材質見本の立体の安定id).map_err(|誤り| 誤り.to_string())?,
         遠景地面id: アセットID::try_new(遠景地面の安定id).map_err(|誤り| 誤り.to_string())?,
-        群一覧: 原型と置き方の指定一覧を作る(群一覧)?,
+        群一覧: try_原型と置き方の指定一覧を作る(群一覧)?,
     })
 }

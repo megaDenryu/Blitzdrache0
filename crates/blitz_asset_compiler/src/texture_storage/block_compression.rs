@@ -19,4 +19,4 @@ mod encode_tests;
 #[cfg(test)]
 mod roundtrip_tests;
 
-pub use block_scan::rgba8の縮小段をbc1のバイト列へ符号化する;
+pub use block_scan::try_rgba8の縮小段をbc1のバイト列へ符号化する;

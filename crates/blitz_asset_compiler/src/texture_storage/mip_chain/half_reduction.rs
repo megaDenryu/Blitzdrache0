@@ -10,15 +10,15 @@ use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;
 
-use super::super::level_pixels::{不透明度の位置, 寸法を添字の型へ広げる, 緑の位置, 縮小段の画素の読み出し口, 赤の位置, 青の位置};
+use super::super::level_pixels::{不透明度の位置, try_寸法を添字の型へ広げる, 緑の位置, 縮小段の画素の読み出し口, 赤の位置, 青の位置};
 use super::srgb_linear_table::{srgbの符号値を線形値へ復号する, 線形値をsrgbの符号値へ符号化する};
 
-pub fn srgbの色として縦横を半分に縮める(段: &テクスチャデータ) -> Result<テクスチャデータ, アセットのコンパイルError> {
+pub fn try_srgbの色として縦横を半分に縮める(段: &テクスチャデータ) -> Result<テクスチャデータ, アセットのコンパイルError> {
     let 読み出し口 = 縮小段の画素の読み出し口::try_new(段)?;
     let 次の幅 = 半分にする(段.幅);
     let 次の高さ = 半分にする(段.高さ);
-    let 横の数 = 寸法を添字の型へ広げる(次の幅)?;
-    let 縦の数 = 寸法を添字の型へ広げる(次の高さ)?;
+    let 横の数 = try_寸法を添字の型へ広げる(次の幅)?;
+    let 縦の数 = try_寸法を添字の型へ広げる(次の高さ)?;
     let mut rgba8 = Vec::with_capacity(横の数 * 縦の数 * 4);
     for 縦 in 0..縦の数 {
         for 横 in 0..横の数 {

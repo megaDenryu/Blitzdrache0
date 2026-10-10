@@ -7,7 +7,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use blitz_asset_compiler::{地表材質の重み格子を読み込む, try_高さ格子を読み込む};
+use blitz_asset_compiler::{try_地表材質の重み格子を読み込む, try_高さ格子を読み込む};
 use tower::ServiceExt;
 
 #[tokio::test]
@@ -42,7 +42,7 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
         let 素材の置き場 = ソースのファイル.入っているディレクトリ();
         let 格子 = try_高さ格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["高さ格子"].as_str().unwrap())).unwrap();
         assert_eq!(格子.諸元().格子点数(), 3);
-        let 重み格子 = 地表材質の重み格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["地表材質の重み格子"].as_str().unwrap())).unwrap();
+        let 重み格子 = try_地表材質の重み格子を読み込む(&crate::common::直下のファイル(&素材の置き場, ソース["地表材質の重み格子"].as_str().unwrap())).unwrap();
         assert_eq!(重み格子.諸元().一辺の標本数(), 格子.諸元().格子点数());
         // 一度も塗っていないチャンクは先頭の層(草)だけが満量である。
         assert_eq!(重み格子.try_標本の重み(0, 0).unwrap(), [255, 0, 0, 0]);

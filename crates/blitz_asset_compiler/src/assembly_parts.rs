@@ -34,7 +34,7 @@ impl 部品と原型の対応List {
     pub(crate) fn try_宣言から読み取る(コンパイル係: &ソースアセットのコンパイル係<'_>, 安定id一覧: &[アセットID]) -> Result<Self, アセットのコンパイルError> {
         let mut 対応一覧 = Vec::with_capacity(安定id一覧.len());
         for 安定id in 安定id一覧 {
-            let ソースのファイル = コンパイル係.安定idが指すソースのファイルを参照する(安定id)?.clone();
+            let ソースのファイル = コンパイル係.try_安定idが指すソースのファイルを参照する(安定id)?.clone();
             let 識別子 = 部品のglTFのファイル::new(&ソースのファイル).try_to部品id().map_err(|誤り| 読めなかった(&ソースのファイル, 誤り))?;
             対応一覧.push(部品と原型の対応 {
                 部品の識別子: 識別子,

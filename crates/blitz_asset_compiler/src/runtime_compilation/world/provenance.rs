@@ -5,7 +5,7 @@ use crate::{アセットの配置Error, ソースルート, 場所巡りの世�
 use super::対象世界;
 
 impl 対象世界 {
-    pub(crate) fn 種の由来を読む(self, ソースルート: &ソースルート) -> Result<種の由来, アセットの配置Error> {
+    pub(crate) fn try_種の由来を読む(self, ソースルート: &ソースルート) -> Result<種の由来, アセットの配置Error> {
         if self != Self::場所巡りの世界 {
             return Ok(種の由来::種を持たない);
         }

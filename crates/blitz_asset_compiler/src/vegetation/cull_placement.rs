@@ -22,7 +22,7 @@ const 影投げの倍率: f32 = 12.0;
 
 const 恒等回転: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
 
-pub(super) fn calc配置列() -> Result<Vec<個体配置>, アセットのコンパイルError> {
+pub(super) fn try_calc配置列() -> Result<Vec<個体配置>, アセットのコンパイルError> {
     let mut 配置一覧 = Vec::with_capacity(可視個体の平行移動.len() + 2);
     for 平行移動 in 可視個体の平行移動 {
         配置一覧.push(個体配置::try_new(平行移動, 恒等回転, [1.0; 3])?);

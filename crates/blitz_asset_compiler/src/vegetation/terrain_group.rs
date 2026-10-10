@@ -25,7 +25,7 @@ pub(crate) struct 地形同居の群 {
 }
 
 impl ソースアセットのコンパイル係<'_> {
-    pub(crate) fn calc地形同居の群(
+    pub(crate) fn try_calc地形同居の群(
         &self,
         指定: &同居植生の指定,
         所有チャンク: チャンク座標,
@@ -33,8 +33,8 @@ impl ソースアセットのコンパイル係<'_> {
         地表高さを求める: impl Fn(f32, f32) -> Result<f32, アセットのコンパイルError>,
     ) -> Result<地形同居の群, アセットのコンパイルError> {
         let 原型ソース = self.try_原型ソースを読み込む(&指定.原型識別子)?;
-        let 配置一覧 = terrain_placement::calc配置列(所有チャンク, 指定.個体数, 地表高さを求める)?;
-        let 群 = group_object::calc群の描画対象(描画対象番号, 所有チャンク, 原型ソース.段一覧, 材質集合::from単一材質(calc植生マテリアル()), 配置一覧)?;
+        let 配置一覧 = terrain_placement::try_calc配置列(所有チャンク, 指定.個体数, 地表高さを求める)?;
+        let 群 = group_object::try_calc群の描画対象(描画対象番号, 所有チャンク, 原型ソース.段一覧, 材質集合::from単一材質(calc植生マテリアル()), 配置一覧)?;
         Ok(地形同居の群 {
             描画対象: 群.描画対象,
             置いた個体の数: 群.置いた個体の数,

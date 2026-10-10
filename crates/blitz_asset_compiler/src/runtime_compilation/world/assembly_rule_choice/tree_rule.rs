@@ -26,7 +26,7 @@ pub(super) fn 木の並びの展開の種() -> 生成の種 {
     生成の種::from値(種の値)
 }
 
-pub(super) fn 樫の木の規則() -> Result<組み立て規則, String> {
+pub(super) fn try_樫の木の規則() -> Result<組み立て規則, String> {
     let 規則 = 木の規則::new(
         幹の指定 {
             部品: check部品識別子("Mod_Tree_Oak_Trunk_Segment")?,
@@ -34,7 +34,7 @@ pub(super) fn 樫の木の規則() -> Result<組み立て規則, String> {
             頂部: check接合点名("幹頂部")?,
         },
         幹の節数::try_new(幹の節数の値).map_err(|誤り| 誤り.to_string())?,
-        節ごとの枝の候補を組む()?,
+        try_節ごとの枝の候補を組む()?,
         枝の指定 {
             部品: check部品識別子("Mod_Tree_Oak_Branch_Large")?,
             根元: check接合点名("枝の根元")?,
@@ -49,7 +49,7 @@ pub(super) fn 樫の木の規則() -> Result<組み立て規則, String> {
     Ok(組み立て規則::木(規則))
 }
 
-fn 節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, String> {
+fn try_節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, String> {
     let mut 候補一覧 = Vec::with_capacity(生え口の名前一覧.len());
     for 文字列 in 生え口の名前一覧 {
         候補一覧.push(節の枝::生やす {

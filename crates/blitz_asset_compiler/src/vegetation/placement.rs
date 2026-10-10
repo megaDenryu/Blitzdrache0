@@ -26,7 +26,7 @@ const 種: u64 = 0x4F57_3420_5665_6765;
 /// 格子の列数がu16に収まる上限。これを超える個体数は配置の添字をu16で扱えなくなるため受け取らない。
 const 個体数の上限: usize = 65_535 * 65_535;
 
-pub(crate) fn calc配置列(個体数: usize) -> Result<Vec<個体配置>, アセットのコンパイルError> {
+pub(crate) fn try_calc配置列(個体数: usize) -> Result<Vec<個体配置>, アセットのコンパイルError> {
     if 個体数 == 0 || 個体数 > 個体数の上限 {
         return Err(アセットのコンパイルError::植生個体数不正(個体数));
     }

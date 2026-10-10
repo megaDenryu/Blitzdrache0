@@ -69,7 +69,7 @@ impl 部品の組み立て規則Kind {
     pub(crate) fn try_into規則と種の起点(self) -> Result<(組み立て規則, 生成の種), String> {
         match self {
             Self::酒場宿屋 => Ok((house_rule::try_酒場宿屋の規則()?, house_rule::家の並びの展開の種())),
-            Self::樫の木 => Ok((tree_rule::樫の木の規則()?, tree_rule::木の並びの展開の種())),
+            Self::樫の木 => Ok((tree_rule::try_樫の木の規則()?, tree_rule::木の並びの展開の種())),
             Self::一間四方の骨格 => Ok((frame_rule::try_一間四方の骨格の規則を組む()?, frame_rule::一間四方の骨格の並びの展開の種())),
             Self::二段に積んだ骨格 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_二段に積んだ骨格の規則を組む()?),
             Self::横に二ベイ継いだ骨格 => try_骨格を連ねた規則へ種を添える(frame_chain_rule::try_横に二ベイ継いだ骨格の規則を組む()?),

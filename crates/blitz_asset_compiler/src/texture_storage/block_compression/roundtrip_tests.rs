@@ -9,7 +9,7 @@
 
 use blitz_engine::テクスチャデータ;
 
-use super::block_scan::rgba8の縮小段をbc1のバイト列へ符号化する;
+use super::block_scan::try_rgba8の縮小段をbc1のバイト列へ符号化する;
 use super::reference_decode::bc1の8バイトをブロックの16画素へ復号する;
 
 use super::encode_test_fixture::段の色を並べる;
@@ -43,7 +43,7 @@ fn 段を組み立てる(色を決める: fn(u32, u32) -> [u8; 4]) -> テクス�
 
 /// 段を符号化してから復号し、成分ごとの誤差の最大値を返す。
 fn calc往復の誤差の最大(段: &テクスチャデータ) -> u8 {
-    let バイト列 = rgba8の縮小段をbc1のバイト列へ符号化する(段).unwrap();
+    let バイト列 = try_rgba8の縮小段をbc1のバイト列へ符号化する(段).unwrap();
     let 元の色一覧 = 段の色を並べる(段);
     let mut 最大の誤差 = 0;
     for (ブロック番号, ブロックのバイト列) in バイト列.chunks_exact(8).enumerate() {

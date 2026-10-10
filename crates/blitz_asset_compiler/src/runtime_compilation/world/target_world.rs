@@ -61,7 +61,7 @@ impl 対象世界 {
         super::argument_name::場所巡りの世界
     }
 
-    pub fn from引数名(引数名: &str) -> Result<Self, String> {
+    pub fn try_from引数名(引数名: &str) -> Result<Self, String> {
         super::argument_name::try_解析する(引数名)
     }
 

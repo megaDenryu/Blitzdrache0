@@ -6,7 +6,7 @@
 use blitz_engine::texture_storage::{テクスチャ格納形式, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
-use super::srgbの色の全段をbc1のバイト列へ符号化する;
+use super::try_srgbの色の全段をbc1のバイト列へ符号化する;
 
 #[test]
 fn 全段のバイト数が段ごとの算術と一致する() {
@@ -15,7 +15,7 @@ fn 全段のバイト数が段ごとの算術と一致する() {
         高さ: 8,
         rgba8: [30, 160, 220, 255].repeat(64),
     };
-    let 全段 = srgbの色の全段をbc1のバイト列へ符号化する(&段).unwrap();
+    let 全段 = try_srgbの色の全段をbc1のバイト列へ符号化する(&段).unwrap();
     let 長さ一覧: Vec<usize> = 全段.iter().map(Vec::len).collect();
     let 期待一覧: Vec<usize> = [(8, 8), (4, 4), (2, 2), (1, 1)]
         .into_iter()
@@ -30,5 +30,5 @@ fn 全段のバイト数が段ごとの算術と一致する() {
 #[test]
 fn 零の寸法のテクスチャを拒む() {
     let 段 = テクスチャデータ { 幅: 0, 高さ: 4, rgba8: Vec::new() };
-    assert!(srgbの色の全段をbc1のバイト列へ符号化する(&段).is_err());
+    assert!(try_srgbの色の全段をbc1のバイト列へ符号化する(&段).is_err());
 }

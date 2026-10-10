@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use blitz_file::絶対ファイルパス;
 
 use crate::error::アセットのコンパイルError;
-use crate::surface_material::weights::地表材質の重み格子を読み込む;
+use crate::surface_material::weights::try_地表材質の重み格子を読み込む;
 use blitz_terrain_bake::{地表材質の重み格子, 地表材質の重み格子諸元};
 
 pub(crate) enum 地表材質の重みのソース {
@@ -31,7 +31,7 @@ impl 地表材質の重みのソース {
     pub(super) fn try_重み格子を得る(&self, 高さ格子の格子点数: u32) -> Result<地表材質の重み格子, アセットのコンパイルError> {
         let 格子 = match self {
             Self::重みを持たない => 地表材質の重み格子::try_from諸元の先頭の層だけの塗り潰し(地表材質の重み格子諸元::try_new(高さ格子の格子点数)?)?,
-            Self::格子ファイル(ファイル) => 地表材質の重み格子を読み込む(ファイル)?,
+            Self::格子ファイル(ファイル) => try_地表材質の重み格子を読み込む(ファイル)?,
         };
         格子.check高さ格子の格子点数との一致(高さ格子の格子点数)?;
         Ok(格子)

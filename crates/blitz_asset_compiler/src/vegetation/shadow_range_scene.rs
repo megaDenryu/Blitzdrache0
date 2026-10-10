@@ -10,7 +10,7 @@ use crate::error::アセットのコンパイルError;
 use crate::scene_compiler::ソースアセットのコンパイル係;
 
 impl ソースアセットのコンパイル係<'_> {
-    pub fn 植生影視距離シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
-        self.群と床のシーンをコンパイルする(id, 所有チャンク, shadow_range_placement::calc配置列()?)
+    pub fn try_植生影視距離シーンをコンパイルする(&self, id: &アセットID, 所有チャンク: チャンク座標) -> Result<コンパイル済みシーン, アセットのコンパイルError> {
+        self.try_群と床のシーンをコンパイルする(id, 所有チャンク, shadow_range_placement::try_calc配置列()?)
     }
 }
