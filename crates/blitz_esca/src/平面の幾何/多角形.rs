@@ -12,7 +12,7 @@ pub struct 単純多角形 {
 
 impl 単純多角形 {
     /// 頂点が3つ以上で有限であり、長さ0の辺を持たず、反時計回りに並び、辺どうしが隣の辺と共有する頂点のほかで触れないことを確かめて多角形を作る。
-    pub fn 検証する(頂点一覧: Vec<平面の点>) -> Result<Self, 単純多角形の生成Error> {
+    pub fn try_from頂点一覧(頂点一覧: Vec<平面の点>) -> Result<Self, 単純多角形の生成Error> {
         if 頂点一覧.len() < 3 {
             return Err(単純多角形の生成Error::頂点が3つより少ない { 頂点の数: 頂点一覧.len() });
         }
@@ -20,13 +20,13 @@ impl 単純多角形 {
             return Err(単純多角形の生成Error::座標が有限な数値でない { 頂点の番号: 番号 });
         }
         let 多角形 = Self { 頂点一覧 };
-        if let Some(番号) = 多角形.辺一覧().position(|辺| 辺.始点 == 辺.終点) {
+        if let Some(番号) = 多角形.iter辺().position(|辺| 辺.始点 == 辺.終点) {
             return Err(単純多角形の生成Error::長さ0の辺がある { 辺の番号: 番号 });
         }
         if 多角形.符号付きの面積の2倍() <= 0.0 {
             return Err(単純多角形の生成Error::頂点が反時計回りに並んでいない);
         }
-        if let Some(失敗) = 多角形.触れる辺の対を探す() {
+        if let Some(失敗) = 多角形.find触れる辺の対() {
             return Err(失敗);
         }
         Ok(多角形)
@@ -40,7 +40,7 @@ impl 単純多角形 {
     }
 
     /// 辺を始まりの頂点の番号の順に並べる。
-    pub fn 辺一覧(&self) -> impl Iterator<Item = 平面の線分> + '_ {
+    pub fn iter辺(&self) -> impl Iterator<Item = 平面の線分> + '_ {
         (0..self.頂点一覧.len()).filter_map(|番号| self.辺(番号))
     }
 
@@ -51,13 +51,13 @@ impl 単純多角形 {
 
     // 靴ひもの公式による符号付きの面積の2倍。反時計回りなら正である。
     fn 符号付きの面積の2倍(&self) -> f64 {
-        self.辺一覧().map(|辺| 辺.始点.原点からのベクトル().外積(辺.終点.原点からのベクトル())).sum()
+        self.iter辺().map(|辺| 辺.始点.原点からのベクトル().外積(辺.終点.原点からのベクトル())).sum()
     }
 
     // 触れてはならない辺の対のうち最初の1つを失敗として返す。隣り合わない辺どうしは触れてはならず、隣り合う辺は共有する頂点のほかで触れてはならない。
-    fn 触れる辺の対を探す(&self) -> Option<単純多角形の生成Error> {
+    fn find触れる辺の対(&self) -> Option<単純多角形の生成Error> {
         let 数 = self.頂点一覧.len();
-        let 辺一覧: Vec<平面の線分> = self.辺一覧().collect();
+        let 辺一覧: Vec<平面の線分> = self.iter辺().collect();
         for (一方, 一方の辺) in 辺一覧.iter().enumerate() {
             for (もう一方, もう一方の辺) in 辺一覧.iter().enumerate().skip(一方 + 1) {
                 let 隣り合う = もう一方 == 一方 + 1 || (一方 == 0 && もう一方 == 数 - 1);

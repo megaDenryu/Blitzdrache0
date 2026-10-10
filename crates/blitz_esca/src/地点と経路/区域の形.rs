@@ -42,7 +42,7 @@ impl 区域Parameter {
     pub fn try_into区域(self) -> Result<区域, 単純多角形の生成Error> {
         let 頂点一覧 = self.頂点一覧.iter().map(区域の頂点::to平面の点).collect();
         Ok(区域 {
-            多角形: 単純多角形::検証する(頂点一覧)?
+            多角形: 単純多角形::try_from頂点一覧(頂点一覧)?
         })
     }
 }

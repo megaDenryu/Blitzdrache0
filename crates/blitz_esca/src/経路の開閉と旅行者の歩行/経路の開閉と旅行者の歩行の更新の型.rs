@@ -21,7 +21,7 @@ impl MCommandTuple for 経路の開閉と旅行者の歩行の更新への入力
 impl MValueObject for 経路の開閉と旅行者の歩行の更新への入力 {}
 
 impl 経路の開閉と旅行者の歩行の更新への入力 {
-    pub fn 生成する(開閉の命令: 経路の開閉Command, 旅行者の意図: 旅行者の意図Command) -> Self {
+    pub fn new(開閉の命令: 経路の開閉Command, 旅行者の意図: 旅行者の意図Command) -> Self {
         Self { 開閉の命令, 旅行者の意図 }
     }
 
@@ -46,7 +46,7 @@ impl M不変Data for 経路の開閉と旅行者の歩行の規則 {}
 impl MStateMachineReadOnlyInput for 経路の開閉と旅行者の歩行の規則 {}
 
 impl 経路の開閉と旅行者の歩行の規則 {
-    pub fn 生成する(開閉の規則: 経路の開閉の規則, 身体: 歩行の規則) -> Self {
+    pub fn new(開閉の規則: 経路の開閉の規則, 身体: 歩行の規則) -> Self {
         Self { 開閉の規則, 身体 }
     }
 
