@@ -11,7 +11,7 @@ pub(in crate::renderer) struct 付けたスキン {
 }
 
 impl 付けたスキン {
-    pub(in crate::renderer) fn 生成する(対象: 描画束の中の対象, スキニング資源: スキニング一式) -> Self {
+    pub(in crate::renderer) fn new(対象: 描画束の中の対象, スキニング資源: スキニング一式) -> Self {
         Self { 対象, スキニング資源 }
     }
 

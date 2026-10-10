@@ -55,7 +55,7 @@ impl ウィンドウなし実行GPU環境 {
     pub(crate) fn 資源の確保係を貸す(&self) -> crate::vulkan::allocator::GPU資源の確保係<'_> {
         // 安全性: instance・physical_deviceは生成済みで有効。
         let メモリプロパティ = unsafe { self.検証.instance.get_physical_device_memory_properties(self.physical_device) };
-        crate::vulkan::allocator::GPU資源の確保係::生成する(&self.device, メモリプロパティ)
+        crate::vulkan::allocator::GPU資源の確保係::new(&self.device, メモリプロパティ)
     }
 
     /// GPUタイムスタンプ計測の前提。戻り値は、選んだキューファミリでタイムスタンプが有効かと、1tickあたりのナノ秒である。

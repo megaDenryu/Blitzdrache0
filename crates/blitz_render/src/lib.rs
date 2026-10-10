@@ -92,7 +92,7 @@ pub use shader_bundle::{シェーダー束, 大気のベイク済み画像のシ
 pub use shader_set::{シェーダー一式, シェーダー一式エラー, 位置の不変装飾を付ける, 位置の不変装飾エラー};
 pub use skin_mesh::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
 pub use terrain_detail::{地形詳細段, 地形詳細段選択};
-pub use texture_material::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材エラー};
+pub use texture_material::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材の生成Error};
 pub use ui_scissor::UIシザー矩形px;
 pub use ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材の生成Error};
 pub use uiテクスチャの補間の定義::{UIテクスチャの補間, 画素の補間};

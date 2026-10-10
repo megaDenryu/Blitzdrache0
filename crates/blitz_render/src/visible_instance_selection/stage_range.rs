@@ -17,7 +17,7 @@ pub struct 段別描画範囲 {
 }
 
 impl 段別描画範囲 {
-    pub fn 生成する(個体数: u32, パス別: [パス別描画範囲; 可視ID列を読むパス数]) -> Self {
+    pub fn new(個体数: u32, パス別: [パス別描画範囲; 可視ID列を読むパス数]) -> Self {
         Self { 個体数, パス別 }
     }
 
@@ -31,9 +31,9 @@ impl 段別描画範囲 {
                 .ok()
                 .and_then(|倍数| 倍数.checked_mul(個体数))
                 .unwrap_or_else(|| panic!("パス数と個体数の積がu32に収まるという不変条件に違反した: 個体数{個体数}"));
-            パス別描画範囲::生成する(開始, 個体数)
+            パス別描画範囲::new(開始, 個体数)
         };
-        Self::生成する(個体数, std::array::from_fn(区間))
+        Self::new(個体数, std::array::from_fn(区間))
     }
 
     pub fn 個体数(self) -> u32 {

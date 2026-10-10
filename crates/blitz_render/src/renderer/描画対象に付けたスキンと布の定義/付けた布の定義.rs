@@ -13,7 +13,7 @@ pub(in crate::renderer) struct 付けた布 {
 }
 
 impl 付けた布 {
-    pub(in crate::renderer) fn 生成する(対象: 描画束の中の対象, 布: 布一式) -> Self {
+    pub(in crate::renderer) fn new(対象: 描画束の中の対象, 布: 布一式) -> Self {
         Self { 対象, 布 }
     }
 

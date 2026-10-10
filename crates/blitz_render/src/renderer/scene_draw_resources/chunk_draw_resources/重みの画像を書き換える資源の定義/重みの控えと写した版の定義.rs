@@ -23,7 +23,7 @@ pub(super) struct 重みの控えと写した版 {
 
 impl 重みの控えと写した版 {
     /// 読込時の重みの画像の原寸の段を控えにし、版0のまま、どの世代の画像へもまだ写していない状態を作る。
-    pub(super) fn 読込時の重みから作る(読込時の重み: Vec<u8>) -> Self {
+    pub(super) fn from読込時の重み(読込時の重み: Vec<u8>) -> Self {
         Self {
             控え: 読込時の重み,
             最新の版: 0,
@@ -32,7 +32,7 @@ impl 重みの控えと写した版 {
     }
 
     /// 次に描くフレームから使う重みを控えへ写し、版を1つ進める。長さが画像と違えば控えも版も変えずに拒む。
-    pub(super) fn 新しい重みを受け取る(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
+    pub(super) fn set重み(&mut self, rgba8: &[u8]) -> Result<(), 重みの画像の書き換えError> {
         if rgba8.len() != self.控え.len() {
             return Err(重みの画像の書き換えError::重みの長さが画像と違う {
                 画像の長さ: self.控え.len(),

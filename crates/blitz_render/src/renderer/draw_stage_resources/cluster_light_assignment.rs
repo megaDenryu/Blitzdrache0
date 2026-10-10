@@ -8,7 +8,7 @@ use crate::vulkan;
 
 impl 描画段階資源 {
     /// そのフレームスロットの選別のパスが要る束縛先と即時定数。
-    pub(in crate::renderer) fn クラスタ選別の描画入力を作る(
+    pub(in crate::renderer) fn toクラスタ選別の描画入力(
         &self,
         フレーム添字: vulkan::sync::フレームスロット添字,
         カメラ相対ビュー変換: blitz_math::変換<blitz_math::ワールド, blitz_math::ビュー>,

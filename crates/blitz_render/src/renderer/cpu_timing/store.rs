@@ -10,7 +10,7 @@ pub(in crate::renderer) struct CPU区間計測 {
 }
 
 impl CPU区間計測 {
-    pub(in crate::renderer) fn 生成する(ウォームアップフレーム数: u32, 標本容量: usize) -> Self {
+    pub(in crate::renderer) fn new(ウォームアップフレーム数: u32, 標本容量: usize) -> Self {
         Self {
             ウォームアップフレーム数,
             呼出回数: 0,

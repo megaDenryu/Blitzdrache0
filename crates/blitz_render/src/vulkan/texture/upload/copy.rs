@@ -10,7 +10,7 @@
 
 use ash::vk;
 
-use crate::texture_material::level_extent::縮小段の幅と高さを求める;
+use crate::texture_material::level_extent::calc縮小段の幅と高さ;
 use crate::texture_material::テクスチャ素材;
 use crate::vulkan::command_sink::GPU命令の積み先;
 
@@ -33,7 +33,7 @@ pub(super) fn 全段を画像へコピーする(積み先: GPU命令の積み先
     let mut 領域一覧: Vec<vk::BufferImageCopy> = Vec::with_capacity(素材.段ごとのバイト列().len());
     for (添字, バイト列) in 素材.段ごとのバイト列().iter().enumerate() {
         let 段番号 = u32::try_from(添字).unwrap_or_else(|_| panic!("縮小段の段番号{添字}が32ビットに収まらない"));
-        let (段の幅, 段の高さ) = 縮小段の幅と高さを求める(素材.幅(), 素材.高さ(), 段番号);
+        let (段の幅, 段の高さ) = calc縮小段の幅と高さ(素材.幅(), 素材.高さ(), 段番号);
         領域一覧.push(コピー領域を組み立てる(開始位置, 段番号, 段の幅, 段の高さ));
         let 段のバイト数 = vk::DeviceSize::try_from(バイト列.len()).unwrap_or_else(|_| panic!("縮小段{段番号}のバイト数が64ビットに収まらない"));
         開始位置 += 段のバイト数;

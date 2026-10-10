@@ -24,7 +24,7 @@ pub(in crate::renderer) type 束追加材料<'a> = チャンク描画資源生�
 
 impl シーン描画資源 {
     /// 描画束を1つも持たず、GPU資源を1つも確保しない状態を作る。
-    pub(in crate::renderer) fn 生成する() -> Self {
+    pub(in crate::renderer) fn new() -> Self {
         Self {
             影のキャスター: crate::frame_input::影のキャスター指定::通常に描く,
             チャンク一覧: Vec::new(),

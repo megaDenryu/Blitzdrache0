@@ -35,7 +35,7 @@ pub(crate) struct GPU資源の確保係<'デバイス> {
 }
 
 impl<'デバイス> GPU資源の確保係<'デバイス> {
-    pub(crate) fn 生成する(device: &'デバイス GPUデバイス, メモリプロパティ: vk::PhysicalDeviceMemoryProperties) -> Self {
+    pub(crate) fn new(device: &'デバイス GPUデバイス, メモリプロパティ: vk::PhysicalDeviceMemoryProperties) -> Self {
         Self { device, メモリプロパティ }
     }
 

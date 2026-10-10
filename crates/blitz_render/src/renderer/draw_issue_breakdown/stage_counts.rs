@@ -9,7 +9,7 @@ pub struct 段別個体数 {
 }
 
 impl 段別個体数 {
-    pub(crate) fn 一覧から生成する(段ごと: Vec<u64>) -> Self {
+    pub(crate) fn from一覧(段ごと: Vec<u64>) -> Self {
         Self { 段ごと }
     }
 

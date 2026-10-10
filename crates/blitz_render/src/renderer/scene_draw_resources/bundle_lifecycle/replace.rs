@@ -16,11 +16,11 @@ use crate::renderer::描画対象に付けたスキンと布の定義::スキン
 use crate::vulkan::allocator::GPU資源の確保係;
 
 impl シーン描画資源 {
-    pub(in crate::renderer) fn 束を差し替える(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーエラー> {
+    pub(in crate::renderer) fn set束(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーエラー> {
         if !self.チャンク一覧.iter().any(|束| 束.id() == id) {
             return Err(シーンの書き換えError::登録の無い描画束(id).into());
         }
-        let 新しい束 = チャンク描画資源::生成する(確保係, 材料, id, 描画対象一覧)?;
+        let 新しい束 = チャンク描画資源::try_new(確保係, 材料, id, 描画対象一覧)?;
         self.束を解除予約する(id, スキンと布の資源::空());
         self.チャンク一覧.push(新しい束);
         Ok(())

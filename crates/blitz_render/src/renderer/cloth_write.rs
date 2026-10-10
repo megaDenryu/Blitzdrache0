@@ -34,7 +34,7 @@ impl レンダラー {
         let Some(布入力) = フレーム入力 else {
             return Err(布エラー::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into());
         };
-        let Some(シャドウ) = self.描画段階資源.布シャドウ描画入力を作る() else {
+        let Some(シャドウ) = self.描画段階資源.to布シャドウ描画入力() else {
             return Err(布エラー::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()).into());
         };
         let 外部資源 = crate::vulkan::frame::布描画の外部資源 { シャドウ };

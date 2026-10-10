@@ -10,7 +10,7 @@ pub struct パス別描画範囲 {
 }
 
 impl パス別描画範囲 {
-    pub fn 生成する(開始: u32, 描画数: u32) -> Self {
+    pub fn new(開始: u32, 描画数: u32) -> Self {
         Self { 開始, 描画数 }
     }
 

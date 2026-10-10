@@ -12,7 +12,7 @@ mod storage_format;
 mod texture_material_tests;
 mod usage;
 
-pub use error::テクスチャ素材エラー;
+pub use error::テクスチャ素材の生成Error;
 pub use storage_format::テクスチャ格納形式;
 pub use usage::テクスチャ用途;
 
@@ -32,7 +32,7 @@ pub struct テクスチャ素材 {
 impl テクスチャ素材 {
     /// 段の並びが格納形式の契約を満たすことを検証して生成する。この値を持てた時点で、
     /// 画像の縮小段数もコピー領域の寸法も段のバイト長と噛み合っている。
-    pub fn 生成する(幅: u32, 高さ: u32, 格納形式: テクスチャ格納形式, 段ごとのバイト列: Vec<Vec<u8>>, 用途: テクスチャ用途) -> Result<Self, テクスチャ素材エラー> {
+    pub fn try_new(幅: u32, 高さ: u32, 格納形式: テクスチャ格納形式, 段ごとのバイト列: Vec<Vec<u8>>, 用途: テクスチャ用途) -> Result<Self, テクスチャ素材の生成Error> {
         縮小段の並びを検査する(幅, 高さ, 格納形式, &段ごとのバイト列)?;
         Ok(Self {
             幅, 高さ, 格納形式, 段ごとのバイト列, 用途
@@ -40,8 +40,8 @@ impl テクスチャ素材 {
     }
 
     /// 非圧縮のRGBA8の原寸1枚から生成する。縮小段はGPUが原寸から作るため、段の列は1本になる。
-    pub fn rgba8の原寸から生成する(幅: u32, 高さ: u32, rgba8: Vec<u8>, 用途: テクスチャ用途) -> Result<Self, テクスチャ素材エラー> {
-        Self::生成する(幅, 高さ, テクスチャ格納形式::RGBA8, vec![rgba8], 用途)
+    pub fn try_from_rgba8の原寸(幅: u32, 高さ: u32, rgba8: Vec<u8>, 用途: テクスチャ用途) -> Result<Self, テクスチャ素材の生成Error> {
+        Self::try_new(幅, 高さ, テクスチャ格納形式::RGBA8, vec![rgba8], 用途)
     }
 
     pub(crate) fn 幅(&self) -> u32 {

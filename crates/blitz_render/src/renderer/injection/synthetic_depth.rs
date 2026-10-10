@@ -31,11 +31,11 @@ impl レンダラー {
         }
         self.環境.gpuの全作業完了を待つ()?;
         let 確保係 = self.環境.資源の確保係を貸す();
-        self.描画段階資源.合成深度の注入を据える(&確保係, 深度画像)
+        self.描画段階資源.set合成深度の注入(&確保係, 深度画像)
     }
 
     /// そのフレームの転送パスへ渡す入力。据えていなければ`None`であり、パスを1本も積まない。
-    pub(in crate::renderer) fn 合成深度の注入入力を組み立てる(&self) -> Result<Option<合成深度の注入入力>, レンダラーエラー> {
+    pub(in crate::renderer) fn to合成深度の注入入力(&self) -> Result<Option<合成深度の注入入力>, レンダラーエラー> {
         let Some(入力) = self.描画段階資源.合成深度の注入入力() else {
             return Ok(None);
         };

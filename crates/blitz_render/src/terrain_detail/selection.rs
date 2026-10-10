@@ -11,7 +11,7 @@ pub struct 地形詳細段選択 {
 }
 
 impl 地形詳細段選択 {
-    pub fn 生成する(束id: 描画束ID, 段: 地形詳細段) -> Self {
+    pub fn new(束id: 描画束ID, 段: 地形詳細段) -> Self {
         Self { 束id, 段 }
     }
 

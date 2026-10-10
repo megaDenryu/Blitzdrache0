@@ -10,7 +10,7 @@
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::texture_material::level_extent::縮小段数の上限を求める;
+use crate::texture_material::level_extent::calc縮小段数の上限;
 use crate::texture_material::{テクスチャ格納形式, テクスチャ素材};
 use crate::vulkan::gpu_environment::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
@@ -75,7 +75,7 @@ fn 機材の対応を確認する(問い合わせ: 物理デバイス問い合�
 /// ファイルから転送する側は素材が運ぶ段の本数をそのまま使う。
 fn 縮小段数を求める(素材: &テクスチャ素材, 積み方: 縮小段の積み方) -> u32 {
     match 積み方 {
-        縮小段の積み方::原寸の転送とGPUのblit => 縮小段数の上限を求める(素材.幅(), 素材.高さ()),
+        縮小段の積み方::原寸の転送とGPUのblit => calc縮小段数の上限(素材.幅(), 素材.高さ()),
         縮小段の積み方::全段の転送 => 素材.縮小段数(),
         縮小段の積み方::原寸だけの転送 => 1,
     }

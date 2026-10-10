@@ -19,7 +19,7 @@ pub(super) struct 既出記録 {
 
 impl 既出記録 {
     /// 束の読込時に1回だけ呼ぶ。以後この型は確保を行わない。
-    pub(super) fn 生成する(個体数: u32) -> Self {
+    pub(super) fn new(個体数: u32) -> Self {
         Self {
             最後に見た世代: (0..個体数).map(|_| Cell::new(未検査の世代)).collect(),
             現世代: Cell::new(未検査の世代),

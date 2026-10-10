@@ -42,7 +42,7 @@ pub(in crate::renderer) struct 描画対象に付けたスキンと布 {
 
 impl 描画対象に付けたスキンと布 {
     // スキンも布も付けていない状態を作る。シェーダー束からはスキニングと布のシェーダーだけを写して持つ。
-    pub(in crate::renderer) fn 生成する(シェーダー: &シェーダー束, シーンカラー形式: vk::Format) -> Self {
+    pub(in crate::renderer) fn new(シェーダー: &シェーダー束, シーンカラー形式: vk::Format) -> Self {
         Self {
             スキニングのシェーダー: シェーダー.スキニング.clone(),
             布のシェーダー: シェーダー.布.clone(),

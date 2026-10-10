@@ -9,7 +9,7 @@ use crate::vulkan::frame::点光源の影の束縛;
 impl 描画段階資源 {
     /// 点光源の影の面ごとの記録が束縛するパイプラインとレイアウト。灯を1件も持たないフレームでも同じ値を返し、
     /// パスが1本も積まれないことで束縛そのものが起こらない。
-    pub(in crate::renderer) fn 点光源の影の束縛を作る(&self) -> 点光源の影の束縛 {
+    pub(in crate::renderer) fn to点光源の影の束縛(&self) -> 点光源の影の束縛 {
         点光源の影の束縛 {
             pipeline: self.点光源の影.handle,
             layout: self.点光源の影.パイプラインレイアウトのハンドル(),

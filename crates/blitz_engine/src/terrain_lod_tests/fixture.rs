@@ -10,7 +10,7 @@ pub(super) const ヒステリシス幅: f64 = 10.0;
 pub(super) const 一辺: f64 = 100.0;
 
 fn calc設定() -> 地形LOD選択設定 {
-    地形LOD選択設定::try_new(大域メートル::new(基準距離), 大域メートル::new(ヒステリシス幅), 地形詳細段::番号から生成する(4)).unwrap()
+    地形LOD選択設定::try_new(大域メートル::new(基準距離), 大域メートル::new(ヒステリシス幅), 地形詳細段::from番号(4)).unwrap()
 }
 
 pub(super) fn calc選択器() -> 地形LOD選択器 {

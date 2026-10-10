@@ -27,7 +27,7 @@ pub(super) fn レンダラーを組み立てる(コア: コア資源, 資源: �
         gpu計測: 資源.gpu計測,
         cpu区間計測: None,
         大気のベイク済み画像を焼いたか: false,
-        生成パス数の記録: crate::renderer::pass_tally::生成パス数の記録一式::生成する(),
+        生成パス数の記録: crate::renderer::pass_tally::生成パス数の記録一式::new(),
         実表示計測: コア.実表示計測,
         ui一式: 資源.ui一式,
         読み戻しバッファの置き場: crate::vulkan::readback::読み戻しバッファの置き場::空から始める(),

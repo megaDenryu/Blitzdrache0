@@ -12,7 +12,7 @@ use crate::vulkan::gpu_environment::GPU環境;
 use crate::提示の方式の定義::提示の方式;
 
 impl 提示資源 {
-    pub(in crate::renderer) fn 生成する(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーエラー> {
+    pub(in crate::renderer) fn try_new(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーエラー> {
         let device = 環境.device();
         let swapchain = 環境.スワップチェーンを作る(要求寸法, None, 提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::生成する(device, swapchain.画像数()) {
@@ -31,7 +31,7 @@ impl 提示資源 {
     /// このエラーをレンダラー全体の続行不能として扱う(blitz_appはフレームループを終了させる)。
     pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーエラー> {
         self.破棄する(環境);
-        *self = Self::生成する(環境, 要求寸法.ウィンドウ寸法へ(), self.提示の方式)?;
+        *self = Self::try_new(環境, 要求寸法.ウィンドウ寸法へ(), self.提示の方式)?;
         Ok(())
     }
 }

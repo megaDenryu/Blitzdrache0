@@ -20,7 +20,7 @@ impl スキンと布の資源 {
         Self { スキン: None, 布: None }
     }
 
-    pub(in crate::renderer) fn 生成する(スキン: Option<付けたスキン>, 布: Option<付けた布>) -> Self {
+    pub(in crate::renderer) fn new(スキン: Option<付けたスキン>, 布: Option<付けた布>) -> Self {
         Self { スキン, 布 }
     }
 

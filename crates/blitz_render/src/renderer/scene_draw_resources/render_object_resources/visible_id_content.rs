@@ -24,9 +24,9 @@ pub(super) struct 可視ID列の内容検査 {
 
 impl 可視ID列の内容検査 {
     /// 束の読込時に1回だけ呼ぶ。以後この型は確保を行わない。
-    pub(super) fn 生成する(個体数: u32) -> Self {
+    pub(super) fn new(個体数: u32) -> Self {
         Self {
-            個体数, 記録: 既出記録::生成する(個体数)
+            個体数, 記録: 既出記録::new(個体数)
         }
     }
 

@@ -42,7 +42,7 @@ impl 描画対象の境界球 {
             Some(上限) => 上限.上限().値(),
             None => 段別の頂点一覧.iter().flat_map(|段| 段.iter()).map(|頂点| combine::長さ(頂点.位置)).fold(0.0_f32, f32::max),
         };
-        let 個体の球一覧: Vec<([f32; 3], f32)> = 個体変換一覧.iter().map(|変換| combine::個体の球を求める(*変換, 原型の半径)).collect();
+        let 個体の球一覧: Vec<([f32; 3], f32)> = 個体変換一覧.iter().map(|変換| combine::calc個体の球(*変換, 原型の半径)).collect();
         let (中心, 半径) = combine::個体の球をまとめる(&個体の球一覧);
         Self::定まった球 { 中心, 半径 }
     }

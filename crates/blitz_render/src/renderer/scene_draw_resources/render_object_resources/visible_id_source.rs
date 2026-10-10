@@ -20,7 +20,7 @@ pub(super) enum 可視ID列の出どころ {
 }
 
 impl 可視ID列の出どころ {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 個体数: u32) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 個体数: u32) -> Result<Self, レンダラーエラー> {
         if 個体数 <= 1 {
             return Ok(Self::束の単一個体列);
         }

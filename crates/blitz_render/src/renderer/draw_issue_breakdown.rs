@@ -25,7 +25,7 @@ pub struct 描画発行内訳 {
 }
 
 impl 描画発行内訳 {
-    pub(crate) fn 生成する(パス別: [パス別描画発行; 可視ID列を読むパス数]) -> Self {
+    pub(crate) fn new(パス別: [パス別描画発行; 可視ID列を読むパス数]) -> Self {
         Self { パス別 }
     }
 

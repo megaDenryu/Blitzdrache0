@@ -15,7 +15,7 @@ pub(in crate::renderer) struct 局所可視度を結ぶ前の中間画像 {
 }
 
 impl 局所可視度を結ぶ前の中間画像 {
-    pub(super) fn 生成する(中間画像: シーンの描画寸法の中間画像) -> Self {
+    pub(super) fn new(中間画像: シーンの描画寸法の中間画像) -> Self {
         Self { 中間画像 }
     }
 
@@ -40,7 +40,7 @@ pub(in crate::renderer) struct 結び直す局所可視度のビュー {
 }
 
 impl 結び直す局所可視度のビュー {
-    pub(super) fn 生成する(ビュー: vk::ImageView) -> Self {
+    pub(super) fn new(ビュー: vk::ImageView) -> Self {
         Self { ビュー }
     }
 

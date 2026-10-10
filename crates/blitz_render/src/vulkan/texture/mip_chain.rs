@@ -9,7 +9,7 @@ mod mip_barrier;
 
 use ash::vk;
 
-use crate::texture_material::level_extent::縮小段の幅と高さを求める;
+use crate::texture_material::level_extent::calc縮小段の幅と高さ;
 use crate::vulkan::command_sink::GPU命令の積み先;
 
 pub(super) fn 縮小段チェーンを積む(積み先: GPU命令の積み先<'_>, image: vk::Image, 幅: u32, 高さ: u32, mip数: u32) {
@@ -40,7 +40,7 @@ fn blitを積む(積み先: GPU命令の積み先<'_>, image: vk::Image, 幅: u3
 
 /// 段の幅と高さをi32へ変換する(Offset3Dはi32のため)。
 fn 寸法を求める(幅: u32, 高さ: u32, mip: u32) -> (i32, i32) {
-    let (幅段階, 高さ段階) = 縮小段の幅と高さを求める(幅, 高さ, mip);
+    let (幅段階, 高さ段階) = calc縮小段の幅と高さ(幅, 高さ, mip);
     let 幅i32 = i32::try_from(幅段階).unwrap_or_else(|_| panic!("縮小段寸法がi32に収まらない: {幅段階}"));
     let 高さi32 = i32::try_from(高さ段階).unwrap_or_else(|_| panic!("縮小段寸法がi32に収まらない: {高さ段階}"));
     (幅i32, 高さi32)

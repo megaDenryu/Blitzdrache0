@@ -34,7 +34,7 @@ pub(in crate::renderer) struct 提示画像の読み戻し {
 
 impl 提示画像の読み戻し {
     /// 前提: 色形式はスワップチェーンの作り直しで変わらない(UIのパスのパイプラインが生成時の色形式で作られており、変わる形をこのレンダラーは持たない)。
-    pub(in crate::renderer) fn 生成する(提示画像の形式: vk::Format) -> Self {
+    pub(in crate::renderer) fn new(提示画像の形式: vk::Format) -> Self {
         Self { 提示画像の形式 }
     }
 }

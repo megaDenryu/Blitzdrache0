@@ -8,5 +8,5 @@ use super::selection_settings::地形LOD選択設定;
 
 pub(super) fn calc地形詳細段(前回: Option<地形詳細段>, 距離: f64, 設定: 地形LOD選択設定) -> 地形詳細段 {
     let 段番号 = 設定.帯().calc段番号(前回.map(地形詳細段::番号), 距離, 設定.最粗段().番号());
-    地形詳細段::番号から生成する(段番号)
+    地形詳細段::from番号(段番号)
 }

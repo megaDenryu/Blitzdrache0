@@ -3,7 +3,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum テクスチャ素材エラー {
+pub enum テクスチャ素材の生成Error {
     #[error("テクスチャの幅または高さが零である: 幅{幅} 高さ{高さ}")]
     寸法が零 { 幅: u32, 高さ: u32 }, // 画像は幅も高さも1画素以上である。零の寸法はVulkanの画像として作れない
     #[error("テクスチャが縮小段を1本も持たない")]
