@@ -15,7 +15,7 @@ pub(super) enum 実行モード {
 
 impl 実行モード {
     /// 引数の並びから読む。知らない語を1つでも受け取ったら、その語を返して呼び出し側に落とさせる。
-    pub(super) fn from引数一覧(引数一覧: &[String]) -> Result<Self, &str> {
+    pub(super) fn try_from引数一覧(引数一覧: &[String]) -> Result<Self, &str> {
         let mut モード = Self::消す;
         for 語 in 引数一覧 {
             if 語 == 消さずに一覧だけ出す旗 {

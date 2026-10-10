@@ -53,7 +53,7 @@ impl 照合の表のファイル {
             let 相対パス = 相対ファイルパス::try_from斜線で区切った表記(相対パス).map_err(|_| self.to表の書式違反のError(位置 + 1))?;
             項目の並び.push((相対パス, 値));
         }
-        Ok(ファイルごとの内容ハッシュMap::from項目の並び(項目の並び)?)
+        Ok(ファイルごとの内容ハッシュMap::try_from項目の並び(項目の並び)?)
     }
 
     fn to表を書けなかったError(&self, 誤り: std::io::Error) -> 焼いた実行時形式の照合Error {

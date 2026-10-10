@@ -62,7 +62,7 @@ impl 実行条件 {
         format!("{}-{}", self.方式.起動指定の語(), self.グラフ.起動指定の語())
     }
 
-    pub(super) fn 実行名を組む(&self) -> Result<検収の実行名, 検収Error> {
+    pub(super) fn try_実行名を組む(&self) -> Result<検収の実行名, 検収Error> {
         検収の実行名::try_new(&format!("xpbd_{}_{}", self.方式.起動指定の語(), self.グラフ.起動指定の語()))
     }
 }

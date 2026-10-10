@@ -16,7 +16,7 @@ pub(super) struct エディターの版 {
 
 impl エディターの版 {
     /// xtask の版はワークスペースの版を継ぐため、xtask を組んだときの版がエディターの版である。
-    pub(super) fn ワークスペースの版() -> Result<Self, インストーラーの組み立てError> {
+    pub(super) fn try_ワークスペースの版() -> Result<Self, インストーラーの組み立てError> {
         Self::try_from版の文字列(env!("CARGO_PKG_VERSION"))
     }
 
@@ -80,7 +80,7 @@ mod tests {
 
     #[test]
     fn ワークスペースの版は検証を通り文字列を保つ() {
-        let 版 = エディターの版::ワークスペースの版();
+        let 版 = エディターの版::try_ワークスペースの版();
         assert_eq!(版.ok().map(|版| 版.文字列()), Some(env!("CARGO_PKG_VERSION")));
     }
 }

@@ -23,7 +23,7 @@ impl 占める容量 {
     }
 
     /// ディレクトリの下にあるファイルのバイト数を全部足す。辿れないファイルは0として数えず、読み取りの破れを返す。
-    pub(super) fn ディレクトリを測る(ディレクトリ: &Path) -> Result<Self, 掃除Error> {
+    pub(super) fn try_ディレクトリを測る(ディレクトリ: &Path) -> Result<Self, 掃除Error> {
         if !ディレクトリ.is_dir() {
             return Ok(Self::無し());
         }
@@ -40,7 +40,7 @@ impl 占める容量 {
                 continue; // 印だけを数え、指す先は数えない。指す先が木の外にあると二重に数えるためである
             }
             if 種別.is_dir() {
-                合計 = 合計.saturating_add(Self::ディレクトリを測る(&パス)?.0);
+                合計 = 合計.saturating_add(Self::try_ディレクトリを測る(&パス)?.0);
                 continue;
             }
             合計 = 合計.saturating_add(エントリ.metadata().map_err(読めなかった)?.len());

@@ -23,7 +23,7 @@ impl 途中から壊れる端末 {
 }
 
 impl 端末の書き込み先 for 途中から壊れる端末 {
-    fn 掃き出しながら書く(&self, _種別: &端末の流れKind, _塊: &[u8]) -> std::io::Result<()> {
+    fn try_掃き出しながら書く(&self, _種別: &端末の流れKind, _塊: &[u8]) -> std::io::Result<()> {
         let 残り = self.残りの成功回数.load(Ordering::Relaxed);
         if 残り == 0 {
             return Err(std::io::Error::new(std::io::ErrorKind::BrokenPipe, "端末の管が壊れた"));

@@ -57,7 +57,7 @@ pub fn 局所可視度を突き合わせる() -> ExitCode {
 }
 
 fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 局所可視性補正の検収Error> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収Error::目視見本世界を用意できなかった)?;
+    crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収Error::目視見本世界を用意できなかった)?;
     if !crate::compile_assets::既定を生成する() {
         return Err(局所可視性補正の検収Error::間接照明の検収世界のアセットを生成できなかった);
     }

@@ -18,7 +18,7 @@ fn 起点より古いファイルを外し起点と同じ時刻のファイル�
         パス.try_一時ファイル経由で書き込む(名前.as_bytes())?;
         ファイルの開き方::書き足す形.try_開く(&パス)?.set_times(FileTimes::new().set_modified(時刻))?;
     }
-    let 走査 = 更新されたファイルの走査::木の下を走査する(&範囲, 起点)?;
+    let 走査 = 更新されたファイルの走査::try_木の下を走査する(&範囲, 起点)?;
     assert_eq!(走査.対象外にした本数(), 0);
     let 名前一覧: Vec<String> = 走査.見つけたファイルの表へ移す().keys().map(ToString::to_string).collect();
     assert_eq!(名前一覧, vec!["new.raw", "same.raw"]);
@@ -43,7 +43,7 @@ fn 対象の拡張子だけを含め照合の置き場と中間データを辿�
             .相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(ファイル名::new("excluded.txt")))
             .親のディレクトリを作って一時ファイル経由で書き込む("対象外".as_bytes())?;
     }
-    let 走査 = 更新されたファイルの走査::木の下を走査する(&範囲, SystemTime::UNIX_EPOCH)?;
+    let 走査 = 更新されたファイルの走査::try_木の下を走査する(&範囲, SystemTime::UNIX_EPOCH)?;
     assert_eq!(走査.対象外にした本数(), 3);
     let 名前一覧: Vec<String> = 走査.見つけたファイルの表へ移す().keys().map(ToString::to_string).collect();
     assert_eq!(名前一覧, 対象の名前);

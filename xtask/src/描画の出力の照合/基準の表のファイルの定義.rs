@@ -39,7 +39,7 @@ impl 基準の表のファイル {
         self.0.to_string()
     }
 
-    pub(super) fn 書く(&self, 表: &基準Map) -> Result<(), 描画の出力の照合Error> {
+    pub(super) fn try_書く(&self, 表: &基準Map) -> Result<(), 描画の出力の照合Error> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (入口, 出力) in 表.入口を並べる() {
             本文.push_str(&format!("{入口の行の見出し語}{入口}\n"));
@@ -55,8 +55,8 @@ impl 基準の表のファイル {
             .map_err(|誤り| 描画の出力の照合Error::表を書けなかった { パス: self.0.clone(), 誤り })
     }
 
-    pub(super) fn 読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
+    pub(super) fn try_読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
         let 本文 = self.0.try_文字列として読む().map_err(|誤り| 描画の出力の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
-        基準の表の読み取り::fromファイル(&self.0).本文を読む(&本文)
+        基準の表の読み取り::fromファイル(&self.0).try_本文を読む(&本文)
     }
 }

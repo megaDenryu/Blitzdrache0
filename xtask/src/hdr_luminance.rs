@@ -38,7 +38,7 @@ pub(crate) fn hdr輝度を実測する() -> ExitCode {
 }
 
 fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String, 圧縮前の輝度分布の計測Error> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(圧縮前の輝度分布の計測Error::目視見本世界を用意できなかった)?;
+    crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(圧縮前の輝度分布の計測Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().明るさの圧縮前の輝度の検収();
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
 

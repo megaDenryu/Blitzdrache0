@@ -15,7 +15,7 @@ pub(super) struct 作ったライセンス表示(絶対ファイルパス);
 
 impl 作ったライセンス表示 {
     /// cargo about generate の出力から成否を判断する。失敗なら標準エラーの全文を持つエラーを、成功でもライセンスを決められなかった第三者のクレートがあればそのエラーを返す。
-    pub(super) fn from_cargo_aboutの出力(
+    pub(super) fn try_from_cargo_aboutの出力(
         出力: Output, 自身のクレート: &ワークスペースのクレート名Set, 書き出した先: 絶対ファイルパス
     ) -> Result<Self, インストーラーの組み立てError> {
         let 警告 = ライセンス表示の生成の警告::from標準エラー(&出力.stderr);
@@ -67,7 +67,7 @@ mod tests {
 
     fn 判断する(出力: Output) -> Result<絶対ファイルパス, インストーラーの組み立てError> {
         let 自身 = ワークスペースのクレート名Set::from名前(&["blitz_math"]);
-        作ったライセンス表示::from_cargo_aboutの出力(出力, &自身, 書き出した先()).map(|表示| 表示.パス().clone())
+        作ったライセンス表示::try_from_cargo_aboutの出力(出力, &自身, 書き出した先()).map(|表示| 表示.パス().clone())
     }
 
     #[test]

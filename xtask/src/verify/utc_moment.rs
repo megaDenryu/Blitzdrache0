@@ -19,7 +19,7 @@ pub struct 協定世界時の時刻 {
 }
 
 impl 協定世界時の時刻 {
-    pub fn いまを読む() -> Result<Self, 検証列Error> {
+    pub fn try_いまを読む() -> Result<Self, 検証列Error> {
         let 経過 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_| 検証列Error::時計が1970年より前を指している)?;
         Ok(Self::from経過秒(経過.as_secs()))
     }

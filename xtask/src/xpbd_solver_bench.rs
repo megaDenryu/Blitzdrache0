@@ -34,7 +34,7 @@ use error::XPBDの並列方式の計測Error;
 use crate::verify::検証の出力ルート;
 
 pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCode {
-    match 計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
+    match try_計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] xpbd-solver-bench成功: {要約}");
             ExitCode::SUCCESS
@@ -46,8 +46,8 @@ pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCo
     }
 }
 
-fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, XPBDの並列方式の計測Error> {
-    let 指定 = plan::引数を読む(引数一覧)?;
+fn try_計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, XPBDの並列方式の計測Error> {
+    let 指定 = plan::try_引数を読む(引数一覧)?;
     let 由来 = crate::release_build::try_計測用に構築する("xpbd-solver-bench").map_err(XPBDの並列方式の計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().拘束の解き方の計測();
     出力先.このディレクトリ().try_ディレクトリを作る().map_err(|誤り| XPBDの並列方式の計測Error::出力先を作れなかった { 誤り })?;
@@ -56,16 +56,16 @@ fn 計測する(出力ルート: &検証の出力ルート, 引数一覧: &[Stri
     let 並び = schedule::起動の並び(&指定);
     let mut 標本一覧 = Vec::with_capacity(並び.len());
     for (実行番号, (位置, 条件)) in 並び.into_iter().enumerate() {
-        let 報告 = run::一回走らせる(&実行環境, 出力先, &指定, 条件, 位置, 実行番号)?;
-        標本一覧.push(parse::標本を取り出す(&報告, 実行番号, 位置, 条件)?);
+        let 報告 = run::try_一回走らせる(&実行環境, 出力先, &指定, 条件, 位置, 実行番号)?;
+        標本一覧.push(parse::try_標本を取り出す(&報告, 実行番号, 位置, 条件)?);
     }
     judgment::check検証層の指摘が零件であること(&標本一覧)?;
     judgment::check値が有限であること(&標本一覧)?;
     judgment::check報告の分位が生標本から再現されること(&標本一覧)?;
     judgment::check全方式の2回の実行がビット一致すること(&標本一覧)?;
     judgment::check参照計算との差が許容に収まること(&標本一覧)?;
-    record::生値を書く(出力先.生値(), &標本一覧, &由来)?;
-    record::窓の集約を書く(出力先.窓の集約(), &標本一覧, &由来)?;
+    record::try_生値を書く(出力先.生値(), &標本一覧, &由来)?;
+    record::try_窓の集約を書く(出力先.窓の集約(), &標本一覧, &由来)?;
     table::表示する(&標本一覧);
     Ok(summary::要約を組む(&標本一覧, 出力先.このディレクトリ(), &指定, &由来))
 }

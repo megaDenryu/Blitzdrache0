@@ -15,21 +15,21 @@ pub enum 端末の流れKind {
 
 /// 端末へ1つの塊を書いて掃き出すまでを1回とする書き込み先。
 pub trait 端末の書き込み先: Send + Sync {
-    fn 掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()>;
+    fn try_掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()>;
 }
 
 pub struct 本物の端末;
 
 impl 端末の書き込み先 for 本物の端末 {
-    fn 掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()> {
+    fn try_掃き出しながら書く(&self, 種別: &端末の流れKind, 塊: &[u8]) -> std::io::Result<()> {
         match 種別 {
-            端末の流れKind::標準出力 => 書いて掃き出す(&mut std::io::stdout().lock(), 塊),
-            端末の流れKind::標準エラー => 書いて掃き出す(&mut std::io::stderr().lock(), 塊),
+            端末の流れKind::標準出力 => try_書いて掃き出す(&mut std::io::stdout().lock(), 塊),
+            端末の流れKind::標準エラー => try_書いて掃き出す(&mut std::io::stderr().lock(), 塊),
         }
     }
 }
 
-fn 書いて掃き出す(書き先: &mut dyn Write, 塊: &[u8]) -> std::io::Result<()> {
+fn try_書いて掃き出す(書き先: &mut dyn Write, 塊: &[u8]) -> std::io::Result<()> {
     書き先.write_all(塊)?;
     書き先.flush()
 }
@@ -64,7 +64,7 @@ impl 端末への複製係 {
         if matches!(*状態, 端末への複製の状態::破れて止めた { .. }) {
             return None;
         }
-        let 説明 = self.書き込み先.掃き出しながら書く(種別, 塊).err()?.to_string();
+        let 説明 = self.書き込み先.try_掃き出しながら書く(種別, 塊).err()?.to_string();
         *状態 = 端末への複製の状態::破れて止めた { 最初の破れの説明: 説明.clone() };
         Some(説明)
     }

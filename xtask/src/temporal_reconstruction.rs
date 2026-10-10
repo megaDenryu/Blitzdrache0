@@ -39,7 +39,7 @@ pub fn 時間再構成を確認する() -> ExitCode {
 }
 
 fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の検収Error> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(時間再構成の検収Error::目視見本世界を用意できなかった)?;
+    crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(時間再構成の検収Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート);
     let 注入 = injection::try_取り出して判定する(&run::try_合成入力の観測を採る(&実行環境)?)?;
     let 一回目 = observation::try_取り出す(&run::try_観測を採る(&実行環境, run::一回目の実行名, "1回目")?)?;

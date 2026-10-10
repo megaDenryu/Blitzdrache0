@@ -21,7 +21,7 @@ pub(super) struct ライセンス表示の作り手 {
 
 impl ライセンス表示の作り手 {
     /// cargo-about が使えるかを確かめる。インストーラーの組み立ては長い release のビルドの前にこれを呼び、無いと分かっている状態で待たせない。
-    pub(super) fn find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
+    pub(super) fn try_find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
         let 使えるか = ルート.リポジトリルートで起動するcargoのコマンド().args(["about", "--version"]).output().is_ok_and(|結果| 結果.status.success());
         if !使えるか {
             return Err(インストーラーの組み立てError::ライセンス表示を作る道具が無い);
@@ -32,7 +32,7 @@ impl ライセンス表示の作り手 {
     }
 
     /// クレートの依存の第三者のライセンス表示を、リポジトリルートで cargo-about を起動して出力先へ作る。
-    pub(super) fn 作る(
+    pub(super) fn try_作る(
         &self,
         ルート: &リポジトリルート,
         クレート: &エディターの実行ファイルのクレート,
@@ -43,11 +43,11 @@ impl ライセンス表示の作り手 {
         置き場所.try_ディレクトリを作る().map_err(|誤り| インストーラーの組み立てError::置き場所を作れなかった { パス: 置き場所.clone(), 誤り })?;
         let 書き出す先 = 出力先.ライセンス表示のファイル();
         println!("> cargo about generate (書き出す先: {書き出す先})");
-        let 出力 = self.cargo_aboutを走らせる(ルート, クレート, 書き出す先)?;
-        作ったライセンス表示::from_cargo_aboutの出力(出力, 自身のクレート, 書き出す先.clone())
+        let 出力 = self.try_cargo_aboutを走らせる(ルート, クレート, 書き出す先)?;
+        作ったライセンス表示::try_from_cargo_aboutの出力(出力, 自身のクレート, 書き出す先.clone())
     }
 
-    fn cargo_aboutを走らせる(
+    fn try_cargo_aboutを走らせる(
         &self, ルート: &リポジトリルート, クレート: &エディターの実行ファイルのクレート, 書き出す先: &絶対ファイルパス
     ) -> Result<Output, インストーラーの組み立てError> {
         ルート

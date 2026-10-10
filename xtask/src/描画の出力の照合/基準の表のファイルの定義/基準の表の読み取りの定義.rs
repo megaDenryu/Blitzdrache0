@@ -30,7 +30,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
     pub(super) fn fromファイル(パス: &'パス 絶対ファイルパス) -> Self {
         Self { パス }
     }
-    pub(super) fn 本文を読む(&self, 本文: &str) -> Result<基準Map, 描画の出力の照合Error> {
+    pub(super) fn try_本文を読む(&self, 本文: &str) -> Result<基準Map, 描画の出力の照合Error> {
         let mut 行の並び = 本文.lines().enumerate().map(|(位置, 文字列)| 表の行 { 行番号: 位置 + 1, 文字列 });
         if 行の並び.next().map(|行| 行.文字列) != Some(書式の宣言) {
             return Err(self.書式の破れ(1));
@@ -49,7 +49,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
         }
         let mut 入口ごとの出力 = BTreeMap::new();
         for 区画 in 区画の並び {
-            let 出力 = self.区画を読む(区画.行番号, &区画.行の並び)?;
+            let 出力 = self.try_区画を読む(区画.行番号, &区画.行の並び)?;
             if 入口ごとの出力.insert(区画.入口, 出力).is_some() {
                 return Err(self.書式の破れ(区画.行番号));
             }
@@ -58,7 +58,7 @@ impl<'パス> 基準の表の読み取り<'パス> {
     }
 
     // 項目が1つも無い区画は照合の基準にならないため、読み取りは書式の破れにする。
-    fn 区画を読む(&self, 入口の行番号: usize, 行の並び: &[表の行]) -> Result<入口の出力, 描画の出力の照合Error> {
+    fn try_区画を読む(&self, 入口の行番号: usize, 行の並び: &[表の行]) -> Result<入口の出力, 描画の出力の照合Error> {
         let mut ファイル = BTreeMap::new();
         let mut 報告 = BTreeSet::new();
         for 行 in 行の並び {

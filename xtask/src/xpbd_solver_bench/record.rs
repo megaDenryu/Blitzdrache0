@@ -4,7 +4,7 @@
 
 mod write;
 
-pub(super) use write::{生値を書く, 窓の集約を書く};
+pub(super) use write::{try_生値を書く, try_窓の集約を書く};
 
 use super::schedule::実行条件;
 use crate::depth_prepass_cost::record::{フレーム別の生値, 区間の分布};

@@ -44,7 +44,7 @@ impl 照合の集計 {
     }
 
     // 違反が1件でもあれば照合の失敗を、無ければ件数の要約を返す。
-    pub(super) fn to結末(&self, 基準のラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
+    pub(super) fn try_to結末(&self, 基準のラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
         if self.違反の件数 > 0 {
             return Err(描画の出力の照合Error::照合の違反があった { 件数: self.違反の件数 });
         }

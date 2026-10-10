@@ -56,7 +56,7 @@ pub(super) struct InnoSetupのコンパイラ {
 
 impl InnoSetupのコンパイラ {
     /// PATH、Inno Setup 6 の既定のインストール先の順に ISCC.exe を探す。見つからなければ入れる手順を持つエラーを返す。
-    pub(super) fn find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
+    pub(super) fn try_find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
         let コンパイラ = ディレクトリList::from環境変数("PATH")
             .into_iter()
             .map(InnoSetupのフォルダのパス::ルートから組み立てる)
@@ -71,7 +71,7 @@ impl InnoSetupのコンパイラ {
     }
 
     /// 定義ファイルへ版・実行ファイル・ライセンス表示・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
-    pub(super) fn インストーラーを組み立てる(
+    pub(super) fn try_インストーラーを組み立てる(
         &self,
         版: &エディターの版,
         実行ファイル: &組んだエディターの実行ファイル,

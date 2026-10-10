@@ -41,7 +41,7 @@ pub fn 時間再構成を目視確認する() -> ExitCode {
 }
 
 fn try_撮る(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の目視材料の撮影Error> {
-    crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(時間再構成の目視材料の撮影Error::目視見本世界を用意できなかった)?;
+    crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(時間再構成の目視材料の撮影Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().時間再構成の目視();
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
     let mut 行一覧 = Vec::new();
