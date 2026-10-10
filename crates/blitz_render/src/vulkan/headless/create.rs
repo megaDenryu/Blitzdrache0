@@ -28,8 +28,8 @@ impl ウィンドウなし実行GPU環境 {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
-        let 検証 = validation::try_検証つきインスタンスを作る(&entry, &検証カウンタ)?;
-        match try_デバイス一式を作る(&検証.instance) {
+        let 検証 = validation::検証つきインスタンス::try_new(&entry, &検証カウンタ)?;
+        match デバイス一式::try_fromインスタンス(&検証.instance) {
             Ok(一式) => Ok(Self {
                 entry,
                 検証,
@@ -49,26 +49,28 @@ impl ウィンドウなし実行GPU環境 {
     }
 }
 
-fn try_デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーError> {
-    let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
-    let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
-    let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
-    // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
-    let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
-        Ok(pool) => pool,
-        Err(誤り) => {
-            // 安全性: deviceはこのスコープの唯一の所有者で、以降使用しない。
-            unsafe { device.destroy_device(None) };
-            return Err(誤り.into());
-        }
-    };
-    Ok(デバイス一式 {
-        physical_device,
-        device,
-        queue,
-        キューファミリ添字,
-        command_pool,
-    })
+impl デバイス一式 {
+    fn try_fromインスタンス(instance: &ash::Instance) -> Result<Self, レンダラーError> {
+        let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
+        let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
+        let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
+        // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
+        let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
+            Ok(pool) => pool,
+            Err(誤り) => {
+                // 安全性: deviceはこのスコープの唯一の所有者で、以降使用しない。
+                unsafe { device.destroy_device(None) };
+                return Err(誤り.into());
+            }
+        };
+        Ok(Self {
+            physical_device,
+            device,
+            queue,
+            キューファミリ添字,
+            command_pool,
+        })
+    }
 }
 
 fn try_論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {

@@ -37,7 +37,7 @@ pub(in crate::vulkan) fn try_物理デバイスとキューファミリを選定
         let Some(キューファミリ) = 探索結果 else {
             continue;
         };
-        候補一覧.push(候補を作る(instance, 物理デバイス, 適合一覧.len()));
+        候補一覧.push(選定候補::from物理デバイス(instance, 物理デバイス, 適合一覧.len()));
         適合一覧.push((物理デバイス, キューファミリ));
     }
 
@@ -48,19 +48,21 @@ pub(in crate::vulkan) fn try_物理デバイスとキューファミリを選定
     Ok((物理デバイス, キューファミリ))
 }
 
-fn 候補を作る(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, 添字: usize) -> 選定候補 {
-    // 安全性: instance・物理デバイスは生成・列挙済みで有効。
-    let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
-    let 機材名 = 性質.device_name_as_c_str().map_or_else(|_| "(機材名を読めなかった)".to_string(), |名前| 名前.to_string_lossy().into_owned());
-    let discreteか = 性質.device_type == vk::PhysicalDeviceType::DISCRETE_GPU;
-    選定候補::new(
-        添字,
-        機材名,
-        discreteか,
-        ディスクリプタ索引機能::機能を採取する(instance, 物理デバイス),
-        物理デバイスがテクスチャのブロック圧縮に対応するか(instance, 物理デバイス),
-        物理デバイスが立方体の配列画像に対応するか(instance, 物理デバイス),
-    )
+impl 選定候補 {
+    fn from物理デバイス(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, 添字: usize) -> Self {
+        // 安全性: instance・物理デバイスは生成・列挙済みで有効。
+        let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
+        let 機材名 = 性質.device_name_as_c_str().map_or_else(|_| "(機材名を読めなかった)".to_string(), |名前| 名前.to_string_lossy().into_owned());
+        let discreteか = 性質.device_type == vk::PhysicalDeviceType::DISCRETE_GPU;
+        Self::new(
+            添字,
+            機材名,
+            discreteか,
+            ディスクリプタ索引機能::機能を採取する(instance, 物理デバイス),
+            物理デバイスがテクスチャのブロック圧縮に対応するか(instance, 物理デバイス),
+            物理デバイスが立方体の配列画像に対応するか(instance, 物理デバイス),
+        )
+    }
 }
 
 /// 物理デバイスが`textureCompressionBC`(BC1からBC7までのブロック圧縮形式の族)に対応するか。

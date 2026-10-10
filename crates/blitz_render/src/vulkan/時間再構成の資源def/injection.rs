@@ -11,7 +11,7 @@ mod バイト列のレイアウト;
 
 use ash::vk;
 
-pub(crate) use pass::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力};
+pub(crate) use pass::{合成入力の書き戻し先, 合成入力の注入入力};
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};

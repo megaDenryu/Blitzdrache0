@@ -21,24 +21,24 @@ pub(super) struct 検証つきインスタンス {
     pub(super) 状況: 検証層の状況,
 }
 
-pub(super) fn try_検証つきインスタンスを作る(entry: &ash::Entry, カウンタ: &検証カウンタ) -> Result<検証つきインスタンス, レンダラーError> {
-    let 状況 = try_層と拡張の有無を調べる(entry)?;
-    let instance = try_インスタンスを作る(entry, 状況)?;
-    let メッセンジャー = match 状況 {
-        検証層の状況::環境に無い => None,
-        検証層の状況::有効 => match デバッグメッセンジャー::try_new(entry, &instance, カウンタ) {
-            Ok(メッセンジャー) => Some(メッセンジャー),
-            Err(誤り) => {
-                // 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。
-                unsafe { instance.destroy_instance(None) };
-                return Err(誤り);
-            }
-        },
-    };
-    Ok(検証つきインスタンス { instance, メッセンジャー, 状況 })
-}
-
 impl 検証つきインスタンス {
+    pub(super) fn try_new(entry: &ash::Entry, カウンタ: &検証カウンタ) -> Result<Self, レンダラーError> {
+        let 状況 = try_層と拡張の有無を調べる(entry)?;
+        let instance = try_インスタンスを作る(entry, 状況)?;
+        let メッセンジャー = match 状況 {
+            検証層の状況::環境に無い => None,
+            検証層の状況::有効 => match デバッグメッセンジャー::try_new(entry, &instance, カウンタ) {
+                Ok(メッセンジャー) => Some(メッセンジャー),
+                Err(誤り) => {
+                    // 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。
+                    unsafe { instance.destroy_instance(None) };
+                    return Err(誤り);
+                }
+            },
+        };
+        Ok(Self { instance, メッセンジャー, 状況 })
+    }
+
     /// 注意: メッセンジャーをインスタンスより先に破棄する(メッセンジャーがインスタンスの子オブジェクトであるため)。
     pub(super) fn 破棄する(&self) {
         if let Some(メッセンジャー) = &self.メッセンジャー {

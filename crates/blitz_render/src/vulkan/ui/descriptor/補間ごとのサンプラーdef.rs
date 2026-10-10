@@ -57,17 +57,19 @@ fn 並びの位置(補間: 画素の補間) -> usize {
     }
 }
 
-fn vulkanのフィルターへ変換する(補間: 画素の補間) -> vk::Filter {
-    match 補間 {
-        画素の補間::最近傍 => vk::Filter::NEAREST,
-        画素の補間::線形 => vk::Filter::LINEAR,
+impl 画素の補間 {
+    fn tovulkanのフィルター(self) -> vk::Filter {
+        match self {
+            Self::最近傍 => vk::Filter::NEAREST,
+            Self::線形 => vk::Filter::LINEAR,
+        }
     }
 }
 
 fn try_サンプラーを作る(確保係: &GPU資源の確保係<'_>, 拡大: 画素の補間, 縮小: 画素の補間) -> Result<vk::Sampler, レンダラーError> {
     let create_info = vk::SamplerCreateInfo::default()
-        .mag_filter(vulkanのフィルターへ変換する(拡大))
-        .min_filter(vulkanのフィルターへ変換する(縮小))
+        .mag_filter(拡大.tovulkanのフィルター())
+        .min_filter(縮小.tovulkanのフィルター())
         .mipmap_mode(vk::SamplerMipmapMode::NEAREST)
         .address_mode_u(vk::SamplerAddressMode::CLAMP_TO_EDGE)
         .address_mode_v(vk::SamplerAddressMode::CLAMP_TO_EDGE)

@@ -37,7 +37,7 @@ use crate::vulkan::transfer::転送実行環境;
 use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
 
 pub(crate) use images::動きベクトルの形式;
-pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力};
+pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入入力};
 pub(crate) use input::時間再構成描画入力;
 
 pub(crate) struct 時間再構成の資源 {

@@ -14,7 +14,6 @@ use crate::vulkan::frame::record::シーン描画パス;
 use crate::vulkan::frame::{任意描画入力, 描画対象入力};
 use crate::vulkan::graph;
 use crate::vulkan::graph::クリア指定;
-use crate::vulkan::合成深度の注入;
 use crate::vulkan::重みの画像の書き換え;
 use crate::クリアカラーdef::クリアカラー;
 
@@ -40,7 +39,7 @@ pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) fn
     let 方式 = 描画対象.深度プリパス方式;
     depth_prepass_stage::深度プリパスを積む(グラフ, 基本, スキン済み, 描画対象, 方式, 寸法);
     if let Some(注入) = 任意.合成深度の注入 {
-        グラフ.パスを積む(合成深度の注入::合成深度の注入を作る(基本.深度, 注入));
+        グラフ.パスを積む(注入.into注入のパス宣言(基本.深度));
     }
     let 局所可視度 = 局所可視性の工程::局所可視性を積む(グラフ, 基本.深度, 任意.局所可視性, 寸法);
     let mut 読み画像一覧 = vec![(基本.シャドウマップ, graph::画像用途::深度シェーダー読み)];

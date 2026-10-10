@@ -27,7 +27,7 @@ pub(super) fn メッシュ列を結合する<'a>(
             インデックス要素ずらし量,
             インデックス数,
             ディスクリプタセット: テクスチャ台帳.ディスクリプタセットを取得する(メッシュ.テクスチャ識別子),
-            シザー: シザーを組み立てる(メッシュ.シザー矩形px, 寸法),
+            シザー: メッシュ.シザー矩形px.to寸法へ収めたシザー(寸法),
         });
         頂点一覧結合.extend_from_slice(&メッシュ.頂点一覧);
         インデックス一覧結合.extend_from_slice(&メッシュ.インデックス一覧);
@@ -39,21 +39,23 @@ pub(super) fn 有効なメッシュか(メッシュ: &UIメッシュ) -> bool {
     !メッシュ.頂点一覧.is_empty() && !メッシュ.インデックス一覧.is_empty()
 }
 
-/// シザー矩形をスワップチェーン寸法へクランプする(egui側の丸め誤差でわずかに
-/// はみ出す可能性への防御。範囲外座標はVulkanの検証エラーになるため)。
-fn シザーを組み立てる(矩形: UIシザー矩形px, 寸法: vk::Extent2D) -> vk::Rect2D {
-    let x = 矩形.x().min(寸法.width);
-    let y = 矩形.y().min(寸法.height);
-    let 右端 = 矩形.x().saturating_add(矩形.幅()).min(寸法.width);
-    let 下端 = 矩形.y().saturating_add(矩形.高さ()).min(寸法.height);
-    vk::Rect2D {
-        offset: vk::Offset2D {
-            x: 非負変換する(x), y: 非負変換する(y)
-        },
-        extent: vk::Extent2D {
-            width: 右端.saturating_sub(x),
-            height: 下端.saturating_sub(y),
-        },
+impl UIシザー矩形px {
+    /// シザー矩形をスワップチェーン寸法へクランプする(egui側の丸め誤差でわずかに
+    /// はみ出す可能性への防御。範囲外座標はVulkanの検証エラーになるため)。
+    fn to寸法へ収めたシザー(self, 寸法: vk::Extent2D) -> vk::Rect2D {
+        let x = self.x().min(寸法.width);
+        let y = self.y().min(寸法.height);
+        let 右端 = self.x().saturating_add(self.幅()).min(寸法.width);
+        let 下端 = self.y().saturating_add(self.高さ()).min(寸法.height);
+        vk::Rect2D {
+            offset: vk::Offset2D {
+                x: 非負変換する(x), y: 非負変換する(y)
+            },
+            extent: vk::Extent2D {
+                width: 右端.saturating_sub(x),
+                height: 下端.saturating_sub(y),
+            },
+        }
     }
 }
 

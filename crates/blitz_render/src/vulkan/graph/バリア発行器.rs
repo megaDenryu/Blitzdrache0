@@ -36,39 +36,43 @@ impl<'a> バリア発行器<'a> {
         if 画像バリア一覧.is_empty() && バッファバリア一覧.is_empty() {
             return;
         }
-        self.vk画像バリア一覧.extend(画像バリア一覧.iter().map(|バリア| 画像バリアへ変換する(self.画像レジストリ, バリア)));
-        self.vkバッファバリア一覧.extend(バッファバリア一覧.iter().map(|バリア| バッファバリアへ変換する(self.バッファレジストリ, バリア)));
+        self.vk画像バリア一覧.extend(画像バリア一覧.iter().map(|バリア| バリア.to画像メモリバリア(self.画像レジストリ)));
+        self.vkバッファバリア一覧.extend(バッファバリア一覧.iter().map(|バリア| バリア.toバッファメモリバリア(self.バッファレジストリ)));
         let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&self.vk画像バリア一覧).buffer_memory_barriers(&self.vkバッファバリア一覧);
         // 安全性: command_bufferは記録中で、各画像・バッファはレジストリに登録済みのVulkanリソース。一覧は命令の発行が返るまで有効である。
         unsafe { self.積み先.論理デバイス().cmd_pipeline_barrier2(self.積み先.コマンドバッファ(), &依存情報) };
     }
 }
 
-// 生成する記述はハンドルと数値だけを持ち、p_nextも空であるため、入力を借用しない。
-fn 画像バリアへ変換する(レジストリ: &画像レジストリ, バリア: &画像バリア記述) -> vk::ImageMemoryBarrier2<'static> {
-    let 部分範囲 = レジストリ.アスペクトを取得する(バリア.ハンドル).部分範囲();
-    vk::ImageMemoryBarrier2::default()
-        .src_stage_mask(バリア.前.stage)
-        .src_access_mask(バリア.前.access)
-        .dst_stage_mask(バリア.今.stage)
-        .dst_access_mask(バリア.今.access)
-        .old_layout(バリア.前.layout)
-        .new_layout(バリア.今.layout)
-        .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .image(レジストリ.画像を取得する(バリア.ハンドル))
-        .subresource_range(部分範囲)
+impl 画像バリア記述 {
+    // 生成する記述はハンドルと数値だけを持ち、p_nextも空であるため、入力を借用しない。
+    fn to画像メモリバリア(&self, レジストリ: &画像レジストリ) -> vk::ImageMemoryBarrier2<'static> {
+        let 部分範囲 = レジストリ.アスペクトを取得する(self.ハンドル).部分範囲();
+        vk::ImageMemoryBarrier2::default()
+            .src_stage_mask(self.前.stage)
+            .src_access_mask(self.前.access)
+            .dst_stage_mask(self.今.stage)
+            .dst_access_mask(self.今.access)
+            .old_layout(self.前.layout)
+            .new_layout(self.今.layout)
+            .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .image(レジストリ.画像を取得する(self.ハンドル))
+            .subresource_range(部分範囲)
+    }
 }
 
-fn バッファバリアへ変換する(レジストリ: &バッファレジストリ, バリア: &バッファバリア記述) -> vk::BufferMemoryBarrier2<'static> {
-    vk::BufferMemoryBarrier2::default()
-        .src_stage_mask(バリア.前.stage)
-        .src_access_mask(バリア.前.access)
-        .dst_stage_mask(バリア.今.stage)
-        .dst_access_mask(バリア.今.access)
-        .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-        .buffer(レジストリ.バッファを取得する(バリア.ハンドル))
-        .offset(0)
-        .size(vk::WHOLE_SIZE)
+impl バッファバリア記述 {
+    fn toバッファメモリバリア(&self, レジストリ: &バッファレジストリ) -> vk::BufferMemoryBarrier2<'static> {
+        vk::BufferMemoryBarrier2::default()
+            .src_stage_mask(self.前.stage)
+            .src_access_mask(self.前.access)
+            .dst_stage_mask(self.今.stage)
+            .dst_access_mask(self.今.access)
+            .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
+            .buffer(レジストリ.バッファを取得する(self.ハンドル))
+            .offset(0)
+            .size(vk::WHOLE_SIZE)
+    }
 }

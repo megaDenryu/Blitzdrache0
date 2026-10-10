@@ -18,39 +18,41 @@ pub(crate) const 遠方環境生成のパス名: &str = "遠方環境生成";
 /// このパスが積まれるかどうかを決めるのは遠方環境の焼き上げの計画であるため、名前はここが持つ。
 pub(crate) const 遠方環境用スカイビュー生成のパス名: &str = "遠方環境用スカイビュー生成";
 
-pub(crate) fn 遠方環境の生成パスを作る<'a>(書き込み先: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>, 入力: &'a 遠方環境の生成入力) -> パス宣言<'a> {
-    パス宣言::new(
-        遠方環境生成のパス名,
-        読み画像,
-        vec![(書き込み先, 画像用途::コンピュート書き)],
-        Vec::new(),
-        Vec::new(),
-        パス種別::コンピュート,
-        move |積み先と取り出し口| {
-            // 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する(判断28: 宣言=真実)。
-            // 戻り値のvk::Image自体はディスクリプタセット経由の束縛で既に解決済みのため使わない。
-            let _ = 積み先と取り出し口.宣言済みの画像を参照する(書き込み先);
+impl 遠方環境の生成入力 {
+    pub(crate) fn to生成のパス宣言<'a>(&'a self, 書き込み先: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>) -> パス宣言<'a> {
+        パス宣言::new(
+            遠方環境生成のパス名,
+            読み画像,
+            vec![(書き込み先, 画像用途::コンピュート書き)],
+            Vec::new(),
+            Vec::new(),
+            パス種別::コンピュート,
+            move |積み先と取り出し口| {
+                // 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する(判断28: 宣言=真実)。
+                // 戻り値のvk::Image自体はディスクリプタセット経由の束縛で既に解決済みのため使わない。
+                let _ = 積み先と取り出し口.宣言済みの画像を参照する(書き込み先);
 
-            let device = 積み先と取り出し口.積み先().論理デバイス();
-            let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
-            let set一覧 = [入力.ディスクリプタセット];
-            let [横の計算の班数, 縦の計算の班数, 層の計算の班数] = 入力.計算の班数;
+                let device = 積み先と取り出し口.積み先().論理デバイス();
+                let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
+                let set一覧 = [self.ディスクリプタセット];
+                let [横の計算の班数, 縦の計算の班数, 層の計算の班数] = self.計算の班数;
 
-            // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
-            unsafe {
-                device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.pipeline);
-                device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.layout, 0, &set一覧, &[]);
-            }
-            let バイト列 = 入力.即時定数.バイト列();
-            // 安全性: command_bufferは記録中で、layoutはこの入力のパイプラインのものである。
-            // バイト列の長さはパイプラインレイアウトが宣言した即時定数の範囲と、シェーダー側の宣言の両方に一致する。
-            unsafe {
-                device.cmd_push_constants(command_buffer, 入力.layout, vk::ShaderStageFlags::COMPUTE, 0, &バイト列);
-            }
-            // 安全性: 直前にパイプラインとディスクリプタを束縛済みで、計算の班数は寸法から切り上げた正当な値。
-            unsafe {
-                device.cmd_dispatch(command_buffer, 横の計算の班数, 縦の計算の班数, 層の計算の班数);
-            }
-        },
-    )
+                // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+                unsafe {
+                    device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, self.pipeline);
+                    device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, self.layout, 0, &set一覧, &[]);
+                }
+                let バイト列 = self.即時定数.バイト列();
+                // 安全性: command_bufferは記録中で、layoutはこの入力のパイプラインのものである。
+                // バイト列の長さはパイプラインレイアウトが宣言した即時定数の範囲と、シェーダー側の宣言の両方に一致する。
+                unsafe {
+                    device.cmd_push_constants(command_buffer, self.layout, vk::ShaderStageFlags::COMPUTE, 0, &バイト列);
+                }
+                // 安全性: 直前にパイプラインとディスクリプタを束縛済みで、計算の班数は寸法から切り上げた正当な値。
+                unsafe {
+                    device.cmd_dispatch(command_buffer, 横の計算の班数, 縦の計算の班数, 層の計算の班数);
+                }
+            },
+        )
+    }
 }

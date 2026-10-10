@@ -6,7 +6,6 @@
 //! (参照: `crates/blitz_render/src/vulkan/graph/初期状態/焼いた画像の初期状態.rs`)。
 
 use crate::vulkan::graph;
-use crate::vulkan::大気のベイク済み画像の資源::pass as atmosphere_lut_pass;
 use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力};
 
 /// このフレームで全テクセルを焼き直す画像として登録する。内容を保たないためレイアウトはUNDEFINEDから始める。
@@ -23,7 +22,7 @@ pub(super) fn 参照する画像を登録する(グラフ: &mut graph::グラフ
 pub(super) fn 生成パスを積む<'a>(
     グラフ: &mut graph::グラフ<'a>, パス名: &'static str, 書き先: graph::画像ハンドル, 読み画像: Vec<(graph::画像ハンドル, graph::画像用途)>, 入力: &'a 大気のベイク済み画像の生成入力
 ) {
-    グラフ.パスを積む(atmosphere_lut_pass::大気のベイク済み画像の生成パスを作る(パス名, 書き先, 読み画像, 入力));
+    グラフ.パスを積む(入力.to生成のパス宣言(パス名, 書き先, 読み画像));
 }
 
 /// 透過率と多重散乱をコンピュート読みとして宣言する組。経路を刻む2つのパスがどちらもこの2枚を読む。

@@ -12,7 +12,6 @@ mod pass;
 
 use ash::vk;
 
-pub(crate) use pass::合成深度の注入を作る;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};

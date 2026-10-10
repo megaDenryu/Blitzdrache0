@@ -74,7 +74,7 @@ impl パイプライン供給元 for デバイスパイプライン供給元<'_>
     type 実体 = vk::Pipeline;
 
     fn try_生成する(&mut self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーError> {
-        family_dispatch::try_族とキーからパイプラインを生成する(self, キー)
+        self.try_族とキーからパイプラインを生成する(キー)
     }
 
     fn 破棄する(&mut self, 実体: vk::Pipeline) {

@@ -11,39 +11,39 @@ use super::大気のベイク済み画像の生成入力;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{パス宣言, パス種別, 画像ハンドル, 画像用途};
 
-pub(crate) fn 大気のベイク済み画像の生成パスを作る<'a>(
-    パス名: &'static str, 書き込み先: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>, 入力: &'a 大気のベイク済み画像の生成入力
-) -> パス宣言<'a> {
-    パス宣言::new(
-        パス名,
-        読み画像,
-        vec![(書き込み先, 画像用途::コンピュート書き)],
-        Vec::new(),
-        Vec::new(),
-        パス種別::コンピュート,
-        move |積み先と取り出し口| {
-            // 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する(判断28: 宣言=真実)。
-            // 戻り値のvk::Image自体はディスクリプタセット経由の束縛で既に解決済みのため使わない。
-            let _ = 積み先と取り出し口.宣言済みの画像を参照する(書き込み先);
+impl 大気のベイク済み画像の生成入力 {
+    pub(crate) fn to生成のパス宣言<'a>(&'a self, パス名: &'static str, 書き込み先: 画像ハンドル, 読み画像: Vec<(画像ハンドル, 画像用途)>) -> パス宣言<'a> {
+        パス宣言::new(
+            パス名,
+            読み画像,
+            vec![(書き込み先, 画像用途::コンピュート書き)],
+            Vec::new(),
+            Vec::new(),
+            パス種別::コンピュート,
+            move |積み先と取り出し口| {
+                // 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する(判断28: 宣言=真実)。
+                // 戻り値のvk::Image自体はディスクリプタセット経由の束縛で既に解決済みのため使わない。
+                let _ = 積み先と取り出し口.宣言済みの画像を参照する(書き込み先);
 
-            let 積み先 = 積み先と取り出し口.積み先();
-            let device = 積み先.論理デバイス();
-            let command_buffer = 積み先.コマンドバッファ();
-            let set一覧 = [入力.ディスクリプタセット];
-            let [横の計算の班数, 縦の計算の班数, 奥の計算の班数] = 入力.計算の班数;
+                let 積み先 = 積み先と取り出し口.積み先();
+                let device = 積み先.論理デバイス();
+                let command_buffer = 積み先.コマンドバッファ();
+                let set一覧 = [self.ディスクリプタセット];
+                let [横の計算の班数, 縦の計算の班数, 奥の計算の班数] = self.計算の班数;
 
-            // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
-            unsafe {
-                device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.pipeline);
-                device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.layout, 0, &set一覧, &[]);
-            }
-            押し込む(積み先, 入力);
-            // 安全性: 直前にパイプラインとディスクリプタを束縛済みで、計算の班数は寸法から切り上げた正当な値。
-            unsafe {
-                device.cmd_dispatch(command_buffer, 横の計算の班数, 縦の計算の班数, 奥の計算の班数);
-            }
-        },
-    )
+                // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+                unsafe {
+                    device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, self.pipeline);
+                    device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, self.layout, 0, &set一覧, &[]);
+                }
+                押し込む(積み先, self);
+                // 安全性: 直前にパイプラインとディスクリプタを束縛済みで、計算の班数は寸法から切り上げた正当な値。
+                unsafe {
+                    device.cmd_dispatch(command_buffer, 横の計算の班数, 縦の計算の班数, 奥の計算の班数);
+                }
+            },
+        )
+    }
 }
 
 /// 即時定数を持つパスだけが計算の発行前に書く。持たないパスのレイアウトには範囲が無く、書けば
