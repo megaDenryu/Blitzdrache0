@@ -10,10 +10,10 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ファイルの拡張子, 保存先};
 use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
-#[path = "ファイルの選び方の定義/ダイアログへの決め打ちの答えの定義.rs"]
-mod ダイアログへの決め打ちの答えの定義;
+#[path = "ファイルの選び方def/ダイアログへの決め打ちの答えdef.rs"]
+mod ダイアログへの決め打ちの答えdef;
 
-pub use ダイアログへの決め打ちの答えの定義::ダイアログへの決め打ちの答え;
+pub use ダイアログへの決め打ちの答えdef::ダイアログへの決め打ちの答え;
 
 /// 保存先の選択の画面の絞り込みに出す、ファイルの種類の名前。
 const ファイルの種類の名前: &str = "エディターのファイル";

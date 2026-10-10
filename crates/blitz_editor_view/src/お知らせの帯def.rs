@@ -7,8 +7,8 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「6.5 お知らせの帯」。
 
 #[cfg(test)]
-#[path = "お知らせの帯の定義/お知らせの帯の試験.rs"]
-mod お知らせの帯の試験;
+#[path = "お知らせの帯def/お知らせの帯tests.rs"]
+mod お知らせの帯tests;
 
 use std::time::Instant;
 

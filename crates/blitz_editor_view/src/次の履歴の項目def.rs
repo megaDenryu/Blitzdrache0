@@ -1,9 +1,9 @@
 //! 次の履歴の項目: 開いているファイルで次に戻せる操作の名前と、その有無から導く可否。
 use crate::履歴の操作;
-#[path = "次の履歴の項目の定義/履歴の操作の名前の定義.rs"]
-mod 履歴の操作の名前の定義;
+#[path = "次の履歴の項目def/履歴の操作の名前def.rs"]
+mod 履歴の操作の名前def;
 use blitz_design::{MValueObject, M不変Data};
-pub use 履歴の操作の名前の定義::履歴の操作の名前;
+pub use 履歴の操作の名前def::履歴の操作の名前;
 
 /// 次の履歴の項目とは、開いているファイルで次に取り消す操作とやり直す操作の名前の組のことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
