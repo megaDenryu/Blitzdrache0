@@ -4,21 +4,21 @@ use crate::{
 };
 use blitz_math::メートル;
 
-fn 数値例の区画割り() -> Result<世界の区画割り, 世界の区画割りの生成Error> {
+fn try_数値例の区画割り() -> Result<世界の区画割り, 世界の区画割りの生成Error> {
     世界の区画割り::try_new(メートル::new(4.0), 一軸あたりのチャンク数::try_new(1)?, チャンクあたりの格子解像度::try_new(2)?)
 }
 
-pub(super) fn 数値例の格子() -> Result<世界の高さの格子, Box<dyn std::error::Error>> {
+pub(super) fn try_数値例の格子() -> Result<世界の高さの格子, Box<dyn std::error::Error>> {
     Ok(世界の高さの格子::try_from高さの並び(
-        数値例の区画割り()?,
+        try_数値例の区画割り()?,
         [100.0, 2.0, 100.0, 4.0, 10.0, 6.0, 100.0, 8.0, 100.0].map(メートル::new).to_vec(),
     )?)
 }
 
-pub(super) fn 数値例の範囲() -> Result<チャンクの格子点の範囲, Box<dyn std::error::Error>> {
-    Ok(数値例の区画割り()?.チャンクの格子点の範囲(チャンク座標::原点()).ok_or("数値例の区画割りに原点の範囲が無い")?)
+pub(super) fn try_数値例の範囲() -> Result<チャンクの格子点の範囲, Box<dyn std::error::Error>> {
+    Ok(try_数値例の区画割り()?.チャンクの格子点の範囲(チャンク座標::原点()).ok_or("数値例の区画割りに原点の範囲が無い")?)
 }
 
-pub(super) fn 数値例の半径() -> Result<筆の半径, 筆の半径の生成Error> {
+pub(super) fn try_数値例の半径() -> Result<筆の半径, 筆の半径の生成Error> {
     筆の半径::try_new(メートル::new(2.5))
 }

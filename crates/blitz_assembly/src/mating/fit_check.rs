@@ -16,7 +16,7 @@ use super::containment_check::check収まること;
 use super::error::接合の生成Error;
 use super::scaled_face::接合面の実寸;
 
-pub(super) fn 噛み合いを確かめて子の倍率を決める(親の配置: &個体配置, 親の接合点: &接合点, 子の接合点: &接合点, 面上の位置: 接合面上の位置) -> Result<子の倍率, 接合の生成Error> {
+pub(super) fn try_噛み合いを確かめて子の倍率を決める(親の配置: &個体配置, 親の接合点: &接合点, 子の接合点: &接合点, 面上の位置: 接合面上の位置) -> Result<子の倍率, 接合の生成Error> {
     let 種別 = 親の接合点.種別();
     if !種別.噛み合うか(子の接合点.種別()) {
         return Err(接合の生成Error::種別が噛み合わない {
