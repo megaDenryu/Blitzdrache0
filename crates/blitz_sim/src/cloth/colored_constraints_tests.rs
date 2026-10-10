@@ -6,13 +6,13 @@
 use std::collections::BTreeSet;
 
 use super::colored_constraints::布の彩色済み拘束;
-use super::generate::try_from布の生成条件;
+use super::generate::布を生成する;
 use super::material::布の物性;
 use super::spec::布の生成条件;
 use crate::xpbd::{コンプライアンス, 曲げのコンプライアンス};
 
 fn 彩色済み(一辺粒子数: u32, 物性: &布の物性) -> 布の彩色済み拘束 {
-    let 布 = try_from布の生成条件(&布の生成条件::try_new(一辺粒子数, 0.05, 4.0, [0.0, 1.0, 0.0]).unwrap()).unwrap();
+    let 布 = 布を生成する(&布の生成条件::try_new(一辺粒子数, 0.05, 4.0, [0.0, 1.0, 0.0]).unwrap()).unwrap();
     布の彩色済み拘束::try_new(&布, 物性).unwrap()
 }
 

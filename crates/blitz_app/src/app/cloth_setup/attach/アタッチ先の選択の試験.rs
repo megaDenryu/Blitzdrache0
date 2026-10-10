@@ -34,7 +34,7 @@ fn 空の帯を持つ頂点一覧() -> Vec<blitz_render::頂点> {
 
 fn マントの布データ() -> blitz_sim::布データ {
     let 仕様 = blitz_sim::布の生成条件::try_new(一辺粒子数, マント間隔, 総質量, [0.0, 0.0, 0.0]).unwrap();
-    blitz_sim::try_from布の生成条件(&仕様).unwrap()
+    blitz_sim::布を生成する(&仕様).unwrap()
 }
 
 fn マントの物性() -> 布の物性 {

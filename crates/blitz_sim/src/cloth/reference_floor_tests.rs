@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::generate::try_from布の生成条件;
+use super::generate::布を生成する;
 use super::material::布の物性;
 use super::reference_test_fixtures::{吊るした布, 間隔};
 use super::spec::布の生成条件;
@@ -23,7 +23,7 @@ fn 床より下へ出た粒子は床の高さへ戻る() {
 /// 床は全粒子へ同じ規則を当てるため、目標拘束を持たない下端の粒子は床の高さのままである。
 #[test]
 fn 床の下に目標を持つ世界固定点の粒子は床で止めた後に目標へ戻る() {
-    let 布 = try_from布の生成条件(&布の生成条件::try_new(2, 間隔, 4.0, [0.0, 0.02, 0.0]).unwrap()).unwrap();
+    let 布 = 布を生成する(&布の生成条件::try_new(2, 間隔, 4.0, [0.0, 0.02, 0.0]).unwrap()).unwrap();
     let 床の下の目標 = 布.粒子一覧[3].ワールド位置();
     assert!(床の下の目標.y().値() < 0.0);
     let 固定点 = 添字付き目標拘束::new(点添字::new(3), 目標拘束の引数::硬い());

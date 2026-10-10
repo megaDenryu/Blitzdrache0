@@ -4,7 +4,7 @@
 
 use blitz_collision::dynamic_index::重なりうる形の対;
 
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 剛体の書き換えError, 運動Kind};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 剛体の操作Error, 運動Kind};
 
 /// 粗い選別を通過した、剛体2つの昇順の候補対。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -29,7 +29,7 @@ impl 剛体どうしの候補対 {
 }
 
 /// 重なりうる形の対から、静的どうしおよび休止中どうしを除外して候補対を受け皿へ集める。
-pub fn 剛体どうしの候補対を絞り込む(対一覧: &[重なりうる形の対], 台帳: &剛体の台帳, 受け皿: &mut Vec<剛体どうしの候補対>) -> Result<(), 剛体の書き換えError> {
+pub fn 剛体どうしの候補対を絞り込む(対一覧: &[重なりうる形の対], 台帳: &剛体の台帳, 受け皿: &mut Vec<剛体どうしの候補対>) -> Result<(), 剛体の操作Error> {
     受け皿.clear();
     for 対 in 対一覧 {
         let 第1の識別子 = 剛体の識別子::from空間索引の識別子(対.小さいほうの識別子())?;

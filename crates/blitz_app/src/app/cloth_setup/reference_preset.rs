@@ -35,7 +35,7 @@ pub(super) struct 参照比較の指定 {
 }
 
 pub(super) fn 参照比較の布を構築する(指定: 参照比較の指定, 布の刻み幅: 布の刻み幅) -> Result<(布素材, 布プリセット, 布の参照比較), 布の構築Error> {
-    let データ = blitz_sim::try_from布の生成条件(&reference_shape::題材の形の仕様(指定.題材の形)?)?;
+    let データ = blitz_sim::布を生成する(&reference_shape::題材の形の仕様(指定.題材の形)?)?;
     let 追加の目標拘束 = match 指定.床の下の固定点 {
         参照比較の床の下の固定点::持つ => vec![床の下の固定点を組む(&データ)],
         参照比較の床の下の固定点::持たない => Vec::new(),

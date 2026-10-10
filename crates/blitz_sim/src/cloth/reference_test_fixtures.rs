@@ -8,7 +8,7 @@ use blitz_math::{メートル毎秒毎秒, 秒};
 
 use super::colored_constraints::布の彩色済み拘束;
 use super::data::布データ;
-use super::generate::try_from布の生成条件;
+use super::generate::布を生成する;
 use super::material::布の物性;
 use super::reference::{布の参照計算, 布の参照計算の条件};
 use super::spec::布の生成条件;
@@ -41,14 +41,14 @@ pub(super) fn 上端行を固定する目標拘束(布: &布データ, 追加: V
 
 /// 上端の行を固定して原点から垂らした布の参照計算。
 pub(super) fn 吊るした布(一辺: u32, 原点y: f32, 物性: &布の物性, 追加の目標拘束: Vec<(添字付き目標拘束, 目標拘束の目標)>) -> 布の参照計算 {
-    let 布 = try_from布の生成条件(&布の生成条件::try_new(一辺, 間隔, 4.0, [0.0, 原点y, 0.0]).unwrap()).unwrap();
+    let 布 = 布を生成する(&布の生成条件::try_new(一辺, 間隔, 4.0, [0.0, 原点y, 0.0]).unwrap()).unwrap();
     let 目標 = 上端行を固定する目標拘束(&布, 追加の目標拘束);
     布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap(), &目標, 条件()).unwrap()
 }
 
 /// 水平に敷いた布の上端の行(原点の側の縁)を固定した参照計算。固定した縁から垂れ落ちるときに面の外へ曲がる。
 pub(super) fn 水平に敷いて縁を固定した布(一辺: u32, 高さ: f32, 物性: &布の物性) -> 布の参照計算 {
-    let 布 = try_from布の生成条件(&布の生成条件::try_new水平(一辺, 間隔, 4.0, [0.0, 高さ, 0.0]).unwrap()).unwrap();
+    let 布 = 布を生成する(&布の生成条件::try_new水平(一辺, 間隔, 4.0, [0.0, 高さ, 0.0]).unwrap()).unwrap();
     let 目標 = 上端行を固定する目標拘束(&布, Vec::new());
     布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap(), &目標, 条件()).unwrap()
 }

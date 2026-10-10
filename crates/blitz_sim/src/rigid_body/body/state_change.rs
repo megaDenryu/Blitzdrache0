@@ -3,7 +3,7 @@
 //! 注意: 休止させる操作は速度を零にし、起こす操作は静穏が続いた細分の本数を零へ戻す。この対を崩すと、休止した島が速度を持ったまま止まるか、起きた直後の剛体が古い本数で再び休止する。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断7」「判断18」。
 
-use super::super::body_error::剛体の書き換えError;
+use super::super::body_error::剛体の操作Error;
 use super::super::body_kind::運動Kind;
 use super::super::body_transition::剛体の状態の変更;
 use super::super::execution_state::実行状態;
@@ -57,9 +57,9 @@ impl 剛体 {
     }
 
     // 物理の細分が確定した配置と再構成した速度を動的な剛体へ書き戻す。蓄積器と静穏が続いた細分の本数はそのまま保つ。
-    pub(crate) fn try_set配置と速度(&mut self, 新しい配置: 配置, 速度: 運動状態) -> Result<(), 剛体の書き換えError> {
+    pub(crate) fn try_set配置と速度(&mut self, 新しい配置: 配置, 速度: 運動状態) -> Result<(), 剛体の操作Error> {
         let 運動Kind::動的 { 運動状態, .. } = &mut self.運動種別 else {
-            return Err(剛体の書き換えError::動的でない剛体の状態を物理が書き換えようとした { 識別子: self.識別子 });
+            return Err(剛体の操作Error::動的でない剛体の状態を物理が書き換えようとした { 識別子: self.識別子 });
         };
         *運動状態 = 速度;
         self.配置 = 新しい配置;

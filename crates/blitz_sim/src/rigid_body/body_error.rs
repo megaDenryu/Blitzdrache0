@@ -5,7 +5,7 @@ use thiserror::Error;
 use super::body_id::剛体の識別子;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 剛体の書き換えError {
+pub enum 剛体の操作Error {
     #[error("静的な剛体{識別子:?}へ作用を加えようとした(静的な剛体は物理計算中に配置が変わらない)")]
     静的な剛体へ作用を加えようとした { 識別子: 剛体の識別子 },
     #[error("運動学的な剛体{識別子:?}へ作用を加えようとした(運動学的な剛体は外部が配置を決める)")]
