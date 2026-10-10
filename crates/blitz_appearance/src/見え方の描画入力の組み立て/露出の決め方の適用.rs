@@ -12,7 +12,7 @@ use blitz_engine::sky::露出補正段;
 use blitz_render::auto_exposure::自動露出の設定;
 
 use super::空と照明と露出の方式;
-use super::露出倍率の定義::{露出倍率, 露出倍率Error};
+use super::露出倍率def::{露出倍率, 露出倍率Error};
 
 impl 空と照明と露出の方式 {
     /// 明るさの圧縮へ渡す露出倍率。時刻別固定の選択肢では基準の露出倍率へ時刻の露出補正段を2の冪として掛ける。
