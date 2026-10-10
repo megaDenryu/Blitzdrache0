@@ -29,9 +29,9 @@ struct チャンク1つの書き出しの結果 {
 }
 
 impl 場所巡りの世界のソース書き出し {
-    pub(super) fn 地面のチャンクを書き出す(&mut self) -> Result<地面の書き出しの結果, String> {
+    pub(super) fn try_地面のチャンクを書き出す(&mut self) -> Result<地面の書き出しの結果, String> {
         let この書き出し = &*self;
-        let 結果一覧 = self.世界の定義.覆う座標一覧().into_par_iter().map(|座標| この書き出し.チャンク1つを書き出す(座標)).collect::<Result<Vec<_>, String>>()?;
+        let 結果一覧 = self.世界の定義.覆う座標一覧().into_par_iter().map(|座標| この書き出し.try_チャンク1つを書き出す(座標)).collect::<Result<Vec<_>, String>>()?;
         let 勘定 = 焼き直しの勘定::from判定の一覧(結果一覧.iter().map(|結果| 結果.焼き直しの判定));
         let mut 目録項目一覧 = Vec::with_capacity(結果一覧.len());
         for 結果 in 結果一覧 {
@@ -45,7 +45,7 @@ impl 場所巡りの世界のソース書き出し {
         Ok(地面の書き出しの結果 { 勘定, 目録項目一覧 })
     }
 
-    fn チャンク1つを書き出す(&self, 座標: チャンク座標) -> Result<チャンク1つの書き出しの結果, String> {
+    fn try_チャンク1つを書き出す(&self, 座標: チャンク座標) -> Result<チャンク1つの書き出しの結果, String> {
         let 高さ格子のファイル = self.ソースディレクトリ.高さ格子のファイル(座標).map_err(|誤り| 誤り.to_string())?;
         let 判定 = self
             .生成台帳

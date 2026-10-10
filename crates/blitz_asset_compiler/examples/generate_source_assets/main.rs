@@ -59,32 +59,32 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use generation_arguments::書き出す対象;
 
 fn main() {
-    if let Err(誤り) = 起動引数から書き出しを実行する() {
+    if let Err(誤り) = try_起動引数から書き出しを実行する() {
         eprintln!("[generate_source_assets] {誤り}");
         std::process::exit(1);
     }
 }
 
-fn 起動引数から書き出しを実行する() -> Result<(), String> {
+fn try_起動引数から書き出しを実行する() -> Result<(), String> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
-    match generation_arguments::引数一覧から書き出す対象を読む(&引数一覧)? {
-        書き出す対象::場所巡りの世界 { 種, ソースルート, 広がり } => fox_tour_world::場所巡りの世界のソースを書き出す(&ソースルート, 種, 広がり).map(|_| ()),
-        書き出す対象::検証用の世界 { ソースルート } => verification_worlds::検証用の世界のソースを書き出す(&ソースルート),
+    match generation_arguments::try_引数一覧から書き出す対象を読む(&引数一覧)? {
+        書き出す対象::場所巡りの世界 { 種, ソースルート, 広がり } => fox_tour_world::try_場所巡りの世界のソースを書き出す(&ソースルート, 種, 広がり).map(|_| ()),
+        書き出す対象::検証用の世界 { ソースルート } => verification_worlds::try_検証用の世界のソースを書き出す(&ソースルート),
     }
 }
 
-pub(crate) fn ディレクトリを作る(ディレクトリ: &絶対ディレクトリパス) -> Result<(), String> {
+pub(crate) fn try_ディレクトリを作る(ディレクトリ: &絶対ディレクトリパス) -> Result<(), String> {
     ディレクトリ.try_ディレクトリを作る().map_err(|誤り| format!("{ディレクトリ}の作成に失敗した: {誤り}"))
 }
 
 /// 宣言したファイルへバイト列を書く。書き出しの失敗はどのファイルかを添えた文で返す。
-pub(crate) fn ファイルへ書き込む(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), String> {
+pub(crate) fn try_ファイルへ書き込む(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), String> {
     ファイル.try_一時ファイル経由で書き込む(バイト列).map_err(|誤り| format!("{ファイル}: {誤り}"))
 }
 
 /// 宣言したファイルへ画像をPNGで書く。
 ///
 /// 前提: 画像の符号化と書き出しは外部のクレート(`image`)が担い、生のパスを受け取る。
-pub(crate) fn 画像を保存する(ファイル: &絶対ファイルパス, 画像: &image::RgbaImage) -> Result<(), String> {
+pub(crate) fn try_画像を保存する(ファイル: &絶対ファイルパス, 画像: &image::RgbaImage) -> Result<(), String> {
     画像.save(ファイル.外部の道具へ渡すパス()).map_err(|誤り| format!("{ファイル}: {誤り}"))
 }

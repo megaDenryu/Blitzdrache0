@@ -11,7 +11,7 @@
 
 use blitz_assembly::接合点名;
 
-use super::frame_bay_spelling::calc接合点名;
+use super::frame_bay_spelling::try_calc接合点名;
 
 #[derive(Debug, Clone, Copy)]
 pub(super) enum ベイの面 {
@@ -22,8 +22,8 @@ pub(super) enum ベイの面 {
 }
 
 impl ベイの面 {
-    pub(super) fn 壁のはめ口の接合点名(self) -> Result<接合点名, String> {
-        calc接合点名(match self {
+    pub(super) fn try_壁のはめ口の接合点名(self) -> Result<接合点名, String> {
+        try_calc接合点名(match self {
             Self::正面 => "正面のはめ口",
             Self::背面 => "背面のはめ口",
             Self::左面 => "左面のはめ口",
@@ -31,8 +31,8 @@ impl ベイの面 {
         })
     }
 
-    pub(super) fn ベイの継ぎ口の接合点名(self) -> Result<接合点名, String> {
-        calc接合点名(match self {
+    pub(super) fn try_ベイの継ぎ口の接合点名(self) -> Result<接合点名, String> {
+        try_calc接合点名(match self {
             Self::正面 => "正面の継ぎ口",
             Self::背面 => "背面の継ぎ口",
             Self::左面 => "左面の継ぎ口",

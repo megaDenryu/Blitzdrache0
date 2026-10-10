@@ -32,7 +32,7 @@ use std::collections::BTreeMap;
 use comparison::突き合わせの結果;
 use contact_check::接触の検査結果;
 use part_boxes::部品ごとの箱;
-use recipe_choice::正解表の識別子から手順を選ぶ;
+use recipe_choice::try_正解表の識別子から手順を選ぶ;
 use report::{接触を報告する, 結果を報告する};
 
 fn main() {
@@ -45,7 +45,7 @@ fn main() {
         eprintln!("[part_assembly] 部品のパスが1つも無い");
         std::process::exit(2);
     }
-    match 突き合わせを走らせる(正解表のパス, 部品のパス一覧) {
+    match try_突き合わせを走らせる(正解表のパス, 部品のパス一覧) {
         Ok(true) => {}
         Ok(false) => std::process::exit(1),
         Err(理由) => {
@@ -55,17 +55,17 @@ fn main() {
     }
 }
 
-fn 突き合わせを走らせる(正解表のパス: &str, 部品のパス一覧: &[String]) -> Result<bool, String> {
+fn try_突き合わせを走らせる(正解表のパス: &str, 部品のパス一覧: &[String]) -> Result<bool, String> {
     // 前提: 正解表と部品のパスは起動引数が名指す。絶対パスへ直すのはこの1回である。
     let 正解表のファイル = 絶対ファイルパス::try_from起動引数(正解表のパス).map_err(|誤り| 誤り.to_string())?;
     let 正解表 = 組み立ての正解表のファイル::new(&正解表のファイル).正解表を読み取る().map_err(|誤り| 誤り.to_string())?;
     let パス一覧 = 部品のパス一覧.iter().map(絶対ファイルパス::try_from起動引数).collect::<Result<Vec<_>, _>>().map_err(|誤り| 誤り.to_string())?;
     let カタログ = 部品カタログの読み込み係::fromファイルの並び(&パス一覧).組み上げる().map_err(|誤り| 誤り.to_string())?;
-    let 手順 = 正解表の識別子から手順を選ぶ(正解表.組み立ての識別子())?;
+    let 手順 = try_正解表の識別子から手順を選ぶ(正解表.組み立ての識別子())?;
     let 根の配置 = 個体配置::try_new([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).map_err(|誤り| 誤り.to_string())?;
     let 配置表 = 展開器::fromカタログ(カタログ).try_手順を展開する(&手順, 根の配置).map_err(|誤り| 誤り.to_string())?;
     let 結果 = 突き合わせの結果::配置表と正解表を突き合わせる(&配置表, &正解表);
-    let 箱の表 = 境界箱を全件読む(&パス一覧)?;
+    let 箱の表 = try_境界箱を全件読む(&パス一覧)?;
     let 箱一覧 = 部品ごとの箱::from配置表と箱の表(&配置表, &箱の表);
     let 接触 = 接触の検査結果::from手順と部品ごとの箱(&手順, &箱一覧);
     let 突き合わせは合格か = 結果を報告する(&正解表, &結果);
@@ -73,7 +73,7 @@ fn 突き合わせを走らせる(正解表のパス: &str, 部品のパス一�
     Ok(突き合わせは合格か && 接触は合格か)
 }
 
-fn 境界箱を全件読む(パス一覧: &[絶対ファイルパス]) -> Result<BTreeMap<String, 部品の境界箱>, String> {
+fn try_境界箱を全件読む(パス一覧: &[絶対ファイルパス]) -> Result<BTreeMap<String, 部品の境界箱>, String> {
     let mut 表 = BTreeMap::new();
     for パス in パス一覧 {
         let ファイル = 部品のglTFのファイル::new(パス);

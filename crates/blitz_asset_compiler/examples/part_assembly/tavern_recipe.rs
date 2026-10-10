@@ -14,44 +14,44 @@ use blitz_math::メートル;
 /// 煙突は差込面の種別と寸法が是正されて再収蔵されたため、土台の左側面壁への取付として1件入っている。
 /// 横のずらしの-1.2メートルは、Blender側の建築が煙突を壁のどこへ寄せたかの意匠の決定である。
 /// ドーマーが屋根面差込を名乗るのは、実体が屋根の傾斜面への取付であり、壁面と語を分けたためである。
-pub fn 酒場宿屋の手順() -> Result<組み立て手順, String> {
+pub fn try_酒場宿屋の手順() -> Result<組み立て手順, String> {
     let 指示一覧 = vec![
-        積む(0, "上面", "Mod_Tavern_F2_Jetty", "下面")?,
-        積む(1, "上面", "Mod_Tavern_F3_Jetty", "下面")?,
-        積む(2, "上面", "Mod_Tavern_Roof_Gable", "下面")?,
-        付ける(2, "正面壁", "Mod_Tavern_Oriel_F2", "壁面差込口", 0.0, 0.4)?,
-        付ける(3, "屋根前傾斜面", "Mod_Tavern_Dormer_Roof", "屋根面差込口", 1.5, 0.7)?,
-        付ける(0, "左側面壁", "Mod_Tavern_Chimney", "壁面密着面", -1.2, 0.0)?,
+        try_積む(0, "上面", "Mod_Tavern_F2_Jetty", "下面")?,
+        try_積む(1, "上面", "Mod_Tavern_F3_Jetty", "下面")?,
+        try_積む(2, "上面", "Mod_Tavern_Roof_Gable", "下面")?,
+        try_付ける(2, "正面壁", "Mod_Tavern_Oriel_F2", "壁面差込口", 0.0, 0.4)?,
+        try_付ける(3, "屋根前傾斜面", "Mod_Tavern_Dormer_Roof", "屋根面差込口", 1.5, 0.7)?,
+        try_付ける(0, "左側面壁", "Mod_Tavern_Chimney", "壁面密着面", -1.2, 0.0)?,
     ];
-    Ok(組み立て手順::from根と指示(calc文字列の部品id("Mod_Tavern_F1_Base")?, 指示一覧))
+    Ok(組み立て手順::from根と指示(try_calc文字列の部品id("Mod_Tavern_F1_Base")?, 指示一覧))
 }
 
-fn 積む(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str) -> Result<接合の指示, String> {
-    指示を組む(親, 親の接合点, 子の部品, 子の接合点, 接合面上の位置::中心(), 法線方向のずらし::zero())
+fn try_積む(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str) -> Result<接合の指示, String> {
+    try_指示を組む(親, 親の接合点, 子の部品, 子の接合点, 接合面上の位置::中心(), 法線方向のずらし::zero())
 }
 
 /// 食い込ませる量を正の値で受けるのは、宣言の表がどれだけ埋めるかを負号なしで読めるようにするためである。
-fn 付ける(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str, 横: f32, 食い込ませる量: f32) -> Result<接合の指示, String> {
+fn try_付ける(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str, 横: f32, 食い込ませる量: f32) -> Result<接合の指示, String> {
     let 位置 = 接合面上の位置::try_new(メートル::new(横), メートル::new(0.0)).map_err(|誤り| 誤り.to_string())?;
     let 寄せ = 法線方向のずらし::try_from食い込ませる量(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?;
-    指示を組む(親, 親の接合点, 子の部品, 子の接合点, 位置, 寄せ)
+    try_指示を組む(親, 親の接合点, 子の部品, 子の接合点, 位置, 寄せ)
 }
 
-fn 指示を組む(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str, 面上の位置: 接合面上の位置, 法線方向のずらし: 法線方向のずらし) -> Result<接合の指示, String> {
+fn try_指示を組む(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点: &str, 面上の位置: 接合面上の位置, 法線方向のずらし: 法線方向のずらし) -> Result<接合の指示, String> {
     Ok(接合の指示 {
         親: 据えた部品の番号::from番号(親),
-        親の接合点: calc文字列の接合点名(親の接合点)?,
-        子の部品: calc文字列の部品id(子の部品)?,
-        子の接合点: calc文字列の接合点名(子の接合点)?,
+        親の接合点: try_calc文字列の接合点名(親の接合点)?,
+        子の部品: try_calc文字列の部品id(子の部品)?,
+        子の接合点: try_calc文字列の接合点名(子の接合点)?,
         面上の位置,
         法線方向のずらし,
     })
 }
 
-fn calc文字列の接合点名(文字列: &str) -> Result<接合点名, String> {
+fn try_calc文字列の接合点名(文字列: &str) -> Result<接合点名, String> {
     接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
-fn calc文字列の部品id(文字列: &str) -> Result<部品ID, String> {
+fn try_calc文字列の部品id(文字列: &str) -> Result<部品ID, String> {
     部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
