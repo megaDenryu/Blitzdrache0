@@ -1,12 +1,12 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { 道路の一覧 } from './編集モデル/index.ts'
+import { 道路List } from './編集モデル/index.ts'
 import type { 道路点の在り処 } from './編集モデル/index.ts'
 import { 居なくなった道路と道路点の選択を外す } from './選択中の道路点の後始末.ts'
 import type { 道路点の選択状態 } from './道路点編集の相手.ts'
 
-function 制御点の数だけ並べた道路一覧(制御点の数一覧: readonly number[]): 道路の一覧 {
-    return new 道路の一覧(
+function 制御点の数だけ並べた道路一覧(制御点の数一覧: readonly number[]): 道路List {
+    return new 道路List(
         制御点の数一覧.map((制御点の数) => ({
             制御点列: Array.from({ length: 制御点の数 }, (_値, 番号) => ({ x: 番号, y: 0, z: 0 })),
             全幅メートル: 8,

@@ -1,10 +1,10 @@
 import type { チャンク座標, チャンク構造, 粗マスの塗り, 散布の個体, 散布の設定 } from '../../../生成/編集資源契約.ts'
 import { 粗マスから地形を生成する as 粗マスから地形を計算する } from './粗マスから地形を生成する計算.ts'
 import { 散布 } from './散布.ts'
-import { calc選択中の粗マスの升内平均 as calc選択中の粗マスの升内平均, type 粗マス1つの升内平均 } from './選択中の粗マスの升内平均を求める.ts'
-import { 道路の一覧 } from './道路の一覧.ts'
+import { calc選択中の粗マスの升内平均, type 粗マス1つの升内平均 } from './選択中の粗マスの升内平均を求める.ts'
+import { 道路List } from './道路の一覧.ts'
 import { 建物の管理 } from './建物.ts'
-import { calc高さ場から粗マス as calc高さ場から粗マス } from './高さ場から粗マスを導く計算.ts'
+import { calc高さ場から粗マス } from './高さ場から粗マスを導く計算.ts'
 import { 高さ場 } from './高さ場.ts'
 import { 地表材質 } from './地表材質.ts'
 import { 見下ろし図の下書きの管理 } from './見下ろし図の下書きの管理.ts'
@@ -14,7 +14,7 @@ import type { 下書きと正本の揃い } from './下書きと正本の揃い.
 // 下書きと正本の揃いは保存物に無く、読み込み直後は下書きと正本のどちらが新しいか判断できないため「未確認」から始める。
 export class チャンク編集状態 {
     public readonly 座標: チャンク座標
-    public readonly 道路一覧: 道路の一覧
+    public readonly 道路一覧: 道路List
     public readonly 建物: 建物の管理
     public 散布: 散布の設定
     public readonly 高さ場: 高さ場
@@ -31,7 +31,7 @@ export class チャンク編集状態 {
         初期材質データ?: Uint8Array,
     ) {
         this.座標 = { x: 座標.x, z: 座標.z }
-        this.道路一覧 = new 道路の一覧(構造.道路一覧)
+        this.道路一覧 = new 道路List(構造.道路一覧)
         this.建物 = new 建物の管理(構造.建物一覧)
         this.散布 = { 最小間隔メートル: 構造.散布.最小間隔メートル, 乱数の種: 構造.散布.乱数の種 }
         this.高さ場 = new 高さ場(格子解像度, 一辺のメートル, 初期高さデータ)

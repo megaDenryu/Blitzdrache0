@@ -16,7 +16,7 @@ export class チャンク編集画面 extends LV2部品集約Base<チャンク�
 
     public constructor(編集状態: ワールド編集状態, 対象座標: チャンク座標) {
         super()
-        this.部品 = チャンク編集画面部品.作る(編集状態, 対象座標)
+        this.部品 = チャンク編集画面部品.create(編集状態, 対象座標)
         this._componentRoot = this._ルートを構築する(this.部品)
     }
 

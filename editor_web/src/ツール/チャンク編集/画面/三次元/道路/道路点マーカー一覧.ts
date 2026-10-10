@@ -1,6 +1,6 @@
 import { Group, Mesh, Object3D, Vector3 } from 'three'
 import type { BufferGeometry } from 'three'
-import type { 道路の一覧, 道路点の在り処 } from '../../../編集モデル/index.ts'
+import type { 道路List, 道路点の在り処 } from '../../../編集モデル/index.ts'
 import type { 道路点マーカー材質束 } from './道路点マーカー材質束.ts'
 import { 道路点の見た目の状態を判定する, type 道路点マーカーの表示の指定 } from './道路点マーカーの見た目の状態.ts'
 
@@ -28,7 +28,7 @@ export class 道路点マーカー一覧 {
         private readonly _材質束: 道路点マーカー材質束,
     ) {}
 
-    public 置き直す(道路一覧: 道路の一覧, 指定: 道路点マーカーの表示の指定): void {
+    public 置き直す(道路一覧: 道路List, 指定: 道路点マーカーの表示の指定): void {
         for (const 置かれた of this._置かれた一覧) this._親.remove(置かれた.部品)
         this._置かれた一覧 = []
 

@@ -1,5 +1,5 @@
 import type { 位置3次元, 道路を追加する, 道路対象 } from '../../../生成/編集資源契約.ts'
-import type { 道路の一覧 } from './道路の一覧.ts'
+import type { 道路List } from './道路の一覧.ts'
 import type { 道路スプライン } from './道路スプライン.ts'
 import type { 道路点の在り処 } from './道路点の在り処.ts'
 import { 所属の道路一覧を取り出す, type 道路の所属 } from './道路対象の解決.ts'
@@ -15,7 +15,7 @@ export class 編集対象の道路一覧 {
         private readonly _所属: 道路の所属,
     ) {}
 
-    public get 一覧(): 道路の一覧 {
+    public get 一覧(): 道路List {
         return 所属の道路一覧を取り出す(this._モデル, this._所属)
     }
 

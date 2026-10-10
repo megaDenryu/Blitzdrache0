@@ -6,7 +6,7 @@ export type { 建物の格子接続 } from './建物の格子接続.ts'
 export { 建物の格子接続か } from './建物の格子接続.ts'
 export type { 楽曲接続 } from './楽曲接続.ts'
 export { 楽曲接続か } from './楽曲接続.ts'
-export type { 読込結果, 保存結果, 書き出し結果, サーバー通信Error as サーバー通信Error } from './サーバー通信結果.ts'
+export type { 読込結果, 保存結果, 書き出し結果, サーバー通信Error } from './サーバー通信結果.ts'
 export { 読込成功, 読込無し, 読込失敗, 保存成功, 保存失敗, 書き出し成功, 書き出し失敗 } from './サーバー通信結果.ts'
 export { 実サーバー接続 } from './実サーバー接続.ts'
 export { 保存状態サービス, type 保存状態情報 } from './保存状態サービス.ts'
@@ -30,7 +30,7 @@ export type {
     升目の宣言,
     升目の座標,
     はめ口の値,
-    壁Kind as 壁Kind,
+    壁Kind,
     壁の外面の飾り,
     升目の床,
     升目の屋根,
@@ -42,8 +42,8 @@ export type {
     コード進行,
     ミキサー設定,
     楽器,
-    打楽器Kind as 打楽器Kind,
-    トラックKind as トラックKind,
+    打楽器Kind,
+    トラックKind,
     コード進行参照,
     音の並び,
 } from '../../生成/編集資源契約.ts'

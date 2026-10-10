@@ -1,5 +1,5 @@
 import type { 大域世界構造, チャンク座標, チャンク構造 } from '../../../生成/編集資源契約.ts'
-import { 道路の一覧 } from './道路の一覧.ts'
+import { 道路List } from './道路の一覧.ts'
 import { 高さ場 } from './高さ場.ts'
 import { チャンク編集状態 } from './チャンク状態.ts'
 import { 道路の泥の追従方針の既定, type 道路の泥の追従方針 } from './道路の泥の追従方針.ts'
@@ -7,7 +7,7 @@ import { 道路の泥の追従方針の既定, type 道路の泥の追従方針 
 // 大域世界および各チャンクの編集状態を一元管理する。
 export class ワールド編集状態 {
     public 区画割り: 大域世界構造['区画割り']
-    public readonly 広域道路一覧: 道路の一覧
+    public readonly 広域道路一覧: 道路List
     public 大域高さ場: 高さ場
     public readonly チャンク一覧マップ: Map<string, チャンク編集状態>
     public 選択中チャンク座標: チャンク座標 | null
@@ -20,7 +20,7 @@ export class ワールド編集状態 {
         初期大域高さデータ?: Float32Array,
     ) {
         this.区画割り = { ...構造.区画割り }
-        this.広域道路一覧 = new 道路の一覧(構造.広域道路一覧)
+        this.広域道路一覧 = new 道路List(構造.広域道路一覧)
         const 大域格子解像度 = 構造.区画割り.軸あたりチャンク数 * 構造.区画割り.チャンクあたり格子解像度 + 1
         this.大域高さ場 = new 高さ場(大域格子解像度, 構造.区画割り.一辺のメートル, 初期大域高さデータ)
         this.チャンク一覧マップ = new Map<string, チャンク編集状態>()

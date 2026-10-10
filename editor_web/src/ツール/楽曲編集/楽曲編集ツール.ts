@@ -79,7 +79,7 @@ export class 楽曲編集ツール extends LV2HtmlComponentBase {
         try {
             const 結果 = await this.接続.楽曲を読む(楽曲ID)
             if (結果.種別 === '成功') {
-                this.状態.状態を上書きする(結果.値)
+                this.状態.set状態(結果.値)
                 this.演奏.演奏の範囲を変える(calc開いた楽曲の演奏の範囲(結果.値))
                 this.画面.楽曲名.永続化.状態文言を更新する('読込完了(起動時)', false)
             } else if (結果.種別 === '無し') {

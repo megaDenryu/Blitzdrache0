@@ -1,7 +1,7 @@
 import { CircleGeometry, Object3D, RingGeometry, Vector3 } from 'three'
 import { グループ, ジオメトリ包み } from 'SengenThree'
 import type { 透視カメラ } from 'SengenThree'
-import type { 道路の一覧, 道路点の在り処 } from '../../../編集モデル/index.ts'
+import type { 道路List, 道路点の在り処 } from '../../../編集モデル/index.ts'
 import { 道路点マーカー材質束, type 道路点マーカー配色 } from './道路点マーカー材質束.ts'
 import { 道路点マーカー一覧 } from './道路点マーカー一覧.ts'
 import type { 道路点マーカーの表示の指定 } from './道路点マーカーの見た目の状態.ts'
@@ -53,7 +53,7 @@ export class 道路点マーカー部品 extends グループ {
         this._材質束.set配色(配色)
     }
 
-    public 更新する(道路一覧: 道路の一覧, 指定: 道路点マーカーの表示の指定): void {
+    public 更新する(道路一覧: 道路List, 指定: 道路点マーカーの表示の指定): void {
         this._マーカー一覧.置き直す(道路一覧, 指定)
         this.見かけの大きさを更新する()
     }

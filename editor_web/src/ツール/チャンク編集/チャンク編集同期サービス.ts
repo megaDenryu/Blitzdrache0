@@ -1,4 +1,4 @@
-import type { ワールド編集状態, 道路の一覧 } from './編集モデル/index.ts'
+import type { ワールド編集状態, 道路List } from './編集モデル/index.ts'
 import type { チャンク編集画面部品 } from './画面/index.ts'
 import type { チャンク編集状態 } from './チャンク編集状態.ts'
 import { 道路の点を扱うモードか } from './画面/パネル/モード切替/モード定義.ts'
@@ -69,7 +69,7 @@ export class チャンク編集同期サービス {
         見下ろし図のパネルを同期する(this._部品, this._UI状態, チャンク)
     }
 
-    private _対象の道をパネルへ伝える(道路一覧: 道路の一覧): void {
+    private _対象の道をパネルへ伝える(道路一覧: 道路List): void {
         const 添字 = this._UI状態.アクティブな道路の添字
         const 設定 = 添字 !== null && 道路一覧.道路が在るか(添字) ? 道路一覧.道路を取り出す(添字) : null
         this._部品.インスペクター.部品.道路.set対象の道(添字, 道路一覧.件数, 設定)
