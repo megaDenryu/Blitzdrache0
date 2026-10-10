@@ -27,7 +27,7 @@ export class 見下ろし図のポインタ操作係 {
         private readonly _左ボタン配線: () => I見下ろし図の左ボタン配線,
     ) {}
 
-    public 押された({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
+    public on押された({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
         const 視点 = this._視点を読む()
         if (視点 === null) return
         if (原初事象.button === 中ボタン) {
@@ -43,7 +43,7 @@ export class 見下ろし図のポインタ操作係 {
         }
     }
 
-    public 動かされた({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
+    public on動かされた({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
         const 視点 = this._視点を読む()
         if (視点 === null) return
         if (this._パン中の直前の画素 !== null) {
@@ -54,7 +54,7 @@ export class 見下ろし図のポインタ操作係 {
         this._左ボタン配線().on左ボタン移動(視点.画素からワールドへ(位置), this._左ボタン押下中, 原初事象)
     }
 
-    public 離された({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
+    public on離された({ 位置, 原初事象 }: キャンバスのポインタ事象): void {
         if (原初事象.button === 中ボタン || 原初事象.type === 'pointercancel') {
             this._パン中の直前の画素 = null
         }
@@ -65,7 +65,7 @@ export class 見下ろし図のポインタ操作係 {
         this._左ボタン配線().on左ボタン離し(視点.画素からワールドへ(位置), 原初事象)
     }
 
-    public ホイールが回された({ 位置, 原初事象 }: キャンバスのホイール事象): void {
+    public onホイールが回された({ 位置, 原初事象 }: キャンバスのホイール事象): void {
         const 視点 = this._視点を読む()
         if (視点 === null) return
         原初事象.preventDefault()

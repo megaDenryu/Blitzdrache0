@@ -36,7 +36,7 @@ export class 道路点ドラッグハンドラ {
     }
 
     // 道路点をつかめたらtrueを返す。呼び出し元はそのとき筆致もカメラ操作も走らせない。
-    public 押された(ボタン: number, 当たり一覧: readonly 当たりの記録[]): boolean {
+    public on押された(ボタン: number, 当たり一覧: readonly 当たりの記録[]): boolean {
         if (ボタン !== 0) return false
         const 在り処 = find当たった道路点の在り処(当たり一覧, this._ビュー.道路点マーカー)
         const 点 = 在り処 === null ? null : this._道路一覧.calc道路点の位置(在り処)
@@ -53,7 +53,7 @@ export class 道路点ドラッグハンドラ {
     }
 
     // つかんでいる間はtrueを返し、呼び出し元にブラシ表示や筆致を飛ばさせる。
-    public 動かされた(当たり一覧: readonly 当たりの記録[]): boolean {
+    public on動かされた(当たり一覧: readonly 当たりの記録[]): boolean {
         const 在り処 = this._状態.つかんでいる道路点
         if (在り処 === null) return false
         const 地形の当たり = 当たり一覧.find((当たり) => 当たり.部品.実体 === this._ビュー.地形.実体)
@@ -66,7 +66,7 @@ export class 道路点ドラッグハンドラ {
         return true
     }
 
-    public 離された(ボタン: number): void {
+    public on離された(ボタン: number): void {
         const 在り処 = this._状態.つかんでいる道路点
         const つかんだ時の位置 = this._つかんだ時の位置
         if (ボタン !== 0 || 在り処 === null) return

@@ -33,7 +33,7 @@ export class 等高線のポインタ操作係 {
     ) {}
 
     // ダブルクリックの2回目の押下は、1回目が置いた頂点の上で起きる。頂点を足さずにそこで線を終える。
-    public 押された(位置: ワールドXZ, 原初事象: PointerEvent): void {
+    public on押された(位置: ワールドXZ, 原初事象: PointerEvent): void {
         const 半径 = this._当たりの半径メートル()
         if (半径 === null) return
         if (原初事象.detail >= 2) {
@@ -68,12 +68,12 @@ export class 等高線のポインタ操作係 {
         this._相手.再描画する()
     }
 
-    public 動かされた(位置: ワールドXZ, 押下中: boolean): void {
+    public on動かされた(位置: ワールドXZ, 押下中: boolean): void {
         if (!押下中) return
         if (this._ドラッグ.動かす(位置) || this._辺ドラッグ.動かす(位置)) this._相手.再描画する()
     }
 
-    public 離された(): void {
+    public on離された(): void {
         const 頂点の結果 = this._ドラッグ.終える()
         if (頂点の結果 !== null) {
             if (頂点の結果.動いた) this._相手.等高線を変更する(頂点の結果.線の添字, 頂点の結果.線)

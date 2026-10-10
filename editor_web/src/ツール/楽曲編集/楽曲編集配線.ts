@@ -40,11 +40,11 @@ export function 楽曲編集イベントを配線する(相手: 楽曲編集配�
     )
 
     相手.画面.升目操作を配線する(
-        (当たり, ボタン) => { 振り分け.押された(ボタン, 当たり) },
-        (当たり) => { 振り分け.動かされた(当たり) },
+        (当たり, ボタン) => { 振り分け.on押された(ボタン, 当たり) },
+        (当たり) => { 振り分け.on動かされた(当たり) },
     )
 
-    const ポインタ解放処理 = (e: PointerEvent): void => { 振り分け.離された(e.button) }
+    const ポインタ解放処理 = (e: PointerEvent): void => { 振り分け.on離された(e.button) }
     const ポインタキャンセル処理 = (): void => { 振り分け.キャンセルされた() }
     window.addEventListener('pointerup', ポインタ解放処理)
     window.addEventListener('pointercancel', ポインタキャンセル処理)
