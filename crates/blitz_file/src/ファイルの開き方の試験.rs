@@ -16,8 +16,8 @@ fn 在るファイルは空で作り直さず書き足す形で開くと前の�
     assert_eq!(ファイルの開き方::無いときだけ作る形.try_開く(&ログ).unwrap_err().kind(), std::io::ErrorKind::AlreadyExists);
     ファイルの開き方::書き足す形.try_開く(&ログ).unwrap().write_all(b"a").unwrap();
     ファイルの開き方::書き足す形.try_開く(&ログ).unwrap().write_all(b"b").unwrap();
-    assert_eq!(ログ.読む().unwrap(), b"ab");
+    assert_eq!(ログ.try_読む().unwrap(), b"ab");
     ファイルの開き方::空にして書く形.try_開く(&ログ).unwrap().write_all(b"c").unwrap();
-    assert_eq!(ログ.読む().unwrap(), b"c", "空にして書く形で開くと前の中身を切り詰める");
+    assert_eq!(ログ.try_読む().unwrap(), b"c", "空にして書く形で開くと前の中身を切り詰める");
     置き場.try_中身ごと消す().unwrap();
 }

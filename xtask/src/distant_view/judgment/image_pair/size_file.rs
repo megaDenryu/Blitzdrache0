@@ -19,7 +19,7 @@ pub(super) fn try_幅と高さを読む(パス: &絶対ファイルパス) -> Re
 }
 
 pub(super) fn try_バイト列を読む(パス: &絶対ファイルパス) -> Result<Vec<u8>, 採取の読み取りError> {
-    パス.読む().map_err(|誤り| 採取の読み取りError::ファイルを読めなかった { パス: パス.clone(), 誤り })
+    パス.try_読む().map_err(|誤り| 採取の読み取りError::ファイルを読めなかった { パス: パス.clone(), 誤り })
 }
 
 fn try_数として読む(パス: &絶対ファイルパス, 文字列: &str) -> Result<usize, 採取の読み取りError> {

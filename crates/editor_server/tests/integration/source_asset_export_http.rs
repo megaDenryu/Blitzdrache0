@@ -34,7 +34,7 @@ async fn 正常な書き出しはファイル数と出力先を返しチャン�
     assert_eq!(項目一覧.len(), 4);
     for 項目 in &項目一覧 {
         let ソースのファイル = 目録の置き場.try_目録が指すチャンクのソース(項目.ソース相対パス()).unwrap();
-        let ソース: serde_json::Value = serde_json::from_slice(&ソースのファイル.読む().unwrap()).unwrap();
+        let ソース: serde_json::Value = serde_json::from_slice(&ソースのファイル.try_読む().unwrap()).unwrap();
         assert_eq!(ソース["形式版"], 4);
         assert_eq!(ソース["建物配置一覧"], serde_json::json!([]));
         assert_eq!(ソース["建物の格子一覧"], serde_json::json!([]));
@@ -77,7 +77,7 @@ async fn 次回書き出す目録は既存のエディター世界の更新済�
         assert!(目録の置き場.try_目録が指すチャンクのソース(項目.ソース相対パス()).is_ok());
     }
 
-    let 書き出した目録 = 目録の置き場.目録ソース().読む().unwrap();
-    let 既存目録 = editor_server::リポジトリルート::解決する().ソースルート().宣言したパス().エディターの世界().チャンク目録ソース().読む().unwrap();
+    let 書き出した目録 = 目録の置き場.目録ソース().try_読む().unwrap();
+    let 既存目録 = editor_server::リポジトリルート::解決する().ソースルート().宣言したパス().エディターの世界().チャンク目録ソース().try_読む().unwrap();
     assert_eq!(書き出した目録, 既存目録, "次回の書き出しがリポジトリの目録と食い違う");
 }

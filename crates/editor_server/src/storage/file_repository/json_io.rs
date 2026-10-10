@@ -18,7 +18,7 @@ pub(super) fn try_json構造体を読む<T: DeserializeOwned>(ファイル: &絶
 
 pub(super) fn try_json構造体を保存する<T: Serialize>(ファイル: &絶対ファイルパス, データ: &T) -> Result<(), 保存要求Error> {
     let 本文 = serde_json::to_string_pretty(データ)?;
-    ファイル.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes())?;
+    ファイル.try_親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes())?;
     Ok(())
 }
 
@@ -26,10 +26,10 @@ pub(super) fn try_バイナリを読む(ファイル: &絶対ファイルパス)
     if !ファイル.在るか() {
         return Ok(None);
     }
-    Ok(Some(ファイル.読む()?))
+    Ok(Some(ファイル.try_読む()?))
 }
 
 pub(super) fn try_バイナリを保存する(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), 保存要求Error> {
-    ファイル.親のディレクトリを作って一時ファイル経由で書き込む(バイト列)?;
+    ファイル.try_親のディレクトリを作って一時ファイル経由で書き込む(バイト列)?;
     Ok(())
 }

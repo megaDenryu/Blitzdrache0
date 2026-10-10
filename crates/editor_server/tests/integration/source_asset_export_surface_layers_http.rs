@@ -51,7 +51,7 @@ async fn 書き出しの応答の状態を得る(一時: &crate::common::一時�
 async fn 書き出して地表層テクスチャ集を読む(一時: &crate::common::一時プロジェクト) -> 地表層テクスチャ集 {
     assert_eq!(書き出しの応答の状態を得る(一時).await, StatusCode::OK);
     let ファイル = 一時.焼いた生成物(世界の地表層テクスチャ集の安定IDの文字列);
-    try_実行時形式から地表層テクスチャ集を読む(&ファイル.読む().unwrap()).unwrap()
+    try_実行時形式から地表層テクスチャ集を読む(&ファイル.try_読む().unwrap()).unwrap()
 }
 
 #[tokio::test]

@@ -41,8 +41,8 @@ impl 絶対ディレクトリパス {
 
     /// OSのフォントのディレクトリ。
     #[cfg(not(windows))]
-    pub fn osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
-        Self::絶対パスへ直す(PathBuf::from(フォントのディレクトリ))
+    pub fn try_osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
+        Self::try_fromパス(PathBuf::from(フォントのディレクトリ))
     }
 
     /// 環境変数が名指したディレクトリ(`VULKAN_SDK` など、外の道具の置き場を利用者の環境が教えるもの)。相対パスなら作業ディレクトリを基準に絶対パスへ直す。

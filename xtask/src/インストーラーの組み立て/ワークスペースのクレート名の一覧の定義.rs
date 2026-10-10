@@ -72,7 +72,7 @@ mod tests {
         let 子 = |名前| ルート.クレートの置き場().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(ディレクトリ名::new(名前)));
         子("empty").try_ディレクトリを作る().unwrap();
         let alpha = パッケージのパス::ルートから組み立てる(子("alpha"));
-        alpha.パッケージ宣言().親のディレクトリを作って一時ファイル経由で書き込む(b"[package]\nname = \"alpha_crate\"\n").unwrap();
+        alpha.パッケージ宣言().try_親のディレクトリを作って一時ファイル経由で書き込む(b"[package]\nname = \"alpha_crate\"\n").unwrap();
         let 一覧 = ワークスペースのクレート名Set::try_置き場から読む(&ルート).unwrap();
         assert!(一覧.含むか(&名前("alpha_crate")));
         assert!(!一覧.含むか(&名前("alpha")));

@@ -36,7 +36,7 @@ impl 照合の表のファイル {
         for (相対パス, 値) in 表.項目を並べる() {
             本文.push_str(&format!("{} {相対パス}\n", 値.to十六進の文字列()));
         }
-        self.0.親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.to表を書けなかったerror(誤り))
+        self.0.try_親のディレクトリを作って一時ファイル経由で書き込む(本文.as_bytes()).map_err(|誤り| self.to表を書けなかったerror(誤り))
     }
 
     pub(super) fn try_読む(&self) -> Result<ファイルごとの内容ハッシュMap, 焼いた実行時形式の照合Error> {

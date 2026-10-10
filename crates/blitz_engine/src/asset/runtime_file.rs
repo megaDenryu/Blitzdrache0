@@ -29,7 +29,7 @@ impl 実行時形式のファイル {
 
     /// このファイルの中身。blitz_engineがファイルの中身を読む唯一の口である。
     pub(crate) fn try_バイト列を読む(&self) -> Result<Vec<u8>, 実行時形式のファイルの読み取りError> {
-        self.0.読む().map_err(|事由| 実行時形式のファイルの読み取りError::new(self.0.clone(), 事由))
+        self.0.try_読む().map_err(|事由| 実行時形式のファイルの読み取りError::new(self.0.clone(), 事由))
     }
 
     /// このファイルが入っているディレクトリ。カタログが生成物の相対ファイルパスを繋ぐ基準になる。

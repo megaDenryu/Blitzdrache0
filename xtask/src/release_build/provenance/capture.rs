@@ -23,7 +23,7 @@ pub(super) fn gitの出力(副命令: &str, 引数一覧: &[&str]) -> Option<Str
 
 /// 実行ファイルの更新時刻(紀元からの秒)とバイト数。読めなければ読めなかったことを残す。
 pub(super) fn 実行ファイルの状態(実行ファイル: &絶対ファイルパス) -> (String, u64) {
-    let Ok(大きさと時刻) = 実行ファイル.大きさと最終更新時刻を読む() else {
+    let Ok(大きさと時刻) = 実行ファイル.try_大きさと最終更新時刻を読む() else {
         return ("読めない".to_string(), 0);
     };
     let 更新時刻 = 大きさと時刻.最終更新時刻().duration_since(UNIX_EPOCH).map_or_else(|_| "読めない".to_string(), |経過| 経過.as_secs().to_string());
