@@ -24,7 +24,7 @@ use super::tree_rule::木の規則;
 use super::trunk_segment::幹の節数;
 
 pub(super) fn 名前(文字列: &str) -> 接合点名 {
-    接合点名::生成する(文字列).unwrap()
+    接合点名::try_new(文字列).unwrap()
 }
 
 pub(super) fn 根の配置() -> 個体配置 {
