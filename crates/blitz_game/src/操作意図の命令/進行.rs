@@ -32,4 +32,4 @@ impl 進行Command {
 }
 
 // from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<確定済みの操作入力, 進行Command> = M解釈関数::生成する(進行Command::from確定済みの操作入力);
+const _: M解釈関数<確定済みの操作入力, 進行Command> = M解釈関数::new(進行Command::from確定済みの操作入力);

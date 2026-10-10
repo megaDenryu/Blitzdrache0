@@ -12,7 +12,7 @@ pub struct M射影関数<状態: MModelState, 射影DTO: M不変Data>(fn(&状態
 
 impl<状態: MModelState, 射影DTO: M不変Data> M射影関数<状態, 射影DTO> {
     /// 関数を射影の役割で包む。
-    pub const fn 生成する(関数: fn(&状態) -> 射影DTO) -> Self {
+    pub const fn new(関数: fn(&状態) -> 射影DTO) -> Self {
         Self(関数)
     }
 
@@ -28,7 +28,7 @@ pub struct M解釈関数<入力: MUninterpretedInput, コマンド: MCommand>(fn
 
 impl<入力: MUninterpretedInput, コマンド: MCommand> M解釈関数<入力, コマンド> {
     /// 関数を解釈の役割で包む。
-    pub const fn 生成する(関数: fn(&入力) -> コマンド) -> Self {
+    pub const fn new(関数: fn(&入力) -> コマンド) -> Self {
         Self(関数)
     }
 

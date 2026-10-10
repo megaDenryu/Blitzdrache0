@@ -16,7 +16,7 @@ pub struct Mステートマシンを通さない書き換え関数<状態: MMode
 
 impl<状態: MModelState, 材料> Mステートマシンを通さない書き換え関数<状態, 材料> {
     /// 関数を規則によらない書き換えの役割で包む。
-    pub const fn 生成する(関数: fn(状態, 材料) -> 状態) -> Self {
+    pub const fn new(関数: fn(状態, 材料) -> 状態) -> Self {
         Self(関数)
     }
 
