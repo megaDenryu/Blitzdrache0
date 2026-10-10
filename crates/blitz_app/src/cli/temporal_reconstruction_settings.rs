@@ -5,14 +5,9 @@
 //! (`参照: _doc/設計/時間再構成.md`「判断e: 世界宣言の第4軸と検収の保護」)。
 
 /// 時間再構成を効かせるかどうか。既定は世界の宣言に従う。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(crate) enum 時間再構成方式の起動上書き {
-    宣言に従う,     // 既定。世界が宣言した時間再構成方式をそのまま使う
+    #[default]
+    宣言に従う, // 既定。世界が宣言した時間再構成方式をそのまま使う
     使わないで描く, // --no-taa。世界が履歴混合を宣言していても、今のフレームの結果をそのまま出す
-}
-
-impl Default for 時間再構成方式の起動上書き {
-    fn default() -> Self {
-        Self::宣言に従う
-    }
 }
