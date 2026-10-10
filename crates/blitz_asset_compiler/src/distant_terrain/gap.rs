@@ -14,7 +14,7 @@ pub(super) struct 隙間の集計 {
 
 impl 隙間の集計 {
     /// 標本を1つも数えていない集計。最小隙間の初期値は、最初の標本が必ず下回る無限とする。
-    pub(super) fn 標本を数える前の集計() -> Self {
+    pub(super) fn empty() -> Self {
         Self {
             最小隙間: メートル::new(f32::INFINITY),
             正でない隙間数: 0,

@@ -51,7 +51,7 @@ pub(crate) fn try_calc集約の群(
 ) -> Result<部品ごとの群List, アセットのコンパイルError> {
     let mut 一覧 = 部品ごとの群List {
         描画対象一覧: Vec::with_capacity(集約.部品の種類数()),
-        置いた個体の数: 置いた個体の数::零(),
+        置いた個体の数: 置いた個体の数::default(),
         参照ファイル一覧: Vec::new(),
     };
     let mut 描画対象番号 = 先頭の描画対象番号;

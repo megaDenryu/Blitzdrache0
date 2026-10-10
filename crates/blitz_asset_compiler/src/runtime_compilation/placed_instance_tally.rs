@@ -12,19 +12,13 @@
 
 use crate::{種類ごとの置いた個体の数, 置いた個体の数};
 
+#[derive(Default)]
 pub(super) struct 置いた個体の勘定 {
     合計: 置いた個体の数,
     種類ごとの内訳: 種類ごとの置いた個体の数,
 }
 
 impl 置いた個体の勘定 {
-    pub(super) fn 零から始める() -> Self {
-        Self {
-            合計: 置いた個体の数::零(),
-            種類ごとの内訳: 種類ごとの置いた個体の数::空から始める(),
-        }
-    }
-
     pub(super) fn try_足す(&mut self, 数: 置いた個体の数) -> Result<(), String> {
         self.合計 = self.合計.try_足す(数).map_err(|誤り| 誤り.to_string())?;
         Ok(())

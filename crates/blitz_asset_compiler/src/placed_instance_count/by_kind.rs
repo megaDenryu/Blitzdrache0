@@ -33,12 +33,8 @@ pub struct 種類ごとの置いた個体の数 {
 }
 
 impl 種類ごとの置いた個体の数 {
-    pub fn 空から始める() -> Self {
-        Self { 一覧: BTreeMap::new() }
-    }
-
     pub fn try_一種類ぶんを積む(&mut self, 名前: 散らした種類の名前, 数: 置いた個体の数) -> Result<(), アセットのコンパイルError> {
-        let 既存 = self.一覧.get(&名前).copied().unwrap_or_else(置いた個体の数::零);
+        let 既存 = self.一覧.get(&名前).copied().unwrap_or_default();
         self.一覧.insert(名前, 既存.try_足す(数)?);
         Ok(())
     }

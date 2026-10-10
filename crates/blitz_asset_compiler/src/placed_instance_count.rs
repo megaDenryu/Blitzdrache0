@@ -11,16 +11,12 @@ pub use by_kind::{散らした種類の名前, 種類ごとの置いた個体の
 
 use crate::error::アセットのコンパイルError;
 
+/// 置いた個体の数。既定の値は1体も置かなかったことであり、群を1つも作らない工程がこの値を返す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(transparent)]
 pub struct 置いた個体の数(u64);
 
 impl 置いた個体の数 {
-    /// 1体も置かなかったこと。群を1つも作らない工程がこの値を返す。
-    pub fn 零() -> Self {
-        Self(0)
-    }
-
     pub(crate) fn try_from配置列の長さ(長さ: usize) -> Result<Self, アセットのコンパイルError> {
         let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
         Ok(Self(数))

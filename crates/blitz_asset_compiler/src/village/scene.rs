@@ -35,7 +35,7 @@ impl ソースアセットのコンパイル係<'_> {
         );
         let mut 参照ファイル一覧 = vec![ソースパス];
         let mut 群の描画対象一覧 = Vec::with_capacity(群一覧.len());
-        let mut 置いた個体の数 = 置いた個体の数::零();
+        let mut 置いた個体の数 = 置いた個体の数::default();
         let mut 群の描画対象番号 = 地面の描画対象番号;
         for 指定 in 群一覧 {
             群の描画対象番号 += 1;
