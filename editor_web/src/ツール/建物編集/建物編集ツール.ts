@@ -49,11 +49,11 @@ export class 建物編集ツール extends LV2HtmlComponentBase {
         this.画面.部品.三次元.いまの枠の大きさへ合わせる(ピクセル比)
     }
 
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.画面.部品.三次元.描画を始める()
     }
 
-    public 背面になった(): void {
+    public on背面になった(): void {
         this.画面.部品.三次元.描画を止める()
     }
 

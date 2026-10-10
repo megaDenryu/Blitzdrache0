@@ -35,7 +35,7 @@ export class 注視点マーカー表示制御器 {
         private readonly _非表示猶予ミリ秒: number = 既定の非表示猶予ミリ秒,
     ) {}
 
-    public 操作された(x: number, y: number, z: number): void {
+    public on操作された(x: number, y: number, z: number): void {
         this._状態.操作された()
         this._マーカー.地点へ表示する(x, y, z)
         this._setタイマー()

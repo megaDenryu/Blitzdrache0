@@ -63,9 +63,9 @@ export class 楽曲編集ツール extends LV2HtmlComponentBase {
 
     public 寸法を合わせる(): void {}
 
-    public 前面になった(): void {}
+    public on前面になった(): void {}
 
-    public 背面になった(): void {}
+    public on背面になった(): void {}
 
     public override delete(): void {
         this._購読解除()

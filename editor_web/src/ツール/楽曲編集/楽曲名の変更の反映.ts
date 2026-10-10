@@ -14,7 +14,7 @@ export class 楽曲名の変更の反映 implements I表示名の編集の届け
     ) {}
 
     public 表示名の見えを合わせる(表示名: string): void {
-        if (this._表示名の届け先.配線済みか) this._表示名の届け先.先.表示名が変わった(表示名)
+        if (this._表示名の届け先.配線済みか) this._表示名の届け先.先.on表示名が変わった(表示名)
     }
 
     public 表示名を変えるコマンドを積む(新しい表示名: string): void {

@@ -70,11 +70,11 @@ export class チャンク編集ツール extends LV2HtmlComponentBase {
         return this.画面.部品.棚
     }
 
-    public 前面になった(): void {
+    public on前面になった(): void {
         this.画面.部品.三次元ビュー.描画ループ.開始する()
     }
 
-    public 背面になった(): void {
+    public on背面になった(): void {
         this.画面.部品.三次元ビュー.描画ループ.停止する()
     }
 
