@@ -10,7 +10,7 @@ use super::runtime_output_root::実行時形式の出力ルート;
 #[test]
 fn 現行対象を残して残置物だけを削除する() {
     let 置き場 = crate::試験の置き場::作り直す("output_cleanup_residual");
-    let ルート = 実行時形式の出力ルート::作る(置き場.clone()).unwrap();
+    let ルート = 実行時形式の出力ルート::fromルート(置き場.clone()).unwrap();
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     let 残すid = アセットID::try_new("kept").unwrap();
     let 消すid = アセットID::try_new("residual").unwrap();
@@ -28,7 +28,7 @@ fn 現行対象を残して残置物だけを削除する() {
 #[test]
 fn 全消去は出力ルート自体を残して直下を空にする() {
     let 置き場 = crate::試験の置き場::作り直す("output_cleanup_all");
-    let ルート = 実行時形式の出力ルート::作る(置き場.clone()).unwrap();
+    let ルート = 実行時形式の出力ルート::fromルート(置き場.clone()).unwrap();
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     let 子のディレクトリ = crate::試験の置き場::作らない子のディレクトリ(&置き場, "old");
     子のディレクトリ.ディレクトリを作る().unwrap();

@@ -32,7 +32,7 @@ pub(crate) struct UIテクスチャの破棄待ち {
 }
 
 impl UIテクスチャの破棄待ち {
-    pub(crate) fn 空で作る() -> Self {
+    pub(crate) fn empty() -> Self {
         Self { 並び: Vec::new() }
     }
 

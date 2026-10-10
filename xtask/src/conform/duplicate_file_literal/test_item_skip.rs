@@ -18,7 +18,7 @@ pub(super) fn 試験の項目の行範囲一覧(内容: &str) -> Vec<(usize, usi
         if !行.contains(試験の属性) || 範囲一覧.last().is_some_and(|(_, 終わり)| 行番号 <= *終わり) {
             continue;
         }
-        範囲一覧.push((行番号, calc項目の終わりの行(&コード行一覧, 添字)));
+        範囲一覧.push((行番号, find項目の終わりの行(&コード行一覧, 添字)));
     }
     範囲一覧
 }
@@ -29,7 +29,7 @@ pub(super) fn 範囲の中の行か(範囲一覧: &[(usize, usize)], 行番号: 
 
 /// 属性の行から項目の終わりを探す。波括弧が1度でも開いたらその対応が閉じた行で終わり、
 /// 開かないまま文が閉じたらその行で終わる。
-fn calc項目の終わりの行(コード行一覧: &[String], 属性の添字: usize) -> usize {
+fn find項目の終わりの行(コード行一覧: &[String], 属性の添字: usize) -> usize {
     let mut 深さ = 0usize;
     let mut 開いたことがある = false;
     for (添字, 行) in コード行一覧.iter().enumerate().skip(属性の添字) {

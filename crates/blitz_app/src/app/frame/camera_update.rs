@@ -16,7 +16,7 @@ use super::super::アプリ;
 use crate::error::起動Error;
 
 impl アプリ {
-    pub(super) fn updateカメラをこの描画の視点(&mut self, 意図: カメラの操作意図, 時間の進み: &この描画の時間の進み) -> Result<(), 起動Error> {
+    pub(super) fn updateこの描画の視点のカメラ(&mut self, 意図: カメラの操作意図, 時間の進み: &この描画の時間の進み) -> Result<(), 起動Error> {
         let 注視点 = self.世界実行.カメラの注視点にする混ぜた大域位置(時間の進み.補間の割合());
         self.視点.注視点へ追従する(注視点, self.大域ずらし量);
         self.視点.updateこの描画の視点(意図);

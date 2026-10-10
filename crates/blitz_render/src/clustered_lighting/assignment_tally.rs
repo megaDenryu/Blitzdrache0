@@ -14,7 +14,7 @@ pub(super) struct 割り当ての数え {
 }
 
 impl 割り当ての数え {
-    pub(super) const fn 空で始める() -> Self {
+    pub(super) const fn empty() -> Self {
         Self {
             光を1件以上持つセル数: 0,
             割り当ての総件数: 0,

@@ -16,7 +16,7 @@ pub(crate) struct 局所光レコードList {
 }
 
 impl 局所光レコードList {
-    pub(crate) fn 空で始める() -> Self {
+    pub(crate) fn empty() -> Self {
         Self {
             枠: [None; 局所光レコードの容量], 件数: 0
         }
