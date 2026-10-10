@@ -9,7 +9,7 @@ use super::write_bytes::{vec4を書き込む, ベクトル3をvec4化, 行列を
 /// バイト長: 行列4つ(距離区分ごとのライトビュー射影。256) + vec4単位3個(48) = 304。
 pub(crate) const バイト長: usize = 256 + 48;
 
-pub(super) fn バイト列にする(内容: &多段影定数内容) -> [u8; バイト長] {
+pub(super) fn toバイト列(内容: &多段影定数内容) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
 

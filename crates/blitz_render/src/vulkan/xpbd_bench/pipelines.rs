@@ -26,7 +26,7 @@ pub(super) struct XPBD計測パイプライン群 {
 }
 
 impl XPBD計測パイプライン群 {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &XPBDシェーダー一式, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &XPBDシェーダー一式, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let レイアウト一覧 = [ディスクリプタレイアウト];
         let プッシュ定数 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(プッシュ定数のバイト数)];

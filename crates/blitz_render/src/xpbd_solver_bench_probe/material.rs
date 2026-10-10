@@ -20,7 +20,7 @@ pub struct XPBD彩色の区間 {
 }
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum XPBD計測素材エラー {
+pub enum XPBD計測素材の生成Error {
     #[error("{名前}のバイト列長{実際}が期待{期待}と一致しない")]
     バイト列長不一致 { 名前: &'static str, 期待: usize, 実際: usize },
     #[error("彩色の区間の本数の合計{合計}が拘束の数{拘束の数}と一致しない")]
@@ -42,21 +42,21 @@ pub struct XPBD計測素材 {
 }
 
 impl XPBD計測素材 {
-    pub fn 生成する(
+    pub fn try_new(
         点の状態バイト列: Vec<u8>, 拘束の引数バイト列: Vec<u8>, 隣接の区間バイト列: Vec<u8>, 隣接の項目バイト列: Vec<u8>, 色の区間一覧: Vec<XPBD彩色の区間>, 点の数: u32, 拘束の数: u32
-    ) -> Result<Self, XPBD計測素材エラー> {
+    ) -> Result<Self, XPBD計測素材の生成Error> {
         if 点の数 == 0 || 拘束の数 == 0 {
-            return Err(XPBD計測素材エラー::空のグラフ { 点の数, 拘束の数 });
+            return Err(XPBD計測素材の生成Error::空のグラフ { 点の数, 拘束の数 });
         }
         let 点 = u32の件数をusizeへ変換する(点の数);
         let 拘束 = u32の件数をusizeへ変換する(拘束の数);
-        長さを検証する("点の状態バイト列", 点の状態バイト列.len(), 点 * 16)?;
-        長さを検証する("拘束の引数バイト列", 拘束の引数バイト列.len(), 拘束 * 16)?;
-        長さを検証する("隣接の区間バイト列", 隣接の区間バイト列.len(), (点 + 1) * 4)?;
-        長さを検証する("隣接の項目バイト列", 隣接の項目バイト列.len(), 拘束 * 2 * 4)?;
+        check長さ("点の状態バイト列", 点の状態バイト列.len(), 点 * 16)?;
+        check長さ("拘束の引数バイト列", 拘束の引数バイト列.len(), 拘束 * 16)?;
+        check長さ("隣接の区間バイト列", 隣接の区間バイト列.len(), (点 + 1) * 4)?;
+        check長さ("隣接の項目バイト列", 隣接の項目バイト列.len(), 拘束 * 2 * 4)?;
         let 合計: u32 = 色の区間一覧.iter().map(|区間| 区間.本数).sum();
         if !色の区間一覧.is_empty() && 合計 != 拘束の数 {
-            return Err(XPBD計測素材エラー::彩色の区間が拘束を覆わない { 合計, 拘束の数 });
+            return Err(XPBD計測素材の生成Error::彩色の区間が拘束を覆わない { 合計, 拘束の数 });
         }
         Ok(Self {
             点の状態バイト列,
@@ -70,9 +70,9 @@ impl XPBD計測素材 {
     }
 }
 
-fn 長さを検証する(名前: &'static str, 実際: usize, 期待: usize) -> Result<(), XPBD計測素材エラー> {
+fn check長さ(名前: &'static str, 実際: usize, 期待: usize) -> Result<(), XPBD計測素材の生成Error> {
     if 実際 != 期待 {
-        return Err(XPBD計測素材エラー::バイト列長不一致 { 名前, 期待, 実際 });
+        return Err(XPBD計測素材の生成Error::バイト列長不一致 { 名前, 期待, 実際 });
     }
     Ok(())
 }

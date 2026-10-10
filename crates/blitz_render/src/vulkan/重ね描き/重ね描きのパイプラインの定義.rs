@@ -20,7 +20,7 @@ pub(super) struct 重ね描きのパイプライン {
 }
 
 impl 重ね描きのパイプライン {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let layout = レイアウトを作る(device, 深度のレイアウト)?;
         let 頂点モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード()) {

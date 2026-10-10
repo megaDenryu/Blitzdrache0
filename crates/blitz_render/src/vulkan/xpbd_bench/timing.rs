@@ -18,7 +18,7 @@ pub(super) struct 刻みごとのGPU計測 {
 }
 
 impl 刻みごとのGPU計測 {
-    pub(super) fn 生成する(環境: &ウィンドウなし実行GPU環境, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(環境: &ウィンドウなし実行GPU環境, 方式: XPBD並列方式) -> Result<Self, レンダラーエラー> {
         let (対応か, 周期ns) = 環境.タイムスタンプ計測条件を調べる();
         let mut 計測 = パス別GPU計測::try_new(環境.device(), 対応か, 周期ns, vec![pass_names::合成区間を宣言する(方式)])?;
         if let Some(計測) = 計測.as_mut() {

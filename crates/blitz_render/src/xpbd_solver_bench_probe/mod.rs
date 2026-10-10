@@ -10,7 +10,7 @@
 mod material;
 mod shader_set;
 
-pub use material::{XPBD並列方式, XPBD彩色の区間, XPBD計測素材, XPBD計測素材エラー};
+pub use material::{XPBD並列方式, XPBD彩色の区間, XPBD計測素材, XPBD計測素材の生成Error};
 pub use shader_set::XPBDシェーダー一式;
 
 use crate::error::レンダラーエラー;

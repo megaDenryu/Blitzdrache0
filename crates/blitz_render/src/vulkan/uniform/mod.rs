@@ -42,7 +42,7 @@ pub(crate) struct フレームシェーダー定数一式 {
 }
 
 impl フレームシェーダー定数一式 {
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
         create::フレームシェーダー定数一式を生成する(確保係)
     }
 
@@ -59,15 +59,15 @@ impl フレームシェーダー定数一式 {
     }
 
     pub(crate) fn ビュー定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &ビュー定数内容) -> Result<(), レンダラーエラー> {
-        self.ビュー.書き込む(device, フレーム添字, &view_bytes::バイト列にする(内容))
+        self.ビュー.書き込む(device, フレーム添字, &view_bytes::toバイト列(内容))
     }
 
     pub(crate) fn 多段影の定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &多段影定数内容) -> Result<(), レンダラーエラー> {
-        self.多段影.書き込む(device, フレーム添字, &cascade_bytes::バイト列にする(内容))
+        self.多段影.書き込む(device, フレーム添字, &cascade_bytes::toバイト列(内容))
     }
 
     pub(crate) fn 空パスの定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &空パス定数内容) -> Result<(), レンダラーエラー> {
-        self.空パス.書き込む(device, フレーム添字, &sky_bytes::バイト列にする(内容))
+        self.空パス.書き込む(device, フレーム添字, &sky_bytes::toバイト列(内容))
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {

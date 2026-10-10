@@ -12,12 +12,12 @@ use crate::frame_input::{重ね描きの線と面, 重ね描きの頂点};
 /// 頂点1つのバイト長(位置の32ビット実数3つと色の8ビット4つ)。
 pub(super) const 頂点1つのバイト長: usize = 16;
 
-pub(super) struct 重ね描きの頂点の並び {
+pub(super) struct 重ね描きの頂点List {
     バイト列: Vec<u8>,
     容量: usize, // 並べられる頂点の数の上限
 }
 
-impl 重ね描きの頂点の並び {
+impl 重ね描きの頂点List {
     pub(super) fn 容量ぶん確保して作る(容量: usize) -> Self {
         Self {
             バイト列: Vec::with_capacity(容量 * 頂点1つのバイト長),

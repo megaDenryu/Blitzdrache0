@@ -40,7 +40,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
         影の資源.破棄する(device);
         return Err(誤り);
     }
-    let シェーダー定数 = match vulkan::uniform::フレームシェーダー定数一式::生成する(確保係) {
+    let シェーダー定数 = match vulkan::uniform::フレームシェーダー定数一式::try_new(確保係) {
         Ok(値) => 値,
         Err(誤り) => {
             転送.破棄する();

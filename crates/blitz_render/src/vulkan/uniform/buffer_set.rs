@@ -16,7 +16,7 @@ pub(super) struct 定数バッファ一式 {
 }
 
 impl 定数バッファ一式 {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, バイト長: usize) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize) -> Result<Self, レンダラーエラー> {
         let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER)?;
         Ok(Self { スロットごとのバッファ })
     }

@@ -34,19 +34,19 @@ pub(crate) struct 可視ID列バッファ {
 }
 
 impl 可視ID列バッファ {
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, 個体数: u32) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 個体数: u32) -> Result<Self, レンダラーエラー> {
         let 初期列 = capacity::初期バイト列を作る(個体数);
         let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&初期列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
         let 範囲 = u64::try_from(初期列.len()).unwrap_or_else(|_| panic!("可視ID列のバイト長がu64に収まらない"));
         Ok(Self {
             スロットごとのバッファ,
             範囲,
-            容量件数: capacity::容量件数を求める(個体数),
+            容量件数: capacity::calc容量件数(個体数),
         })
     }
 
     pub(crate) fn 参照(&self) -> 可視ID列参照 {
-        可視ID列参照::生成する(self.スロットごとのバッファ.全スロットのバッファ(), self.範囲)
+        可視ID列参照::new(self.スロットごとのバッファ.全スロットのバッファ(), self.範囲)
     }
 
     /// 前提: 呼び出し元がGPU側の使用完了を保証する。

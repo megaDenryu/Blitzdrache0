@@ -41,7 +41,7 @@ pub(super) struct XPBD計測ディスクリプタ {
 }
 
 impl XPBD計測ディスクリプタ {
-    pub(super) fn 生成する(device: &ash::Device, バッファ: &XPBD計測バッファ) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device, バッファ: &XPBD計測バッファ) -> Result<Self, レンダラーエラー> {
         let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
         let 内訳 = 束縛の宣言.プールの内訳(1);
         let プールの生成情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&内訳);

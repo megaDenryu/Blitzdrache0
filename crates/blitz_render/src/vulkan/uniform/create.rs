@@ -9,15 +9,15 @@ use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn フレームシェーダー定数一式を生成する(確保係: &GPU資源の確保係<'_>) -> Result<フレームシェーダー定数一式, レンダラーエラー> {
     let device = 確保係.論理デバイス();
-    let ビュー = 定数バッファ一式::生成する(確保係, view_bytes::バイト長)?;
-    let 多段影 = match 定数バッファ一式::生成する(確保係, cascade_bytes::バイト長) {
+    let ビュー = 定数バッファ一式::try_new(確保係, view_bytes::バイト長)?;
+    let 多段影 = match 定数バッファ一式::try_new(確保係, cascade_bytes::バイト長) {
         Ok(値) => 値,
         Err(誤り) => {
             ビュー.破棄する(device);
             return Err(誤り);
         }
     };
-    let 空パス = match 定数バッファ一式::生成する(確保係, sky_bytes::バイト長) {
+    let 空パス = match 定数バッファ一式::try_new(確保係, sky_bytes::バイト長) {
         Ok(値) => 値,
         Err(誤り) => {
             多段影.破棄する(device);

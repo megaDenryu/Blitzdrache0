@@ -31,17 +31,17 @@ pub(crate) struct XPBD計測一式 {
 }
 
 impl XPBD計測一式 {
-    fn 生成する(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー一式) -> Result<Self, レンダラーエラー> {
+    fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー一式) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
-        let バッファ = buffers::XPBD計測バッファ::生成する(転送係, 素材)?;
-        let ディスクリプタ = match descriptor::XPBD計測ディスクリプタ::生成する(device, &バッファ) {
+        let バッファ = buffers::XPBD計測バッファ::try_new(転送係, 素材)?;
+        let ディスクリプタ = match descriptor::XPBD計測ディスクリプタ::try_new(device, &バッファ) {
             Ok(一式) => 一式,
             Err(誤り) => {
                 バッファ.破棄する(device);
                 return Err(誤り);
             }
         };
-        let パイプライン群 = match pipelines::XPBD計測パイプライン群::生成する(転送係.確保係(), ディスクリプタ.レイアウトのハンドル(), シェーダー, 条件.方式) {
+        let パイプライン群 = match pipelines::XPBD計測パイプライン群::try_new(転送係.確保係(), ディスクリプタ.レイアウトのハンドル(), シェーダー, 条件.方式) {
             Ok(群) => 群,
             Err(誤り) => {
                 ディスクリプタ.破棄する(device);

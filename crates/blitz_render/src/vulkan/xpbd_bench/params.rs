@@ -10,7 +10,7 @@ pub(super) const バイト長: usize = 48;
 /// 原子加算の方式が補正をメートルから固定小数へ写す尺度。`shaders/xpbd_atomic.slang`が定数UBOから読む。
 pub(crate) const 固定小数の尺度: f32 = 1048576.0;
 
-pub(super) fn バイト列にする(点の数: u32, 拘束の数: u32, 刻み: &XPBD計測の刻みの定数) -> Vec<u8> {
+pub(super) fn toバイト列(点の数: u32, 拘束の数: u32, 刻み: &XPBD計測の刻みの定数) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(バイト長);
     for 値 in [刻み.加速度による変位[0], 刻み.加速度による変位[1], 刻み.加速度による変位[2], 刻み.刻み幅の2乗の逆数] {
         バイト列.extend_from_slice(&値.to_le_bytes());

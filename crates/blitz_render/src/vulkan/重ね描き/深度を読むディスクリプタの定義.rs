@@ -24,7 +24,7 @@ pub(super) struct 深度を読むディスクリプタ {
 
 impl 深度を読むディスクリプタ {
     /// 途中で失敗したら、それまでに作ったハンドルを逆順に片付けてからエラーを返す。
-    pub(super) fn 生成する(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
         let レイアウト = 宣言.セットレイアウトを確保する(device)?;
         let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
         let 内訳 = 宣言.プールの内訳(セット数);
