@@ -5,5 +5,5 @@ use axum::Json;
 use crate::health_contract::生存確認応答;
 
 pub async fn 生存確認を返す() -> Json<生存確認応答> {
-    Json(生存確認応答::new())
+    Json(生存確認応答::default())
 }

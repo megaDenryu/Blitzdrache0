@@ -10,9 +10,9 @@ pub struct 生存確認応答 {
     pub 稼働中: bool,
 }
 
-impl 生存確認応答 {
-    /// この応答は常に固定値であり、リポジトリの状態から導出しない。
-    pub fn new() -> Self {
+/// この応答は常に固定値であり、リポジトリの状態から導出しない。既定の値がその固定値である。
+impl Default for 生存確認応答 {
+    fn default() -> Self {
         Self { 稼働中: true }
     }
 }

@@ -45,7 +45,7 @@ impl 編集の入力 {
     /// 何も押していない入力。
     pub(super) fn new() -> Self {
         Self {
-            筆: 筆の操作の状態::new(),
+            筆: 筆の操作の状態::default(),
             建物のドラッグ: 建物のドラッグ::default(),
             escでドラッグを取りやめたか: false,
         }
