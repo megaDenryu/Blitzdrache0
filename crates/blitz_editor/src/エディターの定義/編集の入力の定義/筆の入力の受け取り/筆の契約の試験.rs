@@ -10,8 +10,8 @@ use blitz_chunk_editing_view::{建物のドラッグ, 筆の操作の状態, 筆
 use blitz_editor_core::{保存先, 履歴の上限の件数, 絶対ディレクトリパス, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元};
 use blitz_editor_view::{ファイルの操作, 履歴の操作, 画面から求めた操作};
 
-use super::super::ファイルに揃える表示の定義::ファイルに揃える表示;
-use super::super::編集のドラッグの定義::編集のドラッグ;
+use super::super::super::ファイルに揃える表示の定義::ファイルに揃える表示;
+use super::super::super::編集のドラッグの定義::編集のドラッグ;
 use crate::試験で使う地面の光線::{ファイルの地面に当たる点, 中心の真上からの光線};
 
 blitz_editor_core::パスの木! {
