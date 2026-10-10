@@ -14,7 +14,7 @@ pub(super) struct 試験用の数のファイル(pub(super) u8);
 
 #[derive(Debug, thiserror::Error)]
 #[error("保存の内容が1バイトでない")]
-pub(super) struct 数のファイルを読めない理由;
+pub(super) struct 数のファイルの読み込みError;
 
 impl 編集できるファイル for 試験用の数のファイル {
     type コマンド = u8;
@@ -37,16 +37,16 @@ impl 編集できるファイル for 試験用の数のファイル {
 }
 
 impl 保存できるファイル for 試験用の数のファイル {
-    type 保存の内容の読み込みError = 数のファイルを読めない理由;
+    type 保存の内容の読み込みError = 数のファイルの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(vec![self.0])
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数のファイルを読めない理由> {
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数のファイルの読み込みError> {
         match 内容.バイト列() {
             [数] => Ok(Self(*数)),
-            _ => Err(数のファイルを読めない理由),
+            _ => Err(数のファイルの読み込みError),
         }
     }
 }

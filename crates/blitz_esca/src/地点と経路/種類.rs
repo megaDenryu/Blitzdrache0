@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 経路1本が何であるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 経路の種類 {
+pub enum 経路Kind {
     幹線道路,
     橋,
     門,
@@ -15,10 +15,10 @@ pub enum 経路の種類 {
     山道,
 }
 
-impl M不変Data for 経路の種類 {}
-impl MValueObject for 経路の種類 {}
+impl M不変Data for 経路Kind {}
+impl MValueObject for 経路Kind {}
 
-impl 経路の種類 {
+impl 経路Kind {
     /// この種類の経路を封鎖できるか。封鎖できない経路は、はじめから閉じていることも時刻の予定を持つことも無く、開閉の命令の対象にもならない。
     pub fn 封鎖できるか(&self) -> bool {
         match self {

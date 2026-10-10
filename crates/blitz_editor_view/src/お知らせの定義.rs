@@ -13,20 +13,20 @@ const 完了のお知らせを出しておく長さ: Duration = Duration::from_s
 
 /// お知らせの種類とは、お知らせが操作の失敗を知らせるか、操作の完了を知らせるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum お知らせの種類 {
+pub enum お知らせKind {
     /// 操作が失敗した。次のお知らせか、ファイルを変えた操作が消すまで残る。
     失敗,
     /// 操作が済んだ。出してから決まった長さが過ぎると消える。
     完了,
 }
 
-impl M不変Data for お知らせの種類 {}
-impl MValueObject for お知らせの種類 {}
+impl M不変Data for お知らせKind {}
+impl MValueObject for お知らせKind {}
 
 /// お知らせとは、種類と、利用者へ見せる文と、出した時刻の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct お知らせ {
-    種類: お知らせの種類,
+    種類: お知らせKind,
     文: String,
     出した時刻: Instant,
 }
@@ -38,7 +38,7 @@ impl お知らせ {
     /// 操作が失敗したことを、理由の文で今の時刻に知らせるお知らせ。
     pub fn 失敗を知らせる(文: impl Into<String>, 今: Instant) -> Self {
         Self {
-            種類: お知らせの種類::失敗,
+            種類: お知らせKind::失敗,
             文: 文.into(),
             出した時刻: 今,
         }
@@ -47,14 +47,14 @@ impl お知らせ {
     /// 操作が済んだことを、今の時刻に知らせるお知らせ。
     pub fn 完了を知らせる(文: impl Into<String>, 今: Instant) -> Self {
         Self {
-            種類: お知らせの種類::完了,
+            種類: お知らせKind::完了,
             文: 文.into(),
             出した時刻: 今,
         }
     }
 
     /// 失敗か完了か。
-    pub fn 種類(&self) -> お知らせの種類 {
+    pub fn 種類(&self) -> お知らせKind {
         self.種類
     }
 
@@ -66,8 +66,8 @@ impl お知らせ {
     /// このお知らせが消える時刻。失敗のお知らせは時間では消えないため無い。
     pub fn 消える時刻(&self) -> Option<Instant> {
         match self.種類 {
-            お知らせの種類::失敗 => None,
-            お知らせの種類::完了 => self.出した時刻.checked_add(完了のお知らせを出しておく長さ),
+            お知らせKind::失敗 => None,
+            お知らせKind::完了 => self.出した時刻.checked_add(完了のお知らせを出しておく長さ),
         }
     }
 }

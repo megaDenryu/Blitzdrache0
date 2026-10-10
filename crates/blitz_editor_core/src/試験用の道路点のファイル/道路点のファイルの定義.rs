@@ -47,10 +47,10 @@ impl 道路点のファイル {
 
 #[derive(Debug, thiserror::Error)]
 #[error("保存の内容の長さが道路点のファイルの形と合わない")]
-pub(super) struct 道路点のファイルを読めない理由;
+pub(super) struct 道路点のファイルの読み込みError;
 
 impl 保存できるファイル for 道路点のファイル {
-    type 保存の内容の読み込みError = 道路点のファイルを読めない理由;
+    type 保存の内容の読み込みError = 道路点のファイルの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         let mut バイト列 = vec![u8::try_from(self.点の列.len()).unwrap()];
@@ -59,11 +59,11 @@ impl 保存できるファイル for 道路点のファイル {
         保存の内容::new(バイト列)
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 道路点のファイルを読めない理由> {
-        let (点の数, 残り) = 内容.バイト列().split_first().ok_or(道路点のファイルを読めない理由)?;
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 道路点のファイルの読み込みError> {
+        let (点の数, 残り) = 内容.バイト列().split_first().ok_or(道路点のファイルの読み込みError)?;
         let 点の数 = usize::from(*点の数);
         if 残り.len() != 点の数 + 塗りの升の数 {
-            return Err(道路点のファイルを読めない理由);
+            return Err(道路点のファイルの読み込みError);
         }
         let 点の列 = 残り[..点の数].iter().map(|升| usize::from(*升)).collect();
         Ok(Self {

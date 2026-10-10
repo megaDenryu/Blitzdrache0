@@ -6,7 +6,7 @@ use blitz_design::MResult;
 use blitz_math::{ワールド, 大域ワールド位置, 方向};
 
 // 足元から下向きに探った答え。接地判定と、段差の持ち上げの下への掃引が同じ探り方でこれを受ける。
-pub(crate) enum 下へ探った答え {
+pub(crate) enum 下へ探ったResult {
     歩ける面に触れた {
         据えた足元: 大域ワールド位置,
         接地面の単位法線: 方向<ワールド>,
@@ -15,4 +15,4 @@ pub(crate) enum 下へ探った答え {
     評価できない領域を含んだ,
 }
 
-impl MResult for 下へ探った答え {}
+impl MResult for 下へ探ったResult {}

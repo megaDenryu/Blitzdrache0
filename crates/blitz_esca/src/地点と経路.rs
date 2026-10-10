@@ -60,7 +60,7 @@ pub use 地図の失敗::地図の生成Error;
 pub use 封鎖できる経路::封鎖できる経路の識別子;
 pub use 指定の失敗::経路の指定Error;
 pub use 時間帯::{閉じている時間帯, 閉じている時間帯Parameter, 閉じている時間帯の生成Error};
-pub use 種類::経路の種類;
+pub use 種類::経路Kind;
 pub use 積み荷::経路の積み荷;
 pub use 空間制約::{区域の空間制約, 点を含む地点の検索Error};
 pub use 識別子::{地点の識別子, 経路の識別子};

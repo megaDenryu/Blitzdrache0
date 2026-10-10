@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 筆の種類とは、パネルで選ぶ、盛る・平す・水平にするのどれで地面を変えるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 筆の種類 {
+pub enum 筆Kind {
     /// シフトキーを押していなければ盛り、押していれば削る。
     盛る,
     /// 筆の範囲の平均の高さへ近づける。
@@ -16,10 +16,10 @@ pub enum 筆の種類 {
     水平にする,
 }
 
-impl M不変Data for 筆の種類 {}
-impl MValueObject for 筆の種類 {}
+impl M不変Data for 筆Kind {}
+impl MValueObject for 筆Kind {}
 
-impl 筆の種類 {
+impl 筆Kind {
     /// パネルに並べる順の全部の種類。
     pub const 全部: [Self; 3] = [Self::盛る, Self::平す, Self::水平にする];
 

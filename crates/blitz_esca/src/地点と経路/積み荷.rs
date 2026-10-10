@@ -5,14 +5,14 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::種類::経路の種類;
+use super::種類::経路Kind;
 use super::通り口::通り口の指定;
 use super::開閉の予定::{経路の開閉, 経路の開閉の予定};
 
 /// 経路1本の種類・通り口・開閉の予定。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 経路の積み荷 {
-    種類: 経路の種類,
+    種類: 経路Kind,
     通り口: 通り口の指定,
     予定: 経路の開閉の予定,
 }
@@ -21,12 +21,12 @@ impl M不変Data for 経路の積み荷 {}
 impl MValueObject for 経路の積み荷 {}
 
 impl 経路の積み荷 {
-    pub fn new(種類: 経路の種類, 通り口: 通り口の指定, 予定: 経路の開閉の予定) -> Self {
+    pub fn new(種類: 経路Kind, 通り口: 通り口の指定, 予定: 経路の開閉の予定) -> Self {
         Self { 種類, 通り口, 予定 }
     }
 
     /// はじめに開いていて時間帯を持たない予定の積み荷。封鎖できない種類の経路が持てる予定はこれだけである。
-    pub fn 予定を持たずに生成する(種類: 経路の種類, 通り口: 通り口の指定) -> Self {
+    pub fn 予定を持たずに生成する(種類: 経路Kind, 通り口: 通り口の指定) -> Self {
         Self {
             種類,
             通り口,
@@ -34,7 +34,7 @@ impl 経路の積み荷 {
         }
     }
 
-    pub fn 種類(&self) -> 経路の種類 {
+    pub fn 種類(&self) -> 経路Kind {
         self.種類
     }
 

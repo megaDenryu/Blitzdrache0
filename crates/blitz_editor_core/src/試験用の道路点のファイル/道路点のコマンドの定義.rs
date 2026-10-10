@@ -30,7 +30,7 @@ pub(super) struct 道路点の取り消しの材料 {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub(super) enum 道路点を確かめられない理由 {
+pub(super) enum 道路点の確認Error {
     #[error("添字{添字}が点の列(点の数{点の数})の外を指す")]
     添字が点の列の外 { 添字: usize, 点の数: usize },
     #[error("升{升}が塗りの格子の外を指す")]
