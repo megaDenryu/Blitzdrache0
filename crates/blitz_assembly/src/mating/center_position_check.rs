@@ -9,7 +9,7 @@ use crate::joint::接合面上の位置;
 
 use super::error::接合エラー;
 
-pub(super) fn 一致の面上の位置が中心であることを確かめる(面上の位置: 接合面上の位置) -> Result<(), 接合エラー> {
+pub(super) fn check一致の面上の位置が中心であること(面上の位置: 接合面上の位置) -> Result<(), 接合エラー> {
     if 面上の位置.中心か() {
         return Ok(());
     }
