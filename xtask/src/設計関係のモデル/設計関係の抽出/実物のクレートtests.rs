@@ -61,7 +61,7 @@ fn 実物の3件の役割の使用箇所は受理の条件を満たし処理の�
     let 結果 = 実物のcratesから結果を組む();
     let 表記一覧: Vec<String> = 結果.グラフ().概念一覧().iter().map(|概念| 概念.識別子().表記()).collect();
     for 期待 in [
-        "blitz_esca::キーボードの入力::キーボード歩行入力::歩行入力を解釈する",
+        "blitz_esca::キーボードの入力::キーボード歩行入力::to旅行者の意図",
         "blitz_esca::居場所::旅行者の居場所::try_歩行を状態遷移させる",
         "blitz_esca::居場所::旅行者の居場所::描画位置を射影する",
     ] {
@@ -73,7 +73,7 @@ fn 実物の3件の役割の使用箇所は受理の条件を満たし処理の�
 fn 実物のタプル構造体が包む型へ保持する関係が出る() {
     let 結果 = 実物のcratesから結果を組む();
     let 表記一覧 = super::抽出test準備::関係の表記一覧(&結果);
-    assert!(表記一覧.contains(&"blitz_esca::elapsed_time::経過時間 保持する 秒".to_string()));
+    assert!(表記一覧.contains(&"blitz_esca::経過時間def::経過時間 保持する 秒".to_string()));
     assert!(!結果.グラフ().概念一覧().iter().any(|概念| 概念.識別子().モジュールパス().contains("::tests")));
 }
 
@@ -96,7 +96,7 @@ fn 実物の失敗しない状態遷移関数は状態遷移パラメータを�
     let 結果 = 実物のcratesから結果を組む();
     let 表記一覧 = super::抽出test準備::関係の表記一覧(&結果);
     let 主語 = "blitz_esca::居場所::旅行者の居場所::try_歩行を状態遷移させる";
-    let 期待 = format!("{主語} 変換用の素材にする blitz_esca::transition_parameter::状態遷移Parameter");
+    let 期待 = format!("{主語} 変換用の素材にする blitz_esca::状態遷移パラメータ::状態遷移Parameter");
     assert!(表記一覧.contains(&期待), "{期待} が無い");
     let 生成する先一覧: Vec<&String> = 表記一覧.iter().filter(|表記| 表記.starts_with(&format!("{主語} 生成する "))).collect();
     assert!(生成する先一覧.iter().all(|表記| !表記.contains("Infallible")), "値を持たない失敗の型が生成する先のノードになった: {生成する先一覧:?}");

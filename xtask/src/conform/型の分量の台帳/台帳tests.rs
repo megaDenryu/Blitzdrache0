@@ -15,7 +15,7 @@ use super::計測1件を照合する;
 fn 台帳に載っているのに計測へ現れない型を違反にする() {
     let 台帳 = 台帳::全区画から組む();
     assert!(!台帳.計測に現れない項目一覧(&[]).is_empty());
-    let アプリの所在 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "app/mod.rs", "アプリ");
+    let アプリの所在 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "app.rs", "アプリ");
     assert!(台帳.上限を参照する(&アプリの所在).is_some());
 }
 
@@ -24,10 +24,10 @@ fn 台帳に載っているのに計測へ現れない型を違反にする() {
 #[test]
 fn 同じ名前でも定義ファイルが違えば別の行として台帳を引く() {
     let 台帳 = 台帳::全区画から組む();
-    let 起動設定 = |定義ファイル: &str, フィールド数: usize, メソッド総数: usize| 計測(定義ファイル, "起動設定", 1, 宣言の分量::構造体のフィールド数(フィールド数), メソッド総数);
-    assert!(計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 40, 1)).is_empty());
+    let 起動設定 = |定義ファイル: &str, フィールド数: usize, メソッド総数: usize| 計測(定義ファイル, "起動設定", 2, 宣言の分量::構造体のフィールド数(フィールド数), メソッド総数);
+    assert!(計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 40, 3)).is_empty());
     assert!(計測1件を照合する(&台帳, &起動設定("xtask/src/smoke/起動設定def.rs", 10, 8)).is_empty());
-    let 違反一覧 = 計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 41, 1));
+    let 違反一覧 = 計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 41, 3));
     assert_eq!(違反一覧.len(), 1);
     assert_eq!(違反一覧[0].パス, PathBuf::from("crates/blitz_app/src/cli/types.rs"));
     assert!(違反一覧[0].説明.contains("フィールド数が40から41へ増えた"));

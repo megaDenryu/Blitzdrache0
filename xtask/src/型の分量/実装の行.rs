@@ -26,7 +26,7 @@ pub fn 実装対象の経路の文字列(行: &str) -> Option<String> {
 }
 
 /// implブロックの開始行がトレイトの実装か固有の実装か。実装対象の前に`for`を挟むならトレイトの実装である。
-pub fn 実装Kindを読み取る(行: &str) -> 実装Kind {
+pub fn 実装kindを読み取る(行: &str) -> 実装Kind {
     let 型部 = ジェネリクス引数を飛ばす(行.trim().strip_prefix("impl").unwrap_or_default().trim_start());
     if 型部.contains(" for ") { 実装Kind::トレイト } else { 実装Kind::固有 }
 }
@@ -74,8 +74,8 @@ mod tests {
 
     #[test]
     fn forを挟む実装だけをトレイトの実装と読む() {
-        assert_eq!(実装Kindを読み取る("impl<T: Copy> fmt::Display for 違反<T> {"), 実装Kind::トレイト);
-        assert_eq!(実装Kindを読み取る("impl<T: Copy> 台帳<T> {"), 実装Kind::固有);
+        assert_eq!(実装kindを読み取る("impl<T: Copy> fmt::Display for 違反<T> {"), 実装Kind::トレイト);
+        assert_eq!(実装kindを読み取る("impl<T: Copy> 台帳<T> {"), 実装Kind::固有);
     }
 
     #[test]

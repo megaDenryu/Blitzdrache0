@@ -65,7 +65,7 @@ mod tests {
     #[test]
     fn 単一オーナーのmodだけを例外にする() {
         assert!(!検査対象パスか(Path::new("crates/blitz_render/src/renderer.rs")));
-        assert!(!検査対象パスか(Path::new(r"crates\blitz_render\src\renderer\mod.rs")));
+        assert!(!検査対象パスか(Path::new(r"crates\blitz_render\src\renderer.rs")));
         assert!(検査対象パスか(Path::new("crates/blitz_render/src/renderer/generate/mod.rs")));
     }
 

@@ -86,5 +86,5 @@ impl キーボード歩行入力 {
     }
 }
 
-// 歩行入力を解釈する が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
+// to旅行者の意図 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
 const _: M解釈関数<キーボード歩行入力, 旅行者の意図Command> = M解釈関数::new(キーボード歩行入力::to旅行者の意図);

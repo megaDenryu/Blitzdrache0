@@ -51,7 +51,7 @@ fn 設計オントロジーの検査器と設計関係の抽出器は識別子�
         for 使ってはならない名前 in [concat!("is", "_alphanumeric"), concat!("is", "_alphabetic")] {
             assert!(!原文.contains(使ってはならない名前), "{パス}");
         }
-        let 許す件数 = usize::from(パス.外部の道具へ渡すパス().ends_with("identifier_boundary.rs"));
+        let 許す件数 = usize::from(パス.外部の道具へ渡すパス().ends_with("識別子の境界.rs"));
         assert_eq!(原文.matches(判定の名前).count(), 許す件数, "{パス}");
     }
 }
