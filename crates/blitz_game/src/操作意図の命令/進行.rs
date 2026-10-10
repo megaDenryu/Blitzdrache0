@@ -21,7 +21,7 @@ impl MStateMachineCommandInput for 進行Command {}
 
 impl 進行Command {
     /// キャンセルと決定を押した瞬間から進行の操作を導く。両方を押した刻みはキャンセルするである。
-    pub fn 確定済みの操作入力から変換する(入力: &確定済みの操作入力) -> Self {
+    pub fn from確定済みの操作入力(入力: &確定済みの操作入力) -> Self {
         let 押した瞬間の操作 = 入力.押した瞬間の操作();
         match (押した瞬間の操作.キャンセル操作を押した瞬間か(), 押した瞬間の操作.決定操作を押した瞬間か()) {
             (true, _) => Self::キャンセルする,
@@ -32,4 +32,4 @@ impl 進行Command {
 }
 
 // 確定済みの操作入力から変換する が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
-const _: M解釈関数<確定済みの操作入力, 進行Command> = M解釈関数::生成する(進行Command::確定済みの操作入力から変換する);
+const _: M解釈関数<確定済みの操作入力, 進行Command> = M解釈関数::生成する(進行Command::from確定済みの操作入力);
