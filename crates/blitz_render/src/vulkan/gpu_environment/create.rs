@@ -30,7 +30,7 @@ impl GPU環境 {
         let entry = unsafe { ash::Entry::load()? };
 
         let 表示ハンドル = ハンドルの元.display_handle()?.as_raw();
-        let instance = vulkan::instance::生成する(&entry, 表示ハンドル, デバッグ有効か)?;
+        let instance = vulkan::instance::try_生成する(&entry, 表示ハンドル, デバッグ有効か)?;
         組み立て途中のGPU環境::new(entry, instance).try_環境を完成させる(デバッグ有効か, 表示ハンドル, ハンドルの元, 検証カウンタ, 実表示計測要求)
     }
 
@@ -69,7 +69,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
 
 impl 選んだ物理デバイスと作った論理デバイス {
     pub(super) fn try_選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーError> {
-        let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
+        let (physical_device, キューファミリ添字) = vulkan::physical_device::try_物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
         // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
         // ここで読むのは、その1台の表容量に効く上限だけである。
         let ディスクリプタ索引上限 = vulkan::descriptor_indexing::上限を採取する(instance, physical_device);

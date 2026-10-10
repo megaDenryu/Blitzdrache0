@@ -28,7 +28,7 @@ impl ウィンドウなし実行GPU環境 {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
-        let 検証 = validation::検証つきインスタンスを作る(&entry, &検証カウンタ)?;
+        let 検証 = validation::try_検証つきインスタンスを作る(&entry, &検証カウンタ)?;
         match try_デバイス一式を作る(&検証.instance) {
             Ok(一式) => Ok(Self {
                 entry,

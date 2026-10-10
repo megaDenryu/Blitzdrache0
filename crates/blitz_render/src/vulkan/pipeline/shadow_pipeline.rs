@@ -18,7 +18,7 @@ use crate::vulkan::shadow_push::シャドウ描画定数;
 
 use super::パイプラインレイアウト;
 
-pub(super) use create::シャドウパイプラインを生成する;
+pub(super) use create::try_シャドウパイプラインを生成する;
 
 pub(crate) struct シャドウパイプライン {
     pub(crate) handle: vk::Pipeline,
@@ -30,8 +30,8 @@ impl シャドウパイプライン {
     /// 材質描画族のシャドウはレイアウトを台帳が族ごとに1つ持つため、この入口を通らない。
     /// `ディスクリプタlayout一覧` はset0から順に並べたビューとパス・ジオメトリの2つである。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
-        let layout = パイプラインレイアウト::確保する(確保係, ディスクリプタlayout一覧, シャドウ描画定数::プッシュ定数範囲())?;
-        match create::シャドウパイプラインを生成する(確保係, シャドウマップ形式, super::描画の標本数, layout.レイアウトのハンドル(), シェーダー) {
+        let layout = パイプラインレイアウト::try_確保する(確保係, ディスクリプタlayout一覧, シャドウ描画定数::プッシュ定数範囲())?;
+        match create::try_シャドウパイプラインを生成する(確保係, シャドウマップ形式, super::描画の標本数, layout.レイアウトのハンドル(), シェーダー) {
             Ok(handle) => Ok(Self { handle, layout }),
             Err(誤り) => {
                 layout.破棄する(確保係.論理デバイス());

@@ -17,10 +17,10 @@ use crate::vulkan::transfer::転送実行環境;
 impl 局所可視性の資源 {
     /// 前提: 呼び出し時点でGPUがこれらの画像とディスクリプタを使用していないこと(device_wait_idle後)。
     /// 深度ビューは作り直された後の新しいものを渡す。
-    pub(crate) fn 寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 寸法: vk::Extent2D, 深度ビュー: vk::ImageView) -> Result<(), レンダラーError> {
+    pub(crate) fn try_寸法に追従する(&mut self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 寸法: vk::Extent2D, 深度ビュー: vk::ImageView) -> Result<(), レンダラーError> {
         let device = 確保係.論理デバイス();
         let 新画像組 = 局所可視度の画像組::try_new(確保係, 寸法)?;
-        if let Err(誤り) = fill::一定の符号値で埋める(転送環境, &新画像組, self.描画設定.埋める符号値()) {
+        if let Err(誤り) = fill::try_一定の符号値で埋める(転送環境, &新画像組, self.描画設定.埋める符号値()) {
             新画像組.破棄する(device);
             return Err(誤り);
         }

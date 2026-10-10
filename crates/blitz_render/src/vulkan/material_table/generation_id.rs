@@ -23,7 +23,7 @@ impl 資源表世代ID {
         Self { 値 }
     }
 
-    pub(crate) fn 次を作る(self) -> Result<Self, 材質資源表Error> {
+    pub(crate) fn try_次を作る(self) -> Result<Self, 材質資源表Error> {
         match self.値.checked_add(1) {
             Some(次) => Ok(Self { 値: 次 }),
             None => Err(材質資源表Error::世代番号の枯渇),

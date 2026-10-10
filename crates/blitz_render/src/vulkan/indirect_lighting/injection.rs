@@ -46,7 +46,7 @@ pub(crate) struct 解析入力の注入資源 {
 
 impl 解析入力の注入資源 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &crate::distant_environment::遠方環境の解析入力) -> Result<Self, crate::error::レンダラーError> {
-        create::解析入力の注入資源を生成する(確保係, 派生表現, 入力)
+        create::try_解析入力の注入資源を生成する(確保係, 派生表現, 入力)
     }
 
     /// そのフレームの転送の材料。範囲は焼いた画像の解像度が答えるため、注入する側が段の一辺を別に持たない。

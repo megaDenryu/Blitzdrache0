@@ -21,8 +21,8 @@ pub(crate) struct 粒子ディスクリプタ {
 
 impl 粒子ディスクリプタ {
     pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーError> {
-        let layout = layout::生成する(device)?;
-        let pool = match pool::粒子のディスクリプタプールを生成する(device) {
+        let layout = layout::try_生成する(device)?;
+        let pool = match pool::try_粒子のディスクリプタプールを生成する(device) {
             Ok(pool) => pool,
             Err(誤り) => {
                 layout.破棄する(device);

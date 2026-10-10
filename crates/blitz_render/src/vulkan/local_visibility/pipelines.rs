@@ -21,8 +21,8 @@ pub(crate) struct 局所可視性のパイプライン {
 impl 局所可視性のパイプライン {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &局所可視性のディスクリプタ, シェーダー: &局所可視性のシェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let レイアウト = 局所可視性のパイプラインレイアウトを作る(device, ディスクリプタ.レイアウトのハンドル())?;
-        match 両方を作る(確保係, レイアウト, シェーダー) {
+        let レイアウト = try_局所可視性のパイプラインレイアウトを作る(device, ディスクリプタ.レイアウトのハンドル())?;
+        match try_両方を作る(確保係, レイアウト, シェーダー) {
             Ok((遮蔽の標本化, 両側ぼかし)) => Ok(Self {
                 遮蔽の標本化, 両側ぼかし, レイアウト
             }),
@@ -44,10 +44,10 @@ impl 局所可視性のパイプライン {
     }
 }
 
-fn 両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &局所可視性のシェーダー) -> Result<(vk::Pipeline, vk::Pipeline), レンダラーError> {
+fn try_両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &局所可視性のシェーダー) -> Result<(vk::Pipeline, vk::Pipeline), レンダラーError> {
     let device = 確保係.論理デバイス();
-    let 遮蔽の標本化 = パイプラインを作る(確保係, レイアウト, &シェーダー.遮蔽の標本化)?;
-    match パイプラインを作る(確保係, レイアウト, &シェーダー.両側ぼかし) {
+    let 遮蔽の標本化 = try_パイプラインを作る(確保係, レイアウト, &シェーダー.遮蔽の標本化)?;
+    match try_パイプラインを作る(確保係, レイアウト, &シェーダー.両側ぼかし) {
         Ok(両側ぼかし) => Ok((遮蔽の標本化, 両側ぼかし)),
         Err(誤り) => {
             // 安全性: 遮蔽の標本化はこのスコープの唯一の所有者で、以降使用しない。
@@ -57,11 +57,11 @@ fn 両方を作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::P
     }
 }
 
-fn パイプラインを作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &コンピュートシェーダー) -> Result<vk::Pipeline, レンダラーError> {
+fn try_パイプラインを作る(確保係: &GPU資源の確保係<'_>, レイアウト: vk::PipelineLayout, シェーダー: &コンピュートシェーダー) -> Result<vk::Pipeline, レンダラーError> {
     確保係.try_コンピュートパイプラインを生成する(レイアウト, シェーダー.コード(), c"computeMain")
 }
 
-fn 局所可視性のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
+fn try_局所可視性のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
     let セット一覧 = [セットレイアウト];
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(即時定数バイト数)];
     let 生成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セット一覧).push_constant_ranges(&範囲一覧);

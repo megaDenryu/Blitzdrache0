@@ -12,7 +12,7 @@ use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 
-pub(super) fn 粒子描画パイプラインを組み立てる(
+pub(super) fn try_粒子描画パイプラインを組み立てる(
     device: &ash::Device,
     カラー形式: vk::Format,
     深度形式: vk::Format,
@@ -64,5 +64,5 @@ pub(super) fn 粒子描画パイプラインを組み立てる(
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
 
-    finish::パイプラインを取り出す(device, layout, 生成結果)
+    finish::try_パイプラインを取り出す(device, layout, 生成結果)
 }

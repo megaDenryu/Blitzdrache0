@@ -20,14 +20,14 @@ use candidate::選定候補;
 /// 基礎要件(グラフィックス描画とサーフェス提示、dynamicRendering・synchronization2・shaderDrawParameters)と
 /// ディスクリプタ索引の最低機能要件とテクスチャのブロック圧縮と立方体の配列画像への対応をすべて満たす物理デバイスを選ぶ。
 /// 満たす候補の中ではdiscrete GPUを優先する。
-pub(in crate::vulkan) fn 物理デバイスとキューファミリを選定する(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR) -> Result<(vk::PhysicalDevice, u32), レンダラーError> {
+pub(in crate::vulkan) fn try_物理デバイスとキューファミリを選定する(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR) -> Result<(vk::PhysicalDevice, u32), レンダラーError> {
     // 安全性: instanceは生成済みで、この呼び出しの間有効であることを呼び出し元が保証する。
     let 一覧 = unsafe { instance.enumerate_physical_devices()? };
 
     let mut 適合一覧: Vec<(vk::PhysicalDevice, u32)> = Vec::new();
     let mut 候補一覧: Vec<選定候補> = Vec::new();
     for 物理デバイス in 一覧 {
-        let 探索結果 = base_requirement::find満たすキューファミリ(instance, surface_loader, surface, 物理デバイス)?;
+        let 探索結果 = base_requirement::try_find満たすキューファミリ(instance, surface_loader, surface, 物理デバイス)?;
         let Some(キューファミリ) = 探索結果 else {
             continue;
         };
@@ -35,7 +35,7 @@ pub(in crate::vulkan) fn 物理デバイスとキューファミリを選定す�
         適合一覧.push((物理デバイス, キューファミリ));
     }
 
-    let 選んだ添字 = choose::選ぶ(&候補一覧)?;
+    let 選んだ添字 = choose::try_選ぶ(&候補一覧)?;
     let Some(&(物理デバイス, キューファミリ)) = 適合一覧.get(選んだ添字) else {
         panic!("選んだ候補の添字{選んだ添字}が適合一覧の外を指した(候補と適合ハンドルを同じ走査で1件ずつ積む不変条件が破れている)");
     };

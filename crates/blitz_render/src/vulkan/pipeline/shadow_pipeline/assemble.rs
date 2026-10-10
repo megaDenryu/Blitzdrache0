@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use super::finish::パイプラインを取り出す;
+use super::finish::try_パイプラインを取り出す;
 use super::vertex_input;
 use crate::error::レンダラーError;
 
@@ -15,7 +15,7 @@ const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 const 深度バイアス定数項: f32 = 1.25;
 const 深度バイアス傾き項: f32 = 1.75;
 
-pub(super) fn シャドウの固定機能を組み立てる(
+pub(super) fn try_シャドウの固定機能を組み立てる(
     device: &ash::Device,
     深度形式: vk::Format,
     標本数: vk::SampleCountFlags,
@@ -70,5 +70,5 @@ pub(super) fn シャドウの固定機能を組み立てる(
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
 
-    パイプラインを取り出す(生成結果)
+    try_パイプラインを取り出す(生成結果)
 }

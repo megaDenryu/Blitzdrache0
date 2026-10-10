@@ -24,7 +24,7 @@ impl 書き換えバッファ {
         self.バッファ.バッファのハンドル()
     }
 
-    pub(super) fn 書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
+    pub(super) fn try_書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
         self.バッファ.try_ホスト可視の中身を書き換える(device, バイト列)
     }
 

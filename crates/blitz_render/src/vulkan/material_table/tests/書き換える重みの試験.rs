@@ -12,7 +12,7 @@ use crate::render_object_material::{個体変換列, 描画対象素材, 材質�
 use crate::render_scene_material::重みの画像を書き換える描画対象の宣言;
 use crate::texture_material::{テクスチャ用途, テクスチャ素材};
 use crate::vertex::頂点;
-use crate::vulkan::material_table::generation_build::資源表世代を構築する;
+use crate::vulkan::material_table::generation_build::try_資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
 use crate::vulkan::material_table::registration::材質登録簿;
 use crate::vulkan::material_table::texture_role::材質テクスチャ役割;
@@ -71,7 +71,7 @@ fn 宣言した描画対象の重みは構築した世代の別の画像へ解�
     assert_eq!(登録簿.書き換える重みのテクスチャid一覧(宣言していない対象).count(), 0, "宣言していない描画対象は1件も返さない");
 
     let mut 供給元 = 検査用供給元::常に成功する();
-    let 世代 = 資源表世代を構築する(&mut 供給元, 資源表世代ID::最初(), 余裕のあるレイアウト容量(), &登録簿.梱包対象を並べる()).unwrap();
+    let 世代 = try_資源表世代を構築する(&mut 供給元, 資源表世代ID::最初(), 余裕のあるレイアウト容量(), &登録簿.梱包対象を並べる()).unwrap();
     let 宣言していない重み = 登録簿.梱包対象を並べる()[1].役割の指定(材質テクスチャ役割::地表の層の重み).unwrap().テクスチャid();
     let 書き換える画像 = 世代.テクスチャidの画像(テクスチャid一覧[0]).unwrap();
     assert_ne!(Some(書き換える画像), 世代.テクスチャidの画像(宣言していない重み), "書き換える重みの画像は宣言していない重みの画像と別である");

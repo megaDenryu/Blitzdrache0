@@ -76,10 +76,10 @@ impl スロット資源 {
         }
     }
 
-    pub(super) fn 書き込む(&self, device: &ash::Device, バイト列: &照明問い合わせのバイト列) -> Result<(), レンダラーError> {
-        self.ヘッダ.書き込む(device, &バイト列.ヘッダ)?;
-        self.方向光列.書き込む(device, &バイト列.方向光列)?;
-        self.局所光列.書き込む(device, &バイト列.局所光列)
+    pub(super) fn try_書き込む(&self, device: &ash::Device, バイト列: &照明問い合わせのバイト列) -> Result<(), レンダラーError> {
+        self.ヘッダ.try_書き込む(device, &バイト列.ヘッダ)?;
+        self.方向光列.try_書き込む(device, &バイト列.方向光列)?;
+        self.局所光列.try_書き込む(device, &バイト列.局所光列)
     }
 
     /// 注意: ディスクリプタセットの解放はプールの破棄が暗黙に行うため、ここではバッファだけを破棄する。

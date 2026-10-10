@@ -26,7 +26,7 @@ impl 空中遠近合成パイプライン {
     /// `カラー形式`はシーンと同じ色アタッチメント(ポスト処理があればHDR中間画像)の形式である。
     /// `ディスクリプタlayout一覧`はset0から順に並べたレイアウトである。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
-        create::空中遠近合成パイプラインを生成する(確保係, カラー形式, ディスクリプタlayout一覧, シェーダー)
+        create::try_空中遠近合成パイプラインを生成する(確保係, カラー形式, ディスクリプタlayout一覧, シェーダー)
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {

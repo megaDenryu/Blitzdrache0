@@ -17,7 +17,7 @@ use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::pipeline::描画の標本数;
 use crate::vulkan::shadow_map::シャドウマップ形式;
 
-use super::build_tables::{三族の表, 三族の表を構築する};
+use super::build_tables::{三族の表, try_三族の表を構築する};
 use super::layouts::材質描画族のレイアウト;
 use super::lighting_binding_layout::照明束縛レイアウト;
 use super::render_target::描画先の一意化;
@@ -37,7 +37,7 @@ impl 材質描画族パイプライン台帳 {
             シャドウの描画先: 描画先の一意化::深度だけへ描く(シャドウマップ形式, 描画の標本数),
             深度プリパスの描画先: 描画先の一意化::深度だけへ描く(深度形式, 描画の標本数),
         };
-        match 三族の表を構築する(確保係, &レイアウト, シェーダー, &成分) {
+        match try_三族の表を構築する(確保係, &レイアウト, シェーダー, &成分) {
             Ok(表) => Ok(成分.台帳へ組み上げる(レイアウト, 表)),
             Err(誤り) => {
                 レイアウト.破棄する(device);

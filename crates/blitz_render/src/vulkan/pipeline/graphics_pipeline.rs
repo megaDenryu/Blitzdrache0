@@ -22,7 +22,7 @@ pub(crate) enum 頂点属性選択 {
 }
 
 #[allow(clippy::too_many_arguments)]
-pub(super) fn 色パスの固定機能を組み立てる(
+pub(super) fn try_色パスの固定機能を組み立てる(
     device: &ash::Device,
     カラー形式: vk::Format,
     深度形式: vk::Format,
@@ -74,5 +74,5 @@ pub(super) fn 色パスの固定機能を組み立てる(
     // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
 
-    finish::パイプラインを取り出す(生成結果)
+    finish::try_パイプラインを取り出す(生成結果)
 }

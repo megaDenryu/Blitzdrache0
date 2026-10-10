@@ -6,11 +6,11 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 
-pub(super) fn find満たすキューファミリ(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR, 物理デバイス: vk::PhysicalDevice) -> Result<Option<u32>, レンダラーError> {
+pub(super) fn try_find満たすキューファミリ(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR, 物理デバイス: vk::PhysicalDevice) -> Result<Option<u32>, レンダラーError> {
     if !機能要件を満たすか(instance, 物理デバイス) {
         return Ok(None);
     }
-    find適合キューファミリ(instance, surface_loader, surface, 物理デバイス)
+    try_find適合キューファミリ(instance, surface_loader, surface, 物理デバイス)
 }
 
 fn 機能要件を満たすか(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> bool {
@@ -25,7 +25,7 @@ fn 機能要件を満たすか(instance: &ash::Instance, 物理デバイス: vk:
     vulkan11機能.shader_draw_parameters == vk::TRUE && vulkan13機能.dynamic_rendering == vk::TRUE && vulkan13機能.synchronization2 == vk::TRUE
 }
 
-fn find適合キューファミリ(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR, 物理デバイス: vk::PhysicalDevice) -> Result<Option<u32>, レンダラーError> {
+fn try_find適合キューファミリ(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR, 物理デバイス: vk::PhysicalDevice) -> Result<Option<u32>, レンダラーError> {
     // 安全性: instance・物理デバイスは列挙済みで有効。
     let キューファミリ一覧 = unsafe { instance.get_physical_device_queue_family_properties(物理デバイス) };
 

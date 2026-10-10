@@ -27,8 +27,8 @@ pub(crate) struct 局所可視性のディスクリプタ {
 
 impl 局所可視性のディスクリプタ {
     pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
-        let レイアウト = 局所可視性のセットレイアウトを作る(device)?;
-        match プールから割り当てる(device, &レイアウト) {
+        let レイアウト = try_局所可視性のセットレイアウトを作る(device)?;
+        match try_プールから割り当てる(device, &レイアウト) {
             Ok((pool, セット)) => Ok(Self { レイアウト, pool, セット }),
             Err(誤り) => {
                 レイアウト.破棄する(device);
@@ -54,11 +54,11 @@ impl 局所可視性のディスクリプタ {
     }
 }
 
-fn 局所可視性のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
+fn try_局所可視性のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
     束縛の宣言.try_セットレイアウトを確保する(device)
 }
 
-fn プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<3>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<3>), レンダラーError> {
+fn try_プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<3>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<3>), レンダラーError> {
     let 大きさ一覧 = 束縛の宣言.プールの内訳(1);
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&大きさ一覧);
     // 安全性: deviceは生成済みで有効。

@@ -10,7 +10,7 @@ use super::candidate::選定候補;
 use crate::error::device_requirement::機材別のディスクリプタ索引機能不足;
 use crate::error::デバイス要件Error;
 
-pub(crate) fn 選ぶ(候補一覧: &[選定候補]) -> Result<usize, デバイス要件Error> {
+pub(crate) fn try_選ぶ(候補一覧: &[選定候補]) -> Result<usize, デバイス要件Error> {
     let 索引に対応する候補: Vec<&選定候補> = 候補一覧.iter().filter(|候補| 候補.索引の最低要件を満たすか()).collect();
     if 索引に対応する候補.is_empty() {
         return Err(索引の不足を報告する(候補一覧));

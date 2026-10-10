@@ -10,7 +10,7 @@
 
 use crate::error::材質資源表Error;
 use crate::vulkan::material_table::generation::資源表世代;
-use crate::vulkan::material_table::generation_build::資源表世代を構築する;
+use crate::vulkan::material_table::generation_build::try_資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
 use crate::vulkan::material_table::material_id::大域材質ID;
 use crate::vulkan::material_table::pack_input::梱包対象材質;
@@ -35,13 +35,13 @@ fn 赤の材質(赤: f32) -> 梱包対象材質<'static> {
 type 検査用世代 = 資源表世代<u32, ()>;
 
 fn 世代を作る(供給元: &mut 検査用供給元, 番号: u32, 赤: f32) -> 検査用世代 {
-    let 世代id = if 番号 == 1 { 資源表世代ID::最初() } else { 資源表世代ID::最初().次を作る().unwrap() };
-    資源表世代を構築する(供給元, 世代id, 余裕のあるレイアウト容量(), &[赤の材質(赤)]).unwrap()
+    let 世代id = if 番号 == 1 { 資源表世代ID::最初() } else { 資源表世代ID::最初().try_次を作る().unwrap() };
+    try_資源表世代を構築する(供給元, 世代id, 余裕のあるレイアウト容量(), &[赤の材質(赤)]).unwrap()
 }
 
 fn 赤成分を読む(世代: &検査用世代) -> f32 {
-    let 参照 = 世代.解決する(大域材質ID::new(1)).unwrap();
-    let 添字 = 世代.描画へ渡す解決(参照).unwrap().レコード添字();
+    let 参照 = 世代.try_解決する(大域材質ID::new(1)).unwrap();
+    let 添字 = 世代.try_描画へ渡す解決(参照).unwrap().レコード添字();
     世代.レコード(添字).expect("解決した添字はその世代のレコードを指す").ベースカラー係数()[0]
 }
 
@@ -62,7 +62,7 @@ fn 旧世代で解決した参照を新世代は受け取らない() {
     let mut 供給元 = 検査用供給元::常に成功する();
     let 旧世代 = 世代を作る(&mut 供給元, 1, 0.25);
     let 新世代 = 世代を作る(&mut 供給元, 2, 0.75);
-    let 旧参照 = 旧世代.解決する(大域材質ID::new(1)).unwrap();
-    let 誤り = 新世代.描画へ渡す解決(旧参照).expect_err("旧世代の参照は新世代では通らない");
+    let 旧参照 = 旧世代.try_解決する(大域材質ID::new(1)).unwrap();
+    let 誤り = 新世代.try_描画へ渡す解決(旧参照).expect_err("旧世代の参照は新世代では通らない");
     assert!(matches!(誤り, 材質資源表Error::異世代の混在 { 参照の世代: 1, 束縛する世代: 2 }));
 }

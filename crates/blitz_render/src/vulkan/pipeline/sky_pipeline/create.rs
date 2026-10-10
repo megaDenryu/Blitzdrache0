@@ -9,7 +9,7 @@ use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 空パイプラインを生成する(
+pub(super) fn try_空パイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     カラー形式: vk::Format,
     深度形式: vk::Format,
@@ -27,7 +27,7 @@ pub(super) fn 空パイプラインを生成する(
         }
     };
 
-    let 結果 = assemble::空パイプラインの固定機能を組み立てる(device, カラー形式, 深度形式, ディスクリプタlayout一覧, 頂点モジュール, 画素段モジュール);
+    let 結果 = assemble::try_空パイプラインの固定機能を組み立てる(device, カラー形式, 深度形式, ディスクリプタlayout一覧, 頂点モジュール, 画素段モジュール);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {

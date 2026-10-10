@@ -25,7 +25,7 @@ impl 空パイプライン {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式
     ) -> Result<Self, レンダラーError> {
-        create::空パイプラインを生成する(確保係, カラー形式, 深度形式, ディスクリプタlayout一覧, シェーダー)
+        create::try_空パイプラインを生成する(確保係, カラー形式, 深度形式, ディスクリプタlayout一覧, シェーダー)
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {

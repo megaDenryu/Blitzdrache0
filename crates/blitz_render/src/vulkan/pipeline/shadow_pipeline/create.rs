@@ -8,7 +8,7 @@ use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(in crate::vulkan::pipeline) fn シャドウパイプラインを生成する(
+pub(in crate::vulkan::pipeline) fn try_シャドウパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     深度形式: vk::Format,
     標本数: vk::SampleCountFlags,
@@ -26,7 +26,7 @@ pub(in crate::vulkan::pipeline) fn シャドウパイプラインを生成する
         }
     };
 
-    let 結果 = assemble::シャドウの固定機能を組み立てる(device, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール);
+    let 結果 = assemble::try_シャドウの固定機能を組み立てる(device, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {

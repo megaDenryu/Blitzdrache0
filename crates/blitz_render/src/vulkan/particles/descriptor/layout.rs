@@ -21,6 +21,6 @@ pub(super) const 束縛の宣言: 宣言した束縛List<2> = 宣言した束縛
     ),
 ]);
 
-pub(super) fn 生成する(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
+pub(super) fn try_生成する(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
     束縛の宣言.try_セットレイアウトを確保する(device)
 }

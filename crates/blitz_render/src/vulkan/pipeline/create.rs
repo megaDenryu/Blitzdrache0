@@ -10,7 +10,7 @@ use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 #[allow(clippy::too_many_arguments)]
-pub(super) fn グラフィックスパイプラインを生成する(
+pub(super) fn try_グラフィックスパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     カラー形式: vk::Format,
     深度形式: vk::Format,
@@ -31,7 +31,7 @@ pub(super) fn グラフィックスパイプラインを生成する(
         }
     };
 
-    let 結果 = graphics_pipeline::色パスの固定機能を組み立てる(device, カラー形式, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
+    let 結果 = graphics_pipeline::try_色パスの固定機能を組み立てる(device, カラー形式, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {

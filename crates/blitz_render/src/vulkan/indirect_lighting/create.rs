@@ -15,7 +15,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::derived_environment::{派生表現のシェーダー, 派生表現の解像度, 派生表現の資源};
 use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境の資源};
 
-pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<遠方環境の照明資源, レンダラーError> {
+pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<遠方環境の照明資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 遠方環境 = 遠方環境の資源::try_new(確保係, 遠方環境の解像度::default(), 借りる束縛先, &シェーダー.遠方環境)?;
     let 派生 = 派生表現の資源::try_new(

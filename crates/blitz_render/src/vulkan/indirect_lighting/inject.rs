@@ -15,7 +15,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 impl 遠方環境の照明資源 {
     /// 検収専用の入口。3つの派生表現の中身を解析入力で置き換え、以降のフレームで焼き上げを止める。
     /// 呼ばれるのはレンダラー生成の直後の1回だけであり、2度目の注入は前のバッファを取り違えないよう拒む。
-    pub(crate) fn 解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の解析入力) -> Result<(), レンダラーError> {
+    pub(crate) fn try_解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の解析入力) -> Result<(), レンダラーError> {
         if self.注入.is_some() {
             return Err(間接照明Error::from(遠方環境の解析入力Error::二重注入).into());
         }
@@ -25,7 +25,7 @@ impl 遠方環境の照明資源 {
     }
 
     /// 検収専用の入口。遠方環境の立方体画像と反射率積分表を与えた値で置き換え、拡散照度と鏡面畳込みは生成側に焼かせる。
-    pub(crate) fn 焼かせる解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の焼かせる解析入力) -> Result<(), レンダラーError> {
+    pub(crate) fn try_焼かせる解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の焼かせる解析入力) -> Result<(), レンダラーError> {
         if self.注入.is_some() {
             return Err(間接照明Error::from(遠方環境の解析入力Error::二重注入).into());
         }

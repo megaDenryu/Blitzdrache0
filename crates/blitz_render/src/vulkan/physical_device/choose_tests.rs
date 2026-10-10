@@ -6,12 +6,12 @@
 
 use super::candidate::選定候補;
 use super::candidate_fixture::候補;
-use super::choose::選ぶ;
+use super::choose::try_選ぶ;
 use crate::error::{ディスクリプタ索引機能項目, デバイス要件Error};
 use crate::vulkan::descriptor_indexing::ディスクリプタ索引機能;
 
 fn 不足内訳を取り出す(候補一覧: &[選定候補]) -> Vec<(String, Vec<ディスクリプタ索引機能項目>)> {
-    match 選ぶ(候補一覧) {
+    match try_選ぶ(候補一覧) {
         Ok(添字) => panic!("失敗するはずの候補一覧で添字{添字}が選ばれた"),
         Err(デバイス要件Error::ディスクリプタ索引機能不足(内訳一覧)) => 内訳一覧.iter().map(|内訳| (内訳.機材名().to_string(), 内訳.不足一覧().to_vec())).collect(),
         Err(誤り) => panic!("候補別の不足以外のエラーが返った: {誤り}"),
@@ -21,26 +21,26 @@ fn 不足内訳を取り出す(候補一覧: &[選定候補]) -> Vec<(String, Ve
 #[test]
 fn 先頭候補が索引の機能を欠くなら対応する次の候補を選ぶ() {
     let 候補一覧 = [候補(0, "統合GPU", false, false), 候補(1, "別の統合GPU", false, true)];
-    assert_eq!(選ぶ(&候補一覧).ok(), Some(1));
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
 }
 
 #[test]
 fn 索引に対応する候補の中でdiscreteを優先する() {
     let 候補一覧 = [候補(0, "統合GPU", false, true), 候補(1, "discrete GPU", true, true)];
-    assert_eq!(選ぶ(&候補一覧).ok(), Some(1));
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
 }
 
 /// discreteが索引の機能を欠く機材でも、対応する統合GPUがあるなら起動できなければならない。
 #[test]
 fn discreteが索引の機能を欠くなら対応する非discreteの候補を選ぶ() {
     let 候補一覧 = [候補(0, "discrete GPU", true, false), 候補(1, "統合GPU", false, true)];
-    assert_eq!(選ぶ(&候補一覧).ok(), Some(1));
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
 }
 
 #[test]
 fn 対応候補が非discreteだけなら先頭を選ぶ() {
     let 候補一覧 = [候補(0, "統合GPU", false, true), 候補(1, "別の統合GPU", false, true)];
-    assert_eq!(選ぶ(&候補一覧).ok(), Some(0));
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(0));
 }
 
 #[test]
@@ -57,12 +57,12 @@ fn 全候補が索引の機能を欠くと候補別の不足を報告する() {
 
 #[test]
 fn 基礎要件を満たす候補が無ければ適合物理デバイスなしになる() {
-    assert!(matches!(選ぶ(&[]), Err(デバイス要件Error::適合物理デバイスなし)));
+    assert!(matches!(try_選ぶ(&[]), Err(デバイス要件Error::適合物理デバイスなし)));
 }
 
 #[test]
 fn 全候補が欠けたときのメッセージに機材名と機能名が並ぶ() {
-    let 文言 = 選ぶ(&[候補(0, "discrete GPU", true, false)]).err().map(|誤り| 誤り.to_string()).unwrap_or_default();
+    let 文言 = try_選ぶ(&[候補(0, "discrete GPU", true, false)]).err().map(|誤り| 誤り.to_string()).unwrap_or_default();
     assert!(文言.contains("discrete GPU"), "実際のメッセージ: {文言}");
     assert!(文言.contains("shaderSampledImageArrayNonUniformIndexing"), "実際のメッセージ: {文言}");
 }

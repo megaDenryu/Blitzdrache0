@@ -9,7 +9,7 @@ use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 空中遠近合成パイプラインを生成する(
+pub(super) fn try_空中遠近合成パイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     カラー形式: vk::Format,
     ディスクリプタlayout一覧: &[vk::DescriptorSetLayout],
@@ -26,7 +26,7 @@ pub(super) fn 空中遠近合成パイプラインを生成する(
         }
     };
 
-    let 結果 = assemble::空中遠近合成の固定機能を組み立てる(device, カラー形式, ディスクリプタlayout一覧, 頂点モジュール, 画素段モジュール);
+    let 結果 = assemble::try_空中遠近合成の固定機能を組み立てる(device, カラー形式, ディスクリプタlayout一覧, 頂点モジュール, 画素段モジュール);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {
