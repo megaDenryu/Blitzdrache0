@@ -19,7 +19,7 @@ pub(super) struct 受理の破れの数え {
 }
 
 impl 受理の破れの数え {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             積まなかった点の残差: 0,
             積んだ接線の行の残差: 0,

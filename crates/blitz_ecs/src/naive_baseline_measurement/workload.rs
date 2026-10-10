@@ -14,7 +14,7 @@ use crate::naive_baseline_samples::{見本の位置, 見本の小さな状態};
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
 pub(super) fn 生成と破棄の所要時間を測る(個体数: u32) -> Duration {
-    let mut 台帳 = 生存台帳::new();
+    let mut 台帳 = 生存台帳::default();
     let mut 反映と破棄が通った回数 = 0_u32;
     let 開始 = Instant::now();
     for _ in 0..個体数 {
@@ -69,7 +69,7 @@ pub(super) fn 追加と削除の所要時間を測る(個体数: u32) -> Duratio
 }
 
 fn 生存する個体を用意する(個体数: u32) -> (生存台帳, Vec<ゲーム世界の実行時個体ID>) {
-    let mut 台帳 = 生存台帳::new();
+    let mut 台帳 = 生存台帳::default();
     let mut 個体一覧 = Vec::new();
     for _ in 0..個体数 {
         let 個体 = 台帳.実行時個体IDを発行する();

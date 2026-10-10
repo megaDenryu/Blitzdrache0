@@ -13,7 +13,7 @@ pub(super) enum 世代状態 {
 
 impl 世代状態 {
     pub(super) fn new() -> Self {
-        Self::有効(リセット世代::new())
+        Self::有効(リセット世代::default())
     }
 
     /// 次の世代へ進める。一度溢れたら溢れたまま留まり、以降のフレームで必ず失敗させる。

@@ -16,7 +16,7 @@ pub(super) struct 退避の理由の内訳 {
 }
 
 impl 退避の理由の内訳 {
-    fn 零から始める() -> Self {
+    fn default() -> Self {
         Self { 理由ごとの延べ数: BTreeMap::new() }
     }
 
@@ -45,7 +45,7 @@ pub(in crate::contact::scene::numeric_contract_record::tolerance_dependence) fn 
     let 本数 = 分類を見る刻み数 * 場合.変更.一刻みの細分数();
     let mut 場面 = 場合.場面を適用規則で組む(適用規則);
     let 初めの重心 = 場面.箱の配置.重心の位置();
-    let mut 内訳 = 退避の理由の内訳::零から始める();
+    let mut 内訳 = 退避の理由の内訳::default();
     for 番号 in 0..本数 {
         let 記録 = 場面.記録しながら一細分進める(番号, &条件, false);
         for (_, 読み取り) in &記録.解けなかった連立方程式 {

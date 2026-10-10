@@ -34,7 +34,7 @@ pub(in crate::contact) struct 増分と不確かさの率の広がり {
 }
 
 impl 増分と不確かさの率の広がり {
-    pub(in crate::contact) fn 零から始める() -> Self {
+    pub(in crate::contact) fn default() -> Self {
         Self {
             数えた求解の数: 0,
             不確かさの率の度数: 桁ごとの度数::範囲から始める(-8, 10),

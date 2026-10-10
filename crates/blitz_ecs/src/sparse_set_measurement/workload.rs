@@ -13,7 +13,7 @@ use crate::population::ゲーム世界の個体群;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
 pub(super) fn 一体ずつの生成と破棄の所要時間を測る(個体数: u32) -> Duration {
-    let mut 個体群 = ゲーム世界の個体群::new();
+    let mut 個体群 = ゲーム世界の個体群::default();
     let mut 予約 = 構造変更の予約::new();
     let 開始 = Instant::now();
     for _ in 0..個体数 {
@@ -27,7 +27,7 @@ pub(super) fn 一体ずつの生成と破棄の所要時間を測る(個体数: 
 }
 
 pub(super) fn まとめての生成と破棄の所要時間を測る(個体数: u32) -> Duration {
-    let mut 個体群 = ゲーム世界の個体群::new();
+    let mut 個体群 = ゲーム世界の個体群::default();
     let mut 予約 = 構造変更の予約::new();
     let 開始 = Instant::now();
     let 個体一覧 = 位置を持つ個体を用意する(&mut 個体群, &mut 予約, 個体数);
@@ -39,7 +39,7 @@ pub(super) fn まとめての生成と破棄の所要時間を測る(個体数: 
 }
 
 pub(super) fn 一つの型の走査の所要時間を測る(個体数: u32) -> Duration {
-    let mut 個体群 = ゲーム世界の個体群::new();
+    let mut 個体群 = ゲーム世界の個体群::default();
     let mut 予約 = 構造変更の予約::new();
     let _個体一覧 = 位置を持つ個体を用意する(&mut 個体群, &mut 予約, 個体数);
     let 借り = 個体群.一型を読む借り::<見本の位置>();
@@ -54,7 +54,7 @@ pub(super) fn 一つの型の走査の所要時間を測る(個体数: u32) -> D
 }
 
 pub(super) fn 二つの型の問い合わせの所要時間を測る(個体数: u32) -> Duration {
-    let mut 個体群 = ゲーム世界の個体群::new();
+    let mut 個体群 = ゲーム世界の個体群::default();
     let mut 予約 = 構造変更の予約::new();
     let 個体一覧 = 位置を持つ個体を用意する(&mut 個体群, &mut 予約, 個体数);
     小さな状態を1つ飛ばしで足す(&mut 個体群, &mut 予約, &個体一覧);
@@ -70,7 +70,7 @@ pub(super) fn 二つの型の問い合わせの所要時間を測る(個体数: 
 }
 
 pub(super) fn 追加と削除の所要時間を測る(個体数: u32) -> Duration {
-    let mut 個体群 = ゲーム世界の個体群::new();
+    let mut 個体群 = ゲーム世界の個体群::default();
     let mut 予約 = 構造変更の予約::new();
     let 個体一覧 = 位置を持つ個体を用意する(&mut 個体群, &mut 予約, 個体数);
     let 開始 = Instant::now();

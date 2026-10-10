@@ -8,7 +8,7 @@ use crate::naive_baseline_samples::見本の位置;
 use crate::runtime_entity_id::ゲーム世界の実行時個体ID;
 
 fn 個体を用意する(個体数: usize) -> (生存台帳, Vec<ゲーム世界の実行時個体ID>) {
-    let mut 台帳 = 生存台帳::new();
+    let mut 台帳 = 生存台帳::default();
     let 個体一覧 = (0..個体数).map(|_| 台帳.実行時個体IDを発行する()).collect();
     (台帳, 個体一覧)
 }
@@ -39,7 +39,7 @@ fn 同じ個体への2つ目の追加は型付きエラーで返る() {
 
 #[test]
 fn 世代の違う古い個体の値は不在になる() {
-    let mut 台帳 = 生存台帳::new();
+    let mut 台帳 = 生存台帳::default();
     let 古い個体 = 台帳.実行時個体IDを発行する();
     let mut 置き場 = 個体構成要素の置き場::new();
     assert_eq!(置き場.try_追加する(古い個体, 見本の位置::new([1.0, 1.0, 1.0])), Ok(()));

@@ -20,7 +20,7 @@ pub(super) struct 接触解法の候補点を積む器<特徴の識別: Copy> {
 }
 
 impl<特徴の識別: Copy> 接触解法の候補点を積む器<特徴の識別> {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             候補点: [None; 接触点の上限], 件数: 0
         }

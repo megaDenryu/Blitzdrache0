@@ -19,7 +19,7 @@ pub struct 生存台帳 {
 
 impl 生存台帳 {
     /// 個体を1つも持たない台帳を作る。
-    pub fn new() -> Self {
+    pub fn default() -> Self {
         Self {
             スロット一覧: Vec::new(),
             空きスロットの添字一覧: Vec::new(),

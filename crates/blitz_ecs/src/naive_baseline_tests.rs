@@ -7,7 +7,7 @@ use crate::naive_baseline_samples::{見本の位置, 見本の小さな状態};
 
 #[test]
 fn 素朴な置き場の追加と取得と削除と二つの型の走査が正しい() {
-    let mut 台帳 = 生存台帳::new();
+    let mut 台帳 = 生存台帳::default();
     let 甲 = 台帳.実行時個体IDを発行する();
     let 乙 = 台帳.実行時個体IDを発行する();
 

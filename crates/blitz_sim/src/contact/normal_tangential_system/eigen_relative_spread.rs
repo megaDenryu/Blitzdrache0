@@ -27,7 +27,7 @@ pub(in crate::contact) struct 固有値を最大で割った相対値の広が�
 }
 
 impl 固有値を最大で割った相対値の広がり {
-    pub(in crate::contact) fn 零から始める() -> Self {
+    pub(in crate::contact) fn default() -> Self {
         Self {
             数えた求解の数: 0,
             桁ごとの度数: 桁ごとの度数::範囲から始める(いちばん低い桁の下端の十の冪, 数える桁の本数),

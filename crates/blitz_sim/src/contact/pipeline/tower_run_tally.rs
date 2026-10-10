@@ -22,7 +22,7 @@ pub(super) struct 塔の走行の数え {
 }
 
 impl 塔の走行の数え {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             休止に至った刻み: None,
             錨を置き直した拘束の延べ数: 0,

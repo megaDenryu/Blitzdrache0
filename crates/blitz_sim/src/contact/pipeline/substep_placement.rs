@@ -72,7 +72,7 @@ pub(super) struct 細分の予測の結果 {
 }
 
 impl 細分の予測の結果 {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             動的剛体一覧: Vec::new(),
             接触点集合を作る配置一覧: Vec::new(),

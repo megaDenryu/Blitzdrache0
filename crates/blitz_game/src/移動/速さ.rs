@@ -21,7 +21,7 @@ impl M不変Data for 速さの規則 {}
 impl MStateMachineReadOnlyInput for 速さの規則 {}
 
 impl 速さの規則 {
-    pub fn 初版の値で生成する() -> Self {
+    pub fn default() -> Self {
         Self {
             歩く速さ: メートル毎秒::new(初版の歩く速さメートル毎秒),
             走る速さ: メートル毎秒::new(初版の走る速さメートル毎秒),

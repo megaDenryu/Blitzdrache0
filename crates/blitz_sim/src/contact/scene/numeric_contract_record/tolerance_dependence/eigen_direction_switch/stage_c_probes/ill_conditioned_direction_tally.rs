@@ -20,7 +20,7 @@ pub(super) struct 条件の悪い向きの集まり {
 }
 
 impl 条件の悪い向きの集まり {
-    pub(super) fn 零から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             延べ本数: 0,
             剛体へ入る並進の並び: Vec::new(),

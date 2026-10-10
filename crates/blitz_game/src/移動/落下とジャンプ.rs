@@ -19,7 +19,7 @@ impl M不変Data for 落下とジャンプの規則 {}
 impl MStateMachineReadOnlyInput for 落下とジャンプの規則 {}
 
 impl 落下とジャンプの規則 {
-    pub fn 初版の値で生成する() -> Self {
+    pub fn default() -> Self {
         Self {
             重力の加速度: メートル毎秒毎秒::new(初版の重力の加速度メートル毎秒毎秒),
             落下の速さの上限: メートル毎秒::new(初版の落下の速さの上限メートル毎秒),

@@ -53,7 +53,7 @@ pub(super) struct 切り抜き中の多角形<参照側の特徴: Copy, 入射�
 }
 
 impl<参照側の特徴: Copy, 入射側の特徴: Copy> 切り抜き中の多角形<参照側の特徴, 入射側の特徴> {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self { 頂点: [None; 接触点の上限], 件数: 0 }
     }
 

@@ -17,7 +17,7 @@ pub struct 直前の細分の接触島List {
 
 impl 直前の細分の接触島List {
     /// まだ1本も細分を回していない工程が持つ、空の分割。
-    pub fn 空から始める() -> Self {
+    pub fn default() -> Self {
         Self { 島一覧: Vec::new() }
     }
 

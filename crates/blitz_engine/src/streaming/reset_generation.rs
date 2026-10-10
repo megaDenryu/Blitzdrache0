@@ -8,7 +8,7 @@ pub struct リセット世代(u64);
 
 impl リセット世代 {
     /// リセットを一度も行っていない状態の世代。
-    pub fn new() -> Self {
+    pub fn default() -> Self {
         Self(0)
     }
 

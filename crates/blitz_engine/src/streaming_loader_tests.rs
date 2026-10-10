@@ -22,7 +22,7 @@ fn 版付きシーンをワーカーで読み台帳へ完了を接続する() {
     let mut 台帳 = チャンク台帳::empty();
     assert!(台帳.try_apply必要集合(&候補集合).is_ok());
     let 読込器 = 起動する();
-    let 世代 = リセット世代::new();
+    let 世代 = リセット世代::default();
     assert!(読込器.try_読込を要求する(チャンク, &id, &カタログ, 世代).is_ok());
     assert_eq!(台帳.try_読込を開始する(チャンク), Ok(()));
     let 完了 = 完了を待つ(&読込器);
@@ -45,7 +45,7 @@ fn 版付きシーンをワーカーで読み台帳へ完了を接続する() {
 fn 壊れた生成物と未登録idを型付きエラーにする() {
     let (パス, id, カタログ) = 試験ファイルを作る("broken", b"broken");
     let 読込器 = 起動する();
-    let 世代 = リセット世代::new();
+    let 世代 = リセット世代::default();
     assert!(読込器.try_読込を要求する(crate::チャンク座標::new(7, 0), &id, &カタログ, 世代).is_ok());
     assert!(matches!(完了を待つ(&読込器).try_結果(), Err(実行時シーンの読み込みError::形式不正(_))));
     let Ok(未登録) = アセットID::try_new("missing") else {
