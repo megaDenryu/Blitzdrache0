@@ -42,7 +42,7 @@ pub(super) struct 描画段階資源 {
     遠方環境の照明: Option<vulkan::indirect_lighting::遠方環境の照明資源>,          // 照明問い合わせ契約が遠方環境の選択肢のときだけ`Some`
     布シャドウ: Option<vulkan::cloth_shadow::布シャドウ資源>,                       // フレーム構成に布シミュレーションの処理位置があるときだけ`Some`
     合成深度の注入: Option<vulkan::depth_injection::合成深度の注入>,            // 検収が合成深度を据えた実行だけ`Some`
-    クラスタ選別: vulkan::cluster_light_assignment::クラスタ選別一式,               // クラスタの選別のコンピュートと、その生成側のセット
+    クラスタ選別: vulkan::cluster_light_assignment::クラスタ選別の資源,               // クラスタの選別のコンピュートと、その生成側のセット
     点光源の影: vulkan::pipeline::点光源の影のパイプライン,                         // 点光源の影の面ごとの記録パイプライン
     重ね描き: Option<vulkan::重ね描き::重ね描きの資源>,                             // フレーム構成に重ね描きの処理位置があるときだけ`Some`
 }

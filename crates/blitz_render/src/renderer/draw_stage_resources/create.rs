@@ -15,7 +15,7 @@ use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::cluster_light_assignment::クラスタ選別一式;
+use crate::vulkan::cluster_light_assignment::クラスタ選別の資源;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 照明問い合わせのバッファ組};
 
 /// 器を組み立てるのに要る材料一式。
@@ -40,7 +40,7 @@ pub(in crate::renderer) struct 生成要求<'a> {
 /// 選別を先に作るのは、この後に続く任意段階の資源に破棄をまとめて呼ぶ口が無く、後から作ると
 /// 任意段階の失敗で選別だけが漏れる経路と、選別の失敗で任意段階が漏れる経路のどちらかが必ず残るためである。
 pub(super) fn 生成する(要求: 生成要求<'_>) -> Result<描画段階資源, レンダラーエラー> {
-    let クラスタ選別 = クラスタ選別一式::try_new(要求.確保係, &要求.シェーダー.クラスタ選別, 要求.クラスタ選別が読むバッファ組一覧)?;
+    let クラスタ選別 = クラスタ選別の資源::try_new(要求.確保係, &要求.シェーダー.クラスタ選別, 要求.クラスタ選別が読むバッファ組一覧)?;
     let 点光源の影 = match vulkan::pipeline::点光源の影のパイプライン::try_new(要求.確保係, &要求.セットレイアウト.シャドウの並び(), &要求.シェーダー.点光源の影) {
         Ok(値) => 値,
         Err(誤り) => {
