@@ -54,7 +54,7 @@ impl 時間再構成のディスクリプタ {
 }
 
 fn 時間再構成のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
-    束縛の宣言.セットレイアウトを確保する(device)
+    束縛の宣言.try_セットレイアウトを確保する(device)
 }
 
 fn 時間再構成のプールを作ってセットを割り当てる(
@@ -66,7 +66,7 @@ fn 時間再構成のプールを作ってセットを割り当てる(
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(枚数).pool_sizes(&大きさ一覧);
     // 安全性: deviceは生成済みで有効。
     let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
-    match レイアウト.プールからセットを割り当てる(device, pool, 履歴の枚数) {
+    match レイアウト.try_プールからセットを割り当てる(device, pool, 履歴の枚数) {
         Ok(一覧) => match <[宣言から割り当てたセット<4>; 履歴の枚数]>::try_from(一覧) {
             Ok(セット一覧) => Ok((pool, セット一覧)),
             Err(_) => panic!("割り当てたセットの件数が履歴の枚数と一致しない"),

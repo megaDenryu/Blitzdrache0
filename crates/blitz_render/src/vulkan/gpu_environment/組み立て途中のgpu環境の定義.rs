@@ -26,7 +26,7 @@ impl 組み立て途中のGPU環境 {
     }
 
     // メッセンジャー→描画面→論理デバイスの順に作る。どの段で失敗しても、それまでに作った子とinstanceを破棄してから失敗を返す。
-    pub(super) fn 環境を完成させる(
+    pub(super) fn try_環境を完成させる(
         mut self,
         デバッグ有効か: bool,
         表示ハンドル: raw_window_handle::RawDisplayHandle,
@@ -35,16 +35,16 @@ impl 組み立て途中のGPU環境 {
         実表示計測要求: 実表示計測要求,
     ) -> Result<GPU環境, レンダラーError> {
         if デバッグ有効か {
-            let メッセンジャー = self.失敗したら片付ける(デバッグメッセンジャー::try_new(&self.entry, &self.instance, 検証カウンタ), None)?;
+            let メッセンジャー = self.try_失敗したら片付ける(デバッグメッセンジャー::try_new(&self.entry, &self.instance, 検証カウンタ), None)?;
             self.メッセンジャー = Some(メッセンジャー);
         }
-        let 描画面 = self.失敗したら片付ける(ウィンドウに結び付く描画面::try_new(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
-        let デバイス = self.失敗したら片付ける(選んだ物理デバイスと作った論理デバイス::選んで作る(&self.instance, &描画面, 実表示計測要求), Some(&描画面))?;
+        let 描画面 = self.try_失敗したら片付ける(ウィンドウに結び付く描画面::try_new(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
+        let デバイス = self.try_失敗したら片付ける(選んだ物理デバイスと作った論理デバイス::try_選んで作る(&self.instance, &描画面, 実表示計測要求), Some(&描画面))?;
         Ok(self.into完成した環境(描画面, デバイス))
     }
 
     // 失敗のときだけ、作った子とinstanceを破棄する。破棄した後のこの値は捨てられるだけであり、ash::Instanceは捨てられても何も呼ばない。
-    fn 失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーError>, 作った描画面: Option<&ウィンドウに結び付く描画面>) -> Result<値, レンダラーError> {
+    fn try_失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーError>, 作った描画面: Option<&ウィンドウに結び付く描画面>) -> Result<値, レンダラーError> {
         if 結果.is_err() {
             インスタンスの子とインスタンスを破棄する(&self.instance, self.メッセンジャー.as_ref(), 作った描画面);
         }

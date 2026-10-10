@@ -20,11 +20,11 @@ const 宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
     (束縛番号::new(2), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE),
 ]);
 
-pub(super) fn 遠方環境ディスクリプタのセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
-    宣言.セットレイアウトを確保する(device)
+pub(super) fn try_遠方環境ディスクリプタのセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
+    宣言.try_セットレイアウトを確保する(device)
 }
 
-pub(super) fn 遠方環境ディスクリプタのプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
+pub(super) fn try_遠方環境ディスクリプタのプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let セット数 = descriptor_common::セット数();
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);

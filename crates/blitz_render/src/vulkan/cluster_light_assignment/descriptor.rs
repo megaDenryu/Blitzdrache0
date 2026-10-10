@@ -21,15 +21,15 @@ pub(super) struct クラスタ選別のディスクリプタ {
 impl クラスタ選別のディスクリプタ {
     /// 呼び出しタイミング: レンダラー生成時の1回だけ。以降のフレームはセットを束縛するだけである。
     pub(super) fn try_new(device: &ash::Device, バッファ組一覧: &[照明問い合わせのバッファ組]) -> Result<Self, レンダラーError> {
-        let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
-        let pool = match pool::生成する(device, バッファ組一覧.len()) {
+        let レイアウト = 束縛の宣言.try_セットレイアウトを確保する(device)?;
+        let pool = match pool::try_生成する(device, バッファ組一覧.len()) {
             Ok(pool) => pool,
             Err(誤り) => {
                 レイアウト.破棄する(device);
                 return Err(誤り);
             }
         };
-        match レイアウト.プールからセットを割り当てる(device, pool, バッファ組一覧.len()) {
+        match レイアウト.try_プールからセットを割り当てる(device, pool, バッファ組一覧.len()) {
             Ok(スロットごとのセット) => {
                 for (セット, バッファ組) in スロットごとのセット.iter().zip(バッファ組一覧) {
                     バッファ組を結ぶ(device, セット, *バッファ組);

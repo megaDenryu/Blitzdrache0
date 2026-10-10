@@ -14,7 +14,7 @@ use crate::提示の方式の定義::提示の方式;
 impl 提示資源 {
     pub(in crate::renderer) fn try_new(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
         let device = 環境.device();
-        let swapchain = 環境.スワップチェーンを作る(要求寸法, None, 提示の方式)?;
+        let swapchain = 環境.try_スワップチェーンを作る(要求寸法, None, 提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::try_new(device, swapchain.画像数()) {
             Ok(値) => 値,
             Err(誤り) => {

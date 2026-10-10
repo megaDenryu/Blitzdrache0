@@ -18,7 +18,7 @@ pub(crate) struct 宣言から作ったセットレイアウト<const 本数: us
 }
 
 impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> {
-    pub(super) fn 確保する(device: &ash::Device, 宣言: 宣言した束縛List<本数>) -> Result<Self, レンダラーError> {
+    pub(super) fn try_確保する(device: &ash::Device, 宣言: 宣言した束縛List<本数>) -> Result<Self, レンダラーError> {
         let 束縛一覧 = 宣言.セットレイアウトの宣言();
         let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧);
         // 安全性: deviceは生成済みで有効。create_infoは本メソッド内で構築した値のみを参照する。
@@ -33,7 +33,7 @@ impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> 
 
     /// このレイアウトのセットを、呼び出し元が用意したプールから要求の数だけ取り出す。
     /// 前提: プールはこの宣言の`プールの内訳`で数えた容量を持つ。足りなければ割り当てが型付きの失敗として返る。
-    pub(crate) fn プールからセットを割り当てる(&self, device: &ash::Device, pool: vk::DescriptorPool, セット数: usize) -> Result<Vec<宣言から割り当てたセット<本数>>, レンダラーError> {
+    pub(crate) fn try_プールからセットを割り当てる(&self, device: &ash::Device, pool: vk::DescriptorPool, セット数: usize) -> Result<Vec<宣言から割り当てたセット<本数>>, レンダラーError> {
         if セット数 == 0 {
             return Ok(Vec::new());
         }
@@ -49,12 +49,12 @@ impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> 
 
     /// 進行中フレームスロットごとに1枚ずつセットを取り出す。スロットの数と割り当ての件数を1箇所で結び付けるため、
     /// スロットを増やしたときに件数だけが取り残されない。
-    pub(crate) fn 進行中フレームスロットごとのセットを割り当てる(
+    pub(crate) fn try_進行中フレームスロットごとのセットを割り当てる(
         &self,
         device: &ash::Device,
         pool: vk::DescriptorPool,
     ) -> Result<[宣言から割り当てたセット<本数>; 進行中フレーム数], レンダラーError> {
-        let 一覧 = self.プールからセットを割り当てる(device, pool, 進行中フレーム数)?;
+        let 一覧 = self.try_プールからセットを割り当てる(device, pool, 進行中フレーム数)?;
         match <[宣言から割り当てたセット<本数>; 進行中フレーム数]>::try_from(一覧) {
             Ok(組) => Ok(組),
             Err(_) => panic!("割り当てたセットの件数が進行中フレーム数と一致しない"),

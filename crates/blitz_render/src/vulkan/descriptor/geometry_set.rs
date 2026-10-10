@@ -35,7 +35,7 @@ impl<'書き込み> ジオメトリと可視のセットの書き込み先<'書�
     }
 }
 
-pub(super) fn レイアウトを生成する(device: &ash::Device) -> Result<vk::DescriptorSetLayout, レンダラーError> {
+pub(super) fn try_レイアウトを生成する(device: &ash::Device) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let 束縛一覧 = [頂点段のストレージバッファ束縛(個体レコードの束縛番号), 頂点段のストレージバッファ束縛(可視ID列の束縛番号)];
     let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧);
     // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。

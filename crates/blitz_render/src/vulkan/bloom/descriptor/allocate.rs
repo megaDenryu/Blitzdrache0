@@ -24,7 +24,7 @@ pub(in crate::vulkan::bloom) fn try_生成する(
     // 安全性: deviceは生成済みで有効。
     let pool = unsafe { device.create_descriptor_pool(&pool_info, None)? };
 
-    match 段ごとのセットを取り出す(device, pool, 単一読みレイアウト, 二読みレイアウト, 拡大段数) {
+    match try_段ごとのセットを取り出す(device, pool, 単一読みレイアウト, 二読みレイアウト, 拡大段数) {
         Ok(群) => Ok(群),
         Err(誤り) => {
             // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
@@ -35,15 +35,15 @@ pub(in crate::vulkan::bloom) fn try_生成する(
 }
 
 /// 単一読みを前処理1つと縮小の段数ぶん、二読みを拡大の段数ぶん取り出す。
-fn 段ごとのセットを取り出す(
+fn try_段ごとのセットを取り出す(
     device: &ash::Device,
     pool: vk::DescriptorPool,
     単一読みレイアウト: &宣言から作ったセットレイアウト<1>,
     二読みレイアウト: &宣言から作ったセットレイアウト<2>,
     拡大段数: usize,
 ) -> Result<光のにじみセット群, レンダラーError> {
-    let mut 単一読み一覧 = 単一読みレイアウト.プールからセットを割り当てる(device, pool, 1 + 拡大段数)?;
-    let 拡大セット一覧 = 二読みレイアウト.プールからセットを割り当てる(device, pool, 拡大段数)?;
+    let mut 単一読み一覧 = 単一読みレイアウト.try_プールからセットを割り当てる(device, pool, 1 + 拡大段数)?;
+    let 拡大セット一覧 = 二読みレイアウト.try_プールからセットを割り当てる(device, pool, 拡大段数)?;
     let 縮小セット一覧 = 単一読み一覧.split_off(1);
     let Some(前処理セット) = 単一読み一覧.into_iter().next() else {
         panic!("前処理のセットが1つも割り当てられなかった");

@@ -3,15 +3,15 @@
 
 use ash::vk;
 
-use super::vulkan_object::{段の配列ビューを作る, 画像を作る, 立方体ビューを作る};
+use super::vulkan_object::{try_段の配列ビューを作る, try_画像を作る, try_立方体ビューを作る};
 use super::派生の立方体画像;
 use crate::error::レンダラーError;
 use crate::gpu_memory_stats::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 派生の立方体画像を生成する(確保係: &GPU資源の確保係<'_>, 最詳細段の一辺: u32, 段数: u32) -> Result<派生の立方体画像, レンダラーError> {
+pub(super) fn try_派生の立方体画像を生成する(確保係: &GPU資源の確保係<'_>, 最詳細段の一辺: u32, 段数: u32) -> Result<派生の立方体画像, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let 画像 = 画像を作る(確保係, 最詳細段の一辺, 段数)?;
+    let 画像 = try_画像を作る(確保係, 最詳細段の一辺, 段数)?;
     let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
         Ok(memory) => memory,
         Err(誤り) => {
@@ -20,7 +20,7 @@ pub(super) fn 派生の立方体画像を生成する(確保係: &GPU資源の�
             return Err(誤り);
         }
     };
-    match 全ビューを作る(確保係, 画像, 段数) {
+    match try_全ビューを作る(確保係, 画像, 段数) {
         Ok((段ごとの配列ビュー, 立方体ビュー)) => Ok(派生の立方体画像 {
             画像,
             段ごとの配列ビュー,
@@ -39,16 +39,16 @@ pub(super) fn 派生の立方体画像を生成する(確保係: &GPU資源の�
 }
 
 /// 段ごとの配列ビューと全段の立方体ビューを順に作る。途中で失敗したら、それまでに作ったビューを片付ける。
-fn 全ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 段数: u32) -> Result<(Vec<vk::ImageView>, vk::ImageView), レンダラーError> {
+fn try_全ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 段数: u32) -> Result<(Vec<vk::ImageView>, vk::ImageView), レンダラーError> {
     let 段数の容量 = usize::try_from(段数).unwrap_or_else(|_| panic!("縮小段の数{段数}がusizeに収まらない"));
     let mut 段ごと = Vec::with_capacity(段数の容量);
     for 段 in 0..段数 {
-        match 段の配列ビューを作る(確保係, 画像, 段) {
+        match try_段の配列ビューを作る(確保係, 画像, 段) {
             Ok(ビュー) => 段ごと.push(ビュー),
             Err(誤り) => return Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, 誤り)),
         }
     }
-    match 立方体ビューを作る(確保係, 画像, 段数) {
+    match try_立方体ビューを作る(確保係, 画像, 段数) {
         Ok(立方体ビュー) => Ok((段ごと, 立方体ビュー)),
         Err(誤り) => Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, 誤り)),
     }

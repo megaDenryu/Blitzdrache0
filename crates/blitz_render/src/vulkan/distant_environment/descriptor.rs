@@ -36,7 +36,7 @@ pub(super) struct 遠方環境の束縛先<'a> {
 
 impl 遠方環境ディスクリプタ {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: 遠方環境の束縛先<'_>) -> Result<Self, レンダラーError> {
-        create::生成する(確保係, 束縛先)
+        create::try_生成する(確保係, 束縛先)
     }
 
     pub(super) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {

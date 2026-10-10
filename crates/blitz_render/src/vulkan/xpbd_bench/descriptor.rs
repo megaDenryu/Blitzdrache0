@@ -42,7 +42,7 @@ pub(super) struct XPBD計測ディスクリプタ {
 
 impl XPBD計測ディスクリプタ {
     pub(super) fn try_new(device: &ash::Device, バッファ: &XPBD計測バッファ) -> Result<Self, レンダラーError> {
-        let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
+        let レイアウト = 束縛の宣言.try_セットレイアウトを確保する(device)?;
         let 内訳 = 束縛の宣言.プールの内訳(1);
         let プールの生成情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&内訳);
         // 安全性: deviceは生成済みで有効。失敗時はレイアウトを片付ける。
@@ -53,7 +53,7 @@ impl XPBD計測ディスクリプタ {
                 return Err(誤り.into());
             }
         };
-        let セット = match レイアウト.プールからセットを割り当てる(device, プール, 1).map(|mut 一覧| 一覧.pop()) {
+        let セット = match レイアウト.try_プールからセットを割り当てる(device, プール, 1).map(|mut 一覧| 一覧.pop()) {
             Ok(Some(セット)) => セット,
             Ok(None) => panic!("1枚要求したセットの割り当てが0枚で成功した(Vulkan実装の契約違反)"),
             Err(誤り) => {

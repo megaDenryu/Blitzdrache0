@@ -30,7 +30,7 @@ pub(super) struct 読み戻しの受け皿 {
 }
 
 impl 読み戻しの受け皿 {
-    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>, 粒子数: u32, 拘束の数: u32, 目標拘束の数: u32, 曲げ拘束の数: u32) -> Result<Self, レンダラーError> {
+    pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>, 粒子数: u32, 拘束の数: u32, 目標拘束の数: u32, 曲げ拘束の数: u32) -> Result<Self, レンダラーError> {
         let 粒子のバイト数 = to_usizeの件数(粒子数) * 粒子1件のバイト数;
         let 距離拘束の数 = to_usizeの件数(拘束の数);
         let 目標拘束の数 = to_usizeの件数(目標拘束の数);
@@ -69,7 +69,7 @@ impl 読み戻しの受け皿 {
     }
 
     /// 前提: コピーの送信がフェンス待機で完了済みである。
-    pub(super) fn 読む(&self, device: &ash::Device) -> Result<布の読み戻し, レンダラーError> {
+    pub(super) fn try_読む(&self, device: &ash::Device) -> Result<布の読み戻し, レンダラーError> {
         let 粒子のバイト列 = self.粒子.try_ホスト可視のバイト列を写し取る(device, self.粒子のバイト数)?;
         let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列を写し取る(device, self.乗数のバイト数)?;
         let mut 乗数一覧: Vec<f32> = 乗数のバイト列.chunks_exact(乗数1件のバイト数).map(|塊| 単精度(塊, 0)).collect();

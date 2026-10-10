@@ -20,7 +20,7 @@ const 宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
 ]);
 
 pub(super) fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
-    宣言.セットレイアウトを確保する(device)
+    宣言.try_セットレイアウトを確保する(device)
 }
 
 pub(super) fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {

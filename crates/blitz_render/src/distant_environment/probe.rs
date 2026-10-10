@@ -58,7 +58,7 @@ pub fn try_遠方環境をgpuで焼いて読み戻す(条件: 遠方環境の焼
         太陽放射照度: 条件.尺度.太陽放射照度(),
         夜空放射輝度: 条件.尺度.夜空放射輝度(),
     };
-    let (読み戻し, 検証) = distant_environment::遠方環境をgpuで焼いて読み戻す(distant_environment::遠方環境を焼く条件 {
+    let (読み戻し, 検証) = distant_environment::try_遠方環境をgpuで焼いて読み戻す(distant_environment::遠方環境を焼く条件 {
         媒体: 条件.媒体,
         大気の解像度: 条件.大気の解像度,
         スカイビュー条件: 条件.スカイビュー条件,

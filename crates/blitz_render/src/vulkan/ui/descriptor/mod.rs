@@ -37,7 +37,7 @@ impl UIテクスチャのディスクリプタ資源 {
     pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let サンプラー = 補間ごとのサンプラー::確保する(確保係)?;
-        let layout = match 束縛の宣言.セットレイアウトを確保する(device) {
+        let layout = match 束縛の宣言.try_セットレイアウトを確保する(device) {
             Ok(layout) => layout,
             Err(誤り) => {
                 サンプラー.破棄する(device);

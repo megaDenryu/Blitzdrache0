@@ -10,7 +10,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 
-pub(super) fn レイアウトを生成する(device: &ash::Device) -> Result<vk::DescriptorSetLayout, レンダラーError> {
+pub(super) fn try_レイアウトを生成する(device: &ash::Device) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let create_info = vk::DescriptorSetLayoutCreateInfo::default();
     // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_descriptor_set_layout(&create_info, None)? })

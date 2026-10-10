@@ -95,7 +95,7 @@ impl レンダラー {
         if self.シーン描画資源.破棄待ち件数() < 見送り中の破棄待ち上限 {
             return Ok(());
         }
-        self.環境.gpuの全作業完了を待つ()?;
+        self.環境.try_gpuの全作業完了を待つ()?;
         let device = self.環境.device();
         self.シーン描画資源.破棄待ちを全て破棄する(device);
         Ok(())

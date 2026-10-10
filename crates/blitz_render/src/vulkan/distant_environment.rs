@@ -25,7 +25,7 @@ use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::vulkan) use image::遠方環境の立方体画像;
 pub(crate) use inputs::{calc計算の班数, 遠方環境が借りる束縛先, 遠方環境の即時定数, 遠方環境の生成入力, 遠方環境の画像入力};
-pub(crate) use probe::{遠方環境をgpuで焼いて読み戻す, 遠方環境を焼く条件};
+pub(crate) use probe::{try_遠方環境をgpuで焼いて読み戻す, 遠方環境を焼く条件};
 
 pub(crate) struct 遠方環境の資源 {
     画像: image::遠方環境の立方体画像,
@@ -37,7 +37,7 @@ impl 遠方環境の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
     ) -> Result<Self, レンダラーError> {
-        create::生成する(確保係, 解像度, 借りる束縛先, シェーダー)
+        create::try_生成する(確保係, 解像度, 借りる束縛先, シェーダー)
     }
 
     pub(crate) fn to画像入力(&self) -> 遠方環境の画像入力 {

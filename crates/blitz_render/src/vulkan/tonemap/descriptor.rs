@@ -33,7 +33,7 @@ impl 明るさの圧縮ディスクリプタ {
 }
 
 pub(super) fn 生成する(device: &ash::Device) -> Result<明るさの圧縮ディスクリプタ, レンダラーError> {
-    let layout = 束縛の宣言.セットレイアウトを確保する(device)?;
+    let layout = 束縛の宣言.try_セットレイアウトを確保する(device)?;
 
     let pool_size一覧 = [
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::COMBINED_IMAGE_SAMPLER).descriptor_count(2),
@@ -49,7 +49,7 @@ pub(super) fn 生成する(device: &ash::Device) -> Result<明るさの圧縮デ
         }
     };
 
-    match layout.プールからセットを割り当てる(device, pool, 1) {
+    match layout.try_プールからセットを割り当てる(device, pool, 1) {
         Ok(一覧) => {
             let Some(set) = 一覧.into_iter().next() else {
                 panic!("要求した1つのセットが返らなかった");

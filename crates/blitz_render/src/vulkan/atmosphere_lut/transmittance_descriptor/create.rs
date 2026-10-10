@@ -25,7 +25,7 @@ pub(super) fn try_透過率ディスクリプタを生成する(
             return Err(誤り);
         }
     };
-    let set一覧 = match layout.進行中フレームスロットごとのセットを割り当てる(device, pool) {
+    let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
         Ok(set一覧) => set一覧,
         Err(誤り) => {
             // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
@@ -41,7 +41,7 @@ pub(super) fn try_透過率ディスクリプタを生成する(
 }
 
 fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
-    宣言.セットレイアウトを確保する(device)
+    宣言.try_セットレイアウトを確保する(device)
 }
 
 fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {

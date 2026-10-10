@@ -19,7 +19,7 @@ pub(super) struct クラスタ選別のパイプライン {
 impl クラスタ選別のパイプライン {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &コンピュートシェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let レイアウト = クラスタ選別のパイプラインレイアウトを作る(device, セットレイアウト)?;
+        let レイアウト = try_クラスタ選別のパイプラインレイアウトを作る(device, セットレイアウト)?;
         match 確保係.try_コンピュートパイプラインを生成する(レイアウト, シェーダー.コード(), c"computeMain") {
             Ok(パイプライン) => Ok(Self { パイプライン, レイアウト }),
             Err(誤り) => {
@@ -44,7 +44,7 @@ fn 即時定数として押し込むバイト数() -> u32 {
     u32::try_from(即時定数のバイト数).unwrap_or_else(|_| panic!("即時定数のバイト数がu32に収まらない"))
 }
 
-fn クラスタ選別のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
+fn try_クラスタ選別のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
     let セット一覧 = [セットレイアウト];
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(即時定数として押し込むバイト数())];
     let 生成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セット一覧).push_constant_ranges(&範囲一覧);

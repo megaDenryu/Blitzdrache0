@@ -12,7 +12,7 @@ impl レンダラー {
     /// 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
     pub(super) fn try_布フレームを書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーError> {
         match (self.スキンと布.布(), &入力.布) {
-            (Some(布), Some(布入力)) => 布.フレーム入力を書き込む(self.環境.device(), フレーム添字, 布入力),
+            (Some(布), Some(布入力)) => 布.try_フレーム入力を書き込む(self.環境.device(), フレーム添字, 布入力),
             (None, None) => Ok(()),
             (Some(_), None) => Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into()),
             (None, Some(_)) => Err(布Error::入力不一致("布無しレンダラーに布入力が指定された".to_string()).into()),

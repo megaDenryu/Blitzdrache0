@@ -45,7 +45,7 @@ pub(super) fn toスロット数のu32(スロット数: usize) -> u32 {
 pub(crate) struct 照明問い合わせのディスクリプタプール(vk::DescriptorPool);
 
 impl 照明問い合わせのディスクリプタプール {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, スロット数: usize, 束縛レイアウト: 照明束縛レイアウト) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, スロット数: usize, 束縛レイアウト: 照明束縛レイアウト) -> Result<Self, レンダラーError> {
         let スロット数 = toスロット数のu32(スロット数);
         let 件数一式 = セットあたりの件数(束縛レイアウト);
         let プールサイズ一覧 = [

@@ -55,7 +55,7 @@ impl 局所可視性のディスクリプタ {
 }
 
 fn 局所可視性のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
-    束縛の宣言.セットレイアウトを確保する(device)
+    束縛の宣言.try_セットレイアウトを確保する(device)
 }
 
 fn プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<3>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<3>), レンダラーError> {
@@ -63,7 +63,7 @@ fn プールから割り当てる(device: &ash::Device, レイアウト: &宣言
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&大きさ一覧);
     // 安全性: deviceは生成済みで有効。
     let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
-    match レイアウト.プールからセットを割り当てる(device, pool, 1) {
+    match レイアウト.try_プールからセットを割り当てる(device, pool, 1) {
         Ok(一覧) => match 一覧.into_iter().next() {
             Some(セット) => Ok((pool, セット)),
             None => panic!("要求した1つのセットが返らなかった"),

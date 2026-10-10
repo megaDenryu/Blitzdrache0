@@ -22,12 +22,12 @@ pub(super) struct 反射率積分表ディスクリプタ {
 
 impl 反射率積分表ディスクリプタ {
     pub(super) fn try_new(device: &ash::Device, 書き込み先: vk::ImageView) -> Result<Self, レンダラーError> {
-        let layout = レイアウトを作る(device)?;
-        let pool = match プールを作る(device) {
+        let layout = try_レイアウトを作る(device)?;
+        let pool = match try_プールを作る(device) {
             Ok(pool) => pool,
             Err(誤り) => return Err(レイアウトを片付けて返す(device, &layout, 誤り)),
         };
-        let set一覧 = match layout.プールからセットを割り当てる(device, pool, 1) {
+        let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 1) {
             Ok(set一覧) => set一覧,
             Err(誤り) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
@@ -58,11 +58,11 @@ impl 反射率積分表ディスクリプタ {
     }
 }
 
-fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<1>, レンダラーError> {
-    宣言.セットレイアウトを確保する(device)
+fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<1>, レンダラーError> {
+    宣言.try_セットレイアウトを確保する(device)
 }
 
-fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
+fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 宣言.プールの内訳(1);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&プールサイズ一覧);
     // 安全性: deviceは生成済みで有効。

@@ -29,7 +29,7 @@ impl ウィンドウなし実行GPU環境 {
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
         let 検証 = validation::検証つきインスタンスを作る(&entry, &検証カウンタ)?;
-        match デバイス一式を作る(&検証.instance) {
+        match try_デバイス一式を作る(&検証.instance) {
             Ok(一式) => Ok(Self {
                 entry,
                 検証,
@@ -49,9 +49,9 @@ impl ウィンドウなし実行GPU環境 {
     }
 }
 
-fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーError> {
-    let (physical_device, キューファミリ添字) = super::select::物理デバイスとキューファミリを選定する(instance)?;
-    let (device, queue) = 論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
+fn try_デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーError> {
+    let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
+    let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
     let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
     // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
     let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
@@ -71,7 +71,7 @@ fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス�
     })
 }
 
-fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
+fn try_論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
     let キュー優先度 = [1.0_f32];
     let キュー生成情報 = [vk::DeviceQueueCreateInfo::default().queue_family_index(キューファミリ添字).queue_priorities(&キュー優先度)];
     let mut vulkan13機能 = vk::PhysicalDeviceVulkan13Features::default().synchronization2(true);

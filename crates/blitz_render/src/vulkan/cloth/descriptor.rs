@@ -70,8 +70,8 @@ impl 布ディスクリプタ {
     }
 }
 
-pub(super) fn 布ディスクリプタを生成する(device: &ash::Device, バッファ: &布バッファ, スキン済み頂点buffer: Option<vk::Buffer>) -> Result<布ディスクリプタ, レンダラーError> {
-    let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
+pub(super) fn try_布ディスクリプタを生成する(device: &ash::Device, バッファ: &布バッファ, スキン済み頂点buffer: Option<vk::Buffer>) -> Result<布ディスクリプタ, レンダラーError> {
+    let レイアウト = 束縛の宣言.try_セットレイアウトを確保する(device)?;
     let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
     let 内訳 = 束縛の宣言.プールの内訳(セット数);
     let pool_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&内訳);
@@ -84,7 +84,7 @@ pub(super) fn 布ディスクリプタを生成する(device: &ash::Device, バ�
         }
     };
 
-    let セット一覧 = match レイアウト.進行中フレームスロットごとのセットを割り当てる(device, プール) {
+    let セット一覧 = match レイアウト.try_進行中フレームスロットごとのセットを割り当てる(device, プール) {
         Ok(セット一覧) => セット一覧,
         Err(誤り) => {
             // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。

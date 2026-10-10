@@ -33,7 +33,7 @@ pub(in crate::vulkan) use create::派生表現の解像度;
 pub(in crate::vulkan) use cube_image::派生の立方体画像;
 pub(crate) use inputs::派生表現の生成入力;
 pub(in crate::vulkan) use pipelines::派生表現のシェーダー;
-pub(crate) use probe::{派生表現をgpuで焼いて読み戻す, 派生表現を焼く条件};
+pub(crate) use probe::{try_派生表現をgpuで焼いて読み戻す, 派生表現を焼く条件};
 pub(in crate::vulkan) use table_image::反射率積分表の画像;
 
 pub(in crate::vulkan) struct 派生表現の資源 {
@@ -47,7 +47,7 @@ impl 派生表現の資源 {
     pub(in crate::vulkan) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度, 遠方環境の配列ビュー: vk::ImageView, シェーダー: &派生表現のシェーダー<'_>
     ) -> Result<Self, レンダラーError> {
-        create::派生表現の資源を生成する(確保係, 解像度, 遠方環境の配列ビュー, シェーダー)
+        create::try_派生表現の資源を生成する(確保係, 解像度, 遠方環境の配列ビュー, シェーダー)
     }
 
     pub(in crate::vulkan) fn 拡散照度画像(&self) -> &派生の立方体画像 {

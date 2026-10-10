@@ -7,7 +7,7 @@ use super::全画面パスのパイプライン;
 use crate::error::レンダラーError;
 
 #[allow(clippy::too_many_arguments)]
-pub(super) fn 全画面パスのパイプラインを組み立てる(
+pub(super) fn try_全画面パスのパイプラインを組み立てる(
     device: &ash::Device,
     カラー形式: vk::Format,
     ディスクリプタlayout: vk::DescriptorSetLayout,

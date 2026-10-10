@@ -56,7 +56,7 @@ impl 受けバッファ四点 {
         }
     }
 
-    pub(super) fn 読み取る(&self, device: &ash::Device) -> Result<読み取った四点, レンダラーError> {
+    pub(super) fn try_読み取る(&self, device: &ash::Device) -> Result<読み取った四点, レンダラーError> {
         Ok(読み取った四点 {
             遠方環境: self.遠方環境.try_読み取る(device)?,
             拡散照度: self.拡散照度.try_読み取る(device)?,

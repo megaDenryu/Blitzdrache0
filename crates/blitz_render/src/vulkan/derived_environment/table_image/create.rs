@@ -9,9 +9,9 @@ use crate::error::レンダラーError;
 use crate::gpu_memory_stats::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 反射率積分表の画像を生成する(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<反射率積分表の画像, レンダラーError> {
+pub(super) fn try_反射率積分表の画像を生成する(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<反射率積分表の画像, レンダラーError> {
     let device = 確保係.論理デバイス();
-    let 画像 = 画像を作る(確保係, 横, 縦)?;
+    let 画像 = try_画像を作る(確保係, 横, 縦)?;
     let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
         Ok(memory) => memory,
         Err(誤り) => {
@@ -20,7 +20,7 @@ pub(super) fn 反射率積分表の画像を生成する(確保係: &GPU資源�
             return Err(誤り);
         }
     };
-    match ビューを作る(確保係, 画像) {
+    match try_ビューを作る(確保係, 画像) {
         Ok(ビュー) => Ok(反射率積分表の画像 { 画像, ビュー, 横, 縦, memory }),
         Err(誤り) => {
             // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
@@ -33,7 +33,7 @@ pub(super) fn 反射率積分表の画像を生成する(確保係: &GPU資源�
 
 /// 用途にSTORAGEとSAMPLEDとTRANSFER_SRCとTRANSFER_DSTを立てるのは、コンピュートが書き、標準PBRがサンプラーで読み、
 /// 検査が読み戻し、検収が解析入力を転送で書き込むためである。
-fn 画像を作る(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<vk::Image, レンダラーError> {
+fn try_画像を作る(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<vk::Image, レンダラーError> {
     let create_info = vk::ImageCreateInfo::default()
         .image_type(vk::ImageType::TYPE_2D)
         .format(反射率積分表の画像形式)
@@ -48,7 +48,7 @@ fn 画像を作る(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) ->
     確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
-fn ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<vk::ImageView, レンダラーError> {
+fn try_ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<vk::ImageView, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(vk::ImageViewType::TYPE_2D).format(反射率積分表の画像形式).subresource_range(部分範囲);
     確保係.try_画像の見え方から画像ビューを確保する(&create_info)

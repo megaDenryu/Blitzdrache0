@@ -17,7 +17,7 @@ pub(crate) struct GPU命令を積む一時コマンドバッファ<'環境> {
 }
 
 impl<'環境> GPU命令を積む一時コマンドバッファ<'環境> {
-    pub(super) fn 積み始める(環境: &'環境 ウィンドウなし実行GPU環境) -> Result<Self, レンダラーError> {
+    pub(super) fn try_積み始める(環境: &'環境 ウィンドウなし実行GPU環境) -> Result<Self, レンダラーError> {
         let command_buffer = 一時コマンドバッファを1本確保する(環境)?;
         let 開始情報 = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferは直前に確保したもので、まだ積み込みを始めていない。

@@ -25,7 +25,7 @@ pub(super) struct 深度を読むディスクリプタ {
 impl 深度を読むディスクリプタ {
     /// 途中で失敗したら、それまでに作ったハンドルを逆順に片付けてからエラーを返す。
     pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
-        let レイアウト = 宣言.セットレイアウトを確保する(device)?;
+        let レイアウト = 宣言.try_セットレイアウトを確保する(device)?;
         let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
         let 内訳 = 宣言.プールの内訳(セット数);
         let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&内訳);
@@ -37,7 +37,7 @@ impl 深度を読むディスクリプタ {
                 return Err(誤り.into());
             }
         };
-        match レイアウト.進行中フレームスロットごとのセットを割り当てる(device, pool) {
+        match レイアウト.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(セット一覧) => Ok(Self { レイアウト, pool, セット一覧 }),
             Err(誤り) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。

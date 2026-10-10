@@ -84,7 +84,7 @@ impl GPU環境 {
 
     /// GPU上の全作業の完了を待つ。使用中リソースの破棄による検証層のエラーを避けるため、
     /// 資源の破棄・差し替えの前に呼ぶ。
-    pub(crate) fn gpuの全作業完了を待つ(&self) -> Result<(), レンダラーError> {
+    pub(crate) fn try_gpuの全作業完了を待つ(&self) -> Result<(), レンダラーError> {
         // 安全性: deviceはSelfが唯一の所有者で、待機の対象はこの環境へ投入した作業だけである。
         unsafe { self.device.device_wait_idle()? };
         Ok(())

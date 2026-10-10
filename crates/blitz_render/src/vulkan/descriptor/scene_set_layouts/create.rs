@@ -15,12 +15,12 @@ use crate::vulkan::texture::table_sampler::材質テクスチャ表のサンプ�
 /// 生成する5つのレイアウトの数。4つの役割に、役割を読まない位置を埋める空のレイアウトを足したものである。
 const レイアウト数: usize = 5;
 
-pub(super) fn シーンセットレイアウトを組み立てる(
+pub(super) fn try_シーンセットレイアウトを組み立てる(
     確保係: &GPU資源の確保係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト
 ) -> Result<シーンセットレイアウト, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 材質サンプラー = 材質テクスチャ表のサンプラー::確保する(確保係)?;
-    let 一覧 = match 順に生成する(device, 表容量, 材質サンプラー.サンプラーのハンドル(), 照明束縛) {
+    let 一覧 = match try_順に生成する(device, 表容量, 材質サンプラー.サンプラーのハンドル(), 照明束縛) {
         Ok(値) => 値,
         Err(誤り) => {
             材質サンプラー.破棄する(device);
@@ -39,12 +39,12 @@ pub(super) fn シーンセットレイアウトを組み立てる(
     })
 }
 
-fn 順に生成する(
+fn try_順に生成する(
     device: &ash::Device, 表容量: テクスチャ表レイアウト容量, 材質サンプラー: vk::Sampler, 照明束縛: 照明束縛レイアウト
 ) -> Result<[vk::DescriptorSetLayout; レイアウト数], レンダラーError> {
     let mut 一覧 = [vk::DescriptorSetLayout::null(); レイアウト数];
     for 添字 in 0..レイアウト数 {
-        match 番号で生成する(device, 添字, 表容量, 材質サンプラー, 照明束縛) {
+        match try_番号で生成する(device, 添字, 表容量, 材質サンプラー, 照明束縛) {
             Ok(値) => 一覧[添字] = 値,
             Err(誤り) => {
                 for 生成済み in 一覧.iter().take(添字) {
@@ -58,14 +58,14 @@ fn 順に生成する(
     Ok(一覧)
 }
 
-fn 番号で生成する(
+fn try_番号で生成する(
     device: &ash::Device, 添字: usize, 表容量: テクスチャ表レイアウト容量, 材質サンプラー: vk::Sampler, 照明束縛: 照明束縛レイアウト
 ) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     match 添字 {
-        0 => view_pass_set::レイアウトを生成する(device),
-        1 => geometry_set::レイアウトを生成する(device),
-        2 => material_set::レイアウトを生成する(device, 表容量, 材質サンプラー),
-        3 => lighting_set::レイアウトを生成する(device, 照明束縛),
-        _ => empty_set::レイアウトを生成する(device),
+        0 => view_pass_set::try_レイアウトを生成する(device),
+        1 => geometry_set::try_レイアウトを生成する(device),
+        2 => material_set::try_レイアウトを生成する(device, 表容量, 材質サンプラー),
+        3 => lighting_set::try_レイアウトを生成する(device, 照明束縛),
+        _ => empty_set::try_レイアウトを生成する(device),
     }
 }

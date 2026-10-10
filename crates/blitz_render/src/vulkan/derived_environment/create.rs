@@ -22,7 +22,7 @@ pub(in crate::vulkan) struct 派生表現の解像度 {
     pub(in crate::vulkan) 反射率積分表: 反射率積分表の解像度,
 }
 
-pub(super) fn 派生表現の資源を生成する(
+pub(super) fn try_派生表現の資源を生成する(
     確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度, 遠方環境の配列ビュー: vk::ImageView, シェーダー: &派生表現のシェーダー<'_>
 ) -> Result<派生表現の資源, レンダラーError> {
     let device = 確保係.論理デバイス();

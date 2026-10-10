@@ -48,7 +48,7 @@ impl スキニングディスクリプタ {
 }
 
 pub(super) fn スキニングディスクリプタを確保する(device: &ash::Device, バッファ: &スキニングバッファ) -> Result<スキニングディスクリプタ, レンダラーError> {
-    let layout = 束縛の宣言.セットレイアウトを確保する(device)?;
+    let layout = 束縛の宣言.try_セットレイアウトを確保する(device)?;
 
     let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
     let pool_size = vk::DescriptorPoolSize::default().ty(vk::DescriptorType::STORAGE_BUFFER).descriptor_count(バインディング数 * セット数);
@@ -63,7 +63,7 @@ pub(super) fn スキニングディスクリプタを確保する(device: &ash::
         }
     };
 
-    let set一覧 = match layout.進行中フレームスロットごとのセットを割り当てる(device, pool) {
+    let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
         Ok(set一覧) => set一覧,
         Err(誤り) => {
             // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。

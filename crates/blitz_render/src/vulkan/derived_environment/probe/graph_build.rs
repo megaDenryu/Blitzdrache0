@@ -17,7 +17,7 @@ use crate::vulkan::derived_environment::{copy_pass, pass};
 use crate::vulkan::graph;
 use crate::vulkan::headless::GPU命令を積む一時コマンドバッファ;
 
-pub(super) fn パスを積んで送信し完了を待つ(一時: GPU命令を積む一時コマンドバッファ<'_>, 材料: 積む材料<'_>) -> Result<(), レンダラーError> {
+pub(super) fn try_パスを積んで送信し完了を待つ(一時: GPU命令を積む一時コマンドバッファ<'_>, 材料: 積む材料<'_>) -> Result<(), レンダラーError> {
     let mut グラフ = graph::グラフ::new();
     let 遠方環境 = 画像を登録する(&mut グラフ, 材料.遠方環境.画像, 材料.遠方環境.ビュー, 材料.遠方環境.寸法);
     let 拡散照度 = 画像を登録する(&mut グラフ, 材料.拡散照度.画像, 材料.拡散照度.ビュー, 材料.拡散照度.寸法);

@@ -35,8 +35,8 @@ impl 布バッファ {
         let セル格納 = 台帳.try_積む(確保係.try_デバイスローカルバッファを確保する(セル総数 * セル容量 * 4, ストレージ))?;
         let 布頂点 = 台帳.try_積む(確保係.try_デバイスローカルバッファを確保する(粒子数 * 48, ストレージ | vk::BufferUsageFlags::VERTEX_BUFFER))?;
 
-        let インデックス = input_buffers::布の描画インデックスのバッファを生成する(&mut 台帳, 転送係, 素材)?;
-        let 目標 = target_buffers::目標拘束のバッファを生成する(&mut 台帳, 転送係, 素材, ストレージ)?;
+        let インデックス = input_buffers::try_布の描画インデックスのバッファを生成する(&mut 台帳, 転送係, 素材)?;
+        let 目標 = target_buffers::try_目標拘束のバッファを生成する(&mut 台帳, 転送係, 素材, ストレージ)?;
         let 曲げ拘束の引数 = 台帳.try_積む(転送係.データからデバイスローカルバッファを確保する(&target_buffers::ダミーで埋める(&素材.曲げ拘束の引数バイト列, 曲げ拘束1件のダミーのバイト数), ストレージ))?;
 
         let 介入初期値 = vec![0u8; usize::try_from(params::介入上限件数).unwrap_or_else(|_| panic!("介入上限件数がusizeに収まらない")) * 32];

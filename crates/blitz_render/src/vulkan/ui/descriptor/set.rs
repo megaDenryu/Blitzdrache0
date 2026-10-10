@@ -12,7 +12,7 @@ use crate::vulkan::ui::texture::UIテクスチャ;
 impl UIテクスチャのディスクリプタ資源 {
     /// テクスチャの画像を、指定の補間に合うサンプラーと一緒に読むセットを割り当てて書き込む。
     pub(crate) fn テクスチャのセットを割り当てて書き込む(&self, device: &ash::Device, テクスチャ: &UIテクスチャ, 補間: UIテクスチャの補間) -> Result<vk::DescriptorSet, レンダラーError> {
-        let 一覧 = self.セットレイアウト().プールからセットを割り当てる(device, self.プールのハンドル(), 1)?;
+        let 一覧 = self.セットレイアウト().try_プールからセットを割り当てる(device, self.プールのハンドル(), 1)?;
         let Some(セット) = 一覧.into_iter().next() else {
             panic!("要求した1つのUIテクスチャのセットが返らなかった");
         };

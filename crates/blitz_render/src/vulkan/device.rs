@@ -8,7 +8,7 @@ use crate::present_display::実表示計測状況;
 use crate::vulkan::present_timing;
 use crate::vulkan::tracked_device::GPUデバイス;
 
-pub(in crate::vulkan) fn 生成する(
+pub(in crate::vulkan) fn try_生成する(
     instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, キューファミリ添字: u32, 大点描画対応: bool, 実表示計測状況: 実表示計測状況
 ) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
     let キュー優先度 = [1.0_f32];

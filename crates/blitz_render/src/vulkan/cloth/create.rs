@@ -22,14 +22,14 @@ impl 布の資源 {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = buffers::布バッファ::try_new(転送係, 素材)?;
-        let ディスクリプタ = match descriptor::布ディスクリプタを生成する(device, &バッファ, スキン済み頂点buffer) {
+        let ディスクリプタ = match descriptor::try_布ディスクリプタを生成する(device, &バッファ, スキン済み頂点buffer) {
             Ok(一式) => 一式,
             Err(誤り) => {
                 バッファ.破棄する(device);
                 return Err(誤り);
             }
         };
-        let パイプライン群 = match pipelines::布パイプライン群を生成する(確保係, ディスクリプタ.レイアウトのハンドル(), シェーダー) {
+        let パイプライン群 = match pipelines::try_布パイプライン群を生成する(確保係, ディスクリプタ.レイアウトのハンドル(), シェーダー) {
             Ok(群) => 群,
             Err(誤り) => {
                 ディスクリプタ.破棄する(device);

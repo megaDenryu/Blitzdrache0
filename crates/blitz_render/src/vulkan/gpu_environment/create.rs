@@ -31,7 +31,7 @@ impl GPU環境 {
 
         let 表示ハンドル = ハンドルの元.display_handle()?.as_raw();
         let instance = vulkan::instance::生成する(&entry, 表示ハンドル, デバッグ有効か)?;
-        組み立て途中のGPU環境::new(entry, instance).環境を完成させる(デバッグ有効か, 表示ハンドル, ハンドルの元, 検証カウンタ, 実表示計測要求)
+        組み立て途中のGPU環境::new(entry, instance).try_環境を完成させる(デバッグ有効か, 表示ハンドル, ハンドルの元, 検証カウンタ, 実表示計測要求)
     }
 
     /// 論理デバイスで実際に有効化した拡張と一致する実表示計測を作る。
@@ -41,7 +41,7 @@ impl GPU環境 {
 
     /// 物理デバイス・サーフェス・両ローダーをスワップチェーン生成へ貸す。呼び出し側は寸法と旧スワップチェーンと提示の方式だけを決める。
     /// 旧スワップチェーンを渡すとVulkanのoldSwapchain経路で作り直す。破棄を先に済ませる呼び出し元は`None`を渡す。
-    pub(crate) fn スワップチェーンを作る(
+    pub(crate) fn try_スワップチェーンを作る(
         &self, 要求寸法: ウィンドウ寸法, 旧スワップチェーン: Option<&スワップチェーン>, 提示の方式: 提示の方式
     ) -> Result<スワップチェーン, レンダラーError> {
         スワップチェーン::try_new(
@@ -68,14 +68,14 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
-    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーError> {
+    pub(super) fn try_選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーError> {
         let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
         // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
         // ここで読むのは、その1台の表容量に効く上限だけである。
         let ディスクリプタ索引上限 = vulkan::descriptor_indexing::上限を採取する(instance, physical_device);
         let 大点描画対応 = vulkan::physical_device::大きな点描画に対応するか(instance, physical_device);
         let 実表示計測状況 = vulkan::present_timing::調べる(instance, physical_device, 実表示計測要求);
-        let (device, queue) = vulkan::device::生成する(instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
+        let (device, queue) = vulkan::device::try_生成する(instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
         Ok(Self {
             physical_device,
             キューファミリ添字,

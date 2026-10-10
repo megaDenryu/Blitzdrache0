@@ -22,12 +22,12 @@ impl 派生表現ディスクリプタ {
     /// 書き込み先の一覧を受け取り、その並びのままセットを割り当てる。返るセットの並びは書き込み先の並びと一致する。
     pub(super) fn try_new(device: &ash::Device, 遠方環境の配列ビュー: vk::ImageView, 書き込み先一覧: &[vk::ImageView]) -> Result<Self, レンダラーError> {
         let セット数 = u32::try_from(書き込み先一覧.len()).unwrap_or_else(|_| panic!("派生表現の書き込み先の数がu32に収まらない"));
-        let layout = binding::レイアウトを作る(device)?;
-        let pool = match binding::プールを作る(device, セット数) {
+        let layout = binding::try_レイアウトを作る(device)?;
+        let pool = match binding::try_プールを作る(device, セット数) {
             Ok(pool) => pool,
             Err(誤り) => return Err(レイアウトを片付けて返す(device, &layout, 誤り)),
         };
-        let set一覧 = match layout.プールからセットを割り当てる(device, pool, 書き込み先一覧.len()) {
+        let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 書き込み先一覧.len()) {
             Ok(set一覧) => set一覧,
             Err(誤り) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。

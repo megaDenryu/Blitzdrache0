@@ -23,7 +23,7 @@ pub(super) fn try_経路生成ディスクリプタを生成する(確保係: &G
             return Err(サンプラーを片付けて返す(device, sampler, 誤り));
         }
     };
-    let set一覧 = match layout.進行中フレームスロットごとのセットを割り当てる(device, pool) {
+    let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
         Ok(set一覧) => set一覧,
         Err(誤り) => {
             // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
