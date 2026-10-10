@@ -70,7 +70,7 @@ impl 描画段階資源 {
 
     /// 布をシャドウパスへ記録するときの束縛先。布無しの構成では`None`を返し、布一式との有無の食い違いを呼び出し元が失敗させる。
     pub(super) fn to布シャドウ描画入力(&self) -> Option<vulkan::frame::布シャドウ描画入力> {
-        self.布シャドウ.as_ref().map(vulkan::cloth_shadow::布シャドウ資源::描画入力を作る)
+        self.布シャドウ.as_ref().map(vulkan::cloth_shadow::布シャドウ資源::to描画入力)
     }
 
     /// 布シャドウ・空・遠方環境の照明・大気のベイク済み画像の順に破棄する。生成の逆順で片付ける。

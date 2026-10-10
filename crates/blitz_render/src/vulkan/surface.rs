@@ -17,7 +17,7 @@ pub(crate) struct ウィンドウに結び付く描画面 {
 }
 
 impl ウィンドウに結び付く描画面 {
-    pub(in crate::vulkan) fn 生成する(
+    pub(in crate::vulkan) fn try_new(
         entry: &ash::Entry, instance: &ash::Instance, 表示ハンドル: raw_window_handle::RawDisplayHandle, ハンドルの元: Arc<dyn ウィンドウのハンドルの元>
     ) -> Result<Self, レンダラーエラー> {
         let ウィンドウハンドル = ハンドルの元.window_handle()?.as_raw();

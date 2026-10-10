@@ -8,17 +8,17 @@
 
 use ash::vk;
 
-use super::{宣言から割り当てたセット, 宣言した束縛の並び};
+use super::{宣言から割り当てたセット, 宣言した束縛List};
 use crate::error::レンダラーエラー;
 use crate::vulkan::sync::進行中フレーム数;
 
 pub(crate) struct 宣言から作ったセットレイアウト<const 本数: usize> {
-    宣言: 宣言した束縛の並び<本数>,
+    宣言: 宣言した束縛List<本数>,
     レイアウト: vk::DescriptorSetLayout,
 }
 
 impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> {
-    pub(super) fn 確保する(device: &ash::Device, 宣言: 宣言した束縛の並び<本数>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 確保する(device: &ash::Device, 宣言: 宣言した束縛List<本数>) -> Result<Self, レンダラーエラー> {
         let 束縛一覧 = 宣言.セットレイアウトの宣言();
         let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧);
         // 安全性: deviceは生成済みで有効。create_infoは本メソッド内で構築した値のみを参照する。

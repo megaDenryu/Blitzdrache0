@@ -43,7 +43,7 @@ pub(crate) struct 空の処理位置の生成要求<'a> {
 }
 
 impl 空の処理位置の資源 {
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーエラー> {
         create::空の処理位置の資源を確保する(確保係, 要求)
     }
 

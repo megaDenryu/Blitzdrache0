@@ -20,7 +20,7 @@ pub(super) struct 固定部 {
     pub(super) 目標の更新対応の件数: u32,
 }
 
-pub(super) fn バイト列にする(固定: &固定部, 入力: &布フレーム入力) -> Vec<u8> {
+pub(super) fn toバイト列(固定: &固定部, 入力: &布フレーム入力) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(バイト長);
     // gravityDt
     f32列を積む(&mut バイト列, &[固定.定数.重力[0], 固定.定数.重力[1], 固定.定数.重力[2], 固定.定数.刻み幅.秒().値()]);

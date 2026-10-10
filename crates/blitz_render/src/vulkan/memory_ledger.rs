@@ -26,7 +26,7 @@ pub(crate) struct メモリ台帳 {
 }
 
 impl メモリ台帳 {
-    pub(crate) fn 生成する(デバイス上限: u32) -> Self {
+    pub(crate) fn new(デバイス上限: u32) -> Self {
         Self {
             状態: Mutex::new(台帳状態::default()),
             デバイス上限,

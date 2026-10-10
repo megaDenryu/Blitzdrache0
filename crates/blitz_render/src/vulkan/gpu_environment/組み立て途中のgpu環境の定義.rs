@@ -35,10 +35,10 @@ impl 組み立て途中のGPU環境 {
         実表示計測要求: 実表示計測要求,
     ) -> Result<GPU環境, レンダラーエラー> {
         if デバッグ有効か {
-            let メッセンジャー = self.失敗したら片付ける(デバッグメッセンジャー::生成する(&self.entry, &self.instance, 検証カウンタ), None)?;
+            let メッセンジャー = self.失敗したら片付ける(デバッグメッセンジャー::try_new(&self.entry, &self.instance, 検証カウンタ), None)?;
             self.メッセンジャー = Some(メッセンジャー);
         }
-        let 描画面 = self.失敗したら片付ける(ウィンドウに結び付く描画面::生成する(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
+        let 描画面 = self.失敗したら片付ける(ウィンドウに結び付く描画面::try_new(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
         let デバイス = self.失敗したら片付ける(選んだ物理デバイスと作った論理デバイス::選んで作る(&self.instance, &描画面, 実表示計測要求), Some(&描画面))?;
         Ok(self.完成した環境にする(描画面, デバイス))
     }

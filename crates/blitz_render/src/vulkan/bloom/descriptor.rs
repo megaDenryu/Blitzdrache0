@@ -8,16 +8,16 @@ mod allocate;
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 標本器つき: vk::DescriptorType = vk::DescriptorType::COMBINED_IMAGE_SAMPLER;
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
 
 /// 読み元1枚のセットの宣言。前処理と縮小が使う。
-pub(super) const 単一読みの宣言: 宣言した束縛の並び<1> = 宣言した束縛の並び::生成する([(束縛番号::生成する(0), 標本器つき, 画素段)]);
+pub(super) const 単一読みの宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段)]);
 
 /// 読み元2枚のセットの宣言。拡大が1段小さい結果と同じ段の縮小結果を混ぜるために使う。
-pub(super) const 二読みの宣言: 宣言した束縛の並び<2> = 宣言した束縛の並び::生成する([(束縛番号::生成する(0), 標本器つき, 画素段), (束縛番号::生成する(1), 標本器つき, 画素段)]);
+pub(super) const 二読みの宣言: 宣言した束縛List<2> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段), (束縛番号::new(1), 標本器つき, 画素段)]);
 
 pub(in crate::vulkan::bloom) use allocate::生成する;
 

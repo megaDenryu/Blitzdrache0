@@ -21,7 +21,7 @@ pub(crate) struct シャドウ描画定数 {
 }
 
 impl シャドウ描画定数 {
-    pub(crate) fn 生成する(基準原点: カメラ相対の基準原点, 距離区分: 距離区分番号) -> Self {
+    pub(crate) fn new(基準原点: カメラ相対の基準原点, 距離区分: 距離区分番号) -> Self {
         Self { 基準原点, 距離区分 }
     }
 

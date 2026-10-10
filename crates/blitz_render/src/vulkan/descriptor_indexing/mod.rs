@@ -23,7 +23,7 @@ pub(crate) struct ディスクリプタ索引機能 {
 }
 
 impl ディスクリプタ索引機能 {
-    pub(crate) fn 生成する(非一様な添字での画像参照: bool, 一部だけ書き込んだ表の束縛: bool) -> Self {
+    pub(crate) fn new(非一様な添字での画像参照: bool, 一部だけ書き込んだ表の束縛: bool) -> Self {
         Self {
             非一様な添字での画像参照,
             一部だけ書き込んだ表の束縛,

@@ -12,8 +12,8 @@ use crate::vulkan::texture::テクスチャ;
 pub(crate) struct 材質のセットの書き込み先<'書き込み>(ディスクリプタの書き込み先<'書き込み>);
 
 impl<'書き込み> 材質のセットの書き込み先<'書き込み> {
-    pub(in crate::vulkan::descriptor) fn 生成する(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
-        Self(ディスクリプタの書き込み先::生成する(device, セット))
+    pub(in crate::vulkan::descriptor) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
+        Self(ディスクリプタの書き込み先::new(device, セット))
     }
 
     /// 1つの資源表世代の材質レコード列と常駐画像をセットへ書き込む。書き込むのは常駐した枚数までであり、

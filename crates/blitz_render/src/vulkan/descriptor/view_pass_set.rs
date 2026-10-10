@@ -11,16 +11,16 @@ use crate::error::レンダラーエラー;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::uniform::フレームシェーダー定数一式;
 
-pub(crate) const ビュー定数の束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const 多段影の定数の束縛番号: 束縛番号 = 束縛番号::生成する(1);
-pub(crate) const 空パスの定数の束縛番号: 束縛番号 = 束縛番号::生成する(2);
+pub(crate) const ビュー定数の束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const 多段影の定数の束縛番号: 束縛番号 = 束縛番号::new(1);
+pub(crate) const 空パスの定数の束縛番号: 束縛番号 = 束縛番号::new(2);
 
 /// 1つのビューとパスのセットへ現物を書き込む先。
 pub(super) struct ビューとパスのセットの書き込み先<'書き込み>(ディスクリプタの書き込み先<'書き込み>);
 
 impl<'書き込み> ビューとパスのセットの書き込み先<'書き込み> {
-    pub(super) fn 生成する(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
-        Self(ディスクリプタの書き込み先::生成する(device, セット))
+    pub(super) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
+        Self(ディスクリプタの書き込み先::new(device, セット))
     }
 
     /// そのフレームスロットの定数3本を結ぶ。空の処理位置を持たない構成でも空パス定数の束縛先は結ぶ(中身は書かれず誰も読まない)。

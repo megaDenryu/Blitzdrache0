@@ -41,12 +41,12 @@ pub(crate) struct 派生表現の生成入力 {
 const 計算の班の一辺: u32 = 8;
 
 /// 立方体の1つの段を覆う計算の班数。奥行きは1計算の班につき1層である。
-pub(in crate::vulkan) fn 立方体の計算の班数を求める(一辺: u32, 層数: u32) -> [u32; 3] {
+pub(in crate::vulkan) fn calc立方体の計算の班数(一辺: u32, 層数: u32) -> [u32; 3] {
     [一辺.div_ceil(計算の班の一辺), 一辺.div_ceil(計算の班の一辺), 層数]
 }
 
 /// 2次元の表を覆う計算の班数。層を持たないため奥行きは1である。
-pub(in crate::vulkan) fn 表の計算の班数を求める(横: u32, 縦: u32) -> [u32; 3] {
+pub(in crate::vulkan) fn calc表の計算の班数(横: u32, 縦: u32) -> [u32; 3] {
     [横.div_ceil(計算の班の一辺), 縦.div_ceil(計算の班の一辺), 1]
 }
 

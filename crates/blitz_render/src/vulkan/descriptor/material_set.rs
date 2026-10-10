@@ -23,9 +23,9 @@ use super::束縛番号;
 use crate::error::レンダラーエラー;
 use crate::vulkan::material_table::テクスチャ表レイアウト容量;
 
-pub(crate) const 材質レコードの束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const 材質テクスチャ表の束縛番号: 束縛番号 = 束縛番号::生成する(1);
-pub(crate) const 材質サンプラーの束縛番号: 束縛番号 = 束縛番号::生成する(2);
+pub(crate) const 材質レコードの束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const 材質テクスチャ表の束縛番号: 束縛番号 = 束縛番号::new(1);
+pub(crate) const 材質サンプラーの束縛番号: 束縛番号 = 束縛番号::new(2);
 
 pub(super) fn レイアウトを生成する(device: &ash::Device, 容量: テクスチャ表レイアウト容量, サンプラー: vk::Sampler) -> Result<vk::DescriptorSetLayout, レンダラーエラー> {
     let 固定サンプラー一覧 = [サンプラー];

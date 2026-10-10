@@ -5,22 +5,22 @@
 
 use ash::vk;
 
-use super::{宣言した束縛の並び, 宣言どおりに結ぶ書き込み先};
+use super::{宣言した束縛List, 宣言どおりに結ぶ書き込み先};
 
 pub(crate) struct 宣言から割り当てたセット<const 本数: usize> {
-    宣言: 宣言した束縛の並び<本数>,
+    宣言: 宣言した束縛List<本数>,
     セット: vk::DescriptorSet,
 }
 
 impl<const 本数: usize> 宣言から割り当てたセット<本数> {
-    pub(super) const fn 刻む(宣言: 宣言した束縛の並び<本数>, セット: vk::DescriptorSet) -> Self {
+    pub(super) const fn 刻む(宣言: 宣言した束縛List<本数>, セット: vk::DescriptorSet) -> Self {
         Self { 宣言, セット }
     }
 
     /// 刻まれた宣言の並び順に現物を結ぶ口。
     /// 前提: 書き込みの時点でGPUがこのセットを使用していない(生成直後またはdevice_wait_idle後)。
     pub(crate) fn 書き込み先<'書き込み>(&self, device: &'書き込み ash::Device) -> 宣言どおりに結ぶ書き込み先<'書き込み, 本数> {
-        宣言どおりに結ぶ書き込み先::生成する(device, self.セット, self.宣言)
+        宣言どおりに結ぶ書き込み先::new(device, self.セット, self.宣言)
     }
 
     /// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る口は無い。

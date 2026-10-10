@@ -26,7 +26,7 @@ pub(super) fn 検証つきインスタンスを作る(entry: &ash::Entry, カウ
     let instance = インスタンスを作る(entry, 状況)?;
     let メッセンジャー = match 状況 {
         検証層の状況::環境に無い => None,
-        検証層の状況::有効 => match デバッグメッセンジャー::生成する(entry, &instance, カウンタ) {
+        検証層の状況::有効 => match デバッグメッセンジャー::try_new(entry, &instance, カウンタ) {
             Ok(メッセンジャー) => Some(メッセンジャー),
             Err(誤り) => {
                 // 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。

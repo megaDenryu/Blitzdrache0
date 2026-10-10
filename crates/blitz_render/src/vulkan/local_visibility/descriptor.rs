@@ -7,16 +7,16 @@
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 記憶画像: vk::DescriptorType = vk::DescriptorType::STORAGE_IMAGE;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 
 /// 束縛の並び。深度画像・生の可視度・ぼかし後の可視度の順である。
-pub(super) const 束縛の宣言: 宣言した束縛の並び<3> = 宣言した束縛の並び::生成する([
-    (束縛番号::生成する(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段),
-    (束縛番号::生成する(1), 記憶画像, 計算段),
-    (束縛番号::生成する(2), 記憶画像, 計算段),
+pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
+    (束縛番号::new(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段),
+    (束縛番号::new(1), 記憶画像, 計算段),
+    (束縛番号::new(2), 記憶画像, 計算段),
 ]);
 
 pub(crate) struct 局所可視性のディスクリプタ {

@@ -40,7 +40,7 @@ impl 布一式 {
         if !入力.介入バイト列.is_empty() {
             self.バッファ.介入を書き込む(device, フレーム添字, &入力.介入バイト列)?;
         }
-        self.バッファ.定数を書き込む(device, フレーム添字, &params::バイト列にする(&self.固定部, 入力))
+        self.バッファ.定数を書き込む(device, フレーム添字, &params::toバイト列(&self.固定部, 入力))
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {

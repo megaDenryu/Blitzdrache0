@@ -44,7 +44,7 @@ pub(in crate::vulkan) struct 派生表現一式 {
 }
 
 impl 派生表現一式 {
-    pub(in crate::vulkan) fn 生成する(
+    pub(in crate::vulkan) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度一式, 遠方環境の配列ビュー: vk::ImageView, シェーダー: &派生表現のシェーダー一式<'_>
     ) -> Result<Self, レンダラーエラー> {
         create::派生表現一式を生成する(確保係, 解像度, 遠方環境の配列ビュー, シェーダー)

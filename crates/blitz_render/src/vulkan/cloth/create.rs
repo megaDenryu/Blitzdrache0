@@ -11,7 +11,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 
 impl 布一式 {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>,
         シーンカラー形式: vk::Format,
         セットレイアウト: &crate::vulkan::descriptor::シーンセットレイアウト一式,
@@ -21,7 +21,7 @@ impl 布一式 {
     ) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
-        let バッファ = buffers::布バッファ::生成する(転送係, 素材)?;
+        let バッファ = buffers::布バッファ::try_new(転送係, 素材)?;
         let ディスクリプタ = match descriptor::布ディスクリプタを生成する(device, &バッファ, スキン済み頂点buffer) {
             Ok(一式) => 一式,
             Err(誤り) => {

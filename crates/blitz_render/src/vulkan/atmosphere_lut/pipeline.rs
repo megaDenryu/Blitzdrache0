@@ -21,7 +21,7 @@ pub(in crate::vulkan) struct 生成パイプライン {
 }
 
 impl 生成パイプライン {
-    pub(in crate::vulkan) fn 生成する(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠, spirv: &[u8]) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠, spirv: &[u8]) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let layout = レイアウトを作る(device, ディスクリプタlayout, 押し込み)?;
         match 確保係.コンピュートパイプラインを生成する(layout, spirv, c"computeMain") {

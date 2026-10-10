@@ -13,6 +13,6 @@ impl 描画段階資源 {
         フレーム添字: vulkan::sync::フレームスロット添字,
         カメラ相対ビュー変換: blitz_math::変換<blitz_math::ワールド, blitz_math::ビュー>,
     ) -> vulkan::cluster_light_assignment::クラスタ選別の描画入力 {
-        self.クラスタ選別.描画入力を作る(フレーム添字, カメラ相対ビュー変換)
+        self.クラスタ選別.to描画入力(フレーム添字, カメラ相対ビュー変換)
     }
 }

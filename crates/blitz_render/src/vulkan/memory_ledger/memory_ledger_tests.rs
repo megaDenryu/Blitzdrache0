@@ -5,7 +5,7 @@ use crate::gpu_memory_stats::GPUメモリ用途;
 
 #[test]
 fn 確保と解放を用途別に集計する() {
-    let 台帳 = メモリ台帳::生成する(4_096);
+    let 台帳 = メモリ台帳::new(4_096);
     let first = vk::DeviceMemory::from_raw(1);
     let second = vk::DeviceMemory::from_raw(2);
 

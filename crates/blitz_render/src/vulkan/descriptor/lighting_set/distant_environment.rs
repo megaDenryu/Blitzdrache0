@@ -19,9 +19,9 @@ pub(crate) use sampler::遠方環境を読むサンプラー;
 use super::照明問い合わせのセットの書き込み先;
 use crate::vulkan::descriptor::束縛番号;
 
-pub(crate) const 拡散照度の束縛番号: 束縛番号 = 束縛番号::生成する(4);
-pub(crate) const 鏡面畳込みの束縛番号: 束縛番号 = 束縛番号::生成する(5);
-pub(crate) const 反射率積分表の束縛番号: 束縛番号 = 束縛番号::生成する(6);
+pub(crate) const 拡散照度の束縛番号: 束縛番号 = 束縛番号::new(4);
+pub(crate) const 鏡面畳込みの束縛番号: 束縛番号 = 束縛番号::new(5);
+pub(crate) const 反射率積分表の束縛番号: 束縛番号 = 束縛番号::new(6);
 
 /// 3つの画像ビュー。どれも消費側が向きと粗さで参照する全段を含むビューである。
 #[derive(Clone, Copy)]

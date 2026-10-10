@@ -21,7 +21,7 @@ pub(super) struct ディスクリプタの書き込み先<'書き込み> {
 
 impl<'書き込み> ディスクリプタの書き込み先<'書き込み> {
     /// 前提: セットは`device`が配ったプールから割り当て済みであり、書き込みの時点でGPUがそのセットを使用していない。
-    pub(super) fn 生成する(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
+    pub(super) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
         Self { device, セット }
     }
 

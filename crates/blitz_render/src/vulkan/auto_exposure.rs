@@ -33,18 +33,18 @@ pub(crate) struct 自動露出一式 {
 }
 
 impl 自動露出一式 {
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, シェーダー: &自動露出のシェーダー一式, 設定: 自動露出の設定, hdrビュー: vk::ImageView) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, シェーダー: &自動露出のシェーダー一式, 設定: 自動露出の設定, hdrビュー: vk::ImageView) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
-        let バッファ = storage::自動露出のバッファ一式::生成する(転送係, &設定.境界の線形輝度)?;
-        let ディスクリプタ = match descriptor::自動露出のディスクリプタ::生成する(device) {
+        let バッファ = storage::自動露出のバッファ一式::try_new(転送係, &設定.境界の線形輝度)?;
+        let ディスクリプタ = match descriptor::自動露出のディスクリプタ::try_new(device) {
             Ok(ディスクリプタ) => ディスクリプタ,
             Err(誤り) => {
                 バッファ.破棄する(device);
                 return Err(誤り);
             }
         };
-        let パイプライン = match pipelines::自動露出のパイプライン一式::生成する(確保係, &ディスクリプタ, &シェーダー.集計シェーダー, &シェーダー.導出と適応) {
+        let パイプライン = match pipelines::自動露出のパイプライン一式::try_new(確保係, &ディスクリプタ, &シェーダー.集計シェーダー, &シェーダー.導出と適応) {
             Ok(パイプライン) => パイプライン,
             Err(誤り) => {
                 ディスクリプタ.破棄する(device);

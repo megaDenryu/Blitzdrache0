@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use super::{ジオメトリセット参照, 位置を求める, 描画対象ディスクリプタプール};
+use super::{ジオメトリセット参照, calc位置, 描画対象ディスクリプタプール};
 use crate::error::レンダラーエラー;
 use crate::vulkan::descriptor::geometry_set::ジオメトリと可視のセットの書き込み先;
 use crate::vulkan::descriptor::{alloc, シーンセットレイアウト一式};
@@ -12,7 +12,7 @@ use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム�
 
 impl 描画対象ディスクリプタプール {
     /// `ジオメトリ参照一覧`の並びが束の中での描画対象添字である。
-    pub(crate) fn 生成する(device: &ash::Device, レイアウト: &シーンセットレイアウト一式, ジオメトリ参照一覧: &[ジオメトリセット参照]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト一式, ジオメトリ参照一覧: &[ジオメトリセット参照]) -> Result<Self, レンダラーエラー> {
         let 描画対象数 = ジオメトリ参照一覧.len();
         let pool = プールを生成する(device, セット数を数える(描画対象数))?;
         match ジオメトリのセットを割り当てて書き込む(device, pool, レイアウト, ジオメトリ参照一覧) {
@@ -49,10 +49,10 @@ fn ジオメトリのセットを割り当てて書き込む(
     let set一覧 = alloc::ディスクリプタセットを割り当てる(device, pool, レイアウト.ジオメトリ(), セット数)?;
     for (描画対象添字, 参照) in ジオメトリ参照一覧.iter().enumerate() {
         for フレーム添字 in フレームスロット添字::全スロット() {
-            let Some(set) = set一覧.get(位置を求める(描画対象添字, フレーム添字)).copied() else {
+            let Some(set) = set一覧.get(calc位置(描画対象添字, フレーム添字)).copied() else {
                 panic!("ジオメトリのセット一覧が走査中の位置を持たない");
             };
-            ジオメトリと可視のセットの書き込み先::生成する(device, set).個体レコードと可視id列を結ぶ(&参照.個体レコード, &参照.可視id列, フレーム添字);
+            ジオメトリと可視のセットの書き込み先::new(device, set).個体レコードと可視id列を結ぶ(&参照.個体レコード, &参照.可視id列, フレーム添字);
         }
     }
     Ok(set一覧)

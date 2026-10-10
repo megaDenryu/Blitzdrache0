@@ -29,7 +29,7 @@ pub(crate) struct 光のにじみ一式 {
 }
 
 impl 光のにじみ一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>,
         前処理シェーダー: &シェーダー一式,
         縮小シェーダー: &シェーダー一式,

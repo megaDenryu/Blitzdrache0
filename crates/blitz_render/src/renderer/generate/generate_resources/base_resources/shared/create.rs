@@ -48,7 +48,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
             return Err(誤り);
         }
     };
-    let セットレイアウト = match シーンセットレイアウト一式::生成する(確保係, 表容量, 照明束縛) {
+    let セットレイアウト = match シーンセットレイアウト一式::try_new(確保係, 表容量, 照明束縛) {
         Ok(値) => 値,
         Err(誤り) => {
             シェーダー定数.破棄する(device);
@@ -57,7 +57,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
             return Err(誤り);
         }
     };
-    let 共有結果 = 共有ディスクリプタセット::生成する(device, &セットレイアウト, &シェーダー定数);
+    let 共有結果 = 共有ディスクリプタセット::try_new(device, &セットレイアウト, &シェーダー定数);
     let 共有ディスクリプタ = match 共有結果 {
         Ok(値) => 値,
         Err(誤り) => {

@@ -28,7 +28,7 @@ pub(crate) struct 自動露出のバッファ一式 {
 }
 
 impl 自動露出のバッファ一式 {
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 境界の線形輝度: &[f32; ビン数]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 境界の線形輝度: &[f32; ビン数]) -> Result<Self, レンダラーエラー> {
         let device = 転送係.論理デバイス();
         let バイト列: Vec<u8> = 境界の線形輝度.iter().flat_map(|値| 値.to_le_bytes()).collect();
         let 境界 = 記憶バッファ::書き込んで確保する(転送係, &バイト列)?;

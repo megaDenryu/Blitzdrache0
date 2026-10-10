@@ -16,7 +16,7 @@ use ash::vk;
 use super::照明問い合わせのセットの書き込み先;
 use crate::vulkan::descriptor::束縛番号;
 
-pub(crate) const 点光源の影の束縛番号: 束縛番号 = 束縛番号::生成する(10);
+pub(crate) const 点光源の影の束縛番号: 束縛番号 = 束縛番号::new(10);
 
 impl 照明問い合わせのセットの書き込み先<'_> {
     /// 立方体の配列のビューと比較サンプラーを1つのセットへ結ぶ。

@@ -47,7 +47,7 @@ pub(crate) struct 画面の入力 {
 }
 
 impl 時間再構成一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー一式, 設定: 時間再構成の描画設定, 画面: 画面の入力
     ) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();

@@ -11,7 +11,7 @@ use crate::vulkan::uniform::write_bytes::{vec4を書き込む, ベクトル3をv
 const 枠数: usize = 19;
 pub(super) const バイト長: usize = 枠数 * 16;
 
-pub(super) fn バイト列にする(媒体: &大気散乱媒体) -> [u8; バイト長] {
+pub(super) fn toバイト列(媒体: &大気散乱媒体) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
     let 消散 = 媒体.消散();

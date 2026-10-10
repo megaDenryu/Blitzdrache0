@@ -11,15 +11,15 @@ use ash::vk;
 use super::空中遠近合成の束縛先;
 use crate::error::レンダラーエラー;
 use crate::vulkan::atmosphere_lut::descriptor_common;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号, 結ぶ現物};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 
 /// 並びの位置。深度は毎フレーム結び直し、ボリュームは生成時に1度だけ結ぶ。
 const 深度の位置: usize = 0;
 const ボリュームの位置: usize = 1;
 
-const 宣言: 宣言した束縛の並び<2> = 宣言した束縛の並び::生成する([
-    (束縛番号::生成する(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT),
-    (束縛番号::生成する(1), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT),
+const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
+    (束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT),
+    (束縛番号::new(1), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT),
 ]);
 
 pub(super) fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーエラー> {

@@ -35,7 +35,7 @@ pub(super) fn セットあたりの件数(束縛レイアウト: 照明束縛レ
     }
 }
 
-pub(super) fn スロット数をu32にする(スロット数: usize) -> u32 {
+pub(super) fn toスロット数のu32(スロット数: usize) -> u32 {
     u32::try_from(スロット数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"))
 }
 
@@ -46,7 +46,7 @@ pub(crate) struct 照明問い合わせのディスクリプタプール(vk::Des
 
 impl 照明問い合わせのディスクリプタプール {
     pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, スロット数: usize, 束縛レイアウト: 照明束縛レイアウト) -> Result<Self, レンダラーエラー> {
-        let スロット数 = スロット数をu32にする(スロット数);
+        let スロット数 = toスロット数のu32(スロット数);
         let 件数一式 = セットあたりの件数(束縛レイアウト);
         let プールサイズ一覧 = [
             種別ごとのプールサイズ(vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 件数一式.サンプラー付き画像 * スロット数),

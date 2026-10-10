@@ -9,12 +9,12 @@
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号, 結ぶ現物};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
-pub(super) const 深度の束縛番号: 束縛番号 = 束縛番号::生成する(0);
+pub(super) const 深度の束縛番号: 束縛番号 = 束縛番号::new(0);
 
-const 宣言: 宣言した束縛の並び<1> = 宣言した束縛の並び::生成する([(深度の束縛番号, vk::DescriptorType::SAMPLED_IMAGE, vk::ShaderStageFlags::FRAGMENT)]);
+const 宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(深度の束縛番号, vk::DescriptorType::SAMPLED_IMAGE, vk::ShaderStageFlags::FRAGMENT)]);
 
 pub(super) struct 深度を読むディスクリプタ {
     レイアウト: 宣言から作ったセットレイアウト<1>,

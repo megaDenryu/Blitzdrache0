@@ -12,7 +12,7 @@
 pub(crate) struct 束縛番号(u32);
 
 impl 束縛番号 {
-    pub(crate) const fn 生成する(番号: u32) -> Self {
+    pub(crate) const fn new(番号: u32) -> Self {
         Self(番号)
     }
 

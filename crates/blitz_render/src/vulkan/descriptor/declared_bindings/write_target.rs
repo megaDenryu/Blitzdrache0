@@ -7,18 +7,18 @@
 use ash::vk;
 
 use super::bound_resource::結ぶ現物;
-use super::宣言した束縛の並び;
+use super::宣言した束縛List;
 use crate::vulkan::descriptor::ディスクリプタの書き込み先;
 
 pub(crate) struct 宣言どおりに結ぶ書き込み先<'書き込み, const 本数: usize> {
     書き込み先: ディスクリプタの書き込み先<'書き込み>,
-    宣言: 宣言した束縛の並び<本数>,
+    宣言: 宣言した束縛List<本数>,
 }
 
 impl<'書き込み, const 本数: usize> 宣言どおりに結ぶ書き込み先<'書き込み, 本数> {
-    pub(super) fn 生成する(device: &'書き込み ash::Device, セット: vk::DescriptorSet, 宣言: 宣言した束縛の並び<本数>) -> Self {
+    pub(super) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet, 宣言: 宣言した束縛List<本数>) -> Self {
         Self {
-            書き込み先: ディスクリプタの書き込み先::生成する(device, セット),
+            書き込み先: ディスクリプタの書き込み先::new(device, セット),
             宣言,
         }
     }

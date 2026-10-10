@@ -18,7 +18,7 @@ pub(crate) struct デバッグメッセンジャー {
 }
 
 impl デバッグメッセンジャー {
-    pub(crate) fn 生成する(entry: &ash::Entry, instance: &ash::Instance, カウンタ: &検証カウンタ) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(entry: &ash::Entry, instance: &ash::Instance, カウンタ: &検証カウンタ) -> Result<Self, レンダラーエラー> {
         let loader = ash::ext::debug_utils::Instance::new(entry, instance);
         let カウンタ保持 = カウンタ.内部参照を複製する();
 

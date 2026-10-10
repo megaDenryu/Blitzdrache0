@@ -16,7 +16,7 @@ pub(super) struct 遠方環境の書き込みバッファ {
 }
 
 impl 遠方環境の書き込みバッファ {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 内容: &遠方環境の内容) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 内容: &遠方環境の内容) -> Result<Self, レンダラーエラー> {
         let バイト列 = super::environment_bytes::半精度のバイト列へ詰める(内容);
         let バッファ = 確保係.ホスト可視バッファを確保して書き込む(&バイト列, vk::BufferUsageFlags::TRANSFER_SRC)?;
         Ok(Self { バッファ })

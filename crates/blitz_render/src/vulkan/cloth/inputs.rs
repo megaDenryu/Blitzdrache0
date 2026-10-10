@@ -8,7 +8,7 @@ use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl 布一式 {
-    pub(crate) fn 描画入力を作る(
+    pub(crate) fn to描画入力(
         &self, フレーム添字: フレームスロット添字, フレーム入力: &布フレーム入力, 相対の基準原点: カメラ相対の基準原点, 外部資源: 布描画の外部資源
     ) -> 布描画入力 {
         布描画入力 {

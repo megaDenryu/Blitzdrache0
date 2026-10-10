@@ -13,10 +13,10 @@ pub(crate) struct GPUデバイス {
 }
 
 impl GPUデバイス {
-    pub(crate) fn 生成する(handle: ash::Device, メモリ確保上限: u32) -> Self {
+    pub(crate) fn new(handle: ash::Device, メモリ確保上限: u32) -> Self {
         Self {
             handle,
-            メモリ台帳: メモリ台帳::生成する(メモリ確保上限),
+            メモリ台帳: メモリ台帳::new(メモリ確保上限),
         }
     }
 

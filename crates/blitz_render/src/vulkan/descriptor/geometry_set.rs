@@ -12,15 +12,15 @@ use crate::vulkan::instance_transform::個体レコード参照;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::visible_id::可視ID列参照;
 
-pub(crate) const 個体レコードの束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const 可視ID列の束縛番号: 束縛番号 = 束縛番号::生成する(1);
+pub(crate) const 個体レコードの束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const 可視ID列の束縛番号: 束縛番号 = 束縛番号::new(1);
 
 /// 1つのジオメトリと可視のセットへ現物を書き込む先。
 pub(super) struct ジオメトリと可視のセットの書き込み先<'書き込み>(ディスクリプタの書き込み先<'書き込み>);
 
 impl<'書き込み> ジオメトリと可視のセットの書き込み先<'書き込み> {
-    pub(super) fn 生成する(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
-        Self(ディスクリプタの書き込み先::生成する(device, セット))
+    pub(super) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
+        Self(ディスクリプタの書き込み先::new(device, セット))
     }
 
     /// 個体が1体だけの対象も1要素ぶんの範囲を持つ専用のバッファを結び、可視ID列はそのフレームスロットのバッファを結ぶ。

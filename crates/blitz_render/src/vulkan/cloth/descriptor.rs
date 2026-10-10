@@ -6,30 +6,30 @@ use ash::vk;
 
 use super::buffers::布バッファ;
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
-pub(crate) const 定数の束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const 粒子の束縛番号: 束縛番号 = 束縛番号::生成する(1);
-pub(crate) const 前位置の束縛番号: 束縛番号 = 束縛番号::生成する(2);
-pub(crate) const 介入の束縛番号: 束縛番号 = 束縛番号::生成する(3);
-pub(crate) const 拘束の引数の束縛番号: 束縛番号 = 束縛番号::生成する(4);
-pub(crate) const セルカウントの束縛番号: 束縛番号 = 束縛番号::生成する(5);
-pub(crate) const セル格納の束縛番号: 束縛番号 = 束縛番号::生成する(6);
-pub(crate) const 布頂点の束縛番号: 束縛番号 = 束縛番号::生成する(7);
-pub(crate) const スキン済み頂点の束縛番号: 束縛番号 = 束縛番号::生成する(8);
-pub(crate) const 目標の更新対応の束縛番号: 束縛番号 = 束縛番号::生成する(9);
-pub(crate) const ラグランジュ乗数の束縛番号: 束縛番号 = 束縛番号::生成する(10);
-pub(crate) const 目標拘束の引数の束縛番号: 束縛番号 = 束縛番号::生成する(11);
-pub(crate) const 目標位置の束縛番号: 束縛番号 = 束縛番号::生成する(12);
-pub(crate) const 曲げ拘束の引数の束縛番号: 束縛番号 = 束縛番号::生成する(13);
+pub(crate) const 定数の束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const 粒子の束縛番号: 束縛番号 = 束縛番号::new(1);
+pub(crate) const 前位置の束縛番号: 束縛番号 = 束縛番号::new(2);
+pub(crate) const 介入の束縛番号: 束縛番号 = 束縛番号::new(3);
+pub(crate) const 拘束の引数の束縛番号: 束縛番号 = 束縛番号::new(4);
+pub(crate) const セルカウントの束縛番号: 束縛番号 = 束縛番号::new(5);
+pub(crate) const セル格納の束縛番号: 束縛番号 = 束縛番号::new(6);
+pub(crate) const 布頂点の束縛番号: 束縛番号 = 束縛番号::new(7);
+pub(crate) const スキン済み頂点の束縛番号: 束縛番号 = 束縛番号::new(8);
+pub(crate) const 目標の更新対応の束縛番号: 束縛番号 = 束縛番号::new(9);
+pub(crate) const ラグランジュ乗数の束縛番号: 束縛番号 = 束縛番号::new(10);
+pub(crate) const 目標拘束の引数の束縛番号: 束縛番号 = 束縛番号::new(11);
+pub(crate) const 目標位置の束縛番号: 束縛番号 = 束縛番号::new(12);
+pub(crate) const 曲げ拘束の引数の束縛番号: 束縛番号 = 束縛番号::new(13);
 
 pub(super) const 束縛の本数: usize = 14;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
 /// 束縛の並び。`write`が結ぶ現物の並びはこの順である。
-pub(super) const 束縛の宣言: 宣言した束縛の並び<束縛の本数> = 宣言した束縛の並び::生成する([
+pub(super) const 束縛の宣言: 宣言した束縛List<束縛の本数> = 宣言した束縛List::new([
     (定数の束縛番号, vk::DescriptorType::UNIFORM_BUFFER, 計算段),
     (粒子の束縛番号, 記憶, 計算段),
     (前位置の束縛番号, 記憶, 計算段),

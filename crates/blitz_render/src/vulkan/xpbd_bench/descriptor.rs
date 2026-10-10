@@ -6,23 +6,23 @@ use ash::vk;
 
 use super::buffers::XPBD計測バッファ;
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号, 結ぶ現物};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 
-pub(crate) const 定数の束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const 点の束縛番号: 束縛番号 = 束縛番号::生成する(1);
-pub(crate) const 前の位置の束縛番号: 束縛番号 = 束縛番号::生成する(2);
-pub(crate) const 拘束の引数の束縛番号: 束縛番号 = 束縛番号::生成する(3);
-pub(crate) const ラグランジュ乗数の束縛番号: 束縛番号 = 束縛番号::生成する(4);
-pub(crate) const 補正の累積の束縛番号: 束縛番号 = 束縛番号::生成する(5);
-pub(crate) const 補正の候補の束縛番号: 束縛番号 = 束縛番号::生成する(6);
-pub(crate) const 隣接の区間の束縛番号: 束縛番号 = 束縛番号::生成する(7);
-pub(crate) const 隣接の項目の束縛番号: 束縛番号 = 束縛番号::生成する(8);
+pub(crate) const 定数の束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const 点の束縛番号: 束縛番号 = 束縛番号::new(1);
+pub(crate) const 前の位置の束縛番号: 束縛番号 = 束縛番号::new(2);
+pub(crate) const 拘束の引数の束縛番号: 束縛番号 = 束縛番号::new(3);
+pub(crate) const ラグランジュ乗数の束縛番号: 束縛番号 = 束縛番号::new(4);
+pub(crate) const 補正の累積の束縛番号: 束縛番号 = 束縛番号::new(5);
+pub(crate) const 補正の候補の束縛番号: 束縛番号 = 束縛番号::new(6);
+pub(crate) const 隣接の区間の束縛番号: 束縛番号 = 束縛番号::new(7);
+pub(crate) const 隣接の項目の束縛番号: 束縛番号 = 束縛番号::new(8);
 
 const 束縛の本数: usize = 9;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
-const 束縛の宣言: 宣言した束縛の並び<束縛の本数> = 宣言した束縛の並び::生成する([
+const 束縛の宣言: 宣言した束縛List<束縛の本数> = 宣言した束縛List::new([
     (定数の束縛番号, vk::DescriptorType::UNIFORM_BUFFER, 計算段),
     (点の束縛番号, 記憶, 計算段),
     (前の位置の束縛番号, 記憶, 計算段),

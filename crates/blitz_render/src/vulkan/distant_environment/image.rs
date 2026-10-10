@@ -28,7 +28,7 @@ pub(in crate::vulkan) struct 遠方環境の立方体画像 {
 }
 
 impl 遠方環境の立方体画像 {
-    pub(in crate::vulkan) fn 生成する(確保係: &GPU資源の確保係<'_>, 面の一辺: u32) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 面の一辺: u32) -> Result<Self, レンダラーエラー> {
         create::生成する(確保係, 面の一辺)
     }
 

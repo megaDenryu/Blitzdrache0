@@ -7,15 +7,15 @@
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
 
 /// 束縛の並び。HDR画像・光のにじみ結果・GPU上の露出状態の順である。
-pub(super) const 束縛の宣言: 宣言した束縛の並び<3> = 宣言した束縛の並び::生成する([
-    (束縛番号::生成する(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
-    (束縛番号::生成する(1), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
-    (束縛番号::生成する(2), vk::DescriptorType::STORAGE_BUFFER, 画素段),
+pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
+    (束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
+    (束縛番号::new(1), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
+    (束縛番号::new(2), vk::DescriptorType::STORAGE_BUFFER, 画素段),
 ]);
 
 pub(super) struct 明るさの圧縮ディスクリプタ {

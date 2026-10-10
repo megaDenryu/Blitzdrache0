@@ -17,7 +17,7 @@ pub(super) struct クラスタ選別のパイプライン {
 }
 
 impl クラスタ選別のパイプライン {
-    pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &コンピュートシェーダー) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &コンピュートシェーダー) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let レイアウト = クラスタ選別のパイプラインレイアウトを作る(device, セットレイアウト)?;
         match 確保係.コンピュートパイプラインを生成する(レイアウト, シェーダー.コード(), c"computeMain") {

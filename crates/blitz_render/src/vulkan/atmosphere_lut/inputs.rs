@@ -11,7 +11,7 @@ mod workgroup_count;
 use ash::vk;
 
 pub(crate) use push_constants::生成の即時定数;
-pub(super) use workgroup_count::計算の班数を求める;
+pub(super) use workgroup_count::calc計算の班数;
 
 use super::大気のベイク済み画像の形;
 

@@ -8,14 +8,14 @@
 use ash::vk;
 
 use crate::error::レンダラーエラー;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 
 /// 束縛の並び。ビュー定数と粒子ストレージバッファの順である。番号が連番でないのは、粒子のバッファを
 /// scene系が使わない番号3へ置いているからである。
-pub(super) const 束縛の宣言: 宣言した束縛の並び<2> = 宣言した束縛の並び::生成する([
-    (束縛番号::生成する(0), vk::DescriptorType::UNIFORM_BUFFER, vk::ShaderStageFlags::VERTEX),
+pub(super) const 束縛の宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
+    (束縛番号::new(0), vk::DescriptorType::UNIFORM_BUFFER, vk::ShaderStageFlags::VERTEX),
     (
-        束縛番号::生成する(3),
+        束縛番号::new(3),
         vk::DescriptorType::STORAGE_BUFFER,
         vk::ShaderStageFlags::from_raw(vk::ShaderStageFlags::COMPUTE.as_raw() | vk::ShaderStageFlags::VERTEX.as_raw()),
     ),

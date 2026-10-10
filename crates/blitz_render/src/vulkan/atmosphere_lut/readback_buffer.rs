@@ -22,7 +22,7 @@ pub(in crate::vulkan) struct ベイク済み画像の読み戻しバッファ {
 }
 
 impl ベイク済み画像の読み戻しバッファ {
-    pub(in crate::vulkan) fn 生成する(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーエラー> {
         create::四成分で生成する(確保係, テクセル数)
     }
 

@@ -30,12 +30,12 @@ use crate::error::レンダラーエラー;
 pub(crate) type 束縛1本の宣言 = (束縛番号, vk::DescriptorType, vk::ShaderStageFlags);
 
 #[derive(Clone, Copy)]
-pub(crate) struct 宣言した束縛の並び<const 本数: usize> {
+pub(crate) struct 宣言した束縛List<const 本数: usize> {
     並び: [束縛1本の宣言; 本数],
 }
 
-impl<const 本数: usize> 宣言した束縛の並び<本数> {
-    pub(crate) const fn 生成する(並び: [束縛1本の宣言; 本数]) -> Self {
+impl<const 本数: usize> 宣言した束縛List<本数> {
+    pub(crate) const fn new(並び: [束縛1本の宣言; 本数]) -> Self {
         Self { 並び }
     }
 

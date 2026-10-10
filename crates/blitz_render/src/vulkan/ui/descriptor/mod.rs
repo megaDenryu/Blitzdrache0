@@ -18,11 +18,11 @@ use ash::vk;
 
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 use 補間ごとのサンプラーの定義::補間ごとのサンプラー;
 
 /// 束縛の並び。UIテクスチャ1枚を読むcombined image samplerが1本だけである。
-pub(super) const 束縛の宣言: 宣言した束縛の並び<1> = 宣言した束縛の並び::生成する([(束縛番号::生成する(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT)]);
+pub(super) const 束縛の宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT)]);
 
 /// 同時に保持できるUIテクスチャ数の上限。
 pub(crate) const 最大テクスチャ数: u32 = 32;

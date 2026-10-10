@@ -30,7 +30,7 @@ pub(crate) struct 局所可視性一式 {
 }
 
 impl 局所可視性一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &局所可視性のシェーダー一式, 描画設定: 局所可視性の描画設定, 画面: 画面の入力
     ) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();

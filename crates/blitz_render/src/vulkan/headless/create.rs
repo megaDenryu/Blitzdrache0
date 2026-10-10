@@ -82,5 +82,5 @@ fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::Ph
     let queue = unsafe { device.get_device_queue(キューファミリ添字, 0) };
     // 安全性: physical_deviceは選定済みで有効。
     let メモリ確保上限 = unsafe { instance.get_physical_device_properties(physical_device) }.limits.max_memory_allocation_count;
-    Ok((GPUデバイス::生成する(device, メモリ確保上限), queue))
+    Ok((GPUデバイス::new(device, メモリ確保上限), queue))
 }

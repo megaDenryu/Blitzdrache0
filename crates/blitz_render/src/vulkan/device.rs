@@ -64,5 +64,5 @@ pub(in crate::vulkan) fn 生成する(
     // 安全性: 物理デバイスは選定済みで、instanceの生存中に問い合わせる。
     let メモリ確保上限 = unsafe { instance.get_physical_device_properties(物理デバイス) }.limits.max_memory_allocation_count;
 
-    Ok((GPUデバイス::生成する(device, メモリ確保上限), queue))
+    Ok((GPUデバイス::new(device, メモリ確保上限), queue))
 }

@@ -14,8 +14,8 @@ use ash::vk;
 use super::照明問い合わせのバッファ組;
 use crate::vulkan::descriptor::束縛番号;
 
-pub(crate) const クラスタ格子の束縛番号: 束縛番号 = 束縛番号::生成する(8);
-pub(crate) const クラスタ光添字列の束縛番号: 束縛番号 = 束縛番号::生成する(9);
+pub(crate) const クラスタ格子の束縛番号: 束縛番号 = 束縛番号::new(8);
+pub(crate) const クラスタ光添字列の束縛番号: 束縛番号 = 束縛番号::new(9);
 
 pub(super) fn 束縛一覧() -> [vk::DescriptorSetLayoutBinding<'static>; 2] {
     [画素段のストレージ束縛(クラスタ格子の束縛番号), 画素段のストレージ束縛(クラスタ光添字列の束縛番号)]

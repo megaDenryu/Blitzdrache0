@@ -13,7 +13,7 @@ pub(super) fn 順に作る<const 枚数: usize>(確保係: &GPU資源の確保�
     let device = 確保係.論理デバイス();
     let mut 作った: Vec<大気のベイク済み画像> = Vec::with_capacity(形一覧.len());
     for 形 in 形一覧 {
-        match 大気のベイク済み画像::生成する(確保係, 形) {
+        match 大気のベイク済み画像::try_new(確保係, 形) {
             Ok(画像) => 作った.push(画像),
             Err(誤り) => {
                 while let Some(画像) = 作った.pop() {

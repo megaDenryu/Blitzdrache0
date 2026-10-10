@@ -24,7 +24,7 @@ use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::vulkan) use image::遠方環境の立方体画像;
-pub(crate) use inputs::{計算の班数を求める, 遠方環境が借りる束縛先, 遠方環境の即時定数, 遠方環境の生成入力, 遠方環境の画像入力};
+pub(crate) use inputs::{calc計算の班数, 遠方環境が借りる束縛先, 遠方環境の即時定数, 遠方環境の生成入力, 遠方環境の画像入力};
 pub(crate) use probe::{遠方環境をgpuで焼いて読み戻す, 遠方環境を焼く条件};
 
 pub(crate) struct 遠方環境一式 {
@@ -34,13 +34,13 @@ pub(crate) struct 遠方環境一式 {
 }
 
 impl 遠方環境一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
     ) -> Result<Self, レンダラーエラー> {
         create::生成する(確保係, 解像度, 借りる束縛先, シェーダー)
     }
 
-    pub(crate) fn 画像入力を作る(&self) -> 遠方環境の画像入力 {
+    pub(crate) fn to画像入力(&self) -> 遠方環境の画像入力 {
         遠方環境の画像入力 {
             画像: self.画像.画像,
             ビュー: self.画像.配列ビュー,
@@ -51,12 +51,12 @@ impl 遠方環境一式 {
     }
 
     /// そのフレームの生成パスが束縛する資源。焼くかどうかの判断は呼び出し元が済ませてから呼ぶ。
-    pub(crate) fn 生成入力を作る(&self, フレーム添字: フレームスロット添字, 即時定数: 遠方環境の即時定数) -> 遠方環境の生成入力 {
+    pub(crate) fn to生成入力(&self, フレーム添字: フレームスロット添字, 即時定数: 遠方環境の即時定数) -> 遠方環境の生成入力 {
         遠方環境の生成入力 {
             pipeline: self.パイプライン.handle,
             layout: self.パイプライン.layout,
             ディスクリプタセット: self.ディスクリプタ.set(フレーム添字),
-            計算の班数: 計算の班数を求める(self.画像.面の一辺, self.画像.層数()),
+            計算の班数: calc計算の班数(self.画像.面の一辺, self.画像.層数()),
             即時定数,
         }
     }

@@ -6,14 +6,14 @@
 
 use ash::vk;
 
-use crate::vulkan::descriptor::{宣言した束縛の並び, 束縛番号};
+use crate::vulkan::descriptor::{宣言した束縛List, 束縛番号};
 
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
-pub(super) const 束縛の宣言: 宣言した束縛の並び<4> = 宣言した束縛の並び::生成する([
-    (束縛番号::生成する(0), vk::DescriptorType::UNIFORM_BUFFER, 計算段),
-    (束縛番号::生成する(1), 記憶, 計算段),
-    (束縛番号::生成する(2), 記憶, 計算段),
-    (束縛番号::生成する(3), 記憶, 計算段),
+pub(super) const 束縛の宣言: 宣言した束縛List<4> = 宣言した束縛List::new([
+    (束縛番号::new(0), vk::DescriptorType::UNIFORM_BUFFER, 計算段),
+    (束縛番号::new(1), 記憶, 計算段),
+    (束縛番号::new(2), 記憶, 計算段),
+    (束縛番号::new(3), 記憶, 計算段),
 ]);

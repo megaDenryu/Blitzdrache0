@@ -17,7 +17,7 @@ use ash::vk;
 use super::照明問い合わせのセットの書き込み先;
 use crate::vulkan::descriptor::束縛番号;
 
-pub(crate) const 局所可視度の束縛番号: 束縛番号 = 束縛番号::生成する(7);
+pub(crate) const 局所可視度の束縛番号: 束縛番号 = 束縛番号::new(7);
 
 impl 照明問い合わせのセットの書き込み先<'_> {
     /// ぼかし後の画像のビューを1つのセットへ結ぶ。

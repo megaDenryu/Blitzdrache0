@@ -18,7 +18,7 @@ impl 受け皿一式 {
         let device = 確保係.論理デバイス();
         let mut 作った: Vec<ベイク済み画像の読み戻しバッファ> = Vec::with_capacity(テクセル数一覧.len());
         for テクセル数 in テクセル数一覧 {
-            match ベイク済み画像の読み戻しバッファ::生成する(確保係, テクセル数) {
+            match ベイク済み画像の読み戻しバッファ::try_new(確保係, テクセル数) {
                 Ok(バッファ) => 作った.push(バッファ),
                 Err(誤り) => {
                     while let Some(バッファ) = 作った.pop() {

@@ -28,10 +28,10 @@ use crate::error::レンダラーエラー;
 use crate::vulkan::descriptor::束縛番号;
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 
-pub(crate) const シャドウマップの束縛番号: 束縛番号 = 束縛番号::生成する(0);
-pub(crate) const ヘッダの束縛番号: 束縛番号 = 束縛番号::生成する(1);
-pub(crate) const 方向光列の束縛番号: 束縛番号 = 束縛番号::生成する(2);
-pub(crate) const 局所光列の束縛番号: 束縛番号 = 束縛番号::生成する(3);
+pub(crate) const シャドウマップの束縛番号: 束縛番号 = 束縛番号::new(0);
+pub(crate) const ヘッダの束縛番号: 束縛番号 = 束縛番号::new(1);
+pub(crate) const 方向光列の束縛番号: 束縛番号 = 束縛番号::new(2);
+pub(crate) const 局所光列の束縛番号: 束縛番号 = 束縛番号::new(3);
 
 /// 束縛レイアウトの選択肢ごとに宣言する束縛の並びを変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
 pub(super) fn レイアウトを生成する(device: &ash::Device, 束縛レイアウト: 照明束縛レイアウト) -> Result<vk::DescriptorSetLayout, レンダラーエラー> {
