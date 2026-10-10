@@ -16,7 +16,7 @@ use blitz_math::{メートル, 大域メートル};
 use super::error::高さ場のコンパイルError;
 use super::チャンクの矩形def::チャンクの矩形;
 use super::貼り合わせた格子の並びdef::貼り合わせた格子の並び;
-use crate::アセットの置き場::チャンクの高さ格子;
+use crate::アセット置き場::チャンクの高さ格子;
 use crate::縁の一致::check隣り合うチャンクの重なり帯が一致すること;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 

@@ -18,7 +18,7 @@ pub(crate) struct 公開済みの実行時アセット一式 {
     pub(crate) チャンク目録: チャンク目録,
     pub(crate) 地表層テクスチャ集: 地表層テクスチャ集の読み口,
     pub(crate) 起動時シーン: 起動時シーンの更新,
-    pub(crate) 公開完了印: crate::実行時アセットの置き場def::生成台帳の公開内容,
+    pub(crate) 公開完了印: crate::実行時アセット置き場def::生成台帳の公開内容,
 }
 
 pub(crate) enum 起動時シーンの更新 {

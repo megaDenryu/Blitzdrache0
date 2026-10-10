@@ -9,7 +9,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::世界を読まずに報告を採る実行環境;
-use crate::acceptance::出力の置き場test準備::試験の出力の置き場を組み立てる;
+use crate::acceptance::出力置き場test準備::試験の出力置き場を組み立てる;
 use crate::acceptance::{アプリの起こし方, 検収の実行名};
 
 const 検査の実行名: 検収の実行名 = 検収の実行名::from定数("report_only_reserved");
@@ -30,7 +30,7 @@ fn 世界を読ませる選択肢は起こす前に拒まれる() {
 
 #[test]
 fn 書き出しを求める選択肢も起こす前に拒まれる() {
-    let 書き出し先 = 試験の出力の置き場を組み立てる().試験が書き出す置き場().このディレクトリ().clone();
+    let 書き出し先 = 試験の出力置き場を組み立てる().試験が書き出す置き場().このディレクトリ().clone();
     for 予約 in ["--dump-frame", "--dump-hdr-frame", "--dump-depth-frame"] {
         let Err(誤り) = 実行環境を作る().try_報告を採る(検査の実行名, &[予約, &書き出し先.to_string()]) else {
             panic!("{予約}を渡したのにアプリが起きた");

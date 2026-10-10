@@ -11,8 +11,8 @@ mod error;
 mod input;
 mod reports;
 mod smoke;
-#[path = "ゲームの既定の置き場def.rs"]
-mod ゲームの既定の置き場def;
+#[path = "ゲームの既定置き場def.rs"]
+mod ゲームの既定置き場def;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
 #[path = "ホットリロード.rs"]
@@ -21,8 +21,8 @@ mod ホットリロード;
 mod 世界実行def;
 #[path = "埋め込みのxpbdシェーダー.rs"]
 mod 埋め込みのxpbdシェーダー;
-#[path = "実行時アセットの置き場def.rs"]
-mod 実行時アセットの置き場def;
+#[path = "実行時アセット置き場def.rs"]
+mod 実行時アセット置き場def;
 #[path = "画面へ重ねるui.rs"]
 mod 画面へ重ねるui;
 

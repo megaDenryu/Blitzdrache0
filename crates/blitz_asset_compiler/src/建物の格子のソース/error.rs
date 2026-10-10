@@ -7,7 +7,7 @@ use blitz_assembly::ベイ格子の生成Error;
 
 #[derive(Debug, thiserror::Error)]
 pub enum 建物の格子のソースエラー {
-    #[error("建物の格子の置き場{置き場}を読めない: {原因}")]
+    #[error("建物の格子置き場{置き場}を読めない: {原因}")]
     置き場を読めない { 置き場: String, 原因: std::io::Error },
 
     #[error("建物定義ID{建物定義}を建物のディレクトリの名前にできない: {理由}")]

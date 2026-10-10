@@ -2,7 +2,7 @@
 //! `フレーム資源の組み立て::組み立てる` が担う。
 
 use crate::renderer::フレーム進行def::フレーム進行;
-use crate::renderer::描画束の置き場def::{シーン描画資源, 描画対象に付けたスキンと布};
+use crate::renderer::描画束置き場def::{シーン描画資源, 描画対象に付けたスキンと布};
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan;
 

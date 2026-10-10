@@ -12,10 +12,10 @@ use crate::verify::ビルドのキャッシュの整理::role::掃除の対象�
 use crate::verify::ビルドのキャッシュの整理::subject::掃除の対象;
 
 /// 同じ試験の実行の中で置き場の名前がぶつからないようにする番号。
-static 使い捨ての置き場の通し番号: AtomicU32 = AtomicU32::new(0);
+static 使い捨て置き場の通し番号: AtomicU32 = AtomicU32::new(0);
 
 fn 使い捨ての出力の木を作る() -> PathBuf {
-    let 番号 = 使い捨ての置き場の通し番号.fetch_add(1, Ordering::Relaxed);
+    let 番号 = 使い捨て置き場の通し番号.fetch_add(1, Ordering::Relaxed);
     let 木 = std::env::temp_dir().join(format!("blitzdrache0-掃除の候補の検査-{}-{番号}", std::process::id()));
     std::fs::create_dir_all(&木).unwrap();
     木
@@ -39,9 +39,9 @@ fn codexレビューの出力先をいま使っているならその候補を残
 #[test]
 fn 木の一部分である差分ビルドの中間データはその木を使っていても消す() {
     let 木 = 使い捨ての出力の木を作る();
-    let 中間データの置き場 = 木.join("debug").join("incremental");
-    std::fs::create_dir_all(&中間データの置き場).unwrap();
-    let 残すか = 残す選択肢か(掃除の対象の役割::差分ビルドの中間データ, &中間データの置き場, &木);
+    let 中間データ置き場 = 木.join("debug").join("incremental");
+    std::fs::create_dir_all(&中間データ置き場).unwrap();
+    let 残すか = 残す選択肢か(掃除の対象の役割::差分ビルドの中間データ, &中間データ置き場, &木);
     std::fs::remove_dir_all(&木).unwrap();
     assert!(!残すか, "木の一部分を意図して掃除する候補まで守っている");
 }

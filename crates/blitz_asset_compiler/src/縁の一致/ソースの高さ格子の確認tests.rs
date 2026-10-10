@@ -6,7 +6,7 @@ use blitz_engine::{チャンク一辺, チャンク座標};
 
 use super::error::縁の一致の確認Error;
 use super::ソースの高さ格子の確認::check目録と高さ格子の一辺が一致すること;
-use crate::アセットの置き場::チャンクの高さ格子;
+use crate::アセット置き場::チャンクの高さ格子;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 fn calc高さ格子(一辺メートル: f32) -> チャンクの高さ格子 {

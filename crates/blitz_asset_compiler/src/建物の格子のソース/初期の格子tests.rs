@@ -29,7 +29,7 @@ fn 形式版が未対応の格子はファイルの読みが拒む() {
     let mut ソース = 道具が作る初期の格子("grid_initial");
     ソース.形式版 = 99;
     let 本文 = serde_json::to_string(&ソース).unwrap();
-    let 一時ファイル = crate::試験の置き場::直下のファイル(&crate::試験の置き場::消さずに用意する("building_grid_initial"), "未対応版の格子.json");
+    let 一時ファイル = crate::試験置き場::直下のファイル(&crate::試験置き場::消さずに用意する("building_grid_initial"), "未対応版の格子.json");
     一時ファイル.try_一時ファイル経由で書き込む(本文.as_bytes()).unwrap();
     let 結果 = super::建物の格子のファイルdef::建物の格子のファイル::new(一時ファイル.clone()).try_読んで解く();
     一時ファイル.try_消す().unwrap();

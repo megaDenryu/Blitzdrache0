@@ -7,7 +7,7 @@ use blitz_engine::チャンク座標;
 use blitz_math::{大域メートル, 大域ワールド位置};
 
 use super::{try_チャンクごとの高さ格子から高さ場を組み立てる, 高さ場のコンパイルError};
-use crate::アセットの置き場::チャンクの高さ格子;
+use crate::アセット置き場::チャンクの高さ格子;
 use crate::縁の一致::縁の一致の確認Error;
 use blitz_terrain_bake::{try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};
 

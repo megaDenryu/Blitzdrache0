@@ -8,7 +8,7 @@ use blitz_engine::チャンク座標;
 
 use super::error::縁の一致の確認Error;
 use super::pairwise::check隣り合うチャンクの重なり帯が一致すること;
-use crate::アセットの置き場::チャンクの高さ格子;
+use crate::アセット置き場::チャンクの高さ格子;
 use blitz_terrain_bake::{try_高さ格子を切り出す, 高さ格子, 高さ格子諸元};
 
 const 辺分割数: u16 = 4;

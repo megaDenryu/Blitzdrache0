@@ -17,7 +17,7 @@ use super::error::構造変更の予約Error;
 use crate::population::ゲーム世界の個体群;
 use crate::ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 use crate::個体構成要素def::個体構成要素;
-use crate::個体構成要素の置き場listdef::個体構成要素の置き場List;
+use crate::個体構成要素置き場listdef::個体構成要素置き場List;
 
 /// 同じ列に積んだ追加を、個体と型の組で覚えるための鍵。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -60,7 +60,7 @@ impl 構造変更の予約 {
     }
 
     /// 置き場の集まりの現状とこの列の記憶を見て追加を積む。個体群の口と、読みながら構造変更を予約する借りの口の両方がここへ集まる。
-    pub(crate) fn try_置き場の集まりを見て追加を積む<T: 個体構成要素>(&mut self, 集まり: &個体構成要素の置き場List, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 構造変更の予約Error> {
+    pub(crate) fn try_置き場の集まりを見て追加を積む<T: 個体構成要素>(&mut self, 集まり: &個体構成要素置き場List, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 構造変更の予約Error> {
         let 型の名前 = std::any::type_name::<T>();
         if 集まり.参照する::<T>().is_some_and(|置き場| 置き場.参照する(個体).is_some()) {
             return Err(構造変更の予約Error::置き場が既に同じ型を持っている { 個体, 型の名前 });

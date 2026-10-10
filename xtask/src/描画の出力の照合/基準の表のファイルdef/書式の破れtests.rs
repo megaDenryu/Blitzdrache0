@@ -1,13 +1,13 @@
 use super::super::基準のラベルdef::基準のラベル;
 use super::super::照合errordef::描画の出力の照合Error;
-use super::super::照合の置き場def::照合の置き場;
+use super::super::照合置き場def::照合置き場;
 use super::基準の表のファイル;
 use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
 use std::error::Error;
 
 fn check破れ(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::try_new()?;
-    let 置き場 = 照合の置き場::fromディレクトリ(一時.ディレクトリ().clone());
+    let 置き場 = 照合置き場::fromディレクトリ(一時.ディレクトリ().clone());
     let ラベル = 基準のラベル::try_new("broken")?;
     let パス = 置き場.基準の表のパス(&ラベル);
     パス.try_一時ファイル経由で書き込む(本文.as_bytes())?;

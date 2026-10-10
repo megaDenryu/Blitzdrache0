@@ -18,7 +18,7 @@ pub(super) fn 属性の値か(断片一覧: &[字句の断片], 添字: usize) -
     直前が属性の始まり && 直後が属性の終わり
 }
 
-/// 宣言元のファイルの置き場から値を繋ぎ、`.` と `..` を字面のまま畳んだファイル。
+/// 宣言元のファイル置き場から値を繋ぎ、`.` と `..` を字面のまま畳んだファイル。
 pub(super) fn 指すファイルを解く(宣言元: &Path, 値: &str) -> PathBuf {
     let mut 解いたファイル = PathBuf::new();
     for 部品 in 宣言元.parent().unwrap_or(Path::new("")).join(値).components() {
@@ -62,7 +62,7 @@ mod tests {
     }
 
     #[test]
-    fn 値は宣言元の置き場から解き親への移動を畳む() {
+    fn 値は宣言元置き場から解き親への移動を畳む() {
         assert_eq!(指すファイルを解く(Path::new("crates/x/src/lib.rs"), "y/z.rs"), PathBuf::from("crates/x/src/y/z.rs"));
         assert_eq!(指すファイルを解く(Path::new("crates/x/src/lib.rs"), "../w.rs"), PathBuf::from("crates/x/w.rs"));
         assert_ne!(指すファイルを解く(Path::new("crates/x/src/a.rs"), "a/m.rs"), 指すファイルを解く(Path::new("crates/y/src/a.rs"), "a/m.rs"));

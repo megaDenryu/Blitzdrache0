@@ -16,7 +16,7 @@ mod 読み書きtests;
 use blitz_file::絶対ファイルパス;
 use 基準の表の読み取りdef::基準の表の読み取り;
 
-use super::照合の置き場def::照合の置き場;
+use super::照合置き場def::照合置き場;
 
 use super::基準のラベルdef::基準のラベル;
 use super::基準の表def::基準Map;
@@ -31,7 +31,7 @@ const 報告の行の見出し語: &str = "報告 ";
 pub(super) struct 基準の表のファイル(絶対ファイルパス);
 
 impl 基準の表のファイル {
-    pub(super) fn ラベルから指す(置き場: &照合の置き場, ラベル: &基準のラベル) -> Self {
+    pub(super) fn ラベルから指す(置き場: &照合置き場, ラベル: &基準のラベル) -> Self {
         Self(置き場.基準の表のパス(ラベル))
     }
 

@@ -15,7 +15,7 @@ pub(super) struct 段別資源 {
     pub(super) 粒子: Option<vulkan::particles::粒子リソース>,
     pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
     pub(super) ui一式: vulkan::ui::UIリソース,
-    pub(super) スキンと布: crate::renderer::描画束の置き場def::描画対象に付けたスキンと布,
+    pub(super) スキンと布: crate::renderer::描画束置き場def::描画対象に付けたスキンと布,
     pub(super) シーンの描画寸法の中間画像: crate::renderer::シーンの描画寸法の中間画像,
 }
 

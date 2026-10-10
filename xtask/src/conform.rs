@@ -86,8 +86,8 @@ mod 文書の節;
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
-#[path = "conform/検証の出力の置き場.rs"]
-mod 検証の出力の置き場;
+#[path = "conform/検証の出力置き場.rs"]
+mod 検証の出力置き場;
 #[path = "conform/深度の契約.rs"]
 mod 深度の契約;
 #[path = "conform/照明スロットへの単一の書き込み.rs"]

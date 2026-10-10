@@ -19,21 +19,21 @@ pub(crate) enum 移動キー {
 impl M不変Data for 移動キー {}
 impl MValueObject for 移動キー {}
 
-/// 移動キーの置き場とは、移動キーが W・A・S・D・Q・E の文字キーか、矢印キーかの区別のことである。
+/// 移動キー置き場とは、移動キーが W・A・S・D・Q・E の文字キーか、矢印キーかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 移動キーの置き場 {
+pub(crate) enum 移動キー置き場 {
     文字キー,
     矢印キー,
 }
 
-impl M不変Data for 移動キーの置き場 {}
-impl MValueObject for 移動キーの置き場 {}
+impl M不変Data for 移動キー置き場 {}
+impl MValueObject for 移動キー置き場 {}
 
 /// 移動キーの出来事とは、移動キーを押したか、放したか、シフトキーの状態が変わったか、ウィンドウがキーボードのフォーカスを失って全部のキーを放したとみなすかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 移動キーの出来事 {
-    押した(移動キー, 移動キーの置き場),
-    放した(移動キー, 移動キーの置き場),
+    押した(移動キー, 移動キー置き場),
+    放した(移動キー, 移動キー置き場),
     シフトキーの変化(シフトキーの状態),
     すべて放した,
 }

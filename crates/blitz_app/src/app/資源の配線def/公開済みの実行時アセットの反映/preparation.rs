@@ -20,7 +20,7 @@ pub(super) struct 反映準備 {
     pub(super) チャンク目録: blitz_engine::チャンク目録,
     pub(super) 旧世界の束一覧: Vec<描画束ID>, // ストリーミングを使わない起動では空
     pub(super) カタログ: blitz_engine::カタログ,
-    pub(super) 公開完了印: crate::実行時アセットの置き場def::生成台帳の公開内容,
+    pub(super) 公開完了印: crate::実行時アセット置き場def::生成台帳の公開内容,
 }
 
 impl 反映準備 {

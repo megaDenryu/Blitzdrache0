@@ -69,7 +69,7 @@ fn 格子の破れの状態と種別(原因: &blitz_asset_compiler::建物の格
 fn カタログの破れの状態と種別(原因: &blitz_asset_compiler::建物外形カタログの構築Error) -> (StatusCode, &'static str) {
     match 原因 {
         blitz_asset_compiler::建物外形カタログの構築Error::部品ソースが無い { .. } | blitz_asset_compiler::建物外形カタログの構築Error::ファイルを書き込めない { .. } => {
-            (StatusCode::INTERNAL_SERVER_ERROR, "部品の置き場エラー")
+            (StatusCode::INTERNAL_SERVER_ERROR, "部品置き場エラー")
         }
         _ => (StatusCode::UNPROCESSABLE_ENTITY, "カタログ組み立てエラー"),
     }

@@ -57,7 +57,7 @@ mod tests {
     #[test]
     fn vulkan配下とrenderer配下を検査対象にする() {
         assert!(検査対象パスか(Path::new(r"crates\blitz_render\src\vulkan\swapchain.rs")));
-        assert!(検査対象パスか(Path::new("crates/blitz_render/src/renderer/描画束の置き場def/シーン描画資源def.rs")));
+        assert!(検査対象パスか(Path::new("crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def.rs")));
         assert!(検査対象パスか(Path::new(r"crates\blitz_render\src\renderer\frame_progress.rs")));
         assert!(!検査対象パスか(Path::new("crates/blitz_engine/src/streaming/loader.rs")));
     }

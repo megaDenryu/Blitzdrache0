@@ -33,12 +33,12 @@ mod 更新されたファイルの走査;
 mod 検収の入口def;
 #[path = "描画の出力の照合/照合errordef.rs"]
 mod 照合errordef;
-#[path = "描画の出力の照合/照合の置き場def.rs"]
-mod 照合の置き場def;
 #[path = "描画の出力の照合/照合の集計def.rs"]
 mod 照合の集計def;
 #[path = "描画の出力の照合/照合係def.rs"]
 mod 照合係def;
+#[path = "描画の出力の照合/照合置き場def.rs"]
+mod 照合置き場def;
 #[path = "描画の出力の照合/走査の範囲def.rs"]
 mod 走査の範囲def;
 

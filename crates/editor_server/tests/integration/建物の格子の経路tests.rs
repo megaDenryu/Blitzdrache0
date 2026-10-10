@@ -24,7 +24,7 @@ fn 格子を保存する要求(識別子: &str, 本文: String) -> Request<Body>
 }
 
 fn 格子のパス(一時: &crate::common::一時プロジェクト) -> blitz_asset_compiler::建物の格子のファイル {
-    let 置き場 = blitz_asset_compiler::建物の格子の置き場::fromプロジェクトルート(一時.プロジェクトルート().ディレクトリ());
+    let 置き場 = blitz_asset_compiler::建物の格子置き場::fromプロジェクトルート(一時.プロジェクトルート().ディレクトリ());
     置き場.try_建物定義の格子ファイル(&blitz_asset_compiler::建物定義ID::try_new(試験の建物定義の識別子).unwrap()).unwrap()
 }
 

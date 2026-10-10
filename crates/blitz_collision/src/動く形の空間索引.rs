@@ -49,8 +49,8 @@ mod node;
 mod pair;
 #[path = "動く形の空間索引/tree.rs"]
 mod tree;
-#[path = "動く形の空間索引/動く形の木のノードの置き場def.rs"]
-mod 動く形の木のノードの置き場def;
+#[path = "動く形の空間索引/動く形の木のノード置き場def.rs"]
+mod 動く形の木のノード置き場def;
 #[path = "動く形の空間索引/動く形の木の走査のスタックdef.rs"]
 mod 動く形の木の走査のスタックdef;
 #[path = "動く形の空間索引/対の問い合わせ.rs"]

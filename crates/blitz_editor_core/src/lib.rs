@@ -22,8 +22,8 @@ mod コマンドの列をファイルへ適用する工程;
 mod ファイルと操作の履歴def;
 #[path = "ファイルの拡張子def.rs"]
 mod ファイルの拡張子def;
-#[path = "ファイルの置き場def.rs"]
-mod ファイルの置き場def;
+#[path = "ファイル置き場def.rs"]
+mod ファイル置き場def;
 #[path = "保存した時点def.rs"]
 mod 保存した時点def;
 #[path = "保存できるファイルdef.rs"]

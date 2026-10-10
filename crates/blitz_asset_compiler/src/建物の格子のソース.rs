@@ -41,7 +41,7 @@ mod 台帳tests;
 #[path = "建物の格子のソース/棄却tests.rs"]
 mod 棄却tests;
 
-pub use directory::建物の格子の置き場;
+pub use directory::建物の格子置き場;
 pub use error::建物の格子のソースエラー;
 pub use ledger::建物の格子の台帳;
 pub use source::{升目の複体ソース, 建物の入口方向ソース, 建物の格子ソース, 建物の格子ソースの現在の形式版, 建物の装飾ソース};

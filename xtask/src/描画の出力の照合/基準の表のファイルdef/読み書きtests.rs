@@ -7,7 +7,7 @@ use super::super::基準のラベルdef::基準のラベル;
 use super::super::基準の表def::基準Map;
 use super::super::報告の項目def::報告の項目;
 use super::super::検収の入口def::検収の入口;
-use super::super::照合の置き場def::照合の置き場;
+use super::super::照合置き場def::照合置き場;
 use super::基準の表のファイル;
 use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
 use blitz_asset_compiler::内容ハッシュ;
@@ -16,7 +16,7 @@ use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 相対�
 #[test]
 fn 基準の表を書いて読むと全ての入口とファイルと報告が戻る() -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::try_new()?;
-    let 置き場 = 照合の置き場::fromディレクトリ(一時.ディレクトリ().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(ディレクトリ名::new("tables"))));
+    let 置き場 = 照合置き場::fromディレクトリ(一時.ディレクトリ().相対ディレクトリパスを繋ぐ(&相対ディレクトリパス::根().ディレクトリ(ディレクトリ名::new("tables"))));
     let ラベル = 基準のラベル::try_new("before")?;
     let ファイル = 基準の表のファイル::ラベルから指す(&置き場, &ラベル);
     let mut 入口ごとの出力 = BTreeMap::new();

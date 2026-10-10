@@ -12,7 +12,7 @@ pub(in crate::app) use カタログの構築::try_カタログを構築して高
 use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, チャンク目録, 実行時シーンのファイル, 実行時シーンの読み込みError};
 
 use crate::error::起動Error;
-use crate::実行時アセットの置き場def::実行時アセットの置き場;
+use crate::実行時アセット置き場def::実行時アセット置き場;
 use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 描画対象の並べ方, 束の描画入力};
 
 /// 起動時シーンはストリーミング対象でないため世界の原点チャンクに属する。
@@ -28,7 +28,7 @@ pub(crate) const 起動時シーンの束ID: blitz_render::描画束ID = blitz_r
 pub(super) const スキンと布を付ける描画対象の添字: blitz_render::描画対象の添字 = blitz_render::描画対象の添字::new(0);
 
 /// 置き場の版付きチャンク目録を読み、座標からアセットIDへの解決表を作る。
-pub(crate) fn try_チャンク目録を構築する(置き場: &実行時アセットの置き場) -> Result<チャンク目録, 起動Error> {
+pub(crate) fn try_チャンク目録を構築する(置き場: &実行時アセット置き場) -> Result<チャンク目録, 起動Error> {
     置き場.チャンク目録のファイル().try_読み込む().map_err(起動Error::チャンク目録読込失敗)
 }
 

@@ -12,11 +12,11 @@ use crate::リリースビルド::計測の出力のパス;
 use super::error::律速切り分けの計測Error;
 use super::plan::{計測世界, 計測条件};
 
-pub(super) struct アセットの置き場 {
+pub(super) struct アセット置き場 {
     対応: Vec<(計測世界, 絶対ディレクトリパス)>,
 }
 
-impl アセットの置き場 {
+impl アセット置き場 {
     pub(super) fn try_焼く(根: &計測の出力のパス, 条件一覧: &[計測条件], チャンクあたり個体数: usize) -> Result<Self, 律速切り分けの計測Error> {
         let mut 対応: Vec<(計測世界, 絶対ディレクトリパス)> = Vec::new();
         for 条件 in 条件一覧 {

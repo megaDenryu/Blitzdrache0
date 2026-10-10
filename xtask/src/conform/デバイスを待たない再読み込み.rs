@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::violation::違反;
 
-const 対象ファイル: &str = "crates/blitz_render/src/renderer/描画束の置き場def/シーンの差し替え.rs";
+const 対象ファイル: &str = "crates/blitz_render/src/renderer/描画束置き場def/シーンの差し替え.rs";
 
 /// 禁じる呼び出し。エンジンの語彙とashの関数名の両方を見る。
 const 待ちの語一覧: [&str; 2] = ["gpuの全作業完了を待つ()", "device_wait_idle"];
