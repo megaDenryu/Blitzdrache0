@@ -31,7 +31,7 @@ pub(super) struct 時間再構成のディスクリプタ {
 }
 
 impl 時間再構成のディスクリプタ {
-    pub(super) fn 生成する(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
         let レイアウト = 時間再構成のセットレイアウトを作る(device)?;
         match 時間再構成のプールを作ってセットを割り当てる(device, &レイアウト) {
             Ok((pool, セット一覧)) => Ok(Self { レイアウト, pool, セット一覧 }),

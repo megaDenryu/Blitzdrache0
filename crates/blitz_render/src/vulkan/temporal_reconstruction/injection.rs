@@ -12,7 +12,7 @@ pub(crate) use pass::{合成入力の書き戻し先, 合成入力の注入を�
 
 use crate::error::レンダラーエラー;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use buffers::{注入のバッファ一覧を片付ける, 配列にする};
+use buffers::{注入のバッファ一覧を片付ける, to配列};
 use byte_layout::{半精度のバイト列へ写す, 単精度のバイト列へ写す};
 
 use crate::temporal_reconstruction::時間再構成の合成入力;
@@ -20,9 +20,9 @@ use crate::vulkan::tracked_device::GPUデバイス;
 
 impl super::時間再構成一式 {
     /// 検収が焼いた合成入力を据える。既に据えてあれば入れ替える。前提: 呼び出し元はGPUの全作業完了を待ってから呼ぶ(旧いバッファをその場で破棄するため)。
-    pub(crate) fn 合成入力を据える(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーエラー> {
+    pub(crate) fn set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーエラー> {
         let device = 確保係.論理デバイス();
-        let 新しい注入 = 合成入力の注入一式::生成する(確保係, 入力)?;
+        let 新しい注入 = 合成入力の注入一式::try_new(確保係, 入力)?;
         if let Some(旧い) = self.合成入力の注入.replace(新しい注入) {
             旧い.破棄する(device);
         }
@@ -31,7 +31,7 @@ impl super::時間再構成一式 {
 
     /// そのフレームの転送パスへ渡す入力。据えていなければ`None`であり、パスを1本も積まない。
     pub(crate) fn 合成入力の注入入力(&self) -> Option<合成入力の注入入力> {
-        self.合成入力の注入.as_ref().map(合成入力の注入一式::描画入力を作る)
+        self.合成入力の注入.as_ref().map(合成入力の注入一式::to描画入力)
     }
 }
 
@@ -42,7 +42,7 @@ pub(crate) struct 合成入力の注入一式 {
 }
 
 impl 合成入力の注入一式 {
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let バイト列一覧 = [
             半精度のバイト列へ写す(入力.今のフレームの色()),
@@ -62,7 +62,7 @@ impl 合成入力の注入一式 {
             }
         }
         Ok(Self {
-            バッファ一覧: 配列にする(確保済み),
+            バッファ一覧: to配列(確保済み),
             寸法: vk::Extent2D {
                 width: 入力.寸法().幅(),
                 height: 入力.寸法().高さ(),
@@ -70,7 +70,7 @@ impl 合成入力の注入一式 {
         })
     }
 
-    pub(crate) fn 描画入力を作る(&self) -> 合成入力の注入入力 {
+    pub(crate) fn to描画入力(&self) -> 合成入力の注入入力 {
         合成入力の注入入力 {
             今のフレームの色: self.バッファ一覧[0].バッファのハンドル(),
             履歴: self.バッファ一覧[1].バッファのハンドル(),

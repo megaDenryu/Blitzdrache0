@@ -45,7 +45,7 @@ fn 対応候補が非discreteだけなら先頭を選ぶ() {
 
 #[test]
 fn 全候補が索引の機能を欠くと候補別の不足を報告する() {
-    let 欠ける候補 = 選定候補::生成する(1, "統合GPU".to_string(), false, ディスクリプタ索引機能::new(false, true), true, true);
+    let 欠ける候補 = 選定候補::new(1, "統合GPU".to_string(), false, ディスクリプタ索引機能::new(false, true), true, true);
     let 候補一覧 = [候補(0, "discrete GPU", true, false), 欠ける候補];
     let 内訳一覧 = 不足内訳を取り出す(&候補一覧);
     assert_eq!(内訳一覧.len(), 2);

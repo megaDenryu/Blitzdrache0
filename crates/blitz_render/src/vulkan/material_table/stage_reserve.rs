@@ -29,7 +29,7 @@ impl 画素段の予約枠 {
     }
 
     /// 3つの上限それぞれから予約枠を引き、最も厳しい値を材質テクスチャ表の予算とする。
-    pub(in crate::vulkan::material_table) fn 予算を求める(self, 上限: ディスクリプタ索引上限) -> Result<u32, 材質資源表エラー> {
+    pub(in crate::vulkan::material_table) fn calc予算(self, 上限: ディスクリプタ索引上限) -> Result<u32, 材質資源表エラー> {
         let 資源合計の予約 = self.表以外の画像ディスクリプタ数.saturating_add(self.バッファのディスクリプタ数).saturating_add(self.サンプラー数).saturating_add(self.色添付数);
         let 候補 = [
             (上限.シェーダー段あたりの画像ディスクリプタ数(), self.表以外の画像ディスクリプタ数),

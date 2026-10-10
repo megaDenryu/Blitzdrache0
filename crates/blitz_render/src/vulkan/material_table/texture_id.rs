@@ -11,7 +11,7 @@ pub(crate) struct テクスチャID {
 }
 
 impl テクスチャID {
-    pub(crate) const fn 生成する(値: u64) -> Self {
+    pub(crate) const fn new(値: u64) -> Self {
         Self { 値 }
     }
 

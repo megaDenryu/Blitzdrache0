@@ -36,7 +36,7 @@ impl GPU環境 {
 
     /// 論理デバイスで実際に有効化した拡張と一致する実表示計測を作る。
     pub(crate) fn to実表示計測(&self) -> 実表示計測 {
-        実表示計測::生成する(&self.instance, &self.device, self.実表示計測状況)
+        実表示計測::new(&self.instance, &self.device, self.実表示計測状況)
     }
 
     /// 物理デバイス・サーフェス・両ローダーをスワップチェーン生成へ貸す。呼び出し側は寸法と旧スワップチェーンと提示の方式だけを決める。
@@ -44,7 +44,7 @@ impl GPU環境 {
     pub(crate) fn スワップチェーンを作る(
         &self, 要求寸法: ウィンドウ寸法, 旧スワップチェーン: Option<&スワップチェーン>, 提示の方式: 提示の方式
     ) -> Result<スワップチェーン, レンダラーエラー> {
-        スワップチェーン::生成する(
+        スワップチェーン::try_new(
             self.physical_device,
             &self.device,
             self.描画面.読み込み係(),

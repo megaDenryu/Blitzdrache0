@@ -22,7 +22,7 @@ pub(in crate::vulkan::material_table) struct デバイス常駐供給元<'環境
 }
 
 impl<'環境> デバイス常駐供給元<'環境> {
-    pub(in crate::vulkan::material_table) fn 生成する(環境: 材質資源の作業環境<'環境>) -> Self {
+    pub(in crate::vulkan::material_table) fn new(環境: 材質資源の作業環境<'環境>) -> Self {
         Self { 環境 }
     }
 }
@@ -32,11 +32,11 @@ impl 常駐テクスチャ供給元 for デバイス常駐供給元<'_> {
     type 世代付属資源 = 世代束縛資源;
 
     fn 常駐させる(&mut self, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無) -> Result<テクスチャ, レンダラーエラー> {
-        テクスチャ::生成する(self.環境.転送係, self.環境.問い合わせ, 素材, 縮小段の有無)
+        テクスチャ::try_new(self.環境.転送係, self.環境.問い合わせ, 素材, 縮小段の有無)
     }
 
     fn 世代を仕上げる(&mut self, 画像集合: &[テクスチャ], レコード列: &[世代内材質レコード]) -> Result<世代束縛資源, レンダラーエラー> {
-        世代束縛資源::生成する(self.環境, 画像集合, レコード列)
+        世代束縛資源::try_new(self.環境, 画像集合, レコード列)
     }
 
     fn 退役させる(&mut self, 画像: テクスチャ) {

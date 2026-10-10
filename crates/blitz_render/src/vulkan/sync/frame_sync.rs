@@ -12,7 +12,7 @@ pub(crate) struct フレーム同期 {
 }
 
 impl フレーム同期 {
-    pub(crate) fn 生成する(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
         let フェンス生成情報 = vk::FenceCreateInfo::default().flags(vk::FenceCreateFlags::SIGNALED);
         let セマフォ生成情報 = vk::SemaphoreCreateInfo::default();
 

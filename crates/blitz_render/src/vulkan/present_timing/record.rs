@@ -28,7 +28,7 @@ pub(crate) struct 表示時刻記録 {
 
 impl 待機結末 {
     /// 間隔を持てない結末と、間隔が未確定な初回観測を`None`へ落とす。
-    fn 観測にする(self, 間隔ms: Option<f64>) -> Option<実表示観測> {
+    fn into観測(self, 間隔ms: Option<f64>) -> Option<実表示観測> {
         match self {
             Self::時間切れになった { 停止時間ms } => Some(実表示観測::待機が時間切れになった { 停止時間ms }),
             Self::表示された { 停止時間ms } => 間隔ms.map(|前回からの間隔ms| 実表示観測::表示を観測した { 前回からの間隔ms, 停止時間ms }),
@@ -37,7 +37,7 @@ impl 待機結末 {
 }
 
 impl 表示時刻記録 {
-    pub(crate) fn 生成する(ウォームアップ観測数: u32, 標本容量: usize) -> Self {
+    pub(crate) fn new(ウォームアップ観測数: u32, 標本容量: usize) -> Self {
         Self {
             次に発番するid: 1,
             最後に発番したid: 0,
@@ -66,7 +66,7 @@ impl 表示時刻記録 {
         let 間隔ms = self.前回観測時刻.map(|前回| 完了時刻.duration_since(前回).as_secs_f64() * 1000.0);
         self.未観測の先頭id = self.未観測の先頭id.saturating_add(1);
         self.前回観測時刻 = Some(完了時刻);
-        let Some(観測) = 結末.観測にする(間隔ms) else {
+        let Some(観測) = 結末.into観測(間隔ms) else {
             return;
         };
         if self.観測回数 >= self.ウォームアップ観測数 {

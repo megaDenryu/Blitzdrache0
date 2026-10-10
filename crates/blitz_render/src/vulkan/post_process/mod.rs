@@ -33,7 +33,7 @@ pub(crate) struct ポスト処理一式 {
 }
 
 impl ポスト処理一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>, スワップチェーン画像形式: vk::Format, 寸法: vk::Extent2D, シェーダー: &シェーダー束, 自動露出の設定: 自動露出の設定
     ) -> Result<Self, レンダラーエラー> {
         create::生成する(create::生成材料 {

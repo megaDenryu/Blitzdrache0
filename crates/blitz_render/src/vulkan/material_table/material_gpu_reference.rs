@@ -15,7 +15,7 @@ pub(crate) struct 材質GPU参照 {
 }
 
 impl 材質GPU参照 {
-    pub(in crate::vulkan::material_table) const fn 生成する(世代id: 資源表世代ID, 解決: 世代内材質解決) -> Self {
+    pub(in crate::vulkan::material_table) const fn new(世代id: 資源表世代ID, 解決: 世代内材質解決) -> Self {
         Self { 世代id, 解決 }
     }
 

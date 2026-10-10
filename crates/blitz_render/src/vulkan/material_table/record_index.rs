@@ -10,7 +10,7 @@ pub(crate) struct 材質レコード添字 {
 }
 
 impl 材質レコード添字 {
-    pub(in crate::vulkan::material_table) const fn 生成する(値: u32) -> Self {
+    pub(in crate::vulkan::material_table) const fn new(値: u32) -> Self {
         Self { 値 }
     }
 

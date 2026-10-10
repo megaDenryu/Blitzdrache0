@@ -22,7 +22,7 @@ pub(crate) struct ステージング経由の転送係<'借用> {
 }
 
 impl<'借用> ステージング経由の転送係<'借用> {
-    pub(crate) const fn 生成する(確保係: &'借用 GPU資源の確保係<'借用>, 転送環境: &'借用 転送実行環境) -> Self {
+    pub(crate) const fn new(確保係: &'借用 GPU資源の確保係<'借用>, 転送環境: &'借用 転送実行環境) -> Self {
         Self { 確保係, 転送環境 }
     }
 

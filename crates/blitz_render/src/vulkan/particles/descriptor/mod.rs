@@ -20,7 +20,7 @@ pub(crate) struct 粒子ディスクリプタ一式 {
 }
 
 impl 粒子ディスクリプタ一式 {
-    pub(crate) fn 生成する(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数一式) -> Result<Self, レンダラーエラー> {
         let layout = layout::生成する(device)?;
         let pool = match pool::粒子のディスクリプタプールを生成する(device) {
             Ok(pool) => pool,

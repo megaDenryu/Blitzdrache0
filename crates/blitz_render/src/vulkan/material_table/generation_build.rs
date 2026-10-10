@@ -57,7 +57,7 @@ pub(in crate::vulkan::material_table) fn 資源表世代を構築する<供給�
         画像集合,
     };
     let 世代 = 資源表世代::束ねる(世代id, 中身, 付属資源);
-    if let Err(誤り) = completion_check::世代の完成を確かめる(&世代, 材質一覧) {
+    if let Err(誤り) = completion_check::check世代の完成(&世代, 材質一覧) {
         let (画像集合, 付属資源) = 世代.資源を取り出す();
         部分生成を退役させる(供給元, 画像集合, 付属資源);
         return Err(誤り.into());

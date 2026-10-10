@@ -22,7 +22,7 @@ pub(crate) struct 梱包対象材質<'素材> {
 }
 
 impl<'素材> 梱包対象材質<'素材> {
-    pub(crate) fn 生成する(
+    pub(crate) fn new(
         材質id: 大域材質ID,
         シェーディングモデル: シェーディングモデル種別,
         ベースカラー係数: [f32; 4],

@@ -6,7 +6,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub(crate) enum シェーダー構造体の読み取りの破れ {
+pub(crate) enum シェーダー構造体の読み取りError {
     #[error("{構造体名}の宣言が見つからない")]
     宣言が見つからない { 構造体名: String },
     #[error("{構造体名}の宣言が閉じていない")]

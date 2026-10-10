@@ -35,7 +35,7 @@ pub(crate) struct 時間再構成描画入力 {
 
 impl 時間再構成一式 {
     /// そのフレームの入力。方式が使わないの世界では`None`であり、パスを1本も積まない。
-    pub(crate) fn 描画入力を作る(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> Option<時間再構成描画入力> {
+    pub(crate) fn to描画入力(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> Option<時間再構成描画入力> {
         if !self.設定.方式.履歴画像を読むパスが積まれるか() {
             return None;
         }

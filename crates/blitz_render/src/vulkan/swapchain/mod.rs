@@ -23,7 +23,7 @@ pub(crate) struct スワップチェーン {
 
 impl スワップチェーン {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         物理デバイス: vk::PhysicalDevice,
         device: &ash::Device,
         surface_loader: &ash::khr::surface::Instance,

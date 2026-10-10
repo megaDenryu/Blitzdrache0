@@ -13,7 +13,7 @@ pub(in crate::vulkan::material_table) struct 正準の既定テクスチャの�
 }
 
 impl 正準の既定テクスチャの解決 {
-    pub(in crate::vulkan::material_table) const fn 生成する(用途別スロット: [テクスチャスロット; 正準の既定テクスチャの用途::全用途.len()]) -> Self {
+    pub(in crate::vulkan::material_table) const fn new(用途別スロット: [テクスチャスロット; 正準の既定テクスチャの用途::全用途.len()]) -> Self {
         Self { 用途別スロット }
     }
 

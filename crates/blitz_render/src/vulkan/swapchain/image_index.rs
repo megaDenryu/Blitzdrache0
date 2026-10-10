@@ -17,7 +17,7 @@ pub(crate) struct スワップチェーン画像添字 {
 
 impl スワップチェーン画像添字 {
     /// 前提: `vkAcquireNextImageKHR`が成功して返した添字であること。範囲の検証はスワップチェーンの契約に委ねる。
-    pub(crate) const fn 取得結果から生成する(値: u32) -> Self {
+    pub(crate) const fn from取得結果(値: u32) -> Self {
         Self { 値 }
     }
 

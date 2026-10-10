@@ -33,10 +33,10 @@ pub(crate) struct UIリソース一式 {
 }
 
 impl UIリソース一式 {
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
-        let mut テクスチャ台帳 = registry::UIテクスチャレジストリ::生成する(確保係)?;
-        let pipeline = match pipeline::UIパイプライン::生成する(確保係, カラー形式, テクスチャ台帳.layout(), シェーダー) {
+        let mut テクスチャ台帳 = registry::UIテクスチャレジストリ::try_new(確保係)?;
+        let pipeline = match pipeline::UIパイプライン::try_new(確保係, カラー形式, テクスチャ台帳.layout(), シェーダー) {
             Ok(pipeline) => pipeline,
             Err(誤り) => {
                 テクスチャ台帳.破棄する(device);
@@ -46,7 +46,7 @@ impl UIリソース一式 {
         Ok(Self {
             テクスチャ台帳,
             pipeline,
-            ジオメトリ: geometry::UIジオメトリバッファ::生成する(),
+            ジオメトリ: geometry::UIジオメトリバッファ::new(),
         })
     }
 
@@ -55,10 +55,10 @@ impl UIリソース一式 {
     }
 
     /// 登録したテクスチャの一部を、作り直さずに書き換える。次にUIを描くフレームで写す(容量を超えたときだけその場で写す)。
-    pub(crate) fn テクスチャの一部を書き換える(
+    pub(crate) fn setテクスチャの一部(
         &mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材
     ) -> Result<(), レンダラーエラー> {
-        self.テクスチャ台帳.一部を書き換える(転送係, 部分の書き換え::待っている部分の書き換え::生成する(id, 位置, 素材))
+        self.テクスチャ台帳.set一部(転送係, 部分の書き換え::待っている部分の書き換え::new(id, 位置, 素材))
     }
 
     pub(crate) fn テクスチャを削除する(&mut self, id: UIテクスチャID) {

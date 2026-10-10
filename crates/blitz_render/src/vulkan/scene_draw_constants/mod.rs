@@ -25,7 +25,7 @@ pub(crate) struct シーン描画定数 {
 }
 
 impl シーン描画定数 {
-    pub(crate) fn 生成する(基準原点: カメラ相対の基準原点, 材質レコード添字: u32) -> Self {
+    pub(crate) fn new(基準原点: カメラ相対の基準原点, 材質レコード添字: u32) -> Self {
         Self { 基準原点, 材質レコード添字 }
     }
 

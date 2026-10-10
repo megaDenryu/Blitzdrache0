@@ -35,7 +35,7 @@ pub(crate) struct テクスチャ台帳 {
 }
 
 impl テクスチャ台帳 {
-    pub(in crate::vulkan::material_table) fn 生成する() -> Self {
+    pub(in crate::vulkan::material_table) fn new() -> Self {
         Self {
             id別: HashMap::new(),
             画像別: HashMap::new(),
@@ -49,7 +49,7 @@ impl テクスチャ台帳 {
     }
 
     pub(in crate::vulkan::material_table) fn 引き当てる(&mut self, 指定: &テクスチャ指定<'_>, 役割: 材質テクスチャ役割, 常駐枚数: 世代の常駐枚数) -> Result<スロットの引き当て, 材質資源表エラー> {
-        let 同一性 = 画像同一性::生成する(指定.画像id(), 役割.ビュー契約());
+        let 同一性 = 画像同一性::new(指定.画像id(), 役割.ビュー契約());
         if let Some((既知の同一性, _)) = self.id別.get(&指定.テクスチャid()) {
             if *既知の同一性 != 同一性 {
                 return Err(材質資源表エラー::テクスチャIDの衝突 {
@@ -82,7 +82,7 @@ impl テクスチャ台帳 {
                 見積枚数: 常駐枚数.枚数(),
             });
         }
-        let スロット = テクスチャスロット::生成する(self.発番済み);
+        let スロット = テクスチャスロット::new(self.発番済み);
         self.発番済み = self.発番済み.saturating_add(1);
         Ok(スロット)
     }

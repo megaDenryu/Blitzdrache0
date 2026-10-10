@@ -23,7 +23,7 @@ pub(super) struct 安定IDの発番 {
 }
 
 impl 安定IDの発番 {
-    pub(super) fn 生成する() -> Self {
+    pub(super) fn new() -> Self {
         Self {
             次の材質番号: 0,
             次のテクスチャ番号: 0,
@@ -35,13 +35,13 @@ impl 安定IDの発番 {
     pub(super) fn 材質idを発番する(&mut self) -> 大域材質ID {
         let 番号 = self.次の材質番号;
         self.次の材質番号 = 番号.saturating_add(1);
-        大域材質ID::生成する(番号)
+        大域材質ID::new(番号)
     }
 
     pub(super) fn テクスチャidを発番する(&mut self) -> テクスチャID {
         let 番号 = self.次のテクスチャ番号;
         self.次のテクスチャ番号 = 番号.saturating_add(1);
-        テクスチャID::生成する(番号)
+        テクスチャID::new(番号)
     }
 
     /// 中身を突き合わせずに新しい画像IDを発番する。毎フレーム書き換える地表の層の重みが使う。中身が同じ別の材質と
@@ -49,25 +49,25 @@ impl 安定IDの発番 {
     pub(super) fn 重複を除かずに画像idを発番する(&mut self) -> 画像ID {
         let 番号 = self.次の画像番号;
         self.次の画像番号 = 番号.saturating_add(1);
-        画像ID::生成する(番号)
+        画像ID::new(番号)
     }
 
     /// 同じ画素と同じ用途の素材には同じ画像IDを返す。初めて見る中身にだけ新しい番号を発番する。
     pub(super) fn 画像idを引き当てる(&mut self, 素材: &テクスチャ素材) -> 画像ID {
-        let 指紋 = 指紋を求める(素材);
+        let 指紋 = calc指紋(素材);
         let 候補 = self.指紋別.entry(指紋).or_default();
         if let Some((_, 画像id)) = 候補.iter().find(|(既知, _)| 既知 == 素材) {
             return *画像id;
         }
         let 番号 = self.次の画像番号;
         self.次の画像番号 = 番号.saturating_add(1);
-        let 画像id = 画像ID::生成する(番号);
+        let 画像id = 画像ID::new(番号);
         候補.push((素材.clone(), 画像id));
         画像id
     }
 }
 
-fn 指紋を求める(素材: &テクスチャ素材) -> u64 {
+fn calc指紋(素材: &テクスチャ素材) -> u64 {
     let mut 計算器 = DefaultHasher::new();
     素材.幅().hash(&mut 計算器);
     素材.高さ().hash(&mut 計算器);

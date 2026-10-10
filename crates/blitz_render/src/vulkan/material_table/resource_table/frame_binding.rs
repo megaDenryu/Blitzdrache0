@@ -26,7 +26,7 @@ pub(crate) struct 資源表世代の束縛 {
 }
 
 impl 資源表世代の束縛 {
-    pub(in crate::vulkan::material_table) fn 公開中の世代から作る(世代: &資源表世代<テクスチャ, 世代束縛資源>) -> Self {
+    pub(in crate::vulkan::material_table) fn from公開中の世代(世代: &資源表世代<テクスチャ, 世代束縛資源>) -> Self {
         Self {
             材質のセット: 世代.付属資源().材質のセット(),
             世代id: 世代.世代id(),
@@ -55,7 +55,7 @@ impl 材質資源表 {
         if 回収.is_empty() {
             return;
         }
-        let mut 供給元 = デバイス常駐供給元::生成する(環境);
+        let mut 供給元 = デバイス常駐供給元::new(環境);
         for 世代 in 回収 {
             退役させる(&mut 供給元, 世代);
         }

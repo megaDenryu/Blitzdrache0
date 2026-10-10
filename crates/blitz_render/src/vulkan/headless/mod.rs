@@ -73,7 +73,7 @@ impl ウィンドウなし実行GPU環境 {
 
     /// ステージング経由の転送に使う転送実行環境を、この環境のキューで作る。返る環境の破棄は呼び出し元が行う。
     pub(crate) fn 転送実行環境を生成する(&self) -> Result<crate::vulkan::transfer::転送実行環境, crate::error::レンダラーエラー> {
-        crate::vulkan::transfer::転送実行環境::生成する(&self.device, self.queue, self.キューファミリ添字)
+        crate::vulkan::transfer::転送実行環境::try_new(&self.device, self.queue, self.キューファミリ添字)
     }
 
     /// 一時コマンドバッファを1本確保して積み込みを開始する。

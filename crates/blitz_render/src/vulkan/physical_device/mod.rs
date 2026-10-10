@@ -27,7 +27,7 @@ pub(in crate::vulkan) fn 物理デバイスとキューファミリを選定す�
     let mut 適合一覧: Vec<(vk::PhysicalDevice, u32)> = Vec::new();
     let mut 候補一覧: Vec<選定候補> = Vec::new();
     for 物理デバイス in 一覧 {
-        let 探索結果 = base_requirement::満たすキューファミリを探す(instance, surface_loader, surface, 物理デバイス)?;
+        let 探索結果 = base_requirement::find満たすキューファミリ(instance, surface_loader, surface, 物理デバイス)?;
         let Some(キューファミリ) = 探索結果 else {
             continue;
         };
@@ -47,7 +47,7 @@ fn 候補を作る(instance: &ash::Instance, 物理デバイス: vk::PhysicalDev
     let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
     let 機材名 = 性質.device_name_as_c_str().map_or_else(|_| "(機材名を読めなかった)".to_string(), |名前| 名前.to_string_lossy().into_owned());
     let discreteか = 性質.device_type == vk::PhysicalDeviceType::DISCRETE_GPU;
-    選定候補::生成する(
+    選定候補::new(
         添字,
         機材名,
         discreteか,

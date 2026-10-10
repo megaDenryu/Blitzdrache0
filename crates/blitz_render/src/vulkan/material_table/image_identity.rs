@@ -15,7 +15,7 @@ pub(in crate::vulkan::material_table) struct 画像同一性 {
 }
 
 impl 画像同一性 {
-    pub(in crate::vulkan::material_table) const fn 生成する(画像id: 画像ID, ビュー契約: テクスチャ用途) -> Self {
+    pub(in crate::vulkan::material_table) const fn new(画像id: 画像ID, ビュー契約: テクスチャ用途) -> Self {
         Self { 画像id, ビュー契約 }
     }
 }

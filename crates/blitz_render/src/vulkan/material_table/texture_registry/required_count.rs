@@ -15,7 +15,7 @@ pub(in crate::vulkan::material_table) fn 必要枚数を数える(材質一覧: 
     for 材質 in 材質一覧 {
         for 役割 in 材質テクスチャ役割::全役割 {
             if let Some(指定) = 材質.役割の指定(役割) {
-                同一性集合.insert(画像同一性::生成する(指定.画像id(), 役割.ビュー契約()));
+                同一性集合.insert(画像同一性::new(指定.画像id(), 役割.ビュー契約()));
             }
         }
     }

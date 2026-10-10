@@ -4,7 +4,7 @@ mod attribute_bytes;
 
 use ash::vk;
 
-use self::attribute_bytes::属性をバイト列にする;
+use self::attribute_bytes::to属性のバイト列;
 use super::スキニングバッファ;
 use crate::error::レンダラーエラー;
 use crate::skin_mesh::スキンメッシュ素材;
@@ -16,14 +16,14 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 const 行列バイト長: usize = 64;
 
 impl スキニングバッファ {
-    pub(in crate::vulkan::skinning) fn 生成する(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], 素材: &スキンメッシュ素材) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan::skinning) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], 素材: &スキンメッシュ素材) -> Result<Self, レンダラーエラー> {
         let 確保係 = 転送係.確保係();
         let mut 台帳 = 巻き戻せる確保の台帳::始める(確保係);
 
         let 頂点バイト列 = bytes::to頂点のバイト列(頂点一覧);
         let レスト頂点 = 台帳.積む(転送係.データからデバイスローカルバッファを確保する(&頂点バイト列, vk::BufferUsageFlags::STORAGE_BUFFER))?;
 
-        let 属性バイト列 = 属性をバイト列にする(素材);
+        let 属性バイト列 = to属性のバイト列(素材);
         let 属性 = 台帳.積む(転送係.データからデバイスローカルバッファを確保する(&属性バイト列, vk::BufferUsageFlags::STORAGE_BUFFER))?;
 
         let 行列初期値 = vec![0u8; 素材.ジョイント数() * 行列バイト長];

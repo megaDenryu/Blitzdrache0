@@ -2,7 +2,7 @@
 
 use crate::skin_mesh::スキンメッシュ素材;
 
-pub(super) fn 属性をバイト列にする(素材: &スキンメッシュ素材) -> Vec<u8> {
+pub(super) fn to属性のバイト列(素材: &スキンメッシュ素材) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(素材.属性一覧().len() * 32);
     for 属性 in 素材.属性一覧() {
         for 参照 in 属性.ジョイント {

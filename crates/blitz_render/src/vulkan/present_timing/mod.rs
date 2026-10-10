@@ -25,7 +25,7 @@ pub(crate) enum 実表示計測 {
 }
 
 impl 実表示計測 {
-    pub(crate) fn 生成する(instance: &ash::Instance, device: &ash::Device, 状況: 実表示計測状況) -> Self {
+    pub(crate) fn new(instance: &ash::Instance, device: &ash::Device, 状況: 実表示計測状況) -> Self {
         match 状況 {
             実表示計測状況::要求していない => Self::要求していない,
             実表示計測状況::拡張が無い => Self::拡張が無い,
@@ -49,7 +49,7 @@ impl 実表示計測 {
     /// 記録を開始する。非対応環境では何も始めず、対応状況を返して呼び出し元に判定させる。
     pub(crate) fn 記録を開始する(&mut self, ウォームアップ観測数: u32, 標本容量: usize) -> 実表示計測状況 {
         if let Self::使用可能 { 記録, .. } = self {
-            *記録 = Some(表示時刻記録::生成する(ウォームアップ観測数, 標本容量));
+            *記録 = Some(表示時刻記録::new(ウォームアップ観測数, 標本容量));
         }
         self.状況()
     }

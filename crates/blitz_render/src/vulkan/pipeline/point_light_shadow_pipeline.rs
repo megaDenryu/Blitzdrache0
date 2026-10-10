@@ -28,7 +28,7 @@ pub(crate) struct 点光源の影のパイプライン {
 impl 点光源の影のパイプライン {
     /// `ディスクリプタlayout一覧`はset0から順にビューとパス・ジオメトリの2つである。頂点段が読むのは
     /// ジオメトリのセットの個体変換だけであるが、セット番号を1に固定するためset0も宣言する。
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
         let layout = パイプラインレイアウト::確保する(確保係, ディスクリプタlayout一覧, 点光源の影の描画定数::プッシュ定数範囲())?;
         match 点光源の影のパイプラインを生成する(確保係, layout.レイアウトのハンドル(), シェーダー) {
             Ok(handle) => Ok(Self { handle, layout }),

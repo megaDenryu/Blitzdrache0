@@ -25,7 +25,7 @@ pub(crate) struct 読み戻し画像の読み出し元<'読み出し> {
 
 impl<'読み出し> 読み戻し画像の読み出し元<'読み出し> {
     /// 前提: バッファの容量は記録した寸法と対象のぶんを満たしており、そこへのコピーはフェンス待機で完了済みである。
-    pub(crate) const fn 生成する(device: &'読み出し ash::Device, バッファ: &'読み出し 読み戻しバッファ) -> Self {
+    pub(crate) const fn new(device: &'読み出し ash::Device, バッファ: &'読み出し 読み戻しバッファ) -> Self {
         Self { device, バッファ }
     }
 

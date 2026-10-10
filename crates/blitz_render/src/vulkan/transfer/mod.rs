@@ -29,7 +29,7 @@ pub(crate) struct 転送実行環境 {
 }
 
 impl 転送実行環境 {
-    pub(crate) fn 生成する(device: &ash::Device, queue: vk::Queue, キューファミリ添字: u32) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, queue: vk::Queue, キューファミリ添字: u32) -> Result<Self, レンダラーエラー> {
         let command_pool = pool::生成する(device, キューファミリ添字)?;
         Ok(Self {
             device: device.clone(),

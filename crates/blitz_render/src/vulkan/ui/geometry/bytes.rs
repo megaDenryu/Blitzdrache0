@@ -3,7 +3,7 @@
 
 use crate::ui_vertex::UI頂点;
 
-pub(super) fn 頂点をバイト列にする(頂点一覧: &[UI頂点]) -> Vec<u8> {
+pub(super) fn to頂点のバイト列(頂点一覧: &[UI頂点]) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(std::mem::size_of_val(頂点一覧));
     for 頂点 in 頂点一覧 {
         for 成分 in 頂点.位置px {
@@ -17,7 +17,7 @@ pub(super) fn 頂点をバイト列にする(頂点一覧: &[UI頂点]) -> Vec<u
     バイト列
 }
 
-pub(super) fn インデックスをバイト列にする(インデックス一覧: &[u32]) -> Vec<u8> {
+pub(super) fn toインデックスのバイト列(インデックス一覧: &[u32]) -> Vec<u8> {
     let mut バイト列 = Vec::with_capacity(インデックス一覧.len() * 4);
     for &インデックス in インデックス一覧 {
         バイト列.extend_from_slice(&インデックス.to_le_bytes());

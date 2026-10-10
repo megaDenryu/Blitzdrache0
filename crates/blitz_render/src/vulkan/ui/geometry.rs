@@ -20,7 +20,7 @@ pub(crate) struct UIジオメトリバッファ {
 }
 
 impl UIジオメトリバッファ {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             頂点一覧: std::array::from_fn(|_| None),
             インデックス一覧: std::array::from_fn(|_| None),
@@ -33,8 +33,8 @@ impl UIジオメトリバッファ {
     pub(crate) fn 書き込む(
         &mut self, 確保係: &GPU資源の確保係<'_>, フレーム添字: フレームスロット添字, 頂点一覧: &[UI頂点], インデックス一覧: &[u32]
     ) -> Result<(vk::Buffer, vk::Buffer), レンダラーエラー> {
-        let 頂点バイト列 = bytes::頂点をバイト列にする(頂点一覧);
-        let インデックスバイト列 = bytes::インデックスをバイト列にする(インデックス一覧);
+        let 頂点バイト列 = bytes::to頂点のバイト列(頂点一覧);
+        let インデックスバイト列 = bytes::toインデックスのバイト列(インデックス一覧);
         let 頂点バッファ = slot::データをスロットへ確保して書き込む(&mut self.頂点一覧[フレーム添字.配列添字()], 確保係, &頂点バイト列, vk::BufferUsageFlags::VERTEX_BUFFER)?;
         let インデックスバッファ = slot::データをスロットへ確保して書き込む(&mut self.インデックス一覧[フレーム添字.配列添字()], 確保係, &インデックスバイト列, vk::BufferUsageFlags::INDEX_BUFFER)?;
         Ok((頂点バッファ, インデックスバッファ))

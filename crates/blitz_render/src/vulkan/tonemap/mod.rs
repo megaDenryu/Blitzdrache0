@@ -22,7 +22,7 @@ pub(crate) struct 明るさの圧縮一式 {
 }
 
 impl 明るさの圧縮一式 {
-    pub(crate) fn 生成する(
+    pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, スワップチェーン形式: vk::Format, シェーダー: &シェーダー一式, hdrビュー: vk::ImageView, 光のにじみビュー: vk::ImageView
     ) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();

@@ -57,7 +57,7 @@ pub(crate) struct 時間再構成の画像組 {
 
 impl 時間再構成の画像組 {
     /// 途中で失敗したら、それまでに確保した画像をその場で片付ける。部分的に確保された組を呼び出し元へ渡さない。
-    pub(crate) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<Self, レンダラーエラー> {
         let device = 確保係.論理デバイス();
         let mut 確保済み = Vec::with_capacity(形式の並び.len());
         for 形式 in 形式の並び {

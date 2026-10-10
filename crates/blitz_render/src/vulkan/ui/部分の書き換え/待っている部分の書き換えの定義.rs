@@ -14,7 +14,7 @@ pub(crate) struct 待っている部分の書き換え {
 }
 
 impl 待っている部分の書き換え {
-    pub(crate) fn 生成する(テクスチャ: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材) -> Self {
+    pub(crate) fn new(テクスチャ: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材) -> Self {
         Self { テクスチャ, 位置, 素材 }
     }
 
