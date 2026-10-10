@@ -1,20 +1,22 @@
 //! CLI引数から得る型: 起動モード・起動設定一式。既定値の組み立ては`default`にある。
 
 mod default;
-mod frame_dump_setting;
+#[path = "types/フレームの書き出しの指定.rs"]
+mod フレームの書き出しの指定;
 mod launch_mode;
-mod readback_verification;
-#[path = "types/フレームダンプの書き出し先の定義.rs"]
-mod フレームダンプの書き出し先の定義;
-pub(in crate::cli) use frame_dump_setting::check走査の書き出し先;
-pub(crate) use readback_verification::読み戻し検収起動設定;
-pub(crate) use フレームダンプの書き出し先の定義::フレームダンプの書き出し先;
-pub(crate) use {frame_dump_setting::フレームダンプ指定, frame_dump_setting::書き出す画像, launch_mode::起動モード};
+#[path = "types/読み戻しの検証.rs"]
+mod 読み戻しの検証;
+#[path = "types/フレームダンプの書き出し先def.rs"]
+mod フレームダンプの書き出し先def;
+pub(in crate::cli) use フレームの書き出しの指定::check走査の書き出し先;
+pub(crate) use 読み戻しの検証::読み戻し検収起動設定;
+pub(crate) use フレームダンプの書き出し先def::フレームダンプの書き出し先;
+pub(crate) use {フレームの書き出しの指定::フレームダンプ指定, フレームの書き出しの指定::書き出す画像, launch_mode::起動モード};
 
 use super::{シャドウ計測起動設定, ストリーミング起動設定, 布モード, 平行移動起動設定, 遊ぶゲームの指定};
 use super::{描画対象の並べ方, 時間帯起動設定, 画面画素位置, 粒子表示モード};
-use crate::hot_reload::監視するシェーダーの入口ファイル;
-use crate::runtime_assets::実行時アセットの置き場;
+use crate::ホットリロード::監視するシェーダーの入口ファイル;
+use crate::実行時アセットの置き場def::実行時アセットの置き場;
 
 /// CLI引数から得た起動設定一式。
 ///
@@ -63,7 +65,7 @@ pub(crate) struct 起動設定 {
     pub(crate) シーン: super::起動時シーン,                                  // 表示するシーン。既定は平面板の世界
     pub(crate) アセットの置き場: 実行時アセットの置き場,                     // 既定は cargo のビルドの出力先の中の既定の置き場
     pub(crate) 描画対象の並べ方: 描画対象の並べ方,                           // --object-count / --reverse-draw-order が決める
-    pub(crate) ライティング: super::lighting_settings::ライティング起動設定, // --unlit / --local-light-count の上書き
+    pub(crate) ライティング: super::ライティング起動設定def::ライティング起動設定, // --unlit / --local-light-count の上書き
     pub(crate) 粒子表示: 粒子表示モード,                                     // 粒子系GPUパスで表示する検証対象。既定はなし
     pub(crate) gpu時間報告: bool,                                            // --report-gpu-times。既定false
     pub(crate) gpu時間のフレーム別生値報告: bool,                            // --report-gpu-frame-times。既定false
@@ -94,8 +96,8 @@ pub(crate) struct 起動設定 {
     pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
     pub(crate) ストリーミング: ストリーミング起動設定,                   // チャンクストリーミングの有効化と容量上限。既定は無効
     pub(crate) 深度プリパス方式: Option<blitz_render::深度プリパス方式>, // --depth-prepass
-    pub(crate) 局所可視性: super::local_visibility_settings::局所可視性の起動指定,
-    pub(crate) 時間再構成: super::temporal_reconstruction_settings::時間再構成方式の起動上書き, // --no-taa
+    pub(crate) 局所可視性: super::局所可視性の設定::局所可視性の起動指定,
+    pub(crate) 時間再構成: super::時間再構成の設定::時間再構成方式の起動上書き, // --no-taa
     pub(crate) 平行移動: 平行移動起動設定,                                                      // 世界全体とカメラへ加える大域平行移動
     pub(crate) 遊ぶゲーム: 遊ぶゲームの指定,                                                    // --game。無指定はゲームを遊ばない
 }

@@ -8,7 +8,7 @@ use crate::acceptance::{判定Error, 判定の名前, 報告の行, 検収Error,
 use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
-/// 読み戻しが成立しなかった実行が出す行。正本は`crates/blitz_app/src/reports/temporal_reconstruction.rs`である。
+/// 読み戻しが成立しなかった実行が出す行。正本は`crates/blitz_app/src/reports/時間再構成.rs`である。
 const 見送りの見出し: 報告の見出し = 報告の見出し::from定数("[temporal-reconstruction] 読み戻しを見送った");
 /// この報告の行は読点で区切り、鍵に数がそのまま続く。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::この文字列に続く数字の並びが値である;

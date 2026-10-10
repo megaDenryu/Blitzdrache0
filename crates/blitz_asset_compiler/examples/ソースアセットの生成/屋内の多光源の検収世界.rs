@@ -24,7 +24,7 @@ const 辺分割数: u16 = 64;
 const 重なり幅: u8 = 1;
 
 /// 屋内の検収シーンを指す安定ID。`prop_`で始めることが、書き換えもピクセル判定も行わない読み戻しだけの
-/// 検収計画を選ばせる。参照: `crates/blitz_app/src/smoke/world_plan.rs`
+/// 検収計画を選ばせる。参照: `crates/blitz_app/src/smoke/世界ごとの計画.rs`
 const シーン名: &str = "prop_stone_hut_interior";
 
 /// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。

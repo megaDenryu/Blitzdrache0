@@ -26,7 +26,7 @@ const 辺分割数: u16 = 64;
 const 重なり幅: u8 = 1;
 
 /// 家並みのシーンを指す安定ID。`prop_`で始めることが、書き換えもピクセル判定も持たない検収計画を選ばせる。
-/// 参照: `crates/blitz_app/src/smoke/mod.rs`
+/// 参照: `crates/blitz_app/src/smoke.rs`
 const シーン名: &str = "prop_part_house_row";
 
 /// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。

@@ -63,7 +63,7 @@ pub(crate) enum 起動Error {
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材の生成Error),
     #[error("布の構築に失敗した: {0}")]
-    布の構築失敗(#[from] crate::app::cloth_setup::布の構築Error),
+    布の構築失敗(#[from] crate::app::布の構築::布の構築Error),
     #[error("シーンのスキン情報が不整合だった: {0}")]
     スキン整合性不正(String),
     #[error("フレームダンプに失敗した: {0}")]
@@ -81,7 +81,7 @@ pub(crate) enum 起動Error {
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
-    世界の形を尋ねる口の失敗(#[from] crate::world_execution::contract::世界の形を尋ねる口の実装Error),
+    世界の形を尋ねる口の失敗(#[from] crate::世界実行def::contract::世界の形を尋ねる口の実装Error),
     #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]

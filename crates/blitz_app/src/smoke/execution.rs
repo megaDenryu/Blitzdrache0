@@ -5,16 +5,20 @@
 //! 依存を保持するのは、書き換えの入口が置き場と入口ファイルを毎回持参させる形だったためである。持参させる形では、
 //! 「どのシーンのどの生成物をどこへ複写するのか」が呼び出し側に散り、スモークの外から誤った組み合わせを渡せる。
 
+#[path = "execution/construction.rs"]
 mod construction;
-mod frame_action;
+#[path = "execution/描画機会の動作.rs"]
+mod 描画機会の動作;
+#[path = "execution/rewrite.rs"]
 mod rewrite;
+#[path = "execution/window_operation.rs"]
 mod window_operation;
 #[path = "execution/起動時シーンの読み直し.rs"]
 mod 起動時シーンの読み直し;
 
 use crate::cli::{世界Kind, 差し替える生成物の対, 布モード, 描画対象数, 検証計画指定, 粒子表示モード};
-use crate::hot_reload::監視するシェーダーの入口ファイル;
-use crate::runtime_assets::実行時アセットの置き場;
+use crate::ホットリロード::監視するシェーダーの入口ファイル;
+use crate::実行時アセットの置き場def::実行時アセットの置き場;
 
 /// `--frames`で起動したプロセス1つぶんのスモーク実行。
 pub(crate) struct スモーク実行 {

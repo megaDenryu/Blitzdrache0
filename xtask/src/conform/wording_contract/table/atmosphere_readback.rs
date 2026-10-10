@@ -4,8 +4,8 @@
 
 use super::文言の契約;
 
-const 透過率と多重散乱とスカイビューを出す側: &str = "crates/blitz_app/src/reports/atmosphere_lut/rows.rs";
-const 空中遠近を出す側: &str = "crates/blitz_app/src/reports/atmosphere_lut/aerial_rows.rs";
+const 透過率と多重散乱とスカイビューを出す側: &str = "crates/blitz_app/src/reports/大気のベイク済み画像/rows.rs";
+const 空中遠近を出す側: &str = "crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の行.rs";
 const 読む側: &str = "xtask/src/atmosphere_lut/heading.rs";
 
 pub(super) const 文言一覧: [文言の契約; 4] = [

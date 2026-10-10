@@ -57,7 +57,7 @@ fn 光を出すか(画素: &[u8]) -> bool {
 
 /// sRGBの符号値を線形の明るさへ戻す。スワップチェーンがSRGB形式であり、後処理を組まない実行の書き込みは
 /// この符号化そのものになる。
-/// 参照: `crates/blitz_app/src/reports/sky_pixel/srgb_encode.rs`
+/// 参照: `crates/blitz_app/src/reports/空の代表画素/srgbの符号化.rs`
 fn 線形の明るさへ戻す(符号値: u8) -> f32 {
     let 正規化 = f32::from(符号値) / 255.0;
     if 正規化 <= 0.040_45 { 正規化 / 12.92 } else { ((正規化 + 0.055) / 1.055).powf(2.4) }

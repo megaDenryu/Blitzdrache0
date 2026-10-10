@@ -1,7 +1,7 @@
 //! 子プロセスの終了時報告から1標本ぶんの値を取り出す工程。受け取るのは終了時報告と実行番号と条件名、
 //! 返すのは距離区分別の分布と計数を持つ標本である。
 //!
-//! 行の文言は`crates/blitz_app/src/reports/gpu_time_table.rs`と`crates/blitz_app/src/reports/draw_issue.rs`の
+//! 行の文言は`crates/blitz_app/src/reports/gpu時間の表.rs`と`crates/blitz_app/src/reports/描画の発行.rs`の
 //! 出力と一致させている。GPU時間の行は「区間名: 平均 (p50 X / p95 Y / 標本N) ms」の形であり、平均は見出しの次の1語、
 //! p50とp95は開き括弧や区切りが触れうるためそれぞれの文字列で終わる語の次の1語である。
 

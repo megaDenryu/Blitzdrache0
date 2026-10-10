@@ -4,7 +4,7 @@
 
 use super::文言の契約;
 
-const 出す側: &str = "crates/blitz_app/src/reports/xpbd_solver_bench/lines.rs";
+const 出す側: &str = "crates/blitz_app/src/reports/xpbd並列方式の計測/lines.rs";
 const 読む側: &str = "xtask/src/xpbd_solver_bench/parse/observation.rs";
 const 両側: &[&str] = &[出す側, 読む側];
 

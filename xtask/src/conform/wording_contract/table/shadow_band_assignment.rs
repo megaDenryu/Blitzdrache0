@@ -9,10 +9,10 @@ use super::文言の契約;
 pub(super) const 文言一覧: [文言の契約; 2] = [
     文言の契約 {
         文言: "影の距離区分の分け方:",
-        現れるファイル一覧: &["crates/blitz_app/src/reports/shadow_band_assignment.rs", "xtask/src/csm_seam/band_assignment_line.rs"],
+        現れるファイル一覧: &["crates/blitz_app/src/reports/影の距離区分の割り当て.rs", "xtask/src/csm_seam/band_assignment_line.rs"],
     },
     文言の契約 {
         文言: "明示境界",
-        現れるファイル一覧: &["crates/blitz_app/src/reports/shadow_band_assignment.rs", "xtask/src/csm_seam/band_assignment_line.rs"],
+        現れるファイル一覧: &["crates/blitz_app/src/reports/影の距離区分の割り当て.rs", "xtask/src/csm_seam/band_assignment_line.rs"],
     },
 ];

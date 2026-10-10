@@ -87,7 +87,7 @@ mod tests {
     #[test]
     fn の試験で終わるファイル名なら許容する() {
         let 内容 = "#![allow(clippy::unwrap_used)]";
-        assert!(不正なallowの緩和を検査する(Path::new("crates/blitz_app/src/world_execution/刻み結果の試験.rs"), 内容).is_empty());
+        assert!(不正なallowの緩和を検査する(Path::new("crates/blitz_app/src/世界実行def/刻み結果tests.rs"), 内容).is_empty());
     }
 
     #[test]

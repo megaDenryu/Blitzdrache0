@@ -8,7 +8,7 @@ use crate::{世界に置くソース, 動作確認のソース, 宣言したソ�
 
 /// 地形世界の起動時シーン。レンダラーはチャンクが1つも常駐しない期間にも描画対象を要求するため、束ID0を占める最小の対象が要る。
 /// 板の世界の`quad`と同じソースを別IDで登録するのは、初期カメラがシーン名で決まり、地形の俯瞰視点をこのIDへ紐づけるためである。
-/// 参照: `crates/blitz_app/src/app/scene_camera.rs`
+/// 参照: `crates/blitz_app/src/app/シーンの初期カメラ.rs`
 pub(super) const 地形世界の起動時シーン: (&str, 宣言したソース) = ("terrain_origin", 宣言したソース::動作確認(動作確認のソース::板));
 
 /// 段を2つ持つ原型ソース。個体別LODの検収と、地形世界の同居植生がこちらを読む。
@@ -23,7 +23,7 @@ pub(super) const 地形同居の既定個体数: usize = 64;
 
 /// Blenderが生成した小物1体の検収シーン。ソースルートの`props/`からglbを参照する。
 /// 安定IDを`prop_`で始めることが、この世界のカメラ姿勢と読み戻しだけの検収計画を選ばせる。
-/// 参照: `crates/blitz_app/src/app/scene_camera.rs`と`crates/blitz_app/src/smoke/mod.rs`
+/// 参照: `crates/blitz_app/src/app/シーンの初期カメラ.rs`と`crates/blitz_app/src/smoke.rs`
 const 小物の木箱シーン: (&str, 宣言したソース) = ("prop_wooden_crate", 宣言したソース::小物(小物のソース::木箱));
 
 /// 材質を3つ持つ小物1体の検収シーン。木の本体へ鉄の帯と真鍮の角金具を組んだ箱であり、Blenderが書き出した実アセットで
@@ -33,16 +33,16 @@ const 小物の金具付き木箱シーン: (&str, 宣言したソース) = ("pr
 
 /// 材質境界の検収シーン。同じ形を2材質2プリミティブで塗るものと、1材質1プリミティブで塗る対照の2つを焼く。
 /// 安定IDを`multi_material`で始めることが、書き換えもピクセル判定も持たない読み戻しだけの検収計画を選ばせる。
-/// 参照: `crates/blitz_app/src/smoke/mod.rs`
+/// 参照: `crates/blitz_app/src/smoke.rs`
 const 材質境界の二材質シーン: (&str, 宣言したソース) = ("multi_material_two", 宣言したソース::動作確認(動作確認のソース::二材質));
 const 材質境界の単一材質シーン: (&str, 宣言したソース) = ("multi_material_one", 宣言したソース::動作確認(動作確認のソース::単一材質));
 
 /// 遠方環境の消費の検収シーン。金属と誘電体の板を粗さの水準ごとに並べる。この安定IDだけが世界の間接照明の方式として
-/// 天空の遠方環境を選ぶ(`crates/blitz_app/src/app/time_of_day/見え方の方式の組の決定.rs`)。
+/// 天空の遠方環境を選ぶ(`crates/blitz_app/src/app/時間帯/見え方の方式の組の決定.rs`)。
 /// 参照: `_doc/設計/放射輝度問い合わせ階層.md`「3-Icの消費式と実装段割り」
 const 遠方環境の検収シーン: (&str, 宣言したソース) = ("indirect_probe", 宣言したソース::動作確認(動作確認のソース::遠方環境の検収));
 
-/// 資源表世代の差し替えの検収シーンと、検収の実行中にその生成物を上書きする側。安定IDを分ける理由は`crates/blitz_app/src/smoke/material_reload.rs`にある。
+/// 資源表世代の差し替えの検収シーンと、検収の実行中にその生成物を上書きする側。安定IDを分ける理由は`crates/blitz_app/src/smoke/材質の再読み込み.rs`にある。
 const 材質差し替えのシーン: (&str, 宣言したソース) = ("material_reload", 宣言したソース::動作確認(動作確認のソース::二材質));
 const 材質差し替えの代替シーン: (&str, 宣言したソース) = ("material_reload_alt", 宣言したソース::動作確認(動作確認のソース::代替二材質));
 

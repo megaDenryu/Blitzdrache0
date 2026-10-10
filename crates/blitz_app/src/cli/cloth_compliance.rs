@@ -2,7 +2,7 @@
 //! 0以上の有限値だけを受け取り、blitz_simの`コンプライアンス`へ写す。裸の`f32`で運ばないのは、露出倍率やブレンド係数と同じ姿の値が
 //! 起動設定の中で取り違えられないようにするためである。
 
-use super::argument_error::起動引数の解析Error;
+use super::起動引数の解析error::起動引数の解析Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]

@@ -2,7 +2,7 @@
 //! 0以上の有限値だけを受け取り、blitz_simの`曲げのコンプライアンス`へ写す。距離のコンプライアンス(メートル毎ニュートン)の指定と別の型にするのは、
 //! 次元が違う2つの値が起動設定の中で取り違えられないようにするためである。
 
-use super::argument_error::起動引数の解析Error;
+use super::起動引数の解析error::起動引数の解析Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]

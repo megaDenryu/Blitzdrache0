@@ -2,7 +2,7 @@
 
 use super::cloth_bending_compliance::布の曲げのコンプライアンス指定;
 use super::cloth_compliance::布のコンプライアンス指定;
-use super::cloth_reference_shape::参照比較の題材の形;
+use super::参照比較の題材の形def::参照比較の題材の形;
 
 /// `XPBD参照比較`は、自己衝突に触れない条件で吊るした布をGPUで進め、終了時にCPUの参照計算と突き合わせる検収の方式である
 /// (Issue #36「検証」)。コンプライアンスは構造とせん断の両方へ同じ値を与え、曲げのコンプライアンスは曲げ拘束へ与える(Issue #38)。床の下の固定点を持つ題材は、

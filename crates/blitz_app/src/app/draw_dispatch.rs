@@ -3,18 +3,21 @@
 //! 呼び出し元は預けと戻しだけを見ればよい。経路の判定は材料だけを読む純粋な判定であり、経路ごとの工程へ振り分けるのは`検収の経路の実行`である。
 //! ここはレンダラーと検収の観測を経路へ貸すだけである。
 
-mod local_visibility_check;
-mod motion_vector_check;
-pub(crate) mod temporal_reconstruction_injection;
+#[path = "draw_dispatch/局所可視度の検収.rs"]
+mod 局所可視度の検収;
+#[path = "draw_dispatch/動きベクトルの報告.rs"]
+mod 動きベクトルの報告;
+#[path = "draw_dispatch/時間再構成の合成入力の注入.rs"]
+pub(crate) mod 時間再構成の合成入力の注入;
 #[path = "draw_dispatch/検収の経路の実行.rs"]
 mod 検収の経路の実行;
 
-pub(crate) use temporal_reconstruction_injection::canon::突き合わせの要約 as 時間再構成の突き合わせの要約;
+pub(crate) use 時間再構成の合成入力の注入::canon::突き合わせの要約 as 時間再構成の突き合わせの要約;
 
 use blitz_render::{UI描画データ, 布フレーム入力};
 
 use super::frame::描画入力が借りる受け皿;
-use super::screen_installation::画面の据え付け;
+use super::画面の据え付けdef::画面の据え付け;
 use super::アプリ;
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
@@ -22,7 +25,7 @@ use blitz_appearance::視点を受けて焼き上げ入力を組んだ描画の�
 
 /// 1フレームの描画に要る、アプリの外へ預けてある値と組み立て済みの値の束。
 pub(super) struct フレーム材料<'a> {
-    pub(super) 描画機会の番号: super::time_step::描画機会の番号,
+    pub(super) 描画機会の番号: super::時間進行配線def::描画機会の番号,
     pub(super) アクション: スモークアクション,
     pub(super) 見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順, // 視点を受けて焼き上げ入力を組んだ1描画の見え方の手順。描画結果を受けて閉じる
     pub(super) 受け皿: 描画入力が借りる受け皿<'a>,                       // 描画入力が借用する、アプリの外へ預けた受け皿の組

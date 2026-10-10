@@ -11,7 +11,7 @@ use crate::report_heading::報告の見出し;
 use crate::report_line_key::{報告の行の鍵, 鍵に値が結ばれる形};
 
 const 行の見出し: 報告の見出し = 報告の見出し::from定数("[motion-vector]");
-/// 読み戻しが成立しなかった実行の行に現れる文字列。正本は`crates/blitz_app/src/reports/motion_vector.rs`である。
+/// 読み戻しが成立しなかった実行の行に現れる文字列。正本は`crates/blitz_app/src/reports/動きベクトル.rs`である。
 const 読み戻しの見送りの文字列: &str = "見送った";
 /// この報告の行は読点で区切り、鍵に数がそのまま続く。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::この文字列に続く数字の並びが値である;

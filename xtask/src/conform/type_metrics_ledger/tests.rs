@@ -11,7 +11,7 @@ use super::ledger::台帳;
 use super::limit::型ごとの上限;
 use super::{型計測, 計測1件を照合する};
 
-pub(super) const 既定の定義ファイル: &str = "crates/blitz_app/src/app/mod.rs";
+pub(super) const 既定の定義ファイル: &str = "crates/blitz_app/src/app.rs";
 
 pub(super) fn 計測(定義ファイル: &str, 型名: &str, 実装ファイル数: usize, 分量: 宣言の分量, メソッド総数: usize) -> 型計測 {
     型計測 {
@@ -61,7 +61,7 @@ fn 指標が1つでも閾値を超えたら台帳への登録を要求する() {
         構造体の計測("未登録の型", 実装ファイル数の閾値 + 1, 0, 0),
         構造体の計測("未登録の型", 0, フィールド数の閾値 + 1, 0),
         構造体の計測("未登録の型", 0, 0, メソッド総数の閾値 + 1),
-        計測("crates/blitz_app/src/app/mod.rs", "未登録の型", 0, 宣言の分量::列挙の選択肢数(列挙の選択肢数の閾値 + 1), 0),
+        計測("crates/blitz_app/src/app.rs", "未登録の型", 0, 宣言の分量::列挙の選択肢数(列挙の選択肢数の閾値 + 1), 0),
     ] {
         assert_eq!(計測1件を照合する(&台帳, &計測値).len(), 1);
     }

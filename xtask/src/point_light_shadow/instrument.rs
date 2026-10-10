@@ -1,5 +1,5 @@
 //! アプリの終了時報告から点光源の影の計器を取り出す工程。受け取るのは終了時報告と影を落とす灯の件数、
-//! 返すのは記録の内訳と立方体配列の確保量とGPU時間である。行の文言は`crates/blitz_app/src/reports/point_light_shadow.rs`と
+//! 返すのは記録の内訳と立方体配列の確保量とGPU時間である。行の文言は`crates/blitz_app/src/reports/点光源の影.rs`と
 //! 同`crates/blitz_app/src/reports.rs`の出力と一致させている。
 //!
 //! GPU時間を`Option`で持つのは、影を落とす灯が0件のフレームがこのパスを1本も積まず、パス別GPU時間の表にこの区間が

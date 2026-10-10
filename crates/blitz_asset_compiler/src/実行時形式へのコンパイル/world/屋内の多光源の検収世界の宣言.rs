@@ -7,7 +7,7 @@
 //!
 //! 据え付けは回転を持たないため、小屋は原型の姿勢のまま立つ。この原型の戸口は局所+Z軸を向いているため、
 //! 戸口は世界の+Z軸を向き、カメラは小屋より+Z側に立って戸口ごしに屋内を見る
-//! (`crates/blitz_app/src/app/scene_camera/stone_hut_doorway_view.rs`)。
+//! (`crates/blitz_app/src/app/シーンの初期カメラ/屋内の多光源の検収世界の視点.rs`)。
 //! 参照: `_doc/設計/Blenderアセット運用.md`「本体からの参照の仕組み」
 
 use super::super::catalog::アセット定義;

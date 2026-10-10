@@ -6,7 +6,7 @@
 
 use super::文言の契約;
 
-const 描画発行を出す側: &str = "crates/blitz_app/src/reports/draw_issue.rs";
+const 描画発行を出す側: &str = "crates/blitz_app/src/reports/描画の発行.rs";
 const 描画発行を読む側: &str = "xtask/src/report_parse/extract.rs";
 const 描画発行の両側: &[&str] = &[描画発行を出す側, 描画発行を読む側];
 

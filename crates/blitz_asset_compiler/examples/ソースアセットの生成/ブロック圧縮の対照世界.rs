@@ -26,7 +26,7 @@ const 一辺メートル: f32 = 100.0;
 
 /// この世界のチャンクは原点1つだけであり、その中身が対照の板そのものである。起動時のシーン名もこの安定IDを指す。
 /// 安定IDを`texture_compression`で始めることが、書き換えもピクセル判定も持たない読み戻しだけの検収計画を選ばせる。
-/// 参照: `crates/blitz_app/src/smoke/mod.rs`
+/// 参照: `crates/blitz_app/src/smoke.rs`
 const 対照の板のアセット識別子: &str = "texture_compression";
 
 pub(crate) fn try_対照素材のソースを書き出す(世界: &ブロック圧縮の対照世界のソースのパス) -> Result<(), String> {

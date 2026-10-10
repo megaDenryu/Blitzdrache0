@@ -35,7 +35,7 @@ pub(super) struct 面の性質 {
 }
 
 const 行の見出し: 報告の見出し = 報告の見出し::from定数("局所可視性行 ");
-/// 読み戻しが成立しなかった実行の行に現れる文字列。正本は`crates/blitz_app/src/reports/local_visibility.rs`である。
+/// 読み戻しが成立しなかった実行の行に現れる文字列。正本は`crates/blitz_app/src/reports/局所可視性.rs`である。
 const 読み戻しの見送りの文字列: &str = "読み戻し=見送り";
 /// この報告の行は全項目が「鍵=値」の形で並ぶ。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::等号の後ろが値である;

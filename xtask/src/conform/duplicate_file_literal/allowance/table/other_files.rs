@@ -10,7 +10,7 @@ const ビルドスクリプトと本体で共有する定義: &str = "blitz_edit
 pub(super) const 一覧: [寄せられない文字列; 3] = [
     寄せられない文字列 {
         文字列: "slangc.exe",
-        現れてよい場所一覧: &["crates/blitz_shader_spirv/シェーダーのビルド/スラングコンパイラの所在.rs", "crates/blitz_app/src/hot_reload/slangc.rs"],
+        現れてよい場所一覧: &["crates/blitz_shader_spirv/シェーダーのビルド/スラングコンパイラの所在.rs", "crates/blitz_app/src/ホットリロード/slangc.rs"],
         寄せられない理由: ビルドスクリプトとの契約,
     },
     寄せられない文字列 {

@@ -3,9 +3,9 @@
 
 use super::super::起動引数の解析Error;
 use super::{フレームダンプ指定, 布モード, 描画対象の並べ方, 粒子表示モード, 起動モード, 起動設定};
-use crate::cli::path_args;
+use crate::cli::パスの引数;
 use crate::cli::{シャドウ計測起動設定, ストリーミング起動設定, 平行移動起動設定, 時間帯起動設定, 検証計画指定};
-use crate::ゲームの既定の置き場の定義::ゲームの既定の置き場;
+use crate::ゲームの既定の置き場def::ゲームの既定の置き場;
 
 impl 起動設定 {
     /// シェーダーの入口ファイルと実行時アセットの置き場は、引数一覧に選択肢があればその値を、無ければゲームの既定の置き場(実行ファイルの置き場から導く)を使う。
@@ -13,11 +13,11 @@ impl 起動設定 {
     pub(in crate::cli) fn try_既定値(引数一覧: &[String], 既定: &ゲームの既定の置き場) -> Result<Self, 起動引数の解析Error> {
         Ok(Self {
             モード: 起動モード::無期限実行,
-            シェーダーの入口ファイル: path_args::try_calcシェーダー入口(引数一覧, 既定)?,
+            シェーダーの入口ファイル: パスの引数::try_calcシェーダー入口(引数一覧, 既定)?,
             シーン: crate::cli::起動時シーン::default(),
-            アセットの置き場: path_args::try_calcアセットの置き場(引数一覧, 既定)?,
+            アセットの置き場: パスの引数::try_calcアセットの置き場(引数一覧, 既定)?,
             描画対象の並べ方: 描画対象の並べ方::そのまま読む(),
-            ライティング: super::super::lighting_settings::ライティング起動設定::default(),
+            ライティング: super::super::ライティング起動設定def::ライティング起動設定::default(),
             粒子表示: 粒子表示モード::なし,
             gpu時間報告: false,
             gpu時間のフレーム別生値報告: false,
@@ -38,8 +38,8 @@ impl 起動設定 {
             画素診断: blitz_render::cascade::画素診断::出さない,
             フレームダンプ先: フレームダンプ指定::指定なし,
             深度プリパス方式: None,
-            局所可視性: crate::cli::local_visibility_settings::局所可視性の起動指定::default(),
-            時間再構成: crate::cli::temporal_reconstruction_settings::時間再構成方式の起動上書き::default(),
+            局所可視性: crate::cli::局所可視性の設定::局所可視性の起動指定::default(),
+            時間再構成: crate::cli::時間再構成の設定::時間再構成方式の起動上書き::default(),
             読み戻し検収: super::読み戻し検収起動設定::default(),
             時間帯: 時間帯起動設定::default(),
             シャドウ計測: シャドウ計測起動設定::default(),

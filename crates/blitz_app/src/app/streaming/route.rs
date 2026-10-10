@@ -4,7 +4,7 @@
 use blitz_engine::{カメラ, 固定経路};
 use blitz_math::大域ワールド位置;
 
-use super::integration_route::{calc整定込みの経過, calc統合経路の経過, try_統合経路を作る};
+use super::統合経路::{calc整定込みの経過, calc統合経路の経過, try_統合経路を作る};
 use crate::cli::{ストリーミング起動設定, プレイヤー位置源, 遊ぶゲームの指定};
 use crate::error::起動Error;
 

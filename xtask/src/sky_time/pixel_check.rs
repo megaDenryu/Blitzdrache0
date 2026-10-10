@@ -40,7 +40,7 @@ pub(super) fn check代表画素(実行環境: &描画検収の実行環境, 幅:
             一日内秒: 正午.一日内秒, カメラ方位度: "0"
         },
         // `--report-sky-pixel`のCPU正本は光のにじみ・露出・ACES明るさの圧縮を通さない前提で線形放射輝度を
-        // sRGB符号化する(参照: `crates/blitz_app/src/reports/sky_pixel.rs`冒頭)。描画側もポスト処理を外す。
+        // sRGB符号化する(参照: `crates/blitz_app/src/reports/空の代表画素.rs`冒頭)。描画側もポスト処理を外す。
         &["--report-sky-pixel", &画素引数, "--no-post"],
     )?;
     let 行一覧 = parse::try_読み取る(実行.報告())?;

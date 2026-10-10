@@ -7,17 +7,22 @@
 
 mod app;
 mod cli;
-mod embedded_xpbd_shaders;
+#[path = "埋め込みのxpbdシェーダー.rs"]
+mod 埋め込みのxpbdシェーダー;
 mod error;
-mod hot_reload;
+#[path = "ホットリロード.rs"]
+mod ホットリロード;
 mod input;
-mod overlay_ui;
+#[path = "画面へ重ねるui.rs"]
+mod 画面へ重ねるui;
 mod reports;
-mod runtime_assets;
+#[path = "実行時アセットの置き場def.rs"]
+mod 実行時アセットの置き場def;
 mod smoke;
-mod world_execution;
-#[path = "ゲームの既定の置き場の定義.rs"]
-mod ゲームの既定の置き場の定義;
+#[path = "世界実行def.rs"]
+mod 世界実行def;
+#[path = "ゲームの既定の置き場def.rs"]
+mod ゲームの既定の置き場def;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
 
@@ -42,12 +47,12 @@ fn main() -> ExitCode {
 fn try_起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
     match cli::try_引数を解析する(&引数一覧)? {
-        cli::起動要求::天空状態報告 => Ok(reports::sky_state::天空状態表を出す()),
-        cli::起動要求::大気のベイク済み画像報告 => Ok(reports::atmosphere_lut::大気のベイク済み画像表を出す()),
-        cli::起動要求::遠方環境報告 => Ok(reports::distant_environment::遠方環境表を出す()),
-        cli::起動要求::派生表現報告 => Ok(reports::derived_environment::派生表現表を出す()),
-        cli::起動要求::太陽天頂区間の跨ぎ報告 => Ok(reports::sun_zenith_crossing::太陽天頂区間の跨ぎ表を出す()),
-        cli::起動要求::XPBD並列方式計測(指定) => Ok(reports::xpbd_solver_bench::xpbd並列方式の計測表を出す(&指定)),
+        cli::起動要求::天空状態報告 => Ok(reports::天空状態::天空状態表を出す()),
+        cli::起動要求::大気のベイク済み画像報告 => Ok(reports::大気のベイク済み画像::大気のベイク済み画像表を出す()),
+        cli::起動要求::遠方環境報告 => Ok(reports::遠方環境::遠方環境表を出す()),
+        cli::起動要求::派生表現報告 => Ok(reports::遠方環境の派生表現::派生表現表を出す()),
+        cli::起動要求::太陽天頂区間の跨ぎ報告 => Ok(reports::太陽天頂区間の跨ぎ::太陽天頂区間の跨ぎ表を出す()),
+        cli::起動要求::XPBD並列方式計測(指定) => Ok(reports::xpbd並列方式の計測::xpbd並列方式の計測表を出す(&指定)),
         cli::起動要求::描画実行(起動設定) => try_描画する(*起動設定),
     }
 }

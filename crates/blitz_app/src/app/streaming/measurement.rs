@@ -9,26 +9,28 @@ use std::time::Duration;
 
 use blitz_engine::{ストリーミングメモリ量, ストリーミング転送量, ストリーミング進行, 予算判定};
 
-use crate::app::frame_timing::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する, 標本容量};
+use crate::app::フレーム間隔計測def::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する, 標本容量};
 use crate::cli::起動モード;
 
-mod ledger_count;
-mod lod_change;
+#[path = "measurement/台帳登録数の観測def.rs"]
+mod 台帳登録数の観測def;
+#[path = "measurement/地形詳細段の変更の計測.rs"]
+mod 地形詳細段の変更の計測;
 
 pub(crate) struct ストリーミング計測 {
     処理時間一覧ms: Vec<f64>, // 調停と描画束の追加解除にかかったメインスレッド時間
     観測フレーム数: u32,
     最大使用量: ストリーミングメモリ量,
-    台帳登録数: ledger_count::台帳登録数の観測,
+    台帳登録数: 台帳登録数の観測def::台帳登録数の観測,
     縮退フレーム数: u32,
-    lod変更: lod_change::LOD変更計測,
+    lod変更: 地形詳細段の変更の計測::LOD変更計測,
 }
 
 pub(crate) struct ストリーミング要約 {
     pub(crate) 転送量: ストリーミング転送量,
     pub(crate) 上限: ストリーミングメモリ量,
     pub(crate) 最大使用量: ストリーミングメモリ量,
-    pub(crate) 台帳登録数: ledger_count::台帳登録数の観測,
+    pub(crate) 台帳登録数: 台帳登録数の観測def::台帳登録数の観測,
     pub(crate) 縮退フレーム数: u32,
     pub(crate) 観測フレーム数: u32,
     pub(crate) 見送りフレーム数: u64, // レンダラーが提示へ到達しなかったフレームの累計
@@ -44,9 +46,9 @@ impl ストリーミング計測 {
             処理時間一覧ms: Vec::with_capacity(標本容量(モード)),
             観測フレーム数: 0,
             最大使用量: ストリーミングメモリ量::new(0, 0),
-            台帳登録数: ledger_count::台帳登録数の観測::new(),
+            台帳登録数: 台帳登録数の観測def::台帳登録数の観測::new(),
             縮退フレーム数: 0,
-            lod変更: lod_change::LOD変更計測::new(),
+            lod変更: 地形詳細段の変更の計測::LOD変更計測::new(),
         }
     }
 

@@ -3,10 +3,15 @@
 //! 判定範囲の組み立ては`judgment_range`、距離の刻みと幅は`settings`、束の出入りは`registry`、1フレームの走査は`frame_select`にある。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」「個体別LOD」、`_doc/設計/空と時間帯と遠距離シャドウ.md`「可視ID列の距離区分別の区間(4区分並べの後継)」
 
-mod frame_select;
-mod judgment_range;
+#[path = "visibility/フレームごとの選択.rs"]
+mod フレームごとの選択;
+#[path = "visibility/判定範囲の組def.rs"]
+mod 判定範囲の組def;
+#[path = "visibility/registry.rs"]
 mod registry;
+#[path = "visibility/settings.rs"]
 mod settings;
+#[path = "visibility/tray.rs"]
 mod tray;
 
 use blitz_engine::個体詳細段選択設定;
@@ -50,10 +55,10 @@ impl 可視判定配線 {
 
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。カメラ視錐台と距離区分ごとの直方体はすべてカメラ相対フレームで導く(`judgment_range`)。
     pub(super) fn try_判定する(&mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置) -> Result<(), 起動Error> {
-        let 判定範囲 = judgment_range::try_判定範囲の組を組み立てる(ビュー射影, ライティング, カメラ大域原点)?;
+        let 判定範囲 = 判定範囲の組def::try_判定範囲の組を組み立てる(ビュー射影, ライティング, カメラ大域原点)?;
         self.受け皿.空にする();
         self.受け皿.set解像度密度(判定範囲.解像度密度);
-        let 計数 = frame_select::try_一フレーム分を選ぶ(&mut frame_select::選択の条件 {
+        let 計数 = フレームごとの選択::try_一フレーム分を選ぶ(&mut フレームごとの選択::選択の条件 {
             視錐台: 判定範囲.カメラ,
             距離区分別のライト: 判定範囲.距離区分別のライト,
             カメラ大域原点,

@@ -1,5 +1,5 @@
 //! アプリの終了時報告を1つの計数報告へ写す工程。受け取るのは終了時報告、返すのは計数報告である。
-//! 行の文言は`crates/blitz_app/src/reports/draw_issue.rs`の出力と一致させている。
+//! 行の文言は`crates/blitz_app/src/reports/描画の発行.rs`の出力と一致させている。
 
 use super::line_read::{try_値を読む, try_名前付きの数を読む, try_添字付きの数を読む};
 use super::{パス別描画発行, 可視個体の選別の計数, 計数報告, 距離区分数};

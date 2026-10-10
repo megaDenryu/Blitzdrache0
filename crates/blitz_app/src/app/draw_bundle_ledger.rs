@@ -8,11 +8,12 @@
 //! 同じ束IDで対になる2つの台帳(束ごとの可視材料と束ごとのプリミティブ描画項目)は`束ごとの台帳の対の定義`、
 //! 起動時とホットリロードの据え付けは`installation`、レンダラーと一緒に行う出し入れは`描画束の出し入れの定義`が持つ。
 
+#[path = "draw_bundle_ledger/installation.rs"]
 mod installation;
-#[path = "draw_bundle_ledger/描画束の出し入れの定義.rs"]
-mod 描画束の出し入れの定義;
-#[path = "draw_bundle_ledger/束ごとの台帳の対の定義.rs"]
-mod 束ごとの台帳の対の定義;
+#[path = "draw_bundle_ledger/描画束の出し入れdef.rs"]
+mod 描画束の出し入れdef;
+#[path = "draw_bundle_ledger/束ごとの台帳の対def.rs"]
+mod 束ごとの台帳の対def;
 
 use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
 use blitz_render::ライティング入力;
@@ -22,9 +23,9 @@ use super::visibility::選別のつまみ;
 use crate::error::起動Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 
-pub(in crate::app) use 描画束の出し入れの定義::描画束の出し入れ;
-pub(crate) use 束ごとの台帳の対の定義::描画束の終了時の観測;
-pub(in crate::app) use 束ごとの台帳の対の定義::{束ごとの台帳の対, 預けた受け皿};
+pub(in crate::app) use 描画束の出し入れdef::描画束の出し入れ;
+pub(crate) use 束ごとの台帳の対def::描画束の終了時の観測;
+pub(in crate::app) use 束ごとの台帳の対def::{束ごとの台帳の対, 預けた受け皿};
 
 pub(in crate::app) struct 描画束の台帳 {
     束ごとの台帳: 束ごとの台帳の対,

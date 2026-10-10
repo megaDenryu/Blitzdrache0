@@ -1,7 +1,7 @@
 //! 単一個体の読み戻し画像の画素分類。3つの領域で、個体が期待位置に立つこと・その影が床へ伸びること・
 //! 個体も影も来ない床が明るいままであることを見る。数え方は`pixel_region`が持ち、ここは領域と明度の境目を決める。
 //! 領域は`crates/blitz_asset_compiler/src/vegetation/個体1体のシーン.rs`の配置(平行移動62・0・50、Y軸40度、倍率2・3・0.6)、
-//! `crates/blitz_app/src/app/scene_camera.rs`の初期カメラ、`crates/blitz_app/src/app/scene_lighting.rs`のライティングの設定、
+//! `crates/blitz_app/src/app/シーンの初期カメラ.rs`の初期カメラ、`crates/blitz_app/src/app/シーンの初期ライティング.rs`のライティングの設定、
 //! 1280×720画面を前提に固定している。
 //!
 //! 個体領域は個体の輪郭を余裕をもって囲む窓であり、その中の明部画素を数える。個体変換が崩れれば個体はこの窓から出て0になる。

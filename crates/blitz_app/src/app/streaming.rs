@@ -4,20 +4,32 @@
 //! `実破棄受け皿`は毎フレーム使い回し、破棄バッチごとのヒープ再確保を避ける。
 //! `差し替え前の実破棄待ち束`は、世界差し替えで旧台帳を消した後に届く実破棄を新世界の台帳へ報告しないために持つ。
 
+#[path = "streaming/advance.rs"]
 mod advance;
+#[path = "streaming/build.rs"]
 mod build;
+#[path = "streaming/bundle_sync.rs"]
 mod bundle_sync;
 #[cfg(test)]
+#[path = "streaming/bundle_sync_tests.rs"]
 mod bundle_sync_tests;
-mod directory_replace;
-mod integration_route;
-mod lod_override;
-mod lod_sync;
+#[path = "streaming/チャンク目録の差し替え.rs"]
+mod チャンク目録の差し替え;
+#[path = "streaming/統合経路.rs"]
+mod 統合経路;
+#[path = "streaming/地形詳細段の上書き.rs"]
+mod 地形詳細段の上書き;
+#[path = "streaming/地形詳細段の同期.rs"]
+mod 地形詳細段の同期;
+#[path = "streaming/measurement.rs"]
 mod measurement;
+#[path = "streaming/presence.rs"]
 mod presence;
+#[path = "streaming/route.rs"]
 mod route;
 #[cfg(test)]
-mod route_tests;
+#[path = "streaming/経路tests.rs"]
+mod 経路tests;
 
 pub(in crate::app) use advance::ストリーミング進行の材料;
 use blitz_engine::{ストリーミングメモリ量, ストリーミング調停, チャンク一辺};
@@ -35,7 +47,7 @@ pub(super) struct ストリーミング配線 {
     描画除外座標: Option<blitz_engine::チャンク座標>,
     実破棄受け皿: Vec<blitz_render::描画束ID>,             // 実破棄済み束IDの受け皿
     差し替え前の実破棄待ち束: Vec<blitz_render::描画束ID>, // 世界差し替えをまたぐ実破棄の識別一覧
-    地形lod: lod_sync::地形LOD配線,
+    地形lod: 地形詳細段の同期::地形LOD配線,
 }
 
 impl ストリーミング配線 {

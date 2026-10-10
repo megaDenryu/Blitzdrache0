@@ -4,17 +4,17 @@
 //! 組み合わせの検査を走査の後ろへ置くのは、どの検査も「後から来る引数が無いこと」を条件に含むためである。
 //! 指定の順序で結果が変わる検査は、利用者が並べ方を覚えていなければならない仕様になる。
 
-use super::{local_visibility_settings, report_only_request, setting_apply, types, xpbd_solver_bench_request, 起動要求, 起動設定};
+use super::{局所可視性の設定, 報告だけの要求, 起動設定への反映, types, xpbd並列方式の計測の要求, 起動要求, 起動設定};
 use crate::error::起動Error;
-use crate::ゲームの既定の置き場の定義::ゲームの既定の置き場;
+use crate::ゲームの既定の置き場def::ゲームの既定の置き場;
 
 /// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`または`--surface-flow`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
 pub(crate) fn try_引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
-    if let Some(指定) = xpbd_solver_bench_request::計測の要求を見分ける(引数一覧) {
+    if let Some(指定) = xpbd並列方式の計測の要求::計測の要求を見分ける(引数一覧) {
         return Ok(起動要求::XPBD並列方式計測(指定?));
     }
-    if let Some(要求) = report_only_request::報告だけの要求を見分ける(引数一覧) {
+    if let Some(要求) = 報告だけの要求::報告だけの要求を見分ける(引数一覧) {
         return Ok(要求);
     }
     Ok(起動要求::描画実行(Box::new(try_起動設定を解析する(引数一覧)?)))
@@ -28,10 +28,10 @@ fn try_起動設定を解析する(引数一覧: &[String]) -> Result<起動設�
 
     let mut 引数 = 引数一覧.iter();
     while let Some(引数値) = 引数.next() {
-        setting_apply::try_apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
+        起動設定への反映::try_apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
     }
     types::check走査の書き出し先(起動設定.モード, &起動設定.フレームダンプ先)?;
-    local_visibility_settings::check検収とフレームダンプの排他(起動設定.読み戻し検収.局所可視性の検収の形, &起動設定.フレームダンプ先)?;
+    局所可視性の設定::check検収とフレームダンプの排他(起動設定.読み戻し検収.局所可視性の検収の形, &起動設定.フレームダンプ先)?;
     起動設定.ストリーミング.固定経路.try_into固定経路().map_err(|誤り| super::起動引数の解析Error::固定経路不正(誤り.to_string()))?;
 
     Ok(起動設定)

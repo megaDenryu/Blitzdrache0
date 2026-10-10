@@ -18,7 +18,7 @@ fn 書き出し先の無い走査を拒む() {
     assert!(super::try_引数を解析する(&引数).is_err());
 }
 
-fn 走査指定を取り出す(引数: &[String]) -> crate::app::time_of_day::段差走査の指定 {
+fn 走査指定を取り出す(引数: &[String]) -> crate::app::時間帯::段差走査の指定 {
     let 起動要求::描画実行(設定) = super::try_引数を解析する(引数).unwrap() else {
         panic!("描画実行にならなかった");
     };

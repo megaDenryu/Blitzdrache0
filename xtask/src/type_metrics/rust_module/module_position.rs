@@ -61,8 +61,8 @@ mod tests {
 
     #[test]
     fn モジュールの木は本体のファイルの子孫だけを含む() {
-        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_app/src/app/mod.rs"));
-        assert!(位置.この木の中のファイルか(Path::new("crates/blitz_app/src/app/frame/draw_input.rs")));
+        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_app/src/app.rs"));
+        assert!(位置.この木の中のファイルか(Path::new("crates/blitz_app/src/app/frame/描画入力.rs")));
         assert!(!位置.この木の中のファイルか(Path::new("crates/blitz_app/src/input/ingest.rs")));
     }
 

@@ -3,7 +3,7 @@
 
 use super::文言の契約;
 
-const 出す側: &str = "crates/blitz_app/src/reports/aerial_farthest_distance.rs";
+const 出す側: &str = "crates/blitz_app/src/reports/空中遠近の最遠距離.rs";
 const 読む側: &str = "xtask/src/sky_lut/farthest_distance.rs";
 
 pub(super) const 文言一覧: [文言の契約; 1] = [文言の契約 {

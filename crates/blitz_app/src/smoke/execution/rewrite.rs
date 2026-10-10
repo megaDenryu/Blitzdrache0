@@ -8,7 +8,7 @@
 
 use super::スモーク実行;
 use crate::error::起動Error;
-use crate::smoke::action_demand::求められた書き換え;
+use crate::smoke::行動の要求::求められた書き換え;
 use crate::smoke::{スモークアクション, 書き換えの適用の待ち合わせ};
 
 const 初期色の行: &str = "static const float3 TINT = float3(1.0, 1.0, 1.0);";

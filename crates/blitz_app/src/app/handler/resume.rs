@@ -8,7 +8,7 @@
 
 use winit::event_loop::ActiveEventLoop;
 
-use crate::app::screen_installation::画面の据え付け;
+use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::app::window_setup::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
 use crate::app::アプリ;
 use crate::error::起動Error;
@@ -55,7 +55,7 @@ impl アプリ {
             地表の層のタイル,
         } = 一式;
         // 起動時シーンをディスクから読んだのはこの1回である。
-        self.検収の観測.ディスクから読んだことを数える(crate::app::verification_observation::シーン読込の契機::起動時);
+        self.検収の観測.ディスクから読んだことを数える(crate::app::検収の観測def::シーン読込の契機::起動時);
         crate::reports::composition::ディスクリプタ索引上限を表示する(表示.レンダラー().ディスクリプタ索引上限を取得する());
         if let Some(状況) = self.検収の観測.レンダラーの計測を有効にする(表示.レンダラーmut(), self.検収の起動設定.報告要求()) {
             println!("実表示時刻計測: {}", 状況.名称());

@@ -2,9 +2,12 @@
 //! 台帳の段階順は調停が持ち、ここは調停とレンダラーと描画束の台帳のあいだで座標・束ID・描画シーン素材を受け渡すだけである。
 //! 束1つを載せる工程は`bundle_add`が持つ。
 
+#[path = "bundle_sync/bundle_add.rs"]
 mod bundle_add;
-mod old_world_destruction;
-mod transfer_without_draw;
+#[path = "bundle_sync/旧世界の解除.rs"]
+mod 旧世界の解除;
+#[path = "bundle_sync/描画なしの転送.rs"]
+mod 描画なしの転送;
 
 use blitz_engine::{ストリーミング進行, チャンク座標};
 use blitz_math::大域ワールド位置;
@@ -13,11 +16,11 @@ use blitz_render::{レンダラー, 描画束ID};
 use super::ストリーミング配線;
 use crate::app::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::app::persistent_bundles::遠景の束ID;
-use crate::app::scene_load::起動時シーンの束ID;
+use crate::app::シーンの読み込み::起動時シーンの束ID;
 use crate::error::起動Error;
 
-use old_world_destruction::try_差し替え前の実破棄を処理する;
-use transfer_without_draw::try_描画せず転送を完了する;
+use 旧世界の解除::try_差し替え前の実破棄を処理する;
+use 描画なしの転送::try_描画せず転送を完了する;
 
 /// チャンク座標の永続化番号が持つXとZの符号ビット。排他的論理和を取ると座標空間の原点が識別空間の中央へ移る。
 pub(super) const 座標番号の符号ビット: u64 = 0x8000_0000_8000_0000;

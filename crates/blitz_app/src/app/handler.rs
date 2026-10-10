@@ -2,7 +2,9 @@
 //! 開発用UIの表示切替だけは触れるフィールドが`据え付け`に閉じるため`dev_ui_toggle`にある。
 //! 起動時に1回だけ走る生成と格納は`resume`にある。
 
-mod dev_ui_toggle;
+#[path = "handler/画面へ重ねるuiの表示切り替え.rs"]
+mod 画面へ重ねるuiの表示切り替え;
+#[path = "handler/resume.rs"]
 mod resume;
 
 use super::アプリ;

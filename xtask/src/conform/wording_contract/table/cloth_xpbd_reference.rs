@@ -3,7 +3,7 @@
 
 use super::文言の契約;
 
-const 出す側: &str = "crates/blitz_app/src/reports/cloth_xpbd_reference/lines.rs";
+const 出す側: &str = "crates/blitz_app/src/reports/布のxpbd参照比較/lines.rs";
 const 読む側: &str = "xtask/src/cloth_xpbd_reference/parse.rs";
 const 両側: &[&str] = &[出す側, 読む側];
 
