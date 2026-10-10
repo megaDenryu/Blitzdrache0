@@ -8,7 +8,7 @@ use blitz_math::大域ワールド位置;
 
 use super::error::描画入力の変換Error;
 
-pub(super) fn calc基準原点(
+pub(super) fn try_calc基準原点(
     シーン: &シーンデータ, 束座標: チャンク座標, 大域平行移動: 大域ワールド位置, チャンク一辺: Option<blitz_engine::チャンク一辺>
 ) -> Result<大域ワールド位置, 描画入力の変換Error> {
     for 描画対象 in シーン.描画対象一覧() {

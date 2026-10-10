@@ -11,7 +11,7 @@ use blitz_render::{レンダラーError, 描画対象の添字};
 use super::super::群可視材料の登録の定義::群可視材料の登録;
 use super::描画入力の変換Error;
 
-pub(super) fn 群可視材料の登録を作る(
+pub(super) fn try_群可視材料の登録を作る(
     形状: &描画形状, 対象添字: 描画対象の添字, 大域の基準原点: 大域ワールド位置, ローカルからワールド: 変換<ローカル, ワールド>
 ) -> Result<Option<群可視材料の登録>, 描画入力の変換Error> {
     let 描画形状::インスタンス群(群) = 形状 else {

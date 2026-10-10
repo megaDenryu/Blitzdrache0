@@ -11,7 +11,7 @@ use super::super::surface_layer_tiles::地表の層ごとのタイル素材;
 use super::convert;
 use super::描画入力の変換Error;
 
-pub(super) fn to材質スロット素材一覧(材質集合: &材質集合, 地表の層のタイル: &地表の層ごとのタイル素材) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
+pub(super) fn try_to材質スロット素材一覧(材質集合: &材質集合, 地表の層のタイル: &地表の層ごとのタイル素材) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
     let mut 素材一覧 = Vec::with_capacity(材質集合.件数());
     for 割当 in 材質集合.割当一覧() {
         let マテリアル = convert::try_toマテリアル素材(&割当.マテリアル, 地表の層のタイル)?;
