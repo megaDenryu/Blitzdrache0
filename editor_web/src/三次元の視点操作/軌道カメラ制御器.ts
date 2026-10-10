@@ -1,5 +1,5 @@
 import { Vector3 } from 'three'
-import type { 透視カメラ } from 'SengenThree'
+import type { 軌道カメラ制御器が動かすカメラ } from './軌道カメラ制御器が動かすカメラ.ts'
 import type { 位置3次元 } from '../生成/編集資源契約.ts'
 
 // 軌道カメラの姿勢・注視点・距離を保持し、透視カメラへ反映する制御器。
@@ -15,7 +15,7 @@ export class 軌道カメラ制御器 {
     private readonly _最大距離: number
 
     public constructor(
-        private readonly _カメラ: 透視カメラ,
+        private readonly _カメラ: 軌道カメラ制御器が動かすカメラ,
         初期距離: number = 180,
         最小距離: number = 10,
         最大距離: number = 1000,
