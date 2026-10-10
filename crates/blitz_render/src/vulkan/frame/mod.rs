@@ -46,5 +46,5 @@ pub(crate) use session::フレームのGPU命令を積むコマンドバッフ�
 pub(crate) use shadow_types::{シャドウ描画入力, 距離区分別のシャドウ入力};
 pub(crate) use sky_types::{空中遠近合成描画入力, 空描画入力};
 pub(crate) use submit_outcome::送信後の結末;
-pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力};
+pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力, 読み戻しの待機};
 pub(crate) use ui_types::{UI描画入力, UI描画項目};
