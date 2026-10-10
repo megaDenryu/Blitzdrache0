@@ -61,8 +61,8 @@ pub(crate) mod instance;
 pub(crate) mod 個体変換バッファ;
 #[path = "vulkan/照明問い合わせ資源.rs"]
 pub(crate) mod 照明問い合わせ資源;
-#[path = "vulkan/局所可視性の資源.rs"]
-pub(crate) mod 局所可視性の資源;
+#[path = "vulkan/局所可視性の資源def.rs"]
+pub(crate) mod 局所可視性の資源def;
 #[path = "vulkan/material_record.rs"]
 pub(crate) mod material_record;
 #[path = "vulkan/材質資源表.rs"]
@@ -116,8 +116,8 @@ pub(crate) mod surface;
 pub(crate) mod swapchain;
 #[path = "vulkan/sync.rs"]
 pub(crate) mod sync;
-#[path = "vulkan/時間再構成の資源.rs"]
-pub(crate) mod 時間再構成の資源;
+#[path = "vulkan/時間再構成の資源def.rs"]
+pub(crate) mod 時間再構成の資源def;
 #[path = "vulkan/texture.rs"]
 pub(crate) mod texture;
 #[path = "vulkan/tonemap.rs"]

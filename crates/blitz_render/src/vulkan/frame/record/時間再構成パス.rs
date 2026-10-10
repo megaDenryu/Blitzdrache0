@@ -9,7 +9,7 @@
 use super::全画面の描画;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph::{カラー添付列, パス宣言, パス種別, 画像ハンドル, 画像用途};
-use crate::vulkan::時間再構成の資源::時間再構成描画入力;
+use crate::vulkan::時間再構成の資源def::時間再構成描画入力;
 
 /// このパスが読み書きする4つのハンドル。5つを位置引数で並べると対応を目で追う必要が出るため、名前付きで渡す。
 #[derive(Clone, Copy)]

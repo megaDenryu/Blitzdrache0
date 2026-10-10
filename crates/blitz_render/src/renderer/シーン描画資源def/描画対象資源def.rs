@@ -19,39 +19,39 @@
 //! `境界球`を読むのは点光源の影の面ごとの絞りだけである。
 //! `内容検査`は、この対象の個体数(個体変換列の件数と常に一致する)と、パスごとの重複を見るための既出記録を持つ。
 
-#[path = "描画対象資源/描画対象の境界球def.rs"]
+#[path = "描画対象資源def/描画対象の境界球def.rs"]
 mod 描画対象の境界球def;
-#[path = "描画対象資源/create.rs"]
+#[path = "描画対象資源def/create.rs"]
 mod create;
-#[path = "描画対象資源/フレームごとの書き込み.rs"]
+#[path = "描画対象資源def/フレームごとの書き込み.rs"]
 mod フレームごとの書き込み;
-#[path = "描画対象資源/段別ジオメトリdef.rs"]
+#[path = "描画対象資源def/段別ジオメトリdef.rs"]
 mod 段別ジオメトリdef;
-#[path = "描画対象資源/instance_record_storage.rs"]
+#[path = "描画対象資源def/instance_record_storage.rs"]
 mod instance_record_storage;
-#[path = "描画対象資源/list.rs"]
+#[path = "描画対象資源def/list.rs"]
 mod list;
-#[path = "描画対象資源/seen_record.rs"]
+#[path = "描画対象資源def/seen_record.rs"]
 mod seen_record;
-#[path = "描画対象資源/共有の単一の列.rs"]
+#[path = "描画対象資源def/共有の単一の列.rs"]
 mod 共有の単一の列;
 #[cfg(test)]
-#[path = "描画対象資源/共有の単一の列tests.rs"]
+#[path = "描画対象資源def/共有の単一の列tests.rs"]
 mod 共有の単一の列tests;
-#[path = "描画対象資源/スロットの束縛.rs"]
+#[path = "描画対象資源def/スロットの束縛.rs"]
 mod スロットの束縛;
-#[path = "描画対象資源/スロット別材質id.rs"]
+#[path = "描画対象資源def/スロット別材質id.rs"]
 mod スロット別材質id;
-#[path = "描画対象資源/可視id列の内容検査.rs"]
+#[path = "描画対象資源def/可視id列の内容検査.rs"]
 mod 可視id列の内容検査;
 #[cfg(test)]
-#[path = "描画対象資源/可視id列の内容検査tests.rs"]
+#[path = "描画対象資源def/可視id列の内容検査tests.rs"]
 mod 可視id列の内容検査tests;
-#[path = "描画対象資源/可視id列の出どころ.rs"]
+#[path = "描画対象資源def/可視id列の出どころ.rs"]
 mod 可視id列の出どころ;
-#[path = "描画対象資源/書き換える頂点の最新の内容def.rs"]
+#[path = "描画対象資源def/書き換える頂点の最新の内容def.rs"]
 mod 書き換える頂点の最新の内容def;
-#[path = "描画対象資源/毎フレーム書き換える段別ジオメトリdef.rs"]
+#[path = "描画対象資源def/毎フレーム書き換える段別ジオメトリdef.rs"]
 mod 毎フレーム書き換える段別ジオメトリdef;
 
 use blitz_math::大域ワールド位置;

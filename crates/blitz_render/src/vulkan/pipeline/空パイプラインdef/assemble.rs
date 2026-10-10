@@ -10,7 +10,7 @@ use ash::vk;
 use super::finish;
 use super::空パイプライン;
 use crate::error::レンダラーError;
-use crate::vulkan::時間再構成の資源::動きベクトルの形式;
+use crate::vulkan::時間再構成の資源def::動きベクトルの形式;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";

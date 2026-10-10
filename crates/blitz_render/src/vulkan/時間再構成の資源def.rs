@@ -4,27 +4,27 @@
 //!
 //! `合成入力の注入`は検収が合成入力を据えた実行だけが持ち、本番の起動では転送パスを1本も積まない。
 
-#[path = "時間再構成の資源/assemble.rs"]
+#[path = "時間再構成の資源def/assemble.rs"]
 mod assemble;
-#[path = "時間再構成の資源/bind.rs"]
+#[path = "時間再構成の資源def/bind.rs"]
 mod bind;
-#[path = "時間再構成の資源/descriptor.rs"]
+#[path = "時間再構成の資源def/descriptor.rs"]
 mod descriptor;
-#[path = "時間再構成の資源/fill.rs"]
+#[path = "時間再構成の資源def/fill.rs"]
 mod fill;
-#[path = "時間再構成の資源/履歴の状態def.rs"]
+#[path = "時間再構成の資源def/履歴の状態def.rs"]
 mod 履歴の状態def;
-#[path = "時間再構成の資源/images.rs"]
+#[path = "時間再構成の資源def/images.rs"]
 mod images;
-#[path = "時間再構成の資源/injection.rs"]
+#[path = "時間再構成の資源def/injection.rs"]
 mod injection;
-#[path = "時間再構成の資源/input.rs"]
+#[path = "時間再構成の資源def/input.rs"]
 mod input;
-#[path = "時間再構成の資源/pipeline.rs"]
+#[path = "時間再構成の資源def/pipeline.rs"]
 mod pipeline;
-#[path = "時間再構成の資源/resize.rs"]
+#[path = "時間再構成の資源def/resize.rs"]
 mod resize;
-#[path = "時間再構成の資源/setting.rs"]
+#[path = "時間再構成の資源def/setting.rs"]
 mod setting;
 
 use ash::vk;

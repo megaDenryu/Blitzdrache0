@@ -8,7 +8,7 @@ use ash::vk;
 
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph;
-use crate::vulkan::時間再構成の資源::時間再構成描画入力;
+use crate::vulkan::時間再構成の資源def::時間再構成描画入力;
 
 /// 時間再構成のパスが読み書きする3枚のハンドル。`今のフレームの色`はシーン・空・粒子の描画先であり、時間再構成のパスがこれを読む。
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) struct 時間再構成の登録 {

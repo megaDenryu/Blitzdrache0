@@ -7,9 +7,9 @@ use super::シーンの描画寸法の中間画像;
 use blitz_math::秒;
 
 use crate::局所可視性補正::射影の復元;
-use crate::vulkan::局所可視性の資源::局所可視性描画入力;
+use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
 use crate::vulkan::後処理の資源::ポスト描画入力;
-use crate::vulkan::時間再構成の資源::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
 
 impl シーンの描画寸法の中間画像 {
     /// 光のにじみ・明るさの圧縮・自動露出のそのフレームの入力。ポスト処理を組まない構成では`None`である。

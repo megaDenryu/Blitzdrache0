@@ -12,7 +12,7 @@ use crate::draw_bundle_id::描画束の中の対象;
 use crate::error::レンダラーError;
 use crate::フレーム描画入力def::プリミティブ描画発行;
 use crate::renderer::シーン描画資源def::チャンク描画資源def::対象のディスクリプタ選択;
-use crate::renderer::シーン描画資源def::描画対象資源::描画対象資源;
+use crate::renderer::シーン描画資源def::描画対象資源def::描画対象資源;
 use crate::地形の詳細段::地形詳細段;
 use crate::可視個体の選別::段別描画範囲;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;

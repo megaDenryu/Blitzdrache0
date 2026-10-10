@@ -17,7 +17,7 @@ use super::後処理の構成::ポスト構成;
 use super::stages;
 use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph;
-use crate::vulkan::時間再構成の資源::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
 
 pub(super) fn ポストプロセスパス列を積む<'a>(
     グラフ: &mut graph::グラフ<'a>,

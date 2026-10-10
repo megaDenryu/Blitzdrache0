@@ -18,8 +18,8 @@ mod bundle_lifecycle;
 mod チャンク描画資源def;
 #[path = "シーン描画資源def/create.rs"]
 mod create;
-#[path = "シーン描画資源def/描画対象資源.rs"]
-mod 描画対象資源;
+#[path = "シーン描画資源def/描画対象資源def.rs"]
+mod 描画対象資源def;
 #[path = "シーン描画資源def/描画発行受け皿.rs"]
 mod 描画発行受け皿;
 #[path = "シーン描画資源def/描画対象の頂点の書き換え.rs"]

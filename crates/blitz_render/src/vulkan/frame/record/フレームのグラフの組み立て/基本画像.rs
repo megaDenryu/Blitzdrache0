@@ -11,7 +11,7 @@ pub(super) use 時間再構成の登録def::時間再構成の登録;
 use crate::extent::{シーンの描画寸法, 提示の寸法};
 use crate::vulkan::frame::フレーム画像一式;
 use crate::vulkan::graph;
-use crate::vulkan::時間再構成の資源::時間再構成描画入力;
+use crate::vulkan::時間再構成の資源def::時間再構成描画入力;
 
 pub(super) struct 基本画像ハンドル {
     pub(super) スワップチェーン: graph::画像ハンドル,

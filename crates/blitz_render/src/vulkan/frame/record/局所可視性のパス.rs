@@ -8,7 +8,7 @@ use ash::vk;
 
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph::{GPU命令の積み先と宣言済み資源の取り出し口, パス宣言, パス種別, 画像ハンドル, 画像用途};
-use crate::vulkan::局所可視性の資源::局所可視性描画入力;
+use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
 
 /// 1班が覆う画素の一辺。`shaders/local_visibility_occlusion.slang`と`local_visibility_blur.slang`の
 /// `threadsPerSide`と一致させる。食い違うと画面の一部が書かれないまま残る。

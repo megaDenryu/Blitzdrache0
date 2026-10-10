@@ -3,21 +3,21 @@
 //! 拡散間接方式が環境のみの世界でも資源を作るのは、作るかどうかを方式で分けると照明問い合わせのセット(set3)の形が世界ごとに変わり、束縛の一致条件が1つ増えるためである。環境のみの世界では遮蔽なしの符号値だけを持つ画像が結ばれ、掛け算が拡散間接照度を1ビットも変えない。パスを積むかどうかだけが方式で分かれる。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」
 
-#[path = "局所可視性の資源/bind.rs"]
+#[path = "局所可視性の資源def/bind.rs"]
 mod bind;
-#[path = "局所可視性の資源/descriptor.rs"]
+#[path = "局所可視性の資源def/descriptor.rs"]
 mod descriptor;
-#[path = "局所可視性の資源/fill.rs"]
+#[path = "局所可視性の資源def/fill.rs"]
 mod fill;
-#[path = "局所可視性の資源/images.rs"]
+#[path = "局所可視性の資源def/images.rs"]
 mod images;
-#[path = "局所可視性の資源/input.rs"]
+#[path = "局所可視性の資源def/input.rs"]
 mod input;
-#[path = "局所可視性の資源/pipelines.rs"]
+#[path = "局所可視性の資源def/pipelines.rs"]
 mod pipelines;
-#[path = "局所可視性の資源/resize.rs"]
+#[path = "局所可視性の資源def/resize.rs"]
 mod resize;
-#[path = "局所可視性の資源/setting.rs"]
+#[path = "局所可視性の資源def/setting.rs"]
 mod setting;
 
 pub(crate) use input::局所可視性描画入力;

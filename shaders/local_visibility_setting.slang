@@ -4,7 +4,7 @@
 // 片方だけ別の並びにすると、同じ画面を別の射影で解釈した2枚が重なる。
 // 注意: 並びと値の意味は`crates/blitz_render/src/局所可視性補正/遮蔽の設定def.rs`と
 // `blur_settings.rs`・`depth_bias.rs`・`distance_falloff.rs`・`same_surface_tolerance.rs`の写しである。
-// 正本はRust側にあり、CPU側の押し込みの並びは`crates/blitz_render/src/vulkan/局所可視性の資源/setting.rs`が持つ。
+// 正本はRust側にあり、CPU側の押し込みの並びは`crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs`が持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import local_visibility_projection;

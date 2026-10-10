@@ -12,7 +12,7 @@ use ash::vk;
 use super::super::super::局所可視性のパス;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph;
-use crate::vulkan::局所可視性の資源::局所可視性描画入力;
+use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
 
 /// 積んだときだけ、シーン描画が画素段で読むぼかし後の画像のハンドルを返す。読み宣言を呼び出し元が
 /// シーン描画へ渡すことで、ぼかしの書き込みと画素段の読みの間にバリアが立つ。
