@@ -2,11 +2,12 @@
 //! プッシュ定数の範囲を持つパイプラインレイアウトを共有する(プッシュ定数を読むのは拘束と曲げ拘束と目標拘束と目標の確定の工程である)。
 //! ここは生成の局面であり、破棄の局面は`destroy`が持つ。
 
+#[path = "pipelines/destroy.rs"]
 mod destroy;
 
 use ash::vk;
 
-use crate::cloth_shader_set::布シェーダー;
+use crate::布シェーダーdef::布シェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 

@@ -10,7 +10,7 @@
 use std::time::SystemTime;
 
 use blitz_file::絶対ディレクトリパス;
-use blitz_render::indirect_lighting::契約別のシーン描画シェーダー;
+use blitz_render::間接照明::契約別のシーン描画シェーダー;
 
 use super::compile::{一時ディレクトリの中の再コンパイルのパス, 再コンパイルの出力のパス};
 use super::{compile, ディレクトリの更新時刻, 監視するシェーダーの入口ファイル};

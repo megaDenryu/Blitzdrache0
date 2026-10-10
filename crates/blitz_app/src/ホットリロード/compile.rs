@@ -12,7 +12,7 @@ mod 再コンパイルの出力のパスの宣言;
 use std::process::Command;
 
 use blitz_file::絶対ファイルパス;
-use blitz_render::indirect_lighting::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー};
+use blitz_render::間接照明::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー};
 
 use super::シェーダーの再コンパイルerror::シェーダーの再コンパイルError;
 use super::slangc::{self, スランガー位置};

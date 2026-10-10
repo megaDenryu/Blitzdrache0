@@ -4,9 +4,9 @@
 //! 別々に持ち回らないのは、どれもコマンドを積む地点でしか正しく数えられず、一部だけを数え直す間違いを
 //! 起こしうるためである。束縛の回数は`bind_tally`、描画と切替の回数は`draw_switch_tally`が数える。
 
-use super::bind_tally::セット別束縛計数;
-use super::draw_switch_tally::記録側切替計数;
-use super::point_light_shadow_tally::点光源の影の記録計数;
+use super::セット別束縛計数def::セット別束縛計数;
+use super::描画の切り替えの集計::記録側切替計数;
+use super::点光源の影の集計::点光源の影の記録計数;
 
 #[derive(Default)]
 pub(crate) struct 記録の計器 {

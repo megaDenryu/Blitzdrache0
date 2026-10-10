@@ -44,7 +44,7 @@ impl 開いた文書の契約検査<'_> {
             self.警告を記す(
                 位置(),
                 "片面表示(doubleSidedが偽)で宣言されている。レンダラーは面の裏表を捨てないため裏面も描かれる",
-                "裏面が見えて困る形状なら面を閉じる。参照: crates/blitz_render/src/vulkan/pipeline/graphics_pipeline.rs のcull_mode",
+                "裏面が見えて困る形状なら面を閉じる。参照: crates/blitz_render/src/vulkan/pipeline/グラフィックスパイプライン.rs のcull_mode",
             );
         }
     }

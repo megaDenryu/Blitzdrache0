@@ -4,7 +4,7 @@
 
 use super::束縛番号の組;
 
-const 正本: &str = "crates/blitz_render/src/vulkan/xpbd_bench/descriptor.rs";
+const 正本: &str = "crates/blitz_render/src/vulkan/xpbd計測の資源/descriptor.rs";
 const 共通の工程: &str = "shaders/xpbd_step.slang";
 const 原子加算: &str = "shaders/xpbd_atomic.slang";
 const 二段階: &str = "shaders/xpbd_two_stage.slang";

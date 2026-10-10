@@ -6,47 +6,71 @@
 //! セッション型のうち「積む」局面だけをここが持つ。積み始めは`session`、閉じて送信し提示する局面は`submit_present`にある。
 //! 3Dのパスを積まずにUIだけを描くフレームのグラフは`uiだけのフレームのグラフ`が組んで積む。
 
-mod aerial_composite_pass;
-mod auto_exposure_passes;
-mod bloom_down_pass;
-mod bloom_up_pass;
-mod cloth_passes;
-mod cluster_light_assignment_pass;
+#[path = "record/空中遠近合成パス.rs"]
+mod 空中遠近合成パス;
+#[path = "record/自動露出のパス.rs"]
+mod 自動露出のパス;
+#[path = "record/光のにじみの縮小パス.rs"]
+mod 光のにじみの縮小パス;
+#[path = "record/光のにじみの拡大パス.rs"]
+mod 光のにじみの拡大パス;
+#[path = "record/布のパス.rs"]
+mod 布のパス;
+#[path = "record/クラスタ選別パス.rs"]
+mod クラスタ選別パス;
+#[path = "record/depth_prepass_pass.rs"]
 mod depth_prepass_pass;
-mod fullscreen_draw;
-mod graph_build;
-mod local_visibility_passes;
-mod particle_draw_pass;
-mod particle_update_pass;
-pub(crate) mod pass_names;
-mod point_light_shadow_draw;
-pub(crate) mod point_light_shadow_pass;
-mod readback_pass;
-mod scene_pass;
-mod shadow_draw;
-mod shadow_pass;
-mod skinning_pass;
-mod sky_pass;
-mod temporal_reconstruction_pass;
-mod tonemap_pass;
-mod ui_pass;
+#[path = "record/全画面の描画.rs"]
+mod 全画面の描画;
+#[path = "record/フレームのグラフの組み立て.rs"]
+mod フレームのグラフの組み立て;
+#[path = "record/局所可視性のパス.rs"]
+mod 局所可視性のパス;
+#[path = "record/粒子描画パス.rs"]
+mod 粒子描画パス;
+#[path = "record/粒子更新パス.rs"]
+mod 粒子更新パス;
+#[path = "record/パスの名前.rs"]
+pub(crate) mod パスの名前;
+#[path = "record/点光源の影の描画.rs"]
+mod 点光源の影の描画;
+#[path = "record/点光源の影パス.rs"]
+pub(crate) mod 点光源の影パス;
+#[path = "record/読み戻しパス.rs"]
+mod 読み戻しパス;
+#[path = "record/シーン描画パス.rs"]
+mod シーン描画パス;
+#[path = "record/影の描画.rs"]
+mod 影の描画;
+#[path = "record/影の描画パス.rs"]
+mod 影の描画パス;
+#[path = "record/スキニング処理パス.rs"]
+mod スキニング処理パス;
+#[path = "record/空パス.rs"]
+mod 空パス;
+#[path = "record/時間再構成パス.rs"]
+mod 時間再構成パス;
+#[path = "record/明るさの圧縮パス.rs"]
+mod 明るさの圧縮パス;
+#[path = "record/ui描画パス.rs"]
+mod ui描画パス;
 #[path = "record/uiだけのフレームのグラフ.rs"]
 mod uiだけのフレームのグラフ;
 #[path = "record/重ね描きのパス.rs"]
 mod 重ね描きのパス;
 
-pub(crate) use cloth_passes::一刻みのパス数 as 布シミュレーションの一刻みのパス数;
+pub(crate) use 布のパス::一刻みのパス数 as 布シミュレーションの一刻みのパス数;
 pub(crate) use uiだけのフレームのグラフ::UIだけのフレームの記録の材料;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use super::{フレーム画像一式, 任意描画入力, 描画対象入力, 描画方式};
-use crate::clear_color::クリアカラー;
+use crate::クリアカラーdef::クリアカラー;
 use crate::extent::提示の寸法とシーンを描く矩形;
-use crate::frame_composition::フレーム構成;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
-use crate::vulkan::gpu_timing::パスのクエリの対応;
+use crate::フレーム構成def::フレーム構成;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
+use crate::vulkan::パス別gpu計測::パスのクエリの対応;
 use crate::vulkan::graph;
-use graph_build::組んだフレームのグラフ;
+use フレームのグラフの組み立て::組んだフレームのグラフ;
 
 /// 1フレームぶんの記録が読む材料の組。1つの組にするのは、この7つがどれもそのフレームのグラフの形を決める材料であり、
 /// 別々に受け取ると記録の署名と、グラフを組む工程の署名の両方が同じ並びで長くなるためである。
@@ -65,7 +89,7 @@ pub(crate) struct フレームの記録の材料<'材料> {
 pub(crate) struct 記録の実績 {
     pub(crate) 計測マッピング: Vec<パスのクエリの対応>,
     pub(crate) 大気のベイク済み画像生成パス数: u32,
-    pub(crate) 間接照明生成パス数: crate::distant_environment::間接照明生成パス数,
+    pub(crate) 間接照明生成パス数: crate::遠方環境::間接照明生成パス数,
 }
 
 impl フレームのGPU命令を積むコマンドバッファ<'_> {

@@ -6,18 +6,19 @@
 //! 積み先と計測のクエリプールを構築時に受けて保持するのは、走査の各工程へこの2つを引数で運ばせないためである。
 //! `クエリプール`が`Some`ならパス前後にタイムスタンプを書く。
 
+#[path = "executor/pass_record.rs"]
 mod pass_record;
 
 use ash::vk;
 
-use super::barrier_apply::バリア発行器;
-use super::barrier_derivation::{self, 地点別バリア};
-use super::buffer_barrier_derivation;
+use super::バリア発行器::バリア発行器;
+use super::バリアの導出::{self, 地点別バリア};
+use super::バッファバリアの導出;
 use super::builder::グラフ;
-use super::pass_resource_usage::パスリソース使用;
-use super::timestamp_write::{calcクエリ開始添字, タイムスタンプを書く};
-use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::gpu_timing::パスのクエリの対応;
+use super::パスリソース使用::パスリソース使用;
+use super::タイムスタンプの書き込み::{calcクエリ開始添字, タイムスタンプを書く};
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::vulkan::パス別gpu計測::パスのクエリの対応;
 
 pub(crate) struct グラフ実行器<'デバイス> {
     積み先: GPU命令の積み先<'デバイス>,
@@ -35,8 +36,8 @@ impl<'デバイス> グラフ実行器<'デバイス> {
         let (画像レジストリ, バッファレジストリ, 画像初期状態表, バッファ初期状態表, 最終用途表, パス列) = グラフ.分解する();
 
         let リソース使用列: Vec<パスリソース使用> = パス列.iter().map(パスリソース使用::from).collect();
-        let 地点別画像バリア列 = barrier_derivation::バリアを導出する(&画像初期状態表, &リソース使用列, &最終用途表);
-        let パスごとのバッファバリア = buffer_barrier_derivation::バッファバリアを導出する(&バッファ初期状態表, &リソース使用列);
+        let 地点別画像バリア列 = バリアの導出::バリアを導出する(&画像初期状態表, &リソース使用列, &最終用途表);
+        let パスごとのバッファバリア = バッファバリアの導出::バッファバリアを導出する(&バッファ初期状態表, &リソース使用列);
 
         let mut 地点別画像バリア列 = 地点別画像バリア列.into_iter();
         let mut パス順のバッファバリア = パスごとのバッファバリア.パス順に読み出す();

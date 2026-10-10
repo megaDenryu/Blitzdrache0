@@ -3,10 +3,10 @@
 
 use ash::vk;
 
-use super::color_pass_depth::色パスの深度状態;
-use super::graphics_pipeline;
+use super::色パスの深度状態def::色パスの深度状態;
+use super::グラフィックスパイプライン;
 use crate::error::レンダラーError;
-use crate::shader_set::シェーダー一式;
+use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 #[allow(clippy::too_many_arguments)]
@@ -17,7 +17,7 @@ pub(super) fn try_グラフィックスパイプラインを生成する(
     標本数: vk::SampleCountFlags,
     layout: vk::PipelineLayout,
     シェーダー: &シェーダー一式,
-    属性選択: graphics_pipeline::頂点属性選択,
+    属性選択: グラフィックスパイプライン::頂点属性選択,
     深度状態: 色パスの深度状態,
 ) -> Result<vk::Pipeline, レンダラーError> {
     let device = 確保係.論理デバイス();
@@ -31,7 +31,7 @@ pub(super) fn try_グラフィックスパイプラインを生成する(
         }
     };
 
-    let 結果 = graphics_pipeline::try_色パスの固定機能を組み立てる(device, カラー形式, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
+    let 結果 = グラフィックスパイプライン::try_色パスの固定機能を組み立てる(device, カラー形式, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {

@@ -3,7 +3,7 @@
 //! CPUの参照計算とGPUの定数が同じ値を読むよう、加速度による変位はこの1箇所で刻み幅の2乗を掛けて導く。
 
 use blitz_math::{メートル毎秒毎秒, 秒};
-use blitz_render::xpbd_solver_bench_probe::XPBD計測の刻みの定数;
+use blitz_render::xpbdソルバーの計測::XPBD計測の刻みの定数;
 use blitz_sim::拘束グラフ::一様な加速度;
 use blitz_sim::刻み幅;
 

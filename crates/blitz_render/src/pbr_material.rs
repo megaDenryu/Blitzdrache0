@@ -5,8 +5,8 @@
 
 use thiserror::Error;
 
-use crate::texture_material::テクスチャ素材;
-use crate::vulkan::material_table::材質テクスチャ役割;
+use crate::テクスチャ素材def::テクスチャ素材;
+use crate::vulkan::材質資源表::材質テクスチャ役割;
 
 #[derive(Debug, Error, Clone, Copy, PartialEq)]
 pub enum マテリアル素材Error {

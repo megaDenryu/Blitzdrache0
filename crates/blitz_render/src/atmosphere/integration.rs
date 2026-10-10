@@ -7,11 +7,15 @@
 
 pub(in crate::atmosphere) mod aerial_march;
 pub(in crate::atmosphere) mod multiscatter_march;
-pub(in crate::atmosphere) mod multiscatter_series;
-pub(in crate::atmosphere) mod multiscatter_step;
-pub(in crate::atmosphere) mod optical_length;
+#[path = "integration/多重散乱の等比級数.rs"]
+pub(in crate::atmosphere) mod 多重散乱の等比級数;
+#[path = "integration/多重散乱の区間を積む.rs"]
+pub(in crate::atmosphere) mod 多重散乱の区間を積む;
+#[path = "integration/光学距離.rs"]
+pub(in crate::atmosphere) mod 光学距離;
 pub(in crate::atmosphere) mod phase;
 pub(in crate::atmosphere) mod skyview_march;
 pub(in crate::atmosphere) mod skyview_step;
-pub mod sun_visibility;
+#[path = "integration/太陽の見え方.rs"]
+pub mod 太陽の見え方;
 pub(in crate::atmosphere) mod transmittance;

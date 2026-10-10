@@ -4,9 +4,9 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::present_display::実表示計測状況;
-use crate::vulkan::present_timing;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::実表示時刻計測::実表示計測状況;
+use crate::vulkan::実表示計測;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(in crate::vulkan) fn try_生成する(
     instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, キューファミリ添字: u32, 大点描画対応: bool, 実表示計測状況: 実表示計測状況
@@ -19,7 +19,7 @@ pub(in crate::vulkan) fn try_生成する(
     let 提示待機を使うか = matches!(実表示計測状況, 実表示計測状況::計測できる);
     let mut 拡張一覧 = vec![ash::khr::swapchain::NAME.as_ptr()];
     if 提示待機を使うか {
-        拡張一覧.extend(present_timing::有効化する拡張名一覧.iter().map(|名前| 名前.as_ptr()));
+        拡張一覧.extend(実表示計測::有効化する拡張名一覧.iter().map(|名前| 名前.as_ptr()));
     }
     let mut 提示id機能 = vk::PhysicalDevicePresentIdFeaturesKHR::default().present_id(true);
     let mut 提示待機機能 = vk::PhysicalDevicePresentWaitFeaturesKHR::default().present_wait(true);
@@ -29,7 +29,7 @@ pub(in crate::vulkan) fn try_生成する(
     let mut vulkan11機能 = vk::PhysicalDeviceVulkan11Features::default().shader_draw_parameters(true);
     // 材質テクスチャ表を非一様な添字で参照し、世代の常駐枚数に満たない残りの要素を未書込のまま束縛するために要る2機能。
     // 同じ2つを`physical_device`が選定の条件として掛けるため、ここで有効化に失敗する候補は選ばれていない
-    // (参照: `crates/blitz_render/src/vulkan/descriptor_indexing/mod.rs`)。
+    // (参照: `crates/blitz_render/src/vulkan/ディスクリプタ索引機能.rs`)。
     // 注意: 表をシェーダーで要素数固定の配列として宣言するため`runtimeDescriptorArray`は要らない。要らない機能を
     // 必須にすると、固定長の表を読めるのに動かせない機材が出る。
     let mut vulkan12機能 = vk::PhysicalDeviceVulkan12Features::default().shader_sampled_image_array_non_uniform_indexing(true).descriptor_binding_partially_bound(true);

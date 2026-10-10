@@ -6,11 +6,12 @@
 //! GPUを必要としない値の状態遷移だけで閉じているため、この規則はユニットテストで確かめられる。
 
 #[cfg(test)]
-mod state_tests;
-#[path = "state/全面の射影の寸法を受けた状態遷移の定義.rs"]
-mod 全面の射影の寸法を受けた状態遷移の定義;
+#[path = "state/提示の状態tests.rs"]
+mod 提示の状態tests;
+#[path = "state/全面の射影の寸法を受けた状態遷移def.rs"]
+mod 全面の射影の寸法を受けた状態遷移def;
 
-pub(in crate::renderer) use 全面の射影の寸法を受けた状態遷移の定義::全面の射影の寸法を受けた状態遷移;
+pub(in crate::renderer) use 全面の射影の寸法を受けた状態遷移def::全面の射影の寸法を受けた状態遷移;
 
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 

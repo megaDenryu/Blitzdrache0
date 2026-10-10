@@ -4,7 +4,7 @@
 use std::time::Duration;
 
 use blitz_engine::sky::露出補正段;
-use blitz_render::auto_exposure::{ビン数, 自動露出の観測};
+use blitz_render::自動露出::{ビン数, 自動露出の観測};
 
 use super::{自動露出の一次計測, 落ち着くまでの経過, 補正段の範囲, 観測の区間, 観測の番号};
 

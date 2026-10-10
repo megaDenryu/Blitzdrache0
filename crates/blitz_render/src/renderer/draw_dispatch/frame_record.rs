@@ -8,7 +8,7 @@
 //! 提示側のハンドルは`取得済み提示`が運ぶ値だけを読む。ここで提示資源へ触り直さないことで、取得の直前に済ませた提示状態の判別より後にハンドルを読む経路が生まれない。
 
 use crate::error::レンダラーError;
-use crate::renderer::frame_progress::フレームスロット資源;
+use crate::renderer::フレーム進行def::フレームスロット資源;
 use crate::renderer::presentation::取得済み提示;
 use crate::renderer::レンダラー;
 use crate::vulkan::frame::{フレームのGPU命令を積むコマンドバッファ, フレームの記録の材料, 同期入力, 提示先, 記録の実績, 読み戻しの待機, 送信後の結末};

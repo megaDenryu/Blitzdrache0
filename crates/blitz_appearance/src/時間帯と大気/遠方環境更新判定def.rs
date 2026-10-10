@@ -21,7 +21,7 @@
 //! 鍵の列の各フレームが提示へ到達したときの指示の並びだけであり、それは`毎回提示した鍵の列の指示を求める`が答える。
 
 use blitz_engine::sky::遠方環境キー;
-use blitz_render::distant_environment::input::遠方環境の生成指示;
+use blitz_render::遠方環境::input::遠方環境の生成指示;
 
 use super::遠方環境の鍵の記録def::遠方環境の鍵の記録;
 

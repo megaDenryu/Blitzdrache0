@@ -8,7 +8,7 @@
 // 消費側が呼べるのは、問い合わせを作る`ofScreenPixel`と、件数の`count`と、標本の`sampleAt`の3つだけである(参照: `_doc/設計/クラスタ多光源と点光源の影.md`の先行裁定「材質シェーダーは光源の並びとクラスタの生成方法を知らない」)。
 //
 // 放射に減衰の窓を掛けるのは、クラスタの打ち切りと絵を一致させるためである(窓そのものは
-// `local_light_attenuation.slang`が持つ。正本は`crates/blitz_render/src/clustered_lighting/`の2つである)。
+// `local_light_attenuation.slang`が持つ。正本は`crates/blitz_render/src/クラスタ多光源/`の2つである)。
 //
 // 影の減衰もこの内側で掛ける。材質のシェーダーが受け取るのは影を掛けた後の放射であり、影の有無も方式も
 // 名指しできない(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断o」)。

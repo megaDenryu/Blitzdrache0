@@ -5,7 +5,7 @@
 use ash::vk;
 
 use super::光のにじみの資源;
-use crate::vulkan::bloom_targets::光のにじみピラミッド;
+use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
 use crate::vulkan::descriptor::{宣言から割り当てたセット, 結ぶ現物};
 
 impl 光のにじみの資源 {

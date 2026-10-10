@@ -5,10 +5,10 @@
 
 use ash::vk;
 
-use super::fullscreen_draw::to_f32丸めず符号付き;
+use super::全画面の描画::to_f32丸めず符号付き;
 use crate::extent::シーンを描く矩形;
-use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::frame::draw_commands::to_f32丸めず;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::重ね描き::{重ね描きのプッシュ定数, 重ね描き描画入力};
 

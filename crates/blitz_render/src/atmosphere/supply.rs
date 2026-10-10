@@ -8,4 +8,5 @@
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「大気のベイク済み画像・空・太陽との接続」
 
 pub(in crate::atmosphere) mod radiance_scale;
-pub(in crate::atmosphere) mod sky_radiance;
+#[path = "supply/天空放射輝度供給.rs"]
+pub(in crate::atmosphere) mod 天空放射輝度供給;

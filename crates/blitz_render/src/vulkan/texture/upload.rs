@@ -2,7 +2,9 @@
 //! 選ばれた積み方に応じた一時コマンドバッファ1本ぶんの積み込みである。
 //! レイアウト切り替えバリアの組み立ては`barrier`、コピー領域の組み立ては`copy`に委ねる。
 
+#[path = "upload/barrier.rs"]
 mod barrier;
+#[path = "upload/copy.rs"]
 mod copy;
 
 use std::borrow::Cow;
@@ -10,12 +12,12 @@ use std::borrow::Cow;
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::texture_material::テクスチャ素材;
+use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
 use super::create::縮小段の積み方;
-use super::mip_chain;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use super::縮小段の連鎖;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 
 pub(super) fn try_素材の縮小段を画像へ転送する(
     転送係: ステージング経由の転送係<'_>, image: vk::Image, 素材: &テクスチャ素材, 縮小段数: u32, 積み方: 縮小段の積み方
@@ -47,7 +49,7 @@ fn try_積み込んで送信する(
     match 積み方 {
         縮小段の積み方::原寸の転送とGPUのblit => {
             copy::原寸の段を画像へコピーする(積み先, ステージングバッファ, image, 素材.幅(), 素材.高さ());
-            mip_chain::縮小段チェーンを積む(積み先, image, 素材.幅(), 素材.高さ(), 縮小段数);
+            縮小段の連鎖::縮小段チェーンを積む(積み先, image, 素材.幅(), 素材.高さ(), 縮小段数);
         }
         縮小段の積み方::全段の転送 => {
             copy::全段を画像へコピーする(積み先, ステージングバッファ, image, 素材);

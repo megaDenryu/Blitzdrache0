@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::environment::フレームの記録の実行環境;
 use crate::error::レンダラーError;
-use crate::vulkan::gpu_timing;
+use crate::vulkan::パス別gpu計測;
 
 /// 注意: `記録を閉じて送信し提示する`を呼ばずに捨てると勘定が戻らない。
 /// 残りはレンダラーの破棄が`未送信が1本も残っていないことを確かめる`で見つけてpanicする。
@@ -30,7 +30,7 @@ impl<'環境> フレームのGPU命令を積むコマンドバッファ<'環境>
             // 安全性: command_bufferは記録開始済みで、poolはこのスロット専用に生成済み。
             // このフレームで書くクエリより前に必ずリセットする(未リセットのクエリへの
             // 書き込みはVulkanの契約違反になる)。
-            unsafe { 環境.論理デバイス().cmd_reset_query_pool(command_buffer, pool, 0, gpu_timing::パス数上限 * 2) };
+            unsafe { 環境.論理デバイス().cmd_reset_query_pool(command_buffer, pool, 0, パス別gpu計測::パス数上限 * 2) };
         }
         環境.積み始めた1本を数える();
         Ok(Self { 環境, command_buffer, クエリプール })

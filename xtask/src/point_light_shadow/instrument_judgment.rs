@@ -13,17 +13,17 @@
 use super::instrument::点光源の影の計器;
 use crate::acceptance::{判定Error, 判定の名前};
 
-/// 立方体の面の数。正本は`crates/blitz_render/src/cube_image.rs`の`立方体の全面`である。値は立方体という形が決める。
+/// 立方体の面の数。正本は`crates/blitz_render/src/立方体画像.rs`の`立方体の全面`である。値は立方体という形が決める。
 const 立方体の面の数: u64 = 6;
 
-/// 影を持てる灯の上限件数。正本は`crates/blitz_render/src/point_light_shadow/capacity.rs`であり、
+/// 影を持てる灯の上限件数。正本は`crates/blitz_render/src/点光源の影/capacity.rs`であり、
 /// xtaskが外部クレートへ依存しない決まりのため値を持ち直している。この二重定義は`cargo xtask conform`の定数一致検査へ登録してある。
 const 影を持てる灯の上限件数: u64 = 4;
 
 /// 立方体の1つの面の一辺のテクセル数。正本は上限件数と同じファイルであり、二重定義の扱いも同じである。
 const 点光源の影の面の一辺: u64 = 512;
 
-/// 深度1テクセルのバイト数。立方体配列の形式はD32_SFLOATである(正本: `crates/blitz_render/src/vulkan/point_light_shadow_map/create/image.rs`)。
+/// 深度1テクセルのバイト数。立方体配列の形式はD32_SFLOATである(正本: `crates/blitz_render/src/vulkan/点光源の影の立方体配列/create/image.rs`)。
 const テクセル1つのバイト数: u64 = 4;
 
 const 期待する立方体配列の確保バイト数: u64 = 影を持てる灯の上限件数 * 立方体の面の数 * 点光源の影の面の一辺 * 点光源の影の面の一辺 * テクセル1つのバイト数;

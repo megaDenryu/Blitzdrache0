@@ -11,8 +11,8 @@
 //! 天空の見え方はこの判定を私有のフィールドとして所有し、外へは共有参照だけを貸す。判定は外へ記録と間引きの刻みだけを公開し、判定と確定の操作はクレートの中に限定する。
 
 use blitz_engine::sky::{スカイビューキー, 遠方環境キー, 間引きの刻みの設定};
-use blitz_render::atmosphere_lut_input::大気のベイク済み画像の入力;
-use blitz_render::distant_environment::遠方環境の入力;
+use blitz_render::大気のベイク済み画像の入力::大気のベイク済み画像の入力;
+use blitz_render::遠方環境::遠方環境の入力;
 
 use super::aerial_distance_record::空中遠近の最遠距離の記録;
 use super::空中遠近の入力def;

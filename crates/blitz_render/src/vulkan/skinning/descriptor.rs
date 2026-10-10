@@ -2,6 +2,7 @@
 //! 2=スキン行列・3=スキン済み頂点)のlayoutと、行列バッファだけが異なる2セット(進行中フレーム分)。
 //! セットへのバッファ書き込みは`write`にある。
 
+#[path = "descriptor/write.rs"]
 mod write;
 
 use ash::vk;

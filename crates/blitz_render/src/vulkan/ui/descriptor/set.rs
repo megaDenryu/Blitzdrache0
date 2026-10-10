@@ -5,7 +5,7 @@ use ash::vk;
 
 use super::UIテクスチャのディスクリプタ資源;
 use crate::error::レンダラーError;
-use crate::uiテクスチャの補間の定義::UIテクスチャの補間;
+use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::vulkan::descriptor::結ぶ現物;
 use crate::vulkan::ui::texture::UIテクスチャ;
 

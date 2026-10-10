@@ -19,7 +19,7 @@ use super::時間進行配線def::描画機会の番号;
 use crate::cli::{フレームダンプ指定, 読み戻し検収起動設定, 起動モード};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
-use blitz_render::local_visibility::局所可視性の設定;
+use blitz_render::局所可視性補正::局所可視性の設定;
 use blitz_render::レンダラー;
 
 /// 時間再構成の観測を採るフレーム数。画素内ずらしの列の長さの2周ぶんであり、周期の全体を2度見る。

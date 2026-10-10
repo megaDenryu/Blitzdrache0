@@ -2,8 +2,8 @@
 //! shaders/cloth_step.slang冒頭の仕様と一致させる(std140。全メンバがvec4/uint4のため詰め物なし)。
 //! 離す介入の復元値だった既定逆質量は持たない。固定と掴みは目標拘束であり、粒子の逆質量は物性のまま変わらない(判断6)。
 
-use crate::cloth_material::{布の彩色の区間, 布定数};
-use crate::frame_input::布フレーム入力;
+use crate::布素材def::{布の彩色の区間, 布定数};
+use crate::フレーム描画入力def::布フレーム入力;
 
 pub(super) const バイト長: usize = 96;
 pub(super) const 介入上限件数: u32 = 64;

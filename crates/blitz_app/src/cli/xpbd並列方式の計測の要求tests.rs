@@ -1,7 +1,7 @@
 //! XPBDの並列方式の計測の起動指定の検査: 要求の引数が無ければ見分けないこと、方式とグラフが必須であること、
 //! 数の既定と読み取りが働くこと、知らない文字列を拒むことを見る。
 
-use blitz_render::xpbd_solver_bench_probe::XPBD並列方式;
+use blitz_render::xpbdソルバーの計測::XPBD並列方式;
 
 use super::xpbd並列方式の計測の要求::{XPBD計測のグラフKind, 計測の要求を見分ける};
 

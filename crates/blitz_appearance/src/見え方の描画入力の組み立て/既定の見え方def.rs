@@ -11,7 +11,7 @@
 
 use blitz_engine::カメラ;
 use blitz_math::{大域ワールド位置, 秒};
-use blitz_render::local_visibility::局所可視度の上書き;
+use blitz_render::局所可視性補正::局所可視度の上書き;
 use blitz_render::{フレーム描画入力, レンダラーError, レンダラーの生成条件, 寸法を決めたシーンを描く場所, 描画結果};
 
 use super::{天空の生成条件, 天空の見え方, 見え方の方式の組, 見え方以外の描画入力, 視点を受けて焼き上げ入力を組んだ描画の手順, 露出倍率, 露出倍率Error};

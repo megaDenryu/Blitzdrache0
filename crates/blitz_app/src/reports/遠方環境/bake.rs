@@ -6,7 +6,7 @@
 
 use blitz_math::メートル;
 use blitz_render::atmosphere::{スカイビュー観測条件, 単位方向, 大気のベイク済み画像の解像度, 大気散乱媒体, 天空放射輝度の尺度, 空中遠近観測条件, 視錐台の向き, 遠方環境の解像度};
-use blitz_render::distant_environment::probe::{try_遠方環境をgpuで焼いて読み戻す, 遠方環境の焼き上げ条件, 遠方環境の読み戻し};
+use blitz_render::遠方環境::probe::{try_遠方環境をgpuで焼いて読み戻す, 遠方環境の焼き上げ条件, 遠方環境の読み戻し};
 
 use super::報告error::遠方環境の報告Error;
 

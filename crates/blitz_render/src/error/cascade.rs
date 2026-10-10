@@ -6,7 +6,7 @@
 
 use thiserror::Error;
 
-use crate::lighting_input::ライティング入力Error;
+use crate::ライティング入力def::ライティング入力Error;
 
 #[derive(Debug, Error)]
 pub enum 多段Error {

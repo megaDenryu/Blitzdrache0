@@ -12,7 +12,7 @@ mod lines;
 #[path = "布のxpbd参照比較/stiffness.rs"]
 mod stiffness;
 
-use blitz_render::cloth_material::布の読み戻し;
+use blitz_render::布素材def::布の読み戻し;
 use blitz_render::レンダラーError;
 
 use crate::app::布の参照比較def::布の参照比較;

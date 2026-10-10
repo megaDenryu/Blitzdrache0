@@ -12,8 +12,8 @@
 
 use blitz_engine::sky::世界の空の宣言;
 use blitz_engine::time::{世界時刻, 時間倍率};
-use blitz_render::auto_exposure::自動露出の設定;
-use blitz_render::indirect_lighting::{照明問い合わせ契約, 間接照明契約Error};
+use blitz_render::自動露出::自動露出の設定;
+use blitz_render::間接照明::{照明問い合わせ契約, 間接照明契約Error};
 use blitz_render::{ライティング入力, 空入力};
 
 use super::空の再現条件def::空の再現条件;

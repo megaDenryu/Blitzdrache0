@@ -9,11 +9,11 @@
 //! 世代は完全に構築済みのものだけを公開するため、束の追加はGPU同期を伴わず、旧世代は束縛した全フレームのフェンス通過後に退役する
 //! (参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「ディスクリプタ索引の採用範囲」)。
 
-use super::scene_draw_resources::束追加材料;
+use super::シーン描画資源def::束追加材料;
 use super::{レンダラー, 付ける資源の材料};
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::render_scene_material::描画シーン素材;
+use crate::描画シーン素材def::描画シーン素材;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 /// 提示が止まっている間に溜めてよい破棄待ちの上限。通常は進行中フレーム数ぶんのフレームで解放されるため、

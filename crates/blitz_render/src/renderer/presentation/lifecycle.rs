@@ -7,9 +7,9 @@
 use super::{提示, 要求寸法への追従の状況};
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
-use crate::renderer::present_resources::提示資源;
-use crate::vulkan::gpu_environment::GPU環境;
-use crate::提示の方式の定義::提示の方式;
+use crate::renderer::提示資源::提示資源;
+use crate::vulkan::gpu環境::GPU環境;
+use crate::提示の方式def::提示の方式;
 
 impl 提示 {
     /// 要求寸法と提示の方式で資源を作る。作った直後の資源はその寸法に追従しているため、非ゼロ寸法なら描画可能から始まる。

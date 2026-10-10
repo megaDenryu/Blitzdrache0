@@ -5,12 +5,13 @@
 //! 深度専用の頂点段を焼かないことが、両者が同じ位置を出すことの最も強い保証である
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」)。画素段のSPIR-Vはこの段では1度も読まない。
 
+#[path = "depth_prepass_pipeline/assemble.rs"]
 mod assemble;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::shader_set::シェーダー一式;
+use crate::シェーダーの組::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn try_深度プリパスのパイプラインを生成する(

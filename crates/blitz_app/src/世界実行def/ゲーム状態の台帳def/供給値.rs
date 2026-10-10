@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/時間の規律.md`「判断6」。
 
 use blitz_math::大域ワールド位置;
-use blitz_render::frame_input::読込時の向きから天頂軸まわりに回す角;
+use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 動く個体の大域の位置と向き {

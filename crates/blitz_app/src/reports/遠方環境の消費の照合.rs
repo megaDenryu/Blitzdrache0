@@ -27,7 +27,7 @@ mod 鏡面の参照;
 
 use blitz_engine::sky::太陽方向;
 use blitz_math::大域ワールド位置;
-use blitz_render::distant_environment::derived::鏡面畳込みの解像度;
+use blitz_render::遠方環境::derived::鏡面畳込みの解像度;
 use blitz_render::読み戻し画像;
 
 pub(crate) use condition::遠方環境の検収条件;

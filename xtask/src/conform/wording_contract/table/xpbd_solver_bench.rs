@@ -31,6 +31,6 @@ pub(super) const 文言一覧: [文言の契約; 7] = [
     },
     文言の契約 {
         文言: "XPBDの一刻みの合計",
-        現れるファイル一覧: &["crates/blitz_render/src/vulkan/xpbd_bench/pass_names.rs", "xtask/src/xpbd_solver_bench/intervals.rs"],
+        現れるファイル一覧: &["crates/blitz_render/src/vulkan/xpbd計測の資源/パスの名前.rs", "xtask/src/xpbd_solver_bench/intervals.rs"],
     },
 ];

@@ -3,16 +3,18 @@
 //! 層の数をクレートの外へ公開しないのは、外から渡る層ごとの配列の長さがblitz_engineの同名の定数で決まり、
 //! 2つが食い違えばその受け渡しがコンパイルエラーになるためである。写す先を公開すると、どちらを使うかの選択が呼び出し側に生まれる。
 
-mod layer_count;
-mod surface_layer;
+#[path = "material/地表層の数def.rs"]
+mod 地表層の数def;
+#[path = "material/地表の層の重ね合わせ素材def.rs"]
+mod 地表の層の重ね合わせ素材def;
 
-pub(crate) use layer_count::地表層の数;
-pub use surface_layer::地表の層の重ね合わせ素材;
+pub(crate) use 地表層の数def::地表層の数;
+pub use 地表の層の重ね合わせ素材def::地表の層の重ね合わせ素材;
 
 use crate::pbr_material::金属粗さPBR素材;
-use crate::texture_material::テクスチャ素材;
-use crate::vulkan::material_table::材質テクスチャ役割;
-use crate::vulkan::material_variant::シェーディングモデル種別;
+use crate::テクスチャ素材def::テクスチャ素材;
+use crate::vulkan::材質資源表::材質テクスチャ役割;
+use crate::vulkan::材質変種::シェーディングモデル種別;
 
 /// マテリアル種別を型で判別し、新しい方式の追加時に全使用箇所を網羅検査する。
 #[derive(Debug, Clone)]

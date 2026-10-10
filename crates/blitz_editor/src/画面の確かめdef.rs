@@ -17,7 +17,7 @@ mod 通しの確かめdef;
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::auto_exposure::自動露出の観測;
+use blitz_render::自動露出::自動露出の観測;
 use blitz_render::{シーンを描く矩形, 読み戻し画像};
 
 use crate::再描画の予定def::自動露出の収束を待つ時間;

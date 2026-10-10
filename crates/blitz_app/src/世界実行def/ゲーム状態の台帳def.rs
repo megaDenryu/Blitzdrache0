@@ -26,7 +26,7 @@ mod registration;
 mod 供給値;
 
 use blitz_math::大域ワールド位置;
-use blitz_render::frame_input::{動く個体の大域の位置と向きの指定, 読込時の向きから天頂軸まわりに回す角};
+use blitz_render::フレーム描画入力def::{動く個体の大域の位置と向きの指定, 読込時の向きから天頂軸まわりに回す角};
 
 use 前と現在の確定値def::前と現在の確定値;
 pub(super) use registration::動く個体の描画先;

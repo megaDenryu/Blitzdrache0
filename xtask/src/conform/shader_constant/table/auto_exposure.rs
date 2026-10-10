@@ -25,7 +25,7 @@ pub(super) const 定数一覧: [定数の組; 12] = [
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: ビン数の前置き,
-        写しパス: "crates/blitz_render/src/auto_exposure.rs",
+        写しパス: "crates/blitz_render/src/自動露出.rs",
         写しの前置き: ビン数の前置き,
     },
     定数の組 {

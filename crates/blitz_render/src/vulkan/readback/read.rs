@@ -6,16 +6,18 @@
 //!
 //! 注意: 呼び出し元は、このバッファへのGPU書き込み(コピーコマンド)がフェンス待機で完了済みであることを保証すること。ここでは写像の前の同期を行わない。
 
-mod host_bytes;
-mod pixel_order;
+#[path = "read/ホストのバイト列.rs"]
+mod ホストのバイト列;
+#[path = "read/画素の並び.rs"]
+mod 画素の並び;
 
 use ash::vk;
 
 use super::buffer::読み戻しバッファ;
 use super::target::読み戻し対象;
 use crate::error::レンダラーError;
-use crate::numeric::half_precision::半精度を単精度へ;
-use crate::readback_image::{HDR読み戻し画像, 動きベクトル読み戻し画像, 局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
+use crate::numeric::半精度::半精度を単精度へ;
+use crate::読み戻し画像def::{HDR読み戻し画像, 動きベクトル読み戻し画像, 局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
 
 #[derive(Clone, Copy)]
 pub(crate) struct 読み戻し画像の読み出し元<'読み出し> {
@@ -32,8 +34,8 @@ impl<'読み出し> 読み戻し画像の読み出し元<'読み出し> {
     /// 提示画像を8ビット4成分のRGBA並びへ開く。スワップチェーンの形式がBGRA並びのときだけ成分を入れ替える。
     pub(crate) fn try_提示画像として開く(&self, 提示画像の形式: vk::Format) -> Result<読み戻し画像, レンダラーError> {
         let 生データ = self.try_バイト列を写し取る(読み戻し対象::提示画像)?;
-        let rgba = if pixel_order::bgra形式か(提示画像の形式) {
-            pixel_order::赤と青を入れ替える(&生データ)
+        let rgba = if 画素の並び::bgra形式か(提示画像の形式) {
+            画素の並び::赤と青を入れ替える(&生データ)
         } else {
             生データ
         };
@@ -77,6 +79,6 @@ impl<'読み出し> 読み戻し画像の読み出し元<'読み出し> {
     }
 
     fn try_バイト列を写し取る(&self, 対象: 読み戻し対象) -> Result<Vec<u8>, レンダラーError> {
-        host_bytes::try_読む(self.device, self.バッファ, 対象)
+        ホストのバイト列::try_読む(self.device, self.バッファ, 対象)
     }
 }

@@ -2,7 +2,7 @@
 //! 明るさの圧縮と同じくホットリロードは非対応(ビルド時コンパイルのみ)であり、
 //! バイト列は`blitz_shader_spirv::自動露出`が持つ。
 
-use blitz_render::auto_exposure::自動露出のシェーダー;
+use blitz_render::自動露出::自動露出のシェーダー;
 use blitz_shader_spirv::自動露出;
 
 use super::埋め込みシェーダーの組み立てError;

@@ -15,7 +15,7 @@ pub(crate) mod canon;
 #[path = "時間再構成の合成入力の注入/synthesis.rs"]
 mod synthesis;
 
-use blitz_render::temporal_reconstruction::時間再構成の合成入力;
+use blitz_render::時間再構成::時間再構成の合成入力;
 use blitz_render::{フレーム描画入力, 読み戻し結果};
 
 use crate::error::起動Error;
@@ -54,6 +54,6 @@ fn try_読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画�
 }
 
 /// 合成入力の値域違反を描画側の失敗として運ぶ。寸法も値も描画側が決めた形であり、アプリ層に固有の失敗ではない。
-fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性Error) -> 起動Error {
+fn 描画側の失敗へ写す(誤り: blitz_render::局所可視性補正::局所可視性Error) -> 起動Error {
     blitz_render::レンダラーError::from(誤り).into()
 }

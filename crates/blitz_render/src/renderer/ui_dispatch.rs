@@ -3,7 +3,7 @@
 
 use super::レンダラー;
 use crate::error::レンダラーError;
-use crate::ui_draw_data::UI描画データ;
+use crate::ui描画データ::UI描画データ;
 use crate::vulkan;
 use crate::vulkan::sync::フレームスロット添字;
 

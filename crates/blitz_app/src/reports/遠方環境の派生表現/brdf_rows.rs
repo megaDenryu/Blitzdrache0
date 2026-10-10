@@ -4,8 +4,8 @@
 //! 四隅を見るのは、視線が面に近い側と垂直な側、粗さが0に近い側と1に近い側という4つの端の組で
 //! 遮蔽項と標本の密度の扱いが最も違うためである。中央は端でない代表として足す。
 
-use blitz_render::distant_environment::derived::{try_反射率積分表のテクセル値, 反射率積分表の解像度};
-use blitz_render::distant_environment::derived_probe::派生表現の読み戻し;
+use blitz_render::遠方環境::derived::{try_反射率積分表のテクセル値, 反射率積分表の解像度};
+use blitz_render::遠方環境::派生表現の読み戻し::派生表現の読み戻し;
 
 use super::報告error::派生表現の報告Error;
 

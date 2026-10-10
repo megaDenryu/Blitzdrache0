@@ -26,7 +26,7 @@ mod 指紋tests;
 
 use std::process::ExitCode;
 
-use blitz_render::xpbd_solver_bench_probe::{XPBD計測の条件, try_xpbdの並列方式をgpuで走らせて読み戻す};
+use blitz_render::xpbdソルバーの計測::{XPBD計測の条件, try_xpbdの並列方式をgpuで走らせて読み戻す};
 
 use crate::cli::XPBD並列方式計測の指定;
 use crate::error::起動Error;

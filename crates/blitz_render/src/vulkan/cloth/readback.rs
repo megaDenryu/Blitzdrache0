@@ -4,14 +4,14 @@
 
 use ash::vk;
 
-use super::readback_receptacle::読み戻しの受け皿;
+use super::読み戻しの受け皿::読み戻しの受け皿;
 use super::布の資源;
-use crate::cloth_material::布の読み戻し;
+use crate::布素材def::布の読み戻し;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph::{グラフ, グラフ実行器, バッファハンドル, バッファ用途, パス宣言, パス種別, 直前の送信でコンピュート書き直後状態};
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
 
 impl 布の資源 {

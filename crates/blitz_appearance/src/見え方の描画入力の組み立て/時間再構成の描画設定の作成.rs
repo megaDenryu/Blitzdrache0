@@ -8,7 +8,7 @@
 //! 参照: `_doc/設計/時間再構成.md`「判断d」、`_doc/設計/ネイティブ版エディター基盤.md`「判断13」
 
 use blitz_engine::時間再構成::{今のフレームの寄与率, 出現領域の相対許容, 時間再構成方式};
-use blitz_render::temporal_reconstruction::時間再構成の描画設定;
+use blitz_render::時間再構成::時間再構成の描画設定;
 
 use super::フレームの組み立ての方式;
 
@@ -17,8 +17,8 @@ impl フレームの組み立ての方式 {
     pub fn to時間再構成の描画設定(&self) -> 時間再構成の描画設定 {
         時間再構成の描画設定 {
             方式: match self.時間再構成方式() {
-                時間再構成方式::使わない => blitz_render::temporal_reconstruction::時間再構成方式::使わない,
-                時間再構成方式::履歴混合 => blitz_render::temporal_reconstruction::時間再構成方式::履歴混合,
+                時間再構成方式::使わない => blitz_render::時間再構成::時間再構成方式::使わない,
+                時間再構成方式::履歴混合 => blitz_render::時間再構成::時間再構成方式::履歴混合,
             },
             今のフレームの寄与率: 今のフレームの寄与率::default().値(),
             出現領域の相対許容: 出現領域の相対許容::default().値(),

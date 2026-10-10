@@ -31,8 +31,8 @@
 //! 一致はGPU読み戻し検査が代表ボクセルで確かめる。
 
 use crate::atmosphere::geometry::vector3::進む;
-use crate::atmosphere::table::multiscatter_table::多重散乱表;
-use crate::atmosphere::table::transmittance_table::透過率表;
+use crate::atmosphere::table::多重散乱表::多重散乱表;
+use crate::atmosphere::table::透過率表::透過率表;
 use crate::atmosphere::{大気散乱媒体, 大気数学Error};
 
 use super::skyview_march::try_calc位相の組;

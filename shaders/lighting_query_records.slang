@@ -5,7 +5,7 @@
 // 形と束縛を1つのファイルへ置くと、コンピュートが取り込むだけで画素段専用の束縛先を宣言したことになる。
 // 局所光レコードとクラスタの区間は`local_light_records.slang`が別に持つ。材質のシェーダーがヘッダを読むために
 // 取り込んだだけで、光の並べ方とクラスタの生成方法まで名指しできることを避けるためである。
-// CPU側の正本は`crates/blitz_render/src/vulkan/lighting_query/`であり、並びの一致を単体テストが見る。
+// CPU側の正本は`crates/blitz_render/src/vulkan/照明問い合わせ資源/`であり、並びの一致を単体テストが見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 struct LightingQueryHeader

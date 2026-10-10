@@ -4,7 +4,7 @@ use ash::vk;
 
 use super::{深度バッファ, 深度形式};
 use crate::error::レンダラーError;
-use crate::gpu_memory_stats::GPUメモリ用途;
+use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<深度バッファ, レンダラーError> {

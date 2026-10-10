@@ -8,7 +8,7 @@
 
 use blitz_game::移動状態;
 use blitz_math::大域ワールド位置;
-use blitz_render::frame_input::動く個体の大域の位置と向きの指定;
+use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 
 use super::contract::{この描画のカメラの入力, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 描画供給, 移動とカメラの計器, 表示距離の指示, 読込済みチャンクの形の出どころ};
 use super::世界の形のポート::エンジンの問い合わせを包んだ世界の形を尋ねる口;

@@ -6,12 +6,12 @@ use blitz_math::{クリップ, メートル, ワールド, 位置, 変換, 大�
 
 use super::band::距離区分番号;
 use super::camera_frustum::カメラ視錐台;
-use super::cascade_set::多段;
+use super::多段def::多段;
 use super::resolution::影の一辺解像度;
 use super::settings::多段設定;
-use super::texel_density::影の解像度密度;
+use super::影の解像度密度def::影の解像度密度;
 use super::{bounding, ortho, snap, split, 距離区分数};
-use crate::lighting_input::{ライティング入力Error, 影入力, 方向光入力};
+use crate::ライティング入力def::{ライティング入力Error, 影入力, 方向光入力};
 
 pub(crate) fn try_多段を組み立てる(
     方向光: 方向光入力, 格子の基準点: 大域ワールド位置, カメラ大域原点: 大域ワールド位置, カメラ相対ビュー射影: 変換<ワールド, クリップ>, 設定: 多段設定

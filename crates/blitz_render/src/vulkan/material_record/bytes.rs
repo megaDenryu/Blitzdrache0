@@ -6,7 +6,7 @@
 //! 値の合計84バイトのままでは2件目以降の読み出し位置がずれる。
 
 use crate::material::地表層の数;
-use crate::vulkan::material_table::{世代内材質レコード, 材質テクスチャ役割};
+use crate::vulkan::材質資源表::{世代内材質レコード, 材質テクスチャ役割};
 
 pub(crate) const バイト長: usize = 96;
 

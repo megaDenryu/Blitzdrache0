@@ -4,7 +4,7 @@
 
 use thiserror::Error;
 
-use crate::ui_texture_id::UIテクスチャID;
+use crate::uiテクスチャ識別子::UIテクスチャID;
 
 /// UIテクスチャの一部の書き換えを受け付けられないときの失敗。
 ///

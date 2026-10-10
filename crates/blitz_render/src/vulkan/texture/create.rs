@@ -10,12 +10,12 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::texture_material::level_extent::calc縮小段数の上限;
-use crate::texture_material::{テクスチャ格納形式, テクスチャ素材};
-use crate::vulkan::gpu_environment::物理デバイス問い合わせ;
+use crate::テクスチャ素材def::縮小段の寸法::calc縮小段数の上限;
+use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ素材};
+use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-use super::{format_support, image, upload, view, テクスチャ, 画像を破棄する, 縮小段の有無};
+use super::{形式の対応, image, upload, view, テクスチャ, 画像を破棄する, 縮小段の有無};
 
 /// 縮小段をどう用意するかの3系統。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -31,7 +31,7 @@ pub(super) fn try_テクスチャを生成する(
 ) -> Result<テクスチャ, レンダラーError> {
     let 確保係 = 転送係.確保係();
     let device = 確保係.論理デバイス();
-    let 形式 = format_support::try_vulkan形式を選ぶ(素材.用途(), 素材.格納形式())?;
+    let 形式 = 形式の対応::try_vulkan形式を選ぶ(素材.用途(), 素材.格納形式())?;
     let 積み方 = 縮小段の積み方を選ぶ(素材.格納形式(), 縮小段の有無);
     check機材の対応(問い合わせ, 形式, 積み方)?;
 
@@ -65,9 +65,9 @@ fn 縮小段の積み方を選ぶ(格納形式: テクスチャ格納形式, 縮
 /// blitへ対応しない機材を拒むことになる。
 fn check機材の対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format, 積み方: 縮小段の積み方) -> Result<(), レンダラーError> {
     match 積み方 {
-        縮小段の積み方::原寸の転送とGPUのblit => format_support::check_blitフィルタ対応(問い合わせ, 形式),
-        縮小段の積み方::全段の転送 => format_support::checkブロック圧縮の標本化と転送先の対応(問い合わせ, 形式),
-        縮小段の積み方::原寸だけの転送 => format_support::check原寸だけの画像の標本化と転送先の対応(問い合わせ, 形式),
+        縮小段の積み方::原寸の転送とGPUのblit => 形式の対応::check_blitフィルタ対応(問い合わせ, 形式),
+        縮小段の積み方::全段の転送 => 形式の対応::checkブロック圧縮の標本化と転送先の対応(問い合わせ, 形式),
+        縮小段の積み方::原寸だけの転送 => 形式の対応::check原寸だけの画像の標本化と転送先の対応(問い合わせ, 形式),
     }
 }
 

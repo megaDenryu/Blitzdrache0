@@ -3,7 +3,7 @@
 //! 光学的深さは成分ごとの「消散係数 × 光学距離」の総和であり、透過率はBeer-Lambertの法則により
 //! その負の指数になる。成分ごとに光学距離を1回だけ積分し、3チャネルへは係数を掛けるだけにする。
 
-use super::optical_length::上端までの光学距離の生値;
+use super::光学距離::上端までの光学距離の生値;
 use crate::atmosphere::narrowing;
 use crate::atmosphere::{大気内観測点, 天頂余弦, 積分標本数, 透過率RGB};
 

@@ -1,8 +1,8 @@
 //! パス宣言: 読み/書きするリソースと種別、実際にGPU命令をコマンドバッファへ積むクロージャ。
 //! 参照: `_doc/設計/レンダーグラフ.md`「パス」。
 
-use super::clear_spec::クリア指定;
-use super::color_attachments::カラー添付列;
+use super::クリア指定def::クリア指定;
+use super::カラー添付列def::カラー添付列;
 use super::context::GPU命令の積み先と宣言済み資源の取り出し口;
 use super::depth_attachment::深度アタッチメント;
 use super::handle::画像ハンドル;

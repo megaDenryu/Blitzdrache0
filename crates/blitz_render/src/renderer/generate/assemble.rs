@@ -1,8 +1,8 @@
 //! 生成済みのコア資源とフレーム資源をレンダラーの所有フィールドへ移す。
 
-use super::core_setup::コア資源;
-use super::frame_resources::フレーム資源;
-use crate::frame_composition::フレーム構成;
+use super::コア資源::コア資源;
+use super::フレーム資源::フレーム資源;
+use crate::フレーム構成def::フレーム構成;
 use crate::renderer::レンダラー;
 
 pub(super) fn レンダラーを組み立てる(コア: コア資源, 資源: フレーム資源, フレーム構成: フレーム構成) -> レンダラー {
@@ -26,7 +26,7 @@ pub(super) fn レンダラーを組み立てる(コア: コア資源, 資源: �
         粒子: 資源.粒子,
         gpu計測: 資源.gpu計測,
         cpu区間計測: None,
-        生成パス数の記録: crate::renderer::pass_tally::生成パス数の記録一式::new(),
+        生成パス数の記録: crate::renderer::生成パス数の集計::生成パス数の記録一式::new(),
         実表示計測: コア.実表示計測,
         ui一式: 資源.ui一式,
         読み戻しバッファの置き場: crate::vulkan::readback::読み戻しバッファの置き場::default(),

@@ -3,11 +3,11 @@
 
 use ash::vk;
 
-use super::buffer_registry::バッファレジストリ;
+use super::バッファの登録簿::バッファレジストリ;
 use super::handle::{バッファハンドル, 画像ハンドル};
-use super::pass_resource_usage::パスリソース使用;
+use super::パスリソース使用::パスリソース使用;
 use super::registry::画像レジストリ;
-use crate::vulkan::command_sink::GPU命令の積み先;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 pub(crate) struct GPU命令の積み先と宣言済み資源の取り出し口<'a> {
     積み先: GPU命令の積み先<'a>,

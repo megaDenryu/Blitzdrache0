@@ -7,7 +7,7 @@
 //! (`subTexelPrecisionBits`)。零なら参照位置が画素の中心そのものになり、補間の重みが1と0に定まって参照した値が一意に決まる。
 //! 端数の位置で参照すると、CPU正本が置く重みとGPUの重みが最大で1/256食い違い、その差が写しの誤りより大きくなる。
 
-use blitz_render::local_visibility::{射影の復元, 画像の寸法};
+use blitz_render::局所可視性補正::{射影の復元, 画像の寸法};
 
 use value::{calc今のフレームの色, calc履歴の色};
 

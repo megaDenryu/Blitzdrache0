@@ -3,10 +3,10 @@
 
 use ash::vk;
 
-use super::memory_type::メモリの置き場;
+use super::メモリの置き場::メモリの置き場;
 use super::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::error::レンダラーError;
-use crate::gpu_memory_stats::GPUメモリ用途;
+use crate::gpuメモリ統計::GPUメモリ用途;
 
 impl GPU資源の確保係<'_> {
     /// GPUの中だけで読み書きするバッファを確保する。中身は呼び出し側が転送で書くまで未定義である。

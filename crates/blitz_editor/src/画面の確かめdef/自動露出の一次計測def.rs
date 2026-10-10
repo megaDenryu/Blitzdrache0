@@ -13,7 +13,7 @@ mod 観測の番号と区間def;
 
 use std::time::Duration;
 
-use blitz_render::auto_exposure::自動露出の観測;
+use blitz_render::自動露出::自動露出の観測;
 
 pub(crate) use 一次計測が答える観測def::{落ち着くまでの経過, 補正段の範囲};
 use 観測の一件def::観測の1件;

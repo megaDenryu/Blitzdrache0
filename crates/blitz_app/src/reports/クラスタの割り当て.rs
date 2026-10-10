@@ -4,7 +4,7 @@
 //! (`xtask/src/report_parse/line_read.rs`の`名前付きの数を読む`が読む形)。
 //! 行の文言を変えるときは`xtask/src/cluster_lights/assignment.rs`も同時に直す。
 
-use blitz_render::clustered_lighting::クラスタ選別の割り当て統計;
+use blitz_render::クラスタ多光源::クラスタ選別の割り当て統計;
 
 /// 語頭。検収の入口はこの語で行を見つける。
 const 語頭: &str = "クラスタ割り当て";

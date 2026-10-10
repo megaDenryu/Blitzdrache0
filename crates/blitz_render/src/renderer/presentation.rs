@@ -9,33 +9,36 @@
 //! ウィンドウの寸法の変更にスワップチェーンの作り直しが追いつく前の描画で起きるのは正常であり、射影の寸法を要求寸法として作り直しを求め、その描画を見送る。
 //! 同じ要求寸法で作り直しても揃わない描画が続いたら、見送り続けても描けないため型付きのエラーで返す。
 
+#[path = "presentation/lifecycle.rs"]
 mod lifecycle;
+#[path = "presentation/permit.rs"]
 mod permit;
+#[path = "presentation/state.rs"]
 mod state;
-#[path = "presentation/作り直しても揃わない描画の連続の定義.rs"]
-mod 作り直しても揃わない描画の連続の定義;
-#[path = "presentation/描画の始まりに行うことの定義.rs"]
-mod 描画の始まりに行うことの定義;
-#[path = "presentation/要求寸法への追従の状況の定義.rs"]
-mod 要求寸法への追従の状況の定義;
+#[path = "presentation/作り直しても揃わない描画の連続def.rs"]
+mod 作り直しても揃わない描画の連続def;
+#[path = "presentation/描画の始まりに行うことdef.rs"]
+mod 描画の始まりに行うことdef;
+#[path = "presentation/要求寸法への追従の状況def.rs"]
+mod 要求寸法への追従の状況def;
 
 use std::ops::ControlFlow;
 
 use ash::vk;
 
-use super::present_resources::提示資源;
-use crate::draw_result::見送り理由;
+use super::提示資源::提示資源;
+use crate::描画結果def::見送り理由;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法};
 use crate::vulkan::frame::取得結果;
-use crate::vulkan::gpu_environment::GPU環境;
+use crate::vulkan::gpu環境::GPU環境;
 use crate::vulkan::readback::読み戻し対象;
-use 作り直しても揃わない描画の連続の定義::収束しないことのエラーを作る;
-use 要求寸法への追従の状況の定義::{全面の射影の寸法の食い違いを受けた結果, 描画の始まりを受けた結果, 要求寸法への追従の状況};
+use 作り直しても揃わない描画の連続def::収束しないことのエラーを作る;
+use 要求寸法への追従の状況def::{全面の射影の寸法の食い違いを受けた結果, 描画の始まりを受けた結果, 要求寸法への追従の状況};
 
 pub(super) use permit::{取得済み提示, 描画許可};
 pub(super) use state::提示状態;
-pub(super) use 描画の始まりに行うことの定義::描画の始まりに行うこと;
+pub(super) use 描画の始まりに行うことdef::描画の始まりに行うこと;
 
 pub(super) struct 提示 {
     資源: 提示資源,

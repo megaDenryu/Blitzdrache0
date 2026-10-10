@@ -1,15 +1,15 @@
 //! レンダラー生成に必要なシェーダーの束。個別引数の列挙をやめ、シェーダーの追加
 //! (M7の明るさの圧縮等)で公開APIのシグネチャが伸び続けることを防ぐ(判断38)。
 
-use crate::auto_exposure::自動露出のシェーダー;
-use crate::cloth_shader_set::布シェーダー;
-use crate::compute_shader::コンピュートシェーダー;
-use crate::distant_environment::遠方環境のシェーダー;
-use crate::indirect_lighting::契約別のシーン描画シェーダー;
-use crate::local_visibility::局所可視性のシェーダー;
-use crate::particle_shader_set::粒子シェーダー;
-use crate::shader_set::シェーダー一式;
-use crate::temporal_reconstruction::時間再構成のシェーダー;
+use crate::自動露出::自動露出のシェーダー;
+use crate::布シェーダーdef::布シェーダー;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
+use crate::遠方環境::遠方環境のシェーダー;
+use crate::間接照明::契約別のシーン描画シェーダー;
+use crate::局所可視性補正::局所可視性のシェーダー;
+use crate::粒子シェーダーdef::粒子シェーダー;
+use crate::シェーダーの組::シェーダー一式;
+use crate::時間再構成::時間再構成のシェーダー;
 
 /// 大気のベイク済み画像を焼くコンピュートシェーダー。フレーム構成に空の処理位置があるときだけパイプラインが作られる。
 /// ベイク済み画像の枚数ぶんのエントリを1つの束にするのは、生成の順序と依存が枚数の間で決まっており、

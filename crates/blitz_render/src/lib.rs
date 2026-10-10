@@ -1,107 +1,153 @@
 //! レンダーグラフ + リソースシステム。エンジン中核の型安全層。責務: Vulkan(ash) の unsafe を内部に封じ込め、上位層には安全な型を公開する。注意: 公開APIに ash の型（vk::* やハンドル）を露出してはならない。
 pub mod atmosphere;
-pub mod atmosphere_lut_input;
-pub mod atmosphere_lut_probe;
-pub mod auto_exposure;
+#[path = "大気のベイク済み画像の入力.rs"]
+pub mod 大気のベイク済み画像の入力;
+#[path = "大気のベイク済み画像の読み戻し.rs"]
+pub mod 大気のベイク済み画像の読み戻し;
+#[path = "自動露出.rs"]
+pub mod 自動露出;
 pub mod cascade;
-mod clear_color;
-pub mod cloth_material;
-mod cloth_shader_set;
-pub mod clustered_lighting;
-mod compute_shader;
-pub mod cube_image;
-mod descriptor_indexing_limits;
-pub mod distant_environment;
+#[path = "クリアカラーdef.rs"]
+mod クリアカラーdef;
+#[path = "布素材def.rs"]
+pub mod 布素材def;
+#[path = "布シェーダーdef.rs"]
+mod 布シェーダーdef;
+#[path = "クラスタ多光源.rs"]
+pub mod クラスタ多光源;
+#[path = "コンピュートシェーダーdef.rs"]
+mod コンピュートシェーダーdef;
+#[path = "立方体画像.rs"]
+pub mod 立方体画像;
+#[path = "ディスクリプタ索引上限def.rs"]
+mod ディスクリプタ索引上限def;
+#[path = "遠方環境.rs"]
+pub mod 遠方環境;
 mod draw_bundle_id;
-mod draw_result;
+#[path = "描画結果def.rs"]
+mod 描画結果def;
 mod error;
 mod extent;
-mod frame_composition;
-pub mod frame_input;
-mod frame_lighting;
-mod gpu_memory_stats;
-pub mod gpu_pass_timing;
-pub mod indirect_lighting;
-mod lighting_input;
+#[path = "フレーム構成def.rs"]
+mod フレーム構成def;
+#[path = "フレーム描画入力def.rs"]
+pub mod フレーム描画入力def;
+#[path = "フレーム照明入力.rs"]
+mod フレーム照明入力;
+#[path = "gpuメモリ統計.rs"]
+mod gpuメモリ統計;
+#[path = "パス時間の分布.rs"]
+pub mod パス時間の分布;
+#[path = "間接照明.rs"]
+pub mod 間接照明;
+#[path = "ライティング入力def.rs"]
+mod ライティング入力def;
 #[cfg(test)]
-mod lighting_input_tests;
-pub mod local_visibility;
-mod lod_mesh;
+#[path = "ライティング入力tests.rs"]
+mod ライティング入力tests;
+#[path = "局所可視性補正.rs"]
+pub mod 局所可視性補正;
+#[path = "詳細段のメッシュ.rs"]
+mod 詳細段のメッシュ;
 mod material;
-mod material_table_summary;
+#[path = "材質資源表の要約def.rs"]
+mod 材質資源表の要約def;
 mod numeric;
-mod particle_material;
-mod particle_shader_set;
+#[path = "粒子素材def.rs"]
+mod 粒子素材def;
+#[path = "粒子シェーダーdef.rs"]
+mod 粒子シェーダーdef;
 mod pbr_material;
-pub mod point_light_shadow;
-mod present_display;
-mod readback_image;
-mod render_object_material;
-mod render_scene_material;
+#[path = "点光源の影.rs"]
+pub mod 点光源の影;
+#[path = "実表示時刻計測.rs"]
+mod 実表示時刻計測;
+#[path = "読み戻し画像def.rs"]
+mod 読み戻し画像def;
+#[path = "描画対象素材def.rs"]
+mod 描画対象素材def;
+#[path = "描画シーン素材def.rs"]
+mod 描画シーン素材def;
 mod renderer;
 mod shader_bundle;
-mod shader_set;
-mod skin_mesh;
-pub mod temporal_reconstruction;
-mod terrain_detail;
-mod texture_material;
-mod ui_draw_data;
-mod ui_mesh;
-mod ui_scissor;
-mod ui_texture_id;
-mod ui_texture_material;
-mod ui_vertex;
-#[path = "uiテクスチャの補間の定義.rs"]
-mod uiテクスチャの補間の定義;
-mod validation_counter;
+#[path = "シェーダーの組.rs"]
+mod シェーダーの組;
+#[path = "スキンメッシュ素材def.rs"]
+mod スキンメッシュ素材def;
+#[path = "時間再構成.rs"]
+pub mod 時間再構成;
+#[path = "地形の詳細段.rs"]
+mod 地形の詳細段;
+#[path = "テクスチャ素材def.rs"]
+mod テクスチャ素材def;
+#[path = "ui描画データ.rs"]
+mod ui描画データ;
+#[path = "uiメッシュ.rs"]
+mod uiメッシュ;
+#[path = "ui切り取り枠.rs"]
+mod ui切り取り枠;
+#[path = "uiテクスチャ識別子.rs"]
+mod uiテクスチャ識別子;
+#[path = "uiテクスチャ素材.rs"]
+mod uiテクスチャ素材;
+#[path = "ui頂点.rs"]
+mod ui頂点;
+#[path = "uiテクスチャの補間def.rs"]
+mod uiテクスチャの補間def;
+#[path = "検証カウンタdef.rs"]
+mod 検証カウンタdef;
 mod vertex;
-mod view_input;
-mod visible_instance_selection;
+#[path = "描画視点def.rs"]
+mod 描画視点def;
+#[path = "可視個体の選別.rs"]
+mod 可視個体の選別;
 mod vulkan;
-mod vulkan_failure;
-pub mod xpbd_solver_bench_probe;
-#[path = "提示の方式の定義.rs"]
-mod 提示の方式の定義;
-pub use clear_color::{クリアカラー, クリアカラーの生成Error};
-pub use cloth_material::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材の生成Error};
+#[path = "vulkan失敗コード.rs"]
+mod vulkan失敗コード;
+#[path = "xpbdソルバーの計測.rs"]
+pub mod xpbdソルバーの計測;
+#[path = "提示の方式def.rs"]
+mod 提示の方式def;
+pub use クリアカラーdef::{クリアカラー, クリアカラーの生成Error};
+pub use 布素材def::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材の生成Error};
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
-pub use draw_result::{UIだけの描画の結果, 描画結果, 見送り理由};
+pub use 描画結果def::{UIだけの描画の結果, 描画結果, 見送り理由};
 pub use error::{UIテクスチャの部分の書き換えError, レンダラーError, 布Error, 重ね描きError, 重みの画像の書き換えError, 頂点の書き換えError};
 pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成Error};
 pub use extent::{寸法を決めたシーンを描く場所, 提示の寸法, 提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置, 正規化装置座標でのカーソルの位置};
-pub use frame_composition::{フレームの処理位置, フレーム構成, フレーム構成の生成Error, 深度プリパス方式};
-pub use frame_input::{フレーム描画入力, 布の進める刻み数, 布フレーム入力, 空入力, 空入力の材料, 空入力の生成Error};
-pub use frame_input::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面, 重ね描きの色, 重ね描きの頂点};
-pub use gpu_memory_stats::{GPUメモリ用途, GPUメモリ用途別確保量, GPUメモリ統計};
-pub use lighting_input::{ライティング入力, ライティング入力Error, 光強度, 光色, 影の落ち方};
-pub use lighting_input::{局所光源列, 影入力, 影正射影範囲, 方向光入力, 点光源の可視性, 点光源入力, 環境光係数};
-pub use lod_mesh::{メッシュ素材, 詳細段メッシュ列};
+pub use フレーム構成def::{フレームの処理位置, フレーム構成, フレーム構成の生成Error, 深度プリパス方式};
+pub use フレーム描画入力def::{フレーム描画入力, 布の進める刻み数, 布フレーム入力, 空入力, 空入力の材料, 空入力の生成Error};
+pub use フレーム描画入力def::{重ね描きで1フレームに描ける頂点の数, 重ね描きの線と面, 重ね描きの色, 重ね描きの頂点};
+pub use gpuメモリ統計::{GPUメモリ用途, GPUメモリ用途別確保量, GPUメモリ統計};
+pub use ライティング入力def::{ライティング入力, ライティング入力Error, 光強度, 光色, 影の落ち方};
+pub use ライティング入力def::{局所光源列, 影入力, 影正射影範囲, 方向光入力, 点光源の可視性, 点光源入力, 環境光係数};
+pub use 詳細段のメッシュ::{メッシュ素材, 詳細段メッシュ列};
 pub use material::{マテリアル素材, 地表の層の重ね合わせ素材};
-pub use material_table_summary::材質資源表の要約;
-pub use particle_material::{粒子素材, 粒子素材の生成Error};
-pub use particle_shader_set::{粒子シェーダー, 粒子シェーダーError};
+pub use 材質資源表の要約def::材質資源表の要約;
+pub use 粒子素材def::{粒子素材, 粒子素材の生成Error};
+pub use 粒子シェーダーdef::{粒子シェーダー, 粒子シェーダーError};
 pub use pbr_material::{マテリアル素材Error, 金属粗さPBR素材};
-pub use present_display::{実表示観測, 実表示計測状況, 実表示計測要求};
-pub use readback_image::{HDR読み戻し画像, 動きベクトル読み戻し画像, 読み戻し結果};
-pub use readback_image::{局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
-pub use render_object_material::{個体変換列, 描画対象素材, 材質スロット素材, 材質スロット素材一覧};
-pub use render_scene_material::{動く個体の宣言, 描画シーン素材, 重みの画像を書き換える描画対象の宣言, 頂点の原点からの距離の上限, 頂点を書き換える描画対象の宣言};
+pub use 実表示時刻計測::{実表示観測, 実表示計測状況, 実表示計測要求};
+pub use 読み戻し画像def::{HDR読み戻し画像, 動きベクトル読み戻し画像, 読み戻し結果};
+pub use 読み戻し画像def::{局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};
+pub use 描画対象素材def::{個体変換列, 描画対象素材, 材質スロット素材, 材質スロット素材一覧};
+pub use 描画シーン素材def::{動く個体の宣言, 描画シーン素材, 重みの画像を書き換える描画対象の宣言, 頂点の原点からの距離の上限, 頂点を書き換える描画対象の宣言};
 pub use renderer::{CPU区間時間, ウィンドウのハンドルの元, パス別描画発行, レンダラー, レンダラーの作り方, レンダラーの生成条件, 大気のベイク済み画像生成パス数の記録};
 pub use renderer::{描画発行内訳, 段別個体数, 点光源の影の記録内訳, 空中遠近合成の有無, 記録側の計数, 間接照明生成パス数の記録};
 pub use shader_bundle::{シェーダー束, 大気のベイク済み画像のシェーダー, 空シェーダー};
-pub use shader_set::{try_位置の不変装飾を付ける, シェーダーError, シェーダー一式, 位置の不変装飾Error};
-pub use skin_mesh::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
-pub use terrain_detail::{地形詳細段, 地形詳細段選択};
-pub use texture_material::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材の生成Error};
-pub use ui_scissor::UIシザー矩形px;
-pub use ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材の生成Error};
-pub use uiテクスチャの補間の定義::{UIテクスチャの補間, 画素の補間};
-pub use validation_counter::{検証カウンタ, 検証層の状況};
+pub use シェーダーの組::{try_位置の不変装飾を付ける, シェーダーError, シェーダー一式, 位置の不変装飾Error};
+pub use スキンメッシュ素材def::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
+pub use 地形の詳細段::{地形詳細段, 地形詳細段選択};
+pub use テクスチャ素材def::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材の生成Error};
+pub use ui切り取り枠::UIシザー矩形px;
+pub use uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材の生成Error};
+pub use uiテクスチャの補間def::{UIテクスチャの補間, 画素の補間};
+pub use 検証カウンタdef::{検証カウンタ, 検証層の状況};
 pub use vertex::頂点;
-pub use view_input::{ビュー射影の組, 描画視点, 描画視点一覧};
-pub use visible_instance_selection::{パス別描画範囲, 可視ID列Error, 可視ID列を読むパス数, 可視パス};
-pub use visible_instance_selection::{可視個体選択, 可視個体選択一覧, 段別描画範囲};
-pub use vulkan_failure::Vulkan失敗コード;
-pub use 提示の方式の定義::提示の方式;
-pub use {cloth_shader_set::布シェーダー, compute_shader::コンピュートシェーダー, descriptor_indexing_limits::ディスクリプタ索引上限};
-pub use {ui_draw_data::UI描画データ, ui_mesh::UIメッシュ, ui_texture_id::UIテクスチャID, ui_vertex::UI頂点};
+pub use 描画視点def::{ビュー射影の組, 描画視点, 描画視点一覧};
+pub use 可視個体の選別::{パス別描画範囲, 可視ID列Error, 可視ID列を読むパス数, 可視パス};
+pub use 可視個体の選別::{可視個体選択, 可視個体選択一覧, 段別描画範囲};
+pub use vulkan失敗コード::Vulkan失敗コード;
+pub use 提示の方式def::提示の方式;
+pub use {布シェーダーdef::布シェーダー, コンピュートシェーダーdef::コンピュートシェーダー, ディスクリプタ索引上限def::ディスクリプタ索引上限};
+pub use {ui描画データ::UI描画データ, uiメッシュ::UIメッシュ, uiテクスチャ識別子::UIテクスチャID, ui頂点::UI頂点};

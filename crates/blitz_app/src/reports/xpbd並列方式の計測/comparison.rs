@@ -2,7 +2,7 @@
 //! 判定はしない(許容差との比較はxtaskが持つ)。非有限値はそのまま最大差へ現れる(比較の前に落とさない)。
 
 use blitz_math::{メートル, ワールド, 位置};
-use blitz_render::xpbd_solver_bench_probe::XPBD計測の読み戻し;
+use blitz_render::xpbdソルバーの計測::XPBD計測の読み戻し;
 use blitz_sim::拘束グラフ::{拘束グラフの参照計算, 拘束違反の二乗平均平方根};
 
 use super::計測の題材def::計測の題材;

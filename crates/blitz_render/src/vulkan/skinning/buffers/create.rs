@@ -1,13 +1,14 @@
 //! スキニングバッファの生成手順。途中失敗時は確保済みのバッファを台帳で巻き戻す。
 
-mod attribute_bytes;
+#[path = "create/属性のバイト列.rs"]
+mod 属性のバイト列;
 
 use ash::vk;
 
-use self::attribute_bytes::to属性のバイト列;
+use self::属性のバイト列::to属性のバイト列;
 use super::スキニングバッファ;
 use crate::error::レンダラーError;
-use crate::skin_mesh::スキンメッシュ素材;
+use crate::スキンメッシュ素材def::スキンメッシュ素材;
 use crate::vertex::頂点;
 use crate::vulkan::allocator::巻き戻せる確保の台帳;
 use crate::vulkan::geometry::bytes;

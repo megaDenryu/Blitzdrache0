@@ -21,8 +21,8 @@ mod シーンビューの経路def;
 mod 経路が作る描画入力def;
 
 use blitz_appearance::見え方以外の描画入力;
-use blitz_render::frame_input::プリミティブ発行受け皿;
-use blitz_render::temporal_reconstruction::時間再構成方式;
+use blitz_render::フレーム描画入力def::プリミティブ発行受け皿;
+use blitz_render::時間再構成::時間再構成方式;
 use blitz_render::{クリアカラー, シーンの描画寸法, 可視個体選択一覧, 寸法を決めたシーンを描く場所};
 
 use super::試験の起動設定の作成::起動引数からスモーク実行の起動設定を作る;

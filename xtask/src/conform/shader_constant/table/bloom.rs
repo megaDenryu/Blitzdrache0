@@ -12,7 +12,7 @@
 
 use super::定数の組;
 
-const 段の正本: &str = "crates/blitz_render/src/vulkan/bloom_targets.rs";
+const 段の正本: &str = "crates/blitz_render/src/vulkan/光のにじみピラミッド.rs";
 const 段の写し: &str = "xtask/src/distant_view/judgment/bloom_footprint.rs";
 const 明るさの正本: &str = "shaders/bloom_filters.slang";
 const 明るさの写し: &str = "xtask/src/distant_view/judgment/bloom_source.rs";

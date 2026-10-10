@@ -6,7 +6,7 @@
 //! この表を参照する側がblitz_render内部の積分でなく、外部の空代表画素報告(CPU正本照合)だからである。
 
 use super::bilinear;
-use crate::atmosphere::mapping::unit_texel::単位位置からテクセル中心のuv;
+use crate::atmosphere::mapping::テクセルの単位位置::単位位置からテクセル中心のuv;
 use crate::atmosphere::{
     try_スカイビューのベイク済み画像を焼く, スカイビュー放射輝度RGB, スカイビュー観測条件, 多重散乱表, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表
 };

@@ -3,8 +3,8 @@
 use ash::vk;
 
 use super::{buffers, descriptor, params, pipelines, 布の資源};
-use crate::cloth_material::布素材;
-use crate::cloth_shader_set::布シェーダー;
+use crate::布素材def::布素材;
+use crate::布シェーダーdef::布シェーダー;
 use crate::error::レンダラーError;
 use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::transfer::ステージング経由の転送係;

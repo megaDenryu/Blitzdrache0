@@ -12,7 +12,7 @@ use blitz_engine::sky::atmosphere::大気媒体の物理定数;
 use blitz_engine::sky::{スカイビューキー, 放射輝度色, 遠方環境キー};
 use blitz_math::メートル;
 use blitz_render::atmosphere::天頂余弦;
-use blitz_render::distant_environment::input::遠方環境の生成指示;
+use blitz_render::遠方環境::input::遠方環境の生成指示;
 
 use super::遠方環境更新判定def::遠方環境更新判定;
 

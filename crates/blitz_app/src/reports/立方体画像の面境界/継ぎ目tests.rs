@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_render::cube_image::{立方体の全面, 立方体の面};
+use blitz_render::立方体画像::{立方体の全面, 立方体の面};
 
 use super::辺の対::{全ての辺, 相手側の辺, 辺の隣接面};
 

@@ -2,7 +2,7 @@
 // 返すのは再構成した法線、または面が定まらないという答えである。
 // 面が定まらない画素は呼び出し元が遮蔽なしへ退避する。輪郭では両隣が別の面に載り、どちらを選んでも
 // 実在しない面の法線が出るためである。
-// 注意: この組み立ては`crates/blitz_render/src/local_visibility/normal_reconstruction.rs`と
+// 注意: この組み立ては`crates/blitz_render/src/局所可視性補正/法線の再構成.rs`と
 // `view_direction.rs`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

@@ -6,7 +6,7 @@
 //!
 //! バイト列は`blitz_shader_spirv::シーン描画`が持つ。
 
-use blitz_render::indirect_lighting::契約別のシーン描画シェーダー;
+use blitz_render::間接照明::契約別のシーン描画シェーダー;
 use blitz_shader_spirv::シーン描画;
 
 use super::super::埋め込みシェーダーの組み立てError;

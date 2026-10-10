@@ -10,18 +10,18 @@
 
 use super::定数の組;
 
-const 容量の正本: &str = "crates/blitz_render/src/point_light_shadow/capacity.rs";
+const 容量の正本: &str = "crates/blitz_render/src/点光源の影/capacity.rs";
 const 確保量の写し: &str = "xtask/src/point_light_shadow/instrument_judgment.rs";
 
 pub(super) const 定数一覧: [定数の組; 4] = [
     定数の組 {
-        正本パス: "crates/blitz_render/src/point_light_shadow/projection_contract.rs",
+        正本パス: "crates/blitz_render/src/点光源の影/投影の契約def.rs",
         正本の前置き: "const 面の近面のメートル: f32 = ",
         写しパス: "shaders/point_light_shadow_projection.slang",
         写しの前置き: "static const float pointLightShadowNearPlaneMeters = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/point_light_shadow/depth_bias.rs",
+        正本パス: "crates/blitz_render/src/点光源の影/深度の偏り.rs",
         正本の前置き: "pub const 点光源の影の深度の偏りのメートル: f32 = ",
         写しパス: "shaders/point_light_shadow_sample.slang",
         写しの前置き: "static const float pointLightShadowDepthBiasMeters = ",

@@ -8,13 +8,13 @@
 //! 深度の焼き上げに使う射影は、そのフレームがGPUの即時定数へ押し込む値そのものである。別に組み立てると、
 //! 正本と写しの差に「与えた射影の違い」が混ざる。
 
-use blitz_render::local_visibility::{try_合成深度を焼く, try_局所可視度画像を焼く};
+use blitz_render::局所可視性補正::{try_合成深度を焼く, try_局所可視度画像を焼く};
 use blitz_render::{フレーム描画入力, 読み戻し結果};
 
 use crate::error::起動Error;
 use crate::reports::局所可視性::{self, 合成深度の形};
 use blitz_appearance::カメラ相対フレームの視点;
-use blitz_render::local_visibility::局所可視性の設定;
+use blitz_render::局所可視性補正::局所可視性の設定;
 use blitz_render::{レンダラー, 描画結果};
 
 /// 検収の経路の判定が局所可視性を選んだ描画で呼ぶ。どのフレームで走らせるかと補正の設定は`検収の起動設定`が決めて経路に載せる。
@@ -53,6 +53,6 @@ fn try_読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画�
 
 /// 局所可視性補正の入力の値域違反を描画側の失敗として運ぶ。形の寸法も画面の寸法も描画側が決めた値であり、
 /// アプリ層に固有の失敗ではない。
-fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性Error) -> 起動Error {
+fn 描画側の失敗へ写す(誤り: blitz_render::局所可視性補正::局所可視性Error) -> 起動Error {
     blitz_render::レンダラーError::from(誤り).into()
 }

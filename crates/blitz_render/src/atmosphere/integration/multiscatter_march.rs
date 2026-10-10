@@ -6,10 +6,10 @@
 //!
 //! 注意: この積分は`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
 
-use super::multiscatter_step::{区間の条件, 区間を積む, 地面の照り返しを足す};
+use super::多重散乱の区間を積む::{区間の条件, 区間を積む, 地面の照り返しを足す};
 use crate::atmosphere::geometry::intersect::最近の球交差距離;
 use crate::atmosphere::geometry::vector3::進む;
-use crate::atmosphere::table::transmittance_table::透過率表;
+use crate::atmosphere::table::透過率表::透過率表;
 use crate::atmosphere::大気散乱媒体;
 
 /// 経路を刻む区間の数。Hillaire 2020実装の多重散乱のベイク済み画像と同じ20区間を採る。

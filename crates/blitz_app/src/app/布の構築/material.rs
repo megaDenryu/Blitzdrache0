@@ -2,7 +2,7 @@
 //! 距離拘束と曲げ拘束は彩色で色ごとに並べ替えた順でバイト列にし、色の区間とラグランジュ乗数の初期値(距離と目標と曲げの合計)もここで揃える
 //! (レイアウトの契約は`blitz_sim::xpbd_gpu_layout`が持ち、blitz_renderは内容を検証する)。
 
-use blitz_render::cloth_material::{布の彩色の区間, 布素材の材料, 目標の更新対応};
+use blitz_render::布素材def::{布の彩色の区間, 布素材の材料, 目標の更新対応};
 use blitz_render::{布定数, 布素材};
 use blitz_sim::拘束グラフ::目標拘束のバッチ;
 use blitz_sim::{xpbd_gpu_layout, 布の彩色済み拘束, 布の物性, 布データ};

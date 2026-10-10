@@ -5,13 +5,13 @@
 //! それらの画像が次の3Dのフレームの始めに置かれている状態(`graph/initial_state.rs`)は、前の3Dのフレームが終えた状態のまま保たれる。
 //! 大気のベイク済み画像と間接照明の生成パスも積まないため、生成パスの本数は返さない。
 
-use super::{readback_pass, ui_pass};
+use super::{読み戻しパス, ui描画パス};
 use crate::extent::提示の寸法;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::frame::session::フレームのGPU命令を積むコマンドバッファ;
 use crate::vulkan::frame::types::読み戻しの待機;
 use crate::vulkan::frame::{UI描画入力, 画像とビュー};
-use crate::vulkan::gpu_timing::パスのクエリの対応;
+use crate::vulkan::パス別gpu計測::パスのクエリの対応;
 use crate::vulkan::graph;
 use crate::vulkan::readback::{読み戻しの書き込み先, 読み戻し対象};
 
@@ -46,14 +46,14 @@ impl<'材料> UIだけのフレームの記録の材料<'材料> {
     pub(crate) fn uiだけのフレームのグラフを組む(self) -> 組んだUIだけのフレームのグラフ<'材料> {
         let mut グラフ = graph::グラフ::new();
         let 提示画像 = グラフ.画像を登録する(self.提示画像.画像(), self.提示画像.ビュー(), graph::画像アスペクト::カラー, graph::取得直後の色画像状態(), self.提示の寸法.to_vulkanの範囲());
-        ui_pass::黒で消去してuiを描くパスを積む(&mut グラフ, 提示画像, self.ui入力, self.提示の寸法);
+        ui描画パス::黒で消去してuiを描くパスを積む(&mut グラフ, 提示画像, self.ui入力, self.提示の寸法);
         if let Some(書き込み先) = self.提示画像の読み戻し先 {
             assert_eq!(
                 グラフ.登録した画像の寸法(提示画像),
                 書き込み先.寸法(),
                 "提示画像の読み戻しバッファを用意した寸法が、提示画像をグラフへ登録した寸法と違う(どちらも同じ提示の寸法から読む不変条件が破れている)"
             );
-            グラフ.パスを積む(readback_pass::読み戻しパスを宣言する(提示画像, 書き込み先.バッファのハンドル(), 読み戻し対象::提示画像));
+            グラフ.パスを積む(読み戻しパス::読み戻しパスを宣言する(提示画像, 書き込み先.バッファのハンドル(), 読み戻し対象::提示画像));
         }
         グラフ.最終用途を宣言する(提示画像, graph::画像用途::提示);
         組んだUIだけのフレームのグラフ { グラフ }

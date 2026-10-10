@@ -4,11 +4,12 @@
 //! 作り直し(寸法の違う登録)と削除で外したテクスチャは、`device_wait_idle`で待たずに破棄待ちへ預け、進行中のフレームが使い終えてから捨てる。
 //! 外したテクスチャへの待っている書き換えは同時に捨てる。作り直した画像は登録の素材の全体から始まり、削除した画像はもう描かれないためである。
 
+#[path = "registry/create.rs"]
 mod create;
-#[path = "registry/uiテクスチャの破棄待ちの定義.rs"]
-mod uiテクスチャの破棄待ちの定義;
-#[path = "registry/登録したuiテクスチャの定義.rs"]
-mod 登録したuiテクスチャの定義;
+#[path = "registry/uiテクスチャの破棄待ちdef.rs"]
+mod uiテクスチャの破棄待ちdef;
+#[path = "registry/登録したuiテクスチャdef.rs"]
+mod 登録したuiテクスチャdef;
 
 use std::collections::HashMap;
 
@@ -17,15 +18,15 @@ use ash::vk;
 use super::descriptor::UIテクスチャのディスクリプタ資源;
 use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
 use crate::error::{UIテクスチャの部分の書き換えError, レンダラーError};
-use crate::ui_texture_id::UIテクスチャID;
-use crate::ui_texture_material::UIテクスチャ素材;
-use crate::uiテクスチャの補間の定義::UIテクスチャの補間;
+use crate::uiテクスチャ識別子::UIテクスチャID;
+use crate::uiテクスチャ素材::UIテクスチャ素材;
+use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use uiテクスチャの破棄待ちの定義::UIテクスチャの破棄待ち;
+use uiテクスチャの破棄待ちdef::UIテクスチャの破棄待ち;
 
-pub(crate) use 登録したuiテクスチャの定義::登録したUIテクスチャ;
+pub(crate) use 登録したuiテクスチャdef::登録したUIテクスチャ;
 
 pub(crate) struct UIテクスチャレジストリ {
     ディスクリプタ資源: UIテクスチャのディスクリプタ資源,

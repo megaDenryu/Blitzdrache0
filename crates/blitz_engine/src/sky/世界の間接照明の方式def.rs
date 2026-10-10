@@ -9,7 +9,7 @@
 //! レンダラーが構築するのは契約であり、その写しはこの型が1箇所で持つ。契約が成立するかどうかの判定も、
 //! 判定に要る「その世界が大気の媒体を持つか」を知っているこの境界だけが行える。
 
-use blitz_render::indirect_lighting::{照明問い合わせ契約, 間接照明契約Error};
+use blitz_render::間接照明::{照明問い合わせ契約, 間接照明契約Error};
 
 /// 世界が宣言する間接照明の供給元。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -7,7 +7,7 @@
 
 use blitz_engine::カメラ;
 use blitz_math::秒;
-use blitz_render::frame_input::プリミティブ発行受け皿;
+use blitz_render::フレーム描画入力def::プリミティブ発行受け皿;
 use blitz_render::{寸法を決めたシーンを描く場所, 描画結果};
 
 use super::経路が作る描画入力;

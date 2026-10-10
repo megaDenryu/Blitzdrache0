@@ -18,7 +18,7 @@
 //! `前回焼いた鍵`はまだ1度も焼いていないフレームでは`None`であり、最初のフレームが必ず4枚を焼く。
 
 use blitz_engine::sky::空中遠近キー;
-use blitz_render::atmosphere_lut_input::大気のベイク済み画像の生成指示;
+use blitz_render::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 
 pub(crate) struct 大気更新判定 {
     前回焼いた鍵: Option<空中遠近キー>, // 直近に焼き、そのフレームが提示へ到達したときの鍵

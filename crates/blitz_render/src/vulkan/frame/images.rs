@@ -1,18 +1,18 @@
 //! 1フレームの描画先・参照画像の束。record層への引数肥大化を防ぐ(判断38で導入)。
 //! シーンの描画寸法で確保した画像は`フレームへ貸す中間画像`の1つのフィールドにまとめてある。
 
-#[path = "images/hdr中間画像と光のにじみ画像の定義.rs"]
-mod hdr中間画像と光のにじみ画像の定義;
-#[path = "images/フレームへ貸す中間画像の定義.rs"]
-mod フレームへ貸す中間画像の定義;
-#[path = "images/画像とビューの定義.rs"]
-mod 画像とビューの定義;
+#[path = "images/hdr中間画像と光のにじみ画像def.rs"]
+mod hdr中間画像と光のにじみ画像def;
+#[path = "images/フレームへ貸す中間画像def.rs"]
+mod フレームへ貸す中間画像def;
+#[path = "images/画像とビューdef.rs"]
+mod 画像とビューdef;
 
 use ash::vk;
 
-pub(crate) use hdr中間画像と光のにじみ画像の定義::HDR中間画像と光のにじみ画像;
-pub(crate) use フレームへ貸す中間画像の定義::フレームへ貸す中間画像;
-pub(crate) use 画像とビューの定義::画像とビュー;
+pub(crate) use hdr中間画像と光のにじみ画像def::HDR中間画像と光のにじみ画像;
+pub(crate) use フレームへ貸す中間画像def::フレームへ貸す中間画像;
+pub(crate) use 画像とビューdef::画像とビュー;
 
 /// 1フレームの描画先と参照先の画像をまとめた束。
 ///

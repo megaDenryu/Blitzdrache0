@@ -1,7 +1,7 @@
 // 単位ベクトル1本から正規直交の接基底2本を組む。分岐で上方向を選ぶ素朴な組み方を採らないのは、
 // 法線が上方向と平行になる極で外積が0へ潰れ、その近くで基底が跳ねるためである。
 // 使うのはDuffらの方法であり、法線の第三成分の符号だけで場合が分かれ、どの向きでも分母が1以上に保たれる。
-// 注意: この組み方は`crates/blitz_render/src/distant_environment/derived/tangent_basis.rs`の写しである。正本はRust側にある。
+// 注意: この組み方は`crates/blitz_render/src/遠方環境/derived/接基底.rs`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 struct TangentBasis

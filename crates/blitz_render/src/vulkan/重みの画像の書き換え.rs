@@ -12,7 +12,7 @@
 use ash::vk;
 
 use crate::vulkan::graph;
-use crate::vulkan::material_table::書き換える重みの画像;
+use crate::vulkan::材質資源表::書き換える重みの画像;
 
 const パス名: &str = "地表の層の重みの書き換え";
 

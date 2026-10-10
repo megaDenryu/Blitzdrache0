@@ -24,25 +24,25 @@ pub(super) const 接点一覧: [接点; 7] = [
     接点 {
         契約: &光源影深度,
         項目: "方向光の書込比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/shadow_pipeline/assemble.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef/assemble.rs",
         期待する文字列: "depth_compare_op(vk::CompareOp::LESS)",
     },
     接点 {
         契約: &光源影深度,
         項目: "点光源の書込比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/point_light_shadow_pipeline/assemble.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/点光源の影のパイプラインdef/assemble.rs",
         期待する文字列: "depth_compare_op(vk::CompareOp::LESS)",
     },
     接点 {
         契約: &光源影深度,
         項目: "方向光の標本比較",
-        パス: "crates/blitz_render/src/vulkan/shadow_map/sampler.rs",
+        パス: "crates/blitz_render/src/vulkan/シャドウマップ/sampler.rs",
         期待する文字列: "compare_op(vk::CompareOp::LESS_OR_EQUAL)",
     },
     接点 {
         契約: &光源影深度,
         項目: "点光源の標本比較",
-        パス: "crates/blitz_render/src/vulkan/point_light_shadow_map/sampler.rs",
+        パス: "crates/blitz_render/src/vulkan/点光源の影の立方体配列/sampler.rs",
         期待する文字列: "compare_op(vk::CompareOp::LESS_OR_EQUAL)",
     },
 ];

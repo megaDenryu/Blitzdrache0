@@ -1,6 +1,6 @@
 //! このモジュールは、シェーダー段を型で区別したまま受け取り、blitz_renderの組み立て境界でだけバイト列へ戻す。
 
-use blitz_render::indirect_lighting::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー, 契約別の描画シェーダー};
+use blitz_render::間接照明::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー, 契約別の描画シェーダー};
 use blitz_render::{コンピュートシェーダー, シェーダー一式, 粒子シェーダー};
 use blitz_shader_spirv::{コンピュートシェーダーのSPIRV, 画素段のSPIRV, 頂点段のSPIRV};
 

@@ -8,12 +8,12 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::待っている部分の書き換えの定義::待っている部分の書き換え;
+use super::待っている部分の書き換えdef::待っている部分の書き換え;
 use super::部分の転送のバリア;
-use super::部分の転送の定義::{UIテクスチャの部分の転送, 部分の転送を順に積む};
+use super::部分の転送def::{UIテクスチャの部分の転送, 部分の転送を順に積む};
 use crate::error::レンダラーError;
-use crate::ui_texture_id::UIテクスチャID;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::uiテクスチャ識別子::UIテクスチャID;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::ui::registry::登録したUIテクスチャ;
 

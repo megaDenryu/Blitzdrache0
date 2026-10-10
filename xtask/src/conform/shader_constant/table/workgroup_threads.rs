@@ -4,10 +4,10 @@
 
 use super::定数の組;
 
-const 大気の一辺の正本: &str = "crates/blitz_render/src/vulkan/atmosphere_lut/inputs/workgroup_count.rs";
+const 大気の一辺の正本: &str = "crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/計算の班数.rs";
 const 平面の一辺: &str = "const 平面の計算の班の一辺: u32 = ";
-const 派生表現の一辺の正本: &str = "crates/blitz_render/src/vulkan/derived_environment/inputs.rs";
-const 局所可視性の一辺の正本: &str = "crates/blitz_render/src/vulkan/frame/record/local_visibility_passes.rs";
+const 派生表現の一辺の正本: &str = "crates/blitz_render/src/vulkan/派生表現の資源/inputs.rs";
+const 局所可視性の一辺の正本: &str = "crates/blitz_render/src/vulkan/frame/record/局所可視性のパス.rs";
 const スレッド数の写しの前置き: &str = "static const uint threadsPerSide = ";
 
 pub(super) const 定数一覧: [定数の組; 12] = [
@@ -36,13 +36,13 @@ pub(super) const 定数一覧: [定数の組; 12] = [
         写しの前置き: スレッド数の写しの前置き,
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/frame/record/auto_exposure_passes.rs",
+        正本パス: "crates/blitz_render/src/vulkan/frame/record/自動露出のパス.rs",
         正本の前置き: "const 集計の班の一辺: u32 = ",
         写しパス: "shaders/auto_exposure_histogram.slang",
         写しの前置き: スレッド数の写しの前置き,
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/cluster_light_assignment/mod.rs",
+        正本パス: "crates/blitz_render/src/vulkan/クラスタ選別の資源.rs",
         正本の前置き: "const 班1つが受け持つセル数: u32 = ",
         写しパス: "shaders/cluster_light_assignment.slang",
         写しの前置き: "static const uint clusterAssignmentThreadsPerGroup = ",
@@ -66,7 +66,7 @@ pub(super) const 定数一覧: [定数の組; 12] = [
         写しの前置き: スレッド数の写しの前置き,
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/distant_environment/inputs.rs",
+        正本パス: "crates/blitz_render/src/vulkan/遠方環境の資源/inputs.rs",
         正本の前置き: "const 計算の班の一辺: u32 = ",
         写しパス: "shaders/distant_environment.slang",
         写しの前置き: スレッド数の写しの前置き,

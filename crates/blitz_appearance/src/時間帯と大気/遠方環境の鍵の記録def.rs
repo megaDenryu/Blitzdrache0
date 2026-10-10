@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「3-Ic-3bの実装」
 
 use blitz_engine::sky::遠方環境キー;
-use blitz_render::distant_environment::input::遠方環境の生成指示;
+use blitz_render::遠方環境::input::遠方環境の生成指示;
 
 /// 遠方環境更新判定が何を見て何を答えたかの記録。
 pub struct 遠方環境の鍵の記録 {

@@ -4,9 +4,9 @@
 use ash::vk;
 
 use super::registry::UIテクスチャレジストリ;
-use crate::ui_mesh::UIメッシュ;
-use crate::ui_scissor::UIシザー矩形px;
-use crate::ui_vertex::UI頂点;
+use crate::uiメッシュ::UIメッシュ;
+use crate::ui切り取り枠::UIシザー矩形px;
+use crate::ui頂点::UI頂点;
 use crate::vulkan;
 
 /// メッシュごとのディスクリプタセットは、メッシュが指すテクスチャをテクスチャ台帳から選ぶ。

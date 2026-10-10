@@ -9,13 +9,13 @@
 //! 一致はGPU読み戻し検査が代表テクセルで確かめる。
 
 use super::multiscatter_march::calc経路長;
-use super::multiscatter_step::地面の照り返しを足す;
+use super::多重散乱の区間を積む::地面の照り返しを足す;
 use super::skyview_step::{区間を積む, 視線の幾何};
 use crate::atmosphere::geometry::intersect::最近の球交差距離;
 use crate::atmosphere::geometry::vector3::{内積, 進む};
 use crate::atmosphere::narrowing;
-use crate::atmosphere::table::multiscatter_table::多重散乱表;
-use crate::atmosphere::table::transmittance_table::透過率表;
+use crate::atmosphere::table::多重散乱表::多重散乱表;
+use crate::atmosphere::table::透過率表::透過率表;
 use crate::atmosphere::{ミー位相関数, レイリー位相関数, 大気散乱媒体, 大気数学Error, 散乱角余弦};
 
 /// 視線の経路を刻む区間の数。Hillaire 2020実装のスカイビューのベイク済み画像と同じ30区間を採る。

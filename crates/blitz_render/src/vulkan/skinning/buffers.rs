@@ -2,6 +2,7 @@
 //! スキン行列(進行中フレーム2重、ホスト可視で毎フレーム書く)・スキン済み頂点(書き)。
 //! 生成手順は`create`にある。
 
+#[path = "buffers/create.rs"]
 mod create;
 
 use ash::vk;
@@ -9,7 +10,7 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(super) struct スキニングバッファ {
     レスト頂点: 専用メモリ付きバッファ,

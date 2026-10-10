@@ -3,7 +3,7 @@
 
 use thiserror::Error;
 
-use crate::frame_input::空入力の生成Error;
+use crate::フレーム描画入力def::空入力の生成Error;
 
 /// 空パス資源の有無とフレーム描画入力の空の有無が噛み合わないときの失敗。
 ///

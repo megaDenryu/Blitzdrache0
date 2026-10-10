@@ -9,7 +9,7 @@
 
 use blitz_engine::自動露出::{境界の線形輝度, 目標中間灰, 自動補正段の上下限, 露出の適応速度, 露出方式};
 use blitz_engine::sky::露出補正段;
-use blitz_render::auto_exposure::自動露出の設定;
+use blitz_render::自動露出::自動露出の設定;
 
 use super::空と照明と露出の方式;
 use super::露出倍率def::{露出倍率, 露出倍率Error};
@@ -46,10 +46,10 @@ impl 空と照明と露出の方式 {
     }
 }
 
-fn to描画側の露出方式(方式: 露出方式) -> blitz_render::auto_exposure::露出方式 {
+fn to描画側の露出方式(方式: 露出方式) -> blitz_render::自動露出::露出方式 {
     match 方式 {
-        露出方式::時刻別固定 => blitz_render::auto_exposure::露出方式::時刻別固定,
-        露出方式::ヒストグラム自動 { 芸術的バイアス } => blitz_render::auto_exposure::露出方式::ヒストグラム自動 {
+        露出方式::時刻別固定 => blitz_render::自動露出::露出方式::時刻別固定,
+        露出方式::ヒストグラム自動 { 芸術的バイアス } => blitz_render::自動露出::露出方式::ヒストグラム自動 {
             芸術的バイアスの補正段: 芸術的バイアス.値()
         },
     }

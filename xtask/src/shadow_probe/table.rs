@@ -10,7 +10,7 @@ use blitz_math::{パーセンタイル順位, 昇順に並べた標本List, 順�
 
 use super::record::一標本;
 
-/// この表が添字を選ぶ規則。GPU計器の窓(`crates/blitz_render/src/vulkan/gpu_timing/pass_time_window.rs`)と
+/// この表が添字を選ぶ規則。GPU計器の窓(`crates/blitz_render/src/vulkan/パス別gpu計測/pass_time_window.rs`)と
 /// 同じ規則を使い、表に並ぶ数と計器が報告する数を同じ求め方で揃える。
 const 添字を選ぶ規則: 順位から添字を選ぶ規則 = 順位から添字を選ぶ規則::最後の添字を基準にした切り上げ;
 

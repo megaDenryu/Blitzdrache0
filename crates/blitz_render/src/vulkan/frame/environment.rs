@@ -9,7 +9,7 @@ use ash::vk;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use crate::error::レンダラーError;
-use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
+use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 
 pub(crate) struct フレームの記録の実行環境 {
     device: ash::Device,

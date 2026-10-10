@@ -2,16 +2,18 @@
 //! 進行中フレーム数ぶん多重化し、容量不足時のみ作り直す(判断33)。
 //! スロット単体の確保・再確保ロジックは`slot`に委ねる。
 
+#[path = "geometry/bytes.rs"]
 mod bytes;
+#[path = "geometry/slot.rs"]
 mod slot;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::ui_vertex::UI頂点;
+use crate::ui頂点::UI頂点;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use slot::バッファスロット;
 
 pub(crate) struct UIジオメトリバッファ {

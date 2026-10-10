@@ -5,7 +5,7 @@ use ash::vk;
 use super::{select, スワップチェーン};
 use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
-use crate::提示の方式の定義::提示の方式;
+use crate::提示の方式def::提示の方式;
 
 #[allow(clippy::too_many_arguments)]
 pub(super) fn try_スワップチェーンを確保する(

@@ -3,7 +3,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::gpu_memory_stats::GPUメモリ用途;
+use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 幅: u32, 高さ: u32, 縮小段数: u32, 形式: vk::Format, 使い道: vk::ImageUsageFlags) -> Result<(vk::Image, vk::DeviceMemory), レンダラーError> {

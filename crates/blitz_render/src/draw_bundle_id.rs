@@ -5,16 +5,16 @@
 //! レンダラーは「同じ番号なら同じ束」という同一性だけを使う。番号の意味をレンダラーが知ると、
 //! 特定の絵の分割の決め方が描画レイヤーへ流れ込む(参照: `_doc/設計/機能配置の指針.md`「レイヤーの責務」)。
 
-#[path = "draw_bundle_id/描画対象の添字の定義.rs"]
-mod 描画対象の添字の定義;
-#[path = "draw_bundle_id/描画束の中の対象の定義.rs"]
-mod 描画束の中の対象の定義;
-#[path = "draw_bundle_id/描画束の影の出し方の定義.rs"]
-mod 描画束の影の出し方の定義;
+#[path = "draw_bundle_id/描画対象の添字def.rs"]
+mod 描画対象の添字def;
+#[path = "draw_bundle_id/描画束の中の対象def.rs"]
+mod 描画束の中の対象def;
+#[path = "draw_bundle_id/描画束の影の出し方def.rs"]
+mod 描画束の影の出し方def;
 
-pub use 描画対象の添字の定義::描画対象の添字;
-pub use 描画束の中の対象の定義::描画束の中の対象;
-pub use 描画束の影の出し方の定義::描画束の影の出し方;
+pub use 描画対象の添字def::描画対象の添字;
+pub use 描画束の中の対象def::描画束の中の対象;
+pub use 描画束の影の出し方def::描画束の影の出し方;
 
 /// 呼び出し元が決めた番号で束を区別する識別子。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

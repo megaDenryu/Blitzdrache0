@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「段階導入」「可視ID列の契約」
 
 use blitz_engine::プリミティブ描画項目::{プリミティブ描画項目, プリミティブ描画項目List};
-use blitz_render::frame_input::{プリミティブ描画発行, プリミティブ発行受け皿};
+use blitz_render::フレーム描画入力def::{プリミティブ描画発行, プリミティブ発行受け皿};
 use blitz_render::描画束ID;
 
 use crate::描画入力の変換Error;

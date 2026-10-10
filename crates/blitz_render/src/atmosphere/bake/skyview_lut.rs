@@ -12,8 +12,8 @@
 use crate::atmosphere::integration::skyview_march::try_視線を積分する;
 use crate::atmosphere::integration::skyview_step::視線の幾何;
 use crate::atmosphere::mapping::skyview_mapping::try_calcスカイビューのベイク済み画像の視線;
-use crate::atmosphere::mapping::unit_texel::端から端への単位位置;
-use crate::atmosphere::table::multiscatter_table::多重散乱表;
+use crate::atmosphere::mapping::テクセルの単位位置::端から端への単位位置;
+use crate::atmosphere::table::多重散乱表::多重散乱表;
 use crate::atmosphere::{スカイビュー放射輝度RGB, スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 大気数学Error, 透過率表};
 
 pub fn try_スカイビューのベイク済み画像のテクセル値(

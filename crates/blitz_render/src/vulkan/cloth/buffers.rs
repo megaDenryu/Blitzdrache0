@@ -2,12 +2,13 @@
 //! 布頂点(STORAGE|VERTEX)・インデックス・目標拘束の引数・目標位置・目標の更新対応・曲げ拘束の引数と、進行中フレーム2重の介入キュー・定数UBO(ホスト可視)。
 //! 静的な引数(拘束の引数・目標拘束の引数)と毎刻み書き換える状態(ラグランジュ乗数・目標位置)を同じバッファへ詰めない(判断9)。生成手順は`create`にある。
 
+#[path = "buffers/create.rs"]
 mod create;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(super) struct 布バッファ {
     pub(super) 粒子: 専用メモリ付きバッファ,

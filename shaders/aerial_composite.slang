@@ -2,7 +2,7 @@
 // もとのシーン色へ代表透過率を掛ける。掛け算はパイプラインのブレンド(src係数ONE・dst係数SRC_ALPHA)が行うため、
 // 画素段が返すのはRGBに太陽の放射照度を掛けた散乱、Aに代表透過率である。シーン色をテクスチャで読み直さない。
 // 深度がクリア値のままの画素を捨てるのは、そこを空パスが描くためである。両方が霞ませると空が二重に霞む。
-// 視線の向きも最遠距離も焼く側と同じ写像を通す。写像の正本は`crates/blitz_render/src/atmosphere/mapping/aerial_mapping.rs`であり、
+// 視線の向きも最遠距離も焼く側と同じ写像を通す。写像の正本は`crates/blitz_render/src/atmosphere/mapping/空中遠近ボリュームの写像.rs`であり、
 // 写しは`atmosphere_aerial_mapping`が持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 // 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「空中遠近ボリュームの刻みと積分」

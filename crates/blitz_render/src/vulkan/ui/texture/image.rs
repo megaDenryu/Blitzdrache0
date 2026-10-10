@@ -3,7 +3,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::gpu_memory_stats::GPUメモリ用途;
+use crate::gpuメモリ統計::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) const 形式: vk::Format = vk::Format::R8G8B8A8_UNORM;

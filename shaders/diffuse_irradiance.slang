@@ -1,7 +1,7 @@
 // 拡散照度の立方体画像の生成。テクセルが表す向きを法線として、遠方環境をLambert核で畳み込む。
 // 書き込む量は照度の積分そのものであり、反射率を円周率で割った係数は標準PBRの側が掛ける。
 // 余弦に比例した密度で標本するため、標本ごとの重みが円周率1つに畳まれる。
-// 注意: 数式の正本は`crates/blitz_render/src/distant_environment/derived/diffuse_irradiance.rs`にあり、ここはその写しである。
+// 注意: 数式の正本は`crates/blitz_render/src/遠方環境/derived/拡散照度.rs`にあり、ここはその写しである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import cube_face_mapping;

@@ -4,7 +4,7 @@
 
 use thiserror::Error;
 
-use crate::cloth_material::スキン頂点添字;
+use crate::布素材def::スキン頂点添字;
 
 #[derive(Debug, Error)]
 pub enum 布Error {

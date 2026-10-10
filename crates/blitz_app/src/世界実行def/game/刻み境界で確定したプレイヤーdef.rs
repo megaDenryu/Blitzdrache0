@@ -9,7 +9,7 @@
 
 use blitz_game::プレイヤーの位置と向き;
 use blitz_math::大域ワールド位置;
-use blitz_render::frame_input::読込時の向きから天頂軸まわりに回す角;
+use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
 use super::キツネの場所巡り::読込時の向き::世界での向きを読込時からの回転角へ写す;
 use crate::世界実行def::個体の識別子::エンティティID;

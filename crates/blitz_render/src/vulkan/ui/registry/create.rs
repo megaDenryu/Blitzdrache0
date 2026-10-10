@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use super::UIテクスチャレジストリ;
-use super::uiテクスチャの破棄待ちの定義::UIテクスチャの破棄待ち;
+use super::uiテクスチャの破棄待ちdef::UIテクスチャの破棄待ち;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::ui::descriptor::UIテクスチャのディスクリプタ資源;

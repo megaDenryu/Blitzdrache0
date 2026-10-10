@@ -2,7 +2,7 @@
 //! 自動露出と同じくホットリロードは非対応(ビルド時コンパイルのみ)であり、
 //! バイト列は`blitz_shader_spirv::局所可視性`が持つ。
 
-use blitz_render::local_visibility::局所可視性のシェーダー;
+use blitz_render::局所可視性補正::局所可視性のシェーダー;
 use blitz_shader_spirv::局所可視性;
 
 use super::埋め込みシェーダーの組み立てError;

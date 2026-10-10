@@ -6,8 +6,8 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::aspect::画像アスペクト;
-use super::buffer_registry::バッファレジストリ;
-use super::buffer_state::バッファ状態;
+use super::バッファの登録簿::バッファレジストリ;
+use super::バッファ状態::バッファ状態;
 use super::handle::{バッファハンドル, 画像ハンドル};
 use super::pass::パス宣言;
 use super::registry::画像レジストリ;

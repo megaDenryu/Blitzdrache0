@@ -5,7 +5,7 @@
 
 use ash::vk;
 
-use super::submit_outcome::送信後の結末;
+use super::送信後の結末def::送信後の結末;
 use super::types::読み戻しの待機;
 use super::{同期入力, 提示先};
 

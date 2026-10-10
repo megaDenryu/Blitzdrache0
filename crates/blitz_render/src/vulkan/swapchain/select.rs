@@ -4,7 +4,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
-use crate::提示の方式の定義::提示の方式;
+use crate::提示の方式def::提示の方式;
 
 pub(super) fn try_形式を選ぶ(候補一覧: &[vk::SurfaceFormatKHR]) -> Result<vk::SurfaceFormatKHR, レンダラーError> {
     let 優先形式 = 候補一覧.iter().find(|形式| 形式.format == vk::Format::B8G8R8A8_SRGB && 形式.color_space == vk::ColorSpaceKHR::SRGB_NONLINEAR);
@@ -41,7 +41,7 @@ mod tests {
     use ash::vk;
 
     use super::提示モードを選ぶ;
-    use crate::提示の方式の定義::提示の方式;
+    use crate::提示の方式def::提示の方式;
 
     #[test]
     fn 垂直同期を待つ方式はmailboxに対応していてもfifoを選ぶ() {

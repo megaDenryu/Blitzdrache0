@@ -8,9 +8,9 @@
 //! 段と面を選んで標本するため、期待値の側も同じ選び方を再現しなければ値が合わない。
 
 use blitz_render::atmosphere::{単位方向, 太陽相対フレーム};
-use blitz_render::cube_image::calc向きから面と面内位置;
-use blitz_render::distant_environment::consume::{calc垂直入射の反射率, calc拡散の取り分, calc粗さから縮小段の位置, calc粗さ対応の反射率, calc間接拡散の色, calc間接鏡面の色};
-use blitz_render::distant_environment::derived::鏡面畳込みの解像度;
+use blitz_render::立方体画像::calc向きから面と面内位置;
+use blitz_render::遠方環境::consume::{calc垂直入射の反射率, calc拡散の取り分, calc粗さから縮小段の位置, calc粗さ対応の反射率, calc間接拡散の色, calc間接鏡面の色};
+use blitz_render::遠方環境::derived::鏡面畳込みの解像度;
 
 use super::plates::板の宣言;
 use super::鏡面の参照::{注入した鏡面の色, 鏡面の参照先};
@@ -23,7 +23,7 @@ pub(super) struct 板の期待 {
 
 /// 期待値の計算に要る材料。引数の列が伸びるのを避けて1つに束ねる。
 pub(super) struct 期待の材料<'a> {
-    pub(super) 解析入力: &'a blitz_render::distant_environment::遠方環境の解析入力,
+    pub(super) 解析入力: &'a blitz_render::遠方環境::遠方環境の解析入力,
     pub(super) 鏡面の解像度: 鏡面畳込みの解像度,
     pub(super) 太陽方向: 単位方向,
 }

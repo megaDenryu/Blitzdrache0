@@ -1,7 +1,7 @@
 // 反射率積分表の生成。分割和の第2項を、横が法線と視線の余弦、縦が粗さの2次元の表へ焼く。
 // 第1成分は垂直入射の反射率に掛かる倍率、第2成分は反射率に依らず足す量である。
 // 表は大気にも時刻にも依らないため、レンダラーの生成時に1度だけ焼く。
-// 注意: 数式の正本は`crates/blitz_render/src/distant_environment/derived/brdf_integration.rs`と
+// 注意: 数式の正本は`crates/blitz_render/src/遠方環境/derived/brdf_integration.rs`と
 // `brdf_axis.rs`にあり、ここはその写しである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

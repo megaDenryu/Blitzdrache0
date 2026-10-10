@@ -7,7 +7,7 @@ use crate::report_parse::計数報告;
 
 /// テクスチャを1枚も持たない材質だけのシーンで常駐する画像の枚数。世代で共有する正準の既定テクスチャだけである。
 /// 白・平坦法線・中立金属粗さに、地表の層の重ね合わせが読む先頭の層だけの重みを足した4枚である
-/// (正本は`crates/blitz_render/src/vulkan/material_table/fallback_usage.rs`の`正準の既定テクスチャの用途::全用途`)。
+/// (正本は`crates/blitz_render/src/vulkan/材質資源表/fallback_usage.rs`の`正準の既定テクスチャの用途::全用途`)。
 const 正準の既定テクスチャの枚数: u64 = 4;
 const 材質のセット番号: usize = 2;
 const ジオメトリのセット番号: usize = 1;

@@ -5,15 +5,16 @@
 //! 転送だけでは送り元と受け皿が無い。別々の引数で運ばせると、受け渡しを頼む階層すべての署名にGPUの依存が2つ並ぶ。
 //! 検収だけが通る読み戻しの向きは`word_readback`が持つ。参照: _doc/計画/ユビキタス言語.md「操作サービス」
 
-mod word_readback;
+#[path = "staging/語列の読み戻し.rs"]
+mod 語列の読み戻し;
 
 use ash::vk;
 
 use super::転送実行環境;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 #[derive(Clone, Copy)]
 pub(crate) struct ステージング経由の転送係<'借用> {

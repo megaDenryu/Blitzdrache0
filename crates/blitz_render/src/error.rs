@@ -4,15 +4,23 @@
 mod cascade;
 mod cloth;
 mod conversions;
-pub(crate) mod device_requirement;
-mod frame_input_mismatch;
-mod generate_request;
-mod lighting_query;
-mod material_table;
-mod pipeline_ledger;
-mod renderer_error;
+#[path = "error/デバイス要件error.rs"]
+pub(crate) mod デバイス要件error;
+#[path = "error/フレーム入力不一致error.rs"]
+mod フレーム入力不一致error;
+#[path = "error/生成要求不一致error.rs"]
+mod 生成要求不一致error;
+#[path = "error/照明問い合わせの梱包error.rs"]
+mod 照明問い合わせの梱包error;
+#[path = "error/材質資源表error.rs"]
+mod 材質資源表error;
+#[path = "error/パイプライン台帳error.rs"]
+mod パイプライン台帳error;
+#[path = "error/レンダラーerror.rs"]
+mod レンダラーerror;
 mod sky;
-mod texture_format;
+#[path = "error/テクスチャ形式error.rs"]
+mod テクスチャ形式error;
 #[path = "error/uiテクスチャの部分の書き換え.rs"]
 mod uiテクスチャの部分の書き換え;
 #[path = "error/シーンの差し替え.rs"]
@@ -26,15 +34,15 @@ mod 頂点の書き換え;
 
 pub use cascade::多段Error;
 pub use cloth::布Error;
-pub use device_requirement::{ディスクリプタ索引機能項目, デバイス要件Error};
-pub use frame_input_mismatch::フレーム入力不一致Error;
-pub use generate_request::生成要求不一致Error;
-pub use lighting_query::照明問い合わせの梱包Error;
-pub use material_table::材質資源表Error;
-pub use pipeline_ledger::パイプライン台帳Error;
-pub use renderer_error::レンダラーError;
+pub use デバイス要件error::{ディスクリプタ索引機能項目, デバイス要件Error};
+pub use フレーム入力不一致error::フレーム入力不一致Error;
+pub use 生成要求不一致error::生成要求不一致Error;
+pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
+pub use 材質資源表error::材質資源表Error;
+pub use パイプライン台帳error::パイプライン台帳Error;
+pub use レンダラーerror::レンダラーError;
 pub use sky::空Error;
-pub use texture_format::テクスチャ形式Error;
+pub use テクスチャ形式error::テクスチャ形式Error;
 pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えError;
 pub use シーンの差し替え::シーンの書き換えError;
 pub use 重ね描きの失敗::重ね描きError;

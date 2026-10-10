@@ -1,6 +1,6 @@
 //! 計測するGPU計器の区間の一覧。担当するのは「どのパス名を何の役割の区間として読むか」だけである。
 //!
-//! 名前の正本は積む側にあり、`crates/blitz_render/src/vulkan/frame/record/pass_names.rs`が
+//! 名前の正本は積む側にあり、`crates/blitz_render/src/vulkan/frame/record/パスの名前.rs`が
 //! パス宣言と合成区間の宣言の両方へ同じ語を配っている。
 
 /// 深度プリパスを積む条件だけに立つ区間。

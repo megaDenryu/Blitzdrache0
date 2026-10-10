@@ -3,8 +3,8 @@
 
 use crate::露出倍率;
 use blitz_math::秒;
-use blitz_render::atmosphere_lut_input::大気のベイク済み画像の入力;
-use blitz_render::distant_environment::遠方環境の入力;
+use blitz_render::大気のベイク済み画像の入力::大気のベイク済み画像の入力;
+use blitz_render::遠方環境::遠方環境の入力;
 use blitz_render::{ライティング入力, 空入力};
 
 /// 同じ描画で集めた、ライティング・空・大気・遠方環境・露出・自動露出の経過秒。

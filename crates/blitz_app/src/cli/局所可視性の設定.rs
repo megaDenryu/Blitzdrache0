@@ -8,7 +8,7 @@
 
 use std::slice::Iter;
 
-use blitz_render::local_visibility::{局所可視度の上書き, 局所可視度の符号値};
+use blitz_render::局所可視性補正::{局所可視度の上書き, 局所可視度の符号値};
 
 use super::値の引数::try_次の値を読む;
 use super::起動引数の解析Error;

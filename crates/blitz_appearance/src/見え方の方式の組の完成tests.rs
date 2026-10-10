@@ -7,7 +7,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_render::temporal_reconstruction::時間再構成方式;
+use blitz_render::時間再構成::時間再構成方式;
 use blitz_render::深度プリパス方式;
 
 use crate::{フレームの組み立ての整合の確認Error, 見え方の方式の組};

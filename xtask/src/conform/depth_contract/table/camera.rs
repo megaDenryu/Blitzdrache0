@@ -18,7 +18,7 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "CPU局所可視性の消去",
-        パス: "crates/blitz_render/src/local_visibility/depth_image.rs",
+        パス: "crates/blitz_render/src/局所可視性補正/深度画像def.rs",
         期待する文字列: "pub const 深度の消去値: f32 = 0.0;",
     },
     接点 {

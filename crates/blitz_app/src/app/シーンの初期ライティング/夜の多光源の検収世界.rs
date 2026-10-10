@@ -16,7 +16,7 @@ mod 街灯の並び;
 mod 街灯の並びtests;
 
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
-use blitz_render::clustered_lighting::クラスタ多光源入力Error;
+use blitz_render::クラスタ多光源::クラスタ多光源入力Error;
 use blitz_render::{ライティング入力, ライティング入力Error, 光強度, 光色, 局所光源列, 影の落ち方, 影入力, 影正射影範囲, 方向光入力, 環境光係数};
 
 use crate::cli::{局所光の件数の起動指定, 影を落とす灯の件数の起動指定};

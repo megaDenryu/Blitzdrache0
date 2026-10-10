@@ -6,7 +6,7 @@
 
 use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use blitz_engine::{カタログ, シーンデータ, チャンク目録, 実行時シーンの内容};
-use blitz_render::indirect_lighting::契約別のシーン描画シェーダー;
+use blitz_render::間接照明::契約別のシーン描画シェーダー;
 
 use super::{シェーダーの再コンパイルError, 実行時アセット一式の再読込エラー};
 

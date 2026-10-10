@@ -5,7 +5,7 @@
 //! レンダラーへ渡す4本の束を組むのもここが持つ。3本の出どころがここであり、遠方環境の1本を足すだけで足りるためである。
 
 use blitz_design::M不変Data;
-use blitz_render::distant_environment::遠方環境のシェーダー;
+use blitz_render::遠方環境::遠方環境のシェーダー;
 use blitz_render::コンピュートシェーダー;
 use blitz_shader_spirv::派生表現;
 

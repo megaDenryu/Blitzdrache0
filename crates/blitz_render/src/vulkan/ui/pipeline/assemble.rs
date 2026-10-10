@@ -25,7 +25,7 @@ pub(super) fn try_uiパイプラインを組み立てる(
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(画素段エントリ名),
     ];
 
-    let (バインド記述, 属性記述一覧) = super::vertex_input::ui頂点のバインド記述と属性記述を組み立てる();
+    let (バインド記述, 属性記述一覧) = super::頂点入力::ui頂点のバインド記述と属性記述を組み立てる();
     let バインド記述一覧 = [バインド記述];
     let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default().vertex_binding_descriptions(&バインド記述一覧).vertex_attribute_descriptions(&属性記述一覧);
     let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);

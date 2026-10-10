@@ -13,7 +13,7 @@
 //! 隣り合う灯の輪が重なった場所と1件だけが届く場所を色で区別できない。
 
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
-use blitz_render::clustered_lighting::影響半径;
+use blitz_render::クラスタ多光源::影響半径;
 use blitz_render::{光強度, 光色, 点光源の可視性, 点光源入力};
 
 #[path = "街灯の並び/order.rs"]

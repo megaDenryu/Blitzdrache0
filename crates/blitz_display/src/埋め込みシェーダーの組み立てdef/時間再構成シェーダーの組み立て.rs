@@ -2,7 +2,7 @@
 //! 明るさの圧縮と同じくホットリロードは非対応(ビルド時コンパイルのみ)であり、
 //! バイト列は`blitz_shader_spirv::時間再構成`が持つ。
 
-use blitz_render::temporal_reconstruction::時間再構成のシェーダー;
+use blitz_render::時間再構成::時間再構成のシェーダー;
 use blitz_shader_spirv::時間再構成;
 
 use super::埋め込みシェーダーの組み立てError;

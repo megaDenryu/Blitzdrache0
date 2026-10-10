@@ -9,9 +9,9 @@ use ash::vk;
 use super::validation;
 use super::ウィンドウなし実行GPU環境;
 use crate::error::レンダラーError;
-use crate::validation_counter::検証カウンタ;
-use crate::vulkan::tracked_device::GPUデバイス;
-use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
+use crate::検証カウンタdef::検証カウンタ;
+use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 
 /// インスタンスから作る論理デバイス側の一式。生成の途中で失敗したときにインスタンスを別に片付けられるよう、
 /// インスタンスとは別の組で返す。

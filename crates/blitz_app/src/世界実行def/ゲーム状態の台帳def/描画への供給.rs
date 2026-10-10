@@ -6,7 +6,7 @@
 //! 参照: `_doc/設計/時間の規律.md`「判断6」。
 
 use blitz_math::大域ワールド位置;
-use blitz_render::frame_input::動く個体の大域の位置と向きの指定;
+use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 
 use super::ゲーム状態の台帳;
 use crate::app::描画補間の割合;

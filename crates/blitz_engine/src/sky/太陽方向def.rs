@@ -2,7 +2,7 @@
 
 use blitz_math::ラジアン;
 use blitz_render::atmosphere::{単位方向, 天頂余弦};
-use blitz_render::distant_environment::ワールドの太陽方向;
+use blitz_render::遠方環境::ワールドの太陽方向;
 
 use super::天空状態の計算Error;
 

@@ -1,6 +1,6 @@
 // ハンマーズリー列の1標本。疑似乱数でなくこの列を使うのは、同じ条件で焼けば必ず同じ画素が出ることを
 // 保証するためである。焼き直すかどうかを鍵の比較で決める設計は「同じ鍵なら同じ結果」に依存する。
-// 注意: この列は`crates/blitz_render/src/distant_environment/derived/hammersley.rs`の写しである。正本はRust側にある。
+// 注意: この列は`crates/blitz_render/src/遠方環境/derived/hammersley.rs`の写しである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 // 2の32乗の逆数。ビットを逆順に読み替えた整数へ掛けると単位区間の中の値になる。

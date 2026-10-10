@@ -12,37 +12,37 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "色描画の近い比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/color_pass_depth.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/色パスの深度状態def.rs",
         期待する文字列: "Self::より近いものを描いて書く => vk::CompareOp::GREATER",
     },
     接点 {
         契約: &カメラ深度,
         項目: "色描画の同値込み比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/color_pass_depth.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/色パスの深度状態def.rs",
         期待する文字列: "Self::近いか同値を描いて書く => vk::CompareOp::GREATER_OR_EQUAL",
     },
     接点 {
         契約: &カメラ深度,
         項目: "色描画の等値比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/color_pass_depth.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/色パスの深度状態def.rs",
         期待する文字列: "Self::等値だけを描いて書かない => vk::CompareOp::EQUAL",
     },
     接点 {
         契約: &カメラ深度,
         項目: "粒子の比較",
-        パス: "crates/blitz_render/src/vulkan/particles/draw_pipeline/assemble.rs",
+        パス: "crates/blitz_render/src/vulkan/particles/粒子描画パイプラインdef/assemble.rs",
         期待する文字列: "depth_compare_op(vk::CompareOp::GREATER_OR_EQUAL)",
     },
     接点 {
         契約: &カメラ深度,
         項目: "空の比較",
-        パス: "crates/blitz_render/src/vulkan/pipeline/sky_pipeline/assemble.rs",
+        パス: "crates/blitz_render/src/vulkan/pipeline/空パイプラインdef/assemble.rs",
         期待する文字列: "depth_compare_op(vk::CompareOp::EQUAL)",
     },
     接点 {
         契約: &カメラ深度,
         項目: "CPU奥行き復元",
-        パス: "crates/blitz_render/src/local_visibility/projection.rs",
+        パス: "crates/blitz_render/src/局所可視性補正/projection.rs",
         期待する文字列: "近 + 深度 * (遠 - 近)",
     },
     接点 {

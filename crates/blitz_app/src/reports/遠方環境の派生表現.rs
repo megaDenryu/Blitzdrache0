@@ -24,7 +24,7 @@ mod slices;
 #[path = "遠方環境の派生表現/statistics.rs"]
 mod statistics;
 
-use blitz_render::distant_environment::derived::{try_定数の遠方環境, try_方向性の強い遠方環境, 立方体画像の一辺, 遠方環境の内容};
+use blitz_render::遠方環境::derived::{try_定数の遠方環境, try_方向性の強い遠方環境, 立方体画像の一辺, 遠方環境の内容};
 use 報告error::派生表現の報告Error;
 use std::process::ExitCode;
 
@@ -73,7 +73,7 @@ fn try_丸めた環境(環境: &遠方環境の内容) -> Result<遠方環境の
     Ok(環境.try_半精度へ丸める()?)
 }
 
-fn 最詳細段(解像度: bake::検査する解像度) -> blitz_render::distant_environment::derived::粗さ段 {
+fn 最詳細段(解像度: bake::検査する解像度) -> blitz_render::遠方環境::derived::粗さ段 {
     let 全段 = 解像度.鏡面畳込み.全段();
     let Some(&段) = 全段.first() else {
         panic!("鏡面畳込みの解像度が段を1つも持たない");

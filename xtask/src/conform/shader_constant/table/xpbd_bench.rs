@@ -3,7 +3,7 @@
 
 use super::定数の組;
 
-const 班の正本: &str = "crates/blitz_render/src/vulkan/xpbd_bench/passes/dispatch.rs";
+const 班の正本: &str = "crates/blitz_render/src/vulkan/xpbd計測の資源/passes/dispatch.rs";
 const 班の前置き: &str = "const 班のスレッド数: u32 = ";
 const スレッド数の写しの前置き: &str = "static const uint threadsPerGroup = ";
 

@@ -8,7 +8,7 @@ use super::target::読み戻し対象;
 use super::読み戻しの書き込み先;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(crate) struct 読み戻しバッファ {
     バッファ: 専用メモリ付きバッファ,

@@ -87,7 +87,7 @@ pub(crate) enum 起動Error {
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
     XPBD計測の拘束グラフ不正(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("XPBDの計測素材の生成に失敗した: {0}")]
-    XPBD計測素材不正(#[from] blitz_render::xpbd_solver_bench_probe::XPBD計測素材の生成Error),
+    XPBD計測素材不正(#[from] blitz_render::xpbdソルバーの計測::XPBD計測素材の生成Error),
     #[error("XPBDの計測の刻み幅を作れない: {0}")]
     XPBD計測の刻み幅不正(#[from] blitz_sim::刻み幅の生成Error),
     #[error("XPBDの計測のコンプライアンスを作れない: {0}")]

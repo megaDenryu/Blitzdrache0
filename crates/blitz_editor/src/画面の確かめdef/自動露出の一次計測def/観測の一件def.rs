@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use blitz_design::{M不変Data, M観測結果};
 use blitz_engine::sky::露出補正段;
-use blitz_render::auto_exposure::自動露出の観測;
+use blitz_render::自動露出::自動露出の観測;
 
 /// 補正段が目標に届いたとみなす差(EV。補正段と同じ2を底とする段数)。
 const 落ち着いたとみなす差: f32 = 0.01;

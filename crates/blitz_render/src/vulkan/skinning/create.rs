@@ -1,9 +1,9 @@
 //! スキニングのバッファ、ディスクリプタ、パイプラインを順に生成する。
 
 use super::{buffers, descriptor, pipeline, スキニングの資源};
-use crate::compute_shader::コンピュートシェーダー;
+use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::error::レンダラーError;
-use crate::skin_mesh::スキンメッシュ素材;
+use crate::スキンメッシュ素材def::スキンメッシュ素材;
 use crate::vertex::頂点;
 use crate::vulkan::transfer::ステージング経由の転送係;
 

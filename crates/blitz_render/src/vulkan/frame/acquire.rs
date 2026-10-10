@@ -7,7 +7,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::gpu_environment::GPU環境;
+use crate::vulkan::gpu環境::GPU環境;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
 /// 次画像取得の結果。

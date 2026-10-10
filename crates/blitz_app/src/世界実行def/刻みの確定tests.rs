@@ -14,7 +14,7 @@
 use blitz_engine::高さ場::{高さ場, 高さ場の読み口, 高さ場諸元};
 use blitz_game::確定済みの操作入力;
 use blitz_math::{メートル, ラジアン, 大域メートル};
-use blitz_render::frame_input::読込時の向きから天頂軸まわりに回す角;
+use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
 use super::contract::{ゲーム用高さ場, 刻み入力, 読込済みチャンクの形の出どころ};
 use super::世界実行;

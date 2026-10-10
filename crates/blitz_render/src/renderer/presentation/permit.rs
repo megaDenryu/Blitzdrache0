@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use crate::renderer::present_resources::{提示画像組, 提示資源};
+use crate::renderer::提示資源::{提示画像組, 提示資源};
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
 /// 提示状態が`描画可能`のときだけ得られる提示資源への借用。

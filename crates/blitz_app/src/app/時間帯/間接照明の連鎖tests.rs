@@ -11,9 +11,9 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_engine::sky::世界の間接照明の方式;
-use blitz_render::distant_environment::input::遠方環境の生成指示;
-use blitz_render::distant_environment::間接照明生成パス数;
-use blitz_render::indirect_lighting::{焼き上げの計画, 焼き始めの記録, 照明問い合わせ契約, 間接照明契約Error};
+use blitz_render::遠方環境::input::遠方環境の生成指示;
+use blitz_render::遠方環境::間接照明生成パス数;
+use blitz_render::間接照明::{焼き上げの計画, 焼き始めの記録, 照明問い合わせ契約, 間接照明契約Error};
 
 use super::見え方の方式の組の決定tests::calc見え方;
 

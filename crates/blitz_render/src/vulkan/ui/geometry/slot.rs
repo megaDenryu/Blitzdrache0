@@ -5,7 +5,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(super) struct バッファスロット {
     バッファ: 専用メモリ付きバッファ,

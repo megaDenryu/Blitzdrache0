@@ -10,7 +10,7 @@ use super::定数の組;
 
 pub(super) const 定数一覧: [定数の組; 10] = [
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/frame/record/cloth_passes/dispatch.rs",
+        正本パス: "crates/blitz_render/src/vulkan/frame/record/布のパス/dispatch.rs",
         正本の前置き: "const 班のスレッド数: u32 = ",
         写しパス: "shaders/cloth_constraint.slang",
         写しの前置き: "static const uint threadsPerGroup = ",
@@ -18,23 +18,23 @@ pub(super) const 定数一覧: [定数の組; 10] = [
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/xpbd.rs",
         正本の前置き: "pub const 拘束1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/cloth_material/coloring.rs",
+        写しパス: "crates/blitz_render/src/布素材def/coloring.rs",
         写しの前置き: "pub(super) const 拘束1件のバイト数: usize = ",
     },
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/xpbd/target.rs",
         正本の前置き: "pub const 目標拘束1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/cloth_material/target_check.rs",
+        写しパス: "crates/blitz_render/src/布素材def/目標拘束の確認.rs",
         写しの前置き: "pub(super) const 目標拘束1件のバイト数: usize = ",
     },
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/xpbd/target.rs",
         正本の前置き: "pub const 目標位置1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/cloth_material/target_check.rs",
+        写しパス: "crates/blitz_render/src/布素材def/目標拘束の確認.rs",
         写しの前置き: "pub(super) const 目標位置1件のバイト数: usize = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/frame/record/cloth_passes/dispatch.rs",
+        正本パス: "crates/blitz_render/src/vulkan/frame/record/布のパス/dispatch.rs",
         正本の前置き: "const 班のスレッド数: u32 = ",
         写しパス: "shaders/cloth_bending.slang",
         写しの前置き: "static const uint threadsPerGroup = ",
@@ -42,13 +42,13 @@ pub(super) const 定数一覧: [定数の組; 10] = [
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/xpbd/bending.rs",
         正本の前置き: "pub const 曲げ拘束1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/cloth_material/bending_check.rs",
+        写しパス: "crates/blitz_render/src/布素材def/曲げ拘束の確認.rs",
         写しの前置き: "pub(super) const 曲げ拘束1件のバイト数: usize = ",
     },
     定数の組 {
         正本パス: "crates/blitz_sim/src/gpuレイアウト/粒子のバイト列.rs",
         正本の前置き: "const 粒子1件のバイト数: usize = ",
-        写しパス: "crates/blitz_render/src/cloth_material/particle_check.rs",
+        写しパス: "crates/blitz_render/src/布素材def/逆質量の確認.rs",
         写しの前置き: "pub(super) const 粒子1件のバイト数: usize = ",
     },
     定数の組 {

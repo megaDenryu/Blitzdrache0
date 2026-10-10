@@ -1,11 +1,11 @@
 // クラスタ格子の写像の算術。束縛先を1つも読まず、受け取るのは写像のパラメータと画素または添字だけである。
 // 画素段(セルを引く向き)と選別のコンピュート(セルの錐台を作る向き)の両方がこの1つを取り込む。
-// 注意: この式は`crates/blitz_render/src/clustered_lighting/`の写しである。正本はRust側にあり、
+// 注意: この式は`crates/blitz_render/src/クラスタ多光源/`の写しである。正本はRust側にあり、
 // 単精度で組んだ同じ式との食い違いを`single_precision_agreement_tests`が測っている。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 // 実数の位置以下で最大の添字。非数と負は0へ、上限より大きい位置は上限へ張り付ける。
-// 正本は`crates/blitz_render/src/numeric/floor_index.rs`である。
+// 正本は`crates/blitz_render/src/numeric/床の添字.rs`である。
 uint clusterFloorIndex(float realPosition, uint maxIndex)
 {
     if (isnan(realPosition) || realPosition <= 0.0)

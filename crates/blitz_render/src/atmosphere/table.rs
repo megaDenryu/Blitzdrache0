@@ -5,6 +5,8 @@
 //! 参照の仕方まで揃えないと積分の結果がGPUと食い違うからである。補間そのものは`bilinear`がこのモジュールの内側で持つ。
 
 mod bilinear;
-pub(in crate::atmosphere) mod multiscatter_table;
+#[path = "table/多重散乱表.rs"]
+pub(in crate::atmosphere) mod 多重散乱表;
 pub(in crate::atmosphere) mod skyview_table;
-pub(in crate::atmosphere) mod transmittance_table;
+#[path = "table/透過率表.rs"]
+pub(in crate::atmosphere) mod 透過率表;

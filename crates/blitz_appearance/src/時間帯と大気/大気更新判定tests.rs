@@ -9,7 +9,7 @@
 use blitz_engine::sky::atmosphere::大気媒体の物理定数;
 use blitz_engine::sky::{スカイビューキー, 太陽方向, 空中遠近キー};
 use blitz_math::メートル;
-use blitz_render::atmosphere_lut_input::大気のベイク済み画像の生成指示;
+use blitz_render::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 
 use super::大気更新判定def::大気更新判定;
 

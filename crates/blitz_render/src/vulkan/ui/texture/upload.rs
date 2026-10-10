@@ -2,13 +2,14 @@
 //! (マテリアルテクスチャと異なり縮小段チェーン生成は行わない)。レイアウト切り替え
 //! バリアの組み立ては`barrier`に委ねる。
 
+#[path = "upload/barrier.rs"]
 mod barrier;
 
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::command_sink::GPU命令の積み先;
-use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
+use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
+use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
 pub(super) fn try_ホストの画素列を画像へ転送する(転送係: ステージング経由の転送係<'_>, image: vk::Image, 幅: u32, 高さ: u32, rgba8: &[u8]) -> Result<(), レンダラーError> {

@@ -11,19 +11,19 @@
 
 use super::定数の組;
 
-const 上限件数の正本: &str = "crates/blitz_render/src/lighting_input/local_lights.rs";
-const 余裕の正本: &str = "crates/blitz_render/src/clustered_lighting/cell_boundary_margin.rs";
-const 微小量の正本: &str = "crates/blitz_render/src/clustered_lighting/point_light_radiance.rs";
+const 上限件数の正本: &str = "crates/blitz_render/src/ライティング入力def/局所光源列def.rs";
+const 余裕の正本: &str = "crates/blitz_render/src/クラスタ多光源/セルの境界の余白.rs";
+const 微小量の正本: &str = "crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs";
 
 pub(super) const 定数一覧: [定数の組; 6] = [
     定数の組 {
-        正本パス: "crates/blitz_render/src/vulkan/lighting_query/local_bytes.rs",
+        正本パス: "crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光のバイト列.rs",
         正本の前置き: "const 点光の種別: u32 = ",
         写しパス: "shaders/local_light_records.slang",
         写しの前置き: "static const uint localLightKindPoint = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/gpu_pass_timing.rs",
+        正本パス: "crates/blitz_render/src/パス時間の分布.rs",
         正本の前置き: "pub const 窓の標本数: usize = ",
         写しパス: "xtask/src/cluster_lights/gpu_time.rs",
         写しの前置き: "const 窓の標本数: usize = ",

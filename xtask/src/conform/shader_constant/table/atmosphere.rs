@@ -5,7 +5,7 @@ use super::定数の組;
 
 pub(super) const 定数一覧: [定数の組; 6] = [
     定数の組 {
-        正本パス: "crates/blitz_render/src/atmosphere/integration/sun_visibility.rs",
+        正本パス: "crates/blitz_render/src/atmosphere/integration/太陽の見え方.rs",
         正本の前置き: "pub(in crate::atmosphere) const 遮蔽球を縮める半径メートル: f64 = ",
         写しパス: "shaders/atmosphere_scatter.slang",
         写しの前置き: "static const float shadowSphereShrinkMeters = ",
@@ -23,7 +23,7 @@ pub(super) const 定数一覧: [定数の組; 6] = [
         写しの前置き: "static const float sunRelativeAzimuthEpsilon = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_render/src/atmosphere/integration/multiscatter_series.rs",
+        正本パス: "crates/blitz_render/src/atmosphere/integration/多重散乱の等比級数.rs",
         正本の前置き: "pub(in crate::atmosphere) const 公比の上限: f64 = ",
         写しパス: "shaders/atmosphere_multiscatter.slang",
         写しの前置き: "static const float multiScatterRatioLimit = ",

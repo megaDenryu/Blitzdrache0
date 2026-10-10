@@ -4,21 +4,25 @@
 //! 工程の順序は、レンダラーを可変で借りる工程(UI描画入力・資源表世代・重ね描きの入力・任意入力・作業領域の充填・読み戻しバッファの用意)をすべて済ませてから、
 //! レンダラーを不変で借りてフレーム画像一式を組み、記録して送信する、である。読み戻しバッファを不変の借用の前に用意できるのは、転送元の寸法が読み戻し対象と2つの寸法だけから決まるためである。
 
+#[path = "draw_dispatch/draw_mode.rs"]
 mod draw_mode;
+#[path = "draw_dispatch/frame_record.rs"]
 mod frame_record;
-mod target_input;
-mod work_area_fill;
+#[path = "draw_dispatch/描画対象入力.rs"]
+mod 描画対象入力;
+#[path = "draw_dispatch/作業領域の充填.rs"]
+mod 作業領域の充填;
 
-use super::draw_execute::prepare::描画準備;
+use super::一フレームの描画::prepare::描画準備;
 use super::presentation::取得済み提示;
 use super::reconstruct::中間画像を合わせた矩形;
 use super::レンダラー;
 use crate::error::レンダラーError;
 use crate::extent::提示の寸法とシーンを描く矩形;
-use crate::frame_input::フレーム描画入力;
+use crate::フレーム描画入力def::フレーム描画入力;
 use crate::vulkan;
 use crate::vulkan::readback::読み戻し対象;
-use crate::vulkan::relative_anchor::カメラ相対の基準原点;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 
 impl レンダラー {
     /// 戻り値: 提示劣化の有無と、記録の実績(GPUタイムスタンプのパスのクエリの対応の並び(判断30。計測無効なら空配列)と、このフレームで積んだ大気のベイク済み画像生成パスの本数)。
@@ -51,7 +55,7 @@ impl レンダラー {
         let 原点由来の基準原点 = カメラ相対の基準原点::try_from世界原点(視点.カメラ大域原点())?;
         let 任意材料 = self.try_任意入力の材料を集める(フレーム添字, 入力, 入力.露出, 原点由来の基準原点)?;
         let 提示id = self.実表示計測.提示idを発番する();
-        let 点光源の影の計画 = work_area_fill::try_積む(self, work_area_fill::充填の材料::描画入力から集める(フレーム添字, 資源表世代の束縛, 入力), 準備.cpu区間時計.as_mut())?;
+        let 点光源の影の計画 = 作業領域の充填::try_積む(self, 作業領域の充填::充填の材料::描画入力から集める(フレーム添字, 資源表世代の束縛, 入力), 準備.cpu区間時計.as_mut())?;
         // 読み戻しバッファの用意とフレームの記録は、この1つの値から寸法を読む。
         let 寸法 = 提示の寸法とシーンを描く矩形::new(self.提示.寸法(), 矩形.矩形());
         let 描画方式 = self.try_読み戻しバッファを用意して描画方式を決める(読み戻し要求, 寸法)?;

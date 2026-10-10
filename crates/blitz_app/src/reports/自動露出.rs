@@ -11,7 +11,7 @@ use blitz_engine::自動露出::{
     try_calc目標補正段, 明るさの圧縮前のHDR画素, 添字の重み付き総和, 画素の割合, 画素の区分を判定する, 画素列から集計する, 目標中間灰, 自動補正段の上下限, 輝度の区分, 輝度ヒストグラム
 };
 use blitz_render::HDR読み戻し画像;
-use blitz_render::auto_exposure::{ビン数, 自動露出の観測};
+use blitz_render::自動露出::{ビン数, 自動露出の観測};
 
 /// 1画素あたりの成分数。読み戻したHDRはRGBAの4成分連結である。
 const 画素あたり成分数: usize = 4;

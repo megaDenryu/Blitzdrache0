@@ -6,7 +6,7 @@ use super::影のgpu時間;
 
 /// `--report-gpu-times`指定時の終了時コンソール出力(判断30)。計測無効(空配列)なら
 /// その旨を明示し、無言で何も出さないことを避ける。
-pub(crate) fn パス別gpu時間の表を表示する(表: &[(&'static str, blitz_render::gpu_pass_timing::パス時間の分布)]) {
+pub(crate) fn パス別gpu時間の表を表示する(表: &[(&'static str, blitz_render::パス時間の分布::パス時間の分布)]) {
     if 表.is_empty() {
         println!("パス別GPU時間: 計測できなかった(タイムスタンプ非対応、または1フレームも計測が完了していない)");
         return;
@@ -23,6 +23,6 @@ pub(crate) fn パス別gpu時間の表を表示する(表: &[(&'static str, blit
 /// 平均を先頭に置くのは、既存の計測が値を「区切りの次の1語」として読むためであり、
 /// 語順を変えると`ow4-bench`・`sky-lut`・`sky-draw`のGPU時間の読み取りが同時に壊れる。
 /// 中央値と95パーセンタイルは条件どうしの比較で使う値であり、跳ねた標本に引きずられない。
-fn 分布を並べる(分布: blitz_render::gpu_pass_timing::パス時間の分布) -> String {
+fn 分布を並べる(分布: blitz_render::パス時間の分布::パス時間の分布) -> String {
     format!("{:.4} (p50 {:.4} / p95 {:.4} / 標本{})", 分布.平均ミリ秒(), 分布.中央値ミリ秒(), 分布.p95ミリ秒(), 分布.標本数())
 }

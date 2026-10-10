@@ -6,9 +6,9 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::particle_material::粒子素材;
+use crate::粒子素材def::粒子素材;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
-use crate::vulkan::tracked_device::GPUデバイス;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 pub(crate) struct 粒子バッファ {

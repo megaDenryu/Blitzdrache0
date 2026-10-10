@@ -5,7 +5,7 @@
 //! 面の中心・角・辺の中点という写像の性質が変わる位置を全6面で選び、全体の健全性は統計の行が受け持つ。
 
 use blitz_render::atmosphere::{try_遠方環境のテクセル値, 天空放射輝度供給, 遠方環境の解像度};
-use blitz_render::cube_image::立方体の全面;
+use blitz_render::立方体画像::立方体の全面;
 
 use super::報告error::遠方環境の報告Error;
 

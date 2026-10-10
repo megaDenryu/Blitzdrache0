@@ -3,7 +3,7 @@
 
 use super::粒子リソース;
 use crate::vulkan::frame::粒子描画入力;
-use crate::vulkan::relative_anchor::カメラ相対の基準原点;
+use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl 粒子リソース {
