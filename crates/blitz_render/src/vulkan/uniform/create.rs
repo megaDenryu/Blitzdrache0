@@ -7,7 +7,7 @@ use super::{cascade_bytes, sky_bytes, view_bytes, フレームシェーダー定
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn フレームシェーダー定数を生成する(確保係: &GPU資源の確保係<'_>) -> Result<フレームシェーダー定数, レンダラーError> {
+pub(super) fn try_フレームシェーダー定数を生成する(確保係: &GPU資源の確保係<'_>) -> Result<フレームシェーダー定数, レンダラーError> {
     let device = 確保係.論理デバイス();
     let ビュー = 定数バッファ::try_new(確保係, view_bytes::バイト長)?;
     let 多段影 = match 定数バッファ::try_new(確保係, cascade_bytes::バイト長) {

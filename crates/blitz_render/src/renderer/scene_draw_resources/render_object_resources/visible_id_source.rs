@@ -39,7 +39,7 @@ impl 可視ID列の出どころ {
     pub(super) fn try_書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 可視id列: &[u32]) -> Result<(), レンダラーError> {
         match self {
             Self::束の単一個体列 => shared_single_column::try_書き込み要求を受理する(可視id列).map_err(Into::into),
-            Self::専用バッファ(バッファ) => バッファ.書き込む(device, フレーム添字, 可視id列),
+            Self::専用バッファ(バッファ) => バッファ.try_書き込む(device, フレーム添字, 可視id列),
         }
     }
 

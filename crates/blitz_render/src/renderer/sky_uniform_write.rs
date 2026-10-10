@@ -10,16 +10,16 @@ use crate::error::{レンダラーError, 空Error};
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::frame::空描画入力;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::uniform::sky_write_order::{空パス定数の書込指示, calc空パス定数の書込指示};
+use crate::vulkan::uniform::sky_write_order::{空パス定数の書込指示, try_calc空パス定数の書込指示};
 use crate::vulkan::uniform::空パス定数内容;
 
 impl レンダラー {
     pub(super) fn try_空パスの定数を書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>, ビュー射影: 変換<ワールド, クリップ>) -> Result<(), レンダラーError> {
-        match calc空パス定数の書込指示(self.描画段階資源.空を描くか(), 入力.空.as_ref())? {
+        match try_calc空パス定数の書込指示(self.描画段階資源.空を描くか(), 入力.空.as_ref())? {
             空パス定数の書込指示::書き込む(空入力) => {
                 let 逆行列 = try_calc逆ビュー射影(ビュー射影)?;
                 let 内容 = 空パス定数内容::組み立てる(空入力, 逆行列);
-                self.シェーダー定数.空パスの定数を書き込む(self.環境.device(), フレーム添字, &内容)
+                self.シェーダー定数.try_空パスの定数を書き込む(self.環境.device(), フレーム添字, &内容)
             }
             空パス定数の書込指示::書き込まない => Ok(()),
         }

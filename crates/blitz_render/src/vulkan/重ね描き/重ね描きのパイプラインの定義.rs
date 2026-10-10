@@ -22,7 +22,7 @@ pub(super) struct 重ね描きのパイプライン {
 impl 重ね描きのパイプライン {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let layout = レイアウトを作る(device, 深度のレイアウト)?;
+        let layout = try_レイアウトを作る(device, 深度のレイアウト)?;
         let 頂点モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード()) {
             Ok(値) => 値,
             Err(誤り) => {
@@ -43,7 +43,7 @@ impl 重ね描きのパイプライン {
             }
         };
         let モジュール = [頂点モジュール, 画素段モジュール];
-        let 結果 = パイプラインの組を作る(device, 色形式, layout, モジュール);
+        let 結果 = try_パイプラインの組を作る(device, 色形式, layout, モジュール);
         // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
         unsafe {
             device.destroy_shader_module(頂点モジュール, None);
@@ -70,7 +70,7 @@ impl 重ね描きのパイプライン {
     }
 }
 
-fn レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
+fn try_レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
     let バイト長 = u32::try_from(プッシュ定数のバイト長).unwrap_or_else(|_| panic!("重ね描きのプッシュ定数のバイト長がu32に収まらない"));
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT).offset(0).size(バイト長)];
     let セットのレイアウト一覧 = [深度のレイアウト];
@@ -80,9 +80,9 @@ fn レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::
 }
 
 /// 線と三角形の順に2本を作る。どちらかが失敗したら、作れた方を片付けてからエラーを返す。
-fn パイプラインの組を作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2]) -> Result<[vk::Pipeline; 2], レンダラーError> {
-    let 線 = 固定機能の組み立て::描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::LINE_LIST)?;
-    match 固定機能の組み立て::描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::TRIANGLE_LIST) {
+fn try_パイプラインの組を作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2]) -> Result<[vk::Pipeline; 2], レンダラーError> {
+    let 線 = 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::LINE_LIST)?;
+    match 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::TRIANGLE_LIST) {
         Ok(三角形) => Ok([線, 三角形]),
         Err(誤り) => {
             // 安全性: 線のパイプラインはこのスコープの唯一の所有者で、以降使用しない。

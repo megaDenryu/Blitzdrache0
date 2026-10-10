@@ -25,7 +25,7 @@ impl 定数バッファ {
         self.スロットごとのバッファ.スロットのバッファ(フレーム添字)
     }
 
-    pub(super) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーError> {
+    pub(super) fn try_書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーError> {
         self.スロットごとのバッファ.try_スロットの中身を書き換える(device, フレーム添字, バイト列)
     }
 

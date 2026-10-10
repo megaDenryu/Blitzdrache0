@@ -21,6 +21,6 @@ impl 描画段階資源 {
         let Some(重ね描き) = self.重ね描き.as_mut() else {
             return Err(重ね描きError::フレーム構成に重ね描きの処理位置が無い.into());
         };
-        重ね描き.描画入力を作る(device, 線と面, フレームの入力).map(Some)
+        重ね描き.try_描画入力を作る(device, 線と面, フレームの入力).map(Some)
     }
 }

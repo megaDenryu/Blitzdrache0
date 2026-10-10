@@ -14,7 +14,7 @@ pub(crate) enum 空パス定数の書込指示<'a> {
     書き込まない,
 }
 
-pub(crate) fn calc空パス定数の書込指示<'a>(空を描くか: bool, 空入力: Option<&'a 空入力>) -> Result<空パス定数の書込指示<'a>, レンダラーError> {
+pub(crate) fn try_calc空パス定数の書込指示<'a>(空を描くか: bool, 空入力: Option<&'a 空入力>) -> Result<空パス定数の書込指示<'a>, レンダラーError> {
     match (空を描くか, 空入力) {
         (true, Some(入力)) => Ok(空パス定数の書込指示::書き込む(入力)),
         (false, None) => Ok(空パス定数の書込指示::書き込まない),

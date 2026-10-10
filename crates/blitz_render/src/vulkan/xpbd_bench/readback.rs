@@ -17,7 +17,7 @@ pub(super) struct 読み戻しの受け皿 {
 }
 
 impl 読み戻しの受け皿 {
-    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>, 点の数: u32, 拘束の数: u32) -> Result<Self, レンダラーError> {
+    pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>, 点の数: u32, 拘束の数: u32) -> Result<Self, レンダラーError> {
         let 点の数 = to_usizeの件数(点の数);
         let 拘束の数 = to_usizeの件数(拘束の数);
         let 用途 = vk::BufferUsageFlags::TRANSFER_DST;
@@ -58,7 +58,7 @@ impl 読み戻しの受け皿 {
     }
 
     /// 前提: コピーの送信がフェンス待機で完了済みである。
-    pub(super) fn 読む(&self, device: &ash::Device) -> Result<(Vec<[f32; 4]>, Vec<f32>), レンダラーError> {
+    pub(super) fn try_読む(&self, device: &ash::Device) -> Result<(Vec<[f32; 4]>, Vec<f32>), レンダラーError> {
         let 位置のバイト列 = self.位置.try_ホスト可視のバイト列を写し取る(device, self.点の数 * 16)?;
         let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列を写し取る(device, self.拘束の数 * 4)?;
         let 位置 = 位置のバイト列.chunks_exact(16).map(|塊| [単精度(塊, 0), 単精度(塊, 4), 単精度(塊, 8), 単精度(塊, 12)]).collect();
@@ -73,8 +73,8 @@ impl 読み戻しの受け皿 {
 }
 
 impl XPBD計測の資源 {
-    pub(super) fn 読み戻しの受け皿を確保する(&self, 確保係: &GPU資源の確保係<'_>) -> Result<読み戻しの受け皿, レンダラーError> {
-        読み戻しの受け皿::確保する(確保係, self.点の数, self.拘束の数)
+    pub(super) fn try_読み戻しの受け皿を確保する(&self, 確保係: &GPU資源の確保係<'_>) -> Result<読み戻しの受け皿, レンダラーError> {
+        読み戻しの受け皿::try_確保する(確保係, self.点の数, self.拘束の数)
     }
 }
 

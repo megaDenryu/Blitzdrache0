@@ -9,7 +9,7 @@ use crate::error::レンダラーError;
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 
-pub(super) fn 描き方を決めて作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2], 描き方: vk::PrimitiveTopology) -> Result<vk::Pipeline, レンダラーError> {
+pub(super) fn try_描き方を決めて作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2], 描き方: vk::PrimitiveTopology) -> Result<vk::Pipeline, レンダラーError> {
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(モジュール[0]).name(頂点エントリ名),
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(モジュール[1]).name(画素段エントリ名),

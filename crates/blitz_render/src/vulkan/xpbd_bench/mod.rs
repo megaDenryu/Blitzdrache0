@@ -19,7 +19,7 @@ use crate::xpbd_solver_bench_probe::XPBDシェーダー;
 use crate::xpbd_solver_bench_probe::XPBD計測の条件;
 use crate::xpbd_solver_bench_probe::{XPBD彩色の区間, XPBD計測素材};
 
-pub(crate) use run::走らせて読み戻す;
+pub(crate) use run::try_走らせて読み戻す;
 
 pub(crate) struct XPBD計測の資源 {
     バッファ: buffers::XPBD計測バッファ,

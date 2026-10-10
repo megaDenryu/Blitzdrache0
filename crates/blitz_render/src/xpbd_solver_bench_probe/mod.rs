@@ -45,8 +45,8 @@ pub struct XPBD計測の読み戻し {
     pub 検証件数: u64,
 }
 
-pub fn xpbdの並列方式をgpuで走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<XPBD計測の読み戻し, レンダラーError> {
-    let (結果, 観測) = xpbd_bench::走らせて読み戻す(素材, 条件, シェーダー)?;
+pub fn try_xpbdの並列方式をgpuで走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<XPBD計測の読み戻し, レンダラーError> {
+    let (結果, 観測) = xpbd_bench::try_走らせて読み戻す(素材, 条件, シェーダー)?;
     Ok(XPBD計測の読み戻し {
         位置: 結果.位置,
         ラグランジュ乗数: 結果.ラグランジュ乗数,
