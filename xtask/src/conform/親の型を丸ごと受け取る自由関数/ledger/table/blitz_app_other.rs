@@ -6,23 +6,23 @@
 use super::super::{区画の一覧, 未是正の自由関数};
 
 const 項目一覧: [未是正の自由関数; 17] = [
-    未是正の自由関数::new("src/cli/types/frame_dump_setting.rs", "check走査の書き出し先", "フレームダンプ指定"),
+    未是正の自由関数::new("src/cli/types/フレームの書き出しの指定.rs", "check走査の書き出し先", "フレームダンプ指定"),
     未是正の自由関数::new("src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "applyカーソル移動", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "applyキー入力", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "applyホイール", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "winit事象を入力状態へ反映する", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "apply左ボタン", "入力状態"),
-    未是正の自由関数::new("src/reports/cloth_xpbd_reference/lines.rs", "曲げの硬さを出す", "曲げの硬さの観測"),
-    未是正の自由関数::new("src/reports/cloth_xpbd_reference/lines.rs", "硬さを出す", "硬さの観測"),
-    未是正の自由関数::new("src/reports/indirect_probe.rs", "代表板を照合する", "照合の材料"),
-    未是正の自由関数::new("src/reports/indirect_probe.rs", "try_板1枚を照合する", "照合の材料"),
-    未是正の自由関数::new("src/reports/indirect_probe/expected_color.rs", "calc期待", "期待の材料"),
-    未是正の自由関数::new("src/reports/indirect_probe/specular_lookup.rs", "注入した鏡面の色", "鏡面の参照先"),
-    未是正の自由関数::new("src/reports/sky_pixel.rs", "代表画素を照合する", "照合の材料"),
-    未是正の自由関数::new("src/reports/sky_pixel.rs", "check空の代表画素", "照合の材料"),
-    未是正の自由関数::new("src/reports/sky_pixel/expected_radiance.rs", "try_calc期待", "期待の材料"),
-    未是正の自由関数::new("src/reports/sky_pixel/view_ray.rs", "try_calc画素の視線", "照合の材料"),
+    未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "曲げの硬さを出す", "曲げの硬さの観測"),
+    未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "硬さを出す", "硬さの観測"),
+    未是正の自由関数::new("src/reports/遠方環境の消費の照合.rs", "代表板を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/遠方環境の消費の照合.rs", "try_板1枚を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/遠方環境の消費の照合/期待の色.rs", "calc期待", "期待の材料"),
+    未是正の自由関数::new("src/reports/遠方環境の消費の照合/鏡面の参照.rs", "注入した鏡面の色", "鏡面の参照先"),
+    未是正の自由関数::new("src/reports/空の代表画素.rs", "代表画素を照合する", "照合の材料"),
+    未是正の自由関数::new("src/reports/空の代表画素.rs", "check空の代表画素", "照合の材料"),
+    未是正の自由関数::new("src/reports/空の代表画素/期待の放射輝度.rs", "try_calc期待", "期待の材料"),
+    未是正の自由関数::new("src/reports/空の代表画素/画素の視線.rs", "try_calc画素の視線", "照合の材料"),
 ];
 
 pub fn 一覧() -> 区画の一覧 {

@@ -9,9 +9,9 @@ use super::super::{区画の一覧, 台帳の行};
 const モジュールの根: &str = "crates/editor_server/src";
 
 const 行一覧: [台帳の行; 3] = [
-    台帳の行::列挙("resource/command/mod.rs", "編集コマンド", 0, 24, 0),
-    台帳の行::列挙("resource/music/command/mod.rs", "楽曲編集コマンド", 1, 23, 1),
-    台帳の行::構造体("storage/file_repository/mod.rs", "ファイル保管庫", 1, 1, 16),
+    台帳の行::列挙("resource/command.rs", "編集コマンド", 0, 24, 0),
+    台帳の行::列挙("resource/music/command.rs", "楽曲編集コマンド", 1, 23, 1),
+    台帳の行::構造体("storage/ファイル保管庫def.rs", "ファイル保管庫", 1, 1, 16),
 ];
 
 pub fn 一覧() -> 区画の一覧 {

@@ -6,13 +6,13 @@
 use super::super::{区画の一覧, 未是正の自由関数};
 
 const 項目一覧: [未是正の自由関数; 7] = [
-    未是正の自由関数::new("atmosphere/bake/aerial_lut.rs", "calc区間長", "空中遠近ボリュームの材料"),
-    未是正の自由関数::new("atmosphere/bake/aerial_lut.rs", "幾何を組む", "空中遠近ボリュームの材料"),
-    未是正の自由関数::new("atmosphere/integration/multiscatter_step.rs", "区間を積む", "区間の条件"),
+    未是正の自由関数::new("atmosphere/bake/空中遠近ボリュームを焼く.rs", "calc区間長", "空中遠近ボリュームの材料"),
+    未是正の自由関数::new("atmosphere/bake/空中遠近ボリュームを焼く.rs", "幾何を組む", "空中遠近ボリュームの材料"),
+    未是正の自由関数::new("atmosphere/integration/多重散乱の区間を積む.rs", "区間を積む", "区間の条件"),
     未是正の自由関数::new("atmosphere/integration/skyview_step.rs", "区間を積む", "視線の幾何"),
-    未是正の自由関数::new("distant_environment/analytic_input.rs", "鏡面畳込みが妥当か", "鏡面畳込みの解析入力"),
-    未是正の自由関数::new("frame_input/sky_input/validation.rs", "check空入力の材料", "空入力の材料"),
-    未是正の自由関数::new("xpbd_solver_bench_probe/mod.rs", "try_xpbdの並列方式をgpuで走らせて読み戻す", "XPBD計測の条件"),
+    未是正の自由関数::new("遠方環境/遠方環境の解析入力def.rs", "鏡面畳込みが妥当か", "鏡面畳込みの解析入力"),
+    未是正の自由関数::new("フレーム描画入力def/空入力def/validation.rs", "check空入力の材料", "空入力の材料"),
+    未是正の自由関数::new("xpbdソルバーの計測.rs", "try_xpbdの並列方式をgpuで走らせて読み戻す", "XPBD計測の条件"),
 ];
 
 pub fn 一覧() -> 区画の一覧 {
