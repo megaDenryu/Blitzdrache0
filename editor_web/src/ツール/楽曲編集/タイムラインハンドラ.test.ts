@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { 新しいパターンの既定の小節数 } from '../../生成/編集資源契約.ts'
-import { 楽曲編集コマンドを適用する } from './操作コマンド/index.ts'
+import { apply楽曲編集コマンド } from './操作コマンド/index.ts'
 import { 楽曲履歴適用サービス } from './操作コマンド/楽曲履歴適用サービス.ts'
 import { タイムラインハンドラ } from './タイムラインハンドラ.ts'
 import { 楽曲編集UI状態 } from './楽曲編集UI状態.ts'
@@ -14,7 +14,7 @@ describe('タイムラインハンドラの選択追従テスト', () => {
     function 状態とハンドラを組み立てる(): { 状態: 楽曲編集状態; UI状態: 楽曲編集UI状態; ハンドラ: タイムラインハンドラ; 操作: 楽曲履歴適用サービス } {
         const 状態 = new 楽曲編集状態()
         for (const 名乗り of ['A', 'B']) {
-            楽曲編集コマンドを適用する(状態, {
+            apply楽曲編集コマンド(状態, {
                 種類: 'パターンを追加する',
                 値: {
                     名乗り,

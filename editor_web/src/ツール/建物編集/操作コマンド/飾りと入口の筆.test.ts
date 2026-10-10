@@ -1,7 +1,7 @@
 import { deepStrictEqual, strictEqual } from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import type { 升目の座標 } from '../../../生成/編集資源契約.ts'
-import { 初期の建物の格子を作る, 側面のはめ口を読む, 側面から入口方向へ写す, 煙突の段数 } from '../編集モデル/index.ts'
+import { 初期の建物の格子を作る, 側面のはめ口を読む, to入口方向, 煙突の段数 } from '../編集モデル/index.ts'
 import { 建物編集の操作履歴 } from './建物編集の操作履歴.ts'
 import { 面への筆が断る理由, apply面への筆 } from './面への筆.ts'
 
@@ -58,7 +58,7 @@ describe('飾りと入口の筆', () => {
         const 履歴 = 新しい履歴()
         deepStrictEqual(履歴.モデル.名乗り.入口のローカル方向, { x: 0, z: 1 })
         const 積んだか = 履歴.操作を1つ積む('入口の向きを変える', (モデル) =>
-            モデル.名乗り.set入口の方向(側面から入口方向へ写す('右面')),
+            モデル.名乗り.set入口の方向(to入口方向('右面')),
         )
         strictEqual(積んだか, true)
         deepStrictEqual(履歴.モデル.名乗り.入口のローカル方向, { x: 1, z: 0 })

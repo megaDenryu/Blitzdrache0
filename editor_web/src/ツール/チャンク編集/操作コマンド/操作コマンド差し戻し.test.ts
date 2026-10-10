@@ -1,7 +1,7 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import { ワールド編集状態, 空の見下ろし図の下書き } from "../編集モデル/index.ts"
-import { 編集コマンドを適用する, 差し戻しを適用する } from "./index.ts"
+import { apply編集コマンド, apply差し戻し } from "./index.ts"
 import type { 編集コマンド, 大域世界構造, チャンク構造 } from "../../../生成/編集資源契約.ts"
 
 function 初期状態を作成する(): ワールド編集状態 {
@@ -69,10 +69,10 @@ describe("操作コマンド層の適用と差し戻し", () => {
         const 初期道路本数 = チャンク.道路一覧.件数
         const 初期散布 = { ...チャンク.散布 }
 
-        const 断片一覧 = コマンド一覧.map((cmd) => 編集コマンドを適用する(状態, cmd))
+        const 断片一覧 = コマンド一覧.map((cmd) => apply編集コマンド(状態, cmd))
 
         for (let i = 断片一覧.length - 1; i >= 0; i--) {
-            差し戻しを適用する(状態, 断片一覧[i]!)
+            apply差し戻し(状態, 断片一覧[i]!)
         }
 
         const 復元高さバイト列 = new Uint8Array(チャンク.高さ場.格子データ.buffer.slice(0))
