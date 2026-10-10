@@ -7,7 +7,7 @@ use super::parse::形の行;
 use super::tolerance;
 use crate::acceptance::{判定の名前, 判定Error};
 
-pub(super) fn 共通の判定を行う(行: &形の行) -> Result<(), 判定Error> {
+pub(super) fn try_共通の判定を行う(行: &形の行) -> Result<(), 判定Error> {
     形ごとの判定名(行, "正本と写しの符号値の最大絶対誤差").try_上限を課す(行.最大絶対誤差, tolerance::最大絶対誤差の許容)?;
     形ごとの判定名(行, "正本と写しの符号値の誤差の第95百分位").try_上限を課す(行.第95百分位誤差, tolerance::第95百分位誤差の許容)?;
     形ごとの判定名(行, "静止2フレームのGPU出力のバイト一致").try_真であることを課す(行.静止2フレームが一致したか)?;

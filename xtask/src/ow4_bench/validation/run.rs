@@ -8,7 +8,7 @@ use super::super::error::物量計測Error;
 
 const 検証層の指摘: 判定の名前 = 判定の名前::from定数("計測のデバッグ実行の検証層の指摘");
 
-pub(in crate::ow4_bench) fn 起動指定で検査する(
+pub(in crate::ow4_bench) fn try_起動指定で検査する(
     アセットルート: &絶対ディレクトリパス, 実行名: 検収の実行名, フレーム数: 描画フレーム数, 起動指定: &アプリの起動指定
 ) -> Result<u64, 物量計測Error> {
     println!("[xtask] {アセットルート}をデバッグビルドで検証層の検査");

@@ -40,7 +40,7 @@ pub(in crate::instance_lod) fn check段が同時に立つこと(実行: &実行)
 pub(in crate::instance_lod) fn check段の違いが絵に出ること(段あり: &実行, 段なし: &実行) -> Result<pixel_check::領域別画素数, 判定Error> {
     let 段別 = &段なし.計数.シーン.段別個体数;
     段の選択を止めた実行で立った段の判定名(段別).try_一致を課す(段別.iter().filter(|個体数| **個体数 > 0).count(), 1)?;
-    pixel_check::領域を比べる(&段あり.画像, &段なし.画像)
+    pixel_check::try_領域を比べる(&段あり.画像, &段なし.画像)
 }
 
 /// ヒステリシス帯の内側の往復では段が入れ替わらず、帯を超える往復では入れ替わること。

@@ -22,7 +22,7 @@ use error::動きベクトルの検収Error;
 
 pub fn 動きベクトルを確認する() -> ExitCode {
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
-    match 検収する(&出力ルート) {
+    match try_検収する(&出力ルート) {
         Ok(要約) => {
             println!("[xtask] motion-vector成功: {要約}");
             ExitCode::SUCCESS
@@ -34,11 +34,11 @@ pub fn 動きベクトルを確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 動きベクトルの検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 動きベクトルの検収Error> {
     crate::visual_sample_world::目視見本世界を用意する(出力ルート).map_err(動きベクトルの検収Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート);
-    let 静止 = run::観測を採る(&実行環境, 条件::カメラを止める)?;
-    let 移動 = run::観測を採る(&実行環境, 条件::カメラを動かす)?;
+    let 静止 = run::try_観測を採る(&実行環境, 条件::カメラを止める)?;
+    let 移動 = run::try_観測を採る(&実行環境, 条件::カメラを動かす)?;
     judgment::check静止と移動の観測(&静止, &移動)?;
     Ok(format!(
         "静止は全画素{}のうち1画素の幅{:.6}を超えた画素0(最大{:.6})、移動は超えた画素{}(最大{:.6})、どちらも非有限画素0",

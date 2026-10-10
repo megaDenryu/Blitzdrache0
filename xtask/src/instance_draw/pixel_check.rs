@@ -20,7 +20,7 @@ pub(super) struct 画素判定結果 {
     pub(super) 領域別非背景画素数: [u64; 4],
 }
 
-pub(super) fn 判定する(画像: &読み戻し画像) -> Result<画素判定結果, 判定Error> {
+pub(super) fn try_判定する(画像: &読み戻し画像) -> Result<画素判定結果, 判定Error> {
     let 半幅 = 画像.幅().画素数() / 2;
     let 半高 = 画像.高さ().画素数() / 2;
     let 領域別非背景画素数 = [

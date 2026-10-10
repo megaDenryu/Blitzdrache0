@@ -34,22 +34,22 @@ pub(super) struct 引数の読み {
     pub(super) 条件: 計測条件,
 }
 
-pub(super) fn 引数を読む(引数一覧: &[String]) -> Result<引数の読み, 物量計測Error> {
+pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<引数の読み, 物量計測Error> {
     let mut 物量点一覧 = Vec::new();
     let mut 描画 = 描画条件::素の描画;
     let mut 一日内時刻の秒 = None;
     let mut シャドウ = super::shadow_condition::シャドウ計測指定::default();
     let mut 残り = 引数一覧.iter();
     while let Some(語) = 残り.next() {
-        if シャドウ.語を読む(語.as_str(), &mut 残り)? {
+        if シャドウ.try_語を読む(語.as_str(), &mut 残り)? {
             continue;
         }
         // 注意: 一日内時刻の引数名は定数であり、この選択肢は文字列の一致で選ばれる。束縛でないことを保つため、
         // この名前を変数へ変えてはならない(変えるとこの選択肢が全部の語を受け、続く選択肢へ1語も届かない)。
         match 語.as_str() {
             "--production-draw" => 描画 = 描画条件::本番の描画,
-            一日内時刻の引数名 => 一日内時刻の秒 = Some(一日内秒を読む(残り.next())?),
-            _ => 物量点一覧.push(個体数を読む(語)?),
+            一日内時刻の引数名 => 一日内時刻の秒 = Some(try_一日内秒を読む(残り.next())?),
+            _ => 物量点一覧.push(try_個体数を読む(語)?),
         }
     }
     Ok(引数の読み {
@@ -72,14 +72,14 @@ pub(super) fn 時刻の起動指定(条件: &計測条件) -> Vec<String> {
     vec!["--time-of-day".to_string(), 秒.to_string()]
 }
 
-fn 一日内秒を読む(語: Option<&String>) -> Result<u32, 物量計測Error> {
+fn try_一日内秒を読む(語: Option<&String>) -> Result<u32, 物量計測Error> {
     let 語 = 語.ok_or(物量計測Error::引数の次に値が無い { 引数名: 一日内時刻の引数名 })?;
     語.parse().map_err(|_| 物量計測Error::引数の値を数として読めない {
         引数名: 一日内時刻の引数名, 語: 語.clone()
     })
 }
 
-fn 個体数を読む(語: &str) -> Result<usize, 物量計測Error> {
+fn try_個体数を読む(語: &str) -> Result<usize, 物量計測Error> {
     match 語.parse::<usize>() {
         Ok(個体数) if 個体数 > 0 => Ok(個体数),
         Ok(_) => Err(物量計測Error::チャンクあたり個体数が零である),

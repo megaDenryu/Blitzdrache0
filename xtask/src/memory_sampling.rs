@@ -29,7 +29,7 @@ enum 一巡結果 {
 
 /// 戻り値は実行中に観測した最大値であり、子プロセスが失敗したか標本を1つも採れなかったときは`None`である。
 pub(crate) fn 実行しながら採取する(条件: &採取条件<'_>) -> Option<メモリ最大> {
-    let Ok(mut 子) = 起動する(条件) else {
+    let Ok(mut 子) = try_起動する(条件) else {
         eprintln!("[xtask] {}の起動に失敗した", 条件.起こし方.表示用の表記());
         return None;
     };
@@ -54,7 +54,7 @@ pub(crate) fn 実行しながら採取する(条件: &採取条件<'_>) -> Optio
     if 終了状態.success() { 最大 } else { None }
 }
 
-fn 起動する(条件: &採取条件<'_>) -> std::io::Result<Child> {
+fn try_起動する(条件: &採取条件<'_>) -> std::io::Result<Child> {
     let mut コマンド = 条件.起こし方.intoコマンド();
     コマンド.args(条件.引数一覧);
     if let Some(出力先) = 条件.標準出力先 {

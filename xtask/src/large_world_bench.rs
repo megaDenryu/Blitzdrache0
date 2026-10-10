@@ -8,7 +8,7 @@ use std::process::ExitCode;
 pub(crate) use arguments::大規模世界の計測指定;
 
 pub(crate) fn 大規模世界の固定経路を計測する(引数一覧: &[String]) -> ExitCode {
-    let 指定 = match arguments::引数を読む(引数一覧) {
+    let 指定 = match arguments::try_引数を読む(引数一覧) {
         Ok(指定) => 指定,
         Err(理由) => {
             eprintln!("[xtask] large-world-benchの引数が不正: {理由}");
@@ -22,7 +22,7 @@ pub(crate) fn 大規模世界の固定経路を計測する(引数一覧: &[Stri
         println!("[xtask] large-world-bench計画: {}", 引数.join(" "));
         return ExitCode::SUCCESS;
     }
-    match crate::ow4_bench::大規模世界を測る(&指定) {
+    match crate::ow4_bench::try_大規模世界を測る(&指定) {
         Ok(()) => {
             println!("[xtask] large-world-bench成功: 検証層の指摘0件、3回の計測完了");
             ExitCode::SUCCESS

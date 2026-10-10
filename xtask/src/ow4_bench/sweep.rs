@@ -11,7 +11,7 @@ use super::反復回数;
 use super::{condition, point, run, validation};
 use crate::verify::検証の出力ルート;
 
-pub(super) fn 測る(出力ルート: &検証の出力ルート, 物量点一覧: &[usize], 条件: &condition::計測条件) -> Result<Vec<point::物量点の結果>, 物量計測Error> {
+pub(super) fn try_測る(出力ルート: &検証の出力ルート, 物量点一覧: &[usize], 条件: &condition::計測条件) -> Result<Vec<point::物量点の結果>, 物量計測Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
         return Err(物量計測Error::検証用ソースアセットを生成できなかった);
     }
@@ -21,17 +21,17 @@ pub(super) fn 測る(出力ルート: &検証の出力ルート, 物量点一覧
         パス: 出力先.このディレクトリ().clone(), 誤り
     })?;
     let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().植生密度別の計測のシェーダー().このディレクトリ()).map_err(物量計測Error::シェーダーの一時コピーを作れなかった)?;
-    物量点一覧.iter().map(|個体数| 一物量点を測る(出力先, &シェーダー入口, *個体数, 条件)).collect()
+    物量点一覧.iter().map(|個体数| try_一物量点を測る(出力先, &シェーダー入口, *個体数, 条件)).collect()
 }
 
-fn 一物量点を測る(出力先: &計測の出力のパス, シェーダー入口: &絶対ファイルパス, チャンクあたり個体数: usize, 条件: &condition::計測条件) -> Result<point::物量点の結果, 物量計測Error> {
+fn try_一物量点を測る(出力先: &計測の出力のパス, シェーダー入口: &絶対ファイルパス, チャンクあたり個体数: usize, 条件: &condition::計測条件) -> Result<point::物量点の結果, 物量計測Error> {
     let アセットルート = 出力先.条件ごとの子のディレクトリ(format!("assets_{チャンクあたり個体数}"));
     if !crate::compile_assets::地形世界を個体数指定で生成する(&アセットルート, 同居植生の個体数::new(チャンクあたり個体数)) {
         return Err(物量計測Error::物量点の実行時アセットを生成できなかった { チャンクあたり個体数 });
     }
-    let 検査候補数 = validation::検査する(&アセットルート, シェーダー入口, 条件)?;
+    let 検査候補数 = validation::try_検査する(&アセットルート, シェーダー入口, 条件)?;
     let 実行一覧 = (1..=反復回数)
-        .map(|回| run::走らせる(出力先, &format!("x{チャンクあたり個体数}_{回}"), &アセットルート, シェーダー入口, 条件))
+        .map(|回| run::try_走らせる(出力先, &format!("x{チャンクあたり個体数}_{回}"), &アセットルート, シェーダー入口, 条件))
         .collect::<Result<Vec<run::一回の実行>, 物量計測Error>>()?;
     Ok(point::物量点の結果 {
         名前: format!("チャンクあたり{チャンクあたり個体数}体"),

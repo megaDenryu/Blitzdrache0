@@ -38,7 +38,7 @@ const 既定の物量点: [usize; 3] = [400, 4_000, 40_000];
 const 反復回数: usize = 3;
 
 pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitCode {
-    match condition::引数を読む(引数一覧).and_then(|読み| sweep::測る(&検証の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
+    match condition::try_引数を読む(引数一覧).and_then(|読み| sweep::try_測る(&検証の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
         Ok(結果一覧) => {
             table::表示する(&結果一覧);
             budget::表示する(&結果一覧);
@@ -53,8 +53,8 @@ pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitC
     }
 }
 
-pub(crate) fn 大規模世界を測る(指定: &crate::large_world_bench::大規模世界の計測指定) -> Result<(), String> {
-    large_world_measure::測る(指定).map_err(|誤り| 誤り.to_string())
+pub(crate) fn try_大規模世界を測る(指定: &crate::large_world_bench::大規模世界の計測指定) -> Result<(), String> {
+    large_world_measure::try_測る(指定).map_err(|誤り| 誤り.to_string())
 }
 
 /// 物量点の指定が無ければ既定の3点を使う。折れが1倍と10倍のあいだにあったときに2倍・5倍を足して

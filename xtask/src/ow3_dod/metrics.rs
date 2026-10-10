@@ -9,7 +9,7 @@ pub(super) struct 計測値 {
     pub(super) 検証層の指摘件数: u64,
 }
 
-pub(super) fn 読み取る(報告: &終了時報告) -> Result<計測値, 検収Error> {
+pub(super) fn try_読み取る(報告: &終了時報告) -> Result<計測値, 検収Error> {
     Ok(計測値 {
         要約: crate::streaming_report::取り出す(報告)?,
         検証層の指摘件数: 報告.try_検証層の指摘件数()?,

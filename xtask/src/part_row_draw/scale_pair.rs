@@ -34,7 +34,7 @@ pub(super) type 絵の書き出し先の読み出し = fn(&検証の出力の置
 /// 器そのものを共有させないのは、あちらが対でないためである。突き合わせるべき数の関係が2つのあいだに無い。
 /// **実測そのものは外へ出さない。** 呼び出し側は要約の1行だけを受け取り、内訳の読み方をこの束の外へ広げない。
 pub(super) use error::部品で組んだ並びの検収Error;
-pub(super) use single_measurement::並び1つを焼いて走らせて測る;
+pub(super) use single_measurement::try_並び1つを焼いて走らせて測る;
 
 /// 件数だけが違う2つの世界と、その対に共通の写し方。
 pub(super) struct 件数を変えた並びの対 {
@@ -61,7 +61,7 @@ impl 件数を変えた並びの対 {
     }
 
     pub(super) fn 検収してコードへ変換する(&self) -> ExitCode {
-        match self.検収する() {
+        match self.try_検収する() {
             Ok(要約) => {
                 println!("[xtask] {}成功: {要約}", self.入口の名前);
                 ExitCode::SUCCESS
@@ -73,17 +73,17 @@ impl 件数を変えた並びの対 {
         }
     }
 
-    fn 検収する(&self) -> Result<String, 部品で組んだ並びの検収Error> {
+    fn try_検収する(&self) -> Result<String, 部品で組んだ並びの検収Error> {
         if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
             return Err(部品で組んだ並びの検収Error::ソースアセットを生成できなかった);
         }
-        let 少ないほうの実測 = self.並び1つを測る(&self.少ないほう)?;
-        let 多いほうの実測 = self.並び1つを測る(&self.多いほう)?;
-        judgment::対どうしを突き合わせる(self.突き合わせの見出し, &少ないほうの実測, &多いほうの実測)?;
+        let 少ないほうの実測 = self.try_並び1つを測る(&self.少ないほう)?;
+        let 多いほうの実測 = self.try_並び1つを測る(&self.多いほう)?;
+        judgment::try_対どうしを突き合わせる(self.突き合わせの見出し, &少ないほうの実測, &多いほうの実測)?;
         Ok(format!("{}。{}", 少ないほうの実測.要約の1行(), 多いほうの実測.要約の1行()))
     }
 
-    fn 並び1つを測る(&self, 並び: &検収する並び1つ) -> Result<measurement::並び1つの実測, 部品で組んだ並びの検収Error> {
-        並び1つを焼いて走らせて測る(並び, self.シーン名, self.出力ディレクトリ)
+    fn try_並び1つを測る(&self, 並び: &検収する並び1つ) -> Result<measurement::並び1つの実測, 部品で組んだ並びの検収Error> {
+        try_並び1つを焼いて走らせて測る(並び, self.シーン名, self.出力ディレクトリ)
     }
 }

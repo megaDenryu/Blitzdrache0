@@ -14,7 +14,7 @@ struct 画素重心 {
 }
 
 pub(super) fn 移動を比較する(a: &読み戻し画像, a移動後: &読み戻し画像, b: &読み戻し画像, b移動後: &読み戻し画像) -> 判定結果 {
-    let 重心一覧 = [a, a移動後, b, b移動後].map(重心を測る);
+    let 重心一覧 = [a, a移動後, b, b移動後].map(try_重心を測る);
     let [Ok(a重心), Ok(a後重心), Ok(b重心), Ok(b後重心)] = 重心一覧 else {
         let 理由 = 重心一覧.into_iter().find_map(Result::err).map_or_else(|| "重心を取得できなかった".to_string(), |破れ| 破れ.to_string());
         return 不合格にする("標識重心の移動が原点移動前後で一致する", 理由);
@@ -32,7 +32,7 @@ pub(super) fn 移動を比較する(a: &読み戻し画像, a移動後: &読み�
     }
 }
 
-fn 重心を測る(画像: &読み戻し画像) -> Result<画素重心, 判定Error> {
+fn try_重心を測る(画像: &読み戻し画像) -> Result<画素重心, 判定Error> {
     let 幅 = 画像.幅().画素数();
     let mut x合計 = 0.0;
     let mut y合計 = 0.0;

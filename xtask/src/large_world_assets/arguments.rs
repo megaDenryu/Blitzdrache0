@@ -5,7 +5,7 @@ use blitz_asset_compiler::世界の広がり;
 const 東西の選択肢: &str = "--east-chunks";
 const 南北の選択肢: &str = "--south-chunks";
 
-pub(super) fn 世界の広がりを読む(引数一覧: &[String]) -> Result<世界の広がり, String> {
+pub(super) fn try_世界の広がりを読む(引数一覧: &[String]) -> Result<世界の広がり, String> {
     if 引数一覧.is_empty() {
         return Ok(世界の広がり::大規模世界の既定値());
     }
@@ -36,7 +36,7 @@ mod tests {
 
     #[test]
     fn 省略時は八十掛ける百である() {
-        let Ok(広がり) = 世界の広がりを読む(&[]) else {
+        let Ok(広がり) = try_世界の広がりを読む(&[]) else {
             panic!("既定値を読めなかった");
         };
         assert_eq!((広がり.東西チャンク数(), 広がり.南北チャンク数()), (80, 100));
@@ -45,7 +45,7 @@ mod tests {
     #[test]
     fn 二十掛ける二十を指定できる() {
         let 引数 = vec![東西の選択肢.to_string(), "20".to_string(), 南北の選択肢.to_string(), "20".to_string()];
-        let Ok(広がり) = 世界の広がりを読む(&引数) else {
+        let Ok(広がり) = try_世界の広がりを読む(&引数) else {
             panic!("2km中間世界の指定を読めなかった");
         };
         assert_eq!((広がり.東西チャンク数(), 広がり.南北チャンク数()), (20, 20));
@@ -54,6 +54,6 @@ mod tests {
     #[test]
     fn 片方だけの指定を拒む() {
         let 引数 = vec![東西の選択肢.to_string(), "20".to_string()];
-        assert!(世界の広がりを読む(&引数).is_err());
+        assert!(try_世界の広がりを読む(&引数).is_err());
     }
 }

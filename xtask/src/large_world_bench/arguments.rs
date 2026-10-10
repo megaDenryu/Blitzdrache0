@@ -6,7 +6,7 @@ use crate::acceptance::検収シーン名;
 
 mod value_read;
 
-use value_read::{シーンを読む, 数が読めない誤り文を組み立てる, 有限値を読む, 正の数を読む, 正の有限値を読む};
+use value_read::{try_シーンを読む, 数が読めない誤り文を組み立てる, try_有限値を読む, try_正の数を読む, try_正の有限値を読む};
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 大規模世界の計測指定 {
@@ -49,7 +49,7 @@ impl Default for 大規模世界の計測指定 {
     }
 }
 
-pub(crate) fn 引数を読む(引数一覧: &[String]) -> Result<大規模世界の計測指定, String> {
+pub(crate) fn try_引数を読む(引数一覧: &[String]) -> Result<大規模世界の計測指定, String> {
     let mut 指定 = 大規模世界の計測指定::default();
     let mut 残り = 引数一覧.iter();
     while let Some(名前) = 残り.next() {
@@ -60,19 +60,19 @@ pub(crate) fn 引数を読む(引数一覧: &[String]) -> Result<大規模世界
         let 値 = 残り.next().ok_or_else(|| format!("{名前}の次に値が無い"))?;
         match 名前.as_str() {
             "--asset-root" => 指定.アセットルート = 絶対ディレクトリパス::try_from起動引数(値.as_str()).map_err(|理由| format!("{名前}の値{値}を絶対パスにできない: {理由}"))?,
-            "--scene" => 指定.シーン = シーンを読む(値)?,
-            "--frames" => 指定.フレーム数 = 正の数を読む(名前, 値)?,
+            "--scene" => 指定.シーン = try_シーンを読む(値)?,
+            "--frames" => 指定.フレーム数 = try_正の数を読む(名前, 値)?,
             "--preload-radius" => 指定.先読み半径 = 値.parse().map_err(|_| 数が読めない誤り文を組み立てる(名前, 値))?,
-            "--ram-limit" => 指定.ramの上限バイト数 = 正の数を読む(名前, 値)?,
-            "--vram-limit" => 指定.vramの上限バイト数 = 正の数を読む(名前, 値)?,
-            "--loader-workers" => 指定.ワーカー本数 = 正の数を読む(名前, 値)?,
-            "--request-capacity" => 指定.要求容量 = 正の数を読む(名前, 値)?,
-            "--completion-capacity" => 指定.完了容量 = 正の数を読む(名前, 値)?,
-            "--route-start-east-meters" => 指定.始点東 = 有限値を読む(名前, 値)?,
-            "--route-start-south-meters" => 指定.始点南 = 有限値を読む(名前, 値)?,
-            "--route-end-east-meters" => 指定.終点東 = 有限値を読む(名前, 値)?,
-            "--route-end-south-meters" => 指定.終点南 = 有限値を読む(名前, 値)?,
-            "--route-meters-per-frame" => 指定.一フレーム移動量 = 正の有限値を読む(名前, 値)?,
+            "--ram-limit" => 指定.ramの上限バイト数 = try_正の数を読む(名前, 値)?,
+            "--vram-limit" => 指定.vramの上限バイト数 = try_正の数を読む(名前, 値)?,
+            "--loader-workers" => 指定.ワーカー本数 = try_正の数を読む(名前, 値)?,
+            "--request-capacity" => 指定.要求容量 = try_正の数を読む(名前, 値)?,
+            "--completion-capacity" => 指定.完了容量 = try_正の数を読む(名前, 値)?,
+            "--route-start-east-meters" => 指定.始点東 = try_有限値を読む(名前, 値)?,
+            "--route-start-south-meters" => 指定.始点南 = try_有限値を読む(名前, 値)?,
+            "--route-end-east-meters" => 指定.終点東 = try_有限値を読む(名前, 値)?,
+            "--route-end-south-meters" => 指定.終点南 = try_有限値を読む(名前, 値)?,
+            "--route-meters-per-frame" => 指定.一フレーム移動量 = try_正の有限値を読む(名前, 値)?,
             _ => return Err(format!("知らない引数である: {名前}")),
         }
     }

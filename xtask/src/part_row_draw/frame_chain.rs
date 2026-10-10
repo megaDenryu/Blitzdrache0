@@ -18,7 +18,7 @@ use blitz_file::絶対ディレクトリパス;
 use super::bake_root::並びの実行時形式の置き場;
 use super::frame_bay_scene::骨格方式のシーン名;
 use super::row_target::検収する並び1つ;
-use super::scale_pair::{並び1つを焼いて走らせて測る, 部品で組んだ並びの検収Error};
+use super::scale_pair::{try_並び1つを焼いて走らせて測る, 部品で組んだ並びの検収Error};
 use crate::acceptance::検収の実行名;
 use crate::asset_generator::世界名;
 use crate::verify::検証の出力の置き場のパス;
@@ -74,7 +74,7 @@ const 煙突を付けた一間四方の家: 検収する並び1つ = 検収す�
 const 見本一覧: [検収する並び1つ; 5] = [二段に積んだ骨格, 横に二ベイ継いだ骨格, 屋根を載せた一間四方の家, 煙突を付けた一間四方の家, 屋根を載せた二段の家];
 
 pub(super) fn 撮影してコードへ変換する() -> ExitCode {
-    match 撮影する() {
+    match try_撮影する() {
         Ok(要約) => {
             println!("[xtask] part-frame-chain-draw成功: {要約}");
             ExitCode::SUCCESS
@@ -86,13 +86,13 @@ pub(super) fn 撮影してコードへ変換する() -> ExitCode {
     }
 }
 
-fn 撮影する() -> Result<String, 部品で組んだ並びの検収Error> {
+fn try_撮影する() -> Result<String, 部品で組んだ並びの検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() {
         return Err(部品で組んだ並びの検収Error::ソースアセットを生成できなかった);
     }
     let mut 要約一覧: Vec<String> = Vec::with_capacity(見本一覧.len());
     for 見本 in &見本一覧 {
-        要約一覧.push(並び1つを焼いて走らせて測る(見本, 骨格方式のシーン名, 出力ディレクトリ)?.要約の1行());
+        要約一覧.push(try_並び1つを焼いて走らせて測る(見本, 骨格方式のシーン名, 出力ディレクトリ)?.要約の1行());
     }
     Ok(要約一覧.join("。"))
 }

@@ -32,7 +32,7 @@ const 帯の内側の刻み: &str = "3";
 const 帯の外側の刻み: &str = "12";
 
 pub fn 植生段の切替を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-lod成功: {要約}");
             ExitCode::SUCCESS
@@ -44,17 +44,17 @@ pub fn 植生段の切替を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::植生世界を既定で生成する() {
         return Err(植生個体別段選択の検収Error::検証用アセットを生成できなかった);
     }
     let 実行環境 = vegetation_run::植生世界の実行環境を作る(出力ルート, 出力ルート.置き場().個体の詳細度の検収().このディレクトリ().clone())?;
     let シェーダー入口 = crate::shader_copy::一時コピーを作る(出力ルート.置き場().個体の詳細度の検収のシェーダー().このディレクトリ()).map_err(植生個体別段選択の検収Error::シェーダーの一時コピーを作れなかった)?;
 
-    let 段あり = 描く(&実行環境, "on", &シェーダー入口, &[])?;
-    let 段なし = 描く(&実行環境, "off", &シェーダー入口, &["--no-instance-lod"])?;
-    let 帯の内側 = 描く(&実行環境, "band_inside", &シェーダー入口, &["--lod-probe-step", 帯の内側の刻み])?;
-    let 帯の外側 = 描く(&実行環境, "band_outside", &シェーダー入口, &["--lod-probe-step", 帯の外側の刻み])?;
+    let 段あり = try_描く(&実行環境, "on", &シェーダー入口, &[])?;
+    let 段なし = try_描く(&実行環境, "off", &シェーダー入口, &["--no-instance-lod"])?;
+    let 帯の内側 = try_描く(&実行環境, "band_inside", &シェーダー入口, &["--lod-probe-step", 帯の内側の刻み])?;
+    let 帯の外側 = try_描く(&実行環境, "band_outside", &シェーダー入口, &["--lod-probe-step", 帯の外側の刻み])?;
 
     let 段別 = judgment::check段が同時に立つこと(&段あり)?;
     let 画素 = judgment::check段の違いが絵に出ること(&段あり, &段なし)?;
@@ -66,7 +66,7 @@ fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, �
     ))
 }
 
-fn 描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収Error> {
+fn try_描く(実行環境: &描画検収の実行環境, 名前: &str, シェーダー入口: &絶対ファイルパス, 追加引数: &[&str]) -> Result<judgment::実行, 植生個体別段選択の検収Error> {
     let mut 引数: Vec<&str> = 共通引数.to_vec();
     引数.extend_from_slice(追加引数);
     let 結果 = 実行環境.描いて読み戻す(検収の実行名::try_new(名前)?, &vegetation_run::植生世界の起動指定を組み立てる(検収シーン, フレーム数, シェーダー入口, &引数))?;

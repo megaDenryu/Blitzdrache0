@@ -21,7 +21,7 @@ use error::小物の材質境界の検収Error;
 const 材質の数: usize = 3;
 
 pub fn 多材質小物の描画を確認する() -> ExitCode {
-    match 検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] prop-multi-material-draw成功: {要約}");
             ExitCode::SUCCESS
@@ -33,15 +33,15 @@ pub fn 多材質小物の描画を確認する() -> ExitCode {
     }
 }
 
-fn 検収する(出力ルート: &検証の出力ルート) -> Result<String, 小物の材質境界の検収Error> {
+fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 小物の材質境界の検収Error> {
     if !crate::gen_source_assets::検証用ソースアセットを生成して成否を返す() || !crate::compile_assets::既定を生成する() {
         return Err(小物の材質境界の検収Error::検証用アセットを生成できなかった);
     }
     check実行時形式の実在(出力ルート)?;
-    let 実行環境 = run::実行環境を作る(出力ルート, 出力ルート.置き場().多材質の小物の描画の検収().このディレクトリ().clone())?;
+    let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().多材質の小物の描画の検収().このディレクトリ().clone())?;
 
     let 材質色 = 実行環境.描いて読み戻す(run::材質の色の実行名, &run::起動指定を組み立てる(run::条件::材質の色をそのまま読む))?;
-    let 分布 = material_pixels::色の分布を採る(材質色.画像())?;
+    let 分布 = material_pixels::try_色の分布を採る(材質色.画像())?;
     let 画素判定 = judgment::check材質の境界(&分布)?;
     let 計数 = crate::report_parse::終了時報告から計数報告を取り出す(材質色.報告())?;
     count_judgment::check計数と材質の数(&計数, 材質の数)?;

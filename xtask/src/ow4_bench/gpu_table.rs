@@ -26,15 +26,15 @@ pub(super) struct GPU時間 {
     pub(super) 更新時合計ms: Option<f64>,   // 大気が変わったフレームだけ走る2区間の合計。空を描かない条件では`None`
 }
 
-pub(super) fn 取り出す(報告: &終了時報告) -> Result<GPU時間, 検収Error> {
-    let 表 = 表を読む(報告)?;
+pub(super) fn try_取り出す(報告: &終了時報告) -> Result<GPU時間, 検収Error> {
+    let 表 = try_表を読む(報告)?;
     let 定常 = 表.iter().filter(|(名前, _)| 定常合計へ入れるか(名前));
     Ok(GPU時間 {
-        シーン描画ms: 区間を参照する(&表, シーン描画の区間名)?,
-        シャドウ合計ms: 区間を参照する(&表, シャドウ合計の区間名)?,
-        空の定常合計ms: 区間群の合計(&表, &定常の区間一覧)?,
+        シーン描画ms: try_区間を参照する(&表, シーン描画の区間名)?,
+        シャドウ合計ms: try_区間を参照する(&表, シャドウ合計の区間名)?,
+        空の定常合計ms: try_区間群の合計(&表, &定常の区間一覧)?,
         定常合計ms: 定常.map(|(_, ミリ秒)| *ミリ秒).sum(),
-        更新時合計ms: 区間群の合計(&表, &更新時の区間一覧)?,
+        更新時合計ms: try_区間群の合計(&表, &更新時の区間一覧)?,
     })
 }
 
@@ -44,7 +44,7 @@ fn 定常合計へ入れるか(名前: &str) -> bool {
 
 /// 表の行を「区間名とミリ秒」の対の並びへ写す。区間名は行の頭から最初の`:`までであり、
 /// 区間の集合は実行の構成で変わるため、名前を型で数え上げず表として持つ。
-fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Error> {
+fn try_表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Error> {
     let mut 表 = Vec::new();
     for 行 in 報告.try_見出しの区画(見出し)?.行一覧() {
         let Some((名前, _)) = 行.原文().trim_start().split_once(':') else {
@@ -56,14 +56,14 @@ fn 表を読む(報告: &終了時報告) -> Result<Vec<(String, f64)>, 検収Er
     Ok(表)
 }
 
-fn 区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 検収Error> {
+fn try_区間を参照する(表: &[(String, f64)], 区間名: &str) -> Result<f64, 検収Error> {
     表.iter().find(|(名前, _)| 名前 == 区間名).map(|(_, ミリ秒)| *ミリ秒).ok_or_else(|| 区間の判定名(区間名).あるはずのものが無い破れ().into())
 }
 
 /// 名前で挙げた区間の合計。そろって立つか1本も立たないかのどちらかであり、一部だけ立つのは構成が想定と
 /// 違うことを意味するため、残りを0として足さず失敗にする。
-fn 区間群の合計(表: &[(String, f64)], 名前一覧: &[&str]) -> Result<Option<f64>, 検収Error> {
-    let 値一覧: Vec<Option<f64>> = 名前一覧.iter().map(|区間名| 区間を参照する(表, 区間名).ok()).collect();
+fn try_区間群の合計(表: &[(String, f64)], 名前一覧: &[&str]) -> Result<Option<f64>, 検収Error> {
+    let 値一覧: Vec<Option<f64>> = 名前一覧.iter().map(|区間名| try_区間を参照する(表, 区間名).ok()).collect();
     let 立った本数 = 値一覧.iter().filter(|値| 値.is_some()).count();
     if 立った本数 == 0 {
         return Ok(None);
