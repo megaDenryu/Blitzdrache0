@@ -33,9 +33,10 @@ describe('セルの相互変換と判別共用体のテスト', () => {
         const 音始まりセル: セル = { 種類: '音の始まり', 進行に従うか: true }
         const 音継続セル: セル = { 種類: '音の継続', 進行に従うか: false }
 
-        assert.equal(打点なしセル.種類 === '音の始まり', false)
-        assert.equal(音始まりセル.種類 === '音の始まり', true)
-        assert.equal(音継続セル.種類 === '音の継続', true)
-        assert.equal(音始まりセル.種類 === '音の継続', false)
+        const 種類が同じか = (対象: セル, 種類: セル['種類']): boolean => 対象.種類 === 種類
+        assert.equal(種類が同じか(打点なしセル, '音の始まり'), false)
+        assert.equal(種類が同じか(音始まりセル, '音の始まり'), true)
+        assert.equal(種類が同じか(音継続セル, '音の継続'), true)
+        assert.equal(種類が同じか(音始まりセル, '音の継続'), false)
     })
 })

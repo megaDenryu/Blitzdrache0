@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import type { 大域世界構造, チャンク座標, チャンク構造 } from '../../../生成/編集資源契約.ts'
+import type { 大域世界構造, チャンク座標, チャンク構造, マテリアル台帳 } from '../../../生成/編集資源契約.ts'
 import type { プロジェクト保管庫接続, 読込結果, 保存結果 } from '../../../境界/通信/index.ts'
 import { 読込成功, 読込無し, 保存成功, 保存状態サービス, 状態通知付き保管庫接続 } from '../../../境界/通信/index.ts'
 import { ワールド永続化サービス } from './永続化サービス.ts'
@@ -25,6 +25,8 @@ class 偽保管庫 implements プロジェクト保管庫接続 {
     public async チャンクの高さ格子を保存する(): Promise<保存結果> { this.保存呼出順序.push('チャンク高さ格子'); return 保存成功() }
     public async チャンクの材質重みを読む(): Promise<読込結果<ArrayBufferLike>> { return 読込無し() }
     public async チャンクの材質重みを保存する(): Promise<保存結果> { this.保存呼出順序.push('チャンク材質重み'); return 保存成功() }
+    public async マテリアル台帳を読む(): Promise<読込結果<マテリアル台帳>> { return 読込無し() }
+    public async マテリアル台帳を保存する(): Promise<保存結果> { return 保存成功() }
 }
 
 describe('ワールド永続化の大域世界構造整合テスト', () => {
