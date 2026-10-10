@@ -51,6 +51,7 @@ impl 粗マスの編集 {
     }
 
     /// 選んだ粗マスの高さの数値入力を動かしている値。
+    #[must_use]
     pub fn 高さを打った値(&self, 高さ: メートル) -> Self {
         Self {
             打っている高さ: Some(高さ), ..self.clone()

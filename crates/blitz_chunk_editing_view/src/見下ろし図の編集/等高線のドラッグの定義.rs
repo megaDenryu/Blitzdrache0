@@ -88,6 +88,7 @@ impl 等高線のドラッグ {
     }
 
     /// ポインタを図の点へ動かした値。
+    #[must_use]
     pub fn 動かした値(&self, 点: 図の点) -> Self {
         match self {
             Self::頂点を動かしている {

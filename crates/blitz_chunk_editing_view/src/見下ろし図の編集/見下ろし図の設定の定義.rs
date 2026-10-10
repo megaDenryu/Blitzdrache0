@@ -70,6 +70,7 @@ impl Default for 見下ろし図の設定 {
 
 impl 見下ろし図の設定 {
     /// 変更を反映した設定。
+    #[must_use]
     pub fn apply変更(self, 変更: 見下ろし図の設定の変更) -> Self {
         match 変更 {
             見下ろし図の設定の変更::新しく描く線の高さを打った(高さ) => Self { 新しく描く線の高さ: 高さ, ..self },

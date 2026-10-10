@@ -28,6 +28,7 @@ impl 建物と散布の表示内容 {
     }
 
     /// 建物の件数と選んでいる建物の欄を置き換えた表示内容。
+    #[must_use]
     pub fn with建物(self, 件数: usize, 選んでいる建物: Option<選んでいる建物の欄>) -> Self {
         Self {
             建物の件数: 件数, 選んでいる建物, ..self
@@ -35,6 +36,7 @@ impl 建物と散布の表示内容 {
     }
 
     /// 散布の設定と個体の本数を置き換えた表示内容。
+    #[must_use]
     pub fn with散布(self, 設定: 散布の設定, 本数: usize) -> Self {
         Self {
             散布の設定: Some(設定),

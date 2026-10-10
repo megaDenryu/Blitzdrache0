@@ -48,6 +48,7 @@ impl 等高線の編集 {
     }
 
     /// 描いている途中の頂点を捨てた値。
+    #[must_use]
     pub fn 途中の線を捨てた値(&self) -> Self {
         self.with途中の線(描いている途中の線::empty())
     }
@@ -58,6 +59,7 @@ impl 等高線の編集 {
     }
 
     /// 選んだ線の高さの数値入力を動かしている値。
+    #[must_use]
     pub fn 高さを打った値(&self, 高さ: メートル) -> Self {
         Self {
             打っている高さ: Some(高さ), ..self.clone()
