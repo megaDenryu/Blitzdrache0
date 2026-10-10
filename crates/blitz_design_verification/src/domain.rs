@@ -17,7 +17,7 @@
 //! Bしか起きていない状態遷移で `発生する(A)` が通る。人が読む粗い表記は、領域の側が名指しとは別に持つ。
 //! **この契約は識別用情報も名指しも単射であることを領域へ要求しない。** 要求しても実装は守れるとは限らないため、
 //! 異なる状態に同じ識別用情報が与えられたことを探索の側が検出し、その数え上げに `全件を数え上げた` を名乗らせない。異なる値に同じ名指しが与えられたことも同じ形で検出する
-//! 参照: `crates/blitz_design_verification/src/domain/exploration/breadth_first.rs`。
+//! 参照: `crates/blitz_design_verification/src/domain/exploration/幅優先の探索def.rs`。
 //! 参照: `_doc/設計/設計オントロジー.md` 第9節・第10節。
 
 mod exploration;

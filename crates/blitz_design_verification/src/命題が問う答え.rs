@@ -8,8 +8,8 @@
 
 use super::proposition::命題;
 use super::specification::命題の集合;
-use super::原子命題の定義::原子命題;
-use super::欠落が弱める答えの定義::欠落が弱める答え;
+use super::原子命題def::原子命題;
+use super::欠落が弱める答えdef::欠落が弱める答え;
 use super::量化の語彙::量化の対象集合;
 
 impl 原子命題 {

@@ -9,20 +9,21 @@
 
 mod nonempty;
 #[cfg(test)]
-mod nonempty_tests;
-#[path = "proposition/全称命題の定義.rs"]
-mod 全称命題の定義;
-#[path = "proposition/含意命題の定義.rs"]
-mod 含意命題の定義;
-#[path = "proposition/存在命題の定義.rs"]
-mod 存在命題の定義;
+#[path = "proposition/非空tests.rs"]
+mod 非空tests;
+#[path = "proposition/全称命題def.rs"]
+mod 全称命題def;
+#[path = "proposition/含意命題def.rs"]
+mod 含意命題def;
+#[path = "proposition/存在命題def.rs"]
+mod 存在命題def;
 
 pub use nonempty::{非空の命題List, 非空の命題Listの生成Error};
-pub use 全称命題の定義::全称命題;
-pub use 含意命題の定義::含意命題;
-pub use 存在命題の定義::存在命題;
+pub use 全称命題def::全称命題;
+pub use 含意命題def::含意命題;
+pub use 存在命題def::存在命題;
 
-use super::原子命題の定義::原子命題;
+use super::原子命題def::原子命題;
 use super::量化の語彙::{束縛変数, 量化の対象集合};
 
 /// 設計について真偽を問う式。

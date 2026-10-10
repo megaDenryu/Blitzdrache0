@@ -16,7 +16,7 @@ use crate::{設計関係の抽出漏れ, 設計関係グラフ};
 
 use super::super::evidence::{未決定の理由, 検証の方式, 検証結果};
 use super::super::proposition::命題;
-use super::super::原子命題の定義::原子命題;
+use super::super::原子命題def::原子命題;
 use super::super::量化の語彙::{束縛の割り当て, 量化の対象集合};
 use super::{列挙した対象, 原子と量化の対象集合の解き手, 命題の検証器, 結合を解く工程};
 

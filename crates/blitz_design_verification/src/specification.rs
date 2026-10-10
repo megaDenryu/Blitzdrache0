@@ -6,11 +6,12 @@
 //! 参照: `_doc/設計/設計オントロジー.md` 第8節。
 
 #[cfg(test)]
-mod specification_tests;
-#[path = "specification/命題名の定義.rs"]
-mod 命題名の定義;
+#[path = "specification/命題の集合tests.rs"]
+mod 命題の集合tests;
+#[path = "specification/命題名def.rs"]
+mod 命題名def;
 
-pub use 命題名の定義::命題名;
+pub use 命題名def::命題名;
 
 use super::evidence::{反例, 未決定の理由, 検証結果};
 use super::proposition::命題;

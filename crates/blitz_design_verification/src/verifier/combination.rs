@@ -9,8 +9,8 @@
 use super::super::evidence::{未決定の理由, 検証結果};
 use super::super::proposition::命題;
 use super::super::量化の語彙::{束縛の割り当て, 束縛変数, 量化の対象集合};
-use super::quantified_results::割り当てごとの検証結果一覧;
-use super::three_valued::子の命題の検証結果一覧;
+use super::量化の判定::割り当てごとの検証結果一覧;
+use super::三値の論理::子の命題の検証結果一覧;
 use super::原子と量化の対象集合の解き手;
 
 /// 原子と量化の対象集合の解き手を借りて、命題の木の結合を解く工程。

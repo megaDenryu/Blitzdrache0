@@ -12,7 +12,7 @@
 use crate::設計概念の識別用情報;
 
 use super::super::super::super::evidence::未決定の理由;
-use super::super::super::super::原子命題の定義::項;
+use super::super::super::super::原子命題def::項;
 use super::super::super::super::量化の語彙::束縛の割り当て;
 use super::super::構造の検証器;
 
