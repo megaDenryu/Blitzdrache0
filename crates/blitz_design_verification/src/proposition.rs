@@ -56,12 +56,12 @@ impl 命題 {
     }
 
     /// 連言を組む。0件の並びは、要求を1件も見ないまま証明済みになる偽の証明であるため、失敗で拒む。
-    pub fn 連言を組む(項一覧: Vec<Self>) -> Result<Self, 非空の命題Listの生成Error> {
+    pub fn try_連言を組む(項一覧: Vec<Self>) -> Result<Self, 非空の命題Listの生成Error> {
         Ok(Self::連言(非空の命題List::try_new(項一覧)?))
     }
 
     /// 選言を組む。0件の並びは恒偽であり、否定の下で何も見ずに証明済みを作るため、失敗で拒む。
-    pub fn 選言を組む(項一覧: Vec<Self>) -> Result<Self, 非空の命題Listの生成Error> {
+    pub fn try_選言を組む(項一覧: Vec<Self>) -> Result<Self, 非空の命題Listの生成Error> {
         Ok(Self::選言(非空の命題List::try_new(項一覧)?))
     }
 

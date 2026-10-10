@@ -55,7 +55,7 @@ impl エディターのウィンドウ {
 
     // 描画を1回通す。決まった回数を描く起動が描き終えたか描画が失敗したら、次の状態を返してイベントループを終える。エディターは次の状態へ置き換えたときに手放す。
     fn 描画を通す(エディター: &mut エディター, イベントループ: &ActiveEventLoop, 今: Instant) -> Option<Self> {
-        let 次の状態 = match エディター.描画を1回行う(今) {
+        let 次の状態 = match エディター.try_描画を1回行う(今) {
             Ok(None) => return None,
             Ok(Some(結果)) => Self::閉じた(閉じた後の終わり方::決まった回数を描き終えた(Box::new(結果), エディター.検証カウンタ())),
             Err(誤り) => Self::止まった(誤り.into()),
@@ -70,7 +70,7 @@ impl ApplicationHandler for エディターのウィンドウ {
         let Self::開く前(指定) = self else {
             return;
         };
-        *self = match エディター::開く(イベントループ, 指定.clone(), Instant::now()) {
+        *self = match エディター::try_開く(イベントループ, 指定.clone(), Instant::now()) {
             Ok(エディター) => Self::開いている(Box::new(エディター)),
             Err(誤り) => {
                 イベントループ.exit();
@@ -99,7 +99,7 @@ impl ApplicationHandler for エディターのウィンドウ {
                 }
             }
             _ => {
-                if let Err(誤り) = エディター.onウィンドウの出来事(&ウィンドウの出来事, 今) {
+                if let Err(誤り) = エディター.try_onウィンドウの出来事(&ウィンドウの出来事, 今) {
                     イベントループ.exit();
                     *self = Self::止まった(誤り.into());
                 }

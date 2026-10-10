@@ -10,7 +10,7 @@
 
 mod enumeration;
 
-use blitz_design_verification::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 有限全数の検証器, 状態遷移モデル, 設計概念の識別用情報, 領域から状態遷移モデルを組む};
+use blitz_design_verification::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 有限全数の検証器, 状態遷移モデル, 設計概念の識別用情報, try_領域から状態遷移モデルを組む};
 
 use super::behavior_landmark::広場の端のメートル;
 use super::behavior_naming::{旅行者の意図を名指す, 旅行者の現在地を名指す};
@@ -54,7 +54,7 @@ impl 旅行者の歩行を数え上げる領域 {
 
     /// 状態と状態遷移を数え上げた結果。網羅性は `連続量の標本に限る` で返る。
     pub fn 状態遷移モデルと網羅性を組む(&self) -> 探索が組んだ状態遷移モデルと網羅性 {
-        領域から状態遷移モデルを組む(self, 探索の上限::default()).unwrap_or_else(|食い違い| panic!("{食い違い}"))
+        try_領域から状態遷移モデルを組む(self, 探索の上限::default()).unwrap_or_else(|食い違い| panic!("{食い違い}"))
     }
 
     /// 数え上げた結果から命題の検証器を組む。

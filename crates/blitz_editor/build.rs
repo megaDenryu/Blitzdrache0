@@ -32,7 +32,7 @@ blitz_file::パスの木! {
 
 // mainがResultを返すとCargoには誤りのDebug形式だけが出るため、誤りはDisplay形式で標準エラー出力へ書き、失敗の終了コードで終える。
 fn main() -> ExitCode {
-    match 対象がwindowsならアイコンを埋め込む() {
+    match try_対象がwindowsならアイコンを埋め込む() {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
             eprintln!("{誤り}");
@@ -41,8 +41,8 @@ fn main() -> ExitCode {
     }
 }
 
-fn 対象がwindowsならアイコンを埋め込む() -> Result<(), アイコンの埋め込みError> {
-    if 環境変数を読む("CARGO_CFG_TARGET_OS")? != "windows" {
+fn try_対象がwindowsならアイコンを埋め込む() -> Result<(), アイコンの埋め込みError> {
+    if try_環境変数を読む("CARGO_CFG_TARGET_OS")? != "windows" {
         return Ok(());
     }
     let クレートの置き場 = 絶対ディレクトリパス::try_from環境変数("CARGO_MANIFEST_DIR").map_err(アイコンの埋め込みError::クレートの置き場を読めなかった)?;
@@ -50,12 +50,12 @@ fn 対象がwindowsならアイコンを埋め込む() -> Result<(), アイコ�
     アイコン.変わったら埋め込み直すようビルドへ登録する();
     let 番号 = アイコンのリソースの番号::アプリのアイコン.値().to_string();
     winresource::WindowsResource::new()
-        .set_icon_with_id(アイコン.リソースの定義へ書く表記()?, &番号)
+        .set_icon_with_id(アイコン.try_リソースの定義へ書く表記()?, &番号)
         .compile()
         .map_err(|誤り| アイコンの埋め込みError::リソースを組み立てられなかった { 誤り })
 }
 
-fn 環境変数を読む(名前: &'static str) -> Result<String, アイコンの埋め込みError> {
+fn try_環境変数を読む(名前: &'static str) -> Result<String, アイコンの埋め込みError> {
     env::var(名前).map_err(|誤り| アイコンの埋め込みError::環境変数を読めなかった { 名前, 誤り })
 }
 
@@ -84,7 +84,7 @@ impl アイコンのファイルのパス {
     }
 
     /// リソースの定義(rc ファイル)へ書く表記。rc ファイルへ書けるのは UTF-8 の文字列だけであるため、そうでないパスは型付きエラーにする。
-    fn リソースの定義へ書く表記(&self) -> Result<&str, アイコンの埋め込みError> {
+    fn try_リソースの定義へ書く表記(&self) -> Result<&str, アイコンの埋め込みError> {
         self.0.外部の道具へ渡すパス().to_str().ok_or_else(|| アイコンの埋め込みError::パスを文字列にできない { パス: self.0.clone() })
     }
 }
