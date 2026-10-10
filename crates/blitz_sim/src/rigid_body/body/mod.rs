@@ -55,12 +55,12 @@ impl 剛体 {
     }
 
     /// 動的または運動学的の速度。静的な剛体からは型付きエラーで読めない。
-    pub fn 速度(&self) -> Result<運動状態, 剛体の操作Error> {
+    pub fn try_速度(&self) -> Result<運動状態, 剛体の操作Error> {
         self.運動種別.速度().ok_or(剛体の操作Error::静的な剛体は速度を持たない { 識別子: self.識別子 })
     }
 
     // 作用の受け付けが蓄積器を借りるための口。触れるのは動的剛体の蓄積器だけである。
-    pub(in crate::rigid_body) fn 蓄積器を借りる(&mut self) -> Result<&mut 一刻みの作用の蓄積器, 剛体の操作Error> {
+    pub(in crate::rigid_body) fn try_蓄積器を借りる(&mut self) -> Result<&mut 一刻みの作用の蓄積器, 剛体の操作Error> {
         let 識別子 = self.識別子;
         match &mut self.運動種別 {
             運動Kind::動的 { 作用の蓄積器, .. } => Ok(作用の蓄積器),

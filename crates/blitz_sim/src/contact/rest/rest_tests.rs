@@ -7,7 +7,7 @@ use blitz_math::{メートル, ワールド, 位置, 秒};
 
 use super::super::contact_batches::接触拘束の二つのバッチ;
 use super::super::contact_test_fixtures::台帳へ登録する;
-use super::super::contact_thresholds::休止と判定する連続静穏の細分の本数;
+use super::super::contact_thresholds::try_休止と判定する連続静穏の細分の本数;
 use super::super::island::{接触島の一覧を構築する, 直前の細分の接触島List};
 use crate::rigid_body::{休止から起きた理由, 剛体の台帳, 剛体の識別子, 姿勢, 実行状態, 配置, 静穏が続いた細分の本数};
 use crate::xpbd::刻み幅;
@@ -23,7 +23,7 @@ fn 休止の閾値の本数(細分の刻み幅の秒数: f32) -> 静穏が続い
     let Ok(幅) = 刻み幅::try_new(秒::new(細分の刻み幅の秒数)) else {
         panic!("細分の刻み幅を作れない");
     };
-    let Ok(本数) = 休止と判定する連続静穏の細分の本数(幅) else {
+    let Ok(本数) = try_休止と判定する連続静穏の細分の本数(幅) else {
         panic!("休止の閾値を細分の本数へ写せない刻み幅である");
     };
     本数
@@ -81,7 +81,7 @@ fn 途中で静穏が崩れると静穏が続いた細分の本数が零へ戻�
 }
 
 fn 箱の実行状態(台帳: &剛体の台帳, 識別子: 剛体の識別子) -> 実行状態 {
-    let Ok(剛体) = 台帳.参照する(識別子) else {
+    let Ok(剛体) = 台帳.try_参照する(識別子) else {
         panic!("剛体の参照に失敗した");
     };
     剛体.実行状態()

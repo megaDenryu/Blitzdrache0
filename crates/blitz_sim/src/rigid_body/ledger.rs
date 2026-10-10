@@ -26,19 +26,19 @@ impl 剛体の台帳 {
     }
 
     /// 剛体を登録し、発行した識別子を返す。生成された剛体は起きた状態で始める。
-    pub fn 登録する(&mut self, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動Kind) -> Result<剛体の識別子, 剛体の操作Error> {
+    pub fn try_登録する(&mut self, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動Kind) -> Result<剛体の識別子, 剛体の操作Error> {
         let 番号 = u32::try_from(self.剛体一覧.len()).map_err(|_| 剛体の操作Error::剛体の数が過大)?;
         let 識別子 = 剛体の識別子::new(番号);
         self.剛体一覧.push(剛体::new(識別子, 配置, 質量特性, 運動種別));
         Ok(識別子)
     }
 
-    pub fn 参照する(&self, 識別子: 剛体の識別子) -> Result<&剛体, 剛体の操作Error> {
+    pub fn try_参照する(&self, 識別子: 剛体の識別子) -> Result<&剛体, 剛体の操作Error> {
         self.剛体一覧.get(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })
     }
 
     // 台帳の内部と物理の細分だけが書き換えの口を持つ。ゲーム側には見せない。
-    pub(crate) fn 書き換える(&mut self, 識別子: 剛体の識別子) -> Result<&mut 剛体, 剛体の操作Error> {
+    pub(crate) fn try_書き換える(&mut self, 識別子: 剛体の識別子) -> Result<&mut 剛体, 剛体の操作Error> {
         self.剛体一覧.get_mut(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })
     }
 

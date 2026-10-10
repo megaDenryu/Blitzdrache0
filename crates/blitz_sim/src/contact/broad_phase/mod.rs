@@ -6,4 +6,4 @@ mod candidate_filter;
 #[cfg(test)]
 mod broad_phase_tests;
 
-pub use candidate_filter::{剛体どうしの候補対, 剛体どうしの候補対を絞り込む};
+pub use candidate_filter::{剛体どうしの候補対, try_剛体どうしの候補対を絞り込む};

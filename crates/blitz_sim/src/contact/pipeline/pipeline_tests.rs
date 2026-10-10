@@ -9,16 +9,16 @@ fn 一定の力を加えた運動量の変化は細分数に依らず基本刻�
     for 細分の数 in [4u32, 8, 16] {
         let (mut 工程, mut 台帳, id) = テスト工程を作る(細分の数);
         let f = 力::成分から生成する(ニュートン::new(6.0), ニュートン::new(0.0), ニュートン::new(0.0));
-        let Ok(()) = 台帳.重心へ力を加える(id, f) else {
+        let Ok(()) = 台帳.try_重心へ力を加える(id, f) else {
             panic!();
         };
-        let Ok(()) = 工程.一刻み進める(&mut 台帳) else {
+        let Ok(()) = 工程.try_一刻み進める(&mut 台帳) else {
             panic!();
         };
-        let Ok(剛体) = 台帳.参照する(id) else {
+        let Ok(剛体) = 台帳.try_参照する(id) else {
             panic!();
         };
-        let Ok(速度) = 剛体.速度() else {
+        let Ok(速度) = 剛体.try_速度() else {
             panic!();
         };
         let 速度x = 速度.並進速度().x().値();
@@ -32,16 +32,16 @@ fn 衝撃を加えた運動量の変化は細分数に依らず衝撃そのも�
     for 細分の数 in [4u32, 8, 16] {
         let (mut 工程, mut 台帳, id) = テスト工程を作る(細分の数);
         let p = 衝撃::成分から生成する(ニュートン秒::new(3.0), ニュートン秒::new(0.0), ニュートン秒::new(0.0));
-        let Ok(()) = 台帳.重心へ衝撃を加える(id, p) else {
+        let Ok(()) = 台帳.try_重心へ衝撃を加える(id, p) else {
             panic!();
         };
-        let Ok(()) = 工程.一刻み進める(&mut 台帳) else {
+        let Ok(()) = 工程.try_一刻み進める(&mut 台帳) else {
             panic!();
         };
-        let Ok(剛体) = 台帳.参照する(id) else {
+        let Ok(剛体) = 台帳.try_参照する(id) else {
             panic!();
         };
-        let Ok(速度) = 剛体.速度() else {
+        let Ok(速度) = 剛体.try_速度() else {
             panic!();
         };
         let 速度x = 速度.並進速度().x().値();

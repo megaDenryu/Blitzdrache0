@@ -7,7 +7,7 @@
 
 mod participant_lookup;
 
-use participant_lookup::{find予測, 予測を書き戻す, 台帳から引く};
+use participant_lookup::{find予測, 予測を書き戻す, try_台帳から引く};
 
 use super::pipeline_body_rows::{接触の二つの参加者, 法線だけを同時に解く, 法線と接線の連立方程式を組む};
 use super::pipeline_error::接触の工程Error;
@@ -20,13 +20,13 @@ use crate::contact::static_friction::接触点集合の仮の乗数の集まり;
 use crate::rigid_body::剛体;
 
 impl 接触の解法ソルバー {
-    pub(super) fn 剛体どうしの接触点集合を一回反復する(&self, 集合: &mut [剛体と剛体の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
+    pub(super) fn try_剛体どうしの接触点集合を一回反復する(&self, 集合: &mut [剛体と剛体の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
         let Some(先頭) = 集合.first() else {
             return Ok(());
         };
         let (id_a, id_b) = (先頭.履歴の鍵().小さい方の剛体(), 先頭.履歴の鍵().大きい方の剛体());
         let (接触物性, 滑走中か) = (先頭.引数().接触物性, 先頭.静止摩擦の解の状態().滑走中か());
-        let 台帳の剛体 = (台帳から引く(剛体一覧, id_a)?, 台帳から引く(剛体一覧, id_b)?);
+        let 台帳の剛体 = (try_台帳から引く(剛体一覧, id_a)?, try_台帳から引く(剛体一覧, id_b)?);
         let 射影の前 = 接触の二つの参加者 {
             予測a: find予測(動的剛体一覧, id_a),
             予測b: find予測(動的剛体一覧, id_b),

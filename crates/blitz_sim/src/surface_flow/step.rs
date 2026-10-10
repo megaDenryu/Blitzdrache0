@@ -8,7 +8,7 @@ use super::spec::表面流の計算条件;
 use super::state::{usizeへ, 表面流状態};
 
 impl 表面流状態 {
-    pub fn 一ステップ進める(&self, 仕様: &表面流の計算条件) -> Result<Self, 表面流の計算条件の生成Error> {
+    pub fn try_一ステップ進める(&self, 仕様: &表面流の計算条件) -> Result<Self, 表面流の計算条件の生成Error> {
         let [列数指定値, 行数指定値] = 仕様.格子寸法();
         if self.格子寸法() != 仕様.格子寸法() {
             return Err(表面流の計算条件の生成Error::格子寸法が不一致 {

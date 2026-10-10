@@ -27,7 +27,7 @@ impl 一刻みの休止の質の読み取り {
         let 箱ごと = 箱id一覧
             .iter()
             .map(|&id| {
-                let Ok(剛体) = 台帳.参照する(id) else {
+                let Ok(剛体) = 台帳.try_参照する(id) else {
                     return 箱一つの読み取り {
                         速さ: 0.0,
                         角速度の大きさ: 0.0,

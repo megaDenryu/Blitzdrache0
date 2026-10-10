@@ -25,7 +25,7 @@ impl 表面流状態 {
             return Err(表面流の計算条件の生成Error::液膜厚さが不正 { 指定値: 液膜厚さ });
         }
         let mut 次 = self.clone();
-        let 添字 = self.添字を得る(座標)?;
+        let 添字 = self.try_添字を得る(座標)?;
         let 速度 = 次.セル一覧[添字].接線速度();
         次.セル一覧[添字] = 表面セル::new(液膜厚さ, 速度);
         Ok(次)
@@ -46,8 +46,8 @@ impl 表面流状態 {
         Ok(Self::構築する([列数, 行数], セル一覧))
     }
 
-    pub fn セル(&self, 座標: [u32; 2]) -> Result<表面セル, 表面流の計算条件の生成Error> {
-        self.添字を得る(座標).map(|添字| self.セル一覧[添字])
+    pub fn try_セル(&self, 座標: [u32; 2]) -> Result<表面セル, 表面流の計算条件の生成Error> {
+        self.try_添字を得る(座標).map(|添字| self.セル一覧[添字])
     }
 
     pub fn 総液膜厚さ(&self) -> f32 {
@@ -64,7 +64,7 @@ impl 表面流状態 {
         Self { 格子寸法, セル一覧 }
     }
 
-    fn 添字を得る(&self, [列, 行]: [u32; 2]) -> Result<usize, 表面流の計算条件の生成Error> {
+    fn try_添字を得る(&self, [列, 行]: [u32; 2]) -> Result<usize, 表面流の計算条件の生成Error> {
         let [列数, 行数] = self.格子寸法;
         if 列 >= 列数 || 行 >= 行数 {
             return Err(表面流の計算条件の生成Error::セル座標が範囲外 { 列, 行 });

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断5」「判断11」「判断12」「判断14」。
 
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::contact::contact_thresholds::{休止と判定する細分の本数の生成Error, 休止と判定する連続静穏の細分の本数};
+use crate::contact::contact_thresholds::{休止と判定する細分の本数の生成Error, try_休止と判定する連続静穏の細分の本数};
 use crate::contact::mixing_rule::混合則;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::rigid_body::静穏が続いた細分の本数;
@@ -24,7 +24,7 @@ pub struct 接触の品質と時間の構成値 {
 impl 接触の品質と時間の構成値 {
     /// 休止の閾値の物理時間を細分の本数へ写す導出をここで1度だけ行う。刻みごとに導き直すと、導出の書き方が呼び出し側へ散る。
     pub fn try_new(基本刻み幅: 刻み幅, 細分数: 細分数, 細分の刻み幅: 刻み幅, 解く品質: 接触を解く品質の設定, 混合則: 混合則) -> Result<Self, 休止と判定する細分の本数の生成Error> {
-        let 休止の閾値 = 休止と判定する連続静穏の細分の本数(細分の刻み幅)?;
+        let 休止の閾値 = try_休止と判定する連続静穏の細分の本数(細分の刻み幅)?;
         Ok(Self {
             基本刻み幅,
             細分数,

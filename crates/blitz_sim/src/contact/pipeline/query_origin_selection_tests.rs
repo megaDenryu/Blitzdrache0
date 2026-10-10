@@ -10,7 +10,7 @@ use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 
 use super::contact_test_pipeline_scene::試験の材質;
-use super::pipeline_contact_batch::{候補対の参加者を組む, find候補対の配置};
+use super::pipeline_contact_batch::{try_候補対の参加者を組む, find候補対の配置};
 use super::pipeline_space::接触の空間と世界;
 use super::substep_placement::細分の予測の結果;
 use crate::contact::broad_phase::剛体どうしの候補対;
@@ -29,9 +29,9 @@ fn 半分の長さ() -> 直方体の軸ごとの半分の長さ {
 // 一辺1メートルの動的な箱を台帳と空間の両方へ登録する。識別子は登録の順に増える。
 fn 箱を登録する(台帳: &mut 剛体の台帳, 空間: &mut 接触の空間と世界, 配置: 配置) -> 剛体の識別子 {
     let 一辺 = メートル::new(1.0);
-    let 特性 = 質量特性::一様な箱(キログラム::try_new(1.0).unwrap(), 一辺, 一辺, 一辺).unwrap();
-    let 識別子 = 台帳.登録する(配置, 特性, 運動Kind::動的で始める(運動状態::静止())).unwrap();
-    空間.剛体を登録する(識別子, &配置, 半分の長さ(), 試験の材質()).unwrap();
+    let 特性 = 質量特性::try_一様な箱(キログラム::try_new(1.0).unwrap(), 一辺, 一辺, 一辺).unwrap();
+    let 識別子 = 台帳.try_登録する(配置, 特性, 運動Kind::動的で始める(運動状態::静止())).unwrap();
+    空間.try_剛体を登録する(識別子, &配置, 半分の長さ(), 試験の材質()).unwrap();
     識別子
 }
 
@@ -48,7 +48,7 @@ fn 剛体どうしの対の基準原点は配置一覧の並びに依らず識�
     let 対 = 剛体どうしの候補対::new(小さい識別子, 大きい識別子);
     let (aの配置, bの配置) = find候補対の配置(&対, &予測の結果.接触点集合を作る配置一覧).unwrap();
     assert_eq!(aの配置.識別子, 小さい識別子);
-    let (参加者a, 参加者b) = 候補対の参加者を組む(aの配置, bの配置, &空間).unwrap();
+    let (参加者a, 参加者b) = try_候補対の参加者を組む(aの配置, bの配置, &空間).unwrap();
     let 小さい剛体の粗い位置 = 衝突の問い合わせの基準原点::剛体の粗い位置から選ぶ(&上の配置);
     assert_eq!(参加者a.識別子(), 小さい識別子);
     assert_eq!(参加者b.識別子(), 大きい識別子);

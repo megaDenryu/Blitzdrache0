@@ -13,7 +13,7 @@ use crate::rigid_body::{剛体, 剛体の識別子, 剛体の操作Error, 運動
 use crate::rigid_xpbd::姿勢自由度の参加者;
 
 impl 接触の解法ソルバー {
-    pub(super) fn 島の剛体どうしの速度段階を解く(
+    pub(super) fn try_島の剛体どうしの速度段階を解く(
         &self, 島: &接触島, バッチ: &mut 接触拘束の二つのバッチ, 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体], 初回: bool
     ) -> Result<(), 接触の工程Error> {
         let 剛体間区間 = 島.剛体どうしの接触拘束の区間();

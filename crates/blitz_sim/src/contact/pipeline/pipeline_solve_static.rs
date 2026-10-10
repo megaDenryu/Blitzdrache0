@@ -17,7 +17,7 @@ use crate::rigid_body::{剛体, 剛体の操作Error};
 use crate::rigid_xpbd::{予測の状態, 姿勢自由度の参加者};
 
 impl 接触の解法ソルバー {
-    pub(super) fn 静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
+    pub(super) fn try_静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
         let Some(先頭) = 集合.first() else {
             return Ok(());
         };

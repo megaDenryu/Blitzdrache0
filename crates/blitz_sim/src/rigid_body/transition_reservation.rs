@@ -55,7 +55,7 @@ impl 運動種別の状態遷移の予約 {
     }
 
     /// 工程1: 積まれた状態遷移の予約を順に反映し、状態遷移した剛体の識別子一覧(昇順・重複なし)を返す。
-    pub fn 反映する(&mut self, 剛体一覧: &mut [剛体], 基本刻み: 秒) -> Result<Vec<剛体の識別子>, 運動種別の状態遷移Error> {
+    pub fn try_反映する(&mut self, 剛体一覧: &mut [剛体], 基本刻み: 秒) -> Result<Vec<剛体の識別子>, 運動種別の状態遷移Error> {
         let 予約一覧 = std::mem::take(&mut self.待ち行列);
         let mut 状態遷移した剛体一覧 = Vec::with_capacity(予約一覧.len());
         for 予約 in 予約一覧 {

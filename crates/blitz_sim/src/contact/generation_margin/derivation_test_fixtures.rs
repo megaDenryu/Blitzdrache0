@@ -10,7 +10,7 @@
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{クォータニオン, メートル, メートル毎秒, ラジアン毎秒, ローカル, ワールド, 位置, 秒, 角速度, 速度};
 
-use super::derivation::calc細分の運動から接触生成の余白;
+use super::derivation::try_calc細分の運動から接触生成の余白;
 use super::motion::接触生成の余白を導く形の運動;
 use crate::rigid_body::運動状態;
 use crate::xpbd::刻み幅;
@@ -56,7 +56,7 @@ pub(super) fn 上下に並進する運動状態(上へ向かう速さ: f32) -> �
 }
 
 pub(super) fn 上下の立方体の余白(上の運動状態: 運動状態, 下の運動状態: 運動状態) -> f64 {
-    calc細分の運動から接触生成の余白(
+    try_calc細分の運動から接触生成の余白(
         &接触生成の余白を導く形の運動::from動く形(&立方体(0.5), 上の運動状態),
         &接触生成の余白を導く形の運動::from動く形(&立方体(-0.5), 下の運動状態),
         試験の刻み幅(),
