@@ -14,8 +14,6 @@ mod handler;
 mod persistent_bundles;
 #[path = "app/shutdown.rs"]
 mod shutdown;
-#[path = "app/sph_setup.rs"]
-mod sph_setup;
 #[path = "app/streaming.rs"]
 mod streaming;
 #[path = "app/visibility.rs"]
@@ -52,8 +50,6 @@ mod 検収の起動設定def;
 mod 画面の据え付けdef;
 #[path = "app/画面へ重ねるuiの描画データ.rs"]
 mod 画面へ重ねるuiの描画データ;
-#[path = "app/粒子の描画の指定.rs"]
-mod 粒子の描画の指定;
 #[path = "app/終了時の報告.rs"]
 mod 終了時の報告;
 #[path = "app/終了時の観測.rs"]

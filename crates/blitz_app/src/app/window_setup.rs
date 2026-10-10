@@ -8,6 +8,8 @@
 mod materials;
 #[path = "window_setup/window_create.rs"]
 mod window_create;
+#[path = "window_setup/粒子の描画の指定.rs"]
+mod 粒子の描画の指定;
 
 use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use winit::event_loop::ActiveEventLoop;
@@ -32,7 +34,7 @@ pub(super) fn try_ウィンドウとレンダラーを作る(
     世界実行: &mut crate::世界実行def::世界実行,
 ) -> Result<起動時に組み上げた一式, 起動Error> {
     let レンダラーの生成条件 = &作り方.レンダラーの生成条件;
-    let 粒子 = super::粒子の描画の指定::try_粒子の描画の指定を作る(作り方.粒子表示)?;
+    let 粒子 = 粒子の描画の指定::try_粒子の描画の指定を作る(作り方.粒子表示)?;
     // ゲームは重ね描きの層へ線も面も渡さないため、重ね描きの処理位置と資源を作らない。ゲームは垂直同期を待って提示し、絵の出る間隔を表示の周期に揃える。
     let 条件 = 表示の生成条件::new(*レンダラーの生成条件, 粒子, 重ね描きの描画の指定::使わない, 作り方.実表示計測要求, 提示の方式::垂直同期を待つ);
     let mut 表示 = 表示の据え付け::try_new(event_loop, window_create::ウィンドウの属性を作る(), 条件)?;
