@@ -9,7 +9,7 @@ export class 煙突の段数 {
     }
 
     // 画面が既定で選んでいる段数。1段は壁の外面へ差し込むだけで、上へ積み足す段を持たない。
-    public static 既定を作る(): 煙突の段数 {
+    public static default(): 煙突の段数 {
         return new 煙突の段数(1)
     }
 

@@ -13,7 +13,7 @@ export async function 応答からエラーを読み取る(応答: Response): Pr
     }
 }
 
-export function to通信例外のサーバー通信Error(原因: unknown): サーバー通信Error {
+export function toサーバー通信Error(原因: unknown): サーバー通信Error {
     const 説明 = 原因 instanceof Error ? 原因.message : String(原因)
     return { 種別: '通信失敗', 説明 }
 }

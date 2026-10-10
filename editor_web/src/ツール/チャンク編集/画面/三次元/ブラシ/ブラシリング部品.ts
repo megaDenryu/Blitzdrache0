@@ -28,7 +28,7 @@ export class ブラシリング部品 extends グループ {
     public set半径(半径メートル: number): this {
         this._破棄済みを検査する()
         this._半径メートル = 半径メートル
-        this._calc頂点()
+        this._set頂点()
         return this
     }
 
@@ -47,11 +47,11 @@ export class ブラシリング部品 extends グループ {
         this._中心X = x
         this._中心Z = z
         this.位置を設定する(x, 0, z)
-        this._calc頂点()
+        this._set頂点()
         return this
     }
 
-    private _calc頂点(): void {
+    private _set頂点(): void {
         this._リング.更新する(this._角度列, this._中心X, this._中心Z, this._半径メートル, this._地形高さ場)
         this._塗り円.更新する(this._角度列, this._中心X, this._中心Z, this._半径メートル * ブラシ内外比, this._地形高さ場)
     }

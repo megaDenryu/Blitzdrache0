@@ -6,7 +6,7 @@ export { type 道路の泥の被覆の記録の写し } from './道路の泥の�
 export { 道路の泥の追従方針の既定, type 道路の泥の追従方針 } from './道路の泥の追従方針.ts'
 export { 合計255へ正規化する } from './地表材質正規化.ts'
 export { 道路スプライン } from './道路スプライン.ts'
-export { 道路の一覧 } from './道路の一覧.ts'
+export { 道路List } from './道路の一覧.ts'
 export { 編集対象の道路一覧 } from './編集対象の道路一覧.ts'
 export {
     チャンクの道路の既定の設定,
@@ -16,7 +16,7 @@ export {
 export { 同じ道路点を指すか, type 道路点の在り処 } from './道路点の在り処.ts'
 export {
     所属の道路一覧を取り出す,
-    calc道路対象の所属 as calc道路対象の所属,
+    to道路の所属 as to道路の所属,
     道路対象の道路一覧を取り出す,
     道路対象の道路スプラインを取り出す,
     type 道路の所属,
