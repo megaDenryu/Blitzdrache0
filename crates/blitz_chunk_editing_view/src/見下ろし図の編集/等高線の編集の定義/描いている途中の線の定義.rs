@@ -21,7 +21,7 @@ impl MValueObject for 描いている途中の線 {}
 
 impl 描いている途中の線 {
     /// 描いていない線。
-    pub fn 空の線() -> Self {
+    pub fn empty() -> Self {
         Self(Vec::new())
     }
 

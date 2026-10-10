@@ -15,7 +15,7 @@ impl M不変Data for 三つの成分 {}
 impl MValueObject for 三つの成分 {}
 
 impl 三つの成分 {
-    pub(super) const fn 生成する(x: f64, y: f64, z: f64) -> Self {
+    pub(super) const fn new(x: f64, y: f64, z: f64) -> Self {
         Self { x, y, z }
     }
 
@@ -32,15 +32,15 @@ impl 三つの成分 {
     }
 
     pub(super) fn 足す(self, 相手: Self) -> Self {
-        Self::生成する(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
+        Self::new(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
     }
 
     pub(super) fn 引く(self, 相手: Self) -> Self {
-        Self::生成する(self.x - 相手.x, self.y - 相手.y, self.z - 相手.z)
+        Self::new(self.x - 相手.x, self.y - 相手.y, self.z - 相手.z)
     }
 
     pub(super) fn 倍にする(self, 倍率: f64) -> Self {
-        Self::生成する(self.x * 倍率, self.y * 倍率, self.z * 倍率)
+        Self::new(self.x * 倍率, self.y * 倍率, self.z * 倍率)
     }
 
     pub(super) fn 内積(self, 相手: Self) -> f64 {
@@ -48,7 +48,7 @@ impl 三つの成分 {
     }
 
     pub(super) fn 外積(self, 相手: Self) -> Self {
-        Self::生成する(self.y * 相手.z - self.z * 相手.y, self.z * 相手.x - self.x * 相手.z, self.x * 相手.y - self.y * 相手.x)
+        Self::new(self.y * 相手.z - self.z * 相手.y, self.z * 相手.x - self.x * 相手.z, self.x * 相手.y - self.y * 相手.x)
     }
 
     // 単精度へ狭めた3つの成分。単精度の範囲を外れるか有限でない成分があれば無い。

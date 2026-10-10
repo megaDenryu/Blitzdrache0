@@ -24,7 +24,7 @@ pub struct 焼き直した地面の頂点 {
 
 impl 焼き直した地面の頂点 {
     /// まだ1度も焼き直していない作業領域を作る。
-    pub fn 空で作る() -> Self {
+    pub fn empty() -> Self {
         Self::default()
     }
 

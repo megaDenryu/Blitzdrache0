@@ -29,7 +29,7 @@ impl MValueObject for 見下ろし図の下地の画素 {}
 
 impl 見下ろし図の下地の画素 {
     /// 範囲の高さ場と地表材質の重みから作る。前提: 2つは同じ範囲から切り出した、同じ寸法の格子である。
-    pub fn 範囲の高さ場と重みから作る(高さ場: &高さ場, 重み: &地表材質の重み) -> Self {
+    pub fn from範囲の高さ場と重み(高さ場: &高さ場, 重み: &地表材質の重み) -> Self {
         let 高さの並び: Vec<f64> = 高さ場.高さの並び().iter().map(|高さ| f64::from(高さ.値())).collect();
         let 最小 = 高さの並び.iter().copied().fold(f64::INFINITY, f64::min);
         let 最大 = 高さの並び.iter().copied().fold(f64::NEG_INFINITY, f64::max);
@@ -65,11 +65,11 @@ impl 見下ろし図の下地の画素 {
 fn 重みで混ぜた識別色(重み: [u8; 4]) -> [f64; 3] {
     let 合計: f64 = 重み.iter().map(|重み| f64::from(*重み)).sum();
     if 合計 == 0.0 {
-        return 識別色::層から求める(地表材質の層::草).実数の成分();
+        return 識別色::from層(地表材質の層::草).実数の成分();
     }
     let mut 色 = [0.0; 3];
     for (番号, 層) in 地表材質の層::層の番号の順.into_iter().enumerate() {
-        for (成分, 値) in 色.iter_mut().zip(識別色::層から求める(層).実数の成分()) {
+        for (成分, 値) in 色.iter_mut().zip(識別色::from層(層).実数の成分()) {
             *成分 += 値 * f64::from(重み[番号]) / 合計;
         }
     }

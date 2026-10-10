@@ -20,7 +20,7 @@ impl MValueObject for 欄の上の点 {}
 
 impl 欄の上の点 {
     /// 図の点と欄の点から作る。
-    pub fn 生成する(図の点: 図の点, 欄の点: 縦横の論理画素) -> Self {
+    pub fn new(図の点: 図の点, 欄の点: 縦横の論理画素) -> Self {
         Self { 図の点, 欄の点 }
     }
 

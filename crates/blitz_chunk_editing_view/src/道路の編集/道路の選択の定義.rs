@@ -19,7 +19,7 @@ impl MValueObject for 道路点の指定 {}
 
 impl 道路点の指定 {
     /// 道路の番号と道路点の番号から作る。
-    pub fn 生成する(道路: 道路の番号, 点: 道路点の番号) -> Self {
+    pub fn new(道路: 道路の番号, 点: 道路点の番号) -> Self {
         Self { 道路, 点 }
     }
 

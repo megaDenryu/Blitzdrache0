@@ -26,7 +26,7 @@ impl MValueObject for 軸の座標の並び {}
 
 impl 軸の座標の並び {
     /// メッシュの頂点の位置の、添字の成分(東なら0、南なら2)を並べる。
-    pub(super) fn メッシュの成分から作る(メッシュ: &メッシュデータ, 成分の添字: usize) -> Self {
+    pub(super) fn fromメッシュの成分(メッシュ: &メッシュデータ, 成分の添字: usize) -> Self {
         let mut 座標一覧: Vec<f64> = メッシュ.頂点一覧.iter().map(|頂点| f64::from(頂点.位置[成分の添字])).collect();
         座標一覧.sort_by(f64::total_cmp);
         座標一覧.dedup();

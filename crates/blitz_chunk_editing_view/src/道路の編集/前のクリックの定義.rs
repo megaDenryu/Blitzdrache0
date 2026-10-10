@@ -21,7 +21,7 @@ impl MValueObject for 前のクリック {}
 
 impl 前のクリック {
     /// 時刻と画素の位置でしたクリック。
-    pub(super) fn 生成する(時刻: Instant, 画素: シーンビューの中の画素の位置) -> Self {
+    pub(super) fn new(時刻: Instant, 画素: シーンビューの中の画素の位置) -> Self {
         Self { 時刻, 画素 }
     }
 

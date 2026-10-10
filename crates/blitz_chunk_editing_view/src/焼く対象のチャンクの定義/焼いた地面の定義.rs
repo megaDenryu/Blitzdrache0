@@ -22,7 +22,7 @@ pub struct 焼いた地面 {
 }
 
 impl 焼いた地面 {
-    pub(super) fn 生成する(入力: 束の描画入力, 三角形: 地面の三角形) -> Self {
+    pub(super) fn new(入力: 束の描画入力, 三角形: 地面の三角形) -> Self {
         Self { 入力, 三角形 }
     }
 

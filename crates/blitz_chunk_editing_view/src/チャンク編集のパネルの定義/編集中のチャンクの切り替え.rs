@@ -9,7 +9,7 @@ use super::{チャンク編集のパネル, 選んでいるもの};
 
 impl チャンク編集のパネル {
     // 座標のチャンクへ替えた値。替わったら選択を外し、描いている途中の等高線を捨てる。
-    pub(super) fn チャンクを替えた値(&self, 座標: チャンク座標) -> Self {
+    pub(super) fn withチャンク(&self, 座標: チャンク座標) -> Self {
         let 世界 = self.世界.チャンクを選んだ値(座標);
         if 世界 == self.世界 {
             return self.clone();
