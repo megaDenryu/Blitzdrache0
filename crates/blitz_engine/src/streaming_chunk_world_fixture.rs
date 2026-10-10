@@ -38,7 +38,7 @@ fn calcチャンク目録(名前: &str, 座標一覧: &[(i32, i32)]) -> チャ�
         let Ok(id) = アセットID::try_new(&calc名称(名前, *x, *z)) else {
             panic!("試験用アセットIDを作れなかった");
         };
-        if let Err(誤り) = 目録.登録する(チャンク座標::new(*x, *z), id) {
+        if let Err(誤り) = 目録.try_登録する(チャンク座標::new(*x, *z), id) {
             panic!("試験用目録へ登録できなかった: {誤り}");
         }
     }

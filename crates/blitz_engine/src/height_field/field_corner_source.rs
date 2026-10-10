@@ -29,6 +29,6 @@ impl 高さ場 {
     fn 格子点の高さを倍精度で読む(&self, 東添字: i32, 南添字: i32) -> Option<f64> {
         let 東添字 = u32::try_from(東添字).ok()?;
         let 南添字 = u32::try_from(南添字).ok()?;
-        self.格子点の高さ(東添字, 南添字).ok().map(|高さ| f64::from(高さ.値()))
+        self.try_格子点の高さ(東添字, 南添字).ok().map(|高さ| f64::from(高さ.値()))
     }
 }

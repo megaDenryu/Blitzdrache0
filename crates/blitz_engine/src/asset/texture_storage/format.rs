@@ -21,7 +21,7 @@ pub enum テクスチャ格納形式 {
 
 impl テクスチャ格納形式 {
     /// 縮小段1段の寸法から、その段がファイルとGPUで占めるバイト数を求める。
-    pub fn calc縮小段の格納バイト数(self, 段の寸法: 縮小段の寸法) -> Result<u64, テクスチャ格納バイト数の計算Error> {
+    pub fn try_calc縮小段の格納バイト数(self, 段の寸法: 縮小段の寸法) -> Result<u64, テクスチャ格納バイト数の計算Error> {
         let 個数 = match self {
             Self::RGBA8 => u64::from(段の寸法.幅を返す()) * u64::from(段の寸法.高さを返す()),
             Self::BC1 => ブロック格子::new(段の寸法).総ブロック数を返す(),

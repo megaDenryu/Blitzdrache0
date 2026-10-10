@@ -6,7 +6,7 @@ use super::super::bytes::書込先;
 use crate::asset::mesh_data::メッシュデータ;
 use crate::asset::mesh_primitive::メッシュプリミティブ;
 
-pub(super) fn 書く(出力: &mut 書込先, メッシュ: &メッシュデータ) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(super) fn try_書く(出力: &mut 書込先, メッシュ: &メッシュデータ) -> Result<(), アセットの実行時形式の読み書きError> {
     if メッシュ.プリミティブ列.is_empty() {
         return Err(材質割当の確認Error::プリミティブなし.into());
     }

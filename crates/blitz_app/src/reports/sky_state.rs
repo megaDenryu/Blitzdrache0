@@ -8,7 +8,7 @@ mod row;
 
 use std::process::ExitCode;
 
-use blitz_engine::sky::{calc天空状態, 空と太陽の設定};
+use blitz_engine::sky::{try_calc天空状態, 空と太陽の設定};
 use blitz_engine::time::世界時刻;
 use blitz_math::大域秒;
 
@@ -47,7 +47,7 @@ fn 系列を出す(代表: &代表時刻, 一日の秒数: f64, 空と太陽の�
     for (系列, 日数) in 系列一覧 {
         let 時刻 = 日をずらす(代表.時刻, 一日の秒数 * 日数)?;
         let 一日内時刻 = 時刻.一日内時刻へ(空と太陽の設定.天球().一日の長さ())?;
-        let 状態 = calc天空状態(時刻, 空と太陽の設定)?;
+        let 状態 = try_calc天空状態(時刻, 空と太陽の設定)?;
         row::行を出す(系列, 代表.名前, 時刻, 一日内時刻, &状態);
     }
     Ok(())

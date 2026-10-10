@@ -19,7 +19,7 @@ pub(super) struct 升目の中の位置 {
     pub(super) 南の比: f64,
 }
 
-pub(super) fn calc升目の中の位置(諸元: 高さ場諸元, 位置: 大域ワールド位置) -> Result<升目の中の位置, 高さ場の問い合わせError> {
+pub(super) fn try_calc升目の中の位置(諸元: 高さ場諸元, 位置: 大域ワールド位置) -> Result<升目の中の位置, 高さ場の問い合わせError> {
     let 東の大域メートル = 位置.x().値();
     let 南の大域メートル = 位置.z().値();
     let 範囲の外 = 高さ場の問い合わせError {

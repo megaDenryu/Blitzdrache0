@@ -23,7 +23,7 @@ impl 太陽光色 {
     }
 
     /// 自身を係数0、相手を係数1として線形に混ぜる。両端が値域内であるため結果も値域内に収まる。
-    pub fn 混ぜる(&self, 相手: &Self, 係数: f32) -> Result<Self, 天空状態の計算Error> {
+    pub fn try_混ぜる(&self, 相手: &Self, 係数: f32) -> Result<Self, 天空状態の計算Error> {
         let 混ぜた = [0, 1, 2].map(|添字| self.成分[添字] + (相手.成分[添字] - self.成分[添字]) * 係数);
         Self::try_new(混ぜた[0], 混ぜた[1], 混ぜた[2])
     }

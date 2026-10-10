@@ -74,7 +74,7 @@ impl 高さ場諸元 {
         self.東方向の格子点数 * self.南方向の格子点数
     }
 
-    pub(super) fn calc標本数のusize(&self) -> Result<usize, 高さ場の生成Error> {
+    pub(super) fn try_calc標本数のusize(&self) -> Result<usize, 高さ場の生成Error> {
         usize::try_from(self.標本数()).map_err(|_| 高さ場の生成Error::標本数表現不能(self.標本数()))
     }
 }

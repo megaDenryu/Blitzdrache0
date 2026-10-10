@@ -10,7 +10,7 @@ use blitz_math::{大域メートル, 大域ワールド位置};
 use super::field::高さ場;
 
 impl 高さ場 {
-    pub(super) fn calc格子原点からの位置(&self, 位置: 大域ワールド位置) -> Result<高さ場の格子原点からの位置, 高さ場の位置の生成Error> {
+    pub(super) fn try_calc格子原点からの位置(&self, 位置: 大域ワールド位置) -> Result<高さ場の格子原点からの位置, 高さ場の位置の生成Error> {
         高さ場の格子原点からの位置::try_new(位置.x().値() - self.諸元().格子原点の東成分().値(), 位置.y().値(), 位置.z().値() - self.諸元().格子原点の南成分().値())
     }
 

@@ -87,7 +87,7 @@ pub use camera::{カメラ, カメラの操作意図, ピッチの範囲, ピッ
 pub use chunk::チャンク座標;
 pub use frame_composition::calc既定フレーム構成;
 pub use instance_lod::{個体別段状態, 個体詳細段, 個体詳細段選択設定の生成Error, 個体詳細段選択設定};
-pub use lighting::{天空状態をライティングへ写す, 既定の影響半径を作る, 既定ライティングを作る};
+pub use lighting::{try_天空状態をライティングへ写す, 既定の影響半径を作る, 既定ライティングを作る};
 pub use static_shape::読込済みチャンクの形の版;
 pub use streaming::{
     GPU転送完了結果, ストリーミングメモリ量, ストリーミング予算, ストリーミング予算の確認Error, ストリーミング予算結果, ストリーミング見積の計算Error, ストリーミング調停, ストリーミング調停Error, ストリーミング調停設定, ストリーミング転送量,

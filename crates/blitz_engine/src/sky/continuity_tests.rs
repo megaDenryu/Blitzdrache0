@@ -5,7 +5,7 @@
 
 use blitz_math::大域秒;
 
-use super::{天空状態, calc天空状態, 空と太陽の設定};
+use super::{天空状態, try_calc天空状態, 空と太陽の設定};
 use crate::time::世界時刻;
 
 const 一日の秒数: f64 = 86_400.0;
@@ -16,7 +16,7 @@ const 許容差: f32 = 0.01;
 
 fn calc秒数の天空状態(秒数: f64) -> 天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(秒数)).unwrap();
-    calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
 }
 
 fn check差(前: &天空状態, 後: &天空状態, 秒数: f64) {

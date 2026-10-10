@@ -8,7 +8,7 @@
 use blitz_collision::height_field::{升目の一辺, 升目の中の比, 升目の値の生成Error, 升目の四隅の高さ, 升目の地表の面, 地表の単位向き};
 use blitz_math::{ワールド, 大域メートル, 大域ワールド位置, 方向};
 
-use super::cell_position::{升目の中の位置, calc升目の中の位置};
+use super::cell_position::{升目の中の位置, try_calc升目の中の位置};
 use super::error::高さ場の問い合わせError;
 use super::field::高さ場;
 use super::ground_surface::世界の地表の面;
@@ -17,8 +17,8 @@ use super::triangle_location::地表の三角形の所在;
 impl 高さ場 {
     /// 大域ワールド位置の水平2成分(東と南)から、その点の地表の面を求める。
     /// 高さ場の広がりの外を問い合わせた場合は型付きエラーにし、水平な面へ落とさない。
-    pub fn calc大域の水平位置の地表の面(&self, 位置: 大域ワールド位置) -> Result<世界の地表の面, 高さ場の問い合わせError> {
-        let 升目 = calc升目の中の位置(self.諸元(), 位置)?;
+    pub fn try_calc大域の水平位置の地表の面(&self, 位置: 大域ワールド位置) -> Result<世界の地表の面, 高さ場の問い合わせError> {
+        let 升目 = try_calc升目の中の位置(self.諸元(), 位置)?;
         let 面 = self.calc升目の中の地表の面(升目);
         Ok(calc世界の地表の面(
             大域ワールド位置::new(位置.x(), 大域メートル::new(面.高さ()), 位置.z()),
@@ -43,7 +43,7 @@ impl 高さ場 {
     ///
     /// 注意: 呼んでよいのは升目の中の位置を求めた後だけである。その工程が四隅すべての格子添字が格子に収まることを保証する。
     fn 升目の隅の高さ(&self, 東添字: u32, 南添字: u32) -> f64 {
-        match self.格子点の高さ(東添字, 南添字) {
+        match self.try_格子点の高さ(東添字, 南添字) {
             Ok(高さ) => f64::from(高さ.値()),
             Err(誤り) => panic!("升目の四隅の格子添字が格子の外だった(不変条件の破れ): {誤り}"),
         }

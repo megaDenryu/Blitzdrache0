@@ -72,7 +72,7 @@ fn 試験用目録() -> チャンク目録 {
         let Ok(アセット) = アセットID::try_new(&format!("chunk_x{x}_z{z}")) else {
             panic!("試験用IDを生成できなかった");
         };
-        if let Err(誤り) = 目録.登録する(チャンク座標::new(x, z), アセット) {
+        if let Err(誤り) = 目録.try_登録する(チャンク座標::new(x, z), アセット) {
             panic!("試験用目録へ登録できなかった: {誤り}");
         }
     }

@@ -21,7 +21,7 @@ pub(in crate::asset::runtime_format::scene) fn try_版4までのテクスチャ�
     };
     let 宣言長 = 入力.try_u64()?;
     let 期待長 = 縮小段の寸法::try_new(幅, 高さ)
-        .and_then(|寸法| テクスチャ格納形式::RGBA8.calc縮小段の格納バイト数(寸法))
+        .and_then(|寸法| テクスチャ格納形式::RGBA8.try_calc縮小段の格納バイト数(寸法))
         .map_err(格納済みテクスチャの生成Error::from)?;
     if 期待長 != 宣言長 {
         return Err(格納済みテクスチャの生成Error::宣言長と実長が一致しない { 期待長, 実長: 宣言長 }.into());

@@ -6,15 +6,15 @@ use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::animation_clip::アニメーションクリップ;
 
-pub(in crate::asset::runtime_format::scene) fn 一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.try_件数(一覧.len())?;
     for クリップ in 一覧 {
-        クリップを書く(出力, クリップ, ジョイント数)?;
+        try_クリップを書く(出力, クリップ, ジョイント数)?;
     }
     Ok(())
 }
 
-fn クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+fn try_クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(ジョイント数) = ジョイント数 else {
         return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);
     };
@@ -33,9 +33,9 @@ fn クリップを書く(出力: &mut 書込先, クリップ: &アニメーシ�
     出力.try_f32(継続秒)?;
     出力.try_件数(ジョイント数)?;
     for チャンネル in &クリップ.ジョイントチャンネル一覧 {
-        channel::書く(出力, チャンネル.平行移動.as_ref(), 継続秒)?;
-        channel::書く(出力, チャンネル.回転.as_ref(), 継続秒)?;
-        channel::書く(出力, チャンネル.スケール.as_ref(), 継続秒)?;
+        channel::try_書く(出力, チャンネル.平行移動.as_ref(), 継続秒)?;
+        channel::try_書く(出力, チャンネル.回転.as_ref(), 継続秒)?;
+        channel::try_書く(出力, チャンネル.スケール.as_ref(), 継続秒)?;
     }
     Ok(())
 }

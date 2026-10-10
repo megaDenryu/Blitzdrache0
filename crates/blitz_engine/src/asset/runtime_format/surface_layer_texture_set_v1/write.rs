@@ -4,18 +4,18 @@
 //! テクスチャの並びをシーンの版5と同じ工程で書くのは、格納形式と縮小段の列の並びを2箇所で決めないためである。
 
 use super::super::scene::bytes::書込先;
-use super::super::scene::write_element::版5のテクスチャを書く;
+use super::super::scene::write_element::try_版5のテクスチャを書く;
 use super::super::アセットの実行時形式の読み書きError;
 use crate::surface_layer_textures::地表層テクスチャ集;
 
-pub(super) fn 地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(super) fn try_地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let mut 出力 = 書込先::new();
     出力.try_件数(テクスチャ集.材質ごとのタイル().len())?;
     for タイル in テクスチャ集.材質ごとのタイル() {
         let 材質名 = タイル.材質名().文字列().as_bytes();
         出力.try_件数(材質名.len())?;
         出力.バイト列(材質名);
-        版5のテクスチャを書く(&mut 出力, Some(タイル.ベースカラー()))?;
+        try_版5のテクスチャを書く(&mut 出力, Some(タイル.ベースカラー()))?;
     }
     for 索引 in テクスチャ集.層ごとの材質索引().層ごとの索引() {
         出力.u32(索引);

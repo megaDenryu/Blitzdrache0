@@ -6,15 +6,15 @@
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
-use super::material_element::係数を書く;
+use super::material_element::try_係数を書く;
 use super::texture::テクスチャを書く工程;
 use crate::asset::material_data::地表の層の重ね合わせデータ;
 
-pub(super) fn 書く(出力: &mut 書込先, 値: &地表の層の重ね合わせデータ, テクスチャを書く: テクスチャを書く工程) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(super) fn try_書く(出力: &mut 書込先, 値: &地表の層の重ね合わせデータ, テクスチャを書く: テクスチャを書く工程) -> Result<(), アセットの実行時形式の読み書きError> {
     テクスチャを書く(出力, Some(値.重みテクスチャ()))?;
     for 倍率 in 値.層ごとのタイル倍率() {
         出力.try_f32(倍率)?;
     }
-    係数を書く(出力, 値.金属度係数())?;
-    係数を書く(出力, 値.粗さ係数())
+    try_係数を書く(出力, 値.金属度係数())?;
+    try_係数を書く(出力, 値.粗さ係数())
 }

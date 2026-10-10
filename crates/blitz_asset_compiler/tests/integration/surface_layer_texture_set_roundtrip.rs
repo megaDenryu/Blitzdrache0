@@ -8,7 +8,7 @@
 #![allow(non_snake_case)]
 
 use blitz_asset_compiler::{テクスチャ格納の方式, 地表層タイルの置き場, 地表層テクスチャ集アセットをコンパイルする, 地表材質の層割当};
-use blitz_engine::surface_layer_textures::実行時形式から地表層テクスチャ集を読む;
+use blitz_engine::surface_layer_textures::try_実行時形式から地表層テクスチャ集を読む;
 
 /// 生成器が書き出す4層の純色。`examples/generate_source_assets/surface_layer_tiles.rs`の写しであり、
 /// 焼いた結果の画素がこの色のままであることを確かめるためにここへ持つ。
@@ -27,7 +27,7 @@ fn 焼く(層割当: &地表材質の層割当) -> Result<Vec<u8>, String> {
 #[test]
 fn 既定の層割当で焼いた集は実行時形式から層ごとの純色として読み戻せる() {
     let バイト列 = 焼く(&地表材質の層割当::既定を作る()).unwrap();
-    let テクスチャ集 = 実行時形式から地表層テクスチャ集を読む(&バイト列).unwrap();
+    let テクスチャ集 = try_実行時形式から地表層テクスチャ集を読む(&バイト列).unwrap();
     assert_eq!(テクスチャ集.材質ごとのタイル().len(), 4);
     for (層番号, 期待する色) in 層ごとの純色.iter().enumerate() {
         let タイル = テクスチャ集.層のタイル(層番号);
@@ -46,7 +46,7 @@ fn 同じ層割当で2度焼いたバイト列は一致する() {
 #[test]
 fn 同じ材質名を2つの層が指しても焼けて索引が一致する() {
     let 層割当 = 地表材質の層割当::try_from文字列(["grass_a", "grass_a", "rock_a", "sand_a"]).unwrap();
-    let テクスチャ集 = 実行時形式から地表層テクスチャ集を読む(&焼く(&層割当).unwrap()).unwrap();
+    let テクスチャ集 = try_実行時形式から地表層テクスチャ集を読む(&焼く(&層割当).unwrap()).unwrap();
     // タイルは重複を除いて3枚になり、層0と層1が同じ索引を指す。
     assert_eq!(テクスチャ集.材質ごとのタイル().len(), 3);
     let 索引 = テクスチャ集.層ごとの材質索引().層ごとの索引();

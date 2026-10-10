@@ -3,7 +3,7 @@
 
 use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
 use super::super::bytes::書込先;
-use super::material_element::{係数を書く, 金属粗さPBRの種別番号};
+use super::material_element::{try_係数を書く, 金属粗さPBRの種別番号};
 use super::texture::版4までのテクスチャを書く as テクスチャを書く;
 use crate::asset::material_data::マテリアルデータ;
 use crate::asset::material_set::材質集合;
@@ -25,8 +25,8 @@ pub(in crate::asset::runtime_format::scene) fn 書く(出力: &mut 書込先, �
     テクスチャを書く(出力, 値.金属粗さ.as_ref())?;
     テクスチャを書く(出力, 値.法線マップ.as_ref())?;
     for 成分 in 値.ベースカラー係数 {
-        係数を書く(出力, 成分)?;
+        try_係数を書く(出力, 成分)?;
     }
-    係数を書く(出力, 値.金属度係数)?;
-    係数を書く(出力, 値.粗さ係数)
+    try_係数を書く(出力, 値.金属度係数)?;
+    try_係数を書く(出力, 値.粗さ係数)
 }

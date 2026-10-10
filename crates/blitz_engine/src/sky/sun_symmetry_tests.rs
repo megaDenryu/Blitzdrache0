@@ -8,7 +8,7 @@
 
 use blitz_math::大域秒;
 
-use super::{天空状態, calc天空状態, 空と太陽の設定};
+use super::{天空状態, try_calc天空状態, 空と太陽の設定};
 use crate::time::世界時刻;
 
 const 一時間の秒数: f64 = 3_600.0;
@@ -18,7 +18,7 @@ const 午前側の時刻: [f64; 3] = [7.0, 8.0, 9.0];
 
 fn calc時刻の対称性検証用の天空状態(時: f64) -> 天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(時 * 一時間の秒数)).unwrap();
-    calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
 }
 
 #[test]

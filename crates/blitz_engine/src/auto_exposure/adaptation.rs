@@ -11,7 +11,7 @@ use blitz_math::秒;
 use super::{自動露出の計算Error, 露出の適応速度, 露出適応状態};
 use crate::sky::露出補正段;
 
-pub fn calc次の適応状態(現在: 露出適応状態, 目標補正段: 露出補正段, 経過: 秒, 速度: 露出の適応速度) -> Result<露出適応状態, 自動露出の計算Error> {
+pub fn try_calc次の適応状態(現在: 露出適応状態, 目標補正段: 露出補正段, 経過: 秒, 速度: 露出の適応速度) -> Result<露出適応状態, 自動露出の計算Error> {
     let 経過秒 = 経過.値();
     if !経過秒.is_finite() || 経過秒 < 0.0 {
         return Err(自動露出の計算Error::値域外("経過秒", 経過秒));

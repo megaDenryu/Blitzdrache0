@@ -5,7 +5,7 @@ use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::{mesh_data::メッシュデータ, skin_vertex_attribute::スキン頂点属性};
 
-pub(super) fn 書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(super) fn try_書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(属性一覧) = &メッシュ.スキン頂点属性一覧 else {
         出力.u8(0);
         return Ok(());
@@ -22,12 +22,12 @@ pub(super) fn 書く(出力: &mut 書込先, メッシュ: &メッシュデー�
     出力.u8(1);
     出力.try_件数(属性一覧.len())?;
     for 属性 in 属性一覧 {
-        属性を書く(出力, 属性, ジョイント数)?;
+        try_属性を書く(出力, 属性, ジョイント数)?;
     }
     Ok(())
 }
 
-fn 属性を書く(出力: &mut 書込先, 属性: &スキン頂点属性, ジョイント数: usize) -> Result<(), アセットの実行時形式の読み書きError> {
+fn try_属性を書く(出力: &mut 書込先, 属性: &スキン頂点属性, ジョイント数: usize) -> Result<(), アセットの実行時形式の読み書きError> {
     for &添字 in &属性.ジョイント {
         if usize::from(添字) >= ジョイント数 {
             return Err(アセットの実行時形式の読み書きError::スキンジョイント範囲外 {

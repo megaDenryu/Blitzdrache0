@@ -19,7 +19,7 @@ impl 太陽光強度 {
     }
 
     /// 0以上1以下の係数で弱める。太陽が地平線帯を降りる間に強度を連続して落とすために使う。
-    pub fn 弱める(&self, 係数: f32) -> Result<Self, 天空状態の計算Error> {
+    pub fn try_弱める(&self, 係数: f32) -> Result<Self, 天空状態の計算Error> {
         if !係数.is_finite() || !(0.0..=1.0).contains(&係数) {
             return Err(天空状態の計算Error::値域外("太陽光強度を弱める係数", 係数));
         }

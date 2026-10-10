@@ -19,8 +19,8 @@ impl チャンク格子 {
         Ok(Self { 一辺メートル: 値 })
     }
 
-    pub fn calc必要集合(self, プレイヤー位置: 大域ワールド位置, 先読み半径: u8) -> Result<Vec<チャンク要求>, チャンク格子の計算Error> {
-        let 中心 = self.calc所属座標(プレイヤー位置)?;
+    pub fn try_calc必要集合(self, プレイヤー位置: 大域ワールド位置, 先読み半径: u8) -> Result<Vec<チャンク要求>, チャンク格子の計算Error> {
+        let 中心 = self.try_calc所属座標(プレイヤー位置)?;
         check範囲(中心, 先読み半径)?;
         let 一辺件数 = usize::from(先読み半径) * 2 + 1;
         let mut 結果 = Vec::with_capacity(一辺件数 * 一辺件数);
@@ -32,9 +32,9 @@ impl チャンク格子 {
     }
 
     /// 大域位置が属するチャンク座標。必要集合の中心であり、退避で遠さを測る基準でもある。
-    pub fn calc所属座標(self, 位置: 大域ワールド位置) -> Result<チャンク座標, チャンク格子の計算Error> {
-        let x = calc軸座標(位置.x().値(), self.一辺メートル)?;
-        let z = calc軸座標(位置.z().値(), self.一辺メートル)?;
+    pub fn try_calc所属座標(self, 位置: 大域ワールド位置) -> Result<チャンク座標, チャンク格子の計算Error> {
+        let x = try_calc軸座標(位置.x().値(), self.一辺メートル)?;
+        let z = try_calc軸座標(位置.z().値(), self.一辺メートル)?;
         Ok(チャンク座標::new(x, z))
     }
 }
@@ -60,7 +60,7 @@ fn 外周を追加する(出力: &mut Vec<チャンク要求>, 中心: チャン
     }
 }
 
-fn calc軸座標(位置: f64, 一辺: f64) -> Result<i32, チャンク格子の計算Error> {
+fn try_calc軸座標(位置: f64, 一辺: f64) -> Result<i32, チャンク格子の計算Error> {
     if !位置.is_finite() {
         return Err(チャンク格子の計算Error::位置非有限);
     }

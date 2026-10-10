@@ -53,7 +53,7 @@ impl 遠景格子 {
     pub(super) fn 粗い高さ(&self, 東: u32, 南: u32) -> Result<メートル, 遠景のコンパイルError> {
         let 細東 = 東.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         let 細南 = 南.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
-        Ok(self.高さ場.格子点の高さ(細東, 細南)?)
+        Ok(self.高さ場.try_格子点の高さ(細東, 細南)?)
     }
 
     pub(super) fn 頂点添字(&self, 東: u32, 南: u32) -> Result<usize, 遠景のコンパイルError> {

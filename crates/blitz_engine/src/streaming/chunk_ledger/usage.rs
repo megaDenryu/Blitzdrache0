@@ -7,7 +7,7 @@ use super::{チャンク台帳, チャンク記録};
 use crate::streaming::{chunk_state::チャンク状態, ledger_error::チャンク台帳の更新Error, memory_amount::ストリーミングメモリ量};
 
 impl チャンク台帳 {
-    pub fn calc現在使用量(&self) -> Result<ストリーミングメモリ量, チャンク台帳の更新Error> {
+    pub fn try_calc現在使用量(&self) -> Result<ストリーミングメモリ量, チャンク台帳の更新Error> {
         let mut 合計 = ストリーミングメモリ量::default();
         for 記録 in self.登録一覧.values() {
             合計 = 合計.加算する(calc記録の使用量(記録)).ok_or(チャンク台帳の更新Error::使用量オーバーフロー)?;

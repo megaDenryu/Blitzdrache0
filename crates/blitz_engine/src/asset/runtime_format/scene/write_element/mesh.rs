@@ -11,22 +11,22 @@ use crate::asset::{mesh_data::メッシュデータ, vertex_attribute::メッシ
 pub(in crate::asset::runtime_format::scene) fn 旧版を書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     check基本内容(メッシュ)?;
     mesh_primitive::check旧版が表せるか(メッシュ)?;
-    頂点とインデックスを書く(出力, メッシュ)?;
-    mesh_skin_vertex::書く(出力, メッシュ, ジョイント数)
+    try_頂点とインデックスを書く(出力, メッシュ)?;
+    mesh_skin_vertex::try_書く(出力, メッシュ, ジョイント数)
 }
 
 /// 版4のメッシュを書く。プリミティブ列はインデックス一覧の後、スキン頂点属性の前に並ぶ。
-pub(in crate::asset::runtime_format::scene) fn 書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_書く(出力: &mut 書込先, メッシュ: &メッシュデータ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     check基本内容(メッシュ)?;
-    頂点とインデックスを書く(出力, メッシュ)?;
-    mesh_primitive::書く(出力, メッシュ)?;
-    mesh_skin_vertex::書く(出力, メッシュ, ジョイント数)
+    try_頂点とインデックスを書く(出力, メッシュ)?;
+    mesh_primitive::try_書く(出力, メッシュ)?;
+    mesh_skin_vertex::try_書く(出力, メッシュ, ジョイント数)
 }
 
-fn 頂点とインデックスを書く(出力: &mut 書込先, メッシュ: &メッシュデータ) -> Result<(), アセットの実行時形式の読み書きError> {
+fn try_頂点とインデックスを書く(出力: &mut 書込先, メッシュ: &メッシュデータ) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.try_件数(メッシュ.頂点一覧.len())?;
     for 頂点 in &メッシュ.頂点一覧 {
-        頂点を書く(出力, 頂点)?;
+        try_頂点を書く(出力, 頂点)?;
     }
     出力.try_件数(メッシュ.インデックス一覧.len())?;
     for &添字 in &メッシュ.インデックス一覧 {
@@ -52,7 +52,7 @@ fn check基本内容(メッシュ: &メッシュデータ) -> Result<(), アセ�
     Ok(())
 }
 
-fn 頂点を書く(出力: &mut 書込先, 頂点: &メッシュ頂点属性) -> Result<(), アセットの実行時形式の読み書きError> {
+fn try_頂点を書く(出力: &mut 書込先, 頂点: &メッシュ頂点属性) -> Result<(), アセットの実行時形式の読み書きError> {
     for 値 in 頂点.位置.into_iter().chain(頂点.法線).chain(頂点.接線).chain(頂点.uv) {
         出力.try_f32(値)?;
     }

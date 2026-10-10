@@ -8,7 +8,7 @@ use crate::チャンク座標;
 use crate::streaming::{chunk_diff::チャンク集合差分, chunk_request::チャンク要求, chunk_state::チャンク状態, ledger_error::チャンク台帳の更新Error, memory_candidate::チャンク予算候補};
 
 impl チャンク台帳 {
-    pub fn apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {
+    pub fn try_apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {
         check重複(必要集合)?;
         for 記録 in self.登録一覧.values_mut() {
             記録.必要 = false;

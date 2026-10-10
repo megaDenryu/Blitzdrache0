@@ -11,7 +11,7 @@ mod from_sky_state_tests;
 #[cfg(test)]
 mod lighting_tests;
 
-pub use from_sky_state::天空状態をライティングへ写す;
+pub use from_sky_state::try_天空状態をライティングへ写す;
 
 /// 影の正射影が見る範囲の中心。既定シーンは原点近傍に置くため世界原点を注視する。
 const 影注視点メートル: f64 = 0.0;

@@ -51,17 +51,17 @@ mod temporal_luminance_agreement_tests;
 #[cfg(test)]
 mod value_object_tests;
 
-pub use adaptation::calc次の適応状態;
+pub use adaptation::try_calc次の適応状態;
 pub use adaptation_speed::補正段毎秒;
 pub use adaptation_speed_pair::露出の適応速度;
 pub use adaptation_state::露出適応状態;
 pub use aggregation::{画素列から集計する, 輝度列から集計する};
 pub use clamp::自動補正段の上下限;
-pub use derivation::calc目標補正段;
+pub use derivation::try_calc目標補正段;
 pub use derivation_result::露出の導出結果;
 pub use error::自動露出の計算Error;
 pub use exposure_method::露出方式;
-pub use final_compensation::最終補正段を合成する;
+pub use final_compensation::try_最終補正段を合成する;
 pub use hdr_pixel::{明るさの圧縮前のHDR画素, 明るさの圧縮前の相対輝度};
 pub use histogram::輝度ヒストグラム;
 pub use histogram_boundary::{calcビンの添字, 境界の線形輝度};

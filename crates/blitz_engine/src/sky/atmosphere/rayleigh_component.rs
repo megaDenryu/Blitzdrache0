@@ -22,7 +22,7 @@ pub struct レイリー成分 {
 
 impl レイリー成分 {
     pub fn try_new(散乱係数: 消散係数RGB, 尺度高度: メートル) -> Result<Self, 天空状態の計算Error> {
-        密度分布::指数分布(尺度高度)?;
+        密度分布::try_指数分布(尺度高度)?;
         Ok(Self { 散乱係数, 尺度高度 })
     }
 

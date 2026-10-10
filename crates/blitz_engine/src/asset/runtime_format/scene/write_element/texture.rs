@@ -30,7 +30,7 @@ pub(in crate::asset::runtime_format::scene) fn 版4までのテクスチャを�
     Ok(())
 }
 
-pub(in crate::asset::runtime_format) fn 版5のテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format) fn try_版5のテクスチャを書く(出力: &mut 書込先, テクスチャ: Option<&格納済みテクスチャ>) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(値) = テクスチャ else {
         出力.u8(0);
         return Ok(());

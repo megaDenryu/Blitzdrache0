@@ -5,7 +5,7 @@ use blitz_math::変換;
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 
-pub(in crate::asset::runtime_format::scene) fn 行列を書く<元, 先>(出力: &mut 書込先, 変換: 変換<元, 先>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(in crate::asset::runtime_format::scene) fn try_行列を書く<元, 先>(出力: &mut 書込先, 変換: 変換<元, 先>) -> Result<(), アセットの実行時形式の読み書きError> {
     for 列 in 変換.gpu境界用の列優先配列() {
         for 値 in 列 {
             出力.try_f32(値)?;

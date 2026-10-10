@@ -4,7 +4,7 @@ use super::super::super::super::アセットの実行時形式の読み書きErr
 use super::super::super::bytes::書込先;
 use crate::asset::{interpolation_kind::補間Kind, keyframe_channel::チャンネル};
 
-pub(super) fn 書く<const 成分数: usize>(出力: &mut 書込先, チャンネル: Option<&チャンネル<[f32; 成分数]>>, 継続秒: f32) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(super) fn try_書く<const 成分数: usize>(出力: &mut 書込先, チャンネル: Option<&チャンネル<[f32; 成分数]>>, 継続秒: f32) -> Result<(), アセットの実行時形式の読み書きError> {
     let Some(チャンネル) = チャンネル else {
         出力.u8(0);
         return Ok(());

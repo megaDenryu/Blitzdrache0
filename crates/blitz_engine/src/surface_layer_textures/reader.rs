@@ -7,7 +7,7 @@
 use super::load_error::地表層テクスチャ集の読み込みError;
 use super::stable_id::世界の地表層テクスチャ集の安定IDの文字列;
 use super::texture_set::地表層テクスチャ集;
-use crate::asset::runtime_format::実行時形式から地表層テクスチャ集を読む;
+use crate::asset::runtime_format::try_実行時形式から地表層テクスチャ集を読む;
 use crate::asset::{アセットID, カタログ, 実行時形式のファイル};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -23,6 +23,6 @@ impl 地表層テクスチャ集の読み口 {
             return Ok(Self::テクスチャ集を持たない世界);
         };
         let ファイル = 実行時形式のファイル::fromファイル(パス);
-        Ok(Self::テクスチャ集を持つ世界(実行時形式から地表層テクスチャ集を読む(&ファイル.try_バイト列を読む()?)?))
+        Ok(Self::テクスチャ集を持つ世界(try_実行時形式から地表層テクスチャ集を読む(&ファイル.try_バイト列を読む()?)?))
     }
 }
