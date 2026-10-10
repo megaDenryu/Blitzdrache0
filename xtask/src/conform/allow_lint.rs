@@ -12,13 +12,21 @@ pub fn 不正allowを含むか(行: &str) -> Option<&'static str> {
     検出パターン一覧.iter().find(|パターン| 行.contains(*パターン)).copied()
 }
 
-// 試験だけを収めたファイルの名前の末尾。英語の名前の`_tests.rs`と、リポジトリが試験のファイルへ付ける日本語の名前の`〜の試験.rs`の2つである。
-// 日本語の側を認めるのは、`_tests.rs`を`〜の試験.rs`へ改めたファイルが、名前を変えただけで試験の外として扱われないためである。
-const 試験のファイル名の末尾一覧: [&str; 2] = ["_tests.rs", "の試験.rs"];
+// 試験だけを収めたファイルの名前の末尾。英語の名前の`_tests.rs`、日本語の名前の`〜の試験.rs`、試験の準備だけを収めた`〜test準備.rs`の3つである。
+// 日本語の側を認めるのは、`_tests.rs`を日本語の名前へ改めたファイルが、名前を変えただけで試験の外として扱われないためである。
+// 日本語の名前へ英語1語の接尾辞として付ける`tests`(`カメラの操作意図tests.rs`)は、直前が日本語の文字であるものだけを認め、英語の語の末尾が`tests`になる名前(`contests.rs`)を試験とみなさない。
+const 試験のファイル名の末尾一覧: [&str; 3] = ["_tests.rs", "の試験.rs", "test準備.rs"];
+const 日本語の名前に付く試験の接尾辞: &str = "tests.rs";
+
+fn 試験のファイル名か(名前: &str) -> bool {
+    let 末尾で試験か = 試験のファイル名の末尾一覧.iter().any(|末尾| 名前.ends_with(末尾));
+    let 日本語の名前の接尾辞で試験か = 名前.strip_suffix(日本語の名前に付く試験の接尾辞).and_then(|前| 前.chars().last()).is_some_and(|文字| !文字.is_ascii());
+    末尾で試験か || 日本語の名前の接尾辞で試験か
+}
 
 pub fn パスがテストまたは例か(パス: &Path) -> bool {
     let ディレクトリで許容されるか = パス.components().any(|部品| matches!(部品, Component::Normal(名前) if 名前 == "tests" || 名前 == "examples"));
-    let ファイル名で許容されるか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(|名前| 試験のファイル名の末尾一覧.iter().any(|末尾| 名前.ends_with(末尾)));
+    let ファイル名で許容されるか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(試験のファイル名か);
     ディレクトリで許容されるか || ファイル名で許容されるか
 }
 
@@ -71,6 +79,23 @@ mod tests {
     fn の試験で終わるファイル名なら許容する() {
         let 内容 = "#![allow(clippy::unwrap_used)]";
         assert!(不正なallowの緩和を検査する(Path::new("crates/blitz_app/src/world_execution/刻み結果の試験.rs"), 内容).is_empty());
+    }
+
+    #[test]
+    fn 日本語の名前にtestsかtest準備を付けたファイル名なら許容する() {
+        let 内容 = "#![allow(clippy::unwrap_used)]";
+        for パス in ["crates/blitz_app/src/input/カメラの操作意図tests.rs", "crates/foo/src/建物tests.rs", "crates/foo/src/建物test準備.rs"] {
+            assert!(不正なallowの緩和を検査する(Path::new(パス), 内容).is_empty(), "{パス}");
+        }
+    }
+
+    // 反証: 型の定義のファイル(`〜def.rs`)と、英語の語の末尾が`tests`になるだけのファイルを試験とみなすと、本番のファイルの緩和が試験の名目で通る。
+    #[test]
+    fn defのファイルと英語の語の末尾のtestsは違反() {
+        let 内容 = "#![allow(clippy::unwrap_used)]";
+        for パス in ["crates/foo/src/建物def.rs", "crates/foo/src/試験def.rs", "crates/foo/src/contests.rs", "crates/foo/src/建物tests_helper.rs"] {
+            assert_eq!(不正なallowの緩和を検査する(Path::new(パス), 内容).len(), 1, "{パス}");
+        }
     }
 
     // 反証: 名前の途中に「試験」を含むだけのファイルまで許すと、本番のファイルの緩和が試験の名目で通る。
