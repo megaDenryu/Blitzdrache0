@@ -6,8 +6,8 @@
 
 #[path = "素朴な置き場の計測/計測の結果の行def.rs"]
 mod 計測の結果の行def;
-#[path = "素朴な置き場の計測/tests.rs"]
-mod tests;
+#[path = "素朴な置き場の計測/素朴な置き場の計測tests.rs"]
+mod 素朴な置き場の計測tests;
 #[path = "素朴な置き場の計測/workload.rs"]
 mod workload;
 

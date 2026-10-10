@@ -21,7 +21,7 @@ mod borrow;
 mod 個体構成要素の型ごとの件数と占有量def;
 #[path = "個体構成要素def.rs"]
 mod 個体構成要素def;
-#[path = "個体構成要素の置き場def/mod.rs"]
+#[path = "個体構成要素の置き場def.rs"]
 mod 個体構成要素の置き場def;
 #[path = "型を消した置き場def.rs"]
 mod 型を消した置き場def;
@@ -52,7 +52,7 @@ mod population;
 #[path = "ゲーム世界の実行時個体iddef.rs"]
 mod ゲーム世界の実行時個体iddef;
 #[cfg(test)]
-#[path = "疎な集合の計測/mod.rs"]
+#[path = "疎な集合の計測.rs"]
 mod 疎な集合の計測;
 #[path = "個体構成要素の置き場listdef.rs"]
 mod 個体構成要素の置き場listdef;

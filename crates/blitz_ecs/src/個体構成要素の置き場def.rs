@@ -7,14 +7,19 @@
 //! バグであり、走査はそれを panic で止める。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断3」。
 
-#[path = "密な列の位置def.rs"]
+#[path = "個体構成要素の置き場def/密な列の位置def.rs"]
 mod 密な列の位置def;
+#[path = "個体構成要素の置き場def/error.rs"]
 mod error;
+#[path = "個体構成要素の置き場def/index.rs"]
 mod index;
+#[path = "個体構成要素の置き場def/order.rs"]
 mod order;
+#[path = "個体構成要素の置き場def/permutation.rs"]
 mod permutation;
 #[cfg(test)]
-mod tests;
+#[path = "個体構成要素の置き場def/個体構成要素の置き場tests.rs"]
+mod 個体構成要素の置き場tests;
 
 use std::mem::size_of;
 

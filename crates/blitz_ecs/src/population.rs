@@ -10,23 +10,26 @@
 //! (規約が定める閉じ忘れ検出の様式)。`Drop` は依存を受け取らず勘定だけを見る。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断5」「判断6」「判断7」。
 
+#[path = "population/borrowing.rs"]
 mod borrowing;
 #[cfg(test)]
-#[path = "借りtests.rs"]
+#[path = "population/借りtests.rs"]
 mod 借りtests;
-#[path = "実行時個体idの発行口def.rs"]
+#[path = "population/実行時個体idの発行口def.rs"]
 mod 実行時個体idの発行口def;
+#[path = "population/reflection.rs"]
 mod reflection;
-#[path = "読みながら構造変更を予約する借りdef.rs"]
+#[path = "population/読みながら構造変更を予約する借りdef.rs"]
 mod 読みながら構造変更を予約する借りdef;
 #[cfg(test)]
-#[path = "読みながら構造変更を予約する借りtests.rs"]
+#[path = "population/読みながら構造変更を予約する借りtests.rs"]
 mod 読みながら構造変更を予約する借りtests;
-#[path = "構造変更/mod.rs"]
+#[path = "population/構造変更.rs"]
 pub(crate) mod 構造変更;
 #[cfg(test)]
-mod tests;
-#[path = "未閉の反映のセッションの件数def.rs"]
+#[path = "population/population_tests.rs"]
+mod population_tests;
+#[path = "population/未閉の反映のセッションの件数def.rs"]
 mod 未閉の反映のセッションの件数def;
 
 use crate::個体構成要素の型ごとの件数と占有量def::個体構成要素の型ごとの件数と占有量;
