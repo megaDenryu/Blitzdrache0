@@ -1,7 +1,7 @@
 //! エディターの描画エラー: ウィンドウを開いた後の1回の描画の途中で起こる失敗。
 
 use blitz_appearance::露出倍率エラー;
-use blitz_chunk_editing_view::地面を表示できない理由;
+use blitz_chunk_editing_view::地面の表示Error;
 use blitz_display::表示の据え付けの定義::{表示の据え付けエラー, 論理座標の矩形エラー};
 use blitz_render::レンダラーエラー;
 use blitz_scene_conversion::描画入力の変換Error;
@@ -21,5 +21,5 @@ pub(crate) enum エディターの描画エラー {
     #[error("レンダラーが描画に失敗した: {0}")]
     レンダラーが失敗した(#[from] レンダラーエラー),
     #[error("地面を焼いて表示するか表示し直すことができなかった: {0}")]
-    地面を表示し直せなかった(#[from] 地面を表示できない理由),
+    地面を表示し直せなかった(#[from] 地面の表示Error),
 }

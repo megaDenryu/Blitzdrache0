@@ -24,12 +24,12 @@ const 法線の差の幅: f64 = 0.5;
 
 /// 散布の円錐の並びとは、上限の数の円錐の頂点を、円錐ごとに `円錐1つの頂点の数` ずつ並べた列のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 散布の円錐の並び(Vec<頂点>);
+pub struct 散布の円錐List(Vec<頂点>);
 
-impl M不変Data for 散布の円錐の並び {}
-impl MValueObject for 散布の円錐の並び {}
+impl M不変Data for 散布の円錐List {}
+impl MValueObject for 散布の円錐List {}
 
-impl 散布の円錐の並び {
+impl 散布の円錐List {
     /// 範囲のチャンクの散布の個体の並びを、世界の高さの格子の地面に置いた円錐の頂点にする。前提: 範囲は格子と同じ区画割りの範囲であり、個体は上限の数以下である。
     pub fn 求める(範囲: &チャンクの格子点の範囲, 格子: &世界の高さの格子, 並び: &散布の個体の並び) -> Self {
         let 一辺の半分 = f64::from(範囲.区画割り().チャンクの一辺().値()) / 2.0;
