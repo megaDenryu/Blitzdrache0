@@ -4,7 +4,7 @@
 //! 2つの経路へ同じ本文を写すと、判断13の定式を変える日に直す場所が2つになる。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断13」。
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use crate::contact::body_body_contact::剛体と剛体の接触拘束;
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;

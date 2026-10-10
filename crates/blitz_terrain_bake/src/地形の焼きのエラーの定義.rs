@@ -3,7 +3,7 @@
 //! ファイルとカタログの失敗を持たないのは、地形の焼きがファイルもカタログも知らないためである。
 //! アセットコンパイラはこの型を`アセットコンパイルエラー`の1つの選択肢で受ける。
 
-use blitz_collision::height_field::升目の値の生成Error;
+use blitz_collision::高さ場::升目の値の生成Error;
 use blitz_engine::{地形LODメッシュ群の生成Error, 地表の層の重ね合わせデータの生成Error};
 use thiserror::Error;
 

@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::二つの直方体の重なりの接触点集合;
+use blitz_collision::接触点集合::二つの直方体の重なりの接触点集合;
 use blitz_collision::shape::任意姿勢の直方体;
 
 use super::test_fixtures::{
@@ -30,7 +30,7 @@ fn 新形で床へ問い合わせる(箱: &配置) -> (衝突の問い合わせ�
     (基準原点, 答え)
 }
 
-fn 集合を取り出す(答え: &二つの直方体の重なりの接触点集合) -> &blitz_collision::contact_set::接触点集合<blitz_collision::contact_set::直方体どうしの接触の特徴の対> {
+fn 集合を取り出す(答え: &二つの直方体の重なりの接触点集合) -> &blitz_collision::接触点集合::接触点集合<blitz_collision::接触点集合::直方体どうしの接触の特徴の対> {
     let 二つの直方体の重なりの接触点集合::二つの直方体が重なっている(集合) = 答え else {
         panic!("箱が床へ食い込んでいるのに接触点集合が返らない");
     };

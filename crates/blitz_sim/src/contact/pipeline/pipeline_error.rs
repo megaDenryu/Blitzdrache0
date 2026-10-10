@@ -2,7 +2,7 @@
 
 use thiserror::Error;
 
-use blitz_collision::dynamic_index::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
+use blitz_collision::動く形の空間索引::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error};
 use blitz_collision::shape::直方体の生成Error;
 use blitz_math::方向の生成Error;
 
@@ -46,5 +46,5 @@ pub enum 接触の工程Error {
     方向エラー(#[from] 方向の生成Error),
 
     #[error("接触点集合の問い合わせエラー: {0}")]
-    接触点集合の問い合わせエラー(#[from] blitz_collision::contact_set::接触点集合の問い合わせError),
+    接触点集合の問い合わせエラー(#[from] blitz_collision::接触点集合::接触点集合の問い合わせError),
 }

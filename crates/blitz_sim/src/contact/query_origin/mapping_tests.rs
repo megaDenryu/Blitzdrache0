@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
+use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
 use blitz_collision::shape::形の局所座標の位置;
 
 use super::super::batch_builder::接触拘束のバッチの組み立て;

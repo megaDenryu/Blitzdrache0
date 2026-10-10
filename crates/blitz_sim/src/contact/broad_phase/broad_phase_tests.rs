@@ -1,6 +1,6 @@
 //! 粗い選別の単体試験(判断11・18)。
 
-use blitz_collision::dynamic_index::{動く形の空間索引, 箱に持たせるゆとりの幅};
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{キログラム, クォータニオン, メートル, ローカル, 位置, 大域ワールド位置};
 

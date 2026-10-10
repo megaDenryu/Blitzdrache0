@@ -11,7 +11,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::random_system_fixture::無作為の法線と接線の連立方程式の生成元;
 

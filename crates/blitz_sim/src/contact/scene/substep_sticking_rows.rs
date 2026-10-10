@@ -8,7 +8,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::body_static_contact::剛体と静的世界の接触拘束;
 use super::super::normal_tangential_system::{接触点集合の法線と接線の同時解, 接触点集合の法線と接線の連立方程式, 試験の許容差の適用規則};

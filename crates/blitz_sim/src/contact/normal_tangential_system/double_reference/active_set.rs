@@ -6,7 +6,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 /// 倍精度の参照計算が、いま法線の反力を持たせている接触点の集合。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

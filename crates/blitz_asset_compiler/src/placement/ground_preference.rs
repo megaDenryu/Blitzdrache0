@@ -5,7 +5,7 @@
 //! 別の機材では逆の判定になって散布の個体数が変わる。個体数が変われば実行時形式のバイト列が変わる。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
-use blitz_collision::height_field::地表の傾き;
+use blitz_collision::高さ場::地表の傾き;
 
 use crate::error::散布のコンパイルError;
 
@@ -50,7 +50,7 @@ impl 傾きの好み {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use blitz_collision::height_field::地表の傾き;
+    use blitz_collision::高さ場::地表の傾き;
 
     use super::{傾きの好み, 地表への据え方};
 

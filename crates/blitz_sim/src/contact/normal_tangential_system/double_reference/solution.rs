@@ -5,7 +5,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 /// 倍精度の、接触点集合1つの法線と接線を同時に解いた結果。並びは接触点集合の中の点の番号と同じである。
 #[derive(Debug, Clone, Copy, PartialEq)]

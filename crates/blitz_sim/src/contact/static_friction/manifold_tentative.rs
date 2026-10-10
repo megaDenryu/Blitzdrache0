@@ -4,7 +4,7 @@
 //! 円錐を超えたときは仮の補正を集合ごと捨てるが、法線反力が無い点の解放だけはこの集まりから確定させる。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::contact_property::接触物性;
 use super::manifold_cone::接触点集合の静止摩擦の仮の集計;

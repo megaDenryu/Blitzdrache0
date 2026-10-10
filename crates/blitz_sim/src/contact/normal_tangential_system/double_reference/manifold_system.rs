@@ -8,7 +8,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::normal_row::倍精度の法線の一行;
 use super::tangential_row::倍精度の接線の一行;

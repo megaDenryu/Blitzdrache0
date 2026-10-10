@@ -17,7 +17,7 @@ mod row_admission_tests;
 #[cfg(test)]
 mod tolerance_scale_entry;
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::non_penetration::非貫通の接触点集合の一行;
 use super::acceptance::残差と受理の許容差;

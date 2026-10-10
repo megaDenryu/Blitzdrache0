@@ -4,7 +4,7 @@
 //! 天頂の成分は写さずそのまま運ぶ。高さの標本の基準と大域ワールド位置の縦の基準が同じであり、
 //! 格子原点は水平の2成分しか持たないからである。
 
-use blitz_collision::height_field::{高さ場の位置の生成Error, 高さ場の格子原点からの位置};
+use blitz_collision::高さ場::{高さ場の位置の生成Error, 高さ場の格子原点からの位置};
 use blitz_math::{大域メートル, 大域ワールド位置};
 
 use super::field::高さ場;

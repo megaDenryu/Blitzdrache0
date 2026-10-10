@@ -4,7 +4,7 @@
 //! 形に保つためである。世界の範囲(チャンクの基準原点からの許容等)の破れはここに無い。衝突数学層は世界を知らず、
 //! その検査は形を世界の物体へ束ねる側が持つ。
 
-use super::coordinate_limit::形状の座標の絶対値の上限メートル;
+use super::座標の上限::形状の座標の絶対値の上限メートル;
 
 /// 直方体の生成が拒否する理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

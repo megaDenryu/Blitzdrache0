@@ -6,7 +6,7 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::{接触点集合, 直方体どうしの接触の特徴の対};
+use blitz_collision::接触点集合::{接触点集合, 直方体どうしの接触の特徴の対};
 
 use super::contact_manifold_fixture::{calc二つの形の運動から接触生成の余白, calc直方体どうしの接触点集合};
 use super::contact_test_fixtures::{世界の位置を作る, 形の位置を作る, 直方体を作る};

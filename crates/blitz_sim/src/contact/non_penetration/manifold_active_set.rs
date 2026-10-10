@@ -4,7 +4,7 @@
 //! 組み替えの順は行の番号の昇順で決め、同じ値が並んだときは小さい番号を採る(2回実行のビット一致のため)。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12: 非貫通は法線方向の片側のXPBD位置拘束であり、貫通しているときだけ効く」
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::メートル;
 
 use super::manifold_row::非貫通の接触点集合の一行;

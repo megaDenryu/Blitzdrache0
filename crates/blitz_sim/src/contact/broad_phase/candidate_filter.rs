@@ -2,7 +2,7 @@
 //! 重なりうる形の対から静的どうし・休止中どうしを除外する。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断11」「判断18」
 
-use blitz_collision::dynamic_index::重なりうる形の対;
+use blitz_collision::動く形の空間索引::重なりうる形の対;
 
 use crate::rigid_body::{剛体の台帳, 剛体の操作Error, 剛体の識別子, 運動Kind};
 

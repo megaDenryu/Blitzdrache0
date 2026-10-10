@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use blitz_collision::dynamic_index::{動く形の空間索引, 重なりうる形の対};
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 重なりうる形の対};
 use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 直方体の軸ごとの半分の長さ};
 
 use super::pipeline_error::接触の工程Error;

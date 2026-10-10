@@ -40,7 +40,7 @@ mod tests {
         assert_eq!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_sim/src/rigid_xpbd/predictor.rs"), 原文).len(), 1);
         assert_eq!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_sim/src/contact/non_penetration.rs"), 原文).len(), 1);
         assert!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_sim/src/gpu_layout/rigid/mod.rs"), 原文).is_empty());
-        assert!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_collision/src/height_field/contact/cell.rs"), 原文).is_empty());
+        assert!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_collision/src/高さ場/contact/cell.rs"), 原文).is_empty());
         assert!(剛体の単精度3つ組宣言を検査する(Path::new("crates/blitz_sim/src/rigid_body/body.rs"), "let 位置 = 位置::生成する(x, y, z);\n").is_empty());
     }
 

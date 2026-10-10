@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::dynamic_index::{動く形の空間索引, 箱に持たせるゆとりの幅};
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 

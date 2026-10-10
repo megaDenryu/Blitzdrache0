@@ -18,7 +18,7 @@ mod jacobi_decomposition;
 mod pseudo_inverse;
 mod pseudo_inverse_solution;
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 #[cfg(test)]
 pub(in crate::contact) use alternative_discard_rule::本番の代わりに置く右辺の向きの捨て方;

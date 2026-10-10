@@ -3,7 +3,7 @@
 //! あちらが解いて円錐を判定して確定する工程だからである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断13」。
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::solver_gauge::解法の計器;
 use crate::contact::body_static_contact::剛体と静的世界の接触拘束;

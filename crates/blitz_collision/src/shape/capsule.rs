@@ -7,13 +7,13 @@
 //! 半径が正の有限であり下限と上限の間に収まることをこの型が守る。軸の両端は有限性と同じ上限を位置の型が守る。
 //! 上限を課すのは、掃引の2次方程式の係数と判別式が桁あふれしないことを保証するためである。上限とその算術は
 //! 形ごとの詳細判定が持つ。下限を課すのは、求解が作る半径の和の二乗が非正規化数へ落ちて0へ潰れないことを
-//! 保証するためである。下限とその算術は `crates/blitz_collision/src/shape/capsule_radius_lower_limit.rs` にある。
+//! 保証するためである。下限とその算術は `crates/blitz_collision/src/shape/カプセルの半径の下限.rs` にある。
 
-use super::capsule_error::カプセルの生成Error;
-use super::capsule_radius_lower_limit::カプセルの半径の下限メートル;
-use super::coordinate_limit::形状の座標の絶対値の上限メートル;
-use super::local_displacement::形の局所座標の変位;
-use super::local_position::形の局所座標の位置;
+use super::カプセルの生成errordef::カプセルの生成Error;
+use super::カプセルの半径の下限::カプセルの半径の下限メートル;
+use super::座標の上限::形状の座標の絶対値の上限メートル;
+use super::形の局所座標の変位def::形の局所座標の変位;
+use super::形の局所座標の位置def::形の局所座標の位置;
 
 /// 両端が半球になった円柱。軸の2つの端と、軸から測った半径で表す。
 #[derive(Debug, Clone, Copy, PartialEq)]

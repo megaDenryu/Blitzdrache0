@@ -4,7 +4,7 @@
 //! 起きている動的剛体だけがこの細分の予測を持つ。持たない剛体(休止中・運動学的・静的)は動かせない参加者として扱う。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断13」「判断18」。
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::solver_gauge::解法の計器;
 use crate::contact::body_body_contact::剛体と剛体の接触拘束;

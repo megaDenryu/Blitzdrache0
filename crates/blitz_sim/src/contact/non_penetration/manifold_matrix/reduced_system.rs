@@ -4,7 +4,7 @@
 //! たびに起きる別の局面だからである。成分と定数項は単位の無い実数であり、外へ出るときにラグランジュ乗数へ戻す。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12: 非貫通は法線方向の片側のXPBD位置拘束であり、貫通しているときだけ効く」
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::{メートル, 逆キログラム};
 
 use super::super::super::symmetric_system::対称な連立方程式の分解;

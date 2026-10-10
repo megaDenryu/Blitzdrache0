@@ -7,7 +7,7 @@
 //! ここが回転の作り方の唯一の置き場である。据え方の選択肢ごとに呼び出し側で組むと、
 //! 積の順序を取り違えた回転が種ごとに現れる。
 
-use blitz_collision::height_field::地表の傾き;
+use blitz_collision::高さ場::地表の傾き;
 
 /// 天頂軸まわりの回転。地面に立つものはこれだけで向きが決まる。
 pub(crate) fn calc天頂まわりの回転(角度: f32) -> [f32; 4] {
@@ -50,7 +50,7 @@ fn 単位長へ正す(値: [f32; 4]) -> [f32; 4] {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use blitz_collision::height_field::地表の傾き;
+    use blitz_collision::高さ場::地表の傾き;
 
     use super::{calc地表法線へ倒した回転, calc天頂まわりの回転};
 

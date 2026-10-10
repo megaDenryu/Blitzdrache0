@@ -8,7 +8,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::{メートル, ラジアン};
 
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 法線と接線の連立方程式の行の上限};

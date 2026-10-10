@@ -7,7 +7,7 @@
 //! 掃引そのものを評価できない場合を選択肢で持つのは、半径が正の有限でないことや軸の位置が有限でないことが
 //! 呼び出し側の誤りであり、触れなかったことと混ぜてはならないためである。
 
-use blitz_collision::height_field::カプセルの掃引の問い合わせError;
+use blitz_collision::高さ場::カプセルの掃引の問い合わせError;
 
 use super::capsule_contact::掃引したカプセルが最初に触れる地表;
 use crate::world_query::世界問い合わせ結果;

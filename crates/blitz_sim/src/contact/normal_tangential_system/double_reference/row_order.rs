@@ -8,7 +8,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::active_set::倍精度の連立方程式の有効集合;
 use super::gradient::倍精度の一行の二つの符号付き勾配;

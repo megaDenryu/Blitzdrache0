@@ -7,7 +7,7 @@
 
 mod iteration;
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::manifold_row::非貫通の接触点集合の一行;
 use crate::xpbd::ラグランジュ乗数;

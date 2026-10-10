@@ -3,8 +3,8 @@
 //! 持つのは幾何学的な事実と所在だけである。地形の接触と同じく、接する平面の情報は持たない。
 //! 辺と頂点に触れたときはその点で接する平面が定まらないためである。
 
-use blitz_collision::height_field::掃引で動けた割合;
-use blitz_collision::oriented_box::直方体で当たった特徴;
+use blitz_collision::高さ場::掃引で動けた割合;
+use blitz_collision::任意姿勢の直方体への詳細判定::直方体で当たった特徴;
 use blitz_math::{ワールド, 大域ワールド位置, 方向};
 
 use super::building_place::建物の子形状の所在;

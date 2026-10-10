@@ -6,7 +6,7 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::{二つの直方体の重なりの接触点集合, 外積の軸へ切り替える優位幅メートル, 接触生成の余白メートル, 直方体どうしの接触点集合の問い合わせ};
+use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 外積の軸へ切り替える優位幅メートル, 接触生成の余白メートル, 直方体どうしの接触点集合の問い合わせ};
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 use blitz_math::{try_to単精度の無次元量, メートル, ローカル, ワールド, 二段の位置, 位置, 変位};
 

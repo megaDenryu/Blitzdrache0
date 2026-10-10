@@ -19,7 +19,7 @@ use super::substep_harness::一つの箱と静的な直方体の場面;
 use crate::rigid_body::一刻みの入力;
 use crate::rigid_xpbd::{予測の状態, 姿勢自由度の参加者};
 use crate::xpbd::コンプライアンス;
-use blitz_collision::contact_set::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
+use blitz_collision::接触点集合::{二つの直方体の重なりの接触点集合, 接触点集合, 直方体どうしの接触の特徴の対};
 use blitz_math::メートル;
 
 impl 一つの箱と静的な直方体の場面 {

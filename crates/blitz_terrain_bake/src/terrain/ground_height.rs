@@ -13,7 +13,7 @@
 //! 値と切り出しだけを持つ定義の側へ衝突数学の依存を入れないためである(切り出しの根拠の条3: 触れるのは諸元と標本の読み出しだけ)。
 //! 参照: `crates/blitz_terrain_bake/src/terrain/surface.rs`
 
-use blitz_collision::height_field::{升目の一辺, 升目の中の比, 升目の四隅の高さ, 升目の地表の面};
+use blitz_collision::高さ場::{升目の一辺, 升目の中の比, 升目の四隅の高さ, 升目の地表の面};
 
 use crate::高さ格子;
 use crate::{地形の焼きError, 負でない床をu16にする};

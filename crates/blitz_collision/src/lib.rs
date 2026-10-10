@@ -14,14 +14,20 @@
 #![warn(missing_docs)]
 
 pub mod capsule;
-pub mod contact_set;
+#[path = "接触点集合.rs"]
+pub mod 接触点集合;
 pub mod continuous;
-pub mod dynamic_index;
-pub mod height_field;
-pub mod oriented_box;
+#[path = "動く形の空間索引.rs"]
+pub mod 動く形の空間索引;
+#[path = "高さ場.rs"]
+pub mod 高さ場;
+#[path = "任意姿勢の直方体への詳細判定.rs"]
+pub mod 任意姿勢の直方体への詳細判定;
 #[cfg(test)]
-mod pseudo_random_fixture;
+#[path = "擬似乱数test準備.rs"]
+mod 擬似乱数test準備;
 pub mod shape;
 pub mod solver;
 pub mod triangle;
-pub mod triangle_mesh;
+#[path = "三角形網.rs"]
+pub mod 三角形網;

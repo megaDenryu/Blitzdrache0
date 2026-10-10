@@ -8,7 +8,7 @@
 
 #![cfg(test)]
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::tower_fixture::箱の塔の場面を作る;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;

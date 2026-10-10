@@ -4,7 +4,7 @@
 //! 点ごとの法線と接線の増分である。有効集合から外れた点には、法線の乗数を零へ解放する増分を置く。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::symmetric_system::擬似逆行列で解いた増分と捨てた右辺;
 use super::active_set::法線と接線の連立方程式の有効集合;

@@ -10,7 +10,7 @@
 use thiserror::Error;
 
 use crate::capsule::カプセルの問い合わせError;
-use crate::oriented_box::直方体の問い合わせError;
+use crate::任意姿勢の直方体への詳細判定::直方体の問い合わせError;
 use crate::shape::形の局所座標の生成Error;
 
 /// 動く形の対への問い合わせが拒否する理由。

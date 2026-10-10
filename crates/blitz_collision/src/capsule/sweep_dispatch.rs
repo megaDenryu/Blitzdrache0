@@ -7,9 +7,9 @@
 use crate::solver::掃引の2次方程式;
 
 use super::error::カプセルの問い合わせError;
-use super::sweep_candidate::静止したカプセルとの接触の特徴の候補;
-use super::sweep_place::軸と特徴の最近接;
-use super::sweep_solver::カプセルどうしの接触の求解;
+use super::静止したカプセルとの接触の特徴の候補def::静止したカプセルとの接触の特徴の候補;
+use super::静止したカプセルで触れた場所def::軸と特徴の最近接;
+use super::カプセルどうしの接触の求解def::カプセルどうしの接触の求解;
 
 impl カプセルどうしの接触の求解<'_> {
     // 候補の接触の時刻が満たす方程式。その候補が成り立たない形(長さ0の軸、平行な2直線)では値なしを返す。

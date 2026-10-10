@@ -9,7 +9,7 @@
 
 mod reduced_system;
 
-use blitz_collision::contact_set::接触点の上限;
+use blitz_collision::接触点集合::接触点の上限;
 use blitz_math::{メートル, 逆キログラム};
 
 use super::super::symmetric_system::calc特異を避ける正則化;

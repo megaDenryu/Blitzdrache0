@@ -5,8 +5,8 @@
 //!
 //! 高さ場を持たない世界もここに入らない。地形が1つも無い世界は、地形に当たらないという確定した答えを持つ。
 
-use blitz_collision::height_field::{カプセルの掃引の問い合わせError, 線分の問い合わせError};
-use blitz_collision::oriented_box::直方体の問い合わせError;
+use blitz_collision::高さ場::{カプセルの掃引の問い合わせError, 線分の問い合わせError};
+use blitz_collision::任意姿勢の直方体への詳細判定::直方体の問い合わせError;
 use blitz_collision::shape::{カプセルの生成Error, 形の局所座標の生成Error};
 use blitz_math::方向の生成Error;
 

@@ -1,6 +1,6 @@
 //! 衝撃が最初の細分だけで1度だけ適用されることの検査(判断7・19)。
 
-use blitz_collision::dynamic_index::{動く形の空間索引, 箱に持たせるゆとりの幅};
+use blitz_collision::動く形の空間索引::{動く形の空間索引, 箱に持たせるゆとりの幅};
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 use blitz_math::{キログラム, ニュートン秒, メートル, メートル毎秒, ワールド, 位置, 秒, 衝撃};
 

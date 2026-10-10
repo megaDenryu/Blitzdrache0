@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_collision::contact_set::{接触点集合, 直方体どうしの接触の特徴の対};
+use blitz_collision::接触点集合::{接触点集合, 直方体どうしの接触の特徴の対};
 use blitz_collision::shape::形の局所座標の位置;
 use blitz_math::{ワールド, 二段の位置};
 

@@ -2,7 +2,7 @@
 //! 面の値(位置・法線・接線)と別の型にするのは、所在が格子の話であって面の幾何ではなく、
 //! 隣り合う問い合わせが同じ三角形に乗っているかを比べる用途がこの3つだけで足りるためである。
 
-use blitz_collision::height_field::升目の三角形;
+use blitz_collision::高さ場::升目の三角形;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 地表の三角形の所在 {

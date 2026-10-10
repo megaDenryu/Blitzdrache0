@@ -1,6 +1,6 @@
 //! 局所座標の三角形: 3つの頂点の位置だけで表す、姿勢にも並びにも制約の無い三角形である。
 //!
-//! 高さ場の三角形(`crates/blitz_collision/src/height_field/capsule_sweep/surface_triangle.rs`)と別の型に
+//! 高さ場の三角形(`crates/blitz_collision/src/高さ場/カプセルの掃引/升目の地表の三角形def.rs`)と別の型に
 //! するのは、あちらが升目の四隅の高さから組み立てられ、格子の添字と隅の名前を持つためである。こちらは
 //! 頂点の位置しか持たず、どの升目にも属さない。
 //!
@@ -11,9 +11,9 @@
 //! 面積が零の三角形(3点が一直線に並ぶか重なる場合)も値としては作れる。拒むのは、面の向きが要る問い合わせを
 //! 組む地点である。値の生成で拒まないのは、頂点の列を読み込む側が退化した組を見つけて取り除けるようにするためである。
 
-use super::local_displacement::形の局所座標の変位;
-use super::local_position::形の局所座標の位置;
-use super::triangle_vertex_number::三角形の頂点の番号;
+use super::形の局所座標の変位def::形の局所座標の変位;
+use super::形の局所座標の位置def::形の局所座標の位置;
+use super::三角形の頂点の番号def::三角形の頂点の番号;
 
 /// 3つの頂点の位置で表す三角形。頂点の並びが面に垂直な向きを決める。
 #[derive(Debug, Clone, Copy, PartialEq)]

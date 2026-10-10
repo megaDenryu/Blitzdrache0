@@ -7,7 +7,7 @@
 //! 線分そのものを評価できない場合を選択肢で持つのは、端点に有限でない値が渡ったことが呼び出し側の誤りであり、
 //! 当たらなかったことと混ぜてはならないためである。
 
-use blitz_collision::height_field::線分の問い合わせError;
+use blitz_collision::高さ場::線分の問い合わせError;
 
 use super::segment_hit::線分が最初に当たる地表;
 use crate::world_query::世界問い合わせ結果;
