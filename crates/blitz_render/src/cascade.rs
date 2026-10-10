@@ -49,5 +49,3 @@ pub use 明示の距離区分境界def::明示の距離区分境界;
 pub use 距離区分の分け方def::距離区分の分け方;
 pub use 距離区分の割り当てdef::距離区分の割り当て;
 pub use 距離区分マスクdef::距離区分マスク;
-
-pub(crate) use build::try_多段を組み立てる;

@@ -12,19 +12,20 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度形式;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
-pub(super) fn try_粒子リソースを組み立てる(
-    要求: &生成要求<'_>, 確保係: &GPU資源の確保係<'_>, 基礎: &基礎資源, シーンカラー形式: vk::Format
-) -> Result<Option<vulkan::particles::粒子リソース>, レンダラーError> {
-    match (要求.シェーダー.粒子.as_ref(), 要求.粒子素材) {
-        (Some(シェーダー), Some(素材)) => Ok(Some(vulkan::particles::粒子リソース::try_new(
-            ステージング経由の転送係::new(確保係, &基礎.転送環境),
-            シーンカラー形式,
-            深度形式,
-            &基礎.シェーダー定数,
-            シェーダー,
-            素材,
-        )?)),
-        (None, None) => Ok(None),
-        (Some(_), None) | (None, Some(_)) => Err(crate::error::生成要求不一致Error::粒子入力不一致.into()),
+impl 生成要求<'_> {
+    /// 生成要求が粒子のシェーダーと素材の両方を持つときだけ作る。両方とも無いなら`None`を返す。
+    pub(super) fn try_to粒子リソース(&self, 確保係: &GPU資源の確保係<'_>, 基礎: &基礎資源, シーンカラー形式: vk::Format) -> Result<Option<vulkan::particles::粒子リソース>, レンダラーError> {
+        match (self.シェーダー.粒子.as_ref(), self.粒子素材) {
+            (Some(シェーダー), Some(素材)) => Ok(Some(vulkan::particles::粒子リソース::try_new(
+                ステージング経由の転送係::new(確保係, &基礎.転送環境),
+                シーンカラー形式,
+                深度形式,
+                &基礎.シェーダー定数,
+                シェーダー,
+                素材,
+            )?)),
+            (None, None) => Ok(None),
+            (Some(_), None) | (None, Some(_)) => Err(crate::error::生成要求不一致Error::粒子入力不一致.into()),
+        }
     }
 }

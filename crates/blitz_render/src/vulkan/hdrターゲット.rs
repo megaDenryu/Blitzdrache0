@@ -7,8 +7,6 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーError;
-use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 /// 前提: R16G16B16A16_SFLOATのカラーアタッチメント+サンプリング対応はVulkan仕様の
@@ -22,10 +20,6 @@ pub(crate) struct HDRターゲット {
 }
 
 impl HDRターゲット {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<Self, レンダラーError> {
-        create::try_生成する(確保係, 寸法)
-    }
-
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         // 安全性: 画像・画像ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
