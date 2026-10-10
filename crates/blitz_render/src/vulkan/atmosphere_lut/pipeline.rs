@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 /// そのパイプラインが受け取る即時定数の枠。持たないパスと持つパスを型で分ける。
@@ -21,7 +21,7 @@ pub(in crate::vulkan) struct 生成パイプライン {
 }
 
 impl 生成パイプライン {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠, spirv: &[u8]) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠, spirv: &[u8]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let layout = レイアウトを作る(device, ディスクリプタlayout, 押し込み)?;
         match 確保係.コンピュートパイプラインを生成する(layout, spirv, c"computeMain") {
@@ -44,7 +44,7 @@ impl 生成パイプライン {
     }
 }
 
-fn レイアウトを作る(device: &ash::Device, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠) -> Result<vk::PipelineLayout, レンダラーエラー> {
+fn レイアウトを作る(device: &ash::Device, ディスクリプタlayout: vk::DescriptorSetLayout, 押し込み: 即時定数の枠) -> Result<vk::PipelineLayout, レンダラーError> {
     let set_layouts = [ディスクリプタlayout];
     let 範囲一覧 = match 押し込み {
         即時定数の枠::無し => Vec::new(),

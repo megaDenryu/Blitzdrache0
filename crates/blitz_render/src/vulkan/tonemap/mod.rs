@@ -7,7 +7,7 @@ mod rebind;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::fullscreen_pipeline::全画面パスのパイプライン;
@@ -24,7 +24,7 @@ pub(crate) struct 明るさの圧縮の資源 {
 impl 明るさの圧縮の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, スワップチェーン形式: vk::Format, シェーダー: &シェーダー一式, hdrビュー: vk::ImageView, 光のにじみビュー: vk::ImageView
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let sampler = 確保係.線形サンプラーを作る()?;
         let ディスクリプタ = match descriptor::生成する(device) {

@@ -4,7 +4,7 @@
 //! 届いていないとみなす」という判断を数として置く場所であり、推奨の影響半径の導出だけがこれを消費する。
 //! 参照: `_doc/設計/クラスタ多光源と点光源の影.md`
 
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 /// 放射がこの値まで落ちた距離を、光が届かなくなった距離とみなす基準。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -12,9 +12,9 @@ use super::input_error::クラスタ多光源入力エラー;
 pub struct 打ち切りの閾値(f32);
 
 impl 打ち切りの閾値 {
-    pub fn try_new(値: f32) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, クラスタ多光源入力Error> {
         if !値.is_finite() || 値 <= 0.0 {
-            return Err(クラスタ多光源入力エラー::打ち切りの閾値不正(値));
+            return Err(クラスタ多光源入力Error::打ち切りの閾値不正(値));
         }
         Ok(Self(値))
     }

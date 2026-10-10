@@ -4,7 +4,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 use crate::texture_material::テクスチャ用途;
 use crate::vulkan::material_table::generation_build::資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
@@ -61,7 +61,7 @@ fn 世代番号の枯渇を型付きの失敗にする() {
     let mut 供給元 = 検査用供給元::常に成功する();
     let 末尾世代 = 資源表世代を構築する(&mut 供給元, 資源表世代ID::from番号(u32::MAX), 余裕のあるレイアウト容量(), &[]).unwrap();
     let mut 台帳 = 資源表世代台帳::最初の世代を公開する(末尾世代);
-    assert_eq!(台帳.次の世代idを発行する().unwrap_err(), 材質資源表エラー::世代番号の枯渇);
+    assert_eq!(台帳.次の世代idを発行する().unwrap_err(), 材質資源表Error::世代番号の枯渇);
 }
 
 #[test]

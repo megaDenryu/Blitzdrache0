@@ -5,7 +5,7 @@
 //! 4層のタイルを重みで混ぜて作るためである。同じ照明式へ渡す入力の組み立てが相互排他に変わるため、
 //! 実行時の分岐でなく別のシェーダーにする(参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」)。
 
-use crate::shader_set::{シェーダー一式, シェーダー一式エラー};
+use crate::shader_set::{シェーダー一式, シェーダーError};
 use crate::vulkan::material_variant::材質変種キー;
 
 #[derive(Debug, Clone)]
@@ -15,7 +15,7 @@ pub(crate) struct 材質変種別の画素段 {
 }
 
 impl 材質変種別の画素段 {
-    pub(super) fn try_new(装飾済み頂点段: &[u8], 標準金属粗さpbrの画素段: Vec<u8>, 地表の層の重ね合わせの画素段: Vec<u8>) -> Result<Self, シェーダー一式エラー> {
+    pub(super) fn try_new(装飾済み頂点段: &[u8], 標準金属粗さpbrの画素段: Vec<u8>, 地表の層の重ね合わせの画素段: Vec<u8>) -> Result<Self, シェーダーError> {
         Ok(Self {
             標準金属粗さpbr: シェーダー一式::try_new(装飾済み頂点段.to_vec(), 標準金属粗さpbrの画素段)?,
             地表の層の重ね合わせ: シェーダー一式::try_new(装飾済み頂点段.to_vec(), 地表の層の重ね合わせの画素段)?,

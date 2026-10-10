@@ -17,7 +17,7 @@ mod probe;
 
 use crate::atmosphere::遠方環境の解像度;
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::生成パイプライン;
 use crate::vulkan::sync::フレームスロット添字;
@@ -36,7 +36,7 @@ pub(crate) struct 遠方環境の資源 {
 impl 遠方環境の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         create::生成する(確保係, 解像度, 借りる束縛先, シェーダー)
     }
 

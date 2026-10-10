@@ -7,7 +7,7 @@ mod slot;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::ui_vertex::UI頂点;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
@@ -32,7 +32,7 @@ impl UIジオメトリバッファ {
     /// フレームでは本メソッド自体を呼ばない契約)。
     pub(crate) fn 書き込む(
         &mut self, 確保係: &GPU資源の確保係<'_>, フレーム添字: フレームスロット添字, 頂点一覧: &[UI頂点], インデックス一覧: &[u32]
-    ) -> Result<(vk::Buffer, vk::Buffer), レンダラーエラー> {
+    ) -> Result<(vk::Buffer, vk::Buffer), レンダラーError> {
         let 頂点バイト列 = bytes::to頂点のバイト列(頂点一覧);
         let インデックスバイト列 = bytes::toインデックスのバイト列(インデックス一覧);
         let 頂点バッファ = slot::データをスロットへ確保して書き込む(&mut self.頂点一覧[フレーム添字.配列添字()], 確保係, &頂点バイト列, vk::BufferUsageFlags::VERTEX_BUFFER)?;

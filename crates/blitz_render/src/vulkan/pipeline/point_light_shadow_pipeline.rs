@@ -12,7 +12,7 @@ mod assemble;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::point_light_shadow_map::点光源の影の形式;
@@ -28,7 +28,7 @@ pub(crate) struct 点光源の影のパイプライン {
 impl 点光源の影のパイプライン {
     /// `ディスクリプタlayout一覧`はset0から順にビューとパス・ジオメトリの2つである。頂点段が読むのは
     /// ジオメトリのセットの個体変換だけであるが、セット番号を1に固定するためset0も宣言する。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
         let layout = パイプラインレイアウト::確保する(確保係, ディスクリプタlayout一覧, 点光源の影の描画定数::プッシュ定数範囲())?;
         match 点光源の影のパイプラインを生成する(確保係, layout.レイアウトのハンドル(), シェーダー) {
             Ok(handle) => Ok(Self { handle, layout }),
@@ -53,7 +53,7 @@ impl 点光源の影のパイプライン {
 }
 
 /// シェーダーモジュールの生成から破棄までの局面。パイプラインの生成呼び出しの間だけモジュールが要る。
-fn 点光源の影のパイプラインを生成する(確保係: &GPU資源の確保係<'_>, layout: vk::PipelineLayout, シェーダー: &シェーダー一式) -> Result<vk::Pipeline, レンダラーエラー> {
+fn 点光源の影のパイプラインを生成する(確保係: &GPU資源の確保係<'_>, layout: vk::PipelineLayout, シェーダー: &シェーダー一式) -> Result<vk::Pipeline, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 頂点モジュール = 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード())?;
     let 画素段モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.画素段コード()) {

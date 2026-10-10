@@ -3,7 +3,7 @@
 use blitz_appearance::露出倍率Error;
 use blitz_chunk_editing_view::地面の表示Error;
 use blitz_display::表示の据え付けの定義::{表示の据え付けError, 論理座標の矩形Error};
-use blitz_render::レンダラーエラー;
+use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use thiserror::Error;
 
@@ -19,7 +19,7 @@ pub(crate) enum エディターの描画Error {
     #[error("見え方の露出倍率を作れなかった: {0}")]
     露出倍率を作れなかった(#[from] 露出倍率Error),
     #[error("レンダラーが描画に失敗した: {0}")]
-    レンダラーが失敗した(#[from] レンダラーエラー),
+    レンダラーが失敗した(#[from] レンダラーError),
     #[error("地面を焼いて表示するか表示し直すことができなかった: {0}")]
     地面を表示し直せなかった(#[from] 地面の表示Error),
 }

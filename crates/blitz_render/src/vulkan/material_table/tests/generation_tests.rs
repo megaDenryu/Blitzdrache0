@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::error::{レンダラーエラー, 材質資源表エラー};
+use crate::error::{レンダラーError, 材質資源表Error};
 use crate::texture_material::テクスチャ用途;
 use crate::vulkan::material_table::generation_build::資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
@@ -24,7 +24,7 @@ fn 解決結果は世代型付きであり異世代の参照を拒む() {
     assert!(世代1.描画へ渡す解決(参照).is_ok());
     assert_eq!(
         世代2.描画へ渡す解決(参照).unwrap_err(),
-        材質資源表エラー::異世代の混在 {
+        材質資源表Error::異世代の混在 {
             参照の世代: 世代1.世代id().番号(),
             束縛する世代: 世代2.世代id().番号(),
         }
@@ -36,8 +36,8 @@ fn 重複した材質idと未知の材質idを型付きの失敗にする() {
     let 素材 = 検査用素材(テクスチャ用途::色);
     let mut 供給元 = 検査用供給元::常に成功する();
     let 重複 = 資源表世代を構築する(&mut 供給元, 資源表世代ID::最初(), 余裕のあるレイアウト容量(), &[材質を作る(3, Some(&素材)), 材質を作る(3, None)]);
-    assert!(matches!(重複, Err(レンダラーエラー::材質資源表不正(材質資源表エラー::材質IDの重複 { 材質id: 3 }))));
+    assert!(matches!(重複, Err(レンダラーError::材質資源表不正(材質資源表Error::材質IDの重複 { 材質id: 3 }))));
 
     let 世代 = 資源表世代を構築する(&mut 供給元, 資源表世代ID::最初(), 余裕のあるレイアウト容量(), &[材質を作る(3, None)]).unwrap();
-    assert_eq!(世代.解決する(大域材質ID::new(9)).unwrap_err(), 材質資源表エラー::未知の材質ID { 材質id: 9 });
+    assert_eq!(世代.解決する(大域材質ID::new(9)).unwrap_err(), 材質資源表Error::未知の材質ID { 材質id: 9 });
 }

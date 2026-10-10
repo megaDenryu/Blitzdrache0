@@ -5,13 +5,13 @@ use ash::vk;
 
 use super::slot_cycle::フレームスロット巡回;
 use super::フレーム進行;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::フレームの記録の実行環境;
 
 impl フレーム進行 {
-    pub(in crate::renderer) fn try_new(確保係: &GPU資源の確保係<'_>, キューファミリ添字: u32, queue: vk::Queue) -> Result<Self, レンダラーエラー> {
+    pub(in crate::renderer) fn try_new(確保係: &GPU資源の確保係<'_>, キューファミリ添字: u32, queue: vk::Queue) -> Result<Self, レンダラーError> {
         let コマンド一式 = 確保係.フレーム記録のコマンド一式を確保する(キューファミリ添字)?;
         let フレーム同期 = match vulkan::sync::フレーム同期::try_new(確保係.論理デバイス()) {
             Ok(値) => 値,

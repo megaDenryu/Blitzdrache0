@@ -7,9 +7,9 @@
 use ash::vk;
 
 use super::binding::束縛の宣言;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-pub(super) fn 生成する(device: &ash::Device, スロット数: usize) -> Result<vk::DescriptorPool, レンダラーエラー> {
+pub(super) fn 生成する(device: &ash::Device, スロット数: usize) -> Result<vk::DescriptorPool, レンダラーError> {
     let 数 = u32::try_from(スロット数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
     let 大きさ一覧 = 束縛の宣言.プールの内訳(数);
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(数).pool_sizes(&大きさ一覧);

@@ -6,12 +6,12 @@
 use ash::vk;
 
 use super::GPU資源の確保係;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 impl GPU資源の確保係<'_> {
     /// 隣り合うテクセルを混ぜて読むサンプラー。ポストプロセスの中間画像の全画面1対1の読み出しと、
     /// 光のにじみの縮小とぼかしのタップが使う。
-    pub(crate) fn 線形サンプラーを作る(&self) -> Result<vk::Sampler, レンダラーエラー> {
+    pub(crate) fn 線形サンプラーを作る(&self) -> Result<vk::Sampler, レンダラーError> {
         self.サンプラーを作る(vk::Filter::LINEAR)
     }
 
@@ -20,18 +20,18 @@ impl GPU資源の確保係<'_> {
     /// 空中遠近合成が深度をこのサンプラーで参照するのは、隣の画素と深度を混ぜてはならないためである。混ぜると
     /// 面の輪郭で手前の深度と奥の深度の中間の値が出て、そこにだけ実在しない距離の霞が掛かる。
     /// 深度形式(D32_SFLOAT)の線形補間はVulkanの必須機能でもないため、機材の任意機能へも依らせない。
-    pub(crate) fn 最近傍サンプラーを作る(&self) -> Result<vk::Sampler, レンダラーエラー> {
+    pub(crate) fn 最近傍サンプラーを作る(&self) -> Result<vk::Sampler, レンダラーError> {
         self.サンプラーを作る(vk::Filter::NEAREST)
     }
 
     /// 読む側が組んだ標本の取り方でサンプラーを確保する。比較サンプラーや材質テクスチャ表のサンプラーのように、
     /// 取り方の理由を読む側の階層が持つものがこの口を通る。
-    pub(crate) fn 標本の取り方からサンプラーを確保する(&self, 取り方: &vk::SamplerCreateInfo<'_>) -> Result<vk::Sampler, レンダラーエラー> {
+    pub(crate) fn 標本の取り方からサンプラーを確保する(&self, 取り方: &vk::SamplerCreateInfo<'_>) -> Result<vk::Sampler, レンダラーError> {
         // 安全性: deviceは生成済みで有効。取り方は呼び出し元がこの呼び出しの間だけ生存する値として組み立てる。
         Ok(unsafe { self.device.create_sampler(取り方, None)? })
     }
 
-    fn サンプラーを作る(&self, テクセルの混ぜ方: vk::Filter) -> Result<vk::Sampler, レンダラーエラー> {
+    fn サンプラーを作る(&self, テクセルの混ぜ方: vk::Filter) -> Result<vk::Sampler, レンダラーError> {
         let create_info = vk::SamplerCreateInfo::default()
             .mag_filter(テクセルの混ぜ方)
             .min_filter(テクセルの混ぜ方)

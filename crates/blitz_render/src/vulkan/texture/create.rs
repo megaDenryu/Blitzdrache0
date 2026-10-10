@@ -9,7 +9,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::texture_material::level_extent::calc縮小段数の上限;
 use crate::texture_material::{テクスチャ格納形式, テクスチャ素材};
 use crate::vulkan::gpu_environment::物理デバイス問い合わせ;
@@ -28,7 +28,7 @@ pub(super) enum 縮小段の積み方 {
 /// 注意: `原寸の1段だけ`を渡すのは、格納形式がRGBA8で段を1本だけ持つ素材に限る。宣言の受け付けがその形を確かめている。
 pub(super) fn テクスチャを生成する(
     転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無
-) -> Result<テクスチャ, レンダラーエラー> {
+) -> Result<テクスチャ, レンダラーError> {
     let 確保係 = 転送係.確保係();
     let device = 確保係.論理デバイス();
     let 形式 = format_support::vulkan形式を選ぶ(素材.用途(), 素材.格納形式())?;
@@ -63,7 +63,7 @@ fn 縮小段の積み方を選ぶ(格納形式: テクスチャ格納形式, 縮
 
 /// 積み方ごとに要る機能だけを問い合わせる。ブロック圧縮の経路からblitの確認を呼ぶと、blitを1度も使わないのに
 /// blitへ対応しない機材を拒むことになる。
-fn check機材の対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format, 積み方: 縮小段の積み方) -> Result<(), レンダラーエラー> {
+fn check機材の対応(問い合わせ: 物理デバイス問い合わせ<'_>, 形式: vk::Format, 積み方: 縮小段の積み方) -> Result<(), レンダラーError> {
     match 積み方 {
         縮小段の積み方::原寸の転送とGPUのblit => format_support::check_blitフィルタ対応(問い合わせ, 形式),
         縮小段の積み方::全段の転送 => format_support::checkブロック圧縮の標本化と転送先の対応(問い合わせ, 形式),

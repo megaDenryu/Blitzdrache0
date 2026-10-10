@@ -10,7 +10,7 @@ mod family_dispatch;
 
 use ash::vk;
 
-use crate::error::{パイプライン台帳エラー, レンダラーエラー};
+use crate::error::{パイプライン台帳Error, レンダラーError};
 use crate::indirect_lighting::材質変種別の画素段;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -61,8 +61,8 @@ impl<'借用> デバイスパイプライン供給元<'借用> {
         self.レイアウト
     }
 
-    fn 族の不一致(&self, キー: パイプラインキー) -> レンダラーエラー {
-        パイプライン台帳エラー::族とキーの不一致 {
+    fn 族の不一致(&self, キー: パイプラインキー) -> レンダラーError {
+        パイプライン台帳Error::族とキーの不一致 {
             族: self.族.族の名前(), 記述: キー.記述()
         }
         .into()
@@ -72,7 +72,7 @@ impl<'借用> デバイスパイプライン供給元<'借用> {
 impl パイプライン供給元 for デバイスパイプライン供給元<'_> {
     type 実体 = vk::Pipeline;
 
-    fn 生成する(&mut self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーエラー> {
+    fn 生成する(&mut self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーError> {
         family_dispatch::族とキーからパイプラインを生成する(self, キー)
     }
 

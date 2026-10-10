@@ -10,7 +10,7 @@
 
 use blitz_math::メートル;
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 
 /// 同じ面に載っていると認める距離の上限を、1画素が覆う幅への倍率で表した値。
 /// 不変条件: 有限かつ1より大きい。
@@ -20,9 +20,9 @@ pub struct 同一面の許容倍率 {
 }
 
 impl 同一面の許容倍率 {
-    pub fn try_new(値: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 局所可視性Error> {
         if !値.is_finite() || 値 <= 1.0 {
-            return Err(局所可視性エラー::値域外("同一面の許容倍率", 値));
+            return Err(局所可視性Error::値域外("同一面の許容倍率", 値));
         }
         Ok(Self { 値 })
     }

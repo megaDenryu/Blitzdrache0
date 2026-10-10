@@ -4,18 +4,18 @@
 //! 布を付けた描画束を解除すると、その時点で布は外れる。呼び出し元は同じフレームから布の入力を渡さない。
 
 use super::レンダラー;
-use crate::error::{レンダラーエラー, 布エラー};
+use crate::error::{レンダラーError, 布Error};
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl レンダラー {
     /// 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
-    pub(super) fn 布フレームを書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーエラー> {
+    pub(super) fn 布フレームを書き込む(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<(), レンダラーError> {
         match (self.スキンと布.布(), &入力.布) {
             (Some(布), Some(布入力)) => 布.フレーム入力を書き込む(self.環境.device(), フレーム添字, 布入力),
             (None, None) => Ok(()),
-            (Some(_), None) => Err(布エラー::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into()),
-            (None, Some(_)) => Err(布エラー::入力不一致("布無しレンダラーに布入力が指定された".to_string()).into()),
+            (Some(_), None) => Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into()),
+            (None, Some(_)) => Err(布Error::入力不一致("布無しレンダラーに布入力が指定された".to_string()).into()),
         }
     }
 
@@ -27,15 +27,15 @@ impl レンダラー {
         フレーム添字: フレームスロット添字,
         フレーム入力: Option<&crate::frame_input::布フレーム入力>,
         相対の基準原点: crate::vulkan::relative_anchor::カメラ相対の基準原点,
-    ) -> Result<Option<crate::vulkan::frame::布描画入力>, レンダラーエラー> {
+    ) -> Result<Option<crate::vulkan::frame::布描画入力>, レンダラーError> {
         let Some(一式) = self.スキンと布.布() else {
             return Ok(None);
         };
         let Some(布入力) = フレーム入力 else {
-            return Err(布エラー::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into());
+            return Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into());
         };
         let Some(シャドウ) = self.描画段階資源.to布シャドウ描画入力() else {
-            return Err(布エラー::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()).into());
+            return Err(布Error::入力不一致("布付きレンダラーなのに布専用シャドウ資源が無い".to_string()).into());
         };
         let 外部資源 = crate::vulkan::frame::布描画の外部資源 { シャドウ };
         Ok(Some(一式.to描画入力(フレーム添字, 布入力, 相対の基準原点, 外部資源)))

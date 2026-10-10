@@ -3,11 +3,11 @@
 use ash::vk;
 
 use super::{HDRターゲット, HDR形式};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::gpu_memory_stats::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<HDRターゲット, レンダラーエラー> {
+pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<HDRターゲット, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = hdr中間画像を作る(確保係, 寸法)?;
     let memory = match 確保係.画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
@@ -30,7 +30,7 @@ pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk::Ex
     Ok(HDRターゲット { 画像, 画像ビュー, memory })
 }
 
-fn hdr中間画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<vk::Image, レンダラーエラー> {
+fn hdr中間画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D) -> Result<vk::Image, レンダラーError> {
     let create_info = vk::ImageCreateInfo::default()
         .image_type(vk::ImageType::TYPE_2D)
         .format(HDR形式)
@@ -50,7 +50,7 @@ fn hdr中間画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: vk::E
     確保係.画像の作り方から画像を確保する(&create_info)
 }
 
-fn 画像ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<vk::ImageView, レンダラーエラー> {
+fn 画像ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<vk::ImageView, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
     let create_info = vk::ImageViewCreateInfo::default().image(画像).view_type(vk::ImageViewType::TYPE_2D).format(HDR形式).subresource_range(部分範囲);
     確保係.画像の見え方から画像ビューを確保する(&create_info)

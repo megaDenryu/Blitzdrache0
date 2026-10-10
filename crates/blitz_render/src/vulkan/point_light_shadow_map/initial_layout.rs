@@ -14,12 +14,12 @@
 use ash::vk;
 
 use super::{点光源の影の層数, 点光源の影の立方体配列};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::転送実行環境;
 
 impl 点光源の影の立方体配列 {
-    pub(crate) fn 初期レイアウトを深度読み取りへ整える(&self, 転送環境: &転送実行環境) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 初期レイアウトを深度読み取りへ整える(&self, 転送環境: &転送実行環境) -> Result<(), レンダラーError> {
         let セッション = 転送環境.転送コマンドを積み始める()?;
         let 部分範囲 = vk::ImageSubresourceRange::default()
             .aspect_mask(vk::ImageAspectFlags::DEPTH)

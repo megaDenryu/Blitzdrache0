@@ -6,13 +6,13 @@
 use super::{descriptor, image, inputs, 遠方環境が借りる束縛先, 遠方環境の資源};
 use crate::atmosphere::遠方環境の解像度;
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::{即時定数の枠, 生成パイプライン};
 
 pub(super) fn 生成する(
     確保係: &GPU資源の確保係<'_>, 解像度: 遠方環境の解像度, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &コンピュートシェーダー
-) -> Result<遠方環境の資源, レンダラーエラー> {
+) -> Result<遠方環境の資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = image::遠方環境の立方体画像::try_new(確保係, 解像度.面の一辺())?;
     match 束縛を組む(確保係, &画像, 借りる束縛先, シェーダー) {
@@ -31,7 +31,7 @@ fn 束縛を組む(
     画像: &image::遠方環境の立方体画像,
     借りる束縛先: 遠方環境が借りる束縛先<'_>,
     シェーダー: &コンピュートシェーダー,
-) -> Result<(descriptor::遠方環境ディスクリプタ, 生成パイプライン), レンダラーエラー> {
+) -> Result<(descriptor::遠方環境ディスクリプタ, 生成パイプライン), レンダラーError> {
     let device = 確保係.論理デバイス();
     let ディスクリプタ = descriptor::遠方環境ディスクリプタ::try_new(
         確保係,

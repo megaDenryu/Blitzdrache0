@@ -5,7 +5,7 @@ use ash::vk;
 
 use super::color_pass_depth::色パスの深度状態;
 use super::graphics_pipeline;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -19,7 +19,7 @@ pub(super) fn グラフィックスパイプラインを生成する(
     シェーダー: &シェーダー一式,
     属性選択: graphics_pipeline::頂点属性選択,
     深度状態: 色パスの深度状態,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 頂点モジュール = 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード())?;
     let 画素段モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.画素段コード()) {

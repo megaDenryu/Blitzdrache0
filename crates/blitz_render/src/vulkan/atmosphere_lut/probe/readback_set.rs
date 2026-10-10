@@ -4,7 +4,7 @@
 //! 4枚を1つの型で持つのは、コピーパスが4本そろって初めて意味を持ち、1枚だけ確保できた状態を呼び出し元へ
 //! 見せる理由が無いためである。
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::readback_buffer::ベイク済み画像の読み戻しバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -14,7 +14,7 @@ pub(super) struct 受け皿一式 {
 }
 
 impl 受け皿一式 {
-    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>, テクセル数一覧: [usize; 4]) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 確保する(確保係: &GPU資源の確保係<'_>, テクセル数一覧: [usize; 4]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 作った: Vec<ベイク済み画像の読み戻しバッファ> = Vec::with_capacity(テクセル数一覧.len());
         for テクセル数 in テクセル数一覧 {

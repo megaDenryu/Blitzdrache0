@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum 材質能力エラー {
+pub enum 材質能力Error {
     #[error("シェーディングモデル{モデル}は表面描画状態(アルファ{アルファ}・{面}・深度書込{深度})を描けない")]
     未対応の表面描画状態 {
         モデル: &'static str, アルファ: &'static str, 面: &'static str, 深度: &'static str

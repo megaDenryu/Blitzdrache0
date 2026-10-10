@@ -20,14 +20,14 @@ pub(crate) use allocated_set::材質の割り当て済みセット;
 pub(crate) use set_write::材質のセットの書き込み先;
 
 use super::束縛番号;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::material_table::テクスチャ表レイアウト容量;
 
 pub(crate) const 材質レコードの束縛番号: 束縛番号 = 束縛番号::new(0);
 pub(crate) const 材質テクスチャ表の束縛番号: 束縛番号 = 束縛番号::new(1);
 pub(crate) const 材質サンプラーの束縛番号: 束縛番号 = 束縛番号::new(2);
 
-pub(super) fn レイアウトを生成する(device: &ash::Device, 容量: テクスチャ表レイアウト容量, サンプラー: vk::Sampler) -> Result<vk::DescriptorSetLayout, レンダラーエラー> {
+pub(super) fn レイアウトを生成する(device: &ash::Device, 容量: テクスチャ表レイアウト容量, サンプラー: vk::Sampler) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let 固定サンプラー一覧 = [サンプラー];
     let 束縛一覧 = [
         vk::DescriptorSetLayoutBinding::default()

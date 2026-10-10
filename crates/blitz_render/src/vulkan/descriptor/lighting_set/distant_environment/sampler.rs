@@ -8,13 +8,13 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(crate) struct 遠方環境を読むサンプラー(vk::Sampler);
 
 impl 遠方環境を読むサンプラー {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let create_info = vk::SamplerCreateInfo::default()
             .mag_filter(vk::Filter::LINEAR)
             .min_filter(vk::Filter::LINEAR)

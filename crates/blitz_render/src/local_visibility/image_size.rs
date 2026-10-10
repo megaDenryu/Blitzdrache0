@@ -4,7 +4,7 @@
 //! 深度画像と局所可視度画像が同じ型を共有するのは、2つが必ず同じ寸法で対になるためである。
 //! 別々の寸法型にすると、対にならない組み合わせを呼び出し側の規律でしか止められなくなる。
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use crate::extent::シーンの描画寸法;
 
 /// 画面空間の画像の縦横の画素数。
@@ -16,12 +16,12 @@ pub struct 画像の寸法 {
 }
 
 impl 画像の寸法 {
-    pub fn try_new(幅: u32, 高さ: u32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(幅: u32, 高さ: u32) -> Result<Self, 局所可視性Error> {
         if 幅 < 2 {
-            return Err(局所可視性エラー::整数値域外("画像の幅", 幅));
+            return Err(局所可視性Error::整数値域外("画像の幅", 幅));
         }
         if 高さ < 2 {
-            return Err(局所可視性エラー::整数値域外("画像の高さ", 高さ));
+            return Err(局所可視性Error::整数値域外("画像の高さ", 高さ));
         }
         Ok(Self { 幅, 高さ })
     }

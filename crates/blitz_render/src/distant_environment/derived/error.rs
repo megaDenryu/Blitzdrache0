@@ -6,7 +6,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 派生表現エラー {
+pub enum 派生表現Error {
     #[error("{項目}が値域を外れた: {値}")]
     値域外 { 項目: &'static str, 値: f32 },
     #[error("{項目}が値域を外れた: {値}")]
@@ -15,7 +15,7 @@ pub enum 派生表現エラー {
     要素数不一致 { 項目: &'static str, 期待: usize, 実際: usize },
 }
 
-impl 派生表現エラー {
+impl 派生表現Error {
     pub(crate) fn 値域外(項目: &'static str, 値: f32) -> Self {
         Self::値域外 { 項目, 値 }
     }

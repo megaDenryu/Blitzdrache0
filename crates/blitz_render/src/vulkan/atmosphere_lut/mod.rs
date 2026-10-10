@@ -30,7 +30,7 @@ pub(in crate::vulkan) mod readback_buffer;
 mod sample_descriptor;
 mod transmittance_descriptor;
 use crate::atmosphere::{大気のベイク済み画像の解像度, 大気散乱媒体};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
@@ -49,7 +49,7 @@ pub(crate) struct 大気のベイク済み画像の資源 {
     束縛: binding_set::大気のベイク済み画像の束縛,
 }
 impl 大気のベイク済み画像の資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度, シェーダー: &大気のベイク済み画像のシェーダー) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度, シェーダー: &大気のベイク済み画像のシェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 基盤 = base_resources::大気のベイク済み画像の基盤資源::try_new(確保係, 解像度)?;
         match binding_set::大気のベイク済み画像の束縛::try_new(確保係, &基盤, シェーダー) {
@@ -76,7 +76,7 @@ impl 大気のベイク済み画像の資源 {
         }
     }
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(crate) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
         self.基盤.媒体を書き込む(device, フレーム添字, 媒体)
     }
     /// 束縛する側を先に、GPUメモリを占める側を後に破棄する。生成の逆順で片付ける。

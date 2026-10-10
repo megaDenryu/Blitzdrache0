@@ -18,7 +18,7 @@ mod setting;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::temporal_reconstruction::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::画像とビュー;
@@ -49,7 +49,7 @@ pub(crate) struct 画面の入力 {
 impl 時間再構成の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画面: 画面の入力
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 画像組 = images::時間再構成の画像組::try_new(確保係, 画面.寸法)?;
         let 一式 = assemble::組み上げる(確保係, シェーダー, 設定, 画像組)?;
@@ -62,7 +62,7 @@ impl 時間再構成の資源 {
     }
 
     /// 履歴を読むパスが1本も積まれない方式では、確保した2枚の中身を誰も読まないため書き込まない。対象の画像組を引数で受けるのは、寸法追従が古い組を持ったまま新しい組へ書くためである。
-    pub(super) fn 履歴の初期値を書く(&self, 転送環境: &転送実行環境, 画像組: &images::時間再構成の画像組) -> Result<(), レンダラーエラー> {
+    pub(super) fn 履歴の初期値を書く(&self, 転送環境: &転送実行環境, 画像組: &images::時間再構成の画像組) -> Result<(), レンダラーError> {
         if !self.設定.方式.履歴画像を読むパスが積まれるか() {
             return Ok(());
         }

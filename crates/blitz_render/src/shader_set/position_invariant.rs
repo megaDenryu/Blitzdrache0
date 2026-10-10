@@ -16,7 +16,7 @@ mod error;
 mod position_invariant_tests;
 mod word_stream;
 
-pub use error::位置の不変装飾エラー;
+pub use error::位置の不変装飾Error;
 
 /// SPIR-VのOpDecorateの命令コード。
 const 命令コード_装飾指定: u16 = 71;
@@ -29,10 +29,10 @@ const 組み込み変数種別_位置: u32 = 0;
 /// OpDecorateへ装飾1つを足すときの語数(命令の先頭語・対象id・装飾)。
 const 装飾命令の語数: u32 = 3;
 
-pub fn 位置の不変装飾を付ける(spirv: &[u8]) -> Result<Vec<u8>, 位置の不変装飾エラー> {
+pub fn 位置の不変装飾を付ける(spirv: &[u8]) -> Result<Vec<u8>, 位置の不変装飾Error> {
     let 語一覧 = word_stream::語へ分解する(spirv)?;
     let 命令一覧 = word_stream::命令一覧を列挙する(&語一覧);
-    let 宣言 = decoration_scan::find位置の宣言(&語一覧, &命令一覧).ok_or(位置の不変装飾エラー::位置の組み込み出力が無い)?;
+    let 宣言 = decoration_scan::find位置の宣言(&語一覧, &命令一覧).ok_or(位置の不変装飾Error::位置の組み込み出力が無い)?;
     if decoration_scan::不変装飾が付いているか(&語一覧, &命令一覧, 宣言.変数id) {
         return Ok(word_stream::バイト列へ戻す(&語一覧));
     }

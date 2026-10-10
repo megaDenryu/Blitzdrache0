@@ -69,7 +69,7 @@ pub use depth_image::{深度の消去値, 深度画像};
 pub use diffuse_indirect_method::拡散間接方式;
 pub use distance_falloff::遮蔽の距離減衰;
 pub use draw_settings::局所可視性の描画設定;
-pub use error::局所可視性エラー;
+pub use error::局所可視性Error;
 pub use hemisphere_sample::calc半球の標本の向き;
 pub use image_size::画像の寸法;
 pub use neighbor_selection::{差分の軸, 軸の隣点を選ぶ, 隣点の選択};

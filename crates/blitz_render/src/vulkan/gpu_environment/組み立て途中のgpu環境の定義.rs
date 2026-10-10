@@ -7,7 +7,7 @@ use std::sync::Arc;
 use super::GPU環境;
 use super::create::選んだ物理デバイスと作った論理デバイス;
 use super::destroy::インスタンスの子とインスタンスを破棄する;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::present_display::実表示計測要求;
 use crate::renderer::ウィンドウのハンドルの元;
 use crate::validation_counter::検証カウンタ;
@@ -33,7 +33,7 @@ impl 組み立て途中のGPU環境 {
         ハンドルの元: Arc<dyn ウィンドウのハンドルの元>,
         検証カウンタ: &検証カウンタ,
         実表示計測要求: 実表示計測要求,
-    ) -> Result<GPU環境, レンダラーエラー> {
+    ) -> Result<GPU環境, レンダラーError> {
         if デバッグ有効か {
             let メッセンジャー = self.失敗したら片付ける(デバッグメッセンジャー::try_new(&self.entry, &self.instance, 検証カウンタ), None)?;
             self.メッセンジャー = Some(メッセンジャー);
@@ -44,7 +44,7 @@ impl 組み立て途中のGPU環境 {
     }
 
     // 失敗のときだけ、作った子とinstanceを破棄する。破棄した後のこの値は捨てられるだけであり、ash::Instanceは捨てられても何も呼ばない。
-    fn 失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーエラー>, 作った描画面: Option<&ウィンドウに結び付く描画面>) -> Result<値, レンダラーエラー> {
+    fn 失敗したら片付ける<値>(&self, 結果: Result<値, レンダラーError>, 作った描画面: Option<&ウィンドウに結び付く描画面>) -> Result<値, レンダラーError> {
         if 結果.is_err() {
             インスタンスの子とインスタンスを破棄する(&self.instance, self.メッセンジャー.as_ref(), 作った描画面);
         }

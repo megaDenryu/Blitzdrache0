@@ -5,7 +5,7 @@
 //! 渡したのに描かれない状態を作らないよう型付きエラーで拒む。
 
 use super::描画段階資源;
-use crate::error::{レンダラーエラー, 重ね描きエラー};
+use crate::error::{レンダラーError, 重ね描きError};
 use crate::frame_input::重ね描きの線と面;
 use crate::vulkan::重ね描き::{重ね描きの1フレームの入力, 重ね描き描画入力};
 
@@ -14,12 +14,12 @@ impl 描画段階資源 {
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
     pub(in crate::renderer) fn 重ね描き描画入力を作る(
         &mut self, device: &ash::Device, 線と面: &重ね描きの線と面<'_>, フレームの入力: 重ね描きの1フレームの入力
-    ) -> Result<Option<重ね描き描画入力>, レンダラーエラー> {
+    ) -> Result<Option<重ね描き描画入力>, レンダラーError> {
         if 線と面.何も描かないか() {
             return Ok(None);
         }
         let Some(重ね描き) = self.重ね描き.as_mut() else {
-            return Err(重ね描きエラー::フレーム構成に重ね描きの処理位置が無い.into());
+            return Err(重ね描きError::フレーム構成に重ね描きの処理位置が無い.into());
         };
         重ね描き.描画入力を作る(device, 線と面, フレームの入力).map(Some)
     }

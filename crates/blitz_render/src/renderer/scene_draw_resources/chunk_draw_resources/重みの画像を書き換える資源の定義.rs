@@ -12,7 +12,7 @@ mod 重みの控えと写した版の定義;
 use ash::vk;
 
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 重みの画像の書き換えError};
+use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::render_object_material::描画対象素材;
 use crate::render_scene_material::重みの画像を書き換える描画対象の宣言;
 use crate::texture_material::テクスチャ素材;
@@ -34,7 +34,7 @@ impl 重みの画像を書き換える資源 {
     /// 前提: 宣言は描画シーン素材が受け付けたものであり、宣言した描画対象は地表の層の重みの画像を1枚以上持つ。
     pub(in crate::renderer::scene_draw_resources) fn 宣言ごとに生成する(
         確保係: &GPU資源の確保係<'_>, 宣言一覧: &[重みの画像を書き換える描画対象の宣言], 描画対象一覧: &[描画対象素材]
-    ) -> Result<Vec<Self>, レンダラーエラー> {
+    ) -> Result<Vec<Self>, レンダラーError> {
         let mut 一覧 = Vec::with_capacity(宣言一覧.len());
         for 宣言 in 宣言一覧 {
             let 添字 = 宣言.描画対象の添字().並び順を返す();
@@ -54,7 +54,7 @@ impl 重みの画像を書き換える資源 {
         Ok(一覧)
     }
 
-    fn try_new(確保係: &GPU資源の確保係<'_>, 描画対象の添字: 描画対象の添字, 重み: &テクスチャ素材) -> Result<Self, レンダラーエラー> {
+    fn try_new(確保係: &GPU資源の確保係<'_>, 描画対象の添字: 描画対象の添字, 重み: &テクスチャ素材) -> Result<Self, レンダラーError> {
         let Some(原寸の段) = 重み.段ごとのバイト列().first() else {
             panic!("重みの画像が段を1つも持たない(テクスチャ素材の生成の検査が確かめた不変条件が破れている)");
         };
@@ -83,7 +83,7 @@ impl 重みの画像を書き換える資源 {
     /// このフレームが束縛する世代の画像が最新の版を持っていなければ、控えをこのスロットの書き込み元へ写し、転送の元のバッファを返す。
     /// 持っていれば何も書かずに`None`を返す。返したときは、呼び出し元がそのフレームの中で転送を積む。
     /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの書き込み元を読んでいない。
-    pub(in crate::renderer::scene_draw_resources) fn 要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字, 世代id: 資源表世代ID) -> Result<Option<vk::Buffer>, レンダラーエラー> {
+    pub(in crate::renderer::scene_draw_resources) fn 要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字, 世代id: 資源表世代ID) -> Result<Option<vk::Buffer>, レンダラーError> {
         let Some(控え) = self.控えと写した版.世代の画像へ写す控え(世代id) else {
             return Ok(None);
         };

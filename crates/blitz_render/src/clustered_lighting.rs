@@ -90,7 +90,7 @@ pub use depth_range::クラスタの奥行き範囲;
 pub use grid_division::クラスタ格子の分割数;
 pub use half_field_of_view_tangent::視野の半角の正接;
 pub use influence_radius::影響半径;
-pub use input_error::クラスタ多光源入力エラー;
+pub use input_error::クラスタ多光源入力Error;
 pub use interval::区間;
 pub use light_sphere::局所光の影響範囲の球;
 pub use point_light_radiance::点光源の放射;

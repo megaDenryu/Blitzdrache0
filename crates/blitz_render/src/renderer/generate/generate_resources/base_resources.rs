@@ -4,7 +4,7 @@
 
 mod shared;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::renderer::scene_draw_resources::シーン描画資源;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -28,7 +28,7 @@ pub(super) struct 基礎資源 {
 /// (空の世代を先に公開すると、生成の直後に束を追加した起動で新旧2つの世代が同時に生きる。参照: `材質資源表`)。
 pub(super) fn 基礎資源を組み立てる(
     環境: &GPU環境, 確保係: &GPU資源の確保係<'_>, 影の一辺: crate::cascade::影の一辺解像度, 照明束縛: crate::vulkan::pipeline_ledger::照明束縛レイアウト
-) -> Result<基礎資源, レンダラーエラー> {
+) -> Result<基礎資源, レンダラーError> {
     let 表容量 = テクスチャ表レイアウト容量::起動時に決める(環境.ディスクリプタ索引上限())?;
     let 共有 = shared::create::共有資源を確保する(確保係, 環境.queue(), 環境.キューファミリ添字(), 表容量, 影の一辺, 照明束縛)?;
     Ok(基礎資源 {

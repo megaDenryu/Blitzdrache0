@@ -9,7 +9,7 @@ mod pool;
 use ash::vk;
 
 use self::binding::束縛の宣言;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 照明問い合わせのバッファ組, 結ぶ現物};
 
 pub(super) struct クラスタ選別のディスクリプタ {
@@ -20,7 +20,7 @@ pub(super) struct クラスタ選別のディスクリプタ {
 
 impl クラスタ選別のディスクリプタ {
     /// 呼び出しタイミング: レンダラー生成時の1回だけ。以降のフレームはセットを束縛するだけである。
-    pub(super) fn try_new(device: &ash::Device, バッファ組一覧: &[照明問い合わせのバッファ組]) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device, バッファ組一覧: &[照明問い合わせのバッファ組]) -> Result<Self, レンダラーError> {
         let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
         let pool = match pool::生成する(device, バッファ組一覧.len()) {
             Ok(pool) => pool,

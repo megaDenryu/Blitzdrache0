@@ -6,7 +6,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum 遠方環境の解析入力エラー {
+pub enum 遠方環境の解析入力Error {
     #[error("解析入力の値は有限かつ0以上でなければならない")]
     値域外,
 

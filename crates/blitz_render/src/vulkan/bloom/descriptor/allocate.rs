@@ -6,7 +6,7 @@
 use ash::vk;
 
 use super::光のにじみセット群;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 
 pub(in crate::vulkan::bloom) fn 生成する(
@@ -14,7 +14,7 @@ pub(in crate::vulkan::bloom) fn 生成する(
     単一読みレイアウト: &宣言から作ったセットレイアウト<1>,
     二読みレイアウト: &宣言から作ったセットレイアウト<2>,
     段数: usize,
-) -> Result<光のにじみセット群, レンダラーエラー> {
+) -> Result<光のにじみセット群, レンダラーError> {
     let 拡大段数 = 段数.saturating_sub(1);
     let セット数 = 1 + 拡大段数 * 2;
     let ディスクリプタ数 = 1 + 拡大段数 + 拡大段数 * 2;
@@ -41,7 +41,7 @@ fn 段ごとのセットを取り出す(
     単一読みレイアウト: &宣言から作ったセットレイアウト<1>,
     二読みレイアウト: &宣言から作ったセットレイアウト<2>,
     拡大段数: usize,
-) -> Result<光のにじみセット群, レンダラーエラー> {
+) -> Result<光のにじみセット群, レンダラーError> {
     let mut 単一読み一覧 = 単一読みレイアウト.プールからセットを割り当てる(device, pool, 1 + 拡大段数)?;
     let 拡大セット一覧 = 二読みレイアウト.プールからセットを割り当てる(device, pool, 拡大段数)?;
     let 縮小セット一覧 = 単一読み一覧.split_off(1);

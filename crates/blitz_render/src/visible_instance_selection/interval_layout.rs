@@ -11,28 +11,28 @@
 
 use super::stage_range::段別描画範囲;
 use super::visible_pass::可視パス;
-use super::可視ID列エラー;
-use crate::error::レンダラーエラー;
+use super::可視ID列Error;
+use crate::error::レンダラーError;
 
 #[cfg(test)]
 mod interval_layout_tests;
 
-pub(super) fn checkパス区間が列を隙間なく埋めるか(段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーエラー> {
+pub(super) fn checkパス区間が列を隙間なく埋めるか(段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーError> {
     if 段範囲一覧.is_empty() {
-        return Err(可視ID列エラー::段なし.into());
+        return Err(可視ID列Error::段なし.into());
     }
     let mut 合計 = 0u32;
     for パス in 可視パス::全パス() {
         for (段番号, 段) in 段範囲一覧.iter().enumerate() {
             let 区間 = 段.パス(パス);
             if 区間.開始() != 合計 {
-                return Err(可視ID列エラー::パス区間が連続でない {
+                return Err(可視ID列Error::パス区間が連続でない {
                     パス, 段番号, 開始: 区間.開始(), 期待: 合計
                 }
                 .into());
             }
             if 区間.描画数() > 段.個体数() {
-                return Err(可視ID列エラー::段の描画数超過 {
+                return Err(可視ID列Error::段の描画数超過 {
                     パス,
                     段番号,
                     描画数: 区間.描画数(),
@@ -46,5 +46,5 @@ pub(super) fn checkパス区間が列を隙間なく埋めるか(段範囲一覧
     if usize::try_from(合計).is_ok_and(|値| 値 == 列の長さ) {
         return Ok(());
     }
-    Err(可視ID列エラー::区間の合計が列の長さと不一致 { 合計, 列の長さ }.into())
+    Err(可視ID列Error::区間の合計が列の長さと不一致 { 合計, 列の長さ }.into())
 }

@@ -10,7 +10,7 @@
 use ash::vk;
 
 use super::copy_pass;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::atmosphere_lut::{pass as 大気パス, 大気のベイク済み画像の描画入力, 大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力, 生成する組};
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::distant_environment::{pass as 遠方環境パス, 遠方環境の生成入力, 遠方環境の画像入力};
@@ -27,7 +27,7 @@ pub(super) struct 積む材料<'a> {
     pub(super) 受け: vk::Buffer,
 }
 
-pub(super) fn パスを積んで送信し完了を待つ(一時: GPU命令を積む一時コマンドバッファ<'_>, 材料: 積む材料<'_>) -> Result<(), レンダラーエラー> {
+pub(super) fn パスを積んで送信し完了を待つ(一時: GPU命令を積む一時コマンドバッファ<'_>, 材料: 積む材料<'_>) -> Result<(), レンダラーError> {
     let mut グラフ = graph::グラフ::new();
     let スカイビュー = 大気の三枚を積む(&mut グラフ, &材料);
     let 遠方環境 = グラフ.画像を登録する(材料.画像入力.画像, 材料.画像入力.ビュー, graph::画像アスペクト::カラー, graph::焼いた画像を焼き直すときの初期状態(), 材料.画像入力.グラフへ渡す寸法);

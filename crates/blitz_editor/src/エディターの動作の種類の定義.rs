@@ -9,7 +9,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::地面の表示Error;
 use blitz_editor_view::{ダイアログへの決め打ちの答え, ファイルの選び方};
-use blitz_render::{シーンを描く矩形, レンダラー, レンダラーエラー};
+use blitz_render::{シーンを描く矩形, レンダラー, レンダラーError};
 
 use crate::シーンビューの定義::{シーンを描いたResult, シーンビュー};
 use crate::再描画の予定の定義::{自動露出の収束を待つ時間, 表示の周期};
@@ -96,7 +96,7 @@ impl エディターの動作Kind {
     /// 3Dを描いた後に、画面の確かめなら自動露出の観測を読み戻して記録し、読み戻した提示画像があればその画素を判定する。地形の焼き直しの計測ならGPUメモリとフェンス待機を記録する。
     pub(crate) fn 描いた後に観測を足して提示画像を判定する(
         &mut self, レンダラー: &レンダラー, 結果: &シーンを描いたResult, 矩形: シーンを描く矩形, 今: Instant
-    ) -> Result<(), レンダラーエラー> {
+    ) -> Result<(), レンダラーError> {
         let 確かめ = match self {
             Self::編集する => return Ok(()),
             Self::地形の焼き直しを計測する(計測) => {

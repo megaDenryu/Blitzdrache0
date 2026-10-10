@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::ui_texture_material::UIテクスチャ素材;
 use crate::uiテクスチャの補間の定義::UIテクスチャの補間;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -24,7 +24,7 @@ impl 登録したUIテクスチャ {
     /// 素材の画像を作って中身を転送し、それを補間に合うサンプラーで読むセットを割り当てる。途中で失敗したら、それまでに作ったものを捨ててからエラーを返す。
     pub(crate) fn try_from素材(
         転送係: ステージング経由の転送係<'_>, ディスクリプタ資源: &UIテクスチャのディスクリプタ資源, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let テクスチャ = UIテクスチャ::try_new(転送係, 素材)?;
         match ディスクリプタ資源.テクスチャのセットを割り当てて書き込む(device, &テクスチャ, 補間) {

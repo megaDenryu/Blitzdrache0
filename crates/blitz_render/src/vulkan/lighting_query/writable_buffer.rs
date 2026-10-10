@@ -5,7 +5,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -15,7 +15,7 @@ pub(super) struct 書き換えバッファ {
 }
 
 impl 書き換えバッファ {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize, 用途: vk::BufferUsageFlags) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize, 用途: vk::BufferUsageFlags) -> Result<Self, レンダラーError> {
         let バッファ = 確保係.ホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], 用途)?;
         Ok(Self { バッファ })
     }
@@ -24,7 +24,7 @@ impl 書き換えバッファ {
         self.バッファ.バッファのハンドル()
     }
 
-    pub(super) fn 書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーエラー> {
+    pub(super) fn 書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
         self.バッファ.ホスト可視の中身を書き換える(device, バイト列)
     }
 

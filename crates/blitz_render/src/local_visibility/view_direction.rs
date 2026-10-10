@@ -6,7 +6,7 @@
 //!
 //! 2つの変位の外積は面積の次元を持つため値として保持せず、正規化した向きだけを返す。
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::view_displacement::ビュー空間の変位;
 
 /// 長さが1に保たれた検証の許容。単精度の平方根と除算を通した正規化がこの幅に収まる。
@@ -20,14 +20,14 @@ pub struct ビュー空間の向き {
 }
 
 impl ビュー空間の向き {
-    pub fn try_new(成分: [f32; 3]) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(成分: [f32; 3]) -> Result<Self, 局所可視性Error> {
         let 長さの二乗 = 成分.iter().map(|値| 値 * 値).sum::<f32>();
         if !長さの二乗.is_finite() {
-            return Err(局所可視性エラー::値域外("ビュー空間の向きの長さの二乗", 長さの二乗));
+            return Err(局所可視性Error::値域外("ビュー空間の向きの長さの二乗", 長さの二乗));
         }
         let 長さ = 長さの二乗.sqrt();
         if (長さ - 1.0).abs() > 単位の長さの許容 {
-            return Err(局所可視性エラー::値域外("ビュー空間の向きの長さ", 長さ));
+            return Err(局所可視性Error::値域外("ビュー空間の向きの長さ", 長さ));
         }
         Ok(Self { 成分 })
     }

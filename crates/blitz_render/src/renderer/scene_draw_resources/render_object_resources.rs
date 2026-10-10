@@ -43,7 +43,7 @@ mod 毎フレーム書き換える段別ジオメトリの定義;
 use blitz_math::大域ワールド位置;
 
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::error::{レンダラーエラー, 頂点の書き換えError};
+use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -79,7 +79,7 @@ impl 描画対象資源 {
     }
 
     /// 前提: このスロットの描画完了フェンスは待機済みである。
-    pub(super) fn 要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーエラー> {
+    pub(super) fn 要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
         self.段別ジオメトリ.要なら頂点をスロットへ写す(device, スロット)
     }
 

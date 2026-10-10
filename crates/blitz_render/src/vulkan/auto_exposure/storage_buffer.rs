@@ -5,7 +5,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -22,13 +22,13 @@ pub(crate) struct 記憶バッファ {
 
 impl 記憶バッファ {
     /// 中身を書かずに確保する。呼び出し側が最初の書き込みを行うまで中身は未定義である。
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, バイト数: u64) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, バイト数: u64) -> Result<Self, レンダラーError> {
         let バッファ = 確保係.デバイスローカルバッファを確保する(バイト数, 記憶と転送の用途())?;
         Ok(Self { バッファ })
     }
 
     /// 与えたバイト列でデバイスローカルに作る。起動時に1度だけ書いて以降変えない列が使う。
-    pub(crate) fn 書き込んで確保する(転送係: ステージング経由の転送係<'_>, バイト列: &[u8]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 書き込んで確保する(転送係: ステージング経由の転送係<'_>, バイト列: &[u8]) -> Result<Self, レンダラーError> {
         let バッファ = 転送係.データからデバイスローカルバッファを確保する(バイト列, 記憶と転送の用途())?;
         Ok(Self { バッファ })
     }
@@ -38,7 +38,7 @@ impl 記憶バッファ {
     }
 
     /// 全体を0で埋める。生成直後の1回だけ呼ぶ。
-    pub(crate) fn 零で埋める(&self, 転送環境: &転送実行環境, バイト数: u64) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 零で埋める(&self, 転送環境: &転送実行環境, バイト数: u64) -> Result<(), レンダラーError> {
         let 一時 = 転送環境.転送コマンドを積み始める()?;
         // 安全性: command_bufferは積み込み開始済みで、埋める長さは確保長ぴったりである。
         let 積み先 = 一時.積み先();

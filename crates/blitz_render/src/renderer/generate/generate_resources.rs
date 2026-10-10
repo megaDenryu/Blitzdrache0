@@ -8,7 +8,7 @@ mod particle_resources;
 mod request;
 
 use super::frame_resources::フレーム資源;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::renderer::draw_stage_resources::{描画段階資源, 生成要求 as 描画段階資源生成要求};
 use crate::renderer::frame_progress::フレーム進行;
 use crate::renderer::{シーンの描画寸法の中間画像, 描画先構成, 描画対象に付けたスキンと布};
@@ -17,7 +17,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 
 pub(in crate::renderer::generate) use request::生成要求;
 
-pub(super) fn フレーム資源を組み立てる(要求: 生成要求<'_>) -> Result<フレーム資源, レンダラーエラー> {
+pub(super) fn フレーム資源を組み立てる(要求: 生成要求<'_>) -> Result<フレーム資源, レンダラーError> {
     let 条件 = 要求.生成条件;
     let 描画先 = 描画先構成::決める(条件.フレーム構成(), 要求.提示.画像形式());
     let シーンカラー形式 = 描画先.シーンカラー形式();

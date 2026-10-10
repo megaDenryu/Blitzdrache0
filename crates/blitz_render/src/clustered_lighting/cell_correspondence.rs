@@ -13,7 +13,7 @@ use super::cell_frustum::クラスタ格子のセルの錐台;
 use super::cell_index::クラスタ格子のセル添字;
 use super::cell_mapping::クラスタ写像;
 use super::depth_slice;
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 use super::interval::区間;
 use super::screen_tile;
 
@@ -36,9 +36,9 @@ impl クラスタ写像 {
     ///
     /// 別の分割数で検証した添字を拒むのは、その添字の各軸がこの写像の分割数の内側にある保証が無く、
     /// 受け入れると格子の外のタイルの区間を導いてしまうためである。
-    pub fn calcセルの錐台(self, 添字: クラスタ格子のセル添字) -> Result<クラスタ格子のセルの錐台, クラスタ多光源入力エラー> {
+    pub fn calcセルの錐台(self, 添字: クラスタ格子のセル添字) -> Result<クラスタ格子のセルの錐台, クラスタ多光源入力Error> {
         if 添字.分割数() != self.分割数() {
-            return Err(クラスタ多光源入力エラー::セル添字の分割数が写像と違う {
+            return Err(クラスタ多光源入力Error::セル添字の分割数が写像と違う {
                 添字側: 添字.分割数(), 写像側: self.分割数()
             });
         }

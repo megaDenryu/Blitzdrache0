@@ -24,7 +24,7 @@ pub(crate) use buffer_group::照明問い合わせのバッファ組;
 pub(crate) use pool::照明問い合わせのディスクリプタプール;
 pub(crate) use set_write::照明問い合わせのセットの書き込み先;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::束縛番号;
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 
@@ -34,7 +34,7 @@ pub(crate) const 方向光列の束縛番号: 束縛番号 = 束縛番号::new(2
 pub(crate) const 局所光列の束縛番号: 束縛番号 = 束縛番号::new(3);
 
 /// 束縛レイアウトの選択肢ごとに宣言する束縛の並びを変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
-pub(super) fn レイアウトを生成する(device: &ash::Device, 束縛レイアウト: 照明束縛レイアウト) -> Result<vk::DescriptorSetLayout, レンダラーエラー> {
+pub(super) fn レイアウトを生成する(device: &ash::Device, 束縛レイアウト: 照明束縛レイアウト) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let mut 束縛一覧 = vec![
         画素段の束縛(シャドウマップの束縛番号, vk::DescriptorType::COMBINED_IMAGE_SAMPLER),
         画素段の束縛(ヘッダの束縛番号, vk::DescriptorType::UNIFORM_BUFFER),

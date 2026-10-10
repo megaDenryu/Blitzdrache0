@@ -16,7 +16,7 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
@@ -35,7 +35,7 @@ pub(crate) struct 空中遠近合成の束縛先 {
 }
 
 impl 空中遠近合成ディスクリプタ {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<Self, レンダラーError> {
         create::空中遠近合成ディスクリプタを生成する(確保係, 束縛先)
     }
 

@@ -7,7 +7,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 
 /// 束縛の並び。ビュー定数と粒子ストレージバッファの順である。番号が連番でないのは、粒子のバッファを
@@ -21,6 +21,6 @@ pub(super) const 束縛の宣言: 宣言した束縛List<2> = 宣言した束縛
     ),
 ]);
 
-pub(super) fn 生成する(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーエラー> {
+pub(super) fn 生成する(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
     束縛の宣言.セットレイアウトを確保する(device)
 }

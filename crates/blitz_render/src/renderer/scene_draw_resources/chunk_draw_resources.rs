@@ -12,7 +12,7 @@ mod 重みの画像を書き換える資源の定義;
 
 use super::render_object_resources::描画対象資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
-use crate::error::{レンダラーエラー, 重みの画像の書き換えError};
+use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::descriptor::描画対象ディスクリプタプール;
 use crate::vulkan::material_table::{材質資源表, 資源表世代ID};
 use crate::vulkan::sync::フレームスロット添字;
@@ -65,7 +65,7 @@ impl チャンク描画資源 {
 
     /// この束の描画対象のうち、最後に受け取った頂点をこのスロットへまだ写していないものだけへ写す。
     /// 前提: このスロットの描画完了フェンスは待機済みである。
-    pub(super) fn 要なら書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーエラー> {
+    pub(super) fn 要なら書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
         for 資源 in &mut self.描画対象資源一覧 {
             資源.要なら頂点をスロットへ写す(device, スロット)?;
         }
@@ -92,7 +92,7 @@ impl チャンク描画資源 {
         材質資源表: &材質資源表,
         世代id: 資源表世代ID,
         転送の受け皿: &mut Vec<重みの画像の転送>,
-    ) -> Result<(), レンダラーエラー> {
+    ) -> Result<(), レンダラーError> {
         for 資源 in &mut self.重みの画像を書き換える資源一覧 {
             let Some(元のバッファ) = 資源.要ならスロットへ写す(device, スロット, 世代id)? else {
                 continue;

@@ -10,7 +10,7 @@ mod distant_environment;
 mod sky_stage;
 
 use super::生成要求;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_composition::フレームの処理位置;
 use crate::vulkan;
 use crate::vulkan::sky_stage::空の処理位置の資源;
@@ -41,7 +41,7 @@ impl 任意段階の資源 {
     }
 }
 
-pub(super) fn 任意段階の資源を組み立てる(要求: &生成要求<'_>) -> Result<任意段階の資源, レンダラーエラー> {
+pub(super) fn 任意段階の資源を組み立てる(要求: &生成要求<'_>) -> Result<任意段階の資源, レンダラーError> {
     let mut 資源 = 任意段階の資源 {
         空: None,
         大気のベイク済み画像: sky_stage::大気のベイク済み画像を生成する(要求)?,
@@ -58,7 +58,7 @@ pub(super) fn 任意段階の資源を組み立てる(要求: &生成要求<'_>)
 }
 
 /// 大気のベイク済み画像を作った後の3つを順に積む。途中で失敗したら、それまでに積んだぶんは呼び出し元が片付ける。
-fn 大気の上へ積む(要求: &生成要求<'_>, 資源: &mut 任意段階の資源) -> Result<(), レンダラーエラー> {
+fn 大気の上へ積む(要求: &生成要求<'_>, 資源: &mut 任意段階の資源) -> Result<(), レンダラーError> {
     let 大気 = 資源.大気のベイク済み画像.as_ref();
     資源.遠方環境の照明 = distant_environment::生成する(要求, 大気)?;
     資源.空 = sky_stage::空を生成する(要求, 大気)?;
@@ -67,7 +67,7 @@ fn 大気の上へ積む(要求: &生成要求<'_>, 資源: &mut 任意段階の
 }
 
 /// 布専用シャドウ経路はフレーム構成に布シミュレーションの処理位置があるときだけ作る。無い構成では`None`が「布を描かない」ことを型で表す。
-fn 布シャドウを生成する(要求: &生成要求<'_>) -> Result<Option<vulkan::cloth_shadow::布シャドウ資源>, レンダラーエラー> {
+fn 布シャドウを生成する(要求: &生成要求<'_>) -> Result<Option<vulkan::cloth_shadow::布シャドウ資源>, レンダラーError> {
     if !要求.構成.含むか(フレームの処理位置::布シミュレーション) {
         return Ok(None);
     }

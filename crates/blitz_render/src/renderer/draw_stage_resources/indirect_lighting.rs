@@ -11,9 +11,9 @@
 use super::描画段階資源;
 use crate::atmosphere::{スカイビュー観測条件, 大気散乱媒体};
 use crate::distant_environment::input::遠方環境の生成指示;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_input::フレーム描画入力;
-use crate::indirect_lighting::間接照明入力不一致エラー;
+use crate::indirect_lighting::間接照明入力不一致Error;
 use crate::vulkan::atmosphere_lut::遠方環境用スカイビューの焼く条件;
 use crate::vulkan::distant_environment::遠方環境の即時定数;
 use crate::vulkan::indirect_lighting::{描画入力の材料, 登録する画像, 間接照明の描画入力};
@@ -37,15 +37,15 @@ impl 描画段階資源 {
     ///
     /// 前提: この工程はコマンドを記録して送信するフレームでだけ呼ばれる(取得に失敗して見送るフレームはここへ来ない)。
     /// その前提のもとで「まだ1度も焼いていない」を記録するため、実際に焼いた事実と記録が食い違わない。
-    pub(in crate::renderer) fn 間接照明の描画入力を作る(&mut self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<Option<間接照明の描画入力>, レンダラーエラー> {
+    pub(in crate::renderer) fn 間接照明の描画入力を作る(&mut self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<Option<間接照明の描画入力>, レンダラーError> {
         let 遠方環境 = match (self.遠方環境の照明.is_some(), &入力.遠方環境) {
             (true, Some(遠方環境)) => 遠方環境,
             (false, None) => return Ok(None),
-            (true, None) => return Err(間接照明入力不一致エラー::遠方環境の入力なし.into()),
-            (false, Some(_)) => return Err(間接照明入力不一致エラー::遠方環境の入力が余分.into()),
+            (true, None) => return Err(間接照明入力不一致Error::遠方環境の入力なし.into()),
+            (false, Some(_)) => return Err(間接照明入力不一致Error::遠方環境の入力が余分.into()),
         };
         let Some(大気入力) = 入力.大気.as_ref() else {
-            return Err(間接照明入力不一致エラー::大気の入力なし.into());
+            return Err(間接照明入力不一致Error::大気の入力なし.into());
         };
         let 条件 = 遠方環境.スカイビュー条件();
         let 即時定数 = 遠方環境の即時定数 {
@@ -66,9 +66,9 @@ impl 描画段階資源 {
 
     /// 遠方環境用スカイビューの画像と束縛は大気のベイク済み画像一式が所有するため、ここで組んで渡す。
     /// 資源が無いのは組み立ての順序が壊れていることを意味するため、無言で焼かずに型付きの失敗にする。
-    fn 材料を組む(&self, 条件: &焼き上げの条件<'_>) -> Result<描画入力の材料, レンダラーエラー> {
+    fn 材料を組む(&self, 条件: &焼き上げの条件<'_>) -> Result<描画入力の材料, レンダラーError> {
         let Some(大気) = self.大気のベイク済み画像.as_ref() else {
-            return Err(間接照明入力不一致エラー::大気の資源なし.into());
+            return Err(間接照明入力不一致Error::大気の資源なし.into());
         };
         let 画像 = 大気.遠方環境用スカイビューの画像入力();
         Ok(描画入力の材料 {

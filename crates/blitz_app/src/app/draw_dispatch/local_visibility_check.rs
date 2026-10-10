@@ -56,6 +56,6 @@ fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入�
 
 /// 局所可視性補正の入力の値域違反を描画側の失敗として運ぶ。形の寸法も画面の寸法も描画側が決めた値であり、
 /// アプリ層に固有の失敗ではない。
-fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性エラー) -> 起動Error {
-    blitz_render::レンダラーエラー::from(誤り).into()
+fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性Error) -> 起動Error {
+    blitz_render::レンダラーError::from(誤り).into()
 }

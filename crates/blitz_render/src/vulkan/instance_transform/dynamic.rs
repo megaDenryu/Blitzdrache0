@@ -13,7 +13,7 @@ use blitz_math::{ワールド, 位置};
 use super::bytes;
 use super::content::個体変換内容;
 use super::reference::個体レコード参照;
-use crate::error::{フレーム入力不一致エラー, レンダラーエラー};
+use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::frame_input::読込時の向きから天頂軸まわりに回す角;
 use crate::vulkan::allocator::フレームスロットごとのバッファ;
 use crate::vulkan::sync::フレームスロット添字;
@@ -41,9 +41,9 @@ impl 動く個体の変換バッファ {
         個体添字: u32,
         読込時の向きから回す角: 読込時の向きから天頂軸まわりに回す角,
         基準原点からの相対位置: 位置<ワールド>,
-    ) -> Result<(), レンダラーエラー> {
+    ) -> Result<(), レンダラーError> {
         let Some((_, 読込時の内容)) = self.動く個体一覧.iter().find(|(添字, _)| *添字 == 個体添字) else {
-            return Err(フレーム入力不一致エラー::動く個体として宣言されていない個体への位置指定 { 個体添字 }.into());
+            return Err(フレーム入力不一致Error::動く個体として宣言されていない個体への位置指定 { 個体添字 }.into());
         };
         let 書き込む内容 = 読込時の内容.天頂軸まわりに回して平行移動成分を置き換えた内容を返す(読込時の向きから回す角, 基準原点からの相対位置);
         let レコード = bytes::toバイト列(&書き込む内容);

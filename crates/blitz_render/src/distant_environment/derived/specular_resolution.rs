@@ -7,7 +7,7 @@
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「遠方環境の形式と生成(3-Ia)」)。
 
 use super::cube_side::立方体画像の一辺;
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 use super::mip_level::粗さ段;
 use super::roughness::粗さ;
 
@@ -23,9 +23,9 @@ pub struct 鏡面畳込みの解像度 {
 }
 
 impl 鏡面畳込みの解像度 {
-    pub fn try_new(最詳細段の一辺: u32, 粗さ段数: u32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(最詳細段の一辺: u32, 粗さ段数: u32) -> Result<Self, 派生表現Error> {
         if !(2..=粗さ段数の上限).contains(&粗さ段数) {
-            return Err(派生表現エラー::整数値域外("鏡面畳込みの粗さ段数", 粗さ段数));
+            return Err(派生表現Error::整数値域外("鏡面畳込みの粗さ段数", 粗さ段数));
         }
         let 最詳細段の一辺 = 立方体画像の一辺::try_new(最詳細段の一辺)?;
         let 最も粗い段の一辺 = 最詳細段の一辺.値() >> (粗さ段数 - 1);

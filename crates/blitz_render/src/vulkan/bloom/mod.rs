@@ -11,7 +11,7 @@ mod rebind;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::bloom_targets::光のにじみピラミッド;
@@ -36,7 +36,7 @@ impl 光のにじみの資源 {
         拡大シェーダー: &シェーダー一式,
         hdrビュー: vk::ImageView,
         ピラミッド: &光のにじみピラミッド,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 一式 = create::パイプライン部を生成する(確保係, 前処理シェーダー, 縮小シェーダー, 拡大シェーダー)?;
         if let Err(誤り) = 一式.ディスクリプタを作り直す(device, hdrビュー, ピラミッド) {
@@ -49,7 +49,7 @@ impl 光のにじみの資源 {
     /// ピラミッドを作り直した後(生成直後・リサイズ後)に呼び、プールとセットを段数に合わせて
     /// 作り直してビューを束縛する。
     /// 前提: 呼び出し時点でGPUがこれらのディスクリプタセットを使用していないこと(device_wait_idle後)。
-    pub(crate) fn ディスクリプタを作り直す(&mut self, device: &ash::Device, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) -> Result<(), レンダラーエラー> {
+    pub(crate) fn ディスクリプタを作り直す(&mut self, device: &ash::Device, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) -> Result<(), レンダラーError> {
         // 注意: 旧いセット群を先に外してから破棄する。以降の生成が失敗して抜けたとき、破棄済みのプールが残っていると`破棄する`が二重破棄する。
         if let Some(旧い) = self.セット群.take() {
             旧い.破棄する(device);

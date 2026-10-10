@@ -17,7 +17,7 @@ mod 描画入力の組み立て;
 mod 確保と作り直し;
 
 use crate::auto_exposure::自動露出の観測;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::シーンの描画寸法;
 use crate::temporal_reconstruction::時間再構成の合成入力;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -65,12 +65,12 @@ impl シーンの描画寸法の中間画像 {
     }
 
     /// 検収が焼いた時間再構成の合成入力を据える。前提: 寸法の照合と、GPUの全作業完了の待機は呼び出し元が済ませる。
-    pub(in crate::renderer) fn set時間再構成の合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 合成入力: &時間再構成の合成入力) -> Result<(), レンダラーエラー> {
+    pub(in crate::renderer) fn set時間再構成の合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 合成入力: &時間再構成の合成入力) -> Result<(), レンダラーError> {
         self.時間再構成.set合成入力(確保係, 合成入力)
     }
 
     /// GPU上の自動露出の中身。ポスト処理を組まない構成では自動露出の資源が無いため`None`を返す。前提: GPUの全作業完了の待機は呼び出し元が済ませる。
-    pub(in crate::renderer) fn 自動露出の観測を読み戻す(&self, 転送係: ステージング経由の転送係<'_>) -> Result<Option<自動露出の観測>, レンダラーエラー> {
+    pub(in crate::renderer) fn 自動露出の観測を読み戻す(&self, 転送係: ステージング経由の転送係<'_>) -> Result<Option<自動露出の観測>, レンダラーError> {
         self.ポスト処理.as_ref().map(|ポスト処理| ポスト処理.自動露出の観測を読み戻す(転送係)).transpose()
     }
 }

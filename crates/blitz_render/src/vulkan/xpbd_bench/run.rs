@@ -4,7 +4,7 @@
 use super::readback::読み戻しの受け皿;
 use super::timing::刻みごとのGPU計測;
 use super::{XPBD計測の資源, params};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::gpu_pass_timing::{パス時間の分布, フレーム別の標本};
 use crate::vulkan::atmosphere_lut::probe::検証観測;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
@@ -24,7 +24,7 @@ pub(crate) struct 読み戻しの中身 {
 }
 
 impl XPBD計測の資源 {
-    pub(super) fn 走らせる(&self, 環境: &ウィンドウなし実行GPU環境, 条件: &XPBD計測の条件, 受け皿: &読み戻しの受け皿) -> Result<読み戻しの中身, レンダラーエラー> {
+    pub(super) fn 走らせる(&self, 環境: &ウィンドウなし実行GPU環境, 条件: &XPBD計測の条件, 受け皿: &読み戻しの受け皿) -> Result<読み戻しの中身, レンダラーError> {
         let mut 計測 = 刻みごとのGPU計測::try_new(環境, 条件.方式)?;
         let 結果 = self.計測しながら走らせる(環境, 条件, 受け皿, &mut 計測);
         計測.破棄する(環境.device());
@@ -33,7 +33,7 @@ impl XPBD計測の資源 {
 
     fn 計測しながら走らせる(
         &self, 環境: &ウィンドウなし実行GPU環境, 条件: &XPBD計測の条件, 受け皿: &読み戻しの受け皿, 計測: &mut 刻みごとのGPU計測
-    ) -> Result<読み戻しの中身, レンダラーエラー> {
+    ) -> Result<読み戻しの中身, レンダラーError> {
         let device = 環境.device();
         let mut 一刻みの計算の発行数 = 0;
         for 刻み in &条件.刻みの定数一覧 {
@@ -66,14 +66,14 @@ impl XPBD計測の資源 {
 }
 
 /// ウィンドウもスワップチェーンも作らずにGPUを初期化し、方式の工程を刻み数ぶん走らせて位置と乗数とGPU時間を読み戻す。
-pub(crate) fn 走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<(読み戻しの中身, 検証観測), レンダラーエラー> {
+pub(crate) fn 走らせて読み戻す(素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<(読み戻しの中身, 検証観測), レンダラーError> {
     let 環境 = ウィンドウなし実行GPU環境::try_new()?;
     let 結果 = 環境で走らせる(&環境, 素材, 条件, シェーダー);
     let 観測 = 検証観測::環境を破棄して観測する(&環境);
     Ok((結果?, 観測))
 }
 
-fn 環境で走らせる(環境: &ウィンドウなし実行GPU環境, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<読み戻しの中身, レンダラーエラー> {
+fn 環境で走らせる(環境: &ウィンドウなし実行GPU環境, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<読み戻しの中身, レンダラーError> {
     let device = 環境.device();
     let 確保係 = 環境.資源の確保係を貸す();
     let 転送環境 = 環境.転送実行環境を生成する()?;

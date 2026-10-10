@@ -5,7 +5,7 @@
 use blitz_math::{メートル, 変換, 大域ワールド位置};
 
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 頂点の書き換えError};
+use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::lod_mesh::{メッシュ素材, 詳細段メッシュ列};
 use crate::material::マテリアル素材;
 use crate::pbr_material::金属粗さPBR素材;
@@ -36,8 +36,8 @@ fn 先頭の宣言(上限のメートル: f32) -> 頂点を書き換える描画
     頂点を書き換える描画対象の宣言::new(描画対象の添字::new(0), 頂点の原点からの距離の上限::try_new(メートル::new(上限のメートル)).unwrap())
 }
 
-fn 頂点の書き換えの誤りか(結果: Result<(), レンダラーエラー>, 期待: 頂点の書き換えError) -> bool {
-    matches!(結果, Err(レンダラーエラー::頂点の書き換えを受け付けない(誤り)) if 誤り == 期待)
+fn 頂点の書き換えの誤りか(結果: Result<(), レンダラーError>, 期待: 頂点の書き換えError) -> bool {
+    matches!(結果, Err(レンダラーError::頂点の書き換えを受け付けない(誤り)) if 誤り == 期待)
 }
 
 fn 三角形にスキンを付けられる素材() -> スキンメッシュ素材 {

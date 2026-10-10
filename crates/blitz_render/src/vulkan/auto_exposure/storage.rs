@@ -6,7 +6,7 @@
 
 use super::storage_buffer::記憶バッファ;
 use crate::auto_exposure::ビン数;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -28,7 +28,7 @@ pub(crate) struct 自動露出のバッファ {
 }
 
 impl 自動露出のバッファ {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 境界の線形輝度: &[f32; ビン数]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 境界の線形輝度: &[f32; ビン数]) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let バイト列: Vec<u8> = 境界の線形輝度.iter().flat_map(|値| 値.to_le_bytes()).collect();
         let 境界 = 記憶バッファ::書き込んで確保する(転送係, &バイト列)?;
@@ -58,7 +58,7 @@ impl 自動露出のバッファ {
 }
 
 /// 確保に続けて未初期化(全要素0)を書き込む。0を書き損ねると最初のフレームが不定の補正段を読む。
-fn 露出状態を用意する(転送係: ステージング経由の転送係<'_>) -> Result<記憶バッファ, レンダラーエラー> {
+fn 露出状態を用意する(転送係: ステージング経由の転送係<'_>) -> Result<記憶バッファ, レンダラーError> {
     let device = 転送係.論理デバイス();
     let バッファ = 記憶バッファ::確保する(転送係.確保係(), 露出状態のバイト数)?;
     if let Err(誤り) = バッファ.零で埋める(転送係.転送環境(), 露出状態のバイト数) {

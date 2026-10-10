@@ -10,7 +10,7 @@ use ash::vk;
 
 pub(crate) use pass::{合成入力の書き戻し先, 合成入力の注入を作る, 合成入力の注入入力};
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use buffers::{注入のバッファ一覧を片付ける, to配列};
 use byte_layout::{半精度のバイト列へ写す, 単精度のバイト列へ写す};
@@ -20,7 +20,7 @@ use crate::vulkan::tracked_device::GPUデバイス;
 
 impl super::時間再構成の資源 {
     /// 検収が焼いた合成入力を据える。既に据えてあれば入れ替える。前提: 呼び出し元はGPUの全作業完了を待ってから呼ぶ(旧いバッファをその場で破棄するため)。
-    pub(crate) fn set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーエラー> {
+    pub(crate) fn set合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<(), レンダラーError> {
         let device = 確保係.論理デバイス();
         let 新しい注入 = 合成入力の注入::try_new(確保係, 入力)?;
         if let Some(旧い) = self.合成入力の注入.replace(新しい注入) {
@@ -42,7 +42,7 @@ pub(crate) struct 合成入力の注入 {
 }
 
 impl 合成入力の注入 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 入力: &時間再構成の合成入力) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let バイト列一覧 = [
             半精度のバイト列へ写す(入力.今のフレームの色()),

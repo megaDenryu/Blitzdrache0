@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
 pub(crate) struct 提示同期 {
@@ -11,7 +11,7 @@ pub(crate) struct 提示同期 {
 }
 
 impl 提示同期 {
-    pub(crate) fn try_new(device: &ash::Device, 画像数: usize) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, 画像数: usize) -> Result<Self, レンダラーError> {
         let セマフォ生成情報 = vk::SemaphoreCreateInfo::default();
         let mut 提示セマフォ一覧 = Vec::with_capacity(画像数);
         for _ in 0..画像数 {

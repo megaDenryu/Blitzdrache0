@@ -8,7 +8,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::validation_counter::{検証カウンタ, 検証層の状況};
 use crate::vulkan::debug_messenger::デバッグメッセンジャー;
 
@@ -21,7 +21,7 @@ pub(super) struct 検証つきインスタンス {
     pub(super) 状況: 検証層の状況,
 }
 
-pub(super) fn 検証つきインスタンスを作る(entry: &ash::Entry, カウンタ: &検証カウンタ) -> Result<検証つきインスタンス, レンダラーエラー> {
+pub(super) fn 検証つきインスタンスを作る(entry: &ash::Entry, カウンタ: &検証カウンタ) -> Result<検証つきインスタンス, レンダラーError> {
     let 状況 = 層と拡張の有無を調べる(entry)?;
     let instance = インスタンスを作る(entry, 状況)?;
     let メッセンジャー = match 状況 {
@@ -51,7 +51,7 @@ impl 検証つきインスタンス {
 
 /// 層そのものと、層が提供するdebug utils拡張の両方がそろっているかを調べる。
 /// 拡張を層一覧とは別に調べるのは、層があっても拡張を出さない構成では`vkCreateInstance`が失敗するためである。
-fn 層と拡張の有無を調べる(entry: &ash::Entry) -> Result<検証層の状況, レンダラーエラー> {
+fn 層と拡張の有無を調べる(entry: &ash::Entry) -> Result<検証層の状況, レンダラーError> {
     // 安全性: entryは読み込み済みで有効。
     let 層一覧 = unsafe { entry.enumerate_instance_layer_properties()? };
     let 層があるか = 層一覧.iter().any(|層| 層.layer_name_as_c_str().is_ok_and(|名前| 名前 == 検証層名));
@@ -64,7 +64,7 @@ fn 層と拡張の有無を調べる(entry: &ash::Entry) -> Result<検証層の�
     Ok(検証層の状況::有効)
 }
 
-fn 拡張があるか(entry: &ash::Entry, 層名: Option<&std::ffi::CStr>) -> Result<bool, レンダラーエラー> {
+fn 拡張があるか(entry: &ash::Entry, 層名: Option<&std::ffi::CStr>) -> Result<bool, レンダラーError> {
     // 安全性: entryは読み込み済みで有効。層名はこのスコープの静的文字列を指す。
     let 一覧 = unsafe { entry.enumerate_instance_extension_properties(層名)? };
     Ok(一覧.iter().any(|拡張| 拡張.extension_name_as_c_str().is_ok_and(|名前| 名前 == ash::ext::debug_utils::NAME)))
@@ -72,7 +72,7 @@ fn 拡張があるか(entry: &ash::Entry, 層名: Option<&std::ffi::CStr>) -> Re
 
 /// 層を有効にできるときだけ、層名とdebug utils拡張と同期検証を要求する。
 /// 同期検証を足すのは、この検査がレンダーグラフのバリア導出そのものを確かめる経路だからである。
-fn インスタンスを作る(entry: &ash::Entry, 状況: 検証層の状況) -> Result<ash::Instance, レンダラーエラー> {
+fn インスタンスを作る(entry: &ash::Entry, 状況: 検証層の状況) -> Result<ash::Instance, レンダラーError> {
     let アプリ情報 = vk::ApplicationInfo::default().api_version(vk::make_api_version(0, 1, 3, 0));
     let 層一覧 = [検証層名.as_ptr()];
     let 拡張一覧 = [ash::ext::debug_utils::NAME.as_ptr()];

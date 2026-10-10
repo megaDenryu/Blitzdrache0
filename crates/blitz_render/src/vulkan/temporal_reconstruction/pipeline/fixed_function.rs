@@ -13,7 +13,7 @@ use ash::vk;
 
 use super::super::images::履歴の形式;
 use super::super::setting::即時定数バイト数;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::fullscreen_pipeline::全画面パスのパイプライン;
 use crate::vulkan::hdr_target::HDR形式;
 
@@ -22,7 +22,7 @@ pub(super) fn 二枚書きを組み立てる(
     セットレイアウト: vk::DescriptorSetLayout,
     頂点モジュール: vk::ShaderModule,
     画素段モジュール: vk::ShaderModule,
-) -> Result<全画面パスのパイプライン, レンダラーエラー> {
+) -> Result<全画面パスのパイプライン, レンダラーError> {
     let layout = 時間再構成のパイプラインレイアウトを作る(device, セットレイアウト)?;
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(c"vertexMain"),
@@ -56,7 +56,7 @@ pub(super) fn 二枚書きを組み立てる(
     全画面パスのパイプライン::生成結果から取り出す(device, layout, 生成結果)
 }
 
-fn 時間再構成のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーエラー> {
+fn 時間再構成のパイプラインレイアウトを作る(device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::FRAGMENT).offset(0).size(即時定数バイト数)];
     let セット一覧 = [セットレイアウト];
     let 生成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セット一覧).push_constant_ranges(&範囲一覧);

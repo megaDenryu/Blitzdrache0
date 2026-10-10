@@ -10,7 +10,7 @@
 use ash::vk;
 
 use super::{GPU資源の確保係, 専用メモリ付きバッファ};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -29,29 +29,29 @@ impl フレームスロットごとのバッファ {
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(crate) fn スロットの中身を書き換える(&self, device: &ash::Device, スロット: フレームスロット添字, データ: &[u8]) -> Result<(), レンダラーエラー> {
+    pub(crate) fn スロットの中身を書き換える(&self, device: &ash::Device, スロット: フレームスロット添字, データ: &[u8]) -> Result<(), レンダラーError> {
         self.一覧[スロット.配列添字()].ホスト可視の中身を書き換える(device, データ)
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(crate) fn スロットの一部を書き換える(&self, device: &ash::Device, スロット: フレームスロット添字, 開始位置: usize, データ: &[u8]) -> Result<(), レンダラーエラー> {
+    pub(crate) fn スロットの一部を書き換える(&self, device: &ash::Device, スロット: フレームスロット添字, 開始位置: usize, データ: &[u8]) -> Result<(), レンダラーError> {
         self.一覧[スロット.配列添字()].ホスト可視の一部を書き換える(device, 開始位置, データ)
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(crate) fn スロットのバッファへ32ビット整数列を書き込む(&self, device: &ash::Device, スロット: フレームスロット添字, 値一覧: &[u32]) -> Result<(), レンダラーエラー> {
+    pub(crate) fn スロットのバッファへ32ビット整数列を書き込む(&self, device: &ash::Device, スロット: フレームスロット添字, 値一覧: &[u32]) -> Result<(), レンダラーError> {
         self.一覧[スロット.配列添字()].ホスト可視の先頭へ32ビット整数列を書き込む(device, 値一覧)
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
     pub(crate) fn スロットのバッファへ32ビット実数列を書き込む<const 成分数: usize>(
         &self, device: &ash::Device, スロット: フレームスロット添字, 値一覧: &[[f32; 成分数]]
-    ) -> Result<(), レンダラーエラー> {
+    ) -> Result<(), レンダラーError> {
         self.一覧[スロット.配列添字()].ホスト可視の先頭へ32ビット実数列を書き込む(device, 値一覧)
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(crate) fn スロットのバッファへ頂点列を書き込む(&self, device: &ash::Device, スロット: フレームスロット添字, 頂点一覧: &[crate::vertex::頂点]) -> Result<(), レンダラーエラー> {
+    pub(crate) fn スロットのバッファへ頂点列を書き込む(&self, device: &ash::Device, スロット: フレームスロット添字, 頂点一覧: &[crate::vertex::頂点]) -> Result<(), レンダラーError> {
         self.一覧[スロット.配列添字()].ホスト可視の先頭へ頂点列を書き込む(device, 頂点一覧)
     }
 
@@ -70,7 +70,7 @@ impl フレームスロットごとのバッファ {
 
 impl GPU資源の確保係<'_> {
     /// スロットの数だけ同じ内容のホスト可視バッファを確保する。途中で失敗したら、そこまでに確保したぶんをその場で破棄する。
-    pub(crate) fn フレームスロットごとのホスト可視バッファを確保して書き込む(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<フレームスロットごとのバッファ, レンダラーエラー> {
+    pub(crate) fn フレームスロットごとのホスト可視バッファを確保して書き込む(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<フレームスロットごとのバッファ, レンダラーError> {
         let mut 確保済み一覧 = Vec::with_capacity(進行中フレーム数);
         for _ in 0..進行中フレーム数 {
             match self.ホスト可視バッファを確保して書き込む(データ, 用途) {

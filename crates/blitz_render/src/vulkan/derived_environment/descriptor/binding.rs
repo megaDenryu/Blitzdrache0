@@ -10,7 +10,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 
 const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
@@ -18,11 +18,11 @@ const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
     (束縛番号::new(1), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE),
 ]);
 
-pub(super) fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーエラー> {
+pub(super) fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
     宣言.セットレイアウトを確保する(device)
 }
 
-pub(super) fn プールを作る(device: &ash::Device, セット数: u32) -> Result<vk::DescriptorPool, レンダラーエラー> {
+pub(super) fn プールを作る(device: &ash::Device, セット数: u32) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);
     // 安全性: deviceは生成済みで有効。

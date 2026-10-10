@@ -4,7 +4,7 @@
 
 use super::{描画の始まりを受けた結果, 要求寸法への追従の状況};
 use crate::draw_result::見送り理由;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::presentation::state::提示状態;
 use crate::renderer::presentation::作り直しても揃わない描画の連続の定義::作り直しても揃わない描画の連続;
@@ -68,7 +68,7 @@ fn 最小化中でない描画で読み戻せないサーフェスへの読み�
     for 状態 in [提示状態::陳腐化 { 寸法: 要求寸法() }, 提示状態::描画可能 { 寸法: 要求寸法() }] {
         let 結果 = 揃わない描画が続いている状況(状態).on描画の始まり(Some(読み戻し対象::最終深度), false);
 
-        assert!(matches!(結果, Err(レンダラーエラー::読み戻し非対応)), "{状態:?}で読み戻し非対応にならなかった");
+        assert!(matches!(結果, Err(レンダラーError::読み戻し非対応)), "{状態:?}で読み戻し非対応にならなかった");
     }
 }
 

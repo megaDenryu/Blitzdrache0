@@ -4,13 +4,13 @@ use std::collections::HashMap;
 
 use super::UIテクスチャレジストリ;
 use super::uiテクスチャの破棄待ちの定義::UIテクスチャの破棄待ち;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::ui::descriptor::UIテクスチャのディスクリプタ資源;
 use crate::vulkan::ui::部分の書き換え::部分の書き換えの書き込み元;
 
 impl UIテクスチャレジストリ {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let ディスクリプタ資源 = UIテクスチャのディスクリプタ資源::確保する(確保係)?;
         let 書き込み元 = match 部分の書き換えの書き込み元::確保する(確保係) {

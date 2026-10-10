@@ -13,7 +13,7 @@
 use blitz_engine::sky::世界の間接照明の方式;
 use blitz_render::distant_environment::input::遠方環境の生成指示;
 use blitz_render::distant_environment::間接照明生成パス数;
-use blitz_render::indirect_lighting::{焼き上げの計画, 焼き始めの記録, 照明問い合わせ契約, 間接照明契約エラー};
+use blitz_render::indirect_lighting::{焼き上げの計画, 焼き始めの記録, 照明問い合わせ契約, 間接照明契約Error};
 
 use super::見え方の方式の組の決定の試験::calc見え方;
 
@@ -37,7 +37,7 @@ struct 連なりの結果 {
 ///
 /// 本数は`焼き始めの記録`が決めた計画に答えさせる。この2つはレンダーグラフの積み上げが使うものと同じであり、
 /// 検査のために内訳を組み立て直す経路をここへ作らない。
-fn 通す(間接照明の方式: 世界の間接照明の方式, 大気媒体あり: bool, 空を描く: bool) -> Result<連なりの結果, 間接照明契約エラー> {
+fn 通す(間接照明の方式: 世界の間接照明の方式, 大気媒体あり: bool, 空を描く: bool) -> Result<連なりの結果, 間接照明契約Error> {
     let 契約 = 間接照明の方式.to照明問い合わせ契約(大気媒体あり)?;
     let 遠方環境の資源 = 契約.遠方環境の資源を作るか();
     Ok(連なりの結果 {
@@ -93,6 +93,6 @@ fn 地形の本番世界は空を描かなくても遠方環境の連なりを�
 fn 大気の媒体が無い世界で遠方環境を選ぶと連なりが立たない() {
     for 空を描く in [true, false] {
         let 誤り = 通す(世界の間接照明の方式::天空の遠方環境, false, 空を描く);
-        assert!(matches!(誤り, Err(間接照明契約エラー::大気のベイク済み画像なし)));
+        assert!(matches!(誤り, Err(間接照明契約Error::大気のベイク済み画像なし)));
     }
 }

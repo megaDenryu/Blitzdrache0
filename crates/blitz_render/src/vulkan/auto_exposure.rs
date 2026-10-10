@@ -21,7 +21,7 @@ pub(crate) use storage::ヒストグラムのバイト数;
 use ash::vk;
 
 use crate::auto_exposure::{自動露出のシェーダー, 自動露出の設定};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -33,7 +33,7 @@ pub(crate) struct 自動露出の資源 {
 }
 
 impl 自動露出の資源 {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, シェーダー: &自動露出のシェーダー, 設定: 自動露出の設定, hdrビュー: vk::ImageView) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, シェーダー: &自動露出のシェーダー, 設定: 自動露出の設定, hdrビュー: vk::ImageView) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = storage::自動露出のバッファ::try_new(転送係, &設定.境界の線形輝度)?;

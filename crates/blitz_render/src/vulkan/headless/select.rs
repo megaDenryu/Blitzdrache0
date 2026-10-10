@@ -6,9 +6,9 @@
 
 use ash::vk;
 
-use crate::error::{デバイス要件エラー, レンダラーエラー};
+use crate::error::{デバイス要件Error, レンダラーError};
 
-pub(super) fn 物理デバイスとキューファミリを選定する(instance: &ash::Instance) -> Result<(vk::PhysicalDevice, u32), レンダラーエラー> {
+pub(super) fn 物理デバイスとキューファミリを選定する(instance: &ash::Instance) -> Result<(vk::PhysicalDevice, u32), レンダラーError> {
     // 安全性: instanceは生成済みで有効。
     let 候補一覧 = unsafe { instance.enumerate_physical_devices()? };
     for 物理デバイス in 候補一覧 {
@@ -16,7 +16,7 @@ pub(super) fn 物理デバイスとキューファミリを選定する(instance
             return Ok((物理デバイス, 添字));
         }
     }
-    Err(デバイス要件エラー::適合物理デバイスなし.into())
+    Err(デバイス要件Error::適合物理デバイスなし.into())
 }
 
 fn findコンピュートキュー(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> Option<u32> {

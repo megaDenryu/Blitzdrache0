@@ -3,9 +3,9 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-pub(in crate::vulkan::pipeline) fn パイプラインを取り出す(生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<vk::Pipeline, レンダラーエラー> {
+pub(in crate::vulkan::pipeline) fn パイプラインを取り出す(生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<vk::Pipeline, レンダラーError> {
     match 生成結果 {
         Ok(一覧) => {
             let Some(&handle) = 一覧.first() else {

@@ -8,7 +8,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
@@ -24,7 +24,7 @@ pub(super) struct 深度を読むディスクリプタ {
 
 impl 深度を読むディスクリプタ {
     /// 途中で失敗したら、それまでに作ったハンドルを逆順に片付けてからエラーを返す。
-    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
         let レイアウト = 宣言.セットレイアウトを確保する(device)?;
         let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
         let 内訳 = 宣言.プールの内訳(セット数);

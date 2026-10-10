@@ -3,14 +3,14 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::present_display::実表示計測状況;
 use crate::vulkan::present_timing;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(in crate::vulkan) fn 生成する(
     instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, キューファミリ添字: u32, 大点描画対応: bool, 実表示計測状況: 実表示計測状況
-) -> Result<(GPUデバイス, vk::Queue), レンダラーエラー> {
+) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
     let キュー優先度 = [1.0_f32];
     let キュー生成情報 = [vk::DeviceQueueCreateInfo::default().queue_family_index(キューファミリ添字).queue_priorities(&キュー優先度)];
 

@@ -12,7 +12,7 @@ use ash::vk;
 
 use super::{image, medium_uniform, 大気のベイク済み画像の形};
 use crate::atmosphere::{大気のベイク済み画像の解像度, 大気散乱媒体};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -27,7 +27,7 @@ pub(super) struct 大気のベイク済み画像の基盤資源 {
 }
 
 impl 大気のベイク済み画像の基盤資源 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 解像度: 大気のベイク済み画像の解像度) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 多重散乱の一辺 = 解像度.多重散乱の一辺();
         let スカイビューの形 = 平面(解像度.スカイビューの幅(), 解像度.スカイビューの高さ());
@@ -73,7 +73,7 @@ impl 大気のベイク済み画像の基盤資源 {
     }
 
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`draw_execute/prepare.rs`)。
-    pub(super) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーエラー> {
+    pub(super) fn 媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
         self.媒体シェーダー定数.書き込む(device, フレーム添字, 媒体)
     }
 

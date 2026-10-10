@@ -11,7 +11,7 @@ use ash::vk;
 
 use super::geometry_list::段の頂点とインデックス;
 use super::書き換える頂点の最新の内容の定義::書き換える頂点の最新の内容;
-use crate::error::{レンダラーエラー, 頂点の書き換えError};
+use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::lod_mesh::メッシュ素材;
 use crate::render_scene_material::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
@@ -29,7 +29,7 @@ pub(super) struct 毎フレーム書き換える段別ジオメトリ {
 
 impl 毎フレーム書き換える段別ジオメトリ {
     /// 途中で失敗したときは確保済みのバッファをすべて解放してからエラーを返す。全スロットの頂点は読込時の頂点で埋める。
-    pub(super) fn try_new(転送係: ステージング経由の転送係<'_>, メッシュ列: &[メッシュ素材], 距離の上限: 頂点の原点からの距離の上限) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(転送係: ステージング経由の転送係<'_>, メッシュ列: &[メッシュ素材], 距離の上限: 頂点の原点からの距離の上限) -> Result<Self, レンダラーError> {
         let mut 作りかけ = Self {
             段ごとのインデックス: Vec::with_capacity(メッシュ列.len()),
             段ごとの頂点: Vec::with_capacity(メッシュ列.len()),
@@ -44,7 +44,7 @@ impl 毎フレーム書き換える段別ジオメトリ {
         Ok(作りかけ)
     }
 
-    fn 段を1つ足す(&mut self, 転送係: ステージング経由の転送係<'_>, メッシュ: &メッシュ素材) -> Result<(), レンダラーエラー> {
+    fn 段を1つ足す(&mut self, 転送係: ステージング経由の転送係<'_>, メッシュ: &メッシュ素材) -> Result<(), レンダラーError> {
         let インデックス列 = bytes::toインデックスのバイト列(メッシュ.インデックス一覧());
         let インデックス = 転送係.データからデバイスローカルバッファを確保する(&インデックス列, vk::BufferUsageFlags::INDEX_BUFFER)?;
         let 頂点列 = bytes::to頂点のバイト列(メッシュ.頂点一覧());
@@ -81,7 +81,7 @@ impl 毎フレーム書き換える段別ジオメトリ {
 
     /// そのスロットのバッファが最後に受け取った頂点を持っていなければ、全段へ写す。持っていれば何も書かない。
     /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの頂点バッファを読んでいない。
-    pub(super) fn 要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーエラー> {
+    pub(super) fn 要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
         let Some(段ごとの頂点) = self.最新の内容.スロットへ写す頂点(スロット) else {
             return Ok(());
         };

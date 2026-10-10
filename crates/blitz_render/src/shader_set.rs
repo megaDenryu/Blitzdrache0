@@ -5,20 +5,20 @@
 
 mod position_invariant;
 
-pub use position_invariant::{位置の不変装飾を付ける, 位置の不変装飾エラー};
+pub use position_invariant::{位置の不変装飾を付ける, 位置の不変装飾Error};
 
 use thiserror::Error;
 
 /// `シェーダー一式::生成する` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum シェーダー一式エラー {
+pub enum シェーダーError {
     #[error("シェーダーのSPIR-Vバイト列が空だった")]
     空のバイト列, // 頂点・画素段いずれかのSPIR-Vバイト列が空だった
     #[error("シェーダーのSPIR-Vバイト長が4の倍数でなかった: {0}バイト")]
     非4バイト整列(usize), // SPIR-Vは32bit語単位のバイナリ形式のため、バイト長は4の倍数であるべき
 
     #[error("頂点段へ位置の不変装飾を付けられなかった: {0}")]
-    位置の不変装飾を付けられない(#[from] 位置の不変装飾エラー), // 深度プリパスと色パスが同じ位置を出す根拠が立たないため生成を通さない
+    位置の不変装飾を付けられない(#[from] 位置の不変装飾Error), // 深度プリパスと色パスが同じ位置を出す根拠が立たないため生成を通さない
 }
 
 /// グラフィックスパイプライン1本ぶんの頂点・画素段SPIR-Vを保持する値オブジェクト。
@@ -30,13 +30,13 @@ pub struct シェーダー一式 {
 
 impl シェーダー一式 {
     /// 各バイト列が空でなく4の倍数長であることを検証して生成する。
-    pub fn try_new(頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, シェーダー一式エラー> {
+    pub fn try_new(頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, シェーダーError> {
         for バイト列 in [&頂点spirv, &画素段spirv] {
             if バイト列.is_empty() {
-                return Err(シェーダー一式エラー::空のバイト列);
+                return Err(シェーダーError::空のバイト列);
             }
             if バイト列.len() % 4 != 0 {
-                return Err(シェーダー一式エラー::非4バイト整列(バイト列.len()));
+                return Err(シェーダーError::非4バイト整列(バイト列.len()));
             }
         }
         Ok(Self { 頂点spirv, 画素段spirv })

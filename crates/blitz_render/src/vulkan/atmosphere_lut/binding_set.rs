@@ -31,7 +31,7 @@ pub(super) struct 大気のベイク済み画像の束縛 {
 impl 大気のベイク済み画像の束縛 {
     pub(super) fn try_new(
         確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源, シェーダー: &大気のベイク済み画像のシェーダー
-    ) -> Result<Self, crate::error::レンダラーエラー> {
+    ) -> Result<Self, crate::error::レンダラーError> {
         create::大気のベイク済み画像の束縛を生成する(確保係, 基盤, シェーダー)
     }
 

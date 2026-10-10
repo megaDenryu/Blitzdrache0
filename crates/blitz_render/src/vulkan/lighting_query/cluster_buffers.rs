@@ -10,7 +10,7 @@
 use ash::vk;
 
 use crate::clustered_lighting::{クラスタ光添字列の要素数, クラスタ格子の分割数};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -35,7 +35,7 @@ pub(super) fn 格子と光添字列のバイト数() -> (u64, u64) {
 
 impl クラスタ格子の資源 {
     /// 2本を順に確保する。途中で失敗したら、そこまでに確保したぶんをその場で破棄する。
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let (格子のバイト数, 光添字列のバイト数) = 格子と光添字列のバイト数();
         // 転送元の用途を足すのは、検収の読み戻しがこの2本をホスト可視のバッファへコピーするためである。
         // 本番のフレーム経路はコピーを1度も積まないが、用途は確保のときにしか宣言できない。

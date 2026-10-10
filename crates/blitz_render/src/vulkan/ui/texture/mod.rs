@@ -6,7 +6,7 @@ mod view;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::ui_texture_material::UIテクスチャ素材;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
@@ -18,7 +18,7 @@ pub(crate) struct UIテクスチャ {
 }
 
 impl UIテクスチャ {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &UIテクスチャ素材) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &UIテクスチャ素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let device = 確保係.論理デバイス();
         let (image, memory) = image::uiテクスチャの画像を生成する(確保係, 素材.幅(), 素材.高さ())?;

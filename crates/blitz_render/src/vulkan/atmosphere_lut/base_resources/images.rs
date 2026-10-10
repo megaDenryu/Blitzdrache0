@@ -4,12 +4,12 @@
 //! 巻き戻しをここに閉じるのは、確保の回数が増えるたびに入れ子の分岐が深くなり、
 //! 何を持っていて何を片付けるべきかが呼び出し元から見えにくくなるためである。
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::image::大気のベイク済み画像;
 use crate::vulkan::atmosphere_lut::大気のベイク済み画像の形;
 
-pub(super) fn 順に作る<const 枚数: usize>(確保係: &GPU資源の確保係<'_>, 形一覧: [大気のベイク済み画像の形; 枚数]) -> Result<[大気のベイク済み画像; 枚数], レンダラーエラー> {
+pub(super) fn 順に作る<const 枚数: usize>(確保係: &GPU資源の確保係<'_>, 形一覧: [大気のベイク済み画像の形; 枚数]) -> Result<[大気のベイク済み画像; 枚数], レンダラーError> {
     let device = 確保係.論理デバイス();
     let mut 作った: Vec<大気のベイク済み画像> = Vec::with_capacity(形一覧.len());
     for 形 in 形一覧 {

@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -15,7 +15,7 @@ pub(in crate::vulkan::indirect_lighting) struct 注入元バッファ {
 }
 
 impl 注入元バッファ {
-    pub(in crate::vulkan::indirect_lighting) fn try_new(確保係: &GPU資源の確保係<'_>, バイト列: &[u8]) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan::indirect_lighting) fn try_new(確保係: &GPU資源の確保係<'_>, バイト列: &[u8]) -> Result<Self, レンダラーError> {
         let バッファ = 確保係.ホスト可視バッファを確保して書き込む(バイト列, vk::BufferUsageFlags::TRANSFER_SRC)?;
         Ok(Self { バッファ })
     }

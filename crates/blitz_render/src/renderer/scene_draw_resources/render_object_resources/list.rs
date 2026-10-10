@@ -2,7 +2,7 @@
 //! 頂点を書き換える描画対象の宣言を描画対象ごとに引き当てることもここが行う。
 
 use super::描画対象資源;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::render_object_material::描画対象素材;
 use crate::render_scene_material::{動く個体の宣言, 頂点を書き換える描画対象の宣言};
 use crate::vulkan;
@@ -17,7 +17,7 @@ pub(in crate::renderer::scene_draw_resources) fn 描画対象資源一覧を生�
     材質id一覧: &[描画対象別の材質ID],
     動く個体一覧: &[動く個体の宣言],
     頂点を書き換える描画対象一覧: &[頂点を書き換える描画対象の宣言],
-) -> Result<Vec<描画対象資源>, レンダラーエラー> {
+) -> Result<Vec<描画対象資源>, レンダラーError> {
     let device = 転送係.論理デバイス();
     assert_eq!(描画対象一覧.len(), 材質id一覧.len(), "描画対象の件数と材質資源表が発番した材質IDの並びの件数が食い違った");
     let mut 一覧 = Vec::with_capacity(描画対象一覧.len());

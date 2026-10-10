@@ -6,17 +6,17 @@
 
 use thiserror::Error;
 
-use super::{間接照明入力不一致エラー, 間接照明契約エラー};
-use crate::distant_environment::遠方環境の解析入力エラー;
+use super::{間接照明入力不一致Error, 間接照明契約Error};
+use crate::distant_environment::遠方環境の解析入力Error;
 
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum 間接照明エラー {
+pub enum 間接照明Error {
     #[error("照明問い合わせ契約が要る資源を作れない: {0}")]
-    契約不成立(#[from] 間接照明契約エラー),
+    契約不成立(#[from] 間接照明契約Error),
 
     #[error("間接照明の1フレーム入力が資源と噛み合わない: {0}")]
-    入力不一致(#[from] 間接照明入力不一致エラー),
+    入力不一致(#[from] 間接照明入力不一致Error),
 
     #[error("検収が注入する解析入力が資源と噛み合わない: {0}")]
-    解析入力不一致(#[from] 遠方環境の解析入力エラー),
+    解析入力不一致(#[from] 遠方環境の解析入力Error),
 }

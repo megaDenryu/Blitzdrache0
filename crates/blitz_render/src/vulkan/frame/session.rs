@@ -7,7 +7,7 @@
 use ash::vk;
 
 use super::environment::フレームの記録の実行環境;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::gpu_timing;
 
 /// 注意: `記録を閉じて送信し提示する`を呼ばずに捨てると勘定が戻らない。
@@ -21,7 +21,7 @@ pub(crate) struct フレームのGPU命令を積むコマンドバッファ<'環
 }
 
 impl<'環境> フレームのGPU命令を積むコマンドバッファ<'環境> {
-    pub(super) fn 積み始める(環境: &'環境 フレームの記録の実行環境, command_buffer: vk::CommandBuffer, クエリプール: Option<vk::QueryPool>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 積み始める(環境: &'環境 フレームの記録の実行環境, command_buffer: vk::CommandBuffer, クエリプール: Option<vk::QueryPool>) -> Result<Self, レンダラーError> {
         let begin_info = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferはRESET_COMMAND_BUFFERフラグ付きプール由来で、
         // ここでの開始が暗黙的に前回の記録をリセットする。

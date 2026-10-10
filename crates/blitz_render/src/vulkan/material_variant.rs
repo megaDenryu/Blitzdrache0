@@ -17,7 +17,7 @@ mod variant_key;
 #[cfg(test)]
 mod variant_tests;
 
-pub(crate) use error::材質能力エラー;
+pub(crate) use error::材質能力Error;
 pub(crate) use shading_model::シェーディングモデル種別;
 pub(crate) use surface_state::表面描画状態;
 pub(crate) use three_axes::材質の3軸;

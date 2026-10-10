@@ -2,7 +2,7 @@
 
 use blitz_engine::チャンク一辺の生成Error;
 use blitz_math::座標変換Error;
-use blitz_render::レンダラーエラー;
+use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use blitz_terrain_bake::地形の焼きError;
 use thiserror::Error;
@@ -30,7 +30,7 @@ pub enum 地面の表示Error {
     描画の形式へ変換できなかった(#[from] 描画入力の変換Error),
     /// レンダラーが描画束の追加か差し替えを拒んだ。
     #[error("レンダラーが地面の描画束の追加か差し替えを拒んだ: {0}")]
-    レンダラーが拒んだ(#[from] レンダラーエラー),
+    レンダラーが拒んだ(#[from] レンダラーError),
     /// 可視判定を持たないエディターへ、群を持つシーンを載せようとした。
     #[error("チャンクの地面の描画束が可視判定の材料を{件数}件持つ。エディターは可視判定を持たず、群の個体をすべて描くため、群を持つシーンを載せない")]
     群を持つシーンを載せようとした {

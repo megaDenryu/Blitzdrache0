@@ -8,13 +8,13 @@
 //! 空の処理位置との有無の食い違いは`空描画入力を組み立てる`が先に型付きエラーで落とすため、ここでは判定を重ねない。
 
 use super::レンダラー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::frame::空中遠近合成描画入力;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl レンダラー {
-    pub(super) fn to空中遠近合成入力(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<Option<空中遠近合成描画入力>, レンダラーエラー> {
+    pub(super) fn to空中遠近合成入力(&self, フレーム添字: フレームスロット添字, 入力: &フレーム描画入力<'_>) -> Result<Option<空中遠近合成描画入力>, レンダラーError> {
         let Some(大気) = 入力.大気.as_ref() else {
             return Ok(None);
         };

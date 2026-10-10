@@ -18,7 +18,7 @@ pub(crate) use reference::個体レコード参照;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
@@ -30,7 +30,7 @@ pub(crate) struct 個体変換バッファ {
 }
 
 impl 個体変換バッファ {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 内容一覧: &[個体変換内容]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 内容一覧: &[個体変換内容]) -> Result<Self, レンダラーError> {
         let mut バイト列 = Vec::with_capacity(内容一覧.len() * bytes::バイト長);
         for 内容 in 内容一覧 {
             バイト列.extend_from_slice(&bytes::toバイト列(内容));

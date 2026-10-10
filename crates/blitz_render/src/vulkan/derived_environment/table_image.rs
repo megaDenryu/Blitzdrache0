@@ -7,7 +7,7 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -23,7 +23,7 @@ pub(in crate::vulkan) struct 反射率積分表の画像 {
 }
 
 impl 反射率積分表の画像 {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<Self, レンダラーError> {
         create::反射率積分表の画像を生成する(確保係, 横, 縦)
     }
 

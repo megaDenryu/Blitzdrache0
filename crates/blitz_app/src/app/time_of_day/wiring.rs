@@ -17,7 +17,7 @@ mod 起動設定からの組み立て;
 
 use blitz_appearance::{カメラ相対フレームの視点, 見え方の方式の組};
 use blitz_math::秒;
-use blitz_render::{レンダラーエラー, 描画結果};
+use blitz_render::{レンダラーError, 描画結果};
 
 use super::step_scan::段差走査;
 use crate::app::time_step::描画機会の番号;
@@ -32,7 +32,7 @@ pub(in crate::app) struct 天空配線 {
 }
 
 impl 天空配線 {
-    fn try_new(方式の組: 見え方の方式の組, 条件: 天空の生成条件, 明示境界を使わないか: bool) -> Result<Self, レンダラーエラー> {
+    fn try_new(方式の組: 見え方の方式の組, 条件: 天空の生成条件, 明示境界を使わないか: bool) -> Result<Self, レンダラーError> {
         Ok(Self {
             方式の組,
             天空の見え方: 天空の見え方::try_new(方式の組, 条件)?,

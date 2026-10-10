@@ -7,7 +7,7 @@ use thiserror::Error;
 use crate::cloth_material::スキン頂点添字;
 
 #[derive(Debug, Error)]
-pub enum 布エラー {
+pub enum 布Error {
     #[error("布介入が不正だった(上限超過またはバイト長不整合): 件数{件数}, バイト長{バイト長}")]
     介入不正 { 件数: u32, バイト長: usize }, // 布介入(掴み・離し)のバイト列が上限件数またはバイト長の契約を破った(判断53)
 

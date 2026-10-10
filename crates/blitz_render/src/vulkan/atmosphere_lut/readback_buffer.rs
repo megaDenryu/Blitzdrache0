@@ -9,7 +9,7 @@ mod half_float;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -22,12 +22,12 @@ pub(in crate::vulkan) struct ベイク済み画像の読み戻しバッファ {
 }
 
 impl ベイク済み画像の読み戻しバッファ {
-    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn try_new(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーError> {
         create::四成分で生成する(確保係, テクセル数)
     }
 
     /// 2成分の半精度画像を受ける。反射率積分表だけがこちらを使う。
-    pub(in crate::vulkan) fn 二成分で生成する(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan) fn 二成分で生成する(確保係: &GPU資源の確保係<'_>, テクセル数: usize) -> Result<Self, レンダラーError> {
         create::二成分で生成する(確保係, テクセル数)
     }
 
@@ -36,17 +36,17 @@ impl ベイク済み画像の読み戻しバッファ {
     }
 
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
-    pub(in crate::vulkan) fn 読み取る(&self, device: &ash::Device) -> Result<Vec<[f32; 4]>, レンダラーエラー> {
+    pub(in crate::vulkan) fn 読み取る(&self, device: &ash::Device) -> Result<Vec<[f32; 4]>, レンダラーError> {
         Ok(単精度へ開く(&self.バイト列を写す(device)?))
     }
 
     /// 2成分で確保したバッファを読む。
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
-    pub(in crate::vulkan) fn 二成分で読み取る(&self, device: &ash::Device) -> Result<Vec<[f32; 2]>, レンダラーエラー> {
+    pub(in crate::vulkan) fn 二成分で読み取る(&self, device: &ash::Device) -> Result<Vec<[f32; 2]>, レンダラーError> {
         Ok(二成分を単精度へ開く(&self.バイト列を写す(device)?))
     }
 
-    fn バイト列を写す(&self, device: &ash::Device) -> Result<Vec<u8>, レンダラーエラー> {
+    fn バイト列を写す(&self, device: &ash::Device) -> Result<Vec<u8>, レンダラーError> {
         self.バッファ.ホスト可視のバイト列を写し取る(device, self.テクセル数 * self.テクセルのバイト数)
     }
 

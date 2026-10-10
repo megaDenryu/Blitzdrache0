@@ -28,7 +28,7 @@ mod visibility_material;
 
 use blitz_engine::primitive_draw_item::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};
-use blitz_render::{レンダラーエラー, 動く個体の宣言, 描画シーン素材, 描画対象の添字};
+use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン素材, 描画対象の添字};
 
 pub use error::描画入力の変換Error;
 
@@ -53,7 +53,7 @@ impl 束の描画入力 {
     }
 
     /// 束の読込より前に、描画シーン素材の1つの個体を動く個体として宣言する。描画対象の並びは変わらないため、登録一式との対応は崩れない。
-    pub fn 動く個体を宣言する(&mut self, 宣言: 動く個体の宣言) -> Result<(), レンダラーエラー> {
+    pub fn 動く個体を宣言する(&mut self, 宣言: 動く個体の宣言) -> Result<(), レンダラーError> {
         self.描画シーン.動く個体を宣言する(宣言)
     }
 

@@ -9,7 +9,7 @@
 use ash::vk;
 
 use super::images::履歴の枚数;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 標本: vk::DescriptorType = vk::DescriptorType::SAMPLED_IMAGE;
@@ -31,7 +31,7 @@ pub(super) struct 時間再構成のディスクリプタ {
 }
 
 impl 時間再構成のディスクリプタ {
-    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
         let レイアウト = 時間再構成のセットレイアウトを作る(device)?;
         match 時間再構成のプールを作ってセットを割り当てる(device, &レイアウト) {
             Ok((pool, セット一覧)) => Ok(Self { レイアウト, pool, セット一覧 }),
@@ -53,14 +53,14 @@ impl 時間再構成のディスクリプタ {
     }
 }
 
-fn 時間再構成のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーエラー> {
+fn 時間再構成のセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<4>, レンダラーError> {
     束縛の宣言.セットレイアウトを確保する(device)
 }
 
 fn 時間再構成のプールを作ってセットを割り当てる(
     device: &ash::Device,
     レイアウト: &宣言から作ったセットレイアウト<4>,
-) -> Result<(vk::DescriptorPool, [宣言から割り当てたセット<4>; 履歴の枚数]), レンダラーエラー> {
+) -> Result<(vk::DescriptorPool, [宣言から割り当てたセット<4>; 履歴の枚数]), レンダラーError> {
     let 枚数 = u32::try_from(履歴の枚数).unwrap_or_else(|_| panic!("履歴の枚数がu32に収まらない: {履歴の枚数}"));
     let 大きさ一覧 = [vk::DescriptorPoolSize::default().ty(標本).descriptor_count(3 * 枚数), vk::DescriptorPoolSize::default().ty(標本器つき).descriptor_count(枚数)];
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(枚数).pool_sizes(&大きさ一覧);

@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 const エントリ名: &std::ffi::CStr = c"computeMain";
@@ -14,7 +14,7 @@ pub(crate) struct 粒子コンピュートパイプライン {
 }
 
 impl 粒子コンピュートパイプライン {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, コンピュートspirv: &[u8]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout: vk::DescriptorSetLayout, コンピュートspirv: &[u8]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let モジュール = 確保係.シェーダーモジュールを生成する(コンピュートspirv)?;
 

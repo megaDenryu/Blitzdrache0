@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 const エントリ名: &std::ffi::CStr = c"computeMain";
@@ -17,7 +17,7 @@ pub(super) struct スキニングパイプライン {
 
 pub(super) fn スキニングパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>, ディスクリプタのレイアウト: vk::DescriptorSetLayout, コンピュートの中間表現: &[u8]
-) -> Result<スキニングパイプライン, レンダラーエラー> {
+) -> Result<スキニングパイプライン, レンダラーError> {
     let device = 確保係.論理デバイス();
     let モジュール = 確保係.シェーダーモジュールを生成する(コンピュートの中間表現)?;
 

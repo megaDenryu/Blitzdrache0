@@ -7,7 +7,7 @@ mod destroy;
 use ash::vk;
 
 use crate::cloth_shader_set::布シェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 /// 拘束の区間(開始・本数・乗数の開始)をプッシュ定数で運ぶバイト数。距離拘束と目標拘束のシェーダーは先頭の2語だけを読む。
@@ -32,7 +32,7 @@ pub(super) struct 布パイプライン群 {
 
 pub(super) fn 布パイプライン群を生成する(
     確保係: &GPU資源の確保係<'_>, ディスクリプタレイアウト: vk::DescriptorSetLayout, シェーダー: &布シェーダー
-) -> Result<布パイプライン群, レンダラーエラー> {
+) -> Result<布パイプライン群, レンダラーError> {
     let device = 確保係.論理デバイス();
     let ディスクリプタレイアウト一覧 = [ディスクリプタレイアウト];
     let プッシュ定数 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(プッシュ定数のバイト数)];

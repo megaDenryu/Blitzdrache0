@@ -5,7 +5,7 @@ use ash::vk;
 use super::{buffers, descriptor, params, pipelines, 布の資源};
 use crate::cloth_material::布素材;
 use crate::cloth_shader_set::布シェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -18,7 +18,7 @@ impl 布の資源 {
         素材: &布素材,
         シェーダー: &布シェーダー,
         スキン済み頂点buffer: Option<vk::Buffer>,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = buffers::布バッファ::try_new(転送係, 素材)?;

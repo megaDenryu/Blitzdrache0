@@ -6,7 +6,7 @@
 //! (`crates/blitz_render/src/vulkan/lighting_query/capacity.rs`が容量の定数で同じ形を採っている)。
 //! 参照: `_doc/設計/クラスタ多光源と点光源の影.md`
 
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 /// 画面の横のタイル数。実測で調整するまでの仮置きである。
 const 仮置きの横の分割数: u32 = 16;
@@ -23,11 +23,11 @@ pub struct クラスタ格子の分割数 {
 }
 
 impl クラスタ格子の分割数 {
-    pub fn try_new(横: u32, 縦: u32, 奥行き: u32) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(横: u32, 縦: u32, 奥行き: u32) -> Result<Self, クラスタ多光源入力Error> {
         let 総数 = 横.checked_mul(縦).and_then(|積| 積.checked_mul(奥行き));
         match 総数 {
             Some(総数) if 総数 > 0 => Ok(Self { 横, 縦, 奥行き }),
-            _ => Err(クラスタ多光源入力エラー::分割数不正 { 横, 縦, 奥行き }),
+            _ => Err(クラスタ多光源入力Error::分割数不正 { 横, 縦, 奥行き }),
         }
     }
 

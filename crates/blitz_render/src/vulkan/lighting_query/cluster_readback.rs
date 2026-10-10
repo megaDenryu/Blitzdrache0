@@ -9,7 +9,7 @@
 use super::cluster_buffers::格子と光添字列のバイト数;
 use super::照明問い合わせ資源束;
 use crate::clustered_lighting::セルの光の区間;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -26,7 +26,7 @@ impl 照明問い合わせ資源束 {
     }
 
     /// 前提: 呼び出し時点でGPUがこのスロットのクラスタ格子を使用していないこと(device_wait_idle後)。
-    pub(crate) fn クラスタ格子を読み戻す(&self, 転送係: ステージング経由の転送係<'_>, フレーム添字: フレームスロット添字) -> Result<クラスタ格子の読み戻し, レンダラーエラー> {
+    pub(crate) fn クラスタ格子を読み戻す(&self, 転送係: ステージング経由の転送係<'_>, フレーム添字: フレームスロット添字) -> Result<クラスタ格子の読み戻し, レンダラーError> {
         let (格子のバイト数, 光添字列のバイト数) = 格子と光添字列のバイト数();
         let バッファ組 = self.スロットのバッファ組(フレーム添字);
         let 格子の語列 = 転送係.バッファの語列をホストへ読み戻す(バッファ組.クラスタ格子, 格子のバイト数)?;

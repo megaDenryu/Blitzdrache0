@@ -14,7 +14,7 @@ use ash::vk;
 use super::待っている部分の書き換えの定義::待っている部分の書き換え;
 use super::部分の書き換えの待ち行列の定義::{部分の書き換えの待ち行列, 部分の書き換えを受けた結果};
 use super::部分の転送の定義::UIテクスチャの部分の転送;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::sync::フレームスロット添字;
@@ -30,7 +30,7 @@ pub(crate) struct 部分の書き換えの書き込み元 {
 }
 
 impl 部分の書き換えの書き込み元 {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         Ok(Self {
             スロットごとの書き込み元: 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&vec![0; 容量バイト数], vk::BufferUsageFlags::TRANSFER_SRC)?,
             待ち行列: 部分の書き換えの待ち行列::空で作る(容量バイト数),
@@ -49,7 +49,7 @@ impl 部分の書き換えの書き込み元 {
     /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの書き込み元を読んでいない。返した転送は同じフレームで必ず積む。
     pub(crate) fn スロットへ写す(
         &mut self, device: &ash::Device, スロット: フレームスロット添字, 表: &HashMap<UIテクスチャID, 登録したUIテクスチャ>
-    ) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーエラー> {
+    ) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーError> {
         let 一覧 = self.待ち行列.取り出す();
         let mut 開始位置 = 0;
         for 書き換え in &一覧 {

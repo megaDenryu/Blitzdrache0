@@ -5,7 +5,7 @@
 //! この枚数は世代ごとに変わる。収まらない世代は公開せず、型付きの失敗として呼び出し元へ返す。
 //! 参照: `crates/blitz_render/src/vulkan/material_table/capacity.rs`
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 
 use super::capacity::テクスチャ表レイアウト容量;
 
@@ -16,9 +16,9 @@ pub(crate) struct 世代の常駐枚数 {
 }
 
 impl 世代の常駐枚数 {
-    pub(in crate::vulkan::material_table) fn 確かめる(必要枚数: u32, レイアウト容量: テクスチャ表レイアウト容量) -> Result<Self, 材質資源表エラー> {
+    pub(in crate::vulkan::material_table) fn 確かめる(必要枚数: u32, レイアウト容量: テクスチャ表レイアウト容量) -> Result<Self, 材質資源表Error> {
         if 必要枚数 > レイアウト容量.枚数() {
-            return Err(材質資源表エラー::レイアウト容量超過 {
+            return Err(材質資源表Error::レイアウト容量超過 {
                 常駐枚数: 必要枚数,
                 レイアウト容量: レイアウト容量.枚数(),
             });

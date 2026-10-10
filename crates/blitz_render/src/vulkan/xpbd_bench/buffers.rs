@@ -5,7 +5,7 @@
 
 mod create;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::xpbd_solver_bench_probe::XPBD並列方式;
@@ -24,7 +24,7 @@ pub(super) struct XPBD計測バッファ {
 
 impl XPBD計測バッファ {
     /// 前提: 呼び出しは直前の送信の完了後(刻みごとにフェンスで待つ)。
-    pub(super) fn 定数を書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーエラー> {
+    pub(super) fn 定数を書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
         self.定数.ホスト可視の中身を書き換える(device, バイト列)
     }
 

@@ -9,7 +9,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 
 const 宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE)]);
@@ -21,7 +21,7 @@ pub(super) struct 反射率積分表ディスクリプタ {
 }
 
 impl 反射率積分表ディスクリプタ {
-    pub(super) fn try_new(device: &ash::Device, 書き込み先: vk::ImageView) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device, 書き込み先: vk::ImageView) -> Result<Self, レンダラーError> {
         let layout = レイアウトを作る(device)?;
         let pool = match プールを作る(device) {
             Ok(pool) => pool,
@@ -58,11 +58,11 @@ impl 反射率積分表ディスクリプタ {
     }
 }
 
-fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<1>, レンダラーエラー> {
+fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<1>, レンダラーError> {
     宣言.セットレイアウトを確保する(device)
 }
 
-fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーエラー> {
+fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 宣言.プールの内訳(1);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&プールサイズ一覧);
     // 安全性: deviceは生成済みで有効。
@@ -76,7 +76,7 @@ fn 画像を束縛へ書き込む(device: &ash::Device, セット: &宣言から
     }]);
 }
 
-fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<1>, 誤り: レンダラーエラー) -> レンダラーエラー {
+fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<1>, 誤り: レンダラーError) -> レンダラーError {
     layout.破棄する(device);
     誤り
 }

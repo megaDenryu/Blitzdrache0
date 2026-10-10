@@ -7,7 +7,7 @@ mod allocate;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 標本器つき: vk::DescriptorType = vk::DescriptorType::COMBINED_IMAGE_SAMPLER;
@@ -57,7 +57,7 @@ impl 光のにじみセット群 {
 }
 
 /// 単一読み(前処理・縮小用)と二読み(拡大用)のレイアウトを作る。失敗時は前者を片付ける。
-pub(super) fn レイアウト2種を作る(device: &ash::Device) -> Result<(宣言から作ったセットレイアウト<1>, 宣言から作ったセットレイアウト<2>), レンダラーエラー> {
+pub(super) fn レイアウト2種を作る(device: &ash::Device) -> Result<(宣言から作ったセットレイアウト<1>, 宣言から作ったセットレイアウト<2>), レンダラーError> {
     let 単一読み = 単一読みの宣言.セットレイアウトを確保する(device)?;
     match 二読みの宣言.セットレイアウトを確保する(device) {
         Ok(二読み) => Ok((単一読み, 二読み)),

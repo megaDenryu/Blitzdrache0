@@ -9,7 +9,7 @@
 
 use blitz_math::メートル;
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::occlusion_radius::遮蔽半径;
 
 /// 奥行きの差から遮蔽の重みを導く規則。倍率はどちらも遮蔽半径に対する比である。
@@ -21,12 +21,12 @@ pub struct 遮蔽の距離減衰 {
 }
 
 impl 遮蔽の距離減衰 {
-    pub fn try_new(重みを保つ倍率: f32, 重みが尽きる倍率: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(重みを保つ倍率: f32, 重みが尽きる倍率: f32) -> Result<Self, 局所可視性Error> {
         if !重みを保つ倍率.is_finite() || 重みを保つ倍率 < 0.0 {
-            return Err(局所可視性エラー::値域外("重みを保つ倍率", 重みを保つ倍率));
+            return Err(局所可視性Error::値域外("重みを保つ倍率", 重みを保つ倍率));
         }
         if !重みが尽きる倍率.is_finite() || 重みが尽きる倍率 <= 重みを保つ倍率 {
-            return Err(局所可視性エラー::上下の順序が逆("遮蔽の距離減衰の倍率", 重みを保つ倍率, 重みが尽きる倍率));
+            return Err(局所可視性Error::上下の順序が逆("遮蔽の距離減衰の倍率", 重みを保つ倍率, 重みが尽きる倍率));
         }
         Ok(Self {
             重みを保つ倍率, 重みが尽きる倍率

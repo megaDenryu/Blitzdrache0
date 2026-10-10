@@ -7,7 +7,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::材質の割り当て済みセット;
 use crate::vulkan::material_record::材質レコードバッファ;
 use crate::vulkan::texture::テクスチャ;
@@ -23,7 +23,7 @@ pub(in crate::vulkan::material_table) struct 世代束縛資源 {
 }
 
 impl 世代束縛資源 {
-    pub(in crate::vulkan::material_table) fn try_new(環境: 材質資源の作業環境<'_>, 画像集合: &[テクスチャ], レコード列: &[世代内材質レコード]) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan::material_table) fn try_new(環境: 材質資源の作業環境<'_>, 画像集合: &[テクスチャ], レコード列: &[世代内材質レコード]) -> Result<Self, レンダラーError> {
         let レコードバッファ = 材質レコードバッファ::try_new(環境.転送係, レコード列)?;
         let pool = match プールを生成する(環境) {
             Ok(値) => 値,
@@ -58,7 +58,7 @@ impl 世代束縛資源 {
     }
 }
 
-fn プールを生成する(環境: 材質資源の作業環境<'_>) -> Result<vk::DescriptorPool, レンダラーエラー> {
+fn プールを生成する(環境: 材質資源の作業環境<'_>) -> Result<vk::DescriptorPool, レンダラーError> {
     // 固定サンプラーのbindingも割り当ての対象であるため、書き込まなくてもプールに枠が要る。
     let プールサイズ一覧 = [
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::STORAGE_BUFFER).descriptor_count(1),
@@ -72,7 +72,7 @@ fn プールを生成する(環境: 材質資源の作業環境<'_>) -> Result<v
 
 fn セットを割り当てて結ぶ(
     環境: 材質資源の作業環境<'_>, pool: vk::DescriptorPool, レコードバッファ: &材質レコードバッファ, 画像集合: &[テクスチャ]
-) -> Result<材質の割り当て済みセット, レンダラーエラー> {
+) -> Result<材質の割り当て済みセット, レンダラーError> {
     let セット = 環境.セットレイアウト.材質のセットを1つ割り当てる(環境.論理デバイス(), pool)?;
     セット.書き込み先(環境.論理デバイス()).世代の資源を結ぶ(レコードバッファ, 画像集合);
     Ok(セット)

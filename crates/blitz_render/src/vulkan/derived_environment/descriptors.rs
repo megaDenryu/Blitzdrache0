@@ -9,7 +9,7 @@ use ash::vk;
 use super::descriptor::派生表現ディスクリプタ;
 use super::images::派生表現の画像三点;
 use super::table_descriptor::反射率積分表ディスクリプタ;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 pub(super) struct 派生表現のディスクリプタ三点 {
     pub(super) 拡散照度: 派生表現ディスクリプタ,
@@ -18,7 +18,7 @@ pub(super) struct 派生表現のディスクリプタ三点 {
 }
 
 impl 派生表現のディスクリプタ三点 {
-    pub(super) fn try_new(device: &ash::Device, 遠方環境の配列ビュー: vk::ImageView, 画像: &派生表現の画像三点) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device, 遠方環境の配列ビュー: vk::ImageView, 画像: &派生表現の画像三点) -> Result<Self, レンダラーError> {
         let 拡散照度 = 派生表現ディスクリプタ::try_new(device, 遠方環境の配列ビュー, &画像.拡散照度.段ごとの配列ビュー)?;
         let Some(計算で焼く段の書き込み先) = 画像.鏡面畳込み.段ごとの配列ビュー.get(1..) else {
             panic!("鏡面畳込みの画像が段を1つしか持たない(解像度の値域検証が破れている)");

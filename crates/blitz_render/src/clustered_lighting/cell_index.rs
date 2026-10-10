@@ -9,7 +9,7 @@
 //! 使うためである。片方だけを直すと、選別が書いたセルと画素段が読むセルが食い違い、絵にしか出ない。
 
 use super::grid_division::クラスタ格子の分割数;
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct クラスタ格子のセル添字 {
@@ -20,9 +20,9 @@ pub struct クラスタ格子のセル添字 {
 }
 
 impl クラスタ格子のセル添字 {
-    pub fn try_new(横: u32, 縦: u32, 奥行き: u32, 分割数: クラスタ格子の分割数) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(横: u32, 縦: u32, 奥行き: u32, 分割数: クラスタ格子の分割数) -> Result<Self, クラスタ多光源入力Error> {
         if 横 >= 分割数.横() || 縦 >= 分割数.縦() || 奥行き >= 分割数.奥行き() {
-            return Err(クラスタ多光源入力エラー::セル添字が格子の外 { 横, 縦, 奥行き });
+            return Err(クラスタ多光源入力Error::セル添字が格子の外 { 横, 縦, 奥行き });
         }
         Ok(Self { 横, 縦, 奥行き, 分割数 })
     }
@@ -49,9 +49,9 @@ impl クラスタ格子のセル添字 {
         (self.奥行き * self.分割数.縦() + self.縦) * self.分割数.横() + self.横
     }
 
-    pub fn 一次元の添字から戻す(添字: u32, 分割数: クラスタ格子の分割数) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn 一次元の添字から戻す(添字: u32, 分割数: クラスタ格子の分割数) -> Result<Self, クラスタ多光源入力Error> {
         if 添字 >= 分割数.セルの総数() {
-            return Err(クラスタ多光源入力エラー::一次元のセル添字が格子の外(添字));
+            return Err(クラスタ多光源入力Error::一次元のセル添字が格子の外(添字));
         }
         Ok(Self {
             横: 添字 % 分割数.横(),

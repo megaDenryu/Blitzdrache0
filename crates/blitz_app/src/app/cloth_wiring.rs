@@ -77,7 +77,7 @@ impl 布の配線 {
             比較.刻みを数える(刻み数);
         }
         let 介入件数 = u32::try_from(介入一覧.len()).unwrap_or_else(|_| panic!("介入件数がu32に収まらない"));
-        let 進める刻み数 = 布の進める刻み数::try_new(u32::from(刻み数.本数())).map_err(blitz_render::レンダラーエラー::from)?;
+        let 進める刻み数 = 布の進める刻み数::try_new(u32::from(刻み数.本数())).map_err(blitz_render::レンダラーError::from)?;
         Ok(Some(布フレーム入力 {
             進める刻み数,
             カプセル端点a,

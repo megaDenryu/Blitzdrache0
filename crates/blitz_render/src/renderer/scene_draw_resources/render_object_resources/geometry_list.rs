@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::毎フレーム書き換える段別ジオメトリの定義::毎フレーム書き換える段別ジオメトリ;
 use crate::draw_bundle_id::描画束の中の対象;
-use crate::error::{レンダラーエラー, 頂点の書き換えError};
+use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::lod_mesh::メッシュ素材;
 use crate::render_scene_material::頂点の原点からの距離の上限;
 use crate::vertex::頂点;
@@ -31,7 +31,7 @@ pub(in crate::renderer::scene_draw_resources) struct 段の頂点とインデッ
 
 impl 段別ジオメトリ {
     /// `距離の上限`は頂点を書き換えると宣言した対象だけが持つ。途中で失敗したときは確保済みの段をすべて解放してからエラーを返す。
-    pub(super) fn try_new(転送係: ステージング経由の転送係<'_>, メッシュ列: &[メッシュ素材], 距離の上限: Option<頂点の原点からの距離の上限>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(転送係: ステージング経由の転送係<'_>, メッシュ列: &[メッシュ素材], 距離の上限: Option<頂点の原点からの距離の上限>) -> Result<Self, レンダラーError> {
         if let Some(上限) = 距離の上限 {
             return Ok(Self::毎フレーム書き換える頂点(毎フレーム書き換える段別ジオメトリ::try_new(転送係, メッシュ列, 上限)?));
         }
@@ -88,7 +88,7 @@ impl 段別ジオメトリ {
     }
 
     /// 前提: このスロットの描画完了フェンスは待機済みである。頂点を書き換えない対象では何もしない。
-    pub(super) fn 要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーエラー> {
+    pub(super) fn 要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
         match self {
             Self::読込時に一度だけ書いた頂点(_) => Ok(()),
             Self::毎フレーム書き換える頂点(ジオメトリ) => ジオメトリ.要ならスロットへ写す(device, スロット),

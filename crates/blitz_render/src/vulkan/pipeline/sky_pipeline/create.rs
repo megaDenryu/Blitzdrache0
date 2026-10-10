@@ -5,7 +5,7 @@ use ash::vk;
 
 use super::assemble;
 use super::空パイプライン;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -15,7 +15,7 @@ pub(super) fn 空パイプラインを生成する(
     深度形式: vk::Format,
     ディスクリプタlayout一覧: &[vk::DescriptorSetLayout],
     シェーダー: &シェーダー一式,
-) -> Result<空パイプライン, レンダラーエラー> {
+) -> Result<空パイプライン, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 頂点モジュール = 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード())?;
     let 画素段モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.画素段コード()) {

@@ -6,7 +6,7 @@
 
 mod copy_pass;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::atmosphere_lut::pass;
 use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の描画入力, 大気のベイク済み画像の画像入力, 生成する組};
 use crate::vulkan::graph;
@@ -18,7 +18,7 @@ use crate::vulkan::command_sink::積み込みを開始したコマンドバッ�
 
 pub(super) fn 焼いて読み戻す(
     環境: &ウィンドウなし実行GPU環境, 入力: &大気のベイク済み画像の描画入力, 受け皿: &受け皿一式
-) -> Result<大気のベイク済み画像の読み戻し, レンダラーエラー> {
+) -> Result<大気のベイク済み画像の読み戻し, レンダラーError> {
     let device = 環境.device();
     let 生成する組::全部 {
         透過率: 透過率入力,

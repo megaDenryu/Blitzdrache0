@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::validation;
 use super::ウィンドウなし実行GPU環境;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::validation_counter::検証カウンタ;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
@@ -24,7 +24,7 @@ struct デバイス一式 {
 }
 
 impl ウィンドウなし実行GPU環境 {
-    pub(crate) fn try_new() -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new() -> Result<Self, レンダラーError> {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
@@ -49,7 +49,7 @@ impl ウィンドウなし実行GPU環境 {
     }
 }
 
-fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーエラー> {
+fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス一式, レンダラーError> {
     let (physical_device, キューファミリ添字) = super::select::物理デバイスとキューファミリを選定する(instance)?;
     let (device, queue) = 論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
     let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
@@ -71,7 +71,7 @@ fn デバイス一式を作る(instance: &ash::Instance) -> Result<デバイス�
     })
 }
 
-fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーエラー> {
+fn 論理デバイスを作る(instance: &ash::Instance, physical_device: vk::PhysicalDevice, キューファミリ添字: u32) -> Result<(GPUデバイス, vk::Queue), レンダラーError> {
     let キュー優先度 = [1.0_f32];
     let キュー生成情報 = [vk::DeviceQueueCreateInfo::default().queue_family_index(キューファミリ添字).queue_priorities(&キュー優先度)];
     let mut vulkan13機能 = vk::PhysicalDeviceVulkan13Features::default().synchronization2(true);

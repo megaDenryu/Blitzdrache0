@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::validation_counter::検証カウンタ;
 
 /// 生成済みのdebug utilsメッセンジャー。破棄まで内部でカウンタのArcを保持する。
@@ -18,7 +18,7 @@ pub(crate) struct デバッグメッセンジャー {
 }
 
 impl デバッグメッセンジャー {
-    pub(crate) fn try_new(entry: &ash::Entry, instance: &ash::Instance, カウンタ: &検証カウンタ) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(entry: &ash::Entry, instance: &ash::Instance, カウンタ: &検証カウンタ) -> Result<Self, レンダラーError> {
         let loader = ash::ext::debug_utils::Instance::new(entry, instance);
         let カウンタ保持 = カウンタ.内部参照を複製する();
 

@@ -8,7 +8,7 @@ mod set;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::uniform::フレームシェーダー定数;
@@ -20,7 +20,7 @@ pub(crate) struct 粒子ディスクリプタ {
 }
 
 impl 粒子ディスクリプタ {
-    pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーError> {
         let layout = layout::生成する(device)?;
         let pool = match pool::粒子のディスクリプタプールを生成する(device) {
             Ok(pool) => pool,

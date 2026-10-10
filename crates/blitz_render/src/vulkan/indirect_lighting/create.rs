@@ -9,13 +9,13 @@ use super::遠方環境の照明資源;
 use crate::atmosphere::遠方環境の解像度;
 use crate::distant_environment::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
 use crate::distant_environment::遠方環境のシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::indirect_lighting::焼き始めの記録;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::derived_environment::{派生表現のシェーダー, 派生表現の解像度, 派生表現の資源};
 use crate::vulkan::distant_environment::{遠方環境が借りる束縛先, 遠方環境の資源};
 
-pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<遠方環境の照明資源, レンダラーエラー> {
+pub(super) fn 生成する(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<遠方環境の照明資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 遠方環境 = 遠方環境の資源::try_new(確保係, 遠方環境の解像度::default(), 借りる束縛先, &シェーダー.遠方環境)?;
     let 派生 = 派生表現の資源::try_new(

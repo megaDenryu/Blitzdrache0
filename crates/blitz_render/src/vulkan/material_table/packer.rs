@@ -10,7 +10,7 @@ mod validate;
 
 use std::collections::HashMap;
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 
 use crate::vulkan::material_variant::{材質の3軸, 表面描画状態};
 
@@ -32,7 +32,7 @@ pub(in crate::vulkan::material_table) struct 梱包結果 {
 
 pub(in crate::vulkan::material_table) fn 材質一覧を梱包する(
     材質一覧: &[梱包対象材質<'_>], 台帳: &テクスチャ台帳, 正準の既定テクスチャ: &正準の既定テクスチャの解決
-) -> Result<梱包結果, 材質資源表エラー> {
+) -> Result<梱包結果, 材質資源表Error> {
     let mut レコード列 = Vec::with_capacity(材質一覧.len());
     let mut 材質別解決 = HashMap::with_capacity(材質一覧.len());
     for 材質 in 材質一覧 {
@@ -41,7 +41,7 @@ pub(in crate::vulkan::material_table) fn 材質一覧を梱包する(
         validate::check梱包した材質レコードの整合(材質.材質id(), &レコード, 正準の既定テクスチャ)?;
         let 解決 = 世代内材質解決::new(材質レコード添字::new(添字番号), 変種キー);
         if 材質別解決.insert(材質.材質id(), 解決).is_some() {
-            return Err(材質資源表エラー::材質IDの重複 { 材質id: 材質.材質id().値() });
+            return Err(材質資源表Error::材質IDの重複 { 材質id: 材質.材質id().値() });
         }
         レコード列.push(レコード);
     }
@@ -54,7 +54,7 @@ pub(in crate::vulkan::material_table) fn 材質一覧を梱包する(
 /// 表面描画状態が常に不透明両面なのは、実物のシーンのパイプラインがカリングを無効にしており、現行の入力境界がそれ以外を実行時形式へ運ばないためである(参照: `material_variant`)。
 fn 一件を梱包する(
     材質: &梱包対象材質<'_>, 台帳: &テクスチャ台帳, 正準の既定テクスチャ: &正準の既定テクスチャの解決
-) -> Result<(世代内材質レコード, crate::vulkan::material_variant::材質変種キー), 材質資源表エラー> {
+) -> Result<(世代内材質レコード, crate::vulkan::material_variant::材質変種キー), 材質資源表Error> {
     let mut 有無 = [false; 役割の数];
     let mut 役割別スロット: [テクスチャスロット; 役割の数] = std::array::from_fn(|添字| 正準の既定テクスチャ.用途で引く(材質テクスチャ役割::全役割[添字].正準の既定テクスチャの用途()));
     for 役割 in 材質テクスチャ役割::全役割 {
@@ -62,7 +62,7 @@ fn 一件を梱包する(
             continue;
         };
         let Some(スロット) = 台帳.解決する(指定.テクスチャid()) else {
-            return Err(材質資源表エラー::特徴ビットとスロットの不整合 { 材質id: 材質.材質id().値() });
+            return Err(材質資源表Error::特徴ビットとスロットの不整合 { 材質id: 材質.材質id().値() });
         };
         有無[役割.配列添字()] = true;
         役割別スロット[役割.配列添字()] = スロット;

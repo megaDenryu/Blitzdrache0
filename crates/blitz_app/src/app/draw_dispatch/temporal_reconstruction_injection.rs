@@ -30,7 +30,7 @@ impl アプリ {
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーmut();
         let 寸法 = レンダラー.画面の寸法().map_err(描画側の失敗へ写す)?;
         let 材料 = synthesis::焼く(寸法, 射影);
-        let 合成入力 = 時間再構成の合成入力::try_new(寸法, 材料.今のフレームの色.clone(), 材料.履歴.clone(), 材料.動きベクトル.clone(), 材料.深度.clone()).map_err(|誤り| 起動Error::from(blitz_render::レンダラーエラー::from(誤り)))?;
+        let 合成入力 = 時間再構成の合成入力::try_new(寸法, 材料.今のフレームの色.clone(), 材料.履歴.clone(), 材料.動きベクトル.clone(), 材料.深度.clone()).map_err(|誤り| 起動Error::from(blitz_render::レンダラーError::from(誤り)))?;
         レンダラー.時間再構成の合成入力を注入する(&合成入力)?;
         // 1枚目は履歴を有効にするためだけに描く。読み戻すのは、見送られたフレームを行に残す経路を2枚で揃えるためである。
         if let 読み戻し結果::見送った(理由) = 読み戻す(レンダラー, 描画入力.clone())? {
@@ -57,6 +57,6 @@ fn 読み戻す(レンダラー: &mut blitz_render::レンダラー, 描画入�
 }
 
 /// 合成入力の値域違反を描画側の失敗として運ぶ。寸法も値も描画側が決めた形であり、アプリ層に固有の失敗ではない。
-fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性エラー) -> 起動Error {
-    blitz_render::レンダラーエラー::from(誤り).into()
+fn 描画側の失敗へ写す(誤り: blitz_render::local_visibility::局所可視性Error) -> 起動Error {
+    blitz_render::レンダラーError::from(誤り).into()
 }

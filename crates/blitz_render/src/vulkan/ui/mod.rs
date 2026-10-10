@@ -12,7 +12,7 @@ pub(crate) mod 部分の書き換え;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::ui_texture_material::{UIテクスチャの書き込み位置, UIテクスチャ素材};
@@ -33,7 +33,7 @@ pub(crate) struct UIリソース {
 }
 
 impl UIリソース {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut テクスチャ台帳 = registry::UIテクスチャレジストリ::try_new(確保係)?;
         let pipeline = match pipeline::UIパイプライン::try_new(確保係, カラー形式, テクスチャ台帳.layout(), シェーダー) {
@@ -50,14 +50,14 @@ impl UIリソース {
         })
     }
 
-    pub(crate) fn テクスチャを反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーエラー> {
+    pub(crate) fn テクスチャを反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーError> {
         self.テクスチャ台帳.反映する(転送係, id, 素材, 補間)
     }
 
     /// 登録したテクスチャの一部を、作り直さずに書き換える。次にUIを描くフレームで写す(容量を超えたときだけその場で写す)。
     pub(crate) fn setテクスチャの一部(
         &mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材
-    ) -> Result<(), レンダラーエラー> {
+    ) -> Result<(), レンダラーError> {
         self.テクスチャ台帳.set一部(転送係, 部分の書き換え::待っている部分の書き換え::new(id, 位置, 素材))
     }
 
@@ -68,7 +68,7 @@ impl UIリソース {
     /// 待っている部分の書き換えをこのスロットの書き込み元へ写し、UIの描画パスより前に積む転送を返す。前提: このスロットの描画完了フェンスは待機済みである。
     pub(crate) fn 待っている書き換えをスロットへ写す(
         &mut self, device: &ash::Device, フレーム添字: フレームスロット添字
-    ) -> Result<Vec<部分の書き換え::UIテクスチャの部分の転送>, レンダラーエラー> {
+    ) -> Result<Vec<部分の書き換え::UIテクスチャの部分の転送>, レンダラーError> {
         self.テクスチャ台帳.待っている書き換えをスロットへ写す(device, フレーム添字)
     }
 
@@ -94,7 +94,7 @@ impl UIリソース {
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn ジオメトリを書き込む(
         &mut self, 確保係: &GPU資源の確保係<'_>, フレーム添字: フレームスロット添字, 頂点一覧: &[UI頂点], インデックス一覧: &[u32]
-    ) -> Result<(vk::Buffer, vk::Buffer), レンダラーエラー> {
+    ) -> Result<(vk::Buffer, vk::Buffer), レンダラーError> {
         self.ジオメトリ.書き込む(確保係, フレーム添字, 頂点一覧, インデックス一覧)
     }
 

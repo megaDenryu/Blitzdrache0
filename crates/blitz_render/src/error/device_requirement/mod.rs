@@ -34,7 +34,7 @@ use thiserror::Error;
 /// 持たないため、ここで失敗させる(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断l」)。欠ける機能が
 /// 1つしかないため、機材名だけを並べる。
 #[derive(Debug, Error)]
-pub enum デバイス要件エラー {
+pub enum デバイス要件Error {
     #[error("グラフィックス表示・提示、および必須機能(dynamicRendering/synchronization2/shaderDrawParameters)に対応する物理デバイスが見つからなかった")]
     適合物理デバイスなし,
     #[error("ディスクリプタ索引の最低機能要件を満たす物理デバイスが無い: {}", 機材別に並べる(.0))]

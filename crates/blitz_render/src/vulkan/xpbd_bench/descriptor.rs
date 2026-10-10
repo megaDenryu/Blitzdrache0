@@ -5,7 +5,7 @@
 use ash::vk;
 
 use super::buffers::XPBD計測バッファ;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 
 pub(crate) const 定数の束縛番号: 束縛番号 = 束縛番号::new(0);
@@ -41,7 +41,7 @@ pub(super) struct XPBD計測ディスクリプタ {
 }
 
 impl XPBD計測ディスクリプタ {
-    pub(super) fn try_new(device: &ash::Device, バッファ: &XPBD計測バッファ) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(device: &ash::Device, バッファ: &XPBD計測バッファ) -> Result<Self, レンダラーError> {
         let レイアウト = 束縛の宣言.セットレイアウトを確保する(device)?;
         let 内訳 = 束縛の宣言.プールの内訳(1);
         let プールの生成情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&内訳);

@@ -5,7 +5,7 @@
 //! 大気のベイク済み画像を1枚も作らないのは、この検査が遠方環境をホストから与えるためである。畳み込みの正しさは
 //! 与えた環境と結果の関係だけで決まり、環境がどう作られたかに依らない。
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::derived_environment::{派生表現のシェーダー, 派生表現の解像度, 派生表現の資源};
 use crate::vulkan::distant_environment::遠方環境の立方体画像;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
@@ -14,7 +14,7 @@ use super::readback_set::受けバッファ四点;
 use super::upload::遠方環境の書き込みバッファ;
 use super::{graph_build, plan, 派生表現の読み戻し, 派生表現を焼く条件};
 
-pub(super) fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &派生表現を焼く条件<'_>) -> Result<派生表現の読み戻し, レンダラーエラー> {
+pub(super) fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &派生表現を焼く条件<'_>) -> Result<派生表現の読み戻し, レンダラーError> {
     let device = 環境.device();
     let 確保係 = 環境.資源の確保係を貸す();
     let 遠方環境 = 遠方環境の立方体画像::try_new(&確保係, 条件.遠方環境.面の一辺().値())?;
@@ -28,7 +28,7 @@ fn 遠方環境の上で焼く(
     遠方環境: &遠方環境の立方体画像,
     条件: &派生表現を焼く条件<'_>,
     確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>,
-) -> Result<派生表現の読み戻し, レンダラーエラー> {
+) -> Result<派生表現の読み戻し, レンダラーError> {
     let device = 環境.device();
     let 解像度 = 派生表現の解像度 {
         拡散照度: 条件.拡散照度の解像度,
@@ -52,7 +52,7 @@ fn 一式の上で焼く(
     一式: &派生表現の資源,
     条件: &派生表現を焼く条件<'_>,
     確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>,
-) -> Result<派生表現の読み戻し, レンダラーエラー> {
+) -> Result<派生表現の読み戻し, レンダラーError> {
     let device = 環境.device();
     let 書き込み = 遠方環境の書き込みバッファ::try_new(確保係, 条件.遠方環境)?;
     let 受け皿 = match 受けバッファ四点::try_new(確保係, &plan::calcテクセル数(条件)) {

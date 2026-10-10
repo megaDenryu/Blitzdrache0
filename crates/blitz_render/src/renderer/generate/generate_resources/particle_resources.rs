@@ -6,7 +6,7 @@ use ash::vk;
 
 use super::base_resources::基礎資源;
 use super::request::生成要求;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度形式;
@@ -14,7 +14,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 
 pub(super) fn 粒子リソースを組み立てる(
     要求: &生成要求<'_>, 確保係: &GPU資源の確保係<'_>, 基礎: &基礎資源, シーンカラー形式: vk::Format
-) -> Result<Option<vulkan::particles::粒子リソース>, レンダラーエラー> {
+) -> Result<Option<vulkan::particles::粒子リソース>, レンダラーError> {
     match (要求.シェーダー.粒子.as_ref(), 要求.粒子素材) {
         (Some(シェーダー), Some(素材)) => Ok(Some(vulkan::particles::粒子リソース::try_new(
             ステージング経由の転送係::new(確保係, &基礎.転送環境),
@@ -25,6 +25,6 @@ pub(super) fn 粒子リソースを組み立てる(
             素材,
         )?)),
         (None, None) => Ok(None),
-        (Some(_), None) | (None, Some(_)) => Err(crate::error::生成要求不一致エラー::粒子入力不一致.into()),
+        (Some(_), None) | (None, Some(_)) => Err(crate::error::生成要求不一致Error::粒子入力不一致.into()),
     }
 }

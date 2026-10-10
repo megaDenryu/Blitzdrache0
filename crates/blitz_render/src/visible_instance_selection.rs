@@ -21,7 +21,7 @@ mod selection;
 mod stage_range;
 mod visible_pass;
 
-pub use error::可視ID列エラー;
+pub use error::可視ID列Error;
 pub use list::可視個体選択一覧;
 pub use pass_range::パス別描画範囲;
 pub use selection::可視個体選択;

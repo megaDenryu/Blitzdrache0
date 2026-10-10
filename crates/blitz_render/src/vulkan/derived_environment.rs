@@ -25,7 +25,7 @@ mod table_image;
 use ash::vk;
 
 use crate::distant_environment::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -46,7 +46,7 @@ pub(in crate::vulkan) struct 派生表現の資源 {
 impl 派生表現の資源 {
     pub(in crate::vulkan) fn try_new(
         確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度, 遠方環境の配列ビュー: vk::ImageView, シェーダー: &派生表現のシェーダー<'_>
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         create::派生表現の資源を生成する(確保係, 解像度, 遠方環境の配列ビュー, シェーダー)
     }
 

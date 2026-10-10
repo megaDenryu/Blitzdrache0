@@ -8,7 +8,7 @@
 mod completion_check;
 mod residency;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 use super::capacity::テクスチャ表レイアウト容量;
 use super::fallback_usage::正準の既定テクスチャの用途;
@@ -20,7 +20,7 @@ use super::residency_count::世代の常駐枚数;
 use super::supplier::常駐テクスチャ供給元;
 use super::texture_registry::必要枚数を数える;
 
-type 構築結果<供給元> = Result<資源表世代<<供給元 as 常駐テクスチャ供給元>::常駐画像, <供給元 as 常駐テクスチャ供給元>::世代付属資源>, レンダラーエラー>;
+type 構築結果<供給元> = Result<資源表世代<<供給元 as 常駐テクスチャ供給元>::常駐画像, <供給元 as 常駐テクスチャ供給元>::世代付属資源>, レンダラーError>;
 
 pub(in crate::vulkan::material_table) fn 資源表世代を構築する<供給元: 常駐テクスチャ供給元>(
     供給元: &mut 供給元,

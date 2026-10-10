@@ -15,7 +15,7 @@ mod create;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
@@ -35,7 +35,7 @@ pub(super) struct 遠方環境の束縛先<'a> {
 }
 
 impl 遠方環境ディスクリプタ {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: 遠方環境の束縛先<'_>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: 遠方環境の束縛先<'_>) -> Result<Self, レンダラーError> {
         create::生成する(確保係, 束縛先)
     }
 

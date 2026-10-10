@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::{フレームスロット添字, 進行中フレーム数};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 pub(crate) struct フレーム同期 {
     描画完了フェンス一覧: [vk::Fence; 進行中フレーム数],
@@ -12,7 +12,7 @@ pub(crate) struct フレーム同期 {
 }
 
 impl フレーム同期 {
-    pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
         let フェンス生成情報 = vk::FenceCreateInfo::default().flags(vk::FenceCreateFlags::SIGNALED);
         let セマフォ生成情報 = vk::SemaphoreCreateInfo::default();
 

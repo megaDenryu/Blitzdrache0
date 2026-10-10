@@ -5,7 +5,7 @@
 //! 収まらない値を無言で丸めずに型付きエラーで拒む。
 //! インスタンス数と先頭インスタンスを持たないのは、それらが可視選別の結果である段別描画範囲から来る値であり、同じ描画対象の全プリミティブで共有されるためである。
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct プリミティブ描画発行 {
@@ -17,8 +17,8 @@ pub struct プリミティブ描画発行 {
 }
 
 impl プリミティブ描画発行 {
-    pub fn try_new(詳細段番号: usize, インデックス開始: usize, インデックス数: usize, 頂点基準: u32, 材質スロット番号: u32) -> Result<Self, レンダラーエラー> {
-        let 頂点基準 = i32::try_from(頂点基準).map_err(|_| レンダラーエラー::プリミティブ区間過大(u64::from(頂点基準)))?;
+    pub fn try_new(詳細段番号: usize, インデックス開始: usize, インデックス数: usize, 頂点基準: u32, 材質スロット番号: u32) -> Result<Self, レンダラーError> {
+        let 頂点基準 = i32::try_from(頂点基準).map_err(|_| レンダラーError::プリミティブ区間過大(u64::from(頂点基準)))?;
         Ok(Self {
             詳細段番号,
             インデックス開始: u32へ狭める(インデックス開始)?,
@@ -50,6 +50,6 @@ impl プリミティブ描画発行 {
 }
 
 /// u64へ写せない大きさのusizeは現行の対応環境に存在しないが、写せないときも値を落とさずに飽和させて報告する。
-fn u32へ狭める(値: usize) -> Result<u32, レンダラーエラー> {
-    u32::try_from(値).map_err(|_| レンダラーエラー::プリミティブ区間過大(u64::try_from(値).unwrap_or(u64::MAX)))
+fn u32へ狭める(値: usize) -> Result<u32, レンダラーError> {
+    u32::try_from(値).map_err(|_| レンダラーError::プリミティブ区間過大(u64::try_from(値).unwrap_or(u64::MAX)))
 }

@@ -8,10 +8,10 @@ use crate::point_light_shadow::点光源の影の入力の生成Error;
 pub struct 光色([f32; 3]);
 
 impl 光色 {
-    pub fn try_new(r: f32, g: f32, b: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(r: f32, g: f32, b: f32) -> Result<Self, ライティング入力Error> {
         let 値 = [r, g, b];
         if 値.iter().any(|成分| !成分.is_finite() || *成分 < 0.0) {
-            return Err(ライティング入力エラー::色不正);
+            return Err(ライティング入力Error::色不正);
         }
         Ok(Self(値))
     }
@@ -25,9 +25,9 @@ impl 光色 {
 pub struct 光強度(f32);
 
 impl 光強度 {
-    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力Error> {
         if !値.is_finite() || 値 < 0.0 {
-            return Err(ライティング入力エラー::強度不正);
+            return Err(ライティング入力Error::強度不正);
         }
         Ok(Self(値))
     }
@@ -41,9 +41,9 @@ impl 光強度 {
 pub struct 環境光係数(f32);
 
 impl 環境光係数 {
-    pub fn try_new(値: f32) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(値: f32) -> Result<Self, ライティング入力Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(ライティング入力エラー::環境光係数不正);
+            return Err(ライティング入力Error::環境光係数不正);
         }
         Ok(Self(値))
     }
@@ -55,7 +55,7 @@ impl 環境光係数 {
 
 /// 注意: `Eq`を導出しない。入れ子の`点光源の影の入力エラー`が浮動小数の値を持つためである。
 #[derive(Debug, Clone, Copy, Error, PartialEq)]
-pub enum ライティング入力エラー {
+pub enum ライティング入力Error {
     #[error("光色は有限かつ0以上でなければならない")]
     色不正,
     #[error("光強度は有限かつ0以上でなければならない")]

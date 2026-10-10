@@ -9,7 +9,7 @@ use thiserror::Error;
 use super::image_size::画像の寸法;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 局所可視性エラー {
+pub enum 局所可視性Error {
     #[error("{項目}が値域を外れた: {値}")]
     値域外 { 項目: &'static str, 値: f32 },
     #[error("{項目}が値域を外れた: {値}")]
@@ -22,7 +22,7 @@ pub enum 局所可視性エラー {
     寸法不一致 { 項目: &'static str, 期待: 画像の寸法, 実際: 画像の寸法 },
 }
 
-impl 局所可視性エラー {
+impl 局所可視性Error {
     pub(super) fn 値域外(項目: &'static str, 値: f32) -> Self {
         Self::値域外 { 項目, 値 }
     }

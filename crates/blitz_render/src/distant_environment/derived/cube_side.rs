@@ -7,7 +7,7 @@
 
 use crate::atmosphere::立方体の面数;
 
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 
 /// 立方体画像1面の一辺のテクセル数。
 /// 不変条件: 一辺は2以上である(1テクセルの面は面内位置の補間ができない)。
@@ -17,9 +17,9 @@ pub struct 立方体画像の一辺 {
 }
 
 impl 立方体画像の一辺 {
-    pub fn try_new(値: u32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(値: u32) -> Result<Self, 派生表現Error> {
         if 値 < 2 {
-            return Err(派生表現エラー::整数値域外("立方体画像の一辺", 値));
+            return Err(派生表現Error::整数値域外("立方体画像の一辺", 値));
         }
         Ok(Self { 値 })
     }

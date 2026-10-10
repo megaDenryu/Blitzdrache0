@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::共有資源;
 use crate::cascade::影の一辺解像度;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
@@ -23,7 +23,7 @@ pub(in crate::renderer::generate) fn 共有資源を確保する(
     表容量: テクスチャ表レイアウト容量,
     影の一辺: 影の一辺解像度,
     照明束縛: 照明束縛レイアウト,
-) -> Result<共有資源, レンダラーエラー> {
+) -> Result<共有資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 影の資源 = vulkan::shadow_resources::影の資源の組::確保する(確保係, 影の一辺)?;
     let 転送 = match vulkan::transfer::転送実行環境::try_new(device, queue, queue_family_index) {

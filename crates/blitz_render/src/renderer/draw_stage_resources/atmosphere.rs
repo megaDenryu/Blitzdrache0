@@ -6,7 +6,7 @@
 use super::描画段階資源;
 use crate::atmosphere::{スカイビュー観測条件, 大気散乱媒体, 空中遠近観測条件};
 use crate::atmosphere_lut_input::大気のベイク済み画像の生成指示;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::atmosphere_lut::{大気のベイク済み画像の描画入力, 描画入力の材料};
 use crate::vulkan::sync::フレームスロット添字;
@@ -47,7 +47,7 @@ impl 描画段階資源 {
 
     /// そのフレームの大気媒体をベイク済み画像生成用のシェーダー定数へ書く。ベイク済み画像資源を持たない構成では何もしない。
     /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(in crate::renderer) fn 大気媒体を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーエラー> {
+    pub(in crate::renderer) fn 大気媒体を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
         match &self.大気のベイク済み画像 {
             Some(一式) => 一式.媒体を書き込む(device, フレーム添字, 媒体),
             None => Ok(()),

@@ -3,7 +3,7 @@
 use ash::vk;
 
 use super::{select, スワップチェーン};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
 use crate::提示の方式の定義::提示の方式;
 
@@ -17,7 +17,7 @@ pub(super) fn スワップチェーンを確保する(
     要求寸法: ウィンドウ寸法,
     旧スワップチェーン: vk::SwapchainKHR,
     提示の方式: 提示の方式,
-) -> Result<スワップチェーン, レンダラーエラー> {
+) -> Result<スワップチェーン, レンダラーError> {
     // 安全性: 物理デバイス・surfaceはいずれも生成・選定済みで有効。
     let 能力 = unsafe { surface_loader.get_physical_device_surface_capabilities(物理デバイス, surface)? };
     // 安全性: 同上。
@@ -72,7 +72,7 @@ pub(super) fn スワップチェーンを確保する(
 /// 画像ビューの確保がGPU資源の確保係を通らない唯一の箇所である。スワップチェーンの画像はローダーから借りる画像であり、
 /// 確保係が作る所有画像ではない。ビューの生成はスワップチェーンのハンドルと形式と画像一覧を一体で組む局面であるため、
 /// 3つを組む同じ型がビューも作る。論理デバイスは`GPU環境::スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
-fn 画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーエラー> {
+fn 画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
 
     let mut 結果 = Vec::with_capacity(画像一覧.len());

@@ -8,7 +8,7 @@
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 天空放射輝度の尺度, 空中遠近観測条件, 遠方環境の解像度};
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::validation_counter::検証層の状況;
 use crate::vulkan::distant_environment;
@@ -51,7 +51,7 @@ impl 遠方環境の読み戻し {
 
 /// ウィンドウもスワップチェーンも作らずにGPUを初期化し、本番と同じパス宣言で遠方環境を焼いて読み戻す。
 /// 送信は1回で、戻った時点でGPUの作業は完了している。
-pub fn 遠方環境をgpuで焼いて読み戻す(条件: 遠方環境の焼き上げ条件<'_>) -> Result<遠方環境の読み戻し, レンダラーエラー> {
+pub fn 遠方環境をgpuで焼いて読み戻す(条件: 遠方環境の焼き上げ条件<'_>) -> Result<遠方環境の読み戻し, レンダラーError> {
     let 即時定数 = distant_environment::遠方環境の即時定数 {
         観測半径: 条件.スカイビュー条件.観測半径(条件.媒体.消散()).値(),
         太陽天頂余弦: 条件.スカイビュー条件.太陽天頂余弦().値(),

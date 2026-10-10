@@ -5,7 +5,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::hdr_target::HDRターゲット;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -20,7 +20,7 @@ pub(crate) struct 光のにじみピラミッド {
 }
 
 impl 光のにじみピラミッド {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, フル解像度: vk::Extent2D) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, フル解像度: vk::Extent2D) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 寸法一覧 = 段の寸法列(フル解像度);
         let mut 一式 = Self {

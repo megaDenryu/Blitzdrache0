@@ -5,7 +5,7 @@
 //! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
 
 use super::{提示, 要求寸法への追従の状況};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::renderer::present_resources::提示資源;
 use crate::vulkan::gpu_environment::GPU環境;
@@ -13,7 +13,7 @@ use crate::提示の方式の定義::提示の方式;
 
 impl 提示 {
     /// 要求寸法と提示の方式で資源を作る。作った直後の資源はその寸法に追従しているため、非ゼロ寸法なら描画可能から始まる。
-    pub(in crate::renderer) fn try_new(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーエラー> {
+    pub(in crate::renderer) fn try_new(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
         Ok(Self {
             資源: 提示資源::try_new(環境, 要求寸法, 提示の方式)?,
             追従の状況: 要求寸法への追従の状況::生成直後(要求寸法),
@@ -24,7 +24,7 @@ impl 提示 {
     ///
     /// 前提: 呼び出し元は`陳腐化`から取り出した寸法を渡す。そのため作り直した資源の寸法と状態の要求寸法は一致する。
     /// 注意: 作り直しが失敗したときは状態を動かさない。資源は使用不能なまま陳腐化として残り、呼び出し元がエラーを上位へ伝える。
-    pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーエラー> {
+    pub(in crate::renderer) fn 作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーError> {
         self.資源.作り直す(環境, 要求寸法)?;
         self.追従の状況 = self.追従の状況.再構築を終えた();
         Ok(())

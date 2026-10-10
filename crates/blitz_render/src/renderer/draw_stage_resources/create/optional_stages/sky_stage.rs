@@ -7,14 +7,14 @@
 
 use super::super::生成要求;
 use crate::atmosphere::大気のベイク済み画像の解像度;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_composition::フレームの処理位置;
 use crate::vulkan;
 use crate::vulkan::sky_stage::{空の処理位置の生成要求, 空の処理位置の資源};
 
 /// 大気のベイク済み画像は、フレーム構成に空の処理位置があるか、照明問い合わせ契約が遠方環境の選択肢のときに作る。
 /// 空を描かず間接照明も定数近似の世界だけが、大気の物理量を1度も焼かない。
-pub(super) fn 大気のベイク済み画像を生成する(要求: &生成要求<'_>) -> Result<Option<vulkan::atmosphere_lut::大気のベイク済み画像の資源>, レンダラーエラー> {
+pub(super) fn 大気のベイク済み画像を生成する(要求: &生成要求<'_>) -> Result<Option<vulkan::atmosphere_lut::大気のベイク済み画像の資源>, レンダラーError> {
     if !要求.照明問い合わせ契約.大気のベイク済み画像を作るか(要求.構成.含むか(フレームの処理位置::空)) {
         return Ok(None);
     }
@@ -28,7 +28,7 @@ pub(super) fn 大気のベイク済み画像を生成する(要求: &生成要�
 /// 空の処理位置の資源はフレーム構成に空の処理位置があるときだけ作る。無い構成では`None`が「空を描かない」ことを型で表す。
 /// 大気のベイク済み画像が無い状態でここへ来ることは無い。どちらもフレーム構成の空の処理位置の有無だけで決まるため、
 /// 片方だけがあるのは組み立ての順序が壊れていることを意味する。
-pub(super) fn 空を生成する(要求: &生成要求<'_>, 大気のベイク済み画像: Option<&vulkan::atmosphere_lut::大気のベイク済み画像の資源>) -> Result<Option<空の処理位置の資源>, レンダラーエラー> {
+pub(super) fn 空を生成する(要求: &生成要求<'_>, 大気のベイク済み画像: Option<&vulkan::atmosphere_lut::大気のベイク済み画像の資源>) -> Result<Option<空の処理位置の資源>, レンダラーError> {
     if !要求.構成.含むか(フレームの処理位置::空) {
         return Ok(None);
     }

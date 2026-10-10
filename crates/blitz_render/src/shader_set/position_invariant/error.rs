@@ -6,7 +6,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum 位置の不変装飾エラー {
+pub enum 位置の不変装飾Error {
     #[error("SPIR-Vのバイト長が語の並びとして読めない: {0}バイト")]
     語の並びとして読めない(usize),
 

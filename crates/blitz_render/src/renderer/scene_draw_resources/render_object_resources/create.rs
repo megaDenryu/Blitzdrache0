@@ -8,7 +8,7 @@ use super::slot_material_ids::スロット別材質ID;
 use super::visible_id_content::可視ID列の内容検査;
 use super::visible_id_source::可視ID列の出どころ;
 use super::描画対象資源;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::render_object_material::描画対象素材;
 use crate::render_scene_material::頂点の原点からの距離の上限;
 use crate::vulkan;
@@ -25,9 +25,9 @@ impl 描画対象資源 {
         材質id一覧: &[大域材質ID],
         動く個体添字一覧: &[u32],
         頂点の距離の上限: Option<頂点の原点からの距離の上限>,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
-        let 個体数 = u32::try_from(素材.個体変換一覧().len()).map_err(|_| レンダラーエラー::個体数過大(素材.個体変換一覧().len()))?;
+        let 個体数 = u32::try_from(素材.個体変換一覧().len()).map_err(|_| レンダラーError::個体数過大(素材.個体変換一覧().len()))?;
         let 段別ジオメトリ = 段別ジオメトリ::try_new(転送係, 素材.段一覧(), 頂点の距離の上限)?;
         let 個体変換内容一覧 = match 個体変換内容::from変換一覧(素材.個体変換一覧()) {
             Ok(値) => 値,

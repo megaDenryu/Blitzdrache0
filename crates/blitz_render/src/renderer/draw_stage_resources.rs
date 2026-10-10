@@ -31,7 +31,7 @@ mod 重ね描きの描画入力の組み立て;
 
 pub(super) use create::生成要求;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::indirect_lighting::焼き上げ本数の見込み;
 use crate::vulkan;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -48,7 +48,7 @@ pub(super) struct 描画段階資源 {
 }
 
 impl 描画段階資源 {
-    pub(super) fn try_new(要求: 生成要求<'_>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(要求: 生成要求<'_>) -> Result<Self, レンダラーError> {
         create::生成する(要求)
     }
 

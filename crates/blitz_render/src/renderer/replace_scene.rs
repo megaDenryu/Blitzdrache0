@@ -13,13 +13,13 @@
 use super::scene_draw_resources::束追加材料;
 use super::レンダラー;
 use crate::draw_bundle_id::描画束ID;
-use crate::error::{シーンの書き換えError, レンダラーエラー};
+use crate::error::{シーンの書き換えError, レンダラーError};
 use crate::render_scene_material::描画シーン素材;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 impl レンダラー {
     /// 名指した描画束の内容を新しい描画シーン素材へ差し替える。束の番号の意味は呼び出し側が決める。
-    pub fn setシーン(&mut self, 描画束の番号: 描画束ID, 描画シーン: 描画シーン素材) -> Result<(), レンダラーエラー> {
+    pub fn setシーン(&mut self, 描画束の番号: 描画束ID, 描画シーン: 描画シーン素材) -> Result<(), レンダラーError> {
         // 判定の順: 渡した素材だけで決まる失敗を先に返し、登録のある束についての問い(スキンを付けているか)を次に置く。
         // 付けたスキンは描画束の解除で一緒に外れるため、登録の無い番号がスキン付きとして拒まれることは無く、
         // 登録の無い番号は束の差し替えが資源を作る前に`登録の無い描画束`で拒む。

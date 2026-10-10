@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::gpu_environment::GPU環境;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
@@ -17,7 +17,7 @@ pub(crate) enum 取得結果 {
 }
 
 impl GPU環境 {
-    pub(crate) fn スワップチェーンの次の画像を取得する(&self, スワップチェーン: vk::SwapchainKHR, 取得セマフォ: vk::Semaphore) -> Result<取得結果, レンダラーエラー> {
+    pub(crate) fn スワップチェーンの次の画像を取得する(&self, スワップチェーン: vk::SwapchainKHR, 取得セマフォ: vk::Semaphore) -> Result<取得結果, レンダラーError> {
         // 安全性: スワップチェーン・取得セマフォはいずれも生成済みで、呼び出し元が
         // フェンス待機によりセマフォが未シグナル状態であることを保証する。
         let 結果 = unsafe { self.swapchain_loader().acquire_next_image(スワップチェーン, u64::MAX, 取得セマフォ, vk::Fence::null()) };

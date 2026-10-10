@@ -5,7 +5,7 @@ use ash::vk;
 
 use super::finish::パイプラインを取り出す;
 use super::vertex_input;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
@@ -22,7 +22,7 @@ pub(super) fn シャドウの固定機能を組み立てる(
     layout: vk::PipelineLayout,
     頂点モジュール: vk::ShaderModule,
     画素段モジュール: vk::ShaderModule,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名),
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(画素段エントリ名),

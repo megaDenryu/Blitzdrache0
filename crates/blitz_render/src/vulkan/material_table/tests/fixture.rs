@@ -7,7 +7,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::error::{テクスチャ形式エラー, レンダラーエラー};
+use crate::error::{テクスチャ形式Error, レンダラーError};
 use crate::texture_material::テクスチャ素材;
 use crate::vulkan::material_table::generation_record::世代内材質レコード;
 use crate::vulkan::material_table::supplier::常駐テクスチャ供給元;
@@ -51,17 +51,17 @@ impl 常駐テクスチャ供給元 for 検査用供給元 {
     /// 束縛先はVulkanの資源であり、状態遷移の検査は束縛しないため何も持たない。
     type 世代付属資源 = ();
 
-    fn 常駐させる(&mut self, _素材: &テクスチャ素材, _縮小段の有無: 縮小段の有無) -> Result<u32, レンダラーエラー> {
+    fn 常駐させる(&mut self, _素材: &テクスチャ素材, _縮小段の有無: 縮小段の有無) -> Result<u32, レンダラーError> {
         self.常駐の呼び出し回数 = self.常駐の呼び出し回数.saturating_add(1);
         if self.失敗させる呼び出し番号 == Some(self.常駐の呼び出し回数) {
-            return Err(レンダラーエラー::テクスチャ形式不正(テクスチャ形式エラー::リニアフィルタblit非対応));
+            return Err(レンダラーError::テクスチャ形式不正(テクスチャ形式Error::リニアフィルタblit非対応));
         }
         let 画像 = self.常駐の呼び出し回数;
         self.生きている画像.push(画像);
         Ok(画像)
     }
 
-    fn 世代を仕上げる(&mut self, _画像集合: &[u32], _レコード列: &[世代内材質レコード]) -> Result<(), レンダラーエラー> {
+    fn 世代を仕上げる(&mut self, _画像集合: &[u32], _レコード列: &[世代内材質レコード]) -> Result<(), レンダラーError> {
         Ok(())
     }
 

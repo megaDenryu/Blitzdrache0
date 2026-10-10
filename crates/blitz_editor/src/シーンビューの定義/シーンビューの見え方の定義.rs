@@ -10,7 +10,7 @@ use blitz_appearance::{既定の見え方, 自動露出の経過秒の作り方,
 use blitz_display::表示の据え付けの定義::{粒子の描画の指定, 表示の生成条件, 重ね描きの描画の指定};
 use blitz_engine::カメラ;
 use blitz_render::frame_input::プリミティブ発行受け皿;
-use blitz_render::{UI描画データ, クリアカラー, フレーム描画入力, レンダラーエラー, 可視個体選択一覧, 実表示計測要求, 寸法を決めたシーンを描く場所, 描画結果, 提示の方式};
+use blitz_render::{UI描画データ, クリアカラー, フレーム描画入力, レンダラーError, 可視個体選択一覧, 実表示計測要求, 寸法を決めたシーンを描く場所, 描画結果, 提示の方式};
 
 use crate::エディターの描画エラーの定義::エディターの描画Error;
 
@@ -21,7 +21,7 @@ pub(crate) struct シーンビューの見え方 {
 
 impl シーンビューの見え方 {
     /// 名前の付いた既定値から、実時間で自動露出を進める既定の見え方を作る。
-    pub(crate) fn try_new() -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new() -> Result<Self, レンダラーError> {
         Ok(Self {
             見え方: 既定の見え方::try_fromシーンビューの既定(自動露出の経過秒の作り方::実時間で進める)?,
         })

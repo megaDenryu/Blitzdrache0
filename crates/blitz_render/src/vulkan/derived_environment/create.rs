@@ -11,7 +11,7 @@ use super::images::派生表現の画像三点;
 use super::pipelines::{派生表現のシェーダー, 派生表現のパイプライン三点};
 use super::派生表現の資源;
 use crate::distant_environment::derived::{反射率積分表の解像度, 拡散照度の解像度, 鏡面畳込みの解像度};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 /// 3つの派生表現の解像度。引数の列が伸び続けるのを避けて1つに束ねる。
@@ -24,7 +24,7 @@ pub(in crate::vulkan) struct 派生表現の解像度 {
 
 pub(super) fn 派生表現の資源を生成する(
     確保係: &GPU資源の確保係<'_>, 解像度: 派生表現の解像度, 遠方環境の配列ビュー: vk::ImageView, シェーダー: &派生表現のシェーダー<'_>
-) -> Result<派生表現の資源, レンダラーエラー> {
+) -> Result<派生表現の資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 画像 = 派生表現の画像三点::try_new(確保係, 解像度)?;
     let ディスクリプタ = match 派生表現のディスクリプタ三点::try_new(device, 遠方環境の配列ビュー, &画像) {

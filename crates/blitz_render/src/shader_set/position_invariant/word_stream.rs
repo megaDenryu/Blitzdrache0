@@ -4,18 +4,18 @@
 //! 語の詰め方(先頭5語がヘッダ、以降は語数と命令コードを詰めた1語で始まる可変長の命令)を1箇所へ閉じるのは、
 //! 装飾を読む工程と装飾を挿し込む工程が同じ詰め方をそれぞれ持たないようにするためである。
 
-use super::error::位置の不変装飾エラー;
+use super::error::位置の不変装飾Error;
 
 const 魔法数: u32 = 0x0723_0203;
 const ヘッダ語数: usize = 5;
 
-pub(super) fn 語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の不変装飾エラー> {
+pub(super) fn 語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の不変装飾Error> {
     if !spirv.len().is_multiple_of(4) || spirv.len() < ヘッダ語数 * 4 {
-        return Err(位置の不変装飾エラー::語の並びとして読めない(spirv.len()));
+        return Err(位置の不変装飾Error::語の並びとして読めない(spirv.len()));
     }
     let 語一覧: Vec<u32> = spirv.chunks_exact(4).map(|塊| u32::from_le_bytes([塊[0], 塊[1], 塊[2], 塊[3]])).collect();
     if 語一覧[0] != 魔法数 {
-        return Err(位置の不変装飾エラー::魔法数が合わない(語一覧[0]));
+        return Err(位置の不変装飾Error::魔法数が合わない(語一覧[0]));
     }
     Ok(語一覧)
 }

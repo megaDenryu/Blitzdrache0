@@ -7,7 +7,7 @@
 
 use blitz_math::メートル;
 
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 /// 1件の点光源が光を届かせる範囲の上限。この距離で減衰の窓が0になり、放射がちょうど0へ落ちる。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
@@ -15,9 +15,9 @@ use super::input_error::クラスタ多光源入力エラー;
 pub struct 影響半径(メートル);
 
 impl 影響半径 {
-    pub fn try_new(長さ: メートル) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(長さ: メートル) -> Result<Self, クラスタ多光源入力Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
-            return Err(クラスタ多光源入力エラー::影響半径不正(長さ.値()));
+            return Err(クラスタ多光源入力Error::影響半径不正(長さ.値()));
         }
         Ok(Self(長さ))
     }

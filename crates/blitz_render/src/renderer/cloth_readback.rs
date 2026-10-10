@@ -4,11 +4,11 @@
 
 use super::レンダラー;
 use crate::cloth_material::布の読み戻し;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 impl レンダラー {
     /// GPUの全作業の完了を待ってから、布の粒子の位置とラグランジュ乗数をホストへ写す。布を持たないレンダラーでは`None`である。
-    pub fn 布の粒子と乗数を読み戻す(&self) -> Result<Option<布の読み戻し>, レンダラーエラー> {
+    pub fn 布の粒子と乗数を読み戻す(&self) -> Result<Option<布の読み戻し>, レンダラーError> {
         let Some(布) = self.スキンと布.布() else {
             return Ok(None);
         };

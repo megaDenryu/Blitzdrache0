@@ -9,7 +9,7 @@
 use ash::vk;
 
 use super::遠方環境の束縛先;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::atmosphere_lut::descriptor_common;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 use crate::vulkan::sync::フレームスロット添字;
@@ -20,11 +20,11 @@ const 宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
     (束縛番号::new(2), vk::DescriptorType::STORAGE_IMAGE, vk::ShaderStageFlags::COMPUTE),
 ]);
 
-pub(super) fn 遠方環境ディスクリプタのセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーエラー> {
+pub(super) fn 遠方環境ディスクリプタのセットレイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<3>, レンダラーError> {
     宣言.セットレイアウトを確保する(device)
 }
 
-pub(super) fn 遠方環境ディスクリプタのプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーエラー> {
+pub(super) fn 遠方環境ディスクリプタのプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let セット数 = descriptor_common::セット数();
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);

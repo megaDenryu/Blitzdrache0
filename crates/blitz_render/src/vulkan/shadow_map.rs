@@ -15,7 +15,7 @@ mod sampler;
 use ash::vk;
 
 use crate::cascade::{影の一辺解像度, 距離区分数};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -36,7 +36,7 @@ pub(crate) struct シャドウマップ {
 }
 
 impl シャドウマップ {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 一辺: 影の一辺解像度) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 一辺: 影の一辺解像度) -> Result<Self, レンダラーError> {
         create::シャドウマップの一式を確保する(確保係, 一辺)
     }
 

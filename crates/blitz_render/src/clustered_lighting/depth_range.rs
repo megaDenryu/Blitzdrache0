@@ -7,7 +7,7 @@
 
 use blitz_math::メートル;
 
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct クラスタの奥行き範囲 {
@@ -16,10 +16,10 @@ pub struct クラスタの奥行き範囲 {
 }
 
 impl クラスタの奥行き範囲 {
-    pub fn try_new(近: メートル, 遠: メートル) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(近: メートル, 遠: メートル) -> Result<Self, クラスタ多光源入力Error> {
         let 範囲外 = !近.値().is_finite() || 近.値() <= 0.0 || !遠.値().is_finite() || 遠.値() <= 近.値();
         if 範囲外 {
-            return Err(クラスタ多光源入力エラー::奥行き範囲不正 { 近: 近.値(), 遠: 遠.値() });
+            return Err(クラスタ多光源入力Error::奥行き範囲不正 { 近: 近.値(), 遠: 遠.値() });
         }
         Ok(Self { 近, 遠 })
     }

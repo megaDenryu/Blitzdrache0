@@ -4,7 +4,7 @@
 //! 上限を置くのは、標本数が画素あたりの費用にそのまま比例し、桁を誤った設定が絵でなく実行時間として
 //! しか現れないためである。上限そのものに物理的な意味は無く、誤りを早く止めるための柵である。
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::narrowing::整数を単精度へ狭める;
 
 /// 誤った桁の設定を止めるための本数の上限。
@@ -18,9 +18,9 @@ pub struct 遮蔽の標本数 {
 }
 
 impl 遮蔽の標本数 {
-    pub fn try_new(値: u32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(値: u32) -> Result<Self, 局所可視性Error> {
         if 値 == 0 || 値 > 標本数の上限 {
-            return Err(局所可視性エラー::整数値域外("遮蔽の標本数", 値));
+            return Err(局所可視性Error::整数値域外("遮蔽の標本数", 値));
         }
         Ok(Self { 値 })
     }

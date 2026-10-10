@@ -12,7 +12,7 @@ mod readback;
 mod run;
 mod timing;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::tracked_device::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::xpbd_solver_bench_probe::XPBDシェーダー;
@@ -31,7 +31,7 @@ pub(crate) struct XPBD計測の資源 {
 }
 
 impl XPBD計測の資源 {
-    fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<Self, レンダラーエラー> {
+    fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材, 条件: &XPBD計測の条件, シェーダー: &XPBDシェーダー) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let バッファ = buffers::XPBD計測バッファ::try_new(転送係, 素材)?;
         let ディスクリプタ = match descriptor::XPBD計測ディスクリプタ::try_new(device, &バッファ) {

@@ -12,18 +12,18 @@ use super::session::フレームのGPU命令を積むコマンドバッファ;
 use super::submit_outcome::送信後の結末;
 use super::types::読み戻しの待機;
 use super::{同期入力, 提示先};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 
 impl フレームのGPU命令を積むコマンドバッファ<'_> {
     /// `Err`は送信へ到達しなかったことだけを表す。呼び出し元はこの区別で、そのフレームが資源表世代を保持したかどうかを決める。
-    pub(crate) fn 記録を閉じて送信し提示する(self, 提示先: 提示先<'_>, 同期: &同期入力, 読み戻しの待機: 読み戻しの待機) -> Result<送信後の結末, レンダラーエラー> {
+    pub(crate) fn 記録を閉じて送信し提示する(self, 提示先: 提示先<'_>, 同期: &同期入力, 読み戻しの待機: 読み戻しの待機) -> Result<送信後の結末, レンダラーError> {
         let 結果 = self.閉じて送信し提示する(提示先, 同期, 読み戻しの待機);
         self.環境().送信し終えた1本を数える();
         結果
     }
 
-    fn 閉じて送信し提示する(&self, 提示先: 提示先<'_>, 同期: &同期入力, 読み戻しの待機: 読み戻しの待機) -> Result<送信後の結末, レンダラーエラー> {
+    fn 閉じて送信し提示する(&self, 提示先: 提示先<'_>, 同期: &同期入力, 読み戻しの待機: 読み戻しの待機) -> Result<送信後の結末, レンダラーError> {
         let 積み先 = self.積み先();
         // 安全性: command_bufferは積み込み開始済みで、これが対応するend呼び出しである。
         unsafe { 積み先.論理デバイス().end_command_buffer(積み先.コマンドバッファ())? };
@@ -33,7 +33,7 @@ impl フレームのGPU命令を積むコマンドバッファ<'_> {
 
     /// 注意: フェンスの無信号化からqueue_submit2までの間で失敗すると、そのフェンスは誰もシグナルしないまま残る。
     /// 次に同じフレームスロットを待つ側は永久に返らないため、この区間の失敗は回復できない。呼び出し元はフレームループを畳んで終える。
-    fn 送信する(&self, 同期: &同期入力) -> Result<(), レンダラーエラー> {
+    fn 送信する(&self, 同期: &同期入力) -> Result<(), レンダラーError> {
         let 積み先 = self.積み先();
         let 待機セマフォ情報 = [vk::SemaphoreSubmitInfo::default().semaphore(同期.取得セマフォ).stage_mask(vk::PipelineStageFlags2::COLOR_ATTACHMENT_OUTPUT)];
         let コマンド情報 = [vk::CommandBufferSubmitInfo::default().command_buffer(積み先.コマンドバッファ())];

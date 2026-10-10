@@ -13,7 +13,7 @@ use crate::extent::シーンの描画寸法;
 use super::depth_range::クラスタの奥行き範囲;
 use super::grid_division::クラスタ格子の分割数;
 use super::half_field_of_view_tangent::視野の半角の正接;
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct クラスタ写像 {
@@ -26,9 +26,9 @@ pub struct クラスタ写像 {
 impl クラスタ写像 {
     pub fn try_new(
         分割数: クラスタ格子の分割数, 画面の寸法: シーンの描画寸法, 奥行き範囲: クラスタの奥行き範囲, 視野の半角の正接: 視野の半角の正接
-    ) -> Result<Self, クラスタ多光源入力エラー> {
+    ) -> Result<Self, クラスタ多光源入力Error> {
         if 画面の寸法.ゼロ寸法か() {
-            return Err(クラスタ多光源入力エラー::画面の寸法不正 {
+            return Err(クラスタ多光源入力Error::画面の寸法不正 {
                 横: 画面の寸法.幅(), 縦: 画面の寸法.高さ()
             });
         }

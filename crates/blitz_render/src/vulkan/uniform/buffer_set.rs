@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -16,7 +16,7 @@ pub(super) struct 定数バッファ {
 }
 
 impl 定数バッファ {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, バイト長: usize) -> Result<Self, レンダラーError> {
         let スロットごとのバッファ = 確保係.フレームスロットごとのホスト可視バッファを確保して書き込む(&vec![0u8; バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER)?;
         Ok(Self { スロットごとのバッファ })
     }
@@ -25,7 +25,7 @@ impl 定数バッファ {
         self.スロットごとのバッファ.スロットのバッファ(フレーム添字)
     }
 
-    pub(super) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーエラー> {
+    pub(super) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーError> {
         self.スロットごとのバッファ.スロットの中身を書き換える(device, フレーム添字, バイト列)
     }
 

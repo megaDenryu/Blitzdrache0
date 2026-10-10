@@ -12,7 +12,7 @@ mod readback;
 mod readback_receptacle;
 mod write;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_input::布フレーム入力;
 use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::sync::フレームスロット添字;
@@ -29,9 +29,9 @@ pub(crate) struct 布の資源 {
 
 impl 布の資源 {
     /// 前提: 呼び出しはフェンス待ち後(判断24と同じ規律)。介入バイト列の長さも検証する。
-    pub(crate) fn フレーム入力を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 入力: &布フレーム入力) -> Result<(), レンダラーエラー> {
+    pub(crate) fn フレーム入力を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 入力: &布フレーム入力) -> Result<(), レンダラーError> {
         if 入力.介入件数 > params::介入上限件数 || 入力.介入バイト列.len() != usize::try_from(入力.介入件数 * 32).unwrap_or_else(|_| panic!("介入バイト長がusizeに収まらない")) {
-            return Err(crate::error::布エラー::介入不正 {
+            return Err(crate::error::布Error::介入不正 {
                 件数: 入力.介入件数,
                 バイト長: 入力.介入バイト列.len(),
             }

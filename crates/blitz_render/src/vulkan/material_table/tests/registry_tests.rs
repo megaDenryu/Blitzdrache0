@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::error::{レンダラーエラー, 材質資源表エラー};
+use crate::error::{レンダラーError, 材質資源表Error};
 use crate::texture_material::テクスチャ用途;
 use crate::vulkan::material_table::generation_build::資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
@@ -52,5 +52,5 @@ fn 同じテクスチャidが別の画像を指したら拒む() {
     let mut 供給元 = 検査用供給元::常に成功する();
     let 材質一覧 = [画像を選んだ材質(1, 301, 7, &素材), 画像を選んだ材質(2, 301, 8, &素材)];
     let 結果 = 資源表世代を構築する(&mut 供給元, 資源表世代ID::最初(), 余裕のあるレイアウト容量(), &材質一覧);
-    assert!(matches!(結果, Err(レンダラーエラー::材質資源表不正(材質資源表エラー::テクスチャIDの衝突 { テクスチャid: 301 }))));
+    assert!(matches!(結果, Err(レンダラーError::材質資源表不正(材質資源表Error::テクスチャIDの衝突 { テクスチャid: 301 }))));
 }

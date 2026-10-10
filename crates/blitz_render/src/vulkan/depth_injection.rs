@@ -13,7 +13,7 @@ use ash::vk;
 
 pub(crate) use pass::合成深度の注入を作る;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::local_visibility::{深度画像, 画像の寸法};
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -26,7 +26,7 @@ pub(crate) struct 合成深度の注入 {
 
 impl 合成深度の注入 {
     /// 前提: 深度画像の寸法がシーンの描画寸法と一致することは呼び出し元が確かめている。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 深度画像: &深度画像) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 深度画像: &深度画像) -> Result<Self, レンダラーError> {
         let バッファ = 確保係.ホスト可視バッファを確保して書き込む(&バイト列へ写す(深度画像), vk::BufferUsageFlags::TRANSFER_SRC)?;
         Ok(Self { バッファ, 寸法: 深度画像.寸法() })
     }

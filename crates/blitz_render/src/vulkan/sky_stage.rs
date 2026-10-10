@@ -16,7 +16,7 @@ use ash::vk;
 
 pub(crate) use aerial_composite::空中遠近合成資源;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::renderer::空中遠近合成の有無;
 use crate::shader_bundle::空シェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -43,7 +43,7 @@ pub(crate) struct 空の処理位置の生成要求<'a> {
 }
 
 impl 空の処理位置の資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーError> {
         create::空の処理位置の資源を確保する(確保係, 要求)
     }
 

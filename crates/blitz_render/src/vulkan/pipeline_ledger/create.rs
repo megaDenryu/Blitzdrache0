@@ -8,7 +8,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_composition::深度プリパス方式;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -27,7 +27,7 @@ impl 材質描画族パイプライン台帳 {
     /// `シーンカラー形式`はシーンの処理位置の色添付の形式である(ポスト処理があればHDR中間画像、無ければスワップチェーン)。
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, セット: &シーンセットレイアウト, シーンカラー形式: vk::Format, シェーダー: &シェーダー束, 方式: 深度プリパス方式
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let レイアウト = 材質描画族のレイアウト::try_new(確保係, セット)?;
         let 成分 = 台帳の成分 {

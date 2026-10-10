@@ -10,7 +10,7 @@ pub(in crate::vulkan::pipeline) mod vertex_input;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::shadow_map::シャドウマップ形式;
@@ -29,7 +29,7 @@ impl シャドウパイプライン {
     /// 自分のパイプラインレイアウトを抱えたまま持ち回る布のシャドウ経路だけが使う。
     /// 材質描画族のシャドウはレイアウトを台帳が族ごとに1つ持つため、この入口を通らない。
     /// `ディスクリプタlayout一覧` はset0から順に並べたビューとパス・ジオメトリの2つである。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
         let layout = パイプラインレイアウト::確保する(確保係, ディスクリプタlayout一覧, シャドウ描画定数::プッシュ定数範囲())?;
         match create::シャドウパイプラインを生成する(確保係, シャドウマップ形式, super::描画の標本数, layout.レイアウトのハンドル(), シェーダー) {
             Ok(handle) => Ok(Self { handle, layout }),

@@ -5,13 +5,13 @@ use super::super::reconstruct::中間画像を合わせた矩形;
 use super::super::レンダラー;
 use super::prepare::描画準備;
 use crate::draw_result::描画結果;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan::readback::読み戻し対象;
 
 pub(super) fn 実行する(
     レンダラー: &mut レンダラー, 入力: フレーム描画入力<'_>, 読み戻し要求: Option<読み戻し対象>, mut 準備: 描画準備, 取得済み: 取得済み提示, 矩形: 中間画像を合わせた矩形
-) -> Result<描画結果, レンダラーエラー> {
+) -> Result<描画結果, レンダラーError> {
     // 前提: サーフェスが読み戻しを許すかは、共通の前半(`提示を描ける状態にしてスロットの前回の描画を待つ`)が確かめてある。
     // 注意: ここでフェンスを無信号化しない。以降の準備(資源表世代の作り直し・作業領域の充填・記録)はどれも失敗しうるため、
     // 送信へ到達しないまま無信号のフェンスが残ると、次に同じスロットを使うフレームの待機が永久に返らない。

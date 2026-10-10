@@ -7,12 +7,12 @@
 
 use thiserror::Error;
 
-use crate::vulkan::material_variant::材質能力エラー;
+use crate::vulkan::material_variant::材質能力Error;
 
 #[derive(Debug, Error, Clone, PartialEq)]
-pub enum 材質資源表エラー {
+pub enum 材質資源表Error {
     #[error("材質の3軸をこのエンジンが描けない: {0}")]
-    材質能力不足(#[from] 材質能力エラー), // 判定するのは材質変種キーの導出である
+    材質能力不足(#[from] 材質能力Error), // 判定するのは材質変種キーの導出である
 
     #[error("同じ大域材質ID{材質id}が1つの資源表世代へ2回現れた")]
     材質IDの重複 { 材質id: u64 },

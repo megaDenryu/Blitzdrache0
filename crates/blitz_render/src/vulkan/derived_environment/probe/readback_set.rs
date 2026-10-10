@@ -3,7 +3,7 @@
 //! その画像だけが画素形式に2成分の半精度を採るためである。
 
 use super::resources::受けバッファの口;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::readback_buffer::ベイク済み画像の読み戻しバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -25,7 +25,7 @@ pub(super) struct 受けバッファ四点 {
 }
 
 impl 受けバッファ四点 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, テクセル数: &受けバッファのテクセル数) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, テクセル数: &受けバッファのテクセル数) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 作った読み戻しバッファ一覧 = Vec::with_capacity(3);
         for 数 in [テクセル数.遠方環境, テクセル数.拡散照度, テクセル数.鏡面畳込み] {
@@ -56,7 +56,7 @@ impl 受けバッファ四点 {
         }
     }
 
-    pub(super) fn 読み取る(&self, device: &ash::Device) -> Result<読み取った四点, レンダラーエラー> {
+    pub(super) fn 読み取る(&self, device: &ash::Device) -> Result<読み取った四点, レンダラーError> {
         Ok(読み取った四点 {
             遠方環境: self.遠方環境.読み取る(device)?,
             拡散照度: self.拡散照度.読み取る(device)?,
@@ -80,7 +80,7 @@ pub(super) struct 読み取った四点 {
     pub(super) 反射率積分表: Vec<[f32; 2]>,
 }
 
-fn 作った途中を片付けて返す(device: &GPUデバイス, 一覧: &[ベイク済み画像の読み戻しバッファ], 誤り: レンダラーエラー) -> レンダラーエラー {
+fn 作った途中を片付けて返す(device: &GPUデバイス, 一覧: &[ベイク済み画像の読み戻しバッファ], 誤り: レンダラーError) -> レンダラーError {
     for バッファ in 一覧 {
         バッファ.破棄する(device);
     }

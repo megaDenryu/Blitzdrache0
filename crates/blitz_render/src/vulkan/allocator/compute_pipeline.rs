@@ -7,10 +7,10 @@
 use ash::vk;
 
 use super::GPU資源の確保係;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 impl GPU資源の確保係<'_> {
-    pub(crate) fn コンピュートパイプラインを生成する(&self, layout: vk::PipelineLayout, spirv: &[u8], エントリ名: &std::ffi::CStr) -> Result<vk::Pipeline, レンダラーエラー> {
+    pub(crate) fn コンピュートパイプラインを生成する(&self, layout: vk::PipelineLayout, spirv: &[u8], エントリ名: &std::ffi::CStr) -> Result<vk::Pipeline, レンダラーError> {
         let モジュール = self.シェーダーモジュールを生成する(spirv)?;
         let stage = vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::COMPUTE).module(モジュール).name(エントリ名);
         let create_info = vk::ComputePipelineCreateInfo::default().stage(stage).layout(layout);

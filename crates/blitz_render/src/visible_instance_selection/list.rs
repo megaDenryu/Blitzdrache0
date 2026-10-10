@@ -5,9 +5,9 @@
 use super::interval_layout::checkパス区間が列を隙間なく埋めるか;
 use super::selection::可視個体選択;
 use super::stage_range::段別描画範囲;
-use super::可視ID列エラー;
+use super::可視ID列Error;
 use crate::draw_bundle_id::描画束ID;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 /// 1つの描画対象がそのフレームに描く個体の並びと、その並びの段ごとの切り分け。
 #[derive(Clone, Copy)]
@@ -24,7 +24,7 @@ pub struct 可視個体選択一覧<'a> {
 }
 
 impl<'a> 可視個体選択一覧<'a> {
-    pub fn try_new(選択一覧: &'a [可視個体選択], id列: &'a [u32], 段範囲列: &'a [段別描画範囲]) -> Result<Self, レンダラーエラー> {
+    pub fn try_new(選択一覧: &'a [可視個体選択], id列: &'a [u32], 段範囲列: &'a [段別描画範囲]) -> Result<Self, レンダラーError> {
         for 選択 in 選択一覧 {
             let 一覧 = Self { 選択一覧, id列, 段範囲列 };
             一覧.check選択1件(*選択)?;
@@ -43,16 +43,16 @@ impl<'a> 可視個体選択一覧<'a> {
         })
     }
 
-    fn check選択1件(&self, 選択: 可視個体選択) -> Result<(), レンダラーエラー> {
+    fn check選択1件(&self, 選択: 可視個体選択) -> Result<(), レンダラーError> {
         let Some(id列) = 選択.id列終端().and_then(|終端| self.id列.get(選択.id列開始()..終端)) else {
-            return Err(可視ID列エラー::区間が範囲外 {
+            return Err(可視ID列Error::区間が範囲外 {
                 開始: 選択.id列開始(),
                 列の長さ: self.id列.len(),
             }
             .into());
         };
         let Some(段範囲一覧) = 選択.段範囲終端().and_then(|終端| self.段範囲列.get(選択.段範囲開始()..終端)) else {
-            return Err(可視ID列エラー::段範囲区間が範囲外 {
+            return Err(可視ID列Error::段範囲区間が範囲外 {
                 開始: 選択.段範囲開始(),
                 列の長さ: self.段範囲列.len(),
             }

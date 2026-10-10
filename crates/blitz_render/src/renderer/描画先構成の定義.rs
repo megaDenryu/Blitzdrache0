@@ -5,7 +5,7 @@
 use ash::vk;
 
 use crate::auto_exposure::自動露出の設定;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_composition::{フレームの処理位置, フレーム構成};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::hdr_target::HDR形式;
@@ -42,7 +42,7 @@ impl 描画先構成 {
         範囲: vk::Extent2D,
         シェーダー: &シェーダー束,
         自動露出の設定: 自動露出の設定,
-    ) -> Result<Option<ポスト処理の資源>, レンダラーエラー> {
+    ) -> Result<Option<ポスト処理の資源>, レンダラーError> {
         match self {
             Self::HDR中間画像を経由する { 提示画像の形式 } => Ok(Some(ポスト処理の資源::try_new(転送係, *提示画像の形式, 範囲, シェーダー, 自動露出の設定)?)),
             Self::スワップチェーンへ直接描く { .. } => Ok(None),

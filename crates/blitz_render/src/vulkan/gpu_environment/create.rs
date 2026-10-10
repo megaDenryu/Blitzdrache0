@@ -9,7 +9,7 @@ use ash::vk;
 use super::GPU環境;
 use super::組み立て途中のgpu環境の定義::組み立て途中のGPU環境;
 use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
 use crate::present_display::{実表示計測状況, 実表示計測要求};
 use crate::renderer::ウィンドウのハンドルの元;
@@ -23,7 +23,7 @@ use crate::提示の方式の定義::提示の方式;
 
 impl GPU環境 {
     /// ハンドルの元はこの環境が描画面の中に持ち、描画面を破棄するまで手放さない。instanceを作った後で生成が失敗したときは、`組み立て途中のGPU環境`が作った子とinstanceを破棄してから、ハンドルの元を手放す。
-    pub(crate) fn try_new(ハンドルの元: Arc<dyn ウィンドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(ハンドルの元: Arc<dyn ウィンドウのハンドルの元>, 検証カウンタ: &検証カウンタ, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーError> {
         let デバッグ有効か = cfg!(debug_assertions);
         // 安全性: プロセス内で他にVulkanローダーを読み込んでいないことは
         // blitz_appがコンポジションルートとして唯一のレンダラーのみ生成することで保証する。
@@ -43,7 +43,7 @@ impl GPU環境 {
     /// 旧スワップチェーンを渡すとVulkanのoldSwapchain経路で作り直す。破棄を先に済ませる呼び出し元は`None`を渡す。
     pub(crate) fn スワップチェーンを作る(
         &self, 要求寸法: ウィンドウ寸法, 旧スワップチェーン: Option<&スワップチェーン>, 提示の方式: 提示の方式
-    ) -> Result<スワップチェーン, レンダラーエラー> {
+    ) -> Result<スワップチェーン, レンダラーError> {
         スワップチェーン::try_new(
             self.physical_device,
             &self.device,
@@ -68,7 +68,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
-    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 選んで作る(instance: &ash::Instance, 描画面: &ウィンドウに結び付く描画面, 実表示計測要求: 実表示計測要求) -> Result<Self, レンダラーError> {
         let (physical_device, キューファミリ添字) = vulkan::physical_device::物理デバイスとキューファミリを選定する(instance, 描画面.読み込み係(), 描画面.サーフェス())?;
         // 索引の機能は選定が候補を絞る条件として見ており、ここへ来た時点で選ばれた1台は満たしている。
         // ここで読むのは、その1台の表容量に効く上限だけである。

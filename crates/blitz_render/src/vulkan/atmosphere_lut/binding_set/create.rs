@@ -6,7 +6,7 @@ mod descriptors;
 mod pipelines;
 
 use super::大気のベイク済み画像の束縛;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::base_resources::大気のベイク済み画像の基盤資源;
@@ -15,7 +15,7 @@ pub(super) fn 大気のベイク済み画像の束縛を生成する(
     確保係: &GPU資源の確保係<'_>,
     基盤: &大気のベイク済み画像の基盤資源,
     シェーダー: &大気のベイク済み画像のシェーダー,
-) -> Result<大気のベイク済み画像の束縛, レンダラーエラー> {
+) -> Result<大気のベイク済み画像の束縛, レンダラーError> {
     let device = 確保係.論理デバイス();
     let ディスクリプタ = descriptors::ディスクリプタ五点を作る(確保係, 基盤)?;
     match pipelines::五本の生成パイプラインを作る(確保係, &ディスクリプタ, シェーダー) {

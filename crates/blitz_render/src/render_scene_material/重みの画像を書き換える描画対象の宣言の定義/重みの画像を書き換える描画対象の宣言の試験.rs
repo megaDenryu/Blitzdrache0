@@ -5,7 +5,7 @@
 use blitz_math::{変換, 大域ワールド位置};
 
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 重みの画像の書き換えError};
+use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::lod_mesh::{メッシュ素材, 詳細段メッシュ列};
 use crate::material::{マテリアル素材, 地表の層の重ね合わせ素材};
 use crate::pbr_material::金属粗さPBR素材;
@@ -47,8 +47,8 @@ fn 先頭の宣言() -> 重みの画像を書き換える描画対象の宣言 {
     重みの画像を書き換える描画対象の宣言::new(描画対象の添字::new(0))
 }
 
-fn 重みの画像の書き換えの誤りか(結果: Result<(), レンダラーエラー>, 期待: 重みの画像の書き換えError) -> bool {
-    matches!(結果, Err(レンダラーエラー::重みの画像の書き換えを受け付けない(誤り)) if 誤り == 期待)
+fn 重みの画像の書き換えの誤りか(結果: Result<(), レンダラーError>, 期待: 重みの画像の書き換えError) -> bool {
+    matches!(結果, Err(レンダラーError::重みの画像の書き換えを受け付けない(誤り)) if 誤り == 期待)
 }
 
 #[test]

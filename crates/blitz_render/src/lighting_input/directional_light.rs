@@ -3,7 +3,7 @@
 
 use blitz_math::{メートル, ワールド, 位置};
 
-use super::{ライティング入力エラー, 光強度, 光色};
+use super::{ライティング入力Error, 光強度, 光色};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 方向光入力 {
@@ -13,10 +13,10 @@ pub struct 方向光入力 {
 }
 
 impl 方向光入力 {
-    pub fn try_new(x: f32, y: f32, z: f32, 色: 光色, 強度: 光強度) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(x: f32, y: f32, z: f32, 色: 光色, 強度: 光強度) -> Result<Self, ライティング入力Error> {
         let 長さ二乗 = x * x + y * y + z * z;
         if !長さ二乗.is_finite() || 長さ二乗 <= f32::EPSILON {
-            return Err(ライティング入力エラー::方向不正);
+            return Err(ライティング入力Error::方向不正);
         }
         let 逆長さ = 長さ二乗.sqrt().recip();
         Ok(Self {

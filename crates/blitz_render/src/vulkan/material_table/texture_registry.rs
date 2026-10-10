@@ -9,7 +9,7 @@ mod required_count;
 
 use std::collections::HashMap;
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 
 use super::image_identity::画像同一性;
 use super::residency_count::世代の常駐枚数;
@@ -44,15 +44,15 @@ impl テクスチャ台帳 {
     }
 
     /// アセットのIDを持たない正準の既定テクスチャのためのスロット。IDから解決できないため、用途からの解決は梱包工程だけが持つ。
-    pub(in crate::vulkan::material_table) fn 台帳外のスロットを発番する(&mut self, 常駐枚数: 世代の常駐枚数) -> Result<テクスチャスロット, 材質資源表エラー> {
+    pub(in crate::vulkan::material_table) fn 台帳外のスロットを発番する(&mut self, 常駐枚数: 世代の常駐枚数) -> Result<テクスチャスロット, 材質資源表Error> {
         self.発番する(常駐枚数)
     }
 
-    pub(in crate::vulkan::material_table) fn 引き当てる(&mut self, 指定: &テクスチャ指定<'_>, 役割: 材質テクスチャ役割, 常駐枚数: 世代の常駐枚数) -> Result<スロットの引き当て, 材質資源表エラー> {
+    pub(in crate::vulkan::material_table) fn 引き当てる(&mut self, 指定: &テクスチャ指定<'_>, 役割: 材質テクスチャ役割, 常駐枚数: 世代の常駐枚数) -> Result<スロットの引き当て, 材質資源表Error> {
         let 同一性 = 画像同一性::new(指定.画像id(), 役割.ビュー契約());
         if let Some((既知の同一性, _)) = self.id別.get(&指定.テクスチャid()) {
             if *既知の同一性 != 同一性 {
-                return Err(材質資源表エラー::テクスチャIDの衝突 {
+                return Err(材質資源表Error::テクスチャIDの衝突 {
                     テクスチャid: 指定.テクスチャid().値()
                 });
             }
@@ -75,9 +75,9 @@ impl テクスチャ台帳 {
 
     /// 発番が見積を超えるのは、必要枚数の数え方と発番の鍵が食い違ったときだけである。作った画像を数え間違えたまま
     /// 世代を公開しないよう、握り潰さず型付きの失敗にする。
-    fn 発番する(&mut self, 常駐枚数: 世代の常駐枚数) -> Result<テクスチャスロット, 材質資源表エラー> {
+    fn 発番する(&mut self, 常駐枚数: 世代の常駐枚数) -> Result<テクスチャスロット, 材質資源表Error> {
         if self.発番済み >= 常駐枚数.枚数() {
-            return Err(材質資源表エラー::常駐枚数の見積不足 {
+            return Err(材質資源表Error::常駐枚数の見積不足 {
                 発番数: self.発番済み.saturating_add(1),
                 見積枚数: 常駐枚数.枚数(),
             });

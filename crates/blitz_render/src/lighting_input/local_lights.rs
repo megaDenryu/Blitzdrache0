@@ -10,7 +10,7 @@
 
 mod shadow_assignment;
 
-use super::{ライティング入力エラー, 点光源入力};
+use super::{ライティング入力Error, 点光源入力};
 use crate::point_light_shadow::{影資源添字, 投影の契約};
 use shadow_assignment::{宣言の順に影の資源を割り当てる, 影を落とす灯の割り当て};
 
@@ -49,9 +49,9 @@ pub struct 局所光源列 {
 impl 局所光源列 {
     pub const 上限件数: usize = 局所光源の上限件数;
 
-    pub fn try_new(点光源一覧: &[点光源入力]) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(点光源一覧: &[点光源入力]) -> Result<Self, ライティング入力Error> {
         if 点光源一覧.len() > Self::上限件数 {
-            return Err(ライティング入力エラー::局所光源列の件数が上限を超えた {
+            return Err(ライティング入力Error::局所光源列の件数が上限を超えた {
                 件数: 点光源一覧.len(), 上限: Self::上限件数
             });
         }

@@ -12,7 +12,7 @@ use super::bytes;
 use super::upload_buffer::注入元バッファ;
 use crate::atmosphere::遠方環境の解像度;
 use crate::distant_environment::遠方環境の焼かせる解析入力;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::derived_environment::派生表現の資源;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -31,7 +31,7 @@ pub(crate) struct 焼かせる注入資源 {
 }
 
 impl 焼かせる注入資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 解像度: 遠方環境の解像度, 入力: &遠方環境の焼かせる解析入力) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 解像度: 遠方環境の解像度, 入力: &遠方環境の焼かせる解析入力) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 遠方環境 = 注入元バッファ::try_new(確保係, &bytes::遠方環境のバイト列(入力, 解像度))?;
         let 表のバイト列 = bytes::反射率積分表のバイト列(入力.反射率積分表(), 派生表現.反射率積分表の解像度());

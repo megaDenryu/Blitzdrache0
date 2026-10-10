@@ -15,7 +15,7 @@ mod sky_pipeline;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::relative_anchor::カメラ相対の基準原点;
@@ -42,7 +42,7 @@ impl パイプライン {
     /// `ディスクリプタlayout一覧`のset1とset2は、布が読まない役割を表す空のレイアウトである。
     pub(crate) fn 布用に生成する(
         確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let layout = パイプラインレイアウト::確保する(確保係, ディスクリプタlayout一覧, カメラ相対の基準原点::プッシュ定数範囲())?;
         let 結果 = create::グラフィックスパイプラインを生成する(
             確保係,

@@ -19,7 +19,7 @@ mod shader_set;
 mod sun_direction;
 
 pub use analytic_input::{遠方環境の解析入力, 鏡面畳込みの解析入力};
-pub use analytic_input_error::遠方環境の解析入力エラー;
+pub use analytic_input_error::遠方環境の解析入力Error;
 pub use bake_source_input::遠方環境の焼かせる解析入力;
 pub use frame_input::遠方環境の入力;
 pub use pass_counts::間接照明生成パス数;

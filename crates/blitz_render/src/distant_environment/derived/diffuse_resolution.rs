@@ -7,7 +7,7 @@
 //! 結果が変わらないことによる(参照: `_doc/設計/放射輝度問い合わせ階層.md`「派生表現(3-Ib)」)。
 
 use super::cube_side::立方体画像の一辺;
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 
 /// 拡散照度の立方体画像の解像度。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,7 +16,7 @@ pub struct 拡散照度の解像度 {
 }
 
 impl 拡散照度の解像度 {
-    pub fn try_new(面の一辺: u32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(面の一辺: u32) -> Result<Self, 派生表現Error> {
         Ok(Self {
             面の一辺: 立方体画像の一辺::try_new(面の一辺)?,
         })

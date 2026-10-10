@@ -7,7 +7,7 @@
 //! 注意: この写像は`shaders/brdf_integration.slang`の写しを持つ。ここが正本である。
 
 use super::brdf_resolution::反射率積分表の解像度;
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 use super::roughness::粗さ;
 
 /// 横の添字から法線と視線の余弦を求める。0にも1にもならないため、視線が面と平行になる特異点を踏まない。
@@ -16,7 +16,7 @@ pub fn calc法線と視線の余弦(横: u32, 解像度: 反射率積分表の�
 }
 
 /// 縦の添字から粗さを求める。テクセル中心であるため0より大きく1より小さい。
-pub fn calc粗さ(縦: u32, 解像度: 反射率積分表の解像度) -> Result<粗さ, 派生表現エラー> {
+pub fn calc粗さ(縦: u32, 解像度: 反射率積分表の解像度) -> Result<粗さ, 派生表現Error> {
     粗さ::try_new(単精度へ狭める(テクセル中心の割合(縦, 解像度.縦())))
 }
 

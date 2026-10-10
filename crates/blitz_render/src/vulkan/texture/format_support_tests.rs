@@ -5,7 +5,7 @@
 use ash::vk;
 
 use super::format_support::vulkan形式を選ぶ;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::texture_material::{テクスチャ格納形式, テクスチャ用途};
 
 #[test]
@@ -27,5 +27,5 @@ fn ブロック圧縮の色は不透明度を持たないsrgbの形式を選ぶ(
 #[test]
 fn ブロック圧縮と線形データの組を拒む() {
     let 誤り = vulkan形式を選ぶ(テクスチャ用途::線形データ, テクスチャ格納形式::BC1).unwrap_err();
-    assert!(matches!(誤り, レンダラーエラー::テクスチャ形式不正(_)), "実際の誤り: {誤り}");
+    assert!(matches!(誤り, レンダラーError::テクスチャ形式不正(_)), "実際の誤り: {誤り}");
 }

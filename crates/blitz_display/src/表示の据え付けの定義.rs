@@ -112,7 +112,7 @@ impl 表示の据え付け {
         Ok(成果.into_uiの描画成果())
     }
 
-    fn apply_uiテクスチャの更新(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーエラー> {
+    fn apply_uiテクスチャの更新(&mut self, 更新: ui描画::UIテクスチャの更新) -> Result<(), blitz_render::レンダラーError> {
         match 更新 {
             ui描画::UIテクスチャの更新::登録(識別子, 素材, 補間) => self.レンダラー.uiテクスチャを登録する(識別子, 素材, 補間),
             ui描画::UIテクスチャの更新::部分の書き換え(識別子, 位置, 素材) => self.レンダラー.set_uiテクスチャの一部(識別子, 位置, 素材),

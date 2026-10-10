@@ -7,7 +7,7 @@
 //! (参照: `_doc/設計/マルチマテリアルと材質境界.md`「地表の層の重ね合わせ」)。
 
 use super::layer_count::地表層の数;
-use crate::pbr_material::マテリアル素材エラー;
+use crate::pbr_material::マテリアル素材Error;
 use crate::texture_material::テクスチャ素材;
 use crate::vulkan::material_table::材質テクスチャ役割;
 
@@ -23,15 +23,15 @@ pub struct 地表の層の重ね合わせ素材 {
 impl 地表の層の重ね合わせ素材 {
     pub fn try_new(
         重み: テクスチャ素材, 層ごとのタイル: [テクスチャ素材; 地表層の数], 層ごとのタイル倍率: [f32; 地表層の数], 金属度係数: f32, 粗さ係数: f32
-    ) -> Result<Self, マテリアル素材エラー> {
+    ) -> Result<Self, マテリアル素材Error> {
         for 成分 in [金属度係数, 粗さ係数] {
             if !(0.0..=1.0).contains(&成分) {
-                return Err(マテリアル素材エラー::係数範囲外(成分));
+                return Err(マテリアル素材Error::係数範囲外(成分));
             }
         }
         for 倍率 in 層ごとのタイル倍率 {
             if !倍率.is_finite() || 倍率 <= 0.0 {
-                return Err(マテリアル素材エラー::タイル倍率が正の有限値でない(倍率));
+                return Err(マテリアル素材Error::タイル倍率が正の有限値でない(倍率));
             }
         }
         Ok(Self {

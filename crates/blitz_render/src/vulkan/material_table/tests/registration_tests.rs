@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use crate::draw_bundle_id::描画束ID;
-use crate::error::{レンダラーエラー, 材質資源表エラー};
+use crate::error::{レンダラーError, 材質資源表Error};
 use crate::texture_material::テクスチャ用途;
 use crate::vulkan::material_table::capacity::テクスチャ表レイアウト容量;
 use crate::vulkan::material_table::dry_run::検査専用供給元;
@@ -20,7 +20,7 @@ use crate::vulkan::material_table::registration::材質登録簿;
 use super::fixture::検査用供給元;
 use super::material_fixture::{検査用素材, 正準の既定テクスチャと1枚だけの容量, 画像を選んだ材質};
 
-fn 資源を作らずに試す(材質一覧: &[梱包対象材質<'_>], 容量: テクスチャ表レイアウト容量) -> Result<(), レンダラーエラー> {
+fn 資源を作らずに試す(材質一覧: &[梱包対象材質<'_>], 容量: テクスチャ表レイアウト容量) -> Result<(), レンダラーError> {
     資源表世代を構築する(&mut 検査専用供給元, 資源表世代ID::最初(), 容量, 材質一覧).map(|_| ())
 }
 
@@ -35,7 +35,7 @@ fn 検査専用供給元は容量超過を資源を作る前に返す() {
 
     let 超える一覧 = [画像を選んだ材質(1, 1, 1, &素材), 画像を選んだ材質(2, 2, 2, &別素材)];
     let 誤り = 資源を作らずに試す(&超える一覧, 容量).expect_err("容量を1枚超える組は型付きの失敗になる");
-    assert!(matches!(誤り, レンダラーエラー::材質資源表不正(材質資源表エラー::レイアウト容量超過 { 常駐枚数: 6, レイアウト容量: 5 })));
+    assert!(matches!(誤り, レンダラーError::材質資源表不正(材質資源表Error::レイアウト容量超過 { 常駐枚数: 6, レイアウト容量: 5 })));
 }
 
 /// 検査専用供給元の判定が、GPU資源を作る側と同じ材質の組で同じ結果になる。判定が食い違うと、

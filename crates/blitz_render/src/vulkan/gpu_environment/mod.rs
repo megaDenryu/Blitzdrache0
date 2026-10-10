@@ -24,7 +24,7 @@ mod 組み立て途中のgpu環境の定義;
 use ash::vk;
 
 use crate::descriptor_indexing_limits::ディスクリプタ索引上限;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::present_display::実表示計測状況;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::debug_messenger::デバッグメッセンジャー;
@@ -84,7 +84,7 @@ impl GPU環境 {
 
     /// GPU上の全作業の完了を待つ。使用中リソースの破棄による検証層のエラーを避けるため、
     /// 資源の破棄・差し替えの前に呼ぶ。
-    pub(crate) fn gpuの全作業完了を待つ(&self) -> Result<(), レンダラーエラー> {
+    pub(crate) fn gpuの全作業完了を待つ(&self) -> Result<(), レンダラーError> {
         // 安全性: deviceはSelfが唯一の所有者で、待機の対象はこの環境へ投入した作業だけである。
         unsafe { self.device.device_wait_idle()? };
         Ok(())

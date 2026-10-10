@@ -9,7 +9,7 @@
 
 mod retirement;
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 
 use super::frame_hold::フレーム保持状況;
 use super::generation::資源表世代;
@@ -41,7 +41,7 @@ impl<画像, 付属> 資源表世代台帳<画像, 付属> {
 
     /// 次に構築する世代の番号。構築が失敗しても番号は戻さない。戻すと、失敗した世代を束縛していないことの確認が
     /// 番号の一致では言えなくなる。発行し直すと未消費の番号は新しい番号で置き換わり、古い番号では公開できなくなる。
-    pub(crate) fn 次の世代idを発行する(&mut self) -> Result<資源表世代ID, 材質資源表エラー> {
+    pub(crate) fn 次の世代idを発行する(&mut self) -> Result<資源表世代ID, 材質資源表Error> {
         let 次 = self.直近に発行した世代id.次を作る()?;
         self.直近に発行した世代id = 次;
         self.未消費の発行id = Some(次);

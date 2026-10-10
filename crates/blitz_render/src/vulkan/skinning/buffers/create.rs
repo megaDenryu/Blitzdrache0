@@ -6,7 +6,7 @@ use ash::vk;
 
 use self::attribute_bytes::to属性のバイト列;
 use super::スキニングバッファ;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::skin_mesh::スキンメッシュ素材;
 use crate::vertex::頂点;
 use crate::vulkan::allocator::巻き戻せる確保の台帳;
@@ -16,7 +16,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 const 行列バイト長: usize = 64;
 
 impl スキニングバッファ {
-    pub(in crate::vulkan::skinning) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], 素材: &スキンメッシュ素材) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan::skinning) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], 素材: &スキンメッシュ素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let mut 台帳 = 巻き戻せる確保の台帳::始める(確保係);
 

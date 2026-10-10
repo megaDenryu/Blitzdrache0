@@ -5,12 +5,12 @@
 //! 故障注入は入れていない(注入点を本番の待機経路へ置くことになる)。
 
 use super::{シーンのキー, シーンの描画先, 数える供給元};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::pipeline_ledger::entry_table::パイプライン記載表;
 use crate::vulkan::pipeline_ledger::reload::差し替えを行う;
 
-fn 待機の失敗() -> レンダラーエラー {
-    crate::error::生成要求不一致エラー::粒子入力不一致.into()
+fn 待機の失敗() -> レンダラーError {
+    crate::error::生成要求不一致Error::粒子入力不一致.into()
 }
 
 #[test]

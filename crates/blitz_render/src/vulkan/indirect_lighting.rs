@@ -21,7 +21,7 @@ mod injection_material;
 mod inputs;
 
 use crate::distant_environment::遠方環境のシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::indirect_lighting::{焼き上げ本数の見込み, 焼き始めの記録};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::derived_environment::派生表現の資源;
@@ -41,7 +41,7 @@ pub(crate) struct 遠方環境の照明資源 {
 }
 
 impl 遠方環境の照明資源 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 借りる束縛先: 遠方環境が借りる束縛先<'_>, シェーダー: &遠方環境のシェーダー) -> Result<Self, レンダラーError> {
         create::生成する(確保係, 借りる束縛先, シェーダー)
     }
 

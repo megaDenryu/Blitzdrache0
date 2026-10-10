@@ -6,7 +6,7 @@
 //! 順序の誤りは工程の引数の名前と焼き上げの順序が守る。
 
 use super::code_value::局所可視度の符号値;
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::image_size::画像の寸法;
 use super::visibility::局所可視度;
 
@@ -19,10 +19,10 @@ pub struct 局所可視度画像 {
 }
 
 impl 局所可視度画像 {
-    pub fn try_new(寸法: 画像の寸法, 可視度一覧: Vec<局所可視度>) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(寸法: 画像の寸法, 可視度一覧: Vec<局所可視度>) -> Result<Self, 局所可視性Error> {
         let 期待 = 寸法.画素数();
         if 可視度一覧.len() != 期待 {
-            return Err(局所可視性エラー::要素数不一致("局所可視度画像", 期待, 可視度一覧.len()));
+            return Err(局所可視性Error::要素数不一致("局所可視度画像", 期待, 可視度一覧.len()));
         }
         Ok(Self { 寸法, 可視度一覧 })
     }

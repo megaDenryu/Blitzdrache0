@@ -8,7 +8,7 @@ pub(super) mod vertex_input;
 use ash::vk;
 
 use super::color_pass_depth::色パスの深度状態;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::temporal_reconstruction::動きベクトルの形式;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
@@ -32,7 +32,7 @@ pub(super) fn 色パスの固定機能を組み立てる(
     画素段モジュール: vk::ShaderModule,
     属性選択: 頂点属性選択,
     深度状態: 色パスの深度状態,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名),
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(画素段エントリ名),

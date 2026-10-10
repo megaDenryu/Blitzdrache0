@@ -12,7 +12,7 @@ mod validation_observation;
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件};
 use crate::atmosphere_lut_input::大気のベイク済み画像の生成指示;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
 use crate::vulkan::sync::フレームスロット添字;
@@ -40,14 +40,14 @@ pub(crate) struct 焼く条件<'a> {
     pub(crate) シェーダー: &'a 大気のベイク済み画像のシェーダー,
 }
 
-pub(crate) fn 大気のベイク済み画像をgpuで焼いて読み戻す(条件: 焼く条件<'_>) -> Result<(大気のベイク済み画像の読み戻し, 検証観測), レンダラーエラー> {
+pub(crate) fn 大気のベイク済み画像をgpuで焼いて読み戻す(条件: 焼く条件<'_>) -> Result<(大気のベイク済み画像の読み戻し, 検証観測), レンダラーError> {
     let 環境 = ウィンドウなし実行GPU環境::try_new()?;
     let 結果 = 環境で焼く(&環境, &条件);
     let 観測 = 検証観測::環境を破棄して観測する(&環境);
     Ok((結果?, 観測))
 }
 
-fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &焼く条件<'_>) -> Result<大気のベイク済み画像の読み戻し, レンダラーエラー> {
+fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &焼く条件<'_>) -> Result<大気のベイク済み画像の読み戻し, レンダラーError> {
     let device = 環境.device();
     let 確保係 = 環境.資源の確保係を貸す();
     let 一式 = 大気のベイク済み画像の資源::try_new(&確保係, 条件.解像度, 条件.シェーダー)?;
@@ -58,7 +58,7 @@ fn 環境で焼く(環境: &ウィンドウなし実行GPU環境, 条件: &焼�
 
 fn 一式で焼く(
     環境: &ウィンドウなし実行GPU環境, 一式: &大気のベイク済み画像の資源, 条件: &焼く条件<'_>, 確保係: &crate::vulkan::allocator::GPU資源の確保係<'_>
-) -> Result<大気のベイク済み画像の読み戻し, レンダラーエラー> {
+) -> Result<大気のベイク済み画像の読み戻し, レンダラーError> {
     let device = 環境.device();
     let スロット = フレームスロット添字::先頭();
     一式.媒体を書き込む(device, スロット, 条件.媒体)?;

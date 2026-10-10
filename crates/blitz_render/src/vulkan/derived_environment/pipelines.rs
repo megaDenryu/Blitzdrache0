@@ -7,7 +7,7 @@
 use super::descriptors::派生表現のディスクリプタ三点;
 use super::inputs::粗さの即時定数のバイト数;
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::{即時定数の枠, 生成パイプライン};
 
@@ -25,7 +25,7 @@ pub(super) struct 派生表現のパイプライン三点 {
 }
 
 impl 派生表現のパイプライン三点 {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &派生表現のディスクリプタ三点, シェーダー: &派生表現のシェーダー<'_>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, ディスクリプタ: &派生表現のディスクリプタ三点, シェーダー: &派生表現のシェーダー<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 拡散照度 = 生成パイプライン::try_new(確保係, ディスクリプタ.拡散照度.レイアウトのハンドル(), 即時定数の枠::無し, シェーダー.拡散照度.コード())?;
         let 鏡面畳込み = match 生成パイプライン::try_new(確保係, ディスクリプタ.鏡面畳込み.レイアウトのハンドル(), 即時定数の枠::バイト数(粗さの即時定数のバイト数), シェーダー.鏡面畳込み.コード())

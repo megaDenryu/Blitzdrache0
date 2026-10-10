@@ -24,7 +24,7 @@ pub(crate) use bound_resource::結ぶ現物;
 pub(crate) use set_layout::宣言から作ったセットレイアウト;
 pub(crate) use write_target::宣言どおりに結ぶ書き込み先;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 /// 束縛1本の宣言。番号・記述子の種別・その束縛を読むシェーダーの段の3つで1つの契約になる。
 pub(crate) type 束縛1本の宣言 = (束縛番号, vk::DescriptorType, vk::ShaderStageFlags);
@@ -40,7 +40,7 @@ impl<const 本数: usize> 宣言した束縛List<本数> {
     }
 
     /// この宣言そのものをセットレイアウトとして確保する。以降の割り当ても書き込みも、返るレイアウトから始まる。
-    pub(crate) fn セットレイアウトを確保する(&self, device: &ash::Device) -> Result<宣言から作ったセットレイアウト<本数>, レンダラーエラー> {
+    pub(crate) fn セットレイアウトを確保する(&self, device: &ash::Device) -> Result<宣言から作ったセットレイアウト<本数>, レンダラーError> {
         宣言から作ったセットレイアウト::確保する(device, *self)
     }
 

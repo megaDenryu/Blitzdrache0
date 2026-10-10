@@ -15,11 +15,11 @@ use crate::lighting_input::光強度;
 
 use super::cutoff_threshold::打ち切りの閾値;
 use super::influence_radius::影響半径;
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 use super::point_light_radiance::距離の二乗へ足す微小量;
 
 /// 強度が閾値に対して小さすぎて正の半径が立たないときは、影響半径の生成が拒む。
-pub fn calc強度と打ち切りの閾値から推奨の影響半径(強度: 光強度, 閾値: 打ち切りの閾値) -> Result<影響半径, クラスタ多光源入力エラー> {
+pub fn calc強度と打ち切りの閾値から推奨の影響半径(強度: 光強度, 閾値: 打ち切りの閾値) -> Result<影響半径, クラスタ多光源入力Error> {
     let 半径の二乗 = 強度.値() / 閾値.値() - 距離の二乗へ足す微小量;
     影響半径::try_new(メートル::new(半径の二乗.sqrt()))
 }

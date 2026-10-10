@@ -13,7 +13,7 @@ use super::draw_execute::prepare::描画準備;
 use super::presentation::取得済み提示;
 use super::reconstruct::中間画像を合わせた矩形;
 use super::レンダラー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::提示の寸法とシーンを描く矩形;
 use crate::frame_input::フレーム描画入力;
 use crate::vulkan;
@@ -30,7 +30,7 @@ impl レンダラー {
         入力: &フレーム描画入力<'_>,
         読み戻し要求: Option<読み戻し対象>,
         矩形: 中間画像を合わせた矩形,
-    ) -> Result<(bool, vulkan::frame::記録の実績), レンダラーエラー> {
+    ) -> Result<(bool, vulkan::frame::記録の実績), レンダラーError> {
         let フレーム添字 = 準備.スロット資源.スロット;
         // UIの処理位置を持たない構成はUIのパスを積まないため、UIの入力を組まない。組むと、待っているUIテクスチャの部分の書き換えを写したまま積まずに失う。
         let ui描画 = 入力.ui描画.as_ref().filter(|_| self.フレーム構成.含むか(crate::frame_composition::フレームの処理位置::UI));

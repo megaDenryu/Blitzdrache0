@@ -15,7 +15,7 @@ use thiserror::Error;
 use super::visible_pass::可視パス;
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum 可視ID列エラー {
+pub enum 可視ID列Error {
     #[error("可視ID区間が範囲外である: 開始{開始}、可視ID列の長さ{列の長さ}")]
     区間が範囲外 { 開始: usize, 列の長さ: usize }, // 可視個体選択が指す区間が、同じフレームで渡された可視ID列の外を指した。
 

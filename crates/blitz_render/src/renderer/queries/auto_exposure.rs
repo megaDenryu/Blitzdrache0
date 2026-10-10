@@ -5,13 +5,13 @@
 //! (`参照: _doc/設計/放射輝度問い合わせ階層.md`「GPU配線の契約」)。
 
 use crate::auto_exposure::自動露出の観測;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::renderer::レンダラー;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 impl レンダラー {
     /// ポスト処理を組まない構成では自動露出の資源そのものが無いため、値が無いことをそのまま返す。
-    pub fn 自動露出の観測を読み戻す(&self) -> Result<Option<自動露出の観測>, レンダラーエラー> {
+    pub fn 自動露出の観測を読み戻す(&self) -> Result<Option<自動露出の観測>, レンダラーError> {
         self.環境.gpuの全作業完了を待つ()?;
         let 確保係 = self.環境.資源の確保係を貸す();
         self.シーンの描画寸法の中間画像.自動露出の観測を読み戻す(ステージング経由の転送係::new(&確保係, &self.転送環境))

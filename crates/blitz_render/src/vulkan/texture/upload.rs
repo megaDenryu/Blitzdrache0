@@ -9,7 +9,7 @@ use std::borrow::Cow;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::texture_material::テクスチャ素材;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
@@ -19,7 +19,7 @@ use crate::vulkan::command_sink::積み込みを開始したコマンドバッ�
 
 pub(super) fn 素材の縮小段を画像へ転送する(
     転送係: ステージング経由の転送係<'_>, image: vk::Image, 素材: &テクスチャ素材, 縮小段数: u32, 積み方: 縮小段の積み方
-) -> Result<(), レンダラーエラー> {
+) -> Result<(), レンダラーError> {
     let 転送するバイト列 = 段を1本のバイト列へ束ねる(素材.段ごとのバイト列());
     let ステージング = 転送係.確保係().ホスト可視バッファを確保して書き込む(&転送するバイト列, vk::BufferUsageFlags::TRANSFER_SRC)?;
 
@@ -40,7 +40,7 @@ fn 段を1本のバイト列へ束ねる(段ごとのバイト列: &[Vec<u8>]) -
 
 fn 積み込んで送信する(
     転送環境: &転送実行環境, ステージングバッファ: vk::Buffer, image: vk::Image, 素材: &テクスチャ素材, 縮小段数: u32, 積み方: 縮小段の積み方
-) -> Result<(), レンダラーエラー> {
+) -> Result<(), レンダラーError> {
     let 一時 = 転送環境.転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     barrier::全レベルを転送先レイアウトへ切り替える(積み先, image, 縮小段数);

@@ -10,7 +10,7 @@ mod word_readback;
 use ash::vk;
 
 use super::転送実行環境;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -42,7 +42,7 @@ impl<'借用> ステージング経由の転送係<'借用> {
 
     /// ホスト側のバイト列と同じ長さのデバイスローカルバッファを確保し、ステージングを経由して中身を書き込む
     /// (判断20: 頂点/インデックス共通の転送基盤)。
-    pub(crate) fn データからデバイスローカルバッファを確保する(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーエラー> {
+    pub(crate) fn データからデバイスローカルバッファを確保する(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーError> {
         let ステージング = self.確保係.ホスト可視バッファを確保して書き込む(データ, vk::BufferUsageFlags::TRANSFER_SRC)?;
         let バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("転送データ長がu64に収まらない"));
         let 転送先 = match self.確保係.デバイスローカルバッファを確保する(バイト数, 用途 | vk::BufferUsageFlags::TRANSFER_DST) {
@@ -63,7 +63,7 @@ impl<'借用> ステージング経由の転送係<'借用> {
     }
 
     /// 前提: コピー長は送り元と受け皿の確保長以下である。
-    fn バッファ間をコピーする(&self, 元: vk::Buffer, 先: vk::Buffer, バイト数: u64) -> Result<(), レンダラーエラー> {
+    fn バッファ間をコピーする(&self, 元: vk::Buffer, 先: vk::Buffer, バイト数: u64) -> Result<(), レンダラーError> {
         let 一時 = self.転送環境.転送コマンドを積み始める()?;
         let 領域 = [vk::BufferCopy::default().size(バイト数)];
         // 安全性: command_bufferは積み込み開始済みで、コピー長は前提により両バッファの確保長以下である。

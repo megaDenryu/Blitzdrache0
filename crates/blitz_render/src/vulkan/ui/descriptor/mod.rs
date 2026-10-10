@@ -16,7 +16,7 @@ mod 補間ごとのサンプラーの定義;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 use 補間ごとのサンプラーの定義::補間ごとのサンプラー;
@@ -34,7 +34,7 @@ pub(crate) struct UIテクスチャのディスクリプタ資源 {
 }
 
 impl UIテクスチャのディスクリプタ資源 {
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let サンプラー = 補間ごとのサンプラー::確保する(確保係)?;
         let layout = match 束縛の宣言.セットレイアウトを確保する(device) {
@@ -79,7 +79,7 @@ impl UIテクスチャのディスクリプタ資源 {
     }
 }
 
-fn uiテクスチャのディスクリプタプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーエラー> {
+fn uiテクスチャのディスクリプタプールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 束縛の宣言.プールの内訳(最大テクスチャ数);
     let create_info = vk::DescriptorPoolCreateInfo::default()
         .flags(vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET)

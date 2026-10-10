@@ -11,13 +11,13 @@ use super::history_state::履歴の状態;
 use super::images::時間再構成の画像組;
 use super::pipeline::時間再構成のパイプライン;
 use super::時間再構成の資源;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::temporal_reconstruction::{時間再構成のシェーダー, 時間再構成の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) fn 組み上げる(
     確保係: &GPU資源の確保係<'_>, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画像組: 時間再構成の画像組
-) -> Result<時間再構成の資源, レンダラーエラー> {
+) -> Result<時間再構成の資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 標本器 = match 確保係.線形サンプラーを作る() {
         Ok(標本器) => 標本器,

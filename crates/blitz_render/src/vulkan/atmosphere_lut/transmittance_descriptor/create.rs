@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::透過率ディスクリプタ;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::atmosphere_lut::descriptor_common;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
@@ -16,7 +16,7 @@ const 宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
 
 pub(super) fn 透過率ディスクリプタを生成する(
     device: &ash::Device, シェーダー定数一覧: [vk::Buffer; 進行中フレーム数], 書き込み先: vk::ImageView
-) -> Result<透過率ディスクリプタ, レンダラーエラー> {
+) -> Result<透過率ディスクリプタ, レンダラーError> {
     let layout = レイアウトを作る(device)?;
     let pool = match プールを作る(device) {
         Ok(pool) => pool,
@@ -40,11 +40,11 @@ pub(super) fn 透過率ディスクリプタを生成する(
     Ok(透過率ディスクリプタ { layout, pool, set一覧 })
 }
 
-fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーエラー> {
+fn レイアウトを作る(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<2>, レンダラーError> {
     宣言.セットレイアウトを確保する(device)
 }
 
-fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーエラー> {
+fn プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let セット数 = descriptor_common::セット数();
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);

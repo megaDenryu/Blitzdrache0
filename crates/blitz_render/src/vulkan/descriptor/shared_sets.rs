@@ -12,7 +12,7 @@ mod create;
 use ash::vk;
 
 use super::シーンセットレイアウト;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::frame::記録の計器;
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::vulkan::uniform::フレームシェーダー定数;
@@ -35,7 +35,7 @@ pub(crate) struct 共有ディスクリプタセット {
 }
 
 impl 共有ディスクリプタセット {
-    pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト, シェーダー定数: &フレームシェーダー定数) -> Result<Self, レンダラーError> {
         create::共有ディスクリプタセットを生成する(device, レイアウト, シェーダー定数)
     }
 

@@ -10,7 +10,7 @@
 //! 表そのものの正しさは`cargo xtask derived-environment`が別に見ている。
 //! 参照: `_doc/設計/放射輝度問い合わせ階層.md`「3-Icの消費式と実装段割り」
 
-use super::analytic_input_error::遠方環境の解析入力エラー;
+use super::analytic_input_error::遠方環境の解析入力Error;
 
 /// 遠方環境の立方体画像へ与える一様な放射輝度と、一緒に与える反射率積分表の2成分。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -20,10 +20,10 @@ pub struct 遠方環境の焼かせる解析入力 {
 }
 
 impl 遠方環境の焼かせる解析入力 {
-    pub fn try_new(一様な放射輝度: [f32; 3], 反射率積分表: [f32; 2]) -> Result<Self, 遠方環境の解析入力エラー> {
+    pub fn try_new(一様な放射輝度: [f32; 3], 反射率積分表: [f32; 2]) -> Result<Self, 遠方環境の解析入力Error> {
         let 妥当 = 有限で非負か(&一様な放射輝度) && 有限で非負か(&反射率積分表);
         if !妥当 {
-            return Err(遠方環境の解析入力エラー::値域外);
+            return Err(遠方環境の解析入力Error::値域外);
         }
         Ok(Self { 一様な放射輝度, 反射率積分表 })
     }

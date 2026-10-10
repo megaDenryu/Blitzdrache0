@@ -5,7 +5,7 @@ use ash::vk;
 use super::super::cpu_timing::CPU区間時計;
 use super::super::presentation::取得済み提示;
 use super::super::レンダラー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::frame::取得結果;
 
 /// 提示状態へ反映する前の取得の事実。反映は`実行する`が行う。
@@ -15,7 +15,7 @@ enum 取得結末 {
 }
 
 /// `cpu区間時計`は、CPU区間を計る3Dの描画だけが渡す。UIだけの描画は時計を持たない。
-pub(super) fn 実行する(レンダラー: &mut レンダラー, 取得セマフォ: vk::Semaphore, cpu区間時計: Option<&mut CPU区間時計>) -> Result<Option<取得済み提示>, レンダラーエラー> {
+pub(super) fn 実行する(レンダラー: &mut レンダラー, 取得セマフォ: vk::Semaphore, cpu区間時計: Option<&mut CPU区間時計>) -> Result<Option<取得済み提示>, レンダラーError> {
     let 結末 = 取得して束ねる(レンダラー, 取得セマフォ)?;
     if let Some(時計) = cpu区間時計 {
         時計.画像取得を終了する();
@@ -37,7 +37,7 @@ pub(super) fn 実行する(レンダラー: &mut レンダラー, 取得セマ�
 
 /// 通行証のもとで画像を取得し、取得できたらその添字ぶんのハンドルを読み出す。
 /// 通行証を得られない状態は呼び出し元が描画可能を確かめた後であるため到達しないが、到達不能を型で示せないため再構築へ倒す。
-fn 取得して束ねる(レンダラー: &レンダラー, 取得セマフォ: vk::Semaphore) -> Result<取得結末, レンダラーエラー> {
+fn 取得して束ねる(レンダラー: &レンダラー, 取得セマフォ: vk::Semaphore) -> Result<取得結末, レンダラーError> {
     let Some(許可) = レンダラー.提示.描画許可() else {
         return Ok(取得結末::再構築へ);
     };

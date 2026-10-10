@@ -9,7 +9,7 @@ mod fixed_function;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -29,7 +29,7 @@ impl 全画面パスのパイプライン {
         シェーダー: &シェーダー一式,
         画素段エントリ名: &std::ffi::CStr,
         プッシュ定数バイト数: u32,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 頂点モジュール = 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード())?;
         let 画素段モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.画素段コード()) {
@@ -52,7 +52,7 @@ impl 全画面パスのパイプライン {
     }
 
     /// `create_graphics_pipelines`の生成結果から組を作り、失敗していたらレイアウトをその場で片付ける。ブレンドや深度の要否が違う全画面パス(空中遠近合成・時間再構成)も、失敗時の後始末は同じであるためこの口を通る。
-    pub(crate) fn 生成結果から取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 生成結果から取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<Self, レンダラーError> {
         match 生成結果 {
             Ok(一覧) => {
                 let Some(&handle) = 一覧.first() else {

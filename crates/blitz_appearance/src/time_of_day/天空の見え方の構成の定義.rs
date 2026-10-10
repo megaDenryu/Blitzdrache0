@@ -13,7 +13,7 @@
 use blitz_engine::sky::世界の空の宣言;
 use blitz_engine::time::{世界時刻, 時間倍率};
 use blitz_render::auto_exposure::自動露出の設定;
-use blitz_render::indirect_lighting::{照明問い合わせ契約, 間接照明契約エラー};
+use blitz_render::indirect_lighting::{照明問い合わせ契約, 間接照明契約Error};
 use blitz_render::{ライティング入力, 空入力};
 
 use super::reproduction_condition::空の再現条件;
@@ -28,7 +28,7 @@ pub(crate) struct 天空の見え方の構成 {
 
 impl 天空の見え方の構成 {
     // 世界の間接照明の方式が大気の媒体を要るのに、空の宣言が空なしで媒体を持たない場合は型付きの失敗になる。
-    pub(crate) fn try_new(方式: 空と照明と露出の方式) -> Result<Self, 間接照明契約エラー> {
+    pub(crate) fn try_new(方式: 空と照明と露出の方式) -> Result<Self, 間接照明契約Error> {
         let 大気媒体あり = matches!(方式.空の宣言(), 世界の空の宣言::空あり { .. });
         Ok(Self {
             照明問い合わせ契約: 方式.間接照明の方式().to照明問い合わせ契約(大気媒体あり)?,

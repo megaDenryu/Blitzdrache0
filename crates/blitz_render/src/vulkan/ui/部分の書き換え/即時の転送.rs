@@ -11,7 +11,7 @@ use ash::vk;
 use super::待っている部分の書き換えの定義::待っている部分の書き換え;
 use super::部分の転送のバリア;
 use super::部分の転送の定義::{UIテクスチャの部分の転送, 部分の転送を順に積む};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::ui_texture_id::UIテクスチャID;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::transfer::ステージング経由の転送係;
@@ -21,7 +21,7 @@ use crate::vulkan::ui::registry::登録したUIテクスチャ;
 /// 前提: どの書き換えも表に登録のあるテクスチャを名指し、その寸法の内側に収まる。
 pub(crate) fn 書き換えの並びをその場で写す(
     転送係: ステージング経由の転送係<'_>, 一覧: &[待っている部分の書き換え], 表: &HashMap<UIテクスチャID, 登録したUIテクスチャ>
-) -> Result<(), レンダラーエラー> {
+) -> Result<(), レンダラーError> {
     let 画素: Vec<u8> = 一覧.iter().flat_map(|書き換え| 書き換え.画素().iter().copied()).collect();
     let ステージング = 転送係.確保係().ホスト可視バッファを確保して書き込む(&画素, vk::BufferUsageFlags::TRANSFER_SRC)?;
     let 転送一覧 = UIテクスチャの部分の転送::書き換えの並びから組む(一覧, ステージング.バッファのハンドル(), 表);
@@ -31,7 +31,7 @@ pub(crate) fn 書き換えの並びをその場で写す(
 }
 
 // 書く画像ごとに読み取り専用から転送先へ切り替え、転送を順に積み、読み取り専用へ戻して送信し、完了を待つ。
-fn 一時のコマンドバッファで写す(転送係: ステージング経由の転送係<'_>, 転送一覧: &[UIテクスチャの部分の転送]) -> Result<(), レンダラーエラー> {
+fn 一時のコマンドバッファで写す(転送係: ステージング経由の転送係<'_>, 転送一覧: &[UIテクスチャの部分の転送]) -> Result<(), レンダラーError> {
     let 画像一覧: Vec<vk::Image> = 転送一覧.iter().map(UIテクスチャの部分の転送::画像).collect();
     let mut 書く画像: Vec<vk::Image> = 画像一覧.clone();
     書く画像.sort_unstable();

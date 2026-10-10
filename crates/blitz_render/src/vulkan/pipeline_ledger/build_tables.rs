@@ -7,7 +7,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::pipeline::色パスの深度状態;
@@ -20,7 +20,7 @@ use super::required_keys;
 
 pub(super) type 三族の表 = (パイプライン記載表<vk::Pipeline>, パイプライン記載表<vk::Pipeline>, パイプライン記載表<vk::Pipeline>);
 
-pub(super) fn 三族の表を構築する(確保係: &GPU資源の確保係<'_>, レイアウト: &材質描画族のレイアウト, シェーダー: &シェーダー束, 成分: &台帳の成分) -> Result<三族の表, レンダラーエラー> {
+pub(super) fn 三族の表を構築する(確保係: &GPU資源の確保係<'_>, レイアウト: &材質描画族のレイアウト, シェーダー: &シェーダー束, 成分: &台帳の成分) -> Result<三族の表, レンダラーError> {
     let device = 確保係.論理デバイス();
     let シーンの画素段 = シェーダー.シーン.束縛レイアウトで選ぶ(成分.シーンの照明束縛);
     let mut シーン供給元 = デバイスパイプライン供給元::new(確保係, 材質描画族のシェーダー::シーン(シーンの画素段), レイアウト);

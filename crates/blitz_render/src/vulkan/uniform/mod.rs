@@ -25,7 +25,7 @@ mod sky_write_order_tests;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -42,7 +42,7 @@ pub(crate) struct フレームシェーダー定数 {
 }
 
 impl フレームシェーダー定数 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         create::フレームシェーダー定数を生成する(確保係)
     }
 
@@ -58,15 +58,15 @@ impl フレームシェーダー定数 {
         self.空パス.フレームスロットのバッファ(フレーム添字)
     }
 
-    pub(crate) fn ビュー定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &ビュー定数内容) -> Result<(), レンダラーエラー> {
+    pub(crate) fn ビュー定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &ビュー定数内容) -> Result<(), レンダラーError> {
         self.ビュー.書き込む(device, フレーム添字, &view_bytes::toバイト列(内容))
     }
 
-    pub(crate) fn 多段影の定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &多段影定数内容) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 多段影の定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &多段影定数内容) -> Result<(), レンダラーError> {
         self.多段影.書き込む(device, フレーム添字, &cascade_bytes::toバイト列(内容))
     }
 
-    pub(crate) fn 空パスの定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &空パス定数内容) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 空パスの定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &空パス定数内容) -> Result<(), レンダラーError> {
         self.空パス.書き込む(device, フレーム添字, &sky_bytes::toバイト列(内容))
     }
 

@@ -7,7 +7,7 @@
 use ash::vk;
 
 use super::GPU資源の確保係;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -30,7 +30,7 @@ impl フレーム記録のコマンド一式 {
 }
 
 impl GPU資源の確保係<'_> {
-    pub(crate) fn フレーム記録のコマンド一式を確保する(&self, キューファミリ添字: u32) -> Result<フレーム記録のコマンド一式, レンダラーエラー> {
+    pub(crate) fn フレーム記録のコマンド一式を確保する(&self, キューファミリ添字: u32) -> Result<フレーム記録のコマンド一式, レンダラーError> {
         let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
         // 安全性: deviceは生成済みで有効。キューファミリ添字は選定済みの正当な値。
         let command_pool = unsafe { self.device.create_command_pool(&プール生成情報, None)? };
@@ -45,7 +45,7 @@ impl GPU資源の確保係<'_> {
         }
     }
 
-    fn 進行中フレーム数ぶんのコマンドバッファを割り当てる(&self, command_pool: vk::CommandPool) -> Result<[vk::CommandBuffer; 進行中フレーム数], レンダラーエラー> {
+    fn 進行中フレーム数ぶんのコマンドバッファを割り当てる(&self, command_pool: vk::CommandPool) -> Result<[vk::CommandBuffer; 進行中フレーム数], レンダラーError> {
         let 割当数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
         let 割当情報 = vk::CommandBufferAllocateInfo::default().command_pool(command_pool).level(vk::CommandBufferLevel::PRIMARY).command_buffer_count(割当数);
         // 安全性: command_poolは直前に生成済みで、このスコープの唯一の所有者はこの確保係である。

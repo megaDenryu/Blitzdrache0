@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::{空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
@@ -23,7 +23,7 @@ impl 空中遠近合成資源 {
     /// ディスクリプタを先に作る。パイプラインレイアウトがそのディスクリプタセットレイアウトを要るためである。
     pub(super) fn try_new(
         確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, 束縛先: &空中遠近合成の束縛先, シェーダー: &シェーダー一式
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let ディスクリプタ = 空中遠近合成ディスクリプタ::try_new(確保係, 束縛先)?;
         let レイアウト一覧 = [ビューとパスのセットのレイアウト, ディスクリプタ.レイアウトのハンドル()];

@@ -4,9 +4,9 @@
 use ash::vk;
 
 use super::UIパイプライン;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
-pub(super) fn パイプラインを取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<UIパイプライン, レンダラーエラー> {
+pub(super) fn パイプラインを取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<UIパイプライン, レンダラーError> {
     match 生成結果 {
         Ok(一覧) => {
             let Some(&handle) = 一覧.first() else {

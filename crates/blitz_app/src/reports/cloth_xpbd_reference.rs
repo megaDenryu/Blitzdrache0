@@ -9,12 +9,12 @@ mod lines;
 mod stiffness;
 
 use blitz_render::cloth_material::布の読み戻し;
-use blitz_render::レンダラーエラー;
+use blitz_render::レンダラーError;
 
 use crate::app::cloth_reference::布の参照比較;
 use crate::cli::参照比較の題材の形;
 
-pub(crate) fn 参照比較を表示する(比較: &布の参照比較, 読み戻し: Option<Result<Option<布の読み戻し>, レンダラーエラー>>) {
+pub(crate) fn 参照比較を表示する(比較: &布の参照比較, 読み戻し: Option<Result<Option<布の読み戻し>, レンダラーError>>) {
     lines::題材を出す(比較);
     let 読み戻し = match 読み戻し {
         Some(Ok(Some(読み戻し))) => 読み戻し,

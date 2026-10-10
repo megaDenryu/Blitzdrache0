@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」
 
 use super::capability_table;
-use super::error::材質能力エラー;
+use super::error::材質能力Error;
 use super::shading_model::シェーディングモデル種別;
 use super::surface_state::表面描画状態;
 use super::variant_key::材質変種キー;
@@ -32,7 +32,7 @@ impl 材質の3軸 {
 
     /// 3軸を正規化済みの材質変種キーへ写す唯一の工程。特徴集合はこの正規化で必ず畳まれる軸であり、
     /// 8通りのどれも同じキーへ写る(理由は`capability_table`の冒頭にある)。
-    pub(crate) fn 変種キーへ正規化する(self) -> Result<材質変種キー, 材質能力エラー> {
+    pub(crate) fn 変種キーへ正規化する(self) -> Result<材質変種キー, 材質能力Error> {
         capability_table::モデルと表面描画状態から変種キーを参照する(self.モデル, self.表面描画状態)
     }
 }

@@ -15,7 +15,7 @@ use draw_pipeline::粒子描画パイプライン;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::particle_material::粒子素材;
 use crate::particle_shader_set::粒子シェーダー;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -40,7 +40,7 @@ impl 粒子リソース {
         シェーダー定数: &フレームシェーダー定数,
         シェーダー: &粒子シェーダー,
         素材: &粒子素材,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let 確保係 = 転送係.確保係();
         let バッファ = 粒子バッファ::try_new(転送係, 素材)?;

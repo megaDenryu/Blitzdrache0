@@ -6,7 +6,7 @@ use ash::vk;
 
 use super::finish;
 use super::粒子描画パイプライン;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
@@ -19,7 +19,7 @@ pub(super) fn 粒子描画パイプラインを組み立てる(
     ディスクリプタlayout: vk::DescriptorSetLayout,
     頂点モジュール: vk::ShaderModule,
     画素段モジュール: vk::ShaderModule,
-) -> Result<粒子描画パイプライン, レンダラーエラー> {
+) -> Result<粒子描画パイプライン, レンダラーError> {
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名),
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(画素段エントリ名),

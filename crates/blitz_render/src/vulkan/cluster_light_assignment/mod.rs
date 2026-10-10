@@ -20,7 +20,7 @@ use ash::vk;
 
 use crate::clustered_lighting::クラスタ格子の分割数;
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::照明問い合わせのバッファ組;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -43,7 +43,7 @@ pub(crate) struct クラスタ選別の資源 {
 
 impl クラスタ選別の資源 {
     /// 呼び出しタイミング: レンダラー生成時の1回だけ。照明問い合わせ資源束が組み上がった後に呼ぶ。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, シェーダー: &コンピュートシェーダー, バッファ組一覧: &[照明問い合わせのバッファ組]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, シェーダー: &コンピュートシェーダー, バッファ組一覧: &[照明問い合わせのバッファ組]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let ディスクリプタ = descriptor::クラスタ選別のディスクリプタ::try_new(device, バッファ組一覧)?;
         let パイプライン = match pipeline::クラスタ選別のパイプライン::try_new(確保係, ディスクリプタ.レイアウトのハンドル(), シェーダー) {

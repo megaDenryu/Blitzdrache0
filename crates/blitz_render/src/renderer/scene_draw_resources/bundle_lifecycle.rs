@@ -13,7 +13,7 @@ use super::chunk_draw_resources::チャンク描画資源;
 use super::create::束追加材料;
 use super::シーン描画資源;
 use crate::draw_bundle_id::描画束ID;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::render_object_material::描画対象素材;
 use crate::renderer::描画対象に付けたスキンと布の定義::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -23,7 +23,7 @@ pub(in crate::renderer) use pending_bundle::破棄待ち束;
 
 impl シーン描画資源 {
     /// 注意: 同じIDの束を解除せずに追加するのは呼び出し元のバグである。上書きを許すと旧い束のGPU資源を辿れなくなり漏れるため、回復可能な失敗ではなく破られた不変条件として扱う。
-    pub(in crate::renderer) fn 束を追加する(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーエラー> {
+    pub(in crate::renderer) fn 束を追加する(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーError> {
         assert!(!self.チャンク一覧.iter().any(|束| 束.id() == id), "同じ束ID{}を解除せずに二重追加した", id.番号を返す());
         let 束 = チャンク描画資源::try_new(確保係, 材料, id, 描画対象一覧)?;
         self.チャンク一覧.push(束);

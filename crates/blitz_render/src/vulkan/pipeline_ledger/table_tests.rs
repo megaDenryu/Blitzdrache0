@@ -10,7 +10,7 @@ mod reload_tests;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::material_variant::材質変種キー;
 use crate::vulkan::pipeline::色パスの深度状態;
 
@@ -47,10 +47,10 @@ impl 数える供給元 {
 impl パイプライン供給元 for 数える供給元 {
     type 実体 = u32;
 
-    fn 生成する(&mut self, _キー: パイプラインキー) -> Result<u32, レンダラーエラー> {
+    fn 生成する(&mut self, _キー: パイプラインキー) -> Result<u32, レンダラーError> {
         self.生成回数 += 1;
         if self.失敗させる回 == Some(self.生成回数) {
-            return Err(crate::error::生成要求不一致エラー::粒子入力不一致.into());
+            return Err(crate::error::生成要求不一致Error::粒子入力不一致.into());
         }
         Ok(self.生成回数)
     }

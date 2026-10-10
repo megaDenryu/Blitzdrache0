@@ -9,7 +9,7 @@
 use super::描画シーン素材;
 use crate::cloth_material::布素材;
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 生成要求不一致エラー, 頂点の書き換えError};
+use crate::error::{レンダラーError, 生成要求不一致Error, 頂点の書き換えError};
 use crate::frame_composition::フレームの処理位置;
 use crate::skin_mesh::スキンメッシュ素材;
 
@@ -32,16 +32,16 @@ impl<素材> 描画対象へ付ける素材<素材> {
 impl 描画シーン素材 {
     /// この素材の1つの描画対象へスキンを付ける。範囲外の描画対象、2つ目のスキン、頂点を書き換えると宣言した描画対象、
     /// 属性数が対象の最詳細段の頂点数と違うスキンを拒む。
-    pub fn スキンを付ける(&mut self, 描画対象の添字: 描画対象の添字, 素材: スキンメッシュ素材) -> Result<(), レンダラーエラー> {
+    pub fn スキンを付ける(&mut self, 描画対象の添字: 描画対象の添字, 素材: スキンメッシュ素材) -> Result<(), レンダラーError> {
         let 頂点数 = self.check付ける描画対象(描画対象の添字)?.最詳細段の頂点一覧().len();
         if self.スキン.is_some() {
-            return Err(生成要求不一致エラー::スキンは1つまで.into());
+            return Err(生成要求不一致Error::スキンは1つまで.into());
         }
         if self.頂点を書き換えると宣言してあるか(描画対象の添字) {
             return Err(頂点の書き換えError::スキンを付けた描画対象への宣言(描画対象の添字.並び順を返す()).into());
         }
         if 素材.属性一覧().len() != 頂点数 {
-            return Err(生成要求不一致エラー::スキン属性数不一致 {
+            return Err(生成要求不一致Error::スキン属性数不一致 {
                 属性数: 素材.属性一覧().len(), 頂点数
             }
             .into());
@@ -52,10 +52,10 @@ impl 描画シーン素材 {
 
     /// この素材の1つの描画対象へ布を付ける。範囲外の描画対象と2つ目の布を拒む。動く目標を持つ布へ同じ描画対象のスキンが
     /// 付いているかは、束を追加するときにスキニングの資源と一緒に確かめる。
-    pub fn 布を付ける(&mut self, 描画対象の添字: 描画対象の添字, 素材: 布素材) -> Result<(), レンダラーエラー> {
+    pub fn 布を付ける(&mut self, 描画対象の添字: 描画対象の添字, 素材: 布素材) -> Result<(), レンダラーError> {
         self.check付ける描画対象(描画対象の添字)?;
         if self.布.is_some() {
-            return Err(生成要求不一致エラー::布は1つまで.into());
+            return Err(生成要求不一致Error::布は1つまで.into());
         }
         self.布 = Some(描画対象へ付ける素材 { 描画対象の添字, 素材 });
         Ok(())
@@ -76,11 +76,11 @@ impl 描画シーン素材 {
         スキン.into_iter().chain(布)
     }
 
-    fn check付ける描画対象(&self, 描画対象の添字: 描画対象の添字) -> Result<&crate::render_object_material::描画対象素材, レンダラーエラー> {
-        let 範囲外 = 生成要求不一致エラー::付ける描画対象が素材の範囲外 {
+    fn check付ける描画対象(&self, 描画対象の添字: 描画対象の添字) -> Result<&crate::render_object_material::描画対象素材, レンダラーError> {
+        let 範囲外 = 生成要求不一致Error::付ける描画対象が素材の範囲外 {
             描画対象添字: 描画対象の添字.並び順を返す(),
             描画対象数: self.描画対象一覧.len(),
         };
-        self.描画対象一覧.get(描画対象の添字.並び順を返す()).ok_or(レンダラーエラー::from(範囲外))
+        self.描画対象一覧.get(描画対象の添字.並び順を返す()).ok_or(レンダラーError::from(範囲外))
     }
 }

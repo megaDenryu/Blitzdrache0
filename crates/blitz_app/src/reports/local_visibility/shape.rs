@@ -10,7 +10,7 @@
 //! 段差の奥行きの差0.6メートルは遮蔽半径0.5メートルの内側であり、凹面の底から縁までの落差も同じ尺度に収めてある。
 
 use blitz_math::{メートル, 逆メートル};
-use blitz_render::local_visibility::{合成深度の場面, 局所可視性エラー};
+use blitz_render::local_visibility::{合成深度の場面, 局所可視性Error};
 
 /// 検収が名指しできる形。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -33,7 +33,7 @@ impl 合成深度の形 {
     }
 
     /// この形の場面。寸法の値域はCPU正本の生成の入口が確かめる。
-    pub(crate) fn try_into合成深度の場面(self) -> Result<合成深度の場面, 局所可視性エラー> {
+    pub(crate) fn try_into合成深度の場面(self) -> Result<合成深度の場面, 局所可視性Error> {
         match self {
             Self::平面 => 合成深度の場面::平面(メートル::new(3.0), 0.5),
             Self::段差 => 合成深度の場面::段差(メートル::new(3.0), メートル::new(3.6), 段差の境界の横位置),

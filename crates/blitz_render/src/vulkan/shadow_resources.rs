@@ -8,7 +8,7 @@ use super::point_light_shadow_map::点光源の影の立方体配列;
 use super::shadow_map::シャドウマップ;
 use super::tracked_device::GPUデバイス;
 use crate::cascade::影の一辺解像度;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 /// 生成時に1度だけ確保する影の資源の組。
@@ -19,7 +19,7 @@ pub(crate) struct 影の資源の組 {
 
 impl 影の資源の組 {
     /// 呼ばれるのはレンダラー生成時の1回だけである。点光源の影の確保に失敗したら多段影のぶんをその場で破棄する。
-    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, 影の一辺: 影の一辺解像度) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn 確保する(確保係: &GPU資源の確保係<'_>, 影の一辺: 影の一辺解像度) -> Result<Self, レンダラーError> {
         let 多段影 = シャドウマップ::try_new(確保係, 影の一辺)?;
         match 点光源の影の立方体配列::try_new(確保係) {
             Ok(点光源の影) => Ok(Self { 多段影, 点光源の影 }),

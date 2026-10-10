@@ -12,8 +12,8 @@
 mod lamp_row;
 
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
-use blitz_render::clustered_lighting::クラスタ多光源入力エラー;
-use blitz_render::{ライティング入力, ライティング入力エラー, 光強度, 光色, 局所光源列, 影の落ち方, 影入力, 影正射影範囲, 方向光入力, 環境光係数};
+use blitz_render::clustered_lighting::クラスタ多光源入力Error;
+use blitz_render::{ライティング入力, ライティング入力Error, 光強度, 光色, 局所光源列, 影の落ち方, 影入力, 影正射影範囲, 方向光入力, 環境光係数};
 
 use crate::cli::{局所光の件数の起動指定, 影を落とす灯の件数の起動指定, 起動引数の解析Error};
 
@@ -68,10 +68,10 @@ fn 影の範囲を作る() -> 影正射影範囲 {
     ))
 }
 
-fn 確定値<T>(結果: Result<T, ライティング入力エラー>) -> T {
+fn 確定値<T>(結果: Result<T, ライティング入力Error>) -> T {
     結果.unwrap_or_else(|誤り| panic!("屋内の多光源の検収世界のライティングの設定の定数が不正だった: {誤り}"))
 }
 
-fn クラスタ多光源の確定値<T>(結果: Result<T, クラスタ多光源入力エラー>) -> T {
+fn クラスタ多光源の確定値<T>(結果: Result<T, クラスタ多光源入力Error>) -> T {
     結果.unwrap_or_else(|誤り| panic!("屋内の多光源の検収世界の影響半径が不正だった: {誤り}"))
 }

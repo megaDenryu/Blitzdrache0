@@ -9,7 +9,7 @@ use ash::vk;
 
 use super::布バッファ;
 use crate::cloth_material::布素材;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::巻き戻せる確保の台帳;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -20,7 +20,7 @@ const セル容量: u64 = 8;
 const 曲げ拘束1件のダミーのバイト数: usize = 24;
 
 impl 布バッファ {
-    pub(in crate::vulkan::cloth) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &布素材) -> Result<Self, レンダラーエラー> {
+    pub(in crate::vulkan::cloth) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &布素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let mut 台帳 = 巻き戻せる確保の台帳::始める(確保係);
         let 粒子数 = u64::from(素材.粒子数);

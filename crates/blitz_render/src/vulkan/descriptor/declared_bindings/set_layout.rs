@@ -9,7 +9,7 @@
 use ash::vk;
 
 use super::{宣言から割り当てたセット, 宣言した束縛List};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::sync::進行中フレーム数;
 
 pub(crate) struct 宣言から作ったセットレイアウト<const 本数: usize> {
@@ -18,7 +18,7 @@ pub(crate) struct 宣言から作ったセットレイアウト<const 本数: us
 }
 
 impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> {
-    pub(super) fn 確保する(device: &ash::Device, 宣言: 宣言した束縛List<本数>) -> Result<Self, レンダラーエラー> {
+    pub(super) fn 確保する(device: &ash::Device, 宣言: 宣言した束縛List<本数>) -> Result<Self, レンダラーError> {
         let 束縛一覧 = 宣言.セットレイアウトの宣言();
         let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧);
         // 安全性: deviceは生成済みで有効。create_infoは本メソッド内で構築した値のみを参照する。
@@ -33,7 +33,7 @@ impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> 
 
     /// このレイアウトのセットを、呼び出し元が用意したプールから要求の数だけ取り出す。
     /// 前提: プールはこの宣言の`プールの内訳`で数えた容量を持つ。足りなければ割り当てが型付きの失敗として返る。
-    pub(crate) fn プールからセットを割り当てる(&self, device: &ash::Device, pool: vk::DescriptorPool, セット数: usize) -> Result<Vec<宣言から割り当てたセット<本数>>, レンダラーエラー> {
+    pub(crate) fn プールからセットを割り当てる(&self, device: &ash::Device, pool: vk::DescriptorPool, セット数: usize) -> Result<Vec<宣言から割り当てたセット<本数>>, レンダラーError> {
         if セット数 == 0 {
             return Ok(Vec::new());
         }
@@ -53,7 +53,7 @@ impl<const 本数: usize> 宣言から作ったセットレイアウト<本数> 
         &self,
         device: &ash::Device,
         pool: vk::DescriptorPool,
-    ) -> Result<[宣言から割り当てたセット<本数>; 進行中フレーム数], レンダラーエラー> {
+    ) -> Result<[宣言から割り当てたセット<本数>; 進行中フレーム数], レンダラーError> {
         let 一覧 = self.プールからセットを割り当てる(device, pool, 進行中フレーム数)?;
         match <[宣言から割り当てたセット<本数>; 進行中フレーム数]>::try_from(一覧) {
             Ok(組) => Ok(組),

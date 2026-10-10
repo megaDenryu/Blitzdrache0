@@ -7,13 +7,13 @@
 use super::candidate::選定候補;
 use super::candidate_fixture::候補;
 use super::choose::選ぶ;
-use crate::error::{ディスクリプタ索引機能項目, デバイス要件エラー};
+use crate::error::{ディスクリプタ索引機能項目, デバイス要件Error};
 use crate::vulkan::descriptor_indexing::ディスクリプタ索引機能;
 
 fn 不足内訳を取り出す(候補一覧: &[選定候補]) -> Vec<(String, Vec<ディスクリプタ索引機能項目>)> {
     match 選ぶ(候補一覧) {
         Ok(添字) => panic!("失敗するはずの候補一覧で添字{添字}が選ばれた"),
-        Err(デバイス要件エラー::ディスクリプタ索引機能不足(内訳一覧)) => 内訳一覧.iter().map(|内訳| (内訳.機材名().to_string(), 内訳.不足一覧().to_vec())).collect(),
+        Err(デバイス要件Error::ディスクリプタ索引機能不足(内訳一覧)) => 内訳一覧.iter().map(|内訳| (内訳.機材名().to_string(), 内訳.不足一覧().to_vec())).collect(),
         Err(誤り) => panic!("候補別の不足以外のエラーが返った: {誤り}"),
     }
 }
@@ -57,7 +57,7 @@ fn 全候補が索引の機能を欠くと候補別の不足を報告する() {
 
 #[test]
 fn 基礎要件を満たす候補が無ければ適合物理デバイスなしになる() {
-    assert!(matches!(選ぶ(&[]), Err(デバイス要件エラー::適合物理デバイスなし)));
+    assert!(matches!(選ぶ(&[]), Err(デバイス要件Error::適合物理デバイスなし)));
 }
 
 #[test]

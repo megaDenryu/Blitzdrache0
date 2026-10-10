@@ -16,7 +16,7 @@ pub(crate) use input::局所可視性描画入力;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::local_visibility::{局所可視性のシェーダー, 局所可視性の描画設定};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -32,7 +32,7 @@ pub(crate) struct 局所可視性の資源 {
 impl 局所可視性の資源 {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &局所可視性のシェーダー, 描画設定: 局所可視性の描画設定, 画面: 画面の入力
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 画像組 = images::局所可視度の画像組::try_new(確保係, 画面.寸法)?;
         let 一式 = 組み上げる(確保係, シェーダー, 描画設定, 画像組)?;
@@ -66,7 +66,7 @@ pub(crate) struct 画面の入力 {
 /// 確保済みの画像組へディスクリプタとパイプラインを足す。失敗したら受け取った画像組まで片付ける。
 fn 組み上げる(
     確保係: &GPU資源の確保係<'_>, シェーダー: &局所可視性のシェーダー, 描画設定: 局所可視性の描画設定, 画像組: images::局所可視度の画像組
-) -> Result<局所可視性の資源, レンダラーエラー> {
+) -> Result<局所可視性の資源, レンダラーError> {
     let device = 確保係.論理デバイス();
     let ディスクリプタ = match descriptor::局所可視性のディスクリプタ::try_new(device) {
         Ok(ディスクリプタ) => ディスクリプタ,

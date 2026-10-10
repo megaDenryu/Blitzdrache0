@@ -8,7 +8,7 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 use crate::vulkan::material_table::generation::資源表世代;
 use crate::vulkan::material_table::generation_build::資源表世代を構築する;
 use crate::vulkan::material_table::generation_id::資源表世代ID;
@@ -64,5 +64,5 @@ fn 旧世代で解決した参照を新世代は受け取らない() {
     let 新世代 = 世代を作る(&mut 供給元, 2, 0.75);
     let 旧参照 = 旧世代.解決する(大域材質ID::new(1)).unwrap();
     let 誤り = 新世代.描画へ渡す解決(旧参照).expect_err("旧世代の参照は新世代では通らない");
-    assert!(matches!(誤り, 材質資源表エラー::異世代の混在 { 参照の世代: 1, 束縛する世代: 2 }));
+    assert!(matches!(誤り, 材質資源表Error::異世代の混在 { 参照の世代: 1, 束縛する世代: 2 }));
 }

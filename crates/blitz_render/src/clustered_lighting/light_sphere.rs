@@ -7,7 +7,7 @@
 use blitz_math::{ビュー, 位置};
 
 use super::influence_radius::影響半径;
-use super::input_error::クラスタ多光源入力エラー;
+use super::input_error::クラスタ多光源入力Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 局所光の影響範囲の球 {
@@ -16,10 +16,10 @@ pub struct 局所光の影響範囲の球 {
 }
 
 impl 局所光の影響範囲の球 {
-    pub fn try_new(中心: 位置<ビュー>, 半径: 影響半径) -> Result<Self, クラスタ多光源入力エラー> {
+    pub fn try_new(中心: 位置<ビュー>, 半径: 影響半径) -> Result<Self, クラスタ多光源入力Error> {
         let 成分 = [中心.x().値(), 中心.y().値(), 中心.z().値()];
         if 成分.iter().any(|値| !値.is_finite()) {
-            return Err(クラスタ多光源入力エラー::光の中心位置不正(成分));
+            return Err(クラスタ多光源入力Error::光の中心位置不正(成分));
         }
         Ok(Self { 中心, 半径 })
     }

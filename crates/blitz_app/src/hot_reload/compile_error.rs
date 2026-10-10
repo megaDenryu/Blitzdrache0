@@ -21,5 +21,5 @@ pub(crate) enum シェーダーの再コンパイルError {
     コンパイル結果を読めない { 誤り: std::io::Error },
 
     #[error("契約別のシーン描画シェーダーを組み立てられない: {0}")]
-    描画シェーダー束が組めない(#[from] blitz_render::シェーダー一式エラー),
+    描画シェーダー束が組めない(#[from] blitz_render::シェーダーError),
 }

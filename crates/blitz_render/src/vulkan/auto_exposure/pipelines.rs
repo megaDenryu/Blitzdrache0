@@ -7,7 +7,7 @@ use ash::vk;
 
 use super::descriptor::自動露出のディスクリプタ;
 use crate::compute_shader::コンピュートシェーダー;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(crate) struct 自動露出のパイプライン {
@@ -20,7 +20,7 @@ pub(crate) struct 自動露出のパイプライン {
 impl 自動露出のパイプライン {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, ディスクリプタ: &自動露出のディスクリプタ, 集計シェーダー: &コンピュートシェーダー, 導出シェーダー: &コンピュートシェーダー
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 集計レイアウト = layout::集計のレイアウトを作る(device, ディスクリプタ.レイアウトのハンドル())?;
         match 集計パイプラインと導出レイアウトと導出パイプラインを作る(確保係, ディスクリプタ, 集計シェーダー, 導出シェーダー, 集計レイアウト) {
@@ -52,7 +52,7 @@ fn 集計パイプラインと導出レイアウトと導出パイプライン�
     集計シェーダー: &コンピュートシェーダー,
     導出シェーダー: &コンピュートシェーダー,
     集計レイアウト: vk::PipelineLayout,
-) -> Result<(vk::Pipeline, vk::Pipeline, vk::PipelineLayout), レンダラーエラー> {
+) -> Result<(vk::Pipeline, vk::Pipeline, vk::PipelineLayout), レンダラーError> {
     let device = 確保係.論理デバイス();
     let 集計 = 確保係.コンピュートパイプラインを生成する(集計レイアウト, 集計シェーダー.コード(), c"computeMain")?;
     let 導出レイアウト = match layout::導出のレイアウトを作る(device, ディスクリプタ.レイアウトのハンドル()) {

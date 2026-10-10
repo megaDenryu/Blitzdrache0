@@ -5,14 +5,14 @@ use ash::vk;
 
 use super::content::個体変換内容;
 use super::{bytes, 動く個体の変換バッファ};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 impl 動く個体の変換バッファ {
     /// 注意: `動く個体添字一覧`の各添字が`内容一覧`の範囲内であることは`描画シーン素材`が束の読込より前に確かめている。
     /// 範囲外へ到達したらその検査が破れているためpanicで止める。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 内容一覧: &[個体変換内容], 動く個体添字一覧: &[u32]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 内容一覧: &[個体変換内容], 動く個体添字一覧: &[u32]) -> Result<Self, レンダラーError> {
         let mut 初期列 = Vec::with_capacity(内容一覧.len() * bytes::バイト長);
         for 内容 in 内容一覧 {
             初期列.extend_from_slice(&bytes::toバイト列(内容));

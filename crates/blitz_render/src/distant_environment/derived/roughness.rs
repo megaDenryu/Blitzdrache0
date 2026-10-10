@@ -4,7 +4,7 @@
 //! 従わなければならないためである。二乗を掛ける場所が2箇所へ散ると、片方だけ規約を変えたときに
 //! 畳み込んだ画像と積分表が別の粗さを表す。
 
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 
 /// 表面の粗さ。0が完全な鏡面、1が最も拡散した反射である。
 /// 不変条件: 有限かつ0以上1以下である。
@@ -14,9 +14,9 @@ pub struct 粗さ {
 }
 
 impl 粗さ {
-    pub fn try_new(値: f32) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(値: f32) -> Result<Self, 派生表現Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(派生表現エラー::値域外("粗さ", 値));
+            return Err(派生表現Error::値域外("粗さ", 値));
         }
         Ok(Self { 値 })
     }

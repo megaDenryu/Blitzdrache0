@@ -5,14 +5,14 @@
 use ash::vk;
 
 use super::{binding, 大気のベイク済み画像標本の束縛先, 大気のベイク済み画像標本ディスクリプタ};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 
 pub(super) fn 大気のベイク済み画像標本ディスクリプタを生成する(
     確保係: &GPU資源の確保係<'_>,
     束縛先: &大気のベイク済み画像標本の束縛先,
-) -> Result<大気のベイク済み画像標本ディスクリプタ, レンダラーエラー> {
+) -> Result<大気のベイク済み画像標本ディスクリプタ, レンダラーError> {
     let device = 確保係.論理デバイス();
     let sampler = 確保係.線形サンプラーを作る()?;
     let layout = match binding::レイアウトを作る(device) {
@@ -41,7 +41,7 @@ pub(super) fn 大気のベイク済み画像標本ディスクリプタを生成
     Ok(大気のベイク済み画像標本ディスクリプタ { layout, pool, sampler, set一覧 })
 }
 
-fn サンプラーを片付けて返す(device: &ash::Device, sampler: vk::Sampler, 誤り: レンダラーエラー) -> レンダラーエラー {
+fn サンプラーを片付けて返す(device: &ash::Device, sampler: vk::Sampler, 誤り: レンダラーError) -> レンダラーError {
     // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
     unsafe { device.destroy_sampler(sampler, None) };
     誤り

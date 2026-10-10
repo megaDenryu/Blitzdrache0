@@ -8,7 +8,7 @@ pub enum 表示の据え付けError {
     ウィンドウ生成失敗(#[from] winit::error::OsError),
     /// レンダラーが生成またはUIテクスチャの反映に失敗した。
     #[error("レンダラーの生成・描画に失敗した: {0}")]
-    レンダラー失敗(#[from] blitz_render::レンダラーエラー),
+    レンダラー失敗(#[from] blitz_render::レンダラーError),
     /// 埋め込みシェーダーを組み立てられなかった。
     #[error(transparent)]
     埋め込みシェーダーの組み立て失敗(#[from] crate::埋め込みシェーダーの組み立ての定義::埋め込みシェーダーの組み立てError),

@@ -11,7 +11,7 @@ use thiserror::Error;
 use super::grid_division::クラスタ格子の分割数;
 
 #[derive(Debug, Clone, Copy, Error, PartialEq)]
-pub enum クラスタ多光源入力エラー {
+pub enum クラスタ多光源入力Error {
     #[error("影響半径は有限かつ正でなければならない: {0}")]
     影響半径不正(f32),
     #[error("打ち切りの閾値は有限かつ正でなければならない: {0}")]

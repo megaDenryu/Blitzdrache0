@@ -5,7 +5,7 @@
 //! シェーダーの分岐の誤りで未定義アクセスになるためである。無効な添字を放置する設計を採らない根拠でもある。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「材質レコードとテクスチャ台帳」
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 use crate::vulkan::material_table::generation_record::世代内材質レコード;
 use crate::vulkan::material_table::material_id::大域材質ID;
 use crate::vulkan::material_table::texture_role::材質テクスチャ役割;
@@ -14,10 +14,10 @@ use super::fallback_slots::正準の既定テクスチャの解決;
 
 pub(super) fn check梱包した材質レコードの整合(
     材質id: 大域材質ID, レコード: &世代内材質レコード, 正準の既定テクスチャ: &正準の既定テクスチャの解決
-) -> Result<(), 材質資源表エラー> {
+) -> Result<(), 材質資源表Error> {
     for 係数 in レコード.全係数() {
         if !係数.is_finite() || !(0.0..=1.0).contains(&係数) {
-            return Err(材質資源表エラー::係数の範囲外 { 材質id: 材質id.値(), 係数 });
+            return Err(材質資源表Error::係数の範囲外 { 材質id: 材質id.値(), 係数 });
         }
     }
     for 役割 in 材質テクスチャ役割::全役割 {
@@ -25,7 +25,7 @@ pub(super) fn check梱包した材質レコードの整合(
         let 実際のスロット = レコード.スロット(役割);
         let 解決済みか = 実際のスロット != 既定テクスチャのスロット;
         if レコード.特徴集合().役割を持つか(役割) != 解決済みか {
-            return Err(材質資源表エラー::特徴ビットとスロットの不整合 { 材質id: 材質id.値() });
+            return Err(材質資源表Error::特徴ビットとスロットの不整合 { 材質id: 材質id.値() });
         }
     }
     Ok(())

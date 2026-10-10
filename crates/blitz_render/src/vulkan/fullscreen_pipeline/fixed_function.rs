@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::全画面パスのパイプライン;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 #[allow(clippy::too_many_arguments)]
 pub(super) fn 全画面パスのパイプラインを組み立てる(
@@ -16,7 +16,7 @@ pub(super) fn 全画面パスのパイプラインを組み立てる(
     画素段モジュール: vk::ShaderModule,
     画素段エントリ名: &std::ffi::CStr,
     プッシュ定数バイト数: u32,
-) -> Result<全画面パスのパイプライン, レンダラーエラー> {
+) -> Result<全画面パスのパイプライン, レンダラーError> {
     let ステージ一覧 = [
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名),
         vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(画素段モジュール).name(画素段エントリ名),

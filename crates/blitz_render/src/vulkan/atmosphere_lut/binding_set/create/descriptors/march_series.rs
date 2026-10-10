@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::base_resources::大気のベイク済み画像の基盤資源;
 use crate::vulkan::atmosphere_lut::march_descriptor::{経路生成の束縛先, 経路生成ディスクリプタ};
@@ -17,7 +17,7 @@ pub(super) fn 経路生成を順に作る<const 個数: usize>(
     基盤: &大気のベイク済み画像の基盤資源,
     シェーダー定数一覧: &[vk::Buffer; 進行中フレーム数],
     書き込み先一覧: [vk::ImageView; 個数],
-) -> Result<[経路生成ディスクリプタ; 個数], レンダラーエラー> {
+) -> Result<[経路生成ディスクリプタ; 個数], レンダラーError> {
     let device = 確保係.論理デバイス();
     let mut 作った: Vec<経路生成ディスクリプタ> = Vec::with_capacity(書き込み先一覧.len());
     for 書き込み先ビュー in 書き込み先一覧 {

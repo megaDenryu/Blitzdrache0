@@ -5,7 +5,7 @@
 
 use blitz_math::メートル;
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 
 /// 遮蔽の標本を置く半球の半径。
 /// 不変条件: 有限かつ正である。
@@ -15,9 +15,9 @@ pub struct 遮蔽半径 {
 }
 
 impl 遮蔽半径 {
-    pub fn try_new(長さ: メートル) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(長さ: メートル) -> Result<Self, 局所可視性Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
-            return Err(局所可視性エラー::値域外("遮蔽半径", 長さ.値()));
+            return Err(局所可視性Error::値域外("遮蔽半径", 長さ.値()));
         }
         Ok(Self { 長さ })
     }

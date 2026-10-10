@@ -9,7 +9,7 @@
 use blitz_math::メートル;
 
 use super::depth_image::{深度の消去値, 深度画像};
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::image_size::画像の寸法;
 use super::projection::射影の復元;
 use super::scene_intersection::形と視線の交わりの奥行き;
@@ -17,7 +17,7 @@ use super::synthetic_scene::合成深度の場面;
 use super::view_position::画素中心の正規化装置座標;
 
 /// 形が作る深度画像。
-pub fn 合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 射影の復元) -> Result<深度画像, 局所可視性エラー> {
+pub fn 合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 射影の復元) -> Result<深度画像, 局所可視性Error> {
     let mut 深度一覧 = Vec::with_capacity(寸法.画素数());
     for 縦 in 0..寸法.高さ() {
         for 横 in 0..寸法.幅() {

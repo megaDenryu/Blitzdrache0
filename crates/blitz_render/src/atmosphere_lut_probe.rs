@@ -6,7 +6,7 @@
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「検証」
 
 use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::validation_counter::検証層の状況;
 use crate::vulkan::atmosphere_lut;
@@ -63,7 +63,7 @@ pub fn 大気のベイク済み画像をgpuで焼いて読み戻す(
     スカイビュー条件: スカイビュー観測条件,
     空中遠近条件: 空中遠近観測条件,
     シェーダー: &大気のベイク済み画像のシェーダー,
-) -> Result<大気のベイク済み画像の読み戻し, レンダラーエラー> {
+) -> Result<大気のベイク済み画像の読み戻し, レンダラーError> {
     let (読み戻し, 検証) = atmosphere_lut::大気のベイク済み画像をgpuで焼いて読み戻す(atmosphere_lut::焼く条件 {
         媒体,
         解像度,

@@ -2,13 +2,13 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
 use crate::提示の方式の定義::提示の方式;
 
-pub(super) fn 形式を選ぶ(候補一覧: &[vk::SurfaceFormatKHR]) -> Result<vk::SurfaceFormatKHR, レンダラーエラー> {
+pub(super) fn 形式を選ぶ(候補一覧: &[vk::SurfaceFormatKHR]) -> Result<vk::SurfaceFormatKHR, レンダラーError> {
     let 優先形式 = 候補一覧.iter().find(|形式| 形式.format == vk::Format::B8G8R8A8_SRGB && 形式.color_space == vk::ColorSpaceKHR::SRGB_NONLINEAR);
-    優先形式.or_else(|| 候補一覧.first()).copied().ok_or(レンダラーエラー::サーフェス形式なし)
+    優先形式.or_else(|| 候補一覧.first()).copied().ok_or(レンダラーError::サーフェス形式なし)
 }
 
 pub(super) fn calc寸法(能力: &vk::SurfaceCapabilitiesKHR, 要求寸法: ウィンドウ寸法) -> vk::Extent2D {

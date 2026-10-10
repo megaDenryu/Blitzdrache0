@@ -7,7 +7,7 @@
 use super::{スキンと布の資源, 付けたスキン, 付けた布, 描画対象に付けたスキンと布};
 use crate::cloth_material::布素材;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
-use crate::error::{レンダラーエラー, 布エラー, 生成要求不一致エラー};
+use crate::error::{レンダラーError, 布Error, 生成要求不一致Error};
 use crate::frame_composition::フレーム構成;
 use crate::render_scene_material::描画シーン素材;
 use crate::vulkan;
@@ -25,13 +25,13 @@ pub(in crate::renderer) struct 付ける資源の材料<'a> {
 impl 描画対象に付けたスキンと布 {
     // 描画シーン素材が付けたスキンと布の資源を作る。付けていない素材からは何も作らない。
     // フレーム構成に処理位置が無い素材と、既に付けたものに重なる2つ目のスキンと布を、資源を作る前に拒む。
-    pub(in crate::renderer) fn 描画シーン素材から作る(&self, 材料: 付ける資源の材料<'_>, 描画束の番号: 描画束ID, 素材: &描画シーン素材) -> Result<スキンと布の資源, レンダラーエラー> {
+    pub(in crate::renderer) fn 描画シーン素材から作る(&self, 材料: 付ける資源の材料<'_>, 描画束の番号: 描画束ID, 素材: &描画シーン素材) -> Result<スキンと布の資源, レンダラーError> {
         crate::renderer::generate::checkフレーム構成が素材の要る処理位置を持つか(材料.構成, 素材.付けた素材が要る処理位置())?;
         if 素材.付けるスキン().is_some() && self.付けたもの.スキン().is_some() {
-            return Err(生成要求不一致エラー::スキンは1つまで.into());
+            return Err(生成要求不一致Error::スキンは1つまで.into());
         }
         if 素材.付ける布().is_some() && self.付けたもの.布().is_some() {
-            return Err(生成要求不一致エラー::布は1つまで.into());
+            return Err(生成要求不一致Error::布は1つまで.into());
         }
         let スキン = self.スキンを作る(材料.転送係, 描画束の番号, 素材)?;
         let Some(付ける) = 素材.付ける布() else {
@@ -51,7 +51,7 @@ impl 描画対象に付けたスキンと布 {
         }
     }
 
-    fn スキンを作る(&self, 転送係: ステージング経由の転送係<'_>, 描画束の番号: 描画束ID, 素材: &描画シーン素材) -> Result<Option<付けたスキン>, レンダラーエラー> {
+    fn スキンを作る(&self, 転送係: ステージング経由の転送係<'_>, 描画束の番号: 描画束ID, 素材: &描画シーン素材) -> Result<Option<付けたスキン>, レンダラーError> {
         let Some(付ける) = 素材.付けるスキン() else {
             return Ok(None);
         };
@@ -65,16 +65,16 @@ impl 描画対象に付けたスキンと布 {
     // 動く目標を持たない吊るし布(判断56)はスキンを要らない。動く目標を持つ布(マント)は同じ描画対象のスキンを要り、添字を検証する。
     fn 布を作る(
         &self, 転送係: ステージング経由の転送係<'_>, セットレイアウト: &シーンセットレイアウト, 素材: &布素材, スキニング: Option<&スキニングの資源>
-    ) -> Result<vulkan::cloth::布の資源, レンダラーエラー> {
+    ) -> Result<vulkan::cloth::布の資源, レンダラーError> {
         let スキン済み頂点バッファ = if 素材.目標の更新対応一覧.is_empty() {
             None
         } else {
             let Some(スキニング) = スキニング else {
-                return Err(布エラー::スキン必須.into());
+                return Err(布Error::スキン必須.into());
             };
             for 対応 in &素材.目標の更新対応一覧 {
                 if !対応.スキン頂点添字.頂点数の範囲内か(スキニング.頂点数) {
-                    return Err(布エラー::アタッチ先範囲外 {
+                    return Err(布Error::アタッチ先範囲外 {
                         添字: 対応.スキン頂点添字,
                         頂点数: スキニング.頂点数,
                     }

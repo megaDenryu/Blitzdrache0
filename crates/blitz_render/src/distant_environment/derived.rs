@@ -41,7 +41,7 @@ pub use cube_texel_lookup::{calc向きから立方体テクセル, 立方体テ�
 pub use diffuse_irradiance::{拡散照度のテクセル値, 拡散照度の標本数, 拡散照度を焼く};
 pub use diffuse_resolution::拡散照度の解像度;
 pub use environment_content::遠方環境の内容;
-pub use error::派生表現エラー;
+pub use error::派生表現Error;
 pub use hammersley::calcハンマーズリー標本;
 pub use mip_level::粗さ段;
 pub use roughness::粗さ;

@@ -9,7 +9,7 @@ mod assemble;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -19,7 +19,7 @@ pub(super) fn 深度プリパスのパイプラインを生成する(
     標本数: vk::SampleCountFlags,
     layout: vk::PipelineLayout,
     シェーダー: &シェーダー一式,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 頂点モジュール = 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード())?;
     let 結果 = assemble::深度プリパスの固定機能を組み立てる(device, 深度形式, 標本数, layout, 頂点モジュール);

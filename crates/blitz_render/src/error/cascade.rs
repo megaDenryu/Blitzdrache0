@@ -6,12 +6,12 @@
 
 use thiserror::Error;
 
-use crate::lighting_input::ライティング入力エラー;
+use crate::lighting_input::ライティング入力Error;
 
 #[derive(Debug, Error)]
-pub enum 多段エラー {
+pub enum 多段Error {
     #[error("多段の組み立てが失敗した(カメラ視錐台の退化・正射影の値の不正): {0}")]
-    構築失敗(#[from] ライティング入力エラー),
+    構築失敗(#[from] ライティング入力Error),
 
     #[error("多段設定のシャドウマップ一辺{設定}が確保済み資源の一辺{資源}と一致しない")]
     一辺解像度不一致 { 設定: u32, 資源: u32 },

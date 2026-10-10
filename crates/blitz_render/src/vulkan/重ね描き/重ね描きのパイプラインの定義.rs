@@ -9,7 +9,7 @@ mod 固定機能の組み立て;
 use ash::vk;
 
 use super::重ね描きのプッシュ定数の定義::プッシュ定数のバイト長;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -20,7 +20,7 @@ pub(super) struct 重ね描きのパイプライン {
 }
 
 impl 重ね描きのパイプライン {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let layout = レイアウトを作る(device, 深度のレイアウト)?;
         let 頂点モジュール = match 確保係.シェーダーモジュールを生成する(シェーダー.頂点コード()) {
@@ -70,7 +70,7 @@ impl 重ね描きのパイプライン {
     }
 }
 
-fn レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーエラー> {
+fn レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::DescriptorSetLayout) -> Result<vk::PipelineLayout, レンダラーError> {
     let バイト長 = u32::try_from(プッシュ定数のバイト長).unwrap_or_else(|_| panic!("重ね描きのプッシュ定数のバイト長がu32に収まらない"));
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT).offset(0).size(バイト長)];
     let セットのレイアウト一覧 = [深度のレイアウト];
@@ -80,7 +80,7 @@ fn レイアウトを作る(device: &ash::Device, 深度のレイアウト: vk::
 }
 
 /// 線と三角形の順に2本を作る。どちらかが失敗したら、作れた方を片付けてからエラーを返す。
-fn パイプラインの組を作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2]) -> Result<[vk::Pipeline; 2], レンダラーエラー> {
+fn パイプラインの組を作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2]) -> Result<[vk::Pipeline; 2], レンダラーError> {
     let 線 = 固定機能の組み立て::描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::LINE_LIST)?;
     match 固定機能の組み立て::描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::TRIANGLE_LIST) {
         Ok(三角形) => Ok([線, 三角形]),

@@ -8,7 +8,7 @@
 
 use super::cube_side::立方体画像の一辺;
 use super::cube_texel_lookup::{calc向きから立方体テクセル, 立方体テクセルの通し番号};
-use super::error::派生表現エラー;
+use super::error::派生表現Error;
 use crate::cube_image::立方体の面;
 
 /// 遠方環境の全テクセル。並びは面(層番号の順)が最も外、次に縦、横が最も速い。
@@ -20,15 +20,15 @@ pub struct 遠方環境の内容 {
 }
 
 impl 遠方環境の内容 {
-    pub fn try_new(面の一辺: 立方体画像の一辺, テクセル一覧: Vec<[f64; 3]>) -> Result<Self, 派生表現エラー> {
+    pub fn try_new(面の一辺: 立方体画像の一辺, テクセル一覧: Vec<[f64; 3]>) -> Result<Self, 派生表現Error> {
         let 期待 = 面の一辺.全テクセル数();
         if テクセル一覧.len() != 期待 {
-            return Err(派生表現エラー::要素数不一致("遠方環境の内容", 期待, テクセル一覧.len()));
+            return Err(派生表現Error::要素数不一致("遠方環境の内容", 期待, テクセル一覧.len()));
         }
         for テクセル in &テクセル一覧 {
             for 値 in テクセル {
                 if !値.is_finite() || *値 < 0.0 {
-                    return Err(派生表現エラー::値域外("遠方環境の内容の放射輝度", 値を狭める(*値)));
+                    return Err(派生表現Error::値域外("遠方環境の内容の放射輝度", 値を狭める(*値)));
                 }
             }
         }
@@ -54,7 +54,7 @@ impl 遠方環境の内容 {
     /// GPUの画像が実際に保つ値へ丸めた同じ内容。画素形式が半精度であるため、ホストが与えた倍精度の値は
     /// GPUへ載る時点で丸められる。畳み込みの正本にこの丸めた内容を入れることで、CPUとGPUの差から
     /// 入力の丸めが消え、残る差が写しの誤りだけになる。
-    pub fn 半精度へ丸める(&self) -> Result<Self, 派生表現エラー> {
+    pub fn 半精度へ丸める(&self) -> Result<Self, 派生表現Error> {
         let 丸めた = self.テクセル一覧.iter().map(|テクセル| テクセル.map(crate::numeric::half_precision::倍精度を半精度へ丸める)).collect();
         Self::try_new(self.面の一辺, 丸めた)
     }

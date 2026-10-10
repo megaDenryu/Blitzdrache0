@@ -8,7 +8,7 @@ use ash::vk;
 
 pub(crate) use image_index::スワップチェーン画像添字;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
 use crate::提示の方式の定義::提示の方式;
 
@@ -32,7 +32,7 @@ impl スワップチェーン {
         要求寸法: ウィンドウ寸法,
         旧スワップチェーン: vk::SwapchainKHR,
         提示の方式: 提示の方式,
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         create::スワップチェーンを確保する(物理デバイス, device, surface_loader, surface, swapchain_loader, 要求寸法, 旧スワップチェーン, 提示の方式)
     }
 

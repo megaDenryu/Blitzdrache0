@@ -8,7 +8,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum パイプライン台帳エラー {
+pub enum パイプライン台帳Error {
     #[error("パイプラインキー{記述}は台帳に無い(起動時の必要キー集合の数え上げが足りていない)")]
     未知のキー { 記述: String },
 

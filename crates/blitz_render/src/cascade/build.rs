@@ -11,7 +11,7 @@ use super::resolution::影の一辺解像度;
 use super::settings::多段設定;
 use super::texel_density::影の解像度密度;
 use super::{bounding, ortho, snap, split, 距離区分数};
-use crate::lighting_input::{ライティング入力エラー, 影入力, 方向光入力};
+use crate::lighting_input::{ライティング入力Error, 影入力, 方向光入力};
 
 pub(crate) fn 多段を組み立てる(
     方向光: 方向光入力,
@@ -19,13 +19,13 @@ pub(crate) fn 多段を組み立てる(
     カメラ大域原点: 大域ワールド位置,
     カメラ相対ビュー射影: 変換<ワールド, クリップ>,
     設定: 多段設定,
-) -> Result<多段, ライティング入力エラー> {
+) -> Result<多段, ライティング入力Error> {
     let 零 = メートル::new(0.0);
-    let 視錐台 = カメラ視錐台::復元する(カメラ相対ビュー射影).ok_or(ライティング入力エラー::多段視錐台不正)?;
+    let 視錐台 = カメラ視錐台::復元する(カメラ相対ビュー射影).ok_or(ライティング入力Error::多段視錐台不正)?;
     let 軸 = 視錐台.軸();
     let 遠深度 = if 設定.最大影距離() < 軸.遠深度 { 設定.最大影距離() } else { 軸.遠深度 };
     if 遠深度.値() <= 軸.近深度.値() {
-        return Err(ライティング入力エラー::多段視錐台不正);
+        return Err(ライティング入力Error::多段視錐台不正);
     }
     let 分割 = split::視錐台の深度区間を距離区分へ分割する(軸.近深度, 遠深度, 設定);
     let 解像度 = 設定.解像度();

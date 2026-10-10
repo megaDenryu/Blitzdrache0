@@ -16,13 +16,13 @@ use material_resolve::calc材質スロットから大域材質idと世代内材�
 
 use super::object_entry::描画対象の材料;
 use super::描画発行受け皿;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::visible_instance_selection::{可視パス, 段別描画範囲};
 use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力};
 use crate::vulkan::relative_anchor::カメラ相対の基準原点;
 use crate::vulkan::scene_draw_constants::シーン描画定数;
 
-pub(super) fn 積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>, 段番号: usize, 範囲: 段別描画範囲, 相対の基準原点: カメラ相対の基準原点) -> Result<(), レンダラーエラー> {
+pub(super) fn 積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>, 段番号: usize, 範囲: 段別描画範囲, 相対の基準原点: カメラ相対の基準原点) -> Result<(), レンダラーError> {
     if 範囲.個体数() == 0 {
         return Ok(());
     }

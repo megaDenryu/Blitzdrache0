@@ -8,7 +8,7 @@ mod finish;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_set::シェーダー一式;
 use crate::vulkan::allocator::GPU資源の確保係;
 
@@ -24,7 +24,7 @@ impl 空パイプライン {
     /// set1は大気のベイク済み画像を参照するレイアウトである。
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         create::空パイプラインを生成する(確保係, カラー形式, 深度形式, ディスクリプタlayout一覧, シェーダー)
     }
 

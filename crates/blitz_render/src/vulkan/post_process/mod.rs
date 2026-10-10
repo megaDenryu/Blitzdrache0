@@ -14,7 +14,7 @@ pub(crate) use inputs::ポスト描画入力;
 use ash::vk;
 
 use crate::auto_exposure::自動露出の設定;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::auto_exposure::自動露出の資源;
 use crate::vulkan::bloom::光のにじみの資源;
@@ -35,7 +35,7 @@ pub(crate) struct ポスト処理の資源 {
 impl ポスト処理の資源 {
     pub(crate) fn try_new(
         転送係: ステージング経由の転送係<'_>, スワップチェーン画像形式: vk::Format, 寸法: vk::Extent2D, シェーダー: &シェーダー束, 自動露出の設定: 自動露出の設定
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         create::生成する(create::生成材料 {
             転送係,
             スワップチェーン画像形式,
@@ -46,7 +46,7 @@ impl ポスト処理の資源 {
     }
 
     /// GPU上の自動露出の中身を検収へ渡す。前提: 呼び出し元がGPUの全作業完了を待ってから呼ぶ。
-    pub(crate) fn 自動露出の観測を読み戻す(&self, 転送係: ステージング経由の転送係<'_>) -> Result<crate::auto_exposure::自動露出の観測, レンダラーエラー> {
+    pub(crate) fn 自動露出の観測を読み戻す(&self, 転送係: ステージング経由の転送係<'_>) -> Result<crate::auto_exposure::自動露出の観測, レンダラーError> {
         self.自動露出.観測を読み戻す(転送係)
     }
 

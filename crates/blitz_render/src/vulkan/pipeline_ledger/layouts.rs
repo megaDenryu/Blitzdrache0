@@ -10,7 +10,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::pipeline::パイプラインレイアウト;
@@ -24,7 +24,7 @@ pub(crate) struct 材質描画族のレイアウト {
 
 impl 材質描画族のレイアウト {
     /// 呼ばれるのはレンダラー生成時の1回だけである。シャドウの生成に失敗したらシーンのぶんをその場で破棄する。
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セット: &シーンセットレイアウト) -> Result<Self, レンダラーエラー> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セット: &シーンセットレイアウト) -> Result<Self, レンダラーError> {
         let シーン = パイプラインレイアウト::確保する(確保係, &セット.シーンの並び(), シーン描画定数::プッシュ定数範囲())?;
         let シャドウ = match パイプラインレイアウト::確保する(確保係, &セット.シャドウの並び(), シャドウ描画定数::プッシュ定数範囲()) {
             Ok(レイアウト) => レイアウト,

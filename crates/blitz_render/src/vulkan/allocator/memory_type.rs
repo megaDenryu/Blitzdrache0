@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 /// ホストから書けることを求めるか、GPUからの読み書きの速さだけを求めるかの区分。
 #[derive(Clone, Copy)]
@@ -13,10 +13,10 @@ pub(super) enum メモリの置き場 {
 }
 
 impl メモリの置き場 {
-    pub(super) fn 適合する型の添字を選ぶ(self, プロパティ一覧: &vk::PhysicalDeviceMemoryProperties, 要求メモリ型ビット: u32) -> Result<u32, レンダラーエラー> {
+    pub(super) fn 適合する型の添字を選ぶ(self, プロパティ一覧: &vk::PhysicalDeviceMemoryProperties, 要求メモリ型ビット: u32) -> Result<u32, レンダラーError> {
         match self {
-            Self::ホスト可視 => 選ぶ(プロパティ一覧, 要求メモリ型ビット, vk::MemoryPropertyFlags::HOST_VISIBLE | vk::MemoryPropertyFlags::HOST_COHERENT).ok_or(レンダラーエラー::ホスト可視メモリ型なし),
-            Self::デバイスローカル => 選ぶ(プロパティ一覧, 要求メモリ型ビット, vk::MemoryPropertyFlags::DEVICE_LOCAL).ok_or(レンダラーエラー::デバイスローカルメモリ型なし),
+            Self::ホスト可視 => 選ぶ(プロパティ一覧, 要求メモリ型ビット, vk::MemoryPropertyFlags::HOST_VISIBLE | vk::MemoryPropertyFlags::HOST_COHERENT).ok_or(レンダラーError::ホスト可視メモリ型なし),
+            Self::デバイスローカル => 選ぶ(プロパティ一覧, 要求メモリ型ビット, vk::MemoryPropertyFlags::DEVICE_LOCAL).ok_or(レンダラーError::デバイスローカルメモリ型なし),
         }
     }
 }

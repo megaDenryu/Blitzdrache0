@@ -7,7 +7,7 @@ pub(crate) mod bytes;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vertex::頂点;
 use crate::vulkan::allocator::専用メモリ付きバッファ;
 use crate::vulkan::tracked_device::GPUデバイス;
@@ -19,7 +19,7 @@ pub(crate) struct ジオメトリバッファ {
 }
 
 impl ジオメトリバッファ {
-    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], インデックス一覧: &[u32]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 頂点一覧: &[頂点], インデックス一覧: &[u32]) -> Result<Self, レンダラーError> {
         let device = 転送係.論理デバイス();
         let 頂点バイト列 = bytes::to頂点のバイト列(頂点一覧);
         let 頂点バッファ = 転送係.データからデバイスローカルバッファを確保する(&頂点バイト列, vk::BufferUsageFlags::VERTEX_BUFFER)?;

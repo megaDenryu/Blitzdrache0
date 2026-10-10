@@ -15,7 +15,7 @@
 //! ホットリロードの再コンパイルもここを通るため、装飾の付いていない頂点段でパイプラインが作られる経路が構造として存在しなくなる
 //! (参照: `crates/blitz_render/src/shader_set/position_invariant.rs`)。
 
-use crate::shader_set::{シェーダー一式, シェーダー一式エラー, 位置の不変装飾を付ける};
+use crate::shader_set::{シェーダー一式, シェーダーError, 位置の不変装飾を付ける};
 use crate::vulkan::pipeline_ledger::照明束縛レイアウト;
 
 #[derive(Debug, Clone)]
@@ -27,7 +27,7 @@ pub struct 契約別の描画シェーダー {
 impl 契約別の描画シェーダー {
     /// 頂点段のバイト列を2組へ複製するのは、パイプラインの構築が組ごとにシェーダーモジュールを作るためである。
     /// 複製が起きるのは起動時の読み出しとホットリロードの差し替えのときだけであり、フレームごとの費用にならない。
-    pub fn try_new(共有頂点段: Vec<u8>, 定数近似の画素段: Vec<u8>, 遠方環境の画素段: Vec<u8>) -> Result<Self, シェーダー一式エラー> {
+    pub fn try_new(共有頂点段: Vec<u8>, 定数近似の画素段: Vec<u8>, 遠方環境の画素段: Vec<u8>) -> Result<Self, シェーダーError> {
         let 装飾済み頂点段 = 位置の不変装飾を付ける(&共有頂点段)?;
         Ok(Self {
             定数近似: シェーダー一式::try_new(装飾済み頂点段.clone(), 定数近似の画素段)?,

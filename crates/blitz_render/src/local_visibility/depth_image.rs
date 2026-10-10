@@ -5,7 +5,7 @@
 //! 依存する不変条件(0以上1以下・有限)を保証する入力だからである。壊れた深度を入れると、出力の壊れが
 //! 入力由来か計算由来か見分けられなくなる。
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 use super::image_size::画像の寸法;
 
 /// 深度プリパスの消去値。この値のままの画素にはジオメトリが1つも描かれていない。
@@ -22,14 +22,14 @@ pub struct 深度画像 {
 }
 
 impl 深度画像 {
-    pub fn try_new(寸法: 画像の寸法, 深度一覧: Vec<f32>) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(寸法: 画像の寸法, 深度一覧: Vec<f32>) -> Result<Self, 局所可視性Error> {
         let 期待 = 寸法.画素数();
         if 深度一覧.len() != 期待 {
-            return Err(局所可視性エラー::要素数不一致("深度画像", 期待, 深度一覧.len()));
+            return Err(局所可視性Error::要素数不一致("深度画像", 期待, 深度一覧.len()));
         }
         for 深度 in &深度一覧 {
             if !深度.is_finite() || !(0.0..=1.0).contains(深度) {
-                return Err(局所可視性エラー::値域外("深度画像の深度", *深度));
+                return Err(局所可視性Error::値域外("深度画像の深度", *深度));
             }
         }
         Ok(Self { 寸法, 深度一覧 })

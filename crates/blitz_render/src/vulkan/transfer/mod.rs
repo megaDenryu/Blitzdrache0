@@ -17,7 +17,7 @@ use ash::vk;
 pub(crate) use session::転送コマンドを積む一時コマンドバッファ;
 pub(crate) use staging::ステージング経由の転送係;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::unsent_command_buffers::未送信のコマンドバッファ数;
 
 pub(crate) struct 転送実行環境 {
@@ -29,7 +29,7 @@ pub(crate) struct 転送実行環境 {
 }
 
 impl 転送実行環境 {
-    pub(crate) fn try_new(device: &ash::Device, queue: vk::Queue, キューファミリ添字: u32) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device, queue: vk::Queue, キューファミリ添字: u32) -> Result<Self, レンダラーError> {
         let command_pool = pool::生成する(device, キューファミリ添字)?;
         Ok(Self {
             device: device.clone(),
@@ -42,7 +42,7 @@ impl 転送実行環境 {
 
     /// 一時コマンドバッファを1本確保して積み込みを開始する。
     /// 返る値は`送信して完了を待つ`で必ず閉じる。閉じないまま捨てると`破棄する`が止める。
-    pub(crate) fn 転送コマンドを積み始める(&self) -> Result<session::転送コマンドを積む一時コマンドバッファ<'_>, レンダラーエラー> {
+    pub(crate) fn 転送コマンドを積み始める(&self) -> Result<session::転送コマンドを積む一時コマンドバッファ<'_>, レンダラーError> {
         session::転送コマンドを積む一時コマンドバッファ::積み始める(self)
     }
 

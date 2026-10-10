@@ -9,7 +9,7 @@
 use blitz_math::メートル;
 
 use super::距離区分の境界数;
-use crate::lighting_input::ライティング入力エラー;
+use crate::lighting_input::ライティング入力Error;
 
 /// 距離区分の境界をカメラに近い順で並べたもの。
 ///
@@ -19,11 +19,11 @@ use crate::lighting_input::ライティング入力エラー;
 pub struct 明示の距離区分境界([メートル; 距離区分の境界数]);
 
 impl 明示の距離区分境界 {
-    pub fn try_new(境界: [メートル; 距離区分の境界数]) -> Result<Self, ライティング入力エラー> {
+    pub fn try_new(境界: [メートル; 距離区分の境界数]) -> Result<Self, ライティング入力Error> {
         let mut 手前 = 0.0;
         for 距離 in 境界 {
             if !距離.値().is_finite() || 距離.値() <= 手前 {
-                return Err(ライティング入力エラー::明示の距離区分境界不正);
+                return Err(ライティング入力Error::明示の距離区分境界不正);
             }
             手前 = 距離.値();
         }

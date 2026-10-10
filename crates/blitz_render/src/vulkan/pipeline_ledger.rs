@@ -28,7 +28,7 @@ mod table_tests;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::frame_composition::深度プリパス方式;
 
 use entry_table::パイプライン記載表;
@@ -51,7 +51,7 @@ pub(crate) struct 材質描画族パイプライン台帳 {
 
 impl 材質描画族パイプライン台帳 {
     /// 未知のキーは型付きの失敗である。記録の途中で作る選択肢を持たない。
-    pub(crate) fn 参照する(&self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーエラー> {
+    pub(crate) fn 参照する(&self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーError> {
         let 表 = match キー {
             パイプラインキー::シーン { .. } => &self.シーン,
             パイプラインキー::シャドウ { .. } => &self.シャドウ,

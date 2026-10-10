@@ -10,7 +10,7 @@ use ash::vk;
 
 use march_series::経路生成を順に作る;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::base_resources::大気のベイク済み画像の基盤資源;
 use crate::vulkan::atmosphere_lut::march_descriptor::経路生成ディスクリプタ;
@@ -37,7 +37,7 @@ impl ディスクリプタ五点 {
     }
 }
 
-pub(super) fn ディスクリプタ五点を作る(確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源) -> Result<ディスクリプタ五点, レンダラーエラー> {
+pub(super) fn ディスクリプタ五点を作る(確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源) -> Result<ディスクリプタ五点, レンダラーError> {
     let device = 確保係.論理デバイス();
     let シェーダー定数一覧 = 基盤.シェーダー定数一覧();
     let 透過率 = 透過率ディスクリプタ::try_new(device, シェーダー定数一覧, 基盤.透過率.画像ビュー)?;
@@ -67,7 +67,7 @@ pub(super) fn ディスクリプタ五点を作る(確保係: &GPU資源の確�
 
 fn 多重散乱を作る(
     確保係: &GPU資源の確保係<'_>, 基盤: &大気のベイク済み画像の基盤資源, シェーダー定数一覧: &[vk::Buffer; 進行中フレーム数]
-) -> Result<多重散乱ディスクリプタ, レンダラーエラー> {
+) -> Result<多重散乱ディスクリプタ, レンダラーError> {
     多重散乱ディスクリプタ::try_new(
         確保係,
         多重散乱の束縛先 {

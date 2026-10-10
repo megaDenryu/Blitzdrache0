@@ -6,7 +6,7 @@ use thiserror::Error;
 
 /// `粒子シェーダー一式::生成する` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
-pub enum 粒子シェーダー一式エラー {
+pub enum 粒子シェーダーError {
     #[error("粒子シェーダーのSPIR-Vバイト列が空だった")]
     空のバイト列, // コンピュート・頂点・画素段いずれかのSPIR-Vバイト列が空だった。
     #[error("粒子シェーダーのSPIR-Vバイト長が4の倍数でなかった: {0}バイト")]
@@ -23,13 +23,13 @@ pub struct 粒子シェーダー {
 
 impl 粒子シェーダー {
     /// 各バイト列が空でなく4の倍数長であることを検証して生成する。
-    pub fn try_new(コンピュートspirv: Vec<u8>, 頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, 粒子シェーダー一式エラー> {
+    pub fn try_new(コンピュートspirv: Vec<u8>, 頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, 粒子シェーダーError> {
         for バイト列 in [&コンピュートspirv, &頂点spirv, &画素段spirv] {
             if バイト列.is_empty() {
-                return Err(粒子シェーダー一式エラー::空のバイト列);
+                return Err(粒子シェーダーError::空のバイト列);
             }
             if バイト列.len() % 4 != 0 {
-                return Err(粒子シェーダー一式エラー::非4バイト整列(バイト列.len()));
+                return Err(粒子シェーダーError::非4バイト整列(バイト列.len()));
             }
         }
         Ok(Self {

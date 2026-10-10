@@ -15,13 +15,13 @@ pub(crate) enum 起動Error {
     #[error("ウィンドウの生成に失敗した: {0}")]
     ウィンドウ生成失敗(#[from] winit::error::OsError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
-    レンダラー失敗(#[from] blitz_render::レンダラーエラー),
+    レンダラー失敗(#[from] blitz_render::レンダラーError),
     #[error("クリアカラーの生成に失敗した: {0}")]
     クリアカラー不正(#[from] blitz_render::クリアカラーの生成Error),
     #[error("シェーダー一式の生成に失敗した: {0}")]
-    シェーダー一式不正(#[from] blitz_render::シェーダー一式エラー),
+    シェーダー一式不正(#[from] blitz_render::シェーダーError),
     #[error("粒子シェーダー一式の生成に失敗した: {0}")]
-    粒子シェーダー一式不正(#[from] blitz_render::粒子シェーダー一式エラー),
+    粒子シェーダー一式不正(#[from] blitz_render::粒子シェーダーError),
     #[error("粒子素材の生成に失敗した: {0}")]
     粒子素材不正(#[from] blitz_render::粒子素材の生成Error),
     #[error("表面流初期状態の生成に失敗した: {0}")]

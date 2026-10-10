@@ -10,7 +10,7 @@
 
 use blitz_math::メートル;
 
-use super::error::局所可視性エラー;
+use super::error::局所可視性Error;
 
 /// 遮蔽物が標本より手前にあると認めるために要る奥行きの差の下限を、1画素が覆う幅への倍率で表した値。
 /// 不変条件: 有限かつ0以上である。
@@ -20,9 +20,9 @@ pub struct 遮蔽の深度バイアス {
 }
 
 impl 遮蔽の深度バイアス {
-    pub fn try_new(倍率: f32) -> Result<Self, 局所可視性エラー> {
+    pub fn try_new(倍率: f32) -> Result<Self, 局所可視性Error> {
         if !倍率.is_finite() || 倍率 < 0.0 {
-            return Err(局所可視性エラー::値域外("遮蔽の深度バイアスの倍率", 倍率));
+            return Err(局所可視性Error::値域外("遮蔽の深度バイアスの倍率", 倍率));
         }
         Ok(Self { 倍率 })
     }

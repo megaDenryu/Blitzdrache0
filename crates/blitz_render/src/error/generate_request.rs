@@ -11,7 +11,7 @@ use thiserror::Error;
 use crate::frame_composition::フレームの処理位置;
 
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum 生成要求不一致エラー {
+pub enum 生成要求不一致Error {
     #[error("フレーム構成に必要な処理位置がないため素材を実行できない: {0:?}")]
     フレーム構成素材不一致(フレームの処理位置), // 素材を渡したのに、その素材を実行する処理位置がフレーム構成に無かった。
 

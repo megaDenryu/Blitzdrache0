@@ -11,7 +11,7 @@
 use ash::vk;
 
 use super::super::graphics_pipeline::{finish, vertex_input, 頂点属性選択};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 
@@ -21,7 +21,7 @@ pub(super) fn 深度プリパスの固定機能を組み立てる(
     標本数: vk::SampleCountFlags,
     layout: vk::PipelineLayout,
     頂点モジュール: vk::ShaderModule,
-) -> Result<vk::Pipeline, レンダラーエラー> {
+) -> Result<vk::Pipeline, レンダラーError> {
     let ステージ一覧 = [vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(頂点モジュール).name(頂点エントリ名)];
 
     let (バインド記述, 属性記述一覧) = vertex_input::選択して記述する(頂点属性選択::全属性);

@@ -8,7 +8,7 @@ mod finish;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(crate) struct 粒子描画パイプライン {
@@ -19,7 +19,7 @@ pub(crate) struct 粒子描画パイプライン {
 impl 粒子描画パイプライン {
     pub(crate) fn try_new(
         確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout: vk::DescriptorSetLayout, 頂点spirv: &[u8], 画素段spirv: &[u8]
-    ) -> Result<Self, レンダラーエラー> {
+    ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 頂点モジュール = 確保係.シェーダーモジュールを生成する(頂点spirv)?;
         let 画素段モジュール = match 確保係.シェーダーモジュールを生成する(画素段spirv) {

@@ -4,14 +4,14 @@
 use super::upload_buffer::注入元バッファ;
 use super::{bytes, 解析入力の注入資源};
 use crate::distant_environment::遠方環境の解析入力;
-use crate::error::レンダラーエラー;
-use crate::indirect_lighting::間接照明エラー;
+use crate::error::レンダラーError;
+use crate::indirect_lighting::間接照明Error;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::derived_environment::派生表現の資源;
 
-pub(super) fn 解析入力の注入資源を生成する(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &遠方環境の解析入力) -> Result<解析入力の注入資源, レンダラーエラー> {
+pub(super) fn 解析入力の注入資源を生成する(確保係: &GPU資源の確保係<'_>, 派生表現: &派生表現の資源, 入力: &遠方環境の解析入力) -> Result<解析入力の注入資源, レンダラーError> {
     let device = 確保係.論理デバイス();
-    入力.粗さ段数と噛み合うか(派生表現.鏡面畳込みの解像度().粗さ段数()).map_err(|誤り| レンダラーエラー::from(間接照明エラー::from(誤り)))?;
+    入力.粗さ段数と噛み合うか(派生表現.鏡面畳込みの解像度().粗さ段数()).map_err(|誤り| レンダラーError::from(間接照明Error::from(誤り)))?;
     let 拡散照度 = 注入元バッファ::try_new(確保係, &bytes::拡散照度のバイト列(入力, 派生表現.拡散照度の解像度()))?;
     let 鏡面畳込み = match 注入元バッファ::try_new(確保係, &bytes::鏡面畳込みのバイト列(入力, 派生表現.鏡面畳込みの解像度())) {
         Ok(バッファ) => バッファ,

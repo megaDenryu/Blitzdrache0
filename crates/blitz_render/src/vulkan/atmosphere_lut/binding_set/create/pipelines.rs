@@ -6,7 +6,7 @@
 //! 束縛するためである。レイアウトの互換規則に寄りかからず、束縛する組ごとに1本を立てる。
 
 use super::descriptors::ディスクリプタ五点;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::atmosphere_lut::pipeline::{即時定数の枠, 生成パイプライン};
@@ -19,7 +19,7 @@ const 空中遠近押し込みバイト数: u32 = 64;
 
 pub(super) fn 五本の生成パイプラインを作る(
     確保係: &GPU資源の確保係<'_>, ディスクリプタ: &ディスクリプタ五点, シェーダー: &大気のベイク済み画像のシェーダー
-) -> Result<[生成パイプライン; 5], レンダラーエラー> {
+) -> Result<[生成パイプライン; 5], レンダラーError> {
     let device = 確保係.論理デバイス();
     let 仕様一覧 = [
         (ディスクリプタ.透過率.レイアウトのハンドル(), 即時定数の枠::無し, シェーダー.透過率.コード()),

@@ -6,7 +6,7 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
@@ -32,7 +32,7 @@ impl 明るさの圧縮ディスクリプタ {
     }
 }
 
-pub(super) fn 生成する(device: &ash::Device) -> Result<明るさの圧縮ディスクリプタ, レンダラーエラー> {
+pub(super) fn 生成する(device: &ash::Device) -> Result<明るさの圧縮ディスクリプタ, レンダラーError> {
     let layout = 束縛の宣言.セットレイアウトを確保する(device)?;
 
     let pool_size一覧 = [

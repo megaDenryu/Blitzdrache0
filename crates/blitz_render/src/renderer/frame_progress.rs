@@ -10,7 +10,7 @@ mod slot_cycle;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan;
 use crate::vulkan::allocator::フレーム記録のコマンド一式;
 use crate::vulkan::frame::{フレームのGPU命令を積むコマンドバッファ, フレームの記録の実行環境};
@@ -51,7 +51,7 @@ impl フレーム進行 {
     /// 返る値は`記録を閉じて送信し提示する`で必ず閉じる。閉じないまま捨てると`破棄する`が止める。
     pub(super) fn フレームのgpu命令を積み始める(
         &self, スロット資源: &フレームスロット資源, クエリプール: Option<vk::QueryPool>
-    ) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーエラー> {
+    ) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーError> {
         self.記録の実行環境.フレームのgpu命令を積み始める(スロット資源.command_buffer, クエリプール)
     }
 

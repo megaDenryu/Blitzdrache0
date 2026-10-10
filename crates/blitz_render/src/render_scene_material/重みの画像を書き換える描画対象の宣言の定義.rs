@@ -12,7 +12,7 @@
 
 use super::描画シーン素材;
 use crate::draw_bundle_id::描画対象の添字;
-use crate::error::{レンダラーエラー, 重みの画像の書き換えError};
+use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::render_object_material::描画対象素材;
 use crate::texture_material::テクスチャ格納形式;
 
@@ -35,7 +35,7 @@ impl 重みの画像を書き換える描画対象の宣言 {
 impl 描画シーン素材 {
     /// この素材の1つの描画対象を、地表の層の重みの画像を毎フレーム書き換える描画対象として宣言する。範囲外の描画対象、
     /// 同じ描画対象への2つ目の宣言、地表の層の重ね合わせの材質を持たない描画対象、重みの画像がRGBA8の原寸1段だけで揃っていない描画対象を拒む。
-    pub fn 重みの画像を書き換える描画対象を宣言する(&mut self, 宣言: 重みの画像を書き換える描画対象の宣言) -> Result<(), レンダラーエラー> {
+    pub fn 重みの画像を書き換える描画対象を宣言する(&mut self, 宣言: 重みの画像を書き換える描画対象の宣言) -> Result<(), レンダラーError> {
         let 添字 = 宣言.描画対象の添字().並び順を返す();
         let Some(描画対象) = self.描画対象一覧.get(添字) else {
             return Err(重みの画像の書き換えError::宣言の対象が素材の範囲外 {

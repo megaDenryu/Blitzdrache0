@@ -13,7 +13,7 @@ mod point_light_visibility;
 mod shadow;
 mod shadow_casting;
 
-pub use components::{ライティング入力エラー, 光強度, 光色, 環境光係数};
+pub use components::{ライティング入力Error, 光強度, 光色, 環境光係数};
 pub use local_lights::局所光源列;
 pub use {directional_light::方向光入力, point_light::点光源入力, point_light_visibility::点光源の可視性};
 pub use {shadow::影入力, shadow::影正射影範囲, shadow_casting::影の落ち方};

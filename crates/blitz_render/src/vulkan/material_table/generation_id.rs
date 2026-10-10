@@ -4,7 +4,7 @@
 //! 番号の枯渇を型付きの失敗にするのは、折り返すと退役待ちの旧世代と同じ番号の新世代が生まれ、
 //! 材質GPU参照の世代一致検査が通ってしまうためである。
 
-use crate::error::材質資源表エラー;
+use crate::error::材質資源表Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]
@@ -23,10 +23,10 @@ impl 資源表世代ID {
         Self { 値 }
     }
 
-    pub(crate) fn 次を作る(self) -> Result<Self, 材質資源表エラー> {
+    pub(crate) fn 次を作る(self) -> Result<Self, 材質資源表Error> {
         match self.値.checked_add(1) {
             Some(次) => Ok(Self { 値: 次 }),
-            None => Err(材質資源表エラー::世代番号の枯渇),
+            None => Err(材質資源表Error::世代番号の枯渇),
         }
     }
 

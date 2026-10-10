@@ -2,13 +2,13 @@
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::gpu_memory_stats::GPUメモリ用途;
 use crate::vulkan::allocator::GPU資源の確保係;
 
 pub(super) const 形式: vk::Format = vk::Format::R8G8B8A8_UNORM;
 
-pub(super) fn uiテクスチャの画像を生成する(確保係: &GPU資源の確保係<'_>, 幅: u32, 高さ: u32) -> Result<(vk::Image, vk::DeviceMemory), レンダラーエラー> {
+pub(super) fn uiテクスチャの画像を生成する(確保係: &GPU資源の確保係<'_>, 幅: u32, 高さ: u32) -> Result<(vk::Image, vk::DeviceMemory), レンダラーError> {
     let device = 確保係.論理デバイス();
     let create_info = vk::ImageCreateInfo::default()
         .image_type(vk::ImageType::TYPE_2D)

@@ -4,14 +4,14 @@
 //! 区間の配置と値そのものの検査は呼び出し元の描画対象資源が済ませている。
 
 use super::可視ID列バッファ;
-use crate::error::レンダラーエラー;
-use crate::visible_instance_selection::可視ID列エラー;
+use crate::error::レンダラーError;
+use crate::visible_instance_selection::可視ID列Error;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl 可視ID列バッファ {
-    pub(crate) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 可視id列: &[u32]) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 可視id列: &[u32]) -> Result<(), レンダラーError> {
         if 可視id列.len() > self.容量件数 {
-            return Err(可視ID列エラー::容量超過 {
+            return Err(可視ID列Error::容量超過 {
                 列の長さ: 可視id列.len(),
                 容量件数: self.容量件数,
             }

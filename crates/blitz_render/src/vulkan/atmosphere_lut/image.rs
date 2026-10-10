@@ -11,7 +11,7 @@ mod create;
 use ash::vk;
 
 use super::{大気のベイク済み画像の形, 大気のベイク済み画像の画像入力};
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
@@ -25,7 +25,7 @@ pub(crate) struct 大気のベイク済み画像 {
 }
 
 impl 大気のベイク済み画像 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 形: 大気のベイク済み画像の形) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 形: 大気のベイク済み画像の形) -> Result<Self, レンダラーError> {
         create::大気のベイク済み画像を生成する(確保係, 形)
     }
 

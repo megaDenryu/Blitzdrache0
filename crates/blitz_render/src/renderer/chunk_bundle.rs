@@ -12,7 +12,7 @@
 use super::scene_draw_resources::束追加材料;
 use super::{レンダラー, 付ける資源の材料};
 use crate::draw_bundle_id::描画束ID;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::render_scene_material::描画シーン素材;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
@@ -23,11 +23,11 @@ const 見送り中の破棄待ち上限: usize = 64;
 impl レンダラー {
     /// 描画対象の束を1つ足す。`device_wait_idle`を伴わないため、進行中のフレームを止めずに追加できる。
     /// 注意: 同じIDの束を解除せずに追加するのは呼び出し元のバグであり、破られた不変条件として停止する。
-    pub fn 描画束を追加する(&mut self, id: 描画束ID, 描画シーン: &描画シーン素材) -> Result<(), レンダラーエラー> {
+    pub fn 描画束を追加する(&mut self, id: 描画束ID, 描画シーン: &描画シーン素材) -> Result<(), レンダラーError> {
         self.影の出し方つき描画束を追加する(id, 描画シーン, crate::描画束の影の出し方::全距離区分)
     }
 
-    pub fn 影の出し方つき描画束を追加する(&mut self, id: 描画束ID, 描画シーン: &描画シーン素材, 影の出し方: crate::描画束の影の出し方) -> Result<(), レンダラーエラー> {
+    pub fn 影の出し方つき描画束を追加する(&mut self, id: 描画束ID, 描画シーン: &描画シーン素材, 影の出し方: crate::描画束の影の出し方) -> Result<(), レンダラーError> {
         let 確保係 = self.環境.資源の確保係を貸す();
         let 転送係 = ステージング経由の転送係::new(&確保係, &self.転送環境);
         let 付ける材料 = 付ける資源の材料 {
@@ -91,7 +91,7 @@ impl レンダラー {
     /// 提示が止まるとフレームを数える経路が動かず、解除済み束のGPU資源が解放されないまま溜まる。
     /// 実測では提示が止まった約20秒で専用VRAMが83MiBから1,145MiBへ増えた(参照: `_doc/計測/OW2第10段_2026-07-26.md`)。
     /// 注意: GPUの全作業完了を待つのは描画が進んでいない見送りフレームだけであり、通常のフレームペーシングには影響しない。
-    pub(super) fn 見送り中の破棄待ちを解放する(&mut self) -> Result<(), レンダラーエラー> {
+    pub(super) fn 見送り中の破棄待ちを解放する(&mut self) -> Result<(), レンダラーError> {
         if self.シーン描画資源.破棄待ち件数() < 見送り中の破棄待ち上限 {
             return Ok(());
         }

@@ -7,7 +7,7 @@ use ash::vk;
 use super::readback_receptacle::読み戻しの受け皿;
 use super::布の資源;
 use crate::cloth_material::布の読み戻し;
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::command_sink::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph::{グラフ, グラフ実行器, バッファハンドル, バッファ用途, パス宣言, パス種別, 直前の送信でコンピュート書き直後状態};
@@ -16,14 +16,14 @@ use crate::vulkan::transfer::転送実行環境;
 
 impl 布の資源 {
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている(直前のフレームの布の工程が粒子と乗数を書き終えている)。
-    pub(crate) fn 粒子と乗数を読み戻す(&self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境) -> Result<布の読み戻し, レンダラーエラー> {
+    pub(crate) fn 粒子と乗数を読み戻す(&self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境) -> Result<布の読み戻し, レンダラーError> {
         let 受け皿 = 読み戻しの受け皿::確保する(確保係, self.固定部.粒子数, self.固定部.拘束の数, self.固定部.目標拘束の数, self.固定部.曲げ拘束の数)?;
         let 結果 = self.受け皿へ写して読む(確保係.論理デバイス(), 転送環境, &受け皿);
         受け皿.破棄する(確保係.論理デバイス());
         結果
     }
 
-    fn 受け皿へ写して読む(&self, device: &GPUデバイス, 転送環境: &転送実行環境, 受け皿: &読み戻しの受け皿) -> Result<布の読み戻し, レンダラーエラー> {
+    fn 受け皿へ写して読む(&self, device: &GPUデバイス, 転送環境: &転送実行環境, 受け皿: &読み戻しの受け皿) -> Result<布の読み戻し, レンダラーError> {
         let 一時 = 転送環境.転送コマンドを積み始める()?;
         let mut グラフ = グラフ::new();
         let 粒子 = グラフ.バッファを登録する(self.バッファ.粒子.バッファのハンドル(), 直前の送信でコンピュート書き直後状態());

@@ -9,7 +9,7 @@ mod wait;
 
 use ash::vk;
 
-use crate::error::レンダラーエラー;
+use crate::error::レンダラーError;
 use crate::present_display::実表示観測;
 use crate::present_display::実表示計測状況;
 use record::表示時刻記録;
@@ -62,7 +62,7 @@ impl 実表示計測 {
         }
     }
 
-    pub(crate) fn 表示を待って記録する(&mut self, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーエラー> {
+    pub(crate) fn 表示を待って記録する(&mut self, swapchain: vk::SwapchainKHR) -> Result<(), レンダラーError> {
         let Self::使用可能 { 待機, 記録: Some(記録) } = self else {
             return Ok(());
         };
