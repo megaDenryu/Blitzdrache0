@@ -12,7 +12,6 @@ mod create;
 
 use ash::vk;
 
-
 /// 即時定数のバイト数。`shaders/aerial_composite.slang`の`AerialCompositeCondition`(実数1つ)と一致させる。
 const 即時定数バイト数: u32 = 4;
 
