@@ -21,11 +21,15 @@ impl 拡散照度の解像度 {
             面の一辺: 立方体画像の一辺::try_new(面の一辺)?,
         })
     }
+}
 
-    pub fn default() -> Self {
+impl Default for 拡散照度の解像度 {
+    fn default() -> Self {
         Self { 面の一辺: 既定の面の一辺() }
     }
+}
 
+impl 拡散照度の解像度 {
     pub fn 面の一辺(self) -> 立方体画像の一辺 {
         self.面の一辺
     }

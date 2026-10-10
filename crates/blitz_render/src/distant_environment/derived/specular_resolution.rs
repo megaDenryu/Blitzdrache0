@@ -32,11 +32,15 @@ impl 鏡面畳込みの解像度 {
         立方体画像の一辺::try_new(最も粗い段の一辺)?;
         Ok(Self { 最詳細段の一辺, 粗さ段数 })
     }
+}
 
-    pub fn default() -> Self {
+impl Default for 鏡面畳込みの解像度 {
+    fn default() -> Self {
         Self::try_new(128, 6).unwrap_or_else(|誤り| panic!("鏡面畳込みの既定の解像度が値域を外れた: {誤り}"))
     }
+}
 
+impl 鏡面畳込みの解像度 {
     pub fn 粗さ段数(self) -> u32 {
         self.粗さ段数
     }

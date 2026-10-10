@@ -28,11 +28,15 @@ impl 影の一辺解像度 {
         }
         Ok(Self(収まる値))
     }
+}
 
-    pub fn default() -> Self {
+impl Default for 影の一辺解像度 {
+    fn default() -> Self {
         Self(既定のテクセル数)
     }
+}
 
+impl 影の一辺解像度 {
     /// シャドウマップ資源の寸法とグラフの登録が読む一辺のテクセル数。
     pub fn テクセル数(self) -> u32 {
         u32::from(self.0)

@@ -17,12 +17,16 @@ impl 局所可視性の設定 {
     pub fn new(遮蔽: 遮蔽の設定, ぼかし: 両側ぼかしの設定) -> Self {
         Self { 遮蔽, ぼかし }
     }
+}
 
+impl Default for 局所可視性の設定 {
     /// 仮置きの初期値。内訳の根拠はそれぞれの設定の側にある。
-    pub fn default() -> Self {
+    fn default() -> Self {
         Self::new(遮蔽の設定::default(), 両側ぼかしの設定::default())
     }
+}
 
+impl 局所可視性の設定 {
     pub fn 遮蔽(self) -> 遮蔽の設定 {
         self.遮蔽
     }
