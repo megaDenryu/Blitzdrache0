@@ -38,7 +38,7 @@ pub(crate) fn 遠方環境表を出す() -> ExitCode {
 }
 
 fn 報告する() -> Result<(), 遠方環境の報告Error> {
-    let 媒体 = blitz_appearance::大気散乱媒体へ写す(&大気媒体の物理定数::地球標準())?;
+    let 媒体 = blitz_appearance::try_大気散乱媒体へ写す(&大気媒体の物理定数::地球標準())?;
     let 大気の解像度 = 大気のベイク済み画像の解像度::default();
     let 立方体の解像度 = 遠方環境の解像度::default();
     let 空描画 = 空の描画設定::既定値();
