@@ -91,9 +91,9 @@ pub(super) fn 床の外枠の接合点名() -> Result<接合点名, String> {
 }
 
 pub(super) fn calc接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 pub(super) fn calc部品id(文字列: &str) -> Result<部品ID, String> {
-    部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }

@@ -38,14 +38,14 @@ fn 継ぐ(親: usize, 親の接合点: &str, 子の部品: &str, 子の接合点
         子の部品: calc文字列の部品id(子の部品)?,
         子の接合点: calc文字列の接合点名(子の接合点)?,
         面上の位置: 接合面上の位置::中心(),
-        法線方向のずらし: 法線方向のずらし::寄せない(),
+        法線方向のずらし: 法線方向のずらし::zero(),
     })
 }
 
 fn calc文字列の接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 fn calc文字列の部品id(文字列: &str) -> Result<部品ID, String> {
-    部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }

@@ -60,9 +60,9 @@ fn 節ごとの枝の候補を組む() -> Result<節ごとの枝の候補, Strin
 }
 
 fn check接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 fn check部品識別子(文字列: &str) -> Result<部品ID, String> {
-    部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }

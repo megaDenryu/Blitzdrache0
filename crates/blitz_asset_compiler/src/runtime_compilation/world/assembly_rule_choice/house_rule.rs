@@ -76,14 +76,14 @@ fn 飾りを組む(部品の識別子: &str, 接合点の文字列: &str, 横の
         部品: check部品識別子(部品の識別子)?,
         接合点: check接合点名(接合点の文字列)?,
         横のずらし: メートル::new(横のずらし),
-        法線方向のずらし: 法線方向のずらし::食い込ませる量から生成する(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?,
+        法線方向のずらし: 法線方向のずらし::try_from食い込ませる量(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?,
     })
 }
 
 fn check接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 fn check部品識別子(文字列: &str) -> Result<部品ID, String> {
-    部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }

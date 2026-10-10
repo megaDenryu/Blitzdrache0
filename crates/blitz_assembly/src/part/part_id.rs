@@ -14,7 +14,7 @@ pub struct 部品ID {
 
 impl 部品ID {
     /// 空の識別子を拒む。前後の空白は落とす。
-    pub fn 生成する(文字列: &str) -> Result<Self, カタログエラー> {
+    pub fn try_new(文字列: &str) -> Result<Self, カタログエラー> {
         let 整えた文字列 = 文字列.trim();
         if 整えた文字列.is_empty() {
             return Err(カタログエラー::部品IDが空);

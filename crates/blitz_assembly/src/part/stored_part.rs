@@ -13,7 +13,7 @@ pub struct 収蔵部品 {
 }
 
 impl 収蔵部品 {
-    pub fn 生成する(識別子: 部品ID, 定義: 部品定義) -> Self {
+    pub fn new(識別子: 部品ID, 定義: 部品定義) -> Self {
         Self { 識別子, 定義 }
     }
 

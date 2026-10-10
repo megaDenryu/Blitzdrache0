@@ -71,11 +71,11 @@ pub(super) fn 床を張る宣言() -> Result<骨格へ張る床, String> {
 }
 
 pub(super) fn check接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 pub(super) fn check部品識別子(文字列: &str) -> Result<部品ID, String> {
-    部品ID::生成する(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
 }
 
 fn 指定を組む(はめ口の文字列: &str, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<はめ口の指定, String> {
@@ -86,7 +86,7 @@ fn 壁をはめる(部品の識別子: &str, 外面の飾り: 壁の外面の飾
     Ok(はめ口へ入れるもの::壁をはめる {
         部品: check部品識別子(部品の識別子)?,
         外枠: check接合点名(壁の外枠)?,
-        法線方向のずらし: 法線方向のずらし::食い込ませる量から生成する(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?,
+        法線方向のずらし: 法線方向のずらし::try_from食い込ませる量(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?,
         外面の飾り,
     })
 }
