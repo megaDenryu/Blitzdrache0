@@ -8,16 +8,16 @@ use crate::時刻::世界の時刻;
 
 /// 閉じている時間帯を作るための指定。検証を通ると閉じている時間帯になる。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 閉じている時間帯の指定 {
+pub struct 閉じている時間帯Parameter {
     始まり: 世界の時刻,
     終わり: 世界の時刻,
 }
 
-impl M不変Data for 閉じている時間帯の指定 {}
-impl MParameter for 閉じている時間帯の指定 {}
-impl MValueObject for 閉じている時間帯の指定 {}
+impl M不変Data for 閉じている時間帯Parameter {}
+impl MParameter for 閉じている時間帯Parameter {}
+impl MValueObject for 閉じている時間帯Parameter {}
 
-impl 閉じている時間帯の指定 {
+impl 閉じている時間帯Parameter {
     pub fn 生成する(始まり: 世界の時刻, 終わり: 世界の時刻) -> Self {
         Self { 始まり, 終わり }
     }
@@ -31,9 +31,9 @@ impl 閉じている時間帯の指定 {
     }
 
     /// 始まりが終わりより前であることを確かめて閉じている時間帯を作る。長さ0の時間帯は、閉じてすぐ開く予定であり何も表さないため拒む。
-    pub fn 検証する(self) -> Result<閉じている時間帯, 閉じている時間帯の生成の失敗> {
+    pub fn 検証する(self) -> Result<閉じている時間帯, 閉じている時間帯の生成Error> {
         if self.始まり >= self.終わり {
-            return Err(閉じている時間帯の生成の失敗::始まりが終わりより前でない {
+            return Err(閉じている時間帯の生成Error::始まりが終わりより前でない {
                 始まり: self.始まり, 終わり: self.終わり
             });
         }
@@ -65,10 +65,10 @@ impl 閉じている時間帯 {
 
 /// 閉じている時間帯の指定が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 閉じている時間帯の生成の失敗 {
+pub enum 閉じている時間帯の生成Error {
     #[error("閉じている時間帯の始まり{始まり:?}が終わり{終わり:?}より前でない(始まりは終わりより前でなければならない)")]
     始まりが終わりより前でない { 始まり: 世界の時刻, 終わり: 世界の時刻 },
 }
 
-impl M不変Data for 閉じている時間帯の生成の失敗 {}
-impl MValueObject for 閉じている時間帯の生成の失敗 {}
+impl M不変Data for 閉じている時間帯の生成Error {}
+impl MValueObject for 閉じている時間帯の生成Error {}

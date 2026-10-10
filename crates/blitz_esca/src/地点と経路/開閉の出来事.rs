@@ -10,17 +10,17 @@ use super::開閉の予定::経路の開閉;
 
 /// 開閉の状態遷移で成立した事実。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 経路の開閉の出来事 {
+pub enum 経路の開閉Event {
     /// 状態遷移の前に開いていた経路が、状態遷移の後に閉じている事実。
     経路が閉じた { 経路: 封鎖できる経路の識別子 },
     /// 状態遷移の前に閉じていた経路が、状態遷移の後に開いている事実。
     経路が開いた { 経路: 封鎖できる経路の識別子 },
 }
 
-impl M不変Data for 経路の開閉の出来事 {}
-impl MModelEvent for 経路の開閉の出来事 {}
+impl M不変Data for 経路の開閉Event {}
+impl MModelEvent for 経路の開閉Event {}
 
-impl 経路の開閉の出来事 {
+impl 経路の開閉Event {
     /// 経路1本の状態遷移の前後の開閉から出来事を組む。前後が同じなら事実は成立していないため無しである。
     pub(super) fn 前後の開閉の差から組む(経路: 封鎖できる経路の識別子, 前: 経路の開閉, 後: 経路の開閉) -> Option<Self> {
         match (前, 後) {

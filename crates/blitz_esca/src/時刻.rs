@@ -19,10 +19,10 @@ impl MValueObject for 世界の時刻 {}
 
 impl 世界の時刻 {
     /// 値が有限かつ0以上であることを確かめて時刻を作る。
-    pub fn 生成する(値: 大域秒) -> Result<Self, 世界の時刻の生成の失敗> {
+    pub fn 生成する(値: 大域秒) -> Result<Self, 世界の時刻の生成Error> {
         let 生値 = 値.値();
         if !生値.is_finite() || 生値 < 0.0 {
-            return Err(世界の時刻の生成の失敗::有限な0以上の数値でない { 値 });
+            return Err(世界の時刻の生成Error::有限な0以上の数値でない { 値 });
         }
         Ok(Self(値))
     }
@@ -46,10 +46,10 @@ impl 世界の時刻 {
 
 /// 世界の時刻の値が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 世界の時刻の生成の失敗 {
+pub enum 世界の時刻の生成Error {
     #[error("世界の時刻{値:?}が有限な0以上の数値でない(世界の時刻は有限かつ0以上でなければならない)")]
     有限な0以上の数値でない { 値: 大域秒 },
 }
 
-impl M不変Data for 世界の時刻の生成の失敗 {}
-impl MValueObject for 世界の時刻の生成の失敗 {}
+impl M不変Data for 世界の時刻の生成Error {}
+impl MValueObject for 世界の時刻の生成Error {}

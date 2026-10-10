@@ -4,7 +4,7 @@
 
 use blitz_math::秒;
 
-use crate::elapsed_time::{経過時間, 経過時間の生成の失敗};
+use crate::elapsed_time::{経過時間, 経過時間の生成Error};
 
 #[test]
 fn 経過時間_有限な0以上の数値だけを受け入れる() {
@@ -18,6 +18,6 @@ fn 経過時間_有限な0以上の数値だけを受け入れる() {
 fn 経過時間_負とnanと無限大は拒まれる() {
     for 値 in [-1.0, f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
         let 失敗 = 経過時間::生成する(秒::new(値)).expect_err("負・NaN・無限大の経過時間は拒まれるべきである");
-        assert!(matches!(失敗, 経過時間の生成の失敗::有限な0以上の数値でない { .. }));
+        assert!(matches!(失敗, 経過時間の生成Error::有限な0以上の数値でない { .. }));
     }
 }

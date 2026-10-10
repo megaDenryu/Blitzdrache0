@@ -11,7 +11,7 @@ use blitz_design::{MValueObject, M不変Data, M共有される不変Data};
 
 use super::区域の形::区域;
 use super::図式::地点と経路の図式::{Graph, 地点Id, 経路Id};
-use super::地図の失敗::地図の生成の失敗;
+use super::地図の失敗::地図の生成Error;
 use super::地図の検証::未検証の地図;
 use super::封鎖できる経路::封鎖できる経路の識別子;
 use super::積み荷::経路の積み荷;
@@ -53,7 +53,7 @@ impl 経路の両端 {
 
 impl 地点と経路のグラフ {
     /// Graphiteの完成したグラフを、区域と通り口と経路の種類の不変条件で確かめて地図にする。多重度と端点の検査はGraphiteの凍結が済ませている。
-    pub fn 検証して生成する(つながり: Graph) -> Result<Self, 地図の生成の失敗> {
+    pub fn 検証して生成する(つながり: Graph) -> Result<Self, 地図の生成Error> {
         未検証の地図::生成する(つながり).検証する()
     }
 

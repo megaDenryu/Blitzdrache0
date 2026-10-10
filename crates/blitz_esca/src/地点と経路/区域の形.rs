@@ -6,7 +6,7 @@
 use blitz_design::{MParameter, MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
-use crate::平面の幾何::多角形::{単純多角形, 単純多角形の生成の失敗};
+use crate::平面の幾何::多角形::{単純多角形, 単純多角形の生成Error};
 use crate::平面の幾何::点と線分::平面の点;
 
 /// 区域の頂点1つ。東と北をメートルで持つ。
@@ -21,15 +21,15 @@ impl MValueObject for 区域の頂点 {}
 
 /// 区域を作るための指定。頂点を北を上に見て反時計回りに並べる。検証を通ると区域になる。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 区域の指定 {
+pub struct 区域Parameter {
     頂点一覧: Vec<区域の頂点>,
 }
 
-impl M不変Data for 区域の指定 {}
-impl MParameter for 区域の指定 {}
-impl MValueObject for 区域の指定 {}
+impl M不変Data for 区域Parameter {}
+impl MParameter for 区域Parameter {}
+impl MValueObject for 区域Parameter {}
 
-impl 区域の指定 {
+impl 区域Parameter {
     pub fn 生成する(頂点一覧: Vec<区域の頂点>) -> Self {
         Self { 頂点一覧 }
     }
@@ -39,7 +39,7 @@ impl 区域の指定 {
     }
 
     /// 頂点の並びが単純多角形であることを確かめて区域を作る。
-    pub fn 検証する(self) -> Result<区域, 単純多角形の生成の失敗> {
+    pub fn 検証する(self) -> Result<区域, 単純多角形の生成Error> {
         let 頂点一覧 = self.頂点一覧.iter().map(区域の頂点::平面の点へ広げる).collect();
         Ok(区域 {
             多角形: 単純多角形::検証する(頂点一覧)?

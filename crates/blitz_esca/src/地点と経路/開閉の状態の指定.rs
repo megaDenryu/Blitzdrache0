@@ -8,16 +8,16 @@ use super::封鎖できる経路::封鎖できる経路の識別子;
 
 /// 経路の開閉の状態を作るための指定。検証は規則が自分の地図で行う。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct 経路の開閉の状態の指定 {
+pub struct 経路の開閉の状態Parameter {
     閉じている経路: Vec<封鎖できる経路の識別子>,
     出来事が触れた経路: Vec<封鎖できる経路の識別子>,
 }
 
-impl M不変Data for 経路の開閉の状態の指定 {}
-impl MParameter for 経路の開閉の状態の指定 {}
-impl MValueObject for 経路の開閉の状態の指定 {}
+impl M不変Data for 経路の開閉の状態Parameter {}
+impl MParameter for 経路の開閉の状態Parameter {}
+impl MValueObject for 経路の開閉の状態Parameter {}
 
-impl 経路の開閉の状態の指定 {
+impl 経路の開閉の状態Parameter {
     /// 閉じている経路を持ち、出来事が触れた経路を持たない指定。
     pub fn 閉じている経路から生成する(閉じている経路: Vec<封鎖できる経路の識別子>) -> Self {
         Self {

@@ -11,17 +11,17 @@ use super::開閉の規則::経路の開閉の変化;
 
 /// 開閉の状態遷移へ与える命令。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 経路の開閉の命令 {
+pub enum 経路の開閉Command {
     経路を閉じる { 経路: 封鎖できる経路の識別子 },
     経路を開く { 経路: 封鎖できる経路の識別子 },
     命令が無い,
 }
 
-impl M不変Data for 経路の開閉の命令 {}
-impl MCommand for 経路の開閉の命令 {}
-impl MStateMachineCommandInput for 経路の開閉の命令 {}
+impl M不変Data for 経路の開閉Command {}
+impl MCommand for 経路の開閉Command {}
+impl MStateMachineCommandInput for 経路の開閉Command {}
 
-impl 経路の開閉の命令 {
+impl 経路の開閉Command {
     /// 命令が指す経路。命令が無ければ無しである。
     pub fn 指す経路(&self) -> Option<&封鎖できる経路の識別子> {
         match self {
