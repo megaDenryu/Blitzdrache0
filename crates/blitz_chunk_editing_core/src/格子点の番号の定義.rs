@@ -7,7 +7,7 @@ pub(crate) struct 格子点の番号(usize);
 impl M不変Data for 格子点の番号 {}
 impl MValueObject for 格子点の番号 {}
 impl 格子点の番号 {
-    pub(crate) fn 生成する(番号: usize) -> Self {
+    pub(crate) fn new(番号: usize) -> Self {
         Self(番号)
     }
     pub(crate) fn 添字(&self) -> usize {

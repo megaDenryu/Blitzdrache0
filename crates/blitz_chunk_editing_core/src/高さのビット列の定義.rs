@@ -14,7 +14,7 @@ impl M不変Data for 高さのビット列 {}
 impl MValueObject for 高さのビット列 {}
 
 impl 高さのビット列 {
-    pub(crate) fn 生成する(ビットの並び: Vec<u32>) -> Self {
+    pub(crate) fn new(ビットの並び: Vec<u32>) -> Self {
         Self { ビットの並び }
     }
 

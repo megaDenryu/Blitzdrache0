@@ -9,7 +9,7 @@ impl M不変Data for 押し当ての番号 {}
 impl MValueObject for 押し当ての番号 {}
 impl 押し当ての番号 {
     /// 押し当ての列の番号から作る。
-    pub fn 生成する(番号: usize) -> Self {
+    pub fn new(番号: usize) -> Self {
         Self(番号)
     }
     /// 押し当ての列の中の添字。

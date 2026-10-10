@@ -9,7 +9,7 @@ impl M不変Data for 造成の筆跡 {}
 impl MValueObject for 造成の筆跡 {}
 impl 造成の筆跡 {
     /// 押し当てが1つ以上あることを確かめる。
-    pub fn 生成する(押し当ての列: Vec<造成の押し当て>) -> Result<Self, 筆跡の失敗> {
+    pub fn try_new(押し当ての列: Vec<造成の押し当て>) -> Result<Self, 筆跡の失敗> {
         if 押し当ての列.is_empty() {
             return Err(筆跡の失敗::押し当てが1つも無い);
         }
