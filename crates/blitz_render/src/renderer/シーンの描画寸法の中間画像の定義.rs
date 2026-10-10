@@ -17,8 +17,9 @@ mod 描画入力の組み立て;
 mod 確保と作り直し;
 
 use crate::auto_exposure::自動露出の観測;
-use crate::error::レンダラーError;
+use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::extent::シーンの描画寸法;
+use crate::local_visibility::画像の寸法;
 use crate::temporal_reconstruction::時間再構成の合成入力;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度バッファ;
@@ -64,7 +65,25 @@ impl シーンの描画寸法の中間画像 {
         self.時間再構成.履歴を無効にする();
     }
 
-    /// 検収が焼いた時間再構成の合成入力を据える。前提: 寸法の照合と、GPUの全作業完了の待機は呼び出し元が済ませる。
+    /// 検収が与えた合成深度の画素数が、中間画像を確保した寸法と同じかを確かめる。
+    pub(in crate::renderer) fn check合成深度の寸法(&self, 与えた: 画像の寸法) -> Result<(), フレーム入力不一致Error> {
+        if 与えた.toシーンの描画寸法() == self.寸法 {
+            return Ok(());
+        }
+        let (与えた幅, 与えた高さ, 画面の幅, 画面の高さ) = (与えた.幅(), 与えた.高さ(), self.寸法.幅(), self.寸法.高さ());
+        Err(フレーム入力不一致Error::合成深度の寸法不一致 { 与えた幅, 与えた高さ, 画面の幅, 画面の高さ })
+    }
+
+    /// 検収が与えた時間再構成の合成入力の画素数が、中間画像を確保した寸法と同じかを確かめる。
+    pub(in crate::renderer) fn check時間再構成の合成入力の寸法(&self, 与えた: 画像の寸法) -> Result<(), フレーム入力不一致Error> {
+        if 与えた.toシーンの描画寸法() == self.寸法 {
+            return Ok(());
+        }
+        let (与えた幅, 与えた高さ, 画面の幅, 画面の高さ) = (与えた.幅(), 与えた.高さ(), self.寸法.幅(), self.寸法.高さ());
+        Err(フレーム入力不一致Error::合成入力の寸法不一致 { 与えた幅, 与えた高さ, 画面の幅, 画面の高さ })
+    }
+
+    /// 検収が焼いた時間再構成の合成入力を据える。前提: `check時間再構成の合成入力の寸法`による照合と、GPUの全作業完了の待機は呼び出し元が済ませる。
     pub(in crate::renderer) fn try_set時間再構成の合成入力(&mut self, 確保係: &GPU資源の確保係<'_>, 合成入力: &時間再構成の合成入力) -> Result<(), レンダラーError> {
         self.時間再構成.try_set合成入力(確保係, 合成入力)
     }
