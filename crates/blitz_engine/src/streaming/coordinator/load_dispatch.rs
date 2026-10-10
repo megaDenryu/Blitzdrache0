@@ -5,7 +5,7 @@
 
 use super::ストリーミング調停;
 
-use crate::streaming::{chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, loader::チャンクの読み込みError, reset_generation::リセット世代};
+use crate::streaming::{チャンク要求def::チャンク要求, coordinator_error::ストリーミング調停Error, loader::チャンクの読み込みError, リセット世代def::リセット世代};
 use crate::{カタログ, チャンク座標};
 
 impl ストリーミング調停 {

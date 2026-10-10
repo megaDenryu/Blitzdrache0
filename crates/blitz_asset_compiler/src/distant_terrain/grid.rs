@@ -1,6 +1,6 @@
 //! 高さ場を25メートル刻みの粗い格子として参照する器。
 
-use blitz_engine::height_field::{高さ場, 高さ場諸元};
+use blitz_engine::高さ場::{高さ場, 高さ場諸元};
 use blitz_math::メートル;
 
 use super::error::遠景のコンパイルError;

@@ -9,7 +9,7 @@
 //! (参照: `_doc/設計/マルチマテリアルと材質境界.md`「地表の層の重ね合わせ」)。
 
 use blitz_design::M不変Data;
-use blitz_engine::surface_layer_textures::{地表層の数, 地表層テクスチャ集の読み口};
+use blitz_engine::地表層テクスチャ集::{地表層の数, 地表層テクスチャ集の読み口};
 use blitz_math::大域ワールド位置;
 use blitz_render::{テクスチャ用途, テクスチャ素材};
 

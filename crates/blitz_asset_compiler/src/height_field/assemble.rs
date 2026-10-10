@@ -9,7 +9,7 @@
 
 use std::collections::HashMap;
 
-use blitz_engine::height_field::{高さ場, 高さ場諸元};
+use blitz_engine::高さ場::{高さ場, 高さ場諸元};
 use blitz_engine::チャンク座標;
 use blitz_math::{メートル, 大域メートル};
 

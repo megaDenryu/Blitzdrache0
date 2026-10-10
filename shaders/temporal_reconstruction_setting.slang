@@ -9,7 +9,7 @@ struct TemporalReconstructionSetting
 {
     float nearClip;
     float farClip;
-    // 今のフレームの色が結果へ占める割合。正本は`crates/blitz_engine/src/temporal_reconstruction/constants.rs`。
+    // 今のフレームの色が結果へ占める割合。正本は`crates/blitz_engine/src/時間再構成/constants.rs`。
     float currentFrameRatio;
     // 同じ面のものだと認める奥行きの食い違いの上限を、今のフレームの奥行きへの割合で表した値。
     float disocclusionTolerance;

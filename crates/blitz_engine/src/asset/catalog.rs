@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use blitz_file::{相対ファイルパス, 絶対ファイルパス};
 
 use super::id::アセットID;
-use super::{asset_metadata::アセットメタデータ, catalog_entry::カタログ項目, world_provenance::世界の由来};
+use super::{アセットメタデータdef::アセットメタデータ, カタログ項目def::カタログ項目, 世界の由来def::世界の由来};
 
 /// アセットID → 生成物の対応表。
 #[derive(Debug)]

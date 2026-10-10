@@ -7,7 +7,7 @@
 use blitz_file::ファイル名の雛形;
 
 use super::id::アセットID;
-use super::runtime_file::実行時アセットの公開完了印;
+use super::実行時形式のファイルdef::実行時アセットの公開完了印;
 
 /// 生成物1つのファイル名の表記。宣言とその型付きの定数がこの1つを読む。
 const 生成物のファイル名の雛形の表記: &str = "{}.blitzasset";

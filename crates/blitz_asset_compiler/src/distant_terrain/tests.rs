@@ -1,6 +1,6 @@
 //! 粗い面の沈みが詳細面との正の隙間を保証する検査。
 
-use blitz_engine::height_field::{高さ場, 高さ場諸元};
+use blitz_engine::高さ場::{高さ場, 高さ場諸元};
 use blitz_math::{メートル, 大域メートル};
 
 use super::{cell_scan, grid, sink, 遠景の沈み統計};

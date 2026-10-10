@@ -6,7 +6,7 @@
 //! 通って見え方を確かめられるようにするためである。試験が組み立てを写して書くと、本番の引数や順序を変えても試験が落ちない。
 
 use blitz_appearance::天空の生成条件;
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_render::レンダラーの生成条件;
 
 use super::super::自動露出の経過秒の作り方を選ぶ;

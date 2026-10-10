@@ -6,7 +6,7 @@
 
 mod pixel;
 
-use blitz_engine::temporal_reconstruction::{今のフレームの寄与率, 出現領域の相対許容, 線形色};
+use blitz_engine::時間再構成::{今のフレームの寄与率, 出現領域の相対許容, 線形色};
 use blitz_render::HDR読み戻し画像;
 use blitz_render::local_visibility::{射影の復元, 画像の寸法};
 

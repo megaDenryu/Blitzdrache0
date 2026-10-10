@@ -4,16 +4,16 @@
 
 use std::collections::HashSet;
 
-use super::{overuse_eviction, priority_eviction};
+use super::{使いすぎの追い出し, 優先度による追い出し};
 
 use crate::streaming::{
-    chunk_diff::チャンク集合差分,
-    chunk_ledger::チャンク台帳,
+    チャンク集合差分def::チャンク集合差分,
+    チャンク台帳def::チャンク台帳,
     coordinator_error::ストリーミング調停Error,
-    eviction_hysteresis::退避優位計数,
-    memory_budget::ストリーミング予算,
-    memory_candidate::チャンク予算候補,
-    memory_result::{ストリーミング予算結果, 予算判定},
+    退避優位計数def::退避優位計数,
+    ストリーミング予算def::ストリーミング予算,
+    チャンク予算候補def::チャンク予算候補,
+    ストリーミング予算結果def::{ストリーミング予算結果, 予算判定},
 };
 use crate::チャンク座標;
 
@@ -26,7 +26,7 @@ pub(super) fn try_必要集合を確定させる(
 ) -> Result<(予算判定, チャンク集合差分), ストリーミング調停Error> {
     let 現在使用量 = 台帳.try_calc現在使用量()?;
     if 予算.上限を超えるか(現在使用量) {
-        return overuse_eviction::try_退避へ倒す(予算, 台帳, 中心, 優位計数, 解決済み一覧);
+        return 使いすぎの追い出し::try_退避へ倒す(予算, 台帳, 中心, 優位計数, 解決済み一覧);
     }
     let 新規候補: Vec<_> = 解決済み一覧.iter().copied().filter(|候補| 台帳.状態を参照する(候補.要求().座標()).is_none()).collect();
     let 結果 = 予算.try_apply候補一覧(現在使用量, &新規候補)?;
@@ -40,7 +40,7 @@ pub(super) fn try_必要集合を確定させる(
         .collect();
     let mut 差分 = 台帳.try_apply必要集合(&反映集合)?;
     let 未収容の先頭 = 最初の除外候補(&新規候補, &結果);
-    let 退避一覧 = priority_eviction::try_収容余地を作る(台帳, 中心, 優位計数, 予算.上限(), 未収容の先頭, &[])?;
+    let 退避一覧 = 優先度による追い出し::try_収容余地を作る(台帳, 中心, 優位計数, 予算.上限(), 未収容の先頭, &[])?;
     台帳.try_apply退避(&退避一覧)?;
     差分.解除要求を足す(&退避一覧);
     Ok((calc予算判定(結果.判定().clone(), 未収容の先頭, 退避一覧), 差分))

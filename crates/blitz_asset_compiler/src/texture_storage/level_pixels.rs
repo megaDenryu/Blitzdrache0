@@ -3,7 +3,7 @@
 //! 2x2平均の縮小の端の扱いが、同じ1つの丸めの規則を使う。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`
 
-use blitz_engine::texture_storage::{テクスチャ格納形式, 縮小段の寸法};
+use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;

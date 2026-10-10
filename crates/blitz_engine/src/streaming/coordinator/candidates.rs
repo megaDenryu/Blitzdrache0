@@ -3,7 +3,7 @@
 //! 付ける量はカタログ由来の見積であり、過去に読んで観測を覚えている座標だけは見積と観測の大きいほうへそろえる。
 
 use crate::streaming::{
-    chunk_directory::チャンク目録, chunk_request::チャンク要求, coordinator_error::ストリーミング調停Error, memory_candidate::チャンク予算候補, memory_estimate::try_calcチャンクメモリ量の見積, observed_read_size::観測済み読込量
+    チャンク目録def::チャンク目録, チャンク要求def::チャンク要求, coordinator_error::ストリーミング調停Error, チャンク予算候補def::チャンク予算候補, メモリの見積::try_calcチャンクメモリ量の見積, 観測済み読込量def::観測済み読込量
 };
 use crate::カタログ;
 

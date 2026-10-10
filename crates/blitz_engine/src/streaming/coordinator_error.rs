@@ -3,7 +3,7 @@
 use crate::{アセットID, チャンク座標, 実行時シーンの読み込みError};
 
 use super::{
-    error::チャンク格子の計算Error, ledger_error::チャンク台帳の更新Error, loader::チャンクの読み込みError, memory_budget::ストリーミング予算の確認Error, memory_estimate::ストリーミング見積の計算Error
+    error::チャンク格子の計算Error, チャンク台帳の更新errordef::チャンク台帳の更新Error, loader::チャンクの読み込みError, ストリーミング予算def::ストリーミング予算の確認Error, メモリの見積::ストリーミング見積の計算Error
 };
 
 #[derive(Debug, thiserror::Error)]

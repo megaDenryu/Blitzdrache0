@@ -1,13 +1,13 @@
 // 1画素ぶんの再構成の合成そのもの。受け取るのは今のフレームの色・履歴の色・近傍の色の範囲・履歴の採否・
 // 今のフレームの寄与率、返すのは再構成後の色である。
-// 注意: 合成の順の正本は`crates/blitz_engine/src/temporal_reconstruction/pixel_reconstruction.rs`であり、
+// 注意: 合成の順の正本は`crates/blitz_engine/src/時間再構成/画素ごとの再構成.rs`であり、
 // ここはその写しである。順は採否 → 近傍の範囲で収める → 輝度で重み付けて混ぜるの3段であり、入れ替えられない。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import unfused_arithmetic;
 
 // 相対輝度Y = 0.2126R + 0.7152G + 0.0722B(BT.709の係数)の3成分の重み。
-// 注意: 値の正本は`crates/blitz_engine/src/temporal_reconstruction/constants.rs`であり、その正本は
+// 注意: 値の正本は`crates/blitz_engine/src/時間再構成/constants.rs`であり、その正本は
 // 自動露出の層と同じ値でなければならない。3つの一致は`cargo xtask conform`の定数一致検査が見る。
 static const float temporalRedWeight = 0.2126;
 static const float temporalGreenWeight = 0.7152;

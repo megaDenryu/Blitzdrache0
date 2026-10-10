@@ -5,7 +5,7 @@
 //! リポジトリのソースルートは作業ディレクトリでなく`試験の置き場`が導く。
 
 use blitz_asset_compiler::try_高さ場アセットをコンパイルする;
-use blitz_engine::height_field::{世界の高さ場の安定IDの文字列, 地表高さの問い合わせ結果, 高さ場の読み口};
+use blitz_engine::高さ場::{世界の高さ場の安定IDの文字列, 地表高さの問い合わせ結果, 高さ場の読み口};
 use blitz_engine::{アセットID, カタログ, 実行時アセットのパス};
 use blitz_math::{大域メートル, 大域ワールド位置};
 

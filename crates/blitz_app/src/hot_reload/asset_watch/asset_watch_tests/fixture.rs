@@ -4,10 +4,10 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use blitz_engine::surface_layer_textures::{
+use blitz_engine::地表層テクスチャ集::{
     try_地表層テクスチャ集を実行時形式へ格納する, エンジン材質名, 世界の地表層テクスチャ集の安定IDの文字列, 地表層ごとの材質索引, 地表層のタイル, 地表層の数, 地表層テクスチャ集
 };
-use blitz_engine::texture_storage::{テクスチャ格納形式, 格納済みテクスチャ};
+use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 格納済みテクスチャ};
 use blitz_engine::{
     try_カタログを実行時形式へ格納する, try_チャンク目録を実行時形式へ格納する, アセットID, チャンク一辺, チャンク目録, ファイルに書くカタログ, 実行時アセットのパス
 };

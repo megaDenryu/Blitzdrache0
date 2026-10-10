@@ -12,8 +12,8 @@
 
 use blitz_render::段別描画範囲;
 
-use super::caster_distance::キャスター距離分布;
-use super::stage_tray::段別ID受け皿;
+use super::キャスター距離分布def::キャスター距離分布;
+use super::詳細段別の受け皿::段別ID受け皿;
 
 #[derive(Default)]
 pub struct 可視個体と段の選別係 {

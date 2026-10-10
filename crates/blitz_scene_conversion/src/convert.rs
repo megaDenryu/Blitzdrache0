@@ -6,7 +6,7 @@ mod material;
 
 pub(super) use material::try_toマテリアル素材;
 
-use blitz_engine::texture_storage::{テクスチャ格納形式, 格納済みテクスチャ};
+use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 格納済みテクスチャ};
 use blitz_engine::{メッシュデータ, 描画形状};
 use blitz_render::{テクスチャ用途, テクスチャ素材, メッシュ素材, 詳細段メッシュ列};
 

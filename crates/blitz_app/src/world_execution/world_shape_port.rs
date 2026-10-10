@@ -14,9 +14,9 @@ mod answer_mapping;
 mod error;
 mod shape_source;
 
-use blitz_engine::height_field::高さ場の読み口;
-use blitz_engine::static_shape::index::静的な子形状の候補;
-use blitz_engine::world_shape_query::世界の形への問い合わせ;
+use blitz_engine::高さ場::高さ場の読み口;
+use blitz_engine::静的物理形状::index::静的な子形状の候補;
+use blitz_engine::世界の形への問い合わせ::世界の形への問い合わせ;
 use blitz_game::{世界の形を尋ねる口, 掃引の答え, 胴体カプセル};
 use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 

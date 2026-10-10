@@ -5,13 +5,16 @@ use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
 use blitz_render::clustered_lighting::{クラスタ多光源入力Error, 影響半径};
 use blitz_render::{ライティング入力, ライティング入力Error, 光強度, 光色, 局所光源列, 影の落ち方, 影入力, 影正射影範囲, 方向光入力, 点光源の可視性, 点光源入力, 環境光係数};
 
-mod from_sky_state;
+#[path = "lighting/天空状態からの写し.rs"]
+mod 天空状態からの写し;
 #[cfg(test)]
-mod from_sky_state_tests;
+#[path = "lighting/天空状態からの写しtests.rs"]
+mod 天空状態からの写しtests;
 #[cfg(test)]
-mod lighting_tests;
+#[path = "lighting/照明tests.rs"]
+mod 照明tests;
 
-pub use from_sky_state::try_天空状態をライティングへ写す;
+pub use 天空状態からの写し::try_天空状態をライティングへ写す;
 
 /// 影の正射影が見る範囲の中心。既定シーンは原点近傍に置くため世界原点を注視する。
 const 影注視点メートル: f64 = 0.0;

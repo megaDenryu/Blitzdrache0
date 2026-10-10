@@ -7,7 +7,7 @@ mod source_scene;
 
 use std::path::PathBuf;
 
-use blitz_engine::texture_storage::格納済みテクスチャ;
+use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::{try_シーンを実行時形式へ格納する, アセットメタデータ, シーンデータ, マテリアルデータ, 描画形状};
 
 use crate::assembled_scene::組み立てたシーン;

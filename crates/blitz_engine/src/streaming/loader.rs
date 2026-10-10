@@ -13,8 +13,8 @@ pub use error::チャンクの読み込みError;
 pub use result::{チャンク読込完了, チャンク読込成果};
 use worker::読込ジョブ;
 
-use super::loader_settings::チャンク読込設定;
-use super::reset_generation::リセット世代;
+use super::チャンク読込設定def::チャンク読込設定;
+use super::リセット世代def::リセット世代;
 
 pub struct チャンク読込器 {
     要求送信: SyncSender<読込ジョブ>,

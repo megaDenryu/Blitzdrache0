@@ -26,7 +26,7 @@ mod 描画入力tests;
 #[path = "描画入力/可視判定の材料.rs"]
 mod 可視判定の材料;
 
-use blitz_engine::primitive_draw_item::プリミティブ描画項目List;
+use blitz_engine::プリミティブ描画項目::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};
 use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン素材, 描画対象の添字};
 

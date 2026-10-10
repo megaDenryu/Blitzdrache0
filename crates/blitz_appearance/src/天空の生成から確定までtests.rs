@@ -11,7 +11,7 @@ mod 後から始めた手順との取り違えtests;
 #[path = "天空の生成から確定までtests/手順の天空の取り違えtests.rs"]
 mod 手順の天空の取り違えtests;
 
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_engine::{カメラ, 既定ライティングを作る};
 use blitz_math::{大域ワールド位置, 秒};
 use blitz_render::{シーンの描画寸法, 寸法を決めたシーンを描く場所, 描画結果, 見送り理由};

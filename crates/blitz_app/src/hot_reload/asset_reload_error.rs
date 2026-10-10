@@ -9,5 +9,5 @@ pub(crate) enum 実行時アセット一式の再読込エラー {
     #[error("起動時シーンを読み直せなかった: {0}")]
     起動時シーン(#[from] blitz_engine::実行時シーンの読み込みError),
     #[error("地表層テクスチャ集を読み直せなかった: {0}")]
-    地表層テクスチャ集(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集の読み込みError),
+    地表層テクスチャ集(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み込みError),
 }

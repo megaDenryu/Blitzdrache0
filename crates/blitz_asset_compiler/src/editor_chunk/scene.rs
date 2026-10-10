@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::static_shape::チャンクの静的物理形状;
+use blitz_engine::静的物理形状::チャンクの静的物理形状;
 use blitz_engine::{シーンデータ, チャンク座標};
 
 use super::source::エディターチャンクソース;

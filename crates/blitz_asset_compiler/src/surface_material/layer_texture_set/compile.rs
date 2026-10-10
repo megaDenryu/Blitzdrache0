@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::surface_layer_textures::{try_地表層テクスチャ集を実行時形式へ格納する, エンジン材質名, 地表層のタイル, 地表層テクスチャ集};
+use blitz_engine::地表層テクスチャ集::{try_地表層テクスチャ集を実行時形式へ格納する, エンジン材質名, 地表層のタイル, 地表層テクスチャ集};
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::error::地表層テクスチャ集のコンパイルError;

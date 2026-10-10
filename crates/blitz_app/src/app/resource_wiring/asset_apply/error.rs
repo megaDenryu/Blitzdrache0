@@ -9,7 +9,7 @@ pub(in crate::app) enum 実行時アセットの反映Error {
     #[error("チャンク一辺が実行中の世界と違うため一式を採用しなかった: {0}")]
     チャンク一辺不一致(#[from] blitz_engine::チャンク目録の差し替えError),
     #[error("新しい高さ場を読み込めなかった: {0}")]
-    高さ場読込失敗(#[from] blitz_engine::height_field::高さ場の読み込みError),
+    高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場の読み込みError),
     #[error("新しい地表層テクスチャ集を層のタイルへ写せなかった: {0}")]
     地表の層のタイル変換失敗(描画入力の変換Error),
     #[error("読み直した起動時シーンを描画入力へ変換できなかった: {0}")]

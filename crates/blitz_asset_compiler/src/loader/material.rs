@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::texture_storage::格納済みテクスチャ;
+use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
 use crate::error::アセットのコンパイルError;

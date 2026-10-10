@@ -3,7 +3,7 @@
 
 use super::ストリーミング調停;
 
-use crate::streaming::{coordinator_error::ストリーミング調停Error, transfer_total::ストリーミング転送量};
+use crate::streaming::{coordinator_error::ストリーミング調停Error, ストリーミング転送量def::ストリーミング転送量};
 
 impl ストリーミング調停 {
     /// 起動からこのフレームまでに運んだ量の累計。

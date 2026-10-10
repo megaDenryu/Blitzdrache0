@@ -4,7 +4,7 @@
 //! 各口は自分が触る共有の状態だけを名前の付いた引数で受け、世界実行を丸ごと受けない(切り出しの根拠義務)。
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断13」。
 
-use blitz_engine::height_field::高さ場の読み口;
+use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{ゲームの操作意図, 移動の観測結果, 胴体の移動の状態遷移Parameter};
 use blitz_math::秒;
 

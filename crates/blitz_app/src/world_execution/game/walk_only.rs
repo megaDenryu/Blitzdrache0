@@ -10,7 +10,7 @@
 
 mod ground;
 
-use blitz_engine::height_field::高さ場の読み口;
+use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{プレイヤーの位置と向き, 歩くだけのゲームの状態, 移動状態, 胴体の移動};
 use blitz_math::大域ワールド位置;
 

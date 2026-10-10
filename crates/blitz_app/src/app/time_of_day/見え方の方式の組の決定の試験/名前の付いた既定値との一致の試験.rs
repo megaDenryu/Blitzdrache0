@@ -7,7 +7,7 @@
 //! 局所可視度の上書きの起動引数の既定と、起動時の組み立ての引数が、`既定の見え方`の選択と食い違うことである。
 
 use blitz_appearance::{既定の見え方, 自動露出の経過秒の作り方, 見え方の方式の組};
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_render::cascade::影の一辺解像度;
 
 use super::super::天空配線;

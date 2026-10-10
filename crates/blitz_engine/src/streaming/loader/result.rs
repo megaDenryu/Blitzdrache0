@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use crate::streaming::reset_generation::リセット世代;
+use crate::streaming::リセット世代def::リセット世代;
 use crate::{シーンデータ, チャンク座標, 実行時シーンの読み込みError};
 
 #[derive(Debug)]

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「インスタンス群の表現」
 
 use super::error::インスタンス群の生成Error;
-use crate::asset::mesh_data::メッシュデータ;
+use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::個体詳細段;
 
 /// 段番号がu8に収まる上限。これを超える段数は段の順序を番号で表せない。

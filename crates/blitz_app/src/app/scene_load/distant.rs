@@ -7,7 +7,7 @@ use crate::error::起動Error;
 use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 描画対象の並べ方, 束の描画入力};
 
 pub(in crate::app) fn try_遠景を読み込んで変換する(カタログ: &カタログ, 材料: シーンを描画入力へ写す材料<'_>) -> Result<Option<(シーンデータ, 束の描画入力)>, 起動Error> {
-    let id = アセットID::try_new(blitz_engine::height_field::世界の遠景地形の安定IDの文字列)?;
+    let id = アセットID::try_new(blitz_engine::高さ場::世界の遠景地形の安定IDの文字列)?;
     let Some(ファイル) = 実行時シーンのファイル::fromカタログの安定id(カタログ, &id) else {
         return Ok(None);
     };

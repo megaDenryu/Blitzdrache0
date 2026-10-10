@@ -6,7 +6,7 @@
 //! タイル画像の名前の雛形はソースルートのパスの宣言(`地表層のタイルのパス`)が持つ。
 
 use blitz_asset_compiler::地表層のタイルのパス;
-use blitz_engine::surface_layer_textures::エンジン材質名;
+use blitz_engine::地表層テクスチャ集::エンジン材質名;
 
 use crate::try_画像を保存する;
 

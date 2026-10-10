@@ -4,7 +4,7 @@
 //! 受け取るのは1段のテクスチャデータ、返すのはその段のBC1のバイト列である。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`
 
-use blitz_engine::texture_storage::{ブロックの一辺の画素数, ブロック格子, 縮小段の寸法};
+use blitz_engine::テクスチャの格納::{ブロックの一辺の画素数, ブロック格子, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;

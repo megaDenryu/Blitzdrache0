@@ -1,7 +1,7 @@
 //! 地表層テクスチャ集を焼く工程の型付きエラー。層割当の値の破れ・タイル画像の読み取りの破れ・
 //! テクスチャ集そのものの検証の破れの3つをこの1つの語彙で表す。
 
-use blitz_engine::surface_layer_textures::{地表層テクスチャ集の実行時形式の読み書きError, 地表層テクスチャ集の生成Error};
+use blitz_engine::地表層テクスチャ集::{地表層テクスチャ集の実行時形式の読み書きError, 地表層テクスチャ集の生成Error};
 use thiserror::Error;
 
 #[derive(Debug, Error)]

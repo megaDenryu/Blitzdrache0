@@ -10,8 +10,8 @@
 #[path = "フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs"]
 mod 整合を確かめる前のフレームの組み立ての方式def;
 
-use blitz_engine::local_visibility::拡散間接方式;
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::局所可視性::拡散間接方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_render::{深度プリパス方式, 空中遠近合成の有無};
 
 pub use 整合を確かめる前のフレームの組み立ての方式def::整合を確かめる前のフレームの組み立ての方式;

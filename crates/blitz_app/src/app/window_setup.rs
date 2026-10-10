@@ -7,7 +7,7 @@
 mod materials;
 mod window_create;
 
-use blitz_engine::surface_layer_textures::地表層テクスチャ集の読み口;
+use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use winit::event_loop::ActiveEventLoop;
 
 pub(in crate::app) use materials::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};

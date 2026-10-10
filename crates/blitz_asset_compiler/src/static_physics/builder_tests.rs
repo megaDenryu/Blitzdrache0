@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_assembly::{展開器, 組み立て手順, 部品ID, 部品ごとの配置List, 部品の境界箱, 部品カタログ組み立て器, 部品定義};
-use blitz_engine::static_shape::衝突対象の安定識別子;
+use blitz_engine::静的物理形状::衝突対象の安定識別子;
 use blitz_engine::個体配置;
 
 use super::building_builder::建物の静的物理形状の組み手;

@@ -4,31 +4,43 @@
 //! `blitz_render`の大気数学が持つ。
 //! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「大気のベイク済み画像方式の設計(第7段で実装する)」
 
-mod absorption_component;
-mod albedo_rgb;
+#[path = "atmosphere/吸収成分def.rs"]
+mod 吸収成分def;
+#[path = "atmosphere/地表反射率.rs"]
+mod 地表反射率;
+#[path = "atmosphere/asymmetry.rs"]
 mod asymmetry;
-mod density_layer;
-mod density_profile;
-mod extinction_rgb;
-mod key_digest;
-mod mie_component;
-mod planet_shape;
-mod rayleigh_component;
-mod static_key;
-#[path = "atmosphere/大気媒体の物理定数の定義.rs"]
-mod 大気媒体の物理定数の定義;
+#[path = "atmosphere/密度分布層def.rs"]
+mod 密度分布層def;
+#[path = "atmosphere/密度分布def.rs"]
+mod 密度分布def;
+#[path = "atmosphere/消散係数.rs"]
+mod 消散係数;
+#[path = "atmosphere/キー畳み込みdef.rs"]
+mod キー畳み込みdef;
+#[path = "atmosphere/ミー成分def.rs"]
+mod ミー成分def;
+#[path = "atmosphere/惑星形状def.rs"]
+mod 惑星形状def;
+#[path = "atmosphere/レイリー成分def.rs"]
+mod レイリー成分def;
+#[path = "atmosphere/大気静的キーdef.rs"]
+mod 大気静的キーdef;
+#[path = "atmosphere/大気媒体の物理定数def.rs"]
+mod 大気媒体の物理定数def;
 
 #[cfg(test)]
-mod atmosphere_tests;
+#[path = "atmosphere/大気tests.rs"]
+mod 大気tests;
 
-pub use absorption_component::吸収成分;
-pub use albedo_rgb::地表反射率RGB;
+pub use 吸収成分def::吸収成分;
+pub use 地表反射率::地表反射率RGB;
 pub use asymmetry::位相非対称係数;
-pub use density_layer::密度分布層;
-pub use density_profile::密度分布;
-pub use extinction_rgb::消散係数RGB;
-pub use mie_component::ミー成分;
-pub use planet_shape::惑星形状;
-pub use rayleigh_component::レイリー成分;
-pub use static_key::大気静的キー;
-pub use 大気媒体の物理定数の定義::大気媒体の物理定数;
+pub use 密度分布層def::密度分布層;
+pub use 密度分布def::密度分布;
+pub use 消散係数::消散係数RGB;
+pub use ミー成分def::ミー成分;
+pub use 惑星形状def::惑星形状;
+pub use レイリー成分def::レイリー成分;
+pub use 大気静的キーdef::大気静的キー;
+pub use 大気媒体の物理定数def::大気媒体の物理定数;

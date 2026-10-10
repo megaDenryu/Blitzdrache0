@@ -1,5 +1,5 @@
 // 自動露出のヒストグラム集計。光のにじみを加える前のHDR中間画像を1画素ずつ読み、ビンと2つの枠へ数え上げる。
-// 注意: 集計の定義の正本は`crates/blitz_engine/src/auto_exposure/aggregation.rs`にあり、ここはその写しである。
+// 注意: 集計の定義の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`にあり、ここはその写しである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import auto_exposure_luminance;

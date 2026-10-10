@@ -4,7 +4,7 @@
 //! 監視の実装から分けるのは、この数え上げがホットリロードの唯一の公開の口であり、読み手が
 //! mtimeの走査もslangcの起動も読まずに「何が起こりうるか」だけを見られるようにするためである。
 
-use blitz_engine::surface_layer_textures::地表層テクスチャ集の読み口;
+use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use blitz_engine::{カタログ, シーンデータ, チャンク目録, 実行時シーンの内容};
 use blitz_render::indirect_lighting::契約別のシーン描画シェーダー;
 

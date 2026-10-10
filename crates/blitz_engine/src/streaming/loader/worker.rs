@@ -8,11 +8,11 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use crate::asset::実行時シーンのファイル;
-use crate::streaming::reset_generation::リセット世代;
+use crate::streaming::リセット世代def::リセット世代;
 use crate::チャンク座標;
 
 use super::{result::チャンク読込成果, チャンクの読み込みError, チャンク読込器, チャンク読込完了};
-use crate::streaming::loader_settings::チャンク読込設定;
+use crate::streaming::チャンク読込設定def::チャンク読込設定;
 
 pub(super) struct 読込ジョブ {
     pub(super) チャンク: チャンク座標,

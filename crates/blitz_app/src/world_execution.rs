@@ -60,7 +60,7 @@ mod 観測の記録;
 
 pub(crate) use step_seconds::ゲーム更新の刻みの長さ;
 
-use blitz_engine::height_field::高さ場の読み口;
+use blitz_engine::高さ場::高さ場の読み口;
 
 use entity_ledger::ゲーム状態の台帳;
 use カメラの配線::プレイヤーカメラの配線;

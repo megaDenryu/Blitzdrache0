@@ -4,7 +4,7 @@
 //! 読むことと据えることを分けるのは、反映の準備が状態を1つも変えずに失敗しうる工程を全部終えてから据えるためである
 //! (参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断11」の`資源の配線`)。
 
-use blitz_engine::height_field::{高さ場の読み口, 高さ場の読み込みError};
+use blitz_engine::高さ場::{高さ場の読み口, 高さ場の読み込みError};
 use blitz_render::{レンダラーError, 描画束ID};
 use blitz_scene_conversion::束の描画入力;
 

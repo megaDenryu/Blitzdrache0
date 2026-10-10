@@ -2,7 +2,7 @@
 //!
 //! 3つを1つのファイルに置くのは、どれも宣言の表が原型として参照するglTFのファイルだけを持ち、世界のソースディレクトリと違って目録を持たないためである。
 
-use blitz_engine::surface_layer_textures::エンジン材質名;
+use blitz_engine::地表層テクスチャ集::エンジン材質名;
 
 use crate::source_asset_paths::部品の名前;
 

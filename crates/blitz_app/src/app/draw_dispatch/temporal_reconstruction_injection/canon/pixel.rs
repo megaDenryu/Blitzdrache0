@@ -3,7 +3,7 @@
 //! 突き合わせの数え上げと分けるのは、この工程が「正本をどう組み立てるか」だけを持ち、GPUの読み戻しを1つも知らないためである。
 //! 合成の順は`blitz_engine::temporal_reconstruction::一画素を再構成する`が持ち、ここは入力を揃えて渡すだけである。
 
-use blitz_engine::temporal_reconstruction::{
+use blitz_engine::時間再構成::{
     try_一画素を再構成する, ビュー空間の奥行き, 今のフレームの寄与率, 出現領域の相対許容, 動きベクトル, 履歴を採るか判定する, 画面上の位置, 線形色, 近傍の色の範囲
 };
 use blitz_math::メートル;

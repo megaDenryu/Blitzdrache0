@@ -11,9 +11,9 @@
 
 use super::定数の組;
 
-const 正本: &str = "crates/blitz_engine/src/temporal_reconstruction/constants.rs";
+const 正本: &str = "crates/blitz_engine/src/時間再構成/constants.rs";
 const シェーダーの写し: &str = "shaders/temporal_reconstruction_blend.slang";
-const 自動露出の正本: &str = "crates/blitz_engine/src/auto_exposure/luminance.rs";
+const 自動露出の正本: &str = "crates/blitz_engine/src/自動露出/luminance.rs";
 
 pub(super) const 定数一覧: [定数の組; 6] = [
     定数の組 {

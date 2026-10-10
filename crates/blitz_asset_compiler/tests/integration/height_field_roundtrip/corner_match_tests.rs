@@ -1,7 +1,7 @@
 //! 貼り合わせた高さ場の各チャンクの角の格子点が、元の高さ格子の標本と一致することの検査。
 
 use blitz_asset_compiler::try_高さ場アセットをコンパイルする;
-use blitz_engine::height_field::try_実行時形式から高さ場を読む;
+use blitz_engine::高さ場::try_実行時形式から高さ場を読む;
 use blitz_math::大域メートル;
 
 use super::{to端からの大域添字, チャンクの一辺メートル, 地形の世界のソース一覧, 端のチャンク};

@@ -3,7 +3,7 @@
 //! 溢れたまま読込を投入すると、どの完了が最新かを判別できないままアセットの古い内容を描き続けるからである。
 //! 参照: `_doc/設計/チャンクストリーミング.md`「ホットリロードとの併用」
 
-use crate::streaming::{coordinator_error::ストリーミング調停Error, reset_generation::リセット世代};
+use crate::streaming::{coordinator_error::ストリーミング調停Error, リセット世代def::リセット世代};
 
 #[derive(Debug, Clone, Copy)]
 pub(super) enum 世代状態 {

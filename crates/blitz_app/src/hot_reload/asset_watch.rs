@@ -2,7 +2,7 @@
 
 mod asset_watch_tests;
 
-use blitz_engine::surface_layer_textures::地表層テクスチャ集の読み口;
+use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use blitz_engine::{アセットID, カタログ, 実行時シーンのファイル, 実行時シーンの内容};
 
 use super::asset_reload_error::実行時アセット一式の再読込エラー;

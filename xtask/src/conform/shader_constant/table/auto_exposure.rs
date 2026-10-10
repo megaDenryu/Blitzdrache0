@@ -14,8 +14,8 @@
 
 use super::定数の組;
 
-const 輝度の正本: &str = "crates/blitz_engine/src/auto_exposure/luminance.rs";
-const 目盛の正本: &str = "crates/blitz_engine/src/auto_exposure/histogram_scale.rs";
+const 輝度の正本: &str = "crates/blitz_engine/src/自動露出/luminance.rs";
+const 目盛の正本: &str = "crates/blitz_engine/src/自動露出/histogram_scale.rs";
 const ビン数の前置き: &str = "pub const ビン数: usize = ";
 const 実測の入口の写し: &str = "xtask/src/relative_luminance.rs";
 const 輝度の写し: &str = "shaders/auto_exposure_luminance.slang";
@@ -89,7 +89,7 @@ pub(super) const 定数一覧: [定数の組; 12] = [
         写しの前置き: "static const uint lastBinIndex = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_engine/src/auto_exposure/derivation.rs",
+        正本パス: "crates/blitz_engine/src/自動露出/derivation.rs",
         正本の前置き: "const 片側の除外を決める除数: u32 = ",
         写しパス: "shaders/auto_exposure_derivation.slang",
         写しの前置き: "static const uint oneSideExclusionDivisor = ",

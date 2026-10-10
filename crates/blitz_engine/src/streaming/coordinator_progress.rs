@@ -3,7 +3,7 @@
 
 use crate::チャンク座標;
 
-use super::{memory_amount::ストリーミングメモリ量, memory_result::予算判定};
+use super::{ストリーミングメモリ量def::ストリーミングメモリ量, ストリーミング予算結果def::予算判定};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ストリーミング進行 {

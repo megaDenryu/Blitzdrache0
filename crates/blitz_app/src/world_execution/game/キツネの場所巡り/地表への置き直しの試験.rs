@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_engine::height_field::{高さ場, 高さ場の読み口, 高さ場諸元};
+use blitz_engine::高さ場::{高さ場, 高さ場の読み口, 高さ場諸元};
 use blitz_game::確定済みの操作入力;
 use blitz_math::{メートル, ラジアン, 大域メートル, 大域ワールド位置};
 

@@ -3,7 +3,7 @@
 //! 2つを別々の呼び出しで作らないのは、どちらも同じ展開の結果から導かれ、別々に展開すると描いている形と
 //! 当たる形が食い違いうるためである。展開は1回だけ行い、その1つの配置表から両方を作る。
 
-use blitz_engine::static_shape::チャンクの静的物理形状;
+use blitz_engine::静的物理形状::チャンクの静的物理形状;
 
 use crate::assembled_scatter::groups::部品ごとの群List;
 

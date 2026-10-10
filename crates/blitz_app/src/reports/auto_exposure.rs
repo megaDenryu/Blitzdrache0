@@ -7,7 +7,7 @@
 //! 同じフレームの画素を見ていることが一致の前提である。読み戻すHDR中間画像は集計が読んだものと同じであり、
 //! 明るさの圧縮はその画像を書き換えない。
 
-use blitz_engine::auto_exposure::{
+use blitz_engine::自動露出::{
     try_calc目標補正段, 明るさの圧縮前のHDR画素, 添字の重み付き総和, 画素の割合, 画素の区分を判定する, 画素列から集計する, 目標中間灰, 自動補正段の上下限, 輝度の区分, 輝度ヒストグラム
 };
 use blitz_render::HDR読み戻し画像;
@@ -74,9 +74,9 @@ fn 補正段の照合(正本: &輝度ヒストグラム, 観測: &自動露出�
     )
 }
 
-fn 添字(位置: usize) -> blitz_engine::auto_exposure::ビンの添字 {
+fn 添字(位置: usize) -> blitz_engine::自動露出::ビンの添字 {
     let 値 = u8::try_from(位置).unwrap_or_else(|_| panic!("ビンの添字が8ビットに収まらない: {位置}"));
-    blitz_engine::auto_exposure::ビンの添字::try_new(値).unwrap_or_else(|誤り| panic!("ビンの本数の中の位置から添字を作れなかった: {誤り}"))
+    blitz_engine::自動露出::ビンの添字::try_new(値).unwrap_or_else(|誤り| panic!("ビンの本数の中の位置から添字を作れなかった: {誤り}"))
 }
 
 fn 真偽を文字列にする(値: bool) -> &'static str {

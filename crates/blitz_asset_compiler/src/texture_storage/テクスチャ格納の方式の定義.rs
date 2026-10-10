@@ -5,7 +5,7 @@
 //! 既定の`全てRGBA8`を当てはめるのはコンパイルの入口の引数解析の1箇所だけであり、この層の関数は格納の方式を必須の引数で受け取る。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`「判断i」
 
-use blitz_engine::texture_storage::テクスチャ格納形式;
+use blitz_engine::テクスチャの格納::テクスチャ格納形式;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum テクスチャ格納の方式 {

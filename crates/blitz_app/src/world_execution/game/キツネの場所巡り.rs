@@ -24,7 +24,7 @@ pub(super) mod 読込時の向き;
 #[path = "キツネの場所巡り/配線の組み立て.rs"]
 mod 配線の組み立て;
 
-use blitz_engine::height_field::高さ場の読み口;
+use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{ゲームの操作意図, 場所巡りのゲームの状態, 場所巡りの道順, 胴体の移動};
 
 use super::tick_decision::この刻みの移動の入力;

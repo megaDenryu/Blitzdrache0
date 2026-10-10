@@ -4,8 +4,8 @@ use blitz_math::{メートル, ローカル, 位置, 秒};
 
 use crate::asset::{アニメーションクリップ, ジョイントアニメーションチャンネル, スキンデータ, 静的TRS};
 
-use super::evaluate_channel::{vec3を評価する, 回転を評価する, 生の成分から変換する};
-use super::joint_pose::関節TRS;
+use super::チャンネルの評価::{vec3を評価する, 回転を評価する, 生の成分から変換する};
+use super::ジョイントの姿勢::関節TRS;
 use super::pose::姿勢;
 
 /// 時刻は継続秒でループ(剰余)する。チャンネル未指定の成分は該当ジョイントの

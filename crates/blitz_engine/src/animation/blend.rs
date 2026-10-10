@@ -1,7 +1,7 @@
 //! 2つの姿勢をTRS段階で補間する(判断43: 行列を直接補間しない)。
 
-use super::blend_factor::姿勢のブレンド係数;
-use super::joint_pose::関節TRS;
+use super::姿勢のブレンド係数def::姿勢のブレンド係数;
+use super::ジョイントの姿勢::関節TRS;
 use super::pose::姿勢;
 
 /// `係数`0で`姿勢a`、1で`姿勢bと一致する。回転はslerp、平行移動・スケールはlerp。

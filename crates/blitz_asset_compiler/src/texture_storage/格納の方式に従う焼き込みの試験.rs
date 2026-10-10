@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_engine::texture_storage::テクスチャ格納形式;
+use blitz_engine::テクスチャの格納::テクスチャ格納形式;
 use blitz_engine::テクスチャデータ;
 
 use super::try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く;

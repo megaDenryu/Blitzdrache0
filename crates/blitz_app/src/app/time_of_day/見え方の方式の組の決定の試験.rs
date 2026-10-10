@@ -12,7 +12,7 @@ mod supply_tests;
 #[path = "見え方の方式の組の決定の試験/名前の付いた既定値との一致の試験.rs"]
 mod 名前の付いた既定値との一致の試験;
 
-use blitz_engine::auto_exposure::露出方式;
+use blitz_engine::自動露出::露出方式;
 use blitz_engine::sky::{世界の空の宣言, 放射輝度色};
 
 use super::見え方の方式の組の決定;

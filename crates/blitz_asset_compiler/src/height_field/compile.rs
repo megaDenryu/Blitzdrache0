@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::height_field::try_高さ場を実行時形式へ格納する;
+use blitz_engine::高さ場::try_高さ場を実行時形式へ格納する;
 use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::assemble::try_チャンクごとの高さ格子から高さ場を組み立てる;

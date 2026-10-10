@@ -10,7 +10,7 @@
 //! 格子は人が置いた升目をそのまま写す。格子の由来が種を使わないのは、升目1つずつが既に人の決定だからである。
 
 use blitz_assembly::{展開器, 組み立て手順, 部品ごとの配置List, 部品ごとの配置の集約};
-use blitz_engine::static_shape::衝突対象の安定識別子;
+use blitz_engine::静的物理形状::衝突対象の安定識別子;
 use blitz_engine::{チャンク座標, 個体配置};
 
 use super::building_bake_result::建物を焼いた結果;

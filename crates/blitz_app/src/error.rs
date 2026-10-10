@@ -39,9 +39,9 @@ pub(crate) enum 起動Error {
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
     #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    高さ場読込失敗(#[from] blitz_engine::height_field::高さ場の読み込みError),
+    高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場の読み込みError),
     #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] blitz_engine::surface_layer_textures::地表層テクスチャ集の読み込みError),
+    地表層テクスチャ集読込失敗(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み込みError),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     チャンク目録読込失敗(blitz_engine::実行時チャンク目録の読み込みError),
     #[error("チャンクストリーミングの進行に失敗した: {0}")]

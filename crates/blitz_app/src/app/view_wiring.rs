@@ -14,7 +14,7 @@ mod frame_view;
 pub(crate) use frame_view::フレーム視点;
 
 use blitz_appearance::{カメラ大域位置を組み立てる, 視点の履歴};
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{ラジアン, ワールド, 位置, 大域ワールド位置, 秒};
 

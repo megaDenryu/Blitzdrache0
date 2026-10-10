@@ -4,7 +4,7 @@
 
 use super::ストリーミング調停;
 
-use crate::streaming::{chunk_ledger::チャンク台帳, observed_read_size::観測済み読込量};
+use crate::streaming::{チャンク台帳def::チャンク台帳, 観測済み読込量def::観測済み読込量};
 
 impl ストリーミング調停 {
     /// 台帳と準備済みCPUデータの保管を空にし、読込量の観測も捨てて、次のフレームから読み直させる。

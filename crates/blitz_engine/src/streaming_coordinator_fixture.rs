@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use crate::streaming_chunk_world_fixture::{世界を作る, 後始末する, 試験メタデータ};
+use crate::ストリーミングのチャンク世界test準備::{世界を作る, 後始末する, 試験メタデータ};
 use crate::{
     try_calcチャンクメモリ量の見積, カタログ, ストリーミングメモリ量, ストリーミング調停, ストリーミング調停設定, ストリーミング進行, チャンク座標, チャンク目録, チャンク読込設定
 };

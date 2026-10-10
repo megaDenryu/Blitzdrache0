@@ -8,7 +8,7 @@
 
 mod fixture;
 
-use blitz_engine::surface_layer_textures::地表層テクスチャ集の読み口;
+use blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み口;
 use blitz_engine::アセットID;
 
 use self::fixture::{置き場を分ける試験, 試験の世界Kind, 試験の置き場を用意する, 試験用のアセットを書き出す, 起動時シーンの安定IDの文字列};

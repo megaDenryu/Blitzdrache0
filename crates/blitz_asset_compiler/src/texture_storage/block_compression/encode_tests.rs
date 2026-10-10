@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_engine::texture_storage::{テクスチャ格納形式, 縮小段の寸法};
+use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
 use super::super::pixel_color::ブロックの画素色;

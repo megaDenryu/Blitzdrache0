@@ -6,10 +6,10 @@
 //! 板の画素の値そのものを見ており、画面全体の明るさで動く露出・近傍の形から来る陰り・フレームをまたぐ混合のどれが乗っても
 //! 期待値が立たなくなるためである。
 
-use blitz_engine::auto_exposure::露出方式;
-use blitz_engine::local_visibility::拡散間接方式;
+use blitz_engine::自動露出::露出方式;
+use blitz_engine::局所可視性::拡散間接方式;
 use blitz_engine::sky::{世界の空の宣言, 世界の間接照明の方式, 露出補正段};
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 
 use super::{フレームの組み立ての整合の確認Error, フレームの組み立ての方式, 整合を確かめる前のフレームの組み立ての方式, 空と照明と露出の方式};
 

@@ -5,7 +5,7 @@
 
 use std::path::PathBuf;
 
-use blitz_engine::surface_layer_textures::エンジン材質名;
+use blitz_engine::地表層テクスチャ集::エンジン材質名;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::error::地表層テクスチャ集のコンパイルError;

@@ -9,7 +9,7 @@
 
 mod readback;
 
-use blitz_engine::temporal_reconstruction::ずらしの列の添字;
+use blitz_engine::時間再構成::ずらしの列の添字;
 use blitz_render::{フレーム描画入力, レンダラー, 描画結果, 読み戻し結果};
 
 use super::検収の観測;

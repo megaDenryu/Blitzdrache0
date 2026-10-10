@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_engine::sky::世界の空の宣言;
-use blitz_engine::temporal_reconstruction::時間再構成方式;
+use blitz_engine::時間再構成::時間再構成方式;
 use blitz_engine::カメラ;
 use blitz_math::大域ワールド位置;
 use blitz_render::{シーンの描画寸法, 寸法を決めたシーンを描く場所};

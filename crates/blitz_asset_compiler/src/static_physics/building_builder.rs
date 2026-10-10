@@ -8,7 +8,7 @@
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断9: 複合形状は子形状を束ねて1つの衝突対象にする」
 
 use blitz_assembly::部品ごとの配置List;
-use blitz_engine::static_shape::{チャンクの静的物理形状, 子形状識別子, 衝突対象の子形状, 衝突対象の安定識別子, 静的な衝突対象};
+use blitz_engine::静的物理形状::{チャンクの静的物理形状, 子形状識別子, 衝突対象の子形状, 衝突対象の安定識別子, 静的な衝突対象};
 
 use super::error::静的物理形状のコンパイルError;
 use super::part_box_table::部品ごとの境界箱List;

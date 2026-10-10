@@ -1,6 +1,6 @@
 //! 姿勢: ジョイントごとのローカルTRSの列。添字はスキンのジョイント添字と対応する。
 
-use super::joint_pose::関節TRS;
+use super::ジョイントの姿勢::関節TRS;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 姿勢 {

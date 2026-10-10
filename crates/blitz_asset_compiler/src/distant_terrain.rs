@@ -49,7 +49,7 @@ pub fn try_遠景アセットをコンパイルする(ソース一覧: &[チャ�
     })
 }
 
-fn try_高さ場を作る(ソース一覧: &[チャンクの高さ格子ソース]) -> Result<(blitz_engine::height_field::高さ場, Vec<PathBuf>), 遠景のコンパイルError> {
+fn try_高さ場を作る(ソース一覧: &[チャンクの高さ格子ソース]) -> Result<(blitz_engine::高さ場::高さ場, Vec<PathBuf>), 遠景のコンパイルError> {
     let mut 格子一覧 = Vec::with_capacity(ソース一覧.len());
     let mut 依存一覧 = Vec::with_capacity(ソース一覧.len());
     for ソース in ソース一覧 {

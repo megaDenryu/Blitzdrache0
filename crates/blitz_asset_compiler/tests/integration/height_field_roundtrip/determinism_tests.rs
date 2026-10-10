@@ -1,7 +1,7 @@
 //! 高さ場のコンパイルの決定性(同じソースから同じバイト列)と、広がりの外の問い合わせの拒否の検査。
 
 use blitz_asset_compiler::try_高さ場アセットをコンパイルする;
-use blitz_engine::height_field::try_実行時形式から高さ場を読む;
+use blitz_engine::高さ場::try_実行時形式から高さ場を読む;
 use blitz_math::{大域メートル, 大域ワールド位置};
 
 use super::地形の世界のソース一覧;

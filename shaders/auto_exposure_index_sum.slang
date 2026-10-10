@@ -1,7 +1,7 @@
 // 添字の重み付き総和を32ビット2語で持つ整数の器。CPU正本の`添字の重み付き総和`と同じ整数を作る。
 // 注意: 64ビット整数を使わないのは、任意機能(shaderInt64)を新しい基礎要件にしないためである。
 // 総和の上限は「窓の件数×最後のビンの添字」であり、32ビット1語では約3380万画素の画面で飽和する。
-// 注意: 数式の正本は`crates/blitz_engine/src/auto_exposure/index_weight_sum.rs`にあり、ここはその写しである。
+// 注意: 数式の正本は`crates/blitz_engine/src/自動露出/添字の重み付き総和def.rs`にあり、ここはその写しである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import unfused_arithmetic;
