@@ -36,12 +36,12 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     crate::visual_sample_world::try_目視見本世界を用意する(出力ルート).map_err(目視見本の絵の撮影Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().clone())?;
 
-    let マスクの実行 = 実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
+    let マスクの実行 = 実行環境.try_描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
     let マスク = crate::sample_world_region::地面マスク::try_fromマスク(マスクの実行.画像())?;
     let mut 帯の行一覧 = Vec::new();
     let mut 絵の置き場一覧 = Vec::new();
     for 時刻 in &代表時刻一覧 {
-        let 実行 = 実行環境.描いて読み戻す(検収の実行名::try_new(時刻.ファイル名)?, &run::時刻の起動指定を組み立てる(時刻.一日内秒))?;
+        let 実行 = 実行環境.try_描いて読み戻す(検収の実行名::try_new(時刻.ファイル名)?, &run::時刻の起動指定を組み立てる(時刻.一日内秒))?;
         帯の行一覧.push(band::try_破綻防止帯を判定する(時刻.名前, 実行.画像(), &マスク, &地面を照らす光を選ぶ(時刻))?);
         絵の置き場一覧.push(実行.書き出し先().try_to目視用の絵()?.to_string());
     }

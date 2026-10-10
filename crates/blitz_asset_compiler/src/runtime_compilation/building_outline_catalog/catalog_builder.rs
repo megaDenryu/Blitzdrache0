@@ -28,7 +28,7 @@ impl 建物外形カタログの組み立て係 {
         Ok(Self::from格子の台帳(部品のソースルート, 建物の格子の台帳::try_置き場から読む(置き場)?))
     }
 
-    pub fn 組み立てる(&self) -> Result<建物外形カタログ, 建物外形カタログの構築Error> {
+    pub fn try_組み立てる(&self) -> Result<建物外形カタログ, 建物外形カタログの構築Error> {
         outline_builder::try_建物外形カタログを実体から組み立てる(&self.部品のソースルート, &self.格子の台帳)
     }
 

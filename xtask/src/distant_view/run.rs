@@ -28,8 +28,8 @@ pub(super) fn try_固定構図を二回採る(環境: &描画検収の実行環�
     let 指定 = 起動指定(条件);
     let 色名 = try_実行名(&format!("{名前}_color"))?;
     let 色の再撮影名 = try_実行名(&format!("{名前}_color_repeat"))?;
-    let 色 = 環境.描いて読み戻す(色名.clone(), &指定)?;
-    let 色の再撮影 = 環境.描いて読み戻す(色の再撮影名, &指定)?;
+    let 色 = 環境.try_描いて読み戻す(色名.clone(), &指定)?;
+    let 色の再撮影 = 環境.try_描いて読み戻す(色の再撮影名, &指定)?;
     let 構図 = super::plan::check構図(色.報告()).map_err(遠景構図の検収Error::構図契約が失敗した)?;
     let 再撮影の構図 = super::plan::check構図(色の再撮影.報告()).map_err(遠景構図の検収Error::構図契約が失敗した)?;
     if 構図 != 再撮影の構図 {

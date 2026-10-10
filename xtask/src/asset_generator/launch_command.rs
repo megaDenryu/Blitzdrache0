@@ -59,7 +59,7 @@ impl 生成の指定<'_> {
     ///
     /// 置き場をcargoの出力の文字列から読まず、自分の実行ファイルの隣の`examples`から導くのは、
     /// xtask自身とこの生成器が同じ出力の木の同じ形の下に置かれるためである。
-    pub fn 生成器を組み立てて実行ファイルのパスを求める(&self) -> Result<絶対ファイルパス, 生成器の起動Error> {
+    pub fn try_生成器を組み立てて実行ファイルのパスを求める(&self) -> Result<絶対ファイルパス, 生成器の起動Error> {
         let 生成器 = self.生成器の名前();
         let 状態 = Command::new("cargo")
             .args(["build", "--quiet", "-p", 生成器のクレート, "--example", 生成器])

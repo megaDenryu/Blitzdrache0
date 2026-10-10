@@ -51,7 +51,7 @@ fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String
         crate::visual_sample_world::目視見本世界のアセットルートを作る(出力ルート),
         出力先.このディレクトリ().clone(),
     )?;
-    let マスクの実行 = マスクの実行環境.描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
+    let マスクの実行 = マスクの実行環境.try_描いて読み戻す(crate::sample_world_region::領域マスクの実行名, &crate::sample_world_region::領域マスクの起動指定を組み立てる())?;
     let 領域一覧 = try_固定領域一覧を作る(マスクの実行.画像())?;
     let 跨ぎ一覧 = crossing::try_一覧を読む()?;
     let 撮影の実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;
