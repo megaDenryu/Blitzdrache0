@@ -23,7 +23,7 @@ use std::{
 use axum::{Router, extract::Request, response::Response};
 use tower::Service;
 
-use path_normalize::符号を解いた経路を組み立てる;
+use path_normalize::try_符号を解いた経路を組み立てる;
 
 /// 経路正規化アプリとは、要求の経路のパーセント符号を解いてから内側のルーターへ渡す、
 /// 編集サーバーが`axum::serve`へ渡す最上位のHTTPサービスのことである。
@@ -50,7 +50,7 @@ impl Service<Request> for 経路正規化アプリ {
     fn call(&mut self, mut 要求: Request) -> Self::Future {
         let mut 内側のルーター = self.内側のルーター.clone();
         Box::pin(async move {
-            match 符号を解いた経路を組み立てる(要求.uri()) {
+            match try_符号を解いた経路を組み立てる(要求.uri()) {
                 Ok(新しい経路) => {
                     *要求.uri_mut() = 新しい経路;
                     内側のルーター.call(要求).await

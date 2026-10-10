@@ -16,6 +16,6 @@ mod specification;
 
 pub use error::高さの切り出しError;
 
-pub(crate) use chunk_height_edit::マザーからチャンクの高さ編集を切り出す;
+pub(crate) use chunk_height_edit::try_マザーからチャンクの高さ編集を切り出す;
 pub(crate) use chunk_height_sample::高さ関数材料;
-pub(crate) use specification::高さ格子諸元を区画割りから組む;
+pub(crate) use specification::try_高さ格子諸元を区画割りから組む;

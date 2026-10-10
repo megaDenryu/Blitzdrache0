@@ -63,12 +63,12 @@ impl サーバー状態 {
     }
 
     /// 建物の格子の保存係を貸す。保存が台帳とカタログを同時に書き換えるため、読みも書きも1つの錠で守る。
-    pub fn 建物の格子の保存係を借りる(&self) -> Result<MutexGuard<'_, 建物の格子の保存係>, Box<Response>> {
+    pub fn try_建物の格子の保存係を借りる(&self) -> Result<MutexGuard<'_, 建物の格子の保存係>, Box<Response>> {
         self.建物の格子の保存係.lock().map_err(|誤り| Box::new(失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string())))
     }
 
     /// いま有効な建物外形カタログの写し。保存のたびに差し替わるため、呼び出しごとに錠を取って写しを作る。
-    pub fn 建物外形カタログの写しを取る(&self) -> Result<建物外形カタログ, Box<Response>> {
-        Ok(self.建物の格子の保存係を借りる()?.現在のカタログ().clone())
+    pub fn try_建物外形カタログの写しを取る(&self) -> Result<建物外形カタログ, Box<Response>> {
+        Ok(self.try_建物の格子の保存係を借りる()?.現在のカタログ().clone())
     }
 }

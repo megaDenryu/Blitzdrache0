@@ -16,15 +16,15 @@ use axum::{
 
 use crate::failure_response::失敗応答を組み立てる;
 
-use super::percent_decode::経路の符号を解く;
+use super::percent_decode::try_経路の符号を解く;
 
 /// 応答は`Response`本体を直接返すと`Result`全体が大きくなる（clippyの
 /// `result_large_err`が検出する）ため、拒否応答だけ`Box`で包む。
-pub(super) fn 符号を解いた経路を組み立てる(元の経路: &Uri) -> Result<Uri, Box<Response>> {
+pub(super) fn try_符号を解いた経路を組み立てる(元の経路: &Uri) -> Result<Uri, Box<Response>> {
     let Some(経路と問い合わせ) = 元の経路.path_and_query() else {
         return Ok(元の経路.clone());
     };
-    let 解いた経路 = 経路の符号を解く(経路と問い合わせ.path()).map_err(|拒否理由| Box::new(拒否理由.into_response()))?;
+    let 解いた経路 = try_経路の符号を解く(経路と問い合わせ.path()).map_err(|拒否理由| Box::new(拒否理由.into_response()))?;
     let 新しい経路と問い合わせ文字列 = match 経路と問い合わせ.query() {
         Some(問い合わせ) => format!("{解いた経路}?{問い合わせ}"),
         None => 解いた経路,

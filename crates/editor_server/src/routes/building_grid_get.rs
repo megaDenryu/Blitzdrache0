@@ -11,7 +11,7 @@ pub async fn 建物の格子を返す(State(状態): State<サーバー状態>, 
             return 失敗応答を組み立てる(axum::http::StatusCode::BAD_REQUEST, "識別子エラー", 誤り.to_string());
         }
     };
-    let 保存係 = match 状態.建物の格子の保存係を借りる() {
+    let 保存係 = match 状態.try_建物の格子の保存係を借りる() {
         Ok(保存係) => 保存係,
         Err(応答) => return *応答,
     };

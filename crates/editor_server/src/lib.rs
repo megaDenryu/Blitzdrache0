@@ -30,7 +30,7 @@ pub use health_contract::生存確認応答;
 pub use mother_height_cutout::高さの切り出しError;
 pub use normalized_app::経路正規化アプリ;
 pub use project_info_contract::プロジェクト情報応答;
-pub use project_root::{プロジェクトルート, プロジェクトルートを解決する};
+pub use project_root::{プロジェクトルート, try_プロジェクトルートを解決する};
 pub use repository_root::リポジトリルート;
 pub use resource::{
     はめ口の値, コード進行, コード進行参照, チャンクの道路, チャンクの高さ編集, チャンク座標, チャンク構造, テンポの上限, テンポの下限, テンポを変える, トラックの格子, トラックの楽器を変える, トラックKind, トラックの進行の割り当てを変える,

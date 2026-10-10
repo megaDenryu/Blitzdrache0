@@ -42,7 +42,7 @@ fn 道路が1本だけの旧版のチャンク構造は道路一覧1本として
     let 構造パス = 一時.チャンクのパス(チャンク座標::new(0, 0)).構造().clone();
     構造パス.親のディレクトリを作って一時ファイル経由で書き込む(&serde_json::to_vec_pretty(&旧版のチャンク構造のjson()).unwrap()).unwrap();
 
-    let 読み込み結果 = 保管庫.チャンクの構造を読む(座標).unwrap().unwrap();
+    let 読み込み結果 = 保管庫.try_チャンクの構造を読む(座標).unwrap().unwrap();
     assert_eq!(読み込み結果.道路一覧.len(), 1);
     assert_eq!(読み込み結果.道路一覧[0].制御点列.len(), 1);
     assert_eq!(読み込み結果.道路一覧[0].全幅メートル, 8.0);
@@ -58,7 +58,7 @@ fn 旧版の家屋は一間四方の家の定義IDへ移行する() {
         .親のディレクトリを作って一時ファイル経由で書き込む(&serde_json::to_vec_pretty(&建物種別を持つ旧版のチャンク構造のjson("家屋")).unwrap())
         .unwrap();
 
-    let 読み込み結果 = 保管庫.チャンクの構造を読む(座標).unwrap().unwrap();
+    let 読み込み結果 = 保管庫.try_チャンクの構造を読む(座標).unwrap().unwrap();
     assert_eq!(読み込み結果.建物一覧[0].建物定義ID.文字列(), crate::common::一間四方の家の識別子);
 }
 
@@ -71,7 +71,7 @@ fn 対応定義の無い旧版の塔は明示的に拒否する() {
         .親のディレクトリを作って一時ファイル経由で書き込む(&serde_json::to_vec_pretty(&建物種別を持つ旧版のチャンク構造のjson("塔")).unwrap())
         .unwrap();
 
-    let エラー = 保管庫.チャンクの構造を読む(座標).unwrap_err().to_string();
+    let エラー = 保管庫.try_チャンクの構造を読む(座標).unwrap_err().to_string();
     assert!(エラー.contains("対応する建物定義が無い"));
     assert!(エラー.contains("old-building-1"));
 }
@@ -82,7 +82,7 @@ fn 広域道路が1本だけの旧版の大域世界構造は広域道路一覧1
     let 構造パス = 一時.プロジェクトの中のパス().編集データ().大域世界().構造().clone();
     構造パス.親のディレクトリを作って一時ファイル経由で書き込む(&serde_json::to_vec_pretty(&旧版の大域世界構造のjson()).unwrap()).unwrap();
 
-    let 読み込み結果 = 保管庫.大域世界の構造を読む().unwrap().unwrap();
+    let 読み込み結果 = 保管庫.try_大域世界の構造を読む().unwrap().unwrap();
     assert_eq!(読み込み結果.広域道路一覧.len(), 1);
     assert_eq!(読み込み結果.広域道路一覧[0].制御点列.len(), 1);
     assert_eq!(読み込み結果.広域道路一覧[0].全幅メートル, 12.0);

@@ -34,63 +34,63 @@ impl ファイル保管庫 {
 }
 
 impl プロジェクト保管庫 for ファイル保管庫 {
-    fn 大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, 読み込みError> {
-        world::構造を読む(&self.編集データディレクトリ)
+    fn try_大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, 読み込みError> {
+        world::try_構造を読む(&self.編集データディレクトリ)
     }
 
-    fn 大域世界の構造を検証して保存する(&self, データ: 大域世界構造) -> Result<(), 保存要求Error> {
-        world::構造を検証して保存する(&self.編集データディレクトリ, データ)
+    fn try_大域世界の構造を検証して保存する(&self, データ: 大域世界構造) -> Result<(), 保存要求Error> {
+        world::try_構造を検証して保存する(&self.編集データディレクトリ, データ)
     }
 
-    fn 大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, 読み込みError> {
-        world::高さ格子を読む(&self.編集データディレクトリ)
+    fn try_大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, 読み込みError> {
+        world::try_高さ格子を読む(&self.編集データディレクトリ)
     }
 
-    fn 大域世界の高さ格子を検証して保存する(&self, 格子: マザーハイトマップ) -> Result<(), 保存要求Error> {
-        world::高さ格子を検証して保存する(&self.編集データディレクトリ, 格子)
+    fn try_大域世界の高さ格子を検証して保存する(&self, 格子: マザーハイトマップ) -> Result<(), 保存要求Error> {
+        world::try_高さ格子を検証して保存する(&self.編集データディレクトリ, 格子)
     }
 
-    fn チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError> {
-        chunk::構造を読む(&self.編集データディレクトリ, 座標)
+    fn try_チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError> {
+        chunk::try_構造を読む(&self.編集データディレクトリ, 座標)
     }
 
-    fn チャンクの構造を検証して保存する(&self, 座標: チャンク座標, データ: チャンク構造) -> Result<(), 保存要求Error> {
-        chunk::構造を検証して保存する(&self.編集データディレクトリ, 座標, データ)
+    fn try_チャンクの構造を検証して保存する(&self, 座標: チャンク座標, データ: チャンク構造) -> Result<(), 保存要求Error> {
+        chunk::try_構造を検証して保存する(&self.編集データディレクトリ, 座標, データ)
     }
 
-    fn チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
-        chunk::高さ格子を読む(&self.編集データディレクトリ, 座標)
+    fn try_チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
+        chunk::try_高さ格子を読む(&self.編集データディレクトリ, 座標)
     }
 
-    fn チャンクの高さ格子を検証して保存する(&self, 座標: チャンク座標, 格子: チャンクの高さ編集) -> Result<(), 保存要求Error> {
-        chunk::高さ格子を検証して保存する(&self.編集データディレクトリ, 座標, 格子)
+    fn try_チャンクの高さ格子を検証して保存する(&self, 座標: チャンク座標, 格子: チャンクの高さ編集) -> Result<(), 保存要求Error> {
+        chunk::try_高さ格子を検証して保存する(&self.編集データディレクトリ, 座標, 格子)
     }
 
-    fn チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
-        chunk::材質重みを読む(&self.編集データディレクトリ, 座標)
+    fn try_チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
+        chunk::try_材質重みを読む(&self.編集データディレクトリ, 座標)
     }
 
-    fn チャンクの材質重みを検証して保存する(&self, 座標: チャンク座標, 重み: 地表材質の重み) -> Result<(), 保存要求Error> {
-        chunk::材質重みを検証して保存する(&self.編集データディレクトリ, 座標, 重み)
+    fn try_チャンクの材質重みを検証して保存する(&self, 座標: チャンク座標, 重み: 地表材質の重み) -> Result<(), 保存要求Error> {
+        chunk::try_材質重みを検証して保存する(&self.編集データディレクトリ, 座標, 重み)
     }
 
-    fn マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError> {
-        material_board::読む(&self.編集データディレクトリ)
+    fn try_マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError> {
+        material_board::try_読む(&self.編集データディレクトリ)
     }
 
-    fn マテリアル台帳を検証して保存する(&self, データ: マテリアル台帳) -> Result<(), 保存要求Error> {
-        material_board::検証して保存する(&self.編集データディレクトリ, データ)
+    fn try_マテリアル台帳を検証して保存する(&self, データ: マテリアル台帳) -> Result<(), 保存要求Error> {
+        material_board::try_検証して保存する(&self.編集データディレクトリ, データ)
     }
 
-    fn 楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError> {
-        music::楽曲の一覧を読む(&self.編集データディレクトリ)
+    fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError> {
+        music::try_楽曲の一覧を読む(&self.編集データディレクトリ)
     }
 
-    fn 楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 読み込みError> {
-        music::楽曲を読む(&self.編集データディレクトリ, 名乗り)
+    fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 読み込みError> {
+        music::try_楽曲を読む(&self.編集データディレクトリ, 名乗り)
     }
 
-    fn 楽曲を検証して保存する(&self, データ: 楽曲) -> Result<(), 保存要求Error> {
-        music::楽曲を検証して保存する(&self.編集データディレクトリ, データ)
+    fn try_楽曲を検証して保存する(&self, データ: 楽曲) -> Result<(), 保存要求Error> {
+        music::try_楽曲を検証して保存する(&self.編集データディレクトリ, データ)
     }
 }

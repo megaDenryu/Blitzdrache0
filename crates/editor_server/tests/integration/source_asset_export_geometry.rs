@@ -63,7 +63,7 @@ fn 保存済みのチャンク別高さ格子はマザーより優先される()
         バイト列.extend_from_slice(&値.to_le_bytes());
     }
     let 座標 = editor_server::チャンク座標::new(0, 0);
-    保管庫.チャンクの高さ格子を検証して保存する(座標, チャンクの高さ編集::try_new(3, バイト列).unwrap()).unwrap();
+    保管庫.try_チャンクの高さ格子を検証して保存する(座標, チャンクの高さ編集::try_new(3, バイト列).unwrap()).unwrap();
 
     let 出力先 = 世界ソース出力先::new(&一時.リポジトリルート(), &出力世界名::try_new(None).unwrap());
     ソースアセット書き出しコマンド::new(保管庫, 出力先, crate::common::建物外形カタログを作る(), crate::common::格子の台帳を読む(&一時))

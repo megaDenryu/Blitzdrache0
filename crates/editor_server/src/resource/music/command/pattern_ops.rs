@@ -71,27 +71,27 @@ impl パターンを追加する {
 
 impl パターンを削除する {
     pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.findパターン(&self.名乗り).map(|_| ())
+        解決係.try_findパターン(&self.名乗り).map(|_| ())
     }
 }
 
 impl パターンの進行を変える {
     pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.findパターン(&self.名乗り)?;
+        解決係.try_findパターン(&self.名乗り)?;
         解決係.check進行の参照が解決できること(&self.新しい進行の参照)
     }
 }
 
 impl パターンの表示名を変える {
     pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.findパターン(&self.名乗り)?;
+        解決係.try_findパターン(&self.名乗り)?;
         check文字列が空でないこと("楽曲編集コマンド.新しい表示名", &self.新しい表示名)
     }
 }
 
 impl パターンの小節数を変える {
     pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.findパターン(&self.名乗り)?;
+        解決係.try_findパターン(&self.名乗り)?;
         check整数が範囲内であること("楽曲編集コマンド.新しい小節数", i64::from(self.新しい小節数), 1, i64::from(パターンの小節数の上限))
     }
 }

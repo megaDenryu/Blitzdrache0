@@ -17,7 +17,7 @@ use super::chunk_directory_text::目録本文を組み立てる;
 use super::destination::世界ソース出力先;
 use super::error::書き出しError;
 use super::result::書き出し結果;
-use crate::mother_height_cutout::高さ格子諸元を区画割りから組む;
+use crate::mother_height_cutout::try_高さ格子諸元を区画割りから組む;
 use crate::resource::建物外形カタログ;
 use crate::storage::{ファイル保管庫, プロジェクト保管庫};
 
@@ -44,11 +44,11 @@ impl ソースアセット書き出しコマンド {
     }
 
     pub fn try_実行する(&self) -> Result<書き出し結果, 書き出しError> {
-        let 構造 = self.保管庫.大域世界の構造を読む()?.ok_or(書き出しError::大域世界が未保存)?;
-        let マザーバイト列 = self.保管庫.大域世界の高さ格子を読む()?.ok_or(書き出しError::大域世界が未保存)?;
+        let 構造 = self.保管庫.try_大域世界の構造を読む()?.ok_or(書き出しError::大域世界が未保存)?;
+        let マザーバイト列 = self.保管庫.try_大域世界の高さ格子を読む()?.ok_or(書き出しError::大域世界が未保存)?;
         let 区画割り = 構造.区画割り;
-        let マザー一辺頂点数 = 区画割り.マザーハイトマップの格子解像度()?;
-        let 諸元 = 高さ格子諸元を区画割りから組む(区画割り)?;
+        let マザー一辺頂点数 = 区画割り.try_マザーハイトマップの格子解像度()?;
+        let 諸元 = try_高さ格子諸元を区画割りから組む(区画割り)?;
 
         self.出力先.try_ディレクトリを用意する()?;
         let mut 項目一覧 = Vec::new();

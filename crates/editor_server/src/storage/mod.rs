@@ -46,28 +46,28 @@ pub enum 保存要求Error {
 /// プロジェクト保管庫とは、編集資源の種別ごとに型付きの読み・検証つき保存の口を持つ、
 /// 永続化の差し替え可能な境界のことである。「無し」は`Option`で表す(初回起動はまだ何も無い)。
 pub trait プロジェクト保管庫 {
-    fn 大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, 読み込みError>;
-    fn 大域世界の構造を検証して保存する(&self, データ: 大域世界構造) -> Result<(), 保存要求Error>;
+    fn try_大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, 読み込みError>;
+    fn try_大域世界の構造を検証して保存する(&self, データ: 大域世界構造) -> Result<(), 保存要求Error>;
 
     /// 高さ格子の読みは書き込み済みの生バイト列をそのまま返す。書き込み時点で寸法検証を
     /// 通しているため、読み側で再構成・再検証はしない(実際に使う書き込み時にだけ失敗させる)。
-    fn 大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, 読み込みError>;
-    fn 大域世界の高さ格子を検証して保存する(&self, 格子: マザーハイトマップ) -> Result<(), 保存要求Error>;
+    fn try_大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, 読み込みError>;
+    fn try_大域世界の高さ格子を検証して保存する(&self, 格子: マザーハイトマップ) -> Result<(), 保存要求Error>;
 
-    fn チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError>;
-    fn チャンクの構造を検証して保存する(&self, 座標: チャンク座標, データ: チャンク構造) -> Result<(), 保存要求Error>;
+    fn try_チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError>;
+    fn try_チャンクの構造を検証して保存する(&self, 座標: チャンク座標, データ: チャンク構造) -> Result<(), 保存要求Error>;
 
-    fn チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError>;
-    fn チャンクの高さ格子を検証して保存する(&self, 座標: チャンク座標, 格子: チャンクの高さ編集) -> Result<(), 保存要求Error>;
+    fn try_チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError>;
+    fn try_チャンクの高さ格子を検証して保存する(&self, 座標: チャンク座標, 格子: チャンクの高さ編集) -> Result<(), 保存要求Error>;
 
-    fn チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError>;
-    fn チャンクの材質重みを検証して保存する(&self, 座標: チャンク座標, 重み: 地表材質の重み) -> Result<(), 保存要求Error>;
+    fn try_チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError>;
+    fn try_チャンクの材質重みを検証して保存する(&self, 座標: チャンク座標, 重み: 地表材質の重み) -> Result<(), 保存要求Error>;
 
-    fn マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError>;
-    fn マテリアル台帳を検証して保存する(&self, データ: マテリアル台帳) -> Result<(), 保存要求Error>;
+    fn try_マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError>;
+    fn try_マテリアル台帳を検証して保存する(&self, データ: マテリアル台帳) -> Result<(), 保存要求Error>;
 
     /// 楽曲は識別子ごとに1件ある。一覧は置き場を数え上げて作るため、台帳の見出しを別に持たない。
-    fn 楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError>;
-    fn 楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 読み込みError>;
-    fn 楽曲を検証して保存する(&self, データ: 楽曲) -> Result<(), 保存要求Error>;
+    fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError>;
+    fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 読み込みError>;
+    fn try_楽曲を検証して保存する(&self, データ: 楽曲) -> Result<(), 保存要求Error>;
 }

@@ -19,7 +19,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
     }
 
     /// 位置で指したトラックを引く。楽器の組み合わせの検査が引いたトラックの種類を要するため、位置の判定だけでなく本体を返す。
-    pub(super) fn findトラック(&self, トラックの位置: u32) -> Result<&トラック定義, 資源の確認Error> {
+    pub(super) fn try_findトラック(&self, トラックの位置: u32) -> Result<&トラック定義, 資源の確認Error> {
         let 位置 = usize::try_from(トラックの位置).unwrap_or(usize::MAX);
         self.対象の楽曲.トラック構成.get(位置).ok_or(資源の確認Error::整数が範囲外 {
             フィールド名: "楽曲編集コマンド.トラックの位置",
@@ -29,7 +29,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
         })
     }
 
-    pub(super) fn findパターン(&self, 名乗り: &パターンID) -> Result<&パターン, 資源の確認Error> {
+    pub(super) fn try_findパターン(&self, 名乗り: &パターンID) -> Result<&パターン, 資源の確認Error> {
         self.対象の楽曲.パターン一覧.iter().find(|パターン| &パターン.名乗り == 名乗り).ok_or_else(|| 資源の確認Error::参照先が存在しない {
             フィールド名: "楽曲編集コマンド.パターンの名乗り",
             値: 名乗り.文字列().to_string(),
@@ -38,7 +38,7 @@ impl<'楽曲の借り> コマンドの指し先の解決係<'楽曲の借り> {
 
     /// 追加のコマンドは、まだ使われていない名乗りだけを受け入れる。既にある名乗りを通すと、どちらのパターンを指すか決まらなくなる。
     pub(super) fn check名乗りが未使用であること(&self, 名乗り: &パターンID) -> Result<(), 資源の確認Error> {
-        if self.findパターン(名乗り).is_err() {
+        if self.try_findパターン(名乗り).is_err() {
             return Ok(());
         }
         Err(資源の確認Error::名前が重複している {

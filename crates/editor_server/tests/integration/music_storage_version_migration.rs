@@ -12,7 +12,7 @@ fn 形式版の欄を持たない旧版の正本は現在の形へ写して読�
     assert!(旧版のjson.as_object_mut().unwrap().remove("形式版").is_some());
     一時.楽曲の正本を置く("試験の楽曲", &serde_json::to_string_pretty(&旧版のjson).unwrap());
 
-    let 読んだ楽曲 = 保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
+    let 読んだ楽曲 = 保管庫.try_楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
     assert_eq!(読んだ楽曲.形式版, editor_server::楽曲の現在の形式版);
     assert_eq!(読んだ楽曲, crate::common::楽曲の例());
 }
@@ -27,7 +27,7 @@ fn 形式版1の正本はパターンへ既定の小節数を補って読める(
     }
     一時.楽曲の正本を置く("試験の楽曲", &serde_json::to_string_pretty(&形式版1のjson).unwrap());
 
-    let 読んだ楽曲 = 保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
+    let 読んだ楽曲 = 保管庫.try_楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
     assert_eq!(読んだ楽曲.形式版, editor_server::楽曲の現在の形式版);
     assert_eq!(読んだ楽曲.パターン一覧[0].小節数, editor_server::新しいパターンの既定の小節数);
     assert_eq!(読んだ楽曲, crate::common::楽曲の例());
@@ -42,14 +42,14 @@ fn 小節数の欄が欠けた形式版2の正本は形式版1として移行せ
     }
     一時.楽曲の正本を置く("試験の楽曲", &serde_json::to_string_pretty(&欠けた形式版2のjson).unwrap());
 
-    assert!(保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).is_err());
+    assert!(保管庫.try_楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).is_err());
 }
 
 #[test]
 fn 現在の形式版2の正本はそのまま読める() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("music_format_version_2");
-    保管庫.楽曲を検証して保存する(crate::common::楽曲の例()).unwrap();
-    let 読んだ楽曲 = 保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
+    保管庫.try_楽曲を検証して保存する(crate::common::楽曲の例()).unwrap();
+    let 読んだ楽曲 = 保管庫.try_楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).unwrap().unwrap();
     assert_eq!(読んだ楽曲.形式版, 2);
     assert_eq!(読んだ楽曲, crate::common::楽曲の例());
 }
@@ -61,5 +61,5 @@ fn 現在より新しい形式版の正本は読みが拒む() {
     新しい版のjson["形式版"] = serde_json::json!(editor_server::楽曲の現在の形式版 + 1);
     一時.楽曲の正本を置く("試験の楽曲", &serde_json::to_string_pretty(&新しい版のjson).unwrap());
 
-    assert!(保管庫.楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).is_err());
+    assert!(保管庫.try_楽曲を読む(&crate::common::名乗りを作る("試験の楽曲")).is_err());
 }

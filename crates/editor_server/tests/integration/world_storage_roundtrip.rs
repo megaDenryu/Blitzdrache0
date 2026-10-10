@@ -15,7 +15,7 @@ fn 区画割り例() -> 世界の区画割り {
 #[test]
 fn 大域世界構造は保存前は無しを返す() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("world_structure_none");
-    assert!(保管庫.大域世界の構造を読む().unwrap().is_none());
+    assert!(保管庫.try_大域世界の構造を読む().unwrap().is_none());
 }
 
 #[test]
@@ -29,8 +29,8 @@ fn 大域世界構造を保存して読み戻すと一致する() {
             細分割数: 120,
         }],
     };
-    保管庫.大域世界の構造を検証して保存する(構造.clone()).unwrap();
-    assert_eq!(保管庫.大域世界の構造を読む().unwrap(), Some(構造));
+    保管庫.try_大域世界の構造を検証して保存する(構造.clone()).unwrap();
+    assert_eq!(保管庫.try_大域世界の構造を読む().unwrap(), Some(構造));
 }
 
 #[test]
@@ -48,19 +48,19 @@ fn 大域世界構造の区画割りが不正なら保存を拒む() {
             細分割数: 120,
         }],
     };
-    assert!(保管庫.大域世界の構造を検証して保存する(不正な構造).is_err());
-    assert!(保管庫.大域世界の構造を読む().unwrap().is_none());
+    assert!(保管庫.try_大域世界の構造を検証して保存する(不正な構造).is_err());
+    assert!(保管庫.try_大域世界の構造を読む().unwrap().is_none());
 }
 
 #[test]
 fn マザーハイトマップを保存して読み戻すとバイト一致する() {
     let (_一時, 保管庫) = crate::common::保管庫を作る("world_heightmap_storage_roundtrip");
-    let 頂点数 = 区画割り例().マザーハイトマップの格子解像度().unwrap();
+    let 頂点数 = 区画割り例().try_マザーハイトマップの格子解像度().unwrap();
     let バイト長 = usize::try_from(頂点数).unwrap() * usize::try_from(頂点数).unwrap() * 4;
     let バイト列 = vec![7u8; バイト長];
     let 格子 = マザーハイトマップ::try_new(頂点数, バイト列.clone()).unwrap();
-    保管庫.大域世界の高さ格子を検証して保存する(格子).unwrap();
-    assert_eq!(保管庫.大域世界の高さ格子を読む().unwrap(), Some(バイト列));
+    保管庫.try_大域世界の高さ格子を検証して保存する(格子).unwrap();
+    assert_eq!(保管庫.try_大域世界の高さ格子を読む().unwrap(), Some(バイト列));
 }
 
 #[test]

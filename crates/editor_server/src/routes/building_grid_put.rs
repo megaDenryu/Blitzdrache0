@@ -9,7 +9,7 @@ use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, respons
 use crate::{building_grid_store::建物の格子の保存Error, failure_response::失敗応答を組み立てる, resource::建物の格子, server_state::サーバー状態};
 
 pub async fn 建物の格子を保存する(State(状態): State<サーバー状態>, Path(識別子の文字列): Path<String>, 本文: Bytes) -> Response {
-    match tokio::task::spawn_blocking(move || 検査して保存する(&状態, &識別子の文字列, &本文)).await {
+    match tokio::task::spawn_blocking(move || try_検査して保存する(&状態, &識別子の文字列, &本文)).await {
         Ok(Ok(())) => StatusCode::NO_CONTENT.into_response(),
         Ok(Err(応答)) => *応答,
         Err(誤り) => 失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string()),
@@ -18,7 +18,7 @@ pub async fn 建物の格子を保存する(State(状態): State<サーバー状
 
 /// 応答は`Response`本体を直接返すと`Result`全体が大きくなるため、拒否応答だけ`Box`で包む
 /// (`source_asset_export_post`と同じ規律)。
-fn 検査して保存する(状態: &サーバー状態, 識別子の文字列: &str, 本文: &[u8]) -> Result<(), Box<Response>> {
+fn try_検査して保存する(状態: &サーバー状態, 識別子の文字列: &str, 本文: &[u8]) -> Result<(), Box<Response>> {
     let 格子: 建物の格子 = serde_json::from_slice(本文).map_err(to拒否応答)?;
     if 格子.建物定義ID.文字列() != 識別子の文字列 {
         return Err(to拒否応答(建物の格子の保存Error::経路と本文の識別子が食い違う {
@@ -26,7 +26,7 @@ fn 検査して保存する(状態: &サーバー状態, 識別子の文字列: 
             本文の識別子: 格子.建物定義ID.文字列().to_string(),
         }));
     }
-    let mut 保存係 = 状態.建物の格子の保存係を借りる()?;
+    let mut 保存係 = 状態.try_建物の格子の保存係を借りる()?;
     保存係.try_検査して保存する(&格子).map_err(to拒否応答)
 }
 

@@ -12,7 +12,7 @@ use axum::{
 };
 
 use crate::failure_response::失敗応答を組み立てる;
-use crate::mother_height_cutout::{マザーからチャンクの高さ編集を切り出す, 高さの切り出しError};
+use crate::mother_height_cutout::{try_マザーからチャンクの高さ編集を切り出す, 高さの切り出しError};
 use crate::resource::チャンク座標;
 use crate::server_state::サーバー状態;
 use crate::storage::{プロジェクト保管庫, 読み込みError};
@@ -38,13 +38,13 @@ impl IntoResponse for チャンク高さ格子の取り出しError {
 
 impl サーバー状態 {
     pub(crate) fn try_チャンクの高さ格子を読み未保存ならマザーから切り出す(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, チャンク高さ格子の取り出しError> {
-        if let Some(バイト列) = self.保管庫().チャンクの高さ格子を読む(座標)? {
+        if let Some(バイト列) = self.保管庫().try_チャンクの高さ格子を読む(座標)? {
             return Ok(Some(バイト列));
         }
-        let (Some(構造), Some(マザーバイト列)) = (self.保管庫().大域世界の構造を読む()?, self.保管庫().大域世界の高さ格子を読む()?) else {
+        let (Some(構造), Some(マザーバイト列)) = (self.保管庫().try_大域世界の構造を読む()?, self.保管庫().try_大域世界の高さ格子を読む()?) else {
             return Ok(None);
         };
-        let 高さ編集 = マザーからチャンクの高さ編集を切り出す(構造.区画割り, &マザーバイト列, 座標)?;
+        let 高さ編集 = try_マザーからチャンクの高さ編集を切り出す(構造.区画割り, &マザーバイト列, 座標)?;
         Ok(Some(高さ編集.intoバイト列()))
     }
 }

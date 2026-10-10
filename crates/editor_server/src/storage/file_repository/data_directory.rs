@@ -82,7 +82,7 @@ impl 編集データディレクトリ {
         self.0.楽曲().このディレクトリ()
     }
 
-    pub(super) fn 楽曲のファイル(&self, 名乗り: &楽曲ID) -> Result<絶対ファイルパス, 名前の生成Error> {
+    pub(super) fn try_楽曲のファイル(&self, 名乗り: &楽曲ID) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.0.楽曲().楽曲(名乗り)
     }
 

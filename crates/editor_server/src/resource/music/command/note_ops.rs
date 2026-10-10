@@ -87,7 +87,7 @@ impl 範囲の打点を消す {
 
 impl パターンの打点を全部消す {
     pub(super) fn check(&self, 解決係: &コマンドの指し先の解決係<'_>) -> Result<(), 資源の確認Error> {
-        解決係.findパターン(&self.パターンの名乗り).map(|_| ())
+        解決係.try_findパターン(&self.パターンの名乗り).map(|_| ())
     }
 }
 

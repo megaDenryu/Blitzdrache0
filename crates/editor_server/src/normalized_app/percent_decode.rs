@@ -22,13 +22,13 @@ pub(super) enum 経路符号の変換Error {
 }
 
 /// 経路（問い合わせを含まない部分）のパーセント符号を解く。
-pub(super) fn 経路の符号を解く(生の経路: &str) -> Result<String, 経路符号の変換Error> {
+pub(super) fn try_経路の符号を解く(生の経路: &str) -> Result<String, 経路符号の変換Error> {
     let バイト列 = 生の経路.as_bytes();
     let mut 出力バイト列 = Vec::with_capacity(バイト列.len());
     let mut 位置 = 0;
     while 位置 < バイト列.len() {
         if バイト列[位置] == b'%' {
-            let 符号値 = 十六進二桁を読む(バイト列, 位置, 生の経路)?;
+            let 符号値 = try_十六進二桁を読む(バイト列, 位置, 生の経路)?;
             check拒否すべき区切り符号(符号値, 生の経路)?;
             出力バイト列.push(符号値);
             位置 += 3;
@@ -40,7 +40,7 @@ pub(super) fn 経路の符号を解く(生の経路: &str) -> Result<String, 経
     String::from_utf8(出力バイト列).map_err(|_| 経路符号の変換Error::符号を解いた結果が不正なUtf8(生の経路.to_string()))
 }
 
-fn 十六進二桁を読む(バイト列: &[u8], パーセント位置: usize, 生の経路: &str) -> Result<u8, 経路符号の変換Error> {
+fn try_十六進二桁を読む(バイト列: &[u8], パーセント位置: usize, 生の経路: &str) -> Result<u8, 経路符号の変換Error> {
     let 上位桁 = バイト列.get(パーセント位置 + 1).copied().and_then(try_to十六進一桁の数値);
     let 下位桁 = バイト列.get(パーセント位置 + 2).copied().and_then(try_to十六進一桁の数値);
     match (上位桁, 下位桁) {

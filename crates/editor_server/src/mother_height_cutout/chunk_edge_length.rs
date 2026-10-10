@@ -5,7 +5,7 @@
 
 use super::error::高さの切り出しError;
 
-pub(super) fn calcチャンク一辺メートル(世界の一辺メートル: f64, 軸あたりチャンク数: u32) -> Result<f32, 高さの切り出しError> {
+pub(super) fn try_calcチャンク一辺メートル(世界の一辺メートル: f64, 軸あたりチャンク数: u32) -> Result<f32, 高さの切り出しError> {
     if 軸あたりチャンク数 == 0 {
         return Err(高さの切り出しError::数値変換に失敗("軸あたりチャンク数が0である".to_string()));
     }
@@ -28,11 +28,11 @@ mod tests {
 
     #[test]
     fn 一辺のメートルを軸あたりチャンク数で割る() {
-        assert_eq!(calcチャンク一辺メートル(1024.0, 4).unwrap(), 256.0);
+        assert_eq!(try_calcチャンク一辺メートル(1024.0, 4).unwrap(), 256.0);
     }
 
     #[test]
     fn 軸あたりチャンク数0は拒む() {
-        assert!(calcチャンク一辺メートル(1024.0, 0).is_err());
+        assert!(try_calcチャンク一辺メートル(1024.0, 0).is_err());
     }
 }
