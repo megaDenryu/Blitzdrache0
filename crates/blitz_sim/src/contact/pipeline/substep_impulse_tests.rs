@@ -14,7 +14,7 @@ use crate::contact::material_id::材質の識別子;
 use crate::contact::mixing_rule_builder::混合則の組み立て;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::contact::velocity_stage::接触の速度段階;
-use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動状態, 運動種別, 配置};
+use crate::rigid_body::{剛体の台帳, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
 use crate::rigid_xpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
 use crate::xpbd::刻み幅;
 
@@ -34,7 +34,7 @@ fn 衝撃は最初の細分だけで一度だけ適用される() {
         panic!();
     };
     let 配置 = 配置::new(位置::<ワールド>::new(メートル::new(0.0), メートル::new(10.0), メートル::new(0.0)), 姿勢::恒等());
-    let Ok(箱id) = 台帳.登録する(配置, 特性, 運動種別::動的で始める(運動状態::静止())) else {
+    let Ok(箱id) = 台帳.登録する(配置, 特性, 運動Kind::動的で始める(運動状態::静止())) else {
         panic!();
     };
     let Ok(()) = 工程.剛体を登録する(箱id, &配置, 半分, mat) else {

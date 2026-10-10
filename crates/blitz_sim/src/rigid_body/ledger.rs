@@ -6,7 +6,7 @@
 use super::body::剛体;
 use super::body_error::剛体の書き換えError;
 use super::body_id::剛体の識別子;
-use super::body_kind::運動種別;
+use super::body_kind::運動Kind;
 use super::mass_properties::質量特性;
 use super::placement::配置;
 use super::transition_reservation::運動種別の状態遷移の予約;
@@ -26,7 +26,7 @@ impl 剛体の台帳 {
     }
 
     /// 剛体を登録し、発行した識別子を返す。生成された剛体は起きた状態で始める。
-    pub fn 登録する(&mut self, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動種別) -> Result<剛体の識別子, 剛体の書き換えError> {
+    pub fn 登録する(&mut self, 配置: 配置, 質量特性: 質量特性, 運動種別: 運動Kind) -> Result<剛体の識別子, 剛体の書き換えError> {
         let 番号 = u32::try_from(self.剛体一覧.len()).map_err(|_| 剛体の書き換えError::剛体の数が過大)?;
         let 識別子 = 剛体の識別子::new(番号);
         self.剛体一覧.push(剛体::new(識別子, 配置, 質量特性, 運動種別));

@@ -8,7 +8,7 @@ use super::motion_state::運動状態;
 use super::quiet_substep_run::静穏が続いた細分の本数;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum 運動種別 {
+pub enum 運動Kind {
     静的,
     運動学的 {
         運動状態: 運動状態,
@@ -20,7 +20,7 @@ pub enum 運動種別 {
     },
 }
 
-impl 運動種別 {
+impl 運動Kind {
     /// 初速を持つ動的な剛体。蓄積器は空、静穏が続いた細分の本数は0本(起きた状態)から始める。
     pub fn 動的で始める(初速: 運動状態) -> Self {
         Self::動的 {

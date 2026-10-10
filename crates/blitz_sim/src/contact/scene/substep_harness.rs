@@ -23,7 +23,7 @@ use super::super::velocity_stage::接触の速度段階;
 use super::scene_geometry::{一様な立方体の質量特性, 世界に置いた直方体を組む, 単一の材質の混合則, 場面の材質};
 use super::scene_settings::{場面の設定, 細分の観測};
 use super::static_friction_method::場面の静止摩擦の解き方;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 質量特性, 運動状態, 運動種別, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 質量特性, 運動状態, 運動Kind, 配置};
 use crate::rigid_xpbd::{ジャイロ項の扱い, 細分の予測器};
 use crate::xpbd::刻み幅;
 
@@ -55,7 +55,7 @@ impl 一つの箱と静的な直方体の場面 {
     pub(super) fn new(設定: &場面の設定) -> Self {
         let mut 台帳 = 剛体の台帳::空();
         let 質量特性 = 一様な立方体の質量特性(設定.箱の質量, 設定.箱の半分の長さ);
-        let 箱の識別子 = 台帳.登録する(設定.箱の配置, 質量特性, 運動種別::動的で始める(運動状態::new(設定.箱の初速, 角速度::零()))).unwrap();
+        let 箱の識別子 = 台帳.登録する(設定.箱の配置, 質量特性, 運動Kind::動的で始める(運動状態::new(設定.箱の初速, 角速度::零()))).unwrap();
         Self {
             箱の識別子,
             箱の配置: 設定.箱の配置,

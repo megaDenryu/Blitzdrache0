@@ -19,7 +19,7 @@ use crate::contact::restitution_coefficient::反発係数;
 use crate::contact::solver_quality::接触を解く品質の設定;
 use crate::contact::surface_property::表面物性;
 use crate::contact::velocity_stage::接触の速度段階;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動種別, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
 use crate::rigid_xpbd::{ジャイロ項の扱い, 細分の予測器, 細分数};
 use crate::xpbd::刻み幅;
 
@@ -103,7 +103,7 @@ fn 一辺1メートルの箱を台帳へ登録する(台帳: &mut 剛体の台�
     let Ok(特性) = 質量特性::一様な箱(質量, 一辺, 一辺, 一辺) else {
         panic!("試験の質量特性を作れない");
     };
-    let Ok(id) = 台帳.登録する(テスト配置(), 特性, 運動種別::動的で始める(運動状態::静止())) else {
+    let Ok(id) = 台帳.登録する(テスト配置(), 特性, 運動Kind::動的で始める(運動状態::静止())) else {
         panic!("試験の箱を台帳へ登録できない");
     };
     id

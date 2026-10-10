@@ -4,7 +4,7 @@
 
 use blitz_collision::dynamic_index::重なりうる形の対;
 
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 剛体の書き換えError, 運動種別};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 剛体の書き換えError, 運動Kind};
 
 /// 粗い選別を通過した、剛体2つの昇順の候補対。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -37,8 +37,8 @@ pub fn 剛体どうしの候補対を絞り込む(対一覧: &[重なりうる�
         let 剛体第1 = 台帳.参照する(第1の識別子)?;
         let 剛体第2 = 台帳.参照する(第2の識別子)?;
 
-        let 第1は静的 = matches!(剛体第1.運動種別(), 運動種別::静的);
-        let 第2は静的 = matches!(剛体第2.運動種別(), 運動種別::静的);
+        let 第1は静的 = matches!(剛体第1.運動種別(), 運動Kind::静的);
+        let 第2は静的 = matches!(剛体第2.運動種別(), 運動Kind::静的);
         if 第1は静的 && 第2は静的 {
             continue;
         }

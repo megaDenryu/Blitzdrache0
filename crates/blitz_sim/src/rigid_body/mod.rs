@@ -44,7 +44,7 @@ pub use action_point::作用点;
 pub use body::剛体;
 pub use body_error::剛体の書き換えError;
 pub use body_id::剛体の識別子;
-pub use body_kind::運動種別;
+pub use body_kind::運動Kind;
 pub use body_transition::剛体の状態の変更;
 pub use execution_state::実行状態;
 pub use kinematic_velocity::運動学的回転量の上限;

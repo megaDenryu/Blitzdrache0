@@ -15,7 +15,7 @@ use super::pipeline_space::接触の空間と世界;
 use super::substep_placement::細分の予測の結果;
 use crate::contact::broad_phase::剛体どうしの候補対;
 use crate::contact::query_origin::衝突の問い合わせの基準原点;
-use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動種別, 配置};
+use crate::rigid_body::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動状態, 運動Kind, 配置};
 
 fn 高さに置いた配置(高さ: f32) -> 配置 {
     let 零 = メートル::new(0.0);
@@ -30,7 +30,7 @@ fn 半分の長さ() -> 直方体の軸ごとの半分の長さ {
 fn 箱を登録する(台帳: &mut 剛体の台帳, 空間: &mut 接触の空間と世界, 配置: 配置) -> 剛体の識別子 {
     let 一辺 = メートル::new(1.0);
     let 特性 = 質量特性::一様な箱(キログラム::try_new(1.0).unwrap(), 一辺, 一辺, 一辺).unwrap();
-    let 識別子 = 台帳.登録する(配置, 特性, 運動種別::動的で始める(運動状態::静止())).unwrap();
+    let 識別子 = 台帳.登録する(配置, 特性, 運動Kind::動的で始める(運動状態::静止())).unwrap();
     空間.剛体を登録する(識別子, &配置, 半分の長さ(), 試験の材質()).unwrap();
     識別子
 }

@@ -32,7 +32,7 @@ pub use contact::{
 pub use gpu_layout::{rigid as rigid_gpu_layout, xpbd as xpbd_gpu_layout, to粒子バイト列, to表面流バイト列};
 pub use intervention::{toバイト列, 介入};
 pub use rigid_body::{
-    一刻みの作用の蓄積器, 一刻みの入力, 一度だけ適用する衝撃, 主慣性, 主慣性と主軸, 作用点, 剛体, 剛体の台帳, 剛体の識別子, 剛体の書き換えError, 姿勢, 姿勢の生成Error, 実行状態, 質量特性, 質量特性の生成Error, 運動学的回転量の上限, 運動状態, 運動種別,
+    一刻みの作用の蓄積器, 一刻みの入力, 一度だけ適用する衝撃, 主慣性, 主慣性と主軸, 作用点, 剛体, 剛体の台帳, 剛体の識別子, 剛体の書き換えError, 姿勢, 姿勢の生成Error, 実行状態, 質量特性, 質量特性の生成Error, 運動学的回転量の上限, 運動状態, 運動Kind,
     運動種別の状態遷移の予約, 運動種別の状態遷移Error, 配置, 静穏が続いた細分の本数,
 };
 pub use rigid_xpbd::{

@@ -4,7 +4,7 @@
 use super::error::剛体レイアウトの読み取りError;
 use super::word_reader::剛体のバイト列の読み手;
 use super::剛体実行状態1件のバイト数;
-use crate::rigid_body::{剛体, 実行状態, 運動種別};
+use crate::rigid_body::{剛体, 実行状態, 運動Kind};
 
 /// 運動種別の選択肢だけを表す符号。状態(速度・蓄積器)は運動状態バッファと台帳が持つため、ここでは選択肢の区別だけを運ぶ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -32,11 +32,11 @@ impl 運動種別の符号 {
         }
     }
 
-    fn 運動種別から(運動種別: &運動種別) -> Self {
+    fn 運動種別から(運動種別: &運動Kind) -> Self {
         match 運動種別 {
-            運動種別::静的 => Self::静的,
-            運動種別::運動学的 { .. } => Self::運動学的,
-            運動種別::動的 { .. } => Self::動的,
+            運動Kind::静的 => Self::静的,
+            運動Kind::運動学的 { .. } => Self::運動学的,
+            運動Kind::動的 { .. } => Self::動的,
         }
     }
 }

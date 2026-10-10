@@ -8,7 +8,7 @@ use blitz_math::{ワールド, 位置, 平方メートル, 角の勾配};
 use super::bending_lagrange_multiplier::曲げのラグランジュ乗数;
 use super::bending_projection_result::面の曲げ拘束の一回の射影の結果;
 use super::bending_surface_projection::二面角の幾何;
-use super::bending_test_fixtures::{fromワールドの成分, 勾配が数値微分と一致することを確かめる, 参加点, 曲げの係数};
+use super::bending_test_fixtures::{fromワールドの成分, check勾配が数値微分と一致すること, 参加点, 曲げの係数};
 use super::distance_constraint_participant::距離拘束の参加点;
 
 /// 共有する辺をx軸に置き、翼cを+y側、翼dを−y側に置いた4点。翼の高さを与えると法線(+z)の側へ折れる。
@@ -44,7 +44,7 @@ fn 平らで零で翼を法線の側へ折ると正で直角に折ると四分�
 fn 勾配は数値微分と一致し総和は零で平らな面でも特異でない() {
     for 点一覧 in [四点(0.0, 0.0), 四点(0.3, -0.2), 四点(0.7, 0.4)] {
         let 幾何 = 二面角の幾何::位置から測る(点一覧[0], 点一覧[1], 点一覧[2], 点一覧[3]).unwrap();
-        勾配が数値微分と一致することを確かめる(&点一覧, &幾何.勾配(), 二面角);
+        check勾配が数値微分と一致すること(&点一覧, &幾何.勾配(), 二面角);
         let 総和 = 幾何.勾配().iter().fold(角の勾配::零(), |和, 勾配| 和 + *勾配) * 平方メートル::new(1.0);
         assert!(総和.長さ().値() < 1.0e-6, "勾配の総和{総和:?}");
     }

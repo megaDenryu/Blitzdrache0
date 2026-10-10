@@ -9,7 +9,7 @@ use super::step_actions::刻みの初めに取り出した作用;
 use super::substep_rest_judgment::休止の判定の実施;
 #[cfg(test)]
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
-use crate::rigid_body::{休止から起きた理由, 剛体の台帳, 運動種別};
+use crate::rigid_body::{休止から起きた理由, 剛体の台帳, 運動Kind};
 
 impl 剛体の接触の一刻みの工程 {
     // 状態遷移が履歴を捨てることの検査が、工程1だけを呼んで前後の件数を比べるための口。
@@ -68,7 +68,7 @@ impl 剛体の接触の一刻みの工程 {
 
     // 工程2: 動的な剛体の蓄積器を空へ戻し、この刻みの入力と最初の細分だけへ渡す衝撃を受け取る。
     pub(super) fn 作用を取り出す(&self, 台帳: &mut 剛体の台帳) -> Result<刻みの初めに取り出した作用, 接触の工程Error> {
-        let 動的な識別子一覧: Vec<_> = 台帳.剛体一覧().iter().filter(|剛体| matches!(剛体.運動種別(), 運動種別::動的 { .. })).map(|剛体| 剛体.識別子()).collect();
+        let 動的な識別子一覧: Vec<_> = 台帳.剛体一覧().iter().filter(|剛体| matches!(剛体.運動種別(), 運動Kind::動的 { .. })).map(|剛体| 剛体.識別子()).collect();
         let mut 作用 = 刻みの初めに取り出した作用::空();
         for 識別子 in 動的な識別子一覧 {
             let (入力, 衝撃) = 台帳.作用を取り出す(識別子)?;

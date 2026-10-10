@@ -16,7 +16,7 @@ use super::substep_rest_judgment::休止の判定の実施;
 use crate::contact::broad_phase::剛体どうしの候補対を絞り込む;
 use crate::contact::contact_batches::接触拘束の二つのバッチ;
 use crate::contact::island::接触島の一覧を構築する;
-use crate::rigid_body::{剛体の台帳, 運動状態, 運動種別};
+use crate::rigid_body::{剛体の台帳, 運動状態, 運動Kind};
 
 impl 剛体の接触の一刻みの工程 {
     /// 細分1本を回し、この細分が組んだ接触拘束のバッチを返す。組み直した島の分割は工程が持ち越すため戻り値に出さない。
@@ -57,7 +57,7 @@ impl 剛体の接触の一刻みの工程 {
             let 識別子 = 剛体.識別子();
             let 半分の長さ = self.空間.形状を参照する(識別子)?;
             let 細分の開始時点の運動状態 = 剛体.運動種別().速度().unwrap_or(運動状態::静止());
-            let 運動種別::動的 { 運動状態, .. } = 剛体.運動種別() else {
+            let 運動Kind::動的 { 運動状態, .. } = 剛体.運動種別() else {
                 結果.動かない剛体を足す(識別子, *剛体.配置(), 半分の長さ, 細分の開始時点の運動状態);
                 continue;
             };
