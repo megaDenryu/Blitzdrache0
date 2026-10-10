@@ -23,6 +23,11 @@ impl 報告の見出し {
         Self(Cow::Owned(文字列))
     }
 
+    /// 借りた文字列を写して作る。見出しの文字列を引数で受け取る読み取りの関数がこれを使う。
+    pub fn from借りた文字列(文字列: &str) -> Self {
+        Self(Cow::Owned(文字列.to_string()))
+    }
+
     /// その行がこの見出しで始まるか。字下げは落としてから見る。報告は入れ子の深さで字下げされるためである。
     pub fn 行の始まりか(&self, 行: &str) -> bool {
         行.trim_start().starts_with(self.0.as_ref())

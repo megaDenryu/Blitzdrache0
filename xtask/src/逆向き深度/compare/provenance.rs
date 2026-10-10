@@ -9,7 +9,7 @@ const 期待する対照の深度契約: &str = "depth-contract=standard-z far=1
 
 pub(super) fn check対照の深度契約(出力ルート: &検証の出力ルート) -> Result<(), 逆Z検収Error> {
     let パス = 出力ルート.置き場().逆向き深度の検収().対照の由来();
-    let 内容 = パス.try_文字列として読む().map_err(|誤り| 由来を読めない誤りへ写す(パス.clone(), 誤り))?;
+    let 内容 = パス.try_文字列として読む().map_err(|誤り| 逆Z検収Error::from由来を読めなかった誤り(パス.clone(), 誤り))?;
     check対照の深度契約の先頭行(&内容)
 }
 
@@ -24,11 +24,13 @@ fn check対照の深度契約の先頭行(内容: &str) -> Result<(), 逆Z検収
     Ok(())
 }
 
-fn 由来を読めない誤りへ写す(パス: 絶対ファイルパス, 誤り: std::io::Error) -> 逆Z検収Error {
-    if 誤り.kind() == std::io::ErrorKind::NotFound {
-        逆Z検収Error::対照の由来が無い(パス)
-    } else {
-        逆Z検収Error::対照の由来を読めなかった { パス, 誤り }
+impl 逆Z検収Error {
+    fn from由来を読めなかった誤り(パス: 絶対ファイルパス, 誤り: std::io::Error) -> Self {
+        if 誤り.kind() == std::io::ErrorKind::NotFound {
+            逆Z検収Error::対照の由来が無い(パス)
+        } else {
+            逆Z検収Error::対照の由来を読めなかった { パス, 誤り }
+        }
     }
 }
 

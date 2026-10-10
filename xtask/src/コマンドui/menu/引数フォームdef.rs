@@ -40,7 +40,7 @@ impl<読み手: 行の読み手> 引数フォーム<読み手> {
         let mut 語一覧 = Vec::new();
         for 定義 in 定義一覧.iter().copied() {
             if self.位置の引数を省いたか && 定義.位置で意味が決まるか() {
-                println!("{}", 案内文::飛ばしたことを案内する文を組み立てる(定義));
+                println!("{}", 定義.to飛ばしたことの案内文());
                 continue;
             }
             let Some(語) = self.引数1件を尋ねる(定義) else {
@@ -58,7 +58,7 @@ impl<読み手: 行の読み手> 引数フォーム<読み手> {
     fn 引数1件を尋ねる(&mut self, 定義: 引数定義) -> Option<Vec<String>> {
         loop {
             println!();
-            println!("{}", 案内文::案内文を組み立てる(定義));
+            println!("{}", 定義.to案内文());
             let 行 = self.読み手.一行受け取る()?;
             match 答えを読む(定義, &行) {
                 引数の答え::語へ写した(語一覧) => return Some(語一覧),

@@ -34,15 +34,6 @@ pub(super) struct 実行の材料<'a> {
     pub(super) 実行番号: usize,
 }
 
-pub(super) fn try_一回走らせる(材料: &実行の材料<'_>) -> Result<終了時報告, 間接照明の費用計測Error> {
-    let 標準出力先 = 材料.出力先.実行のログのファイル(format!("run_{}_{}", 材料.実行番号, 材料.条件.実行名));
-    println!("[xtask] indirect-cost実行{}: {}", 材料.実行番号, 材料.条件.呼び名);
-    let 報告 = 材料.実行環境.try_報告を採る(材料.条件.実行名.clone(), &起動指定を組み立てる(材料))?;
-    let 書き出し = 標準出力先.try_一時ファイル経由で書き込む(報告.本文().as_bytes());
-    書き出し.map_err(|誤り| 間接照明の費用計測Error::実行の標準出力を書けなかった { パス: 標準出力先, 誤り })?;
-    Ok(報告)
-}
-
 /// 計測の実行環境。GPU時間の窓へcargoのビルド判定を混ぜないため、構築済みのリリース版を直に起こす。
 pub(super) fn 実行環境を作る(出力ルート: &検証の出力ルート) -> 世界を読ませて報告を採る実行環境 {
     世界を読ませて報告を採る実行環境::new(
@@ -51,21 +42,32 @@ pub(super) fn 実行環境を作る(出力ルート: &検証の出力ルート) 
     )
 }
 
-fn 起動指定を組み立てる(材料: &実行の材料<'_>) -> アプリの起動指定 {
-    let 指定 = アプリの起動指定::fromシーンと計測の枚数(シーン名, 材料.指定.フレーム数)
-        .選択肢を足す("--streaming")
-        .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
-        .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
-        .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
-        .値を持つ選択肢を足す("--camera-pitch", カメラ俯角差分度)
-        .選択肢をまとめて足す(&["--report-gpu-times", "--report-atmosphere-passes", "--no-taa"])
-        .ファイルを値に持つ選択肢を足す("--shader-source", 材料.シェーダー入口);
-    let 時刻まで積んだ指定 = match &材料.指定.一日内秒 {
-        None => 指定,
-        Some(秒) => 指定.値を持つ選択肢を足す("--time-of-day", 秒),
-    };
-    match 材料.条件.時計 {
-        時計::進行 => 時刻まで積んだ指定.値を持つ選択肢を足す("--time-scale", 時間倍率),
-        時計::停止 => 時刻まで積んだ指定,
+impl 実行の材料<'_> {
+    pub(super) fn try_一回走らせる(&self) -> Result<終了時報告, 間接照明の費用計測Error> {
+        let 標準出力先 = self.出力先.実行のログのファイル(format!("run_{}_{}", self.実行番号, self.条件.実行名));
+        println!("[xtask] indirect-cost実行{}: {}", self.実行番号, self.条件.呼び名);
+        let 報告 = self.実行環境.try_報告を採る(self.条件.実行名.clone(), &self.to起動指定())?;
+        let 書き出し = 標準出力先.try_一時ファイル経由で書き込む(報告.本文().as_bytes());
+        書き出し.map_err(|誤り| 間接照明の費用計測Error::実行の標準出力を書けなかった { パス: 標準出力先, 誤り })?;
+        Ok(報告)
+    }
+
+    fn to起動指定(&self) -> アプリの起動指定 {
+        let 指定 = アプリの起動指定::fromシーンと計測の枚数(シーン名, self.指定.フレーム数)
+            .選択肢を足す("--streaming")
+            .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
+            .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
+            .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
+            .値を持つ選択肢を足す("--camera-pitch", カメラ俯角差分度)
+            .選択肢をまとめて足す(&["--report-gpu-times", "--report-atmosphere-passes", "--no-taa"])
+            .ファイルを値に持つ選択肢を足す("--shader-source", self.シェーダー入口);
+        let 時刻まで積んだ指定 = match &self.指定.一日内秒 {
+            None => 指定,
+            Some(秒) => 指定.値を持つ選択肢を足す("--time-of-day", 秒),
+        };
+        match self.条件.時計 {
+            時計::進行 => 時刻まで積んだ指定.値を持つ選択肢を足す("--time-scale", 時間倍率),
+            時計::停止 => 時刻まで積んだ指定,
+        }
     }
 }

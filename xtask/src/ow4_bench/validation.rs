@@ -26,20 +26,22 @@ const 検査の実行名: 検収の実行名 = 検収の実行名::from定数("v
 const 報告を出させる選択肢: [&str; 5] = ["--instance-stream-route", "--report-streaming-summary", "--report-memory", "--report-draw-issue", "--no-taa"];
 
 pub(super) fn try_検査する(アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 条件: &計測条件) -> Result<u64, 物量計測Error> {
-    try_起動指定で検査する(アセットルート, 検査の実行名, 検査フレーム数, &起動指定を組み立てる(シェーダー入口, 条件))
+    try_起動指定で検査する(アセットルート, 検査の実行名, 検査フレーム数, &条件.to検査の起動指定(シェーダー入口))
 }
 
-fn 起動指定を組み立てる(シェーダー入口: &絶対ファイルパス, 条件: &計測条件) -> アプリの起動指定 {
-    let 上限 = 上限バイト数.to_string();
-    アプリの起動指定::fromシーンと計測の枚数(起動時シーン, 検査フレーム数)
-        .選択肢を足す("--streaming")
-        .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
-        .選択肢をまとめて足す(&報告を出させる選択肢)
-        // レイヤーの検査を計測本体と同じ描画構成で通すため、条件が足す起動指定をこちらへも同じだけ渡す。
-        .選択肢をまとめて足す(super::condition::描画の起動指定(条件.描画))
-        .選択肢をまとめて足す(&super::condition::時刻の起動指定(条件).iter().map(String::as_str).collect::<Vec<&str>>())
-        .選択肢をまとめて足す(&条件.シャドウ.起動指定().iter().map(String::as_str).collect::<Vec<&str>>())
-        .値を持つ選択肢を足す("--streaming-ram-limit", &上限)
-        .値を持つ選択肢を足す("--streaming-vram-limit", &上限)
-        .ファイルを値に持つ選択肢を足す("--shader-source", シェーダー入口)
+impl 計測条件 {
+    fn to検査の起動指定(&self, シェーダー入口: &絶対ファイルパス) -> アプリの起動指定 {
+        let 上限 = 上限バイト数.to_string();
+        アプリの起動指定::fromシーンと計測の枚数(起動時シーン, 検査フレーム数)
+            .選択肢を足す("--streaming")
+            .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
+            .選択肢をまとめて足す(&報告を出させる選択肢)
+            // レイヤーの検査を計測本体と同じ描画構成で通すため、条件が足す起動指定をこちらへも同じだけ渡す。
+            .選択肢をまとめて足す(self.描画.to起動指定())
+            .選択肢をまとめて足す(&self.時刻の起動指定().iter().map(String::as_str).collect::<Vec<&str>>())
+            .選択肢をまとめて足す(&self.シャドウ.起動指定().iter().map(String::as_str).collect::<Vec<&str>>())
+            .値を持つ選択肢を足す("--streaming-ram-limit", &上限)
+            .値を持つ選択肢を足す("--streaming-vram-limit", &上限)
+            .ファイルを値に持つ選択肢を足す("--shader-source", シェーダー入口)
+    }
 }

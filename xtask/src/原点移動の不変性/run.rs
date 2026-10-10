@@ -21,10 +21,12 @@ pub(super) fn try_実行環境を作る(出力ディレクトリ: 絶対ディ�
     描画検収の実行環境::try_世界の置き場をアプリの既定に任せて作る(アプリの起こし方::毎回cargoに構築させて起動する, 出力ディレクトリ)
 }
 
-pub(super) fn 起動指定を組み立てる(条件: &検査条件) -> アプリの起動指定 {
-    let [x, y, z] = 条件.大域ずらし量;
-    アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
-        .選択肢を足す("--global-offset")
-        .選択肢をまとめて足す(&[x.to_string().as_str(), y.to_string().as_str(), z.to_string().as_str()])
-        .値を持つ選択肢を足す("--camera-nudge", &条件.カメラずれメートル.to_string())
+impl 検査条件 {
+    pub(super) fn to起動指定(&self) -> アプリの起動指定 {
+        let [x, y, z] = self.大域ずらし量;
+        アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
+            .選択肢を足す("--global-offset")
+            .選択肢をまとめて足す(&[x.to_string().as_str(), y.to_string().as_str(), z.to_string().as_str()])
+            .値を持つ選択肢を足す("--camera-nudge", &self.カメラずれメートル.to_string())
+    }
 }

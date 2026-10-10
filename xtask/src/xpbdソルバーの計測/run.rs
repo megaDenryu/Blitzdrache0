@@ -20,7 +20,7 @@ pub(super) fn try_一回走らせる(
 ) -> Result<終了時報告, XPBDの並列方式の計測Error> {
     let 標準出力先 = 出力先.実行のログのファイル(format!("run_{実行番号}_周回{}_{}", 位置.周回番号, 条件.名前()));
     println!("[xtask] xpbd-solver-bench実行{実行番号}: 周回{}の{}番目 {}", 位置.周回番号, 位置.順序位置, 条件.名前());
-    let 引数 = 起動の引数を組み立てる(指定, 条件);
+    let 引数 = 条件.to起動の引数(指定);
     let 引数の参照: Vec<&str> = 引数.iter().map(String::as_str).collect();
     let 報告 = 実行環境.try_報告を採る(条件.try_実行名を組む()?, &引数の参照)?;
     標準出力先
@@ -29,20 +29,22 @@ pub(super) fn try_一回走らせる(
     Ok(報告)
 }
 
-fn 起動の引数を組み立てる(指定: &実行の指定, 条件: 実行条件) -> Vec<String> {
-    vec![
-        "--report-xpbd-solver-bench".to_string(),
-        "--xpbd-method".to_string(),
-        条件.方式.起動指定の語().to_string(),
-        "--xpbd-graph".to_string(),
-        条件.グラフ.起動指定の語().to_string(),
-        "--xpbd-iterations".to_string(),
-        指定.反復回数.to_string(),
-        "--xpbd-steps".to_string(),
-        指定.刻み数.to_string(),
-        "--xpbd-points".to_string(),
-        指定.点の数.to_string(),
-        "--xpbd-compare-steps".to_string(),
-        指定.比較の刻み数.to_string(),
-    ]
+impl 実行条件 {
+    fn to起動の引数(self, 指定: &実行の指定) -> Vec<String> {
+        vec![
+            "--report-xpbd-solver-bench".to_string(),
+            "--xpbd-method".to_string(),
+            self.方式.起動指定の語().to_string(),
+            "--xpbd-graph".to_string(),
+            self.グラフ.起動指定の語().to_string(),
+            "--xpbd-iterations".to_string(),
+            指定.反復回数.to_string(),
+            "--xpbd-steps".to_string(),
+            指定.刻み数.to_string(),
+            "--xpbd-points".to_string(),
+            指定.点の数.to_string(),
+            "--xpbd-compare-steps".to_string(),
+            指定.比較の刻み数.to_string(),
+        ]
+    }
 }

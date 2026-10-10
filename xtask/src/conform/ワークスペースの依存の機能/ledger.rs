@@ -10,39 +10,41 @@ pub(super) struct 機能台帳の項 {
     pub(super) 機能一覧: &'static [&'static str],
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceの3件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpの6件である。残りは版だけを綴る。
-pub(super) const 機能台帳: [機能台帳の項; 26] = [
-    項を作る("arrayvec", true, &[]),
-    項を作る("ash", true, &[]),
-    項を作る("ash-window", true, &[]),
-    項を作る("winit", true, &[]),
-    項を作る("raw-window-handle", true, &[]),
-    項を作る("glam", true, &[]),
-    項を作る("thiserror", true, &[]),
-    項を作る("gltf", true, &["extras"]),
-    項を作る("image", false, &["png", "jpeg"]),
-    項を作る("serde_json", true, &["raw_value"]),
-    項を作る("rayon", true, &[]),
-    項を作る("egui", true, &[]),
-    項を作る("egui-winit", false, &[]),
-    項を作る("crossterm", true, &[]),
-    項を作る("ctrlc", true, &[]),
-    項を作る("win32job", true, &[]),
-    // ゲーム開発用エディター段1で新設。editor_serverのみが依存する
-    項を作る("serde", true, &["derive"]),
-    項を作る("axum", true, &[]),
-    項を作る("tokio", true, &["rt-multi-thread", "macros", "net", "fs"]),
-    項を作る("tower", true, &[]),
-    項を作る("tower-http", true, &["fs"]),
-    項を作る("ts-rs", true, &[]),
-    項を作る("graphite", true, &[]),     // Issue #187 で新設。blitz_escaのみが依存するgit依存であり、版を綴らない
-    項を作る("sengen_egui", true, &[]),  // ネイティブ版エディターの手順(9)で新設。エディターのクレートだけが依存するgit依存であり、rev でコミットを固定する
-    項を作る("rfd", true, &[]),          // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
-    項を作る("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
-];
-
-pub(super) const fn 項を作る(依存名: &'static str, 既定機能を使うか: bool, 機能一覧: &'static [&'static str]) -> 機能台帳の項 {
-    機能台帳の項 {
-        依存名, 既定機能を使うか, 機能一覧
+impl 機能台帳の項 {
+    pub(super) const fn new(依存名: &'static str, 既定機能を使うか: bool, 機能一覧: &'static [&'static str]) -> Self {
+        Self {
+            依存名, 既定機能を使うか, 機能一覧
+        }
     }
 }
+
+/// 既定機能を切るのはimageとegui-winitとwinresourceの3件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpの6件である。残りは版だけを綴る。
+pub(super) const 機能台帳: [機能台帳の項; 26] = [
+    機能台帳の項::new("arrayvec", true, &[]),
+    機能台帳の項::new("ash", true, &[]),
+    機能台帳の項::new("ash-window", true, &[]),
+    機能台帳の項::new("winit", true, &[]),
+    機能台帳の項::new("raw-window-handle", true, &[]),
+    機能台帳の項::new("glam", true, &[]),
+    機能台帳の項::new("thiserror", true, &[]),
+    機能台帳の項::new("gltf", true, &["extras"]),
+    機能台帳の項::new("image", false, &["png", "jpeg"]),
+    機能台帳の項::new("serde_json", true, &["raw_value"]),
+    機能台帳の項::new("rayon", true, &[]),
+    機能台帳の項::new("egui", true, &[]),
+    機能台帳の項::new("egui-winit", false, &[]),
+    機能台帳の項::new("crossterm", true, &[]),
+    機能台帳の項::new("ctrlc", true, &[]),
+    機能台帳の項::new("win32job", true, &[]),
+    // ゲーム開発用エディター段1で新設。editor_serverのみが依存する
+    機能台帳の項::new("serde", true, &["derive"]),
+    機能台帳の項::new("axum", true, &[]),
+    機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs"]),
+    機能台帳の項::new("tower", true, &[]),
+    機能台帳の項::new("tower-http", true, &["fs"]),
+    機能台帳の項::new("ts-rs", true, &[]),
+    機能台帳の項::new("graphite", true, &[]),     // Issue #187 で新設。blitz_escaのみが依存するgit依存であり、版を綴らない
+    機能台帳の項::new("sengen_egui", true, &[]),  // ネイティブ版エディターの手順(9)で新設。エディターのクレートだけが依存するgit依存であり、rev でコミットを固定する
+    機能台帳の項::new("rfd", true, &[]),          // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
+    機能台帳の項::new("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
+];

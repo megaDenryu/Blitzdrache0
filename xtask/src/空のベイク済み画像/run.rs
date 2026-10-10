@@ -43,28 +43,30 @@ pub(super) fn try_実行環境を作る(出力ルート: &検証の出力ルー�
 }
 
 pub(super) fn try_描く(実行環境: &描画検収の実行環境, 実行名: 検収の実行名, 条件: 条件, 一日内秒: Option<&str>) -> Result<検収の1回の実行, 検収Error> {
-    実行環境.try_描いて読み戻す(実行名, &起動指定を組み立てる(条件, 一日内秒))
+    実行環境.try_描いて読み戻す(実行名, &条件.to起動指定(一日内秒))
 }
 
-fn 起動指定を組み立てる(条件: 条件, 一日内秒: Option<&str>) -> アプリの起動指定 {
-    let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, 描く枚数)
-        .選択肢を足す("--streaming")
-        .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
-        .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
-        .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
-        .値を持つ選択肢を足す("--camera-pitch", カメラ俯角差分度)
-        .選択肢をまとめて足す(&報告を出させる選択肢)
-        .選択肢をまとめて足す(条件別の選択肢(条件));
-    let Some(秒) = 一日内秒 else {
-        return 指定.選択肢を足す("--no-taa");
-    };
-    指定.値を持つ選択肢を足す("--time-of-day", 秒).選択肢を足す("--no-taa")
-}
+impl 条件 {
+    fn to起動指定(self, 一日内秒: Option<&str>) -> アプリの起動指定 {
+        let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, 描く枚数)
+            .選択肢を足す("--streaming")
+            .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
+            .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
+            .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
+            .値を持つ選択肢を足す("--camera-pitch", カメラ俯角差分度)
+            .選択肢をまとめて足す(&報告を出させる選択肢)
+            .選択肢をまとめて足す(self.条件別の選択肢());
+        let Some(秒) = 一日内秒 else {
+            return 指定.選択肢を足す("--no-taa");
+        };
+        指定.値を持つ選択肢を足す("--time-of-day", 秒).選択肢を足す("--no-taa")
+    }
 
-fn 条件別の選択肢(条件: 条件) -> &'static [&'static str] {
-    match 条件 {
-        条件::時計停止 => &[],
-        条件::時計進行 => &["--time-scale", 時間倍率],
-        条件::合成なし => &["--no-aerial-composite"],
+    fn 条件別の選択肢(self) -> &'static [&'static str] {
+        match self {
+            条件::時計停止 => &[],
+            条件::時計進行 => &["--time-scale", 時間倍率],
+            条件::合成なし => &["--no-aerial-composite"],
+        }
     }
 }

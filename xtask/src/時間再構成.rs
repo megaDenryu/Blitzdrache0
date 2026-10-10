@@ -51,5 +51,5 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
     let 一回目 = observation::try_取り出す(&run::try_観測を採る(&実行環境, run::一回目の実行名, "1回目")?)?;
     let 二回目 = observation::try_取り出す(&run::try_観測を採る(&実行環境, run::二回目の実行名, "2回目")?)?;
     judgment::check一回目と二回目の観測が一致すること(&一回目, &二回目)?;
-    Ok(format!("{}、{}", injection::要約を組む(&注入), observation::要約を組む(&一回目)))
+    Ok(format!("{}、{}", 注入.to要約(), 一回目.to要約()))
 }

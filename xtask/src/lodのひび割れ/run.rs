@@ -24,20 +24,22 @@ pub(super) fn try_実行環境を作る(出力ルート: &検証の出力ルー�
     )
 }
 
-pub(super) fn 起動指定を組み立てる(条件: &検査条件) -> アプリの起動指定 {
-    let (x1, z1) = 条件.一方;
-    let (x2, z2) = 条件.他方;
-    let 組の文字列 = [x1.to_string(), z1.to_string(), 条件.一方段.to_string(), x2.to_string(), z2.to_string(), 条件.他方段.to_string()];
-    let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
-        .選択肢を足す("--streaming")
-        .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
-        .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
-        .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
-        .選択肢をまとめて足す(&背景と光を外す選択肢)
-        .選択肢を足す("--lod-crack-pair")
-        .選択肢をまとめて足す(&組の文字列.each_ref().map(String::as_str));
-    let Some((欠落x, 欠落z)) = 条件.欠落 else {
-        return 指定;
-    };
-    指定.選択肢を足す("--lod-crack-missing").選択肢をまとめて足す(&[欠落x.to_string().as_str(), 欠落z.to_string().as_str()])
+impl 検査条件 {
+    pub(super) fn to起動指定(&self) -> アプリの起動指定 {
+        let (x1, z1) = self.一方;
+        let (x2, z2) = self.他方;
+        let 組の文字列 = [x1.to_string(), z1.to_string(), self.一方段.to_string(), x2.to_string(), z2.to_string(), self.他方段.to_string()];
+        let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
+            .選択肢を足す("--streaming")
+            .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)
+            .値を持つ選択肢を足す("--streaming-ram-limit", 容量上限バイト)
+            .値を持つ選択肢を足す("--streaming-vram-limit", 容量上限バイト)
+            .選択肢をまとめて足す(&背景と光を外す選択肢)
+            .選択肢を足す("--lod-crack-pair")
+            .選択肢をまとめて足す(&組の文字列.each_ref().map(String::as_str));
+        let Some((欠落x, 欠落z)) = self.欠落 else {
+            return 指定;
+        };
+        指定.選択肢を足す("--lod-crack-missing").選択肢をまとめて足す(&[欠落x.to_string().as_str(), 欠落z.to_string().as_str()])
+    }
 }

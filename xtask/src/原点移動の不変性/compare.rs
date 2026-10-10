@@ -23,12 +23,14 @@ pub(super) struct 判定結果 {
     合否: 合否,
 }
 
-pub(super) fn 合格にする(名前: &'static str, 説明: String) -> 判定結果 {
-    判定結果 { 名前, 合否: 合否::合格(説明) }
-}
+impl 判定結果 {
+    pub(super) fn from合格の説明(名前: &'static str, 説明: String) -> Self {
+        Self { 名前, 合否: 合否::合格(説明) }
+    }
 
-pub(super) fn 不合格にする(名前: &'static str, 理由: String) -> 判定結果 {
-    判定結果 { 名前, 合否: 合否::不合格(理由) }
+    pub(super) fn from不合格の理由(名前: &'static str, 理由: String) -> Self {
+        Self { 名前, 合否: 合否::不合格(理由) }
+    }
 }
 
 fn 比較する(左: &読み戻し画像, 右: &読み戻し画像) -> 比較 {

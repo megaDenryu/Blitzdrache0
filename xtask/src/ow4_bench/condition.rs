@@ -59,18 +59,22 @@ pub(super) fn try_引数を読む(引数一覧: &[String]) -> Result<引数の�
     })
 }
 
-/// 描画条件を起動指定へ写す。地形世界は空を持つ設定であるため、従来条件を保つには空とライティングとポスト処理を明示的に外す。
-pub(super) fn 描画の起動指定(描画: 描画条件) -> &'static [&'static str] {
-    match 描画 {
-        描画条件::素の描画 => &["--unlit", "--no-post", "--no-sky"],
-        描画条件::本番の描画 => &[],
+impl 描画条件 {
+    /// 描画条件を起動指定へ写す。地形世界は空を持つ設定であるため、従来条件を保つには空とライティングとポスト処理を明示的に外す。
+    pub(super) fn to起動指定(self) -> &'static [&'static str] {
+        match self {
+            描画条件::素の描画 => &["--unlit", "--no-post", "--no-sky"],
+            描画条件::本番の描画 => &[],
+        }
     }
 }
 
-/// 時刻の起動指定。計測本体と検証層の検査の両方が同じ語を渡すため、作る場所を1つにする。
-pub(super) fn 時刻の起動指定(条件: &計測条件) -> Vec<String> {
-    let Some(秒) = 条件.一日内時刻の秒 else { return Vec::new() };
-    vec!["--time-of-day".to_string(), 秒.to_string()]
+impl 計測条件 {
+    /// 時刻の起動指定。計測本体と検証層の検査の両方が同じ語を渡すため、作る場所を1つにする。
+    pub(super) fn 時刻の起動指定(&self) -> Vec<String> {
+        let Some(秒) = self.一日内時刻の秒 else { return Vec::new() };
+        vec!["--time-of-day".to_string(), 秒.to_string()]
+    }
 }
 
 fn try_一日内秒を読む(語: Option<&String>) -> Result<u32, 物量計測Error> {

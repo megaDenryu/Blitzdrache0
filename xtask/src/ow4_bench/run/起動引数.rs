@@ -10,33 +10,35 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use super::super::condition::計測条件;
 use super::super::{フレーム数, 上限バイト数, 先読み半径, 起動時シーンの名前};
 
-pub(super) fn 引数を作る(アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 上限: &str, 条件: &計測条件) -> Vec<String> {
-    let 固定 = [
-        "--scene",
-        起動時シーンの名前,
-        "--streaming",
-        "--streaming-preload-radius",
-        先読み半径,
-        "--instance-stream-route",
-        "--benchmark-frames",
-        フレーム数,
-        "--report-streaming-summary",
-        "--report-memory",
-        "--report-draw-issue",
-        "--report-instance-sections",
-        "--report-gpu-times",
-        "--report-frame-times",
-        "--no-taa",
-    ];
-    let mut 引数一覧: Vec<String> = 固定.iter().map(|語| (*語).to_string()).collect();
-    引数一覧.extend(super::super::condition::描画の起動指定(条件.描画).iter().map(|語| (*語).to_string()));
-    引数一覧.extend(super::super::condition::時刻の起動指定(条件));
-    引数一覧.extend(条件.シャドウ.起動指定());
-    引数一覧.extend(["--asset-root".to_string(), アセットルート.to_string()]);
-    引数一覧.extend(["--shader-source".to_string(), シェーダー入口.to_string()]);
-    引数一覧.extend(["--streaming-ram-limit".to_string(), 上限.to_string()]);
-    引数一覧.extend(["--streaming-vram-limit".to_string(), 上限.to_string()]);
-    引数一覧
+impl 計測条件 {
+    pub(super) fn to計測の引数(&self, アセットルート: &絶対ディレクトリパス, シェーダー入口: &絶対ファイルパス, 上限: &str) -> Vec<String> {
+        let 固定 = [
+            "--scene",
+            起動時シーンの名前,
+            "--streaming",
+            "--streaming-preload-radius",
+            先読み半径,
+            "--instance-stream-route",
+            "--benchmark-frames",
+            フレーム数,
+            "--report-streaming-summary",
+            "--report-memory",
+            "--report-draw-issue",
+            "--report-instance-sections",
+            "--report-gpu-times",
+            "--report-frame-times",
+            "--no-taa",
+        ];
+        let mut 引数一覧: Vec<String> = 固定.iter().map(|語| (*語).to_string()).collect();
+        引数一覧.extend(self.描画.to起動指定().iter().map(|語| (*語).to_string()));
+        引数一覧.extend(self.時刻の起動指定());
+        引数一覧.extend(self.シャドウ.起動指定());
+        引数一覧.extend(["--asset-root".to_string(), アセットルート.to_string()]);
+        引数一覧.extend(["--shader-source".to_string(), シェーダー入口.to_string()]);
+        引数一覧.extend(["--streaming-ram-limit".to_string(), 上限.to_string()]);
+        引数一覧.extend(["--streaming-vram-limit".to_string(), 上限.to_string()]);
+        引数一覧
+    }
 }
 
 /// この計測が使う上限バイト数。RAMとVRAMの両方へ同じ値を渡す。
