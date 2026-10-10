@@ -64,7 +64,7 @@ impl 一本の軌道の集計 {
         let Some(入口) = &記録.入口 else { return };
         self.窓の採否が変わった向きの延べ件数 += 入口.採否が変わった向き().len();
         for 内訳 in [&入口.一倍の内訳, &入口.二倍の内訳].into_iter().flatten() {
-            let 最大 = 内訳.行ごとの乗数の増分.iter().map(|増分| 増分.abs()).fold(0.0, f32::max);
+            let 最大 = 内訳.行ごとの乗数の増分.iter().map(|増分| 増分.値().abs()).fold(0.0, f32::max);
             self.窓の乗数の増分の絶対値の最大 = self.窓の乗数の増分の絶対値の最大.max(最大);
         }
         if let Some(内訳) = 入口.一倍の内訳.as_ref() {

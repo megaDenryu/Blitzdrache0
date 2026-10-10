@@ -5,6 +5,8 @@
 
 #![cfg(test)]
 
+use blitz_math::メートル;
+
 use super::第一反復の入口の読み取りdef::第一反復の入口の読み取り;
 use crate::contact::normal_tangential_system::単精度の解の内訳;
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
@@ -68,6 +70,6 @@ fn 二つの内訳を並べて綴る(一倍: &単精度の解の内訳, 二倍: 
     );
 }
 
-fn 小数で綴る(並び: &[f32]) -> Vec<String> {
+fn 小数で綴る(並び: &[メートル]) -> Vec<String> {
     並び.iter().map(|値| format!("{値:.3e}")).collect()
 }

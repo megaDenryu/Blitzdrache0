@@ -7,7 +7,7 @@
 
 #![cfg(test)]
 
-use super::super::super::normal_tangential_system::倍精度の解の内訳;
+use super::super::super::normal_tangential_system::{倍精度のメートル, 倍精度の解の内訳};
 use crate::contact::symmetric_system::擬似逆行列が固有の向きを捨てた理由;
 
 impl 倍精度の解の内訳 {
@@ -15,7 +15,7 @@ impl 倍精度の解の内訳 {
     pub(super) fn 綴る(&self) {
         println!(
             "  倍精度の内訳 有効集合のビット並び={:#010b} 行数={} 残差のノルム={:.3e} 行ごとの残差の最大={:.3e}",
-            self.有効集合のビット並び,
+            self.有効集合.ビット並び(),
             self.行ごとの残差.len(),
             self.残差のノルム,
             self.行ごとの残差の最大(),
@@ -33,15 +33,15 @@ impl 倍精度の解の内訳 {
                 向き.右辺の射影,
                 向き.許容差の射影,
                 向き.捨てた理由,
-                self.行ごとの残差.get(k).copied().unwrap_or(0.0),
-                self.行ごとの解けたと見なす許容差.get(k).copied().unwrap_or(0.0),
+                self.行ごとの残差.get(k).copied().unwrap_or(倍精度のメートル::零()),
+                self.行ごとの解けたと見なす許容差.get(k).copied().unwrap_or(倍精度のメートル::零()),
             );
         }
     }
 
     /// 行ごとの残差の絶対値の最大。表の要約が読む。
-    pub(super) fn 行ごとの残差の最大(&self) -> f64 {
-        self.行ごとの残差.iter().map(|残差| 残差.abs()).fold(0.0, f64::max)
+    pub(super) fn 行ごとの残差の最大(&self) -> 倍精度のメートル {
+        倍精度のメートル::参照計算の値から生成する(self.行ごとの残差.iter().map(|残差| 残差.値().abs()).fold(0.0, f64::max))
     }
 
     /// 指定の理由で扱われた固有の向きの数。

@@ -9,6 +9,8 @@
 
 #![cfg(test)]
 
+use blitz_math::メートル;
+
 use crate::contact::normal_tangential_system::単精度の解の内訳;
 use crate::contact::scene::一つの箱と静的な直方体の場面def::一つの箱と静的な直方体の場面;
 use crate::contact::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
@@ -21,7 +23,7 @@ pub(super) struct 接線の行の入り方の読み取り {
     点の番号: usize,
     点を入れた結果: 静止摩擦の連立方程式へ点を入れた結果,
     残差と許容差の文字列: String,
-    元の行空間の残差: Option<f32>,
+    元の行空間の残差: Option<メートル>,
 }
 
 impl 接線の行の入り方の読み取り {

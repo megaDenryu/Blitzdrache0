@@ -7,6 +7,7 @@
 //! 大小の比較を導出でなく手で書いているのも同じ理由であり、導出された実装には埋め込みの指示を付けられない。
 
 use std::cmp::Ordering;
+use std::fmt;
 use std::ops::{Add, Div, Mul, Sub};
 
 use super::メートル毎秒;
@@ -113,5 +114,12 @@ impl PartialOrd for メートル {
     #[inline(always)]
     fn ge(&self, 右辺: &Self) -> bool {
         self.0 >= 右辺.0
+    }
+}
+
+/// 計器と報告の行へ書き出す形。生の数の書式をそのまま使う。
+impl fmt::LowerExp for メートル {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::LowerExp::fmt(&self.0, f)
     }
 }

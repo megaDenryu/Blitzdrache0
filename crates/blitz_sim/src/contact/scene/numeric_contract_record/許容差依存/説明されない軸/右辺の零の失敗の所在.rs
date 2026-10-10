@@ -8,6 +8,8 @@
 
 #![cfg(test)]
 
+use blitz_math::メートル;
+
 use super::super::case::許容差依存の診断の場合;
 use super::super::substep_record::許容差依存の細分の記録;
 use super::super::段階a1の場面からの一つの変更def::段階A1の場面からの一つの変更;
@@ -77,6 +79,6 @@ fn 五つの軸_右辺零で受理零点五倍の解けなかった細分を突�
     }
 }
 
-fn 小数で綴る(並び: &[f32]) -> Vec<String> {
+fn 小数で綴る(並び: &[メートル]) -> Vec<String> {
     並び.iter().map(|値| format!("{値:.3e}")).collect()
 }
