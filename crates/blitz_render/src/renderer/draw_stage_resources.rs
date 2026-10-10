@@ -31,9 +31,11 @@ mod 重ね描きの描画入力の組み立て;
 
 pub(super) use create::生成要求;
 
+use crate::distant_environment::{遠方環境の焼かせる解析入力, 遠方環境の解析入力, 遠方環境の解析入力Error};
 use crate::error::レンダラーError;
-use crate::indirect_lighting::焼き上げ本数の見込み;
+use crate::indirect_lighting::{焼き上げ本数の見込み, 間接照明Error};
 use crate::vulkan;
+use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::tracked_device::GPUデバイス;
 
 pub(super) struct 描画段階資源 {
@@ -63,9 +65,18 @@ impl 描画段階資源 {
         self.遠方環境の照明.as_ref().map(vulkan::indirect_lighting::遠方環境の照明資源::焼き上げ本数の見込み)
     }
 
-    /// 遠方環境の照明資源への可変の参照。検収の注入だけが使う入口であり、本番のフレーム経路は通らない。
-    pub(super) fn 遠方環境の照明を借りる(&mut self) -> Option<&mut vulkan::indirect_lighting::遠方環境の照明資源> {
-        self.遠方環境の照明.as_mut()
+    /// 検収が遠方環境の解析入力を注入する。本番のフレーム経路は通らない。契約が定数近似の実行はそもそも3つの画像を持たないため、資源が無いことを型付きの失敗で返す。
+    pub(super) fn try_遠方環境の解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の解析入力) -> Result<(), レンダラーError> {
+        self.try_遠方環境の照明mut()?.try_解析入力を注入する(確保係, 入力)
+    }
+
+    /// 検収が遠方環境の焼かせる解析入力を注入する。資源が無いときの扱いは`try_遠方環境の解析入力を注入する`と同じである。
+    pub(super) fn try_遠方環境の焼かせる解析入力を注入する(&mut self, 確保係: &GPU資源の確保係<'_>, 入力: &遠方環境の焼かせる解析入力) -> Result<(), レンダラーError> {
+        self.try_遠方環境の照明mut()?.try_焼かせる解析入力を注入する(確保係, 入力)
+    }
+
+    fn try_遠方環境の照明mut(&mut self) -> Result<&mut vulkan::indirect_lighting::遠方環境の照明資源, レンダラーError> {
+        self.遠方環境の照明.as_mut().ok_or_else(|| 間接照明Error::from(遠方環境の解析入力Error::遠方環境の資源なし).into())
     }
 
     /// 布をシャドウパスへ記録するときの束縛先。布無しの構成では`None`を返し、布一式との有無の食い違いを呼び出し元が失敗させる。
