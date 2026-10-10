@@ -11,11 +11,11 @@ use crate::設計概念の識別用情報;
 
 /// 初期状態から辿り着ける状態を、辿った順に持つ一覧。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct 到達可能な状態一覧 {
+pub struct 到達可能な状態List {
     到達順の一覧: Vec<設計概念の識別用情報>,
 }
 
-impl 到達可能な状態一覧 {
+impl 到達可能な状態List {
     /// 初期状態から幅優先で辿って組む。同じ状態を2度は辿らない。
     pub(super) fn 幅優先で組む(初期状態一覧: &[設計概念の識別用情報], 状態遷移一覧: &[状態遷移]) -> Self {
         let mut 済み: HashSet<設計概念の識別用情報> = 初期状態一覧.iter().cloned().collect();

@@ -5,7 +5,7 @@
 
 use crate::設計概念の識別用情報;
 
-use super::super::proposition::{命題, 非空の命題一覧};
+use super::super::proposition::{命題, 非空の命題List};
 use super::super::原子命題の定義::{原子命題, 発生命題, 項};
 use super::結論を導くためのルール;
 
@@ -55,7 +55,7 @@ impl 排他から不発生を導くためのルール {
     /// 形が合わなければ値なしを返す。
     pub fn to結論を導くためのルール(&self, 成立した命題: &命題) -> Option<結論を導くためのルール> {
         let 結論 = self.発生の否定へ置き換えた命題を導出する(成立した命題)?;
-        let 前提一覧 = 非空の命題一覧::from先頭と残り(成立した命題.clone(), Vec::new());
+        let 前提一覧 = 非空の命題List::from先頭と残り(成立した命題.clone(), Vec::new());
         Some(結論を導くためのルール::new(&format!("{}と{}は排他である", self.一方.表記(), self.他方.表記()), 前提一覧, 結論))
     }
 }

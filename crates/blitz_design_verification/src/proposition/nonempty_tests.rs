@@ -9,7 +9,7 @@
 use crate::設計概念の識別用情報;
 
 use super::super::原子命題の定義::{原子命題, 項};
-use super::{命題, 非空の命題一覧, 非空の命題一覧の生成の失敗};
+use super::{命題, 非空の命題List, 非空の命題Listの生成Error};
 use crate::マーカー保有命題;
 
 fn 原子1件() -> 命題 {
@@ -21,20 +21,20 @@ fn 原子1件() -> 命題 {
 
 #[test]
 fn 空の並びから連言を組もうとすると型付きエラーになる() {
-    assert_eq!(命題::連言を組む(Vec::new()), Err(非空の命題一覧の生成の失敗::並びが空である));
+    assert_eq!(命題::連言を組む(Vec::new()), Err(非空の命題Listの生成Error::並びが空である));
 }
 
 #[test]
 fn 空の並びから選言を組もうとすると型付きエラーになる() {
-    assert_eq!(命題::選言を組む(Vec::new()), Err(非空の命題一覧の生成の失敗::並びが空である));
+    assert_eq!(命題::選言を組む(Vec::new()), Err(非空の命題Listの生成Error::並びが空である));
 }
 
 #[test]
 fn 非空の命題一覧のどの生成する関数も0件の並びを作らない() {
-    assert_eq!(非空の命題一覧::try_new(Vec::new()), Err(非空の命題一覧の生成の失敗::並びが空である));
-    assert_eq!(非空の命題一覧::try_new(vec![原子1件()]).unwrap().件数(), 1);
-    assert_eq!(非空の命題一覧::from先頭と残り(原子1件(), Vec::new()).件数(), 1);
-    assert_eq!(非空の命題一覧::from先頭と残り(原子1件(), vec![原子1件()]).件数(), 2);
+    assert_eq!(非空の命題List::try_new(Vec::new()), Err(非空の命題Listの生成Error::並びが空である));
+    assert_eq!(非空の命題List::try_new(vec![原子1件()]).unwrap().件数(), 1);
+    assert_eq!(非空の命題List::from先頭と残り(原子1件(), Vec::new()).件数(), 1);
+    assert_eq!(非空の命題List::from先頭と残り(原子1件(), vec![原子1件()]).件数(), 2);
 }
 
 #[test]

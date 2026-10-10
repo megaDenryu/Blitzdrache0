@@ -17,21 +17,21 @@ use super::命題;
 
 /// 1件以上の命題を持つ並び。空の並びからは生成できない。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct 非空の命題一覧(Vec<命題>);
+pub struct 非空の命題List(Vec<命題>);
 
 /// 非空の命題一覧を生成できなかった理由。
 /// 派生マクロで書かないのは、このクレートの通常依存を `blitz_design` だけに限る依存の白リストが `thiserror` を許していないためである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 非空の命題一覧の生成の失敗 {
+pub enum 非空の命題Listの生成Error {
     /// 渡された命題の並びが0件だった。
     並びが空である,
 }
 
-impl 非空の命題一覧 {
+impl 非空の命題List {
     /// 命題の並びから生成する。0件なら失敗を返す。`collect()` の結果のように、件数が書いた時点で決まらない並びはこの関数を通す。
-    pub fn try_new(項一覧: Vec<命題>) -> Result<Self, 非空の命題一覧の生成の失敗> {
+    pub fn try_new(項一覧: Vec<命題>) -> Result<Self, 非空の命題Listの生成Error> {
         if 項一覧.is_empty() {
-            return Err(非空の命題一覧の生成の失敗::並びが空である);
+            return Err(非空の命題Listの生成Error::並びが空である);
         }
         Ok(Self(項一覧))
     }
@@ -54,7 +54,7 @@ impl 非空の命題一覧 {
     }
 }
 
-impl Display for 非空の命題一覧の生成の失敗 {
+impl Display for 非空の命題Listの生成Error {
     fn fmt(&self, 整形先: &mut Formatter<'_>) -> 整形の結果 {
         match self {
             Self::並びが空である => write!(整形先, "命題の並びが0件である(連言・選言・結論を導くためのルールの前提は1件以上の命題を持たなければならない)"),
@@ -62,4 +62,4 @@ impl Display for 非空の命題一覧の生成の失敗 {
     }
 }
 
-impl Error for 非空の命題一覧の生成の失敗 {}
+impl Error for 非空の命題Listの生成Error {}

@@ -52,10 +52,10 @@ impl 設計概念の識別子 {
     }
 
     // 名前空間をその種類が住むRustの名前空間へ据え直した同じ識別子。Rustの項目のノードを組む関数だけがこれを呼び、名前空間と種類の食い違うノードを組めないようにする。
-    pub(super) fn with種類に合わせた名前空間(self, 種類: super::Rustの項目の種類) -> Self {
+    pub(super) fn with種類に合わせた名前空間(self, 種類: super::Rustの項目Kind) -> Self {
         let 名前空間 = match 種類 {
-            super::Rustの項目の種類::型 | super::Rustの項目の種類::トレイト => 設計概念の名前空間::Rustの型の名前空間,
-            super::Rustの項目の種類::処理 => 設計概念の名前空間::Rustの値の名前空間,
+            super::Rustの項目Kind::型 | super::Rustの項目Kind::トレイト => 設計概念の名前空間::Rustの型の名前空間,
+            super::Rustの項目Kind::処理 => 設計概念の名前空間::Rustの値の名前空間,
         };
         Self { 名前空間, ..self }
     }

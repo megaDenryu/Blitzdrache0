@@ -33,7 +33,7 @@ pub struct 設計概念ノード(設計概念の識別用情報);
 
 /// 設計概念が型・トレイト・処理・実行時のドメイン概念のどれであるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum 設計概念の種類 {
+pub enum 設計概念Kind {
     /// 構造体・列挙・newtype のように、値の形を定める定義。
     型,
     /// トレイトの定義。設計解釈マーカーもこれである。
@@ -48,7 +48,7 @@ pub enum 設計概念の種類 {
 /// 抽出器が渡せる種類をこの3つへ型で限り、名前空間と種類の食い違うノードを組ませないためである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。言語の名前をそのまま使う。
-pub enum Rustの項目の種類 {
+pub enum Rustの項目Kind {
     /// 構造体・列挙・newtype のように、値の形を定める定義。
     型,
     /// トレイトの定義。設計解釈マーカーもこれである。
@@ -57,13 +57,13 @@ pub enum Rustの項目の種類 {
     処理,
 }
 
-impl Rustの項目の種類 {
+impl Rustの項目Kind {
     /// ノードが持つ種類へ写す。
-    pub const fn 設計概念の種類へ写す(self) -> 設計概念の種類 {
+    pub const fn 設計概念の種類へ写す(self) -> 設計概念Kind {
         match self {
-            Self::型 => 設計概念の種類::型,
-            Self::トレイト => 設計概念の種類::トレイト,
-            Self::処理 => 設計概念の種類::処理,
+            Self::型 => 設計概念Kind::型,
+            Self::トレイト => 設計概念Kind::トレイト,
+            Self::処理 => 設計概念Kind::処理,
         }
     }
 }
@@ -71,7 +71,7 @@ impl Rustの項目の種類 {
 impl 設計概念ノード {
     /// Rustのソースに定義が在る項目のノードを組む。識別子の名前空間をRustの項目へ据え直すため、名前空間と種類は必ず揃う。
     #[allow(non_snake_case)] // 日本語の識別子に含むASCIIの大文字はRustの命名規則の検査に掛かる。言語の名前をそのまま使う。
-    pub fn fromRustの項目の識別子と種類(識別子: 設計概念の識別子, 種類: Rustの項目の種類) -> Self {
+    pub fn fromRustの項目の識別子と種類(識別子: 設計概念の識別子, 種類: Rustの項目Kind) -> Self {
         Self(設計概念の識別用情報::fromRustの項目の識別子と種類(識別子, 種類))
     }
 
@@ -117,7 +117,7 @@ impl 設計概念ノード {
     }
 
     /// このノードが型・トレイト・処理・実行時のドメイン概念のどれであるか。
-    pub const fn 種類(&self) -> 設計概念の種類 {
+    pub const fn 種類(&self) -> 設計概念Kind {
         self.0.種類()
     }
 }
