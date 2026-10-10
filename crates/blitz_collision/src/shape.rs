@@ -83,6 +83,9 @@ mod 局所座標の軸平行の直方体def;
 mod 局所座標の軸平行の直方体tests;
 #[path = "shape/座標の上限.rs"]
 mod 座標の上限;
+#[cfg(test)]
+#[path = "shape/形test準備.rs"]
+mod 形test準備;
 #[path = "shape/形の局所座標の位置def.rs"]
 mod 形の局所座標の位置def;
 #[path = "shape/形の局所座標の変位def.rs"]
