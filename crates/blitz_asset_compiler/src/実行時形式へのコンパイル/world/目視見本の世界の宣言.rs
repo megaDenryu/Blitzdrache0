@@ -40,7 +40,7 @@ pub(super) fn 目視見本の世界のアセット定義一覧を組む() -> Vec
 
 impl 目視見本の指定 {
     /// 宣言をコンパイラが受け取る指定へ写す。材質見本の立体の安定IDと小物群の宣言を1つの指定へまとめる。
-    pub(crate) fn try_from宣言(材質見本の立体の安定id: &str, 遠景地面の安定id: &str, 群一覧: &[原型と置き方の宣言]) -> Result<Self, String> {
+    pub(in crate::実行時形式へのコンパイル) fn try_from宣言(材質見本の立体の安定id: &str, 遠景地面の安定id: &str, 群一覧: &[原型と置き方の宣言]) -> Result<Self, String> {
         Ok(Self {
             材質見本の立体id: アセットID::try_new(材質見本の立体の安定id).map_err(|誤り| 誤り.to_string())?,
             遠景地面id: アセットID::try_new(遠景地面の安定id).map_err(|誤り| 誤り.to_string())?,
