@@ -25,17 +25,17 @@ use crate::world_execution::contract::{刻み入力, 刻み結果, 読込済み�
 use crate::world_execution::世界実行;
 
 impl アプリ {
-    pub(in crate::app) fn この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動Error> {
+    pub(in crate::app) fn try_この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動Error> {
         let 刻みごとの操作入力 = self.世界実行.この描画で進める刻みへ配る操作入力を確定する(&mut self.入力状態, 刻み数, self.視点.ヨー());
         let 出どころ = self.資源の配線.to読込済みチャンクの形の出どころ();
-        刻み数ぶんの固定刻みを回す(&mut self.世界実行, &mut self.時間進行, 刻みごとの操作入力, 出どころ, 刻み数)
+        try_刻み数ぶんの固定刻みを回す(&mut self.世界実行, &mut self.時間進行, 刻みごとの操作入力, 出どころ, 刻み数)
     }
 }
 
 // 世界実行と時間進行配線の2つを名前付きの引数で受ける自由関数にする。時間進行配線は`pub(in crate::app)`であり`world_execution`の署名に
 // 書けないため世界実行のメソッドにできず、両方を所有する`アプリ`を丸ごと渡す形は「切り出しの根拠義務」が禁じるためである。
 // 器が`None`(遊ばない起動)でも番号だけは刻み数ぶん進める。
-pub(super) fn 刻み数ぶんの固定刻みを回す(
+pub(super) fn try_刻み数ぶんの固定刻みを回す(
     世界実行: &mut 世界実行,
     時間進行: &mut 時間進行配線,
     刻みごとの操作入力: Option<刻みごとの操作入力>,

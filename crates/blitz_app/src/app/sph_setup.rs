@@ -6,7 +6,7 @@ use crate::error::起動Error;
 
 const 更新スレッド数: u32 = 64;
 
-pub(super) fn 素材を作る(粒子数: u32) -> Result<粒子素材, 起動Error> {
+pub(super) fn try_素材を作る(粒子数: u32) -> Result<粒子素材, 起動Error> {
     let 粒子数usize = usize::try_from(粒子数).unwrap_or_else(|_| panic!("u32がusizeへ変換できないプラットフォームは対象外"));
     let 一辺 = 一辺粒子数を得る(粒子数);
     let mut 入力 = Vec::with_capacity(粒子数usize * 32);

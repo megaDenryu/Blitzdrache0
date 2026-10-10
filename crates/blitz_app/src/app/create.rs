@@ -19,7 +19,7 @@ impl アプリ {
         let レンダラーの生成条件 = 天空.calcレンダラーの生成条件(&起動設定);
         let 視点 = super::view_wiring::視点の配線::from起動設定(&起動設定, 天空.時間再構成方式());
         let 表示設定 = crate::overlay_ui::表示設定::from起動設定(&起動設定);
-        let ストリーミング = streaming::ストリーミング配線を構築する(&起動設定)?;
+        let ストリーミング = streaming::try_ストリーミング配線を構築する(&起動設定)?;
         let 自己操作 = super::self_operation_wiring::自己操作の配線::from起動設定(&起動設定);
         let 報告要求 = super::report_requests::報告要求::from起動設定(&起動設定);
         let 検収の観測 = super::verification_observation::検収の観測::from起動設定(&起動設定);

@@ -4,8 +4,8 @@
 mod catalog_setup;
 mod distant;
 
-pub(in crate::app) use catalog_setup::カタログを構築して高さ場を据える;
-pub(super) use distant::遠景を読み込んで変換する;
+pub(in crate::app) use catalog_setup::try_カタログを構築して高さ場を据える;
+pub(super) use distant::try_遠景を読み込んで変換する;
 
 use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, チャンク目録, 実行時シーンのファイル, 実行時シーンの読み込みError};
 
@@ -26,13 +26,13 @@ pub(crate) const 起動時シーンの束ID: blitz_render::描画束ID = blitz_r
 pub(super) const スキンと布を付ける描画対象の添字: blitz_render::描画対象の添字 = blitz_render::描画対象の添字::new(0);
 
 /// 置き場の版付きチャンク目録を読み、座標からアセットIDへの解決表を作る。
-pub(crate) fn チャンク目録を構築する(置き場: &実行時アセットの置き場) -> Result<チャンク目録, 起動Error> {
+pub(crate) fn try_チャンク目録を構築する(置き場: &実行時アセットの置き場) -> Result<チャンク目録, 起動Error> {
     置き場.チャンク目録のファイル().try_読み込む().map_err(起動Error::チャンク目録読込失敗)
 }
 
 /// シーンのスキン情報をレンダラーのスキンメッシュ素材へ変換する(判断44)。
 /// スキンとスキン頂点属性の片方だけが存在するシーンは不整合として型付きエラーにする。
-pub(super) fn スキン素材へ変換する(シーン: &シーンデータ) -> Result<Option<blitz_render::スキンメッシュ素材>, 起動Error> {
+pub(super) fn try_スキン素材へ変換する(シーン: &シーンデータ) -> Result<Option<blitz_render::スキンメッシュ素材>, 起動Error> {
     match (&シーン.スキン, シーン.先頭の描画対象().形状().スキン頂点属性一覧()) {
         (Some(スキン), Some(属性一覧)) => {
             let 変換済み = 属性一覧
@@ -51,7 +51,7 @@ pub(super) fn スキン素材へ変換する(シーン: &シーンデータ) -> 
 }
 
 /// カタログから起動時シーンを読み込み、レンダラー入力へ変換する。
-pub(super) fn シーンを読み込んで変換する(
+pub(super) fn try_シーンを読み込んで変換する(
     カタログ: &カタログ, 安定id: &アセットID, 並べ方: 描画対象の並べ方, 材料: シーンを描画入力へ写す材料<'_>
 ) -> Result<(シーンデータ, 束の描画入力), 起動Error> {
     let シーン = 実行時シーンのファイル::fromカタログの安定id(カタログ, 安定id)

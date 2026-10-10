@@ -6,7 +6,7 @@ use blitz_engine::{ストリーミング調停, チャンク一辺, チャンク
 use blitz_math::{大域メートル, 大域ワールド位置};
 use blitz_render::{地形詳細段, 地形詳細段選択};
 
-use super::bundle_sync::束idを作る;
+use super::bundle_sync::try_束idを作る;
 use crate::error::起動Error;
 
 /// 詳細段を1つ粗くする距離の刻み。検収用の100メートル世界では2チャンクぶんであり、先読み半径1の常駐集合の中で段が1つ変わる。
@@ -39,13 +39,13 @@ impl 地形LOD配線 {
     }
 
     /// 束の追加と解除を反映した後に呼ぶ。台帳が常駐としている座標と、レンダラーが持つ束が一致している時点でなければ、存在しない束の段を選ぶためである。
-    pub(super) fn update選択(&mut self, 調停: &ストリーミング調停, 視点: 大域ワールド位置) -> Result<(), 起動Error> {
+    pub(super) fn try_update選択(&mut self, 調停: &ストリーミング調停, 視点: 大域ワールド位置) -> Result<(), 起動Error> {
         調停.常駐座標を集める(&mut self.常駐受け皿);
         self.選択器.選択する(視点, &self.常駐受け皿, &mut self.段受け皿);
         self.束別選択.clear();
         for (座標, 段) in &self.段受け皿 {
             let 適用段 = super::lod_override::apply検査段(*座標, *段, self.継ぎ目検査);
-            self.束別選択.push(地形詳細段選択::new(束idを作る(*座標)?, 適用段));
+            self.束別選択.push(地形詳細段選択::new(try_束idを作る(*座標)?, 適用段));
         }
         Ok(())
     }

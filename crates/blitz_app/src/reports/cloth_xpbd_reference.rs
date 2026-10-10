@@ -22,7 +22,7 @@ pub(crate) fn 参照比較を表示する(比較: &布の参照比較, 読み戻
         Some(Err(誤り)) => return lines::中止を出す(&format!("読み戻しに失敗した: {誤り}")),
         None => return lines::中止を出す("レンダラーが生成されなかった"),
     };
-    let 参照 = match 比較.参照計算を回す() {
+    let 参照 = match 比較.try_参照計算を回す() {
         Ok(参照) => 参照,
         Err(誤り) => return lines::中止を出す(&format!("CPUの参照計算を作れない: {誤り}")),
     };

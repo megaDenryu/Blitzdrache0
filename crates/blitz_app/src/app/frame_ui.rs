@@ -10,7 +10,7 @@ use crate::world_execution::contract::描画供給;
 
 impl アプリ {
     /// 重ねるものが1つも無いフレームは`None`(UIの側がeguiを実行せずに答える)。
-    pub(super) fn ui描画データを組み立てる(&mut self, 描画供給: 描画供給) -> Result<Option<blitz_render::UI描画データ>, 起動Error> {
+    pub(super) fn try_ui描画データを組み立てる(&mut self, 描画供給: 描画供給) -> Result<Option<blitz_render::UI描画データ>, 起動Error> {
         let 据え付け = 画面の据え付け::描画の最中に借りる(&mut self.据え付け);
         let 開発パネル = 据え付け.開発パネルの統計を採る().map(|統計| 開発パネルの表示内容 {
             統計,
@@ -21,6 +21,6 @@ impl アプリ {
             開発パネル,
             ゲーム画面: 描画供給.画面へ重ねる表示内容,
         };
-        据え付け.ui描画データを作る(内容, &mut self.表示設定)
+        据え付け.try_ui描画データを作る(内容, &mut self.表示設定)
     }
 }

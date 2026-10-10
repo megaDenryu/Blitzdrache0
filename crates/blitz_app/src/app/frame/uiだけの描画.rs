@@ -14,8 +14,8 @@ use crate::error::起動Error;
 use crate::smoke::UIだけの描画の読み戻し;
 
 impl アプリ {
-    pub(super) fn この描画でuiだけを描く(&mut self, 読み戻し: UIだけの描画の読み戻し) -> Result<(), 起動Error> {
-        let Some(ui描画) = self.ui描画データを組み立てる(self.世界実行.to描画供給())? else {
+    pub(super) fn try_この描画でuiだけを描く(&mut self, 読み戻し: UIだけの描画の読み戻し) -> Result<(), 起動Error> {
+        let Some(ui描画) = self.try_ui描画データを組み立てる(self.世界実行.to描画供給())? else {
             return Err(起動Error::ピクセル判定失敗("UIだけを描く描画機会でUIの描画データが無い。開発パネルを出す起動(--dev-ui)で走らせる".to_string()));
         };
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーmut();
@@ -24,7 +24,7 @@ impl アプリ {
                 レンダラー.try_uiだけを描いて提示する(&ui描画)?;
             }
             UIだけの描画の読み戻し::読み戻して判定する => match レンダラー.try_uiだけを描いて提示画像を読み戻す(&ui描画)? {
-                読み戻し結果::読み戻した(画像) => self.検収の観測.uiだけを描いた提示画像を判定する(&画像)?,
+                読み戻し結果::読み戻した(画像) => self.検収の観測.try_uiだけを描いた提示画像を判定する(&画像)?,
                 読み戻し結果::見送った(理由) => return Err(起動Error::ピクセル判定失敗(format!("UIだけを描く判定の描画機会で描画が見送られた: {理由:?}"))),
             },
         }

@@ -9,7 +9,7 @@ use crate::error::起動Error;
 use crate::runtime_assets::実行時アセットの置き場;
 
 /// 置き場の版付きカタログを読み、生成物の相対パスを解決したうえで、その世界の高さ場をゲームへ据える。
-pub(in crate::app) fn カタログを構築して高さ場を据える(置き場: &実行時アセットの置き場, 世界実行: &mut crate::world_execution::世界実行) -> Result<カタログ, 起動Error> {
+pub(in crate::app) fn try_カタログを構築して高さ場を据える(置き場: &実行時アセットの置き場, 世界実行: &mut crate::world_execution::世界実行) -> Result<カタログ, 起動Error> {
     let カタログ = 置き場.カタログのファイル().try_読み込む().map_err(起動Error::カタログ読込失敗)?;
     let 高さ場 = 世界実行.カタログから高さ場を読み込む(&カタログ)?;
     世界実行.set高さ場(高さ場);

@@ -16,7 +16,7 @@ use crate::reports::motion_vector;
 use blitz_render::描画結果;
 
 impl アプリ {
-    pub(in crate::app) fn 動きベクトルを報告する(&mut self, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動Error> {
+    pub(in crate::app) fn try_動きベクトルを報告する(&mut self, 描画入力: フレーム描画入力<'_>) -> Result<描画結果, 起動Error> {
         let レンダラー = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示を借りる().レンダラーmut();
         match レンダラー.try_一フレーム描画して動きベクトルを読み戻す(描画入力)? {
             読み戻し結果::読み戻した(画像) => {

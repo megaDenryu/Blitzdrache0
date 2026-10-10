@@ -58,7 +58,7 @@ impl 描画の計測つまみ {
 }
 
 impl アプリ {
-    pub(in crate::app) fn 描画入力を組み立てる<'a>(
+    pub(in crate::app) fn try_描画入力を組み立てる<'a>(
         &self,
         描画機会の番号: super::super::time_step::描画機会の番号,
         見え方の手順: &視点を受けて焼き上げ入力を組んだ描画の手順,

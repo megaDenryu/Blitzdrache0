@@ -21,7 +21,7 @@ mod route_tests;
 
 pub(in crate::app) use advance::ストリーミング進行の材料;
 use blitz_engine::{ストリーミングメモリ量, ストリーミング調停, チャンク一辺};
-pub(in crate::app) use build::ストリーミング配線を構築する;
+pub(in crate::app) use build::try_ストリーミング配線を構築する;
 pub(crate) use measurement::ストリーミング要約;
 pub(in crate::app) use presence::ストリーミングの有無;
 
@@ -48,7 +48,7 @@ impl ストリーミング配線 {
         &self.調停
     }
 
-    pub(super) fn チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録の差し替えError> {
+    pub(super) fn try_チャンク目録の一辺を検査する(&self, 新しい目録: &blitz_engine::チャンク目録) -> Result<(), blitz_engine::チャンク目録の差し替えError> {
         let 新一辺 = 新しい目録.一辺();
         if self.チャンク一辺 == 新一辺 {
             return Ok(());

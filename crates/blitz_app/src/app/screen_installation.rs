@@ -77,7 +77,7 @@ impl 画面の据え付け {
 
     // このフレームのUI描画データを組み、画面が返した操作を表示設定へ適用する。重ねるものが無いフレームは表示の据え付けを呼ばず、winitの入力を取り出さず、eguiを1度も実行しない(判断34)。
     // 描画が失敗しても操作を先に適用するのは、スライダーの最終値が反映される時機を保つためである。
-    pub(in crate::app) fn ui描画データを作る(&mut self, mut 内容: 画面へ重ねる内容, 表示設定: &mut 表示設定) -> Result<Option<UI描画データ>, 起動Error> {
+    pub(in crate::app) fn try_ui描画データを作る(&mut self, mut 内容: 画面へ重ねる内容, 表示設定: &mut 表示設定) -> Result<Option<UI描画データ>, 起動Error> {
         if 内容.重ねるものが無いか() {
             return Ok(None);
         }
