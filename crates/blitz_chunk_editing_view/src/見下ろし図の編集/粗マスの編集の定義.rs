@@ -11,7 +11,7 @@ mod 粗マスのなぞりの操作;
 mod 粗マスのパネルの木;
 
 use blitz_chunk_editing_core::地表材質::地表材質の層;
-use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 粗マスの塗り, 見下ろし図のコマンド};
+use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 粗マスの塗り, 見下ろし図Command};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 use sengen_egui::{ノード, 図形};
@@ -32,7 +32,7 @@ impl M不変Data for 粗マスの編集 {}
 impl MValueObject for 粗マスの編集 {}
 
 /// 粗マスの編集の結果とは、新しい粗マスの編集と、求める見下ろし図のコマンド(求めなければ無い)の組のことである。
-pub type 粗マスの編集の結果 = (粗マスの編集, Option<見下ろし図のコマンド>);
+pub type 粗マスの編集の結果 = (粗マスの編集, Option<見下ろし図Command>);
 
 impl 粗マスの編集 {
     /// 何も選ばず、なぞっていない値。
@@ -63,8 +63,8 @@ impl 粗マスの編集 {
         let コマンド = self.選んでいる粗マス(表示内容).and_then(|位置| {
             let 一覧 = 表示内容.下書き().粗マスの塗りの一覧();
             let (高さ, 層) = 決める(一覧.位置の塗り(位置));
-            let 塗り = 粗マスの塗り::生成する(位置, 高さ, 層).ok()?;
-            Some(見下ろし図のコマンド::粗マスを塗る {
+            let 塗り = 粗マスの塗り::try_new(位置, 高さ, 層).ok()?;
+            Some(見下ろし図Command::粗マスを塗る {
                 範囲: 表示内容.範囲(),
                 一辺: 一覧.一辺(),
                 塗りの並び: vec![塗り],

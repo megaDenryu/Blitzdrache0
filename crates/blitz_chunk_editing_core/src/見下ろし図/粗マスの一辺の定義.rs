@@ -16,9 +16,9 @@ impl 粗マスの一辺 {
     }
 
     /// 升目の数が1以上であることを確かめて粗マスの一辺を作る。格子の升目の数を割り切るかは、計算のときに格子の寸法と合わせて確かめる。
-    pub fn 升目の数から作る(升目の数: u16) -> Result<Self, 粗マスの一辺の失敗> {
+    pub fn try_from升目の数(升目の数: u16) -> Result<Self, 粗マスの一辺の生成Error> {
         if 升目の数 == 0 {
-            return Err(粗マスの一辺の失敗::升目の数が0);
+            return Err(粗マスの一辺の生成Error::升目の数が0);
         }
         Ok(Self(升目の数))
     }
@@ -31,11 +31,11 @@ impl 粗マスの一辺 {
 
 /// 粗マスの一辺の失敗とは、渡した升目の数が粗マスの一辺として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 粗マスの一辺の失敗 {
+pub enum 粗マスの一辺の生成Error {
     /// 升目の数が0である。
     #[error("粗マスの一辺の升目の数が0である")]
     升目の数が0,
 }
 
-impl M不変Data for 粗マスの一辺の失敗 {}
-impl MValueObject for 粗マスの一辺の失敗 {}
+impl M不変Data for 粗マスの一辺の生成Error {}
+impl MValueObject for 粗マスの一辺の生成Error {}

@@ -17,7 +17,7 @@ impl M不変Data for 倍精度の高さと層の重み {}
 impl MValueObject for 倍精度の高さと層の重み {}
 
 impl 倍精度の高さと層の重み {
-    pub(crate) fn 生成する(高さ: f64, 重み: 正規化する前の層の重み) -> Self {
+    pub(crate) fn new(高さ: f64, 重み: 正規化する前の層の重み) -> Self {
         Self { 高さ, 重み }
     }
 
@@ -37,11 +37,11 @@ impl 倍精度の高さと層の重み {
         self.重み
     }
 
-    pub(crate) fn 高さを置き換えた値(self, 高さ: f64) -> Self {
+    pub(crate) fn with高さ(self, 高さ: f64) -> Self {
         Self { 高さ, ..self }
     }
 
-    pub(crate) fn 重みを置き換えた値(self, 重み: 正規化する前の層の重み) -> Self {
+    pub(crate) fn with重み(self, 重み: 正規化する前の層の重み) -> Self {
         Self { 重み, ..self }
     }
 }

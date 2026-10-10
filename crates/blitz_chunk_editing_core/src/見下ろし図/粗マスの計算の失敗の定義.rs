@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 粗マスの計算の失敗とは、粗マスの一辺が格子を割り切らないこと・塗りが格子の外を指すこと・同じ粗マスを2回塗っていること・高さ場と地表材質の重みの寸法が違うことのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 粗マスの計算の失敗 {
+pub enum 粗マスの計算Error {
     /// 粗マスの一辺の升目の数が、格子の升目の数を割り切らない。
     #[error("粗マスの一辺{一辺の升目の数}が格子の升目の数{格子の升目の数}を割り切らない")]
     一辺が格子を割り切らない {
@@ -36,5 +36,5 @@ pub enum 粗マスの計算の失敗 {
     高さ場と地表材質の重みの寸法が違う,
 }
 
-impl M不変Data for 粗マスの計算の失敗 {}
-impl MValueObject for 粗マスの計算の失敗 {}
+impl M不変Data for 粗マスの計算Error {}
+impl MValueObject for 粗マスの計算Error {}

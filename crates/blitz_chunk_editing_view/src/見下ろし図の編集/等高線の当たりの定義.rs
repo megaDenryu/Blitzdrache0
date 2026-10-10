@@ -3,7 +3,7 @@
 //! 同じ距離の候補は、後の等高線・後の頂点を選ぶ。ブラウザ版の `等高線の当たり判定.ts` と同じ規則である。
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
-use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の一覧, 等高線の形, 等高線の番号};
+use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線List, 等高線の形, 等高線の番号};
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::図の点;
 
@@ -33,7 +33,7 @@ impl MValueObject for 等高線の当たり {}
 
 impl 等高線の当たり {
     /// 点から半径の内側で最も近い頂点を探し、無ければ最も近い辺を探す。どちらも無ければ無い。
-    pub fn find当たり(一覧: &等高線の一覧, 点: 図の点, 半径: f64) -> Option<Self> {
+    pub fn find当たり(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
         Self::find頂点(一覧, 点, 半径).or_else(|| Self::find辺(一覧, 点, 半径))
     }
 
@@ -44,7 +44,7 @@ impl 等高線の当たり {
         }
     }
 
-    fn find頂点(一覧: &等高線の一覧, 点: 図の点, 半径: f64) -> Option<Self> {
+    fn find頂点(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
         let mut 最も近い = None;
         let mut 最も近い距離 = 半径;
         for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
@@ -53,7 +53,7 @@ impl 等高線の当たり {
                 if 距離 <= 最も近い距離 {
                     最も近い距離 = 距離;
                     最も近い = Some(Self::頂点 {
-                        番号: 等高線の番号::一覧の中の位置から作る(線の位置),
+                        番号: 等高線の番号::from一覧の中の位置(線の位置),
                         頂点の番号,
                     });
                 }
@@ -62,7 +62,7 @@ impl 等高線の当たり {
         最も近い
     }
 
-    fn find辺(一覧: &等高線の一覧, 点: 図の点, 半径: f64) -> Option<Self> {
+    fn find辺(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
         let mut 最も近い = None;
         let mut 最も近い距離 = 半径;
         for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
@@ -72,7 +72,7 @@ impl 等高線の当たり {
                 if 距離 <= 最も近い距離 {
                     最も近い距離 = 距離;
                     最も近い = Some(Self::辺 {
-                        番号: 等高線の番号::一覧の中の位置から作る(線の位置),
+                        番号: 等高線の番号::from一覧の中の位置(線の位置),
                         両端,
                     });
                 }

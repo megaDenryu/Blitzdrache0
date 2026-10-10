@@ -19,12 +19,12 @@ impl 粗マスの位置 {
     }
 
     /// 列だけを置き換えた位置。
-    pub const fn 列を置き換えた位置(self, 列: u16) -> Self {
+    pub const fn with列(self, 列: u16) -> Self {
         Self { 列, ..self }
     }
 
     /// 行だけを置き換えた位置。
-    pub const fn 行を置き換えた位置(self, 行: u16) -> Self {
+    pub const fn with行(self, 行: u16) -> Self {
         Self { 行, ..self }
     }
 

@@ -4,11 +4,11 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::見下ろし図::{等高線から高さ場を生成できない理由, 粗マスの計算の失敗};
+use crate::見下ろし図::{等高線からの高さ場の生成Error, 粗マスの計算Error};
 
 /// 見下ろし図のコマンドを確かめられない理由とは、見下ろし図のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 見下ろし図のコマンドを確かめられない理由 {
+pub enum 見下ろし図のコマンドの確認Error {
     /// コマンドの範囲が、ファイルと別の区画割りの範囲である。
     #[error("コマンドのチャンクの区画割りが世界のファイルの区画割りと違う")]
     範囲が世界の区画割りと違う,
@@ -22,11 +22,11 @@ pub enum 見下ろし図のコマンドを確かめられない理由 {
     },
     /// 下書きの等高線から高さ場を生成できない。
     #[error(transparent)]
-    等高線から生成できない(#[from] 等高線から高さ場を生成できない理由),
+    等高線から生成できない(#[from] 等高線からの高さ場の生成Error),
     /// 粗マスと正本の間の計算を行えない。
     #[error(transparent)]
-    粗マスの計算を行えない(#[from] 粗マスの計算の失敗),
+    粗マスの計算を行えない(#[from] 粗マスの計算Error),
 }
 
-impl M不変Data for 見下ろし図のコマンドを確かめられない理由 {}
-impl MValueObject for 見下ろし図のコマンドを確かめられない理由 {}
+impl M不変Data for 見下ろし図のコマンドの確認Error {}
+impl MValueObject for 見下ろし図のコマンドの確認Error {}

@@ -2,7 +2,7 @@
 //! 離したとき、通った粗マスが1つで押した位置から4画素以内なら、その粗マスを選ぶだけにする。そうでなければ、通った粗マスへ設定の塗りを置く「粗マスを塗る」を1つ求める。
 //! 高さも層も置かず塗りも消さない設定なら、何も求めない(操作の契約4)。
 
-use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 見下ろし図のコマンド};
+use blitz_chunk_editing_core::見下ろし図::{粗マスの一辺, 粗マスの位置, 見下ろし図Command};
 use blitz_design::{MResult, MValueObject, M不変Data};
 use sengen_egui::{図の点, 図形, 縦横の論理画素};
 
@@ -24,7 +24,7 @@ impl MValueObject for 粗マスのなぞり {}
 #[derive(Debug, Clone, PartialEq)]
 pub(super) enum なぞりを離したときのResult {
     粗マスを選ぶ(粗マスの位置),
-    塗りを求める(Option<見下ろし図のコマンド>),
+    塗りを求める(Option<見下ろし図Command>),
 }
 
 impl M不変Data for なぞりを離したときのResult {}
@@ -58,7 +58,7 @@ impl 粗マスのなぞり {
         }
         let 塗りの並び: Vec<_> = self.通った粗マス.iter().filter_map(|位置| 設定.通った粗マスの塗り(*位置)).collect();
         let 範囲 = 表示内容.範囲();
-        なぞりを離したときのResult::塗りを求める((!塗りの並び.is_empty()).then_some(見下ろし図のコマンド::粗マスを塗る { 範囲, 一辺: self.一辺, 塗りの並び }))
+        なぞりを離したときのResult::塗りを求める((!塗りの並び.is_empty()).then_some(見下ろし図Command::粗マスを塗る { 範囲, 一辺: self.一辺, 塗りの並び }))
     }
 
     // なぞっている途中の粗マスの枠の図形。

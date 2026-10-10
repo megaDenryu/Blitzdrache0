@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「地表ペイントの約束」の規則5と`_doc/設計/ネイティブ版エディターの使い方.md`「4.8 地表の焼き直し」。
 
 use blitz_chunk_editing_core::地表材質::材質Command;
-use blitz_chunk_editing_core::見下ろし図::見下ろし図のコマンド;
+use blitz_chunk_editing_core::見下ろし図::見下ろし図Command;
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 世界のファイルのコマンドの確認Error};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{インスペクターのパネルを組む, 道具のボタンの説明};
@@ -24,7 +24,7 @@ pub enum チャンク編集のパネルが求める操作 {
     /// 置ける建物のカードと、置いた建物と植生散布のパネルが求める操作。
     建物と散布(建物と散布のパネルが求める操作),
     /// 見下ろし図の欄と、等高線と粗マスのパネルとデリートキーが求める、編集中のチャンクの見下ろし図のコマンド。チャンクの格子点の範囲は、見下ろし図の表示内容の範囲をそのまま持つ。
-    見下ろし図(見下ろし図のコマンド),
+    見下ろし図(見下ろし図Command),
 }
 
 impl M不変Data for チャンク編集のパネルが求める操作 {}

@@ -32,12 +32,12 @@ impl MValueObject for 等高線 {}
 
 impl 等高線 {
     /// 高さが有限で、頂点が1つ以上あることを確かめて等高線を作る。
-    pub fn 生成する(高さ: メートル, 頂点の並び: Vec<チャンク中心から測った水平の位置>, 形: 等高線の形) -> Result<Self, 等高線の失敗> {
+    pub fn try_new(高さ: メートル, 頂点の並び: Vec<チャンク中心から測った水平の位置>, 形: 等高線の形) -> Result<Self, 等高線の生成Error> {
         if !高さ.値().is_finite() {
-            return Err(等高線の失敗::高さが有限でない { 高さ });
+            return Err(等高線の生成Error::高さが有限でない { 高さ });
         }
         if 頂点の並び.is_empty() {
-            return Err(等高線の失敗::頂点が無い);
+            return Err(等高線の生成Error::頂点が無い);
         }
         Ok(Self { 高さ, 頂点の並び, 形 })
     }
@@ -59,7 +59,7 @@ impl 等高線 {
 
     // 拘束を格子へ写すために標本する位置の並び。各線分(頂点が3つ以上の閉じた線は戻りの線分を含む)を刻み以下の間隔で両端を含めて標本し、頂点が1つの線はその頂点だけを返す。
     pub(crate) fn 拘束を標本する位置の並び(&self, 刻み: f64) -> Vec<倍精度の平面の位置> {
-        let 頂点: Vec<倍精度の平面の位置> = self.頂点の並び.iter().map(|位置| 倍精度の平面の位置::水平の位置から作る(*位置)).collect();
+        let 頂点: Vec<倍精度の平面の位置> = self.頂点の並び.iter().map(|位置| 倍精度の平面の位置::from水平の位置(*位置)).collect();
         if let [唯一の頂点] = 頂点.as_slice() {
             return vec![*唯一の頂点];
         }
@@ -76,7 +76,7 @@ impl 等高線 {
 
 /// 等高線の失敗とは、渡した高さか頂点の並びが等高線として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 等高線の失敗 {
+pub enum 等高線の生成Error {
     /// 高さが有限でない。
     #[error("等高線の高さ{高さ:?}が有限でない")]
     高さが有限でない {
@@ -88,5 +88,5 @@ pub enum 等高線の失敗 {
     頂点が無い,
 }
 
-impl M不変Data for 等高線の失敗 {}
-impl MValueObject for 等高線の失敗 {}
+impl M不変Data for 等高線の生成Error {}
+impl MValueObject for 等高線の生成Error {}

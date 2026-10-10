@@ -4,13 +4,13 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::等高線の一覧の定義::等高線の一覧;
+use super::等高線の一覧の定義::等高線List;
 use super::粗マスの塗りの一覧の定義::粗マスの塗りの一覧;
 
 /// 見下ろし図の下書きとは、1つのチャンクの等高線の一覧と粗マスの塗りの一覧の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 見下ろし図の下書き {
-    等高線: 等高線の一覧,
+    等高線: 等高線List,
     粗マス: 粗マスの塗りの一覧,
 }
 
@@ -19,20 +19,20 @@ impl MValueObject for 見下ろし図の下書き {}
 
 impl 見下ろし図の下書き {
     /// 新しいチャンクの下書き。等高線は0本、粗マスの一辺は升目8つ、塗りは0件である。下書きの区画を持たないチャンクもこの下書きとして読む。
-    pub fn 空の下書き() -> Self {
+    pub fn empty() -> Self {
         Self {
-            等高線: 等高線の一覧::生成する(Vec::new()),
-            粗マス: 粗マスの塗りの一覧::空の一覧(),
+            等高線: 等高線List::new(Vec::new()),
+            粗マス: 粗マスの塗りの一覧::empty(),
         }
     }
 
     /// 等高線の一覧と粗マスの塗りの一覧から作る。
-    pub fn 生成する(等高線: 等高線の一覧, 粗マス: 粗マスの塗りの一覧) -> Self {
+    pub fn new(等高線: 等高線List, 粗マス: 粗マスの塗りの一覧) -> Self {
         Self { 等高線, 粗マス }
     }
 
     /// 等高線の一覧。
-    pub fn 等高線の一覧(&self) -> &等高線の一覧 {
+    pub fn 等高線の一覧(&self) -> &等高線List {
         &self.等高線
     }
 
@@ -43,16 +43,16 @@ impl 見下ろし図の下書き {
 
     /// 空の下書きと同じか。保存の形は、空の下書きのチャンクの区画を書かない。
     pub fn 空か(&self) -> bool {
-        *self == Self::空の下書き()
+        *self == Self::empty()
     }
 
     // 等高線の一覧を置き換えた下書きを返す。
-    pub(crate) fn 等高線の一覧を置き換えた下書き(self, 等高線: 等高線の一覧) -> Self {
+    pub(crate) fn with等高線の一覧(self, 等高線: 等高線List) -> Self {
         Self { 等高線, ..self }
     }
 
     // 粗マスの塗りの一覧を置き換えた下書きを返す。
-    pub(crate) fn 粗マスの塗りの一覧を置き換えた下書き(self, 粗マス: 粗マスの塗りの一覧) -> Self {
+    pub(crate) fn with粗マスの塗りの一覧(self, 粗マス: 粗マスの塗りの一覧) -> Self {
         Self { 粗マス, ..self }
     }
 }

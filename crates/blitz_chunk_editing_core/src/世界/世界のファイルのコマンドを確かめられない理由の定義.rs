@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::地表材質::材質のコマンドの確認Error;
-use crate::見下ろし図::見下ろし図のコマンドを確かめられない理由;
+use crate::見下ろし図::見下ろし図のコマンドの確認Error;
 use crate::造成を確かめられない理由;
 use crate::道路::道路のコマンドを確かめられない理由;
 use crate::{建物の確認Error, 散布の確認Error};
@@ -28,7 +28,7 @@ pub enum 世界のファイルのコマンドの確認Error {
     道路(#[from] 道路のコマンドを確かめられない理由),
     /// 見下ろし図のコマンドを適用できない。
     #[error(transparent)]
-    見下ろし図(#[from] 見下ろし図のコマンドを確かめられない理由),
+    見下ろし図(#[from] 見下ろし図のコマンドの確認Error),
 }
 
 impl M不変Data for 世界のファイルのコマンドの確認Error {}

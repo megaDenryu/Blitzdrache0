@@ -55,12 +55,12 @@ impl 等値線の線分 {
 
 // 等値線の線分の一覧とは、1つの高さについて全ての升目から集めた、繋がっていない等値線の線分の並びのことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct 等値線の線分の一覧(Vec<等値線の線分>);
+pub(crate) struct 等値線の線分List(Vec<等値線の線分>);
 
-impl M不変Data for 等値線の線分の一覧 {}
-impl MValueObject for 等値線の線分の一覧 {}
+impl M不変Data for 等値線の線分List {}
+impl MValueObject for 等値線の線分List {}
 
-impl 等値線の線分の一覧 {
+impl 等値線の線分List {
     pub(crate) fn 高さ場から抽出する(高さ場: &高さ場, 高さ: f64) -> Self {
         let 寸法 = 高さ場.寸法();
         let 一辺 = usize::from(寸法.一辺の格子点の数());
@@ -89,7 +89,7 @@ impl 等値線の線分の一覧 {
 
     // 端点を共有する線分を繋いだ折れ線の並び。
     pub(crate) fn 折れ線へ連結する(&self) -> Vec<連結した折れ線> {
-        折れ線への連結::生成する(&self.0).折れ線へ連結する()
+        折れ線への連結::new(&self.0).折れ線へ連結する()
     }
 }
 

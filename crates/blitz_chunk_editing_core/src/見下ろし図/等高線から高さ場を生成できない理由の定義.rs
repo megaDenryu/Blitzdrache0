@@ -5,7 +5,7 @@ use blitz_math::メートル;
 
 /// 等高線から高さ場を生成できない理由とは、等高線が1本も無いことか、2つの等高線が同じ格子点に異なる高さを拘束していることのことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 等高線から高さ場を生成できない理由 {
+pub enum 等高線からの高さ場の生成Error {
     /// 等高線が1本も無い。
     #[error("等高線が1本も無いため高さ場を生成できない")]
     等高線が1本も無い,
@@ -27,5 +27,5 @@ pub enum 等高線から高さ場を生成できない理由 {
     },
 }
 
-impl M不変Data for 等高線から高さ場を生成できない理由 {}
-impl MValueObject for 等高線から高さ場を生成できない理由 {}
+impl M不変Data for 等高線からの高さ場の生成Error {}
+impl MValueObject for 等高線からの高さ場の生成Error {}

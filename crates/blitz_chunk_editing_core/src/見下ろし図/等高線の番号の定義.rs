@@ -12,7 +12,7 @@ impl MValueObject for 等高線の番号 {}
 
 impl 等高線の番号 {
     /// 最初を0とする一覧の中の位置から作る。
-    pub const fn 一覧の中の位置から作る(位置: usize) -> Self {
+    pub const fn from一覧の中の位置(位置: usize) -> Self {
         Self(位置)
     }
 

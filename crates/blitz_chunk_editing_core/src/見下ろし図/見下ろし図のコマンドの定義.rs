@@ -10,7 +10,7 @@ use crate::見下ろし図::{等高線, 等高線の番号, 等高線の間隔, 
 
 /// 見下ろし図のコマンドとは、世界のファイルの、1つのチャンクの見下ろし図の下書きか正本を変える1回の操作のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub enum 見下ろし図のコマンド {
+pub enum 見下ろし図Command {
     /// 下書きの等高線の一覧の末尾へ等高線を1本足す。
     等高線を追加する {
         /// 下書きを変えるチャンクの格子点の範囲。
@@ -69,11 +69,11 @@ pub enum 見下ろし図のコマンド {
     },
 }
 
-impl M不変Data for 見下ろし図のコマンド {}
-impl MStateMachineCommandInput for 見下ろし図のコマンド {}
-impl MCommand for 見下ろし図のコマンド {}
+impl M不変Data for 見下ろし図Command {}
+impl MStateMachineCommandInput for 見下ろし図Command {}
+impl MCommand for 見下ろし図Command {}
 
-impl 見下ろし図のコマンド {
+impl 見下ろし図Command {
     /// コマンドが名指すチャンクの格子点の範囲。
     pub fn 範囲(&self) -> チャンクの格子点の範囲 {
         match self {

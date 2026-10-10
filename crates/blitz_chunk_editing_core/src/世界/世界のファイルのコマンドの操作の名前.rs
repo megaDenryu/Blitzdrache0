@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「6.4 取り消しとやり直し」。
 
 use crate::地表材質::材質Command;
-use crate::見下ろし図::見下ろし図のコマンド;
+use crate::見下ろし図::見下ろし図Command;
 use crate::道路::{道路のコマンド, 道路の変更};
 use crate::{チャンク座標, 世界のファイルCommand, 建物Command, 操作の名前, 散布Command};
 
@@ -80,7 +80,7 @@ impl 道路のコマンド {
     }
 }
 
-impl 見下ろし図のコマンド {
+impl 見下ろし図Command {
     /// 利用者へ見せる操作の名前。
     pub fn 操作の名前(&self) -> 操作の名前 {
         match self {
