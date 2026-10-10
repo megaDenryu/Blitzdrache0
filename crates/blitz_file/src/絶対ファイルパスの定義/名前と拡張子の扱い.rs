@@ -31,6 +31,7 @@ impl 絶対ファイルパス {
     }
 
     /// ファイルの名前の後ろへ点と拡張子を足したファイル。別の拡張子が付いていても置き換えず、後ろへ足す。
+    #[must_use]
     pub fn 拡張子を足したファイル(&self, 足す拡張子: 拡張子) -> Self {
         let mut パス = OsString::from(self.0.as_os_str());
         パス.push(".");
@@ -39,6 +40,7 @@ impl 絶対ファイルパス {
     }
 
     /// ファイルの名前から最後の点と拡張子を除いたファイル。拡張子が無ければ同じファイルである。
+    #[must_use]
     pub fn 拡張子を除いたファイル(&self) -> Self {
         Self::from絶対のパス(self.0.with_extension(""))
     }

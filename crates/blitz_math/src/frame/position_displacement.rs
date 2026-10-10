@@ -11,6 +11,7 @@ use super::space::空間;
 
 impl<空間種: 空間> 位置<空間種> {
     /// 変位のぶんだけ動かした位置。
+    #[must_use]
     pub fn 変位を足す(&self, 変位: 変位<空間種>) -> Self {
         Self::from内部(self.内部ベクトル() + 変位.内部ベクトル())
     }

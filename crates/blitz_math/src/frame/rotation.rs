@@ -45,6 +45,7 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
     }
 
     /// 球面線形補間。t=0で`self`、t=1で`他方`と一致する。
+    #[must_use]
     pub fn slerp(&self, 他方: &Self, t: f32) -> Self {
         Self::from内部(self.内部.slerp(他方.内部, t))
     }
