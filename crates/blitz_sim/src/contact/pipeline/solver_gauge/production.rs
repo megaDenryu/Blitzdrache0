@@ -7,13 +7,13 @@ use super::解法の計器;
 use crate::contact::normal_tangential_system::{接触点集合の法線と接線の連立方程式, 混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末, 部分集合を解いた回数};
 
 impl 解法の計器 {
-    pub(in crate::contact::pipeline) fn 零から始める() -> Self {
+    pub(in crate::contact::pipeline) fn zero() -> Self {
         Self
     }
 
     /// 1行も積んでいない連立方程式。本番の構成は適用規則を持たないため、本番と同じ適用規則の連立方程式である。
     pub(in crate::contact::pipeline) fn 空の連立方程式を組む(&self, 点の数: usize) -> 接触点集合の法線と接線の連立方程式 {
-        接触点集合の法線と接線の連立方程式::点の数から空で始める(点の数)
+        接触点集合の法線と接線の連立方程式::empty点の数(点の数)
     }
 
     /// 本番の構成は何も数えない。
