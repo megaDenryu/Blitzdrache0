@@ -14,7 +14,7 @@ pub(crate) enum 参照比較の題材の形 {
 
 impl 参照比較の題材の形 {
     /// `--cloth-xpbd-reference <コンプライアンス>`だけを指定した起動が採る形。実装順3から続く吊るし布の題材である。
-    pub(crate) fn 既定() -> Self {
+    pub(crate) fn default() -> Self {
         Self::垂直に吊るして上端の行を固定
     }
 

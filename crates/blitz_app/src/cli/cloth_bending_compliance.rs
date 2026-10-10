@@ -18,7 +18,7 @@ impl 布の曲げのコンプライアンス指定 {
     }
 
     /// `--cloth-xpbd-reference-bending`を指定しない参照比較の布が採る曲げのコンプライアンス。吊るし布のプリセットと同じ10毎ニュートンメートルである。
-    pub(crate) fn 既定() -> Self {
+    pub(crate) fn default() -> Self {
         Self(10.0)
     }
 

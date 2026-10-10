@@ -13,12 +13,12 @@ const 一日の秒数: f64 = 86_400.0;
 
 fn calc時刻の天空状態(時: f64) -> 天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(時 * 一時間の秒数)).unwrap();
-    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::default()).unwrap()
 }
 
 fn 秒で導出する(秒数: f64) -> 天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(秒数)).unwrap();
-    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::default()).unwrap()
 }
 
 #[test]

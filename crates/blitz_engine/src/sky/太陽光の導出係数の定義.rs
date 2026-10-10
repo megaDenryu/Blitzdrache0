@@ -37,7 +37,7 @@ impl 太陽光の導出係数 {
         })
     }
 
-    pub fn 既定値() -> Self {
+    pub fn default() -> Self {
         Self {
             最大強度: 確定値(太陽光強度::try_new(既定の最大強度)),
             天頂の色: 確定値(try_色を作る(既定の天頂の色)),

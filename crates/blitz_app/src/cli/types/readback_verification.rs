@@ -39,7 +39,7 @@ pub(crate) struct 読み戻し検収起動設定 {
 }
 
 impl 読み戻し検収起動設定 {
-    pub(super) fn 既定値() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             空の代表画素: Vec::new(),
             遠方環境の検収条件: None,

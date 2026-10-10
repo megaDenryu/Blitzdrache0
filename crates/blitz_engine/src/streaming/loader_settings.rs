@@ -34,7 +34,7 @@ impl チャンク読込設定 {
         }
     }
 
-    pub const fn 既定値() -> Self {
+    pub const fn default() -> Self {
         Self {
             ワーカー本数: 1,
             要求キュー容量: 64,

@@ -13,7 +13,7 @@ pub(crate) struct 固定経路起動設定 {
 }
 
 impl 固定経路起動設定 {
-    pub(crate) const fn 既定値() -> Self {
+    pub(crate) const fn default() -> Self {
         Self {
             始点東メートル: -150.0,
             始点南メートル: 0.0,

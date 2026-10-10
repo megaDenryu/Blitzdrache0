@@ -30,7 +30,7 @@ pub(crate) struct シャドウ計測起動設定 {
 }
 
 impl シャドウ計測起動設定 {
-    pub(crate) fn 既定値() -> Self {
+    pub(crate) fn default() -> Self {
         Self {
             一辺解像度: 影の一辺解像度::default(),
             キャスター余白: None,

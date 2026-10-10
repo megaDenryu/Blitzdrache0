@@ -16,7 +16,7 @@ const 許容差: f32 = 0.01;
 
 fn calc秒数の天空状態(秒数: f64) -> 天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(秒数)).unwrap();
-    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::default()).unwrap()
 }
 
 fn check差(前: &天空状態, 後: &天空状態, 秒数: f64) {

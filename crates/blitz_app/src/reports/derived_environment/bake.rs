@@ -17,7 +17,7 @@ pub(super) struct 検査する解像度 {
 }
 
 impl 検査する解像度 {
-    pub(super) fn 既定値() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             拡散照度: 拡散照度の解像度::default(),
             鏡面畳込み: 鏡面畳込みの解像度::default(),

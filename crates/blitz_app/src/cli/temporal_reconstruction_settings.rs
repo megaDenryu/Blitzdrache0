@@ -12,7 +12,7 @@ pub(crate) enum 時間再構成方式の起動上書き {
 }
 
 impl 時間再構成方式の起動上書き {
-    pub(crate) fn 既定値() -> Self {
+    pub(crate) fn default() -> Self {
         Self::宣言に従う
     }
 }

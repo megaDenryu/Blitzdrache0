@@ -22,7 +22,7 @@ pub(crate) struct 平行移動起動設定 {
 }
 
 impl 平行移動起動設定 {
-    pub(super) fn 既定値() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             大域ずらし量: 大域ワールド位置::原点(),
             カメラずれ: メートル::new(0.0),

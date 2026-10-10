@@ -44,7 +44,7 @@ impl 露出倍率 {
     }
 
     /// 起動指定が無いときの倍率。明るさを1つも動かさない。
-    pub fn 既定() -> Self {
+    pub fn default() -> Self {
         Self(1.0)
     }
 

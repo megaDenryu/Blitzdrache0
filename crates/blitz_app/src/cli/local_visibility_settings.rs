@@ -32,7 +32,7 @@ pub(crate) struct 局所可視性の起動指定 {
 }
 
 impl 局所可視性の起動指定 {
-    pub(crate) fn 既定値() -> Self {
+    pub(crate) fn default() -> Self {
         Self {
             方式の上書き: 拡散間接方式の起動上書き::宣言に従う,
             可視度の固定: 局所可視度の上書き::上書きしない,

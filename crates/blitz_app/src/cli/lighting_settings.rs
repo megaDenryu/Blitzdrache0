@@ -16,7 +16,7 @@ pub(crate) struct ライティング起動設定 {
 }
 
 impl ライティング起動設定 {
-    pub(super) fn 既定値() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             有効: true,
             局所光の件数: 局所光の件数の起動指定::世界の宣言に従う,

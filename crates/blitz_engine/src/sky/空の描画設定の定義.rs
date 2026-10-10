@@ -39,7 +39,7 @@ impl 空の描画設定 {
         })
     }
 
-    pub fn 既定値() -> Self {
+    pub fn default() -> Self {
         default::既定値()
     }
 

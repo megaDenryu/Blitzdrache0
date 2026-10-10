@@ -11,7 +11,7 @@ use crate::time::世界時刻;
 
 fn 天空状態を作る(一日内秒: f64) -> crate::sky::天空状態 {
     let 時刻 = 世界時刻::try_new(大域秒::new(一日内秒)).unwrap();
-    try_calc天空状態(時刻, &空と太陽の設定::既定値()).unwrap()
+    try_calc天空状態(時刻, &空と太陽の設定::default()).unwrap()
 }
 
 #[test]

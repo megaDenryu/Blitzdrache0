@@ -61,7 +61,7 @@ pub(crate) struct 時間帯起動設定 {
 }
 
 impl 時間帯起動設定 {
-    pub(super) fn 既定値() -> Self {
+    pub(super) fn default() -> Self {
         Self {
             空: 空の起動指定::世界の空の宣言に従う,
             自動露出: 自動露出の起動指定::宣言に従う,

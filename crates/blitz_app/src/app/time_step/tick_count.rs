@@ -17,7 +17,7 @@ impl 進める刻み数 {
     }
 
     /// 刻みを1本も進めない描画。蓄積が基本刻みに届かなかったときの答えである。
-    pub(crate) fn 一つも進めない() -> Self {
+    pub(crate) fn zero() -> Self {
         Self(0)
     }
 

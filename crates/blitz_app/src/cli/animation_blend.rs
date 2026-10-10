@@ -33,7 +33,7 @@ impl アニメーションのブレンド係数 {
     }
 
     /// 起動指定が無いときの割合。1本目のクリップだけを使う。
-    pub(crate) fn 既定() -> Self {
+    pub(crate) fn default() -> Self {
         Self(スライダーの下限)
     }
 

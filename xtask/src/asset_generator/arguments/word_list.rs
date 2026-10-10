@@ -11,7 +11,7 @@ use super::super::error::生成器の起動Error;
 pub(super) struct 語List(Vec<OsString>);
 
 impl 語List {
-    pub(super) fn 空から始める() -> Self {
+    pub(super) fn default() -> Self {
         Self(Vec::new())
     }
 

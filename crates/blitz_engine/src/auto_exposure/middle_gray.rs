@@ -16,7 +16,7 @@ impl 目標中間灰 {
     }
 
     /// 定数から作るため、ここでの失敗は定数が不正であることを意味する(プログラムのバグ)。
-    pub fn 既定値() -> Self {
+    pub fn default() -> Self {
         Self::try_new(既定の線形輝度).unwrap_or_else(|誤り| panic!("目標中間灰の既定値が不正だった: {誤り}"))
     }
 

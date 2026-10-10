@@ -37,7 +37,7 @@ impl 起動時シーン {
     }
 
     /// `--scene`の指定が無い起動が読むシーン。
-    pub(crate) fn 既定() -> Self {
+    pub(crate) fn default() -> Self {
         Self::try_from文字列(scene_name::平面板のシーン名).unwrap_or_else(|誤り| panic!("既定のシーンの文字列の定数が不正だった: {誤り}"))
     }
 

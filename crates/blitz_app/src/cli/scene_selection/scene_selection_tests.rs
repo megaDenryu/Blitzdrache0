@@ -64,7 +64,7 @@ fn 空の文字列は安定idになれず失敗する() {
 
 #[test]
 fn 既定のシーンは平面板である() {
-    let 既定 = 起動時シーン::既定();
+    let 既定 = 起動時シーン::default();
     assert_eq!(既定.種別(), 世界Kind::平面板);
     assert_eq!(既定.安定id().文字列を返す(), "quad");
 }
@@ -74,7 +74,7 @@ fn 材質差し替えの検収世界だけが自分の差し替えの対を持�
     let 材質差し替え = 起動時シーン::try_from文字列("material_reload").unwrap().差し替える生成物の対();
     assert_eq!(材質差し替え.複写元().文字列を返す(), "material_reload_alt");
     assert_eq!(材質差し替え.複写先().文字列を返す(), "material_reload");
-    let 平面板 = 起動時シーン::既定().差し替える生成物の対();
+    let 平面板 = 起動時シーン::default().差し替える生成物の対();
     assert_eq!(平面板.複写元().文字列を返す(), "quad_alt");
     assert_eq!(平面板.複写先().文字列を返す(), "quad");
 }
