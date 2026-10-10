@@ -12,8 +12,8 @@ mod キツネの場所巡りの道順;
 #[path = "ゲームの状態.rs"]
 mod ゲームの状態;
 #[cfg(test)]
-#[path = "ゲームの状態の試験.rs"]
-mod ゲームの状態の試験;
+#[path = "ゲームの状態tests.rs"]
+mod ゲームの状態tests;
 #[path = "プレイヤー.rs"]
 mod プレイヤー;
 #[path = "世界の形.rs"]
@@ -27,28 +27,28 @@ mod 前の描画;
 #[path = "前へ進む向き.rs"]
 mod 前へ進む向き;
 #[cfg(test)]
-#[path = "前へ進む向きと移動の試験.rs"]
-mod 前へ進む向きと移動の試験;
+#[path = "前へ進む向きと移動tests.rs"]
+mod 前へ進む向きと移動tests;
 #[cfg(test)]
 #[path = "半空間.rs"]
 mod 半空間;
 #[path = "向いている方位角.rs"]
 mod 向いている方位角;
 #[cfg(test)]
-#[path = "向いている方位角の試験.rs"]
-mod 向いている方位角の試験;
+#[path = "向いている方位角tests.rs"]
+mod 向いている方位角tests;
 #[path = "完全性.rs"]
 mod 完全性;
 #[path = "巡りの進行.rs"]
 mod 巡りの進行;
 #[cfg(test)]
-#[path = "巡りの進行の試験.rs"]
-mod 巡りの進行の試験;
+#[path = "巡りの進行tests.rs"]
+mod 巡りの進行tests;
 #[path = "巡る目的地.rs"]
 mod 巡る目的地;
 #[cfg(test)]
-#[path = "復帰とズームの試験.rs"]
-mod 復帰とズームの試験;
+#[path = "復帰とズームtests.rs"]
+mod 復帰とズームtests;
 #[path = "掃引で動けた割合.rs"]
 mod 掃引で動けた割合;
 #[path = "掃引の答えの対.rs"]
@@ -60,8 +60,8 @@ mod 操作意図;
 #[path = "操作意図の命令.rs"]
 mod 操作意図の命令;
 #[cfg(test)]
-#[path = "操作意図の試験.rs"]
-mod 操作意図の試験;
+#[path = "操作意図tests.rs"]
+mod 操作意図tests;
 #[path = "操作軸.rs"]
 mod 操作軸;
 #[path = "最初に触れる面.rs"]
@@ -70,8 +70,8 @@ mod 最初に触れる面;
 #[path = "検査用の世界.rs"]
 mod 検査用の世界;
 #[cfg(test)]
-#[path = "検査用の世界の試験.rs"]
-mod 検査用の世界の試験;
+#[path = "検査用の世界tests.rs"]
+mod 検査用の世界tests;
 #[path = "歩くだけのゲーム.rs"]
 mod 歩くだけのゲーム;
 #[path = "水平面の向き.rs"]
@@ -81,8 +81,8 @@ mod 確定済みの入力;
 #[path = "移動.rs"]
 mod 移動;
 #[cfg(test)]
-#[path = "移動と向きの試験.rs"]
-mod 移動と向きの試験;
+#[path = "移動と向きtests.rs"]
+mod 移動と向きtests;
 #[cfg(test)]
 #[path = "稜線.rs"]
 mod 稜線;
@@ -93,13 +93,13 @@ mod 表示距離;
 #[path = "足元の地面.rs"]
 mod 足元の地面;
 #[cfg(test)]
-#[path = "足元の地面の試験.rs"]
-mod 足元の地面の試験;
+#[path = "足元の地面tests.rs"]
+mod 足元の地面tests;
 #[path = "進行段階.rs"]
 mod 進行段階;
 #[cfg(test)]
-#[path = "進行段階の状態遷移の試験.rs"]
-mod 進行段階の状態遷移の試験;
+#[path = "進行段階の状態遷移tests.rs"]
+mod 進行段階の状態遷移tests;
 #[path = "道順.rs"]
 mod 道順;
 #[path = "遮蔽と復帰.rs"]
@@ -109,8 +109,8 @@ mod 遮蔽の入力;
 #[path = "遮蔽の判定の選択肢.rs"]
 mod 遮蔽の判定の選択肢;
 #[cfg(test)]
-#[path = "遮蔽の試験.rs"]
-mod 遮蔽の試験;
+#[path = "遮蔽tests.rs"]
+mod 遮蔽tests;
 #[cfg(test)]
 #[path = "遮蔽の試験の構図.rs"]
 mod 遮蔽の試験の構図;
