@@ -33,7 +33,7 @@ pub(crate) struct 距離区分別のシャドウ入力<'a> {
 }
 
 impl<'a> 距離区分別のシャドウ入力<'a> {
-    pub(crate) fn 生成する(距離区分ごと: &'a [Vec<シャドウ描画入力>; 距離区分数]) -> Self {
+    pub(crate) fn new(距離区分ごと: &'a [Vec<シャドウ描画入力>; 距離区分数]) -> Self {
         Self { 距離区分ごと }
     }
 

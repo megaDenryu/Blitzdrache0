@@ -5,7 +5,7 @@ use super::content::個体変換内容;
 
 pub(crate) const バイト長: usize = 112;
 
-pub(crate) fn バイト列にする(内容: &個体変換内容) -> [u8; バイト長] {
+pub(crate) fn toバイト列(内容: &個体変換内容) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
     for 列 in 内容.ローカルからワールド {

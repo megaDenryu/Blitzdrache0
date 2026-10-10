@@ -12,7 +12,7 @@ pub(crate) struct 物理デバイス問い合わせ<'a> {
 }
 
 impl<'a> 物理デバイス問い合わせ<'a> {
-    pub(super) fn 生成する(instance: &'a ash::Instance, physical_device: vk::PhysicalDevice) -> Self {
+    pub(super) fn new(instance: &'a ash::Instance, physical_device: vk::PhysicalDevice) -> Self {
         Self { instance, physical_device }
     }
 

@@ -23,11 +23,11 @@ const 画面の画素数の開始位置: usize = 48;
 /// 奥行きの近と遠、視野の半角の正接の横と縦がこの順で並ぶ位置。
 const 奥行き範囲と視野の開始位置: usize = 64;
 
-pub(crate) fn 照明問い合わせヘッダ内容をバイト列にする(内容: &照明問い合わせヘッダ内容) -> [u8; バイト長] {
+pub(crate) fn to照明問い合わせヘッダ内容のバイト列(内容: &照明問い合わせヘッダ内容) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     バイト列[0..4].copy_from_slice(&内容.方向光件数.to_le_bytes());
     バイト列[4..8].copy_from_slice(&内容.局所光件数.to_le_bytes());
-    バイト列[8..12].copy_from_slice(&真偽をuintにする(内容.照明が有効か).to_le_bytes());
+    バイト列[8..12].copy_from_slice(&to真偽のuint(内容.照明が有効か).to_le_bytes());
     間接照明を書く(&mut バイト列, &内容.間接照明);
     クラスタ写像を書く(&mut バイト列, 内容.クラスタ写像);
     バイト列
@@ -70,6 +70,6 @@ fn 符号なし整数を書く(バイト列: &mut [u8; バイト長], 開始: us
     バイト列[開始..開始 + 4].copy_from_slice(&値.to_le_bytes());
 }
 
-fn 真偽をuintにする(値: bool) -> u32 {
+fn to真偽のuint(値: bool) -> u32 {
     if 値 { 1 } else { 0 }
 }

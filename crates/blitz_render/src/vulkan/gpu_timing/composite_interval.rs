@@ -16,7 +16,7 @@ pub(crate) struct 合成区間の宣言 {
 }
 
 impl 合成区間の宣言 {
-    pub(crate) fn 生成する(合成名: &'static str, 構成する区間名: Vec<&'static str>) -> Self {
+    pub(crate) fn new(合成名: &'static str, 構成する区間名: Vec<&'static str>) -> Self {
         Self { 合成名, 構成する区間名 }
     }
 }
@@ -49,7 +49,7 @@ mod tests {
     use super::*;
 
     fn 宣言() -> Vec<合成区間の宣言> {
-        vec![合成区間の宣言::生成する("合計", vec!["甲", "乙"])]
+        vec![合成区間の宣言::new("合計", vec!["甲", "乙"])]
     }
 
     #[test]
@@ -67,7 +67,7 @@ mod tests {
     /// 構成が空の宣言は合計0の標本を毎フレーム作ってしまうため、標本にしない。
     #[test]
     fn 構成が空の宣言は標本を作らない() {
-        let 空の宣言 = vec![合成区間の宣言::生成する("合計", Vec::new())];
+        let 空の宣言 = vec![合成区間の宣言::new("合計", Vec::new())];
         assert!(適用する(&空の宣言, &[("甲", 0.25)]).is_empty());
     }
 }

@@ -26,7 +26,7 @@ pub(crate) struct 局所可視性のディスクリプタ {
 }
 
 impl 局所可視性のディスクリプタ {
-    pub(crate) fn 生成する(device: &ash::Device) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーエラー> {
         let レイアウト = 局所可視性のセットレイアウトを作る(device)?;
         match プールから割り当てる(device, &レイアウト) {
             Ok((pool, セット)) => Ok(Self { レイアウト, pool, セット }),

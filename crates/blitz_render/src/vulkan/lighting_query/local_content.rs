@@ -12,7 +12,7 @@ use crate::clustered_lighting::影響半径;
 use crate::point_light_shadow::影資源添字;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 局所光の種別 {
+pub(crate) enum 局所光Kind {
     点光,
 }
 
@@ -28,7 +28,7 @@ pub(crate) struct 局所光レコード内容 {
     pub(crate) 強度: f32,
     pub(crate) 影響半径: 影響半径,
     pub(crate) 影資源添字: Option<影資源添字>, // 影を落とす灯だけが持つ、立方体配列の中の立方体の番号
-    pub(super) 種別: 局所光の種別,
+    pub(super) 種別: 局所光Kind,
 }
 
 impl 局所光レコード内容 {
@@ -41,7 +41,7 @@ impl 局所光レコード内容 {
             強度,
             影響半径,
             影資源添字,
-            種別: 局所光の種別::点光,
+            種別: 局所光Kind::点光,
         }
     }
 }

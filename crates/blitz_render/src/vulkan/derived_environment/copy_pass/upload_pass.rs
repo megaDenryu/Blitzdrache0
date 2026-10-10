@@ -28,7 +28,7 @@ pub(in crate::vulkan) fn 表の書き込みパスを作る(パス名: &'static s
 }
 
 fn 転送パスを作る(パス名: &'static str, 画像: graph::画像ハンドル, 段ごとの範囲: Vec<vk::Extent3D>, 層数: u32, 元: vk::Buffer, テクセルのバイト数: u64) -> graph::パス宣言<'static> {
-    graph::パス宣言::生成する(パス名, Vec::new(), vec![(画像, graph::画像用途::転送先)], Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
+    graph::パス宣言::new(パス名, Vec::new(), vec![(画像, graph::画像用途::転送先)], Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         let 画像ハンドル = 積み先と取り出し口.宣言済みの画像を参照する(画像);
         let 領域 = 領域を並べる(&段ごとの範囲, 層数, テクセルのバイト数);
         // 安全性: command_bufferは記録中、画像はTRANSFER_DST_OPTIMALへ切り替え済み(用途宣言からグラフが導く)、

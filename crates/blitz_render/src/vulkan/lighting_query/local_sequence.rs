@@ -10,12 +10,12 @@ use super::local_content::局所光レコード内容;
 use crate::error::照明問い合わせの梱包Error;
 
 /// 注意: 枠の先頭から件数ぶんが`Some`であり、その後ろは必ず`None`である。積む以外に枠を書く口が無いことでこれを保つ。
-pub(crate) struct 局所光レコードの並び {
+pub(crate) struct 局所光レコードList {
     枠: [Option<局所光レコード内容>; 局所光レコードの容量],
     件数: usize,
 }
 
-impl 局所光レコードの並び {
+impl 局所光レコードList {
     pub(crate) fn 空で始める() -> Self {
         Self {
             枠: [None; 局所光レコードの容量], 件数: 0

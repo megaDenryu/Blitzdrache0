@@ -24,7 +24,7 @@ pub(crate) struct パス時間の窓 {
 }
 
 impl パス時間の窓 {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             値一覧: VecDeque::with_capacity(窓サイズ),
             合計: 0.0,

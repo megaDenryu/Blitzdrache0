@@ -26,7 +26,7 @@ pub(crate) struct 局所可視性描画入力 {
 }
 
 impl 局所可視性一式 {
-    pub(crate) fn 描画入力を作る(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> 局所可視性描画入力 {
+    pub(crate) fn to描画入力(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> 局所可視性描画入力 {
         局所可視性描画入力 {
             生の画像: self.画像組.生.画像,
             生のビュー: self.画像組.生.画像ビュー,

@@ -10,7 +10,7 @@ use crate::vulkan::cluster_light_assignment::クラスタ選別の描画入力;
 use crate::vulkan::graph::{GPU命令の積み先と宣言済み資源の取り出し口, バッファハンドル, バッファ用途, パス宣言, パス種別};
 
 pub(in crate::vulkan::frame) fn クラスタ選別パスを宣言する<'a>(格子: バッファハンドル, 光添字列: バッファハンドル, 入力: クラスタ選別の描画入力) -> パス宣言<'a> {
-    パス宣言::生成する(
+    パス宣言::new(
         "クラスタの選別",
         Vec::new(),
         Vec::new(),

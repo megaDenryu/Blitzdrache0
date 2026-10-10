@@ -21,7 +21,7 @@ pub(super) fn 光のにじみ縮小段パスを宣言する<'a>(段: usize, 読�
 
 #[allow(clippy::too_many_arguments)]
 fn 縮小ステップパスを宣言する<'a>(パス名: &'static str, 読み: 画像ハンドル, 書き: 画像ハンドル, pipeline: vk::Pipeline, layout: vk::PipelineLayout, set: vk::DescriptorSet, 寸法: vk::Extent2D) -> パス宣言<'a> {
-    パス宣言::生成する(
+    パス宣言::new(
         パス名,
         vec![(読み, 画像用途::シェーダー読み画素段)],
         vec![(書き, 画像用途::カラー出力)],

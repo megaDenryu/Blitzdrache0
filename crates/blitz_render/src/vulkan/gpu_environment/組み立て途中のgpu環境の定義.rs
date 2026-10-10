@@ -21,7 +21,7 @@ pub(super) struct 組み立て途中のGPU環境 {
 }
 
 impl 組み立て途中のGPU環境 {
-    pub(super) fn 生成する(entry: ash::Entry, instance: ash::Instance) -> Self {
+    pub(super) fn new(entry: ash::Entry, instance: ash::Instance) -> Self {
         Self { entry, instance, メッセンジャー: None }
     }
 
@@ -40,7 +40,7 @@ impl 組み立て途中のGPU環境 {
         }
         let 描画面 = self.失敗したら片付ける(ウィンドウに結び付く描画面::try_new(&self.entry, &self.instance, 表示ハンドル, ハンドルの元), None)?;
         let デバイス = self.失敗したら片付ける(選んだ物理デバイスと作った論理デバイス::選んで作る(&self.instance, &描画面, 実表示計測要求), Some(&描画面))?;
-        Ok(self.完成した環境にする(描画面, デバイス))
+        Ok(self.into完成した環境(描画面, デバイス))
     }
 
     // 失敗のときだけ、作った子とinstanceを破棄する。破棄した後のこの値は捨てられるだけであり、ash::Instanceは捨てられても何も呼ばない。
@@ -51,7 +51,7 @@ impl 組み立て途中のGPU環境 {
         結果
     }
 
-    fn 完成した環境にする(self, 描画面: ウィンドウに結び付く描画面, デバイス: 選んだ物理デバイスと作った論理デバイス) -> GPU環境 {
+    fn into完成した環境(self, 描画面: ウィンドウに結び付く描画面, デバイス: 選んだ物理デバイスと作った論理デバイス) -> GPU環境 {
         let swapchain_loader = ash::khr::swapchain::Device::new(&self.instance, &デバイス.device);
         GPU環境 {
             entry: self.entry,

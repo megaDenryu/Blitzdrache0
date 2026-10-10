@@ -31,7 +31,7 @@ impl 点光源の影の記録計数 {
     /// その面で絞りに掛けた発行の数。面ごとに1回呼ぶため、呼ばれた回数がそのまま記録した面の数になる。
     pub(crate) fn 面の判定した発行を数える(&self, 件数: usize) {
         self.記録した面の数.set(self.記録した面の数.get().saturating_add(1));
-        self.判定した発行数.set(self.判定した発行数.get().saturating_add(件数を数値にする(件数)));
+        self.判定した発行数.set(self.判定した発行数.get().saturating_add(to件数の数値(件数)));
     }
 
     pub(crate) fn 候補を数える(&self) {
@@ -43,11 +43,11 @@ impl 点光源の影の記録計数 {
     }
 
     /// そのフレームの内訳。
-    pub(crate) fn 内訳を作る(&self) -> 点光源の影の記録内訳 {
+    pub(crate) fn to内訳(&self) -> 点光源の影の記録内訳 {
         点光源の影の記録内訳::new(self.記録した面の数.get(), self.判定した発行数.get(), self.候補になった発行数.get(), self.描画数.get())
     }
 }
 
-fn 件数を数値にする(件数: usize) -> u64 {
+fn to件数の数値(件数: usize) -> u64 {
     u64::try_from(件数).unwrap_or_else(|_| panic!("点光源の影の判定件数がu64に収まらない: {件数}"))
 }

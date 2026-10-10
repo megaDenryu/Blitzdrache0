@@ -38,7 +38,7 @@ impl 段別ジオメトリ {
         let device = 転送係.論理デバイス();
         let mut 段一覧 = Vec::with_capacity(メッシュ列.len());
         for メッシュ in メッシュ列 {
-            match vulkan::geometry::ジオメトリバッファ::生成する(転送係, メッシュ.頂点一覧(), メッシュ.インデックス一覧()) {
+            match vulkan::geometry::ジオメトリバッファ::try_new(転送係, メッシュ.頂点一覧(), メッシュ.インデックス一覧()) {
                 Ok(バッファ) => 段一覧.push(バッファ),
                 Err(誤り) => {
                     for バッファ in &段一覧 {

@@ -27,14 +27,14 @@ use super::usage::image_usage_mapping::深度書き込み段;
 /// 注意: srcStageMaskはTOP_OF_PIPEではなくCOLOR_ATTACHMENT_OUTPUTにする。取得セマフォの待機はCOLOR_ATTACHMENT_OUTPUT段で行うため、最初のバリアがそれより早い段だと待機のスコープ外になり、vkAcquireNextImageKHRの読み出しに対してWRITE_AFTER_READ検証エラーになる。
 /// layoutはUNDEFINEDのままでよい（このエンジンは常に全面クリアするため前回内容を保持する必要がない）。
 pub(crate) fn 取得直後の色画像状態() -> 画像状態 {
-    画像状態::生成する(vk::PipelineStageFlags2::COLOR_ATTACHMENT_OUTPUT, vk::AccessFlags2::empty(), vk::ImageLayout::UNDEFINED)
+    画像状態::new(vk::PipelineStageFlags2::COLOR_ATTACHMENT_OUTPUT, vk::AccessFlags2::empty(), vk::ImageLayout::UNDEFINED)
 }
 
 /// 深度画像の、前フレーム書き込み直後を想定した状態。
 ///
 /// 注意: 進行中フレーム2枚で単一の深度画像を共有するため、前フレームの深度書き込みとのWAWハザードを安全化するstage/accessを保つ。layoutはUNDEFINEDにして内容を保持しない(本フレームでCLEARし直すため)。
 pub(crate) fn 前フレーム深度書き込み直後状態() -> 画像状態 {
-    画像状態::生成する(深度書き込み段(), vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_WRITE, vk::ImageLayout::UNDEFINED)
+    画像状態::new(深度書き込み段(), vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_WRITE, vk::ImageLayout::UNDEFINED)
 }
 
 /// シャドウマップの、前フレーム「画素段シェーダー読み」直後を想定した状態。
@@ -44,7 +44,7 @@ pub(crate) fn 前フレーム深度書き込み直後状態() -> 画像状態 {
 /// シャドウ読み)のため、次フレーム冒頭のシャドウパス(深度書き)との間のWARハザードを
 /// この値で表現する。layoutはUNDEFINEDにして内容を保持しない(本フレームでCLEARし直すため)。
 pub(crate) fn 前フレームシャドウマップ読み直後状態() -> 画像状態 {
-    画像状態::生成する(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::UNDEFINED)
+    画像状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::UNDEFINED)
 }
 
 /// HDR中間画像の、前フレーム「明るさの圧縮パスの画素段読み」直後を想定した状態(判断38)。
@@ -54,7 +54,7 @@ pub(crate) fn 前フレームシャドウマップ読み直後状態() -> 画像
 /// シーン描画(カラー書き)との間のWARハザードをこの値で表現する。layoutはUNDEFINEDにして
 /// 内容を保持しない(本フレームでCLEARし直すため)。
 pub(crate) fn 前フレームhdr中間画像読み直後状態() -> 画像状態 {
-    画像状態::生成する(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::UNDEFINED)
+    画像状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::UNDEFINED)
 }
 
 /// 粒子ストレージバッファの、前フレーム「頂点段シェーダー読み」直後を想定した状態。
@@ -63,27 +63,27 @@ pub(crate) fn 前フレームhdr中間画像読み直後状態() -> 画像状態
 /// グラフ内で最後にこのバッファを使うパスは常に粒子描画(頂点段シェーダー読み)のため、
 /// 次フレーム冒頭の粒子更新(コンピュート書き)との間のWARハザードをこの値で表現する。
 pub(crate) fn 前フレーム粒子読み直後状態() -> バッファ状態 {
-    バッファ状態::生成する(vk::PipelineStageFlags2::VERTEX_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
+    バッファ状態::new(vk::PipelineStageFlags2::VERTEX_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
 }
 
 /// 布シミュの中間バッファ(粒子・前位置・空間グリッド)の、前フレーム「コンピュート読み」直後を想定した状態(判断54)。
 /// グラフ内で最後にこれらを使うパスはコンピュート読み(頂点生成・分離・仕上げ)のため。
 pub(crate) fn 前フレームコンピュート読み直後状態() -> バッファ状態 {
-    バッファ状態::生成する(vk::PipelineStageFlags2::COMPUTE_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
+    バッファ状態::new(vk::PipelineStageFlags2::COMPUTE_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
 }
 
 /// 直前の送信のコンピュートパスが書いたまま、まだ何も同期していないバッファの状態。
 /// 提示のフレームの外で1回だけ積む読み戻し(布の粒子と乗数)が、コンピュート書きから転送読みへのバリアを導かせるために使う。
 /// 読み直後の状態で登録すると読み→読みとして省略され、直前の送信の書き込みが転送へ見えない。
 pub(crate) fn 直前の送信でコンピュート書き直後状態() -> バッファ状態 {
-    バッファ状態::生成する(vk::PipelineStageFlags2::COMPUTE_SHADER, vk::AccessFlags2::SHADER_STORAGE_WRITE)
+    バッファ状態::new(vk::PipelineStageFlags2::COMPUTE_SHADER, vk::AccessFlags2::SHADER_STORAGE_WRITE)
 }
 
 /// 自動露出の露出状態バッファの、前フレーム「明るさの圧縮の画素段ストレージ読み」直後を想定した状態。
 /// 注意: グラフ内で最後にこのバッファを使うパスは常に明るさの圧縮(画素段の読み)のため、次フレームの
 /// 導出と適応(コンピュート書き)との間のWARハザードをこの値で表現する。
 pub(crate) fn 前フレーム画素段読み直後状態() -> バッファ状態 {
-    バッファ状態::生成する(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
+    バッファ状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_STORAGE_READ)
 }
 
 /// スキン済み頂点バッファの、前フレーム「頂点入力読み」直後を想定した状態(判断44)。
@@ -91,5 +91,5 @@ pub(crate) fn 前フレーム画素段読み直後状態() -> バッファ状態
 /// 注意: グラフ内で最後にこのバッファを使うパスは常にシーン描画(頂点入力読み)のため、
 /// 次フレーム冒頭のスキニング(コンピュート書き)との間のWARハザードをこの値で表現する。
 pub(crate) fn 前フレーム頂点入力読み直後状態() -> バッファ状態 {
-    バッファ状態::生成する(vk::PipelineStageFlags2::VERTEX_INPUT, vk::AccessFlags2::VERTEX_ATTRIBUTE_READ)
+    バッファ状態::new(vk::PipelineStageFlags2::VERTEX_INPUT, vk::AccessFlags2::VERTEX_ATTRIBUTE_READ)
 }

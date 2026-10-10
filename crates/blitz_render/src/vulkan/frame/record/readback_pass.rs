@@ -9,7 +9,7 @@ use crate::vulkan::graph::{パス宣言, パス種別, 画像ハンドル, 画�
 use crate::vulkan::readback::読み戻し対象;
 
 pub(super) fn 読み戻しパスを宣言する<'a>(転送元: 画像ハンドル, バッファ: vk::Buffer, 対象: 読み戻し対象) -> パス宣言<'a> {
-    パス宣言::生成する(
+    パス宣言::new(
         "読み戻しコピー",
         vec![(転送元, 画像用途::転送元)],
         Vec::new(),

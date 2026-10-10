@@ -13,7 +13,7 @@ pub(crate) struct 画像とビュー {
 
 impl 画像とビュー {
     /// 前提: ビューは同じ画像から作ったものである。
-    pub(crate) const fn 生成する(画像: vk::Image, ビュー: vk::ImageView) -> Self {
+    pub(crate) const fn new(画像: vk::Image, ビュー: vk::ImageView) -> Self {
         Self { 画像, ビュー }
     }
 

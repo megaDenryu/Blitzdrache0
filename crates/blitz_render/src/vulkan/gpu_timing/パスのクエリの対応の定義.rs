@@ -9,7 +9,7 @@ pub(crate) struct パスのクエリの対応 {
 }
 
 impl パスのクエリの対応 {
-    pub(crate) fn 生成する(パス名: &'static str, クエリの組の開始添字: u32) -> Self {
+    pub(crate) fn new(パス名: &'static str, クエリの組の開始添字: u32) -> Self {
         Self { パス名, クエリの組の開始添字 }
     }
 

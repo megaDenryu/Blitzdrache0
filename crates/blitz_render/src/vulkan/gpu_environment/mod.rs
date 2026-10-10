@@ -73,7 +73,7 @@ impl GPU環境 {
     }
 
     pub(crate) fn 物理デバイス問い合わせ(&self) -> 物理デバイス問い合わせ<'_> {
-        物理デバイス問い合わせ::生成する(&self.instance, self.physical_device)
+        物理デバイス問い合わせ::new(&self.instance, self.physical_device)
     }
 
     /// GPU資源を確保する道具を貸す。論理デバイスとメモリ性質をこの環境が持ち続けるため、

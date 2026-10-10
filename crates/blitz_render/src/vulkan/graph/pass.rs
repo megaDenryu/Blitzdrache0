@@ -37,7 +37,7 @@ pub(crate) struct パス宣言<'a> {
 
 impl<'a> パス宣言<'a> {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn 生成する(
+    pub(crate) fn new(
         名前: &'static str,
         読み画像: Vec<(画像ハンドル, 画像用途)>,
         書き画像: Vec<(画像ハンドル, 画像用途)>,

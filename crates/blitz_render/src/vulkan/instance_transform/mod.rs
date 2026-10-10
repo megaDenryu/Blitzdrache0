@@ -30,10 +30,10 @@ pub(crate) struct 個体変換バッファ {
 }
 
 impl 個体変換バッファ {
-    pub(crate) fn 生成する(転送係: ステージング経由の転送係<'_>, 内容一覧: &[個体変換内容]) -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 内容一覧: &[個体変換内容]) -> Result<Self, レンダラーエラー> {
         let mut バイト列 = Vec::with_capacity(内容一覧.len() * bytes::バイト長);
         for 内容 in 内容一覧 {
-            バイト列.extend_from_slice(&bytes::バイト列にする(内容));
+            バイト列.extend_from_slice(&bytes::toバイト列(内容));
         }
         let バッファ = 転送係.データからデバイスローカルバッファを確保する(&バイト列, vk::BufferUsageFlags::STORAGE_BUFFER)?;
         let 範囲 = u64::try_from(バイト列.len()).unwrap_or_else(|_| panic!("個体変換バッファの長さがu64に収まらない"));
@@ -41,7 +41,7 @@ impl 個体変換バッファ {
     }
 
     pub(crate) fn 参照(&self) -> 個体レコード参照 {
-        個体レコード参照::全スロット共通のバッファから生成する(self.バッファ.バッファのハンドル(), self.範囲)
+        個体レコード参照::from全スロット共通のバッファ(self.バッファ.バッファのハンドル(), self.範囲)
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {

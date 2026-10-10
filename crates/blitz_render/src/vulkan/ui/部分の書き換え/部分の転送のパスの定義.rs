@@ -21,7 +21,7 @@ pub(crate) fn uiテクスチャの部分の転送を積む<'a>(グラフ: &mut g
     let mut 登録した画像: Vec<(vk::Image, graph::画像ハンドル)> = Vec::new();
     let ハンドル一覧: Vec<graph::画像ハンドル> = 転送一覧.iter().map(|転送| 画像のハンドルを得る(グラフ, &mut 登録した画像, 転送)).collect();
     let 書き画像 = 登録した画像.iter().map(|(_, ハンドル)| (*ハンドル, graph::画像用途::転送先)).collect();
-    グラフ.パスを積む(graph::パス宣言::生成する(パス名, Vec::new(), 書き画像, Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
+    グラフ.パスを積む(graph::パス宣言::new(パス名, Vec::new(), 書き画像, Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         let 画像一覧: Vec<vk::Image> = ハンドル一覧.iter().map(|ハンドル| 積み先と取り出し口.宣言済みの画像を参照する(*ハンドル)).collect();
         部分の転送を順に積む(積み先と取り出し口.積み先(), 転送一覧, &画像一覧);
     }));

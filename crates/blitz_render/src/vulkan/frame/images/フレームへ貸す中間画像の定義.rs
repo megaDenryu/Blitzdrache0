@@ -14,7 +14,7 @@ pub(crate) struct フレームへ貸す中間画像 {
 }
 
 impl フレームへ貸す中間画像 {
-    pub(crate) fn 生成する(深度: 画像とビュー, 動きベクトル: 画像とビュー, hdr中間画像と光のにじみ: Option<HDR中間画像と光のにじみ画像>) -> Self {
+    pub(crate) fn new(深度: 画像とビュー, 動きベクトル: 画像とビュー, hdr中間画像と光のにじみ: Option<HDR中間画像と光のにじみ画像>) -> Self {
         Self {
             深度, 動きベクトル, hdr中間画像と光のにじみ
         }

@@ -10,7 +10,7 @@ use crate::vulkan::material_table::{世代内材質レコード, 材質テクス
 
 pub(crate) const バイト長: usize = 96;
 
-pub(crate) fn バイト列にする(レコード: &世代内材質レコード) -> [u8; バイト長] {
+pub(crate) fn toバイト列(レコード: &世代内材質レコード) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
     vec4を書き込む(&mut バイト列, &mut 位置, レコード.ベースカラー係数());

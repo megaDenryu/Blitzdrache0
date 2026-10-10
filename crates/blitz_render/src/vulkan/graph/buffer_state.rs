@@ -12,7 +12,7 @@ pub(crate) struct バッファ状態 {
 }
 
 impl バッファ状態 {
-    pub(crate) fn 生成する(stage: vk::PipelineStageFlags2, access: vk::AccessFlags2) -> Self {
+    pub(crate) fn new(stage: vk::PipelineStageFlags2, access: vk::AccessFlags2) -> Self {
         Self { stage, access }
     }
 }

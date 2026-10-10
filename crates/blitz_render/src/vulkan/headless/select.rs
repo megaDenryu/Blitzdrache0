@@ -12,14 +12,14 @@ pub(super) fn 物理デバイスとキューファミリを選定する(instance
     // 安全性: instanceは生成済みで有効。
     let 候補一覧 = unsafe { instance.enumerate_physical_devices()? };
     for 物理デバイス in 候補一覧 {
-        if let Some(添字) = コンピュートキューを探す(instance, 物理デバイス) {
+        if let Some(添字) = findコンピュートキュー(instance, 物理デバイス) {
             return Ok((物理デバイス, 添字));
         }
     }
     Err(デバイス要件エラー::適合物理デバイスなし.into())
 }
 
-fn コンピュートキューを探す(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> Option<u32> {
+fn findコンピュートキュー(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> Option<u32> {
     // 安全性: instance・物理デバイスは生成済み・列挙済みで有効。
     let ファミリ一覧 = unsafe { instance.get_physical_device_queue_family_properties(物理デバイス) };
     ファミリ一覧

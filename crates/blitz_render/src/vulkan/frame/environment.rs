@@ -18,7 +18,7 @@ pub(crate) struct フレームの記録の実行環境 {
 }
 
 impl フレームの記録の実行環境 {
-    pub(crate) fn 生成する(device: &ash::Device, queue: vk::Queue) -> Self {
+    pub(crate) fn new(device: &ash::Device, queue: vk::Queue) -> Self {
         Self {
             device: device.clone(),
             queue,

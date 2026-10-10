@@ -8,16 +8,16 @@ use super::injection::検収の注入;
 use super::{焼かせる注入, 解析入力の注入, 遠方環境の照明資源};
 
 impl 遠方環境の照明資源 {
-    pub(super) fn 派生表現へ直に与える注入を作る(&self) -> Option<解析入力の注入> {
+    pub(super) fn to派生表現へ直に与える注入(&self) -> Option<解析入力の注入> {
         match &self.注入 {
-            Some(検収の注入::派生表現へ直に与える(資源)) => Some(資源.転送の材料を作る(&self.派生表現)),
+            Some(検収の注入::派生表現へ直に与える(資源)) => Some(資源.to転送の材料(&self.派生表現)),
             Some(検収の注入::遠方環境へ与えて焼かせる(_)) | None => None,
         }
     }
 
-    pub(super) fn 遠方環境へ与える注入を作る(&self) -> Option<焼かせる注入> {
+    pub(super) fn to遠方環境へ与える注入(&self) -> Option<焼かせる注入> {
         match &self.注入 {
-            Some(検収の注入::遠方環境へ与えて焼かせる(資源)) => Some(資源.転送の材料を作る(&self.派生表現)),
+            Some(検収の注入::遠方環境へ与えて焼かせる(資源)) => Some(資源.to転送の材料(&self.派生表現)),
             Some(検収の注入::派生表現へ直に与える(_)) | None => None,
         }
     }

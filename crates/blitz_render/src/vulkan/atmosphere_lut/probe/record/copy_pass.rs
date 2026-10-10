@@ -9,7 +9,7 @@ use ash::vk;
 use crate::vulkan::graph;
 
 pub(super) fn コピーパスを作る(名前: &'static str, 画像: graph::画像ハンドル, 範囲: vk::Extent3D, 受け: vk::Buffer) -> graph::パス宣言<'static> {
-    graph::パス宣言::生成する(名前, vec![(画像, graph::画像用途::転送元)], Vec::new(), Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
+    graph::パス宣言::new(名前, vec![(画像, graph::画像用途::転送元)], Vec::new(), Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         let 画像ハンドル = 積み先と取り出し口.宣言済みの画像を参照する(画像);
         let 領域 = [vk::BufferImageCopy::default()
             .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(1))

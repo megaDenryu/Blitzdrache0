@@ -24,7 +24,7 @@ pub(in crate::vulkan::material_table) struct 世代束縛資源 {
 
 impl 世代束縛資源 {
     pub(in crate::vulkan::material_table) fn 生成する(環境: 材質資源の作業環境<'_>, 画像集合: &[テクスチャ], レコード列: &[世代内材質レコード]) -> Result<Self, レンダラーエラー> {
-        let レコードバッファ = 材質レコードバッファ::生成する(環境.転送係, レコード列)?;
+        let レコードバッファ = 材質レコードバッファ::try_new(環境.転送係, レコード列)?;
         let pool = match プールを生成する(環境) {
             Ok(値) => 値,
             Err(誤り) => {

@@ -24,10 +24,10 @@ pub(crate) struct グラフ<'a> {
 }
 
 impl<'a> グラフ<'a> {
-    pub(crate) fn 生成する() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
-            画像レジストリ: 画像レジストリ::生成する(),
-            バッファレジストリ: バッファレジストリ::生成する(),
+            画像レジストリ: 画像レジストリ::new(),
+            バッファレジストリ: バッファレジストリ::new(),
             画像初期状態表: HashMap::new(),
             バッファ初期状態表: HashMap::new(),
             最終用途表: Vec::new(),

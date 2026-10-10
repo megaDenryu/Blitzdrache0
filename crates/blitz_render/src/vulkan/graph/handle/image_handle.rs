@@ -10,7 +10,7 @@ pub(crate) struct 画像ハンドル {
 }
 
 impl 画像ハンドル {
-    pub(crate) fn 生成する(添字: u32, 世代: u32) -> Self {
+    pub(crate) fn new(添字: u32, 世代: u32) -> Self {
         Self { 添字, 世代 }
     }
 

@@ -24,7 +24,7 @@ struct デバイス一式 {
 }
 
 impl ウィンドウなし実行GPU環境 {
-    pub(crate) fn 生成する() -> Result<Self, レンダラーエラー> {
+    pub(crate) fn try_new() -> Result<Self, レンダラーエラー> {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
