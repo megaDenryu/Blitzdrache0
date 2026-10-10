@@ -67,7 +67,7 @@ export class 升目Map {
         return true
     }
 
-    // 継ぎ口へ壁を入れる要求は黙って捨てる。判定の正本は`面へ壁を入れられない理由を調べる`の1つである。
+    // 継ぎ口へ壁を入れる要求は黙って捨てる。判定の正本は`check面への壁の追加`の1つである。
     public set側面の値(座標: 升目の座標, 側面: 升目の側面, 値: はめ口の値): void {
         const 宣言 = this.find宣言(座標)
         if (宣言 === undefined) return
