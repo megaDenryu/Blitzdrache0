@@ -20,7 +20,7 @@ Blitzdrache0で読むものは次の6つである。すべて絶対パスで読�
 - 仕組み・問題・判断の理由をユーザーへ説明する、報告を書く: `.claude/skills/説明の組み立て/SKILL.md`
 - 英語の語を日本語の識別子・文章へ訳す: `.claude/skills/訳語の選び方/SKILL.md`
 - スキルを作る、または直す: `.claude/skills/スキルの書き方/SKILL.md`
-- スキル・CLAUDE.md・規約・引継ぎの文書を書く、または直す、設計を判断する: `/education`(`.claude/commands/education.md`)で教育資料を読み、今の作業に照らして理解する
+- スキル・CLAUDE.md・規約・引継ぎの文書を書く、または直す、設計を判断する: `/education`(`.claude/commands/education.md`)で教育資料を読んで理解する
 - 設計解釈マーカーを付ける・外す、マーカーに関わる検査を足す・直す、新しい型を足す: `.claude/skills/設計解釈マーカーの思想/SKILL.md`
 - 設計正本がある領域を触る: `_doc/設計/` の該当ファイル（親が指定する。指定が無ければ`README.md`のドキュメント節から探す）
 
