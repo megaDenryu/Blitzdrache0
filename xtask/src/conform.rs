@@ -82,6 +82,8 @@ mod 抽出器が受理する正規形の検査;
 mod 文書の参照;
 #[path = "conform/文書の節.rs"]
 mod 文書の節;
+#[path = "conform/文書の規約の検査の入口.rs"]
+mod 文書の規約の検査の入口;
 #[path = "conform/文言の契約.rs"]
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
@@ -121,4 +123,5 @@ mod 試験のファイル;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
 
+pub use 文書の規約の検査の入口::文書の規約を検査する;
 pub use 規約の検査の入口::規約を検査する;
