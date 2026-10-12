@@ -18,7 +18,7 @@ use crate::conform::violation::違反;
 use crate::conform::原文の字句解析;
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-const 対象の文字列を列挙する台帳一覧: [&str; 70] = [
+const 対象の文字列を列挙する台帳一覧: [&str; 71] = [
     "xtask/src/conform/深度の契約/table/camera.rs",
     "xtask/src/conform/深度の契約/table/カメラの比較.rs",
     "xtask/src/conform/深度の契約/table/shadow.rs",
@@ -30,6 +30,7 @@ const 対象の文字列を列挙する台帳一覧: [&str; 70] = [
     "xtask/src/conform/文言の契約/table/個体の集計.rs",
     "xtask/src/conform/文言の契約/table/影の距離区分の割り当て.rs",
     "xtask/src/conform/文言の契約/table/空中透視の最遠距離.rs",
+    "xtask/src/conform/文言の契約/table/ゲームのパスの並び.rs",
     "xtask/src/conform/文言の契約/table/部品の並びの集計.rs",
     "xtask/src/conform/ファイル名のリテラルの重複/allowance/table.rs",
     "xtask/src/conform/ファイル名のリテラルの重複/allowance/table/ほかのファイル.rs",
