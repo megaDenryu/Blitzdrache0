@@ -1,4 +1,5 @@
-//! 重ね描きの画素段がシーンの深度を読むためのディスクリプタ。束縛はシーンの深度の1本だけであり、フレームスロットごとに1セットを持つ。
+//! 重ね描きの画素段がシーンの深度を読むためのディスクリプタ。束縛はシーンの深度の1本だけである。レイアウトは全視点で共有し、セットは視点ごとにフレームスロットごとに1つを持つ。
+//! 視点ごとに持つのは、結ぶ深度がその視点の中間画像の深度だからである。
 //! フレームスロットごとに持つのは、深度の束縛先を毎フレーム書き直すためである。深度画像はシーンの描画寸法が変わると作り直されるため、
 //! 生成時に1度書いたビューは寸法の変更で無効になる。書き直しの契機を寸法の変更へ結ぶ配線を置かず、描くフレームごとに書く
 //! (空中遠近合成のディスクリプタと同じ判断である。参照: `crate::vulkan::大気のベイク済み画像の資源`の`空中遠近合成ディスクリプタdef`)。
@@ -16,48 +17,39 @@ pub(super) const 深度の束縛番号: 束縛番号 = 束縛番号::new(0);
 
 const 宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(深度の束縛番号, vk::DescriptorType::SAMPLED_IMAGE, vk::ShaderStageFlags::FRAGMENT)]);
 
-pub(super) struct 深度を読むディスクリプタ {
-    レイアウト: 宣言から作ったセットレイアウト<1>,
+/// 全視点のセットを割り当てる共有のレイアウトを作る。パイプラインレイアウトの宣言もこのレイアウトを使う。
+pub(super) fn try_レイアウトを確保する(device: &ash::Device) -> Result<宣言から作ったセットレイアウト<1>, レンダラーError> {
+    宣言.try_セットレイアウトを確保する(device)
+}
+
+/// 1つの視点の、フレームスロットごとのセットと、それを割り当てたプール。
+pub(super) struct 深度を読むセット {
     pool: vk::DescriptorPool,
     セット一覧: [宣言から割り当てたセット<1>; 進行中フレーム数],
 }
 
-impl 深度を読むディスクリプタ {
-    /// 途中で失敗したら、それまでに作ったハンドルを逆順に片付けてからエラーを返す。
-    pub(super) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
-        let レイアウト = 宣言.try_セットレイアウトを確保する(device)?;
+impl 深度を読むセット {
+    pub(super) fn try_new(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<1>) -> Result<Self, レンダラーError> {
         let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
         let 内訳 = 宣言.プールの内訳(セット数);
         let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&内訳);
-        // 安全性: deviceは生成済みで有効。
-        let pool = match unsafe { device.create_descriptor_pool(&プール情報, None) } {
-            Ok(pool) => pool,
-            Err(誤り) => {
-                レイアウト.破棄する(device);
-                return Err(誤り.into());
-            }
-        };
+        // 安全性: deviceは生成済みで有効であり、プール情報の内訳は宣言から数えた値である。
+        let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
         match レイアウト.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
-            Ok(セット一覧) => Ok(Self { レイアウト, pool, セット一覧 }),
+            Ok(セット一覧) => Ok(Self { pool, セット一覧 }),
             Err(誤り) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                レイアウト.破棄する(device);
                 Err(誤り)
             }
         }
-    }
-
-    pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
-        self.レイアウト.レイアウトのハンドル()
     }
 
     pub(super) fn セット(&self, スロット: フレームスロット添字) -> vk::DescriptorSet {
         self.セット一覧[スロット.配列添字()].セットのハンドル()
     }
 
-    /// そのスロットのセットへ、このフレームの深度画像を結び直す。
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(このセットを読むGPU作業が完了している)。
+    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
     pub(super) fn 深度を結び直す(&self, device: &ash::Device, スロット: フレームスロット添字, 深度ビュー: vk::ImageView) {
         self.セット一覧[スロット.配列添字()].書き込み先(device).並びの位置ごとに結ぶ([結ぶ現物::サンプラー無しの画像 {
             ビュー: 深度ビュー,
@@ -65,9 +57,9 @@ impl 深度を読むディスクリプタ {
         }]);
     }
 
+    /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。プールの破棄がセットの解放を暗黙に行う。
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がセットの解放を暗黙に行う。poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // 安全性: プールはSelfが唯一の所有者であり、GPU側の使用は完了している(前提)。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
-        self.レイアウト.破棄する(device);
     }
 }
