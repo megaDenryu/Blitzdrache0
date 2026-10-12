@@ -17,6 +17,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--report-gpu-times" => 設定.gpu時間報告 = true,
         "--report-gpu-frame-times" => 設定.gpu時間のフレーム別生値報告 = true,
         "--report-atmosphere-passes" => 設定.大気のベイク済み画像パス数報告 = true,
+        "--report-pass-order" => 設定.パスの並び報告 = true,
         "--report-frame-times" => 設定.フレーム時間報告 = true,
         "--report-display-timing" => 設定.実表示時間報告 = true,
         "--report-memory" => 設定.gpuメモリ報告 = true,

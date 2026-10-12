@@ -22,6 +22,7 @@ impl 起動設定 {
             gpu時間報告: false,
             gpu時間のフレーム別生値報告: false,
             大気のベイク済み画像パス数報告: false,
+            パスの並び報告: false,
             フレーム時間報告: false,
             gpuメモリ報告: false,
             描画発行報告: false,

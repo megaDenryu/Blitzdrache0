@@ -122,6 +122,7 @@ pub use uiテクスチャの補間def::{UIテクスチャの補間, 画素の補
 pub use uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材の生成Error};
 pub use ui切り取り枠::UIシザー矩形px;
 pub use vertex::頂点;
+pub use vulkan::graph::パスの名前List;
 pub use vulkan失敗コード::Vulkan失敗コード;
 pub use クリアカラーdef::{クリアカラー, クリアカラーの生成Error};
 pub use シェーダーの組::{try_位置の不変装飾を付ける, シェーダーError, シェーダー一式, 位置の不変装飾Error};

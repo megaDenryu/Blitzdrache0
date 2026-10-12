@@ -13,6 +13,7 @@ use super::state::画像状態;
 use super::usage::画像用途;
 use super::バッファの登録簿::バッファレジストリ;
 use super::バッファ状態::バッファ状態;
+use super::パスの名前listdef::パスの名前List;
 
 pub(crate) struct グラフ<'a> {
     画像レジストリ: 画像レジストリ,
@@ -60,6 +61,11 @@ impl<'a> グラフ<'a> {
 
     pub(crate) fn パスを積む(&mut self, パス: パス宣言<'a>) {
         self.パス列.push(パス);
+    }
+
+    /// ここまでに積んだパスの名前を、積んだ順に並べて返す。パスの中身にもコマンドバッファにも触れない。
+    pub(crate) fn toパスの名前list(&self) -> パスの名前List {
+        パスの名前List::from積んだ順の名前(self.パス列.iter().map(|パス| パス.名前))
     }
 
     /// グラフ終端でこのハンドルが到達すべき用途を宣言する（実行モデルの範囲での
