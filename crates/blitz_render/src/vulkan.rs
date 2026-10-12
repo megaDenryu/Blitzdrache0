@@ -19,12 +19,12 @@ pub(crate) mod device;
 pub(crate) mod frame;
 #[path = "vulkan/geometry.rs"]
 pub(crate) mod geometry;
+#[path = "vulkan/gpuの装置.rs"]
+pub(crate) mod gpuの装置;
 #[path = "vulkan/gpuデバイス.rs"]
 pub(crate) mod gpuデバイス;
 #[path = "vulkan/gpu命令の積み先.rs"]
 pub(crate) mod gpu命令の積み先;
-#[path = "vulkan/gpu環境.rs"]
-pub(crate) mod gpu環境;
 #[path = "vulkan/graph.rs"]
 pub(crate) mod graph;
 #[path = "vulkan/hdrターゲット.rs"]

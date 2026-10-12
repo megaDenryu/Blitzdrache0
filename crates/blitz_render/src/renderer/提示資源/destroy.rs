@@ -7,12 +7,12 @@
 //! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
 
 use super::提示資源;
-use crate::vulkan::gpu環境::GPU環境;
+use crate::vulkan::gpuの装置::GPUの装置;
 
 impl 提示資源 {
-    pub(in crate::renderer) fn 破棄する(&self, 環境: &GPU環境) {
-        let device = 環境.device();
+    pub(in crate::renderer) fn 破棄する(&self, 装置: &GPUの装置) {
+        let device = 装置.device();
         self.提示同期.破棄する(device);
-        self.swapchain.破棄する(device, 環境.swapchain_loader());
+        self.swapchain.破棄する(device, 装置.swapchain_loader());
     }
 }

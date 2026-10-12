@@ -10,7 +10,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::gpu環境::物理デバイス問い合わせ;
+use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::テクスチャ素材def::縮小段の寸法::calc縮小段数の上限;
 use crate::テクスチャ素材def::{テクスチャ格納形式, テクスチャ素材};

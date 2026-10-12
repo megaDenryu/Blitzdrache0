@@ -10,7 +10,7 @@ use crate::renderer::描画束置き場def::シーン描画資源;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{シーンセットレイアウト, 共有ディスクリプタセット};
-use crate::vulkan::gpu環境::GPU環境;
+use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::材質資源表::{テクスチャ表レイアウト容量, 材質資源表};
 
 pub(super) struct 基礎資源 {
@@ -29,10 +29,10 @@ impl 基礎資源 {
     /// 材質資源表は最初の世代をここで公開しない。最初の描画の先頭で、それまでに追加した束の材質から1つだけ作る
     /// (空の世代を先に公開すると、生成の直後に束を追加した起動で新旧2つの世代が同時に生きる。参照: `材質資源表`)。
     pub(super) fn try_new(
-        環境: &GPU環境, 確保係: &GPU資源の確保係<'_>, 影の一辺: crate::cascade::影の一辺解像度, 照明束縛: crate::vulkan::パイプライン台帳::照明束縛レイアウト
+        装置: &GPUの装置, 確保係: &GPU資源の確保係<'_>, 影の一辺: crate::cascade::影の一辺解像度, 照明束縛: crate::vulkan::パイプライン台帳::照明束縛レイアウト
     ) -> Result<Self, レンダラーError> {
-        let 表容量 = テクスチャ表レイアウト容量::try_起動時に決める(環境.ディスクリプタ索引上限())?;
-        let 共有 = shared::共有資源::try_new(確保係, 環境.queue(), 環境.キューファミリ添字(), 表容量, 影の一辺, 照明束縛)?;
+        let 表容量 = テクスチャ表レイアウト容量::try_起動時に決める(装置.ディスクリプタ索引上限())?;
+        let 共有 = shared::共有資源::try_new(確保係, 装置.queue(), 装置.キューファミリ添字(), 表容量, 影の一辺, 照明束縛)?;
         Ok(Self {
             影の資源: 共有.影の資源,
             転送環境: 共有.転送,

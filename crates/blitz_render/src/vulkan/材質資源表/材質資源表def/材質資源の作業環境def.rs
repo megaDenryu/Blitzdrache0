@@ -6,8 +6,8 @@
 //! 材質資源表そのものを可変で借りる操作と借用が重ならないようにするためである。
 
 use crate::vulkan::descriptor::シーンセットレイアウト;
+use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 
 #[derive(Clone, Copy)]

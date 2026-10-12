@@ -20,8 +20,8 @@ mod 描画束の出し入れ;
 
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::シーンセットレイアウト;
+use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::gpu環境::物理デバイス問い合わせ;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::材質資源表::{材質資源の作業環境, 材質資源表, 資源表世代の束縛};
