@@ -3,11 +3,12 @@
 use std::time::{Duration, Instant};
 
 use blitz_engine::カメラ;
+use blitz_math::メートル;
 use blitz_math::ラジアン;
-use blitz_render::視点の3Dの絵の結末;
+use blitz_render::{映し方Kind, 視点の3Dの絵の結末};
 
 use super::前回描いた3Dの絵;
-use crate::シーンビューdef::シーンビューの3Dの絵を決める入力;
+use crate::シーンビューdef::{カメラの向きと距離, シーンビューのカメラ, シーンビューの3Dの絵を決める入力, 表示倍率};
 use crate::再描画の予定def::自動露出の収束を待つ時間;
 
 pub(super) const 十秒: Duration = Duration::from_secs(10);
@@ -21,4 +22,9 @@ pub(super) fn 落ち着いた前回(入力: シーンビューの3Dの絵を決�
     let 起動 = Instant::now();
     let 前回 = 前回描いた3Dの絵::まだ描いていない.with提示した描画の結末(視点の3Dの絵の結末::描き直した, 入力, 自動露出の収束を待つ時間::from長さ(十秒), 起動);
     (前回, 起動 + 十秒)
+}
+
+// エンジンのカメラと同じ注視点・方位・見下ろす角・距離の、透視投影のシーンビューのカメラ。
+pub(super) fn 透視投影のシーンビューのカメラ(カメラ: &カメラ) -> シーンビューのカメラ {
+    シーンビューのカメラ::from注視点と向きと距離(カメラ.注視点(), カメラの向きと距離::new(カメラ.ヨー(), カメラ.ピッチ(), カメラ.理想距離()), 映し方Kind::透視投影, 表示倍率::等倍())
 }

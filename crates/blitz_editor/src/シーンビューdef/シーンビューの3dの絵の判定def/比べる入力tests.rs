@@ -6,11 +6,11 @@ use std::time::{Duration, Instant};
 
 use blitz_engine::sky::{try_calc天空状態, 天空状態, 空と太陽の設定};
 use blitz_engine::time::世界時刻;
-use blitz_math::{メートル, 大域秒};
+use blitz_math::大域秒;
 use blitz_render::{シーンの描画寸法, 描き方Kind, 描画束と材質の世代, 映し方Kind, 視点の3Dの絵の結末};
 
-use super::{この描画の3Dの扱い, 動く物の有無, 前回描いた3Dの絵};
-use crate::シーンビューdef::シーンビューのカメラdef::{映し方を持つカメラ, 映す範囲の縦の長さ};
+use super::{この描画の3Dの扱い, 前回描いた3Dの絵, 動く物の有無};
+use crate::シーンビューdef::シーンビューのカメラdef::映し方を持つカメラ;
 use crate::シーンビューdef::{シーンビューの3Dの絵を決める入力, 世界の版};
 use crate::再描画の予定def::自動露出の収束を待つ時間;
 
@@ -31,12 +31,9 @@ fn 映し方だけが違う入力は等しくない() {
 }
 
 #[test]
-fn 縦の長さが違う入力は等しくない() {
-    let mut 狭い = 映し方を持つカメラ::from映し方(映し方Kind::平行投影);
-    狭い.set縦の長さ(映す範囲の縦の長さ::try_new(メートル::new(10.0)).unwrap());
-    let mut 広い = 映し方を持つカメラ::from映し方(映し方Kind::平行投影);
-    広い.set縦の長さ(映す範囲の縦の長さ::try_new(メートル::new(40.0)).unwrap());
-    assert_ne!(入力(&狭い, 描き方Kind::完全な描き方, None), 入力(&広い, 描き方Kind::完全な描き方, None));
+fn 描き方だけが違う入力は等しくない() {
+    let カメラ = 映し方を持つカメラ::from映し方(映し方Kind::透視投影);
+    assert_ne!(入力(&カメラ, 描き方Kind::完全な描き方, None), 入力(&カメラ, 描き方Kind::簡単な描き方, None));
 }
 
 #[test]
