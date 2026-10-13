@@ -45,7 +45,7 @@ impl 検証の追加の描画先 {
         let 属性 = Window::default_attributes().with_title("Blitzdrache 2つ目のウインドウ").with_inner_size(PhysicalSize::new(寸法.幅(), 寸法.高さ()));
         let ウィンドウ = Arc::new(event_loop.create_window(属性)?);
         let 実際の寸法 = ウィンドウ寸法::new(ウィンドウ.inner_size().width, ウィンドウ.inner_size().height);
-        let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = Arc::clone(&ウィンドウ);
+        let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = ウィンドウ.clone();
         let 描画先 = レンダラー.try_ウインドウの描画先を作る(ハンドルの元, 実際の寸法)?;
         self.二つ目のウインドウ = Some(二つ目のウインドウ { ウィンドウ, 描画先 });
         Ok(())
