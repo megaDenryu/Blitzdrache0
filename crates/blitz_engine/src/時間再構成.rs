@@ -34,6 +34,8 @@ mod 出現領域の相対許容def;
 mod 動きベクトルdef;
 #[path = "時間再構成/履歴の採否def.rs"]
 mod 履歴の採否def;
+#[path = "時間再構成/平行投影の出現領域の許容def.rs"]
+mod 平行投影の出現領域の許容def;
 #[path = "時間再構成/指数移動平均.rs"]
 mod 指数移動平均;
 #[path = "時間再構成/画素ごとの再構成.rs"]
@@ -69,6 +71,9 @@ mod 動きベクトルtests;
 #[path = "時間再構成/履歴の採否tests.rs"]
 mod 履歴の採否tests;
 #[cfg(test)]
+#[path = "時間再構成/平行投影の出現領域の許容tests.rs"]
+mod 平行投影の出現領域の許容tests;
+#[cfg(test)]
 #[path = "時間再構成/画素内ずらしの列tests.rs"]
 mod 画素内ずらしの列tests;
 #[cfg(test)]
@@ -86,6 +91,7 @@ pub use 今のフレームの寄与率def::今のフレームの寄与率;
 pub use 出現領域の相対許容def::出現領域の相対許容;
 pub use 動きベクトルdef::動きベクトル;
 pub use 履歴の採否def::{履歴の採否, 履歴を採るか判定する};
+pub use 平行投影の出現領域の許容def::平行投影の出現領域の許容;
 pub use 指数移動平均::try_指数移動平均で混ぜる;
 pub use 画素ごとの再構成::try_一画素を再構成する;
 pub use 画素を単位とするずらしdef::画素を単位とするずらし;
