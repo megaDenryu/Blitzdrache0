@@ -10,9 +10,9 @@
 
 use ash::vk;
 
-use super::シーン描画パス::布ドロー;
-use super::簡単な描き方の視点の記録の材料def::簡単な描き方の描画対象;
-use super::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;
+use super::super::シーン描画パス::布ドロー;
+use super::super::簡単な描き方の視点の記録の材料def::簡単な描き方の描画対象;
+use super::super::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::frame::共有セットの束縛;
 use crate::vulkan::frame::描画コマンド::to_f32丸めず;
@@ -22,14 +22,14 @@ use crate::vulkan::簡単な描き方の資源::{パイプラインとそのレ�
 use crate::可視個体の選別::可視パス;
 
 /// 簡単な陰影のシーン描画が描き先と読みに宣言するハンドル。
-pub(super) struct 簡単な陰影のシーン描画の描き先 {
-    pub(super) 色: 画像ハンドル,
-    pub(super) 深度: 画像ハンドル,
-    pub(super) 読み画像一覧: Vec<(画像ハンドル, 画像用途)>, // このパスより前に積んだ重みの画像の転送が書いた画像
-    pub(super) スキン済み頂点: Option<バッファハンドル>,
+pub(in crate::vulkan::frame::record) struct 簡単な陰影のシーン描画の描き先 {
+    pub(in crate::vulkan::frame::record) 色: 画像ハンドル,
+    pub(in crate::vulkan::frame::record) 深度: 画像ハンドル,
+    pub(in crate::vulkan::frame::record) 読み画像一覧: Vec<(画像ハンドル, 画像用途)>, // このパスより前に積んだ重みの画像の転送が書いた画像
+    pub(in crate::vulkan::frame::record) スキン済み頂点: Option<バッファハンドル>,
 }
 
-pub(super) fn 簡単な陰影のシーン描画パスを宣言する<'a>(
+pub(in crate::vulkan::frame::record) fn 簡単な陰影のシーン描画パスを宣言する<'a>(
     描き先: 簡単な陰影のシーン描画の描き先,
     布: Option<布ドロー<'a>>,
     クリア: クリア指定,

@@ -19,6 +19,7 @@ mod 背景の色の即時定数def;
 
 pub(crate) use 仕上げのセットdef::仕上げのセット;
 pub(crate) use 簡単な描き方の共有のパイプラインdef::{パイプラインとそのレイアウト, 簡単な描き方の共有のパイプライン};
+pub(crate) use 背景の色の即時定数def::背景の色の即時定数;
 
 use ash::vk;
 

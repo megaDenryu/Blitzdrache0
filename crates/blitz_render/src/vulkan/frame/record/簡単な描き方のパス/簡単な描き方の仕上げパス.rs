@@ -5,26 +5,30 @@
 
 use ash::vk;
 
-use super::全画面の描画;
-use super::明るさの圧縮パス::提示画像の消去;
+use super::super::全画面の描画;
+use super::super::明るさの圧縮パス::提示画像の消去;
 use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph::{カラー添付列, クリア指定, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::簡単な描き方の資源::パイプラインとそのレイアウト;
 
 /// 仕上げが標本する色の画像と、その画像を結んだ仕上げのセット。
-pub(super) struct 色の画像と仕上げのセット {
+pub(in crate::vulkan::frame::record) struct 色の画像と仕上げのセット {
     画像: 画像ハンドル,
     セット: vk::DescriptorSet,
 }
 
 impl 色の画像と仕上げのセット {
-    pub(super) fn new(画像: 画像ハンドル, セット: vk::DescriptorSet) -> Self {
+    pub(in crate::vulkan::frame::record) fn new(画像: 画像ハンドル, セット: vk::DescriptorSet) -> Self {
         Self { 画像, セット }
     }
 }
 
-pub(super) fn 簡単な描き方の仕上げパスを宣言する<'a>(
-    色: 色の画像と仕上げのセット, 提示画像: 画像ハンドル, 仕上げ: パイプラインとそのレイアウト, 出力の矩形: シーンを描く矩形, 消去: 提示画像の消去
+pub(in crate::vulkan::frame::record) fn 簡単な描き方の仕上げパスを宣言する<'a>(
+    色: 色の画像と仕上げのセット,
+    提示画像: 画像ハンドル,
+    仕上げ: パイプラインとそのレイアウト,
+    出力の矩形: シーンを描く矩形,
+    消去: 提示画像の消去,
 ) -> パス宣言<'a> {
     let 描く範囲 = 出力の矩形.to_vulkanの矩形();
     パス宣言::new(
