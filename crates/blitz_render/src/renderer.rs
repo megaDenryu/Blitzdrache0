@@ -6,8 +6,6 @@ mod chunk_bundle;
 mod destroy;
 #[path = "renderer/draw_dispatch.rs"]
 mod draw_dispatch;
-#[path = "renderer/frame_dispatch_inputs.rs"]
-mod frame_dispatch_inputs;
 #[path = "renderer/generate.rs"]
 mod generate;
 #[path = "renderer/injection.rs"]
