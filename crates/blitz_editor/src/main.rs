@@ -10,6 +10,8 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」「判断14」と段階Dの手順(9)。
 #![forbid(unsafe_code)]
 
+#[path = "この描画のウインドウdef.rs"]
+mod この描画のウインドウdef;
 #[cfg(windows)]
 #[path = "アイコンのリソースの番号の定義.rs"]
 mod アイコンのリソースの番号の定義;
@@ -20,6 +22,8 @@ mod アプリのアイコンdef;
 mod エディターdef;
 #[path = "エディターのウィンドウdef.rs"]
 mod エディターのウィンドウdef;
+#[path = "エディターの停止エラーdef.rs"]
+mod エディターの停止エラーdef;
 #[path = "エディターの利用者ごとの設定def.rs"]
 mod エディターの利用者ごとの設定def;
 #[path = "エディターの動作の種類def.rs"]
@@ -34,6 +38,8 @@ mod シーンビューdef;
 mod シーンビューの並びdef;
 #[path = "シーンビューの集まりdef.rs"]
 mod シーンビューの集まりdef;
+#[path = "ビューポートとウインドウの対応def.rs"]
+mod ビューポートとウインドウの対応def;
 #[path = "ファイルの変更の種類def.rs"]
 mod ファイルの変更の種類def;
 #[path = "再描画の予定def.rs"]

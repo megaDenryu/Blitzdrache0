@@ -2,7 +2,6 @@
 //! この型は、そのウインドウの OS の出来事を egui の入力へ書き留め、即時のビューポートの実行の前に入力を取り出し、実行の後に OS への出力をそのウインドウへ反映する。
 //! 参照: `_doc/設計/レンダラーと表示の据え付けのAPI.md`「表示の据え付け」、SengenEgui の `docs/他のリポジトリで使う.md`「eframe 以外の起動の部分」。
 
-use std::collections::HashSet;
 use std::sync::Arc;
 
 use blitz_render::ウィンドウ寸法;
@@ -65,7 +64,7 @@ impl 開いたビューポート {
         if 命令.is_empty() {
             return;
         }
-        egui_winit::process_viewport_commands(本体, &mut self.情報, 命令, &self.ウインドウ, &mut HashSet::new());
+        egui_winit::process_viewport_commands(本体, &mut self.情報, 命令, &self.ウインドウ, &mut egui::ahash::HashSet::default());
     }
 
     /// 即時のビューポートの実行の前に、位置と大きさの情報を今のウインドウに合わせる。
