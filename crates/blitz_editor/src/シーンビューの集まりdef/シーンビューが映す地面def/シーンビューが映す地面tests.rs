@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_chunk_editing_core::{
-    チャンク中心から測った水平の位置, ファイルの中の編集中のチャンク, 世界のファイル, 世界のファイルCommand, 建物Command, 建物外形定義, 散布の個体の求め直し方, 編集中のチャンク
+    チャンク中心から測った水平の位置, チャンク座標, ファイルの中の編集中のチャンク, 世界のファイル, 世界のファイルCommand, 建物Command, 建物外形定義, 散布の個体の求め直し方, 編集中のチャンク
 };
 use blitz_chunk_editing_view::散布の円錐List;
 use blitz_editor_core::編集できるファイル;
