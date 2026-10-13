@@ -24,7 +24,7 @@ use crate::vulkan::frame::{フレームへ貸す中間画像, 画像とビュー
 use crate::vulkan::局所可視性の資源def::局所可視性の資源;
 use crate::vulkan::後処理の資源::ポスト処理の資源;
 use crate::vulkan::時間再構成の資源def::時間再構成の資源;
-use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵;
+use crate::vulkan::残しておく3dの絵def::{残しておく3Dの絵, 残しておく3Dの絵の画像組};
 
 use super::一フレームの描画::描くウインドウdef::この描画での3dの絵def::{この描画での3Dの絵, 残しておく絵への書き込み};
 use crate::局所可視性補正::画像の寸法;
@@ -101,9 +101,9 @@ impl シーンの描画寸法の中間画像 {
         self.時間再構成.try_set合成入力(確保係, 合成入力)
     }
 
-    /// 3Dの絵を残しておく視点の、残しておく3Dの絵。残しておかない視点では値を持たない。
-    pub(in crate::renderer) fn 残しておく3dの絵(&self) -> Option<&残しておく3Dの絵> {
-        self.残しておく3dの絵.as_ref()
+    /// 3Dの絵を残しておく視点の、記録へ渡す残しておく3Dの絵の画像の組と今の絵の有無。残しておかない視点では値を持たない。
+    pub(in crate::renderer) fn 残しておく3dの絵の画像組(&self) -> Option<残しておく3Dの絵の画像組> {
+        self.残しておく3dの絵.as_ref().map(残しておく3Dの絵::to画像組)
     }
 
     /// 照明問い合わせのセットが結ぶ、ぼかし後の局所可視度のビュー。
