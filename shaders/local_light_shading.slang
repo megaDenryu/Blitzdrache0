@@ -44,13 +44,14 @@ public struct LocalLightQuery
     // 1つの問い合わせを得る。標本ごとにセルを求め直さないのは、区間がセルの添字だけで決まるためである。
     public static LocalLightQuery ofScreenPixel(uint2 pixel, float viewDepth)
     {
-        uint3 divisions = lightingQueryHeader.clusterGridDivisions.xyz;
+        uint3 divisions = lightingQueryHeader.clusterGridDivisionsAndProjection.xyz;
+        uint projection = lightingQueryHeader.clusterGridDivisionsAndProjection.w;
         uint2 extent = lightingQueryHeader.clusterScreenPixelExtent.xy;
-        float2 depthRange = lightingQueryHeader.clusterDepthRangeAndHalfAngleTangent.xy;
+        float2 depthRange = lightingQueryHeader.clusterDepthRangeAndNdcToViewScale.xy;
         uint3 cellCoordinate = uint3(
             clusterTileIndexOfPixel(pixel.x, extent.x, divisions.x),
             clusterTileIndexOfPixel(pixel.y, extent.y, divisions.y),
-            clusterDepthSliceOfViewDepth(viewDepth, depthRange.x, depthRange.y, divisions.z));
+            clusterDepthSliceForProjection(projection, viewDepth, depthRange.x, depthRange.y, divisions.z));
         ClusterCell cell = clusterCells[clusterFlatCellIndex(cellCoordinate, divisions)];
         LocalLightQuery query;
         query.indexStart = cell.start;

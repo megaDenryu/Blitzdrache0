@@ -19,9 +19,9 @@ fn ヘッダの宣言がcpu側と同じ並びである() {
     開始位置を確かめる(&並び, "lightingEnabled", 8);
     開始位置を確かめる(&並び, "constantIndirectFactor", 12);
     開始位置を確かめる(&並び, "sunDirection", 16);
-    開始位置を確かめる(&並び, "clusterGridDivisions", 32);
+    開始位置を確かめる(&並び, "clusterGridDivisionsAndProjection", 32);
     開始位置を確かめる(&並び, "clusterScreenPixelExtent", 48);
-    開始位置を確かめる(&並び, "clusterDepthRangeAndHalfAngleTangent", 64);
+    開始位置を確かめる(&並び, "clusterDepthRangeAndNdcToViewScale", 64);
 }
 
 #[test]

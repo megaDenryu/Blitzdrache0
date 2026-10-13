@@ -154,9 +154,9 @@ CPU側の正本は`crates/blitz_render/src/vulkan/照明問い合わせ資源/`�
 | 8 | uint | lightingEnabled | 照明の有効性。0のとき画素段はベースカラーを返す |
 | 12 | float | constantIndirectFactor | 定数間接近似の係数。定数近似の契約の画素段だけが読む |
 | 16 | float4 | sunDirection | xyzがワールドの太陽方向(表面から太陽へ向かう単位ベクトル)。wは未使用。遠方環境の契約の画素段だけが読む |
-| 32 | uint4 | clusterGridDivisions | xyzがクラスタ格子の横・縦・奥行きの分割数。wは未使用 |
+| 32 | uint4 | clusterGridDivisionsAndProjection | xyzがクラスタ格子の横・縦・奥行きの分割数。wが映し方の番号(透視投影は0、平行投影は1) |
 | 48 | uint4 | clusterScreenPixelExtent | xyがクラスタ写像が見る画面の横・縦の画素数。zwは未使用 |
-| 64 | float4 | clusterDepthRangeAndHalfAngleTangent | xがビュー空間の奥行きの近・yが遠・zwが視野の半角の正接の横と縦 |
+| 64 | float4 | clusterDepthRangeAndNdcToViewScale | xがビュー空間の奥行きの近・yが遠・zwが正規化装置座標をビュー空間の横と縦へ直す倍率(透視投影では視野の半角の正接、平行投影では映す範囲の半分の長さ) |
 
 **末尾の3区画はクラスタ写像の4つのパラメータである。** 着手順5の第2段階では書かれるだけだったが、第3段階で画素段と選別のコンピュートの両方が読み手になった。選別はこのヘッダを生成側のセットへ結んで読む(照明問い合わせのセットの段の指定を画素段へ限る方針を保つためである)。画面の画素数を運ぶのはタイルの画素寸法でなく画素数そのものである。タイルへの割り当ての式が`(2 × 画素 + 1) × 分割数 / (2 × 画素数)`であり、分割数が画素数を割り切らない場合にタイルの寸法からは同じ答えを作れないためである(正本は`crates/blitz_render/src/クラスタ多光源/画面のタイル.rs`)。
 
