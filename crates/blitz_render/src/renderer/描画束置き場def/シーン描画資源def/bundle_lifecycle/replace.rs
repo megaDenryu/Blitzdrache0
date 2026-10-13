@@ -20,7 +20,8 @@ impl シーン描画資源 {
         if !self.チャンク一覧.iter().any(|束| 束.id() == id) {
             return Err(シーンの書き換えError::登録の無い描画束(id).into());
         }
-        let 新しい束 = チャンク描画資源::try_new(確保係, 材料, id, 描画対象一覧)?;
+        let 新しい束 = チャンク描画資源::try_new(確保係, 材料, id, self.次の束の版, 描画対象一覧)?;
+        self.次の束の版 += 1;
         self.束を解除予約する(id, スキンと布の資源::default());
         self.チャンク一覧.push(新しい束);
         Ok(())

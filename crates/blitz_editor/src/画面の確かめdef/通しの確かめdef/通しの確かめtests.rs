@@ -4,8 +4,8 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_editor_view::{ファイルの操作, 画面から求めた操作, 道具のパネル};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 選択の名乗り};
+use blitz_editor_view::{ファイルの操作, 画面から求めた操作, 道具のパネル, 道具の名乗りList};
 
 use crate::描く回数def::描く回数;
 
@@ -60,7 +60,8 @@ fn まだ保存していない保存先を開くと食い違いとして書き�
 #[test]
 fn チャンクを切り替えるがパネルへ伝える変更でパネルの編集中のチャンクが切り替え先になる() {
     let ファイル = 世界のファイル::default();
-    let 開いた後 = チャンク編集のパネル::default().ファイルを開いた後の値(&ファイル);
+    let 道具の名乗り = 道具の名乗りList::try_from並び(vec![選択の名乗り]).unwrap_or_else(|誤り| panic!("{誤り}"));
+    let 開いた後 = チャンク編集のパネル::new(std::sync::Arc::new(道具の名乗り)).ファイルを開いた後の値(&ファイル);
     let 変更 = 通しの確かめの操作::チャンクを切り替える.パネルへ当てる変更().unwrap();
     let (切り替えた後, 求める操作) = 開いた後.apply変更(変更).新しい値と求める操作へ分ける();
     assert_eq!(求める操作, None, "チャンクを選んだだけでファイルへの操作を求めた");

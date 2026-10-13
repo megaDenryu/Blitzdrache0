@@ -8,12 +8,16 @@
 //! 2枚のベイク済み画像をストレージ画像でなくサンプラー付きで読むのは、経路の標本点ごとに任意のUVを参照し、テクセルの間を
 //! 補間する必要があるためである(CPU正本の2つの表も同じ双一次補間を行う)。観測点・太陽の向き・カメラの視錐台は
 //! シェーダー定数でなく即時定数で渡すため、このディスクリプタには載らない。
+//! レイアウトとセットを別の型に分けるのは、空中遠近のボリュームが視点ごとにあり、視点ごとの`経路生成のセット`を共有のレイアウトから割り当てるためである。
+//! スカイビューの2枚は共有のレイアウトとセットを1組ずつ持つ`経路生成ディスクリプタ`を使う。
 //! 生成の手順は`create`が担い、ここは保持と参照と破棄だけを持つ。
 
 #[path = "march_descriptor/binding.rs"]
 mod binding;
 #[path = "march_descriptor/create.rs"]
 mod create;
+
+pub(super) use create::try_経路生成のレイアウトを作る;
 
 use ash::vk;
 
@@ -22,22 +26,27 @@ use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム�
 
 pub(super) struct 経路生成ディスクリプタ {
     layout: 宣言から作ったセットレイアウト<4>,
+    セット: 経路生成のセット,
+}
+
+/// 1つの書き込み先を結んだ、進行中フレームスロットごとのセットと、それを割り当てたプールと、読む2枚のサンプラー。
+pub(crate) struct 経路生成のセット {
     pool: vk::DescriptorPool,
     sampler: vk::Sampler,
     set一覧: [宣言から割り当てたセット<4>; 進行中フレーム数],
 }
 
 /// ディスクリプタが結ぶ束縛先。3枚の画像のビューを取り違えないよう名前で受け取る。
-pub(super) struct 経路生成の束縛先<'a> {
-    pub(super) シェーダー定数一覧: &'a [vk::Buffer; 進行中フレーム数],
-    pub(super) 透過率ビュー: vk::ImageView,
-    pub(super) 多重散乱ビュー: vk::ImageView,
-    pub(super) 書き込み先ビュー: vk::ImageView,
+pub(crate) struct 経路生成の束縛先<'a> {
+    pub(crate) シェーダー定数一覧: &'a [vk::Buffer; 進行中フレーム数],
+    pub(crate) 透過率ビュー: vk::ImageView,
+    pub(crate) 多重散乱ビュー: vk::ImageView,
+    pub(crate) 書き込み先ビュー: vk::ImageView,
 }
 
 impl 経路生成ディスクリプタ {
     pub(super) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
-        self.set一覧[フレーム添字.配列添字()].セットのハンドル()
+        self.セット.set(フレーム添字)
     }
 
     /// パイプラインレイアウトの宣言へ渡す境界。
@@ -46,11 +55,22 @@ impl 経路生成ディスクリプタ {
     }
 
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        self.セット.破棄する(device);
+        self.layout.破棄する(device);
+    }
+}
+
+impl 経路生成のセット {
+    pub(crate) fn set(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
+        self.set一覧[フレーム添字.配列添字()].セットのハンドル()
+    }
+
+    /// 注意: セットを割り当てたレイアウトより先に破棄する。
+    pub(crate) fn 破棄する(&self, device: &ash::Device) {
+        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_descriptor_pool(self.pool, None);
             device.destroy_sampler(self.sampler, None);
         }
-        self.layout.破棄する(device);
     }
 }

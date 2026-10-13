@@ -95,7 +95,7 @@ pub(crate) struct 起動設定 {
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布モード: 布モード,                                       // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
     pub(crate) 実表示時間報告: bool,                                     // --report-display-timing
-    pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
+    pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation / --two-views
     pub(crate) ストリーミング: ストリーミング起動設定,                   // チャンクストリーミングの有効化と容量上限。既定は無効
     pub(crate) 深度プリパス方式: Option<blitz_render::深度プリパス方式>, // --depth-prepass
     pub(crate) 局所可視性: super::局所可視性の設定::局所可視性の起動指定,

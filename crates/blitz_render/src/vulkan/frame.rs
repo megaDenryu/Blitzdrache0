@@ -59,7 +59,7 @@ pub(crate) use acquire::取得結果;
 pub(crate) use dispatch::{任意描画入力, 同期入力, 描画対象入力, 提示先};
 pub(crate) use environment::フレームの記録の実行環境;
 pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
-pub(crate) use record::{UIだけのフレームの記録の材料, フレームの記録の材料, 記録の実績};
+pub(crate) use record::{UIだけのフレームの記録の材料, フレームの記録の材料, 視点の記録の材料, 記録の実績};
 pub use record_counts::記録側の計数;
 pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;

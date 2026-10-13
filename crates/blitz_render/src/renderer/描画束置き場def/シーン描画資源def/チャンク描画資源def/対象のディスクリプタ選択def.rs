@@ -18,7 +18,7 @@ pub(in crate::renderer::描画束置き場def::シーン描画資源def) struct 
 }
 
 impl<'a> 対象のディスクリプタ選択<'a> {
-    pub(super) fn new(プール: &'a 描画対象ディスクリプタプール, 描画対象添字: usize, フレーム添字: フレームスロット添字) -> Self {
+    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn new(プール: &'a 描画対象ディスクリプタプール, 描画対象添字: usize, フレーム添字: フレームスロット添字) -> Self {
         Self {
             プール, 描画対象添字, フレーム添字
         }

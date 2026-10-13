@@ -4,7 +4,7 @@
 use crate::renderer::フレーム進行def::フレーム進行;
 use crate::renderer::描画束置き場def::{シーン描画資源, 描画対象に付けたスキンと布};
 use crate::renderer::描画段階資源def::描画段階資源;
-use crate::renderer::視点ごとの描画資源def::視点ごとの描画資源;
+use crate::renderer::視点ごとの描画資源の表def::視点ごとの描画資源の生成材料;
 use crate::vulkan;
 
 pub(super) struct フレーム資源 {
@@ -20,5 +20,5 @@ pub(super) struct フレーム資源 {
     pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
     pub(super) ui一式: vulkan::ui::UIリソース,
     pub(super) スキンと布: 描画対象に付けたスキンと布,
-    pub(super) 視点ごとの描画資源: 視点ごとの描画資源,
+    pub(super) 視点の生成材料: 視点ごとの描画資源の生成材料,
 }

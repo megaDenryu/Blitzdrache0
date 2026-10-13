@@ -15,8 +15,6 @@ mod images;
 mod input;
 #[path = "局所可視性の資源def/pipelines.rs"]
 mod pipelines;
-#[path = "局所可視性の資源def/resize.rs"]
-mod resize;
 #[path = "局所可視性の資源def/setting.rs"]
 mod setting;
 

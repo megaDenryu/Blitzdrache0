@@ -8,7 +8,8 @@ use super::super::{区画の一覧, 台帳の行};
 
 const モジュールの根: &str = "crates";
 
-const 行一覧: [台帳の行; 5] = [
+const 行一覧: [台帳の行; 6] = [
+    台帳の行::構造体("blitz_appearance/src/見え方の描画入力の組み立て/見え方以外の描画入力def.rs", "見え方以外の描画入力", 1, 11, 10),
     台帳の行::列挙("blitz_assembly/src/joint/接合種別def.rs", "接合種別", 4, 21, 7),
     台帳の行::構造体("blitz_design_verification/src/verifier/構造の検証.rs", "構造の検証器", 4, 2, 19),
     台帳の行::構造体("blitz_file/src/絶対ディレクトリパスdef.rs", "絶対ディレクトリパス", 3, 0, 27),

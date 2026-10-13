@@ -1,6 +1,7 @@
 //! 修飾キーの状態: winit が修飾キーの変化の出来事で知らせた、Ctrl・Shift・Alt・Windows のキーを今それぞれ押しているかを持つ値。
 //! キーの押し下げの出来事を1つずつ数えずに、OS が知らせる今の状態をそのまま持つ。Ctrl と Alt を押してから片方だけ放したとき、もう片方を押したままであることを取りこぼさないためである。
 
+use blitz_chunk_editing_view::シフトキーの状態;
 use blitz_design::{MValueObject, M不変Data};
 use winit::keyboard::ModifiersState;
 
@@ -28,6 +29,15 @@ impl 修飾キーの状態 {
     /// Alt のキーを押しているか。Alt を押しながらのドラッグは、どのボタンも視点を動かす。
     pub(crate) fn altを押しているか(&self) -> bool {
         self.押している.alt_key()
+    }
+
+    /// Shift のキーを押しているか。筆の道具が、盛ると削るのどちらで押し当てるかを決めるために読む。
+    pub(crate) fn シフトキーの状態(&self) -> シフトキーの状態 {
+        if self.押している.shift_key() {
+            シフトキーの状態::押している
+        } else {
+            シフトキーの状態::押していない
+        }
     }
 
     /// 移動キーで視点を動かさない修飾キー(Ctrl・Alt・Windows)のどれかを押しているか。Ctrl+S の S や Ctrl+D の D で視点が動かないためである。Shift は速く動かすキーであるため含めない。

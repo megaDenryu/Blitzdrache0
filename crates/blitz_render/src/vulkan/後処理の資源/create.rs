@@ -5,13 +5,13 @@ use ash::vk;
 
 use super::ポスト処理の資源;
 use crate::error::レンダラーError;
-use crate::shader_bundle::シェーダー束;
+use crate::shader_bundle::中間画像のシェーダー;
 use crate::vulkan::bloom::光のにじみの資源;
 use crate::vulkan::hdrターゲット::HDRターゲット;
 use crate::vulkan::tonemap::明るさの圧縮の資源;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
-use crate::vulkan::自動露出の資源::自動露出の資源;
+use crate::vulkan::自動露出の資源::{自動露出のバッファ, 自動露出の資源};
 use crate::自動露出::自動露出の設定;
 
 /// 生成に要る材料一式。
@@ -19,8 +19,9 @@ pub(super) struct 生成材料<'a> {
     pub(super) 転送係: ステージング経由の転送係<'a>,
     pub(super) スワップチェーン画像形式: vk::Format,
     pub(super) 寸法: vk::Extent2D,
-    pub(super) シェーダー: &'a シェーダー束,
+    pub(super) シェーダー: &'a 中間画像のシェーダー,
     pub(super) 自動露出の設定: 自動露出の設定,
+    pub(super) 自動露出のバッファ: &'a 自動露出のバッファ, // 視点ごとの描画資源が持つ3本。中間画像を作り直しても同じものを結ぶ
 }
 
 impl 生成材料<'_> {
@@ -57,7 +58,7 @@ impl 生成材料<'_> {
                 return Err(誤り);
             }
         };
-        let 自動露出結果 = 自動露出の資源::try_new(self.転送係, &self.シェーダー.自動露出, self.自動露出の設定, hdr.画像ビュー);
+        let 自動露出結果 = 自動露出の資源::try_new(self.転送係.確保係(), &self.シェーダー.自動露出, self.自動露出の設定, hdr.画像ビュー, self.自動露出のバッファ);
         match 自動露出結果 {
             Ok(一式) => {
                 明るさの圧縮.露出状態を束縛する(device, 一式.露出状態バッファ());

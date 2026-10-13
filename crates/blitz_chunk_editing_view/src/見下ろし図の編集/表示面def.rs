@@ -3,6 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.1 区画」の表示面の定義。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::道具が働くパネル;
 
 /// 表示面とは、中央の区画に映す三次元と見下ろし図のどちらか1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -19,6 +20,14 @@ impl MValueObject for 表示面 {}
 impl 表示面 {
     /// 操作帯に並べる順の全部の表示面。
     pub const 全部: [Self; 2] = [Self::三次元, Self::見下ろし図];
+
+    /// 道具が働くパネルを映す表示面。見下ろし図の欄で働く道具(等高線・粗マス)なら見下ろし図、シーンビューで働く道具なら三次元である。
+    pub fn from働くパネル(働くパネル: 道具が働くパネル) -> Self {
+        match 働くパネル {
+            道具が働くパネル::道具が描く欄 => Self::見下ろし図,
+            道具が働くパネル::シーンビュー => Self::三次元,
+        }
+    }
 
     /// 操作帯のボタンに出す名前。
     pub fn 表示名(self) -> &'static str {
