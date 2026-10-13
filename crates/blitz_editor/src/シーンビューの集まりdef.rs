@@ -14,10 +14,10 @@ use blitz_chunk_editing_view::{チャンク編集のパネル, 地形の表示, 
 use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_editor_view::{シーンビューの番号, シーンビュー欄の前回の状態};
 use blitz_math::{ワールド, 位置};
-use blitz_render::{シーンを描く矩形, レンダラー, レンダラーError};
+use blitz_render::{レンダラー, レンダラーError};
 use winit::event::WindowEvent;
 
-use crate::この描画のウインドウdef::この描画のウインドウ;
+use crate::この描画のウインドウdef::{この描画のウインドウ, 矩形へ描くシーンビュー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::シーンビューdef::{この描画の3dの絵の材料, ウィンドウイベントの結果, カメラの向きと距離, シーンを描いた報告, シーンビューのイベント};
@@ -179,7 +179,7 @@ impl シーンビューの集まり {
     pub(crate) fn try_見えているシーンビューを描く(
         &mut self,
         表示: &mut 表示の据え付け,
-        描く: &[(シーンビューの番号, シーンを描く矩形)],
+        描く: &[矩形へ描くシーンビュー],
         ウインドウ: この描画のウインドウ,
         描き方: この描画の描き方,
         絵の材料: この描画の3dの絵の材料,
