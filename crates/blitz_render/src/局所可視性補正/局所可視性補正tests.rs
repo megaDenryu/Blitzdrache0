@@ -19,6 +19,8 @@ mod 可視度の集計;
 mod 場面test準備;
 #[path = "局所可視性補正tests/射影tests.rs"]
 mod 射影tests;
+#[path = "局所可視性補正tests/平行投影tests.rs"]
+mod 平行投影tests;
 #[path = "局所可視性補正tests/平面tests.rs"]
 mod 平面tests;
 #[path = "局所可視性補正tests/標本の回転tests.rs"]
