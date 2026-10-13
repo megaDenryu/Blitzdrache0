@@ -25,6 +25,15 @@ impl シーンビューの番号 {
         Self { 番号: self.番号.saturating_add(1) }
     }
 
+    /// 使っている番号のどれとも重ならない、いちばん小さい番号。
+    pub fn find最初の空いた番号(使っている: &[Self]) -> Self {
+        let mut 番号 = Self::最初の;
+        while 使っている.contains(&番号) {
+            番号 = 番号.次の番号();
+        }
+        番号
+    }
+
     /// タブに出す題名。最初の番号は「シーンビュー」、ほかは1から数えた番号を添える(例「シーンビュー 2」)。
     pub fn 題名(self) -> String {
         match self.番号 {
