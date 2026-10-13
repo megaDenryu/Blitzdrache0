@@ -21,6 +21,13 @@ fn ビュー定数の宣言がcpu側と同じ並びである() {
 }
 
 #[test]
+fn ビュー定数の平行投影の番号はcpuの共通関数と一致する() {
+    let 番号 = crate::vulkan::映し方のシェーダーの番号def::映し方のシェーダーの番号(crate::映し方と描き方def::映し方Kind::平行投影);
+    let 宣言 = format!("static const uint viewOrthographicProjection = {番号};");
+    assert!(ビュー定数の原文.lines().any(|行| 行.trim() == 宣言), "平行投影の番号がCPUの共通関数と食い違う");
+}
+
+#[test]
 fn 多段影定数の宣言がcpu側と同じ並びである() {
     let 並び = 読み取る一つ(多段影定数の原文, "CascadeShadowUniform");
     assert_eq!(並び.バイト長, 多段影定数のバイト列::バイト長);
