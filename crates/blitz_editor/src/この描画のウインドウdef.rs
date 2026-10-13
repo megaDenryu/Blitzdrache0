@@ -88,11 +88,6 @@ impl この描画のウインドウ {
         }
     }
 
-    /// OS のウインドウを開いたメインでないウインドウがあるか。
-    pub(crate) fn メインでないウインドウがあるか(&self) -> bool {
-        !self.メインでない.is_empty()
-    }
-
     /// 3Dを1つも描かない描画で、メインのウインドウと、OS のウインドウを開いたメインでないウインドウのそれぞれへ、UIだけを描いて提示する。結果はメインのウインドウのものである。
     pub(crate) fn try_uiだけを描いて提示する(self, 表示: &mut 表示の据え付け) -> Result<UIだけの描画の結果, レンダラーError> {
         let メインでないui: Vec<(ViewportId, UI描画データ)> = self.メインでない.into_iter().map(|(_, ui)| (ui.識別子(), ui.into描画データ())).collect();

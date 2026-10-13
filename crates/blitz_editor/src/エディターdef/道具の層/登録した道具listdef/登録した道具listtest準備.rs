@@ -4,7 +4,7 @@
 #[path = "登録した道具listtest準備/試験の道具def.rs"]
 mod 試験の道具def;
 
-pub(super) use 試験の道具def::{三つの道具の一覧, 届いた出来事};
+pub(super) use 試験の道具def::三つの道具の一覧;
 
 use std::sync::Arc;
 use std::time::Instant;
