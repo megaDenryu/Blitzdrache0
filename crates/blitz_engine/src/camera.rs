@@ -36,10 +36,13 @@ mod 平行投影の光線def;
 mod 平行投影の視野def;
 #[path = "camera/平行投影の視野の生成errordef.rs"]
 mod 平行投影の視野の生成errordef;
+#[path = "camera/視線と画面の向きdef.rs"]
+mod 視線と画面の向きdef;
 pub use 世界の境界箱def::世界の境界箱;
 pub use 平行投影の光線def::平行投影の光線;
 pub use 平行投影の視野def::平行投影の視野;
 pub use 平行投影の視野の生成errordef::平行投影の視野の生成Error;
+pub use 視線と画面の向きdef::視線と画面の向き;
 
 use blitz_math::{メートル, ラジアン, ワールド};
 
