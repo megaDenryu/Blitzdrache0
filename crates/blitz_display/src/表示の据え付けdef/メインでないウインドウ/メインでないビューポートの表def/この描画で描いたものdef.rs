@@ -27,10 +27,6 @@ impl この描画で描いたもの {
         }
     }
 
-    pub(super) fn 描いた順(&self) -> &[egui::ViewportId] {
-        &self.描いた順
-    }
-
     pub(super) fn 描いたか(&self, 識別子: egui::ViewportId) -> bool {
         self.描いた順.contains(&識別子)
     }

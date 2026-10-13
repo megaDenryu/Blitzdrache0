@@ -136,10 +136,9 @@ impl 表示の据え付け {
         if let Err(原因) = 成果.テクスチャの更新一覧を引き取る().into_iter().try_for_each(|更新| self.描画.try_apply_uiテクスチャの更新(更新)) {
             return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
         }
-        let 開いた順 = self.メインでない.この描画で開いた順();
         let ui = &self.ui;
         match self.メインでない.try_描画を終えてuiを作る(&mut self.描画.レンダラー, |図形| ui.入れ子の図形を描画データにする(図形)) {
-            Ok(メインでない) => Ok(成果.into_uiの描画成果().withメインでないウインドウ(開いた順, メインでない)),
+            Ok(メインでない) => Ok(成果.into_uiの描画成果().withメインでないウインドウ(メインでない)),
             Err(原因) => Err(画面の描画Error::new(成果.into画面の応答(), 原因)),
         }
     }

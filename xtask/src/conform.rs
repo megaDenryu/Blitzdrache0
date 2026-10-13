@@ -104,8 +104,6 @@ mod 節の参照;
 mod 行数;
 #[path = "conform/行数の超過を許す台帳.rs"]
 mod 行数の超過を許す台帳;
-#[path = "conform/裁定待ちの語の短い版の古さの検査.rs"]
-mod 裁定待ちの語の短い版の古さの検査;
 #[path = "conform/複数のファイルを横断する検査.rs"]
 mod 複数のファイルを横断する検査;
 #[path = "conform/見本の立体の整合.rs"]
