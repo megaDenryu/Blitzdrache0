@@ -14,20 +14,13 @@ mod ui描画;
 mod メインでないウインドウ;
 #[path = "表示の据え付けdef/既定の視点つきのレンダラーdef.rs"]
 mod 既定の視点つきのレンダラーdef;
-#[path = "表示の据え付けdef/既定の視点の後片付け.rs"]
-mod 既定の視点の後片付け;
-#[path = "表示の据え付けdef/粒子の描画の指定def.rs"]
-mod 粒子の描画の指定def;
 #[path = "表示の据え付けdef/表示の据え付けの後片付け.rs"]
 mod 表示の据え付けの後片付け;
 #[path = "表示の据え付けdef/表示の据え付けエラーdef.rs"]
 mod 表示の据え付けエラーdef;
 #[path = "表示の据え付けdef/表示の生成条件def.rs"]
 mod 表示の生成条件def;
-#[path = "表示の据え付けdef/重ね描きの描画の指定def.rs"]
-mod 重ね描きの描画の指定def;
 
-pub use crate::埋め込みシェーダーの組み立てdef::粒子のシェーダーKind;
 /// egui がビューポートを見分ける識別子。呼び出し側が egui に依存せずにメインでないウインドウを見分けるために再公開する。
 pub use egui::ViewportId;
 pub use ui描画::{UIの描画成果, 再描画の要求, 有限の待ち時間, 有限の待ち時間Error, 画面の応答, 画面の描画Error};
@@ -35,19 +28,15 @@ pub use ui描画::{
     UIへ描く画面, UIイベントの応答, UIテクスチャの更新, UI入力の扱い, UI描画の変換の成果, UI描画の変換器, 点あたり画素数, 物理画素の実数, 論理座標の矩形, 論理座標の矩形Error
 };
 pub use メインでないウインドウ::{メインでないウインドウのUI, メインでないウインドウの集まり, 出来事が来たウインドウ};
-pub use 粒子の描画の指定def::粒子の描画の指定;
 pub use 表示の据え付けエラーdef::表示の据え付けError;
-pub use 表示の生成条件def::表示の生成条件;
-pub use 重ね描きの描画の指定def::重ね描きの描画の指定;
+pub use 表示の生成条件def::{粒子のシェーダーKind, 粒子の描画の指定, 表示の生成条件, 重ね描きの描画の指定};
 
 use std::sync::Arc;
 
 use blitz_render::{ウィンドウ寸法, レンダラー, 視点ごとの描画資源の番号};
-use winit::{
-    event::WindowEvent,
-    event_loop::ActiveEventLoop,
-    window::{Window, WindowAttributes, WindowId},
-};
+use winit::event::WindowEvent;
+use winit::event_loop::ActiveEventLoop;
+use winit::window::{Window, WindowAttributes, WindowId};
 use 既定の視点つきのレンダラーdef::既定の視点つきのレンダラー;
 
 /// メインのウインドウと、そのウインドウへ描くレンダラーと既定の視点(`既定の視点つきのレンダラーdef`)と、eguiの入力と描画変換と、メインでないウインドウの集まりを所有する。レンダラーもウィンドウの複製を所有し、描画面を破棄した後に手放す。
@@ -77,6 +66,11 @@ impl 表示の据え付け {
     pub fn レンダラーmutと既定の視点とメインでないウインドウ(&mut self) -> (&mut レンダラー, &視点ごとの描画資源の番号, &メインでないウインドウの集まり) {
         let (レンダラー, 既定の視点) = self.描画.レンダラーmutと既定の視点();
         (レンダラー, 既定の視点, &self.メインでない)
+    }
+
+    /// メインでないウインドウの集まり。検証の計画が、メインでないウインドウの寸法を読み、寸法の変更を頼むために見せる。
+    pub fn メインでないウインドウ(&self) -> &メインでないウインドウの集まり {
+        &self.メインでない
     }
 
     /// 描画・描画束の操作・差し替え・注入・読み戻し・計測に使うレンダラーの可変参照を貸す。

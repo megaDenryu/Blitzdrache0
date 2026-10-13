@@ -8,7 +8,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_view::{お知らせ, エディターのパネルの並べ方, エディターの画面, シーンビューの番号};
-use sengen_egui::{ウインドウの位置と大きさ, 画素の組, 縦横の論理画素};
+use sengen_egui::{ウインドウの位置と大きさ, 並べ方の操作, 画素の組, 縦横の論理画素};
 use winit::dpi::PhysicalPosition;
 use winit::window::Window;
 
@@ -96,7 +96,7 @@ impl 起動のときの設定 {
             let 物理の左上 = winit::dpi::LogicalPosition::new(左上.x, 左上.y).to_physical::<i32>(倍率);
             if !左上がどれかのモニターの中か(ウインドウ, 物理の左上) {
                 let 移した = ウインドウの位置と大きさ::new(画素の組(主の左上.x, 主の左上.y), 位置と大きさ.中の大きさ());
-                self.並べ方 = self.並べ方.withメインでないウインドウの位置と大きさ(番号, 移した);
+                self.並べ方 = self.並べ方.apply並べ方の操作(並べ方の操作::ウインドウの位置と大きさを変える(番号, 移した));
             }
         }
     }

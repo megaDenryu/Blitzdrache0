@@ -24,6 +24,7 @@ impl エディター {
         let Some(確かめ) = self.動作の種類.画面の確かめmut() else {
             return Ok(());
         };
+        確かめ.この描画の二つ目のウインドウの操作を行う(&mut self.画面, self.表示.メインでないウインドウ());
         let Some(操作) = 確かめ.この描画で行う通しの確かめの操作() else {
             return Ok(());
         };
