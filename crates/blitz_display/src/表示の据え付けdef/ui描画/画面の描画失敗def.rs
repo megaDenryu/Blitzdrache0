@@ -1,4 +1,5 @@
-use super::{画面の応答, 表示の据え付けError};
+use super::super::表示の据え付けError;
+use super::画面の応答;
 
 /// 画面を実行した後の変換またはGPUへの反映の失敗と、その画面の最後の応答。
 pub struct 画面の描画Error<操作> {
@@ -25,7 +26,7 @@ impl<操作> std::error::Error for 画面の描画Error<操作> {
 }
 
 impl<操作> 画面の描画Error<操作> {
-    pub(super) fn new(応答: 画面の応答<操作>, 原因: 表示の据え付けError) -> Self {
+    pub(in crate::表示の据え付けdef) fn new(応答: 画面の応答<操作>, 原因: 表示の据え付けError) -> Self {
         Self { 応答, 原因 }
     }
 

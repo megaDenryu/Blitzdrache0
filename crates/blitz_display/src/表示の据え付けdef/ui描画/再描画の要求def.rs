@@ -20,7 +20,7 @@ impl MValueObject for 再描画の要求 {}
 
 impl 再描画の要求 {
     // eguiは要求なしをDuration::MAX、直ちにをゼロで表す。この2つの特別な値を、この境界で選択肢へ写す。
-    pub(super) fn from_eguiの待ち時間(待ち時間: Duration) -> Self {
+    pub(in crate::表示の据え付けdef) fn from_eguiの待ち時間(待ち時間: Duration) -> Self {
         match 有限の待ち時間::try_new(待ち時間) {
             Ok(有限) => Self::待つ(有限),
             Err(有限の待ち時間Error::ゼロの待ち時間) => Self::直ちに,
