@@ -16,6 +16,7 @@ pub(crate) struct スワップチェーン {
     pub(crate) 寸法: vk::Extent2D,
     pub(crate) 画像形式: vk::Format,
     pub(crate) 読み戻し対応: bool,
+    pub(crate) 残しておいた絵の複写に対応: bool, // 提示画像を転送の読み取り元と書き込み先の両方に使える。残しておく3Dの絵との行き来に要る
     pub(crate) 画像一覧: Vec<vk::Image>,
     pub(crate) 画像ビュー一覧: Vec<vk::ImageView>,
 }

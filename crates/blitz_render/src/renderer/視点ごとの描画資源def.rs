@@ -20,6 +20,8 @@ mod 中間画像と検収の入力;
 mod 破棄を待つ資源の実装;
 #[path = "視点ごとの描画資源def/空中遠近の視点ごとの資源def.rs"]
 mod 空中遠近の視点ごとの資源def;
+#[path = "視点ごとの描画資源def/視点の3dの絵の残し方def.rs"]
+mod 視点の3dの絵の残し方def;
 #[path = "視点ごとの描画資源def/視点のシェーダー定数の資源def.rs"]
 mod 視点のシェーダー定数の資源def;
 #[path = "視点ごとの描画資源def/視点の照明の資源def.rs"]
@@ -28,6 +30,7 @@ mod 視点の照明の資源def;
 pub(in crate::renderer) use super::描画束置き場def::束の可視ID列;
 pub(in crate::renderer) use create::視点ごとの描画資源の生成要求;
 pub(in crate::renderer) use 空中遠近の視点ごとの資源def::空中遠近の視点ごとの資源;
+pub(in crate::renderer) use 視点の3dの絵の残し方def::視点の3Dの絵の残し方;
 pub(in crate::renderer) use 視点のシェーダー定数の資源def::視点のシェーダー定数の資源;
 pub(in crate::renderer) use 視点の照明の資源def::{視点の照明の資源, 視点の照明の資源の生成要求};
 

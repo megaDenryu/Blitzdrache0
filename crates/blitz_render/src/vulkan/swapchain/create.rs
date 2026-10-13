@@ -37,6 +37,12 @@ impl スワップチェーン {
         if 読み戻し対応 {
             画像用途 |= vk::ImageUsageFlags::TRANSFER_SRC;
         }
+        // 残しておく3Dの絵との行き来(提示画像から写す・提示画像へ複写する・提示画像を消去する)のため、対応していればTRANSFER_DSTも追加する。
+        // 非対応環境では、残しておいた絵を使う選択を受けた視点も描き直す(`残しておいた絵の複写に対応`)。用途の追加は描く画素を1つも変えない。
+        let 転送先対応 = 能力.supported_usage_flags.contains(vk::ImageUsageFlags::TRANSFER_DST);
+        if 転送先対応 {
+            画像用途 |= vk::ImageUsageFlags::TRANSFER_DST;
+        }
 
         let create_info = vk::SwapchainCreateInfoKHR::default()
             .surface(surface)
@@ -65,6 +71,7 @@ impl スワップチェーン {
             寸法,
             画像形式: 形式.format,
             読み戻し対応,
+            残しておいた絵の複写に対応: 読み戻し対応 && 転送先対応,
             画像一覧,
             画像ビュー一覧,
         })

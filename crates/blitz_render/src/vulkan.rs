@@ -114,6 +114,8 @@ pub(crate) mod 未送信のコマンドバッファ数;
 pub(crate) mod 材質変種;
 #[path = "vulkan/材質資源表.rs"]
 pub(crate) mod 材質資源表;
+#[path = "vulkan/残しておく3dの絵def.rs"]
+pub(crate) mod 残しておく3dの絵def;
 #[path = "vulkan/派生表現の資源.rs"]
 pub(crate) mod 派生表現の資源;
 #[path = "vulkan/点光源の影の描画定数.rs"]
