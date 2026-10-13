@@ -4,9 +4,9 @@ use blitz_math::メートル;
 use blitz_render::{シーンの描画寸法, 描き方Kind, 描画束と材質の世代, 映し方Kind};
 
 use super::super::シーンビューの3dの絵の判定test準備::試験の箱;
+use super::映し方ごとの絵の入力;
 use super::{シーンビューの3Dの絵を決める入力, 世界の版};
 use crate::シーンビューdef::シーンビューのカメラdef::{映し方を持つカメラ, 映す範囲の縦の長さ};
-use super::映し方ごとの絵の入力;
 
 #[test]
 fn 縦の長さの欄だけが違う入力は等しくない() {
