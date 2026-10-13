@@ -8,7 +8,7 @@ use super::super::レンダラー;
 use super::super::任意入力の材料::{簡単な描き方の視点の任意入力の材料, 視点の任意入力の材料};
 use super::super::描画の計測def::CPU区間時計;
 use super::super::視点ごとの描画資源の表def::資源を持つ描き方;
-use super::描き方に依らない視点の資源::描き方に依らない視点の資源;
+use super::描き方に依らない視点の資源def::描き方に依らない視点の資源;
 use super::視点の材料の集め方def::視点の材料の集め方;
 use crate::error::{レンダラーError, 空Error};
 use crate::vulkan::frame::粒子描画入力;

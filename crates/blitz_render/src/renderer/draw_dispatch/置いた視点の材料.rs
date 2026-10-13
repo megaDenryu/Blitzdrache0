@@ -11,7 +11,7 @@ use super::super::任意入力の材料::{簡単な描き方の視点の任意�
 use super::super::描画の計測def::CPU区間時計;
 use super::super::視点ごとの描画資源の表def::資源を持つ描き方;
 use super::フレームで共有する書き込み::フレームで共有する値;
-use super::描き方に依らない視点の資源::描き方に依らない視点の資源;
+use super::描き方に依らない視点の資源def::描き方に依らない視点の資源;
 use super::視点の材料の集め方def::{描き直す視点の組と位置, 視点の材料の集め方};
 use crate::error::レンダラーError;
 use crate::vulkan::重ね描き::重ね描き描画入力;
