@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use blitz_engine::カメラ;
 use blitz_math::{メートル, 位置};
-use blitz_render::{シーンの描画寸法, 描き方, 描画束と材質の世代, 視点の3Dの絵の結末};
+use blitz_render::{シーンの描画寸法, 描き方Kind, 描画束と材質の世代, 視点の3Dの絵の結末};
 
 use super::シーンビューの3dの絵の判定test準備::{十秒, 落ち着いた前回, 試験のカメラ};
 use super::{この描画の3Dの扱い, 前回描いた3Dの絵, 動く物の有無};
@@ -14,7 +14,7 @@ use crate::シーンビューdef::{シーンビューの3Dの絵を決める入�
 use crate::再描画の予定def::自動露出の収束を待つ時間;
 
 fn 入力(カメラ: &カメラ, 寸法: シーンの描画寸法) -> シーンビューの3Dの絵を決める入力 {
-    シーンビューの3Dの絵を決める入力::new(カメラ, 寸法, 描き方::完全な描き方, 世界の版::new(None, 描画束と材質の世代::default()), None)
+    シーンビューの3Dの絵を決める入力::new(カメラ, 寸法, 描き方Kind::完全な描き方, 世界の版::new(None, 描画束と材質の世代::default()), None)
 }
 
 #[test]

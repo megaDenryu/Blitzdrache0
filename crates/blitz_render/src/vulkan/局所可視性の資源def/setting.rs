@@ -1,4 +1,4 @@
-//! 局所可視性補正の2つのコンピュートが押し込む即時定数の並び。受け取るのは射影の復元・画面寸法・
+//! 局所可視性補正の2つのコンピュートが押し込む即時定数の並び。受け取るのは透視投影の量・画面寸法・
 //! 局所可視性の設定であり、返すのはそのままGPUへ渡せるバイト列である。
 //!
 //! 並びの正本は`shaders/local_visibility_setting.slang`の`LocalVisibilitySetting`であり、この工程はその写しを
@@ -7,7 +7,8 @@
 
 use ash::vk;
 
-use crate::局所可視性補正::{射影の復元, 局所可視性の設定};
+use crate::局所可視性補正::局所可視性の設定;
+use blitz_math::透視投影の量;
 
 #[cfg(test)]
 #[path = "setting/即時定数のレイアウトtests.rs"]
@@ -17,7 +18,7 @@ mod 即時定数のレイアウトtests;
 pub(crate) const 即時定数バイト数: u32 = 64;
 
 /// 即時定数の並びを組み立てる。
-pub(crate) fn 即時定数を組み立てる(射影: 射影の復元, 寸法: vk::Extent2D, 設定: 局所可視性の設定) -> Vec<u8> {
+pub(crate) fn 即時定数を組み立てる(射影: 透視投影の量, 寸法: vk::Extent2D, 設定: 局所可視性の設定) -> Vec<u8> {
     let 遮蔽 = 設定.遮蔽();
     let ぼかし = 設定.ぼかし();
     let mut バイト列 = Vec::with_capacity(usize::try_from(即時定数バイト数).unwrap_or(0));

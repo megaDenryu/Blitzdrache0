@@ -48,7 +48,7 @@ impl<'a> 描くウインドウの予定の集め方<'a> {
             }
             let mut 視点の位置一覧: Vec<usize> = Vec::with_capacity(視点の並び.len());
             for 視点 in 視点の並び {
-                let 位置 = self.視点ごとの描画資源の表.try_位置(視点.番号())?;
+                let 位置 = self.視点ごとの描画資源の表.try_位置(視点.完全な描き方の透視投影の入力().番号())?;
                 if 確かめた視点の位置.contains(&位置) {
                     return Err(視点ごとの描画資源Error::同じ視点を1フレームに2回描く { 位置 }.into());
                 }

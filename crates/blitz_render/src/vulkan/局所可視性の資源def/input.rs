@@ -5,7 +5,7 @@ use ash::vk;
 
 use super::setting::即時定数を組み立てる;
 use super::局所可視性の資源;
-use crate::局所可視性補正::射影の復元;
+use blitz_math::透視投影の量;
 
 /// 遮蔽の標本化とぼかしのパスが要るハンドルと即時定数。拡散間接方式が環境のみの世界ではパスを積まないため使われない。
 ///
@@ -26,7 +26,7 @@ pub(crate) struct 局所可視性描画入力 {
 }
 
 impl 局所可視性の資源 {
-    pub(crate) fn to描画入力(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> 局所可視性描画入力 {
+    pub(crate) fn to描画入力(&self, 射影: 透視投影の量, 寸法: vk::Extent2D) -> 局所可視性描画入力 {
         局所可視性描画入力 {
             生の画像: self.画像組.生.画像,
             生のビュー: self.画像組.生.画像ビュー,

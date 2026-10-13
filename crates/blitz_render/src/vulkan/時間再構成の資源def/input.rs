@@ -9,7 +9,7 @@ use ash::vk;
 
 use super::setting::即時定数を組み立てる;
 use super::時間再構成の資源;
-use crate::局所可視性補正::射影の復元;
+use blitz_math::透視投影の量;
 
 /// 時間再構成のパスが要るハンドルと即時定数。方式が使わないの世界と、ポスト処理を組まない構成では作らない。
 ///
@@ -35,7 +35,7 @@ pub(crate) struct 時間再構成描画入力 {
 
 impl 時間再構成の資源 {
     /// そのフレームの入力。方式が使わないの世界では`None`であり、パスを1本も積まない。
-    pub(crate) fn to描画入力(&self, 射影: 射影の復元, 寸法: vk::Extent2D) -> Option<時間再構成描画入力> {
+    pub(crate) fn to描画入力(&self, 射影: 透視投影の量, 寸法: vk::Extent2D) -> Option<時間再構成描画入力> {
         if !self.設定.方式.履歴画像を読むパスが積まれるか() {
             return None;
         }

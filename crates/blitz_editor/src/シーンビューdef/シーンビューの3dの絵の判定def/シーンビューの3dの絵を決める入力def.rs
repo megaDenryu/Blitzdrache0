@@ -9,7 +9,7 @@ use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::{保存できるファイル, 履歴の位置, 編集できるファイル, 開いている編集ファイル, 開いている編集ファイルの識別子};
 use blitz_engine::sky::天空状態;
 use blitz_math::{ラジアン, ワールド, 位置};
-use blitz_render::{シーンの描画寸法, 描き方, 描画束と材質の世代};
+use blitz_render::{シーンの描画寸法, 描き方Kind, 描画束と材質の世代};
 
 /// 開いているファイルの版とは、開いている編集ファイルを開いたときに受けた識別子と、その内容が履歴のどの位置にあるかの組のことである。同じ識別子の中で位置が等しければ内容も等しい。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,7 +54,7 @@ pub(crate) struct シーンビューの3Dの絵を決める入力 {
     方位: ラジアン,
     見下ろす角: ラジアン,
     描き先の寸法: シーンの描画寸法,
-    描き方: 描き方,
+    描き方: 描き方Kind,
     世界の版: 世界の版,
     天空: Option<天空状態>, // 天空を持たない見え方では無い
 }
@@ -64,7 +64,7 @@ impl MValueObject for シーンビューの3Dの絵を決める入力 {}
 
 impl シーンビューの3Dの絵を決める入力 {
     /// カメラの値は`blitz_engine`のカメラの読み出しが返す値をそのまま受ける。
-    pub(crate) fn new(カメラ: &blitz_engine::カメラ, 描き先の寸法: シーンの描画寸法, 描き方: 描き方, 世界の版: 世界の版, 天空: Option<天空状態>) -> Self {
+    pub(crate) fn new(カメラ: &blitz_engine::カメラ, 描き先の寸法: シーンの描画寸法, 描き方: 描き方Kind, 世界の版: 世界の版, 天空: Option<天空状態>) -> Self {
         Self {
             視点の位置: カメラ.視点ワールド位置(),
             方位: カメラ.ヨー(),

@@ -26,8 +26,6 @@ mod bake;
 mod error;
 #[path = "局所可視性補正/narrowing.rs"]
 mod narrowing;
-#[path = "局所可視性補正/projection.rs"]
-mod projection;
 #[path = "局所可視性補正/rotation.rs"]
 mod rotation;
 #[path = "局所可視性補正/settings.rs"]
@@ -64,6 +62,8 @@ mod 局所可視度画像def;
 mod 局所可視性のシェーダーdef;
 #[path = "局所可視性補正/局所可視性の描画設定def.rs"]
 mod 局所可視性の描画設定def;
+#[path = "局所可視性補正/平行投影への対応def.rs"]
+mod 平行投影への対応def;
 #[path = "局所可視性補正/形と視線の交わり.rs"]
 mod 形と視線の交わり;
 #[path = "局所可視性補正/拡散間接方式def.rs"]
@@ -97,7 +97,6 @@ mod 局所可視性補正tests;
 
 pub use bake::{try_局所可視度画像を焼く, 生の局所可視度を焼く};
 pub use error::局所可視性Error;
-pub use projection::射影の復元;
 pub use rotation::{全回転, 標本の回転, 標本の回転の本数, 画素位置から回転を選ぶ};
 pub use settings::局所可視性の設定;
 pub use visibility::局所可視度;
@@ -115,6 +114,7 @@ pub use 局所可視度の符号値def::局所可視度の符号値;
 pub use 局所可視度画像def::局所可視度画像;
 pub use 局所可視性のシェーダーdef::局所可視性のシェーダー;
 pub use 局所可視性の描画設定def::局所可視性の描画設定;
+pub use 平行投影への対応def::局所可視性の計算;
 pub use 拡散間接方式def::拡散間接方式;
 pub use 法線の再構成::{ビュー空間法線を再構成する, 法線の再構成結果};
 pub use 深度画像def::{深度の消去値, 深度画像};

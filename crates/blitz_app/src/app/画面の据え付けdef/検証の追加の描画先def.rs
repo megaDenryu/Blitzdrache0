@@ -10,7 +10,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
 
-use blitz_render::{ウィンドウ寸法, ウインドウの描画先の番号, シーンの描画寸法, レンダラー, 描き方, 視点ごとの描画資源の作り方, 視点ごとの描画資源の番号};
+use blitz_render::{ウィンドウ寸法, ウインドウの描画先の番号, シーンの描画寸法, レンダラー, 視点ごとの描画資源の作り方, 視点ごとの描画資源の番号};
 
 use crate::error::起動Error;
 
@@ -31,7 +31,7 @@ impl 検証の追加の描画先 {
     /// 2つ目の視点を、まだ無ければ既定の視点と同じ描き方で作る。寸法は最初の描画が矩形の寸法へ合わせ直す。
     pub(in crate::app) fn try_二つ目の視点を用意する(&mut self, レンダラー: &mut レンダラー, 寸法: シーンの描画寸法) -> Result<(), 起動Error> {
         if self.二つ目の視点.is_none() {
-            self.二つ目の視点 = Some(レンダラー.try_視点ごとの描画資源を作る(視点ごとの描画資源の作り方::new(描き方::完全な描き方, 寸法))?);
+            self.二つ目の視点 = Some(レンダラー.try_視点ごとの描画資源を作る(視点ごとの描画資源の作り方::from寸法(寸法))?);
         }
         Ok(())
     }

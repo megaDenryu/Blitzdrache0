@@ -10,7 +10,7 @@ use super::super::presentation::取得済み提示;
 use super::super::reconstruct::中間画像を合わせた矩形;
 use super::super::ウインドウの描画先の表def::ウインドウの在りか;
 use crate::extent::提示の寸法;
-use crate::フレーム描画入力def::{フレーム描画入力, 視点ごとの入力};
+use crate::フレーム描画入力def::{フレーム描画入力, 並べる視点ごとの入力, 視点ごとの入力};
 
 /// 番号を確かめた、描く予定の1つのウインドウ。`入力の順番`はフレーム描画入力のウインドウの順番であり、0がメインのウインドウである。
 pub(in crate::renderer) struct 描くウインドウの予定 {
@@ -42,5 +42,11 @@ pub(in crate::renderer) struct 取得したウインドウ {
 
 /// 取得できたウインドウの順に、ウインドウごとの描く順で、視点の入力と描く視点の組を返す。
 pub(in crate::renderer) fn iter描く視点<'b, 'a>(入力: &'b フレーム描画入力<'a>, 取得一覧: &'b [取得したウインドウ]) -> impl Iterator<Item = (&'b 視点ごとの入力<'a>, &'b 描く視点)> {
-    取得一覧.iter().flat_map(move |取得| 入力.ウインドウの視点の並び(取得.ウインドウ.入力の順番).iter().zip(&取得.ウインドウ.描く視点一覧))
+    取得一覧.iter().flat_map(move |取得| {
+        入力
+            .ウインドウの視点の並び(取得.ウインドウ.入力の順番)
+            .iter()
+            .map(並べる視点ごとの入力::完全な描き方の透視投影の入力)
+            .zip(&取得.ウインドウ.描く視点一覧)
+    })
 }
