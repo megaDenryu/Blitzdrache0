@@ -7,33 +7,23 @@
 
 #[path = "簡単な描き方の視点ごとの描画資源def/簡単な描き方の中間画像def.rs"]
 mod 簡単な描き方の中間画像def;
+#[path = "簡単な描き方の視点ごとの描画資源def/簡単な描き方の視点ごとの描画資源の生成要求def.rs"]
+mod 簡単な描き方の視点ごとの描画資源の生成要求def;
 
 pub(in crate::renderer) use 簡単な描き方の中間画像def::簡単な描き方の中間画像;
+pub(in crate::renderer) use 簡単な描き方の視点ごとの描画資源の生成要求def::簡単な描き方の視点ごとの描画資源の生成要求;
 
 use ash::vk;
 
-use super::{視点の3Dの絵の残し方, 視点のシェーダー定数の資源};
+use super::視点のシェーダー定数の資源;
 use crate::error::{レンダラーError, 視点ごとの描画資源Error};
 use crate::extent::シーンの描画寸法;
 use crate::renderer::描画束置き場def::視点の描画命令の作業領域;
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::particles::粒子リソース;
 use crate::vulkan::重ね描き::重ね描きの視点ごとの資源;
 use 簡単な描き方の中間画像def::簡単な描き方の中間画像の材料;
-
-/// 簡単な描き方の視点ごとの描画資源を作るのに要る、レンダラーの共有の資源の借用と最初の寸法と残し方。
-pub(in crate::renderer) struct 簡単な描き方の視点ごとの描画資源の生成要求<'a> {
-    pub(in crate::renderer) 確保係: &'a GPU資源の確保係<'a>,
-    pub(in crate::renderer) 寸法: シーンの描画寸法,
-    pub(in crate::renderer) 残し方: 視点の3Dの絵の残し方,
-    pub(in crate::renderer) 提示画像の形式: vk::Format, // 残しておく3Dの絵の形式
-    pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト,
-    pub(in crate::renderer) 描画段階資源: &'a 描画段階資源,
-    pub(in crate::renderer) 粒子: Option<&'a 粒子リソース>,
-}
 
 pub(in crate::renderer) struct 簡単な描き方の視点ごとの描画資源 {
     中間画像: 簡単な描き方の中間画像,
@@ -65,6 +55,34 @@ impl 簡単な描き方の視点ごとの描画資源 {
             重ね描き,
             描画命令の作業領域: 視点の描画命令の作業領域::new(),
         })
+    }
+
+    pub(in crate::renderer) fn 中間画像(&self) -> &簡単な描き方の中間画像 {
+        &self.中間画像
+    }
+
+    pub(in crate::renderer) fn 中間画像mut(&mut self) -> &mut 簡単な描き方の中間画像 {
+        &mut self.中間画像
+    }
+
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn シェーダー定数の資源(&self) -> &視点のシェーダー定数の資源 {
+        &self.シェーダー定数の資源
+    }
+
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 重ね描きmut(&mut self) -> Option<&mut 重ね描きの視点ごとの資源> {
+        self.重ね描き.as_mut()
+    }
+
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 描画命令の作業領域(&self) -> &視点の描画命令の作業領域 {
+        &self.描画命令の作業領域
+    }
+
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 描画命令の作業領域mut(&mut self) -> &mut 視点の描画命令の作業領域 {
+        &mut self.描画命令の作業領域
     }
 
     /// 寸法が中間画像を確保したときと同じなら何もせず`None`を返す。違えば新しい寸法で中間画像を作って差し替え、古い中間画像を返す。ほかの資源には触れない。

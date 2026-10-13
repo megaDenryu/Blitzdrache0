@@ -13,12 +13,14 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::extent::シーンの描画寸法;
+use crate::renderer::一フレームの描画::描くウインドウdef::この描画での3dの絵def::{この描画での3Dの絵, 残しておく絵への書き込み};
 use crate::renderer::視点ごとの描画資源def::視点の3Dの絵の残し方;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度バッファ;
+use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::hdrターゲット::HDRターゲット;
-use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵;
+use crate::vulkan::残しておく3dの絵def::{残しておく3Dの絵, 残しておく3Dの絵の画像組};
 use crate::vulkan::簡単な描き方の資源::{仕上げのセット, 簡単な描き方の資源};
 
 /// 簡単な描き方の中間画像を作るのに要る材料。
@@ -70,6 +72,37 @@ impl 簡単な描き方の中間画像 {
     /// 中間画像を確保した寸法。
     pub(in crate::renderer) fn 寸法(&self) -> シーンの描画寸法 {
         self.寸法
+    }
+
+    /// 簡単な陰影が書き、粒子と重ね描きが読む深度。
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 深度(&self) -> 画像とビュー {
+        画像とビュー::new(self.深度バッファ.画像, self.深度バッファ.画像ビュー)
+    }
+
+    /// 簡単な陰影と粒子が描き、仕上げが標本する色の画像。
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 色の画像(&self) -> 画像とビュー {
+        画像とビュー::new(self.色の画像.画像, self.色の画像.画像ビュー)
+    }
+
+    /// 色の画像を結んだ、仕上げのパスのセット。
+    #[expect(dead_code, reason = "U2b1c が使う")]
+    pub(in crate::renderer) fn 仕上げのセット(&self) -> &仕上げのセット {
+        &self.仕上げのセット
+    }
+
+    /// 3Dの絵を残しておく視点の、記録へ渡す残しておく3Dの絵の画像の組と今の絵の有無。残しておかない視点では値を持たない。
+    pub(in crate::renderer) fn 残しておく3dの絵の画像組(&self) -> Option<残しておく3Dの絵の画像組> {
+        self.残しておく3dの絵.as_ref().map(残しておく3Dの絵::to画像組)
+    }
+
+    /// その視点を描いたフレームが提示まで到達した後に、この描画での3Dの絵に応じて反映する。残しておく3Dの絵へ写した視点は、絵を持つ状態へ移す。
+    /// 完全な描き方の中間画像と違い履歴を持たないため、ほかに反映するものは無い。残しておいた絵を複写した視点は何も変えない。
+    pub(in crate::renderer) fn 提示したフレームを反映する(&mut self, 扱い: この描画での3Dの絵) {
+        if let (この描画での3Dの絵::描き直す(残しておく絵への書き込み::写す), Some(絵)) = (扱い, self.残しておく3dの絵.as_mut()) {
+            絵.on絵を書いたフレームを提示した();
+        }
     }
 
     /// 3Dの絵を残しておく視点の中間画像か。寸法を変えて作り直すときに、新しい中間画像にも残しておく3Dの絵を確保するかを決める。

@@ -33,13 +33,13 @@ pub use 視点ごとの描画資源の作り方def::視点ごとの描画資源�
 pub use 視点ごとの描画資源の番号def::視点ごとの描画資源の番号;
 
 use super::描画段階資源def::描画段階資源;
-use super::視点ごとの描画資源def::{束の可視ID列, 視点ごとの描画資源};
+use super::視点ごとの描画資源def::視点ごとの描画資源;
 use crate::error::{レンダラーError, 視点ごとの描画資源Error};
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::{gpuデバイス::GPUデバイス, transfer::ステージング経由の転送係};
 use crate::映し方と描き方def::{完全な描き方, 描き方};
 use 番号で指す位置の並びdef::番号で指す位置の並び;
-use 視点の破棄待ちdef::視点の破棄待ち;
+pub(in crate::renderer) use 視点の破棄待ちdef::視点の破棄待ち;
 
 pub(in crate::renderer) struct 視点ごとの描画資源の表 {
     位置の並び: 番号で指す位置の並び<描き方ごとの視点の資源>,
@@ -87,6 +87,18 @@ impl 視点ごとの描画資源の表 {
         self.try_位置(番号).map(|位置| self.位置の視点mut(位置))
     }
 
+    /// その位置の、どちらかの描き方の視点ごとの描画資源。描き方と映し方を問わず視点を扱う使い手は、これを読んで描き方で照合する。
+    /// 前提: `位置`は同じフレームの中で`try_位置`が返した位置である。
+    pub(in crate::renderer) fn 位置の資源(&self, 位置: usize) -> &描き方ごとの視点の資源 {
+        self.位置の並び.位置の資源(位置)
+    }
+
+    /// 前提: `位置`は同じフレームの中で`try_位置`が返した位置である。
+    pub(in crate::renderer) fn 位置の資源mut(&mut self, 位置: usize) -> &mut 描き方ごとの視点の資源 {
+        self.位置の並び.位置の資源mut(位置)
+    }
+
+    /// 完全な描き方の視点だけを扱う使い手の読み出し。簡単な描き方の位置で呼ばれうる使い手は`位置の資源`を読む。
     /// 前提: `位置`は同じフレームの中で`try_位置`が完全な描き方の番号から返した位置である。
     pub(in crate::renderer) fn 位置の視点(&self, 位置: usize) -> &視点ごとの描画資源 {
         self.位置の並び.位置の資源(位置).as完全な描き方().unwrap_or_else(|| panic!("完全な描き方の番号で確かめた位置{位置}に簡単な描き方の資源がある"))
@@ -113,29 +125,20 @@ impl 視点ごとの描画資源の表 {
         Ok(())
     }
 
-    /// 外した描画束の、ある視点の可視ID列とジオメトリのセットを預ける。
-    pub(in crate::renderer) fn 束の可視id列を破棄待ちへ預ける(&mut self, 可視id列: 束の可視ID列) {
-        self.破棄待ち.束の可視id列を預ける(可視id列);
+    /// 表が外した視点・中間画像と、外した描画束の可視ID列を、それを使った送信がGPUで終わるまで預かる列。
+    pub(in crate::renderer) fn 破棄待ち(&self) -> &視点の破棄待ち {
+        &self.破棄待ち
     }
 
-    pub(in crate::renderer) fn 破棄待ちの件数(&self) -> usize {
-        self.破棄待ち.件数()
-    }
-
-    /// 提示まで到達したフレームの後に1回呼ぶ。
-    pub(in crate::renderer) fn update提示した後(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.update提示した後(device);
-    }
-
-    /// 前提: 呼び出し元がGPUの全作業の完了を待ってから呼ぶ。
-    pub(in crate::renderer) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.全て破棄する(device);
+    /// 呼び出し側は、外した描画束の可視ID列を預け、提示まで到達したフレームの後に進め、GPUの全作業の完了を待った後に全て破棄する。
+    pub(in crate::renderer) fn 破棄待ちmut(&mut self) -> &mut 視点の破棄待ち {
+        &mut self.破棄待ち
     }
 
     /// 破棄待ちと、表に残っている視点をすべて破棄し、呼び出し側が消さなかった番号の数を返す。
     /// 前提: GPUの全作業の完了を待った後に、レンダラーの破棄の順から1度だけ呼ばれる。
     pub(in crate::renderer) fn 破棄して消されていない数を返す(&mut self, device: &GPUデバイス) -> usize {
-        self.破棄待ちを全て破棄する(device);
+        self.破棄待ち.全て破棄する(device);
         let 残っている視点 = self.位置の並び.残っている資源を全て外す();
         残っている視点.iter().for_each(|資源| 資源.破棄する(device));
         残っている視点.len()
