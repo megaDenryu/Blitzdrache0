@@ -110,7 +110,7 @@ impl シーンビューの並び {
         self.try_並びに無いものを閉じる(開いている, レンダラー)?;
         for 番号 in 開いている.iter().copied().filter(|番号| !self.並び.contains_key(番号)).collect::<Vec<_>>() {
             let カメラ = self.共通.新しく開くカメラを作る(決め方, 番号);
-            let 描画資源 = シーンビューの描画資源::try_new(レンダラー, 寸法)?;
+            let 描画資源 = シーンビューの描画資源::try_new(レンダラー, 寸法, blitz_render::描き方Kind::完全な描き方)?;
             self.並び.insert(番号, シーンビュー::new(カメラ, 描画資源));
         }
         Ok(())
