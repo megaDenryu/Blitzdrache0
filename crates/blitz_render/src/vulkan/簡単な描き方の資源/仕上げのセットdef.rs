@@ -21,8 +21,10 @@ pub(super) fn try_レイアウトを確保する(device: &ash::Device) -> Result
 }
 
 /// 1つの視点の、仕上げが色の画像を読むセットを割り当てたプール。セットはプールと同じ寿命であり、プールの破棄が解放する。
+/// `セット`はそのプールから割り当てたセットのハンドルであり、プールと同じ寿命である。記録の材料が仕上げのパスへ運ぶ。
 pub(crate) struct 仕上げのセット {
     pool: vk::DescriptorPool,
+    セット: vk::DescriptorSet,
 }
 
 impl 仕上げのセット {
@@ -48,7 +50,14 @@ impl 仕上げのセット {
             サンプラー,
             レイアウト: vk::ImageLayout::SHADER_READ_ONLY_OPTIMAL,
         }]);
-        Ok(Self { pool })
+        Ok(Self {
+            pool, セット: セット.セットのハンドル()
+        })
+    }
+
+    /// 仕上げのパスが結ぶ、色の画像とサンプラーを結んだセットのハンドル。
+    pub(crate) fn ハンドル(&self) -> vk::DescriptorSet {
+        self.セット
     }
 
     /// 前提: このセットを使った送信がGPUで終わっている。プールの破棄がセットの解放を暗黙に行う。
