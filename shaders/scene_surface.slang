@@ -63,7 +63,9 @@ SceneSurface sceneSurfaceOf(MaterialRecord materialRecord, VertexOutput input, f
     surface.roughness = saturate(metallicRoughnessSample.x * materialRecord.metallicRoughnessFactor.y);
     surface.metallic = saturate(metallicRoughnessSample.y * materialRecord.metallicRoughnessFactor.x);
     surface.normal = applyNormalMap(input.normal, input.tangent, sampledNormal);
-    surface.viewDir = normalize(viewUniform.cameraRelativePosition.xyz - input.relativePosition);
+    surface.viewDir = asuint(viewUniform.cameraForward.w) == viewOrthographicProjection
+        ? -viewUniform.cameraForward.xyz
+        : normalize(viewUniform.cameraRelativePosition.xyz - input.relativePosition);
     surface.viewDepth = viewDepthOf(input.relativePosition, viewUniform.cameraRelativePosition.xyz, viewUniform.cameraForward.xyz);
     return surface;
 }
