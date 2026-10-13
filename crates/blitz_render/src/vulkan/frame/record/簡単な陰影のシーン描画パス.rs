@@ -12,10 +12,10 @@ use ash::vk;
 
 use super::シーン描画パス::布ドロー;
 use super::簡単な描き方の視点の記録の材料def::簡単な描き方の描画対象;
-use crate::extent::シーンの描画寸法;
-use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use super::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;
+use crate::extent::シーンの描画寸法;
 use crate::vulkan::frame::共有セットの束縛;
+use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{カラー添付列, クリア指定, バッファハンドル, バッファ用途, パス宣言, パス種別, 深度アタッチメント, 画像ハンドル, 画像用途};
 use crate::vulkan::簡単な描き方の資源::{パイプラインとそのレイアウト, 簡単な描き方の共有のパイプライン};
