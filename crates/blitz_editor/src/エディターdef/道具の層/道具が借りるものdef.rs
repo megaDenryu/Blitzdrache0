@@ -7,9 +7,9 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_editor_core::開いている編集ファイル;
 use blitz_chunk_editing_view::地面の上の点;
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
+use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::{エディターの画面, シーンビューの番号};
 use blitz_render::レンダラー;
 
@@ -41,7 +41,11 @@ impl<'借用> 描く前に借りるもの<'借用> {
         シーンビュー: &'借用 mut シーンビューの集まり, 宛先: Option<シーンビューの番号>, レンダラー: &'借用 mut レンダラー, ファイル: Option<&'借用 世界のファイル>, パネル: &'借用 チャンク編集のパネル
     ) -> Self {
         Self {
-            シーンビュー, 宛先, レンダラー, ファイル, パネル
+            シーンビュー,
+            宛先,
+            レンダラー,
+            ファイル,
+            パネル,
         }
     }
 

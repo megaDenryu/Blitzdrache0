@@ -18,8 +18,8 @@ use super::エディター;
 use super::ファイルに揃える表示def::表示を揃える先;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
 use super::起動のときの設定def::パネルを並べる領域;
-use crate::シーンビューの集まりdef::揃える先;
 use crate::エディターの描画エラーdef::エディターの描画Error;
+use crate::シーンビューの集まりdef::揃える先;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 
 impl エディター {

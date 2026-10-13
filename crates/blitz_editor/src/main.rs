@@ -20,14 +20,14 @@ mod アプリのアイコンdef;
 mod エディターdef;
 #[path = "エディターのウィンドウdef.rs"]
 mod エディターのウィンドウdef;
+#[path = "エディターの利用者ごとの設定def.rs"]
+mod エディターの利用者ごとの設定def;
 #[path = "エディターの動作の種類def.rs"]
 mod エディターの動作の種類def;
 #[path = "エディターの描画エラーdef.rs"]
 mod エディターの描画エラーdef;
 #[path = "エディターの起動エラーdef.rs"]
 mod エディターの起動エラーdef;
-#[path = "エディターの利用者ごとの設定def.rs"]
-mod エディターの利用者ごとの設定def;
 #[path = "シーンビューdef.rs"]
 mod シーンビューdef;
 #[path = "シーンビューの並びdef.rs"]

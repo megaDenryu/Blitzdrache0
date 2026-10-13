@@ -5,12 +5,12 @@
 use std::collections::BTreeMap;
 use std::time::Instant;
 
-use blitz_editor_view::{エディターのパネルの並べ方, お知らせ, シーンビューの番号};
+use blitz_editor_view::{お知らせ, エディターのパネルの並べ方, シーンビューの番号};
 use sengen_egui::{画素の組, 縦横の論理画素};
 use winit::window::Window;
 
-use crate::エディターの動作の種類def::エディターの動作Kind;
 use crate::エディターの利用者ごとの設定def::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ};
+use crate::エディターの動作の種類def::エディターの動作Kind;
 use crate::シーンビューdef::カメラの向きと距離;
 
 /// パネルを並べる領域の高さを、ウインドウの中の高さから見込むときに引く、上の3つの帯(メニューバー・操作帯・お知らせの帯)の高さの見込み(論理画素)。初めて起動したときの並べ方と並べ方の見本の比率にだけ使い、帯の実際の高さとの差は、棚の高さの数論理画素の差になる。
