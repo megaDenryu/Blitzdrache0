@@ -17,12 +17,15 @@ mod レンダラーの生成tests;
 mod レンダラーの生成条件def;
 #[path = "generate/空中遠近合成の有無def.rs"]
 mod 空中遠近合成の有無def;
+#[path = "generate/簡単な描き方の有無def.rs"]
+mod 簡単な描き方の有無def;
 #[path = "generate/粒子と重ね描きの指定def.rs"]
 mod 粒子と重ね描きの指定def;
 
 pub use レンダラーの作り方def::レンダラーの作り方;
 pub use レンダラーの生成条件def::レンダラーの生成条件;
 pub use 空中遠近合成の有無def::空中遠近合成の有無;
+pub use 簡単な描き方の有無def::簡単な描き方の有無;
 
 use crate::error::{レンダラーError, 生成要求不一致Error};
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成};

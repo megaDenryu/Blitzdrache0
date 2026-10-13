@@ -185,6 +185,17 @@
         /// 明るさの圧縮の画素段。
         明るさの圧縮画素段SPIRV: 画素段のSPIRV { ソース: "tonemap.slang", エントリ: "fragmentMain", 出力: "tonemap_fragment.spv" },
     }
+    /// 簡単な描き方の陰影の画素段と、仕上げの頂点段と画素段のSPIR-V。陰影の頂点段はシーン描画と布の描画の頂点段をそのまま組む。
+    mod 簡単な描き方 {
+        /// シーン描画の頂点段と組む、簡単な陰影の画素段。
+        シーンの簡単な陰影の画素段SPIRV: 画素段のSPIRV { ソース: "simple_scene.slang", エントリ: "fragmentMain", 出力: "simple_scene_fragment.spv" },
+        /// 布の描画の頂点段と組む、簡単な陰影の画素段。
+        布の簡単な陰影の画素段SPIRV: 画素段のSPIRV { ソース: "simple_cloth.slang", エントリ: "fragmentMain", 出力: "simple_cloth_fragment.spv" },
+        /// 仕上げの頂点段。
+        仕上げの頂点SPIRV: 頂点段のSPIRV { ソース: "simple_finish.slang", エントリ: "vertexMain", 出力: "simple_finish_vertex.spv" },
+        /// 仕上げの画素段。
+        仕上げの画素段SPIRV: 画素段のSPIRV { ソース: "simple_finish.slang", エントリ: "fragmentMain", 出力: "simple_finish_fragment.spv" },
+    }
     /// 粒子トイ・表面流・SPHのコンピュート・頂点段・画素段のSPIR-V。
     mod 粒子 {
         /// 粒子トイのコンピュート。

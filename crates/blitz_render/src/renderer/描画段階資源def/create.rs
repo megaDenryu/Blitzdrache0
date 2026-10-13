@@ -10,7 +10,7 @@ use ash::vk;
 
 use super::描画段階資源;
 use crate::error::レンダラーError;
-use crate::renderer::空中遠近合成の有無;
+use crate::renderer::{空中遠近合成の有無, 簡単な描き方の有無};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -34,6 +34,7 @@ pub(in crate::renderer) struct 描画段階資源の生成要求<'a> {
     pub(in crate::renderer) 構成: フレーム構成,
     pub(in crate::renderer) 照明問い合わせ契約: 照明問い合わせ契約,
     pub(in crate::renderer) 空中遠近合成: 空中遠近合成の有無,
+    pub(in crate::renderer) 簡単な描き方: 簡単な描き方の有無, // レンダラーの作り方の指定。使うときだけ簡単な描き方の共有の資源を作る
 }
 
 impl 描画段階資源の生成要求<'_> {
@@ -73,6 +74,7 @@ impl 描画段階資源の生成要求<'_> {
             大気のベイク済み画像: 任意.大気のベイク済み画像,
             遠方環境の照明: 任意.遠方環境の照明,
             布シャドウ: 任意.布シャドウ,
+            簡単な描き方: 任意.簡単な描き方,
             クラスタ選別,
             点光源の影,
             重ね描き,

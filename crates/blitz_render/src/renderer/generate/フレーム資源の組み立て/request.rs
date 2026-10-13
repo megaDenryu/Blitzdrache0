@@ -1,7 +1,7 @@
 //! 提示側の資源の生成後に走る資源生成に必要な借用値をまとめる。
 
 use crate::renderer::ウインドウの描画先def::ウインドウの描画先;
-use crate::renderer::レンダラーの生成条件;
+use crate::renderer::{レンダラーの生成条件, 簡単な描き方の有無};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan::gpuの装置::GPUの装置;
 use crate::粒子素材def::粒子素材;
@@ -17,6 +17,7 @@ pub(in crate::renderer::generate) struct 生成要求<'a> {
     pub(in crate::renderer::generate) シェーダー: &'a シェーダー束,
     pub(in crate::renderer::generate) 粒子素材: Option<&'a 粒子素材>,
     pub(in crate::renderer::generate) 生成条件: レンダラーの生成条件,
+    pub(in crate::renderer::generate) 簡単な描き方: 簡単な描き方の有無, // ゲームから決まる指定であり、見え方から決まる生成条件には入れない
     pub(in crate::renderer::generate) タイムスタンプ対応か: bool,
     pub(in crate::renderer::generate) タイムスタンプ周期ns: f32,
 }
