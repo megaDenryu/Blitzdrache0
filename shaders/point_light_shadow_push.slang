@@ -1,4 +1,4 @@
-// 点光源の影の記録の1発行ぶんに頂点ステージへ送るプッシュ定数。カメラ相対の基準原点16バイトに、その面の
+// 点光源の影の記録の1発行ぶんに頂点ステージへ送るプッシュ定数。灯の位置を原点にした基準原点16バイトに、その面の
 // ライトビュー射影64バイトを足した80バイトである。
 //
 // 行列をプッシュ定数で運ぶのは、面ごとの行列が最大24本あり、そのうち1本だけをその発行が読むためである。
@@ -17,7 +17,7 @@ struct PointLightShadowPush
 [[vk::push_constant]]
 PointLightShadowPush pointLightShadowPush;
 
-// 基準原点を加算してカメラ相対のワールド位置にする。
+// 基準原点を加算して、灯の位置を原点にしたワールド位置にする。
 float3 applyPointLightShadowAnchor(float3 worldPosition)
 {
     return worldPosition + pointLightShadowPush.position;
