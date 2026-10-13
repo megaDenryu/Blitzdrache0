@@ -13,8 +13,6 @@ mod acquire;
 pub(super) mod prepare;
 #[path = "一フレームの描画/submit.rs"]
 mod submit;
-#[path = "一フレームの描画/uiだけを描くメインでないウインドウの取得.rs"]
-mod uiだけを描くメインでないウインドウの取得;
 #[path = "一フレームの描画/uiだけを提示する描画.rs"]
 mod uiだけを提示する描画;
 #[path = "一フレームの描画/描くウインドウdef.rs"]
