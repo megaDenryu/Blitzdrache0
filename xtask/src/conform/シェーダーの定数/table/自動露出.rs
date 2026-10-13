@@ -5,6 +5,7 @@
 //!
 //! もう1つはslangの写しである。GPUの集計と導出はCPU正本と同じ重み・同じ目盛・同じ除数で動かなければならず、
 //! 値がずれるとビンが1つずれた分布や別の窓での平均になる。絵はそれらしく出てしまうため、ここが機械的に見る。
+//! 集計が数える画素の覆いの割合の下限もslangの写しを持つ。値がずれると、GPUだけが背景の色の画素を数えるか、覆われた画素を落とす。
 //! 境界の線形輝度の列だけは定数の写しを持たない(コンポジションルートがCPU正本の列をGPUのバッファへ運ぶ)。
 //!
 //! ビンの本数はblitz_renderのGPU境界の宣言にも写しがあり、その2つはクレート同士の対である。
@@ -21,7 +22,7 @@ const 実測の入口の写し: &str = "xtask/src/相対輝度.rs";
 const 輝度の写し: &str = "shaders/auto_exposure_luminance.slang";
 const 目盛の写し: &str = "shaders/auto_exposure_scale.slang";
 
-pub(super) const 定数一覧: [定数の組; 12] = [
+pub(super) const 定数一覧: [定数の組; 13] = [
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: ビン数の前置き,
@@ -93,5 +94,11 @@ pub(super) const 定数一覧: [定数の組; 12] = [
         正本の前置き: "const 片側の除外を決める除数: u32 = ",
         写しパス: "shaders/auto_exposure_derivation.slang",
         写しの前置き: "static const uint oneSideExclusionDivisor = ",
+    },
+    定数の組 {
+        正本パス: "crates/blitz_engine/src/自動露出/hdr画素.rs",
+        正本の前置き: "pub(super) const 数える覆いの割合の下限: f32 = ",
+        写しパス: "shaders/auto_exposure_histogram.slang",
+        写しの前置き: "static const float countedCoverageLowerBound = ",
     },
 ];

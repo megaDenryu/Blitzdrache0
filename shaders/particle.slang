@@ -62,5 +62,6 @@ ParticleVertexOutput vertexMain(uint vertexID : SV_VertexID)
 [shader("fragment")]
 float4 fragmentMain() : SV_Target
 {
+    // 第4成分は覆いの割合であり、粒子は不透明な点として書くため1である。
     return float4(1.0, 0.9, 0.2, 1.0);
 }

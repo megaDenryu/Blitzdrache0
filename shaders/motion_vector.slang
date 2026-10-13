@@ -30,7 +30,7 @@ float2 motionVectorOf(float4 currentClip, float4 previousClip)
     return previousNdc - currentNdc;
 }
 
-// 色と動きベクトルを1つの出力へまとめる。不透明だけを描くため色の第4成分は常に1である。
+// 色と動きベクトルを1つの出力へまとめる。色の第4成分は覆いの割合であり、不透明だけを描くため常に1である。
 ColorAndMotionOutput colorAndMotion(float3 color, float4 currentClip, float4 previousClip)
 {
     ColorAndMotionOutput output;

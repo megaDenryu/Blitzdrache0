@@ -1,5 +1,7 @@
 // 自動露出のヒストグラム集計。光のにじみを加える前のHDR中間画像を1画素ずつ読み、ビンと2つの枠へ数え上げる。
 // 注意: 集計の定義の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`にあり、ここはその写しである。
+// アルファは覆いの割合であり、覆いの割合が下限以下の画素(どの色のパスも書かず背景の色が見える画素)はどの枠にも数えない。
+// 規則の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`の`覆いのある画素列から集計する`である。空を描く視点では全画素の覆いの割合が1であり、数える画素は変わらない。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import auto_exposure_luminance;
@@ -16,6 +18,9 @@ struct HistogramExtent
     uint height;
 };
 [[vk::push_constant]] HistogramExtent histogramExtent;
+
+// 数える画素の覆いの割合の下限。CPU正本`crates/blitz_engine/src/自動露出/hdr画素.rs`の`数える覆いの割合の下限`の写しであり、値の一致は`cargo xtask conform`が見る。
+static const float countedCoverageLowerBound = 0.0;
 
 static const uint threadsPerSide = 16;
 static const uint threadsPerGroup = threadsPerSide * threadsPerSide;
@@ -36,8 +41,11 @@ void computeMain(uint3 threadId : SV_DispatchThreadID, uint groupThreadIndex : S
 
     if (threadId.x < histogramExtent.width && threadId.y < histogramExtent.height)
     {
-        float3 color = hdrImage.Load(int3(int(threadId.x), int(threadId.y), 0)).rgb;
-        InterlockedAdd(groupHistogram[findHistogramSlot(binBoundaries, color)], 1);
+        float4 colorAndCoverage = hdrImage.Load(int3(int(threadId.x), int(threadId.y), 0));
+        if (colorAndCoverage.a > countedCoverageLowerBound)
+        {
+            InterlockedAdd(groupHistogram[findHistogramSlot(binBoundaries, colorAndCoverage.rgb)], 1);
+        }
     }
     GroupMemoryBarrierWithGroupSync();
 
