@@ -133,6 +133,9 @@ mod 平行投影のセル添字tests;
 #[path = "クラスタ多光源/平行投影の写像の材料の拒否tests.rs"]
 mod 平行投影の写像の材料の拒否tests;
 #[cfg(test)]
+#[path = "クラスタ多光源/平行投影の割り当ての突き合わせtests.rs"]
+mod 平行投影の割り当ての突き合わせtests;
+#[cfg(test)]
 #[path = "クラスタ多光源/平行投影の単精度の写し.rs"]
 mod 平行投影の単精度の写し;
 #[cfg(test)]
