@@ -122,6 +122,12 @@ mod 平行投影のセルの直方体tests;
 #[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
 mod 平行投影のセル添字tests;
 #[cfg(test)]
+#[path = "クラスタ多光源/平行投影の単精度の写し.rs"]
+mod 平行投影の単精度の写し;
+#[cfg(test)]
+#[path = "クラスタ多光源/平行投影の単精度の写しの一致tests.rs"]
+mod 平行投影の単精度の写しの一致tests;
+#[cfg(test)]
 #[path = "クラスタ多光源/平行投影の取りこぼしtests.rs"]
 mod 平行投影の取りこぼしtests;
 #[cfg(test)]
