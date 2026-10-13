@@ -7,7 +7,6 @@
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`「4.1 U2b の単位の分け方と契約」
 
 use crate::extent::シーンを描く矩形;
-use crate::vulkan::descriptor::共有セット束縛;
 use crate::vulkan::frame::{ジオメトリ入力, スキニング描画入力, 布描画入力, 画像とビュー, 粒子描画入力};
 use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵の画像組;
 use crate::vulkan::簡単な描き方の資源::簡単な描き方の共有のパイプライン;
@@ -15,6 +14,8 @@ use crate::vulkan::重ね描き::重ね描き描画入力;
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 use crate::映し方と描き方def::描き方と映し方の組の性質;
 use ash::vk;
+
+use super::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;
 
 /// 簡単な描き方で3Dを描き直す1つの視点の記録が読む材料。
 pub(crate) struct 簡単な描き方の視点の記録の材料<'材料> {
@@ -42,6 +43,6 @@ pub(crate) struct 簡単な描き方の視点の画像 {
 #[derive(Clone, Copy)]
 pub(crate) struct 簡単な描き方の描画対象<'材料> {
     pub(crate) ジオメトリ: &'材料 [ジオメトリ入力],
-    pub(crate) 共有: 共有セット束縛<'材料>,
+    pub(crate) 共有: 簡単な陰影の共有セット束縛<'材料>, // 照明問い合わせのセット(set3)を持たない
     pub(crate) 重みの画像の転送: &'材料 [重みの画像の転送], // 書き換えないフレームは空である。1フレームに1回だけ積む判断はグラフの持ち越しが持つ
 }

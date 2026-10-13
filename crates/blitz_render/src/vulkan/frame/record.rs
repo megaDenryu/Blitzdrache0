@@ -60,6 +60,8 @@ mod 簡単な描き方の仕上げパス;
 pub(crate) mod 簡単な描き方の視点の記録の材料def;
 #[path = "record/簡単な陰影のシーン描画パス.rs"]
 mod 簡単な陰影のシーン描画パス;
+#[path = "record/簡単な陰影の共有セット束縛def.rs"]
+pub(crate) mod 簡単な陰影の共有セット束縛def;
 #[path = "record/粒子描画パス.rs"]
 mod 粒子描画パス;
 #[path = "record/粒子更新パス.rs"]
