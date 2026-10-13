@@ -65,6 +65,11 @@ impl 開いたビューポート {
         self.文字を打っているか
     }
 
+    /// このウインドウが最後に受けた修飾キーの変化から決まる、今押している修飾キー。
+    pub(in crate::表示の据え付けdef) fn 修飾キー(&self) -> egui::Modifiers {
+        self.winit統合.egui_input().modifiers
+    }
+
     /// このウインドウへ来た OS の出来事を egui の入力へ書き留め、egui が再描画を求めたかを返す。閉じるボタンと Alt+F4 は、閉じる要求として次の実行の入力に入れる。
     pub(in crate::表示の据え付けdef) fn on出来事(&mut self, 出来事: &WindowEvent) -> bool {
         if matches!(出来事, WindowEvent::CloseRequested) {
