@@ -18,9 +18,10 @@ mod 時間再構成が読む射影の量def;
 #[path = "時間再構成/時間再構成の合成入力def.rs"]
 mod 時間再構成の合成入力def;
 
+pub use 出現領域の許容def::出現領域の許容;
 pub use 平行投影への対応def::時間再構成の計算;
+pub use 時間再構成が読む射影の量def::時間再構成が読む射影の量;
 pub use 時間再構成の合成入力def::時間再構成の合成入力;
-pub(crate) use 時間再構成が読む射影の量def::時間再構成が読む射影の量;
 
 /// 世界が宣言する時間再構成の方式。CPU正本は`blitz_engine::temporal_reconstruction::時間再構成方式`であり、
 /// コンポジションルートがその値を開いてここへ写す。

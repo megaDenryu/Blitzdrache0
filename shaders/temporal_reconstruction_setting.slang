@@ -13,15 +13,17 @@ struct TemporalReconstructionSetting
     float farClip;
     // 今のフレームの色が結果へ占める割合。正本は`crates/blitz_engine/src/時間再構成/constants.rs`。
     float currentFrameRatio;
-    // 同じ面のものだと認める奥行きの食い違いの上限。透視投影では今のフレームの奥行きへの割合、
-    // 平行投影では奥行きに依らないメートルの長さである(正本は`blitz_engine`の`平行投影の出現領域の許容`)。
-    float disocclusionTolerance;
+    // 同じ面のものだと認める奥行きの食い違いの上限のうち、今のフレームの奥行きへ掛ける割合。
+    // 上限は disocclusionDepthRatio * 今の奥行き + disocclusionLength である(正本は`blitz_engine`の`出現領域の許容`)。
+    float disocclusionDepthRatio;
     uint2 extent;
     // 履歴が有効なら1。0のフレームは履歴を1画素も混ぜず、今のフレームの色をそのまま出す。
     // 判断cの「無効化した直後の1フレーム目は今のフレームの結果をそのまま出力する」を画素段で表す値である。
     uint historyValid;
-    // 視点の映し方の番号。temporalPerspectiveProjectionかtemporalOrthographicProjectionである。
+    // 視点の映し方の番号。temporalPerspectiveProjectionかtemporalOrthographicProjectionであり、奥行きの戻し方だけを選ぶ。
     uint projectionKind;
+    // 同じ面のものだと認める奥行きの食い違いの上限のうち、奥行きに依らないメートルの長さ。透視投影では0である。
+    float disocclusionLength;
 };
 
 static const uint temporalPerspectiveProjection = 0;
@@ -62,15 +64,12 @@ bool temporalInsideScreen(float2 ndc)
     return ndc.x >= -1.0 && ndc.x <= 1.0 && ndc.y >= -1.0 && ndc.y <= 1.0;
 }
 
-// 2つの奥行きが同じ面のものだと認められるか。透視投影で割合を掛ける相手を今のフレームの側に採るのは、前のフレームの
+// 2つの奥行きが同じ面のものだと認められるか。割合を掛ける相手を今のフレームの側に採るのは、前のフレームの
 // 奥行きが写し戻しの誤差を既に含んでおり、基準に据えると許容そのものが揺れるためである。
-// 平行投影では1画素が覆う幅が奥行きに依らないため、上限は奥行きに依らない長さをそのまま使う。
+// 映し方を見ないのは、透視投影は長さが0の、平行投影は割合が0の上限としてCPUが1つの式へ揃えて渡すためである。
 // これも「認められるなら真」の向きで書く。非数の奥行きは偽へ落ちて出現領域として捨てられる。
 bool temporalSameSurface(TemporalReconstructionSetting setting, float previousViewDepth, float currentViewDepth)
 {
     float difference = abs(previousViewDepth - currentViewDepth);
-    float limit = setting.projectionKind == temporalOrthographicProjection
-        ? setting.disocclusionTolerance
-        : setting.disocclusionTolerance * currentViewDepth;
-    return difference <= limit;
+    return difference <= setting.disocclusionDepthRatio * currentViewDepth + setting.disocclusionLength;
 }
