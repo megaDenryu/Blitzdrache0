@@ -24,7 +24,7 @@ impl ApplicationHandler for アプリ {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
         // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らない。二つのウインドウの検証計画の2つ目のウインドウの出来事は、寸法の変更だけをレンダラーへ渡して終える。
-        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示を見る().ウィンドウ().id() != window_id) {
+        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示().ウィンドウ().id() != window_id) {
             self.メインでないウインドウの出来事を受ける(event_loop, window_id, &event);
             return;
         }
@@ -40,7 +40,7 @@ impl ApplicationHandler for アプリ {
             WindowEvent::RedrawRequested => self.一フレーム実行する(event_loop),
             WindowEvent::Resized(_) => {
                 if let Some(据え付け) = &mut self.据え付け {
-                    据え付け.表示を借りる().提示寸法の変更を通知する();
+                    据え付け.表示mut().提示寸法の変更を通知する();
                 }
             }
             WindowEvent::CloseRequested => event_loop.exit(),
@@ -50,7 +50,7 @@ impl ApplicationHandler for アプリ {
 
     fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
         if let Some(据え付け) = &self.据え付け {
-            据え付け.表示を見る().ウィンドウ().request_redraw();
+            据え付け.表示().ウィンドウ().request_redraw();
         }
     }
 }
