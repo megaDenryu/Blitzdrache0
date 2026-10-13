@@ -7,6 +7,8 @@ mod conversions;
 mod sky;
 #[path = "error/uiテクスチャの部分の書き換え.rs"]
 mod uiテクスチャの部分の書き換え;
+#[path = "error/ウインドウの描画先error.rs"]
+mod ウインドウの描画先error;
 #[path = "error/シーンの差し替え.rs"]
 mod シーンの差し替え;
 #[path = "error/テクスチャ形式error.rs"]
@@ -38,6 +40,7 @@ pub use cascade::多段Error;
 pub use cloth::布Error;
 pub use sky::空Error;
 pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えError;
+pub use ウインドウの描画先error::ウインドウの描画先Error;
 pub use シーンの差し替え::シーンの書き換えError;
 pub use テクスチャ形式error::テクスチャ形式Error;
 pub use デバイス要件error::{ディスクリプタ索引機能項目, デバイス要件Error};

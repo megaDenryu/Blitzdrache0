@@ -95,7 +95,7 @@ impl シーンの描画寸法の中間画像 {
     }
 }
 
-impl crate::renderer::破棄を待つ資源 for シーンの描画寸法の中間画像 {
+impl crate::renderer::視点ごとの描画資源の表def::破棄を待つ資源 for シーンの描画寸法の中間画像 {
     fn 破棄する(&self, device: &crate::vulkan::gpuデバイス::GPUデバイス) {
         シーンの描画寸法の中間画像::破棄する(self, device);
     }

@@ -1,11 +1,8 @@
-//! コマンド送信と提示へ渡す同期入力をまとめる。
-
-use ash::vk;
+//! 1つの視点の記録へ渡す描画対象入力と任意描画入力をまとめる。送信と提示へ渡す材料は`送信と提示の材料def`にある。
 
 use super::{
     ジオメトリ入力, スキニング描画入力, 光のにじみ描画入力, 共有セット束縛, 布描画入力, 明るさの圧縮描画入力, 点光源の影の描画発行, 点光源の影の束縛, 空中遠近合成描画入力, 空描画入力, 粒子描画入力, 距離区分別のシャドウ入力
 };
-use crate::vulkan::swapchain::スワップチェーン画像添字;
 use crate::vulkan::クラスタ選別の資源::クラスタ選別の描画入力;
 use crate::vulkan::合成深度の注入::合成深度の注入入力;
 use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の描画入力;
@@ -15,13 +12,6 @@ use crate::vulkan::点光源の影の描画計画::点光源の影の描画計�
 use crate::vulkan::自動露出の資源::自動露出描画入力;
 use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
-
-pub(crate) struct 提示先<'a> {
-    pub(crate) loader: &'a ash::khr::swapchain::Device,
-    pub(crate) swapchain: vk::SwapchainKHR,
-    pub(crate) 画像添字: スワップチェーン画像添字,
-    pub(crate) 提示id: Option<u64>, // 実表示時刻を計測しているときだけ`Some`。提示に付ける単調増加のID
-}
 
 /// 距離区分のパスへ布を積むかの判断は`影のキャスター`が兼ねる(布は可視個体の選別を通らないため、作業領域の
 /// 側では外せない)。`共有`はset0とset3を束縛し、シーンパスとシャドウパスの各局面が自分のパイプラインレイアウト
@@ -72,10 +62,4 @@ pub(crate) struct 任意描画入力<'a> {
     pub(crate) 時間再構成の合成入力: Option<合成入力の注入入力>,
     pub(crate) 合成深度の注入: Option<合成深度の注入入力>,
     pub(crate) 重ね描き: Option<&'a crate::vulkan::重ね描き::重ね描き描画入力>,
-}
-
-pub(crate) struct 同期入力 {
-    pub(crate) 取得セマフォ: vk::Semaphore,
-    pub(crate) 提示セマフォ: vk::Semaphore,
-    pub(crate) 描画完了フェンス: vk::Fence,
 }

@@ -98,7 +98,7 @@ impl 束の可視ID列 {
     }
 }
 
-impl crate::renderer::破棄を待つ資源 for 束の可視ID列 {
+impl crate::renderer::視点ごとの描画資源の表def::破棄を待つ資源 for 束の可視ID列 {
     fn 破棄する(&self, device: &GPUデバイス) {
         束の可視ID列::破棄する(self, device);
     }

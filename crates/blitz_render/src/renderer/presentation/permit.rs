@@ -6,7 +6,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::renderer::提示資源::{提示画像組, 提示資源};
-use crate::vulkan::frame::取得結果;
+use crate::vulkan::frame::{取得結果, 提示する画像};
 use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
@@ -89,5 +89,16 @@ impl 取得済み提示 {
 
     pub(in crate::renderer) fn 画像組(&self) -> &提示画像組 {
         &self.画像組
+    }
+
+    /// この画像を送信と提示へ渡す材料にする。`提示id`は実表示時刻を計測するウインドウだけが持つ。
+    pub(in crate::renderer) fn to提示する画像(&self, 提示id: Option<u64>) -> 提示する画像 {
+        提示する画像 {
+            swapchain: self.swapchain,
+            画像添字: self.画像添字,
+            取得セマフォ: self.取得セマフォ,
+            提示セマフォ: self.提示セマフォ,
+            提示id,
+        }
     }
 }

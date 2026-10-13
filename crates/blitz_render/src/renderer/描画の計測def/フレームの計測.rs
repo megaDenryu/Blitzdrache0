@@ -10,10 +10,12 @@ use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::パス別gpu計測::パスのクエリの対応;
 
 impl 描画の計測 {
-    /// 前の表示を待って実表示時刻を記録し、CPU区間の計測が有効なら時計を刻み始める。
+    /// 前の表示を待って実表示時刻を記録し、CPU区間の計測が有効なら時計を刻み始める。実表示時刻を計るのはメインのウインドウだけであり、メインのウインドウを描かないフレームは`None`を受けて前の表示を待たない。
     /// 注意: CPU区間時計は前の表示を待った後に刻み始める。前の表示を待って止まった時間はCPU区間の表に現れず、観測ごとの停止時間msに残る。
-    pub(in crate::renderer) fn try_前の表示を待ってcpu区間時計を始める(&mut self, swapchain: vk::SwapchainKHR) -> Result<Option<CPU区間時計>, レンダラーError> {
-        self.実表示計測.try_表示を待って記録する(swapchain)?;
+    pub(in crate::renderer) fn try_前の表示を待ってcpu区間時計を始める(&mut self, メインのスワップチェーン: Option<vk::SwapchainKHR>) -> Result<Option<CPU区間時計>, レンダラーError> {
+        if let Some(swapchain) = メインのスワップチェーン {
+            self.実表示計測.try_表示を待って記録する(swapchain)?;
+        }
         Ok(self.cpu区間計測.as_ref().map(|_| CPU区間時計::開始する()))
     }
 

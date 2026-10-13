@@ -8,12 +8,14 @@
 use std::ops::ControlFlow;
 
 use super::presentation::{取得済み提示, 描画の始まりに行うこと, 描画許可, 提示};
+use super::提示資源::退役した提示資源;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法, 非ゼロ寸法};
 use crate::ui描画データ::UI描画データ;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuの装置::GPUの装置;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::sync::{フレームスロット添字, 取得同期};
@@ -46,7 +48,7 @@ impl ウインドウの描画先 {
                 uiの頂点: UIジオメトリバッファ::new(),
             }),
             Err(誤り) => {
-                提示.破棄する(装置);
+                提示.破棄する(装置.device(), 装置.swapchain_loader());
                 描画面.破棄する();
                 Err(誤り)
             }
@@ -90,8 +92,8 @@ impl ウインドウの描画先 {
         self.提示.画像形式()
     }
 
-    /// 前提: 呼び出し元はGPUの全作業の完了を待ってから呼ぶ(古いスワップチェーンを破棄するため)。
-    pub(in crate::renderer) fn try_作り直す(&mut self, 装置: &GPUの装置, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーError> {
+    /// スワップチェーンを要求寸法で作り直し、退役させた古いスワップチェーンと提示同期を返す。GPUの全作業の完了は待たない。呼び出し元は返した資源を破棄待ちの列へ預ける。
+    pub(in crate::renderer) fn try_作り直す(&mut self, 装置: &GPUの装置, 要求寸法: 非ゼロ寸法) -> Result<退役した提示資源, レンダラーError> {
         self.提示.try_作り直す(装置, &self.描画面, 要求寸法)
     }
 
@@ -108,11 +110,11 @@ impl ウインドウの描画先 {
     }
 
     /// UIの頂点・取得セマフォ・スワップチェーンと提示同期・描画面の順に破棄する。描画面はそこから作ったスワップチェーンより後に破棄する。
-    /// 前提: 呼び出し元はGPUの全作業の完了を待っている。装置の論理デバイスとinstanceはまだ破棄していない。
-    pub(in crate::renderer) fn 破棄する(&self, 装置: &GPUの装置) {
-        self.uiの頂点.破棄する(装置.device());
-        self.取得同期.破棄する(装置.device());
-        self.提示.破棄する(装置);
+    /// 前提: 呼び出し元は、このウインドウの描画先を使った送信と提示がGPUで終わったことを保証する(全作業の完了待ちか、破棄待ちの列の提示の回数による)。装置の論理デバイスとinstanceはまだ破棄していない。
+    pub(in crate::renderer) fn 破棄する(&self, device: &GPUデバイス, swapchain_loader: &ash::khr::swapchain::Device) {
+        self.uiの頂点.破棄する(device);
+        self.取得同期.破棄する(device);
+        self.提示.破棄する(device, swapchain_loader);
         self.描画面.破棄する();
     }
 }

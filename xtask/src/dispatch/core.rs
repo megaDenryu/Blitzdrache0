@@ -14,7 +14,7 @@ pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &
         "graphite-check" => Some(graphiteの生成物の照合::生成物を宣言から生成し直した結果と照合する()),
         "design-verify" => Some(設計の検証::check設計の命題()),
         "type-metrics" => Some(型の分量::型ごとの分量を計測する()),
-        "smoke" => Some(smoke::スモークを実行する()),
+        "smoke" => Some(smoke::スモークを実行する(引数一覧)),
         "render-digest" => Some(描画の出力の照合::描画の出力の基準の表を書き出すか照合する(引数一覧)),
         "clean-build-cache" => Some(verify::ビルドの中間データを掃除する(引数一覧)),
         "menu" => Some(menu::対話メニューを起動する()),

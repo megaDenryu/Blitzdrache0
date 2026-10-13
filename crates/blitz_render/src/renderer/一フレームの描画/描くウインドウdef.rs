@@ -1,0 +1,33 @@
+//! そのフレームに描くウインドウの3つの段階の値。番号を確かめた予定・描画を始めて視点の矩形を確定したウインドウ・提示画像を取得できたウインドウであり、3Dの描画の工程はこの順に値を移していく。
+//! 段階ごとに型を分けるのは、矩形を確定していないウインドウを記録へ渡す呼び出しや、画像を取得していないウインドウを提示へ渡す呼び出しを、型の上で書けなくするためである。
+//! 取得できたウインドウの描く視点を描く順に返す`iter描く視点`もここが持つ。視点の材料と記録の材料は、どちらもこの順に並ぶ。
+
+use super::super::presentation::取得済み提示;
+use super::super::ウインドウの描画先の表def::ウインドウの在りか;
+use super::描く視点の確定::描く視点;
+use crate::フレーム描画入力def::{フレーム描画入力, 視点ごとの入力};
+
+/// 番号を確かめた、描く予定の1つのウインドウ。`入力の順番`はフレーム描画入力のウインドウの順番であり、0がメインのウインドウである。
+pub(in crate::renderer) struct 描くウインドウの予定 {
+    pub(in crate::renderer) 在りか: ウインドウの在りか,
+    pub(in crate::renderer) 入力の順番: usize,
+    pub(in crate::renderer) 視点の位置一覧: Vec<usize>,
+}
+
+/// 描画を始め、視点の矩形を確定した1つのウインドウ。
+pub(in crate::renderer) struct 描くウインドウ {
+    pub(in crate::renderer) 在りか: ウインドウの在りか,
+    pub(in crate::renderer) 入力の順番: usize,
+    pub(in crate::renderer) 描く視点一覧: Vec<描く視点>,
+}
+
+/// 提示画像を取得できた1つのウインドウ。
+pub(in crate::renderer) struct 取得したウインドウ {
+    pub(in crate::renderer) ウインドウ: 描くウインドウ,
+    pub(in crate::renderer) 取得済み: 取得済み提示,
+}
+
+/// 取得できたウインドウの順に、ウインドウごとの描く順で、視点の入力と描く視点の組を返す。
+pub(in crate::renderer) fn iter描く視点<'b, 'a>(入力: &'b フレーム描画入力<'a>, 取得一覧: &'b [取得したウインドウ]) -> impl Iterator<Item = (&'b 視点ごとの入力<'a>, &'b 描く視点)> {
+    取得一覧.iter().flat_map(move |取得| 入力.ウインドウの視点の並び(取得.ウインドウ.入力の順番).iter().zip(&取得.ウインドウ.描く視点一覧))
+}
