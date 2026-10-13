@@ -92,22 +92,6 @@ impl 描き方ごとの視点の資源 {
             Self::簡単な描き方(_) => {}
         }
     }
-
-    /// 完全な描き方の資源なら、その資源。
-    pub(in crate::renderer) fn as完全な描き方(&self) -> Option<&視点ごとの描画資源> {
-        match self {
-            Self::完全な描き方(資源) => Some(資源),
-            Self::簡単な描き方(_) => None,
-        }
-    }
-
-    /// 完全な描き方の資源なら、その書き換えのための参照。
-    pub(in crate::renderer) fn as完全な描き方mut(&mut self) -> Option<&mut 視点ごとの描画資源> {
-        match self {
-            Self::完全な描き方(資源) => Some(資源),
-            Self::簡単な描き方(_) => None,
-        }
-    }
 }
 
 impl 破棄を待つ資源 for 描き方ごとの中間画像 {
