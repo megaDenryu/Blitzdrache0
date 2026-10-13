@@ -18,9 +18,9 @@ pub(in crate::vulkan::frame::record) enum 提示画像の消去 {
 }
 
 impl 提示画像の消去 {
-    /// そのウインドウで先頭に描く視点かから、提示画像の消去の扱いを決める。
-    pub(in crate::vulkan::frame::record) fn fromウインドウの先頭か(ウインドウの先頭か: bool) -> Self {
-        if ウインドウの先頭か { Self::全面を黒で消去する } else { Self::前の視点の絵を残す }
+    /// 1つのウインドウの視点を描く順に並べたときの、視点ごとの提示画像の消去の扱い。先頭の視点だけが全面を黒で消去し、2つ目からの視点は前の視点の絵を残す。
+    pub(in crate::vulkan::frame::record) fn iter視点を描く順() -> impl Iterator<Item = Self> {
+        std::iter::once(Self::全面を黒で消去する).chain(std::iter::repeat(Self::前の視点の絵を残す))
     }
 }
 

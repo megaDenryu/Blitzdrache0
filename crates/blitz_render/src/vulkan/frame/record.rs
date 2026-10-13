@@ -40,6 +40,8 @@ mod 影の描画;
 mod 影の描画パス;
 #[path = "record/描き方と映し方の組def.rs"]
 pub(crate) mod 描き方と映し方の組def;
+#[path = "record/提示画像と視点の深度def.rs"]
+mod 提示画像と視点の深度def;
 #[path = "record/提示画像の黒での消去パス.rs"]
 mod 提示画像の黒での消去パス;
 #[path = "record/明るさの圧縮パス.rs"]
