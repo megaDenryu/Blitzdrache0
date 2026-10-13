@@ -18,8 +18,6 @@ mod 時間再構成の工程;
 mod 点光源の影の工程;
 #[path = "stages/空の工程.rs"]
 mod 空の工程;
-#[path = "stages/粒子の工程.rs"]
-mod 粒子の工程;
 #[path = "stages/間接照明の工程.rs"]
 mod 間接照明の工程;
 
@@ -29,7 +27,6 @@ pub(super) use 影の工程::影を積む;
 pub(super) use 時間再構成の工程::時間再構成を積む;
 pub(super) use 点光源の影の工程::点光源の影を積む;
 pub(super) use 空の工程::{空を積む, 空パスがベイク済み画像を参照するか};
-pub(super) use 粒子の工程::粒子を積む;
 pub(super) use 間接照明の工程::{遠方環境の消費画像, 間接照明を積む};
 
 use crate::vulkan::frame::record::{シーン描画パス, スキニング処理パス, 布のパス};

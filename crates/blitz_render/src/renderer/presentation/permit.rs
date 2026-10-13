@@ -71,22 +71,6 @@ pub(in crate::renderer) struct 取得済み提示 {
 }
 
 impl 取得済み提示 {
-    pub(in crate::renderer) fn 画像添字(&self) -> スワップチェーン画像添字 {
-        self.画像添字
-    }
-
-    pub(in crate::renderer) fn スワップチェーン(&self) -> vk::SwapchainKHR {
-        self.swapchain
-    }
-
-    pub(in crate::renderer) fn 取得セマフォ(&self) -> vk::Semaphore {
-        self.取得セマフォ
-    }
-
-    pub(in crate::renderer) fn 提示セマフォ(&self) -> vk::Semaphore {
-        self.提示セマフォ
-    }
-
     pub(in crate::renderer) fn 画像組(&self) -> &提示画像組 {
         &self.画像組
     }

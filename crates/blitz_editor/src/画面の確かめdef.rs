@@ -17,9 +17,10 @@ mod 通しの確かめdef;
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::自動露出::自動露出の観測;
-use blitz_render::{シーンを描く矩形, 読み戻し画像};
+use blitz_display::表示の据え付けdef::表示の据え付け;
+use blitz_render::{シーンを描く矩形, レンダラーError};
 
+use crate::シーンビューdef::シーンを描いたResult;
 use crate::再描画の予定def::自動露出の収束を待つ時間;
 use crate::起動の指定def::画面の確かめの計画;
 use 提示画像の画素の判定::提示画像の画素の判定の観測結果;
@@ -96,14 +97,15 @@ impl 画面の確かめ {
         }
     }
 
-    /// 3Dを描いた後に読み戻した自動露出の観測を、起動からの経過時間と並べて記録する。
-    pub(crate) fn 自動露出の観測を足す(&mut self, 観測: &自動露出の観測, 今: Instant) {
-        self.一次計測.観測を足す(観測, 今.saturating_duration_since(self.始めた時刻));
-    }
-
-    /// 最後の描画で読み戻した提示画像と、その描画でシーンを描いた矩形の画素を数える。
-    pub(crate) fn 提示画像を判定する(&mut self, 画像: &読み戻し画像, 矩形: シーンを描く矩形) {
-        self.画素の判定 = Some(提示画像の画素の判定の観測結果::from読み戻した画像(画像, 矩形));
+    /// 3Dを描いた後に、表示の据え付けの既定の視点から自動露出の観測を読み戻して起動からの経過時間と並べて記録し、読み戻した提示画像があれば、その画像と既定の視点のシーンビューを描いた矩形の画素を数える。
+    pub(crate) fn try_描いた後に観測を足して提示画像を判定する(&mut self, 表示: &表示の据え付け, 結果: &シーンを描いたResult, 矩形: シーンを描く矩形, 今: Instant) -> Result<(), レンダラーError> {
+        if let Some(観測) = 表示.レンダラー().try_自動露出の観測を読み戻す(表示.既定の視点())? {
+            self.一次計測.観測を足す(&観測, 今.saturating_duration_since(self.始めた時刻));
+        }
+        if let Some(画像) = 結果.読み戻した提示画像() {
+            self.画素の判定 = Some(提示画像の画素の判定の観測結果::from読み戻した画像(画像, 矩形));
+        }
+        Ok(())
     }
 
     /// 描画を1回数え、計画の回数を描き終えたなら結果を返す。描き終えていなければ無い。

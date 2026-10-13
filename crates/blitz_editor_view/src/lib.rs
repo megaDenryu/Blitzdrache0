@@ -15,18 +15,22 @@ mod お知らせdef;
 mod お知らせの帯def;
 #[path = "ウィンドウの題名def.rs"]
 mod ウィンドウの題名def;
+#[path = "エディターのパネルの並べ方def.rs"]
+mod エディターのパネルの並べ方def;
 #[path = "エディターの操作の一覧.rs"]
 mod エディターの操作の一覧;
 #[path = "エディターの操作の宣言def.rs"]
 mod エディターの操作の宣言def;
-#[path = "エディターのパネルの並べ方def.rs"]
-mod エディターのパネルの並べ方def;
 #[path = "エディターの画面def.rs"]
 mod エディターの画面def;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
 #[path = "シーンビュー欄の前回の状態def.rs"]
 mod シーンビュー欄の前回の状態def;
+#[path = "パネルの操作def.rs"]
+mod パネルの操作def;
+#[path = "パネルの番号def.rs"]
+mod パネルの番号def;
 #[path = "ファイルの操作def.rs"]
 mod ファイルの操作def;
 #[path = "ファイルの選び方def.rs"]
@@ -35,14 +39,10 @@ mod ファイルの選び方def;
 mod ファイルの開閉def;
 #[path = "メニューの見出しdef.rs"]
 mod メニューの見出しdef;
-#[path = "履歴の操作def.rs"]
-mod 履歴の操作def;
-#[path = "パネルの操作def.rs"]
-mod パネルの操作def;
-#[path = "パネルの番号def.rs"]
-mod パネルの番号def;
 #[path = "並べ方の見本def.rs"]
 mod 並べ方の見本def;
+#[path = "履歴の操作def.rs"]
+mod 履歴の操作def;
 #[path = "押された順の画面から求めた操作の列def.rs"]
 mod 押された順の画面から求めた操作の列def;
 #[path = "押せる条件def.rs"]
@@ -95,19 +95,19 @@ pub use 道具の操作の表示def::道具の操作の表示;
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせの帯def::お知らせの帯;
 pub use ウィンドウの題名def::ウィンドウの題名;
+pub use エディターのパネルの並べ方def::{エディターのパネルの並べ方, 見本が置いたシーンビュー};
 pub use エディターの操作の一覧::エディターの操作の一覧;
 pub use エディターの操作の宣言def::エディターの操作の宣言;
 pub use エディターの画面def::{エディターの画面, 借りた資源で描く画面, 画面の操作};
 pub use シーンビューが受け取りうる入力def::シーンビューが受け取りうる入力;
 pub use シーンビュー欄の前回の状態def::シーンビュー欄の前回の状態;
+pub use パネルの操作def::パネルの操作;
+pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
 pub use ファイルの操作def::ファイルの操作;
 pub use ファイルの選び方def::{ダイアログへの決め打ちの答え, ファイルの選び方, 未保存のファイルを手放す前の答え};
 pub use ファイルの開閉def::{ファイルの操作Error, ファイルの操作Result, ファイルの開閉};
 pub use メニューの見出しdef::メニューの見出し;
-pub use パネルの操作def::パネルの操作;
-pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
 pub use 並べ方の見本def::並べ方の見本;
-pub use エディターのパネルの並べ方def::{エディターのパネルの並べ方, 見本が置いたシーンビュー};
 pub use 履歴の操作def::履歴の操作;
 pub use 押せる条件def::押せる条件;
 pub use 操作の表示に使う値def::操作の表示に使う値;

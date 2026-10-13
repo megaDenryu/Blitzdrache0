@@ -19,10 +19,6 @@ impl 視点ごとの描画資源の番号 {
         Self { 位置, 世代 }
     }
 
-    pub(in crate::renderer) fn 位置(&self) -> usize {
-        self.位置
-    }
-
     /// 番号で指す位置の並びへ渡す、位置と世代の値。
     pub(in crate::renderer) fn to位置と世代(&self) -> 位置と世代 {
         位置と世代 { 位置: self.位置, 世代: self.世代 }

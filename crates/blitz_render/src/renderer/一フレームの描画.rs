@@ -115,7 +115,7 @@ impl レンダラー {
             ControlFlow::Break(理由) => return Ok(ControlFlow::Break(理由)),
         };
         let mut 準備 = prepare::try_実行する(self, &入力, &描く一覧, 準備)?;
-        let 取得一覧 = match acquire::try_ウインドウごとに取得する(self, 描く一覧, 準備.スロット資源.スロット, 準備.cpu区間時計.as_mut(), 読み戻し要求)? {
+        let 取得一覧 = match acquire::try_ウインドウごとに取得する(&mut self.ウインドウの描画先の表, &self.装置, 描く一覧, 準備.スロット資源.スロット, 準備.cpu区間時計.as_mut(), 読み戻し要求)? {
             ControlFlow::Continue(一覧) => 一覧,
             ControlFlow::Break(理由) => return Ok(ControlFlow::Break(理由)),
         };

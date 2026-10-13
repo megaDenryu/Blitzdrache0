@@ -60,13 +60,13 @@ impl 視点ごとの描画資源の表 {
 
     /// 番号が指す視点を表から外して破棄待ちの列へ預け、その位置の世代を進める。
     pub(in crate::renderer) fn try_外して破棄待ちへ預ける(&mut self, 番号: 視点ごとの描画資源の番号) -> Result<(), 視点ごとの描画資源Error> {
-        self.破棄待ち.視点を預ける(self.位置の並び.try_外す(番号.to位置と世代()).map_err(to古い番号Error)?);
+        self.破棄待ち.視点を預ける(self.位置の並び.try_外す(番号.to位置と世代()).map_err(to古い番号error)?);
         Ok(())
     }
 
     /// 番号の世代が表のその位置の世代と同じで、その位置に視点があるときだけ位置を返す。
     pub(in crate::renderer) fn try_位置(&self, 番号: &視点ごとの描画資源の番号) -> Result<usize, 視点ごとの描画資源Error> {
-        self.位置の並び.try_位置(番号.to位置と世代()).map_err(to古い番号Error)
+        self.位置の並び.try_位置(番号.to位置と世代()).map_err(to古い番号error)
     }
 
     pub(in crate::renderer) fn try_参照する(&self, 番号: &視点ごとの描画資源の番号) -> Result<&視点ごとの描画資源, 視点ごとの描画資源Error> {
@@ -132,7 +132,7 @@ impl 視点ごとの描画資源の表 {
     }
 }
 
-fn to古い番号Error(古い: 古い番号) -> 視点ごとの描画資源Error {
+fn to古い番号error(古い: 古い番号) -> 視点ごとの描画資源Error {
     視点ごとの描画資源Error::古い番号 {
         位置: 古い.位置,
         番号の世代: 古い.番号の世代,

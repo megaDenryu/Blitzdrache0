@@ -8,10 +8,10 @@ use super::super::フレームの見え方の描画入力;
 use super::{天空の見え方, 描画ごとの見え方の手順の世代};
 
 use crate::{カメラ相対フレームの視点, 太陽天頂区間の上書き, 焼き上げの判定, 焼き上げ入力の組, 確定を待つ焼き上げの判断, 空中遠近更新判定, 露出倍率, 露出倍率Error};
-use blitz_render::大気のベイク済み画像の入力::空中遠近の入力;
 use blitz_engine::sky::空中遠近キー;
 use blitz_engine::time::世界時刻;
 use blitz_math::秒;
+use blitz_render::大気のベイク済み画像の入力::空中遠近の入力;
 
 impl 天空の見え方 {
     pub(super) fn set時刻(&mut self, 手順: 描画ごとの見え方の手順の世代, 時刻: 世界時刻) {

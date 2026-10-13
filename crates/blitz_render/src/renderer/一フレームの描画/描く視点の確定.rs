@@ -45,12 +45,12 @@ impl レンダラー {
         &mut self, 在りか: ウインドウの在りか, 視点の並び: &[視点ごとの入力<'_>], 位置一覧: &[usize]
     ) -> Result<ControlFlow<見送り理由, Vec<描く視点>>, レンダラーError> {
         if 視点の並び.is_empty() {
-            self.描画先mut(在りか).揃わない描画の連続を断つ();
+            self.ウインドウの描画先の表.描画先mut(在りか).揃わない描画の連続を断つ();
         }
         let mut 描く視点一覧 = Vec::with_capacity(位置一覧.len());
         for (視点, 位置) in 視点の並び.iter().zip(位置一覧) {
-            let 確定の結末 = 視点.視点().寸法を決めたシーンを描く場所().try_矩形を確定する(self.描画先(在りか).寸法(), &self.フレーム構成)?;
-            let 矩形 = match self.描画先mut(在りか).try_onシーンを描く矩形の確定(確定の結末)? {
+            let 確定の結末 = 視点.視点().寸法を決めたシーンを描く場所().try_矩形を確定する(self.ウインドウの描画先の表.描画先(在りか).寸法(), &self.フレーム構成)?;
+            let 矩形 = match self.ウインドウの描画先の表.描画先mut(在りか).try_onシーンを描く矩形の確定(確定の結末)? {
                 ControlFlow::Continue(矩形) => 矩形,
                 ControlFlow::Break(理由) => return Ok(ControlFlow::Break(理由)),
             };

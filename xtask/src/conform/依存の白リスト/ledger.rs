@@ -180,8 +180,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_render",
             "blitz_scene_conversion",
             "sengen_egui", // 日本語フォントの候補を表示の据え付けへ渡す。共有の層の行へは書かない
-            "serde",      // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
-            "serde_json", // 利用者ごとの設定のファイルの形
+            "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",  // 利用者ごとの設定のファイルの形
             "thiserror",
             "winit",
         ],

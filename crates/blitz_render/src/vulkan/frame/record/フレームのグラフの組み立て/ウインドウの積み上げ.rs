@@ -6,7 +6,6 @@ use super::composition;
 use super::フレームに1回のパスの持ち越しdef::フレームに1回のパスの持ち越し;
 use super::共有の前段::共有の前段;
 use super::基本画像;
-use super::読み戻しの工程;
 use super::読み戻しの工程::先頭の視点の読み戻し元;
 use crate::vulkan::frame::描画方式;
 use crate::vulkan::graph;
@@ -44,7 +43,7 @@ impl<'材料> ウインドウの積み方<'材料, '_> {
                 }
                 フレームの処理位置::読み戻し => {
                     if let (true, Some(元)) = (self.読み戻すか, &読み戻し元) {
-                        読み戻しの工程::読み戻しを積む(グラフ, self.描画方式, 元);
+                        元.読み戻しを積む(グラフ, self.描画方式);
                     }
                 }
                 フレームの処理位置::スキニング
