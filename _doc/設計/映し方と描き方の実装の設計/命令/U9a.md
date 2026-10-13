@@ -13,6 +13,7 @@
 ## 触ってよい範囲
 
 - `crates/blitz_render/src/時間再構成/` と `crates/blitz_render/src/vulkan/時間再構成の資源def/`(即時定数・描画入力の作り方)
+- 時間再構成の CPU の正本 `crates/blitz_engine/src/時間再構成/`(`出現領域の相対許容def.rs`・`ビュー空間の奥行きdef.rs`・`履歴の採否def.rs` など)。透視投影の `出現領域の相対許容` は残し、平行投影の許容は別の型にする。`履歴を採るか判定する` の署名は変えない(`blitz_app` の時間再構成の合成入力の注入が使う)
 - `shaders/temporal_reconstruction_setting.slang` と、それを使う時間再構成のシェーダー
 - 即時定数の並びの CPU の正本とシェーダーの写しの照合の台帳(`xtask/src/conform/` の該当する表)
 - 平行投影の深度と奥行きの往復は、大佐が `crates/blitz_math/src/frame/平行投影の量def.rs` に足した(`奥行きを復元する`・`深度へ写す`)。`blitz_math` は書き換えず、足りない量が要れば大佐へ知らせる
