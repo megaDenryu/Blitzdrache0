@@ -8,7 +8,7 @@
 
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::残しておく3dの絵def::残しておいた絵の有無;
-use crate::フレーム描画入力def::{フレーム描画入力, 視点の3Dの絵の選択};
+use crate::フレーム描画入力def::視点の3Dの絵の選択;
 use crate::映し方と描き方def::描き方と映し方の組の性質;
 
 /// 残しておく絵への書き込みとは、3Dを描き直す視点が、明るさの圧縮の後の色と深度を残しておく3Dの絵へ写すかの区別のことである。
@@ -29,14 +29,15 @@ pub(in crate::renderer) enum この描画での3Dの絵 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) enum 残しておいた絵を使えるフレームか {
     使える,
-    使えない,                             // 読み戻すフレーム。どの視点も描き直す
+    どの視点でも使えない,                 // 読み戻すフレーム
     共有の焼き上げに依る視点では使えない, // 読み戻さず、共有の焼き上げを焼き直すフレーム
 }
 
 impl 残しておいた絵を使えるフレームか {
-    pub(in crate::renderer) fn from入力と読み戻し要求(入力: &フレーム描画入力<'_>, 読み戻し要求: Option<読み戻し対象>) -> Self {
-        match (読み戻し要求, 入力.共有の焼き上げを焼き直すか()) {
-            (Some(_), true | false) => Self::使えない,
+    /// そのフレームの読み戻し要求と、全視点で共有する焼き上げを焼き直すかから作る。読み戻すなら焼き直すかによらずどの視点でも使えない。
+    pub(in crate::renderer) fn from読み戻し要求と焼き直すか(読み戻し要求: Option<読み戻し対象>, 共有の焼き上げを焼き直すか: bool) -> Self {
+        match (読み戻し要求, 共有の焼き上げを焼き直すか) {
+            (Some(_), true | false) => Self::どの視点でも使えない,
             (None, true) => Self::共有の焼き上げに依る視点では使えない,
             (None, false) => Self::使える,
         }
@@ -46,7 +47,7 @@ impl 残しておいた絵を使えるフレームか {
     fn 使えるか(self, 組の性質: 描き方と映し方の組の性質) -> bool {
         match self {
             Self::使える => true,
-            Self::使えない => false,
+            Self::どの視点でも使えない => false,
             Self::共有の焼き上げに依る視点では使えない => !組の性質.共有の焼き上げに依るか(),
         }
     }

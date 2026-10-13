@@ -56,7 +56,7 @@ impl レンダラー {
     ) -> Result<ControlFlow<見送り理由, Vec<描くウインドウ>>, レンダラーError> {
         let mut 描く一覧 = Vec::with_capacity(予定一覧.len());
         let mut 最初の見送り理由 = None;
-        let フレーム = 残しておいた絵を使えるフレームか::from入力と読み戻し要求(入力, 読み戻し要求);
+        let フレーム = 残しておいた絵を使えるフレームか::from読み戻し要求と焼き直すか(読み戻し要求, 入力.共有の焼き上げを焼き直すか());
         for 予定 in 予定一覧 {
             match self.try_ウインドウの視点の矩形を確定する(予定.在りか, 入力.ウインドウの視点の並び(予定.入力の順番), &予定.視点の位置一覧, フレーム)? {
                 ControlFlow::Break(理由) if 予定.在りか == ウインドウの在りか::メイン && 読み戻し要求.is_some() => return Ok(ControlFlow::Break(理由)),
