@@ -11,7 +11,9 @@
 
 use ash::vk;
 
+use crate::error::フレーム入力不一致Error;
 use crate::extent::提示の寸法とシーンを描く矩形;
+use crate::映し方と描き方def::描き方Kind;
 
 /// 読み戻しの対象。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,6 +43,18 @@ impl 読み戻し対象 {
         match self {
             Self::提示画像 => 寸法.提示の寸法().to_vulkanの範囲(),
             Self::圧縮前のHDR | Self::最終深度 | Self::局所可視度 | Self::動きベクトル | Self::今のフレームの色 => 寸法.シーンの描画寸法().to_vulkanの範囲(),
+        }
+    }
+
+    /// 読み戻す視点の描き方がこの対象を持つかを確かめる。簡単な描き方の視点は、仕上げが書いた提示画像のほかに読み戻せる画像を持たない(設計の文書 2.4)。
+    /// 読み戻しを要求した入力を受けた時点で確かめるのは、フレームのグラフが積めない読み戻しを、読み戻しバッファの古い中身のまま成功として開かないためである。
+    pub(crate) fn check描き方で読み戻せるか(self, 描き方: 描き方Kind) -> Result<(), フレーム入力不一致Error> {
+        match 描き方 {
+            描き方Kind::完全な描き方 => Ok(()),
+            描き方Kind::簡単な描き方 => match self {
+                Self::提示画像 => Ok(()),
+                Self::圧縮前のHDR | Self::最終深度 | Self::局所可視度 | Self::動きベクトル | Self::今のフレームの色 => Err(フレーム入力不一致Error::簡単な描き方の視点で提示画像以外を読み戻す),
+            },
         }
     }
 
