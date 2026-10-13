@@ -6,3 +6,9 @@ linker = "rust-lld"
 # 開発ツールの唯一の入口。cargo xtask で一覧表示
 [alias]
 xtask = "run -p xtask --"
+
+# git の依存(private の sengen_egui など)を、cargo の組み込みの取得でなく git コマンドで取る。
+# 利用者の git の設定が、個人のアカウントのリポジトリ(https://github.com/megaDenryu/)に限って gh の認証を使う形をとっており、
+# URL の途中までを見るこの設定を git コマンドなら読めるためである。
+[net]
+git-fetch-with-cli = true
