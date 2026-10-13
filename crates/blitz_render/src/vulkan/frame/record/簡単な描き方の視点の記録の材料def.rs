@@ -17,7 +17,6 @@ use crate::映し方と描き方def::描き方と映し方の組の性質;
 use ash::vk;
 
 /// 簡単な描き方で3Dを描き直す1つの視点の記録が読む材料。
-#[expect(dead_code, reason = "U2b1c が組む")]
 pub(crate) struct 簡単な描き方の視点の記録の材料<'材料> {
     pub(crate) 組の性質: 描き方と映し方の組の性質,
     pub(crate) 画像: 簡単な描き方の視点の画像,
@@ -32,7 +31,6 @@ pub(crate) struct 簡単な描き方の視点の記録の材料<'材料> {
 
 /// 簡単な描き方の視点の中間画像のうち、フレームの記録が読むもの。
 #[derive(Clone, Copy)]
-#[expect(dead_code, reason = "U2b1c が組む")]
 pub(crate) struct 簡単な描き方の視点の画像 {
     pub(crate) 深度: 画像とビュー,
     pub(crate) 色: 画像とビュー,                                   // 簡単な陰影と粒子が描き、仕上げが標本する
@@ -42,7 +40,6 @@ pub(crate) struct 簡単な描き方の視点の画像 {
 
 /// 簡単な陰影のシーン描画が描く対象。完全な描き方の描画対象入力のうち、影・クラスタの選別・深度プリパスの入力を持たない。
 #[derive(Clone, Copy)]
-#[expect(dead_code, reason = "U2b1c が組む")]
 pub(crate) struct 簡単な描き方の描画対象<'材料> {
     pub(crate) ジオメトリ: &'材料 [ジオメトリ入力],
     pub(crate) 共有: 共有セット束縛<'材料>,
