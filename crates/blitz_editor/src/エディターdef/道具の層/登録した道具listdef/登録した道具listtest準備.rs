@@ -21,10 +21,6 @@ use crate::シーンビューの集まりdef::シーンビューの集まり;
 pub(super) struct 届いた出来事(Rc<RefCell<Vec<String>>>);
 
 impl 届いた出来事 {
-    fn 書き残す(&self, 行: String) {
-        self.0.borrow_mut().push(行);
-    }
-
     pub(super) fn 取り出す(&self) -> Vec<String> {
         std::mem::take(&mut *self.0.borrow_mut())
     }
@@ -39,7 +35,7 @@ struct 試験の道具 {
 
 impl 試験の道具 {
     fn 書き残す(&self, 出来事: &str) {
-        self.届いた.書き残す(format!("{}:{出来事}", self.名乗り.識別子()));
+        self.届いた.0.borrow_mut().push(format!("{}:{出来事}", self.名乗り.識別子()));
     }
 }
 
@@ -52,10 +48,8 @@ impl 編集の道具 for 試験の道具 {
         self.押し下げを受けるか.then_some(道具の操作Result::絵が変わる)
     }
     fn onカーソルの移動(&mut self, 借りる: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
-        match 借りる.シーンビュー.修飾キーの状態().シフトキーの状態() {
-            シフトキーの状態::押している => self.書き残す("移動(シフト)"),
-            シフトキーの状態::押していない => self.書き残す("移動"),
-        }
+        let シフトを押しているか = 借りる.シーンビュー.修飾キーの状態().シフトキーの状態() == シフトキーの状態::押している;
+        self.書き残す(if シフトを押しているか { "移動(シフト)" } else { "移動" });
         道具の操作Result::絵は変わらない
     }
     fn on左ボタンを放した(&mut self, _借りる: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
