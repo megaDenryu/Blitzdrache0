@@ -7,7 +7,7 @@ use blitz_chunk_editing_view::{地面の表示Error, 映し直すチャンク, �
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::レンダラー;
 
-use crate::シーンビューdef::シーンビュー;
+use crate::シーンビューの集まりdef::シーンビューの集まり;
 
 /// 焼き直すチャンクの並びとは、映しているチャンクのうち丘が掛かるチャンクの集まりと、その数の組のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -35,12 +35,12 @@ impl 焼き直すチャンクList {
     }
 
     /// 世界の高さの格子から、どのチャンクの頂点もシーンビューの地形の表示の作業領域へ、チャンクごとに並べて焼き直す。
-    pub(super) fn try_格子から頂点を焼き直す(&self, シーンビュー: &mut シーンビュー, 格子: &世界の高さの格子) -> Result<(), 地面の表示Error> {
+    pub(super) fn try_格子から頂点を焼き直す(&self, シーンビュー: &mut シーンビューの集まり, 格子: &世界の高さの格子) -> Result<(), 地面の表示Error> {
         シーンビュー.地形の表示mut().try_高さの格子から頂点を焼き直す(格子, &self.映し直す)
     }
 
     /// 焼き直した頂点を、シーンビューのチャンクごとの地形の描画束へ映す。
-    pub(super) fn try_シーンビューへ映す(&self, シーンビュー: &mut シーンビュー, レンダラー: &mut レンダラー, 格子: &世界の高さの格子) -> Result<(), 地面の表示Error> {
+    pub(super) fn try_シーンビューへ映す(&self, シーンビュー: &mut シーンビューの集まり, レンダラー: &mut レンダラー, 格子: &世界の高さの格子) -> Result<(), 地面の表示Error> {
         シーンビュー.地形の表示mut().try_焼き直した頂点を映す(レンダラー, 格子, &self.映し直す)
     }
 }
