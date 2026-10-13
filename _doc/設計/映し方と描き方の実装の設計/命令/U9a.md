@@ -1,6 +1,6 @@
 # U9a 時間再構成を平行投影に対応させる
 
-担当: 兵士(sonnet)。先に `命令/共通.md` を読む。
+担当: 兵士(Opus)。先に `命令/共通.md` を読む。
 
 ## 背景
 
@@ -15,9 +15,9 @@
 - `crates/blitz_render/src/時間再構成/` と `crates/blitz_render/src/vulkan/時間再構成の資源def/`(即時定数・描画入力の作り方)
 - `shaders/temporal_reconstruction_setting.slang` と、それを使う時間再構成のシェーダー
 - 即時定数の並びの CPU の正本とシェーダーの写しの照合の台帳(`xtask/src/conform/` の該当する表)
-- 平行投影の量に奥行きを戻すメソッドが無ければ、`crates/blitz_math/src/frame/` の平行投影の量へ足すこと
+- 平行投影の深度と奥行きの往復は、大佐が `crates/blitz_math/src/frame/平行投影の量def.rs` に足した(`奥行きを復元する`・`深度へ写す`)。`blitz_math` は書き換えず、足りない量が要れば大佐へ知らせる
 
-触ってはいけない範囲: `crates/blitz_render/src/renderer/`(U2b1a・U2b1c が書いている)と `vulkan/frame/record/`(U2b1b が書いている)。描画入力を作る今の呼び出し(`renderer/draw_dispatch/視点の材料.rs` の `to時間再構成描画入力(視点.射影の量())`)は書き換えず、透視投影の量を渡す今の呼び出しがそのままコンパイルできる形にする。平行投影の量を受ける入口は U9b が呼ぶ。
+触ってはいけない範囲: `crates/blitz_render/src/renderer/`(U2b1a・U2b1c が書いている)と `vulkan/frame/record/`(U2b1b が書いている)、`cascade/`(U6)、`クラスタ多光源/`(U7a)、`局所可視性補正/`・`vulkan/局所可視性の資源def/` と局所可視性のシェーダー(U8a1・U8a2)。照合の表は `xtask/src/conform/シェーダーの定数/table/時間再構成.rs` だけを書き、表の一覧は書き換えない(`命令/共通.md` の「全員が触るファイル」)。描画入力を作る今の呼び出し(`renderer/draw_dispatch/視点の材料.rs` の `to時間再構成描画入力(視点.射影の量())`)は書き換えず、透視投影の量を渡す今の呼び出しがそのままコンパイルできる形にする。平行投影の量を受ける入口は U9b0 が呼ぶ。
 
 ## 到達点
 

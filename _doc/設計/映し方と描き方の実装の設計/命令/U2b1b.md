@@ -12,11 +12,11 @@
 
 ## 触ってよい範囲
 
-- `crates/blitz_render/src/vulkan/frame/record/` の `ウインドウと視点の記録の材料def.rs`・`フレームのグラフの組み立て.rs` とその子(組み立ての入口・`ウインドウの積み上げ.rs`・`composition.rs`・`フレームに1回のパスの持ち越しdef.rs`・`共有の前段.rs`・`残しておく3dの絵の積み方.rs`・`視点の画像def.rs`)・`パスの名前.rs`、新しいパスのファイルと新しい展開のファイル、`vulkan/frame/` の再公開
+- `crates/blitz_render/src/vulkan/frame/record/` の `ウインドウと視点の記録の材料def.rs`・`フレームのグラフの組み立て.rs` とその子(組み立ての入口・`ウインドウの積み上げ.rs`・`composition.rs`・`フレームに1回のパスの持ち越しdef.rs`・`共有の前段.rs`・`残しておく3dの絵の積み方.rs`・`視点の画像def.rs`)・`パスの名前.rs`、新しいパスのファイルと新しい展開のファイル、その親の `vulkan/frame/record.rs` と `vulkan/frame.rs` の `mod` の宣言と再公開の列
 - `crates/blitz_render/src/vulkan/簡単な描き方の資源.rs` とその子(パイプラインの読み出し口を足すだけ)
 - ゲームの経路に触れたときの、パスの名前の台帳と記録の数の照合(`record_counts.rs` など)の通すだけの変更
 
-触ってはいけない範囲: `crates/blitz_render/src/renderer/`(U2b1a と U2b1c が書く)。ただし、記録の材料の型に選択肢を足したことで `renderer/draw_dispatch/視点の記録の材料.rs` の `match` が網羅でなくなるなら、その `match` に「U2b1c が組むまで簡単な描き方の材料を作らない」選択肢を足すだけの変更をしてよい。
+触ってはいけない範囲: `crates/blitz_render/src/renderer/`(U2b1a と U2b1c が書く)、`cascade/`・`ライティング入力def/多段の組み立て.rs`(U6)、`クラスタ多光源/`(U7a)、`局所可視性補正/`・`vulkan/局所可視性の資源def/`(U8a1)、`時間再構成/`・`vulkan/時間再構成の資源def/`(U9a)。ただし、記録の材料の型に選択肢を足したことで `renderer/draw_dispatch/視点の記録の材料.rs` の `match` が網羅でなくなるなら、その `match` に「U2b1c が組むまで簡単な描き方の材料を作らない」選択肢を足すだけの変更をしてよい。
 
 ## 到達点
 

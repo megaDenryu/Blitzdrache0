@@ -1,6 +1,6 @@
 # U2b1a 簡単な描き方の視点を記録の材料の前まで通す
 
-担当: 兵士(sonnet)。先に `命令/共通.md` を読む。
+担当: 兵士(Opus)。先に `命令/共通.md` を読む。
 
 ## 背景
 
@@ -20,7 +20,7 @@ U2a は、簡単な描き方の視点ごとの描画資源と、描き方を変�
 - `crates/blitz_render/src/error/視点ごとの描画資源error.rs`
 - 拒む場所を移すための `crates/blitz_render/src/renderer/draw_dispatch/置いた視点の材料.rs` と、型の変わった読み出しを通すだけの `renderer/一フレームの描画/prepare.rs`・`renderer/draw_dispatch/` の使い手(中身は変えない)
 
-触ってはいけない範囲: `crates/blitz_render/src/vulkan/`(U2b1b が書いている)、`フレーム描画入力def/ウインドウごとの入力def.rs`(U2b0 が書いている)、`renderer/シェーダー定数の書き込み*`(U2b1c が書く)、エディターのクレート。
+触ってはいけない範囲: `crates/blitz_render/src/vulkan/`(U2b1b が書いている)、`フレーム描画入力def/ウインドウごとの入力def.rs`(U2b0 が書いている)、`renderer/シェーダー定数の書き込み*`(U2b1c が書く)、`cascade/`・`ライティング入力def/多段の組み立て.rs`(U6)、`クラスタ多光源/`(U7a)、`局所可視性補正/`・`vulkan/局所可視性の資源def/`(U8a1)、`時間再構成/`・`vulkan/時間再構成の資源def/`(U9a)、エディターのクレート。
 
 ## 到達点
 
