@@ -64,7 +64,7 @@ float3 clothLocalLight(float3 normal, float3 relativePosition, float viewDepth, 
 // 方向光と局所光の合計。方向光を先に足すのは、この順序がシーン描画の合成と同じだからである。
 float3 clothDirectLight(float3 normal, float3 relativePosition, uint2 screenPixel)
 {
-    float viewDepth = viewDepthOf(relativePosition, viewUniform.cameraRelativePosition.xyz, viewUniform.cameraForward.xyz);
+    float viewDepth = viewDepthOf(relativePosition, viewUniform.cameraRelativePosition.xyz, viewUniform.cameraForward);
     return clothDirectionalLight(normal, relativePosition, viewDepth)
         + clothLocalLight(normal, relativePosition, viewDepth, screenPixel);
 }

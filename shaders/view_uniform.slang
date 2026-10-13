@@ -5,6 +5,7 @@
 // CPU側の正本は`crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs`であり、並びの一致を単体テストが見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
+static const uint viewPerspectiveProjection = 0;
 static const uint viewOrthographicProjection = 1;
 
 struct ViewUniform
@@ -12,8 +13,8 @@ struct ViewUniform
     // column_major明示(CPU側は列優先配列)。
     column_major float4x4 viewProjection;
     float4 cameraRelativePosition;
-    // xyzがカメラの前方向。wは映し方の番号のビット列であり、asuintで読む。
-    float4 cameraForward;
+    float3 cameraForward;
+    uint projectionKind;
     // 今フレームのカメラ大域原点で表し直した、前フレームのずらし無しビュー射影。動きベクトルの材料である。
     column_major float4x4 previousViewProjection;
     // xyが今フレームのずらし付きビュー射影が受けた画素内ずらし(正規化装置座標の横と縦)。zwは未使用である。
