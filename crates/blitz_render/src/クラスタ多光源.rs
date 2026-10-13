@@ -116,8 +116,14 @@ mod 単精度の写しの標本;
 #[path = "クラスタ多光源/平行投影test準備.rs"]
 mod 平行投影test準備;
 #[cfg(test)]
+#[path = "クラスタ多光源/平行投影のセルの直方体tests.rs"]
+mod 平行投影のセルの直方体tests;
+#[cfg(test)]
 #[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
 mod 平行投影のセル添字tests;
+#[cfg(test)]
+#[path = "クラスタ多光源/平行投影の取りこぼしtests.rs"]
+mod 平行投影の取りこぼしtests;
 #[cfg(test)]
 #[path = "クラスタ多光源/推奨の影響半径tests.rs"]
 mod 推奨の影響半径tests;
