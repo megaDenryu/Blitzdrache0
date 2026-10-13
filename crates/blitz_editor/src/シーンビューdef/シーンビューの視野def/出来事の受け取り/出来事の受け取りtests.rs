@@ -7,6 +7,7 @@ use std::sync::Arc;
 use blitz_chunk_editing_view::{チャンク編集のパネル, 選択の名乗り};
 use blitz_editor_view::{エディターのパネルの並べ方, エディターの画面, シーンビューの番号, シーンビュー欄の前回の状態, パネルの番号, 道具の名乗りList};
 use blitz_math::{メートル, 位置};
+use blitz_render::映し方Kind;
 use sengen_egui::{ウインドウの番号, ウインドウの識別子, 画素の組};
 use winit::dpi::PhysicalPosition;
 
@@ -33,7 +34,11 @@ fn 置いたウインドウと違うウインドウ(置いた: ウインドウ�
 
 // 欄を置いたウインドウでカーソルを動かした後の視野。
 fn 欄を置いたウインドウでカーソルを動かした視野() -> シーンビューの視野 {
-    let mut 視野 = シーンビューの視野::fromカメラ(シーンビューのカメラ::from注視点(位置::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0)), 表示倍率::等倍()));
+    let mut 視野 = シーンビューの視野::fromカメラ(シーンビューのカメラ::from注視点(
+        位置::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0)),
+        映し方Kind::透視投影,
+        表示倍率::等倍(),
+    ));
     let 移動 = シーンビューのイベント::カーソルの移動(ウィンドウの中のカーソルの位置::from_winitの位置(PhysicalPosition::new(10.0, 10.0)).unwrap());
     let _ = 視野.on出来事(&移動, 出来事が来た欄の状態(|置いた| 置いた), 修飾キーの状態::empty(), None, true);
     assert_eq!(
