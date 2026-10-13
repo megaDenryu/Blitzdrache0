@@ -1,5 +1,5 @@
 //! 操作の入口の試験: ヘルプの Esc が表だけを閉じ、プルダウンの Esc を入力へ残す。
-use super::{エディターの画面, 履歴のボタンtests::何も置かない道具};
+use super::履歴のボタンtests::試験の画面;
 use crate::押された順の画面から求めた操作の列def::押された順の画面から求めた操作の列;
 use blitz_display::表示の据え付けdef::UIへ描く画面;
 use egui::{Event, Key, Modifiers, RawInput};
@@ -16,7 +16,7 @@ fn キーの押し下げ(キー: Key, 修飾キー: Modifiers) -> Event {
 
 #[test]
 fn 表を出しているあいだのescは表だけを閉じる() {
-    let mut 画面 = エディターの画面::new(何も置かない道具);
+    let mut 画面 = 試験の画面();
     画面.操作の一覧を出す();
     let 本体 = egui::Context::default();
     let mut 応答の操作 = Vec::new();
