@@ -42,7 +42,7 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "CPU奥行き復元",
-        パス: "crates/blitz_render/src/局所可視性補正/projection.rs",
+        パス: "crates/blitz_math/src/frame/透視投影の量def.rs",
         期待する文字列: "近 + 深度 * (遠 - 近)",
     },
     接点 {
