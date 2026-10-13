@@ -65,22 +65,18 @@ impl 簡単な描き方の視点ごとの描画資源 {
         &mut self.中間画像
     }
 
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn シェーダー定数の資源(&self) -> &視点のシェーダー定数の資源 {
         &self.シェーダー定数の資源
     }
 
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 重ね描きmut(&mut self) -> Option<&mut 重ね描きの視点ごとの資源> {
         self.重ね描き.as_mut()
     }
 
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 描画命令の作業領域(&self) -> &視点の描画命令の作業領域 {
         &self.描画命令の作業領域
     }
 
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 描画命令の作業領域mut(&mut self) -> &mut 視点の描画命令の作業領域 {
         &mut self.描画命令の作業領域
     }

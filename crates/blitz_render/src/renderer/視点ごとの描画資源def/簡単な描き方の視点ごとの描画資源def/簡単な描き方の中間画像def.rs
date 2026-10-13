@@ -75,19 +75,16 @@ impl 簡単な描き方の中間画像 {
     }
 
     /// 簡単な陰影が書き、粒子と重ね描きが読む深度。
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 深度(&self) -> 画像とビュー {
         画像とビュー::new(self.深度バッファ.画像, self.深度バッファ.画像ビュー)
     }
 
     /// 簡単な陰影と粒子が描き、仕上げが標本する色の画像。
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 色の画像(&self) -> 画像とビュー {
         画像とビュー::new(self.色の画像.画像, self.色の画像.画像ビュー)
     }
 
     /// 色の画像を結んだ、仕上げのパスのセット。
-    #[expect(dead_code, reason = "U2b1c が使う")]
     pub(in crate::renderer) fn 仕上げのセット(&self) -> &仕上げのセット {
         &self.仕上げのセット
     }
