@@ -37,6 +37,8 @@ mod クラスタ格子のセル添字def;
 mod クラスタ格子の分割数def;
 #[path = "クラスタ多光源/クラスタ選別の割り当て統計def.rs"]
 mod クラスタ選別の割り当て統計def;
+#[path = "クラスタ多光源/セルのタイルの区間def.rs"]
+mod セルのタイルの区間def;
 #[path = "クラスタ多光源/セルの光の区間def.rs"]
 mod セルの光の区間def;
 #[path = "クラスタ多光源/セルの光の容量.rs"]
@@ -75,6 +77,8 @@ mod 影響半径def;
 mod 打ち切りの閾値def;
 #[path = "クラスタ多光源/推奨の影響半径.rs"]
 mod 推奨の影響半径;
+#[path = "クラスタ多光源/映し方に依らないクラスタ格子の形def.rs"]
+mod 映し方に依らないクラスタ格子の形def;
 #[path = "クラスタ多光源/点光源の放射def.rs"]
 mod 点光源の放射def;
 #[path = "クラスタ多光源/球との交差.rs"]
@@ -122,14 +126,23 @@ mod 平行投影のセルの直方体tests;
 #[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
 mod 平行投影のセル添字tests;
 #[cfg(test)]
+#[path = "クラスタ多光源/平行投影の写像の材料の拒否tests.rs"]
+mod 平行投影の写像の材料の拒否tests;
+#[cfg(test)]
 #[path = "クラスタ多光源/平行投影の単精度の写し.rs"]
 mod 平行投影の単精度の写し;
 #[cfg(test)]
 #[path = "クラスタ多光源/平行投影の単精度の写しの一致tests.rs"]
 mod 平行投影の単精度の写しの一致tests;
 #[cfg(test)]
+#[path = "クラスタ多光源/平行投影の単精度の写しの区間tests.rs"]
+mod 平行投影の単精度の写しの区間tests;
+#[cfg(test)]
 #[path = "クラスタ多光源/平行投影の取りこぼしtests.rs"]
 mod 平行投影の取りこぼしtests;
+#[cfg(test)]
+#[path = "クラスタ多光源/平行投影の独立した構成tests.rs"]
+mod 平行投影の独立した構成tests;
 #[cfg(test)]
 #[path = "クラスタ多光源/推奨の影響半径tests.rs"]
 mod 推奨の影響半径tests;
