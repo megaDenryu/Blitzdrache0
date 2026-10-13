@@ -499,6 +499,8 @@ dependencies = [
  "blitz_render",
  "blitz_scene_conversion",
  "sengen_egui",
+ "serde",
+ "serde_json",
  "thiserror 2.0.19",
  "winit",
  "winresource",
@@ -523,6 +525,7 @@ dependencies = [
  "egui",
  "rfd",
  "sengen_egui",
+ "serde",
  "thiserror 2.0.19",
 ]
 
