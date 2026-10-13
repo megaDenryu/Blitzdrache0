@@ -17,7 +17,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow};
 
 use super::エディター;
-use super::パネルの層::{シーンビューの番号, パネルの番号};
+use super::パネルの層::{シーンビューの番号, パネルの番号, 入力を受けるパネルの組};
 use super::道具の層::道具の操作Result;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::{ウィンドウイベントの結果, シーンビューのイベント, 押したボタン};
@@ -35,7 +35,7 @@ impl エディター {
             self.予定.on絵を変える出来事(今);
             return Ok(());
         }
-        let mut パネル = self.パネルの層を借りる();
+        let mut パネル = 入力を受けるパネルの組::new(&mut self.押したパネル, &mut self.シーンビュー, &mut self.画面);
         パネル.出来事を書き留める(&出来事);
         let 操作中のパネルか = パネル.操作中のパネル() == Some(パネルの番号::シーンビュー(シーンビューの番号::最初の));
         let イベントの結果 = self.シーンビュー.on出来事(&出来事, シーンビューの欄, 操作中のパネルか);
