@@ -52,8 +52,7 @@ impl 表示の据え付け {
     pub fn try_new(event_loop: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件) -> Result<Self, 表示の据え付けError> {
         let ウィンドウ = Arc::new(event_loop.create_window(属性)?);
         let 寸法 = ウィンドウ寸法::new(ウィンドウ.inner_size().width, ウィンドウ.inner_size().height);
-        let 残し方 = 条件.既定の視点の残し方();
-        let 描画 = 既定の視点つきのレンダラー::try_new(条件.try_レンダラーを生成する(Arc::clone(&ウィンドウ), 寸法)?, 寸法, 残し方)?;
+        let 描画 = 条件.try_既定の視点つきのレンダラーを作る(Arc::clone(&ウィンドウ), 寸法)?;
         let ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウィンドウ));
         let メインでない = メインでないウインドウの集まり::new(ui.eguiの本体());
         Ok(Self { 描画, ui, メインでない })
@@ -134,10 +133,8 @@ impl 表示の据え付け {
     /// egui がこの描画で開かなかったメインでないビューポートは、OS のウインドウを閉じ、その描画先をレンダラーへ返す。重ねる画面が無いフレームは、呼び出し側がこのメソッドを呼ばない。
     pub fn try_ui描画データを作る<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 成果 = self.ui.try_画面を描いて変換する(画面, self.メインでない.表())?;
-        for 更新 in 成果.テクスチャの更新一覧を引き取る() {
-            if let Err(原因) = self.描画.try_apply_uiテクスチャの更新(更新) {
-                return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
-            }
+        if let Err(原因) = 成果.テクスチャの更新一覧を引き取る().into_iter().try_for_each(|更新| self.描画.try_apply_uiテクスチャの更新(更新)) {
+            return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
         }
         let 開いた順 = self.メインでない.この描画で開いた順();
         let ui = &self.ui;

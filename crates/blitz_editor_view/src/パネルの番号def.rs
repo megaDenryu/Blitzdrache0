@@ -21,7 +21,7 @@ impl シーンビューの番号 {
 
     /// この番号の次の番号。
     #[must_use]
-    pub fn 次の番号(self) -> Self {
+    pub const fn 次の番号(self) -> Self {
         Self { 番号: self.番号.saturating_add(1) }
     }
 

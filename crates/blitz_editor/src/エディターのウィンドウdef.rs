@@ -110,7 +110,7 @@ impl ApplicationHandler for エディターのウィンドウ {
                 return;
             }
             let 今 = Instant::now();
-            if let Err(誤り) = エディター.try_求められたウインドウを開く(イベントループ, 今) {
+            if let Err(誤り) = エディター.try_求められたウインドウを開く(イベントループ) {
                 イベントループ.exit();
                 *self = Self::止まった(誤り.into());
                 return;

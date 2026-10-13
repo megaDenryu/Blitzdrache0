@@ -66,7 +66,7 @@ impl エディター {
     }
 
     /// egui が開くよう求めたメインでないウインドウを作る。作ったら、そのウインドウの最初の描画を求める。イベントループから呼ばれたときにだけ OS のウインドウを作れるため、イベントループが眠る前に呼ぶ。
-    pub(crate) fn try_求められたウインドウを開く(&mut self, イベントループ: &ActiveEventLoop, 今: Instant) -> Result<(), エディターの描画Error> {
+    pub(crate) fn try_求められたウインドウを開く(&mut self, イベントループ: &ActiveEventLoop) -> Result<(), エディターの描画Error> {
         if self.表示.try_要求されたウインドウを開く(イベントループ)? {
             self.予定.on絵を変える出来事();
         }
