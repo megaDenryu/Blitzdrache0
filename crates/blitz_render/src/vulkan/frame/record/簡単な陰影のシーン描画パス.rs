@@ -67,19 +67,19 @@ fn 記録する(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, 描�
 
 /// ビューポートとシザーを設定し、簡単な陰影のパイプラインを1回結んで、発行ごとにジオメトリのセットと描画定数を結んで描く。
 fn 発行を積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, 描画対象: 簡単な描き方の描画対象<'_>, 陰影: パイプラインとそのレイアウト) {
-    let device = 積み先.論理デバイス();
-    let command_buffer = 積み先.コマンドバッファ();
+    let 論理デバイス = 積み先.論理デバイス();
+    let コマンドバッファ = 積み先.コマンドバッファ();
     let 共有 = 描画対象.共有;
-    let viewport = vk::Viewport::default().x(0.0).y(0.0).width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0);
+    let ビューポート = vk::Viewport::default().x(0.0).y(0.0).width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0);
     let シザー = vk::Rect2D {
         offset: vk::Offset2D { x: 0, y: 0 },
         extent: 寸法,
     };
-    // 安全性: command_bufferは記録中で、陰影のパイプラインと全発行のバッファ・セットは生成済みである。陰影のレイアウトはシーン描画と同じset0からset2までのセットと描画定数の範囲を宣言している。
+    // 安全性: コマンドバッファは記録中で、陰影のパイプラインと全発行のバッファ・セットは生成済みである。陰影のレイアウトはシーン描画と同じset0からset2までのセットと描画定数の範囲を宣言している。
     unsafe {
-        device.cmd_set_viewport(command_buffer, 0, &[viewport]);
-        device.cmd_set_scissor(command_buffer, 0, &[シザー]);
-        device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 陰影.パイプライン());
+        論理デバイス.cmd_set_viewport(コマンドバッファ, 0, &[ビューポート]);
+        論理デバイス.cmd_set_scissor(コマンドバッファ, 0, &[シザー]);
+        論理デバイス.cmd_bind_pipeline(コマンドバッファ, vk::PipelineBindPoint::GRAPHICS, 陰影.パイプライン());
     }
     共有.計器().描画切替().パイプライン束縛を数える(可視パス::シーン);
     共有セットの束縛::簡単な陰影のシーンの共有セットを束縛する(積み先, 陰影.レイアウト(), 共有);
@@ -89,10 +89,10 @@ fn 発行を積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, �
         // 安全性: 上と同じ。描画定数のバイト数は陰影のレイアウトの即時定数の範囲と一致する。
         unsafe {
             入力.描画定数.プッシュ定数として積む(積み先, 陰影.レイアウト());
-            device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, 陰影.レイアウト(), 共有セットの束縛::ジオメトリのセット番号, &[入力.ジオメトリセット], &[]);
-            device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.頂点バッファ], &[0]);
-            device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
-            device.cmd_draw_indexed(command_buffer, 入力.インデックス数, 入力.インスタンス数, 入力.先頭インデックス, 入力.頂点基準, 入力.先頭インスタンス);
+            論理デバイス.cmd_bind_descriptor_sets(コマンドバッファ, vk::PipelineBindPoint::GRAPHICS, 陰影.レイアウト(), 共有セットの束縛::ジオメトリのセット番号, &[入力.ジオメトリセット], &[]);
+            論理デバイス.cmd_bind_vertex_buffers(コマンドバッファ, 0, &[入力.頂点バッファ], &[0]);
+            論理デバイス.cmd_bind_index_buffer(コマンドバッファ, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
+            論理デバイス.cmd_draw_indexed(コマンドバッファ, 入力.インデックス数, 入力.インスタンス数, 入力.先頭インデックス, 入力.頂点基準, 入力.先頭インスタンス);
         }
         共有.計器().描画切替().描画を数える(可視パス::シーン);
     }
@@ -100,21 +100,21 @@ fn 発行を積む(積み先: GPU命令の積み先<'_>, 寸法: vk::Extent2D, �
 
 /// 布の陰影のパイプラインを結び、布の頂点を描く。布の陰影のレイアウトはset0だけを宣言するため、set0だけを結び直す。
 fn 布を積む(積み先: GPU命令の積み先<'_>, 布: &布ドロー<'_>, 共有: 簡単な陰影の共有セット束縛<'_>, 布の陰影: パイプラインとそのレイアウト) {
-    let device = 積み先.論理デバイス();
-    let command_buffer = 積み先.コマンドバッファ();
+    let 論理デバイス = 積み先.論理デバイス();
+    let コマンドバッファ = 積み先.コマンドバッファ();
     let 入力 = 布.入力;
-    // 安全性: command_bufferは記録中で、布の陰影のパイプラインと布のバッファは生成済みである。布の陰影のレイアウトは頂点段の16バイトの即時定数(カメラ相対の基準原点)を宣言している。
+    // 安全性: コマンドバッファは記録中で、布の陰影のパイプラインと布のバッファは生成済みである。布の陰影のレイアウトは頂点段の16バイトの即時定数(カメラ相対の基準原点)を宣言している。
     unsafe {
-        device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 布の陰影.パイプライン());
+        論理デバイス.cmd_bind_pipeline(コマンドバッファ, vk::PipelineBindPoint::GRAPHICS, 布の陰影.パイプライン());
         入力.相対の基準原点.プッシュ定数として積む(積み先, 布の陰影.レイアウト());
     }
     共有.計器().描画切替().パイプライン束縛を数える(可視パス::シーン);
     共有セットの束縛::簡単な陰影の布の共有セットを束縛する(積み先, 布の陰影.レイアウト(), 共有);
     // 安全性: 上と同じ。
     unsafe {
-        device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.布頂点バッファ], &[0]);
-        device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
-        device.cmd_draw_indexed(command_buffer, 入力.インデックス数, 1, 0, 0, 0);
+        論理デバイス.cmd_bind_vertex_buffers(コマンドバッファ, 0, &[入力.布頂点バッファ], &[0]);
+        論理デバイス.cmd_bind_index_buffer(コマンドバッファ, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
+        論理デバイス.cmd_draw_indexed(コマンドバッファ, 入力.インデックス数, 1, 0, 0, 0);
     }
     共有.計器().描画切替().描画を数える(可視パス::シーン);
 }
