@@ -5,7 +5,7 @@ use super::エディター;
 
 impl Drop for エディター {
     fn drop(&mut self) {
-        if let Err(誤り) = self.パネル.シーンビューmut().try_全部を閉じる(self.表示.レンダラーmut()) {
+        if let Err(誤り) = self.パネル.シーンビューmut().並びmut().try_全部を閉じる(self.表示.レンダラーmut()) {
             eprintln!("[blitz_editor] シーンビューの視点ごとの描画資源をレンダラーへ返せなかった: {誤り}");
         }
     }
