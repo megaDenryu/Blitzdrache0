@@ -44,7 +44,7 @@ impl 自動露出の収束を待つ時間 {
     }
 
     // 今から数えて待ち終える時刻。待つ長さは十秒の桁であり、時刻に足して表せなくなる長さは不変条件の破れである。
-    pub(super) fn 今から数えた期限(self, 今: Instant) -> Instant {
+    pub(crate) fn 今から数えた期限(self, 今: Instant) -> Instant {
         今.checked_add(self.長さ).unwrap_or_else(|| panic!("自動露出の収束を待つ時間{:?}を今の時刻に足せない", self.長さ))
     }
 }
