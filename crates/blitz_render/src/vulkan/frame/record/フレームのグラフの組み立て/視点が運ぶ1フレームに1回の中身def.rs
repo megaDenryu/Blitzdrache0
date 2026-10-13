@@ -95,7 +95,7 @@ impl<'a, スキン, 布, 粒子, 転送> 視点が運ぶ1フレームに1回の�
 
     /// その種類のパスの中身だけを残した値。種類が無ければ何も運ばない値である。
     #[must_use]
-    pub(super) fn のうち(&self, 種類: Option<フレームに1回のパスKind>) -> Self {
+    pub(super) fn その種類の中身だけを残す(&self, 種類: Option<フレームに1回のパスKind>) -> Self {
         let 空 = Self::default();
         match 種類 {
             None => 空,
