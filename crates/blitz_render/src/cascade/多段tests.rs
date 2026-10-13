@@ -9,6 +9,10 @@ mod テクセルへの吸着tests;
 mod 分割深度tests;
 #[path = "多段tests/平行投影tests.rs"]
 mod 平行投影tests;
+#[path = "多段tests/平行投影test準備.rs"]
+mod 平行投影test準備;
+#[path = "多段tests/平行投影の分け方tests.rs"]
+mod 平行投影の分け方tests;
 #[path = "多段tests/明示の境界tests.rs"]
 mod 明示の境界tests;
 #[path = "多段tests/正射影tests.rs"]

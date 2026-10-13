@@ -17,6 +17,10 @@ mod snap;
 mod split;
 #[path = "cascade/多段def.rs"]
 mod 多段def;
+#[path = "cascade/奥行きの範囲def.rs"]
+mod 奥行きの範囲def;
+#[path = "cascade/平行投影の奥行きの帯def.rs"]
+mod 平行投影の奥行きの帯def;
 #[path = "cascade/平行投影の視野の直方体def.rs"]
 mod 平行投影の視野の直方体def;
 #[path = "cascade/平行投影への対応def.rs"]
@@ -52,7 +56,6 @@ pub use ratio::{実用分割混合率, 距離区分の重なり率};
 pub use resolution::影の一辺解像度;
 pub use settings::多段設定;
 pub use 多段def::多段;
-pub(crate) use 平行投影の視野の直方体def::平行投影の視野の直方体;
 pub use 平行投影への対応def::影の多段の計算;
 pub use 影の解像度密度def::影の解像度密度;
 pub use 明示の距離区分境界def::明示の距離区分境界;
