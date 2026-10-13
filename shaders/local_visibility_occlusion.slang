@@ -29,7 +29,7 @@ float sampleOcclusionWeight(float3 origin, float3 normal, LocalVisibilityRotatio
     float3 direction = localVisibilityHemisphereDirection(index, setting.sampleCount, rotation, normal);
     float3 samplePoint = origin + direction * setting.occlusionRadius;
     uint2 samplePixel;
-    if (!localVisibilityPixelOfPosition(setting.projection, setting.extent, samplePoint, samplePixel))
+    if (!localVisibilityPixelOfPosition(localVisibilityProjectionOf(setting), setting.extent, samplePoint, samplePixel))
     {
         return 0.0;
     }
@@ -38,7 +38,7 @@ float sampleOcclusionWeight(float3 origin, float3 normal, LocalVisibilityRotatio
         return 0.0;
     }
     float3 occluder = localVisibilityRestoredPosition(
-        setting.projection, setting.extent, samplePixel, localVisibilityDepthAt(depthImage, samplePixel));
+        localVisibilityProjectionOf(setting), setting.extent, samplePixel, localVisibilityDepthAt(depthImage, samplePixel));
     float occluderDepth = localVisibilityCameraDepth(occluder);
     if (occluderDepth + depthBias >= localVisibilityCameraDepth(samplePoint))
     {
@@ -56,14 +56,14 @@ float pixelLocalVisibility(uint2 pixel)
         return 1.0;
     }
     float3 origin = localVisibilityRestoredPosition(
-        setting.projection, setting.extent, pixel, localVisibilityDepthAt(depthImage, pixel));
+        localVisibilityProjectionOf(setting), setting.extent, pixel, localVisibilityDepthAt(depthImage, pixel));
     LocalVisibilityNormal normal = localVisibilityReconstructNormal(
-        depthImage, setting.projection, setting.extent, setting.occlusionSameSurfaceTolerance, pixel);
+        depthImage, localVisibilityProjectionOf(setting), setting.extent, setting.occlusionSameSurfaceTolerance, pixel);
     if (!normal.reconstructed)
     {
         return 1.0;
     }
-    float coverage = localVisibilityPixelCoverage(setting.projection, setting.extent, localVisibilityCameraDepth(origin));
+    float coverage = localVisibilityPixelCoverage(localVisibilityProjectionOf(setting), setting.extent, localVisibilityCameraDepth(origin));
     float depthBias = localVisibilityDepthBias(coverage, setting.depthBiasScale);
     LocalVisibilityRotation rotation = localVisibilityRotationOfPixel(pixel);
     float weightSum = 0.0;

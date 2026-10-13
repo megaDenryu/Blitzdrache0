@@ -33,14 +33,14 @@ float blurredLocalVisibility(uint2 pixel)
         return 1.0;
     }
     float3 origin = localVisibilityRestoredPosition(
-        setting.projection, setting.extent, pixel, localVisibilityDepthAt(depthImage, pixel));
+        localVisibilityProjectionOf(setting), setting.extent, pixel, localVisibilityDepthAt(depthImage, pixel));
     LocalVisibilityNormal normal = localVisibilityReconstructNormal(
-        depthImage, setting.projection, setting.extent, setting.occlusionSameSurfaceTolerance, pixel);
+        depthImage, localVisibilityProjectionOf(setting), setting.extent, setting.occlusionSameSurfaceTolerance, pixel);
     if (!normal.reconstructed)
     {
         return rawVisibilityImage[center].r;
     }
-    float coverage = localVisibilityPixelCoverage(setting.projection, setting.extent, localVisibilityCameraDepth(origin));
+    float coverage = localVisibilityPixelCoverage(localVisibilityProjectionOf(setting), setting.extent, localVisibilityCameraDepth(origin));
     float limit = localVisibilitySameSurfaceLimit(coverage, setting.blurSameSurfaceTolerance);
     int radius = int(setting.blurPixelRadius);
     float sum = 0.0;
@@ -60,7 +60,7 @@ float blurredLocalVisibility(uint2 pixel)
                 continue;
             }
             float3 neighborPosition = localVisibilityRestoredPosition(
-                setting.projection, setting.extent, neighbor, localVisibilityDepthAt(depthImage, neighbor));
+                localVisibilityProjectionOf(setting), setting.extent, neighbor, localVisibilityDepthAt(depthImage, neighbor));
             if (abs(dot(neighborPosition - origin, normal.direction)) > limit)
             {
                 continue;
