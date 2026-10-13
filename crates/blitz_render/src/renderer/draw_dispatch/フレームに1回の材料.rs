@@ -5,6 +5,7 @@
 
 use super::super::レンダラー;
 use super::super::任意入力の材料::フレームに1回の任意入力の材料;
+use super::super::視点ごとの描画資源の表def::確かめた視点の位置;
 use super::視点の材料の集め方def;
 use crate::error::レンダラーError;
 use crate::vulkan::sync::フレームスロット添字;
