@@ -4,6 +4,8 @@
 
 use ash::vk;
 
+use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
+
 /// 1本のパイプラインと、そのパイプラインを作ったレイアウト。セットと即時定数はこのレイアウトで結ぶ。
 #[derive(Clone, Copy)]
 pub(crate) struct パイプラインとそのレイアウト {
@@ -14,6 +16,11 @@ pub(crate) struct パイプラインとそのレイアウト {
 impl パイプラインとそのレイアウト {
     pub(crate) const fn new(パイプライン: vk::Pipeline, レイアウト: vk::PipelineLayout) -> Self {
         Self { パイプライン, レイアウト }
+    }
+
+    /// 全画面パスのパイプラインのハンドルとそのレイアウトのハンドルの写し。
+    pub(crate) const fn from全画面パスのパイプライン(全画面パス: &全画面パスのパイプライン) -> Self {
+        Self::new(全画面パス.パイプラインのハンドル(), 全画面パス.パイプラインレイアウトのハンドル())
     }
 
     pub(crate) const fn パイプライン(self) -> vk::Pipeline {

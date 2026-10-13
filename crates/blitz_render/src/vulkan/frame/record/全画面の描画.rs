@@ -1,4 +1,4 @@
-//! 全画面三角形パス(明るさの圧縮・光のにじみ・時間再構成)の共通描画コマンド:
+//! 全画面三角形パス(明るさの圧縮・光のにじみ・時間再構成・簡単な描き方の仕上げと背景の色)の共通描画コマンド:
 //! ビューポート/シザー設定・バインド・任意のプッシュ定数・3頂点ドロー。
 //! ビューポートとシザーは描く範囲の矩形であり、描き込む画像の全体を描くパスは原点を左上の角に置いた矩形(`画像の全体`)を渡す。
 
@@ -11,6 +11,18 @@ use crate::vulkan::graph::クリア指定;
 /// 前提: command_bufferは記録中で、pipeline・layout・ディスクリプタセットは互換の組として
 /// 生成済み。プッシュ定数を渡す場合、そのバイト数はlayoutのFRAGMENT範囲宣言と一致すること。
 pub(super) fn コマンドを積む(積み先: GPU命令の積み先<'_>, pipeline: vk::Pipeline, layout: vk::PipelineLayout, ディスクリプタセット: vk::DescriptorSet, 描く範囲: vk::Rect2D, プッシュ定数: Option<&[u8]>) {
+    全画面三角形の描画を積む(積み先, pipeline, layout, Some(ディスクリプタセット), 描く範囲, プッシュ定数);
+}
+
+/// ディスクリプタセットを宣言しないパイプライン(簡単な描き方の背景の色)の全画面三角形を積む。
+/// 前提: pipelineとlayoutは互換の組として生成済みで、layoutはセットを宣言しない。プッシュ定数のバイト数はlayoutのFRAGMENT範囲宣言と一致すること。
+pub(super) fn セットを結ばずにコマンドを積む(積み先: GPU命令の積み先<'_>, pipeline: vk::Pipeline, layout: vk::PipelineLayout, 描く範囲: vk::Rect2D, プッシュ定数: Option<&[u8]>) {
+    全画面三角形の描画を積む(積み先, pipeline, layout, None, 描く範囲, プッシュ定数);
+}
+
+fn 全画面三角形の描画を積む(
+    積み先: GPU命令の積み先<'_>, pipeline: vk::Pipeline, layout: vk::PipelineLayout, ディスクリプタセット: Option<vk::DescriptorSet>, 描く範囲: vk::Rect2D, プッシュ定数: Option<&[u8]>
+) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let viewport = vk::Viewport::default()
@@ -22,14 +34,15 @@ pub(super) fn コマンドを積む(積み先: GPU命令の積み先<'_>, pipeli
         .max_depth(1.0);
     let viewport一覧 = [viewport];
     let シザー一覧 = [描く範囲];
-    let ディスクリプタセット一覧 = [ディスクリプタセット];
 
-    // 安全性: 上記前提のとおり。バインドとドローだけで、同期・レイアウト切り替えはグラフ実行器が担う。
+    // 安全性: 呼び出し元の前提のとおり。バインドとドローだけで、同期・レイアウト切り替えはグラフ実行器が担う。
     unsafe {
         device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, pipeline);
         device.cmd_set_viewport(command_buffer, 0, &viewport一覧);
         device.cmd_set_scissor(command_buffer, 0, &シザー一覧);
-        device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, layout, 0, &ディスクリプタセット一覧, &[]);
+        if let Some(セット) = ディスクリプタセット {
+            device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, layout, 0, &[セット], &[]);
+        }
         if let Some(バイト列) = プッシュ定数 {
             device.cmd_push_constants(command_buffer, layout, vk::ShaderStageFlags::FRAGMENT, 0, バイト列);
         }
