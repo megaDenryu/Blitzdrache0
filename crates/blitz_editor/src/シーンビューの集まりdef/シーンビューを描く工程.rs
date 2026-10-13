@@ -7,7 +7,7 @@
 
 use blitz_appearance::追加の視点を受けた描画の手順;
 use blitz_chunk_editing_view::{地形の表示, 重ね描きの集め先};
-use blitz_display::表示の据え付けdef::{既定の視点の番号, 表示の据え付け};
+use blitz_display::表示の据え付けdef::表示の据え付け;
 use blitz_editor_view::シーンビューの番号;
 use blitz_render::{UI描画データ, シーンを描く場所, シーンを描く矩形, 描画結果, 重ね描きの線と面};
 
