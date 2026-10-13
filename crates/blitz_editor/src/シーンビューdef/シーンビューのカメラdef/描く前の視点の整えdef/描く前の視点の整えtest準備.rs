@@ -49,6 +49,6 @@ impl 描く前の視点の整え {
     }
 }
 
-pub(super) fn 近い(実際: f32, 期待: f32) -> bool {
+pub(super) fn 近いか(実際: f32, 期待: f32) -> bool {
     (実際 - 期待).abs() < 1e-3
 }
