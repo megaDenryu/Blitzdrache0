@@ -9,7 +9,7 @@ use super::super::任意入力の材料::{簡単な描き方の視点の任意�
 use super::super::描画の計測def::CPU区間時計;
 use super::super::視点ごとの描画資源の表def::資源を持つ描き方;
 use super::描き方に依らない視点の資源::描き方に依らない視点の資源;
-use super::視点の材料の集め方def::{充填の材料を組む, 視点の材料の集め方};
+use super::視点の材料の集め方def::視点の材料の集め方;
 use crate::error::{レンダラーError, 空Error};
 use crate::vulkan::frame::粒子描画入力;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
@@ -67,7 +67,7 @@ impl レンダラー {
     ) -> Result<(), レンダラーError> {
         let 外した可視id列 = {
             let 確保係 = self.装置.資源の確保係を貸す();
-            let 材料 = 充填の材料を組む(集め方.フレーム添字, 集め方.資源表世代の束縛, 集め方.入力, 集め方.視点の入力);
+            let 材料 = 集め方.to充填の材料();
             let 作業領域 = self.視点ごとの描画資源の表.資源mut(集め方.位置).描画命令の作業領域mut();
             self.描画束置き場.try_視点の作業領域を積む(作業領域, &確保係, &self.パイプライン台帳, 材料, 時計)?
         };
