@@ -39,7 +39,6 @@ pub(crate) use 中ドラッグでつかんだ水平面def::中ドラッグでつ
 pub(crate) use 回す中心def::回す中心;
 pub(crate) use 描く前の視点の整えdef::{移動キー, 移動キーの出来事, 移動キー置き場, 視点が沿う地面, 視点の整えResult};
 pub(crate) use 映し方ごとの操作の違いdef::映し方ごとの操作の違い;
-#[expect(unused_imports, reason = "U4a2a2 の光線と注視点の印と U4b1a4 の描く工程が視野の型の名前で使う")]
 pub(crate) use 映し方を持つカメラdef::映し方ごとの視野;
 pub(crate) use 映し方を持つカメラdef::{映し方を持つカメラ, 映す範囲の縦の長さ, 映す範囲の縦の長さの生成Error};
 
