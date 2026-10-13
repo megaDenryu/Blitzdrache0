@@ -34,7 +34,7 @@ pub(in crate::app) struct 画面の据え付け {
 impl 画面の据え付け {
     /// 表示の据え付けと画面へ重ねるUIを受け取り、ゲームの画面を描く既定の視点をレンダラーに作らせる。
     pub(in crate::app) fn try_new(mut 表示: 表示の据え付け, 画面へ重ねるui: 画面へ重ねるUI) -> Result<Self, 起動Error> {
-        let 既定の視点 = 既定の視点def::既定の視点::try_new(表示.レンダラーmut(), 表示.物理寸法())?;
+        let 既定の視点 = 既定の視点def::既定の視点::try_new(表示.物理寸法(), 表示.レンダラーmut())?;
         Ok(Self {
             表示,
             既定の視点,

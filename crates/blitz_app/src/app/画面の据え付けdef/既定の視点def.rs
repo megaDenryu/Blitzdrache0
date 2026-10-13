@@ -14,7 +14,7 @@ pub(in crate::app) struct 既定の視点 {
 
 impl 既定の視点 {
     /// 提示画像の全面の寸法で、既定の視点をレンダラーに作らせる。シーンを描く場所が矩形なら、最初の描画がその矩形の寸法へ作り直す。
-    pub(in crate::app) fn try_new(レンダラー: &mut レンダラー, 寸法: ウィンドウ寸法) -> Result<Self, 起動Error> {
+    pub(in crate::app) fn try_new(寸法: ウィンドウ寸法, レンダラー: &mut レンダラー) -> Result<Self, 起動Error> {
         let 作り方 = 視点ごとの描画資源の作り方::from寸法(シーンの描画寸法::fromウィンドウの全面(寸法));
         Ok(Self {
             番号: Some(レンダラー.try_視点ごとの描画資源を作る(作り方)?),
