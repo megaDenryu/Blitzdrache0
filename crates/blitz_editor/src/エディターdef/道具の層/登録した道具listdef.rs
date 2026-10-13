@@ -13,8 +13,8 @@ mod 登録した道具listtests;
 #[path = "登録した道具listdef/登録した道具listtest準備.rs"]
 mod 登録した道具listtest準備;
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 建物の識別子};
-use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 建物の箱, 選んだものへ寄せる先};
+use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
+use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_view::{道具の名乗りList, 道具の識別子};
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -118,7 +118,7 @@ impl 登録した道具List {
     }
 
     /// 押し下げを受けた道具がドラッグで動かしている建物と、動かした先の箱。
-    pub(in super::super) fn 動かしている建物の箱(&self, 映している: ファイルの中の編集中のチャンク<'_>) -> Option<(建物の識別子, 建物の箱)> {
+    pub(in super::super) fn 動かしている建物の箱(&self, 映している: ファイルの中の編集中のチャンク<'_>) -> Option<動かしている建物> {
         self.押し下げを受けた道具の参照()?.動かしている建物の箱(映している)
     }
 

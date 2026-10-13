@@ -6,10 +6,10 @@
 //! どのメソッドも既定は何もしない。道具は自分が受け持つ操作だけを実装する。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断21」。
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 建物の識別子};
+use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
 use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの;
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
-use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 建物の箱, 選んだものへ寄せる先};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_view::道具の名乗り;
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -81,7 +81,7 @@ pub(in super::super) trait 編集の道具 {
     }
 
     /// ドラッグで動かしている建物と、動かした先の箱。重ね描きで、その建物をファイルの位置でなく動かした先の箱で描くために読む。
-    fn 動かしている建物の箱(&self, _映している: ファイルの中の編集中のチャンク<'_>) -> Option<(建物の識別子, 建物の箱)> {
+    fn 動かしている建物の箱(&self, _映している: ファイルの中の編集中のチャンク<'_>) -> Option<動かしている建物> {
         None
     }
 }

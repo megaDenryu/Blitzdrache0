@@ -138,7 +138,7 @@ impl シーンビューの集まり {
             return Ok(false);
         }
         if let Some(中心の地面) = self.編集中のチャンクの中心の地面(ファイル) {
-            self.並び.iterカメラmut().for_each(|カメラ| カメラ.注視点を移して印を出す(中心の地面));
+            self.並び.iterカメラmut().for_each(|カメラ| カメラ.視点を寄せる(中心の地面, カメラ.カメラ().理想距離()));
         }
         Ok(true)
     }

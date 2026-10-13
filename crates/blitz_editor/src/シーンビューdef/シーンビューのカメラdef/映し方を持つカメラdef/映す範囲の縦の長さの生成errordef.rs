@@ -1,4 +1,5 @@
 //! 映す範囲の縦の長さを作れない理由。
+#![cfg_attr(not(test), expect(dead_code, reason = "U4a2b1・U4a2b2 の縦の長さを変える操作が使う"))]
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
