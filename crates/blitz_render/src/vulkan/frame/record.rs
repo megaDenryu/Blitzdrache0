@@ -38,6 +38,8 @@ mod 布のパス;
 mod 影の描画;
 #[path = "record/影の描画パス.rs"]
 mod 影の描画パス;
+#[path = "record/描き方と映し方の組def.rs"]
+pub(crate) mod 描き方と映し方の組def;
 #[path = "record/提示画像の黒での消去パス.rs"]
 mod 提示画像の黒での消去パス;
 #[path = "record/明るさの圧縮パス.rs"]
