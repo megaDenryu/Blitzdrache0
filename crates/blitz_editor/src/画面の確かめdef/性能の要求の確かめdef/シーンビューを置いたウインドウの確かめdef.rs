@@ -8,7 +8,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::ウィンドウ寸法;
 
-use super::残しておいた3dの絵の確かめdef::二つ目のシーンビュー;
 use crate::シーンビューdef::シーンを描いた報告;
 
 #[path = "シーンビューを置いたウインドウの確かめdef/場面の終わりの判定.rs"]
