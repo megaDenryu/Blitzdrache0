@@ -4,7 +4,7 @@
 //! フィールドを私有にして別のモジュールに置くのは、チャンク編集のパネルのほかのメソッドがこの規則を通らずに部分のパネルを書き換えられないようにするためである。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.1 選んでいるもの」、`_doc/設計/ネイティブ版エディター基盤.md`「判断21」。
 
-use blitz_chunk_editing_core::{世界のファイル, 建物の識別子};
+use blitz_chunk_editing_core::世界のファイル;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具の識別子;
 
