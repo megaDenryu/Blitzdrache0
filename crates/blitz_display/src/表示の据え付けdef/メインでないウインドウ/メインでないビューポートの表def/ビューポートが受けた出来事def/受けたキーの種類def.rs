@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use winit::event::WindowEvent;
-use winit::keyboard::Key;
+use winit::keyboard::{Key, KeyCode, PhysicalKey};
 
 /// 受けたキーの種類とは、修飾キーの変化か、取り消しかやり直しのキー(Ctrl+Z・Ctrl+Y・Ctrl+Shift+Z)の入力か、ほかのキーの入力か、キーでない出来事かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,16 +23,26 @@ impl 受けたキーの種類 {
     pub(super) fn from出来事(出来事: &WindowEvent, 修飾キー: egui::Modifiers) -> Self {
         match 出来事 {
             WindowEvent::ModifiersChanged(_) => Self::修飾キーの変化,
-            WindowEvent::KeyboardInput { event, .. } => Self::from押したキー(&event.logical_key, 修飾キー),
+            WindowEvent::KeyboardInput { event, .. } => Self::from押したキー(&event.logical_key, &event.physical_key, 修飾キー),
             WindowEvent::Ime(_) => Self::ほかのキーの入力,
             _ => Self::キーでない,
         }
     }
 
-    // 近道の照合と同じく文字で読む。Shift の有無は問わず、Ctrl+Shift+Z のやり直しも含める。どの組み合わせが操作になるかは、メインのウインドウの近道の照合が決める。
-    fn from押したキー(押したキー: &Key, 修飾キー: egui::Modifiers) -> Self {
-        let 履歴の文字か = matches!(押したキー, Key::Character(文字) if 文字.eq_ignore_ascii_case("z") || 文字.eq_ignore_ascii_case("y"));
-        if 履歴の文字か && 修飾キー.command && !修飾キー.alt {
+    // メインのウインドウの egui_winit が egui のキーを作るのと同じ規則で読む。押したキーが出す文字が egui の知るキーならそれで読み、知らない(日本語の入力が文字を変換している・ラテン文字でない配列)ならキーボードの上の位置で読む。
+    // Shift の有無は問わず、Ctrl+Shift+Z のやり直しも含める。どの組み合わせが操作になるかは、メインのウインドウの近道の照合が決める。
+    fn from押したキー(押したキー: &Key, 位置: &PhysicalKey, 修飾キー: egui::Modifiers) -> Self {
+        let 文字で読んだキー = match 押したキー {
+            Key::Character(文字) => egui::Key::from_name(文字.as_str()),
+            _ => None,
+        };
+        let 位置で読んだキー = match 位置 {
+            PhysicalKey::Code(KeyCode::KeyZ) => Some(egui::Key::Z),
+            PhysicalKey::Code(KeyCode::KeyY) => Some(egui::Key::Y),
+            _ => None,
+        };
+        let 履歴のキーか = matches!(文字で読んだキー.or(位置で読んだキー), Some(egui::Key::Z | egui::Key::Y));
+        if 履歴のキーか && 修飾キー.command && !修飾キー.alt {
             Self::取り消しかやり直しのキー
         } else {
             Self::ほかのキーの入力
