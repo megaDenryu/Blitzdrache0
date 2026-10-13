@@ -2,7 +2,8 @@
 // 同じ面と認める距離の上限・奥行きの差に対する遮蔽の重み)。
 // 2つのエントリが同じ並びを押し込むのは、遮蔽の標本化とぼかしが同じ射影と同じ寸法を読むためである。
 // 片方だけ別の並びにすると、同じ画面を別の射影で解釈した2枚が重なる。
-// 映し方の番号を末尾に置くのは、先頭64バイトの欄の位置と型を、映し方を読まなかった並びと同じに保つためである。
+// 映し方の番号を後ろに置くのは、先頭64バイトの欄の位置と型を、映し方を読まなかった並びと同じに保つためである。
+// 末尾の詰め物は、8バイト境界の欄(画面寸法と画素内ずらし)を持つ構造体の大きさが8の倍数へ切り上がることを宣言に表し、CPUが押し込む72バイトと一致させる。
 // 注意: 並びと値の意味は`crates/blitz_render/src/局所可視性補正/遮蔽の設定def.rs`と
 // `blur_settings.rs`・`depth_bias.rs`・`distance_falloff.rs`・`same_surface_tolerance.rs`の写しである。
 // 正本はRust側にあり、CPU側の押し込みの並びは`crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs`が持つ。
@@ -23,6 +24,7 @@ struct LocalVisibilitySetting
     uint blurPixelRadius; // 両側ぼかしの窓の半径(画素)。
     float blurSameSurfaceTolerance; // 両側ぼかしの窓の中で同じ面に載ると認める距離の上限の倍率。
     uint projectionKind; // 射影の量の映し方。`localVisibilityPerspectiveProjection`か`localVisibilityOrthographicProjection`である。
+    uint alignmentPadding; // 構造体全体を8バイトの倍数の72バイトにする詰め物。読まない。
 };
 
 // 位置を戻すのに要る射影の量。先頭の射影の量と末尾の映し方の番号を合わせる。

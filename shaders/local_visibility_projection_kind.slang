@@ -2,11 +2,11 @@
 // 3つとは、深度と奥行きの対応・正規化装置座標とビュー空間の横と縦の対応・1画素が覆う縦の幅であり、即時定数が運ぶ映し方の番号でこの3つだけを選ぶ。
 // 注意: この式は`crates/blitz_render/src/局所可視性補正/位置を戻す射影の量def/透視投影の位置の戻し方.rs`と
 // `crates/blitz_render/src/局所可視性補正/位置を戻す射影の量def/平行投影の位置の戻し方.rs`の写しである。正本はRust側にある。
+// 平行投影の横の半分の長さ(縦の半分の長さ×横縦比)の正本は`crates/blitz_math/src/frame/平行投影の量def.rs`の`横の半分の長さ`であり、同じ順で掛ける。
 // 透視投影の式は正本と同じ演算の順で書き、順を変えない。順を変えると単精度の丸めが分かれ、遮蔽のバイアスの境界に乗った画素で正本と写しの答えが食い違う。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
-// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs`の`映し方の番号`と同じ番号である。
-// 参照: 一致は`crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests/シェーダーの宣言tests.rs`が確かめる。
+// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`と同じ番号であり、一致は`cargo xtask conform`が突き合わせる。
 static const uint localVisibilityPerspectiveProjection = 0;
 static const uint localVisibilityOrthographicProjection = 1;
 
@@ -70,7 +70,8 @@ float2 localVisibilityViewPlaneOfNdc(LocalVisibilityProjection projection, float
     if (localVisibilityIsOrthographic(projection))
     {
         float halfHeight = projection.ndcToVerticalScale;
-        return float2(ndc.x * halfHeight * projection.aspectRatio, -ndc.y * halfHeight);
+        float halfWidth = halfHeight * projection.aspectRatio;
+        return float2(ndc.x * halfWidth, -ndc.y * halfHeight);
     }
     return float2(
         ndc.x * projection.ndcToVerticalScale * projection.aspectRatio * viewDepth,
@@ -83,7 +84,8 @@ float2 localVisibilityNdcOfPosition(LocalVisibilityProjection projection, float3
     if (localVisibilityIsOrthographic(projection))
     {
         float halfHeight = projection.ndcToVerticalScale;
-        return float2(viewPosition.x / (halfHeight * projection.aspectRatio), -viewPosition.y / halfHeight);
+        float halfWidth = halfHeight * projection.aspectRatio;
+        return float2(viewPosition.x / halfWidth, -viewPosition.y / halfHeight);
     }
     return float2(
         viewPosition.x / (projection.ndcToVerticalScale * projection.aspectRatio * viewDepth),

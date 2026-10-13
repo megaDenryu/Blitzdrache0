@@ -1,12 +1,11 @@
-//! 局所可視性のシェーダーの即時定数の宣言が、CPU側の即時定数の並びと映し方の番号に一致することの検査。
+//! 局所可視性のシェーダーの即時定数の宣言が、CPU側の即時定数の並びに一致することの検査。映し方の番号の値の一致は`cargo xtask conform`が突き合わせる。
 //! 親の試験はCPU側のバイト列の欄の位置を固定し、この試験はシェーダー側の宣言が同じ位置に同じ型の欄を置くことを固定する。
-//! 両方が揃って初めて、映し方の番号や遮蔽の半径を別の欄として読む食い違いが、絵に出る前に落ちる。
+//! 両方が揃って初めて、映し方の番号や遮蔽の半径を別の欄として読む食い違いと、範囲の長さとシェーダーが数える構造体の大きさの食い違いが、絵に出る前に落ちる。
 //!
 //! 共有の読み取り`シェーダー構造体の並び`は2成分の型と入れ子の構造体を扱わないため、この2つの構造体に現れる型の大きさだけをここで数える。
 //! 即時定数の宣言はどの欄も自分の大きさの境界に載るため、宣言の順に前から詰めた位置がそのまま開始位置になる。
 
-use super::super::{即時定数バイト数, 映し方の番号};
-use crate::映し方と描き方def::映し方Kind;
+use super::super::即時定数バイト数;
 
 const 即時定数の原文: &str = include_str!("../../../../../../../shaders/local_visibility_setting.slang");
 const 射影の原文: &str = include_str!("../../../../../../../shaders/local_visibility_projection_kind.slang");
@@ -80,7 +79,7 @@ fn シェーダーの射影の量はcpu側の先頭24バイトと同じ並びで
 }
 
 #[test]
-fn シェーダーの即時定数はcpu側と同じ並びで末尾に映し方の番号を置く() {
+fn シェーダーの即時定数はcpu側と同じ並びで後ろに映し方の番号と詰め物を置く() {
     let 並び = 欄の並びを読む(即時定数の原文, "LocalVisibilitySetting");
     let 期待 = 欄の一覧(&[
         ("LocalVisibilityProjectionConstants", "projectionConstants", 0),
@@ -94,24 +93,8 @@ fn シェーダーの即時定数はcpu側と同じ並びで末尾に映し方�
         ("uint", "blurPixelRadius", 56),
         ("float", "blurSameSurfaceTolerance", 60),
         ("uint", "projectionKind", 64),
+        ("uint", "alignmentPadding", 68),
     ]);
     assert_eq!(並び.欄一覧, 期待);
     assert_eq!(Ok(並び.バイト数), usize::try_from(即時定数バイト数));
-}
-
-#[test]
-fn シェーダーの映し方の番号はcpu側の番号と同じである() {
-    assert_eq!(シェーダーの番号を読む("localVisibilityPerspectiveProjection"), 映し方の番号(映し方Kind::透視投影));
-    assert_eq!(シェーダーの番号を読む("localVisibilityOrthographicProjection"), 映し方の番号(映し方Kind::平行投影));
-}
-
-fn シェーダーの番号を読む(名前: &str) -> u32 {
-    let 前置き = format!("static const uint {名前} = ");
-    let Some(行) = 射影の原文.lines().map(str::trim).find(|行| 行.starts_with(&前置き)) else {
-        panic!("{名前}の宣言が無い")
-    };
-    match 行.trim_start_matches(&前置き).trim_end_matches(';').parse() {
-        Ok(番号) => 番号,
-        Err(誤り) => panic!("{名前}の値を数として読めない: {誤り}"),
-    }
 }
