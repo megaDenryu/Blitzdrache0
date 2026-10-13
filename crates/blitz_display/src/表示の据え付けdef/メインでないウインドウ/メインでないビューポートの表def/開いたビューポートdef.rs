@@ -6,7 +6,8 @@ use std::sync::Arc;
 
 use blitz_render::ウィンドウ寸法;
 use winit::event::WindowEvent;
-use winit::window::Window;
+use winit::event_loop::ActiveEventLoop;
+use winit::window::{Window, WindowAttributes};
 
 /// 開いたビューポートとは、メインでないビューポートの OS のウインドウと、egui の入力の状態と、ウインドウの位置と大きさの情報と、直前の描画で文字を打っていたかの組のことである。出来事と描画のたびに書き換えるため、設計解釈マーカーを付けない。
 pub(in crate::表示の据え付けdef) struct 開いたビューポート {
@@ -17,8 +18,22 @@ pub(in crate::表示の据え付けdef) struct 開いたビューポート {
 }
 
 impl 開いたビューポート {
-    /// 作ったばかりの OS のウインドウから作る。位置と大きさの情報は、作った直後の値で埋める。メインでないビューポートはどれもメインのウインドウの中身を組む関数が開くため、親はメインのウインドウである。
-    pub(in crate::表示の据え付けdef) fn new(本体: &egui::Context, 識別子: egui::ViewportId, ウインドウ: Arc<Window>) -> Self {
+    /// 積み重ねた設定で、メインのウインドウを持ち主とする OS のウインドウを作り、開いたビューポートにする。持ち主のあるウインドウは、いつも持ち主より前に出る。
+    pub(in crate::表示の据え付けdef) fn try_ウインドウを作って開く(
+        イベントループ: &ActiveEventLoop,
+        本体: &egui::Context,
+        識別子: egui::ViewportId,
+        設定: &egui::ViewportBuilder,
+        持ち主: &Window,
+    ) -> Result<Self, winit::error::OsError> {
+        let 属性 = 持ち主にする(egui_winit::create_winit_window_attributes(本体, 設定.clone()), 持ち主);
+        let ウインドウ = Arc::new(イベントループ.create_window(属性)?);
+        egui_winit::apply_viewport_builder_to_window(本体, &ウインドウ, 設定);
+        Ok(Self::new(本体, 識別子, ウインドウ))
+    }
+
+    // 作ったばかりの OS のウインドウから作る。位置と大きさの情報は、作った直後の値で埋める。メインでないビューポートはどれもメインのウインドウの中身を組む関数が開くため、親はメインのウインドウである。
+    fn new(本体: &egui::Context, 識別子: egui::ViewportId, ウインドウ: Arc<Window>) -> Self {
         let 倍率 = egui_winit::pixels_per_point(本体, &ウインドウ);
         let winit統合 = egui_winit::State::new(本体.clone(), 識別子, ウインドウ.as_ref(), Some(倍率), ウインドウ.theme(), None);
         let mut 情報 = egui::ViewportInfo {
@@ -83,4 +98,21 @@ impl 開いたビューポート {
         self.文字を打っているか = 出力.ime.is_some();
         self.winit統合.handle_platform_output(&self.ウインドウ, 出力);
     }
+}
+
+// メインでないウインドウを、メインのウインドウを持ち主とする OS のウインドウにする。持ち主のあるウインドウは、いつも持ち主より前に出る。
+#[cfg(windows)]
+fn 持ち主にする(属性: WindowAttributes, 持ち主: &Window) -> WindowAttributes {
+    use winit::platform::windows::WindowAttributesExtWindows;
+    use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    match 持ち主.window_handle().map(|ハンドル| ハンドル.as_raw()) {
+        Ok(RawWindowHandle::Win32(ハンドル)) => 属性.with_owner_window(ハンドル.hwnd.get()),
+        _ => 属性,
+    }
+}
+
+// 持ち主のウインドウを作る手段を Windows でしか使わないため、ほかの OS では属性をそのまま使う。
+#[cfg(not(windows))]
+fn 持ち主にする(属性: WindowAttributes, _持ち主: &Window) -> WindowAttributes {
+    属性
 }

@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::散布の位置の計算::散布の最小間隔;
 use blitz_chunk_editing_core::{
-    チャンクの北西の角から測った水平の位置, チャンク中心から測った水平の位置, ファイルの中の編集中のチャンク, 世界のファイル, 世界のファイルCommand, 世界のファイルのコマンドの確認Error, 建物Command, 建物の確認Error, 建物の識別子, 建物外形定義,
+    チャンクの北西の角から測った水平の位置, ファイルの中の編集中のチャンク, 世界のファイル, 世界のファイルCommand, 世界のファイルのコマンドの確認Error, 建物Command, 建物の確認Error, 建物の識別子, 建物外形定義,
     建物定義の識別子, 散布Command, 散布の確認Error,
 };
 use blitz_design::{MValueObject, M不変Data};

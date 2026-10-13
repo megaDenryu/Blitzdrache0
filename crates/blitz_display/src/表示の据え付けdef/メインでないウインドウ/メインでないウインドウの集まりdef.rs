@@ -11,7 +11,7 @@ use std::sync::Arc;
 use blitz_render::{UI描画データ, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
-use winit::window::{Window, WindowAttributes, WindowId};
+use winit::window::{Window, WindowId};
 
 use super::super::{点あたり画素数, 表示の据え付けError};
 use super::メインでないウインドウのUI;
@@ -62,13 +62,10 @@ impl メインでないウインドウの集まり {
     ) -> Result<bool, 表示の据え付けError> {
         let 要求 = self.表.borrow().作る要求();
         for (識別子, 設定) in &要求 {
-            let 属性 = 持ち主にする(egui_winit::create_winit_window_attributes(本体, 設定.clone()), 持ち主);
-            let ウインドウ = Arc::new(イベントループ.create_window(属性)?);
-            egui_winit::apply_viewport_builder_to_window(本体, &ウインドウ, 設定);
-            let 寸法 = ウィンドウ寸法::new(ウインドウ.inner_size().width, ウインドウ.inner_size().height);
-            let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = ウインドウ.clone();
-            self.描画先.insert(*識別子, レンダラー.try_ウインドウの描画先を作る(ハンドルの元, 寸法)?);
-            self.表.borrow_mut().ウインドウを開いた(*識別子, 開いたビューポート::new(本体, *識別子, ウインドウ));
+            let 開いた = 開いたビューポート::try_ウインドウを作って開く(イベントループ, 本体, *識別子, 設定, 持ち主)?;
+            let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = 開いた.ウインドウ().clone();
+            self.描画先.insert(*識別子, レンダラー.try_ウインドウの描画先を作る(ハンドルの元, 開いた.物理寸法())?);
+            self.表.borrow_mut().ウインドウを開いた(*識別子, 開いた);
         }
         Ok(!要求.is_empty())
     }
@@ -118,21 +115,4 @@ impl メインでないウインドウの集まり {
             let _ = レンダラー.try_ウインドウの描画先を消す(番号);
         }
     }
-}
-
-// メインでないウインドウを、メインのウインドウを持ち主とする OS のウインドウにする。持ち主のあるウインドウは、いつも持ち主より前に出る。
-#[cfg(windows)]
-fn 持ち主にする(属性: WindowAttributes, 持ち主: &Window) -> WindowAttributes {
-    use winit::platform::windows::WindowAttributesExtWindows;
-    use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
-    match 持ち主.window_handle().map(|ハンドル| ハンドル.as_raw()) {
-        Ok(RawWindowHandle::Win32(ハンドル)) => 属性.with_owner_window(ハンドル.hwnd.get()),
-        _ => 属性,
-    }
-}
-
-// 持ち主のウインドウを作る手段を Windows でしか使わないため、ほかの OS では属性をそのまま使う。
-#[cfg(not(windows))]
-fn 持ち主にする(属性: WindowAttributes, _持ち主: &Window) -> WindowAttributes {
-    属性
 }
