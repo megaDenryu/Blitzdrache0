@@ -10,8 +10,8 @@ use blitz_chunk_editing_view::{チャンク編集のパネルの変更, 建物�
 use blitz_editor_view::道具の名乗り;
 use blitz_math::大域メートル;
 
+use super::super::選択の道具def::いちばん手前の当たりの道具;
 use super::登録した道具listtest準備::{三つの道具の一覧, 借りる部品};
-use super::選択の道具で選ぶ::いちばん手前の当たりの道具;
 
 #[test]
 fn 登録した順の名乗りの並びを答える() {
