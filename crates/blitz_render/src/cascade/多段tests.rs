@@ -11,6 +11,8 @@ mod 分割深度tests;
 mod 平行投影tests;
 #[path = "多段tests/平行投影test準備.rs"]
 mod 平行投影test準備;
+#[path = "多段tests/平行投影の入口tests.rs"]
+mod 平行投影の入口tests;
 #[path = "多段tests/平行投影の分け方tests.rs"]
 mod 平行投影の分け方tests;
 #[path = "多段tests/明示の境界tests.rs"]
