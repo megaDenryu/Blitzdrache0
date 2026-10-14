@@ -11,6 +11,8 @@
 
 #[path = "視点の配線def/フレーム視点def.rs"]
 mod フレーム視点def;
+#[path = "視点の配線def/平行投影の検証の視点.rs"]
+mod 平行投影の検証の視点;
 
 pub(crate) use フレーム視点def::フレーム視点;
 
