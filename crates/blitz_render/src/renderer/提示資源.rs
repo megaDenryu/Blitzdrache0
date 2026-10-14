@@ -38,6 +38,11 @@ pub(super) struct 提示画像組 {
 }
 
 impl 提示資源 {
+    /// 生成のときに受けた提示の方式。
+    pub(super) fn 提示の方式(&self) -> 提示の方式 {
+        self.提示の方式
+    }
+
     /// 画像取得・提示・実表示待機に渡すスワップチェーンのハンドル。
     pub(super) fn スワップチェーンハンドル(&self) -> vk::SwapchainKHR {
         self.swapchain.handle

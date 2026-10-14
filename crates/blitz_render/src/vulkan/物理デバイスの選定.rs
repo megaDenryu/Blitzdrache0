@@ -20,6 +20,7 @@ mod 選定tests;
 use ash::vk;
 
 use crate::error::レンダラーError;
+use crate::gpuの名前def::GPUの名前;
 use crate::vulkan::ディスクリプタ索引機能;
 use candidate::選定候補;
 
@@ -52,7 +53,7 @@ impl 選定候補 {
     fn from物理デバイス(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, 添字: usize) -> Self {
         // 安全性: instance・物理デバイスは生成・列挙済みで有効。
         let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
-        let 機材名 = 性質.device_name_as_c_str().map_or_else(|_| "(機材名を読めなかった)".to_string(), |名前| 名前.to_string_lossy().into_owned());
+        let 機材名 = GPUの名前::from物理デバイスの性質(&性質).to_string();
         let discreteか = 性質.device_type == vk::PhysicalDeviceType::DISCRETE_GPU;
         Self::new(
             添字,

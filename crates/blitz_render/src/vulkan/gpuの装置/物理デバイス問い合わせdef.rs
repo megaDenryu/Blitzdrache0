@@ -5,6 +5,8 @@
 
 use ash::vk;
 
+use crate::gpuの名前def::GPUの名前;
+
 #[derive(Clone, Copy)]
 pub(crate) struct 物理デバイス問い合わせ<'a> {
     instance: &'a ash::Instance,
@@ -25,6 +27,13 @@ impl<'a> 物理デバイス問い合わせ<'a> {
     pub(crate) fn 形式の性質を取得する(&self, 形式: vk::Format) -> vk::FormatProperties {
         // 安全性: 同上。
         unsafe { self.instance.get_physical_device_format_properties(self.physical_device, 形式) }
+    }
+
+    /// ドライバが報告するGPUの名前。
+    pub(crate) fn gpuの名前を読み出す(&self) -> GPUの名前 {
+        // 安全性: 同上。
+        let 性質 = unsafe { self.instance.get_physical_device_properties(self.physical_device) };
+        GPUの名前::from物理デバイスの性質(&性質)
     }
 
     /// GPUタイムスタンプ計測の前提確認(判断30)。戻り値は、そのキューファミリでタイムスタンプが

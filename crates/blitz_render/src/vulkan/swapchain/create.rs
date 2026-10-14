@@ -28,7 +28,7 @@ impl スワップチェーン {
         let 画像数 = select::calc画像数(&能力);
         // 安全性: 同上。
         let 対応する提示モード = unsafe { surface_loader.get_physical_device_surface_present_modes(物理デバイス, surface)? };
-        let 提示モード = select::提示モードを選ぶ(提示の方式, &対応する提示モード);
+        let 提示モード = select::try_提示モードを選ぶ(提示の方式, &対応する提示モード)?;
         // 読み戻し(判断9)のため、対応していればTRANSFER_SRCを追加する。
         // 非対応環境では`try_一フレーム描画して読み戻す`のコピーコマンドが検証エラーになりうるが、
         // 通常描画(`try_一フレーム描画する`)には影響しない。

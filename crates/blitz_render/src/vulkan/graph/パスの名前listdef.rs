@@ -24,6 +24,11 @@ impl パスの名前List {
         )
     }
 
+    /// 並んだパスの数。同じ名前の重複も数える。
+    pub(crate) fn パスの数(&self) -> usize {
+        self.0.len()
+    }
+
     /// 積んだ順に名前を1つずつ返す。
     pub fn iter名前(&self) -> impl Iterator<Item = &'static str> + '_ {
         self.0.iter().copied()

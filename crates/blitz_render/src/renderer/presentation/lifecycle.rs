@@ -31,6 +31,11 @@ impl 提示 {
         Ok(退役)
     }
 
+    /// 生成のときに受け、作り直しにも使う提示の方式。
+    pub(in crate::renderer) fn 提示の方式(&self) -> 提示の方式 {
+        self.資源.提示の方式()
+    }
+
     pub(in crate::renderer) fn 破棄する(&self, device: &ash::Device, swapchain_loader: &ash::khr::swapchain::Device) {
         self.資源.破棄する(device, swapchain_loader);
     }

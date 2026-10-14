@@ -6,9 +6,11 @@ use std::sync::Arc;
 use ash::vk;
 
 use super::GPUの装置;
+use super::物理デバイス問い合わせdef::物理デバイス問い合わせ;
 use super::組み立て途中のgpuの装置def::組み立て途中のGPUの装置;
 use crate::error::レンダラーError;
 use crate::extent::ウィンドウ寸法;
+use crate::gpuの名前def::GPUの名前;
 use crate::renderer::ウィンドウのハンドルの元;
 use crate::vulkan;
 use crate::vulkan::gpuデバイス::GPUデバイス;
@@ -77,6 +79,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
     pub(super) device: GPUデバイス,
     pub(super) queue: vk::Queue,
     pub(super) 実表示計測状況: 実表示計測状況,
+    pub(super) gpuの名前: GPUの名前, // 選んだ物理デバイスのドライバが報告する名前
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
@@ -87,6 +90,7 @@ impl 選んだ物理デバイスと作った論理デバイス {
         let ディスクリプタ索引上限 = vulkan::ディスクリプタ索引機能::上限を採取する(instance, physical_device);
         let 大点描画対応 = vulkan::物理デバイスの選定::大きな点描画に対応するか(instance, physical_device);
         let 実表示計測状況 = vulkan::実表示計測::調べる(instance, physical_device, 実表示計測要求);
+        let gpuの名前 = 物理デバイス問い合わせ::new(instance, physical_device).gpuの名前を読み出す();
         let (device, queue) = vulkan::device::try_生成する(instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
         Ok(Self {
             physical_device,
@@ -95,6 +99,7 @@ impl 選んだ物理デバイスと作った論理デバイス {
             device,
             queue,
             実表示計測状況,
+            gpuの名前,
         })
     }
 }

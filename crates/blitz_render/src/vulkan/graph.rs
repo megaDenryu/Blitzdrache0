@@ -28,8 +28,6 @@ mod usage;
 mod カラー添付列def;
 #[path = "graph/クリア指定def.rs"]
 mod クリア指定def;
-#[path = "graph/タイムスタンプの書き込み.rs"]
-pub(crate) mod タイムスタンプの書き込み;
 #[path = "graph/バッファの登録簿.rs"]
 mod バッファの登録簿;
 #[path = "graph/バッファバリアの導出.rs"]
@@ -64,7 +62,9 @@ pub(crate) use state::画像状態;
 pub(crate) use usage::{バッファ用途, 画像用途};
 pub(crate) use カラー添付列def::カラー添付列;
 pub(crate) use クリア指定def::クリア指定;
-pub(crate) use パスの区切りdef::{パスの区切り, 区切りを持つパスの名前List};
+#[cfg(test)]
+pub(crate) use パスの区切りdef::パスの区切り;
+pub(crate) use パスの区切りdef::区切りを持つパスの名前;
 pub use パスの名前listdef::パスの名前List;
 pub(crate) use 初期状態::{
     uiテクスチャの画素段読み直後状態, 前フレームhdr中間画像読み直後状態, 前フレームコンピュート読み直後状態, 前フレームシャドウマップ読み直後状態, 前フレーム今のフレームの色読み直後状態, 前フレーム動きベクトル書き込み直後状態,
