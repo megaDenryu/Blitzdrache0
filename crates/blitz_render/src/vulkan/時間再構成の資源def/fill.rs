@@ -22,7 +22,7 @@ fn 部分範囲() -> vk::ImageSubresourceRange {
 /// 前提: 4枚とも確保直後でレイアウトはUNDEFINEDであり、GPUはまだどれも使っていない。
 pub(super) fn try_履歴を零で埋める(転送環境: &転送実行環境, 画像組: &時間再構成の画像組) -> Result<(), レンダラーError> {
     let 色 = vk::ClearColorValue { float32: [0.0; 4] };
-    let 画像一覧: Vec<vk::Image> = 画像組.履歴.iter().chain(&画像組.履歴の覆いの割合).map(|履歴| 履歴.画像).collect();
+    let 画像一覧: Vec<vk::Image> = 画像組.履歴.iter().flat_map(|組| 組.画像の並び()).collect();
     let 一時 = 転送環境.try_転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     let device = 積み先.論理デバイス();
