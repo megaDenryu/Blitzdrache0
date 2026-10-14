@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{見本が決めた見え方, 視点の向き};
 
-use crate::シーンビューdef::{to描き方Kind, to映し方Kind, シーンビューの映し方と描き方};
+use crate::シーンビューdef::{to描き方kind, to映し方kind, シーンビューの映し方と描き方};
 
 /// 見本のシーンビューの指定とは、並べ方の見本が新しく置く1枚のシーンビューに当てる映し方と描き方と視点の向きの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,7 +25,7 @@ impl 見本のシーンビューの指定 {
 
     /// 見本の木が決めた見え方から作る。層4の映し方と描き方の区別を、レンダラーの実行時の値へ写して組む。
     pub(crate) fn from見本が決めた見え方(見え方: 見本が決めた見え方) -> Self {
-        Self::new(シーンビューの映し方と描き方::from映し方と描き方(to映し方Kind(見え方.映し方()), to描き方Kind(見え方.描き方())), 見え方.向き())
+        Self::new(シーンビューの映し方と描き方::from映し方と描き方(to映し方kind(見え方.映し方()), to描き方kind(見え方.描き方())), 見え方.向き())
     }
 
     /// 当てる映し方と描き方の組。

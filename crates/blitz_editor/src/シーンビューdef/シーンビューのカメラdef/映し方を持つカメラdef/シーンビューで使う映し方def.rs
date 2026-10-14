@@ -26,7 +26,7 @@ impl シーンビューで使う映し方 {
     }
 
     /// 描画の側の映し方。
-    pub(crate) fn as映し方Kind(self) -> 映し方Kind {
+    pub(crate) fn as映し方kind(self) -> 映し方Kind {
         self.0
     }
 
