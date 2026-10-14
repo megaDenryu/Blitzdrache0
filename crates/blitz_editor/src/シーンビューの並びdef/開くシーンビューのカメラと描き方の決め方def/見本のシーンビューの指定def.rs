@@ -4,13 +4,13 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::視点の向き;
-use blitz_render::{描き方Kind, 映し方Kind};
+
+use crate::シーンビューdef::シーンビューの映し方と描き方;
 
 /// 見本のシーンビューの指定とは、並べ方の見本が新しく置く1枚のシーンビューに当てる映し方と描き方と視点の向きの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 見本のシーンビューの指定 {
-    映し方: 映し方Kind,
-    描き方: 描き方Kind,
+    映し方と描き方: シーンビューの映し方と描き方,
     向き: 視点の向き,
 }
 
@@ -18,19 +18,14 @@ impl M不変Data for 見本のシーンビューの指定 {}
 impl MValueObject for 見本のシーンビューの指定 {}
 
 impl 見本のシーンビューの指定 {
-    /// 映し方と描き方と視点の向きから作る。
-    pub(crate) fn new(映し方: 映し方Kind, 描き方: 描き方Kind, 向き: 視点の向き) -> Self {
-        Self { 映し方, 描き方, 向き }
+    /// 映し方と描き方の組と視点の向きから作る。組は `シーンビューの映し方と描き方::from映し方と描き方` で作る(見本は「平行」を押す前の描き方を持たないため)。
+    pub(crate) fn new(映し方と描き方: シーンビューの映し方と描き方, 向き: 視点の向き) -> Self {
+        Self { 映し方と描き方, 向き }
     }
 
-    /// 当てる映し方。
-    pub(crate) fn 映し方(&self) -> 映し方Kind {
-        self.映し方
-    }
-
-    /// 当てる描き方。
-    pub(crate) fn 描き方(&self) -> 描き方Kind {
-        self.描き方
+    /// 当てる映し方と描き方の組。
+    pub(crate) fn 映し方と描き方(&self) -> シーンビューの映し方と描き方 {
+        self.映し方と描き方
     }
 
     /// 当てる視点の向き。
