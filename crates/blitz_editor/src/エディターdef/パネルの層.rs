@@ -14,8 +14,6 @@ mod 借りたパネルdef;
 mod 入力を受けるパネルdef;
 #[path = "パネルの層/入力を受けるパネルの組def.rs"]
 mod 入力を受けるパネルの組def;
-#[path = "パネルの層/並べ方へ揃える材料def.rs"]
-mod 並べ方へ揃える材料def;
 #[path = "パネルの層/押したパネルdef.rs"]
 mod 押したパネルdef;
 
@@ -24,5 +22,4 @@ pub(super) use パネルの集まりdef::パネルの集まり;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図という入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
-pub(super) use 並べ方へ揃える材料def::並べ方へ揃える材料;
 pub(super) use 押したパネルdef::押したパネル;
