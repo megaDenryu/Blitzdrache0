@@ -97,6 +97,8 @@ mod 地形詳細段の選択tests;
 pub mod 地表層テクスチャ集;
 #[path = "局所可視性.rs"]
 pub mod 局所可視性;
+#[path = "明るさの圧縮.rs"]
+pub mod 明るさの圧縮;
 #[path = "時間再構成.rs"]
 pub mod 時間再構成;
 #[path = "自動露出.rs"]

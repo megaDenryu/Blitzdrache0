@@ -1,10 +1,10 @@
-// M7: 明るさの圧縮パス(判断38・39)。HDR中間画像(リニア)を全画面三角形でサンプリングし、
+// M7: 明るさの圧縮パス(判断38・39)。高ダイナミックレンジの中間画像(リニア)を全画面三角形でサンプリングし、
 // 光のにじみ(1/2解像度)を加算合成してから露出乗算とACES近似で表示リニア0..1へ圧縮する。
 // スワップチェーンはSRGB形式のため、sRGBへの符号化はハードウェアが行う。
-// 背景の色で塗る視点では、HDR中間画像のアルファが覆いの割合であり、色は覆いの割合を掛けた値である。覆いの割合が0の画素は背景の色をそのまま出し、
+// 背景の色で塗る視点では、高ダイナミックレンジの中間画像のアルファが覆いの割合であり、色は覆いの割合を掛けた値である。覆いの割合が0の画素は背景の色をそのまま出し、
 // 0より大きい画素は色を覆いの割合で割り戻して圧縮し、残りの割合を背景の色で埋める。光のにじみは覆いの割合が0の画素には足さない。
 // 空を描く視点は全画素が覆われているため混ぜず、今までと同じ式で圧縮する。
-// CPU側の正本は`crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def.rs`(即時定数の並びと混ぜ方の番号)である。
+// 画素の混ぜ方と`acesFilm`と`bloomStrength`は`crates/blitz_engine/src/明るさの圧縮/画素の圧縮.rs`の写しであり、演算の順をそれと一致させる。即時定数の並びと混ぜ方の番号の正本は`crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def.rs`である。
 // 参照: `_doc/設計/映し方と描き方の実装の設計.md`「2.4 簡単な描き方と完全な描き方の境目」の背景の色の項
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
@@ -82,7 +82,7 @@ static const float bloomStrength = 0.06;
 [shader("fragment")]
 float4 fragmentMain(VertexOutput input) : SV_Target
 {
-    // 光のにじみはリニアHDRのまま加算し、露出・トーンカーブは合成後の値に一度だけ掛ける(判断38の色の流れ)。
+    // 光のにじみは線形の高ダイナミックレンジの値のまま加算し、露出・トーンカーブは合成後の値に一度だけ掛ける(判断38の色の流れ)。
     if (exposurePush.backgroundBlend == backgroundBlendNone)
     {
         float3 hdr = hdrTexture.Sample(input.uv).rgb + bloomTexture.Sample(input.uv).rgb * bloomStrength;
