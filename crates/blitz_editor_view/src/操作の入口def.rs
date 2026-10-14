@@ -23,6 +23,9 @@ impl 操作の入口 {
     pub(crate) fn ファイルを開いているか(&self) -> bool {
         self.表示に使う値.次の履歴の項目().is_some()
     }
+    pub(crate) fn 映し方と描き方のボタンの表示(&self, 番号: crate::シーンビューの番号) -> Option<crate::映し方と描き方のボタンの表示> {
+        self.表示に使う値.映し方と描き方のボタンの表示(番号)
+    }
     pub(crate) fn 操作の一覧を出す(&mut self) {
         self.操作の一覧を出しているか = true;
     }
