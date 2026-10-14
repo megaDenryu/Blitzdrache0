@@ -9,8 +9,8 @@ use blitz_render::視点の3Dの絵の結末;
 
 use crate::この描画のウインドウdef::矩形へ描くシーンビュー;
 
-pub(crate) use self::シーンを描いたResultdef::シーンを描いたResult;
-use self::シーンビューの3Dの絵の結末とパスの数def::シーンビューの3Dの絵の結末とパスの数;
+pub(crate) use self::シーンを描いたresultdef::シーンを描いたResult;
+use self::シーンビューの3dの絵の結末とパスの数def::シーンビューの3Dの絵の結末とパスの数;
 
 /// シーンを描いた報告とは、シーンを描いた結果と、描画入力に置いたシーンビューごとの3Dの絵の結末とパスの数の並び(置いた順)と、そのフレームで視点のシェーダー定数を書き込んだ視点の数と、読み戻す視点のシーンビューと、描いた後の収束を待つ期限の組のことである。
 pub(crate) struct シーンを描いた報告 {
@@ -64,10 +64,10 @@ impl シーンを描いた報告 {
     }
 }
 
-#[path = "シーンを描いた結果def/シーンを描いたResultdef.rs"]
-mod シーンを描いたResultdef;
-#[path = "シーンを描いた結果def/シーンビューの3Dの絵の結末とパスの数def.rs"]
-mod シーンビューの3Dの絵の結末とパスの数def;
+#[path = "シーンを描いた結果def/シーンを描いたresultdef.rs"]
+mod シーンを描いたresultdef;
+#[path = "シーンを描いた結果def/シーンビューの3dの絵の結末とパスの数def.rs"]
+mod シーンビューの3dの絵の結末とパスの数def;
 
 #[cfg(test)]
 #[path = "シーンを描いた結果def/シーンを描いた報告test準備.rs"]
