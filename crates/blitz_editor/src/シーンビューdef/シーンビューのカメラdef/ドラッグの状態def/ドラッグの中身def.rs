@@ -5,8 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::カメラ;
 use blitz_math::{ワールド, 位置};
 
-use super::視点のドラッグ;
-use crate::シーンビューdef::シーンビューのカメラdef::{中ドラッグでつかんだ水平面, 回す中心};
+use super::{中ドラッグでつかんだ水平面, 回す中心, 視点のドラッグ};
 
 /// ドラッグの中身とは、視点のドラッグを押した時点で決めた、回す中心か、平行に動かす水平面か、注視点へ寄ることかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
