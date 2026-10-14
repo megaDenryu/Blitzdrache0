@@ -42,6 +42,8 @@ mod レンダラーdef;
 mod 一フレームの描画;
 #[path = "renderer/任意入力の材料.rs"]
 mod 任意入力の材料;
+#[path = "renderer/完全な描き方で描く映し方def.rs"]
+mod 完全な描き方で描く映し方def;
 #[path = "renderer/布の読み戻し.rs"]
 mod 布の読み戻し;
 #[path = "renderer/描画の計測def.rs"]

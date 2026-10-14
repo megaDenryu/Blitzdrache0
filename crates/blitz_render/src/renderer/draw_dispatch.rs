@@ -20,7 +20,7 @@ mod フレームで共有する書き込み;
 #[path = "draw_dispatch/フレームに1回の材料.rs"]
 mod フレームに1回の材料;
 #[path = "draw_dispatch/完全な描き方の視点の入力def.rs"]
-mod 完全な描き方の視点の入力def;
+pub(super) mod 完全な描き方の視点の入力def;
 #[path = "draw_dispatch/描き方に依らない視点の資源def.rs"]
 mod 描き方に依らない視点の資源def;
 #[path = "draw_dispatch/簡単な描き方の視点の記録の材料.rs"]
