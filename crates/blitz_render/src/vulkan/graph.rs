@@ -29,7 +29,7 @@ mod カラー添付列def;
 #[path = "graph/クリア指定def.rs"]
 mod クリア指定def;
 #[path = "graph/タイムスタンプの書き込み.rs"]
-mod タイムスタンプの書き込み;
+pub(crate) mod タイムスタンプの書き込み;
 #[path = "graph/バッファの登録簿.rs"]
 mod バッファの登録簿;
 #[path = "graph/バッファバリアの導出.rs"]
