@@ -32,6 +32,11 @@ impl 自動露出の収束を待つ時間 {
         Self { 長さ }
     }
 
+    /// 待つ長さが0の時間。期限は始めた時刻に過ぎる。自動露出の収束に依らない絵の期限に使う。
+    pub(crate) fn zero() -> Self {
+        Self { 長さ: Duration::ZERO }
+    }
+
     /// 待つ長さを指定して作る。時刻の進みを決めて再描画の予定を確かめる試験だけが使う。
     #[cfg(test)]
     pub(crate) fn from長さ(長さ: Duration) -> Self {
