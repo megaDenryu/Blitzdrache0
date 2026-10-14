@@ -4,9 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { 単価を引く } from "./単価表.mjs";
 
-// 引き継ぎの目安は CLAUDE.md「費用とキャッシュの運用」の決まりの写しである。メインの会話は文脈の上限に対する割合で見る。
-export const 兵士の文脈の引き継ぎ目安 = 200000;
-export const 大佐の文脈の引き継ぎ目安 = 400000;
+// メインの会話の引き継ぎは、文脈の上限に対する割合で見る。サブエージェントの目安は 見る.mjs が実測から求める。
 export const メインの文脈の引き継ぎ割合 = 0.8;
 const 書き直しの書き込みしきい値 = 20000;
 
