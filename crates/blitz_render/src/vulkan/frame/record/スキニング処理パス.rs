@@ -5,10 +5,11 @@ use ash::vk;
 
 use crate::vulkan::frame::スキニング描画入力;
 use crate::vulkan::graph::{バッファハンドル, バッファ用途, パス宣言, パス種別};
+use crate::積むパスの名前;
 
 pub(super) fn スキニング処理パスを宣言する<'a>(出力ハンドル: バッファハンドル, 入力: &'a スキニング描画入力) -> パス宣言<'a> {
     パス宣言::new(
-        "スキニング",
+        積むパスの名前::スキニング,
         Vec::new(),
         Vec::new(),
         Vec::new(),

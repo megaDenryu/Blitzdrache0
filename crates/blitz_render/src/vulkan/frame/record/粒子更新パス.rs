@@ -5,10 +5,11 @@ use ash::vk;
 
 use crate::vulkan::frame::粒子描画入力;
 use crate::vulkan::graph::{バッファハンドル, バッファ用途, パス宣言, パス種別};
+use crate::積むパスの名前;
 
 pub(super) fn 粒子更新パスを宣言する<'a>(粒子ハンドル: バッファハンドル, 粒子入力: &'a 粒子描画入力) -> パス宣言<'a> {
     パス宣言::new(
-        "粒子更新",
+        積むパスの名前::粒子更新,
         Vec::new(),
         Vec::new(),
         Vec::new(),

@@ -13,8 +13,9 @@ use ash::vk;
 
 use crate::vulkan::graph;
 use crate::vulkan::材質資源表::書き換える重みの画像;
+use crate::積むパスの名前;
 
-const パス名: &str = "地表の層の重みの書き換え";
+const パス名: &str = 積むパスの名前::地表の層の重みの書き換え;
 
 /// 1枚の重みの画像を、フレームスロットのバッファから写す1件の転送。
 #[derive(Debug, Clone, Copy)]
