@@ -50,6 +50,10 @@ mod 画面上の位置def;
 mod 相対輝度def;
 #[path = "時間再構成/線形色def.rs"]
 mod 線形色def;
+#[path = "時間再構成/覆いの割合def.rs"]
+mod 覆いの割合def;
+#[path = "時間再構成/覆いの割合を持つ色の再構成.rs"]
+mod 覆いの割合を持つ色の再構成;
 #[path = "時間再構成/輝度で重み付けたブレンド.rs"]
 mod 輝度で重み付けたブレンド;
 #[path = "時間再構成/近傍の色の範囲def.rs"]
@@ -79,6 +83,9 @@ mod 画素内ずらしの列tests;
 #[cfg(test)]
 #[path = "時間再構成/範囲に収めるtests.rs"]
 mod 範囲に収めるtests;
+#[cfg(test)]
+#[path = "時間再構成/覆いの割合の再構成tests.rs"]
+mod 覆いの割合の再構成tests;
 #[cfg(test)]
 #[path = "時間再構成/輝度の重み付けtests.rs"]
 mod 輝度の重み付けtests;

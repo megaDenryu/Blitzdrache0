@@ -25,25 +25,42 @@ float temporalRelativeLuminance(float3 color)
     return unfusedAdd(unfusedAdd(weightedRed, weightedGreen), weightedBlue);
 }
 
-// 成分1つぶんの重み付き平均。
-float temporalMixComponent(float history, float current, float historyWeight, float currentWeight, float weightSum)
+// 履歴と今のフレームの色の輝度から決めた混合の重み。色の3成分と覆いの割合を同じ重みで混ぜるため、重みを値として持つ。
+// 注意: CPU正本は`crates/blitz_engine/src/時間再構成/輝度で重み付けたブレンド.rs`の`輝度で決めた混合の重み`である。
+struct TemporalBlendWeights
 {
-    float weighted = unfusedAdd(unfusedMultiply(history, historyWeight), unfusedMultiply(current, currentWeight));
-    return weighted / weightSum;
-}
+    float history;
+    float current;
+    float sum;
+};
 
-// 明るい側の寄与を下げてから履歴と今のフレームを混ぜる。両者の輝度が等しいとき、この混合は指数移動平均と一致する。
+// 明るい側の寄与を下げる重み。両者の輝度が等しいとき、この重みで混ぜた値は指数移動平均と一致する。
 // 注意: 重みを作る演算の順もCPU正本(`luminance_weighted_blend.rs`)の写しである。
 // 割り算は融合の対象にならないため、積と和だけを融合しない演算へ置き換える。
+TemporalBlendWeights temporalLuminanceBlendWeights(float3 history, float3 current, float currentFrameRatio)
+{
+    TemporalBlendWeights weights;
+    weights.history = unfusedSubtract(1.0, currentFrameRatio) / unfusedAdd(1.0, temporalRelativeLuminance(history));
+    weights.current = currentFrameRatio / unfusedAdd(1.0, temporalRelativeLuminance(current));
+    weights.sum = unfusedAdd(weights.history, weights.current);
+    return weights;
+}
+
+// 成分1つぶんの重み付き平均。
+float temporalMixComponent(float history, float current, TemporalBlendWeights weights)
+{
+    float weighted = unfusedAdd(unfusedMultiply(history, weights.history), unfusedMultiply(current, weights.current));
+    return weighted / weights.sum;
+}
+
+// 明るい側の寄与を下げてから履歴と今のフレームを混ぜる。
 float3 temporalLuminanceWeightedBlend(float3 history, float3 current, float currentFrameRatio)
 {
-    float historyWeight = unfusedSubtract(1.0, currentFrameRatio) / unfusedAdd(1.0, temporalRelativeLuminance(history));
-    float currentWeight = currentFrameRatio / unfusedAdd(1.0, temporalRelativeLuminance(current));
-    float weightSum = unfusedAdd(historyWeight, currentWeight);
+    TemporalBlendWeights weights = temporalLuminanceBlendWeights(history, current, currentFrameRatio);
     return float3(
-        temporalMixComponent(history.r, current.r, historyWeight, currentWeight, weightSum),
-        temporalMixComponent(history.g, current.g, historyWeight, currentWeight, weightSum),
-        temporalMixComponent(history.b, current.b, historyWeight, currentWeight, weightSum));
+        temporalMixComponent(history.r, current.r, weights),
+        temporalMixComponent(history.g, current.g, weights),
+        temporalMixComponent(history.b, current.b, weights));
 }
 
 // 1画素ぶんの再構成。採否を最初に見るのは、捨てる画素で履歴の色も近傍の範囲も結果へ1つも関与させないためである。
@@ -63,4 +80,27 @@ float3 temporalReconstructPixel(
     }
     float3 clampedHistory = clamp(historyColor, neighborhoodMinimum, neighborhoodMaximum);
     return temporalLuminanceWeightedBlend(clampedHistory, currentColor, currentFrameRatio);
+}
+
+// 1画素ぶんの覆いの割合の再構成。色と同じ採否に従い、近傍の覆いの割合の範囲で収め、色と同じ重みで混ぜる。
+// 同じ重みで混ぜるのは、色が覆いの割合を掛けた値であり、混ぜた色を混ぜた覆いの割合で割り戻した値を混ぜる前の2つの色の間に入れるためである。
+// 注意: 合成の順の正本は`crates/blitz_engine/src/時間再構成/覆いの割合を持つ色の再構成.rs`であり、ここはその写しである。
+// 重みは収めた履歴の色と今のフレームの色から求める。`temporalReconstructPixel`が色を混ぜる重みと同じ値である。
+float temporalReconstructCoverage(
+    float currentCoverage,
+    float historyCoverage,
+    float neighborhoodMinimum,
+    float neighborhoodMaximum,
+    float3 clampedHistoryColor,
+    float3 currentColor,
+    bool admitted,
+    float currentFrameRatio)
+{
+    if (!admitted)
+    {
+        return currentCoverage;
+    }
+    float clampedHistory = clamp(historyCoverage, neighborhoodMinimum, neighborhoodMaximum);
+    TemporalBlendWeights weights = temporalLuminanceBlendWeights(clampedHistoryColor, currentColor, currentFrameRatio);
+    return temporalMixComponent(clampedHistory, currentCoverage, weights);
 }
