@@ -62,6 +62,8 @@ mod 空中遠近合成パス;
 mod 簡単な描き方のパス;
 #[path = "record/簡単な描き方の視点の記録の材料def.rs"]
 pub(crate) mod 簡単な描き方の視点の記録の材料def;
+#[path = "record/空の描き方の材料def.rs"]
+pub(crate) mod 空の描き方の材料def;
 #[path = "record/簡単な陰影の共有セット束縛def.rs"]
 pub(crate) mod 簡単な陰影の共有セット束縛def;
 #[path = "record/粒子描画パス.rs"]
