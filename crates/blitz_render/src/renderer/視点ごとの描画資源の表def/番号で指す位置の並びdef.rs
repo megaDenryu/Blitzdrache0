@@ -82,6 +82,11 @@ impl<資源> 番号で指す位置の並び<資源> {
         self.位置一覧.get_mut(位置).and_then(|位置| 位置.資源.as_mut()).unwrap_or_else(|| panic!("番号で確かめた位置{位置}に資源が無い"))
     }
 
+    /// 消されずに残っている資源を、位置の順に返す。
+    pub(in crate::renderer) fn iter生きている資源(&self) -> impl Iterator<Item = &資源> + '_ {
+        self.位置一覧.iter().filter_map(|位置| 位置.資源.as_ref())
+    }
+
     pub(in crate::renderer) fn iter生きている資源mut(&mut self) -> impl Iterator<Item = &mut 資源> + '_ {
         self.位置一覧.iter_mut().filter_map(|位置| 位置.資源.as_mut())
     }

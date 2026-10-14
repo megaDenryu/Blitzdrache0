@@ -13,6 +13,17 @@ impl パスの名前List {
         Self(名前の並び.collect())
     }
 
+    /// 積んだ順の位置の範囲の名前を、同じ順で取り出した並び。前提: 範囲はこの並びの中にある。
+    pub(crate) fn 範囲を取り出す(&self, 範囲: std::ops::Range<usize>) -> Self {
+        let 長さ = self.0.len();
+        Self(
+            self.0
+                .get(範囲.clone())
+                .unwrap_or_else(|| panic!("範囲{範囲:?}が長さ{長さ}のパスの名前Listを外れた(区切りを積んだ位置から作る不変条件が破れた)"))
+                .to_vec(),
+        )
+    }
+
     /// 積んだ順に名前を1つずつ返す。
     pub fn iter名前(&self) -> impl Iterator<Item = &'static str> + '_ {
         self.0.iter().copied()

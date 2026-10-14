@@ -70,6 +70,7 @@ impl<'材料> フレームの記録の材料<'材料> {
     pub(crate) fn フレームのグラフを組む(self) -> 組んだフレームのグラフ<'材料> {
         let mut グラフ = graph::グラフ::new();
         let 前段 = 共有の前段::共有の前段を積む(&mut グラフ, self.ウインドウ一覧, self.共有の焼き上げ);
+        グラフ.共有の前段を積み終える();
         let mut 持ち越し = フレームに1回のパスの持ち越し::default();
         let mut 視点ごとの3dのパスの数 = Vec::with_capacity(前段.ウインドウ一覧.iter().map(|ウインドウ| ウインドウ.視点一覧.len()).sum());
         for (順番, ウインドウ) in 前段.ウインドウ一覧.iter().enumerate() {
