@@ -61,10 +61,10 @@ mod 操作の表示に使う値def;
 mod 操作の表示の文言def;
 #[path = "文字の入力の状態def.rs"]
 mod 文字の入力の状態def;
-#[path = "映し方と描き方のボタンの表示def.rs"]
-mod 映し方と描き方のボタンの表示def;
 #[path = "映し方と描き方のボタンdef.rs"]
 mod 映し方と描き方のボタンdef;
+#[path = "映し方と描き方のボタンの表示def.rs"]
+mod 映し方と描き方のボタンの表示def;
 #[path = "映し方と描き方を選ぶ操作def.rs"]
 mod 映し方と描き方を選ぶ操作def;
 #[path = "次の履歴の項目def.rs"]
