@@ -81,7 +81,7 @@ impl<'シーンビュー> 描き方と映し方を照合したシーンビュー
 
 #[cfg(test)]
 #[path = "描き方と映し方の照合/描き方と映し方の照合tests.rs"]
-mod 描き方と映し方の照合tests;
+pub(super) mod 描き方と映し方の照合tests;
 #[cfg(test)]
 #[path = "描き方と映し方の照合/提示した視点の記録tests.rs"]
 mod 提示した視点の記録tests;
