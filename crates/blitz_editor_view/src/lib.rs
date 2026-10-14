@@ -25,6 +25,8 @@ mod エディターの操作の宣言def;
 mod エディターの画面def;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
+#[path = "シーンビューごとの描画の知らせmapdef.rs"]
+mod シーンビューごとの描画の知らせmapdef;
 #[path = "シーンビューの描き方def.rs"]
 mod シーンビューの描き方def;
 #[path = "シーンビューの映し方def.rs"]

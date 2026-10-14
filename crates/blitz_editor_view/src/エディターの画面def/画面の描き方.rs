@@ -77,6 +77,9 @@ impl<道具: 道具のパネル> エディターの画面<道具> {
 }
 
 #[cfg(test)]
+#[path = "画面の描き方/押せない完全のtests.rs"]
+mod 押せない完全のtests;
+#[cfg(test)]
 #[path = "画面の描き方/映し方と描き方のボタンの木tests.rs"]
 mod 映し方と描き方のボタンの木tests;
 
