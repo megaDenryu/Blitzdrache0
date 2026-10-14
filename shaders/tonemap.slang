@@ -1,6 +1,11 @@
 // M7: 明るさの圧縮パス(判断38・39)。HDR中間画像(リニア)を全画面三角形でサンプリングし、
 // 光のにじみ(1/2解像度)を加算合成してから露出乗算とACES近似で表示リニア0..1へ圧縮する。
 // スワップチェーンはSRGB形式のため、sRGBへの符号化はハードウェアが行う。
+// 背景の色で塗る視点では、HDR中間画像のアルファが覆いの割合であり、色は覆いの割合を掛けた値である。覆いの割合が0の画素は背景の色をそのまま出し、
+// 0より大きい画素は色を覆いの割合で割り戻して圧縮し、残りの割合を背景の色で埋める。光のにじみは覆いの割合が0の画素には足さない。
+// 空を描く視点は全画素が覆われているため混ぜず、今までと同じ式で圧縮する。
+// CPU側の正本は`crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def.rs`(即時定数の並びと混ぜ方の番号)である。
+// 参照: `_doc/設計/映し方と描き方の実装の設計.md`「2.4 簡単な描き方と完全な描き方の境目」の背景の色の項
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import auto_exposure_state;
@@ -8,12 +13,20 @@ import auto_exposure_state;
 // 露出の決め方。`automatic`が0の場合は`exposure`がそのまま最終倍率であり、時刻別固定の補正段はCPUが畳み込み済みである。
 // 1の場合は基準倍率へ「芸術的バイアス+GPU上の自動補正段」を2の冪として掛ける。自動補正段をCPUのプッシュ定数で
 // 渡さないのは、そうすると同じフレームの集計が次のフレームの絵にしか効かず、1フレーム遅れになるためである。
+// `backgroundBlend`は覆われていない画素を背景の色と混ぜるかの番号であり、混ぜるときだけ背景の色を線形へ戻した3成分を読む。
 struct ExposurePush
 {
     float exposure;
     float artisticBiasStep;
     uint automatic;
+    uint backgroundBlend;
+    float backgroundRed;
+    float backgroundGreen;
+    float backgroundBlue;
 };
+
+static const uint backgroundBlendNone = 0;
+static const uint backgroundBlendWithColor = 1;
 
 [[vk::push_constant]]
 ExposurePush exposurePush;
@@ -70,7 +83,20 @@ static const float bloomStrength = 0.06;
 float4 fragmentMain(VertexOutput input) : SV_Target
 {
     // 光のにじみはリニアHDRのまま加算し、露出・トーンカーブは合成後の値に一度だけ掛ける(判断38の色の流れ)。
-    float3 hdr = hdrTexture.Sample(input.uv).rgb + bloomTexture.Sample(input.uv).rgb * bloomStrength;
-    float3 exposed = hdr * finalExposure();
-    return float4(acesFilm(exposed), 1.0);
+    if (exposurePush.backgroundBlend == backgroundBlendNone)
+    {
+        float3 hdr = hdrTexture.Sample(input.uv).rgb + bloomTexture.Sample(input.uv).rgb * bloomStrength;
+        float3 exposed = hdr * finalExposure();
+        return float4(acesFilm(exposed), 1.0);
+    }
+    float3 background = float3(exposurePush.backgroundRed, exposurePush.backgroundGreen, exposurePush.backgroundBlue);
+    float4 covered = hdrTexture.Sample(input.uv);
+    float coverage = covered.a;
+    if (!(coverage > 0.0))
+    {
+        return float4(background, 1.0);
+    }
+    float3 unpremultiplied = covered.rgb / coverage + bloomTexture.Sample(input.uv).rgb * bloomStrength;
+    float3 compressed = acesFilm(unpremultiplied * finalExposure());
+    return float4(coverage * compressed + (1.0 - coverage) * background, 1.0);
 }

@@ -32,6 +32,8 @@ mod 建物の格子のソース;
 mod 建物外形カタログ;
 #[path = "table/掃引の接近.rs"]
 mod 掃引の接近;
+#[path = "table/明るさの圧縮.rs"]
+mod 明るさの圧縮;
 #[path = "table/時間の刻み.rs"]
 mod 時間の刻み;
 #[path = "table/時間再構成.rs"]

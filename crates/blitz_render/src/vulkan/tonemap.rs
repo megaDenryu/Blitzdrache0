@@ -6,6 +6,8 @@
 mod descriptor;
 #[path = "tonemap/rebind.rs"]
 mod rebind;
+#[path = "tonemap/明るさの圧縮の即時定数def.rs"]
+pub(crate) mod 明るさの圧縮の即時定数def;
 
 use ash::vk;
 
@@ -13,9 +15,6 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 use crate::シェーダーの組::シェーダー一式;
-
-/// 明るさの圧縮が押し込む定数のバイト数。`shaders/tonemap.slang`の`ExposurePush`(単精度2つと32ビット1つ)と一致させる。
-pub(crate) const 露出プッシュ定数バイト数: u32 = 12;
 
 pub(crate) struct 明るさの圧縮の資源 {
     pub(crate) パイプライン: 全画面パスのパイプライン,
@@ -37,8 +36,14 @@ impl 明るさの圧縮の資源 {
                 return Err(誤り);
             }
         };
-        let パイプライン = match 全画面パスのパイプライン::try_組み立てる(確保係, スワップチェーン形式, ディスクリプタ.layout.レイアウトのハンドル(), シェーダー, c"fragmentMain", 露出プッシュ定数バイト数)
-        {
+        let パイプライン = match 全画面パスのパイプライン::try_組み立てる(
+            確保係,
+            スワップチェーン形式,
+            ディスクリプタ.layout.レイアウトのハンドル(),
+            シェーダー,
+            c"fragmentMain",
+            明るさの圧縮の即時定数def::明るさの圧縮の即時定数::バイト長のu32(),
+        ) {
             Ok(パイプライン) => パイプライン,
             Err(誤り) => {
                 ディスクリプタ.破棄する(device);
