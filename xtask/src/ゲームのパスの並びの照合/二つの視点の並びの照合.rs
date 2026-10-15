@@ -39,11 +39,11 @@ pub(super) fn try_二つの視点で照合する(場面: ベンチの場面, 一
     Ok(())
 }
 
-fn 一フレームに一回のパスか(名前: &str) -> bool {
+pub(super) fn 一フレームに一回のパスか(名前: &str) -> bool {
     一フレームに一回のパスの名前一覧.contains(&名前) || 名前.starts_with(布の刻みのパスの名前の先頭)
 }
 
-fn 名前ごとの回数<'a>(名前の並び: impl Iterator<Item = &'a str>) -> BTreeMap<&'a str, usize> {
+pub(super) fn 名前ごとの回数<'a>(名前の並び: impl Iterator<Item = &'a str>) -> BTreeMap<&'a str, usize> {
     let mut 回数 = BTreeMap::new();
     for 名前 in 名前の並び {
         *回数.entry(名前).or_insert(0) += 1;
