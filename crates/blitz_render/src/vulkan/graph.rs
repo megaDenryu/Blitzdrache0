@@ -45,7 +45,7 @@ mod パスの区切りdef;
 #[path = "graph/パスの名前listdef.rs"]
 mod パスの名前listdef;
 #[path = "graph/パスリソース使用.rs"]
-mod パスリソース使用;
+pub(crate) mod パスリソース使用;
 #[path = "graph/初期状態.rs"]
 mod 初期状態;
 #[path = "graph/動的レンダリング.rs"]
@@ -62,6 +62,8 @@ pub(crate) use state::画像状態;
 pub(crate) use usage::{バッファ用途, 画像用途};
 pub(crate) use カラー添付列def::カラー添付列;
 pub(crate) use クリア指定def::クリア指定;
+#[cfg(test)]
+pub(crate) use バリアの導出::{バリアを導出する, 地点別バリア, 画像バリア記述, 配置切り替え位置};
 #[cfg(test)]
 pub(crate) use パスの区切りdef::パスの区切り;
 pub(crate) use パスの区切りdef::区切りを持つパスの名前;
