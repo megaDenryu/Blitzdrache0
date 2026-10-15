@@ -24,9 +24,9 @@ impl MValueObject for シーンビューの描き直し {}
 impl シーンビューの描き直し {
     /// 矩形へ描いたシーンビューごとの3Dの絵の結末の並びから決める。
     pub(super) fn from矩形ごとの結末(結末の並び: impl IntoIterator<Item = 視点の3Dの絵の結末>) -> Self {
-        let (矩形へ描いた数, 描き直した数) = 結末の並び
-            .into_iter()
-            .fold((0usize, 0usize), |(描いた, 描き直した), 結末| (描いた.saturating_add(1), 描き直した.saturating_add(usize::from(結末 == 視点の3Dの絵の結末::描き直した))));
+        let (矩形へ描いた数, 描き直した数) = 結末の並び.into_iter().fold((0usize, 0usize), |(描いた, 描き直した), 結末| {
+            (描いた.saturating_add(1), 描き直した.saturating_add(usize::from(結末 == 視点の3Dの絵の結末::描き直した)))
+        });
         if 矩形へ描いた数 == 要るシーンビューの数 && 描き直した数 == 要るシーンビューの数 {
             Self::四つとも描き直した
         } else {

@@ -5,34 +5,36 @@
 //! 共有の焼き上げを焼き直したフレームは、標本が持つ焼き上げの印で別の場面に分けて報告する。判定は、どの場面でも測ったすべてのフレームが1フレームの上限以内であることである。
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`「5.1 性能の要求3の計測の手段」、`_doc/設計/レンダラーと表示の据え付けのAPI.md`「性能の要求」3。
 
-#[path = "シーンビュー4つのgpu時間の計測def/シーンビューの描き直しdef.rs"]
-mod シーンビューの描き直しdef;
-#[path = "シーンビュー4つのgpu時間の計測def/測ったフレームdef.rs"]
-mod 測ったフレームdef;
-#[path = "シーンビュー4つのgpu時間の計測def/標本の読み出しdef.rs"]
-mod 標本の読み出しdef;
-#[path = "シーンビュー4つのgpu時間の計測def/検証層の観測def.rs"]
-mod 検証層の観測def;
-#[path = "シーンビュー4つのgpu時間の計測def/計測の合否def.rs"]
-mod 計測の合否def;
 #[path = "シーンビュー4つのgpu時間の計測def/gpu時間のミリ秒def.rs"]
 mod gpu時間のミリ秒def;
 #[path = "シーンビュー4つのgpu時間の計測def/gpu時間の標本listdef.rs"]
 mod gpu時間の標本listdef;
 #[path = "シーンビュー4つのgpu時間の計測def/シーンビュー4つのgpu時間の観測結果def.rs"]
 mod シーンビュー4つのgpu時間の観測結果def;
+#[path = "シーンビュー4つのgpu時間の計測def/シーンビューの描き直しdef.rs"]
+mod シーンビューの描き直しdef;
 #[path = "シーンビュー4つのgpu時間の計測def/場面の集計def.rs"]
 mod 場面の集計def;
 #[path = "シーンビュー4つのgpu時間の計測def/描いた後の観測def.rs"]
 mod 描いた後の観測def;
 #[path = "シーンビュー4つのgpu時間の計測def/検証層の有無def.rs"]
 mod 検証層の有無def;
+#[path = "シーンビュー4つのgpu時間の計測def/検証層の観測def.rs"]
+mod 検証層の観測def;
+#[path = "シーンビュー4つのgpu時間の計測def/標本の読み出しdef.rs"]
+mod 標本の読み出しdef;
+#[path = "シーンビュー4つのgpu時間の計測def/測ったフレームdef.rs"]
+mod 測ったフレームdef;
+#[path = "シーンビュー4つのgpu時間の計測def/計測の合否def.rs"]
+mod 計測の合否def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の局面def.rs"]
 mod 計測の局面def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の操作def.rs"]
 mod 計測の操作def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の終わり方def.rs"]
 mod 計測の終わり方def;
+#[path = "シーンビュー4つのgpu時間の計測def/計測の進みdef.rs"]
+mod 計測の進みdef;
 #[path = "シーンビュー4つのgpu時間の計測def/計画def.rs"]
 mod 計画def;
 
@@ -40,8 +42,14 @@ mod 計画def;
 #[path = "シーンビュー4つのgpu時間の計測def/シーンビュー4つのgpu時間の計測tests.rs"]
 mod シーンビュー4つのgpu時間の計測tests;
 #[cfg(test)]
+#[path = "シーンビュー4つのgpu時間の計測def/計測の合否tests.rs"]
+mod 計測の合否tests;
+#[cfg(test)]
 #[path = "シーンビュー4つのgpu時間の計測def/計測の局面tests.rs"]
 mod 計測の局面tests;
+#[cfg(test)]
+#[path = "シーンビュー4つのgpu時間の計測def/計測の局面test準備.rs"]
+mod 計測の局面test準備;
 #[cfg(test)]
 #[path = "シーンビュー4つのgpu時間の計測def/計測の流れtests.rs"]
 mod 計測の流れtests;
@@ -49,28 +57,20 @@ mod 計測の流れtests;
 #[path = "シーンビュー4つのgpu時間の計測def/計画tests.rs"]
 mod 計画tests;
 
-use std::mem;
-
 use blitz_render::{ウィンドウ寸法, レンダラー};
 
 use crate::この描画のウインドウdef::矩形へ描くシーンビュー;
 use crate::シーンビューdef::シーンを描いた報告;
 use シーンビューの描き直しdef::シーンビューの描き直し;
 use 描いた後の観測def::描いた後の観測;
-use 標本の読み出しdef::標本の読み出し;
 use 検証層の有無def::検証層の有無;
+use 標本の読み出しdef::標本の読み出し;
 use 計測の局面def::{次の局面, 計測の局面};
+use 計測の進みdef::計測の進み;
 
 pub(crate) use シーンビュー4つのgpu時間の観測結果def::シーンビュー4つのGPU時間の観測結果;
 pub(crate) use 計測の操作def::計測の操作;
 pub(crate) use 計画def::シーンビュー4つのGPU時間の計測の計画;
-
-/// 計測の進みとは、計測の局面を進めている途中か、終わって観測結果を持っているか、観測結果を引き渡した後かの区別のことである。
-enum 計測の進み {
-    測っている(計測の局面),
-    終わった(シーンビュー4つのGPU時間の観測結果),
-    引き渡した,
-}
 
 /// シーンビュー4つのGPU時間の計測とは、計画と、計測の進みの組のことである。
 pub(crate) struct シーンビュー4つのGPU時間の計測 {
@@ -89,10 +89,7 @@ impl シーンビュー4つのGPU時間の計測 {
 
     /// この描画の前に、人が操作したときと同じ口で行う操作。操作の無い描画では無い。
     pub(crate) fn この描画の操作(&self) -> Option<計測の操作> {
-        match &self.進み {
-            計測の進み::測っている(局面) => 局面.この描画の操作(),
-            計測の進み::終わった(_) | 計測の進み::引き渡した => None,
-        }
+        self.進み.この描画の操作()
     }
 
     /// 3Dを描いた後に、暖機が済んでいれば記録を始め、レンダラーの観測とメインのウインドウの今の物理寸法と矩形へ描いたシーンビューの結末から局面を進める。終わったなら観測結果を持つ。描画1回ぶん進める。
@@ -113,12 +110,6 @@ impl シーンビュー4つのGPU時間の計測 {
 
     /// 計測が終わっていれば観測結果を1度だけ返す。終わっていなければ無い。
     pub(crate) fn 結果を取り出す(&mut self) -> Option<シーンビュー4つのGPU時間の観測結果> {
-        match mem::replace(&mut self.進み, 計測の進み::引き渡した) {
-            計測の進み::終わった(結果) => Some(結果),
-            進み @ (計測の進み::測っている(_) | 計測の進み::引き渡した) => {
-                self.進み = 進み;
-                None
-            }
-        }
+        self.進み.結果を取り出す()
     }
 }

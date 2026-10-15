@@ -6,8 +6,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_render::共有の焼き上げの有無;
 
 use super::gpu時間のミリ秒def::{GPU時間のミリ秒, GPU時間のミリ秒の生成Error};
-use super::測ったフレームdef::測ったフレーム;
 use super::場面の集計def::{場面, 場面の集計};
+use super::測ったフレームdef::測ったフレーム;
 
 /// GPU時間の標本Listとは、測ったフレームのGPU時間を、共有の焼き上げを含まないフレームと焼き直したフレームに分けて並べたもののことである。
 #[derive(Debug, Clone, PartialEq)]
