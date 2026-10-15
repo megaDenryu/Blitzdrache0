@@ -65,8 +65,8 @@ impl M不変Data for 描いた視点の名前 {}
 impl MValueObject for 描いた視点の名前 {}
 
 impl 描いた視点の名前 {
-    pub(crate) fn new(置いた順の位置: 置いた順の位置, 名前: Vec<&'static str>) -> Self {
-        Self { 置いた順の位置, 名前 }
+    pub(crate) fn new(位置: 置いた順の位置, 名前: Vec<&'static str>) -> Self {
+        Self { 置いた順の位置: 位置, 名前 }
     }
 
     pub(crate) fn 置いた順の位置(&self) -> 置いた順の位置 {
