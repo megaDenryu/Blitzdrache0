@@ -45,7 +45,9 @@ pub(crate) use パス別gpu時間の観測def::{パス別gpu時間の観測, 諦
 pub(crate) use 描き方ごとの描画資源の数def::描き方ごとの描画資源の数の観測結果;
 pub(crate) use 操作を始める前の読み取りdef::操作を始める前の読み取り;
 pub(crate) use 視点ごとの名前の並びdef::{パスの置き場, 描いた視点の名前, 置いた順の位置, 置き場に積んだ名前, 視点ごとのパスの名前の観測結果};
-pub(crate) use 視点の履歴の観測def::{視点の履歴の値, 視点の履歴の観測};
+#[cfg(test)]
+pub(crate) use 視点の履歴の観測def::視点の履歴の値;
+pub(crate) use 視点の履歴の観測def::視点の履歴の観測;
 pub(crate) use 読み戻した提示画像の観測def::読み戻した提示画像の観測;
 pub(crate) use 開いているシーンビューの様子def::{置いた様子, 開いているシーンビューの様子};
 pub(crate) use 開いているシーンビューの様子listdef::開いているシーンビューの様子List;
