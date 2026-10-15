@@ -27,7 +27,7 @@ impl 計測の合否 {
     }
 
     /// 合否を書く最後の1行。
-    pub(super) fn 行(&self) -> String {
+    pub(super) fn to報告の最後の行(&self) -> String {
         let 上限 = GPU時間のミリ秒::一フレームの上限.ミリ秒();
         let 先頭 = "[blitz_editor] シーンビュー4つのGPU時間:";
         match self {
