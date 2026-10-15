@@ -30,6 +30,14 @@ impl 映し方ごとの絵の入力 {
         }
     }
 
+    /// 持つ世界の境界箱。透視投影の入力は持たない。
+    pub(crate) fn 世界の境界箱(&self) -> Option<世界の境界箱> {
+        match self {
+            Self::透視投影 => None,
+            Self::平行投影 { 世界の境界箱, .. } => Some(*世界の境界箱),
+        }
+    }
+
     /// 映し方の実行時の値。
     pub(crate) fn 映し方(&self) -> 映し方Kind {
         match self {

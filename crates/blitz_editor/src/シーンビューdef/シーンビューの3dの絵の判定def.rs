@@ -101,6 +101,14 @@ impl 前回描いた3Dの絵 {
         }
     }
 
+    /// 前回3Dを描いたときの入力。まだ描いていなければ無い。
+    pub(crate) fn 記録した入力(&self) -> Option<&シーンビューの3Dの絵を決める入力> {
+        match self {
+            Self::描いた { 入力, .. } => Some(入力),
+            Self::まだ描いていない => None,
+        }
+    }
+
     /// 収束を待つ期限。まだ描いていなければ無い。
     pub(crate) fn 収束を待つ期限(&self) -> Option<Instant> {
         match self {
