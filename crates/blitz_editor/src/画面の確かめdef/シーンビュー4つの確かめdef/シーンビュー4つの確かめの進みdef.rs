@@ -13,3 +13,13 @@ pub(super) enum シーンビュー4つの確かめの進み {
 
 impl M不変Data for シーンビュー4つの確かめの進み {}
 impl MValueObject for シーンビュー4つの確かめの進み {}
+
+impl シーンビュー4つの確かめの進み {
+    /// 済んだ描画の数の描画が、手順の表を始めた描画から数えて何番目か。始めていないか、始めた描画より前なら無い。
+    pub(super) fn 始めてから数えた番号(&self, 済んだ描画の数: u32) -> Option<u32> {
+        match self {
+            Self::進めている(始めた描画) => 済んだ描画の数.checked_sub(*始めた描画),
+            Self::始まりを待つ | Self::終えた => None,
+        }
+    }
+}

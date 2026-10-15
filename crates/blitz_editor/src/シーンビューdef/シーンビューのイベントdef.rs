@@ -27,7 +27,7 @@ use winit::keyboard::{Key, NamedKey};
 use super::ウィンドウの中のカーソルの位置;
 use super::シーンビューのカメラdef::視点のドラッグ;
 
-pub(crate) use カメラの操作意図への写し::calc目盛りの数から寄る意図;
+pub(crate) use カメラの操作意図への写し::{calc目盛りの数から寄る意図, ホイールの1目盛りが距離へ掛ける比率};
 pub(crate) use 修飾キーの状態def::修飾キーの状態;
 pub(crate) use 出来事の分け方def::シーンビューの出来事の分け方;
 
