@@ -42,7 +42,7 @@ impl MValueObject for 場面の集計 {}
 impl 場面の集計 {
     /// 場面のフレームのGPU時間の並びから集計する。1件も無ければ集計しない。
     pub(super) fn from場面の時間の並び(場面: 場面, mut 時間の並び: Vec<GPU時間のミリ秒>) -> Option<Self> {
-        時間の並び.sort_by(GPU時間のミリ秒::比べる);
+        時間の並び.sort_by(GPU時間のミリ秒::時間の長さを比べる);
         let 件数 = 時間の並び.len();
         let 最大 = *時間の並び.last()?;
         let 後ろ半分の先頭 = *時間の並び.get(件数 / 2)?;

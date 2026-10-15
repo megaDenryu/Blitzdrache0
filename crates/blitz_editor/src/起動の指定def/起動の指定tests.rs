@@ -44,7 +44,7 @@ fn 読めない引数は理由を付けて拒む() {
 }
 
 #[test]
-fn シーンビュー4つのGPU時間の計測の語は引数を取らず余りを拒む() {
+fn シーンビュー4つのgpu時間の計測の語は引数を取らず余りを拒む() {
     assert_eq!(読む(&["--four-views-gpu-time"]).unwrap(), 起動の指定::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default()));
     assert!(matches!(読む(&["--four-views-gpu-time", "900"]), Err(起動の指定の読み込みError::知らない引数(_))));
 }

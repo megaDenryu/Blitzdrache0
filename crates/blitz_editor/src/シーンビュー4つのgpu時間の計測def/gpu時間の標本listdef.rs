@@ -1,29 +1,34 @@
 //! GPU時間の標本List: レンダラーが返したフレームのGPU時間の標本を、共有の焼き上げの印で場面に分けて持ち、場面ごとの集計へ変える。
 //!
-//! 標本を作る工程は、経過ミリ秒を有限で負でないGPU時間へ確かめ、焼き上げの印を場面へ写す1か所である。レンダラーの標本の型はレンダラーの外では作れないため、この型は経過ミリ秒と印の組を受ける。
+//! 標本を作る工程は、経過ミリ秒を有限で負でないGPU時間へ確かめ、焼き上げの印を場面へ写す1か所である。この型は測ったフレームの並びを受ける。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::共有の焼き上げの有無;
 
 use super::gpu時間のミリ秒def::{GPU時間のミリ秒, GPU時間のミリ秒の生成Error};
+use super::測ったフレームdef::測ったフレーム;
 use super::場面の集計def::{場面, 場面の集計};
 
 /// GPU時間の標本Listとは、測ったフレームのGPU時間を、共有の焼き上げを含まないフレームと焼き直したフレームに分けて並べたもののことである。
+#[derive(Debug, Clone, PartialEq)]
 pub(super) struct GPU時間の標本List {
     焼き上げを含まない: Vec<GPU時間のミリ秒>,
     焼き直した: Vec<GPU時間のミリ秒>,
 }
 
+impl M不変Data for GPU時間の標本List {}
+impl MValueObject for GPU時間の標本List {}
+
 impl GPU時間の標本List {
-    /// 経過ミリ秒と焼き上げの印の組の並びから作る。どれかの経過ミリ秒が有限でないか負なら、その値で拒む。
-    pub(super) fn try_from計測値の並び(計測値: impl IntoIterator<Item = (f64, 共有の焼き上げの有無)>) -> Result<Self, GPU時間のミリ秒の生成Error> {
+    /// 測ったフレームの並びから作る。どれかの経過ミリ秒が有限でないか負なら、その値で拒む。
+    pub(super) fn try_from測ったフレームの並び(測ったフレームの並び: impl IntoIterator<Item = 測ったフレーム>) -> Result<Self, GPU時間のミリ秒の生成Error> {
         let mut 並び = Self {
             焼き上げを含まない: Vec::new(),
             焼き直した: Vec::new(),
         };
-        for (経過ミリ秒, 焼き上げ) in 計測値 {
-            let 時間 = GPU時間のミリ秒::try_from経過ミリ秒(経過ミリ秒)?;
-            match 焼き上げ {
+        for フレーム in 測ったフレームの並び {
+            let 時間 = GPU時間のミリ秒::try_from経過ミリ秒(フレーム.経過ミリ秒())?;
+            match フレーム.焼き上げ() {
                 共有の焼き上げの有無::焼き上げを含まない => 並び.焼き上げを含まない.push(時間),
                 共有の焼き上げの有無::焼き上げを含む => 並び.焼き直した.push(時間),
             }
@@ -32,7 +37,7 @@ impl GPU時間の標本List {
     }
 
     /// 場面ごとに集計する。標本が無い場面は集計に現れない。
-    pub(super) fn to場面ごとの集計(self) -> 場面ごとの集計 {
+    pub(super) fn into場面ごとの集計(self) -> 場面ごとの集計 {
         let 集計の並び = [(場面::焼き上げを含まないフレーム, self.焼き上げを含まない), (場面::焼き直したフレーム, self.焼き直した)]
             .into_iter()
             .filter_map(|(場面, 時間の並び)| 場面の集計::from場面の時間の並び(場面, 時間の並び))

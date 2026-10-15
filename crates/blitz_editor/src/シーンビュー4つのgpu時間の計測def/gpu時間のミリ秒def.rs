@@ -42,8 +42,8 @@ impl GPU時間のミリ秒 {
         self.値
     }
 
-    /// 大小を比べる。値は有限なので全順序である。
-    pub(super) fn 比べる(&self, 他: &Self) -> Ordering {
+    /// 時間の長さを比べる。値は有限なので全順序である。
+    pub(super) fn 時間の長さを比べる(&self, 他: &Self) -> Ordering {
         self.値.total_cmp(&他.値)
     }
 

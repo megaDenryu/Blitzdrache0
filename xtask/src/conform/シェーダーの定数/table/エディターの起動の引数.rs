@@ -26,7 +26,7 @@ pub(super) const 定数一覧: [定数の組; 4] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const シーンビュー4つのGPU時間の計測の語: &str = ",
-        写しパス: "xtask/src/エディターのシーンビュー4つのGPU時間の計測.rs",
+        写しパス: "xtask/src/エディターのシーンビュー4つのgpu時間の計測.rs",
         写しの前置き: "const シーンビュー4つのGPU時間の計測の引数: &str = ",
     },
 ];
