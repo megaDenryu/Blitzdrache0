@@ -22,24 +22,7 @@
       "Bash(npm ci)",
       "Bash(node --experimental-transform-types:*)",
       "Bash(python:*)",
-      "Bash(node .claude/費用と文脈/:*)"
-    ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/費用と文脈/状態行.mjs\"",
-    "refreshInterval": 30
-  },
-  "hooks": {
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/費用と文脈/サブエージェント開始.mjs\""
-          }
-        ]
-      }
+      "Bash(node ~/.claude/cost-meter/meter.mjs:*)"
     ]
   }
 }
