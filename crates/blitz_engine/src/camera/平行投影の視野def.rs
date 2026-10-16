@@ -104,3 +104,6 @@ impl 平行投影の視野 {
 #[cfg(test)]
 #[path = "平行投影の視野def/平行投影の視野tests.rs"]
 mod 平行投影の視野tests;
+#[cfg(test)]
+#[path = "平行投影の視野def/箱の外の注視点tests.rs"]
+mod 箱の外の注視点tests;
