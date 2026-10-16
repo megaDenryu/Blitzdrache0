@@ -6,6 +6,7 @@
 use super::描画段階資源の生成要求;
 use crate::error::レンダラーError;
 use crate::vulkan;
+use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::クラスタ選別の資源::クラスタ選別の資源;
 use crate::vulkan::局所可視性の資源def::局所可視性の映し方ごとのパイプライン;
 use crate::vulkan::時間再構成の資源def::時間再構成の履歴の組ごとのパイプライン;
@@ -53,8 +54,7 @@ impl 必ず作る段階の資源 {
     }
 
     /// 生成の逆順で片付ける。
-    pub(super) fn 片付ける(&self, 要求: &描画段階資源の生成要求<'_>) {
-        let device = 要求.確保係.論理デバイス();
+    pub(super) fn 片付ける(&self, device: &GPUデバイス) {
         self.時間再構成.破棄する(device);
         self.局所可視性.破棄する(device);
         self.点光源の影.破棄する(device);

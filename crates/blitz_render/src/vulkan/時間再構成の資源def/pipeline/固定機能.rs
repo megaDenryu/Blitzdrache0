@@ -18,7 +18,7 @@ use crate::vulkan::全画面パスのパイプライン::全画面パスのパ�
 
 impl 全画面パスのパイプライン {
     /// 時間再構成が高ダイナミックレンジの中間画像と履歴の書き側の組(色と奥行き・覆いの割合つきの組だけ覆いの割合)へ同時に書くための全画面パスのパイプラインを組み立てる。
-    pub(super) fn try_from履歴を書くシェーダーモジュール(
+    pub(super) fn try_from履歴の組とシェーダーモジュール(
         device: &ash::Device,
         セットレイアウト: vk::DescriptorSetLayout,
         頂点モジュール: vk::ShaderModule,

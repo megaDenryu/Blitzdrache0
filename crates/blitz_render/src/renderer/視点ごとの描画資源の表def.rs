@@ -37,6 +37,7 @@ pub use 残しておく3dの絵を持つ視点の番号def::残しておく3Dの
 pub(in crate::renderer) use 生成材料def::視点ごとの描画資源の生成材料;
 pub(in crate::renderer) use 破棄待ちの列def::{破棄を待つ資源, 破棄待ちの列};
 pub(in crate::renderer) use 確かめた視点の位置def::{描き方ごとの確かめた位置, 確かめた視点の位置};
+pub(in crate::renderer) use 視点ごとの描画資源の作り方def::型を消した視点ごとの描画資源の作り方;
 pub use 視点ごとの描画資源の作り方def::視点ごとの描画資源の作り方;
 pub use 視点ごとの描画資源の番号def::視点ごとの描画資源の番号;
 pub(in crate::renderer) use 視点の破棄待ちdef::視点の破棄待ち;
