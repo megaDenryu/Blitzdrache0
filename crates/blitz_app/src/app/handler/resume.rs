@@ -34,7 +34,7 @@ impl アプリ {
             開発ui初期有効: 設定.開発uiを起動時から表示するか(),
             実表示計測要求: self.検収の起動設定.報告要求().実表示計測要求(),
         };
-        let 組み上げ = crate::app::window_setup::起動時に組み上げた一式::try_from世界の材料と画面の作り方(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut self.世界実行);
+        let 組み上げ = crate::app::window_setup::起動時に組み上げた一式::try_from世界の材料と画面の作り方(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut *self.世界実行);
         // 組み上げと据え付けのどちらで失敗しても、起動時エラーを預かってイベントループを閉じる。
         if let Err(誤り) = 組み上げ.and_then(|一式| self.try_組み上げた一式を据える(一式)).and_then(|()| self.try_二つ目のウインドウを開く(event_loop)) {
             self.起動時エラー = Some(誤り);
