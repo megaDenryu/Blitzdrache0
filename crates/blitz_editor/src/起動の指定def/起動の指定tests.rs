@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::{既定の描く回数, 起動の指定, 起動の指定の読み込みError, 通しの確かめ置き場};
-use crate::シーンビュー4つのgpu時間の計測def::シーンビュー4つのGPU時間の計測の計画;
+use crate::シーンビュー4つのgpu時間の計測def::{シーンビュー4つのGPU時間の計測の計画, 計測の置き場};
 use crate::地形の焼き直しの計測def::丘を置く場所;
 
 fn 読む(語の列: &[&str]) -> Result<起動の指定, 起動の指定の読み込みError> {
@@ -45,7 +45,16 @@ fn 読めない引数は理由を付けて拒む() {
 }
 
 #[test]
-fn シーンビュー4つのgpu時間の計測の語は引数を取らず余りを拒む() {
-    assert_eq!(読む(&["--four-views-gpu-time"]).unwrap(), 起動の指定::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default()));
-    assert!(matches!(読む(&["--four-views-gpu-time", "900"]), Err(起動の指定の読み込みError::知らない引数(_))));
+fn シーンビュー4つのgpu時間の計測の語は計測の置き場を取り余りを拒む() {
+    assert_eq!(
+        読む(&["--four-views-gpu-time", "置き場"]).unwrap(),
+        起動の指定::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default(), 計測の置き場::from起動の引数("置き場".to_string()).unwrap())
+    );
+    assert!(matches!(読む(&["--four-views-gpu-time", "置き場", "900"]), Err(起動の指定の読み込みError::知らない引数(_))));
+}
+
+#[test]
+fn シーンビュー4つのgpu時間の計測の語は置き場が無いか空なら拒む() {
+    assert!(matches!(読む(&["--four-views-gpu-time"]), Err(起動の指定の読み込みError::計測の置き場が無い)));
+    assert!(matches!(読む(&["--four-views-gpu-time", ""]), Err(起動の指定の読み込みError::計測の置き場が無い)));
 }
