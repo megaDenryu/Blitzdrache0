@@ -2,7 +2,7 @@
 
 use super::super::レンダラー;
 use super::prepare::描画準備;
-use super::描くウインドウdef::{calc入力の全視点の数, 取得したウインドウ};
+use super::描くウインドウdef::取得したウインドウ;
 use crate::error::レンダラーError;
 use crate::renderer::描画の計測def::視点の入力の順番;
 use crate::vulkan::readback::読み戻し対象;
@@ -58,7 +58,7 @@ fn 描いた視点の入力の順番(入力: &フレーム描画入力<'_>, 取�
 impl 描いた結果 {
     /// 描いたウインドウの順に並んだ視点ごとの値を、入力の全ウインドウの視点ごとの入力の並びの順の集計へ写す。描かなかった視点はパスが0本で、描かなかったことを知らせる。
     pub(super) fn to入力の順の集計(&self, 入力: &フレーム描画入力<'_>) -> 視点ごとの描画の集計 {
-        let 全体の数 = calc入力の全視点の数(入力);
+        let 全体の数 = 入力.calc全ウインドウの視点の数();
         let mut パスの数 = vec![0; 全体の数];
         let mut 絵の結末 = vec![視点の3Dの絵の結末::描かなかった; 全体の数];
         let mut 描いた順の数 = self.視点ごとの3dのパスの数.iter().copied();
