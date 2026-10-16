@@ -33,11 +33,14 @@ mod 操作の台本;
 #[cfg(test)]
 #[path = "game/操作の台本tests.rs"]
 mod 操作の台本tests;
+#[path = "game/歩くだけdef.rs"]
+mod 歩くだけdef;
 #[path = "game/歩くだけの配線def.rs"]
 mod 歩くだけの配線def;
 
 pub(super) use この刻みで規則が行うことdef::この刻みで規則が行うこと;
 pub(super) use 刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
+pub(super) use 歩くだけdef::歩くだけ;
 #[cfg(test)] // 刻み結果の検査だけが台本の区切りを読み、非テストのビルドでは使われない
 pub(super) use 操作の台本::終了を決める刻みの番号;
 
