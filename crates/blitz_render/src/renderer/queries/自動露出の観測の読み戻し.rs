@@ -8,11 +8,12 @@
 use crate::error::レンダラーError;
 use crate::renderer::{レンダラー, 視点ごとの描画資源の番号};
 use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::映し方と描き方def::完全な描き方の資源で描く描き方;
 use crate::自動露出::自動露出の観測;
 
 impl レンダラー {
     /// ポスト処理を組まない構成では自動露出の資源そのものが無いため、値が無いことをそのまま返す。
-    pub fn try_自動露出の観測を読み戻す(&self, 番号: &視点ごとの描画資源の番号) -> Result<Option<自動露出の観測>, レンダラーError> {
+    pub fn try_自動露出の観測を読み戻す<描: 完全な描き方の資源で描く描き方>(&self, 番号: &視点ごとの描画資源の番号<描>) -> Result<Option<自動露出の観測>, レンダラーError> {
         let 視点 = self.視点ごとの描画資源の表.try_参照する(番号)?;
         self.装置.try_gpuの全作業完了を待つ()?;
         let 確保係 = self.装置.資源の確保係を貸す();

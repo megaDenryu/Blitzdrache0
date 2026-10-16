@@ -8,6 +8,7 @@
 
 use blitz_render::UI描画データ;
 use blitz_render::布フレーム入力;
+use blitz_render::平行投影を受け取らない完全な描き方;
 
 use super::super::draw_dispatch::フレーム材料;
 use super::super::アプリ;
@@ -21,7 +22,7 @@ impl アプリ {
         &mut self,
         描画機会の番号: super::super::時間進行配線def::描画機会の番号,
         アクション: スモークアクション,
-        見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順,
+        見え方の手順: 視点を受けて焼き上げ入力を組んだ描画の手順<平行投影を受け取らない完全な描き方>,
         布入力: Option<布フレーム入力>,
         ui描画: Option<UI描画データ>,
     ) -> Result<(), 起動Error> {
