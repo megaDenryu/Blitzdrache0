@@ -47,6 +47,10 @@ mod 世界の形のポート;
 #[cfg(test)]
 #[path = "世界実行def/世界の形のポートtests.rs"]
 mod 世界の形のポートtests;
+#[path = "世界実行def/世界実行の入口def.rs"]
+mod 世界実行の入口def;
+#[path = "世界実行def/世界実行の入口の実装.rs"]
+mod 世界実行の入口の実装;
 #[path = "世界実行def/個体の識別子.rs"]
 mod 個体の識別子;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
@@ -77,6 +81,12 @@ mod 固定刻みの処理位置def;
 #[cfg(test)]
 #[path = "世界実行def/固定刻みの処理位置tests.rs"]
 mod 固定刻みの処理位置tests;
+#[cfg(test)]
+#[path = "世界実行def/固定刻みの順序tests.rs"]
+mod 固定刻みの順序tests;
+#[cfg(test)]
+#[path = "世界実行def/固定刻みの順序test準備.rs"]
+mod 固定刻みの順序test準備;
 #[path = "世界実行def/地面の高さ.rs"]
 mod 地面の高さ;
 #[cfg(test)]
@@ -88,12 +98,16 @@ mod 観測の記録;
 #[cfg(test)]
 #[path = "世界実行def/遊ばない起動tests.rs"]
 mod 遊ばない起動tests;
+#[path = "世界実行def/遊ばない起動の世界実行def.rs"]
+mod 遊ばない起動の世界実行def;
 #[path = "世界実行def/高さ場.rs"]
 mod 高さ場;
 
 pub(crate) use game::ゲーム配線;
 pub(crate) use ゲームの規則def::ゲームの規則;
+pub(crate) use 世界実行の入口def::世界実行の入口;
 pub(crate) use 刻みの秒数::ゲーム更新の刻みの長さ;
+pub(crate) use 遊ばない起動の世界実行def::遊ばない起動の世界実行;
 
 use blitz_engine::高さ場::高さ場の読み口;
 
