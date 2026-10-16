@@ -9,6 +9,7 @@ use super::game::キツネの場所巡りdef::キツネの場所巡り;
 use super::game::歩くだけ;
 use super::ゲームの規則;
 use super::世界実行;
+use super::世界実行の入口;
 use crate::app::描画補間の割合;
 use crate::cli::{ゲーム操作の出どころ, 起動モード};
 

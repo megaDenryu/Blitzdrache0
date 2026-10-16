@@ -6,6 +6,7 @@ use blitz_math::ラジアン;
 use super::contract::{刻み入力, 刻み結果, 問い合わせ件数の要約, 読込済みチャンクの形の出どころ};
 use super::ゲームの規則;
 use super::世界実行;
+use super::世界実行の入口;
 use super::振る舞いの写し取りtest準備::台帳が描画へ渡すプレイヤーの回す角;
 use super::振る舞いの写し取りのハッシュdef::写し取りのハッシュ;
 use crate::app::{固定刻みの番号, 描画補間の割合};
