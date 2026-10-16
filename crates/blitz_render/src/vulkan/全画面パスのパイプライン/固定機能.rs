@@ -36,8 +36,7 @@ impl 全画面パスのパイプライン {
         段: &全画面パスのシェーダーの段<'_>,
         プッシュ定数バイト数: u32,
     ) -> Result<Self, レンダラーError> {
-        let 特殊化情報 = 段.to_vulkanの特殊化情報();
-        let ステージ一覧 = 段.to_vulkanの段の並び(特殊化情報.as_ref());
+        let ステージ一覧 = 段.to_vulkanの段の並び();
         let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default();
         let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);
         let ビューポートstate = vk::PipelineViewportStateCreateInfo::default().viewport_count(1).scissor_count(1);

@@ -10,7 +10,7 @@ const 局所可視性の映し方の原文: &str = include_str!("../../../../../
 const クラスタの選別の原文: &str = include_str!("../../../../../shaders/cluster_light_assignment.slang");
 
 /// `定数名`を宣言する行の直前の行にある`[vk::constant_id(N)]`の N。宣言が無いか、直前の行が特殊化定数の属性でなければ落とす。
-fn 宣言した特殊化定数の番号(原文: &str, 定数名: &str) -> 特殊化定数の番号 {
+fn find宣言した特殊化定数の番号(原文: &str, 定数名: &str) -> 特殊化定数の番号 {
     let 行一覧: Vec<&str> = 原文.lines().map(str::trim).collect();
     let 宣言の前置き = format!("const uint {定数名} = ");
     let 宣言の位置 = 行一覧.iter().position(|行| 行.starts_with(&宣言の前置き)).unwrap_or_else(|| panic!("{定数名}の宣言が見つからない"));
@@ -24,10 +24,10 @@ fn 宣言した特殊化定数の番号(原文: &str, 定数名: &str) -> 特殊
 
 #[test]
 fn 局所可視性は映し方をcpu側と同じ番号の特殊化定数で読む() {
-    assert_eq!(宣言した特殊化定数の番号(局所可視性の映し方の原文, "localVisibilityProjectionKind"), 映し方の特殊化定数の番号);
+    assert_eq!(find宣言した特殊化定数の番号(局所可視性の映し方の原文, "localVisibilityProjectionKind"), 映し方の特殊化定数の番号);
 }
 
 #[test]
 fn クラスタの選別は映し方をcpu側と同じ番号の特殊化定数で読む() {
-    assert_eq!(宣言した特殊化定数の番号(クラスタの選別の原文, "clusterAssignmentProjection"), 映し方の特殊化定数の番号);
+    assert_eq!(find宣言した特殊化定数の番号(クラスタの選別の原文, "clusterAssignmentProjection"), 映し方の特殊化定数の番号);
 }

@@ -9,7 +9,7 @@ use ash::vk;
 use super::pipeline::クラスタ選別のパイプライン;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::映し方のシェーダーの番号def::映し方の特殊化定数List;
+use crate::vulkan::映し方のシェーダーの番号def::calc映し方を与える特殊化定数;
 use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::映し方と描き方def::映し方Kind;
 
@@ -21,8 +21,8 @@ pub(super) struct クラスタ選別の映し方ごとのパイプライン {
 impl クラスタ選別の映し方ごとのパイプライン {
     /// 2本目の生成に失敗したら、1本目をその場で破棄してから返す。
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &コンピュートシェーダー) -> Result<Self, レンダラーError> {
-        let 透視投影 = クラスタ選別のパイプライン::try_new(確保係, セットレイアウト, シェーダー, &映し方の特殊化定数List(映し方Kind::透視投影))?;
-        match クラスタ選別のパイプライン::try_new(確保係, セットレイアウト, シェーダー, &映し方の特殊化定数List(映し方Kind::平行投影)) {
+        let 透視投影 = クラスタ選別のパイプライン::try_new(確保係, セットレイアウト, シェーダー, &calc映し方を与える特殊化定数(映し方Kind::透視投影))?;
+        match クラスタ選別のパイプライン::try_new(確保係, セットレイアウト, シェーダー, &calc映し方を与える特殊化定数(映し方Kind::平行投影)) {
             Ok(平行投影) => Ok(Self { 透視投影, 平行投影 }),
             Err(誤り) => {
                 透視投影.破棄する(確保係.論理デバイス());

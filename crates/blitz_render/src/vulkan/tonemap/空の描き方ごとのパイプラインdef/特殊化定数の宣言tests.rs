@@ -7,7 +7,7 @@ use super::背景の色と混ぜるかの番号の値;
 const 明るさの圧縮の原文: &str = include_str!("../../../../../../shaders/tonemap.slang");
 
 /// 番号の属性の行と、その直後の宣言の行。行末のコメントは読まない。
-fn 属性と宣言(原文: &str, 定数名: &str) -> (String, String) {
+fn find属性の行と宣言の行(原文: &str, 定数名: &str) -> (String, String) {
     let 行一覧: Vec<&str> = 原文.lines().map(|行| 行.split("//").next().unwrap_or("").trim()).filter(|行| !行.is_empty()).collect();
     let 宣言の位置 = 行一覧
         .iter()
@@ -19,7 +19,7 @@ fn 属性と宣言(原文: &str, 定数名: &str) -> (String, String) {
 
 #[test]
 fn 背景の色と混ぜるかの番号はシェーダーの宣言と一致する() {
-    let (属性, 宣言) = 属性と宣言(明るさの圧縮の原文, "blendWithBackgroundColor");
+    let (属性, 宣言) = find属性の行と宣言の行(明るさの圧縮の原文, "blendWithBackgroundColor");
     assert_eq!(属性, format!("[vk::constant_id({背景の色と混ぜるかの番号の値})]"));
     assert!(宣言.starts_with("const bool blendWithBackgroundColor = "), "真偽の特殊化定数として宣言されていない: {宣言}");
 }

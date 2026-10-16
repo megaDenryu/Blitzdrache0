@@ -12,7 +12,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::映し方のシェーダーの番号def::映し方の特殊化定数List;
+use crate::vulkan::映し方のシェーダーの番号def::calc映し方を与える特殊化定数;
 use crate::局所可視性補正::局所可視性のシェーダー;
 use crate::映し方と描き方def::映し方Kind;
 
@@ -27,14 +27,14 @@ impl 局所可視性の映し方ごとのパイプライン {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, シェーダー: &局所可視性のシェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let セットレイアウト = 束縛の宣言.try_セットレイアウトを確保する(device)?;
-        let 透視投影 = match 局所可視性のパイプライン::try_new(確保係, セットレイアウト.レイアウトのハンドル(), シェーダー, &映し方の特殊化定数List(映し方Kind::透視投影)) {
+        let 透視投影 = match 局所可視性のパイプライン::try_new(確保係, セットレイアウト.レイアウトのハンドル(), シェーダー, &calc映し方を与える特殊化定数(映し方Kind::透視投影)) {
             Ok(値) => 値,
             Err(誤り) => {
                 セットレイアウト.破棄する(device);
                 return Err(誤り);
             }
         };
-        match 局所可視性のパイプライン::try_new(確保係, セットレイアウト.レイアウトのハンドル(), シェーダー, &映し方の特殊化定数List(映し方Kind::平行投影)) {
+        match 局所可視性のパイプライン::try_new(確保係, セットレイアウト.レイアウトのハンドル(), シェーダー, &calc映し方を与える特殊化定数(映し方Kind::平行投影)) {
             Ok(平行投影) => Ok(Self {
                 セットレイアウト, 透視投影, 平行投影
             }),

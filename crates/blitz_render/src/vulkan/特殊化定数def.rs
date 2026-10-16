@@ -21,26 +21,26 @@ impl 特殊化定数の番号 {
 /// 空の並びは、特殊化定数を与えない今の作り方と同じパイプラインを作る。
 #[derive(Debug, Clone, Default)]
 pub(crate) struct 特殊化定数List {
-    対応List: Vec<vk::SpecializationMapEntry>,
+    値の位置の並び: Vec<vk::SpecializationMapEntry>,
     バイト列: Vec<u8>,
 }
 
 impl 特殊化定数List {
     /// 番号`番号`の定数へ`値`を与えた並びを返す。同じ番号を2度与えるのは呼び出し側の誤りであり、Vulkan の契約にも反する。
     pub(crate) fn with整数(mut self, 番号: 特殊化定数の番号, 値: u32) -> Self {
-        assert!(!self.対応List.iter().any(|対応| 対応.constant_id == 番号.0), "特殊化定数の番号{}へ値を2度与えた", 番号.0);
+        assert!(!self.値の位置の並び.iter().any(|対応| 対応.constant_id == 番号.0), "特殊化定数の番号{}へ値を2度与えた", 番号.0);
         let 位置 = u32::try_from(self.バイト列.len()).unwrap_or_else(|_| panic!("特殊化定数のバイト列がu32に収まらない"));
         let バイト = 値.to_ne_bytes();
-        self.対応List.push(vk::SpecializationMapEntry::default().constant_id(番号.0).offset(位置).size(バイト.len()));
+        self.値の位置の並び.push(vk::SpecializationMapEntry::default().constant_id(番号.0).offset(位置).size(バイト.len()));
         self.バイト列.extend_from_slice(&バイト);
         self
     }
 
     /// GPU境界: パイプラインのシェーダーの段へ渡す特殊化の情報。並びが空なら`None`を返し、段へ特殊化の情報を与えない。
     pub(crate) fn to_vulkanの特殊化情報(&self) -> Option<vk::SpecializationInfo<'_>> {
-        if self.対応List.is_empty() {
+        if self.値の位置の並び.is_empty() {
             return None;
         }
-        Some(vk::SpecializationInfo::default().map_entries(&self.対応List).data(&self.バイト列))
+        Some(vk::SpecializationInfo::default().map_entries(&self.値の位置の並び).data(&self.バイト列))
     }
 }
