@@ -6,11 +6,11 @@
 //! 参照: `crates/blitz_render/src/vulkan/未送信のコマンドバッファ数.rs`(同じ様式の閉じ忘れ検出の勘定)。
 
 /// 構造変更の反映を始めてまだ閉じていないセッションの件数。
-pub(super) struct 未閉の反映のセッションの件数 {
+pub(super) struct 閉じていない反映のセッションの件数 {
     件数: usize,
 }
 
-impl 未閉の反映のセッションの件数 {
+impl 閉じていない反映のセッションの件数 {
     pub(super) fn zero() -> Self {
         Self { 件数: 0 }
     }

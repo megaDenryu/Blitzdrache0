@@ -13,7 +13,7 @@ impl 密な列の位置 {
         Self(値)
     }
 
-    pub(crate) fn 列の添字として読む(self) -> usize {
+    pub(crate) fn as列の添字(self) -> usize {
         let Ok(添字) = usize::try_from(self.0) else {
             panic!("u32の密な列の位置がusizeへ収まらない(32ビット以上の環境だけを対象にする)")
         };

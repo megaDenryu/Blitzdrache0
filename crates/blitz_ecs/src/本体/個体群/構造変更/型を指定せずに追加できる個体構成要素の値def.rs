@@ -4,20 +4,20 @@
 use crate::本体::個体の識別と生存::ゲーム世界の実行時個体ID;
 use crate::本体::個体構成要素;
 use crate::本体::置き場::個体構成要素の追加Error;
-use crate::本体::置き場::個体構成要素置き場List;
+use crate::本体::置き場::型ごとの個体構成要素置き場Map;
 
-pub(crate) trait 型を消した個体構成要素の値: Send + Sync {
+pub(crate) trait 型を指定せずに追加できる個体構成要素の値: Send + Sync {
     fn 型の名前(&self) -> &'static str;
     /// 自分の型置き場(無ければ登録する)へ個体の値として入れる。既に持っていれば拒む。
-    fn try_置き場へ入れる(self: Box<Self>, 集まり: &mut 個体構成要素置き場List, 個体: ゲーム世界の実行時個体ID) -> Result<(), 個体構成要素の追加Error>;
+    fn try_置き場へ入れる(self: Box<Self>, 集まり: &mut 型ごとの個体構成要素置き場Map, 個体: ゲーム世界の実行時個体ID) -> Result<(), 個体構成要素の追加Error>;
 }
 
-impl<T: 個体構成要素> 型を消した個体構成要素の値 for T {
+impl<T: 個体構成要素> 型を指定せずに追加できる個体構成要素の値 for T {
     fn 型の名前(&self) -> &'static str {
         std::any::type_name::<T>()
     }
 
-    fn try_置き場へ入れる(self: Box<Self>, 集まり: &mut 個体構成要素置き場List, 個体: ゲーム世界の実行時個体ID) -> Result<(), 個体構成要素の追加Error> {
-        集まり.登録して可変に参照する::<T>().try_追加する(個体, *self)
+    fn try_置き場へ入れる(self: Box<Self>, 集まり: &mut 型ごとの個体構成要素置き場Map, 個体: ゲーム世界の実行時個体ID) -> Result<(), 個体構成要素の追加Error> {
+        集まり.置き場を登録して貸すmut::<T>().try_追加する(個体, *self)
     }
 }

@@ -2,11 +2,11 @@
 
 #[path = "置き場/個体構成要素置き場def.rs"]
 mod 個体構成要素置き場def;
-#[path = "置き場/個体構成要素置き場listdef.rs"]
-mod 個体構成要素置き場listdef;
-#[path = "置き場/型を消した置き場def.rs"]
-mod 型を消した置き場def;
+#[path = "置き場/型ごとの個体構成要素置き場mapdef.rs"]
+mod 型ごとの個体構成要素置き場mapdef;
+#[path = "置き場/型を指定せずに扱う個体構成要素置き場def.rs"]
+mod 型を指定せずに扱う個体構成要素置き場def;
 
 pub use 個体構成要素置き場def::{個体構成要素の追加Error, 個体構成要素置き場};
-pub(crate) use 個体構成要素置き場listdef::個体構成要素置き場List;
-pub(crate) use 型を消した置き場def::{型を消した取り除きの結果, 型を消した置き場};
+pub(super) use 型ごとの個体構成要素置き場mapdef::型ごとの個体構成要素置き場Map;
+pub(crate) use 型を指定せずに扱う個体構成要素置き場def::{個体の値の取り除きの結果Kind, 型を指定せずに扱う個体構成要素置き場};

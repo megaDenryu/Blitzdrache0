@@ -3,16 +3,8 @@
 
 #[path = "構造変更/apply.rs"]
 mod apply;
-#[path = "構造変更/command.rs"]
-mod command;
 #[path = "構造変更/error.rs"]
 mod error;
-#[path = "構造変更/reservation.rs"]
-mod reservation;
-#[path = "構造変更/result.rs"]
-mod result;
-#[path = "構造変更/session.rs"]
-mod session;
 #[path = "構造変更/予約の破棄.rs"]
 mod 予約の破棄;
 #[cfg(test)]
@@ -21,13 +13,21 @@ mod 削除tests;
 #[cfg(test)]
 #[path = "構造変更/取り消しtests.rs"]
 mod 取り消しtests;
-#[path = "構造変更/型を消した個体構成要素の値def.rs"]
-mod 型を消した個体構成要素の値def;
+#[path = "構造変更/型を指定せずに追加できる個体構成要素の値def.rs"]
+mod 型を指定せずに追加できる個体構成要素の値def;
 #[cfg(test)]
 #[path = "構造変更/構造変更tests.rs"]
 mod 構造変更tests;
+#[path = "構造変更/構造変更の予約def.rs"]
+mod 構造変更の予約def;
+#[path = "構造変更/構造変更の反映def.rs"]
+mod 構造変更の反映def;
+#[path = "構造変更/構造変更の反映の結果def.rs"]
+mod 構造変更の反映の結果def;
+#[path = "構造変更/構造変更の命令def.rs"]
+mod 構造変更の命令def;
 
 pub use error::構造変更の予約Error;
-pub use reservation::構造変更の予約;
-pub use result::構造変更の反映の結果;
-pub use session::構造変更の反映;
+pub use 構造変更の予約def::構造変更の予約;
+pub use 構造変更の反映def::構造変更の反映;
+pub use 構造変更の反映の結果def::構造変更の反映の結果;

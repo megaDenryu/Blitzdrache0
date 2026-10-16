@@ -9,47 +9,50 @@ use std::iter::Peekable;
 
 use crate::本体::個体の識別と生存::ゲーム世界の実行時個体ID;
 
-pub(crate) struct 実行時個体IDの昇順の合流走査<甲, 乙>
+pub(crate) struct 実行時個体IDの昇順の合流走査<ひとつ目の走査, ふたつ目の走査>
 where
-    甲: Iterator,
-    乙: Iterator,
+    ひとつ目の走査: Iterator,
+    ふたつ目の走査: Iterator,
 {
-    甲: Peekable<甲>,
-    乙: Peekable<乙>,
+    ひとつ目の走査: Peekable<ひとつ目の走査>,
+    ふたつ目の走査: Peekable<ふたつ目の走査>,
 }
 
-impl<甲, 乙, 甲の値, 乙の値> 実行時個体IDの昇順の合流走査<甲, 乙>
+impl<ひとつ目の走査, ふたつ目の走査, ひとつ目の値, ふたつ目の値> 実行時個体IDの昇順の合流走査<ひとつ目の走査, ふたつ目の走査>
 where
-    甲: Iterator<Item = (ゲーム世界の実行時個体ID, 甲の値)>,
-    乙: Iterator<Item = (ゲーム世界の実行時個体ID, 乙の値)>,
+    ひとつ目の走査: Iterator<Item = (ゲーム世界の実行時個体ID, ひとつ目の値)>,
+    ふたつ目の走査: Iterator<Item = (ゲーム世界の実行時個体ID, ふたつ目の値)>,
 {
-    pub(crate) fn new(甲: 甲, 乙: 乙) -> Self {
-        Self { 甲: 甲.peekable(), 乙: 乙.peekable() }
+    pub(crate) fn new(ひとつ目の走査: ひとつ目の走査, ふたつ目の走査: ふたつ目の走査) -> Self {
+        Self {
+            ひとつ目の走査: ひとつ目の走査.peekable(),
+            ふたつ目の走査: ふたつ目の走査.peekable(),
+        }
     }
 }
 
-impl<甲, 乙, 甲の値, 乙の値> Iterator for 実行時個体IDの昇順の合流走査<甲, 乙>
+impl<ひとつ目の走査, ふたつ目の走査, ひとつ目の値, ふたつ目の値> Iterator for 実行時個体IDの昇順の合流走査<ひとつ目の走査, ふたつ目の走査>
 where
-    甲: Iterator<Item = (ゲーム世界の実行時個体ID, 甲の値)>,
-    乙: Iterator<Item = (ゲーム世界の実行時個体ID, 乙の値)>,
+    ひとつ目の走査: Iterator<Item = (ゲーム世界の実行時個体ID, ひとつ目の値)>,
+    ふたつ目の走査: Iterator<Item = (ゲーム世界の実行時個体ID, ふたつ目の値)>,
 {
-    type Item = (ゲーム世界の実行時個体ID, 甲の値, 乙の値);
+    type Item = (ゲーム世界の実行時個体ID, ひとつ目の値, ふたつ目の値);
 
     fn next(&mut self) -> Option<Self::Item> {
         loop {
-            let 甲の個体 = self.甲.peek()?.0;
-            let 乙の個体 = self.乙.peek()?.0;
-            match 甲の個体.cmp(&乙の個体) {
+            let ひとつ目の個体 = self.ひとつ目の走査.peek()?.0;
+            let ふたつ目の個体 = self.ふたつ目の走査.peek()?.0;
+            match ひとつ目の個体.cmp(&ふたつ目の個体) {
                 Ordering::Less => {
-                    self.甲.next();
+                    self.ひとつ目の走査.next();
                 }
                 Ordering::Greater => {
-                    self.乙.next();
+                    self.ふたつ目の走査.next();
                 }
                 Ordering::Equal => {
-                    let (個体, 甲の値) = self.甲.next()?;
-                    let (_, 乙の値) = self.乙.next()?;
-                    return Some((個体, 甲の値, 乙の値));
+                    let (個体, ひとつ目の値) = self.ひとつ目の走査.next()?;
+                    let (_, ふたつ目の値) = self.ふたつ目の走査.next()?;
+                    return Some((個体, ひとつ目の値, ふたつ目の値));
                 }
             }
         }

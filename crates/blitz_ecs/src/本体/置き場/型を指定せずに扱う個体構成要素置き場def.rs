@@ -11,27 +11,27 @@ use crate::本体::置き場::個体構成要素置き場;
 
 /// 型を消したまま個体の値を取り除いたときの、取り除けたかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 型を消した取り除きの結果 {
+pub(crate) enum 個体の値の取り除きの結果Kind {
     取り除き済み,
     不在,
 }
 
-pub(crate) trait 型を消した置き場: Send + Sync {
+pub(crate) trait 型を指定せずに扱う個体構成要素置き場: Send + Sync {
     /// 個体が持つこの型の値を取り除く。持っていなければ何もしない。
-    fn 個体の値を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> 型を消した取り除きの結果;
+    fn 個体の値を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> 個体の値の取り除きの結果Kind;
     fn 型の名前(&self) -> &'static str;
     fn 件数(&self) -> usize;
     fn 占有量のバイト数(&self) -> usize;
     fn 密な列を添字の昇順へ並べ直す(&mut self);
-    fn 型を消して参照する(&self) -> &dyn Any;
-    fn 型を消して可変に参照する(&mut self) -> &mut dyn Any;
+    fn as型の確認用の参照(&self) -> &dyn Any;
+    fn as型の確認用の参照mut(&mut self) -> &mut dyn Any;
 }
 
-impl<T: 個体構成要素> 型を消した置き場 for 個体構成要素置き場<T> {
-    fn 個体の値を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> 型を消した取り除きの結果 {
+impl<T: 個体構成要素> 型を指定せずに扱う個体構成要素置き場 for 個体構成要素置き場<T> {
+    fn 個体の値を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> 個体の値の取り除きの結果Kind {
         match self.取り除く(個体) {
-            Some(_取り除いた値) => 型を消した取り除きの結果::取り除き済み,
-            None => 型を消した取り除きの結果::不在,
+            Some(_取り除いた値) => 個体の値の取り除きの結果Kind::取り除き済み,
+            None => 個体の値の取り除きの結果Kind::不在,
         }
     }
 
@@ -51,11 +51,11 @@ impl<T: 個体構成要素> 型を消した置き場 for 個体構成要素置�
         個体構成要素置き場::密な列を添字の昇順へ並べ直す(self);
     }
 
-    fn 型を消して参照する(&self) -> &dyn Any {
+    fn as型の確認用の参照(&self) -> &dyn Any {
         self
     }
 
-    fn 型を消して可変に参照する(&mut self) -> &mut dyn Any {
+    fn as型の確認用の参照mut(&mut self) -> &mut dyn Any {
         self
     }
 }

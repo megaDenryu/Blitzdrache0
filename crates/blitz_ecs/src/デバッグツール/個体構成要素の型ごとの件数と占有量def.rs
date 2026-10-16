@@ -10,7 +10,7 @@ pub struct 個体構成要素の型ごとの件数と占有量 {
 }
 
 impl 個体構成要素の型ごとの件数と占有量 {
-    pub(crate) fn new(型の名前: &'static str, 件数: usize, 占有量のバイト数: usize) -> Self {
+    pub(super) fn new(型の名前: &'static str, 件数: usize, 占有量のバイト数: usize) -> Self {
         Self {
             型の名前, 件数, 占有量のバイト数
         }
