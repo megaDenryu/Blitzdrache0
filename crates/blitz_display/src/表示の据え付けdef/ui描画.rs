@@ -51,8 +51,7 @@ mod 論理座標の実数def;
 mod 論理座標の矩形def;
 
 pub use uiの描画成果def::UIの描画成果;
-pub use uiを描いた範囲def::UIを描いた範囲;
-use uiを描いた範囲def::図形が描く論理座標の矩形;
+pub use uiを描いた範囲def::{UIが覆う物理画素の矩形, UIを描いた範囲, UIを描いた範囲の計算の有無};
 pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
 pub use ui入力の扱いdef::UI入力の扱い;
