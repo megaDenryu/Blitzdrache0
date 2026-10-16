@@ -4,10 +4,10 @@ use std::hint::black_box;
 use std::time::{Duration, Instant};
 
 use super::計測の世界test準備::{位置を持つ世界を用意する, 小さな状態を1つ飛ばしで予約する};
+use crate::iter両方を持つ個体;
 use crate::テストツール::見本の世界def::見本の世界;
 use crate::テストツール::見本の世界の構造変更の予約def::見本の世界の構造変更の予約;
 use crate::テストツール::見本の個体構成要素test準備::見本の位置;
-use crate::iter両方を持つ個体;
 
 pub(super) fn 反映を1体ずつ行う生成と破棄の所要時間を測る(個体数: u32) -> Duration {
     let mut 世界 = 見本の世界::new();

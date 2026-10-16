@@ -3,10 +3,10 @@
 
 #[path = "疎な集合の計測/疎な集合の計測の結果の行def.rs"]
 mod 疎な集合の計測の結果の行def;
-#[path = "疎な集合の計測/計測の世界test準備.rs"]
-pub(crate) mod 計測の世界test準備;
 #[path = "疎な集合の計測/計測する作業.rs"]
 pub(crate) mod 計測する作業;
+#[path = "疎な集合の計測/計測の世界test準備.rs"]
+pub(crate) mod 計測の世界test準備;
 
 use std::time::Duration;
 

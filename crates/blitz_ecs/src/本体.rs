@@ -5,10 +5,10 @@
 pub(crate) mod 個体の識別と生存;
 #[path = "本体/個体構成要素def.rs"]
 mod 個体構成要素def;
-#[path = "本体/構造変更.rs"]
-pub(crate) mod 構造変更;
 #[path = "本体/問い合わせ.rs"]
 pub(crate) mod 問い合わせ;
+#[path = "本体/構造変更.rs"]
+pub(crate) mod 構造変更;
 #[path = "本体/置き場.rs"]
 pub(crate) mod 置き場;
 

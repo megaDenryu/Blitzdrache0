@@ -14,7 +14,10 @@ pub struct 個体構成要素の追加と削除の予約<T: 個体構成要素> 
 
 impl<T: 個体構成要素> Default for 個体構成要素の追加と削除の予約<T> {
     fn default() -> Self {
-        Self { 命令list: Vec::new(), この列に積んだ追加の記憶: HashSet::new() }
+        Self {
+            命令list: Vec::new(),
+            この列に積んだ追加の記憶: HashSet::new(),
+        }
     }
 }
 

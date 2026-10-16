@@ -24,7 +24,11 @@ impl 生存台帳 {
     /// 置き場の組と手で書いた見本の世界が、最初の生存台帳を作るためだけの入口。
     #[doc(hidden)]
     pub fn 置き場の組のために作る() -> Self {
-        Self { スロットlist: Vec::new(), 空きスロットの添字list: Vec::new(), 生存している個体の数: 0 }
+        Self {
+            スロットlist: Vec::new(),
+            空きスロットの添字list: Vec::new(),
+            生存している個体の数: 0,
+        }
     }
 
     pub(crate) fn 実行時個体idを発行する(&mut self) -> ゲーム世界の実行時個体ID {
