@@ -20,7 +20,7 @@ struct LightingQueryHeader
     // 遠方環境の契約のパイプラインだけが読み、法線と反射方向を太陽相対座標へ写すのに使う。
     float4 sunDirection;
     // 以下の3区画はクラスタ写像のパラメータであり、画素段と選別のコンピュートが同じ値を読む。
-    // xyzがクラスタ格子の横・縦・奥行きの分割数、wが映し方の番号(`cluster_mapping.slang`の2つの定数)である。
+    // xyzがクラスタ格子の横・縦・奥行きの分割数、wが映し方の番号(`cluster_mapping.slang`の2つの定数)である。wは画素段だけが読み、選別のコンピュートは映し方を特殊化定数で受ける。
     uint4 clusterGridDivisionsAndProjection;
     // xyがクラスタ写像が見る画面の横・縦の画素数、zwは未使用である。
     uint4 clusterScreenPixelExtent;

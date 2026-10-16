@@ -1,5 +1,5 @@
 // クラスタ格子のセルへ局所光を割り当てるコンピュート。1つのスレッドが1つのセルを受け持ち、そのセルの立体と
-// 交わりうる局所光の添字を、そのセルへ割り当てられた区間へ宣言の順に書く。セルの立体は、ヘッダの映し方の番号が
+// 交わりうる局所光の添字を、そのセルへ割り当てられた区間へ宣言の順に書く。セルの立体は、特殊化定数の映し方の番号が
 // 透視投影なら錐台、平行投影なら直方体である。立体はセルごとに1度だけ作り、光ごとに作り直さない。
 // 束縛するのは生成側のセットであり、照明問い合わせのセット(set3)を1つも束縛しない。set3の段の指定を画素段へ
 // 限る方針を保つためである(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断e」)。
@@ -18,6 +18,11 @@ import local_light_records;
 static const uint clusterLightsPerCellCapacity = 64;
 // 1つの班が受け持つセルの数。班の数は`セルの総数 / この値`の切り上げである。
 static const uint clusterAssignmentThreadsPerGroup = 64;
+
+// 映し方は、パイプラインを作るときに特殊化定数で受ける。ヘッダの映し方の番号は画素段が読み、この選別は読まない。変種ごとに錐台と直方体の分かれ道が畳まれる。
+// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
+[vk::constant_id(0)]
+const uint clusterAssignmentProjection = clusterPerspectiveProjection;
 
 // カメラ相対ワールドの位置をビュー空間へ写す変換の3行。カメラ相対フレームでは視点が原点にあるため
 // 平行移動の成分は0だが、行をそのまま運ぶことで写し取りの取り違えを作らない。
@@ -105,7 +110,7 @@ void computeMain(uint3 threadIdentifier : SV_DispatchThreadID)
     float2 ndcToViewScale = clusterAssignmentHeader.clusterDepthRangeAndNdcToViewScale.zw;
     uint start = clusterLightIndexStart(flatIndex, clusterLightsPerCellCapacity);
     uint written = 0;
-    if (clusterAssignmentHeader.clusterGridDivisionsAndProjection.w == clusterOrthographicProjection)
+    if (clusterAssignmentProjection == clusterOrthographicProjection)
     {
         written = clusterAssignLightsToBox(clusterCellBoxOf(cellCoordinate, divisions, extent, depthRange, ndcToViewScale), start);
     }
