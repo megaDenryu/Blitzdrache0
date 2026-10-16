@@ -1,9 +1,9 @@
-//! 光のにじみピラミッドのパイプライン・ディスクリプタ一式(判断41)。
-//! パイプライン3本(前処理・縮小・拡大)とサンプラー・レイアウトはウィンドウ寸法に依存せず永続し、
-//! ディスクリプタ(プールとセット)は段数が解像度依存のためピラミッドの作り直しと連動して作り直す。
+//! 光のにじみピラミッドの視点ごとのディスクリプタ一式(判断41)。
+//! パイプライン3本(前処理・縮小・拡大)は全視点で共有するため、レンダラーが`光のにじみのパイプラインdef`の型で持ち、ここは持たない。
+//! サンプラーとレイアウトはウィンドウ寸法に依存せず永続し、ディスクリプタ(プールとセット)は段数が解像度依存のためピラミッドの作り直しと連動して作り直す。
 //! `セット群`はその作り直しのたびに丸ごと入れ替わるため、作り直しの途中で失敗したときに破棄済みのプールが残らないよう、
 //! 有無を`Option`で表して破棄済みの状態を`None`で持つ。
-//! 生成手順は`create`、ディスクリプタは`descriptor`、ビュー束縛は`rebind`にある。
+//! 寸法に依らない部分の生成手順は`create`、ディスクリプタは`descriptor`、ビュー束縛は`rebind`、共有のパイプラインは`光のにじみのパイプラインdef`にある。
 
 #[path = "bloom/create.rs"]
 mod create;
@@ -11,6 +11,10 @@ mod create;
 mod descriptor;
 #[path = "bloom/rebind.rs"]
 mod rebind;
+#[path = "bloom/光のにじみのパイプラインdef.rs"]
+mod 光のにじみのパイプラインdef;
+
+pub(crate) use 光のにじみのパイプラインdef::光のにじみのパイプライン;
 
 use ash::vk;
 
@@ -18,13 +22,8 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::光のにじみピラミッド::光のにじみピラミッド;
-use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
-use crate::シェーダーの組::シェーダー一式;
 
 pub(crate) struct 光のにじみの資源 {
-    pub(crate) 前処理: 全画面パスのパイプライン,
-    pub(crate) 縮小: 全画面パスのパイプライン,
-    pub(crate) 拡大: 全画面パスのパイプライン,
     サンプラー: vk::Sampler,
     単一読みレイアウト: 宣言から作ったセットレイアウト<1>,
     二読みレイアウト: 宣言から作ったセットレイアウト<2>,
@@ -32,16 +31,9 @@ pub(crate) struct 光のにじみの資源 {
 }
 
 impl 光のにじみの資源 {
-    pub(crate) fn try_new(
-        確保係: &GPU資源の確保係<'_>,
-        前処理シェーダー: &シェーダー一式,
-        縮小シェーダー: &シェーダー一式,
-        拡大シェーダー: &シェーダー一式,
-        hdrビュー: vk::ImageView,
-        ピラミッド: &光のにじみピラミッド,
-    ) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let mut 一式 = Self::try_fromシェーダー(確保係, 前処理シェーダー, 縮小シェーダー, 拡大シェーダー)?;
+        let mut 一式 = Self::try_サンプラーとレイアウトから作る(確保係)?;
         if let Err(誤り) = 一式.try_ディスクリプタを作り直す(device, hdrビュー, ピラミッド) {
             一式.破棄する(device);
             return Err(誤り);
@@ -70,9 +62,6 @@ impl 光のにじみの資源 {
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
-        for パイプライン in [&self.前処理, &self.縮小, &self.拡大] {
-            パイプライン.破棄する(device);
-        }
         if let Some(セット群) = &self.セット群 {
             セット群.破棄する(device);
         }

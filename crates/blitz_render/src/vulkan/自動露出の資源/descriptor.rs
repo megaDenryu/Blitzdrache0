@@ -38,11 +38,6 @@ impl 自動露出のディスクリプタ {
         }
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
-    pub(crate) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
-        self.レイアウト.レイアウトのハンドル()
-    }
-
     /// パイプラインへの束縛へ渡す境界。
     pub(crate) fn セットのハンドル(&self) -> vk::DescriptorSet {
         self.セット.セットのハンドル()
