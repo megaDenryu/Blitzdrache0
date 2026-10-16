@@ -106,6 +106,8 @@ mod 粒子シェーダーdef;
 mod 粒子素材def;
 #[path = "自動露出.rs"]
 pub mod 自動露出;
+#[path = "要素が1つなら確保しないlistdef.rs"]
+mod 要素が1つなら確保しないlistdef;
 #[path = "詳細段のメッシュ.rs"]
 mod 詳細段のメッシュ;
 #[path = "読み戻し画像def.rs"]

@@ -9,6 +9,7 @@ use ash::vk;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
 use crate::error::レンダラーError;
+use crate::vulkan::パス別gpu計測::積み始めに書く計測のクエリ;
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 
 pub(crate) struct フレームの記録の実行環境 {
@@ -26,10 +27,14 @@ impl フレームの記録の実行環境 {
         }
     }
 
-    /// そのフレームのスロットのコマンドバッファへ積み込みを開始する。計測が有効なフレームは同時にクエリプールをリセットする。
+    /// そのフレームのスロットのコマンドバッファへ積み込みを開始する。計測が有効なフレームは同時にパスのクエリをリセットし、フレームのGPU時間の記録を始めた実行ではその始まりも書く。
     /// 返る値は`try_記録を閉じて送信し提示する`で必ず閉じる。閉じないまま捨てると`未送信が1本も残っていないことを確かめる`が止める。
-    pub(crate) fn try_フレームのgpu命令を積み始める(&self, command_buffer: vk::CommandBuffer, クエリプール: Option<vk::QueryPool>) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーError> {
-        フレームのGPU命令を積むコマンドバッファ::try_積み始める(self, command_buffer, クエリプール)
+    pub(crate) fn try_フレームのgpu命令を積み始める(
+        &self,
+        command_buffer: vk::CommandBuffer,
+        計測のクエリ: Option<積み始めに書く計測のクエリ>,
+    ) -> Result<フレームのGPU命令を積むコマンドバッファ<'_>, レンダラーError> {
+        フレームのGPU命令を積むコマンドバッファ::try_積み始める(self, command_buffer, 計測のクエリ)
     }
 
     /// 前提: 呼び出し元はGPUの全作業の完了を待っている。レンダラーの破棄の1段として呼ぶ。

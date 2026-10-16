@@ -3,7 +3,7 @@
 //! 送信の局面と分けるのは、ここから先の失敗がGPUへコマンドを渡した後に起きるためであり、呼び出し元の後始末が変わる。
 //! 全ウインドウのスワップチェーンを1回の提示の呼び出しへ並べ、スワップチェーンごとの結果を読む。スワップチェーンの陳腐化(`ERROR_OUT_OF_DATE_KHR`)を、そのスワップチェーンの提示劣化へ畳むのもこの工程が持つ。
 //! 1つのウインドウが陳腐化しても、ほかのウインドウの提示は成る。
-//! 画像が1枚のフレーム(ゲームのすべてのフレーム)は、並びを確保せずスタックの1要素の配列で提示し、スワップチェーンごとの結果の配列も渡さない。
+//! 画像が1枚のフレーム(ゲームのすべてのフレーム)は、並びを確保せずスタックの1要素の配列で提示し、スワップチェーンごとの結果の配列も渡さず、提示劣化も並びを確保せずに返す。
 //! スワップチェーンが1つなら、提示の呼び出しの結果がそのスワップチェーンの結果そのものであるためである。
 
 use ash::vk;
@@ -11,6 +11,7 @@ use ash::vk;
 use super::types::読み戻しの待機;
 use super::送信と提示の材料def::{提示する画像, 送信と提示の材料};
 use super::送信後の結末def::送信後の結末;
+use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
 
 pub(super) fn 待って提示する(device: &ash::Device, queue: vk::Queue, 材料: &送信と提示の材料<'_>, 読み戻しの待機: 読み戻しの待機) -> 送信後の結末 {
     if let 読み戻しの待機::待つ = 読み戻しの待機 {
@@ -43,8 +44,12 @@ fn 画像1枚を提示する(loader: &ash::khr::swapchain::Device, queue: vk::Qu
         None => unsafe { loader.queue_present(queue, &基本情報) },
     };
     match 呼び出しの結果 {
-        Ok(劣化) => 送信後の結末::提示まで成功 { 提示劣化一覧: vec![劣化] },
-        Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => 送信後の結末::提示まで成功 { 提示劣化一覧: vec![true] },
+        Ok(劣化) => 送信後の結末::提示まで成功 {
+            提示劣化一覧: 要素が1つなら確保しないList::一つ(劣化),
+        },
+        Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => 送信後の結末::提示まで成功 {
+            提示劣化一覧: 要素が1つなら確保しないList::一つ(true),
+        },
         Err(誤り) => 送信後の結末::送信後に失敗(誤り.into()),
     }
 }
@@ -76,11 +81,11 @@ fn 並べて提示する(loader: &ash::khr::swapchain::Device, queue: vk::Queue,
 /// スワップチェーンごとの結果から結末を組む。陳腐化と劣化はそのスワップチェーンの提示劣化に畳み、それ以外の失敗はフレームの失敗にする。
 /// 呼び出しそのものが陳腐化以外の失敗を返し、スワップチェーンごとの結果に失敗が無いときも、フレームの失敗にする。
 fn 結末を読む(呼び出しの結果: ash::prelude::VkResult<bool>, 結果一覧: &[vk::Result]) -> 送信後の結末 {
-    let mut 提示劣化一覧 = Vec::with_capacity(結果一覧.len());
+    let mut 提示劣化一覧 = 要素が1つなら確保しないList::default();
     for 結果 in 結果一覧 {
         match *結果 {
-            vk::Result::SUCCESS => 提示劣化一覧.push(false),
-            vk::Result::SUBOPTIMAL_KHR | vk::Result::ERROR_OUT_OF_DATE_KHR => 提示劣化一覧.push(true),
+            vk::Result::SUCCESS => 提示劣化一覧.末尾へ足す(false),
+            vk::Result::SUBOPTIMAL_KHR | vk::Result::ERROR_OUT_OF_DATE_KHR => 提示劣化一覧.末尾へ足す(true),
             誤り => return 送信後の結末::送信後に失敗(誤り.into()),
         }
     }
