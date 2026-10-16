@@ -130,6 +130,8 @@ pub(crate) mod 点光源の影の立方体配列;
 pub(crate) mod 照明問い合わせ資源;
 #[path = "vulkan/物理デバイスの選定.rs"]
 pub(crate) mod 物理デバイスの選定;
+#[path = "vulkan/特殊化定数def.rs"]
+pub(crate) mod 特殊化定数def;
 #[path = "vulkan/空の処理位置の資源.rs"]
 pub(crate) mod 空の処理位置の資源;
 #[path = "vulkan/簡単な描き方の資源.rs"]

@@ -3,6 +3,7 @@
 //! 方式が使わないの世界でも6枚を確保するのは、確保するかどうかを方式で分けると、シーン描画のパイプラインが宣言するカラー添付の枚数が世界ごとに変わり、パイプラインの一致条件が1つ増えるためである。動きベクトルは方式に依らず毎フレーム書く。方式で分かれるのは、時間再構成のパスを積むかどうかと、履歴画像へ初期値を書き込むかどうかだけである(`参照: _doc/設計/時間再構成.md`「判断e」)。
 //!
 //! `合成入力の注入`は検収が合成入力を据えた実行だけが持ち、本番の起動では転送パスを1本も積まない。
+//! 視点ごとに持つのは画像とセットと標本器だけである。パイプラインは全視点で共有し、レンダラーが`時間再構成の履歴の組ごとのパイプライン`として持つ。視点の中間画像の寸法が変わるたびにパイプラインを作り直さないためである。
 
 #[path = "時間再構成の資源def/assemble.rs"]
 mod assemble;
@@ -24,6 +25,8 @@ mod pipeline;
 mod setting;
 #[path = "時間再構成の資源def/履歴の状態def.rs"]
 mod 履歴の状態def;
+#[path = "時間再構成の資源def/履歴の組ごとのパイプラインdef.rs"]
+mod 履歴の組ごとのパイプラインdef;
 
 use ash::vk;
 
@@ -32,16 +35,16 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::転送実行環境;
-use crate::時間再構成::{時間再構成のシェーダー, 時間再構成の描画設定};
+use crate::時間再構成::時間再構成の描画設定;
 
 pub(crate) use images::動きベクトルの形式;
 pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入入力};
 pub(crate) use input::時間再構成描画入力;
+pub(crate) use 履歴の組ごとのパイプラインdef::{時間再構成の履歴の組Kind, 時間再構成の履歴の組ごとのパイプライン};
 
 pub(crate) struct 時間再構成の資源 {
     画像組: images::時間再構成の画像組,
     ディスクリプタ: descriptor::時間再構成のディスクリプタ,
-    パイプライン: pipeline::時間再構成のパイプライン,
     標本器: vk::Sampler, // 履歴を写し戻した位置で参照するための線形補間の標本器
     履歴の状態: 履歴の状態def::履歴の状態,
     合成入力の注入: Option<injection::合成入力の注入>, // 検収が合成入力を据えた実行だけ`Some`
@@ -56,12 +59,10 @@ pub(crate) struct 画面の入力 {
 }
 
 impl 時間再構成の資源 {
-    pub(crate) fn try_new(
-        確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, シェーダー: &時間再構成のシェーダー, 設定: 時間再構成の描画設定, 画面: 画面の入力
-    ) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 設定: 時間再構成の描画設定, 画面: 画面の入力) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 画像組 = images::時間再構成の画像組::try_new(確保係, 画面.寸法)?;
-        let 一式 = assemble::try_組み上げる(確保係, シェーダー, 設定, 画像組)?;
+        let 一式 = assemble::try_組み上げる(確保係, 設定, 画像組)?;
         if let Err(誤り) = 一式.try_履歴の初期値を書く(転送環境, &一式.画像組) {
             一式.破棄する(device);
             return Err(誤り);
@@ -87,7 +88,6 @@ impl 時間再構成の資源 {
         if let Some(注入) = &self.合成入力の注入 {
             注入.破棄する(device);
         }
-        self.パイプライン.破棄する(device);
         self.ディスクリプタ.破棄する(device);
         // 安全性: 標本器はSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
         unsafe { device.destroy_sampler(self.標本器, None) };

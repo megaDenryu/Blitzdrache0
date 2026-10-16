@@ -43,10 +43,6 @@ impl 時間再構成のディスクリプタ {
         }
     }
 
-    pub(super) fn レイアウト(&self) -> vk::DescriptorSetLayout {
-        self.レイアウト.レイアウトのハンドル()
-    }
-
     pub(super) fn 破棄する(&self, device: &ash::Device) {
         // 安全性: プールはSelfが唯一の所有者であり、その破棄がセットの解放を暗黙に行う。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
