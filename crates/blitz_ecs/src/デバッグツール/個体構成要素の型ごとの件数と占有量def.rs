@@ -10,9 +10,10 @@ pub struct 個体構成要素の型ごとの件数と占有量 {
 }
 
 impl 個体構成要素の型ごとの件数と占有量 {
-    pub(super) fn new(型の名前: &'static str, 件数: usize, 占有量のバイト数: usize) -> Self {
+    /// 型Tの置き場が答える件数と占有量から行を作る。
+    pub fn from置き場<T: crate::個体構成要素>(置き場: &crate::個体構成要素置き場<T>) -> Self {
         Self {
-            型の名前, 件数, 占有量のバイト数
+            型の名前: std::any::type_name::<T>(), 件数: 置き場.件数(), 占有量のバイト数: 置き場.占有量のバイト数()
         }
     }
 

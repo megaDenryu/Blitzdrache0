@@ -2,15 +2,12 @@
 //! スロットの添字から密な列の位置を探す疎な配列と密な列のIDの側は疎な集合の索引(`疎な集合の索引def.rs`)が持ち、
 //! この型は索引が返す位置で同じ並びの値の列を持つ。格納の方式はこの型の内部の選択であり、個体構成要素の型はこれを知らない(契約10)。
 //!
-//! 注意: 密な列の並びは、構造変更の反映の境界の外では常に実行時個体IDの昇順である(契約25)。取り除きと追加で並びが
-//! 崩れたことは索引が覚え、反映の境界が `密な列を添字の昇順へ並べ直す` を呼んで戻す。並びの崩れた状態での走査は
-//! バグであり、走査はそれを panic で止める。
+//! 注意: 密な列は反映の境界の外で常に実行時個体IDの昇順である。索引は追加と取り除きによる並びの崩れを覚え、反映の途中が並べ直してから返す。
+//! 置き場は走査と構造変更を同じ型の中で持ち、並びの崩れたままの走査をpanicで止める。
 //! 参照: `_doc/設計/ゲーム世界の個体群の基盤.md`「判断3」。
 
 #[path = "個体構成要素置き場def/error.rs"]
 mod error;
-#[path = "個体構成要素置き場def/order.rs"]
-mod order;
 #[cfg(test)]
 #[path = "個体構成要素置き場def/個体構成要素置き場tests.rs"]
 mod 個体構成要素置き場tests;
@@ -35,7 +32,8 @@ pub struct 個体構成要素置き場<T: 個体構成要素> {
 }
 
 impl<T: 個体構成要素> 個体構成要素置き場<T> {
-    pub(crate) fn new() -> Self {
+    /// 値を1つも持たない置き場を作る。
+    pub fn new() -> Self {
         Self {
             索引: 疎な集合の索引::new(),
             密な値list: Vec::new(),
@@ -56,11 +54,13 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
         Ok(())
     }
 
-    pub(crate) fn find値(&self, 個体: ゲーム世界の実行時個体ID) -> Option<&T> {
+    /// 個体が持つ値を読む。世代が違う個体には不在を返す。
+    pub fn find値(&self, 個体: ゲーム世界の実行時個体ID) -> Option<&T> {
         self.索引.find密な列の位置(個体).map(|位置| &self.密な値list[位置])
     }
 
-    pub(crate) fn find値mut(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<&mut T> {
+    /// 個体が持つ値を可変に貸す。値の有無と列の構造は変えない。
+    pub fn find値mut(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<&mut T> {
         self.索引.find密な列の位置(個体).map(|位置| &mut self.密な値list[位置])
     }
 
@@ -70,12 +70,37 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
         Some(self.密な値list.swap_remove(位置))
     }
 
-    pub(crate) fn 件数(&self) -> usize {
+    /// この型を持つ個体の数。
+    pub fn 件数(&self) -> usize {
         self.密な値list.len()
     }
 
     /// 疎な配列と密な列が確保しているバイト数。中身の件数でなく確保ぶんを数えるのは、常時占有する量を答えるためである。
-    pub(crate) fn 占有量のバイト数(&self) -> usize {
+    pub fn 占有量のバイト数(&self) -> usize {
         self.索引.占有量のバイト数() + self.密な値list.capacity() * size_of::<T>()
+    }
+
+    /// 全個体と値をIDの昇順で貸す。反映途中の並びの崩れはpanicで止める。
+    pub fn iter実行時個体idの昇順(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
+        self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
+        self.索引.密な個体list().iter().copied().zip(self.密な値list.iter())
+    }
+
+    /// 全個体と可変の値をIDの昇順で貸す。
+    pub fn iter実行時個体idの昇順mut(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
+        self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
+        self.索引.密な個体list().iter().copied().zip(self.密な値list.iter_mut())
+    }
+
+    pub(crate) fn 密な列を添字の昇順へ並べ直す(&mut self) {
+        if let Some(順列) = self.索引.添字の昇順へ並べ直す() {
+            順列.apply列(&mut self.密な値list);
+        }
+    }
+}
+
+impl<T: 個体構成要素> Default for 個体構成要素置き場<T> {
+    fn default() -> Self {
+        Self::new()
     }
 }
