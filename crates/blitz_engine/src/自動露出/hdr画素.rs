@@ -43,3 +43,50 @@ impl 明るさの圧縮前の相対輝度 {
         self.0
     }
 }
+
+/// 明るさの圧縮を通す前のHDRの画素の覆いの割合。HDR へ書く色のパスがアルファへ書く値であり、不透明な物が覆う画素は1、どの色のパスも書かず消去のままの画素は0である。
+/// 色の成分と同じく、読み戻した生の観測であるため値域を検証しない。
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+pub struct 明るさの圧縮前の覆いの割合(f32);
+
+impl 明るさの圧縮前の覆いの割合 {
+    pub fn new(値: f32) -> Self {
+        Self(値)
+    }
+
+    /// 自動露出がこの画素を数えるか。覆いの割合が下限より大きい画素だけを数える。比較が偽になる NaN は数えない。
+    pub(super) fn 数えるか(self) -> bool {
+        self.0 > 数える覆いの割合の下限
+    }
+}
+
+/// 自動露出が数える画素の覆いの割合の下限。この値ちょうどの画素(背景の色が見える画素)は数えない。slang の写し `shaders/auto_exposure_histogram.slang` の `countedCoverageLowerBound` と同じ値でなければならない(`cargo xtask conform` が見る)。
+pub(super) const 数える覆いの割合の下限: f32 = 0.0;
+
+/// 覆いの割合を持つ、明るさの圧縮を通す前のHDRの1画素。読み戻したアルファまで含めた画素であり、自動露出が数えるかを覆いの割合で決める。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct 覆いの割合を持つHDR画素 {
+    色: 明るさの圧縮前のHDR画素,
+    覆いの割合: 明るさの圧縮前の覆いの割合,
+}
+
+impl 覆いの割合を持つHDR画素 {
+    pub fn new(色: 明るさの圧縮前のHDR画素, 覆いの割合: 明るさの圧縮前の覆いの割合) -> Self {
+        Self { 色, 覆いの割合 }
+    }
+
+    /// 読み戻した成分の並びから作る。並びは赤・緑・青・アルファである。
+    pub fn from成分([赤, 緑, 青, アルファ]: [f32; 4]) -> Self {
+        Self::new(明るさの圧縮前のHDR画素::new(赤, 緑, 青), 明るさの圧縮前の覆いの割合::new(アルファ))
+    }
+
+    /// 自動露出がこの画素を数えるか。
+    pub(super) fn 数えるか(self) -> bool {
+        self.覆いの割合.数えるか()
+    }
+
+    pub(super) fn 色(self) -> 明るさの圧縮前のHDR画素 {
+        self.色
+    }
+}

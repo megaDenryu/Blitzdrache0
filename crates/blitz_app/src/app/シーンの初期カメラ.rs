@@ -35,6 +35,11 @@ use blitz_math::メートル;
 use crate::cli::{世界Kind, 地形世界Kind, 小物世界Kind, 平行移動起動設定};
 
 impl 世界Kind {
+    /// 起動指定のカメラのずれが無いときの、世界の初期カメラ。アプリの既定の視点と同じ注視点と姿勢であり、検証計画が自分の視点をそこから作るために読む。
+    pub(crate) fn calc既定の起動の初期カメラ(self) -> カメラ {
+        self.toシーンの初期カメラ(&平行移動起動設定::default())
+    }
+
     pub(super) fn toシーンの初期カメラ(self, 配置: &平行移動起動設定) -> カメラ {
         let mut カメラ = カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("ゲームの固定のピッチの範囲は空でない: {理由}")));
         世界ごとの姿勢を与える(&mut カメラ, self);

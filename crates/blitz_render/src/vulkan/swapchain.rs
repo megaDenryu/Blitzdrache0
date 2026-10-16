@@ -16,6 +16,7 @@ pub(crate) struct スワップチェーン {
     pub(crate) 寸法: vk::Extent2D,
     pub(crate) 画像形式: vk::Format,
     pub(crate) 読み戻し対応: bool,
+    pub(crate) 残しておいた絵の複写に対応: bool, // 提示画像を転送の読み取り元と書き込み先の両方に使える。残しておく3Dの絵との行き来に要る
     pub(crate) 画像一覧: Vec<vk::Image>,
     pub(crate) 画像ビュー一覧: Vec<vk::ImageView>,
 }
@@ -27,7 +28,7 @@ impl スワップチェーン {
 
     pub(crate) fn 破棄する(&self, device: &ash::Device, swapchain_loader: &ash::khr::swapchain::Device) {
         // 安全性: 画像ビュー・スワップチェーンはSelfが唯一の所有者であり、
-        // 破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+        // 破棄時点でこのスワップチェーンを使った送信と提示がGPUで終わっていることを呼び出し元が保証する(全作業の完了待ちか、破棄待ちの列の提示の回数による)。
         unsafe {
             for ビュー in &self.画像ビュー一覧 {
                 device.destroy_image_view(*ビュー, None);

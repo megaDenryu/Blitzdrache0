@@ -26,6 +26,8 @@ mod types;
 mod uiの型;
 #[path = "frame/セット別束縛計数def.rs"]
 mod セット別束縛計数def;
+#[path = "frame/フレームで共有する焼き上げの入力def.rs"]
+pub(crate) mod フレームで共有する焼き上げの入力def;
 #[path = "frame/共有セットの束縛.rs"]
 mod 共有セットの束縛;
 #[path = "frame/布描画の型.rs"]
@@ -44,6 +46,8 @@ mod 点光源の影の集計;
 mod 空の型;
 #[path = "frame/送信と提示.rs"]
 mod 送信と提示;
+#[path = "frame/送信と提示の材料def.rs"]
+mod 送信と提示の材料def;
 #[path = "frame/送信後の結末def.rs"]
 mod 送信後の結末def;
 
@@ -56,10 +60,12 @@ pub(crate) mod 描画コマンド;
 
 pub(crate) use crate::vulkan::descriptor::共有セット束縛;
 pub(crate) use acquire::取得結果;
-pub(crate) use dispatch::{任意描画入力, 同期入力, 描画対象入力, 提示先};
+pub(crate) use dispatch::{任意描画入力, 描画対象入力};
 pub(crate) use environment::フレームの記録の実行環境;
 pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
-pub(crate) use record::{UIだけのフレームの記録の材料, フレームの記録の材料, 記録の実績};
+pub(crate) use record::{
+    UIだけのフレームの記録の材料, ウインドウに置いた視点の記録の材料, ウインドウの記録の材料, フレームの記録の材料, 残しておいた絵の複写の材料, 視点の記録の材料, 記録の実績
+};
 pub use record_counts::記録側の計数;
 pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;
@@ -70,6 +76,7 @@ pub(crate) use 布描画の型::{布シャドウ描画入力, 布描画の外部
 pub(crate) use 影の型::{シャドウ描画入力, 距離区分別のシャドウ入力};
 pub(crate) use 後処理の型::{光のにじみ描画入力, 明るさの圧縮描画入力};
 pub(crate) use 描画の切り替えの集計::記録側切替計数;
-pub(crate) use 点光源の影の型::{点光源の影の描画発行, 点光源の影の束縛};
+pub(crate) use 点光源の影の型::{灯を原点にした発行の位置, 点光源の影の描画発行, 点光源の影の束縛};
 pub(crate) use 空の型::{空中遠近合成描画入力, 空描画入力};
+pub(crate) use 送信と提示の材料def::{提示する画像, 送信と提示の材料};
 pub(crate) use 送信後の結末def::送信後の結末;

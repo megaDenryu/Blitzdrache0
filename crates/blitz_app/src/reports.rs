@@ -18,6 +18,8 @@ pub(crate) mod xpbd並列方式の計測;
 pub(crate) mod クラスタの割り当て;
 #[path = "reports/ストリーミングの要約.rs"]
 pub(crate) mod ストリーミングの要約;
+#[path = "reports/パスの並び.rs"]
+pub(crate) mod パスの並び;
 #[path = "reports/レンダラーのcpu区間.rs"]
 pub(crate) mod レンダラーのcpu区間;
 #[path = "reports/動きベクトル.rs"]

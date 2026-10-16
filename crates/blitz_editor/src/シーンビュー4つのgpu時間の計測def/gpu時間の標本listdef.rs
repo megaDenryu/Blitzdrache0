@@ -1,0 +1,73 @@
+//! GPU時間の標本List: レンダラーが返したフレームのGPU時間の標本を、共有の焼き上げの印で場面に分けて持ち、場面ごとの集計へ変える。
+//!
+//! 標本を作る工程は、経過ミリ秒を有限で負でないGPU時間へ確かめ、焼き上げの印を場面へ写す1か所である。この型は測ったフレームの並びを受ける。
+
+use blitz_design::{MValueObject, M不変Data};
+use blitz_render::共有の焼き上げの有無;
+
+use super::gpu時間のミリ秒def::{GPU時間のミリ秒, GPU時間のミリ秒の生成Error};
+use super::場面の集計def::{場面, 場面の集計};
+use super::測ったフレームdef::測ったフレーム;
+
+/// GPU時間の標本Listとは、測ったフレームのGPU時間を、共有の焼き上げを含まないフレームと焼き直したフレームに分けて並べたもののことである。
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct GPU時間の標本List {
+    焼き上げを含まない: Vec<GPU時間のミリ秒>,
+    焼き直した: Vec<GPU時間のミリ秒>,
+}
+
+impl M不変Data for GPU時間の標本List {}
+impl MValueObject for GPU時間の標本List {}
+
+impl GPU時間の標本List {
+    /// 測ったフレームの並びから作る。どれかの経過ミリ秒が有限でないか負なら、その値で拒む。
+    pub(super) fn try_from測ったフレームの並び(測ったフレームの並び: impl IntoIterator<Item = 測ったフレーム>) -> Result<Self, GPU時間のミリ秒の生成Error> {
+        let mut 並び = Self {
+            焼き上げを含まない: Vec::new(),
+            焼き直した: Vec::new(),
+        };
+        for フレーム in 測ったフレームの並び {
+            let 時間 = GPU時間のミリ秒::try_from経過ミリ秒(フレーム.経過ミリ秒())?;
+            match フレーム.焼き上げ() {
+                共有の焼き上げの有無::焼き上げを含まない => 並び.焼き上げを含まない.push(時間),
+                共有の焼き上げの有無::焼き上げを含む => 並び.焼き直した.push(時間),
+            }
+        }
+        Ok(並び)
+    }
+
+    /// 場面ごとに集計する。標本が無い場面は集計に現れない。
+    pub(super) fn into場面ごとの集計(self) -> 場面ごとの集計 {
+        let 集計の並び = [(場面::焼き上げを含まないフレーム, self.焼き上げを含まない), (場面::焼き直したフレーム, self.焼き直した)]
+            .into_iter()
+            .filter_map(|(場面, 時間の並び)| 場面の集計::from場面の時間の並び(場面, 時間の並び))
+            .collect();
+        場面ごとの集計 { 集計の並び }
+    }
+}
+
+/// 場面ごとの集計とは、標本のある場面の集計を、焼き上げを含まないフレーム・焼き直したフレームの順に並べたもののことである。
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct 場面ごとの集計 {
+    集計の並び: Vec<場面の集計>,
+}
+
+impl M不変Data for 場面ごとの集計 {}
+impl MValueObject for 場面ごとの集計 {}
+
+impl 場面ごとの集計 {
+    /// 共有の焼き上げを含まないフレームの標本があるか。性能の要求3が測るのはこの場面であり、1件も無ければ何も測っていない。
+    pub(super) fn 焼き上げを含まないフレームがあるか(&self) -> bool {
+        self.集計の並び.iter().any(|集計| 集計.場面() == 場面::焼き上げを含まないフレーム)
+    }
+
+    /// どの場面にも、1フレームの上限を超えたフレームが無いか。
+    pub(super) fn 上限を超えたフレームが無いか(&self) -> bool {
+        self.集計の並び.iter().all(|集計| 集計.上限を超えた件数() == 0)
+    }
+
+    /// 場面ごとの報告の行。
+    pub(super) fn 報告の行(&self) -> Vec<String> {
+        self.集計の並び.iter().map(場面の集計::報告の行).collect()
+    }
+}

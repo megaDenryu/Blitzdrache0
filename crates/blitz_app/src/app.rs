@@ -21,7 +21,7 @@ mod visibility;
 #[path = "app/window_setup.rs"]
 mod window_setup;
 #[path = "app/シーンの初期カメラ.rs"]
-mod シーンの初期カメラ;
+pub(crate) mod シーンの初期カメラ;
 #[path = "app/シーンの初期ライティング.rs"]
 mod シーンの初期ライティング;
 #[path = "app/シーンの読み込み.rs"]

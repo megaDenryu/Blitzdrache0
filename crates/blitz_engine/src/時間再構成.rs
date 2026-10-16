@@ -30,6 +30,8 @@ mod ビュー空間の奥行きdef;
 mod 今のフレームの寄与率def;
 #[path = "時間再構成/出現領域の相対許容def.rs"]
 mod 出現領域の相対許容def;
+#[path = "時間再構成/出現領域の許容def.rs"]
+mod 出現領域の許容def;
 #[path = "時間再構成/動きベクトルdef.rs"]
 mod 動きベクトルdef;
 #[path = "時間再構成/履歴の採否def.rs"]
@@ -48,6 +50,10 @@ mod 画面上の位置def;
 mod 相対輝度def;
 #[path = "時間再構成/線形色def.rs"]
 mod 線形色def;
+#[path = "時間再構成/覆いの割合def.rs"]
+mod 覆いの割合def;
+#[path = "時間再構成/覆いの割合を持つ色の再構成.rs"]
+mod 覆いの割合を持つ色の再構成;
 #[path = "時間再構成/輝度で重み付けたブレンド.rs"]
 mod 輝度で重み付けたブレンド;
 #[path = "時間再構成/近傍の色の範囲def.rs"]
@@ -63,6 +69,9 @@ mod 値オブジェクトtests;
 #[path = "時間再構成/再構成tests.rs"]
 mod 再構成tests;
 #[cfg(test)]
+#[path = "時間再構成/出現領域の許容tests.rs"]
+mod 出現領域の許容tests;
+#[cfg(test)]
 #[path = "時間再構成/動きベクトルtests.rs"]
 mod 動きベクトルtests;
 #[cfg(test)]
@@ -75,6 +84,9 @@ mod 画素内ずらしの列tests;
 #[path = "時間再構成/範囲に収めるtests.rs"]
 mod 範囲に収めるtests;
 #[cfg(test)]
+#[path = "時間再構成/覆いの割合の再構成tests.rs"]
+mod 覆いの割合の再構成tests;
+#[cfg(test)]
 #[path = "時間再構成/輝度の重み付けtests.rs"]
 mod 輝度の重み付けtests;
 
@@ -84,8 +96,9 @@ pub use ずらしの列の添字def::ずらしの列の添字;
 pub use ビュー空間の奥行きdef::ビュー空間の奥行き;
 pub use 今のフレームの寄与率def::今のフレームの寄与率;
 pub use 出現領域の相対許容def::出現領域の相対許容;
+pub use 出現領域の許容def::出現領域の許容;
 pub use 動きベクトルdef::動きベクトル;
-pub use 履歴の採否def::{履歴の採否, 履歴を採るか判定する};
+pub use 履歴の採否def::{履歴の採否, 履歴を採るか出現領域の許容で判定する, 履歴を採るか判定する};
 pub use 指数移動平均::try_指数移動平均で混ぜる;
 pub use 画素ごとの再構成::try_一画素を再構成する;
 pub use 画素を単位とするずらしdef::画素を単位とするずらし;
@@ -93,5 +106,7 @@ pub use 画素内ずらしの列::try_calc画素を単位とするずらし;
 pub use 画面上の位置def::画面上の位置;
 pub use 相対輝度def::{calc相対輝度, 相対輝度};
 pub use 線形色def::線形色;
+pub use 覆いの割合def::{覆いの割合, 近傍の覆いの割合の範囲};
+pub use 覆いの割合を持つ色の再構成::{try_覆いの割合を持つ一画素を再構成する, 覆いの割合を持つ色, 覆いの割合を持つ近傍の範囲};
 pub use 輝度で重み付けたブレンド::try_輝度で重み付けて混ぜる;
 pub use 近傍の色の範囲def::近傍の色の範囲;

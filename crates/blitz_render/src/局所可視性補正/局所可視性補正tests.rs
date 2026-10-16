@@ -19,6 +19,8 @@ mod 可視度の集計;
 mod 場面test準備;
 #[path = "局所可視性補正tests/射影tests.rs"]
 mod 射影tests;
+#[path = "局所可視性補正tests/平行投影tests.rs"]
+mod 平行投影tests;
 #[path = "局所可視性補正tests/平面tests.rs"]
 mod 平面tests;
 #[path = "局所可視性補正tests/標本の回転tests.rs"]
@@ -41,13 +43,14 @@ mod 量子化tests;
 use blitz_math::{メートル, ラジアン, 画素内ずらし};
 
 use super::narrowing::整数を単精度へ狭める;
-use super::{try_合成深度を焼く, try_局所可視度画像を焼く, 合成深度の場面, 射影の復元, 局所可視度画像, 局所可視性の設定, 深度画像, 画像の寸法};
+use super::{try_合成深度を焼く, try_局所可視度画像を焼く, 合成深度の場面, 局所可視度画像, 局所可視性の設定, 深度画像, 画像の寸法};
+use blitz_math::透視投影の量;
 
 /// 検収の場面が使う画面の寸法。遮蔽半径が画面の一部だけを覆う広さと、テストの実行時間の釣り合いによる。
 pub(super) const 検査する幅: u32 = 96;
 pub(super) const 検査する高さ: u32 = 72;
-pub(super) fn 検査する射影() -> 射影の復元 {
-    射影の復元::try_new(
+pub(super) fn 検査する射影() -> 透視投影の量 {
+    透視投影の量::try_new(
         メートル::new(0.1),
         メートル::new(10000.0),
         ラジアン::new(std::f32::consts::FRAC_PI_3),

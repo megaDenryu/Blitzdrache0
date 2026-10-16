@@ -10,7 +10,7 @@
 //! 関数境界の役割(`MParameter`・`MOptions`・`MResult`。関数の境界をどう渡るか)である。
 //! 「マーカーはメソッドを持たない」の例外は `MEntity` だけである。排他の組は6つある。基底の契約の `M不変Data` と `M共有される不変Data`、変更可能性の `M不変Entity` と `M可変Entity`、関数境界の役割の `MParameter` と `MOptions`、データの役割の `MRawInput` と `MNormalizedInput`、データの役割の `MCommand` と `MCommandTuple`、`MCommandTuple` と関数境界の役割の `MParameter`(軸をまたぐ排他。`MCommand` だけを並べた構造体は `MCommandTuple` を名乗る)である。同じ型が組の両方を名乗ることは `cargo xtask conform` が違反にする。
 //! `M共有される不変Data` は `M不変Data` と渡し方で分かれる兄弟の基底の契約であり(複製せず `Arc` で共有して読む)、`M不変Data` と排他である。`M不変Data` を名乗る型が持てる指し先は、このマーカーを名乗る型を指す `Arc` だけである。
-//! 参照: `_doc/計画/ユビキタス言語.md`「MModelStateはM不変Dataである」「存在の分類」、`_doc/設計/設計オントロジー.md` 第2節・2.5節・2.6節。
+//! 参照: `_doc/計画/ユビキタス言語/開発基盤/開発思想/確定した語.md`「MModelStateはM不変Dataである」「存在の分類」、`_doc/設計/設計オントロジー.md` 第2節・2.5節・2.6節。
 
 use std::hash::Hash;
 

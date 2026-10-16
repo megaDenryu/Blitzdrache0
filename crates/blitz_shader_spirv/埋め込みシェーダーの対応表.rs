@@ -98,12 +98,14 @@
         /// 拡大の画素段。
         光のにじみ拡大SPIRV: 画素段のSPIRV { ソース: "bloom_up.slang", エントリ: "upsampleMain", 出力: "bloom_upsample.spv" },
     }
-    /// 時間再構成の頂点段と画素段のSPIR-V。
+    /// 時間再構成の頂点段と、履歴の組の種類ごとの2本の画素段のSPIR-V。頂点段は2本の画素段が共有する。
     mod 時間再構成 {
         /// 時間再構成の頂点段。
-        頂点SPIRV: 頂点段のSPIRV { ソース: "temporal_reconstruction.slang", エントリ: "vertexMain", 出力: "temporal_reconstruction_vertex.spv" },
-        /// 時間再構成の画素段。
-        画素段SPIRV: 画素段のSPIRV { ソース: "temporal_reconstruction.slang", エントリ: "fragmentMain", 出力: "temporal_reconstruction_fragment.spv" },
+        頂点SPIRV: 頂点段のSPIRV { ソース: "temporal_reconstruction_frame.slang", エントリ: "vertexMain", 出力: "temporal_reconstruction_vertex.spv" },
+        /// 覆いの割合つきの履歴の組へ書く画素段。
+        覆いの割合つきの画素段SPIRV: 画素段のSPIRV { ソース: "temporal_reconstruction.slang", エントリ: "fragmentMain", 出力: "temporal_reconstruction_fragment.spv" },
+        /// 色と奥行きだけの履歴の組へ書く画素段。
+        色と奥行きだけの画素段SPIRV: 画素段のSPIRV { ソース: "temporal_reconstruction_color_and_depth.slang", エントリ: "fragmentMain", 出力: "temporal_reconstruction_color_and_depth_fragment.spv" },
     }
     /// 自動露出の2本のコンピュートのSPIR-V。
     mod 自動露出 {
@@ -184,6 +186,21 @@
         明るさの圧縮頂点SPIRV: 頂点段のSPIRV { ソース: "tonemap.slang", エントリ: "vertexMain", 出力: "tonemap_vertex.spv" },
         /// 明るさの圧縮の画素段。
         明るさの圧縮画素段SPIRV: 画素段のSPIRV { ソース: "tonemap.slang", エントリ: "fragmentMain", 出力: "tonemap_fragment.spv" },
+    }
+    /// 簡単な描き方の陰影の画素段と、仕上げと背景の色の頂点段と画素段のSPIR-V。陰影の頂点段はシーン描画と布の描画の頂点段をそのまま組む。
+    mod 簡単な描き方 {
+        /// シーン描画の頂点段と組む、簡単な陰影の画素段。
+        シーンの簡単な陰影の画素段SPIRV: 画素段のSPIRV { ソース: "simple_scene.slang", エントリ: "fragmentMain", 出力: "simple_scene_fragment.spv" },
+        /// 布の描画の頂点段と組む、簡単な陰影の画素段。
+        布の簡単な陰影の画素段SPIRV: 画素段のSPIRV { ソース: "simple_cloth.slang", エントリ: "fragmentMain", 出力: "simple_cloth_fragment.spv" },
+        /// 仕上げの頂点段。
+        仕上げの頂点SPIRV: 頂点段のSPIRV { ソース: "simple_finish.slang", エントリ: "vertexMain", 出力: "simple_finish_vertex.spv" },
+        /// 仕上げの画素段。
+        仕上げの画素段SPIRV: 画素段のSPIRV { ソース: "simple_finish.slang", エントリ: "fragmentMain", 出力: "simple_finish_fragment.spv" },
+        /// 背景の色の頂点段。
+        背景の色の頂点SPIRV: 頂点段のSPIRV { ソース: "simple_background.slang", エントリ: "vertexMain", 出力: "simple_background_vertex.spv" },
+        /// 背景の色の画素段。
+        背景の色の画素段SPIRV: 画素段のSPIRV { ソース: "simple_background.slang", エントリ: "fragmentMain", 出力: "simple_background_fragment.spv" },
     }
     /// 粒子トイ・表面流・SPHのコンピュート・頂点段・画素段のSPIR-V。
     mod 粒子 {

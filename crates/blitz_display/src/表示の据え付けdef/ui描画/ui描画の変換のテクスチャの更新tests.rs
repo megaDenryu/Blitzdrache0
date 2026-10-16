@@ -6,7 +6,7 @@
 #[path = "ui描画の変換のテクスチャの更新tests/固定の画面def.rs"]
 mod 固定の画面def;
 
-use super::super::UI描画の変換器;
+use super::super::{UIを描いた範囲の計算の有無, UI描画の変換器};
 use super::uiテクスチャの更新def::UIテクスチャの更新;
 use super::テクスチャ識別子の変換;
 use 固定の画面def::固定の画面;
@@ -14,7 +14,7 @@ use 固定の画面def::固定の画面;
 #[test]
 fn 画像の登録と部分更新と削除はその描画のテクスチャの更新に現れる() {
     let コンテキスト = egui::Context::default();
-    let mut 変換器 = UI描画の変換器::new(コンテキスト.clone());
+    let mut 変換器 = UI描画の変換器::new(コンテキスト.clone(), UIを描いた範囲の計算の有無::計算しない);
     let mut 画面 = 固定の画面::生成する(&コンテキスト);
     let 画像の識別子 = テクスチャ識別子の変換::to_uiテクスチャid(画面.画像のeguiの識別子());
 

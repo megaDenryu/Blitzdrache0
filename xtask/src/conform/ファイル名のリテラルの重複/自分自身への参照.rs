@@ -9,6 +9,9 @@
 //! 判定に使うのは今の衝突の有無ではなく役割である。衝突で判定すると、対象の文字列を列挙しているのに
 //! たまたま同名が他所に無い台帳を「載せてはいけない」ことになり、同名が現れた日に偽の違反へ変わる。
 
+#[path = "自分自身への参照/台帳の一覧.rs"]
+mod 台帳の一覧;
+
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
 
@@ -16,80 +19,7 @@ use super::extract;
 use crate::conform::error::規約検査Error;
 use crate::conform::violation::違反;
 use crate::conform::原文の字句解析;
-
-/// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-const 対象の文字列を列挙する台帳一覧: [&str; 70] = [
-    "xtask/src/conform/深度の契約/table/camera.rs",
-    "xtask/src/conform/深度の契約/table/カメラの比較.rs",
-    "xtask/src/conform/深度の契約/table/shadow.rs",
-    "xtask/src/conform/drop実装.rs",
-    "xtask/src/conform/デバイスを待たない再読み込み.rs",
-    "xtask/src/conform/見本の立体の整合.rs",
-    "xtask/src/conform/シェーダーの定数/table/bloom.rs",
-    "xtask/src/conform/シェーダーの定数/table/スモークの計画.rs",
-    "xtask/src/conform/文言の契約/table/個体の集計.rs",
-    "xtask/src/conform/文言の契約/table/影の距離区分の割り当て.rs",
-    "xtask/src/conform/文言の契約/table/空中透視の最遠距離.rs",
-    "xtask/src/conform/文言の契約/table/部品の並びの集計.rs",
-    "xtask/src/conform/ファイル名のリテラルの重複/allowance/table.rs",
-    "xtask/src/conform/ファイル名のリテラルの重複/allowance/table/ほかのファイル.rs",
-    "xtask/src/conform/ファイル名のリテラルの重複/allowance/table/シェーダーのファイル.rs",
-    "xtask/src/conform/ファイル名のリテラルの重複/自分自身への参照.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/blitz_app_app.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/blitz_app_other.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/blitz_render_other.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/blitz_render_renderer.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/blitz_render_vulkan.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/ほかのクレート.rs",
-    "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/xtask.rs",
-    "xtask/src/conform/照明問い合わせの宣言/table.rs",
-    "xtask/src/conform/行数の超過を許す台帳/超過を許すファイルの一覧.rs",
-    "xtask/src/conform/モジュールの取り込みの境界/table.rs",
-    "xtask/src/conform/シェーダーの束縛/table/布のセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/幾何のセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/照明のセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/材質のセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/ビューとパスのセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/xpbd計測のセット.rs",
-    "xtask/src/conform/シェーダーの束縛/table/重ね描きのセット.rs",
-    "xtask/src/conform/シェーダーの定数/table/atmosphere.rs",
-    "xtask/src/conform/シェーダーの定数/table/建物の格子のソース.rs",
-    "xtask/src/conform/シェーダーの定数/table/建物外形カタログ.rs",
-    "xtask/src/conform/シェーダーの定数/table/cloth.rs",
-    "xtask/src/conform/シェーダーの定数/table/エディターのチャンクのソース.rs",
-    "xtask/src/conform/シェーダーの定数/table/自動露出.rs",
-    "xtask/src/conform/シェーダーの定数/table/クラスタ多光源.rs",
-    "xtask/src/conform/シェーダーの定数/table/遠方環境.rs",
-    "xtask/src/conform/シェーダーの定数/table/個体の変換.rs",
-    "xtask/src/conform/シェーダーの定数/table/点光源の影.rs",
-    "xtask/src/conform/シェーダーの定数/table/剛体.rs",
-    "xtask/src/conform/シェーダーの定数/table/scene.rs",
-    "xtask/src/conform/シェーダーの定数/table/時間再構成.rs",
-    "xtask/src/conform/シェーダーの定数/table/時間の刻み.rs",
-    "xtask/src/conform/シェーダーの定数/table/計算の班のスレッド.rs",
-    "xtask/src/conform/シェーダーの定数/table/xpbd計測.rs",
-    "xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs",
-    "xtask/src/conform/シェーダーの形/table.rs",
-    "xtask/src/conform/シェーダー定数の別名/table.rs",
-    "xtask/src/conform/照明スロットへの単一の書き込み.rs",
-    "xtask/src/conform/two_tier_fold_boundary.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_app.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_asset_compiler.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_collision.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_engine.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_math.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_render.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_sim.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/editor_server.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/ほかのクレート.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/xtask.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/ネイティブ版エディター.rs",
-    "xtask/src/conform/文言の契約/table/大気の読み戻し.rs",
-    "xtask/src/conform/文言の契約/table/布のxpbd参照.rs",
-    "xtask/src/conform/文言の契約/table/終了時報告.rs",
-    "xtask/src/conform/文言の契約/table/シェーダーの再読み込み.rs",
-    "xtask/src/conform/文言の契約/table/xpbdソルバーの計測.rs",
-];
+use 台帳の一覧::対象の文字列を列挙する台帳一覧;
 
 /// 走査で得るパスの区切り文字は実行環境で変わるため、斜線へ揃えてから一覧と照合する。
 fn 一覧の表記へ揃える(パス: &Path) -> String {

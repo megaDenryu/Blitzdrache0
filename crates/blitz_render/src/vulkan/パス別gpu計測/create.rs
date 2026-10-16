@@ -7,6 +7,7 @@ use std::collections::HashMap;
 
 use super::クエリプールdef;
 use super::パス別GPU計測;
+use super::フレームのgpu時間の記録def::フレームのGPU時間の記録;
 use super::フレーム別の標本def::フレーム別の記録;
 use super::合成区間の宣言def::合成区間の宣言;
 use super::読み取り待ちのクエリ対応表def::読み取り待ちのクエリ対応表;
@@ -27,6 +28,8 @@ impl パス別GPU計測 {
             合成区間一覧,
             窓表: HashMap::new(),
             フレーム別: フレーム別の記録::new(),
+            フレームのgpu時間: フレームのGPU時間の記録::new(),
+            上限を超えて諦めたフレームの数: 0,
         }))
     }
 }

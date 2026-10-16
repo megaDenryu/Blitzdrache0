@@ -2,6 +2,8 @@
 // 同じ面と認める距離の上限・奥行きの差に対する遮蔽の重み)。
 // 2つのエントリが同じ並びを押し込むのは、遮蔽の標本化とぼかしが同じ射影と同じ寸法を読むためである。
 // 片方だけ別の並びにすると、同じ画面を別の射影で解釈した2枚が重なる。
+// 映し方は即時定数で運ばず、パイプラインを作るときに特殊化定数で受ける(`local_visibility_projection_kind.slang`)。
+// 欄の合計は64バイトであり、8バイト境界の欄(画面寸法と画素内ずらし)を持つ構造体の大きさが切り上がる8の倍数にすでに揃っているため、詰め物を置かない。
 // 注意: 並びと値の意味は`crates/blitz_render/src/局所可視性補正/遮蔽の設定def.rs`と
 // `blur_settings.rs`・`depth_bias.rs`・`distance_falloff.rs`・`same_surface_tolerance.rs`の写しである。
 // 正本はRust側にあり、CPU側の押し込みの並びは`crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs`が持つ。
@@ -11,23 +13,23 @@ import local_visibility_projection;
 
 struct LocalVisibilitySetting
 {
-    LocalVisibilityProjection projection;
+    LocalVisibilityProjectionConstants projectionConstants;
     uint2 extent;
-    // 遮蔽を探しに行く半球の半径(ビュー空間のメートル)。
-    float occlusionRadius;
-    // 遮蔽と判定するために要る奥行きの差の下限を、1画素が覆う幅への倍率で表した値。
-    float depthBiasScale;
-    // 遮蔽の重みを丸ごと保つ距離と、重みが尽きる距離。どちらも半径への倍率である。
-    float falloffHoldScale;
-    float falloffEndScale;
-    // 1画素あたりに置く遮蔽の標本の本数。
-    uint sampleCount;
-    // 法線の再構成で同じ面に載ると認める距離の上限の、1画素が覆う幅への倍率。
-    float occlusionSameSurfaceTolerance;
-    // 両側ぼかしの窓の半径(画素)と、窓の中で同じ面に載ると認める距離の上限の倍率。
-    uint blurPixelRadius;
-    float blurSameSurfaceTolerance;
+    float occlusionRadius; // 遮蔽を探しに行く半球の半径(ビュー空間のメートル)。
+    float depthBiasScale; // 遮蔽と判定するために要る奥行きの差の下限を、1画素が覆う幅への倍率で表した値。
+    float falloffHoldScale; // 遮蔽の重みを丸ごと保つ距離の、半径への倍率。
+    float falloffEndScale; // 遮蔽の重みが尽きる距離の、半径への倍率。
+    uint sampleCount; // 1画素あたりに置く遮蔽の標本の本数。
+    float occlusionSameSurfaceTolerance; // 法線の再構成で同じ面に載ると認める距離の上限の、1画素が覆う幅への倍率。
+    uint blurPixelRadius; // 両側ぼかしの窓の半径(画素)。
+    float blurSameSurfaceTolerance; // 両側ぼかしの窓の中で同じ面に載ると認める距離の上限の倍率。
 };
+
+// 位置を戻すのに要る射影の量。先頭の射影の量から作る。
+LocalVisibilityProjection localVisibilityProjectionOf(LocalVisibilitySetting setting)
+{
+    return localVisibilityProjectionOfConstants(setting.projectionConstants);
+}
 
 // 標本1件が遮蔽の割合へ寄与しうる最大の重み。全件が遮蔽なら割合はちょうど1になる。
 float localVisibilitySampleWeight(uint sampleCount)

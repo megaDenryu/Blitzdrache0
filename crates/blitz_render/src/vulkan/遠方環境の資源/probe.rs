@@ -14,7 +14,7 @@ mod グラフの組み立て;
 #[path = "probe/複写パス.rs"]
 mod 複写パス;
 
-use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 空中遠近観測条件, 遠方環境の解像度};
+use crate::atmosphere::{スカイビュー観測条件, 大気のベイク済み画像の解像度, 大気散乱媒体, 遠方環境の解像度};
 use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::headless::ウィンドウなし実行GPU環境;
@@ -28,7 +28,6 @@ pub(crate) struct 遠方環境を焼く条件<'a> {
     pub(crate) 媒体: &'a 大気散乱媒体,
     pub(crate) 大気の解像度: 大気のベイク済み画像の解像度,
     pub(crate) スカイビュー条件: スカイビュー観測条件,
-    pub(crate) 空中遠近条件: 空中遠近観測条件, // 空中遠近は焼かないが、大気の1フレーム入力が条件を要求するため受け取る(参照: `大気のベイク済み画像の入力`)
     pub(crate) 遠方環境の解像度: 遠方環境の解像度,
     pub(crate) 即時定数: 遠方環境の即時定数,
     pub(crate) 大気のシェーダー: &'a 大気のベイク済み画像のシェーダー,

@@ -8,7 +8,7 @@
 //! ほかのモジュールは新しい実装を書けない。積み先の寿命は積み込み中の局面の借用に縛られるため、
 //! 局面を閉じた後(送信の後)に積み先を使う形はコンパイルできない。
 //!
-//! 参照: _doc/計画/ユビキタス言語.md「セッション型」
+//! 参照: _doc/計画/ユビキタス言語/開発基盤/開発思想/確定した語.md「セッション型」
 
 use ash::vk;
 
@@ -35,6 +35,19 @@ impl<'積み込み> GPU命令の積み先<'積み込み> {
 
     pub(crate) fn コマンドバッファ(&self) -> vk::CommandBuffer {
         self.command_buffer
+    }
+
+    /// タイムスタンプのクエリプールの`最初の添字`から`数`個のクエリをリセットする命令を積む。このコマンドバッファで書くクエリより前に積む。
+    pub(crate) fn クエリをリセットする(&self, pool: vk::QueryPool, 最初の添字: u32, 数: u32) {
+        // 安全性: command_bufferは積み込み中で、poolは同じ論理デバイスで生成済みである。範囲がプールの容量に収まることは呼び出し側の添字の定数が保証する。
+        unsafe { self.device.cmd_reset_query_pool(self.command_buffer, pool, 最初の添字, 数) };
+    }
+
+    /// GPUタイムスタンプを書く命令を積む(判断30)。ALL_COMMANDS基準はTOP_OF_PIPE相当を避けるためである(参照: `_doc/設計/レンダーグラフ.md`「GPU計測」)。
+    /// 前提: poolのこの添字は、このコマンドバッファで`クエリをリセットする`を先に積んである。
+    pub(crate) fn タイムスタンプを書く(&self, pool: vk::QueryPool, クエリ添字: u32) {
+        // 安全性: command_bufferは積み込み中で、poolのこの添字はこのコマンドバッファでリセット済みである(前提)。
+        unsafe { self.device.cmd_write_timestamp2(self.command_buffer, vk::PipelineStageFlags2::ALL_COMMANDS, pool, クエリ添字) };
     }
 }
 

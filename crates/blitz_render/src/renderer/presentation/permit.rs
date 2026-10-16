@@ -6,8 +6,8 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::renderer::提示資源::{提示画像組, 提示資源};
-use crate::vulkan::frame::取得結果;
-use crate::vulkan::gpu環境::GPU環境;
+use crate::vulkan::frame::{取得結果, 提示する画像};
+use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
 /// 提示状態が`描画可能`のときだけ得られる提示資源への借用。
@@ -31,21 +31,27 @@ impl<'資源> 描画許可<'資源> {
         self.資源.スワップチェーンハンドル()
     }
 
+    /// 提示画像と残しておく3Dの絵のあいだを転送で行き来する使い方をスワップチェーンが許すか。
+    pub(in crate::renderer) fn 残しておいた絵の複写に対応(&self) -> bool {
+        self.資源.残しておいた絵の複写に対応()
+    }
+
     /// 次の提示画像を取得し、取得できた画像のハンドル(再構築が必要なら`None`)と、取得が劣化か作り直しの必要を報告したかを返す。
-    pub(super) fn try_次の画像を取得する(&self, 環境: &GPU環境, 取得セマフォ: vk::Semaphore) -> Result<画像の取得の結末, レンダラーError> {
-        Ok(match 環境.try_スワップチェーンの次の画像を取得する(self.スワップチェーンハンドル(), 取得セマフォ)? {
+    pub(super) fn try_次の画像を取得する(&self, 装置: &GPUの装置, 取得セマフォ: vk::Semaphore) -> Result<画像の取得の結末, レンダラーError> {
+        Ok(match 装置.try_スワップチェーンの次の画像を取得する(self.スワップチェーンハンドル(), 取得セマフォ)? {
             取得結果::取得した { 添字, 劣化 } => 画像の取得の結末 {
-                取得済み: Some(self.取得した画像を束ねる(添字)),
+                取得済み: Some(self.取得した画像を束ねる(添字, 取得セマフォ)),
                 劣化,
             },
             取得結果::再構築が必要 => 画像の取得の結末 { 取得済み: None, 劣化: true },
         })
     }
 
-    /// 取得できた画像添字に対応するハンドルを、通行証を持っているこの場でまとめて読み出す。
-    pub(in crate::renderer) fn 取得した画像を束ねる(&self, 画像添字: スワップチェーン画像添字) -> 取得済み提示 {
+    /// 取得できた画像添字に対応するハンドルを、通行証を持っているこの場でまとめて読み出す。取得セマフォは、その画像の取得を知らせたセマフォである。
+    pub(in crate::renderer) fn 取得した画像を束ねる(&self, 画像添字: スワップチェーン画像添字, 取得セマフォ: vk::Semaphore) -> 取得済み提示 {
         取得済み提示 {
             画像添字,
+            取得セマフォ,
             swapchain: self.資源.スワップチェーンハンドル(),
             提示セマフォ: self.資源.提示セマフォ(画像添字),
             画像組: self.資源.画像組を参照する(画像添字),
@@ -63,25 +69,25 @@ pub(super) struct 画像の取得の結末 {
 /// `&mut レンダラー`を要する送信・提示の工程へそのまま持ち込める。
 pub(in crate::renderer) struct 取得済み提示 {
     画像添字: スワップチェーン画像添字,
+    取得セマフォ: vk::Semaphore, // この画像の取得が済んだことを送信へ知らせるセマフォ
     swapchain: vk::SwapchainKHR,
     提示セマフォ: vk::Semaphore,
     画像組: 提示画像組,
 }
 
 impl 取得済み提示 {
-    pub(in crate::renderer) fn 画像添字(&self) -> スワップチェーン画像添字 {
-        self.画像添字
-    }
-
-    pub(in crate::renderer) fn スワップチェーン(&self) -> vk::SwapchainKHR {
-        self.swapchain
-    }
-
-    pub(in crate::renderer) fn 提示セマフォ(&self) -> vk::Semaphore {
-        self.提示セマフォ
-    }
-
     pub(in crate::renderer) fn 画像組(&self) -> &提示画像組 {
         &self.画像組
+    }
+
+    /// この画像を送信と提示へ渡す材料にする。`提示id`は実表示時刻を計測するウインドウだけが持つ。
+    pub(in crate::renderer) fn to提示する画像(&self, 提示id: Option<u64>) -> 提示する画像 {
+        提示する画像 {
+            swapchain: self.swapchain,
+            画像添字: self.画像添字,
+            取得セマフォ: self.取得セマフォ,
+            提示セマフォ: self.提示セマフォ,
+            提示id,
+        }
     }
 }

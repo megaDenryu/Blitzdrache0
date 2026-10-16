@@ -28,6 +28,11 @@ impl 影資源添字 {
         self.0
     }
 
+    /// 灯ごとの値を上限件数の長さの配列で持つときの、その灯の欄の番号。
+    pub(crate) fn to並びの番号(self) -> usize {
+        usize::try_from(self.0).unwrap_or_else(|_| panic!("影資源添字{}がusizeに収まらない(上限の判定が破れている)", self.0))
+    }
+
     /// この立方体のその面が使う、立方体配列の層番号。立方体1つが6層を連続して占める。
     pub fn calc面の層番号(self, 面: 立方体の面) -> u32 {
         let 面数 = u32::try_from(crate::立方体画像::立方体の全面.len()).unwrap_or_else(|_| panic!("立方体の面数がu32に収まらない"));

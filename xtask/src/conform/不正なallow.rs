@@ -19,12 +19,16 @@ pub fn 不正allowを含むか(行: &str) -> Option<&'static str> {
 const 試験のファイル名の末尾一覧: [&str; 3] = ["_tests.rs", "の試験.rs", "test準備.rs"];
 const 日本語の名前に付く試験の接尾辞: &str = "tests";
 
-// 拡張子を除いた名前が、日本語の文字か数字の直後に`tests`を付けた形(`建物tests`・`坂の細分16tests`)かを見分ける。ファイル名とディレクトリ名の両方の判定が使う。
+// 型の名前の末尾の役割の語。型の名前を小文字にしたファイル名(`登録した道具listtests`)では、`tests`の直前にこの語が来る。
+const 型の名前の末尾の役割の語一覧: [&str; 4] = ["list", "set", "map", "kind"];
+
+// 拡張子を除いた名前が、日本語の文字か数字の直後に`tests`を付けた形(`建物tests`・`坂の細分16tests`)か、日本語の型の名前に役割の語と`tests`を付けた形(`登録した道具listtests`)かを見分ける。ファイル名とディレクトリ名の両方の判定が使う。
 fn 日本語の名前にtestsを付けたか(拡張子を除いた名前: &str) -> bool {
-    拡張子を除いた名前
-        .strip_suffix(日本語の名前に付く試験の接尾辞)
-        .and_then(|前| 前.chars().last())
-        .is_some_and(|文字| !文字.is_ascii() || 文字.is_ascii_digit())
+    let Some(前) = 拡張子を除いた名前.strip_suffix(日本語の名前に付く試験の接尾辞) else {
+        return false;
+    };
+    let 役割の語を除いた前 = 型の名前の末尾の役割の語一覧.iter().find_map(|語| 前.strip_suffix(語)).unwrap_or(前);
+    役割の語を除いた前.chars().last().is_some_and(|文字| !文字.is_ascii() || 文字.is_ascii_digit())
 }
 
 fn 試験のファイル名か(名前: &str) -> bool {

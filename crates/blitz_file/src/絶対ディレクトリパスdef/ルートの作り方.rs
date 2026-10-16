@@ -1,7 +1,8 @@
-//! ルートの作り方: 絶対ディレクトリパスを外の世界(起動引数・ダイアログ・OS・環境変数・ビルド)から作る7つの関連関数。呼ばれるのは、ルートが決まった時点(起動・ダイアログで選んだ時点)の1回だけである。
+//! ルートの作り方: 絶対ディレクトリパスを外の世界(起動引数・ダイアログ・OS・環境変数・ビルド)から作る8つの関連関数。呼ばれるのは、ルートが決まった時点(起動・ダイアログで選んだ時点)の1回だけである。
 //!
 //! どの関連関数も作る時点で `std::path::absolute` で絶対パスへ直す。作業ディレクトリへの依存は、この1回に閉じる。
 //! OSのフォントのディレクトリは、Windowsでは環境変数 `WINDIR` の下の `Fonts` を、それ以外ではOSが決めた場所を指す。
+//! OSの利用者の設定の置き場は、Windowsでは環境変数 `APPDATA` が指すディレクトリを、それ以外では環境変数 `XDG_CONFIG_HOME` を、無ければ `HOME` の下の `.config` を指す。
 //! 実行ファイル置き場は、いま動いている実行ファイルが置かれたディレクトリであり、作業ディレクトリに依らない既定置き場を導く起点になる。
 
 use std::path::PathBuf;
@@ -11,6 +12,8 @@ use super::絶対ディレクトリパス;
 
 #[cfg(windows)]
 const フォントを置くディレクトリの名前: &str = "Fonts";
+#[cfg(not(windows))]
+const ホームの下の設定の置き場の名前: &str = ".config";
 #[cfg(target_os = "macos")]
 const フォントのディレクトリ: &str = "/System/Library/Fonts";
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -43,6 +46,23 @@ impl 絶対ディレクトリパス {
     #[cfg(not(windows))]
     pub fn try_osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(PathBuf::from(フォントのディレクトリ))
+    }
+
+    /// OSが利用者ごとに用意する設定の置き場。
+    #[cfg(windows)]
+    pub fn try_osの利用者の設定の置き場() -> Result<Self, ルートの生成Error> {
+        let 置き場 = std::env::var_os("APPDATA").ok_or(ルートの生成Error::利用者の設定の置き場が分からない)?;
+        Self::try_fromパス(PathBuf::from(置き場))
+    }
+
+    /// OSが利用者ごとに用意する設定の置き場。
+    #[cfg(not(windows))]
+    pub fn try_osの利用者の設定の置き場() -> Result<Self, ルートの生成Error> {
+        let 置き場 = match std::env::var_os("XDG_CONFIG_HOME").filter(|値| !値.is_empty()) {
+            Some(値) => PathBuf::from(値),
+            None => PathBuf::from(std::env::var_os("HOME").ok_or(ルートの生成Error::利用者の設定の置き場が分からない)?).join(ホームの下の設定の置き場の名前),
+        };
+        Self::try_fromパス(置き場)
     }
 
     /// 環境変数が名指したディレクトリ(`VULKAN_SDK` など、外の道具置き場を利用者の環境が教えるもの)。相対パスなら作業ディレクトリを基準に絶対パスへ直す。

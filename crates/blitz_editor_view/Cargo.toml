@@ -16,4 +16,5 @@ blitz_editor_core = { path = "../blitz_editor_core" }
 egui = { workspace = true }
 rfd = { workspace = true }
 sengen_egui = { workspace = true }
+serde = { workspace = true }
 thiserror = { workspace = true }

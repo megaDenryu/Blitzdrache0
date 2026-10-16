@@ -1,5 +1,5 @@
 //! フレーム型: 座標系（空間）を幻影型で区別する位置・変換。
-//! 参照: `_doc/計画/ユビキタス言語.md`「フレーム型」「幻影型」。
+//! 参照: `_doc/計画/ユビキタス言語/共通/数学DDD/確定した語.md`「フレーム型」「幻影型」。
 
 #[path = "frame/direction.rs"]
 mod direction;
@@ -80,6 +80,13 @@ mod 大域ワールド位置def;
 mod 大域ワールド位置tests;
 #[path = "frame/大域ワールド位置と変位.rs"]
 mod 大域ワールド位置と変位;
+#[cfg(test)]
+#[path = "frame/射影の量tests.rs"]
+mod 射影の量tests;
+#[path = "frame/射影の量の生成errordef.rs"]
+mod 射影の量の生成errordef;
+#[path = "frame/平行投影の量def.rs"]
+mod 平行投影の量def;
 #[path = "frame/慣性テンソルdef.rs"]
 mod 慣性テンソルdef;
 #[cfg(test)]
@@ -109,6 +116,8 @@ mod 軸から求める回転;
 mod 軸から求める回転tests;
 #[path = "frame/逆慣性テンソルdef.rs"]
 mod 逆慣性テンソルdef;
+#[path = "frame/透視投影の量def.rs"]
+mod 透視投影の量def;
 #[path = "frame/面積ベクトルdef.rs"]
 mod 面積ベクトルdef;
 
@@ -129,6 +138,8 @@ pub use クォータニオンの生成errordef::クォータニオンの生成Er
 pub use 回転ベクトルdef::回転ベクトル;
 pub use 回転衝撃def::回転衝撃;
 pub use 大域ワールド位置def::大域ワールド位置;
+pub use 射影の量の生成errordef::射影の量の生成Error;
+pub use 平行投影の量def::平行投影の量;
 pub use 慣性テンソルdef::慣性テンソル;
 pub use 方向の生成errordef::方向の生成Error;
 pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成Error};
@@ -136,4 +147,5 @@ pub use 符号付きの座標軸def::符号付きの座標軸;
 pub use 角の勾配def::角の勾配;
 pub use 角速度def::角速度;
 pub use 逆慣性テンソルdef::逆慣性テンソル;
+pub use 透視投影の量def::透視投影の量;
 pub use 面積ベクトルdef::面積ベクトル;

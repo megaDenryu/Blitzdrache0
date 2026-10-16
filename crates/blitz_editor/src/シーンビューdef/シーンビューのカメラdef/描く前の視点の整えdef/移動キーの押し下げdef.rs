@@ -12,11 +12,14 @@ use blitz_design::{MValueObject, M不変Data};
 
 #[path = "移動キーの押し下げdef/向きごとの押し下げdef.rs"]
 mod 向きごとの押し下げdef;
+#[path = "移動キーの押し下げdef/注視点のずれdef.rs"]
+mod 注視点のずれdef;
 #[path = "移動キーの押し下げdef/移動キーdef.rs"]
 mod 移動キーdef;
 
 use 向きごとの押し下げdef::向きごとの押し下げ;
 
+pub(crate) use 注視点のずれdef::注視点のずれ;
 pub(crate) use 移動キーdef::{キーで求めた移動の向き, 移動キー, 移動キーの出来事, 移動キー置き場, 軸の向き};
 
 /// シフトキーを押しているあいだ、移動の速さへ掛ける倍率。

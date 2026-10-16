@@ -1,17 +1,23 @@
-//! 空中遠近合成ディスクリプタの生成局面。2つのサンプラー・レイアウト・プール・セットを順に作り、
-//! ボリュームだけを束縛する。深度は毎フレームの束縛であり、ここでは結ばない。
-//! 呼ばれるのは合成パイプラインを組み立てる直前の1回だけである。
-//! 途中で失敗したら、それまでに作ったハンドルをその場で逆順に片付ける。
+//! 空中遠近合成ディスクリプタの生成局面。共有のレイアウトは合成のパイプラインを組み立てる直前に1回、
+//! 視点ごとのセット(2つのサンプラー・プール・セット)は視点ごとの描画資源を作るときに1回作り、ボリュームだけを束縛する。
+//! 深度は毎フレームの束縛であり、ここでは結ばない。途中で失敗したら、それまでに作ったハンドルをその場で逆順に片付ける。
 
 use ash::vk;
 
-use super::{binding, 空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
+use super::{binding, 空中遠近合成のセット, 空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::sync::フレームスロット添字;
 
 impl 空中遠近合成ディスクリプタ {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
+        Ok(Self {
+            layout: binding::try_レイアウトを作る(device)?,
+        })
+    }
+
+    /// 1つの視点の合成のセットを、このレイアウトから割り当ててボリュームを結ぶ。
+    pub(crate) fn try_視点ごとのセットを作る(&self, 確保係: &GPU資源の確保係<'_>, 束縛先: &空中遠近合成の束縛先) -> Result<空中遠近合成のセット, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 深度サンプラー = 確保係.try_最近傍サンプラーを作る()?;
         let ボリュームサンプラー = match 確保係.try_線形サンプラーを作る() {
@@ -19,31 +25,22 @@ impl 空中遠近合成ディスクリプタ {
             Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &[深度サンプラー], 誤り)),
         };
         let 二本 = [深度サンプラー, ボリュームサンプラー];
-        let layout = match binding::try_レイアウトを作る(device) {
-            Ok(layout) => layout,
-            Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り)),
-        };
         let pool = match binding::try_プールを作る(device) {
             Ok(pool) => pool,
-            Err(誤り) => {
-                layout.破棄する(device);
-                return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り));
-            }
+            Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り)),
         };
-        let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
+        let set一覧 = match self.layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
             Err(誤り) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                layout.破棄する(device);
                 return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り));
             }
         };
         for 添字 in フレームスロット添字::全スロット() {
             binding::ボリュームを書き込む(device, &set一覧[添字.配列添字()], ボリュームサンプラー, 束縛先);
         }
-        Ok(Self {
-            layout,
+        Ok(空中遠近合成のセット {
             pool,
             深度サンプラー,
             ボリュームサンプラー,

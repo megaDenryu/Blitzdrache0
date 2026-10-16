@@ -143,6 +143,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "egui",
             "rfd", // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
             "sengen_egui",
+            "serde", // パネルの番号を、パネルの並べ方と一緒に利用者ごとの設定へ保存する
             "thiserror",
         ],
     ), // エディター基盤の画面(層4)。エンジンも見え方も地形もwinitもゲームドメインも知らない
@@ -179,6 +180,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_render",
             "blitz_scene_conversion",
             "sengen_egui", // 日本語フォントの候補を表示の据え付けへ渡す。共有の層の行へは書かない
+            "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",  // 利用者ごとの設定のファイルの形
             "thiserror",
             "winit",
         ],

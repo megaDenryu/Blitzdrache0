@@ -2,36 +2,47 @@
 //! どちらもスワップチェーンを先に作り、それが実際に決めた画像数から提示同期を作る。
 //! 2つの整合を決める箇所をこの1つの手順に閉じることで、初回と作り直しで違う画像数の組み合わせが生まれない。
 //!
-//! 前提: 作り直しはGPU上の全作業の完了待ちを呼び出し元が済ませてから呼ぶ(旧資源の破棄を含むため)。
+//! 作り直しはGPUの全作業の完了を待たない。古いスワップチェーンを新しいスワップチェーンの生成へ渡し(VulkanのoldSwapchain)、古い資源は退役させて呼び出し元へ返す。
 
-use super::提示資源;
+use super::{提示資源, 退役した提示資源};
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
 use crate::vulkan;
-use crate::vulkan::gpu環境::GPU環境;
+use crate::vulkan::gpuの装置::GPUの装置;
+use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::提示の方式def::提示の方式;
 
 impl 提示資源 {
-    pub(in crate::renderer) fn try_new(環境: &GPU環境, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
-        let device = 環境.device();
-        let swapchain = 環境.try_スワップチェーンを作る(要求寸法, None, 提示の方式)?;
+    pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: &ウィンドウに結び付く描画面, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
+        let device = 装置.device();
+        let swapchain = 装置.try_スワップチェーンを作る(描画面, 要求寸法, None, 提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::try_new(device, swapchain.画像数()) {
             Ok(値) => 値,
             Err(誤り) => {
-                swapchain.破棄する(device, 環境.swapchain_loader());
+                swapchain.破棄する(device, 装置.swapchain_loader());
                 return Err(誤り);
             }
         };
         Ok(Self { swapchain, 提示同期, 提示の方式 })
     }
 
-    /// 旧資源を破棄してから、生成のときと同じ提示の方式で作り直す。Vulkanのold_swapchain経路は使わない(破棄済みハンドルを渡せない)。
+    /// 今のスワップチェーンを古いスワップチェーンとして渡して(VulkanのoldSwapchain)、生成のときと同じ提示の方式で作り直し、古いスワップチェーンと提示同期を退役させて返す。
+    /// GPUの全作業の完了を待たない。古い資源を使った送信と提示がGPUで終わるまで、呼び出し元が破棄待ちの列へ預ける。
     ///
-    /// 注意: 破棄を先に行うため、生成の失敗はこの束を使用不能な状態のまま残す。呼び出し元は
-    /// このエラーをレンダラー全体の続行不能として扱う(blitz_appはフレームループを終了させる)。
-    pub(in crate::renderer) fn try_作り直す(&mut self, 環境: &GPU環境, 要求寸法: 非ゼロ寸法) -> Result<(), レンダラーError> {
-        self.破棄する(環境);
-        *self = Self::try_new(環境, 要求寸法.ウィンドウ寸法へ(), self.提示の方式)?;
-        Ok(())
+    /// 注意: 作り直しが失敗したときは今の資源をそのまま残す。古いスワップチェーンは、新しいスワップチェーンの生成に渡した時点で退役し、画像を取得できなくなるため、呼び出し元はこのエラーをレンダラー全体の続行不能として扱う。
+    pub(in crate::renderer) fn try_作り直して古い資源を退役させる(
+        &mut self, 装置: &GPUの装置, 描画面: &ウィンドウに結び付く描画面, 要求寸法: 非ゼロ寸法
+    ) -> Result<退役した提示資源, レンダラーError> {
+        let swapchain = 装置.try_スワップチェーンを作る(描画面, 要求寸法.ウィンドウ寸法へ(), Some(&self.swapchain), self.提示の方式)?;
+        let 提示同期 = match vulkan::sync::提示同期::try_new(装置.device(), swapchain.画像数()) {
+            Ok(値) => 値,
+            Err(誤り) => {
+                swapchain.破棄する(装置.device(), 装置.swapchain_loader());
+                return Err(誤り);
+            }
+        };
+        let 古いスワップチェーン = std::mem::replace(&mut self.swapchain, swapchain);
+        let 古い提示同期 = std::mem::replace(&mut self.提示同期, 提示同期);
+        Ok(退役した提示資源::new(古いスワップチェーン, 古い提示同期))
     }
 }

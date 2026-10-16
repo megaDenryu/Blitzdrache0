@@ -4,17 +4,15 @@
 use ash::vk;
 
 use super::グラフィックスパイプライン;
+use super::色パスの描画先def::色パスの描画先;
 use super::色パスの深度状態def::色パスの深度状態;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::シェーダーの組::シェーダー一式;
 
-#[allow(clippy::too_many_arguments)]
 pub(super) fn try_グラフィックスパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
-    カラー形式: vk::Format,
-    深度形式: vk::Format,
-    標本数: vk::SampleCountFlags,
+    描画先: 色パスの描画先,
     layout: vk::PipelineLayout,
     シェーダー: &シェーダー一式,
     属性選択: グラフィックスパイプライン::頂点属性選択,
@@ -31,7 +29,7 @@ pub(super) fn try_グラフィックスパイプラインを生成する(
         }
     };
 
-    let 結果 = グラフィックスパイプライン::try_色パスの固定機能を組み立てる(device, カラー形式, 深度形式, 標本数, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
+    let 結果 = グラフィックスパイプライン::try_色パスの固定機能を組み立てる(device, 描画先, layout, 頂点モジュール, 画素段モジュール, 属性選択, 深度状態);
 
     // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
     unsafe {

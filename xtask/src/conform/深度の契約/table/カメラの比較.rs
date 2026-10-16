@@ -2,7 +2,7 @@
 
 use super::{カメラ深度, 接点};
 
-pub(super) const 接点一覧: [接点; 10] = [
+pub(super) const 接点一覧: [接点; 13] = [
     接点 {
         契約: &カメラ深度,
         項目: "深度事前描画",
@@ -42,13 +42,13 @@ pub(super) const 接点一覧: [接点; 10] = [
     接点 {
         契約: &カメラ深度,
         項目: "CPU奥行き復元",
-        パス: "crates/blitz_render/src/局所可視性補正/projection.rs",
+        パス: "crates/blitz_math/src/frame/透視投影の量def.rs",
         期待する文字列: "近 + 深度 * (遠 - 近)",
     },
     接点 {
         契約: &カメラ深度,
         項目: "局所可視性の奥行き復元",
-        パス: "shaders/local_visibility_projection.slang",
+        パス: "shaders/local_visibility_projection_kind.slang",
         期待する文字列: "projection.nearClip + depth * (projection.farClip - projection.nearClip)",
     },
     接点 {
@@ -62,5 +62,23 @@ pub(super) const 接点一覧: [接点; 10] = [
         項目: "空の逆投影に使う遠面",
         パス: "shaders/sky_frame.slang",
         期待する文字列: "float4(ndc, 0.0, 1.0)",
+    },
+    接点 {
+        契約: &カメラ深度,
+        項目: "局所可視性の平行投影の奥行き復元",
+        パス: "shaders/local_visibility_projection_kind.slang",
+        期待する文字列: "projection.farClip - depth * (projection.farClip - projection.nearClip)",
+    },
+    接点 {
+        契約: &カメラ深度,
+        項目: "CPU平行投影の奥行き復元",
+        パス: "crates/blitz_math/src/frame/平行投影の量def.rs",
+        期待する文字列: "メートル::new(遠 - 深度 * (遠 - 近))",
+    },
+    接点 {
+        契約: &カメラ深度,
+        項目: "時間再構成の平行投影の奥行き復元",
+        パス: "shaders/temporal_reconstruction_setting.slang",
+        期待する文字列: "setting.farClip - depth * (setting.farClip - setting.nearClip)",
     },
 ];

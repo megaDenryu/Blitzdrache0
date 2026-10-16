@@ -29,6 +29,7 @@ use crate::実行時アセット置き場def::実行時アセット置き場;
 /// - `ライティング`: 世界が宣言したライティングへの起動側の上書き。`--unlit`と`--local-light-count`が据える。
 /// - `gpu時間報告`: `--report-gpu-times`指定でtrue。既定はfalse(パス別GPU時間の終了時コンソール出力、判断30)。
 /// - `gpu時間のフレーム別生値報告`: `--report-gpu-frame-times`指定でtrue。既定はfalse(パス別GPU時間の窓へ入る前の生の値をフレーム別に全件出す)。分位を独立に計算し直して報告値と突き合わせる検収だけが使う指定であり、行数が測定フレーム数×区間数まで増える。
+/// - `パスの並び報告`: `--report-pass-order`指定でtrue。既定はfalse(最後に描いた3Dのフレームが積んだパスの名前を、積んだ順に同じ名前の重複も含めて終了時に出力する)。
 /// - `大気のベイク済み画像パス数報告`: `--report-atmosphere-passes`指定でtrue。既定はfalse(フレームごとの大気のベイク済み画像生成パス本数を終了時に出力する)。
 /// - `フレーム時間報告`: `--report-frame-times`指定でtrue。最初の120フレームを除いたCPU側フレーム間隔分布を終了時に出力する。
 /// - `gpuメモリ報告`: `--report-memory`指定でtrue。Vulkan専用メモリ確保の現在数・上限・用途別量を終了時に出力する。
@@ -70,6 +71,7 @@ pub(crate) struct 起動設定 {
     pub(crate) gpu時間報告: bool,                                                  // --report-gpu-times。既定false
     pub(crate) gpu時間のフレーム別生値報告: bool,                                  // --report-gpu-frame-times。既定false
     pub(crate) 大気のベイク済み画像パス数報告: bool,                               // --report-atmosphere-passes。既定false
+    pub(crate) パスの並び報告: bool,                                               // --report-pass-order。既定false
     pub(crate) フレーム時間報告: bool,                                             // --report-frame-times。既定false
     pub(crate) gpuメモリ報告: bool,                                                // --report-memory。既定false
     pub(crate) 描画発行報告: bool,                                                 // --report-draw-issue。既定false
@@ -93,7 +95,7 @@ pub(crate) struct 起動設定 {
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布モード: 布モード,                                       // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
     pub(crate) 実表示時間報告: bool,                                     // --report-display-timing
-    pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
+    pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation / --two-views
     pub(crate) ストリーミング: ストリーミング起動設定,                   // チャンクストリーミングの有効化と容量上限。既定は無効
     pub(crate) 深度プリパス方式: Option<blitz_render::深度プリパス方式>, // --depth-prepass
     pub(crate) 局所可視性: super::局所可視性の設定::局所可視性の起動指定,

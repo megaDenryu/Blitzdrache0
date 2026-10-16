@@ -34,7 +34,7 @@ pub(super) fn try_プールを作る(device: &ash::Device) -> Result<vk::Descrip
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }
 
-/// ボリュームを結ぶ。生成時に1度だけ書けば足りるのは、ボリュームが起動時に1度確保して使い回す画像だからである。
+/// ボリュームを結ぶ。セットを作るときに1度だけ書けば足りるのは、ボリュームがその視点ごとの描画資源と同じ寿命で使い回す画像だからである。
 pub(super) fn ボリュームを書き込む(device: &ash::Device, セット: &宣言から割り当てたセット<2>, sampler: vk::Sampler, 束縛先: &空中遠近合成の束縛先) {
     書き込む(device, セット, ボリュームの位置, sampler, 束縛先.空中遠近ビュー, vk::ImageLayout::GENERAL);
 }

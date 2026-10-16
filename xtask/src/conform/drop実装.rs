@@ -1,5 +1,5 @@
 //! Drop実装の配置検査: blitz_renderのvulkan配下とrenderer配下でDropトレイト実装を禁止し、
-//! `crates/blitz_render/src/renderer.rs`だけを例外にする。
+//! `crates/blitz_render/src/renderer/レンダラーdef.rs`だけを例外にする。
 //! Vulkan資源の必要な破棄順序は資源の束をまたいで交錯する(提示資源の深度バッファが持つ専用メモリの解放は
 //! GPU環境のvkDestroyDeviceより前でなければならず、しかもその確認はレンダラー全体の破棄順を持つ
 //! renderer/destroy.rsの責任である)ため、破棄順を宣言順という見えない場所へ移すDropに任せると
@@ -7,7 +7,7 @@
 //! この配置だけを機械検査で守る。
 //!
 //! 注意: ash::Entryを最後に落とすという不変条件はフィールド宣言順では保証されていない。実際の保証は、
-//! 単一のRAIIオーナー(renderer.rsのimpl Drop for レンダラー)が全フィールドが生きた状態で全Vulkan破棄を済ませること、
+//! 単一のRAIIオーナー(renderer/レンダラーdef.rsのimpl Drop for レンダラー)が全フィールドが生きた状態で全Vulkan破棄を済ませること、
 //! ash 0.38のInstance・Device・各loaderにDrop実装が無いこと、他の束にVulkanを呼ぶDrop実装が無いことの3つである。
 //! この検査が守るのは3つ目であり、対象範囲を狭めるとその保証に穴が空く。
 
@@ -18,7 +18,7 @@ use super::violation::違反;
 const 検査対象接頭辞一覧: [&str; 2] = ["crates/blitz_render/src/vulkan/", "crates/blitz_render/src/renderer/"];
 
 /// 唯一のRAIIオーナーであり、全Vulkan破棄を1箇所で行う設計の本体。ここにあるDrop実装だけが正解である。
-const 例外ファイル: &str = "crates/blitz_render/src/renderer.rs";
+const 例外ファイル: &str = "crates/blitz_render/src/renderer/レンダラーdef.rs";
 
 pub fn 検査対象パスか(パス: &Path) -> bool {
     let 表記 = パス.to_string_lossy().replace('\\', "/");
@@ -43,7 +43,7 @@ pub fn drop実装の配置を検査する(パス: &Path, 内容: &str) -> Vec<�
             違反::行単位(
                 パス.to_path_buf(),
                 行番号 + 1,
-                "blitz_renderのDrop実装(破棄順が資源の束をまたいで交錯するため、順序の記述はrenderer/mod.rsの単一オーナーとrenderer/destroy.rsだけに置く)".to_string(),
+                "blitz_renderのDrop実装(破棄順が資源の束をまたいで交錯するため、順序の記述はrenderer/レンダラーdef.rsの単一オーナーとrenderer/destroy.rsだけに置く)".to_string(),
             )
         })
         .collect()
@@ -64,7 +64,7 @@ mod tests {
 
     #[test]
     fn 単一オーナーのmodだけを例外にする() {
-        assert!(!検査対象パスか(Path::new("crates/blitz_render/src/renderer.rs")));
+        assert!(!検査対象パスか(Path::new("crates/blitz_render/src/renderer/レンダラーdef.rs")));
         assert!(!検査対象パスか(Path::new(r"crates\blitz_render\src\renderer.rs")));
         assert!(検査対象パスか(Path::new("crates/blitz_render/src/renderer/generate/mod.rs")));
     }
@@ -80,7 +80,7 @@ mod tests {
     #[test]
     fn 例外ファイルのドロップ実装は違反にしない() {
         let 内容 = "impl Drop for レンダラー {\n}\n";
-        assert!(drop実装の配置を検査する(Path::new("crates/blitz_render/src/renderer.rs"), 内容).is_empty());
+        assert!(drop実装の配置を検査する(Path::new("crates/blitz_render/src/renderer/レンダラーdef.rs"), 内容).is_empty());
         assert_eq!(drop実装の配置を検査する(Path::new("crates/blitz_render/src/renderer/フレーム進行def.rs"), 内容).len(), 1);
         assert_eq!(drop実装の配置を検査する(Path::new("crates/blitz_render/src/vulkan/swapchain.rs"), 内容).len(), 1);
     }

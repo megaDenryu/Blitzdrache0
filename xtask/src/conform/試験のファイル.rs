@@ -24,6 +24,8 @@ mod tests {
         assert!(試験のためのファイルか(Path::new("crates/editor_server/tests/common/mod.rs")));
         assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/input/カメラの操作意図tests.rs")));
         assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物test準備.rs")));
+        assert!(試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/登録した道具listtests.rs")));
+        assert!(!試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/playlisttests.rs")));
         assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app.rs")));
         assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物def.rs")));
     }

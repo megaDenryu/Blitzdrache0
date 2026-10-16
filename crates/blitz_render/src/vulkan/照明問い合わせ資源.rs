@@ -79,7 +79,7 @@ pub(crate) struct 照明問い合わせ資源束 {
 }
 
 impl 照明問い合わせ資源束 {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, レイアウト: &シーンセットレイアウト, 影の資源: &影の資源の組) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, レイアウト: &シーンセットレイアウト, 影の資源: 影の資源の組<'_>) -> Result<Self, レンダラーError> {
         create::try_照明問い合わせ資源束を生成する(確保係, レイアウト, 影の資源)
     }
 

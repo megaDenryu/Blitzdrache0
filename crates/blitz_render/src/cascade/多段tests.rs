@@ -1,4 +1,4 @@
-//! CSM数学の検証(設計正本「検証の設計」層2)の共通の器。検査そのものは2つの子モジュールが持ち、
+//! CSM数学の検証(設計正本「検証の設計」層2)の共通の器。検査そのものは子モジュールが持ち、
 //! ここには全検査が使う入力(方向光・カメラ相対ビュー射影・大域位置)の組み立てだけを置く。
 
 #![allow(clippy::unwrap_used)]
@@ -7,6 +7,14 @@
 mod テクセルへの吸着tests;
 #[path = "多段tests/分割深度tests.rs"]
 mod 分割深度tests;
+#[path = "多段tests/平行投影tests.rs"]
+mod 平行投影tests;
+#[path = "多段tests/平行投影test準備.rs"]
+mod 平行投影test準備;
+#[path = "多段tests/平行投影の入口tests.rs"]
+mod 平行投影の入口tests;
+#[path = "多段tests/平行投影の分け方tests.rs"]
+mod 平行投影の分け方tests;
 #[path = "多段tests/明示の境界tests.rs"]
 mod 明示の境界tests;
 #[path = "多段tests/正射影tests.rs"]

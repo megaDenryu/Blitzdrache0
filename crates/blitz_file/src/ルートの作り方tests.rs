@@ -15,6 +15,7 @@ fn ダイアログで選ばれたものとosのディレクトリは絶対パス
     assert!(絶対ディレクトリパス::try_fromダイアログで選ばれたもの("選んだ").unwrap().外部の道具へ渡すパス().is_absolute());
     assert!(絶対ディレクトリパス::try_osの一時ディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
     assert!(絶対ディレクトリパス::try_osのフォントのディレクトリ().unwrap().外部の道具へ渡すパス().is_absolute());
+    assert!(絶対ディレクトリパス::try_osの利用者の設定の置き場().unwrap().外部の道具へ渡すパス().is_absolute());
 }
 
 #[test]

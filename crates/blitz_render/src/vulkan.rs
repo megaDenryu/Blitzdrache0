@@ -19,12 +19,12 @@ pub(crate) mod device;
 pub(crate) mod frame;
 #[path = "vulkan/geometry.rs"]
 pub(crate) mod geometry;
+#[path = "vulkan/gpuの装置.rs"]
+pub(crate) mod gpuの装置;
 #[path = "vulkan/gpuデバイス.rs"]
 pub(crate) mod gpuデバイス;
 #[path = "vulkan/gpu命令の積み先.rs"]
 pub(crate) mod gpu命令の積み先;
-#[path = "vulkan/gpu環境.rs"]
-pub(crate) mod gpu環境;
 #[path = "vulkan/graph.rs"]
 pub(crate) mod graph;
 #[path = "vulkan/hdrターゲット.rs"]
@@ -106,6 +106,8 @@ pub(crate) mod 布シャドウ資源;
 pub(crate) mod 影の資源の組;
 #[path = "vulkan/後処理の資源.rs"]
 pub(crate) mod 後処理の資源;
+#[path = "vulkan/映し方のシェーダーの番号def.rs"]
+pub(crate) mod 映し方のシェーダーの番号def;
 #[path = "vulkan/時間再構成の資源def.rs"]
 pub(crate) mod 時間再構成の資源def;
 #[path = "vulkan/未送信のコマンドバッファ数.rs"]
@@ -114,6 +116,8 @@ pub(crate) mod 未送信のコマンドバッファ数;
 pub(crate) mod 材質変種;
 #[path = "vulkan/材質資源表.rs"]
 pub(crate) mod 材質資源表;
+#[path = "vulkan/残しておく3dの絵def.rs"]
+pub(crate) mod 残しておく3dの絵def;
 #[path = "vulkan/派生表現の資源.rs"]
 pub(crate) mod 派生表現の資源;
 #[path = "vulkan/点光源の影の描画定数.rs"]
@@ -126,8 +130,12 @@ pub(crate) mod 点光源の影の立方体配列;
 pub(crate) mod 照明問い合わせ資源;
 #[path = "vulkan/物理デバイスの選定.rs"]
 pub(crate) mod 物理デバイスの選定;
+#[path = "vulkan/特殊化定数def.rs"]
+pub(crate) mod 特殊化定数def;
 #[path = "vulkan/空の処理位置の資源.rs"]
 pub(crate) mod 空の処理位置の資源;
+#[path = "vulkan/簡単な描き方の資源.rs"]
+pub(crate) mod 簡単な描き方の資源;
 #[path = "vulkan/自動露出の資源.rs"]
 pub(crate) mod 自動露出の資源;
 #[path = "vulkan/遠方環境の照明資源.rs"]

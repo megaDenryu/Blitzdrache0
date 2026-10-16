@@ -28,7 +28,7 @@ impl スワップチェーン {
         let 画像数 = select::calc画像数(&能力);
         // 安全性: 同上。
         let 対応する提示モード = unsafe { surface_loader.get_physical_device_surface_present_modes(物理デバイス, surface)? };
-        let 提示モード = select::提示モードを選ぶ(提示の方式, &対応する提示モード);
+        let 提示モード = select::try_提示モードを選ぶ(提示の方式, &対応する提示モード)?;
         // 読み戻し(判断9)のため、対応していればTRANSFER_SRCを追加する。
         // 非対応環境では`try_一フレーム描画して読み戻す`のコピーコマンドが検証エラーになりうるが、
         // 通常描画(`try_一フレーム描画する`)には影響しない。
@@ -36,6 +36,12 @@ impl スワップチェーン {
         let mut 画像用途 = vk::ImageUsageFlags::COLOR_ATTACHMENT;
         if 読み戻し対応 {
             画像用途 |= vk::ImageUsageFlags::TRANSFER_SRC;
+        }
+        // 残しておく3Dの絵との行き来(提示画像から写す・提示画像へ複写する・提示画像を消去する)のため、対応していればTRANSFER_DSTも追加する。
+        // 非対応環境では、残しておいた絵を使う選択を受けた視点も描き直す(`残しておいた絵の複写に対応`)。用途の追加は描く画素を1つも変えない。
+        let 転送先対応 = 能力.supported_usage_flags.contains(vk::ImageUsageFlags::TRANSFER_DST);
+        if 転送先対応 {
+            画像用途 |= vk::ImageUsageFlags::TRANSFER_DST;
         }
 
         let create_info = vk::SwapchainCreateInfoKHR::default()
@@ -65,6 +71,7 @@ impl スワップチェーン {
             寸法,
             画像形式: 形式.format,
             読み戻し対応,
+            残しておいた絵の複写に対応: 読み戻し対応 && 転送先対応,
             画像一覧,
             画像ビュー一覧,
         })
@@ -73,7 +80,7 @@ impl スワップチェーン {
 
 /// 画像ビューの確保がGPU資源の確保係を通らない唯一の箇所である。スワップチェーンの画像はローダーから借りる画像であり、
 /// 確保係が作る所有画像ではない。ビューの生成はスワップチェーンのハンドルと形式と画像一覧を一体で組む局面であるため、
-/// 3つを組む同じ型がビューも作る。論理デバイスは`GPU環境::try_スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
+/// 3つを組む同じ型がビューも作る。論理デバイスは`GPUの装置::try_スワップチェーンを作る`の内側に閉じており、呼び出し側は運ばない。
 fn try_画像ビュー一覧を作る(device: &ash::Device, 画像一覧: &[vk::Image], 形式: vk::Format) -> Result<Vec<vk::ImageView>, レンダラーError> {
     let 部分範囲 = vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1);
 

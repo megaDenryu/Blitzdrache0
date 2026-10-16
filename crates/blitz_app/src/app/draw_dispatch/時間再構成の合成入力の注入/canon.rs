@@ -6,10 +6,14 @@
 
 #[path = "canon/pixel.rs"]
 mod pixel;
+#[cfg(test)]
+#[path = "canon/出現領域の許容の写しの一致tests.rs"]
+mod 出現領域の許容の写しの一致tests;
 
 use blitz_engine::時間再構成::{今のフレームの寄与率, 出現領域の相対許容, 線形色};
+use blitz_math::透視投影の量;
 use blitz_render::HDR読み戻し画像;
-use blitz_render::局所可視性補正::{射影の復元, 画像の寸法};
+use blitz_render::局所可視性補正::画像の寸法;
 
 use super::synthesis::{区画の別, 合成入力の材料};
 
@@ -21,7 +25,7 @@ pub(crate) struct 突き合わせの要約 {
     pub(crate) 選択肢別の画素数: [usize; 3], // 履歴を採る選択肢・出現領域の選択肢・画面の外の選択肢の画素数。3つとも0でないことが選択肢を網羅した根拠になる
 }
 
-pub(super) fn 突き合わせる(材料: &合成入力の材料, 寸法: 画像の寸法, 射影: 射影の復元, gpu: &HDR読み戻し画像) -> 突き合わせの要約 {
+pub(super) fn 突き合わせる(材料: &合成入力の材料, 寸法: 画像の寸法, 射影: 透視投影の量, gpu: &HDR読み戻し画像) -> 突き合わせの要約 {
     let 今の奥行き = pixel::ビュー空間の奥行きを作る(射影.奥行きを復元する(材料.深度[0]));
     let 許容 = 出現領域の相対許容::default();
     let 寄与率 = 今のフレームの寄与率::default();

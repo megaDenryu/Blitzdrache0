@@ -57,6 +57,13 @@ mod 確定を待つ遠方環境の判断def;
 mod 空の再現条件def;
 #[path = "時間帯と大気/空中遠近の入力def.rs"]
 mod 空中遠近の入力def;
+#[path = "時間帯と大気/空中遠近を組む視点def.rs"]
+mod 空中遠近を組む視点def;
+#[path = "時間帯と大気/空中遠近更新判定def.rs"]
+mod 空中遠近更新判定def;
+#[cfg(test)]
+#[path = "時間帯と大気/空中遠近更新判定tests.rs"]
+mod 空中遠近更新判定tests;
 #[cfg(test)]
 #[path = "時間帯と大気/空入力と再現条件tests.rs"]
 mod 空入力と再現条件tests;
@@ -98,4 +105,6 @@ pub(crate) use 天空の見え方の構成def::天空の見え方の構成;
 pub(crate) use 焼き上げの判定の発行元def::焼き上げの判定の発行元;
 pub(crate) use 焼き上げ入力の組def::焼き上げ入力の組;
 pub(crate) use 確定を待つ焼き上げの判断def::確定を待つ焼き上げの判断;
+pub(crate) use 空中遠近を組む視点def::空中遠近を組む視点;
+pub(crate) use 空中遠近更新判定def::空中遠近更新判定;
 pub(crate) use 自動露出の経過秒源def::自動露出の経過秒源;

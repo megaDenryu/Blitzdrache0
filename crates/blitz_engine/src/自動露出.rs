@@ -79,15 +79,18 @@ mod 最終補正段tests;
 #[path = "自動露出/目標補正段の導出tests.rs"]
 mod 目標補正段の導出tests;
 #[cfg(test)]
+#[path = "自動露出/覆いの割合tests.rs"]
+mod 覆いの割合tests;
+#[cfg(test)]
 #[path = "自動露出/露出の量tests.rs"]
 mod 露出の量tests;
 
 pub use adaptation::try_calc次の適応状態;
-pub use aggregation::{画素列から集計する, 輝度列から集計する};
+pub use aggregation::{画素列から集計する, 覆いのある画素列から集計する, 輝度列から集計する};
 pub use clamp::自動補正段の上下限;
 pub use derivation::try_calc目標補正段;
 pub use error::自動露出の計算Error;
-pub use hdr画素::{明るさの圧縮前のHDR画素, 明るさの圧縮前の相対輝度};
+pub use hdr画素::{明るさの圧縮前のHDR画素, 明るさの圧縮前の相対輝度, 明るさの圧縮前の覆いの割合, 覆いの割合を持つHDR画素};
 pub use histogram::輝度ヒストグラム;
 pub use histogram_scale::{ビンの添字, ビン数, 全ビンの添字, 最後のビンの添字};
 pub use luminance::{画素の区分を判定する, 輝度の区分, 輝度の区分を判定する};

@@ -1,26 +1,12 @@
-// 画素の位置と深度からビュー空間の量を復元する規約。透視投影の4つの量と画素内ずらしだけを持ち、逆行列を持たない。
-// 注意: この式は`crates/blitz_render/src/局所可視性補正/projection.rs`と`view_position.rs`の写しである。正本はRust側にある。
+// 画素の位置と深度からビュー空間の位置を戻し、ビュー空間の位置から画素を求める往復の規約。画素の中心の求め方・画素内ずらしの足し引き・
+// 画面の外と近クリップより手前の判定は映し方に依らず、ここが1本で持つ。映し方ごとに違う3つの式は`local_visibility_projection_kind`が持つ。
+// 注意: この式は`crates/blitz_render/src/局所可視性補正/ビュー空間の位置.rs`の写しである。正本はRust側にある。
 // 注意: 正本は正規化装置座標と画素位置の組み立てを倍精度で行い、最後に単精度へ狭める。シェーダーは単精度だけで
 // 組むため、最下位のビットが正本と食い違いうる。検収が全画素のバイト一致でなく符号値1段の許容で突き合わせるのは
 // この差のためである(`参照: _doc/設計/放射輝度問い合わせ階層.md`「IIaの実装設計」)。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
-// 透視投影の逆変換に要る4つの量と、深度を書いた射影が受けた画素内ずらし(正規化装置座標)。
-// 深度はカメラの逆Z規約であり、1が近クリップ面、0が遠クリップ面である。
-struct LocalVisibilityProjection
-{
-    float nearClip;
-    float farClip;
-    float halfFovTangent;
-    float aspectRatio;
-    float2 pixelJitterNdc;
-};
-
-// 深度が表すカメラからの奥行き。
-float localVisibilityViewDepthOfDepth(LocalVisibilityProjection projection, float depth)
-{
-    return projection.farClip * projection.nearClip / (projection.nearClip + depth * (projection.farClip - projection.nearClip));
-}
+__exported import local_visibility_projection_kind;
 
 // カメラから見た奥行き。ビュー空間では視線が奥行きの負の向きであるため、符号を反転した値が距離になる。
 float localVisibilityCameraDepth(float3 viewPosition)
@@ -43,16 +29,14 @@ float3 localVisibilityRestoredPosition(LocalVisibilityProjection projection, uin
 {
     float viewDepth = localVisibilityViewDepthOfDepth(projection, depth);
     float2 ndc = localVisibilityPixelCenterNdc(projection, extent, pixel);
-    return float3(
-        ndc.x * projection.halfFovTangent * projection.aspectRatio * viewDepth,
-        -ndc.y * projection.halfFovTangent * viewDepth,
-        -viewDepth);
+    float2 viewPlane = localVisibilityViewPlaneOfNdc(projection, ndc, viewDepth);
+    return float3(viewPlane.x, viewPlane.y, -viewDepth);
 }
 
 // その奥行きで1画素が覆うビュー空間の幅。縦と横で違う場合は広い側を採る。
 float localVisibilityPixelCoverage(LocalVisibilityProjection projection, uint2 extent, float viewDepth)
 {
-    float verticalWidth = 2.0 * projection.halfFovTangent * viewDepth / float(extent.y);
+    float verticalWidth = localVisibilityVerticalPixelWidth(projection, extent, viewDepth);
     float horizontalWidth = verticalWidth * projection.aspectRatio * float(extent.y) / float(extent.x);
     return max(verticalWidth, horizontalWidth);
 }
@@ -85,10 +69,9 @@ bool localVisibilityPixelOfPosition(
         return false;
     }
     // 射影が受けた画素内ずらしぶん、画面上の落ちどころが動く。復元の向きと符号が逆になる。
-    float ndcX = viewPosition.x / (projection.halfFovTangent * projection.aspectRatio * viewDepth) + projection.pixelJitterNdc.x;
-    float ndcY = -viewPosition.y / (projection.halfFovTangent * viewDepth) + projection.pixelJitterNdc.y;
-    float realX = (ndcX + 1.0) * 0.5 * float(extent.x);
-    float realY = (ndcY + 1.0) * 0.5 * float(extent.y);
+    float2 ndc = localVisibilityNdcOfPosition(projection, viewPosition, viewDepth) + projection.pixelJitterNdc;
+    float realX = (ndc.x + 1.0) * 0.5 * float(extent.x);
+    float realY = (ndc.y + 1.0) * 0.5 * float(extent.y);
     if (!isfinite(realX) || realX < 0.0 || realX >= float(extent.x) || !isfinite(realY) || realY < 0.0 || realY >= float(extent.y))
     {
         return false;

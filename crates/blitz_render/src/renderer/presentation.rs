@@ -29,7 +29,7 @@ use ash::vk;
 use super::提示資源::提示資源;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法};
-use crate::vulkan::gpu環境::GPU環境;
+use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::readback::読み戻し対象;
 use crate::描画結果def::見送り理由;
 use 要求寸法への追従の状況def::{全面の射影の寸法の食い違いを受けた結果, 描画の始まりを受けた結果, 要求寸法への追従の状況};
@@ -107,12 +107,12 @@ impl 提示 {
     /// 次の提示画像を取得し、取得できた画像のハンドルを束ねて返す。取得が報告した劣化と作り直しの必要は、その場で陳腐化として反映する。
     /// 通行証を得られない状態は呼び出し元が描画可能を確かめた後であるため到達しないが、到達不能を型で示せないため陳腐化へ倒す。
     /// 注意: 劣化の反映をフレームの結末まで遅らせてはならない。送信が`Err`で戻る経路でこの観測が失われる。
-    pub(super) fn try_次の画像を取得する(&mut self, 環境: &GPU環境, 取得セマフォ: vk::Semaphore) -> Result<Option<取得済み提示>, レンダラーError> {
+    pub(super) fn try_次の画像を取得する(&mut self, 装置: &GPUの装置, 取得セマフォ: vk::Semaphore) -> Result<Option<取得済み提示>, レンダラーError> {
         let Some(許可) = self.描画許可() else {
             self.陳腐化した();
             return Ok(None);
         };
-        let permit::画像の取得の結末 { 取得済み, 劣化 } = 許可.try_次の画像を取得する(環境, 取得セマフォ)?;
+        let permit::画像の取得の結末 { 取得済み, 劣化 } = 許可.try_次の画像を取得する(装置, 取得セマフォ)?;
         if 劣化 {
             self.陳腐化した();
         }

@@ -4,7 +4,7 @@ use ash::vk;
 
 use super::{buffers, descriptor, params, pipelines, 布の資源};
 use crate::error::レンダラーError;
-use crate::vulkan::pipeline::パイプライン;
+use crate::vulkan::pipeline::{パイプライン, 描画の標本数, 色パスの描画先, 色パスの添付};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::布シェーダーdef::布シェーダー;
 use crate::布素材def::布素材;
@@ -40,8 +40,7 @@ impl 布の資源 {
         // 布描画はシーンと同構成のパイプライン(cull無効・同じ48バイト頂点レイアウト・同じディスクリプタ)。
         let 描画パイプライン = match パイプライン::try_布用に生成する(
             確保係,
-            シーンカラー形式,
-            crate::vulkan::depth::深度形式,
+            色パスの描画先::new(色パスの添付::色と動きベクトル, シーンカラー形式, crate::vulkan::depth::深度形式, 描画の標本数),
             &セットレイアウト.布描画の並び(),
             シェーダー.描画.束縛レイアウトで選ぶ(セットレイアウト.照明束縛()),
         ) {

@@ -39,7 +39,8 @@ pub(crate) fn 状態へ写像する(用途: 画像用途) -> 画像状態 {
         ),
         画像用途::履歴の画素段参照 => 画素段の標本読み(vk::ImageLayout::GENERAL),
         画像用途::転送元 => 画像状態::new(vk::PipelineStageFlags2::COPY, vk::AccessFlags2::TRANSFER_READ, vk::ImageLayout::TRANSFER_SRC_OPTIMAL),
-        画像用途::転送先 => 画像状態::new(vk::PipelineStageFlags2::COPY, vk::AccessFlags2::TRANSFER_WRITE, vk::ImageLayout::TRANSFER_DST_OPTIMAL),
+        // 注意: 段に消去も含める。同期2では画像の消去(`vkCmdClearColorImage`)が複写と別の段で書き、転送先へ書くパスには提示画像の黒での消去もあるため、複写の段だけでは消去の書き込みがバリアの範囲外になる。
+        画像用途::転送先 => 画像状態::new(vk::PipelineStageFlags2::COPY | vk::PipelineStageFlags2::CLEAR, vk::AccessFlags2::TRANSFER_WRITE, vk::ImageLayout::TRANSFER_DST_OPTIMAL),
         画像用途::提示 => 画像状態::new(vk::PipelineStageFlags2::BOTTOM_OF_PIPE, vk::AccessFlags2::empty(), vk::ImageLayout::PRESENT_SRC_KHR),
     }
 }

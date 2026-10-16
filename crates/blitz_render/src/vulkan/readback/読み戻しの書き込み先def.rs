@@ -12,7 +12,7 @@ pub(crate) struct 読み戻しの書き込み先 {
 }
 
 impl 読み戻しの書き込み先 {
-    pub(super) fn new(バッファ: vk::Buffer, 寸法: vk::Extent2D) -> Self {
+    pub(in crate::vulkan) fn new(バッファ: vk::Buffer, 寸法: vk::Extent2D) -> Self {
         Self { バッファ, 寸法 }
     }
 

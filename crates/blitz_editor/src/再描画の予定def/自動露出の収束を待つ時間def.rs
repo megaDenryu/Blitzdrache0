@@ -32,6 +32,11 @@ impl 自動露出の収束を待つ時間 {
         Self { 長さ }
     }
 
+    /// 待つ長さが0の時間。期限は始めた時刻に過ぎる。自動露出の収束に依らない絵の期限に使う。
+    pub(crate) fn zero() -> Self {
+        Self { 長さ: Duration::ZERO }
+    }
+
     /// 待つ長さを指定して作る。時刻の進みを決めて再描画の予定を確かめる試験だけが使う。
     #[cfg(test)]
     pub(crate) fn from長さ(長さ: Duration) -> Self {
@@ -44,7 +49,7 @@ impl 自動露出の収束を待つ時間 {
     }
 
     // 今から数えて待ち終える時刻。待つ長さは十秒の桁であり、時刻に足して表せなくなる長さは不変条件の破れである。
-    pub(super) fn 今から数えた期限(self, 今: Instant) -> Instant {
+    pub(crate) fn 今から数えた期限(self, 今: Instant) -> Instant {
         今.checked_add(self.長さ).unwrap_or_else(|| panic!("自動露出の収束を待つ時間{:?}を今の時刻に足せない", self.長さ))
     }
 }

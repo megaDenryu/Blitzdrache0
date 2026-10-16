@@ -40,8 +40,8 @@ mod tests {
 
     #[test]
     fn doc配下のパスを抽出する() {
-        let 行 = "//! 参照: `_doc/計画/ユビキタス言語.md`「数学DDDの語彙」。";
-        assert_eq!(バッククォート内パスを抽出する(行), vec!["_doc/計画/ユビキタス言語.md".to_string()]);
+        let 行 = "//! 参照: `_doc/計画/ユビキタス言語/README.md`「数学DDDの語彙」。";
+        assert_eq!(バッククォート内パスを抽出する(行), vec!["_doc/計画/ユビキタス言語/README.md".to_string()]);
     }
 
     #[test]

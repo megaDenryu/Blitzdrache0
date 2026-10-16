@@ -4,30 +4,21 @@
 //! 閉じたときにエディターを手放すのは、レンダラーをイベントループが生きているうちに破棄するためである。
 //! 開いている状態だけがエディターを箱に入れて持つのは、表示の据え付けが14キロバイトを超え、ほかの状態まで同じ大きさにしないためである。箱は起動時に1回だけ確保する。
 //! 時計はイベントループの1つの出来事を受けるたびに1回だけ読み、その時刻をエディターの工程へ渡す。
+//! メインでないウインドウは、イベントループが眠る前に、egui が開くよう求めたものを作る(表示の据え付けは、イベントループから呼ばれたときにだけ OS のウインドウを作れるため)。メインでないウインドウの閉じる要求はそのウインドウだけを閉じ、描画の要求は読まずにメインのウインドウの描画で全部のウインドウを描く(説明書「2.8 別のウインドウへ出す」)。
+//! 利用者がウィンドウを閉じたかメニューから終了したときは、エディターを手放す前に利用者ごとの設定を保存させる(説明書「2.9 パネルの並べ方の保存」)。
 
 use std::time::Instant;
 
 use blitz_render::検証カウンタ;
-use thiserror::Error;
 use winit::application::ApplicationHandler;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::エディターdef::エディター;
-use super::エディターの描画エラーdef::エディターの描画Error;
-use super::エディターの起動エラーdef::エディターの起動Error;
+pub(crate) use super::エディターの停止エラーdef::エディターの停止Error;
 use super::決まった回数を描き終えた結果def::決まった回数を描き終えた観測結果;
 use super::起動の指定def::起動の指定;
-
-/// エディターが止まった理由とは、エディターを開けなかったか、開いた後の描画が失敗したかのことである。
-#[derive(Debug, Error)]
-pub(crate) enum エディターの停止Error {
-    #[error(transparent)]
-    開けなかった(#[from] エディターの起動Error),
-    #[error(transparent)]
-    描画が失敗した(#[from] エディターの描画Error),
-}
 
 /// 閉じた後の終わり方とは、イベントループが終わった後に、エディターが利用者の手で閉じられたか、決まった回数を描く起動(画面の確かめと地形の焼き直しの計測)が描き終えたかの区別のことである。結果を`Box`に入れるのは、結果が200バイトを超え、データを持たない`閉じられた`まで同じ大きさにしないためである。
 pub(crate) enum 閉じた後の終わり方 {
@@ -80,26 +71,29 @@ impl ApplicationHandler for エディターのウィンドウ {
     }
 
     // ウィンドウの出来事は winit の列挙であり、版を上げると選択肢が増えうるため、描画と閉じる要求のほかはエディターへまとめて配る。
-    fn window_event(&mut self, イベントループ: &ActiveEventLoop, _ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
+    fn window_event(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
         let Self::開いている(エディター) = self else {
             return;
         };
         let 今 = Instant::now();
         match ウィンドウの出来事 {
-            // 閉じるボタンと Alt+F4 は、ファイルを閉じる手順(未保存なら確認)を通し、ファイルが無くなったときだけエディターを閉じる。
-            WindowEvent::CloseRequested => {
+            // メインのウインドウの閉じるボタンと Alt+F4 は、ファイルを閉じる手順(未保存なら確認)を通し、ファイルが無くなったときだけエディターを閉じる。メインでないウインドウのものは、そのウインドウを閉じる出来事としてエディターへ配る。
+            WindowEvent::CloseRequested if エディター.メインのウインドウか(ウィンドウの識別子) => {
                 if エディター.ウィンドウを閉じる前にファイルを閉じる(今) {
+                    エディター.利用者ごとの設定を保存する();
                     *self = Self::閉じた(閉じた後の終わり方::閉じられた);
                     イベントループ.exit();
                 }
             }
+            // メインでないウインドウの描画の要求は読まない。1回の描画が全部のウインドウを描き、描画はメインのウインドウの描画の要求と再描画の予定で起こすためである。
+            WindowEvent::RedrawRequested if !エディター.メインのウインドウか(ウィンドウの識別子) => {}
             WindowEvent::RedrawRequested => {
                 if let Some(次の状態) = Self::描画を通す(エディター, イベントループ, 今) {
                     *self = 次の状態;
                 }
             }
             _ => {
-                if let Err(誤り) = エディター.try_onウィンドウの出来事(&ウィンドウの出来事, 今) {
+                if let Err(誤り) = エディター.try_onウィンドウの出来事(ウィンドウの識別子, &ウィンドウの出来事, 今) {
                     イベントループ.exit();
                     *self = Self::止まった(誤り.into());
                 }
@@ -110,11 +104,18 @@ impl ApplicationHandler for エディターのウィンドウ {
     fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {
         if let Self::開いている(エディター) = self {
             if エディター.メニューからの終了が決まったか() {
+                エディター.利用者ごとの設定を保存する();
                 *self = Self::閉じた(閉じた後の終わり方::閉じられた);
                 イベントループ.exit();
                 return;
             }
-            エディター.次の描画を予約する(イベントループ, Instant::now());
+            let 今 = Instant::now();
+            if let Err(誤り) = エディター.try_求められたウインドウを開く(イベントループ) {
+                イベントループ.exit();
+                *self = Self::止まった(誤り.into());
+                return;
+            }
+            エディター.次の描画を予約する(イベントループ, 今);
         }
     }
 }

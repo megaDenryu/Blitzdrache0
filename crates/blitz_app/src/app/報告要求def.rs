@@ -15,6 +15,7 @@ pub(crate) struct 報告要求 {
     pub(crate) gpu時間: bool,                        // --report-gpu-times。パス別GPU時間の移動平均を出す
     pub(crate) gpu時間のフレーム別生値: bool,        // --report-gpu-frame-times。パス別GPU時間の生値をフレーム別に全件出す
     pub(crate) 大気のベイク済み画像生成パス数: bool, // --report-atmosphere-passes。フレームごとの生成パス本数を出す
+    pub(crate) パスの並び: bool,                     // --report-pass-order。最後に描いた3Dのフレームのパスの名前を積んだ順に出す
     pub(crate) gpuメモリ: bool,                      // --report-memory。Vulkan専用メモリの確保数と用途別量を出す
     pub(crate) 描画発行: bool,                       // --report-draw-issue。最終フレームのパス別描画発行数を出す
     pub(crate) 太陽角度: bool,                       // --report-sun-angle。その実行が使った太陽の高度と方位を出す
@@ -29,6 +30,7 @@ impl 報告要求 {
             gpu時間: 設定.gpu時間報告,
             gpu時間のフレーム別生値: 設定.gpu時間のフレーム別生値報告,
             大気のベイク済み画像生成パス数: 設定.大気のベイク済み画像パス数報告,
+            パスの並び: 設定.パスの並び報告,
             gpuメモリ: 設定.gpuメモリ報告,
             描画発行: 設定.描画発行報告,
             太陽角度: 設定.太陽角度報告,

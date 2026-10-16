@@ -24,16 +24,24 @@ mod スモークの計画;
 mod 個体の変換;
 #[path = "table/剛体.rs"]
 mod 剛体;
+#[path = "table/局所可視性.rs"]
+mod 局所可視性;
 #[path = "table/建物の格子のソース.rs"]
 mod 建物の格子のソース;
 #[path = "table/建物外形カタログ.rs"]
 mod 建物外形カタログ;
+#[path = "table/影の検証シーンの床.rs"]
+mod 影の検証シーンの床;
 #[path = "table/掃引の接近.rs"]
 mod 掃引の接近;
+#[path = "table/明るさの圧縮.rs"]
+mod 明るさの圧縮;
 #[path = "table/時間の刻み.rs"]
 mod 時間の刻み;
 #[path = "table/時間再構成.rs"]
 mod 時間再構成;
+#[path = "table/材質の視線の向き.rs"]
+mod 材質の視線の向き;
 #[path = "table/点光源の影.rs"]
 mod 点光源の影;
 #[path = "table/自動露出.rs"]
@@ -52,7 +60,7 @@ pub(super) struct 定数の組 {
 }
 
 /// 領域ごとの台帳。並びは検査の順にだけ効く。
-pub(super) const 領域一覧: [&[定数の組]; 20] = [
+pub(super) const 領域一覧: [&[定数の組]; 24] = [
     &atmosphere::定数一覧,
     &自動露出::定数一覧,
     &bloom::定数一覧,
@@ -73,4 +81,8 @@ pub(super) const 領域一覧: [&[定数の組]; 20] = [
     &xpbd計測::定数一覧,
     &エディターの起動の引数::定数一覧,
     &スモークの計画::定数一覧,
+    &局所可視性::定数一覧,
+    &材質の視線の向き::定数一覧,
+    &明るさの圧縮::定数一覧,
+    &影の検証シーンの床::定数一覧,
 ];
