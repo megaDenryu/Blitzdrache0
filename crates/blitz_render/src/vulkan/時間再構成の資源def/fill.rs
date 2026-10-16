@@ -1,4 +1,4 @@
-//! 履歴画像2枚と履歴の覆いの割合の画像2枚を零で埋め、フレームの境で休むレイアウト(GENERAL)へ移す局面。呼ばれるのは画像を確保した直後だけであり、
+//! 履歴の2組の画像(色と奥行きの2枚と、覆いの割合つきの組だけ覆いの割合の2枚)を零で埋め、フレームの境で休むレイアウト(GENERAL)へ移す局面。呼ばれるのは画像を確保した直後だけであり、
 //! 生成のときと画面寸法へ追従したときの両方が同じこの工程を通る。
 //!
 //! 埋めるのは、確保したばかりの画像の中身が不定だからである。半精度の不定ビット列は非数にもなりうるため、
@@ -19,10 +19,10 @@ fn 部分範囲() -> vk::ImageSubresourceRange {
     vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1)
 }
 
-/// 前提: 4枚とも確保直後でレイアウトはUNDEFINEDであり、GPUはまだどれも使っていない。
+/// 前提: どの画像も確保直後でレイアウトはUNDEFINEDであり、GPUはまだどれも使っていない。
 pub(super) fn try_履歴を零で埋める(転送環境: &転送実行環境, 画像組: &時間再構成の画像組) -> Result<(), レンダラーError> {
     let 色 = vk::ClearColorValue { float32: [0.0; 4] };
-    let 画像一覧: Vec<vk::Image> = 画像組.履歴.iter().flat_map(|組| 組.画像の並び()).collect();
+    let 画像一覧 = 画像組.履歴.画像の並び();
     let 一時 = 転送環境.try_転送コマンドを積み始める()?;
     let 積み先 = 一時.積み先();
     let device = 積み先.論理デバイス();

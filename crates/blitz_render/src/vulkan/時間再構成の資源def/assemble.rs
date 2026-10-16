@@ -23,7 +23,7 @@ pub(super) fn try_組み上げる(確保係: &GPU資源の確保係<'_>, 設定:
             return Err(誤り);
         }
     };
-    match 時間再構成のディスクリプタ::try_new(device) {
+    match 時間再構成のディスクリプタ::try_new(device, 画像組.履歴.種類()) {
         Ok(ディスクリプタ) => Ok(時間再構成の資源 {
             画像組,
             ディスクリプタ,

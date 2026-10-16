@@ -1,26 +1,29 @@
-//! カラー添付を3枚持つ全画面三角形パイプラインの固定機能ステートとパイプラインレイアウトの構築。
-//! 受け取るのはセットレイアウトと2つのシェーダーモジュール、返すのはパイプラインとそのレイアウトの組である。
+//! カラー添付を2枚か3枚持つ全画面三角形パイプラインの固定機能ステートとパイプラインレイアウトの構築。
+//! 受け取るのはセットレイアウトと2つのシェーダーモジュールと履歴の組の種類、返すのはパイプラインとそのレイアウトの組である。
 //!
 //! 前提: シェーダーモジュールの生存期間は呼び出し元(`pipeline`)が持ち、ここでは受け取ったモジュールを参照するだけで破棄しない。
 //!
-//! 注意: 3枚の混合状態は同一にする。`independentBlend`機能を有効にしていないため、Vulkanが同一を要求する。
-//! どれも混合なしの全成分書き込みであるため、同じ1つの状態を3枚ぶん並べる。
+//! 注意: どの添付の混合状態も同一にする。`independentBlend`機能を有効にしていないため、Vulkanが同一を要求する。
+//! どれも混合なしの全成分書き込みであるため、同じ1つの状態を添付の枚数ぶん並べる。
 //!
-//! 注意: 添付の形式の並びは、パスが束ねる並び(第0が高ダイナミックレンジの中間画像・第1が履歴の書き込み側の色と奥行き・第2が履歴の書き込み側の覆いの割合)と一致させる。
+//! 注意: 添付の形式の並び(`時間再構成の履歴の組Kind::カラー添付の形式の並び`)は、パスが束ねる並び(第0が高ダイナミックレンジの中間画像・第1が履歴の書き込み側の色と奥行き・覆いの割合つきの組だけ第2が履歴の書き込み側の覆いの割合)と一致させる。
 //! 食い違うとdynamic renderingの互換性検査がパスの記録で落ちる。
 
 use ash::vk;
 
-use super::super::images::{履歴の形式, 履歴の覆いの割合の形式};
 use super::super::setting::即時定数バイト数;
+use super::super::履歴の組def::時間再構成の履歴の組Kind;
 use crate::error::レンダラーError;
-use crate::vulkan::hdrターゲット::HDR形式;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 
 impl 全画面パスのパイプライン {
-    /// 時間再構成が高ダイナミックレンジの中間画像と履歴の色と奥行きと履歴の覆いの割合の3枚へ同時に書くための全画面パスのパイプラインを組み立てる。
-    pub(super) fn try_from三枚書きのシェーダーモジュール(
-        device: &ash::Device, セットレイアウト: vk::DescriptorSetLayout, 頂点モジュール: vk::ShaderModule, 画素段モジュール: vk::ShaderModule
+    /// 時間再構成が高ダイナミックレンジの中間画像と履歴の書き側の組(色と奥行き・覆いの割合つきの組だけ覆いの割合)へ同時に書くための全画面パスのパイプラインを組み立てる。
+    pub(super) fn try_from履歴を書くシェーダーモジュール(
+        device: &ash::Device,
+        セットレイアウト: vk::DescriptorSetLayout,
+        頂点モジュール: vk::ShaderModule,
+        画素段モジュール: vk::ShaderModule,
+        履歴の組: 時間再構成の履歴の組Kind,
     ) -> Result<Self, レンダラーError> {
         let layout = try_時間再構成のパイプラインレイアウトを作る(device, セットレイアウト)?;
         let ステージ一覧 = [
@@ -33,12 +36,12 @@ impl 全画面パスのパイプライン {
         let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default().polygon_mode(vk::PolygonMode::FILL).cull_mode(vk::CullModeFlags::NONE).line_width(1.0);
         let マルチサンプルstate = vk::PipelineMultisampleStateCreateInfo::default().rasterization_samples(vk::SampleCountFlags::TYPE_1);
         let 添付の混合 = vk::PipelineColorBlendAttachmentState::default().color_write_mask(vk::ColorComponentFlags::RGBA);
-        let 混合の並び = [添付の混合, 添付の混合, 添付の混合];
+        let カラー形式一覧 = 履歴の組.カラー添付の形式の並び();
+        let 混合の並び = vec![添付の混合; カラー形式一覧.len()];
         let カラーブレンドstate = vk::PipelineColorBlendStateCreateInfo::default().attachments(&混合の並び);
         let 動的state一覧 = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
         let 動的state = vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&動的state一覧);
-        let カラー形式一覧 = [HDR形式, 履歴の形式, 履歴の覆いの割合の形式];
-        let mut rendering情報 = vk::PipelineRenderingCreateInfo::default().color_attachment_formats(&カラー形式一覧);
+        let mut rendering情報 = vk::PipelineRenderingCreateInfo::default().color_attachment_formats(カラー形式一覧);
         let create_info = vk::GraphicsPipelineCreateInfo::default()
             .stages(&ステージ一覧)
             .vertex_input_state(&頂点入力state)
