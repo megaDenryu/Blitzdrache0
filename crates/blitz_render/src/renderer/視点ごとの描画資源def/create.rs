@@ -10,13 +10,9 @@ use crate::renderer::シーンの描画寸法の中間画像def::{シーンの�
 use crate::renderer::描画束置き場def::視点の描画命令の作業領域;
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::renderer::視点ごとの描画資源の表def::視点ごとの描画資源の生成材料;
-use crate::vulkan::descriptor::シーンセットレイアウト;
-use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::particles::粒子リソース;
-use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::vulkan::点光源の影の立方体配列::点光源の影の立方体配列;
-use crate::vulkan::自動露出の資源::自動露出のバッファ;
-use crate::vulkan::重ね描き::重ね描きの視点ごとの資源;
+use crate::vulkan::{
+    descriptor::シーンセットレイアウト, gpuデバイス::GPUデバイス, particles::粒子リソース, transfer::ステージング経由の転送係, 点光源の影の立方体配列::点光源の影の立方体配列, 自動露出の資源::自動露出のバッファ, 重ね描き::重ね描きの視点ごとの資源,
+};
 
 /// 視点ごとの描画資源を作るのに要る、レンダラーの共有の資源の借用と作り方。
 pub(in crate::renderer) struct 視点ごとの描画資源の生成要求<'a> {

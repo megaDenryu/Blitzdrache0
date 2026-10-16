@@ -40,13 +40,9 @@ pub(in crate::renderer) use 視点の照明の資源def::{視点の照明の資�
 
 use super::シーンの描画寸法の中間画像;
 use super::描画束置き場def::視点の描画命令の作業領域;
-use crate::vulkan::descriptor::共有セット束縛;
-use crate::vulkan::frame::記録の計器;
-use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::合成深度の注入::合成深度の注入;
-use crate::vulkan::自動露出の資源::自動露出のバッファ;
-use crate::vulkan::重ね描き::重ね描きの視点ごとの資源;
+use crate::vulkan::{
+    descriptor::共有セット束縛, frame::記録の計器, gpuデバイス::GPUデバイス, sync::フレームスロット添字, 合成深度の注入::合成深度の注入, 自動露出の資源::自動露出のバッファ, 重ね描き::重ね描きの視点ごとの資源
+};
 
 pub(in crate::renderer) struct 視点ごとの描画資源 {
     中間画像: シーンの描画寸法の中間画像,
