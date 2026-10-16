@@ -7,17 +7,12 @@
 use std::ops::{Deref, DerefMut};
 
 /// 要素が1つなら確保しない並びとは、要素が無いか、1つの要素を直に持つか、2つ以上の要素をヒープの並びで持つかの区別のことである。並びの順は足した順である。
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) enum 要素が1つなら確保しないList<T> {
+    #[default]
     空,
     一つ(T),
     複数(Vec<T>), // 2つ以上の要素を持つ
-}
-
-impl<T> Default for 要素が1つなら確保しないList<T> {
-    fn default() -> Self {
-        Self::空
-    }
 }
 
 impl<T> 要素が1つなら確保しないList<T> {
