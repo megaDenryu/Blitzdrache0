@@ -8,7 +8,7 @@ use super::super::一フレームの描画::描くウインドウdef::この描�
 use super::super::一フレームの描画::描くウインドウdef::{iter描く視点, 取得したウインドウ, 描く視点};
 use super::super::任意入力の材料::視点の任意入力の材料;
 use super::super::完全な描き方で描く映し方def::完全な描き方の視点の入力def::完全な描き方の視点の入力;
-use super::置いた視点の材料::置いた視点の材料;
+use super::置いた視点の材料def::置いた視点の材料;
 use super::視点の材料の集め方def::描き直す視点の組と位置;
 use super::視点の記録の共有材料def::視点の記録の共有材料;
 use crate::vulkan::frame::record::簡単な描き方の視点の記録の材料def::簡単な描き方の視点の記録の材料;
