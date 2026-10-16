@@ -43,6 +43,7 @@ impl 表示の生成条件 {
     }
 
     /// UIを描いた範囲の計算の有無を置き換えた値。
+    #[must_use]
     pub fn withuiを描いた範囲の計算(self, uiを描いた範囲の計算: UIを描いた範囲の計算の有無) -> Self {
         Self { uiを描いた範囲の計算, ..self }
     }

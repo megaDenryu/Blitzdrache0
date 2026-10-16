@@ -17,15 +17,18 @@ impl M不変Data for 標本の点の数 {}
 impl MValueObject for 標本の点の数 {}
 
 impl 標本の点の数 {
+    #[must_use]
     pub(crate) fn with比べた(self, 比べた: usize) -> Self {
         Self { 比べた, ..self }
     }
 
+    #[must_use]
     pub(crate) fn with除いた(self, 除いた: usize) -> Self {
         Self { 除いた, ..self }
     }
 
     // 2つの比べの点の数を足し合わせた点の数。
+    #[must_use]
     fn calc和(self, 相手: Self) -> Self {
         Self {
             比べた: self.比べた + 相手.比べた,
@@ -45,6 +48,7 @@ impl M観測結果 for 標本の点の数Map {}
 
 impl 標本の点の数Map {
     /// 番号のシーンビューの1回の比べの点の数を足し合わせた対応。
+    #[must_use]
     pub(crate) fn apply一回の比べの点の数(self, 番号: シーンビューの番号, 一回: 標本の点の数) -> Self {
         let mut 点の数 = self.点の数;
         let 足した = 点の数.get(&番号).copied().unwrap_or_default().calc和(一回);
