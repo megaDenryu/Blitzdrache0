@@ -4,7 +4,8 @@
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置};
 use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
-use super::{ゲーム状態の台帳, 動く個体の描画先};
+use super::registration::動く個体の描画先;
+use super::ゲーム状態の台帳;
 use crate::app::シーンの読み込み::起動時シーンの束ID;
 use crate::app::描画補間の割合;
 use crate::世界実行def::個体の識別子::エンティティID;

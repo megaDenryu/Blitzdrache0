@@ -9,7 +9,7 @@ use std::num::NonZeroU64;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::app::固定刻みの番号;
+use crate::app::{固定刻みの番号, 正の刻みの本数};
 
 /// ゲームが周期を宣言する列挙が実装するトレイト。`宣言の並び`の順が、同じ刻みに重なった周期を回す順である。
 pub(crate) trait ゲームの周期: Copy + 'static {
@@ -42,7 +42,7 @@ impl<周期: Copy> 周期の宣言<周期> {
 
 /// 周期の間隔: 何刻みに1回回すかの刻みの本数。0刻みに1回は意味を持たないため、0を作れない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 周期の間隔(NonZeroU64);
+pub(crate) struct 周期の間隔(正の刻みの本数);
 
 impl M不変Data for 周期の間隔 {}
 impl MValueObject for 周期の間隔 {}
@@ -51,7 +51,7 @@ impl 周期の間隔 {
     /// 宣言の並びの定数を組むために`const`で作る。0刻みを渡したら宣言の誤りであり、定数の評価で止める。
     pub(crate) const fn from刻みの本数(本数: u64) -> Self {
         match NonZeroU64::new(本数) {
-            Some(本数) => Self(本数),
+            Some(本数) => Self(正の刻みの本数::new(本数)),
             None => panic!("周期の間隔に0刻みを渡した(何刻みに1回回すかは1以上である)"),
         }
     }

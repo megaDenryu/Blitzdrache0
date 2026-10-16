@@ -12,7 +12,8 @@
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断13」。
 
 use std::fmt;
-use std::num::NonZeroU64;
+
+use super::正の刻みの本数def::正の刻みの本数;
 
 /// 起動から数えた固定刻みの番号。最初の刻みが0である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -34,8 +35,8 @@ impl 固定刻みの番号 {
     }
 
     /// この番号が`本数`の倍数か(番号0は倍数である)。世界実行の周期の宣言(`周期の宣言`)だけが、何刻みに1回の周期を数えるために呼ぶ。
-    pub(crate) fn 本数の倍数の番号か(self, 本数: NonZeroU64) -> bool {
-        self.0 % 本数.get() == 0
+    pub(crate) fn 本数の倍数の番号か(self, 本数: 正の刻みの本数) -> bool {
+        self.0.is_multiple_of(本数.本数())
     }
 
     /// 起動からこの番号の直前までに進めた刻みの本数。最初の刻みが0であるため、番号がそのまま本数になる。
