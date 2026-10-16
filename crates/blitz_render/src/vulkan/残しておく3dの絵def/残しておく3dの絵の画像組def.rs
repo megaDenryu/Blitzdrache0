@@ -21,7 +21,7 @@ pub(crate) struct 残しておく3Dの絵の画像組 {
 }
 
 impl 残しておく3Dの絵の画像組 {
-    pub(super) fn new(色: vk::Image, 深度: 画像とビュー, 有無: 残しておいた絵の有無) -> Self {
+    pub(in crate::vulkan) fn new(色: vk::Image, 深度: 画像とビュー, 有無: 残しておいた絵の有無) -> Self {
         Self { 色, 深度, 有無 }
     }
 
