@@ -22,6 +22,8 @@ mod この刻みで規則が行うことdef;
 mod キツネのプレイヤー;
 #[path = "game/キツネの場所巡り.rs"]
 mod キツネの場所巡り;
+#[path = "game/キツネの場所巡りdef.rs"]
+pub(super) mod キツネの場所巡りdef;
 #[path = "game/ゲーム配線のゲームの規則.rs"]
 mod ゲーム配線のゲームの規則;
 #[path = "game/刻み境界で確定したプレイヤーdef.rs"]
