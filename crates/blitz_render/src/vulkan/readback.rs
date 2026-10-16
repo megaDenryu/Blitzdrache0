@@ -17,6 +17,6 @@ mod 読み戻しバッファ置き場def;
 mod 読み戻し先tests;
 
 pub(crate) use read::読み戻し画像の読み出し元;
-pub(crate) use target::読み戻し対象;
+pub(crate) use target::{読み戻しの転送元Kind, 読み戻し対象, 読み戻す3Dのパスの画像};
 pub(crate) use 読み戻しの書き込み先def::読み戻しの書き込み先;
 pub(crate) use 読み戻しバッファ置き場def::読み戻しバッファ置き場;
