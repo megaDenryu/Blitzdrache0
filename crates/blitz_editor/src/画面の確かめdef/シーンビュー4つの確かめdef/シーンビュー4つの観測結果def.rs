@@ -3,19 +3,19 @@
 //! 失敗を項目ごとの選択肢にするのは、どの約束が破れたかを報告の行で読めるようにし、項目を足す単位が判定を足すときに選択肢を足すだけで済むようにするためである。
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`5章の U5a の行
 
-#[path = "シーンビュー4つの観測結果def/印のフレームErrordef.rs"]
-mod 印のフレームErrordef;
-#[path = "シーンビュー4つの観測結果def/完全な描き方を4つ並べたフレームErrordef.rs"]
-mod 完全な描き方を4つ並べたフレームErrordef;
-#[path = "シーンビュー4つの観測結果def/操作の後のフレームErrordef.rs"]
-mod 操作の後のフレームErrordef;
+#[path = "シーンビュー4つの観測結果def/印のフレームerrordef.rs"]
+mod 印のフレームerrordef;
+#[path = "シーンビュー4つの観測結果def/完全な描き方を4つ並べたフレームerrordef.rs"]
+mod 完全な描き方を4つ並べたフレームerrordef;
+#[path = "シーンビュー4つの観測結果def/操作の後のフレームerrordef.rs"]
+mod 操作の後のフレームerrordef;
 
 use blitz_design::{MValueObject, M不変Data, M観測結果};
 use blitz_render::ウィンドウ寸法;
 
-pub(crate) use 印のフレームErrordef::印のフレームError;
-pub(crate) use 完全な描き方を4つ並べたフレームErrordef::完全な描き方を4つ並べたフレームError;
-pub(crate) use 操作の後のフレームErrordef::操作の後のフレームError;
+pub(crate) use 印のフレームerrordef::印のフレームError;
+pub(crate) use 完全な描き方を4つ並べたフレームerrordef::完全な描き方を4つ並べたフレームError;
+pub(crate) use 操作の後のフレームerrordef::操作の後のフレームError;
 
 /// シーンビュー4つの確かめErrorとは、確かめの項目のどれが破れたかと、その説明のことである。判定するフレームの種類ごとにまとまる項目は、名前の付いた入れ子の失敗(印のフレーム・完全な描き方を4つ並べたフレーム・操作の後のフレーム)に持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
