@@ -11,6 +11,7 @@ use super::contract::{ゲーム用高さ場, 刻み入力, 刻み結果, 読込�
 use super::game::キツネの場所巡りdef::キツネの場所巡り;
 use super::game::終了を決める刻みの番号;
 use super::世界実行;
+use super::世界実行の入口;
 use crate::app::固定刻みの番号;
 use crate::cli::{ゲーム操作の出どころ, 起動モード};
 use crate::input::刻みごとの操作入力;
