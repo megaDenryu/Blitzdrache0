@@ -85,15 +85,15 @@ impl 型ごとの個体構成要素置き場Map {
     }
 }
 
-fn to指定した型の個体構成要素置き場<T: 個体構成要素>(型を消した: &dyn std::any::Any) -> &個体構成要素置き場<T> {
-    let Some(置き場) = 型を消した.downcast_ref::<個体構成要素置き場<T>>() else {
+fn to指定した型の個体構成要素置き場<T: 個体構成要素>(型の確認用の参照: &dyn std::any::Any) -> &個体構成要素置き場<T> {
+    let Some(置き場) = 型の確認用の参照.downcast_ref::<個体構成要素置き場<T>>() else {
         panic!("索引が指す列の添字に型{}置き場が無い(列の添字は登録時に決まり以後変わらない)", std::any::type_name::<T>())
     };
     置き場
 }
 
-fn to指定した型の個体構成要素置き場mut<T: 個体構成要素>(型を消した: &mut dyn std::any::Any) -> &mut 個体構成要素置き場<T> {
-    let Some(置き場) = 型を消した.downcast_mut::<個体構成要素置き場<T>>() else {
+fn to指定した型の個体構成要素置き場mut<T: 個体構成要素>(型の確認用の参照: &mut dyn std::any::Any) -> &mut 個体構成要素置き場<T> {
+    let Some(置き場) = 型の確認用の参照.downcast_mut::<個体構成要素置き場<T>>() else {
         panic!("索引が指す列の添字に型{}置き場が無い(列の添字は登録時に決まり以後変わらない)", std::any::type_name::<T>())
     };
     置き場
