@@ -15,7 +15,7 @@ use super::キツネの場所巡り::読込時の向き::世界での向きを�
 use crate::世界実行def::個体の識別子::エンティティID;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(in crate::世界実行def) struct 刻み境界で確定したプレイヤー {
+pub(crate) struct 刻み境界で確定したプレイヤー {
     エンティティid: エンティティID,
     大域位置: 大域ワールド位置,
     読込時の向きから回す角: 読込時の向きから天頂軸まわりに回す角,
