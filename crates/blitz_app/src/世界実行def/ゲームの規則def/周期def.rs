@@ -3,9 +3,8 @@
 //! 間隔の倍数の刻みで(番号0の刻みを含む。起動直後の刻みでは全部の周期が回る)、宣言の並びの順に`step周期`を呼ぶ。
 //! 同じ刻みで複数の周期が重なったときの順は宣言の並びの順である。処理の中に`番号 % N`のような周期の判定を書かないため、
 //! 判定はこの型と固定刻みの番号の口だけが持つ。
+//! 周期の宣言と周期の間隔を作る関数は、宣言を作るゲームが今は試験のゲームだけであるため、試験のビルドにだけ置く。
 //! 参照: `_doc/設計/ゲームの実行の形の作り直しの実装の設計.md`「この刻み・物理の境目・周期・描画への供給」。
-
-use std::num::NonZeroU64;
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -25,11 +24,14 @@ pub(crate) struct 周期の宣言<周期> {
 
 impl<周期: Copy> M不変Data for 周期の宣言<周期> {}
 
+#[cfg(test)]
 impl<周期: Copy> 周期の宣言<周期> {
     pub(crate) const fn new(周期: 周期, 間隔: 周期の間隔) -> Self {
         Self { 周期, 間隔 }
     }
+}
 
+impl<周期: Copy> 周期の宣言<周期> {
     pub(in crate::世界実行def) fn 周期(&self) -> 周期 {
         self.周期
     }
@@ -47,10 +49,11 @@ pub(crate) struct 周期の間隔(正の刻みの本数);
 impl M不変Data for 周期の間隔 {}
 impl MValueObject for 周期の間隔 {}
 
+#[cfg(test)]
 impl 周期の間隔 {
     /// 宣言の並びの定数を組むために`const`で作る。0刻みを渡したら宣言の誤りであり、定数の評価で止める。
     pub(crate) const fn from刻みの本数(本数: u64) -> Self {
-        match NonZeroU64::new(本数) {
+        match std::num::NonZeroU64::new(本数) {
             Some(本数) => Self(正の刻みの本数::new(本数)),
             None => panic!("周期の間隔に0刻みを渡した(何刻みに1回回すかは1以上である)"),
         }

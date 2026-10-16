@@ -21,7 +21,9 @@ mod 物理の境目;
 
 pub(crate) use この刻みdef::この刻み;
 pub(crate) use ゲームの描画への供給def::ゲームの描画への供給;
-pub(crate) use 周期def::{ゲームの周期, 周期の宣言, 周期の間隔, 周期を持たないKind};
+pub(crate) use 周期def::{ゲームの周期, 周期を持たないKind};
+#[cfg(test)]
+pub(crate) use 周期def::{周期の宣言, 周期の間隔};
 pub(crate) use 物理の前の結果def::物理の前の結果;
 pub(crate) use 物理の境目::{固定刻みの物理, 物理の結果, 物理への要求List};
 

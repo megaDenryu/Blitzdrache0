@@ -98,6 +98,9 @@ mod 観測の記録;
 #[cfg(test)]
 #[path = "世界実行def/遊ばない起動tests.rs"]
 mod 遊ばない起動tests;
+#[cfg(test)]
+#[path = "世界実行def/遊ばない起動test準備.rs"]
+mod 遊ばない起動test準備;
 #[path = "世界実行def/遊ばない起動の世界実行def.rs"]
 mod 遊ばない起動の世界実行def;
 #[path = "世界実行def/高さ場.rs"]
