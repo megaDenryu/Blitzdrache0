@@ -3,11 +3,13 @@
 //! 送信の局面と分けるのは、ここから先の失敗がGPUへコマンドを渡した後に起きるためであり、呼び出し元の後始末が変わる。
 //! 全ウインドウのスワップチェーンを1回の提示の呼び出しへ並べ、スワップチェーンごとの結果を読む。スワップチェーンの陳腐化(`ERROR_OUT_OF_DATE_KHR`)を、そのスワップチェーンの提示劣化へ畳むのもこの工程が持つ。
 //! 1つのウインドウが陳腐化しても、ほかのウインドウの提示は成る。
+//! 画像が1枚のフレーム(ゲームのすべてのフレーム)は、並びを確保せずスタックの1要素の配列で提示し、スワップチェーンごとの結果の配列も渡さない。
+//! スワップチェーンが1つなら、提示の呼び出しの結果がそのスワップチェーンの結果そのものであるためである。
 
 use ash::vk;
 
 use super::types::読み戻しの待機;
-use super::送信と提示の材料def::送信と提示の材料;
+use super::送信と提示の材料def::{提示する画像, 送信と提示の材料};
 use super::送信後の結末def::送信後の結末;
 
 pub(super) fn 待って提示する(device: &ash::Device, queue: vk::Queue, 材料: &送信と提示の材料<'_>, 読み戻しの待機: 読み戻しの待機) -> 送信後の結末 {
@@ -18,24 +20,55 @@ pub(super) fn 待って提示する(device: &ash::Device, queue: vk::Queue, 材�
             return 送信後の結末::送信後に失敗(誤り.into());
         }
     }
-    let スワップチェーン一覧: Vec<vk::SwapchainKHR> = 材料.画像一覧.iter().map(|画像| 画像.swapchain).collect();
-    let 画像添字一覧: Vec<u32> = 材料.画像一覧.iter().map(|画像| 画像.画像添字.gpu境界用u32()).collect();
-    let 提示待機セマフォ一覧: Vec<vk::Semaphore> = 材料.画像一覧.iter().map(|画像| 画像.提示セマフォ).collect();
-    let 提示id一覧: Vec<u64> = 材料.画像一覧.iter().map(|画像| 画像.提示id.unwrap_or(0)).collect();
-    let mut 結果一覧 = vec![vk::Result::SUCCESS; 材料.画像一覧.len()];
+    match 材料.画像一覧 {
+        [画像] => 画像1枚を提示する(材料.loader, queue, 画像),
+        画像一覧 => 並べて提示する(材料.loader, queue, 画像一覧),
+    }
+}
+
+/// 1枚の画像を、1要素の配列で提示する。劣化と陳腐化は提示劣化に畳み、それ以外の失敗はフレームの失敗にする。
+fn 画像1枚を提示する(loader: &ash::khr::swapchain::Device, queue: vk::Queue, 画像: &提示する画像) -> 送信後の結末 {
+    let スワップチェーン一覧 = [画像.swapchain];
+    let 画像添字一覧 = [画像.画像添字.gpu境界用u32()];
+    let 提示待機セマフォ一覧 = [画像.提示セマフォ];
+    let 基本情報 = vk::PresentInfoKHR::default().wait_semaphores(&提示待機セマフォ一覧).swapchains(&スワップチェーン一覧).image_indices(&画像添字一覧);
+    let 呼び出しの結果 = match 画像.提示id {
+        Some(識別子) => {
+            let 提示id一覧 = [識別子];
+            let mut 提示id情報 = vk::PresentIdKHR::default().present_ids(&提示id一覧);
+            // 安全性: 提示セマフォはこの送信のsignal対象で、GPU側の描画完了後にシグナルされる。連結した提示ID情報とID配列はこの呼び出しの間スタック上で生存する。
+            unsafe { loader.queue_present(queue, &基本情報.push_next(&mut 提示id情報)) }
+        }
+        // 安全性: 提示セマフォはこの送信のsignal対象で、GPU側の描画完了後にシグナルされる。
+        None => unsafe { loader.queue_present(queue, &基本情報) },
+    };
+    match 呼び出しの結果 {
+        Ok(劣化) => 送信後の結末::提示まで成功 { 提示劣化一覧: vec![劣化] },
+        Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => 送信後の結末::提示まで成功 { 提示劣化一覧: vec![true] },
+        Err(誤り) => 送信後の結末::送信後に失敗(誤り.into()),
+    }
+}
+
+/// 2枚以上の画像を1回の提示の呼び出しへ並べ、スワップチェーンごとの結果を読む。
+fn 並べて提示する(loader: &ash::khr::swapchain::Device, queue: vk::Queue, 画像一覧: &[提示する画像]) -> 送信後の結末 {
+    let スワップチェーン一覧: Vec<vk::SwapchainKHR> = 画像一覧.iter().map(|画像| 画像.swapchain).collect();
+    let 画像添字一覧: Vec<u32> = 画像一覧.iter().map(|画像| 画像.画像添字.gpu境界用u32()).collect();
+    let 提示待機セマフォ一覧: Vec<vk::Semaphore> = 画像一覧.iter().map(|画像| 画像.提示セマフォ).collect();
+    let 提示id一覧: Vec<u64> = 画像一覧.iter().map(|画像| 画像.提示id.unwrap_or(0)).collect();
+    let mut 結果一覧 = vec![vk::Result::SUCCESS; 画像一覧.len()];
     let 基本情報 = vk::PresentInfoKHR::default()
         .wait_semaphores(&提示待機セマフォ一覧)
         .swapchains(&スワップチェーン一覧)
         .image_indices(&画像添字一覧)
         .results(&mut 結果一覧);
     // IDを付けるのは実表示時刻を計測しているときだけである。IDを付けない経路では連結自体を行わない。0のIDはそのスワップチェーンへIDを付けないことを表す。
-    let 呼び出しの結果 = if 材料.画像一覧.iter().any(|画像| 画像.提示id.is_some()) {
+    let 呼び出しの結果 = if 画像一覧.iter().any(|画像| 画像.提示id.is_some()) {
         let mut 提示id情報 = vk::PresentIdKHR::default().present_ids(&提示id一覧);
         // 安全性: 提示セマフォはこの送信のsignal対象で、GPU側の描画完了後にシグナルされる。連結した提示ID情報とID配列はこの呼び出しの間スタック上で生存する。
-        unsafe { 材料.loader.queue_present(queue, &基本情報.push_next(&mut 提示id情報)) }
+        unsafe { loader.queue_present(queue, &基本情報.push_next(&mut 提示id情報)) }
     } else {
         // 安全性: 提示セマフォはこの送信のsignal対象で、GPU側の描画完了後にシグナルされる。
-        unsafe { 材料.loader.queue_present(queue, &基本情報) }
+        unsafe { loader.queue_present(queue, &基本情報) }
     };
     結末を読む(呼び出しの結果, &結果一覧)
 }
