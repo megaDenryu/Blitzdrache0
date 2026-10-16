@@ -38,7 +38,7 @@ use blitz_engine::{ストリーミングメモリ量, ストリーミング調�
 pub(in crate::app) use build::try_ストリーミング配線を構築する;
 pub(crate) use measurement::ストリーミング要約;
 pub(in crate::app) use presence::ストリーミングの有無;
-pub(in crate::app) use 中心の既定の取り方def::ストリーミングの中心の既定の取り方;
+pub(in crate::app) use 中心の既定の取り方def::ストリーミングの中心の既定の取り方Kind;
 
 pub(super) struct ストリーミング配線 {
     調停: ストリーミング調停,

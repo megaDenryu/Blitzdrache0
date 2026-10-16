@@ -2,8 +2,12 @@
 //! 物理世界を固定刻みへつなぐ(Issue #43)ときに、この型の中身と`物理への要求`の選択肢と`物理の結果`の中身を書き換える。
 //! 参照: `_doc/設計/ゲームの実行の形の作り直しの実装の設計.md`「この刻み・物理の境目・周期・描画への供給」。
 
-use super::物理の結果def::物理の結果;
-use super::物理への要求Listdef::物理への要求List;
+#[path = "固定刻みの物理def/物理の結果def.rs"]
+mod 物理の結果def;
+
+pub(crate) use 物理の結果def::物理の結果;
+
+use super::物理への要求listdef::物理への要求List;
 
 pub(crate) struct 固定刻みの物理 {}
 

@@ -39,7 +39,7 @@ impl<'世界> ゲームへの刻み入力<'世界> {
     }
 
     /// 胴体の移動の状態遷移に渡す、この刻みの長さと前へ進む向きの方位角の組。2つのゲームが同じ組み立てを共有する。
-    pub(in crate::世界実行def) fn to胴体の移動の状態遷移Parameter(&self) -> 胴体の移動の状態遷移Parameter {
+    pub(in crate::世界実行def) fn to胴体の移動の状態遷移parameter(&self) -> 胴体の移動の状態遷移Parameter {
         胴体の移動の状態遷移Parameter::new(self.刻みの長さ, self.入力.前へ進む向きの方位角())
     }
 

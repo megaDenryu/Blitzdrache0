@@ -12,28 +12,25 @@
 mod ゲームの描画への供給def;
 #[path = "ゲームの規則def/ゲームへの刻み入力def.rs"]
 mod ゲームへの刻み入力def;
-#[path = "ゲームの規則def/固定刻みの物理def.rs"]
-mod 固定刻みの物理def;
 #[path = "ゲームの規則def/周期def.rs"]
 mod 周期def;
+#[path = "ゲームの規則def/固定刻みの物理def.rs"]
+mod 固定刻みの物理def;
 #[path = "ゲームの規則def/物理の前の結果def.rs"]
 mod 物理の前の結果def;
-#[path = "ゲームの規則def/物理の結果def.rs"]
-mod 物理の結果def;
-#[path = "ゲームの規則def/物理への要求Listdef.rs"]
-mod 物理への要求Listdef;
 #[path = "ゲームの規則def/物理への要求def.rs"]
 mod 物理への要求def;
+#[path = "ゲームの規則def/物理への要求listdef.rs"]
+mod 物理への要求listdef;
 
 pub(crate) use ゲームの描画への供給def::ゲームの描画への供給;
 pub(crate) use ゲームへの刻み入力def::ゲームへの刻み入力;
 pub(crate) use 周期def::{ゲームの周期, 周期を持たないKind};
 #[cfg(test)]
 pub(crate) use 周期def::{周期の宣言, 周期の間隔};
+pub(crate) use 固定刻みの物理def::{固定刻みの物理, 物理の結果};
 pub(crate) use 物理の前の結果def::物理の前の結果;
-pub(crate) use 固定刻みの物理def::固定刻みの物理;
-pub(crate) use 物理の結果def::物理の結果;
-pub(crate) use 物理への要求Listdef::物理への要求List;
+pub(crate) use 物理への要求listdef::物理への要求List;
 
 use blitz_engine::高さ場::高さ場の読み口;
 
