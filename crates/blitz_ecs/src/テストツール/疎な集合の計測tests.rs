@@ -2,7 +2,8 @@
 //! 開発者はC:/devs/Blitzdrache0で `cargo test -p blitz_ecs --release -- --ignored --nocapture` を実行する。
 
 use super::疎な集合の計測::疎な集合の計測の項目Kind;
-use super::疎な集合の計測::計測の世界test準備::{位置を持つ世界を用意する, 小さな状態を1つ飛ばしで予約する};
+use super::疎な集合の計測::計測の世界test準備::小さな状態を1つ飛ばしで予約する;
+use super::見本の世界test準備::位置を持つ世界を用意する;
 
 const 計測する個体数LIST: [u32; 2] = [10_000, 100_000];
 const 占有量を仮定する型の数: usize = 37;

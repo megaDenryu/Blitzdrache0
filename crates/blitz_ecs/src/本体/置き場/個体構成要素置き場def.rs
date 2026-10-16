@@ -22,7 +22,8 @@ use std::mem::size_of;
 
 use crate::本体::個体の識別と生存::ゲーム世界の実行時個体ID;
 use crate::本体::個体構成要素;
-pub use error::個体構成要素の追加Error;
+use crate::本体::問い合わせ::実行時個体IDの昇順の走査;
+use error::個体構成要素の追加Error;
 use 疎な集合の索引def::疎な集合の索引;
 
 /// 型Tの個体構成要素を実行時個体IDに対応付けて持つ疎な集合。
@@ -41,7 +42,7 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
     }
 
     /// 個体へ値を追加する。その個体が既にこの型を持っていれば拒む(契約11)。
-    pub(crate) fn try_追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の追加Error> {
+    pub(in crate::本体) fn try_追加する(&mut self, 個体: ゲーム世界の実行時個体ID, 値: T) -> Result<(), 個体構成要素の追加Error> {
         let Some(位置) = self.索引.追加する(個体) else {
             return Err(個体構成要素の追加Error::既に同じ型を持っている {
                 個体, 型の名前: std::any::type_name::<T>()
@@ -65,7 +66,7 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
     }
 
     /// 個体の値を取り除いて返す。索引が密な列の末尾を空いた位置へ動かしたなら、値の列も同じ入れ替えをする。
-    pub(crate) fn 取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<T> {
+    pub(in crate::本体) fn 取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<T> {
         let 位置 = self.索引.取り除く(個体)?;
         Some(self.密な値list.swap_remove(位置))
     }
@@ -81,18 +82,18 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
     }
 
     /// 全個体と値をIDの昇順で貸す。反映途中の並びの崩れはpanicで止める。
-    pub fn iter実行時個体idの昇順(&self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)> {
+    pub fn iter実行時個体idの昇順(&self) -> 実行時個体IDの昇順の走査<impl Iterator<Item = (ゲーム世界の実行時個体ID, &T)>> {
         self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
-        self.索引.密な個体list().iter().copied().zip(self.密な値list.iter())
+        実行時個体IDの昇順の走査::from昇順に並んだ走査(self.索引.密な個体list().iter().copied().zip(self.密な値list.iter()))
     }
 
     /// 全個体と可変の値をIDの昇順で貸す。
-    pub fn iter実行時個体idの昇順mut(&mut self) -> impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)> {
+    pub fn iter実行時個体idの昇順mut(&mut self) -> 実行時個体IDの昇順の走査<impl Iterator<Item = (ゲーム世界の実行時個体ID, &mut T)>> {
         self.索引.並びが崩れていないことを確かめる(std::any::type_name::<T>());
-        self.索引.密な個体list().iter().copied().zip(self.密な値list.iter_mut())
+        実行時個体IDの昇順の走査::from昇順に並んだ走査(self.索引.密な個体list().iter().copied().zip(self.密な値list.iter_mut()))
     }
 
-    pub(crate) fn 密な列を添字の昇順へ並べ直す(&mut self) {
+    pub(in crate::本体) fn 密な列を添字の昇順へ並べ直す(&mut self) {
         if let Some(順列) = self.索引.添字の昇順へ並べ直す() {
             順列.apply列(&mut self.密な値list);
         }

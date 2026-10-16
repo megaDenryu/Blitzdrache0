@@ -12,23 +12,23 @@ pub struct 構造変更の反映の結果 {
 }
 
 impl 構造変更の反映の結果 {
-    pub(crate) fn 生成を数える(&mut self) {
+    pub(super) fn 生成を数える(&mut self) {
         self.反映した生成の件数 += 1;
     }
 
-    pub(crate) fn 追加を数える(&mut self) {
+    pub(super) fn 追加を数える(&mut self) {
         self.反映した追加の件数 += 1;
     }
 
-    pub(crate) fn 削除を数える(&mut self) {
+    pub(super) fn 削除を数える(&mut self) {
         self.反映した削除の件数 += 1;
     }
 
-    pub(crate) fn 破棄を数える(&mut self) {
+    pub(super) fn 破棄を数える(&mut self) {
         self.反映した破棄の件数 += 1;
     }
 
-    pub(crate) fn 捨てたものを数える(&mut self) {
+    pub(super) fn 捨てたものを数える(&mut self) {
         self.捨てた件数 += 1;
     }
 

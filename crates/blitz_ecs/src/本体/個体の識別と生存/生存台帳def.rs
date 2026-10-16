@@ -21,9 +21,11 @@ pub struct 生存台帳 {
 }
 
 impl 生存台帳 {
-    /// 置き場の組と手で書いた見本の世界が、最初の生存台帳を作るためだけの入口。
+    /// 置き場の組のマクロと手で書いた見本の世界が、最初の生存台帳を作るためだけの入口。
+    // 注意: `Default` を付けないのは、利用者が台帳を新しい台帳へ黙って入れ替え、同じ世代のIDを再発行させる経路を開けないためである。
     #[doc(hidden)]
-    pub fn 置き場の組のために作る() -> Self {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
         Self {
             スロットlist: Vec::new(),
             空きスロットの添字list: Vec::new(),
@@ -31,7 +33,7 @@ impl 生存台帳 {
         }
     }
 
-    pub(crate) fn 実行時個体idを発行する(&mut self) -> ゲーム世界の実行時個体ID {
+    pub(in crate::本体) fn 実行時個体idを発行する(&mut self) -> ゲーム世界の実行時個体ID {
         let Some(添字) = self.空きスロットの添字list.pop() else {
             return self.スロットを1つ増やして発行する();
         };
@@ -42,7 +44,7 @@ impl 生存台帳 {
         ゲーム世界の実行時個体ID::new(添字, スロット.世代())
     }
 
-    pub(crate) fn try_個体を反映済みにする(&mut self, 個体: ゲーム世界の実行時個体ID) -> Result<(), 生存台帳の書き換えError> {
+    pub(in crate::本体) fn try_個体を反映済みにする(&mut self, 個体: ゲーム世界の実行時個体ID) -> Result<(), 生存台帳の書き換えError> {
         let Some(スロット) = self.find世代が一致するスロットmut(個体) else {
             return Err(生存台帳の書き換えError::失効した個体を反映済みにしようとした(個体));
         };
@@ -55,7 +57,7 @@ impl 生存台帳 {
         Ok(())
     }
 
-    pub(crate) fn try_個体を破棄する(&mut self, 個体: ゲーム世界の実行時個体ID) -> Result<(), 生存台帳の書き換えError> {
+    pub(in crate::本体) fn try_個体を破棄する(&mut self, 個体: ゲーム世界の実行時個体ID) -> Result<(), 生存台帳の書き換えError> {
         let Some(スロット) = self.find世代が一致するスロットmut(個体) else {
             return Err(生存台帳の書き換えError::失効した個体を破棄しようとした(個体));
         };
