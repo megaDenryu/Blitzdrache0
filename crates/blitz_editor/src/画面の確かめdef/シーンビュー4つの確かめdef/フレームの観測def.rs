@@ -35,6 +35,8 @@ pub(super) mod カメラの様子test準備;
 #[path = "フレームの観測def/シーンビューの配線test準備.rs"]
 pub(super) mod シーンビューの配線test準備;
 
+use blitz_display::表示の据え付けdef::UIを描いた範囲;
+
 use super::super::提示画像の画素の判定::画素を読める提示画像;
 
 pub(crate) use シーンビューのカメラの様子def::シーンビューのカメラの様子;
@@ -73,6 +75,14 @@ impl<'画像> シーンビュー4つのフレームの観測結果<'画像> {
             提示画像: 読み戻した提示画像の観測::new(提示画像),
             描画資源の数,
             パス別gpu時間: パス別gpu時間の観測::default(),
+        }
+    }
+
+    /// 読み戻した提示画像の上にUIを描いた範囲を置き換えた値。エディターから組むときは、その描画のUIの実行が描いた範囲で置き換える。
+    pub(crate) fn withuiを描いた範囲(self, 範囲: UIを描いた範囲) -> Self {
+        Self {
+            提示画像: self.提示画像.withuiを描いた範囲(範囲),
+            ..self
         }
     }
 

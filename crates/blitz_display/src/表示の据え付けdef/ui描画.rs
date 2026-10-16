@@ -3,6 +3,8 @@
 
 #[path = "ui描画/uiの描画成果def.rs"]
 mod uiの描画成果def;
+#[path = "ui描画/uiを描いた範囲def.rs"]
+mod uiを描いた範囲def;
 #[path = "ui描画/uiイベントの応答def.rs"]
 mod uiイベントの応答def;
 #[path = "ui描画/uiテクスチャの更新def.rs"]
@@ -49,6 +51,8 @@ mod 論理座標の実数def;
 mod 論理座標の矩形def;
 
 pub use uiの描画成果def::UIの描画成果;
+pub use uiを描いた範囲def::UIを描いた範囲;
+use uiを描いた範囲def::図形が描く論理座標の矩形;
 pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
 pub use ui入力の扱いdef::UI入力の扱い;

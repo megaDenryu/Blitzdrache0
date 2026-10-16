@@ -5,6 +5,7 @@
 use super::super::{再描画の要求, 画面の応答, 画面の描画Error};
 use super::ui描画の変換の成果def::UI描画の変換の成果;
 use super::テクスチャミラーdef::テクスチャミラー;
+use super::図形が描く論理座標の矩形;
 use super::図形一覧の描画データへの変換;
 use super::点あたり画素数;
 
@@ -56,12 +57,14 @@ impl UI描画の変換器 {
                 Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
             }
         }
+        let uiを描いた矩形 = 図形が描く論理座標の矩形(&出力.shapes);
         let (ui描画データ, 倍率) = self.図形を描画データにする(出力.shapes, 出力.pixels_per_point);
         Ok(UI描画の変換の成果 {
             osへの出力: 出力.platform_output,
             テクスチャの更新一覧,
             ui描画データ,
             点あたり画素数: 倍率,
+            uiを描いた矩形,
             再描画の要求,
             画面の応答: 応答,
         })
