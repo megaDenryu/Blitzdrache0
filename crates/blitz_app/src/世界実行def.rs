@@ -76,6 +76,10 @@ mod 固定刻みの処理位置def;
 mod 固定刻みの処理位置tests;
 #[path = "世界実行def/地面の高さ.rs"]
 mod 地面の高さ;
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+#[path = "世界実行def/振る舞いの写し取りtests.rs"]
+mod 振る舞いの写し取りtests;
 #[path = "世界実行def/観測の記録.rs"]
 mod 観測の記録;
 #[cfg(test)]
