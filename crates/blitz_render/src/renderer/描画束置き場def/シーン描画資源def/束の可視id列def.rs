@@ -62,10 +62,6 @@ impl 束の可視ID列 {
         }
     }
 
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn 束id(&self) -> 描画束ID {
-        self.束id
-    }
-
     /// この可視ID列が、今の束の並びのその束のために作ったものか。束が差し替わっていれば作り直す。
     pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn 束のために作ったか(&self, 束: &チャンク描画資源) -> bool {
         self.束id == 束.id() && self.束の版 == 束.版()
