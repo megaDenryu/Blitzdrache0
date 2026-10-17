@@ -14,7 +14,7 @@ pub struct 動物の配置情報置き場<'ファイル>(&'ファイル 世界�
 
 impl 動物の配置情報置き場<'_> {
     // 動物のコマンドを今のファイルで確かめ、通れば世界のファイルのコマンドにして返す。
-    fn try_確かめた世界のファイルCommandを作る(&self, コマンド: 動物Command) -> Result<世界のファイルCommand, 世界のファイルのコマンドの確認Error> {
+    fn try_確かめた世界のファイルのコマンドを作る(&self, コマンド: 動物Command) -> Result<世界のファイルCommand, 世界のファイルのコマンドの確認Error> {
         確かめた動物のコマンド::checkコマンドを適用できる(&コマンド, self.0.区画割り(), self.0.動物())?;
         Ok(コマンド.into())
     }
@@ -43,10 +43,10 @@ impl<'ファイル> 配置情報置き場<'ファイル> for 動物の配置情�
     fn try_transformを置き換えるコマンドを作る(
         &self, 識別子: &動物の識別子, transform: 配置情報のTransform<三次元の回転, 軸ごとの大きさ>
     ) -> Result<世界のファイルCommand, 世界のファイルのコマンドの確認Error> {
-        self.try_確かめた世界のファイルCommandを作る(動物Command::Transformを置き換える { 識別子: 識別子.clone(), transform })
+        self.try_確かめた世界のファイルのコマンドを作る(動物Command::Transformを置き換える { 識別子: 識別子.clone(), transform })
     }
 
     fn try_名前を置き換えるコマンドを作る(&self, 識別子: &動物の識別子, 名前: 画面に出す名前) -> Result<世界のファイルCommand, 世界のファイルのコマンドの確認Error> {
-        self.try_確かめた世界のファイルCommandを作る(動物Command::名前を置き換える { 識別子: 識別子.clone(), 名前 })
+        self.try_確かめた世界のファイルのコマンドを作る(動物Command::名前を置き換える { 識別子: 識別子.clone(), 名前 })
     }
 }

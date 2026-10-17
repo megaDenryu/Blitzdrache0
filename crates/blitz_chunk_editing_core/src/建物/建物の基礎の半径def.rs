@@ -63,16 +63,16 @@ impl 建物の基礎の半径 {
         let 長さ = try_to単精度の無次元量(数.値())
             .map(メートル::new)
             .map_err(|_| 建物の確認Error::基礎半径が正の有限値でない)
-            .map_err(建物の確認Errorを配置情報のコマンドの生成Errorへ変える)?;
+            .map_err(建物の確認errorを配置情報のコマンドの生成errorへ変える)?;
         let 新しい = match 変更.識別子() {
             建物の固有の欄::基礎半径 => Self::try_from基礎半径(長さ).and_then(|基礎| 基礎.try_withなじみ半径(self.なじみ半径)),
             建物の固有の欄::なじみ半径 => self.try_withなじみ半径(長さ),
         };
-        新しい.map_err(建物の確認Errorを配置情報のコマンドの生成Errorへ変える)
+        新しい.map_err(建物の確認errorを配置情報のコマンドの生成errorへ変える)
     }
 }
 
 // 建物の確認Errorを、配置情報のコマンドの生成Errorにする。
-fn 建物の確認Errorを配置情報のコマンドの生成Errorへ変える(理由: 建物の確認Error) -> 配置情報のコマンドの生成Error {
+fn 建物の確認errorを配置情報のコマンドの生成errorへ変える(理由: 建物の確認Error) -> 配置情報のコマンドの生成Error {
     世界のファイルのコマンドの確認Error::from(理由).into()
 }

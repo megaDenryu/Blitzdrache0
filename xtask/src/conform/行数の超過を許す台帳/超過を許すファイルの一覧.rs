@@ -97,6 +97,8 @@ pub(super) const 宣言的データリテラルの一覧: [超過を許すファ
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_chunk_editing_view/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_editor_view/src/lib.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_chunk_editing_core/src/lib.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_editor_core/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/sky.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/vulkan.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/クラスタ多光源.rs"),

@@ -4,6 +4,7 @@
 
 use std::f32::consts::TAU;
 
+use blitz_editor_core::編集できるファイル;
 use blitz_math::{メートル, ラジアン, 大域メートル};
 
 use super::建物test準備::{applyコマンド, 世界の位置, 元へ戻る, 家のチャンクの北西の角, 家を置いたファイル};
