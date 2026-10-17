@@ -25,6 +25,10 @@ mod 動物の区画の内容def;
 mod 動物の区画の読み込みerrordef;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
+#[path = "保存の形def/区画の内容の版def.rs"]
+mod 区画の内容の版def;
+#[path = "保存の形def/区画の外枠def.rs"]
+mod 区画の外枠def;
 #[path = "保存の形def/区画の種類def.rs"]
 mod 区画の種類def;
 #[path = "保存の形def/建物の区画の内容def.rs"]
