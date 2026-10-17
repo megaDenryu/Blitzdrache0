@@ -40,6 +40,13 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
         Ok(f32::from_le_bytes(self.try_固定の長さを読む()?))
     }
 
+    // u16 のバイト数と UTF-8 のバイト列を読む。バイト列が UTF-8 でなければ無い。
+    pub(super) fn try_文字列を読む(&mut self) -> Result<Option<String>, 世界のファイルの読み込みError> {
+        let 長さ = u16::from_le_bytes(self.try_固定の長さを読む()?);
+        let バイト列 = (0..長さ).map(|_| self.try_固定の長さを読む::<1>().map(|[バイト]| バイト)).collect::<Result<Vec<u8>, _>>()?;
+        Ok(String::from_utf8(バイト列).ok())
+    }
+
     // 先頭のチャンク座標を読み、区画割りの範囲にする。区画割りの外の座標は読めない理由を返す。
     pub(super) fn try_範囲を読む(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルの読み込みError> {
         let 東西の番号 = i32::from_le_bytes(self.try_固定の長さを読む()?);
@@ -70,6 +77,14 @@ pub(super) fn チャンクの区画の内容を書き始める(範囲: &チャ�
     let 座標 = 範囲.チャンク座標();
     let mut バイト列 = 座標.東西の番号().to_le_bytes().to_vec();
     バイト列.extend(座標.南北の番号().to_le_bytes());
+    バイト列
+}
+
+// 文字列を区画へ書くバイト列。u16 のバイト数の後に UTF-8 のバイト列を並べる。
+pub(super) fn 文字列のバイト列(文字列: &str) -> Vec<u8> {
+    let 長さ = u16::try_from(文字列.len()).unwrap_or_else(|_| panic!("区画に書く文字列のバイト数が u16 に収まるという不変条件が破られた: {文字列}"));
+    let mut バイト列 = 長さ.to_le_bytes().to_vec();
+    バイト列.extend(文字列.as_bytes());
     バイト列
 }
 

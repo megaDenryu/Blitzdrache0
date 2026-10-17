@@ -45,6 +45,11 @@ impl M不変Data for 選んでいる建物の有無 {}
 impl MValueObject for 選んでいる建物の有無 {}
 
 impl 選んでいる建物の有無 {
+    /// 選んでいる建物の識別子(建物を選んでいなければ無い)から作る。
+    pub fn from選んでいる建物の識別子(識別子: Option<&建物の識別子>) -> Self {
+        識別子.map_or(Self::選んでいない, |識別子| Self::選んでいる(識別子.clone()))
+    }
+
     /// 選んでいる建物の識別子。建物を選んでいなければ無い。
     pub fn 選んでいる建物の識別子(&self) -> Option<&建物の識別子> {
         match self {

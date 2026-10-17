@@ -16,6 +16,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "インスペクターの欄def.rs"]
+mod インスペクターの欄def;
 #[path = "エディターの利用者ごとの設定のパスの宣言.rs"]
 mod エディターの利用者ごとの設定のパスの宣言;
 #[path = "コマンドの列をファイルへ適用する工程.rs"]
@@ -62,6 +64,16 @@ mod 検査できるファイルdef;
 mod 検査の指摘def;
 #[path = "検査の結果def.rs"]
 mod 検査の結果def;
+#[path = "欄の値def.rs"]
+mod 欄の値def;
+#[path = "欄の変更def.rs"]
+mod 欄の変更def;
+#[path = "欄の数値def.rs"]
+mod 欄の数値def;
+#[path = "欄の書き換えの可否def.rs"]
+mod 欄の書き換えの可否def;
+#[path = "欄の見出しdef.rs"]
+mod 欄の見出しdef;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
 #[cfg(test)]
@@ -82,6 +94,7 @@ mod 開いている編集ファイルの識別子の発行元def;
 #[path = "開けない理由def.rs"]
 mod 開けない理由def;
 
+pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターの利用者ごとの設定のパスの宣言::{エディターの利用者ごとの設定のパス, エディターの設定のディレクトリのパス};
 pub use ファイルの拡張子def::ファイルの拡張子;
 pub use 保存した時点def::保存した時点;
@@ -99,6 +112,11 @@ pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
 pub use 検査の結果def::検査の観測結果;
+pub use 欄の値def::欄の値;
+pub use 欄の変更def::欄の変更;
+pub use 欄の数値def::{欄の数値, 欄の数値の置き換えError};
+pub use 欄の書き換えの可否def::欄の書き換えの可否;
+pub use 欄の見出しdef::欄の見出し;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;

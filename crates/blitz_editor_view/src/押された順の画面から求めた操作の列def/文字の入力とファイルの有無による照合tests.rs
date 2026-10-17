@@ -16,7 +16,7 @@ fn 打っている最中はctrlを伴う近道だけを当てほかのキーを�
 
 #[test]
 fn 打っていないあいだは視点を動かすキーと数字キーを部品へ残さない() {
-    let (操作, 残り) = 開いていて打っていない(vec![押した(Modifiers::NONE, Key::W), 押した(Modifiers::SHIFT, Key::ArrowLeft), 押した(Modifiers::NONE, Key::Num9), 押した(Modifiers::NONE, Key::X)]);
+    let (操作, 残り) = 開いていて打っていない(vec![押した(Modifiers::NONE, Key::W), 押した(Modifiers::SHIFT, Key::ArrowLeft), 押した(Modifiers::NONE, Key::Num9), 押した(Modifiers::NONE, Key::B)]);
     assert_eq!(操作, Vec::new());
     assert_eq!(残り, 1, "視点を動かすキーと数字キーだけを消し、ほかのキーは残す");
 }

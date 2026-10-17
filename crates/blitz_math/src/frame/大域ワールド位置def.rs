@@ -90,4 +90,9 @@ impl 大域ワールド位置 {
     pub fn z(&self) -> 大域メートル {
         大域メートル::new(self.0.z)
     }
+
+    /// x・y・z の成分がどれも有限か。保存の形やコマンドから来た位置を確かめるときに使う。
+    pub fn 有限か(&self) -> bool {
+        self.0.is_finite()
+    }
 }
