@@ -4,7 +4,9 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{チャンクごとの値, チャンクの建物List, チャンクの格子点の範囲, チャンク座標, 世界の区画割り, 建物の確認Error, 建物の識別子, 建物の配置, 建物の配置情報, 建物定義の識別子};
+use crate::{
+    チャンクごとの値, チャンクの建物List, チャンクの格子点の範囲, チャンク座標, 世界の区画割り, 建物の確認Error, 建物の識別子, 建物の配置, 建物の配置情報, 建物定義の識別子
+};
 
 /// 世界の建物とは、世界の区画割りの全部のチャンクの、建物の一覧のことである。
 #[derive(Debug, Clone, PartialEq)]

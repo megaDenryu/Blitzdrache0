@@ -80,14 +80,14 @@ mod ブラウザ版との照合test準備;
 mod ブラウザ版と同じ数の計算;
 #[path = "世界.rs"]
 mod 世界;
+#[path = "動物.rs"]
+mod 動物;
 #[path = "地表材質.rs"]
 pub mod 地表材質;
 #[path = "建物.rs"]
 mod 建物;
 #[path = "散布.rs"]
 mod 散布;
-#[path = "動物.rs"]
-mod 動物;
 #[path = "見下ろし図.rs"]
 pub mod 見下ろし図;
 #[path = "造成.rs"]
@@ -100,11 +100,11 @@ pub use チャンク編集の変更の範囲def::チャンク編集の変更の�
 pub use ドラッグ中の仮の地形def::{ドラッグ中の仮の地形, 筆のドラッグを確定できない理由};
 pub use 世界::*;
 pub use 保存の形def::{世界のファイルの読み込みError, 動物の区画の読み込みError, 建物の区画の読み込みError, 見下ろし図の下書きの区画の読み込みError};
+pub use 動物::*;
 pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
 pub use 散布::*;
-pub use 動物::*;
 pub use 書き換えた資源の種類def::書き換えた資源Kind;
 pub use 筆の半径def::{筆の半径, 筆の半径の生成Error};
 pub use 筆の半径を変える向きdef::筆の半径を変える向き;
