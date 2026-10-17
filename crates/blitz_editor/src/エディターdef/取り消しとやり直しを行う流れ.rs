@@ -6,6 +6,9 @@
 mod 履歴の次の操作def;
 #[path = "取り消しとやり直しを行う流れ/履歴を戻した結果def.rs"]
 mod 履歴を戻した結果def;
+#[cfg(test)]
+#[path = "取り消しとやり直しを行う流れ/取り消しとやり直しtests.rs"]
+mod 取り消しとやり直しtests;
 
 pub(super) use 履歴の次の操作def::履歴の次の操作;
 pub(super) use 履歴を戻した結果def::履歴を戻した結果;
