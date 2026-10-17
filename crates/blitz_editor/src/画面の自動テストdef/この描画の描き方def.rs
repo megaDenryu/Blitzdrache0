@@ -1,6 +1,6 @@
 use blitz_design::{MValueObject, M不変Data};
 
-/// この描画の描き方とは、画面の確かめのある描画が、描くだけか、描いて提示画像を読み戻すかの区別のことである。
+/// この描画の描き方とは、画面の自動テストのある描画が、描くだけか、描いて提示画像を読み戻すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum この描画の描き方 {
     描くだけ,
