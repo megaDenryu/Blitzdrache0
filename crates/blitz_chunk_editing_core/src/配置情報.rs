@@ -68,8 +68,14 @@ pub(crate) mod 試験用の木の配置情報置き場test準備;
 #[path = "配置情報/試験用の石の配置情報置き場test準備.rs"]
 pub(crate) mod 試験用の石の配置情報置き場test準備;
 #[cfg(test)]
+#[path = "配置情報/試験用の種類の一覧test準備.rs"]
+mod 試験用の種類の一覧test準備;
+#[cfg(test)]
 #[path = "配置情報/試験用の配置情報test準備.rs"]
 mod 試験用の配置情報test準備;
+#[cfg(test)]
+#[path = "配置情報/配置情報の欄の振り分けtests.rs"]
+mod 配置情報の欄の振り分けtests;
 #[cfg(test)]
 #[path = "配置情報/配置情報の種類の一覧tests.rs"]
 mod 配置情報の種類の一覧tests;
