@@ -64,6 +64,14 @@ mod 検査できるファイルdef;
 mod 検査の指摘def;
 #[path = "検査の結果def.rs"]
 mod 検査の結果def;
+#[path = "欄の値def.rs"]
+mod 欄の値def;
+#[path = "欄の変更def.rs"]
+mod 欄の変更def;
+#[path = "欄の数def.rs"]
+mod 欄の数def;
+#[path = "欄の見出しdef.rs"]
+mod 欄の見出しdef;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
 #[cfg(test)]
@@ -73,14 +81,6 @@ mod 試験用の道路点のファイル;
 mod 適用したコマンドの列def;
 #[path = "適用した結果def.rs"]
 mod 適用した結果def;
-#[path = "欄の値def.rs"]
-mod 欄の値def;
-#[path = "欄の数def.rs"]
-mod 欄の数def;
-#[path = "欄の変更def.rs"]
-mod 欄の変更def;
-#[path = "欄の見出しdef.rs"]
-mod 欄の見出しdef;
 #[path = "重大度def.rs"]
 mod 重大度def;
 #[path = "開いている編集ファイルdef.rs"]
@@ -110,12 +110,12 @@ pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
 pub use 検査の結果def::検査の観測結果;
+pub use 欄の値def::欄の値;
+pub use 欄の変更def::欄の変更;
+pub use 欄の数def::欄の数;
+pub use 欄の見出しdef::欄の見出し;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 適用した結果def::適用した結果;
-pub use 欄の値def::欄の値;
-pub use 欄の数def::欄の数;
-pub use 欄の変更def::欄の変更;
-pub use 欄の見出しdef::欄の見出し;
 pub use 重大度def::重大度;
 pub use 開いている編集ファイルdef::開いている編集ファイル;
 pub use 開いている編集ファイルの識別子def::開いている編集ファイルの識別子;
