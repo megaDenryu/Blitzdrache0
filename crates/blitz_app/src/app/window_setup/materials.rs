@@ -41,7 +41,7 @@ pub(in crate::app) struct 起動時に組み上げたウインドウと描画の
     pub(in crate::app) アニメーション: Option<アニメーション再生>,
     pub(in crate::app) 布プリセット: Option<布プリセット>,
     pub(in crate::app) 布の参照比較: Option<布の参照比較>, // XPBDの参照比較の方式だけが持つ
-    pub(in crate::app) 登録一式: 可視材料とプリミティブ描画項目の登録,
+    pub(in crate::app) 登録内容: 可視材料とプリミティブ描画項目の登録,
     pub(in crate::app) 遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>,
     pub(in crate::app) 地表の層のタイル: 地表の層ごとのタイル素材, // カタログを読んで初めて決まる層ごとのタイル。呼び出し元がアプリのフィールドへそのまま移す
 }

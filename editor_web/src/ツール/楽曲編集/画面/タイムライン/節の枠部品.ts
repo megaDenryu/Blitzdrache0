@@ -18,7 +18,7 @@ export interface I節の枠配線 {
 // 削除・複製・前後挿入・前後移動の6つの操作をすべてここへ集める(カードは選択だけを受け持つ、issue #87)。
 // 繰り返し回数選択欄は曲構成パネルの節の詳細と同じ部品を使い回す(issue #92)。
 // 保持する情報は先頭カードの位置と見出しの文言だけに閉じ、中身のカードの列は外から受け取る
-// (issue #87で育つパターンの枠を最初から備え、いま持つ情報を最小に保つ)。
+// (節の枠部品は、issue #87でパターンの枠が後で育つことを前提にして、いま持つ情報を最小に保つ)。
 export class 節の枠部品 extends LV2HtmlComponentBase implements I配線可能<I節の枠配線> {
     protected _componentRoot: DivC
     public readonly 先頭カードの位置: カード位置
