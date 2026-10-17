@@ -12,12 +12,12 @@
 mod uiテクスチャの更新の適用;
 #[path = "アプリのウインドウdef/ui描画.rs"]
 mod ui描画;
-#[path = "アプリのウインドウdef/メインでないウインドウ.rs"]
-mod メインでないウインドウ;
+#[path = "アプリのウインドウdef/アプリのウインドウerrordef.rs"]
+mod アプリのウインドウerrordef;
 #[path = "アプリのウインドウdef/アプリのウインドウの後片付け.rs"]
 mod アプリのウインドウの後片付け;
-#[path = "アプリのウインドウdef/アプリのウインドウErrordef.rs"]
-mod アプリのウインドウErrordef;
+#[path = "アプリのウインドウdef/メインでないウインドウ.rs"]
+mod メインでないウインドウ;
 #[path = "アプリのウインドウdef/表示の生成条件def.rs"]
 mod 表示の生成条件def;
 
@@ -27,8 +27,8 @@ pub use ui描画::{UIが覆う物理画素の矩形, UIの描画成果, UIを描
 pub use ui描画::{
     UIへ描く画面, UIイベントの応答, UIテクスチャの更新, UI入力の扱い, UI描画の変換の成果, UI描画の変換器, 点あたり画素数, 物理画素の実数, 論理座標の矩形, 論理座標の矩形Error
 };
+pub use アプリのウインドウerrordef::アプリのウインドウError;
 pub use メインでないウインドウ::{メインでないウインドウのUI, メインでないウインドウの集まり, 出来事が来たウインドウ};
-pub use アプリのウインドウErrordef::アプリのウインドウError;
 pub use 表示の生成条件def::{粒子のシェーダーKind, 粒子の描画の指定, 表示の生成条件, 重ね描きの描画の指定};
 
 use std::sync::Arc;

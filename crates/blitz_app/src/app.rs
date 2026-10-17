@@ -20,6 +20,8 @@ mod streaming;
 mod visibility;
 #[path = "app/window_setup.rs"]
 mod window_setup;
+#[path = "app/ゲームのウインドウdef.rs"]
+mod ゲームのウインドウdef;
 #[path = "app/シーンの初期カメラ.rs"]
 pub(crate) mod シーンの初期カメラ;
 #[path = "app/シーンの初期ライティング.rs"]
@@ -44,8 +46,6 @@ mod 時間進行配線def;
 mod 検収の観測def;
 #[path = "app/検収の起動設定def.rs"]
 mod 検収の起動設定def;
-#[path = "app/ゲームのウインドウdef.rs"]
-mod ゲームのウインドウdef;
 #[path = "app/画面へ重ねるuiの描画データ.rs"]
 mod 画面へ重ねるuiの描画データ;
 #[path = "app/終了時の報告.rs"]
@@ -64,12 +64,12 @@ use crate::cli::描画対象の並べ方;
 use crate::{error::起動Error, input::入力状態};
 use blitz_render::クリアカラー;
 use draw_bundle_ledger::描画束の台帳;
+use ゲームのウインドウdef::ゲームのウインドウ;
 use スキンと布の入力の出どころdef::スキンと布の入力の出どころ;
 pub(crate) use フレーム間隔計測def::{フレーム時間統計, フレーム間隔から統計を集計する};
 pub(crate) use 時間進行配線def::{固定刻みの番号, 描画機会の番号, 描画補間の割合, 正の刻みの本数, 進める刻み数};
 use 検収の観測def::検収の観測;
 use 検収の起動設定def::検収の起動設定;
-use ゲームのウインドウdef::ゲームのウインドウ;
 pub(crate) use 終了時の観測::終了時の観測一式;
 use 自己操作の配線def::自己操作の配線;
 use 視点の配線def::視点の配線;

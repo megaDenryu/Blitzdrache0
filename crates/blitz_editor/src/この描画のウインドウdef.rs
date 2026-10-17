@@ -13,7 +13,7 @@ pub(crate) use 矩形へ描くシーンビューdef::矩形へ描くシーンビ
 use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::アプリのウインドウdef::{UIの描画成果, UIを描いた範囲, ViewportId, メインでないウインドウのUI, 点あたり画素数, 画面の応答, アプリのウインドウ};
+use blitz_display::アプリのウインドウdef::{UIの描画成果, UIを描いた範囲, ViewportId, アプリのウインドウ, メインでないウインドウのUI, 点あたり画素数, 画面の応答};
 use blitz_editor_view::{エディターのパネルの並べ方, シーンビューの番号, パネルの番号};
 use blitz_render::{UIだけの描画の結果, UIだけを描くメインでないウインドウ, UI描画データ, ウィンドウ寸法, シーンを描く場所, レンダラーError, 寸法を決めたシーンを描く場所};
 use sengen_egui::{ウインドウの番号, ウインドウの識別子};

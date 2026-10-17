@@ -15,7 +15,7 @@ use super::error::ベイ格子の生成Error;
 use super::接合点の名前の表記::壁の外面の飾り取付の接合点名;
 use super::骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
 use super::骨格方式の部品の役割def::骨格方式の部品の役割;
-use crate::expansion::{置いた部品の番号, 接合の指示};
+use crate::expansion::{接合の指示, 置いた部品の番号};
 
 /// 壁の外面へ立てる煙突の段数。1段目が壁の外面へ差し込まれ、2段目からは1つ下の段の上面へ積む。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

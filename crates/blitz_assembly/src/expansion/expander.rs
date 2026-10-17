@@ -15,8 +15,8 @@ use super::super::part::{部品ID, 部品カタログ, 部品定義};
 use super::error::組み立て手順の展開Error;
 use super::instruction::{接合の指示, 組み立て手順};
 use super::rule::組み立て規則;
-use super::置いた部品def::置いた部品List;
 use super::生成の種def::生成の種;
+use super::置いた部品def::置いた部品List;
 use super::部品ごとの配置表::部品ごとの配置List;
 
 pub struct 展開器 {

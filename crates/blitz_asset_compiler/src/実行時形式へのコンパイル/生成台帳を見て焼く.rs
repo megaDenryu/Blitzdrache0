@@ -14,10 +14,10 @@
 mod 対象1件の仕上げ係def;
 #[path = "生成台帳を見て焼く/対象1件を焼く.rs"]
 mod 対象1件を焼く;
-#[path = "生成台帳を見て焼く/焼き直さずに残した項目の持ち越し.rs"]
-mod 焼き直さずに残した項目の持ち越し;
 #[path = "生成台帳を見て焼く/焼き方の指定def.rs"]
 mod 焼き方の指定def;
+#[path = "生成台帳を見て焼く/焼き直さずに残した項目の持ち越し.rs"]
+mod 焼き直さずに残した項目の持ち越し;
 
 use crate::{焼き直しの勘定, 生成台帳, 生成台帳の見出し, 種類ごとの置いた個体の数, 置いた個体の数};
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};

@@ -27,8 +27,8 @@ mod 時計を進める;
 use winit::event_loop::ActiveEventLoop;
 
 use super::アプリ;
-use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
 use super::ゲームのウインドウdef::ゲームのウインドウ;
+use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use crate::世界実行def::contract::刻み結果;

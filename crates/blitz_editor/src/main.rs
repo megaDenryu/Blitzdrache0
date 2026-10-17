@@ -19,6 +19,8 @@ mod アイコンのリソースの番号の定義;
 #[cfg(windows)]
 #[path = "アプリのアイコンdef.rs"]
 mod アプリのアイコンdef;
+#[path = "アプリのウインドウの作り方def.rs"]
+mod アプリのウインドウの作り方def;
 #[path = "エディターdef.rs"]
 mod エディターdef;
 #[path = "エディターのウィンドウdef.rs"]
@@ -53,8 +55,6 @@ mod 描く回数def;
 mod 決まった回数を描き終えた結果def;
 #[path = "画面の自動テストdef.rs"]
 mod 画面の自動テストdef;
-#[path = "アプリのウインドウの作り方def.rs"]
-mod アプリのウインドウの作り方def;
 #[path = "見下ろし図の下地のテクスチャdef.rs"]
 mod 見下ろし図の下地のテクスチャdef;
 #[cfg(test)]

@@ -11,7 +11,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "埋め込みシェーダーの組み立てdef.rs"]
-pub mod 埋め込みシェーダーの組み立てdef;
 #[path = "アプリのウインドウdef.rs"]
 pub mod アプリのウインドウdef;
+#[path = "埋め込みシェーダーの組み立てdef.rs"]
+pub mod 埋め込みシェーダーの組み立てdef;

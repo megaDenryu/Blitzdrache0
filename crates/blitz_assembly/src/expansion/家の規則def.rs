@@ -7,7 +7,7 @@
 //! 同じ値を引いてしまうためである。通しにすると壁面が1つ増えるだけで以降の選択がすべて変わる。
 
 use super::super::part::部品ID;
-use super::instruction::{置いた部品の番号, 組み立て手順};
+use super::instruction::{組み立て手順, 置いた部品の番号};
 use super::壁面の選択肢::壁面の指定;
 use super::手順の組み手def::手順の組み手;
 use super::生成の種def::生成の種;

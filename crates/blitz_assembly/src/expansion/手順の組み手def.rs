@@ -10,7 +10,7 @@
 use blitz_math::メートル;
 
 use super::super::part::部品ID;
-use super::instruction::{置いた部品の番号, 接合の指示};
+use super::instruction::{接合の指示, 置いた部品の番号};
 use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
 use super::指示の並びの組み手def::指示の並びの組み手;
 use super::生成の種def::{展開の用途, 生成の種};

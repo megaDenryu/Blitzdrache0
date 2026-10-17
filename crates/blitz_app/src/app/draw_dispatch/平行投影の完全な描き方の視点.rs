@@ -8,8 +8,8 @@ use blitz_render::{フレーム描画入力, 可視個体選択一覧, 寸法を
 
 use super::視点を足した描画入力::calc視点を足した描画入力;
 use crate::app::frame::描画入力が借りる受け皿;
-use crate::app::時間進行配線def::描画機会の番号;
 use crate::app::ゲームのウインドウdef::検証の追加の描画先;
+use crate::app::時間進行配線def::描画機会の番号;
 use crate::app::視点の配線;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::{self, 平行投影の自動テストの世界};

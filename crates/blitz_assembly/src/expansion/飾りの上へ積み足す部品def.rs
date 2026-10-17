@@ -16,7 +16,7 @@
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::instruction::{置いた部品の番号, 接合の指示};
+use super::instruction::{接合の指示, 置いた部品の番号};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 飾りの上へ積み足す部品 {

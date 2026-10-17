@@ -17,7 +17,7 @@
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::instruction::{置いた部品の番号, 接合の指示};
+use super::instruction::{接合の指示, 置いた部品の番号};
 
 /// 骨格1つへ張る床。`床を張る`は骨格の床のはめ口へ床板の外枠を噛み合わせる。
 #[derive(Debug, Clone, PartialEq)]

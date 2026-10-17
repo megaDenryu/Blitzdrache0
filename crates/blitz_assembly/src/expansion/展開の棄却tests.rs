@@ -10,7 +10,7 @@ use crate::joint::{接合面上の位置, 法線方向のずらし};
 
 use super::error::組み立て手順の展開Error;
 use super::expander::展開器;
-use super::instruction::{置いた部品の番号, 接合の指示, 組み立て手順};
+use super::instruction::{接合の指示, 組み立て手順, 置いた部品の番号};
 use super::展開test準備::{三階建てのカタログ, 原点の配置, 名前, 識別子};
 
 #[test]

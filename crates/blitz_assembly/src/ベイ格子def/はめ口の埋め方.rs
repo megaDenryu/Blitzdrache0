@@ -10,7 +10,7 @@
 
 use blitz_math::メートル;
 
-use crate::expansion::{置いた部品の番号, 接合の指示};
+use crate::expansion::{接合の指示, 置いた部品の番号};
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::ornament::壁の外面へ付ける飾り;

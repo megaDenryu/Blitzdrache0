@@ -52,10 +52,10 @@ use blitz_editor_view::{エディターの画面, ファイルの開閉};
 use blitz_render::検証カウンタ;
 use winit::event_loop::ActiveEventLoop;
 
+use crate::アプリのウインドウの作り方def::アプリのウインドウの作り方;
 use crate::シーンビューdef::{シーンビューの見え方, 表示倍率};
 use crate::シーンビューの集まりdef::シーンビューの集まり;
 use crate::再描画の予定def::{再描画の予定, 前の描画から空ける間隔, 自動露出の収束を待つ時間, 表示の周期};
-use crate::アプリのウインドウの作り方def::アプリのウインドウの作り方;
 use crate::起動の指定def::起動の指定;
 use crate::{エディターの利用者ごとの設定def::エディターの利用者ごとの設定, エディターの動作の種類def::エディターの動作Kind, エディターの起動エラーdef::エディターの起動Error};
 use エディター用のアプリのウインドウを作る::try_エディター用のアプリのウインドウを作る;

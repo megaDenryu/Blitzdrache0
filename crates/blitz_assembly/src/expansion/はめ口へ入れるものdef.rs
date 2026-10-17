@@ -14,7 +14,7 @@
 //! 参照: `_doc/設計/部品カタログと接合点.md`「骨格と壁の対、扉の対」
 
 use super::super::part::部品ID;
-use super::instruction::{置いた部品の番号, 接合の指示};
+use super::instruction::{接合の指示, 置いた部品の番号};
 use super::壁の外面の飾りdef::壁の外面の飾りの指定;
 use super::規則のerror::規則の生成Error;
 use super::選択肢の添字::calc添字;

@@ -13,7 +13,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
 
-use super::super::{点あたり画素数, アプリのウインドウError};
+use super::super::{アプリのウインドウError, 点あたり画素数};
 use super::メインでないウインドウのUI;
 use super::メインでないビューポートの表def::{ビューポートが受けた出来事, メインでないビューポートの表, 入れ子の描画の図形, 開いたビューポート};
 use super::即時のビューポートを描く役::即時のビューポートを描く役を登録する;
@@ -58,7 +58,11 @@ impl メインでないウインドウの集まり {
 
     // 表に作る要求のあるビューポートごとに、OS のウインドウを積み重ねた設定で作り、レンダラーに描画先を作らせて、表へ開いたものとして渡す。作ったウインドウがあったかを返す。
     pub(in crate::アプリのウインドウdef) fn try_要求されたウインドウを開く(
-        &mut self, イベントループ: &ActiveEventLoop, 本体: &egui::Context, レンダラー: &mut レンダラー, 持ち主: &Window
+        &mut self,
+        イベントループ: &ActiveEventLoop,
+        本体: &egui::Context,
+        レンダラー: &mut レンダラー,
+        持ち主: &Window,
     ) -> Result<bool, アプリのウインドウError> {
         let 要求 = self.表.borrow().作る要求();
         for (識別子, 設定) in &要求 {

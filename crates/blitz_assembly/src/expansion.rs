@@ -32,10 +32,6 @@ mod 幹の節数def;
 mod 手順の組み手def;
 #[path = "expansion/指示の並びの組み手def.rs"]
 mod 指示の並びの組み手def;
-#[path = "expansion/置いた部品def.rs"]
-mod 置いた部品def;
-#[path = "expansion/置かれた骨格の仕上げ係def.rs"]
-mod 置かれた骨格の仕上げ係def;
 #[path = "expansion/木の手順の組み手def.rs"]
 mod 木の手順の組み手def;
 #[path = "expansion/木の規則def.rs"]
@@ -46,6 +42,10 @@ mod 木の部品;
 mod 枝の選択肢;
 #[path = "expansion/生成の種def.rs"]
 mod 生成の種def;
+#[path = "expansion/置いた部品def.rs"]
+mod 置いた部品def;
+#[path = "expansion/置かれた骨格の仕上げ係def.rs"]
+mod 置かれた骨格の仕上げ係def;
 #[path = "expansion/規則のerror.rs"]
 mod 規則のerror;
 #[path = "expansion/選択肢の添字.rs"]
@@ -100,7 +100,7 @@ pub(crate) use 指示の並びの組み手def::指示の並びの組み手;
 pub use error::組み立て手順の展開Error;
 pub use expander::展開器;
 pub use frame_extension::{継ぎ足しの指定, 骨格へ継ぎ足すもの};
-pub use instruction::{置いた部品の番号, 接合の指示, 組み立て手順};
+pub use instruction::{接合の指示, 組み立て手順, 置いた部品の番号};
 pub use rule::組み立て規則;
 pub use はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
 pub use 一間四方の骨格の規則def::一間四方の骨格の規則;

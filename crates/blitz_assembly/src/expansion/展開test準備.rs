@@ -9,7 +9,7 @@ use blitz_engine::個体配置;
 use crate::joint::{接合点, 接合点名, 接合種別, 接合面上の位置, 法線方向のずらし};
 use crate::part::{部品ID, 部品カタログ, 部品カタログ組み立て器, 部品定義};
 
-use super::instruction::{置いた部品の番号, 接合の指示, 組み立て手順};
+use super::instruction::{接合の指示, 組み立て手順, 置いた部品の番号};
 
 pub(super) fn 名前(文字列: &str) -> 接合点名 {
     接合点名::try_new(文字列).unwrap()
