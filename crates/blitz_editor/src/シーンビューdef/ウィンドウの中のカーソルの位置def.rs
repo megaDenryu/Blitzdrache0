@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_view::シーンビューの中の画素の位置;
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_render::シーンを描く矩形;
 use winit::dpi::PhysicalPosition;
 

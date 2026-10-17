@@ -9,7 +9,7 @@ use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
 use blitz_chunk_editing_core::{
     チャンクあたりの格子解像度, ファイルの中の編集中のチャンク, 一軸あたりのチャンク数, 世界のファイル, 世界の区画割り, 押し当てた場所, 編集中のチャンク
 };
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_editor_core::編集できるファイル;
 use blitz_math::{メートル, ワールド, 位置};
 

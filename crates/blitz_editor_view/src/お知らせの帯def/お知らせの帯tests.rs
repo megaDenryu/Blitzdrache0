@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use blitz_display::表示の据え付けdef::{再描画の要求, 有限の待ち時間};
+use blitz_display::アプリのウインドウdef::{再描画の要求, 有限の待ち時間};
 
 use crate::{お知らせ, お知らせKind, お知らせの帯};
 

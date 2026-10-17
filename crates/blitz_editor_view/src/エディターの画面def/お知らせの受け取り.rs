@@ -1,7 +1,7 @@
 //! お知らせの受け取り: ファイルの操作の結果を道具と帯へ知らせ、次に帯を消す時刻を答える。
 use super::エディターの画面;
 use crate::{お知らせ, ファイルの操作Result, ファイルの開閉, 道具のパネル};
-use blitz_display::表示の据え付けdef::再描画の要求;
+use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 use std::fmt::Display;
 use std::time::Instant;

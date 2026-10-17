@@ -61,7 +61,7 @@ void main() {
     // 陰影(レイキング光)にし、緩やかな起伏でも法線差が明暗として見えるようにする。
     // あわせて環境光の下限を0.35から0.3へ、拡散反射の比重を0.7から0.75へ上げて
     // コントラストを増した。識別色の判別を妨げないため上限(diff=1.0時の1.05)は
-    // ほぼ据え置く。
+    // ほぼ変えない。
     vec3 lightDir = normalize(vec3(0.6, 0.6, 0.35));
     float diff = max(dot(vNormal, lightDir), 0.0);
     vec3 finalColor = baseColor * (diff * 0.75 + 0.3);

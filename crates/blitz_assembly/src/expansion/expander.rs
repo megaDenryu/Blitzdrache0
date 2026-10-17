@@ -15,8 +15,8 @@ use super::super::part::{部品ID, 部品カタログ, 部品定義};
 use super::error::組み立て手順の展開Error;
 use super::instruction::{接合の指示, 組み立て手順};
 use super::rule::組み立て規則;
-use super::据えた部品def::据えた部品List;
 use super::生成の種def::生成の種;
+use super::置いた部品def::置いた部品List;
 use super::部品ごとの配置表::部品ごとの配置List;
 
 pub struct 展開器 {
@@ -28,15 +28,15 @@ impl 展開器 {
         Self { カタログ }
     }
 
-    /// 根を据えてから、指示を順に実行する。1件でも組めなければ、どの指示で止まったかを添えて型付きエラーで返す。
+    /// 根を置いてから、指示を順に実行する。1件でも組めなければ、どの指示で止まったかを添えて型付きエラーで返す。
     pub fn try_手順を展開する(&self, 手順: &組み立て手順, 根の配置: 個体配置) -> Result<部品ごとの配置List, 組み立て手順の展開Error> {
         self.try_find部品(手順.根の部品())?;
-        let mut 据えた列 = 据えた部品List::from根(手順.根の部品().clone(), 根の配置);
+        let mut 置いた部品list = 置いた部品List::from根(手順.根の部品().clone(), 根の配置);
         for (添字, 指示) in 手順.指示一覧().iter().enumerate() {
-            let 子の配置 = self.try_calc指示1件の配置(&据えた列, 添字, 指示)?;
-            据えた列.部品を1件据える(指示.子の部品.clone(), 子の配置);
+            let 子の配置 = self.try_calc指示1件の配置(&置いた部品list, 添字, 指示)?;
+            置いた部品list.部品を1件置く(指示.子の部品.clone(), 子の配置);
         }
-        Ok(据えた列.into配置表())
+        Ok(置いた部品list.into配置表())
     }
 
     /// 規則と種から手順を生んでから展開する。**同じ種と同じ規則からは常に同じ配置表が出る。**
@@ -45,11 +45,11 @@ impl 展開器 {
         self.try_手順を展開する(&規則.calc組み立て手順(種), 根の配置)
     }
 
-    fn try_calc指示1件の配置(&self, 据えた列: &据えた部品List, 添字: usize, 指示: &接合の指示) -> Result<個体配置, 組み立て手順の展開Error> {
-        let 親 = 据えた列.find据えた部品(指示.親).ok_or(組み立て手順の展開Error::親がまだ据わっていない {
+    fn try_calc指示1件の配置(&self, 置いた部品list: &置いた部品List, 添字: usize, 指示: &接合の指示) -> Result<個体配置, 組み立て手順の展開Error> {
+        let 親 = 置いた部品list.find置いた部品(指示.親).ok_or(組み立て手順の展開Error::親がまだ置かれていない {
             指示の添字: 添字,
             親の番号: 指示.親.番号(),
-            据えた件数: 据えた列.据えた件数(),
+            置いた件数: 置いた部品list.置いた件数(),
         })?;
         let 親の接合点 = self.try_find接合点(親.識別子(), &指示.親の接合点)?;
         let 子の接合点 = self.try_find接合点(&指示.子の部品, &指示.子の接合点)?;

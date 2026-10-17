@@ -1,7 +1,7 @@
 //! シーンビューの投影の試験: 矩形の中心の画素の光線が注視点を通り、端の画素の光線が縦の視野角と縦横比の分だけ開き、回した視点でも光線上の点をレンダラーの射影行列で写すと元の画素へ戻ることを固定する。
 #![allow(clippy::unwrap_used)]
 
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_engine::{カメラ, カメラの操作意図};
 use blitz_math::{メートル, ラジアン, ワールド, 位置};
 use blitz_render::シーンの描画寸法;

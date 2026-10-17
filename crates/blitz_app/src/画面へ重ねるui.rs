@@ -1,5 +1,5 @@
 //! 画面へ重ねるUI(egui)のゲームの側(判断31〜34)。ゲームの画面と開発パネルの中身・表示の有無・フレーム時間を持つ。
-//! eguiとwinitの統合とUI描画データへの変換は表示の据え付け(`blitz_display::表示の据え付けの定義`)が持ち、blitz_renderは自前のUI描画語彙のみを知る(判断32)。
+//! eguiとwinitの統合とUI描画データへの変換はアプリのウインドウ(`blitz_display::アプリのウインドウdef`)が持ち、blitz_renderは自前のUI描画語彙のみを知る(判断32)。
 //! 重ねる中身は開発パネルが`panel`にある。開発パネルはF3で表示を切り替え、既定は非表示、`--dev-ui`で起動時から表示する。
 //! 重ねるものが1つも無いフレームはeguiを一切実行しない。
 
@@ -28,7 +28,7 @@ pub(crate) use 画面へ重ねる内容def::{画面へ重ねる内容, 開発パ
 pub(crate) use 表示設定def::表示設定;
 pub(crate) use 表示設定の操作def::表示設定の操作;
 
-use blitz_display::表示の据え付けdef::UI入力の扱い;
+use blitz_display::アプリのウインドウdef::UI入力の扱い;
 use フレーム時間計測def::フレーム時間計測;
 
 pub(crate) struct 画面へ重ねるUI {
@@ -37,7 +37,7 @@ pub(crate) struct 画面へ重ねるUI {
 }
 
 impl 画面へ重ねるUI {
-    // 日本語のフォントを表示の据え付けのeguiへ足す。eguiとwinitの統合は表示の据え付けが持つ。
+    // 日本語のフォントをアプリのウインドウのeguiへ足す。eguiとwinitの統合はアプリのウインドウが持つ。
     pub(crate) fn new(コンテキスト: &egui::Context, 開発パネルの初期表示: bool) -> Self {
         フォントの準備::日本語フォントを追加する(コンテキスト);
         Self {

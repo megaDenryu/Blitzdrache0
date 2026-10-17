@@ -34,6 +34,8 @@ mod 描画補間の割合def;
 mod 描画補間の割合tests;
 #[path = "時間進行配線def/時間進行の構成値def.rs"]
 mod 時間進行の構成値def;
+#[path = "時間進行配線def/正の刻みの本数def.rs"]
+mod 正の刻みの本数def;
 #[path = "時間進行配線def/進める刻み数def.rs"]
 mod 進める刻み数def;
 #[cfg(test)]
@@ -46,6 +48,7 @@ pub(crate) use 固定刻みの番号def::固定刻みの番号;
 pub(crate) use 描画機会の番号def::描画機会の番号;
 pub(crate) use 描画補間の割合def::描画補間の割合;
 pub(in crate::app) use 時間進行の構成値def::時間進行の構成値;
+pub(crate) use 正の刻みの本数def::正の刻みの本数;
 pub(crate) use 進める刻み数def::進める刻み数;
 
 use blitz_math::秒;

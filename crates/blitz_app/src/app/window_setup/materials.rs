@@ -10,7 +10,7 @@ use super::super::布の構築::布プリセット;
 use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::実行時アセット置き場def::実行時アセット置き場;
 use crate::画面へ重ねるui::画面へ重ねるUI;
-use blitz_display::表示の据え付けdef::表示の据え付け;
+use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_scene_conversion::{可視材料とプリミティブ描画項目の登録, 地表の層ごとのタイル素材, 束の描画入力};
 
 // 起動時に読む世界の材料。どの生成物をどこから読み、どんな並びで描画対象を作るかを決める。
@@ -34,14 +34,14 @@ pub(in crate::app) struct 画面の作り方 {
 
 // resumedで組み上げた一式。呼び出し元がアプリのフィールドへそのまま移す。
 //
-// 表示の据え付けのレンダラーはウィンドウの複製を自分で所有し、描画面を破棄した後に手放すため、この型のフィールドの並びは破棄の順に意味を持たない。
-pub(in crate::app) struct 起動時に組み上げた一式 {
-    pub(in crate::app) 表示: 表示の据え付け,
+// アプリのウインドウのレンダラーはウィンドウの複製を自分で所有し、描画面を破棄した後に手放すため、この型のフィールドの並びは破棄の順に意味を持たない。
+pub(in crate::app) struct 起動時に組み上げたウインドウと描画の材料 {
+    pub(in crate::app) 表示: アプリのウインドウ,
     pub(in crate::app) 画面へ重ねるui: 画面へ重ねるUI,
     pub(in crate::app) アニメーション: Option<アニメーション再生>,
     pub(in crate::app) 布プリセット: Option<布プリセット>,
     pub(in crate::app) 布の参照比較: Option<布の参照比較>, // XPBDの参照比較の方式だけが持つ
-    pub(in crate::app) 登録一式: 可視材料とプリミティブ描画項目の登録,
+    pub(in crate::app) 登録内容: 可視材料とプリミティブ描画項目の登録,
     pub(in crate::app) 遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>,
     pub(in crate::app) 地表の層のタイル: 地表の層ごとのタイル素材, // カタログを読んで初めて決まる層ごとのタイル。呼び出し元がアプリのフィールドへそのまま移す
 }

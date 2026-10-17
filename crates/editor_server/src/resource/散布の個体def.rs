@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use super::数値の確認::check有限であること;
 use super::検証error::資源の確認Error;
 
-/// 散布の個体とは、散布の設定から編集モデルが確定させた植生1本の据え付け先のことである。
+/// 散布の個体とは、散布の設定から編集モデルが確定させた植生1本を置く先のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 散布の個体 {

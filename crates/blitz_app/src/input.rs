@@ -24,6 +24,9 @@ mod ゲーム操作のキーの確定tests;
 #[path = "input/ゲーム操作の適用.rs"]
 mod ゲーム操作の適用;
 #[cfg(test)]
+#[path = "input/入力状態test準備.rs"]
+mod 入力状態test準備;
+#[cfg(test)]
 #[path = "input/刻みと入力の確定の順序tests.rs"]
 mod 刻みと入力の確定の順序tests;
 #[cfg(test)]

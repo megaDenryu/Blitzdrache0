@@ -6,7 +6,7 @@ use sengen_egui::{ノード, 修飾キー};
 
 use super::{エディターの画面, 画面の操作};
 use crate::{エディターのパネルの並べ方, ファイルの操作, 履歴の操作, 画面から求めた操作, 編集対象の見出し, 道具のパネル, 道具のパネルの新しい値と求める操作, 道具へ渡す操作};
-use blitz_display::表示の据え付けdef::UIへ描く画面;
+use blitz_display::アプリのウインドウdef::UIへ描く画面;
 
 // 区画に何も置かない試験の道具。
 #[derive(Debug, Clone, Copy)]

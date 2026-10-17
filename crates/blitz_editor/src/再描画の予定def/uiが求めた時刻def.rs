@@ -4,7 +4,7 @@
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::再描画の要求;
+use blitz_display::アプリのウインドウdef::再描画の要求;
 
 /// UIが求めた時刻とは、eguiが時間を置いて求めた再描画の時刻のうち最も早いもの、または求めていないことのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

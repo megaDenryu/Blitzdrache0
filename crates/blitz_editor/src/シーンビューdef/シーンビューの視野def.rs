@@ -15,7 +15,7 @@ mod 視線の光線の作り方;
 use std::time::Instant;
 
 use blitz_chunk_editing_view::倍精度の位置;
-use blitz_display::表示の据え付けdef::論理座標の矩形Error;
+use blitz_display::アプリのウインドウdef::論理座標の矩形Error;
 use blitz_editor_view::シーンビュー欄の前回の状態;
 use blitz_engine::世界の境界箱;
 use blitz_math::ワールド;
@@ -108,7 +108,7 @@ impl シーンビューの視野 {
         self.描き先 = self.描き先.withシーンを描いた結果(結果);
     }
 
-    /// 描画1回に1度、描く前に視点を整える。画面の確かめの計画が絵を変える描画では、先にカメラを真上に近い俯角まで倒す。地面はファイルを開いていなければ無い。
+    /// 描画1回に1度、描く前に視点を整える。画面の自動テストの計画が絵を変える描画では、先にカメラを真上に近い俯角まで倒す。地面はファイルを開いていなければ無い。
     pub(crate) fn 描く前に視点を整える(&mut self, 今: Instant, 地面: Option<&視点が沿う地面<'_>>, 真下を見るように倒すか: bool) -> 視点の整えResult {
         if 真下を見るように倒すか {
             self.カメラ.映し方を持つカメラmut().真下を見るように倒す();

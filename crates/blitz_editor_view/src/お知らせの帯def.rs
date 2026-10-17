@@ -13,7 +13,7 @@ mod お知らせの帯tests;
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::{再描画の要求, 有限の待ち時間, 有限の待ち時間Error};
+use blitz_display::アプリのウインドウdef::{再描画の要求, 有限の待ち時間, 有限の待ち時間Error};
 use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 use sengen_egui::{ノード, パネル, パネルの位置, 子, 文字表示};
 

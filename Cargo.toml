@@ -60,7 +60,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成と焼き直しの並列化専用、blitz_asset_compilerとblitz_chunk_editing_view(エディターのチャンクごとの頂点の焼き直し)だけが依存
 rayon = "1"
-# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(表示の据え付け)とblitz_editor_view(エディター基盤の画面)だけが依存し、egui-winitにはblitz_displayだけが依存する
+# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)だけが依存し、egui-winitにはblitz_displayだけが依存する
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false }
 # 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)のみが依存する

@@ -9,7 +9,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル};
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_display::表示の据え付けdef::表示の据え付け;
+use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{エディターの画面, 視点の操作};
 
 use super::super::道具の層::登録した道具List;
@@ -32,7 +32,7 @@ impl<'借用> 入力を受けるパネルの組<'借用> {
 
     /// 画面が受けた映し方と描き方のボタンの操作を、開いているシーンビューごとに、そのシーンビューにだけ当てる(説明書「3.9 シーンビューごとの設定」)。ボタンの操作はシーンビューの番号を持つため、ほかのシーンビューへは効かない。1つでも当てたかを返す(絵を変える出来事として扱うため)。
     /// 描き方を変えられなかったときは、そのシーンビューを変えずに、お知らせの帯へ失敗を出す。レンダラーが新しい資源を作れなかっただけであり、シーンビューは古い描き方のまま描き続けられるため、描画を止めない。
-    pub(in super::super) fn apply押された映し方と描き方のボタンの操作(&mut self, 表示: &mut 表示の据え付け, 今: Instant) -> bool {
+    pub(in super::super) fn apply押された映し方と描き方のボタンの操作(&mut self, 表示: &mut アプリのウインドウ, 今: Instant) -> bool {
         let 開いている番号: Vec<シーンビューの番号> = self.シーンビュー.並び().開いているシーンビューmap().iterシーンビュー().map(|(番号, _)| 番号).collect();
         let 押された: Vec<_> = 開いている番号.into_iter().flat_map(|番号| self.画面.映し方と描き方を選ぶ操作を渡す(番号).into_iter().map(move |操作| (番号, 操作))).collect();
         for &(番号, 操作) in &押された {

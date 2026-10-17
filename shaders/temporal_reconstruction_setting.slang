@@ -65,7 +65,7 @@ bool temporalInsideScreen(float2 ndc)
 }
 
 // 2つの奥行きが同じ面のものだと認められるか。割合を掛ける相手を今のフレームの側に採るのは、前のフレームの
-// 奥行きが写し戻しの誤差を既に含んでおり、基準に据えると許容そのものが揺れるためである。
+// 奥行きが写し戻しの誤差を既に含んでおり、基準にすると許容そのものが揺れるためである。
 // 映し方を見ないのは、透視投影は長さが0の、平行投影は割合が0の上限としてCPUが1つの式へ揃えて渡すためである。
 // これも「認められるなら真」の向きで書く。非数の奥行きは偽へ落ちて出現領域として捨てられる。
 bool temporalSameSurface(TemporalReconstructionSetting setting, float previousViewDepth, float currentViewDepth)

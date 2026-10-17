@@ -8,8 +8,8 @@ use blitz_render::レンダラー;
 use super::資源の配線;
 use crate::app::draw_bundle_ledger::描画束の台帳;
 use crate::app::アプリ;
+use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::app::検収の観測def::シーン読込の契機;
-use crate::app::画面の据え付けdef::画面の据え付け;
 use crate::error::起動Error;
 use crate::smoke::書き換えの適用の待ち合わせ;
 use crate::ホットリロード::{ホットリロードの確認Result, ホットリロード結果};
@@ -21,7 +21,7 @@ const 差し替え成功の行: &str = "[hot-reload] 契約別のシェーダー
 pub(super) struct ホットリロードの反映先<'借用> {
     pub(super) レンダラー: &'借用 mut レンダラー,
     pub(super) 描画束の台帳: &'借用 mut 描画束の台帳,
-    pub(super) 世界実行: &'借用 mut crate::世界実行def::世界実行,
+    pub(super) 世界実行: &'借用 mut dyn crate::世界実行def::世界実行の入口,
     pub(super) 描画対象の並べ方: crate::cli::描画対象の並べ方,
     pub(super) 大域ずらし量: blitz_math::大域ワールド位置,
 }
@@ -76,9 +76,9 @@ impl アプリ {
     pub(in crate::app) fn try_ホットリロードを確認する(&mut self, 待ち合わせ: Option<書き換えの適用の待ち合わせ>) -> Result<(), 起動Error> {
         loop {
             let 反映先 = ホットリロードの反映先 {
-                レンダラー: 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示mut().レンダラーmut(),
+                レンダラー: ゲームのウインドウ::描画の最中に借りる(&mut self.ゲームのウインドウ).表示mut().レンダラーmut(),
                 描画束の台帳: &mut self.描画束の台帳,
-                世界実行: &mut self.世界実行,
+                世界実行: &mut *self.世界実行,
                 描画対象の並べ方: self.描画対象の並べ方,
                 大域ずらし量: self.大域ずらし量,
             };

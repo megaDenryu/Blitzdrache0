@@ -14,7 +14,7 @@ use tower::ServiceExt;
 async fn 保存した家屋は中心基準座標を変換して高さ格子上へ部品群として焼かれる() {
     let 一時 = crate::common::一時プロジェクト::new("export_building");
     let 保管庫 = editor_server::ファイル保管庫::new(&一時.プロジェクトルート());
-    let 区画割り = crate::common::建物を据えられる区画割り();
+    let 区画割り = crate::common::建物を置ける区画割り();
     crate::common::大域世界を保存する(&保管庫, 区画割り);
     crate::common::マザーを一意な値で保存する(&保管庫, 区画割り);
     crate::common::フォックスのソースを配置する(&一時);
