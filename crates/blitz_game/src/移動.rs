@@ -70,8 +70,8 @@ mod 速さ;
 #[path = "移動/速度.rs"]
 mod 速度;
 #[cfg(test)]
-#[path = "移動/静止と据え直しtests.rs"]
-mod 静止と据え直しtests;
+#[path = "移動/静止と置き直しtests.rs"]
+mod 静止と置き直しtests;
 
 pub use 世界の軸の倒し量::世界の軸で見た倒し量;
 pub use 動き方::移動状態;

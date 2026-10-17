@@ -37,8 +37,8 @@ mod 升目の水平な面;
 mod 升目の表;
 #[path = "ベイ格子def/升目をつなぐ木def.rs"]
 mod 升目をつなぐ木def;
-#[path = "ベイ格子def/据わった骨格へ壁と飾りを積む係def.rs"]
-mod 据わった骨格へ壁と飾りを積む係def;
+#[path = "ベイ格子def/置かれた骨格へ壁と飾りを積む係def.rs"]
+mod 置かれた骨格へ壁と飾りを積む係def;
 #[path = "ベイ格子def/接合点の名前の表記.rs"]
 mod 接合点の名前の表記;
 #[path = "ベイ格子def/木に張った升目def.rs"]

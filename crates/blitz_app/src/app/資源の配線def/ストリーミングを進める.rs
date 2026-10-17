@@ -7,7 +7,7 @@ use super::資源の配線;
 use crate::app::streaming::ストリーミング進行の材料;
 use crate::app::アプリ;
 use crate::app::時間進行配線def::描画機会の番号;
-use crate::app::画面の据え付けdef::画面の据え付け;
+use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::error::起動Error;
 
 impl 資源の配線 {
@@ -29,7 +29,7 @@ impl アプリ {
     /// 混ぜた位置をここへ通すと、描画のためだけに作った値が次のゲーム更新の入力へ回り込む。
     pub(in crate::app) fn try_updateストリーミング(&mut self, 描画機会の番号: 描画機会の番号) -> Result<(), 起動Error> {
         let 材料 = ストリーミング進行の材料 {
-            レンダラー: 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示mut().レンダラーmut(),
+            レンダラー: ゲームのウインドウ::描画の最中に借りる(&mut self.ゲームのウインドウ).表示mut().レンダラーmut(),
             描画束の台帳: &mut self.描画束の台帳,
             カメラ: self.視点.カメラを見る(),
             プレイヤーの大域位置: self.世界実行.刻み境界で確定したプレイヤーの大域位置(),

@@ -6,6 +6,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_asset_compiler/examples/ソースアセットの生成/影の検証シーンの幾何.rs",
     正本の前置き: "pub(super) const 床の一辺の半分: f32 = ",
-    写しパス: "crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/確かめる世界def/影の検収世界の視野.rs",
+    写しパス: "crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/自動テストの世界def/影の検収世界の視野.rs",
     写しの前置き: "const 床の一辺の半分: f32 = ",
 }];

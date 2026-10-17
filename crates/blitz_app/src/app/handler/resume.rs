@@ -8,14 +8,14 @@
 
 use winit::event_loop::ActiveEventLoop;
 
-use crate::app::window_setup::{画面の作り方, 読み込む世界の材料, 起動時に組み上げた一式};
+use crate::app::window_setup::{画面の作り方, 読み込む世界の材料, 起動時に組み上げたウインドウと描画の材料};
 use crate::app::アプリ;
-use crate::app::画面の据え付けdef::画面の据え付け;
+use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::error::起動Error;
 
 impl アプリ {
     // 起動時に一度だけ使う設定を消費し、ウィンドウとレンダラーを組み上げて据える。設定が消費済みなら何もしない。
-    pub(super) fn 起動時に組み上げて据える(&mut self, event_loop: &ActiveEventLoop) {
+    pub(super) fn 起動時に組み上げてアプリへ収める(&mut self, event_loop: &ActiveEventLoop) {
         let Some(設定) = self.一度だけ使う設定.take() else {
             return;
         };
@@ -34,9 +34,9 @@ impl アプリ {
             開発ui初期有効: 設定.開発uiを起動時から表示するか(),
             実表示計測要求: self.検収の起動設定.報告要求().実表示計測要求(),
         };
-        let 組み上げ = crate::app::window_setup::起動時に組み上げた一式::try_from世界の材料と画面の作り方(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut *self.世界実行);
+        let 組み上げ = crate::app::window_setup::起動時に組み上げたウインドウと描画の材料::try_from世界の材料と画面の作り方(event_loop, &世界, &作り方, self.資源の配線.ホットリローダーmut(), &mut *self.世界実行);
         // 組み上げと据え付けのどちらで失敗しても、起動時エラーを預かってイベントループを閉じる。
-        if let Err(誤り) = 組み上げ.and_then(|一式| self.try_組み上げた一式を据える(一式)).and_then(|()| self.try_二つ目のウインドウを開く(event_loop)) {
+        if let Err(誤り) = 組み上げ.and_then(|一式| self.try_起動時に組み上げたものをアプリへ収める(一式)).and_then(|()| self.try_二つ目のウインドウを開く(event_loop)) {
             self.起動時エラー = Some(誤り);
             event_loop.exit();
         }
@@ -47,13 +47,13 @@ impl アプリ {
         if !self.自己操作.二つ目のウインドウを開くか() {
             return Ok(());
         }
-        let (追加の描画先, レンダラー) = 画面の据え付け::描画の最中に借りる(&mut self.据え付け).追加の描画先とレンダラーmut();
+        let (追加の描画先, レンダラー) = ゲームのウインドウ::描画の最中に借りる(&mut self.ゲームのウインドウ).追加の描画先とレンダラーmut();
         追加の描画先.try_二つ目のウインドウを開く(event_loop, レンダラー, crate::smoke::二つのウインドウの計画::二つ目のウインドウの最初の寸法())
     }
 
     // 組み上がった一式を自分のフィールドへ収め、描画束の台帳へ起動時シーンと遠景を登録する。
-    fn try_組み上げた一式を据える(&mut self, 一式: 起動時に組み上げた一式) -> Result<(), 起動Error> {
-        let 起動時に組み上げた一式 {
+    fn try_起動時に組み上げたものをアプリへ収める(&mut self, 一式: 起動時に組み上げたウインドウと描画の材料) -> Result<(), 起動Error> {
+        let 起動時に組み上げたウインドウと描画の材料 {
             mut 表示,
             画面へ重ねるui,
             アニメーション,
@@ -73,7 +73,7 @@ impl アプリ {
         // 距離区分の分け方はカタログを読んで初めて決まる。最初のフレームより前で確定させる。
         self.天空.距離区分の分け方を確定する(遠景.is_some());
         self.描画束の台帳.try_起動時に登録する(表示.レンダラーmut(), 登録一式, 遠景, 地表の層のタイル)?;
-        self.据え付け = Some(画面の据え付け::try_new(表示, 画面へ重ねるui)?);
+        self.ゲームのウインドウ = Some(ゲームのウインドウ::try_new(表示, 画面へ重ねるui)?);
         self.スキンと布の入力の出どころ.set起動時のスキンと布(アニメーション, 布プリセット, 布の参照比較);
         Ok(())
     }

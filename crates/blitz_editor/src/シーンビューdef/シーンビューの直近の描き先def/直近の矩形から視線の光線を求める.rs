@@ -3,7 +3,7 @@
 //! 参照: `シーンビューの直近の描き先def.rs`
 
 use blitz_chunk_editing_view::{シーンビューの中の画素の位置, 視線の光線};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 
 use super::super::{ウィンドウの中のカーソルの位置, シーンビューのカメラdef::映し方ごとの視野};
 use super::シーンビューの直近の描き先;

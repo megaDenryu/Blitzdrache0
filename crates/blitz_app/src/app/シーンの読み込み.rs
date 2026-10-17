@@ -7,7 +7,7 @@ mod distant;
 mod カタログの構築;
 
 pub(super) use distant::try_遠景を読み込んで変換する;
-pub(in crate::app) use カタログの構築::try_カタログを構築して高さ場を据える;
+pub(in crate::app) use カタログの構築::try_カタログを構築して高さ場を渡す;
 
 use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, チャンク目録, 実行時シーンのファイル, 実行時シーンの読み込みError};
 

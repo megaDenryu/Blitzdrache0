@@ -1,0 +1,131 @@
+//! メインでないビューポートの表: egui のビューポートのうちメインのウインドウでないものを識別子ごとに持ち、即時のビューポートを描く役の関数と表示の据え付けの両方から触る表。
+//!
+//! 描く役の関数は egui の決まりで借りた値を持てず、OS のウインドウを作るにはイベントループの今の状態を借りる必要がある。そのため描く役は、まだ OS のウインドウが無いビューポートを見つけたら作る要求として設定を書き留め、中身を組む関数を呼んで結果を捨てる。表示の据え付けは、次にイベントループから呼ばれたときに要求のあったウインドウを作る。
+//! 表は、ビューポートごとの積み重ねた設定(egui の `ViewportBuilder::patch` で積む)と OS のウインドウの有無と、メインのウインドウの位置と大きさの情報と、この描画で描いたもの(`この描画で描いたもの`)を持つ。
+//! 位置と大きさを最初の設定にだけ入れる部品(SengenEgui の `パネルを並べる`)があるため、設定は捨てずに積み重ねる。
+//! 参照: `_doc/設計/レンダラーとアプリのウインドウのAPI.md`「アプリのウインドウ」、SengenEgui の `docs/他のリポジトリで使う.md`「eframe 以外の起動の部分」。
+
+#[path = "メインでないビューポートの表def/この描画で描いたものdef.rs"]
+mod この描画で描いたものdef;
+#[path = "メインでないビューポートの表def/ビューポートが受けた出来事def.rs"]
+mod ビューポートが受けた出来事def;
+#[path = "メインでないビューポートの表def/メインでないビューポートdef.rs"]
+mod メインでないビューポートdef;
+#[cfg(test)]
+#[path = "メインでないビューポートの表def/メインでないビューポートの表tests.rs"]
+mod メインでないビューポートの表tests;
+#[path = "メインでないビューポートの表def/開いたビューポートdef.rs"]
+mod 開いたビューポートdef;
+
+use blitz_render::ウィンドウ寸法;
+use winit::event::WindowEvent;
+use winit::window::WindowId;
+use この描画で描いたものdef::この描画で描いたもの;
+use メインでないビューポートdef::メインでないビューポート;
+
+pub(in crate::アプリのウインドウdef) use この描画で描いたものdef::入れ子の描画の図形;
+pub(in crate::アプリのウインドウdef) use ビューポートが受けた出来事def::ビューポートが受けた出来事;
+pub(super) use 開いたビューポートdef::開いたビューポート;
+
+/// メインでないビューポートの表とは、識別子ごとのメインでないビューポートと、メインのウインドウの位置と大きさの情報と、この描画で描いたものの組のことである。描画のたびに書き換えるため、設計解釈マーカーを付けない。
+#[derive(Default)]
+pub(in crate::アプリのウインドウdef) struct メインでないビューポートの表 {
+    ビューポート: egui::ViewportIdMap<メインでないビューポート>,
+    メインの情報: egui::ViewportInfo,
+    描いたもの: この描画で描いたもの,
+}
+
+impl メインでないビューポートの表 {
+    /// メインのウインドウの画面を1回実行するたびに、その始めに呼ぶ。
+    pub(in crate::アプリのウインドウdef) fn 画面の実行を始める(&mut self) {
+        self.描いたもの.画面の実行を始める();
+    }
+
+    /// メインのウインドウの位置と大きさの情報を書き留め、メインのウインドウの入力へ入れる全部のビューポートの情報を返す。
+    pub(in crate::アプリのウインドウdef) fn メインの情報を受けて全部の情報を返す(&mut self, メインの情報: egui::ViewportInfo) -> egui::ViewportIdMap<egui::ViewportInfo> {
+        self.メインの情報 = メインの情報;
+        self.全部の情報()
+    }
+
+    fn 全部の情報(&self) -> egui::ViewportIdMap<egui::ViewportInfo> {
+        let mut 全部: egui::ViewportIdMap<egui::ViewportInfo> = self.ビューポート.iter().map(|(識別子, ビューポート)| (*識別子, ビューポート.情報())).collect();
+        全部.insert(egui::ViewportId::ROOT, self.メインの情報.clone());
+        全部
+    }
+
+    /// 描く役が呼ばれたビューポートの設定を積み重ね、描いたものへ足し、その実行の入力を返す。OS のウインドウが無ければ、作る要求として設定を残し、位置と大きさを持たない入力を返す。
+    pub(super) fn 入れ子の実行の入力を作る(&mut self, 本体: &egui::Context, 識別子: egui::ViewportIdPair, 設定: egui::ViewportBuilder) -> egui::RawInput {
+        self.描いたもの.描いた(識別子.this);
+        match self.ビューポート.get_mut(&識別子.this) {
+            Some(ビューポート) => ビューポート.設定を積み重ねて情報を合わせる(本体, 設定),
+            None => {
+                self.ビューポート.insert(識別子.this, メインでないビューポート::from設定(設定));
+            }
+        }
+        let 全部 = self.全部の情報();
+        let mut 入力 = self.開いたビューポートmut(識別子.this).map(開いたビューポート::入力を取り出す).unwrap_or_default();
+        入力.viewport_id = 識別子.this;
+        入力.viewports = 全部;
+        入力
+    }
+
+    fn 開いたビューポートmut(&mut self, 識別子: egui::ViewportId) -> Option<&mut 開いたビューポート> {
+        self.ビューポート.get_mut(&識別子)?.開いたmut()
+    }
+
+    /// 入れ子の実行の出力を受ける。テクスチャの差分は OS のウインドウの有無に関わらず順に残し、OS への出力と図形は OS のウインドウを開いたビューポートの分だけ使う。
+    pub(super) fn 入れ子の実行の出力を受ける(&mut self, 識別子: egui::ViewportId, 出力: egui::FullOutput) {
+        self.描いたもの.テクスチャの差分を足す(出力.textures_delta);
+        let Some(開いた) = self.開いたビューポートmut(識別子) else {
+            return;
+        };
+        開いた.osへの出力を反映する(出力.platform_output);
+        self.描いたもの.図形を足す(
+            識別子,
+            入れ子の描画の図形 {
+                図形: 出力.shapes,
+                点あたり画素数: 出力.pixels_per_point,
+            },
+        );
+    }
+
+    /// 入れ子の実行が出したテクスチャの差分を、出した順に引き取る。メインのウインドウの実行の差分より先にレンダラーへ当てる。
+    pub(in crate::アプリのウインドウdef) fn テクスチャの差分を引き取る(&mut self) -> Vec<egui::TexturesDelta> {
+        self.描いたもの.テクスチャの差分を引き取る()
+    }
+
+    /// この描画で OS のウインドウへ描いたビューポートの図形を、描く役が描いた順に、そのウインドウの今の物理寸法と合わせて引き取る。
+    pub(super) fn 描いた順の図形を引き取る(&mut self) -> Vec<(egui::ViewportId, 入れ子の描画の図形, ウィンドウ寸法)> {
+        let ビューポート = &self.ビューポート;
+        let 寸法 = |識別子: &egui::ViewportId| ビューポート.get(識別子)?.開いた().map(開いたビューポート::物理寸法);
+        self.描いたもの.描いた順の図形を引き取る().into_iter().filter_map(|(識別子, 図形)| Some((識別子, 図形, 寸法(&識別子)?))).collect()
+    }
+
+    /// この描画の最後の画面の実行で描く役が呼ばなかったビューポートを外し、外したもののうち OS のウインドウを開いていたものの識別子を返す。egui は、使われなくなったビューポートを描く役へ渡さないためである。
+    pub(super) fn 描かれなかったビューポートを外す(&mut self) -> Vec<egui::ViewportId> {
+        let 外す: Vec<egui::ViewportId> = self.ビューポート.keys().copied().filter(|識別子| !self.描いたもの.描いたか(*識別子)).collect();
+        外す.into_iter().filter(|識別子| self.ビューポート.remove(識別子).is_some_and(|外した| 外した.開いた().is_some())).collect()
+    }
+
+    /// OS のウインドウを開いたビューポートの開いたビューポートの並び。
+    pub(super) fn iter開いたビューポート(&self) -> impl Iterator<Item = &開いたビューポート> {
+        self.ビューポート.values().filter_map(メインでないビューポート::開いた)
+    }
+
+    /// OS のウインドウを作る要求のあるビューポートと、その積み重ねた設定。
+    pub(super) fn 作る要求(&self) -> Vec<(egui::ViewportId, egui::ViewportBuilder)> {
+        self.ビューポート.iter().filter_map(|(識別子, ビューポート)| ビューポート.作る要求().map(|設定| (*識別子, 設定))).collect()
+    }
+
+    /// 作った OS のウインドウを、そのビューポートの開いたビューポートとして持つ。要求が消えていれば何もしない。
+    pub(super) fn ウインドウを開いた(&mut self, 識別子: egui::ViewportId, 開いた: 開いたビューポート) {
+        if let Some(ビューポート) = self.ビューポート.get_mut(&識別子) {
+            ビューポート.ウインドウを開いた(開いた);
+        }
+    }
+
+    /// OS の出来事を、そのウインドウの egui の入力へ渡すものならそのウインドウのビューポートへ書き留め、受けた出来事を返す。表に無いウインドウなら無い。
+    pub(super) fn on出来事(&mut self, ウインドウの識別子: WindowId, 出来事: &WindowEvent) -> Option<ビューポートが受けた出来事> {
+        self.ビューポート.iter_mut().find_map(|(識別子, ビューポート)| ビューポート.on出来事(*識別子, ウインドウの識別子, 出来事))
+    }
+}

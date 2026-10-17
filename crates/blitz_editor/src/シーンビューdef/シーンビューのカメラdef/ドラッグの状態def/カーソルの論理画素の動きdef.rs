@@ -4,7 +4,7 @@
 //! 寄る量は、右か下へ10論理画素動くごとにホイールの1目盛りぶん寄る。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_engine::カメラの操作意図;
 use blitz_math::ラジアン;
 

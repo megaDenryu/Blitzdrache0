@@ -15,7 +15,7 @@ mod 視線の光線の作り方;
 use std::time::Instant;
 
 use blitz_chunk_editing_view::倍精度の位置;
-use blitz_display::表示の据え付けdef::論理座標の矩形Error;
+use blitz_display::アプリのウインドウdef::論理座標の矩形Error;
 use blitz_editor_view::シーンビュー欄の前回の状態;
 use blitz_engine::世界の境界箱;
 use blitz_math::ワールド;

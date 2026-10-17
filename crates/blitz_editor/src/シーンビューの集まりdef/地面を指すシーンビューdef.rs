@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
 use blitz_chunk_editing_view::{倍精度の位置, 地形の表示, 地面の上の点, 重ね描きの集め先};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_math::ワールド;
 
 use crate::シーンビューdef::シーンビュー;

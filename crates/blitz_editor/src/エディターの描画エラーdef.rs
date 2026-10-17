@@ -2,7 +2,7 @@
 
 use blitz_appearance::露出倍率Error;
 use blitz_chunk_editing_view::地面の表示Error;
-use blitz_display::表示の据え付けdef::{表示の据え付けError, 論理座標の矩形Error};
+use blitz_display::アプリのウインドウdef::{アプリのウインドウError, 論理座標の矩形Error};
 use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use thiserror::Error;
@@ -11,7 +11,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub(crate) enum エディターの描画Error {
     #[error("画面のUIを変換してGPUへ反映できなかった: {0}")]
-    画面を描けなかった(表示の据え付けError),
+    画面を描けなかった(アプリのウインドウError),
     #[error("シーンビューの欄の矩形を論理座標の矩形にできなかった: {0}")]
     欄の矩形を読めなかった(#[from] 論理座標の矩形Error),
     #[error("描画項目の発行の受け皿を詰め直せなかった: {0}")]
@@ -23,5 +23,5 @@ pub(crate) enum エディターの描画Error {
     #[error("地面を焼いて表示するか表示し直すことができなかった: {0}")]
     地面を表示し直せなかった(#[from] 地面の表示Error),
     #[error("メインでないウインドウを開くか、その出来事を受けることができなかった: {0}")]
-    メインでないウインドウを扱えなかった(#[from] 表示の据え付けError),
+    メインでないウインドウを扱えなかった(#[from] アプリのウインドウError),
 }

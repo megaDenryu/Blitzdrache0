@@ -78,7 +78,7 @@ impl 視点の配線 {
     pub(in crate::app) fn try_apply表示距離の指示(&mut self, 指示: 表示距離の指示) -> Result<(), 起動Error> {
         match 指示 {
             表示距離の指示::カメラを触らない => Ok(()),
-            表示距離の指示::据える(表示距離) => Ok(self.カメラ.try_set表示距離(表示距離)?),
+            表示距離の指示::表示距離を書き換える(表示距離) => Ok(self.カメラ.try_set表示距離(表示距離)?),
         }
     }
 

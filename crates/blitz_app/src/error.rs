@@ -10,8 +10,8 @@ mod 埋め込みシェーダーの組み立てエラーからの変換;
 mod 局所可視性エラーからの変換;
 #[path = "error/平行投影の完全な描き方の判定失敗の作り方.rs"]
 mod 平行投影の完全な描き方の判定失敗の作り方;
-#[path = "error/表示の据え付けエラーからの変換.rs"]
-mod 表示の据え付けエラーからの変換;
+#[path = "error/アプリのウインドウErrorからの変換.rs"]
+mod アプリのウインドウErrorからの変換;
 
 // 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
@@ -90,7 +90,7 @@ pub(crate) enum 起動Error {
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
     世界の形を尋ねる口の失敗(#[from] crate::世界実行def::contract::世界の形を尋ねる口の実装Error),
-    #[error("遮蔽で決めた表示距離をカメラへ据えられない: {0}")]
+    #[error("遮蔽で決めた表示距離へカメラを書き換えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
     XPBD計測の拘束グラフ不正(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),

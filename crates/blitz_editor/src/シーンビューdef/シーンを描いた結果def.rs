@@ -5,7 +5,7 @@
 
 use std::time::Instant;
 
-use blitz_display::表示の据え付けdef::UIを描いた範囲;
+use blitz_display::アプリのウインドウdef::UIを描いた範囲;
 use blitz_editor_view::シーンビューの番号;
 use blitz_engine::世界の境界箱;
 use blitz_render::視点の3Dの絵の結末;

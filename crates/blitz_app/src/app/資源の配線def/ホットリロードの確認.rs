@@ -9,7 +9,7 @@ use super::資源の配線;
 use crate::app::draw_bundle_ledger::描画束の台帳;
 use crate::app::アプリ;
 use crate::app::検収の観測def::シーン読込の契機;
-use crate::app::画面の据え付けdef::画面の据え付け;
+use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::error::起動Error;
 use crate::smoke::書き換えの適用の待ち合わせ;
 use crate::ホットリロード::{ホットリロードの確認Result, ホットリロード結果};
@@ -76,7 +76,7 @@ impl アプリ {
     pub(in crate::app) fn try_ホットリロードを確認する(&mut self, 待ち合わせ: Option<書き換えの適用の待ち合わせ>) -> Result<(), 起動Error> {
         loop {
             let 反映先 = ホットリロードの反映先 {
-                レンダラー: 画面の据え付け::描画の最中に借りる(&mut self.据え付け).表示mut().レンダラーmut(),
+                レンダラー: ゲームのウインドウ::描画の最中に借りる(&mut self.ゲームのウインドウ).表示mut().レンダラーmut(),
                 描画束の台帳: &mut self.描画束の台帳,
                 世界実行: &mut *self.世界実行,
                 描画対象の並べ方: self.描画対象の並べ方,

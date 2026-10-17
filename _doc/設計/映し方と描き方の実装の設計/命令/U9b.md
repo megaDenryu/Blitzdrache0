@@ -21,7 +21,7 @@
 
 ## 触ってよい範囲
 
-`crates/blitz_render/src/時間再構成/` の宣言、`crates/blitz_render` の型の契約の試験(U1 の `compile_fail` の試験)、`フレーム描画入力def/視点ごとの入力def.rs`。`crates/blitz_editor` の描く工程と状態とボタンの表示(照合の3つの列挙・規則・選ぶ操作・ボタンの木)とその試験。設計正本 `_doc/設計/レンダラーと表示の据え付けのAPI.md` の「映し方と描き方の組み合わせ」と `_doc/設計/ネイティブ版エディターの使い方.md` の 3.9 のうち、完全な描き方の平行投影を書く文。`crates/blitz_editor/src/画面の確かめdef/` は後の U5a1・U5a2 が書くので触らない。`vulkan/` の下と `shaders/` は触らない見込みである。触る必要が出たら止めて報告する。
+`crates/blitz_render/src/時間再構成/` の宣言、`crates/blitz_render` の型の契約の試験(U1 の `compile_fail` の試験)、`フレーム描画入力def/視点ごとの入力def.rs`。`crates/blitz_editor` の描く工程と状態とボタンの表示(照合の3つの列挙・規則・選ぶ操作・ボタンの木)とその試験。設計正本 `_doc/設計/レンダラーとアプリのウインドウのAPI.md` の「映し方と描き方の組み合わせ」と `_doc/設計/ネイティブ版エディターの使い方.md` の 3.9 のうち、完全な描き方の平行投影を書く文。`crates/blitz_editor/src/画面の確かめdef/` は後の U5a1・U5a2 が書くので触らない。`vulkan/` の下と `shaders/` は触らない見込みである。触る必要が出たら止めて報告する。
 
 ## 完了の条件
 

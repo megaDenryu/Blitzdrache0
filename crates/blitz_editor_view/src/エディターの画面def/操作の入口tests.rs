@@ -1,7 +1,7 @@
 //! 操作の入口の試験: ヘルプの Esc が表だけを閉じ、プルダウンの Esc を入力へ残す。
 use super::履歴のボタンtests::試験の画面;
 use crate::押された順の画面から求めた操作の列def::押された順の画面から求めた操作の列;
-use blitz_display::表示の据え付けdef::UIへ描く画面;
+use blitz_display::アプリのウインドウdef::UIへ描く画面;
 use egui::{Event, Key, Modifiers, RawInput};
 
 fn キーの押し下げ(キー: Key, 修飾キー: Modifiers) -> Event {

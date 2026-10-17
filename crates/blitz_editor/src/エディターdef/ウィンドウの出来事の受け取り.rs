@@ -15,7 +15,7 @@
 use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_display::表示の据え付けdef::出来事が来たウインドウ;
+use blitz_display::アプリのウインドウdef::出来事が来たウインドウ;
 use blitz_editor_view::{エディターの画面, シーンビュー欄の前回の状態, パネルの番号};
 use sengen_egui::ウインドウの識別子;
 use winit::event::WindowEvent;
@@ -75,14 +75,14 @@ impl エディター {
 
     /// その出来事がメインのウインドウのものか。メインのウインドウの閉じる要求だけがエディターを閉じる。
     pub(crate) fn メインのウインドウか(&self, ウインドウ: WindowId) -> bool {
-        self.表示.ウィンドウ().id() == ウインドウ
+        self.表示.メインのウインドウ().id() == ウインドウ
     }
 
     /// イベントループが眠る前に、次の描画の時期に合わせて描画を求めるか、起きる時刻を決める。決まった回数を描く起動は、動作の種類が答える描画の続け方で計画の回数を描き終えるまで描き続ける。
     pub(crate) fn 次の描画を予約する(&self, イベントループ: &ActiveEventLoop, 今: Instant) {
         match self.動作の種類.描画の続け方().次の描画の時期を判定する(&self.予定, 今) {
             次の描画の時期Result::直ちに => {
-                self.表示.ウィンドウ().request_redraw();
+                self.表示.メインのウインドウ().request_redraw();
                 イベントループ.set_control_flow(ControlFlow::Wait);
             }
             次の描画の時期Result::時刻まで待つ(時刻) => イベントループ.set_control_flow(ControlFlow::WaitUntil(時刻)),

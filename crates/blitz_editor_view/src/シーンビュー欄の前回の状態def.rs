@@ -9,7 +9,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md` 段階Dの手順(9)の契約の2。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::{論理座標の矩形, 論理座標の矩形Error};
+use blitz_display::アプリのウインドウdef::{論理座標の矩形, 論理座標の矩形Error};
 use sengen_egui::{ウインドウの識別子, シーンビューの欄の様子};
 
 use super::{シーンビューが受け取りうる入力, 文字の入力の状態, 欄の上に重ねたもの};

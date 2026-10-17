@@ -40,7 +40,7 @@ pub use archetype_placement::原型と置き方の指定;
 pub(crate) use orientation::calc天頂まわりの回転;
 pub use seed::配置の種;
 pub use 個数を決める並べ方def::個数を決める並べ方;
-pub use 地面の好み::{傾きの好み, 地表への据え方};
+pub use 地面の好み::{傾きの好み, 地表への置き方Kind};
 pub use 密度場の散布の指定::{密度場の指定, 密度場の散布};
 pub use 散布の範囲::{出現割合の範囲, 大きさの範囲};
 pub use 部品で組む散布の指定def::部品で組む散布の指定;

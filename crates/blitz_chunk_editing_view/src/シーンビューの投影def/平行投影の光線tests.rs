@@ -2,7 +2,7 @@
 //! 見下ろす角は、透視投影では据えられない真横(0度)と真下(90度)を含める。
 #![allow(clippy::unwrap_used)]
 
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_engine::{カメラ, ピッチの範囲, 世界の境界箱, 平行投影の視野};
 use blitz_math::{メートル, ラジアン, ワールド, 位置};
 use blitz_render::{シーンの描画寸法, 寸法を決めたシーンを描く場所, 提示画像の中のカーソルの位置};

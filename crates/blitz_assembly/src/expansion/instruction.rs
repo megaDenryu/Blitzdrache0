@@ -14,9 +14,9 @@ use super::super::part::部品ID;
 
 /// 展開の途中で据わった部品を指す番号。根が0であり、指示を1つ実行するたびに1つ増える。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub struct 据えた部品の番号(usize);
+pub struct 置いた部品の番号(usize);
 
-impl 据えた部品の番号 {
+impl 置いた部品の番号 {
     pub fn 根() -> Self {
         Self(0)
     }
@@ -38,7 +38,7 @@ impl 据えた部品の番号 {
 /// 既に据わっている部品の接合点へ、新しい部品を1つ繋ぐ指示。
 #[derive(Debug, Clone)]
 pub struct 接合の指示 {
-    pub 親: 据えた部品の番号,
+    pub 親: 置いた部品の番号,
     pub 親の接合点: 接合点名,
     pub 子の部品: 部品ID,
     pub 子の接合点: 接合点名,

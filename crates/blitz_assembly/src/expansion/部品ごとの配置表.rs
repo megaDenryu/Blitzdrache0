@@ -15,12 +15,12 @@ use super::部品ごとの配置def::部品ごとの配置;
 
 /// 据えた1件。どの部品がどこに置かれたかの組である。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 据えた配置 {
+pub struct 置いた配置 {
     識別子: 部品ID,
     配置: 個体配置,
 }
 
-impl 据えた配置 {
+impl 置いた配置 {
     pub fn 識別子(&self) -> &部品ID {
         &self.識別子
     }
@@ -32,32 +32,32 @@ impl 据えた配置 {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 部品ごとの配置List {
-    据えた順: Vec<据えた配置>,
+    置いた順: Vec<置いた配置>,
 }
 
 impl 部品ごとの配置List {
     pub(super) fn empty() -> Self {
-        Self { 据えた順: Vec::new() }
+        Self { 置いた順: Vec::new() }
     }
 
     pub(super) fn 配置を1件足す(&mut self, 識別子: 部品ID, 配置: 個体配置) {
-        self.据えた順.push(据えた配置 { 識別子, 配置 });
+        self.置いた順.push(置いた配置 { 識別子, 配置 });
     }
 
     /// 据えた順の並び。手順の指示が指す番号と添字が一致する。
-    pub fn 据えた順(&self) -> &[据えた配置] {
-        &self.据えた順
+    pub fn 置いた順(&self) -> &[置いた配置] {
+        &self.置いた順
     }
 
     /// 部品の種類ごとにまとめた眺め。並びは最初に据わった順である。**これが描画対象の単位になる。**
     pub fn 項目一覧(&self) -> Vec<部品ごとの配置> {
         let mut 一覧: Vec<部品ごとの配置> = Vec::new();
-        for 据えた in &self.据えた順 {
-            match 一覧.iter_mut().find(|項目| 項目.識別子() == 据えた.識別子()) {
-                Some(項目) => 項目.配置を1件足す(据えた.配置()),
+        for 置いた1件 in &self.置いた順 {
+            match 一覧.iter_mut().find(|項目| 項目.識別子() == 置いた1件.識別子()) {
+                Some(項目) => 項目.配置を1件足す(置いた1件.配置()),
                 None => {
-                    let mut 項目 = 部品ごとの配置::from識別子(据えた.識別子().clone());
-                    項目.配置を1件足す(据えた.配置());
+                    let mut 項目 = 部品ごとの配置::from識別子(置いた1件.識別子().clone());
+                    項目.配置を1件足す(置いた1件.配置());
                     一覧.push(項目);
                 }
             }
@@ -71,6 +71,6 @@ impl 部品ごとの配置List {
     }
 
     pub fn 配置の総数(&self) -> usize {
-        self.据えた順.len()
+        self.置いた順.len()
     }
 }

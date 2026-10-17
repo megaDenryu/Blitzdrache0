@@ -1,5 +1,5 @@
 //! `ApplicationHandler` 実装。winit所有ループ(パターンA)の受け口。参照: `_doc/設計/イベントループとフレームペーシング.md`
-//! 開発用UIの表示切替だけは触れるフィールドが`据え付け`に閉じるため`画面へ重ねるuiの表示切り替え`にある。
+//! 開発用UIの表示切替だけは触れるフィールドが`ゲームのウインドウ`に閉じるため`画面へ重ねるuiの表示切り替え`にある。
 //! 起動時に1回だけ走る生成と格納は`resume`にある。
 
 #[path = "handler/resume.rs"]
@@ -19,16 +19,16 @@ use winit::window::WindowId;
 impl ApplicationHandler for アプリ {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         // 2度目以降の`resumed`で何もしないことは、`resume`が起動時に一度だけ使う設定を消費したかどうかが決める。
-        self.起動時に組み上げて据える(event_loop);
+        self.起動時に組み上げてアプリへ収める(event_loop);
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
         // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らない。二つのウインドウの検証計画の2つ目のウインドウの出来事は、寸法の変更だけをレンダラーへ渡して終える。
-        if self.据え付け.as_ref().is_some_and(|据え付け| 据え付け.表示().ウィンドウ().id() != window_id) {
+        if self.ゲームのウインドウ.as_ref().is_some_and(|ゲームのウインドウ| ゲームのウインドウ.表示().メインのウインドウ().id() != window_id) {
             self.メインでないウインドウの出来事を受ける(event_loop, window_id, &event);
             return;
         }
-        let egui消費済みか = self.据え付け.as_mut().is_some_and(|据え付け| 据え付け.uiがwinitイベントを消費したか(&event));
+        let egui消費済みか = self.ゲームのウインドウ.as_mut().is_some_and(|ゲームのウインドウ| ゲームのウインドウ.uiがwinitイベントを消費したか(&event));
         self.f3押下を確認する(&event);
 
         // 入力層はwinitイベントを蓄積するだけで、以降のmatchが既存の責務を続ける（カメラの操作意図への写像は`入力状態`内部で完結し、blitz_engineはwinitを知らない）。eguiが消費したイベント(ポインタ/キーボードがUI操作中)はカメラ入力へ流さない。
@@ -39,8 +39,8 @@ impl ApplicationHandler for アプリ {
         match event {
             WindowEvent::RedrawRequested => self.一フレーム実行する(event_loop),
             WindowEvent::Resized(_) => {
-                if let Some(据え付け) = &mut self.据え付け {
-                    据え付け.表示mut().提示寸法の変更を通知する();
+                if let Some(ゲームのウインドウ) = &mut self.ゲームのウインドウ {
+                    ゲームのウインドウ.表示mut().提示寸法の変更を通知する();
                 }
             }
             WindowEvent::CloseRequested => event_loop.exit(),
@@ -49,8 +49,8 @@ impl ApplicationHandler for アプリ {
     }
 
     fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
-        if let Some(据え付け) = &self.据え付け {
-            据え付け.表示().ウィンドウ().request_redraw();
+        if let Some(ゲームのウインドウ) = &self.ゲームのウインドウ {
+            ゲームのウインドウ.表示().メインのウインドウ().request_redraw();
         }
     }
 }

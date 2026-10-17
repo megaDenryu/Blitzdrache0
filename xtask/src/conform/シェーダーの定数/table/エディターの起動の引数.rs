@@ -7,9 +7,9 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 4] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/起動の指定def.rs",
-        正本の前置き: "const 画面の確かめの語: &str = ",
-        写しパス: "xtask/src/エディターの画面の確かめ.rs",
-        写しの前置き: "const 画面の確かめの引数: &str = ",
+        正本の前置き: "const 画面の自動テストの語: &str = ",
+        写しパス: "xtask/src/エディターの画面の自動テスト.rs",
+        写しの前置き: "const 画面の自動テストの引数: &str = ",
     },
     定数の組 {
         正本パス: "crates/blitz_editor/src/起動の指定def.rs",

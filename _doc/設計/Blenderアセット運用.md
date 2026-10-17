@@ -118,7 +118,7 @@ Blenderが生成した小物は、板の世界(`chunk_world`)の宣言に並ぶ�
 
 ### 石積みの小屋を絵に出す経路
 
-`props/stone_hut.glb`は屋内の多光源の検収世界(`stone_hut_world`、シーンの安定IDは`prop_stone_hut_interior`)が読む。据え方は群でなく**固定物の据え付け**である。群の原型は全段で1つのマテリアルを共有する形式契約を持ち、石と木の2材質を持つこの小屋を受け取れないためである(`crates/blitz_asset_compiler/src/loader/archetype_material.rs`)。地面へ固定物を据える経路は場所巡りの世界の目印の柱が持っていたものを一般化して共有している(`crates/blitz_asset_compiler/src/固定物の据え付けdef.rs`)。
+`props/stone_hut.glb`は屋内の多光源の検収世界(`stone_hut_world`、シーンの安定IDは`prop_stone_hut_interior`)が読む。据え方は群でなく**固定物を置く場所の指定**である。群の原型は全段で1つのマテリアルを共有する形式契約を持ち、石と木の2材質を持つこの小屋を受け取れないためである(`crates/blitz_asset_compiler/src/loader/archetype_material.rs`)。地面へ固定物を据える経路は場所巡りの世界の目印の柱が持っていたものを一般化して共有している(`crates/blitz_asset_compiler/src/固定物を置く場所の指定def.rs`)。
 
 据え付けは回転を持たないため、小屋は原型の姿勢のまま立つ。この原型の戸口は局所+Z軸を向いており、世界の+Z軸を向いて立つ。カメラは小屋より+Z側に立ち、戸口ごしに屋内を見る。テクスチャ格納の方式は既定(全てRGBA8)のままであり、2048画素四方のベースカラー2枚を含む実行時形式は約34メガバイトになる。
 

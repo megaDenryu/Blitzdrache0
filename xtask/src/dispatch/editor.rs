@@ -7,7 +7,7 @@ use crate::editor::{self, 建物外形カタログ};
 use crate::インストーラーの組み立て::インストーラーの組み立ての材料;
 use crate::エディターのシーンビュー4つのgpu時間の計測;
 use crate::エディターの地形の焼き直しの計測;
-use crate::エディターの画面の確かめ;
+use crate::エディターの画面の自動テスト;
 use crate::契約の書き出し;
 use crate::建物を焼く;
 
@@ -18,7 +18,7 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
         "bake-building" => Some(建物を焼く::建物1棟を焼いて起動する(引数一覧)),
         "contract-export" => Some(to終了コード(契約の書き出し::try_型契約を書き出す())),
         "installer" => Some(to終了コード(インストーラーの組み立ての材料::check揃っていること().and_then(|材料| 材料.try_インストーラーを組み立てる()))),
-        "editor-smoke" => Some(エディターの画面の確かめ::checkエディターの画面()),
+        "editor-smoke" => Some(エディターの画面の自動テスト::checkエディターの画面()),
         "editor-four-views-gpu-time" => Some(エディターのシーンビュー4つのgpu時間の計測::エディターのシーンビュー4つのgpu時間を計測する(引数一覧)),
         "editor-terrain-rebake" => Some(エディターの地形の焼き直しの計測::エディターの地形の焼き直しを計測する(引数一覧)),
         _ => None,

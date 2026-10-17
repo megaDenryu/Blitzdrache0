@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use blitz_chunk_editing_view::寄せる距離;
-use blitz_display::表示の据え付けdef::表示の据え付け;
+use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{シーンビューの番号, 映し方と描き方を選ぶ操作};
 use blitz_math::{ワールド, 位置};
 use blitz_render::シーンを描く矩形;
@@ -91,7 +91,7 @@ impl 開いているシーンビューMap {
     /// 利用者が番号のシーンビューの右上のボタンで求めた映し方と描き方を選ぶ操作を、そのシーンビューにだけ当てる(説明書「3.9 シーンビューごとの設定」)。開いていない番号なら何もしない。
     /// シーンビューをMapから取り出して値で当て、作り直せたときも作り直せなかったときもMapへ戻す。描き方を変える操作が描画資源の番号を値で使い切るためである。
     pub(crate) fn try_apply映し方と描き方を選ぶ操作(
-        &mut self, 番号: シーンビューの番号, 操作: 映し方と描き方を選ぶ操作, 表示: &mut 表示の据え付け
+        &mut self, 番号: シーンビューの番号, 操作: 映し方と描き方を選ぶ操作, 表示: &mut アプリのウインドウ
     ) -> Result<(), シーンビューの描き方の変更Error> {
         let Some(シーンビュー) = self.番号ごとのシーンビュー.remove(&番号) else {
             return Ok(());

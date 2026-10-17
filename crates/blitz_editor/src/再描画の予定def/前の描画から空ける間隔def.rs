@@ -59,7 +59,7 @@ impl 前の描画から空ける間隔 {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use blitz_display::表示の据え付けdef::再描画の要求;
+    use blitz_display::アプリのウインドウdef::再描画の要求;
 
     use super::{前の描画から空ける間隔, 次の描画の時期Result, 表示の周期};
     use crate::再描画の予定def::{再描画の予定, 描画の終わり方, 自動露出の収束を待つ時間};

@@ -3,7 +3,7 @@
 //! 起動したときの値はウィンドウから読み、ウィンドウを別の倍率の画面へ移したときは winit の倍率の変更の出来事から受け直す(起動したときの値は出来事として届かないため)。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use winit::window::Window;
 
 /// 表示倍率とは、OS の表示倍率を掛ける前の1論理画素が、掛けた後の何物理画素にあたるかを表す、正の有限の値のことである。

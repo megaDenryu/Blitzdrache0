@@ -17,7 +17,7 @@
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::instruction::{据えた部品の番号, 接合の指示};
+use super::instruction::{置いた部品の番号, 接合の指示};
 
 /// 骨格1つへ張る床。`床を張る`は骨格の床のはめ口へ床板の外枠を噛み合わせる。
 #[derive(Debug, Clone, PartialEq)]
@@ -33,7 +33,7 @@ pub enum 骨格へ張る床 {
 impl 骨格へ張る床 {
     /// 名指した骨格へ床を張る指示。張らない宣言では指示が1件も出ない。
     /// **一致の様式であるため、面上の位置は中心のほかに置きようがない。**
-    pub(super) fn to接合の指示(&self, 親: 据えた部品の番号) -> Option<接合の指示> {
+    pub(super) fn to接合の指示(&self, 親: 置いた部品の番号) -> Option<接合の指示> {
         let Self::床を張る { 部品, 床のはめ口, 床の外枠 } = self else {
             return None;
         };

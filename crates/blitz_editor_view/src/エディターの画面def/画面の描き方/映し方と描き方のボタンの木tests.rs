@@ -3,7 +3,7 @@
 
 use std::time::Instant;
 
-use blitz_display::表示の据え付けdef::{UIへ描く画面, 再描画の要求};
+use blitz_display::アプリのウインドウdef::{UIへ描く画面, 再描画の要求};
 use egui::{Event, Modifiers, PointerButton, Pos2, RawInput, Rect, Shape, epaint::ClippedShape, vec2};
 
 use super::super::履歴のボタンtests::{何も置かない道具, 試験の画面};

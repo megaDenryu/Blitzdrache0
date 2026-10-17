@@ -14,7 +14,7 @@
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::instruction::{据えた部品の番号, 接合の指示};
+use super::instruction::{置いた部品の番号, 接合の指示};
 use super::規則のerror::規則の生成Error;
 use super::選択肢の添字::calc添字;
 use super::飾りの上へ積み足す部品def::飾りの上へ積み足す部品;
@@ -42,7 +42,7 @@ impl 壁の外面の飾り {
 
     /// 名指した壁の名指した取付面へこの候補を差し込む指示。付けない候補では指示が1件も出ない。
     /// **面上の位置が中心なのは、この取付面が意匠のずらしを持たないためである。**
-    pub(super) fn to接合の指示(&self, 親: 据えた部品の番号, 飾り取付: &接合点名) -> Option<接合の指示> {
+    pub(super) fn to接合の指示(&self, 親: 置いた部品の番号, 飾り取付: &接合点名) -> Option<接合の指示> {
         let Self::差し込む {
             部品, 差込口, 法線方向のずらし, ..
         } = self

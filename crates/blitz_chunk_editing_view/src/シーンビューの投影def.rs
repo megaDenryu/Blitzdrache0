@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`「2.3 平行投影の視野と描画視点」
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::表示の据え付けdef::物理画素の実数;
+use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_engine::{カメラ, 平行投影の視野};
 use blitz_math::ワールド;
 use blitz_render::{シーンの中のカーソルの位置, シーンの描画寸法, 寸法を決めたシーンを描く場所, 提示画像の中のカーソルの位置};

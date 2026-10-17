@@ -21,7 +21,7 @@ use blitz_engine::カメラ;
 use super::時間進行配線def::描画機会の番号;
 use crate::cli::起動設定;
 use crate::error::起動Error;
-use crate::smoke::平行投影の完全な描き方の計画::平行投影の確かめる世界;
+use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;
 use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
 use 個体詳細段探査def::個体詳細段探査;
 
@@ -67,8 +67,8 @@ impl 自己操作の配線 {
     }
 
     /// 平行投影の完全な描き方の視点を描くときに確かめる世界。平行投影の完全な描き方の検証計画を選んだスモーク実行だけが返し、ほかの起動はこの視点を描かない。
-    pub(in crate::app) fn try_平行投影の確かめる世界(&self) -> Result<Option<平行投影の確かめる世界>, 起動Error> {
-        self.スモーク実行.as_ref().map_or(Ok(None), スモーク実行::try_平行投影の確かめる世界)
+    pub(in crate::app) fn try_平行投影の自動テストの世界(&self) -> Result<Option<平行投影の自動テストの世界>, 起動Error> {
+        self.スモーク実行.as_ref().map_or(Ok(None), スモーク実行::try_平行投影の自動テストの世界)
     }
 
     /// 2つ目のOSのウインドウを開いて描くか。二つのウインドウの検証計画を選んだスモーク実行だけが開く。
