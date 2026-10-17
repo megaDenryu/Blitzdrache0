@@ -87,6 +87,8 @@ pub mod 道路の編集;
 mod 選んだものへ寄せる先def;
 #[path = "選択の道具の名乗りdef.rs"]
 mod 選択の道具の名乗りdef;
+#[path = "配置情報の欄の変更def.rs"]
+mod 配置情報の欄の変更def;
 #[path = "重ね描きの集め先def.rs"]
 mod 重ね描きの集め先def;
 #[path = "頂点を焼き直すチャンクdef.rs"]
@@ -121,5 +123,6 @@ pub use 筆の道具の名乗りdef::{地表ペイントの名乗り, 造成の�
 pub use 視線の光線def::視線の光線;
 pub use 選んだものへ寄せる先def::{寄せる距離, 寄せる距離の生成Error, 選んだものへ寄せる先};
 pub use 選択の道具の名乗りdef::選択の名乗り;
+pub use 配置情報の欄の変更def::配置情報の欄の変更;
 pub use 重ね描きの集め先def::重ね描きの集め先;
 pub use 頂点を焼き直すチャンクdef::頂点を焼き直すチャンク;
