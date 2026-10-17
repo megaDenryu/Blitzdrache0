@@ -37,7 +37,7 @@ macro_rules! 配置情報の一覧の行を作る [
         }
 
         /// 配置情報の一覧の行Listとは、世界のファイルの配置情報を、種類ごとにまとめて名前の順に並べた一覧の行の並びのことである。`配置情報の種類の一覧!` が生成する。
-        #[derive(Debug, Clone, PartialEq)]
+        #[derive(Debug, Clone, PartialEq, Default)]
         pub struct 配置情報の一覧の行List(Vec<配置情報の一覧の行>);
 
         impl blitz_design::M不変Data for 配置情報の一覧の行List {}

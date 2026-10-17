@@ -37,3 +37,7 @@ impl 配置情報の欄の変更 {
         self.対象.try_欄の変更からコマンドを作る(ファイル, self.変更)
     }
 }
+
+#[cfg(test)]
+#[path = "配置情報の欄の変更def/配置情報の欄の変更tests.rs"]
+mod 配置情報の欄の変更tests;
