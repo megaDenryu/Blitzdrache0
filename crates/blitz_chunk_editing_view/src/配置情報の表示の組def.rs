@@ -23,7 +23,7 @@ pub struct 配置情報の表示の組 {
 }
 
 impl 配置情報の表示の組 {
-    /// 物の通常の絵の代わりに描く仮の Transform を置き換える。ギズモがつまんで動かすあいだは置き、放したときと Esc でやめたときは無いにして物を通常の絵に戻す。
+    /// 物の通常の絵の代わりに描く仮の Transform を置き換える。ギズモでつかんで動かすあいだは置き、放したときと Esc でやめたときは無いにして物を通常の絵に戻す。
     pub fn set仮のtransform(&mut self, 仮のtransform: Option<選んでいる配置情報のTransform>) {
         self.仮のtransform = 仮のtransform;
     }

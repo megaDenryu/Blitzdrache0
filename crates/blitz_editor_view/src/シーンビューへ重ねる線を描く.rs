@@ -10,7 +10,7 @@ use crate::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる色}
 const 線の太さ: f32 = 2.5;
 
 impl 重ねる色 {
-    fn toegui色(self) -> Color32 {
+    fn to_egui色(self) -> Color32 {
         match self {
             Self::赤 => Color32::from_rgb(0xef, 0x44, 0x44),
             Self::緑 => Color32::from_rgb(0x22, 0xc5, 0x5e),
@@ -27,7 +27,7 @@ impl 重ねる折れ線 {
             .iter()
             .map(|点| 矩形の左上 + egui::vec2(点.右へ().物理画素の数() / 点あたり画素数, 点.下へ().物理画素の数() / 点あたり画素数))
             .collect();
-        筆.add(egui::Shape::line(点の並び, Stroke::new(線の太さ, self.色().toegui色())));
+        筆.add(egui::Shape::line(点の並び, Stroke::new(線の太さ, self.色().to_egui色())));
     }
 }
 

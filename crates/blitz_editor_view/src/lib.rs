@@ -23,20 +23,20 @@ mod エディターの操作の一覧;
 mod エディターの操作の宣言def;
 #[path = "エディターの画面def.rs"]
 mod エディターの画面def;
-#[path = "ギズモの形def.rs"]
-mod ギズモの形def;
+#[path = "ギズモの操作kinddef.rs"]
+mod ギズモの操作kinddef;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
 #[path = "シーンビューごとの描画の知らせmapdef.rs"]
 mod シーンビューごとの描画の知らせmapdef;
 #[path = "シーンビューの描き方def.rs"]
 mod シーンビューの描き方def;
+#[path = "シーンビューの映し方def.rs"]
+mod シーンビューの映し方def;
 #[path = "シーンビューへ重ねる線def.rs"]
 mod シーンビューへ重ねる線def;
 #[path = "シーンビューへ重ねる線を描く.rs"]
 mod シーンビューへ重ねる線を描く;
-#[path = "シーンビューの映し方def.rs"]
-mod シーンビューの映し方def;
 #[path = "シーンビュー欄の前回の状態def.rs"]
 mod シーンビュー欄の前回の状態def;
 #[path = "パネルの操作def.rs"]
@@ -73,16 +73,16 @@ mod 映し方と描き方のボタンdef;
 mod 映し方と描き方のボタンの表示def;
 #[path = "映し方と描き方を選ぶ操作def.rs"]
 mod 映し方と描き方を選ぶ操作def;
-#[path = "次の履歴の項目def.rs"]
-mod 次の履歴の項目def;
 #[path = "欄の操作def.rs"]
 mod 欄の操作def;
-#[path = "確定前の欄の変更def.rs"]
-mod 確定前の欄の変更def;
+#[path = "次の履歴の項目def.rs"]
+mod 次の履歴の項目def;
 #[path = "画面から求めた操作def.rs"]
 mod 画面から求めた操作def;
 #[path = "画面の装飾.rs"]
 mod 画面の装飾;
+#[path = "確定前の欄の変更def.rs"]
+mod 確定前の欄の変更def;
 #[path = "編集モードの番号def.rs"]
 mod 編集モードの番号def;
 #[path = "編集対象の見出しdef.rs"]
@@ -121,11 +121,11 @@ pub use エディターのパネルの並べ方def::{エディターのパネル
 pub use エディターの操作の一覧::エディターの操作の一覧;
 pub use エディターの操作の宣言def::エディターの操作の宣言;
 pub use エディターの画面def::{エディターの画面, 借りた資源で描く画面, 画面の操作};
-pub use ギズモの形def::ギズモの形;
+pub use ギズモの操作kinddef::ギズモの操作Kind;
 pub use シーンビューが受け取りうる入力def::シーンビューが受け取りうる入力;
-pub use シーンビューへ重ねる線def::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
 pub use シーンビューの描き方def::シーンビューの描き方Kind;
 pub use シーンビューの映し方def::シーンビューの映し方Kind;
+pub use シーンビューへ重ねる線def::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
 pub use シーンビュー欄の前回の状態def::シーンビュー欄の前回の状態;
 pub use パネルの操作def::パネルの操作;
 pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
@@ -142,11 +142,11 @@ pub use 文字の入力の状態def::文字の入力の状態;
 pub use 映し方と描き方のボタンの表示def::映し方と描き方のボタンの表示;
 pub use 映し方と描き方を選ぶ操作def::映し方と描き方を選ぶ操作;
 pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
-pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
 pub use 欄の操作def::欄の操作;
-pub use 確定前の欄の変更def::確定前の欄の変更;
+pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面の装飾::画面のテーマ;
+pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
 pub use 視点の操作def::{視点の向き, 視点の操作};
