@@ -62,6 +62,8 @@ mod 見下ろし図の下地のテクスチャdef;
 mod 試験で使う地面の光線;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
+#[path = "配置情報と散布の表示.rs"]
+mod 配置情報と散布の表示;
 
 use std::process::ExitCode;
 
