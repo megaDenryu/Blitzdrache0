@@ -62,6 +62,11 @@ mod 回転の力学;
 mod 回転の力学tests;
 #[path = "frame/回転の合成.rs"]
 mod 回転の合成;
+#[path = "frame/回転の角度の組def.rs"]
+mod 回転の角度の組def;
+#[cfg(test)]
+#[path = "frame/回転の角度の組tests.rs"]
+mod 回転の角度の組tests;
 #[path = "frame/回転ベクトルdef.rs"]
 mod 回転ベクトルdef;
 #[path = "frame/回転衝撃def.rs"]
@@ -137,6 +142,7 @@ pub use two_tier_position_error::二段の位置の生成Error;
 pub use velocity::速度;
 pub use カメラ相対位置def::{カメラ相対位置, 座標変換Error};
 pub use クォータニオンの生成errordef::クォータニオンの生成Error;
+pub use 回転の角度の組def::回転の角度の組;
 pub use 回転ベクトルdef::回転ベクトル;
 pub use 回転衝撃def::回転衝撃;
 pub use 大域ワールド位置def::大域ワールド位置;

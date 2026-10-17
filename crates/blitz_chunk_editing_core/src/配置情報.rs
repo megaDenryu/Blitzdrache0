@@ -6,8 +6,6 @@
 
 #[path = "配置情報/三次元の回転def.rs"]
 mod 三次元の回転def;
-#[path = "配置情報/回転の角度の組def.rs"]
-mod 回転の角度の組def;
 #[path = "配置情報/固有の欄を持たないdef.rs"]
 mod 固有の欄を持たないdef;
 #[path = "配置情報/大きさを持たないdef.rs"]
@@ -81,7 +79,6 @@ mod 配置情報の欄の振り分けtests;
 mod 配置情報の種類の一覧tests;
 
 pub use 三次元の回転def::三次元の回転;
-pub use 回転の角度の組def::回転の角度の組;
 pub use 固有の欄を持たないdef::固有の欄を持たない;
 pub use 大きさを持たないdef::大きさを持たない;
 pub use 座標軸def::座標軸;
