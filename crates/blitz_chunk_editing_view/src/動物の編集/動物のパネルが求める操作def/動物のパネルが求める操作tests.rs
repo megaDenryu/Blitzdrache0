@@ -5,6 +5,7 @@
 use blitz_chunk_editing_core::{
     チャンクあたりの格子解像度, チャンク中心から測った水平の位置, 一軸あたりのチャンク数, 三次元の回転, 世界のファイル, 世界のファイルCommand, 世界の区画割り, 動物Command, 動物の識別子, 動物の配置, 動物定義の識別子, 編集中のチャンク, 軸ごとの大きさ,
 };
+use blitz_design::MEntity;
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
 
 use super::動物のパネルが求める操作;
