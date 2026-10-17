@@ -16,8 +16,8 @@ macro_rules! 選んでいる配置情報を作る {
             )+
         }
 
-        impl ::blitz_design::M不変Data for 選んでいる配置情報 {}
-        impl ::blitz_design::MValueObject for 選んでいる配置情報 {}
+        impl blitz_design::M不変Data for 選んでいる配置情報 {}
+        impl blitz_design::MValueObject for 選んでいる配置情報 {}
 
         impl 選んでいる配置情報 {
             /// 選んでいる配置情報の種類の表示名。
@@ -37,17 +37,22 @@ macro_rules! 選んでいる配置情報を作る {
 
             /// 選んでいる配置情報の画面に出す名前。世界のファイルに無ければ無い。
             pub fn find画面に出す名前(&self, ファイル: &$crate::世界のファイル) -> Option<$crate::画面に出す名前> {
-                use $crate::配置情報置き場の振り分け先 as _;
+                use $crate::配置情報置き場の共通手順 as _;
                 match self {
                     $(Self::$種類(識別子) => <$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル).find画面に出す名前(識別子),)+
                 }
             }
 
-            /// 選んでいる配置情報の画面に出す名前を置き換えるコマンド。
+            /// 選んでいる配置情報の画面に出す名前を置き換えるコマンド。世界のファイルに無ければ `選んでいる配置情報が無い` を返す。
             pub fn try_名前を置き換えるコマンドを作る(&self, ファイル: &$crate::世界のファイル, 名前: $crate::画面に出す名前) -> Result<$crate::世界のファイルCommand, $crate::配置情報のコマンドの生成Error> {
                 use $crate::配置情報置き場 as _;
+                use $crate::配置情報置き場の共通手順 as _;
                 match self {
-                    $(Self::$種類(識別子) => Ok(<$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル).try_名前を置き換えるコマンドを作る(識別子, 名前)?),)+
+                    $(Self::$種類(識別子) => {
+                        let 置き場 = <$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル);
+                        置き場.try_find配置情報(識別子)?;
+                        Ok(置き場.try_名前を置き換えるコマンドを作る(識別子, 名前)?)
+                    })+
                 }
             }
         }

@@ -111,11 +111,11 @@ mod 角の勾配def;
 mod 角速度def;
 #[path = "frame/軸から求める回転.rs"]
 mod 軸から求める回転;
-#[path = "frame/軸のまわりの角度と回転の行き来.rs"]
-mod 軸のまわりの角度と回転の行き来;
 #[cfg(test)]
 #[path = "frame/軸から求める回転tests.rs"]
 mod 軸から求める回転tests;
+#[path = "frame/軸のまわりの角度と回転の行き来.rs"]
+mod 軸のまわりの角度と回転の行き来;
 #[path = "frame/逆慣性テンソルdef.rs"]
 mod 逆慣性テンソルdef;
 #[path = "frame/透視投影の量def.rs"]

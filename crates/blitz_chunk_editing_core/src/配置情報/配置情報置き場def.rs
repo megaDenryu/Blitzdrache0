@@ -5,7 +5,7 @@
 
 use std::fmt::{Debug, Display};
 
-use blitz_design::MEntityIdentifier;
+use blitz_design::{MEntityIdentifier, MValueObject};
 use blitz_editor_core::{インスペクターの欄, 欄の変更};
 
 use crate::配置情報::配置情報;
@@ -14,20 +14,21 @@ use crate::{
 };
 
 /// 配置情報置き場とは、1つの種類の配置情報を世界のファイルから読み、その種類のコマンドを作ると約束するトレイトのことである。
+/// 注意: 配置情報を除く関連型はどれも寿命に依らない(`'static`)。選んでいる配置情報とTransformと欄の識別子は、パネルが何フレームも持つ値だからである。
 pub trait 配置情報置き場<'ファイル>: Sized {
     /// 一覧の見出しとインスペクターの種類の欄に出す、種類の表示名。
     const 種類の表示名: 配置情報の種類の表示名;
 
     /// 識別子の型。`Ord` は一覧で同じ名前の行を並べる順であり、`Display` はインスペクターの識別子の欄に出す表記である。
-    type 識別子: MEntityIdentifier + Ord + Display + Debug;
+    type 識別子: MEntityIdentifier + Ord + Display + Debug + 'static;
     /// 種類が選んだ回転の型。
-    type 回転: 配置情報の回転;
+    type 回転: 配置情報の回転 + 'static;
     /// 種類が選んだ大きさの型。
-    type 大きさ: 配置情報の大きさ;
+    type 大きさ: 配置情報の大きさ + 'static;
     /// 世界のファイルから読んだ1件の配置情報の型。ファイルから借りてよい。
     type 配置情報: 配置情報<識別子 = Self::識別子, 回転 = Self::回転, 大きさ = Self::大きさ> + 'ファイル;
-    /// 種類に固有の欄の識別子の型。固有の欄を持たない種類は `std::convert::Infallible` を選ぶ。
-    type 固有の欄の識別子: Clone + PartialEq + Debug;
+    /// 種類に固有の欄の識別子の型。固有の欄を持たない種類は `固有の欄を持たない` を選ぶ。
+    type 固有の欄の識別子: MValueObject + Debug + 'static;
 
     /// 開いている世界のファイルから作る。
     fn from世界のファイル(ファイル: &'ファイル 世界のファイル) -> Self;

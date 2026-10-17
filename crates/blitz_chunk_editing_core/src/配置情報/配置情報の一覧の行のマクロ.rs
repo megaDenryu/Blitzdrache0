@@ -15,8 +15,8 @@ macro_rules! 配置情報の一覧の行を作る {
             名前: $crate::画面に出す名前,
         }
 
-        impl ::blitz_design::M不変Data for 配置情報の一覧の行 {}
-        impl ::blitz_design::MValueObject for 配置情報の一覧の行 {}
+        impl blitz_design::M不変Data for 配置情報の一覧の行 {}
+        impl blitz_design::MValueObject for 配置情報の一覧の行 {}
 
         impl 配置情報の一覧の行 {
             /// 行を押したときに選ぶ配置情報。
@@ -39,20 +39,19 @@ macro_rules! 配置情報の一覧の行を作る {
         #[derive(Debug, Clone, PartialEq)]
         pub struct 配置情報の一覧の行List(Vec<配置情報の一覧の行>);
 
-        impl ::blitz_design::M不変Data for 配置情報の一覧の行List {}
-        impl ::blitz_design::MValueObject for 配置情報の一覧の行List {}
+        impl blitz_design::M不変Data for 配置情報の一覧の行List {}
+        impl blitz_design::MValueObject for 配置情報の一覧の行List {}
 
         impl 配置情報の一覧の行List {
             /// 世界のファイルの全部の配置情報から行の並びを作る。
             pub fn from世界のファイル(ファイル: &$crate::世界のファイル) -> Self {
-                use ::blitz_design::MEntity as _;
                 use $crate::配置情報::配置情報 as _;
-                use $crate::配置情報置き場の振り分け先 as _;
+                use $crate::配置情報置き場の共通手順 as _;
                 let mut 行の並び = Vec::new();
                 $(
                     let 種類の表示名 = <$crate::$置き場 as $crate::配置情報置き場>::種類の表示名;
                     行の並び.extend(<$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル).名前の順の配置情報の並び().into_iter().map(|配置情報| 配置情報の一覧の行 {
-                        対象: 選んでいる配置情報::$種類(配置情報.識別子().clone()),
+                        対象: 選んでいる配置情報::$種類(blitz_design::MEntity::識別子(&配置情報).clone()),
                         種類の表示名,
                         名前: 配置情報.画面に出す名前().clone(),
                     }));
@@ -65,5 +64,11 @@ macro_rules! 配置情報の一覧の行を作る {
                 &self.0
             }
         }
+
+        const _: () = {
+            use blitz_design::M射影関数;
+            use $crate::世界のファイル;
+            const _: M射影関数<世界のファイル, 配置情報の一覧の行List> = M射影関数::new(配置情報の一覧の行List::from世界のファイル);
+        };
     };
 }

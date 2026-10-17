@@ -20,8 +20,8 @@ macro_rules! 選んでいる配置情報のTransformを作る {
             )+
         }
 
-        impl ::blitz_design::M不変Data for 選んでいる配置情報のTransform {}
-        impl ::blitz_design::MValueObject for 選んでいる配置情報のTransform {}
+        impl blitz_design::M不変Data for 選んでいる配置情報のTransform {}
+        impl blitz_design::MValueObject for 選んでいる配置情報のTransform {}
 
         impl 選んでいる配置情報のTransform {
             /// Transformを持つ配置情報。
@@ -46,11 +46,16 @@ macro_rules! 選んでいる配置情報のTransformを作る {
                 }
             }
 
-            /// この値のTransformで、対象の配置情報のTransformを置き換えるコマンド。
+            /// この値のTransformで、対象の配置情報のTransformを置き換えるコマンド。対象が世界のファイルに無ければ `選んでいる配置情報が無い` を返す。
             pub fn try_transformを置き換えるコマンドを作る(&self, ファイル: &$crate::世界のファイル) -> Result<$crate::世界のファイルCommand, $crate::配置情報のコマンドの生成Error> {
                 use $crate::配置情報置き場 as _;
+                use $crate::配置情報置き場の共通手順 as _;
                 match self {
-                    $(Self::$種類(識別子, transform) => Ok(<$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル).try_transformを置き換えるコマンドを作る(識別子, *transform)?),)+
+                    $(Self::$種類(識別子, transform) => {
+                        let 置き場 = <$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル);
+                        置き場.try_find配置情報(識別子)?;
+                        Ok(置き場.try_transformを置き換えるコマンドを作る(識別子, *transform)?)
+                    })+
                 }
             }
         }
