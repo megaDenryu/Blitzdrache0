@@ -4,6 +4,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
+use crate::{建物の確認Error, 画面に出す名前};
+
 /// 建物定義の識別子とは、置ける建物の外形定義の表にある、屋根を載せた一間四方の家・屋根を載せた二段の家・煙突を付けた一間四方の家のどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 建物定義の識別子 {
@@ -43,5 +45,10 @@ impl 建物定義の識別子 {
     /// 表記が表のどれかの名前と同じなら、その識別子。表に無い表記なら無い。保存の形から読むときに使う。
     pub fn find表記(表記: &str) -> Option<Self> {
         Self::全部.into_iter().find(|識別子| 識別子.表記() == 表記)
+    }
+
+    /// 置いたときの画面に出す名前 `<表示名> <番号>`。
+    pub fn try_to置いたときの名前(self, 番号: u32) -> Result<画面に出す名前, 建物の確認Error> {
+        画面に出す名前::try_new(format!("{} {番号}", self.表示名())).map_err(建物の確認Error::名前が不正)
     }
 }
