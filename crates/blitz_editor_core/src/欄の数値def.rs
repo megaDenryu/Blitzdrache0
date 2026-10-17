@@ -84,3 +84,7 @@ pub enum 欄の数値の置き換えError {
 
 impl M不変Data for 欄の数値の置き換えError {}
 impl MValueObject for 欄の数値の置き換えError {}
+
+#[cfg(test)]
+#[path = "欄の数値def/欄の数値tests.rs"]
+mod 欄の数値tests;
