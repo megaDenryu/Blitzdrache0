@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::{
     ファイルの中の編集中のチャンク, 世界のファイル, 世界のファイルCommand, 動物Command, 動物定義, 建物Command, 建物外形定義, 画面に出す名前, 編集中のチャンク, 選んでいる配置情報, 配置情報の既定の欄, 配置情報の欄
 };
-use blitz_editor_core::{欄の値, 欄の変更};
+use blitz_editor_core::{欄の値, 欄の変更, 編集できるファイル};
 use blitz_math::{大域メートル, 大域ワールド位置};
 
 use super::配置情報の欄の変更;
