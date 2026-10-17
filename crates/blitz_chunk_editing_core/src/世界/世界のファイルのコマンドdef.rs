@@ -8,7 +8,7 @@ use crate::地表材質::材質Command;
 use crate::見下ろし図::{確かめた見下ろし図のコマンド, 見下ろし図Command};
 use crate::道路::道路Command;
 use crate::{世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた世界のファイルのコマンド, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 造成Command};
-use crate::{動物Command, 建物Command, 建物の識別子, 散布Command, 確かめた動物のコマンド};
+use crate::{動物Command, 建物Command, 散布Command, 確かめた動物のコマンド, 選んでいる配置情報};
 
 /// 世界のファイルのコマンドとは、世界のファイルを変える1回の操作を、資源ごとのコマンドの選択肢で表したもののことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -34,11 +34,12 @@ impl MStateMachineCommandInput for 世界のファイルCommand {}
 impl MCommand for 世界のファイルCommand {}
 
 impl 世界のファイルCommand {
-    /// 建物を置くか複製するコマンドなら、置く建物の識別子。ほかのコマンドなら無い。層6が置いた建物を選ぶために読む。
-    pub fn 置く建物の識別子(&self) -> Option<建物の識別子> {
+    /// 建物か動物を置くか複製するコマンドなら、置いた物を指す選んでいる配置情報。ほかのコマンドなら無い。層6が置いた物を選ぶために読む。
+    pub fn find置いた配置情報(&self) -> Option<選んでいる配置情報> {
         match self {
-            Self::建物(建物) => 建物.置く建物の識別子().cloned(),
-            Self::造成(_) | Self::材質(_) | Self::散布(_) | Self::道路(_) | Self::見下ろし図(_) | Self::動物(_) => None,
+            Self::建物(建物) => 建物.置く建物の識別子().cloned().map(選んでいる配置情報::建物),
+            Self::動物(動物) => 動物.置く動物の識別子().cloned().map(選んでいる配置情報::動物),
+            Self::造成(_) | Self::材質(_) | Self::散布(_) | Self::道路(_) | Self::見下ろし図(_) => None,
         }
     }
 
