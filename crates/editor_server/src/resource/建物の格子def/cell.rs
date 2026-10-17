@@ -31,7 +31,7 @@ pub enum 升目の屋根 {
     載せる,
 }
 
-/// 升目の宣言とは、1つの升目に据わる骨格が4つの側面と2つの水平な面で何を受けるかの指定のことである。
+/// 升目の宣言とは、1つの升目に置かれる骨格が4つの側面と2つの水平な面で何を受けるかの指定のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(TS))]
 pub struct 升目の宣言 {

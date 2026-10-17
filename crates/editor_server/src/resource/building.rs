@@ -10,7 +10,7 @@ use super::建物定義の識別子::建物定義ID;
 use super::数値の確認::{check有限であること, check正の有限数であること};
 use super::検証error::資源の確認Error;
 
-/// 建物の配置とは、1件の建物をチャンクへ据える指定のことである。
+/// 建物の配置とは、1件の建物をチャンクへ置く指定のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[allow(non_snake_case)]

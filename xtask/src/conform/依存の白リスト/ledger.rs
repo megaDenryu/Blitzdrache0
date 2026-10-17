@@ -57,7 +57,7 @@
 //! ゲームの実行ファイルは使わないため、共有の層には名指さない(blitz_app の行に blitz_collision が無い。参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断15」)。
 //! 共有の層のクレートは、下の `共有の層` の宣言で名指す。名指したクレートの行が blitz_app の行に含まれることは、その宣言が機械で確かめる。
 //! 共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
-//! blitz_display は表示の据え付けのクレート(裁定待ちの語)であり、表示の据え付けと埋め込みシェーダーの組み立ての2つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
+//! blitz_display はアプリのウインドウのクレート(裁定待ちの語)であり、アプリのウインドウと埋め込みシェーダーの組み立ての2つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
 //! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
@@ -112,7 +112,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
     ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
-    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // 表示の据え付け。見え方もゲームもエディターもsengen_eguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     (
         "blitz_app",
@@ -152,7 +152,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         &[
             "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアのファイルを絵へ変える(判断18)
             "blitz_design",
-            "blitz_display",     // シーンビューの中の画素の位置を、表示の据え付けが公開する物理画素の実数で測る
+            "blitz_display",     // シーンビューの中の画素の位置を、アプリのウインドウが公開する物理画素の実数で測る
             "blitz_editor_core", // 筆のドラッグが層3の開いている編集ファイルから見込みを始める
             "blitz_editor_view", // 筆の設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
@@ -173,13 +173,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
-            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の確かめの保存先を層3の型で作る
+            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
             "blitz_editor_view",
             "blitz_engine",
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
-            "sengen_egui", // 日本語フォントの候補を表示の据え付けへ渡す。共有の層の行へは書かない
+            "sengen_egui", // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
             "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
             "serde_json",  // 利用者ごとの設定のファイルの形
             "thiserror",
