@@ -99,3 +99,11 @@ impl 観測の記録 {
 #[cfg(test)]
 #[path = "観測の記録def/観測の記録tests.rs"]
 mod 観測の記録tests;
+
+#[cfg(test)]
+#[path = "観測の記録def/観測の記録test準備.rs"]
+mod 観測の記録test準備;
+
+#[cfg(test)]
+#[path = "観測の記録def/ホイールの操作後の判定tests.rs"]
+mod ホイールの操作後の判定tests;
