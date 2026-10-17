@@ -72,6 +72,9 @@ mod 試験用の種類の一覧test準備;
 #[path = "配置情報/試験用の配置情報test準備.rs"]
 mod 試験用の配置情報test準備;
 #[cfg(test)]
+#[path = "配置情報/配置情報の欄の変更のコマンドtests.rs"]
+mod 配置情報の欄の変更のコマンドtests;
+#[cfg(test)]
 #[path = "配置情報/配置情報の欄の振り分けtests.rs"]
 mod 配置情報の欄の振り分けtests;
 #[cfg(test)]

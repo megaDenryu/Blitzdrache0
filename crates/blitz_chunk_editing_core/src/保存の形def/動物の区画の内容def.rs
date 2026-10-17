@@ -11,7 +11,6 @@ use super::チャンクの区画の読み進めdef::{チャンクの区画の読
 use super::世界のファイルの読み込みError;
 use super::動物の区画の読み込みerrordef::動物の区画の読み込みError;
 use super::区画の種類def::区画Kind;
-use crate::配置情報::配置情報;
 use crate::{三次元の回転, 世界の動物, 動物の確認Error, 動物の識別子, 動物の配置, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
 
 // 動物の区画の内容を読み、世界の動物にする。
@@ -28,7 +27,7 @@ pub(super) fn 動物の区画の内容(動物: &世界の動物) -> Vec<u8> {
     let mut バイト列 = 件数の4バイト(動物.配置の並び().len()).to_vec();
     for 配置 in 動物.配置の並び() {
         バイト列.extend(文字列のバイト列(配置.識別子().表記()));
-        バイト列.extend(文字列のバイト列(配置.定義().表記()));
+        バイト列.extend(文字列のバイト列(配置.定義の識別子().表記()));
         let transform = 配置.transform();
         for 成分 in [transform.位置().x(), transform.位置().y(), transform.位置().z()] {
             バイト列.extend(成分.値().to_le_bytes());
