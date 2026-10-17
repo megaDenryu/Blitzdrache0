@@ -47,5 +47,4 @@ pub use 材質の筆跡def::材質の筆跡;
 pub(crate) use 格子点の勾配の角度def::格子点の勾配の角度;
 pub(crate) use 正規化する前の層の重みdef::正規化する前の層の重み;
 pub use 確かめた材質のコマンドdef::確かめた材質のコマンド;
-pub(crate) use 端へ寄せて補間する格子def::{実数の格子位置, 端へ寄せて補間する格子};
 pub use 筆の流量def::{筆の流量, 筆の流量の生成Error};
