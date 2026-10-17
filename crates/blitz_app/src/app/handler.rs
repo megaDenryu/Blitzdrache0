@@ -23,7 +23,7 @@ impl ApplicationHandler for アプリ {
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: WindowEvent) {
-        // 据え付けたウィンドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らない。二つのウインドウの検証計画の2つ目のウインドウの出来事は、寸法の変更だけをレンダラーへ渡して終える。
+        // ゲームのウインドウ以外のイベントは受けない。ゲームはウィンドウを1つしか作らない。二つのウインドウの検証計画の2つ目のウインドウの出来事は、寸法の変更だけをレンダラーへ渡して終える。
         if self.ゲームのウインドウ.as_ref().is_some_and(|ゲームのウインドウ| ゲームのウインドウ.表示().メインのウインドウ().id() != window_id) {
             self.メインでないウインドウの出来事を受ける(event_loop, window_id, &event);
             return;

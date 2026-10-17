@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-/// 表示の据え付けの生成とUI描画で起こる失敗。
+/// アプリのウインドウの生成とUI描画で起こる失敗。
 #[derive(Debug, Error)]
 pub enum アプリのウインドウError {
     /// OSがウィンドウを作れなかった。
