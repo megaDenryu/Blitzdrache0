@@ -5,7 +5,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::編集モードの番号;
+use crate::{ギズモの形, 編集モードの番号};
 
 /// 道具へ渡す操作とは、利用者が求めた、道具の画面が受けて自分の選択や表示を変える操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -18,6 +18,8 @@ pub enum 道具へ渡す操作 {
     筆の半径を小さくする,
     /// ]。筆の半径を大きくする。
     筆の半径を大きくする,
+    /// Z・X・C。選んだ物の上へ出すギズモの形を選ぶ。
+    ギズモの形を選ぶ(ギズモの形),
 }
 
 impl M不変Data for 道具へ渡す操作 {}
@@ -28,7 +30,7 @@ impl 道具へ渡す操作 {
     pub(crate) fn 押し続けると繰り返すか(&self) -> bool {
         match self {
             Self::筆の半径を小さくする | Self::筆の半径を大きくする => true,
-            Self::建物を回す | Self::編集モードを選ぶ(_) => false,
+            Self::建物を回す | Self::編集モードを選ぶ(_) | Self::ギズモの形を選ぶ(_) => false,
         }
     }
 }

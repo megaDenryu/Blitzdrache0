@@ -7,6 +7,8 @@
 
 #[path = "道具の層/動物の道具def.rs"]
 mod 動物の道具def;
+#[path = "道具の層/ギズモの道具def.rs"]
+mod ギズモの道具def;
 #[path = "道具の層/建物の道具def.rs"]
 mod 建物の道具def;
 #[path = "道具の層/登録した道具listdef.rs"]
