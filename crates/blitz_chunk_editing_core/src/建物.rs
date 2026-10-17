@@ -11,8 +11,14 @@ mod 今の配置から作る建物のコマンド;
 #[cfg(test)]
 #[path = "建物/今の配置から作る建物のコマンドtests.rs"]
 mod 今の配置から作る建物のコマンドtests;
+#[cfg(test)]
+#[path = "建物/名前と基礎の半径を置き換えるコマンドtests.rs"]
+mod 名前と基礎の半径を置き換えるコマンドtests;
 #[path = "建物/基礎の平坦化def.rs"]
 mod 基礎の平坦化def;
+#[cfg(test)]
+#[path = "建物/建物test準備.rs"]
+mod 建物test準備;
 #[path = "建物/建物のコマンドdef.rs"]
 mod 建物のコマンドdef;
 #[cfg(test)]
@@ -38,6 +44,9 @@ mod 建物の配置def;
 mod 建物の配置情報def;
 #[path = "建物/建物の配置情報置き場def.rs"]
 mod 建物の配置情報置き場def;
+#[cfg(test)]
+#[path = "建物/建物の配置情報置き場tests.rs"]
+mod 建物の配置情報置き場tests;
 #[path = "建物/建物を確かめられない理由def.rs"]
 mod 建物を確かめられない理由def;
 #[path = "建物/建物外形定義def.rs"]
