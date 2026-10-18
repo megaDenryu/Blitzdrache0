@@ -30,3 +30,11 @@ mod 画素内ずらしの列test準備;
 mod 近傍の色の範囲test準備;
 #[path = "テストツール/輝度の重み付けtest準備.rs"]
 mod 輝度の重み付けtest準備;
+#[path = "テストツール/可視判定test準備.rs"]
+mod 可視判定test準備;
+#[path = "テストツール/可視判定の選別test準備.rs"]
+mod 可視判定の選別test準備;
+#[path = "テストツール/個体詳細段の選択test準備.rs"]
+mod 個体詳細段の選択test準備;
+#[path = "テストツール/光空間直方体test準備.rs"]
+mod 光空間直方体test準備;

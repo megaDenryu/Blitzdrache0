@@ -8,5 +8,3 @@
 mod boundary;
 #[path = "個体詳細段の選択tests/independence.rs"]
 mod independence;
-#[path = "個体詳細段の選択tests/test準備.rs"]
-mod test準備;
