@@ -29,28 +29,3 @@ pub fn 試験ファイルの直置きを検査する(パス: &Path) -> Vec<違�
         Vec::new()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 直下のファイルを違反と判定する() {
-        assert!(試験の直置きか(Path::new("crates/editor_server/tests/music_routes.rs")));
-        assert_eq!(試験ファイルの直置きを検査する(Path::new("crates/editor_server/tests/music_routes.rs")).len(), 1);
-    }
-
-    #[test]
-    fn フォルダの下の試験は違反にしない() {
-        assert!(!試験の直置きか(Path::new("crates/editor_server/tests/integration/main.rs")));
-        assert!(!試験の直置きか(Path::new("crates/blitz_asset_compiler/tests/integration/高さ場の往復.rs")));
-        assert!(試験ファイルの直置きを検査する(Path::new("crates/editor_server/tests/integration/main.rs")).is_empty());
-    }
-
-    #[test]
-    fn srcの下と拡張子違いは違反にしない() {
-        assert!(!試験の直置きか(Path::new("crates/editor_server/src/lib.rs")));
-        assert!(!試験の直置きか(Path::new("crates/editor_server/tests/README.md")));
-        assert!(!試験の直置きか(Path::new("xtask/src/conform.rs")));
-    }
-}

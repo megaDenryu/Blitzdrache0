@@ -41,27 +41,3 @@ pub fn コードだけの行一覧(内容: &str) -> Vec<String> {
     }
     行一覧
 }
-
-#[cfg(test)]
-mod tests {
-    use super::コードだけの行一覧;
-
-    #[test]
-    fn ブロックコメントの前後の語を半角空白で区切る() {
-        assert_eq!(コードだけの行一覧("impl/**/丙 {}\n"), vec!["impl 丙 {}"]);
-        assert_eq!(コードだけの行一覧("impl 初期化/* 注 */for 規則 {}\n"), vec!["impl 初期化 for 規則 {}"]);
-        assert_eq!(コードだけの行一覧("impl/*\n*/丙 {}\n"), vec!["impl", "丙 {}"]);
-    }
-
-    #[test]
-    fn 空白の隣と文字列の位置には空白を置かない() {
-        assert_eq!(コードだけの行一覧("let 値 = 1; /* 注 */\n"), vec!["let 値 = 1; "]);
-        assert_eq!(コードだけの行一覧("let 値 = include_bytes!(\"a.bin\");\n"), vec!["let 値 = include_bytes!();"]);
-        assert_eq!(コードだけの行一覧("let 値 = a/* 注 */\"x\"b;\n"), vec!["let 値 = ab;"]);
-    }
-
-    #[test]
-    fn 先頭のバイト順マークを落とす() {
-        assert_eq!(コードだけの行一覧("\u{feff}use a;\nstruct 甲;\n"), vec!["use a;", "struct 甲;"]);
-    }
-}

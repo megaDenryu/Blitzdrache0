@@ -44,7 +44,7 @@ pub(crate) mod パスの組み立ての検査;
 #[path = "conform/ファイル単位.rs"]
 pub(crate) mod ファイル単位;
 #[path = "conform/ファイル名のリテラルの重複.rs"]
-mod ファイル名のリテラルの重複;
+pub(crate) mod ファイル名のリテラルの重複;
 #[path = "conform/モジュールの取り込みの境界.rs"]
 pub(crate) mod モジュールの取り込みの境界;
 #[path = "conform/リポジトリの中のソースの読み手def.rs"]

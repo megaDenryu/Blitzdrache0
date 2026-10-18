@@ -60,37 +60,3 @@ pub fn 検査する(パス: &Path, 内容: &str) -> Vec<違反> {
     }
     違反一覧
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 見出し行から名前を取り出す() {
-        assert_eq!(見出し名を取り出す("## 方針移管の現在状態"), Some("方針移管の現在状態"));
-        assert_eq!(見出し名を取り出す("#見出しでない"), None);
-        assert_eq!(見出し名を取り出す("本文"), None);
-    }
-
-    #[test]
-    fn 実在する見出しへの参照は違反にならない() {
-        let 内容 = "## 方針移管の現在状態(足場)\n所在は下の「方針移管の現在状態」で管理する。\n";
-        assert!(検査する(Path::new("_doc/設計/x.md"), 内容).is_empty());
-    }
-
-    #[test]
-    fn 実在しない見出しへの参照を違反にする() {
-        let 内容 = "## 方針移管の現在状態\n所在は下の「既知の逸脱」で管理する。\n";
-        assert_eq!(検査する(Path::new("_doc/設計/x.md"), 内容).len(), 1);
-    }
-
-    #[test]
-    fn ログ型ディレクトリは対象外() {
-        assert!(!対象文書か(Path::new("_doc/開発スレッド/x.md")));
-        assert!(!対象文書か(Path::new("_doc/ブレスト/x.md")));
-        assert!(!対象文書か(Path::new("_doc/ゲーム開発用エディター計画/x.md")));
-        assert!(!対象文書か(Path::new("_doc/検査報告/x.md")));
-        assert!(対象文書か(Path::new("_doc/設計/x.md")));
-    }
-}

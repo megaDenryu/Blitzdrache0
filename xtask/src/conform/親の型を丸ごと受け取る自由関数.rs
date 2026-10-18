@@ -12,7 +12,7 @@
 //! 見出しで認めたGraphiteの生成物は手で編集できないため、型ごとの分量の台帳の検査と同じく観測から外し、外した件数と名前を報告する(Issue #187)。
 
 #[path = "親の型を丸ごと受け取る自由関数/index.rs"]
-mod index;
+pub(crate) mod index;
 #[path = "親の型を丸ごと受け取る自由関数/ledger.rs"]
 mod ledger;
 #[path = "親の型を丸ごと受け取る自由関数/parameter.rs"]

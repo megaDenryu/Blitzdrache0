@@ -26,3 +26,17 @@ fn クレートのsrc直下のテストツールの種類の下と宣言のフ�
         assert!(!回帰テストの置き場の下か(Path::new(パス)), "{パス}");
     }
 }
+
+#[test]
+fn テストのファイルの名前の形を見分け英語の語の末尾がtestsになるだけの名前と型の定義のファイルはテストとみなさない() {
+    assert!(試験のためのファイルか(Path::new("xtask/src/conform/親の型を丸ごと受け取る自由関数/親の型を丸ごと受け取る自由関数tests.rs")));
+    assert!(試験のためのファイルか(Path::new("crates/blitz_render/src/renderer/origin_tests.rs")));
+    assert!(試験のためのファイルか(Path::new("xtask/src/設計関係のモデル/設計関係の抽出/表記が名指す型tests.rs")));
+    assert!(試験のためのファイルか(Path::new("crates/editor_server/tests/common/mod.rs")));
+    assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/input/カメラの操作意図tests.rs")));
+    assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物test準備.rs")));
+    assert!(試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/登録した道具listtests.rs")));
+    assert!(!試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/playlisttests.rs")));
+    assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app.rs")));
+    assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物def.rs")));
+}

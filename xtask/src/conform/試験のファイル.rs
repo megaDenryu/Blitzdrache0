@@ -66,22 +66,3 @@ pub fn パスがテストまたは例か(パス: &Path) -> bool {
 pub fn 試験のためのファイルか(パス: &Path) -> bool {
     パスがテストまたは例か(パス) || パス.file_name().is_some_and(|名前| 名前 == "tests.rs")
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 試験のためのファイルを見分ける() {
-        assert!(試験のためのファイルか(Path::new("xtask/src/conform/親の型を丸ごと受け取る自由関数/親の型を丸ごと受け取る自由関数tests.rs")));
-        assert!(試験のためのファイルか(Path::new("crates/blitz_render/src/renderer/origin_tests.rs")));
-        assert!(試験のためのファイルか(Path::new("xtask/src/設計関係のモデル/設計関係の抽出/表記が名指す型tests.rs")));
-        assert!(試験のためのファイルか(Path::new("crates/editor_server/tests/common/mod.rs")));
-        assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/input/カメラの操作意図tests.rs")));
-        assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物test準備.rs")));
-        assert!(試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/登録した道具listtests.rs")));
-        assert!(!試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/playlisttests.rs")));
-        assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app.rs")));
-        assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物def.rs")));
-    }
-}

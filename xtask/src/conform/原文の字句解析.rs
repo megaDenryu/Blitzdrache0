@@ -17,12 +17,6 @@ mod fragment;
 mod コードの行;
 #[path = "原文の字句解析/トークンの読み取り.rs"]
 mod トークンの読み取り;
-#[cfg(test)]
-#[path = "原文の字句解析/位置tests.rs"]
-mod 位置tests;
-#[cfg(test)]
-#[path = "原文の字句解析/原文の字句解析tests.rs"]
-mod 原文の字句解析tests;
 #[path = "原文の字句解析/行の内訳def.rs"]
 mod 行の内訳def;
 

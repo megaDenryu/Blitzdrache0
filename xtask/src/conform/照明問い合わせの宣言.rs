@@ -44,7 +44,7 @@ fn check正本の宣言(読み手: &リポジトリの中のソースの読み�
     Ok(違反一覧)
 }
 
-fn find自前の宣言(パス: &str, 内容: &str) -> Vec<違反> {
+pub(crate) fn find自前の宣言(パス: &str, 内容: &str) -> Vec<違反> {
     let mut 違反一覧 = Vec::new();
     for 正本 in &正本一覧 {
         for 番号 in 正本.束縛番号一覧 {
@@ -60,26 +60,4 @@ fn find自前の宣言(パス: &str, 内容: &str) -> Vec<違反> {
 
 fn 宣言の書き出し(番号: u32) -> String {
     format!("[[vk::binding({番号}, 3)]]")
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 自前でset3を宣言した行を違反にする() {
-        let 内容 = "[[vk::binding(2, 3)]] StructuredBuffer<DirectionalLightRecord> myRecords;\n";
-        assert_eq!(find自前の宣言("shaders/scene.slang", 内容).len(), 1);
-    }
-
-    #[test]
-    fn 遠方環境の番号を自前で宣言した行も違反にする() {
-        let 内容 = "[[vk::binding(5, 3)]] TextureCube myPrefilter;\n";
-        assert_eq!(find自前の宣言("shaders/scene.slang", 内容).len(), 1);
-    }
-
-    #[test]
-    fn 取り込むだけの行は違反にしない() {
-        assert!(find自前の宣言("shaders/scene.slang", "import lighting_query;\n").is_empty());
-    }
 }
