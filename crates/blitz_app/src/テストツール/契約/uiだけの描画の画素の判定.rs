@@ -5,13 +5,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs"]
-mod 矩形へ戻った3dの判定tests;
-#[path = "uiだけの描画の画素の判定tests/試験用の提示画像def.rs"]
-mod 試験用の提示画像def;
+use crate::smoke::uiだけの描画の画素の判定::try_uiが描かれ右下の区域が黒いかを判定する;
 
-use super::try_uiが描かれ右下の区域が黒いかを判定する;
-use 試験用の提示画像def::{左上の角, 試験用の提示画像};
+use super::uiだけの描画の画素の判定test準備::{左上の角, 試験用の提示画像};
 
 #[test]
 fn 左上の区域にuiがあり右下の区域が黒ければuiだけの描画の判定に合格する() {

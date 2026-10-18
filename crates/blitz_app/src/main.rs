@@ -15,6 +15,9 @@ mod smoke;
 mod ゲームの既定置き場def;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ホットリロード.rs"]
 mod ホットリロード;
 #[path = "世界実行def.rs"]
@@ -25,9 +28,6 @@ mod 埋め込みのxpbdシェーダー;
 mod 実行時アセット置き場def;
 #[path = "画面へ重ねるui.rs"]
 mod 画面へ重ねるui;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 
 use std::process::ExitCode;
 
