@@ -10,7 +10,7 @@ use blitz_collision::接触点集合::{接触点集合, 直方体どうしの接
 
 use super::batch_builder::接触拘束のバッチの組み立て;
 use super::contact_batches::接触拘束の二つのバッチ;
-use super::接触test準備::{世界の位置を作る, 台帳へ登録する, 形の位置を作る, 試験の刻み幅, 直方体を作る};
+use super::接触test準備::{世界の位置を作る, 台帳へ登録する, 形の位置を作る, 直方体を作る, 試験の刻み幅};
 use super::接触に参加する剛体def::接触に参加する剛体;
 use super::接触点集合test準備::{calc二つの形の運動から接触生成の余白, calc直方体どうしの接触点集合};
 use super::混合則def::混合則;

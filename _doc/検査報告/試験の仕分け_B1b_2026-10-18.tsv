@@ -48,7 +48,7 @@ blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動test
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線の軸へ遠くまで平行移動すると表現の精度が不足したと答える	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である	
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	固有の向きを捨てた後の残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない	
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	直交する軸へ遠くまで平行移動しても残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない	
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索の一致tests.rs	点の数の階層で打ち切る走査は全走査と同じ有効集合と同時解を返す	移す_法則	無作為の法線と接線の連立方程式の生成元(random_system_fixture)・find点の数の多い階層から順に候補・find全部の部分集合を走査した候補	N の決定 (b): 宣言した境界「接触の解の組み立て」を通して移した	crates/blitz_sim/src/テストツール/法則/法線と接線の連立方程式の打ち切りの走査.rs
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索の一致tests.rs	点の数の階層で打ち切る走査は全走査と同じ有効集合と同時解を返す	消した_私有	無作為の法線と接線の連立方程式の生成元(random_system_fixture)・find点の数の多い階層から順に候補・find全部の部分集合を走査した候補	N の決定 (b) で移したが、宣言の外の7項目を広げていたため、検収の直し F2 で (c) として消した。打ち切りの走査が全走査と一致することは、階層の走査の作りを守る検査である	
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	四点の順を反転しても補正と円錐の判定の合力が変わらない	移す_法則	四隅を積んだ連立方程式(system_fixture)・接触点集合の法線と接線の同時解・接線のラグランジュ乗数	N の決定 (b): 宣言した境界「接触の解の組み立て」を通して移した	crates/blitz_sim/src/テストツール/法則/法線と接線の連立方程式の行の並び.rs
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	接線の力が作る回転を法線の乗数の移し替えが打ち消す	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している	
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	面と面の四点でも全部の点に接線の乗数が載る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行)	

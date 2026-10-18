@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
 use super::解法の計器;
-use crate::contact::normal_tangential_system::{接触点集合の法線と接線の連立方程式, 混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末, 部分集合を解いた回数};
+use crate::contact::normal_tangential_system::{接触点集合の法線と接線の連立方程式, 混合連立方程式の受理の結果, 相補条件を満たす有効集合を探した結末};
 
 impl 解法の計器 {
     pub(in crate::contact::pipeline) fn zero() -> Self {
@@ -17,7 +17,7 @@ impl 解法の計器 {
     }
 
     /// 本番の構成は何も数えない。
-    pub(in crate::contact::pipeline) fn 粘着の候補の求解を数える(&self, _結末: &相補条件を満たす有効集合を探した結末, _回数: 部分集合を解いた回数) {}
+    pub(in crate::contact::pipeline) fn 粘着の候補の求解を数える(&self, _結末: &相補条件を満たす有効集合を探した結末) {}
 
     /// 本番の構成は何も数えない。
     pub(in crate::contact::pipeline) fn 受理の判定を数える(&self, _結果: &混合連立方程式の受理の結果, _連立方程式: &接触点集合の法線と接線の連立方程式) {}

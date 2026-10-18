@@ -6,8 +6,7 @@
 //! 払うことになる。前段の有限回転を後段の線形化が完全には取り消せず、錨の接線変位が反復のたびに作り直されて
 //! 接線の乗数が積み増され、傾きの正接が静止摩擦係数より小さい坂でも円錐を超える。
 //! 有効集合は、有効な点の数が多い階層から順に部分集合を走査し、相補条件を満たす候補が見つかった階層で打ち切って
-//! 選ぶ(`部分集合の探索`)。決着の第1の鍵が点の数であるため、結果は全走査と1ビットも変わらない。全走査は試験専用の
-//! 正典(`全走査の正典`)として残し、一致を反証が固定する。枢軸を順に動かす形は、外す条件と入れ直す条件が
+//! 選ぶ(`部分集合の探索`)。決着の第1の鍵が点の数であるため、結果は全走査と1ビットも変わらない。枢軸を順に動かす形は、外す条件と入れ直す条件が
 //! 同じ点について同時に成り立つ材料が坂の場面に実在するため終了しない。
 //! 行が2つの参加者への符号付きの勾配を持つのは、法線と接線の交差の項の符号が参加者ごとの勾配で決まるためである。
 //! この連立方程式と同じ式を倍精度で持つ試験専用の参照計算を`倍精度の参照計算`が持つ(Issue #59の数値契約の診断)。
@@ -19,9 +18,6 @@ mod acceptance;
 mod candidate;
 #[path = "normal_tangential_system/complementarity.rs"]
 mod complementarity;
-#[cfg(test)]
-#[path = "normal_tangential_system/random_system_fixture.rs"]
-pub(crate) mod random_system_fixture;
 #[path = "normal_tangential_system/reduced_system.rs"]
 mod reduced_system;
 #[path = "normal_tangential_system/reduced_system_point_mapping.rs"]
@@ -52,8 +48,6 @@ mod 一点だけの接触test準備;
 #[cfg(test)]
 #[path = "normal_tangential_system/倍精度の参照計算.rs"]
 mod 倍精度の参照計算;
-#[path = "normal_tangential_system/全走査の正典.rs"]
-mod 全走査の正典;
 #[cfg(test)]
 #[path = "normal_tangential_system/剛体の一般化自由度へ入る補正の大きさdef.rs"]
 mod 剛体の一般化自由度へ入る補正の大きさdef;
@@ -70,9 +64,6 @@ mod 受理の倍率の届く先def;
 mod 平行移動tests;
 #[path = "normal_tangential_system/抜き出した行の並びdef.rs"]
 mod 抜き出した行の並びdef;
-#[cfg(test)]
-#[path = "normal_tangential_system/擬似乱数test準備.rs"]
-mod 擬似乱数test準備;
 #[path = "normal_tangential_system/法線と接線の連立方程式の有効集合def.rs"]
 mod 法線と接線の連立方程式の有効集合def;
 #[path = "normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs"]
