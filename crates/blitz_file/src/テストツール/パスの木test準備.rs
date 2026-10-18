@@ -1,12 +1,12 @@
-//! パスの木の回帰テストの準備。担当するのは、試験のために宣言した木と、試験ごとの置き場の作り直しである。
+//! パスの木の回帰テストの準備。担当するのは、テストのために宣言した木と、テストごとの置き場の作り直しである。
 
 #![allow(clippy::unwrap_used)]
 
 use crate::絶対ディレクトリパス;
 
 crate::パスの木! {
-    /// 試験のための木。
-    pub(crate) 試験の木 {
+    /// テストのための木。
+    pub(crate) テストの木 {
         /// 目録。
         目録: ファイル = "catalog.blitzcatalog",
         /// 生成物。
@@ -35,9 +35,9 @@ crate::パスの木! {
     }
 }
 
-// 試験ごとに別の置き場を、プロセスの番号を名前に入れてOSの一時ディレクトリの下へ作り直す。
-pub(crate) fn 試験置き場を作り直す(試験の名前: &str) -> 絶対ディレクトリパス {
-    let 置き場 = std::env::temp_dir().join(format!("blitz_file_path_tree_{}_{試験の名前}", std::process::id()));
+// テストごとに別の置き場を、プロセスの番号を名前に入れてOSの一時ディレクトリの下へ作り直す。
+pub(crate) fn テスト置き場を作り直す(テストの名前: &str) -> 絶対ディレクトリパス {
+    let 置き場 = std::env::temp_dir().join(format!("blitz_file_path_tree_{}_{テストの名前}", std::process::id()));
     if 置き場.exists() {
         std::fs::remove_dir_all(&置き場).unwrap();
     }
