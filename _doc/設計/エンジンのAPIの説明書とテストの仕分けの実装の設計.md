@@ -63,16 +63,18 @@ d の候補は、エディターのときと同じく「テストにする」「
 |---|---|---|---|---|
 | C1 | blitz_math | 58件 | Sonnet 5.5・medium | 完了(ecbfcdfe9。検収で3回差し戻した。説明書がコードより強い約束を書いた8件・推奨の分け方4件・法則の文の外し2件・文章10件) |
 | C2 | blitz_collision | 73件 | Codex(gpt-6.1-sol・high)。直しは Sonnet 5.5・medium | 完了(検収で2回差し戻した。説明書がコードより強い約束を書いた8件・外から呼ばれていない入口の扱い・受入の反証28件の扱い・文章10件。直しは Codex の利用の上限のため Sonnet へ替えた) |
-| C3a | blitz_sim の剛体(剛体の状態と作用・剛体のxpbd・contact・intervention) | 209件を2つで分ける | Opus 5.5・medium | 実行中 |
-| C3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology) | 同上 | Sonnet 5.5・medium | 実行中 |
-| C4a | blitz_engine の描画の準備(camera・lighting・visibility・sky・time・animation・時間再構成・自動露出・明るさの圧縮・局所可視性・フレーム構成・プリミティブ描画項目・地表層テクスチャ集) | 337件を2つで分ける | Sonnet 5.5・medium | 実行中 |
-| C4b | blitz_engine の世界(asset・chunk・streaming・世界への問い合わせ・世界の形への問い合わせ・静的物理形状・高さ場・個体詳細段の選択・地形詳細段の選択) | 同上 | Opus 5.5・medium | 実行中 |
-| C5 | blitz_asset_compiler | 112件 | Sonnet 5.5・medium | 実行中 |
-| C6 | blitz_math と blitz_collision を 2026-10-19 の決定へ合わせる | なし | Sonnet 5.5・medium | 実行中 |
+| C3a | blitz_sim の剛体(剛体の状態と作用・剛体のxpbd・contact・intervention) | 209件を2つで分ける | Opus 5.5・medium | 完了(c9af05540。検収で1回差し戻した。反証のテストを消す側に入れた・説明書がコードより強い約束・文章。直しは新しい Opus の兵士) |
+| C3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology) | 同上 | Sonnet 5.5・medium | 完了(1b2ae4555。検収で1回差し戻した。コードと逆の文・外から使われる型の扱い・値そのものの候補・文章。直しは新しい Sonnet の兵士) |
+| C4a | blitz_engine の描画の準備(camera・lighting・visibility・sky・time・animation・時間再構成・自動露出・明るさの圧縮・局所可視性・フレーム構成・プリミティブ描画項目・地表層テクスチャ集) | 337件を2つで分ける | Sonnet 5.5・medium | 完了(ef259b64e。検収で1回差し戻した。決まった値の候補・外から呼ばれていない入口・言い過ぎ・文章) |
+| C4b | blitz_engine の世界(asset・chunk・streaming・世界への問い合わせ・世界の形への問い合わせ・静的物理形状・高さ場・個体詳細段の選択・地形詳細段の選択) | 同上 | Opus 5.5・medium | 完了(2dd18b9ca。検収で1回差し戻した。往復を節1へ入れた・並べる順の誤り・決定性の書き分け・文章) |
+| C5 | blitz_asset_compiler | 112件 | Sonnet 5.5・medium | 完了(329f3217f。検収で1回差し戻した。判断事項の前提の誤り・データを消す所の範囲・型が守る候補・文章) |
+| C6 | blitz_math と blitz_collision を 2026-10-19 の決定へ合わせる | なし | Sonnet 5.5・medium | 完了(b0be36a14。検査員は起動せず、大佐が読んで2か所を直した) |
 
 C1 と C2 は互いに触るファイルが重ならないので並列に進める。
 
 2026-10-19: オーナーが出し方の形と4つの推奨を決めた(節「決まったこと」の3〜6)。blitz_sim と blitz_engine は、1体の兵士が読む量を抑えるため、モジュールの群で2つに分け、説明書と候補の一覧もそれぞれ2つにする(`blitz_simのAPI_剛体.md` と `blitz_simのAPI_XPBDと布.md`、`blitz_engineのAPI_描画の準備.md` と `blitz_engineのAPI_世界.md`)。Codex は利用の上限に達していたため、この回は Claude の兵士だけで回した。
+
+2026-10-19: 5つのクレートの説明書と候補の一覧が揃った。残す足場テストは無い(この任務はテストを消さず移さない)。オーナーにまとめて聞くことの先頭は、blitz_sim の剛体の部分を、ゲームが剛体を使い始める(Issue #43)まで約束しないままにするか、である。将軍が3つのクレートの分をまとめてオーナーへ出す。
 
 ### a と b(法則と契約の束ねと許容差): リーダーの大佐の単位
 
