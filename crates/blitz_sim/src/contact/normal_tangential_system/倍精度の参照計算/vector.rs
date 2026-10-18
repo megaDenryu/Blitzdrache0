@@ -42,18 +42,6 @@ impl 倍精度の三次元ベクトル {
         Self::from成分(f64::from(単精度.x()), f64::from(単精度.y()), f64::from(単精度.z()))
     }
 
-    pub(in crate::contact) fn x(&self) -> f64 {
-        self.x
-    }
-
-    pub(in crate::contact) fn y(&self) -> f64 {
-        self.y
-    }
-
-    pub(in crate::contact) fn z(&self) -> f64 {
-        self.z
-    }
-
     pub(in crate::contact) fn 足す(&self, 相手: &Self) -> Self {
         Self::from成分(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
     }
