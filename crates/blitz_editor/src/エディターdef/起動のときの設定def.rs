@@ -4,15 +4,18 @@
 //! メインでないウインドウの位置は並べ方が論理画素で持つため、メインのウインドウの表示倍率で物理画素へ直してモニターと比べる。
 //! 回帰テストが通す、変わらないと宣言したクレートの中の境界である。
 
+#[path = "起動のときの設定def/モニターに対するウインドウの位置def.rs"]
+mod モニターに対するウインドウの位置def;
+
 use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{お知らせ, エディターのパネルの並べ方, エディターの画面};
-use sengen_egui::{ウインドウの位置と大きさ, 並べ方の操作, 画素の組, 縦横の論理画素};
-use winit::dpi::PhysicalPosition;
+use sengen_egui::{画素の組, 縦横の論理画素};
 use winit::window::Window;
 
+use self::モニターに対するウインドウの位置def::モニターに対するウインドウの位置;
 use super::パネルの層::パネルの集まり;
 use crate::エディターの利用者ごとの設定def::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ};
 use crate::エディターの動作の種類def::エディターの動作Kind;
@@ -95,46 +98,10 @@ impl 起動のときの設定 {
 
     /// 保存したメインのウインドウの位置と大きさをウインドウへ戻し、並べ方のメインでないウインドウのうち画面の外にあるものを画面の中へ移す。
     pub(super) fn ウインドウの位置と大きさを戻す(&mut self, ウインドウ: &Window) {
-        self.メインのウインドウへ戻す(ウインドウ);
-        self.メインでないウインドウを画面の中へ移す(ウインドウ);
-    }
-
-    // 保存したメインのウインドウの位置と大きさを、ウインドウへ戻す。位置は、どれかのモニターの中にあるときだけ戻し、無ければ主のモニターの左上へ移す。
-    fn メインのウインドウへ戻す(&self, ウインドウ: &Window) {
-        let Some(保存した) = self.メインのウインドウ else { return };
-        let _ = ウインドウ.request_inner_size(保存した.中の大きさ());
-        let 左上 = 保存した.外側の左上();
-        if 左上がどれかのモニターの中か(ウインドウ, 左上) {
-            ウインドウ.set_outer_position(左上);
-        } else if let Some(主) = ウインドウ.primary_monitor() {
-            ウインドウ.set_outer_position(主.position());
+        let モニター = モニターに対するウインドウの位置::new(ウインドウ);
+        if let Some(保存した) = self.メインのウインドウ {
+            モニター.メインのウインドウへ戻す(保存した);
         }
+        self.並べ方 = モニター.メインでないウインドウを画面の中へ移した並べ方(&self.並べ方);
     }
-
-    // 並べ方が持つメインでないウインドウのうち、左上がどのモニターの中にも無いものを、主のモニターの左上へ移す。メインのウインドウはモニターと表示倍率を答えるために借りる。
-    fn メインでないウインドウを画面の中へ移す(&mut self, ウインドウ: &Window) {
-        let (Some(主), 倍率) = (ウインドウ.primary_monitor(), ウインドウ.scale_factor()) else { return };
-        let 主の左上 = 主.position().to_logical::<f32>(倍率);
-        for (番号, 位置と大きさ) in self.並べ方.メインでないウインドウの並び() {
-            let 左上 = 位置と大きさ.外側の左上().eguiの位置へ渡す値();
-            let 物理の左上 = winit::dpi::LogicalPosition::new(左上.x, 左上.y).to_physical::<i32>(倍率);
-            if !左上がどれかのモニターの中か(ウインドウ, 物理の左上) {
-                let 移した = ウインドウの位置と大きさ::new(画素の組(主の左上.x, 主の左上.y), 位置と大きさ.中の大きさ());
-                self.並べ方 = self
-                    .並べ方
-                    .try_apply並べ方の操作(並べ方の操作::ウインドウの位置と大きさを変える(番号, 移した))
-                    .unwrap_or_else(|誤り| panic!("同じ並べ方から取ったメインでないウインドウの位置と大きさを変えられなかった: {誤り}"));
-            }
-        }
-    }
-}
-
-// 物理画素で測った左上の点が、OS が答えたどれかのモニターの中にあるか。
-fn 左上がどれかのモニターの中か(ウインドウ: &Window, 左上: PhysicalPosition<i32>) -> bool {
-    ウインドウ.available_monitors().any(|モニター| {
-        let (位置, 大きさ) = (モニター.position(), モニター.size());
-        let 右 = i64::from(位置.x) + i64::from(大きさ.width);
-        let 下 = i64::from(位置.y) + i64::from(大きさ.height);
-        (i64::from(位置.x)..右).contains(&i64::from(左上.x)) && (i64::from(位置.y)..下).contains(&i64::from(左上.y))
-    })
 }
