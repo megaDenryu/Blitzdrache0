@@ -1,0 +1,252 @@
+クレート	ファイル	関数名	区分	私有に頼る	理由
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	uv座標の有無が段で食い違う原型を拒否する	迷う	try_全段が同じ描画条件かを検査する	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	全段が同じマテリアルを参照する原型を受理する	消した_私有	try_全段が同じ描画条件かを検査する	私有の関数に二段の文書を直接渡して受理を見るだけであり、この関数の署名を直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	段ごとに違うマテリアルを持つ原型を拒否する	迷う	try_全段が同じ描画条件かを検査する	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	ノード変換が単位行列でなければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	メッシュが2つあれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	三角形以外の並び方は違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	契約を満たす三角形は違反も警告も出ない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	開けないパスは違反として報告する	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	頂点位置が無ければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	三角形数が段の順に増えていれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	底面が接地面から離れた段があれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	段が1つしかなければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	段のノードが変換を持てば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	段の間で描画条件が揃わなければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/archetype_tests.rs	詳細な順に並んだ2段の原型は違反も警告も出ない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/ベースカラーtests.rs	ベースカラーが白のままの材質は違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/ベースカラーtests.rs	マテリアルを宣言しないプリミティブは白の検査の対象にならない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	位置が境界箱の外なら違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	同じ名前の接合点が2件あれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	向きと上方向が平行なら違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	契約を満たす接合点は違反も警告も出ない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	接合点の宣言が1件も無ければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	接合面の寸法が零なら違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/接合点tests.rs	未知の種別の文字列は違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	一部のプリミティブだけがマテリアルを宣言していなければ違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	二番目の材質だけが片面表示でも警告になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	二番目の材質の係数が範囲外なら違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	二番目の材質の発光は警告になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	全プリミティブがマテリアルを宣言していなければ警告になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	同じ材質を参照するプリミティブが2つでも指摘は畳まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/材質tests.rs	材質を2つ持つメッシュは違反も警告も出ない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/部品の詳細段tests.rs	三角形数が段の順に増えていれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/部品の詳細段tests.rs	段0以外が接合点を宣言すれば違反になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/部品の詳細段tests.rs	段が複数のプリミティブへ分かれていても合格する	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/部品の詳細段tests.rs	段を1つしか持たない部品も合格する	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests/部品の詳細段tests.rs	詳細な順に並んだ2段の部品は違反も警告も出ない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/検査する契約def.rs	両方の文字列が並べば部品を採る	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/検査する契約def.rs	文字列が無ければ静的シーンになる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/検査する契約def.rs	足した文字列を読み戻すと同じ選択になる	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点tests.rs	十進の文字列をそのまま単精度として解く	移す_往復	宣言1件を読み取る(宣言test準備の読めた接合点を得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点tests.rs	実データの宣言をそのまま接合点として読む	移す_往復	宣言1件を読み取る(宣言test準備の読めた接合点を得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点tests.rs	直径だけを綴った宣言を円の接合面として読む	移す_往復	宣言1件を読み取る(宣言test準備の読めた接合点を得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点tests.rs	読んだ値へ座標変換をかけない	移す_往復	宣言1件を読み取る(宣言test準備の読めた接合点を得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	単位長でない向きを項目名つきで拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	平行な向きと上方向を直交していないとして拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	成分が3つでない位置を拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	未知の種別の文字列を文字列つきで拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	欠けたキーをキー名つきで拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	表でない宣言を添字つきで拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合点の宣言の棄却tests.rs	零の接合面の寸法を拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合面の読み取りの棄却tests.rs	幅と直径を同時に持つ接合面を拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合面の読み取りの棄却tests.rs	幅も高さも直径も無い接合面を拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/joint/接合面の読み取りの棄却tests.rs	零の接合面の直径を拒む	移す_往復	宣言1件を読み取る(宣言test準備の読み取りの誤りを得る経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/接線を埋めるtests.rs	authored接線は保持される	移す_法則	接線を埋める::接線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/接線を埋めるtests.rs	x軸から離れた法線は直交単位接線を生成する	移す_法則	接線を埋める::接線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/接線を埋めるtests.rs	x軸にほぼ平行な法線でも退化せず直交単位接線を生成する	移す_法則	接線を埋める::接線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/法線を埋めるtests.rs	三角形に属さない頂点は既定法線で埋める	移す_法則	法線を埋める::法線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/法線を埋めるtests.rs	共有頂点を持つ2枚の三角形は面積重み平均になりauthored値は保持される	移す_法則	法線を埋める::法線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/法線を埋めるtests.rs	単一三角形の法線は外積方向に正規化される	移す_法則	法線を埋める::法線を確定する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	作る回転はどちらも単位の長さである	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	倒す回転は個体の天頂を地表の法線へ写す	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	平らな面では倒す回転が天頂まわりの回転と同じ向きを作る	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種から焼いた世界では東の側にもビットが立つ	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を変えると密度場の種が変わる	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を持たない世界では恒等である	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を持たない世界の密度場の種は層のずらしそのものである	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	違う種は違う値になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	傾きを見ない種はどの面も受け入れる	移す_法則	傾きの好み::受け入れるか	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	急な面を好む種は下限に届かない平地を拒む	移す_法則	傾きの好み::受け入れるか	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	緩い面を好む種は上限を超える斜面を拒む	移す_法則	傾きの好み::受け入れるか	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	置き方は2つの選択肢を持つ	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	閾値が負や非有限なら拒む	迷う	傾きの好み::check傾きの閾値	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/density.rs	出現の割合が一なら走査の区画の全部に置かれる	移す_法則	try_calc配置列・配置の種::密度場の種(test準備経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/density.rs	出現の割合が零なら1体も置かれない	移す_法則	try_calc配置列・配置の種::密度場の種(test準備経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/density.rs	密度場の低い区画の個体数は高い区画より少ない	移す_法則	try_calc配置列・配置の種::密度場の種(test準備経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/density.rs	種を変えると密度場の値が変わる	移す_法則	try_calc配置列・配置の種::密度場の種(test準備経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/determinism.rs	同じ種と同じ座標からは同じ配置列が出る	移す_決定性	try_calc配置列(test準備の散らす経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/determinism.rs	種を変えると並びが変わる	移す_決定性	try_calc配置列(test準備の散らす経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/determinism.rs	隣り合うチャンクは違う並びになる	移す_決定性	try_calc配置列(test準備の散らす経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/slope.rs	急な面を好む種は平地へ1体も置かない	移す_法則	try_calc配置列(test準備の散らす経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/slope.rs	緩い面を好む種は急斜面へ1体も置かない	移す_法則	try_calc配置列(test準備の散らす経由)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/境界と接地.rs	個体の天頂成分は最詳細段の面の高さと一致する	移す_法則	try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/密度場の散布tests/境界と接地.rs	個体はチャンクの内側に収まる	移す_法則	try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/散布の範囲/範囲tests.rs	下限と上限が同じ範囲は密度場によらず同じ割合を返す	移す_法則	出現割合の範囲::calc出現の割合・大きさの範囲::calc大きさ	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/散布の範囲/範囲tests.rs	出現の割合は密度場の両端で下限と上限になる	移す_法則	出現割合の範囲::calc出現の割合・大きさの範囲::calc大きさ	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/散布の範囲/範囲tests.rs	大きさは零以上一未満の値の両端で下限と上限へ寄る	移す_法則	出現割合の範囲::calc出現の割合・大きさの範囲::calc大きさ	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/地形同居の配置tests.rs	チャンクが変わると配置列も変わる	移す_決定性	地形同居の配置::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/地形同居の配置tests.rs	個体数0と上限超えを拒否する	迷う	地形同居の配置::try_calc配置列	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/地形同居の配置tests.rs	全ての個体がチャンクの内側に立ち高さは地表に従う	移す_法則	地形同居の配置::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/地形同居の配置tests.rs	同じチャンクと同じ個体数からは同じ配置列を得る	移す_決定性	地形同居の配置::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/地形同居の配置tests.rs	地表高さの失敗をそのまま返す	迷う	地形同居の配置::try_calc配置列	私有の関数の失敗の伝播の試験であり、公開の入口から観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/境界tests.rs	原型の境界球は全頂点を覆う	移す_法則	bounds::try_calc境界・placement::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/境界tests.rs	境界は全個体の境界球を3軸で覆う	移す_法則	bounds::try_calc境界・placement::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/境界tests.rs	広がりを持たない原型を拒否する	迷う	bounds::try_calc境界	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/配置tests.rs	個体数0と上限超えを拒否する	迷う	placement::try_calc配置列	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/配置tests.rs	個体数が変わると配置列も変わる	消した_私有	placement::try_calc配置列	私有の関数が個体数の違いで先頭の個体と長さを変えることだけを見ており、今の配置の作りから出る性質で、保証すべき約束ではない
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/配置tests.rs	全ての個体がチャンクの内側に立つ	移す_法則	placement::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/vegetation/植生tests/配置tests.rs	同じ個体数からは同じ配置列を得る	移す_決定性	placement::try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/世界の広がりdef/世界の広がりtests.rs	偶数個の世界を原点中心へ置く	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/世界の広がりdef/世界の広がりtests.rs	零の方向を役割ごとの型付きエラーにする	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/出力ルートの後始末tests.rs	全消去は出力ルート自体を残して直下を空にする	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/出力ルートの後始末tests.rs	現行対象を残して残置物だけを削除する	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/場所巡りの世界のソースディレクトリdef/乱数の種tests.rs	乱数の種0の文字列を往復する	移す_往復	場所巡りの世界のソースディレクトリ.パス(私有のフィールド)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/場所巡りの世界のソースディレクトリdef/乱数の種tests.rs	乱数の種の最大値の文字列を往復する	移す_往復	場所巡りの世界のソースディレクトリ.パス(私有のフィールド)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/場所巡りの世界のソースディレクトリdef/乱数の種tests.rs	十進の非負整数でない乱数の種を拒む	移す_往復	場所巡りの世界のソースディレクトリ.パス(私有のフィールド)	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/アセット置き場/実行時形式の出力ルートの書き出しtests.rs	無いディレクトリを指す出力ルートへの書き出しは失敗しディレクトリを作らない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/建物配置tests.rs	正準化すると同じになる配置識別子はソース検査の時点で重複として拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/建物配置tests.rs	空白だけの配置識別子は読み取りが拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/建物配置tests.rs	配置識別子は前後の空白を落として読む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	形式版1と形式版2は散布を1件も持たない	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	形式版3は散布の群と個体を読む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	散布の個体の配置識別子が重複していると拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	散布の個体の配置識別子は前後の空白を落として読む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	正準化すると同じになる散布の配置識別子はソース検査の時点で重複として拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	空の植生定義idを持つ群は拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/散布tests.rs	空白だけの散布の配置識別子は読み取りが拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/版の判別tests.rs	対応しない形式版は型付きエラーで拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/版の判別tests.rs	形式版1は重みを持たず先頭の層だけの格子へ写る	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/版の判別tests.rs	形式版2は隣の重み格子を読む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/source/版の判別tests.rs	素材の相対パスが置き場の外を指すと拒む	移す_往復	エディターチャンクソース(モジュールが再公開されていない)とその私有のフィールド	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/散布の群/archetype_choice.rs	未知の植生定義idは型付きエラーで拒む	迷う	try_植生定義の識別子から焼く原型を引く	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/エディターチャンク/散布の群/archetype_choice.rs	正本に在る針葉樹は原型として引ける	消した_私有	try_植生定義の識別子から焼く原型を引く・焼く原型の私有のフィールド	私有の引き当ての関数が針葉樹の原型の識別子文字列を返すことを見るだけで、植生定義の表の中身の写しである
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	形式名違いを拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	未対応の版三を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版一の二欄は百メートルへ変換する	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版二の一辺欄欠落を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版二の正常な一辺を読む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版二の無限大を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版二の負値を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	版二の非数値を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/チャンク目録ソースdef/version/version_tests.rs	空行を拒む	移す_往復	version::try_to最新の一辺	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/往復tests.rs	線分に載らない段でも往復の誤差に上界がある	移す_往復	参照の復号器::bc1の8バイトをブロックの16画素へ復号する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/往復tests.rs	線分に載る段の往復の誤差が上界に収まる	移す_往復	参照の復号器::bc1の8バイトをブロックの16画素へ復号する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	二色のブロックの往復の誤差は量子化の半段に収まる	移す_往復	ブロックの画素をbc1の8バイトへ符号化する・参照の復号器	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	二色のブロックの期待バイト列を固定する	消した_私有	ブロックの画素をbc1の8バイトへ符号化する・RGB565の端点色・参照の復号器	私有の符号化関数が返す途中のバイト列と端点の量子化の結果を今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	単色のブロックは全画素が量子化した1色へ復号される	消した_私有	ブロックの画素をbc1の8バイトへ符号化する・RGB565の端点色・参照の復号器	私有の符号化関数が返す途中のバイト列と端点の量子化の結果を今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	単色のブロックは索引を全て零にする	消した_私有	ブロックの画素をbc1の8バイトへ符号化する・RGB565の端点色・参照の復号器	私有の符号化関数が返す途中のバイト列と端点の量子化の結果を今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	同じ入力からは常に同じバイト列が出る	残す_受入・反証		_doc/設計/テクスチャのブロック圧縮と縮小段生成.md がこの関数名を名指している
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	寸法と食い違う画素列を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	段のバイト数はエンジンの算術と一致する	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/ブロック圧縮/符号化tests.rs	端の画素の複製でブロックを埋める	消した_私有	ブロックの画素をbc1の8バイトへ符号化する・RGB565の端点色・参照の復号器	私有の符号化関数が返す途中のバイト列と端点の量子化の結果を今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/全縮小段tests.rs	全段のバイト数が段ごとの算術と一致する	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/全縮小段tests.rs	零の寸法のテクスチャを拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/格納の方式に従う焼き込みtests.rs	ブロック圧縮のベースカラーは不透明でない画素を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/格納の方式に従う焼き込みtests.rs	ブロック圧縮の方式はベースカラーだけを全段のbc1で焼く	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/格納の方式に従う焼き込みtests.rs	全てrgba8の方式はどの役割も非圧縮で焼く	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/符号値と線形値の対応表tests.rs	固定表の両端は零と最大値	移す_法則	srgbの符号値を線形値へ復号する・線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/符号値と線形値の対応表tests.rs	固定表の中間の値はsrgbの曲線と一致する	移す_法則	srgbの符号値を線形値へ復号する・線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/符号値と線形値の対応表tests.rs	固定表は単調に増える	移す_法則	srgbの符号値を線形値へ復号する・線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/符号値と線形値の対応表tests.rs	符号値と線形値の往復は全ての符号値で元へ戻る	移す_往復	srgbの符号値を線形値へ復号する・線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	一様な段は縮めても同じ色のまま	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	不透明度は符号値のまま平均する	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	中間の明るさの平均は固定表の線形値に従う	消した_私有	srgbの符号値を線形値へ復号する・線形値をsrgbの符号値へ符号化する	期待値を本番と同じ私有の固定表から組み立てる自己参照であり、表の作りを直すと試験も直す(平均の経路は黒と白の平均の試験が見る)
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	奇数の幅は末尾の列を落とす	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	幅が1の段は高さだけが縮む	移す_法則	線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	連なりの寸法は1x1まで並ぶ	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/テクスチャの格納/縮小段の連鎖/縮小tests.rs	黒と白の平均は線形の中央へ行く	移す_法則	線形値をsrgbの符号値へ符号化する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/固定物を置く場所の指定def/numbering/採番tests.rs	固定物を置く場所の指定の数を変えても散布の配置列は変わらない	移す_決定性	固定物を置いたシーンの採番・try_calc配置列	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/固定物を置く場所の指定def/numbering/採番tests.rs	散布の描画対象番号は固定物を置く場所の指定の数だけ後ろへずれる	消した_私有	固定物を置いたシーンの採番::散布1件へ番号を配る	私有の採番器が配る描画対象番号の値を今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	バイト数が諸元と合わない格子を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	固定識別値が違うバイト列を拒む	移す_往復	read::try_バイト列から復元する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	塗られていない格子は先頭の層だけが満量である	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	標本の重みはzが外側xが内側の並びで引ける	移す_往復	read::try_バイト列から復元する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	範囲の外の標本を引くと型付きエラーになる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	非対称な格子は格納と読み込みの往復で一致する	移す_往復	read::try_バイト列から復元する	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地表材質/weights/重み格子の形式tests.rs	高さ格子と標本数が食い違えば拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地面の描画対象の往復tests.rs	単色の地面は格納と読み戻しで変わらない	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/地面の描画対象の往復tests.rs	地表の層の重ね合わせの地面は格納と読み戻しで変わらない	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/初期の格子tests.rs	形式版が未対応の格子はファイルの読みが拒む	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/初期の格子tests.rs	道具が作る初期の格子はjsonへ書いて読み戻しても同じ値になる	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/初期の格子tests.rs	道具が作る初期の格子は保存の検査を通る	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/台帳tests.rs	写し取った台帳は後から置き場へ増えた格子を拾わない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/台帳tests.rs	台帳は解けた定義と格子のソースの両方を引ける	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	升目を1つも持たない格子は拒まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	屋根の下に升目を積んだ格子は拒まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	根から到達できない升目を持つ格子は拒まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	真下に升目の無い階を持つ格子は拒まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	隣を継ぐ面へ壁を入れた格子は拒まれる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	同じ文字列の2棟は組み上げで拒む	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	文字列の違う2棟は同じチャンクへ載る	消した_私有	建物の静的物理形状の組み手	私有の組み手が衝突対象と子形状の件数を数えるだけで、今の組み手の署名を直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	置いた順が子形状識別子になり配置が直方体へ効く	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	表に無い部品を置いた建物は拒む	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/散布の焼き方def.rs	文字列が在れば焼かず引数から取り除く	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/散布の焼き方def.rs	文字列が無ければ焼く	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/散布の焼き方def.rs	焼かないときは宣言の一覧が空になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/散布の焼き方def.rs	足す文字列と取り出しが往復する	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/依存の内容ハッシュtests.rs	ソースルートを切り替えたら鍵が変わる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/依存の内容ハッシュtests.rs	同じ安定idの参照先を付け替えたら鍵が変わる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/依存の内容ハッシュtests.rs	宣言も依存も動かなければ鍵は同じ	移す_決定性		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/依存の内容ハッシュtests.rs	宣言以外の依存の中身が変われば鍵が変わる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/後始末tests.rs	生成器の版の変更は全消去を要求する	迷う	生成台帳の見出し::from読み取った値・生成器の版	見出しを私有の型で組んで再読み込みの全消去の規則を見る試験であり、規則を公開の入口で観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/後始末tests.rs	種と版が同じなら他の見出しが変わっても全消去しない	迷う	生成台帳の見出し::from読み取った値・生成器の版	見出しを私有の型で組んで再読み込みの全消去の規則を見る試験であり、規則を公開の入口で観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/後始末tests.rs	種の変更は全消去を要求する	迷う	生成台帳の見出し::from読み取った値・生成器の版	見出しを私有の型で組んで再読み込みの全消去の規則を見る試験であり、規則を公開の入口で観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	一バイト違えば別の値になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	十六進の文字列を往復する	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	台帳のテキストが往復する	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	形式宣言が違うテキストを拒む	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	既知の入力から公開されている値を出す	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	焼き方の指定が違えば見出しが食い違う	迷う	生成台帳の見出し::from読み取った値・生成器の版	見出しの等価に焼き方の指定が含まれることの試験であり、増分の規則として公開の入口で観測するかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳tests.rs	種を持たない見出しも往復する	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳の本文tests.rs	台帳の文字列が固定の書式と一致する	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳の本文tests.rs	固定の書式の文字列を今の解析が読める	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台帳の本文tests.rs	種を持たない台帳の文字列が固定の書式と一致する	移す_往復	生成台帳の本文・生成器の版	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	受け取らない座標系の正解表を拒む	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	実物の文字列をそのまま読む	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	成分の数が足りない姿勢を拒む	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/ソースの高さ格子の確認tests.rs	目録と高さ格子の一辺が一致すれば通る	迷う	check目録と高さ格子の一辺が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/ソースの高さ格子の確認tests.rs	目録と高さ格子の一辺が違えば座標つきで拒む	迷う	check目録と高さ格子の一辺が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	共有する列は揃っていても重なり帯が食い違えば拒む	迷う	check隣り合うチャンクの重なり帯が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	同じ大域格子から切り出した隣り合う格子は一致する	移す_法則	check隣り合うチャンクの重なり帯が一致すること	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	諸元の食い違う格子を拒む	迷う	check隣り合うチャンクの重なり帯が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	隣が居ない世界の端を欠けとして拒まない	移す_法則	check隣り合うチャンクの重なり帯が一致すること	
+blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形/遠景地形tests.rs	平面でも安全幅だけ沈み正の隙間を作る	消した_私有	遠景格子・細分点の走査・頂点ごとの沈み・隙間の集計・遠景の沈み統計の私有の部品	私有の部品を5つ順に呼んで途中の偏差と隙間を確かめる試験であり、遠景の作りを直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	台帳へ載せる文字列が指定ごとに違う	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	文字列が無ければ焼かない	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	足した文字列を読み戻すと同じ指定になる	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/部品で組んだ並び/部品で組んだ並びの件数def.rs	格子は件数を覆う	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/部品で組んだ並び/部品で組んだ並びの件数def.rs	百件は十列十行になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/部品で組んだ並び/部品で組んだ並びの件数def.rs	零件と上限超えを拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	大域の水平位置の問い合わせが格子点の標本へ戻る	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	矩形に欠けのあるチャンク集合を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	貼り合わせた格子は矩形全体を覆う	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	貼り合わせた標本は大域サンプル添字の値をそのまま持つ	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	重なり帯の高さが食い違う格子を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/src/高さ場/高さ場tests.rs	高さ格子が1件も無い一覧を拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/エディター世界の目録の契約.rs	十六チャンクの原点を実行時目録の一辺から導出する	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/キツネのスキンの往復.rs	foxのスキンとアニメーションを読み込める	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/キツネの実行時形式の往復.rs	foxを決定的な実行時形式で往復する	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/キツネの歩行のスキンがつぶれない.rs	walk評価で平行移動チャンネルの無い関節は親位置へ潰れない	残す_受入・反証		関数の注釈が判断49の回帰の試験と名乗っている
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/キツネの計算済み属性の往復.rs	foxの計算充填法線と接線は単位長かつ直交する	移す_法則		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/チャンク世界の往復.rs	検証用チャンク世界の目録と配置を往復する	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/動作確認のアセットの往復.rs	極小四角形アセットを読み込める	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集のカタログの参照.rs	安定idで登録した地表層テクスチャ集を読み口が見つける	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集のカタログの参照.rs	登録していないカタログはテクスチャ集を持たない世界になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集の往復.rs	同じ層割当で2度焼いたバイト列は一致する	移す_決定性		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集の往復.rs	同じ材質名を2つの層が指しても焼けて索引が一致する	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集の往復.rs	既定の層割当で焼いた集は実行時形式から層ごとの純色として読み戻せる	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集の往復.rs	空の材質名を持つ層割当は生成の時点で拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/地表層テクスチャ集の往復.rs	置き場にタイルが無い材質名を指す層割当は型付きエラーになる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/影の検証シーンの往復.rs	床と遮蔽の2プリミティブが頂点ずらし量付きで連結される	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/植生の往復.rs	個体数を変えるとバイト列も変わる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/植生の往復.rs	同じ原型と同じ個体数から同じバイト列を焼く	移す_決定性		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/植生の往復.rs	焼いた群を実行時形式から復元できる	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/複数材質の往復.rs	二つのプリミティブがインデックス区間とスロットを分けて持つ	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/複数材質の往復.rs	材質集合が入力の2材質をスロット順に持つ	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/複数材質の往復.rs	複数材質のglbが最新版で往復する	移す_往復		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/高さ場のカタログの参照.rs	安定idで登録した高さ場を読み口が見つけて答える	移す_契約		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/高さ場のカタログの参照.rs	高さ場を登録していないカタログは高さ場を持たない世界になる	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/高さ場の往復/決定性tests.rs	同じソースから同じバイト列を焼く	移す_決定性		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/高さ場の往復/決定性tests.rs	高さ場の広がりの外の問い合わせを拒む	残す_公開		
+blitz_asset_compiler	crates/blitz_asset_compiler/tests/integration/高さ場の往復/角の一致tests.rs	地形の世界の高さ格子から焼いた高さ場が元の標本へ戻る	移す_往復		

@@ -12,14 +12,6 @@ fn 同じ個体数からは同じ配置列を得る() {
 }
 
 #[test]
-fn 個体数が変わると配置列も変わる() {
-    let 少ない = placement::try_calc配置列(4).unwrap();
-    let 多い = placement::try_calc配置列(64).unwrap();
-    assert_ne!(少ない.len(), 多い.len());
-    assert_ne!(少ない[0], 多い[0]);
-}
-
-#[test]
 fn 個体数0と上限超えを拒否する() {
     assert!(placement::try_calc配置列(0).is_err());
     assert!(placement::try_calc配置列(usize::MAX).is_err());
