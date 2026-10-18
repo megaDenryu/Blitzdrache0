@@ -76,6 +76,9 @@ mod tower_rest_tests;
 #[path = "pipeline/tower_standing_tests.rs"]
 mod tower_standing_tests;
 #[cfg(test)]
+#[path = "pipeline/transition_discard_tests.rs"]
+mod transition_discard_tests;
+#[cfg(test)]
 #[path = "pipeline/休止の時間の不変性tests.rs"]
 mod 休止の時間の不変性tests;
 #[cfg(test)]
