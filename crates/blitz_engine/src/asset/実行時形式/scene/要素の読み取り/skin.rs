@@ -4,7 +4,7 @@ use blitz_math::{クォータニオン, ローカル, 位置, 変換, 軸ごと�
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use crate::asset::{TRSの成分の生成errordef::TRSの成分の生成Error, joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
+use crate::asset::{trsの成分の生成errordef::TRSの成分の生成Error, joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
 
 const ジョイント最小長: usize = 105;
 

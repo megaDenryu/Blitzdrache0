@@ -8,7 +8,7 @@ use blitz_math::{クォータニオン, ローカル, 位置, 秒, 軸ごとの�
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use crate::asset::{
-    TRSの成分の生成errordef::TRSの成分の生成Error, アニメーションクリップdef::アニメーションクリップ, ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル, スキンデータdef::スキンデータ
+    trsの成分の生成errordef::TRSの成分の生成Error, アニメーションクリップdef::アニメーションクリップ, ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル, スキンデータdef::スキンデータ
 };
 
 const クリップ最小長: usize = 15;

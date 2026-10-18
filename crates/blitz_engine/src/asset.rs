@@ -1,5 +1,5 @@
-#[path = "asset/TRSの成分の生成errordef.rs"]
-mod TRSの成分の生成errordef;
+#[path = "asset/trsの成分の生成errordef.rs"]
+mod trsの成分の生成errordef;
 #[path = "asset/catalog.rs"]
 mod catalog;
 #[path = "asset/id.rs"]
@@ -90,7 +90,7 @@ mod 頂点の接線def;
 mod 頂点の接線の生成errordef;
 #[path = "asset/高さ場の標本数def.rs"]
 mod 高さ場の標本数def;
-pub use TRSの成分の生成errordef::TRSの成分の生成Error;
+pub use trsの成分の生成errordef::TRSの成分の生成Error;
 pub use catalog::{カタログ, ファイルに書くカタログ};
 pub use id::{アセットID, アセットIDの生成Error};
 pub use instance::{インスタンス群, インスタンス群の生成Error, チャンクの基準原点からの許容メートル, 個体配置, 原型, 境界球, 群境界, 軸平行包囲領域};

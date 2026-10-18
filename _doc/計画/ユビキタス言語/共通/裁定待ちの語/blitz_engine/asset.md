@@ -27,4 +27,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
 |---|---|---|---|---|
-| TRSの成分の生成Error(型の名前) | 資産・ストリーミング | TRSの成分の生成Errorとは、変換の成分(平行移動・回転・スケール)を、外から読んだ生の成分から作るときに、どの成分が拒まれたかを言う失敗のことである。静的TRSとキーフレームの値の読み取りが使う | `crates/blitz_engine/src/asset/TRSの成分の生成errordef.rs`、使う側は `crates/blitz_engine/src/asset/実行時形式/`・`crates/blitz_asset_compiler/src/loader/` | 旧名の `静的TRSの生成Error` は、キーフレームの値を作る失敗にも使われ、静的TRSを作る操作の名前と合っていなかった。`静的TRS::new` は型の付いた成分を受け取り、失敗しない |
+| TRSの成分の生成Error(型の名前) | 資産・ストリーミング | TRSの成分の生成Errorとは、変換の成分(平行移動・回転・スケール)を、外から読んだ生の成分から作るときに、どの成分が拒まれたかを言う失敗のことである。静的TRSとキーフレームの値の読み取りが使う | `crates/blitz_engine/src/asset/trsの成分の生成errordef.rs`、使う側は `crates/blitz_engine/src/asset/実行時形式/`・`crates/blitz_asset_compiler/src/loader/` | 旧名の `静的TRSの生成Error` は、キーフレームの値を作る失敗にも使われ、静的TRSを作る操作の名前と合っていなかった。`静的TRS::new` は型の付いた成分を受け取り、失敗しない |
