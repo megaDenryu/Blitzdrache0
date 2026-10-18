@@ -2,19 +2,15 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_design::MEntity;
-use blitz_editor_core::{保存できるファイル, 編集できるファイル};
+use blitz_editor_core::保存できるファイル;
 use blitz_math::{大域メートル, 大域ワールド位置};
 
+use super::super::世界のファイルtest準備::applyコマンド;
 use super::動物の区画test準備::{動物1匹の区画の内容, 動物の区画の内容を作る, 動物の区画を足して読む, 平らなファイル};
-use crate::{三次元の回転, 世界のファイル, 世界のファイルCommand, 動物Command, 動物定義, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
+use crate::{三次元の回転, 世界のファイル, 動物Command, 動物定義, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
 
 fn 位置(東: f64, 上: f64, 南: f64) -> 大域ワールド位置 {
     大域ワールド位置::new(大域メートル::new(東), 大域メートル::new(上), 大域メートル::new(南))
-}
-
-fn applyコマンド(ファイル: 世界のファイル, コマンド: 動物Command) -> 世界のファイル {
-    let 確かめた = ファイル.checkコマンド(&世界のファイルCommand::動物(コマンド)).unwrap();
-    ファイル.apply確かめた適用(確かめた).分解する().0
 }
 
 #[test]

@@ -11,6 +11,6 @@ pub(super) fn 見出し(版の番号: u16) -> Vec<u8> {
     バイト列
 }
 
-pub(super) fn 読む(バイト列: Vec<u8>) -> Result<世界のファイル, 世界のファイルの読み込みError> {
+pub(super) fn 保存の形として読む(バイト列: Vec<u8>) -> Result<世界のファイル, 世界のファイルの読み込みError> {
     世界のファイル::try_from保存の内容(&保存の内容::new(バイト列))
 }

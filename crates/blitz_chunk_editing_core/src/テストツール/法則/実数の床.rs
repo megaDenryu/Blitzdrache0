@@ -3,7 +3,7 @@
 use crate::実数の床を求める計算::calc実数の整数の床;
 
 #[test]
-fn 正の数と負の数と整数の床を求める() {
+fn 正の数と負の数と整数の床を計算する() {
     assert_eq!(calc実数の整数の床(3.7), Some(3));
     assert_eq!(calc実数の整数の床(-0.5), Some(-1));
     assert_eq!(calc実数の整数の床(-3.0), Some(-3));
