@@ -6,16 +6,16 @@ use blitz_math::メートル;
 use crate::地表材質::地表材質の重み;
 
 // バイト列の FNV-1a(64ビット)の値。
-pub(super) fn バイト列の照合の値(バイト列: impl IntoIterator<Item = u8>) -> u64 {
+pub(super) fn calcバイト列の照合の値(バイト列: impl IntoIterator<Item = u8>) -> u64 {
     バイト列.into_iter().fold(0xcbf2_9ce4_8422_2325, |値, バイト| (値 ^ u64::from(バイト)).wrapping_mul(0x0000_0100_0000_01b3))
 }
 
 // 高さの並びを、ブラウザ版の Float32Array と同じく単精度のリトルエンディアンのバイト列にした照合の値。
-pub(super) fn 高さの並びの照合の値(高さの並び: &[メートル]) -> u64 {
-    バイト列の照合の値(高さの並び.iter().flat_map(|高さ| 高さ.値().to_le_bytes()))
+pub(super) fn calc高さの並びの照合の値(高さの並び: &[メートル]) -> u64 {
+    calcバイト列の照合の値(高さの並び.iter().flat_map(|高さ| 高さ.値().to_le_bytes()))
 }
 
 // 重みの並びを、ブラウザ版の材質データと同じく格子点ごとに草・泥・岩・砂の4バイトにした照合の値。
-pub(super) fn 重みの並びの照合の値(重み: &地表材質の重み) -> u64 {
-    バイト列の照合の値(重み.重みの並び().iter().flat_map(|重み| 重み.草と泥と岩と砂の順の4バイト()))
+pub(super) fn calc重みの並びの照合の値(重み: &地表材質の重み) -> u64 {
+    calcバイト列の照合の値(重み.重みの並び().iter().flat_map(|重み| 重み.草と泥と岩と砂の順の4バイト()))
 }

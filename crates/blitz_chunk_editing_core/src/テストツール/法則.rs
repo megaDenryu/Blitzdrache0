@@ -30,6 +30,8 @@ mod 縁の上の押し当て;
 mod 縁の上の材質の筆と急勾配のベイク;
 #[path = "法則/見下ろし図test準備.rs"]
 mod 見下ろし図test準備;
+#[path = "法則/誤差の集計test準備.rs"]
+mod 誤差の集計test準備;
 #[path = "法則/造成の押し当て.rs"]
 mod 造成の押し当て;
 #[path = "法則/造成の押し当てtest準備.rs"]
