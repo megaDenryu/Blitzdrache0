@@ -31,9 +31,9 @@ mod 描画を1回行う流れ;
 #[path = "エディターdef/映す編集中のチャンクを揃える流れ.rs"]
 mod 映す編集中のチャンクを揃える流れ;
 #[path = "エディターdef/編集のドラッグdef.rs"]
-mod 編集のドラッグdef;
+pub(crate) mod 編集のドラッグdef;
 #[path = "エディターdef/起動のときの設定def.rs"]
-mod 起動のときの設定def;
+pub(crate) mod 起動のときの設定def;
 #[path = "エディターdef/通しの自動テストの操作を行う流れ.rs"]
 mod 通しの自動テストの操作を行う流れ;
 #[path = "エディターdef/道具の層.rs"]
