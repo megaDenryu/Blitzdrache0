@@ -120,16 +120,16 @@ B1 から B13 は互いに触るファイルが重ならないので、どの組
 
 | 単位 | 受け持つもの | テストツールの外のテスト | 兵士のモデル | 状態 |
 |---|---|---|---|---|
-| D1 | blitz_math の全部(候補の一覧 `blitz_math.md`) | 58件 | Sonnet 5.5 | 待ち(もう1人の大佐の G1 が blitz_math の units/ を直し終えてから起動する) |
-| D2 | blitz_collision の全部(`blitz_collision.md`) | 73件 | Sonnet 5.5 | 実行中 |
-| D3a | blitz_sim の剛体の部分(剛体の状態と作用・剛体のxpbd・contact・intervention。`blitz_sim_剛体.md`) | 209件を2つで分ける | Opus 5.5 | 実行中 |
-| D3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology。`blitz_sim_XPBDと布.md`) | 同上 | Sonnet 5.5 | 実行中 |
+| D1 | blitz_math の全部(候補の一覧 `blitz_math.md`) | 58件 | Sonnet 5.5 | 実行中(G1 の 09b2b47ba の後に起動) |
+| D2 | blitz_collision の全部(`blitz_collision.md`) | 73件 | Sonnet 5.5 | 検収中(73件→8件。4b46203b8。回帰テストのチェック員の指摘を採り、直しの命令 `仕分けの実行/直し_D2.md` を書いた) |
+| D3a | blitz_sim の剛体の部分(剛体の状態と作用・剛体のxpbd・contact・intervention。`blitz_sim_剛体.md`) | 209件を2つで分ける | Opus 5.5 | 途中(兵士の文脈が30万を超えて止めた。消す19ファイルと剛体のxpbd・剛体の状態と作用は済み。contact の移す行の約56件が残る。`テストツール/往復/剛体のgpuバッファ.rs` は契約へ移して残すと大佐が決めた) |
+| D3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology。`blitz_sim_XPBDと布.md`) | 同上 | Sonnet 5.5 | 検収待ち(75件→1件。56a52eadb。許容差15定数を測る区分のまま残し、計測の足場テストを8ファイル書いた) |
 | D4a | blitz_engine の描画の準備(`blitz_engine_描画の準備.md` の節4の範囲) | 337件を2つで分ける | Sonnet 5.5 | 実行中 |
-| D4b | blitz_engine の世界(`blitz_engine_世界.md` の節4の範囲) | 同上 | Opus 5.5 | 実行中 |
-| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 実行中 |
-| F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 実行中 |
+| D4b | blitz_engine の世界(`blitz_engine_世界.md` の節4の範囲) | 同上 | Opus 5.5 | 途中(兵士の文脈が33万を超えて止めた。asset の T1〜T21 は済み(837f534b4)。T22〜T59 の128件が残る) |
+| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 検収中(112件→10件。5ca137931・7c82f6f79。軽い検証で blitz_asset_compiler のテストは全部通った) |
+| F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 検収待ち(広げた可視性の13項目を戻し、宣言に無い4項目は宣言へ2行を足した。b56dc5875・67bc2e8d9) |
 | T | 根拠の無い判定の閾値(blitz_render の粗さ0の倍率の下限 0.5、法線の再構成の 0.99 と 0.1、blitz_engine の画素内ずらしの重心 0.1)と、中の倍精度の計算を映した測った値の4倍の許容差と、単精度と倍精度が混ざる境界の許容差 | なし | Opus 5.5 | 実行中 |
-| E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 実行中 |
+| E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 検収待ち(命名の検収の指摘を直した。3d2526c45・ded64d088。検証のコンパイルで確かめる) |
 | E2 | D と F の後に残った「試験」の語を、D の5つのクレートでクレートごとに直す | なし | 未定(リネーム員) | 未着手 |
 
 D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つファイルがほぼ重ならないので並列にできる。T は D4a と blitz_engine の `テストツール/` の同じファイルを触ることがあり、書く直前に読み直す。E2 は D と F の全部の後である。
