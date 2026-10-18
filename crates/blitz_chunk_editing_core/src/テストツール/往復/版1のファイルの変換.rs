@@ -2,7 +2,6 @@
 //! 版1の座標は捨ててチャンク (0, 0) とし、材質は草だけとする(`_doc/設計/ネイティブ版エディター基盤.md`「区画」の規則9)。
 #![allow(clippy::unwrap_used)]
 
-use blitz_editor_core::保存できるファイル;
 use blitz_math::メートル;
 
 use super::保存の形test準備::{保存の形として読む, 見出し};

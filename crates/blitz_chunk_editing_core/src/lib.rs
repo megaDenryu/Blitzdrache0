@@ -19,6 +19,8 @@ mod 押し当ての番号def;
 #[path = "筆のドラッグを確定できない理由def.rs"]
 mod 筆のドラッグを確定できない理由def;
 
+#[path = "格子点の番号def.rs"]
+mod 格子点の番号def;
 #[path = "造成の押し当てdef.rs"]
 mod 造成の押し当てdef;
 #[path = "造成の筆跡def.rs"]
