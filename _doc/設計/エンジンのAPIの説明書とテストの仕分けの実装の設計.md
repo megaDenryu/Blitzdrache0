@@ -142,15 +142,15 @@ D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つフ
 |---|---|---|---|
 | G0 | blitz_math の外の `new` の呼び出しの分類 | Sonnet 5.5・medium | 完了(3315930f8。本番の (a) 外から来た値 101件・(c) 番兵 2件・非有限を渡すテスト38行) |
 | G1 | blitz_math の単位の量の作り方 | Sonnet 5.5・medium | 完了(09b2b47ba。検収で1回差し戻した: 演算の2か所とベクトル量の雛形に new が残った・説明書 1.1 の言い過ぎ・命名。直しは 777967cfa。途中で軽い検証の clippy 2件と、new の panic で落ちたテスト7件と blitz_collision の本番の1か所を同じ兵士が直した) |
-| G2 | blitz_sim の剛体と h | Codex(4時50分から) | 未着手 |
-| G3 | blitz_sim の XPBD と布 | Sonnet 5.5・medium | 検収待ち |
-| G4 | blitz_engine の描画の準備 | Opus 5.5・medium | 実行中 |
-| G5 | blitz_engine の世界のアセットの型 | Sonnet 5.5・medium | 実行中 |
+| G2 | blitz_sim の剛体と h | Codex(gpt-6.1-sol) | 実行中 |
+| G3 | blitz_sim の XPBD と布 | Sonnet 5.5・medium | 検収済み、検証待ち(078544883。検収で1回差し戻した: 粒子と生成条件の生の数と同型の多重引数・説明書の固定の言い過ぎ・コメント2件・摩擦係数の相乗平均のあふれ・命名。直しは Opus 5.5 の新しい兵士で 2c3e0e1d3) |
+| G4 | blitz_engine の描画の準備 | Opus 5.5・medium | 検収済み、検証待ち(ecbda9fec。検収で1回差し戻した: カメラの操作意図を作る時点で検査しない・視点のモジュールの &mut の連鎖・入力の非数で起動のエラー・密度分布の二重の割り算・個体境界球のあふれ・テストの名前。直しは Sonnet 5.5 の新しい兵士で f325944dc) |
+| G5 | blitz_engine の世界のアセットの型 | Sonnet 5.5・medium | 直し中(256984275・5e3d06657。検収で差し戻した: 頂点属性と TRS を生の配列と既定値の連鎖で作る・チャンネルの不変条件・重複の検査・UV の契約の検査を消した。直しは Opus 5.5 の新しい兵士) |
 | G6 | blitz_engine の並びの順 | Sonnet 5.5・medium | 完了(d54008b2f。検収で1回差し戻した: 空の並びを確かめて何も守っていないテスト・偶然通る件数・ファイル名。直しは 777967cfa・192d363c1。準備完了の並びのテストは、作業スレッドの読み終わりを公開の境界から観測できず時間の待ちに頼るため消し、破棄の並びのテストと整列のコードで守る) |
-| G7 | blitz_asset_compiler の片付けと識別子の重なり | Opus 5.5・medium | 実行中 |
-| G8 | アセットコンパイラと blitz_collision の非有限 | Sonnet 5.5・medium | 検収待ち |
-| G9a | blitz_app・blitz_render・blitz_editor の外から来た値 | Codex(4時50分から) | 未着手 |
-| G9b | blitz_chunk_editing_core・view の外から来た値 | Sonnet 5.5・medium | 検収待ち |
+| G7 | blitz_asset_compiler の片付けと識別子の重なり | Opus 5.5・medium | 検収済み、検証待ち(68001e770・f46babc4c。検収で1回差し戻した: 目印の語が目印の柱と重なる・約束しない入口を通すテスト・説明書の文。将軍の決めで、空の生成台帳を先に書く形と失敗の後の全消去を足した。直しは Sonnet 5.5 の新しい兵士で b65255f89 に入った) |
+| G8 | アセットコンパイラと blitz_collision の非有限 | Sonnet 5.5・medium | 検収済み、検証待ち(2eec9f2c5・c87cb7895。検収で1回差し戻した: 最小隙間の新しい失敗・入口方向の同型の多重引数・高さ格子の生の数・自由関数・定数。直しは f8182b7af) |
+| G9a | blitz_app・blitz_render・blitz_editor の外から来た値 | Codex(gpt-6.1-sol) | 実行中 |
+| G9b | blitz_chunk_editing_core・view の外から来た値 | Sonnet 5.5・medium | 検収済み、検証待ち(ad1830f6c。入力部品の薄い包みを 2370bc378 で消し、NaN の見本を f8182b7af で戻した) |
 | G10 | 物理の量の非有限の回帰テスト | Sonnet 5.5・medium | 未着手 |
 
 2026-10-19: 参謀の反論を受けて設計を直した。外から来た値を `new` へ渡す既存の呼び出しを分類する G0 と、受け持ちの無いクレートの G9、非有限の表を後でまとめて書く G10 を足し、片付けの規則を判断事項1の推奨の文(目印の項目の規則)にそろえた。5時間の使用率が82%のため、G0 と G1 だけを先に起動した。
