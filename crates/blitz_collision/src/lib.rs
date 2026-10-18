@@ -29,8 +29,5 @@ pub mod 任意姿勢の直方体への詳細判定;
 pub mod 動く形の空間索引;
 #[path = "接触点集合.rs"]
 pub mod 接触点集合;
-#[cfg(test)]
-#[path = "擬似乱数test準備.rs"]
-mod 擬似乱数test準備;
 #[path = "高さ場.rs"]
 pub mod 高さ場;

@@ -23,8 +23,6 @@ pub(crate) mod 任意姿勢の直方体の外接する箱test準備;
 pub(crate) mod 動く形の対test準備;
 #[path = "テストツール/動く形の空間索引test準備.rs"]
 pub(crate) mod 動く形の空間索引test準備;
-#[path = "テストツール/動く形の総当たりtest準備.rs"]
-pub(crate) mod 動く形の総当たりtest準備;
 #[path = "テストツール/動く形の見本test準備.rs"]
 pub(crate) mod 動く形の見本test準備;
 #[path = "テストツール/回転した共有辺test準備.rs"]
@@ -33,6 +31,8 @@ pub(crate) mod 回転した共有辺test準備;
 pub(crate) mod 回転済みの直方体への線分test準備;
 #[path = "テストツール/接触点集合の問い合わせtest準備.rs"]
 pub(crate) mod 接触点集合の問い合わせtest準備;
+#[path = "テストツール/擬似乱数test準備.rs"]
+pub(crate) mod 擬似乱数test準備;
 #[path = "テストツール/決定性.rs"]
 mod 決定性;
 #[path = "テストツール/法則.rs"]
