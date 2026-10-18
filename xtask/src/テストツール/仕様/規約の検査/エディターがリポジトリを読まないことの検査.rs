@@ -43,12 +43,12 @@ fn エディターだけが使うクレートのソースは実行時にリポ�
         ),
         書き方の見本::new(
             "リポジトリの最上位の名前で始まるパスの文字列と親へ上るパスの文字列を書く",
-            "const 甲: &str = \"assets/a.bin\";\nconst 乙: &str = \"crates\blitz_editor\";\nconst 丙: &str = \"../a\";\n",
+            "const 甲: &str = \"assets/a.bin\";\nconst 乙: &str = \"crates\\blitz_editor\";\nconst 丙: &str = \"../a\";\n",
             &[1, 2, 3],
         ),
         書き方の見本::new(
             "ドライブ文字とuncと home と users とチルダで始まる絶対パスの文字列を書く",
-            "const 甲: &str = \"C:/devs/a\";\nconst 乙: &str = \"d:\a\";\nconst 丙: &str = \"\\共有\a\";\nconst 丁: &str = \"/home/利用者/a\";\nconst 戊: &str = \"/Users/利用者/a\";\nconst 己: &str = \"~/a\";\n",
+            "const 甲: &str = \"C:/devs/a\";\nconst 乙: &str = \"d:\\a\";\nconst 丙: &str = \"\\\\共有\\a\";\nconst 丁: &str = \"/home/利用者/a\";\nconst 戊: &str = \"/Users/利用者/a\";\nconst 己: &str = \"~/a\";\n",
             &[1, 2, 3, 4, 5, 6],
         ),
         書き方の見本::new("cargo の版の環境変数はビルドの出力先を指さないため違反にしない", "const 版: &str = env!(\"CARGO_PKG_VERSION\");\n", &[]),
