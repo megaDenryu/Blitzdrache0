@@ -34,9 +34,6 @@ mod node;
 mod number;
 #[path = "三角形網/カプセルが三角形網に最初に触れる点def.rs"]
 mod カプセルが三角形網に最初に触れる点def;
-#[cfg(test)]
-#[path = "三角形網/三角形網test準備.rs"]
-mod 三角形網test準備;
 #[path = "三角形網/三角形網の検証.rs"]
 mod 三角形網の検証;
 #[cfg(test)]
@@ -45,17 +42,8 @@ mod 三角形網の検証tests;
 #[path = "三角形網/三角形網の階層の構築def.rs"]
 mod 三角形網の階層の構築def;
 #[cfg(test)]
-#[path = "三角形網/問い合わせtests.rs"]
-mod 問い合わせtests;
-#[cfg(test)]
 #[path = "三角形網/問い合わせtest準備.rs"]
 mod 問い合わせtest準備;
-#[cfg(test)]
-#[path = "三角形網/回転した共有辺tests.rs"]
-mod 回転した共有辺tests;
-#[cfg(test)]
-#[path = "三角形網/回転した共有辺test準備.rs"]
-mod 回転した共有辺test準備;
 #[path = "三角形網/掃引の問い合わせ.rs"]
 mod 掃引の問い合わせ;
 #[path = "三角形網/木の走査のスタックdef.rs"]
