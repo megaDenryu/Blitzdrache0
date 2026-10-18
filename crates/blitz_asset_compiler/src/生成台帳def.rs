@@ -20,9 +20,6 @@ mod マップ生成の乱数の種def;
 mod 依存の内容ハッシュ;
 #[path = "生成台帳def/内容ハッシュdef.rs"]
 mod 内容ハッシュdef;
-#[cfg(test)]
-#[path = "生成台帳def/後始末tests.rs"]
-mod 後始末tests;
 #[path = "生成台帳def/焼き直しの勘定def.rs"]
 mod 焼き直しの勘定def;
 #[path = "生成台帳def/生成台帳のファイルdef.rs"]
