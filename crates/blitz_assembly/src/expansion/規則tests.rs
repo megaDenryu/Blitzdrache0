@@ -10,9 +10,9 @@ use super::expander::展開器;
 use super::rule::組み立て規則;
 use super::壁面の選択肢::{壁面の指定, 壁面の飾り};
 use super::家の規則def::家の規則;
-use crate::テストツール::展開test準備::{原点の配置, 名前, 識別子};
 use super::生成の種def::生成の種;
 use super::部品ごとの配置表::部品ごとの配置List;
+use crate::テストツール::展開test準備::{原点の配置, 名前, 識別子};
 
 use crate::テストツール::出窓つきの家の展開test準備::種で展開する;
 use crate::テストツール::壁面test準備::出窓つきのカタログ;

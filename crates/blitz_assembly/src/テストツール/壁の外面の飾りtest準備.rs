@@ -9,15 +9,15 @@
 
 use crate::joint::法線方向のずらし;
 
-use crate::組み立て規則;
-use crate::{はめ口の指定, はめ口へ入れるもの};
-use crate::一間四方の骨格の規則;
-use crate::{壁の外面の飾り, 壁の外面の飾りの指定};
-use crate::飾りの上へ積み足す部品;
-use crate::骨格へ張る床;
 use super::一間四方の骨格test準備::{名前, 識別子, 骨格の部品};
 use super::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
 use super::一間四方の骨格の規則test準備::食い込ませる量;
+use crate::一間四方の骨格の規則;
+use crate::組み立て規則;
+use crate::飾りの上へ積み足す部品;
+use crate::骨格へ張る床;
+use crate::{はめ口の指定, はめ口へ入れるもの};
+use crate::{壁の外面の飾り, 壁の外面の飾りの指定};
 
 /// 背面のはめ口の文字列。飾りを1面だけへ付ける規則が名指す。
 const 背面のはめ口: &str = "背面のはめ口";

@@ -10,14 +10,14 @@
 use crate::ベイ格子def::ベイ格子test準備::{試験の役割ごとの部品の識別子, 飾りを付けない壁};
 use crate::ベイ格子def::{ベイ格子, 升目の側面, 升目の宣言, 壁Kind};
 
-use crate::展開器;
-use crate::組み立て規則;
-use crate::はめ口の指定;
-use crate::一間四方の骨格の規則;
-use crate::部品ごとの配置List;
-use crate::骨格へ張る床;
 use super::一間四方の骨格test準備::{一間四方の骨格のカタログ, 名前, 骨格の部品};
 use super::一間四方の骨格の規則test準備::{原点の配置, 壁をはめる候補};
+use crate::はめ口の指定;
+use crate::一間四方の骨格の規則;
+use crate::展開器;
+use crate::組み立て規則;
+use crate::部品ごとの配置List;
+use crate::骨格へ張る床;
 
 /// 候補を1つに固定した規則と突き合わせるため、どの種でも同じ組み立てが出る。
 pub(crate) const 突き合わせに使う種: u64 = 1;

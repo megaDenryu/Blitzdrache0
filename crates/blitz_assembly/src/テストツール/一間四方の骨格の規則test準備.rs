@@ -11,19 +11,19 @@
 use blitz_engine::個体配置;
 use blitz_math::メートル;
 
-use crate::壁の外面の飾り;
 use crate::joint::法線方向のずらし;
+use crate::壁の外面の飾り;
 
-use crate::展開器;
-use crate::組み立て規則;
-use crate::{はめ口の指定, はめ口へ入れるもの};
-use crate::一間四方の骨格の規則;
-use crate::生成の種;
-use crate::部品ごとの配置List;
-use crate::骨格へ張る床;
 use super::一間四方の骨格test準備::{一間四方の骨格のカタログ, 名前, 骨格の部品};
 use super::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
 use super::壁の外面の飾りtest準備::外面へ飾りを引く壁の候補;
+use crate::一間四方の骨格の規則;
+use crate::展開器;
+use crate::生成の種;
+use crate::組み立て規則;
+use crate::部品ごとの配置List;
+use crate::骨格へ張る床;
+use crate::{はめ口の指定, はめ口へ入れるもの};
 
 /// 骨格の面へ壁を食い込ませる量。2026-08-18の裁定で決めた仮値であり、絵で最終確定する。
 pub(crate) fn 食い込ませる量() -> 法線方向のずらし {

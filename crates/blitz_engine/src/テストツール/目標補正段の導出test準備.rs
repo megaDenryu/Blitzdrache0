@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::自動露出::{ビン数, ビンの添字, 画素件数, 輝度ヒストグラム};
+use crate::自動露出::{ビンの添字, ビン数, 画素件数, 輝度ヒストグラム};
 
 pub(crate) const 中間のビン: u8 = 64;
 

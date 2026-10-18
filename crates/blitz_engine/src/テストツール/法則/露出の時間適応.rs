@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used)]
 
+use crate::テストツール::時間適応test準備::{calc系列, 刻み幅, 段};
 use crate::自動露出::{自動補正段の上下限, 露出の適応速度, 露出適応状態};
-use crate::テストツール::時間適応test準備::{刻み幅, calc系列, 段};
 
 #[test]
 fn 明るい側へは補正段を上げる速さで近づき目標を跨がない() {

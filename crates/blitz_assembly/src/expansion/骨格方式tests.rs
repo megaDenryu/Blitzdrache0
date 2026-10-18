@@ -21,15 +21,15 @@ mod 一間四方の骨格の床tests;
 mod 一間四方の骨格の規則tests;
 #[path = "骨格方式tests/一間四方の骨格の連なりtests.rs"]
 mod 一間四方の骨格の連なりtests;
-#[path = "骨格方式tests/一間四方の骨格の配置tests.rs"]
-mod 一間四方の骨格の配置tests;
-#[path = "骨格方式tests/壁の外面の飾りtests.rs"]
-mod 壁の外面の飾りtests;
-#[path = "骨格方式tests/煙突tests.rs"]
-mod 煙突tests;
 #[path = "骨格方式tests/一間四方の骨格の連なりtest準備.rs"]
 mod 一間四方の骨格の連なりtest準備;
 #[path = "骨格方式tests/一間四方の骨格の連なりの規則test準備.rs"]
 mod 一間四方の骨格の連なりの規則test準備;
 #[path = "骨格方式tests/一間四方の骨格の連なりの選択肢test準備.rs"]
 mod 一間四方の骨格の連なりの選択肢test準備;
+#[path = "骨格方式tests/一間四方の骨格の配置tests.rs"]
+mod 一間四方の骨格の配置tests;
+#[path = "骨格方式tests/壁の外面の飾りtests.rs"]
+mod 壁の外面の飾りtests;
+#[path = "骨格方式tests/煙突tests.rs"]
+mod 煙突tests;

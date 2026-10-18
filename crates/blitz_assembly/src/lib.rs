@@ -21,6 +21,9 @@ mod part;
 #[path = "ベイ格子def.rs"]
 mod ベイ格子def;
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "接合点test準備.rs"]
 mod 接合点test準備;
 #[cfg(test)]
@@ -31,9 +34,6 @@ mod 木test準備;
 mod 木のカタログtest準備;
 #[path = "木の葉群test準備.rs"]
 mod 木の葉群test準備;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 
 pub use expansion::{
     はめ口の指定, はめ口へ入れるもの, 一間四方の骨格の規則, 壁の外面の飾り, 壁の外面の飾りの指定, 壁面の指定, 壁面の飾り, 家の規則, 展開器, 幹の指定, 幹の節数, 接合の指示, 木の規則, 枝の指定, 生成の種, 積む階, 節ごとの枝の候補, 節の枝, 組み立て手順,

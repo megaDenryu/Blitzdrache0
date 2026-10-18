@@ -18,6 +18,9 @@ pub mod continuous;
 pub mod shape;
 pub mod solver;
 pub mod triangle;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "三角形網.rs"]
 pub mod 三角形網;
 #[path = "任意姿勢の直方体への詳細判定.rs"]
@@ -31,6 +34,3 @@ pub mod 接触点集合;
 mod 擬似乱数test準備;
 #[path = "高さ場.rs"]
 pub mod 高さ場;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;

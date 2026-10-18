@@ -15,13 +15,13 @@ use crate::joint::接合点名;
 use crate::木のカタログtest準備::{幹の部品, 枝の部品, 樫の木のカタログ, 葉房の部品};
 
 use crate::展開器;
-use crate::組み立て規則;
 use crate::幹の節数;
 use crate::木の規則;
+use crate::生成の種;
+use crate::組み立て規則;
+use crate::部品ごとの配置List;
 use crate::{幹の指定, 枝の指定, 葉房の指定};
 use crate::{節ごとの枝の候補, 節の枝};
-use crate::生成の種;
-use crate::部品ごとの配置List;
 
 pub(crate) fn 名前(文字列: &str) -> 接合点名 {
     接合点名::try_new(文字列).unwrap()

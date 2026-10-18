@@ -4,8 +4,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::時間再構成::{線形色, 近傍の色の範囲};
 use crate::テストツール::近傍の色の範囲test準備::範囲;
+use crate::時間再構成::{線形色, 近傍の色の範囲};
 
 const 許容: f32 = 1.0e-6;
 
