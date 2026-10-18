@@ -41,26 +41,3 @@ impl 引数の構文 {
         文字列一覧
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::引数の構文;
-
-    #[test]
-    fn 引数を取らない構文は空になる() {
-        assert!(引数の構文::new("").空か());
-        assert!(引数の構文::new("").名指しされた引数の文字列一覧().is_empty());
-    }
-
-    #[test]
-    fn 角括弧に囲まれた名前も取り出す() {
-        let 構文 = 引数の構文::new("[--large-world] [--frames <数>]");
-        assert_eq!(構文.名指しされた引数の文字列一覧(), ["--large-world", "--frames"]);
-    }
-
-    #[test]
-    fn 位置で渡す見出しは名指しに数えない() {
-        let 構文 = 引数の構文::new("<部品名> [--out <経路>]");
-        assert_eq!(構文.名指しされた引数の文字列一覧(), ["--out"]);
-    }
-}

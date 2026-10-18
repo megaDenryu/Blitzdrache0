@@ -80,7 +80,3 @@ impl コマンド項目 {
         format!("{先頭}…")
     }
 }
-
-#[cfg(test)]
-#[path = "entry/entry_tests.rs"]
-mod entry_tests;

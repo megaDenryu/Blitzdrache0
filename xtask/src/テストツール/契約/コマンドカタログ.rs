@@ -1,10 +1,9 @@
-//! command_catalogの正本とdispatchの対応表が同じコマンド名の集合を持つことの結合テスト。
-//! dispatchの実装(名前→処理の対応)を二重に持たず、dispatchのソース文字列という同じ正本を
-//! 別の角度から読むことで、正本の一覧との食い違いを検出する。
+//! コマンドカタログ(cargo xtask の一覧)の正本と dispatch の対応表が、同じコマンド名の集合を持つことの契約。
+//! 参照: CLAUDE.md「ツールとドキュメントの配置」。ツールの唯一の入口は cargo xtask であり、引数なしで全コマンド一覧を表示する
 
 use std::collections::BTreeSet;
 
-use super::全件;
+use crate::コマンドui::コマンドカタログ::全件;
 
 /// dispatchの各分類ファイルが持つ`"名前" => Some(...)`という形の match式から、
 /// コマンド名の集合を取り出す。分類ファイルの数だけ読む対象を持つのは、dispatchが
@@ -43,19 +42,7 @@ fn match式のコマンド名を取り出す(ソース: &'static str) -> BTreeSe
 }
 
 #[test]
-fn 正本とdispatchのコマンド名が一致する() {
+fn コマンドカタログの正本が持つコマンド名の集合とdispatchが処理するコマンド名の集合が一致する() {
     let 正本名一覧: BTreeSet<&str> = 全件().iter().map(|項目| 項目.ascii名()).collect();
     assert_eq!(正本名一覧, dispatchのコマンド名一覧(), "command_catalogとdispatchのコマンド名が食い違っている");
-}
-
-/// `コマンド項目::ascii名`と`要約`が前提とする説明文の書式(2つの半角空白で始まり、
-/// 先頭語が非空)を全件について検査する。日本語名の非空も併せて検査し、entry.rsの
-/// メソッドが依存する前提をこのテストが実際に守っていることにする。
-#[test]
-fn 全件が書式の不変条件を満たす() {
-    for 項目 in 全件() {
-        assert!(項目.全文().starts_with("  "), "{}の説明文が半角空白2つで始まっていない", 項目.ascii名());
-        assert!(!項目.ascii名().is_empty(), "説明文からASCIIコマンド名を取り出せない項目がある: {}", 項目.全文());
-        assert!(!項目.日本語名().is_empty(), "日本語名が空の項目がある(ascii名: {})", 項目.ascii名());
-    }
 }

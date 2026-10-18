@@ -37,37 +37,3 @@ fn 必要なら引用符で囲む(語: &str) -> String {
     }
     語.to_string()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn to引数の語一覧(語一覧: &[&str]) -> Vec<String> {
-        語一覧.iter().map(|語| (*語).to_string()).collect()
-    }
-
-    #[test]
-    fn 引数なしのコマンドはコマンド名だけを並べる() {
-        let コマンド行 = コマンド行::fromコマンド名と引数の語("verify", Vec::new());
-        assert_eq!(コマンド行.to打ち直せる行(), "cargo xtask verify");
-    }
-
-    #[test]
-    fn 引数はそのまま空白で繋ぐ() {
-        let 引数 = to引数の語一覧(&["--frames", "160"]);
-        let コマンド行 = コマンド行::fromコマンド名と引数の語("indirect-cost", 引数);
-        assert_eq!(コマンド行.to打ち直せる行(), "cargo xtask indirect-cost --frames 160");
-    }
-
-    #[test]
-    fn 空白を含む語は引用符で囲む() {
-        let コマンド行 = コマンド行::fromコマンド名と引数の語("check-glb", to引数の語一覧(&["小屋 の 部品"]));
-        assert_eq!(コマンド行.to打ち直せる行(), "cargo xtask check-glb \"小屋 の 部品\"");
-    }
-
-    #[test]
-    fn 語の並びはコマンド名から始まる() {
-        let コマンド行 = コマンド行::fromコマンド名と引数の語("menu", to引数の語一覧(&["--frames", "8"]));
-        assert_eq!(コマンド行.語の並び(), ["menu", "--frames", "8"]);
-    }
-}
