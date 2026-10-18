@@ -125,14 +125,14 @@ blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.
 blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	拘束は両端の添字と静止長とコンプライアンスの16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
 blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	点は位置3成分と逆質量の16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
 blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	隣接表は区間の開始が点の数足す1語で項目が拘束の数の2倍語である	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/表面流のバイト列tests.rs	表面流セルを行優先の32バイト表現へ変換する	移す_契約		表面流のGPU表現のバイト列の取り決めである	crates/blitz_sim/src/テストツール/契約/表面流セルのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/表面流のバイト列tests.rs	表面流セルを行優先の32バイト表現へ変換する	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
 blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	バイト列長は件数times32になる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
 blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	有効にするの種別と拘束添字と目標位置が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
 blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	無効にするの種別と拘束添字が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	箱境界で位置を制限し速度を反射する	残す_公開			
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	粘性は相対速度を減らす	残す_公開			
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	自己寄与を含む密度は正の有限値になる	残す_公開			
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	過密な2粒子は対称に離れる	残す_公開			
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	箱境界で位置を制限し速度を反射する	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	粘性は相対速度を減らす	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	自己寄与を含む密度は正の有限値になる	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	過密な2粒子は対称に離れる	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
 blitz_sim	crates/blitz_sim/src/xpbd/bending_compliance.rs	刻み依存量は刻み幅の2乗で割った量になり負と非有限は拒む	残す_公開			
 blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	刻み依存量は刻み幅の2乗で割った量になる	残す_公開			
 blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	負と非有限を拒む	残す_公開			
@@ -223,6 +223,6 @@ blitz_sim	crates/blitz_sim/src/拘束グラフ/格子tests.rs	平方数でない
 blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	一語の符号化は最下位ビットが側で残りが拘束添字である	残す_公開			
 blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	区間の開始は接続数の累積である	残す_公開			
 blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	各点の区間にはその点を持つ拘束だけが昇順で並ぶ	残す_公開			
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	大きな時間刻みでも液膜厚さは負にならない	残す_公開			
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	流出なし境界で総液量を保存する	移す_法則		流出なしの境界で総液量が保存されるという保存則である	crates/blitz_sim/src/テストツール/法則/表面流の総液量の保存.rs
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	重力接線方向の隣接セルへ液膜が移る	残す_公開			
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	大きな時間刻みでも液膜厚さは負にならない	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	流出なし境界で総液量を保存する	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	重力接線方向の隣接セルへ液膜が移る	消した_私有		W: 流体の試しを消した(オーナーの決定 2026-10-18)	

@@ -47,7 +47,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_scene_conversion` | 描画の形式への変換(裁定待ちの語)。エンジンのシーンデータを、レンダラーの描画シーン素材と、アプリの台帳が受け取る登録(可視判定の材料とプリミティブ描画項目)へ写す。ゲームとエディターが同じ変換の関数を呼ぶ | unsafe禁止。blitz_design・blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない。カタログもファイルも起動引数も知らない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_shader_spirv` | ビルド時に `shaders/` の Slang を SPIR-V へコンパイルするビルドスクリプトと、そのバイト列。実行時の処理を持たない | unsafe禁止。依存ゼロ。blitz_renderを知らない |
-| `crates/blitz_sim` | 布・介入・表面流・SPHの数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
+| `crates/blitz_sim` | 布・介入の数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
 | `crates/blitz_terrain_bake` | 地形の焼き(裁定待ちの語)。高さ格子と地表材質の重み格子から、詳細段つきの地面の描画対象と地表の面の問い合わせを作る。アセットコンパイラとエディターが同じ焼きの関数を呼ぶ | unsafe禁止。blitz_collision・blitz_engine・blitz_math・thiserror 以外に依存しない。ファイルも安定IDもアセットコンパイラのコンパイル係も知らない |
 
 ## ライブラリ採用方針
