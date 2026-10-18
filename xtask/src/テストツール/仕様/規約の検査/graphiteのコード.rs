@@ -25,18 +25,34 @@ fn 一覧を組む(原文一覧: &[(&str, String)]) -> Graphiteの生成物の�
     Graphiteの生成物の一覧::from原文一覧(&走査した原文List::new(組んだ一覧))
 }
 
-#[test]
-fn graphiteのマクロの本体の行だけを行数の数えから除きマクロの外の手書きのrustは除かない() {
-    let 原文 = "use graphite;\n#[rustfmt::skip]\ngraphite::dynamic_graph_schema! {\n    schema 網 {\n        node 地点;\n    }\n}\nfn 手書き() {}\n";
-    assert_eq!(本体の行番号一覧(原文), vec![4, 5, 6]);
-    let 原文 = "let g = graphite::graph!(網 {\n    甲 -> 乙;\n});\nstatic_graph_schema! {\n    x\n}\n";
-    assert_eq!(本体の行番号一覧(原文), vec![2, 5]);
+struct 本体の行の見本 {
+    名前: &'static str,
+    原文: &'static str,
+    期待する本体の行番号: &'static [usize],
 }
 
 #[test]
-fn 生成先の項を持つ最も内側のマクロの呼び出しをinstanceのマクロとして本体の行を除く() {
-    let 原文 = "外側! {\n    fn 手書き() {}\n    組織! {\n        generated = \"generated/開発チーム.rs\";\n        graph 開発チーム;\n    }\n}\n";
-    assert_eq!(本体の行番号一覧(原文), vec![4, 5]);
+fn graphiteのマクロの本体の行だけを行数の数えから除きマクロの外の手書きのrustは除かない() {
+    let 見本一覧 = [
+        本体の行の見本 {
+            名前: "schemaの宣言の本体だけを除き外の手書きの関数は除かない",
+            原文: "use graphite;\n#[rustfmt::skip]\ngraphite::dynamic_graph_schema! {\n    schema 網 {\n        node 地点;\n    }\n}\nfn 手書き() {}\n",
+            期待する本体の行番号: &[4, 5, 6],
+        },
+        本体の行の見本 {
+            名前: "graphの中身と静的グラフの宣言の本体を除く",
+            原文: "let g = graphite::graph!(網 {\n    甲 -> 乙;\n});\nstatic_graph_schema! {\n    x\n}\n",
+            期待する本体の行番号: &[2, 5],
+        },
+        本体の行の見本 {
+            名前: "生成先の項を持つ最も内側のマクロの呼び出しをinstanceのマクロとして本体の行を除く",
+            原文: "外側! {\n    fn 手書き() {}\n    組織! {\n        generated = \"generated/開発チーム.rs\";\n        graph 開発チーム;\n    }\n}\n",
+            期待する本体の行番号: &[4, 5],
+        },
+    ];
+    for 見本 in 見本一覧 {
+        assert_eq!(本体の行番号一覧(見本.原文), 見本.期待する本体の行番号, "{}", 見本.名前);
+    }
 }
 
 #[test]

@@ -17,7 +17,7 @@ fn テストの項目の中のファイル名は数えずその後ろのファ�
     let 一覧 = 文字列一覧(原文);
     assert!(一覧.contains(&"a.png".to_string()));
     assert!(!一覧.contains(&"b.png".to_string()));
-    assert!(一覧.contains(&"c.png".to_string()), "試験の項目の後ろが打ち切られている");
+    assert!(一覧.contains(&"c.png".to_string()), "テストの項目の後ろが打ち切られている");
 }
 
 #[test]

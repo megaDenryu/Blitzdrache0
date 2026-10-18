@@ -5,19 +5,33 @@ use std::path::Path;
 
 use crate::conform::モジュールの取り込みの境界::取り込みの境界を検査する;
 
-fn 違反の数(パス: &str, 内容: &str) -> usize {
-    取り込みの境界を検査する(Path::new(パス), 内容).len()
+struct 取り込みの見本 {
+    名前: &'static str,
+    パス: &'static str,
+    内容: &'static str,
+}
+
+fn 見本ごとに違反が1件であることを確かめる(見本一覧: &[取り込みの見本]) {
+    for 見本 in 見本一覧 {
+        assert_eq!(取り込みの境界を検査する(Path::new(見本.パス), 見本.内容).len(), 1, "{}", 見本.名前);
+    }
 }
 
 #[test]
 fn 局所光の束縛先とその記録の定義を台帳の許した_1_箇所以外のシェーダーが_import_したら違反として報告する() {
-    assert_eq!(違反の数("shaders/direct_light_shading.slang", "import local_light_binding;\n"), 1);
-    assert_eq!(違反の数("shaders/cloth_shading.slang", "import local_light_binding;\n"), 1);
-    assert_eq!(違反の数("shaders/scene.slang", "import local_light_records;\n"), 1);
+    見本ごとに違反が1件であることを確かめる(&[
+        取り込みの見本 { 名前: "直接光のシェーダーが束縛先を取り込む", パス: "shaders/direct_light_shading.slang", 内容: "import local_light_binding;\n" },
+        取り込みの見本 { 名前: "布のシェーダーが束縛先を取り込む", パス: "shaders/cloth_shading.slang", 内容: "import local_light_binding;\n" },
+        取り込みの見本 { 名前: "場面のシェーダーが記録の定義を取り込む", パス: "shaders/scene.slang", 内容: "import local_light_records;\n" },
+    ]);
 }
 
 /// 再輸出は取り込みの並びを変えずに境界だけを消す。許した1箇所からでも落とす。
 #[test]
 fn 台帳が許した_1_箇所でも束縛先を_exported_import_で再輸出したら違反として報告する() {
-    assert_eq!(違反の数("shaders/local_light_shading.slang", "__exported import local_light_binding;\n"), 1);
+    見本ごとに違反が1件であることを確かめる(&[取り込みの見本 {
+        名前: "許した1箇所からの再輸出",
+        パス: "shaders/local_light_shading.slang",
+        内容: "__exported import local_light_binding;\n",
+    }]);
 }

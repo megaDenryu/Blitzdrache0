@@ -1,5 +1,5 @@
 //! パスの組み立ての検査が、パスの宣言の外で文字列リテラルからパスを組み立てる書き方を違反として報告することを確かめる。
-//! 参照: CLAUDE.md「パスの宣言」と「機械的強制」(文字列リテラルでパスを組み立てる書き方が `blitz_file` と試験の外に無いこと)
+//! 参照: CLAUDE.md「パスの宣言」と「機械的強制」(文字列リテラルでパスを組み立てる書き方が `blitz_file` とテストの外に無いこと)
 
 use std::path::Path;
 
@@ -12,16 +12,25 @@ fn path_new_と_pathbuf_from_と_join_のどれかへ文字列リテラルを渡
 }
 
 #[test]
-fn cfg_test_を付けた波括弧の中のパスの組み立ては数えず試験のファイルを指す_mod_宣言だけの_cfg_test_の後に書かれた本番のパスの組み立ては数える() {
-    let 原文 = "#[cfg(test)]\nmod 別の試験;\nlet a = Path::new(\"assets\");\n#[cfg(test)]\nmod tests {\n    let b = Path::new(\"x\");\n}\n";
+fn cfg_test_を付けた波括弧の中のパスの組み立ては数えずテストのファイルを指す_mod_宣言だけの_cfg_test_の後に書かれた本番のパスの組み立ては数える() {
+    let 原文 = "#[cfg(test)]\nmod 別のテスト;\nlet a = Path::new(\"assets\");\n#[cfg(test)]\nmod tests {\n    let b = Path::new(\"x\");\n}\n";
     assert_eq!(findパスを組み立てる行(原文), vec![3]);
 }
 
-// 反証: 型の定義のファイルと、英語の語の末尾が`tests`になるだけの名前まで試験とみなすと、本番のパスの組み立てを見落とす。
+struct ファイル名の見本 {
+    名前: &'static str,
+    パス: &'static str,
+}
+
 #[test]
-fn 末尾が_def_のファイルと英語の語の末尾が_tests_になるだけの名前のファイルを試験のファイルとみなさずパスの組み立てを数える() {
+fn 末尾が_def_のファイルと英語の語の末尾が_tests_になるだけの名前のファイルをテストのファイルとみなさずパスの組み立てを数える() {
     let 原文 = "let a = Path::new(\"assets\");\n";
-    for パス in ["crates/foo/src/建物def.rs", "crates/foo/src/contests.rs", "crates/foo/src/contests/x.rs"] {
-        assert_eq!(パスの組み立てを検査する(Path::new(パス), 原文).len(), 1, "{パス}");
+    let 見本一覧 = [
+        ファイル名の見本 { 名前: "型の定義のファイル", パス: "crates/foo/src/建物def.rs" },
+        ファイル名の見本 { 名前: "英語の語の末尾がtestsになるだけのファイル", パス: "crates/foo/src/contests.rs" },
+        ファイル名の見本 { 名前: "英語の語の末尾がtestsになるだけのディレクトリの下のファイル", パス: "crates/foo/src/contests/x.rs" },
+    ];
+    for 見本 in 見本一覧 {
+        assert_eq!(パスの組み立てを検査する(Path::new(見本.パス), 原文).len(), 1, "{}: {}", 見本.名前, 見本.パス);
     }
 }
