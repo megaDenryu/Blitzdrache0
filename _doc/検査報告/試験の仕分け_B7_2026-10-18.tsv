@@ -188,10 +188,10 @@ blitz_display	crates/blitz_display/src/アプリのウインドウdef/メイン�
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	出す文字がeguiの知らないキーならキーボードの上の位置で読む	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	出す文字がeguiの知るキーなら位置でなく文字で読む	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	文字の変換の出来事はほかのキーの入力でありウインドウの出来事はキーでない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	ウインドウの無いビューポートの出力はテクスチャの差分だけを残す	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	位置を持つ設定の後に題名だけの設定が来ても作る要求は最初の位置を持つ	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	ウインドウの無いビューポートの出力はテクスチャの差分だけを残す	迷う		外から観測できる振る舞いで、代わりのテストが無い
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	位置を持つ設定の後に題名だけの設定が来ても作る要求は最初の位置を持つ	迷う		外から観測できる振る舞いで、代わりのテストが無い
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	入力のビューポートの情報はメインと各ビューポートを持ち各ビューポートの親はメインである	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	描かれなかったビューポートは外れウインドウを開いていなければ外した識別子として返らない	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	描かれなかったビューポートは外れウインドウを開いていなければ外した識別子として返らない	迷う		外から観測できる振る舞いで、代わりのテストが無い
 blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/材質テクスチャ表の非一様な参照tests.rs	定数近似の画素段の材質テクスチャ表への参照はすべて非一様な添字として装飾される	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
 blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/材質テクスチャ表の非一様な参照tests.rs	遠方環境の画素段の材質テクスチャ表への参照はすべて非一様な添字として装飾される	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
 blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/自動露出の四則の融合禁止tests.rs	導出と適応の単精度の四則はすべて融合しない装飾が付く	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
@@ -238,10 +238,10 @@ blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs	借りた受け皿は詰め直されており手放すと台帳へ戻る	消した_私有	台帳.発行受け皿(私有のフィールド)	私有のフィールドをDebugの表記で比べる試験であり、借りた受け皿が詰め直されることを見る公開の読み口が無い
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	シーンを捨てた後も台帳のプリミティブ描画項目から区間と材質束縛へ到達できる	移す_契約	束のプリミティブ描画項目(cfg(test)のpub(crate))	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	解除した束のプリミティブ描画項目は台帳から読めない	移す_契約	束のプリミティブ描画項目(cfg(test)のpub(crate))	
-blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無い原点以外の束を拒む	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
-blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無くても原点チャンクの基準原点を導出する	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
-blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	所有チャンクが束座標と違う描画対象を拒む	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
-blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	束座標と一致する所有チャンクから基準原点を導出する	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無い原点以外の束を拒む	迷う	anchor::try_calc基準原点(pub(super))	私有の拒否。この2つのエラーを確かめるテストがほかに無い
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無くても原点チャンクの基準原点を導出する	迷う	anchor::try_calc基準原点(pub(super))	上の拒否の受理の対照
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	所有チャンクが束座標と違う描画対象を拒む	迷う	anchor::try_calc基準原点(pub(super))	私有の拒否。この2つのエラーを確かめるテストがほかに無い
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	束座標と一致する所有チャンクから基準原点を導出する	迷う	anchor::try_calc基準原点(pub(super))	上の拒否の受理の対照
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	二材質の描画対象が二つの束になり可視個体区間を共有する	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	単一材質の描画対象の束は一件のまま	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	描画対象ごとに別の可視個体区間を指す	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
@@ -256,7 +256,7 @@ blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	�
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	深さは四辺と全段対の最大偏差に安全幅を足した値である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	同じ格子から二度焼いた実行時バイト列が一致する	移す_決定性		
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段ごとの頂点数と三角形数が辺分割数から決まる	消した_私有		私有の地形段諸元(pub(super))の辺分割数と標本刻みと、段ごとの頂点数・三角形数の式を今の作りのとおりかで確かめる試験である
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段は辺分割数を半減させながら並ぶ	消した_私有		私有の地形段諸元(pub(super))の辺分割数と標本刻みと、段ごとの頂点数・三角形数の式を今の作りのとおりかで確かめる試験である
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段は辺分割数を半減させながら並ぶ	残す_受入・反証		設計正本が中身を文で書く(地形とカメラ相対描画.md 46・58行)
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	升目の中では四隅の最小と最大の間に収まる	移す_法則		
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	格子点の上では標本そのものを返す	移す_法則		
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	負の座標を型付きエラーで拒む	残す_公開		

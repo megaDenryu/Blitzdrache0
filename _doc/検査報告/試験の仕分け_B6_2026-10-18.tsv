@@ -22,10 +22,10 @@ blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までte
 blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	見送りでも別の天空の見え方で手順を閉じると停止する	残す_公開		
 blitz_appearance	crates/blitz_appearance/src/時間帯と大気/大気更新判定tests.rs	何も動かないフレームは前の結果を使う	迷う		大気更新判定(pub(crate) の型)で焼き直しの分類を確かめる。この分類は公開の試験が確かめておらず、焼き直しの規則そのものの試験であるため消さない
 blitz_appearance	crates/blitz_appearance/src/時間帯と大気/大気更新判定tests.rs	太陽の高度が変わったフレームはスカイビューだけを焼き直す	迷う		大気更新判定(pub(crate) の型)で焼き直しの分類を確かめる。この分類は公開の試験が確かめておらず、焼き直しの規則そのものの試験であるため消さない
-blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	何も焼かない組の判断は判定の後でも確定できる	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
-blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	別の判定が出した同じ番号の判断を確定すると停止する	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
-blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	古いフレームの判断を新しい判定の後に確定すると停止する	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
-blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	最後の判定の判断は確定できる	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	何も焼かない組の判断は判定の後でも確定できる	残す_受入・反証		設計正本が中身を文で書く(ネイティブ版エディター基盤.md 149行)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	別の判定が出した同じ番号の判断を確定すると停止する	残す_受入・反証		設計正本が中身を文で書く(ネイティブ版エディター基盤.md 149行)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	古いフレームの判断を新しい判定の後に確定すると停止する	残す_受入・反証		設計正本が中身を文で書く(ネイティブ版エディター基盤.md 149行)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	最後の判定の判断は確定できる	残す_受入・反証		設計正本が中身を文で書く(ネイティブ版エディター基盤.md 149行)
 blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	大気は見送ったフレームの鍵を確定しない	迷う		大気更新判定(pub(crate))を呼ぶ。見送りで鍵を確定しない振る舞いを公開の試験が大気については確かめていないため消さない
 blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	焼かないと答えたフレームの確定は鍵を動かさない	迷う		遠方環境更新判定(pub(crate) の new・判定する・確定する)を呼ぶ。確定後に鍵が変わったとき焼き直すことは公開の試験が確かめていないため消さない
 blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	遠方環境は見送ったフレームの鍵を確定しない	消した_私有		遠方環境更新判定::new・判定する・確定する(いずれも pub(crate))を呼ぶ。同じ振る舞いは公開の 天空の生成から確定までtests::地形の世界は確定した鍵で次の描画の遠方環境を焼き直さない が見送りと提示の並びで確かめている

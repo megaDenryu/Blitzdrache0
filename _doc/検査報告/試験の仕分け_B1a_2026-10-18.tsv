@@ -17,7 +17,7 @@ blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_rest_tests.rs	運動学的
 blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_row_admission_record.rs	行を積まない候補_塔を三つの適用規則で綴る	消した_計器		
 blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_standing_tests.rs	箱十段の塔が六百刻みのあいだ全部の接触の食い込みを接触余白以内に保つ	残す_受入・反証		設計正本が試験のファイルを名指し、受入条件として書く(判断12・18)
 blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_substep_count_tests.rs	細分数ごとの塔の定常の最大の食い込みを表にする	消した_計器		
-blitz_sim	crates/blitz_sim/src/contact/pipeline/transition_discard_tests.rs	運動種別を状態遷移させた剛体を含む接触の履歴が工程1で捨てられる	消した_私有		呼んでいる私有の項目は `状態遷移した剛体の履歴の件数`(cfg(test) の私有メソッド)と `箱の塔の場面を作る`であり、履歴の件数の数え方を直すと試験も直す。設計正本に検査として書かれていない
+blitz_sim	crates/blitz_sim/src/contact/pipeline/transition_discard_tests.rs	運動種別を状態遷移させた剛体を含む接触の履歴が工程1で捨てられる	残す_受入・反証		設計正本が中身を文で書く(剛体の状態と接触.md 判断7・16。ファイルの冒頭が検査を名乗る)
 blitz_sim	crates/blitz_sim/src/contact/pipeline/transition_history_probe.rs	落ちた場面の刻み_箱三段の塔の履歴と休止を綴る	消した_計器		
 blitz_sim	crates/blitz_sim/src/contact/pipeline/休止の時間の不変性tests.rs	休止までに要る連続静穏の物理時間が細分数に依らない	移す_法則	`細分数を指定した箱の塔の場面を作る`(tower_fixture)・`休止と判定する連続静穏の時間`	休止までの物理時間が細分数に依らない(判断18・19)
 blitz_sim	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs	坂の上の二段の箱は受理の倍率を振っても分類が変わらない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する

@@ -1,6 +1,6 @@
 クレート	ファイル	関数名	区分	私有に頼る	理由
 blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	uv座標の有無が段で食い違う原型を拒否する	迷う	try_全段が同じ描画条件かを検査する	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
-blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	全段が同じマテリアルを参照する原型を受理する	消した_私有	try_全段が同じ描画条件かを検査する	私有の関数に二段の文書を直接渡して受理を見るだけであり、この関数の署名を直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	全段が同じマテリアルを参照する原型を受理する	残す_受入・反証	try_全段が同じ描画条件かを検査する	設計正本が中身を文で書く(大規模世界の生成と遠景.md 168行)
 blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/archetype_material_tests.rs	段ごとに違うマテリアルを持つ原型を拒否する	迷う	try_全段が同じ描画条件かを検査する	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	ノード変換が単位行列でなければ違反になる	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/contract/契約tests.rs	メッシュが2つあれば違反になる	残す_公開		
@@ -61,10 +61,10 @@ blitz_asset_compiler	crates/blitz_asset_compiler/src/loader/mesh/法線を埋め
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	作る回転はどちらも単位の長さである	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	倒す回転は個体の天頂を地表の法線へ写す	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/orientation.rs	平らな面では倒す回転が天頂まわりの回転と同じ向きを作る	移す_法則	calc天頂まわりの回転・calc地表法線へ倒した回転	
-blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種から焼いた世界では東の側にもビットが立つ	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種から焼いた世界では東の側にもビットが立つ	迷う	配置の種::混合へ足す値・密度場の種	欠陥の修正で足したテスト。東の半分への到達を確かめるテストがほかに無い
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を変えると密度場の種が変わる	残す_受入・反証	配置の種::混合へ足す値・密度場の種	検収で戻した。注釈が欠陥の反証を名乗っている
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を持たない世界では恒等である	残す_受入・反証	配置の種::混合へ足す値・密度場の種	検収で戻した。設計正本が中身を検査として名指している(大規模世界の生成と遠景.md 158行 判断j)
-blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を持たない世界の密度場の種は層のずらしそのものである	消した_私有	配置の種::混合へ足す値・密度場の種	私有の混合へ足す値と密度場の種のビットの並びを今の作りのとおりかで確かめている
+blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	種を持たない世界の密度場の種は層のずらしそのものである	迷う	配置の種::混合へ足す値・密度場の種	判断jの恒等を密度場へ当てるか決めきれない
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/seed.rs	違う種は違う値になる	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	傾きを見ない種はどの面も受け入れる	移す_法則	傾きの好み::受け入れるか	
 blitz_asset_compiler	crates/blitz_asset_compiler/src/placement/地面の好み.rs	急な面を好む種は下限に届かない平地を拒む	移す_法則	傾きの好み::受け入れるか	
@@ -178,7 +178,7 @@ blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース
 blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	真下に升目の無い階を持つ格子は拒まれる	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の格子のソース/棄却tests.rs	隣を継ぐ面へ壁を入れた格子は拒まれる	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	同じ文字列の2棟は組み上げで拒む	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
-blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	文字列の違う2棟は同じチャンクへ載る	消した_私有	建物の静的物理形状の組み手	私有の組み手が衝突対象と子形状の件数を数えるだけで、今の組み手の署名を直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	文字列の違う2棟は同じチャンクへ載る	迷う	建物の静的物理形状の組み手	残る拒否の受理の対照
 blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	置いた順が子形状識別子になり配置が直方体へ効く	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/建物の静的物理形状/静的物理形状の組み手tests.rs	表に無い部品を置いた建物は拒む	迷う	建物の静的物理形状の組み手(モジュールが再公開されていない)	私有の組み手の拒否か、置いた順が子形状識別子になる取り決めの試験であり、公開の入口と取り決めの宣言を移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/散布の焼き方def.rs	文字列が在れば焼かず引数から取り除く	残す_公開		
@@ -211,7 +211,7 @@ blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致te
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	同じ大域格子から切り出した隣り合う格子は一致する	移す_法則	check隣り合うチャンクの重なり帯が一致すること	
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	諸元の食い違う格子を拒む	迷う	check隣り合うチャンクの重なり帯が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	隣が居ない世界の端を欠けとして拒まない	移す_法則	check隣り合うチャンクの重なり帯が一致すること	
-blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形/遠景地形tests.rs	平面でも安全幅だけ沈み正の隙間を作る	消した_私有	遠景格子・細分点の走査・頂点ごとの沈み・隙間の集計・遠景の沈み統計の私有の部品	私有の部品を5つ順に呼んで途中の偏差と隙間を確かめる試験であり、遠景の作りを直すと試験も直す
+blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形/遠景地形tests.rs	平面でも安全幅だけ沈み正の隙間を作る	残す_受入・反証	遠景格子・細分点の走査・頂点ごとの沈み・隙間の集計・遠景の沈み統計の私有の部品	設計正本が中身を文で書く(大規模世界の生成と遠景.md 65・69行)
 blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	台帳へ載せる文字列が指定ごとに違う	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	文字列が無ければ焼かない	残す_公開		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/遠景地形の焼き方def.rs	足した文字列を読み戻すと同じ指定になる	移す_往復		

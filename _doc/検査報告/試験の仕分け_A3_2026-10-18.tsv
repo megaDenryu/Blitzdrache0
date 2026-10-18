@@ -146,11 +146,11 @@ blitz_app	crates/blitz_app/src/cli/遊ぶゲームの指定tests.rs	値の無い
 blitz_app	crates/blitz_app/src/cli/遊ぶゲームの指定tests.rs	表示名は日本語で答える	消した_ゲーム		
 blitz_app	crates/blitz_app/src/cli/遠景の影のフラグtests.rs	遠景影なしは遠景だけを無効にする	残す_公開		
 blitz_app	crates/blitz_app/src/cli/配置の引数tests.rs	大域ずらし量の三軸を別々に解析する	残す_公開		
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	無期限実行は起動モードから対話入力の適用を選ぶ	消した_私有	カメラ操作の適用の方式::from起動モード	起動モードごとに内部の適用の方式の選択肢のどれが選ばれたかを確かめ、選択肢を作り直すとテストも直すため
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	フレーム数の決まった実行は起動モードから固定姿勢を選ぶ	消した_私有	カメラ操作の適用の方式::from起動モード	起動モードごとに内部の適用の方式の選択肢のどれが選ばれたかを確かめ、選択肢を作り直すとテストも直すため
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	無期限実行は起動モードから対話入力の適用を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	フレーム数の決まった実行は起動モードから固定姿勢を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	対話入力を適用する実行では蓄積が意図へ出る	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢の実行では蓄積があっても意図が静止する	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢でも蓄積は消費される	消した_私有	入力状態のドラッグ蓄積・ホイール蓄積	私有のフィールドの値が0に戻ったかを確かめ、蓄積の持ち方を作り直すとテストも直すため
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢でも蓄積は消費される	残す_受入・反証	入力状態のドラッグ蓄積・ホイール蓄積	設計正本が中身を文で書く(放射輝度問い合わせ階層.md 426行)
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールの一刻みは距離へ設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	一フレームに十刻み届いても距離倍率は比率の十乗になる	移す_法則	入力状態のホイール蓄積・意図を確定する	
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	距離キーは一フレームごとに設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない

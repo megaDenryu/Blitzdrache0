@@ -42,7 +42,7 @@ blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の�
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	テント分布の係数が3つの高度から決まる	残す_公開		
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	ミーの消散係数は散乱と吸収の和になる	移す_法則		
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	同じ物理定数は同じ鍵へ写る	移す_決定性		
-blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	変形一覧が鍵の全パラメータを覆う	消した_私有	キー畳み込みdef::大気パラメータ数(pub(super))	私有の定数 大気パラメータ数 と検査用の変形一覧の件数が一致するかだけを確かめる(検査用の一覧の網羅の確認であり、公開の振る舞いではない)。鍵が全パラメータを覆うことは同じファイルの「どのパラメータを替えても鍵が変わる」が公開の静的キーを通して確かめる
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	変形一覧が鍵の全パラメータを覆う	迷う	キー畳み込みdef::大気パラメータ数(pub(super))	残る鍵のテストの網羅を守る
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	どのパラメータを替えても鍵が変わる	移す_法則		
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	正のゼロと負のゼロを鍵が区別する	残す_公開		
 blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	成分ごとの違いが鍵の違いへ出る	残す_公開		
@@ -99,8 +99,8 @@ blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別�
 blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	距離区分ごとのビットがその距離区分のパスの添字と一致する	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
 blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	全距離区分とシーンが可視なら全パスのビットが立つ	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
 blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	どのパスにも可視でなければビット列は0である	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
-blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	書き出したid列がパス正典順の区間と区間内の段順に並ぶ	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
-blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	段別描画範囲の開始と描画数が手で数えた値と一致する	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
+blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	書き出したid列がパス正典順の区間と区間内の段順に並ぶ	残す_受入・反証	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	設計正本が中身を文で書く(空と時間帯と遠距離シャドウ.md 105行)
+blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	段別描画範囲の開始と描画数が手で数えた値と一致する	残す_受入・反証	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	設計正本が中身を文で書く(植生インスタンスと物量計測.md 70行)
 blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	パス別可視数が手で数えた値と一致する	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
 blitz_engine	crates/blitz_engine/src/フレーム構成/フレーム構成tests.rs	ポスト処理と空の有無だけを切り替える	残す_公開		
 blitz_engine	crates/blitz_engine/src/プリミティブ描画項目/組み立てtests.rs	二材質のプリミティブごとに項目を作り可視個体区間を共有する	残す_公開		
