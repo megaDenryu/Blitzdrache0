@@ -15,15 +15,15 @@ blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	拘束本数が理論値と�
 blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	描画用インデックスは1セルあたり2三角形6添字になる	残す_公開		
 blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	曲げ拘束の本数が内側の辺の数と一致し一辺2では斜めの1本だけになる	残す_公開		
 blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	構造は粒子間隔でせん断は斜めの長さを静止長に持つ	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_order_tests.rs	参加者を反転させた接触点集合は昇順でないとして拒まれる	消した_私有		私有の接触拘束のバッチの組み立てと接触に参加する剛体を直接組み、積む工程が昇順を強制するかという組み立ての内部の作りを確かめる
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_order_tests.rs	参加者を反転させた接触点集合は昇順でないとして拒まれる	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
 blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	生成した接触拘束の乗数は細分の開始の零から始まり暖機しない	迷う		暖機をしないという判断16を私有の組み立て経由で固定しており、設計の判断の反証に当たるか決めきれない
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	静的世界の側の接触点は世界位置のまま持たれ剛体の側だけが局所へ写る	消した_私有		私有の接触拘束のバッチの組み立てが持つ引数の欄(静的世界側の接触点と剛体側の局所接触点)の持ち方を今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	静的世界の側の接触点は世界位置のまま持たれ剛体の側だけが局所へ写る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)
 blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	姿勢が恒等でなくても局所点が世界へ戻る	移す_往復	接触拘束のバッチの組み立て・接触に参加する剛体・拘束の引数の欄(局所接触点)	重心局所へ写した点を世界へ戻すと元の点に一致する往復である
 blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	接触法線は第1の参加者から第2の参加者へ向く	移す_法則	接触拘束のバッチの組み立て・接触に参加する剛体・拘束の引数の欄(接触法線)	接触法線が第1の参加者から第2の参加者へ向くという取り決めはどの正しい実装でも成り立つ
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	面どうしの接触点が全部拘束として残る	消した_私有		私有の接触拘束のバッチの組み立てが組んだ拘束の数と局所点の欄を、今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	面どうしの接触点が全部拘束として残る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)
 blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	昇順でない一覧は併走も置き換えも型付きエラーで拒む	迷う		併走と置き換えの拒否の試験だが、入力の履歴の項目の型が再公開されておらず、公開の境界の内か決めきれない
 blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	特徴の識別が変わった接触は古い錨を引き継がず新規になる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない
-blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	生成した接触拘束は並べ替えの後に昇順の鍵で併走へ渡せる	消した_私有		私有の接触拘束のバッチの組み立てが積んだ拘束の並べ替えと併走へ持ち込む履歴の項目を、今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	生成した接触拘束は並べ替えの後に昇順の鍵で併走へ渡せる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 445行 判断16)
 blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	継続と終了と開始が鍵の併走で分かれる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない
 blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	同じ配置から二回組んだ島の順序と拘束の順序が一致する	移す_決定性	接触拘束のバッチの組み立て・接触に参加する剛体	同じ入力から同じ島の順序と拘束の順序が出る決定性である
 blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	離れた二つの箱の塔が別の島になる	迷う		公開の接触島の一覧を構築するの振る舞いだが、入力を私有の接触拘束のバッチの組み立てで作っており、決めきれない
@@ -40,8 +40,8 @@ blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契�
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	積んだ接線の行の残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	積まなかった点の残差を連立方程式が覚える	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	許容差の内側と等号ちょうどの行は積まず外側の行だけを積む	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	消した_私有		私有の連立方程式と静止摩擦の仮の乗数の内部の値(逐次の射影との一致・進めた乗数の合成)を今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	進めた接線の乗数はその反復の行の向きへ増分を足した値である	消した_私有		私有の連立方程式と静止摩擦の仮の乗数の内部の値(逐次の射影との一致・進めた乗数の合成)を今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行 判断13)
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	進めた接線の乗数はその反復の行の向きへ増分を足した値である	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行・350行)
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/乗数tests.rs	接触点一つでは単精度と倍精度の乗数の増分と円錐の判定が一致する	残す_受入・反証		Issue #59 の単精度と倍精度の乗数の一致の試験であり、受入条件の数値を固定する
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/拘束違反tests.rs	接触点一つでは単精度と倍精度の拘束違反が行の許容差の内側で一致する	残す_受入・反証		Issue #59 の単精度と倍精度の拘束違反の一致の試験であり、受入条件の数値を固定する
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線と接線に直交する軸へ遠くまで平行移動しても乗数の増分が変わらない	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である
@@ -51,13 +51,13 @@ blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.r
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索の一致tests.rs	点の数の階層で打ち切る走査は全走査と同じ有効集合と同時解を返す	移す_法則	無作為の法線と接線の連立方程式の生成元・全走査の正典・点の数の階層で打ち切る走査	打ち切りの走査が全走査と1ビットも変わらないという最適化の等価性であり、どの正しい実装でも成り立つ
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	四点の順を反転しても補正と円錐の判定の合力が変わらない	移す_法則	四隅を積んだ連立方程式・接触点集合の法線と接線の同時解	4点の並びを反転しても補正と合力が変わらない順序への不変である
 blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	接線の力が作る回転を法線の乗数の移し替えが打ち消す	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	面と面の四点でも全部の点に接線の乗数が載る	消した_私有		私有の連立方程式の解から点ごとの接線の乗数の増分の符号を読み、今の解法の出力のとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	面と面の四点でも全部の点に接線の乗数が載る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行)
 blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	途中で静穏が崩れると静穏が続いた細分の本数が零へ戻る	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)
 blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	閾値の本数ぶん静穏が続くと島が休止し再開条件で起きる	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)
 blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている候補点が接触拘束として実在する	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
 blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている接触拘束は非貫通の射影で補正も乗数も生まない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
 blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	法線反力の無い余白の点は静止摩擦にも参加しない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	履歴の鍵は二つの剛体の識別子を昇順へ正規化する	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	履歴の鍵は二つの剛体の識別子を昇順へ正規化する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
 blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻した接触点の静止摩擦は法線反力が無いを返さない	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
 blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻していない接触点の静止摩擦は法線反力が無いを返す	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
 blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	継続の記録を引き継ぐと細分の終わりの項目にその錨が載る	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
@@ -78,7 +78,7 @@ blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	登録されていな�
 blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録と未登録の材質を指す上書きを組み立てが拒む	残す_公開		
 blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録を拒んだ後も先に登録した値が残る	残す_公開		
 blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	値域を破る係数の組を生成が拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	始点と終点を包む大域の箱は両方の端を含む	消した_私有		私有の大域原点に相対な直方体が返す大域の箱の端の値を今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	始点と終点を包む大域の箱は両方の端を含む	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
 blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	静的どうしと休止中どうしの対は除外される	迷う		公開の候補対の絞り込みの振る舞いだが、準備に私有の衝突の問い合わせの基準原点を使っており、決めきれない
 blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	基準原点が違う二つの剛体を積むと型付きエラーで拒む	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
 blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	渡した相対の中心を引いて写した局所点は世界へ戻すと真の位置での表面の点になる	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
@@ -95,22 +95,22 @@ blitz_sim	crates/blitz_sim/src/contact/速度段階/衝撃tests.rs	滑走中と�
 blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	滑走中と印された接触点集合の点は同じ細分の後の反復で補正を返さない	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
 blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨が接触点と一致していれば接線変位が零の選択肢を返す	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
 blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨へ戻す補正と進めた接線の乗数が返る	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	一点も足していない集計は円錐の内側である	消した_私有		私有の接線のラグランジュ乗数と仮の集計の円錐の判定を、今の作りのとおりかで確かめる(1点の内側と外側・空の集計)
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径の内側なら内側と判定する	消した_私有		私有の接線のラグランジュ乗数と仮の集計の円錐の判定を、今の作りのとおりかで確かめる(1点の内側と外側・空の集計)
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径を超えたら超えたと判定する	消した_私有		私有の接線のラグランジュ乗数と仮の集計の円錐の判定を、今の作りのとおりかで確かめる(1点の内側と外側・空の集計)
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	一点も足していない集計は円錐の内側である	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径の内側なら内側と判定する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径を超えたら超えたと判定する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
 blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	同じ荷重と同じ滑りを四点へ分けても判定は一点のときと変わらない	移す_法則	接線のラグランジュ乗数・射影test準備	荷重と滑りを何点へ分けても円錐の判定が変わらないという性質である
 blitz_sim	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs	接線変位の向きを接平面で回しても増分の大きさと円錐の判定が変わらない	残す_受入・反証		判断13の箱近似を採っていないことの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	両方が動かせない接触は理由の選択肢を返す	消した_私有		私有の剛体と剛体の接触拘束の一回の射影の結果の選択肢と乗数の欄を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	柔らかい接触で乗数の増分が負になっても乗数は0以上に留まる	消した_私有		私有の剛体と剛体の接触拘束の一回の射影の結果の選択肢と乗数の欄を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	貫通している接触では乗数が正になり両方が押し戻される	消した_私有		私有の剛体と剛体の接触拘束の一回の射影の結果の選択肢と乗数の欄を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	離れている接触では補正も乗数の変化も起きない	消した_私有		私有の剛体と剛体の接触拘束の一回の射影の結果の選択肢と乗数の欄を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	消した_私有		私有の剛体と静的世界の接触拘束の同時解法の一行と同時解を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	求めた増分を一度だけ適用すると四点の食い込みが解ける	消した_私有		私有の剛体と静的世界の接触拘束の同時解法の一行と同時解を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	離れている接触点は乗数を積まない	消した_私有		私有の剛体と静的世界の接触拘束の同時解法の一行と同時解を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	面と面の四点の特異な連立方程式でも全部の点に法線の乗数が載る	消した_私有		私有の剛体と静的世界の接触拘束の同時解法の一行と同時解を、今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	両方が動かせない接触は理由の選択肢を返す	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	柔らかい接触で乗数の増分が負になっても乗数は0以上に留まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	貫通している接触では乗数が正になり両方が押し戻される	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	離れている接触では補正も乗数の変化も起きない	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行 判断12)
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 324行)
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	求めた増分を一度だけ適用すると四点の食い込みが解ける	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	離れている接触点は乗数を積まない	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	面と面の四点の特異な連立方程式でも全部の点に法線の乗数が載る	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
 blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	有効逆質量が反復で下がっても細分に詰める長さは厚みを超えない	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、上限を乗数へ換算する実装が通らないことを固定する
 blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	深い初期重なりの補正は形の最小の厚みへ切り詰められる	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、負の増分の予算tests・適用した分離testsと同じ性質を固定する
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	符号付き貫通量は生成時の値でなく現在の配置から求まる	消した_私有		私有の拘束の引数の欄(生成時の符号付き貫通量)を今の作りのとおりかで確かめる
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	符号付き貫通量は生成時の値でなく現在の配置から求まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
 blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	重心から外れた接触点でだけ姿勢が補正される	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している
 blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	静的世界の側は補正を受けない	消した_私有		私有の剛体と静的世界の接触拘束の一回の射影の結果の欄を、今の作りのとおりかで確かめる
 blitz_sim	crates/blitz_sim/src/contact/非貫通/負の増分の予算tests.rs	乗数の増分が負へ振れても正の分離の増分の累計は形の最小の厚みを超えない	残す_受入・反証		判断12の負の増分で予算が戻らないことの反証であり、試験が「反証にならない」と書く

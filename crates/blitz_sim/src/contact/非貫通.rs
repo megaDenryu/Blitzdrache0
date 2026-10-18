@@ -9,6 +9,12 @@ mod coefficients;
 mod projection;
 #[path = "非貫通/result.rs"]
 mod result;
+#[cfg(test)]
+#[path = "非貫通/射影tests.rs"]
+mod 射影tests;
+#[cfg(test)]
+#[path = "非貫通/接触点集合の求解tests.rs"]
+mod 接触点集合の求解tests;
 #[path = "非貫通/接触点集合の法線の同時解def.rs"]
 mod 接触点集合の法線の同時解def;
 #[path = "非貫通/接触点集合の法線の有効逆質量行列def.rs"]

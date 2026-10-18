@@ -44,6 +44,12 @@ mod system_fixture;
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
 #[cfg(test)]
+#[path = "normal_tangential_system/一点だけの接触tests.rs"]
+mod 一点だけの接触tests;
+#[cfg(test)]
+#[path = "normal_tangential_system/一点だけの接触test準備.rs"]
+mod 一点だけの接触test準備;
+#[cfg(test)]
 #[path = "normal_tangential_system/倍精度の参照計算.rs"]
 mod 倍精度の参照計算;
 #[cfg(test)]
