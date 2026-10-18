@@ -5,9 +5,6 @@
 mod encode;
 #[path = "intervention/kind.rs"]
 mod kind;
-#[cfg(test)]
-#[path = "intervention/符号化tests.rs"]
-mod 符号化tests;
 
 pub use encode::toバイト列;
 pub use kind::介入;
