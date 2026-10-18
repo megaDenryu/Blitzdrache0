@@ -76,9 +76,6 @@ mod 欄の書き換えの可否def;
 mod 欄の見出しdef;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
-#[cfg(test)]
-#[path = "試験用の道路点のファイル.rs"]
-mod 試験用の道路点のファイル;
 #[path = "適用したコマンドの列def.rs"]
 mod 適用したコマンドの列def;
 #[path = "適用した結果def.rs"]
