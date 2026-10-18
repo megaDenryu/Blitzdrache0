@@ -2,8 +2,8 @@
 //! 実行時形式の書き出しは常に最新版で行うため、この経路は回帰テストからのみ呼ぶ。
 
 use crate::asset::シーンデータ;
-use crate::asset::実行時形式::scene::要素の書き込み::版ごとの要素の書き方;
 use crate::asset::実行時形式::scene::複数材質の本体;
+use crate::asset::実行時形式::scene::要素の書き込み::版ごとの要素の書き方;
 use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
 
 pub(crate) fn 版4のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {

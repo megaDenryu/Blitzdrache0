@@ -90,8 +90,9 @@ pub use error::自動露出の計算Error;
 pub use hdr画素::{明るさの圧縮前のHDR画素, 明るさの圧縮前の相対輝度, 明るさの圧縮前の覆いの割合, 覆いの割合を持つHDR画素};
 pub use histogram::輝度ヒストグラム;
 pub use histogram_scale::{ビンの添字, ビン数, 全ビンの添字, 最後のビンの添字};
-pub use luminance::{画素の区分を判定する, 輝度の区分, 輝度の区分を判定する};
+#[cfg(test)]
 pub(crate) use luminance::calc相対輝度;
+pub use luminance::{画素の区分を判定する, 輝度の区分, 輝度の区分を判定する};
 pub use ヒストグラムの境界::{calcビンの添字, 境界の線形輝度};
 pub use 対数輝度def::対数輝度;
 pub use 最終補正段::try_最終補正段を合成する;

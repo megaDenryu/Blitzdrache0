@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::高さ場::try_高さ場を実行時形式へ格納する;
-use crate::高さ場::高さ場tests::calc検査用の高さ場;
+use crate::テストツール::高さ場の問い合わせtest準備::calc検査用の高さ場;
 
 #[test]
 fn 同じ高さ場は同じバイト列になる() {

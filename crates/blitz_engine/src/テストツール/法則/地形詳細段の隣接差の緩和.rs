@@ -5,8 +5,8 @@
 
 use blitz_render::地形詳細段;
 
-use crate::地形詳細段の選択::relaxation::隣接差を緩和する;
 use crate::チャンク座標;
+use crate::地形詳細段の選択::relaxation::隣接差を緩和する;
 
 fn 段(番号: u8) -> 地形詳細段 {
     地形詳細段::from番号(番号)

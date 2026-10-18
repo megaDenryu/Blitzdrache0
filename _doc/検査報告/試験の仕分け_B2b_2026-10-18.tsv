@@ -196,7 +196,7 @@ blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.
 blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	平行投影の許容は今の奥行きに依らない	移す_法則			crates/blitz_engine/src/テストツール/法則/出現領域の許容.rs
 blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	透視投影の許容は相対許容と同じ判定をする	残す_公開			
 blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	縦の長さが小さいとき半精度の丸めを覆うのは遠クリップの項である	移す_法則			crates/blitz_engine/src/テストツール/法則/出現領域の許容.rs
-blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	二つの位置から作った値を今の位置へ足すと前の位置へ戻る	移す_往復			crates/blitz_engine/src/テストツール/往復/動きベクトル.rs
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	二つの位置から作った値を今の位置へ足すと前の位置へ戻る	移す_法則			crates/blitz_engine/src/テストツール/法則/動きベクトルの前の位置への復元.rs
 blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	成分の符号は前のフレームへ向かう向きである	残す_公開			
 blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	動いていない値は位置を動かさない	残す_公開			
 blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	非有限の成分を拒む	残す_公開			
