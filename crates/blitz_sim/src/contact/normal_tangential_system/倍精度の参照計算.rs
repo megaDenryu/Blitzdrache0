@@ -80,5 +80,5 @@ mod 部分集合の探索;
 
 pub(in crate::contact) use 倍精度の円錐の判定def::倍精度の円錐の判定;
 pub(in crate::contact) use 倍精度の参照の解def::倍精度の参照の結末;
-pub(in crate::contact) use 倍精度の解の内訳def::{倍精度のメートル, 倍精度の解の内訳};
+pub(in crate::contact) use 倍精度の解の内訳def::倍精度の解の内訳;
 pub(in crate::contact) use 参照計算の許容差の由来def::参照計算の許容差の由来;

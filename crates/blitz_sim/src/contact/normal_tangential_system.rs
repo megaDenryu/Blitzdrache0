@@ -21,7 +21,7 @@ mod candidate;
 mod complementarity;
 #[cfg(test)]
 #[path = "normal_tangential_system/random_system_fixture.rs"]
-mod random_system_fixture;
+pub(crate) mod random_system_fixture;
 #[path = "normal_tangential_system/reduced_system.rs"]
 mod reduced_system;
 #[path = "normal_tangential_system/reduced_system_point_mapping.rs"]
@@ -39,7 +39,7 @@ mod solution;
 mod system;
 #[cfg(test)]
 #[path = "normal_tangential_system/system_fixture.rs"]
-mod system_fixture;
+pub(crate) mod system_fixture;
 #[cfg(test)]
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
@@ -90,9 +90,6 @@ mod 許容差の候補;
 mod 許容差の適用;
 #[path = "normal_tangential_system/部分集合の探索.rs"]
 mod 部分集合の探索;
-#[cfg(test)]
-#[path = "normal_tangential_system/部分集合の探索の一致tests.rs"]
-mod 部分集合の探索の一致tests;
 #[path = "normal_tangential_system/部分集合を解いた回数def.rs"]
 mod 部分集合を解いた回数def;
 #[path = "normal_tangential_system/錨の接線変位を零へ戻す一行def.rs"]

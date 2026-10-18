@@ -8,9 +8,6 @@
 
 #[path = "剛体と剛体の接触拘束def/履歴と摩擦.rs"]
 mod 履歴と摩擦;
-#[cfg(test)]
-#[path = "剛体と剛体の接触拘束def/履歴と摩擦tests.rs"]
-mod 履歴と摩擦tests;
 #[path = "剛体と剛体の接触拘束def/速度段階.rs"]
 mod 速度段階;
 

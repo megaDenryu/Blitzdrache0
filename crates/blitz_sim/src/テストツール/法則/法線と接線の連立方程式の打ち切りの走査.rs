@@ -13,7 +13,7 @@
 
 use blitz_collision::接触点集合::接触点の上限;
 
-use super::random_system_fixture::無作為の法線と接線の連立方程式の生成元;
+use crate::contact::normal_tangential_system::random_system_fixture::無作為の法線と接線の連立方程式の生成元;
 
 // 1つの点の数と1つの混ぜ方につき組む材料の本数。
 const 一組あたりの材料の本数: usize = 8;

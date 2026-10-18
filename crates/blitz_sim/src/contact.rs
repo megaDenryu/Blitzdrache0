@@ -7,7 +7,7 @@
 //! 場面を進めて判断13と判断14の定量の基準を測るのは`scene/`の試験専用の材料である。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断11: 接触拘束は接触点集合から細分ごとに生成する一時のバッチであり、参加者の組ごとに別のバッチを持ち、座標系の写しは剛体の側が行う」
 #[path = "contact/batch_builder.rs"]
-mod batch_builder;
+pub(crate) mod batch_builder;
 #[path = "contact/batch_builder_push.rs"]
 mod batch_builder_push;
 #[cfg(test)]
@@ -26,7 +26,7 @@ mod history;
 #[path = "contact/island.rs"]
 mod island;
 #[path = "contact/normal_tangential_system.rs"]
-mod normal_tangential_system;
+pub(crate) mod normal_tangential_system;
 #[path = "contact/pipeline.rs"]
 mod pipeline;
 #[path = "contact/rest.rs"]
@@ -53,9 +53,9 @@ mod 反発係数def;
 mod 形の最小の厚みdef;
 #[cfg(test)]
 #[path = "contact/接触test準備.rs"]
-mod 接触test準備;
+pub(crate) mod 接触test準備;
 #[path = "contact/接触に参加する剛体def.rs"]
-mod 接触に参加する剛体def;
+pub(crate) mod 接触に参加する剛体def;
 #[path = "contact/接触の射影の行.rs"]
 mod 接触の射影の行;
 #[path = "contact/接触の特徴の識別def.rs"]
@@ -105,7 +105,7 @@ mod 混合則の組み立てdef;
 mod 混合則の組み立てtests;
 #[cfg(test)]
 #[path = "contact/積み上げた箱test準備.rs"]
-mod 積み上げた箱test準備;
+pub(crate) mod 積み上げた箱test準備;
 #[path = "contact/符号付き貫通量def.rs"]
 mod 符号付き貫通量def;
 #[path = "contact/粗い選別.rs"]
@@ -117,7 +117,7 @@ mod 表面物性def;
 #[path = "contact/速度段階.rs"]
 mod 速度段階;
 #[path = "contact/静止摩擦.rs"]
-mod 静止摩擦;
+pub(crate) mod 静止摩擦;
 #[path = "contact/静的世界の接触相手def.rs"]
 mod 静的世界の接触相手def;
 #[path = "contact/静的世界の接触相手の識別子def.rs"]
