@@ -1,0 +1,271 @@
+クレート	ファイル	関数名	区分	私有に頼る	理由
+blitz_math	crates/blitz_math/src/frame/force.rs	力に時間を掛けると衝撃になり腕との外積は回転力になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/impulse.rs	腕と衝撃の外積は回転衝撃になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/light_clip_projection_tests.rs	既知の点が期待どおりの光源クリップ座標に写る	残す_公開		
+blitz_math	crates/blitz_math/src/frame/torque.rs	回転力に時間を掛けると回転衝撃になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/trs_tests.rs	trs合成は既知の点を正しく写す	移す_法則		
+blitz_math	crates/blitz_math/src/frame/trs_tests.rs	恒等クォータニオンのtrs合成は単位行列になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/trs_tests.rs	球面線形補間は端点で一致する	移す_法則		
+blitz_math	crates/blitz_math/src/frame/two_tier_position_accumulation_tests.rs	刻みより小さい補正が百回の加算で蓄積される	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_accumulation_tests.rs	大きな平行移動をしても同じ微小な相対変位が得られる	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_accumulation_tests.rs	補正前後から再構成した速度が粗い位置の刻み単位の跳びにならない	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	位置から生成した二段の位置は畳むと元の位置に戻る	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	単精度の位置との差は二段の細かい位置まで数える	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	変位を足した後の細かい位置は粗い位置の刻みの半分以下に収まる	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	生成は繰り上げてから受けるため細かい位置は刻みの半分以下に収まる	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	繰り上げの前後で和が保存され粗い位置は一刻みだけ動く	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/two_tier_position_tests.rs	非有限の粗い位置と細かい位置を型付きエラーで拒む	残す_受入・反証		_doc/設計/剛体の状態と接触.md が二段の位置の試験のファイルのパスを名指している
+blitz_math	crates/blitz_math/src/frame/velocity.rs	衝撃に逆質量を掛けると速度になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/velocity.rs	速度に時間を掛けると変位になり変位を時間で割ると速度へ戻る	移す_法則		
+blitz_math	crates/blitz_math/src/frame/カメラ相対の変換tests.rs	f32範囲を超える差分は型付きエラーになる	残す_公開		
+blitz_math	crates/blitz_math/src/frame/カメラ相対の変換tests.rs	千万メートル地点でも四分の一メートル差を保持する	残す_公開		
+blitz_math	crates/blitz_math/src/frame/回転tests.rs	非有限の成分を拒みゼロ長を拒み有限の非単位長は正規化して受け入れる	残す_公開		
+blitz_math	crates/blitz_math/src/frame/回転の力学tests.rs	実部が負でも短い弧の回転ベクトルを返す	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転の力学tests.rs	対数写像は回転ベクトルからの生成の逆であり微小回転の写しは小さい角で一致する	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転の力学tests.rs	微小回転の更新を1万回重ねても長さは1のままであり正規化を外すと離れる	残す_受入・反証	apply正規化なしの微小回転(cfg(test)のpub(crate))	注釈が判断3の検査と反証を参照している
+blitz_math	crates/blitz_math/src/frame/回転の力学tests.rs	逆回転を続けて回すと恒等になり逆慣性テンソルは回転した軸で読める	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転の角度の組tests.rs	xが90度でyとzの軸が重なっても同じ回転へ戻る	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転の角度の組tests.rs	zとxとyの軸の順に回す	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転の角度の組tests.rs	クォータニオンと往復して同じ角度に戻る	移す_往復		
+blitz_math	crates/blitz_math/src/frame/回転の角度の組tests.rs	有限でない角度を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/回転の角度の組tests.rs	負の向きの軸の角度は正の向きの軸の角度の符号を反転した値である	移す_法則		
+blitz_math	crates/blitz_math/src/frame/回転ベクトルdef.rs	回転ベクトルを時間で割ると角速度になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/変位の代数.rs	上向きの成分を除くと水平になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/変位の代数.rs	外積は面積と法線を持ち単位方向は長さ1になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/変位の代数.rs	長さを付け替えても向きは変わらない	残す_公開		
+blitz_math	crates/blitz_math/src/frame/変換の生成tests.rs	合成の型整合と光軸上の既知点が期待クリップ座標に写る	移す_法則		
+blitz_math	crates/blitz_math/src/frame/変換の生成tests.rs	逆向き深度の投影と逆変換は位置を往復する	移す_往復		
+blitz_math	crates/blitz_math/src/frame/変換の生成tests.rs	逆向き深度の投影は近面を1へ遠面を0へ写して単調に減る	移す_法則		
+blitz_math	crates/blitz_math/src/frame/大域ワールド位置tests.rs	係数0では負でないゼロを含む位置も1ビットも変わらない	残す_受入・反証		注釈が反証として _doc/設計/時間の規律.md「判断6」を参照している
+blitz_math	crates/blitz_math/src/frame/大域ワールド位置tests.rs	係数0では負のゼロの成分も符号のビットまで変わらない	残す_受入・反証		注釈が反証として _doc/設計/時間の規律.md「判断6」を参照している
+blitz_math	crates/blitz_math/src/frame/大域ワールド位置tests.rs	係数1では相手の位置へ届く	残す_公開		
+blitz_math	crates/blitz_math/src/frame/大域ワールド位置tests.rs	係数が半分では2つの位置の中点になる	残す_公開		
+blitz_math	crates/blitz_math/src/frame/大域ワールド位置と変位.rs	変位を足すと成分ごとに動く	残す_公開		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	平行投影の奥行きの復元は射影変換が書く深度と往復する	移す_往復		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	平行投影の量は値域の外を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	平行投影は奥行きに依らず同じ横の位置を同じクリップ座標へ写す	残す_公開		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	逆向き深度の平行投影は近を1へ遠を0へ写す	移す_法則		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	透視投影の量の変換は同じ量の逆向き深度の透視投影と一致する	移す_法則		
+blitz_math	crates/blitz_math/src/frame/射影の量tests.rs	透視投影の量は値域の外を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/慣性テンソルtests.rs	主軸が恒等なら角運動量は主慣性を成分ごとに掛けた値になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/慣性テンソルtests.rs	主軸を回すと慣性テンソルも回った軸で対角になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/慣性テンソルtests.rs	主軸上の角速度はジャイロ項の陰的1段で変わらず主軸の外では向きが変わる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/慣性テンソルtests.rs	逆慣性テンソルの一般化逆質量と乗数の回転は主軸が恒等なら成分ごとの式になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	上面の接合点の横軸はx軸に沿う	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	単位長の入力を受け入れる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	横軸と縦軸と法線は右手系をなす	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	正面壁の接合点の横軸はx軸に沿う	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	直交していない2つの方向を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	逆を向く方向は全成分の符号を反転する	移す_法則		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	長さが1から離れた入力を無言で正規化せず拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/方向tests.rs	非有限の成分を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/方向の代数.rs	内積は余弦で三重積は右手系の3軸で1になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/角速度def.rs	角速度に時間を掛けると回転ベクトルになる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/軸から求める回転tests.rs	向かい合う積層の接合で回転は恒等になる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/軸から求める回転tests.rs	左手系の軸の組を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/frame/軸から求める回転tests.rs	求めた回転は3軸をそれぞれ重ねる	移す_法則		
+blitz_math	crates/blitz_math/src/frame/軸から求める回転tests.rs	続けて回すと2つの回転が順に効く	移す_法則		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	どの規則も寄せる前の式と同じ添字を選ぶ	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	並べ替えていない列を渡しても昇順に並べ直してから採る	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	刻みへの丸めは切り捨てでなく最も近い刻みへ行う	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	刻みへの丸めは選ばれる添字にそのまま現れる	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	同じ千分の一パーセント刻みへ落ちる百分率は等しい順位になる	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	同じ標本と同じ順位でも規則が違えば違う添字を選ぶ	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	整数でない順位も指せる	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	標本が1件も無ければ値なしである	残す_公開		
+blitz_math	crates/blitz_math/src/statistics/統計tests.rs	百分率が100を超えたら落ちる	残す_公開		
+blitz_math	crates/blitz_math/src/units/kilogram.rs	正の質量の逆数は逆質量になる	移す_法則		
+blitz_math	crates/blitz_math/src/units/kilogram.rs	負と非数を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/kilogram.rs	質量0の逆数は拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/narrowing.rs	単精度で表せる割合はそのまま狭まる	残す_公開		
+blitz_math	crates/blitz_math/src/units/narrowing.rs	単精度の範囲を超える入力を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/narrowing.rs	非有限の入力を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/キログラム平方メートルdef.rs	正の慣性の逆数は逆慣性になり零と負は拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/ニュートン秒def.rs	乗数を刻み幅で割ると衝撃になる	残す_公開		
+blitz_math	crates/blitz_math/src/units/ニュートン秒def.rs	速度を逆質量で割ると衝撃になる	移す_法則		
+blitz_math	crates/blitz_math/src/units/メートルtests.rs	表現の刻み幅は隣の表現できる値との差である	残す_公開		
+blitz_math	crates/blitz_math/src/units/メートルtests.rs	零の表現の刻み幅は最小の非正規化数である	移す_法則		
+blitz_math	crates/blitz_math/src/units/メートル毎秒毎秒def.rs	加速度に時間を掛けると速度になる	移す_法則		
+blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	メートルの加減算とスカラー倍	残す_公開		
+blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	ラジアンの度からの変換	移す_法則		
+blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	秒の加減算	残す_公開		
+blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	速度と時間の次元合成が距離になる	移す_法則		
+blitz_math	crates/blitz_math/src/units/大域メートルdef.rs	単精度から広げて狭めると元の長さへ戻る	移す_法則		
+blitz_math	crates/blitz_math/src/units/大域メートルdef.rs	非有限と単精度の範囲を超える長さを拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/大域秒def.rs	f32の表現範囲を超えたら型付きエラーになる	残す_公開		
+blitz_math	crates/blitz_math/src/units/大域秒def.rs	一日ぶんの秒はf32へ正確に狭まる	残す_公開		
+blitz_math	crates/blitz_math/src/units/大域秒def.rs	非有限値は型付きエラーになる	残す_公開		
+blitz_math	crates/blitz_math/src/units/平方メートルdef.rs	長さの積は面積になり長さを面積で割ると逆長さになる	移す_法則		
+blitz_math	crates/blitz_math/src/units/逆キログラムdef.rs	負と非有限を拒む	残す_公開		
+blitz_math	crates/blitz_math/src/units/逆キログラムdef.rs	逆質量どうしは足せる	移す_法則		
+blitz_math	crates/blitz_math/src/units/逆キログラム平方メートルdef.rs	逆慣性どうしは足せて負と非有限は拒む	残す_公開		
+blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	値は0以上1未満に収まる	残す_公開		
+blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	同じ入力からは常に同じ値が出る	残す_公開		
+blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	添字を変えると値が変わる	残す_公開		
+blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	用途を変えると値が変わる	残す_公開		
+blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	種を変えると値が変わる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/取り消しtests.rs	別の予約で失効した生成の取消しも再利用した世代を壊さない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/取り消しtests.rs	取り消した予約を使い回しても追加を積んだ個体setは残らない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/取り消しtests.rs	取り消した生成のidは失効し同じスロットが次の世代で再利用される	迷う	ゲーム世界の実行時個体ID::スロットの添字・世代(pub(crate))	公開の予約と反映の振る舞いを確かめるが、世代の進み方を私有の読み口で読んでいるため消さない
+blitz_ecs	crates/blitz_ecs/src/テストツール/取り消しtests.rs	破棄と削除の取消しは世界の値を変えない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/問い合わせtests.rs	共有と可変の任意の組は両方を持つ個体だけを昇順で返す	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/問い合わせtests.rs	共有の走査は同時に複数作れて同じ型どうしも突き合わせられる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/問い合わせtests.rs	可変の走査と個別の可変参照で書いた値は読める	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/問い合わせtests.rs	空の置き場への走査と突き合わせは空になる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	別の予約で生成した反映待ちの個体への追加と削除は捨てて数える	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	同じ境界での生成と追加と破棄はそれぞれ数える	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	失効した個体への追加と削除と破棄は捨てて数える	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	生存する個体からの削除は指定した型だけを取り除く	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	生成と追加は反映の境界で一括で確定し反映前は現れない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/構造変更tests.rs	破棄の反映は全置き場から値を消す	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/生成と破棄の予約tests.rs	別の予約で失効した生成と追加は反映で捨てて数える	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/生成と破棄の予約tests.rs	破棄の重複は1件だけ反映して残りを捨てて数える	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/疎な集合の計測tests.rs	疎な集合の全項目を1万と10万の個体で計測する	消した_計器		#[ignore]の計測専用であり、本文に合否の表明が無い(時間とバイト数を出力するだけ。2件目のpanic!は場面を組めないときの停止)。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/テストツール/疎な集合の計測tests.rs	疎な集合の占有量を10万個体で計測する	消した_計器		#[ignore]の計測専用であり、本文に合否の表明が無い(時間とバイト数を出力するだけ。2件目のpanic!は場面を組めないときの停止)。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/テストツール/置き場の組のマクロtests.rs	マクロで生成した世界は手で書いた世界と同じ台本で同じ結果と中身になる	移す_契約		
+blitz_ecs	crates/blitz_ecs/src/テストツール/置き場の組のマクロtests.rs	一覧の順は件数と占有量の並びの順になる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/見本の世界tests.rs	型ごとの件数と占有量は宣言の順で置き場の件数と占有量を写す	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/見本の世界tests.rs	失効した世代への命令は再利用した世代の値を壊さない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/見本の世界tests.rs	破棄と追加で崩れた並びは反映の後にidの昇順へ戻る	迷う	ゲーム世界の実行時個体ID::スロットの添字(pub(crate))	公開の予約と反映の振る舞いを確かめるが、世代の進み方を私有の読み口で読んでいるため消さない
+blitz_ecs	crates/blitz_ecs/src/テストツール/見本の世界tests.rs	空の世界の統計も宣言した2型を同じ順で持つ	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/読みながら予約するtests.rs	読む走査を保持したまま生成と追加を予約できる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/追加と削除の予約tests.rs	不在の削除の後に追加すると値は残る	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/追加と削除の予約tests.rs	削除を積んでも現在の置き場にある型への追加は拒む	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/追加と削除の予約tests.rs	同じ個体の同じ型への2つ目は予約の時点で拒む	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/追加と削除の予約tests.rs	追加してから削除すると値は残らない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	panicの最中は予約と途中が二重のpanicを起こさない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	削除だけの予約も捨てると止まる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	反映か取消しを通った予約は捨てても止まらない	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	反映の途中を閉じずに捨てるとその場で止まる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	生成を予約したまま捨てると止まる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	破棄だけの予約も捨てると止まる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/テストツール/閉じ忘れtests.rs	追加だけの予約も捨てると止まる	残す_公開		
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	世代が上限のスロットは再利用されない	迷う	生存台帳::from世代のスロット1つ・実行時個体idを発行する・try_個体を破棄する	世代が上限のスロットの再利用は公開の入口から再現できず、私有の発行と破棄を通して確かめているため消さない。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げている
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	反映前の個体は反映待ちであり反映で生存になる	消した_私有		私有の生存台帳::実行時個体idを発行する・try_個体を反映済みにする・try_個体を破棄する(pub(in crate::本体))と私有の生存台帳の書き換えErrorを通す試験であり、世代の再利用と失効は公開の予約と反映を通すテストツールの試験(見本の世界tests・取り消しtests)が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	反映済みの個体をもう一度反映済みにすると型付きエラーで返る	消した_私有		私有の生存台帳::実行時個体idを発行する・try_個体を反映済みにする・try_個体を破棄する(pub(in crate::本体))と私有の生存台帳の書き換えErrorを通す試験であり、世代の再利用と失効は公開の予約と反映を通すテストツールの試験(見本の世界tests・取り消しtests)が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	失効した個体への反映と破棄は型付きエラーで返る	消した_私有		私有の生存台帳::実行時個体idを発行する・try_個体を反映済みにする・try_個体を破棄する(pub(in crate::本体))と私有の生存台帳の書き換えErrorを通す試験であり、世代の再利用と失効は公開の予約と反映を通すテストツールの試験(見本の世界tests・取り消しtests)が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	実行時個体idの順序は添字の昇順である	迷う	生存台帳::実行時個体idを発行する・ゲーム世界の実行時個体ID::new	個体IDの昇順は公開の性質だが、IDを私有の発行と生成で作っているため消さない
+blitz_ecs	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs	破棄したスロットは世代を変えて再利用される	消した_私有		私有の生存台帳::実行時個体idを発行する・try_個体を反映済みにする・try_個体を破棄する(pub(in crate::本体))と私有の生存台帳の書き換えErrorを通す試験であり、世代の再利用と失効は公開の予約と反映を通すテストツールの試験(見本の世界tests・取り消しtests)が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/個体構成要素置き場tests.rs	世代の違う古い個体の値は不在になる	消した_私有		私有の個体構成要素置き場::try_追加する・取り除く・密な列を添字の昇順へ並べ直す(pub(in crate::本体))と私有のエラーを通す試験であり、追加と削除と昇順の走査は公開の予約と反映を通すテストツールの試験が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/個体構成要素置き場tests.rs	並びが崩れたままの走査は止まる	消した_私有		私有の個体構成要素置き場::try_追加する・取り除く・密な列を添字の昇順へ並べ直す(pub(in crate::本体))と私有のエラーを通す試験であり、追加と削除と昇順の走査は公開の予約と反映を通すテストツールの試験が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/個体構成要素置き場tests.rs	並べ直しの後の走査は実行時個体idの昇順である	消した_私有		私有の個体構成要素置き場::try_追加する・取り除く・密な列を添字の昇順へ並べ直す(pub(in crate::本体))と私有のエラーを通す試験であり、追加と削除と昇順の走査は公開の予約と反映を通すテストツールの試験が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/個体構成要素置き場tests.rs	同じ個体への2つ目の追加は型付きエラーで返る	消した_私有		私有の個体構成要素置き場::try_追加する・取り除く・密な列を添字の昇順へ並べ直す(pub(in crate::本体))と私有のエラーを通す試験であり、追加と削除と昇順の走査は公開の予約と反映を通すテストツールの試験が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_ecs	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/個体構成要素置き場tests.rs	追加と参照と取り除きが対応する	消した_私有		私有の個体構成要素置き場::try_追加する・取り除く・密な列を添字の昇順へ並べ直す(pub(in crate::本体))と私有のエラーを通す試験であり、追加と削除と昇順の走査は公開の予約と反映を通すテストツールの試験が確かめている。_doc/設計/個体群の基盤の整理とリネームの実装の設計.md の木の一覧がこのファイルの名前を挙げているが、関数名とフルパスは名指していない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/uiを描いた範囲tests.rs	切り抜きの外と形の並びの中も形ごとに扱う	迷う	calc図形が描く論理座標の矩形(pub(crate))・UIを描いた範囲::from論理座標の矩形の並び(pub(super))	私有の入口を通すが、同じファイルの反証の試験と同じ範囲の規則(形ごとの扱い)を確かめているため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/uiを描いた範囲tests.rs	塗った矩形は画素へ寄せて動いた辺の画素を含めて外向きに丸めた範囲を覆う	残す_受入・反証		_doc/設計/ の文書がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/uiを描いた範囲tests.rs	塗りの無い縁だけの矩形は縁の帯だけを覆い中を覆わない	残す_受入・反証		_doc/設計/ の文書がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/uiを描いた範囲tests.rs	塗りも縁も無い矩形は何も覆わない	残す_受入・反証		_doc/設計/ の文書がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/uiを描いた範囲tests.rs	計算すると決めた変換器だけがその実行の範囲を描画成果に載せる	残す_受入・反証		_doc/設計/ の文書がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換のテクスチャの更新tests.rs	画像の登録と部分更新と削除はその描画のテクスチャの更新に現れる	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/テクスチャミラーdef/鏡像tests.rs	寸法の変わらない全体の差分は全体を覆う部分の書き換えにし寸法の変わる差分は登録し直す	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/テクスチャミラーdef/鏡像tests.rs	指定位置にだけパッチが書き込まれる	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/テクスチャミラーdef/鏡像tests.rs	画素の長さが寸法と合わない部分更新は作れない	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/テクスチャミラーdef/鏡像tests.rs	部分の差分は全体の登録へ畳まず部分の書き換えのまま渡す	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def/物理画素の実数tests.rs	有限でない値と和と差は物理画素の実数にならない	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def/物理画素の実数tests.rs	物理画素を丸めて上限と下限に収める	迷う	物理画素の実数::from倍率を掛けた値(pub(super))・非負の整数へ丸める(pub(crate))	丸めの境目は反証の試験(外向きの丸め)の前提だが、私有の入口を通しているため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def/物理画素の実数tests.rs	画素へ寄せた形が覆う画素は辺の外の半画素を含めて外向きに丸める	残す_受入・反証	calc画素へ寄せた形が覆う最初の画素・calc画素へ寄せた形が覆う画素の終わり・from倍率を掛けた値	_doc/設計/ の文書がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def/物理画素の実数tests.rs	非数の物理画素は丸められない	迷う	物理画素の実数::from倍率を掛けた値(pub(super))・非負の整数へ丸める(pub(crate))	丸めの境目は反証の試験(外向きの丸め)の前提だが、私有の入口を通しているため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の応答tests.rs	再描画の要求はeguiの特別な待ち時間を選択肢へ写し早い要求を選ぶ	迷う	再描画の要求::from_eguiの待ち時間(pub(in crate::アプリのウインドウdef))	eguiの特別な待ち時間の写し先を確かめる契約の面があり、私有のコンストラクタを通しているため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の応答tests.rs	複数回の実行の操作を連結せず最後の応答だけを返す	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	ウィンドウからはみ出す矩形でもシーンを描く矩形とuiのシザー矩形の切り詰めた辺が一致する	移す_契約	to_uiシザー矩形px(pub(crate))	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	ウィンドウの外へはみ出す分を切り詰める	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	シーンを描く矩形とuiのシザー矩形の辺が一致する	移す_契約	to_uiシザー矩形px(pub(crate))	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	丸めて切り詰めた面積が0なら表示しない	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	小数の点あたり画素数でも角ごとに丸める	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	端が端数のときは幅でなく右下の角を丸める	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	論理座標で接する2つの矩形は物理画素でも接する	移す_契約	to_uiシザー矩形px(pub(crate))	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形の生成tests.rs	クリップしないことを表す無限大の矩形はウィンドウ全体へ切り詰める	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形の生成tests.rs	非数の座標を持つ矩形は型付きのエラーで拒む	残す_公開		
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef/この描画で描いたものtests.rs	同じビューポートを2回描いても描いた順に1回だけ入る	残す_受入・反証	この描画で描いたもの(pub(super))	_doc/設計/複数のウインドウの実装の設計.md がこの試験の関数名を名指している
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef/この描画で描いたものtests.rs	図形は描いた順に引き取り図形の無いビューポートを飛ばす	消した_私有		私有のこの描画で描いたもの::画面の実行を始める・描いた・図形を足す・描いた順の図形を引き取る(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef/この描画で描いたものtests.rs	画面の実行を始めると描いた順と図形を消しテクスチャの差分は残す	消した_私有		私有のこの描画で描いたもの::画面の実行を始める・描いた・図形を足す・描いた順の図形を引き取る(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/ビューポートが受けた出来事tests.rs	修飾キーの変化はいつもメインへ渡りキーでない出来事はメインへ渡らない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/ビューポートが受けた出来事tests.rs	打っていないときのキーは両方のウインドウへ渡り入力欄は受けない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/ビューポートが受けた出来事tests.rs	打っている最中のほかのキーは入力欄が受けメインへ渡らない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/ビューポートが受けた出来事tests.rs	打っている最中の取り消しとやり直しのキーはメインへ渡り入力欄へは渡らない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	ctrlを伴うzとyは大文字でも小文字でも取り消しかやり直しのキーである	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	ctrlを伴わないかaltを伴うzとほかの文字はほかのキーの入力である	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	出す文字がeguiの知らないキーならキーボードの上の位置で読む	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	出す文字がeguiの知るキーなら位置でなく文字で読む	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/ビューポートが受けた出来事def/受けたキーの種類def/受けたキーの種類tests.rs	文字の変換の出来事はほかのキーの入力でありウインドウの出来事はキーでない	迷う	ビューポートが受けた出来事・受けたキーの種類(pub(super))	キーが効く条件は使い方の文書 2.5 の仕様の文だが、私有の型を通しており、公開の入口から通せないため消さない
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	ウインドウの無いビューポートの出力はテクスチャの差分だけを残す	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	位置を持つ設定の後に題名だけの設定が来ても作る要求は最初の位置を持つ	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	入力のビューポートの情報はメインと各ビューポートを持ち各ビューポートの親はメインである	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/メインでないビューポートの表tests.rs	描かれなかったビューポートは外れウインドウを開いていなければ外した識別子として返らない	消した_私有		私有のメインでないビューポートの表::入れ子の実行の入力を作る・入れ子の実行の出力を受ける・作る要求・描かれなかったビューポートを外す(pub(super))の記録の細部を確かめる試験である
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/材質テクスチャ表の非一様な参照tests.rs	定数近似の画素段の材質テクスチャ表への参照はすべて非一様な添字として装飾される	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/材質テクスチャ表の非一様な参照tests.rs	遠方環境の画素段の材質テクスチャ表への参照はすべて非一様な添字として装飾される	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/自動露出の四則の融合禁止tests.rs	導出と適応の単精度の四則はすべて融合しない装飾が付く	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/自動露出の四則の融合禁止tests.rs	集計の単精度の四則はすべて融合しない装飾が付く	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/頂点の位置の不変装飾tests.rs	埋め込みの頂点段は加工前に不変装飾を持たない	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_display	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/埋め込みシェーダーの装飾tests/頂点の位置の不変装飾tests.rs	描画へ渡す頂点段の位置の変数へ不変装飾が付いている	残す_受入・反証		_doc/設計/ の文書がこの試験のファイルのパスを名指している
+blitz_file	crates/blitz_file/src/ディレクトリの中身を写す操作tests.rs	直下の項目のうち判定が真のものだけを入れ子のまま写す	残す_公開		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	中身を書かない子のディレクトリは別に宣言した構造体をその下に組み立てる	残す_公開		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	子のディレクトリの名前の表記は宣言した名前である	残す_公開		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	宣言したファイルと子のディレクトリはルートの下の絶対パスになる	残す_公開		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	宣言したファイルへ書いて読み戻し中身を並べられる	移す_往復		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	直下の項目のうち判定が真のものだけを中身ごと消す	残す_公開		
+blitz_file	crates/blitz_file/src/パスの木tests.rs	雛形は鍵を入れたファイルを返し区切り文字を含む鍵を拒む	残す_公開		
+blitz_file	crates/blitz_file/src/ファイルの開き方tests.rs	在るファイルは空で作り直さず書き足す形で開くと前の中身に続ける	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	ダイアログで選ばれたものとosのディレクトリは絶対パスになる	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	ビルド時に埋め込んだパスはそのクレートのマニフェストのディレクトリになる	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	ファイルの名前で終わらないパスはファイルにならない	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	実行ファイル置き場はいま動いている実行ファイルが入っているディレクトリになる	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	無い環境変数の並びは空である	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	無い環境変数はルートにならない	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	相対パスの起動引数は作業ディレクトリを基準にした絶対パスになる	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	空のパスはルートにならない	残す_公開		
+blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	起動引数のファイルは入っているディレクトリと名前に分かれ拡張子を後ろへ足せる	残す_公開		
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	一時ファイルの接尾辞はtmpである	残す_公開		
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	一時ファイルへ書けずに失敗すると保存先の前の内容が残る	移す_契約	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	作らない扱いでは親のディレクトリが無いと失敗し保存先を作らない	移す_契約	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	書いた内容が保存先に残り一時ファイルは残らない	移す_契約	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	無ければ作る扱いでは親のディレクトリを作って書き込む	移す_契約	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	
+blitz_file	crates/blitz_file/src/名前tests.rs	ディレクトリ名は日本語と点を1つ含む名前を受ける	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	ディレクトリ名は空と区切り文字と点の並びを拒む	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	ファイルシステムが作れない名前をディレクトリ名とファイル名の両方で拒む	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	ファイル名は拡張子を持たない名前と拡張子を持つ名前を受ける	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	ファイル名は本体と拡張子の空を拒む	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	予約された装置の名前を含むだけの名前と日本語の名前は受ける	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	定数から作った名前は同じ文字列を表記する	残す_公開		
+blitz_file	crates/blitz_file/src/名前tests.rs	雛形は鍵を入れたファイル名を作り区切り文字を含む鍵を拒む	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ディレクトリの下へ置き直すと親の名前が先頭の成分になる	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ディレクトリの表記は空を根として読み成分の破れを拒む	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ファイルの表記はルートの外と絶対パスと逆斜線と空の成分を拒む	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ファイルの表記は名前1つと入れ子の両方を読み表記どおりに表示する	移す_往復		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	基準からディレクトリへの相対は基準そのものを根として返し外を拒む	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	基準の下に無いファイルにはディレクトリからの相対が無い	残す_公開		
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	読んだ表記を繋いだファイルからディレクトリからの相対を計算すると元の表記に戻る	移す_往復		
+blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs	借りた受け皿は詰め直されており手放すと台帳へ戻る	消した_私有	台帳.発行受け皿(私有のフィールド)	私有のフィールドをDebugの表記で比べる試験であり、借りた受け皿が詰め直されることを見る公開の読み口が無い
+blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	シーンを捨てた後も台帳のプリミティブ描画項目から区間と材質束縛へ到達できる	移す_契約	束のプリミティブ描画項目(cfg(test)のpub(crate))	
+blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	解除した束のプリミティブ描画項目は台帳から読めない	移す_契約	束のプリミティブ描画項目(cfg(test)のpub(crate))	
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無い原点以外の束を拒む	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無くても原点チャンクの基準原点を導出する	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	所有チャンクが束座標と違う描画対象を拒む	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	束座標と一致する所有チャンクから基準原点を導出する	消した_私有	anchor::try_calc基準原点(pub(super))	私有のモジュールの基準原点の導出を直接呼ぶ試験であり、公開の入口 try_to束の描画入力 を通していない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	二材質の描画対象が二つの束になり可視個体区間を共有する	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	単一材質の描画対象の束は一件のまま	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	描画対象ごとに別の可視個体区間を指す	迷う	束の描画入力の私有フィールド 登録一式・描画シーン	公開の変換関数の出力を私有のフィールドで読んでいるため、境界の宣言を待って決める
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	材質集合に無いスロットを参照する描画対象を拒む	残す_公開		
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入力tests.rs	材質集合の全スロットがスロット番号のまま渡る	迷う	材質スロット::try_to材質スロット素材一覧(pub(super))	レンダラーへ全スロットが渡る契約だが、私有の関数を直接呼んでいるため消さない
+blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/格子配置tests.rs	二対象はx軸の左右へ対称に配置される	消した_私有	layout::calc格子内の配置変換(pub(super))	私有のモジュールの格子配置の式を直接呼ぶ試験である
+blitz_scene_conversion	crates/blitz_scene_conversion/src/格納バイト数の一致tests.rs	正本とレンダラーの縮小段の格納バイト数が格子の全点で一致する	移す_契約		
+blitz_scene_conversion	crates/blitz_scene_conversion/src/格納バイト数の一致tests.rs	零の寸法は正本が拒む	残す_公開		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	任意の粗い段の四辺は細かい段の辺の部分集合である	移す_法則	try_calc頂点添字・地形段諸元(pub(super))	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	隣接チャンクの共有辺で高さと法線が全段一致する	移す_法則	try_calc頂点添字・地形段諸元(pub(super))	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	全段のスカート頂点は外周頂点を同じ深さだけ下げた複製である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	深さは四辺と全段対の最大偏差に安全幅を足した値である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	同じ格子から二度焼いた実行時バイト列が一致する	移す_決定性		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段ごとの頂点数と三角形数が辺分割数から決まる	消した_私有		私有の地形段諸元(pub(super))の辺分割数と標本刻みと、段ごとの頂点数・三角形数の式を今の作りのとおりかで確かめる試験である
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段は辺分割数を半減させながら並ぶ	消した_私有		私有の地形段諸元(pub(super))の辺分割数と標本刻みと、段ごとの頂点数・三角形数の式を今の作りのとおりかで確かめる試験である
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	升目の中では四隅の最小と最大の間に収まる	移す_法則		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	格子点の上では標本そのものを返す	移す_法則		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	負の座標を型付きエラーで拒む	残す_公開		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	隣接チャンクの共有境界の上で高さが一致する	移す_法則		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さと面.rs	鞍型の升目の内部が実描画面の三角形と一致する	移す_契約	地形メッシュ組み立て::try_from高さ格子の表面(pub(super))	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	同じ書き込み先へ別の格子を焼き直すと前の格子の頂点を残さずその格子だけの頂点になる	残す_公開		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	頂点だけの焼きはゲームの経路の段ごとの頂点と一致する	移す_契約		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	列の並びは格子のx方向のままである	移す_契約		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	北端の行はテクスチャの最終行へ写る	移す_契約		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	塗られていない格子は全テクセルが先頭の層だけを満量で持つ	残す_公開		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/非負の床関数.rs	整数はそのまま写る	残す_公開		
+blitz_terrain_bake	crates/blitz_terrain_bake/src/非負の床関数.rs	範囲の外と非有限は値なしである	残す_公開		
