@@ -12,11 +12,11 @@
 #[path = "描画束置き場def/シーンの差し替え.rs"]
 mod シーンの差し替え;
 #[path = "描画束置き場def/シーン描画資源def.rs"]
-mod シーン描画資源def;
+pub(crate) mod シーン描画資源def;
 #[path = "描画束置き場def/作業領域の充填.rs"]
 mod 作業領域の充填;
 #[path = "描画束置き場def/描画対象に付けたスキンと布def.rs"]
-mod 描画対象に付けたスキンと布def;
+pub(crate) mod 描画対象に付けたスキンと布def;
 #[path = "描画束置き場def/描画束と材質の世代def.rs"]
 mod 描画束と材質の世代def;
 #[path = "描画束置き場def/描画束の出し入れ.rs"]

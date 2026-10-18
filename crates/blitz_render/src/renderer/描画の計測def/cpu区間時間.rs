@@ -1,17 +1,13 @@
 //! ベンチ時だけ有効にするレンダラーCPU区間計測。Vulkan呼び出しの待機位置と、提示までの内訳を切り分ける。
 //! 1フレームの境界を刻む時計は`clock`、ウォームアップ後の標本を貯める側は`store`にある。
 
-#[cfg(test)]
-#[path = "cpu区間時間/cpu区間時間tests.rs"]
-mod cpu区間時間tests;
-
 #[path = "cpu区間時間/clock.rs"]
 mod clock;
 #[path = "cpu区間時間/store.rs"]
 mod store;
 
-pub(in crate::renderer) use clock::CPU区間時計;
-pub(super) use store::CPU区間計測;
+pub(crate) use clock::CPU区間時計;
+pub(crate) use store::CPU区間計測;
 
 /// 1フレームのレンダラーCPU区間時間。終了時の診断ログへ渡す安全な計測値である。
 /// `作業領域更新ms`と`描画記録送信提示ms`は`記録送信提示ms`の内訳であり、残差はUI入力の組み立てと読み戻しバッファの確保にあたる。

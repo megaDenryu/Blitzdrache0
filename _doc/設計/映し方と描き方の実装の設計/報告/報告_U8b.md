@@ -15,7 +15,7 @@
 - `crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
 - `crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
 - `crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み.rs`
-- `crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
 
 着手の順序2に対応する2ファイルは次のとおりである。
 

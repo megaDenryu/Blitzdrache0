@@ -13,12 +13,12 @@ mod ortho;
 mod ratio;
 mod resolution;
 mod settings;
-mod snap;
-mod split;
+pub(crate) mod snap;
+pub(crate) mod split;
 #[path = "cascade/多段def.rs"]
 mod 多段def;
 #[path = "cascade/奥行きの範囲def.rs"]
-mod 奥行きの範囲def;
+pub(crate) mod 奥行きの範囲def;
 #[path = "cascade/平行投影の奥行きの帯def.rs"]
 mod 平行投影の奥行きの帯def;
 #[path = "cascade/平行投影の視野の直方体def.rs"]

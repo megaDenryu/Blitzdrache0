@@ -9,7 +9,7 @@
 #[path = "描画発行受け皿/readout.rs"]
 mod readout;
 #[path = "描画発行受け皿/sort.rs"]
-mod sort;
+pub(crate) mod sort;
 #[path = "描画発行受け皿/tally.rs"]
 mod tally;
 #[path = "描画発行受け皿/作業領域更新入力def.rs"]

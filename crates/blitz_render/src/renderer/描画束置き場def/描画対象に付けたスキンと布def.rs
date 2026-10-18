@@ -31,7 +31,7 @@ use crate::コンピュートシェーダーdef::コンピュートシェーダ�
 use crate::フレーム描画入力def::布フレーム入力;
 use crate::布シェーダーdef::布シェーダー;
 
-pub(in crate::renderer) use スキンと布の資源def::スキンと布の資源;
+pub(crate) use スキンと布の資源def::スキンと布の資源;
 pub(in crate::renderer) use スキン済み頂点の差し替え先def::スキン済み頂点の差し替え先;
 use 付けたスキンdef::付けたスキン;
 use 付けた布def::付けた布;

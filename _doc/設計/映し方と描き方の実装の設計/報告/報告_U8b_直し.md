@@ -14,7 +14,7 @@
 - `crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
 - `crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
 - `crates/blitz_render/src/描画視点def/平行投影への対応def.rs`
-- `crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
 
 作った2ファイルは次のとおりである。
 

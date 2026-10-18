@@ -5,20 +5,17 @@
 //! その並びを視点ごとに区切った値は`視点ごとに区切ったパスの名前def`、共有の焼き上げの最初の完了を追う暖機の進みは`暖機の進みdef`にある。
 
 #[path = "描画の計測def/cpu区間時間.rs"]
-mod cpu区間時間;
+pub(crate) mod cpu区間時間;
 #[path = "描画の計測def/パスの名前listの記録def.rs"]
-mod パスの名前listの記録def;
-#[cfg(test)]
-#[path = "描画の計測def/パスの名前listの記録tests.rs"]
-mod パスの名前listの記録tests;
+pub(crate) mod パスの名前listの記録def;
 #[path = "描画の計測def/フレームの計測.rs"]
 mod フレームの計測;
 #[path = "描画の計測def/暖機の進みdef.rs"]
-mod 暖機の進みdef;
+pub(crate) mod 暖機の進みdef;
 #[path = "描画の計測def/生成パス数の集計.rs"]
 mod 生成パス数の集計;
 #[path = "描画の計測def/視点ごとに区切ったパスの名前def.rs"]
-mod 視点ごとに区切ったパスの名前def;
+pub(crate) mod 視点ごとに区切ったパスの名前def;
 
 use crate::vulkan;
 use crate::vulkan::gpuデバイス::GPUデバイス;

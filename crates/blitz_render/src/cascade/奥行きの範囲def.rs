@@ -8,13 +8,13 @@ use crate::ライティング入力def::ライティング入力Error;
 
 /// 不変条件: 近と遠は有限であり、遠は近より奥にある。
 #[derive(Debug, Clone, Copy)]
-pub(super) struct 奥行きの範囲 {
+pub(crate) struct 奥行きの範囲 {
     近: メートル,
     遠: メートル,
 }
 
 impl 奥行きの範囲 {
-    pub(super) fn try_new(近: メートル, 遠: メートル) -> Result<Self, ライティング入力Error> {
+    pub(crate) fn try_new(近: メートル, 遠: メートル) -> Result<Self, ライティング入力Error> {
         if !(近.値().is_finite() && 遠.値().is_finite()) || 遠.値() <= 近.値() {
             return Err(ライティング入力Error::影を落とす奥行きの範囲不正);
         }

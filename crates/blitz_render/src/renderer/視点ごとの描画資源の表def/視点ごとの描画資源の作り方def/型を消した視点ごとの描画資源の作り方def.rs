@@ -11,30 +11,30 @@ use crate::時間再構成::時間再構成方式;
 
 /// 描き方の型引数を外した、視点ごとの描画資源の寸法と、背景の色で塗る視点の受け取りの組。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::renderer) struct 型を消した視点ごとの描画資源の作り方 {
+pub(crate) struct 型を消した視点ごとの描画資源の作り方 {
     寸法: シーンの描画寸法,
     受け取り: 背景の色で塗る視点の受け取りKind,
 }
 
 impl 型を消した視点ごとの描画資源の作り方 {
-    pub(super) fn new(寸法: シーンの描画寸法, 受け取り: 背景の色で塗る視点の受け取りKind) -> Self {
+    pub(crate) fn new(寸法: シーンの描画寸法, 受け取り: 背景の色で塗る視点の受け取りKind) -> Self {
         Self { 寸法, 受け取り }
     }
 
     /// 中間画像を確保する寸法。
-    pub(in crate::renderer) fn 寸法(&self) -> シーンの描画寸法 {
+    pub(crate) fn 寸法(&self) -> シーンの描画寸法 {
         self.寸法
     }
 
     /// 受け取りの区別はそのままに、寸法だけを替えた組。寸法を変えて中間画像を作り直すときに使う。
     #[must_use]
-    pub(in crate::renderer) fn with寸法(self, 寸法: シーンの描画寸法) -> Self {
+    pub(crate) fn with寸法(self, 寸法: シーンの描画寸法) -> Self {
         Self { 寸法, ..self }
     }
 
     /// この組で作る資源の時間再構成の履歴の組の種類。覆いの割合の画像を持つのは、方式が履歴を読むパスを積み、かつ資源が背景の色で塗る視点を受け取るときだけである。
     /// 覆いの割合は、背景の色で塗る視点の明るさの圧縮が背景の色と混ぜるためだけに要る。方式が使わないの世界は履歴を誰も読まないため、覆いの割合の画像も作らない。
-    pub(in crate::renderer) fn to時間再構成の履歴の組(&self, 方式: 時間再構成方式) -> 時間再構成の履歴の組Kind {
+    pub(crate) fn to時間再構成の履歴の組(&self, 方式: 時間再構成方式) -> 時間再構成の履歴の組Kind {
         let 受け取るか = match self.受け取り {
             背景の色で塗る視点の受け取りKind::受け取る => true,
             背景の色で塗る視点の受け取りKind::受け取らない => false,

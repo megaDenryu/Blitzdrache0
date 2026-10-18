@@ -36,7 +36,7 @@ impl シーン描画資源 {
 
     /// 束を描画対象から外し、その束へ付けていたスキンと布と一緒に破棄待ちへ移す。実際の破棄は`update破棄待ち`が行う。
     /// 該当するIDが無ければ`false`を返す。呼び出し元が解除済みの束を再び解除しても異常ではない。
-    pub(in crate::renderer) fn 束を解除予約する(&mut self, id: 描画束ID, 付けていたスキンと布: スキンと布の資源) -> bool {
+    pub(crate) fn 束を解除予約する(&mut self, id: 描画束ID, 付けていたスキンと布: スキンと布の資源) -> bool {
         let Some(位置) = self.チャンク一覧.iter().position(|束| 束.id() == id) else {
             付けていたスキンと布.空であることを確かめる();
             return false;

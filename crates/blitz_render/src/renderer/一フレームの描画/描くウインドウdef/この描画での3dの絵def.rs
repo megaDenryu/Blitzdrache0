@@ -13,21 +13,21 @@ use crate::映し方と描き方def::描き方と映し方の組の性質;
 
 /// 残しておく絵への書き込みとは、3Dを描き直す視点が、明るさの圧縮の後の色と深度を残しておく3Dの絵へ写すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::renderer) enum 残しておく絵への書き込み {
+pub(crate) enum 残しておく絵への書き込み {
     写す,
     写さない, // 3Dの絵を残しておかない視点か、そのウインドウの提示画像が転送で行き来できない
 }
 
 /// この描画での3Dの絵とは、そのフレームで1つの視点の3Dを描き直すか、残しておいた3Dの絵を複写するかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::renderer) enum この描画での3Dの絵 {
+pub(crate) enum この描画での3Dの絵 {
     描き直す(残しておく絵への書き込み),
     残しておいた絵を複写する, // 3Dのパスを1つも走らせず、視点のシェーダー定数も書かない
 }
 
 /// 残しておいた絵を使えるフレームかとは、そのフレームが3Dのパスの画像を読み戻すか、全視点で共有する焼き上げを焼き直すか、どちらもしないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::renderer) enum 残しておいた絵を使えるフレームか {
+pub(crate) enum 残しておいた絵を使えるフレームか {
     使える,
     どの視点でも使えない,                 // 3Dのパスの画像を読み戻すフレーム
     共有の焼き上げに依る視点では使えない, // 3Dのパスの画像を読み戻さず、共有の焼き上げを焼き直すフレーム
@@ -35,7 +35,7 @@ pub(in crate::renderer) enum 残しておいた絵を使えるフレームか {
 
 impl 残しておいた絵を使えるフレームか {
     /// そのフレームの読み戻し要求と、全視点で共有する焼き上げを焼き直すかから作る。3Dのパスの画像を読み戻すなら、焼き直すかによらずどの視点でも使えない。提示画像を読み戻すフレームは、読み戻さないフレームと同じに焼き直すかだけで決める。
-    pub(in crate::renderer) fn from読み戻し要求と焼き直すか(読み戻し要求: Option<読み戻し対象>, 共有の焼き上げを焼き直すか: bool) -> Self {
+    pub(crate) fn from読み戻し要求と焼き直すか(読み戻し要求: Option<読み戻し対象>, 共有の焼き上げを焼き直すか: bool) -> Self {
         match (読み戻し要求.map(読み戻し対象::to転送元kind), 共有の焼き上げを焼き直すか) {
             (Some(読み戻しの転送元Kind::先頭の視点の3Dのパスの画像(_)), true | false) => Self::どの視点でも使えない,
             (Some(読み戻しの転送元Kind::ウインドウの提示画像) | None, true) => Self::共有の焼き上げに依る視点では使えない,
@@ -54,16 +54,16 @@ impl 残しておいた絵を使えるフレームか {
 }
 
 /// この描画での3Dの絵の判定材料とは、1つの視点のこの描画での3Dの絵を決める、選択と残しておいた絵の有無と提示画像が複写に対応するかとそのフレームの事情とその視点の組の性質の組のことである。
-pub(in crate::renderer) struct この描画での3Dの絵の判定材料 {
-    pub(in crate::renderer) 選択: 視点の3Dの絵の選択,
-    pub(in crate::renderer) 残しておいた絵: Option<残しておいた絵の有無>, // 3Dの絵を残しておかない視点では値を持たない
-    pub(in crate::renderer) 提示画像が複写に対応するか: bool,
-    pub(in crate::renderer) フレーム: 残しておいた絵を使えるフレームか,
-    pub(in crate::renderer) 組の性質: 描き方と映し方の組の性質,
+pub(crate) struct この描画での3Dの絵の判定材料 {
+    pub(crate) 選択: 視点の3Dの絵の選択,
+    pub(crate) 残しておいた絵: Option<残しておいた絵の有無>, // 3Dの絵を残しておかない視点では値を持たない
+    pub(crate) 提示画像が複写に対応するか: bool,
+    pub(crate) フレーム: 残しておいた絵を使えるフレームか,
+    pub(crate) 組の性質: 描き方と映し方の組の性質,
 }
 
 impl この描画での3Dの絵の判定材料 {
-    pub(in crate::renderer) fn 判定する(&self) -> この描画での3Dの絵 {
+    pub(crate) fn 判定する(&self) -> この描画での3Dの絵 {
         let 書き込み = match (self.残しておいた絵, self.提示画像が複写に対応するか) {
             (Some(_), true) => 残しておく絵への書き込み::写す,
             (Some(_), false) | (None, _) => 残しておく絵への書き込み::写さない,
@@ -78,7 +78,7 @@ impl この描画での3Dの絵の判定材料 {
 
 impl この描画での3Dの絵 {
     /// 3Dのパスを走らせる視点か。
-    pub(in crate::renderer) fn 描き直すか(&self) -> bool {
+    pub(crate) fn 描き直すか(&self) -> bool {
         match self {
             Self::描き直す(_) => true,
             Self::残しておいた絵を複写する => false,
@@ -86,9 +86,3 @@ impl この描画での3Dの絵 {
     }
 }
 
-#[cfg(test)]
-#[path = "この描画での3dの絵def/この描画での3dの絵tests.rs"]
-mod この描画での3dの絵tests;
-#[cfg(test)]
-#[path = "この描画での3dの絵def/残しておいた絵を使えるフレームかtests.rs"]
-mod 残しておいた絵を使えるフレームかtests;

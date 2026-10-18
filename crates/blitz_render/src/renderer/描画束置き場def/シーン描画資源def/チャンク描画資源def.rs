@@ -10,7 +10,7 @@ mod create;
 #[path = "チャンク描画資源def/対象のディスクリプタ選択def.rs"]
 mod 対象のディスクリプタ選択def;
 #[path = "チャンク描画資源def/重みの画像を書き換える資源def.rs"]
-mod 重みの画像を書き換える資源def;
+pub(crate) mod 重みの画像を書き換える資源def;
 
 use super::描画対象資源def::描画対象資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};

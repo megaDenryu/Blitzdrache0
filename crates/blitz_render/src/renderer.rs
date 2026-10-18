@@ -7,11 +7,11 @@ mod destroy;
 #[path = "renderer/draw_dispatch.rs"]
 mod draw_dispatch;
 #[path = "renderer/generate.rs"]
-mod generate;
+pub(crate) mod generate;
 #[path = "renderer/injection.rs"]
 mod injection;
 #[path = "renderer/presentation.rs"]
-mod presentation;
+pub(crate) mod presentation;
 #[path = "renderer/queries.rs"]
 mod queries;
 #[path = "renderer/reconstruct.rs"]
@@ -29,25 +29,25 @@ mod ウインドウの描画先の表def;
 #[path = "renderer/シェーダーの差し替え.rs"]
 mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
-mod シェーダー定数の書き込み;
+pub(crate) mod シェーダー定数の書き込み;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
 #[path = "renderer/フレーム進行def.rs"]
-mod フレーム進行def;
+pub(crate) mod フレーム進行def;
 #[path = "renderer/ベンチ計測の有効化.rs"]
 mod ベンチ計測の有効化;
 #[path = "renderer/レンダラーdef.rs"]
 mod レンダラーdef;
 #[path = "renderer/一フレームの描画.rs"]
-mod 一フレームの描画;
+pub(crate) mod 一フレームの描画;
 #[path = "renderer/任意入力の材料.rs"]
 mod 任意入力の材料;
 #[path = "renderer/完全な描き方で描く映し方def.rs"]
-mod 完全な描き方で描く映し方def;
+pub(crate) mod 完全な描き方で描く映し方def;
 #[path = "renderer/布の読み戻し.rs"]
 mod 布の読み戻し;
 #[path = "renderer/描画の計測def.rs"]
-mod 描画の計測def;
+pub(crate) mod 描画の計測def;
 #[path = "renderer/描画先構成def.rs"]
 mod 描画先構成def;
 #[path = "renderer/描画対象の書き換えの受け取り.rs"]
@@ -65,7 +65,7 @@ mod 視点ごとの描画資源def;
 #[path = "renderer/視点ごとの描画資源の出し入れ.rs"]
 mod 視点ごとの描画資源の出し入れ;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
-mod 視点ごとの描画資源の表def;
+pub(crate) mod 視点ごとの描画資源の表def;
 #[path = "renderer/読み戻し画像の読み出し元.rs"]
 mod 読み戻し画像の読み出し元;
 #[path = "renderer/読み戻す画像の種類def.rs"]
@@ -79,7 +79,7 @@ pub use レンダラーdef::レンダラー;
 pub use 描画の計測def::{
     CPU区間時間, 大気のベイク済み画像生成パス数の記録, 暖機の状態, 視点ごとに区切ったパスの名前, 視点のパスの名前, 視点の入力の順番, 間接照明生成パス数の記録
 };
-use 描画先構成def::描画先構成;
+pub(crate) use 描画先構成def::描画先構成;
 pub use 描画束置き場def::描画束と材質の世代;
 pub use 描画発行内訳def::{パス別描画発行, 描画発行内訳, 段別個体数, 点光源の影の記録内訳, 記録側の計数};
 pub use 視点ごとの描画資源の表def::{描き方ごとの視点の数, 残しておく3Dの絵を持つ視点の番号, 視点ごとの描画資源の作り方, 視点ごとの描画資源の番号};
