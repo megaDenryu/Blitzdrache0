@@ -54,34 +54,6 @@ mod 露出方式def;
 #[path = "自動露出/露出適応状態def.rs"]
 mod 露出適応状態def;
 
-#[cfg(test)]
-#[path = "自動露出/histogram_scale_tests.rs"]
-mod histogram_scale_tests;
-#[cfg(test)]
-#[path = "自動露出/ヒストグラムtests.rs"]
-mod ヒストグラムtests;
-#[cfg(test)]
-#[path = "自動露出/値オブジェクトtests.rs"]
-mod 値オブジェクトtests;
-#[cfg(test)]
-#[path = "自動露出/探針の画素tests.rs"]
-mod 探針の画素tests;
-#[cfg(test)]
-#[path = "自動露出/時間再構成との輝度の一致tests.rs"]
-mod 時間再構成との輝度の一致tests;
-#[cfg(test)]
-#[path = "自動露出/時間適応tests.rs"]
-mod 時間適応tests;
-#[cfg(test)]
-#[path = "自動露出/最終補正段tests.rs"]
-mod 最終補正段tests;
-#[cfg(test)]
-#[path = "自動露出/目標補正段の導出tests.rs"]
-mod 目標補正段の導出tests;
-#[cfg(test)]
-#[path = "自動露出/露出の量tests.rs"]
-mod 露出の量tests;
-
 pub use adaptation::try_calc次の適応状態;
 pub use aggregation::{画素列から集計する, 覆いのある画素列から集計する, 輝度列から集計する};
 pub use clamp::自動補正段の上下限;

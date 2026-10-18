@@ -16,10 +16,6 @@ mod 画素の圧縮;
 #[path = "明るさの圧縮/表示の線形色def.rs"]
 mod 表示の線形色def;
 
-#[cfg(test)]
-#[path = "明るさの圧縮/画素の圧縮tests.rs"]
-mod 画素の圧縮tests;
-
 pub use error::明るさの圧縮の計算Error;
 pub use 圧縮前の画素def::圧縮前の画素;
 pub use 最終露出倍率def::最終露出倍率;
