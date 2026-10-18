@@ -14,8 +14,6 @@ mod factorization;
 mod 対称な連立方程式の固有分解def;
 #[path = "symmetric_system/擬似逆行列.rs"]
 mod 擬似逆行列;
-#[path = "symmetric_system/擬似逆行列が固有の向きを捨てた理由def.rs"]
-mod 擬似逆行列が固有の向きを捨てた理由def;
 #[path = "symmetric_system/擬似逆行列で解いた増分と捨てた右辺def.rs"]
 mod 擬似逆行列で解いた増分と捨てた右辺def;
 
@@ -23,8 +21,6 @@ use blitz_collision::接触点集合::接触点の上限;
 
 pub(in crate::contact) use factorization::対称な連立方程式の分解;
 pub(in crate::contact) use 対称な連立方程式の固有分解def::対称な連立方程式の固有分解;
-#[cfg(test)]
-pub(in crate::contact) use 擬似逆行列が固有の向きを捨てた理由def::擬似逆行列が固有の向きを捨てた理由;
 pub(in crate::contact) use 擬似逆行列で解いた増分と捨てた右辺def::擬似逆行列で解いた増分と捨てた右辺;
 
 /// 法線と接線を同じ連立方程式へ入れたときの行の上限。接触点1つが法線の行と接線の行を1つずつ持つ。

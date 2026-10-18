@@ -46,8 +46,8 @@ mod 一点だけの接触tests;
 #[path = "normal_tangential_system/一点だけの接触test準備.rs"]
 mod 一点だけの接触test準備;
 #[cfg(test)]
-#[path = "normal_tangential_system/単精度の解の内訳def.rs"]
-mod 単精度の解の内訳def;
+#[path = "normal_tangential_system/倍精度の参照計算.rs"]
+pub(crate) mod 倍精度の参照計算;
 #[path = "normal_tangential_system/参加者への補正.rs"]
 mod 参加者への補正;
 #[cfg(test)]
@@ -75,24 +75,18 @@ mod 許容差の候補;
 mod 許容差の適用;
 #[path = "normal_tangential_system/部分集合の探索.rs"]
 mod 部分集合の探索;
-#[path = "normal_tangential_system/部分集合を解いた回数def.rs"]
-mod 部分集合を解いた回数def;
 #[path = "normal_tangential_system/錨の接線変位を零へ戻す一行def.rs"]
 mod 錨の接線変位を零へ戻す一行def;
 #[cfg(test)]
 #[path = "normal_tangential_system/順序tests.rs"]
 mod 順序tests;
 
-#[cfg(test)]
-pub(in crate::contact) use acceptance::受理の契約を破った理由;
 pub use acceptance::混合連立方程式の受理の結果;
 #[cfg(test)]
 pub(crate) use candidate::相補条件を満たした候補;
 pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
-#[cfg(test)]
-pub(in crate::contact) use 単精度の解の内訳def::単精度の解の内訳;
 #[cfg(test)]
 pub(in crate::contact) use 許容差の適用::{接線の行への許容差の適用規則, 試験の許容差の適用規則};
 pub use 錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;

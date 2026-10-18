@@ -15,9 +15,6 @@ mod 剛体どうしの行;
 mod 剛体どうしの速度段階;
 #[path = "pipeline/剛体の接触の工程def.rs"]
 mod 剛体の接触の工程def;
-#[cfg(test)]
-#[path = "pipeline/受理の破れの読み取りdef.rs"]
-mod 受理の破れの読み取りdef;
 #[path = "pipeline/履歴の引き継ぎ.rs"]
 mod 履歴の引き継ぎ;
 #[path = "pipeline/接触の品質と時間の構成値def.rs"]
@@ -81,9 +78,6 @@ mod 坂の上の二段の箱test準備;
 #[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱の幾何def.rs"]
 mod 坂の上の二段の箱の幾何def;
-#[cfg(test)]
-#[path = "pipeline/坂の上の二段の箱の計器.rs"]
-mod 坂の上の二段の箱の計器;
 #[cfg(test)]
 #[path = "pipeline/基準原点の選択tests.rs"]
 mod 基準原点の選択tests;

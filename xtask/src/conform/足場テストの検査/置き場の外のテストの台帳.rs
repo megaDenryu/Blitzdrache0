@@ -19,7 +19,7 @@ const 台帳: [(&str, usize); 17] = [
     ("blitz_math", 58),
     ("blitz_render", 115),
     ("blitz_scene_conversion", 10),
-    ("blitz_sim", 210),
+    ("blitz_sim", 209),
     ("blitz_terrain_bake", 8),
     ("xtask", 41),
 ];
