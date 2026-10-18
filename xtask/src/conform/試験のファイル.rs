@@ -7,7 +7,7 @@ use std::path::Path;
 
 use super::不正なallow::パスがテストまたは例か;
 
-/// ディレクトリと`_tests.rs`と`〜の試験.rs`と`〜tests.rs`と`〜test準備.rs`に加えて、モジュールの試験だけを収めた`tests.rs`も試験のためのファイルとみなす。
+/// 試験のディレクトリ(`tests`・`examples`・守る試験の置き場の`テストツール`)の下のファイルと`テストツール.rs`と`_tests.rs`と`〜の試験.rs`と`〜tests.rs`と`〜test準備.rs`に加えて、モジュールの試験だけを収めた`tests.rs`も試験のためのファイルとみなす。
 pub fn 試験のためのファイルか(パス: &Path) -> bool {
     パスがテストまたは例か(パス) || パス.file_name().is_some_and(|名前| 名前 == "tests.rs")
 }

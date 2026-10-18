@@ -41,9 +41,15 @@ pub fn 試験のディレクトリ名か(名前: &str) -> bool {
     名前 == "tests" || 名前.ends_with("_tests") || 日本語の名前にtestsを付けたか(名前)
 }
 
+// 守る試験の置き場の名前。クレートの`src/テストツール/`の下と、その下の`mod`の宣言を持つ`テストツール.rs`は、守る試験だけを収める。参照: CLAUDE.md「試験の方針」
+const 守る試験の置き場の名前: &str = "テストツール";
+
 pub fn パスがテストまたは例か(パス: &Path) -> bool {
-    let ディレクトリで許容されるか = パス.components().any(|部品| matches!(部品, Component::Normal(名前) if 名前 == "tests" || 名前 == "examples"));
-    let ファイル名で許容されるか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(試験のファイル名か);
+    let ディレクトリで許容されるか = パス.components().any(|部品| matches!(部品, Component::Normal(名前) if 名前 == "tests" || 名前 == "examples" || 名前 == 守る試験の置き場の名前));
+    let ファイル名で許容されるか = パス
+        .file_name()
+        .and_then(|名前| 名前.to_str())
+        .is_some_and(|名前| 試験のファイル名か(名前) || 名前.strip_suffix(".rs") == Some(守る試験の置き場の名前));
     ディレクトリで許容されるか || ファイル名で許容されるか
 }
 

@@ -117,7 +117,7 @@ pub(crate) mod 設計オントロジーの規約検査;
 #[path = "conform/試験のディレクトリのレイアウト.rs"]
 mod 試験のディレクトリのレイアウト;
 #[path = "conform/試験のファイル.rs"]
-mod 試験のファイル;
+pub(crate) mod 試験のファイル;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
 
