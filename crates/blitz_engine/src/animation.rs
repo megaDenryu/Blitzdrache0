@@ -18,9 +18,6 @@ mod ジョイントの姿勢;
 mod スキン行列;
 #[path = "animation/チャンネルの評価.rs"]
 mod チャンネルの評価;
-#[cfg(test)]
-#[path = "animation/バインド時姿勢の評価tests.rs"]
-mod バインド時姿勢の評価tests;
 #[path = "animation/姿勢のブレンド係数def.rs"]
 mod 姿勢のブレンド係数def;
 

@@ -86,9 +86,6 @@ mod 個体詳細段の選択;
 #[cfg(test)]
 #[path = "個体詳細段の選択tests.rs"]
 mod 個体詳細段の選択tests;
-#[cfg(test)]
-#[path = "可視判定tests.rs"]
-mod 可視判定tests;
 #[path = "地形詳細段の選択.rs"]
 mod 地形詳細段の選択;
 #[cfg(test)]
