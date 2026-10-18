@@ -3,14 +3,14 @@ use super::super::リポジトリの中のソースの読み手def::リポジト
 use super::{try_指定したクレートのソースを検査する, リポジトリに頼る書き方の判定, 検査するエディターのクレート};
 use crate::リポジトリのパス::パッケージのパス;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
-use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 相対ファイルパス};
 use std::error::Error;
 use std::path::PathBuf;
 
 #[test]
 fn 入口は指定した全てのクレートの全てのソースを走査する() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::try_new()?;
+    let 一時 = テストの一時ディレクトリ::try_new()?;
     let リポジトリ = リポジトリの中の木を組み立てる();
     let 読み手 = リポジトリの中のソースの読み手::new(&リポジトリ);
     let mut クレート一覧 = Vec::new();

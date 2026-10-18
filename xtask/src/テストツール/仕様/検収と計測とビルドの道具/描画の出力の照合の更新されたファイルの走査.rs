@@ -8,11 +8,11 @@ use blitz_file::{ディレクトリ名, ファイル名, 相対ディレクト�
 
 use crate::描画の出力の照合::更新されたファイルの走査::更新されたファイルの走査;
 use crate::描画の出力の照合::走査の範囲def::走査の範囲;
-use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 
 #[test]
 fn 更新されたファイルの走査は生の画素と数値の表の拡張子のファイルだけを対象にし対象外のファイルと基準の表の置き場とcargoの中間データの下は辿らない() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::try_new()?;
+    let 一時 = テストの一時ディレクトリ::try_new()?;
     let 範囲 = 走査の範囲::from木の根(一時.ディレクトリ().clone());
     let 対象の名前 = ["a.raw", "b.size", "c.hdr32", "d.depth32", "e.bin", "f.tsv", "g.csv", "h.txt"];
     for 名前 in 対象の名前.into_iter().chain(["絵.png", "data.json", "no_extension"]) {

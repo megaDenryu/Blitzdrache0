@@ -5,7 +5,7 @@
 use std::path::Path;
 
 use super::violation::違反;
-use super::試験のファイル::パスがテストまたは例か;
+use super::テストのファイル::パスがテストまたは例か;
 
 const 検出パターン一覧: [&str; 3] = [concat!("allow(clippy::unwrap_us", "ed"), concat!("allow(clippy::expect_us", "ed"), concat!("allow(clippy::as_conversio", "ns")];
 

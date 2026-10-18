@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use super::クレートの名前def::クレートの名前;
 use crate::conform::violation::違反;
 use crate::conform::原文の字句解析::{字句の区分, 字句へ分ける};
-use crate::conform::試験のファイル::回帰テストの置き場の下か;
+use crate::conform::テストのファイル::回帰テストの置き場の下か;
 
 const テストの属性の書き出し一覧: [&str; 2] = ["#[test]", "#[tokio::test"];
 const 足場テストのファイル名の末尾: &str = "足場tests";

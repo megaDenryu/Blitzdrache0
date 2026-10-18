@@ -43,7 +43,7 @@ impl ワークスペースのクレート名Set {
         self.0.contains(名前)
     }
 
-    /// 試験が、ディスクを読まずに一覧を用意するための作り方。
+    /// テストが、ディスクを読まずに一覧を用意するための作り方。
     #[cfg(test)]
     pub(crate) fn from名前(名前の一覧: &[&'static str]) -> Self {
         Self(名前の一覧.iter().copied().map(パッケージ名::from定数).collect())

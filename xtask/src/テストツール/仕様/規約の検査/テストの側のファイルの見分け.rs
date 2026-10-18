@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use crate::conform::試験のファイル::{回帰テストの置き場の下か, 試験のためのファイルか};
+use crate::conform::テストのファイル::{回帰テストの置き場の下か, テストのためのファイルか};
 
 #[test]
 fn クレートのsrc直下のテストツールの種類の下と宣言のファイルだけが回帰テストの置き場でありテストの側として検査から外れる() {
@@ -13,7 +13,7 @@ fn クレートのsrc直下のテストツールの種類の下と宣言のフ�
         "crates/blitz_sim/src/テストツール.rs",
         "xtask/src/テストツール/仕様/テストの側のファイルの見分け.rs",
     ] {
-        assert!(回帰テストの置き場の下か(Path::new(パス)) && 試験のためのファイルか(Path::new(パス)), "{パス}");
+        assert!(回帰テストの置き場の下か(Path::new(パス)) && テストのためのファイルか(Path::new(パス)), "{パス}");
     }
     for パス in [
         "crates/blitz_sim/src/テストツールの置き場.rs",
@@ -29,14 +29,14 @@ fn クレートのsrc直下のテストツールの種類の下と宣言のフ�
 
 #[test]
 fn テストのファイルの名前の形を見分け英語の語の末尾がtestsになるだけの名前と型の定義のファイルはテストとみなさない() {
-    assert!(試験のためのファイルか(Path::new("xtask/src/conform/親の型を丸ごと受け取る自由関数/親の型を丸ごと受け取る自由関数tests.rs")));
-    assert!(試験のためのファイルか(Path::new("crates/blitz_render/src/renderer/origin_tests.rs")));
-    assert!(試験のためのファイルか(Path::new("xtask/src/設計関係のモデル/設計関係の抽出/表記が名指す型tests.rs")));
-    assert!(試験のためのファイルか(Path::new("crates/editor_server/tests/common/mod.rs")));
-    assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/input/カメラの操作意図tests.rs")));
-    assert!(試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物test準備.rs")));
-    assert!(試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/登録した道具listtests.rs")));
-    assert!(!試験のためのファイルか(Path::new("crates/blitz_editor/src/道具の層/playlisttests.rs")));
-    assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app.rs")));
-    assert!(!試験のためのファイルか(Path::new("crates/blitz_app/src/app/建物def.rs")));
+    assert!(テストのためのファイルか(Path::new("xtask/src/conform/親の型を丸ごと受け取る自由関数/親の型を丸ごと受け取る自由関数tests.rs")));
+    assert!(テストのためのファイルか(Path::new("crates/blitz_render/src/renderer/origin_tests.rs")));
+    assert!(テストのためのファイルか(Path::new("xtask/src/設計関係のモデル/設計関係の抽出/表記が名指す型tests.rs")));
+    assert!(テストのためのファイルか(Path::new("crates/editor_server/tests/common/mod.rs")));
+    assert!(テストのためのファイルか(Path::new("crates/blitz_app/src/input/カメラの操作意図tests.rs")));
+    assert!(テストのためのファイルか(Path::new("crates/blitz_app/src/app/建物test準備.rs")));
+    assert!(テストのためのファイルか(Path::new("crates/blitz_editor/src/道具の層/登録した道具listtests.rs")));
+    assert!(!テストのためのファイルか(Path::new("crates/blitz_editor/src/道具の層/playlisttests.rs")));
+    assert!(!テストのためのファイルか(Path::new("crates/blitz_app/src/app.rs")));
+    assert!(!テストのためのファイルか(Path::new("crates/blitz_app/src/app/建物def.rs")));
 }

@@ -9,11 +9,11 @@ use blitz_file::{ファイルの開き方, ファイル名, 相対ディレク�
 
 use crate::描画の出力の照合::更新されたファイルの走査::更新されたファイルの走査;
 use crate::描画の出力の照合::走査の範囲def::走査の範囲;
-use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 
 #[test]
 fn 更新されたファイルの走査は起点より古いファイルを外し起点と同じ時刻のファイルは含める() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::try_new()?;
+    let 一時 = テストの一時ディレクトリ::try_new()?;
     let 範囲 = 走査の範囲::from木の根(一時.ディレクトリ().clone());
     let 起点 = SystemTime::UNIX_EPOCH + Duration::from_secs(120);
     for (名前, 時刻) in [("old.raw", 起点 - Duration::from_secs(60)), ("same.raw", 起点), ("new.raw", 起点 + Duration::from_secs(60))] {

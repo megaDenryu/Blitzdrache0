@@ -3,10 +3,10 @@
 
 use std::path::Path;
 
-use crate::conform::試験のディレクトリのレイアウト::{試験の直置きか, 試験ファイルの直置きを検査する};
+use crate::conform::テストのディレクトリのレイアウト::{テストの直置きか, テストファイルの直置きを検査する};
 
 #[test]
 fn クレートのtests直下にrsファイルを置くと違反になる() {
-    assert!(試験の直置きか(Path::new("crates/editor_server/tests/music_routes.rs")));
-    assert_eq!(試験ファイルの直置きを検査する(Path::new("crates/editor_server/tests/music_routes.rs")).len(), 1);
+    assert!(テストの直置きか(Path::new("crates/editor_server/tests/music_routes.rs")));
+    assert_eq!(テストファイルの直置きを検査する(Path::new("crates/editor_server/tests/music_routes.rs")).len(), 1);
 }

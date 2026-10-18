@@ -45,24 +45,24 @@ fn 日本語の名前にtestsを付けたか(拡張子を除いた名前: &str) 
     役割の語を除いた前.chars().last().is_some_and(|文字| !文字.is_ascii() || 文字.is_ascii_digit())
 }
 
-fn 試験のファイル名か(名前: &str) -> bool {
+fn テストのファイル名か(名前: &str) -> bool {
     let 末尾でテストか = テストのファイル名の末尾一覧.iter().any(|末尾| 名前.ends_with(末尾));
     末尾でテストか || 名前.strip_suffix(".rs").is_some_and(日本語の名前にtestsを付けたか)
 }
 
 /// テストだけを収めたディレクトリの名前か。`tests`と、英語の名前の`〜_tests`と、日本語の名前に`tests`を付けた`〜tests`(`建物tests`)をテストのディレクトリとみなし、英語の語の末尾が`tests`になる名前(`contests`)はみなさない。
-pub fn 試験のディレクトリ名か(名前: &str) -> bool {
+pub fn テストのディレクトリ名か(名前: &str) -> bool {
     名前 == "tests" || 名前.ends_with("_tests") || 日本語の名前にtestsを付けたか(名前)
 }
 
 /// パスがテストと例のためのファイルか。`tests`・`examples`のディレクトリの下と、テストのファイル名と、回帰テストの置き場の下をみなす。
 pub fn パスがテストまたは例か(パス: &Path) -> bool {
     let ディレクトリで許容されるか = パス.components().any(|部品| matches!(部品, Component::Normal(名前) if 名前 == "tests" || 名前 == "examples"));
-    let ファイル名で許容されるか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(試験のファイル名か);
+    let ファイル名で許容されるか = パス.file_name().and_then(|名前| 名前.to_str()).is_some_and(テストのファイル名か);
     ディレクトリで許容されるか || ファイル名で許容されるか || 回帰テストの置き場の下か(パス)
 }
 
 /// テストのディレクトリ(`tests`・`examples`・回帰テストの置き場の`テストツール`)の下のファイルと`テストツール.rs`と`_tests.rs`と`〜の試験.rs`と`〜tests.rs`と`〜test準備.rs`に加えて、モジュールのテストだけを収めた`tests.rs`もテストのためのファイルとみなす。
-pub fn 試験のためのファイルか(パス: &Path) -> bool {
+pub fn テストのためのファイルか(パス: &Path) -> bool {
     パスがテストまたは例か(パス) || パス.file_name().is_some_and(|名前| 名前 == "tests.rs")
 }

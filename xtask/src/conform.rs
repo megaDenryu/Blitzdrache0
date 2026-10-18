@@ -111,10 +111,10 @@ mod 規約の検査の入口;
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
 #[path = "conform/設計オントロジーの規約検査.rs"]
 pub(crate) mod 設計オントロジーの規約検査;
-#[path = "conform/試験のディレクトリのレイアウト.rs"]
-pub(crate) mod 試験のディレクトリのレイアウト;
-#[path = "conform/試験のファイル.rs"]
-pub(crate) mod 試験のファイル;
+#[path = "conform/テストのディレクトリのレイアウト.rs"]
+pub(crate) mod テストのディレクトリのレイアウト;
+#[path = "conform/テストのファイル.rs"]
+pub(crate) mod テストのファイル;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
 #[path = "conform/足場テストの検査.rs"]

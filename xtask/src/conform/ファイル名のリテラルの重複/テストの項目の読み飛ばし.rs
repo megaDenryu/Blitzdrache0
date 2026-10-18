@@ -8,14 +8,14 @@
 
 use crate::conform::原文の字句解析::コードだけの行一覧;
 
-const 試験の属性: &str = "#[cfg(test)]";
+const テストの属性: &str = "#[cfg(test)]";
 
-pub(super) fn 試験の項目の行範囲一覧(内容: &str) -> Vec<(usize, usize)> {
+pub(super) fn テストの項目の行範囲一覧(内容: &str) -> Vec<(usize, usize)> {
     let コード行一覧 = コードだけの行一覧(内容);
     let mut 範囲一覧: Vec<(usize, usize)> = Vec::new();
     for (添字, 行) in コード行一覧.iter().enumerate() {
         let 行番号 = 添字 + 1;
-        if !行.contains(試験の属性) || 範囲一覧.last().is_some_and(|(_, 終わり)| 行番号 <= *終わり) {
+        if !行.contains(テストの属性) || 範囲一覧.last().is_some_and(|(_, 終わり)| 行番号 <= *終わり) {
             continue;
         }
         範囲一覧.push((行番号, find項目の終わりの行(&コード行一覧, 添字)));
