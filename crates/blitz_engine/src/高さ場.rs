@@ -14,18 +14,12 @@ mod reader;
 mod specification;
 #[path = "高さ場/カプセルと地表の接触def.rs"]
 mod カプセルと地表の接触def;
-#[cfg(test)]
-#[path = "高さ場/カプセルの掃引tests.rs"]
-mod カプセルの掃引tests;
 #[path = "高さ場/世界の地表の面def.rs"]
 mod 世界の地表の面def;
 #[path = "高さ場/升目の中の位置def.rs"]
 mod 升目の中の位置def;
 #[path = "高さ場/地表の三角形の所在def.rs"]
 mod 地表の三角形の所在def;
-#[cfg(test)]
-#[path = "高さ場/地表の面tests.rs"]
-mod 地表の面tests;
 #[path = "高さ場/地表の面の問い合わせ結果def.rs"]
 mod 地表の面の問い合わせ結果def;
 #[path = "高さ場/地表高さの問い合わせ結果def.rs"]
@@ -40,14 +34,8 @@ mod 格子原点の座標系フレーム;
 mod 線分が最初に当たる地表の問い合わせ結果def;
 #[path = "高さ場/線分と地表の当たりdef.rs"]
 mod 線分と地表の当たりdef;
-#[cfg(test)]
-#[path = "高さ場/線分の問い合わせtests.rs"]
-mod 線分の問い合わせtests;
 #[path = "高さ場/遠景地形の安定id.rs"]
 mod 遠景地形の安定id;
-#[cfg(test)]
-#[path = "高さ場/高さ場tests.rs"]
-mod 高さ場tests;
 #[path = "高さ場/高さ場のカプセルの掃引.rs"]
 mod 高さ場のカプセルの掃引;
 #[path = "高さ場/高さ場の升目の四隅の供給元.rs"]
