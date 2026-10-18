@@ -50,8 +50,8 @@ d の候補は、エディターのときと同じく「テストにする」「
 
 | 単位 | クレート | テストツールの外のテスト | 兵士のモデル | 状態 |
 |---|---|---|---|---|
-| C1 | blitz_math | 58件 | Sonnet 5.5・medium | 実行中 |
-| C2 | blitz_collision | 73件 | Codex(gpt-6.1-sol) | 実行中 |
+| C1 | blitz_math | 58件 | Sonnet 5.5・medium | 完了(ecbfcdfe9。検収で3回差し戻した。説明書がコードより強い約束を書いた8件・推奨の分け方4件・法則の文の外し2件・文章10件) |
+| C2 | blitz_collision | 73件 | Codex(gpt-6.1-sol・high)。直しは Sonnet 5.5・medium | 完了(検収で2回差し戻した。説明書がコードより強い約束を書いた8件・外から呼ばれていない入口の扱い・受入の反証28件の扱い・文章10件。直しは Codex の利用の上限のため Sonnet へ替えた) |
 | C3 | blitz_sim | 209件 | 未定 | 未着手(形の確認の後) |
 | C4 | blitz_engine | 337件 | 未定 | 未着手(形の確認の後) |
 | C5 | blitz_asset_compiler | 112件 | 未定 | 未着手(形の確認の後) |
@@ -68,18 +68,22 @@ C1 と C2 は互いに触るファイルが重ならないので並列に進め�
 
 | 単位 | 受け持つもの | 法則と契約のテスト | 段階Aのモデル | 状態 |
 |---|---|---|---|---|
-| B1 | blitz_math | 44件 | Codex(gpt-6.1-sol・high) | 未着手 |
-| B2 | blitz_editor | 50件 | Sonnet 5.5・medium | 未着手 |
-| B3 | blitz_collision の法則の前半 | 約90件 | 未定 | 未着手 |
-| B4 | blitz_collision の法則の後半 | 約90件 | 未定 | 未着手 |
-| B5 | blitz_engine の法則の前半 | 約65件 | 未定 | 未着手 |
-| B6 | blitz_engine の法則の後半と契約 | 約78件 | 未定 | 未着手 |
-| B7 | blitz_asset_compiler・blitz_chunk_editing_core | 103件 | 未定 | 未着手 |
-| B8 | blitz_chunk_editing_view・blitz_app | 111件 | 未定 | 未着手 |
-| B9 | blitz_render の法則の前半 | 約84件 | 未定 | 未着手 |
-| B10 | blitz_render の法則の後半 | 約84件 | 未定 | 未着手 |
-| B11 | blitz_render の契約と、往復の許容差 | 83件 | 未定 | 未着手 |
-| B12 | blitz_sim・blitz_terrain_bake・blitz_assembly | 41件 | 未定 | 未着手 |
-| B13 | blitz_editor_core・blitz_editor_view・editor_server・blitz_file・blitz_ecs・blitz_scene_conversion・blitz_display・xtask | 約108件 | 未定 | 未着手 |
+| B1 | blitz_math | 44件 | Codex(gpt-6.1-sol・high)→Opus 5.5・medium | 段階A 完了(977ce5282。法則44件→65件。2つの法則をつないだテストを分けて22件増えた)。計測中 |
+| B2 | blitz_editor | 50件 | Sonnet 5.5・medium | 段階A・段階B 完了。検収(回帰テスト・総合・命名)の指摘を直し中(Sonnet 5.5) |
+| B3 | blitz_collision の法則の前半 | 約90件 | Opus 5.5・medium | 段階A 実行中 |
+| B4 | blitz_collision の法則の後半 | 約90件 | Codex(gpt-6.1-sol・high)→Sonnet 5.5・medium | Codex が書き始める前に利用の上限で止まり、Sonnet 5.5 で段階A 実行中 |
+| B5 | blitz_engine の法則の前半 | 約65件 | Opus 5.5・medium | 段階A 実行中 |
+| B6 | blitz_engine の法則の後半と契約 | 約78件 | Sonnet 5.5・medium | 段階A 完了(1cb9f0ff5。法則58件→53件・契約22件→20件)。B5 を待って計測 |
+| B7 | blitz_asset_compiler・blitz_chunk_editing_core | 103件 | Opus 5.5・medium | 段階A 実行中 |
+| B8 | blitz_chunk_editing_view・blitz_app | 111件 | Sonnet 5.5・medium | 段階A 実行中 |
+| B9 | blitz_render の法則の前半 | 約84件 | Opus 5.5・medium | 段階A 実行中 |
+| B10 | blitz_render の法則の後半 | 約84件 | Sonnet 5.5・medium | 段階A 実行中 |
+| B11 | blitz_render の契約と、往復の許容差 | 83件 | Opus 5.5・medium | 段階A 実行中 |
+| B12 | blitz_sim・blitz_terrain_bake・blitz_assembly | 41件 | Codex→Sonnet 5.5・medium | Codex は利用の上限で始められず、Sonnet 5.5 で段階A 実行中 |
+| B13 | blitz_editor_core・blitz_editor_view・editor_server・blitz_file・blitz_ecs・blitz_scene_conversion・blitz_display・xtask | 約108件 | Sonnet 5.5・medium | 段階A 完了(6180d5657)。検証が通った。段階B(足場テストを消し、残った表を直す)を B2 の直しと同じ兵士が実行中 |
 
 B1 から B13 は互いに触るファイルが重ならないので、どの組も並列にできる。
+
+2026-10-19 の 0時半に、Codex が利用の上限に達した(戻るのは 4時50分)。上限の間は Claude の兵士だけで回し、Opus 5.5 と Sonnet 5.5 を交互にする。区分2も計測の足場テストで測るため、Sonnet 5.5 が導いた上限の誤りは計測で見つかる。
+
+許容差の決まりは、作業の途中で2回足された。1回目は見本の単位 B2 の検収からで、非数を素通りさせない失敗の条件・共有する定数を比較ごとに分けること・上下限へ収める比較・例外の決まりの書き場所などである(共通の命令に写した)。2回目は将軍の決定で、許容差の上限を回帰テストが通す境界の入力の型の精度から導き、測った値の4倍は導けないときだけにする(CLAUDE.md bb9eb695a)。単精度の境界では、式の各演算を単精度と置いて上限を導く。
