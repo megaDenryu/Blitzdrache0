@@ -12,6 +12,6 @@ pub(super) fn 単精度へ狭める(値: f64) -> f32 {
     DVec3::splat(値).as_vec3().x
 }
 
-pub(crate) fn 整数を単精度へ狭める(値: u32) -> f32 {
+pub(super) fn 整数を単精度へ狭める(値: u32) -> f32 {
     単精度へ狭める(f64::from(値))
 }
