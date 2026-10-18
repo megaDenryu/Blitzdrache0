@@ -51,24 +51,10 @@ mod tests {
     use super::波括弧の中の取り込み先;
 
     #[test]
-    fn 生成物を取り込む形から表記を読む() {
-        let 原文 = "#[allow(non_snake_case)]\npub mod 経路網 {\n    include!(\"generated/経路網.rs\");\n}\n";
-        assert_eq!(波括弧の中の取り込み先(原文, 2), Some("generated/経路網.rs".to_string()));
-        assert_eq!(波括弧の中の取り込み先("mod 網 { include!(\"generated/網.rs\"); }\n", 1), Some("generated/網.rs".to_string()));
-    }
-
-    #[test]
     fn 本体に手書きのコードが混ざれば取り込みと認めない() {
         let 原文 = "pub mod 経路網 {\n    include!(\"generated/経路網.rs\");\n    pub struct 手書き;\n}\n";
         assert_eq!(波括弧の中の取り込み先(原文, 1), None);
         assert_eq!(波括弧の中の取り込み先("mod 網 { include!(\"a.rs\"); include!(\"b.rs\"); }\n", 1), None);
         assert_eq!(波括弧の中の取り込み先("mod 網 { fn 何か() {} }\n", 1), None);
-    }
-
-    #[test]
-    fn 閉じない本体と宣言でない行は読まない() {
-        assert_eq!(波括弧の中の取り込み先("mod 網 {\n    include!(\"a.rs\");\n", 1), None);
-        assert_eq!(波括弧の中の取り込み先("mod 網;\n", 1), None);
-        assert_eq!(波括弧の中の取り込み先("mod 網;\n", 0), None);
     }
 }

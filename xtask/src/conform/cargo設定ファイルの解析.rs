@@ -57,38 +57,3 @@ pub fn 依存名一覧を取り出す(内容: &str) -> Vec<String> {
     }
     依存名一覧
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn パッケージ名を読み取る() {
-        let 内容 = "[package]\nname = \"blitz_math\"\nedition = \"2024\"\n";
-        assert_eq!(クレート名を取り出す(内容), Some("blitz_math".to_string()));
-    }
-
-    #[test]
-    fn 依存節のキーだけ読み取る() {
-        let 内容 = "[package]\nname = \"x\"\n[dependencies]\nglam = { workspace = true }\nthiserror = \"2\"\n";
-        assert_eq!(依存名一覧を取り出す(内容), vec!["glam".to_string(), "thiserror".to_string()]);
-    }
-
-    #[test]
-    fn 対象を絞った依存節のキーも読み取る() {
-        let 内容 = "[dependencies]\nctrlc = \"3\"\n[target.'cfg(windows)'.dependencies]\nwin32job = { workspace = true }\n";
-        assert_eq!(依存名一覧を取り出す(内容), vec!["ctrlc".to_string(), "win32job".to_string()]);
-    }
-
-    #[test]
-    fn 開発用の依存節は数えない() {
-        let 内容 = "[dependencies]\nctrlc = \"3\"\n[dev-dependencies]\nrusty_fork = \"0.3\"\n";
-        assert_eq!(依存名一覧を取り出す(内容), vec!["ctrlc".to_string()]);
-    }
-
-    #[test]
-    fn 依存が空でも空一覧() {
-        assert!(依存名一覧を取り出す("[package]\nname = \"xtask\"\n[dependencies]\n").is_empty());
-    }
-}

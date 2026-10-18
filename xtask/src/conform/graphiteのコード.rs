@@ -21,9 +21,6 @@ mod 対象外にした生成物の報告;
 mod 手書きの宣言;
 #[path = "graphiteのコード/生成物の一覧.rs"]
 mod 生成物の一覧;
-#[cfg(test)]
-#[path = "graphiteのコード/生成物の一覧tests.rs"]
-mod 生成物の一覧tests;
 #[path = "graphiteのコード/生成物の取り込み.rs"]
 mod 生成物の取り込み;
 #[path = "graphiteのコード/生成物の見出し.rs"]

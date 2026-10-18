@@ -9,7 +9,7 @@
 //! 判定は`原文の字句解析`の`コードだけの行一覧`(行番号に対応する、コード以外を落とした行の列)を在るべき文字列と在ってはならない文字列の両方で共用する。
 
 #[path = "シェーダーの形/table.rs"]
-mod table;
+pub(crate) mod table;
 
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use std::path::{Path, PathBuf};
@@ -27,7 +27,7 @@ pub fn try_全シェーダーの原文の形を検査する(読み手: &リポ�
     Ok(違反一覧)
 }
 
-fn ファイル1つを検査する(契約: &table::原文の形の契約, 内容: &str) -> Vec<違反> {
+pub(crate) fn ファイル1つを検査する(契約: &table::原文の形の契約, 内容: &str) -> Vec<違反> {
     let コード行一覧 = コードだけの行一覧(内容);
     let mut 違反一覧 = Vec::new();
     for 文字列 in 契約.在るべき文字列一覧 {
@@ -43,43 +43,4 @@ fn ファイル1つを検査する(契約: &table::原文の形の契約, 内容
         }
     }
     違反一覧
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const 契約: table::原文の形の契約 = table::原文の形の契約 {
-        パス: "shaders/検査.slang",
-        在るべき文字列一覧: &["float v = wrap(a);"],
-        在ってはならない文字列一覧: &["if (abs(v) > pi)"],
-        守るもの: "検査",
-    };
-
-    #[test]
-    fn 在るべき文字列がコードの行に在り在ってはならない文字列が無ければ違反にしない() {
-        assert!(ファイル1つを検査する(&契約, "// if (abs(v) > pi) は書かない\n    float v = wrap(a);\n").is_empty());
-    }
-
-    #[test]
-    fn 在るべき文字列がコメントにしか無ければ違反にする() {
-        assert_eq!(ファイル1つを検査する(&契約, "// float v = wrap(a);\n    float v = a;\n").len(), 1);
-    }
-
-    #[test]
-    fn 在ってはならない文字列を書き戻した行を違反にする() {
-        let 違反一覧 = ファイル1つを検査する(&契約, "    float v = wrap(a);\n    if (abs(v) > pi)\n");
-        assert_eq!(違反一覧.len(), 1);
-        assert_eq!(違反一覧[0].行番号, Some(2));
-    }
-
-    #[test]
-    fn 在るべき文字列が行末コメントにしか無ければ違反にする() {
-        assert_eq!(ファイル1つを検査する(&契約, "    float v = a; // float v = wrap(a);\n").len(), 1);
-    }
-
-    #[test]
-    fn 在るべき文字列がブロックコメントにしか無ければ違反にする() {
-        assert_eq!(ファイル1つを検査する(&契約, "    /* float v = wrap(a); */\n    float v = a;\n").len(), 1);
-    }
 }

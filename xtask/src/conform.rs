@@ -4,9 +4,9 @@
 #[path = "conform/cargo設定ファイルの解析.rs"]
 pub(crate) mod cargo設定ファイルの解析;
 #[path = "conform/drop実装.rs"]
-mod drop実装;
+pub(crate) mod drop実装;
 #[path = "conform/ecsの抽象名.rs"]
-mod ecsの抽象名;
+pub(crate) mod ecsの抽象名;
 #[path = "conform/error.rs"]
 pub(crate) mod error;
 #[path = "conform/graphiteのコード.rs"]
@@ -16,7 +16,7 @@ mod report;
 #[path = "conform/split_debt.rs"]
 mod split_debt;
 #[path = "conform/two_tier_fold_boundary.rs"]
-mod two_tier_fold_boundary;
+pub(crate) mod two_tier_fold_boundary;
 #[path = "conform/violation.rs"]
 mod violation;
 #[path = "conform/warning.rs"]
@@ -30,7 +30,7 @@ mod クレート依存の一覧def;
 #[path = "conform/シェーダーの定数.rs"]
 mod シェーダーの定数;
 #[path = "conform/シェーダーの形.rs"]
-mod シェーダーの形;
+pub(crate) mod シェーダーの形;
 #[path = "conform/シェーダーの束縛.rs"]
 mod シェーダーの束縛;
 #[path = "conform/シェーダー定数の別名.rs"]

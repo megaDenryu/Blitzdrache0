@@ -27,27 +27,3 @@ pub fn 個体群の基盤の抽象名を検査する(パス: &Path, 内容: &str
         .map(|(添字, 抽象名)| 違反::行単位(パス.to_path_buf(), 添字 + 1, format!("個体群の基盤で一般的なECSの抽象名({抽象名})を使っている(日本語の名前へ替える)")))
         .collect()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 個体群の基盤の抽象名だけを違反にする() {
-        let 原文 = concat!("pub struct Wor", "ld;\n");
-        assert_eq!(個体群の基盤の抽象名を検査する(Path::new("crates/blitz_ecs/src/lib.rs"), 原文).len(), 1);
-        assert!(個体群の基盤の抽象名を検査する(Path::new("crates/blitz_app/src/世界実行def/個体の識別子.rs"), 原文).is_empty());
-    }
-
-    #[test]
-    fn コメントの中の抽象名も違反にする() {
-        let 原文 = concat!("// Compo", "nent を持つ\nlet a = 1;\n");
-        assert_eq!(個体群の基盤の抽象名を検査する(Path::new("crates/blitz_ecs/src/storage.rs"), 原文).len(), 1);
-    }
-
-    #[test]
-    fn 日本語の名前は違反にしない() {
-        let 原文 = "pub struct ゲーム世界の個体群;\n";
-        assert!(個体群の基盤の抽象名を検査する(Path::new("crates/blitz_ecs/src/lib.rs"), 原文).is_empty());
-    }
-}
