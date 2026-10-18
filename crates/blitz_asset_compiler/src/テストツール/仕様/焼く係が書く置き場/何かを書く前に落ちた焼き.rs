@@ -1,6 +1,6 @@
 //! 書き込み前の検査が拒んだ焼きは、前回の正しい焼き上がりを消さず、上書きもしない。
 //!
-//! 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「出力ルート」
+//! 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「1.2 焼く手順と出力」
 #![allow(clippy::unwrap_used)]
 
 use blitz_file::{ディレクトリの中の項目, 絶対ディレクトリパス, 絶対ファイルパス};
