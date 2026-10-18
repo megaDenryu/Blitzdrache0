@@ -7,10 +7,19 @@
 
 use blitz_math::{大域秒, 秒};
 
-use crate::time::{ゲーム時計, 一日の長さ, 世界時刻, 時刻の計算Error, 時計進行状態, 時間倍率};
+use crate::time::{ゲーム時計, 一日の長さ, 一日内時刻, 世界時刻, 時刻の計算Error, 時計進行状態, 時間倍率};
 
 fn 紀元から倍率で進む時計(倍率: f64) -> ゲーム時計 {
     ゲーム時計::new(世界時刻::紀元(), 時間倍率::try_new(倍率).unwrap())
+}
+
+#[test]
+fn 一日内時刻は一日の長さ以上の経過と負の経過を拒み一日の始まりと一日の長さ未満を受け入れる() {
+    let 一日 = 一日の長さ::try_new(秒::new(100.0)).unwrap();
+    assert_eq!(一日内時刻::try_new(秒::new(100.0), 一日), Err(時刻の計算Error::一日内時刻が範囲外));
+    assert_eq!(一日内時刻::try_new(秒::new(-1.0), 一日), Err(時刻の計算Error::一日内時刻が範囲外));
+    assert!(一日内時刻::try_new(秒::new(0.0), 一日).is_ok());
+    assert!(一日内時刻::try_new(秒::new(99.5), 一日).is_ok());
 }
 
 #[test]
