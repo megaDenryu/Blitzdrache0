@@ -4,6 +4,8 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::区画の種類def::区画Kind;
 use super::{動物の区画の読み込みError, 建物の区画の読み込みError, 見下ろし図の下書きの区画の読み込みError};
+use blitz_math::単位の量の生成Error;
+
 use crate::地表材質::層の重みの生成Error;
 use crate::散布の位置の計算::散布の最小間隔の生成Error;
 use crate::道路の形の計算::{散布除外バッファの生成Error, 道路の全幅の生成Error, 道路の制御点の生成Error, 道路の細分割数の生成Error};
@@ -143,6 +145,9 @@ pub enum 世界のファイルの読み込みError {
     /// 動物の区画の中の動物を読めない。
     #[error("{0}")]
     動物の区画が不正(動物の区画の読み込みError),
+    /// 保存の内容の数値が、単位の量として有限でない。
+    #[error("{0}")]
+    単位の量が不正(#[from] 単位の量の生成Error),
 }
 
 impl M不変Data for 世界のファイルの読み込みError {}
