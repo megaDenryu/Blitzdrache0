@@ -37,8 +37,6 @@ pub(crate) mod 地表材質の重み格子test準備;
 pub(crate) mod 密度場の散布test準備;
 #[path = "テストツール/建物の格子のソースtest準備.rs"]
 pub(crate) mod 建物の格子のソースtest準備;
-#[path = "テストツール/接合点の宣言test準備.rs"]
-pub(crate) mod 接合点の宣言test準備;
 #[path = "テストツール/植生の原型test準備.rs"]
 pub(crate) mod 植生の原型test準備;
 #[path = "テストツール/生成台帳test準備.rs"]

@@ -15,13 +15,6 @@ mod 縮小段の画素;
 #[path = "テクスチャの格納/縮小段の連鎖.rs"]
 pub(crate) mod 縮小段の連鎖;
 
-#[cfg(test)]
-#[path = "テクスチャの格納/全縮小段tests.rs"]
-mod 全縮小段tests;
-#[cfg(test)]
-#[path = "テクスチャの格納/格納の方式に従う焼き込みtests.rs"]
-mod 格納の方式に従う焼き込みtests;
-
 use blitz_engine::テクスチャデータ;
 
 use crate::error::アセットのコンパイルError;

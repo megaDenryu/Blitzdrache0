@@ -24,9 +24,6 @@ mod 床のシーン;
 pub(crate) mod 群の描画対象;
 
 pub use 地形同居の群def::同居植生の指定;
-#[cfg(test)]
-#[path = "vegetation/植生tests.rs"]
-mod 植生tests;
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 

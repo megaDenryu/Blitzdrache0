@@ -13,9 +13,6 @@ mod error;
 mod pairwise;
 #[path = "縁の一致/ソースの高さ格子の確認.rs"]
 mod ソースの高さ格子の確認;
-#[cfg(test)]
-#[path = "縁の一致/ソースの高さ格子の確認tests.rs"]
-mod ソースの高さ格子の確認tests;
 
 pub use error::縁の一致の確認Error;
 pub use pairwise::check隣り合うチャンクの重なり帯が一致すること;

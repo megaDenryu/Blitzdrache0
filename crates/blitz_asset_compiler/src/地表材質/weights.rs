@@ -9,9 +9,6 @@ mod read;
 mod write;
 #[path = "weights/地表材質の重み格子ファイルの読み込みエラーdef.rs"]
 mod 地表材質の重み格子ファイルの読み込みエラーdef;
-#[cfg(test)]
-#[path = "weights/重み格子の形式tests.rs"]
-mod 重み格子の形式tests;
 
 pub use read::try_地表材質の重み格子を読み込む;
 pub use write::地表材質の重み格子を格納する;

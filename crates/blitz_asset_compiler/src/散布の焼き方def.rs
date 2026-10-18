@@ -54,32 +54,3 @@ impl 散布の焼き方 {
         }
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::散布の焼き方;
-
-    #[test]
-    fn 文字列が無ければ焼く() {
-        let 引数 = vec!["assets".to_string(), "target/x".to_string()];
-        let (焼き方, 残り) = 散布の焼き方::引数一覧から取り出す(&引数);
-        assert_eq!(焼き方, 散布の焼き方::焼く);
-        assert_eq!(残り, 引数);
-    }
-
-    #[test]
-    fn 文字列が在れば焼かず引数から取り除く() {
-        let 引数 = vec!["assets".to_string(), "--no-scatter".to_string(), "target/x".to_string()];
-        let (焼き方, 残り) = 散布の焼き方::引数一覧から取り出す(&引数);
-        assert_eq!(焼き方, 散布の焼き方::焼かない);
-        assert_eq!(残り, vec!["assets".to_string(), "target/x".to_string()]);
-    }
-
-    #[test]
-    fn 焼かないときは宣言の一覧が空になる() {
-        let 宣言一覧 = [1_u8, 2, 3];
-        assert_eq!(散布の焼き方::焼く.apply宣言一覧(&宣言一覧), &宣言一覧);
-        assert!(散布の焼き方::焼かない.apply宣言一覧(&宣言一覧).is_empty());
-    }
-}

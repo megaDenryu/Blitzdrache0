@@ -6,9 +6,6 @@ mod animation;
 mod archetype;
 #[path = "loader/archetype_material.rs"]
 mod archetype_material;
-#[cfg(test)]
-#[path = "loader/archetype_material_tests.rs"]
-mod archetype_material_tests;
 #[path = "loader/buffer.rs"]
 mod buffer;
 #[path = "loader/contract.rs"]

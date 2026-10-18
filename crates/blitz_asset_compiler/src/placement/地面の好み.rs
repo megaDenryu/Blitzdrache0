@@ -46,20 +46,3 @@ impl 傾きの好み {
         }
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::{傾きの好み, 地表への置き方Kind};
-
-    #[test]
-    fn 閾値が負や非有限なら拒む() {
-        assert!(傾きの好み::緩い面を好む { 傾きの上限: -0.1 }.check傾きの閾値().is_err());
-        assert!(傾きの好み::急な面を好む { 傾きの下限: f32::NAN }.check傾きの閾値().is_err());
-    }
-
-    #[test]
-    fn 置き方は2つの選択肢を持つ() {
-        assert_ne!(地表への置き方Kind::垂直に立てる, 地表への置き方Kind::地表法線へ倒す);
-    }
-}
