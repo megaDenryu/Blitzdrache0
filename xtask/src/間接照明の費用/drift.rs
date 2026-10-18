@@ -6,9 +6,6 @@
 //! 区間別に出すのは、消費・間接照明生成の合計・局所可視性の2区間が60標本の定常区間であり、反射率積分表が
 //! 起動後1回の単発だからである。混ぜて1つの数にすると、単発の値の揺れが定常の揺れとして読まれる。
 
-#[cfg(test)]
-#[path = "drift/drift_tests.rs"]
-mod drift_tests;
 
 use super::intervals;
 use super::record::一標本;

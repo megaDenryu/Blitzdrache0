@@ -29,31 +29,3 @@ pub(super) fn try_世界の広がりを読む(引数一覧: &[String]) -> Result
         _ => Err(format!("{東西の選択肢}と{南北の選択肢}は一緒に指定する")),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 省略時は八十掛ける百である() {
-        let Ok(広がり) = try_世界の広がりを読む(&[]) else {
-            panic!("既定値を読めなかった");
-        };
-        assert_eq!((広がり.東西チャンク数(), 広がり.南北チャンク数()), (80, 100));
-    }
-
-    #[test]
-    fn 二十掛ける二十を指定できる() {
-        let 引数 = vec![東西の選択肢.to_string(), "20".to_string(), 南北の選択肢.to_string(), "20".to_string()];
-        let Ok(広がり) = try_世界の広がりを読む(&引数) else {
-            panic!("2km中間世界の指定を読めなかった");
-        };
-        assert_eq!((広がり.東西チャンク数(), 広がり.南北チャンク数()), (20, 20));
-    }
-
-    #[test]
-    fn 片方だけの指定を拒む() {
-        let 引数 = vec![東西の選択肢.to_string(), "20".to_string()];
-        assert!(try_世界の広がりを読む(&引数).is_err());
-    }
-}

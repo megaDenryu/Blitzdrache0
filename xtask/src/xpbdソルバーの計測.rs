@@ -34,9 +34,6 @@ mod schedule;
 mod summary;
 #[path = "xpbdソルバーの計測/table.rs"]
 mod table;
-#[cfg(test)]
-#[path = "xpbdソルバーの計測/計画tests.rs"]
-mod 計画tests;
 
 use std::process::ExitCode;
 

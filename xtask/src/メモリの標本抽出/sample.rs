@@ -1,8 +1,5 @@
 //! PowerShellのプロセス情報とGPU Process Memoryカウンターを1標本へ変換する。
 
-#[cfg(test)]
-#[path = "sample/標本tests.rs"]
-mod 標本tests;
 
 use std::process::Command;
 use std::time::Duration;

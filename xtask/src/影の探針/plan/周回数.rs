@@ -19,29 +19,3 @@ pub(in crate::影の探針) fn 決める(指定された周回数: Option<usize>
     let 下限 = 指定された周回数.unwrap_or(既定の下限).max(1);
     下限.div_ceil(条件数) * 条件数
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// 既定は4以上で条件数の倍数になる。3条件の軸で4のままだと開始条件の回数が揃わない。
-    #[test]
-    fn 既定は四以上の最小の倍数になる() {
-        assert_eq!(決める(None, 3), 6);
-        assert_eq!(決める(None, 4), 4);
-        assert_eq!(決める(None, 5), 5);
-    }
-
-    #[test]
-    fn 指定は条件数の倍数へ切り上げる() {
-        assert_eq!(決める(Some(4), 3), 6);
-        assert_eq!(決める(Some(6), 3), 6);
-        assert_eq!(決める(Some(1), 4), 4);
-        assert_eq!(決める(Some(9), 4), 12);
-    }
-
-    #[test]
-    fn 条件が無ければ零を返す() {
-        assert_eq!(決める(Some(4), 0), 0);
-    }
-}

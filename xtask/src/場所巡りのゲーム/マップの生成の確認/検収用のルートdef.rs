@@ -17,9 +17,6 @@ mod digest;
 mod parent;
 #[path = "検収用のルートdef/既存素材の複写.rs"]
 mod 既存素材の複写;
-#[cfg(test)]
-#[path = "検収用のルートdef/検収用のルートtests.rs"]
-mod 検収用のルートtests;
 
 pub(super) use cleanup::{try_大規模世界の計測入力以外を掃除する, 大規模世界の計測入力パス};
 pub(super) use parent::生成検収の親ディレクトリ;

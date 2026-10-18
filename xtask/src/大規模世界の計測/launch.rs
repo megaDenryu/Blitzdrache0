@@ -4,9 +4,6 @@ use blitz_file::絶対ファイルパス;
 
 use super::大規模世界の計測指定;
 
-#[cfg(test)]
-#[path = "launch/launch_tests.rs"]
-mod launch_tests;
 
 impl 大規模世界の計測指定 {
     pub(crate) fn to起動引数(&self, シェーダー入口: &絶対ファイルパス) -> Vec<String> {

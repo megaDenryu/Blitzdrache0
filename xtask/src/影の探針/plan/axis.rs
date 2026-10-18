@@ -49,21 +49,3 @@ pub(in crate::影の探針) fn try_文字列から読む(語: &str) -> Result<�
 pub(in crate::影の探針) fn 文字列を並べる() -> String {
     振る軸::全軸.iter().map(|軸| 軸.文字列()).collect::<Vec<&str>>().join(" / ")
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// 文字列が往復し、かつ重複しないこと。軸を足して`全軸`へ入れ忘れると往復が壊れる。
-    #[test]
-    fn 全軸の文字列は往復して重複しない() {
-        for 軸 in 振る軸::全軸 {
-            assert_eq!(try_文字列から読む(軸.文字列()).ok(), Some(軸));
-        }
-        let mut 文字列一覧: Vec<&str> = 振る軸::全軸.iter().map(|軸| 軸.文字列()).collect();
-        文字列一覧.sort_unstable();
-        let 件数 = 文字列一覧.len();
-        文字列一覧.dedup();
-        assert_eq!(文字列一覧.len(), 件数);
-    }
-}

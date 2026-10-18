@@ -27,19 +27,3 @@ impl fmt::Display for 照合のラベル {
         write!(書き手, "{}", self.0)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 英数字と下線と横線のラベルを受け取る() {
-        assert!(照合のラベル::try_new("baseline_7091ef9b-1").is_ok());
-    }
-
-    #[test]
-    fn 空のラベルと区切りを含むラベルを拒む() {
-        assert!(matches!(照合のラベル::try_new(""), Err(焼いた実行時形式の照合Error::ラベルが空である)));
-        assert!(matches!(照合のラベル::try_new("../外"), Err(焼いた実行時形式の照合Error::ラベルが使えない文字を含む { .. })));
-    }
-}

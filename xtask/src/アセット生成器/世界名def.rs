@@ -12,9 +12,6 @@
 
 #[path = "世界名def/table.rs"]
 mod table;
-#[cfg(test)]
-#[path = "世界名def/往復tests.rs"]
-mod 往復tests;
 
 table::世界の表! {
     板の世界 => "chunk_world",

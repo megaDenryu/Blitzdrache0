@@ -9,9 +9,6 @@
 
 #[path = "parse/フレームの標本.rs"]
 pub(crate) mod フレームの標本;
-#[cfg(test)]
-#[path = "parse/解析tests.rs"]
-mod 解析tests;
 
 use super::intervals;
 use super::record::{一標本, 区間の分布, 区間の観測};

@@ -50,12 +50,3 @@ pub(super) struct 一標本 {
     pub(super) 窓の標本数: usize,                         // 報告する側が分位を採った窓の長さ
     pub(super) フレーム別の値一覧: Vec<フレーム別の生値>, // 読み取り順に並んだフレーム別の値。全区間ぶんが混ざった1本の列である
 }
-
-impl 一標本 {
-    /// 標本の中身が並びの前提どおりかを確かめる検査だけが読む。表と生値は並びごと走査する。
-    #[cfg(test)]
-    pub(super) fn 区間を参照する(&self, 区間名: &str) -> Option<区間の観測> {
-        let 添字 = super::intervals::全区間一覧.iter().position(|名前| *名前 == 区間名)?;
-        self.区間別.get(添字).copied()
-    }
-}

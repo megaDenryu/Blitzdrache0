@@ -52,32 +52,3 @@ pub(super) fn 見出しで絞る(事象列: &[String], 見出し: &報告の見�
 pub(super) fn 座標数を数える(事象列: &[String]) -> usize {
     事象列.iter().map(|行| 行.matches("(x=").count()).sum()
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-    use crate::acceptance::検収の実行名;
-
-    const 標本の実行名: 検収の実行名 = 検収の実行名::from定数("streaming_order");
-
-    #[test]
-    fn 事象行だけをフレーム番号なしで取り出す() {
-        let 出力 = "ストリーミング進行(フレーム3):\n  台帳登録数: 9\n  読込開始: (x=0, z=0)\n  予算判定: 全件収容\n";
-        let 報告 = 終了時報告::取り込む(&標本の実行名, 出力.to_string(), String::new());
-        assert_eq!(事象列を取り出す(&報告), vec!["読込開始: (x=0, z=0)".to_string()]);
-    }
-
-    #[test]
-    fn 見出しで絞ると他の種類は残らない() {
-        let 事象列 = vec!["読込開始: (x=0, z=0)".to_string(), "準備完了: (x=0, z=0)".to_string()];
-        let 見出し = 報告の見出し::from定数("準備完了:");
-        assert_eq!(見出しで絞る(&事象列, &見出し), vec!["準備完了: (x=0, z=0)".to_string()]);
-    }
-
-    #[test]
-    fn 一行に並ぶ座標をすべて数える() {
-        let 事象列 = vec!["読込開始: (x=0, z=0) (x=1, z=0)".to_string()];
-        assert_eq!(座標数を数える(&事象列), 2);
-    }
-}

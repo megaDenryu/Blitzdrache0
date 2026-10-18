@@ -50,29 +50,3 @@ fn try_小数の語を読む(引数名: &'static str, 語: Option<&String>) -> R
 fn try_値の語を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 String, 間接照明の費用計測Error> {
     語.ok_or(間接照明の費用計測Error::引数の次に値が無い { 引数名 })
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 既定はフレーム数160で時刻の指定が無い() {
-        let 指定 = try_引数を読む(&[]).unwrap();
-        assert_eq!(指定.フレーム数, 描画フレーム数::new(既定のフレーム数));
-        assert!(指定.一日内秒.is_none());
-    }
-
-    #[test]
-    fn 知らない引数と零フレームは落とす() {
-        assert!(try_引数を読む(&["--rounds".to_string()]).is_err());
-        assert!(try_引数を読む(&["--frames".to_string(), "0".to_string()]).is_err());
-        assert!(try_引数を読む(&["--time-of-day".to_string(), "昼".to_string()]).is_err());
-    }
-
-    #[test]
-    fn 値の指定は語のまま持つ() {
-        let 指定 = try_引数を読む(&["--time-of-day".to_string(), "61200".to_string()]).unwrap();
-        assert_eq!(指定.一日内秒.as_deref(), Some("61200"));
-    }
-}

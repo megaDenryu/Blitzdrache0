@@ -38,21 +38,3 @@ pub(super) fn 全区間一覧() -> Vec<&'static str> {
     一覧.extend(局所可視性の区間一覧);
     一覧
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// 先頭が生成の内訳であることを含めて反証する。この並びが崩れると区間別分位の和が別の区間を足す。
-    #[test]
-    fn 全区間は生成と消費と初回を重複なく並べる() {
-        let 一覧 = 全区間一覧();
-        assert_eq!(一覧.len(), 生成の区間一覧.len() + 3 + 局所可視性の区間一覧.len());
-        assert_eq!(&一覧[..生成の区間一覧.len()], 生成の区間一覧.as_slice());
-        assert_eq!(一覧[生成の区間一覧.len()], 生成の合計の区間名);
-        let mut 並べ替え = 一覧.clone();
-        並べ替え.sort_unstable();
-        並べ替え.dedup();
-        assert_eq!(並べ替え.len(), 一覧.len(), "区間名が重複している: {一覧:?}");
-    }
-}

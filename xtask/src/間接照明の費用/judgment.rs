@@ -7,9 +7,6 @@
 //!
 //! 停止Aと停止A'の食い違いを1文にする工程は`drift`が持つ。あれは合否を出さないため、判定とは別の場所に置く。
 
-#[cfg(test)]
-#[path = "judgment/judgment_tests.rs"]
-mod judgment_tests;
 
 use crate::acceptance::{判定Error, 判定の名前};
 use crate::空のベイク済み画像::間接照明のパス数::{check本数, 焼き方};

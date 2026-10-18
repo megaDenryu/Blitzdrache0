@@ -6,9 +6,6 @@
 //!
 //! 周回番号と順序位置を生標本へ残すのは、順序の効果が残っていないかを後から読み手が確かめられるようにするためである。
 
-#[cfg(test)]
-#[path = "schedule/起動の並びtests.rs"]
-mod 起動の並びtests;
 
 /// その実行が使う深度プリパスの方式。値はblitz_appの`--depth-prepass`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

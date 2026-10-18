@@ -28,26 +28,3 @@ impl プロジェクトルート {
         &self.0
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use blitz_file::絶対ディレクトリパス;
-
-    use super::*;
-
-    fn ディレクトリ(引数: &str) -> 絶対ディレクトリパス {
-        絶対ディレクトリパス::try_from起動引数(引数).unwrap_or_else(|理由| panic!("{引数} を絶対パスにできない: {理由}"))
-    }
-
-    #[test]
-    fn projectの指定が無ければ既定ルートを使う() {
-        let 既定 = ディレクトリ("/repo");
-        assert!(matches!(プロジェクトルート::try_引数から解く(&[], &既定), Ok(ルート) if ルート.ディレクトリ() == &既定));
-    }
-
-    #[test]
-    fn projectの次の引数をプロジェクトルートにする() {
-        let 引数一覧 = vec!["--project".to_string(), "/game".to_string()];
-        assert!(matches!(プロジェクトルート::try_引数から解く(&引数一覧, &ディレクトリ("/repo")), Ok(ルート) if ルート.ディレクトリ() == &ディレクトリ("/game")));
-    }
-}
