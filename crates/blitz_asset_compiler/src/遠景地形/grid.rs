@@ -5,6 +5,7 @@ use blitz_math::メートル;
 
 use super::error::遠景のコンパイルError;
 use super::粗い格子の寸法::{try_to細分数の実数, try_セルの一辺の細分点の数, 粗い格子の刻み幅, 細分数};
+use super::粗い格子点の添字def::粗い格子点の添字;
 
 /// 刻みの一致を確かめるときに見逃す差。格子間隔を単精度で持ったことによる丸めだけを吸収する幅である。
 const 刻みの許容差: f32 = 1.0e-6;
@@ -50,19 +51,19 @@ impl 遠景格子 {
     }
 
     /// 粗い格子の格子点の高さ。粗い格子の頂点は、細かい格子を細分数ごとに間引いた点そのものである。
-    pub(super) fn try_粗い高さ(&self, 東: u32, 南: u32) -> Result<メートル, 遠景のコンパイルError> {
-        let 細東 = 東.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
-        let 細南 = 南.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
+    pub(super) fn try_粗い高さ(&self, 添字: 粗い格子点の添字) -> Result<メートル, 遠景のコンパイルError> {
+        let 細東 = 添字.東添字().checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
+        let 細南 = 添字.南添字().checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         Ok(self.高さ場.try_格子点の高さ(格子点の添字::default().with東添字(細東).with南添字(細南))?)
     }
 
-    pub(super) fn try_頂点添字(&self, 東: u32, 南: u32) -> Result<usize, 遠景のコンパイルError> {
+    pub(super) fn try_頂点添字(&self, 格子点: 粗い格子点の添字) -> Result<usize, 遠景のコンパイルError> {
         let 幅 = self.東セル数 + 1;
-        let 添字 = 南.checked_mul(幅).and_then(|先頭| 先頭.checked_add(東)).ok_or(遠景のコンパイルError::格子添字表現不能)?;
+        let 添字 = 格子点.南添字().checked_mul(幅).and_then(|先頭| 先頭.checked_add(格子点.東添字())).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         usize::try_from(添字).map_err(|_| 遠景のコンパイルError::格子添字表現不能)
     }
 
     pub(super) fn try_頂点数(&self) -> Result<usize, 遠景のコンパイルError> {
-        Ok(self.try_頂点添字(self.東セル数, self.南セル数)? + 1)
+        Ok(self.try_頂点添字(粗い格子点の添字::default().with東添字(self.東セル数).with南添字(self.南セル数))? + 1)
     }
 }

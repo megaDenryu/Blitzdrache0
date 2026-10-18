@@ -8,6 +8,7 @@ use blitz_math::メートル;
 use super::deviation::セルごとの最大正偏差;
 use super::error::遠景のコンパイルError;
 use super::grid::遠景格子;
+use super::粗い格子点の添字def::粗い格子点の添字;
 
 pub(super) struct 頂点ごとの沈み {
     一覧: Vec<メートル>,
@@ -21,8 +22,9 @@ impl 頂点ごとの沈み {
         for 南 in 0..格子.南セル数 {
             for 東 in 0..格子.東セル数 {
                 let 値 = 偏差.try_セルの偏差(セル添字)?;
-                for (頂点東, 頂点南) in [(東, 南), (東 + 1, 南), (東, 南 + 1), (東 + 1, 南 + 1)] {
-                    let 添字 = 格子.try_頂点添字(頂点東, 頂点南)?;
+                let 北西 = 粗い格子点の添字::default().with東添字(東).with南添字(南);
+                for 頂点 in [北西, 北西.with東添字(東 + 1), 北西.with南添字(南 + 1), 北西.with東添字(東 + 1).with南添字(南 + 1)] {
+                    let 添字 = 格子.try_頂点添字(頂点)?;
                     let 場所 = 一覧.get_mut(添字).ok_or(遠景のコンパイルError::格子添字表現不能)?;
                     if 値 > *場所 {
                         *場所 = 値;
@@ -42,9 +44,9 @@ impl 頂点ごとの沈み {
     }
 
     /// 粗い格子の頂点を、その頂点の沈みだけ下げた高さ。
-    pub(super) fn try_沈めた高さ(&self, 格子: &遠景格子, 東: u32, 南: u32) -> Result<メートル, 遠景のコンパイルError> {
-        let 沈み = self.try_頂点の沈み(格子.try_頂点添字(東, 南)?)?;
-        Ok(格子.try_粗い高さ(東, 南)? - 沈み)
+    pub(super) fn try_沈めた高さ(&self, 格子: &遠景格子, 格子点: 粗い格子点の添字) -> Result<メートル, 遠景のコンパイルError> {
+        let 沈み = self.try_頂点の沈み(格子.try_頂点添字(格子点)?)?;
+        Ok(格子.try_粗い高さ(格子点)? - 沈み)
     }
 }
 
