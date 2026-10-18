@@ -24,7 +24,7 @@ pub(super) const 定数一覧: [定数の組; 6] = [
     },
     定数の組 {
         正本パス: "crates/blitz_render/src/atmosphere/integration/多重散乱の等比級数.rs",
-        正本の前置き: "pub(in crate::atmosphere) const 公比の上限: f64 = ",
+        正本の前置き: "pub(crate) const 公比の上限: f64 = ",
         写しパス: "shaders/atmosphere_multiscatter.slang",
         写しの前置き: "static const float multiScatterRatioLimit = ",
     },
