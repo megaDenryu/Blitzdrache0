@@ -11,10 +11,10 @@ use blitz_math::{キログラム, メートル, ワールド, 位置};
 
 use super::pipeline_contact_batch::{find候補対の配置, try_候補対の参加者を組む};
 use super::接触の空間と世界def::接触の空間と世界;
-use super::接触の試験のパイプラインの場面::試験の材質;
 use super::細分の配置::細分の予測の結果;
 use crate::contact::粗い選別::剛体どうしの候補対;
 use crate::contact::衝突の問い合わせの基準原点def::衝突の問い合わせの基準原点;
+use crate::テストツール::接触の試験のパイプラインの場面test準備::試験の材質;
 use crate::剛体の状態と作用::{剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
 fn 高さに置いた配置(高さ: f32) -> 配置 {

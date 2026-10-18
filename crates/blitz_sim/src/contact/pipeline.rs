@@ -64,9 +64,6 @@ mod side_by_side_fixture;
 #[path = "pipeline/side_by_side_rest_tests.rs"]
 mod side_by_side_rest_tests;
 #[cfg(test)]
-#[path = "pipeline/tower_fixture.rs"]
-mod tower_fixture;
-#[cfg(test)]
 #[path = "pipeline/tower_invariance_tests.rs"]
 mod tower_invariance_tests;
 #[cfg(test)]
@@ -78,9 +75,6 @@ mod tower_standing_tests;
 #[cfg(test)]
 #[path = "pipeline/transition_discard_tests.rs"]
 mod transition_discard_tests;
-#[cfg(test)]
-#[path = "pipeline/休止の時間の不変性tests.rs"]
-mod 休止の時間の不変性tests;
 #[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱tests.rs"]
 mod 坂の上の二段の箱tests;
@@ -96,18 +90,6 @@ mod 坂の上の二段の箱の計器;
 #[cfg(test)]
 #[path = "pipeline/基準原点の選択tests.rs"]
 mod 基準原点の選択tests;
-#[cfg(test)]
-#[path = "pipeline/接触の工程tests.rs"]
-mod 接触の工程tests;
-#[cfg(test)]
-#[path = "pipeline/接触の工程test準備.rs"]
-mod 接触の工程test準備;
-#[cfg(test)]
-#[path = "pipeline/接触の試験のパイプラインの場面.rs"]
-mod 接触の試験のパイプラインの場面;
-#[cfg(test)]
-#[path = "pipeline/細分の衝撃tests.rs"]
-mod 細分の衝撃tests;
 
 pub use 剛体の接触の工程def::剛体の接触の一刻みの工程;
 pub use 接触の品質と時間の構成値def::接触の品質と時間の構成値;

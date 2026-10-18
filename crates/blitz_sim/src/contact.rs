@@ -81,9 +81,6 @@ mod 接触点集合test準備;
 mod 接触点集合の占める範囲def;
 #[path = "contact/接触物性def.rs"]
 mod 接触物性def;
-#[cfg(test)]
-#[path = "contact/接触物性test準備.rs"]
-mod 接触物性test準備;
 #[path = "contact/接触物性の上限.rs"]
 mod 接触物性の上限;
 #[path = "contact/接触物性の生成errordef.rs"]
