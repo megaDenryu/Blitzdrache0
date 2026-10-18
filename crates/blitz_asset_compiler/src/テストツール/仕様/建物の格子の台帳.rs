@@ -5,7 +5,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::テストツール::建物の格子のソースtest準備::{calc識別子, 道具が作る初期の格子};
-use crate::{建物の格子の台帳, 建物の格子置き場};
+use crate::{建物の格子のソースエラー, 建物の格子の台帳, 建物の格子置き場};
 
 fn テスト置き場を用意する(名前: &str) -> 建物の格子置き場 {
     let ルート = crate::テストツール::テスト置き場test準備::作り直す(&format!("building_grid_ledger_{名前}"));
@@ -14,6 +14,15 @@ fn テスト置き場を用意する(名前: &str) -> 建物の格子置き場 {
 
 fn 格子を1件置く(置き場: &建物の格子置き場, 文字列: &str) {
     置き場.try_建物定義の格子ファイル(&calc識別子(文字列)).unwrap().try_書き出す(&道具が作る初期の格子(文字列)).unwrap();
+}
+
+#[test]
+fn 格子ファイルを持たない建物のディレクトリは黙って読み飛ばさず型付きエラーで拒む() {
+    let 置き場 = テスト置き場を用意する("directory_without_grid_file");
+    格子を1件置く(&置き場, "grid_house_a");
+    std::fs::create_dir_all(置き場.このディレクトリ().外部の道具へ渡すパス().join("grid_house_typo")).unwrap();
+    let 結果 = 建物の格子の台帳::try_置き場から読む(&置き場);
+    assert!(matches!(結果, Err(建物の格子のソースエラー::格子ファイルを持たない建物のディレクトリ { .. })));
 }
 
 #[test]
