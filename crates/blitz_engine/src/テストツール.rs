@@ -98,3 +98,5 @@ pub(crate) mod 一材質のシーンtest準備;
 pub(crate) mod 二材質のシーンtest準備;
 #[path = "テストツール/読込済みの建物への掃引test準備.rs"]
 pub(crate) mod 読込済みの建物への掃引test準備;
+#[path = "テストツール/静的物理形状への掃引test準備.rs"]
+pub(crate) mod 静的物理形状への掃引test準備;
