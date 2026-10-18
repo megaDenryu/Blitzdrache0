@@ -13,8 +13,8 @@
 
 #[path = "アプリのウインドウdef.rs"]
 pub mod アプリのウインドウdef;
-#[path = "埋め込みシェーダーの組み立てdef.rs"]
-pub mod 埋め込みシェーダーの組み立てdef;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
+#[path = "埋め込みシェーダーの組み立てdef.rs"]
+pub mod 埋め込みシェーダーの組み立てdef;
