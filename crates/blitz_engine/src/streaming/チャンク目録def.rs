@@ -2,7 +2,7 @@
 //! アセットIDからパスを参照する`カタログ`とは別概念であり、目録が座標を解決した後にカタログがパスを解決する2段の関係にある。
 //! 参照: `_doc/設計/チャンクストリーミング.md`「チャンク目録」
 
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 
 use super::{チャンク一辺def::チャンク一辺, チャンク目録の登録errordef::チャンク目録の登録Error};
 use crate::{アセットID, チャンク座標};
@@ -10,13 +10,13 @@ use crate::{アセットID, チャンク座標};
 #[derive(Debug)]
 pub struct チャンク目録 {
     チャンク一辺: チャンク一辺,
-    登録一覧: HashMap<チャンク座標, アセットID>,
+    登録一覧: BTreeMap<チャンク座標, アセットID>,
 }
 
 impl チャンク目録 {
     pub fn from一辺(チャンク一辺: チャンク一辺) -> Self {
         Self {
-            チャンク一辺, 登録一覧: HashMap::new()
+            チャンク一辺, 登録一覧: BTreeMap::new()
         }
     }
 
@@ -46,7 +46,7 @@ impl チャンク目録 {
         self.登録一覧.len()
     }
 
-    /// 永続化と検証のために全登録を列挙する。HashMapの走査順は不定であり、順序が要る側が整列する。
+    /// 永続化と検証のために全登録を、チャンク座標の順序の小さい順に列挙する。
     pub fn iter全登録(&self) -> impl Iterator<Item = (チャンク座標, &アセットID)> {
         self.登録一覧.iter().map(|(チャンク, アセット)| (*チャンク, アセット))
     }

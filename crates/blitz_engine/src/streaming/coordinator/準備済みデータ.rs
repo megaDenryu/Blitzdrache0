@@ -9,10 +9,9 @@ use crate::streaming::{coordinator_error::ストリーミング調停Error, チ�
 use crate::チャンク座標;
 
 impl ストリーミング調停 {
-    /// 台帳が準備済みから外した記録の保管を同じフレームのうちに捨てる。走査順が不定なため座標順へ整列し、報告の順序を再現可能にする。
+    /// 台帳が準備済みから外した記録の保管を同じフレームのうちに捨てる。返す並びは走査順のままであり、報告の整列は`try_一フレーム進める`が全体に対して行う。
     pub(super) fn 不要なcpuデータを捨てる(&mut self) -> Vec<チャンク座標> {
-        let mut 破棄一覧: Vec<_> = self.準備済みシーン.keys().copied().filter(|座標| self.台帳.状態を参照する(*座標) != Some(チャンク状態::準備済み)).collect();
-        破棄一覧.sort_by_key(|座標| 座標.番号を返す());
+        let 破棄一覧: Vec<_> = self.準備済みシーン.keys().copied().filter(|座標| self.台帳.状態を参照する(*座標) != Some(チャンク状態::準備済み)).collect();
         for 座標 in &破棄一覧 {
             self.準備済みシーン.remove(座標);
             self.静的物理形状の保管.外す(*座標);
