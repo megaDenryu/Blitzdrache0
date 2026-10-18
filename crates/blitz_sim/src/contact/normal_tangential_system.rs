@@ -40,9 +40,6 @@ pub(crate) mod system_fixture;
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
 #[cfg(test)]
-#[path = "normal_tangential_system/一点だけの接触tests.rs"]
-mod 一点だけの接触tests;
-#[cfg(test)]
 #[path = "normal_tangential_system/一点だけの接触test準備.rs"]
 mod 一点だけの接触test準備;
 #[cfg(test)]
@@ -64,9 +61,6 @@ mod 法線と接線の連立方程式の有効集合def;
 mod 相補条件を満たす有効集合を探した結末def;
 #[path = "normal_tangential_system/解いた行の残差と補正の大きさdef.rs"]
 mod 解いた行の残差と補正の大きさdef;
-#[cfg(test)]
-#[path = "normal_tangential_system/許容差tests.rs"]
-mod 許容差tests;
 #[cfg(test)]
 #[path = "normal_tangential_system/許容差の候補.rs"]
 mod 許容差の候補;

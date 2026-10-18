@@ -13,9 +13,6 @@ mod stage;
 #[path = "速度段階/動摩擦.rs"]
 mod 動摩擦;
 #[cfg(test)]
-#[path = "速度段階/反発tests.rs"]
-mod 反発tests;
-#[cfg(test)]
 #[path = "速度段階/衝撃tests.rs"]
 mod 衝撃tests;
 

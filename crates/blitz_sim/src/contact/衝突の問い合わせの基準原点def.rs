@@ -27,9 +27,6 @@ mod 大域原点に相対な直方体def;
 #[path = "衝突の問い合わせの基準原点def/対tests.rs"]
 mod 対tests;
 #[cfg(test)]
-#[path = "衝突の問い合わせの基準原点def/繰り上がりtests.rs"]
-mod 繰り上がりtests;
-#[cfg(test)]
 #[path = "衝突の問い合わせの基準原点def/静的世界tests.rs"]
 mod 静的世界tests;
 

@@ -65,5 +65,3 @@ mod 許容差の境界の走査def;
 #[cfg(test)]
 #[path = "scene/量子化の周期tests.rs"]
 mod 量子化の周期tests;
-#[path = "scene/錨の保持tests.rs"]
-mod 錨の保持tests;

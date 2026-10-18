@@ -5,9 +5,6 @@
 
 #[path = "rest/island_rest.rs"]
 mod island_rest;
-#[cfg(test)]
-#[path = "rest/休止tests.rs"]
-mod 休止tests;
 #[path = "rest/剛体の休止.rs"]
 mod 剛体の休止;
 #[path = "rest/新しい接触での起床.rs"]

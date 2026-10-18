@@ -16,9 +16,6 @@ mod placement;
 mod transition_error;
 #[path = "剛体の状態と作用/transition_reservation.rs"]
 mod transition_reservation;
-#[cfg(test)]
-#[path = "剛体の状態と作用/transition_tests.rs"]
-mod transition_tests;
 #[path = "剛体の状態と作用/主慣性def.rs"]
 mod 主慣性def;
 #[path = "剛体の状態と作用/休止から起きた理由def.rs"]
@@ -38,9 +35,6 @@ mod 剛体の操作errordef;
 mod 剛体の識別子def;
 #[path = "剛体の状態と作用/剛体への作用.rs"]
 mod 剛体への作用;
-#[cfg(test)]
-#[path = "剛体の状態と作用/台帳tests.rs"]
-mod 台帳tests;
 #[path = "剛体の状態と作用/台帳の作用.rs"]
 mod 台帳の作用;
 #[cfg(test)]

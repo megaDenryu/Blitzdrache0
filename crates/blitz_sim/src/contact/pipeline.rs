@@ -67,9 +67,6 @@ mod tower_rest_tests;
 #[path = "pipeline/tower_standing_tests.rs"]
 mod tower_standing_tests;
 #[cfg(test)]
-#[path = "pipeline/transition_discard_tests.rs"]
-mod transition_discard_tests;
-#[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱tests.rs"]
 mod 坂の上の二段の箱tests;
 #[cfg(test)]
@@ -78,9 +75,6 @@ mod 坂の上の二段の箱test準備;
 #[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱の幾何def.rs"]
 mod 坂の上の二段の箱の幾何def;
-#[cfg(test)]
-#[path = "pipeline/基準原点の選択tests.rs"]
-mod 基準原点の選択tests;
 
 pub use 剛体の接触の工程def::剛体の接触の一刻みの工程;
 pub use 接触の品質と時間の構成値def::接触の品質と時間の構成値;

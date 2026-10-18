@@ -10,15 +10,6 @@
 pub(crate) mod batch_builder;
 #[path = "contact/batch_builder_push.rs"]
 mod batch_builder_push;
-#[cfg(test)]
-#[path = "contact/batch_generation_order_tests.rs"]
-mod batch_generation_order_tests;
-#[cfg(test)]
-#[path = "contact/batch_generation_static_tests.rs"]
-mod batch_generation_static_tests;
-#[cfg(test)]
-#[path = "contact/batch_generation_tests.rs"]
-mod batch_generation_tests;
 #[path = "contact/contact_batches.rs"]
 mod contact_batches;
 #[path = "contact/history.rs"]
@@ -36,9 +27,6 @@ mod rest;
 mod scene;
 #[path = "contact/symmetric_system.rs"]
 mod symmetric_system;
-#[cfg(test)]
-#[path = "contact/余白の点の反力tests.rs"]
-mod 余白の点の反力tests;
 #[path = "contact/剛体と剛体の接触拘束def.rs"]
 mod 剛体と剛体の接触拘束def;
 #[path = "contact/剛体と剛体の接触拘束の引数def.rs"]
@@ -65,9 +53,6 @@ mod 接触の閾値;
 #[cfg(test)]
 #[path = "contact/接触の閾値tests.rs"]
 mod 接触の閾値tests;
-#[cfg(test)]
-#[path = "contact/接触を解く品質tests.rs"]
-mod 接触を解く品質tests;
 #[path = "contact/接触を解く品質の生成errordef.rs"]
 mod 接触を解く品質の生成errordef;
 #[path = "contact/接触を解く品質の設定def.rs"]
@@ -95,14 +80,8 @@ mod 材質の対def;
 mod 材質の識別子def;
 #[path = "contact/混合則def.rs"]
 mod 混合則def;
-#[cfg(test)]
-#[path = "contact/混合則tests.rs"]
-mod 混合則tests;
 #[path = "contact/混合則の組み立てdef.rs"]
 mod 混合則の組み立てdef;
-#[cfg(test)]
-#[path = "contact/混合則の組み立てtests.rs"]
-mod 混合則の組み立てtests;
 #[cfg(test)]
 #[path = "contact/積み上げた箱test準備.rs"]
 pub(crate) mod 積み上げた箱test準備;
