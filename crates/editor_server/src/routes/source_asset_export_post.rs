@@ -69,6 +69,7 @@ fn toベイク失敗の応答(誤り: 実行時アセットのコンパイルErr
     let 状態 = match 誤り {
         実行時アセットのコンパイルError::ソース不正(_) => StatusCode::UNPROCESSABLE_ENTITY,
         実行時アセットのコンパイルError::入出力(_) => StatusCode::INTERNAL_SERVER_ERROR,
+        実行時アセットのコンパイルError::後始末失敗 { .. } => StatusCode::INTERNAL_SERVER_ERROR,
     };
     Box::new(失敗応答を組み立てる(状態, "ベイクエラー", format!("ソースアセットは書き出したが、ベイクに失敗した: {誤り}")))
 }
