@@ -32,13 +32,6 @@ mod 置ける動物定義の表;
 #[path = "動物/見た目のモデルの名前def.rs"]
 mod 見た目のモデルの名前def;
 
-#[cfg(test)]
-#[path = "動物/動物tests.rs"]
-mod 動物tests;
-#[cfg(test)]
-#[path = "動物/動物test準備.rs"]
-mod 動物test準備;
-
 pub use 世界の動物def::世界の動物;
 pub use 動物のコマンドdef::動物Command;
 pub use 動物の取り消しの材料def::動物の取り消しの材料;

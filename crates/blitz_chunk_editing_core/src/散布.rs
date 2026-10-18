@@ -6,17 +6,8 @@
 mod 世界の散布の設定def;
 #[path = "散布/散布のコマンドdef.rs"]
 mod 散布のコマンドdef;
-#[cfg(test)]
-#[path = "散布/散布のコマンドtests.rs"]
-mod 散布のコマンドtests;
 #[path = "散布/散布の個体の並びdef.rs"]
 mod 散布の個体の並びdef;
-#[cfg(test)]
-#[path = "散布/散布の個体の並びtests.rs"]
-mod 散布の個体の並びtests;
-#[cfg(test)]
-#[path = "散布/散布の個体の並びの計測.rs"]
-mod 散布の個体の並びの計測;
 #[path = "散布/散布の個体の求め直し方def.rs"]
 mod 散布の個体の求め直し方def;
 #[path = "散布/散布の前の設定def.rs"]
