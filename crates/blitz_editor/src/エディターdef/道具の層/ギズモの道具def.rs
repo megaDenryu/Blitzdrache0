@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」、「判断21」。
 
 #[path = "ギズモの道具def/ギズモのドラッグdef.rs"]
-mod ギズモのドラッグdef;
+pub(crate) mod ギズモのドラッグdef;
 
 use blitz_chunk_editing_core::{世界のファイル, 選んでいる配置情報のTransform};
 use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, ギズモの図形, チャンク編集のパネル, 倍精度の位置, 配置情報の表示の組};
@@ -78,10 +78,12 @@ impl ギズモの道具 {
         let Some(ドラッグ) = self.ドラッグを置き換える(None, 借りる.表示) else {
             return 道具の操作Result::絵は変わらない;
         };
-        let (Some(動かした先), Some(開いた)) = (ドラッグ.into動かした先(), 借りる.開いた.as_deref_mut()) else {
+        let Some(開いた) = 借りる.開いた.as_deref_mut() else {
             return 道具の操作Result::絵が変わる;
         };
-        let 作った結果 = 動かした先.try_transformを置き換えるコマンドを作る(開いた.ファイル());
+        let Some(作った結果) = ドラッグ.try_into置き換えるコマンド(開いた.ファイル()).transpose() else {
+            return 道具の操作Result::絵が変わる;
+        };
         let Some(コマンド) = 借りる.画面.適用の結果を知らせる(作った結果, "ギズモで動かした結果をコマンドにできなかった", 借りる.今) else {
             return 道具の操作Result::絵が変わる;
         };
