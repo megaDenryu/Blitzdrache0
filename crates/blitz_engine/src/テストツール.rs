@@ -92,6 +92,8 @@ pub(crate) mod 読込済みの建物への掃引test準備;
 pub(crate) mod 輝度の重み付けtest準備;
 #[path = "テストツール/近傍の色の範囲test準備.rs"]
 pub(crate) mod 近傍の色の範囲test準備;
+#[path = "テストツール/非有限の量test準備.rs"]
+pub(crate) mod 非有限の量test準備;
 #[path = "テストツール/静的物理形状test準備.rs"]
 pub(crate) mod 静的物理形状test準備;
 #[path = "テストツール/静的物理形状の問い合わせtest準備.rs"]
