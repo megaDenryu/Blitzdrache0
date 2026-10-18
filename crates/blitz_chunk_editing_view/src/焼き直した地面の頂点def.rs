@@ -8,6 +8,7 @@
 //! しかもレンダラーの頂点の書き換えが全段の頂点を受け取ってそのまま写す口であるためである。
 
 use blitz_chunk_editing_core::世界の高さの格子;
+use blitz_math::メートル;
 use blitz_render::頂点;
 use blitz_scene_conversion::toレンダラーの頂点;
 use blitz_terrain_bake::頂点だけの焼き;
@@ -18,7 +19,7 @@ use crate::{地面の表示Error, 焼く対象のチャンク};
 #[derive(Debug, Default)]
 pub struct 焼き直した地面の頂点 {
     段ごとの頂点: Vec<Vec<頂点>>,
-    高さの並び: Vec<f32>,         // 重なり帯まで広げて切り出した高さ。焼き直しのあいだだけ高さ格子へ貸す
+    高さの並び: Vec<メートル>,    // 重なり帯まで広げて切り出した高さ。焼き直しのあいだだけ高さ格子へ貸す
     焼き: Option<頂点だけの焼き>, // まだ1度も焼き直していなければ無い。高さ格子の諸元が変われば作り直す
 }
 

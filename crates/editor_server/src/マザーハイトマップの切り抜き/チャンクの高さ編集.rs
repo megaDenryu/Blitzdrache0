@@ -29,7 +29,7 @@ pub(crate) fn try_マザーからチャンクの高さ編集を切り出す(区�
     let mut バイト列 = Vec::with_capacity(バイト長を見積もる(頂点数));
     for 格子添字z in 0..=コアの上限 {
         for 格子添字x in 0..=コアの上限 {
-            バイト列.extend_from_slice(&窓.try_高さ(格子添字x, 格子添字z)?.to_le_bytes());
+            バイト列.extend_from_slice(&窓.try_高さ(格子添字x, 格子添字z)?.値().to_le_bytes());
         }
     }
     Ok(チャンクの高さ編集::try_new(頂点数, バイト列)?)

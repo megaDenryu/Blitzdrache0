@@ -5,6 +5,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_engine::{チャンク一辺, チャンク座標};
+use blitz_math::メートル;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 use crate::テストツール::縁の一致test準備::格子をファイルへ書いたソース一覧;
@@ -13,7 +14,7 @@ use crate::{checkソースの高さ格子の重なり帯が一致すること, �
 fn calc高さ格子(一辺メートル: f32) -> チャンクの高さ格子 {
     let 諸元 = 高さ格子諸元::try_new(2, 1, 一辺メートル).unwrap();
     let 格子点数 = usize::try_from(諸元.保存辺長()).unwrap().pow(2);
-    チャンクの高さ格子::new(チャンク座標::new(3, -2), 高さ格子::try_new(諸元, vec![0.0; 格子点数]).unwrap())
+    チャンクの高さ格子::new(チャンク座標::new(3, -2), 高さ格子::try_new(諸元, vec![メートル::new(0.0); 格子点数]).unwrap())
 }
 
 #[test]

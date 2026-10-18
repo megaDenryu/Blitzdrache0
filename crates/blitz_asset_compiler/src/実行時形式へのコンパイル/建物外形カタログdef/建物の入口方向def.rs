@@ -22,6 +22,9 @@ pub struct 建物の入口方向 {
 }
 
 impl 建物の入口方向 {
+    /// 建物の正面が南を向く入口方向。成分が定数で有限なので、検査を通さずに持つ。
+    pub(crate) const 南向き: Self = Self { x: 0.0, z: 1.0 };
+
     /// x成分を置き換えた値。非有限なら型付きエラーで拒む。x と z を同じ型の引数に並べず、取り違えを書けなくする。
     pub fn try_with_x(self, x: f32) -> Result<Self, 建物の入口方向の生成Error> {
         if !x.is_finite() {
