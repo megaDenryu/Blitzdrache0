@@ -3,7 +3,8 @@
 
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 
-use super::super::世界のファイルtest準備::{applyコマンド, 一チャンクの区画割り, 道路を引くコマンドを作る};
+use super::super::世界のファイルtest準備::{applyコマンド, 一チャンクの区画割り};
+use super::super::材質と見下ろし図と道路のtest準備::道路を引くコマンドを作る;
 use crate::{世界のファイル, 世界のファイルの読み込みError};
 
 // 一チャンクの世界へ、東西の道路を泥を焼き直して足したファイル。

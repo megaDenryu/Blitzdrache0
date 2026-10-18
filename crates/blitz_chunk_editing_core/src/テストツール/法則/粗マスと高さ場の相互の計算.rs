@@ -4,7 +4,7 @@
 use blitz_math::{try_to単精度の無次元量, メートル};
 
 use super::super::ブラウザ版との照合test準備::{重みの並びの照合の値, 高さの並びの照合の値};
-use super::super::世界のファイルtest準備::塗り;
+use super::super::材質と見下ろし図と道路のtest準備::塗り;
 use super::見下ろし図test準備::式で並べた高さ場;
 use crate::地表材質::{地表材質の層, 地表材質の重み, 材質の押し当て, 筆の流量};
 use crate::見下ろし図::{粗マスの一辺, 粗マスの塗りの一覧};

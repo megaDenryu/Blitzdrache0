@@ -4,7 +4,7 @@
 use blitz_math::メートル;
 
 use super::super::ブラウザ版との照合test準備::高さの並びの照合の値;
-use super::super::世界のファイルtest準備::正方形の等高線;
+use super::super::材質と見下ろし図と道路のtest準備::正方形の等高線;
 use super::見下ろし図test準備::{傾いた平面, 線, 起伏のある33の高さ場};
 use crate::見下ろし図::{等高線List, 等高線からの高さ場の生成Error, 等高線の形, 等高線の間隔};
 use crate::高さ場;

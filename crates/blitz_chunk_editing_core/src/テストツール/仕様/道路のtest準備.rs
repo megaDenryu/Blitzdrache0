@@ -4,7 +4,7 @@
 use blitz_editor_core::開いている編集ファイル;
 use blitz_math::メートル;
 
-use super::super::世界のファイルtest準備::道路を引くコマンドを作る;
+use super::super::材質と見下ろし図と道路のtest準備::道路を引くコマンドを作る;
 use crate::道路::{道路Command, 道路の下の泥を焼き直すか, 道路の変更};
 use crate::道路の形の計算::道路の制御点;
 use crate::{チャンク座標, 世界のファイル, 世界のファイルCommand};

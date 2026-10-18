@@ -3,7 +3,8 @@
 
 use blitz_editor_core::保存できるファイル;
 
-use super::super::世界のファイルtest準備::{applyコマンド, 原点の範囲, 材質の押し当てを作る, 起伏のあるファイル};
+use super::super::世界のファイルtest準備::{applyコマンド, 原点の範囲, 起伏のあるファイル};
+use super::super::材質と見下ろし図と道路のtest準備::材質の押し当てを作る;
 use crate::世界のファイル;
 use crate::地表材質::{地表材質の層, 材質Command, 材質の筆跡};
 

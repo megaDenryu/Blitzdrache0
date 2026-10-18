@@ -3,7 +3,8 @@
 
 use blitz_math::メートル;
 
-use super::super::世界のファイルtest準備::{applyコマンド, 塗り, 正方形の等高線};
+use super::super::世界のファイルtest準備::applyコマンド;
+use super::super::材質と見下ろし図と道路のtest準備::{塗り, 正方形の等高線};
 use crate::保存の形def::{保存の形の書き出し, 保存の形の読み取り};
 use crate::地表材質::地表材質の層;
 use crate::見下ろし図::{下書きと正本の揃い, 等高線の番号, 粗マスの一辺, 見下ろし図Command};
