@@ -84,10 +84,10 @@ blitz_math	crates/blitz_math/src/units/キログラム平方メートルdef.rs	�
 blitz_math	crates/blitz_math/src/units/ニュートン秒def.rs	乗数を刻み幅で割ると衝撃になる	残す_公開			
 blitz_math	crates/blitz_math/src/units/ニュートン秒def.rs	速度を逆質量で割ると衝撃になる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の次元の合成.rs
 blitz_math	crates/blitz_math/src/units/メートルtests.rs	表現の刻み幅は隣の表現できる値との差である	残す_公開			
-blitz_math	crates/blitz_math/src/units/メートルtests.rs	零の表現の刻み幅は最小の非正規化数である	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
+blitz_math	crates/blitz_math/src/units/メートルtests.rs	零の表現の刻み幅は正で最小の正規化数より小さい	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
 blitz_math	crates/blitz_math/src/units/メートル毎秒毎秒def.rs	加速度に時間を掛けると速度になる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の次元の合成.rs
 blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	メートルの加減算とスカラー倍	残す_公開			
-blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	ラジアンの度からの変換	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
+blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	度からラジアンへ変換すると直角は二分の円周率で半周は円周率になる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
 blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	秒の加減算	残す_公開			
 blitz_math	crates/blitz_math/src/units/単位の算術tests.rs	速度と時間の次元合成が距離になる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の次元の合成.rs
 blitz_math	crates/blitz_math/src/units/大域メートルdef.rs	単精度から広げて狭めると元の長さへ戻る	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
@@ -97,7 +97,7 @@ blitz_math	crates/blitz_math/src/units/大域秒def.rs	一日ぶんの秒はf32�
 blitz_math	crates/blitz_math/src/units/大域秒def.rs	非有限値は型付きエラーになる	残す_公開			
 blitz_math	crates/blitz_math/src/units/平方メートルdef.rs	長さの積は面積になり長さを面積で割ると逆長さになる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の次元の合成.rs
 blitz_math	crates/blitz_math/src/units/逆キログラムdef.rs	負と非有限を拒む	残す_公開			
-blitz_math	crates/blitz_math/src/units/逆キログラムdef.rs	逆質量どうしは足せる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
+blitz_math	crates/blitz_math/src/units/逆キログラムdef.rs	逆質量に零を足すと元の値になる	移す_法則			crates/blitz_math/src/テストツール/法則/単位の換算と表現の刻み幅.rs
 blitz_math	crates/blitz_math/src/units/逆キログラム平方メートルdef.rs	逆慣性どうしは足せて負と非有限は拒む	残す_公開			
 blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	値は0以上1未満に収まる	残す_公開			
 blitz_math	crates/blitz_math/src/決定的な値/決定的な値tests.rs	同じ入力からは常に同じ値が出る	残す_公開			
