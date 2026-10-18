@@ -1,228 +1,228 @@
-クレート	ファイル	関数名	区分	私有に頼る	理由
-blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	上端を固定した硬い布は有限のまま垂れて上端は動かず目標拘束の乗数が反力を観測する	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	有効な目標拘束は下端の粒子を目標へ寄せ無効なら寄せない	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	有限のコンプライアンスは硬い布より下端が下がる	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算の床tests.rs	床の下に目標を持つ世界固定点の粒子は床で止めた後に目標へ戻る	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算の床tests.rs	床より下へ出た粒子は床の高さへ戻る	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算の曲げtests.rs	曲げのコンプライアンスを変えても距離拘束の伸びの桁は変わらない	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/参照計算の曲げtests.rs	硬い曲げの布は柔らかい曲げの布より二面角の違反が小さく乗数が反力を観測する	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	一辺32の格子の色の数は距離が9で曲げが15である	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	曲げ拘束は静止角零と物性の曲げのコンプライアンスを持ち同じ色の中で粒子を共有しない	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	構造とせん断の拘束がそれぞれの種類のコンプライアンスを持つ	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	色の区間は全拘束を覆い同じ色の中で粒子を共有しない	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	上端行の粒子添字は先頭一辺粒子数ぶんになる	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	拘束本数が理論値と一致する	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	描画用インデックスは1セルあたり2三角形6添字になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	曲げ拘束の本数が内側の辺の数と一致し一辺2では斜めの1本だけになる	残す_公開		
-blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	構造は粒子間隔でせん断は斜めの長さを静止長に持つ	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_order_tests.rs	参加者を反転させた接触点集合は昇順でないとして拒まれる	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	生成した接触拘束の乗数は細分の開始の零から始まり暖機しない	迷う		暖機をしないという判断16を私有の組み立て経由で固定しており、設計の判断の反証に当たるか決めきれない
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	静的世界の側の接触点は世界位置のまま持たれ剛体の側だけが局所へ写る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	姿勢が恒等でなくても局所点が世界へ戻る	移す_往復	接触拘束のバッチの組み立て・接触に参加する剛体・拘束の引数の欄(局所接触点)	重心局所へ写した点を世界へ戻すと元の点に一致する往復である
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	接触法線は第1の参加者から第2の参加者へ向く	移す_法則	接触拘束のバッチの組み立て・接触に参加する剛体・拘束の引数の欄(接触法線)	接触法線が第1の参加者から第2の参加者へ向くという取り決めはどの正しい実装でも成り立つ
-blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	面どうしの接触点が全部拘束として残る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)
-blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	昇順でない一覧は併走も置き換えも型付きエラーで拒む	迷う		併走と置き換えの拒否の試験だが、入力の履歴の項目の型が再公開されておらず、公開の境界の内か決めきれない
-blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	特徴の識別が変わった接触は古い錨を引き継がず新規になる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない
-blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	生成した接触拘束は並べ替えの後に昇順の鍵で併走へ渡せる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 445行 判断16)
-blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	継続と終了と開始が鍵の併走で分かれる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない
-blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	同じ配置から二回組んだ島の順序と拘束の順序が一致する	移す_決定性	接触拘束のバッチの組み立て・接触に参加する剛体	同じ入力から同じ島の順序と拘束の順序が出る決定性である
-blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	離れた二つの箱の塔が別の島になる	迷う		公開の接触島の一覧を構築するの振る舞いだが、入力を私有の接触拘束のバッチの組み立てで作っており、決めきれない
-blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	静的な床を挟んだ二つの箱が別の島になる	迷う		公開の接触島の一覧を構築するの振る舞いだが、入力を私有の接触拘束のバッチの組み立てで作っており、決めきれない
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	全部の契約を満たす材料は受理される	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	円錐の判定を記して判定する口は円錐の側だけを書き換える	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	円錐を超えた材料は円錐を超えた結末であり退避先ではない	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	数値の契約の破れは円錐の判定より先に答える	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	残差が許容差とちょうど等しい材料は受理される	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	何も記していない材料は受理されない	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	捨てた成分を戻した残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	相補条件を満たさない材料は数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	積まなかった点の残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	積んだ接線の行の残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	積まなかった点の残差を連立方程式が覚える	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	許容差の内側と等号ちょうどの行は積まず外側の行だけを積む	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行 判断13)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	進めた接線の乗数はその反復の行の向きへ増分を足した値である	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行・350行)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/乗数tests.rs	接触点一つでは単精度と倍精度の乗数の増分と円錐の判定が一致する	残す_受入・反証		Issue #59 の単精度と倍精度の乗数の一致の試験であり、受入条件の数値を固定する
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/拘束違反tests.rs	接触点一つでは単精度と倍精度の拘束違反が行の許容差の内側で一致する	残す_受入・反証		Issue #59 の単精度と倍精度の拘束違反の一致の試験であり、受入条件の数値を固定する
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線と接線に直交する軸へ遠くまで平行移動しても乗数の増分が変わらない	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線の軸へ遠くまで平行移動すると表現の精度が不足したと答える	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	固有の向きを捨てた後の残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	直交する軸へ遠くまで平行移動しても残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索の一致tests.rs	点の数の階層で打ち切る走査は全走査と同じ有効集合と同時解を返す	移す_法則	無作為の法線と接線の連立方程式の生成元・全走査の正典・点の数の階層で打ち切る走査	打ち切りの走査が全走査と1ビットも変わらないという最適化の等価性であり、どの正しい実装でも成り立つ
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	四点の順を反転しても補正と円錐の判定の合力が変わらない	移す_法則	四隅を積んだ連立方程式・接触点集合の法線と接線の同時解	4点の並びを反転しても補正と合力が変わらない順序への不変である
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	接線の力が作る回転を法線の乗数の移し替えが打ち消す	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	面と面の四点でも全部の点に接線の乗数が載る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行)
-blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	途中で静穏が崩れると静穏が続いた細分の本数が零へ戻る	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)
-blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	閾値の本数ぶん静穏が続くと島が休止し再開条件で起きる	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)
-blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている候補点が接触拘束として実在する	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
-blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている接触拘束は非貫通の射影で補正も乗数も生まない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
-blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	法線反力の無い余白の点は静止摩擦にも参加しない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	履歴の鍵は二つの剛体の識別子を昇順へ正規化する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻した接触点の静止摩擦は法線反力が無いを返さない	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻していない接触点の静止摩擦は法線反力が無いを返す	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	継続の記録を引き継ぐと細分の終わりの項目にその錨が載る	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	速度段階へ渡す参加点と条件は拘束の引数と解の状態のとおりに組まれる	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/接触の閾値tests.rs	十本で閾値へわずかに届かない刻み幅では本数が十一本になる	残す_受入・反証		判断18の休止の閾値の導出への反証であり、設計の文書が名指す(旧名 contact_thresholds_tests)
-blitz_sim	crates/blitz_sim/src/contact/接触の閾値tests.rs	本番の二つの細分数では余裕を足さずに正本の本数へ達する	残す_受入・反証		判断18の休止の閾値の導出への反証であり、設計の文書が名指す(旧名 contact_thresholds_tests)
-blitz_sim	crates/blitz_sim/src/contact/接触を解く品質tests.rs	受け取った回数をそのまま返す	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/接触を解く品質tests.rs	回数が零の品質の設定は型付きエラーで拒まれる	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	互いに逆向きへ休止の閾値で並進する対でも余白は静止した対と同じ下限のままである	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	厚みの無い板が相手でも余白は静穏の閾値から求めた下限を下回らない	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	静止した二つの剛体では静穏の閾値から求めた下限が返る	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	回る速さを二倍にすると余白の運動の項が二倍になる	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	運動の項が下限を超えるときは幾何の上限で頭打ちにならない	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	静止した形の相手は余白へ項を足さない	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	既定則は摩擦の相乗平均と反発の最大値であり可換である	移す_法則		混合則が可換であるという性質である
-blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	材質対の上書きは既定則より優先され順を入れ替えても同じである	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	登録されていない材質の接触物性を型付きエラーで拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録と未登録の材質を指す上書きを組み立てが拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録を拒んだ後も先に登録した値が残る	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	値域を破る係数の組を生成が拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	始点と終点を包む大域の箱は両方の端を含む	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
-blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	静的どうしと休止中どうしの対は除外される	迷う		公開の候補対の絞り込みの振る舞いだが、準備に私有の衝突の問い合わせの基準原点を使っており、決めきれない
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	基準原点が違う二つの剛体を積むと型付きエラーで拒む	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	渡した相対の中心を引いて写した局所点は世界へ戻すと真の位置での表面の点になる	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	細かい位置を持つ二つの剛体の局所点は真の表面の上へ戻る	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs	逆向きの細かい位置が接触の事実を分けるが個別に畳むと分けない	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs	逆向きの細かい位置が貫通量を六割刻み深くするが個別に畳むと動かない	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/繰り上がりtests.rs	粗い横位置が零なら細かい横位置は繰り上がり基準原点と床の相対の中心がその分だけ動く	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/静的世界tests.rs	基準原点が同じなら床の相対の形は細かい位置に依らず動かず点は同じ平面に乗る	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/静的世界tests.rs	床へ向かう細かい位置が貫通量を深くし静的世界側の点は真の床の面の上にある	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す
-blitz_sim	crates/blitz_sim/src/contact/速度段階/反発tests.rs	低速の抑制が働くと反発が零に落ちる	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/速度段階/反発tests.rs	反発の後の法線相対速度はニュートンの反発則の値になる	移す_法則		反発後の法線相対速度が -e v_n になるという法則である
-blitz_sim	crates/blitz_sim/src/contact/速度段階/衝撃tests.rs	動摩擦の上限が効くのは接線の相対速度を零にする衝撃より小さいときだけである	残す_公開		
-blitz_sim	crates/blitz_sim/src/contact/速度段階/衝撃tests.rs	滑走中と印されていない接触点へ動摩擦を適用しない	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	滑走中と印された接触点集合の点は同じ細分の後の反復で補正を返さない	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨が接触点と一致していれば接線変位が零の選択肢を返す	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨へ戻す補正と進めた接線の乗数が返る	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	一点も足していない集計は円錐の内側である	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径の内側なら内側と判定する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径を超えたら超えたと判定する	移す_法則		検収で戻した。法則の性質であり、移す段で法則のテストの置き場へ移す
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	同じ荷重と同じ滑りを四点へ分けても判定は一点のときと変わらない	移す_法則	接線のラグランジュ乗数・射影test準備	荷重と滑りを何点へ分けても円錐の判定が変わらないという性質である
-blitz_sim	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs	接線変位の向きを接平面で回しても増分の大きさと円錐の判定が変わらない	残す_受入・反証		判断13の箱近似を採っていないことの反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	両方が動かせない接触は理由の選択肢を返す	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	柔らかい接触で乗数の増分が負になっても乗数は0以上に留まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	貫通している接触では乗数が正になり両方が押し戻される	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	離れている接触では補正も乗数の変化も起きない	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行 判断12)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 324行)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	求めた増分を一度だけ適用すると四点の食い込みが解ける	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	離れている接触点は乗数を積まない	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
-blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	面と面の四点の特異な連立方程式でも全部の点に法線の乗数が載る	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	有効逆質量が反復で下がっても細分に詰める長さは厚みを超えない	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、上限を乗数へ換算する実装が通らないことを固定する
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	深い初期重なりの補正は形の最小の厚みへ切り詰められる	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、負の増分の予算tests・適用した分離testsと同じ性質を固定する
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	符号付き貫通量は生成時の値でなく現在の配置から求まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	重心から外れた接触点でだけ姿勢が補正される	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している
-blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	静的世界の側は補正を受けない	消した_私有		私有の剛体と静的世界の接触拘束の一回の射影の結果の欄を、今の作りのとおりかで確かめる
-blitz_sim	crates/blitz_sim/src/contact/非貫通/負の増分の予算tests.rs	乗数の増分が負へ振れても正の分離の増分の累計は形の最小の厚みを超えない	残す_受入・反証		判断12の負の増分で予算が戻らないことの反証であり、試験が「反証にならない」と書く
-blitz_sim	crates/blitz_sim/src/contact/非貫通/適用した分離tests.rs	補正を配置へ適用して測った分離の増分の累計は形の最小の厚みを超えない	残す_受入・反証		判断12の適用後の分離の増分の上限の反証であり、試験が「反証にならない」と書く
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/gpuレイアウトtests.rs	粒子バイト列長は件数times32になる	移す_契約		CPUとGPUの粒子のバイト列の長さの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/剛体tests.rs	四つのバッファのバイト数は契約の値であり往復で同じ値へ戻る	移す_往復		4つのバッファのバイト数の契約と、書いた値を読み手が同じ値へ戻す往復である
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/剛体tests.rs	読み手は長さの不一致と不正な姿勢と負の逆質量と範囲外の符号を拒む	残す_受入・反証		判断22の読み手の検証の反証であり、試験が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/質量特性の主軸tests.rs	読み手は非数と無限大と長さ2と長さ0の主軸を拒み丸めの範囲のずれは受理する	残す_受入・反証		判断22の質量特性の読み手の主軸の検証の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/xpbd/目標拘束tests.rs	目標位置は3成分と有効の16バイトであり有効は1と0で写る	移す_契約	目標拘束1件のバイト数・目標位置1件のバイト数	目標拘束のGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/xpbd/目標拘束tests.rs	目標拘束の引数は粒子添字とコンプライアンスの8バイトである	移す_契約	目標拘束1件のバイト数・目標位置1件のバイト数	目標拘束のGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	ラグランジュ乗数の初期値は拘束ごとに4バイトの零である	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	拘束は両端の添字と静止長とコンプライアンスの16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	点は位置3成分と逆質量の16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	隣接表は区間の開始が点の数足す1語で項目が拘束の数の2倍語である	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである
-blitz_sim	crates/blitz_sim/src/gpuレイアウト/表面流のバイト列tests.rs	表面流セルを行優先の32バイト表現へ変換する	移す_契約		表面流のGPU表現のバイト列の取り決めである
-blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	バイト列長は件数times32になる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである
-blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	有効にするの種別と拘束添字と目標位置が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである
-blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	無効にするの種別と拘束添字が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	箱境界で位置を制限し速度を反射する	残す_公開		
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	粘性は相対速度を減らす	残す_公開		
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	自己寄与を含む密度は正の有限値になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	過密な2粒子は対称に離れる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/bending_compliance.rs	刻み依存量は刻み幅の2乗で割った量になり負と非有限は拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	刻み依存量は刻み幅の2乗で割った量になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	負と非有限を拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	無限の静止長は生成で拒まれる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	負の静止長は生成で拒まれ拒まれなければ硬い拘束が静止長へ収束しない	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	非数の静止長は生成で拒まれ拒まれなければ補正と乗数が非数になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	片方が固定なら補正は全てもう片方に載る	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	等質量で2倍に伸びると半分ずつ中心へ縮む	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	静止長どおりなら補正は0になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs	逆質量で割って作り逆質量を掛けると長さへ戻る	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/刻み幅def.rs	正の刻み幅だけを通す	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/曲げのラグランジュ乗数def.rs	逆慣性で割って作り逆慣性を掛けると角へ戻り逆質量を掛けると平方メートルになる	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の参照計算tests.rs	曲げのコンプライアンスを小さくするほど先端の垂れと折れ角が減り硬い距離拘束の伸びは変わらない	残す_受入・反証		Issue #38 の検証シーン(線)の受入であり、曲げのコンプライアンスを変えたときの垂れと伸びの関係を固定する
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	折れ角は真っ直ぐで零で直角で四分の一周であり勾配は数値微分と一致する	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	硬い曲げは折れた3点を静止角へ収束させ2回目以降の増分は零に近づく	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	退化は理由の選択肢を返し乗数を変えない	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の片持ちtests.rs	柔らかい曲げで垂らした先端の折れ角は回転力の釣り合いの解析解を満たす	残す_受入・反証		Issue #38 の検証(片持ちの線の解析解と伸びと曲げの独立)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の片持ちtests.rs	硬い距離拘束と混ぜても曲げのコンプライアンスは伸びを変えず折れ角だけを変える	残す_受入・反証		Issue #38 の検証(片持ちの線の解析解と伸びと曲げの独立)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	平らな面は静止角が正負どちらの半周でも同じ向きへ折られる	残す_受入・反証		試験が「反証」を名乗る曲げの弧の畳みの反証(Issue #38 のレビュー是正)
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	違反がちょうど正負の半周なら正の半周に決まる	移す_契約	曲げの係数(曲げtest準備)・拘束違反	CPU正本とGPUの写し(wrapToShortestArc)で違反の決まり方が一致する取り決めである
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	静止角が正負の半周でも現在の角が零なら違反は正の半周に決まる	移す_契約	曲げの係数(曲げtest準備)・拘束違反	CPU正本とGPUの写し(wrapToShortestArc)で違反の決まり方が一致する取り決めである
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	勾配は数値微分と一致し総和は零で平らな面でも特異でない	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	平らで零で翼を法線の側へ折ると正で直角に折ると四分の一周になる	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	硬い曲げは折れた面を静止角へ収束させ乗数は補正の総量を表す	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の退化tests.rs	退化は理由の選択肢を返し乗数を変えない	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の退化)である
-blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	乗数に逆質量を掛けた長さは反復で加えた補正の総量と一致する	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	柔らかい接続の定常の隔たりはコンプライアンスと重力と逆質量から解析的に決まる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	目標が毎刻み動くと硬い接続の粒子は動いた目標へ追従する	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	硬い接続は一回の射影で粒子が目標へ一致し乗数は隔たりを逆質量で割った負の値になる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	粒子が目標と一致していれば補正せず乗数も変えず逆質量零の粒子は固定の選択肢になる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/xpbd/距離の剛性の不変性tests.rs	旧式の定常の伸びは刻み幅と反復回数で桁が変わる	残す_受入・反証		Issue #34 の検証(刻み幅と反復回数に依らない定常の伸び)であり、旧式との対照を含む
-blitz_sim	crates/blitz_sim/src/xpbd/距離の剛性の不変性tests.rs	正典式の定常の伸びは刻み幅と反復回数に依らず解析解に一致する	残す_受入・反証		Issue #34 の検証(刻み幅と反復回数に依らない定常の伸び)であり、旧式との対照を含む
-blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	一致した二点の後に乗数を持ち越しても値は変わらない	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	両方が固定なら硬くても柔らかくても理由の選択肢を返す	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	二点が一致すれば向きが定まらない選択肢を返す	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	伸びていればaはbの側へbはaの側へ等しく寄る	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	柔らかい拘束は有限の柔らかさで解析解の残りの伸びへ収束する	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	片方が固定なら補正は全てもう片方に載る	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	硬い拘束の2回目の反復は増分0で乗数を変えない	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である
-blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	硬い拘束は静止長へ収束し乗数は縮めた量を逆質量で割った値になる	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である
-blitz_sim	crates/blitz_sim/src/xpbd/静止角def.rs	半周までの有限の角だけを通す	残す_公開		
-blitz_sim	crates/blitz_sim/src/xpbd/静止長def.rs	零と正の有限値だけを通す	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の不変性tests.rs	ねじり拘束の一回の射影は2剛体を同じ回転で回した配置で不変である	残す_受入・反証		判断10のねじり拘束の座標系の不変の反証であり、ファイルの冒頭が「反証」を名乗る
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の収束tests.rs	軸まわりの相対角は静止角へ収束し等方な慣性では軸の傾きが変わらない	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の収束tests.rs	静止の相対姿勢が恒等でなくても軸まわりの相対角は静止角へ収束し両方が動的なら両方が回る	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	中間軸の摂動つきの回転は有限の細分数で反転しジャイロ項を省くと反転しない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	主軸の外の自由回転を600細分進めても角運動量の大きさは初期値の一定倍を越えない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	刻み幅を半分にすると同じ実時間の角運動量の減少量が減る	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	陽的なジャイロ項は高速回転で100細分以内に発散し陰的1段は発散しない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測の観測tests.rs	判断8の観測値を印字する	消した_計器		合否の表明を持たず観測値を印字するだけの計器であり、C1の命令に従って削除した。
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	一定の力を1刻み加えた運動量の変化は細分数に依らず基本刻みと力の積であり衝撃の変化は衝撃そのものである	移す_法則		一定の力と衝撃による運動量の変化が細分数に依らないという保存の性質である
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	点自由度と姿勢自由度は同じ距離拘束へ参加し距離が静止長へ収束する	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束tests.rs	柔らかい目標拘束の定常の隔たりはコンプライアンスと重力と質量から解析的に決まる	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束tests.rs	硬い目標拘束は剛体上の点を目標へ一致させ重心へ作用すれば姿勢は変わらない	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/接続拘束tests.rs	重心から離れた局所点どうしは反復で一致し両方の剛体が回る	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/接続拘束tests.rs	重心へ作用する接続の補正は逆質量の比で分かれる	移す_法則		補正が逆質量の比で分かれるという性質である
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	世界固定点の目標拘束の一回の射影は解析解と一致する	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	微小な回転から再構成した角速度は解析値と相対1e_4以内で一致する	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	重心へ作用する乗数は回転を生まず補正は逆質量と逆慣性に比例する	移す_法則		補正が逆質量と逆慣性に比例するという性質である
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/transition_tests.rs	動的から静的を経て動的への状態遷移で状態が初期化される	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/transition_tests.rs	静的から動的への状態遷移で起きた状態と指定の初速を持つ	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/作用tests.rs	重心から離れた点への力は回転力を生み重心への力は生まない	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/台帳tests.rs	登録されていない識別子は参照できない	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/台帳tests.rs	登録の順に識別子が発行され静的な剛体は速度も作用も持てない	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	前の姿勢からの微小回転は回した角と一致し相手の姿勢の局所表現は相対の回転になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	単位長から離れた成分と非有限の成分を拒み単位長の成分を受け入れる	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	局所点の世界位置と腕と物体原点の復元は回転と平行移動の式どおりである	移す_往復		局所点を世界位置へ写し重心局所へ戻すと元の点になる往復である
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	主慣性の零と負と非有限は軸番号つきで拒み三角不等式の破れも拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	箱と球とカプセルの解析式は既知の値になる	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	質量の零と負と非有限を拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	回転量が上限を超えたエラーの文が単位まで読める形で出る	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	回転量が二分のパイを超える運動学的指定は型付きエラーで拒絶される	残す_公開		
-blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	運動学的剛体の角速度が対数写像の式と解析解で一致する	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/target_batch_tests.rs	別の点を持つ目標拘束は並びと有効を保って通る	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/target_batch_tests.rs	同じ点を持つ2本目と範囲外の点添字を拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	同じ対は2度張られず静止長は初期の距離に等しい	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	同じ種からは同じグラフが出て接続数は不均一である	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	接続数の上限以下の点の数は拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	乗数は刻みの開始で零へ戻り反復を回さない刻みでは零のままである	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	同時の更新は逐次より収束が遅いが発散しない	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	固定した点は動かず反復で拘束違反が減る	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/彩色tests.rs	三角形は3色で尾は先頭の色へ入る	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/彩色tests.rs	規則格子と不規則グラフの彩色は点を共有せず色の数が接続数の上限の範囲に収まる	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/曲げ拘束の彩色tests.rs	同じ点を持つ拘束と範囲外の添字を拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/曲げ拘束の彩色tests.rs	色の区間は全拘束を覆い同じ色の中で点を共有しない	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/格子tests.rs	一辺nの格子は構造とせん断の本数が理論値になり上端の行だけが固定である	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/格子tests.rs	平方数でない点の数は拒む	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	一語の符号化は最下位ビットが側で残りが拘束添字である	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	区間の開始は接続数の累積である	残す_公開		
-blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	各点の区間にはその点を持つ拘束だけが昇順で並ぶ	残す_公開		
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	大きな時間刻みでも液膜厚さは負にならない	残す_公開		
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	流出なし境界で総液量を保存する	移す_法則		流出なしの境界で総液量が保存されるという保存則である
-blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	重力接線方向の隣接セルへ液膜が移る	残す_公開		
+クレート	ファイル	関数名	区分	私有に頼る	理由	移した先
+blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	上端を固定した硬い布は有限のまま垂れて上端は動かず目標拘束の乗数が反力を観測する	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	有効な目標拘束は下端の粒子を目標へ寄せ無効なら寄せない	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算tests.rs	有限のコンプライアンスは硬い布より下端が下がる	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算の床tests.rs	床の下に目標を持つ世界固定点の粒子は床で止めた後に目標へ戻る	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算の床tests.rs	床より下へ出た粒子は床の高さへ戻る	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算の曲げtests.rs	曲げのコンプライアンスを変えても距離拘束の伸びの桁は変わらない	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/参照計算の曲げtests.rs	硬い曲げの布は柔らかい曲げの布より二面角の違反が小さく乗数が反力を観測する	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	一辺32の格子の色の数は距離が9で曲げが15である	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	曲げ拘束は静止角零と物性の曲げのコンプライアンスを持ち同じ色の中で粒子を共有しない	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	構造とせん断の拘束がそれぞれの種類のコンプライアンスを持つ	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/布の彩色済み拘束tests.rs	色の区間は全拘束を覆い同じ色の中で粒子を共有しない	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	上端行の粒子添字は先頭一辺粒子数ぶんになる	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	拘束本数が理論値と一致する	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	描画用インデックスは1セルあたり2三角形6添字になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	曲げ拘束の本数が内側の辺の数と一致し一辺2では斜めの1本だけになる	残す_公開			
+blitz_sim	crates/blitz_sim/src/cloth/生成tests.rs	構造は粒子間隔でせん断は斜めの長さを静止長に持つ	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_order_tests.rs	参加者を反転させた接触点集合は昇順でないとして拒まれる	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す	
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	生成した接触拘束の乗数は細分の開始の零から始まり暖機しない	迷う		暖機をしないという判断16を私有の組み立て経由で固定しており、設計の判断の反証に当たるか決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_static_tests.rs	静的世界の側の接触点は世界位置のまま持たれ剛体の側だけが局所へ写る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)	
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	姿勢が恒等でなくても局所点が世界へ戻る	移す_境界待ち	接触拘束のバッチの組み立て(batch_builder)・接触に参加する剛体・積み上げた箱test準備	`接触拘束のバッチの組み立て`と`接触に参加する剛体`が crate の外へ再公開されておらず、準備が私有の接触test準備と積み上げた箱test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	接触法線は第1の参加者から第2の参加者へ向く	移す_境界待ち	接触拘束のバッチの組み立て(batch_builder)・接触に参加する剛体・積み上げた箱test準備	`接触拘束のバッチの組み立て`と`接触に参加する剛体`が crate の外へ再公開されておらず、準備が私有の接触test準備と積み上げた箱test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/batch_generation_tests.rs	面どうしの接触点が全部拘束として残る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 286行 判断11)	
+blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	昇順でない一覧は併走も置き換えも型付きエラーで拒む	迷う		併走と置き換えの拒否の試験だが、入力の履歴の項目の型が再公開されておらず、公開の境界の内か決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	特徴の識別が変わった接触は古い錨を引き継がず新規になる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	生成した接触拘束は並べ替えの後に昇順の鍵で併走へ渡せる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 445行 判断16)	
+blitz_sim	crates/blitz_sim/src/contact/history/履歴の対応tests.rs	継続と終了と開始が鍵の併走で分かれる	迷う		公開の接触の履歴の併走の振る舞いだが、入力の履歴の項目と鍵の型が再公開されておらず、公開の境界の内か決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	同じ配置から二回組んだ島の順序と拘束の順序が一致する	移す_境界待ち	接触拘束のバッチの組み立て(batch_builder)・接触に参加する剛体・接触test準備	`接触拘束のバッチの組み立て`と`接触に参加する剛体`が crate の外へ再公開されておらず、準備が私有の接触test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	離れた二つの箱の塔が別の島になる	迷う		公開の接触島の一覧を構築するの振る舞いだが、入力を私有の接触拘束のバッチの組み立てで作っており、決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/island/island_tests.rs	静的な床を挟んだ二つの箱が別の島になる	迷う		公開の接触島の一覧を構築するの振る舞いだが、入力を私有の接触拘束のバッチの組み立てで作っており、決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	全部の契約を満たす材料は受理される	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	円錐の判定を記して判定する口は円錐の側だけを書き換える	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	円錐を超えた材料は円錐を超えた結末であり退避先ではない	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	数値の契約の破れは円錐の判定より先に答える	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/受理tests.rs	残差が許容差とちょうど等しい材料は受理される	残す_受入・反証		判断13と Issue #59 の第4段階の受理の判定の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	何も記していない材料は受理されない	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	捨てた成分を戻した残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	相補条件を満たさない材料は数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	積まなかった点の残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/契約の破れtests.rs	積んだ接線の行の残差が許容差の一点五倍なら数値の契約を破った結末で落ちる	残す_受入・反証		判断13と Issue #59 の第4段階の数値の契約の破れの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	積まなかった点の残差を連立方程式が覚える	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容tests.rs	許容差の内側と等号ちょうどの行は積まず外側の行だけを積む	残す_受入・反証		判断13の接線の行を積む閾値の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行 判断13)	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/一点だけの接触tests.rs	進めた接線の乗数はその反復の行の向きへ増分を足した値である	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行・350行)	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/乗数tests.rs	接触点一つでは単精度と倍精度の乗数の増分と円錐の判定が一致する	残す_受入・反証		Issue #59 の単精度と倍精度の乗数の一致の試験であり、受入条件の数値を固定する	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/拘束違反tests.rs	接触点一つでは単精度と倍精度の拘束違反が行の許容差の内側で一致する	残す_受入・反証		Issue #59 の単精度と倍精度の拘束違反の一致の試験であり、受入条件の数値を固定する	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線と接線に直交する軸へ遠くまで平行移動しても乗数の増分が変わらない	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs	法線の軸へ遠くまで平行移動すると表現の精度が不足したと答える	残す_受入・反証		Issue #59 の世界位置の大きさに依らない解の受入であり、法線の軸の遠方への移動で型付きの結末を返すことは旧欠陥の直接の反証である	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	固有の向きを捨てた後の残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差tests.rs	直交する軸へ遠くまで平行移動しても残差が行ごとの許容差に収まる	残す_受入・反証		Issue #59 の解けたと見なす許容差が満たすべき条件の受入(判断12・13)であり、閾値を緩めて通してはならない	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索の一致tests.rs	点の数の階層で打ち切る走査は全走査と同じ有効集合と同時解を返す	移す_境界待ち	無作為の法線と接線の連立方程式の生成元(random_system_fixture)・find点の数の多い階層から順に候補・find全部の部分集合を走査した候補	法線と接線の連立方程式(normal_tangential_system)が crate の外へ再公開されておらず、生成元が私有の準備である。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	四点の順を反転しても補正と円錐の判定の合力が変わらない	移す_境界待ち	四隅を積んだ連立方程式(system_fixture)・接触点集合の法線と接線の同時解・接線のラグランジュ乗数	法線と接線の連立方程式(normal_tangential_system)と接線のラグランジュ乗数が crate の外へ再公開されておらず、準備が私有である。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	接線の力が作る回転を法線の乗数の移し替えが打ち消す	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/順序tests.rs	面と面の四点でも全部の点に接線の乗数が載る	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 378行)	
+blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	途中で静穏が崩れると静穏が続いた細分の本数が零へ戻る	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)	
+blitz_sim	crates/blitz_sim/src/contact/rest/休止tests.rs	閾値の本数ぶん静穏が続くと島が休止し再開条件で起きる	残す_受入・反証		設計の文書(剛体の状態と接触)が判断18の休止の反証として名指す(旧名 rest_tests)	
+blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている候補点が接触拘束として実在する	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)	
+blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	余白の内側で離れている接触拘束は非貫通の射影で補正も乗数も生まない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)	
+blitz_sim	crates/blitz_sim/src/contact/余白の点の反力tests.rs	法線反力の無い余白の点は静止摩擦にも参加しない	残す_受入・反証		設計の文書(剛体の状態と接触)が余白の内側の点が力を出さないことを固定する3本として名指す(旧名 margin_point_reaction_tests)	
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	履歴の鍵は二つの剛体の識別子を昇順へ正規化する	移す_境界待ち	剛体と剛体の接触拘束の引数・剛体どうしの基本の引数(非貫通test準備)・剛体と剛体の接触拘束::from試験の引数と試験の刻み幅	`剛体と剛体の接触拘束の引数`が crate の外へ再公開されておらず、準備が私有の非貫通test準備と pub(in crate::contact) の組み立てに頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻した接触点の静止摩擦は法線反力が無いを返さない	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	押し戻していない接触点の静止摩擦は法線反力が無いを返す	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	継続の記録を引き継ぐと細分の終わりの項目にその錨が載る	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦tests.rs	速度段階へ渡す参加点と条件は拘束の引数と解の状態のとおりに組まれる	消した_私有		私有の剛体と剛体の接触拘束の履歴の鍵・静止摩擦の錨の引き継ぎ・速度段階の条件の組み方を今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/接触の閾値tests.rs	十本で閾値へわずかに届かない刻み幅では本数が十一本になる	残す_受入・反証		判断18の休止の閾値の導出への反証であり、設計の文書が名指す(旧名 contact_thresholds_tests)	
+blitz_sim	crates/blitz_sim/src/contact/接触の閾値tests.rs	本番の二つの細分数では余裕を足さずに正本の本数へ達する	残す_受入・反証		判断18の休止の閾値の導出への反証であり、設計の文書が名指す(旧名 contact_thresholds_tests)	
+blitz_sim	crates/blitz_sim/src/contact/接触を解く品質tests.rs	受け取った回数をそのまま返す	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/接触を解く品質tests.rs	回数が零の品質の設定は型付きエラーで拒まれる	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	互いに逆向きへ休止の閾値で並進する対でも余白は静止した対と同じ下限のままである	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	厚みの無い板が相手でも余白は静穏の閾値から求めた下限を下回らない	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の下限tests.rs	静止した二つの剛体では静穏の閾値から求めた下限が返る	残す_受入・反証		判断11の接触生成の余白の下限の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	回る速さを二倍にすると余白の運動の項が二倍になる	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	運動の項が下限を超えるときは幾何の上限で頭打ちにならない	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/接触生成の余白/導出の運動tests.rs	静止した形の相手は余白へ項を足さない	残す_受入・反証		判断11の接触生成の余白の運動の項の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	既定則は摩擦の相乗平均と反発の最大値であり可換である	移す_法則		混合則が可換であるという性質である	crates/blitz_sim/src/テストツール/法則/混合則の既定則.rs
+blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	材質対の上書きは既定則より優先され順を入れ替えても同じである	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/混合則tests.rs	登録されていない材質の接触物性を型付きエラーで拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録と未登録の材質を指す上書きを組み立てが拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	二重登録を拒んだ後も先に登録した値が残る	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/混合則の組み立てtests.rs	値域を破る係数の組を生成が拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	始点と終点を包む大域の箱は両方の端を含む	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す	
+blitz_sim	crates/blitz_sim/src/contact/粗い選別/粗い選別tests.rs	静的どうしと休止中どうしの対は除外される	迷う		公開の候補対の絞り込みの振る舞いだが、準備に私有の衝突の問い合わせの基準原点を使っており、決めきれない	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	基準原点が違う二つの剛体を積むと型付きエラーで拒む	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	渡した相対の中心を引いて写した局所点は世界へ戻すと真の位置での表面の点になる	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/写像tests.rs	細かい位置を持つ二つの剛体の局所点は真の表面の上へ戻る	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs	逆向きの細かい位置が接触の事実を分けるが個別に畳むと分けない	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs	逆向きの細かい位置が貫通量を六割刻み深くするが個別に畳むと動かない	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/繰り上がりtests.rs	粗い横位置が零なら細かい横位置は繰り上がり基準原点と床の相対の中心がその分だけ動く	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/静的世界tests.rs	基準原点が同じなら床の相対の形は細かい位置に依らず動かず点は同じ平面に乗る	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/静的世界tests.rs	床へ向かう細かい位置が貫通量を深くし静的世界側の点は真の床の面の上にある	残す_受入・反証		設計の文書(剛体の状態と接触)が衝突の問い合わせの基準原点の反証の置き場として名指す	
+blitz_sim	crates/blitz_sim/src/contact/速度段階/反発tests.rs	低速の抑制が働くと反発が零に落ちる	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/速度段階/反発tests.rs	反発の後の法線相対速度はニュートンの反発則の値になる	移す_法則		反発後の法線相対速度が -e v_n になるという法則である	crates/blitz_sim/src/テストツール/法則/反発後の法線相対速度.rs
+blitz_sim	crates/blitz_sim/src/contact/速度段階/衝撃tests.rs	動摩擦の上限が効くのは接線の相対速度を零にする衝撃より小さいときだけである	残す_公開			
+blitz_sim	crates/blitz_sim/src/contact/速度段階/衝撃tests.rs	滑走中と印されていない接触点へ動摩擦を適用しない	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	滑走中と印された接触点集合の点は同じ細分の後の反復で補正を返さない	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨が接触点と一致していれば接線変位が零の選択肢を返す	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/射影tests.rs	錨へ戻す補正と進めた接線の乗数が返る	消した_私有		私有の静止摩擦の一細分の解の状態と仮の射影の結果の選択肢を、今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	一点も足していない集計は円錐の内側である	移す_境界待ち	接線のラグランジュ乗数・射影test準備	`接線のラグランジュ乗数`が crate の外へ再公開されておらず、準備が私有の射影test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径の内側なら内側と判定する	移す_境界待ち	接線のラグランジュ乗数・射影test準備	`接線のラグランジュ乗数`が crate の外へ再公開されておらず、準備が私有の射影test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	合力が半径を超えたら超えたと判定する	移す_境界待ち	接線のラグランジュ乗数・射影test準備	`接線のラグランジュ乗数`が crate の外へ再公開されておらず、準備が私有の射影test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐tests.rs	同じ荷重と同じ滑りを四点へ分けても判定は一点のときと変わらない	移す_境界待ち	接線のラグランジュ乗数・射影test準備	`接線のラグランジュ乗数`が crate の外へ再公開されておらず、準備が私有の射影test準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs	接線変位の向きを接平面で回しても増分の大きさと円錐の判定が変わらない	残す_受入・反証		判断13の箱近似を採っていないことの反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	両方が動かせない接触は理由の選択肢を返す	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	柔らかい接触で乗数の増分が負になっても乗数は0以上に留まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	貫通している接触では乗数が正になり両方が押し戻される	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/射影tests.rs	離れている接触では補正も乗数の変化も起きない	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行 判断12)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	接触点が一つの集合では逐次の射影と同じ乗数の増分になる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 324行)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	求めた増分を一度だけ適用すると四点の食い込みが解ける	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	離れている接触点は乗数を積まない	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs	面と面の四点の特異な連立方程式でも全部の点に法線の乗数が載る	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	有効逆質量が反復で下がっても細分に詰める長さは厚みを超えない	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、上限を乗数へ換算する実装が通らないことを固定する	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	深い初期重なりの補正は形の最小の厚みへ切り詰められる	残す_受入・反証		判断12の1細分に詰める長さの上限の反証であり、負の増分の予算tests・適用した分離testsと同じ性質を固定する	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	符号付き貫通量は生成時の値でなく現在の配置から求まる	残す_受入・反証		検収で戻した。設計正本が中身を検査として名指している(剛体の状態と接触.md 314行)	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	重心から外れた接触点でだけ姿勢が補正される	残す_受入・反証		関数名を設計の文書(剛体の状態と接触)が名指している	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/補正tests.rs	静的世界の側は補正を受けない	消した_私有		私有の剛体と静的世界の接触拘束の一回の射影の結果の欄を、今の作りのとおりかで確かめる	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/負の増分の予算tests.rs	乗数の増分が負へ振れても正の分離の増分の累計は形の最小の厚みを超えない	残す_受入・反証		判断12の負の増分で予算が戻らないことの反証であり、試験が「反証にならない」と書く	
+blitz_sim	crates/blitz_sim/src/contact/非貫通/適用した分離tests.rs	補正を配置へ適用して測った分離の増分の累計は形の最小の厚みを超えない	残す_受入・反証		判断12の適用後の分離の増分の上限の反証であり、試験が「反証にならない」と書く	
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/gpuレイアウトtests.rs	粒子バイト列長は件数times32になる	移す_契約		CPUとGPUの粒子のバイト列の長さの取り決めである	crates/blitz_sim/src/テストツール/契約/粒子のバイト列の長さ.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/剛体tests.rs	四つのバッファのバイト数は契約の値であり往復で同じ値へ戻る	移す_往復		4つのバッファのバイト数の契約と、書いた値を読み手が同じ値へ戻す往復である	crates/blitz_sim/src/テストツール/往復/剛体のgpuバッファ.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/剛体tests.rs	読み手は長さの不一致と不正な姿勢と負の逆質量と範囲外の符号を拒む	残す_受入・反証		判断22の読み手の検証の反証であり、試験が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/rigid/質量特性の主軸tests.rs	読み手は非数と無限大と長さ2と長さ0の主軸を拒み丸めの範囲のずれは受理する	残す_受入・反証		判断22の質量特性の読み手の主軸の検証の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/xpbd/目標拘束tests.rs	目標位置は3成分と有効の16バイトであり有効は1と0で写る	移す_契約	目標拘束1件のバイト数・目標位置1件のバイト数	目標拘束のGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/目標拘束のバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/xpbd/目標拘束tests.rs	目標拘束の引数は粒子添字とコンプライアンスの8バイトである	移す_契約	目標拘束1件のバイト数・目標位置1件のバイト数	目標拘束のGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/目標拘束のバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	ラグランジュ乗数の初期値は拘束ごとに4バイトの零である	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	拘束は両端の添字と静止長とコンプライアンスの16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	点は位置3成分と逆質量の16バイトである	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/拘束グラフの表現tests.rs	隣接表は区間の開始が点の数足す1語で項目が拘束の数の2倍語である	移す_契約	点1件のバイト数・拘束1件のバイト数・ラグランジュ乗数1件のバイト数	拘束グラフのGPU表現のバイト列の並びの取り決めである	crates/blitz_sim/src/テストツール/契約/拘束グラフのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/gpuレイアウト/表面流のバイト列tests.rs	表面流セルを行優先の32バイト表現へ変換する	移す_契約		表面流のGPU表現のバイト列の取り決めである	crates/blitz_sim/src/テストツール/契約/表面流セルのバイト表現.rs
+blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	バイト列長は件数times32になる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
+blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	有効にするの種別と拘束添字と目標位置が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
+blitz_sim	crates/blitz_sim/src/intervention/符号化tests.rs	無効にするの種別と拘束添字が正しくエンコードされる	移す_契約		介入のバイト列の固定長と値の位置の取り決めである	crates/blitz_sim/src/テストツール/契約/介入のバイト列.rs
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	箱境界で位置を制限し速度を反射する	残す_公開			
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	粘性は相対速度を減らす	残す_公開			
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	自己寄与を含む密度は正の有限値になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/sph/刻みtests.rs	過密な2粒子は対称に離れる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/bending_compliance.rs	刻み依存量は刻み幅の2乗で割った量になり負と非有限は拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	刻み依存量は刻み幅の2乗で割った量になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/compliance.rs	負と非有限を拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	無限の静止長は生成で拒まれる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	負の静止長は生成で拒まれ拒まれなければ硬い拘束が静止長へ収束しない	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/distance_rest_length_domain_tests.rs	非数の静止長は生成で拒まれ拒まれなければ補正と乗数が非数になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	片方が固定なら補正は全てもう片方に載る	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	等質量で2倍に伸びると半分ずつ中心へ縮む	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/pbd_distance_distribution_tests.rs	静止長どおりなら補正は0になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs	逆質量で割って作り逆質量を掛けると長さへ戻る	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/刻み幅def.rs	正の刻み幅だけを通す	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/曲げのラグランジュ乗数def.rs	逆慣性で割って作り逆慣性を掛けると角へ戻り逆質量を掛けると平方メートルになる	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の参照計算tests.rs	曲げのコンプライアンスを小さくするほど先端の垂れと折れ角が減り硬い距離拘束の伸びは変わらない	残す_受入・反証		Issue #38 の検証シーン(線)の受入であり、曲げのコンプライアンスを変えたときの垂れと伸びの関係を固定する	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	折れ角は真っ直ぐで零で直角で四分の一周であり勾配は数値微分と一致する	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	硬い曲げは折れた3点を静止角へ収束させ2回目以降の増分は零に近づく	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の射影tests.rs	退化は理由の選択肢を返し乗数を変えない	残す_受入・反証		Issue #38 の検証(線の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の片持ちtests.rs	柔らかい曲げで垂らした先端の折れ角は回転力の釣り合いの解析解を満たす	残す_受入・反証		Issue #38 の検証(片持ちの線の解析解と伸びと曲げの独立)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの線の片持ちtests.rs	硬い距離拘束と混ぜても曲げのコンプライアンスは伸びを変えず折れ角だけを変える	残す_受入・反証		Issue #38 の検証(片持ちの線の解析解と伸びと曲げの独立)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	平らな面は静止角が正負どちらの半周でも同じ向きへ折られる	残す_受入・反証		試験が「反証」を名乗る曲げの弧の畳みの反証(Issue #38 のレビュー是正)	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	違反がちょうど正負の半周なら正の半周に決まる	移す_境界待ち	曲げ拘束の正典の射影::拘束違反(pub(super))・曲げtest準備	`拘束違反`が xpbd の私有の項目であり、準備が私有の曲げtest準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの違反の弧の畳みtests.rs	静止角が正負の半周でも現在の角が零なら違反は正の半周に決まる	移す_境界待ち	曲げ拘束の正典の射影::拘束違反(pub(super))・曲げtest準備	`拘束違反`が xpbd の私有の項目であり、準備が私有の曲げtest準備に頼る。宣言の候補	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	勾配は数値微分と一致し総和は零で平らな面でも特異でない	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	平らで零で翼を法線の側へ折ると正で直角に折ると四分の一周になる	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の射影tests.rs	硬い曲げは折れた面を静止角へ収束させ乗数は補正の総量を表す	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/曲げの面の退化tests.rs	退化は理由の選択肢を返し乗数を変えない	残す_受入・反証		Issue #38 の検証(面の曲げ拘束の退化)である	
+blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	乗数に逆質量を掛けた長さは反復で加えた補正の総量と一致する	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	柔らかい接続の定常の隔たりはコンプライアンスと重力と逆質量から解析的に決まる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	目標が毎刻み動くと硬い接続の粒子は動いた目標へ追従する	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	硬い接続は一回の射影で粒子が目標へ一致し乗数は隔たりを逆質量で割った負の値になる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/目標の正典の射影tests.rs	粒子が目標と一致していれば補正せず乗数も変えず逆質量零の粒子は固定の選択肢になる	残す_受入・反証		Issue #37 の検証(目標拘束の正典式)であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の剛性の不変性tests.rs	旧式の定常の伸びは刻み幅と反復回数で桁が変わる	残す_受入・反証		Issue #34 の検証(刻み幅と反復回数に依らない定常の伸び)であり、旧式との対照を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の剛性の不変性tests.rs	正典式の定常の伸びは刻み幅と反復回数に依らず解析解に一致する	残す_受入・反証		Issue #34 の検証(刻み幅と反復回数に依らない定常の伸び)であり、旧式との対照を含む	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	一致した二点の後に乗数を持ち越しても値は変わらない	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	両方が固定なら硬くても柔らかくても理由の選択肢を返す	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の射影の退化tests.rs	二点が一致すれば向きが定まらない選択肢を返す	残す_受入・反証		Issue #34 の検証(距離の射影の退化)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	伸びていればaはbの側へbはaの側へ等しく寄る	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	柔らかい拘束は有限の柔らかさで解析解の残りの伸びへ収束する	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	片方が固定なら補正は全てもう片方に載る	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	硬い拘束の2回目の反復は増分0で乗数を変えない	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である	
+blitz_sim	crates/blitz_sim/src/xpbd/距離の正典の射影tests.rs	硬い拘束は静止長へ収束し乗数は縮めた量を逆質量で割った値になる	残す_受入・反証		Issue #34 の検証(距離拘束の正典式)である	
+blitz_sim	crates/blitz_sim/src/xpbd/静止角def.rs	半周までの有限の角だけを通す	残す_公開			
+blitz_sim	crates/blitz_sim/src/xpbd/静止長def.rs	零と正の有限値だけを通す	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の不変性tests.rs	ねじり拘束の一回の射影は2剛体を同じ回転で回した配置で不変である	残す_受入・反証		判断10のねじり拘束の座標系の不変の反証であり、ファイルの冒頭が「反証」を名乗る	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の収束tests.rs	軸まわりの相対角は静止角へ収束し等方な慣性では軸の傾きが変わらない	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の収束tests.rs	静止の相対姿勢が恒等でなくても軸まわりの相対角は静止角へ収束し両方が動的なら両方が回る	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	中間軸の摂動つきの回転は有限の細分数で反転しジャイロ項を省くと反転しない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	主軸の外の自由回転を600細分進めても角運動量の大きさは初期値の一定倍を越えない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	刻み幅を半分にすると同じ実時間の角運動量の減少量が減る	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	陽的なジャイロ項は高速回転で100細分以内に発散し陰的1段は発散しない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測の観測tests.rs	判断8の観測値を印字する	消した_計器		合否の表明を持たず観測値を印字するだけの計器であり、C1の命令に従って削除した。	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	一定の力を1刻み加えた運動量の変化は細分数に依らず基本刻みと力の積であり衝撃の変化は衝撃そのものである	移す_境界待ち	剛体の参照計算::台帳mut(pub(crate))	`台帳mut`が pub(crate) であり crate の外から呼べない。本番の呼び元は無い。準備を公開の入口へ書き直せば移せる(力と衝撃を台帳へ先に加えてから参照計算を作る)	
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	点自由度と姿勢自由度は同じ距離拘束へ参加し距離が静止長へ収束する	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束tests.rs	柔らかい目標拘束の定常の隔たりはコンプライアンスと重力と質量から解析的に決まる	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束tests.rs	硬い目標拘束は剛体上の点を目標へ一致させ重心へ作用すれば姿勢は変わらない	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/接続拘束tests.rs	重心から離れた局所点どうしは反復で一致し両方の剛体が回る	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/接続拘束tests.rs	重心へ作用する接続の補正は逆質量の比で分かれる	移す_法則		補正が逆質量の比で分かれるという性質である	crates/blitz_sim/src/テストツール/法則/重心へ作用する接続の補正の分配.rs
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	世界固定点の目標拘束の一回の射影は解析解と一致する	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	微小な回転から再構成した角速度は解析値と相対1e_4以内で一致する	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/補正tests.rs	重心へ作用する乗数は回転を生まず補正は逆質量と逆慣性に比例する	移す_法則		補正が逆質量と逆慣性に比例するという性質である	crates/blitz_sim/src/テストツール/法則/重心へ作用する乗数の補正の分配.rs
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/transition_tests.rs	動的から静的を経て動的への状態遷移で状態が初期化される	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/transition_tests.rs	静的から動的への状態遷移で起きた状態と指定の初速を持つ	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/作用tests.rs	重心から離れた点への力は回転力を生み重心への力は生まない	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/台帳tests.rs	登録されていない識別子は参照できない	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/台帳tests.rs	登録の順に識別子が発行され静的な剛体は速度も作用も持てない	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	前の姿勢からの微小回転は回した角と一致し相手の姿勢の局所表現は相対の回転になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	単位長から離れた成分と非有限の成分を拒み単位長の成分を受け入れる	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/姿勢tests.rs	局所点の世界位置と腕と物体原点の復元は回転と平行移動の式どおりである	移す_往復		局所点を世界位置へ写し重心局所へ戻すと元の点になる往復である	crates/blitz_sim/src/テストツール/往復/局所点の世界位置と腕の復元.rs
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	主慣性の零と負と非有限は軸番号つきで拒み三角不等式の破れも拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	箱と球とカプセルの解析式は既知の値になる	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/質量特性tests.rs	質量の零と負と非有限を拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	回転量が上限を超えたエラーの文が単位まで読める形で出る	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	回転量が二分のパイを超える運動学的指定は型付きエラーで拒絶される	残す_公開			
+blitz_sim	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度tests.rs	運動学的剛体の角速度が対数写像の式と解析解で一致する	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/target_batch_tests.rs	別の点を持つ目標拘束は並びと有効を保って通る	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/target_batch_tests.rs	同じ点を持つ2本目と範囲外の点添字を拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	同じ対は2度張られず静止長は初期の距離に等しい	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	同じ種からは同じグラフが出て接続数は不均一である	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/不規則グラフtests.rs	接続数の上限以下の点の数は拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	乗数は刻みの開始で零へ戻り反復を回さない刻みでは零のままである	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	同時の更新は逐次より収束が遅いが発散しない	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/参照計算tests.rs	固定した点は動かず反復で拘束違反が減る	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/彩色tests.rs	三角形は3色で尾は先頭の色へ入る	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/彩色tests.rs	規則格子と不規則グラフの彩色は点を共有せず色の数が接続数の上限の範囲に収まる	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/曲げ拘束の彩色tests.rs	同じ点を持つ拘束と範囲外の添字を拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/曲げ拘束の彩色tests.rs	色の区間は全拘束を覆い同じ色の中で点を共有しない	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/格子tests.rs	一辺nの格子は構造とせん断の本数が理論値になり上端の行だけが固定である	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/格子tests.rs	平方数でない点の数は拒む	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	一語の符号化は最下位ビットが側で残りが拘束添字である	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	区間の開始は接続数の累積である	残す_公開			
+blitz_sim	crates/blitz_sim/src/拘束グラフ/隣接表tests.rs	各点の区間にはその点を持つ拘束だけが昇順で並ぶ	残す_公開			
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	大きな時間刻みでも液膜厚さは負にならない	残す_公開			
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	流出なし境界で総液量を保存する	移す_法則		流出なしの境界で総液量が保存されるという保存則である	crates/blitz_sim/src/テストツール/法則/表面流の総液量の保存.rs
+blitz_sim	crates/blitz_sim/src/表面流/刻みtests.rs	重力接線方向の隣接セルへ液膜が移る	残す_公開			
