@@ -62,6 +62,8 @@ pub(crate) mod 明るさの圧縮test準備;
 pub(crate) mod 時間適応test準備;
 #[path = "テストツール/決定性.rs"]
 pub(crate) mod 決定性;
+#[path = "テストツール/仕様.rs"]
+mod 仕様;
 #[path = "テストツール/法則.rs"]
 pub(crate) mod 法則;
 #[path = "テストツール/画素内ずらしの列test準備.rs"]
