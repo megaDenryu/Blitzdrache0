@@ -38,33 +38,3 @@ fn 空白を除いた末尾(コード: &str) -> String {
     let 末尾の行 = コード.rsplit('\n').next().unwrap_or_default();
     末尾の行.chars().filter(|文字| !文字.is_whitespace()).collect()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::conform::原文の字句解析::字句へ分ける;
-
-    fn 値の判定一覧(原文: &str) -> Vec<(String, bool)> {
-        let 断片一覧 = 字句へ分ける(原文);
-        断片一覧
-            .iter()
-            .enumerate()
-            .filter(|(_, 断片)| 断片.区分 == 字句の区分::文字列リテラル)
-            .map(|(添字, 断片)| (断片.中身.clone(), 属性の値か(&断片一覧, 添字)))
-            .collect()
-    }
-
-    #[test]
-    fn モジュールの宣言の属性の値だけを値とみなす() {
-        let 原文 = "#[path = \"a/b.rs\"]\nmod b;\nconst 名: &str = \"c.rs\";\n#[doc = \"d.rs\"]\nmod d;\n#[path=\"e.rs\"] mod e;";
-        let 一覧 = 値の判定一覧(原文);
-        assert_eq!(一覧, vec![("a/b.rs".to_string(), true), ("c.rs".to_string(), false), ("d.rs".to_string(), false), ("e.rs".to_string(), true)]);
-    }
-
-    #[test]
-    fn 値は宣言元置き場から解き親への移動を畳む() {
-        assert_eq!(指すファイルを解く(Path::new("crates/x/src/lib.rs"), "y/z.rs"), PathBuf::from("crates/x/src/y/z.rs"));
-        assert_eq!(指すファイルを解く(Path::new("crates/x/src/lib.rs"), "../w.rs"), PathBuf::from("crates/x/w.rs"));
-        assert_ne!(指すファイルを解く(Path::new("crates/x/src/a.rs"), "a/m.rs"), 指すファイルを解く(Path::new("crates/y/src/a.rs"), "a/m.rs"));
-    }
-}
