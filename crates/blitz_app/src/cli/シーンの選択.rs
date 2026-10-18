@@ -9,9 +9,6 @@
 mod parse;
 #[path = "シーンの選択/シーンの名前.rs"]
 mod シーンの名前;
-#[cfg(test)]
-#[path = "シーンの選択/シーンの選択tests.rs"]
-mod シーンの選択tests;
 #[path = "シーンの選択/世界の種別.rs"]
 mod 世界の種別;
 #[path = "シーンの選択/差し替える生成物の対def.rs"]

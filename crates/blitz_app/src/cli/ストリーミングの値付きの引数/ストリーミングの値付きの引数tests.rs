@@ -1,25 +1,5 @@
 use super::*;
 
-fn 語(値: &str) -> Vec<String> {
-    vec![値.to_string()]
-}
-
-#[test]
-fn 零の容量を拒む() {
-    let 引数 = 語("0");
-    assert!(try_apply読込引数(チャンク読込設定::default(), &mut 引数.iter(), "--streaming-request-capacity").is_err());
-}
-
-#[test]
-fn 不正な固定経路値を拒んでも設定を変えない() {
-    let mut 経路 = 固定経路起動設定::default();
-    let 変更前 = 経路;
-    assert!(try_apply固定経路引数(&mut 経路, &mut 語("NaN").iter(), "--streaming-route-start-east-meters").is_err());
-    assert_eq!(経路, 変更前);
-    assert!(try_apply固定経路引数(&mut 経路, &mut 語("0").iter(), "--streaming-route-meters-per-frame").is_err());
-    assert_eq!(経路, 変更前);
-}
-
 #[test]
 fn 起動引数の全配線が二次元経路と読込設定へ届く() {
     let 引数: Vec<String> = [

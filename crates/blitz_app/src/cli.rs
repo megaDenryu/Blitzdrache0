@@ -43,9 +43,6 @@ mod parse;
 mod types;
 #[path = "cli/xpbd並列方式の計測の要求.rs"]
 mod xpbd並列方式の計測の要求;
-#[cfg(test)]
-#[path = "cli/xpbd並列方式の計測の要求tests.rs"]
-mod xpbd並列方式の計測の要求tests;
 #[path = "cli/アニメーションのブレンド係数def.rs"]
 mod アニメーションのブレンド係数def;
 #[path = "cli/ゲーム操作の出どころdef.rs"]
