@@ -22,12 +22,12 @@ const 生値の行の見出し: 報告の見出し = 報告の見出し::from定
 /// 生値の1行が持つ語の数。生値・読み取り順・区間名・経過ミリ秒の4つである。
 const 生値の行の語の数: usize = 4;
 
-pub(crate) struct 生標本の読み取り {
-    pub(crate) 窓の標本数: usize,
-    pub(crate) 生値一覧: Vec<フレーム別の生値>,
+pub(super) struct 生標本の読み取り {
+    pub(super) 窓の標本数: usize,
+    pub(super) 生値一覧: Vec<フレーム別の生値>,
 }
 
-pub(crate) fn try_読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収Error> {
+pub(super) fn try_読む(報告: &終了時報告, 条件名: &str) -> Result<生標本の読み取り, 検収Error> {
     let 窓の標本数 = 報告.try_見出しの1行(&見出し)?.try_鍵に結ばれた数(&窓の標本数の鍵, 鍵に値が結ばれる形::等号の後ろが値である)?;
     let mut 生値一覧 = Vec::new();
     for 行 in 報告.見出しで始まる行の一覧(&生値の行の見出し) {

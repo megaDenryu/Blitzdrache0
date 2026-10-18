@@ -10,10 +10,6 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
     match 引数値 {
         "--unlit" => 設定.ライティング.有効 = false,
         "--particles" => 設定.粒子表示 = 粒子表示モード::粒子トイ,
-        "--surface-flow" => 設定.粒子表示 = 粒子表示モード::表面流,
-        "--sph-512" => 設定.粒子表示 = 粒子表示モード::SPH粒子512個,
-        "--sph-1024" => 設定.粒子表示 = 粒子表示モード::SPH粒子1024個,
-        "--sph-2048" => 設定.粒子表示 = 粒子表示モード::SPH粒子2048個,
         "--report-gpu-times" => 設定.gpu時間報告 = true,
         "--report-gpu-frame-times" => 設定.gpu時間のフレーム別生値報告 = true,
         "--report-atmosphere-passes" => 設定.大気のベイク済み画像パス数報告 = true,

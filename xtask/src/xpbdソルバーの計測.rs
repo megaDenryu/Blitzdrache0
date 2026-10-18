@@ -34,6 +34,8 @@ mod schedule;
 mod summary;
 #[path = "xpbdソルバーの計測/table.rs"]
 mod table;
+#[path = "xpbdソルバーの計測/分位点の確認.rs"]
+mod 分位点の確認;
 
 use std::process::ExitCode;
 
