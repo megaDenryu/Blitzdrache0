@@ -2,7 +2,7 @@
 
 use blitz_render::地形詳細段;
 
-use super::test準備::{calc選択器, ヒステリシス幅, 単独の段, 基準距離, 視点};
+use crate::テストツール::地形詳細段の選択test準備::{calc選択器, ヒステリシス幅, 単独の段, 基準距離, 視点};
 use crate::チャンク座標;
 
 #[test]

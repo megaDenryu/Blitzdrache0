@@ -38,3 +38,35 @@ mod 可視判定の選別test準備;
 mod 個体詳細段の選択test準備;
 #[path = "テストツール/光空間直方体test準備.rs"]
 mod 光空間直方体test準備;
+#[path = "テストツール/テクスチャ格納形式test準備.rs"]
+pub(crate) mod テクスチャ格納形式test準備;
+#[path = "テストツール/カタログの旧版移行test準備.rs"]
+pub(crate) mod カタログの旧版移行test準備;
+#[path = "テストツール/チャンク目録test準備.rs"]
+pub(crate) mod チャンク目録test準備;
+#[path = "テストツール/インスタンス群test準備.rs"]
+pub(crate) mod インスタンス群test準備;
+#[path = "テストツール/実行時シーンの複数材質のバイト位置test準備.rs"]
+pub(crate) mod 実行時シーンの複数材質のバイト位置test準備;
+#[path = "テストツール/地表の層の重ね合わせtest準備.rs"]
+pub(crate) mod 地表の層の重ね合わせtest準備;
+#[path = "テストツール/静的物理形状を持つシーンtest準備.rs"]
+pub(crate) mod 静的物理形状を持つシーンtest準備;
+#[path = "テストツール/チャンク格子test準備.rs"]
+pub(crate) mod チャンク格子test準備;
+#[path = "テストツール/固定経路test準備.rs"]
+pub(crate) mod 固定経路test準備;
+#[path = "テストツール/高さ場の問い合わせtest準備.rs"]
+pub(crate) mod 高さ場の問い合わせtest準備;
+#[path = "テストツール/世界への問い合わせtest準備.rs"]
+pub(crate) mod 世界への問い合わせtest準備;
+#[path = "テストツール/明るさの圧縮test準備.rs"]
+mod 明るさの圧縮test準備;
+#[path = "テストツール/地形詳細段の選択test準備.rs"]
+mod 地形詳細段の選択test準備;
+#[path = "テストツール/自動露出test準備.rs"]
+mod 自動露出test準備;
+#[path = "テストツール/時間適応test準備.rs"]
+mod 時間適応test準備;
+#[path = "テストツール/目標補正段の導出test準備.rs"]
+mod 目標補正段の導出test準備;

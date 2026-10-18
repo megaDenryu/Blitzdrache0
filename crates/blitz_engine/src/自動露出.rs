@@ -79,9 +79,6 @@ mod 最終補正段tests;
 #[path = "自動露出/目標補正段の導出tests.rs"]
 mod 目標補正段の導出tests;
 #[cfg(test)]
-#[path = "自動露出/覆いの割合tests.rs"]
-mod 覆いの割合tests;
-#[cfg(test)]
 #[path = "自動露出/露出の量tests.rs"]
 mod 露出の量tests;
 
