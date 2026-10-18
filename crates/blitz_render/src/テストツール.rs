@@ -42,20 +42,20 @@
 //! - `点光源の影` の影資源の添字: 宣言の順番から影資源の添字を決める
 //! - `extent` の中間画像と矩形: 確保した中間画像の扱いを判定し、描く矩形を確定する
 
-#[path = "テストツール/法則.rs"]
-mod 法則;
-#[path = "テストツール/往復.rs"]
-mod 往復;
-#[path = "テストツール/決定性.rs"]
-mod 決定性;
-#[path = "テストツール/契約.rs"]
-mod 契約;
 #[path = "テストツール/スカイビューtest準備.rs"]
 pub(crate) mod スカイビューtest準備;
 #[path = "テストツール/大気test準備.rs"]
 pub(crate) mod 大気test準備;
 #[path = "テストツール/大気の向きtest準備.rs"]
 pub(crate) mod 大気の向きtest準備;
+#[path = "テストツール/契約.rs"]
+mod 契約;
+#[path = "テストツール/往復.rs"]
+mod 往復;
+#[path = "テストツール/決定性.rs"]
+mod 決定性;
+#[path = "テストツール/法則.rs"]
+mod 法則;
 #[path = "テストツール/空中遠近ボリュームtest準備.rs"]
 pub(crate) mod 空中遠近ボリュームtest準備;
 #[path = "テストツール/遠方環境の消費式test準備.rs"]

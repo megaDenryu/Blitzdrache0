@@ -4,8 +4,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::renderer::描画束置き場def::シーン描画資源def::描画対象資源def::可視id列の内容検査::可視ID列の内容検査;
 use crate::cascade::距離区分番号;
+use crate::renderer::描画束置き場def::シーン描画資源def::描画対象資源def::可視id列の内容検査::可視ID列の内容検査;
 use crate::可視個体の選別::{パス別描画範囲, 可視ID列Error, 可視ID列を読むパス数, 可視パス, 段別描画範囲};
 
 /// パスごとの可視IDの並びから、段を1つだけ持つ計画を作る。列は正典順に連結し、区間はその位置と件数を指す。

@@ -5,8 +5,8 @@
 
 use blitz_math::メートル;
 
-use crate::renderer::描画束置き場def::シーン描画資源def::描画対象資源def::書き換える頂点の最新の内容def::書き換える頂点の最新の内容;
 use crate::error::頂点の書き換えError;
+use crate::renderer::描画束置き場def::シーン描画資源def::描画対象資源def::書き換える頂点の最新の内容def::書き換える頂点の最新の内容;
 use crate::vertex::頂点;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::描画シーン素材def::頂点の原点からの距離の上限;

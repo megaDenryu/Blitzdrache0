@@ -4,8 +4,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::renderer::描画束置き場def::シーン描画資源def::チャンク描画資源def::重みの画像を書き換える資源def::重みの控えと写した版def::重みの控えと写した版;
 use crate::error::重みの画像の書き換えError;
+use crate::renderer::描画束置き場def::シーン描画資源def::チャンク描画資源def::重みの画像を書き換える資源def::重みの控えと写した版def::重みの控えと写した版;
 use crate::vulkan::材質資源表::資源表世代ID;
 
 const 読込時: [u8; 8] = [0; 8];

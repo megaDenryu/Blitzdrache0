@@ -7,7 +7,7 @@
 use super::多段test準備::m;
 use crate::cascade::split;
 use crate::cascade::奥行きの範囲def::奥行きの範囲;
-use crate::cascade::{距離区分の境界数, 距離区分を選ぶ, 多段設定, 距離区分番号};
+use crate::cascade::{多段設定, 距離区分の境界数, 距離区分を選ぶ, 距離区分番号};
 
 #[test]
 fn 分割深度が単調で距離区分の区間に隙間が無い() {

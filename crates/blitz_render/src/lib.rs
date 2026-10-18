@@ -45,6 +45,9 @@ mod シェーダーの組;
 mod スキンメッシュ素材def;
 #[path = "テクスチャ素材def.rs"]
 mod テクスチャ素材def;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ディスクリプタ索引上限def.rs"]
 mod ディスクリプタ索引上限def;
 #[path = "パス時間の分布.rs"]
@@ -116,9 +119,6 @@ mod 読み戻し画像def;
 pub mod 遠方環境;
 #[path = "間接照明.rs"]
 pub mod 間接照明;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の影の出し方};
 pub use error::{
     UIテクスチャの部分の書き換えError, ウインドウの描画先Error, レンダラーError, 布Error, 描き方の変更Error, 視点ごとの描画資源Error, 重ね描きError, 重みの画像の書き換えError, 頂点の書き換えError

@@ -1,8 +1,8 @@
 //! 暖機の進みの回帰テスト。暖機は共有の焼き上げを積んだ最初のフレームを送信したスロットの次の待機で済み、それより前には済まない。GPU時間の計測がこの状態を読む。
 //! 参照: `_doc/計画/評価軸.md`
 
-use crate::renderer::描画の計測def::暖機の進みdef::暖機の進み;
 use crate::renderer::描画の計測def::暖機の状態;
+use crate::renderer::描画の計測def::暖機の進みdef::暖機の進み;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::パス別gpu計測::共有の焼き上げの有無;
 
