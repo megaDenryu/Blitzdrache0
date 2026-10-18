@@ -2,6 +2,8 @@
 //! 起動直後に出す構成の要約は`composition`にある。1つの報告の行の整形は、その報告の名前を持つ子のモジュールが持つ。
 
 pub(crate) mod composition;
+#[path = "reports/読み戻した位置の生成errordef.rs"]
+pub(crate) mod 読み戻した位置の生成errordef;
 #[path = "reports/cpu側のフレーム間隔.rs"]
 pub(crate) mod cpu側のフレーム間隔;
 pub(crate) mod game;

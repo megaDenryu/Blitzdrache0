@@ -19,7 +19,7 @@ fn 局所可視度は値域の外を拒む() {
 fn 遮蔽半径は正でない長さを拒む() {
     assert!(遮蔽半径::try_new(メートル::new(0.0)).is_err());
     assert!(遮蔽半径::try_new(メートル::new(-1.0)).is_err());
-    assert!(遮蔽半径::try_new(メートル::new(f32::INFINITY)).is_err());
+    assert!(遮蔽半径::try_new(メートル::new(1.0) * f32::INFINITY).is_err());
     assert!(遮蔽半径::try_new(メートル::new(0.5)).is_ok());
 }
 

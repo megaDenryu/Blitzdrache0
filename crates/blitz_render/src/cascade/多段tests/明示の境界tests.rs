@@ -10,7 +10,7 @@ fn 単調でない境界を拒む() {
     assert!(明示の距離区分境界::try_new([メートル::new(100.0), メートル::new(25.0), メートル::new(1000.0)]).is_err());
     assert!(明示の距離区分境界::try_new([メートル::new(25.0), メートル::new(25.0), メートル::new(1000.0)]).is_err());
     assert!(明示の距離区分境界::try_new([メートル::new(-1.0), メートル::new(25.0), メートル::new(1000.0)]).is_err());
-    assert!(明示の距離区分境界::try_new([メートル::new(25.0), メートル::new(100.0), メートル::new(f32::INFINITY)]).is_err());
+    assert!(明示の距離区分境界::try_new([メートル::new(25.0), メートル::new(100.0), メートル::new(1.0) * f32::INFINITY]).is_err());
 }
 
 #[test]
