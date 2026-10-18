@@ -108,7 +108,7 @@ pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
 #[cfg(test)]
-pub(in crate::contact) use 倍精度の参照計算::{倍精度のメートル, 倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 参照計算の許容差の由来};
+pub(in crate::contact) use 倍精度の参照計算::{倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 参照計算の許容差の由来};
 #[cfg(test)]
 pub(in crate::contact) use 単精度の解の内訳def::単精度の解の内訳;
 #[cfg(test)]
