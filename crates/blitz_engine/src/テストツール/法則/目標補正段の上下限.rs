@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テストツール::目標補正段の導出test準備::中間のビン;
 use crate::sky::露出補正段;
+use crate::テストツール::目標補正段の導出test準備::中間のビン;
 use crate::自動露出::{try_calc目標補正段, 最後のビンの添字, 目標中間灰, 自動補正段の上下限, 輝度ヒストグラム};
 
 /// 画素が集まるビンの見本。
