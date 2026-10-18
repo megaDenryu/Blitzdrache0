@@ -5,6 +5,7 @@ use std::cmp::Ordering;
 use std::ops::{Div, Mul};
 
 use super::meter::メートル;
+use super::単位の量の生成Error;
 use super::逆メートルdef::逆メートル;
 
 /// 平方メートル単位の面積。生値の取り出しは境界(GPU・外部API)専用と明示する。
@@ -14,6 +15,20 @@ pub struct 平方メートル(f32);
 
 impl 平方メートル {
     pub const fn new(値: f32) -> Self {
+        assert!(値.is_finite(), "平方メートル::new に渡す値は有限でなければならない。外から来た値は try_new で作る");
+        Self(値)
+    }
+
+    /// 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
+    pub fn try_new(値: f32) -> Result<Self, 単位の量の生成Error> {
+        if !値.is_finite() {
+            return Err(単位の量の生成Error::非有限値 { 値: f64::from(値) });
+        }
+        Ok(Self(値))
+    }
+
+    /// 値を検査せずに作る。単位の型どうしの演算と `blitz_math` の内側が使い、演算は検査しない(0秒で割れば無限大になる)。
+    pub(crate) const fn from検査なしの値(値: f32) -> Self {
         Self(値)
     }
 
@@ -43,7 +58,7 @@ impl Div for 平方メートル {
 impl Div<平方メートル> for メートル {
     type Output = 逆メートル;
     fn div(self, 面積: 平方メートル) -> 逆メートル {
-        逆メートル::new(self.値() / 面積.0)
+        逆メートル::from検査なしの値(self.値() / 面積.0)
     }
 }
 
