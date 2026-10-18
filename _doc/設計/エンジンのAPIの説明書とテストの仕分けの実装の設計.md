@@ -140,18 +140,21 @@ D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つフ
 
 | 単位 | 中身 | 兵士のモデル | 状態 |
 |---|---|---|---|
-| G0 | blitz_math の外の `new` の呼び出しの分類 | Sonnet 5.5・medium | 実行中 |
-| G1 | blitz_math の単位の量の作り方 | Sonnet 5.5・medium | 実行中 |
+| G0 | blitz_math の外の `new` の呼び出しの分類 | Sonnet 5.5・medium | 完了(3315930f8。本番の (a) 外から来た値 101件・(c) 番兵 2件・非有限を渡すテスト38行) |
+| G1 | blitz_math の単位の量の作り方 | Sonnet 5.5・medium | 検収待ち(09b2b47ba。軽い検証の clippy の redundant_field_names 2件を c91ac569c で、new の panic で落ちたテスト6件を 9119ec049 で同じ兵士が直した) |
 | G2 | blitz_sim の剛体と h | Opus 5.5・medium | 未着手 |
 | G3 | blitz_sim の XPBD と布 | Sonnet 5.5・medium | 未着手 |
 | G4 | blitz_engine の描画の準備 | Opus 5.5・medium | 未着手 |
 | G5 | blitz_engine の世界のアセットの型 | Sonnet 5.5・medium | 未着手 |
-| G6 | blitz_engine の並びの順 | Sonnet 5.5・medium | 未着手 |
+| G6 | blitz_engine の並びの順 | Sonnet 5.5・medium | 検収待ち(d54008b2f。将軍の起動の停止の指示の前に起動した) |
 | G7 | blitz_asset_compiler の片付けと識別子の重なり | Opus 5.5・medium | 未着手 |
 | G8 | アセットコンパイラと blitz_collision の非有限 | Sonnet 5.5・medium | 未着手 |
-| G9 | どの単位も受け持たないクレートの外から来た値と番兵 | Opus 5.5・medium | 未着手 |
+| G9a | blitz_app・blitz_render・blitz_editor の外から来た値 | Opus 5.5・medium | 未着手 |
+| G9b | blitz_chunk_editing_core・view の外から来た値 | Sonnet 5.5・medium | 未着手 |
 | G10 | 物理の量の非有限の回帰テスト | Sonnet 5.5・medium | 未着手 |
 
 2026-10-19: 参謀の反論を受けて設計を直した。外から来た値を `new` へ渡す既存の呼び出しを分類する G0 と、受け持ちの無いクレートの G9、非有限の表を後でまとめて書く G10 を足し、片付けの規則を判断事項1の推奨の文(目印の項目の規則)にそろえた。5時間の使用率が82%のため、G0 と G1 だけを先に起動した。
 
 2026-10-19 3時: もう1人の大佐(決まった変更の任務。設計は `決まった変更/設計と命令.md`)と、本番のファイルの所有で線を引いた。もう1人の大佐の単位(G1〜G8)が直す本番のファイルの中のテストは、D の兵士が触らない。G の単位がコミットを終えたら知らせを受け、そのファイルの中に残ったテストを D の後の回で移すか消す。非有限を拒む仕様の回帰テストは、クレートごとに `テストツール/仕様/物理の量の非有限.rs` の1件の表にそろえ、両方の任務の兵士が見本を足す。
+
+2026-10-19 3時10分: 将軍の指示で、5時間の使用率が戻る4時10分まで G2 以降を起動しない。G0 の結果で、受け持ちの無いモジュールを G2・G4・G5・G8 へ割り当て、G9 を G9a と G9b に分けた。
