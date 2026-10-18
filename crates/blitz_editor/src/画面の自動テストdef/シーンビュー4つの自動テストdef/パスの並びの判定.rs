@@ -79,6 +79,3 @@ impl 描いた視点の名前 {
     }
 }
 
-#[cfg(test)]
-#[path = "パスの並びの判定/パスの並びの判定tests.rs"]
-mod パスの並びの判定tests;

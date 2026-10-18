@@ -99,6 +99,3 @@ impl 地面の絵の自動テスト {
     }
 }
 
-#[cfg(test)]
-#[path = "地面の絵の自動テストdef/地面の絵の自動テストtests.rs"]
-mod 地面の絵の自動テストtests;

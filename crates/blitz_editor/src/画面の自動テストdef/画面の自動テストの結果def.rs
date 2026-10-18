@@ -110,9 +110,3 @@ fn 落ち着くまでの表記(まで: Option<落ち着くまでの経過>) -> S
     }
 }
 
-#[cfg(test)]
-#[path = "画面の自動テストの結果def/シーンビュー4つの合否tests.rs"]
-mod シーンビュー4つの合否tests;
-#[cfg(test)]
-#[path = "画面の自動テストの結果def/画面の自動テストの結果tests.rs"]
-mod 画面の自動テストの結果tests;

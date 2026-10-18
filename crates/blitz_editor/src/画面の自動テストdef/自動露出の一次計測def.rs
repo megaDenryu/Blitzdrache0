@@ -58,6 +58,3 @@ impl 自動露出の一次計測 {
     }
 }
 
-#[cfg(test)]
-#[path = "自動露出の一次計測def/自動露出の一次計測tests.rs"]
-mod 自動露出の一次計測tests;

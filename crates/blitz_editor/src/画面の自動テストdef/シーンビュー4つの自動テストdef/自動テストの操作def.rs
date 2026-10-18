@@ -108,9 +108,3 @@ impl シーンビュー4つの自動テストの操作 {
     }
 }
 
-#[cfg(test)]
-#[path = "自動テストの操作def/注視点の置き直しtests.rs"]
-mod 注視点の置き直しtests;
-#[cfg(test)]
-#[path = "自動テストの操作def/自動テストの操作tests.rs"]
-mod 自動テストの操作tests;

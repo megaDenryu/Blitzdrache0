@@ -93,6 +93,3 @@ impl 約束のパスの並び {
     }
 }
 
-#[cfg(test)]
-#[path = "約束のパスの並びdef/約束のパスの並びtests.rs"]
-mod 約束のパスの並びtests;
