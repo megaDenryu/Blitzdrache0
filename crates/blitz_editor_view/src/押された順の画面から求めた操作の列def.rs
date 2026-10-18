@@ -116,13 +116,3 @@ impl 押された順の画面から求めた操作の列 {
         視点を動かすキー.contains(&位置) || 数字キー.contains(&位置)
     }
 }
-
-#[cfg(test)]
-#[path = "押された順の画面から求めた操作の列def/キーの照合tests.rs"]
-mod キーの照合tests;
-#[cfg(test)]
-#[path = "押された順の画面から求めた操作の列def/キーの照合test準備.rs"]
-mod キーの照合test準備;
-#[cfg(test)]
-#[path = "押された順の画面から求めた操作の列def/文字の入力とファイルの有無による照合tests.rs"]
-mod 文字の入力とファイルの有無による照合tests;

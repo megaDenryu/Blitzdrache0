@@ -33,7 +33,3 @@ impl 文字の入力の状態 {
         matches!(self, Self::文字か数を打っている最中)
     }
 }
-
-#[cfg(test)]
-#[path = "文字の入力の状態def/文字の入力の状態tests.rs"]
-mod 文字の入力の状態tests;

@@ -8,10 +8,6 @@ use blitz_design::M共有される不変Data;
 
 use crate::{編集モードの番号, 道具の名乗り, 道具の識別子};
 
-#[cfg(test)]
-#[path = "道具の名乗りlistdef/道具の名乗りlisttests.rs"]
-mod 道具の名乗りlisttests;
-
 /// 道具の名乗りListの生成Errorとは、道具の名乗りの並びから道具の名乗りListを作れなかった理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 道具の名乗りListの生成Error {

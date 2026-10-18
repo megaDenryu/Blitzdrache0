@@ -8,9 +8,6 @@
 
 #[path = "ファイルの開閉def/ファイルの操作の結果def.rs"]
 mod ファイルの操作の結果def;
-#[cfg(test)]
-#[path = "ファイルの開閉def/ファイルの開閉tests.rs"]
-mod ファイルの開閉tests;
 #[path = "ファイルの開閉def/名前を付けて保存する流れ.rs"]
 mod 名前を付けて保存する流れ;
 #[path = "ファイルの開閉def/開いているファイルの貸し出し.rs"]

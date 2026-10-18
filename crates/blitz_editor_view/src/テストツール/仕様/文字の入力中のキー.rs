@@ -23,17 +23,23 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
     let mut 残ったキーの数 = 0;
     for 何回目 in 0..3 {
         let 渡す出来事 = if 何回目 == 2 { 出来事の列.clone() } else { Vec::new() };
-        let _ = eguiの本体.run(egui::RawInput { events: 渡す出来事, ..egui::RawInput::default() }, |本体| {
-            列.この描画のキーを積む(本体, true);
-            残ったキーの数 += 本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
-            let _ = egui::CentralPanel::default().show(本体, |ui| {
-                let 反応 = ui.text_edit_singleline(&mut 文);
-                if 何回目 == 0 {
-                    反応.request_focus();
-                }
-            });
-            列.描いた後の文字の入力を書き留める(本体);
-        });
+        let _ = eguiの本体.run(
+            egui::RawInput {
+                events: 渡す出来事,
+                ..egui::RawInput::default()
+            },
+            |本体| {
+                列.この描画のキーを積む(本体, true);
+                残ったキーの数 += 本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
+                let _ = egui::CentralPanel::default().show(本体, |ui| {
+                    let 反応 = ui.text_edit_singleline(&mut 文);
+                    if 何回目 == 0 {
+                        反応.request_focus();
+                    }
+                });
+                列.描いた後の文字の入力を書き留める(本体);
+            },
+        );
     }
     (列.渡す(), 残ったキーの数)
 }

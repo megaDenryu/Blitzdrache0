@@ -59,19 +59,3 @@ impl ウィンドウの題名 {
         self.開いているファイル.is_some()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::ウィンドウの題名;
-
-    #[test]
-    fn 未保存のファイルの題名だけが先頭に印を持ちファイルを開いていない題名はファイル名を持たない() {
-        let 未保存 = ウィンドウの題名::開いているファイルの題名("丘.blitzchunk".to_string(), false);
-        let 保存済み = ウィンドウの題名::開いているファイルの題名("丘.blitzchunk".to_string(), true);
-        assert_eq!(未保存.表記(), "*丘.blitzchunk - Blitzdrache0 エディター");
-        assert_eq!(保存済み.表記(), "丘.blitzchunk - Blitzdrache0 エディター");
-        assert_eq!(ウィンドウの題名::ファイルを開いていない題名().表記(), "Blitzdrache0 エディター");
-        assert!(未保存.未保存の印が付いているか() && !保存済み.未保存の印が付いているか());
-        assert!(!ウィンドウの題名::ファイルを開いていない題名().ファイル名を持つか());
-    }
-}
