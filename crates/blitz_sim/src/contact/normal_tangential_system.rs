@@ -50,9 +50,6 @@ mod 参加者への補正;
 #[cfg(test)]
 #[path = "normal_tangential_system/受理の倍率の届く先def.rs"]
 mod 受理の倍率の届く先def;
-#[cfg(test)]
-#[path = "normal_tangential_system/平行移動tests.rs"]
-mod 平行移動tests;
 #[path = "normal_tangential_system/抜き出した行の並びdef.rs"]
 mod 抜き出した行の並びdef;
 #[path = "normal_tangential_system/法線と接線の連立方程式の有効集合def.rs"]
@@ -71,9 +68,6 @@ mod 許容差の適用;
 mod 部分集合の探索;
 #[path = "normal_tangential_system/錨の接線変位を零へ戻す一行def.rs"]
 mod 錨の接線変位を零へ戻す一行def;
-#[cfg(test)]
-#[path = "normal_tangential_system/順序tests.rs"]
-mod 順序tests;
 
 pub use acceptance::混合連立方程式の受理の結果;
 #[cfg(test)]

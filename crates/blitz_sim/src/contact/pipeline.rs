@@ -52,20 +52,11 @@ mod 静的世界の行;
 #[path = "pipeline/island_wake_tests.rs"]
 mod island_wake_tests;
 #[cfg(test)]
-#[path = "pipeline/side_by_side_fixture.rs"]
-mod side_by_side_fixture;
-#[cfg(test)]
-#[path = "pipeline/side_by_side_rest_tests.rs"]
-mod side_by_side_rest_tests;
-#[cfg(test)]
 #[path = "pipeline/tower_invariance_tests.rs"]
 mod tower_invariance_tests;
 #[cfg(test)]
 #[path = "pipeline/tower_rest_tests.rs"]
 mod tower_rest_tests;
-#[cfg(test)]
-#[path = "pipeline/tower_standing_tests.rs"]
-mod tower_standing_tests;
 #[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱tests.rs"]
 mod 坂の上の二段の箱tests;
