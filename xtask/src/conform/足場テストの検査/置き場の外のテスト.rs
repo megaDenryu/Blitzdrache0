@@ -4,6 +4,7 @@
 
 use std::path::{Path, PathBuf};
 
+use super::クレートの名前def::クレートの名前;
 use crate::conform::violation::違反;
 use crate::conform::原文の字句解析::{字句の区分, 字句へ分ける};
 use crate::conform::試験のファイル::回帰テストの置き場の下か;
@@ -21,9 +22,9 @@ impl 置き場の外のテストの位置 {
         Self { パス, 行番号 }
     }
 
-    #[cfg(test)]
-    pub fn 行番号(&self) -> usize {
-        self.行番号
+    /// このテストが属するクレート。`crates/<名前>/` と `xtask/` の外のパスなら無い。
+    pub fn 所属のクレート(&self) -> Option<クレートの名前> {
+        クレートの名前::fromソースのパス(&self.パス)
     }
 
     /// ファイル名の拡張子を除いた名前が `足場tests` で終わるファイルのテストか。
@@ -31,8 +32,8 @@ impl 置き場の外のテストの位置 {
         self.パス.file_stem().and_then(|名前| 名前.to_str()).is_some_and(|名前| 名前.ends_with(足場テストのファイル名の末尾))
     }
 
-    fn 違反へ写す(self, 説明: &str) -> 違反 {
-        違反::行単位(self.パス, self.行番号, 説明.to_string())
+    pub(super) fn 違反へ写す(&self, 説明: &str) -> 違反 {
+        違反::行単位(self.パス.clone(), self.行番号, 説明.to_string())
     }
 }
 
@@ -48,23 +49,18 @@ impl 置き場の外のテストの位置一覧 {
         Self { 消し忘れ, その他 }
     }
 
-    pub fn 件数(&self) -> usize {
-        self.消し忘れ.len() + self.その他.len()
-    }
-
     pub fn 消し忘れの件数(&self) -> usize {
         self.消し忘れ.len()
     }
 
-    pub fn その他の件数(&self) -> usize {
-        self.その他.len()
+    /// 足場テストの消し忘れを1件ごとの違反にする。台帳には載らない。
+    pub fn 足場テストの違反一覧(&self) -> Vec<違反> {
+        self.消し忘れ.iter().map(|位置| 位置.違反へ写す("足場テストの消し忘れ")).collect()
     }
 
-    /// 違反の一覧。消し忘れを先に、それ以外を後に並べる。
-    pub fn 違反一覧(self) -> Vec<違反> {
-        let 消し忘れ = self.消し忘れ.into_iter().map(|位置| 位置.違反へ写す("足場テストの消し忘れ"));
-        let その他 = self.その他.into_iter().map(|位置| 位置.違反へ写す("回帰テストの置き場の外のテスト"));
-        消し忘れ.chain(その他).collect()
+    /// 足場テストでない置き場の外のテスト。台帳との照合が数える。
+    pub fn 足場でないテスト(self) -> Vec<置き場の外のテストの位置> {
+        self.その他
     }
 }
 

@@ -3,15 +3,15 @@
 
 use std::path::Path;
 
-use crate::conform::足場テストの検査::find置き場の外のテスト;
+use crate::conform::足場テストの検査::{find置き場の外のテスト, 置き場の外のテストの位置一覧};
 
 const テストを持つ見本: &str = "fn 本体() {}\n\n#[test]\nfn 確かめる() {}\n\n#[tokio::test]\nasync fn 非同期で確かめる() {}\n";
 const テストの記述だけを持つ見本: &str = "// #[test] はコメントの中にある\nconst 文面: &str = \"#[test]\";\nfn 本体() {}\n";
 
 #[test]
 fn テストの属性と非同期テストの属性の付いた関数を置き場の外の残りとして1件ずつ数える() {
-    let 位置一覧 = find置き場の外のテスト(Path::new("crates/blitz_sim/src/接触.rs"), テストを持つ見本);
-    assert_eq!(位置一覧.iter().map(|位置| 位置.行番号()).collect::<Vec<_>>(), vec![3, 6]);
+    let 位置一覧 = 置き場の外のテストの位置一覧::from位置(find置き場の外のテスト(Path::new("crates/blitz_sim/src/接触足場tests.rs"), テストを持つ見本));
+    assert_eq!(位置一覧.足場テストの違反一覧().iter().map(|違反| 違反.行番号).collect::<Vec<_>>(), vec![Some(3), Some(6)]);
 }
 
 #[test]
