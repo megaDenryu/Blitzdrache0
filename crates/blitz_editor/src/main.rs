@@ -43,6 +43,9 @@ mod シーンビューdef;
 mod シーンビューの並びdef;
 #[path = "シーンビューの集まりdef.rs"]
 mod シーンビューの集まりdef;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ファイルの変更の種類def.rs"]
 mod ファイルの変更の種類def;
 #[path = "再描画の予定def.rs"]
