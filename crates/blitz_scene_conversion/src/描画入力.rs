@@ -15,6 +15,9 @@ mod 個体変換列;
 #[path = "描画入力/可視判定の材料.rs"]
 mod 可視判定の材料;
 #[cfg(test)]
+#[path = "描画入力/基準点tests.rs"]
+mod 基準点tests;
+#[cfg(test)]
 #[path = "描画入力/描画入力tests.rs"]
 mod 描画入力tests;
 #[path = "描画入力/材質スロット.rs"]
