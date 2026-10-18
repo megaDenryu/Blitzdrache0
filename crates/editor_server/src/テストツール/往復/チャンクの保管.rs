@@ -1,8 +1,6 @@
 //! `ファイル保管庫`のチャンク(構造・高さ格子・材質重み)の保存往復テスト。
-#![allow(clippy::unwrap_used)]
-#![allow(non_snake_case)]
 
-use editor_server::{
+use crate::{
     チャンクの道路, チャンクの高さ編集, チャンク座標, チャンク構造, プロジェクト保管庫, 世界の区画割り, 位置3次元, 地表材質の重み, 建物の配置, 散布の個体, 散布の設定, 既定の粗マスの一辺の升目数, 見下ろし図の下書き
 };
 
@@ -14,9 +12,10 @@ fn 区画割り例() -> 世界の区画割り {
     }
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 #[test]
 fn チャンク構造を保存して読み戻すと一致する() {
-    let (_一時, 保管庫) = crate::common::保管庫を作る("chunk_structure_roundtrip");
+    let (_一時, 保管庫) = crate::テストツール::保管庫を作る("chunk_structure_roundtrip");
     let 座標 = チャンク座標::new(2, -1);
     let 構造 = チャンク構造 {
         道路一覧: vec![チャンクの道路 {
@@ -27,7 +26,7 @@ fn チャンク構造を保存して読み戻すと一致する() {
         }],
         建物一覧: vec![建物の配置 {
             識別子: "poi_house_0001".to_string(),
-            建物定義ID: editor_server::建物定義ID::try_new("frame_house_one_bay").unwrap(),
+            建物定義ID: crate::建物定義ID::try_new("frame_house_one_bay").unwrap(),
             位置: 位置3次元 { x: 5.0, y: 0.0, z: 5.0 },
             向きラジアン: 0.5,
             基礎半径メートル: 7.0,
@@ -47,9 +46,10 @@ fn チャンク構造を保存して読み戻すと一致する() {
     assert_eq!(保管庫.try_チャンクの構造を読む(座標).unwrap(), Some(構造));
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 #[test]
 fn チャンクの高さ格子と材質重みを保存して読み戻すとバイト一致する() {
-    let (_一時, 保管庫) = crate::common::保管庫を作る("chunk_grids_storage_roundtrip");
+    let (_一時, 保管庫) = crate::テストツール::保管庫を作る("chunk_grids_storage_roundtrip");
     let 座標 = チャンク座標::new(1, 1);
     let 頂点数 = 区画割り例().try_チャンク格子の頂点数().unwrap();
     let 頂点数のusize値 = usize::try_from(頂点数).unwrap();

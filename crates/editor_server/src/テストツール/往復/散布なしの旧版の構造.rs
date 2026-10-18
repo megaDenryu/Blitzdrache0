@@ -1,9 +1,7 @@
 //! 散布の個体一覧を持たなかった頃に保存されたチャンク構造を、保管庫が個体0件の最新の形へ変換して読めることを確かめる。
 //! 保存は最新の形だけで行うため、往復ではなく「旧版を書いて最新で読む」向きだけを固定する。
-#![allow(clippy::unwrap_used)]
-#![allow(non_snake_case)]
 
-use editor_server::{チャンク座標, プロジェクト保管庫};
+use crate::{チャンク座標, プロジェクト保管庫};
 
 fn 散布の個体一覧を持たない旧版のチャンク構造のjson() -> serde_json::Value {
     serde_json::json!({
@@ -22,7 +20,7 @@ fn 散布の個体一覧を持たない旧版のチャンク構造のjson() -> s
 
 #[test]
 fn 散布の個体一覧を持たない旧版は個体0件として読める() {
-    let (一時, 保管庫) = crate::common::保管庫を作る("legacy_structure_without_scatter");
+    let (一時, 保管庫) = crate::テストツール::保管庫を作る("legacy_structure_without_scatter");
     let 座標 = チャンク座標::new(0, 0);
     let 構造パス = 一時.チャンクのパス(チャンク座標::new(0, 0)).構造().clone();
     構造パス
@@ -33,5 +31,5 @@ fn 散布の個体一覧を持たない旧版は個体0件として読める() {
     assert!(読み込み結果.散布の個体一覧.is_empty());
     assert_eq!(読み込み結果.散布.乱数の種, 42);
     assert_eq!(読み込み結果.道路一覧.len(), 1);
-    assert_eq!(読み込み結果.建物一覧[0].建物定義ID.文字列(), crate::common::一間四方の家の識別子);
+    assert_eq!(読み込み結果.建物一覧[0].建物定義ID.文字列(), crate::テストツール::一間四方の家の識別子);
 }

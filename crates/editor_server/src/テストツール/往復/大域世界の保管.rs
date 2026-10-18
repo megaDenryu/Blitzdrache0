@@ -1,8 +1,6 @@
 //! `ファイル保管庫`の大域世界(構造・高さ格子)の保存往復テスト。
-#![allow(clippy::unwrap_used)]
-#![allow(non_snake_case)]
 
-use editor_server::{プロジェクト保管庫, マザーハイトマップ, 世界の区画割り, 位置3次元, 大域世界構造, 広域道路};
+use crate::{プロジェクト保管庫, マザーハイトマップ, 世界の区画割り, 位置3次元, 大域世界構造, 広域道路};
 
 fn 区画割り例() -> 世界の区画割り {
     世界の区画割り {
@@ -12,9 +10,10 @@ fn 区画割り例() -> 世界の区画割り {
     }
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 #[test]
 fn 大域世界構造を保存して読み戻すと一致する() {
-    let (_一時, 保管庫) = crate::common::保管庫を作る("world_structure_roundtrip");
+    let (_一時, 保管庫) = crate::テストツール::保管庫を作る("world_structure_roundtrip");
     let 構造 = 大域世界構造 {
         区画割り: 区画割り例(),
         広域道路一覧: vec![広域道路 {
@@ -27,9 +26,10 @@ fn 大域世界構造を保存して読み戻すと一致する() {
     assert_eq!(保管庫.try_大域世界の構造を読む().unwrap(), Some(構造));
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 #[test]
 fn マザーハイトマップを保存して読み戻すとバイト一致する() {
-    let (_一時, 保管庫) = crate::common::保管庫を作る("world_heightmap_storage_roundtrip");
+    let (_一時, 保管庫) = crate::テストツール::保管庫を作る("world_heightmap_storage_roundtrip");
     let 頂点数 = 区画割り例().try_マザーハイトマップの格子解像度().unwrap();
     let バイト長 = usize::try_from(頂点数).unwrap() * usize::try_from(頂点数).unwrap() * 4;
     let バイト列 = vec![7u8; バイト長];

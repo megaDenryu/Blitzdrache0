@@ -47,13 +47,3 @@ fn 入口方向を利用できるか(定義: &建物外形定義) -> bool {
     let 入口 = 定義.入口のローカル方向;
     入口.x.is_finite() && 入口.z.is_finite() && (入口.x.powi(2) + 入口.z.powi(2)).sqrt() > 0.0
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 未対応の形式版を明示的に拒否する() {
-        let カタログ = 建物外形カタログ { 形式版: 99, 建物定義一覧: Vec::new() };
-        assert!(matches!(カタログ.check(), Err(建物外形カタログ読み込みError::未対応の形式版 { 実際: 99, .. })));
-    }
-}

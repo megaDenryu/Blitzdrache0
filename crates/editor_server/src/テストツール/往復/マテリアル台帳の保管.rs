@@ -1,8 +1,6 @@
 //! `ファイル保管庫`のマテリアル台帳の保存往復テスト。
-#![allow(clippy::unwrap_used)]
-#![allow(non_snake_case)]
 
-use editor_server::{プロジェクト保管庫, マテリアル台帳, マテリアル定義, 層割当};
+use crate::{プロジェクト保管庫, マテリアル台帳, マテリアル定義, 層割当};
 
 fn 台帳例() -> マテリアル台帳 {
     マテリアル台帳 {
@@ -33,9 +31,10 @@ fn 台帳例() -> マテリアル台帳 {
     }
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断2」
 #[test]
 fn マテリアル台帳を保存して読み戻すと一致する() {
-    let (_一時, 保管庫) = crate::common::保管庫を作る("material_board_roundtrip");
+    let (_一時, 保管庫) = crate::テストツール::保管庫を作る("material_board_roundtrip");
     保管庫.try_マテリアル台帳を検証して保存する(台帳例()).unwrap();
     assert_eq!(保管庫.try_マテリアル台帳を読む().unwrap(), Some(台帳例()));
 }

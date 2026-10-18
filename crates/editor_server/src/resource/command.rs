@@ -12,9 +12,6 @@ mod 散布設定の変更;
 mod 材質の筆致def;
 #[path = "command/見下ろし図の操作.rs"]
 mod 見下ろし図の操作;
-#[cfg(test)]
-#[path = "command/見下ろし図の操作tests.rs"]
-mod 見下ろし図の操作tests;
 #[path = "command/造成筆致def.rs"]
 mod 造成筆致def;
 #[path = "command/道路一覧の操作.rs"]

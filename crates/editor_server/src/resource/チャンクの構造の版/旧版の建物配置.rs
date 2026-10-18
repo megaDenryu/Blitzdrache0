@@ -9,7 +9,7 @@ use crate::resource::building::建物の配置;
 use crate::resource::position::位置3次元;
 use crate::resource::建物定義の識別子::建物定義ID;
 
-/// 旧版の家屋を移す先の建物定義ID。カタログの正本に実在することは`移行先の建物定義IDは正本に実在する`が見る。
+/// 旧版の家屋を移す先の建物定義ID。カタログの正本に実在することは、回帰テスト`旧版の家屋の移行先の建物定義の識別子は建物定義の正本に実在する`が見る。
 const 家屋の移行先ID: &str = "frame_house_one_bay";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -52,17 +52,4 @@ impl 種別を持つ旧版の建物配置 {
 
 pub(super) fn try_into最新の形の建物一覧(旧一覧: Vec<種別を持つ旧版の建物配置>) -> Result<Vec<建物の配置>, チャンク構造移行Error> {
     旧一覧.into_iter().map(種別を持つ旧版の建物配置::try_into最新の形).collect()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::家屋の移行先ID;
-
-    /// 移行先の文字列は別クレートにある建物定義の正本と独立に書かれているため、機械で突き合わせる。
-    /// 正本の識別子一覧は部品の実体を読まずに答えられるので、この照合はどの環境でも走る。
-    #[test]
-    fn 移行先の建物定義の識別子は正本に実在する() {
-        let 識別子一覧 = blitz_asset_compiler::建物定義の識別子一覧();
-        assert!(識別子一覧.contains(&家屋の移行先ID), "旧版の家屋の移行先{家屋の移行先ID}が建物定義の正本に無い(正本: {識別子一覧:?})");
-    }
 }

@@ -1,14 +1,25 @@
 //! 最新の形へ移行できない旧版の正本が残っているチャンクへの上書きを、保管庫が拒むことを確かめる。
 //! 読めないまま上書きすると、旧版だけが持っていた建物(塔・宝箱)の位置が復元不能に消える。
-#![allow(clippy::unwrap_used)]
-#![allow(non_snake_case)]
 
+use crate::チャンク座標;
 use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use editor_server::チャンク座標;
 use tower::ServiceExt;
+
+use crate::テストツール::{一時プロジェクト, 建物外形カタログを作る, 部品のソースルート};
+
+/// 一時プロジェクトを起点にルーターを組み立てる。リポジトリルートも同じ一時ディレクトリを
+/// 使うため、静的配信ディレクトリ(editor_web/dist)は存在せず代替応答になるが、API経路には影響しない。
+fn ルーターを作る(一時プロジェクト: &一時プロジェクト) -> crate::経路正規化アプリ {
+    let カタログのファイル = blitz_asset_compiler::建物外形カタログのファイル::fromリポジトリルート(一時プロジェクト.リポジトリルート().ディレクトリ());
+    let 保存係 = match crate::建物の格子の保存係::try_from起動時の材料(&一時プロジェクト.プロジェクトルート(), 部品のソースルート(), カタログのファイル, 建物外形カタログを作る()) {
+        Ok(保存係) => 保存係,
+        Err(原因) => panic!("一時プロジェクトの建物の格子の台帳を読めない: {原因}"),
+    };
+    crate::経路正規化アプリ::fromサーバー状態の経路一覧(crate::サーバー状態::new(&一時プロジェクト.リポジトリルート(), &一時プロジェクト.プロジェクトルート(), 保存係))
+}
 
 fn 塔を持つ旧版のチャンク構造のjson() -> serde_json::Value {
     serde_json::json!({
@@ -35,14 +46,15 @@ fn 建物を持たない最新のチャンク構造のjson() -> serde_json::Valu
     })
 }
 
+// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断10」
 #[tokio::test]
 async fn 移行できない旧版が残るチャンクへの保存は拒まれ正本は残る() {
-    let 一時 = crate::common::一時プロジェクト::new("legacy_overwrite_guard");
+    let 一時 = 一時プロジェクト::new("legacy_overwrite_guard");
     let 構造パス = 一時.チャンクのパス(チャンク座標::new(0, 0)).構造().clone();
     let 旧版のバイト列 = serde_json::to_vec_pretty(&塔を持つ旧版のチャンク構造のjson()).unwrap();
     構造パス.try_親のディレクトリを作って一時ファイル経由で書き込む(&旧版のバイト列).unwrap();
 
-    let 応答 = crate::common::ルーターを作る(&一時)
+    let 応答 = ルーターを作る(&一時)
         .oneshot(
             Request::put("/api/チャンク/0/0/構造")
                 .header("content-type", "application/json")
