@@ -13,7 +13,7 @@ use crate::実行時形式の出力ルート;
 #[test]
 fn 現行対象外の削除はカタログとチャンク目録と生成台帳と渡した安定idの生成物を残しほかの項目を消す() {
     let 置き場 = 作り直す("output_cleanup_residual");
-    let ルート = 実行時形式の出力ルート::try_fromルート(置き場.clone()).unwrap();
+    let ルート = 実行時形式の出力ルート::ディレクトリを作らずに指す(置き場.clone());
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     let 残すid = アセットID::try_new("kept").unwrap();
     let 消すid = アセットID::try_new("residual").unwrap();
@@ -40,7 +40,7 @@ fn 現行対象外の削除はカタログとチャンク目録と生成台帳�
 #[test]
 fn 全消去は出力ルート自身を残して直下を全部消す() {
     let 置き場 = 作り直す("output_cleanup_all");
-    let ルート = 実行時形式の出力ルート::try_fromルート(置き場.clone()).unwrap();
+    let ルート = 実行時形式の出力ルート::ディレクトリを作らずに指す(置き場.clone());
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     作らない子のディレクトリ(&置き場, "old").try_ディレクトリを作る().unwrap();
     宣言.カタログ().try_一時ファイル経由で書き込む(b"old").unwrap();

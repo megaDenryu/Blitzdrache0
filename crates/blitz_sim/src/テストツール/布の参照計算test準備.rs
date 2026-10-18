@@ -63,7 +63,7 @@ pub(crate) fn 水平に敷いて縁を固定した布(一辺: u32, 高さ: f32, 
     布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap_or_else(|誤り| panic!("{誤り}")), &目標, 条件()).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
 
-pub(crate) fn 下端の行の平均y(参照: &布の参照計算, 一辺: usize) -> f32 {
+pub(crate) fn calc下端の行の平均y(参照: &布の参照計算, 一辺: usize) -> f32 {
     let 一覧 = 参照.位置一覧();
     let 下端 = &一覧[一覧.len() - 一辺..];
     下端.iter().map(|位置| 位置.y().値()).sum::<f32>() / f32::from(u8::try_from(一辺).unwrap_or_else(|誤り| panic!("{誤り}")))

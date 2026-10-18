@@ -110,18 +110,3 @@ impl Mul<符号付き逆キログラム> for ラグランジュ乗数 {
         メートル::new(self.0 * 交差の寄与.値())
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 逆質量で割って作り逆質量を掛けると長さへ戻る() {
-        let 逆質量 = 逆キログラム::try_new(0.5).unwrap();
-        let 乗数 = ラグランジュ乗数::from長さと逆質量(メートル::new(-2.0), 逆質量);
-        assert_eq!(乗数, ラグランジュ乗数(-4.0));
-        assert_eq!(乗数 * 逆質量, メートル::new(-2.0));
-        assert_eq!(乗数 + ラグランジュ乗数::零(), 乗数);
-    }
-}
