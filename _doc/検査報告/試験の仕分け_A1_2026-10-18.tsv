@@ -14,7 +14,7 @@ blitz_esca	crates/blitz_esca/src/tests/区域の歩行tests.rs	反例2_2本目�
 blitz_esca	crates/blitz_esca/src/tests/区域の歩行tests.rs	反例3_区域の角へ斜めに歩くと角で止まる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/区域の歩行tests.rs	反例4_通り口の上で止まった旅行者は来た区域にいて次の刻みは門の開閉で決まる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/区域の歩行tests.rs	点を含む地点は区域の中なら1つに決まり世界の外と境目の上では決まらない	消した_ゲーム		
-blitz_esca	crates/blitz_esca/src/tests/区域の閉包に留まる歩行tests.rs	凹んだ頂点と斜めの壁を持つ区域でどの標本の歩行を続けても旅行者は閉包の中に留まる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
+blitz_esca	crates/blitz_esca/src/tests/区域の閉包に留まる歩行tests.rs	凹んだ頂点と斜めの壁を持つ区域でどの標本の歩行を続けても旅行者は閉包の中に留まる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
 blitz_esca	crates/blitz_esca/src/tests/単精度のビットの並びdef.rs	小数第一位までが同じ2つの値は表記まで別である	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	反例1_内部が重なる区域は拒まれる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	反例2_共有する辺の頂点が食い違う隙間のある区域の通り口は拒まれる	消した_ゲーム		
@@ -22,8 +22,8 @@ blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	反例3_同じ区
 blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	反例4_はじめから閉じた予定を持つ封鎖できない経路は拒まれる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	反例5_封鎖できない経路は封鎖できる経路の識別子にならず閉じる命令を作れない	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/地図の検証tests.rs	辺を共有して隣り合う区域と通り口は検証を通る	消した_ゲーム		
-blitz_esca	crates/blitz_esca/src/tests/境目の許容幅の近くの歩行tests.rs	壁を許容幅の半分より長く1倍より短く越えた歩行でも旅行者は閉包の外に着かず次の刻みも状態遷移できる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/境目の許容幅の近くの歩行tests.rs	許容幅の窓のどの越え方でも軸に揃った壁と斜めの壁で旅行者は閉包の中に着き以後の刻みも状態遷移できる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
+blitz_esca	crates/blitz_esca/src/tests/境目の許容幅の近くの歩行tests.rs	壁を許容幅の半分より長く1倍より短く越えた歩行でも旅行者は閉包の外に着かず次の刻みも状態遷移できる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/境目の許容幅の近くの歩行tests.rs	許容幅の窓のどの越え方でも軸に揃った壁と斜めの壁で旅行者は閉包の中に着き以後の刻みも状態遷移できる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
 blitz_esca	crates/blitz_esca/src/tests/平面の幾何tests.rs	凹んだ頂点をかすめる線分は外へ出ず凹みを横切る線分は外へ出る	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/平面の幾何tests.rs	境界に沿わせた終点は辺に沿う成分だけを残し角では止まる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/平面の幾何tests.rs	点の位置は内側と境界の上と外側を分け凹んだ多角形でも正しい	消した_ゲーム		
@@ -38,9 +38,9 @@ blitz_esca	crates/blitz_esca/src/tests/振る舞いの網羅tests.rs	名指し�
 blitz_esca	crates/blitz_esca/src/tests/振る舞いの網羅tests.rs	広場の外の現在地の到達可能性命題は到達可能な状態の中に見つからないため反証済みでなく未決定になる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/振る舞いの網羅tests.rs	歩行の数え上げの網羅性は連続量の標本に限ると答える	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/振る舞いの網羅tests.rs	端から範囲の外へ歩く代表ケースの命題は標本の全件で成立しても未決定になる	消した_ゲーム		
-blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	旅の数え上げは全件を数え上げたと答える	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	閉じた門しか通り口の無い区域へは全状態で入れない	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	関所を開ける命令があれば城下町へ入れる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
+blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	旅の数え上げは全件を数え上げたと答える	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	閉じた門しか通り口の無い区域へは全状態で入れない	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/旅の数え上げtests.rs	関所を開ける命令があれば城下町へ入れる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
 blitz_esca	crates/blitz_esca/src/tests/旅行者tests.rs	描画射影_居場所の現在地から描画用位置dtoを正確に取り出せる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/旅行者tests.rs	歩行の状態遷移の計算_境界に届かない広場では速さと経過時間の積だけ進み出来事は無い	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/旅行者tests.rs	歩行の状態遷移の計算_境界の内側に収まる歩行では出来事は無い	消した_ゲーム		
@@ -67,18 +67,18 @@ blitz_esca	crates/blitz_esca/src/tests/空間制約と開閉の状態の地図�
 blitz_esca	crates/blitz_esca/src/tests/空間制約と開閉の状態の地図の照合tests.rs	別の地図の状態から開閉の規則で空間制約を作ろうとすると地図に無いとして拒まれる	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/空間制約と開閉の状態の地図の照合tests.rs	別の地図の状態を渡すと経路の開閉と旅行者の歩行の状態遷移はプログラムの誤りとして停止する	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/空間制約と開閉の状態の地図の照合tests.rs	同じ地図の状態からは空間制約を導けて閉じている関所は開いている通り口に入らない	消した_ゲーム		
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	区域の外にいる居場所はプログラムの誤りとして1刻みを停止させる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	命令が峠道を閉じた刻みの歩行も閉じた峠道で遮られる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	地図に無い経路の命令はプログラムの誤りとして1刻みを停止させる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	峠道が閉じる刻みでは開閉が先に状態遷移し歩行は閉じた峠道で遮られる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	峠道が開いている刻みでは峠道を通って峠へ入る	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例a_予定の前に崖崩れで閉じた峠道は予定の終わりを過ぎても閉じたまま残る	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例b_夜中に命令で開けた城門は朝の予定も次の夜の予定も効かず開いたまま残る	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例c_出来事が触れていない経路には予定がこれまでどおり当たる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	予定の来ない刻みでは閉じている経路と出来事が触れた経路のあらゆる組へ到達する	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	地図の経路を全部閉じた状態は到達可能であり命題の否定の原子が働いている	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	経路の開閉の数え上げは全件を数え上げたと答える	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
-blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	閉じている経路はいつも地図にある経路であることが全状態で証明済みになる	残す_受入・反証		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	区域の外にいる居場所はプログラムの誤りとして1刻みを停止させる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	命令が峠道を閉じた刻みの歩行も閉じた峠道で遮られる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	地図に無い経路の命令はプログラムの誤りとして1刻みを停止させる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	峠道が閉じる刻みでは開閉が先に状態遷移し歩行は閉じた峠道で遮られる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉と旅行者の歩行tests.rs	峠道が開いている刻みでは峠道を通って峠へ入る	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例a_予定の前に崖崩れで閉じた峠道は予定の終わりを過ぎても閉じたまま残る	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例b_夜中に命令で開けた城門は朝の予定も次の夜の予定も効かず開いたまま残る	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の出来事と予定tests.rs	例c_出来事が触れていない経路には予定がこれまでどおり当たる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	予定の来ない刻みでは閉じている経路と出来事が触れた経路のあらゆる組へ到達する	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	地図の経路を全部閉じた状態は到達可能であり命題の否定の原子が働いている	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	経路の開閉の数え上げは全件を数え上げたと答える	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
+blitz_esca	crates/blitz_esca/src/tests/経路の開閉の数え上げtests.rs	閉じている経路はいつも地図にある経路であることが全状態で証明済みになる	移す_仕様		_doc/設計/Esca/設計正本.md がこの試験のファイルのパスを名指し、有限全数の検証や標本の確かめの根拠にしているため、区分の決まりの3により消さない。オーナーが残すと決めた(2026-10-18)
 blitz_esca	crates/blitz_esca/src/tests/経路の開閉の状態の作り方tests.rs	はじめの状態は予定がはじめに閉じている関所だけを閉じている	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/経路の開閉の状態の作り方tests.rs	出来事が触れた経路を指定して作った状態は時刻の予定を当てない	消した_ゲーム		
 blitz_esca	crates/blitz_esca/src/tests/経路の開閉の状態の作り方tests.rs	反例i_別の地図の規則で作った状態へ地図に在る経路の命令を与えてもプログラムの誤りとして停止する	消した_ゲーム		
