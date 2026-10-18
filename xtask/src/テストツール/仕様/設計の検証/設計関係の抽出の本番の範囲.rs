@@ -8,14 +8,14 @@ use crate::設計関係のモデル::設計関係の抽出::抽出対象のソ�
 use std::path::PathBuf;
 
 #[test]
-fn 適用範囲の外のクレートの型とマーカーの実装と_trait_の宣言をノードにも関係にも設計解釈マーカーの宣言にもしない() {
+fn 適用範囲の外のクレートの型とマーカーの実装とtraitの宣言をノードにも関係にも設計解釈マーカーの宣言にもしない() {
     let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_sim/src/entry.rs", "struct A { b: B }\nstruct B;\nimpl M不変Data for A {}\nimpl M不変Data for B {}\npub trait M局所: MModelState {}\n")]);
     assert!(関係の表記一覧(&結果).is_empty() && 設計解釈マーカーの宣言の表記一覧(&結果).is_empty());
     assert!(!結果.グラフ().概念一覧().iter().any(|概念| 概念.識別子().クレート名() == "blitz_sim"));
 }
 
 #[test]
-fn 参照されないファイルと_cfg_test_の項目と子孫のモジュールは本番の母集団に入れない() {
+fn 参照されないファイルとcfg_testの項目と子孫のモジュールは本番の母集団に入れない() {
     let 原文一覧 = vec![
         (
             PathBuf::from(format!("crates/blitz_esca/src/lib{ソースのファイルの末尾}")),
@@ -62,7 +62,7 @@ fn graphiteの宣言と生成物(生成物の一行目: &str) -> Vec<(PathBuf, S
 }
 
 #[test]
-fn graphite_の生成物を取り込む宣言は辿らず除外した行として数え欠落にも設計概念の抽出の対象にもしない() {
+fn graphiteの生成物を取り込む宣言は辿らず除外した行として数え欠落にも設計概念の抽出の対象にもしない() {
     let 結果 = ソース群から抽出する(&抽出対象のソース群::from原文一覧(graphiteの宣言と生成物("// このファイルは Graphite が生成したため手編集しないこと。")));
     assert!(!結果.設計関係の抽出漏れへ写す().在るか(), "生成物の取り込みを関係の欠落として数えない");
     assert!(結果.抽出できなかった行一覧().iter().any(|行| 行.行番号() == 4 && 行.理由().種別の呼び名() == "Graphiteの生成物の取り込みである"));

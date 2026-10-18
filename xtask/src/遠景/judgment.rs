@@ -14,7 +14,7 @@ pub(crate) mod gap;
 #[path = "judgment/光のにじみの占有範囲.rs"]
 pub(crate) mod 光のにじみの占有範囲;
 #[path = "judgment/光のにじみの発生源.rs"]
-mod 光のにじみの発生源;
+pub(crate) mod 光のにじみの発生源;
 #[path = "judgment/判定の名前の組み立て.rs"]
 mod 判定の名前の組み立て;
 #[path = "judgment/幾何の契約.rs"]
