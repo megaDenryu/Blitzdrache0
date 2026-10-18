@@ -25,15 +25,15 @@ use 生成物を持つパッケージ::生成物を持つパッケージList;
 #[path = "graphiteの生成物の照合/graphiteに依存するパッケージ.rs"]
 mod graphiteに依存するパッケージ;
 #[path = "graphiteの生成物の照合/graphiteへの依存.rs"]
-mod graphiteへの依存;
+pub(crate) mod graphiteへの依存;
 #[path = "graphiteの生成物の照合/照合の失敗.rs"]
 mod 照合の失敗;
 #[path = "graphiteの生成物の照合/生成器の版.rs"]
-mod 生成器の版;
+pub(crate) mod 生成器の版;
 #[path = "graphiteの生成物の照合/生成器の版のファイル.rs"]
 mod 生成器の版のファイル;
 #[path = "graphiteの生成物の照合/生成物を持つパッケージ.rs"]
-mod 生成物を持つパッケージ;
+pub(crate) mod 生成物を持つパッケージ;
 
 pub fn 生成物を宣言から生成し直した結果と照合する() -> ExitCode {
     match Graphiteの生成物の照合::try_リポジトリから組む().and_then(|照合| 照合.check全部のパッケージ()) {
