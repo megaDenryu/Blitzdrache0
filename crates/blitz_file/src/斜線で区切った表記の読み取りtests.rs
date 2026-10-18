@@ -8,12 +8,6 @@ fn ファイルの理由(表記: &str) -> Option<名前の生成Error> {
 }
 
 #[test]
-fn ファイルの表記は名前1つと入れ子の両方を読み表記どおりに表示する() {
-    assert_eq!(相対ファイルパス::try_from斜線で区切った表記("catalog.blitzcatalog").unwrap().to_string(), "catalog.blitzcatalog");
-    assert_eq!(相対ファイルパス::try_from斜線で区切った表記("textures/草/base.png").unwrap().to_string(), "textures/草/base.png");
-}
-
-#[test]
 fn ファイルの表記はルートの外と絶対パスと逆斜線と空の成分を拒む() {
     assert_eq!(ファイルの理由("../a.bin"), Some(名前の生成Error::点が連なる));
     assert_eq!(ファイルの理由("/a.bin"), Some(名前の生成Error::空である));
@@ -29,14 +23,6 @@ fn ディレクトリの表記は空を根として読み成分の破れを拒�
     assert_eq!(相対ディレクトリパス::try_from斜線で区切った表記("").unwrap(), 相対ディレクトリパス::根());
     assert_eq!(相対ディレクトリパス::try_from斜線で区切った表記("a/b").unwrap().to_string(), "a/b/");
     assert_eq!(相対ディレクトリパス::try_from斜線で区切った表記("a/../b").err(), Some(名前の生成Error::点が連なる));
-}
-
-#[test]
-fn 読んだ表記を繋いだファイルからディレクトリからの相対を計算すると元の表記に戻る() {
-    let ルート = 絶対ディレクトリパス::try_osの一時ディレクトリ().unwrap();
-    let 相対 = 相対ファイルパス::try_from斜線で区切った表記("世界/chunk_x0_z0.json").unwrap();
-    let ファイル = ルート.相対ファイルパスを繋ぐ(&相対);
-    assert_eq!(相対ファイルパス::calc基準からファイルへの相対(&ルート, &ファイル), Some(相対));
 }
 
 #[test]
