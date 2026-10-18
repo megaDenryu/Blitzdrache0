@@ -4,6 +4,8 @@
 mod バイナリ文書test準備;
 #[path = "仕様/原型の文書test準備.rs"]
 mod 原型の文書test準備;
+#[path = "仕様/地形の世界test準備.rs"]
+mod 地形の世界test準備;
 #[path = "仕様/文書test準備.rs"]
 mod 文書test準備;
 #[path = "仕様/部品の詳細段test準備.rs"]
