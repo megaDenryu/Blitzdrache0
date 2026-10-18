@@ -18,11 +18,11 @@
 mod bake;
 mod error;
 mod geometry;
-mod integration;
+pub(crate) mod integration;
 mod mapping;
 mod medium;
-mod narrowing;
-mod quantity;
+pub(crate) mod narrowing;
+pub(crate) mod quantity;
 mod supply;
 mod table;
 

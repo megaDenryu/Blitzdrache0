@@ -10,7 +10,7 @@ pub(in crate::atmosphere) mod skyview_rgb;
 #[path = "quantity/位相関数値.rs"]
 pub(in crate::atmosphere) mod 位相関数値;
 #[path = "quantity/単位方向.rs"]
-pub(in crate::atmosphere) mod 単位方向;
+pub(crate) mod 単位方向;
 #[path = "quantity/地表反射率rgb.rs"]
 pub(in crate::atmosphere) mod 地表反射率rgb;
 #[path = "quantity/多重散乱rgb.rs"]

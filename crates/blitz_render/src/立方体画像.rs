@@ -13,9 +13,6 @@
 mod face;
 #[path = "立方体画像/面の写像.rs"]
 mod 面の写像;
-#[cfg(test)]
-#[path = "立方体画像/面の写像tests.rs"]
-mod 面の写像tests;
 
 pub use face::{立方体の全面, 立方体の面};
 pub use 面の写像::{calc向きから面と面内位置, calc面と面内位置から向き, テクセル中心の面内位置};

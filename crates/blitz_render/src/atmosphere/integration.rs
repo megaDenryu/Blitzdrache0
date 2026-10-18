@@ -16,6 +16,6 @@ pub(in crate::atmosphere) mod 光学距離;
 #[path = "integration/多重散乱の区間を積む.rs"]
 pub(in crate::atmosphere) mod 多重散乱の区間を積む;
 #[path = "integration/多重散乱の等比級数.rs"]
-pub(in crate::atmosphere) mod 多重散乱の等比級数;
+pub(crate) mod 多重散乱の等比級数;
 #[path = "integration/太陽の見え方.rs"]
 pub mod 太陽の見え方;

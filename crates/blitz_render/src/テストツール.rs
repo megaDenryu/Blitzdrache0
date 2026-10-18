@@ -50,3 +50,13 @@ mod 往復;
 mod 決定性;
 #[path = "テストツール/契約.rs"]
 mod 契約;
+#[path = "テストツール/スカイビューtest準備.rs"]
+pub(crate) mod スカイビューtest準備;
+#[path = "テストツール/大気test準備.rs"]
+pub(crate) mod 大気test準備;
+#[path = "テストツール/大気の向きtest準備.rs"]
+pub(crate) mod 大気の向きtest準備;
+#[path = "テストツール/空中遠近ボリュームtest準備.rs"]
+pub(crate) mod 空中遠近ボリュームtest準備;
+#[path = "テストツール/遠方環境の消費式test準備.rs"]
+pub(crate) mod 遠方環境の消費式test準備;
