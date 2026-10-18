@@ -1,5 +1,7 @@
 //! 辺の整合の検査。隣接チャンクの共有辺が全段で一致すること、粗い段の辺の頂点が細かい段の辺の頂点の部分集合であることを確かめる。
 
+#![allow(clippy::unwrap_used)]
+
 use blitz_engine::チャンク座標;
 
 use crate::terrain::surface::try_calc頂点添字;

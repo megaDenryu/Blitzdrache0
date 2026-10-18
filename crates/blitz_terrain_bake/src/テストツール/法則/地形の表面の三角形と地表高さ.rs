@@ -2,6 +2,8 @@
 //! その三角形の平面上の高さを地表高さと突き合わせることである。対角の切り方を検査側に持たないため、
 //! `surface`が対角の張り方を変えてもこの検査はその面へ追従する。
 
+#![allow(clippy::unwrap_used)]
+
 use blitz_engine::チャンク座標;
 
 use crate::terrain::surface::地形メッシュ組み立て;

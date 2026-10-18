@@ -3,7 +3,7 @@
 use blitz_render::地形詳細段;
 
 use crate::チャンク座標;
-use crate::テストツール::地形詳細段の選択test準備::{calc選択器, 一辺, 視点};
+use crate::テストツール::地形詳細段の選択test準備::{calc選択器, 視点};
 
 #[test]
 fn 常駐しない隣接は緩和の制約に数えない() {
