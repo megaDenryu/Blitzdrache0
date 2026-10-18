@@ -14,7 +14,7 @@ mod fallback_usage;
 #[path = "材質資源表/generation.rs"]
 mod generation;
 #[path = "材質資源表/generation_record.rs"]
-pub(crate) mod generation_record;
+mod generation_record;
 #[path = "材質資源表/generation_resolution.rs"]
 mod generation_resolution;
 #[path = "材質資源表/ledger.rs"]
