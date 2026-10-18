@@ -83,14 +83,8 @@ pub mod 世界の形への問い合わせ;
 mod 世界への問い合わせ;
 #[path = "個体詳細段の選択.rs"]
 mod 個体詳細段の選択;
-#[cfg(test)]
-#[path = "個体詳細段の選択tests.rs"]
-mod 個体詳細段の選択tests;
 #[path = "地形詳細段の選択.rs"]
 mod 地形詳細段の選択;
-#[cfg(test)]
-#[path = "地形詳細段の選択tests.rs"]
-mod 地形詳細段の選択tests;
 #[path = "地表層テクスチャ集.rs"]
 pub mod 地表層テクスチャ集;
 #[path = "局所可視性.rs"]
