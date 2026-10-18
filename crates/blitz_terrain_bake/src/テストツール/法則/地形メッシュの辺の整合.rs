@@ -3,7 +3,7 @@
 use blitz_engine::チャンク座標;
 
 use crate::terrain::surface::try_calc頂点添字;
-use crate::terrain::地形tests::test準備::{段の頂点一覧, 段一覧};
+use crate::テストツール::地形test準備::{段の頂点一覧, 段一覧};
 
 #[test]
 fn 隣接チャンクの共有辺で高さと法線が全段一致する() {

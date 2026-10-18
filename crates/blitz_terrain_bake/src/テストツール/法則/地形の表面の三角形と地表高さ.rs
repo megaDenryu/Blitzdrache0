@@ -7,8 +7,7 @@ use blitz_engine::チャンク座標;
 use crate::terrain::surface::地形メッシュ組み立て;
 use crate::高さ格子;
 
-use crate::terrain::地形tests::test準備::段一覧;
-use crate::テストツール::地形test準備::{検査用諸元, 検査用辺分割数, 鞍型格子を切り出す};
+use crate::テストツール::地形test準備::{検査用諸元, 検査用辺分割数, 段一覧, 鞍型格子を切り出す};
 
 /// 三角形の面と突き合わせるときの許容差メートル。同じ平面を別の順序で評価したときのf32の丸めだけを許す幅である。
 const 許容差メートル: f32 = 1.0e-4;

@@ -9,8 +9,6 @@
 mod skirt;
 #[path = "地形tests/structure.rs"]
 mod structure;
-#[path = "地形tests/test準備.rs"]
-pub(crate) mod test準備;
 #[path = "地形tests/地表の高さ.rs"]
 mod 地表の高さ;
 #[path = "地形tests/頂点だけの焼きtests.rs"]
