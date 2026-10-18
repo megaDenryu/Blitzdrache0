@@ -13,9 +13,6 @@ mod error;
 mod group;
 #[path = "instance/placement.rs"]
 mod placement;
-#[cfg(test)]
-#[path = "instance/個体配置tests.rs"]
-mod 個体配置tests;
 #[path = "instance/境界球def.rs"]
 mod 境界球def;
 #[path = "instance/軸平行包囲領域def.rs"]

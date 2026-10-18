@@ -9,14 +9,8 @@ mod format;
 mod テクスチャ格納バイト数の計算errordef;
 #[path = "テクスチャの格納/ブロック格子def.rs"]
 mod ブロック格子def;
-#[cfg(test)]
-#[path = "テクスチャの格納/格納形式tests.rs"]
-mod 格納形式tests;
 #[path = "テクスチャの格納/格納済みテクスチャdef.rs"]
 mod 格納済みテクスチャdef;
-#[cfg(test)]
-#[path = "テクスチャの格納/格納済みテクスチャtests.rs"]
-mod 格納済みテクスチャtests;
 #[path = "テクスチャの格納/格納済みテクスチャの生成errordef.rs"]
 mod 格納済みテクスチャの生成errordef;
 #[path = "テクスチャの格納/縮小段の並びの確認.rs"]

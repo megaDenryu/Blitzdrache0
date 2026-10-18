@@ -90,3 +90,9 @@ pub(crate) mod 静的物理形状の空間索引test準備;
 pub(crate) mod 静的物理形状を持つシーンtest準備;
 #[path = "テストツール/高さ場の問い合わせtest準備.rs"]
 pub(crate) mod 高さ場の問い合わせtest準備;
+#[path = "テストツール/プリミティブ描画項目test準備.rs"]
+pub(crate) mod プリミティブ描画項目test準備;
+#[path = "テストツール/一材質のシーンtest準備.rs"]
+pub(crate) mod 一材質のシーンtest準備;
+#[path = "テストツール/二材質のシーンtest準備.rs"]
+pub(crate) mod 二材質のシーンtest準備;

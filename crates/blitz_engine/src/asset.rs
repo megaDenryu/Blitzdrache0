@@ -44,43 +44,16 @@ mod 世界の由来def;
 mod 地形詳細段のメッシュ群;
 #[path = "asset/実行時アセットのパスの宣言.rs"]
 mod 実行時アセットのパスの宣言;
-#[cfg(test)]
-#[path = "asset/実行時カタログtests.rs"]
-mod 実行時カタログtests;
-#[cfg(test)]
-#[path = "asset/実行時カタログのエラーtests.rs"]
-mod 実行時カタログのエラーtests;
 #[path = "asset/実行時カタログのファイルdef.rs"]
 mod 実行時カタログのファイルdef;
 #[path = "asset/実行時カタログの読み込みerrordef.rs"]
 mod 実行時カタログの読み込みerrordef;
-#[cfg(test)]
-#[path = "asset/実行時シーンtests.rs"]
-pub(crate) mod 実行時シーンtests;
-#[cfg(test)]
-#[path = "asset/実行時シーンのインスタンス群tests.rs"]
-mod 実行時シーンのインスタンス群tests;
 #[path = "asset/実行時シーンのファイルdef.rs"]
 mod 実行時シーンのファイルdef;
-#[cfg(test)]
-#[path = "asset/実行時シーンのファイルtests.rs"]
-mod 実行時シーンのファイルtests;
-#[cfg(test)]
-#[path = "asset/実行時シーンの地形tests.rs"]
-mod 実行時シーンの地形tests;
-#[cfg(test)]
-#[path = "asset/実行時シーンの複数材質tests.rs"]
-pub(crate) mod 実行時シーンの複数材質tests;
 #[path = "asset/実行時シーンの読み込みerrordef.rs"]
 mod 実行時シーンの読み込みerrordef;
-#[cfg(test)]
-#[path = "asset/実行時チャンク目録tests.rs"]
-mod 実行時チャンク目録tests;
 #[path = "asset/実行時形式.rs"]
 pub(crate) mod 実行時形式;
-#[cfg(test)]
-#[path = "asset/実行時形式tests.rs"]
-mod 実行時形式tests;
 #[path = "asset/実行時形式のファイルdef.rs"]
 mod 実行時形式のファイルdef;
 #[path = "asset/描画対象の識別子.rs"]
