@@ -48,5 +48,7 @@ mod 決定性;
 mod 法則;
 #[path = "テストツール/空中遠近ボリュームtest準備.rs"]
 pub(crate) mod 空中遠近ボリュームtest準備;
+#[path = "テストツール/見本の誤差test準備.rs"]
+pub(crate) mod 見本の誤差test準備;
 #[path = "テストツール/遠方環境の消費式test準備.rs"]
 pub(crate) mod 遠方環境の消費式test準備;
