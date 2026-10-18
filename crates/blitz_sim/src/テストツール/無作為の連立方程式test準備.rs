@@ -11,10 +11,10 @@
 
 use blitz_math::{メートル, ワールド, 位置, 変位};
 
-use super::擬似乱数test準備::決まった種から進む擬似乱数;
 use super::参照計算test準備::局所の変位を作る;
-use crate::contact::normal_tangential_system::接触点集合の法線と接線の連立方程式;
+use super::擬似乱数test準備::決まった種から進む擬似乱数;
 use crate::contact::normal_tangential_system::system_fixture::{下向きの接触法線, 接線の一行を積む, 法線の乗数を積んだ解の状態, 試験の一刻みの係数};
+use crate::contact::normal_tangential_system::接触点集合の法線と接線の連立方程式;
 use crate::contact::接触test準備::世界の位置を作る;
 use crate::contact::接触の射影の行::接触の射影に参加する点;
 use crate::contact::非貫通::非貫通の接触点集合の一行;

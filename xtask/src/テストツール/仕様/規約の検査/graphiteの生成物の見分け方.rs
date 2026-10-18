@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use super::graphiteの生成物test準備::{一覧を組む, 宣言の原文, 生成物のパス, 生成元のパス, 見出し付きの原文};
+use super::graphiteの生成物test準備::{一覧を組む, 宣言の原文, 生成元のパス, 生成物のパス, 見出し付きの原文};
 
 struct 生成物と認めない見本 {
     見本の名前: &'static str,

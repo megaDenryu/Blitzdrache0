@@ -10,7 +10,6 @@ use blitz_sim::拘束グラフ::点添字;
 
 use super::布の構築Error;
 
-
 // アタッチ先の対応1件: 上端行の布粒子と、その粒子が追いかけるスキン頂点。目標拘束を組む工程が目標の更新対応へ写す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct アタッチ先の対応 {

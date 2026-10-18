@@ -4,8 +4,8 @@
 
 use blitz_math::大域メートル;
 
-use crate::テストツール::高さ場の問い合わせtest準備::水平位置;
 use crate::テストツール::高さ場の問い合わせtest準備::calc検査用の高さ場;
+use crate::テストツール::高さ場の問い合わせtest準備::水平位置;
 
 #[test]
 fn 格子点の上では標本そのものを返す() {

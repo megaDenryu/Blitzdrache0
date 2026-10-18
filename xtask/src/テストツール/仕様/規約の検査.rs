@@ -10,20 +10,20 @@ mod ecsの抽象名;
 mod graphiteのマクロの本体の行の数え方;
 #[path = "規約の検査/graphiteの生成物test準備.rs"]
 mod graphiteの生成物test準備;
-#[path = "規約の検査/graphiteの生成物の見分け方.rs"]
-mod graphiteの生成物の見分け方;
 #[path = "規約の検査/graphiteの生成物の照合.rs"]
 mod graphiteの生成物の照合;
+#[path = "規約の検査/graphiteの生成物の見分け方.rs"]
+mod graphiteの生成物の見分け方;
 #[path = "規約の検査/graphiteの生成物を取り込むモジュールの見分け方.rs"]
 mod graphiteの生成物を取り込むモジュールの見分け方;
 #[path = "規約の検査/two_tier_fold_boundary.rs"]
 mod two_tier_fold_boundary;
+#[path = "規約の検査/エディターのコアの描画依存の検査.rs"]
+mod エディターのコアの描画依存の検査;
 #[path = "規約の検査/エディターのソースがリポジトリに頼る書き方の検出.rs"]
 mod エディターのソースがリポジトリに頼る書き方の検出;
 #[path = "規約の検査/エディターのソースが無いときの違反.rs"]
 mod エディターのソースが無いときの違反;
-#[path = "規約の検査/エディターのコアの描画依存の検査.rs"]
-mod エディターのコアの描画依存の検査;
 #[path = "規約の検査/シェーダーの形.rs"]
 mod シェーダーの形;
 #[path = "規約の検査/テストのディレクトリのレイアウト.rs"]
