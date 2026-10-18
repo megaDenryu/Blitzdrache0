@@ -23,11 +23,11 @@ mod テクスチャ格納形式のタグ;
 #[path = "scene/メッシュ要素のバイト長.rs"]
 pub(crate) mod メッシュ要素のバイト長;
 #[path = "scene/描画形状のタグ.rs"]
-mod 描画形状のタグ;
+pub(crate) mod 描画形状のタグ;
 #[path = "scene/複数材質の本体.rs"]
-mod 複数材質の本体;
+pub(crate) mod 複数材質の本体;
 #[path = "scene/要素の書き込み.rs"]
-pub(super) mod 要素の書き込み;
+pub(crate) mod 要素の書き込み;
 #[path = "scene/要素の読み取り.rs"]
 pub(super) mod 要素の読み取り;
 

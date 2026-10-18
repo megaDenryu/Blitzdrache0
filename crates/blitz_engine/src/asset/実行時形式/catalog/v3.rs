@@ -1,12 +1,5 @@
 //! 版3のカタログと最新版への変換。版3は世界の由来と高さ場標本数を持たない。
 
-#[cfg(test)]
-#[path = "v3/write.rs"]
-mod write;
-#[cfg(test)]
-#[path = "v3/変換tests.rs"]
-mod 変換tests;
-
 use std::collections::HashSet;
 use std::path::PathBuf;
 

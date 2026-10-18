@@ -1,17 +1,17 @@
-//! 版2のバイト列を組み立てる。旧版を読んで最新版へ変換する経路を検査するには版2の実物が要るため、その材料をここが作る。
-//! 実行時形式の書き出しは常に最新版で行うため、この経路は検査からのみ呼ぶ。
+//! 版2のシーンの書き出し。旧版を読んで最新版へ変換する経路を確かめるには旧版の実物が要るため、その材料をここが作る。
+//! 実行時形式の書き出しは常に最新版で行うため、この経路は回帰テストからのみ呼ぶ。
 
 use std::collections::HashSet;
 
-use super::super::super::アセットの実行時形式の読み書きError;
-use super::super::bytes::書込先;
-use super::super::描画形状のタグ::{地形LODメッシュ群の判別値, 通常メッシュの判別値};
-use super::super::要素の書き込み;
-use crate::asset::シーンデータdef::シーンデータ;
-use crate::asset::描画対象データdef::描画対象データ;
-use crate::asset::描画形状def::描画形状;
+use crate::asset::シーンデータ;
+use crate::asset::描画対象データ;
+use crate::asset::描画形状;
+use crate::asset::実行時形式::scene::bytes::書込先;
+use crate::asset::実行時形式::scene::要素の書き込み;
+use crate::asset::実行時形式::scene::描画形状のタグ::{地形LODメッシュ群の判別値, 通常メッシュの判別値};
+use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
 
-pub(in crate::asset::実行時形式::scene) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let ジョイント数 = シーン.スキン.as_ref().map(|値| 値.ジョイント一覧.len());
     if ジョイント数.is_none() && !シーン.アニメーション一覧.is_empty() {
         return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);

@@ -14,7 +14,7 @@ use crate::asset::シーンデータdef::シーンデータ;
 use crate::asset::描画対象データdef::描画対象データ;
 use crate::asset::描画形状def::描画形状;
 
-pub(in crate::asset::実行時形式::scene) fn try_マルチマテリアル本体を書く(シーン: &シーンデータ, 書き方: 版ごとの要素の書き方) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn try_マルチマテリアル本体を書く(シーン: &シーンデータ, 書き方: 版ごとの要素の書き方) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let ジョイント数 = シーン.スキン.as_ref().map(|値| 値.ジョイント一覧.len());
     if ジョイント数.is_none() && !シーン.アニメーション一覧.is_empty() {
         return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);

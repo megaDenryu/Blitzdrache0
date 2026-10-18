@@ -14,4 +14,4 @@ mod 形状の読み取り;
 mod 材質スロットの確認;
 
 pub(super) use read::try_マルチマテリアル本体を読む;
-pub(super) use write::try_マルチマテリアル本体を書く;
+pub(crate) use write::try_マルチマテリアル本体を書く;

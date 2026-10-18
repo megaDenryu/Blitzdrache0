@@ -2,13 +2,13 @@
 //! 形式版の数え上げは`アセット形式版def`が、種別の数え上げは`実行時アセットの種別`が持つ。
 
 #[path = "実行時形式/catalog.rs"]
-mod catalog;
+pub(crate) mod catalog;
 #[path = "実行時形式/error.rs"]
 mod error;
 #[path = "実行時形式/header.rs"]
 mod header;
 #[path = "実行時形式/scene.rs"]
-mod scene;
+pub(crate) mod scene;
 #[path = "実行時形式/アセット形式版def.rs"]
 mod アセット形式版def;
 #[path = "実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs"]

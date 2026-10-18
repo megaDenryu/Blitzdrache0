@@ -8,7 +8,7 @@ use crate::asset::メッシュデータdef::メッシュデータ;
 
 type 段の書き出し = fn(&mut 書込先, &メッシュデータ, Option<usize>) -> Result<(), アセットの実行時形式の読み書きError>;
 
-pub(in crate::asset::実行時形式::scene) fn try_書く(
+pub(crate) fn try_書く(
     出力: &mut 書込先, 段一覧: &[メッシュデータ], ジョイント数: Option<usize>, 段を書く: 段の書き出し
 ) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.try_件数(段一覧.len())?;

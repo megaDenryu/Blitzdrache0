@@ -3,13 +3,6 @@
 //! 版2専用のメタデータ型を残して変換で最新版へ写すため、最新版の型に「版2のテクスチャの欄は別の意味である」という分岐が入り込まない。
 //! 参照: `_doc/設計/アセット実行時形式.md`「カタログ内容の版2」
 
-#[cfg(test)]
-#[path = "v2/write.rs"]
-mod write;
-#[cfg(test)]
-#[path = "v2/変換tests.rs"]
-mod 変換tests;
-
 use std::collections::HashSet;
 
 use super::super::scene::bytes::読取位置;

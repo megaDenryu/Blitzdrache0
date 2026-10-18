@@ -1,13 +1,6 @@
 //! 版1のカタログと、最新版への変換。版1の容量メタデータは頂点数・インデックス数・展開済みテクスチャバイト数の3つだけを持ち、個体数を持たない。
 //! 版1専用のメタデータ型を残して変換で最新版へ写すため、最新版の型に「版1にはこの欄が無い」という分岐が入り込まない。
 
-#[cfg(test)]
-#[path = "v1/write.rs"]
-mod write;
-#[cfg(test)]
-#[path = "v1/変換tests.rs"]
-mod 変換tests;
-
 use std::collections::HashSet;
 
 use super::super::scene::bytes::読取位置;
