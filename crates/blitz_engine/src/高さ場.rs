@@ -50,7 +50,7 @@ mod 高さ場の線分の問い合わせ;
 mod 高さ場の読み込みerrordef;
 
 pub use blitz_collision::高さ場::{カプセルの掃引の問い合わせError, 升目の三角形, 升目の隅, 地表に触れた特徴, 掃引で動けた割合, 線分の問い合わせError, 線分の媒介変数};
-pub use error::高さ場の生成Error;
+pub use error::{格子点の高さの読み出しError, 高さ場の生成Error};
 pub use field::高さ場;
 pub use reader::高さ場の読み口;
 pub use specification::高さ場諸元;
