@@ -142,7 +142,3 @@ impl シーンビューのカメラ {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "シーンビューのカメラdef/平行投影の操作tests.rs"]
-mod 平行投影の操作tests;

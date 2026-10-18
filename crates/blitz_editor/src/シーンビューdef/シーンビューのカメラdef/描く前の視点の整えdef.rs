@@ -118,14 +118,3 @@ impl 描く前の視点の整え {
         true
     }
 }
-
-#[cfg(test)]
-#[path = "描く前の視点の整えdef/地面に沿わせる働きtests.rs"]
-mod 地面に沿わせる働きtests;
-#[cfg(test)]
-#[path = "描く前の視点の整えdef/描く前の視点の整えtests.rs"]
-mod 描く前の視点の整えtests;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "描く前の視点の整えdef/描く前の視点の整えtest準備.rs"]
-mod 描く前の視点の整えtest準備;

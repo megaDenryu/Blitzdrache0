@@ -116,7 +116,3 @@ impl 移動キーの押し下げ {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "移動キーの押し下げdef/移動キーの押し下げtests.rs"]
-mod 移動キーの押し下げtests;

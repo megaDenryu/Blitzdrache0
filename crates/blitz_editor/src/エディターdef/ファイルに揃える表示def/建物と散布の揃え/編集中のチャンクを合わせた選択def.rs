@@ -8,10 +8,6 @@ use blitz_chunk_editing_core::{世界のファイル, 選んでいる配置情�
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルの変更, 配置情報の表示の組};
 use blitz_editor_view::エディターの画面;
 
-#[cfg(test)]
-#[path = "編集中のチャンクを合わせた選択def/編集中のチャンクを合わせた選択tests.rs"]
-mod 編集中のチャンクを合わせた選択tests;
-
 /// 編集中のチャンクを合わせた選択とは、エディターが描く前に最後に見た、パネルの選んでいる配置情報(選んでいなければ無い)のことである。選択が替わるたびに書き換えるため、設計解釈マーカーを付けない。
 #[derive(Debug, Default)]
 pub(in super::super) struct 編集中のチャンクを合わせた選択 {

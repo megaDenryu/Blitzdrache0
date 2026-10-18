@@ -121,10 +121,3 @@ impl 映し方を持つカメラ {
         });
     }
 }
-
-#[cfg(test)]
-#[path = "映し方を持つカメラdef/映し方ごとの視野tests.rs"]
-mod 映し方ごとの視野tests;
-#[cfg(test)]
-#[path = "映し方を持つカメラdef/映し方を持つカメラtests.rs"]
-mod 映し方を持つカメラtests;

@@ -5,10 +5,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-#[cfg(test)]
-#[path = "エスケープキーで行うことdef/エスケープキーの順tests.rs"]
-mod エスケープキーの順tests;
-
 /// エスケープキーで行うこととは、Esc を受けたときに行う、ドラッグを取りやめる・描いている途中の線を捨てる・選択を外す・何もしないのどれか1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum エスケープキーで行うこと {

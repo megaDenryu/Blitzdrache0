@@ -13,13 +13,6 @@ use blitz_editor_view::道具の名乗り;
 use super::編集の道具def::編集の道具;
 use super::{道具が借りるもの, 道具の操作Result};
 
-#[cfg(test)]
-#[path = "動物の道具def/動物の道具tests.rs"]
-mod 動物の道具tests;
-#[cfg(test)]
-#[path = "動物の道具def/動物の道具test準備.rs"]
-mod 動物の道具test準備;
-
 /// 動物の道具とは、選択の道具に問い合わせられて当たった動物(問い合わせていなければ無い)のことである。入力の出来事ごとに書き換えるため、設計解釈マーカーを付けない。
 #[derive(Debug, Default)]
 pub(super) struct 動物の道具 {

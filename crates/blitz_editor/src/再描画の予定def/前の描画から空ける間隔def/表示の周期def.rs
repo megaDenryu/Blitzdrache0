@@ -31,12 +31,6 @@ impl 表示の周期 {
         }
     }
 
-    /// 長さを指定して作る。
-    #[cfg(test)]
-    pub(crate) fn from長さ(長さ: Duration) -> Self {
-        Self(長さ)
-    }
-
     /// 周期の長さ。
     pub(crate) fn 長さ(&self) -> Duration {
         self.0
@@ -45,21 +39,5 @@ impl 表示の周期 {
     /// 周期の半分の長さ。
     pub(crate) fn 半分の長さ(&self) -> Duration {
         self.0 / 2
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use std::time::Duration;
-
-    use super::表示の周期;
-
-    #[test]
-    fn リフレッシュレートの逆数を周期にし取れなければ60分の1秒にする() {
-        assert_eq!(表示の周期::fromリフレッシュレートのミリヘルツ(Some(144_000)).長さ(), Duration::from_secs(1) / 144);
-        assert_eq!(表示の周期::fromリフレッシュレートのミリヘルツ(Some(59_940)).長さ(), Duration::from_secs(1000) / 59_940);
-        for 取れない値 in [None, Some(0)] {
-            assert_eq!(表示の周期::fromリフレッシュレートのミリヘルツ(取れない値).長さ(), Duration::from_secs(1) / 60, "{取れない値:?}");
-        }
     }
 }

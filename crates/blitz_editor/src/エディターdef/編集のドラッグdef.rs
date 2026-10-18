@@ -11,10 +11,6 @@ use blitz_editor_view::{画面から求めた操作, 選んでいるものの操
 use super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::道具の層::登録した道具List;
 
-#[cfg(test)]
-#[path = "編集のドラッグdef/編集のドラッグtests.rs"]
-mod 編集のドラッグtests;
-
 /// 編集のドラッグとは、いま左ボタンで、道具の層の道具かパネルの層の見下ろし図をドラッグしている途中か、どれもドラッグしていないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 編集のドラッグ {

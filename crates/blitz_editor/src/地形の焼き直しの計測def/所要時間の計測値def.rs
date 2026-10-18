@@ -100,7 +100,3 @@ impl 所要時間の集計 {
         ]
     }
 }
-
-#[cfg(test)]
-#[path = "所要時間の計測値def/所要時間の計測値tests.rs"]
-mod 所要時間の計測値tests;

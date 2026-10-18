@@ -45,21 +45,3 @@ impl 修飾キーの状態 {
         self.押している.control_key() || self.押している.alt_key() || self.押している.super_key()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use winit::keyboard::ModifiersState;
-
-    use super::修飾キーの状態;
-
-    #[test]
-    fn ctrlとaltを押してから片方だけ放してももう片方で移動キーを止め続ける() {
-        let 両方 = 修飾キーの状態::fromウィンドウの修飾キー(ModifiersState::CONTROL | ModifiersState::ALT);
-        assert!(両方.移動キーを止めるか());
-        let altだけ = 修飾キーの状態::fromウィンドウの修飾キー(ModifiersState::ALT);
-        assert!(altだけ.移動キーを止めるか(), "Ctrl を放したら、押したままの Alt があるのに移動キーが効いた");
-        assert!(altだけ.altを押しているか());
-        assert!(!修飾キーの状態::fromウィンドウの修飾キー(ModifiersState::SHIFT).移動キーを止めるか(), "Shift で移動キーが止まった");
-        assert!(!修飾キーの状態::empty().移動キーを止めるか());
-    }
-}

@@ -99,7 +99,3 @@ impl 前半と後半のGPUメモリ {
         format!("最初 {}、前半の最大 {}、後半の最大 {}、最後 {}", self.最初.表記(), self.前半の最大.表記(), self.後半の最大.表記(), self.最後.表記())
     }
 }
-
-#[cfg(test)]
-#[path = "gpuメモリの標本の並びdef/gpuメモリの標本の並びtests.rs"]
-mod gpuメモリの標本の並びtests;

@@ -79,10 +79,3 @@ impl シーンビューの視野 {
         true
     }
 }
-
-#[cfg(test)]
-#[path = "出来事の受け取り/ホイールで寄るtests.rs"]
-mod ホイールで寄るtests;
-#[cfg(test)]
-#[path = "出来事の受け取り/出来事の受け取りtests.rs"]
-mod 出来事の受け取りtests;

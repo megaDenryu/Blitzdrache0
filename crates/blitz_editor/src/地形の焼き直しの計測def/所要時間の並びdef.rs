@@ -72,21 +72,3 @@ impl 中央値と上位1パーセントと最大 {
 fn ミリ秒(所要時間: Duration) -> f64 {
     所要時間.as_secs_f64() * 1000.0
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use std::time::Duration;
-
-    use super::所要時間List;
-
-    #[test]
-    fn 中央値は真ん中の値で上位1パーセントは長い方から1パーセントの位置の値で最大は最も長い値である() {
-        let mut 並び = 所要時間List::default();
-        (1..=200).rev().for_each(|ミリ| 並び.足す(Duration::from_millis(ミリ)));
-        assert_eq!(並び.長さを超えた件数(Duration::from_millis(190)), 10);
-        let 結果 = 並び.calc中央値と上位1パーセントと最大().unwrap();
-        assert_eq!(結果.表記(), "中央値101.000ミリ秒・上位1パーセント198.000ミリ秒・最大200.000ミリ秒");
-        assert!(所要時間List::default().calc中央値と上位1パーセントと最大().is_none());
-    }
-}

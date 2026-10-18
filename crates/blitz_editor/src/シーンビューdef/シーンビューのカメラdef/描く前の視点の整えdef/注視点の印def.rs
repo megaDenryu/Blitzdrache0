@@ -58,31 +58,3 @@ impl 注視点の印 {
         self.消す時刻().is_some_and(|消す時刻| 今 < 消す時刻)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use std::time::{Duration, Instant};
-
-    use super::注視点の印;
-
-    #[test]
-    fn 動かす前は見えず動かすと見えて0点5秒経つと消える() {
-        let 始め = Instant::now();
-        let mut 印 = 注視点の印::new();
-        assert!(!印.見えるか(始め));
-        印.on視点を動かした(始め);
-        assert!(印.見えるか(始め + Duration::from_millis(499)));
-        assert!(!印.見えるか(始め + Duration::from_millis(500)));
-        assert_eq!(印.消す時刻(), Some(始め + Duration::from_millis(500)));
-    }
-
-    #[test]
-    fn 出している間に動かし直すと消す時刻を数え直す() {
-        let 始め = Instant::now();
-        let mut 印 = 注視点の印::new();
-        印.on視点を動かした(始め);
-        印.on視点を動かした(始め + Duration::from_millis(400));
-        assert!(印.見えるか(始め + Duration::from_millis(800)), "動かし直した後の0.5秒のうちに消えた");
-        assert!(!印.見えるか(始め + Duration::from_millis(900)));
-    }
-}

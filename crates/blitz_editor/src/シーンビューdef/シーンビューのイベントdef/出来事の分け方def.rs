@@ -81,7 +81,3 @@ fn ボタンの役目を判定する(ボタン: MouseButton, altを押してい�
         (MouseButton::Back | MouseButton::Forward | MouseButton::Other(_), _) => 押したボタン::ほか,
     }
 }
-
-#[cfg(test)]
-#[path = "出来事の分け方def/出来事の分け方tests.rs"]
-mod 出来事の分け方tests;

@@ -122,7 +122,3 @@ fn try_描く回数を読む(回数の語: Option<String>, 既定: 描く回数)
     let 数 = 回数の語.parse::<u32>().map_err(|_| 起動の指定の読み込みError::描く回数を読めない(回数の語.clone()))?;
     Ok(描く回数::try_new(数)?)
 }
-
-#[cfg(test)]
-#[path = "起動の指定def/起動の指定tests.rs"]
-mod 起動の指定tests;

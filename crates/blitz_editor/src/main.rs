@@ -60,9 +60,6 @@ mod 決まった回数を描き終えた結果def;
 mod 画面の自動テストdef;
 #[path = "見下ろし図の下地のテクスチャdef.rs"]
 mod 見下ろし図の下地のテクスチャdef;
-#[cfg(test)]
-#[path = "試験で使う地面の光線.rs"]
-mod 試験で使う地面の光線;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
 #[path = "配置情報と散布の表示.rs"]

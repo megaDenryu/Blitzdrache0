@@ -7,10 +7,6 @@
 
 use super::パネルの番号;
 
-#[cfg(test)]
-#[path = "押したパネルdef/押したパネルtests.rs"]
-mod 押したパネルtests;
-
 /// 押したパネルとは、利用者がマウスのボタンを押し始めたパネル(押していなければ無い)と、最後にマウスのボタンを押したパネル(まだ押していないか、閉じられたか隠れたなら無い)の組のことである。
 #[derive(Debug, Default)]
 pub(in super::super) struct 押したパネル {

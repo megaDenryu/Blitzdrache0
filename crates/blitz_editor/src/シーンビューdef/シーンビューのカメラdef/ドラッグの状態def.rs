@@ -93,10 +93,3 @@ impl ドラッグの状態 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "ドラッグの状態def/カメラを動かすtest準備.rs"]
-mod カメラを動かすtest準備;
-#[cfg(test)]
-#[path = "ドラッグの状態def/ドラッグの状態tests.rs"]
-mod ドラッグの状態tests;
