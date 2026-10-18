@@ -4,7 +4,7 @@ use blitz_math::変換;
 
 use crate::asset::{ジョイント, スキンデータ, 静的TRS};
 
-pub(super) fn 恒等バインド時() -> 静的TRS {
+pub(crate) fn 恒等バインド時() -> 静的TRS {
     静的TRS {
         平行移動: [0.0, 0.0, 0.0],
         回転: [0.0, 0.0, 0.0, 1.0],
@@ -14,7 +14,7 @@ pub(super) fn 恒等バインド時() -> 静的TRS {
 
 impl スキンデータ {
     /// 全ジョイントが親無し・単位逆バインド・指定したバインド時姿勢を持つ試験用スキン。
-    pub(super) fn from試験のバインド時姿勢一覧(バインド時一覧: Vec<静的TRS>) -> Self {
+    pub(crate) fn from試験のバインド時姿勢一覧(バインド時一覧: Vec<静的TRS>) -> Self {
         let ジョイント一覧 = バインド時一覧
             .into_iter()
             .map(|バインド時| ジョイント {
@@ -27,7 +27,7 @@ impl スキンデータ {
     }
 
     /// 全ジョイントが恒等バインド時姿勢を持つ試験用スキン。
-    pub(super) fn from試験の恒等姿勢のジョイント数(ジョイント数: usize) -> Self {
+    pub(crate) fn from試験の恒等姿勢のジョイント数(ジョイント数: usize) -> Self {
         Self::from試験のバインド時姿勢一覧(vec![恒等バインド時(); ジョイント数])
     }
 }

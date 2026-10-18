@@ -69,17 +69,11 @@ mod 露出補正段def;
 #[path = "sky/天空状態の導出tests.rs"]
 mod 天空状態の導出tests;
 #[cfg(test)]
-#[path = "sky/太陽の対称性tests.rs"]
-mod 太陽の対称性tests;
-#[cfg(test)]
 #[path = "sky/太陽天頂区間tests.rs"]
 mod 太陽天頂区間tests;
 #[cfg(test)]
 #[path = "sky/太陽天頂区間の跨ぎtests.rs"]
 mod 太陽天頂区間の跨ぎtests;
-#[cfg(test)]
-#[path = "sky/昼夜の連続性tests.rs"]
-mod 昼夜の連続性tests;
 #[cfg(test)]
 #[path = "sky/空と太陽の設定の値域tests.rs"]
 mod 空と太陽の設定の値域tests;

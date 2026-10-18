@@ -8,3 +8,17 @@ mod 往復;
 mod 決定性;
 #[path = "テストツール/法則.rs"]
 mod 法則;
+#[path = "テストツール/スキンtest準備.rs"]
+mod スキンtest準備;
+#[path = "テストツール/平行投影の視野test準備.rs"]
+mod 平行投影の視野test準備;
+#[path = "テストツール/天空状態test準備.rs"]
+mod 天空状態test準備;
+#[path = "テストツール/太陽天頂区間test準備.rs"]
+mod 太陽天頂区間test準備;
+#[path = "テストツール/空中遠近キーtest準備.rs"]
+mod 空中遠近キーtest準備;
+#[path = "テストツール/値を替えた成分test準備.rs"]
+mod 値を替えた成分test準備;
+#[path = "テストツール/一つだけ替えた大気媒体の物理定数の作成test準備.rs"]
+mod 一つだけ替えた大気媒体の物理定数の作成test準備;
