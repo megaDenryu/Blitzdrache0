@@ -16,6 +16,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "インスペクターの欄def.rs"]
 mod インスペクターの欄def;
 #[path = "エディターの利用者ごとの設定のパスの宣言.rs"]
