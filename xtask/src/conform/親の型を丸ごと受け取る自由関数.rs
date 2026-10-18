@@ -26,8 +26,8 @@ mod 親の型を丸ごと受け取る自由関数tests;
 use super::error::規約検査Error;
 use super::graphiteのコード::対象外にした生成物;
 use super::report::検査の報告;
-use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::テストのファイル::テストのためのファイルか;
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use crate::型の分量::生成物を除いた観測;
 use index::型の定義の索引;
 

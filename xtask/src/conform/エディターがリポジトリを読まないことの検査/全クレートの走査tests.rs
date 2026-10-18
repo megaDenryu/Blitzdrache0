@@ -1,9 +1,9 @@
 use super::super::クレート依存の一覧def::クレート名;
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::{try_指定したクレートのソースを検査する, リポジトリに頼る書き方の判定, 検査するエディターのクレート};
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use crate::リポジトリのパス::パッケージのパス;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
-use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 相対ファイルパス};
 use std::error::Error;
 use std::path::PathBuf;

@@ -46,14 +46,7 @@ fn インストーラーへ入れるリリースのビルドは実行時ライ�
 #[test]
 fn インストーラーへ入れるリリースのビルドは開発機のパスを置き換える指定を空白を含むパスも壊さない区切りで渡す() {
     let 指定の並び = 空白を含むパスの開発機で指定を並べる();
-    assert_eq!(
-        指定の並び[2..],
-        [
-            r"--remap-path-prefix=C:\Users\a b=~",
-            r"--remap-path-prefix=C:\devs=..",
-            r"--remap-path-prefix=C:\devs\Blitz drache=.",
-        ]
-    );
+    assert_eq!(指定の並び[2..], [r"--remap-path-prefix=C:\Users\a b=~", r"--remap-path-prefix=C:\devs=..", r"--remap-path-prefix=C:\devs\Blitz drache=.",]);
 }
 
 /// 環境変数の名前とフォルダの対応、フォルダと表記の対応を、rustc へ渡す指定の文字列で確かめる。USERPROFILE と CARGO_HOME を取り違えるか、Cargoのフォルダの表記を変えると落ちる。

@@ -7,6 +7,7 @@ use std::error::Error;
 use blitz_asset_compiler::内容ハッシュ;
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 相対ファイルパス};
 
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use crate::描画の出力の照合::入口の出力def::入口の出力;
 use crate::描画の出力の照合::出力の相対パスdef::出力の相対パス;
 use crate::描画の出力の照合::基準のラベルdef::基準のラベル;
@@ -16,7 +17,6 @@ use crate::描画の出力の照合::報告の項目def::報告の項目;
 use crate::描画の出力の照合::検収の入口def::検収の入口;
 use crate::描画の出力の照合::照合errordef::描画の出力の照合Error;
 use crate::描画の出力の照合::照合置き場def::照合置き場;
-use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 
 struct 破れの見本 {
     見本の名前: &'static str,

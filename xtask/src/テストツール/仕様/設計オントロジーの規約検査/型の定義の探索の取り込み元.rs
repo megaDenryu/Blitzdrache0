@@ -1,7 +1,7 @@
 //! 型の定義の探索の取り込み元の仕様は、実装の位置に定義が無いとき `use` 行と再公開をたどって取り込み元の定義を採り、同名の別の型へ推測で結び付けないことを守る。
 //! 参照: `xtask/src/conform/設計オントロジーの規約検査.rs` の冒頭「保証範囲」、`_doc/設計/設計オントロジー.md`「2.5.3 機械検証の範囲」
 
-use super::設計オントロジーの規約検査test準備::{ソース, 違反の説明一覧, 違反の説明が期待どおりであることを確かめる};
+use super::設計オントロジーの規約検査test準備::{ソース, 違反の説明が期待どおりであることを確かめる, 違反の説明一覧};
 
 const 内部可変性を持つ定義: &str = "pub struct 位置 {\n    東: std::cell::Cell<f32>,\n}\n";
 
@@ -34,18 +34,12 @@ fn 実装の位置に定義が無いときは取り込み元の定義を採る()
         },
         見本 {
             見本の名前: "起点の予約語の無い取り込みを子のモジュールからの相対として読む",
-            ソース一覧: vec![
-                ("crates/a/src/lib.rs", "mod 内;\nuse 内::位置;\nimpl M不変Data for 位置 {}\n".to_string()),
-                ("crates/a/src/内.rs", 内部可変性を持つ定義.to_string()),
-            ],
+            ソース一覧: vec![("crates/a/src/lib.rs", "mod 内;\nuse 内::位置;\nimpl M不変Data for 位置 {}\n".to_string()), ("crates/a/src/内.rs", 内部可変性を持つ定義.to_string())],
             期待する説明: "M不変Data `位置` の定義は内部可変性 `Cell` を持てません",
         },
         見本 {
             見本の名前: "子のモジュールとして無い最初の区切りを外部クレートの型として読む",
-            ソース一覧: vec![
-                ("crates/a/src/lib.rs", "use 他::位置;\nimpl M不変Data for 位置 {}\n".to_string()),
-                ("crates/他/src/lib.rs", 内部可変性を持つ定義.to_string()),
-            ],
+            ソース一覧: vec![("crates/a/src/lib.rs", "use 他::位置;\nimpl M不変Data for 位置 {}\n".to_string()), ("crates/他/src/lib.rs", 内部可変性を持つ定義.to_string())],
             期待する説明: "M不変Data `位置` の定義は内部可変性 `Cell` を持てません",
         },
     ];

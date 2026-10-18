@@ -7,9 +7,9 @@ use std::time::{Duration, SystemTime};
 
 use blitz_file::{ファイルの開き方, ファイル名, 相対ディレクトリパス};
 
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use crate::描画の出力の照合::更新されたファイルの走査::更新されたファイルの走査;
 use crate::描画の出力の照合::走査の範囲def::走査の範囲;
-use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 
 #[test]
 fn 更新されたファイルの走査は起点より古いファイルを外し起点と同じ時刻のファイルは含める() -> Result<(), Box<dyn Error>> {

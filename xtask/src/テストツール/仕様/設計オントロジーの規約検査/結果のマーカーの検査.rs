@@ -18,14 +18,12 @@ fn 見本を確かめる(見本一覧: &[見本]) {
 
 #[test]
 fn 正本の完全に修飾した標準のresultへの包括の実装だけを定義をたどらない特例にする() {
-    見本を確かめる(&[
-        見本 {
-            見本の名前: "正本の標準の Result への包括の実装",
-            ソースのパス: "crates/blitz_design/src/設計解釈マーカー.rs",
-            内容: "pub trait MResult {}\nimpl<T, E> MResult for std::result::Result<T, E> {}\n",
-            期待する説明: &[],
-        },
-    ]);
+    見本を確かめる(&[見本 {
+        見本の名前: "正本の標準の Result への包括の実装",
+        ソースのパス: "crates/blitz_design/src/設計解釈マーカー.rs",
+        内容: "pub trait MResult {}\nimpl<T, E> MResult for std::result::Result<T, E> {}\n",
+        期待する説明: &[],
+    }]);
 }
 
 #[test]

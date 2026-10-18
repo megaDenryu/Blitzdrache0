@@ -46,7 +46,10 @@ fn 読むだけの入力を名乗る型が構造体でなければ違反にし�
             見本の名前: "日本語のディレクトリの下に置いた読むだけの入力が列挙",
             ソース一覧: vec![
                 ("crates/a/src/接触.rs", "#[path = \"接触/シーン.rs\"]\nmod シーン;\n".to_string()),
-                ("crates/a/src/接触/シーン.rs", "pub enum 衝突の規則 {\n    甲,\n}\nimpl M不変Data for 衝突の規則 {}\nimpl MStateMachineReadOnlyInput for 衝突の規則 {}\n".to_string()),
+                (
+                    "crates/a/src/接触/シーン.rs",
+                    "pub enum 衝突の規則 {\n    甲,\n}\nimpl M不変Data for 衝突の規則 {}\nimpl MStateMachineReadOnlyInput for 衝突の規則 {}\n".to_string(),
+                ),
             ],
             期待する説明: &[&["MStateMachineReadOnlyInput `衝突の規則` は struct 定義が必要です"]],
         },

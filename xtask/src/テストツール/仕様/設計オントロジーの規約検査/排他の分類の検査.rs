@@ -46,10 +46,7 @@ fn 排他の組の両方を名乗る型は違反にする() {
         },
         見本 {
             見本の名前: "不変データと共有される不変データ",
-            ソース一覧: vec![(
-                "crates/a/src/x.rs",
-                "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変Data for 地図 {}\nimpl M不変Data for 地図 {}\n".to_string(),
-            )],
+            ソース一覧: vec![("crates/a/src/x.rs", "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変Data for 地図 {}\nimpl M不変Data for 地図 {}\n".to_string())],
             期待する説明: &[&["M共有される不変Data `地図` は `M不変Data` も名乗っている"]],
         },
     ];

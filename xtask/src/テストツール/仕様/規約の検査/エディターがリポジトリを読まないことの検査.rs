@@ -11,8 +11,8 @@ use crate::conform::エディターがリポジトリを読まないことの検
 use crate::conform::ソースごとの判定::原文から違反を見つける判定;
 use crate::conform::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
-use crate::リポジトリのパス::{パッケージのパス, リポジトリの中のパス};
 use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
+use crate::リポジトリのパス::{パッケージのパス, リポジトリの中のパス};
 
 fn 違反の行番号を集める(原文: &str) -> Vec<usize> {
     let 判定 = リポジトリに頼る書き方の判定::from最上位の名前一覧(vec!["crates".to_string(), "assets".to_string()]);

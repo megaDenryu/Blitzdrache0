@@ -21,15 +21,51 @@ fn 別名を使う規則(前置き: &str, 型の表記: &str) -> String {
 #[test]
 fn 共有の指し先を別名にするuseのasとtypeを可視性の修飾に依らず違反にする() {
     let 見本一覧 = [
-        見本 { 見本の名前: "Rc を use as で別名にする", 別名の宣言: "use std::rc::Rc as 共有;\n", 別名を別のファイルに置く: false },
-        見本 { 見本の名前: "Arc を use as で別名にする", 別名の宣言: "use std::sync::Arc as 共有;\n", 別名を別のファイルに置く: false },
-        見本 { 見本の名前: "波括弧の群の中で Weak を別名にする", 別名の宣言: "use std::sync::{\n    Weak as 共有,\n};\n", 別名を別のファイルに置く: false },
-        見本 { 見本の名前: "Rc を右辺に持つ type の別名を別のファイルに置く", 別名の宣言: "type 共有の地図 = Rc<地図>;\n", 別名を別のファイルに置く: true },
-        見本 { 見本の名前: "修飾した Arc を右辺に持つ type の別名を別のファイルに置く", 別名の宣言: "pub(crate) type 共有<T> = std::sync::Arc<T>;\n", 別名を別のファイルに置く: true },
-        見本 { 見本の名前: "改行を挟んだ type の別名を別のファイルに置く", 別名の宣言: "pub type 共有の地図 =\n    Arc<地図>;\n", 別名を別のファイルに置く: true },
-        見本 { 見本の名前: "pub(in …) 付きの use as", 別名の宣言: "pub(in crate::x) use std::rc::Rc as 共有;\n", 別名を別のファイルに置く: false },
-        見本 { 見本の名前: "pub(self) 付きの type", 別名の宣言: "pub(self) type 共有<T> = Rc<T>;\n", 別名を別のファイルに置く: false },
-        見本 { 見本の名前: "属性と pub(in …) 付きの type", 別名の宣言: "#[allow(unused)] pub(in super::y) type 共有<T> = Rc<T>;\n", 別名を別のファイルに置く: false },
+        見本 {
+            見本の名前: "Rc を use as で別名にする",
+            別名の宣言: "use std::rc::Rc as 共有;\n",
+            別名を別のファイルに置く: false,
+        },
+        見本 {
+            見本の名前: "Arc を use as で別名にする",
+            別名の宣言: "use std::sync::Arc as 共有;\n",
+            別名を別のファイルに置く: false,
+        },
+        見本 {
+            見本の名前: "波括弧の群の中で Weak を別名にする",
+            別名の宣言: "use std::sync::{\n    Weak as 共有,\n};\n",
+            別名を別のファイルに置く: false,
+        },
+        見本 {
+            見本の名前: "Rc を右辺に持つ type の別名を別のファイルに置く",
+            別名の宣言: "type 共有の地図 = Rc<地図>;\n",
+            別名を別のファイルに置く: true,
+        },
+        見本 {
+            見本の名前: "修飾した Arc を右辺に持つ type の別名を別のファイルに置く",
+            別名の宣言: "pub(crate) type 共有<T> = std::sync::Arc<T>;\n",
+            別名を別のファイルに置く: true,
+        },
+        見本 {
+            見本の名前: "改行を挟んだ type の別名を別のファイルに置く",
+            別名の宣言: "pub type 共有の地図 =\n    Arc<地図>;\n",
+            別名を別のファイルに置く: true,
+        },
+        見本 {
+            見本の名前: "pub(in …) 付きの use as",
+            別名の宣言: "pub(in crate::x) use std::rc::Rc as 共有;\n",
+            別名を別のファイルに置く: false,
+        },
+        見本 {
+            見本の名前: "pub(self) 付きの type",
+            別名の宣言: "pub(self) type 共有<T> = Rc<T>;\n",
+            別名を別のファイルに置く: false,
+        },
+        見本 {
+            見本の名前: "属性と pub(in …) 付きの type",
+            別名の宣言: "#[allow(unused)] pub(in super::y) type 共有<T> = Rc<T>;\n",
+            別名を別のファイルに置く: false,
+        },
     ];
     for 見本 in 見本一覧 {
         let ソース一覧 = if 見本.別名を別のファイルに置く {

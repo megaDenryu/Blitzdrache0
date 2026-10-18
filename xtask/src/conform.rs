@@ -37,6 +37,10 @@ mod シェーダーの束縛;
 mod シェーダー定数の別名;
 #[path = "conform/ソースごとの判定.rs"]
 pub(crate) mod ソースごとの判定;
+#[path = "conform/テストのディレクトリのレイアウト.rs"]
+pub(crate) mod テストのディレクトリのレイアウト;
+#[path = "conform/テストのファイル.rs"]
+pub(crate) mod テストのファイル;
 #[path = "conform/デバイスを待たない再読み込み.rs"]
 pub(crate) mod デバイスを待たない再読み込み;
 #[path = "conform/パスの組み立ての検査.rs"]
@@ -111,10 +115,6 @@ mod 規約の検査の入口;
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
 #[path = "conform/設計オントロジーの規約検査.rs"]
 pub(crate) mod 設計オントロジーの規約検査;
-#[path = "conform/テストのディレクトリのレイアウト.rs"]
-pub(crate) mod テストのディレクトリのレイアウト;
-#[path = "conform/テストのファイル.rs"]
-pub(crate) mod テストのファイル;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
 #[path = "conform/足場テストの検査.rs"]
