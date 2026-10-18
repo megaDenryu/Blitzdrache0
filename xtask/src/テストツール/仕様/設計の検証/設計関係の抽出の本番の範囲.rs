@@ -1,4 +1,4 @@
-//! 設計関係の抽出が、適用範囲の外のクレートと試験の項目を本番の母集団へ入れず、判断できない構文を欠落に数え、Graphite の生成物の取り込みを辿らず除外した行として数えることを守る。
+//! 設計関係の抽出が、適用範囲の外のクレートとテストの項目を本番の母集団へ入れず、判断できない構文を欠落に数え、Graphite の生成物の取り込みを辿らず除外した行として数えることを守る。
 //! 参照: `_doc/設計/設計オントロジー.md`「6.6 設計関係グラフ」「6.5 定義の式」と CLAUDE.md「ファイル・関数の分割」の Graphite の生成物の項
 
 use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
@@ -19,22 +19,22 @@ fn 参照されないファイルと_cfg_test_の項目と子孫のモジュー�
     let 原文一覧 = vec![
         (
             PathBuf::from(format!("crates/blitz_esca/src/lib{ソースのファイルの末尾}")),
-            "pub mod 本番;\n#[cfg(test)]\n#[path = \"別名/試験.rs\"]\nmod 試験;\n#[cfg(test)]\nstruct 試験型;\n#[cfg(test)]\nimpl MEntity for 試験型 {}\n#[cfg(test)]\nmod 内部 { struct 内部型; impl MEntity for 内部型 {} }\n".to_string(),
+            "pub mod 本番;\n#[cfg(test)]\n#[path = \"別名/テスト.rs\"]\nmod テスト;\n#[cfg(test)]\nstruct テスト型;\n#[cfg(test)]\nimpl MEntity for テスト型 {}\n#[cfg(test)]\nmod 内部 { struct 内部型; impl MEntity for 内部型 {} }\n".to_string(),
         ),
         (PathBuf::from("crates/blitz_esca/src/本番.rs"), "struct 本番型;\nimpl M不変Data for 本番型 {}\n".to_string()),
-        (PathBuf::from(format!("crates/blitz_esca/src/別名/mod{ソースのファイルの末尾}")), "mod 子;\nstruct 試験;\nimpl MEntity for 試験 {}\n".to_string()),
+        (PathBuf::from(format!("crates/blitz_esca/src/別名/mod{ソースのファイルの末尾}")), "mod 子;\nstruct テスト;\nimpl MEntity for テスト {}\n".to_string()),
         (PathBuf::from("crates/blitz_esca/src/別名/子.rs"), "struct 子;\nimpl MEntity for 子 {}\n".to_string()),
         (PathBuf::from("crates/blitz_esca/src/未使用.rs"), "struct 未使用;\nimpl MEntity for 未使用 {}\n".to_string()),
     ];
     let 結果 = ソース群から抽出する(&抽出対象のソース群::from原文一覧(原文一覧));
     assert!(関係の表記一覧(&結果).is_empty(), "{:?}", 関係の表記一覧(&結果));
     assert_eq!(設計解釈マーカーの宣言の表記一覧(&結果), vec!["blitz_esca::本番::本番型 は blitz_design::設計解釈マーカー::M不変Data を実装する"]);
-    assert!(!結果.グラフ().概念一覧().iter().any(|概念| 概念.識別子().名前() == "試験型"));
+    assert!(!結果.グラフ().概念一覧().iter().any(|概念| 概念.識別子().名前() == "テスト型"));
 }
 
 #[test]
 fn 除外の境界を判断できない構文は関係も宣言も出さず設計関係の抽出漏れに数える() {
-    let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_esca/src/entry.rs", "#[cfg(any(test, feature = \"試験\"))]\nstruct 条件型;\nimpl MModelState for 条件型 {}\n")]);
+    let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_esca/src/entry.rs", "#[cfg(any(test, feature = \"テスト\"))]\nstruct 条件型;\nimpl MModelState for 条件型 {}\n")]);
     assert!(関係の表記一覧(&結果).is_empty() && 設計解釈マーカーの宣言の表記一覧(&結果).is_empty());
     assert!(結果.設計関係の抽出漏れへ写す().在るか());
 }
