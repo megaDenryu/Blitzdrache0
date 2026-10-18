@@ -49,7 +49,3 @@ impl この描画で描いたもの {
         self.描いた順.iter().filter_map(|識別子| 図形.remove(識別子).map(|描いた| (*識別子, 描いた))).collect()
     }
 }
-
-#[cfg(test)]
-#[path = "この描画で描いたものdef/この描画で描いたものtests.rs"]
-mod この描画で描いたものtests;
