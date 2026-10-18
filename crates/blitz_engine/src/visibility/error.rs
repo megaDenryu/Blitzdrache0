@@ -7,6 +7,7 @@ use std::fmt;
 pub enum 可視判定材料の生成Error {
     個体数過大 { 個体数: usize }, // 添字はu32でGPUへ渡るため、収まらない群は材料にできない
     影の視距離不正,               // 影の視距離は正の有限でなければならない
+    個体境界球の半径が非有限,     // 極端に大きい変換で写した半径は、有限の範囲に収まらないため球にできない
 }
 
 impl fmt::Display for 可視判定材料の生成Error {
@@ -14,6 +15,7 @@ impl fmt::Display for 可視判定材料の生成Error {
         match self {
             Self::個体数過大 { 個体数 } => write!(formatter, "群の個体数{個体数}が可視IDのu32に収まらない"),
             Self::影の視距離不正 => write!(formatter, "影の視距離が正の有限でない"),
+            Self::個体境界球の半径が非有限 => write!(formatter, "写した個体境界球の半径が有限でない"),
         }
     }
 }

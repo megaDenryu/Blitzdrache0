@@ -12,8 +12,8 @@ mod intent;
 mod position;
 #[path = "camera/projection.rs"]
 mod projection;
-#[path = "camera/カメラの操作意図の適用errordef.rs"]
-mod カメラの操作意図の適用errordef;
+#[path = "camera/カメラの操作意図の生成errordef.rs"]
+mod カメラの操作意図の生成errordef;
 #[path = "camera/カメラ相対ビュー射影の変換errordef.rs"]
 mod カメラ相対ビュー射影の変換errordef;
 #[path = "camera/表示距離.rs"]
@@ -45,7 +45,7 @@ pub use 視線と画面の向きdef::視線と画面の向き;
 use blitz_math::{メートル, ラジアン, ワールド};
 
 pub use intent::カメラの操作意図;
-pub use カメラの操作意図の適用errordef::カメラの操作意図の適用Error;
+pub use カメラの操作意図の生成errordef::カメラの操作意図の生成Error;
 pub use カメラ相対ビュー射影の変換errordef::カメラ相対ビュー射影の変換Error;
 pub use 表示距離::表示距離の書き換えError;
 
@@ -77,16 +77,12 @@ impl カメラ {
 
     /// 操作意図ぶんヨー・ピッチ・距離を更新する。ピッチは生成時の範囲、距離は0.5メートル以上1000メートル以下へ収める。
     /// 表示距離は理想距離へ合わせる。前の描画の遮蔽をこの描画へ持ち越さず、遮蔽の回避が毎描画あらためて書き換えるためである。
-    /// 距離倍率は単位の型でない生の数であり、非有限の倍率は距離を非数にするため、型付きエラーで拒み、カメラの状態を変えない。
-    pub fn try_apply操作意図(&mut self, 意図: カメラの操作意図) -> Result<(), カメラの操作意図の適用Error> {
-        if !意図.距離倍率.is_finite() {
-            return Err(カメラの操作意図の適用Error::非有限の距離倍率 { 距離倍率: 意図.距離倍率 });
-        }
-        self.ヨー = self.ヨー + 意図.ヨー差分;
-        self.ピッチ = self.ピッチ範囲.収める(self.ピッチ + 意図.ピッチ差分);
-        self.距離 = clamp::距離を上下限へ収める(self.距離 * 意図.距離倍率);
+    /// 距離倍率が有限であることは操作意図を作る時点で確かめてあるため、当てる操作は失敗しない。
+    pub fn apply操作意図(&mut self, 意図: カメラの操作意図) {
+        self.ヨー = self.ヨー + 意図.ヨー差分();
+        self.ピッチ = self.ピッチ範囲.収める(self.ピッチ + 意図.ピッチ差分());
+        self.距離 = clamp::距離を上下限へ収める(self.距離 * 意図.距離倍率());
         self.表示距離 = self.距離;
-        Ok(())
     }
 
     /// 注視点・ヨー・ピッチ・距離を絶対値で書き換える。ピッチと距離は範囲へ収め、表示距離は理想距離へ合わせる。
