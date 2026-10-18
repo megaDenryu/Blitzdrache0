@@ -7,12 +7,6 @@
 mod 処理の使い方def;
 #[path = "構造の法則/存在理由の公理.rs"]
 mod 存在理由の公理;
-#[cfg(test)]
-#[path = "構造の法則/存在理由の公理の試験のグラフ.rs"]
-mod 存在理由の公理の試験のグラフ;
-#[cfg(test)]
-#[path = "構造の法則/構造の法則tests.rs"]
-mod 構造の法則tests;
 
 use blitz_design_verification::{命題の集合, 命題名};
 

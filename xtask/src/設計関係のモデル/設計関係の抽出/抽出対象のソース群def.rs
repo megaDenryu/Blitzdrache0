@@ -49,7 +49,7 @@ impl 抽出対象のソース群 {
         Self::from入口(原文一覧, 入口一覧)
     }
 
-    pub(super) fn from入口(原文一覧: Vec<(PathBuf, String)>, 入口一覧: Vec<PathBuf>) -> Self {
+    pub(crate) fn from入口(原文一覧: Vec<(PathBuf, String)>, 入口一覧: Vec<PathBuf>) -> Self {
         let (本番の行一覧, 本番の選別の欠落) = 本番のソース::入口から集める(原文一覧, 入口一覧).行一覧と欠落一覧へ分ける();
         Self {
             構文検査: クレート構文検査::new(本番の行一覧),
