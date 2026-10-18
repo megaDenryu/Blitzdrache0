@@ -64,5 +64,5 @@ fn try_calc2の冪へ切り上げた長さ(手前の端: メートル, 奥の端
         return Err(ライティング入力Error::多段視錐台不正);
     }
     let 長さ = 差.max(外側の距離区分の最短の長さ);
-    メートル::try_new(2.0_f32.powf(長さ.log2().ceil())).map_err(|_| ライティング入力Error::多段視錐台不正)
+    Ok(メートル::try_new(2.0_f32.powf(長さ.log2().ceil()))?)
 }

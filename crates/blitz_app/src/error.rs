@@ -16,8 +16,6 @@ mod 平行投影の完全な描き方の判定失敗の作り方;
 // 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
 pub(crate) enum 起動Error {
-    #[error("読み戻した位置を作れない: {0}")]
-    読み戻した位置不正(#[from] crate::reports::読み戻した位置の生成errordef::読み戻した位置の生成Error),
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
