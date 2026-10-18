@@ -25,6 +25,18 @@ fn 正本の完全に修飾した標準のresultへの包括の実装だけを�
             内容: "pub trait MResult {}\nimpl<T, E> MResult for std::result::Result<T, E> {}\n",
             期待する説明: &[],
         },
+    ]);
+}
+
+#[test]
+fn 結果のマーカーを実装する独自の構造体は列挙型が必要の違反にする() {
+    見本を確かめる(&[
+        見本 {
+            見本の名前: "独自の構造体",
+            ソースのパス: "crates/a/src/x.rs",
+            内容: "pub struct 何かの結果 { 値: u32 }\nimpl MResult for 何かの結果 {}\n",
+            期待する説明: &[&["MResult `何かの結果` は enum 定義が必要です"]],
+        },
         見本 {
             見本の名前: "正本のファイルに置いた Result という名前の独自の構造体",
             ソースのパス: "crates/blitz_design/src/設計解釈マーカー.rs",
@@ -32,16 +44,6 @@ fn 正本の完全に修飾した標準のresultへの包括の実装だけを�
             期待する説明: &[&["MResult `Result` は enum 定義が必要です"]],
         },
     ]);
-}
-
-#[test]
-fn 結果のマーカーを実装する独自の型が構造体なら列挙型が必要の違反にする() {
-    見本を確かめる(&[見本 {
-        見本の名前: "独自の構造体",
-        ソースのパス: "crates/a/src/x.rs",
-        内容: "pub struct 何かの結果 { 値: u32 }\nimpl MResult for 何かの結果 {}\n",
-        期待する説明: &[&["MResult `何かの結果` は enum 定義が必要です"]],
-    }]);
 }
 
 #[test]

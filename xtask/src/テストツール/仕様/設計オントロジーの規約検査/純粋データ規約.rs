@@ -33,6 +33,16 @@ fn データの役割を名乗る型の定義が参照と内部可変性を持�
             内容: "pub enum 意図<'a> {\n    向く(&'a f32),\n}\nimpl MCommand for 意図<'_> {}\npub struct 信号 {\n    値: std::cell::Cell<u8>,\n}\nimpl MUninterpretedInput for 信号 {}\nimpl MRawInput for 信号 {}\n",
             期待する説明: &[&["MCommand `意図` の定義は参照(&)を持てません"], &["MUninterpretedInput `信号` の定義は内部可変性 `Cell` を持てません"]],
         },
+        見本 {
+            見本の名前: "共有される不変データを実装する型が共有を名乗らない型を指す Arc を持つ",
+            内容: "pub struct 名簿 {\n    人数: u8,\n}\npub struct 地図 {\n    名簿: Arc<名簿>,\n}\nimpl M共有される不変Data for 地図 {}\n",
+            期待する説明: &[&["M共有される不変Data `地図` の定義の `Arc<名簿>` の中身 `名簿` が `M共有される不変Data` を名乗っていない"]],
+        },
+        見本 {
+            見本の名前: "共有される不変データを実装する型が内部可変性を持つ",
+            内容: "pub struct 地図 {\n    数: RefCell<u8>,\n}\nimpl M共有される不変Data for 地図 {}\n",
+            期待する説明: &[&["M共有される不変Data `地図` の定義は内部可変性 `RefCell` を持てません"]],
+        },
     ]);
 }
 

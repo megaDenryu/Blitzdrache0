@@ -30,3 +30,9 @@ pub(super) fn 違反の説明が期待どおりであることを確かめる(�
         }
     }
 }
+
+pub(super) const コマンド2つの定義: &str = "#[derive(Clone)]\npub enum 水平移動の操作 {\n    止まる,\n}\nimpl M不変Data for 水平移動の操作 {}\nimpl MStateMachineCommandInput for 水平移動の操作 {}\nimpl MCommand for 水平移動の操作 {}\n#[derive(Clone)]\npub enum ジャンプの操作 {\n    ジャンプする,\n}\nimpl M不変Data for ジャンプの操作 {}\nimpl MStateMachineCommandInput for ジャンプの操作 {}\nimpl MCommand for ジャンプの操作 {}\n";
+
+pub(super) fn 組を足した内容(組の定義: &str) -> String {
+    format!("{コマンド2つの定義}{組の定義}impl M不変Data for 胴体の命令 {{}}\nimpl MStateMachineCommandInput for 胴体の命令 {{}}\nimpl MCommandTuple for 胴体の命令 {{}}\n")
+}
