@@ -92,9 +92,6 @@ mod 総当たりtests;
 #[path = "動く形の空間索引/総当たりtest準備.rs"]
 mod 総当たりtest準備;
 #[cfg(test)]
-#[path = "動く形の空間索引/見本test準備.rs"]
-mod 見本test準備;
-#[cfg(test)]
 #[path = "動く形の空間索引/退化tests.rs"]
 mod 退化tests;
 

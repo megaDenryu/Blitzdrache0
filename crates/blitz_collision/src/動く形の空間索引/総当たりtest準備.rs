@@ -13,7 +13,7 @@ use crate::shape::大域の軸平行の直方体;
 use super::identifier::動く形の識別子;
 use super::index::動く形の空間索引;
 use super::pair::重なりうる形の対;
-use super::見本test準備::動く形の見本;
+use crate::テストツール::動く形の見本test準備::動く形の見本;
 
 impl 動く形の見本 {
     pub(super) fn 覆いに触れうる識別子を総当たりで求める(&self, 索引: &動く形の空間索引, 覆い: &大域の軸平行の直方体) -> Vec<動く形の識別子> {

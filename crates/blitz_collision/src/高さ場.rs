@@ -24,9 +24,6 @@ mod カプセルの掃引;
 #[path = "高さ場/傾斜の向き.rs"]
 mod 傾斜の向き;
 #[cfg(test)]
-#[path = "高さ場/傾斜の向きtests.rs"]
-mod 傾斜の向きtests;
-#[cfg(test)]
 #[path = "高さ場/共有する辺tests.rs"]
 mod 共有する辺tests;
 #[path = "高さ場/升目に居る区間の端def.rs"]
@@ -67,20 +64,11 @@ mod 端の正準値tests;
 mod 線分が地表に最初に当たる点def;
 #[path = "高さ場/線分と高さ場の当たりの結果def.rs"]
 mod 線分と高さ場の当たりの結果def;
-#[cfg(test)]
-#[path = "高さ場/線分の向きtests.rs"]
-mod 線分の向きtests;
 #[path = "高さ場/線分の問い合わせerrordef.rs"]
 mod 線分の問い合わせerrordef;
 #[cfg(test)]
 #[path = "高さ場/線分の問い合わせtests.rs"]
 mod 線分の問い合わせtests;
-#[cfg(test)]
-#[path = "高さ場/線分の問い合わせtest準備.rs"]
-mod 線分の問い合わせtest準備;
-#[cfg(test)]
-#[path = "高さ場/線分の境界tests.rs"]
-mod 線分の境界tests;
 #[cfg(test)]
 #[path = "高さ場/線分の走査tests.rs"]
 mod 線分の走査tests;

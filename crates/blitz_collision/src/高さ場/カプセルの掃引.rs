@@ -51,15 +51,6 @@ mod 地表の三角形の内側;
 #[path = "カプセルの掃引/掃引の問い合わせtests.rs"]
 mod 掃引の問い合わせtests;
 #[cfg(test)]
-#[path = "カプセルの掃引/掃引の問い合わせtest準備.rs"]
-mod 掃引の問い合わせtest準備;
-#[cfg(test)]
-#[path = "カプセルの掃引/掃引の始まりtests.rs"]
-mod 掃引の始まりtests;
-#[cfg(test)]
-#[path = "カプセルの掃引/掃引の特徴tests.rs"]
-mod 掃引の特徴tests;
-#[cfg(test)]
 #[path = "カプセルの掃引/掃引の終わりtests.rs"]
 mod 掃引の終わりtests;
 #[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]

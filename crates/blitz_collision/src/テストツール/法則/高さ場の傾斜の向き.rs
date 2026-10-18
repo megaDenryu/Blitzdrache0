@@ -3,9 +3,8 @@
 
 #![allow(clippy::unwrap_used)]
 
+use crate::高さ場::{地表の傾き, 地表の単位向き};
 use blitz_math::ワールド;
-
-use super::{地表の傾き, 地表の単位向き};
 
 const 許容差: f64 = 1.0e-12;
 

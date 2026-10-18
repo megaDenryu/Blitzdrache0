@@ -11,8 +11,8 @@
 use super::index::動く形の空間索引;
 use super::margin::箱に持たせるゆとりの幅;
 use super::pair::重なりうる形の対;
-use super::見本test準備::動く形の見本;
 use crate::shape::大域の軸平行の直方体;
+use crate::テストツール::動く形の見本test準備::動く形の見本;
 
 fn 既定の幅の索引() -> 動く形の空間索引 {
     動く形の空間索引::fromゆとりの幅(箱に持たせるゆとりの幅::人型と家具の大きさに見合う既定の幅())
