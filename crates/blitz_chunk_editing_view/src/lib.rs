@@ -19,6 +19,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "ギズモ.rs"]
 mod ギズモ;
 #[path = "シーンビューの投影def.rs"]
