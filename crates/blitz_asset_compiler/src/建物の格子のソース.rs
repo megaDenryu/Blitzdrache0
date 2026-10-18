@@ -28,7 +28,6 @@ mod 建物の格子のファイルdef;
 #[path = "建物の格子のソース/格子由来の建物定義def.rs"]
 mod 格子由来の建物定義def;
 
-
 pub use directory::建物の格子置き場;
 pub use error::建物の格子のソースエラー;
 pub use ledger::建物の格子の台帳;

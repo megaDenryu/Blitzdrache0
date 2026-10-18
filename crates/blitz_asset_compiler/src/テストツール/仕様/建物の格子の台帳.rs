@@ -4,8 +4,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::{建物の格子の台帳, 建物の格子置き場};
 use crate::テストツール::建物の格子のソースtest準備::{calc識別子, 道具が作る初期の格子};
+use crate::{建物の格子の台帳, 建物の格子置き場};
 
 fn テスト置き場を用意する(名前: &str) -> 建物の格子置き場 {
     let ルート = crate::テストツール::テスト置き場test準備::作り直す(&format!("building_grid_ledger_{名前}"));
