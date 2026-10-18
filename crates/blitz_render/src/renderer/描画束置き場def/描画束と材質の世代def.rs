@@ -17,7 +17,3 @@ impl 描画束と材質の世代 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "描画束と材質の世代def/描画束と材質の世代tests.rs"]
-mod 描画束と材質の世代tests;

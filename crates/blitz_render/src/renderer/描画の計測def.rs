@@ -8,9 +8,6 @@
 mod cpu区間時間;
 #[path = "描画の計測def/パスの名前listの記録def.rs"]
 mod パスの名前listの記録def;
-#[cfg(test)]
-#[path = "描画の計測def/パスの名前listの記録tests.rs"]
-mod パスの名前listの記録tests;
 #[path = "描画の計測def/フレームの計測.rs"]
 mod フレームの計測;
 #[path = "描画の計測def/暖機の進みdef.rs"]

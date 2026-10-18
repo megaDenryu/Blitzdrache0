@@ -1,0 +1,107 @@
+ファイル	関数名	区分	種類	私有に頼る	宣言の案	理由	移した先
+crates/blitz_render/src/draw_bundle_id/描画束の影の出し方def.rs	最遠だけはシーンと距離区分3だけを通す	移す_契約	契約	描画束の影の出し方::パスを描くか(pub(crate))	draw_bundle_id::描画束の影の出し方(各選択肢がどの距離区分のシャドウパスへ描くかを変えない。本番は可視個体の選別が呼ぶ)		crates/blitz_render/src/テストツール/契約/描画束の影の出し方.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	半精度で正確に表せる値は往復で変わらない	移す_往復	往復	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/往復/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	往復の相対誤差は半精度の刻みに収まる	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	非正規化数の代表がビット列まで一致する	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	非正規化数の全域が往復で刻みの整数倍を保つ	移す_往復	往復	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/往復/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	非正規化数の下端は最近接偶数で丸める	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	最小の正規化数の直下は正規化数へ切り上がる	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	値域の外は無限大と0へ落ちる	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/半精度/変換tests.rs	非数は非数のまま保たれる	移す_法則	法則	半精度を単精度へ・単精度を半精度へ(pub(crate))	numeric::半精度(IEEE 754の半精度と単精度の変換規則を変えない。本番は大気の表・遠方環境・読み戻しが呼ぶ)		crates/blitz_render/src/テストツール/法則/半精度と単精度の変換.rs
+crates/blitz_render/src/numeric/床の添字.rs	範囲の中の位置は床を返す	移す_法則	法則	実数位置の床の添字(pub(crate))	numeric::床の添字(床と端への張り付けの規則を変えない。本番は大気の表と遠方環境が呼ぶ)		crates/blitz_render/src/テストツール/法則/床の添字.rs
+crates/blitz_render/src/numeric/床の添字.rs	範囲の外は端へ張り付ける	移す_法則	法則	実数位置の床の添字(pub(crate))	numeric::床の添字(床と端への張り付けの規則を変えない。本番は大気の表と遠方環境が呼ぶ)		crates/blitz_render/src/テストツール/法則/床の添字.rs
+crates/blitz_render/src/シェーダーの組/位置の不変装飾/位置の不変装飾tests.rs	位置の宣言の直後へ不変装飾が1本増える	移す_契約	契約	命令コード_装飾指定・装飾種別_揺らし禁止・組み込み変数種別_位置(private定数)	シェーダーの組::位置の不変装飾(語の並びへ足す装飾の形を変えない。公開の入口try_位置の不変装飾を付けるを通す)		crates/blitz_render/src/テストツール/契約/位置の不変装飾.rs
+crates/blitz_render/src/シェーダーの組/位置の不変装飾/位置の不変装飾tests.rs	既に付いている並びは語の数が変わらない	移す_法則	法則	位置の宣言だけを持つ語の並び(test補助がprivate定数を使う)	シェーダーの組::位置の不変装飾(同上)		crates/blitz_render/src/テストツール/法則/位置の不変装飾.rs
+crates/blitz_render/src/シェーダーの組/位置の不変装飾/位置の不変装飾tests.rs	位置の宣言が無い並びは型付きで落ちる	残す_公開					
+crates/blitz_render/src/シェーダーの組/位置の不変装飾/位置の不変装飾tests.rs	語として読めない入力と魔法数違いは別の選択肢で落ちる	残す_公開					
+crates/blitz_render/src/ディスクリプタ索引上限def.rs	採取した値をそのまま返す	消した_私有		ディスクリプタ索引上限::new(pub(crate))		3つの数の保持を確かめるだけで、コンストラクタの引数順(pub(crate))を直すと直す箇所である	
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	ブロック圧縮の段は切り上げたブロック数のバイト数を要求する	移す_契約	契約	縮小段数(pub(crate))		受理を縮小段数で確かめる。公開の入口だけでは受理を読み出せない	crates/blitz_render/src/テストツール/契約/テクスチャ素材の縮小段数と格納形式.rs
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	ブロック圧縮の段が1バイト足りないと拒む	残す_公開					
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	縮小段をgpuで作る格納形式が段を2本持つと拒む	残す_公開					
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	原寸から作れる本数を超える段を拒む	残す_公開					
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	段を1本も持たない素材を拒む	残す_公開					
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	零の寸法を拒む	残す_公開					
+crates/blitz_render/src/テクスチャ素材def/テクスチャ素材tests.rs	非圧縮の原寸1枚は段を1本だけ持つ	移す_契約	契約	縮小段数・格納形式(pub(crate))		受理を縮小段数と格納形式で確かめる。公開の入口だけでは読み出せない	crates/blitz_render/src/テストツール/契約/テクスチャ素材の縮小段数と格納形式.rs
+crates/blitz_render/src/フレーム描画入力def/ウインドウごとの入力def/ウインドウごとの入力tests.rs	視点を持たない入力は先頭の平行投影を受け取らない完全な描き方の視点を持たない	残す_公開					
+crates/blitz_render/src/フレーム描画入力def/ウインドウごとの入力def/ウインドウごとの入力tests.rs	視点を持たないメインのウインドウは提示画像だけを読み戻せる	移す_契約	契約	check読み戻す視点が持つ画像(pub(crate))・読み戻し対象(private module)		API説明書の保証に当たる約束だが、検査のメソッドがpub(crate)で、公開の描画経路はGPUが要る	crates/blitz_render/src/テストツール/契約/視点を持たないメインのウインドウの読み戻し.rs
+crates/blitz_render/src/フレーム描画入力def/影のキャスター指定def.rs	通常は全パスへ積む	残す_受入・反証	契約	影のキャスター指定::積むパス一覧(pub(crate))	フレーム描画入力def::影のキャスター指定(外した対照が積むパスを変えない。作業領域の充填が呼ぶ)	_doc/設計/空と時間帯と遠距離シャドウ.md が型とそのパスの扱いを名指す(c)	crates/blitz_render/src/テストツール/契約/影のキャスター指定.rs
+crates/blitz_render/src/フレーム描画入力def/影のキャスター指定def.rs	全て外すとシーンパスだけが残る	残す_受入・反証	契約	影のキャスター指定::積むパス一覧(pub(crate))	フレーム描画入力def::影のキャスター指定(外した対照が積むパスを変えない。作業領域の充填が呼ぶ)	_doc/設計/空と時間帯と遠距離シャドウ.md が型とそのパスの扱いを名指す(c)	crates/blitz_render/src/テストツール/契約/影のキャスター指定.rs
+crates/blitz_render/src/フレーム描画入力def/読込時の向きから天頂軸まわりに回す角tests.rs	係数0ではこの角そのものが返る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/向きを寄せる角.rs
+crates/blitz_render/src/フレーム描画入力def/読込時の向きから天頂軸まわりに回す角tests.rs	係数0では負のゼロの角も符号のビットまで変わらない	残す_受入・反証	法則	ラジアンで表した角(pub(crate))	フレーム描画入力def::読込時の向きから天頂軸まわりに回す角(最短の弧で係数ぶん寄せる規則を変えない。本番は描画補間が呼ぶ)	反証の注釈と_doc/設計/時間の規律.md 判断6の参照(a)	crates/blitz_render/src/テストツール/法則/向きを寄せる角.rs
+crates/blitz_render/src/フレーム描画入力def/読込時の向きから天頂軸まわりに回す角tests.rs	係数1では相手の角と同じ向きへ到達する	移す_法則	法則	ラジアンで表した角(pub(crate))	フレーム描画入力def::読込時の向きから天頂軸まわりに回す角(最短の弧で係数ぶん寄せる規則を変えない。本番は描画補間が呼ぶ)		crates/blitz_render/src/テストツール/法則/向きを寄せる角.rs
+crates/blitz_render/src/フレーム描画入力def/読込時の向きから天頂軸まわりに回す角tests.rs	一周をまたぐ2つの向きは短い側の弧を回る	残す_受入・反証	法則	ラジアンで表した角(pub(crate))	フレーム描画入力def::読込時の向きから天頂軸まわりに回す角(最短の弧で係数ぶん寄せる規則を変えない。本番は描画補間が呼ぶ)	反証の注釈と判断6の参照(a)	crates/blitz_render/src/テストツール/法則/向きを寄せる角.rs
+crates/blitz_render/src/フレーム描画入力def/読込時の向きから天頂軸まわりに回す角tests.rs	半周ちょうどの差は正の側の弧を回る	移す_決定性	決定性	ラジアンで表した角(pub(crate))	フレーム描画入力def::読込時の向きから天頂軸まわりに回す角(最短の弧で係数ぶん寄せる規則を変えない。本番は描画補間が呼ぶ)		crates/blitz_render/src/テストツール/決定性/半周ちょうどの差の向き.rs
+crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def/重ね描きの線と面tests.rs	何も描かない値は頂点を1つも持たない	残す_公開					
+crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def/重ね描きの線と面tests.rs	線と三角形を別々に置き換えると総数は両方の合計になる	残す_公開					
+crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def/重ね描きの線と面tests.rs	端の欠けた線と三角形を拒む	残す_公開					
+crates/blitz_render/src/フレーム構成def/フレーム構成tests.rs	依存順のフレームの処理位置の列を保持する	残す_公開					
+crates/blitz_render/src/フレーム構成def/フレーム構成tests.rs	重複と逆順を拒否する	残す_公開					
+crates/blitz_render/src/フレーム構成def/フレーム構成tests.rs	必須の処理位置の欠落を拒否する	残す_公開					
+crates/blitz_render/src/フレーム構成def/フレーム構成tests.rs	重ね描きは明るさの圧縮の後でuiの前に置く	残す_公開					
+crates/blitz_render/src/フレーム構成def/フレーム構成tests.rs	処理位置を足すと順位どおりの場所に入り深度プリパスの方式を保つ	消した_私有		処理位置を足した値(pub(crate))		処理位置を足した値の順位と方式の保持を今の作りのとおりかで確かめ、レンダラーの作り方だけが呼ぶためである。	
+crates/blitz_render/src/フレーム照明入力/分解形への写しtests.rs	影を落とす入力の方向光は多段影の選択肢を持つ	消した_私有		フレーム照明入力::fromライティング入力・直接光の可視性・照明の有効性・間接照明入力(private module)		内部の分解形の選択肢の振り分けを今の作りのとおりかで確かめる。分解形の構成を直すと直す	
+crates/blitz_render/src/フレーム照明入力/分解形への写しtests.rs	影を落とさない入力の方向光は影なしの選択肢を持つ	消した_私有		フレーム照明入力::fromライティング入力・直接光の可視性・照明の有効性・間接照明入力(private module)		内部の分解形の選択肢の振り分けを今の作りのとおりかで確かめる。分解形の構成を直すと直す	
+crates/blitz_render/src/フレーム照明入力/分解形への写しtests.rs	ライティング無効は有効性の選択肢だけを変え間接照明の係数を保つ	消した_私有		フレーム照明入力::fromライティング入力・直接光の可視性・照明の有効性・間接照明入力(private module)		内部の分解形の選択肢の振り分けを今の作りのとおりかで確かめる。分解形の構成を直すと直す	
+crates/blitz_render/src/ライティング入力def/局所光源列def/局所光源列tests.rs	局所光源列は上限までを受理し超過を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力def/局所光源列def/局所光源列tests.rs	局所光源列は宣言の順に点光源を返す	残す_公開					
+crates/blitz_render/src/ライティング入力def/局所光源列def/影の資源の割り当てtests.rs	影を落とす灯は上限件数までを受理し超過を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力def/局所光源列def/影の資源の割り当てtests.rs	影資源添字は影を落とす灯へ宣言の順に0から割り当たる	残す_受入・反証	契約	点光源と影の割り当てを宣言の順に返す(pub(crate))	ライティング入力def::局所光源列(影資源添字を影付きの灯へ宣言の順に0から割り当てる。本番はレンダラーの照明問い合わせの書き込みが呼ぶ)	_doc/設計/クラスタ多光源と点光源の影.md 判断kが割り当て規則を名指す(c)	crates/blitz_render/src/テストツール/契約/影資源添字の割り当て.rs
+crates/blitz_render/src/ライティング入力def/局所光源列def/影の資源の割り当てtests.rs	影を落とす灯の影響半径が近面以下なら宣言を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	不正な色と強度と環境光係数を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	方向光は正規化されて逆方向の位置を作る	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	ゼロ長の方向光を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	非有限の点光源位置を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	非有限の影注視点と非正の光源距離を拒否する	残す_公開					
+crates/blitz_render/src/ライティング入力tests.rs	逆転した近遠クリップと非正の半幅を拒否する	残す_公開					
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	正典順にそろった区間を受理する	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	描画数が全パス0の段を含む配置を受理する	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	全個体を描く配置は正典順の並びになっている	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	段を1つも持たない配置を拒む	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	描画数の合計が列の長さと違えば拒む	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	パスの区間が連続していなければ拒む	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	同じパスの中で段の区間が連続していなければ拒む	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/可視個体の選別/パス区間の配置/パス区間の配置tests.rs	段の描画数が個体数を超えれば拒む	移す_契約	契約	checkパス区間が列を隙間なく埋めるか(pub(super))	可視個体の選別::パス区間の配置(可視ID列のパス別区間が正典順に隙間なく列を埋めることを変えない。本番は可視ID列の組み立てが呼ぶ。GPUの範囲外読みを止める)		crates/blitz_render/src/テストツール/契約/パス区間の配置.rs
+crates/blitz_render/src/布素材def/coloring.rs	連続して拘束を覆う区間だけを通す	残す_受入・反証	契約	check色の区間・try_拘束の数を読む・拘束の数(pub(super))	布素材def::coloring(色の区間の検証と拘束の数の読みを変えない。布素材::try_newが呼ぶ)	_doc/設計/XPBD共通拘束基盤.md がtry_newの検証(長さと色の区間)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布の彩色の区間の検証.rs
+crates/blitz_render/src/布素材def/coloring.rs	拘束の数はバイト列長の16分の1で零と端数は拒む	残す_受入・反証	契約	check色の区間・try_拘束の数を読む・拘束の数(pub(super))	布素材def::coloring(色の区間の検証と拘束の数の読みを変えない。布素材::try_newが呼ぶ)	_doc/設計/XPBD共通拘束基盤.md がtry_newの検証(長さと色の区間)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布の彩色の区間の検証.rs
+crates/blitz_render/src/布素材def/布の刻み幅def.rs	正の刻み幅だけを通し2乗の逆数を導く	移す_法則	法則	刻み幅の2乗の逆数(pub(crate))	布素材def::布の刻み幅(GPUへ書く刻み幅の2乗の逆数が1/dtの2乗であることを変えない。本番はシェーダー定数の書き込みが呼ぶ)		crates/blitz_render/src/テストツール/法則/布の刻み幅.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	端点が別の粒子で同じ色が粒子を共有しない拘束は通る	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	本数の合計がu32を超える色の区間を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	粒子数以上の端点を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	両端が同じ粒子の拘束を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	同じ色で粒子を共有する拘束を拒み別の色なら通す	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	負の静止長を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	非有限のコンプライアンスを拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/布素材tests.rs	逆質量が零の粒子を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の距離拘束の検証.rs
+crates/blitz_render/src/布素材def/曲げ拘束tests.rs	四点が別の粒子で区間が覆う曲げ拘束は通り乗数の長さは距離と曲げの合計になる	残す_受入・反証	契約	布素材::曲げ拘束.本数(pub(crate))	布素材def::布素材(検証済みの拘束の本数を読むメソッド)	_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の曲げ拘束の検証.rs
+crates/blitz_render/src/布素材def/曲げ拘束tests.rs	粒子数以上の点と同じ粒子を持つ曲げ拘束を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の曲げ拘束の検証.rs
+crates/blitz_render/src/布素材def/曲げ拘束tests.rs	同じ色で粒子を共有する曲げ拘束を拒み別の色なら通す	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の曲げ拘束の検証.rs
+crates/blitz_render/src/布素材def/曲げ拘束tests.rs	半周を越える静止角と負のコンプライアンスと覆わない区間を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の曲げ拘束の検証.rs
+crates/blitz_render/src/布素材def/目標の更新対応tests.rs	範囲外の目標拘束を指す更新対応を拒む	残す_受入・反証	契約			反証の注釈(a)	crates/blitz_render/src/テストツール/契約/目標の更新対応の検証.rs
+crates/blitz_render/src/布素材def/目標の更新対応tests.rs	同じ目標拘束を指す更新対応の2件目を拒み別の目標拘束を指す2件は通す	残す_受入・反証	契約			反証の注釈(a)	crates/blitz_render/src/テストツール/契約/目標の更新対応の検証.rs
+crates/blitz_render/src/布素材def/目標拘束tests.rs	別の粒子を持つ目標拘束は通り乗数は距離と目標の合計で数える	残す_受入・反証	契約	布素材::目標拘束.本数()・距離拘束.本数()(pub(crate))	布素材def::布素材(検証済みの拘束の本数を読むメソッド)	_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の目標拘束の検証.rs
+crates/blitz_render/src/布素材def/目標拘束tests.rs	粒子数以上の粒子を持つ目標拘束を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の目標拘束の検証.rs
+crates/blitz_render/src/布素材def/目標拘束tests.rs	同じ粒子を持つ2本目の目標拘束を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の目標拘束の検証.rs
+crates/blitz_render/src/布素材def/目標拘束tests.rs	負のコンプライアンスと非有限の目標位置と1でも0でもない有効を拒む	残す_受入・反証	契約			_doc/設計/XPBD共通拘束基盤.md がtry_newのGPU境界の検証(端点・色の共有・静止長・コンプライアンス)を不変条件として名指す(c)	crates/blitz_render/src/テストツール/契約/布素材の目標拘束の検証.rs
+crates/blitz_render/src/布素材def/目標拘束tests.rs	目標拘束を数えない乗数の長さを拒む	残す_受入・反証	契約			反証の注釈(a)	crates/blitz_render/src/テストツール/契約/布素材の目標拘束の検証.rs
+crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def/重みの画像を書き換える描画対象の宣言tests.rs	地表の層の重ね合わせの描画対象への宣言を受け付けて一覧へ載せる	移す_契約	契約	重みの画像を書き換える描画対象一覧(pub(crate))		宣言が一覧へ載ることを、レンダラーだけが読むpub(crate)の一覧で確かめる	crates/blitz_render/src/テストツール/契約/重みの画像を書き換える描画対象の宣言.rs
+crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def/重みの画像を書き換える描画対象の宣言tests.rs	範囲外の描画対象への宣言と同じ描画対象への2つ目の宣言を拒む	残す_公開					
+crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def/重みの画像を書き換える描画対象の宣言tests.rs	地表の層の重ね合わせの材質を持たない描画対象への宣言を拒む	移す_契約	契約	重みの画像を書き換える描画対象一覧(pub(crate))		拒否の公開の結果と、一覧が空のままであることのpub(crate)の読みを1件で確かめる	crates/blitz_render/src/テストツール/契約/重みの画像を書き換える描画対象の宣言.rs
+crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def/重みの画像を書き換える描画対象の宣言tests.rs	rgba8でない重みと寸法の揃わない重みを拒む	残す_公開					
+crates/blitz_render/src/描画シーン素材def/頂点を書き換える描画対象の宣言def/頂点を書き換える描画対象の宣言tests.rs	宣言を受け付けると描画対象の宣言一覧へ載る	移す_契約	契約	頂点を書き換える描画対象一覧(pub(crate))		宣言が一覧へ載ることを、レンダラーだけが読むpub(crate)の一覧で確かめる	crates/blitz_render/src/テストツール/契約/頂点を書き換える描画対象の宣言.rs
+crates/blitz_render/src/描画シーン素材def/頂点を書き換える描画対象の宣言def/頂点を書き換える描画対象の宣言tests.rs	範囲外の描画対象への宣言を拒む	残す_公開					
+crates/blitz_render/src/描画シーン素材def/頂点を書き換える描画対象の宣言def/頂点を書き換える描画対象の宣言tests.rs	同じ描画対象への2つ目の宣言を拒む	残す_公開					
+crates/blitz_render/src/描画シーン素材def/頂点を書き換える描画対象の宣言def/頂点を書き換える描画対象の宣言tests.rs	読込時の頂点が距離の上限の外にある宣言を拒む	移す_契約	契約	頂点を書き換える描画対象一覧(pub(crate))		拒否の公開の結果と、一覧が空のままであることのpub(crate)の読みを1件で確かめる	crates/blitz_render/src/テストツール/契約/頂点を書き換える描画対象の宣言.rs
+crates/blitz_render/src/描画シーン素材def/頂点を書き換える描画対象の宣言def/頂点を書き換える描画対象の宣言tests.rs	スキンと頂点の書き換えはどちらの順で付けても両立しない	残す_公開					
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	論理積は両方が対応しているときだけ対応している	移す_法則	法則				crates/blitz_render/src/テストツール/法則/対応の論理積.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	完全な描き方が平行投影を受け取るかは5つの宣言の論理積から導かれる	残す_受入・反証	契約			_doc/設計/レンダラーとアプリのウインドウのAPI.md 節「映し方と描き方の組み合わせ」が名指す(c)	crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	実行時の値で読む口は4つの組の関連型と関連定数に一致する	移す_契約	契約				crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	空を描くのは完全な描き方の透視投影だけである	残す_受入・反証	契約			_doc/設計/レンダラーとアプリのウインドウのAPI.md 節「映し方と描き方の組み合わせ」が名指す(c)	crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	簡単な描き方は影の多段を積まず共有の焼き上げに依らずどちらの映し方も受け取る	残す_受入・反証	契約			_doc/設計/レンダラーとアプリのウインドウのAPI.md 節「映し方と描き方の組み合わせ」が名指す(c)	crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	完全な描き方の資源で描く描き方の実行時の値はどれも完全な描き方である	残す_受入・反証	契約			_doc/設計/レンダラーとアプリのウインドウのAPI.md 節「映し方と描き方の組み合わせ」が名指す(c)	crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/映し方と描き方def/映し方と描き方tests.rs	平行投影を受け取らない完全な描き方は透視投影を完全な描き方と同じ組の性質で受け取る	残す_受入・反証	契約			_doc/設計/レンダラーとアプリのウインドウのAPI.md 節「映し方と描き方の組み合わせ」が名指す(c)	crates/blitz_render/src/テストツール/契約/映し方と描き方の組の性質.rs
+crates/blitz_render/src/積むパスの名前.rs	距離区分ごとのパスの名前は前置きで始まる	残す_受入・反証	契約			反証の注釈(a)。パス名は xtask pass-order とGPU計測の区間の名前でもある	crates/blitz_render/src/テストツール/契約/距離区分ごとのパスの名前.rs
+crates/blitz_render/src/粒子素材def.rs	要素数とバイト長が一致する素材だけを受理する	残す_公開					
+crates/blitz_render/src/要素が1つなら確保しないlistdef/要素が1つなら確保しないlisttests.rs	足した順にスライスとして読める	移す_法則	法則	要素が1つなら確保しないList(pub(crate))	要素が1つなら確保しないlistdef::要素が1つなら確保しないList(足した順に読め、書き換えのための参照で書き換えられる)		crates/blitz_render/src/テストツール/法則/要素が1つなら確保しない並び.rs
+crates/blitz_render/src/要素が1つなら確保しないlistdef/要素が1つなら確保しないlisttests.rs	要素が1つまではヒープの並びを持たない	消した_私有		要素が1つなら確保しないList::空・一つ・複数(pub(crate)の選択肢)		1つまでヒープを持たない実装を、列挙の選択肢の構成で確かめる。選択肢の構成を直すと直す	
+crates/blitz_render/src/要素が1つなら確保しないlistdef/要素が1つなら確保しないlisttests.rs	書き換えのための参照で要素を書き換えられる	移す_法則	法則	要素が1つなら確保しないList::iter_mut(pub(crate))	要素が1つなら確保しないlistdef::要素が1つなら確保しないList(足した順に読め、書き換えのための参照で書き換えられる)		crates/blitz_render/src/テストツール/法則/要素が1つなら確保しない並び.rs
+crates/blitz_render/src/読み戻し画像def/result.rs	読み戻した枝は画像と一緒にその視点ごとの結末を持つ	消した_私有		視点ごとの描画の集計::new・フレームの描画の報告::new(pub(crate))		値を作って同じ値を読み戻すだけで、型の形が保証する。コンストラクタの署名(pub(crate))を直すと直す	

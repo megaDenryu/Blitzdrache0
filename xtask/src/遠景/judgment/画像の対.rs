@@ -14,11 +14,11 @@ use crate::acceptance::{判定Error, 画像の幅};
 use crate::verify::遠景の検収のパス;
 use crate::遠景::error::採取の読み取りError;
 
-pub(super) struct 検収画像 {
-    pub(super) 幅: usize,
-    pub(super) 高さ: usize,
-    pub(super) 色: Vec<u8>,
-    pub(super) 深度: Vec<f32>,
+pub(crate) struct 検収画像 {
+    pub(crate) 幅: usize,
+    pub(crate) 高さ: usize,
+    pub(crate) 色: Vec<u8>,
+    pub(crate) 深度: Vec<f32>,
 }
 
 impl 検収画像 {

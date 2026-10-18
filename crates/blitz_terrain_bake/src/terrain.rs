@@ -9,16 +9,16 @@
 #[path = "terrain/skirt.rs"]
 mod skirt;
 #[path = "terrain/surface.rs"]
-mod surface;
+pub(crate) mod surface;
 #[path = "terrain/vertex.rs"]
 mod vertex;
 #[path = "terrain/スカートの深さ.rs"]
 mod スカートの深さ;
 #[cfg(test)]
 #[path = "terrain/地形tests.rs"]
-mod 地形tests;
+pub(crate) mod 地形tests;
 #[path = "terrain/地形段諸元def.rs"]
-mod 地形段諸元def;
+pub(crate) mod 地形段諸元def;
 #[path = "terrain/地表の高さ.rs"]
 mod 地表の高さ;
 #[path = "terrain/地面の描画対象.rs"]

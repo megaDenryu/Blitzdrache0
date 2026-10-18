@@ -8,8 +8,8 @@
 use blitz_render::cascade::{距離区分数, 距離区分番号};
 use blitz_render::可視パス;
 
-use super::run::{単段で選ぶ, 単段で選別係へ選ぶ, 可視部分};
-use super::test準備::{単位視錐台, 基準原点, 材料, 球, 球一覧から材料};
+use crate::テストツール::可視判定test準備::{単位視錐台, 基準原点, 材料, 球, 球一覧から材料};
+use crate::テストツール::可視判定の選別test準備::{単段で選ぶ, 単段で選別係へ選ぶ, 可視部分};
 use crate::可視個体と段の選別係;
 
 #[test]

@@ -11,9 +11,9 @@ use blitz_engine::個体配置;
 
 use super::super::はめ口へ入れるものdef::はめ口の指定;
 use super::super::部品ごとの配置表::部品ごとの配置List;
-use super::一間四方の骨格test準備::{名前, 識別子};
-use super::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
-use super::一間四方の骨格の規則test準備::壁をはめる候補;
+use crate::テストツール::一間四方の骨格test準備::{名前, 識別子};
+use crate::テストツール::一間四方の骨格の接合点test準備::はめ口の宣言一覧;
+use crate::テストツール::一間四方の骨格の規則test準備::壁をはめる候補;
 
 /// 骨格の部品の識別子。試験が骨格と壁と屋根を数え分けるために使う。
 pub(super) const 骨格の文字列: &str = "一間四方の骨格";

@@ -1,0 +1,139 @@
+ファイル	関数名	区分	種類	私有に頼る	宣言の案	理由	移した先
+crates/blitz_render/src/atmosphere/mapping/大気のベイク済み画像の解像度/accessors.rs	既定の空中遠近は三十二掛ける三十二掛ける百六十	残す_公開					
+crates/blitz_render/src/atmosphere/quantity/単位方向/成分を保持する入口tests.rs	単精度の許容幅の内側では広げた成分のビットを保つ	移す_往復	往復	単位方向::生値・単精度の正規化の許容幅	atmosphere::quantity::単位方向	生値は入口が受けた成分をビットのまま保つことを読む私有の読み口。生値を公開の読み口(成分)へ替えると倍精度のビットを読めない	crates/blitz_render/src/テストツール/往復/大気の単位方向.rs
+crates/blitz_render/src/atmosphere/quantity/単位方向/成分を保持する入口tests.rs	単精度の許容幅のすぐ外の成分と零と非有限の成分を拒む	移す_契約	契約	単精度の正規化の許容幅	atmosphere::quantity::単位方向	受け入れる幅の端をビット単位で突く。幅の値が仕様なら宣言して移し、今の定数の作りなら大佐が消す(c)に倒す	crates/blitz_render/src/テストツール/契約/大気の単位方向.rs
+crates/blitz_render/src/atmosphere/quantity/単位方向/成分を保持する入口tests.rs	倍精度の許容幅の内側では成分のビットを保つ	移す_往復	往復	単位方向::生値・倍精度の正規化の許容幅	atmosphere::quantity::単位方向	単精度の内側のテストと同じ	crates/blitz_render/src/テストツール/往復/大気の単位方向.rs
+crates/blitz_render/src/atmosphere/quantity/単位方向/成分を保持する入口tests.rs	倍精度の許容幅の外と不正な視線を拒む	残す_公開					
+crates/blitz_render/src/atmosphere/quantity/天頂余弦.rs	値域の外と有限でない値を拒み両端を受け入れる	残す_公開					
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	天頂余弦がy成分である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	方位余弦が水平面の相対方位を表す	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	天頂と天底では方位を太陽の側に置く	移す_契約	契約			CPU正本とslang写しが同じ縮退の扱いを取る約束	crates/blitz_render/src/テストツール/契約/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	方位の可否は水平成分のユークリッドの長さで決める	移す_契約	契約			slangのlengthと答えが分かれないための約束	crates/blitz_render/src/テストツール/契約/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	太陽が天頂にあるときも方位を太陽の側に置く	移す_契約	契約			縮退の扱いの約束	crates/blitz_render/src/テストツール/契約/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lookup_tests.rs	焼く側の写像と往復する	移す_往復	往復				crates/blitz_render/src/テストツール/往復/大気のスカイビュー参照の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lut_tests.rs	代表テクセルが有限かつ非負である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの焼いた値.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lut_tests.rs	太陽が沈むと空が暗くなる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの焼いた値.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lut_tests.rs	太陽の側の空が反対側より明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの焼いた値.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lut_tests.rs	天頂の空は青が赤より明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの焼いた値.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_lut_tests.rs	同じ入力を2回焼くと完全に一致する	移す_決定性	決定性				crates/blitz_render/src/テストツール/決定性/大気のスカイビューの焼いた値.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	単位位置の往復が恒等である	移す_往復	往復				crates/blitz_render/src/テストツール/往復/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	縦軸の端と中央が天頂と地平線と天底を表す	移す_契約	契約			焼く側と参照する側とGPUが共有する軸の意味	crates/blitz_render/src/テストツール/契約/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	横軸の端が太陽の方位と反対の方位を表す	移す_契約	契約			軸の意味の約束	crates/blitz_render/src/テストツール/契約/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	観測点を上げると地平線が下がる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	地平線の上下で縦の半分が分かれる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/skyview_mapping_tests.rs	単位位置とテクセル中心のuvの往復が恒等である	移す_往復	往復				crates/blitz_render/src/テストツール/往復/大気のスカイビューの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	真上を向いた視線は大気の厚みちょうどで上端へ届く	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の視線と球の交差.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	地平線の天頂余弦が閉形式と一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の視線と球の交差.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	上端までの距離の到達点が上端半径になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の視線と球の交差.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	地平線より下を向く視線だけが地表と交わる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の視線と球の交差.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	真下を向いた視線は高度ちょうどで地表へ届く	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の視線と球の交差.rs
+crates/blitz_render/src/atmosphere/大気tests/交差tests.rs	観測点の高度は自分の媒体の地表から測る	残す_公開					
+crates/blitz_render/src/atmosphere/大気tests/位相関数tests.rs	位相関数の球面積分が1に正規化されている	移す_法則	法則	narrowing::実数へ狭める(テスト準備の球面積分が使う)	atmosphere::narrowing	f64からf32へ狭める規則はクレート内の19ファイルが呼ぶ。テスト準備を書き直すにはas変換が要り、規約が禁じる	crates/blitz_render/src/テストツール/法則/大気の位相関数.rs
+crates/blitz_render/src/atmosphere/大気tests/位相関数tests.rs	非対称係数0のミーはレイリーと一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の位相関数.rs
+crates/blitz_render/src/atmosphere/大気tests/位相関数tests.rs	レイリー位相関数が閉形式と一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の位相関数.rs
+crates/blitz_render/src/atmosphere/大気tests/位相関数tests.rs	正の非対称係数は前方が後方より明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の位相関数.rs
+crates/blitz_render/src/atmosphere/大気tests/光学距離tests.rs	垂直の光学距離が閉形式と一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の光学距離.rs
+crates/blitz_render/src/atmosphere/大気tests/光学距離tests.rs	区間数を倍にすると誤差がおよそ4分の1になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の光学距離.rs
+crates/blitz_render/src/atmosphere/大気tests/光学距離tests.rs	光学距離は幾何距離を超えない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の光学距離.rs
+crates/blitz_render/src/atmosphere/大気tests/光学距離tests.rs	視線を寝かせるほど光学距離が増える	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の光学距離.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests.rs	焼いた条件が器の媒体と一致する	移す_法則	法則			参照の検査が使う器の媒体と焼いたデータのパラメータ行の一致を見る。参照の検査と一緒に移す。include_strのdataへの相対パスは移した先で直す	crates/blitz_render/src/テストツール/法則/参照との焼いた条件の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests/スカラー場tests.rs	密度が参照と一致する	移す_法則	法則	narrowing::実数へ狭める(参照データの変換が使う)	atmosphere::narrowing	参照のf64をf32へ狭めてから比べる	crates/blitz_render/src/テストツール/法則/参照とのスカラー場の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests/スカラー場tests.rs	位相関数が参照と一致する	移す_法則	法則	narrowing::実数へ狭める(参照データの変換が使う)	atmosphere::narrowing	参照のf64をf32へ狭めてから比べる	crates/blitz_render/src/テストツール/法則/参照とのスカラー場の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests/幾何tests.rs	交差距離と地平線が参照と一致する	移す_法則	法則	narrowing::実数へ狭める(視線の組み立てが使う)	atmosphere::narrowing	同上	crates/blitz_render/src/テストツール/法則/参照との幾何の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests/積分tests.rs	光学距離が参照と一致する	移す_法則	法則	narrowing::実数へ狭める(視線の組み立てが使う)	atmosphere::narrowing	同上	crates/blitz_render/src/テストツール/法則/参照との積分の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/参照との一致tests/積分tests.rs	透過率が参照と一致する	移す_法則	法則	narrowing::実数へ狭める(視線の組み立てが使う)	atmosphere::narrowing	同上	crates/blitz_render/src/テストツール/法則/参照との積分の一致.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像tests.rs	軸の両端が太陽の向きと高さの端を表す	移す_契約	契約			軸の意味の約束	crates/blitz_render/src/テストツール/契約/大気の多重散乱のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像tests.rs	太陽が真上のほうが真下より明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の多重散乱のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像tests.rs	地表の反射率を上げると多重散乱が増える	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の多重散乱のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像tests.rs	同じ入力を2回焼くと完全に一致する	移す_決定性	決定性				crates/blitz_render/src/テストツール/決定性/大気の多重散乱のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像の写像tests.rs	条件と単位位置の往復が恒等である	移す_往復	往復				crates/blitz_render/src/テストツール/往復/大気の多重散乱のベイク済み画像の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱のベイク済み画像の写像tests.rs	最上行と大気外の半径が範囲内へ収まる	移す_契約	契約			逆写像の頭打ちの約束	crates/blitz_render/src/テストツール/契約/大気の多重散乱のベイク済み画像の写像.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱の等比級数tests.rs	公比が上限の直下なら級数を閉じる	移す_契約	契約	integration::多重散乱の等比級数::try_等比級数を閉じる・公比の上限	atmosphere::integration::多重散乱の等比級数	上限はGPU側の写しと一致させる約束	crates/blitz_render/src/テストツール/契約/大気の多重散乱の等比級数.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱の等比級数tests.rs	公比が上限に達したら値域外で失敗する	移す_契約	契約	integration::多重散乱の等比級数::try_等比級数を閉じる・公比の上限	atmosphere::integration::多重散乱の等比級数	上限に達したら無言で切り詰めない約束	crates/blitz_render/src/テストツール/契約/大気の多重散乱の等比級数.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱の等比級数tests.rs	公比が上限の直下になる媒体を焼ける	移す_契約	契約				crates/blitz_render/src/テストツール/契約/大気の多重散乱の等比級数.rs
+crates/blitz_render/src/atmosphere/大気tests/多重散乱の等比級数tests.rs	公比が上限を超える媒体は値域外で失敗する	移す_契約	契約				crates/blitz_render/src/テストツール/契約/大気の多重散乱の等比級数.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽の遮蔽判定tests.rs	地表すぐ上の点で天頂の太陽は遮られない	移す_法則	法則	太陽の見え方::太陽が地表に遮られるか	atmosphere::integration::太陽の見え方	点から太陽の向きの半直線が惑星に遮られるかの判定。skyview_stepが呼ぶ	crates/blitz_render/src/テストツール/法則/大気の太陽の遮蔽判定.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽の遮蔽判定tests.rs	太陽が地平線より下なら遮られる	移す_法則	法則	太陽の見え方::太陽が地表に遮られるか	atmosphere::integration::太陽の見え方	点から太陽の向きの半直線が惑星に遮られるかの判定。skyview_stepが呼ぶ	crates/blitz_render/src/テストツール/法則/大気の太陽の遮蔽判定.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽の遮蔽判定tests.rs	高度が上がると遮蔽の境界が下がる	移す_法則	法則	太陽の見え方::太陽が地表に遮られるか	atmosphere::integration::太陽の見え方	点から太陽の向きの半直線が惑星に遮られるかの判定。skyview_stepが呼ぶ	crates/blitz_render/src/テストツール/法則/大気の太陽の遮蔽判定.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽円盤tests.rs	地平線をまたぐ円盤は上側だけが残る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の太陽円盤.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽円盤tests.rs	円盤の中でも画素ごとに減光が違う	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の太陽円盤.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽円盤tests.rs	天頂へ向かう画素が最も減らない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の太陽円盤.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽相対フレームtests.rs	正規直交であり往復が恒等である	移す_法則	法則	単位方向::from検証済みの生値(テスト準備が使う)		テスト準備を公開の入口(単位方向::try_倍精度の成分をそのまま保持して生成する)へ書き直せば移せる(a)。長さ二乗は1に1e-12以内で収まる	crates/blitz_render/src/テストツール/法則/大気の太陽相対フレーム.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽相対フレームtests.rs	太陽相対で求めた視線がワールドで求めた視線と一致する	移す_法則	法則	単位方向::from検証済みの生値(テスト準備が使う)		テスト準備を公開の入口(単位方向::try_倍精度の成分をそのまま保持して生成する)へ書き直せば移せる(a)。長さ二乗は1に1e-12以内で収まる	crates/blitz_render/src/テストツール/法則/大気の太陽相対フレーム.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽相対フレームtests.rs	太陽の方位を回しても写した向きが同じである	移す_法則	法則	単位方向::from検証済みの生値(テスト準備が使う)		テスト準備を公開の入口(単位方向::try_倍精度の成分をそのまま保持して生成する)へ書き直せば移せる(a)。長さ二乗は1に1e-12以内で収まる	crates/blitz_render/src/テストツール/法則/大気の太陽相対フレーム.rs
+crates/blitz_render/src/atmosphere/大気tests/太陽相対フレームtests.rs	太陽が天頂でもフレームが組める	移す_法則	法則	単位方向::from検証済みの生値(テスト準備が使う)		テスト準備を公開の入口(単位方向::try_倍精度の成分をそのまま保持して生成する)へ書き直せば移せる(a)。長さ二乗は1に1e-12以内で収まる	crates/blitz_render/src/テストツール/法則/大気の太陽相対フレーム.rs
+crates/blitz_render/src/atmosphere/大気tests/密度分布tests.rs	指数分布は閉形式と一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の密度分布.rs
+crates/blitz_render/src/atmosphere/大気tests/密度分布tests.rs	指数分布は地表で1になり高さとともに単調に減る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の密度分布.rs
+crates/blitz_render/src/atmosphere/大気tests/密度分布tests.rs	テント分布は3つの高度で0と1を取る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の密度分布.rs
+crates/blitz_render/src/atmosphere/大気tests/密度分布tests.rs	どの高度でも0以上1以下の有限値になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の密度分布.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/値域tests.rs	代表ボクセルが値域に収まる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の空中遠近ボリュームの値域.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/値域tests.rs	距離0のスライスは散乱0で透過率1である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の空中遠近ボリュームの値域.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/単調性tests.rs	距離が遠いほど散乱が減らず透過率が増えない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の空中遠近ボリュームの単調性.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/単調性tests.rs	上向きの視線では散乱が厳密に増えて透過率が厳密に減る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の空中遠近ボリュームの単調性.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/走査の並びtests.rs	走査の並びが横縦奥の順である	移す_契約	契約			GPUの3次元画像を行優先で読み戻した並びと一致する契約	crates/blitz_render/src/テストツール/契約/大気の空中遠近ボリュームの走査の並び.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/走査の並びtests.rs	太陽の側の画素が反対側より明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の空中遠近ボリュームの太陽の側の明るさ.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームtests/走査の並びtests.rs	同じ入力を2回焼くと完全に一致する	移す_決定性	決定性				crates/blitz_render/src/テストツール/決定性/大気の空中遠近ボリュームの焼き.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームの写像tests.rs	ボクセルの条件を参照するとそのボクセルの中心を指す	移す_契約	契約			焼く側と参照する側(slangの写し)が同じ格子を指す約束	crates/blitz_render/src/テストツール/契約/大気の空中遠近ボリュームの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームの写像tests.rs	両端の距離が両端のスライスの中心を指す	移す_契約	契約			焼く側と参照する側(slangの写し)が同じ格子を指す約束	crates/blitz_render/src/テストツール/契約/大気の空中遠近ボリュームの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームの写像tests.rs	最遠より遠い距離は末尾スライスへ張り付く	移す_契約	契約			焼く側と参照する側(slangの写し)が同じ格子を指す約束	crates/blitz_render/src/テストツール/契約/大気の空中遠近ボリュームの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/空中遠近ボリュームの写像tests.rs	横縦の標本座標は画面の位置そのままである	移す_契約	契約			焼く側と参照する側(slangの写し)が同じ格子を指す約束	crates/blitz_render/src/テストツール/契約/大気の空中遠近ボリュームの写像.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率tests.rs	透過率は0以上1以下の有限値になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率tests.rs	視線を寝かせるほど透過率が減る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率tests.rs	高度が上がるほど真上への透過率が増える	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率tests.rs	上端では透過率が1になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率tests.rs	同じ入力を2回評価すると完全に一致する	移す_決定性	決定性				crates/blitz_render/src/テストツール/決定性/大気の透過率.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率のベイク済み画像tests.rs	写像と逆写像がテクセル中心へ戻る	移す_往復	往復				crates/blitz_render/src/テストツール/往復/大気の透過率のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率のベイク済み画像tests.rs	縦軸が観測点の高さを表す	移す_契約	契約			軸の意味の約束	crates/blitz_render/src/テストツール/契約/大気の透過率のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率のベイク済み画像tests.rs	横軸の左端が真上で右端が地平線を向く	移す_契約	契約			軸の意味の約束	crates/blitz_render/src/テストツール/契約/大気の透過率のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率のベイク済み画像tests.rs	焼いた透過率が値域に収まり真上ほど明るい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率のベイク済み画像.rs
+crates/blitz_render/src/atmosphere/大気tests/透過率のベイク済み画像tests.rs	大気上端から真上を向く視線はほぼ透明である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/大気の透過率のベイク済み画像.rs
+crates/blitz_render/src/立方体画像/面の写像tests.rs	層番号が0から5まで重複なく並ぶ	移す_契約	契約			Vulkanの立方体画像の層番号の規約	crates/blitz_render/src/テストツール/契約/立方体画像の面の写像.rs
+crates/blitz_render/src/立方体画像/面の写像tests.rs	面の中心が主軸を指す	移す_契約	契約			slangの写しと同じ軸の割り当ての規約	crates/blitz_render/src/テストツール/契約/立方体画像の面の写像.rs
+crates/blitz_render/src/立方体画像/面の写像tests.rs	面と面内位置の往復が恒等である	移す_往復	往復				crates/blitz_render/src/テストツール/往復/立方体画像の面の写像.rs
+crates/blitz_render/src/立方体画像/面の写像tests.rs	面境界の対応するテクセル中心がほぼ同じ向きを指す	移す_法則	法則				crates/blitz_render/src/テストツール/法則/立方体画像の面の写像.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	金属の垂直入射の反射率はベースカラーそのものである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	誘電体の垂直入射の反射率は基準の値である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	金属の拡散の取り分は0である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	誘電体の拡散の取り分は反射した残りである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	拡散の色は円周率で割った積である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	正面から見た粗さ対応の反射率は垂直入射の反射率そのものである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	端から見た粗さ対応の反射率の上限は粗いほど低い	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	鏡面の色は表の2成分を反射率へ適用した積である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	段の粗さを与えると元の段番号が返る	移す_往復	往復				crates/blitz_render/src/テストツール/往復/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/consume/消費式tests.rs	粗さ1の位置は最も粗い段である	移す_契約	契約			焼く側の逆写像と消費側の対応の約束	crates/blitz_render/src/テストツール/契約/遠方環境の消費式.rs
+crates/blitz_render/src/遠方環境/derived/hammersley.rs	先頭の標本は原点である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境のハンマーズリー列.rs
+crates/blitz_render/src/遠方環境/derived/hammersley.rs	第二成分はビットの逆順である	移す_契約	契約			shaders/hammersley.slangの写しと同じ列を返す約束	crates/blitz_render/src/テストツール/契約/遠方環境のハンマーズリー列.rs
+crates/blitz_render/src/遠方環境/derived/hammersley.rs	全標本が単位正方形に収まる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境のハンマーズリー列.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/brdf_tests.rs	全テクセルが有限かつ非負である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の反射率積分表.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/brdf_tests.rs	焼き上げの並びは縦が外で横が速い	移す_契約	契約			読み戻しの並びと一致する契約	crates/blitz_render/src/テストツール/契約/遠方環境の反射率積分表.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/brdf_tests.rs	焼き上げの標本数は高い標本数へ収束している	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の反射率積分表.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/brdf_tests.rs	粗さ0では入射角に依らず倍率が1に近い	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の反射率積分表.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/テクセルの参照tests.rs	テクセル中心の向きは自分自身の添字へ戻る	移す_往復	往復				crates/blitz_render/src/テストツール/往復/遠方環境の立方体テクセルの参照.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/テクセルの参照tests.rs	通し番号は面と縦と横の順に並ぶ	移す_契約	契約			GPUの層の並びとの約束	crates/blitz_render/src/テストツール/契約/遠方環境の立方体テクセルの参照.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/テクセルの参照tests.rs	接基底は法線と直交し互いにも直交する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の接基底.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/定数の環境tests.rs	定数環境の拡散照度は円周率倍になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の定数の環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/定数の環境tests.rs	定数環境の鏡面畳込みは全粗さ段で放射輝度そのものになる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の定数の環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/定数の環境tests.rs	定数環境の拡散照度は全テクセルで円周率倍になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の定数の環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/定数の環境tests.rs	定数を変えると拡散照度も同じ倍率で変わる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の定数の環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/方向性の強い環境tests.rs	粗さが上がるほど鏡面畳込みのばらつきが減る	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の方向性の強い環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/方向性の強い環境tests.rs	最詳細段は遠方環境のテクセルそのものである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/遠方環境の方向性の強い環境.rs
+crates/blitz_render/src/遠方環境/derived/派生表現tests/方向性の強い環境tests.rs	方向性の強い環境は面ごとに違う明るさを持つ	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	一辺は2未満を拒む	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	既定の鏡面畳込みは128の6段である	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	最も粗い段が2テクセル未満になる段数を拒む	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	既定の拡散照度は32である	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	既定の反射率積分表は256の正方である	残す_公開					
+crates/blitz_render/src/遠方環境/derived/派生表現tests/解像度tests.rs	粗さは値域の外を拒み二乗を広がりに返す	残す_公開					
+crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs	焼かないフレームは全部0で合計も0	残す_公開					
+crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs	初回に焼くフレームは専用スカイビューと遠方環境と複製と拡散が各1本で鏡面が段数ぶん反射率が1本	消した_私有				大佐の決定(c)。フレームごとに何本のパスを積むかという今のパスの組み方を数えており、パスの組み方を変えるとテストも直す。呼んでいる私有の項目は間接照明生成パス数の焼いたフレームの組み立てである。	
+crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs	二回目以降の焼き直しは反射率積分表を焼かない	消した_私有				大佐の決定(c)。フレームごとに何本のパスを積むかという今のパスの組み方を数えており、パスの組み方を変えるとテストも直す。呼んでいる私有の項目は間接照明生成パス数の焼いたフレームの組み立てである。	
+crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs	注入の実行は専用スカイビューを焼かない	消した_私有				大佐の決定(c)。フレームごとに何本のパスを積むかという今のパスの組み方を数えており、パスの組み方を変えるとテストも直す。呼んでいる私有の項目は間接照明生成パス数の焼いたフレームの組み立てである。	
+crates/blitz_render/src/間接照明/bake_record.rs	まだ焼いていなければ前の結果を使う指示でも焼き直しへ格上げする	移す_契約	契約			焼いていない表現を必ず最初のフレームで焼く(GPU資源が未書き込みのまま読まれない)約束	crates/blitz_render/src/テストツール/契約/間接照明の焼き始めの記録.rs
+crates/blitz_render/src/間接照明/bake_record.rs	一度焼いた後は前の結果を使う指示で1本も積まない	移す_契約	契約			焼いていない表現を必ず最初のフレームで焼く(GPU資源が未書き込みのまま読まれない)約束	crates/blitz_render/src/テストツール/契約/間接照明の焼き始めの記録.rs
+crates/blitz_render/src/間接照明/bake_record.rs	一度焼いた後でも焼き直しの指示は遠方環境だけを焼き直す	移す_契約	契約			焼いていない表現を必ず最初のフレームで焼く(GPU資源が未書き込みのまま読まれない)約束	crates/blitz_render/src/テストツール/契約/間接照明の焼き始めの記録.rs
+crates/blitz_render/src/間接照明/contract.rs	定数近似は遠方環境の資源を作らない	残す_公開					
+crates/blitz_render/src/間接照明/contract.rs	遠方環境の契約は遠方環境の資源を作る	残す_公開					
+crates/blitz_render/src/間接照明/contract.rs	定数近似の大気は空の処理位置の有無だけで決まる	残す_公開					
+crates/blitz_render/src/間接照明/contract.rs	遠方環境の契約は空の処理位置が無くても大気を作る	残す_公開					
+crates/blitz_render/src/間接照明/焼き上げ本数の見込みdef.rs	初回だけが反射率積分表を含み焼き直しはその1本ぶん少ない	消した_私有				大佐の決定(c)。焼き始めの記録と焼き上げの計画の今の導出が積む本数を数えており、パスの組み方を変えるとテストも直す。呼んでいる私有の項目は焼き上げ本数の見込みの導き方である。	
+crates/blitz_render/src/間接照明/焼き上げ本数の見込みdef.rs	どちらのフレームも専用スカイビューと遠方環境と複製と拡散を各1本積む	消した_私有				大佐の決定(c)。焼き始めの記録と焼き上げの計画の今の導出が積む本数を数えており、パスの組み方を変えるとテストも直す。呼んでいる私有の項目は焼き上げ本数の見込みの導き方である。	

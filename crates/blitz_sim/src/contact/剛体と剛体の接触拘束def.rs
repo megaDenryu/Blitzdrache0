@@ -8,9 +8,6 @@
 
 #[path = "剛体と剛体の接触拘束def/履歴と摩擦.rs"]
 mod 履歴と摩擦;
-#[cfg(test)]
-#[path = "剛体と剛体の接触拘束def/履歴と摩擦tests.rs"]
-mod 履歴と摩擦tests;
 #[path = "剛体と剛体の接触拘束def/速度段階.rs"]
 mod 速度段階;
 
@@ -108,7 +105,7 @@ impl 剛体と剛体の接触拘束 {
 impl 剛体と剛体の接触拘束 {
     // 試験の刻み幅で作る。係数を導けない引数は試験の材料の誤りである。
     pub(in crate::contact) fn from試験の引数と試験の刻み幅(引数: 剛体と剛体の接触拘束の引数) -> Self {
-        match Self::try_from引数と刻み幅(引数, super::接触test準備::試験の刻み幅()) {
+        match Self::try_from引数と刻み幅(引数, super::接触test準備::テストの刻み幅()) {
             Ok(拘束) => 拘束,
             Err(原因) => panic!("試験の引数から剛体と剛体の接触拘束を作れない: {原因}"),
         }

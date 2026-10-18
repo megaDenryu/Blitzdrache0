@@ -85,7 +85,3 @@ impl メニュー表示状態 {
         &self.入力中の番号
     }
 }
-
-#[cfg(test)]
-#[path = "メニュー表示状態def/メニュー表示状態tests.rs"]
-mod メニュー表示状態tests;

@@ -6,13 +6,6 @@
 #[path = "確定前の欄の変更def/欄の部品の木.rs"]
 mod 欄の部品の木;
 
-#[cfg(test)]
-#[path = "確定前の欄の変更def/欄を描く画面test準備.rs"]
-mod 欄を描く画面test準備;
-#[cfg(test)]
-#[path = "確定前の欄の変更def/確定前の欄の変更tests.rs"]
-mod 確定前の欄の変更tests;
-
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の変更};
 use sengen_egui::ノード;

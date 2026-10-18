@@ -10,9 +10,6 @@
 mod bending;
 #[path = "xpbd/target.rs"]
 mod target;
-#[cfg(test)]
-#[path = "xpbd/目標拘束tests.rs"]
-mod 目標拘束tests;
 
 pub use bending::曲げ拘束1件のバイト数;
 pub use target::{目標位置1件のバイト数, 目標拘束1件のバイト数};

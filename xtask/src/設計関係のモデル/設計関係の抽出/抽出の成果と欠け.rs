@@ -16,9 +16,6 @@
 #[cfg(test)]
 #[path = "抽出の成果と欠け/欠落が弱める答えの写しtests.rs"]
 mod 欠落が弱める答えの写しtests;
-#[cfg(test)]
-#[path = "抽出の成果と欠け/規則の本体の途中で定義をたどれない型tests.rs"]
-mod 規則の本体の途中で定義をたどれない型tests;
 
 #[path = "抽出の成果と欠け/抽出の成果def.rs"]
 mod 抽出の成果def;

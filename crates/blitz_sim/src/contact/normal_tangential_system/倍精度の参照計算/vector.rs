@@ -1,4 +1,4 @@
-//! 倍精度の参照計算が使う3成分のベクトル(Issue #59の数値契約の診断)。単位を持たない実数だけを扱い、単位の
+//! 倍精度の参照計算が使う3成分のベクトル(Issue #59)。単位を持たない実数だけを扱い、単位の
 //! 意味は呼び出し側の行と連立方程式が持つ。単精度の側の`symmetric_system`が単位を持たないのと同じ切り分けである。
 //! 単精度のドメイン型を倍精度へ広げる口をこの型が持つのは、広げる先が3成分の実数1種類しか無く、広げる書き方を
 //! 1箇所へ閉じられるためである。向きを反転する口と正規化する口はこの型に置かない。どちらも`比で伸ばす`の
@@ -40,18 +40,6 @@ impl 倍精度の三次元ベクトル {
 
     pub(in crate::contact) fn 単精度の方向から広げる<空間種: 空間>(単精度: 方向<空間種>) -> Self {
         Self::from成分(f64::from(単精度.x()), f64::from(単精度.y()), f64::from(単精度.z()))
-    }
-
-    pub(in crate::contact) fn x(&self) -> f64 {
-        self.x
-    }
-
-    pub(in crate::contact) fn y(&self) -> f64 {
-        self.y
-    }
-
-    pub(in crate::contact) fn z(&self) -> f64 {
-        self.z
     }
 
     pub(in crate::contact) fn 足す(&self, 相手: &Self) -> Self {

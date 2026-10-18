@@ -70,7 +70,3 @@ impl メモリ台帳 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "メモリ台帳/メモリ台帳tests.rs"]
-mod メモリ台帳tests;

@@ -3,21 +3,17 @@
 //! 位置が世代を持つのは、消した位置を次に作る資源へ使い回しても、古い番号を世代の食い違いで見分けるためである。
 //! この型は位置と世代だけを持ち、番号の型と、外した資源を破棄待ちへ預けることは、持ち主の表が持つ。2つの表が同じ並びを使い、位置と世代の規則を1か所に置く。
 
-#[cfg(test)]
-#[path = "番号で指す位置の並びdef/描き方を変える手順tests.rs"]
-mod 描き方を変える手順tests;
-
 /// 番号が指す位置と、その番号を渡したときの位置の世代。番号の型が持ち、並びへ渡すときにこの値へ写す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) struct 位置と世代 {
-    pub(in crate::renderer) 位置: usize,
+    pub(crate) 位置: usize,
     pub(in crate::renderer) 世代: u32,
 }
 
 /// 番号の世代が並びのその位置の世代と違うときの、番号と並びの値。表がそれぞれの型付きの失敗へ写す。
 #[derive(Debug, Clone, Copy)]
 pub(in crate::renderer) struct 古い番号 {
-    pub(in crate::renderer) 位置: usize,
+    pub(crate) 位置: usize,
     pub(in crate::renderer) 番号の世代: u32,
     pub(in crate::renderer) 表の世代: u32,
 }

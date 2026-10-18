@@ -71,12 +71,6 @@ mod ゆとりtests;
 #[path = "動く形の空間索引/不変条件test準備.rs"]
 mod 不変条件test準備;
 #[cfg(test)]
-#[path = "動く形の空間索引/包含tests.rs"]
-mod 包含tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/境界tests.rs"]
-mod 境界tests;
-#[cfg(test)]
 #[path = "動く形の空間索引/往復tests.rs"]
 mod 往復tests;
 #[cfg(test)]
@@ -88,15 +82,6 @@ mod 極値の座標tests;
 #[cfg(test)]
 #[path = "動く形の空間索引/決定性tests.rs"]
 mod 決定性tests;
-#[cfg(test)]
-#[path = "動く形の空間索引/総当たりtests.rs"]
-mod 総当たりtests;
-#[cfg(test)]
-#[path = "動く形の空間索引/総当たりtest準備.rs"]
-mod 総当たりtest準備;
-#[cfg(test)]
-#[path = "動く形の空間索引/見本test準備.rs"]
-mod 見本test準備;
 #[cfg(test)]
 #[path = "動く形の空間索引/退化tests.rs"]
 mod 退化tests;

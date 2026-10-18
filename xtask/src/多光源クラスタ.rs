@@ -17,9 +17,6 @@ mod determinism;
 mod error;
 #[path = "多光源クラスタ/gpu時間.rs"]
 mod gpu時間;
-#[cfg(test)]
-#[path = "多光源クラスタ/gpu時間tests.rs"]
-mod gpu時間tests;
 #[path = "多光源クラスタ/interior.rs"]
 mod interior;
 #[path = "多光源クラスタ/scale.rs"]
@@ -27,7 +24,7 @@ mod scale;
 #[path = "多光源クラスタ/summary.rs"]
 mod summary;
 #[path = "多光源クラスタ/屋内の判定.rs"]
-mod 屋内の判定;
+pub(crate) mod 屋内の判定;
 
 use std::process::ExitCode;
 

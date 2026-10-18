@@ -7,9 +7,6 @@
 
 #[path = "state/全面の射影の寸法を受けた状態遷移def.rs"]
 mod 全面の射影の寸法を受けた状態遷移def;
-#[cfg(test)]
-#[path = "state/提示の状態tests.rs"]
-mod 提示の状態tests;
 
 pub(in crate::renderer) use 全面の射影の寸法を受けた状態遷移def::全面の射影の寸法を受けた状態遷移;
 

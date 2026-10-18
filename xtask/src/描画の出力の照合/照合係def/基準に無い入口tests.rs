@@ -5,20 +5,20 @@ use super::super::基準の表のファイルdef::基準の表のファイル;
 use super::super::照合errordef::描画の出力の照合Error;
 use super::super::走査の範囲def::走査の範囲;
 use super::描画の出力の照合係;
-use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
+use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use std::collections::BTreeMap;
 use std::error::Error;
 
 #[test]
 fn 基準に無い入口を全て違反にし入口を起動しない() -> Result<(), Box<dyn Error>> {
-    let 一時 = 試験の一時ディレクトリ::try_new()?;
+    let 一時 = テストの一時ディレクトリ::try_new()?;
     let 範囲 = 走査の範囲::from木の根(一時.ディレクトリ().clone());
     let ラベル = 基準のラベル::try_new("before")?;
     let ファイル = 基準の表のファイル::ラベルから指す(範囲.照合置き場(), &ラベル);
     ファイル.try_書く(&基準Map::new(BTreeMap::new()))?;
     let 照合置き場 = 範囲.照合置き場().ディレクトリ().clone();
     let 照合係 = 描画の出力の照合係 {
-        実行係: 入口の実行係::起動しない試験の範囲で作る(範囲),
+        実行係: 入口の実行係::起動しないテストの範囲で作る(範囲),
     };
     assert!(matches!(照合係.try_照合する(&ラベル), Err(描画の出力の照合Error::照合の違反があった { 件数: 11 })));
     assert_eq!(照合置き場.try_中身を並べる()?.len(), 1);

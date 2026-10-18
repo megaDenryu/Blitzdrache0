@@ -59,7 +59,3 @@ impl 描画対象の境界球 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "描画対象の境界球def/頂点の距離の上限tests.rs"]
-mod 頂点の距離の上限tests;

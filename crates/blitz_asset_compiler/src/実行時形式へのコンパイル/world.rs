@@ -53,14 +53,10 @@ mod 植生の世界の宣言;
 pub(super) mod 目視見本の世界の宣言;
 #[path = "world/組み立て規則の選択肢.rs"]
 pub(super) mod 組み立て規則の選択肢;
-#[path = "world/見本の集落の世界の宣言.rs"]
-mod 見本の集落の世界の宣言;
 #[path = "world/部品で組む散布の宣言def.rs"]
 pub(super) mod 部品で組む散布の宣言def;
 #[path = "world/部品で組んだ並びの宣言def.rs"]
 pub(super) mod 部品で組んだ並びの宣言def;
-#[path = "world/頂点量の診断世界の宣言.rs"]
-mod 頂点量の診断世界の宣言;
 
 #[path = "world/対象世界def.rs"]
 mod 対象世界def;
@@ -68,4 +64,3 @@ mod 対象世界def;
 pub use 一間四方の骨格の並びの宣言::一間四方の骨格の並びKind;
 pub use 家の並びの宣言::家の並びの規模Kind;
 pub use 対象世界def::対象世界;
-pub use 頂点量の診断世界の宣言::診断の原型;

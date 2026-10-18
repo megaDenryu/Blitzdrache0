@@ -12,7 +12,7 @@ enum 順序比較 {
 }
 
 /// 合否に使う見出しの列がすべて一致したときだけ真を返す。
-pub(super) fn 突き合わせて表示する(一回目: &[String], 二回目: &[String]) -> bool {
+pub(crate) fn 突き合わせて表示する(一回目: &[String], 二回目: &[String]) -> bool {
     let mut 合否 = true;
     for 種別 in &事象種別一覧 {
         let 左 = 見出しで絞る(一回目, &種別.見出し);
@@ -61,25 +61,5 @@ fn 行を表す(行: Option<&str>) -> String {
     match 行 {
         Some(行) => 行.to_string(),
         None => "その位置に事象が無い".to_string(),
-    }
-}
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 読込順が違っても解除順が同じなら合否は真になる() {
-        let 一回目 = vec!["読込開始: (x=0, z=0)".to_string(), "GPU資源解除待ち: (x=9, z=9)".to_string()];
-        let 二回目 = vec!["読込開始: (x=1, z=0)".to_string(), "GPU資源解除待ち: (x=9, z=9)".to_string()];
-        assert!(突き合わせて表示する(&一回目, &二回目));
-    }
-
-    #[test]
-    fn 解除順が違えば合否は偽になる() {
-        let 一回目 = vec!["GPU資源解除待ち: (x=0, z=0)".to_string()];
-        let 二回目 = vec!["GPU資源解除待ち: (x=1, z=0)".to_string()];
-        assert!(!突き合わせて表示する(&一回目, &二回目));
     }
 }

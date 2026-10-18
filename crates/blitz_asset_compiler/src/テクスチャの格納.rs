@@ -5,15 +5,15 @@
 #[path = "テクスチャの格納/テクスチャ格納の方式def.rs"]
 mod テクスチャ格納の方式def;
 #[path = "テクスチャの格納/ブロックの画素色def.rs"]
-mod ブロックの画素色def;
+pub(crate) mod ブロックの画素色def;
 #[path = "テクスチャの格納/ブロック圧縮.rs"]
-mod ブロック圧縮;
+pub(crate) mod ブロック圧縮;
 #[path = "テクスチャの格納/格納の方式に従う焼き込み.rs"]
 mod 格納の方式に従う焼き込み;
 #[path = "テクスチャの格納/縮小段の画素.rs"]
 mod 縮小段の画素;
 #[path = "テクスチャの格納/縮小段の連鎖.rs"]
-mod 縮小段の連鎖;
+pub(crate) mod 縮小段の連鎖;
 
 #[cfg(test)]
 #[path = "テクスチャの格納/全縮小段tests.rs"]

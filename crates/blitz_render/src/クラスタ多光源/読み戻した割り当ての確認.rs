@@ -47,39 +47,3 @@ pub(super) fn check長さ(区間の件数: usize, セルの総数: usize, 添字
 fn 件数へ写す(値: usize) -> u32 {
     u32::try_from(値).unwrap_or_else(|_| panic!("数えた件数が符号なし32ビットに収まらないという不変条件の破れ: {値}"))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::super::セルの光の区間def::セルの光の区間;
-    use super::super::セルの光の容量::セル1つが指せる局所光の上限件数;
-    use super::{check区間の書式, check長さ};
-
-    fn 上限() -> u32 {
-        u32::try_from(セル1つが指せる局所光の上限件数).unwrap_or(0)
-    }
-
-    #[test]
-    fn 取り方どおりの区間を受ける() {
-        assert!(check区間の書式(セルの光の区間::new(0, 0), 0).is_ok());
-        assert!(check区間の書式(セルの光の区間::new(上限() * 7, 上限()), 7).is_ok());
-    }
-
-    /// 開始位置が別のセルを指していると、そのセルの添字列でなく隣のセルの添字列を読んだ統計が正常な値として出る。
-    #[test]
-    fn 開始位置が取り方と違う区間を失敗にする() {
-        assert!(check区間の書式(セルの光の区間::new(上限() * 7 + 1, 1), 7).is_err());
-        assert!(check区間の書式(セルの光の区間::new(0, 1), 7).is_err());
-    }
-
-    #[test]
-    fn 件数が上限を超えた区間を失敗にする() {
-        assert!(check区間の書式(セルの光の区間::new(0, 上限() + 1), 0).is_err());
-    }
-
-    #[test]
-    fn 長さが合わない読み戻しを失敗にする() {
-        assert!(check長さ(3072, 3072, 196_608, 196_608).is_ok());
-        assert!(check長さ(3071, 3072, 196_608, 196_608).is_err());
-        assert!(check長さ(3072, 3072, 196_607, 196_608).is_err());
-    }
-}

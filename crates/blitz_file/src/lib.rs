@@ -16,6 +16,9 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ディレクトリの並びdef.rs"]
 mod ディレクトリの並びdef;
 #[path = "ディレクトリの中の項目def.rs"]

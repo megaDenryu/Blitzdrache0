@@ -53,9 +53,6 @@ mod 粗マスの塗りdef;
 mod 粗マスの塗りの一覧def;
 #[path = "見下ろし図/粗マスの計算の失敗def.rs"]
 mod 粗マスの計算の失敗def;
-#[cfg(test)]
-#[path = "見下ろし図/見下ろし図tests.rs"]
-mod 見下ろし図tests;
 #[path = "見下ろし図/見下ろし図のコマンドdef.rs"]
 mod 見下ろし図のコマンドdef;
 #[path = "見下ろし図/見下ろし図のコマンドを確かめられない理由def.rs"]

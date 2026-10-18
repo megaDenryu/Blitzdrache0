@@ -8,10 +8,10 @@
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) struct 検収の入口(&'static str);
+pub(crate) struct 検収の入口(&'static str);
 
 impl 検収の入口 {
-    pub(super) const 全部: [Self; 11] = [
+    pub(crate) const 全部: [Self; 11] = [
         Self("terrain-visual"),
         Self("temporal-visual"),
         Self("sky-time"),
@@ -39,26 +39,5 @@ impl 検収の入口 {
 impl fmt::Display for 検収の入口 {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(書き手, "{}", self.0)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use std::collections::BTreeSet;
-
-    use super::検収の入口;
-
-    #[test]
-    fn 全部の入口がコマンドの一覧に在る() {
-        let 一覧: BTreeSet<&str> = crate::コマンドui::コマンドカタログ::全件().iter().map(|項目| 項目.ascii名()).collect();
-        for 入口 in 検収の入口::全部 {
-            assert!(一覧.contains(入口.コマンド名()), "{入口}がcargo xtaskのコマンドの一覧に無い");
-        }
-    }
-
-    #[test]
-    fn 同じ入口を2度並べない() {
-        let 名前の集合: BTreeSet<&str> = 検収の入口::全部.into_iter().map(検収の入口::コマンド名).collect();
-        assert_eq!(名前の集合.len(), 検収の入口::全部.len());
     }
 }

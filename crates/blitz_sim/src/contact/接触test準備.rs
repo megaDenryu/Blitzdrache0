@@ -24,9 +24,9 @@ use crate::xpbd::刻み幅;
 use crate::剛体のxpbd::姿勢自由度の参加者;
 use crate::剛体の状態と作用::{主慣性, 主慣性と主軸, 剛体の台帳, 剛体の識別子, 姿勢, 質量特性, 運動Kind, 運動状態, 配置};
 
-pub(super) const 試験の材質: u32 = 0;
+pub(super) const テストの材質: u32 = 0;
 
-pub(super) fn 世界の位置を作る(x: f32, y: f32, z: f32) -> 位置<ワールド> {
+pub(crate) fn 世界の位置を作る(x: f32, y: f32, z: f32) -> 位置<ワールド> {
     位置::new(メートル::new(x), メートル::new(y), メートル::new(z))
 }
 
@@ -44,10 +44,10 @@ pub(super) fn 直方体を作る(中心: 位置<ローカル>, 姿勢: 姿勢, �
     任意姿勢の直方体::try_new(中心, クォータニオン::try_new(x, y, z, w).unwrap(), 半分).unwrap()
 }
 
-pub(super) fn 単一の材質の混合則() -> 混合則 {
+pub(crate) fn 単一の材質の混合則() -> 混合則 {
     let mut 組み立て = 混合則の組み立て::new();
     let 物性 = 表面物性::try_new(摩擦係数::try_new(0.5).unwrap(), 摩擦係数::try_new(0.4).unwrap(), 反発係数::try_new(0.2).unwrap()).unwrap();
-    組み立て.try_表面物性を登録する(材質の識別子::new(試験の材質), 物性).unwrap();
+    組み立て.try_表面物性を登録する(材質の識別子::new(テストの材質), 物性).unwrap();
     組み立て.try_組み立てる().unwrap()
 }
 
@@ -59,29 +59,29 @@ impl 質量特性 {
     }
 }
 
-pub(super) fn 台帳へ登録する(台帳: &mut 剛体の台帳, 配置: 配置) -> 剛体の識別子 {
+pub(crate) fn 台帳へ登録する(台帳: &mut 剛体の台帳, 配置: 配置) -> 剛体の識別子 {
     台帳.try_登録する(配置, 質量特性::from質量と等方の主慣性(1.0, 1.0), 運動Kind::動的で始める(運動状態::静止())).unwrap()
 }
 
 impl 接触に参加する剛体 {
     // 試験の材料は形を世界座標そのもので組むため、基準原点は世界の原点である。
-    pub(super) fn from試験の識別子と配置(識別子: 剛体の識別子, 配置: 配置) -> Self {
-        Self::new(識別子, 配置, 材質の識別子::new(試験の材質), 形の最小の厚み::try_new(メートル::new(1.0)).unwrap(), 衝突の問い合わせの基準原点::世界の原点())
+    pub(crate) fn fromテストの識別子と配置(識別子: 剛体の識別子, 配置: 配置) -> Self {
+        Self::new(識別子, 配置, 材質の識別子::new(テストの材質), 形の最小の厚み::try_new(メートル::new(1.0)).unwrap(), 衝突の問い合わせの基準原点::世界の原点())
     }
 }
 
 impl 静的世界の接触相手 {
     pub(super) fn from試験の番号(番号: u32) -> Self {
-        Self::new(静的世界の接触相手の識別子::new(番号), 材質の識別子::new(試験の材質), 形の最小の厚み::try_new(メートル::new(1.0)).unwrap())
+        Self::new(静的世界の接触相手の識別子::new(番号), 材質の識別子::new(テストの材質), 形の最小の厚み::try_new(メートル::new(1.0)).unwrap())
     }
 }
 
 impl 姿勢自由度の参加者 {
-    pub(super) fn from試験の動的な配置(配置: 配置, 質量: f32, 主慣性の値: f32) -> Self {
+    pub(crate) fn fromテストの動的な配置(配置: 配置, 質量: f32, 主慣性の値: f32) -> Self {
         Self::動的(配置, &質量特性::from質量と等方の主慣性(質量, 主慣性の値))
     }
 }
 
-pub(super) fn 試験の刻み幅() -> 刻み幅 {
+pub(crate) fn テストの刻み幅() -> 刻み幅 {
     刻み幅::try_new(秒::new(1.0 / 480.0)).unwrap()
 }

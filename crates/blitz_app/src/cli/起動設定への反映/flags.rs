@@ -10,10 +10,6 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
     match 引数値 {
         "--unlit" => 設定.ライティング.有効 = false,
         "--particles" => 設定.粒子表示 = 粒子表示モード::粒子トイ,
-        "--surface-flow" => 設定.粒子表示 = 粒子表示モード::表面流,
-        "--sph-512" => 設定.粒子表示 = 粒子表示モード::SPH粒子512個,
-        "--sph-1024" => 設定.粒子表示 = 粒子表示モード::SPH粒子1024個,
-        "--sph-2048" => 設定.粒子表示 = 粒子表示モード::SPH粒子2048個,
         "--report-gpu-times" => 設定.gpu時間報告 = true,
         "--report-gpu-frame-times" => 設定.gpu時間のフレーム別生値報告 = true,
         "--report-atmosphere-passes" => 設定.大気のベイク済み画像パス数報告 = true,
@@ -22,7 +18,6 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--report-display-timing" => 設定.実表示時間報告 = true,
         "--report-memory" => 設定.gpuメモリ報告 = true,
         "--report-draw-issue" => 設定.描画発行報告 = true,
-        "--report-sun-angle" => 設定.太陽角度報告 = true,
         "--report-caster-distance" => 設定.キャスター距離分布報告 = true,
         "--report-instance-sections" => 設定.インスタンス区間報告 = true,
         "--reverse-draw-order" => 設定.描画対象の並べ方 = 設定.描画対象の並べ方.with走査順(描画対象の走査順::逆順),
@@ -41,7 +36,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--dump-preceding-frame" => 設定.読み戻し検収.先行フレームも書き出すか = true,
         "--dev-ui" => 設定.開発ui初期有効 = true,
         "--debug-cascade-bands" => 設定.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
-        "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影の欠落計器,
+        "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
         _ if super::super::時間帯のフラグ::apply引数値(&mut 設定.時間帯, 引数値) => {}
         "--no-post" => 設定.ポスト処理有効 = false,
         "--cloth" => 設定.布モード = 布モード::吊るし布,

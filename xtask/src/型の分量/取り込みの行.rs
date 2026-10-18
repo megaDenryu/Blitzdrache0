@@ -30,30 +30,3 @@ fn 取り込みの宣言の本体を読み取る(整形された行: &str) -> Op
     let 修飾子なし = super::keyword::修飾子を取り除く(整形された行);
     修飾子なし.strip_prefix(宣言の始まり).map(|本体| 本体.trim().to_string())
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 折り返さない宣言を取り出す() {
-        assert_eq!(取り込みの宣言一覧("use super::sweep_solver::求解;\n"), vec!["super::sweep_solver::求解".to_string()]);
-    }
-
-    #[test]
-    fn 折り返した宣言を1件へ繋ぐ() {
-        let 内容 = "use super::{\n    建物外形カタログ, 建物外形定義\n};\n";
-        assert_eq!(取り込みの宣言一覧(内容), vec!["super::{ 建物外形カタログ, 建物外形定義 }".to_string()]);
-    }
-
-    #[test]
-    fn 可視性の修飾子を取り除いて取り出す() {
-        assert_eq!(取り込みの宣言一覧("pub(crate) use crate::far::設定;\n"), vec!["crate::far::設定".to_string()]);
-    }
-
-    #[test]
-    fn useで始まらない行は宣言にしない() {
-        assert!(取り込みの宣言一覧("let 使用 = user;\nfn 使う() {}\n").is_empty());
-    }
-}

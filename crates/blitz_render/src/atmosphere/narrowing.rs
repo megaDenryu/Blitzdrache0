@@ -14,7 +14,7 @@ use glam::DVec3;
 
 use blitz_math::メートル;
 
-pub(in crate::atmosphere) fn 実数へ狭める(値: f64) -> f32 {
+pub(crate) fn 実数へ狭める(値: f64) -> f32 {
     DVec3::splat(値).as_vec3().x
 }
 

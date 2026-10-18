@@ -5,14 +5,12 @@
 use super::一間四方の骨格の並びの宣言::一間四方の骨格の並びKind;
 use super::家の並びの宣言::家の並びの規模Kind;
 use super::対象世界;
-use super::頂点量の診断世界の宣言::{粗い原型, 細かい原型};
 
 const 板の世界: &str = "chunk_world";
 const 地形の世界: &str = "terrain_world";
 pub(super) const エディターの世界: &str = "editor_world";
 pub(super) const 建物一棟の検証世界: &str = "one_building_world";
 const 植生の世界: &str = "vegetation_world";
-const 見本の集落の世界: &str = "village_world";
 const 部品で建てた十軒の世界: &str = "part_house_row_ten_world";
 const 部品で建てた百軒の世界: &str = "part_house_row_hundred_world";
 const 部品で組んだ木の並びの世界: &str = "part_tree_row_world";
@@ -24,20 +22,17 @@ const 屋根を載せた一間四方の家の見本の世界: &str = "part_frame
 const 屋根を載せた二段の家の見本の世界: &str = "part_frame_two_story_house_world";
 const 煙突を付けた一間四方の家の見本の世界: &str = "part_frame_bay_house_chimney_world";
 const 目視見本の世界: &str = "terrain_visual_world";
-const 頂点診断の粗い世界: &str = "vertex_diag_coarse_world";
-const 頂点診断の細かい世界: &str = "vertex_diag_fine_world";
 const ブロック圧縮の対照世界: &str = "texture_compression_world";
 const 夜の多光源の世界: &str = "night_lights_world";
 const 屋内の多光源の世界: &str = "stone_hut_world";
 pub(super) const 場所巡りの世界: &str = "fox_tour_world";
 
-const 有効な文字列: [&str; 23] = [
+const 有効な文字列: [&str; 20] = [
     板の世界,
     地形の世界,
     エディターの世界,
     建物一棟の検証世界,
     植生の世界,
-    見本の集落の世界,
     部品で建てた十軒の世界,
     部品で建てた百軒の世界,
     部品で組んだ木の並びの世界,
@@ -49,8 +44,6 @@ const 有効な文字列: [&str; 23] = [
     屋根を載せた二段の家の見本の世界,
     煙突を付けた一間四方の家の見本の世界,
     目視見本の世界,
-    頂点診断の粗い世界,
-    頂点診断の細かい世界,
     ブロック圧縮の対照世界,
     夜の多光源の世界,
     屋内の多光源の世界,
@@ -64,7 +57,6 @@ pub(super) fn try_解析する(引数名: &str) -> Result<対象世界, String> 
         エディターの世界 => Ok(対象世界::エディターの世界),
         建物一棟の検証世界 => Ok(対象世界::建物一棟の検証世界),
         植生の世界 => Ok(対象世界::植生の世界),
-        見本の集落の世界 => Ok(対象世界::見本の集落の世界),
         部品で建てた十軒の世界 => Ok(対象世界::部品で組んだ家の並びの世界(家の並びの規模Kind::十軒)),
         部品で建てた百軒の世界 => Ok(対象世界::部品で組んだ家の並びの世界(家の並びの規模Kind::百軒)),
         部品で組んだ木の並びの世界 => Ok(対象世界::部品で組んだ木の並びの世界),
@@ -76,8 +68,6 @@ pub(super) fn try_解析する(引数名: &str) -> Result<対象世界, String> 
         屋根を載せた二段の家の見本の世界 => Ok(対象世界::from骨格の並びの種類(一間四方の骨格の並びKind::屋根を載せた二段の家の見本)),
         煙突を付けた一間四方の家の見本の世界 => Ok(対象世界::from骨格の並びの種類(一間四方の骨格の並びKind::煙突を付けた一間四方の家の見本)),
         目視見本の世界 => Ok(対象世界::目視見本の世界),
-        頂点診断の粗い世界 => Ok(対象世界::頂点診断の世界(粗い原型)),
-        頂点診断の細かい世界 => Ok(対象世界::頂点診断の世界(細かい原型)),
         ブロック圧縮の対照世界 => Ok(対象世界::ブロック圧縮の対照世界),
         夜の多光源の世界 => Ok(対象世界::夜の多光源の世界),
         屋内の多光源の世界 => Ok(対象世界::屋内の多光源の世界),

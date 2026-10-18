@@ -101,7 +101,3 @@ impl 回し {
         [東 * self.余弦 - 南 * self.正弦, 上, 東 * self.正弦 + 南 * self.余弦]
     }
 }
-
-#[cfg(test)]
-#[path = "水平に回した箱def/水平に回した箱tests.rs"]
-mod 水平に回した箱tests;

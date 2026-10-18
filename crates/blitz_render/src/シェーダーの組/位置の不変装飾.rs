@@ -23,13 +23,13 @@ mod 語の列;
 pub use error::位置の不変装飾Error;
 
 /// SPIR-VのOpDecorateの命令コード。
-const 命令コード_装飾指定: u16 = 71;
+pub(crate) const 命令コード_装飾指定: u16 = 71;
 /// SPIR-Vの装飾BuiltInの値。
-const 装飾種別_組み込み変数: u32 = 11;
+pub(crate) const 装飾種別_組み込み変数: u32 = 11;
 /// SPIR-Vの装飾Invariantの値。
-const 装飾種別_揺らし禁止: u32 = 18;
+pub(crate) const 装飾種別_揺らし禁止: u32 = 18;
 /// SPIR-Vの組み込みPositionの値。
-const 組み込み変数種別_位置: u32 = 0;
+pub(crate) const 組み込み変数種別_位置: u32 = 0;
 /// OpDecorateへ装飾1つを足すときの語数(命令の先頭語・対象id・装飾)。
 const 装飾命令の語数: u32 = 3;
 

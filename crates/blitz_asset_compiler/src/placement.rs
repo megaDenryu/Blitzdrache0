@@ -7,12 +7,12 @@
 //! 既存の検証用の世界の配置は動かない。
 //!
 //! 平行移動のYを地表高さにするのは、原型が接地面をy=0に持ち、その値がそのまま接地面になるためである。
-//! 見本の集落の内側でなくここに置くのは、同じ様式を世界の規模の散布が使うためである。
+//! 特定の世界の内側でなくここに置くのは、同じ様式を複数の世界が使うためである。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`「判断j」
 
 mod archetype_placement;
 mod layout;
-mod orientation;
+pub(crate) mod orientation;
 mod seed;
 #[path = "placement/個数を決める並べ方def.rs"]
 mod 個数を決める並べ方def;
@@ -22,9 +22,6 @@ mod 原型1つ分の群def;
 mod 地面の好み;
 #[path = "placement/密度場で散らす.rs"]
 mod 密度場で散らす;
-#[cfg(test)]
-#[path = "placement/密度場の散布tests.rs"]
-mod 密度場の散布tests;
 #[path = "placement/密度場の散布の指定.rs"]
 mod 密度場の散布の指定;
 #[path = "placement/散布の範囲.rs"]

@@ -17,12 +17,6 @@ impl 資源表世代ID {
         Self { 値: 1 }
     }
 
-    /// 番号の枯渇の検査だけが、末尾の番号から始める世代を組み立てるのに使う。本番は`最初`と`try_次を作る`だけを通る。
-    #[cfg(test)]
-    pub(in crate::vulkan::材質資源表) const fn from番号(値: u32) -> Self {
-        Self { 値 }
-    }
-
     pub(crate) fn try_次を作る(self) -> Result<Self, 材質資源表Error> {
         match self.値.checked_add(1) {
             Some(次) => Ok(Self { 値: 次 }),

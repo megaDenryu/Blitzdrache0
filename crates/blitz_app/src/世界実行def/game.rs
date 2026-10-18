@@ -14,9 +14,6 @@ pub(super) mod キツネの場所巡りdef;
 mod 刻み境界で確定したプレイヤーdef;
 #[path = "game/操作の台本.rs"]
 mod 操作の台本;
-#[cfg(test)]
-#[path = "game/操作の台本tests.rs"]
-mod 操作の台本tests;
 #[path = "game/歩くだけdef.rs"]
 mod 歩くだけdef;
 #[path = "game/読込時の向き.rs"]
@@ -24,6 +21,4 @@ mod 読込時の向き;
 
 pub(crate) use キツネの場所巡りdef::キツネの場所巡り;
 pub(super) use 刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
-#[cfg(test)] // 刻み結果の検査だけが台本の区切りを読み、非テストのビルドでは使われない
-pub(super) use 操作の台本::終了を決める刻みの番号;
 pub(crate) use 歩くだけdef::歩くだけ;

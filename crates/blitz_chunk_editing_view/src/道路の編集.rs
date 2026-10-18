@@ -9,9 +9,6 @@ mod つかんでいる道路点def;
 mod カーソルが指すものdef;
 #[path = "道路の編集/前のクリックdef.rs"]
 mod 前のクリックdef;
-#[cfg(test)]
-#[path = "道路の編集/動かした道路の帯tests.rs"]
-mod 動かした道路の帯tests;
 #[path = "道路の編集/押した場所def.rs"]
 mod 押した場所def;
 #[path = "道路の編集/映している道路def.rs"]
@@ -24,9 +21,6 @@ mod 道路ごとの帯def;
 mod 道路のクリックdef;
 #[path = "道路の編集/道路のパネルdef.rs"]
 mod 道路のパネルdef;
-#[cfg(test)]
-#[path = "道路の編集/道路のパネルtests.rs"]
-mod 道路のパネルtests;
 #[path = "道路の編集/道路のパネルが求める操作def.rs"]
 mod 道路のパネルが求める操作def;
 #[path = "道路の編集/道路のパネルの変更def.rs"]
@@ -41,12 +35,6 @@ mod 道路の帯の三角形def;
 mod 道路の操作の種類def;
 #[path = "道路の編集/道路の編集def.rs"]
 mod 道路の編集def;
-#[cfg(test)]
-#[path = "道路の編集/道路の編集tests.rs"]
-mod 道路の編集tests;
-#[cfg(test)]
-#[path = "道路の編集/道路の編集test準備.rs"]
-mod 道路の編集test準備;
 #[path = "道路の編集/道路の道具の名乗りdef.rs"]
 mod 道路の道具の名乗りdef;
 #[path = "道路の編集/道路の選択def.rs"]

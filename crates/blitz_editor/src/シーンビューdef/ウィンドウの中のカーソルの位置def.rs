@@ -59,34 +59,3 @@ impl ウィンドウの中のカーソルの位置 {
 fn 整数の物理画素(値: u32) -> Option<物理画素の実数> {
     u16::try_from(値).ok().map(物理画素の実数::from整数の物理画素)
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use blitz_render::{シーンの描画寸法, シーンを描く矩形, 提示画像の中の物理画素の位置};
-    use winit::dpi::PhysicalPosition;
-
-    use super::ウィンドウの中のカーソルの位置;
-
-    fn 位置(winitの位置: PhysicalPosition<f64>) -> ウィンドウの中のカーソルの位置 {
-        ウィンドウの中のカーソルの位置::from_winitの位置(winitの位置).unwrap()
-    }
-
-    #[test]
-    fn 矩形は左上の角を含み右下の角を含まない() {
-        let 原点 = 提示画像の中の物理画素の位置::左上の角().横の位置を置き換える(10).縦の位置を置き換える(20);
-        let 矩形 = シーンを描く矩形::try_new(原点, シーンの描画寸法::new(30, 40)).unwrap();
-        assert!(位置(PhysicalPosition::new(10.0, 20.0)).矩形の上か(矩形));
-        assert!(位置(PhysicalPosition::new(39.9, 59.9)).矩形の上か(矩形));
-        assert!(!位置(PhysicalPosition::new(40.0, 30.0)).矩形の上か(矩形));
-        assert!(!位置(PhysicalPosition::new(15.0, 60.0)).矩形の上か(矩形));
-        assert!(!位置(PhysicalPosition::new(9.9, 30.0)).矩形の上か(矩形));
-    }
-
-    #[test]
-    fn 有限でない位置と単精度に収まらない位置はカーソルの位置にならない() {
-        for 横 in [f64::NAN, f64::INFINITY, 1.0e300] {
-            assert_eq!(ウィンドウの中のカーソルの位置::from_winitの位置(PhysicalPosition::new(横, 30.0)), None);
-        }
-    }
-}

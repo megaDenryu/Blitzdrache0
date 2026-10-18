@@ -96,10 +96,3 @@ impl 描き直した絵の標本の記録 {
         失敗
     }
 }
-
-#[cfg(test)]
-#[path = "残しておいた絵の標本def/uiの下の標本tests.rs"]
-mod uiの下の標本tests;
-#[cfg(test)]
-#[path = "残しておいた絵の標本def/残しておいた絵の標本tests.rs"]
-mod 残しておいた絵の標本tests;

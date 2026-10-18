@@ -9,10 +9,10 @@
 use super::cell::升目の宣言;
 use super::error::ベイ格子の生成Error;
 use super::side_face::升目の側面;
-use super::ベイ格子test準備::{四面へ平壁を入れた升目, 左面を空けた升目};
 use super::ベイ格子の組み手def::ベイ格子の組み手;
 use super::升目の座標def::升目の座標;
 use super::升目の水平な面::升目の屋根;
+use crate::テストツール::ベイ格子test準備::{四面へ平壁を入れた升目, 左面を空けた升目};
 
 fn 升目の並びを閉じた誤り(升目の並び: &[(升目の座標, 升目の宣言)]) -> ベイ格子の生成Error {
     let mut 組み手 = ベイ格子の組み手::empty();

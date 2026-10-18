@@ -35,14 +35,8 @@ mod 切り詰めの丸めtests;
 #[path = "index/受け皿tests.rs"]
 mod 受け皿tests;
 #[cfg(test)]
-#[path = "index/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
-#[cfg(test)]
 #[path = "index/張り出しtests.rs"]
 mod 張り出しtests;
-#[cfg(test)]
-#[path = "index/空間索引test準備.rs"]
-mod 空間索引test準備;
 #[path = "index/覆いが跨ぐチャンク座標の矩形def.rs"]
 mod 覆いが跨ぐチャンク座標の矩形def;
 #[cfg(test)]

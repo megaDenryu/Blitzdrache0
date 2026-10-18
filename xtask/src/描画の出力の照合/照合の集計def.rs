@@ -7,12 +7,9 @@ use super::入口の照合の結果def::入口の照合の結果;
 use super::基準のラベルdef::基準のラベル;
 use super::検収の入口def::検収の入口;
 use super::照合errordef::描画の出力の照合Error;
-#[cfg(test)]
-#[path = "照合の集計def/合否tests.rs"]
-mod 合否tests;
 
 #[derive(Debug, Default)]
-pub(super) struct 照合の集計 {
+pub(crate) struct 照合の集計 {
     違反の件数: usize,
     照合した件数: usize,
     一致した件数: usize,
@@ -21,7 +18,7 @@ pub(super) struct 照合の集計 {
 
 impl 照合の集計 {
     // 入口1本を照合できなかった違反を足す。理由は呼び出し側が文にして渡す。
-    pub(super) fn 入口の違反を足す(&mut self, 理由: &str) {
+    pub(crate) fn 入口の違反を足す(&mut self, 理由: &str) {
         eprintln!("[xtask] render-digestの違反: {理由}");
         self.違反の件数 += 1;
     }
@@ -44,7 +41,7 @@ impl 照合の集計 {
     }
 
     // 違反が1件でもあれば照合の失敗を、無ければ件数の要約を返す。
-    pub(super) fn try_to結末(&self, 基準のラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
+    pub(crate) fn try_to結末(&self, 基準のラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
         if self.違反の件数 > 0 {
             return Err(描画の出力の照合Error::照合の違反があった { 件数: self.違反の件数 });
         }

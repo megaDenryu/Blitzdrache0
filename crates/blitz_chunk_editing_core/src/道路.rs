@@ -15,14 +15,8 @@ mod 泥の焼き直しの前def;
 mod 確かめた道路のコマンドdef;
 #[path = "道路/範囲の格子点の位置def.rs"]
 mod 範囲の格子点の位置def;
-#[cfg(test)]
-#[path = "道路/道路test準備.rs"]
-mod 道路test準備;
 #[path = "道路/道路のコマンドdef.rs"]
 mod 道路のコマンドdef;
-#[cfg(test)]
-#[path = "道路/道路のコマンドtests.rs"]
-mod 道路のコマンドtests;
 #[path = "道路/道路のコマンドを確かめられない理由def.rs"]
 mod 道路のコマンドを確かめられない理由def;
 #[path = "道路/道路の下の泥を焼き直すかdef.rs"]
@@ -33,9 +27,6 @@ mod 道路の取り消しの材料def;
 mod 道路の変更def;
 #[path = "道路/道路の変更の前def.rs"]
 mod 道路の変更の前def;
-#[cfg(test)]
-#[path = "道路/道路の泥の焼き直しtests.rs"]
-mod 道路の泥の焼き直しtests;
 #[path = "道路/道路の泥の被覆def.rs"]
 mod 道路の泥の被覆def;
 #[path = "道路/道路の番号def.rs"]

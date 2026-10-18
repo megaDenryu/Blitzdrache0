@@ -9,28 +9,16 @@ mod ギズモで動かせる選んでいる配置情報のtransformdef;
 mod ギズモで回せる回転def;
 #[path = "ギズモ/ギズモで変えられる大きさdef.rs"]
 mod ギズモで変えられる大きさdef;
-#[cfg(test)]
-#[path = "ギズモ/ギズモのtest準備.rs"]
-mod ギズモのtest準備;
 #[path = "ギズモ/ギズモのつかみdef.rs"]
 mod ギズモのつかみdef;
-#[cfg(test)]
-#[path = "ギズモ/ギズモのつかみtests.rs"]
-mod ギズモのつかみtests;
 #[path = "ギズモ/ギズモの原点と取っ手の長さdef.rs"]
 mod ギズモの原点と取っ手の長さdef;
 #[path = "ギズモ/ギズモの取っ手def.rs"]
 mod ギズモの取っ手def;
 #[path = "ギズモ/ギズモの図形def.rs"]
 mod ギズモの図形def;
-#[cfg(test)]
-#[path = "ギズモ/ギズモの図形tests.rs"]
-mod ギズモの図形tests;
 #[path = "ギズモ/ギズモの移りdef.rs"]
 mod ギズモの移りdef;
-#[cfg(test)]
-#[path = "ギズモ/ギズモの移りtests.rs"]
-mod ギズモの移りtests;
 #[path = "ギズモ/ギズモの線def.rs"]
 mod ギズモの線def;
 #[path = "ギズモ/画素の折れ線def.rs"]

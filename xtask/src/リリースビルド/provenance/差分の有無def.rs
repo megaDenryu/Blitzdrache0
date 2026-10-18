@@ -6,7 +6,7 @@
 
 /// その種類の差分の有無。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 差分の有無 {
+pub(crate) enum 差分の有無 {
     有り,
     無し,
     読めない,
@@ -15,7 +15,7 @@ pub(super) enum 差分の有無 {
 impl 差分の有無 {
     /// gitの標準出力から決める。出力が空なら差分は無く、行が1つでもあれば在る。
     /// 呼び出しそのものが失敗していたら読めなかったこととして残す。
-    pub(super) fn from_gitの出力(出力: Option<String>) -> Self {
+    pub(crate) fn from_gitの出力(出力: Option<String>) -> Self {
         match 出力 {
             Some(出力) if 出力.is_empty() => Self::無し,
             Some(_) => Self::有り,
@@ -23,29 +23,11 @@ impl 差分の有無 {
         }
     }
 
-    pub(super) fn 語(self) -> &'static str {
+    pub(crate) fn 語(self) -> &'static str {
         match self {
             Self::有り => "あり",
             Self::無し => "なし",
             Self::読めない => "読めない",
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 空の出力は差分なしで行があれば差分ありになる() {
-        assert_eq!(差分の有無::from_gitの出力(Some(String::new())), 差分の有無::無し);
-        assert_eq!(差分の有無::from_gitの出力(Some(" M a.rs".to_string())), 差分の有無::有り);
-    }
-
-    /// 読めなかったことを「差分なし」へ倒さない。倒すと、確かめられなかった実行が確かめた実行と同じ語で残る。
-    #[test]
-    fn 読めなかったときは差分なしへ倒さない() {
-        assert_eq!(差分の有無::from_gitの出力(None), 差分の有無::読めない);
-        assert_eq!(差分の有無::読めない.語(), "読めない");
     }
 }

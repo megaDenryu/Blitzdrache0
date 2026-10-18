@@ -21,7 +21,3 @@ blitz_sim = { path = "../blitz_sim" }
 winit = { workspace = true }
 thiserror = { workspace = true }
 egui = { workspace = true }
-
-# 変換の試験の材料は、変換の結果を台帳へ入れるアプリの試験が検査用のシーンと写す材料を使うために、試験のビルドでだけ有効にする。
-[dev-dependencies]
-blitz_scene_conversion = { path = "../blitz_scene_conversion", features = ["変換の試験の材料"] }

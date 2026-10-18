@@ -39,14 +39,7 @@ fn 生成先の項の左辺で終わるか(コード: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{生成先の表記一覧, 生成先の項の行番号一覧};
-
-    #[test]
-    fn 生成先の項の文字列と行番号を読む() {
-        let 原文 = "graphite::dynamic_graph_schema! {\n    generated = \"generated/経路網.rs\";\n    schema 経路網 { node 地点; }\n}\n";
-        assert_eq!(生成先の表記一覧(原文), vec!["generated/経路網.rs".to_string()]);
-        assert_eq!(生成先の項の行番号一覧(原文), vec![2]);
-    }
+    use super::生成先の表記一覧;
 
     #[test]
     fn コメントの中の生成先の項は読まない() {

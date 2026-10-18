@@ -17,7 +17,7 @@ mod input;
 #[path = "局所可視性の資源def/pipelines.rs"]
 mod pipelines;
 #[path = "局所可視性の資源def/setting.rs"]
-mod setting;
+pub(crate) mod setting;
 #[path = "局所可視性の資源def/映し方ごとのパイプラインdef.rs"]
 mod 映し方ごとのパイプラインdef;
 

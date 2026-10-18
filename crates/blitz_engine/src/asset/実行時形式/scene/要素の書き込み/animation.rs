@@ -7,7 +7,7 @@ use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::アニメーションクリップdef::アニメーションクリップ;
 
-pub(in crate::asset::実行時形式::scene) fn try_一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(crate) fn try_一覧を書く(出力: &mut 書込先, 一覧: &[アニメーションクリップ], ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
     出力.try_件数(一覧.len())?;
     for クリップ in 一覧 {
         try_クリップを書く(出力, クリップ, ジョイント数)?;

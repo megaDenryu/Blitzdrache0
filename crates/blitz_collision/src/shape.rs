@@ -42,28 +42,13 @@ mod 任意姿勢の直方体def;
 mod 任意姿勢の直方体の倍精度の幾何def;
 #[path = "shape/任意姿勢の直方体の外接する箱.rs"]
 mod 任意姿勢の直方体の外接する箱;
-#[cfg(test)]
-#[path = "shape/任意姿勢の直方体の外接する箱tests.rs"]
-mod 任意姿勢の直方体の外接する箱tests;
-#[cfg(test)]
-#[path = "shape/任意姿勢の直方体の外接する箱test準備.rs"]
-mod 任意姿勢の直方体の外接する箱test準備;
-#[cfg(test)]
-#[path = "shape/任意姿勢の直方体の外接する箱の余白tests.rs"]
-mod 任意姿勢の直方体の外接する箱の余白tests;
 #[path = "shape/動く任意姿勢の直方体def.rs"]
 mod 動く任意姿勢の直方体def;
 #[cfg(test)]
 #[path = "shape/半分の長さtests.rs"]
 mod 半分の長さtests;
 #[path = "shape/外向きに丸めて狭める.rs"]
-mod 外向きに丸めて狭める;
-#[cfg(test)]
-#[path = "shape/外向きに丸めて狭めるtests.rs"]
-mod 外向きに丸めて狭めるtests;
-#[cfg(test)]
-#[path = "shape/大域の箱の丸めの余白tests.rs"]
-mod 大域の箱の丸めの余白tests;
+pub(crate) mod 外向きに丸めて狭める;
 #[path = "shape/大域の箱の成分.rs"]
 mod 大域の箱の成分;
 #[path = "shape/大域の箱の覆い.rs"]
@@ -78,9 +63,6 @@ mod 局所の変位の求解;
 mod 局所の箱の覆い;
 #[path = "shape/局所座標の軸平行の直方体def.rs"]
 mod 局所座標の軸平行の直方体def;
-#[cfg(test)]
-#[path = "shape/局所座標の軸平行の直方体tests.rs"]
-mod 局所座標の軸平行の直方体tests;
 #[path = "shape/座標の上限.rs"]
 mod 座標の上限;
 #[cfg(test)]

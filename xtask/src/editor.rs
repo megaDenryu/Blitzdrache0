@@ -85,9 +85,6 @@ fn editor_serverへ渡す引数を組み立てる(追加引数: &[String]) -> Ve
     結果
 }
 
-#[cfg(test)]
-mod editor_tests;
-
 fn いずれかの終了を待つ(サーバー: &mut 子プロセスの木, web開発サーバー: &mut Option<子プロセスの木>) {
     loop {
         if let Some(状態) = サーバー.終わっていれば終了状態を返す() {

@@ -9,7 +9,7 @@ use super::空パス定数内容def::空パス定数内容;
 /// バイト長: 行列1つ(64) + vec4単位3個(48) = 112。
 pub(crate) const バイト長: usize = 64 + 48;
 
-pub(super) fn toバイト列(内容: &空パス定数内容) -> [u8; バイト長] {
+pub(crate) fn toバイト列(内容: &空パス定数内容) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
 

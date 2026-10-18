@@ -13,14 +13,14 @@ use super::key::パイプラインキー;
 use super::supplier::パイプライン供給元;
 
 #[derive(Debug)]
-pub(super) struct パイプライン記載表<実体> {
+pub(crate) struct パイプライン記載表<実体> {
     記載: Vec<(パイプラインキー, 実体)>,
 }
 
 impl<実体> パイプライン記載表<実体> {
     /// 必要キー集合を受け取り、全部そろった表だけを返す。同じキーが2回現れるのは呼び出し元が数え上げを誤った状態であり、
     /// 通すと同じキーの実体が2つできて破棄も2回になるため型付きで拒む。
-    pub(super) fn try_構築する<供給元>(供給元: &mut 供給元, キー一覧: &[パイプラインキー]) -> Result<Self, レンダラーError>
+    pub(crate) fn try_構築する<供給元>(供給元: &mut 供給元, キー一覧: &[パイプラインキー]) -> Result<Self, レンダラーError>
     where
         供給元: パイプライン供給元<実体 = 実体>,
     {
@@ -45,7 +45,7 @@ impl<実体> パイプライン記載表<実体> {
     }
 
     /// 未知のキーを型付きで失敗させる。記録中に作る選択肢を持たないことが、lazy生成をしないことの実装である。
-    pub(super) fn try_参照する(&self, キー: パイプラインキー) -> Result<&実体, レンダラーError> {
+    pub(crate) fn try_参照する(&self, キー: パイプラインキー) -> Result<&実体, レンダラーError> {
         let Some((_, 実体)) = self.記載.iter().find(|(登録, _)| *登録 == キー) else {
             return Err(パイプライン台帳Error::未知のキー { 記述: キー.記述() }.into());
         };
@@ -53,7 +53,7 @@ impl<実体> パイプライン記載表<実体> {
     }
 
     /// 前提: この表の実体をGPUが使っていないことを呼び出し元が保証する。1つの実体を2回渡さないため、所有権ごと取り出す。
-    pub(super) fn 破棄する(&mut self, mut 捨てる: impl FnMut(実体)) {
+    pub(crate) fn 破棄する(&mut self, mut 捨てる: impl FnMut(実体)) {
         for (_, 実体) in self.記載.drain(..) {
             捨てる(実体);
         }
@@ -61,7 +61,7 @@ impl<実体> パイプライン記載表<実体> {
 
     /// 生成回数と記載数が一致することの検査だけが読む。
     #[cfg(test)]
-    pub(super) fn 記載数(&self) -> usize {
+    pub(crate) fn 記載数(&self) -> usize {
         self.記載.len()
     }
 }

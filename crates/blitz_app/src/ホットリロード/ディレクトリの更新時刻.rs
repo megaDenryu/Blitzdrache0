@@ -31,32 +31,3 @@ pub(super) fn 最新更新時刻を取得する(ディレクトリ: &絶対デ�
 pub(super) fn calc最大値(時刻一覧: &[SystemTime]) -> Option<SystemTime> {
     時刻一覧.iter().copied().max()
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-    use std::time::Duration;
-
-    #[test]
-    fn 空なら未設定を返す() {
-        assert!(calc最大値(&[]).is_none());
-    }
-
-    #[test]
-    fn 最も新しい時刻を返す() {
-        let 基準 = SystemTime::UNIX_EPOCH;
-        let 古い = 基準 + Duration::from_secs(10);
-        let 新しい = 基準 + Duration::from_secs(20);
-        let 結果 = calc最大値(&[古い, 新しい, 基準]).unwrap();
-        assert_eq!(結果, 新しい);
-    }
-
-    #[test]
-    fn 順序を入れ替えても最大値は変わらない() {
-        let 基準 = SystemTime::UNIX_EPOCH;
-        let a = 基準 + Duration::from_secs(5);
-        let b = 基準 + Duration::from_secs(1);
-        assert_eq!(calc最大値(&[a, b]), calc最大値(&[b, a]));
-    }
-}

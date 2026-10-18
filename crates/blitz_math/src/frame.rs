@@ -24,9 +24,6 @@ mod torque;
 mod transform;
 #[path = "frame/trs.rs"]
 mod trs;
-#[cfg(test)]
-#[path = "frame/trs_tests.rs"]
-mod trs_tests;
 #[path = "frame/two_tier_position.rs"]
 mod two_tier_position;
 #[cfg(test)]
@@ -75,9 +72,6 @@ mod 回転衝撃def;
 mod 変位の代数;
 #[path = "frame/変換の生成.rs"]
 mod 変換の生成;
-#[cfg(test)]
-#[path = "frame/変換の生成tests.rs"]
-mod 変換の生成tests;
 #[path = "frame/大域ワールド位置def.rs"]
 mod 大域ワールド位置def;
 #[cfg(test)]
@@ -94,9 +88,6 @@ mod 射影の量の生成errordef;
 mod 平行投影の量def;
 #[path = "frame/慣性テンソルdef.rs"]
 mod 慣性テンソルdef;
-#[cfg(test)]
-#[path = "frame/慣性テンソルtests.rs"]
-mod 慣性テンソルtests;
 #[cfg(test)]
 #[path = "frame/方向tests.rs"]
 mod 方向tests;

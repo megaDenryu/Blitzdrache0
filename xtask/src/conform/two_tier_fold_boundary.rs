@@ -10,7 +10,7 @@ use std::path::Path;
 use super::violation::違反;
 use super::原文の字句解析::コードだけの行一覧;
 
-// 口1つの文字列と、その口を呼んでよいファイル(リポジトリルートからの相対パス。型の定義と試験を含む)と、違反の文言。
+// 口1つの文字列と、その口を呼んでよいファイル(リポジトリルートからの相対パス。型の定義とテストを含む)と、違反の文言。
 struct 限定する口 {
     文字列: &'static str,
     許可するファイル一覧: &'static [&'static str],
@@ -63,39 +63,4 @@ pub fn 二段の位置の口を検査する(パス: &Path, 内容: &str) -> Vec<
     let mut 違反一覧 = 畳む口.検査する(パス, 内容);
     違反一覧.extend(読み口.検査する(パス, 内容));
     違反一覧
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn 呼び出しの原文(口: &限定する口) -> String {
-        format!("let 位置 = 配置.重心の位置().{}();\n", 口.文字列)
-    }
-
-    #[test]
-    fn 畳む口は境界の外の呼び出しだけを違反にする() {
-        let 原文 = 呼び出しの原文(&畳む口);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).len(), 1);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体のxpbd/前の状態def.rs"), &原文).len(), 1);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体の状態と作用/placement.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates\\blitz_math\\src\\frame\\two_tier_position.rs"), &原文).is_empty());
-    }
-
-    #[test]
-    fn 読み口は基準原点のモジュールと型の定義の外の呼び出しだけを違反にする() {
-        let 原文 = 呼び出しの原文(&読み口);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).len(), 1);
-        assert_eq!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/剛体の状態と作用/placement.rs"), &原文).len(), 1);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates\\blitz_sim\\src\\contact\\衝突の問い合わせの基準原点def\\対tests.rs"), &原文).is_empty());
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_math/src/frame/two_tier_position_algebra.rs"), &原文).is_empty());
-    }
-
-    #[test]
-    fn コメントの中の文字列は数えない() {
-        let 原文 = format!("// {} と {} は境界だけが読む\nlet a = 1;\n", 畳む口.文字列, 読み口.文字列);
-        assert!(二段の位置の口を検査する(Path::new("crates/blitz_sim/src/contact/pipeline/細分の予測.rs"), &原文).is_empty());
-    }
 }

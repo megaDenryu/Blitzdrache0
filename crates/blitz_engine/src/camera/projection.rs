@@ -53,7 +53,7 @@ mod tests {
     #[test]
     fn 大規模世界を覆う遠クリップを返す() {
         assert_eq!(
-            カメラ::new(crate::camera::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("試験の固定のピッチの範囲は空でない: {理由}")))
+            カメラ::new(crate::camera::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("テストの固定のピッチの範囲は空でない: {理由}")))
                 .遠クリップ()
                 .値(),
             10000.0

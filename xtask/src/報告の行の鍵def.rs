@@ -11,10 +11,6 @@
 #[path = "報告の行の鍵def/値の参照.rs"]
 mod 値の参照;
 
-#[cfg(test)]
-#[path = "報告の行の鍵def/鍵に結ばれた語tests.rs"]
-mod 鍵に結ばれた語tests;
-
 use std::borrow::Cow;
 use std::fmt;
 

@@ -13,9 +13,6 @@ pub(crate) mod content;
 mod dynamic;
 #[path = "個体変換バッファ/reference.rs"]
 mod reference;
-#[cfg(test)]
-#[path = "個体変換バッファ/個体変換のレイアウトtests.rs"]
-mod 個体変換のレイアウトtests;
 #[path = "個体変換バッファ/動的な確保.rs"]
 mod 動的な確保;
 

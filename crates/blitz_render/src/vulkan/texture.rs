@@ -14,9 +14,6 @@ mod upload;
 mod view;
 #[path = "texture/形式の対応.rs"]
 mod 形式の対応;
-#[cfg(test)]
-#[path = "texture/形式の対応tests.rs"]
-mod 形式の対応tests;
 #[path = "texture/材質テクスチャ表のサンプラー.rs"]
 pub(crate) mod 材質テクスチャ表のサンプラー;
 #[path = "texture/縮小段の有無def.rs"]

@@ -20,19 +20,3 @@ pub(super) fn try_calcチャンク一辺メートル(世界の一辺メートル
         .filter(|値| 値.is_finite())
         .ok_or_else(|| 高さの切り出しError::数値変換に失敗(format!("チャンク一辺メートルをf32へ狭められない: {チャンク一辺メートル}")))
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 一辺のメートルを軸あたりチャンク数で割る() {
-        assert_eq!(try_calcチャンク一辺メートル(1024.0, 4).unwrap(), 256.0);
-    }
-
-    #[test]
-    fn 軸あたりチャンク数0は拒む() {
-        assert!(try_calcチャンク一辺メートル(1024.0, 0).is_err());
-    }
-}

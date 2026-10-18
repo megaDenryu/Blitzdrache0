@@ -57,7 +57,3 @@ impl 自動露出の一次計測 {
         self.観測の並び.get(区間.記録の添字の範囲(self.観測の並び.len()))
     }
 }
-
-#[cfg(test)]
-#[path = "自動露出の一次計測def/自動露出の一次計測tests.rs"]
-mod 自動露出の一次計測tests;

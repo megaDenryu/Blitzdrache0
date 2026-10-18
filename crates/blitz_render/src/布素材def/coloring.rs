@@ -20,10 +20,10 @@ pub struct 布の彩色の区間 {
 
 /// 拘束の引数バイト列から数えた拘束の数。1以上であることを生成が保証する。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct 拘束の数(u32);
+pub(crate) struct 拘束の数(u32);
 
 impl 拘束の数 {
-    pub(super) fn 値(self) -> u32 {
+    pub(crate) fn 値(self) -> u32 {
         self.0
     }
 
@@ -69,28 +69,4 @@ pub(super) fn check区間の並び(区間一覧: &[布の彩色の区間], 本�
         });
     }
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn 区間(開始: u32, 本数: u32) -> 布の彩色の区間 {
-        布の彩色の区間 { 開始, 本数 }
-    }
-
-    #[test]
-    fn 連続して拘束を覆う区間だけを通す() {
-        let 本数 = 拘束の数(5);
-        assert!(check色の区間(&[区間(0, 3), 区間(3, 2)], 本数).is_ok());
-        assert!(matches!(check色の区間(&[区間(0, 3), 区間(4, 1)], 本数), Err(布素材の生成Error::色の区間が連続していない { 番号: 1, .. })));
-        assert!(matches!(check色の区間(&[区間(0, 3)], 本数), Err(布素材の生成Error::色の区間が拘束を覆わない { 合計: 3, 拘束の数: 5 })));
-    }
-
-    #[test]
-    fn 拘束の数はバイト列長の16分の1で零と端数は拒む() {
-        assert_eq!(try_拘束の数を読む(&[0u8; 32]).map(拘束の数::値), Ok(2));
-        assert!(try_拘束の数を読む(&[]).is_err());
-        assert!(try_拘束の数を読む(&[0u8; 20]).is_err());
-    }
 }

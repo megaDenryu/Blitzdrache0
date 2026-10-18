@@ -11,6 +11,9 @@
 mod frame;
 mod statistics;
 mod units;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "決定的な値.rs"]
 mod 決定的な値;
 

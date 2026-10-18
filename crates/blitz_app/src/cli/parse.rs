@@ -8,7 +8,7 @@ use super::{types, xpbd並列方式の計測の要求, 報告だけの要求, �
 use crate::error::起動Error;
 use crate::ゲームの既定置き場def::ゲームの既定置き場;
 
-/// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`または`--surface-flow`で選ぶ。
+/// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
 pub(crate) fn try_引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
     if let Some(指定) = xpbd並列方式の計測の要求::計測の要求を見分ける(引数一覧) {

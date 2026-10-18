@@ -18,19 +18,10 @@
 mod contact;
 mod error;
 mod reduction;
-#[cfg(test)]
-#[path = "continuous/カプセルどうしtests.rs"]
-mod カプセルどうしtests;
 #[path = "continuous/動くカプセルどうしの接触の問い合わせdef.rs"]
 mod 動くカプセルどうしの接触の問い合わせdef;
-#[cfg(test)]
-#[path = "continuous/動く形の対test準備.rs"]
-mod 動く形の対test準備;
 #[path = "continuous/動く直方体への動くカプセルの接触の問い合わせdef.rs"]
 mod 動く直方体への動くカプセルの接触の問い合わせdef;
-#[cfg(test)]
-#[path = "continuous/対称性tests.rs"]
-mod 対称性tests;
 #[cfg(test)]
 #[path = "continuous/相対運動への還元tests.rs"]
 mod 相対運動への還元tests;

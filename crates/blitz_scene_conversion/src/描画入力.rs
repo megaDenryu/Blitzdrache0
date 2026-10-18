@@ -22,9 +22,6 @@ mod 基準点tests;
 mod 描画入力tests;
 #[path = "描画入力/材質スロット.rs"]
 mod 材質スロット;
-#[cfg(test)]
-#[path = "描画入力/格子配置tests.rs"]
-mod 格子配置tests;
 
 use blitz_engine::プリミティブ描画項目::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};

@@ -34,7 +34,6 @@ use crate::実行時アセット置き場def::実行時アセット置き場;
 /// - `フレーム時間報告`: `--report-frame-times`指定でtrue。最初の120フレームを除いたCPU側フレーム間隔分布を終了時に出力する。
 /// - `gpuメモリ報告`: `--report-memory`指定でtrue。Vulkan専用メモリ確保の現在数・上限・用途別量を終了時に出力する。
 /// - `描画発行報告`: `--report-draw-issue`指定でtrue。最終フレームのパス別描画発行数・候補数・可視数・個体数を終了時に出力する。
-/// - `太陽角度報告`: `--report-sun-angle`指定でtrue。その実行が使った太陽の高度と方位を終了時に出力する。
 /// - `キャスター距離分布報告`: `--report-caster-distance`指定でtrue。最終フレームのキャスター候補をカメラからの距離帯へ振り分けた分布を終了時に出力する。
 /// - `インスタンス区間報告`: `--report-instance-sections`指定で、可視個体の選別とレンダラーCPU区間を終了時に出す。物量計測専用なのでフレーム時間報告へ相乗りしない。
 /// - `インスタンス可視判定有効`: `--no-instance-cull`指定でfalse。既定はtrue。falseは全個体を描くため、可視判定の有無で読み戻し画像を比べる検収が成立する。
@@ -44,7 +43,7 @@ use crate::実行時アセット置き場def::実行時アセット置き場;
 /// - `遠景影キャスター有効`: `--no-distant-shadow`指定でfalse。遠景束だけを影の距離区分へ積まない帰属診断に使う。
 /// - `個体詳細段探査刻み`: `--lod-probe-step <メートル>`指定でSome。1フレームおきにカメラをZ方向へこの距離だけ動かして戻し、段の境界をまたぐ往復を作る。
 /// - `開発ui初期有効`: `--dev-ui`指定でtrue。既定はfalse(開発用UIの起動時有効化、判断34。実行中はF3でも切替可能)。
-/// - `画素診断`: シーンの画素段が本番の色の代わりに出す診断。`--debug-cascade-bands`が距離区分の可視化を、`--debug-shadow-loss`が影可視度と受光距離帯の計器を選ぶ。既定は出さない。
+/// - `画素診断`: シーンの画素段が本番の色の代わりに出す診断。`--debug-cascade-bands`が距離区分の可視化を、`--debug-shadow-loss`が影可視度の診断を選ぶ。既定は出さない。
 /// - `フレームダンプ先`: `--dump-frame <ベース名>`と`--dump-hdr-frame <ベース名>`指定で、最終フレーム(--frames必須)の読み戻しを書き出す。書き出す画像と外部形式と、同時指定を拒むことは指定の型が持つ。既定は指定なし。
 /// - `時間帯`: 空と時刻の起動指定。空を描くかどうかは既定では世界の空の宣言が決め、この指定はその上書きである。
 /// - `シャドウ計測`: 多段シャドウの費用を測るための起動指定。指定が無ければ本番の多段設定と同じ値になる。
@@ -75,7 +74,6 @@ pub(crate) struct 起動設定 {
     pub(crate) フレーム時間報告: bool,                                             // --report-frame-times。既定false
     pub(crate) gpuメモリ報告: bool,                                                // --report-memory。既定false
     pub(crate) 描画発行報告: bool,                                                 // --report-draw-issue。既定false
-    pub(crate) 太陽角度報告: bool,                                                 // --report-sun-angle。既定false
     pub(crate) キャスター距離分布報告: bool,                                       // --report-caster-distance。既定false
     pub(crate) インスタンス区間報告: bool,                                         // --report-instance-sections。既定false
     pub(crate) インスタンス可視判定有効: bool,                                     // --no-instance-cull でfalse。既定true

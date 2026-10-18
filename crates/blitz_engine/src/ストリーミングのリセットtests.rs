@@ -1,7 +1,7 @@
 use std::time::{Duration, Instant};
 
-use crate::streaming_coordinator_fixture::{準備完了を待つ, 起動する, 進める};
-use crate::ストリーミングのチャンク世界test準備::{世界を作る, 後始末する};
+use crate::テストツール::ストリーミングのチャンク世界test準備::{世界を作る, 後始末する};
+use crate::テストツール::ストリーミング調停の動かし方test準備::{準備完了を待つ, 起動する, 進める};
 use crate::{ストリーミングメモリ量, チャンク座標, 解除報告結果};
 
 fn calc上限() -> ストリーミングメモリ量 {

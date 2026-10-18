@@ -25,9 +25,6 @@
 //! 段が増える向きへ正本が動くと、写しのままの上限は実際より小さくなり判定が落ちる。見逃しでなく失敗になる
 //! 向きであるため、ずれが静かに通ることはない。
 
-#[cfg(test)]
-#[path = "光のにじみの占有範囲/占有範囲tests.rs"]
-mod 占有範囲tests;
 #[path = "光のにじみの占有範囲/発生源からの距離.rs"]
 mod 発生源からの距離;
 
@@ -36,24 +33,24 @@ const 最小辺画素数: usize = 16;
 const 縮小の半画素: usize = 5;
 const 拡大の半画素: usize = 3;
 
-pub(super) struct にじみの足跡 {
+pub(crate) struct にじみの足跡 {
     上限: usize,
     発生源からの距離: Vec<usize>,
 }
 
 impl にじみの足跡 {
-    pub(super) fn 求める(幅: usize, 高さ: usize, 発生源: &[bool]) -> Self {
+    pub(crate) fn 求める(幅: usize, 高さ: usize, 発生源: &[bool]) -> Self {
         Self {
             上限: 画面距離の上限(幅, 高さ),
             発生源からの距離: 発生源からの距離::発生源からのチェビシェフ距離(幅, 高さ, 発生源),
         }
     }
 
-    pub(super) fn 上限(&self) -> usize {
+    pub(crate) fn 上限(&self) -> usize {
         self.上限
     }
 
-    pub(super) fn 発生源からの距離(&self, 添字: usize) -> usize {
+    pub(crate) fn 発生源からの距離(&self, 添字: usize) -> usize {
         self.発生源からの距離[添字]
     }
 }

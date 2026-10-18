@@ -8,7 +8,7 @@
 //! `UvToSkyViewLutParams`および`SkyViewLutParamsToUv`。
 //!
 //! 注意: この写像は`shaders/atmosphere_skyview_mapping.slang`の写しを持つ。ここが正本であり、ずれるとベイク済み画像を焼いた
-//! 座標と参照する座標が食い違って空の色が静かにずれる。往復と軸の意味は`大気tests`が、CPUとGPUの一致は
+//! 座標と参照する座標が食い違って空の色が静かにずれる。往復と軸の意味は`テストツール`の回帰テストが、CPUとGPUの一致は
 //! GPU読み戻し検査が代表テクセルで確かめる。
 
 use crate::atmosphere::narrowing;

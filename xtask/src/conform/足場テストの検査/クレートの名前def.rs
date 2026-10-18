@@ -1,0 +1,39 @@
+//! クレートの名前とは、置き場の外のテストが属するクレート(`crates` の下のクレートのディレクトリ名と `xtask`)の名前のことである。受け取るのはリポジトリのルートからの相対のソースのパスまたは台帳の表記、返すのは台帳の照合の単位である。
+//! 参照: CLAUDE.md「テストの方針」
+
+use std::path::{Component, Path, PathBuf};
+
+const 開発ツールのクレートの名前: &str = "xtask";
+const クレート置き場の名前: &str = "crates";
+
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct クレートの名前(String);
+
+impl クレートの名前 {
+    pub fn from台帳の表記(表記: &str) -> Self {
+        Self(表記.to_string())
+    }
+
+    /// ソースのパスが属するクレートの名前。`crates` の下のクレートのディレクトリと `xtask` ディレクトリの外なら無い。
+    pub fn fromソースのパス(パス: &Path) -> Option<Self> {
+        let mut 部品一覧 = パス.components().filter_map(|部品| if let Component::Normal(名前) = 部品 { 名前.to_str() } else { None });
+        match 部品一覧.next()? {
+            先頭 if 先頭 == 開発ツールのクレートの名前 => Some(Self::from台帳の表記(先頭)),
+            先頭 if 先頭 == クレート置き場の名前 => 部品一覧.next().map(Self::from台帳の表記),
+            _ => None,
+        }
+    }
+
+    pub fn 台帳の表記(&self) -> &str {
+        &self.0
+    }
+
+    /// クレートのディレクトリの、リポジトリのルートからの相対パス。
+    pub fn ディレクトリのパス(&self) -> PathBuf {
+        if self.0 == 開発ツールのクレートの名前 {
+            PathBuf::from(開発ツールのクレートの名前)
+        } else {
+            Path::new(クレート置き場の名前).join(&self.0)
+        }
+    }
+}

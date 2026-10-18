@@ -17,7 +17,7 @@ use crate::atmosphere::大気数学Error;
 /// 注意: この値はここが正本であり、`shaders/atmosphere_multiscatter.slang`が同じ値の写しを持つ。
 /// 上限に達したときCPUは型付きエラーを返し、失敗を返せないGPUは正常な出力では出ない負値を書く。
 /// 両者の値の一致は`cargo xtask conform`が機械検査する。
-pub(in crate::atmosphere) const 公比の上限: f64 = 0.999;
+pub(crate) const 公比の上限: f64 = 0.999;
 
 pub(in crate::atmosphere) fn try_等比級数を閉じる(一次散乱: f64, 公比: f64) -> Result<f32, 大気数学Error> {
     // NaNもここで捕まえる(比較が偽になるため`公比 < 公比の上限`が成り立たない)。

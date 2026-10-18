@@ -6,10 +6,6 @@
 //! 値をその場で書き換えず新しい値を返すのは、エディターの画面が持ち替えるためである。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「6.5 お知らせの帯」。
 
-#[cfg(test)]
-#[path = "お知らせの帯def/お知らせの帯tests.rs"]
-mod お知らせの帯tests;
-
 use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};

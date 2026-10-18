@@ -66,7 +66,3 @@ impl 視点の動き {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "視点の動きdef/視点の動きtests.rs"]
-mod 視点の動きtests;

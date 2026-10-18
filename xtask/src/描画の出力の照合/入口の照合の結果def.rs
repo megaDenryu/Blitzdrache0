@@ -10,7 +10,7 @@
 use super::出力の食い違い::出力の食い違い;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct 入口の照合の結果 {
+pub(crate) struct 入口の照合の結果 {
     照合した件数: usize,           // 基準にあったファイルと報告の項目の件数の和
     食い違い: Vec<出力の食い違い>, // 相対パスと項目の昇順
     基準に無い件数: usize,         // 照合で走らせた出力のうち、基準に相手が無いため照合しなかった件数
@@ -23,19 +23,19 @@ impl 入口の照合の結果 {
         }
     }
 
-    pub(super) fn 照合した件数(&self) -> usize {
+    pub(crate) fn 照合した件数(&self) -> usize {
         self.照合した件数
     }
 
-    pub(super) fn 一致した件数(&self) -> usize {
+    pub(crate) fn 一致した件数(&self) -> usize {
         self.照合した件数 - self.食い違い.len()
     }
 
-    pub(super) fn 食い違い(&self) -> &[出力の食い違い] {
+    pub(crate) fn 食い違い(&self) -> &[出力の食い違い] {
         &self.食い違い
     }
 
-    pub(super) fn 基準に無い件数(&self) -> usize {
+    pub(crate) fn 基準に無い件数(&self) -> usize {
         self.基準に無い件数
     }
 }

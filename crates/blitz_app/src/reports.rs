@@ -30,10 +30,6 @@ pub(crate) mod 可視個体の選別の区間;
 pub(crate) mod 大気のパス;
 #[path = "reports/大気のベイク済み画像.rs"]
 pub(crate) mod 大気のベイク済み画像;
-#[path = "reports/天空状態.rs"]
-pub(crate) mod 天空状態;
-#[path = "reports/太陽の角度.rs"]
-pub(crate) mod 太陽の角度;
 #[path = "reports/太陽天頂区間の跨ぎ.rs"]
 pub(crate) mod 太陽天頂区間の跨ぎ;
 #[path = "reports/実表示間隔.rs"]

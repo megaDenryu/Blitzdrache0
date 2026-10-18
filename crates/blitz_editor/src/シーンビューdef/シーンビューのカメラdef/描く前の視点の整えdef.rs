@@ -7,7 +7,7 @@
 //! 地面に沿わせる働きを切っているとき・平行投影のとき・ファイルを開いていないとき・注視点が世界の外にあるときは地形に沿わせず、上下の移動キーは注視点をそのまま上下させる。
 
 #[path = "描く前の視点の整えdef/地形に沿う注視点def.rs"]
-mod 地形に沿う注視点def;
+pub(crate) mod 地形に沿う注視点def;
 #[path = "描く前の視点の整えdef/注視点の印def.rs"]
 mod 注視点の印def;
 #[path = "描く前の視点の整えdef/移動キーの押し下げdef.rs"]
@@ -118,14 +118,3 @@ impl 描く前の視点の整え {
         true
     }
 }
-
-#[cfg(test)]
-#[path = "描く前の視点の整えdef/地面に沿わせる働きtests.rs"]
-mod 地面に沿わせる働きtests;
-#[cfg(test)]
-#[path = "描く前の視点の整えdef/描く前の視点の整えtests.rs"]
-mod 描く前の視点の整えtests;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "描く前の視点の整えdef/描く前の視点の整えtest準備.rs"]
-mod 描く前の視点の整えtest準備;

@@ -131,10 +131,3 @@ impl 筆のドラッグ {
         std::mem::replace(self, Self::押していない).押しているか()
     }
 }
-
-#[cfg(test)]
-#[path = "筆のドラッグdef/材質の筆のドラッグtests.rs"]
-mod 材質の筆のドラッグtests;
-#[cfg(test)]
-#[path = "筆のドラッグdef/筆のドラッグtests.rs"]
-mod 筆のドラッグtests;

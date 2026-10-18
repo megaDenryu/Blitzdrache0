@@ -10,17 +10,12 @@ mod lighting;
 pub mod sky;
 mod streaming;
 #[cfg(test)]
-mod streaming_coordinator_fixture;
-#[cfg(test)]
 mod streaming_coordinator_tests;
 pub mod time;
 mod visibility;
 #[cfg(test)]
 #[path = "ストリーミングtests.rs"]
 mod ストリーミングtests;
-#[cfg(test)]
-#[path = "ストリーミングのチャンク世界test準備.rs"]
-mod ストリーミングのチャンク世界test準備;
 #[cfg(test)]
 #[path = "ストリーミングのリセットtests.rs"]
 mod ストリーミングのリセットtests;
@@ -72,6 +67,12 @@ mod ストリーミング予算tests;
 #[cfg(test)]
 #[path = "ストリーミング予算のあふれtests.rs"]
 mod ストリーミング予算のあふれtests;
+#[cfg(test)]
+#[path = "テストの一時ファイルのパスの宣言.rs"]
+mod テストの一時ファイルのパスの宣言;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "フレーム構成.rs"]
 mod フレーム構成;
 #[path = "プリミティブ描画項目.rs"]
@@ -103,9 +104,6 @@ pub mod 明るさの圧縮;
 pub mod 時間再構成;
 #[path = "自動露出.rs"]
 pub mod 自動露出;
-#[cfg(test)]
-#[path = "試験の一時ファイルのパスの宣言.rs"]
-mod 試験の一時ファイルのパスの宣言;
 #[path = "詳細段の閾値.rs"]
 mod 詳細段の閾値;
 #[path = "静的物理形状.rs"]

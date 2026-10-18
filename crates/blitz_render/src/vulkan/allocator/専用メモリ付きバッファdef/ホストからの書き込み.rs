@@ -75,7 +75,3 @@ fn 実数列をリトルエンディアンで並べる<const 成分数: usize>(�
         区画.copy_from_slice(&値.to_le_bytes());
     }
 }
-
-#[cfg(test)]
-#[path = "ホストからの書き込み/検証.rs"]
-mod 検証;

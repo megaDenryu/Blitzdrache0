@@ -25,19 +25,3 @@ pub(super) fn checkバイト長(一辺の頂点数: u32, 一頂点あたりバ�
         })
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 期待どおりのバイト長は受理する() {
-        assert!(checkバイト長(3, 4, &[0u8; 36]).is_ok());
-    }
-
-    #[test]
-    fn バイト長が違えば拒否する() {
-        assert!(checkバイト長(3, 4, &[0u8; 35]).is_err());
-    }
-}

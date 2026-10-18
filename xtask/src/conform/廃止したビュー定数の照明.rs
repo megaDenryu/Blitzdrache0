@@ -44,7 +44,7 @@ pub fn try_全ファイルを検査する(読み手: &リポジトリの中の�
     Ok(違反一覧)
 }
 
-fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
+pub(crate) fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
     let mut 違反一覧 = Vec::new();
     for (行番号, 行) in 内容.lines().enumerate() {
         for 語 in 廃止語一覧 {
@@ -54,26 +54,4 @@ fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
         }
     }
     違反一覧
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 廃止した構造体名を書き戻した行を違反にする() {
-        assert_eq!(ファイル1つを検査する(Path::new("shaders/scene.slang"), "struct ViewPassUniform\n").len(), 1);
-    }
-
-    #[test]
-    fn 廃止した照明フィールドを書き戻した行を違反にする() {
-        let 内容 = "    float4 directionalLightColor;\n";
-        assert_eq!(ファイル1つを検査する(Path::new("shaders/view_uniform.slang"), 内容).len(), 1);
-    }
-
-    #[test]
-    fn 現行の名前は違反にしない() {
-        let 内容 = "struct ViewUniform\nfloat4 directionToLightAndIntensity;\n";
-        assert!(ファイル1つを検査する(Path::new("shaders/view_uniform.slang"), 内容).is_empty());
-    }
 }

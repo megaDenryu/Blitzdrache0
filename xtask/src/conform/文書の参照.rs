@@ -39,22 +39,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn doc配下のパスを抽出する() {
-        let 行 = "//! 参照: `_doc/計画/ユビキタス言語/README.md`「数学DDDの語彙」。";
-        assert_eq!(バッククォート内パスを抽出する(行), vec!["_doc/計画/ユビキタス言語/README.md".to_string()]);
-    }
-
-    #[test]
     fn ソース配下のパスも抽出する() {
         let 行 = "既定は`shaders/scene.slang`。実装は`crates/blitz_engine/src/lib.rs`と`xtask/src/main.rs`。";
         assert_eq!(
             バッククォート内パスを抽出する(行),
             vec!["shaders/scene.slang".to_string(), "crates/blitz_engine/src/lib.rs".to_string(), "xtask/src/main.rs".to_string()]
         );
-    }
-
-    #[test]
-    fn バッククォートが無ければ空() {
-        assert!(バッククォート内パスを抽出する("普通の文").is_empty());
     }
 }

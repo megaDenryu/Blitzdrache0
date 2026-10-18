@@ -7,8 +7,7 @@
 //! 遠方環境の消費の検収用のindirect_probe.bin・indirect_probe.gltfを、
 //! assets/chunk_world/ へ25チャンク分のglTFと共有バッファと目録ソースを、
 //! assets/terrain_world/ へ25チャンク分の高さ格子と目録ソースを、
-//! assets/vegetation_world/ へ植生の原型glTFと頂点量の診断用に面を細分化した原型glTFと1チャンクの目録ソースを、
-//! assets/village_world/ へ見本の集落の地面1チャンク分の高さ格子と目録ソースを、
+//! assets/vegetation_world/ へ植生の原型glTFと1チャンクの目録ソースを、
 //! assets/part_house_row_world/ へ部品で組んだ家の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/part_tree_row_world/ へ部品で組んだ木の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/terrain_visual_world/ へ目視見本の地面1チャンク分の高さ格子と目録ソースと材質見本の立体のglTFを、
@@ -71,8 +70,6 @@ mod 検証用の世界;
 mod 生成の引数;
 #[path = "目視見本の世界.rs"]
 mod 目視見本の世界;
-#[path = "見本の集落の世界.rs"]
-mod 見本の集落の世界;
 #[path = "遠方環境の検収世界のgltf文書.rs"]
 mod 遠方環境の検収世界のgltf文書;
 #[path = "遠方環境の検収世界の幾何.rs"]

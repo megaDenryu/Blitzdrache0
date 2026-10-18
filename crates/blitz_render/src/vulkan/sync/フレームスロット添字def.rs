@@ -6,10 +6,6 @@
 //! 別のスロットの資源を参照したまま描画が成立する。別型にすることで入れ替えをコンパイルエラーにする。
 //! 参照: crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def.rs がもう一方の添字型を持つ。
 
-#[cfg(test)]
-#[path = "フレームスロット添字def/フレームスロット添字tests.rs"]
-mod フレームスロット添字tests;
-
 use super::進行中フレーム数;
 
 #[derive(Clone, Copy)]

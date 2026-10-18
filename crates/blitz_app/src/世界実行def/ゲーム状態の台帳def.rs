@@ -21,9 +21,6 @@ mod 供給値;
 mod 前と現在の確定値def;
 #[path = "ゲーム状態の台帳def/描画への供給.rs"]
 mod 描画への供給;
-#[cfg(test)]
-#[path = "ゲーム状態の台帳def/描画への供給tests.rs"]
-mod 描画への供給tests;
 
 use blitz_math::大域ワールド位置;
 use blitz_render::フレーム描画入力def::{動く個体の大域の位置と向きの指定, 読込時の向きから天頂軸まわりに回す角};

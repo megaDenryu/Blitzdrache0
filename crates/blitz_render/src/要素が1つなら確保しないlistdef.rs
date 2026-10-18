@@ -74,7 +74,3 @@ impl<T> FromIterator<T> for 要素が1つなら確保しないList<T> {
         並び
     }
 }
-
-#[cfg(test)]
-#[path = "要素が1つなら確保しないlistdef/要素が1つなら確保しないlisttests.rs"]
-mod 要素が1つなら確保しないlisttests;

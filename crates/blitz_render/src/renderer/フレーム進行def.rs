@@ -8,7 +8,7 @@
 #[path = "フレーム進行def/create.rs"]
 mod create;
 #[path = "フレーム進行def/フレームスロット巡回def.rs"]
-mod フレームスロット巡回def;
+pub(crate) mod フレームスロット巡回def;
 
 use ash::vk;
 

@@ -7,12 +7,6 @@
 
 #[path = "基準の表のファイルdef/基準の表の読み取りdef.rs"]
 mod 基準の表の読み取りdef;
-#[cfg(test)]
-#[path = "基準の表のファイルdef/書式の破れtests.rs"]
-mod 書式の破れtests;
-#[cfg(test)]
-#[path = "基準の表のファイルdef/読み書きtests.rs"]
-mod 読み書きtests;
 use blitz_file::絶対ファイルパス;
 use 基準の表の読み取りdef::基準の表の読み取り;
 
@@ -28,10 +22,10 @@ const 入口の行の見出し語: &str = "入口 ";
 const ファイルの行の見出し語: &str = "ファイル ";
 const 報告の行の見出し語: &str = "報告 ";
 
-pub(super) struct 基準の表のファイル(絶対ファイルパス);
+pub(crate) struct 基準の表のファイル(絶対ファイルパス);
 
 impl 基準の表のファイル {
-    pub(super) fn ラベルから指す(置き場: &照合置き場, ラベル: &基準のラベル) -> Self {
+    pub(crate) fn ラベルから指す(置き場: &照合置き場, ラベル: &基準のラベル) -> Self {
         Self(置き場.基準の表のパス(ラベル))
     }
 
@@ -39,7 +33,7 @@ impl 基準の表のファイル {
         self.0.to_string()
     }
 
-    pub(super) fn try_書く(&self, 表: &基準Map) -> Result<(), 描画の出力の照合Error> {
+    pub(crate) fn try_書く(&self, 表: &基準Map) -> Result<(), 描画の出力の照合Error> {
         let mut 本文 = format!("{書式の宣言}\n");
         for (入口, 出力) in 表.入口を並べる() {
             本文.push_str(&format!("{入口の行の見出し語}{入口}\n"));
@@ -55,7 +49,7 @@ impl 基準の表のファイル {
             .map_err(|誤り| 描画の出力の照合Error::表を書けなかった { パス: self.0.clone(), 誤り })
     }
 
-    pub(super) fn try_読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
+    pub(crate) fn try_読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
         let 本文 = self.0.try_文字列として読む().map_err(|誤り| 描画の出力の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
         基準の表の読み取り::fromファイル(&self.0).try_本文を読む(&本文)
     }

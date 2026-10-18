@@ -47,7 +47,7 @@ mod 線分の問い合わせtests;
 mod 遠景地形の安定id;
 #[cfg(test)]
 #[path = "高さ場/高さ場tests.rs"]
-pub(crate) mod 高さ場tests;
+mod 高さ場tests;
 #[path = "高さ場/高さ場のカプセルの掃引.rs"]
 mod 高さ場のカプセルの掃引;
 #[path = "高さ場/高さ場の升目の四隅の供給元.rs"]

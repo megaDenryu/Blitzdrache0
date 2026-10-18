@@ -17,7 +17,7 @@ mod シーンビューの3dの絵の判定def;
 #[path = "シーンビューdef/シーンビューのイベントdef.rs"]
 mod シーンビューのイベントdef;
 #[path = "シーンビューdef/シーンビューのカメラdef.rs"]
-mod シーンビューのカメラdef;
+pub(crate) mod シーンビューのカメラdef;
 #[path = "シーンビューdef/シーンビューの描画資源def.rs"]
 mod シーンビューの描画資源def;
 #[path = "シーンビューdef/シーンビューの直近の描き先def.rs"]

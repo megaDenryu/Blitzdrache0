@@ -1,4 +1,4 @@
-//! 本番で有効な行の選別。行番号を維持して試験専用の項目を空行へ写す。
+//! 本番で有効な行の選別。行番号を維持してテスト専用の項目を空行へ写す。
 //! 条件を解釈できないファイルは欠落にし、条件付きの関係を宣言として採用しない。
 
 use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
@@ -18,7 +18,7 @@ pub fn 本番の行を選ぶ(パス: &Path, 原文: &str) -> (Vec<String>, Vec<�
                 break;
             } else if 空白なし == "#[cfg(test)]" {
                 let 開始 = 添字;
-                let Some(終端) = 試験項目の終端(&行一覧, 添字 + 1) else {
+                let Some(終端) = テスト項目の終端(&行一覧, 添字 + 1) else {
                     return 条件を読めない(パス, 行一覧, 添字);
                 };
                 添字 = 終端;
@@ -41,7 +41,7 @@ fn 条件を読めない(パス: &Path, mut 行一覧: Vec<String>, 添字: usiz
 }
 
 // 同じ行の次の本番項目まで捨てないよう、最初の終端より後ろにコードが無いことも確かめる。
-fn 試験項目の終端(行一覧: &[String], mut 添字: usize) -> Option<usize> {
+fn テスト項目の終端(行一覧: &[String], mut 添字: usize) -> Option<usize> {
     while let Some(行) = 行一覧.get(添字) {
         let 行 = 行.trim();
         if 行.is_empty() || (行.starts_with("#[") && 行.ends_with(']')) {

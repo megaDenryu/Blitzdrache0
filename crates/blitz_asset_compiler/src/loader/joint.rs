@@ -24,19 +24,6 @@ mod 部品のファイルdef;
 #[path = "joint/部品カタログの読み込み係def.rs"]
 mod 部品カタログの読み込み係def;
 
-#[cfg(test)]
-#[path = "joint/宣言test準備.rs"]
-mod 宣言test準備;
-#[cfg(test)]
-#[path = "joint/接合点tests.rs"]
-mod 接合点tests;
-#[cfg(test)]
-#[path = "joint/接合点の宣言の棄却tests.rs"]
-mod 接合点の宣言の棄却tests;
-#[cfg(test)]
-#[path = "joint/接合面の読み取りの棄却tests.rs"]
-mod 接合面の読み取りの棄却tests;
-
 use blitz_assembly::接合点;
 use serde_json::Value;
 

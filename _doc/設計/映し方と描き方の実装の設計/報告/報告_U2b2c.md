@@ -5,7 +5,7 @@
 - 4ddf884e 段階1(読み戻し)
   - `crates/blitz_render/src/error/フレーム入力不一致error.rs`: 選択肢 `簡単な描き方の視点で提示画像以外を読み戻す` を足した
   - `crates/blitz_render/src/vulkan/readback/target.rs`: `読み戻し対象::check描き方で読み戻せるか(描き方Kind)` を足した
-  - `crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs`: 試験を1本足した
+  - https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs: 試験を1本足した
   - `crates/blitz_render/src/renderer/一フレームの描画/読み戻しの入口.rs`: 描く前に、メインのウインドウ(入力の順番0)の先頭の視点の描き方で確かめる
   - `crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/読み戻しの工程.rs`: 簡単な描き方の視点で提示画像以外が届いたら、積まずに返すのでなく panic(不変条件の破れ)にした。`転送元を選ぶ` は Option を返さない
 - d1c378d1 段階2(描き直す視点)

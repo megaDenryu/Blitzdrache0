@@ -2,12 +2,12 @@
 //! 動かした今のTransformは、毎回つかんだ時点のTransformへつかんでからの移りを当てて求める。移りを積み重ねないため、Esc で元へ戻せ、丸めが溜まらない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の5・6。
 
-use blitz_chunk_editing_core::選んでいる配置情報のTransform;
+use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 選んでいる配置情報のTransform, 配置情報のコマンドの生成Error};
 use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, ギズモのつかみ, ギズモの取っ手, ギズモの図形, 視線の光線};
 use blitz_editor_view::シーンビューの番号;
 
 /// ギズモのドラッグとは、つかんだシーンビューの番号と、ギズモのつかみと、つかんだ時点のTransformと、動かした今のTransformの組のことである。
-pub(super) struct ギズモのドラッグ {
+pub(crate) struct ギズモのドラッグ {
     番号: シーンビューの番号,
     つかみ: ギズモのつかみ,
     元: 選んでいる配置情報のTransform,
@@ -16,7 +16,7 @@ pub(super) struct ギズモのドラッグ {
 
 impl ギズモのドラッグ {
     /// つかんだシーンビューと取っ手と、その時点の図形とつかんだときの光線とTransformから作る。つかんだ光線が軸の直線か輪の面と平行に近く、つかみの基準が決まらなければ無い。
-    pub(super) fn try_new(番号: シーンビューの番号, 取っ手: ギズモの取っ手, 図形: &ギズモの図形, つかんだ光線: &視線の光線, transform: 選んでいる配置情報のTransform) -> Option<Self> {
+    pub(crate) fn try_new(番号: シーンビューの番号, 取っ手: ギズモの取っ手, 図形: &ギズモの図形, つかんだ光線: &視線の光線, transform: 選んでいる配置情報のTransform) -> Option<Self> {
         Some(Self {
             番号,
             つかみ: ギズモのつかみ::try_new(取っ手, 図形, つかんだ光線)?,
@@ -41,17 +41,20 @@ impl ギズモのドラッグ {
     }
 
     /// 動かした今のTransformを置き換えたドラッグ。
-    pub(super) fn with今のtransform(self, 今: 選んでいる配置情報のTransform) -> Self {
+    pub(crate) fn with今のtransform(self, 今: 選んでいる配置情報のTransform) -> Self {
         Self { 今, ..self }
     }
 
     /// 今のカーソルの光線へ、つかんだ時点のTransformから移りを当てて求めた動かした先。移りが決まらないか、型が取っ手を持たなければ無い。
-    pub(super) fn try_動かした先(&self, 光線: &視線の光線) -> Option<選んでいる配置情報のTransform> {
+    pub(crate) fn try_動かした先(&self, 光線: &視線の光線) -> Option<選んでいる配置情報のTransform> {
         self.元.applyギズモの移り(&self.つかみ.calc移り(光線)?)
     }
 
-    /// つかんだ時点から動かしていれば、動かした今のTransform。動かしていなければ無い。
-    pub(super) fn into動かした先(self) -> Option<選んでいる配置情報のTransform> {
-        (self.今 != self.元).then_some(self.今)
+    // つかんだ時点から動かしていれば、今のTransformへ置き換えるコマンドを1つ作る。動かしていなければ無く、作れなければ配置情報の型付きエラーを返す。
+    pub(crate) fn try_into置き換えるコマンド(self, ファイル: &世界のファイル) -> Result<Option<世界のファイルCommand>, 配置情報のコマンドの生成Error> {
+        if self.今 == self.元 {
+            return Ok(None);
+        }
+        self.今.try_transformを置き換えるコマンドを作る(ファイル).map(Some)
     }
 }

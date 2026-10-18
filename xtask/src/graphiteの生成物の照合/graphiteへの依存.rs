@@ -9,7 +9,7 @@
 const 依存の名前: &str = "graphite";
 
 /// 本文のどこかで graphite へ依存しているか。
-pub(super) fn graphiteに依存するか(本文: &str) -> bool {
+pub(crate) fn graphiteに依存するか(本文: &str) -> bool {
     let mut 節 = 節Kind::依存の節でない;
     for 行 in 本文.lines().map(str::trim) {
         if 行.is_empty() || 行.starts_with('#') {
@@ -66,38 +66,4 @@ impl 節Kind {
 fn パッケージ名としてgraphiteを名乗るか(値: &str) -> bool {
     let 空白を除いた値: String = 値.chars().filter(|文字| !文字.is_whitespace()).collect();
     空白を除いた値.contains(&format!("package=\"{依存の名前}\""))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::graphiteに依存するか;
-
-    #[test]
-    fn graphiteへの依存の書き方を全部見分ける() {
-        for 本文 in [
-            "[dependencies]\ngraphite = { workspace = true }\n",
-            "[dependencies]\n  graphite= { git = \"https://github.com/megaDenryu/Graphite\" }\n",
-            "[dependencies]\ngraphite.workspace = true\n",
-            "[dev-dependencies]\ngraphite = \"0.1\"\n",
-            "[target.'cfg(windows)'.dependencies]\ngraphite = { workspace = true }\n",
-            "[dependencies]\n型付きのグラフ = { package = \"graphite\", workspace = true }\n",
-            "[dependencies.graphite]\nworkspace = true\n",
-            "[dependencies.型付きのグラフ]\npackage = \"graphite\"\nworkspace = true\n",
-        ] {
-            assert!(graphiteに依存するか(本文), "graphiteへの依存を見分けなかった: {本文}");
-        }
-    }
-
-    #[test]
-    fn graphiteでない依存と注釈と依存の節の外は拾わない() {
-        for 本文 in [
-            "[dependencies]\ngraphite-cli = \"1\"\n",
-            "[dependencies]\n# graphite = 注釈\n",
-            "[dependencies]\nthiserror = { workspace = true }\n",
-            "[package]\nname = \"graphite\"\n",
-            "[dependencies.型付きのグラフ]\npackage = \"graphite-cli\"\n",
-        ] {
-            assert!(!graphiteに依存するか(本文), "graphiteへの依存でない本文を依存と見分けた: {本文}");
-        }
-    }
 }

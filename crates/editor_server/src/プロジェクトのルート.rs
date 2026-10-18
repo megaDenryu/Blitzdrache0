@@ -51,27 +51,3 @@ pub fn try_プロジェクトルートを解決する(引数一覧: &[String], �
         None => Ok(プロジェクトルート::new(既定ルート.ディレクトリ().clone())),
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    fn 既定ルート() -> リポジトリルート {
-        リポジトリルート::new(絶対ディレクトリパス::try_from起動引数("既定のリポジトリ").unwrap())
-    }
-
-    #[test]
-    fn 指定が無ければ既定ルートを使う() {
-        let 既定 = 既定ルート();
-        let 解決結果 = try_プロジェクトルートを解決する(&[], &既定).unwrap();
-        assert_eq!(解決結果.ディレクトリ(), 既定.ディレクトリ());
-    }
-
-    #[test]
-    fn プロジェクトフラグの次の引数を使う() {
-        let 引数一覧 = vec!["--project".to_string(), "ゲーム".to_string()];
-        let 解決結果 = try_プロジェクトルートを解決する(&引数一覧, &既定ルート()).unwrap();
-        assert_eq!(解決結果.ディレクトリ(), &絶対ディレクトリパス::try_from起動引数("ゲーム").unwrap());
-    }
-}

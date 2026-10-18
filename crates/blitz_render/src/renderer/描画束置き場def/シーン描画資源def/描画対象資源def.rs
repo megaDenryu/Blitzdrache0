@@ -35,20 +35,14 @@ mod スロット別材質id;
 mod フレームごとの書き込み;
 #[path = "描画対象資源def/共有の単一の列.rs"]
 mod 共有の単一の列;
-#[cfg(test)]
-#[path = "描画対象資源def/共有の単一の列tests.rs"]
-mod 共有の単一の列tests;
 #[path = "描画対象資源def/可視id列の内容検査.rs"]
 mod 可視id列の内容検査;
-#[cfg(test)]
-#[path = "描画対象資源def/可視id列の内容検査tests.rs"]
-mod 可視id列の内容検査tests;
 #[path = "描画対象資源def/可視id列の出どころ.rs"]
 mod 可視id列の出どころ;
 #[path = "描画対象資源def/描画対象の境界球def.rs"]
 mod 描画対象の境界球def;
 #[path = "描画対象資源def/書き換える頂点の最新の内容def.rs"]
-mod 書き換える頂点の最新の内容def;
+pub(crate) mod 書き換える頂点の最新の内容def;
 #[path = "描画対象資源def/段別ジオメトリdef.rs"]
 mod 段別ジオメトリdef;
 #[path = "描画対象資源def/毎フレーム書き換える段別ジオメトリdef.rs"]

@@ -87,25 +87,3 @@ impl シーンビュー4つのフレームの観測結果<'_> {
         .concat()
     }
 }
-
-#[cfg(test)]
-#[path = "観測ごとの判定def/完全な描き方の視点の比べtests.rs"]
-mod 完全な描き方の視点の比べtests;
-#[cfg(test)]
-#[path = "観測ごとの判定def/完全な描き方を4つ並べたフレームtest準備.rs"]
-pub(super) mod 完全な描き方を4つ並べたフレームtest準備;
-#[cfg(test)]
-#[path = "観測ごとの判定def/完全な描き方を4つ並べたフレームの判定tests.rs"]
-mod 完全な描き方を4つ並べたフレームの判定tests;
-#[cfg(test)]
-#[path = "観測ごとの判定def/既定へ戻した後の判定tests.rs"]
-mod 既定へ戻した後の判定tests;
-#[cfg(test)]
-#[path = "観測ごとの判定def/欠陥のあるフレームの判定tests.rs"]
-mod 欠陥のあるフレームの判定tests;
-#[cfg(test)]
-#[path = "観測ごとの判定def/残しておいた絵の様子test準備.rs"]
-pub(super) mod 残しておいた絵の様子test準備;
-#[cfg(test)]
-#[path = "観測ごとの判定def/観測ごとの判定tests.rs"]
-mod 観測ごとの判定tests;

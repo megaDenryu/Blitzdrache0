@@ -10,11 +10,11 @@
 #[path = "judgment/contour.rs"]
 mod contour;
 #[path = "judgment/gap.rs"]
-mod gap;
+pub(crate) mod gap;
 #[path = "judgment/光のにじみの占有範囲.rs"]
-mod 光のにじみの占有範囲;
+pub(crate) mod 光のにじみの占有範囲;
 #[path = "judgment/光のにじみの発生源.rs"]
-mod 光のにじみの発生源;
+pub(crate) mod 光のにじみの発生源;
 #[path = "judgment/判定の名前の組み立て.rs"]
 mod 判定の名前の組み立て;
 #[path = "judgment/幾何の契約.rs"]
@@ -30,16 +30,13 @@ mod 散布の幾何;
 #[path = "judgment/散布の画素の区分def.rs"]
 mod 散布の画素の区分def;
 #[path = "judgment/画像の対.rs"]
-mod 画像の対;
+pub(crate) mod 画像の対;
 #[path = "judgment/画素の位置def.rs"]
 mod 画素の位置def;
 #[path = "judgment/画素の区分def.rs"]
 mod 画素の区分def;
 #[path = "judgment/色の差.rs"]
-mod 色の差;
-#[cfg(test)]
-#[path = "judgment/隙間tests.rs"]
-mod 隙間tests;
+pub(crate) mod 色の差;
 
 use crate::verify::遠景の検収のパス;
 

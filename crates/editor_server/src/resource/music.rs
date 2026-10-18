@@ -36,9 +36,6 @@ mod パターンの識別子;
 mod 値の範囲;
 #[path = "music/既定のコード進行def.rs"]
 mod 既定のコード進行def;
-#[cfg(test)]
-#[path = "music/既定のコード進行tests.rs"]
-mod 既定のコード進行tests;
 #[path = "music/楽曲の識別子.rs"]
 mod 楽曲の識別子;
 #[path = "music/進行の名簿.rs"]

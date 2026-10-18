@@ -20,30 +20,3 @@ pub fn calcハンマーズリー標本(添字: u32, 標本数: u32) -> [f64; 2] 
 fn 基数二の逆順(添字: u32) -> f64 {
     f64::from(添字.reverse_bits()) * 二の三十二乗の逆数
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::calcハンマーズリー標本;
-
-    #[test]
-    fn 先頭の標本は原点である() {
-        assert_eq!(calcハンマーズリー標本(0, 8), [0.0, 0.0]);
-    }
-
-    #[test]
-    fn 第二成分はビットの逆順である() {
-        assert_eq!(calcハンマーズリー標本(1, 8)[1], 0.5);
-        assert_eq!(calcハンマーズリー標本(2, 8)[1], 0.25);
-        assert_eq!(calcハンマーズリー標本(3, 8)[1], 0.75);
-    }
-
-    #[test]
-    fn 全標本が単位正方形に収まる() {
-        for 添字 in 0..256 {
-            let [第一, 第二] = calcハンマーズリー標本(添字, 256);
-            assert!((0.0..1.0).contains(&第一));
-            assert!((0.0..1.0).contains(&第二));
-        }
-    }
-}

@@ -29,30 +29,30 @@ pub(super) const 焼き方の指定の欄: &str = "bake_options";
 pub(super) const チャンクの欄: &str = "chunk";
 
 /// テキスト1枚が表す台帳の中身。解析が返し、生成台帳がそのまま自分の中身として受け取る。
-pub(super) struct 台帳のテキストが表す中身 {
-    pub(super) 見出し: 生成台帳の見出し,
-    pub(super) チャンクごとの内容ハッシュ: BTreeMap<チャンク座標, 内容ハッシュ>,
+pub(crate) struct 台帳のテキストが表す中身 {
+    pub(crate) 見出し: 生成台帳の見出し,
+    pub(crate) チャンクごとの内容ハッシュ: BTreeMap<チャンク座標, 内容ハッシュ>,
 }
 
 #[repr(transparent)]
-pub(super) struct 生成台帳の本文(String);
+pub(crate) struct 生成台帳の本文(String);
 
 impl 生成台帳の本文 {
-    pub(super) fn 組み立てる(見出し: 生成台帳の見出し, チャンクごとの内容ハッシュ: &BTreeMap<チャンク座標, 内容ハッシュ>) -> Self {
+    pub(crate) fn 組み立てる(見出し: 生成台帳の見出し, チャンクごとの内容ハッシュ: &BTreeMap<チャンク座標, 内容ハッシュ>) -> Self {
         Self(build::台帳のテキストを組み立てる(見出し, チャンクごとの内容ハッシュ))
     }
 
     /// ファイルから読んだ文字列を本文として受け取る。形式の検査は`try_解析する`が行うため、ここでは形を問わない。
-    pub(super) fn from読み取った文字列(文字列: String) -> Self {
+    pub(crate) fn from読み取った文字列(文字列: String) -> Self {
         Self(文字列)
     }
 
-    pub(super) fn try_解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {
+    pub(crate) fn try_解析する(&self) -> Result<台帳のテキストが表す中身, 生成台帳の読み書きError> {
         parse::try_台帳のテキストを解析する(&self.0)
     }
 
     /// 書き出す側だけが文字列へ戻す。ファイルへ書く1箇所のための口である。
-    pub(super) fn 文字列(&self) -> &str {
+    pub(crate) fn 文字列(&self) -> &str {
         &self.0
     }
 }

@@ -15,12 +15,6 @@ mod 剛体どうしの行;
 mod 剛体どうしの速度段階;
 #[path = "pipeline/剛体の接触の工程def.rs"]
 mod 剛体の接触の工程def;
-#[cfg(test)]
-#[path = "pipeline/受理の破れの数えdef.rs"]
-mod 受理の破れの数えdef;
-#[cfg(test)]
-#[path = "pipeline/受理の破れの読み取りdef.rs"]
-mod 受理の破れの読み取りdef;
 #[path = "pipeline/履歴の引き継ぎ.rs"]
 mod 履歴の引き継ぎ;
 #[path = "pipeline/接触の品質と時間の構成値def.rs"]
@@ -35,9 +29,6 @@ mod 接触の解法ソルバーdef;
 mod 接触履歴の保持def;
 #[path = "pipeline/最初の細分の衝撃.rs"]
 mod 最初の細分の衝撃;
-#[cfg(test)]
-#[path = "pipeline/段階a3.rs"]
-mod 段階a3;
 #[path = "pipeline/物理刻みの工程.rs"]
 mod 物理刻みの工程;
 #[path = "pipeline/細分の予測.rs"]
@@ -64,65 +55,20 @@ mod island_wake_tests;
 #[path = "pipeline/side_by_side_fixture.rs"]
 mod side_by_side_fixture;
 #[cfg(test)]
-#[path = "pipeline/side_by_side_rest_record.rs"]
-mod side_by_side_rest_record;
-#[cfg(test)]
 #[path = "pipeline/side_by_side_rest_tests.rs"]
 mod side_by_side_rest_tests;
-#[cfg(test)]
-#[path = "pipeline/stacked_slope_cone_record.rs"]
-mod stacked_slope_cone_record;
-#[cfg(test)]
-#[path = "pipeline/stacked_slope_record.rs"]
-mod stacked_slope_record;
-#[cfg(test)]
-#[path = "pipeline/tower_eigen_distribution_record.rs"]
-mod tower_eigen_distribution_record;
-#[cfg(test)]
-#[path = "pipeline/tower_fixture.rs"]
-mod tower_fixture;
-#[cfg(test)]
-#[path = "pipeline/tower_gap_record.rs"]
-mod tower_gap_record;
 #[cfg(test)]
 #[path = "pipeline/tower_invariance_tests.rs"]
 mod tower_invariance_tests;
 #[cfg(test)]
-#[path = "pipeline/tower_manifold_size_record.rs"]
-mod tower_manifold_size_record;
-#[cfg(test)]
-#[path = "pipeline/tower_margin_point_record.rs"]
-mod tower_margin_point_record;
-#[cfg(test)]
-#[path = "pipeline/tower_rest_condition_record.rs"]
-mod tower_rest_condition_record;
-#[cfg(test)]
-#[path = "pipeline/tower_rest_probe.rs"]
-mod tower_rest_probe;
-#[cfg(test)]
 #[path = "pipeline/tower_rest_tests.rs"]
 mod tower_rest_tests;
-#[cfg(test)]
-#[path = "pipeline/tower_row_admission_record.rs"]
-mod tower_row_admission_record;
-#[cfg(test)]
-#[path = "pipeline/tower_run_tally.rs"]
-mod tower_run_tally;
 #[cfg(test)]
 #[path = "pipeline/tower_standing_tests.rs"]
 mod tower_standing_tests;
 #[cfg(test)]
-#[path = "pipeline/tower_substep_count_tests.rs"]
-mod tower_substep_count_tests;
-#[cfg(test)]
 #[path = "pipeline/transition_discard_tests.rs"]
 mod transition_discard_tests;
-#[cfg(test)]
-#[path = "pipeline/transition_history_probe.rs"]
-mod transition_history_probe;
-#[cfg(test)]
-#[path = "pipeline/休止の時間の不変性tests.rs"]
-mod 休止の時間の不変性tests;
 #[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱tests.rs"]
 mod 坂の上の二段の箱tests;
@@ -133,26 +79,8 @@ mod 坂の上の二段の箱test準備;
 #[path = "pipeline/坂の上の二段の箱の幾何def.rs"]
 mod 坂の上の二段の箱の幾何def;
 #[cfg(test)]
-#[path = "pipeline/坂の上の二段の箱の計器.rs"]
-mod 坂の上の二段の箱の計器;
-#[cfg(test)]
 #[path = "pipeline/基準原点の選択tests.rs"]
 mod 基準原点の選択tests;
-#[cfg(test)]
-#[path = "pipeline/接触の対の乗数の集計def.rs"]
-mod 接触の対の乗数の集計def;
-#[cfg(test)]
-#[path = "pipeline/接触の工程tests.rs"]
-mod 接触の工程tests;
-#[cfg(test)]
-#[path = "pipeline/接触の工程test準備.rs"]
-mod 接触の工程test準備;
-#[cfg(test)]
-#[path = "pipeline/接触の試験のパイプラインの場面.rs"]
-mod 接触の試験のパイプラインの場面;
-#[cfg(test)]
-#[path = "pipeline/細分の衝撃tests.rs"]
-mod 細分の衝撃tests;
 
 pub use 剛体の接触の工程def::剛体の接触の一刻みの工程;
 pub use 接触の品質と時間の構成値def::接触の品質と時間の構成値;

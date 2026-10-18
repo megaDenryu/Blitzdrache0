@@ -25,7 +25,5 @@ mod 契約の破れtests;
 mod 残差と受理の許容差def;
 
 pub use material::混合連立方程式の受理の材料;
-#[cfg(test)]
-pub use result::受理の契約を破った理由;
 pub use result::混合連立方程式の受理の結果;
 pub use 残差と受理の許容差def::残差と受理の許容差;

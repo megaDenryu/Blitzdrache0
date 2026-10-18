@@ -18,24 +18,21 @@ mod key;
 #[path = "パイプライン台帳/layouts.rs"]
 mod layouts;
 #[path = "パイプライン台帳/reload.rs"]
-mod reload;
+pub(crate) mod reload;
 #[path = "パイプライン台帳/supplier.rs"]
-mod supplier;
+pub(crate) mod supplier;
 #[path = "パイプライン台帳/キーの組み立て.rs"]
 mod キーの組み立て;
 #[path = "パイプライン台帳/デバイスパイプライン供給元.rs"]
 mod デバイスパイプライン供給元;
 #[path = "パイプライン台帳/パイプライン記載表def.rs"]
-mod パイプライン記載表def;
+pub(crate) mod パイプライン記載表def;
 #[path = "パイプライン台帳/必要なキー.rs"]
 mod 必要なキー;
 #[path = "パイプライン台帳/描画先の一意化def.rs"]
 mod 描画先の一意化def;
 #[path = "パイプライン台帳/照明束縛レイアウトdef.rs"]
 mod 照明束縛レイアウトdef;
-#[cfg(test)]
-#[path = "パイプライン台帳/表tests.rs"]
-mod 表tests;
 #[path = "パイプライン台帳/表の構築.rs"]
 mod 表の構築;
 

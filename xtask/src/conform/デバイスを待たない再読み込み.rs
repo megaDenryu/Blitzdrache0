@@ -16,12 +16,12 @@ use super::error::規約検査Error;
 use super::violation::違反;
 
 /// 検査するファイルと、そのうちの見る範囲。
-struct 検査の対象 {
-    ファイル: &'static str,
-    範囲: 検査の範囲,
+pub(crate) struct 検査の対象 {
+    pub(crate) ファイル: &'static str,
+    pub(crate) 範囲: 検査の範囲,
 }
 
-enum 検査の範囲 {
+pub(crate) enum 検査の範囲 {
     ファイル全体,
     関数の本体(&'static str), // 関数の宣言の行に現れる`fn 名前(`の名前
 }
@@ -50,7 +50,7 @@ pub fn try_シーン差し替えのgpu全作業完了待ちを検査する(読�
 }
 
 impl 検査の対象 {
-    fn 検査する(&self, 内容: &str) -> Vec<違反> {
+    pub(crate) fn 検査する(&self, 内容: &str) -> Vec<違反> {
         let パス = PathBuf::from(self.ファイル);
         let 行一覧: Vec<(usize, &str)> = 内容.lines().enumerate().collect();
         let 見る行一覧 = match self.範囲 {
@@ -94,7 +94,3 @@ fn 待ちを呼んでいる行の違反一覧(パス: &Path, 行一覧: &[(usize
     }
     違反一覧
 }
-
-#[cfg(test)]
-#[path = "デバイスを待たない再読み込み/デバイスを待たない再読み込みtests.rs"]
-mod デバイスを待たない再読み込みtests;

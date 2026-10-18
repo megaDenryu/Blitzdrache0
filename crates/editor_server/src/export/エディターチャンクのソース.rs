@@ -19,12 +19,6 @@ mod coordinates;
 mod placement;
 #[path = "エディターチャンクのソース/scatter.rs"]
 mod scatter;
-#[cfg(test)]
-#[path = "エディターチャンクのソース/エディターチャンクのソースtests.rs"]
-mod エディターチャンクのソースtests;
-#[cfg(test)]
-#[path = "エディターチャンクのソース/散布tests.rs"]
-mod 散布tests;
 
 /// 書き出す形式版。読み手はblitz_asset_compilerの`エディターチャンク/source.rs`にあり、
 /// 両者の版が食い違うと焼きが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。

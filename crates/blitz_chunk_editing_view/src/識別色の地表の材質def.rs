@@ -31,7 +31,3 @@ pub(crate) fn try_焼きの重み格子へ写す(重み: &地表材質の重み)
 #[path = "識別色の地表の材質def/重みの画像の画素列def.rs"]
 mod 重みの画像の画素列def;
 pub(crate) use 重みの画像の画素列def::重みの画像の画素列;
-
-#[cfg(test)]
-#[path = "識別色の地表の材質def/識別色の地表の材質tests.rs"]
-mod 識別色の地表の材質tests;

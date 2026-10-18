@@ -8,7 +8,7 @@
 use crate::設計概念の識別用情報;
 
 use super::super::evidence::{反例, 未決定の理由, 検証の方式, 検証結果, 証拠};
-use super::super::proposition::{命題, 非空の命題List, 非空の命題Listの生成Error};
+use super::super::proposition::{命題, 非空の命題List};
 use super::super::verifier::命題の検証器;
 use super::super::原子命題def::項;
 use super::結論を導くためのルール;
@@ -56,12 +56,6 @@ fn 未決定の理由の説明(結果: &検証結果) -> String {
         panic!("前提を証明できない結論を導くためのルールは、結論を導くためのルールの前提を証明できない の未決定で答えなければならない: {}", 結果.表記());
     };
     説明.clone()
-}
-
-#[test]
-fn 前提が0件の結論を導くためのルールは組めない() {
-    assert_eq!(非空の命題List::try_new(Vec::new()), Err(非空の命題Listの生成Error::並びが空である));
-    assert_eq!(前提が1件のルール(命題::from試験の旅行者がmentityを持つ()).前提一覧.件数(), 1);
 }
 
 #[test]

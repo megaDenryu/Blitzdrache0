@@ -16,23 +16,14 @@ mod 局所可視性の引数tests;
 #[path = "cli/布の参照比較の引数tests.rs"]
 mod 布の参照比較の引数tests;
 #[cfg(test)]
-#[path = "cli/既定と渡した置き場tests.rs"]
-mod 既定と渡した置き場tests;
-#[cfg(test)]
 #[path = "cli/時刻の引数tests.rs"]
 mod 時刻の引数tests;
-#[cfg(test)]
-#[path = "cli/調整可能な量tests.rs"]
-mod 調整可能な量tests;
 #[cfg(test)]
 #[path = "cli/起動引数tests.rs"]
 mod 起動引数tests;
 #[cfg(test)]
 #[path = "cli/起動要求tests.rs"]
 mod 起動要求tests;
-#[cfg(test)]
-#[path = "cli/遊ぶゲームの指定tests.rs"]
-mod 遊ぶゲームの指定tests;
 #[cfg(test)]
 #[path = "cli/遠景の影のフラグtests.rs"]
 mod 遠景の影のフラグtests;
@@ -46,9 +37,6 @@ mod parse;
 mod types;
 #[path = "cli/xpbd並列方式の計測の要求.rs"]
 mod xpbd並列方式の計測の要求;
-#[cfg(test)]
-#[path = "cli/xpbd並列方式の計測の要求tests.rs"]
-mod xpbd並列方式の計測の要求tests;
 #[path = "cli/アニメーションのブレンド係数def.rs"]
 mod アニメーションのブレンド係数def;
 #[path = "cli/ゲーム操作の出どころdef.rs"]

@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 /// 置き換え後の表記とは、置き換えたフォルダが何であったかを示す、実行ファイルに残る短い表記の種類のことである。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum 置き換え後の表記 {
+pub(crate) enum 置き換え後の表記 {
     利用者のフォルダ,
     Cargoのフォルダ,
     リポジトリの一つ上のフォルダ,
@@ -26,7 +26,7 @@ impl 置き換え後の表記 {
 
 /// パスの置き換えとは、ビルドした計算機の上のフォルダ1つと、それを置き換えた後の表記の組のことである。
 #[derive(Debug)]
-pub(super) struct パスの置き換え {
+pub(crate) struct パスの置き換え {
     元のフォルダ: PathBuf,
     置き換え後: 置き換え後の表記,
 }
@@ -36,18 +36,13 @@ impl パスの置き換え {
         Self { 元のフォルダ, 置き換え後 }
     }
 
-    #[cfg(test)]
-    pub(super) fn 置き換え後(&self) -> 置き換え後の表記 {
-        self.置き換え後
-    }
-
     /// この置き換えの元のフォルダが、外側の置き換えの元のフォルダと同じか、その下にあるか。
     pub(super) fn 元のフォルダが外側の元のフォルダの中にあるか(&self, 外側: &パスの置き換え) -> bool {
         self.元のフォルダ.starts_with(&外側.元のフォルダ)
     }
 
     /// rustc へ渡す指定 `--remap-path-prefix=<元のフォルダ>=<表記>`。
-    pub(super) fn rustcへ渡す指定(&self) -> String {
+    pub(crate) fn rustcへ渡す指定(&self) -> String {
         format!("--remap-path-prefix={}={}", self.元のフォルダ.display(), self.置き換え後.表記())
     }
 }

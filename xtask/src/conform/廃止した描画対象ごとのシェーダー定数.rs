@@ -32,7 +32,7 @@ pub fn try_全ファイルを検査する(読み手: &リポジトリの中の�
     Ok(違反一覧)
 }
 
-fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
+pub(crate) fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
     let mut 違反一覧 = Vec::new();
     for (行番号, 行) in 内容.lines().enumerate() {
         for 語 in 廃止語一覧 {
@@ -42,27 +42,4 @@ fn ファイル1つを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
         }
     }
     違反一覧
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 廃止した構造体名を書き戻した行を違反にする() {
-        let 違反一覧 = ファイル1つを検査する(Path::new("shaders/scene.slang"), "struct ObjectUniform\n");
-        assert_eq!(違反一覧.len(), 1);
-    }
-
-    #[test]
-    fn 単一個体の別名経路の型名を書き戻した行を違反にする() {
-        let 違反一覧 = ファイル1つを検査する(Path::new("crates/blitz_render/src/新規.rs"), "enum 個体変換の出どころ {\n");
-        assert_eq!(違反一覧.len(), 1);
-    }
-
-    #[test]
-    fn 現行の名前は違反にしない() {
-        let 違反一覧 = ファイル1つを検査する(Path::new("shaders/material_record.slang"), "struct MaterialRecord\n");
-        assert!(違反一覧.is_empty());
-    }
 }

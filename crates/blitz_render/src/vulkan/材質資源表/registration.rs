@@ -70,12 +70,6 @@ impl 材質登録簿 {
         self.束別.insert(位置, (束id, 保持));
     }
 
-    /// 束IDの並び。取り外しと戻しが並びを保つことの検査だけが読む。
-    #[cfg(test)]
-    pub(in crate::vulkan::材質資源表) fn 束idの並び(&self) -> Vec<描画束ID> {
-        self.束別.iter().map(|(束id, _)| *束id).collect()
-    }
-
     /// 名指した描画対象が毎フレーム書き換える地表の層の重みのテクスチャIDを、材質スロットの並び順に返す。
     /// 登録の無い束か、束に無い描画対象なら1件も返さない。
     pub(in crate::vulkan::材質資源表) fn 書き換える重みのテクスチャid一覧(&self, 対象: 描画束の中の対象) -> impl Iterator<Item = テクスチャID> + '_ {

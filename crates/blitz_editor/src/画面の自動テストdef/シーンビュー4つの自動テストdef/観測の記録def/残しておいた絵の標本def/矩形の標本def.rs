@@ -71,6 +71,3 @@ impl 読み戻した提示画像の観測<'_> {
 
 #[path = "矩形の標本def/標本の食い違いdef.rs"]
 mod 標本の食い違いdef;
-#[cfg(test)]
-#[path = "矩形の標本def/矩形の標本tests.rs"]
-mod 矩形の標本tests;

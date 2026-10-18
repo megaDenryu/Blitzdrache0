@@ -30,7 +30,7 @@ mod tolerance;
 #[path = "局所可視度/形の性質.rs"]
 mod 形の性質;
 #[path = "局所可視度/構図の一致の確認.rs"]
-mod 構図の一致の確認;
+pub(crate) mod 構図の一致の確認;
 #[path = "局所可視度/項の判定.rs"]
 mod 項の判定;
 #[path = "局所可視度/項の実行.rs"]

@@ -49,12 +49,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn 速度を逆質量で割ると衝撃になる() {
-        let 衝撃 = メートル毎秒::new(3.0) / 逆キログラム::try_new(0.5).unwrap();
-        assert_eq!(衝撃, ニュートン秒::new(6.0));
-    }
-
-    #[test]
     fn 乗数を刻み幅で割ると衝撃になる() {
         let 衝撃 = キログラムメートル::new(2.0) / 秒::new(0.25);
         assert_eq!(衝撃, ニュートン秒::new(8.0));

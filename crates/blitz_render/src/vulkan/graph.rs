@@ -31,13 +31,13 @@ mod クリア指定def;
 #[path = "graph/バッファの登録簿.rs"]
 mod バッファの登録簿;
 #[path = "graph/バッファバリアの導出.rs"]
-mod バッファバリアの導出;
+pub(crate) mod バッファバリアの導出;
 #[path = "graph/バッファ状態.rs"]
-mod バッファ状態;
+pub(crate) mod バッファ状態;
 #[path = "graph/バッファ用途列.rs"]
 mod バッファ用途列;
 #[path = "graph/バリアの導出.rs"]
-mod バリアの導出;
+pub(crate) mod バリアの導出;
 #[path = "graph/バリア発行器.rs"]
 mod バリア発行器;
 #[path = "graph/パスの区切りdef.rs"]
@@ -64,8 +64,6 @@ pub(crate) use カラー添付列def::カラー添付列;
 pub(crate) use クリア指定def::クリア指定;
 #[cfg(test)]
 pub(crate) use バリアの導出::{バリアを導出する, 地点別バリア, 画像バリア記述, 配置切り替え位置};
-#[cfg(test)]
-pub(crate) use パスの区切りdef::パスの区切り;
 pub(crate) use パスの区切りdef::区切りを持つパスの名前;
 pub use パスの名前listdef::パスの名前List;
 pub(crate) use 初期状態::{

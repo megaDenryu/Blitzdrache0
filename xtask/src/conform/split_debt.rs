@@ -29,27 +29,3 @@ pub fn 台帳の陳腐化を検査する(パス: &Path, 未是正既知: bool, �
     }
     Vec::new()
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 台帳が空なのでどのファイルも既知の未是正ではない() {
-        assert!(!既知の未是正ファイルか(Path::new("crates/blitz_render/src/renderer/draw.rs")));
-        assert!(!既知の未是正ファイルか(Path::new(r"crates\blitz_render\src\renderer\draw.rs")));
-    }
-
-    #[test]
-    fn 区切り文字が逆斜線でも斜線表記へ揃う() {
-        assert_eq!(台帳の表記へ揃える(Path::new(r"crates\blitz_render\src\renderer\draw.rs")), "crates/blitz_render/src/renderer/draw.rs");
-    }
-
-    #[test]
-    fn 是正済みなのに台帳に残っていたら違反にする() {
-        assert_eq!(台帳の陳腐化を検査する(Path::new("a.rs"), true, false).len(), 1);
-        assert!(台帳の陳腐化を検査する(Path::new("a.rs"), true, true).is_empty());
-        assert!(台帳の陳腐化を検査する(Path::new("a.rs"), false, false).is_empty());
-    }
-}

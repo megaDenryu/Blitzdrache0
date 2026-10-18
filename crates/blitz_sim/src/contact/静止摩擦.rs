@@ -16,11 +16,8 @@ mod projection;
 #[path = "静止摩擦/result.rs"]
 mod result;
 #[cfg(test)]
-#[path = "静止摩擦/射影tests.rs"]
-mod 射影tests;
-#[cfg(test)]
 #[path = "静止摩擦/射影test準備.rs"]
-mod 射影test準備;
+pub(crate) mod 射影test準備;
 #[path = "静止摩擦/接線のラグランジュ乗数def.rs"]
 mod 接線のラグランジュ乗数def;
 #[path = "静止摩擦/接触点の仮の接線の乗数def.rs"]
@@ -29,9 +26,6 @@ mod 接触点の仮の接線の乗数def;
 mod 接触点集合の仮の乗数の集まりdef;
 #[path = "静止摩擦/接触点集合の円錐.rs"]
 mod 接触点集合の円錐;
-#[cfg(test)]
-#[path = "静止摩擦/接触点集合の円錐tests.rs"]
-mod 接触点集合の円錐tests;
 #[path = "静止摩擦/接触点集合の行の組み立て.rs"]
 mod 接触点集合の行の組み立て;
 #[cfg(test)]

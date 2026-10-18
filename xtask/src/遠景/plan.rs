@@ -9,11 +9,12 @@ pub(super) mod 採取の条件;
 mod 視点の契約;
 
 pub(super) use 引数の名前::try_引数を読む;
-pub(super) use 採取の条件::{採取条件, 読むアセットルート};
-pub(super) use 視点の契約::check構図;
+pub(crate) use 採取の条件::採取条件;
+pub(super) use 採取の条件::読むアセットルート;
+pub(crate) use 視点の契約::check構図;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 実行の別 {
+pub(crate) enum 実行の別 {
     対照を採る,
     候補を採る,
     Ssaoなし対照を採る,
@@ -39,7 +40,7 @@ pub(super) enum 実行の別 {
 }
 
 impl 実行の別 {
-    pub(super) fn 採取条件(self) -> Option<採取条件> {
+    pub(crate) fn 採取条件(self) -> Option<採取条件> {
         let 始める = 採取条件::名前から始める;
         Some(match self {
             Self::対照を採る => 始める("reference"),

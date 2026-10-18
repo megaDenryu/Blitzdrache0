@@ -50,11 +50,7 @@ impl 重ね描きの頂点List {
         Ok(())
     }
 
-    pub(super) fn バイト列(&self) -> &[u8] {
+    pub(crate) fn バイト列(&self) -> &[u8] {
         &self.バイト列
     }
 }
-
-#[cfg(test)]
-#[path = "重ね描きの頂点の並びdef/重ね描きの頂点の並びtests.rs"]
-mod 重ね描きの頂点の並びtests;

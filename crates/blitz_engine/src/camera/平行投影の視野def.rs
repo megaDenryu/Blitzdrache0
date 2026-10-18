@@ -100,10 +100,3 @@ impl 平行投影の視野 {
         平行投影の光線::new(self.カメラの位置().変位を足す(右へ + 上へ), self.視線の向き)
     }
 }
-
-#[cfg(test)]
-#[path = "平行投影の視野def/平行投影の視野tests.rs"]
-mod 平行投影の視野tests;
-#[cfg(test)]
-#[path = "平行投影の視野def/箱の外の注視点tests.rs"]
-mod 箱の外の注視点tests;

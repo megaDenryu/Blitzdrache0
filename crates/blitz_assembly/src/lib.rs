@@ -21,6 +21,9 @@ mod part;
 #[path = "ベイ格子def.rs"]
 mod ベイ格子def;
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "接合点test準備.rs"]
 mod 接合点test準備;
 #[cfg(test)]

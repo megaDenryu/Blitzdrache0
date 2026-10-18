@@ -11,9 +11,6 @@
 
 #[path = "夜の多光源の検収世界/街灯の並び.rs"]
 mod 街灯の並び;
-#[cfg(test)]
-#[path = "夜の多光源の検収世界/街灯の並びtests.rs"]
-mod 街灯の並びtests;
 
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
 use blitz_render::クラスタ多光源::クラスタ多光源入力Error;

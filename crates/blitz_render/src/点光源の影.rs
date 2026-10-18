@@ -26,20 +26,8 @@ mod 点光源の影の入力の生成error;
 mod 面の直交基底def;
 
 #[cfg(test)]
-#[path = "点光源の影/face_frustum_tests.rs"]
-mod face_frustum_tests;
-#[cfg(test)]
-#[path = "点光源の影/影資源添字tests.rs"]
-mod 影資源添字tests;
-#[cfg(test)]
 #[path = "点光源の影/投影の契約tests.rs"]
 mod 投影の契約tests;
-#[cfg(test)]
-#[path = "点光源の影/投影の契約test準備.rs"]
-mod 投影の契約test準備;
-#[cfg(test)]
-#[path = "点光源の影/比較深度tests.rs"]
-mod 比較深度tests;
 
 pub use capacity::{影を持てる灯の上限件数, 点光源の影の層の総数, 点光源の影の面の一辺};
 pub use face_frustum::面の錐台;

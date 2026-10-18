@@ -8,7 +8,7 @@ use std::fmt;
 use blitz_file::相対ファイルパス;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) struct 出力の相対パス(String);
+pub(crate) struct 出力の相対パス(String);
 
 impl 出力の相対パス {
     // 木の根からの相対ファイルパスから作る。表記は斜線で区切った相対ファイルパスの表記そのものである。
@@ -17,7 +17,7 @@ impl 出力の相対パス {
     }
 
     // 基準の表のファイルの1行から戻す。走査で作る値と同じ規則で確かめるため、相対ファイルパスとして読み、表記が同じに戻るときだけ受ける。
-    pub(super) fn from表の文字列(文字列: &str) -> Option<Self> {
+    pub(crate) fn from表の文字列(文字列: &str) -> Option<Self> {
         let 相対パス = 相対ファイルパス::try_from斜線で区切った表記(文字列).ok()?;
         Some(Self::from相対ファイルパス(&相対パス)).filter(|戻した| 戻した.0 == 文字列)
     }
@@ -26,24 +26,5 @@ impl 出力の相対パス {
 impl fmt::Display for 出力の相対パス {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(書き手, "{}", self.0)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::出力の相対パス;
-
-    #[test]
-    fn 斜線で区切った表記を受けて表記のまま戻す() {
-        let パス = 出力の相対パス::from表の文字列("照合の見本/甲.raw");
-        assert_eq!(パス.map(|相対パス| 相対パス.to_string()), Some("照合の見本/甲.raw".to_string()));
-    }
-
-    #[test]
-    fn 親へ上がるパスと根から始まるパスと逆斜線を拒む() {
-        assert!(出力の相対パス::from表の文字列("../外").is_none());
-        assert!(出力の相対パス::from表の文字列("/照合の見本/甲.raw").is_none());
-        assert!(出力の相対パス::from表の文字列("照合の見本\\甲.raw").is_none());
-        assert!(出力の相対パス::from表の文字列("").is_none());
     }
 }

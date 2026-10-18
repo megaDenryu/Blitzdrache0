@@ -16,10 +16,6 @@ mod fresnel;
 #[path = "consume/specular.rs"]
 mod specular;
 
-#[cfg(test)]
-#[path = "consume/消費式tests.rs"]
-mod 消費式tests;
-
 pub use diffuse::{calc拡散の取り分, calc間接拡散の色};
 pub use fresnel::{calc垂直入射の反射率, calc粗さ対応の反射率, 誘電体の基準反射率};
 pub use specular::{calc粗さから縮小段の位置, calc間接鏡面の色};

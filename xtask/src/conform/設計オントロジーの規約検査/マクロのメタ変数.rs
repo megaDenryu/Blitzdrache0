@@ -12,18 +12,3 @@ pub fn メタ変数を含むか(表記: &str) -> bool {
         crateの後ろ.is_none_or(|残り| 残り.chars().next().is_some_and(識別子の文字か))
     })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::メタ変数を含むか;
-
-    #[test]
-    fn crateを除くメタ変数だけを数える() {
-        for 表記 in ["$パス", "$元", "crate::a::$名", "$($t)*", "$crate_名", "Vec<$型>"] {
-            assert!(メタ変数を含むか(表記), "{表記}");
-        }
-        for 表記 in ["$crate::a::規則", "crate::a::規則", "Vec<$crate::a::規則>"] {
-            assert!(!メタ変数を含むか(表記), "{表記}");
-        }
-    }
-}

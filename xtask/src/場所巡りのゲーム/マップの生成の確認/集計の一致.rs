@@ -9,9 +9,6 @@
 //! 数えず、カタログの側は前回の焼き上がりから写した個体数を持つ。増分が効いた実行でこの2つは正当に食い違う。
 
 use super::super::error::場所巡りの通しの検収Error;
-#[cfg(test)]
-#[path = "集計の一致/集計の一致tests.rs"]
-mod 集計の一致tests;
 
 use super::コンパイルの報告def::コンパイルの報告;
 use crate::acceptance::判定の名前;

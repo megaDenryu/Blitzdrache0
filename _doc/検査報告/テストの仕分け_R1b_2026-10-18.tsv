@@ -1,0 +1,110 @@
+ファイル	関数名	区分	種類	私有に頼る	宣言の案	理由	移した先
+crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef/ホストからの書き込み/検証.rs	実数の配列を配列と成分の順序どおりリトルエンディアンで書く	移す_契約	契約	実数列をリトルエンディアンで並べる(super の私有関数)	vulkan::allocator::専用メモリ付きバッファdef::ホストからの書き込み: GPUへ書く実数列のバイト順を変えない		crates/blitz_render/src/テストツール/契約/gpuへ書く実数列のバイト順.rs
+crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef/ホストからの書き込み/検証.rs	空の実数列は書込先を変えない	移す_契約	契約	実数列をリトルエンディアンで並べる	同上		crates/blitz_render/src/テストツール/契約/gpuへ書く実数列のバイト順.rs
+crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool/束縛の件数tests.rs	件数はスロット数に比例する	消した_私有		セットあたりの件数・セット1つの件数の欄・toスロット数のu32		内訳の2・1・1・4とスロット数の掛け算を実装のとおり写している。作りを直すと直す箇所は、セットあたりの件数の内訳とtoスロット数のu32の持ち方	
+crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool/束縛の件数tests.rs	定数近似の選択肢の件数はレイアウトの8つの束縛と一致する	移す_契約	契約	セットあたりの件数・セット1つの件数(pool の私有)	vulkan::descriptor::照明問い合わせのセット::pool: プールの件数が束縛レイアウトの束縛の総数と一致する		crates/blitz_render/src/テストツール/契約/ディスクリプタプールの件数.rs
+crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool/束縛の件数tests.rs	遠方環境の選択肢の件数はレイアウトの11の束縛と一致する	移す_契約	契約	セットあたりの件数・セット1つの件数(pool の私有)	同上		crates/blitz_render/src/テストツール/契約/ディスクリプタプールの件数.rs
+crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool/束縛の件数tests.rs	点光源の影の立方体配列は両方の選択肢が持つ	消した_私有		セットあたりの件数のサンプラー付き画像の欄		画像の種類別の内訳が2以上かを今の作りで見る。総数は上の2件が見る。作りを直すと直す箇所は、セットあたりの件数のサンプラー付き画像の内訳	
+crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool/束縛の件数tests.rs	局所可視度の画像は両方の選択肢が1つずつ持つ	消した_私有		セットあたりの件数のサンプラー無し画像の欄		画像の種類別の内訳が1かを今の作りで見る。総数は上の2件が見る。作りを直すと直す箇所は、セットあたりの件数のサンプラー無し画像の内訳	
+crates/blitz_render/src/vulkan/geometry/bytes/頂点の並びtests.rs	頂点1つは位置と法線と接線とuvの順に48バイトで並ぶ	移す_契約	契約	to頂点のバイト列・頂点バイト長(geometry::bytes)	vulkan::geometry::bytes: 頂点入力の並びと同じバイト列を作る		crates/blitz_render/src/テストツール/契約/頂点のバイト列の並び.rs
+crates/blitz_render/src/vulkan/material_record/材質レコードのレイアウトtests.rs	材質レコードの各値が決めた開始位置へ並ぶ	移す_契約	契約	bytes::toバイト列・bytes::バイト長(material_record::bytes)・世代内材質レコード::試験用に組み立てる(材質資源表。R1cの範囲)	vulkan::material_record::bytes: 材質レコード96バイトのCPU側の並びを変えない		crates/blitz_render/src/テストツール/契約/材質レコードのバイト並び.rs
+crates/blitz_render/src/vulkan/material_record/材質レコードのレイアウトtests.rs	材質レコードの宣言がcpu側と同じ並びである	移す_契約	契約	bytes::バイト長・シェーダー構造体の並び(読み取る)	同上と vulkan::シェーダー構造体の並び(テスト準備として宣言)		crates/blitz_render/src/テストツール/契約/材質レコードのバイト並び.rs
+crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs	提示画像だけが提示の寸法でほかはシーンの描画寸法である	移す_契約	契約	読み戻し対象::転送元の寸法(readback::target。pub(crate))	vulkan::readback::target: 読み戻し対象ごとの転送元の寸法と、視点の種類ごとに読み戻せる対象の制限を変えない		crates/blitz_render/src/テストツール/契約/読み戻し対象の転送元の寸法と視点の制限.rs
+crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs	簡単な描き方の視点は提示画像だけを読み戻せる	移す_契約	契約	読み戻し対象::check読み戻す視点が持つ画像	同上		crates/blitz_render/src/テストツール/契約/読み戻し対象の転送元の寸法と視点の制限.rs
+crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs	視点の無いメインのウインドウは提示画像だけを読み戻せる	移す_契約	契約	読み戻し対象::check読み戻す視点が持つ画像	同上		crates/blitz_render/src/テストツール/契約/読み戻し対象の転送元の寸法と視点の制限.rs
+crates/blitz_render/src/vulkan/readback/読み戻し先tests.rs	完全な描き方の視点はどの対象も読み戻せる	移す_契約	契約	読み戻し対象::check読み戻す視点が持つ画像	同上		crates/blitz_render/src/テストツール/契約/読み戻し対象の転送元の寸法と視点の制限.rs
+crates/blitz_render/src/vulkan/swapchain/select.rs	垂直同期を待つ方式はmailboxに対応していてもfifoを選ぶ	移す_契約	契約	try_提示モードを選ぶ(select。pub(super))・選んだモード(テスト内の補助)	vulkan::swapchain::select: 提示の方式ごとの提示モードの選び方を変えない		crates/blitz_render/src/テストツール/契約/提示モードの選び方.rs
+crates/blitz_render/src/vulkan/swapchain/select.rs	待たずに最新を出す方式はmailboxを選び対応していなければfifoを選ぶ	移す_契約	契約	try_提示モードを選ぶ	同上		crates/blitz_render/src/テストツール/契約/提示モードの選び方.rs
+crates/blitz_render/src/vulkan/swapchain/select.rs	すぐ出す方式はimmediateを選び無ければmailboxを選び両方無ければ失敗する	残す_受入・反証	契約	try_提示モードを選ぶ	同上	注釈が「反証: FIFOを選ぶと垂直同期の待ちがGPU時間に足され16.7ミリ秒の判定が偽の失敗になる」と判断の反証を参照している。設計正本(性能アーキテクチャ方針.md)の提示の方式の項も同じ選び方を述べる	crates/blitz_render/src/テストツール/契約/提示モードの選び方.rs
+crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def/スワップチェーン画像添字tests.rs	取得した値をそのままgpu境界へ戻す	移す_契約	契約	スワップチェーン画像添字(from取得結果・gpu境界用u32)	vulkan::swapchain::スワップチェーン画像添字def: 取得した画像の番号をそのままGPU境界へ戻す		crates/blitz_render/src/テストツール/契約/スワップチェーン画像添字.rs
+crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def/スワップチェーン画像添字tests.rs	配列添字は取得した値と一致する	移す_契約	契約	スワップチェーン画像添字(配列添字)	同上		crates/blitz_render/src/テストツール/契約/スワップチェーン画像添字.rs
+crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def/スワップチェーン画像添字tests.rs	u32上限でも変換できる	消した_私有		スワップチェーン画像添字::配列添字		期待値を実装と同じusize::try_from(u32::MAX).unwrap_or(0)で書いており、作りを直すと直す箇所は配列添字の変換の持ち方	
+crates/blitz_render/src/vulkan/sync/フレームスロット添字def/フレームスロット添字tests.rs	先頭は0を指す	移す_法則	法則	フレームスロット添字・進行中フレーム数(sync)	vulkan::sync::フレームスロット添字def: フレームスロットの添字が進行中フレーム数の範囲を巡る		crates/blitz_render/src/テストツール/法則/フレームスロット添字の巡回.rs
+crates/blitz_render/src/vulkan/sync/フレームスロット添字def/フレームスロット添字tests.rs	次のスロットは進行中フレーム数で折り返す	移す_法則	法則	同上	同上		crates/blitz_render/src/テストツール/法則/フレームスロット添字の巡回.rs
+crates/blitz_render/src/vulkan/sync/フレームスロット添字def/フレームスロット添字tests.rs	次のスロットは常に範囲内に収まる	移す_法則	法則	同上	同上		crates/blitz_render/src/テストツール/法則/フレームスロット添字の巡回.rs
+crates/blitz_render/src/vulkan/sync/フレームスロット添字def/フレームスロット添字tests.rs	全スロットは0から順に重複なく並ぶ	移す_法則	法則	フレームスロット添字::全スロット	同上		crates/blitz_render/src/テストツール/法則/フレームスロット添字の巡回.rs
+crates/blitz_render/src/vulkan/texture/形式の対応tests.rs	非圧縮は色と線形データでsrgbと符号なし正規化に分かれる	移す_契約	契約	try_vulkan形式を選ぶ(texture::形式の対応)	vulkan::texture::形式の対応: 用途と格納形式の組から画像形式への写像を変えない		crates/blitz_render/src/テストツール/契約/テクスチャ形式の対応.rs
+crates/blitz_render/src/vulkan/texture/形式の対応tests.rs	ブロック圧縮の色は不透明度を持たないsrgbの形式を選ぶ	移す_契約	契約	try_vulkan形式を選ぶ	同上		crates/blitz_render/src/テストツール/契約/テクスチャ形式の対応.rs
+crates/blitz_render/src/vulkan/texture/形式の対応tests.rs	ブロック圧縮と線形データの組を拒む	移す_契約	契約	try_vulkan形式を選ぶ	同上		crates/blitz_render/src/テストツール/契約/テクスチャ形式の対応.rs
+crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def/明るさの圧縮の即時定数tests.rs	並びは露出と補正段と自動かと背景の線形の三成分である	移す_契約	契約	明るさの圧縮の即時定数(new・toバイト列・バイト長のu32)・明るさの圧縮の背景・vulkan::frame::明るさの圧縮描画入力(R1aの範囲)	vulkan::tonemap::明るさの圧縮の即時定数def: シェーダーへ渡す即時定数の並びを変えない		crates/blitz_render/src/テストツール/契約/明るさの圧縮の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def/明るさの圧縮の即時定数tests.rs	混ぜない背景は背景の成分を零にする	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/明るさの圧縮の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/tonemap/明るさの圧縮の即時定数def/明るさの圧縮の即時定数tests.rs	線形へ戻す式は符号化の区分の境の両側で規格の値になる	移す_法則	法則		公開の背景の色だけを通す(宣言は要らない)		crates/blitz_render/src/テストツール/法則/背景の色の線形化.rs
+crates/blitz_render/src/vulkan/tonemap/空の描き方ごとのパイプラインdef/特殊化定数の宣言tests.rs	背景の色と混ぜるかの番号はシェーダーの宣言と一致する	移す_契約	契約	背景の色と混ぜるかの番号の値(tonemap の私有)	vulkan::tonemap::空の描き方ごとのパイプラインdef: 特殊化定数の番号とシェーダーの宣言を一致させる		crates/blitz_render/src/テストツール/契約/明るさの圧縮の特殊化定数の宣言との一致.rs
+crates/blitz_render/src/vulkan/ui/descriptor/補間ごとのサンプラーdef.rs	補間の並びの位置と並びの位置を求める関数が一致する	消した_私有		補間の並び・並びの位置		私有の配列の並びと添字関数の内部の整合を見る。作りを直すと直す箇所は、補間の並びと並びの位置の持ち方	
+crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def/部分の書き換えの待ち行列tests.rs	容量に収まる書き換えは積むだけで即時の転送へ回さず受けた順に取り出せる	残す_受入・反証	契約	部分の書き換えの待ち行列・部分の書き換えを受けた結果・待っている部分の書き換え(ui::部分の書き換え)	vulkan::ui::部分の書き換え: 容量に収まる書き換えは確保も完了待ちも起こさない経路を通る	設計正本 性能アーキテクチャ方針.md がこのファイルのパスを確かめる計器として名指し、積むだけで即時の転送へ回さないことを不変条件として書いている	crates/blitz_render/src/テストツール/契約/部分の書き換えの待ち行列.rs
+crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def/部分の書き換えの待ち行列tests.rs	容量を超えた書き換えは積んでいた書き換えと一緒に受けた順で即時の転送へ回り待ち行列が空になる	残す_受入・反証	契約	同上	同上	設計正本 性能アーキテクチャ方針.md がこのファイルのパスを置き場として名指している	crates/blitz_render/src/テストツール/契約/部分の書き換えの待ち行列.rs
+crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def/部分の書き換えの待ち行列tests.rs	画像ごと替わるテクスチャの書き換えだけを捨てて容量を空ける	残す_受入・反証	契約	同上	同上	設計正本 性能アーキテクチャ方針.md がこのファイルのパスを置き場として名指している	crates/blitz_render/src/テストツール/契約/部分の書き換えの待ち行列.rs
+crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def/部分の書き換えの待ち行列tests.rs	テクスチャの外へ出る領域を拒み内側の領域を受ける	残す_受入・反証	契約	待っている部分の書き換え::try_テクスチャの内側か確かめる	同上	設計正本 性能アーキテクチャ方針.md がこのファイルのパスを置き場として名指している。ほかの3件より、中身の根拠は弱い(パスのみ)	crates/blitz_render/src/テストツール/契約/部分の書き換えの待ち行列.rs
+crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs	ビュー定数の宣言がcpu側と同じ並びである	移す_契約	契約	ビュー定数のバイト列(バイト長)・シェーダー構造体の並び	vulkan::uniform: シェーダーが読む3本の定数バッファのバイト並び(欄の開始位置とバイト長)を変えない		crates/blitz_render/src/テストツール/契約/シェーダー定数3本の宣言との一致.rs
+crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs	多段影定数の宣言がcpu側と同じ並びである	移す_契約	契約	多段影定数のバイト列(バイト長)・シェーダー構造体の並び	同上		crates/blitz_render/src/テストツール/契約/シェーダー定数3本の宣言との一致.rs
+crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs	空パス定数の宣言がcpu側と同じ並びである	移す_契約	契約	空パス定数のバイト列(バイト長)・シェーダー構造体の並び	同上		crates/blitz_render/src/テストツール/契約/シェーダー定数3本の宣言との一致.rs
+crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs	ビュー定数の各値が決めた開始位置へ並ぶ	移す_契約	契約	ビュー定数内容・ビュー定数のバイト列::toバイト列	同上		crates/blitz_render/src/テストツール/契約/シェーダー定数3本のバイト並び.rs
+crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs	多段影定数の各値が決めた開始位置へ並ぶ	移す_契約	契約	多段影定数内容・多段影定数のバイト列::toバイト列	同上		crates/blitz_render/src/テストツール/契約/シェーダー定数3本のバイト並び.rs
+crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs	空パス定数の各値が決めた開始位置へ並ぶ	移す_契約	契約	空パス定数内容・空パス定数のバイト列::toバイト列	同上		crates/blitz_render/src/テストツール/契約/シェーダー定数3本のバイト並び.rs
+crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs	透視投影のビュー定数は映し方を足す前の176バイトと一致する	移す_契約	契約	ビュー定数のバイト列::toバイト列・ビュー定数内容	同上		crates/blitz_render/src/テストツール/契約/ビュー定数の映し方の番号.rs
+crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs	平行投影のビュー定数は92バイト目の番号だけを変える	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/ビュー定数の映し方の番号.rs
+crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示tests.rs	空の処理位置の無いフレーム構成では1回も書かない	移す_契約	契約	try_calc空パス定数の書込指示・空パス定数の書込指示	vulkan::uniform: 空パス定数を書くフレームを、空の処理位置を持つフレーム構成の毎フレーム1回に限る		crates/blitz_render/src/テストツール/契約/空パス定数の書込指示.rs
+crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示tests.rs	空の処理位置のあるフレーム構成では毎フレーム1回書く	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/空パス定数の書込指示.rs
+crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示tests.rs	空の処理位置と空入力の食い違いは型付きエラーになる	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/空パス定数の書込指示.rs
+crates/blitz_render/src/vulkan/クラスタ選別の資源/ビューの行.rs	三行の内積は変換を適用した位置と一致する	移す_法則	法則	to即時定数(クラスタ選別の資源::ビューの行。pub(super))	vulkan::クラスタ選別の資源::ビューの行: 即時定数の3行が変換の適用と一致する		crates/blitz_render/src/テストツール/法則/クラスタ選別のビューの行.rs
+crates/blitz_render/src/vulkan/シーン描画定数/シーン描画定数のレイアウトtests.rs	描画定数の各値が決めた開始位置へ並ぶ	移す_契約	契約	シーン描画定数(new・バイト列)・カメラ相対の基準原点::try_from世界原点	vulkan::シーン描画定数: 描画定数16バイトのCPU側の並びを変えない		crates/blitz_render/src/テストツール/契約/シーン描画定数のバイト並び.rs
+crates/blitz_render/src/vulkan/シーン描画定数/シーン描画定数のレイアウトtests.rs	描画定数の宣言がcpu側と同じ並びである	移す_契約	契約	バイト長・シェーダー構造体の並び	同上		crates/blitz_render/src/テストツール/契約/シーン描画定数のバイト並び.rs
+crates/blitz_render/src/vulkan/ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs	二機能がそろえば最低要件を満たす	移す_契約	契約	ディスクリプタ索引機能(new・最低要件を満たすか・不足一覧)	vulkan::ディスクリプタ索引機能: 欠けた機能の項目だけが不足として答えられる		crates/blitz_render/src/テストツール/契約/ディスクリプタ索引機能の不足.rs
+crates/blitz_render/src/vulkan/ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs	非一様な添字での画像参照を欠くとその機能だけが不足になる	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/ディスクリプタ索引機能の不足.rs
+crates/blitz_render/src/vulkan/ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs	一部だけ書き込んだ表の束縛を欠くとその機能だけが不足になる	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/ディスクリプタ索引機能の不足.rs
+crates/blitz_render/src/vulkan/ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs	全て欠くと二機能が定義順に並ぶ	消した_私有		不足一覧の並び順(ディスクリプタ索引機能項目::全項目)		項目の並び順を今の作りの定義順のとおりかで見る。作りを直すと直す箇所は、不足一覧の並べ方と全項目	
+crates/blitz_render/src/vulkan/メモリ台帳/メモリ台帳tests.rs	確保と解放を用途別に集計する	移す_契約	契約	メモリ台帳(new・確保を記録する・解放を記録する・統計を取得する)	vulkan::メモリ台帳: 確保と解放を用途別に集計し、公開のGPUメモリ統計が数える約束を変えない	公開のGPUメモリ統計の集計を確かめるが、通すのは私有のメモリ台帳で、7種類のどれにも当たらない	crates/blitz_render/src/テストツール/契約/メモリ台帳の用途別の集計.rs
+crates/blitz_render/src/vulkan/個体変換バッファ/個体変換のレイアウトtests.rs	個体レコードの各値が決めた開始位置へ並ぶ	移す_契約	契約	bytes::toバイト列・個体変換内容(content)	vulkan::個体変換バッファ: 個体レコード112バイトのCPU側の並びを変えない		crates/blitz_render/src/テストツール/契約/個体レコードのバイト並び.rs
+crates/blitz_render/src/vulkan/個体変換バッファ/個体変換のレイアウトtests.rs	個体レコードの宣言がcpu側と同じ並びである	移す_契約	契約	bytes::バイト長・シェーダー構造体の並び	同上		crates/blitz_render/src/テストツール/契約/個体レコードのバイト並び.rs
+crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/生成する組tests.rs	何も焼かない組は焼くものが無い	消した_私有		生成する組・生成の即時定数・大気のベイク済み画像の生成入力		列挙の選択肢をそのまま写した判定である。作りを直すと直す箇所は、生成する組の選択肢と焼くものがあるか	
+crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/生成する組tests.rs	スカイビューだけの組は焼くものがある	消した_私有		同上		同上	
+crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/生成する組tests.rs	全部の組は焼くものがある	消した_私有		同上		同上	
+crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/計算の班数.rs	空中遠近は横縦だけへ班を並べる	移す_契約	契約	calc計算の班数・大気のベイク済み画像の形(大気のベイク済み画像の資源)	vulkan::大気のベイク済み画像の資源::inputs: 平面は奥行きを班数へ使い、立体は横縦だけへ班を並べる		crates/blitz_render/src/テストツール/契約/大気のベイク済み画像の計算の班数.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests.rs	即時定数の長さは宣言したバイト数と一致し8の倍数である	移す_契約	契約	即時定数を組み立てる・即時定数バイト数(setting)	vulkan::局所可視性の資源def::setting: 即時定数の欄の開始位置と長さを変えない		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests.rs	射影の6つと画面寸法が先頭に並ぶ	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests.rs	遮蔽の6つとぼかしの2つが射影と寸法の後ろに並ぶ	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests.rs	平行投影は近クリップと縦の長さの半分を運びほかの欄の位置と値を透視投影と共有する	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests/シェーダーの宣言tests.rs	シェーダーの射影の量はcpu側の先頭24バイトと同じ並びである	移す_契約	契約	即時定数バイト数・シェーダー宣言の読み取り(テスト内の補助)	同上		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数の宣言との一致.rs
+crates/blitz_render/src/vulkan/局所可視性の資源def/setting/即時定数のレイアウトtests/シェーダーの宣言tests.rs	シェーダーの即時定数はcpu側と同じ並びで映し方の番号を置かない	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/局所可視性の即時定数の宣言との一致.rs
+crates/blitz_render/src/vulkan/映し方のシェーダーの番号def/特殊化定数の宣言tests.rs	局所可視性は映し方をcpu側と同じ番号の特殊化定数で読む	移す_契約	契約	映し方の特殊化定数の番号・特殊化定数の番号(vulkan::特殊化定数def)	vulkan::映し方のシェーダーの番号def: 映し方の特殊化定数の番号をシェーダーの宣言と一致させる		crates/blitz_render/src/テストツール/契約/映し方の特殊化定数の番号の宣言との一致.rs
+crates/blitz_render/src/vulkan/映し方のシェーダーの番号def/特殊化定数の宣言tests.rs	クラスタの選別は映し方をcpu側と同じ番号の特殊化定数で読む	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/映し方の特殊化定数の番号の宣言との一致.rs
+crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数tests.rs	即時定数の長さはどちらの映し方でも宣言したバイト数と一致する	移す_契約	契約	即時定数を組み立てる・即時定数バイト数・即時定数test準備::シェーダーが読む即時定数(テスト準備)	vulkan::時間再構成の資源def::setting: 即時定数の欄の並びと、深度から奥行きを戻す式を射影の量と一致させる		crates/blitz_render/src/テストツール/契約/時間再構成の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数tests.rs	透視投影の手前の7つの欄は映し方を足す前と同じ値で後ろに映し方の番号と長さ0が並ぶ	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/時間再構成の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数tests.rs	深度から戻した奥行きはどちらの映し方でも射影の量の奥行きと一致する	移す_法則	法則	同上	同上		crates/blitz_render/src/テストツール/法則/時間再構成の即時定数の許容.rs
+crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数tests.rs	平行投影の許容は奥行きに依らず透視投影の許容は奥行きに比例する	移す_法則	法則	同上	同上		crates/blitz_render/src/テストツール/法則/時間再構成の即時定数の許容.rs
+crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数tests.rs	縦の長さが小さいとき半精度の丸めを覆うのは遠クリップの項である	移す_法則	法則	同上	同上		crates/blitz_render/src/テストツール/法則/時間再構成の即時定数の許容.rs
+crates/blitz_render/src/vulkan/未送信のコマンドバッファ数/未送信のコマンドバッファ数tests.rs	積み始めと送信完了が釣り合えば1本も残らない	移す_契約	契約	未送信のコマンドバッファ数(積み始めた1本を加える・送信し終えた1本を差し引く・今の本数・未送信が1本も残っていないことを確かめる)	vulkan::未送信のコマンドバッファ数: 閉じ忘れと数え間違いを破棄時に止める		crates/blitz_render/src/テストツール/契約/未送信のコマンドバッファ数の勘定.rs
+crates/blitz_render/src/vulkan/未送信のコマンドバッファ数/未送信のコマンドバッファ数tests.rs	閉じずに捨てた1本を破棄時の確認が止める	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/未送信のコマンドバッファ数の勘定.rs
+crates/blitz_render/src/vulkan/未送信のコマンドバッファ数/未送信のコマンドバッファ数tests.rs	積み始めていない送信完了を止める	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/未送信のコマンドバッファ数の勘定.rs
+crates/blitz_render/src/vulkan/材質変種/材質変種tests.rs	能力表はどのモデルでも表面描画状態の全組合せをちょうど1回ずつ持つ	残す_受入・反証	契約	能力表::能力表の全行・シェーディングモデル種別・表面描画状態(材質変種)	vulkan::材質変種: 材質の3軸から正規化済みの変種キーへ写す約束を変えない	設計正本 GPU資源束縛の分離と索引化.md の材質変種の節の記述が、表面描画状態の全12組合せを持つ閉じた能力表を不変条件として書いている	crates/blitz_render/src/テストツール/契約/材質変種キーの導出.rs
+crates/blitz_render/src/vulkan/材質変種/材質変種tests.rs	テクスチャの有無8通りは同じ正規化済み変種へ畳まれる	残す_受入・反証	法則	材質の3軸・材質特徴集合・材質変種キー・try_変種キーへ正規化する	同上	設計正本 GPU資源束縛の分離と索引化.md が、8通りを別キーにするとパイプラインを重複して作るため同じ変種へ畳むことを判断として書いている	crates/blitz_render/src/テストツール/法則/材質のテクスチャの有無の正規化.rs
+crates/blitz_render/src/vulkan/材質変種/材質変種tests.rs	不透明両面だけがモデルごとの変種へ写り他は型付きで拒む	残す_受入・反証	契約	同上	同上	設計正本 GPU資源束縛の分離と索引化.md が、未対応のマスク・ブレンド・片面を型付きで拒むことを書いている	crates/blitz_render/src/テストツール/契約/材質変種キーの導出.rs
+crates/blitz_render/src/vulkan/材質変種/材質変種tests.rs	同じ3軸からは常に同じキーが出る	移す_決定性	決定性	try_変種キーへ正規化する	同上		crates/blitz_render/src/テストツール/決定性/材質変種キーの導出の決定性.rs
+crates/blitz_render/src/vulkan/派生表現の資源/inputs/バイト列のレイアウトtests.rs	押し込むものが無い選択肢は空の列を返す	移す_契約	契約	派生表現の即時定数・粗さの即時定数のバイト数(inputs)	vulkan::派生表現の資源::inputs: 派生表現の即時定数のバイト並びを変えない		crates/blitz_render/src/テストツール/契約/派生表現の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/派生表現の資源/inputs/バイト列のレイアウトtests.rs	粗さの選択肢はレイアウトが宣言した枠と一致する	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/派生表現の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/派生表現の資源/inputs/バイト列のレイアウトtests.rs	粗さの値がそのまま単精度として読み戻せる	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/派生表現の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/点光源の影の描画計画/灯を原点にした発行の位置tests.rs	基準原点と球の中心は灯から見た位置になる	移す_法則	法則	影を落とす灯(try_calc灯を原点にした発行の位置)・vulkan::frame::灯を原点にした発行の位置(R1aの範囲)	vulkan::点光源の影の描画計画: 灯を原点にした発行の位置が灯と対象の差だけで決まる		crates/blitz_render/src/テストツール/法則/灯を原点にした発行の位置.rs
+crates/blitz_render/src/vulkan/点光源の影の描画計画/灯を原点にした発行の位置tests.rs	灯と対象を遠くへ平行移動しても灯を原点にした位置は変わらない	残す_受入・反証	法則	同上	同上	設計正本 ネイティブ版エディター基盤.md が、灯を原点にした発行がどの視点のカメラ大域原点にも依らないことを理由付きで書いている	crates/blitz_render/src/テストツール/法則/灯を原点にした発行の位置.rs
+crates/blitz_render/src/vulkan/点光源の影の描画計画/灯を原点にした発行の位置tests.rs	球を持たない対象はどの面でも候補として通る	移す_契約	契約	面ごとの絞り(vulkan::面ごとの絞り)・灯を原点にした発行の位置::候補か	同上		crates/blitz_render/src/テストツール/法則/灯を原点にした発行の位置.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/機能による選定tests.rs	ブロック圧縮を欠く候補を飛ばして対応する候補を選ぶ	移す_契約	契約	try_選ぶ(choose)・候補test準備	vulkan::物理デバイスの選定: 要件を欠く機材を選ばず、1台も残らないとき欠けた条件ごとに機材名を並べる		crates/blitz_render/src/テストツール/契約/物理デバイスの機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/機能による選定tests.rs	索引に対応する候補が全てブロック圧縮を欠くと機材名を並べて報告する	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/機能による選定tests.rs	立方体の配列画像を欠く候補を飛ばして対応する候補を選ぶ	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	先頭候補が索引の機能を欠くなら対応する次の候補を選ぶ	移す_契約	契約	try_選ぶ・選定候補・候補test準備	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの索引機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	索引に対応する候補の中でdiscreteを優先する	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの索引機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	discreteが索引の機能を欠くなら対応する非discreteの候補を選ぶ	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの索引機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	対応候補が非discreteだけなら先頭を選ぶ	消した_私有		try_選ぶの同順位の扱い		同順位の候補の選び方(先頭)を今の作りのとおりかで見る。作りを直すと直す箇所は、try_選ぶの同順位の扱い	
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	全候補が索引の機能を欠くと候補別の不足を報告する	移す_契約	契約	try_選ぶ・選定候補::new	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの索引機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	基礎要件を満たす候補が無ければ適合物理デバイスなしになる	移す_契約	契約	try_選ぶ	同上		crates/blitz_render/src/テストツール/契約/物理デバイスの索引機能による選定.rs
+crates/blitz_render/src/vulkan/物理デバイスの選定/選定tests.rs	全候補が欠けたときのメッセージに機材名と機能名が並ぶ	消した_私有		デバイス要件Errorの表示文言		エラー文の綴りを今の作りのとおりかで見る。作りを直すと直す箇所は、デバイス要件Errorの表示文言	
+crates/blitz_render/src/vulkan/簡単な描き方の資源/背景の色の即時定数def.rs	赤緑青を0から1へ写して並びの位置に置き4つ目を0にする	移す_契約	契約	背景の色の即時定数(from背景の色・toバイト列)・赤緑青のバイト長	vulkan::簡単な描き方の資源: 背景の色の即時定数16バイトの並びを変えない		crates/blitz_render/src/テストツール/契約/背景の色の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs/間接照明の焼く組tests.rs	何も焼かない焼く組は焼くものが無い	消した_私有		間接照明の焼く組・焼くものがあるか		列挙の選択肢をそのまま写した判定である。作りを直すと直す箇所は、間接照明の焼く組の選択肢と焼くものがあるか	
+crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs/間接照明の焼く組tests.rs	焼く組も表も注入も無い入力は焼くものが無い	消した_私有		間接照明の描画入力・登録する画像(欄を直接構築)		欄を直接組み立てて判定を見る。作りを直すと直す箇所は、間接照明の描画入力の欄と焼くものがあるか	
+crates/blitz_render/src/vulkan/遠方環境の資源/inputs/バイト列のレイアウトtests.rs	バイト列の長さはレイアウトが宣言した枠と一致する	移す_契約	契約	遠方環境の即時定数(欄の直接構築・バイト列)・遠方環境の即時定数のバイト数	vulkan::遠方環境の資源::inputs: 遠方環境の即時定数32バイトの並びを変えない		crates/blitz_render/src/テストツール/契約/遠方環境の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/遠方環境の資源/inputs/バイト列のレイアウトtests.rs	全スロットの並びが固定されている	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/遠方環境の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/遠方環境の資源/inputs/バイト列のレイアウトtests.rs	埋め草は4番目と8番目にある	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/遠方環境の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/遠方環境の資源/inputs/バイト列のレイアウトtests.rs	値を1つ変えるとスロットが1つだけ変わる	移す_契約	契約	同上	同上		crates/blitz_render/src/テストツール/契約/遠方環境の即時定数のバイト並び.rs
+crates/blitz_render/src/vulkan/重ね描き/重ね描きのプッシュ定数def.rs	行列と矩形の原点と許容を並びの位置に置く	移す_契約	契約	重ね描きのプッシュ定数(new・toバイト列)・深度の相対の許容	vulkan::重ね描き: プッシュ定数80バイトの並びを変えない		crates/blitz_render/src/テストツール/契約/重ね描きのプッシュ定数のバイト並び.rs
+crates/blitz_render/src/vulkan/重ね描き/重ね描きの頂点の並びdef/重ね描きの頂点の並びtests.rs	線の後に三角形をカメラ相対の位置と色で並べる	移す_契約	契約	重ね描きの頂点List(容量ぶん確保して作る・try_並べ直す・バイト列)・頂点1つのバイト長	vulkan::重ね描き: 頂点バッファのバイト並びと容量の上限を変えない		crates/blitz_render/src/テストツール/契約/重ね描きの頂点バッファの並び.rs
+crates/blitz_render/src/vulkan/重ね描き/重ね描きの頂点の並びdef/重ね描きの頂点の並びtests.rs	容量を超えた並びを拒む	移す_契約	契約	重ね描きの頂点List::try_並べ直す	同上		crates/blitz_render/src/テストツール/契約/重ね描きの頂点バッファの並び.rs
+crates/blitz_render/src/vulkan/重ね描き/重ね描きの頂点の並びdef/重ね描きの頂点の並びtests.rs	並べ直しは前の中身を捨て確保を増やさない	消した_私有		重ね描きの頂点Listのバイト列フィールド(capacity)		私有のフィールドの容量という作りで確かめているため消した(大佐の決定)。作りを直すと直す箇所は、重ね描きの頂点Listのバイト列の持ち方	
+crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs	(ファイル全体)	本体の残り		シェーダー構造体の並び(読み取る・開始位置・バイト長)		テストだけが使うシェーダー宣言の読み取り。vulkan/ 内の複数のレイアウトテストが使い、移した後はテスト準備として残る	

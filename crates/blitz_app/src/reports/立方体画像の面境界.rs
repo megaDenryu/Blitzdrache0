@@ -14,16 +14,10 @@
 
 #[path = "立方体画像の面境界/テクセルの取り出し.rs"]
 pub(crate) mod テクセルの取り出し;
-#[cfg(test)]
-#[path = "立方体画像の面境界/テクセルの対応tests.rs"]
-mod テクセルの対応tests;
 #[path = "立方体画像の面境界/最近傍のテクセル.rs"]
-mod 最近傍のテクセル;
-#[cfg(test)]
-#[path = "立方体画像の面境界/継ぎ目tests.rs"]
-mod 継ぎ目tests;
+pub(crate) mod 最近傍のテクセル;
 #[path = "立方体画像の面境界/辺の対.rs"]
-mod 辺の対;
+pub(crate) mod 辺の対;
 
 use blitz_render::立方体画像::立方体の全面;
 

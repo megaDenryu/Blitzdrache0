@@ -122,13 +122,3 @@ impl 通しの自動テスト {
         self.食い違い.get_or_insert(食い違い);
     }
 }
-
-#[cfg(test)]
-#[path = "通しの自動テストdef/通しの自動テストtests.rs"]
-mod 通しの自動テストtests;
-#[cfg(test)]
-#[path = "通しの自動テストdef/通しの自動テストtest準備.rs"]
-mod 通しの自動テストtest準備;
-#[cfg(test)]
-#[path = "通しの自動テストdef/通しの自動テストの試験の行い方.rs"]
-mod 通しの自動テストの試験の行い方;

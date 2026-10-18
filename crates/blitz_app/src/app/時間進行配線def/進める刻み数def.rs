@@ -12,7 +12,7 @@
 pub(crate) struct 進める刻み数(u16);
 
 impl 進める刻み数 {
-    pub(in crate::app) fn new(本数: u16) -> Self {
+    pub(crate) fn new(本数: u16) -> Self {
         Self(本数)
     }
 

@@ -45,7 +45,7 @@ pub(super) struct 入口の実行係 {
 
 impl 入口の実行係 {
     #[cfg(test)]
-    pub(super) fn 起動しない試験の範囲で作る(範囲: 走査の範囲) -> Self {
+    pub(super) fn 起動しないテストの範囲で作る(範囲: 走査の範囲) -> Self {
         Self {
             自分の実行ファイル: std::path::PathBuf::from("blitzdrache0-この名前の実行ファイルは存在しない"),
             範囲,

@@ -12,13 +12,6 @@ use ash::vk;
 use crate::vulkan::映し方のシェーダーの番号def::映し方のシェーダーの番号;
 use crate::時間再構成::{時間再構成が読む射影の量, 時間再構成の描画設定};
 
-#[cfg(test)]
-#[path = "setting/即時定数tests.rs"]
-mod 即時定数tests;
-#[cfg(test)]
-#[path = "setting/即時定数test準備.rs"]
-mod 即時定数test準備;
-
 /// 押し込む定数のバイト数。単精度5個と符号なし整数4個の並びである。
 pub(crate) const 即時定数バイト数: u32 = 36;
 

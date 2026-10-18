@@ -12,13 +12,6 @@ use blitz_editor_view::{ギズモの操作Kind, 道具のパネルの新しい�
 use super::{配置情報のパネルの変更, 配置情報の一覧のパネル, 配置情報の欄List, 配置情報の欄のパネル};
 use crate::{チャンク編集のパネルが求める操作, 配置情報の欄の変更};
 
-#[cfg(test)]
-#[path = "配置情報のパネルdef/配置情報の欄の並びtests.rs"]
-mod 配置情報の欄の並びtests;
-#[cfg(test)]
-#[path = "配置情報のパネルdef/配置情報の欄の確定tests.rs"]
-mod 配置情報の欄の確定tests;
-
 /// 配置情報のパネルとは、チャンク編集のパネルのうち、配置情報の一覧のパネルと、インスペクターの配置情報の欄のパネルと、選んだ物の上へ出すギズモの操作の種類の組のことである。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct 配置情報のパネル {

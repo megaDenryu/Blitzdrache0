@@ -1,7 +1,7 @@
 // クラスタ格子の写像の算術。束縛先を1つも読まず、受け取るのは写像のパラメータと画素または添字だけである。
 // 画素段(セルを引く向き)と選別のコンピュート(セルの錐台と直方体を作る向き)の両方がこの1つを取り込む。
 // 注意: この式は`crates/blitz_render/src/クラスタ多光源/`の写しである。正本はRust側にあり、
-// 単精度で組んだ同じ式との食い違いを`crates/blitz_render/src/クラスタ多光源/単精度の写しの一致tests.rs`が測っている。
+// 単精度で組んだ同じ式との食い違いを`crates/blitz_render/src/テストツール/契約/単精度の写しの一致.rs`が測っている。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 // 実数の位置以下で最大の添字。非数と負は0へ、上限より大きい位置は上限へ張り付ける。
@@ -45,7 +45,7 @@ float clusterSliceBoundViewDepth(uint boundNumber, float nearDepth, float farDep
 }
 
 // 平行投影で奥行きが属する薄切りの添字。近から遠までを等間隔に刻む。近より手前は薄切り0、遠より奥は最後の薄切りへ入れる。
-// 正本は`crates/blitz_render/src/クラスタ多光源/平行投影の奥行きの薄切り.rs`、単精度の写しは同じ場所の`平行投影の単精度の写し.rs`である。
+// 正本は`crates/blitz_render/src/クラスタ多光源/平行投影の奥行きの薄切り.rs`、単精度の写しは`crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しtest準備.rs`である。
 uint clusterOrthographicDepthSliceOfViewDepth(float viewDepth, float nearDepth, float farDepth, uint divisions)
 {
     float realSlice = (viewDepth - nearDepth) / (farDepth - nearDepth) * float(divisions);

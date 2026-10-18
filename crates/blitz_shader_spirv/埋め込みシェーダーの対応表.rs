@@ -202,7 +202,7 @@
         /// 背景の色の画素段。
         背景の色の画素段SPIRV: 画素段のSPIRV { ソース: "simple_background.slang", エントリ: "fragmentMain", 出力: "simple_background_fragment.spv" },
     }
-    /// 粒子トイ・表面流・SPHのコンピュート・頂点段・画素段のSPIR-V。
+    /// 粒子トイのコンピュート・頂点段・画素段のSPIR-V。
     mod 粒子 {
         /// 粒子トイのコンピュート。
         粒子コンピュートSPIRV: コンピュートシェーダーのSPIRV { ソース: "particle.slang", エントリ: "computeMain", 出力: "particle_compute.spv" },
@@ -210,17 +210,5 @@
         粒子頂点SPIRV: 頂点段のSPIRV { ソース: "particle.slang", エントリ: "vertexMain", 出力: "particle_vertex.spv" },
         /// 粒子トイの画素段。
         粒子画素段SPIRV: 画素段のSPIRV { ソース: "particle.slang", エントリ: "fragmentMain", 出力: "particle_fragment.spv" },
-        /// 表面流のコンピュート。
-        表面流コンピュートSPIRV: コンピュートシェーダーのSPIRV { ソース: "surface_flow.slang", エントリ: "computeMain", 出力: "surface_flow_compute.spv" },
-        /// 表面流の頂点段。
-        表面流頂点SPIRV: 頂点段のSPIRV { ソース: "surface_flow.slang", エントリ: "vertexMain", 出力: "surface_flow_vertex.spv" },
-        /// 表面流の画素段。
-        表面流画素段SPIRV: 画素段のSPIRV { ソース: "surface_flow.slang", エントリ: "fragmentMain", 出力: "surface_flow_fragment.spv" },
-        /// SPHのコンピュート。
-        SPHコンピュートSPIRV: コンピュートシェーダーのSPIRV { ソース: "sph.slang", エントリ: "computeMain", 出力: "sph_compute.spv" },
-        /// SPHの頂点段。
-        SPH頂点SPIRV: 頂点段のSPIRV { ソース: "sph.slang", エントリ: "vertexMain", 出力: "sph_vertex.spv" },
-        /// SPHの画素段。
-        SPH画素段SPIRV: 画素段のSPIRV { ソース: "sph.slang", エントリ: "fragmentMain", 出力: "sph_fragment.spv" },
     }
 }

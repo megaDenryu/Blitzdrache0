@@ -14,8 +14,8 @@
 use super::intervals;
 use super::record::一標本;
 use super::schedule::方式;
+use super::分位点の確認::順位の値;
 use crate::acceptance::{判定Error, 判定の名前};
-use crate::depth_prepass_cost::分位点の確認::順位の値;
 
 const 位置の許容メートル: f64 = 1.0e-4;
 const 原子加算の位置の許容メートル: f64 = 5.0e-4;
@@ -46,7 +46,7 @@ pub(super) fn check値が有限であること(標本一覧: &[一標本]) -> Re
     Ok(())
 }
 
-/// 分位の求め方をこちらでもう一度当てるのは意図した重複である(`depth_prepass_cost::分位点の確認`と同じ根拠)。
+/// 分位の求め方をこちらでもう一度当てるのは意図した重複である(報告する側の関数を呼んで比べると、その関数が誤ったときに両方が同じ誤り方をして必ず一致するためである)。
 pub(super) fn check報告の分位が生標本から再現されること(標本一覧: &[一標本]) -> Result<(), 判定Error> {
     for 標本 in 標本一覧 {
         let 分布 = 標本.合計の分布();

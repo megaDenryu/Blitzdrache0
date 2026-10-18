@@ -21,8 +21,8 @@ mod geometry;
 mod integration;
 mod mapping;
 mod medium;
-mod narrowing;
-mod quantity;
+pub(crate) mod narrowing;
+pub(crate) mod quantity;
 mod supply;
 mod table;
 

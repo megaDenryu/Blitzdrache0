@@ -11,9 +11,6 @@ mod 中心から測った候補の位置def;
 mod 候補のセルの格子def;
 #[path = "散布の位置の計算/散布の乱数の種def.rs"]
 mod 散布の乱数の種def;
-#[cfg(test)]
-#[path = "散布の位置の計算/散布の位置の計算tests.rs"]
-mod 散布の位置の計算tests;
 #[path = "散布の位置の計算/散布の最小間隔def.rs"]
 mod 散布の最小間隔def;
 #[path = "散布の位置の計算/散布の設定def.rs"]

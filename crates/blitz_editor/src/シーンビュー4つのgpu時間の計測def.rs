@@ -40,28 +40,6 @@ mod 計測の進みdef;
 #[path = "シーンビュー4つのgpu時間の計測def/計画def.rs"]
 mod 計画def;
 
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/シーンビュー4つのgpu時間の計測tests.rs"]
-mod シーンビュー4つのgpu時間の計測tests;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/シーンビューの描き直しtests.rs"]
-mod シーンビューの描き直しtests;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/計測の合否tests.rs"]
-mod 計測の合否tests;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/計測の局面tests.rs"]
-mod 計測の局面tests;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/計測の局面test準備.rs"]
-mod 計測の局面test準備;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/計測の流れtests.rs"]
-mod 計測の流れtests;
-#[cfg(test)]
-#[path = "シーンビュー4つのgpu時間の計測def/計画tests.rs"]
-mod 計画tests;
-
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::保存先;
 

@@ -30,8 +30,6 @@ pub(crate) enum 起動Error {
     粒子シェーダー一式不正(#[from] blitz_render::粒子シェーダーError),
     #[error("粒子素材の生成に失敗した: {0}")]
     粒子素材不正(#[from] blitz_render::粒子素材の生成Error),
-    #[error("表面流初期状態の生成に失敗した: {0}")]
-    表面流の計算条件不正(#[from] blitz_sim::表面流の計算条件の生成Error),
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),
     #[error("シーン名の生成に失敗した: {0}")]

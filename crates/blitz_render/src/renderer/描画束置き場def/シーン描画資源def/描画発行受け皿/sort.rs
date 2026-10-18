@@ -7,10 +7,6 @@
 //! アセットのリロードの前後で描画順が変わる(参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」の段6)。
 //! 整列するのは不透明なシーンの描画項目だけであり、影の発行も布も粒子もこの並べ替えの対象にしない。
 
-#[cfg(test)]
-#[path = "sort/並び順tests.rs"]
-mod 並び順tests;
-
 use crate::vulkan::frame::ジオメトリ入力;
 use crate::vulkan::パイプライン台帳::パイプラインキー;
 use crate::vulkan::材質資源表::大域材質ID;
@@ -23,7 +19,7 @@ pub(in crate::renderer) struct シーン発行の整列鍵 {
 }
 
 impl シーン発行の整列鍵 {
-    pub(in crate::renderer) const fn new(パイプラインキー: パイプラインキー, 材質id: 大域材質ID) -> Self {
+    pub(crate) const fn new(パイプラインキー: パイプラインキー, 材質id: 大域材質ID) -> Self {
         Self { パイプラインキー, 材質id }
     }
 }

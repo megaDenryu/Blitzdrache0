@@ -85,7 +85,7 @@ mod tests {
     fn 試験用id(名前: &str) -> アセットID {
         match アセットID::try_new(名前) {
             Ok(id) => id,
-            Err(誤り) => panic!("試験用IDの生成に失敗した: {誤り}"),
+            Err(誤り) => panic!("テスト用IDの生成に失敗した: {誤り}"),
         }
     }
 

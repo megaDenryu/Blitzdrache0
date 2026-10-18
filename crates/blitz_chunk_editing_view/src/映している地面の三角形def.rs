@@ -52,7 +52,3 @@ where
         Some(光線.距離だけ進んだ点(距離))
     }
 }
-
-#[cfg(test)]
-#[path = "映している地面の三角形def/映している地面の三角形tests.rs"]
-mod 映している地面の三角形tests;

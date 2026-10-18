@@ -22,7 +22,7 @@ mod チャンク描画資源def;
 #[path = "シーン描画資源def/描画対象の頂点の書き換え.rs"]
 mod 描画対象の頂点の書き換え;
 #[path = "シーン描画資源def/描画対象資源def.rs"]
-mod 描画対象資源def;
+pub(crate) mod 描画対象資源def;
 #[path = "シーン描画資源def/描画発行受け皿.rs"]
 mod 描画発行受け皿;
 #[path = "シーン描画資源def/束の可視id列def.rs"]
@@ -83,7 +83,3 @@ impl シーン描画資源 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "シーン描画資源def/シーン描画資源の世代tests.rs"]
-mod シーン描画資源の世代tests;

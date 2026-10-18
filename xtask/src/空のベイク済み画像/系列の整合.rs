@@ -4,15 +4,11 @@
 //!
 //! 前提: 記録側が1本ずつの列として残す上限は256フレームであり、検収の160フレームより長いため、列は実行の全フレームを覆う(`crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計/atmosphere.rs`)。
 
-#[cfg(test)]
-#[path = "系列の整合/整合tests.rs"]
-mod 整合tests;
-
 use super::run::フレーム数;
 use super::パス数::生成パス数の列;
 use crate::acceptance::{判定Error, 判定の名前};
 
-pub(super) fn check列の整合(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定Error> {
+pub(crate) fn check列の整合(列: &生成パス数の列, 条件名: &str) -> Result<(), 判定Error> {
     数えたフレーム数の判定名(条件名).try_一致を課す(列.数えたフレーム数, フレーム数)?;
     let 読めた長さ = u64::try_from(列.フレームごと.len()).unwrap_or(u64::MAX);
     列の長さの報告の判定名(条件名).try_一致を課す(列.報告された列の長さ, 読めた長さ)?;

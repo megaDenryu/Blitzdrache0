@@ -20,20 +20,3 @@ impl 層割当 {
         [self.草.as_str(), self.泥.as_str(), self.岩.as_str(), self.砂.as_str()]
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 参照する材質名一覧は4層の順で返る() {
-        let 対象 = 層割当 {
-            草: "grass_a".to_string(),
-            泥: "dirt_a".to_string(),
-            岩: "rock_a".to_string(),
-            砂: "sand_a".to_string(),
-        };
-        assert_eq!(対象.参照する材質名一覧(), ["grass_a", "dirt_a", "rock_a", "sand_a"]);
-    }
-}

@@ -8,11 +8,11 @@
 #[path = "シーンビューのカメラdef/カメラの向きと距離def.rs"]
 mod カメラの向きと距離def;
 #[path = "シーンビューのカメラdef/ドラッグの状態def.rs"]
-mod ドラッグの状態def;
+pub(crate) mod ドラッグの状態def;
 #[path = "シーンビューのカメラdef/描く前の視点の整えdef.rs"]
-mod 描く前の視点の整えdef;
+pub(crate) mod 描く前の視点の整えdef;
 #[path = "シーンビューのカメラdef/映し方を持つカメラdef.rs"]
-mod 映し方を持つカメラdef;
+pub(crate) mod 映し方を持つカメラdef;
 
 use std::time::Instant;
 
@@ -142,7 +142,3 @@ impl シーンビューのカメラ {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "シーンビューのカメラdef/平行投影の操作tests.rs"]
-mod 平行投影の操作tests;

@@ -119,16 +119,3 @@ fn 寿命より後ろ(表記: &str) -> Option<&str> {
         None => 残り,
     })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::{参照の参照先, 可変参照の参照先};
-
-    #[test]
-    fn 生の識別子の寿命も読み飛ばして参照先を読む() {
-        for 寿命 in ["", "'a ", "'static ", "'r#fn ", "'r#impl "] {
-            assert_eq!(可変参照の参照先(&format!("&{寿命}mut Self")), Some("Self"), "{寿命}");
-            assert_eq!(参照の参照先(&format!("&{寿命}Self")), Some("Self"), "{寿命}");
-        }
-    }
-}

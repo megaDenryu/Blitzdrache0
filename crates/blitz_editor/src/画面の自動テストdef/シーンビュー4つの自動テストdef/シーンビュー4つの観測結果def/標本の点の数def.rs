@@ -68,7 +68,3 @@ impl 標本の点の数Map {
             .join("、")
     }
 }
-
-#[cfg(test)]
-#[path = "標本の点の数def/標本の点の数tests.rs"]
-mod 標本の点の数tests;

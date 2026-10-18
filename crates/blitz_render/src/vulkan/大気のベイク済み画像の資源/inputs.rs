@@ -5,9 +5,6 @@
 //! それに計算の発行前へ押し込む定数だけである。即時定数のバイト並びは`生成の即時定数def`、
 //! 計算の班数の求め方は`計算の班数`が持つ。
 
-#[cfg(test)]
-#[path = "inputs/生成する組tests.rs"]
-mod 生成する組tests;
 #[path = "inputs/生成の即時定数def.rs"]
 mod 生成の即時定数def;
 #[path = "inputs/計算の班数.rs"]

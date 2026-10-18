@@ -67,12 +67,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn 単精度から広げて狭めると元の長さへ戻る() {
-        let 長さ = メートル::new(12.375);
-        assert_eq!(大域メートル::fromメートル(長さ).try_toメートル(), Ok(長さ));
-    }
-
-    #[test]
     fn 非有限と単精度の範囲を超える長さを拒む() {
         assert_eq!(大域メートル::new(f64::NAN).try_toメートル(), Err(単位変換Error::非有限値));
         assert_eq!(大域メートル::new(1.0e300).try_toメートル(), Err(単位変換Error::単精度範囲外));

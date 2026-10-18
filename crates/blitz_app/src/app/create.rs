@@ -6,9 +6,6 @@
 mod 時間進行の構成値の組み立て;
 #[path = "create/遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方def.rs"]
 mod 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方def;
-#[cfg(test)]
-#[path = "create/遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方tests.rs"]
-mod 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方tests;
 
 use super::{streaming, アプリ};
 use crate::cli::起動設定;

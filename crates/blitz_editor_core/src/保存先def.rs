@@ -107,7 +107,3 @@ impl 保存先の入出力Error {
         self.種類
     }
 }
-
-#[cfg(test)]
-#[path = "保存先def/保存先tests.rs"]
-mod 保存先tests;

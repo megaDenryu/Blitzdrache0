@@ -12,23 +12,23 @@ use super::進める刻み数def::進める刻み数;
 
 /// 基本刻み・一描画で進める刻み数の上限・蓄積の上限・超過分の扱いをまとめた設定。
 #[derive(Debug, Clone, Copy)]
-pub(in crate::app) struct 時間進行の構成値 {
+pub(crate) struct 時間進行の構成値 {
     基本刻み: 秒,
     一描画で進める刻み数の上限: 進める刻み数,
 }
 
 impl 時間進行の構成値 {
-    pub(in crate::app) fn new(基本刻み: 秒, 一描画で進める刻み数の上限: 進める刻み数) -> Self {
+    pub(crate) fn new(基本刻み: 秒, 一描画で進める刻み数の上限: 進める刻み数) -> Self {
         Self {
             基本刻み, 一描画で進める刻み数の上限
         }
     }
 
-    pub(in crate::app) fn 基本刻み(self) -> 秒 {
+    pub(crate) fn 基本刻み(self) -> 秒 {
         self.基本刻み
     }
 
-    pub(in crate::app) fn 一描画で進める刻み数の上限(self) -> 進める刻み数 {
+    pub(crate) fn 一描画で進める刻み数の上限(self) -> 進める刻み数 {
         self.一描画で進める刻み数の上限
     }
 

@@ -8,7 +8,6 @@ mod write;
 pub(super) use write::{try_生値を書く, try_窓の集約を書く};
 
 use super::schedule::実行条件;
-use crate::depth_prepass_cost::record::{フレーム別の生値, 区間の分布};
 
 /// 題材とGPU時間以外の、1実行が報告する量。
 #[derive(Debug, Clone, PartialEq)]
@@ -57,4 +56,26 @@ impl 一標本 {
     pub(super) fn 合計の分布(&self) -> 区間の分布 {
         self.区間別[0]
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct 区間の分布 {
+    pub(super) 平均ミリ秒: f64,
+    pub(super) p50ミリ秒: f64,
+    pub(super) p95ミリ秒: f64,
+    pub(super) 標本数: u64,
+}
+
+impl 区間の分布 {
+    pub(super) fn 標本数を数へ(self) -> usize {
+        usize::try_from(self.標本数).unwrap_or(usize::MAX)
+    }
+}
+
+/// フレーム1枚ぶんの1区間の値。窓へ入る前の生の値である。
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct フレーム別の生値 {
+    pub(super) 読み取り順: u64,
+    pub(super) 区間名: String,
+    pub(super) 経過ミリ秒: f64,
 }

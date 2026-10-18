@@ -22,7 +22,7 @@ mod cell_frustum;
 #[path = "クラスタ多光源/interval.rs"]
 mod interval;
 #[path = "クラスタ多光源/narrowing.rs"]
-mod narrowing;
+pub(crate) mod narrowing;
 #[path = "クラスタ多光源/クラスタの奥行き範囲def.rs"]
 mod クラスタの奥行き範囲def;
 #[path = "クラスタ多光源/クラスタ写像def.rs"]
@@ -58,7 +58,7 @@ mod 割り当ての突き合わせ;
 #[path = "クラスタ多光源/四角形までの距離.rs"]
 mod 四角形までの距離;
 #[path = "クラスタ多光源/奥行きの薄切り.rs"]
-mod 奥行きの薄切り;
+pub(crate) mod 奥行きの薄切り;
 #[path = "クラスタ多光源/局所光の影響範囲の球def.rs"]
 mod 局所光の影響範囲の球def;
 #[path = "クラスタ多光源/平行投影のクラスタの奥行き範囲def.rs"]
@@ -68,7 +68,7 @@ mod 平行投影のクラスタ写像def;
 #[path = "クラスタ多光源/平行投影のセルの対応.rs"]
 mod 平行投影のセルの対応;
 #[path = "クラスタ多光源/平行投影の奥行きの薄切り.rs"]
-mod 平行投影の奥行きの薄切り;
+pub(crate) mod 平行投影の奥行きの薄切り;
 #[path = "クラスタ多光源/平行投影の映す範囲の半分の長さdef.rs"]
 mod 平行投影の映す範囲の半分の長さdef;
 #[path = "クラスタ多光源/平行投影への対応def.rs"]
@@ -84,48 +84,21 @@ mod 映し方ごとのクラスタ写像def;
 #[path = "クラスタ多光源/映し方に依らないクラスタ格子の形def.rs"]
 mod 映し方に依らないクラスタ格子の形def;
 #[path = "クラスタ多光源/点光源の放射def.rs"]
-mod 点光源の放射def;
+pub(crate) mod 点光源の放射def;
 #[path = "クラスタ多光源/球との交差.rs"]
 mod 球との交差;
 #[path = "クラスタ多光源/球との厳密な交差.rs"]
 mod 球との厳密な交差;
 #[path = "クラスタ多光源/画面のタイル.rs"]
-mod 画面のタイル;
+pub(crate) mod 画面のタイル;
 #[path = "クラスタ多光源/視野の半角の正接def.rs"]
 mod 視野の半角の正接def;
 #[path = "クラスタ多光源/読み戻した割り当ての確認.rs"]
 mod 読み戻した割り当ての確認;
 
 #[cfg(test)]
-#[path = "クラスタ多光源/cell_frustum_tests.rs"]
-mod cell_frustum_tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/frustum_sampling.rs"]
-mod frustum_sampling;
-#[cfg(test)]
-#[path = "クラスタ多光源/クラスタ写像tests.rs"]
-mod クラスタ写像tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/クラスタ多光源test準備.rs"]
-mod クラスタ多光源test準備;
-#[cfg(test)]
 #[path = "クラスタ多光源/セル添字tests.rs"]
 mod セル添字tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/単精度の写し.rs"]
-mod 単精度の写し;
-#[cfg(test)]
-#[path = "クラスタ多光源/単精度の写しの一致tests.rs"]
-mod 単精度の写しの一致tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/単精度の写しの標本.rs"]
-mod 単精度の写しの標本;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影test準備.rs"]
-mod 平行投影test準備;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影のセルの直方体tests.rs"]
-mod 平行投影のセルの直方体tests;
 #[cfg(test)]
 #[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
 mod 平行投影のセル添字tests;
@@ -136,41 +109,14 @@ mod 平行投影の写像の材料の拒否tests;
 #[path = "クラスタ多光源/平行投影の割り当ての突き合わせtests.rs"]
 mod 平行投影の割り当ての突き合わせtests;
 #[cfg(test)]
-#[path = "クラスタ多光源/平行投影の単精度の写し.rs"]
-mod 平行投影の単精度の写し;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の単精度の写しの一致tests.rs"]
-mod 平行投影の単精度の写しの一致tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の単精度の写しの区間tests.rs"]
-mod 平行投影の単精度の写しの区間tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の取りこぼしtests.rs"]
-mod 平行投影の取りこぼしtests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の独立した構成tests.rs"]
-mod 平行投影の独立した構成tests;
-#[cfg(test)]
 #[path = "クラスタ多光源/推奨の影響半径tests.rs"]
 mod 推奨の影響半径tests;
 #[cfg(test)]
 #[path = "クラスタ多光源/減衰tests.rs"]
 mod 減衰tests;
 #[cfg(test)]
-#[path = "クラスタ多光源/点光源の放射tests.rs"]
-mod 点光源の放射tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/独立した構成.rs"]
-mod 独立した構成;
-#[cfg(test)]
-#[path = "クラスタ多光源/球との交差tests.rs"]
-mod 球との交差tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/球との厳密な交差tests.rs"]
-mod 球との厳密な交差tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/球と錐台の境界tests.rs"]
-mod 球と錐台の境界tests;
+#[path = "クラスタ多光源/読み戻した割り当ての書式tests.rs"]
+mod 読み戻した割り当ての書式tests;
 
 pub use attenuation_window::減衰の窓;
 pub use cell_frustum::クラスタ格子のセルの錐台;

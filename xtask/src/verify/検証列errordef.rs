@@ -25,6 +25,7 @@ pub enum 検証列Error {
     段の出力を読めなかった(std::io::Error),
     段の終了を待てなかった(std::io::Error),
     段の出力を流すスレッドが落ちた,
+    知らない引数 { 引数: String },
 }
 
 impl std::error::Error for 検証列Error {}
@@ -61,6 +62,7 @@ impl std::fmt::Display for 検証列Error {
             Self::段の出力を読めなかった(誤り) => write!(書き先, "段の子プロセスの出力を読めなかった: {誤り}"),
             Self::段の終了を待てなかった(誤り) => write!(書き先, "段の子プロセスの終了を待てなかった: {誤り}"),
             Self::段の出力を流すスレッドが落ちた => write!(書き先, "段の出力を端末とログへ流すスレッドが落ちた"),
+            Self::知らない引数 { 引数 } => write!(書き先, "知らない引数 {引数} が渡された。使い方: cargo xtask verify [--before-merge]"),
         }
     }
 }

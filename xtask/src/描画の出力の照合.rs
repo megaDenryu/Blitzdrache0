@@ -10,37 +10,37 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断13」の検証の(2)
 
 #[path = "描画の出力の照合/入口の出力def.rs"]
-mod 入口の出力def;
+pub(crate) mod 入口の出力def;
 #[path = "描画の出力の照合/入口の実行係def.rs"]
 mod 入口の実行係def;
 #[path = "描画の出力の照合/入口の照合の結果def.rs"]
 mod 入口の照合の結果def;
 #[path = "描画の出力の照合/出力の相対パスdef.rs"]
-mod 出力の相対パスdef;
+pub(crate) mod 出力の相対パスdef;
 #[path = "描画の出力の照合/出力の食い違い.rs"]
-mod 出力の食い違い;
+pub(crate) mod 出力の食い違い;
 #[path = "描画の出力の照合/基準のラベルdef.rs"]
-mod 基準のラベルdef;
+pub(crate) mod 基準のラベルdef;
 #[path = "描画の出力の照合/基準の表def.rs"]
-mod 基準の表def;
+pub(crate) mod 基準の表def;
 #[path = "描画の出力の照合/基準の表のファイルdef.rs"]
-mod 基準の表のファイルdef;
+pub(crate) mod 基準の表のファイルdef;
 #[path = "描画の出力の照合/報告の項目def.rs"]
-mod 報告の項目def;
+pub(crate) mod 報告の項目def;
 #[path = "描画の出力の照合/更新されたファイルの走査.rs"]
-mod 更新されたファイルの走査;
+pub(crate) mod 更新されたファイルの走査;
 #[path = "描画の出力の照合/検収の入口def.rs"]
-mod 検収の入口def;
+pub(crate) mod 検収の入口def;
 #[path = "描画の出力の照合/照合errordef.rs"]
-mod 照合errordef;
+pub(crate) mod 照合errordef;
 #[path = "描画の出力の照合/照合の集計def.rs"]
-mod 照合の集計def;
+pub(crate) mod 照合の集計def;
 #[path = "描画の出力の照合/照合係def.rs"]
 mod 照合係def;
 #[path = "描画の出力の照合/照合置き場def.rs"]
-mod 照合置き場def;
+pub(crate) mod 照合置き場def;
 #[path = "描画の出力の照合/走査の範囲def.rs"]
-mod 走査の範囲def;
+pub(crate) mod 走査の範囲def;
 
 use std::process::ExitCode;
 

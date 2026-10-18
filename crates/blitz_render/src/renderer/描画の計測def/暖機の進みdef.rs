@@ -6,10 +6,6 @@
 //! 済んだ後に焼き直したフレームが来ても、済んだままにする。焼き直したフレームは、フレームのGPU時間の標本の共有の焼き上げの有無で別の場面に分ける。
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`「5.1 性能の要求3の計測の手段」
 
-#[cfg(test)]
-#[path = "暖機の進みdef/暖機の進みtests.rs"]
-mod 暖機の進みtests;
-
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::パス別gpu計測::共有の焼き上げの有無;
 
@@ -29,7 +25,7 @@ pub(super) enum 暖機の進み {
 }
 
 impl 暖機の進み {
-    pub(super) const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self::焼き上げを送信していない
     }
 

@@ -22,16 +22,10 @@ mod 固定刻みの番号def;
 #[cfg(test)]
 #[path = "時間進行配線def/固定刻みの番号tests.rs"]
 mod 固定刻みの番号tests;
-#[cfg(test)]
-#[path = "時間進行配線def/実時間の蓄積器tests.rs"]
-mod 実時間の蓄積器tests;
 #[path = "時間進行配線def/描画機会の番号def.rs"]
 mod 描画機会の番号def;
 #[path = "時間進行配線def/描画補間の割合def.rs"]
 mod 描画補間の割合def;
-#[cfg(test)]
-#[path = "時間進行配線def/描画補間の割合tests.rs"]
-mod 描画補間の割合tests;
 #[path = "時間進行配線def/時間進行の構成値def.rs"]
 mod 時間進行の構成値def;
 #[path = "時間進行配線def/正の刻みの本数def.rs"]
@@ -42,12 +36,16 @@ mod 進める刻み数def;
 #[path = "時間進行配線def/進め方の選び分けtests.rs"]
 mod 進め方の選び分けtests;
 
+#[cfg(test)]
+pub(crate) use accumulator::実時間の蓄積器;
+#[cfg(test)]
+pub(crate) use advance::固定刻みの進め方;
 pub(in crate::app) use continuation::描画機会の続き;
 pub(in crate::app) use この描画の時間の進みdef::この描画の時間の進み;
 pub(crate) use 固定刻みの番号def::固定刻みの番号;
 pub(crate) use 描画機会の番号def::描画機会の番号;
 pub(crate) use 描画補間の割合def::描画補間の割合;
-pub(in crate::app) use 時間進行の構成値def::時間進行の構成値;
+pub(crate) use 時間進行の構成値def::時間進行の構成値;
 pub(crate) use 正の刻みの本数def::正の刻みの本数;
 pub(crate) use 進める刻み数def::進める刻み数;
 

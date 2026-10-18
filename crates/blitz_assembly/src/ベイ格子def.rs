@@ -58,11 +58,6 @@ mod grid_recipe_tests;
 #[cfg(test)]
 #[path = "ベイ格子def/ornament_recipe_tests.rs"]
 mod ornament_recipe_tests;
-/// 骨格方式の試験(`crates/blitz_assembly/src/expansion/骨格方式tests.rs`)が、格子から作った手順と規則から作った
-/// 手順の配置表を突き合わせるために材料を借りる。展開の層のカタログがそちらにあるためである。
-#[cfg(test)]
-#[path = "ベイ格子def/ベイ格子test準備.rs"]
-pub(crate) mod ベイ格子test準備;
 #[cfg(test)]
 #[path = "ベイ格子def/ベイ格子の棄却tests.rs"]
 mod ベイ格子の棄却tests;

@@ -14,7 +14,7 @@ mod draw;
 #[path = "時刻別の空/error.rs"]
 mod error;
 #[path = "時刻別の空/judgment.rs"]
-mod judgment;
+pub(crate) mod judgment;
 #[path = "時刻別の空/moment.rs"]
 mod moment;
 #[path = "時刻別の空/region.rs"]
@@ -24,21 +24,15 @@ mod report;
 #[path = "時刻別の空/run.rs"]
 mod run;
 #[path = "時刻別の空/stats.rs"]
-mod stats;
-#[cfg(test)]
-#[path = "時刻別の空/判定tests.rs"]
-mod 判定tests;
+pub(crate) mod stats;
 #[path = "時刻別の空/地形の破綻防止帯.rs"]
-mod 地形の破綻防止帯;
+pub(crate) mod 地形の破綻防止帯;
 #[path = "時刻別の空/太陽円盤の不変性.rs"]
 mod 太陽円盤の不変性;
 #[path = "時刻別の空/太陽円盤の差分.rs"]
 mod 太陽円盤の差分;
 #[path = "時刻別の空/画像の判定.rs"]
-mod 画像の判定;
-#[cfg(test)]
-#[path = "時刻別の空/画像の判定tests.rs"]
-mod 画像の判定tests;
+pub(crate) mod 画像の判定;
 #[path = "時刻別の空/画素の確認.rs"]
 mod 画素の確認;
 

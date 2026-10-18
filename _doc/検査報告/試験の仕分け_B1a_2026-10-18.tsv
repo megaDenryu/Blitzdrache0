@@ -1,0 +1,162 @@
+クレート	ファイル	関数名	区分	私有に頼る	理由	移した先
+blitz_sim	crates/blitz_sim/src/contact/pipeline/island_wake_tests.rs	端へ加えた衝撃が細分一本で三つの箱の島の全部を同じ理由で起こす	残す_受入・反証		設計正本が試験のファイルを名指す(判断18。Issue #80)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/side_by_side_rest_record.rs	側面で接する二つの箱の島の分割と静穏の四条件を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/side_by_side_rest_tests.rs	側面で接する二つの箱の島が休止し衝撃で二つとも起きる	残す_受入・反証		設計正本が試験のファイルを名指し、受入条件として書く(判断18)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/stacked_slope_cone_record.rs	一次計測_坂の上の二段の箱の対ごとの乗数と円錐の比を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/stacked_slope_record.rs	本実装の検収_坂の上の二段の箱を受理の倍率と旧の形で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_eigen_distribution_record.rs	偽の固有値の下限の帯_塔の刻みごとの分布を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_gap_record.rs	塔の上下の箱の隔たりと接触点集合の欠けを綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs	休止の有無で千刻み後の配置が接触余白以内で一致する	迷う	休止を判定せずに一刻み進める(pub(in crate::contact)・#[cfg(test)] 専用)	`休止を判定せずに一刻み進める`は試験専用の私有の経路である。1000刻みを2本回す長い物理の場面でもあり、xtask のコマンドへ移す候補	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs	同じ入力の二回の実行が全剛体の配置と速度でビット一致する	移す_決定性	`箱の塔の場面を作る`(tower_fixture)	同じ入力の2回の実行がビット一致する	crates/blitz_sim/src/テストツール/決定性/箱の塔の二回の実行の一致.rs
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_manifold_size_record.rs	塔の接触点集合の点の数と有効集合の走査の費用を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_margin_point_record.rs	塔の余白の内側の点が連立方程式へどう効いたかを綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_rest_condition_record.rs	塔が休止しない原因の静穏の四条件を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_rest_probe.rs	塔の休止の前後を新形と旧の形で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_rest_tests.rs	箱十段の塔が六百刻み以内に休止し衝撃で全体が起きる	残す_受入・反証		設計正本が試験のファイルを名指す(判断18)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_rest_tests.rs	運動学的な床が動き出すと上の箱が起きる	残す_受入・反証		設計正本が試験のファイルを名指す(判断18)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_row_admission_record.rs	行を積まない候補_塔を三つの適用規則で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_standing_tests.rs	箱十段の塔が六百刻みのあいだ全部の接触の食い込みを接触余白以内に保つ	残す_受入・反証		設計正本が試験のファイルを名指し、受入条件として書く(判断12・18)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/tower_substep_count_tests.rs	細分数ごとの塔の定常の最大の食い込みを表にする	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/transition_discard_tests.rs	運動種別を状態遷移させた剛体を含む接触の履歴が工程1で捨てられる	残す_受入・反証		設計正本が中身を文で書く(剛体の状態と接触.md 判断7・16。ファイルの冒頭が検査を名乗る)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/transition_history_probe.rs	落ちた場面の刻み_箱三段の塔の履歴と休止を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/休止の時間の不変性tests.rs	休止までに要る連続静穏の物理時間が細分数に依らない	移す_法則	`細分数を指定した箱の塔の場面を作る`(tower_fixture)・`休止と判定する連続静穏の時間`	休止までの物理時間が細分数に依らない(判断18・19)	crates/blitz_sim/src/テストツール/法則/休止までの物理時間の細分数への不変性.rs
+blitz_sim	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs	坂の上の二段の箱は受理の倍率を振っても分類が変わらない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱の計器.rs	落ちた場面の刻み_坂の上の二段の箱を受理の倍率と旧の形で綴る	迷う		`#[ignore]` の計器だが本文に `assert_eq!` があり、表明で合否を判定する可能性があるため消さない	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/基準原点の選択tests.rs	剛体どうしの対の基準原点は配置一覧の並びに依らず識別子の小さい剛体の粗い位置である	残す_受入・反証		設計正本が試験のファイルを名指す(判断3)	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/接触の工程tests.rs	一定の力を加えた運動量の変化は細分数に依らず基本刻みと力の積である	移す_法則	`テスト工程を作る`・`基本刻みの秒`(接触の工程test準備)	運動量の変化が細分数に依らない(判断19)	crates/blitz_sim/src/テストツール/法則/細分数に依らない運動量の変化.rs
+blitz_sim	crates/blitz_sim/src/contact/pipeline/接触の工程tests.rs	衝撃を加えた運動量の変化は細分数に依らず衝撃そのものである	移す_法則	`テスト工程を作る`・`基本刻みの秒`(接触の工程test準備)	運動量の変化が細分数に依らない(判断19)	crates/blitz_sim/src/テストツール/法則/細分数に依らない運動量の変化.rs
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/alternative_discard_tower.rs	本番の代わりの捨て方の塔_本番と二つの候補を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/alternative_discard_tower.rs	本番の代わりの捨て方の塔_連言の候補の相対比を振って綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/tower_discard_count.rs	塔の捨てた向きの本数_本番と候補シータを対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/tower_rest_quality.rs	塔の休止の質_本番と連言の候補を対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/tower_rest_step.rs	塔の休止の刻み_候補アルファを綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/tower_rest_step.rs	塔の休止の刻み_候補シータダッシュを綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/tower_rest_step.rs	塔の休止の刻み_本番と候補シータを対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/反事実の破棄.rs	同じ軌道の上で判定を比べる_箱十段の塔を本番の軌道で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/固有値の相対の広がり.rs	固有値の相対分布_剛体どうしの二場面を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/増分の不確かさ.rs	増分と不確かさの率_剛体どうしの二場面を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/接線の雑音の床.rs	接線の雑音の床_剛体どうしの二場面を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/段階a3/由来ごとの行の許容差.rs	行ごとの許容差の由来_塔の求解を二つの由来で対にして綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/pipeline/細分の衝撃tests.rs	衝撃は最初の細分だけで一度だけ適用される	移す_法則	`剛体の接触の一刻みの工程`・`接触の品質と時間の構成値`・`接触の空間と世界`・`接触の解法ソルバー`・`接触履歴の保持`の構築	衝撃は最初の細分だけで一度だけ適用される(判断7・19)	crates/blitz_sim/src/テストツール/法則/細分の衝撃の一度だけの適用.rs
+blitz_sim	crates/blitz_sim/src/contact/scene/cone_breach_record.rs	保持しているあいだの円錐の比の推移を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/cone_breach_record.rs	円錐を超える細分の内訳を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/cone_breach_record.rs	境界の周囲で円錐を超える細分を走査する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/hold_limit_record.rs	保持から滑走へ移る境界を百分の一刻みで記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/hold_limit_record.rs	保持できる傾きの上限を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/normal_iteration_record.rs	一細分の中の法線の反復の収束を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/sliding_normal_budget_record.rs	滑走中の法線の収支と倍精度の参照の比を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/分かれる細分の走査.rs	分類が分かれる組の対が分岐する細分を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/坂の境界の表.rs	坂の境界の保持と滑走の表を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/坂の境界の表.rs	坂の境界の単精度と倍精度の差を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/坂の境界の表.rs	構成を突き合わせる一組の変位と分類を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/平行移動の表.rs	世界内の平行移動で保持と滑走の分類が変わるかを記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/平行移動の表.rs	世界内の平行移動で単精度と倍精度の差がどう変わるかを記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/振動の走査.rs	細分ごとの円錐の比と再構成された速さの振れを記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差の表.rs	解法の許容差だけを振って保持と滑走の分類が変わるかを記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差の表.rs	解法の許容差だけを振って単精度と倍精度の差がどう変わるかを記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/matrix.rs	本実装の検収_二十七組を本番の適用規則で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/matrix.rs	本実装の検収_刻み二倍の平行移動と正接零点五八を本番と候補一で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/matrix.rs	本実装の検収_細分十六本の正接零点五五を三方向と旧の形で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/variants.rs	裁定の材料_倍率を受理の判定だけへ届かせて遠方の正接零点五八と二十七組を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/variants.rs	裁定の材料_閾値の帯四倍で境界の走査と二十七組と細分十六本を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/失敗の計器.rs	落ちた場面の細分_許容差の境界の正接零点四八から零点五二を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/stage_c/失敗の計器.rs	落ちた場面の細分_遠方の正接零点五八を受理の倍率ごとに綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/一組の軌道を細分ごとに綴る計器.rs	許容差依存の一組を細分ごとに記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/一組の軌道を細分ごとに綴る計器.rs	静止摩擦係数零点八の反例を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え.rs	固有の向きの採否_受理の判定だけへ届く零点五倍の退避を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え.rs	固有の向きの採否_遠方の正接零点五八を受理一倍と二倍の窓で読む	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/alternative_discard_record.rs	本番の代わりの捨て方_緩い坂の回し四十五度と零度を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/alternative_discard_record.rs	本番の代わりの捨て方_連言の候補の相対比を振って緩い坂を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/alternative_discard_record.rs	本番の代わりの捨て方_遠方の正接零点五八を三つの受理の倍率で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/branch_divergence_window.rs	本番と候補の分岐の窓_細分十六本の正接零点五五を本番と候補の対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/eigen_relative_spread_record.rs	固有値の相対分布_坂の二場面を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/increment_uncertainty_record.rs	増分と不確かさの率_坂の二場面を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/carried_state_window.rs	細分零の持ち越し_本番と代わりの捨て方の状態を項目ごとに突き合わせる	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/discrete_mark_divergence.rs	離散の印の食い違い_窓の中で本番と代わりの捨て方を突き合わせる	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/first_substep_only_window.rs	細分零だけの捨て方_代わりの捨て方を先頭の数細分だけ当てて九千六百細分進める	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/long_run_window.rs	一刻みの摂動の長い走行_本番だけを二本九千六百細分進める	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/perturbation_control_window.rs	摂動の対照の窓_細分十六本の正接零点五五を三つの対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/reconstruction_window.rs	速度の再構成の床_細分零の再構成の前と後を本番と代わりの捨て方で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/捨てた向きの総数調べの走行.rs	捨てた向きの出現頻度_細分十六本の正接零点五五を本番だけで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/stage_c_probes/規則の切り替えの追跡.rs	判定の差し替えの追跡_三本の走行を細分五まで並べる	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/代わりの捨て方の退行.rs	代わりの捨て方の退行_三つの規則を二十七組と細分十六本で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/倍精度の階数.rs	倍精度の階数_遠方の正接零点五八の細分六十四を単精度と並べる	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/候補の軸.rs	候補の軸_右辺の判定を当てない候補アルファを倍率ごとに綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/候補の軸.rs	候補の軸_基準原点に相対な座標から許容差を導く候補ゼータを倍率ごとに綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/候補の軸.rs	候補の軸_本番の適用規則を同じ窓の数えで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/固有値の下限の帯.rs	偽の固有値の下限の帯_坂の細分十六本を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/固有値の下限の比.rs	偽の固有値の下限の相対比_候補イータと本番を遠方の正接零点五八で並べる	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/基準原点に相対な向きの詳細.rs	基準原点の向きの内訳_候補シータダッシュの細分六十から六十六を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/基準原点に相対な向きの詳細.rs	基準原点の向きの内訳_本番の軌道で基準原点の式の採否を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/基準原点に相対な坂の許容差.rs	基準原点の坂の許容差_回し四十五度の緩い坂を候補シータダッシュで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/基準原点に相対な破棄.rs	基準原点で捨てる_候補シータダッシュを受理の倍率ごとに綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/姿勢ごとの接触の識別.rs	姿勢ごとの接触の識別_緩い坂を四十五度の近傍で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/姿勢ごとの接触の識別.rs	姿勢ごとの接触の識別_緩い坂を回し零度と三十度と四十五度で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/捨てた向きの詳細.rs	捨てた向きの内訳_候補アルファが滑走へ移る手前を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/捨てた向きの詳細.rs	捨てた向きの内訳_候補ゼータが滑走へ移る手前を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/接線の雑音の床.rs	接線の雑音の床_四十五度の近傍を四本の回しで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/接線の雑音の床.rs	接線の雑音の床_緩い坂を原点と遠方で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/接線の雑音の床.rs	接線の雑音の床_緩い坂を回し三十度と四十五度で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/最初に円錐を超えた細分.rs	円錐を最初に超えた細分_細分十六本の正接零点五五を四つの規則で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/滑走の前の円錐の比.rs	滑走の前の円錐の比_細分十六本の正接零点五五を四つの規則で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/相対固有値の余裕.rs	下限のすぐ上の向きの余裕_四十度から五十度を一度刻みで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/相対固有値の余裕.rs	下限のすぐ上の向きの余裕_回し四十五度で三つの腕を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/箱の腕ごとの雑音の床.rs	箱の腕の雑音の床_回し四十五度で三つの腕を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/箱の腕ごとの雑音の床.rs	箱の腕の雑音の床_回し零度で三つの腕を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/行に載る捨てた成分.rs	捨てた成分と行の残差_回し四十五度と零度の定常を対で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/雑音の床の破棄.rs	雑音の床で捨てる_候補シータを受理の倍率ごとに綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/雑音の床の破棄.rs	雑音の床で捨てる_本番の適用規則を同じ数えで綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/雑音の床の退行.rs	雑音の床の退行_候補シータの二十七組と細分十六本を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/固有の向きの切り替え/雑音の床の退行.rs	雑音の床の退行_本番の適用規則を同じ組で綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/忠実度tests.rs	記録しながら進めた六十四細分は本番の細分と全桁一致する	残す_受入・反証		_doc/設計/剛体の状態と接触.md 394行(5)が記録しながら進める工程と本番の細分の全桁一致を固定する試験として書く	
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/行の許容/acceptance_scale.rs	行を積まない候補_受理の倍率だけを振って記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/行の許容/六本の軸.rs	行を積まない候補_六つの軸で記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/行の許容/解けなかった細分の所在.rs	行を積まない候補_解けなかった細分を突き止める	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/行の許容/重ねた反例.rs	行を積まない候補_重ねた反例を三つの適用規則で記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/doubled_ulp_translation.rs	五つの軸_刻み二倍の平行移動の一組を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/上端の正接の走査.rs	五つの軸_走査の上端を正接零点六零まで伸ばして記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/休止の後の傾き.rs	五つの軸_休ませてから傾けた一組を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/十六本の細分.rs	五つの軸_細分十六本の一組を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/右辺の許容差の零.rs	五つの軸_右辺の許容差を零にして受理だけを振った一組を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/右辺の零の失敗の所在.rs	五つの軸_右辺零で受理零点五倍の解けなかった細分を突き止める	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/回転済みの受理.rs	五つの軸_回し三十度と四十五度の採否を記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/numeric_contract_record/許容差依存/説明されない軸/軸をまたぐ右辺の零.rs	五つの軸_候補一を五つの軸で記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/sequential_projection_record.rs	順の射影と同時解の接線の乗数を細分ごとに並べて記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/sliding_normal_impulse_record.rs	滑走中の法線の乗数の合計の比を係数と位置の反復回数ごとに記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/slope_tolerance_scale_tests.rs	受理の倍率二倍でも正接零点五零と零点五五を三方向で保持し零点六一で滑走する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/slope_tolerance_scale_tests.rs	受理の倍率零点五倍でも正接零点五零と零点五五を三方向で保持し零点六一で滑走する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/sticking_candidate_record.rs	粘着の候補の決着を傾きごとに記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/tolerance_boundary_record.rs	許容差の境界の走査を綴る	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	接線を接触点ごとに順に射影すると正接零点五零の坂の箱が滑り出す	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	鉛直軸まわりに回しても正接零点五零と零点五五を保持し正接零点六一で滑走する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	静止摩擦の位置拘束を外すと緩い坂の箱が下る	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	静止摩擦係数の三分の二の坂の箱は三千六百刻みで一ミリメートル以下しか動かない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	静止摩擦係数より急な坂の箱は滑り出す	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂tests.rs	静止摩擦係数より緩い坂の箱は三千六百刻みで一ミリメートル以下しか動かない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs	対照の旧の形では細分数十六で正接零点五五の箱が滑走する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs	本番の細分数十六で正接零点五五の箱が三方向とも保持する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂の遠方への平行移動tests.rs	刻み二倍の平行移動と正接零点五八で受理の倍率を振っても分類が変わらない	消した_Red		Issue #98・#103 の欠陥を Red のまま残していた。オーナーの決定により消した	
+blitz_sim	crates/blitz_sim/src/contact/scene/坂の遠方への平行移動tests.rs	刻み二倍の平行移動と正接零点五八で行を落としても行を落とさない候補と分類が一致する	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/法線の乗数の合計tests.rs	法線の乗数の合計は位置の反復回数を増やしても真の法線力積から離れない	残す_受入・反証		判断12の受入条件(反復回数を増やしても法線の乗数の合計が真の値から離れない)を固定する物理の受入の試験	
+blitz_sim	crates/blitz_sim/src/contact/scene/滑走の減速tests.rs	滑走の減速度を動摩擦係数ごとに記録する	消した_計器			
+blitz_sim	crates/blitz_sim/src/contact/scene/滑走の減速tests.rs	滑走中の減速度は動摩擦係数を振っても解析値と一パーセント以内で一致する	消した_Red		Issue #98・#103 の欠陥を Red のまま残していた。オーナーの決定により消した	
+blitz_sim	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs	保持中に一点が離れる細分でも粘着の候補が相補条件と円錐を満たす	残す_受入・反証		_doc/設計/剛体の状態と接触.md 378行が「初めの食い込みが残る1細分目と保持中に1点が離れる細分のどちらでも粘着の候補が相補条件と円錐を同時に満たす」を検査として書く	
+blitz_sim	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs	初めの食い込みが残る一細分目でも粘着の候補が滑走へ落ちない	残す_受入・反証		_doc/設計/剛体の状態と接触.md 378行が「初めの食い込みが残る1細分目と保持中に1点が離れる細分のどちらでも粘着の候補が相補条件と円錐を同時に満たす」を検査として書く	
+blitz_sim	crates/blitz_sim/src/contact/scene/落下tests.rs	反発係数が高い箱を静置しても三千六百刻みで跳ねない	残す_受入・反証		判断14の反発の定量の基準を固定する物理の受入の試験	
+blitz_sim	crates/blitz_sim/src/contact/scene/落下tests.rs	落とした箱の跳ね返りの高さは反発係数の二乗を掛けた高さになる	残す_受入・反証		判断14の反発の定量の基準を固定する物理の受入の試験	
+blitz_sim	crates/blitz_sim/src/contact/scene/解放された法線反力tests.rs	円錐を超えて仮の補正を捨てる反復でも法線反力の無い点の乗数は零へ確定する	残す_受入・反証		_doc/設計/剛体の状態と接触.md 346行が「検査は、法線の乗数が0へ解放された点の古い接線の乗数が合力にも次の状態にも残らないことを…固定する」と書く	
+blitz_sim	crates/blitz_sim/src/contact/scene/解放された法線反力tests.rs	法線反力を解放された点の古い接線の乗数は円錐の合力に入らない	残す_受入・反証		_doc/設計/剛体の状態と接触.md 346行が「検査は、法線の乗数が0へ解放された点の古い接線の乗数が合力にも次の状態にも残らないことを…固定する」と書く	
+blitz_sim	crates/blitz_sim/src/contact/scene/許容差の境界tests.rs	許容差が二倍になる場面でも保持できる傾きの上限が動かない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する	
+blitz_sim	crates/blitz_sim/src/contact/scene/量子化の周期tests.rs	二段の位置では過渡の後の再構成した速さが一万分の一メートル毎秒を超えない	残す_受入・反証		判断3の二段の位置の反証(x)であり、設計正本が名指す	
+blitz_sim	crates/blitz_sim/src/contact/scene/錨の保持tests.rs	床の上で一メートル滑らせても接触の対応付けが継続のまま保たれる	残す_受入・反証		_doc/設計/剛体の状態と接触.md 445行が「床の上で箱を1メートル滑らせるあいだ4点が毎細分継続として対応付く」を検査として書く	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.解いた回数の累計	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.接線変位の長さの最大	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器/定まった解の内訳の数えdef.rs	定まった解の内訳の数え.数えるか・溜まった内訳	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.定まった解の内訳の数え	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/偽の固有値の下限に対する固有の向きの分布def.rs	偽の固有値の下限に対する固有の向きの分布::内訳から読む・下限のすぐ上に居る向きの増分の最大・真の向きの増分の最大	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def.rs	単精度の解の内訳::最大の固有値に対する倍精度の相対値・行ごとの残差の最大	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/固有値を最大で割った相対値の広がりdef.rs	固有値を最大で割った相対値の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/増分と不確かさの率の広がりdef.rs	増分と不確かさの率の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/単精度の固有の向きの内訳def.rs	単精度の固有の向きの内訳::解いたときの増分	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/固有の向きへの右辺の射影def.rs	固有の向きへの右辺の射影::許容差の射影に対する比	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs	試験の許容差の適用規則::届く先を差し替える・行を積む閾値の倍率を差し替える・偽の固有値の下限の取り決めを差し替える・右辺の向きを捨てる判定を差し替える・許容差の座標の由来を差し替える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。	

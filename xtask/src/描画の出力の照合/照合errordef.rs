@@ -12,7 +12,7 @@ use blitz_file::絶対ファイルパス;
 use super::検収の入口def::検収の入口;
 
 #[derive(Debug)]
-pub(super) enum 描画の出力の照合Error {
+pub(crate) enum 描画の出力の照合Error {
     引数の形が違う { 渡された数: usize },
     動作が分からない { 動作: String },
     ラベルが空である,

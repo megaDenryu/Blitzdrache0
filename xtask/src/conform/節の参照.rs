@@ -38,24 +38,3 @@ fn 参照とみなすか(行: &str, 開き位置: usize, 閉じ終端: usize) ->
     }
     行[閉じ終端..].starts_with('節') || 指示語接頭一覧.iter().any(|指示語| 行[..開き位置].ends_with(指示語))
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 鉤括弧に節が続く形を拾う() {
-        assert_eq!(節名を抽出する("詳細は「機械的強制」節を読む。"), vec!["機械的強制".to_string()]);
-    }
-
-    #[test]
-    fn 指示語付きの引用を拾う() {
-        assert_eq!(節名を抽出する("所在は下の「既知の逸脱」で管理する。"), vec!["既知の逸脱".to_string()]);
-    }
-
-    #[test]
-    fn 他文書のパスに続く引用は対象外() {
-        assert!(節名を抽出する("参照: `_doc/計画/開発計画.md`「定点」節").is_empty());
-    }
-}

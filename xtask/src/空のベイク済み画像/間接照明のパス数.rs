@@ -18,9 +18,6 @@
 pub(crate) mod rows;
 #[path = "間接照明のパス数/件数の判定.rs"]
 mod 件数の判定;
-#[cfg(test)]
-#[path = "間接照明のパス数/間接照明のパス数tests.rs"]
-mod 間接照明のパス数tests;
 
 pub(crate) use 件数の判定::check本数;
 
@@ -37,7 +34,7 @@ pub(crate) enum 焼き方 {
 }
 
 /// 3条件の実測が更新計画どおりであることを確かめ、報告へ載せる要約を返す。
-pub(super) fn check三条件(停止: &終了時報告, 進行: &終了時報告, 合成なし: &終了時報告) -> Result<String, 検収Error> {
+pub(crate) fn check三条件(停止: &終了時報告, 進行: &終了時報告, 合成なし: &終了時報告) -> Result<String, 検収Error> {
     let 見込み = rows::try_見込みを読む(停止, "時計停止")?;
     check見込みが揃うこと(見込み, 進行, "時計進行")?;
     check見込みが揃うこと(見込み, 合成なし, "合成なし")?;

@@ -13,7 +13,7 @@ use blitz_math::{メートル, ローカル, ワールド, 変位, 方向};
 
 use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
-use super::super::接触test準備::試験の刻み幅;
+use super::super::接触test準備::テストの刻み幅;
 use super::super::摩擦係数def::摩擦係数;
 use super::super::静止摩擦::接線のラグランジュ乗数;
 use super::super::非貫通::非貫通test準備::剛体と静的世界の基本の引数;
@@ -92,7 +92,7 @@ fn 一つの隅の拘束(予測: &予測の状態, 局所点: 変位<ローカ�
             静的世界側の接触点,
             ..基本
         },
-        試験の刻み幅(),
+        テストの刻み幅(),
     )
     .unwrap()
 }

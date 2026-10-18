@@ -16,21 +16,3 @@ impl<空間種: 空間> 方向<空間種> {
         self.内部ベクトル().dot(第二.内部ベクトル().cross(第三.内部ベクトル()))
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-    use crate::frame::space::ワールド;
-
-    #[test]
-    fn 内積は余弦で三重積は右手系の3軸で1になる() {
-        let x = 方向::<ワールド>::try_new(1.0, 0.0, 0.0).unwrap();
-        let y = 方向::<ワールド>::try_new(0.0, 1.0, 0.0).unwrap();
-        let z = 方向::<ワールド>::try_new(0.0, 0.0, 1.0).unwrap();
-        assert_eq!(x.内積(&x), 1.0);
-        assert_eq!(x.内積(&y), 0.0);
-        assert_eq!(x.三重積(&y, &z), 1.0);
-        assert_eq!(x.三重積(&z, &y), -1.0);
-    }
-}

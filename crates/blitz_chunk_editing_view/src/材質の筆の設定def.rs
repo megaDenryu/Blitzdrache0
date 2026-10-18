@@ -133,7 +133,3 @@ impl 材質の筆の設定の変更 {
         Self::流量を動かした(流量)
     }
 }
-
-#[cfg(test)]
-#[path = "材質の筆の設定def/材質の筆の設定tests.rs"]
-mod 材質の筆の設定tests;

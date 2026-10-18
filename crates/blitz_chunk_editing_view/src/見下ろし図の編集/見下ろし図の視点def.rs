@@ -116,9 +116,6 @@ impl 見下ろし図の視点 {
 
 #[path = "見下ろし図の視点def/図の掴み方def.rs"]
 mod 図の掴み方def;
-#[cfg(test)]
-#[path = "見下ろし図の視点def/図の掴み方tests.rs"]
-mod 図の掴み方tests;
 #[path = "見下ろし図の視点def/選んだものへ寄せる操作.rs"]
 mod 選んだものへ寄せる操作;
 

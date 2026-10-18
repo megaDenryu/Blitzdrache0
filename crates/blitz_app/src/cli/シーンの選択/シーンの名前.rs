@@ -24,8 +24,6 @@ pub(super) const 地形のエディター世界のシーン名: &str = "terrain_
 /// 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
 /// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/夜の多光源の検収世界.rs`
 pub(crate) const 地形の夜灯り世界のシーン名: &str = "terrain_night_lights";
-/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/見本の集落の世界.rs`
-pub(super) const 集落の小物世界のシーン名: &str = "prop_village";
 /// 10軒の世界と100軒の世界が同じ文字列のシーンを持つ。地面も規則も同じであり、違うのは焼いた件数だけである。
 /// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/家の並びの世界.rs`
 pub(super) const 部品で組んだ家の並びの小物世界のシーン名: &str = "prop_part_house_row";
@@ -38,7 +36,7 @@ pub(super) const 部品で組んだ一間四方の骨格の並びの小物世界
 pub(crate) const 石の小屋の屋内の小物世界のシーン名: &str = "prop_stone_hut_interior";
 
 /// 床を群と同居させた植生の検収世界の文字列。どれも同じ方向光の向きを使う。
-pub(super) const 床を同居させた植生の検収世界のシーン名一覧: [&str; 3] = ["vegetation_cull", "vegetation_shadow_range", "vegetation_single"];
+pub(super) const 床を同居させた植生の検収世界のシーン名一覧: [&str; 2] = ["vegetation_cull", "vegetation_single"];
 
 pub(super) const 植生の検収世界の接頭辞: &str = "vegetation_";
 pub(super) const 小物世界の接頭辞: &str = "prop_";

@@ -92,7 +92,3 @@ impl 約束のパスの並び {
         self.並び.contains(&約束のパス::空)
     }
 }
-
-#[cfg(test)]
-#[path = "約束のパスの並びdef/約束のパスの並びtests.rs"]
-mod 約束のパスの並びtests;

@@ -48,30 +48,3 @@ impl モジュールのディレクトリ {
 pub(super) fn モジュールの本体の語幹か(語幹: &str) -> bool {
     モジュールの本体の語幹一覧.contains(&語幹)
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 段を進むと子のモジュールのディレクトリになる() {
-        let 根 = モジュールのディレクトリ::fromパス(Path::new(r"crates\blitz_collision\src"));
-        assert_eq!(根.子のモジュールへ進む("triangle"), モジュールのディレクトリ::fromパス(Path::new("crates/blitz_collision/src/triangle")));
-    }
-
-    #[test]
-    fn 上位へ戻る段数だけディレクトリを遡る() {
-        let 位置 = モジュールのディレクトリ::fromパス(Path::new("a/src/near/deep"));
-        assert_eq!(位置.上位のモジュールへ戻る(2).unwrap(), モジュールのディレクトリ::fromパス(Path::new("a/src")));
-        assert!(モジュールのディレクトリ::fromパス(Path::new("a")).上位のモジュールへ戻る(1).is_none());
-    }
-
-    #[test]
-    fn 本体になりうるファイルは語幹の分だけ挙がる() {
-        let 文字列一覧 = モジュールのディレクトリ::fromパス(Path::new("a/src/far")).本体になりうるファイルの文字列一覧();
-        assert!(文字列一覧.contains(&"a/src/far.rs".to_string()));
-        assert!(文字列一覧.contains(&"a/src/far/mod.rs".to_string()));
-        assert!(文字列一覧.contains(&"a/src/far/lib.rs".to_string()));
-    }
-}

@@ -6,11 +6,6 @@ version.workspace = true
 [lints]
 workspace = true
 
-# 変換の試験の材料は、検査用のシーン・描画対象・材質集合・写す材料を作る関数を、このクレートの単体試験の外(blitz_app の試験)へ開く。
-# 有効にするのはゲームの実行ファイルの dev-dependencies だけであり、通常のビルドには入らない。
-[features]
-"変換の試験の材料" = []
-
 [dependencies]
 blitz_design = { path = "../blitz_design" }
 blitz_engine = { path = "../blitz_engine" }

@@ -7,14 +7,14 @@
 //! 畳みでなくatan2の分選択肢の丸めを測ることになるためである(実測でこの形を固定できない)。
 
 /// 1ファイルの原文の形の契約。在るべき文字列は全部がコメントでない行に在ること、在ってはならない文字列は1つも無いことを求める。
-pub(super) struct 原文の形の契約 {
-    pub(super) パス: &'static str,
-    pub(super) 在るべき文字列一覧: &'static [&'static str],
-    pub(super) 在ってはならない文字列一覧: &'static [&'static str],
-    pub(super) 守るもの: &'static str, // 違反の説明に添える、この形が守る契約の1文
+pub(crate) struct 原文の形の契約 {
+    pub(crate) パス: &'static str,
+    pub(crate) 在るべき文字列一覧: &'static [&'static str],
+    pub(crate) 在ってはならない文字列一覧: &'static [&'static str],
+    pub(crate) 守るもの: &'static str, // 違反の説明に添える、この形が守る契約の1文
 }
 
-pub(super) const 契約一覧: [原文の形の契約; 1] = [原文の形の契約 {
+pub(crate) const 契約一覧: [原文の形の契約; 1] = [原文の形の契約 {
     パス: "shaders/xpbd_bending_projection.slang",
     在るべき文字列一覧: &["float violation = wrapToShortestArc(angle - restAngle);"],
     在ってはならない文字列一覧: &["if (abs(violation) > pi)"],

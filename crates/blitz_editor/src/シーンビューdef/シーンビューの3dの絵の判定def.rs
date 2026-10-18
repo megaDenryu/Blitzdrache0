@@ -117,16 +117,3 @@ impl 前回描いた3Dの絵 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "シーンビューの3dの絵の判定def/シーンビューの3dの絵の判定tests.rs"]
-mod シーンビューの3dの絵の判定tests;
-#[cfg(test)]
-#[path = "シーンビューの3dの絵の判定def/シーンビューの3dの絵の判定test準備.rs"]
-mod シーンビューの3dの絵の判定test準備;
-#[cfg(test)]
-#[path = "シーンビューの3dの絵の判定def/世界と天空の変化tests.rs"]
-mod 世界と天空の変化tests;
-#[cfg(test)]
-#[path = "シーンビューの3dの絵の判定def/比べる入力tests.rs"]
-mod 比べる入力tests;

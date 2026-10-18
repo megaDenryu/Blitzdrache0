@@ -6,17 +6,8 @@
 mod dispatch;
 #[path = "布のパス/sequence.rs"]
 mod sequence;
-#[cfg(test)]
-#[path = "布のパス/工程の並びtests.rs"]
-mod 工程の並びtests;
-#[cfg(test)]
-#[path = "布のパス/布のパスtest準備.rs"]
-mod 布のパスtest準備;
 #[path = "布のパス/拘束の工程.rs"]
 mod 拘束の工程;
-#[cfg(test)]
-#[path = "布のパス/拘束の工程tests.rs"]
-mod 拘束の工程tests;
 #[path = "布のパス/衝突の工程.rs"]
 mod 衝突の工程;
 

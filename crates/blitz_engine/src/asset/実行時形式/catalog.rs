@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`
 
 #[path = "catalog/bytes.rs"]
-mod bytes;
+pub(crate) mod bytes;
 #[path = "catalog/v1.rs"]
 mod v1;
 #[path = "catalog/v2.rs"]

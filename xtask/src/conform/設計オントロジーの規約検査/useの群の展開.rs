@@ -49,22 +49,3 @@ fn 群の項目を繋ぐ(接頭辞: &str, 項目: &str) -> String {
         None => format!("{接頭辞}{項目}"),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::try_群を展開した項目一覧;
-
-    #[test]
-    fn 入れ子の群を再帰で展開する() {
-        assert_eq!(try_群を展開した項目一覧("a::{b::{c, d}, e}"), Ok(vec!["a::b::c".to_string(), "a::b::d".to_string(), "a::e".to_string()]));
-        assert_eq!(try_群を展開した項目一覧("std::fmt::{self, Display}"), Ok(vec!["std::fmt".to_string(), "std::fmt::Display".to_string()]));
-        assert_eq!(try_群を展開した項目一覧("crate::x::規則"), Ok(vec!["crate::x::規則".to_string()]));
-    }
-
-    #[test]
-    fn 展開しきれない文字列は読み切れない理由を返す() {
-        assert!(try_群を展開した項目一覧("a::{b, c").is_err());
-        assert!(try_群を展開した項目一覧("a::{b}::c").is_err());
-        assert!(try_群を展開した項目一覧("a::b}").is_err());
-    }
-}

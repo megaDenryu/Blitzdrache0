@@ -33,7 +33,3 @@ impl Deref for バッファ用途列 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "バッファ用途列/検証.rs"]
-mod 検証;

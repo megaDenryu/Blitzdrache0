@@ -1,4 +1,4 @@
-//! メインでないビューポートの表が、OS のウインドウを作る前のビューポートについて、作る要求・積み重ねた設定・egui へ渡すビューポートの情報・外すビューポート・入れ子の実行の出力をどう扱うかを、GPU と OS のウインドウを使わずに確かめる。
+//! メインでないビューポートの表が、OS のウインドウを作る前のビューポートについて、作る要求・積み重ねた設定・外すビューポート・入れ子の実行の出力をどう扱うかを、GPU と OS のウインドウを使わずに確かめる。
 //! 描く役の関数は表の `入れ子の実行の入力を作る` と `入れ子の実行の出力を受ける` を呼ぶだけであるため、試験はこの2つを直接呼んで描く役が呼ばれたことの代わりにする。
 //! 参照: `_doc/設計/レンダラーとアプリのウインドウのAPI.md`「アプリのウインドウ」。
 
@@ -29,25 +29,6 @@ fn 位置を持つ設定の後に題名だけの設定が来ても作る要求�
     assert_eq!(設定.position, Some(egui::pos2(120.0, 80.0)));
     assert_eq!(設定.title.as_deref(), Some("出したパネル"));
     assert_eq!(表.作る要求().len(), 1);
-}
-
-#[test]
-fn 入力のビューポートの情報はメインと各ビューポートを持ち各ビューポートの親はメインである() {
-    let 本体 = egui::Context::default();
-    let mut 表 = メインでないビューポートの表::default();
-    let メインの情報 = egui::ViewportInfo {
-        title: Some("メインのウインドウ".to_owned()),
-        ..Default::default()
-    };
-    表.メインの情報を受けて全部の情報を返す(メインの情報);
-    描く役が呼ばれる(&mut 表, &本体, "一つ目", egui::ViewportBuilder::default());
-    let 入力 = 描く役が呼ばれる(&mut 表, &本体, "二つ目", egui::ViewportBuilder::default());
-    assert_eq!(入力.viewport_id, 識別子("二つ目"));
-    assert_eq!(入力.viewports.len(), 3);
-    assert_eq!(入力.viewports.get(&egui::ViewportId::ROOT).and_then(|情報| 情報.title.as_deref()), Some("メインのウインドウ"));
-    for 名前 in ["一つ目", "二つ目"] {
-        assert_eq!(入力.viewports.get(&識別子(名前)).and_then(|情報| 情報.parent), Some(egui::ViewportId::ROOT), "{名前}");
-    }
 }
 
 #[test]

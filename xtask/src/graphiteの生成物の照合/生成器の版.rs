@@ -10,11 +10,11 @@ const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphit
 
 /// Cargo.lock が固定した graphite のコミット(40桁の16進)。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Graphiteの固定の版(String);
+pub(crate) struct Graphiteの固定の版(String);
 
 /// 入れた生成器の出どころが、固定の版と一致しなかった理由。
 #[derive(Debug, PartialEq, Eq)]
-pub(super) enum 生成器の版の食い違い {
+pub(crate) enum 生成器の版の食い違い {
     記録に生成器が無い,
     コミットが違う { 入れた出どころ: String },
     コミットを確かめられない出どころ { 入れた出どころ: String },
@@ -22,7 +22,7 @@ pub(super) enum 生成器の版の食い違い {
 
 impl Graphiteの固定の版 {
     /// Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
-    pub(super) fn 依存の版を固定したファイルの本文から読む(本文: &str) -> Option<Self> {
+    pub(crate) fn 依存の版を固定したファイルの本文から読む(本文: &str) -> Option<Self> {
         let mut graphiteの包みか = false;
         for 行 in 本文.lines().map(str::trim) {
             if 行 == "[[package]]" {
@@ -37,12 +37,12 @@ impl Graphiteの固定の版 {
     }
 
     /// この版の生成器を入れる(入れ直す)コマンド。同じ名前の道具が別の出どころで入っていても置き換えるため `--force` を付ける。
-    pub(super) fn 生成器を入れるコマンド(&self) -> String {
+    pub(crate) fn 生成器を入れるコマンド(&self) -> String {
         format!("cargo install --git {生成器のリポジトリ} --rev {} graphite-cli --force", self.コミット())
     }
 
     /// 入れた道具の記録の本文から graphite-cli の出どころを探し、そのコミットがこの版と一致するかを確かめる。
-    pub(super) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器の版の食い違い> {
+    pub(crate) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器の版の食い違い> {
         let Some(出どころ) = 記録の本文.lines().find_map(graphite_cliの出どころ) else {
             return Err(生成器の版の食い違い::記録に生成器が無い);
         };
@@ -57,7 +57,7 @@ impl Graphiteの固定の版 {
         }
     }
 
-    pub(super) fn コミット(&self) -> &str {
+    pub(crate) fn コミット(&self) -> &str {
         &self.0
     }
 }
@@ -73,38 +73,4 @@ fn graphite_cliの出どころ(行: &str) -> Option<&str> {
 // `git+<リポジトリ>...#<コミット>` の形の出どころから、コミットを取り出す。git 以外の出どころは無しである。
 fn git由来のコミット(出どころ: &str) -> Option<&str> {
     出どころ.strip_prefix("git+")?.rsplit_once('#').map(|(_, コミット)| コミット)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{Graphiteの固定の版, 生成器の版の食い違い};
-
-    const コミット: &str = "8d264e19bd7c44c54d45316a17c10aa03cb9d9e3";
-
-    fn 固定の版() -> Graphiteの固定の版 {
-        let 本文 = format!(
-            "[[package]]\nname = \"graphite-codegen\"\nsource = \"git+https://github.com/megaDenryu/Graphite#ffff\"\n\n[[package]]\nname = \"graphite\"\nversion = \"0.1.0\"\nsource = \"git+https://github.com/megaDenryu/Graphite#{コミット}\"\n"
-        );
-        Graphiteの固定の版::依存の版を固定したファイルの本文から読む(&本文).unwrap_or_else(|| panic!("graphite の固定の版を読めなかった"))
-    }
-
-    #[test]
-    fn 依存の版を固定したファイルから名前がgraphiteの包みのコミットだけを読み入れるコマンドに含める() {
-        assert_eq!(固定の版().コミット(), コミット);
-        assert!(固定の版().生成器を入れるコマンド().contains(&format!("--rev {コミット}")));
-        assert_eq!(Graphiteの固定の版::依存の版を固定したファイルの本文から読む("[[package]]\nname = \"graphite\"\nsource = \"path+file:///C:/Graphite\"\n"), None);
-    }
-
-    #[test]
-    fn 記録の出どころのコミットが固定の版と同じときだけ一致する() {
-        let 記録 = |出どころ: &str| format!("[v1]\n\"graphite-cli 0.1.0 ({出どころ})\" = [\"cargo-graphite.exe\"]\n");
-        let 版 = 固定の版();
-        assert_eq!(版.check入れた生成器(&記録(&format!("git+https://github.com/megaDenryu/Graphite?rev={コミット}#{コミット}"))), Ok(()));
-        assert!(matches!(版.check入れた生成器(&記録("git+https://github.com/megaDenryu/Graphite#0da8f5c0")), Err(生成器の版の食い違い::コミットが違う { .. })));
-        assert!(matches!(
-            版.check入れた生成器(&記録("path+file:///C:/devs/Graphite/crates/graphite-cli")),
-            Err(生成器の版の食い違い::コミットを確かめられない出どころ { .. })
-        ));
-        assert_eq!(版.check入れた生成器("[v1]\n"), Err(生成器の版の食い違い::記録に生成器が無い));
-    }
 }

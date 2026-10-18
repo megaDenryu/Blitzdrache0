@@ -17,11 +17,6 @@ impl 圧縮前のHDR画像 {
         [self.成分列[先頭], self.成分列[先頭 + 1], self.成分列[先頭 + 2]]
     }
 
-    /// 画素を4成分ずつ先頭から並べた並び。全画素を順に見る集計がこれを使う。
-    pub fn 画素列(&self) -> impl Iterator<Item = &[f32]> {
-        self.成分列.chunks_exact(画素あたりの成分数)
-    }
-
     /// 先頭から数えた画素の番号の並び。2枚を同じ順で突き合わせる判定がこれを使う。
     pub fn 画素の番号一覧(&self) -> impl Iterator<Item = 画素の番号> {
         (0..self.画素数()).map(画素の番号::new)

@@ -29,11 +29,11 @@ mod ウインドウの描画先の表def;
 #[path = "renderer/シェーダーの差し替え.rs"]
 mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
-mod シェーダー定数の書き込み;
+pub(crate) mod シェーダー定数の書き込み;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
 #[path = "renderer/フレーム進行def.rs"]
-mod フレーム進行def;
+pub(crate) mod フレーム進行def;
 #[path = "renderer/ベンチ計測の有効化.rs"]
 mod ベンチ計測の有効化;
 #[path = "renderer/レンダラーdef.rs"]
@@ -53,7 +53,7 @@ mod 描画先構成def;
 #[path = "renderer/描画対象の書き換えの受け取り.rs"]
 mod 描画対象の書き換えの受け取り;
 #[path = "renderer/描画束置き場def.rs"]
-mod 描画束置き場def;
+pub(crate) mod 描画束置き場def;
 #[path = "renderer/描画段階資源def.rs"]
 mod 描画段階資源def;
 #[path = "renderer/描画発行内訳def.rs"]

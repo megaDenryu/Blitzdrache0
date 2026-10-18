@@ -8,7 +8,7 @@
 //! ソースから始めるためである。欠けを埋めるだけで足りる入口(焼く工程と検証の標準列)は後者を通る。
 
 #[path = "ソースアセットの生成/supply.rs"]
-mod supply;
+pub(crate) mod supply;
 
 use std::process::ExitCode;
 

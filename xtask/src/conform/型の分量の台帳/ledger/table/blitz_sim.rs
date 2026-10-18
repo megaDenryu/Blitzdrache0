@@ -8,17 +8,15 @@ use super::super::{区画の一覧, 台帳の行};
 
 const モジュールの根: &str = "crates/blitz_sim/src";
 
-const 行一覧: [台帳の行; 13] = [
-    台帳の行::構造体("contact/normal_tangential_system/reduced_system.rs", "有効な行だけを抜き出した連立方程式", 6, 8, 20),
-    台帳の行::構造体("contact/normal_tangential_system/system.rs", "接触点集合の法線と接線の連立方程式", 10, 5, 38), // 試験の1点の連立方程式を組む自由関数を、作る型の関連関数へ移したぶん増えている
-    台帳の行::構造体("contact/normal_tangential_system/単精度の解の内訳def.rs", "単精度の解の内訳", 1, 11, 9),       // 最大の固有値を割る計算を、局所の計算と引数を並べて受ける関数からメソッドへ畳んだぶん増えている
-    台帳の行::構造体("contact/normal_tangential_system/許容差の適用.rs", "試験の許容差の適用規則", 4, 7, 21),
+const 行一覧: [台帳の行; 11] = [
+    台帳の行::構造体("contact/normal_tangential_system/reduced_system.rs", "有効な行だけを抜き出した連立方程式", 5, 6, 14),
+    台帳の行::構造体("contact/normal_tangential_system/system.rs", "接触点集合の法線と接線の連立方程式", 9, 5, 34), // 試験の1点の連立方程式を組む自由関数を、作る型の関連関数へ移したぶん増えている
+    台帳の行::構造体("contact/normal_tangential_system/許容差の適用.rs", "試験の許容差の適用規則", 3, 6, 10),
     台帳の行::構造体("contact/pipeline/剛体の接触の工程def.rs", "剛体の接触の一刻みの工程", 7, 5, 19), // 試験の工程を組む自由関数を、作る型の関連関数へ移して閾値に達した
     台帳の行::構造体("contact/pipeline/接触の解法ソルバーdef.rs", "接触の解法ソルバー", 5, 3, 10),
-    台帳の行::構造体("contact/scene/numeric_contract_record/許容差依存/substep_record.rs", "許容差依存の細分の記録", 3, 14, 9),
-    台帳の行::構造体("contact/scene/一つの箱と静的な直方体の場面def.rs", "一つの箱と静的な直方体の場面", 24, 18, 45), // 落下の試験の場面を組む自由関数を、作る型の関連関数へ移したぶん増えている
+    台帳の行::構造体("contact/scene/一つの箱と静的な直方体の場面def.rs", "一つの箱と静的な直方体の場面", 13, 17, 25), // 落下の試験の場面を組む自由関数を、作る型の関連関数へ移したぶん増えている
     台帳の行::構造体("contact/scene/場面の設定def.rs", "場面の設定", 0, 12, 0),
-    台帳の行::構造体("contact/symmetric_system/対称な連立方程式の固有分解def.rs", "対称な連立方程式の固有分解", 3, 3, 17),
+    台帳の行::構造体("contact/symmetric_system/対称な連立方程式の固有分解def.rs", "対称な連立方程式の固有分解", 2, 3, 8),
     台帳の行::構造体("contact/剛体と剛体の接触拘束def.rs", "剛体と剛体の接触拘束", 4, 5, 27), // 試験の拘束を作る自由関数の2つの写しを、作る型の関連関数1つへ移したぶん増えている
     台帳の行::構造体("contact/剛体と静的世界の接触拘束def.rs", "剛体と静的世界の接触拘束", 4, 5, 27),
     台帳の行::構造体("剛体の状態と作用/body.rs", "剛体", 4, 5, 19),

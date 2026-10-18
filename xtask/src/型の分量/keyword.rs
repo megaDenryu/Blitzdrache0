@@ -34,34 +34,3 @@ fn 実行様式を剥がす(残り: &str) -> Option<&str> {
 fn 空白が続くか(後ろ: &str) -> Option<&str> {
     後ろ.starts_with(char::is_whitespace).then_some(後ろ)
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 可視性と実行様式を続けて剥がす() {
-        assert_eq!(修飾子を取り除く("    pub async unsafe fn 起動する()"), "fn 起動する()");
-        assert_eq!(修飾子を取り除く("pub(crate) struct 台帳 {"), "struct 台帳 {");
-        assert_eq!(修飾子を取り除く("    pub(super) fn 数える()"), "fn 数える()");
-    }
-
-    #[test]
-    fn 経路を書いた可視性も剥がす() {
-        assert_eq!(修飾子を取り除く("    pub(in crate::app) fn 描画する(&self) {"), "fn 描画する(&self) {");
-        assert_eq!(修飾子を取り除く("    pub(in crate::app::frame) fn 次の一枚を組み立てる(&mut self) {"), "fn 次の一枚を組み立てる(&mut self) {");
-        assert_eq!(修飾子を取り除く("pub(in crate::app) struct 描画の予定 {"), "struct 描画の予定 {");
-    }
-
-    #[test]
-    fn 修飾子で始まる識別子は剥がさない() {
-        assert_eq!(修飾子を取り除く("publish(値)"), "publish(値)");
-        assert_eq!(修飾子を取り除く("constant = 1;"), "constant = 1;");
-    }
-
-    #[test]
-    fn 閉じ括弧の無い行はそのまま返す() {
-        assert_eq!(修飾子を取り除く("pub(in crate::app"), "pub(in crate::app");
-    }
-}

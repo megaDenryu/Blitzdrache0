@@ -8,29 +8,3 @@ pub(super) fn to添字(一始まりの番号の文字列: &str, 件数: usize) -
     let 位置 = 一始まりの番号.checked_sub(1)?;
     (位置 < 件数).then_some(位置)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 一始まりの番号を添字へ変換する() {
-        assert_eq!(to添字("1", 10), Some(0));
-        assert_eq!(to添字("10", 10), Some(9));
-    }
-
-    #[test]
-    fn 零は添字にならない() {
-        assert_eq!(to添字("0", 10), None);
-    }
-
-    #[test]
-    fn 件数以上は範囲外になる() {
-        assert_eq!(to添字("11", 10), None);
-    }
-
-    #[test]
-    fn 数として読めない文字列はnoneになる() {
-        assert_eq!(to添字("abc", 10), None);
-    }
-}

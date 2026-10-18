@@ -9,7 +9,7 @@ use super::多段影定数内容def::多段影定数内容;
 /// バイト長: 行列4つ(距離区分ごとのライトビュー射影。256) + vec4単位3個(48) = 304。
 pub(crate) const バイト長: usize = 256 + 48;
 
-pub(super) fn toバイト列(内容: &多段影定数内容) -> [u8; バイト長] {
+pub(crate) fn toバイト列(内容: &多段影定数内容) -> [u8; バイト長] {
     let mut バイト列 = [0u8; バイト長];
     let mut 位置 = 0usize;
 

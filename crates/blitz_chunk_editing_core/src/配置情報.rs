@@ -57,34 +57,6 @@ mod 配置情報置き場def;
 #[path = "配置情報/配置情報置き場の共通手順def.rs"]
 mod 配置情報置き場の共通手順def;
 
-#[cfg(test)]
-#[path = "配置情報/名前とtransformの値tests.rs"]
-mod 名前とtransformの値tests;
-#[cfg(test)]
-#[path = "配置情報/回転と大きさの値tests.rs"]
-mod 回転と大きさの値tests;
-#[cfg(test)]
-#[path = "配置情報/試験用の木の配置情報置き場test準備.rs"]
-pub(crate) mod 試験用の木の配置情報置き場test準備;
-#[cfg(test)]
-#[path = "配置情報/試験用の石の配置情報置き場test準備.rs"]
-pub(crate) mod 試験用の石の配置情報置き場test準備;
-#[cfg(test)]
-#[path = "配置情報/試験用の種類の一覧test準備.rs"]
-mod 試験用の種類の一覧test準備;
-#[cfg(test)]
-#[path = "配置情報/試験用の配置情報test準備.rs"]
-mod 試験用の配置情報test準備;
-#[cfg(test)]
-#[path = "配置情報/配置情報の欄の変更のコマンドtests.rs"]
-mod 配置情報の欄の変更のコマンドtests;
-#[cfg(test)]
-#[path = "配置情報/配置情報の欄の振り分けtests.rs"]
-mod 配置情報の欄の振り分けtests;
-#[cfg(test)]
-#[path = "配置情報/配置情報の種類の一覧tests.rs"]
-mod 配置情報の種類の一覧tests;
-
 pub use 三次元の回転def::三次元の回転;
 pub use 共有される配置情報の一覧の行listdef::共有される配置情報の一覧の行List;
 pub use 固有の欄を持たないdef::固有の欄を持たない;

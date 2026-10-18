@@ -64,38 +64,3 @@ impl 自己型の経路 {
         Some((位置.自分のモジュールのディレクトリ().上位のモジュールへ戻る(上位の段数)?, self.前置きの段一覧.get(上位の段数..)?))
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    fn 候補(文字列: &str, ファイル: &str) -> Vec<String> {
-        自己型の経路::from文字列(文字列).定義ファイルの候補一覧(Path::new(ファイル))
-    }
-
-    #[test]
-    fn 短い名前だけの経路は場所を決められない() {
-        let 経路 = 自己型の経路::from文字列("設定");
-        assert_eq!(経路.型名(), "設定");
-        assert!(!経路.経路を明示しているか());
-        assert!(候補("設定", "a/src/near/impl.rs").is_empty());
-    }
-
-    #[test]
-    fn クレートの根からの経路はモジュールの本体のファイルを指す() {
-        assert!(候補("crate::far::設定", "a/src/near/impl.rs").contains(&"a/src/far.rs".to_string()));
-        assert!(候補("crate::far::設定", "a/src/near/impl.rs").contains(&"a/src/far/mod.rs".to_string()));
-    }
-
-    #[test]
-    fn 上位からの経路は連なった段の分だけ遡る() {
-        assert!(候補("super::sweep_solver::求解", "a/src/triangle/dispatch.rs").contains(&"a/src/triangle/sweep_solver.rs".to_string()));
-        assert!(候補("super::super::設定", "a/src/near/deep/impl.rs").contains(&"a/src/near.rs".to_string()));
-    }
-
-    #[test]
-    fn 外部のクレートから始まる経路は場所を決められない() {
-        assert!(候補("ash::vk::設定", "a/src/near/impl.rs").is_empty());
-    }
-}

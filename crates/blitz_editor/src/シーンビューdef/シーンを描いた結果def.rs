@@ -97,7 +97,3 @@ impl シーンを描いた報告 {
 mod シーンを描いたresultdef;
 #[path = "シーンを描いた結果def/シーンビューの3dの絵の結末とパスの数def.rs"]
 mod シーンビューの3dの絵の結末とパスの数def;
-
-#[cfg(test)]
-#[path = "シーンを描いた結果def/シーンを描いた報告test準備.rs"]
-mod シーンを描いた報告test準備;

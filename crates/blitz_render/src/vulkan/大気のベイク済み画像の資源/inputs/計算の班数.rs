@@ -24,14 +24,3 @@ pub(in crate::vulkan::大気のベイク済み画像の資源) fn calc計算の�
     };
     [範囲.width.div_ceil(一辺), 範囲.height.div_ceil(一辺), 奥行きの班数]
 }
-
-#[cfg(test)]
-mod tests {
-    use super::{calc計算の班数, 大気のベイク済み画像の形};
-
-    #[test]
-    fn 空中遠近は横縦だけへ班を並べる() {
-        let 形 = 大気のベイク済み画像の形::立体 { 幅: 32, 高さ: 32, 奥行き: 160 };
-        assert_eq!(calc計算の班数(形), [8, 8, 1]);
-    }
-}

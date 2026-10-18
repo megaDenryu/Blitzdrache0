@@ -42,22 +42,6 @@ pub(crate) mod 照明問い合わせヘッダ内容def;
 #[path = "照明問い合わせ資源/遠方環境の束縛.rs"]
 mod 遠方環境の束縛;
 
-#[cfg(test)]
-#[path = "照明問い合わせ資源/record_byte_read.rs"]
-mod record_byte_read;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/シェーダーの構造体tests.rs"]
-mod シェーダーの構造体tests;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/局所光のレイアウトtests.rs"]
-mod 局所光のレイアウトtests;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/方向光のレイアウトtests.rs"]
-mod 方向光のレイアウトtests;
-#[cfg(test)]
-#[path = "照明問い合わせ資源/梱包tests.rs"]
-mod 梱包tests;
-
 use ash::vk;
 
 use crate::error::レンダラーError;

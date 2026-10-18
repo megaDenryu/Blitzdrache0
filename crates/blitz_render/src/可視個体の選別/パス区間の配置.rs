@@ -14,10 +14,6 @@ use super::可視パスdef::可視パス;
 use super::段別描画範囲def::段別描画範囲;
 use crate::error::レンダラーError;
 
-#[cfg(test)]
-#[path = "パス区間の配置/パス区間の配置tests.rs"]
-mod パス区間の配置tests;
-
 pub(super) fn checkパス区間が列を隙間なく埋めるか(段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーError> {
     if 段範囲一覧.is_empty() {
         return Err(可視ID列Error::段なし.into());

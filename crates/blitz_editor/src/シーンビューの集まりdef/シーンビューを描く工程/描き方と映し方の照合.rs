@@ -71,13 +71,3 @@ impl<'シーンビュー> 描き方と映し方を照合したシーンビュー
         self.視点の履歴
     }
 }
-
-#[cfg(test)]
-#[path = "描き方と映し方の照合/描き方と映し方の照合tests.rs"]
-pub(super) mod 描き方と映し方の照合tests;
-#[cfg(test)]
-#[path = "描き方と映し方の照合/提示した視点の記録tests.rs"]
-mod 提示した視点の記録tests;
-#[cfg(test)]
-#[path = "描き方と映し方の照合/番号で引いた結末で閉じるtests.rs"]
-mod 番号で引いた結末で閉じるtests;

@@ -42,9 +42,6 @@ mod メッシュ頂点属性def;
 mod 世界の由来def;
 #[path = "asset/地形詳細段のメッシュ群.rs"]
 mod 地形詳細段のメッシュ群;
-#[cfg(test)]
-#[path = "asset/実行時の高さ場tests.rs"]
-mod 実行時の高さ場tests;
 #[path = "asset/実行時アセットのパスの宣言.rs"]
 mod 実行時アセットのパスの宣言;
 #[cfg(test)]

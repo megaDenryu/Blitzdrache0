@@ -32,13 +32,6 @@ impl Default for シーンビュー4つのGPU時間の計測の計画 {
 }
 
 impl シーンビュー4つのGPU時間の計測の計画 {
-    /// 測るフレームの数だけを替えた計画。状態の進み方の試験が、少ない数で終わりまで進めるために使う。
-    #[cfg(test)]
-    #[must_use]
-    pub(super) fn with測るフレームの数(self, 測るフレームの数: u32) -> Self {
-        Self { 測るフレームの数, ..self }
-    }
-
     pub(super) fn 測るフレームの数(&self) -> u32 {
         self.測るフレームの数
     }

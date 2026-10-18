@@ -12,7 +12,7 @@ use super::静的物理形状の書き込み::版6までの静的物理形状を
 use super::静的物理形状の書き込み::{try_版7の静的物理形状を書く, 静的物理形状の節を書く工程};
 
 #[derive(Clone, Copy)]
-pub(in crate::asset::実行時形式::scene) struct 版ごとの要素の書き方 {
+pub(crate) struct 版ごとの要素の書き方 {
     テクスチャ1件: テクスチャを書く工程,
     材質1件: 材質1件を書く工程,
     静的物理形状の節: 静的物理形状の節を書く工程,
@@ -21,7 +21,7 @@ pub(in crate::asset::実行時形式::scene) struct 版ごとの要素の書き�
 impl 版ごとの要素の書き方 {
     /// 版4で書き出す経路は検査だけが持つ。実行時形式の書き出しは常に最新版で行うためである。
     #[cfg(test)]
-    pub(in crate::asset::実行時形式::scene) const fn 版4() -> Self {
+    pub(crate) const fn 版4() -> Self {
         Self {
             テクスチャ1件: 版4までのテクスチャを書く,
             材質1件: 版5までの材質1件を書く,
@@ -31,7 +31,7 @@ impl 版ごとの要素の書き方 {
 
     /// 版5で書き出す経路も検査だけが持つ。版5から版6への昇格が恒等であることを、この書き方で焼いた材料が示す。
     #[cfg(test)]
-    pub(in crate::asset::実行時形式::scene) const fn 版5() -> Self {
+    pub(crate) const fn 版5() -> Self {
         Self {
             テクスチャ1件: try_版5のテクスチャを書く,
             材質1件: 版5までの材質1件を書く,
@@ -41,7 +41,7 @@ impl 版ごとの要素の書き方 {
 
     /// 版6で書き出す経路も検査だけが持つ。版6から版7への昇格が恒等であることを、この書き方で焼いた材料が示す。
     #[cfg(test)]
-    pub(in crate::asset::実行時形式::scene) const fn 版6() -> Self {
+    pub(crate) const fn 版6() -> Self {
         Self {
             テクスチャ1件: try_版5のテクスチャを書く,
             材質1件: try_版6の材質1件を書く,

@@ -66,29 +66,3 @@ impl 動けた割合 {
         self.0
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 範囲の内側の値を受理する() {
-        assert_eq!(動けた割合::try_new(0.25).map(動けた割合::値), Ok(0.25));
-        assert_eq!(動けた割合::try_from倍精度(1.0).map(動けた割合::値), Ok(1.0));
-    }
-
-    #[test]
-    fn 減らした割合は零で止まる() {
-        let 割合 = 動けた割合::try_new(0.3).map(|割合| 割合.calc減らして零で止めた割合(0.1)).map(動けた割合::値);
-        assert_eq!(割合, Ok(0.3 - 0.1));
-        assert_eq!(動けた割合::zero().calc減らして零で止めた割合(0.1).値(), 0.0);
-        assert_eq!(動けた割合::zero().calc減らして零で止めた割合(f32::NAN).値(), 0.0);
-    }
-
-    #[test]
-    fn 範囲の外と非有限を拒む() {
-        assert_eq!(動けた割合::try_new(1.5), Err(動けた割合の生成Error::範囲外));
-        assert_eq!(動けた割合::try_new(-0.1), Err(動けた割合の生成Error::範囲外));
-        assert_eq!(動けた割合::try_from倍精度(f64::NAN), Err(動けた割合の生成Error::単精度へ狭められない(単位変換Error::非有限値)));
-    }
-}

@@ -23,27 +23,3 @@ fn 番号を取り出す(内容: &str, 前置き: &str) -> Option<u32> {
     let 閉じ括弧 = 残り.find(')')?;
     残り.get(開き括弧 + 1..閉じ括弧)?.trim().parse().ok()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const 前置き: &str = "pub(crate) const 局所可視度の束縛番号: 束縛番号 = 束縛番号::new";
-
-    #[test]
-    fn 生成の丸括弧の中の番号を読む() {
-        let 内容 = format!("use x;\n{前置き}(7);\n");
-        assert_eq!(番号を取り出す(&内容, 前置き), Some(7));
-    }
-
-    #[test]
-    fn 前置きの行が無ければ読めない() {
-        assert_eq!(番号を取り出す("use x;\n", 前置き), None);
-    }
-
-    #[test]
-    fn 丸括弧が無ければ読めない() {
-        let 内容 = format!("{前置き} = 7;\n");
-        assert_eq!(番号を取り出す(&内容, 前置き), None);
-    }
-}

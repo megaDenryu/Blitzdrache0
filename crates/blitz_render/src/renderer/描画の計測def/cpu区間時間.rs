@@ -1,10 +1,6 @@
 //! ベンチ時だけ有効にするレンダラーCPU区間計測。Vulkan呼び出しの待機位置と、提示までの内訳を切り分ける。
 //! 1フレームの境界を刻む時計は`clock`、ウォームアップ後の標本を貯める側は`store`にある。
 
-#[cfg(test)]
-#[path = "cpu区間時間/cpu区間時間tests.rs"]
-mod cpu区間時間tests;
-
 #[path = "cpu区間時間/clock.rs"]
 mod clock;
 #[path = "cpu区間時間/store.rs"]

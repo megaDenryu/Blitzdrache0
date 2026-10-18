@@ -67,9 +67,6 @@ mod 接触解法の候補点def;
 mod 接触解法の候補点を積む器def;
 #[path = "接触点集合/最小の貫通の軸def.rs"]
 mod 最小の貫通の軸def;
-#[cfg(test)]
-#[path = "接触点集合/直方体と三角形の余白tests.rs"]
-mod 直方体と三角形の余白tests;
 #[path = "接触点集合/直方体と三角形の分離軸def.rs"]
 mod 直方体と三角形の分離軸def;
 #[path = "接触点集合/直方体と三角形の分離軸の走査def.rs"]
@@ -106,47 +103,17 @@ mod 軸への射影の区間def;
 mod 辺どうしの接触点を組む工程def;
 
 #[cfg(test)]
-#[path = "接触点集合/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
-#[cfg(test)]
-#[path = "接触点集合/決定性tests.rs"]
-mod 決定性tests;
-#[cfg(test)]
-#[path = "接触点集合/無作為の直方体test準備.rs"]
-mod 無作為の直方体test準備;
-#[cfg(test)]
 #[path = "接触点集合/特徴の順序tests.rs"]
 mod 特徴の順序tests;
 #[cfg(test)]
 #[path = "接触点集合/直方体と三角形tests.rs"]
 mod 直方体と三角形tests;
 #[cfg(test)]
-#[path = "接触点集合/直方体と三角形の答えtest準備.rs"]
-mod 直方体と三角形の答えtest準備;
-#[cfg(test)]
 #[path = "接触点集合/直方体と三角形の軸の優位幅tests.rs"]
 mod 直方体と三角形の軸の優位幅tests;
 #[cfg(test)]
-#[path = "接触点集合/直方体どうしの不変条件tests.rs"]
-mod 直方体どうしの不変条件tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの完全性tests.rs"]
-mod 直方体どうしの完全性tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの積み重ねtests.rs"]
-mod 直方体どうしの積み重ねtests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの答えtest準備.rs"]
-mod 直方体どうしの答えtest準備;
-#[cfg(test)]
 #[path = "接触点集合/直方体どうしの軸の優位幅tests.rs"]
 mod 直方体どうしの軸の優位幅tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの辺tests.rs"]
-mod 直方体どうしの辺tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの面tests.rs"]
-mod 直方体どうしの面tests;
 #[cfg(test)]
 #[path = "接触点集合/符号付き貫通量tests.rs"]
 mod 符号付き貫通量tests;

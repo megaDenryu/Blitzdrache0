@@ -45,6 +45,9 @@ mod シェーダーの組;
 mod スキンメッシュ素材def;
 #[path = "テクスチャ素材def.rs"]
 mod テクスチャ素材def;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ディスクリプタ索引上限def.rs"]
 mod ディスクリプタ索引上限def;
 #[path = "パス時間の分布.rs"]

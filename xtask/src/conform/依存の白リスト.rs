@@ -60,7 +60,7 @@ pub(super) const fn ゲームの実行ファイルのクレート名() -> &'stat
     共有の層.包むクレート()
 }
 
-fn 単一クレートを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
+pub(crate) fn 単一クレートを検査する(パス: &Path, 内容: &str) -> Vec<違反> {
     let クレート名 = match クレート名を取り出す(内容) {
         Some(名前) => 名前,
         None => return vec![違反::ファイル単位(パス.to_path_buf(), "パッケージ名が読み取れない".to_string())],

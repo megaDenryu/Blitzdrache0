@@ -11,15 +11,9 @@ mod スキンの頂点;
 #[path = "mesh/ベクトルの演算.rs"]
 mod ベクトルの演算;
 #[path = "mesh/接線を埋める.rs"]
-mod 接線を埋める;
-#[cfg(test)]
-#[path = "mesh/接線を埋めるtests.rs"]
-mod 接線を埋めるtests;
+pub(crate) mod 接線を埋める;
 #[path = "mesh/法線を埋める.rs"]
-mod 法線を埋める;
-#[cfg(test)]
-#[path = "mesh/法線を埋めるtests.rs"]
-mod 法線を埋めるtests;
+pub(crate) mod 法線を埋める;
 
 use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 

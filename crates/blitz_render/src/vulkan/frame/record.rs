@@ -23,7 +23,7 @@ mod スキニング処理パス;
 #[path = "record/パスの名前.rs"]
 pub(crate) mod パスの名前;
 #[path = "record/フレームのグラフの組み立て.rs"]
-mod フレームのグラフの組み立て;
+pub(crate) mod フレームのグラフの組み立て;
 #[path = "record/光のにじみの拡大パス.rs"]
 mod 光のにじみの拡大パス;
 #[path = "record/光のにじみの縮小パス.rs"]

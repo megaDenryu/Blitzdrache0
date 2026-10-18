@@ -14,10 +14,6 @@ mod 直接影入力def;
 #[path = "フレーム照明入力/間接照明入力def.rs"]
 mod 間接照明入力def;
 
-#[cfg(test)]
-#[path = "フレーム照明入力/分解形への写しtests.rs"]
-mod 分解形への写しtests;
-
 use crate::ライティング入力def::ライティング入力;
 
 pub(crate) use validity::照明の有効性;

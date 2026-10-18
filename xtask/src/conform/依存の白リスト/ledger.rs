@@ -169,7 +169,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
         "blitz_editor",
         &[
             "blitz_appearance",
-            "blitz_chunk_editing_core", // 開いている世界のファイルと編集中のチャンクを層5の型で扱い、地形の焼き直しの計測が焼く高さの格子を世界の高さの格子で作る
+            "blitz_chunk_editing_core", // 開いている世界のファイルと編集中のチャンクを層5の型で扱う
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",

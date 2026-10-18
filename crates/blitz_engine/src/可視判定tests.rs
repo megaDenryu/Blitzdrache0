@@ -6,23 +6,13 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "可視判定tests/placement.rs"]
-mod placement;
-#[path = "可視判定tests/run.rs"]
-mod run;
 #[path = "可視判定tests/selection.rs"]
 mod selection;
-#[path = "可視判定tests/test準備.rs"]
-mod test準備;
 #[path = "可視判定tests/パスの区間.rs"]
 mod パスの区間;
 #[path = "可視判定tests/光空間直方体.rs"]
 mod 光空間直方体;
-#[path = "可視判定tests/光空間直方体の半径.rs"]
-mod 光空間直方体の半径;
 #[path = "可視判定tests/光空間直方体の退化.rs"]
 mod 光空間直方体の退化;
-#[path = "可視判定tests/平面との境界.rs"]
-mod 平面との境界;
 #[path = "可視判定tests/群の包囲領域の退化.rs"]
 mod 群の包囲領域の退化;

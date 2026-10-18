@@ -114,7 +114,3 @@ pub fn 本体を開く波括弧までの表記を集める(行一覧: &[String],
     }
     None
 }
-
-#[cfg(test)]
-#[path = "実装の見出しdef/実装の見出しを集めることtests.rs"]
-mod 実装の見出しを集めることtests;

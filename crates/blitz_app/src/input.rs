@@ -18,14 +18,11 @@ mod カメラの距離tests;
 mod カメラ操作の適用の方式def;
 #[path = "input/ゲーム操作のキー.rs"]
 mod ゲーム操作のキー;
-#[cfg(test)]
-#[path = "input/ゲーム操作のキーの確定tests.rs"]
-mod ゲーム操作のキーの確定tests;
 #[path = "input/ゲーム操作の適用.rs"]
 mod ゲーム操作の適用;
 #[cfg(test)]
 #[path = "input/入力状態test準備.rs"]
-mod 入力状態test準備;
+pub(crate) mod 入力状態test準備;
 #[cfg(test)]
 #[path = "input/刻みと入力の確定の順序tests.rs"]
 mod 刻みと入力の確定の順序tests;
@@ -34,9 +31,6 @@ mod 刻みと入力の確定の順序tests;
 mod 掴み操作tests;
 #[path = "input/操作入力の配り.rs"]
 mod 操作入力の配り;
-#[cfg(test)]
-#[path = "input/操作入力の配りtests.rs"]
-mod 操作入力の配りtests;
 
 pub(crate) use カメラ操作の適用の方式def::カメラ操作の適用の方式;
 pub(crate) use ゲーム操作の適用::ゲーム操作の適用の方式;

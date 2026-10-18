@@ -23,19 +23,10 @@ mod fingerprint;
 #[path = "supply/バッファの存在.rs"]
 mod バッファの存在;
 #[path = "supply/バッファの群.rs"]
-mod バッファの群;
-#[cfg(test)]
-#[path = "supply/不一致tests.rs"]
-mod 不一致tests;
-#[cfg(test)]
-#[path = "supply/不変条件tests.rs"]
-mod 不変条件tests;
+pub(crate) mod バッファの群;
 #[cfg(test)]
 #[path = "supply/場面test準備.rs"]
-mod 場面test準備;
-#[cfg(test)]
-#[path = "supply/文書の一致tests.rs"]
-mod 文書の一致tests;
+pub(crate) mod 場面test準備;
 #[path = "supply/文書の相対パスdef.rs"]
 mod 文書の相対パスdef;
 #[path = "supply/生成の指紋の台帳def.rs"]
@@ -46,7 +37,7 @@ mod 生成の直前の文書の写しdef;
 mod 生成器の起動;
 #[cfg(test)]
 #[path = "supply/起動の数え上げtest準備.rs"]
-mod 起動の数え上げtest準備;
+pub(crate) mod 起動の数え上げtest準備;
 
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 場所巡りの世界のソースディレクトリ};
 

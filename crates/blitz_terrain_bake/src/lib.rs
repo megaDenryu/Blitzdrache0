@@ -12,6 +12,9 @@
 #![warn(missing_docs)]
 
 mod terrain;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "地形の焼きのエラーdef.rs"]
 mod 地形の焼きのエラーdef;
 #[path = "地表材質の重み格子の値と写し.rs"]

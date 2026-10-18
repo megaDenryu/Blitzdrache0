@@ -5,13 +5,6 @@
 
 #[path = "v3/read.rs"]
 mod read;
-#[cfg(test)]
-#[path = "v3/write.rs"]
-mod write;
-#[cfg(test)]
-#[path = "v3/変換tests.rs"]
-mod 変換tests;
-
 use blitz_math::{ローカル, ワールド, 変換};
 
 use crate::asset::アニメーションクリップdef::アニメーションクリップ;

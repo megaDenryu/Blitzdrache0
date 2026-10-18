@@ -7,20 +7,15 @@
 mod acceptance;
 mod bench;
 mod conform;
-mod depth_prepass_cost;
 mod dispatch;
 mod editor;
 #[path = "glbの確認.rs"]
 mod glbの確認;
 #[path = "graphiteの生成物の照合.rs"]
 mod graphiteの生成物の照合;
-#[path = "hdr輝度.rs"]
-mod hdr輝度;
 mod ibl_step;
 #[path = "lodのひび割れ.rs"]
 mod lodのひび割れ;
-mod m10_bench;
-mod m11_soak;
 mod ow3_dod;
 mod ow4_bench;
 mod smoke;
@@ -39,8 +34,6 @@ mod アセット生成器;
 mod インストーラーの組み立て;
 #[path = "エディターのシーンビュー4つのgpu時間の計測.rs"]
 mod エディターのシーンビュー4つのgpu時間の計測;
-#[path = "エディターの地形の焼き直しの計測.rs"]
-mod エディターの地形の焼き直しの計測;
 #[path = "エディターの画面の自動テスト.rs"]
 mod エディターの画面の自動テスト;
 #[path = "ゲームのパスの並びの照合.rs"]
@@ -61,6 +54,12 @@ mod ストリーミングの計測;
 mod ソースアセットの生成;
 #[path = "テクスチャの圧縮.rs"]
 mod テクスチャの圧縮;
+#[cfg(test)]
+#[path = "テストの一時ディレクトリdef.rs"]
+mod テストの一時ディレクトリdef;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ファイルごとの内容ハッシュの表.rs"]
 mod ファイルごとの内容ハッシュの表;
 #[path = "ファイルの走査.rs"]
@@ -115,12 +114,8 @@ mod 大気の参照の生成;
 mod 大規模世界のアセット;
 #[path = "大規模世界の計測.rs"]
 mod 大規模世界の計測;
-#[path = "天空状態.rs"]
-mod 天空状態;
 #[path = "契約の書き出し.rs"]
 mod 契約の書き出し;
-#[path = "小物の描画.rs"]
-mod 小物の描画;
 #[path = "局所可視度.rs"]
 mod 局所可視度;
 #[path = "布のxpbd参照.rs"]
@@ -131,18 +126,12 @@ mod 布の夜;
 mod 布の影の順序;
 #[path = "建物を焼く.rs"]
 mod 建物を焼く;
-#[path = "影の探針.rs"]
-mod 影の探針;
-#[path = "影の欠落.rs"]
-mod 影の欠落;
 #[path = "影の診断画像.rs"]
 mod 影の診断画像;
 #[path = "描画の出力の照合.rs"]
 mod 描画の出力の照合;
 #[path = "描画対象が無いときの布.rs"]
 mod 描画対象が無いときの布;
-#[path = "描画対象数の計測.rs"]
-mod 描画対象数の計測;
 #[path = "時刻別の空.rs"]
 mod 時刻別の空;
 #[path = "時間再構成.rs"]
@@ -183,21 +172,14 @@ mod 空の描画;
 mod 自動露出;
 #[path = "見本の世界の領域.rs"]
 mod 見本の世界の領域;
-#[path = "見本集落の描画.rs"]
-mod 見本集落の描画;
 #[path = "計数の整合.rs"]
 mod 計数の整合;
 #[path = "設計の検証.rs"]
 mod 設計の検証;
 #[path = "設計関係のモデル.rs"]
 mod 設計関係のモデル;
-#[cfg(test)]
-#[path = "試験の一時ディレクトリdef.rs"]
-mod 試験の一時ディレクトリdef;
 #[path = "距離区分の影の継ぎ目.rs"]
 mod 距離区分の影の継ぎ目;
-#[path = "逆向き深度.rs"]
-mod 逆向き深度;
 #[path = "遠方環境.rs"]
 mod 遠方環境;
 #[path = "遠景.rs"]
@@ -208,10 +190,6 @@ mod 部品の並びの描画;
 mod 部品の道具;
 #[path = "間接照明の探針.rs"]
 mod 間接照明の探針;
-#[path = "間接照明の費用.rs"]
-mod 間接照明の費用;
-#[path = "頂点の診断.rs"]
-mod 頂点の診断;
 fn main() -> std::process::ExitCode {
     dispatch::コマンド行の引数を割り当てる()
 }

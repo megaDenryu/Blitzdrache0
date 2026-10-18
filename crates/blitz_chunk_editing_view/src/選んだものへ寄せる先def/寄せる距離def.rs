@@ -31,7 +31,3 @@ impl 寄せる距離 {
         self.0
     }
 }
-
-#[cfg(test)]
-#[path = "寄せる距離def/寄せる距離tests.rs"]
-mod 寄せる距離tests;

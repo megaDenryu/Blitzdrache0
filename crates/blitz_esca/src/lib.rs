@@ -33,7 +33,8 @@ pub mod 経路の開閉と旅行者の歩行;
 pub mod 経過時間def;
 
 #[cfg(test)]
-mod tests;
+#[path = "テストツール.rs"]
+mod テストツール;
 
 pub use キーボードの入力::キーボード歩行入力;
 pub use 居場所::旅行者の居場所;

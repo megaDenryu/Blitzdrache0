@@ -16,10 +16,6 @@ mod 正解表の値の読み取り;
 #[path = "組み立ての正解表/組み立ての正解表のファイルdef.rs"]
 mod 組み立ての正解表のファイルdef;
 
-#[cfg(test)]
-#[path = "組み立ての正解表/正解表の読み取りtests.rs"]
-mod 正解表の読み取りtests;
-
 pub use entry::{正解の姿勢, 正解表};
 pub use error::正解表の読み込みError;
 pub use 組み立ての正解表のファイルdef::組み立ての正解表のファイル;

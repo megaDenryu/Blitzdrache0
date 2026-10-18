@@ -5,17 +5,8 @@
 mod candidate;
 #[path = "物理デバイスの選定/choose.rs"]
 mod choose;
-#[cfg(test)]
-#[path = "物理デバイスの選定/候補test準備.rs"]
-mod 候補test準備;
 #[path = "物理デバイスの選定/基本の要件.rs"]
 mod 基本の要件;
-#[cfg(test)]
-#[path = "物理デバイスの選定/機能による選定tests.rs"]
-mod 機能による選定tests;
-#[cfg(test)]
-#[path = "物理デバイスの選定/選定tests.rs"]
-mod 選定tests;
 
 use ash::vk;
 

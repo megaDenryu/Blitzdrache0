@@ -66,12 +66,6 @@ impl 剛体の参照計算 {
         &self.台帳
     }
 
-    // ゲーム側の作用の投入に当たる口。検査が力と衝撃を剛体へ与えるために台帳を借りる。呼び手は検査だけであり、公開面には出さない。
-    #[cfg(test)]
-    pub(crate) fn 台帳mut(&mut self) -> &mut 剛体の台帳 {
-        &mut self.台帳
-    }
-
     pub fn 点の位置一覧(&self) -> Vec<位置<ワールド>> {
         self.点一覧.iter().map(点の細分の状態def::点の細分の状態::位置).collect()
     }

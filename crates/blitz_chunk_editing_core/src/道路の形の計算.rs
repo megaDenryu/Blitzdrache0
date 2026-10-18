@@ -29,9 +29,6 @@ mod 道路の全幅def;
 mod 道路の制御点def;
 #[path = "道路の形の計算/道路の帯のメッシュdef.rs"]
 mod 道路の帯のメッシュdef;
-#[cfg(test)]
-#[path = "道路の形の計算/道路の形の計算tests.rs"]
-mod 道路の形の計算tests;
 #[path = "道路の形の計算/道路の曲線def.rs"]
 mod 道路の曲線def;
 #[path = "道路の形の計算/道路の泥の帯def.rs"]
