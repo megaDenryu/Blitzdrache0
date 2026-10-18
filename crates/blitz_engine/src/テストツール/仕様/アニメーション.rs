@@ -6,7 +6,7 @@
 
 use blitz_math::秒;
 
-use crate::animation::姿勢を評価する;
+use crate::animation::{姿勢のブレンド係数, 姿勢のブレンド係数の生成Error, 姿勢を評価する};
 use crate::テストツール::スキンtest準備::テストの回転;
 use crate::{アニメーションクリップ, ジョイントアニメーションチャンネル, スキンデータ, チャンネル, 補間Kind, 静的TRS};
 
@@ -44,4 +44,16 @@ fn 回転のチャンネルだけを持つジョイントの平行移動はバ�
     assert_eq!(姿勢.関節(0).平行移動().x().値(), 5.0);
     assert_eq!(姿勢.関節(0).平行移動().y().値(), 0.0);
     assert_eq!(姿勢.関節(0).平行移動().z().値(), 0.0);
+}
+
+// 0と1の端はどちらも受け入れる。非有限の値は0以上1以下に入らないため、同じ選択肢で拒まれる。
+#[test]
+fn 姿勢のブレンド係数は0以上1以下でない値と非有限の値を拒む() {
+    let mut 失敗一覧: Vec<String> = [-0.01, 1.01, -1.0, 100.0, f32::NAN, f32::INFINITY, f32::NEG_INFINITY]
+        .into_iter()
+        .filter(|値| !matches!(姿勢のブレンド係数::try_new(*値), Err(姿勢のブレンド係数の生成Error::範囲の外 { .. })))
+        .map(|値| format!("係数{値}が拒まれなかった"))
+        .collect();
+    失敗一覧.extend([0.0, 0.5, 1.0].into_iter().filter(|値| 姿勢のブレンド係数::try_new(*値).is_err()).map(|値| format!("係数{値}が拒まれた")));
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
