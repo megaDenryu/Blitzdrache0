@@ -8,3 +8,5 @@ mod 往復;
 mod 契約;
 #[path = "テストツール/法則.rs"]
 mod 法則;
+#[path = "テストツール/カメラを動かすtest準備.rs"]
+mod カメラを動かすtest準備;

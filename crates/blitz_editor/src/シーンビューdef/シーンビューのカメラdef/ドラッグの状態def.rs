@@ -8,9 +8,9 @@ mod カーソルの論理画素の動きdef;
 #[path = "ドラッグの状態def/ドラッグの中身def.rs"]
 mod ドラッグの中身def;
 #[path = "ドラッグの状態def/中ドラッグでつかんだ水平面def.rs"]
-mod 中ドラッグでつかんだ水平面def;
+pub(crate) mod 中ドラッグでつかんだ水平面def;
 #[path = "ドラッグの状態def/回す中心def.rs"]
-mod 回す中心def;
+pub(crate) mod 回す中心def;
 #[path = "ドラッグの状態def/寄る中心def.rs"]
 mod 寄る中心def;
 #[path = "ドラッグの状態def/視点のボタンの出来事def.rs"]
