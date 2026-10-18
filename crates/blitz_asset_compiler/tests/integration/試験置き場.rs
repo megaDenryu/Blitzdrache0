@@ -22,8 +22,8 @@ pub fn リポジトリのソースルート() -> ソースルート {
 }
 
 /// 試験の名前ごとの置き場を、中身を消さずに用意する。
-pub fn 消さずに用意する(試験の名前: &str) -> 絶対ディレクトリパス {
-    let 名前 = match ディレクトリ名::try_new(format!("blitz_asset_compiler_integration_{}_{試験の名前}", std::process::id())) {
+pub fn 消さずに用意する(テストの名前: &str) -> 絶対ディレクトリパス {
+    let 名前 = match ディレクトリ名::try_new(format!("blitz_asset_compiler_integration_{}_{テストの名前}", std::process::id())) {
         Ok(名前) => 名前,
         Err(理由) => panic!("試験置き場の名前を作れない: {理由}"),
     };

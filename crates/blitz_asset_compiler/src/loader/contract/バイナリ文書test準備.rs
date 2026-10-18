@@ -27,7 +27,7 @@ pub(super) fn 三角形のバイナリ() -> Vec<u8> {
 
 pub(super) fn glbを書き出す(名前: &str, 文書json: &str, バイナリ: &[u8]) -> Result<絶対ファイルパス, String> {
     let バイト列 = glbバイト列を組み立てる(文書json, バイナリ)?;
-    let ファイル = crate::テストツール::試験置き場test準備::直下のファイル(&crate::テストツール::試験置き場test準備::消さずに用意する("contract_fixture"), &format!("{名前}.glb"));
+    let ファイル = crate::テストツール::テスト置き場test準備::直下のファイル(&crate::テストツール::テスト置き場test準備::消さずに用意する("contract_fixture"), &format!("{名前}.glb"));
     ファイル.try_一時ファイル経由で書き込む(&バイト列).map_err(|誤り| 誤り.to_string())?;
     Ok(ファイル)
 }
@@ -54,7 +54,7 @@ fn チャンクを足す(出力: &mut Vec<u8>, 種別: u32, 中身: &[u8]) -> Re
 }
 
 fn 長さをu32へ(長さ: usize) -> Result<u32, String> {
-    u32::try_from(長さ).map_err(|誤り| format!("試験材料の長さがu32を超えた: {誤り}"))
+    u32::try_from(長さ).map_err(|誤り| format!("テスト材料の長さがu32を超えた: {誤り}"))
 }
 
 /// GLBの各チャンクは4バイト境界へ揃える必要がある。JSONは空白、バイナリは0で詰める。

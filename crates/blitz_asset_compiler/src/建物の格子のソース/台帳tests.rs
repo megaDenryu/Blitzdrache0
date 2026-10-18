@@ -11,7 +11,7 @@ use super::ledger::建物の格子の台帳;
 use crate::テストツール::建物の格子のソースtest準備::{calc識別子, 道具が作る初期の格子};
 
 fn 試験置き場を用意する(名前: &str) -> 建物の格子置き場 {
-    let ルート = crate::テストツール::試験置き場test準備::作り直す(&format!("building_grid_ledger_{名前}"));
+    let ルート = crate::テストツール::テスト置き場test準備::作り直す(&format!("building_grid_ledger_{名前}"));
     建物の格子置き場::fromプロジェクトルート(&ルート)
 }
 

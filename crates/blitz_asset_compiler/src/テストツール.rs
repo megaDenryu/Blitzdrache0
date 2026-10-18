@@ -23,6 +23,8 @@ pub(crate) mod bc1の参照の復号器test準備;
 pub(crate) mod bc1の符号化test準備;
 #[path = "テストツール/エディターチャンクソースtest準備.rs"]
 pub(crate) mod エディターチャンクソースtest準備;
+#[path = "テストツール/テスト置き場test準備.rs"]
+pub(crate) mod テスト置き場test準備;
 #[path = "テストツール/依存の内容ハッシュtest準備.rs"]
 pub(crate) mod 依存の内容ハッシュtest準備;
 #[path = "テストツール/地表層テクスチャ集test準備.rs"]
@@ -45,7 +47,5 @@ pub(crate) mod 縁の一致test準備;
 pub(crate) mod 縮小段test準備;
 #[path = "テストツール/複数材質test準備.rs"]
 pub(crate) mod 複数材質test準備;
-#[path = "テストツール/試験置き場test準備.rs"]
-pub(crate) mod 試験置き場test準備;
 #[path = "テストツール/高さ場test準備.rs"]
 pub(crate) mod 高さ場test準備;

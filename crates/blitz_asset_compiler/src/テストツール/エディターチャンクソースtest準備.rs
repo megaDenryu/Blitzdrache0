@@ -12,14 +12,14 @@ pub(crate) const 一辺の標本数: u32 = 3;
 
 /// 検査ごとに別の場所へ書くのは、同じ名前のファイルを並行実行の検査どうしが上書きし合わないためである。
 pub(crate) fn 検査置き場を用意する(名前: &str) -> 絶対ディレクトリパス {
-    crate::テストツール::試験置き場test準備::作り直す(&format!("editor_chunk_source_{名前}"))
+    crate::テストツール::テスト置き場test準備::作り直す(&format!("editor_chunk_source_{名前}"))
 }
 
 pub(crate) fn 高さ格子を置く(置き場: &絶対ディレクトリパス) {
     let 諸元 = blitz_terrain_bake::高さ格子諸元::try_new(2, 1, 4.0).unwrap();
     let 標本数 = usize::try_from(諸元.標本数()).unwrap();
     let 格子 = blitz_terrain_bake::高さ格子::try_new(諸元, vec![0.0; 標本数]).unwrap();
-    crate::テストツール::試験置き場test準備::直下のファイル(置き場, "地形.heightgrid")
+    crate::テストツール::テスト置き場test準備::直下のファイル(置き場, "地形.heightgrid")
         .try_一時ファイル経由で書き込む(&crate::高さ格子のソース形式::高さ格子を格納する(&格子))
         .unwrap();
 }
@@ -32,7 +32,7 @@ pub(crate) fn 重み格子を置く(置き場: &絶対ディレクトリパス) 
         重み一覧.extend_from_slice(&[0, 0, 255, 0]);
     }
     let 格子 = 地表材質の重み格子::try_new(諸元, 重み一覧).unwrap();
-    crate::テストツール::試験置き場test準備::直下のファイル(置き場, "材質.surfaceweights")
+    crate::テストツール::テスト置き場test準備::直下のファイル(置き場, "材質.surfaceweights")
         .try_一時ファイル経由で書き込む(&地表材質の重み格子を格納する(&格子))
         .unwrap();
 }
@@ -43,7 +43,7 @@ pub(crate) fn ソースを置いて読む(名前: &str, 本文: &str, 重みを�
     if 重みを置くか {
         重み格子を置く(&置き場);
     }
-    let ソースパス = crate::テストツール::試験置き場test準備::直下のファイル(&置き場, "チャンク.json");
+    let ソースパス = crate::テストツール::テスト置き場test準備::直下のファイル(&置き場, "チャンク.json");
     ソースパス.try_一時ファイル経由で書き込む(本文.as_bytes()).unwrap();
     エディターチャンクソース::try_ファイルから読む(&ソースパス).unwrap()
 }

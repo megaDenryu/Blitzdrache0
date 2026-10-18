@@ -4,7 +4,7 @@ use crate::生成台帳def::生成器の版def::生成器の版;
 use crate::生成台帳def::{内容ハッシュ, 生成台帳の見出し, 種の由来};
 
 impl 生成台帳の見出し {
-    pub(crate) fn from試験の版7の見本の種の由来(種の由来: 種の由来) -> Self {
+    pub(crate) fn fromテストの版7の見本の種の由来(種の由来: 種の由来) -> Self {
         Self::from読み取った値(種の由来, 生成器の版::new(7), 内容ハッシュ::fromバイト列("生成器の実行ファイル".as_bytes()), 内容ハッシュ::fromバイト列("焼き方の指定".as_bytes()))
     }
 }
