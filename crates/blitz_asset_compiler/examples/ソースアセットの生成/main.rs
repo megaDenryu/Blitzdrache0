@@ -7,7 +7,7 @@
 //! 遠方環境の消費の検収用のindirect_probe.bin・indirect_probe.gltfを、
 //! assets/chunk_world/ へ25チャンク分のglTFと共有バッファと目録ソースを、
 //! assets/terrain_world/ へ25チャンク分の高さ格子と目録ソースを、
-//! assets/vegetation_world/ へ植生の原型glTFと頂点量の診断用に面を細分化した原型glTFと1チャンクの目録ソースを、
+//! assets/vegetation_world/ へ植生の原型glTFと1チャンクの目録ソースを、
 //! assets/part_house_row_world/ へ部品で組んだ家の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/part_tree_row_world/ へ部品で組んだ木の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/terrain_visual_world/ へ目視見本の地面1チャンク分の高さ格子と目録ソースと材質見本の立体のglTFを、
