@@ -5,22 +5,60 @@ use super::point_distance_batch::添字付き点と剛体の距離拘束;
 use super::target_batch::添字付き剛体の目標拘束;
 use super::twist_batch::添字付きねじり拘束;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct 剛体の拘束の一覧 {
-    pub 剛体の目標拘束: Vec<添字付き剛体の目標拘束>,
-    pub 接続拘束: Vec<添字付き接続拘束>,
-    pub ねじり拘束: Vec<添字付きねじり拘束>,
-    pub 点と剛体の距離拘束: Vec<添字付き点と剛体の距離拘束>,
+    剛体の目標拘束: Vec<添字付き剛体の目標拘束>,
+    接続拘束: Vec<添字付き接続拘束>,
+    ねじり拘束: Vec<添字付きねじり拘束>,
+    点と剛体の距離拘束: Vec<添字付き点と剛体の距離拘束>,
 }
+
+impl blitz_design::M不変Data for 剛体の拘束の一覧 {}
 
 impl 剛体の拘束の一覧 {
     /// 拘束を1つも持たない一覧。自由回転の題材と、1種類だけを足す検査の土台である。
     pub fn 空() -> Self {
-        Self {
-            剛体の目標拘束: Vec::new(),
-            接続拘束: Vec::new(),
-            ねじり拘束: Vec::new(),
-            点と剛体の距離拘束: Vec::new(),
-        }
+        Self::default()
+    }
+
+    #[must_use]
+    pub fn with剛体の目標拘束(self, 剛体の目標拘束: Vec<添字付き剛体の目標拘束>) -> Self {
+        Self { 剛体の目標拘束, ..self }
+    }
+
+    #[must_use]
+    pub fn with接続拘束(self, 接続拘束: Vec<添字付き接続拘束>) -> Self {
+        Self { 接続拘束, ..self }
+    }
+
+    #[must_use]
+    pub fn withねじり拘束(self, ねじり拘束: Vec<添字付きねじり拘束>) -> Self {
+        Self { ねじり拘束, ..self }
+    }
+
+    #[must_use]
+    pub fn with点と剛体の距離拘束(self, 点と剛体の距離拘束: Vec<添字付き点と剛体の距離拘束>) -> Self {
+        Self { 点と剛体の距離拘束, ..self }
+    }
+
+    pub fn 剛体の目標拘束(&self) -> &[添字付き剛体の目標拘束] {
+        &self.剛体の目標拘束
+    }
+
+    pub fn 接続拘束(&self) -> &[添字付き接続拘束] {
+        &self.接続拘束
+    }
+
+    pub fn ねじり拘束(&self) -> &[添字付きねじり拘束] {
+        &self.ねじり拘束
+    }
+
+    pub fn 点と剛体の距離拘束(&self) -> &[添字付き点と剛体の距離拘束] {
+        &self.点と剛体の距離拘束
+    }
+
+    // 参照計算へ所有権を移し、一覧の複製を避ける。
+    pub(super) fn into四種類の拘束(self) -> (Vec<添字付き剛体の目標拘束>, Vec<添字付き接続拘束>, Vec<添字付きねじり拘束>, Vec<添字付き点と剛体の距離拘束>) {
+        (self.剛体の目標拘束, self.接続拘束, self.ねじり拘束, self.点と剛体の距離拘束)
     }
 }

@@ -1,10 +1,16 @@
 //! 質量特性の生成が拒む入力。質量・主慣性・三角不等式・重心のそれぞれが別の選択肢であり、検査は選択肢ごとに拒否を固定する(判断4)。
 
-use blitz_math::{キログラム, キログラム平方メートル, 質量の生成Error};
+use blitz_math::{キログラム, キログラム平方メートル, 単位の量の生成Error, 質量の生成Error};
 use thiserror::Error;
+
+use super::主慣性の生成errordef::主慣性の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 質量特性の生成Error {
+    #[error("主慣性を作れない: {0}")]
+    主慣性(#[from] 主慣性の生成Error),
+    #[error("慣性の単位の量を作れない: {0}")]
+    単位の量(#[from] 単位の量の生成Error),
     #[error("質量は正の有限値でなければならない(指定値: {質量:?})")]
     質量が正でない { 質量: キログラム },
     #[error("質量を作れない: {0}")]

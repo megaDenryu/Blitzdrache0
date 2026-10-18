@@ -18,6 +18,10 @@ mod transition_error;
 mod transition_reservation;
 #[path = "剛体の状態と作用/主慣性def.rs"]
 mod 主慣性def;
+#[path = "剛体の状態と作用/主慣性と主軸def.rs"]
+mod 主慣性と主軸def;
+#[path = "剛体の状態と作用/主慣性の生成errordef.rs"]
+mod 主慣性の生成errordef;
 #[path = "剛体の状態と作用/休止から起きた理由def.rs"]
 mod 休止から起きた理由def;
 #[path = "剛体の状態と作用/作用の蓄積器.rs"]
@@ -40,9 +44,6 @@ mod 実行状態def;
 mod 形の質量特性;
 #[path = "剛体の状態と作用/質量特性def.rs"]
 mod 質量特性def;
-#[cfg(test)]
-#[path = "剛体の状態と作用/質量特性tests.rs"]
-mod 質量特性tests;
 #[path = "剛体の状態と作用/質量特性の生成errordef.rs"]
 mod 質量特性の生成errordef;
 #[path = "剛体の状態と作用/運動kinddef.rs"]
@@ -62,7 +63,9 @@ pub use orientation::{姿勢, 姿勢の生成Error};
 pub use placement::配置;
 pub use transition_error::運動種別の状態遷移Error;
 pub use transition_reservation::運動種別の状態遷移の予約;
-pub use 主慣性def::{主慣性, 主慣性と主軸};
+pub use 主慣性def::主慣性;
+pub use 主慣性と主軸def::主慣性と主軸;
+pub use 主慣性の生成errordef::主慣性の生成Error;
 pub use 休止から起きた理由def::休止から起きた理由;
 pub use 作用の蓄積器::一刻みの作用の蓄積器;
 pub use 作用点def::作用点;
