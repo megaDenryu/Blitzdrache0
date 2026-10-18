@@ -30,7 +30,7 @@ impl カーソルを置く操作 {
         WindowEvent::CursorLeft { device_id: DeviceId::dummy() }
     }
 
-    /// 人がカーソルを動かしたときにウィンドウが受ける出来事。装置の識別子は winit が試験用に答える値である。
+    /// 人がカーソルを動かしたときにウィンドウが受ける出来事。装置の識別子は winit がテスト用に答える値である。
     pub(crate) fn toウィンドウの出来事(&self) -> WindowEvent {
         WindowEvent::CursorMoved {
             device_id: DeviceId::dummy(),

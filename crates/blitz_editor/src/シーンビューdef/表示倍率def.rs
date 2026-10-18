@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::物理画素の実数;
 use winit::window::Window;
 
-/// 表示倍率とは、OS の表示倍率を掛ける前の1論理画素が、掛けた後の何物理画素にあたるかを表す、正の有限の値のことである。
+/// 表示倍率とは、OS の表示倍率を掛ける前の1論理画素が、掛けた後の何物理画素にあたるかを表す、正の有限の値のことである。回帰テストが通す、変わらないと宣言したクレートの中の境界である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 表示倍率 {
     倍率: f32,

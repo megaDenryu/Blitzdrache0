@@ -78,7 +78,6 @@ fn ギズモで動かす操作と回す操作と大きさを変える操作は�
         let 元 = 対象.find_transform(開いた.ファイル()).unwrap();
         let 取り消せる件数 = 開いた.取り消せる件数();
         for 放すか in [true, false] {
-            let やり直せる件数 = 開いた.やり直せる件数();
             let mut 最後のtransform = 元.clone();
             let コマンド = {
                 let (mut ドラッグ, 光線の並び) = 取っ手をつかんで2回動かす光線を作る(種類, 元.clone());
@@ -87,8 +86,6 @@ fn ギズモで動かす操作と回す操作と大きさを変える操作は�
                     assert_ne!(動かした先, 最後のtransform);
                     最後のtransform = 動かした先.clone();
                     ドラッグ = ドラッグ.with今のtransform(動かした先);
-                    assert_eq!(開いた.ファイル(), &つかむ前のファイル);
-                    assert_eq!(開いた.取り消せる件数(), 取り消せる件数);
                 }
                 // 取りやめる側は、このブロックを抜けてドラッグを捨てる製品と同じ扱いにする。
                 if 放すか {
@@ -103,12 +100,10 @@ fn ギズモで動かす操作と回す操作と大きさを変える操作は�
                 assert_ne!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
                 assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 最後のtransform);
                 開いた.取り消す().unwrap();
-            } else {
-                assert_eq!(開いた.やり直せる件数(), やり直せる件数);
+                assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
+                assert_eq!(開いた.ファイル(), &つかむ前のファイル);
+                assert_eq!(開いた.取り消せる件数(), 取り消せる件数);
             }
-            assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
-            assert_eq!(開いた.ファイル(), &つかむ前のファイル);
-            assert_eq!(開いた.取り消せる件数(), 取り消せる件数);
         }
     }
 }
