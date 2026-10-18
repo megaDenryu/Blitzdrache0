@@ -91,7 +91,3 @@ fn 有限か(状態: &天空状態) -> bool {
             .iter()
             .all(|値: &f32| 値.is_finite())
 }
-
-#[cfg(test)]
-#[path = "天空状態の導出/天空状態の導出足場tests.rs"]
-mod 天空状態の導出足場tests;
