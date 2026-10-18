@@ -7,6 +7,8 @@ mod 決定性;
 #[path = "テストツール/法則.rs"]
 mod 法則;
 
+#[path = "テストツール/ベイ格子test準備.rs"]
+pub(crate) mod ベイ格子test準備;
 #[path = "テストツール/ベイ格子と規則の突き合わせtest準備.rs"]
 pub(crate) mod ベイ格子と規則の突き合わせtest準備;
 #[path = "テストツール/一間四方の骨格test準備.rs"]

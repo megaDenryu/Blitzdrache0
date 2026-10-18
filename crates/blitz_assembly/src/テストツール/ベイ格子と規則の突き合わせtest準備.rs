@@ -7,7 +7,7 @@
 #![cfg(test)]
 #![allow(clippy::unwrap_used)]
 
-use crate::ベイ格子def::ベイ格子test準備::{試験の役割ごとの部品の識別子, 飾りを付けない壁};
+use crate::テストツール::ベイ格子test準備::{試験の役割ごとの部品の識別子, 飾りを付けない壁};
 use crate::ベイ格子def::{ベイ格子, 升目の側面, 升目の宣言, 壁Kind};
 
 use super::一間四方の骨格test準備::{一間四方の骨格のカタログ, 名前, 骨格の部品};
