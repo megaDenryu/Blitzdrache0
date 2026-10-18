@@ -28,10 +28,6 @@ pub(crate) mod クラスタ多光源test準備;
 mod シーンの場所と矩形test準備;
 #[path = "テストツール/スカイビューtest準備.rs"]
 pub(crate) mod スカイビューtest準備;
-#[path = "テストツール/局所可視性補正の画面寸法test準備.rs"]
-pub(crate) mod 局所可視性補正の画面寸法test準備;
-#[path = "テストツール/平行投影test準備.rs"]
-pub(crate) mod 平行投影test準備;
 #[path = "テストツール/位置の不変装飾test準備.rs"]
 pub(crate) mod 位置の不変装飾test準備;
 #[path = "テストツール/大気test準備.rs"]
@@ -40,6 +36,10 @@ pub(crate) mod 大気test準備;
 pub(crate) mod 大気の向きtest準備;
 #[path = "テストツール/契約.rs"]
 mod 契約;
+#[path = "テストツール/局所可視性補正の画面寸法test準備.rs"]
+pub(crate) mod 局所可視性補正の画面寸法test準備;
+#[path = "テストツール/平行投影test準備.rs"]
+pub(crate) mod 平行投影test準備;
 #[path = "テストツール/往復.rs"]
 mod 往復;
 #[path = "テストツール/決定性.rs"]

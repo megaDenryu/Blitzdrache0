@@ -2,9 +2,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テストツール::クラスタ多光源test準備::単精度へ狭める;
 use crate::クラスタ多光源::点光源の放射def::距離の二乗へ足す微小量;
 use crate::クラスタ多光源::{try_calc強度と打ち切りの閾値から推奨の影響半径, 打ち切りの閾値};
+use crate::テストツール::クラスタ多光源test準備::単精度へ狭める;
 use crate::ライティング入力def::光強度;
 
 fn 推奨の半径(強度: f32, 閾値: f32) -> f32 {

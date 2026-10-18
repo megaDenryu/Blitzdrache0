@@ -68,6 +68,9 @@ mod ストリーミング予算tests;
 #[path = "ストリーミング予算のあふれtests.rs"]
 mod ストリーミング予算のあふれtests;
 #[cfg(test)]
+#[path = "テストの一時ファイルのパスの宣言.rs"]
+mod テストの一時ファイルのパスの宣言;
+#[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
 #[path = "フレーム構成.rs"]
@@ -101,9 +104,6 @@ pub mod 明るさの圧縮;
 pub mod 時間再構成;
 #[path = "自動露出.rs"]
 pub mod 自動露出;
-#[cfg(test)]
-#[path = "テストの一時ファイルのパスの宣言.rs"]
-mod テストの一時ファイルのパスの宣言;
 #[path = "詳細段の閾値.rs"]
 mod 詳細段の閾値;
 #[path = "静的物理形状.rs"]
