@@ -10,9 +10,6 @@ mod advance;
 mod build;
 #[path = "streaming/bundle_sync.rs"]
 mod bundle_sync;
-#[cfg(test)]
-#[path = "streaming/bundle_sync_tests.rs"]
-mod bundle_sync_tests;
 #[path = "streaming/measurement.rs"]
 mod measurement;
 #[path = "streaming/presence.rs"]

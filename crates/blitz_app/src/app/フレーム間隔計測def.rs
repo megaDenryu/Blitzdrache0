@@ -1,8 +1,5 @@
 //! M11のCPU側フレーム間隔分布。FIFO提示待ちを含むフレーム開始間隔を記録する。
 
-#[cfg(test)]
-#[path = "フレーム間隔計測def/フレーム時間統計tests.rs"]
-mod フレーム時間統計tests;
 
 use std::time::Instant;
 

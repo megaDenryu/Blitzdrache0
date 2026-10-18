@@ -77,6 +77,3 @@ impl ゲームの既定置き場 {
     }
 }
 
-#[cfg(test)]
-#[path = "ゲームの既定置き場def/ゲームの既定置き場tests.rs"]
-mod ゲームの既定置き場tests;

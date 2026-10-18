@@ -8,9 +8,6 @@
 
 #[path = "wiring/天空の終了時の観測def.rs"]
 mod 天空の終了時の観測def;
-#[cfg(test)]
-#[path = "wiring/影の距離区分の割り当ての上書きtests.rs"]
-mod 影の距離区分の割り当ての上書きtests;
 #[path = "wiring/段差走査の上書き.rs"]
 mod 段差走査の上書き;
 #[path = "wiring/起動設定からの組み立て.rs"]

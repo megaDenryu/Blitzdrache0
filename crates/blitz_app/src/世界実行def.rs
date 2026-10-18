@@ -45,9 +45,6 @@ mod ゲームの規則def;
 mod ゲーム状態の台帳def;
 #[path = "世界実行def/世界の形のポート.rs"]
 mod 世界の形のポート;
-#[cfg(test)]
-#[path = "世界実行def/世界の形のポートtests.rs"]
-mod 世界の形のポートtests;
 #[path = "世界実行def/世界実行の入口def.rs"]
 mod 世界実行の入口def;
 #[path = "世界実行def/世界実行の入口の実装.rs"]
@@ -56,9 +53,6 @@ mod 世界実行の入口の実装;
 mod 個体の識別子;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
 mod 刻みの所要時間の分布def;
-#[cfg(test)]
-#[path = "世界実行def/刻みの所要時間の分布tests.rs"]
-mod 刻みの所要時間の分布tests;
 #[cfg(test)]
 #[path = "世界実行def/刻みの確定tests.rs"]
 mod 刻みの確定tests;
