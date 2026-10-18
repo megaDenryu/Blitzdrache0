@@ -4,30 +4,30 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "契約tests/archetype_tests.rs"]
+#[path = "契約の検査/archetype_tests.rs"]
 mod archetype_tests;
-#[path = "契約tests/ベースカラーtests.rs"]
+#[path = "契約の検査/ベースカラーtests.rs"]
 mod ベースカラーtests;
-#[path = "契約tests/接合点tests.rs"]
+#[path = "契約の検査/接合点tests.rs"]
 mod 接合点tests;
-#[path = "契約tests/材質tests.rs"]
+#[path = "契約の検査/材質tests.rs"]
 mod 材質tests;
-#[path = "契約tests/部品の詳細段tests.rs"]
+#[path = "契約の検査/部品の詳細段tests.rs"]
 mod 部品の詳細段tests;
 
-use super::archetype_fixture::{原型の文書jsonを作る, 原型の文書の指定, 原型の段の列のバイナリ};
-use super::result::契約検査結果;
+use super::原型の文書test準備::{原型の文書jsonを作る, 原型の文書の指定, 原型の段の列のバイナリ};
+use crate::契約検査結果;
 use super::バイナリ文書test準備::{glbを書き出す, 三角形のバイナリ};
 use super::文書test準備::{三角形のプリミティブ, 合格の指定, 文書jsonを作る};
-use super::検査する契約def::検査する契約;
-use super::検査の対象のファイル::入力契約を検査するglTFのファイル;
+use crate::検査する契約;
+use crate::入力契約を検査するglTFのファイル;
 
 pub(super) fn 検査する(名前: &str, 指定: &super::文書test準備::文書の指定<'_>) -> 契約検査結果 {
     let パス = glbを書き出す(名前, &文書jsonを作る(指定), &三角形のバイナリ()).unwrap();
     入力契約を検査するglTFのファイル::new(&パス).契約を選んで全項目を検査する(検査する契約::静的シーン)
 }
 
-/// 群の原型の契約で検査する。段の列の材料は`archetype_fixture`が組み立てる。
+/// 群の原型の契約で検査する。段の列の材料は`原型の文書test準備`が組み立てる。
 pub(super) fn 原型として検査する(名前: &str, 指定: &原型の文書の指定<'_>) -> 契約検査結果 {
     let パス = glbを書き出す(名前, &原型の文書jsonを作る(指定), &原型の段の列のバイナリ()).unwrap();
     入力契約を検査するglTFのファイル::new(&パス).契約を選んで全項目を検査する(検査する契約::群の原型)

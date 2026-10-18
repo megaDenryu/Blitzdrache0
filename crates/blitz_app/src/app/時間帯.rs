@@ -20,8 +20,8 @@ pub(in crate::app) mod 見え方の方式の組の決定;
 #[path = "時間帯/見え方の方式の組の決定tests.rs"]
 mod 見え方の方式の組の決定tests;
 #[cfg(test)]
-#[path = "時間帯/試験の起動設定の作成.rs"]
-mod 試験の起動設定の作成;
+#[path = "時間帯/テストの起動設定の作成.rs"]
+mod テストの起動設定の作成;
 #[cfg(test)]
 #[path = "時間帯/間接照明の連鎖tests.rs"]
 mod 間接照明の連鎖tests;

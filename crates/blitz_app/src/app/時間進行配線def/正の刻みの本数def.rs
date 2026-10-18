@@ -18,7 +18,7 @@ impl M不変Data for 正の刻みの本数 {}
 impl MValueObject for 正の刻みの本数 {}
 
 impl 正の刻みの本数 {
-    /// 試験が周期の間隔を`const`で組むために作る。
+    /// テストが周期の間隔を`const`で組むために作る。
     #[cfg(test)]
     pub(crate) const fn new(本数: NonZeroU64) -> Self {
         Self(本数)

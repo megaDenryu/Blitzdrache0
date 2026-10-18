@@ -11,7 +11,7 @@ impl UIへ描く画面 for 複数回描く画面 {
     fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         self.実行回数 += 1;
         if self.実行回数 == 1 {
-            コンテキスト.request_discard("最後の応答を使う試験");
+            コンテキスト.request_discard("最後の応答を使うテスト");
         }
         画面の応答::new(vec![self.実行回数], 再描画の要求::要求なし)
     }
