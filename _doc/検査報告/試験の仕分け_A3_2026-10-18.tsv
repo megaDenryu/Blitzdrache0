@@ -9,44 +9,44 @@ blitz_app	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力�
 blitz_app	crates/blitz_app/src/app/frame/ゲームの刻みtests.rs	遊ばない起動でも固定刻みの番号は刻み数ぶん進む	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断13を参照している
 blitz_app	crates/blitz_app/src/app/frame/ゲームの刻みtests.rs	台本の決定は最初の刻みを0と数えた30番目の刻みで効く	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
 blitz_app	crates/blitz_app/src/app/frame/ゲームの刻みtests.rs	終了時の報告のゲーム更新の回数は回した刻みの本数になる	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断13を参照している
-blitz_app	crates/blitz_app/src/app/streaming/bundle_sync_tests.rs	予約束0へ写る座標を拒む	移す_契約	bundle_sync::try_束idを作る・座標番号の符号ビット	
-blitz_app	crates/blitz_app/src/app/streaming/bundle_sync_tests.rs	予約束1へ写る座標を拒む	移す_契約	bundle_sync::try_束idを作る・座標番号の符号ビット	
+blitz_app	crates/blitz_app/src/app/streaming/bundle_sync_tests.rs	予約束0へ写る座標を拒む	移す_境界待ち	bundle_sync::try_束idを作る・座標番号の符号ビット	契約。通している項目はbundle_sync::try_束idを作る・座標番号の符号ビットで、宣言した2つの境界の外。宣言の候補(bundle_add と bundle_sync が呼ぶ)
+blitz_app	crates/blitz_app/src/app/streaming/bundle_sync_tests.rs	予約束1へ写る座標を拒む	移す_境界待ち	bundle_sync::try_束idを作る・座標番号の符号ビット	契約。通している項目はbundle_sync::try_束idを作る・座標番号の符号ビットで、宣言した2つの境界の外。宣言の候補(bundle_add と bundle_sync が呼ぶ)
 blitz_app	crates/blitz_app/src/app/streaming/経路tests.rs	既定の取り方がゲームのプレイヤー位置の起動は中心にゲームのプレイヤーの大域位置を使う	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が時間の規律の判断6を参照している
 blitz_app	crates/blitz_app/src/app/streaming/経路tests.rs	既定の取り方がカメラ視点の起動は中心にカメラの視点位置を使う	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が時間の規律の判断6を参照している
 blitz_app	crates/blitz_app/src/app/streaming/経路tests.rs	位置源を明示した起動の中心は既定の取り方で変わらない	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が時間の規律の判断6を参照している
 blitz_app	crates/blitz_app/src/app/streaming/経路tests.rs	ゲームが位置を供給しなければ型付きエラーになる	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が時間の規律の判断6を参照している
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/地形の世界の基準ライティングtests.rs	上書きの無い地形世界の起動時の基準ライティングはエンジンの既定ライティングと等しい	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が名指している
-blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	件数がそのまま灯の数になる	移す_法則	街灯の並び::灯の一覧を作る	
-blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	件数を減らした並びは上限の並びの先頭からの部分列である	移す_法則	街灯の並び::灯の一覧を作る	
-blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	先に残る灯ほど並びの中心に近い	移す_法則	街灯の並び::灯の一覧を作る	
-blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	同じ件数からは同じ並びが出る	移す_法則	街灯の並び::灯の一覧を作る	
+blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	件数がそのまま灯の数になる	移す_境界待ち	街灯の並び::灯の一覧を作る	法則。通している項目は街灯の並び::灯の一覧を作るで、宣言した2つの境界の外。宣言の候補(夜の多光源の検収世界が呼ぶ)
+blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	件数を減らした並びは上限の並びの先頭からの部分列である	移す_境界待ち	街灯の並び::灯の一覧を作る	法則。通している項目は街灯の並び::灯の一覧を作るで、宣言した2つの境界の外。宣言の候補(夜の多光源の検収世界が呼ぶ)
+blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	先に残る灯ほど並びの中心に近い	移す_境界待ち	街灯の並び::灯の一覧を作る	法則。通している項目は街灯の並び::灯の一覧を作るで、宣言した2つの境界の外。宣言の候補(夜の多光源の検収世界が呼ぶ)
+blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/夜の多光源の検収世界/街灯の並びtests.rs	同じ件数からは同じ並びが出る	移す_境界待ち	街灯の並び::灯の一覧を作る	法則。通している項目は街灯の並び::灯の一覧を作るで、宣言した2つの境界の外。宣言の候補(夜の多光源の検収世界が呼ぶ)
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/局所光の件数tests.rs	夜の世界は0件から上限の64件までを受ける	迷う		世界ごとの受理件数(夜の世界64件・屋内の世界3件)の約束であり、仕様の種類に当たるが仕様はオーナーが選ぶため決めきれない
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/局所光の件数tests.rs	夜の世界の既定は上限の64件である	迷う		世界ごとの受理件数(夜の世界64件・屋内の世界3件)の約束であり、仕様の種類に当たるが仕様はオーナーが選ぶため決めきれない
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/局所光の件数tests.rs	屋内の世界は0件から3件までを受ける	迷う		世界ごとの受理件数(夜の世界64件・屋内の世界3件)の約束であり、仕様の種類に当たるが仕様はオーナーが選ぶため決めきれない
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/局所光の件数tests.rs	屋内の世界は4件以上を型付きの失敗にする	迷う		世界ごとの受理件数(夜の世界64件・屋内の世界3件)の約束であり、仕様の種類に当たるが仕様はオーナーが選ぶため決めきれない
 blitz_app	crates/blitz_app/src/app/シーンの初期ライティング/局所光の件数tests.rs	件数の上書きを読まない世界はその指定を型付きの失敗にする	迷う		世界ごとの受理件数(夜の世界64件・屋内の世界3件)の約束であり、仕様の種類に当たるが仕様はオーナーが選ぶため決めきれない
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	矩形の中心のカーソルは原点を引いて正規化装置座標の原点へ写り写像の中心を目標にする	移す_法則	calc掴みの目標位置・掴み写像の私有のフィールド	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	矩形の右上の角のカーソルは横が1で縦が1の正規化装置座標へ写る	移す_法則	calc掴みの目標位置・掴み写像の私有のフィールド	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	全面の左下の角のカーソルは横が負の1で縦が負の1の正規化装置座標へ写る	移す_法則	calc掴みの目標位置・掴み写像の私有のフィールド	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	掴んでいない描画は目標位置を持たない	移す_法則	calc掴みの目標位置・掴み写像の私有のフィールド	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	離した描画の刻みが零本なら離す介入は次の実刻みまで持ち越される	移す_契約	掴み介入の発行	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	離す介入は最初の実刻みだけに出る	移す_契約	掴み介入の発行	
-blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	刻み零本の描画は掴み中の記憶を書き換えない	移す_契約	掴み介入の発行	
-blitz_app	crates/blitz_app/src/app/フレーム間隔計測def/フレーム時間統計tests.rs	四標本の統計を集計する	移す_法則	フレーム間隔から統計を集計する	
-blitz_app	crates/blitz_app/src/app/フレーム間隔計測def/フレーム時間統計tests.rs	標本なしは統計を返さない	移す_法則	フレーム間隔から統計を集計する	
-blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	空の帯があっても列が選ぶ頂点の体軸位置は列の順に真に増える	移す_法則	try_アタッチ先を選ぶ・初期形状を整形する	
-blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	空の帯があっても整形した初期形状から布の彩色済み拘束を作れる	移す_法則	try_アタッチ先を選ぶ・初期形状を整形する	
-blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	隣の2列が同じ頂点を指すと整形した初期形状は曲げ拘束の静止角を測れない	移す_法則	try_アタッチ先を選ぶ・初期形状を整形する	
-blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	体軸位置の異なる頂点が上端行の粒子数に足りないと型付きエラーで返す	移す_法則	try_アタッチ先を選ぶ・初期形状を整形する	
-blitz_app	crates/blitz_app/src/app/時間帯/wiring/影の距離区分の割り当ての上書きtests.rs	遠景の有無と明示境界を使わない起動引数の組み合わせで距離区分の割り当てだけが変わる	移す_契約	天空配線::try_from起動設定・距離区分の分け方を確定する	
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	矩形の中心のカーソルは原点を引いて正規化装置座標の原点へ写り写像の中心を目標にする	移す_境界待ち	calc掴みの目標位置・掴み写像の私有のフィールド	法則。通している項目はcalc掴みの目標位置・掴み写像の私有のフィールドで、宣言した2つの境界の外。宣言の候補(布の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	矩形の右上の角のカーソルは横が1で縦が1の正規化装置座標へ写る	移す_境界待ち	calc掴みの目標位置・掴み写像の私有のフィールド	法則。通している項目はcalc掴みの目標位置・掴み写像の私有のフィールドで、宣言した2つの境界の外。宣言の候補(布の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	全面の左下の角のカーソルは横が負の1で縦が負の1の正規化装置座標へ写る	移す_境界待ち	calc掴みの目標位置・掴み写像の私有のフィールド	法則。通している項目はcalc掴みの目標位置・掴み写像の私有のフィールドで、宣言した2つの境界の外。宣言の候補(布の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴みの目標位置tests.rs	掴んでいない描画は目標位置を持たない	移す_境界待ち	calc掴みの目標位置・掴み写像の私有のフィールド	法則。通している項目はcalc掴みの目標位置・掴み写像の私有のフィールドで、宣言した2つの境界の外。宣言の候補(布の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	離した描画の刻みが零本なら離す介入は次の実刻みまで持ち越される	移す_境界待ち	掴み介入の発行	契約。通している項目は掴み介入の発行で、宣言した2つの境界の外。宣言の候補(布の配線def が持つ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	離す介入は最初の実刻みだけに出る	移す_境界待ち	掴み介入の発行	契約。通している項目は掴み介入の発行で、宣言した2つの境界の外。宣言の候補(布の配線def が持つ)
+blitz_app	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行tests.rs	刻み零本の描画は掴み中の記憶を書き換えない	移す_境界待ち	掴み介入の発行	契約。通している項目は掴み介入の発行で、宣言した2つの境界の外。宣言の候補(布の配線def が持つ)
+blitz_app	crates/blitz_app/src/app/フレーム間隔計測def/フレーム時間統計tests.rs	四標本の統計を集計する	移す_境界待ち	フレーム間隔から統計を集計する	法則。通している項目はフレーム間隔から統計を集計するで、宣言した2つの境界の外。宣言の候補(streaming/measurement とフレーム間隔計測def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/フレーム間隔計測def/フレーム時間統計tests.rs	標本なしは統計を返さない	移す_境界待ち	フレーム間隔から統計を集計する	法則。通している項目はフレーム間隔から統計を集計するで、宣言した2つの境界の外。宣言の候補(streaming/measurement とフレーム間隔計測def が呼ぶ)
+blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	空の帯があっても列が選ぶ頂点の体軸位置は列の順に真に増える	移す_境界待ち	try_アタッチ先を選ぶ・初期形状を整形する	法則。通している項目はtry_アタッチ先を選ぶ・初期形状を整形するで、宣言した2つの境界の外。宣言の候補(布の構築/preset が呼ぶ)
+blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	空の帯があっても整形した初期形状から布の彩色済み拘束を作れる	移す_境界待ち	try_アタッチ先を選ぶ・初期形状を整形する	法則。通している項目はtry_アタッチ先を選ぶ・初期形状を整形するで、宣言した2つの境界の外。宣言の候補(布の構築/preset が呼ぶ)
+blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	隣の2列が同じ頂点を指すと整形した初期形状は曲げ拘束の静止角を測れない	移す_境界待ち	try_アタッチ先を選ぶ・初期形状を整形する	法則。通している項目はtry_アタッチ先を選ぶ・初期形状を整形するで、宣言した2つの境界の外。宣言の候補(布の構築/preset が呼ぶ)
+blitz_app	crates/blitz_app/src/app/布の構築/attach/アタッチ先の選択tests.rs	体軸位置の異なる頂点が上端行の粒子数に足りないと型付きエラーで返す	移す_境界待ち	try_アタッチ先を選ぶ・初期形状を整形する	法則。通している項目はtry_アタッチ先を選ぶ・初期形状を整形するで、宣言した2つの境界の外。宣言の候補(布の構築/preset が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/wiring/影の距離区分の割り当ての上書きtests.rs	遠景の有無と明示境界を使わない起動引数の組み合わせで距離区分の割り当てだけが変わる	移す_境界待ち	天空配線::try_from起動設定・距離区分の分け方を確定する	契約。通している項目は天空配線::try_from起動設定・距離区分の分け方を確定するで、宣言した2つの境界の外。宣言の候補(app/create と handler/resume が呼ぶ)
 blitz_app	crates/blitz_app/src/app/時間帯/ゲームとエディターの描画入力の一致tests.rs	時間再構成に依らない見え方の描画入力はゲームとエディターで等しい	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が名指している
 blitz_app	crates/blitz_app/src/app/時間帯/ゲームとエディターの描画入力の一致tests.rs	比べない範囲はゲームだけが時間再構成を使う値である	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が名指している
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	世界の種別ごとに名前の付いた既定値を選ぶ	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	地形世界と間接照明の検収世界だけが空を持ち検証世界は持たない	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空ありとして扱う指定は空の宣言そのものを上書きし間接照明と露出は動かさない	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空を描かない指定は空の宣言を残したまま空パスだけを外す	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	時刻別固定で描く指定は地形世界の露出だけを落とす	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
-blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空ありへの上書きの後に太陽円盤を消す	移す_契約	見え方の方式の組の決定::try_calc見え方の方式の組	
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	世界の種別ごとに名前の付いた既定値を選ぶ	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	地形世界と間接照明の検収世界だけが空を持ち検証世界は持たない	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空ありとして扱う指定は空の宣言そのものを上書きし間接照明と露出は動かさない	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空を描かない指定は空の宣言を残したまま空パスだけを外す	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	時刻別固定で描く指定は地形世界の露出だけを落とす	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs	空ありへの上書きの後に太陽円盤を消す	移す_境界待ち	見え方の方式の組の決定::try_calc見え方の方式の組	契約。通している項目は見え方の方式の組の決定::try_calc見え方の方式の組で、宣言した2つの境界の外。宣言の候補(天空配線の起動設定からの組み立てが呼ぶ)
 blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests/名前の付いた既定値との一致tests.rs	上書きの無い地形の世界のゲームの値は名前の付いた既定値を直接呼んだ値と等しい	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が名指している
 blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests/間接照明の供給元tests.rs	天空の遠方環境を選ぶのは地形世界と間接照明の検収世界である	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し.md が名指している
 blitz_app	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests/間接照明の供給元tests.rs	ヒストグラム自動露出と局所可視性補正を選ぶのは地形世界だけである	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し.md が名指している
@@ -60,40 +60,40 @@ blitz_app	crates/blitz_app/src/app/時間帯/間接照明の連鎖tests.rs	大�
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号def.rs	最初の刻みの番号は0であり次へ進めると1つ増える	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と ゲームの実行の形の作り直しの実装の設計.md が名指している
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号def.rs	本数だけ後の番号は次へ進めるを本数回繰り返した番号と一致する	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と ゲームの実行の形の作り直しの実装の設計.md が名指している
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号tests.rs	固定刻みの番号は起動時の最初から始まり進めた本数だけ増える	残す_受入・反証		注釈が `ゲーム制作アーキテクチャ.md`「判断13」を参照している
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みに届かない経過では刻みを1つも進めない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	届かなかった端数は次の描画へ持ち越される	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みちょうどの経過は1本だけ進める	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	貯まったぶんだけまとめて刻みを進める	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越える経過でも上限の本数までしか進めない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越えて貯まった分は捨てられ次の描画へ残らない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	現在の確定値そのものの割合は前の確定値の側へ1つも戻さない	移す_法則	描画補間の割合	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが0の割合は前の確定値そのものになる	移す_法則	描画補間の割合	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みの半分なら係数も半分になる	移す_法則	描画補間の割合	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みを越えても係数は負にならない	移す_法則	描画補間の割合	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みに届かない経過では刻みを1つも進めない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	届かなかった端数は次の描画へ持ち越される	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みちょうどの経過は1本だけ進める	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	貯まったぶんだけまとめて刻みを進める	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越える経過でも上限の本数までしか進めない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越えて貯まった分は捨てられ次の描画へ残らない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	現在の確定値そのものの割合は前の確定値の側へ1つも戻さない	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが0の割合は前の確定値そのものになる	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みの半分なら係数も半分になる	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みを越えても係数は負にならない	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)
 blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行は蓄積器を持たず毎描画1刻みだけ進める	迷う		毎描画1刻みの約束は決定性だが、同じ試験が私有の選択肢の判別も確かめており切り分けを決めきれない
-blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行の補間の割合は常に現在の確定値そのものである	移す_決定性	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行の補間の割合は常に現在の確定値そのものである	移す_境界待ち	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合	決定性。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合で、宣言した2つの境界の外。宣言の候補(時間進行配線def が呼ぶ)
 blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行は実時間の蓄積器を持つ	消した_私有	固定刻みの進め方::from起動モード	私有の選択肢の判別を matches! で確かめるだけで、選択肢を作り直すとテストも直すため
-blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行の最初の描画は刻みを1つも進めない	移す_契約	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行の最初の描画は刻みを1つも進めない	移す_境界待ち	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数	契約。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数で、宣言した2つの境界の外。宣言の候補(時間進行配線def が呼ぶ)
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	書き出し先の無い走査を拒む	残す_公開		
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	範囲を段差走査実行の選択肢へ入れる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	対照は一つの跨ぎを三枚撮る	残す_公開		
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	一本も撮らない指定を拒む	残す_公開		
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	二つの数でない語を拒む	残す_公開		
-blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	要求の引数が無ければ見分けない	移す_契約	xpbd並列方式の計測の要求::計測の要求を見分ける	
-blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	方式とグラフを読み数は既定を持つ	移す_契約	xpbd並列方式の計測の要求::計測の要求を見分ける	
-blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	数を指定でき方式かグラフが無ければ失敗する	移す_契約	xpbd並列方式の計測の要求::計測の要求を見分ける	
+blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	要求の引数が無ければ見分けない	移す_境界待ち	xpbd並列方式の計測の要求::計測の要求を見分ける	契約。通している項目はxpbd並列方式の計測の要求::計測の要求を見分ける(境界1の try_引数を解析する の内側の補助)で、宣言した2つの境界の外。宣言の候補(cli/parse が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	方式とグラフを読み数は既定を持つ	移す_境界待ち	xpbd並列方式の計測の要求::計測の要求を見分ける	契約。通している項目はxpbd並列方式の計測の要求::計測の要求を見分ける(境界1の try_引数を解析する の内側の補助)で、宣言した2つの境界の外。宣言の候補(cli/parse が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/xpbd並列方式の計測の要求tests.rs	数を指定でき方式かグラフが無ければ失敗する	移す_境界待ち	xpbd並列方式の計測の要求::計測の要求を見分ける	契約。通している項目はxpbd並列方式の計測の要求::計測の要求を見分ける(境界1の try_引数を解析する の内側の補助)で、宣言した2つの境界の外。宣言の候補(cli/parse が呼ぶ)。準備を境界の関数へ書き直せば移せる
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	名前つきの世界が文字列で選ばれる	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	群の中の名前つきの世界が群の既定より先に選ばれる	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	床を同居させた植生の検収世界が3つとも名前で選ばれる	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	接頭辞の群が名前つきでない文字列を受ける	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	どの群にも当たらない文字列が世界固有の設定を持たない選択肢へ落ちる	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
-blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	空の文字列は安定idになれず失敗する	移す_契約	起動時シーン::try_from文字列	
+blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	空の文字列は安定idになれず失敗する	移す_境界待ち	起動時シーン::try_from文字列	契約。通している項目は起動時シーン::try_from文字列で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	既定のシーンは平面板である	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/シーンの選択/シーンの選択tests.rs	材質差し替えの検収世界だけが自分の差し替えの対を持つ	消した_私有	起動時シーン::try_from文字列・世界Kind	私有の `世界Kind` を文字列の対応表のとおりかで確かめ、世界の名前の対応を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	読込設定の三値を別々に変えられる	消した_私有	try_apply読込引数・try_apply固定経路引数	引数の個別処理の関数を直接呼ぶ。同じ値は「起動引数の全配線が二次元経路と読込設定へ届く」が try_引数を解析する 経由で確かめるため
 blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	固定経路の端点と速さを変えられる	消した_私有	try_apply読込引数・try_apply固定経路引数	引数の個別処理の関数を直接呼ぶ。同じ値は「起動引数の全配線が二次元経路と読込設定へ届く」が try_引数を解析する 経由で確かめるため
-blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	零の容量を拒む	移す_契約	try_apply読込引数	
-blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	不正な固定経路値を拒んでも設定を変えない	移す_契約	try_apply固定経路引数	
+blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	零の容量を拒む	移す_境界待ち	try_apply読込引数	契約。通している項目はtry_apply読込引数(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	不正な固定経路値を拒んでも設定を変えない	移す_境界待ち	try_apply固定経路引数	契約。通している項目はtry_apply固定経路引数(境界1の内側の補助。失敗しても設定が変わらないことは境界から観測できない)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)
 blitz_app	crates/blitz_app/src/cli/ストリーミングの値付きの引数/ストリーミングの値付きの引数tests.rs	起動引数の全配線が二次元経路と読込設定へ届く	残す_公開		
 blitz_app	crates/blitz_app/src/cli/フレームの書き出しの引数tests.rs	提示画像を先に指定してから圧縮前hdrを重ねると失敗する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/フレームの書き出しの引数tests.rs	圧縮前hdrを先に指定してから提示画像を重ねると失敗する	残す_公開		
@@ -101,39 +101,39 @@ blitz_app	crates/blitz_app/src/cli/報告だけの要求tests.rs	天空状態は
 blitz_app	crates/blitz_app/src/cli/報告だけの要求tests.rs	大気のベイク済み画像は遠方環境より先に選ばれる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/報告だけの要求tests.rs	派生表現は太陽天頂区間の跨ぎより先に選ばれる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/報告だけの要求tests.rs	報告だけの引数が無ければ描画実行になる	残す_公開		
-blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	上限までの件数を受ける	移す_契約	局所光の件数の引数::try_引数を処理する	
-blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	上限を超えた件数を型付きの失敗にする	移す_契約	局所光の件数の引数::try_引数を処理する	
-blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	数として読めない語を型付きの失敗にする	移す_契約	局所光の件数の引数::try_引数を処理する	
-blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	値の欠落を型付きの失敗にする	移す_契約	局所光の件数の引数::try_引数を処理する	
+blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	上限までの件数を受ける	移す_境界待ち	局所光の件数の引数::try_引数を処理する	契約。通している項目は局所光の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	上限を超えた件数を型付きの失敗にする	移す_境界待ち	局所光の件数の引数::try_引数を処理する	契約。通している項目は局所光の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	数として読めない語を型付きの失敗にする	移す_境界待ち	局所光の件数の引数::try_引数を処理する	契約。通している項目は局所光の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/局所光の件数の引数/局所光の件数の引数tests.rs	値の欠落を型付きの失敗にする	移す_境界待ち	局所光の件数の引数::try_引数を処理する	契約。通している項目は局所光の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
 blitz_app	crates/blitz_app/src/cli/局所可視性の引数tests.rs	検収を先に指定してからフレームダンプを重ねると失敗する	残す_受入・反証		_doc/設計/放射輝度問い合わせ階層.md が名指している
 blitz_app	crates/blitz_app/src/cli/局所可視性の引数tests.rs	フレームダンプを先に指定してから検収を重ねると失敗する	残す_受入・反証		_doc/設計/放射輝度問い合わせ階層.md が名指している
 blitz_app	crates/blitz_app/src/cli/局所可視性の引数tests.rs	知らない形の語は受け付けない	残す_受入・反証		_doc/設計/放射輝度問い合わせ階層.md が名指している
 blitz_app	crates/blitz_app/src/cli/布の参照比較の引数tests.rs	参照比較の既定は垂直に吊るした上端の行の固定で曲げのコンプライアンスは10である	残す_公開		
 blitz_app	crates/blitz_app/src/cli/布の参照比較の引数tests.rs	参照比較の後ろの曲げと題材の形の指定はその方式へ入る	残す_公開		
 blitz_app	crates/blitz_app/src/cli/布の参照比較の引数tests.rs	参照比較より前の指定と読めない文字列は型付きの失敗になる	残す_公開		
-blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上限までの件数を受ける	移す_契約	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	
-blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上限を超えた件数は解析で失敗する	移す_契約	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	
-blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	数値でない値は解析で失敗する	移す_契約	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	
-blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	世界の宣言に従うときは既定の件数までが影を落とす	移す_契約	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	
-blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上書きした件数は世界の既定を無視する	移す_契約	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	
-blitz_app	crates/blitz_app/src/cli/既定と渡した置き場tests.rs	選択肢を渡さなければ既定置き場が導いた場所を採る	移す_契約	パスの引数::try_calcアセット置き場・try_calcシェーダー入口	
-blitz_app	crates/blitz_app/src/cli/既定と渡した置き場tests.rs	選択肢を渡せば既定を導けても渡した場所を採る	移す_契約	パスの引数::try_calcアセット置き場・try_calcシェーダー入口	
+blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上限までの件数を受ける	移す_境界待ち	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	契約。通している項目は影を落とす灯の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上限を超えた件数は解析で失敗する	移す_境界待ち	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	契約。通している項目は影を落とす灯の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	数値でない値は解析で失敗する	移す_境界待ち	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	契約。通している項目は影を落とす灯の件数の引数::try_引数を処理する(境界1の内側の補助)で、宣言した2つの境界の外。宣言の候補(起動設定への反映が呼ぶ)。準備を境界の関数へ書き直せば移せる
+blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	世界の宣言に従うときは既定の件数までが影を落とす	移す_境界待ち	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	契約。通している項目は影を落とす灯の件数の起動指定::宣言の順番が影を落とすかで、宣言した2つの境界の外。宣言の候補(夜と屋内の多光源の検収世界が呼ぶ)
+blitz_app	crates/blitz_app/src/cli/影を落とす灯の件数の引数/影を落とす灯の件数の引数tests.rs	上書きした件数は世界の既定を無視する	移す_境界待ち	影を落とす灯の件数の引数::try_引数を処理する・影を落とす灯の件数の起動指定::宣言の順番が影を落とすか	契約。通している項目は影を落とす灯の件数の起動指定::宣言の順番が影を落とすかで、宣言した2つの境界の外。宣言の候補(夜と屋内の多光源の検収世界が呼ぶ)
+blitz_app	crates/blitz_app/src/cli/既定と渡した置き場tests.rs	選択肢を渡さなければ既定置き場が導いた場所を採る	移す_境界待ち	パスの引数::try_calcアセット置き場・try_calcシェーダー入口	契約。通している項目はパスの引数::try_calcアセット置き場・try_calcシェーダー入口(既定置き場を渡して確かめるため境界1からは書き直せない)で、宣言した2つの境界の外。宣言の候補(cli/types/default が呼ぶ)
+blitz_app	crates/blitz_app/src/cli/既定と渡した置き場tests.rs	選択肢を渡せば既定を導けても渡した場所を採る	移す_境界待ち	パスの引数::try_calcアセット置き場・try_calcシェーダー入口	契約。通している項目はパスの引数::try_calcアセット置き場・try_calcシェーダー入口(既定置き場を渡して確かめるため境界1からは書き直せない)で、宣言した2つの境界の外。宣言の候補(cli/types/default が呼ぶ)
 blitz_app	crates/blitz_app/src/cli/時刻の引数tests.rs	指定が無ければ世界の空の宣言に従い時計は止まったままにする	残す_公開		
 blitz_app	crates/blitz_app/src/cli/時刻の引数tests.rs	空の2つの上書きを別の指定として解析する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/時刻の引数tests.rs	一日内時刻と時間倍率を解析する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/時刻の引数tests.rs	負の一日内時刻と負の時間倍率を拒否する	残す_公開		
-blitz_app	crates/blitz_app/src/cli/調整可能な量tests.rs	ブレンド係数のスライダーの両端は受理範囲の内側にある	移す_契約	アニメーションのブレンド係数::スライダーの範囲・try_new	
-blitz_app	crates/blitz_app/src/cli/調整可能な量tests.rs	ブレンド係数は0から1の外を受けない	移す_契約	アニメーションのブレンド係数::スライダーの範囲・try_new	
+blitz_app	crates/blitz_app/src/cli/調整可能な量tests.rs	ブレンド係数のスライダーの両端は受理範囲の内側にある	移す_境界待ち	アニメーションのブレンド係数::スライダーの範囲・try_new	契約。通している項目はアニメーションのブレンド係数::スライダーの範囲・try_newで、宣言した2つの境界の外。宣言の候補(画面へ重ねるui/panel と起動設定が呼ぶ)
+blitz_app	crates/blitz_app/src/cli/調整可能な量tests.rs	ブレンド係数は0から1の外を受けない	移す_境界待ち	アニメーションのブレンド係数::スライダーの範囲・try_new	契約。通している項目はアニメーションのブレンド係数::スライダーの範囲・try_newで、宣言した2つの境界の外。宣言の候補(画面へ重ねるui/panel と起動設定が呼ぶ)
 blitz_app	crates/blitz_app/src/cli/調整可能な量tests.rs	既定のブレンド係数は二本目を混ぜない	消した_私有	アニメーションのブレンド係数::default・二本目が混ざらないか	私有の関数と既定値が今の定義のとおりかを確かめるだけで、作りを直すとテストも直すため
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	引数なしは既定値を保つ	残す_公開		
-blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	既定置き場を導けなくても引数で渡した置き場を使い渡さなければ失敗する	移す_契約	起動設定::try_既定値・ゲームの既定置き場::出力先が見つからない	
+blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	既定置き場を導けなくても引数で渡した置き場を使い渡さなければ失敗する	移す_境界待ち	起動設定::try_既定値・ゲームの既定置き場::出力先が見つからない	契約。通している項目は起動設定::try_既定値・ゲームの既定置き場::出力先が見つからない(引数の並びから起動設定を作るが、既定置き場を渡すため公開の入口 try_引数を解析する とは別)で、宣言した2つの境界の外。宣言の候補(cli/parse が呼ぶ)
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	フレーム時間報告だけでは実表示計測を有効にしない	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	両方の報告を同時に指定できる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	フレーム時間報告と固定フレーム数を解析する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	スモーク用フレーム数をベンチ実行と区別する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	描画対象数は1以上だけを受理する	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	走査順の入替は指定したときだけ逆順になる	残す_公開		
-blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	逆順は束の中の位置を反転した添字へ写す	移す_法則	描画対象の走査順::toシーン内の添字	
+blitz_app	crates/blitz_app/src/cli/起動引数tests.rs	逆順は束の中の位置を反転した添字へ写す	移す_境界待ち	描画対象の走査順::toシーン内の添字	法則。通している項目は描画対象の走査順::toシーン内の添字(blitz_scene_conversion の公開 API。blitz_app の境界ではない)で、宣言した2つの境界の外。blitz_scene_conversion の回帰テストとして移す対象
 blitz_app	crates/blitz_app/src/cli/起動要求tests.rs	天空状態報告の指定は報告の要求になる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動要求tests.rs	描画向けの引数が並んでも報告の要求になる	残す_公開		
 blitz_app	crates/blitz_app/src/cli/起動要求tests.rs	指定が無ければ描画実行の要求になる	残す_公開		
@@ -148,14 +148,14 @@ blitz_app	crates/blitz_app/src/cli/遠景の影のフラグtests.rs	遠景影な
 blitz_app	crates/blitz_app/src/cli/配置の引数tests.rs	大域ずらし量の三軸を別々に解析する	残す_公開		
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	無期限実行は起動モードから対話入力の適用を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	フレーム数の決まった実行は起動モードから固定姿勢を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	対話入力を適用する実行では蓄積が意図へ出る	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢の実行では蓄積があっても意図が静止する	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	対話入力を適用する実行では蓄積が意図へ出る	移す_境界待ち	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢の実行では蓄積があっても意図が静止する	移す_境界待ち	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢でも蓄積は消費される	残す_受入・反証	入力状態のドラッグ蓄積・ホイール蓄積	設計正本が中身を文で書く(放射輝度問い合わせ階層.md 426行)
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールの一刻みは距離へ設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	一フレームに十刻み届いても距離倍率は比率の十乗になる	移す_法則	入力状態のホイール蓄積・意図を確定する	
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	一フレームに十刻み届いても距離倍率は比率の十乗になる	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	距離キーは一フレームごとに設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを奥へ回し続けても距離は遠クリップの内側に留まる	移す_法則	入力状態のホイール蓄積・意図を確定する	
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを手前へ回し続けても距離は正のまま残る	移す_法則	入力状態のホイール蓄積・意図を確定する	
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを奥へ回し続けても距離は遠クリップの内側に留まる	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを手前へ回し続けても距離は正のまま残る	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	方向キーは押している間ずっと真になる	消した_ゲーム		
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	決定は押し始めたフレームだけ真になる	消した_ゲーム		
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	同じフレームに押して離した決定も届く	消した_ゲーム		
@@ -173,18 +173,18 @@ blitz_app	crates/blitz_app/src/input/刻みと入力の確定の順序tests.rs	�
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	右ボタンを押しているあいだだけ提示画像の中のカーソルの位置を返す	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	左ボタンを押しても掴まない	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	カーソルが一度も届いていなければ右ボタンを押しても掴まない	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押した瞬間の操作は最初の刻みだけへ配られる	移す_契約	刻みごとの操作入力	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押下が続く操作は全ての刻みへ配られる	移す_契約	刻みごとの操作入力	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	キャンセルも押した瞬間の操作として最初の刻みだけへ配られる	移す_契約	刻みごとの操作入力	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	ジャンプは最初の刻みだけへ配られ走るは全ての刻みへ配られる	移す_契約	刻みごとの操作入力	
-blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	空の入力の指紋は既知の値である	移す_法則	sha256::calc十六進の指紋	
-blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	abcの指紋は既知の値である	移す_法則	sha256::calc十六進の指紋	
-blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	二塊にまたがる入力の指紋は既知の値である	移す_法則	sha256::calc十六進の指紋	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	側面どうしの対応は写像から導いた組と一致する	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	向かい合うテクセルは2テクセル以内の角度に収まる	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	稜線は12本あり重複しない	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	隣接は対称である	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	天頂と天底の面も4本ずつ稜線を持つ	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押した瞬間の操作は最初の刻みだけへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押下が続く操作は全ての刻みへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	キャンセルも押した瞬間の操作として最初の刻みだけへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	ジャンプは最初の刻みだけへ配られ走るは全ての刻みへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	空の入力の指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	abcの指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	二塊にまたがる入力の指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	側面どうしの対応は写像から導いた組と一致する	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	向かい合うテクセルは2テクセル以内の角度に収まる	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	稜線は12本あり重複しない	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	隣接は対称である	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	天頂と天底の面も4本ずつ稜線を持つ	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)
 blitz_app	crates/blitz_app/src/smoke/plan.rs	平面板の計画は書き換えの適用を待つ描画機会から隔たりだけ後で判定する	消した_私有	現在フレームから平面板シーンの動作を導出する	スモークの計画の描画機会の番号の割り当てを今の表のとおりかで確かめるだけで、計画を組み替えるとテストも直すため
 blitz_app	crates/blitz_app/src/smoke/uiだけの描画との交互の計画/uiだけの描画との交互の計画tests.rs	交互の区間より前はすべて通常の描画である	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が名指している
 blitz_app	crates/blitz_app/src/smoke/uiだけの描画との交互の計画/uiだけの描画との交互の計画tests.rs	交互の区間は奇数の位置が通常の描画で偶数の位置が読み戻さないuiだけの描画である	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が名指している
@@ -206,35 +206,35 @@ blitz_app	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/
 blitz_app	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef/視点ごとに積んだパスtests.rs	先頭の視点が時間再構成を積まなければ落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U5bとU9cの検証の直し.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef/視点ごとに積んだパスtests.rs	先頭の視点が時間再構成を2回積むと重なりとして落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U5bとU9cの検証の直し.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef/視点ごとに積んだパスtests.rs	平行投影の視点が時間再構成を2回積むと重なりとして落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U5bとU9cの検証の直し.md と 報告_U9c.md が名指している
-blitz_app	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs	待っている書き換えの適用だけを見届けたとみなす	移す_契約	書き換えの適用の待ち合わせ	
-blitz_app	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs	待っている書き換えの適用の失敗だけを待ちのエラーにする	移す_契約	書き換えの適用の待ち合わせ	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	左上の区域にuiがあり右下の区域が黒ければuiだけの描画の判定に合格する	移す_契約	uiだけの描画の画素の判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	全部黒の絵はuiだけの描画の判定に落ちる	移す_契約	uiだけの描画の画素の判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	右下の区域の隅の1画素が黒くなければuiだけの描画の判定に落ちる	移す_契約	uiだけの描画の画素の判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	右下の区域の外の画素はuiだけの描画の判定に効かない	移す_契約	uiだけの描画の画素の判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	矩形の中にだけ描かれ左上にuiがあれば矩形へ戻った3dの判定に合格する	移す_契約	矩形へ戻った3dの判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	矩形の中が全部黒なら矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	右下の区域の矩形の外に1画素でも描かれていれば矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	右下の区域に収まらない矩形は矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	原点を動かした矩形の中が基準と一致し外が黒ければ合格する	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中に絵があり外が黒ければ寸法を変えた提示画像の判定に合格する	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	今の絵を基準の原点で読むと落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中の1画素が違えば落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の外に黒くない画素が1つあれば落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中が全部黒ければ一致していても落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	寸法の違う矩形どうしは比べずに落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	圧縮前のhdrはビット列まで一致すれば合格し1成分でも違えば落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	末尾の成分だけが違えば落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	幅だけか高さだけが違えば成分の並びの先頭が一致していても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	成分が全部0なら一致していても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	寸法を変えた圧縮前のhdrは矩形の寸法で絵があるときだけ合格する	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	寸法を変えた圧縮前のhdrは幅だけか高さだけが矩形と違っても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右端と下端が提示画像の端に一致する矩形とは組み縦か横に1画素はみ出す矩形とは組まない	移す_契約	矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	矩形の上下左右の1画素外に黒くない画素があれば外が黒いかの判定が落ちる	移す_契約	矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右下の隅の画素だけが黒くなければ矩形の中に絵があると数え外には数えない	移す_契約	矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右下の隅の画素だけが基準と違えば一致の判定が落ちる	移す_契約	矩形つきの提示画像	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定/二つの視点の画素の判定tests.rs	左右が同じなら合格し1画素でも違えば落ちる	移す_契約	二つの視点の画素の判定の check 関数	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定/二つの視点の画素の判定tests.rs	全部黒の絵は左右が同じでも落ちる	移す_契約	二つの視点の画素の判定の check 関数	
+blitz_app	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs	待っている書き換えの適用だけを見届けたとみなす	移す_境界待ち	書き換えの適用の待ち合わせ	契約。通している項目はsmoke の書き換えの適用の待ち合わせ(画素の判定ではない)で、宣言した2つの境界の外。宣言の候補(app/自己操作の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs	待っている書き換えの適用の失敗だけを待ちのエラーにする	移す_境界待ち	書き換えの適用の待ち合わせ	契約。通している項目はsmoke の書き換えの適用の待ち合わせ(画素の判定ではない)で、宣言した2つの境界の外。宣言の候補(app/自己操作の配線def が呼ぶ)
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	左上の区域にuiがあり右下の区域が黒ければuiだけの描画の判定に合格する	移す_契約	uiだけの描画の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: try_uiが描かれ右下の区域が黒いかを判定する だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	全部黒の絵はuiだけの描画の判定に落ちる	移す_契約	uiだけの描画の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: try_uiが描かれ右下の区域が黒いかを判定する だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	右下の区域の隅の1画素が黒くなければuiだけの描画の判定に落ちる	移す_契約	uiだけの描画の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: try_uiが描かれ右下の区域が黒いかを判定する だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests.rs	右下の区域の外の画素はuiだけの描画の判定に効かない	移す_契約	uiだけの描画の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: try_uiが描かれ右下の区域が黒いかを判定する だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	矩形の中にだけ描かれ左上にuiがあれば矩形へ戻った3dの判定に合格する	移す_契約	矩形へ戻った3dの判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: check右下の区域の矩形の中にだけシーンが描かれた だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	矩形の中が全部黒なら矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: check右下の区域の矩形の中にだけシーンが描かれた だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	右下の区域の矩形の外に1画素でも描かれていれば矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: check右下の区域の矩形の中にだけシーンが描かれた だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定/uiだけの描画の画素の判定tests/矩形へ戻った3dの判定tests.rs	右下の区域に収まらない矩形は矩形へ戻った3dの判定に落ちる	移す_契約	矩形へ戻った3dの判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の uiだけの描画の画素の判定: check右下の区域の矩形の中にだけシーンが描かれた だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	原点を動かした矩形の中が基準と一致し外が黒ければ合格する	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中に絵があり外が黒ければ寸法を変えた提示画像の判定に合格する	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	今の絵を基準の原点で読むと落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中の1画素が違えば落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の外に黒くない画素が1つあれば落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	矩形の中が全部黒ければ一致していても落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests.rs	寸法の違う矩形どうしは比べずに落ちる	移す_契約	check矩形の中が一致し外が黒い・矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check矩形の中が一致し外が黒い・check矩形の中が黒くなく外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	圧縮前のhdrはビット列まで一致すれば合格し1成分でも違えば落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	末尾の成分だけが違えば落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	幅だけか高さだけが違えば成分の並びの先頭が一致していても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	成分が全部0なら一致していても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	寸法を変えた圧縮前のhdrは矩形の寸法で絵があるときだけ合格する	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/圧縮前のhdrの判定tests.rs	寸法を変えた圧縮前のhdrは幅だけか高さだけが矩形と違っても落ちる	移す_契約	check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: check圧縮前のhdrがビットまで一致・check圧縮前のhdrが矩形の寸法 だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右端と下端が提示画像の端に一致する矩形とは組み縦か横に1画素はみ出す矩形とは組まない	移す_境界待ち	矩形つきの提示画像	契約。通している項目は矩形つきの提示画像::try_new(判定の入力を作る組み合わせの検査。合否を返す判定の関数ではない)で、宣言した2つの境界の外。宣言の候補(検収の観測def が呼ぶ)
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	矩形の上下左右の1画素外に黒くない画素があれば外が黒いかの判定が落ちる	移す_契約	矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: 矩形つきの提示画像の check矩形の中が黒くなく外が黒い・check矩形の中が一致し外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右下の隅の画素だけが黒くなければ矩形の中に絵があると数え外には数えない	移す_契約	矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: 矩形つきの提示画像の check矩形の中が黒くなく外が黒い・check矩形の中が一致し外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/シーンの矩形の画素の判定tests/矩形つきの提示画像の境界tests.rs	右下の隅の画素だけが基準と違えば一致の判定が落ちる	移す_契約	矩形つきの提示画像	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の シーンの矩形の画素の判定: 矩形つきの提示画像の check矩形の中が黒くなく外が黒い・check矩形の中が一致し外が黒い だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定/二つの視点の画素の判定tests.rs	左右が同じなら合格し1画素でも違えば落ちる	移す_契約	二つの視点の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の 二つの視点の画素の判定: check左右の矩形の中が一致する だけで、提示画像を受け取って合否を返す。
+blitz_app	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定/二つの視点の画素の判定tests.rs	全部黒の絵は左右が同じでも落ちる	移す_契約	二つの視点の画素の判定の check 関数	契約の回帰テスト。通している項目は境界2（スモークの画素の判定）の内側の 二つの視点の画素の判定: check左右の矩形の中が一致する だけで、提示画像を受け取って合否を返す。
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/地形の起点世界の画素の判定/地形の起点世界の画素の判定tests.rs	地面だけを描いた絵は合格する	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/地形の起点世界の画素の判定/地形の起点世界の画素の判定tests.rs	窓の中の画素が背景の色なら地面が無いとして落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/地形の起点世界の画素の判定/地形の起点世界の画素の判定tests.rs	窓の境界は半幅の内側の画素までを判定し外側の背景の色は地形の端の外として通す	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
@@ -248,17 +248,17 @@ blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/平行投影の完全な描き方の画素の判定tests.rs	全部が背景の色の絵は床が無いため落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/平行投影の完全な描き方の画素の判定tests.rs	床の内側か空の画素が0個になる範囲は判定できないとして落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
 blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/平行投影の完全な描き方の画素の判定tests.rs	矩形が提示画像に収まらない幅の画像は判定せずに落ちる	残す_受入・反証		_doc/設計/映し方と描き方の実装の設計/命令/U9cの直し3.md と 報告_U9c.md が名指している
-blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	計画の視野の床は矩形の中央の長方形に映る	移す_法則	床の画素の範囲	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	範囲の内側と外側は余白をはさんで離れ矩形の四隅は空が映る位置になる	移す_法則	床の画素の範囲	
-blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	寸法は矩形の寸法である	移す_法則	床の画素の範囲	
-blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	三つ組の下の実行ファイルからもチェックアウトの中の出力先置き場を導く	移す_契約	ゲームの既定置き場::from起点	
-blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	チェックアウトの外の出力先では実行時アセットだけを導きシェーダーの入口は起動引数を求める	移す_契約	ゲームの既定置き場::from起点	
-blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	印の無い木では出力先が見つからずどちらも導かない	移す_契約	ゲームの既定置き場::from起点	
-blitz_app	crates/blitz_app/src/ホットリロード/アセットの監視/アセットの監視tests.rs	タイルを持たない世界から持つ世界へ焼き直すと再読込がテクスチャ集を運ぶ	移す_契約	アセット監視状態	
-blitz_app	crates/blitz_app/src/ホットリロード/アセットの監視/アセットの監視tests.rs	タイルを外して焼き直すと再読込が持たない世界を運ぶ	移す_契約	アセット監視状態	
+blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	計画の視野の床は矩形の中央の長方形に映る	移す_境界待ち	床の画素の範囲	法則。通している項目は床の画素の範囲(境界2の平行投影の判定の内側の補助。提示画像を受け取る判定の関数ではない)で、宣言した2つの境界の外。宣言の候補ではない
+blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	範囲の内側と外側は余白をはさんで離れ矩形の四隅は空が映る位置になる	移す_境界待ち	床の画素の範囲	法則。通している項目は床の画素の範囲(境界2の平行投影の判定の内側の補助。提示画像を受け取る判定の関数ではない)で、宣言した2つの境界の外。宣言の候補ではない
+blitz_app	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def/床の画素の範囲tests.rs	寸法は矩形の寸法である	移す_境界待ち	床の画素の範囲	法則。通している項目は床の画素の範囲(境界2の平行投影の判定の内側の補助。提示画像を受け取る判定の関数ではない)で、宣言した2つの境界の外。宣言の候補ではない
+blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	三つ組の下の実行ファイルからもチェックアウトの中の出力先置き場を導く	移す_境界待ち	ゲームの既定置き場::from起点	契約。通している項目はゲームの既定置き場::from起点で、宣言した2つの境界の外。同じ型の from実行ファイル置き場 だけが呼ぶので宣言の候補ではない
+blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	チェックアウトの外の出力先では実行時アセットだけを導きシェーダーの入口は起動引数を求める	移す_境界待ち	ゲームの既定置き場::from起点	契約。通している項目はゲームの既定置き場::from起点で、宣言した2つの境界の外。同じ型の from実行ファイル置き場 だけが呼ぶので宣言の候補ではない
+blitz_app	crates/blitz_app/src/ゲームの既定置き場def/ゲームの既定置き場tests.rs	印の無い木では出力先が見つからずどちらも導かない	移す_境界待ち	ゲームの既定置き場::from起点	契約。通している項目はゲームの既定置き場::from起点で、宣言した2つの境界の外。同じ型の from実行ファイル置き場 だけが呼ぶので宣言の候補ではない
+blitz_app	crates/blitz_app/src/ホットリロード/アセットの監視/アセットの監視tests.rs	タイルを持たない世界から持つ世界へ焼き直すと再読込がテクスチャ集を運ぶ	移す_境界待ち	アセット監視状態	契約。通している項目はアセット監視状態で、宣言した2つの境界の外。宣言の候補(ホットリロードの本体が呼ぶ)
+blitz_app	crates/blitz_app/src/ホットリロード/アセットの監視/アセットの監視tests.rs	タイルを外して焼き直すと再読込が持たない世界を運ぶ	移す_境界待ち	アセット監視状態	契約。通している項目はアセット監視状態で、宣言した2つの境界の外。宣言の候補(ホットリロードの本体が呼ぶ)
 blitz_app	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs	空なら未設定を返す	消した_私有	calc最大値	標準の max の写しを今の関数のとおりか確かめるだけで、関数を作り直すとテストも直すため
 blitz_app	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs	最も新しい時刻を返す	消した_私有	calc最大値	標準の max の写しを今の関数のとおりか確かめるだけで、関数を作り直すとテストも直すため
-blitz_app	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs	順序を入れ替えても最大値は変わらない	移す_法則	calc最大値	
+blitz_app	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs	順序を入れ替えても最大値は変わらない	移す_境界待ち	calc最大値	法則。通している項目はcalc最大値(ホットリロード/ディレクトリの更新時刻 の私有の補助)で、宣言した2つの境界の外。同じファイルの関数だけが呼ぶので宣言の候補ではない
 blitz_app	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/地表への置き直しtests.rs	高さ場を持つ世界実行はキツネの天頂成分を高さ場の値へ動かす	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
 blitz_app	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/地表への置き直しtests.rs	高さ場を渡すと全ての目的地の天頂成分が地表の高さになる	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
 blitz_app	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/地表への置き直しtests.rs	高さ場を持たない世界実行はキツネの天頂成分を動かさない	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
@@ -280,12 +280,12 @@ blitz_app	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描�
 blitz_app	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給tests.rs	刻みごとに繰り上がるため混ぜる2枚は常に1刻みぶんだけ離れる	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
 blitz_app	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給tests.rs	刻みを進めない描画で何度混ぜても2枚は繰り上がらない	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
 blitz_app	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給tests.rs	跳ばした位置を前後とも書き込むとどの割合でも跳んだ先だけが出る	消した_ゲーム		確かめる中身は仮のゲームの規則か状態であり、設計の文書が名指す根拠は作業の記録であるため(消す段の後の大佐の判断)消した
-blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	地形だけの口は地表へ向けた球の掃引に触れると答える	移す_契約	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	
-blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	高さ場を持たない世界は何にも触れないを確定した答えとして返す	移す_契約	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	
+blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	地形だけの口は地表へ向けた球の掃引に触れると答える	移す_境界待ち	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	契約。通している項目はエンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころで、宣言した2つの境界の外。宣言の候補(app/frame が呼ぶ)
+blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	高さ場を持たない世界は何にも触れないを確定した答えとして返す	移す_境界待ち	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	契約。通している項目はエンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころで、宣言した2つの境界の外。宣言の候補(app/frame が呼ぶ)
 blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	ストリーミングを使わない起動の版は常に最初の版である	消した_私有	読込済みチャンクの形の出どころ::版	私有の出どころの版の既定値が今の定義のとおりかを確かめるだけで、作りを直すとテストも直すため
-blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	出どころを保持しているあいだ版は動かず保持を落とすと保管の変更で進む	移す_契約	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	
-blitz_app	crates/blitz_app/src/世界実行def/刻みの所要時間の分布tests.rs	分位点は度数を下から積んだ区分の上端である	移す_法則	刻みの所要時間の分布	
-blitz_app	crates/blitz_app/src/世界実行def/刻みの所要時間の分布tests.rs	一度も刻んでいない分布は要約を持たない	移す_法則	刻みの所要時間の分布	
+blitz_app	crates/blitz_app/src/世界実行def/世界の形のポートtests.rs	出どころを保持しているあいだ版は動かず保持を落とすと保管の変更で進む	移す_境界待ち	エンジンの問い合わせを包んだ世界の形を尋ねる口・読込済みチャンクの形の出どころ	契約。通している項目は読込済みチャンクの形の出どころ・ストリーミング調停で、宣言した2つの境界の外。宣言の候補(app/frame が呼ぶ)
+blitz_app	crates/blitz_app/src/世界実行def/刻みの所要時間の分布tests.rs	分位点は度数を下から積んだ区分の上端である	移す_境界待ち	刻みの所要時間の分布	法則。通している項目は刻みの所要時間の分布で、宣言した2つの境界の外。宣言の候補(世界実行def の観測の記録が呼ぶ)
+blitz_app	crates/blitz_app/src/世界実行def/刻みの所要時間の分布tests.rs	一度も刻んでいない分布は要約を持たない	移す_境界待ち	刻みの所要時間の分布	法則。通している項目は刻みの所要時間の分布で、宣言した2つの境界の外。宣言の候補(世界実行def の観測の記録が呼ぶ)
 blitz_app	crates/blitz_app/src/世界実行def/刻みの確定tests.rs	刻みの確定の処理位置はプレイヤーの確定した位置を台帳の供給値へ写す	残す_受入・反証		_doc/設計/ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断13を参照している
 blitz_app	crates/blitz_app/src/世界実行def/刻み入力tests.rs	刻み入力は生成の後にカメラが動いても生成時のヨーから作った向きを保つ	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と 時間の規律.md が名指している。注釈が判断6・12を参照している
 blitz_app	crates/blitz_app/src/世界実行def/刻み入力tests.rs	器から生成した全ての刻みの前へ進む向きの方位角は同じヨーを写す	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と 時間の規律.md が名指している。注釈が判断6・12を参照している
@@ -307,5 +307,5 @@ blitz_app	crates/blitz_app/src/世界実行def/遊ばない起動tests.rs	遊ば
 blitz_app	crates/blitz_app/src/世界実行def/遊ばない起動tests.rs	遊ばない起動の操作入力の確定は押し下げの旗を消費しない	残す_受入・反証		_doc/設計/PR246の改名の対応表.md と ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断12を参照している
 blitz_app	crates/blitz_app/src/世界実行def/遊ばない起動tests.rs	遊ばない起動は指定一覧を預けて戻すと同じ受け皿が戻る	残す_受入・反証		_doc/設計/PR246の改名の対応表.md と ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断12を参照している
 blitz_app	crates/blitz_app/src/世界実行def/遊ばない起動tests.rs	キツネの場所巡りの起動はカメラの注視点を答える	残す_受入・反証		_doc/設計/PR246の改名の対応表.md と ゲームの実行の形の作り直しの実装の設計.md が名指している。注釈が判断12を参照している
-blitz_app	crates/blitz_app/src/画面へ重ねるui/panel.rs	露出のスライダーの両端は受理範囲の内側にある	移す_契約	露出のスライダーの範囲	
-blitz_app	crates/blitz_app/src/画面へ重ねるui/画面へ重ねる内容def.rs	重ねるものが無いと判定するのは開発パネルを出さずゲームの画面も無いときだけである	移す_契約	画面へ重ねる内容::重ねるものが無いか	
+blitz_app	crates/blitz_app/src/画面へ重ねるui/panel.rs	露出のスライダーの両端は受理範囲の内側にある	移す_境界待ち	露出のスライダーの範囲	契約。通している項目は画面へ重ねるui/panel の露出のスライダーの範囲(私有の定数)で、宣言した2つの境界の外。同じファイルだけが使うので宣言の候補ではない
+blitz_app	crates/blitz_app/src/画面へ重ねるui/画面へ重ねる内容def.rs	重ねるものが無いと判定するのは開発パネルを出さずゲームの画面も無いときだけである	移す_境界待ち	画面へ重ねる内容::重ねるものが無いか	契約。通している項目は画面へ重ねる内容::重ねるものが無いかで、宣言した2つの境界の外。宣言の候補(app/ゲームのウインドウdef が呼ぶ)
