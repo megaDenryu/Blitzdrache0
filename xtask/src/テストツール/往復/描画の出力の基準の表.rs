@@ -18,35 +18,36 @@ use crate::描画の出力の照合::照合errordef::描画の出力の照合Err
 use crate::描画の出力の照合::照合置き場def::照合置き場;
 use crate::試験の一時ディレクトリdef::試験の一時ディレクトリ;
 
-fn check破れ(本文: &str, 期待する行番号: usize) -> Result<(), Box<dyn Error>> {
+struct 破れの見本 {
+    見本の名前: &'static str,
+    本文: &'static str,
+    期待する行番号: usize,
+}
+
+fn check破れ(見本: &破れの見本) -> Result<(), Box<dyn Error>> {
     let 一時 = 試験の一時ディレクトリ::try_new()?;
     let 置き場 = 照合置き場::fromディレクトリ(一時.ディレクトリ().clone());
     let ラベル = 基準のラベル::try_new("broken")?;
     let パス = 置き場.基準の表のパス(&ラベル);
-    パス.try_一時ファイル経由で書き込む(本文.as_bytes())?;
+    パス.try_一時ファイル経由で書き込む(見本.本文.as_bytes())?;
     let 表 = 基準の表のファイル::ラベルから指す(&置き場, &ラベル);
-    assert!(matches!(表.try_読む(), Err(描画の出力の照合Error::表の書式が違う { パス: 実際のパス, 行番号 }) if 実際のパス == パス && 行番号 == 期待する行番号));
+    let 期待どおりか = matches!(表.try_読む(), Err(描画の出力の照合Error::表の書式が違う { パス: 実際のパス, 行番号 }) if 実際のパス == パス && 行番号 == 見本.期待する行番号);
+    assert!(期待どおりか, "{}が行番号つきの書式の破れとして返らなかった", 見本.見本の名前);
     Ok(())
 }
 
 #[test]
-fn 基準の表に同じ入口の区画が2つあるときは後の区画が前を上書きせず行番号つきの書式の破れとして返す() -> Result<(), Box<dyn Error>> {
-    check破れ("render-digest-table 1\n入口 smoke\n報告 成功\n入口 smoke\n報告 成功\n", 4)
-}
-
-#[test]
-fn 基準の表の1つの入口に同じファイルの行が2つあるときは後の行が前を上書きせず行番号つきの書式の破れとして返す() -> Result<(), Box<dyn Error>> {
-    check破れ("render-digest-table 1\n入口 smoke\nファイル 0000000000000001 a.raw\nファイル 0000000000000002 a.raw\n", 4)
-}
-
-#[test]
-fn 基準の表に項目が1つも無い入口の区画があるときは空の基準として通さず行番号つきの書式の破れとして返す() -> Result<(), Box<dyn Error>> {
-    check破れ("render-digest-table 1\n入口 smoke\n", 2)
-}
-
-#[test]
-fn 基準の表の先頭に書式の宣言が無いときは読み始めず1行目の書式の破れとして返す() -> Result<(), Box<dyn Error>> {
-    check破れ("入口 smoke\n報告 成功\n", 1)
+fn 基準の表の書式の破れは前を黙って上書きも空の基準として通しもせず行番号つきの書式の破れとして返す() -> Result<(), Box<dyn Error>> {
+    let 見本一覧 = [
+        破れの見本 { 見本の名前: "同じ入口の区画が2つある表", 本文: "render-digest-table 1\n入口 smoke\n報告 成功\n入口 smoke\n報告 成功\n", 期待する行番号: 4 },
+        破れの見本 { 見本の名前: "1つの入口に同じファイルの行が2つある表", 本文: "render-digest-table 1\n入口 smoke\nファイル 0000000000000001 a.raw\nファイル 0000000000000002 a.raw\n", 期待する行番号: 4 },
+        破れの見本 { 見本の名前: "項目が1つも無い入口の区画がある表", 本文: "render-digest-table 1\n入口 smoke\n", 期待する行番号: 2 },
+        破れの見本 { 見本の名前: "先頭に書式の宣言が無い表", 本文: "入口 smoke\n報告 成功\n", 期待する行番号: 1 },
+    ];
+    for 見本 in &見本一覧 {
+        check破れ(見本)?;
+    }
+    Ok(())
 }
 
 #[test]
