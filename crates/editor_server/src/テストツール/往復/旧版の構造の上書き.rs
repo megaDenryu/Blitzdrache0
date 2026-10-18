@@ -21,7 +21,7 @@ fn ルーターを作る(一時プロジェクト: &一時プロジェクト) ->
     crate::経路正規化アプリ::fromサーバー状態の経路一覧(crate::サーバー状態::new(&一時プロジェクト.リポジトリルート(), &一時プロジェクト.プロジェクトルート(), 保存係))
 }
 
-fn 塔を持つ旧版のチャンク構造のjson() -> serde_json::Value {
+fn 塔を持つ旧版のチャンク構造の保存の文字列() -> serde_json::Value {
     serde_json::json!({
         "道路一覧": [],
         "建物一覧": [{
@@ -36,7 +36,7 @@ fn 塔を持つ旧版のチャンク構造のjson() -> serde_json::Value {
     })
 }
 
-fn 建物を持たない最新のチャンク構造のjson() -> serde_json::Value {
+fn 建物を持たない最新のチャンク構造の保存の文字列() -> serde_json::Value {
     serde_json::json!({
         "道路一覧": [],
         "建物一覧": [],
@@ -51,14 +51,14 @@ fn 建物を持たない最新のチャンク構造のjson() -> serde_json::Valu
 async fn 移行できない旧版が残るチャンクへの保存は拒まれ正本は残る() {
     let 一時 = 一時プロジェクト::new("legacy_overwrite_guard");
     let 構造パス = 一時.チャンクのパス(チャンク座標::new(0, 0)).構造().clone();
-    let 旧版のバイト列 = serde_json::to_vec_pretty(&塔を持つ旧版のチャンク構造のjson()).unwrap();
+    let 旧版のバイト列 = serde_json::to_vec_pretty(&塔を持つ旧版のチャンク構造の保存の文字列()).unwrap();
     構造パス.try_親のディレクトリを作って一時ファイル経由で書き込む(&旧版のバイト列).unwrap();
 
     let 応答 = ルーターを作る(&一時)
         .oneshot(
             Request::put("/api/チャンク/0/0/構造")
                 .header("content-type", "application/json")
-                .body(Body::from(serde_json::to_vec(&建物を持たない最新のチャンク構造のjson()).unwrap()))
+                .body(Body::from(serde_json::to_vec(&建物を持たない最新のチャンク構造の保存の文字列()).unwrap()))
                 .unwrap(),
         )
         .await
