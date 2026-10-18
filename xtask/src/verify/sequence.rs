@@ -10,6 +10,7 @@ use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
 use super::tee::端末とログの両方へ流す出力係;
+use super::検証の指定def::検証の指定;
 use super::検証列errordef::検証列Error;
 
 #[cfg(test)]
@@ -36,12 +37,20 @@ const 検証列の手順一覧: [(&str, &[&str]); 4] = [
 pub struct 検証列の実行係 {
     出力係: 端末とログの両方へ流す出力係,
     ログのパス: 絶対ファイルパス,
+    指定: 検証の指定,
 }
 
 impl 検証列の実行係 {
     pub fn try_ログを開いて作る(ログのパス: 絶対ファイルパス) -> Result<Self, 検証列Error> {
         let 出力係 = 端末とログの両方へ流す出力係::try_ログのファイルを開く(&ログのパス)?;
-        Ok(Self { 出力係, ログのパス })
+        Ok(Self {
+            出力係, ログのパス, 指定: 検証の指定::途中
+        })
+    }
+
+    /// 検証の指定を置き換えた実行係を返す。作った直後の既定は途中の検証である。
+    pub fn with検証の指定(self, 指定: 検証の指定) -> Self {
+        Self { 指定, ..self }
     }
 
     /// ログの場所を最初と最後に告げてから段を走らせる。端末の先頭と末尾のどちらを見てもログを開けるようにする。
@@ -87,10 +96,14 @@ impl 検証列の実行係 {
             if !self.try_自分の実行ファイルの段を走らせる(段の名前)? {
                 return Ok(ExitCode::FAILURE);
             }
+            // 足場の試験の段を conform の次に置くのは、実行時間が短く、足場の試験が残っている場合に早く落とせるためである。
+            if 段の名前 == "conform" && self.指定.足場の試験の段を含むか() && !self.try_自分の実行ファイルの段を走らせる("scaffold-check")? {
+                return Ok(ExitCode::FAILURE);
+            }
         }
         for (段の名前, cargo引数) in 検証列の手順一覧 {
             let mut 命令 = Command::new("cargo");
-            命令.args(cargo引数);
+            命令.args(cargo引数).args(self.指定.cargoの段へ足す引数(段の名前));
             if !self.try_段を走らせて結果を告げる(段の名前, &format!("cargo {段の名前}"), &mut 命令)? {
                 return Ok(ExitCode::FAILURE);
             }

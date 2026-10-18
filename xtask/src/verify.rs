@@ -15,6 +15,8 @@ mod 協定世界時の時刻def;
 mod 検証のログのファイル名def;
 #[path = "verify/検証のログ置き場def.rs"]
 mod 検証のログ置き場def;
+#[path = "verify/検証の指定def.rs"]
+mod 検証の指定def;
 #[path = "verify/検証列errordef.rs"]
 mod 検証列errordef;
 
@@ -26,10 +28,12 @@ pub(crate) use ビルドのキャッシュの整理::{ビルドの中間デー�
 use sequence::検証列の実行係;
 use 検証のログのファイル名def::検証のログのファイル名;
 use 検証のログ置き場def::検証のログ置き場;
+pub(crate) use 検証の指定def::マージの前の旗;
+use 検証の指定def::検証の指定;
 use 検証列errordef::検証列Error;
 
-pub fn 検証列を実行する() -> ExitCode {
-    match try_ログを開いて検証列を走らせる() {
+pub fn 検証列を実行する(引数一覧: &[String]) -> ExitCode {
+    match try_ログを開いて検証列を走らせる(引数一覧) {
         Ok(終了コード) => 終了コード,
         Err(破れ) => {
             eprintln!("[xtask] 検証列を走らせられなかった: {破れ}");
@@ -40,9 +44,10 @@ pub fn 検証列を実行する() -> ExitCode {
 
 /// ここが返す破れは、ログをまだ開けていない段階のものだけである。開いた後の破れは実行係が自分のログへ入れて
 /// 終了コードへ畳むため、この関数の外の`eprintln!`はログの外を通る唯一の経路であり続ける。
-fn try_ログを開いて検証列を走らせる() -> Result<ExitCode, 検証列Error> {
+fn try_ログを開いて検証列を走らせる(引数一覧: &[String]) -> Result<ExitCode, 検証列Error> {
+    let 指定 = 検証の指定::try_from引数(引数一覧)?;
     let 置き場 = 検証のログ置き場::try_fromいま使っている木(&検証の出力ルート::fromリポジトリのルート())?;
     let ファイル名 = 検証のログのファイル名::try_fromブランチと先端と時刻()?;
     let ログのパス = 置き場.try_ログのファイルを用意する(&ファイル名)?;
-    Ok(検証列の実行係::try_ログを開いて作る(ログのパス)?.ログの場所を告げて全段を走らせる())
+    Ok(検証列の実行係::try_ログを開いて作る(ログのパス)?.with検証の指定(指定).ログの場所を告げて全段を走らせる())
 }

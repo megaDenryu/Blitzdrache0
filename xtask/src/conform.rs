@@ -120,6 +120,9 @@ mod 試験のディレクトリのレイアウト;
 pub(crate) mod 試験のファイル;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
+#[path = "conform/足場の試験の検査.rs"]
+pub(crate) mod 足場の試験の検査;
 
 pub use 文書の規約の検査の入口::文書の規約を検査する;
 pub use 規約の検査の入口::規約を検査する;
+pub use 足場の試験の検査::足場の試験の残りを検査する;
