@@ -22,7 +22,7 @@ mod ゲーム操作のキー;
 mod ゲーム操作の適用;
 #[cfg(test)]
 #[path = "input/入力状態test準備.rs"]
-mod 入力状態test準備;
+pub(crate) mod 入力状態test準備;
 #[cfg(test)]
 #[path = "input/刻みと入力の確定の順序tests.rs"]
 mod 刻みと入力の確定の順序tests;
