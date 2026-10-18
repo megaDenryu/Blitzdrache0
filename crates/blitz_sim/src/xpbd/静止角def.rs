@@ -41,16 +41,3 @@ pub enum 静止角の生成Error {
     #[error("静止角は−πからπまででなければならない(指定値: {角:?})")]
     半周を越える { 角: ラジアン },
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 半周までの有限の角だけを通す() {
-        assert_eq!(静止角::零().値(), ラジアン::new(0.0));
-        assert!(静止角::try_new(ラジアン::new(-std::f32::consts::PI)).is_ok());
-        assert!(matches!(静止角::try_new(ラジアン::new(4.0)), Err(静止角の生成Error::半周を越える { .. })));
-        assert!(matches!(静止角::try_new(ラジアン::new(f32::NAN)), Err(静止角の生成Error::非有限値 { .. })));
-    }
-}

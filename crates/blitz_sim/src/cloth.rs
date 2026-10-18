@@ -15,23 +15,8 @@ mod particle;
 mod reference;
 #[path = "cloth/spec.rs"]
 mod spec;
-#[cfg(test)]
-#[path = "cloth/参照計算tests.rs"]
-mod 参照計算tests;
-#[cfg(test)]
-#[path = "cloth/参照計算test準備.rs"]
-mod 参照計算test準備;
-#[cfg(test)]
-#[path = "cloth/参照計算の床tests.rs"]
-mod 参照計算の床tests;
-#[cfg(test)]
-#[path = "cloth/参照計算の曲げtests.rs"]
-mod 参照計算の曲げtests;
 #[path = "cloth/布の彩色済み拘束def.rs"]
 mod 布の彩色済み拘束def;
-#[cfg(test)]
-#[path = "cloth/布の彩色済み拘束tests.rs"]
-mod 布の彩色済み拘束tests;
 #[path = "cloth/拘束グラフへの写像.rs"]
 mod 拘束グラフへの写像;
 #[path = "cloth/曲げ拘束def.rs"]
@@ -50,9 +35,6 @@ mod 格子の粒子;
 mod 格子の距離拘束;
 #[path = "cloth/添字の変換.rs"]
 mod 添字の変換;
-#[cfg(test)]
-#[path = "cloth/生成tests.rs"]
-mod 生成tests;
 #[path = "cloth/距離拘束def.rs"]
 mod 距離拘束def;
 

@@ -37,3 +37,7 @@ pub(crate) mod 無作為の連立方程式test準備;
 pub(crate) mod 箱の塔の場面test準備;
 #[path = "テストツール/衝撃の速度段階test準備.rs"]
 pub(crate) mod 衝撃の速度段階test準備;
+#[path = "テストツール/布の参照計算test準備.rs"]
+pub(crate) mod 布の参照計算test準備;
+#[path = "テストツール/浮動小数点の許容差test準備.rs"]
+pub(crate) mod 浮動小数点の許容差test準備;

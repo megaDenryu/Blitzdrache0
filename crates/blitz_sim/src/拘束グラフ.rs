@@ -25,31 +25,10 @@ mod irregular;
 mod reference;
 #[path = "拘束グラフ/target_batch.rs"]
 mod target_batch;
-#[cfg(test)]
-#[path = "拘束グラフ/target_batch_tests.rs"]
-mod target_batch_tests;
-#[cfg(test)]
-#[path = "拘束グラフ/不規則グラフtests.rs"]
-mod 不規則グラフtests;
-#[cfg(test)]
-#[path = "拘束グラフ/参照計算tests.rs"]
-mod 参照計算tests;
-#[cfg(test)]
-#[path = "拘束グラフ/彩色tests.rs"]
-mod 彩色tests;
-#[cfg(test)]
-#[path = "拘束グラフ/拘束グラフtest準備.rs"]
-mod 拘束グラフtest準備;
 #[path = "拘束グラフ/拘束添字def.rs"]
 mod 拘束添字def;
 #[path = "拘束グラフ/曲げ拘束の彩色def.rs"]
 mod 曲げ拘束の彩色def;
-#[cfg(test)]
-#[path = "拘束グラフ/曲げ拘束の彩色tests.rs"]
-mod 曲げ拘束の彩色tests;
-#[cfg(test)]
-#[path = "拘束グラフ/格子tests.rs"]
-mod 格子tests;
 #[path = "拘束グラフ/添字付き目標拘束def.rs"]
 mod 添字付き目標拘束def;
 #[path = "拘束グラフ/添字付き距離拘束def.rs"]
@@ -62,9 +41,6 @@ mod 点自由度の初期状態def;
 mod 目標拘束の目標def;
 #[path = "拘束グラフ/目標拘束添字def.rs"]
 mod 目標拘束添字def;
-#[cfg(test)]
-#[path = "拘束グラフ/隣接表tests.rs"]
-mod 隣接表tests;
 
 pub use acceleration::一様な加速度;
 pub use adjacency::{点ごとの拘束の隣接表, 隣接の側, 隣接の項目};

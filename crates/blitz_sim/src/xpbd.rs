@@ -7,86 +7,32 @@
 mod bending_compliance;
 #[path = "xpbd/compliance.rs"]
 mod compliance;
-#[cfg(test)]
-#[path = "xpbd/distance_rest_length_domain_tests.rs"]
-mod distance_rest_length_domain_tests;
 #[path = "xpbd/pbd_distance_distribution.rs"]
 mod pbd_distance_distribution;
-#[cfg(test)]
-#[path = "xpbd/pbd_distance_distribution_tests.rs"]
-mod pbd_distance_distribution_tests;
 #[path = "xpbd/ラグランジュ乗数def.rs"]
 mod ラグランジュ乗数def;
 #[path = "xpbd/刻み幅def.rs"]
 mod 刻み幅def;
-#[cfg(test)]
-#[path = "xpbd/吊り下げの検査def.rs"]
-mod 吊り下げの検査def;
-#[cfg(test)]
-#[path = "xpbd/曲げtest準備.rs"]
-mod 曲げtest準備;
 #[path = "xpbd/曲げのラグランジュ乗数def.rs"]
 mod 曲げのラグランジュ乗数def;
 #[path = "xpbd/曲げの射影の結果.rs"]
 mod 曲げの射影の結果;
 #[path = "xpbd/曲げの正典の射影.rs"]
 mod 曲げの正典の射影;
-#[cfg(test)]
-#[path = "xpbd/曲げの線の参照計算tests.rs"]
-mod 曲げの線の参照計算tests;
-#[cfg(test)]
-#[path = "xpbd/曲げの線の参照計算の観測.rs"]
-mod 曲げの線の参照計算の観測;
 #[path = "xpbd/曲げの線の射影.rs"]
 mod 曲げの線の射影;
-#[cfg(test)]
-#[path = "xpbd/曲げの線の射影tests.rs"]
-mod 曲げの線の射影tests;
-#[cfg(test)]
-#[path = "xpbd/曲げの線の片持ちtests.rs"]
-mod 曲げの線の片持ちtests;
-#[cfg(test)]
-#[path = "xpbd/曲げの違反の弧の畳みtests.rs"]
-mod 曲げの違反の弧の畳みtests;
 #[path = "xpbd/曲げの面の射影.rs"]
 mod 曲げの面の射影;
-#[cfg(test)]
-#[path = "xpbd/曲げの面の射影tests.rs"]
-mod 曲げの面の射影tests;
-#[cfg(test)]
-#[path = "xpbd/曲げの面の退化tests.rs"]
-mod 曲げの面の退化tests;
 #[path = "xpbd/曲げ拘束の引数def.rs"]
 mod 曲げ拘束の引数def;
-#[cfg(test)]
-#[path = "xpbd/留めた線の参照計算def.rs"]
-mod 留めた線の参照計算def;
-#[cfg(test)]
-#[path = "xpbd/目標の射影test準備.rs"]
-mod 目標の射影test準備;
 #[path = "xpbd/目標の正典の射影.rs"]
 mod 目標の正典の射影;
-#[cfg(test)]
-#[path = "xpbd/目標の正典の射影tests.rs"]
-mod 目標の正典の射影tests;
 #[path = "xpbd/目標拘束の一回の射影の結果def.rs"]
 mod 目標拘束の一回の射影の結果def;
 #[path = "xpbd/目標拘束の引数def.rs"]
 mod 目標拘束の引数def;
-#[cfg(test)]
-#[path = "xpbd/距離の剛性の不変性tests.rs"]
-mod 距離の剛性の不変性tests;
-#[cfg(test)]
-#[path = "xpbd/距離の射影test準備.rs"]
-mod 距離の射影test準備;
-#[cfg(test)]
-#[path = "xpbd/距離の射影の退化tests.rs"]
-mod 距離の射影の退化tests;
 #[path = "xpbd/距離の正典の射影.rs"]
 mod 距離の正典の射影;
-#[cfg(test)]
-#[path = "xpbd/距離の正典の射影tests.rs"]
-mod 距離の正典の射影tests;
 #[path = "xpbd/距離拘束の一回の射影の結果def.rs"]
 mod 距離拘束の一回の射影の結果def;
 #[path = "xpbd/距離拘束の参加点def.rs"]

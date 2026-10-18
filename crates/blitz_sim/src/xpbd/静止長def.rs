@@ -41,18 +41,3 @@ pub enum 静止長の生成Error {
     #[error("静止長は0以上でなければならない(指定値: {長さ:?})")]
     負の値 { 長さ: メートル },
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 零と正の有限値だけを通す() {
-        assert_eq!(静止長::try_new(メートル::new(0.0)).map(|生成した| 生成した.値()), Ok(メートル::new(0.0)));
-        assert!(静止長::try_new(メートル::new(1.5)).is_ok());
-        assert_eq!(静止長::try_new(メートル::new(-1.0)), Err(静止長の生成Error::負の値 { 長さ: メートル::new(-1.0) }));
-        assert!(matches!(静止長::try_new(メートル::new(f32::NAN)), Err(静止長の生成Error::非有限値 { .. })));
-        assert!(matches!(静止長::try_new(メートル::new(f32::INFINITY)), Err(静止長の生成Error::非有限値 { .. })));
-        assert!(matches!(静止長::try_new(メートル::new(f32::NEG_INFINITY)), Err(静止長の生成Error::非有限値 { .. })));
-    }
-}

@@ -29,16 +29,3 @@ pub enum 刻み幅の生成Error {
     #[error("刻み幅は正の有限値でなければならない(指定値: {長さ:?})")]
     正の有限値でない { 長さ: 秒 },
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 正の刻み幅だけを通す() {
-        assert!(刻み幅::try_new(秒::new(1.0 / 60.0)).is_ok());
-        assert!(刻み幅::try_new(秒::new(0.0)).is_err());
-        assert!(刻み幅::try_new(秒::new(-1.0)).is_err());
-        assert!(刻み幅::try_new(秒::new(f32::NAN)).is_err());
-    }
-}

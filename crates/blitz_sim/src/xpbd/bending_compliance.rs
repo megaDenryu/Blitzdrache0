@@ -54,19 +54,3 @@ pub enum 曲げのコンプライアンスの生成Error {
     #[error("曲げのコンプライアンスを刻み幅の2乗で割った量が単精度の範囲を外れた(結果: {値})")]
     刻み依存量が範囲を外れた { 値: f32 },
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-    use blitz_math::秒;
-
-    #[test]
-    fn 刻み依存量は刻み幅の2乗で割った量になり負と非有限は拒む() {
-        let 刻み幅 = 刻み幅::try_new(秒::new(0.5)).unwrap();
-        assert_eq!(曲げのコンプライアンス::try_new(0.5).unwrap().try_刻み依存量(刻み幅), Ok(逆キログラム平方メートル::try_new(2.0).unwrap()));
-        assert!(曲げのコンプライアンス::硬い().try_刻み依存量(刻み幅).unwrap().零か());
-        assert_eq!(曲げのコンプライアンス::try_new(-0.1), Err(曲げのコンプライアンスの生成Error::負の値 { 値: -0.1 }));
-        assert!(matches!(曲げのコンプライアンス::try_new(f32::INFINITY), Err(曲げのコンプライアンスの生成Error::非有限値 { .. })));
-    }
-}

@@ -12,18 +12,12 @@
 mod error;
 #[path = "rigid/前の状態のバイト列.rs"]
 mod 前の状態のバイト列;
-#[cfg(test)]
-#[path = "rigid/剛体tests.rs"]
-mod 剛体tests;
 #[path = "rigid/剛体のバイト列の読み手def.rs"]
 mod 剛体のバイト列の読み手def;
 #[path = "rigid/実行状態のバイト列.rs"]
 mod 実行状態のバイト列;
 #[path = "rigid/質量特性のバイト列.rs"]
 mod 質量特性のバイト列;
-#[cfg(test)]
-#[path = "rigid/質量特性の主軸tests.rs"]
-mod 質量特性の主軸tests;
 #[path = "rigid/運動状態のバイト列.rs"]
 mod 運動状態のバイト列;
 
