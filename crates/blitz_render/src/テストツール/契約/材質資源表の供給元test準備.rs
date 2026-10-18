@@ -9,8 +9,8 @@
 
 use crate::error::{テクスチャ形式Error, レンダラーError};
 use crate::vulkan::texture::縮小段の有無;
-use crate::vulkan::材質資源表::世代内材質レコード;
 use crate::vulkan::材質資源表::supplier::常駐テクスチャ供給元;
+use crate::vulkan::材質資源表::世代内材質レコード;
 use crate::テクスチャ素材def::テクスチャ素材;
 
 pub(super) struct 検査用供給元 {

@@ -12,7 +12,7 @@ use crate::app::固定刻みの番号;
 use crate::cli::起動モード;
 use crate::input::刻みごとの操作入力;
 
-pub(super) use super::呼ばれた処理def::{呼ばれた処理, テスト用の周期Kind};
+pub(super) use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理};
 
 /// 順序を確かめるテスト用のゲームを回す世界実行と、そのゲームが書く記録の組。
 pub(super) struct 記録つきの世界実行 {
