@@ -6,8 +6,8 @@ mod clock;
 #[path = "cpu区間時間/store.rs"]
 mod store;
 
-pub(crate) use clock::CPU区間時計;
-pub(crate) use store::CPU区間計測;
+pub(in crate::renderer) use clock::CPU区間時計;
+pub(super) use store::CPU区間計測;
 
 /// 1フレームのレンダラーCPU区間時間。終了時の診断ログへ渡す安全な計測値である。
 /// `作業領域更新ms`と`描画記録送信提示ms`は`記録送信提示ms`の内訳であり、残差はUI入力の組み立てと読み戻しバッファの確保にあたる。
