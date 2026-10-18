@@ -10,9 +10,6 @@ mod 宣言の解析;
 mod クレートの依存宣言def;
 #[path = "クレート依存の一覧def/クレート名def.rs"]
 mod クレート名def;
-#[cfg(test)]
-#[path = "クレート依存の一覧def/一覧tests.rs"]
-mod 一覧tests;
 #[path = "クレート依存の一覧def/起点からの依存経路def.rs"]
 mod 起点からの依存経路def;
 use クレートの依存宣言def::クレートの依存宣言;
@@ -29,14 +26,14 @@ use super::violation::違反;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::依存の白リスト;
 
-pub(super) struct クレート依存の一覧 {
+pub(crate) struct クレート依存の一覧 {
     宣言一覧: BTreeMap<クレート名, クレートの依存宣言>,
     解析の違反一覧: Vec<違反>,
     宣言の件数: usize,
 }
 
 impl クレート依存の一覧 {
-    pub(super) const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             宣言一覧: BTreeMap::new(),
             解析の違反一覧: Vec::new(),
@@ -62,7 +59,7 @@ impl クレート依存の一覧 {
         一覧
     }
 
-    pub(super) fn 宣言を足す(&mut self, パス: &Path, 内容: &str) {
+    pub(crate) fn 宣言を足す(&mut self, パス: &Path, 内容: &str) {
         self.宣言の件数 += 1;
         match クレートの依存宣言::try_パッケージ宣言から読む(パス, 内容) {
             Ok(宣言) => match self.宣言一覧.entry(宣言.名前().clone()) {

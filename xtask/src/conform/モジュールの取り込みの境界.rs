@@ -76,7 +76,3 @@ fn 取り込みを読む(行: &str) -> Option<取り込み> {
 fn toスラッシュ区切り(パス: &Path) -> String {
     パス.to_string_lossy().replace('\\', "/")
 }
-
-#[cfg(test)]
-#[path = "モジュールの取り込みの境界/モジュールの取り込みの境界tests.rs"]
-mod モジュールの取り込みの境界tests;
