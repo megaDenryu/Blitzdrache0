@@ -2,10 +2,10 @@
 //! Blenderの書き出しに頼らないのは、三角形の並び順が実行ごとに変わりテスト材料として固定できないためである。
 //! 生成物は実行環境の一時ディレクトリへ置く。作業ディレクトリの下へ書くと、`cargo test`の作業ディレクトリがクレート直下であるためリポジトリの中に生成物が残る。
 
-#[path = "複数材質test準備/binary.rs"]
-mod binary;
 #[path = "複数材質test準備/gltf文書.rs"]
 mod gltf文書;
+#[path = "複数材質test準備/バッファ実体.rs"]
+mod バッファ実体;
 
 use blitz_file::絶対ファイルパス;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -19,7 +19,7 @@ static 通し番号: AtomicU64 = AtomicU64::new(0);
 /// 注意: 書き出し先のファイル名へ通し番号を混ぜる。同じ試験材料を要求する試験が同じ試験バイナリの中で並行して走るため、
 /// 固定のファイル名にすると、片方が上書きしている最中にもう片方が読み、glTFの解析が途中のバイト列で失敗する。
 pub(crate) fn glbを書き出す(名前: &str) -> 絶対ファイルパス {
-    let バイト列 = glbバイト列を組み立てる(&gltf文書::calc文書json(), &binary::二三角形のバイナリ());
+    let バイト列 = glbバイト列を組み立てる(&gltf文書::calc文書json(), &バッファ実体::二三角形のバイナリ());
     let 置き場 = crate::テストツール::試験置き場test準備::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);
     let ファイル = crate::テストツール::試験置き場test準備::直下のファイル(&置き場, &format!("{名前}_{番号}.glb"));
