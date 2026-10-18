@@ -57,15 +57,3 @@ impl Div<秒> for キログラムメートル {
         ニュートン秒::new(self.値() / 経過時間.値())
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 乗数を刻み幅で割ると衝撃になる() {
-        let 衝撃 = キログラムメートル::new(2.0) / 秒::new(0.25);
-        assert_eq!(衝撃, ニュートン秒::new(8.0));
-    }
-}

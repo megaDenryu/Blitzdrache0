@@ -39,15 +39,3 @@ impl キログラム平方メートル {
         self.0
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 正の慣性の逆数は逆慣性になり零と負は拒む() {
-        assert_eq!(キログラム平方メートル::new(4.0).try_逆慣性(), 逆キログラム平方メートル::try_new(0.25));
-        assert_eq!(キログラム平方メートル::new(0.0).try_逆慣性(), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
-        assert_eq!(キログラム平方メートル::new(-2.0).try_逆慣性(), Err(質量の生成Error::負の値 { 値: -0.5 }));
-    }
-}

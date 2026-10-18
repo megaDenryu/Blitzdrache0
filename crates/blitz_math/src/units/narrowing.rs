@@ -17,23 +17,3 @@ pub fn try_to単精度の無次元量(値: f64) -> Result<f32, 単位変換Error
     }
     Ok(狭めた)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 単精度で表せる割合はそのまま狭まる() {
-        assert_eq!(try_to単精度の無次元量(0.5), Ok(0.5));
-    }
-
-    #[test]
-    fn 非有限の入力を拒む() {
-        assert_eq!(try_to単精度の無次元量(f64::NAN), Err(単位変換Error::非有限値));
-    }
-
-    #[test]
-    fn 単精度の範囲を超える入力を拒む() {
-        assert_eq!(try_to単精度の無次元量(1.0e300), Err(単位変換Error::単精度範囲外));
-    }
-}

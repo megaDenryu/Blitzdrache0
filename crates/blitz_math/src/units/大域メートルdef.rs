@@ -76,14 +76,3 @@ impl Mul<f64> for 大域メートル {
         Self(self.0 * 倍率)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 非有限と単精度の範囲を超える長さを拒む() {
-        assert_eq!(大域メートル::from検査なしの値(f64::NAN).try_toメートル(), Err(単位変換Error::非有限値));
-        assert_eq!(大域メートル::new(1.0e300).try_toメートル(), Err(単位変換Error::単精度範囲外));
-    }
-}

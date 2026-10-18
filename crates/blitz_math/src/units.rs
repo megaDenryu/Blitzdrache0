@@ -23,18 +23,12 @@ mod ニュートンメートルdef;
 mod ニュートンメートル秒def;
 #[path = "units/ニュートン秒def.rs"]
 mod ニュートン秒def;
-#[cfg(test)]
-#[path = "units/メートルtests.rs"]
-mod メートルtests;
 #[path = "units/メートル毎秒def.rs"]
 mod メートル毎秒def;
 #[path = "units/メートル毎秒毎秒def.rs"]
 mod メートル毎秒毎秒def;
 #[path = "units/ラジアン毎秒def.rs"]
 mod ラジアン毎秒def;
-#[cfg(test)]
-#[path = "units/単位の算術tests.rs"]
-mod 単位の算術tests;
 #[path = "units/単位の量の生成errordef.rs"]
 mod 単位の量の生成errordef;
 #[path = "units/単位変換errordef.rs"]

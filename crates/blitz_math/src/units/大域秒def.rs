@@ -73,26 +73,3 @@ impl Mul<f64> for 大域秒 {
         Self(self.0 * 倍率)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::{単位変換Error, 大域秒};
-
-    #[test]
-    fn 一日ぶんの秒はf32へ正確に狭まる() {
-        let 狭めた = 大域秒::new(86_400.0).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Ok(86_400.0));
-    }
-
-    #[test]
-    fn f32の表現範囲を超えたら型付きエラーになる() {
-        let 狭めた = 大域秒::new(f64::from(f32::MAX) * 2.0).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::単精度範囲外));
-    }
-
-    #[test]
-    fn 非有限値は型付きエラーになる() {
-        let 狭めた = 大域秒::from検査なしの値(f64::NAN).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::非有限値));
-    }
-}

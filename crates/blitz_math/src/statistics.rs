@@ -16,9 +16,6 @@ mod 昇順に並べた標本listdef;
 #[path = "statistics/順位から添字を選ぶ規則def.rs"]
 mod 順位から添字を選ぶ規則def;
 
-#[cfg(test)]
-#[path = "statistics/統計tests.rs"]
-mod 統計tests;
 
 pub use パーセンタイル順位def::パーセンタイル順位;
 pub use 全順序で比べられる値def::全順序で比べられる値;

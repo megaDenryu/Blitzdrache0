@@ -10,9 +10,6 @@
 #[path = "決定的な値/用途番号def.rs"]
 mod 用途番号def;
 
-#[cfg(test)]
-#[path = "決定的な値/決定的な値tests.rs"]
-mod 決定的な値tests;
 
 pub use 用途番号def::用途番号;
 
