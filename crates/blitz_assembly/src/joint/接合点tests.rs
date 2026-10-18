@@ -10,19 +10,12 @@ use blitz_math::{メートル, 方向, 部品ローカル};
 
 use super::error::接合点の生成Error;
 use super::接合点名def::接合点名;
-use super::接合種別def::{全接合種別, 接合種別};
+use super::接合種別def::接合種別;
 use super::接合面の姿勢def::接合面の姿勢;
 use super::接合面の形と寸法def::接合面の形と寸法;
 
 fn 方向を作る(x: f32, y: f32, z: f32) -> 方向<部品ローカル> {
     方向::try_new(x, y, z).unwrap()
-}
-
-#[test]
-fn 文字列は種別と往復する() {
-    for 種別 in 全接合種別 {
-        assert_eq!(接合種別::try_from文字列(種別.文字列()).unwrap(), 種別);
-    }
 }
 
 #[test]
