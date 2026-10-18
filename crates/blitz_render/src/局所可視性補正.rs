@@ -101,7 +101,7 @@ mod 隣点の選択def;
 
 #[cfg(test)]
 #[path = "局所可視性補正/局所可視性補正tests.rs"]
-mod 局所可視性補正tests;
+pub(crate) mod 局所可視性補正tests;
 
 pub use bake::{try_局所可視度画像を焼く, 生の局所可視度を焼く};
 pub use error::局所可視性Error;

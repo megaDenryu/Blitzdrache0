@@ -1,125 +1,125 @@
 ファイル	関数名	区分	種類	私有に頼る	宣言の案	理由	移した先
-crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	画面と奥行きの端でも写像が返したセルの錐台は入力の位置を含む	移す_往復	往復				
-crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	横の1行と縦の1列の全画素で写像が返したセルの錐台は入力の位置を含む	移す_往復	往復				
-crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	セルの中央は自分の錐台にだけ含まれる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	奥行きの薄切りは隙間なく隣り合う	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	奥行きの薄切りは指数の刻みで並ぶ	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	どの画素と奥行きも格子の内側のセルへ落ちる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	どのセルにもそこへ落ちる入力が実在する	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	画素数と分割数が最大でも1つのセルへ落ち同じ答えを返す	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	同じ入力からは同じセル添字を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
-crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	一次元の添字は3軸の添字と往復する	移す_往復	往復				
-crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	どのセル添字を畳んでも自分の格子のセルの総数より小さい	移す_法則	法則				
+crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	画面と奥行きの端でも写像が返したセルの錐台は入力の位置を含む	移す_往復	往復				crates/blitz_render/src/テストツール/往復/セルの錐台と画素の写像.rs
+crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	横の1行と縦の1列の全画素で写像が返したセルの錐台は入力の位置を含む	移す_往復	往復				crates/blitz_render/src/テストツール/往復/セルの錐台と画素の写像.rs
+crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	セルの中央は自分の錐台にだけ含まれる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/セルの錐台と画素の写像.rs
+crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	奥行きの薄切りは隙間なく隣り合う	移す_法則	法則				crates/blitz_render/src/テストツール/法則/セルの錐台と画素の写像.rs
+crates/blitz_render/src/クラスタ多光源\cell_frustum_tests.rs	奥行きの薄切りは指数の刻みで並ぶ	移す_法則	法則				crates/blitz_render/src/テストツール/法則/セルの錐台と画素の写像.rs
+crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	どの画素と奥行きも格子の内側のセルへ落ちる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/クラスタ写像.rs
+crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	どのセルにもそこへ落ちる入力が実在する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/クラスタ写像.rs
+crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	画素数と分割数が最大でも1つのセルへ落ち同じ答えを返す	移す_法則	法則				crates/blitz_render/src/テストツール/法則/クラスタ写像.rs
+crates/blitz_render/src/クラスタ多光源\クラスタ写像tests.rs	同じ入力からは同じセル添字を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/決定性/クラスタ写像.rs
+crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	一次元の添字は3軸の添字と往復する	移す_往復	往復				crates/blitz_render/src/テストツール/往復/セル添字.rs
+crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	どのセル添字を畳んでも自分の格子のセルの総数より小さい	移す_法則	法則				crates/blitz_render/src/テストツール/法則/セル添字.rs
 crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	別の分割数で検証したセル添字を写像は拒む	残す_公開				拒否の振る舞い。API の説明書ができてから扱う	
 crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	格子の外のセル添字は作れない	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/クラスタ多光源\セル添字tests.rs	分割数は各軸が1以上でなければ作れない	残す_公開				拒否の振る舞い	
-crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	タイルの添字は正本と写しで完全に一致する	残す_受入・反証	契約	画面のタイル(正本側の私有モジュール)・テスト専用の単精度の写し	クラスタ多光源::画面のタイル	設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	
-crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	薄切りの添字の食い違いは境界の近傍でも薄切り1つぶんまでに収まる	残す_受入・反証	契約	奥行きの薄切り(正本側の私有モジュール)・テスト専用の単精度の写し	クラスタ多光源::奥行きの薄切り	設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	
-crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	残す_受入・反証	契約	テスト専用の単精度の写し(正本側の私有項目は呼ばない)		設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	
-crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	画素の中心は余裕込みでそのタイルの区間へ入る	残す_受入・反証	契約	テスト専用の単精度の写し(正本側の私有項目は呼ばない)		設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	
-crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影で画面と奥行きの端でも写像が返したセルの直方体は入力の位置を含む	移す_往復	往復				
-crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影で横の1行と縦の1列の全画素で写像が返したセルの直方体は入力の位置を含む	移す_往復	往復				
-crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影でセルの中央は自分の直方体にだけ含まれる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影の薄切りは近から隙間なく等しい厚みで並ぶ	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影でどの画素と奥行きも格子の内側のセルへ落ちる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影でどのセルにもそこへ落ちる入力が実在する	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影で同じ入力からは同じセル添字を返す	移す_決定性	決定性				
+crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	タイルの添字は正本と写しで完全に一致する	残す_受入・反証	契約	画面のタイル(正本側の私有モジュール)・テスト専用の単精度の写し	クラスタ多光源::画面のタイル	設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	crates/blitz_render/src/テストツール/契約/単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	薄切りの添字の食い違いは境界の近傍でも薄切り1つぶんまでに収まる	残す_受入・反証	契約	奥行きの薄切り(正本側の私有モジュール)・テスト専用の単精度の写し	クラスタ多光源::奥行きの薄切り	設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	crates/blitz_render/src/テストツール/契約/単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	残す_受入・反証	契約	テスト専用の単精度の写し(正本側の私有項目は呼ばない)		設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	crates/blitz_render/src/テストツール/契約/単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\単精度の写しの一致tests.rs	画素の中心は余裕込みでそのタイルの区間へ入る	残す_受入・反証	契約	テスト専用の単精度の写し(正本側の私有項目は呼ばない)		設計正本 _doc/設計/クラスタ多光源と点光源の影.md 節「第3段階の実装と検収の実測」の「セルの錐台は判定のときだけ広げる」がこのファイルのパスを名指して役割を書く。移した後は文書のパスを直す	crates/blitz_render/src/テストツール/契約/単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影で画面と奥行きの端でも写像が返したセルの直方体は入力の位置を含む	移す_往復	往復				crates/blitz_render/src/テストツール/往復/平行投影のセルの直方体.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影で横の1行と縦の1列の全画素で写像が返したセルの直方体は入力の位置を含む	移す_往復	往復				crates/blitz_render/src/テストツール/往復/平行投影のセルの直方体.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影でセルの中央は自分の直方体にだけ含まれる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影のセルの直方体.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセルの直方体tests.rs	平行投影の薄切りは近から隙間なく等しい厚みで並ぶ	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影のセルの直方体.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影でどの画素と奥行きも格子の内側のセルへ落ちる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影のセル添字.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影でどのセルにもそこへ落ちる入力が実在する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影のセル添字.rs
+crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影で同じ入力からは同じセル添字を返す	移す_決定性	決定性				crates/blitz_render/src/テストツール/決定性/平行投影のセル添字.rs
 crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	平行投影の量から作った写像は量の半分の長さと近と遠を持つ	残す_公開				量から写像を作る関数が量の値を写像へ写すことを見る公開の振る舞い	
-crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	クラスタの選別の宣言は対応している	迷う				宣言した定数を読み返すだけで型の宣言が正本。同じ形のテストが cascade と局所可視性補正にもあるため、単位をまたいで大佐が決める	
+crates/blitz_render/src/クラスタ多光源\平行投影のセル添字tests.rs	クラスタの選別の宣言は対応している	消した_宣言の読み返し				宣言した定数を読み返すだけで何も確かめないため、R4実行の大佐の決定(c)に従って消した。宣言の対応そのものは型の宣言が正本である	
 crates/blitz_render/src/クラスタ多光源\平行投影の写像の材料の拒否tests.rs	平行投影の奥行き範囲は近が負か非有限か遠が近以下なら拒む	残す_公開				拒否の振る舞い(失敗の種類まで見る)	
 crates/blitz_render/src/クラスタ多光源\平行投影の写像の材料の拒否tests.rs	平行投影の映す範囲の半分の長さは横か縦が0以下か非有限なら拒む	残す_公開				拒否の振る舞い(失敗の種類まで見る)	
 crates/blitz_render/src/クラスタ多光源\平行投影の写像の材料の拒否tests.rs	平行投影の写像は寸法が0の画面と溢れる横縦比を拒む	残す_公開				拒否の振る舞い(失敗の種類まで見る)	
 crates/blitz_render/src/クラスタ多光源\平行投影の割り当ての突き合わせtests.rs	平行投影の写像はセルの立体として直方体を返し中の球と交わり外の球と交わらない	消した_私有		映し方ごとのクラスタ写像::try_calcセルの立体・クラスタ格子のセルの立体(いずれも pub(super))		立体の型の選択という内部の分岐表現を今の作りのとおりか比べている。立体の型や選択を直すと直す箇所は try_calcセルの立体 と クラスタ格子のセルの立体 で、外から見える結果は同じファイルの突き合わせのテストと平行投影の取りこぼしtests が公開の入口で守る	
 crates/blitz_render/src/クラスタ多光源\平行投影の割り当ての突き合わせtests.rs	平行投影の割り当ての突き合わせはセルの外の球を偽陽性として数える	残す_公開				公開の突き合わせ関数 try_from割り当ての突き合わせ の振る舞い	
-crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの一致tests.rs	平行投影の薄切りの添字の食い違いは境界の近傍でも薄切り1つぶんまでに収まる	移す_契約	契約	平行投影の奥行きの薄切り(正本側の私有モジュール)・平行投影の単精度の写し(テスト専用)	クラスタ多光源::平行投影の奥行きの薄切り	選別が光を落とさない根拠。CPU と GPU の写しの取り決めで conform が見ない	
-crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの一致tests.rs	平行投影で写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	移す_契約	契約	平行投影の単精度の写し(テスト専用)		選別が光を落とさない根拠。CPU と GPU の写しの取り決めで conform が見ない	
-crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影で余裕0の写しの区間は正本の直方体と数個の刻みの内で一致する	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	
-crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影の正本のセルの直方体は写しの余裕込みの区間に含まれる	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	
-crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影で画素の中心は余裕込みで写しが選んだタイルの区間へ入る	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	
-crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	平行投影で球の内側の画素と奥行きが落ちるセルは球と交わると判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	直方体の面のすぐ外の球は交わる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	直方体の角の外で角へ届かない球は交わらない	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\平行投影の独立した構成tests.rs	平行投影の期待値の位置は描画の射影で画素の中心と同じ深度へ戻る	移す_往復	往復	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing	テスト準備の期待値の式を描画の射影へつなぐ検査。準備と一緒に移す	
-crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	推奨の半径は手計算の値に一致する	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	推奨の半径では窓を掛ける前の放射が打ち切りの閾値に戻る	移す_法則	法則	点光源の放射def::距離の二乗へ足す微小量(pub(super) 定数)	クラスタ多光源::点光源の放射def::距離の二乗へ足す微小量	期待の式に微小量を使う。許容 1e-4 に対し微小量 1e-8 は無視できるため、(a) 微小量を式から外す書き直しでも移せるが表明の式が変わるので大佐が決める	
-crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	強度が上がるほど推奨の半径は伸びる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
+crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの一致tests.rs	平行投影の薄切りの添字の食い違いは境界の近傍でも薄切り1つぶんまでに収まる	移す_契約	契約	平行投影の奥行きの薄切り(正本側の私有モジュール)・平行投影の単精度の写し(テスト専用)	クラスタ多光源::平行投影の奥行きの薄切り	選別が光を落とさない根拠。CPU と GPU の写しの取り決めで conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの一致tests.rs	平行投影で写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	移す_契約	契約	平行投影の単精度の写し(テスト専用)		選別が光を落とさない根拠。CPU と GPU の写しの取り決めで conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しの一致.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影で余裕0の写しの区間は正本の直方体と数個の刻みの内で一致する	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しの区間.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影の正本のセルの直方体は写しの余裕込みの区間に含まれる	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しの区間.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の単精度の写しの区間tests.rs	平行投影で画素の中心は余裕込みで写しが選んだタイルの区間へ入る	移す_契約	契約	平行投影の単精度の写し・単精度の写し(いずれもテスト専用)		CPU の直方体と GPU の写しの区間の取り決めで conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の単精度の写しの区間.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	平行投影で球の内側の画素と奥行きが落ちるセルは球と交わると判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影の取りこぼし.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	直方体の面のすぐ外の球は交わる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影の取りこぼし.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の取りこぼしtests.rs	直方体の角の外で角へ届かない球は交わらない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影の取りこぼし.rs
+crates/blitz_render/src/クラスタ多光源\平行投影の独立した構成tests.rs	平行投影の期待値の位置は描画の射影で画素の中心と同じ深度へ戻る	移す_往復	往復	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing	テスト準備の期待値の式を描画の射影へつなぐ検査。準備と一緒に移す	crates/blitz_render/src/テストツール/往復/平行投影の期待値の位置.rs
+crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	推奨の半径は手計算の値に一致する	移す_法則	法則				crates/blitz_render/src/テストツール/法則/推奨の影響半径.rs
+crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	推奨の半径では窓を掛ける前の放射が打ち切りの閾値に戻る	移す_法則	法則	点光源の放射def::距離の二乗へ足す微小量(pub(super) 定数)	クラスタ多光源::点光源の放射def::距離の二乗へ足す微小量	期待の式に微小量を使う。許容 1e-4 に対し微小量 1e-8 は無視できるため、(a) 微小量を式から外す書き直しでも移せるが表明の式が変わるので大佐が決める	crates/blitz_render/src/テストツール/法則/推奨の影響半径.rs
+crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	強度が上がるほど推奨の半径は伸びる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/法則/推奨の影響半径.rs
 crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	強度が閾値に届かないときは推奨の半径を作れない	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/クラスタ多光源\推奨の影響半径tests.rs	打ち切りの閾値は有限かつ正でなければ作れない	残す_公開				拒否の振る舞い	
-crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は影響半径でちょうど0になり外側でも0のままである	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は距離0で1であり0以上1以下に収まる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
-crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は距離が伸びるほど小さくなる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
-crates/blitz_render/src/クラスタ多光源\減衰tests.rs	同じ入力からは同じ窓を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
+crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は影響半径でちょうど0になり外側でも0のままである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/減衰の窓.rs
+crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は距離0で1であり0以上1以下に収まる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/法則/減衰の窓.rs
+crates/blitz_render/src/クラスタ多光源\減衰tests.rs	窓は距離が伸びるほど小さくなる	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/法則/減衰の窓.rs
+crates/blitz_render/src/クラスタ多光源\減衰tests.rs	同じ入力からは同じ窓を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/決定性/減衰の窓.rs
 crates/blitz_render/src/クラスタ多光源\減衰tests.rs	影響半径は有限かつ正でなければ作れない	残す_公開				拒否の振る舞い	
-crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は逆二乗と窓の積である	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は影響半径の外で0になる	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は距離0で0になる	移す_契約	契約			shaders/local_light_shading.slang の写しが同じ距離で0を返す約束。conform は微小量だけを見て、この値は見ない	
-crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	同じ入力からは同じ放射を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
-crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台の中に中心がある球は交わると判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	半径より遠く離れた球は交わらないと判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台より手前と奥にある球は交わらないと判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台の内側の点を覆う球を交わらないと判定しない	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		
-crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	錐台の中の球は交わる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	
-crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	遠くの球は交わらない	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	
-crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	角の外の球で保守的な判定だけが真になる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	
-crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	角へ届く半径なら両方が真になる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	
-crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	厳密が真なら保守的も真である	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	
-crates/blitz_render/src/クラスタ多光源\球と錐台の境界tests.rs	側面から半径の内側にある球は交わると判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\球と錐台の境界tests.rs	錐台の角をかすめる球は交わらなくても交わると判定される	移す_法則	法則				
-crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	取り方どおりの区間を受ける	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	
-crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	開始位置が取り方と違う区間を失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	
-crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	件数が上限を超えた区間を失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	
-crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	長さが合わない読み戻しを失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	両側ぼかしは画素ごとのばらつきを縮める	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	両側ぼかしは面をまたいで暗さを持ち込まない	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	遮蔽の無い場面ではぼかしが陰りを作らない	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	寸法の違う可視度画像は型付きの失敗になる	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「両側ぼかしは生の可視度画像と深度画像の寸法の一致を型付きの失敗で守る」が型付きの失敗を要求する	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	寸法の合う可視度画像は受け付ける	残す_受入・反証	契約			上の寸法の拒否と対を成す受理側(常に失敗を返す実装を落とす)。同じ設計正本の文	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面には遮蔽が生まれる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面の可視度は場所によって変わる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面は底から縁へ向かって薄くなる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面の可視度には不連続が出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	遮蔽と可視度の幅は平面では出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	深度と奥行きは往復する	移す_往復	往復			blitz_math の透視投影の量だけを通す。blitz_math 側のテストと重なるかは実行の段階で確かめる	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	逆向き深度の端点と単調性を保つ	移す_法則	法則			blitz_math の透視投影の量だけを通す	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	画素と位置は往復する	移す_往復	往復				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	画面の外の位置は画素を持たない	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「画像端で画面外参照なし」と、同節の表「画面外標本の扱い」	
+crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は逆二乗と窓の積である	移す_法則	法則				crates/blitz_render/src/テストツール/法則/点光源の放射.rs
+crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は影響半径の外で0になる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/点光源の放射.rs
+crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	放射は距離0で0になる	移す_契約	契約			shaders/local_light_shading.slang の写しが同じ距離で0を返す約束。conform は微小量だけを見て、この値は見ない	crates/blitz_render/src/テストツール/契約/点光源の放射.rs
+crates/blitz_render/src/クラスタ多光源\点光源の放射tests.rs	同じ入力からは同じ放射を返す	移す_決定性	決定性	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/決定性/点光源の放射.rs
+crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台の中に中心がある球は交わると判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/球との交差.rs
+crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	半径より遠く離れた球は交わらないと判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/球との交差.rs
+crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台より手前と奥にある球は交わらないと判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/球との交差.rs
+crates/blitz_render/src/クラスタ多光源\球との交差tests.rs	錐台の内側の点を覆う球を交わらないと判定しない	移す_法則	法則	narrowing::単精度へ狭める(入力値の数値変換)	クラスタ多光源::narrowing		crates/blitz_render/src/テストツール/法則/球との交差.rs
+crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	錐台の中の球は交わる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	crates/blitz_render/src/テストツール/法則/球との厳密な交差.rs
+crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	遠くの球は交わらない	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	crates/blitz_render/src/テストツール/法則/球との厳密な交差.rs
+crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	角の外の球で保守的な判定だけが真になる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	crates/blitz_render/src/テストツール/法則/球との厳密な交差.rs
+crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	角へ届く半径なら両方が真になる	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	crates/blitz_render/src/テストツール/法則/球との厳密な交差.rs
+crates/blitz_render/src/クラスタ多光源\球との厳密な交差tests.rs	厳密が真なら保守的も真である	移す_法則	法則	クラスタ格子のセルの錐台::new・区間::new(いずれも pub(super))。手で選んだ端の値から錐台を組む	クラスタ多光源::cell_frustum・クラスタ多光源::interval	(a) 写像から錐台を作る書き直しは端の値が変わり表明の式も変わるため、宣言で移す案を出す	crates/blitz_render/src/テストツール/法則/球との厳密な交差.rs
+crates/blitz_render/src/クラスタ多光源\球と錐台の境界tests.rs	側面から半径の内側にある球は交わると判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/球と錐台の境界.rs
+crates/blitz_render/src/クラスタ多光源\球と錐台の境界tests.rs	錐台の角をかすめる球は交わらなくても交わると判定される	移す_法則	法則				crates/blitz_render/src/テストツール/法則/球と錐台の境界.rs
+crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	取り方どおりの区間を受ける	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	crates/blitz_render/src/テストツール/契約/読み戻した割り当ての書式.rs
+crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	開始位置が取り方と違う区間を失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	crates/blitz_render/src/テストツール/契約/読み戻した割り当ての書式.rs
+crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	件数が上限を超えた区間を失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	crates/blitz_render/src/テストツール/契約/読み戻した割り当ての書式.rs
+crates/blitz_render/src/クラスタ多光源\読み戻した割り当ての確認.rs	長さが合わない読み戻しを失敗にする	移す_契約	契約	check区間の書式・check長さ(pub(super))。ファイル内の mod tests から呼ぶ	クラスタ多光源::読み戻した割り当ての確認	GPU の読み戻しの書式の取り決めで conform が見ない。(a) 公開の入口 try_from割り当ての突き合わせ 経由に書き直す手もある。製品のファイルの中にテストがあるので、移すときにファイルから切り出す	crates/blitz_render/src/テストツール/契約/読み戻した割り当ての書式.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	両側ぼかしは画素ごとのばらつきを縮める	移す_法則	法則				crates/blitz_render/src/テストツール/法則/両側ぼかし.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	両側ぼかしは面をまたいで暗さを持ち込まない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/両側ぼかし.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	遮蔽の無い場面ではぼかしが陰りを作らない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/両側ぼかし.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	寸法の違う可視度画像は型付きの失敗になる	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「両側ぼかしは生の可視度画像と深度画像の寸法の一致を型付きの失敗で守る」が型付きの失敗を要求する	crates/blitz_render/src/テストツール/契約/両側ぼかしの寸法.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\両側ぼかしtests.rs	寸法の合う可視度画像は受け付ける	残す_受入・反証	契約			上の寸法の拒否と対を成す受理側(常に失敗を返す実装を落とす)。同じ設計正本の文	crates/blitz_render/src/テストツール/契約/両側ぼかしの寸法.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面には遮蔽が生まれる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	crates/blitz_render/src/テストツール/法則/凹面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面の可視度は場所によって変わる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	crates/blitz_render/src/テストツール/法則/凹面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面は底から縁へ向かって薄くなる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	crates/blitz_render/src/テストツール/法則/凹面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	凹面の可視度には不連続が出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	crates/blitz_render/src/テストツール/法則/凹面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\凹面tests.rs	遮蔽と可視度の幅は平面では出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の「凹面の検査は最小値と隣接差だけでは足りない」が可視度の幅と底と肩と縁の並びを固定すると書く	crates/blitz_render/src/テストツール/法則/凹面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	深度と奥行きは往復する	移す_往復	往復			blitz_math の透視投影の量だけを通す。blitz_math 側のテストと重なるかは実行の段階で確かめる	crates/blitz_render/src/テストツール/往復/透視投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	逆向き深度の端点と単調性を保つ	移す_法則	法則			blitz_math の透視投影の量だけを通す	crates/blitz_render/src/テストツール/法則/透視投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	画素と位置は往復する	移す_往復	往復				crates/blitz_render/src/テストツール/往復/透視投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	画面の外の位置は画素を持たない	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「画像端で画面外参照なし」と、同節の表「画面外標本の扱い」	crates/blitz_render/src/テストツール/契約/透視投影の画素と位置.rs
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	近クリップより手前の位置は画素を持たない	残す_公開				値なしを返す公開の振る舞い	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	透視投影の1画素が覆う幅は奥行きに比例して広がる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」に「透視投影では覆う幅が奥行きに比例し、平行投影では奥行きに依らない」と書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	透視投影の1画素が覆う幅は縦の範囲を縦の画素数で割った長さである	移す_法則	法則	narrowing::単精度へ狭める(期待値の数値変換)	局所可視性補正::narrowing	倍精度の解析解との一致。(a) f32 への変換を f32::from(u16::try_from(..)) に書き直せば宣言は要らない	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で画素と位置は往復する	移す_往復	往復				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で戻した位置は描画の行列で同じ画素の中心と深度へ写る	移す_契約	契約			深度を書く側の描画の行列と位置を戻す側の射影が同じ規約に立つ約束。blitz_math と blitz_render の境界で conform が見ない	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で戻す横と縦の位置は奥行きに依らない	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影の1画素が覆う幅は奥行きに依らない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」に「平行投影では奥行きに依らない」と書く	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で近クリップより手前と画面の外の位置は画素を持たない	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「画像端で画面外参照なし」と、同節の表「画面外標本の扱い」	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影の深度は近クリップ面で1になり近クリップの奥行きへ戻る	移す_往復	往復				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	正対する平面は全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	傾いた平面も全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	全画素が遮蔽なしという検査は段差では成り立たない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	同じ画素位置は必ず同じ回転を選ぶ	残す_受入・反証	決定性			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「時間安定はフレームで標本を回さずに作る」(画素座標から決定的に得る回転)と検収の機械判定(c)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	近くの画素は違う回転へ散らばる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「時間安定はフレームで標本を回さずに作る」(空間だけを非相関化)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	回転の本数ぶんの角はすべて別の向きを指す	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	回転は平面の向きの長さを変えない	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	段差の接触側は暗くなり離れた側は遮蔽なしのままである	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	段差の凸側は全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	接触側の低下は遮蔽半径から出ている	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	正対する平面の法線は視線の逆を向く	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	傾いた平面の法線は傾いた向きになる	移す_法則	法則				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	段差の境界の両側でも法線は自分の面の向きを保つ	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	唯一の隣点が段差の向こう側なら面が定まらない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	両隣の使える列では面が定まる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	段差の高さは同一面の許容より十分大きい	迷う				場面の前提を既定の許容倍率4に結び付ける検査で、既定を変えると直す必要が出る。法則でも仕様でもない準備の自己検査で、足場テスト扱いにするかを大佐が決める	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	球の周りの空は遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	球の上では可視度に不連続が出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	隣り合う画素の差の検査は段差では成り立たない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	透視投影の1画素が覆う幅は奥行きに比例して広がる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」に「透視投影では覆う幅が奥行きに比例し、平行投影では奥行きに依らない」と書く	crates/blitz_render/src/テストツール/法則/透視投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\射影tests.rs	透視投影の1画素が覆う幅は縦の範囲を縦の画素数で割った長さである	移す_法則	法則	narrowing::単精度へ狭める(期待値の数値変換)	局所可視性補正::narrowing	倍精度の解析解との一致。(a) f32 への変換を f32::from(u16::try_from(..)) に書き直せば宣言は要らない	crates/blitz_render/src/テストツール/法則/透視投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で画素と位置は往復する	移す_往復	往復				crates/blitz_render/src/テストツール/往復/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で戻した位置は描画の行列で同じ画素の中心と深度へ写る	移す_契約	契約			深度を書く側の描画の行列と位置を戻す側の射影が同じ規約に立つ約束。blitz_math と blitz_render の境界で conform が見ない	crates/blitz_render/src/テストツール/契約/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で戻す横と縦の位置は奥行きに依らない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影の1画素が覆う幅は奥行きに依らない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」に「平行投影では奥行きに依らない」と書く	crates/blitz_render/src/テストツール/法則/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影で近クリップより手前と画面の外の位置は画素を持たない	残す_受入・反証	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「画像端で画面外参照なし」と、同節の表「画面外標本の扱い」	crates/blitz_render/src/テストツール/契約/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平行投影tests.rs	平行投影の深度は近クリップ面で1になり近クリップの奥行きへ戻る	移す_往復	往復				crates/blitz_render/src/テストツール/往復/平行投影の画素と位置.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	正対する平面は全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	crates/blitz_render/src/テストツール/法則/平面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	傾いた平面も全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	crates/blitz_render/src/テストツール/法則/平面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\平面tests.rs	全画素が遮蔽なしという検査は段差では成り立たない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「平面はAO=1」と、節「IIa-2の実装」の「性質検査は52件」(性質が破れる入力を対に置く)	crates/blitz_render/src/テストツール/法則/平面の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	同じ画素位置は必ず同じ回転を選ぶ	残す_受入・反証	決定性			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「時間安定はフレームで標本を回さずに作る」(画素座標から決定的に得る回転)と検収の機械判定(c)	crates/blitz_render/src/テストツール/決定性/標本の回転.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	近くの画素は違う回転へ散らばる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「時間安定はフレームで標本を回さずに作る」(空間だけを非相関化)	crates/blitz_render/src/テストツール/法則/標本の回転.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	回転の本数ぶんの角はすべて別の向きを指す	移す_法則	法則				crates/blitz_render/src/テストツール/法則/標本の回転.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\標本の回転tests.rs	回転は平面の向きの長さを変えない	移す_法則	法則				crates/blitz_render/src/テストツール/法則/標本の回転.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	段差の接触側は暗くなり離れた側は遮蔽なしのままである	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	crates/blitz_render/src/テストツール/法則/段差の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	段差の凸側は全画素で遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	crates/blitz_render/src/テストツール/法則/段差の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\段差tests.rs	接触側の低下は遮蔽半径から出ている	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「凹段差は接触側だけ低下・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(半径を0.01メートルへ落とすと接触側の低下が消える)	crates/blitz_render/src/テストツール/法則/段差の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	正対する平面の法線は視線の逆を向く	移す_法則	法則				crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	傾いた平面の法線は傾いた向きになる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	段差の境界の両側でも法線は自分の面の向きを保つ	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	唯一の隣点が段差の向こう側なら面が定まらない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	両隣の使える列では面が定まる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の「法線再構成の隣点選択」(深度不連続を跨ぐ場合は安全に退避する)と節「IIa-2の実装」の「段差の境界の列そのものは退避しない」	crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\法線の再構成tests.rs	段差の高さは同一面の許容より十分大きい	移す_法則	法則			場面の前提を既定の許容倍率4に結び付ける検査で、既定を変えると直す必要が出る。法則でも仕様でもない準備の自己検査で、足場テスト扱いにするかを大佐が決める	crates/blitz_render/src/テストツール/法則/法線の再構成.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	球の周りの空は遮蔽なしになる	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	crates/blitz_render/src/テストツール/法則/球の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	球の上では可視度に不連続が出ない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	crates/blitz_render/src/テストツール/法則/球の可視度.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\球tests.rs	隣り合う画素の差の検査は段差では成り立たない	残す_受入・反証	法則			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIaの設計」の検収の機械判定(b)の「球は連続で有限・凸側と空背景は1」と、節「IIa-2の実装」の「性質検査は52件」(球0.0000・段差0.2625)	crates/blitz_render/src/テストツール/法則/球の可視度.rs
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	画像の寸法は2画素に満たない辺を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	射影は順序の逆と開いていない視野角を拒む	残す_公開				拒否の振る舞い。対象は blitz_math の透視投影の量で、blitz_math 側のテストと重なる	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	深度画像は要素数と値域の違反を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	局所可視度画像は要素数の違反を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	合成深度の場面は不整合な寸法を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画像と場面の値tests.rs	焼いた合成深度は寸法どおりの並びになる	残す_公開				公開の振る舞い	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	深度を書く射影と位置を戻す射影が同じ画素を指す	移す_契約	契約	numeric::床の添字::実数位置の床の添字(期待の画素を求める補助)		深度を書く側と位置を戻す側が別クレートの写しで同じ規約に立つ約束。(a) 期待の画素を f64 の床で求め直せば宣言は要らないが表明の式の周りが変わる	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	ずらしを与えても画素と位置は往復する	移す_往復	往復				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	ずらしが零なら射影も復元も加える前と同じである	移す_法則	法則				
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	深度を書く射影と位置を戻す射影が同じ画素を指す	移す_契約	契約	numeric::床の添字::実数位置の床の添字(期待の画素を求める補助)		深度を書く側と位置を戻す側が別クレートの写しで同じ規約に立つ約束。(a) 期待の画素を f64 の床で求め直せば宣言は要らないが表明の式の周りが変わる	crates/blitz_render/src/テストツール/契約/画素内ずらし.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	ずらしを与えても画素と位置は往復する	移す_往復	往復				crates/blitz_render/src/テストツール/往復/画素内ずらし.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\画素内ずらしtests.rs	ずらしが零なら射影も復元も加える前と同じである	移す_法則	法則				crates/blitz_render/src/テストツール/法則/画素内ずらし.rs
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	局所可視度は値域の外を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	遮蔽半径は正でない長さを拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	標本数は零と上限超えを拒む	残す_公開				拒否の振る舞い	
@@ -127,9 +127,9 @@ crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の�
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	距離減衰は順序が逆の倍率を拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	ぼかしの画素半径は零と上限超えを拒む	残す_公開				拒否の振る舞い	
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	ビュー空間の向きは単位でない成分を拒む	残す_公開				拒否の振る舞い	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	距離減衰の重みは差が広がるほど下がる	移す_法則	法則				
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	距離減衰の重みは差が広がるほど下がる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/距離減衰の重み.rs
 crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量の値オブジェクトtests.rs	深度バイアスは負の倍率を拒む	残す_公開				拒否の振る舞い	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	両端は両端の符号値へ写る	移す_契約	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の表「AO画像の形式」(8ビット無符号正規化・256段)と、検収が許す1符号値程度の根拠。CPU の量子化は GPU 出力との突き合わせの土俵	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	丸めは最も近い符号値を選ぶ	移す_契約	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の表「AO画像の形式」(8ビット無符号正規化・256段)と、検収が許す1符号値程度の根拠。CPU の量子化は GPU 出力との突き合わせの土俵	
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	符号値から戻した可視度は同じ符号値へ写る	移す_往復	往復				
-crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	遮蔽の割合から求めた可視度は値域に収まる	移す_法則	法則				
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	両端は両端の符号値へ写る	移す_契約	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の表「AO画像の形式」(8ビット無符号正規化・256段)と、検収が許す1符号値程度の根拠。CPU の量子化は GPU 出力との突き合わせの土俵	crates/blitz_render/src/テストツール/契約/可視度の量子化.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	丸めは最も近い符号値を選ぶ	移す_契約	契約			設計正本 _doc/設計/放射輝度問い合わせ階層.md 節「IIa-2の実装」の表「AO画像の形式」(8ビット無符号正規化・256段)と、検収が許す1符号値程度の根拠。CPU の量子化は GPU 出力との突き合わせの土俵	crates/blitz_render/src/テストツール/契約/可視度の量子化.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	符号値から戻した可視度は同じ符号値へ写る	移す_往復	往復				crates/blitz_render/src/テストツール/往復/可視度の量子化.rs
+crates/blitz_render/src/局所可視性補正\局所可視性補正tests\量子化tests.rs	遮蔽の割合から求めた可視度は値域に収まる	移す_法則	法則				crates/blitz_render/src/テストツール/法則/可視度の量子化.rs

@@ -13,7 +13,7 @@ use super::attenuation_window::減衰の窓;
 use super::影響半径def::影響半径;
 
 /// 距離の二乗へ足す微小量。長さの二乗の次元を持ち、単位はメートルの二乗である。
-pub(super) const 距離の二乗へ足す微小量: f32 = 1e-8;
+pub(crate) const 距離の二乗へ足す微小量: f32 = 1e-8;
 
 /// 1件の点光源が表面へ与える、色を掛ける前の放射の大きさ。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
