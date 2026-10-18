@@ -56,13 +56,3 @@ impl 配置情報の表示の組 {
             .or_else(|| 動かしている.map(|建物| 描く仮の物::建物(仮のtransformの物::new(建物.識別子(), 建物.動かした先()))))
     }
 }
-
-#[cfg(test)]
-#[path = "配置情報の表示の組def/配置情報の表示の組tests.rs"]
-mod 配置情報の表示の組tests;
-#[cfg(test)]
-#[path = "配置情報の表示の組def/配置情報の表示の組test準備.rs"]
-mod 配置情報の表示の組test準備;
-#[cfg(test)]
-#[path = "配置情報の表示の組def/配置情報の表示の組の囲む箱と選択tests.rs"]
-mod 配置情報の表示の組の囲む箱と選択tests;

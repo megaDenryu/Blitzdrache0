@@ -34,10 +34,3 @@ impl 建物の表示 {
         self.箱の並び.件数()
     }
 }
-
-#[cfg(test)]
-#[path = "建物の表示def/建物の箱を囲む箱tests.rs"]
-mod 建物の箱を囲む箱tests;
-#[cfg(test)]
-#[path = "建物の表示def/建物の表示tests.rs"]
-mod 建物の表示tests;

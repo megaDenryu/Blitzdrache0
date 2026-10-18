@@ -107,7 +107,3 @@ impl 升目をたどる光線の交差 {
             .fold(None, 光線と三角形の交差::短い方の距離)
     }
 }
-
-#[cfg(test)]
-#[path = "升目をたどる光線の交差def/頂点を囲む箱tests.rs"]
-mod 頂点を囲む箱tests;

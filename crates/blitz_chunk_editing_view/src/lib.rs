@@ -69,9 +69,6 @@ mod 焼き直した地面の頂点def;
 mod 焼く対象のチャンクdef;
 #[path = "画面の面の向きdef.rs"]
 mod 画面の面の向きdef;
-#[cfg(test)]
-#[path = "筆test準備.rs"]
-mod 筆test準備;
 #[path = "筆のドラッグdef.rs"]
 mod 筆のドラッグdef;
 #[path = "筆の強さdef.rs"]

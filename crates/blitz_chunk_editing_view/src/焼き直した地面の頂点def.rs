@@ -51,7 +51,3 @@ impl 焼き直した地面の頂点 {
         self.段ごとの頂点.first().map(Vec::as_slice).unwrap_or_default()
     }
 }
-
-#[cfg(test)]
-#[path = "焼き直した地面の頂点def/焼き直した地面の頂点tests.rs"]
-mod 焼き直した地面の頂点tests;

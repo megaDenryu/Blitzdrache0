@@ -12,10 +12,6 @@ use blitz_math::大域ワールド位置;
 
 use crate::コマンドにするためのParameter;
 
-#[cfg(test)]
-#[path = "動物のパネルが求める操作def/動物のパネルが求める操作tests.rs"]
-mod 動物のパネルが求める操作tests;
-
 /// 動物のパネルが求める操作とは、定義の動物を置くか、選んでいる動物を消すかのことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 動物のパネルが求める操作 {

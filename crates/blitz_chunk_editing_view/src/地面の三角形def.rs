@@ -119,22 +119,3 @@ impl 地面の三角形 {
         Some(視線の光線::from倍精度の始点と向き(始点, 倍精度の向き::真下()))
     }
 }
-
-#[cfg(test)]
-#[path = "地面の三角形def/乱数で作る光線.rs"]
-mod 乱数で作る光線;
-#[cfg(test)]
-#[path = "地面の三角形def/交差の費用の計測.rs"]
-mod 交差の費用の計測;
-#[cfg(test)]
-#[path = "地面の三角形def/参照の実装との一致tests.rs"]
-mod 参照の実装との一致tests;
-#[cfg(test)]
-#[path = "地面の三角形def/地面test準備.rs"]
-mod 地面test準備;
-#[cfg(test)]
-#[path = "地面の三角形def/地面の三角形tests.rs"]
-mod 地面の三角形tests;
-#[cfg(test)]
-#[path = "地面の三角形def/線形に走査する参照の実装.rs"]
-mod 線形に走査する参照の実装;

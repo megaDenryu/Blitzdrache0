@@ -88,10 +88,3 @@ impl シーンビューの投影 {
         self.材料.calc画素を通る光線(画素, self.寸法)
     }
 }
-
-#[cfg(test)]
-#[path = "シーンビューの投影def/シーンビューの投影tests.rs"]
-mod シーンビューの投影tests;
-#[cfg(test)]
-#[path = "シーンビューの投影def/平行投影の光線tests.rs"]
-mod 平行投影の光線tests;

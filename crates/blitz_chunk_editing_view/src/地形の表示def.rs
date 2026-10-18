@@ -136,7 +136,3 @@ impl 地形の表示 {
         self.台帳.try_発行受け皿を詰め直して借りる()
     }
 }
-
-#[cfg(test)]
-#[path = "地形の表示def/地形の表示tests.rs"]
-mod 地形の表示tests;

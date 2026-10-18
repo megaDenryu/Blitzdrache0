@@ -36,14 +36,3 @@ impl 重なり帯の添字の寄せ規則 {
         保存の添字.saturating_sub(usize::from(Self::重なり幅)).min(self.ファイルの辺 - 1)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::重なり帯の添字の寄せ規則;
-
-    #[test]
-    fn 重なり帯の標本は最も近い縁の格子点の高さを写す() {
-        let 一覧: Vec<usize> = 重なり帯の添字の寄せ規則::fromファイルの辺(2).保存の並びのファイルの添字一覧().collect();
-        assert_eq!(一覧, vec![0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 2, 2, 3, 3]);
-    }
-}

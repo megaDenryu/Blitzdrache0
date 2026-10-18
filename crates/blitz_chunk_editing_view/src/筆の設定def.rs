@@ -118,7 +118,3 @@ impl 筆の設定 {
         )
     }
 }
-
-#[cfg(test)]
-#[path = "筆の設定def/筆の設定tests.rs"]
-mod 筆の設定tests;

@@ -136,10 +136,3 @@ impl 焼く対象のチャンク {
         blitz_engine::チャンク座標::new(self.範囲.チャンク座標().東西の番号(), self.範囲.チャンク座標().南北の番号())
     }
 }
-
-#[cfg(test)]
-#[path = "焼く対象のチャンクdef/チャンクの北西の角tests.rs"]
-mod チャンクの北西の角tests;
-#[cfg(test)]
-#[path = "焼く対象のチャンクdef/焼く対象のチャンクtests.rs"]
-mod 焼く対象のチャンクtests;

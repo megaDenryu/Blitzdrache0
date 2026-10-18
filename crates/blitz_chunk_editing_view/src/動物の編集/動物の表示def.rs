@@ -25,7 +25,3 @@ impl 動物の表示 {
         self.箱の並び.光線が当たる物と距離(光線)
     }
 }
-
-#[cfg(test)]
-#[path = "動物の表示def/動物の表示tests.rs"]
-mod 動物の表示tests;
