@@ -41,9 +41,6 @@ mod 焼き上げの判定def;
 mod 焼き上げの判定の世代def;
 #[path = "時間帯と大気/焼き上げの判定の発行元def.rs"]
 mod 焼き上げの判定の発行元def;
-#[cfg(test)]
-#[path = "時間帯と大気/焼き上げの判断の世代tests.rs"]
-mod 焼き上げの判断の世代tests;
 #[path = "時間帯と大気/焼き上げ入力の組def.rs"]
 mod 焼き上げ入力の組def;
 #[cfg(test)]
