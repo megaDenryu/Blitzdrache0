@@ -10,10 +10,6 @@ mod 手で書いた見本の世界def;
 mod 構造変更tests;
 #[path = "テストツール/生成と破棄の予約tests.rs"]
 mod 生成と破棄の予約tests;
-#[path = "テストツール/疎な集合の計測.rs"]
-pub(crate) mod 疎な集合の計測;
-#[path = "テストツール/疎な集合の計測tests.rs"]
-mod 疎な集合の計測tests;
 #[path = "テストツール/置き場の組のマクロtests.rs"]
 mod 置き場の組のマクロtests;
 #[path = "テストツール/置き場の組のマクロtest準備.rs"]
