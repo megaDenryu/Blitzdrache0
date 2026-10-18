@@ -52,7 +52,7 @@ pub(super) const 定数一覧: [定数の組; 8] = [
     },
     定数の組 {
         正本パス: 微小量の正本,
-        正本の前置き: "pub(super) const 距離の二乗へ足す微小量: f32 = ",
+        正本の前置き: "pub(crate) const 距離の二乗へ足す微小量: f32 = ",
         写しパス: "shaders/local_light_shading.slang",
         写しの前置き: "static const float localLightSquaredDistanceEpsilon = ",
     },
