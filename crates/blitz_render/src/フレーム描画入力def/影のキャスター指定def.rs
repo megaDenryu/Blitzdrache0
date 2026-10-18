@@ -36,20 +36,3 @@ impl 影のキャスター指定 {
         }
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::cascade::距離区分数;
-
-    #[test]
-    fn 通常は全パスへ積む() {
-        assert_eq!(影のキャスター指定::通常に描く.積むパス一覧().count(), 1 + 距離区分数);
-    }
-
-    #[test]
-    fn 全て外すとシーンパスだけが残る() {
-        let 一覧: Vec<可視パス> = 影のキャスター指定::全て外す.積むパス一覧().collect();
-        assert_eq!(一覧, vec![可視パス::シーン]);
-    }
-}

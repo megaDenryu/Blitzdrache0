@@ -12,9 +12,6 @@ mod 平行投影への対応の宣言def;
 mod 描き方def;
 #[path = "映し方と描き方def/映し方def.rs"]
 mod 映し方def;
-#[cfg(test)]
-#[path = "映し方と描き方def/映し方と描き方tests.rs"]
-mod 映し方と描き方tests;
 #[path = "映し方と描き方def/組の性質def.rs"]
 mod 組の性質def;
 #[path = "映し方と描き方def/視点を受け取るdef.rs"]

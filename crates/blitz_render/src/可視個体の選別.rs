@@ -22,7 +22,7 @@ mod selection;
 #[path = "可視個体の選別/パス別描画範囲def.rs"]
 mod パス別描画範囲def;
 #[path = "可視個体の選別/パス区間の配置.rs"]
-mod パス区間の配置;
+pub(crate) mod パス区間の配置;
 #[path = "可視個体の選別/可視パスdef.rs"]
 mod 可視パスdef;
 #[path = "可視個体の選別/段別描画範囲def.rs"]

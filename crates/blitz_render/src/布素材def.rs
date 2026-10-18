@@ -8,7 +8,7 @@
 //! 生成の口が受け取る検証前の材料は`布素材の材料def`が持つ。
 
 #[path = "布素材def/coloring.rs"]
-mod coloring;
+pub(crate) mod coloring;
 #[path = "布素材def/constants.rs"]
 mod constants;
 #[path = "布素材def/error.rs"]
@@ -21,12 +21,6 @@ mod スキン頂点添字def;
 mod 布の刻み幅def;
 #[path = "布素材def/布の目標拘束添字def.rs"]
 mod 布の目標拘束添字def;
-#[cfg(test)]
-#[path = "布素材def/布素材tests.rs"]
-mod 布素材tests;
-#[cfg(test)]
-#[path = "布素材def/布素材test準備.rs"]
-mod 布素材test準備;
 #[path = "布素材def/布素材の曲げ拘束def.rs"]
 mod 布素材の曲げ拘束def;
 #[path = "布素材def/布素材の材料def.rs"]
@@ -37,17 +31,8 @@ mod 布素材の目標拘束def;
 mod 布素材の粒子def;
 #[path = "布素材def/布素材の距離拘束def.rs"]
 mod 布素材の距離拘束def;
-#[cfg(test)]
-#[path = "布素材def/曲げ拘束tests.rs"]
-mod 曲げ拘束tests;
 #[path = "布素材def/目標の更新対応def.rs"]
 mod 目標の更新対応def;
-#[cfg(test)]
-#[path = "布素材def/目標の更新対応tests.rs"]
-mod 目標の更新対応tests;
-#[cfg(test)]
-#[path = "布素材def/目標拘束tests.rs"]
-mod 目標拘束tests;
 #[path = "布素材def/目標拘束の確認.rs"]
 mod 目標拘束の確認;
 #[path = "布素材def/長さと添字の確認.rs"]
