@@ -45,8 +45,6 @@ mod 使っている筆def;
 mod 倍精度の幾何def;
 #[path = "光線と形の交差.rs"]
 pub mod 光線と形の交差;
-#[path = "入力部品の値のメートルdef.rs"]
-mod 入力部品の値のメートルdef;
 #[path = "動物の編集.rs"]
 mod 動物の編集;
 #[path = "地形の表示def.rs"]
