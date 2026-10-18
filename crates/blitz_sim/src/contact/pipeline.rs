@@ -16,9 +16,6 @@ mod 剛体どうしの速度段階;
 #[path = "pipeline/剛体の接触の工程def.rs"]
 mod 剛体の接触の工程def;
 #[cfg(test)]
-#[path = "pipeline/受理の破れの数えdef.rs"]
-mod 受理の破れの数えdef;
-#[cfg(test)]
 #[path = "pipeline/受理の破れの読み取りdef.rs"]
 mod 受理の破れの読み取りdef;
 #[path = "pipeline/履歴の引き継ぎ.rs"]

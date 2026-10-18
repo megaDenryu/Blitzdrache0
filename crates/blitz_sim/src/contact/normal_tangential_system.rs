@@ -10,7 +10,6 @@
 //! 正典(`全走査の正典test準備`)として残し、一致を回帰テストが固定する。枢軸を順に動かす形は、外す条件と入れ直す条件が
 //! 同じ点について同時に成り立つ材料が坂の場面に実在するため終了しない。
 //! 行が2つの参加者への符号付きの勾配を持つのは、法線と接線の交差の項の符号が参加者ごとの勾配で決まるためである。
-//! この連立方程式と同じ式を倍精度で持つ試験専用の参照計算を`倍精度の参照計算`が持つ(Issue #59の数値契約の診断)。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13: 静止摩擦は錨からの接線変位を零へ戻す位置拘束であり、クーロン円錐の内側でだけ効く」
 
 #[path = "normal_tangential_system/acceptance.rs"]
@@ -46,12 +45,6 @@ mod 一点だけの接触tests;
 #[cfg(test)]
 #[path = "normal_tangential_system/一点だけの接触test準備.rs"]
 mod 一点だけの接触test準備;
-#[cfg(test)]
-#[path = "normal_tangential_system/倍精度の参照計算.rs"]
-mod 倍精度の参照計算;
-#[cfg(test)]
-#[path = "normal_tangential_system/剛体の一般化自由度へ入る補正の大きさdef.rs"]
-mod 剛体の一般化自由度へ入る補正の大きさdef;
 #[cfg(test)]
 #[path = "normal_tangential_system/単精度の解の内訳def.rs"]
 mod 単精度の解の内訳def;
@@ -99,8 +92,6 @@ pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
 #[cfg(test)]
-pub(in crate::contact) use 倍精度の参照計算::{倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 参照計算の許容差の由来};
-#[cfg(test)]
 pub(in crate::contact) use 単精度の解の内訳def::単精度の解の内訳;
 #[cfg(test)]
 pub(in crate::contact) use 許容差の適用::{接線の行への許容差の適用規則, 試験の許容差の適用規則};
@@ -109,5 +100,3 @@ pub use 錨の接線変位を零へ戻す一行def::錨の接線変位を零へ�
 // 解と結末を外へ出す口。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。
 pub use solution::接触点集合の法線と接線の同時解;
 pub use 相補条件を満たす有効集合を探した結末def::相補条件を満たす有効集合を探した結末;
-#[cfg(test)]
-pub use 部分集合を解いた回数def::部分集合を解いた回数;

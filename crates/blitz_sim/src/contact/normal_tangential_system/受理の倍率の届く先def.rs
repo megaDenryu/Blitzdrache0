@@ -26,10 +26,6 @@ impl Default for 行を積む閾値の倍率 {
 }
 
 impl 行を積む閾値の倍率 {
-    pub fn from比(比: f32) -> Self {
-        Self { 比 }
-    }
-
     pub fn 比(&self) -> f32 {
         self.比
     }

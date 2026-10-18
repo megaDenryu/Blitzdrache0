@@ -4,20 +4,14 @@
 //! 工程の完成を待つと判断13と判断14の式を実際に配置へ適用して測り直せないためである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断19: 剛体は基本刻みを整数nで細分し、細分1本の中で予測・接触・反復・速度再構成・速度段階を回す」
 
-#[path = "scene/numeric_contract_record.rs"]
-mod numeric_contract_record;
 #[path = "scene/slope_tolerance_scale_tests.rs"]
 mod slope_tolerance_scale_tests;
 #[path = "scene/substep_sliding_fallback.rs"]
 mod substep_sliding_fallback;
-#[path = "scene/unsolved_system_reading.rs"]
-mod unsolved_system_reading;
 #[path = "scene/一つの箱と静的な直方体の場面def.rs"]
 mod 一つの箱と静的な直方体の場面def;
 #[path = "scene/一回の反復の結果def.rs"]
 mod 一回の反復の結果def;
-#[path = "scene/円錐を超えた接触点集合の読み取りdef.rs"]
-mod 円錐を超えた接触点集合の読み取りdef;
 #[path = "scene/坂tests.rs"]
 mod 坂tests;
 #[path = "scene/坂test準備.rs"]
