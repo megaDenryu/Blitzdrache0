@@ -12,19 +12,19 @@ use crate::木の葉群test準備::{枝の根元, 葉房の幹基部, 葉房の�
 
 /// 幹の部品の識別子。木の手順が根に置く部品である。
 pub(crate) fn 幹の部品() -> 部品ID {
-    部品ID::fromテストの受理される文字列("幹の一節")
+    部品ID::fromテスト用の受理される文字列("幹の一節")
 }
 
 pub(crate) fn 枝の部品() -> 部品ID {
-    部品ID::fromテストの受理される文字列("大枝")
+    部品ID::fromテスト用の受理される文字列("大枝")
 }
 
 pub(crate) fn 葉房の部品() -> 部品ID {
-    部品ID::fromテストの受理される文字列("葉房")
+    部品ID::fromテスト用の受理される文字列("葉房")
 }
 
 impl 部品ID {
-    pub(crate) fn fromテストの受理される文字列(文字列: &str) -> Self {
+    pub(crate) fn fromテスト用の受理される文字列(文字列: &str) -> Self {
         Self::try_new(文字列).unwrap()
     }
 }

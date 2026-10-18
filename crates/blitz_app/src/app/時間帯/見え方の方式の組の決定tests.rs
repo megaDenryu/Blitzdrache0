@@ -15,5 +15,5 @@ use crate::error::起動Error;
 use blitz_appearance::見え方の方式の組;
 
 pub(super) fn calc見え方(引数: &[&str]) -> Result<見え方の方式の組, 起動Error> {
-    見え方の方式の組の決定::try_calc見え方の方式の組(&起動設定::fromテストの起動引数(引数))
+    見え方の方式の組の決定::try_calc見え方の方式の組(&起動設定::fromテスト用の起動引数(引数))
 }

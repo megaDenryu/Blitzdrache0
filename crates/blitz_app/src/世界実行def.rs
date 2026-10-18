@@ -87,8 +87,8 @@ mod 遊ばない起動test準備;
 #[path = "世界実行def/遊ばない起動の世界実行def.rs"]
 mod 遊ばない起動の世界実行def;
 #[cfg(test)]
-#[path = "世界実行def/順序のテストのゲームdef.rs"]
-mod 順序のテストのゲームdef;
+#[path = "世界実行def/順序を確かめるテスト用のゲームdef.rs"]
+mod 順序を確かめるテスト用のゲームdef;
 
 pub(crate) use game::{キツネの場所巡り, 歩くだけ};
 pub(crate) use 世界実行の入口def::世界実行の入口;

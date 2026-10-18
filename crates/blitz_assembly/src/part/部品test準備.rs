@@ -14,20 +14,20 @@ use super::部品の識別子::部品ID;
 use super::部品カタログ組み立て器def::部品カタログ組み立て器;
 
 impl 部品定義 {
-    pub(super) fn fromテストの接合点一覧(接合点一覧: Vec<接合点>) -> Self {
+    pub(super) fn fromテスト用の接合点一覧(接合点一覧: Vec<接合点>) -> Self {
         Self::try_new(接合点一覧).unwrap()
     }
 }
 
 impl 部品カタログ組み立て器 {
     /// 実データの積層の鎖(基礎の上面と2階の下面)。対の相手が揃っている最小のカタログである。
-    pub(super) fn fromテストの基礎と2階() -> Self {
+    pub(super) fn fromテスト用の基礎と2階() -> Self {
         let mut 組み立て器 = Self::empty();
         組み立て器
-            .try_部品を1つ積む(部品ID::try_new("基礎").unwrap(), 部品定義::fromテストの接合点一覧(vec![接合点::fromテストの原点で上下を向く積層の口("上面", 接合種別::上面積層, true)]))
+            .try_部品を1つ積む(部品ID::try_new("基礎").unwrap(), 部品定義::fromテスト用の接合点一覧(vec![接合点::fromテスト用の原点で上下を向く積層の口("上面", 接合種別::上面積層, true)]))
             .unwrap();
         組み立て器
-            .try_部品を1つ積む(部品ID::try_new("2階").unwrap(), 部品定義::fromテストの接合点一覧(vec![接合点::fromテストの原点で上下を向く積層の口("下面", 接合種別::下面積層, false)]))
+            .try_部品を1つ積む(部品ID::try_new("2階").unwrap(), 部品定義::fromテスト用の接合点一覧(vec![接合点::fromテスト用の原点で上下を向く積層の口("下面", 接合種別::下面積層, false)]))
             .unwrap();
         組み立て器
     }
