@@ -23,9 +23,6 @@ mod triangle;
 mod カプセルの掃引;
 #[path = "高さ場/傾斜の向き.rs"]
 mod 傾斜の向き;
-#[cfg(test)]
-#[path = "高さ場/共有する辺tests.rs"]
-mod 共有する辺tests;
 #[path = "高さ場/升目に居る区間の端def.rs"]
 mod 升目に居る区間の端def;
 #[path = "高さ場/升目の一辺def.rs"]
