@@ -17,13 +17,13 @@ use super::描画補間の割合def::描画補間の割合;
 use super::時間進行の構成値def::時間進行の構成値;
 use super::進める刻み数def::進める刻み数;
 
-pub(super) struct 実時間の蓄積器 {
+pub(crate) struct 実時間の蓄積器 {
     前回の実時刻: Option<Instant>,
     貯めた秒: 秒,
 }
 
 impl 実時間の蓄積器 {
-    pub(super) fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             前回の実時刻: None, 貯めた秒: 秒::new(0.0)
         }
@@ -38,7 +38,7 @@ impl 実時間の蓄積器 {
     }
 
     /// 経過を貯め、貯まったぶんだけ刻みを数えて蓄積から引く。実時間を1度も読まないため単体テストはこちらを叩く。
-    pub(super) fn update経過から刻み数(&mut self, 経過: 秒, 構成値: &時間進行の構成値) -> 進める刻み数 {
+    pub(crate) fn update経過から刻み数(&mut self, 経過: 秒, 構成値: &時間進行の構成値) -> 進める刻み数 {
         self.貯めた秒 = 構成値.蓄積を上限で切り詰める(self.貯めた秒 + 経過);
         let 上限 = 構成値.一描画で進める刻み数の上限();
         let 基本刻み = 構成値.基本刻み();

@@ -4,7 +4,7 @@
 
 use blitz_render::xpbdソルバーの計測::XPBD並列方式;
 
-use crate::cli::{try_引数を解析する, XPBD並列方式計測の指定, XPBD計測のグラフKind, 起動要求};
+use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind, try_引数を解析する, 起動要求};
 use crate::error::起動Error;
 
 fn 解析する(語: &[&str]) -> Result<起動要求, 起動Error> {

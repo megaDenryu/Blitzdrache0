@@ -31,9 +31,6 @@ mod 刻みと入力の確定の順序tests;
 mod 掴み操作tests;
 #[path = "input/操作入力の配り.rs"]
 mod 操作入力の配り;
-#[cfg(test)]
-#[path = "input/操作入力の配りtests.rs"]
-mod 操作入力の配りtests;
 
 pub(crate) use カメラ操作の適用の方式def::カメラ操作の適用の方式;
 pub(crate) use ゲーム操作の適用::ゲーム操作の適用の方式;
@@ -53,8 +50,8 @@ pub(crate) struct 入力状態 {
     右ボタン押下中: bool,
     現在カーソル位置: Option<提示画像の中のカーソルの位置>, // 提示画像の左上から測った物理画素。取り込みの境界で包む
     直前カーソル位置: Option<(f32, f32)>,                   // ドラッグの差分を求めるためだけの、直前に届いた横と縦
-    ドラッグ蓄積: (f32, f32),
-    ホイール蓄積: f32,
+    pub(crate) ドラッグ蓄積: (f32, f32),
+    pub(crate) ホイール蓄積: f32,
     a押下中: bool,
     d押下中: bool,
     w押下中: bool,

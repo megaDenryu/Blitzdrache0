@@ -60,20 +60,20 @@ blitz_app	crates/blitz_app/src/app/時間帯/間接照明の連鎖tests.rs	大�
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号def.rs	最初の刻みの番号は0であり次へ進めると1つ増える	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と ゲームの実行の形の作り直しの実装の設計.md が名指している	
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号def.rs	本数だけ後の番号は次へ進めるを本数回繰り返した番号と一致する	残す_受入・反証		_doc/設計/ゲーム制作アーキテクチャ.md と ゲームの実行の形の作り直しの実装の設計.md が名指している	
 blitz_app	crates/blitz_app/src/app/時間進行配線def/固定刻みの番号tests.rs	固定刻みの番号は起動時の最初から始まり進めた本数だけ増える	残す_受入・反証		注釈が `ゲーム制作アーキテクチャ.md`「判断13」を参照している	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みに届かない経過では刻みを1つも進めない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	届かなかった端数は次の描画へ持ち越される	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みちょうどの経過は1本だけ進める	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	貯まったぶんだけまとめて刻みを進める	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越える経過でも上限の本数までしか進めない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越えて貯まった分は捨てられ次の描画へ残らない	移す_境界待ち	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値で、宣言した2つの境界の外。宣言の候補(時間進行配線def の advance が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	現在の確定値そのものの割合は前の確定値の側へ1つも戻さない	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが0の割合は前の確定値そのものになる	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みの半分なら係数も半分になる	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みを越えても係数は負にならない	移す_境界待ち	描画補間の割合	法則。通している項目は描画補間の割合で、宣言した2つの境界の外。宣言の候補(実時間の蓄積器が呼ぶ)	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みに届かない経過では刻みを1つも進めない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	届かなかった端数は次の描画へ持ち越される	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	基本刻みちょうどの経過は1本だけ進める	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	貯まったぶんだけまとめて刻みを進める	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越える経過でも上限の本数までしか進めない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/実時間の蓄積器tests.rs	上限を越えて貯まった分は捨てられ次の描画へ残らない	移す_法則	実時間の蓄積器::update経過から刻み数・時間進行の構成値	法則。通している項目は実時間の蓄積器::update経過から刻み数・時間進行の構成値。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/実時間の蓄積器.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	現在の確定値そのものの割合は前の確定値の側へ1つも戻さない	移す_法則	描画補間の割合	法則。通している項目は描画補間の割合。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/描画補間の割合.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが0の割合は前の確定値そのものになる	移す_法則	描画補間の割合	法則。通している項目は描画補間の割合。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/描画補間の割合.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みの半分なら係数も半分になる	移す_法則	描画補間の割合	法則。通している項目は描画補間の割合。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/描画補間の割合.rs
+blitz_app	crates/blitz_app/src/app/時間進行配線def/描画補間の割合tests.rs	余りが基本刻みを越えても係数は負にならない	移す_法則	描画補間の割合	法則。通している項目は描画補間の割合。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/描画補間の割合.rs
 blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行は蓄積器を持たず毎描画1刻みだけ進める	迷う		毎描画1刻みの約束は決定性だが、同じ試験が私有の選択肢の判別も確かめており切り分けを決めきれない	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行の補間の割合は常に現在の確定値そのものである	移す_境界待ち	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合	決定性。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合で、宣言した2つの境界の外。宣言の候補(時間進行配線def が呼ぶ)	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	フレーム数の決まった実行の補間の割合は常に現在の確定値そのものである	移す_決定性	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合	決定性。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数・calcこの描画の補間の割合。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/決定性/フレーム数の決まった実行の補間の割合.rs
 blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行は実時間の蓄積器を持つ	消した_私有	固定刻みの進め方::from起動モード	私有の選択肢の判別を matches! で確かめるだけで、選択肢を作り直すとテストも直すため	
-blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行の最初の描画は刻みを1つも進めない	移す_境界待ち	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数	契約。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数で、宣言した2つの境界の外。宣言の候補(時間進行配線def が呼ぶ)	
+blitz_app	crates/blitz_app/src/app/時間進行配線def/進め方の選び分けtests.rs	無期限実行の最初の描画は刻みを1つも進めない	移す_契約	固定刻みの進め方::from起動モード・updateこの描画で進める刻み数	契約。通している項目は固定刻みの進め方::from起動モード・updateこの描画で進める刻み数。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/契約/無期限実行の最初の描画.rs
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	書き出し先の無い走査を拒む	残す_公開			
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	範囲を段差走査実行の選択肢へ入れる	残す_公開			
 blitz_app	crates/blitz_app/src/cli/ibl_step_scan_args_tests.rs	対照は一つの跨ぎを三枚撮る	残す_公開			
@@ -148,14 +148,14 @@ blitz_app	crates/blitz_app/src/cli/遠景の影のフラグtests.rs	遠景影な
 blitz_app	crates/blitz_app/src/cli/配置の引数tests.rs	大域ずらし量の三軸を別々に解析する	残す_公開			
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	無期限実行は起動モードから対話入力の適用を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)	
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	フレーム数の決まった実行は起動モードから固定姿勢を選ぶ	残す_受入・反証	カメラ操作の適用の方式::from起動モード	設計正本が中身を文で書く(時間再構成.md 222行・放射輝度問い合わせ階層.md 426行)	
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	対話入力を適用する実行では蓄積が意図へ出る	移す_境界待ち	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)	
-blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢の実行では蓄積があっても意図が静止する	移す_境界待ち	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)	
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	対話入力を適用する実行では蓄積が意図へ出る	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/決定性/蓄積から意図への確定.rs
+blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢の実行では蓄積があっても意図が静止する	移す_決定性	入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する	決定性。通している項目は入力状態のドラッグ蓄積・ホイール蓄積・意図を確定する。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/決定性/蓄積から意図への確定.rs
 blitz_app	crates/blitz_app/src/input/カメラの操作意図tests.rs	固定姿勢でも蓄積は消費される	残す_受入・反証	入力状態のドラッグ蓄積・ホイール蓄積	設計正本が中身を文で書く(放射輝度問い合わせ階層.md 426行)	
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールの一刻みは距離へ設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない	
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	一フレームに十刻み届いても距離倍率は比率の十乗になる	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)	
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	一フレームに十刻み届いても距離倍率は比率の十乗になる	移す_法則	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定する。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/ホイールの距離倍率.rs
 blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	距離キーは一フレームごとに設計どおりの比率を掛ける	迷う		比率の設計値(1.1と1.02)を書き写して操作の速さを固定する仕様の種類に当たるが、仕様はオーナーが選ぶため決めきれない	
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを奥へ回し続けても距離は遠クリップの内側に留まる	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)	
-blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを手前へ回し続けても距離は正のまま残る	移す_境界待ち	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定するで、宣言した2つの境界の外。宣言の候補(app/create と app/frame が呼ぶ)	
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを奥へ回し続けても距離は遠クリップの内側に留まる	移す_法則	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定する。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/ホイールの距離倍率.rs
+blitz_app	crates/blitz_app/src/input/カメラの距離tests.rs	ホイールを手前へ回し続けても距離は正のまま残る	移す_法則	入力状態のホイール蓄積・意図を確定する	法則。通している項目は入力状態のホイール蓄積・意図を確定する。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/ホイールの距離倍率.rs
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	方向キーは押している間ずっと真になる	消した_ゲーム			
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	決定は押し始めたフレームだけ真になる	消した_ゲーム			
 blitz_app	crates/blitz_app/src/input/ゲーム操作のキーの確定tests.rs	同じフレームに押して離した決定も届く	消した_ゲーム			
@@ -173,18 +173,18 @@ blitz_app	crates/blitz_app/src/input/刻みと入力の確定の順序tests.rs	�
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	右ボタンを押しているあいだだけ提示画像の中のカーソルの位置を返す	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない	
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	左ボタンを押しても掴まない	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない	
 blitz_app	crates/blitz_app/src/input/掴み操作tests.rs	カーソルが一度も届いていなければ右ボタンを押しても掴まない	迷う		右ボタンだけが掴みになる約束を入力状態の私有のフィールドへ直接値を置いて確かめるが、約束は公開の振る舞いであり、通す入口が私有のため決めきれない	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押した瞬間の操作は最初の刻みだけへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押下が続く操作は全ての刻みへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	キャンセルも押した瞬間の操作として最初の刻みだけへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)	
-blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	ジャンプは最初の刻みだけへ配られ走るは全ての刻みへ配られる	移す_境界待ち	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力で、宣言した2つの境界の外。宣言の候補(app/frame/ゲームの刻み が呼ぶ)	
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押した瞬間の操作は最初の刻みだけへ配られる	移す_契約	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/契約/刻みごとの操作入力の配り.rs
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	押下が続く操作は全ての刻みへ配られる	移す_契約	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/契約/刻みごとの操作入力の配り.rs
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	キャンセルも押した瞬間の操作として最初の刻みだけへ配られる	移す_契約	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/契約/刻みごとの操作入力の配り.rs
+blitz_app	crates/blitz_app/src/input/操作入力の配りtests.rs	ジャンプは最初の刻みだけへ配られ走るは全ての刻みへ配られる	移す_契約	刻みごとの操作入力	契約。通している項目は刻みごとの操作入力。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/契約/刻みごとの操作入力の配り.rs
 blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	空の入力の指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)	
 blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	abcの指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)	
 blitz_app	crates/blitz_app/src/reports/xpbd並列方式の計測/指紋tests.rs	二塊にまたがる入力の指紋は既知の値である	移す_境界待ち	sha256::calc十六進の指紋	法則。通している項目はsha256::calc十六進の指紋で、宣言した2つの境界の外。宣言の候補(xpbd並列方式の計測の comparison が呼ぶ)	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	側面どうしの対応は写像から導いた組と一致する	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	向かい合うテクセルは2テクセル以内の角度に収まる	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	稜線は12本あり重複しない	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	隣接は対称である	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)	
-blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	天頂と天底の面も4本ずつ稜線を持つ	移す_境界待ち	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字で、宣言した2つの境界の外。宣言の候補(立方体画像の面境界の本体が呼ぶ)	
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	側面どうしの対応は写像から導いた組と一致する	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/立方体画像の稜線をはさむテクセルの対応.rs
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの対応tests.rs	向かい合うテクセルは2テクセル以内の角度に収まる	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/立方体画像の稜線をはさむテクセルの対応.rs
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	稜線は12本あり重複しない	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/立方体画像の稜線と隣接.rs
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	隣接は対称である	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/立方体画像の稜線と隣接.rs
+blitz_app	crates/blitz_app/src/reports/立方体画像の面境界/継ぎ目tests.rs	天頂と天底の面も4本ずつ稜線を持つ	移す_法則	辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字	法則。通している項目は辺の対::全ての辺・相手側の辺・辺の隣接面、最近傍のテクセル::辺の上で最も近い添字。N の決定 (b): 宣言した境界として移した。	crates/blitz_app/src/テストツール/法則/立方体画像の稜線と隣接.rs
 blitz_app	crates/blitz_app/src/smoke/plan.rs	平面板の計画は書き換えの適用を待つ描画機会から隔たりだけ後で判定する	消した_私有	現在フレームから平面板シーンの動作を導出する	スモークの計画の描画機会の番号の割り当てを今の表のとおりかで確かめるだけで、計画を組み替えるとテストも直すため	
 blitz_app	crates/blitz_app/src/smoke/uiだけの描画との交互の計画/uiだけの描画との交互の計画tests.rs	交互の区間より前はすべて通常の描画である	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が名指している	
 blitz_app	crates/blitz_app/src/smoke/uiだけの描画との交互の計画/uiだけの描画との交互の計画tests.rs	交互の区間は奇数の位置が通常の描画で偶数の位置が読み戻さないuiだけの描画である	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が名指している	
