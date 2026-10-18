@@ -136,12 +136,12 @@ blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細�
 blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/特徴の幾何tests.rs	面の四角形の外に落ちた足は内側と判定しない	消した_私有		私有の倍精度の幾何の算出口(calc頂点の位置・calc辺の始点の位置・calc辺の変位・calc面の中央の位置・calc面の外向きの単位向き・calc特徴の外向きの向き・面の上の点が内側にあるか・from検査済みの成分、いずれもpub(crate)かpub(super))を今の式のとおりかで確かめる。公開の当たりと掃引の試験が同じ幾何を通す	
 blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体に接する線分tests.rs	稜へ一点で触れて離れる線分は辺として当たる	移す_法則		稜に接する線分が辺として当たる性質	crates/blitz_collision/src/テストツール/法則/直方体に接する線分.rs
 blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体に接する線分tests.rs	境界の上を平行移動して稜から入る線分は辺として当たる	移す_法則		稜に接する線分が辺として当たる性質	crates/blitz_collision/src/テストツール/法則/直方体に接する線分.rs
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	面の内側へ向かう線分は面として当たる	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	角へ向かう線分は頂点として当たる	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	直方体を貫いた線分でも手前の面で答える	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	直方体へ届かない線分は当たらない	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	角の脇をかすめる線分は当たらない	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
-blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	始点が中に在る線分は時刻0と最も近い面で返る	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	面の内側へ向かう線分は面として当たる	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	角へ向かう線分は頂点として当たる	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	直方体を貫いた線分でも手前の面で答える	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	直方体へ届かない線分は当たらない	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	角の脇をかすめる線分は当たらない	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
+blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	始点が中に在る線分は時刻0と最も近い面で返る	移す_法則		R3: 法則（軸平行に置いた直方体への線分の当たり方を、割り切れる値で厳密に比べる）。公開の API（任意姿勢の直方体への詳細判定の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/軸平行の直方体への線分.rs
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	ゆとりの中の移動では木を1ノードも触らない	残す_公開		ゆとりの中と外の更新が返す結果	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	ゆとりを越える移動では葉を挿し直す	残す_公開		ゆとりの中と外の更新が返す結果	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	実体の端がゆとり付きの端にちょうど届いても木を触らず1刻み越えると挿し直す	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組んで移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引のゆとり.rs
@@ -225,7 +225,7 @@ blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃�
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃引の特徴tests.rs	峰へ落ちるカプセルは頂点の特徴で触れる	移す_法則		カプセルが地表の特徴に触れる解析解	crates/blitz_collision/src/テストツール/法則/高さ場へのカプセルの掃引の特徴.rs
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃引の特徴tests.rs	台地をまたぐ水平のカプセルは軸の内側と縁の辺で触れる	移す_法則		カプセルが地表の特徴に触れる解析解	crates/blitz_collision/src/テストツール/法則/高さ場へのカプセルの掃引の特徴.rs
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃引の特徴tests.rs	斜面へ斜めに進むカプセルは面の特徴で触れる	移す_法則		カプセルが地表の特徴に触れる解析解	crates/blitz_collision/src/テストツール/法則/高さ場へのカプセルの掃引の特徴.rs
-blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃引の終わりtests.rs	掃引の終わりでちょうど触れる接触を根の丸めで取り逃さない	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
+blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/掃引の終わりtests.rs	掃引の終わりでちょうど触れる接触を根の丸めで取り逃さない	移す_法則		R3: 法則（掃引の終わりでちょうど触れる接触を根の丸めで取り逃さない）。公開の API（crate::高さ場 の pub use）だけを通す。設計正本はこの試験を名指さず、改名の対応表は守る根拠にならない。	crates/blitz_collision/src/テストツール/法則/高さ場へのカプセルの掃引の終わり.rs
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs	上限ちょうどの掃引でも辺と軸の内側の係数と判別式は倍精度に収まる	残す_受入・反証		長さの上限.rs の冒頭が、上限ちょうどの入力で係数と判別式が倍精度に収まる算術の反証の置き場として名指す。私有の求解を呼ぶ	
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs	辺と軸の内側の判別式の上界は倍精度の最大値を大きく下回る	残す_受入・反証		長さの上限.rs の冒頭が、上限ちょうどの入力で係数と判別式が倍精度に収まる算術の反証の置き場として名指す。私有の求解を呼ぶ	
 blitz_collision	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs	上限ちょうどの掃引で辺と軸の内側の根は手で解いた値と一致する	残す_受入・反証		長さの上限.rs の冒頭が、上限ちょうどの入力で係数と判別式が倍精度に収まる算術の反証の置き場として名指す。私有の求解を呼ぶ	
