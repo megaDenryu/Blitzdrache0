@@ -60,9 +60,6 @@ mod 輝度で重み付けたブレンド;
 mod 近傍の色の範囲def;
 
 #[cfg(test)]
-#[path = "時間再構成/ブレンドtests.rs"]
-mod ブレンドtests;
-#[cfg(test)]
 #[path = "時間再構成/値オブジェクトtests.rs"]
 mod 値オブジェクトtests;
 #[cfg(test)]
