@@ -8,7 +8,7 @@ mod constants;
 use constants::{丸め定数, 初期ハッシュ};
 
 /// バイト列のSHA-256を小文字の十六進64桁で返す。
-pub(super) fn calc十六進の指紋(バイト列: &[u8]) -> String {
+pub(crate) fn calc十六進の指紋(バイト列: &[u8]) -> String {
     calc_sha256の語の列(バイト列).iter().map(|語| format!("{語:08x}")).collect()
 }
 

@@ -15,7 +15,7 @@ mod cpuの参照計算;
 #[path = "xpbd並列方式の計測/lines.rs"]
 mod lines;
 #[path = "xpbd並列方式の計測/sha256.rs"]
-mod sha256;
+pub(crate) mod sha256;
 #[path = "xpbd並列方式の計測/加速度の予定.rs"]
 mod 加速度の予定;
 #[path = "xpbd並列方式の計測/計測の題材def.rs"]
