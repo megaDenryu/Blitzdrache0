@@ -16,12 +16,15 @@ mod step;
 mod target;
 #[path = "reference/条件def.rs"]
 mod 条件def;
+#[path = "reference/速度減衰def.rs"]
+mod 速度減衰def;
 
 use blitz_math::{ワールド, 位置, 逆キログラム};
 
 pub use bending::曲げの違反の統計;
 pub use error::布の参照計算Error;
-pub use 条件def::{布の参照計算の条件, 布の参照計算の条件の生成Error};
+pub use 条件def::布の参照計算の条件;
+pub use 速度減衰def::{速度減衰, 速度減衰の生成Error};
 
 use super::布の彩色済み拘束def::布の彩色済み拘束;
 use crate::xpbd::{ラグランジュ乗数, 曲げのラグランジュ乗数, 距離拘束の一刻みの係数};
@@ -42,8 +45,14 @@ pub struct 布の参照計算 {
 
 impl 布の参照計算 {
     /// 刻み幅を受けて全拘束(距離と目標)の一刻みの係数を1度だけ導く(判断8の工程6)。初期の速度は0である。
+    /// 目標拘束のバッチの粒子添字が布の粒子数の範囲外なら型付きエラーを返す(バッチは利用者が渡した点の数でしか検査されていない)。
     pub fn try_new(拘束: &布の彩色済み拘束, 目標拘束: &目標拘束のバッチ, 条件: 布の参照計算の条件) -> Result<Self, 布の参照計算Error> {
         let グラフ = 拘束.拘束グラフ();
+        if let Some(範囲外) = 目標拘束.拘束一覧().iter().find(|拘束| 拘束.粒子.配列添字() >= グラフ.点の数()) {
+            return Err(布の参照計算Error::目標拘束の粒子添字が布の範囲外 {
+                添字: 範囲外.粒子, 粒子数: グラフ.点の数()
+            });
+        }
         let mut 係数一覧 = Vec::with_capacity(グラフ.拘束の数());
         for 拘束 in グラフ.拘束一覧() {
             係数一覧.push(拘束.引数.try_calc刻み幅で解く係数(条件.刻み幅())?);

@@ -7,8 +7,8 @@ const 粒子1件のバイト数: usize = 32;
 
 impl 布データ {
     pub fn to粒子バイト列(&self) -> Vec<u8> {
-        let mut バイト列 = Vec::with_capacity(self.粒子一覧.len() * 粒子1件のバイト数);
-        for 粒子 in &self.粒子一覧 {
+        let mut バイト列 = Vec::with_capacity(self.粒子一覧().len() * 粒子1件のバイト数);
+        for 粒子 in self.粒子一覧() {
             let 位置 = 粒子.ワールド位置();
             バイト列.extend_from_slice(&位置.x().値().to_le_bytes());
             バイト列.extend_from_slice(&位置.y().値().to_le_bytes());

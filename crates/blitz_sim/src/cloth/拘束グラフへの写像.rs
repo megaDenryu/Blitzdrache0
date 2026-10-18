@@ -12,12 +12,12 @@ use crate::拘束グラフ::{拘束グラフ, 拘束グラフの生成Error, 添
 impl 布データ {
     /// 粒子を点自由度へ、距離拘束を種類のコンプライアンスを持つ拘束へ写す。拘束の並びは布データの並びのままである。
     pub fn try_拘束グラフへ写す(&self, 物性: &布の物性) -> Result<拘束グラフ, 拘束グラフの生成Error> {
-        let mut 点一覧 = Vec::with_capacity(self.粒子一覧.len());
-        for 粒子 in &self.粒子一覧 {
+        let mut 点一覧 = Vec::with_capacity(self.粒子一覧().len());
+        for 粒子 in self.粒子一覧() {
             点一覧.push(点自由度の初期状態::new(粒子.ワールド位置(), 粒子.逆質量()));
         }
-        let mut 拘束一覧 = Vec::with_capacity(self.距離拘束一覧.len());
-        for 拘束 in &self.距離拘束一覧 {
+        let mut 拘束一覧 = Vec::with_capacity(self.距離拘束一覧().len());
+        for 拘束 in self.距離拘束一覧() {
             let 引数 = 距離拘束の引数::new(静止長::try_new(メートル::new(拘束.静止長))?, 物性.種類のコンプライアンス(拘束.種類));
             拘束一覧.push(添字付き距離拘束::try_new(点添字::new(拘束.粒子a添字), 点添字::new(拘束.粒子b添字), 引数)?);
         }
