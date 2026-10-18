@@ -1,0 +1,211 @@
+クレート	ファイル	関数名	区分	私有に頼る	理由
+blitz_appearance	crates/blitz_appearance/src/大気媒体tests.rs	三成分の消散係数が大気媒体の物理定数のまま運ばれる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/大気媒体tests.rs	吸収層の折れ線が上りと下りの2層として運ばれる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/大気媒体tests.rs	惑星の2つの半径が大気媒体の物理定数のまま運ばれる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/大気媒体tests.rs	指数分布の減衰率が尺度高度の逆数の符号を反転した値になる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/大気媒体tests.rs	散乱係数と位相の偏りと地表の反射率が大気媒体の物理定数のまま運ばれる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests.rs	別の天空の見え方で手順を閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests.rs	地形の世界は確定した鍵で次の描画の遠方環境を焼き直さない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests.rs	空の無い世界は何も焼かず確定しても記録を変えない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	一描画ずつ始めて閉じる直列の手順は止まらない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	後から手順を始めた後に先の手順で時刻を書き換えると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	後から手順を始めた後に先の手順で焼き上げ入力を組むと停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	後から手順を始めた後に先の手順で見え方を集めると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	後から手順を始めた後に先の手順を提示して閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/後から始めた手順との取り違えtests.rs	後から手順を始めた後に先の手順を見送って閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	別の天空の見え方で太陽天頂区間の上書きを書き換えると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	別の天空の見え方で時刻を書き換えると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	別の天空の見え方で焼き上げ入力を組むと停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	別の天空の見え方で見え方を集めると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	空の無い世界で別の天空の見え方で手順を閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	空の無い世界の見送りでも別の天空の見え方で手順を閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/天空の生成から確定までtests/手順の天空の取り違えtests.rs	見送りでも別の天空の見え方で手順を閉じると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/大気更新判定tests.rs	何も動かないフレームは前の結果を使う	迷う		大気更新判定(pub(crate) の型)で焼き直しの分類を確かめる。この分類は公開の試験が確かめておらず、焼き直しの規則そのものの試験であるため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/大気更新判定tests.rs	太陽の高度が変わったフレームはスカイビューだけを焼き直す	迷う		大気更新判定(pub(crate) の型)で焼き直しの分類を確かめる。この分類は公開の試験が確かめておらず、焼き直しの規則そのものの試験であるため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	何も焼かない組の判断は判定の後でも確定できる	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	別の判定が出した同じ番号の判断を確定すると停止する	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	古いフレームの判断を新しい判定の後に確定すると停止する	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs	最後の判定の判断は確定できる	消した_私有		焼き上げの判定::new・焼き上げ入力を組む・確定する(いずれも pub(crate))と 焼き上げ入力の組::into確定を待つ判断・何も焼かない(pub(crate))を呼び判断の世代の照合を確かめる。世代の持ち方を直すと試験も直す必要があり、公開側は 天空の生成から確定までtests の手順の取り違えの試験が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	大気は見送ったフレームの鍵を確定しない	迷う		大気更新判定(pub(crate))を呼ぶ。見送りで鍵を確定しない振る舞いを公開の試験が大気については確かめていないため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	焼かないと答えたフレームの確定は鍵を動かさない	迷う		遠方環境更新判定(pub(crate) の new・判定する・確定する)を呼ぶ。確定後に鍵が変わったとき焼き直すことは公開の試験が確かめていないため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/焼き直しの確定tests.rs	遠方環境は見送ったフレームの鍵を確定しない	消した_私有		遠方環境更新判定::new・判定する・確定する(いずれも pub(crate))を呼ぶ。同じ振る舞いは公開の 天空の生成から確定までtests::地形の世界は確定した鍵で次の描画の遠方環境を焼き直さない が見送りと提示の並びで確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空中遠近更新判定tests.rs	太陽の高度が同じで方位が変わったフレームはボリュームを焼き直す	迷う		空中遠近更新判定(pub(crate))を呼ぶ。鍵が太陽の方位を落とす欠陥を落とす試験であり、公開の試験は方位の変化を確かめていないため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空中遠近更新判定tests.rs	見送ったフレームの鍵は確定しない	消した_私有		空中遠近更新判定(pub(crate) の型)の判定する・確定する を呼ぶ。同じ振る舞いは公開の 視点ごとの空中遠近の確定tests::見送った描画の鍵は確定せず提示した描画の鍵だけを確定する が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空中遠近更新判定tests.rs	視点ごとの判定は別の視点の鍵に左右されない	消した_私有		空中遠近更新判定(pub(crate) の型)の判定する・確定する を呼ぶ。同じ振る舞いは公開の 視点ごとの空中遠近の確定tests::二つの視点はそれぞれの履歴で鍵を確定する が確かめている
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs	地形の世界の空入力と再現条件の有無は空を描くかと一致する	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が試験のファイルのパス crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs を名指している(天空の見え方の構成の空入力と再現条件が pub(crate) であり、消すなら設計の文書の側を先に直す必要がある)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs	太陽円盤を消した方式の空入力と再現条件の有無は空を描くかと一致する	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が試験のファイルのパス crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs を名指している(天空の見え方の構成の空入力と再現条件が pub(crate) であり、消すなら設計の文書の側を先に直す必要がある)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs	空の描画を外した方式の空入力と再現条件の有無は空を描くかと一致する	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が試験のファイルのパス crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs を名指している(天空の見え方の構成の空入力と再現条件が pub(crate) であり、消すなら設計の文書の側を先に直す必要がある)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs	空の無い世界の空入力と再現条件の有無は空を描くかと一致する	残す_受入・反証		_doc/設計/ネイティブ版エディター基盤.md が試験のファイルのパス crates/blitz_appearance/src/時間帯と大気/空入力と再現条件tests.rs を名指している(天空の見え方の構成の空入力と再現条件が pub(crate) であり、消すなら設計の文書の側を先に直す必要がある)
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離tests.rs	最遠距離はカメラの遠クリップに一致する	残す_受入・反証		ファイル冒頭の注釈が逆向き深度の規約の反証であると書いている。視錐台の向きと最遠距離(pub(super) の型とそのフィールド)を呼ぶため、私有の中身の試験にも当たる
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離tests.rs	視錐台の中央の向きはカメラの前を向く	残す_受入・反証		ファイル冒頭の注釈が逆向き深度の規約の反証であると書いている。視錐台の向きと最遠距離(pub(super) の型とそのフィールド)を呼ぶため、私有の中身の試験にも当たる
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/遠方環境更新判定tests.rs	依存値を1つ変えると焼き直す	迷う		遠方環境更新判定の new・判定する・確定する(pub(crate))を呼ぶ。公開の入口 calc毎回提示した鍵の列の指示 を通せば同じ規則を観測できる形に直せるが、今の試験は pub(crate) を通している
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/遠方環境更新判定tests.rs	初回は焼き同じ鍵では焼かない	迷う		遠方環境更新判定の new・判定する・確定する(pub(crate))を呼ぶ。公開の入口 calc毎回提示した鍵の列の指示 を通せば同じ規則を観測できる形に直せるが、今の試験は pub(crate) を通している
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/遠方環境更新判定tests.rs	太陽の方位だけの変化では焼かない	迷う		遠方環境更新判定の new・判定する・確定する(pub(crate))を呼ぶ。公開の入口 calc毎回提示した鍵の列の指示 を通せば同じ規則を観測できる形に直せるが、今の試験は pub(crate) を通している
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/間引きの確定tests.rs	見送ったフレームだけで変わった区間は変化に数えない	迷う		遠方環境の間引き(pub(crate))の確定する・記録を呼ぶ。区間が変わった回数の数え方は公開の試験が確かめていないため消さない
+blitz_appearance	crates/blitz_appearance/src/時間帯と大気/間引きの確定tests.rs	見送ったフレームで変わった区間は次の到達で1度だけ数える	迷う		遠方環境の間引き(pub(crate))の確定する・記録を呼ぶ。区間が変わった回数の数え方は公開の試験が確かめていないため消さない
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/世界級の遠景の有無def.rs	世界級の遠景があるときだけ既存の明示境界の割り当てを選ぶ	消した_私有		世界級の遠景の有無::距離区分の割り当ての上書きを選ぶ(pub(super))がどの割り当てを返すかを確かめる。天空の見え方が内部で呼ぶ選択であり、選び方を直すと試験も直す必要がある
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/視点を受けて焼き上げ入力を組んだ描画の手順def/先頭の視点の入力からフレームを組む口tests.rs	どの組の先頭の視点でも型引数を書かずにフレームの描画入力を組める	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/視点を受けて焼き上げ入力を組んだ描画の手順def/先頭の視点の組tests.rs	先頭の視点が完全な描き方の透視投影なら空中遠近の入力を作る	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/視点を受けて焼き上げ入力を組んだ描画の手順def/先頭の視点の組tests.rs	先頭の視点が簡単な描き方の平行投影なら共有の焼き上げは組むが空中遠近の入力は作らない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/視点を受けて焼き上げ入力を組んだ描画の手順def/先頭の視点の組tests.rs	先頭の視点が簡単な描き方の透視投影なら共有の焼き上げは組むが空中遠近の入力は作らない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/視点を受けて焼き上げ入力を組んだ描画の手順def/先頭の視点の組tests.rs	平行投影の先頭の視点で始めた次の描画も視野を写し空中遠近の入力を作らない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/追加の視点を受けた描画の手順def/空を描かない視点tests.rs	先頭の視点が空を描かないとき共有の焼き上げは組むが空中遠近の入力と鍵は作らない	消した_私有		描き直して提示した描画の視点::空中遠近の鍵(pub(crate))を読んで内部の受け渡しを確かめる。入力の有無は 先頭の視点の組tests と同じ追加の視点の試験(公開)が確かめている
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/追加の視点を受けた描画の手順def/空を描かない視点tests.rs	追加の視点のうち空を描かない視点だけが空中遠近の入力を持たない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式tests.rs	空ありの宣言では太陽円盤の放射輝度だけが0になる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式tests.rs	空なしの宣言はそのまま返る	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	ヒストグラム自動の世界は時刻の補正段を掛けない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	時刻の補正段が無い世界は基準の倍率のまま	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	時刻別固定の世界は時刻の補正段を掛ける	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	最大の有限倍率へ2段を掛けると型付きの失敗になる	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	通常の倍率へ補正段0を掛けても値が変わらない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	露出倍率は正の有限値だけを受ける	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率tests.rs	露出倍率は補正段を2の冪として掛ける	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の方式の組の完成tests.rs	上書きを当てずに確かめ直した既定値は元の既定値と等しい	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の方式の組の完成tests.rs	局所可視性補正を残して深度プリパスを外した方式は組にできない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の方式の組の完成tests.rs	履歴混合を残してポスト処理を外した方式は組にできない	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/見え方の方式の組の完成tests.rs	時間再構成を外してからポスト処理を外した方式は組になり使わない側の描画設定を作る	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests.rs	二つの視点はそれぞれの履歴で鍵を確定する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests.rs	見送った描画の鍵は確定せず提示した描画の鍵だけを確定する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests/描き直さなかった視点tests.rs	描き直さなかった先頭の視点は鍵を確定せず次の描画で焼き直す	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests/描き直さなかった視点tests.rs	描き直さなかった追加の視点は鍵を確定せず次の描画で焼き直す	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests/描き直さなかった視点tests.rs	残しておいた絵を使った先頭の視点でも共有の焼き上げは提示で確定する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests/描き直さなかった視点tests.rs	見送ったフレームで描き直したという結末を受けると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点ごとの空中遠近の確定tests/描き直さなかった視点tests.rs	見送ったフレームで残しておいた絵を使ったという結末を受けると停止する	残す_公開		
+blitz_appearance	crates/blitz_appearance/src/視点の配線/カメラ大域位置の組み立てtests.rs	カメラ大域位置へ三軸の同じずらし量を足す	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/tree_scale_tests.rs	冠は幹の頂の高さへ最上節と同じ倍率で載る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/tree_scale_tests.rs	幹の節の高さは細くなった丈の累和になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/tree_scale_tests.rs	幹は節ごとに接合が導いた比で細くなる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/tree_scale_tests.rs	枝と葉房は付いた先と同じ倍率になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/展開tests.rs	積層の鎖は正解表と同じ配置を出す	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	まだ置かれていない親を指す手順を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	カタログに無い部品を指す手順を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	候補が空の壁面の指定を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	部品に無い接合点を指す手順を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	一本の木は幹と枝と葉房と冠になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	同じ規則からの2回の展開は文字列まで完全に一致する	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	枝の本数は幹の節数を超えない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	生やさない候補だけなら幹と冠だけになる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	種を変えると枝の姿勢が変わる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	葉房は枝の先と冠にだけ付く	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/積み重ねtests.rs	階は飾りでなく直前の階の上へ乗る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	候補のどの選択肢も選ばれうる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	同じ種からは同じ配置表が出る	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	壁面の数が変わると選択の並びが変わる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	種を変えると配置列が変わる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	同じ種の並びからは同じ集約が出る	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	部品の種類数は件数に依らない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	配置の総数だけが件数とともに増える	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	二段に積んだ格子が規則と同じ配置表になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	同じ格子からは同じ配置表が出る	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	壁三種を入れた一升目が規則と同じ配置表になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	床と屋根を持つ一升目が規則と同じ配置表になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	床と屋根を持つ二段の格子が規則と同じ配置表になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	横に二ベイ継いだ格子が規則と同じ配置表になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の屋根tests.rs	一間四方の家の屋根が階高の高さへ載る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の屋根tests.rs	上面の三択のどの選択肢も選ばれうる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の屋根tests.rs	二段の家の屋根が階高の二段ぶんの高さへ載る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の屋根tests.rs	候補が空の継ぎ足しの指定を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の屋根tests.rs	屋根を載せた先へは何も継がない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の床tests.rs	一間四方の家の床が土台の梁の上面の高さへ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の床tests.rs	二段の家の床が階ごとに一枚ずつ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の床tests.rs	床を宣言しない規則では床が一枚も置かれない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	候補が空のはめ口の指定を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	候補のどの選択肢も選ばれうる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	入れない選択肢だけの候補では骨格だけが置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	同じ種からは同じ配置表が出る	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	必ず入れる面を持つ規則では部品の種類数が種に依らない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	必ず入れる面を持つ規則でも候補を持つ面は種で変わる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の連なりtests.rs	上の階の壁が下の階の真上へ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の連なりtests.rs	上へ積んだ骨格が階高の高さへ載る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の連なりtests.rs	横へ継いだ骨格がベイの間隔だけ進む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の連なりtests.rs	継いだ面には壁が入らない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の配置tests.rs	四面の壁が四分の一回転ずつ違う向きへ立つ	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の配置tests.rs	四面の壁が骨格の各面へ食い込んで置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の配置tests.rs	壁の倍率は一になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の配置tests.rs	壁は天頂軸まわりだけに回る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/壁の外面の飾りtests.rs	候補が空の飾りの指定を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/壁の外面の飾りtests.rs	出窓が背面の壁の外面へ回して置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/壁の外面の飾りtests.rs	壁の入らない面へ飾りは付かない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/壁の外面の飾りtests.rs	飾りの候補のどちらの選択肢も選ばれうる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/煙突tests.rs	煙突の二段目が一段目の上面の高さへ載る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/煙突tests.rs	積み足すものが空なら煙突は一段で終わる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	上面の接合面の姿勢は横軸をx軸に沿わせる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	文字列は種別と往復する	移す_往復		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	未知の文字列は文字列を添えた型付きエラーになる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	直交していない向きと上方向を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	空の接合点名を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合点tests.rs	零や負の接合面の寸法を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	ベイの継ぎ口は壁の対のどちらとも噛み合わない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	噛み合う相手の一覧は互いに相手を含む	移す_法則		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	噛み合う相手を1つも持たない種別は無い	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	壁の外枠は壁面の対のどちらとも噛み合わない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	屋根面と壁面は互いに噛み合わない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	枝の根元は幹頂部と枝の生え口と頂芽の3つへ付く	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の対応表tests.rs	自分自身と噛み合うのはベイの継ぎ口だけである	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の様式tests.rs	噛み合う2つの種別は同じ様式で役割が逆である	移す_法則		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の様式tests.rs	壁のはめ口と壁の外枠は一致である	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の様式tests.rs	屋根面の対は壁面の対と同じ様式である	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/joint/接合種別の様式tests.rs	様式がまだ決まっていないのは屋根の2種別と扉の2種別だけである	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/derived_scale_tests.rs	倍率を掛けた親の実寸と宣言値のままの子の実寸はそろわない	迷う		接合面の実寸::try_from接合点と倍率・check実寸がそろうこと(pub(super))を呼ぶが、_doc/設計/部品カタログと接合点.md の節「単体試験で固定したもの」が同じ内容を挙げており、消すと正本の一覧が偽になる(関数名は挙げていない)
+blitz_assembly	crates/blitz_assembly/src/mating/derived_scale_tests.rs	円どうしの一致は直径の比で噛み合う	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/derived_scale_tests.rs	幹の連鎖は段ごとに倍率を掛け合わせる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/derived_scale_tests.rs	幹の頂部へ幹の基部を継ぐと倍率が接合面の比になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/derived_scale_tests.rs	細くなった枝の先の葉房は枝と同じ倍率になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/出窓の配置tests.rs	出窓が背面の壁の外面へ回して置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/出窓の配置tests.rs	出窓の倍率が壁の倍率を引き継ぐ	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/回転した根tests.rs	四分の一回した根では子が横へ出る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/回転した根tests.rs	回さない根では子が壁の正面へ出る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/回転した根tests.rs	回した根では子の姿勢にも回転が乗る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/床の配置tests.rs	一階の床が土台の梁の上面の高さへ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/床の配置tests.rs	二階の床が階高と床のはめ口の高さの和へ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/床の配置tests.rs	床の倍率が三軸とも一になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/床の配置tests.rs	床の対は積層の対のどちらとも噛み合わない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合tests.rs	取付は面上の位置で子をずらす	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合tests.rs	積層の鎖は高さを累和で積み上げる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合tests.rs	積層は正解表と同じ配置を出す	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	一致の様式で一様でない親の倍率を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	一致の様式で中心以外の面上の位置を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	一致の様式で縦にずらした面上の位置を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	一致の様式で縦横の比が食い違う子を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	円の接合面が楕円になる親の倍率を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	噛み合わない種別の組を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	形の違う接合面の組を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/接合の棄却tests.rs	様式が未定の種別を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	一致の様式でも法線方向のずらしが子を動かす	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	寄せないと子は面の上に来る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	正のずらしで浮いた子は接触の検査に落ちる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	正のずらしは子を親から離す	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	負のずらしは子を親の内側へ食い込ませる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	非有限のずらしを拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/法線方向のずらしtests.rs	食い込ませる量から作ると負のずらしになる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/煙突の配置tests.rs	一段目の煙突が右面の壁の外面へ回して置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/煙突の配置tests.rs	二段目の煙突が一段目の上面の高さへ積まれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/煙突の配置tests.rs	差込面の高さが取付面と等しければ収まり超えれば落ちる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/mating/煙突の配置tests.rs	煙突二段の倍率が三軸とも一になる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/向き付きの直方体tests.rs	中心は倍率と回転と平行移動をこの順に受ける	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/向き付きの直方体tests.rs	負の倍率は長さを変えず箱を裏返すだけである	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/向き付きの直方体tests.rs	軸ごとの半分の長さは部品ローカルの軸に沿って倍率を受ける	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/向き付きの直方体tests.rs	軸を入れ替えるだけの回転では外接する軸平行の箱と一致する	移す_法則		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	同じ名前の接合点を持つ部品定義を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	同じ部品idを2件積むことを積んだ時点で拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	員数の一覧は0件の種別も落とさない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	対の相手が揃っていればカタログが組み上がる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	対の相手が無い接合点を全件集めて拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/part/部品tests.rs	様式が未定の種別は対の相手の不足に数えない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/grid_recipe_tests.rs	同じ格子と同じ部品の識別子からは同じ手順が出る	移す_決定性		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/grid_recipe_tests.rs	最小の初期格子が組み立て手順へ写る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/grid_recipe_tests.rs	根の既定は最初に置いた升目である	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/grid_recipe_tests.rs	横に継いだ格子は継ぎの指示を1件だけ持つ	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ornament_recipe_tests.rs	一段の煙突は積み足す段を持たない	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ornament_recipe_tests.rs	出窓は壁の外面へ一件だけ置かれる	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ornament_recipe_tests.rs	煙突の段数だけ飾りの指示が増える	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	升目が1つも無い格子を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	同じ座標へ升目を二重に置くのを拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	根から到達できない升目を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	根に指した升目が格子に無いのを拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	真上に升目がある升目へ屋根を載せるのを拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	真下に升目の無い階を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/ベイ格子の棄却tests.rs	隣の升目がある側面へ壁を入れるのを拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/値の棄却tests.rs	同じ役割へ二度預けると後の識別子が残る	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/値の棄却tests.rs	段数が零の煙突を拒む	残す_公開		
+blitz_assembly	crates/blitz_assembly/src/ベイ格子def/値の棄却tests.rs	部品の識別子の定まらない役割があれば閉じずに拒む	残す_公開		
