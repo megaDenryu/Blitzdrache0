@@ -68,19 +68,19 @@ C1 と C2 は互いに触るファイルが重ならないので並列に進め�
 
 | 単位 | 受け持つもの | 法則と契約のテスト | 段階Aのモデル | 状態 |
 |---|---|---|---|---|
-| B1 | blitz_math | 44件 | Codex(gpt-6.1-sol・high)→Opus 5.5・medium | 段階A 完了(977ce5282。法則44件→65件。2つの法則をつないだテストを分けて22件増えた)。計測中 |
-| B2 | blitz_editor | 50件 | Sonnet 5.5・medium | 段階A・段階B 完了。検収(回帰テスト・総合・命名)の指摘を直し中(Sonnet 5.5) |
-| B3 | blitz_collision の法則の前半 | 約90件 | Opus 5.5・medium | 段階A 実行中 |
-| B4 | blitz_collision の法則の後半 | 約90件 | Codex(gpt-6.1-sol・high)→Sonnet 5.5・medium | Codex が書き始める前に利用の上限で止まり、Sonnet 5.5 で段階A 実行中 |
-| B5 | blitz_engine の法則の前半 | 約65件 | Opus 5.5・medium | 段階A 実行中 |
-| B6 | blitz_engine の法則の後半と契約 | 約78件 | Sonnet 5.5・medium | 段階A 完了(1cb9f0ff5。法則58件→53件・契約22件→20件)。B5 を待って計測 |
-| B7 | blitz_asset_compiler・blitz_chunk_editing_core | 103件 | Opus 5.5・medium | 段階A 実行中 |
-| B8 | blitz_chunk_editing_view・blitz_app | 111件 | Sonnet 5.5・medium | 段階A 実行中 |
-| B9 | blitz_render の法則の前半 | 約84件 | Opus 5.5・medium | 段階A 実行中 |
-| B10 | blitz_render の法則の後半 | 約84件 | Sonnet 5.5・medium | 段階A 実行中 |
-| B11 | blitz_render の契約と、往復の許容差 | 83件 | Opus 5.5・medium | 段階A 実行中 |
-| B12 | blitz_sim・blitz_terrain_bake・blitz_assembly | 41件 | Codex→Sonnet 5.5・medium | Codex は利用の上限で始められず、Sonnet 5.5 で段階A 実行中 |
-| B13 | blitz_editor_core・blitz_editor_view・editor_server・blitz_file・blitz_ecs・blitz_scene_conversion・blitz_display・xtask | 約108件 | Sonnet 5.5・medium | 段階A 完了(6180d5657)。検証が通った。段階B(足場テストを消し、残った表を直す)を B2 の直しと同じ兵士が実行中 |
+| B1 | blitz_math | 44件 | Codex→Opus 5.5(段階A)・Sonnet 5.5(段階B) | 段階A・B 完了(法則44件→65件)。検証が通った。検収(総合・回帰テスト)の待ち。命名の検収の指摘11件を直す予定 |
+| B2 | blitz_editor | 50件 | Sonnet 5.5(段階A・B・直し1回目)→Opus 5.5(直し2回目) | 段階A・B 完了(契約30件→23件)。検収で2回差し戻し(1回目: 共有の定数・非数・名前。2回目: 許容差15件のうち8件が本番の式を読まない見積もり)。2回目の直しを Opus 5.5 が実行中 |
+| B3 | blitz_collision の法則の前半 | 82件 | Opus 5.5(段階A)・Sonnet 5.5(段階B) | 段階A 完了(82件→59件)。段階B(B4 と同じ兵士)が値を入れ中 |
+| B4 | blitz_collision の法則の後半 | 98件 | Codex→Sonnet 5.5(段階A)・Sonnet 5.5(段階B) | 段階A 完了(98件→92件)。段階B が値を入れ中 |
+| B5 | blitz_engine の法則の前半 | 63件 | Opus 5.5(段階A)・Sonnet 5.5(段階B) | 段階A 完了(63件→65件)。段階B(B6 と同じ兵士)がコンパイルの誤り4件を直し、値を入れ中 |
+| B6 | blitz_engine の法則の後半と契約 | 80件 | Sonnet 5.5(段階A・B) | 段階A 完了(法則58件→53件・契約22件→20件)。段階B が値を入れ中 |
+| B7 | blitz_asset_compiler・blitz_chunk_editing_core | 103件 | Opus 5.5(段階A)・Sonnet 5.5(段階B) | 段階A 完了(103件→105件)。段階B が値を入れ中 |
+| B8 | blitz_chunk_editing_view・blitz_app | 111件 | Sonnet 5.5(段階A・B) | 段階A・B 完了。検証が通った。検収の待ち |
+| B9 | blitz_render の法則の前半 | 79件 | Opus 5.5(段階A) | 段階A 完了(79件→78件)。計測中 |
+| B10 | blitz_render の法則の後半 | 約84件 | Sonnet 5.5(段階A) | 段階A 完了。計測中 |
+| B11 | blitz_render の契約と、往復の許容差 | 83件 | Opus 5.5(段階A) | 段階A 完了(契約83件→69件)。計測中 |
+| B12 | blitz_sim・blitz_terrain_bake・blitz_assembly | 41件 | Codex→Sonnet 5.5(段階A・B) | 段階A・B 完了。検証が通った。検収(総合・回帰テスト)の待ち。命名の検収の指摘を直す予定 |
+| B13 | blitz_editor_core・blitz_editor_view・editor_server・blitz_file・blitz_ecs・blitz_scene_conversion・blitz_display・xtask | 約108件 | Sonnet 5.5(段階A・B)→Opus 5.5(直し) | 段階A・B 完了。検証が通った。検収の指摘(名前・2件の分け・契約の鮮度の unwrap など)を B2 の2回目の直しと同じ兵士が実行中 |
 
 B1 から B13 は互いに触るファイルが重ならないので、どの組も並列にできる。
 
