@@ -126,11 +126,11 @@ B1 から B13 は互いに触るファイルが重ならないので、どの組
 | D3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology。`blitz_sim_XPBDと布.md`) | 同上 | Sonnet 5.5 | 検証待ち(75件→0件。直し b65255f89。`テストツール.rs` の宣言に2行を足した。計測の値は段階Bで入れる) |
 | D4a | blitz_engine の描画の準備(`blitz_engine_描画の準備.md` の節4の範囲) | 337件を2つで分ける | Sonnet 5.5 | 検証待ち(151件→0件。直し 287643407) |
 | D4b | blitz_engine の世界(`blitz_engine_世界.md` の節4の範囲) | 同上 | Opus 5.5 | 検証待ち(186件→1件。直しは Codex が利用の上限で途中で止まり、Sonnet が b59bc7bc1 で仕上げた) |
-| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 検証待ち(112件→10件。直し 107977206。f34eac1e1 の軽い検証で通った) |
+| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 検証待ち(112件→5件。直し 107977206。後始末のテスト5件はもう1人の大佐が仕様のテストへ直した) |
 | F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 直し済み・検証待ち(37194d065。narrowing の2つを私有へ戻し宣言の行を消した) |
 | T | 根拠の無い判定の閾値(blitz_render の粗さ0の倍率の下限 0.5、法線の再構成の 0.99 と 0.1、blitz_engine の画素内ずらしの重心 0.1)と、中の倍精度の計算を映した測った値の4倍の許容差と、単精度と倍精度が混ざる境界の許容差 | なし | Opus 5.5 | 直し済み・検証待ち(cc928e4d1) |
 | E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 検証待ち(3d2526c45・ded64d088) |
-| E2 | D と F の後に残った「試験」の語を、D の5つのクレートでクレートごとに直す | なし | 未定(リネーム員) | 待ち(段階Bともう1人の大佐の R2 の後に、D の5つのクレートの「試験」と `fromテストの〜` を直す) |
+| E2 | D と F の後に残った「試験」の語を、D の5つのクレートでクレートごとに直す | なし | 未定(リネーム員) | 完了(384f6b0a6・e6419aaa4。D の5つのクレートと xtask に「試験」と `fromテストの〜` は残っていない) |
 
 D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つファイルがほぼ重ならないので並列にできる。T は D4a と blitz_engine の `テストツール/` の同じファイルを触ることがあり、書く直前に読み直す。E2 は D と F の全部の後である。
 
@@ -162,3 +162,5 @@ D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つフ
 2026-10-19 4時11分: 使用率の枠が戻ったので、G3・G4・G5・G7・G8・G9b を起動し、G1 と G6 の検収(総合・命名・回帰テスト)を始めた。G2 と G9a は、Codex が使えるようになる4時50分から Codex の兵士にする。オーナーの「兵士は Codex と Sonnet 5.5 を交互にする」に近づけるためである。
 
 2026-10-19 5時半: D の全部の単位の仕分けと検収の直しが終わった。計測の値を入れる段階B(blitz_sim と blitz_math)が動いている。統合員への頼みは `仕分けの実行/統合の頼み.md` に集めてある。全体の検証は、もう1人の大佐の R2 と段階Bと E2 の後に回す。
+
+2026-10-19 6時: 全部の単位の仕分け・検収の直し・段階B(計測の値)・E2 が終わり、統合員が台帳と整形を直した。全体の途中の検証は、もう1人の大佐の blitz_asset_compiler の1件(`テクスチャの格納/縮小段の画素.rs:58` の E0308)で止まっている。その直しの後に、指定なしの `cargo xtask verify` と `cargo xtask smoke` をもう一度回す。この任務が残す足場テストは無い。回帰テストの名前の一覧は `仕分けの実行/回帰テストの名前の一覧.md`、統合員への頼みは `仕分けの実行/統合の頼み.md` にある。
