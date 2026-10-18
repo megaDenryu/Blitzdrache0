@@ -38,7 +38,7 @@ fn calc中心(位置源: プレイヤー位置源, 既定の取り方: ストリ
     let 決定 = 位置決定を構築する(位置源, 既定の取り方);
     match 決定.try_calc位置(
         0,
-        &カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("試験の固定のピッチの範囲は空でない: {理由}"))),
+        &カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("テストの固定のピッチの範囲は空でない: {理由}"))),
         Some(プレイヤーの大域位置()),
     ) {
         Ok(位置) => 位置,
@@ -48,7 +48,7 @@ fn calc中心(位置源: プレイヤー位置源, 既定の取り方: ストリ
 
 fn カメラの視点の大域位置() -> 大域ワールド位置 {
     大域ワールド位置::from局所ワールド位置(
-        カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("試験の固定のピッチの範囲は空でない: {理由}"))).視点ワールド位置(),
+        カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("テストの固定のピッチの範囲は空でない: {理由}"))).視点ワールド位置(),
     )
 }
 
@@ -81,7 +81,7 @@ fn ゲームが位置を供給しなければ型付きエラーになる() {
         決定
             .try_calc位置(
                 0,
-                &カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("試験の固定のピッチの範囲は空でない: {理由}"))),
+                &カメラ::new(blitz_engine::ピッチの範囲::try_new(blitz_math::ラジアン::度から(-80.0)..=blitz_math::ラジアン::度から(80.0)).unwrap_or_else(|理由| panic!("テストの固定のピッチの範囲は空でない: {理由}"))),
                 None
             )
             .is_err()
