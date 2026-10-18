@@ -21,7 +21,7 @@ const 畳む口: 限定する口 = 限定する口 {
     文字列: concat!("境界用に", "畳んだ位置"),
     許可するファイル一覧: &[
         "crates/blitz_math/src/frame/two_tier_position.rs",
-        "crates/blitz_math/src/frame/two_tier_position_tests.rs",
+        "crates/blitz_math/src/テストツール/往復/二段の位置と位置.rs",
         "crates/blitz_sim/src/剛体の状態と作用/placement.rs",
         "crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs",
         "crates/blitz_sim/src/gpuレイアウト/rigid/前の状態のバイト列.rs",
@@ -33,7 +33,8 @@ const 読み口: 限定する口 = 限定する口 {
     文字列: concat!("基準原点を選ぶ", "ための粗い位置"),
     許可するファイル一覧: &[
         "crates/blitz_math/src/frame/two_tier_position_algebra.rs",
-        "crates/blitz_math/src/frame/two_tier_position_tests.rs",
+        "crates/blitz_math/src/テストツール/仕様/二段の位置の生成と繰り上げ.rs",
+        "crates/blitz_math/src/テストツール/往復/二段の位置と位置.rs",
         "crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs",
         "crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/",
     ],
