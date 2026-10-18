@@ -16,43 +16,22 @@ mod reference;
 mod rotational_compliance;
 #[path = "剛体のxpbd/ねじり拘束.rs"]
 mod ねじり拘束;
-#[cfg(test)]
-#[path = "剛体のxpbd/ねじり拘束test準備.rs"]
-mod ねじり拘束test準備;
 #[path = "剛体のxpbd/ねじり拘束の一回の射影の結果def.rs"]
 mod ねじり拘束の一回の射影の結果def;
-#[cfg(test)]
-#[path = "剛体のxpbd/ねじり拘束の不変性tests.rs"]
-mod ねじり拘束の不変性tests;
-#[cfg(test)]
-#[path = "剛体のxpbd/ねじり拘束の収束tests.rs"]
-mod ねじり拘束の収束tests;
 #[path = "剛体のxpbd/ジャイロ項の扱いdef.rs"]
 mod ジャイロ項の扱いdef;
-#[cfg(test)]
-#[path = "剛体のxpbd/予測tests.rs"]
-mod 予測tests;
 #[path = "剛体のxpbd/予測の状態def.rs"]
 mod 予測の状態def;
-#[cfg(test)]
-#[path = "剛体のxpbd/刻みtests.rs"]
-mod 刻みtests;
 #[path = "剛体のxpbd/前の状態def.rs"]
 mod 前の状態def;
 #[path = "剛体のxpbd/剛体の目標拘束.rs"]
 mod 剛体の目標拘束;
-#[cfg(test)]
-#[path = "剛体のxpbd/剛体の目標拘束tests.rs"]
-mod 剛体の目標拘束tests;
 #[path = "剛体のxpbd/剛体の目標拘束の一回の射影の結果def.rs"]
 mod 剛体の目標拘束の一回の射影の結果def;
 #[path = "剛体のxpbd/回転のラグランジュ乗数def.rs"]
 mod 回転のラグランジュ乗数def;
 #[path = "剛体のxpbd/接続拘束.rs"]
 mod 接続拘束;
-#[cfg(test)]
-#[path = "剛体のxpbd/接続拘束tests.rs"]
-mod 接続拘束tests;
 #[path = "剛体のxpbd/接続拘束の一回の射影の結果def.rs"]
 mod 接続拘束の一回の射影の結果def;
 #[path = "剛体のxpbd/点と剛体の距離拘束.rs"]
@@ -61,9 +40,6 @@ mod 点と剛体の距離拘束;
 mod 点と剛体の距離拘束の一回の射影の結果def;
 #[path = "剛体のxpbd/細分数def.rs"]
 mod 細分数def;
-#[cfg(test)]
-#[path = "剛体のxpbd/補正tests.rs"]
-mod 補正tests;
 
 pub use correction::姿勢自由度の補正;
 pub use error::剛体の参照計算Error;

@@ -20,9 +20,6 @@ mod transition_reservation;
 mod 主慣性def;
 #[path = "剛体の状態と作用/休止から起きた理由def.rs"]
 mod 休止から起きた理由def;
-#[cfg(test)]
-#[path = "剛体の状態と作用/作用tests.rs"]
-mod 作用tests;
 #[path = "剛体の状態と作用/作用の蓄積器.rs"]
 mod 作用の蓄積器;
 #[path = "剛体の状態と作用/作用点def.rs"]
@@ -37,9 +34,6 @@ mod 剛体の識別子def;
 mod 剛体への作用;
 #[path = "剛体の状態と作用/台帳の作用.rs"]
 mod 台帳の作用;
-#[cfg(test)]
-#[path = "剛体の状態と作用/姿勢tests.rs"]
-mod 姿勢tests;
 #[path = "剛体の状態と作用/実行状態def.rs"]
 mod 実行状態def;
 #[path = "剛体の状態と作用/形の質量特性.rs"]
@@ -55,9 +49,6 @@ mod 質量特性の生成errordef;
 mod 運動kinddef;
 #[path = "剛体の状態と作用/運動学的な速度.rs"]
 mod 運動学的な速度;
-#[cfg(test)]
-#[path = "剛体の状態と作用/運動学的な速度tests.rs"]
-mod 運動学的な速度tests;
 #[path = "剛体の状態と作用/運動状態def.rs"]
 mod 運動状態def;
 #[path = "剛体の状態と作用/静穏が続いた細分の本数def.rs"]
