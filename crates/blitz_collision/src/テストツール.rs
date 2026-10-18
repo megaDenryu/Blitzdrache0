@@ -37,6 +37,8 @@ pub(crate) mod 接触点集合の問い合わせtest準備;
 pub(crate) mod 擬似乱数test準備;
 #[path = "テストツール/決定性.rs"]
 mod 決定性;
+#[path = "テストツール/仕様.rs"]
+mod 仕様;
 #[path = "テストツール/法則.rs"]
 mod 法則;
 #[path = "テストツール/無作為の直方体test準備.rs"]

@@ -114,7 +114,9 @@ B1 から B13 は互いに触るファイルが重ならないので、どの組
 
 決まった変更(非有限を拒む・片付けがファイルを消さない・名前の重なりを拒む・並びを同じ順にする)で期待が変わるテストは、兵士が触らずに元の場所に残し、大佐がもう1人の大佐(コードを直す大佐)へ渡す。もう1人の大佐が、コードと一緒にそれを回帰テストへ直す。
 
-blitz_sim と blitz_engine は2人の兵士が同じ `テストツール.rs` と種類のファイルを書くため、大佐が先に `テストツール/仕様.rs` を作って `mod` の宣言を足した。
+大佐は、5つのクレートの全部で、先に `テストツール/仕様.rs` を作って `mod` の宣言を足した。blitz_sim と blitz_engine は2人の兵士が同じ `テストツール.rs` と種類のファイルを書き、もう1人の大佐の兵士も仕様のテストを足すためである。
+
+参謀(Sonnet 5.5)の反論の採否(2026-10-19、兵士を起動する前): 採った指摘は、もう1人の大佐との線を本番のファイルの所有で引くこと(もう1人の大佐が直すファイルの中のテストは触らない)・決まった変更の箇所を説明書の検索で拾うこと・私有の項目を `pub(crate)` へ広げる許可をやめ、書き直せないテストは元の場所に残すこと(広げる許可は、単位 F の戻す仕事を自分で生む)・計測を区分3と、超越関数・桁落ち・反復を含む区分2に絞ること・束ねる基準に節2の法則の行を足すこと・「試験」の直しを D の単位から外し、D の後に E2 でクレートごとにまとめること・兵士の報告の名前の一覧を大佐が検収の最初に読み、守るものを名前から言えるかを見ること。退けた指摘は、剛体の移す件数の予想値を命令に書くこと(件数を目標にすると、別の法則を1件へ押し込む誤りを招くため)。
 
 | 単位 | 受け持つもの | テストツールの外のテスト | 兵士のモデル | 状態 |
 |---|---|---|---|---|
@@ -127,7 +129,7 @@ blitz_sim と blitz_engine は2人の兵士が同じ `テストツール.rs` と
 | D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 未着手 |
 | F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 未着手 |
 | T | 根拠の無い判定の閾値(blitz_render の粗さ0の倍率の下限 0.5、法線の再構成の 0.99 と 0.1、blitz_engine の画素内ずらしの重心 0.1)と、中の倍精度の計算を映した測った値の4倍の許容差と、単精度と倍精度が混ざる境界の許容差 | なし | Opus 5.5 | 未着手 |
-| E1 | 「試験」の語のうち、D・F の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 未着手 |
-| E2 | D と F の後に残った「試験」の語を全部のクレートで掃く | なし | 未定 | 未着手 |
+| E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 未着手 |
+| E2 | D と F の後に残った「試験」の語を、D の5つのクレートでクレートごとに直す | なし | 未定(リネーム員) | 未着手 |
 
 D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つファイルがほぼ重ならないので並列にできる。T は D4a と blitz_engine の `テストツール/` の同じファイルを触ることがあり、書く直前に読み直す。E2 は D と F の全部の後である。
