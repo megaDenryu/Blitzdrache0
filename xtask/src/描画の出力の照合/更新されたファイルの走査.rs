@@ -16,9 +16,6 @@ use blitz_file::{ディレクトリの中の項目, 拡張子, 相対ファイ�
 use super::出力の相対パスdef::出力の相対パス;
 use super::照合errordef::描画の出力の照合Error;
 use super::走査の範囲def::走査の範囲;
-#[cfg(test)]
-#[path = "更新されたファイルの走査/走査tests.rs"]
-mod 走査tests;
 
 const 照合する拡張子: [拡張子; 8] = [
     拡張子::new("raw"),
@@ -32,7 +29,7 @@ const 照合する拡張子: [拡張子; 8] = [
 ];
 const 辿らないビルドの中間データ置き場: [&str; 4] = ["deps", "build", "incremental", ".fingerprint"];
 
-pub(super) struct 更新されたファイルの走査<'範囲> {
+pub(crate) struct 更新されたファイルの走査<'範囲> {
     範囲: &'範囲 走査の範囲,
     起点: SystemTime,
     見つけたファイル: BTreeMap<出力の相対パス, 内容ハッシュ>,
@@ -40,7 +37,7 @@ pub(super) struct 更新されたファイルの走査<'範囲> {
 }
 
 impl<'範囲> 更新されたファイルの走査<'範囲> {
-    pub(super) fn try_木の下を走査する(範囲: &'範囲 走査の範囲, 起点: SystemTime) -> Result<Self, 描画の出力の照合Error> {
+    pub(crate) fn try_木の下を走査する(範囲: &'範囲 走査の範囲, 起点: SystemTime) -> Result<Self, 描画の出力の照合Error> {
         let mut 走査 = Self {
             範囲,
             起点,
@@ -51,11 +48,11 @@ impl<'範囲> 更新されたファイルの走査<'範囲> {
         Ok(走査)
     }
 
-    pub(super) fn 対象外にした本数(&self) -> usize {
+    pub(crate) fn 対象外にした本数(&self) -> usize {
         self.対象外にした本数
     }
 
-    pub(super) fn 見つけたファイルの表へ移す(self) -> BTreeMap<出力の相対パス, 内容ハッシュ> {
+    pub(crate) fn 見つけたファイルの表へ移す(self) -> BTreeMap<出力の相対パス, 内容ハッシュ> {
         self.見つけたファイル
     }
 

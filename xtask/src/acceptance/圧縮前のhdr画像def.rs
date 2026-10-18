@@ -8,13 +8,10 @@
 //!
 //! 構築の口をすべて`try_new`へ通すのは、寸法と成分の数が合っていることをこの型の不変条件に
 //! するためである。読み込みの工程は`load`が、成分の並べ方を知る読み出しは`画素の読み出し`が、
-//! 試験のための構築は`構築test準備`が、不変条件と成分の境界の回帰検査は`不変条件tests`が持つ。
+//! 試験のための構築は`構築test準備`が持つ。
 
 #[path = "圧縮前のhdr画像def/load.rs"]
-mod load;
-#[cfg(test)]
-#[path = "圧縮前のhdr画像def/不変条件tests.rs"]
-mod 不変条件tests;
+pub(crate) mod load;
 #[cfg(test)]
 #[path = "圧縮前のhdr画像def/構築test準備.rs"]
 mod 構築test準備;

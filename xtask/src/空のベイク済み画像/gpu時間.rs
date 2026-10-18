@@ -6,10 +6,6 @@
 //! 定常予算へ入れるのは毎フレーム走る区間だけである。透過率生成と多重散乱生成は大気が変わったフレームだけの
 //! 更新時予算であり、定常平均へ隠さない。
 
-#[cfg(test)]
-#[path = "gpu時間/区間tests.rs"]
-mod 区間tests;
-
 #[path = "gpu時間/table.rs"]
 mod table;
 
@@ -24,14 +20,14 @@ pub(crate) const 更新時の区間一覧: [&str; 2] = ["透過率生成", "多�
 /// 毎フレーム走る区間。この2つの台帳と上の予算は`ow4-bench`も読む(同じ集合と同じ予算を2箇所で決めない)。
 pub(crate) const 定常の区間一覧: [&str; 4] = ["スカイビュー生成", "空中遠近生成", "空中遠近合成", "空"];
 
-pub(super) struct 計器の読み {
-    pub(super) 区間の並び: String,
-    pub(super) 定常の合計ミリ秒: f64,
+pub(crate) struct 計器の読み {
+    pub(crate) 区間の並び: String,
+    pub(crate) 定常の合計ミリ秒: f64,
 }
 
 impl 計器の読み {
     /// 定常予算との比較を1文で表す。超過は隠さず語で示す。
-    pub(super) fn 予算との比較(&self) -> String {
+    pub(crate) fn 予算との比較(&self) -> String {
         let 判定 = if self.定常の合計ミリ秒 <= 空の定常予算ミリ秒 { "予算内" } else { "予算超過" };
         format!("定常合計{:.4}ms(予算{空の定常予算ミリ秒:.1}ms・{判定})", self.定常の合計ミリ秒)
     }
@@ -48,7 +44,7 @@ pub(super) fn check区間が無いこと(報告: &終了時報告, 無いはず�
     Ok(())
 }
 
-pub(super) fn try_区間を読む(報告: &終了時報告) -> Result<計器の読み, 検収Error> {
+pub(crate) fn try_区間を読む(報告: &終了時報告) -> Result<計器の読み, 検収Error> {
     let 表 = table::try_読む(報告)?;
     let mut 並び = Vec::new();
     for 区間名 in 更新時の区間一覧.iter().chain(定常の区間一覧.iter()) {

@@ -6,7 +6,7 @@
 use super::{check初回が全部であること, 二フレーム目以降, 全部の本数, 生成パス数の列};
 use crate::acceptance::{判定Error, 判定の名前};
 
-pub(in crate::空のベイク済み画像) fn check時計停止(列: &生成パス数の列) -> Result<(), 判定Error> {
+pub(crate) fn check時計停止(列: &生成パス数の列) -> Result<(), 判定Error> {
     check初回が全部であること(列, "時計停止")?;
     let 例外: Vec<(usize, u32)> = 二フレーム目以降(列).filter(|(_, 本数)| *本数 != 0).collect();
     零本でないフレームの判定名(&例外).try_零件であることを課す(例外.len())
@@ -14,24 +14,4 @@ pub(in crate::空のベイク済み画像) fn check時計停止(列: &生成パ�
 
 fn 零本でないフレームの判定名(例外: &[(usize, u32)]) -> 判定の名前 {
     判定の名前::from組み立てた文字列(format!("時計停止で初回の{全部の本数}本の後に0本でなかったフレーム(先頭{:?})", 例外.iter().take(4).collect::<Vec<_>>()))
-}
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::super::test_series::列を作る;
-    use super::*;
-
-    #[test]
-    fn 初回だけ四本を許す() {
-        assert!(check時計停止(&列を作る(vec![4, 0, 0])).is_ok());
-        assert!(check時計停止(&列を作る(vec![4, 2, 0])).is_err());
-        assert!(check時計停止(&列を作る(vec![0, 0, 0])).is_err());
-    }
-
-    /// カメラだけが動いた1本のフレームも、時計停止では鍵が動かないはずであるため不合格である。
-    #[test]
-    fn 空中遠近だけの一本も落とす() {
-        assert!(check時計停止(&列を作る(vec![4, 1, 0])).is_err());
-    }
 }

@@ -14,7 +14,7 @@ const スカイビュー割合の下限: f64 = 0.9;
 const 初回より後のフレーム: 判定の名前 = 判定の名前::from定数("時計進行の初回より後のフレーム");
 const 焼き直したフレームの割合: 判定の名前 = 判定の名前::from定数("時計進行で2本を焼いたフレームの割合(下限に満たなければ太陽が動くのにスカイビューと空中遠近を焼き直していない)");
 
-pub(in crate::空のベイク済み画像) fn check時計進行(列: &生成パス数の列) -> Result<(), 判定Error> {
+pub(crate) fn check時計進行(列: &生成パス数の列) -> Result<(), 判定Error> {
     check初回が全部であること(列, "時計進行")?;
     let 以降: Vec<u32> = 二フレーム目以降(列).map(|(_, 本数)| 本数).collect();
     if 以降.is_empty() {
@@ -36,25 +36,4 @@ fn 割る(分子: usize, 分母: usize) -> f64 {
     let 分子 = u32::try_from(分子).unwrap_or(u32::MAX);
     let 分母 = u32::try_from(分母).unwrap_or(u32::MAX);
     f64::from(分子) / f64::from(分母)
-}
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::super::test_series::列を作る;
-    use super::*;
-
-    #[test]
-    fn 初回の後にスカイビューと空中遠近を求める() {
-        assert!(check時計進行(&列を作る(vec![4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0])).is_ok());
-        assert!(check時計進行(&列を作る(vec![4, 0, 0, 0])).is_err());
-        assert!(check時計進行(&列を作る(vec![4, 4, 2])).is_err());
-    }
-
-    /// 空中遠近だけを焼き続ける列は、太陽が動いているのにスカイビューを焼き直していないことを意味する。
-    /// 上限は超えないため、割合の下限がこれを落とす。
-    #[test]
-    fn 空中遠近だけの一本が続く列を落とす() {
-        assert!(check時計進行(&列を作る(vec![4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])).is_err());
-    }
 }

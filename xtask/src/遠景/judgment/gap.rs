@@ -16,13 +16,13 @@ use super::画像の対::検収画像;
 
 /// 空隙の実測。件数だけでなく成分の数と最初の画素の添字を持つのは、破れたときに「どこの何画素か」を
 /// 見に行けるようにするためである。件数だけでは、1つの穴か散らばった点かも、画面のどこかも分からない。
-pub(super) struct 空隙の実測 {
-    pub(super) 画素数: usize,
+pub(crate) struct 空隙の実測 {
+    pub(crate) 画素数: usize,
     pub(super) 成分数: usize,
     pub(super) 最初の画素: Option<usize>,
 }
 
-pub(super) fn 閉じた先読み縁の空隙を測る(対照: &検収画像, 候補: &検収画像) -> 空隙の実測 {
+pub(crate) fn 閉じた先読み縁の空隙を測る(対照: &検収画像, 候補: &検収画像) -> 空隙の実測 {
     let mut 訪問済み = vec![false; 候補.画素数()];
     let mut 実測 = 空隙の実測 {
         画素数: 0, 成分数: 0, 最初の画素: None

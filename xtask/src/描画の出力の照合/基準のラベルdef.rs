@@ -11,7 +11,7 @@ use super::照合errordef::描画の出力の照合Error;
 pub(crate) struct 基準のラベル(String);
 
 impl 基準のラベル {
-    pub(super) fn try_new(文字列: &str) -> Result<Self, 描画の出力の照合Error> {
+    pub(crate) fn try_new(文字列: &str) -> Result<Self, 描画の出力の照合Error> {
         if 文字列.is_empty() {
             return Err(描画の出力の照合Error::ラベルが空である);
         }
@@ -25,21 +25,5 @@ impl 基準のラベル {
 impl fmt::Display for 基準のラベル {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(書き手, "{}", self.0)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 英数字と下線と横線のラベルを受け取る() {
-        assert!(基準のラベル::try_new("before_8b279a53-1").is_ok());
-    }
-
-    #[test]
-    fn 空のラベルと区切りを含むラベルを拒む() {
-        assert!(matches!(基準のラベル::try_new(""), Err(描画の出力の照合Error::ラベルが空である)));
-        assert!(matches!(基準のラベル::try_new("../外"), Err(描画の出力の照合Error::ラベルが使えない文字を含む { .. })));
     }
 }

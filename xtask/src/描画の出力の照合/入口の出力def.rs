@@ -13,13 +13,13 @@ use super::出力の食い違い::出力の食い違い;
 use super::報告の項目def::報告の項目;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct 入口の出力 {
+pub(crate) struct 入口の出力 {
     ファイル: BTreeMap<出力の相対パス, 内容ハッシュ>,
     報告: BTreeSet<報告の項目>,
 }
 
 impl 入口の出力 {
-    pub(super) fn new(ファイル: BTreeMap<出力の相対パス, 内容ハッシュ>, 報告: BTreeSet<報告の項目>) -> Self {
+    pub(crate) fn new(ファイル: BTreeMap<出力の相対パス, 内容ハッシュ>, 報告: BTreeSet<報告の項目>) -> Self {
         Self { ファイル, 報告 }
     }
 
@@ -44,14 +44,14 @@ impl 入口の出力 {
     }
 
     // 2回の両方で同じ値を持つファイルと、両方に現れた報告の項目だけを残す。片方にしか無いものと値の違うものは外す。
-    pub(super) fn 二回とも同じものだけ残す(&self, 二回目: &Self) -> Self {
+    pub(crate) fn 二回とも同じものだけ残す(&self, 二回目: &Self) -> Self {
         let ファイル = self.ファイル.iter().filter(|(相対パス, 値)| 二回目.ファイル.get(*相対パス) == Some(値)).map(|(相対パス, 値)| (相対パス.clone(), *値)).collect();
         let 報告 = self.報告.intersection(&二回目.報告).cloned().collect();
         Self { ファイル, 報告 }
     }
 
     // 2回のどちらかに現れたもののうち、`二回とも同じものだけ残す`が外す件数。外した事実を報告へ出すために数える。
-    pub(super) fn 二回で食い違った件数(&self, 二回目: &Self) -> usize {
+    pub(crate) fn 二回で食い違った件数(&self, 二回目: &Self) -> usize {
         let 現れたファイルの本数 = self.ファイル.keys().chain(二回目.ファイル.keys()).collect::<BTreeSet<_>>().len();
         let 現れた項目の件数 = self.報告.union(&二回目.報告).count();
         let 残る件数 = self.二回とも同じものだけ残す(二回目).件数();
@@ -59,7 +59,7 @@ impl 入口の出力 {
     }
 
     // この出力を基準として、照合で走らせた出力と突き合わせる。基準の全件を見て、食い違いを全部並べる。
-    pub(super) fn 照合の出力と突き合わせる(&self, 照合: &Self) -> 入口の照合の結果 {
+    pub(crate) fn 照合の出力と突き合わせる(&self, 照合: &Self) -> 入口の照合の結果 {
         let mut 食い違い = Vec::new();
         for (相対パス, 基準の値) in &self.ファイル {
             match 照合.ファイル.get(相対パス) {
@@ -82,7 +82,3 @@ impl 入口の出力 {
         self.ファイル.len() + self.報告.len()
     }
 }
-
-#[cfg(test)]
-#[path = "入口の出力def/入口の出力tests.rs"]
-mod 入口の出力tests;

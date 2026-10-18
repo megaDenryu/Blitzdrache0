@@ -23,10 +23,3 @@ fn 終端メソッドを呼ばずに捨てると落ちる() {
     let 起動 = 起動を始める();
     drop(起動);
 }
-
-#[test]
-#[should_panic(expected = "drop_guard_check")]
-fn 落ちる文面はどの起動かを名指しする() {
-    let 起動 = 起動を始める();
-    drop(起動);
-}

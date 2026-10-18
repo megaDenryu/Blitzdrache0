@@ -14,11 +14,11 @@ const 報告の行の見出し: 報告の見出し = 報告の見出し::from定
 const 項目の区切り: char = '、';
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) struct 報告の項目(String);
+pub(crate) struct 報告の項目(String);
 
 impl 報告の項目 {
     // 入口の出力の文字列から、見出しで始まる行を読点で区切った片を全部抜き出す。空の片は項目にしない。
-    pub(super) fn 出力の文字列から抜き出す(出力: &str) -> BTreeSet<Self> {
+    pub(crate) fn 出力の文字列から抜き出す(出力: &str) -> BTreeSet<Self> {
         出力
             .lines()
             .filter(|行| 報告の行の見出し.行の始まりか(行))
@@ -35,24 +35,7 @@ impl 報告の項目 {
         (!片.is_empty()).then(|| Self(片.to_string()))
     }
 
-    pub(super) fn 文字列(&self) -> &str {
+    pub(crate) fn 文字列(&self) -> &str {
         &self.0
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::報告の項目;
-
-    #[test]
-    fn 見出しで始まる行だけを読点で区切って抜き出す() {
-        let 出力 = "[compile_assets] 焼き直したチャンク数=0\n[xtask] sky-lut成功: 生成パス4本、計器は0.13ms\n   Compiling blitz_app\n";
-        let 項目: Vec<String> = 報告の項目::出力の文字列から抜き出す(出力).into_iter().map(|項目| 項目.文字列().to_string()).collect();
-        assert_eq!(項目, vec!["[xtask] sky-lut成功: 生成パス4本".to_string(), "計器は0.13ms".to_string()]);
-    }
-
-    #[test]
-    fn 空の文字列は表から戻さない() {
-        assert!(報告の項目::from表の文字列("  ").is_none());
     }
 }

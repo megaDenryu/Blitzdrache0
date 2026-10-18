@@ -35,13 +35,13 @@ mod 世界を読ませて報告を採る実行環境def;
 mod 予約済みの選択肢;
 #[cfg(test)]
 #[path = "acceptance/出力置き場test準備.rs"]
-mod 出力置き場test準備;
+pub(crate) mod 出力置き場test準備;
 #[path = "acceptance/判定が比べる値def.rs"]
 mod 判定が比べる値def;
 #[path = "acceptance/判定の名前def.rs"]
 mod 判定の名前def;
 #[path = "acceptance/圧縮前のhdr画像def.rs"]
-mod 圧縮前のhdr画像def;
+pub(crate) mod 圧縮前のhdr画像def;
 #[path = "acceptance/報告の区画def.rs"]
 mod 報告の区画def;
 #[path = "acceptance/報告の行def.rs"]

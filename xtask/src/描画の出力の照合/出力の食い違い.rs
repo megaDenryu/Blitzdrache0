@@ -12,7 +12,7 @@ use super::出力の相対パスdef::出力の相対パス;
 use super::報告の項目def::報告の項目;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) enum 出力の食い違い {
+pub(crate) enum 出力の食い違い {
     ファイルが欠けた {
         相対パス: 出力の相対パス,
     },

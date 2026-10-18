@@ -3,16 +3,13 @@
 #[path = "遠景/error.rs"]
 mod error;
 #[path = "遠景/judgment.rs"]
-mod judgment;
+pub(crate) mod judgment;
 #[path = "遠景/plan.rs"]
-mod plan;
+pub(crate) mod plan;
 #[path = "遠景/provenance.rs"]
 mod provenance;
 #[path = "遠景/run.rs"]
 mod run;
-#[cfg(test)]
-#[path = "遠景/計画tests.rs"]
-mod 計画tests;
 
 use std::process::ExitCode;
 

@@ -11,7 +11,7 @@ const カメラ位置: 報告の見出し = 報告の見出し::from定数("カ�
 const 視点高メートル: f64 = 1.5;
 const 丸め許容メートル: f64 = 0.000_002;
 
-pub(in crate::遠景) fn check構図(報告: &終了時報告) -> Result<String, String> {
+pub(crate) fn check構図(報告: &終了時報告) -> Result<String, String> {
     let 地表高 = try_天頂成分を読む(報告.try_見出しに続く本文(&プレイヤー位置).map_err(|誤り| 誤り.to_string())?)?;
     let カメラ高 = try_天頂成分を読む(報告.try_見出しに続く本文(&カメラ位置).map_err(|誤り| 誤り.to_string())?)?;
     let 差 = カメラ高 - 地表高;

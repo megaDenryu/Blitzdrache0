@@ -10,15 +10,6 @@
 
 #[path = "検収の実行名def/validation.rs"]
 pub(super) mod validation;
-#[cfg(test)]
-#[path = "検収の実行名def/使っている実行名tests.rs"]
-mod 使っている実行名tests;
-#[cfg(test)]
-#[path = "検収の実行名def/検証tests.rs"]
-mod 検証tests;
-#[cfg(test)]
-#[path = "検収の実行名def/違反している文字tests.rs"]
-mod 違反している文字tests;
 
 use std::borrow::Cow;
 
