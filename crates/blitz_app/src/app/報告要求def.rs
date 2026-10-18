@@ -18,7 +18,6 @@ pub(crate) struct 報告要求 {
     pub(crate) パスの並び: bool,                     // --report-pass-order。最後に描いた3Dのフレームのパスの名前を積んだ順に出す
     pub(crate) gpuメモリ: bool,                      // --report-memory。Vulkan専用メモリの確保数と用途別量を出す
     pub(crate) 描画発行: bool,                       // --report-draw-issue。最終フレームのパス別描画発行数を出す
-    pub(crate) 太陽角度: bool,                       // --report-sun-angle。その実行が使った太陽の高度と方位を出す
     pub(crate) キャスター距離分布: bool,             // --report-caster-distance。最終フレームのキャスター候補の距離帯別分布を出す
     pub(crate) 実表示時間: bool,                     // --report-display-timing。提示待機で測った実表示間隔を出す
     pub(crate) ストリーミング要約: bool,             // --report-streaming-summary。ストリーミング無効時も指定の有無を保つ
@@ -33,7 +32,6 @@ impl 報告要求 {
             パスの並び: 設定.パスの並び報告,
             gpuメモリ: 設定.gpuメモリ報告,
             描画発行: 設定.描画発行報告,
-            太陽角度: 設定.太陽角度報告,
             キャスター距離分布: 設定.キャスター距離分布報告,
             実表示時間: 設定.実表示時間報告,
             ストリーミング要約: 設定.ストリーミング.要約を報告する,

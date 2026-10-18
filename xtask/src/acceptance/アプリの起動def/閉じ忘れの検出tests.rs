@@ -13,7 +13,7 @@ const 検査の実行名: 検収の実行名 = 検収の実行名::from定数("d
 /// アプリは1度も起こさない。この型が持つのは組み立て中のコマンドだけであり、破棄の検出はその手前で働く。
 #[allow(clippy::unwrap_used)]
 fn 起動を始める() -> アプリの起動 {
-    let 引数 = 完成した起動引数::try_from報告の求め(&["--report-sky-state"]).unwrap();
+    let 引数 = 完成した起動引数::try_from報告の求め(&["--report-atmosphere-lut"]).unwrap();
     アプリの起動::始める(アプリの起こし方::毎回cargoに構築させて起動する, 検査の実行名, &引数)
 }
 

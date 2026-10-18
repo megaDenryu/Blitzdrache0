@@ -50,7 +50,6 @@ fn main() -> ExitCode {
 fn try_起動要求を解析して実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
     match cli::try_引数を解析する(&引数一覧)? {
-        cli::起動要求::天空状態報告 => Ok(reports::天空状態::天空状態表を出す()),
         cli::起動要求::大気のベイク済み画像報告 => Ok(reports::大気のベイク済み画像::大気のベイク済み画像表を出す()),
         cli::起動要求::遠方環境報告 => Ok(reports::遠方環境::遠方環境表を出す()),
         cli::起動要求::派生表現報告 => Ok(reports::遠方環境の派生表現::派生表現表を出す()),

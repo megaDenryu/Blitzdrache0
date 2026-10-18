@@ -10,9 +10,9 @@
 
 use super::起動要求def::起動要求;
 
-/// 報告だけを求める引数を、選ぶ順に並べた一覧。天空状態と太陽天頂区間の跨ぎはGPUを1度も使わず、
+/// 報告だけを求める引数を、選ぶ順に並べた一覧。太陽天頂区間の跨ぎはGPUを1度も使わず、
 /// 残りはウィンドウを作らずにウィンドウなし実行のGPUだけを使う。
-const 選ぶ順の引数一覧: [&str; 5] = ["--report-sky-state", "--report-atmosphere-lut", "--report-distant-environment", "--report-derived-environment", "--report-sun-zenith-crossings"];
+const 選ぶ順の引数一覧: [&str; 4] = ["--report-atmosphere-lut", "--report-distant-environment", "--report-derived-environment", "--report-sun-zenith-crossings"];
 
 /// 一覧の先頭から順に、その引数が並びのどこかに在るかを見る。最初に見つかった引数の要求を返す。
 pub(super) fn 報告だけの要求を見分ける(引数一覧: &[String]) -> Option<起動要求> {
@@ -25,7 +25,6 @@ pub(super) fn 報告だけの要求を見分ける(引数一覧: &[String]) -> O
 impl 起動要求 {
     fn from報告だけを求める引数(引数値: &str) -> Option<Self> {
         match 引数値 {
-            "--report-sky-state" => Some(Self::天空状態報告),
             "--report-atmosphere-lut" => Some(Self::大気のベイク済み画像報告),
             "--report-distant-environment" => Some(Self::遠方環境報告),
             "--report-derived-environment" => Some(Self::派生表現報告),

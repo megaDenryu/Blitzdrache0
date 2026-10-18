@@ -34,7 +34,6 @@ use crate::実行時アセット置き場def::実行時アセット置き場;
 /// - `フレーム時間報告`: `--report-frame-times`指定でtrue。最初の120フレームを除いたCPU側フレーム間隔分布を終了時に出力する。
 /// - `gpuメモリ報告`: `--report-memory`指定でtrue。Vulkan専用メモリ確保の現在数・上限・用途別量を終了時に出力する。
 /// - `描画発行報告`: `--report-draw-issue`指定でtrue。最終フレームのパス別描画発行数・候補数・可視数・個体数を終了時に出力する。
-/// - `太陽角度報告`: `--report-sun-angle`指定でtrue。その実行が使った太陽の高度と方位を終了時に出力する。
 /// - `キャスター距離分布報告`: `--report-caster-distance`指定でtrue。最終フレームのキャスター候補をカメラからの距離帯へ振り分けた分布を終了時に出力する。
 /// - `インスタンス区間報告`: `--report-instance-sections`指定で、可視個体の選別とレンダラーCPU区間を終了時に出す。物量計測専用なのでフレーム時間報告へ相乗りしない。
 /// - `インスタンス可視判定有効`: `--no-instance-cull`指定でfalse。既定はtrue。falseは全個体を描くため、可視判定の有無で読み戻し画像を比べる検収が成立する。
@@ -75,7 +74,6 @@ pub(crate) struct 起動設定 {
     pub(crate) フレーム時間報告: bool,                                             // --report-frame-times。既定false
     pub(crate) gpuメモリ報告: bool,                                                // --report-memory。既定false
     pub(crate) 描画発行報告: bool,                                                 // --report-draw-issue。既定false
-    pub(crate) 太陽角度報告: bool,                                                 // --report-sun-angle。既定false
     pub(crate) キャスター距離分布報告: bool,                                       // --report-caster-distance。既定false
     pub(crate) インスタンス区間報告: bool,                                         // --report-instance-sections。既定false
     pub(crate) インスタンス可視判定有効: bool,                                     // --no-instance-cull でfalse。既定true
