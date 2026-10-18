@@ -22,7 +22,7 @@ mod cell_frustum;
 #[path = "クラスタ多光源/interval.rs"]
 mod interval;
 #[path = "クラスタ多光源/narrowing.rs"]
-mod narrowing;
+pub(crate) mod narrowing;
 #[path = "クラスタ多光源/クラスタの奥行き範囲def.rs"]
 mod クラスタの奥行き範囲def;
 #[path = "クラスタ多光源/クラスタ写像def.rs"]
@@ -97,14 +97,8 @@ mod 視野の半角の正接def;
 mod 読み戻した割り当ての確認;
 
 #[cfg(test)]
-#[path = "クラスタ多光源/クラスタ多光源test準備.rs"]
-pub(crate) mod クラスタ多光源test準備;
-#[cfg(test)]
 #[path = "クラスタ多光源/セル添字tests.rs"]
 mod セル添字tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影test準備.rs"]
-pub(crate) mod 平行投影test準備;
 #[cfg(test)]
 #[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
 mod 平行投影のセル添字tests;

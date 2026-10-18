@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::テストツール::法則::平行投影の画素と位置test準備::{平行投影, 検査するずらし, 画素への射影, 縦の長さ, 近クリップ};
-use crate::局所可視性補正::局所可視性補正tests::検査する高さ;
+use crate::テストツール::局所可視性補正の画面寸法test準備::検査する高さ;
 use blitz_math::{メートル, 画素内ずらし};
 
 #[test]

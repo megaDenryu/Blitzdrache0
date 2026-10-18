@@ -7,9 +7,9 @@ use blitz_math::{メートル, 平行投影の量, 画素内ずらし};
 
 use crate::extent::シーンの描画寸法;
 
-use super::クラスタ多光源test準備::{画面の幅, 画面の高さ};
+use crate::テストツール::クラスタ多光源test準備::{画面の幅, 画面の高さ};
 use super::クラスタ多光源入力error::クラスタ多光源入力Error;
-use super::平行投影test準備::検査する平行投影の一覧;
+use crate::テストツール::平行投影test準備::検査する平行投影の一覧;
 use super::平行投影のクラスタの奥行き範囲def::平行投影のクラスタの奥行き範囲;
 use super::平行投影のクラスタ写像def::平行投影のクラスタ写像;
 use super::平行投影の映す範囲の半分の長さdef::平行投影の映す範囲の半分の長さ;

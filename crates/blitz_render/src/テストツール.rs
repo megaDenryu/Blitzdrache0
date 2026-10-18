@@ -22,10 +22,18 @@
 //!   - `renderer::シェーダー定数の書き込み::照明問い合わせの書き込み内容def`: 世界へ大域の平行移動を加えても、書き込む方向光と局所光のレコードは同じバイト列になる。
 //!   - `vulkan::frame::灯を原点にした発行の位置`・`vulkan::点光源の影の描画計画`・`vulkan::面ごとの絞り`: 点光源の影へ描く対象の位置は灯との差だけで決まり、世界のどこに置いたかとカメラの大域原点に依らない。
 
+#[path = "テストツール/クラスタ多光源test準備.rs"]
+pub(crate) mod クラスタ多光源test準備;
 #[path = "テストツール/シーンの場所と矩形test準備.rs"]
 mod シーンの場所と矩形test準備;
 #[path = "テストツール/スカイビューtest準備.rs"]
 pub(crate) mod スカイビューtest準備;
+#[path = "テストツール/局所可視性補正の画面寸法test準備.rs"]
+pub(crate) mod 局所可視性補正の画面寸法test準備;
+#[path = "テストツール/平行投影test準備.rs"]
+pub(crate) mod 平行投影test準備;
+#[path = "テストツール/位置の不変装飾test準備.rs"]
+pub(crate) mod 位置の不変装飾test準備;
 #[path = "テストツール/大気test準備.rs"]
 pub(crate) mod 大気test準備;
 #[path = "テストツール/大気の向きtest準備.rs"]
