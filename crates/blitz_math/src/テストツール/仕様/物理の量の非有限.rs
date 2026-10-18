@@ -12,8 +12,8 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 
 struct 物理の量の見本 {
     名前: &'static str,
-    拒まれたか: Box<dyn Fn(f32) -> bool>, // `try_new` が非有限値のエラーを返すか。倍精度の型には f64::from で広げた値を渡す
-    落ちたか: Box<dyn Fn(f32) -> bool>,   // `new` が panic したか
+    拒まれたか: Box<dyn Fn(f32) -> bool>,   // `try_new` が非有限値のエラーを返すか。倍精度の型には f64::from で広げた値を渡す
+    落ちたか: Box<dyn Fn(f32) -> bool>,     // `new` が panic したか
     受け入れたか: Box<dyn Fn(f32) -> bool>, // `try_new` が Ok を返し `new` が panic しないか
 }
 
@@ -66,6 +66,12 @@ fn 物理の量はnewが非有限でpanicしtry_newが非有限を拒み有限�
             }
         }
     }
-    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("
-"));
+    assert!(
+        失敗一覧.is_empty(),
+        "{}",
+        失敗一覧.join(
+            "
+"
+        )
+    );
 }

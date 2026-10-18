@@ -8,11 +8,11 @@ mod contact_island;
 mod island_builder;
 #[path = "island/island_range.rs"]
 mod island_range;
+#[path = "island/island_reorder.rs"]
+mod island_reorder;
 #[cfg(test)]
 #[path = "island/island_tests.rs"]
 mod island_tests;
-#[path = "island/island_reorder.rs"]
-mod island_reorder;
 #[path = "island/island_union_find.rs"]
 mod island_union_find;
 #[path = "island/previous_islands.rs"]

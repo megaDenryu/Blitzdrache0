@@ -4,8 +4,8 @@
 
 use super::rotation::クォータニオン;
 use super::space::{ローカル, ワールド};
-use crate::テストツール::乱数の角速度test準備::乱数の角速度;
 use crate::units::秒;
+use crate::テストツール::乱数の角速度test準備::乱数の角速度;
 use crate::決定的な値::決定的な値の生成器;
 
 // 判断3の反証: 乱数の角速度で1万細分積分すると、正規化を外した回転の長さが1から離れる。

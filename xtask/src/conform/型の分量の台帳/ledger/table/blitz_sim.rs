@@ -11,7 +11,7 @@ const モジュールの根: &str = "crates/blitz_sim/src";
 const 行一覧: [台帳の行; 11] = [
     台帳の行::構造体("contact/normal_tangential_system/reduced_system.rs", "有効な行だけを抜き出した連立方程式", 5, 6, 14),
     台帳の行::構造体("contact/normal_tangential_system/system.rs", "接触点集合の法線と接線の連立方程式", 9, 5, 34), // テストの1点の連立方程式を組む自由関数を、作る型の関連関数へ移したぶん増えている
-    台帳の行::構造体("contact/normal_tangential_system/許容差の適用.rs", "試験の許容差の適用規則", 3, 6, 10),
+    台帳の行::構造体("contact/normal_tangential_system/許容差の適用.rs", "テスト用の許容差の適用規則", 3, 6, 10),
     台帳の行::構造体("contact/pipeline/剛体の接触の工程def.rs", "剛体の接触の一刻みの工程", 7, 5, 19), // テストの工程を組む自由関数を、作る型の関連関数へ移して閾値に達した
     台帳の行::構造体("contact/pipeline/接触の解法ソルバーdef.rs", "接触の解法ソルバー", 5, 3, 10),
     台帳の行::構造体("contact/scene/一つの箱と静的な直方体の場面def.rs", "一つの箱と静的な直方体の場面", 13, 17, 25), // 落下のテストの場面を組む自由関数を、作る型の関連関数へ移したぶん増えている
