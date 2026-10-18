@@ -37,7 +37,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--dump-preceding-frame" => 設定.読み戻し検収.先行フレームも書き出すか = true,
         "--dev-ui" => 設定.開発ui初期有効 = true,
         "--debug-cascade-bands" => 設定.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
-        "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影の欠落計器,
+        "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
         _ if super::super::時間帯のフラグ::apply引数値(&mut 設定.時間帯, 引数値) => {}
         "--no-post" => 設定.ポスト処理有効 = false,
         "--cloth" => 設定.布モード = 布モード::吊るし布,

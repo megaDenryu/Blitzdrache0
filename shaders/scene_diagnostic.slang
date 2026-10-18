@@ -26,6 +26,5 @@ bool sceneDiagnosticColor(VertexOutput input, float viewDepth, out float3 diagno
 {
     return pixelDiagnosticColor(
         cascadeShadowUniform.cascadeDebugAndTexelSize.x, viewDepth, cascadeShadowUniform.cascadeSplitDepths.xyz,
-        cascadeShadowUniform.cascadeTransitionWidths.xyz, debugVisibilityFactor(input.relativePosition, viewDepth),
-        length(input.relativePosition - viewUniform.cameraRelativePosition.xyz), diagnosticColor);
+        cascadeShadowUniform.cascadeTransitionWidths.xyz, debugVisibilityFactor(input.relativePosition, viewDepth), diagnosticColor);
 }

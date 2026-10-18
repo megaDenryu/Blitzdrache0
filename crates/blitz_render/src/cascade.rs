@@ -51,7 +51,7 @@ pub const 距離区分の境界数: usize = 距離区分数 - 1;
 
 pub use band::{距離区分の区間, 距離区分番号};
 pub use blend::{距離区分のブレンド, 距離区分を選ぶ};
-pub use diagnostic::{受光距離帯の幅メートル, 受光距離帯数, 画素診断};
+pub use diagnostic::画素診断;
 pub use ratio::{実用分割混合率, 距離区分の重なり率};
 pub use resolution::影の一辺解像度;
 pub use settings::多段設定;

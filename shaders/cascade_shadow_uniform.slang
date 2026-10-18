@@ -12,7 +12,7 @@ struct CascadeShadowUniform
     float4 cascadeSplitDepths;
     // xyzが距離区分の境界の手前に置くブレンド域の幅。wは未使用である。
     float4 cascadeTransitionWidths;
-    // xがシーンの画素段が出す診断の種別(0は出さない、1は距離区分の可視化、2は影の欠落計器)、yがシャドウマップのテクセル尺度。zwは未使用である。
+    // xがシーンの画素段が出す診断の種別(0は出さない、1は距離区分の可視化、2は影可視度の診断)、yがシャドウマップのテクセル尺度。zwは未使用である。
     // 方向光が影を落とすかはここに無い。遮蔽の判定方法は光ごとに違うため、照明問い合わせの方向光レコードの可視性が持つ。
     float4 cascadeDebugAndTexelSize;
 };
