@@ -12,15 +12,15 @@ use std::path::{Path, PathBuf};
 use super::super::モジュールパスdef::モジュールパス;
 use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::在るモジュールの一覧::在るモジュールSet;
-use super::型名ごとの定義の位置Mapdef::{型名ごとの定義の位置Map, 定義の行の位置};
+use super::型名ごとの定義の位置mapdef::{型名ごとの定義の位置Map, 定義の行の位置};
 use super::{型の在り処の問い, 定義ブロックの結果};
 
 pub struct 定義の探索の材料 {
     ソース一覧: Vec<(PathBuf, Vec<String>)>,
     字句位置の一覧: Vec<Vec<行の字句位置>>,                    // ソース一覧と同じ並びの、ファイルごとの行ごとの字句位置
     ファイルのモジュール一覧: Vec<モジュールパス>,             // ソース一覧と同じ並びの、ファイルから推定したモジュールパス
-    パスごとのファイルの添字Map: HashMap<PathBuf, Vec<usize>>, // 同じパスが複数あれば添字は昇順に並ぶ
-    型名ごとの定義の位置Map: 型名ごとの定義の位置Map,
+    パスごとのファイルの添字map: HashMap<PathBuf, Vec<usize>>, // 同じパスが複数あれば添字は昇順に並ぶ
+    型名ごとの定義の位置map: 型名ごとの定義の位置Map,
     在るモジュール一覧: 在るモジュールSet,
 }
 
@@ -39,17 +39,17 @@ impl 定義の探索の材料 {
         let 在るモジュール一覧 = 在るモジュールSet::fromソース一覧(&ソース一覧);
         let ファイルのモジュール一覧: Vec<モジュールパス> = ソース一覧.iter().map(|(パス, _)| モジュールパス::fromファイルのパス(パス)).collect();
         let 字句位置の一覧 = ソース一覧.iter().zip(&ファイルのモジュール一覧).map(|((_, 行一覧), モジュール)| モジュール.行ごとの字句位置一覧(行一覧)).collect();
-        let mut パスごとのファイルの添字Map: HashMap<PathBuf, Vec<usize>> = HashMap::new();
+        let mut パスごとのファイルの添字map: HashMap<PathBuf, Vec<usize>> = HashMap::new();
         for (添字, (パス, _)) in ソース一覧.iter().enumerate() {
-            パスごとのファイルの添字Map.entry(パス.clone()).or_default().push(添字);
+            パスごとのファイルの添字map.entry(パス.clone()).or_default().push(添字);
         }
-        let 型名ごとの定義の位置Map = 型名ごとの定義の位置Map::fromソース一覧(ソース一覧.iter().map(|(_, 行一覧)| 行一覧.as_slice()));
+        let 型名ごとの定義の位置map = 型名ごとの定義の位置Map::fromソース一覧(ソース一覧.iter().map(|(_, 行一覧)| 行一覧.as_slice()));
         Self {
             ソース一覧,
             字句位置の一覧,
             ファイルのモジュール一覧,
-            パスごとのファイルの添字Map,
-            型名ごとの定義の位置Map,
+            パスごとのファイルの添字map,
+            型名ごとの定義の位置map,
             在るモジュール一覧,
         }
     }
@@ -71,13 +71,13 @@ impl 定義の探索の材料 {
 
     /// そのパスの走査したファイル。同じパスが複数あれば最初の1つである。走査していなければ無しである。
     pub fn findファイル(&self, パス: &Path) -> Option<走査したファイル<'_>> {
-        let 最初の添字 = *self.パスごとのファイルの添字Map.get(パス)?.first()?;
+        let 最初の添字 = *self.パスごとのファイルの添字map.get(パス)?.first()?;
         Some(self.添字のファイル(最初の添字))
     }
 
     /// その型名の `struct`・`enum` の定義の行の位置の並び(ファイルの並び・行の昇順)。型名が識別子でないときは無しである。
     pub(super) fn find型の定義の位置一覧(&self, 型名: &str) -> Option<&[定義の行の位置]> {
-        self.型名ごとの定義の位置Map.find(型名)
+        self.型名ごとの定義の位置map.find(型名)
     }
 
     /// ファイルの添字が指す走査したファイル。添字は構築時に組んだ表から得たものだけを渡す。

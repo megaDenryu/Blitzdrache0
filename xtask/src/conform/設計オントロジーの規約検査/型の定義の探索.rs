@@ -13,8 +13,8 @@ mod 再公開の追跡;
 mod 取り込み元;
 #[path = "型の定義の探索/同名の定義の候補def.rs"]
 mod 同名の定義の候補def;
-#[path = "型の定義の探索/型名ごとの定義の位置Mapdef.rs"]
-mod 型名ごとの定義の位置Mapdef;
+#[path = "型の定義の探索/型名ごとの定義の位置mapdef.rs"]
+mod 型名ごとの定義の位置mapdef;
 #[path = "型の定義の探索/定義の探索の材料def.rs"]
 mod 定義の探索の材料def;
 
