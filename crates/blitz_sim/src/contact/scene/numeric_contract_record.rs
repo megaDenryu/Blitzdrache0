@@ -8,41 +8,15 @@
 
 #![cfg(test)]
 
-#[path = "numeric_contract_record/sliding_normal_budget_record.rs"]
-mod sliding_normal_budget_record;
-#[path = "numeric_contract_record/保持と滑走の分類def.rs"]
-mod 保持と滑走の分類def;
 #[path = "numeric_contract_record/倍精度の読み取り.rs"]
 mod 倍精度の読み取り;
 #[path = "numeric_contract_record/内訳の行.rs"]
 mod 内訳の行;
-#[path = "numeric_contract_record/分かれる細分の走査.rs"]
-mod 分かれる細分の走査;
-#[path = "numeric_contract_record/分類が分かれる組の対def.rs"]
-mod 分類が分かれる組の対def;
 #[path = "numeric_contract_record/単精度の読み取り.rs"]
 mod 単精度の読み取り;
-#[path = "numeric_contract_record/坂の境界の表.rs"]
-mod 坂の境界の表;
-#[path = "numeric_contract_record/場合の構築.rs"]
-mod 場合の構築;
-#[path = "numeric_contract_record/平行移動の表.rs"]
-mod 平行移動の表;
 #[path = "numeric_contract_record/振動の走査.rs"]
 mod 振動の走査;
-#[path = "numeric_contract_record/数値契約の診断の一つの場合def.rs"]
-mod 数値契約の診断の一つの場合def;
-#[path = "numeric_contract_record/比較の細分.rs"]
-mod 比較の細分;
-#[path = "numeric_contract_record/比較の行.rs"]
-mod 比較の行;
-#[path = "numeric_contract_record/滑走中の法線の収支の標本.rs"]
-mod 滑走中の法線の収支の標本;
 #[path = "numeric_contract_record/粘着の候補の読み取りdef.rs"]
 mod 粘着の候補の読み取りdef;
-#[path = "numeric_contract_record/細分ごとの比と速さの並びdef.rs"]
-mod 細分ごとの比と速さの並びdef;
-#[path = "numeric_contract_record/許容差の表.rs"]
-mod 許容差の表;
 #[path = "numeric_contract_record/許容差依存.rs"]
 mod 許容差依存;

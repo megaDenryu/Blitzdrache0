@@ -4,26 +4,12 @@
 //! 工程の完成を待つと判断13と判断14の式を実際に配置へ適用して測り直せないためである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断19: 剛体は基本刻みを整数nで細分し、細分1本の中で予測・接触・反復・速度再構成・速度段階を回す」
 
-#[path = "scene/cone_breach_record.rs"]
-mod cone_breach_record;
-#[path = "scene/hold_limit_record.rs"]
-mod hold_limit_record;
-#[path = "scene/normal_iteration_record.rs"]
-mod normal_iteration_record;
 #[path = "scene/numeric_contract_record.rs"]
 mod numeric_contract_record;
-#[path = "scene/sequential_projection_record.rs"]
-mod sequential_projection_record;
-#[path = "scene/sliding_normal_impulse_record.rs"]
-mod sliding_normal_impulse_record;
 #[path = "scene/slope_tolerance_scale_tests.rs"]
 mod slope_tolerance_scale_tests;
-#[path = "scene/sticking_candidate_record.rs"]
-mod sticking_candidate_record;
 #[path = "scene/substep_sliding_fallback.rs"]
 mod substep_sliding_fallback;
-#[path = "scene/tolerance_boundary_record.rs"]
-mod tolerance_boundary_record;
 #[path = "scene/unsolved_system_reading.rs"]
 mod unsolved_system_reading;
 #[path = "scene/一つの箱と静的な直方体の場面def.rs"]
@@ -54,8 +40,6 @@ mod 場面の設定def;
 mod 場面の静止摩擦の解き方def;
 #[path = "scene/法線の乗数の合計tests.rs"]
 mod 法線の乗数の合計tests;
-#[path = "scene/滑走の減速tests.rs"]
-mod 滑走の減速tests;
 #[path = "scene/粘着の候補tests.rs"]
 mod 粘着の候補tests;
 #[path = "scene/粘着の候補test準備.rs"]

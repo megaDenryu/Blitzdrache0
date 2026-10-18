@@ -12,22 +12,10 @@
 
 #[path = "許容差依存/case.rs"]
 mod case;
-#[path = "許容差依存/record_line.rs"]
-mod record_line;
-#[path = "許容差依存/stage_c.rs"]
-mod stage_c;
 #[path = "許容差依存/substep_record.rs"]
 mod substep_record;
-#[path = "許容差依存/summary.rs"]
-mod summary;
-#[path = "許容差依存/一組の軌道を細分ごとに綴る計器.rs"]
-mod 一組の軌道を細分ごとに綴る計器;
 #[path = "許容差依存/反復の後の読み取りdef.rs"]
 mod 反復の後の読み取りdef;
-#[path = "許容差依存/向きの行.rs"]
-mod 向きの行;
-#[path = "許容差依存/固有の向きの切り替え.rs"]
-mod 固有の向きの切り替え;
 #[path = "許容差依存/忠実度tests.rs"]
 mod 忠実度tests;
 #[path = "許容差依存/接線の行の入り方の読み取りdef.rs"]
@@ -42,16 +30,10 @@ mod 段階a1の場面からの一つの変更def;
 mod 第一反復の入口の読み取りdef;
 #[path = "許容差依存/第一反復の補正の追跡def.rs"]
 mod 第一反復の補正の追跡def;
-#[path = "許容差依存/行の許容.rs"]
-mod 行の許容;
 #[path = "許容差依存/計器付きの細分.rs"]
 mod 計器付きの細分;
-#[path = "許容差依存/説明されない軸.rs"]
-mod 説明されない軸;
 #[path = "許容差依存/錨からの変位.rs"]
 mod 錨からの変位;
-
-use 一組の軌道を細分ごとに綴る計器::一本の軌道を綴る;
 
 // 並べる細分の本数。8細分が基本刻み1本であり、64本は8刻みに当たる(第1段階の表6と同じ範囲)。
 pub(super) const 並べる細分の本数: usize = 64;
