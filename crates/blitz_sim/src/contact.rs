@@ -50,6 +50,9 @@ pub(crate) mod 接触の射影の行;
 mod 接触の特徴の識別def;
 #[path = "contact/接触の閾値.rs"]
 mod 接触の閾値;
+#[cfg(test)]
+#[path = "contact/余白の点の反力tests.rs"]
+mod 余白の点の反力tests;
 #[path = "contact/接触を解く品質の生成errordef.rs"]
 mod 接触を解く品質の生成errordef;
 #[path = "contact/接触を解く品質の設定def.rs"]

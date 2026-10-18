@@ -19,6 +19,8 @@ mod 法則;
 
 #[path = "テストツール/一刻みの工程の運動量test準備.rs"]
 pub(crate) mod 一刻みの工程の運動量test準備;
+#[path = "テストツール/側面で接する箱の列の場面test準備.rs"]
+pub(crate) mod 側面で接する箱の列の場面test準備;
 #[path = "テストツール/全走査の正典test準備.rs"]
 pub(crate) mod 全走査の正典test準備;
 #[path = "テストツール/剛体のgpuバッファtest準備.rs"]
