@@ -7,12 +7,12 @@
 
 use std::path::{Path, PathBuf};
 
+use crate::型の分量::取り込みの索引def::取り込みの索引;
+use crate::型の分量::型の経路::自己型の経路;
 use crate::型の分量::定義の索引def::定義の索引;
 use crate::型の分量::実装の行::実装Kind;
 use crate::型の分量::実装ブロックの引き当てdef::実装ブロックの引き当て;
 use crate::型の分量::引き当ての材料def::引き当ての材料;
-use crate::型の分量::取り込みの索引def::取り込みの索引;
-use crate::型の分量::型の経路::自己型の経路;
 use crate::型の分量::{ファイルの観測, 宣言の分量, 観測};
 
 fn 設定の定義があるファイル(パス: &str) -> ファイルの観測 {

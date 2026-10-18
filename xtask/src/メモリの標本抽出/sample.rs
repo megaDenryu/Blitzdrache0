@@ -1,6 +1,5 @@
 //! PowerShellのプロセス情報とGPU Process Memoryカウンターを1標本へ変換する。
 
-
 use std::process::Command;
 use std::time::Duration;
 

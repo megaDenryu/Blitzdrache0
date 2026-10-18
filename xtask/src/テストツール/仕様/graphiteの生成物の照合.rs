@@ -11,9 +11,8 @@ use crate::graphiteの生成物の照合::生成物を持つパッケージ::生
 const コミット: &str = "8d264e19bd7c44c54d45316a17c10aa03cb9d9e3";
 
 fn 固定の版() -> Graphiteの固定の版 {
-    let 本文 = format!(
-        "[[package]]\nname = \"graphite-codegen\"\nsource = \"git+https://github.com/megaDenryu/Graphite#ffff\"\n\n[[package]]\nname = \"graphite\"\nversion = \"0.1.0\"\nsource = \"git+https://github.com/megaDenryu/Graphite#{コミット}\"\n"
-    );
+    let 本文 =
+        format!("[[package]]\nname = \"graphite-codegen\"\nsource = \"git+https://github.com/megaDenryu/Graphite#ffff\"\n\n[[package]]\nname = \"graphite\"\nversion = \"0.1.0\"\nsource = \"git+https://github.com/megaDenryu/Graphite#{コミット}\"\n");
     Graphiteの固定の版::依存の版を固定したファイルの本文から読む(&本文).unwrap_or_else(|| panic!("graphite の固定の版を読めなかった"))
 }
 
