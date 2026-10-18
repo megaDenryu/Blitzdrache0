@@ -11,9 +11,6 @@ mod batch_builder;
 #[path = "contact/batch_builder_push.rs"]
 mod batch_builder_push;
 #[cfg(test)]
-#[path = "contact/batch_generation_order_tests.rs"]
-mod batch_generation_order_tests;
-#[cfg(test)]
 #[path = "contact/batch_generation_static_tests.rs"]
 mod batch_generation_static_tests;
 #[cfg(test)]

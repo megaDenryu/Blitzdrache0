@@ -23,7 +23,7 @@
 | mod.rs | 91 | 合法 | モジュールの宣言と再輸出のみ。契約の一覧を1箇所に持つ責務 |
 | batch_builder.rs | 75 | 合法 | 生成の局面(受け皿の確保)を担当。ライフサイクル局面の分離(条2) |
 | batch_builder_push.rs | 82 | 合法 | 積む局面を担当。上と局面が異なる(生成1回 に対して候補の対ごとに複数回)。`&mut self` のみを受け親型を丸ごとは受けない |
-| batch_generation_order_tests.rs | 26 | 合法 | 参加者の順の不変条件だけを固定する試験 |
+| https://github.com/megaDenryu/Blitzdrache0/blob/bf94a2722/crates/blitz_sim/src/contact/batch_generation_order_tests.rs | 26 | 合法 | 参加者の順の不変条件だけを固定する試験 |
 | batch_generation_static_tests.rs | 64 | 合法 | 剛体と静的世界の生成の性質を固定する試験 |
 | batch_generation_tests.rs | 87 | 合法 | 剛体どうしの生成の性質を固定する試験 |
 | body_body_contact_parameters.rs | 18 | 合法 | 値オブジェクト(細分の間で不変の引数) |

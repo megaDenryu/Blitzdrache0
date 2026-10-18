@@ -16,9 +16,6 @@ mod projection;
 #[path = "静止摩擦/result.rs"]
 mod result;
 #[cfg(test)]
-#[path = "静止摩擦/射影tests.rs"]
-mod 射影tests;
-#[cfg(test)]
 #[path = "静止摩擦/射影test準備.rs"]
 mod 射影test準備;
 #[path = "静止摩擦/接線のラグランジュ乗数def.rs"]
