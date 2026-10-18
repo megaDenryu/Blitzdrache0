@@ -20,10 +20,6 @@ mod 地形同居の群def;
 mod 地形同居の配置;
 #[path = "vegetation/床のシーン.rs"]
 mod 床のシーン;
-#[path = "vegetation/影の視距離の検収の配置.rs"]
-mod 影の視距離の検収の配置;
-#[path = "vegetation/影の視距離の検収シーン.rs"]
-mod 影の視距離の検収シーン;
 #[path = "vegetation/群の描画対象.rs"]
 pub(crate) mod 群の描画対象;
 

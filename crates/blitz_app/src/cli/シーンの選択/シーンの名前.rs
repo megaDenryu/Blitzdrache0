@@ -38,7 +38,7 @@ pub(super) const 部品で組んだ一間四方の骨格の並びの小物世界
 pub(crate) const 石の小屋の屋内の小物世界のシーン名: &str = "prop_stone_hut_interior";
 
 /// 床を群と同居させた植生の検収世界の文字列。どれも同じ方向光の向きを使う。
-pub(super) const 床を同居させた植生の検収世界のシーン名一覧: [&str; 3] = ["vegetation_cull", "vegetation_shadow_range", "vegetation_single"];
+pub(super) const 床を同居させた植生の検収世界のシーン名一覧: [&str; 2] = ["vegetation_cull", "vegetation_single"];
 
 pub(super) const 植生の検収世界の接頭辞: &str = "vegetation_";
 pub(super) const 小物世界の接頭辞: &str = "prop_";

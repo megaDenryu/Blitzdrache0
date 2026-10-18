@@ -14,7 +14,7 @@ impl ソースKind {
     pub(crate) fn 地面が高さ格子で書かれているか(self) -> bool {
         match self {
             Self::高さ格子 { .. } | Self::エディターチャンク | Self::固定物を置いた高さ格子 { .. } | Self::見本の集落 { .. } | Self::部品で組んだ並び(_) | Self::目視見本 { .. } => true,
-            Self::Gltfシーン | Self::寸法を合わせるGltfシーン { .. } | Self::植生 { .. } | Self::植生可視判定 | Self::植生単一個体 | Self::植生影視距離 | Self::植生詳細段 => false,
+            Self::Gltfシーン | Self::寸法を合わせるGltfシーン { .. } | Self::植生 { .. } | Self::植生可視判定 | Self::植生単一個体 | Self::植生詳細段 => false,
         }
     }
 }
