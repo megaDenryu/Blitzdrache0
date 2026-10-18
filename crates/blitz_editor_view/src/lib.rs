@@ -9,6 +9,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "お知らせdef.rs"]
 mod お知らせdef;
 #[path = "お知らせの帯def.rs"]

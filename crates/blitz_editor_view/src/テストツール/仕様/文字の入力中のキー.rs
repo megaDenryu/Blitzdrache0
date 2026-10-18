@@ -1,0 +1,69 @@
+//! 文字の入力中のキーの仕様は、文字か数を打っている最中の単独のキーと Ctrl を伴う近道の効き方を守る。
+
+use egui::{Event, Key, Modifiers};
+
+use crate::押された順の画面から求めた操作の列def::押された順の画面から求めた操作の列;
+use crate::{履歴の操作, 画面から求めた操作};
+
+fn 押した(修飾キー: Modifiers, キー: Key) -> Event {
+    Event::Key {
+        key: キー,
+        physical_key: Some(キー),
+        pressed: true,
+        repeat: false,
+        modifiers: 修飾キー,
+    }
+}
+
+// 文字の入力欄が焦点を持つ描画を重ねて文字を打っている最中にした後、最後の描画へキーの出来事を渡し、取り出した操作と入力欄へ残ったキーの押し下げの数を返す。
+fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<画面から求めた操作>, usize) {
+    let eguiの本体 = egui::Context::default();
+    let mut 列 = 押された順の画面から求めた操作の列::empty();
+    let mut 文 = String::new();
+    let mut 残ったキーの数 = 0;
+    for 何回目 in 0..3 {
+        let 渡す出来事 = if 何回目 == 2 { 出来事の列.clone() } else { Vec::new() };
+        let _ = eguiの本体.run(egui::RawInput { events: 渡す出来事, ..egui::RawInput::default() }, |本体| {
+            列.この描画のキーを積む(本体, true);
+            残ったキーの数 += 本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
+            let _ = egui::CentralPanel::default().show(本体, |ui| {
+                let 反応 = ui.text_edit_singleline(&mut 文);
+                if 何回目 == 0 {
+                    反応.request_focus();
+                }
+            });
+            列.描いた後の文字の入力を書き留める(本体);
+        });
+    }
+    (列.渡す(), 残ったキーの数)
+}
+
+// 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.5 キーが効くとき」
+#[test]
+fn 文字や数を打っている最中は単独のキーが入力欄の操作になりctrlの取り消しとやり直しだけが効く() {
+    let 単独のキー = [
+        Key::W,
+        Key::A,
+        Key::S,
+        Key::D,
+        Key::Q,
+        Key::E,
+        Key::ArrowUp,
+        Key::ArrowDown,
+        Key::ArrowLeft,
+        Key::ArrowRight,
+        Key::Num1,
+        Key::Num8,
+        Key::F,
+        Key::R,
+        Key::OpenBracket,
+        Key::CloseBracket,
+        Key::Delete,
+    ];
+    let mut 出来事の列: Vec<_> = 単独のキー.iter().map(|キー| 押した(Modifiers::NONE, *キー)).collect();
+    出来事の列.push(押した(Modifiers::COMMAND, Key::Z));
+    出来事の列.push(押した(Modifiers::COMMAND, Key::Y));
+    let (操作, 残り) = 文字を打っている最中に押す(出来事の列);
+    assert_eq!(操作, vec![画面から求めた操作::履歴(履歴の操作::取り消す), 画面から求めた操作::履歴(履歴の操作::やり直す)]);
+    assert_eq!(残り, 単独のキー.len(), "入力欄が受けるはずの単独のキーを近道として取り出した");
+}
