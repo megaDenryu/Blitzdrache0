@@ -2,8 +2,8 @@
 
 use blitz_engine::チャンク座標;
 
-use super::super::surface::try_calc頂点添字;
-use super::test準備::{段の頂点一覧, 段一覧};
+use crate::terrain::surface::try_calc頂点添字;
+use crate::terrain::地形tests::test準備::{段の頂点一覧, 段一覧};
 
 #[test]
 fn 隣接チャンクの共有辺で高さと法線が全段一致する() {
@@ -52,7 +52,7 @@ fn 四辺の添字(粗端: i32, 細端: i32, 粗: i32, 細: i32) -> [(i32, i32, 
     [(0, 粗, 0, 細), (粗端, 粗, 細端, 細), (粗, 0, 細, 0), (粗, 粗端, 細, 細端)]
 }
 
-fn 位置を参照する(頂点一覧: &[blitz_engine::メッシュ頂点属性], 段諸元: super::super::地形段諸元def::地形段諸元, 格子添字x: i32, 格子添字z: i32) -> [f32; 3] {
+fn 位置を参照する(頂点一覧: &[blitz_engine::メッシュ頂点属性], 段諸元: crate::terrain::地形段諸元def::地形段諸元, 格子添字x: i32, 格子添字z: i32) -> [f32; 3] {
     let 添字 = usize::try_from(try_calc頂点添字(段諸元, 格子添字x, 格子添字z).unwrap()).unwrap();
     頂点一覧[添字].位置
 }

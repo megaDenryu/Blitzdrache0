@@ -11,14 +11,14 @@ const 最大段数: usize = 5;
 const 最小辺分割数: u16 = 4;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct 地形段諸元 {
+pub(crate) struct 地形段諸元 {
     辺分割数: u16,
     標本刻み: i32,
 }
 
 impl 地形段諸元 {
     /// 段番号の昇順に並んだ諸元。先頭は高さ格子の辺分割数そのままの最詳細段であり、必ず1件以上を返す。
-    pub(super) fn calc段一覧(格子諸元: 高さ格子諸元) -> Vec<Self> {
+    pub(crate) fn calc段一覧(格子諸元: 高さ格子諸元) -> Vec<Self> {
         let mut 一覧 = Vec::with_capacity(最大段数);
         let mut 辺分割数 = 格子諸元.辺分割数();
         let mut 標本刻み = 1;
@@ -33,7 +33,7 @@ impl 地形段諸元 {
         一覧
     }
 
-    pub(super) fn 辺分割数(self) -> i32 {
+    pub(crate) fn 辺分割数(self) -> i32 {
         i32::from(self.辺分割数)
     }
 
@@ -43,7 +43,7 @@ impl 地形段諸元 {
     }
 
     /// この段の1辺の格子点数。
-    pub(super) fn try_格子点数(self) -> Result<i32, 高さ格子エラー> {
+    pub(crate) fn try_格子点数(self) -> Result<i32, 高さ格子エラー> {
         self.辺分割数().checked_add(1).ok_or(高さ格子エラー::格子添字範囲外 {
             x: self.辺分割数(), z: self.辺分割数()
         })

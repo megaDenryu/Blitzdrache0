@@ -10,13 +10,13 @@ use super::vertex;
 use super::地形段諸元def::地形段諸元;
 
 /// 組み立て途中の地形メッシュ。スカートを積む工程がこの続きへ頂点と三角形を足す。
-pub(super) struct 地形メッシュ組み立て {
-    pub(super) 頂点一覧: Vec<メッシュ頂点属性>,
-    pub(super) インデックス一覧: Vec<u32>,
+pub(crate) struct 地形メッシュ組み立て {
+    pub(crate) 頂点一覧: Vec<メッシュ頂点属性>,
+    pub(crate) インデックス一覧: Vec<u32>,
 }
 
 impl 地形メッシュ組み立て {
-    pub(super) fn try_from高さ格子の表面(格子: &高さ格子, 段諸元: 地形段諸元) -> Result<Self, 高さ格子エラー> {
+    pub(crate) fn try_from高さ格子の表面(格子: &高さ格子, 段諸元: 地形段諸元) -> Result<Self, 高さ格子エラー> {
         let 分割数 = 段諸元.辺分割数();
         let 刻み = 段諸元.標本刻み();
         let mut 頂点一覧 = Vec::new();
@@ -48,7 +48,7 @@ fn try_三角形を並べる(段諸元: 地形段諸元) -> Result<Vec<u32>, 高
 }
 
 /// 段の格子添字から表面頂点の並び順での位置を求める。スカートの工程も外周の頂点を指すためにこれを使う。
-pub(super) fn try_calc頂点添字(段諸元: 地形段諸元, 格子添字x: i32, 格子添字z: i32) -> Result<u32, 高さ格子エラー> {
+pub(crate) fn try_calc頂点添字(段諸元: 地形段諸元, 格子添字x: i32, 格子添字z: i32) -> Result<u32, 高さ格子エラー> {
     let 範囲外 = || 高さ格子エラー::格子添字範囲外 { x: 格子添字x, z: 格子添字z };
     let 分割数 = 段諸元.辺分割数();
     if 格子添字x < 0 || 格子添字x > 分割数 || 格子添字z < 0 || 格子添字z > 分割数 {
