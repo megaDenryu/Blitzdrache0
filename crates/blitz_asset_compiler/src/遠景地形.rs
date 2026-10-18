@@ -26,6 +26,9 @@ mod 粗い格子の寸法;
 mod 細分点def;
 #[path = "遠景地形/細分点の走査def.rs"]
 mod 細分点の走査def;
+#[cfg(test)]
+#[path = "遠景地形/遠景地形tests.rs"]
+mod 遠景地形tests;
 
 use std::path::PathBuf;
 
