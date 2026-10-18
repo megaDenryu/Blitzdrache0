@@ -8,5 +8,5 @@ mod ビューポートと並べ方のウインドウ;
 mod 並べ方の見本;
 #[path = "契約/文字の入力の状態.rs"]
 mod 文字の入力の状態;
-#[path = "契約/道具の名乗りList.rs"]
-mod 道具の名乗りList;
+#[path = "契約/道具の名乗りlist.rs"]
+mod 道具の名乗りlist;
