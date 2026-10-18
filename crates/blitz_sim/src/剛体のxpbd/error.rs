@@ -3,15 +3,12 @@
 use thiserror::Error;
 
 use super::rotational_compliance::回転のコンプライアンスの生成Error;
-use super::回転のラグランジュ乗数の生成errordef::回転のラグランジュ乗数の生成Error;
 use crate::xpbd::コンプライアンスの生成Error;
 use crate::剛体の状態と作用::{剛体の操作Error, 剛体の識別子};
 use crate::拘束グラフ::点添字;
 
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 剛体の参照計算Error {
-    #[error("回転のラグランジュ乗数を作れない: {0}")]
-    回転のラグランジュ乗数(#[from] 回転のラグランジュ乗数の生成Error),
     #[error("剛体の台帳の操作に失敗した: {0}")]
     台帳(#[from] 剛体の操作Error),
     #[error("コンプライアンスの刻み依存量を作れない: {0}")]

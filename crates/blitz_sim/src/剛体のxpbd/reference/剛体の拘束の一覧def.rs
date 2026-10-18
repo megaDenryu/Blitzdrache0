@@ -16,11 +16,6 @@ pub struct 剛体の拘束の一覧 {
 impl blitz_design::M不変Data for 剛体の拘束の一覧 {}
 
 impl 剛体の拘束の一覧 {
-    /// 拘束を1つも持たない一覧。自由回転の題材と、1種類だけを足す検査の土台である。
-    pub fn 空() -> Self {
-        Self::default()
-    }
-
     #[must_use]
     pub fn with剛体の目標拘束(self, 剛体の目標拘束: Vec<添字付き剛体の目標拘束>) -> Self {
         Self { 剛体の目標拘束, ..self }
