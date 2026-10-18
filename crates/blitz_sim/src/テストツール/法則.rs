@@ -96,6 +96,8 @@ mod 細分数の見本test準備;
 mod 自由回転の角運動量;
 #[path = "法則/色の区間.rs"]
 mod 色の区間;
+#[path = "法則/色の区間test準備.rs"]
+mod 色の区間test準備;
 #[path = "法則/距離の射影test準備.rs"]
 mod 距離の射影test準備;
 #[path = "法則/退化の扱い.rs"]

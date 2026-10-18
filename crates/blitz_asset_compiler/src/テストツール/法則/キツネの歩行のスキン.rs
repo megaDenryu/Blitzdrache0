@@ -59,7 +59,7 @@ fn walk評価で平行移動チャンネルの無い関節は親位置へ潰れ�
         Some(スキン) => スキン,
         None => panic!("Fox.glbにはスキンがあるはず"),
     };
-    let walkクリップ = シーン.アニメーション一覧.iter().find(|c| c.名前 == "Walk");
+    let walkクリップ = シーン.アニメーション一覧.iter().find(|c| c.名前() == "Walk");
     let walkクリップ = match walkクリップ {
         Some(クリップ) => クリップ,
         None => panic!("Fox.glbにはWalkクリップがあるはず"),
