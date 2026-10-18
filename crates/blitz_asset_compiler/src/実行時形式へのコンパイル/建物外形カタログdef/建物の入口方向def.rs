@@ -14,7 +14,7 @@ pub enum 建物の入口方向の生成Error {
     z成分が非有限 { 値: f32 },
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
 #[serde(try_from = "入口方向の欄")]
 pub struct 建物の入口方向 {
     x: f32,
@@ -22,14 +22,20 @@ pub struct 建物の入口方向 {
 }
 
 impl 建物の入口方向 {
-    pub fn try_new(x: f32, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
+    /// x成分を置き換えた値。非有限なら型付きエラーで拒む。x と z を同じ型の引数に並べず、取り違えを書けなくする。
+    pub fn try_with_x(self, x: f32) -> Result<Self, 建物の入口方向の生成Error> {
         if !x.is_finite() {
             return Err(建物の入口方向の生成Error::x成分が非有限 { 値: x });
         }
+        Ok(Self { x, ..self })
+    }
+
+    /// z成分を置き換えた値。非有限なら型付きエラーで拒む。
+    pub fn try_with_z(self, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
         if !z.is_finite() {
             return Err(建物の入口方向の生成Error::z成分が非有限 { 値: z });
         }
-        Ok(Self { x, z })
+        Ok(Self { z, ..self })
     }
 
     pub fn x(&self) -> f32 {
@@ -52,6 +58,6 @@ impl TryFrom<入口方向の欄> for 建物の入口方向 {
     type Error = 建物の入口方向の生成Error;
 
     fn try_from(欄: 入口方向の欄) -> Result<Self, Self::Error> {
-        Self::try_new(欄.x, 欄.z)
+        Self::default().try_with_x(欄.x)?.try_with_z(欄.z)
     }
 }

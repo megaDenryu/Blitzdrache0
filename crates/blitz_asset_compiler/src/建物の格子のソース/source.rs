@@ -20,15 +20,19 @@ pub const 建物の格子ソースの現在の形式版: u32 = 1;
 pub struct 建物の装飾ソース {}
 
 /// 保存物の入口方向。JSON の形は成分 x と z の2欄であり、読み込みは `建物の入口方向` と同じ非有限の検査を通る。
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct 建物の入口方向ソース {
     方向: 建物の入口方向,
 }
 
 impl 建物の入口方向ソース {
-    pub fn try_new(x: f32, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
-        Ok(Self { 方向: 建物の入口方向::try_new(x, z)? })
+    pub fn try_with_x(self, x: f32) -> Result<Self, 建物の入口方向の生成Error> {
+        Ok(Self { 方向: self.方向.try_with_x(x)? })
+    }
+
+    pub fn try_with_z(self, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
+        Ok(Self { 方向: self.方向.try_with_z(z)? })
     }
 
     pub fn x(&self) -> f32 {
