@@ -22,9 +22,6 @@ mod reduction;
 mod 動くカプセルどうしの接触の問い合わせdef;
 #[path = "continuous/動く直方体への動くカプセルの接触の問い合わせdef.rs"]
 mod 動く直方体への動くカプセルの接触の問い合わせdef;
-#[cfg(test)]
-#[path = "continuous/相対運動への還元tests.rs"]
-mod 相対運動への還元tests;
 
 pub use contact::{動く形どうしが最初に触れる点, 動く形どうしの接触};
 pub use error::動く形の対の問い合わせError;

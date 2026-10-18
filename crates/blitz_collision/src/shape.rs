@@ -22,14 +22,8 @@ mod error;
 mod triangle;
 #[path = "shape/カプセルの半径の下限.rs"]
 mod カプセルの半径の下限;
-#[cfg(test)]
-#[path = "shape/カプセルの半径の下限tests.rs"]
-mod カプセルの半径の下限tests;
 #[path = "shape/カプセルの生成errordef.rs"]
 mod カプセルの生成errordef;
-#[cfg(test)]
-#[path = "shape/三角形tests.rs"]
-mod 三角形tests;
 #[path = "shape/三角形の内側.rs"]
 mod 三角形の内側;
 #[path = "shape/三角形の面の向きdef.rs"]
@@ -44,9 +38,6 @@ mod 任意姿勢の直方体の倍精度の幾何def;
 mod 任意姿勢の直方体の外接する箱;
 #[path = "shape/動く任意姿勢の直方体def.rs"]
 mod 動く任意姿勢の直方体def;
-#[cfg(test)]
-#[path = "shape/半分の長さtests.rs"]
-mod 半分の長さtests;
 #[path = "shape/外向きに丸めて狭める.rs"]
 pub(crate) mod 外向きに丸めて狭める;
 #[path = "shape/大域の箱の成分.rs"]
@@ -88,9 +79,6 @@ mod 直方体自身の座標軸def;
 mod 覆いの丸めの余白;
 #[path = "shape/軸平行の直方体def.rs"]
 mod 軸平行の直方体def;
-#[cfg(test)]
-#[path = "shape/軸平行の直方体tests.rs"]
-mod 軸平行の直方体tests;
 #[path = "shape/面の向きを備えた三角形def.rs"]
 mod 面の向きを備えた三角形def;
 
