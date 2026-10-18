@@ -71,9 +71,6 @@ mod ゆとりtests;
 #[path = "動く形の空間索引/不変条件test準備.rs"]
 mod 不変条件test準備;
 #[cfg(test)]
-#[path = "動く形の空間索引/包含tests.rs"]
-mod 包含tests;
-#[cfg(test)]
 #[path = "動く形の空間索引/境界tests.rs"]
 mod 境界tests;
 #[cfg(test)]

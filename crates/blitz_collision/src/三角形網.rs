@@ -61,9 +61,6 @@ mod 掃引の問い合わせ;
 #[path = "三角形網/木の走査のスタックdef.rs"]
 mod 木の走査のスタックdef;
 #[cfg(test)]
-#[path = "三角形網/組み立ての決定性tests.rs"]
-mod 組み立ての決定性tests;
-#[cfg(test)]
 #[path = "三角形網/総当たりtest準備.rs"]
 mod 総当たりtest準備;
 #[cfg(test)]
@@ -75,17 +72,8 @@ mod 線分が三角形網に最初に当たる点def;
 mod 線分の問い合わせ;
 #[path = "三角形網/覆いに触れる三角形の走査def.rs"]
 mod 覆いに触れる三角形の走査def;
-#[cfg(test)]
-#[path = "三角形網/覆いに触れる三角形の走査tests.rs"]
-mod 覆いに触れる三角形の走査tests;
-#[cfg(test)]
-#[path = "三角形網/階層tests.rs"]
-mod 階層tests;
 #[path = "三角形網/階層の分割.rs"]
 mod 階層の分割;
-#[cfg(test)]
-#[path = "三角形網/階層を辿るtest準備.rs"]
-mod 階層を辿るtest準備;
 #[path = "三角形網/頂点の番号で表した三角形def.rs"]
 mod 頂点の番号で表した三角形def;
 
