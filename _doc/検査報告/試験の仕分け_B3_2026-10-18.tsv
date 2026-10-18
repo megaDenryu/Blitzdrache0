@@ -25,7 +25,7 @@ blitz_collision	crates/blitz_collision/src/shape/カプセルの半径の下限t
 blitz_collision	crates/blitz_collision/src/shape/カプセルの半径の下限tests.rs	下限ちょうどの半径のカプセルは受け付ける	残す_公開		半径の下限の拒否と受け入れ	
 blitz_collision	crates/blitz_collision/src/shape/カプセルの半径の下限tests.rs	掃引の変位を添えた生成も下限を下回る半径を拒む	残す_公開		半径の下限の拒否と受け入れ	
 blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	辺の変位は番号の頂点から次の頂点へ向かう	残す_公開		辺の向きの取り決めであり法則ではない	
-blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	面に垂直な変位の長さは面積の2倍になる	移す_境界待ち		形の局所座標の変位の 長さの二乗(pub(crate))を呼ぶ。本番の複数のモジュールが呼んでいる。宣言の候補	
+blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	面に垂直な変位の長さは面積の2倍になる	移す_法則		N の決定 (a): 公開の成分の読み出しで書き直して移した	crates/blitz_collision/src/テストツール/法則/三角形の面に垂直な変位.rs
 blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	一直線に並ぶ三点は面積が零で法線を持たない	移す_法則		三角形の面積・法線・内外判定の幾何	crates/blitz_collision/src/テストツール/法則/三角形の面積と点の内外の判定.rs
 blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	辺の上の点は一つの符号だけが零になる	移す_法則		三角形の面積・法線・内外判定の幾何	crates/blitz_collision/src/テストツール/法則/三角形の面積と点の内外の判定.rs
 blitz_collision	crates/blitz_collision/src/shape/三角形tests.rs	頂点の上の点は二つの符号が零になる	移す_法則		三角形の面積・法線・内外判定の幾何	crates/blitz_collision/src/テストツール/法則/三角形の面積と点の内外の判定.rs
@@ -40,9 +40,9 @@ blitz_collision	crates/blitz_collision/src/shape/任意姿勢の直方体の外�
 blitz_collision	crates/blitz_collision/src/shape/半分の長さtests.rs	半分の長さが負なら拒む	残す_公開		半分の長さの生成の拒否と受け入れ	
 blitz_collision	crates/blitz_collision/src/shape/半分の長さtests.rs	厚みの無い板は受け入れる	残す_公開		半分の長さの生成の拒否と受け入れ	
 blitz_collision	crates/blitz_collision/src/shape/半分の長さtests.rs	線分と点へ退化した半分の長さは拒む	残す_公開		半分の長さの生成の拒否と受け入れ	
-blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	単精度で表せる値はどちらの向きでも動かない	移す_境界待ち	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	private なモジュール 外向きに丸めて狭める の pub(super) の関数を呼ぶ。本番の 任意姿勢の直方体の外接する箱 が呼んでいる。宣言の候補	
-blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	表せない値は挟む2つの単精度へ分かれる	移す_境界待ち	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	private なモジュール 外向きに丸めて狭める の pub(super) の関数を呼ぶ。本番の 任意姿勢の直方体の外接する箱 が呼んでいる。宣言の候補	
-blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	狭めた値は必ず元の値を挟む	移す_境界待ち	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	private なモジュール 外向きに丸めて狭める の pub(super) の関数を呼ぶ。本番の 任意姿勢の直方体の外接する箱 が呼んでいる。宣言の候補	
+blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	単精度で表せる値はどちらの向きでも動かない	移す_法則	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	N の決定 (b): 外向きの丸め(shape::外向きに丸めて狭める)を宣言した境界として移した	crates/blitz_collision/src/テストツール/法則/外向きに丸めて狭める.rs
+blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	表せない値は挟む2つの単精度へ分かれる	移す_法則	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	N の決定 (b): 外向きの丸め(shape::外向きに丸めて狭める)を宣言した境界として移した	crates/blitz_collision/src/テストツール/法則/外向きに丸めて狭める.rs
+blitz_collision	crates/blitz_collision/src/shape/外向きに丸めて狭めるtests.rs	狭めた値は必ず元の値を挟む	移す_法則	to大きい側へ丸めた単精度・to小さい側へ丸めた単精度(pub(super))	N の決定 (b): 外向きの丸め(shape::外向きに丸めて狭める)を宣言した境界として移した	crates/blitz_collision/src/テストツール/法則/外向きに丸めて狭める.rs
 blitz_collision	crates/blitz_collision/src/shape/大域の箱の丸めの余白tests.rs	半径ぶん広げた東の端は丸めで真の端の内側へ落ちない	移す_法則		箱の端が丸めで真の端の内側へ落ちない性質	crates/blitz_collision/src/テストツール/法則/大域の軸平行の直方体の丸めの余白.rs
 blitz_collision	crates/blitz_collision/src/shape/大域の箱の丸めの余白tests.rs	変位で掃いた東の端は丸めで真の端の内側へ落ちない	移す_法則		箱の端が丸めで真の端の内側へ落ちない性質	crates/blitz_collision/src/テストツール/法則/大域の軸平行の直方体の丸めの余白.rs
 blitz_collision	crates/blitz_collision/src/shape/大域の箱の丸めの余白tests.rs	大域原点から写した東の両端は丸めで真の端の内側へ落ちない	移す_法則		箱の端が丸めで真の端の内側へ落ちない性質	crates/blitz_collision/src/テストツール/法則/大域の軸平行の直方体の丸めの余白.rs
@@ -105,10 +105,10 @@ blitz_collision	crates/blitz_collision/src/三角形網/回転した共有辺tes
 blitz_collision	crates/blitz_collision/src/三角形網/回転した共有辺tests.rs	回した折れた共有辺のちょうど上を狙う線分は必ずどちらかに当たる	移す_法則		回した共有辺のちょうど上を狙う問い合わせが2枚のどちらかに当たる性質	crates/blitz_collision/src/テストツール/法則/回転した三角形網の共有辺の上の問い合わせ.rs
 blitz_collision	crates/blitz_collision/src/三角形網/回転した共有辺tests.rs	回した共有辺のちょうど上を狙う掃引は必ずどちらかに触れる	移す_法則		回した共有辺のちょうど上を狙う問い合わせが2枚のどちらかに当たる性質	crates/blitz_collision/src/テストツール/法則/回転した三角形網の共有辺の上の問い合わせ.rs
 blitz_collision	crates/blitz_collision/src/三角形網/組み立ての決定性tests.rs	同じ入力から二度組んだ木はノードまで一致する	消した_私有		私有の境界の木のノードと並べ替えの位置(境界の木・ノードを読む・並べ替えの位置が指す三角形・根の位置)を読み、木の作りの一致を確かめる。公開の決定性は問い合わせtestsの二度の問い合わせが見る	
-blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	階層ありの線分の答えは総当たりと一致する	移す_境界待ち	最も小さい量の候補だけを覚える器・候補を1つ数える・覚えている候補を取り出す(pub(crate)。総当たりtest準備が使う)	最も小さい量の候補だけを覚える器(crate::solver の pub(crate))を 総当たりtest準備 が呼ぶ。宣言の候補。準備を公開の入口へ書き直せば移せる	
-blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	回した網でも階層ありの線分の答えは総当たりと一致する	移す_境界待ち	最も小さい量の候補だけを覚える器・候補を1つ数える・覚えている候補を取り出す(pub(crate)。総当たりtest準備が使う)	最も小さい量の候補だけを覚える器(crate::solver の pub(crate))を 総当たりtest準備 が呼ぶ。宣言の候補。準備を公開の入口へ書き直せば移せる	
-blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	回した網の当たりでは重心座標の位置と線分の式の点が食い違う	移す_境界待ち	最も小さい量の候補だけを覚える器・候補を1つ数える・覚えている候補を取り出す(pub(crate)。総当たりtest準備が使う)	最も小さい量の候補だけを覚える器(crate::solver の pub(crate))を 総当たりtest準備 が呼ぶ。宣言の候補。準備を公開の入口へ書き直せば移せる	
-blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	階層ありの掃引の答えは総当たりと一致する	移す_境界待ち	最も小さい量の候補だけを覚える器・候補を1つ数える・覚えている候補を取り出す(pub(crate)。総当たりtest準備が使う)	最も小さい量の候補だけを覚える器(crate::solver の pub(crate))を 総当たりtest準備 が呼ぶ。宣言の候補。準備を公開の入口へ書き直せば移せる	
+blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	階層ありの線分の答えは総当たりと一致する	移す_法則		N の決定 (a): 総当たりを公開の三角形の問い合わせで書き直して移した	crates/blitz_collision/src/テストツール/法則/三角形網の階層と総当たりの一致.rs
+blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	回した網でも階層ありの線分の答えは総当たりと一致する	移す_法則		N の決定 (a): 総当たりを公開の三角形の問い合わせで書き直して移した	crates/blitz_collision/src/テストツール/法則/三角形網の階層と総当たりの一致.rs
+blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	回した網の当たりでは重心座標の位置と線分の式の点が食い違う	移す_法則		N の決定 (a): 総当たりを公開の三角形の問い合わせで書き直して移した	crates/blitz_collision/src/テストツール/法則/三角形網の階層と総当たりの一致.rs
+blitz_collision	crates/blitz_collision/src/三角形網/総当たりとの一致tests.rs	階層ありの掃引の答えは総当たりと一致する	移す_法則		N の決定 (a): 総当たりを公開の三角形の問い合わせで書き直して移した	crates/blitz_collision/src/テストツール/法則/三角形網の階層と総当たりの一致.rs
 blitz_collision	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査tests.rs	網の全体を包む覆いは全部の三角形を渡す	消した_私有		私有の走査の取り出し口(覆いに触れる三角形の走査・try_次の三角形の番号を取り出す・覆いを縮める・境界の木)を直接動かし、縮めで積んだノードが捨てられる今の作りを確かめる	
 blitz_collision	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査tests.rs	覆いを縮めると以後に渡す三角形が減る	消した_私有		私有の走査の取り出し口(覆いに触れる三角形の走査・try_次の三角形の番号を取り出す・覆いを縮める・境界の木)を直接動かし、縮めで積んだノードが捨てられる今の作りを確かめる	
 blitz_collision	crates/blitz_collision/src/三角形網/階層tests.rs	どのノードの境界も配下の三角形の頂点をすべて包む	消した_私有		私有の木(境界の木・ノードを読む・ノードの中身・葉に入れる三角形の上限)を辿り、ノードの境界と葉の作りを確かめる。公開の答えの正しさは総当たりとの一致が見る	
@@ -144,14 +144,14 @@ blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細�
 blitz_collision	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/軸平行の直方体への線分tests.rs	始点が中に在る線分は時刻0と最も近い面で返る	残す_受入・反証		_doc/設計/PR246の改名の対応表.md が試験のパスを名指す。改名の対応表の記録であり、守る試験の根拠ではない可能性がある(大佐の判断を求める)	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	ゆとりの中の移動では木を1ノードも触らない	残す_公開		ゆとりの中と外の更新が返す結果	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	ゆとりを越える移動では葉を挿し直す	残す_公開		ゆとりの中と外の更新が返す結果	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	実体の端がゆとり付きの端にちょうど届いても木を触らず1刻み越えると挿し直す	移す_境界待ち	calcゆとり付きの箱(pub(super))	calcゆとり付きの箱(pub(super))を通す。宣言の候補(本番の登録と更新が呼ぶ)	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	遠い座標でも広げた箱は実体の箱を丸ごと含む	移す_境界待ち	calcゆとり付きの箱(pub(super))	calcゆとり付きの箱(pub(super))を通す。宣言の候補(本番の登録と更新が呼ぶ)	
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	実体の端がゆとり付きの端にちょうど届いても木を触らず1刻み越えると挿し直す	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組んで移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引のゆとり.rs
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	遠い座標でも広げた箱は実体の箱を丸ごと含む	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組んで移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引のゆとり.rs
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/ゆとりtests.rs	広げる向きを内へ取ると遠い座標で実体の箱がはみ出す	移す_法則		広げる向きを内へ取ると実体がはみ出す反証	crates/blitz_collision/src/テストツール/法則/動く形の空間索引のゆとり.rs
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/包含tests.rs	登録を重ねてもノードは配下を包み続ける	消した_私有		私有の木の不変条件の検査(check木の不変条件・動く形の境界箱の木・ノードを読む)を今の木の作りのとおりかで確かめる。公開の答えの正しさは総当たりtestsが見る	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/包含tests.rs	除去を重ねてもノードは配下を包み続ける	消した_私有		私有の木の不変条件の検査(check木の不変条件・動く形の境界箱の木・ノードを読む)を今の木の作りのとおりかで確かめる。公開の答えの正しさは総当たりtestsが見る	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/包含tests.rs	箱の更新を重ねてもノードは配下を包み続ける	消した_私有		私有の木の不変条件の検査(check木の不変条件・動く形の境界箱の木・ノードを読む)を今の木の作りのとおりかで確かめる。公開の答えの正しさは総当たりtestsが見る	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/境界tests.rs	覆いが葉の端にちょうど触れるだけでも候補に挙がる	移す_境界待ち	calcゆとり付きの箱(pub(super))	calcゆとり付きの箱(pub(super))を通す。宣言の候補(本番の登録と更新が呼ぶ)	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/境界tests.rs	覆いを葉の端から刻み1つ離すと候補に挙がらない	移す_境界待ち	calcゆとり付きの箱(pub(super))	calcゆとり付きの箱(pub(super))を通す。宣言の候補(本番の登録と更新が呼ぶ)	
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/境界tests.rs	覆いが葉の端にちょうど触れるだけでも候補に挙がる	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組んで移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引の覆いの境界.rs
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/境界tests.rs	覆いを葉の端から刻み1つ離すと候補に挙がらない	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組んで移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引の覆いの境界.rs
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/往復tests.rs	登録した形は覆いに出て除去すると出なくなる	残す_公開		登録・除去・更新の結果と型付きエラー	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/往復tests.rs	箱を動かすと新しい場所に出て古い場所から消える	残す_公開		登録・除去・更新の結果と型付きエラー	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/往復tests.rs	登録されていない識別子への操作は型付きエラーで返る	残す_公開		登録・除去・更新の結果と型付きエラー	
@@ -161,9 +161,9 @@ blitz_collision	crates/blitz_collision/src/動く形の空間索引/極値の座
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/極値の座標tests.rs	和が倍精度に収まる極大の座標の箱は登録を通る	迷う	check木の不変条件・calcゆとり付きの箱(私有)	公開の振る舞い(極大の座標の箱を受け入れる)だが、私有の check木の不変条件 と calcゆとり付きの箱 を呼ぶ	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/決定性tests.rs	同じ操作列からは同じ木と同じ並びが出る	残す_受入・反証		注釈が _doc/設計/世界の形と衝突基盤.md の判断14の決定性の反証として名指す。木の形の書き出し(私有)を使う	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/決定性tests.rs	登録の順が違っても列挙の並びは識別子の昇順で揃う	残す_受入・反証		注釈が _doc/設計/世界の形と衝突基盤.md の判断14の決定性の反証として名指す。木の形の書き出し(私有)を使う	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	覆いの問い合わせが総当たりと一致する	移す_境界待ち	calcゆとり付きの箱(pub(super)。総当たりtest準備が使う)	calcゆとり付きの箱(pub(super))を総当たりtest準備が通す。宣言の候補(本番の登録と更新が呼ぶ)	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	対の列挙が総当たりと一致する	移す_境界待ち	calcゆとり付きの箱(pub(super)。総当たりtest準備が使う)	calcゆとり付きの箱(pub(super))を総当たりtest準備が通す。宣言の候補(本番の登録と更新が呼ぶ)	
-blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	形を出し入れした後でも総当たりと一致する	移す_境界待ち	calcゆとり付きの箱(pub(super)。総当たりtest準備が使う)	calcゆとり付きの箱(pub(super))を総当たりtest準備が通す。宣言の候補(本番の登録と更新が呼ぶ)	
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	覆いの問い合わせが総当たりと一致する	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組み、対は識別子の組で比べて移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引の総当たりとの一致.rs
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	対の列挙が総当たりと一致する	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組み、対は識別子の組で比べて移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引の総当たりとの一致.rs
+blitz_collision	crates/blitz_collision/src/動く形の空間索引/総当たりtests.rs	形を出し入れした後でも総当たりと一致する	移す_法則		N の決定 (a): 公開の部品でゆとり付きの箱を組み、対は識別子の組で比べて移した	crates/blitz_collision/src/テストツール/法則/動く形の空間索引の総当たりとの一致.rs
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/退化tests.rs	形が1つも無い索引は空の答えを返す	迷う	check木の不変条件(私有)	退化した入力での公開の答えだが、私有の check木の不変条件 で索引を確かめる	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/退化tests.rs	形が1つだけの索引は対を作らない	迷う	check木の不変条件(私有)	退化した入力での公開の答えだが、私有の check木の不変条件 で索引を確かめる	
 blitz_collision	crates/blitz_collision/src/動く形の空間索引/退化tests.rs	同じ箱を持つ形が多数あっても木は釣り合う	迷う	check木の不変条件(私有)	退化した入力での公開の答えだが、私有の check木の不変条件 で索引を確かめる	
@@ -186,8 +186,8 @@ blitz_collision	crates/blitz_collision/src/接触点集合/直方体と三角形
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体と三角形の軸の優位幅tests.rs	優位幅を持たない対照では同じ配置で外積の軸が選ばれて接触点が一点になる	残す_受入・反証		注釈が外積の軸へ切り替える優位幅の反証(Issue #75)として名指す	
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体と三角形の軸の優位幅tests.rs	三角形の斜辺をまたいで沈めた直方体では優位幅があっても外積の軸が選ばれる	残す_受入・反証		注釈が外積の軸へ切り替える優位幅の反証(Issue #75)として名指す	
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの不変条件tests.rs	無作為に散らした対の接触点は貫通量が0以上で2つの点が共有の法線でつながる	移す_法則		接触点の貫通量が0以上で共有の法線でつながる性質	crates/blitz_collision/src/テストツール/法則/直方体どうしの接触点の不変条件.rs
-blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの完全性tests.rs	無作為に散らした2000対で分離軸と線分の交差の答えが一致する	移す_境界待ち	calc辺の始点の位置・calc辺の変位・calc検査済みの変位だけ進んだ位置(pub(crate)。問い合わせtest準備の独立した重なり判定が使う)	線分の交差だけで重なりを判定するtest準備が calc辺の始点の位置・calc辺の変位・calc検査済みの変位だけ進んだ位置(pub(crate))を通す	
-blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの完全性tests.rs	格子の上を総当たりで動かした対で分離軸と線分の交差の答えが一致する	移す_境界待ち	calc辺の始点の位置・calc辺の変位・calc検査済みの変位だけ進んだ位置(pub(crate)。問い合わせtest準備の独立した重なり判定が使う)	線分の交差だけで重なりを判定するtest準備が calc辺の始点の位置・calc辺の変位・calc検査済みの変位だけ進んだ位置(pub(crate))を通す	
+blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの完全性tests.rs	無作為に散らした2000対で分離軸と線分の交差の答えが一致する	移す_法則		N の決定 (a): 辺の線分を公開の読み出しから組み直して移した	crates/blitz_collision/src/テストツール/法則/直方体どうしの完全性.rs
+blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの完全性tests.rs	格子の上を総当たりで動かした対で分離軸と線分の交差の答えが一致する	移す_法則		N の決定 (a): 辺の線分を公開の読み出しから組み直して移した	crates/blitz_collision/src/テストツール/法則/直方体どうしの完全性.rs
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの積み重ねtests.rs	平行に重なった同じ大きさの二つの立方体は面と面の四隅の四点を返す	移す_法則		積んだ立方体の接触点が余白の内側で4点を保つ性質	crates/blitz_collision/src/テストツール/法則/直方体どうしの積み重ね.rs
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの積み重ねtests.rs	食い込みより大きく角を持ち上げる傾きでも余白の内側なら四点を保つ	移す_法則		積んだ立方体の接触点が余白の内側で4点を保つ性質	crates/blitz_collision/src/テストツール/法則/直方体どうしの積み重ね.rs
 blitz_collision	crates/blitz_collision/src/接触点集合/直方体どうしの積み重ねtests.rs	余白を外した反証では同じ傾きで接触点が二つに減る	移す_法則		積んだ立方体の接触点が余白の内側で4点を保つ性質	crates/blitz_collision/src/テストツール/法則/直方体どうしの積み重ね.rs

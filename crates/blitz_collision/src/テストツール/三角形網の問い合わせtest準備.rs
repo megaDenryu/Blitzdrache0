@@ -3,7 +3,7 @@
 //!
 //! 網を組む道具は`三角形網test準備.rs`、線分とカプセルを組む関連関数は`crates/blitz_collision/src/shape/形test準備.rs`が持つ。
 //! ここに在るのは失敗を試験の破綻へ変える薄い層であり、反証の本文が`match`の選択肢で埋まらないためのものである。
-//! 総当たりの問い合わせを呼ぶ道具は`crates/blitz_collision/src/三角形網/問い合わせtest準備.rs`が持つ。
+//! 総当たりの問い合わせを呼ぶ道具は`crates/blitz_collision/src/テストツール/三角形網の総当たりtest準備.rs`が持つ。
 
 use crate::shape::{形を掃引するカプセル, 形を貫く線分};
 use crate::三角形網::{カプセルが三角形網に最初に触れる点, 三角形網, 線分が三角形網に最初に当たる点};

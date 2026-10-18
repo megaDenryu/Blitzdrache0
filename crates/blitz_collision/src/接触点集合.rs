@@ -103,9 +103,6 @@ mod 軸への射影の区間def;
 mod 辺どうしの接触点を組む工程def;
 
 #[cfg(test)]
-#[path = "接触点集合/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
-#[cfg(test)]
 #[path = "接触点集合/特徴の順序tests.rs"]
 mod 特徴の順序tests;
 #[cfg(test)]
@@ -114,9 +111,6 @@ mod 直方体と三角形tests;
 #[cfg(test)]
 #[path = "接触点集合/直方体と三角形の軸の優位幅tests.rs"]
 mod 直方体と三角形の軸の優位幅tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの完全性tests.rs"]
-mod 直方体どうしの完全性tests;
 #[cfg(test)]
 #[path = "接触点集合/直方体どうしの軸の優位幅tests.rs"]
 mod 直方体どうしの軸の優位幅tests;

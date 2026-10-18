@@ -48,10 +48,7 @@ mod 動く任意姿勢の直方体def;
 #[path = "shape/半分の長さtests.rs"]
 mod 半分の長さtests;
 #[path = "shape/外向きに丸めて狭める.rs"]
-mod 外向きに丸めて狭める;
-#[cfg(test)]
-#[path = "shape/外向きに丸めて狭めるtests.rs"]
-mod 外向きに丸めて狭めるtests;
+pub(crate) mod 外向きに丸めて狭める;
 #[path = "shape/大域の箱の成分.rs"]
 mod 大域の箱の成分;
 #[path = "shape/大域の箱の覆い.rs"]

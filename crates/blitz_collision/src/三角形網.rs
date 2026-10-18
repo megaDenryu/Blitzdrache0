@@ -41,19 +41,10 @@ mod 三角形網の検証;
 mod 三角形網の検証tests;
 #[path = "三角形網/三角形網の階層の構築def.rs"]
 mod 三角形網の階層の構築def;
-#[cfg(test)]
-#[path = "三角形網/問い合わせtest準備.rs"]
-mod 問い合わせtest準備;
 #[path = "三角形網/掃引の問い合わせ.rs"]
 mod 掃引の問い合わせ;
 #[path = "三角形網/木の走査のスタックdef.rs"]
 mod 木の走査のスタックdef;
-#[cfg(test)]
-#[path = "三角形網/総当たりtest準備.rs"]
-mod 総当たりtest準備;
-#[cfg(test)]
-#[path = "三角形網/総当たりとの一致tests.rs"]
-mod 総当たりとの一致tests;
 #[path = "三角形網/線分が三角形網に最初に当たる点def.rs"]
 mod 線分が三角形網に最初に当たる点def;
 #[path = "三角形網/線分の問い合わせ.rs"]
