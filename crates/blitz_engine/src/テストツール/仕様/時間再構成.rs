@@ -59,7 +59,7 @@ fn 動きベクトルは非有限の成分を拒む() {
 fn ビュー空間の奥行きは正でない値と非有限を拒む() {
     assert!(ビュー空間の奥行き::try_new(メートル::new(0.0)).is_err());
     assert!(ビュー空間の奥行き::try_new(メートル::new(-1.0)).is_err());
-    assert!(ビュー空間の奥行き::try_new(メートル::new(f32::INFINITY)).is_err());
+    assert!(ビュー空間の奥行き::try_new(メートル::new(1.0) * f32::INFINITY).is_err());
     assert!(ビュー空間の奥行き::try_new(メートル::new(0.1)).is_ok());
 }
 

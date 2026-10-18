@@ -90,6 +90,10 @@ pub(crate) enum 起動Error {
     世界の形を尋ねる口の失敗(#[from] crate::世界実行def::contract::世界の形を尋ねる口の実装Error),
     #[error("遮蔽で決めた表示距離へカメラを書き換えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
+    #[error("このフレームのカメラの操作意図をカメラへ当てられない: {0}")]
+    カメラの操作意図の適用不正(#[from] blitz_engine::カメラの操作意図の適用Error),
+    #[error("OSの入力から、このフレームのカメラの操作意図の角を作れない: {0}")]
+    カメラの操作意図の角が非有限(blitz_math::単位の量の生成Error),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
     XPBD計測の拘束グラフ不正(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("XPBDの計測素材の生成に失敗した: {0}")]
