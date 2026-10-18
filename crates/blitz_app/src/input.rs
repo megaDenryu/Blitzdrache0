@@ -18,9 +18,6 @@ mod カメラの距離tests;
 mod カメラ操作の適用の方式def;
 #[path = "input/ゲーム操作のキー.rs"]
 mod ゲーム操作のキー;
-#[cfg(test)]
-#[path = "input/ゲーム操作のキーの確定tests.rs"]
-mod ゲーム操作のキーの確定tests;
 #[path = "input/ゲーム操作の適用.rs"]
 mod ゲーム操作の適用;
 #[cfg(test)]

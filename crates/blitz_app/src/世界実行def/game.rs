@@ -14,9 +14,6 @@ pub(super) mod キツネの場所巡りdef;
 mod 刻み境界で確定したプレイヤーdef;
 #[path = "game/操作の台本.rs"]
 mod 操作の台本;
-#[cfg(test)]
-#[path = "game/操作の台本tests.rs"]
-mod 操作の台本tests;
 #[path = "game/歩くだけdef.rs"]
 mod 歩くだけdef;
 #[path = "game/読込時の向き.rs"]

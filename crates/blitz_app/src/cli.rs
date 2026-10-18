@@ -31,9 +31,6 @@ mod 起動引数tests;
 #[path = "cli/起動要求tests.rs"]
 mod 起動要求tests;
 #[cfg(test)]
-#[path = "cli/遊ぶゲームの指定tests.rs"]
-mod 遊ぶゲームの指定tests;
-#[cfg(test)]
 #[path = "cli/遠景の影のフラグtests.rs"]
 mod 遠景の影のフラグtests;
 

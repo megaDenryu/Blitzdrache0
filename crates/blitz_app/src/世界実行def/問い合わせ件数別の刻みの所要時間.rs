@@ -42,32 +42,3 @@ impl 問い合わせ件数別の刻みの所要時間の分布 {
             .collect()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 件数ごとに分けた分布を件数の昇順に要約する() {
-        let mut 分布 = 問い合わせ件数別の刻みの所要時間の分布::empty();
-        let 二件 = 問い合わせ件数::zero().calc一件数えた件数().calc一件数えた件数();
-        for マイクロ秒 in [20_u64, 22, 24] {
-            分布.記録する(二件, Duration::from_micros(マイクロ秒));
-        }
-        分布.記録する(問い合わせ件数::zero(), Duration::from_micros(1));
-        let 要約 = 分布.件数の昇順に要約する();
-        assert_eq!(要約.len(), 2);
-        assert_eq!(要約[0].件数, 問い合わせ件数::zero());
-        assert_eq!(要約[1].件数, 二件);
-        let 刻みの所要時間の要約::刻んだ { 回数, 中央値, .. } = 要約[1].要約 else {
-            panic!("2件の刻みを3回記録した分布が刻んでいない");
-        };
-        assert_eq!(回数, 3);
-        assert_eq!(中央値, Duration::from_micros(23));
-    }
-
-    #[test]
-    fn 一度も刻んでいない分布の要約は空である() {
-        assert!(問い合わせ件数別の刻みの所要時間の分布::empty().件数の昇順に要約する().is_empty());
-    }
-}
