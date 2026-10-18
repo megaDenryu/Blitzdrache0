@@ -29,6 +29,7 @@ impl 布の参照計算の条件 {
     }
 
     /// 刻み幅だけを替えた条件を返す。
+    #[must_use]
     pub fn with刻み幅(&self, 刻み幅: 刻み幅) -> Self {
         Self { 刻み幅, ..*self }
     }

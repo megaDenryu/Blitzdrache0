@@ -7,7 +7,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{クォータニオン, ローカル, ワールド, 位置, 変換, 軸ごとの倍率};
+use blitz_math::{クォータニオン, メートル, ローカル, ワールド, 位置, 変換, 軸ごとの倍率};
 
 use crate::テストツール::可視判定test準備::単位球;
 use crate::個体境界球;
