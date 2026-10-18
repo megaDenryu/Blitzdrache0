@@ -9,9 +9,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 建物の入口方向の生成Error {
     #[error("建物の入口方向のx成分が有限でない: {値}")]
-    x成分が非有限 { 値: f32 },
+    X成分が非有限 { 値: f32 },
     #[error("建物の入口方向のz成分が有限でない: {値}")]
-    z成分が非有限 { 値: f32 },
+    Z成分が非有限 { 値: f32 },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
@@ -28,7 +28,7 @@ impl 建物の入口方向 {
     /// x成分を置き換えた値。非有限なら型付きエラーで拒む。x と z を同じ型の引数に並べず、取り違えを書けなくする。
     pub fn try_with_x(self, x: f32) -> Result<Self, 建物の入口方向の生成Error> {
         if !x.is_finite() {
-            return Err(建物の入口方向の生成Error::x成分が非有限 { 値: x });
+            return Err(建物の入口方向の生成Error::X成分が非有限 { 値: x });
         }
         Ok(Self { x, ..self })
     }
@@ -36,7 +36,7 @@ impl 建物の入口方向 {
     /// z成分を置き換えた値。非有限なら型付きエラーで拒む。
     pub fn try_with_z(self, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
         if !z.is_finite() {
-            return Err(建物の入口方向の生成Error::z成分が非有限 { 値: z });
+            return Err(建物の入口方向の生成Error::Z成分が非有限 { 値: z });
         }
         Ok(Self { z, ..self })
     }
