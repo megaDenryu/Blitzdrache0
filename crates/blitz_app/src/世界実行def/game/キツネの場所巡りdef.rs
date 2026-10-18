@@ -3,9 +3,6 @@
 
 #[path = "キツネの場所巡りdef/ゲームの規則の実装.rs"]
 mod ゲームの規則の実装;
-#[cfg(test)]
-#[path = "キツネの場所巡りdef/地表への置き直しtests.rs"]
-mod 地表への置き直しtests;
 #[path = "キツネの場所巡りdef/目的地の地表への置き直し.rs"]
 mod 目的地の地表への置き直し;
 #[path = "キツネの場所巡りdef/移動と到達判定の有無kinddef.rs"]

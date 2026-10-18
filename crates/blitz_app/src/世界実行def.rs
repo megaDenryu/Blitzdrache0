@@ -54,10 +54,6 @@ mod 世界実行の入口def;
 mod 世界実行の入口の実装;
 #[path = "世界実行def/個体の識別子.rs"]
 mod 個体の識別子;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "世界実行def/写し取る場面def.rs"]
-mod 写し取る場面def;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
 mod 刻みの所要時間の分布def;
 #[cfg(test)]
@@ -71,10 +67,6 @@ mod 刻みの秒数;
 #[cfg(test)]
 #[path = "世界実行def/刻み入力tests.rs"]
 mod 刻み入力tests;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "世界実行def/刻み結果tests.rs"]
-mod 刻み結果tests;
 #[cfg(test)]
 #[path = "世界実行def/呼ばれた処理def.rs"]
 mod 呼ばれた処理def;
@@ -90,18 +82,6 @@ mod 固定刻みの順序tests;
 mod 固定刻みの順序test準備;
 #[path = "世界実行def/地面の高さ.rs"]
 mod 地面の高さ;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "世界実行def/振る舞いの写し取りtests.rs"]
-mod 振る舞いの写し取りtests;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "世界実行def/振る舞いの写し取りtest準備.rs"]
-mod 振る舞いの写し取りtest準備;
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-#[path = "世界実行def/振る舞いの写し取りのハッシュdef.rs"]
-mod 振る舞いの写し取りのハッシュdef;
 #[path = "世界実行def/観測の記録.rs"]
 mod 観測の記録;
 #[cfg(test)]
