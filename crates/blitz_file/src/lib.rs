@@ -81,6 +81,9 @@ mod 絶対ファイルパスdef;
 mod 絶対ファイルパスの雛形def;
 #[path = "親のディレクトリの扱いdef.rs"]
 mod 親のディレクトリの扱いdef;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 
 pub use ディレクトリの並びdef::ディレクトリList;
 pub use ディレクトリの中の項目def::ディレクトリの中の項目;

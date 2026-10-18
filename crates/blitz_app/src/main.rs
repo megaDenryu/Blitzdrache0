@@ -25,6 +25,9 @@ mod 埋め込みのxpbdシェーダー;
 mod 実行時アセット置き場def;
 #[path = "画面へ重ねるui.rs"]
 mod 画面へ重ねるui;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 
 use std::process::ExitCode;
 

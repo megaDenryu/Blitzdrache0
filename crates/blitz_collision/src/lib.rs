@@ -31,3 +31,6 @@ pub mod 接触点集合;
 mod 擬似乱数test準備;
 #[path = "高さ場.rs"]
 pub mod 高さ場;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;

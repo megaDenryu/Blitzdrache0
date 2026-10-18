@@ -35,6 +35,9 @@ mod 群可視材料の登録def;
 #[cfg(test)]
 #[path = "変換test準備.rs"]
 mod 変換test準備;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 
 pub use convert::toレンダラーの頂点;
 pub use シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;
