@@ -7,7 +7,7 @@ use crate::テストツール::存在理由の公理の試験のグラフ::{使�
 use crate::設計の検証::構造の法則::構造の法則の命題の集合を組む;
 
 #[test]
-fn 法則の集合は_MCommand_MStateMachineReadOnlyInput_MModelState_MUninterpretedInput_MCommandTuple_MModelEvent_の存在理由の公理の6つだけを持つ() {
+fn 法則の集合はコマンドと読むだけの入力と状態と解釈前の入力と命令の組と出来事の存在理由の公理の6つだけを持つ() {
     let 集合 = 構造の法則の命題の集合を組む();
     assert_eq!(集合.命題一覧().len(), 6);
     for マーカー名 in ["MCommand", "MStateMachineReadOnlyInput", "MModelState", "MUninterpretedInput", "MCommandTuple", "MModelEvent"] {

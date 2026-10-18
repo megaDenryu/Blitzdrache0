@@ -32,7 +32,7 @@ fn 設計解釈マーカーの正本の外でも設計解釈マーカーを上�
 
 // 反証: `where` 句を読まないと、`where Self: B` で書いた上位トレイト(`trait A: B` と同じ意味)を落とす。
 #[test]
-fn where_Self_B_で書いた境界を_trait_A_B_と同じ上位トレイトとして読む() {
+fn where句で自分へ課した境界を上位トレイトとして読む() {
     let 結果 = 原文から設計関係グラフと抽出の欠けを組む(&[(正本のパス, "pub trait M旅程: MModelState where Self: Sized {}\n")]);
     let 表記一覧 = 設計解釈マーカーの宣言の表記一覧(&結果);
     for 期待 in [

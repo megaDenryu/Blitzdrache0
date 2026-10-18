@@ -13,7 +13,7 @@ fn 設計解釈マーカーの実装から実装の宣言を出し設計関係�
 }
 
 #[test]
-fn 標準の_Result_への包括の実装を標準の型のノードへの設計解釈マーカーの宣言として出す() {
+fn 標準のresultへの包括の実装を標準の型のノードへの設計解釈マーカーの宣言として出す() {
     let 原文 = "impl<T, E> MResult for std::result::Result<T, E> {}\n";
     let 表記一覧 = 設計解釈マーカーの宣言の表記一覧(&原文から設計関係グラフと抽出の欠けを組む(&[("crates/blitz_design/src/設計解釈マーカー.rs", 原文)]));
     assert_eq!(表記一覧, vec!["std::result::Result は blitz_design::設計解釈マーカー::MResult を実装する".to_string()]);
