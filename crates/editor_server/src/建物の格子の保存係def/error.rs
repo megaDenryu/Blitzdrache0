@@ -71,6 +71,7 @@ fn カタログの破れの状態と種別(原因: &blitz_asset_compiler::建物
         blitz_asset_compiler::建物外形カタログの構築Error::部品ソースが無い { .. } | blitz_asset_compiler::建物外形カタログの構築Error::ファイルを書き込めない { .. } => {
             (StatusCode::INTERNAL_SERVER_ERROR, "部品置き場エラー")
         }
+        blitz_asset_compiler::建物外形カタログの構築Error::格子由来の建物の識別子が宣言の規則の建物と重なる { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "識別子重複エラー"),
         _ => (StatusCode::UNPROCESSABLE_ENTITY, "カタログ組み立てエラー"),
     }
 }
