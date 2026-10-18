@@ -6,14 +6,22 @@ mod cargo設定ファイルの解析;
 mod drop実装;
 #[path = "規約の検査/ecsの抽象名.rs"]
 mod ecsの抽象名;
-#[path = "規約の検査/graphiteのコード.rs"]
-mod graphiteのコード;
+#[path = "規約の検査/graphiteのマクロの本体の行の数え方.rs"]
+mod graphiteのマクロの本体の行の数え方;
+#[path = "規約の検査/graphiteの生成物test準備.rs"]
+mod graphiteの生成物test準備;
+#[path = "規約の検査/graphiteの生成物の見分け方.rs"]
+mod graphiteの生成物の見分け方;
 #[path = "規約の検査/graphiteの生成物の照合.rs"]
 mod graphiteの生成物の照合;
+#[path = "規約の検査/graphiteの生成物を取り込むモジュールの見分け方.rs"]
+mod graphiteの生成物を取り込むモジュールの見分け方;
 #[path = "規約の検査/two_tier_fold_boundary.rs"]
 mod two_tier_fold_boundary;
-#[path = "規約の検査/エディターがリポジトリを読まないことの検査.rs"]
-mod エディターがリポジトリを読まないことの検査;
+#[path = "規約の検査/エディターのソースがリポジトリに頼る書き方の検出.rs"]
+mod エディターのソースがリポジトリに頼る書き方の検出;
+#[path = "規約の検査/エディターのソースが無いときの違反.rs"]
+mod エディターのソースが無いときの違反;
 #[path = "規約の検査/エディターのコアの描画依存の検査.rs"]
 mod エディターのコアの描画依存の検査;
 #[path = "規約の検査/シェーダーの形.rs"]
@@ -40,8 +48,12 @@ mod 剛体の生の3つ組;
 mod 原文の字句解析;
 #[path = "規約の検査/型ごとの分量の集計.rs"]
 mod 型ごとの分量の集計;
-#[path = "規約の検査/型の分量の実装の引き当て.rs"]
-mod 型の分量の実装の引き当て;
+#[path = "規約の検査/型の分量のimplの帰属test準備.rs"]
+mod 型の分量のimplの帰属test準備;
+#[path = "規約の検査/型の分量のimplの帰属のクレートの境目.rs"]
+mod 型の分量のimplの帰属のクレートの境目;
+#[path = "規約の検査/型の分量のimplの帰属の経路の証明.rs"]
+mod 型の分量のimplの帰属の経路の証明;
 #[path = "規約の検査/宣言の間のコメント行.rs"]
 mod 宣言の間のコメント行;
 #[path = "規約の検査/廃止したビュー定数の照明.rs"]
