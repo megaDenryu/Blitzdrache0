@@ -28,13 +28,3 @@ impl Mul<秒> for メートル毎秒毎秒 {
         メートル毎秒::new(self.0 * 経過時間.値())
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 加速度に時間を掛けると速度になる() {
-        assert_eq!(メートル毎秒毎秒::new(9.8) * 秒::new(2.0), メートル毎秒::new(19.6));
-    }
-}

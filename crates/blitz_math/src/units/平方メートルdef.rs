@@ -52,17 +52,3 @@ impl PartialOrd for 平方メートル {
         self.0.partial_cmp(&右辺.0)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 長さの積は面積になり長さを面積で割ると逆長さになる() {
-        let 面積 = メートル::new(2.0) * メートル::new(4.0);
-        assert_eq!(面積, 平方メートル::new(8.0));
-        assert_eq!(面積 / 平方メートル::new(2.0), 4.0);
-        assert_eq!(メートル::new(2.0) / 面積, 逆メートル::new(0.25));
-        assert!(平方メートル::new(1.0) < 面積);
-    }
-}

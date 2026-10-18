@@ -12,18 +12,6 @@ use super::two_tier_position::二段の位置;
 use super::two_tier_position_error::二段の位置の生成Error;
 use crate::units::{try_to単精度の無次元量, メートル};
 
-impl 位置<ワールド> {
-    pub(super) fn fromメートルの値(x: f32, y: f32, z: f32) -> Self {
-        Self::new(メートル::new(x), メートル::new(y), メートル::new(z))
-    }
-}
-
-impl 変位<ワールド> {
-    pub(super) fn fromメートルの値(x: f32, y: f32, z: f32) -> Self {
-        Self::from成分(メートル::new(x), メートル::new(y), メートル::new(z))
-    }
-}
-
 /// 粗い位置と細かい位置の和を倍精度で評価した値。2つの単精度の和は倍精度で厳密に表せるため、不変条件(1)の検査はこれで行う。
 pub(super) fn 倍精度の和(対象: &二段の位置<ワールド>) -> [f64; 3] {
     let 和 = 対象.倍精度で評価した位置();
