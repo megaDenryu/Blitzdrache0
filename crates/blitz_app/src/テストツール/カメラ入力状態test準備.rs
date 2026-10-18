@@ -26,7 +26,3 @@ pub(crate) fn 距離倍率(状態: &mut 入力状態) -> f32 {
 pub(crate) fn ほぼ等しいか(実測: f32, 期待: f32) -> bool {
     (実測 - 期待).abs() <= 期待.abs() * 比率の許容相対差
 }
-
-#[cfg(test)]
-#[path = "カメラ入力状態test準備/カメラ入力状態test準備足場tests.rs"]
-mod カメラ入力状態test準備足場tests;

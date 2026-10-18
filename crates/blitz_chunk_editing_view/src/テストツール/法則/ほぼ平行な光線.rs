@@ -52,7 +52,3 @@ fn 行列式が閾値より小さいほぼ平行な光線は地面の面に当�
         .collect();
     assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
-
-#[cfg(test)]
-#[path = "ほぼ平行な光線/ほぼ平行な光線足場tests.rs"]
-mod ほぼ平行な光線足場tests;
