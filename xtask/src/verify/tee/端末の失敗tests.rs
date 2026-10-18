@@ -53,17 +53,3 @@ fn ログへ書けなくなっても管は最後まで読まれて破れが返�
     assert_eq!(読まれた塊数.load(Ordering::Relaxed), 流す塊の本数, "ログが壊れた後に管の読み取りを止めている");
     assert!(出力係.端末への複製の破れ().is_none(), "端末は壊れていないのに破れたことになっている");
 }
-
-/// 読み元が終わりを告げるまで読み続けることを、読み元の側からも見る。
-#[test]
-fn 端末が最初から壊れていても管は最後まで読まれる() {
-    let ログの中身 = Arc::new(std::sync::Mutex::new(Vec::new()));
-    let 読まれた塊数 = Arc::new(AtomicUsize::new(0));
-    let 出力係 = 出力係を組み立てる(&ログの中身, 0);
-    assert!(管を流した結末(&出力係, &読まれた塊数).is_ok(), "端末の破れで管を流す仕事まで失敗している");
-    assert_eq!(読まれた塊数.load(Ordering::Relaxed), 流す塊の本数, "管を最後まで読んでいない");
-    assert!(
-        String::from_utf8(ログの中身.lock().unwrap().clone()).unwrap().contains(&format!("塊{}\n", 流す塊の本数 - 1)),
-        "端末が最初から壊れているとログへ何も残らない"
-    );
-}

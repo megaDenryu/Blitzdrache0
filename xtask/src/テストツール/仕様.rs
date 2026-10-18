@@ -12,3 +12,5 @@ mod drop実装;
 mod ecsの抽象名;
 #[path = "仕様/two_tier_fold_boundary.rs"]
 mod two_tier_fold_boundary;
+#[path = "仕様/検証のログのファイル名.rs"]
+mod 検証のログのファイル名;
