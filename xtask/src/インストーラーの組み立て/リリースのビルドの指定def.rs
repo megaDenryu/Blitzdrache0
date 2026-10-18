@@ -13,42 +13,17 @@ pub(super) const 指定を渡す環境変数: &str = "CARGO_ENCODED_RUSTFLAGS";
 const 指定の区切り: &str = "\u{1f}";
 
 /// リリースのビルドの指定とは、release のビルドで rustc へ渡す指定の並びのことである。
-pub(super) struct リリースのビルドの指定(Vec<String>);
+pub(crate) struct リリースのビルドの指定(Vec<String>);
 
 impl リリースのビルドの指定 {
-    pub(super) fn new(フォルダ: 置き換えるフォルダ) -> Self {
+    pub(crate) fn new(フォルダ: 置き換えるフォルダ) -> Self {
         let 静的な実行時ライブラリ = ["-C".to_string(), "target-feature=+crt-static".to_string()];
         let 置き換え = フォルダ.置き換えの並び().into_iter().map(|置き換え| 置き換え.rustcへ渡す指定());
         Self(静的な実行時ライブラリ.into_iter().chain(置き換え).collect())
     }
 
     /// 環境変数 CARGO_ENCODED_RUSTFLAGS へ渡す値。
-    pub(super) fn 環境変数へ渡す値(&self) -> OsString {
+    pub(crate) fn 環境変数へ渡す値(&self) -> OsString {
         OsString::from(self.0.join(指定の区切り))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use std::ffi::OsString;
-    use std::path::PathBuf;
-
-    use super::リリースのビルドの指定;
-    use crate::インストーラーの組み立て::リポジトリルートdef::リポジトリルート;
-    use crate::インストーラーの組み立て::置き換えるフォルダdef::置き換えるフォルダ;
-
-    #[test]
-    fn 指定は静的な実行時ライブラリを先頭に持ち空白を含むパスを0x1fで区切って渡す() {
-        let 環境変数の値 = |名前: &str| (名前 == "USERPROFILE").then(|| OsString::from(r"C:\Users\a b"));
-        let ルート = リポジトリルート::from絶対パス(PathBuf::from(r"C:\devs\Blitz drache"));
-        let 指定 = リリースのビルドの指定::new(置き換えるフォルダ::from環境変数の値(環境変数の値, &ルート));
-        let 期待 = [
-            "-C",
-            "target-feature=+crt-static",
-            r"--remap-path-prefix=C:\Users\a b=~",
-            r"--remap-path-prefix=C:\devs=..",
-            r"--remap-path-prefix=C:\devs\Blitz drache=.",
-        ];
-        assert_eq!(指定.環境変数へ渡す値().into_string().ok(), Some(期待.join("\u{1f}")));
     }
 }

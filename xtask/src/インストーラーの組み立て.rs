@@ -10,29 +10,29 @@ mod インストーラーの組み立てerrordef;
 #[path = "インストーラーの組み立て/エディターの実行ファイルのクレートdef.rs"]
 mod エディターの実行ファイルのクレートdef;
 #[path = "インストーラーの組み立て/エディターの版def.rs"]
-mod エディターの版def;
+pub(crate) mod エディターの版def;
 #[path = "インストーラーの組み立て/パスの置き換えdef.rs"]
-mod パスの置き換えdef;
+pub(crate) mod パスの置き換えdef;
 #[path = "インストーラーの組み立て/パッケージ名def.rs"]
-mod パッケージ名def;
+pub(crate) mod パッケージ名def;
 #[path = "インストーラーの組み立て/ビルドの出力先def.rs"]
 mod ビルドの出力先def;
 #[path = "インストーラーの組み立て/ライセンス表示の作り手def.rs"]
 mod ライセンス表示の作り手def;
 #[path = "インストーラーの組み立て/ライセンス表示の生成の警告def.rs"]
-mod ライセンス表示の生成の警告def;
+pub(crate) mod ライセンス表示の生成の警告def;
 #[path = "インストーラーの組み立て/リポジトリルートdef.rs"]
-mod リポジトリルートdef;
+pub(crate) mod リポジトリルートdef;
 #[path = "インストーラーの組み立て/リリースのビルドの指定def.rs"]
-mod リリースのビルドの指定def;
+pub(crate) mod リリースのビルドの指定def;
 #[path = "インストーラーの組み立て/ワークスペースのクレート名の一覧def.rs"]
-mod ワークスペースのクレート名の一覧def;
+pub(crate) mod ワークスペースのクレート名の一覧def;
 #[path = "インストーラーの組み立て/作ったライセンス表示def.rs"]
 mod 作ったライセンス表示def;
 #[path = "インストーラーの組み立て/組んだエディターの実行ファイルdef.rs"]
 mod 組んだエディターの実行ファイルdef;
 #[path = "インストーラーの組み立て/置き換えるフォルダdef.rs"]
-mod 置き換えるフォルダdef;
+pub(crate) mod 置き換えるフォルダdef;
 
 use crate::verify::検証の出力ルート;
 use innosetupのコンパイラdef::InnoSetupのコンパイラ;

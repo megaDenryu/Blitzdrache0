@@ -14,3 +14,9 @@ mod ecsの抽象名;
 mod two_tier_fold_boundary;
 #[path = "仕様/検証のログのファイル名.rs"]
 mod 検証のログのファイル名;
+#[path = "仕様/graphiteのコード.rs"]
+mod graphiteのコード;
+#[path = "仕様/インストーラーのライセンス表示.rs"]
+mod インストーラーのライセンス表示;
+#[path = "仕様/インストーラーのリリースのビルド.rs"]
+mod インストーラーのリリースのビルド;

@@ -24,7 +24,7 @@ impl パッケージ名 {
     }
 
     /// ソースに書いた定数から作る。定数の評価の中で検証するため、受けられない形の定数はコンパイルが通らない。
-    pub(super) const fn from定数(名前: &'static str) -> Self {
+    pub(crate) const fn from定数(名前: &'static str) -> Self {
         assert!(Self::受けられる形か(名前), "パッケージ名の定数が、英数字と - と _ だけから成り数字で始まらない形になっていない");
         Self(Cow::Borrowed(名前))
     }
@@ -55,35 +55,5 @@ impl AsRef<OsStr> for パッケージ名 {
 impl std::fmt::Display for パッケージ名 {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         書き手.write_str(&self.0)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::パッケージ名;
-
-    fn 受けるか(名前: &str) -> bool {
-        パッケージ名::try_new(名前.to_string()).is_ok()
-    }
-
-    #[test]
-    fn 英数字とハイフンと下線だけの名前を受ける() {
-        assert!(受けるか("blitz_editor"));
-        assert!(受けるか("cargo-about"));
-        assert!(受けるか("a1"));
-    }
-
-    #[test]
-    fn 空の名前と数字で始まる名前と記号や空白を含む名前は受けない() {
-        assert!(!受けるか(""));
-        assert!(!受けるか("1abc"));
-        assert!(!受けるか("foo 1.2.3"));
-        assert!(!受けるか("foo'"));
-        assert!(!受けるか("crates/foo"));
-    }
-
-    #[test]
-    fn 定数から作った名前と読んだ名前は同じ文字列なら等しい() {
-        assert_eq!(Ok(パッケージ名::from定数("blitz_math")), パッケージ名::try_new("blitz_math".to_string()).map_err(|誤り| 誤り.to_string()));
     }
 }
