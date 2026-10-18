@@ -5,16 +5,10 @@ use blitz_math::{ローカル, ワールド, 変換, 大域メートル, 大域�
 
 use super::anchor;
 use super::error::描画入力の変換Error;
+use crate::変換test準備::原点の頂点;
 
 fn 描画対象を作る(識別番号: u64, 所有チャンク: チャンク座標) -> 描画対象データ {
-    let メッシュ = メッシュデータ::from単一プリミティブ(
-        vec![match メッシュ頂点属性::default().try_with位置([0.0, 0.0, 0.0]) {
-            Ok(頂点) => 頂点,
-            Err(原因) => panic!("テストの頂点は有限のはず: {原因}"),
-        }],
-        vec![0],
-        None,
-    );
+    let メッシュ = メッシュデータ::from単一プリミティブ(vec![原点の頂点()], vec![0], None);
     let マテリアル = マテリアルデータ::金属粗さPBR(金属粗さPBRデータ {
         ベースカラー: None,
         金属粗さ: None,

@@ -7,9 +7,9 @@ mod 逆バインド行列;
 
 use std::collections::HashMap;
 
-use blitz_math::変換;
+use blitz_math::{クォータニオン, 位置, 変換};
 
-use blitz_engine::{ジョイント, スキンデータ, 静的TRS};
+use blitz_engine::{ジョイント, スキンデータ, 軸ごとの倍率, 静的TRS, 静的TRSの生成Error};
 
 use crate::error::アセットのコンパイルError;
 
@@ -54,10 +54,13 @@ pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メ�
 }
 
 /// ノードの静的ローカル姿勢(判断49)。行列指定のノードでも`Transform::decomposed`が
-/// TRSへ分解するため、指定方式によらず一様に扱える。
+/// TRSへ分解するため、指定方式によらず一様に扱える。回転は正規化して受け入れ、長さが0に近い回転を拒む。
 fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, アセットのコンパイルError> {
     let (平行移動, 回転, スケール) = ノード.transform().decomposed();
-    Ok(静的TRS::default().try_with平行移動(平行移動)?.try_with回転(回転)?.try_withスケール(スケール)?)
+    let 平行移動 = 位置::try_fromxyz配列(平行移動).map_err(|_| 静的TRSの生成Error::平行移動が非有限)?;
+    let 回転 = クォータニオン::try_new(回転[0], 回転[1], 回転[2], 回転[3]).map_err(|_| 静的TRSの生成Error::回転が不正)?;
+    let スケール = 軸ごとの倍率::try_fromxyz配列(スケール).map_err(|_| 静的TRSの生成Error::スケールが非有限)?;
+    Ok(静的TRS::new(平行移動, 回転, スケール))
 }
 
 fn メッシュを持つノードのスキン(文書: &開いた文書, 対象メッシュ添字: usize) -> Option<gltf::Skin<'_>> {

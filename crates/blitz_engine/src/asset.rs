@@ -10,8 +10,6 @@ mod joint;
 mod pbr_material_data;
 #[path = "asset/static_trs.rs"]
 mod static_trs;
-#[path = "asset/静的TRSの生成errordef.rs"]
-mod 静的TRSの生成errordef;
 #[path = "asset/アセットメタデータdef.rs"]
 mod アセットメタデータdef;
 #[path = "asset/アニメーションクリップdef.rs"]
@@ -26,10 +24,10 @@ mod キーフレームのチャンネル;
 mod キーフレームのチャンネルの生成errordef;
 #[path = "asset/シーンデータdef.rs"]
 mod シーンデータdef;
-#[path = "asset/ジョイントアニメーションチャンネルdef.rs"]
-mod ジョイントアニメーションチャンネルdef;
 #[path = "asset/ジョイントの生成errordef.rs"]
 mod ジョイントの生成errordef;
+#[path = "asset/ジョイントアニメーションチャンネルdef.rs"]
+mod ジョイントアニメーションチャンネルdef;
 #[path = "asset/スキンデータdef.rs"]
 mod スキンデータdef;
 #[path = "asset/スキン頂点属性def.rs"]
@@ -66,6 +64,8 @@ mod 実行時シーンの読み込みerrordef;
 pub(crate) mod 実行時形式;
 #[path = "asset/実行時形式のファイルdef.rs"]
 mod 実行時形式のファイルdef;
+#[path = "asset/掌の向きdef.rs"]
+mod 掌の向きdef;
 #[path = "asset/描画対象の識別子.rs"]
 mod 描画対象の識別子;
 #[path = "asset/描画対象データdef.rs"]
@@ -82,6 +82,16 @@ mod 材質集合def;
 mod 材質集合の生成errordef;
 #[path = "asset/補間方式.rs"]
 mod 補間方式;
+#[path = "asset/軸ごとの倍率def.rs"]
+mod 軸ごとの倍率def;
+#[path = "asset/軸ごとの倍率の生成errordef.rs"]
+mod 軸ごとの倍率の生成errordef;
+#[path = "asset/静的TRSの生成errordef.rs"]
+mod 静的TRSの生成errordef;
+#[path = "asset/頂点の接線def.rs"]
+mod 頂点の接線def;
+#[path = "asset/頂点の接線の生成errordef.rs"]
+mod 頂点の接線の生成errordef;
 #[path = "asset/高さ場の標本数def.rs"]
 mod 高さ場の標本数def;
 pub use catalog::{カタログ, ファイルに書くカタログ};
@@ -90,7 +100,6 @@ pub use instance::{インスタンス群, インスタンス群の生成Error, �
 pub use joint::ジョイント;
 pub use pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
 pub use static_trs::静的TRS;
-pub use 静的TRSの生成errordef::静的TRSの生成Error;
 pub use アセットメタデータdef::アセットメタデータ;
 pub use アニメーションクリップdef::アニメーションクリップ;
 pub use アニメーションクリップの生成errordef::アニメーションクリップの生成Error;
@@ -98,8 +107,8 @@ pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
 pub use キーフレームのチャンネルの生成errordef::チャンネルの生成Error;
 pub use シーンデータdef::シーンデータ;
-pub use ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル;
 pub use ジョイントの生成errordef::ジョイントの生成Error;
+pub use ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル;
 pub use スキンデータdef::スキンデータ;
 pub use スキン頂点属性def::スキン頂点属性;
 pub use テクスチャデータdef::テクスチャデータ;
@@ -122,6 +131,7 @@ pub use 実行時形式::{
     高さ場の実行時形式の読み書きError,
 };
 pub use 実行時形式のファイルdef::*;
+pub use 掌の向きdef::掌の向きKind;
 pub use 描画対象の識別子::描画対象ID;
 pub use 描画対象データdef::描画対象データ;
 pub use 描画形状def::描画形状;
@@ -130,4 +140,9 @@ pub use 材質スロット割当def::材質スロット割当;
 pub use 材質集合def::材質集合;
 pub use 材質集合の生成errordef::材質集合の生成Error;
 pub use 補間方式::補間Kind;
+pub use 軸ごとの倍率def::軸ごとの倍率;
+pub use 軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
+pub use 静的TRSの生成errordef::静的TRSの生成Error;
+pub use 頂点の接線def::頂点の接線;
+pub use 頂点の接線の生成errordef::頂点の接線の生成Error;
 pub use 高さ場の標本数def::高さ場の標本数;

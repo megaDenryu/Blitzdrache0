@@ -6,7 +6,7 @@ use std::marker::PhantomData;
 use glam::Vec3;
 
 use super::space::空間;
-use crate::units::メートル;
+use crate::units::{メートル, 単位の量の生成Error};
 
 /// 型パラメータ`空間`が属する座標系を表す位置。異なる空間どうしの位置は
 /// 直接演算できず、`変換`を介してのみ写像できる。
@@ -23,6 +23,12 @@ impl<空間種: 空間> 位置<空間種> {
             内部: Vec3::new(x.値(), y.値(), z.値()),
             _空間: PhantomData,
         }
+    }
+
+    /// x・y・zの順に並べたメートルの成分から位置を作る。外から読んだ成分(ファイル・外部のライブラリ)を受け入れるときに使い、非有限の成分を拒む。
+    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 単位の量の生成Error> {
+        let [x, y, z] = 成分;
+        Ok(Self::new(メートル::try_new(x)?, メートル::try_new(y)?, メートル::try_new(z)?))
     }
 
     pub fn x(&self) -> メートル {

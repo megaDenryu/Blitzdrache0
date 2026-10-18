@@ -1,10 +1,12 @@
 //! ジョイント階層を読み、頂点スキン属性との整合を検査する。
 
-use blitz_math::{ローカル, 変換};
+use blitz_math::{クォータニオン, ローカル, 位置, 変換};
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use crate::asset::{joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
+use crate::asset::{
+    joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性, 軸ごとの倍率def::軸ごとの倍率, 静的TRSの生成errordef::静的TRSの生成Error
+};
 
 const ジョイント最小長: usize = 105;
 
@@ -42,10 +44,11 @@ fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント�
 }
 
 fn try_静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, アセットの実行時形式の読み書きError> {
-    let 平行移動 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    let 回転 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    let スケール = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    Ok(静的TRS::default().try_with平行移動(平行移動)?.try_with回転(回転)?.try_withスケール(スケール)?)
+    let 平行移動 = 位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| 静的TRSの生成Error::平行移動が非有限)?;
+    let [x, y, z, w] = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
+    let 回転 = クォータニオン::try_from単位長の成分(x, y, z, w).map_err(|_| 静的TRSの生成Error::回転が不正)?;
+    let スケール = 軸ごとの倍率::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| 静的TRSの生成Error::スケールが非有限)?;
+    Ok(静的TRS::new(平行移動, 回転, スケール))
 }
 
 /// 描画対象でなく属性一覧そのものを受け取るのは、描画対象の形状が版で変わる一方この検査の内容は変わらないためである。

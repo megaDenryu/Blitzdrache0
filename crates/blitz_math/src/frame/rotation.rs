@@ -8,6 +8,9 @@ use glam::Quat;
 use super::space::空間;
 pub(super) use super::クォータニオンの生成errordef::クォータニオンの生成Error;
 
+/// 読み戻した回転の長さが1から離れてよい幅。焼いたf32の丸めを受け入れ、明らかに壊れた値だけを拒む。`方向`の許容差と同じ考え方で置く。
+const 単位長の許容差: f32 = 1.0e-3;
+
 /// `入力空間`から`出力空間`への回転(判断43: 数学DDD)。`変換`と対になる幻影型様式で、
 /// 型が合うときのみTRS合成・スケルトン階層の乗算に使える。
 #[repr(transparent)]
@@ -42,6 +45,20 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
             return Err(クォータニオンの生成Error::ゼロ長);
         }
         Ok(Self::from内部(内部.normalize()))
+    }
+
+    /// 長さがすでに1のx・y・z・w成分から回転を作る。書き出した回転を読み戻すときに使い、正規化し直さないため、書き出す前と同じ値に戻る。
+    /// 非有限の成分と、長さが1から離れた入力を型付きエラーで拒む。
+    pub fn try_from単位長の成分(x: f32, y: f32, z: f32, w: f32) -> Result<Self, クォータニオンの生成Error> {
+        if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
+            return Err(クォータニオンの生成Error::非有限成分 { x, y, z, w });
+        }
+        let 内部 = Quat::from_xyzw(x, y, z, w);
+        let 長さ = 内部.length();
+        if (長さ - 1.0).abs() > 単位長の許容差 {
+            return Err(クォータニオンの生成Error::単位長でない { 長さ });
+        }
+        Ok(Self::from内部(内部))
     }
 
     /// 球面線形補間。t=0で`self`、t=1で`他方`と一致する。

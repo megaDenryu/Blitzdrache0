@@ -24,10 +24,12 @@ pub struct ジョイント {
 impl ジョイント {
     /// 逆バインド行列に非有限の成分があれば拒む。
     pub fn try_new(親添字: Option<usize>, 逆バインド行列: 変換<ローカル, ローカル>, バインド時: 静的TRS) -> Result<Self, ジョイントの生成Error> {
-        if !逆バインド行列.gpu境界用の列優先配列().iter().flatten().all(|成分| 成分.is_finite()) {
+        if !逆バインド行列.全成分が有限か() {
             return Err(ジョイントの生成Error::逆バインド行列が非有限);
         }
-        Ok(Self { 親添字, 逆バインド行列, バインド時 })
+        Ok(Self {
+            親添字, 逆バインド行列, バインド時
+        })
     }
 
     pub fn 親添字(&self) -> Option<usize> {

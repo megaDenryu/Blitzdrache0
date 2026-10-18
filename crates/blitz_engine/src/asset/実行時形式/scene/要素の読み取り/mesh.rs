@@ -1,12 +1,16 @@
 //! メッシュの頂点一覧・インデックス一覧を検証して読み、版ごとのプリミティブ列の有無を吸収する。
 //! 版1から版3はプリミティブ列を持たないため、全インデックスを材質スロット0で塗る1件のプリミティブ列へ変換して最新の型を作る。
 
+use blitz_math::{位置, 方向};
+
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use super::super::メッシュ要素のバイト長::{インデックス長, 頂点長};
 use super::{メッシュのスキン頂点の読み取り, メッシュプリミティブの読み取り};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::メッシュ頂点属性def::メッシュ頂点属性;
+use crate::asset::メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
+use crate::asset::頂点の接線def::頂点の接線;
 
 /// 版1から版3のメッシュを読み、単一プリミティブのメッシュへ変換する。
 pub(in crate::asset::実行時形式::scene) fn try_旧版を読む(入力: &mut 読取位置<'_>) -> Result<メッシュデータ, アセットの実行時形式の読み書きError> {
@@ -53,9 +57,9 @@ fn try_頂点とインデックスを読む(入力: &mut 読取位置<'_>) -> Re
 }
 
 fn try_頂点を読む(入力: &mut 読取位置<'_>) -> Result<メッシュ頂点属性, アセットの実行時形式の読み書きError> {
-    let 位置 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    let 法線 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    let 接線 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
+    let 位置 = 位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| メッシュ頂点属性の生成Error::位置が非有限)?;
+    let 法線 = 方向::try_new(入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?).map_err(|_| メッシュ頂点属性の生成Error::法線が不正)?;
+    let 接線 = 頂点の接線::try_fromxyzw配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| メッシュ頂点属性の生成Error::接線が不正)?;
     let uv = [入力.try_f32()?, 入力.try_f32()?];
-    Ok(メッシュ頂点属性::default().try_with位置(位置)?.try_with法線(法線)?.try_with接線(接線)?.with_uv(uv))
+    Ok(メッシュ頂点属性::new(位置, 法線, 接線, uv))
 }

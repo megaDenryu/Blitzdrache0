@@ -19,9 +19,11 @@ impl アニメーションクリップ {
     pub fn try_new(名前: String, 継続秒: 秒, ジョイントチャンネル一覧: Vec<ジョイントアニメーションチャンネル>) -> Result<Self, アニメーションクリップの生成Error> {
         let 値 = 継続秒.値();
         if !値.is_finite() || 値 < 0.0 {
-            return Err(アニメーションクリップの生成Error::継続秒が不正);
+            return Err(アニメーションクリップの生成Error::継続秒が負か非有限);
         }
-        Ok(Self { 名前, 継続秒, ジョイントチャンネル一覧 })
+        Ok(Self {
+            名前, 継続秒, ジョイントチャンネル一覧
+        })
     }
 
     pub fn 名前(&self) -> &str {
