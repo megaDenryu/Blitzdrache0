@@ -40,6 +40,9 @@ mod チャンク編集の変更の範囲def;
 #[cfg(test)]
 #[path = "チャンク編集の道具のコアtests.rs"]
 mod チャンク編集の道具のコアtests;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ドラッグ中の仮の地形def.rs"]
 mod ドラッグ中の仮の地形def;
 #[path = "保存の形def.rs"]
