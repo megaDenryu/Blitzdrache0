@@ -31,11 +31,6 @@ impl 表示の周期 {
         }
     }
 
-    /// 周期の長さ。
-    pub(crate) fn 長さ(&self) -> Duration {
-        self.0
-    }
-
     /// 周期の半分の長さ。
     pub(crate) fn 半分の長さ(&self) -> Duration {
         self.0 / 2
