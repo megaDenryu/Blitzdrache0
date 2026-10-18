@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used)]
 
-use crate::{フレームの処理位置, フレーム構成, フレーム構成の生成Error, 深度プリパス方式};
+use crate::{フレームの処理位置, フレーム構成, フレーム構成の生成Error};
 
 #[test]
 fn 依存順のフレームの処理位置の列を保持する() {

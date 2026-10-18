@@ -11,7 +11,7 @@ use super::視点ごとに区切ったパスの名前def::{視点ごとに区切
 use crate::vulkan::graph::{パスの名前List, 区切りを持つパスの名前};
 
 /// 記録しないことが既定である。記録を始めてから3Dの描画を1回も送信していない状態を、空の並びと区別して持つ。
-pub(crate) enum パスの名前listの記録 {
+pub(in crate::renderer) enum パスの名前listの記録 {
     記録しない,
     まだ1フレームも積んでいない,
     積んだ {
@@ -25,17 +25,17 @@ impl パスの名前listの記録 {
         Self::記録しない
     }
 
-    pub(crate) fn 始める(&mut self) {
+    pub(super) fn 始める(&mut self) {
         *self = Self::まだ1フレームも積んでいない;
     }
 
     /// 記録を始めた実行か。始めた実行だけが、グラフを積む前にパスの名前を写す。
-    pub(crate) fn 記録するか(&self) -> bool {
+    pub(in crate::renderer) fn 記録するか(&self) -> bool {
         !matches!(self, Self::記録しない)
     }
 
     /// 送信した3Dの描画1回ぶんの並びで、前のフレームの並びを差し替える。`視点の順番一覧`は区切りの視点と同じ数で、同じ描いた順に並ぶ。パスの名前を写さないフレームでは空である。
-    pub(crate) fn 差し替える(&mut self, パスの名前: Option<区切りを持つパスの名前>, 視点の順番一覧: Vec<視点の入力の順番>) {
+    pub(super) fn 差し替える(&mut self, パスの名前: Option<区切りを持つパスの名前>, 視点の順番一覧: Vec<視点の入力の順番>) {
         let Some(並び) = パスの名前 else {
             assert!(!self.記録するか(), "パスの並びの記録を始めた実行で、送信した3Dの描画がパスの名前を写していない(記録の配線のバグ)");
             assert!(視点の順番一覧.is_empty(), "パスの名前を写さないフレームで、描いた視点の入力の順番を作った(記録の配線のバグ)");
@@ -51,7 +51,7 @@ impl パスの名前listの記録 {
     }
 
     /// 最後に送信した3Dの描画のフレームの並び。記録していないか、まだ1フレームも積んでいなければ`None`である。
-    pub(crate) fn 最後のフレーム(&self) -> Option<&パスの名前List> {
+    pub(in crate::renderer) fn 最後のフレーム(&self) -> Option<&パスの名前List> {
         match self {
             Self::積んだ { 並び, .. } => Some(並び.並び()),
             Self::記録しない | Self::まだ1フレームも積んでいない => None,
@@ -59,7 +59,7 @@ impl パスの名前listの記録 {
     }
 
     /// 最後に送信した3Dの描画のフレームの並びを、共有の前段と視点ごとに区切った値。記録していないか、まだ1フレームも積んでいなければ`None`である。
-    pub(crate) fn 最後のフレームを視点ごとに区切る(&self) -> Option<視点ごとに区切ったパスの名前> {
+    pub(in crate::renderer) fn 最後のフレームを視点ごとに区切る(&self) -> Option<視点ごとに区切ったパスの名前> {
         match self {
             Self::積んだ { 並び, 視点の順番一覧 } => Some(視点ごとに区切ったパスの名前::from区切りと順番(並び, 視点の順番一覧)),
             Self::記録しない | Self::まだ1フレームも積んでいない => None,

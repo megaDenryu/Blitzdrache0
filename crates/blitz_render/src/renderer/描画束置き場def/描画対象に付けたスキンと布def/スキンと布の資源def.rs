@@ -12,7 +12,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 /// スキンと布のGPU資源の組。既定の値は、スキンも布も持たない組である。
 #[must_use = "スキンと布の資源は、付けるか破棄待ちへ預けるか破棄しなければGPU資源が漏れる"]
 #[derive(Default)]
-pub(crate) struct スキンと布の資源 {
+pub(in crate::renderer) struct スキンと布の資源 {
     スキン: Option<付けたスキン>,
     布: Option<付けた布>,
 }

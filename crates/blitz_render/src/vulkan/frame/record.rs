@@ -25,15 +25,15 @@ pub(crate) mod パスの名前;
 #[path = "record/フレームのグラフの組み立て.rs"]
 pub(crate) mod フレームのグラフの組み立て;
 #[path = "record/光のにじみの拡大パス.rs"]
-pub(crate) mod 光のにじみの拡大パス;
+mod 光のにじみの拡大パス;
 #[path = "record/光のにじみの縮小パス.rs"]
-pub(crate) mod 光のにじみの縮小パス;
+mod 光のにじみの縮小パス;
 #[path = "record/全画面の描画.rs"]
 mod 全画面の描画;
 #[path = "record/局所可視性のパス.rs"]
 mod 局所可視性のパス;
 #[path = "record/布のパス.rs"]
-pub(crate) mod 布のパス;
+mod 布のパス;
 #[path = "record/影の描画.rs"]
 mod 影の描画;
 #[path = "record/影の描画パス.rs"]

@@ -29,7 +29,7 @@ pub(super) fn calc画像数(能力: &vk::SurfaceCapabilitiesKHR) -> u32 {
 /// 提示の方式に合う提示モードを選ぶ。待たずに最新を出す方式は MAILBOX を使い、サーフェスが対応していなければ FIFO にする。
 /// すぐ出す方式は IMMEDIATE を使い、無ければ MAILBOX を使う。どちらも無ければ FIFO へ戻さずに失敗を返す。FIFO では垂直同期の待ちがフレームのGPU時間に混ざるためである。
 /// 前提: FIFO はどのサーフェスも対応する(Vulkan の仕様が対応を必須と定める)。
-pub(crate) fn try_提示モードを選ぶ(方式: 提示の方式, 対応する提示モード: &[vk::PresentModeKHR]) -> Result<vk::PresentModeKHR, レンダラーError> {
+pub(super) fn try_提示モードを選ぶ(方式: 提示の方式, 対応する提示モード: &[vk::PresentModeKHR]) -> Result<vk::PresentModeKHR, レンダラーError> {
     let 対応するか = |モード: vk::PresentModeKHR| 対応する提示モード.contains(&モード);
     match 方式 {
         提示の方式::垂直同期を待つ => Ok(vk::PresentModeKHR::FIFO),

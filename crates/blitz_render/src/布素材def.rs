@@ -8,7 +8,7 @@
 //! 生成の口が受け取る検証前の材料は`布素材の材料def`が持つ。
 
 #[path = "布素材def/coloring.rs"]
-pub(crate) mod coloring;
+mod coloring;
 #[path = "布素材def/constants.rs"]
 mod constants;
 #[path = "布素材def/error.rs"]
@@ -29,9 +29,6 @@ mod 布素材tests;
 mod 布素材test準備;
 #[path = "布素材def/布素材の曲げ拘束def.rs"]
 mod 布素材の曲げ拘束def;
-#[cfg(test)]
-#[path = "布素材def/曲げ拘束tests.rs"]
-mod 曲げ拘束tests;
 #[path = "布素材def/布素材の材料def.rs"]
 mod 布素材の材料def;
 #[path = "布素材def/布素材の目標拘束def.rs"]
@@ -40,6 +37,9 @@ mod 布素材の目標拘束def;
 mod 布素材の粒子def;
 #[path = "布素材def/布素材の距離拘束def.rs"]
 mod 布素材の距離拘束def;
+#[cfg(test)]
+#[path = "布素材def/曲げ拘束tests.rs"]
+mod 曲げ拘束tests;
 #[path = "布素材def/目標の更新対応def.rs"]
 mod 目標の更新対応def;
 #[cfg(test)]

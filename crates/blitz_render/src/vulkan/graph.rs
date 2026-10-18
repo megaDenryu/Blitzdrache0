@@ -64,8 +64,6 @@ pub(crate) use カラー添付列def::カラー添付列;
 pub(crate) use クリア指定def::クリア指定;
 #[cfg(test)]
 pub(crate) use バリアの導出::{バリアを導出する, 地点別バリア, 画像バリア記述, 配置切り替え位置};
-#[cfg(test)]
-pub(crate) use パスの区切りdef::パスの区切り;
 pub(crate) use パスの区切りdef::区切りを持つパスの名前;
 pub use パスの名前listdef::パスの名前List;
 pub(crate) use 初期状態::{

@@ -13,7 +13,7 @@ mod upload;
 #[path = "texture/view.rs"]
 mod view;
 #[path = "texture/形式の対応.rs"]
-pub(crate) mod 形式の対応;
+mod 形式の対応;
 #[path = "texture/材質テクスチャ表のサンプラー.rs"]
 pub(crate) mod 材質テクスチャ表のサンプラー;
 #[path = "texture/縮小段の有無def.rs"]

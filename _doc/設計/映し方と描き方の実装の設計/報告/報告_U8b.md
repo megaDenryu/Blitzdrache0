@@ -11,9 +11,9 @@
 - `shaders/view_uniform.slang`
 - `crates/blitz_render/src/vulkan/uniform/ビュー定数内容def.rs`
 - `crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs`
-- 新規 `crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs`
-- `crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
-- `crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
+- 新規 `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
 - `crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み.rs`
 - `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
 

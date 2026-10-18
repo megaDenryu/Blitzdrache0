@@ -17,25 +17,25 @@
 use super::seen_record::既出記録;
 use crate::可視個体の選別::{パス別描画範囲, 可視ID列Error, 可視パス, 段別描画範囲};
 
-pub(crate) struct 可視ID列の内容検査 {
+pub(super) struct 可視ID列の内容検査 {
     個体数: u32,
     記録: 既出記録,
 }
 
 impl 可視ID列の内容検査 {
     /// 束の読込時に1回だけ呼ぶ。以後この型は確保を行わない。
-    pub(crate) fn new(個体数: u32) -> Self {
+    pub(super) fn new(個体数: u32) -> Self {
         Self {
             個体数, 記録: 既出記録::new(個体数)
         }
     }
 
-    pub(crate) fn 個体数(&self) -> u32 {
+    pub(super) fn 個体数(&self) -> u32 {
         self.個体数
     }
 
     /// 途中で拒否したときに記録が進行中の世代のまま残るが、次の検査は世代を進めてから読むため影響しない。
-    pub(crate) fn check(&self, 可視id列: &[u32], 段範囲一覧: &[段別描画範囲]) -> Result<(), 可視ID列Error> {
+    pub(super) fn check(&self, 可視id列: &[u32], 段範囲一覧: &[段別描画範囲]) -> Result<(), 可視ID列Error> {
         self.check段別個体数の合計(段範囲一覧)?;
         for パス in 可視パス::全パス() {
             let 世代 = self.記録.世代を進める();

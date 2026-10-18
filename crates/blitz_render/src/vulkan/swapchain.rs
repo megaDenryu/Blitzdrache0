@@ -3,7 +3,7 @@
 #[path = "swapchain/create.rs"]
 mod create;
 #[path = "swapchain/select.rs"]
-pub(crate) mod select;
+mod select;
 #[path = "swapchain/スワップチェーン画像添字def.rs"]
 mod スワップチェーン画像添字def;
 

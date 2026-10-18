@@ -17,7 +17,7 @@ pub enum 簡単な描き方の有無 {
 
 impl 簡単な描き方の有無 {
     /// レンダラーの作り方が受けた指定から、使うかどうかを返す。指定していなければ指定し忘れとして、使うのに後処理を組まない構成なら構成の食い違いとして返す。
-    pub(crate) fn try_from指定(指定: Option<Self>, 構成: &フレーム構成) -> Result<Self, 生成要求不一致Error> {
+    pub(in crate::renderer) fn try_from指定(指定: Option<Self>, 構成: &フレーム構成) -> Result<Self, 生成要求不一致Error> {
         match 指定 {
             None => Err(生成要求不一致Error::簡単な描き方を指定していない),
             Some(Self::使う) if !構成.含むか(フレームの処理位置::光のにじみと明るさの圧縮) => Err(生成要求不一致Error::簡単な描き方が後処理を要る),

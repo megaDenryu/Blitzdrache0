@@ -18,7 +18,7 @@
 mod bake;
 mod error;
 mod geometry;
-pub(crate) mod integration;
+mod integration;
 mod mapping;
 mod medium;
 pub(crate) mod narrowing;

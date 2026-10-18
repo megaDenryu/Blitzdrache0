@@ -17,7 +17,7 @@ mod 残しておく3dの絵を持つ視点の番号def;
 #[path = "視点ごとの描画資源の表def/生成材料def.rs"]
 mod 生成材料def;
 #[path = "視点ごとの描画資源の表def/番号で指す位置の並びdef.rs"]
-pub(crate) mod 番号で指す位置の並びdef;
+pub(in crate::renderer) mod 番号で指す位置の並びdef;
 #[path = "視点ごとの描画資源の表def/破棄待ちの列def.rs"]
 mod 破棄待ちの列def;
 #[path = "視点ごとの描画資源の表def/確かめた視点の位置def.rs"]

@@ -10,9 +10,9 @@
 #[path = "材質資源表/capacity.rs"]
 pub(crate) mod capacity;
 #[path = "材質資源表/fallback_usage.rs"]
-pub(crate) mod fallback_usage;
+mod fallback_usage;
 #[path = "材質資源表/generation.rs"]
-pub(crate) mod generation;
+mod generation;
 #[path = "材質資源表/generation_record.rs"]
 pub(crate) mod generation_record;
 #[path = "材質資源表/generation_resolution.rs"]
@@ -24,7 +24,7 @@ mod packer;
 #[path = "材質資源表/record_index.rs"]
 mod record_index;
 #[path = "材質資源表/registration.rs"]
-pub(crate) mod registration;
+mod registration;
 #[path = "材質資源表/supplier.rs"]
 pub(crate) mod supplier;
 #[path = "材質資源表/テクスチャid.rs"]
@@ -48,7 +48,7 @@ mod 材質gpu参照;
 #[path = "材質資源表/材質の登録状態.rs"]
 mod 材質の登録状態;
 #[path = "材質資源表/材質テクスチャ役割def.rs"]
-pub(crate) mod 材質テクスチャ役割def;
+mod 材質テクスチャ役割def;
 #[path = "材質資源表/材質特徴集合def.rs"]
 mod 材質特徴集合def;
 #[path = "材質資源表/材質資源表def.rs"]
@@ -56,7 +56,7 @@ mod 材質資源表def;
 #[path = "材質資源表/梱包対象材質.rs"]
 pub(crate) mod 梱包対象材質;
 #[path = "材質資源表/検査専用供給元.rs"]
-pub(crate) mod 検査専用供給元;
+mod 検査専用供給元;
 #[path = "材質資源表/画像id.rs"]
 pub(crate) mod 画像id;
 #[path = "材質資源表/画像同一性.rs"]
@@ -74,9 +74,6 @@ pub(crate) use generation_record::世代内材質レコード;
 pub(crate) use generation_resolution::世代内材質解決;
 pub(crate) use 大域材質id::大域材質ID;
 pub(crate) use 材質の登録状態::描画対象別の材質ID;
-/// 役割の並びを直に組み立てるのは材質変種の検査だけであり、本番は`材質テクスチャ役割::全役割`を走査する。
-#[cfg(test)]
-pub(crate) use 材質テクスチャ役割def::役割の数;
 pub(crate) use 材質テクスチャ役割def::材質テクスチャ役割;
 pub(crate) use 材質特徴集合def::材質特徴集合;
 pub(crate) use 材質資源表def::{書き換える重みの画像, 材質資源の作業環境, 材質資源表, 資源表世代の束縛};

@@ -18,13 +18,13 @@ mod bundle_lifecycle;
 #[path = "シーン描画資源def/create.rs"]
 mod create;
 #[path = "シーン描画資源def/チャンク描画資源def.rs"]
-pub(crate) mod チャンク描画資源def;
+mod チャンク描画資源def;
 #[path = "シーン描画資源def/描画対象の頂点の書き換え.rs"]
 mod 描画対象の頂点の書き換え;
 #[path = "シーン描画資源def/描画対象資源def.rs"]
 pub(crate) mod 描画対象資源def;
 #[path = "シーン描画資源def/描画発行受け皿.rs"]
-pub(crate) mod 描画発行受け皿;
+mod 描画発行受け皿;
 #[path = "シーン描画資源def/束の可視id列def.rs"]
 mod 束の可視id列def;
 #[path = "シーン描画資源def/視点の描画命令の作業領域def.rs"]
@@ -47,7 +47,7 @@ pub(in crate::renderer) use 描画発行受け皿::{フレームに1回の書き
 pub(in crate::renderer) use 束の可視id列def::束の可視ID列;
 pub(in crate::renderer) use 視点の描画命令の作業領域def::視点の描画命令の作業領域;
 
-pub(crate) struct シーン描画資源 {
+pub(in crate::renderer) struct シーン描画資源 {
     チャンク一覧: Vec<チャンク描画資源>,
     点光源の影の作業領域: Vec<点光源の影の描画発行>, // 点光源の影の発行。面ごとに描く対象が違っても列は1本である
     重みの画像の転送作業領域: Vec<重みの画像の転送>, // そのフレームに重みの画像へ写す転送
@@ -59,7 +59,7 @@ pub(crate) struct シーン描画資源 {
 
 impl シーン描画資源 {
     /// 束の追加・解除予約・差し替えと、頂点と重みの受け取りが通った回数で進む世代。
-    pub(crate) fn 世代(&self) -> 描画束と材質の世代 {
+    pub(in crate::renderer) fn 世代(&self) -> 描画束と材質の世代 {
         self.世代
     }
 

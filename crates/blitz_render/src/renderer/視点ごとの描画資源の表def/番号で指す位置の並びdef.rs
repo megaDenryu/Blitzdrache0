@@ -5,17 +5,17 @@
 
 /// 番号が指す位置と、その番号を渡したときの位置の世代。番号の型が持ち、並びへ渡すときにこの値へ写す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 位置と世代 {
+pub(in crate::renderer) struct 位置と世代 {
     pub(crate) 位置: usize,
-    pub(crate) 世代: u32,
+    pub(in crate::renderer) 世代: u32,
 }
 
 /// 番号の世代が並びのその位置の世代と違うときの、番号と並びの値。表がそれぞれの型付きの失敗へ写す。
 #[derive(Debug, Clone, Copy)]
-pub(crate) struct 古い番号 {
+pub(in crate::renderer) struct 古い番号 {
     pub(crate) 位置: usize,
-    pub(crate) 番号の世代: u32,
-    pub(crate) 表の世代: u32,
+    pub(in crate::renderer) 番号の世代: u32,
+    pub(in crate::renderer) 表の世代: u32,
 }
 
 /// 並びの1つの位置。`資源`が`None`の位置は、消した後で次に作る資源を待っている。
@@ -25,7 +25,7 @@ struct 番号で指す位置<資源> {
 }
 
 /// 番号の位置に並べた資源。
-pub(crate) struct 番号で指す位置の並び<資源> {
+pub(in crate::renderer) struct 番号で指す位置の並び<資源> {
     位置一覧: Vec<番号で指す位置<資源>>,
 }
 
@@ -37,7 +37,7 @@ impl<資源> Default for 番号で指す位置の並び<資源> {
 
 impl<資源> 番号で指す位置の並び<資源> {
     /// 空いている位置があれば使い回し、無ければ末尾へ足して、その位置と世代を返す。
-    pub(crate) fn 足す(&mut self, 資源: 資源) -> 位置と世代 {
+    pub(in crate::renderer) fn 足す(&mut self, 資源: 資源) -> 位置と世代 {
         if let Some((位置, 空き)) = self.位置一覧.iter_mut().enumerate().find(|(_, 位置)| 位置.資源.is_none()) {
             空き.資源 = Some(資源);
             return 位置と世代 { 位置, 世代: 空き.世代 };
@@ -49,7 +49,7 @@ impl<資源> 番号で指す位置の並び<資源> {
     }
 
     /// 番号が指す資源を外して返し、その位置の世代を進める。
-    pub(crate) fn try_外す(&mut self, 番号: 位置と世代) -> Result<資源, 古い番号> {
+    pub(in crate::renderer) fn try_外す(&mut self, 番号: 位置と世代) -> Result<資源, 古い番号> {
         let 位置 = self.try_位置(番号)?;
         let 外す位置 = &mut self.位置一覧[位置];
         外す位置.世代 = 外す位置.世代.wrapping_add(1);
@@ -57,7 +57,7 @@ impl<資源> 番号で指す位置の並び<資源> {
     }
 
     /// 番号の世代が並びのその位置の世代と同じで、その位置に資源があるときだけ位置を返す。
-    pub(crate) fn try_位置(&self, 番号: 位置と世代) -> Result<usize, 古い番号> {
+    pub(in crate::renderer) fn try_位置(&self, 番号: 位置と世代) -> Result<usize, 古い番号> {
         match self.位置一覧.get(番号.位置) {
             Some(位置) if 位置.世代 == 番号.世代 && 位置.資源.is_some() => Ok(番号.位置),
             見つけた位置 => Err(古い番号 {
@@ -69,26 +69,26 @@ impl<資源> 番号で指す位置の並び<資源> {
     }
 
     /// 前提: `位置`は同じフレームの中で`try_位置`が返した位置である。
-    pub(crate) fn 位置の資源(&self, 位置: usize) -> &資源 {
+    pub(in crate::renderer) fn 位置の資源(&self, 位置: usize) -> &資源 {
         self.位置一覧.get(位置).and_then(|位置| 位置.資源.as_ref()).unwrap_or_else(|| panic!("番号で確かめた位置{位置}に資源が無い"))
     }
 
     /// 前提: `位置`は同じフレームの中で`try_位置`が返した位置である。
-    pub(crate) fn 位置の資源mut(&mut self, 位置: usize) -> &mut 資源 {
+    pub(in crate::renderer) fn 位置の資源mut(&mut self, 位置: usize) -> &mut 資源 {
         self.位置一覧.get_mut(位置).and_then(|位置| 位置.資源.as_mut()).unwrap_or_else(|| panic!("番号で確かめた位置{位置}に資源が無い"))
     }
 
     /// 消されずに残っている資源を、位置の順に返す。
-    pub(crate) fn iter生きている資源(&self) -> impl Iterator<Item = &資源> + '_ {
+    pub(in crate::renderer) fn iter生きている資源(&self) -> impl Iterator<Item = &資源> + '_ {
         self.位置一覧.iter().filter_map(|位置| 位置.資源.as_ref())
     }
 
-    pub(crate) fn iter生きている資源mut(&mut self) -> impl Iterator<Item = &mut 資源> + '_ {
+    pub(in crate::renderer) fn iter生きている資源mut(&mut self) -> impl Iterator<Item = &mut 資源> + '_ {
         self.位置一覧.iter_mut().filter_map(|位置| 位置.資源.as_mut())
     }
 
     /// 消されずに残っている資源をすべて外して返す。レンダラーの破棄のときだけ使う。
-    pub(crate) fn 残っている資源を全て外す(&mut self) -> Vec<資源> {
+    pub(in crate::renderer) fn 残っている資源を全て外す(&mut self) -> Vec<資源> {
         self.位置一覧.iter_mut().filter_map(|位置| 位置.資源.take()).collect()
     }
 }

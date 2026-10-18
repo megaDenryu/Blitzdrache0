@@ -10,9 +10,9 @@
 - `shaders/scene_surface.slang`
 - `shaders/cloth_shading.slang`
 - `crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs`
-- `crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs`
-- `crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
-- `crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列/ビュー定数の映し方tests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/シェーダーの構造体tests.rs`
+- `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/uniform/シェーダー定数のレイアウトtests.rs`
 - `crates/blitz_render/src/描画視点def/平行投影への対応def.rs`
 - `https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/renderer/シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`
 

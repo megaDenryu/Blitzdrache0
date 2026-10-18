@@ -33,7 +33,7 @@ pub(super) fn 読み取る(
 /// 回が1つでも読めなかった名前は、そのフレームのぶんを丸ごと捨てる。
 /// 読めた回だけを足した合計はそのフレームの費用を過小に見せ、読み飛ばしたことが値から分からなくなるためである。
 /// 並びは最初に現れた順を保つ(グラフの宣言順がそのまま報告の並びになる)。
-pub(crate) fn フレーム内で合算する(読み値一覧: &[(&'static str, Option<f64>)]) -> Vec<(&'static str, f64)> {
+pub(super) fn フレーム内で合算する(読み値一覧: &[(&'static str, Option<f64>)]) -> Vec<(&'static str, f64)> {
     let mut 合計一覧: Vec<(&'static str, Option<f64>)> = Vec::new();
     for &(名前, 経過ミリ秒) in 読み値一覧 {
         match 合計一覧.iter_mut().find(|(既存の名前, _)| *既存の名前 == 名前) {

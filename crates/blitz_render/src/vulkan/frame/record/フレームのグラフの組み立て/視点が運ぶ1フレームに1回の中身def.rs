@@ -11,13 +11,13 @@ use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 
 /// 視点が点光源の影の中身を運ぶか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 点光源の影の中身Kind {
+pub(super) enum 点光源の影の中身Kind {
     運ばない,                 // 簡単な描き方の視点
     完全な描き方の視点が運ぶ, // 多段影を積む視点の画像一式と描画対象
 }
 
 /// 1つの視点が運ぶ、1フレームに1回のパスの入力。
-pub(crate) struct 視点が運ぶ1フレームに1回の中身<'a, スキン = スキニング描画入力, 布 = 布描画入力, 粒子 = 粒子描画入力, 転送 = 重みの画像の転送> {
+pub(super) struct 視点が運ぶ1フレームに1回の中身<'a, スキン = スキニング描画入力, 布 = 布描画入力, 粒子 = 粒子描画入力, 転送 = 重みの画像の転送> {
     スキン: Option<&'a スキン>,
     布: Option<&'a 布>,
     粒子: Option<&'a 粒子>,
@@ -40,7 +40,7 @@ impl<スキン, 布, 粒子, 転送> Default for 視点が運ぶ1フレームに
 
 impl<'a> 視点が運ぶ1フレームに1回の中身<'a> {
     /// 完全な描き方の視点が運ぶ中身。点光源の影の中身も運ぶ。
-    pub(crate) fn from完全な描き方の視点(視点: &視点の記録の材料<'a>) -> Self {
+    pub(super) fn from完全な描き方の視点(視点: &視点の記録の材料<'a>) -> Self {
         let 任意 = 視点.任意入力;
         Self::default()
             .withスキン(任意.スキニング)
@@ -51,39 +51,39 @@ impl<'a> 視点が運ぶ1フレームに1回の中身<'a> {
     }
 
     /// 簡単な描き方の視点が運ぶ中身。点光源の影の中身は運ばない。
-    pub(crate) fn from簡単な描き方の視点(視点: &簡単な描き方の視点の記録の材料<'a>) -> Self {
+    pub(super) fn from簡単な描き方の視点(視点: &簡単な描き方の視点の記録の材料<'a>) -> Self {
         Self::default().withスキン(視点.スキニング).with布(視点.布).with粒子(視点.粒子).with重みの画像の転送(視点.描画対象.重みの画像の転送)
     }
 }
 
 impl<'a, スキン, 布, 粒子, 転送> 視点が運ぶ1フレームに1回の中身<'a, スキン, 布, 粒子, 転送> {
     #[must_use]
-    pub(crate) fn withスキン(self, スキン: Option<&'a スキン>) -> Self {
+    pub(super) fn withスキン(self, スキン: Option<&'a スキン>) -> Self {
         Self { スキン, ..self }
     }
 
     #[must_use]
-    pub(crate) fn with布(self, 布: Option<&'a 布>) -> Self {
+    pub(super) fn with布(self, 布: Option<&'a 布>) -> Self {
         Self { 布, ..self }
     }
 
     #[must_use]
-    pub(crate) fn with粒子(self, 粒子: Option<&'a 粒子>) -> Self {
+    pub(super) fn with粒子(self, 粒子: Option<&'a 粒子>) -> Self {
         Self { 粒子, ..self }
     }
 
     #[must_use]
-    pub(crate) fn with重みの画像の転送(self, 重みの画像の転送: &'a [転送]) -> Self {
+    pub(super) fn with重みの画像の転送(self, 重みの画像の転送: &'a [転送]) -> Self {
         Self { 重みの画像の転送, ..self }
     }
 
     #[must_use]
-    pub(crate) fn with点光源の影(self, 点光源の影: 点光源の影の中身Kind) -> Self {
+    pub(super) fn with点光源の影(self, 点光源の影: 点光源の影の中身Kind) -> Self {
         Self { 点光源の影, ..self }
     }
 
     /// この視点がその種類のパスの中身を運ぶか。布が無いフレーム・転送が空のフレームの視点は運ばない。
-    pub(crate) fn 運ぶか(&self, 種類: フレームに1回のパスKind) -> bool {
+    pub(super) fn 運ぶか(&self, 種類: フレームに1回のパスKind) -> bool {
         match 種類 {
             フレームに1回のパスKind::スキン => self.スキン.is_some(),
             フレームに1回のパスKind::布の刻み => self.布.is_some(),
@@ -95,7 +95,7 @@ impl<'a, スキン, 布, 粒子, 転送> 視点が運ぶ1フレームに1回の�
 
     /// その種類のパスの中身だけを残した値。種類が無ければ何も運ばない値である。
     #[must_use]
-    pub(crate) fn その種類の中身だけを残す(&self, 種類: Option<フレームに1回のパスKind>) -> Self {
+    pub(super) fn その種類の中身だけを残す(&self, 種類: Option<フレームに1回のパスKind>) -> Self {
         let 空 = Self::default();
         match 種類 {
             None => 空,
@@ -107,19 +107,19 @@ impl<'a, スキン, 布, 粒子, 転送> 視点が運ぶ1フレームに1回の�
         }
     }
 
-    pub(crate) fn スキン(&self) -> Option<&'a スキン> {
+    pub(super) fn スキン(&self) -> Option<&'a スキン> {
         self.スキン
     }
 
-    pub(crate) fn 布(&self) -> Option<&'a 布> {
+    pub(super) fn 布(&self) -> Option<&'a 布> {
         self.布
     }
 
-    pub(crate) fn 粒子(&self) -> Option<&'a 粒子> {
+    pub(super) fn 粒子(&self) -> Option<&'a 粒子> {
         self.粒子
     }
 
-    pub(crate) fn 重みの画像の転送(&self) -> &'a [転送] {
+    pub(super) fn 重みの画像の転送(&self) -> &'a [転送] {
         self.重みの画像の転送
     }
 }

@@ -39,7 +39,7 @@ impl<'a> チャンク描画資源生成材料<'a> {
 
 impl シーン描画資源 {
     /// 描画束を1つも持たず、GPU資源を1つも確保しない状態を作る。
-    pub(crate) fn new() -> Self {
+    pub(in crate::renderer) fn new() -> Self {
         Self {
             チャンク一覧: Vec::new(),
             点光源の影の作業領域: Vec::new(),

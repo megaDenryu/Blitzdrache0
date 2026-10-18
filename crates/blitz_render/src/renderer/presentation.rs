@@ -14,13 +14,13 @@ mod lifecycle;
 #[path = "presentation/permit.rs"]
 mod permit;
 #[path = "presentation/state.rs"]
-pub(crate) mod state;
+mod state;
 #[path = "presentation/作り直しても揃わない描画の連続def.rs"]
-pub(crate) mod 作り直しても揃わない描画の連続def;
+mod 作り直しても揃わない描画の連続def;
 #[path = "presentation/描画の始まりに行うことdef.rs"]
 mod 描画の始まりに行うことdef;
 #[path = "presentation/要求寸法への追従の状況def.rs"]
-pub(crate) mod 要求寸法への追従の状況def;
+mod 要求寸法への追従の状況def;
 
 use std::ops::ControlFlow;
 

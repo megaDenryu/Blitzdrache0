@@ -9,7 +9,7 @@
 //! レイアウトを決める局面と呼ばれる頻度が違うためである。
 
 #[path = "照明問い合わせのセット/pool.rs"]
-pub(crate) mod pool;
+mod pool;
 #[path = "照明問い合わせのセット/クラスタ格子の束縛.rs"]
 pub(crate) mod クラスタ格子の束縛;
 #[path = "照明問い合わせのセット/局所可視度の束縛def.rs"]

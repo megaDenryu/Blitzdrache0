@@ -43,7 +43,7 @@ impl パスのクエリの割り当て {
     }
 
     /// 1つも割り当てていない割り当て。リセットを積まないため、GPUを使わない試験と`fromプールのリセットを積んで`だけが使う。
-    pub(crate) fn new(プール: vk::QueryPool) -> Self {
+    fn new(プール: vk::QueryPool) -> Self {
         Self {
             プール,
             割り当てた組の数: Cell::new(0),

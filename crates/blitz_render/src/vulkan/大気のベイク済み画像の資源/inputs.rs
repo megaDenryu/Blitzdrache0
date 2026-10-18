@@ -8,7 +8,7 @@
 #[path = "inputs/生成の即時定数def.rs"]
 mod 生成の即時定数def;
 #[path = "inputs/計算の班数.rs"]
-pub(crate) mod 計算の班数;
+mod 計算の班数;
 
 use ash::vk;
 

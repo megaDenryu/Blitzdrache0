@@ -2,9 +2,9 @@
 //! 基礎要件の判定は`基本の要件`、候補の材料は`candidate`、選ぶ規則は`choose`が持つ。
 
 #[path = "物理デバイスの選定/candidate.rs"]
-pub(crate) mod candidate;
+mod candidate;
 #[path = "物理デバイスの選定/choose.rs"]
-pub(crate) mod choose;
+mod choose;
 #[path = "物理デバイスの選定/基本の要件.rs"]
 mod 基本の要件;
 

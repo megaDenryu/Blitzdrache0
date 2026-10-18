@@ -115,14 +115,14 @@ mod 平行投影の写像の材料の拒否tests;
 #[path = "クラスタ多光源/平行投影の割り当ての突き合わせtests.rs"]
 mod 平行投影の割り当ての突き合わせtests;
 #[cfg(test)]
-#[path = "クラスタ多光源/読み戻した割り当ての書式tests.rs"]
-mod 読み戻した割り当ての書式tests;
-#[cfg(test)]
 #[path = "クラスタ多光源/推奨の影響半径tests.rs"]
 mod 推奨の影響半径tests;
 #[cfg(test)]
 #[path = "クラスタ多光源/減衰tests.rs"]
 mod 減衰tests;
+#[cfg(test)]
+#[path = "クラスタ多光源/読み戻した割り当ての書式tests.rs"]
+mod 読み戻した割り当ての書式tests;
 
 pub use attenuation_window::減衰の窓;
 pub use cell_frustum::クラスタ格子のセルの錐台;

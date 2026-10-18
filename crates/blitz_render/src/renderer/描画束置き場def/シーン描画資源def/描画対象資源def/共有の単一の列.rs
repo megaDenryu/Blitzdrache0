@@ -13,7 +13,7 @@ use crate::可視個体の選別::{可視ID列Error, 可視ID列を読むパス�
 /// 単一個体の対象が読む共有列の要素。唯一の個体を指す値である。
 const 共有列のID: u32 = 0;
 
-pub(crate) fn try_書き込み要求を受理する(可視id列: &[u32]) -> Result<(), 可視ID列Error> {
+pub(super) fn try_書き込み要求を受理する(可視id列: &[u32]) -> Result<(), 可視ID列Error> {
     if 可視id列.len() <= 可視ID列を読むパス数 && 可視id列.iter().all(|可視id| *可視id == 共有列のID) {
         return Ok(());
     }

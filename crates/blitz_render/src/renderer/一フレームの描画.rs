@@ -17,7 +17,7 @@ mod submit;
 #[path = "一フレームの描画/uiだけを提示する描画.rs"]
 mod uiだけを提示する描画;
 #[path = "一フレームの描画/描くウインドウdef.rs"]
-pub(crate) mod 描くウインドウdef;
+pub(super) mod 描くウインドウdef;
 #[path = "一フレームの描画/描くウインドウの予定の集め方def.rs"]
 mod 描くウインドウの予定の集め方def;
 #[path = "一フレームの描画/描くウインドウの作業用の並びdef.rs"]

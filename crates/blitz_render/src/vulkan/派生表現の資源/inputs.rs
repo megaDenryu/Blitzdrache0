@@ -9,13 +9,13 @@ use ash::vk;
 
 /// そのパスが押し込む即時定数。持たないパスと持つパスを型で分け、バイト数0の範囲を宣言しない。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) enum 派生表現の即時定数 {
+pub(in crate::vulkan) enum 派生表現の即時定数 {
     無し,
     粗さ(f32),
 }
 
 /// 押し込むバイト数。`shaders/specular_prefilter.slang`の`SpecularPrefilterCondition`と一致させる。
-pub(crate) const 粗さの即時定数のバイト数: u32 = 4;
+pub(in crate::vulkan) const 粗さの即時定数のバイト数: u32 = 4;
 
 impl 派生表現の即時定数 {
     /// 計算の発行前に書くバイト列。押し込むものが無い選択肢は空の列を返し、押し込みそのものを起こさない。

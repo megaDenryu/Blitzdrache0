@@ -8,7 +8,7 @@ mod 時間再構成の登録def;
 
 use ash::vk;
 
-pub(crate) use 時間再構成の登録def::時間再構成の登録;
+pub(super) use 時間再構成の登録def::時間再構成の登録;
 
 use crate::extent::{シーンの描画寸法, 提示の寸法};
 use crate::vulkan::frame::{フレーム画像一式, 画像とビュー};

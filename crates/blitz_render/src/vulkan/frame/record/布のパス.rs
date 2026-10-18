@@ -16,9 +16,9 @@ pub(crate) use sequence::一刻みのパス数;
 use crate::vulkan::frame::布描画入力;
 use crate::vulkan::graph::{グラフ, バッファハンドル, 前フレームコンピュート読み直後状態, 前フレーム頂点入力読み直後状態};
 
-pub(crate) use sequence::積む;
+pub(super) use sequence::積む;
 
-pub(crate) struct 布ハンドル {
+pub(super) struct 布ハンドル {
     pub(super) 布頂点: バッファハンドル,
     粒子: バッファハンドル,
     前位置: バッファハンドル,
@@ -32,7 +32,7 @@ pub(crate) struct 布ハンドル {
     セル格納: バッファハンドル,
 }
 
-pub(crate) fn 登録する<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布描画入力) -> 布ハンドル {
+pub(super) fn 登録する<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布描画入力) -> 布ハンドル {
     布ハンドル {
         布頂点: グラフ.バッファを登録する(入力.布頂点バッファ, 前フレーム頂点入力読み直後状態()),
         粒子: グラフ.バッファを登録する(入力.粒子バッファ, 前フレームコンピュート読み直後状態()),

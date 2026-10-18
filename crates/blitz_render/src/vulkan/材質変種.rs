@@ -17,9 +17,9 @@ mod 材質の3軸def;
 #[path = "材質変種/材質変種キーdef.rs"]
 mod 材質変種キーdef;
 #[path = "材質変種/能力表.rs"]
-pub(crate) mod 能力表;
+mod 能力表;
 #[path = "材質変種/表面描画状態def.rs"]
-pub(crate) mod 表面描画状態def;
+mod 表面描画状態def;
 
 pub(crate) use error::材質能力Error;
 pub(crate) use シェーディングモデル種別def::シェーディングモデル種別;

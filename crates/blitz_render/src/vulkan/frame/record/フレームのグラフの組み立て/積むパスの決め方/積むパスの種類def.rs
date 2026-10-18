@@ -8,7 +8,7 @@ use super::super::フレームに1回のパスの積んだ記録def::フレー�
 
 /// 完全な描き方の視点が1つの処理位置で積むパスの種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 完全な描き方で積むパスKind {
+pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) enum 完全な描き方で積むパスKind {
     無し, // UIと読み戻しはウインドウが積み、視点は何も積まない
     スキン,
     布の刻み,
@@ -22,7 +22,7 @@ pub(crate) enum 完全な描き方で積むパスKind {
 
 /// 簡単な描き方の視点が1つの処理位置で積むパスの種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 簡単な描き方で積むパスKind {
+pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) enum 簡単な描き方で積むパスKind {
     無し, // 影・空・UI・読み戻しの処理位置
     スキン,
     布の刻み,
@@ -33,7 +33,7 @@ pub(crate) enum 簡単な描き方で積むパスKind {
 }
 
 /// 積むパスの種類が、そのパスに伴う1フレームに1回のパスを答える。
-pub(crate) trait 伴うフレームに1回のパスを答える {
+pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) trait 伴うフレームに1回のパスを答える {
     /// このパスに伴って、そのフレームで積む番の視点だけが積む1フレームに1回のパス。
     fn 伴うフレームに1回のパス(self) -> Option<フレームに1回のパスKind>;
 }
@@ -68,7 +68,7 @@ impl 伴うフレームに1回のパスを答える for 簡単な描き方で積
 impl 完全な描き方で積むパスKind {
     /// この種類の処理位置で、完全な描き方の視点の展開が積みうるパスの数の上限。伴う1フレームに1回のパスは含めず、`フレームに1回のパスKind::calc積みうるパスの数`が数える。
     /// スキンと布の刻みの処理位置で積むパスは、どれも伴う1フレームに1回のパスであるため0本である。
-    pub(crate) fn calc積みうるパスの数(self) -> u32 {
+    pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) fn calc積みうるパスの数(self) -> u32 {
         let 光のにじみ = 1 + 2 * (u32へ直す(crate::vulkan::光のにじみピラミッド::段数上限) - 1); // 前処理と、縮小と拡大の段
         match self {
             Self::無し | Self::スキン | Self::布の刻み => 0,

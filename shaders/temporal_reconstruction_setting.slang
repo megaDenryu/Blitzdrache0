@@ -4,7 +4,6 @@
 // 注意: 奥行きの復元の式は、透視投影では`crates/blitz_math/src/frame/透視投影の量def.rs`の、平行投影では
 // `crates/blitz_math/src/frame/平行投影の量def.rs`の`奥行きを復元する`と同じである。
 // 深度はどちらの映し方でもカメラの逆Z規約であり、1が近クリップ面、0が遠クリップ面である。
-// 注意: 2つの規則の写しが`crates/blitz_render/src/vulkan/時間再構成の資源def/setting/即時定数test準備.rs`にある。式を直すときは写しも直す。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 struct TemporalReconstructionSetting

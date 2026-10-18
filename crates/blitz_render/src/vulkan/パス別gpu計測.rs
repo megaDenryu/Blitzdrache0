@@ -8,9 +8,9 @@
 #[path = "パス別gpu計測/create.rs"]
 mod create;
 #[path = "パス別gpu計測/pass_time_window.rs"]
-pub(crate) mod pass_time_window;
+mod pass_time_window;
 #[path = "パス別gpu計測/readback.rs"]
-pub(crate) mod readback;
+mod readback;
 #[path = "パス別gpu計測/クエリプールdef.rs"]
 mod クエリプールdef;
 #[path = "パス別gpu計測/パスのクエリの割り当てdef.rs"]
@@ -22,16 +22,14 @@ mod パス別gpu計測def;
 #[path = "パス別gpu計測/フレームのgpu時間の標本def.rs"]
 mod フレームのgpu時間の標本def;
 #[path = "パス別gpu計測/フレームのgpu時間の記録def.rs"]
-pub(crate) mod フレームのgpu時間の記録def;
+mod フレームのgpu時間の記録def;
 #[path = "パス別gpu計測/フレーム別の標本def.rs"]
 mod フレーム別の標本def;
 #[path = "パス別gpu計測/合成区間の宣言def.rs"]
-pub(crate) mod 合成区間の宣言def;
+mod 合成区間の宣言def;
 #[path = "パス別gpu計測/読み取り待ちのクエリ対応表def.rs"]
-pub(crate) mod 読み取り待ちのクエリ対応表def;
+mod 読み取り待ちのクエリ対応表def;
 
-#[cfg(test)]
-pub(crate) use クエリプールdef::布を除くパス数上限;
 pub(crate) use クエリプールdef::{パスのクエリの数, パス数上限, フレームの始まりのクエリの添字, フレームの終わりのクエリの添字, 積み始めに書く計測のクエリ};
 pub(crate) use パスのクエリの割り当てdef::{パスのクエリの割り当て, 積んだパスのクエリ};
 pub(crate) use パスのクエリの対応def::パスのクエリの対応;

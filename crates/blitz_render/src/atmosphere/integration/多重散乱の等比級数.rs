@@ -19,7 +19,7 @@ use crate::atmosphere::大気数学Error;
 /// 両者の値の一致は`cargo xtask conform`が機械検査する。
 pub(crate) const 公比の上限: f64 = 0.999;
 
-pub(crate) fn try_等比級数を閉じる(一次散乱: f64, 公比: f64) -> Result<f32, 大気数学Error> {
+pub(in crate::atmosphere) fn try_等比級数を閉じる(一次散乱: f64, 公比: f64) -> Result<f32, 大気数学Error> {
     // NaNもここで捕まえる(比較が偽になるため`公比 < 公比の上限`が成り立たない)。
     if 公比.is_nan() || 公比 >= 公比の上限 {
         return Err(大気数学Error::値域外("多重散乱の等比級数の公比", narrowing::実数へ狭める(公比)));

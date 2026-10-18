@@ -15,7 +15,7 @@ pub struct 描き方ごとの視点の数 {
 
 impl 描き方ごとの視点の数 {
     /// 資源の描き方の並びを、描き方ごとに数える。
-    pub(crate) fn from描き方の並び(描き方の並び: impl Iterator<Item = 描き方Kind>) -> Self {
+    pub(in crate::renderer) fn from描き方の並び(描き方の並び: impl Iterator<Item = 描き方Kind>) -> Self {
         描き方の並び.fold(Self::default(), |数, 描き方| match 描き方 {
             描き方Kind::完全な描き方 => Self {
                 完全な描き方: 数.完全な描き方 + 1, ..数
@@ -42,7 +42,7 @@ impl 描き方ごとの視点の数 {
 
 impl 視点ごとの描画資源の表 {
     /// 表に残っている視点ごとの描画資源を、描き方ごとに数える。消した位置は数えない。
-    pub(crate) fn calc描き方ごとの視点の数(&self) -> 描き方ごとの視点の数 {
+    pub(in crate::renderer) fn calc描き方ごとの視点の数(&self) -> 描き方ごとの視点の数 {
         描き方ごとの視点の数::from描き方の並び(self.位置の並び.iter生きている資源().map(描き方ごとの視点の資源::描き方))
     }
 }

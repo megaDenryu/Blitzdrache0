@@ -10,7 +10,7 @@ pub struct 描画束と材質の世代(u64);
 
 impl 描画束と材質の世代 {
     /// 中身を1回変えた後の世代。
-    pub(crate) fn 次の世代(self) -> Self {
+    pub(in crate::renderer) fn 次の世代(self) -> Self {
         match self.0.checked_add(1) {
             Some(次) => Self(次),
             None => panic!("描画束と材質の世代が u64 の上限に達した。1つのレンダラーで 2 の 64 乗回の描画束の変更は起きないという前提が破れた"),
