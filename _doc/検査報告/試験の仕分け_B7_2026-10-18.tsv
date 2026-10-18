@@ -202,7 +202,7 @@ blitz_file	crates/blitz_file/src/ディレクトリの中身を写す操作tests
 blitz_file	crates/blitz_file/src/パスの木tests.rs	中身を書かない子のディレクトリは別に宣言した構造体をその下に組み立てる	残す_公開			
 blitz_file	crates/blitz_file/src/パスの木tests.rs	子のディレクトリの名前の表記は宣言した名前である	残す_公開			
 blitz_file	crates/blitz_file/src/パスの木tests.rs	宣言したファイルと子のディレクトリはルートの下の絶対パスになる	残す_公開			
-blitz_file	crates/blitz_file/src/パスの木tests.rs	宣言したファイルへ書いて読み戻し中身を並べられる	移す_境界待ち		一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
+blitz_file	crates/blitz_file/src/パスの木tests.rs	宣言したファイルへ書いて読み戻し中身を並べられる	移す_往復			crates/blitz_file/src/テストツール/往復/パスの木の読み書き.rs
 blitz_file	crates/blitz_file/src/パスの木tests.rs	直下の項目のうち判定が真のものだけを中身ごと消す	残す_公開			
 blitz_file	crates/blitz_file/src/パスの木tests.rs	雛形は鍵を入れたファイルを返し区切り文字を含む鍵を拒む	残す_公開			
 blitz_file	crates/blitz_file/src/ファイルの開き方tests.rs	在るファイルは空で作り直さず書き足す形で開くと前の中身に続ける	残す_公開			
@@ -231,10 +231,10 @@ blitz_file	crates/blitz_file/src/名前tests.rs	雛形は鍵を入れたファ�
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ディレクトリの下へ置き直すと親の名前が先頭の成分になる	残す_公開			
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ディレクトリの表記は空を根として読み成分の破れを拒む	残す_公開			
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ファイルの表記はルートの外と絶対パスと逆斜線と空の成分を拒む	残す_公開			
-blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ファイルの表記は名前1つと入れ子の両方を読み表記どおりに表示する	移す_境界待ち		一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	ファイルの表記は名前1つと入れ子の両方を読み表記どおりに表示する	移す_往復			crates/blitz_file/src/テストツール/往復/斜線で区切った表記の読み取り.rs
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	基準からディレクトリへの相対は基準そのものを根として返し外を拒む	残す_公開			
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	基準の下に無いファイルにはディレクトリからの相対が無い	残す_公開			
-blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	読んだ表記を繋いだファイルからディレクトリからの相対を計算すると元の表記に戻る	移す_境界待ち		一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
+blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	読んだ表記を繋いだファイルからディレクトリからの相対を計算すると元の表記に戻る	移す_往復			crates/blitz_file/src/テストツール/往復/斜線で区切った表記の読み取り.rs
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs	借りた受け皿は詰め直されており手放すと台帳へ戻る	消した_私有	台帳.発行受け皿(私有のフィールド)	私有のフィールドをDebugの表記で比べる試験であり、借りた受け皿が詰め直されることを見る公開の読み口が無い	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	シーンを捨てた後も台帳のプリミティブ描画項目から区間と材質束縛へ到達できる	移す_境界待ち	束のプリミティブ描画項目(cfg(test)のpub(crate))	束のプリミティブ描画項目(cfg(test)のpub(crate))と変換test準備を通す。準備を公開の入口へ書き直せば移せる	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	解除した束のプリミティブ描画項目は台帳から読めない	移す_境界待ち	束のプリミティブ描画項目(cfg(test)のpub(crate))	束のプリミティブ描画項目(cfg(test)のpub(crate))と変換test準備を通す。準備を公開の入口へ書き直せば移せる	
@@ -254,18 +254,18 @@ blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	隣接チャンクの共有辺で高さと法線が全段一致する	移す_境界待ち	try_calc頂点添字・地形段諸元(pub(super))	try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	全段のスカート頂点は外周頂点を同じ深さだけ下げた複製である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	深さは四辺と全段対の最大偏差に安全幅を足した値である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	同じ格子から二度焼いた実行時バイト列が一致する	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	同じ格子から二度焼いた実行時バイト列が一致する	移す_決定性			crates/blitz_terrain_bake/src/テストツール/決定性/地形の焼きの再現.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段ごとの頂点数と三角形数が辺分割数から決まる	消した_私有		私有の地形段諸元(pub(super))の辺分割数と標本刻みと、段ごとの頂点数・三角形数の式を今の作りのとおりかで確かめる試験である	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	段は辺分割数を半減させながら並ぶ	残す_受入・反証		設計正本が中身を文で書く(地形とカメラ相対描画.md 46・58行)	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	升目の中では四隅の最小と最大の間に収まる	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	格子点の上では標本そのものを返す	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	升目の中では四隅の最小と最大の間に収まる	移す_法則			crates/blitz_terrain_bake/src/テストツール/法則/地表の高さの取り出し.rs
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	格子点の上では標本そのものを返す	移す_法則			crates/blitz_terrain_bake/src/テストツール/法則/地表の高さの取り出し.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	負の座標を型付きエラーで拒む	残す_公開			
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	隣接チャンクの共有境界の上で高さが一致する	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	隣接チャンクの共有境界の上で高さが一致する	移す_法則			crates/blitz_terrain_bake/src/テストツール/法則/地表の高さの取り出し.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さと面.rs	鞍型の升目の内部が実描画面の三角形と一致する	移す_境界待ち	地形メッシュ組み立て::try_from高さ格子の表面(pub(super))	try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	同じ書き込み先へ別の格子を焼き直すと前の格子の頂点を残さずその格子だけの頂点になる	残す_公開			
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	頂点だけの焼きはゲームの経路の段ごとの頂点と一致する	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	列の並びは格子のx方向のままである	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	北端の行はテクスチャの最終行へ写る	移す_境界待ち		try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	頂点だけの焼きはゲームの経路の段ごとの頂点と一致する	移す_契約			crates/blitz_terrain_bake/src/テストツール/契約/頂点だけの焼きとゲームの経路の一致.rs
+blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	列の並びは格子のx方向のままである	移す_契約			crates/blitz_terrain_bake/src/テストツール/契約/重みのテクスチャの南北と列の向き.rs
+blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	北端の行はテクスチャの最終行へ写る	移す_契約			crates/blitz_terrain_bake/src/テストツール/契約/重みのテクスチャの南北と列の向き.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	塗られていない格子は全テクセルが先頭の層だけを満量で持つ	残す_公開			
 blitz_terrain_bake	crates/blitz_terrain_bake/src/非負の床関数.rs	整数はそのまま写る	残す_公開			
 blitz_terrain_bake	crates/blitz_terrain_bake/src/非負の床関数.rs	範囲の外と非有限は値なしである	残す_公開			
