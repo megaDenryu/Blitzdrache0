@@ -6,3 +6,8 @@ mod 契約;
 mod 決定性;
 #[path = "テストツール/法則.rs"]
 mod 法則;
+
+#[path = "テストツール/地形test準備.rs"]
+pub(crate) mod 地形test準備;
+#[path = "テストツール/重みのテクスチャtest準備.rs"]
+pub(crate) mod 重みのテクスチャtest準備;

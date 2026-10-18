@@ -12,6 +12,9 @@
 #![warn(missing_docs)]
 
 mod terrain;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "地形の焼きのエラーdef.rs"]
 mod 地形の焼きのエラーdef;
 #[path = "地表材質の重み格子の値と写し.rs"]
@@ -20,9 +23,6 @@ mod 地表材質の重み格子の値と写し;
 mod 非負の床関数;
 #[path = "高さ格子の値と切り出し.rs"]
 mod 高さ格子の値と切り出し;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 
 pub use terrain::{calc地形の単色材質, try_calc地表の層の重ね合わせの材質, try_calc高さ格子の地面の描画対象, try_段別メッシュを焼く, 草地のベースカラー係数, 頂点だけの焼き};
 pub use 地形の焼きのエラーdef::地形の焼きError;
