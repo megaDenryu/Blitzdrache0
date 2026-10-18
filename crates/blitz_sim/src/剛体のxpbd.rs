@@ -35,9 +35,6 @@ mod 予測tests;
 #[path = "剛体のxpbd/予測の状態def.rs"]
 mod 予測の状態def;
 #[cfg(test)]
-#[path = "剛体のxpbd/予測の観測tests.rs"]
-mod 予測の観測tests;
-#[cfg(test)]
 #[path = "剛体のxpbd/刻みtests.rs"]
 mod 刻みtests;
 #[path = "剛体のxpbd/前の状態def.rs"]

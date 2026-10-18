@@ -52,9 +52,6 @@ mod 一点だけの接触test準備;
 #[cfg(test)]
 #[path = "normal_tangential_system/倍精度の参照計算.rs"]
 mod 倍精度の参照計算;
-#[cfg(test)]
-#[path = "normal_tangential_system/偽の固有値の下限に対する固有の向きの分布def.rs"]
-mod 偽の固有値の下限に対する固有の向きの分布def;
 #[path = "normal_tangential_system/全走査の正典.rs"]
 mod 全走査の正典;
 #[cfg(test)]
@@ -69,12 +66,6 @@ mod 参加者への補正;
 #[path = "normal_tangential_system/受理の倍率の届く先def.rs"]
 mod 受理の倍率の届く先def;
 #[cfg(test)]
-#[path = "normal_tangential_system/固有値を最大で割った相対値の広がりdef.rs"]
-mod 固有値を最大で割った相対値の広がりdef;
-#[cfg(test)]
-#[path = "normal_tangential_system/増分と不確かさの率の広がりdef.rs"]
-mod 増分と不確かさの率の広がりdef;
-#[cfg(test)]
 #[path = "normal_tangential_system/平行移動tests.rs"]
 mod 平行移動tests;
 #[path = "normal_tangential_system/抜き出した行の並びdef.rs"]
@@ -82,9 +73,6 @@ mod 抜き出した行の並びdef;
 #[cfg(test)]
 #[path = "normal_tangential_system/擬似乱数test準備.rs"]
 mod 擬似乱数test準備;
-#[cfg(test)]
-#[path = "normal_tangential_system/桁ごとの度数def.rs"]
-mod 桁ごとの度数def;
 #[path = "normal_tangential_system/法線と接線の連立方程式の有効集合def.rs"]
 mod 法線と接線の連立方程式の有効集合def;
 #[path = "normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs"]
@@ -120,21 +108,9 @@ pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
 #[cfg(test)]
-pub(in crate::contact) use 倍精度の参照計算::{倍精度のメートル, 倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 倍精度の連立方程式の固有値, 参照計算の許容差の由来};
+pub(in crate::contact) use 倍精度の参照計算::{倍精度のメートル, 倍精度の円錐の判定, 倍精度の参照の結末, 倍精度の解の内訳, 参照計算の許容差の由来};
 #[cfg(test)]
-pub(in crate::contact) use 偽の固有値の下限に対する固有の向きの分布def::偽の固有値の下限に対する固有の向きの分布;
-#[cfg(test)]
-pub(in crate::contact) use 単精度の解の内訳def::{単精度の固有の向きの内訳, 単精度の解の内訳, 連立方程式の固有値};
-#[cfg(test)]
-pub(in crate::contact) use 受理の倍率の届く先def::{受理の倍率の届く先, 行を積む閾値の倍率};
-#[cfg(test)]
-pub(in crate::contact) use 固有値を最大で割った相対値の広がりdef::固有値を最大で割った相対値の広がり;
-#[cfg(test)]
-pub(in crate::contact) use 増分と不確かさの率の広がりdef::増分と不確かさの率の広がり;
-#[cfg(test)]
-pub(in crate::contact) use 桁ごとの度数def::桁ごとの度数;
-#[cfg(test)]
-pub(in crate::contact) use 許容差の候補::{偽の固有値の下限を導く取り決め, 擬似逆行列を構成するときに右辺の向きを捨てる判定の適用規則, 解けたと見なす許容差を導く座標の由来};
+pub(in crate::contact) use 単精度の解の内訳def::単精度の解の内訳;
 #[cfg(test)]
 pub(in crate::contact) use 許容差の適用::{接線の行への許容差の適用規則, 試験の許容差の適用規則};
 pub use 錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;

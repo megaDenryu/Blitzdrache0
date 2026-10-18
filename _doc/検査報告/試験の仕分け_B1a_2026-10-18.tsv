@@ -149,14 +149,14 @@ blitz_sim	crates/blitz_sim/src/contact/scene/解放された法線反力tests.rs
 blitz_sim	crates/blitz_sim/src/contact/scene/許容差の境界tests.rs	許容差が二倍になる場面でも保持できる傾きの上限が動かない	残す_受入・反証		坂の場面の物理の受入の試験であり、判断13の反証(4)・Issue #59 の受入条件を参照する
 blitz_sim	crates/blitz_sim/src/contact/scene/量子化の周期tests.rs	二段の位置では過渡の後の再構成した速さが一万分の一メートル毎秒を超えない	残す_受入・反証		判断3の二段の位置の反証(x)であり、設計正本が名指す
 blitz_sim	crates/blitz_sim/src/contact/scene/錨の保持tests.rs	床の上で一メートル滑らせても接触の対応付けが継続のまま保たれる	残す_受入・反証		_doc/設計/剛体の状態と接触.md 445行が「床の上で箱を1メートル滑らせるあいだ4点が毎細分継続として対応付く」を検査として書く
-blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.解いた回数の累計	本体の残り		欄。値を足す箇所(`粘着の候補の求解を数える`)だけが残り、読む口を消した。欄と分岐は消さない決まりのため C へ回す
-blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.接線変位の長さの最大	本体の残り		欄。値を更新する箇所(`受理の判定を数える`)だけが残り、読む口を消した
-blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器/定まった解の内訳の数えdef.rs	定まった解の内訳の数え.数えるか・溜まった内訳	本体の残り		欄。印を立てる口を消したため、数える分岐が決して通らない
-blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.定まった解の内訳の数え	本体の残り		欄。読む口が無く、`受理の判定を数える`が溜めるだけになった
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/偽の固有値の下限に対する固有の向きの分布def.rs	偽の固有値の下限に対する固有の向きの分布::内訳から読む・下限のすぐ上に居る向きの増分の最大・真の向きの増分の最大	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def.rs	単精度の解の内訳::最大の固有値に対する倍精度の相対値・行ごとの残差の最大	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/固有値を最大で割った相対値の広がりdef.rs	固有値を最大で割った相対値の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/増分と不確かさの率の広がりdef.rs	増分と不確かさの率の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/単精度の固有の向きの内訳def.rs	単精度の固有の向きの内訳::解いたときの増分	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/固有の向きへの右辺の射影def.rs	固有の向きへの右辺の射影::許容差の射影に対する比	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
-blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs	試験の許容差の適用規則::届く先を差し替える・行を積む閾値の倍率を差し替える・偽の固有値の下限の取り決めを差し替える・右辺の向きを捨てる判定を差し替える・許容差の座標の由来を差し替える	他の範囲の試験だけが使う項目		B1a の範囲の削除で呼び出し元が無くなった。normal_tangential_system は B1b の範囲であり触っていない。ワークスペース全体の名前検索でも他の呼び出し元は見つからない(名前の一致による近似)
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.解いた回数の累計	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.接線変位の長さの最大	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器/定まった解の内訳の数えdef.rs	定まった解の内訳の数え.数えるか・溜まった内訳	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/pipeline/解法の計器.rs	解法の計器.定まった解の内訳の数え	本体の残り		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/偽の固有値の下限に対する固有の向きの分布def.rs	偽の固有値の下限に対する固有の向きの分布::内訳から読む・下限のすぐ上に居る向きの増分の最大・真の向きの増分の最大	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def.rs	単精度の解の内訳::最大の固有値に対する倍精度の相対値・行ごとの残差の最大	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/固有値を最大で割った相対値の広がりdef.rs	固有値を最大で割った相対値の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/増分と不確かさの率の広がりdef.rs	増分と不確かさの率の広がり::一回の求解を数える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/単精度の固有の向きの内訳def.rs	単精度の固有の向きの内訳::解いたときの増分	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/単精度の解の内訳def/固有の向きへの右辺の射影def.rs	固有の向きへの右辺の射影::許容差の射影に対する比	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。
+blitz_sim	crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs	試験の許容差の適用規則::届く先を差し替える・行を積む閾値の倍率を差し替える・偽の固有値の下限の取り決めを差し替える・右辺の向きを捨てる判定を差し替える・許容差の座標の由来を差し替える	他の範囲の試験だけが使う項目		C1でcrates/全体を検索し、残る使い手が無いため削除した。

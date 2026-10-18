@@ -29,11 +29,6 @@ impl 固有の向きへの右辺の射影 {
     pub(in crate::contact) fn 大きさ(&self) -> Self {
         Self(self.0.abs())
     }
-
-    /// |β_k| ÷ δ_k を倍精度で求めた比。δ_k が零なら |β_k| をそのまま返す(右辺が零のときだけ零である)。
-    pub(in crate::contact) fn 許容差の射影に対する比(&self, 許容差: 固有の向きへの許容差の射影) -> f64 {
-        if 許容差.値() > 0.0 { f64::from(self.0.abs()) / f64::from(許容差.値()) } else { f64::from(self.0.abs()) }
-    }
 }
 
 /// その向きだけを解いたときの乗数の増分 β_k ÷ λ_k。

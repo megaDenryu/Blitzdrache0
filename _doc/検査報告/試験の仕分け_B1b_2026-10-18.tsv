@@ -182,7 +182,7 @@ blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	中間軸の摂動�
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	主軸の外の自由回転を600細分進めても角運動量の大きさは初期値の一定倍を越えない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	刻み幅を半分にすると同じ実時間の角運動量の減少量が減る	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測tests.rs	陽的なジャイロ項は高速回転で100細分以内に発散し陰的1段は発散しない	残す_受入・反証		判断8のジャイロ項の扱いの反証であり、「反証」を含む
-blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測の観測tests.rs	判断8の観測値を印字する	迷う		表明も #[ignore] も無い印字だけの試験であり、区分「消した_計器」の条件(#[ignore])を満たさないため消さずに報告する
+blitz_sim	crates/blitz_sim/src/剛体のxpbd/予測の観測tests.rs	判断8の観測値を印字する	消した_計器		合否の表明を持たず観測値を印字するだけの計器であり、C1の命令に従って削除した。
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	一定の力を1刻み加えた運動量の変化は細分数に依らず基本刻みと力の積であり衝撃の変化は衝撃そのものである	移す_法則		一定の力と衝撃による運動量の変化が細分数に依らないという保存の性質である
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/刻みtests.rs	点自由度と姿勢自由度は同じ距離拘束へ参加し距離が静止長へ収束する	残す_公開		
 blitz_sim	crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束tests.rs	柔らかい目標拘束の定常の隔たりはコンプライアンスと重力と質量から解析的に決まる	残す_公開		
