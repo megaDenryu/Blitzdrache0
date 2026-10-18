@@ -8,6 +8,9 @@
 
 #[path = "個体構成要素置き場def/error.rs"]
 mod error;
+#[cfg(test)]
+#[path = "個体構成要素置き場def/個体構成要素置き場tests.rs"]
+mod 個体構成要素置き場tests;
 #[path = "個体構成要素置き場def/密な列の位置def.rs"]
 mod 密な列の位置def;
 #[path = "個体構成要素置き場def/添字の昇順の順列def.rs"]

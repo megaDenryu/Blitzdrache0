@@ -3,7 +3,7 @@ blitz_design	crates/blitz_design/src/状態遷移関数/成功結果/検証.rs	�
 blitz_design	crates/blitz_design/src/状態遷移関数/成功結果/検証.rs	固定長配列の出来事を順序と所有権を保って返す	残す_公開		
 blitz_design	crates/blitz_design/src/状態遷移関数/成功結果/検証.rs	空の固定長配列を出来事のない成功結果として返す	残す_公開		
 blitz_design	crates/blitz_design/src/状態遷移関数/成功結果/検証.rs	関数の役割も固定長配列の出来事を返す状態遷移を包める	残す_公開		
-blitz_design_verification	crates/blitz_design_verification/src/domain/exploration/幅優先の探索def/失敗の同一性.rs	状態と入力の識別用情報が違えば失敗のノードも違う	消した_私有		幅優先の探索defの私有のメソッド to失敗した状態遷移のノード を直に呼ぶ
+blitz_design_verification	crates/blitz_design_verification/src/domain/exploration/幅優先の探索def/失敗の同一性.rs	状態と入力の識別用情報が違えば失敗のノードも違う	迷う		検収で戻した。私有の拒否であり、この任務で消さないと決めた。決めきれないため迷うとして残す
 blitz_design_verification	crates/blitz_design_verification/src/proposition/非空tests.rs	一件以上の並びから組んだ連言は積載物をそのまま持つ	残す_公開		
 blitz_design_verification	crates/blitz_design_verification/src/proposition/非空tests.rs	空の並びから連言を組もうとすると型付きエラーになる	残す_公開		
 blitz_design_verification	crates/blitz_design_verification/src/proposition/非空tests.rs	空の並びから選言を組もうとすると型付きエラーになる	残す_公開		
