@@ -12,7 +12,7 @@
 
 mod archetype_placement;
 mod layout;
-mod orientation;
+pub(crate) mod orientation;
 mod seed;
 #[path = "placement/個数を決める並べ方def.rs"]
 mod 個数を決める並べ方def;
@@ -22,9 +22,6 @@ mod 原型1つ分の群def;
 mod 地面の好み;
 #[path = "placement/密度場で散らす.rs"]
 mod 密度場で散らす;
-#[cfg(test)]
-#[path = "placement/密度場の散布tests.rs"]
-mod 密度場の散布tests;
 #[path = "placement/密度場の散布の指定.rs"]
 mod 密度場の散布の指定;
 #[path = "placement/散布の範囲.rs"]

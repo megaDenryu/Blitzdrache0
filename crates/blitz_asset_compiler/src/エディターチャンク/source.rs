@@ -19,17 +19,8 @@ mod version_dispatch;
 mod エディターチャンクソースのファイルdef;
 #[path = "source/地表材質の重みのソースdef.rs"]
 mod 地表材質の重みのソースdef;
-#[cfg(test)]
-#[path = "source/建物配置tests.rs"]
-mod 建物配置tests;
-#[cfg(test)]
-#[path = "source/散布tests.rs"]
-mod 散布tests;
 #[path = "source/格子のソースを解く.rs"]
 mod 格子のソースを解く;
-#[cfg(test)]
-#[path = "source/版の判別tests.rs"]
-mod 版の判別tests;
 #[path = "source/配置識別子def.rs"]
 mod 配置識別子def;
 

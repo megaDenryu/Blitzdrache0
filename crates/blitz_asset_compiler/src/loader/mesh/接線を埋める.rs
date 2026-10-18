@@ -11,7 +11,7 @@ const X軸切替閾値: f32 = 0.9;
 
 /// `法線一覧`は`確定済み`(NORMAL計算充填後)のものを渡す。`None`の要素だけ計算し、
 /// `Some`(authored)の要素はそのまま返す。
-pub(super) fn 接線を確定する(法線一覧: &[[f32; 3]], 接線一覧: Vec<Option<[f32; 4]>>) -> Vec<[f32; 4]> {
+pub(crate) fn 接線を確定する(法線一覧: &[[f32; 3]], 接線一覧: Vec<Option<[f32; 4]>>) -> Vec<[f32; 4]> {
     接線一覧.into_iter().enumerate().map(|(添字, 接線)| 接線.unwrap_or_else(|| 任意の接線を作る(法線一覧[添字]))).collect()
 }
 

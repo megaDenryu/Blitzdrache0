@@ -22,7 +22,7 @@ mod joint;
 #[path = "loader/material.rs"]
 mod material;
 #[path = "loader/mesh.rs"]
-mod mesh;
+pub(crate) mod mesh;
 #[path = "loader/part_archetype.rs"]
 mod part_archetype;
 #[path = "loader/skin.rs"]

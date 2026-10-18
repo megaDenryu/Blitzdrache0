@@ -5,7 +5,8 @@
 use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
-use crate::try_srgbの色の全段をbc1のバイト列へ符号化する;
+use crate::テストツール::bc1の符号化test準備::calc一様な段;
+use crate::{try_rgba8の縮小段をbc1のバイト列へ符号化する, try_srgbの色の全段をbc1のバイト列へ符号化する};
 
 #[test]
 fn 全段のバイト数が段ごとの算術と一致する() {
@@ -24,4 +25,14 @@ fn 全段のバイト数が段ごとの算術と一致する() {
         })
         .collect();
     assert_eq!(長さ一覧, 期待一覧);
+}
+
+#[test]
+fn 段のバイト数はエンジンの算術と一致する() {
+    for (幅, 高さ) in [(4, 4), (5, 3), (1, 1), (16, 16), (7, 9)] {
+        let 段 = calc一様な段(幅, 高さ, [10, 200, 30, 255]);
+        let バイト列 = try_rgba8の縮小段をbc1のバイト列へ符号化する(&段).unwrap();
+        let 期待 = テクスチャ格納形式::BC1.try_calc縮小段の格納バイト数(縮小段の寸法::try_new(幅, 高さ).unwrap()).unwrap();
+        assert_eq!(u64::try_from(バイト列.len()).unwrap(), 期待);
+    }
 }

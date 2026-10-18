@@ -34,14 +34,11 @@ mod 生成台帳tests;
 #[path = "生成台帳def/生成台帳のファイルdef.rs"]
 mod 生成台帳のファイルdef;
 #[path = "生成台帳def/生成台帳の本文def.rs"]
-mod 生成台帳の本文def;
-#[cfg(test)]
-#[path = "生成台帳def/生成台帳の本文tests.rs"]
-mod 生成台帳の本文tests;
+pub(crate) mod 生成台帳の本文def;
 #[path = "生成台帳def/生成台帳の読み込み結果def.rs"]
 mod 生成台帳の読み込み結果def;
 #[path = "生成台帳def/生成器の版def.rs"]
-mod 生成器の版def;
+pub(crate) mod 生成器の版def;
 
 pub use error::生成台帳の読み書きError;
 pub use heading::生成台帳の見出し;

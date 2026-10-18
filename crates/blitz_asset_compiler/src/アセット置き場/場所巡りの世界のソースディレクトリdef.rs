@@ -12,9 +12,6 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 mod cleanup;
 #[path = "場所巡りの世界のソースディレクトリdef/seed.rs"]
 mod seed;
-#[cfg(test)]
-#[path = "場所巡りの世界のソースディレクトリdef/乱数の種tests.rs"]
-mod 乱数の種tests;
 
 use super::error::アセットの配置Error;
 use super::ソースルートdef::ソースルート;

@@ -6,13 +6,10 @@
 #[path = "縮小段の連鎖/半分への縮小.rs"]
 mod 半分への縮小;
 #[path = "縮小段の連鎖/符号値と線形値の対応表.rs"]
-mod 符号値と線形値の対応表;
+pub(crate) mod 符号値と線形値の対応表;
 #[path = "縮小段の連鎖/縮小段の並び.rs"]
 mod 縮小段の並び;
 
-#[cfg(test)]
-#[path = "縮小段の連鎖/符号値と線形値の対応表tests.rs"]
-mod 符号値と線形値の対応表tests;
 #[cfg(test)]
 #[path = "縮小段の連鎖/縮小tests.rs"]
 mod 縮小tests;

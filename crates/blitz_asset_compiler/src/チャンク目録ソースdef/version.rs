@@ -1,9 +1,5 @@
 //! 版ごとの形式宣言を最新のチャンク一辺へ変換する。
 
-#[cfg(test)]
-#[path = "version/version_tests.rs"]
-mod version_tests;
-
 use blitz_engine::チャンク一辺;
 
 use crate::error::チャンク目録のコンパイルError;
