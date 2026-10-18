@@ -15,8 +15,8 @@ fn 紀元から倍率で進む時計(倍率: f64) -> ゲーム時計 {
 
 #[test]
 fn 世界時刻は非有限の値を拒む() {
-    assert_eq!(世界時刻::try_new(大域秒::new(f64::INFINITY)), Err(時刻の計算Error::世界時刻が非有限));
-    assert_eq!(世界時刻::try_new(大域秒::new(f64::NAN)), Err(時刻の計算Error::世界時刻が非有限));
+    assert_eq!(世界時刻::try_new(大域秒::new(1.0) * f64::INFINITY), Err(時刻の計算Error::世界時刻が非有限));
+    assert_eq!(世界時刻::try_new(大域秒::new(1.0) * f64::NAN), Err(時刻の計算Error::世界時刻が非有限));
 }
 
 #[test]
