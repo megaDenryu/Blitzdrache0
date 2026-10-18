@@ -2,10 +2,21 @@
 
 use crate::conform::drop実装::行がドロップ実装か;
 
+struct 行の見本 {
+    見本の名前: &'static str,
+    行: &'static str,
+    ドロップ実装か: bool,
+}
+
 #[test]
 fn impl_の型引数を付けた書き方でも_drop_実装の禁止を抜けられない() {
-    assert!(行がドロップ実装か("impl Drop for スワップチェーン {"));
-    assert!(行がドロップ実装か("impl<'a> Drop for 転送実行環境<'a> {"));
-    assert!(!行がドロップ実装か("// impl Drop for は書かない"));
-    assert!(!行がドロップ実装か("impl スワップチェーン {"));
+    let 見本一覧 = [
+        行の見本 { 見本の名前: "型引数の無い drop 実装", 行: "impl Drop for スワップチェーン {", ドロップ実装か: true },
+        行の見本 { 見本の名前: "ライフタイムの型引数を付けた drop 実装", 行: "impl<'a> Drop for 転送実行環境<'a> {", ドロップ実装か: true },
+        行の見本 { 見本の名前: "コメントの中の drop 実装", 行: "// impl Drop for は書かない", ドロップ実装か: false },
+        行の見本 { 見本の名前: "drop でない impl", 行: "impl スワップチェーン {", ドロップ実装か: false },
+    ];
+    for 見本 in 見本一覧 {
+        assert_eq!(行がドロップ実装か(見本.行), 見本.ドロップ実装か, "{}", 見本.見本の名前);
+    }
 }

@@ -17,14 +17,18 @@ fn 同じファイルの中の_2_つ目以降の出現も判定から落とさ�
     assert!(出現一覧.iter().any(|(_, _, 引数か, _)| !引数か), "取り込みでない出現が残っていない");
 }
 
-#[test]
-fn 組み込みの取り込みの名前を奪うマクロの定義は違反になる() {
-    let 原文 = concat!("macro_rules! include_", "bytes {\n    () => {};\n}");
-    assert_eq!(違反の数(原文), 1);
+struct 奪う宣言の見本 {
+    見本の名前: &'static str,
+    原文: String,
 }
 
 #[test]
-fn 組み込みの取り込みの名前を別の場所から取り込む宣言は違反になる() {
-    let 原文 = concat!("use 別の場所::include_", "bytes;");
-    assert_eq!(違反の数(原文), 1);
+fn 組み込みの取り込みの名前を奪う宣言は違反になる() {
+    let 見本一覧 = [
+        奪う宣言の見本 { 見本の名前: "マクロの定義", 原文: concat!("macro_rules! include_", "bytes {\n    () => {};\n}").to_string() },
+        奪う宣言の見本 { 見本の名前: "別の場所から取り込む宣言", 原文: concat!("use 別の場所::include_", "bytes;").to_string() },
+    ];
+    for 見本 in 見本一覧 {
+        assert_eq!(違反の数(&見本.原文), 1, "{}", 見本.見本の名前);
+    }
 }
