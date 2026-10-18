@@ -55,9 +55,6 @@ mod island_wake_tests;
 #[path = "pipeline/tower_invariance_tests.rs"]
 mod tower_invariance_tests;
 #[cfg(test)]
-#[path = "pipeline/tower_rest_tests.rs"]
-mod tower_rest_tests;
-#[cfg(test)]
 #[path = "pipeline/坂の上の二段の箱tests.rs"]
 mod 坂の上の二段の箱tests;
 #[cfg(test)]

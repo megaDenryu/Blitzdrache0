@@ -3,7 +3,7 @@
 use super::calc遠くと原点の付近の相対誤差;
 use crate::テストツール::浮動小数点の許容差test準備::最大の誤差;
 
-const ファイル: &str = "crates/blitz_sim/src/テストツール/法則/法線と接線の連立方程式の平行移動.rs";
+const ファイル: &str = "crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs";
 
 #[test]
 fn 誤差を書き出す() {

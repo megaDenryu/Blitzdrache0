@@ -40,9 +40,6 @@ pub(crate) mod system_fixture;
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
 #[cfg(test)]
-#[path = "normal_tangential_system/一点だけの接触test準備.rs"]
-mod 一点だけの接触test準備;
-#[cfg(test)]
 #[path = "normal_tangential_system/倍精度の参照計算.rs"]
 pub(crate) mod 倍精度の参照計算;
 #[path = "normal_tangential_system/参加者への補正.rs"]
@@ -50,6 +47,9 @@ mod 参加者への補正;
 #[cfg(test)]
 #[path = "normal_tangential_system/受理の倍率の届く先def.rs"]
 mod 受理の倍率の届く先def;
+#[cfg(test)]
+#[path = "normal_tangential_system/平行移動tests.rs"]
+mod 平行移動tests;
 #[path = "normal_tangential_system/抜き出した行の並びdef.rs"]
 mod 抜き出した行の並びdef;
 #[path = "normal_tangential_system/法線と接線の連立方程式の有効集合def.rs"]
