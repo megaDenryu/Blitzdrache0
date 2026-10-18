@@ -1,7 +1,6 @@
 //! 検証列の実行係。ログの出力係とログのパスを保持し、段を順に走らせて終了コードを返す。
 //!
-//! conformを関数の呼び出しでなく子プロセスとして走らせるのは、conformの出力もほかの段と同じ経路でログへ入れる
-//! ためである。関数の呼び出しのままだと、その出力だけが端末へ直接出てログに残らない。
+//! 段の列と各段の走らせ方は `検証の指定` と `検証の段` が持ち、実行係は列を順に走らせるだけである。
 //!
 //! 段が落ちたときの行と、全部通ったときの行の文言は読む側との契約である。読む側はログをその行で探すため、
 //! 文字列を変えると探せなくなる。参照: `.claude/agents/検証員.md`
@@ -18,22 +17,6 @@ use super::検証列errordef::検証列Error;
 #[path = "sequence/結末の締めtests.rs"]
 mod 結末の締めtests;
 
-/// xtask自身の命令として走らせる段の一覧。規約検査を先に置くのは、実行時間が最も短く、落ちる場合に最も早く落とせるためである。
-/// Graphiteの生成物の照合を規約検査の次に置くのは、規約検査が生成物を見出しで見分けて検査から外すだけであり、本文の手編集はこの段でしか捕まらないためである。
-/// 設計の検証(design-verify)を規約検査の直後に置くのは、この段がソースの文字列だけを読んでビルドもアセットも要らず短く終わるためと、
-/// 規約検査が抽出器の受理する正規形を強制した後でなければ、設計関係の抽出漏れで公理の答えが未決定へ倒れて反例を見落とすためである。
-/// 生成物の取り揃えをそこへ続けるのは、cloneした直後の作業ツリーにglTFが指す共有バッファが1件も無く、
-/// 揃える前にtestの段まで進むとアセットを読む試験がまとめて落ちるためである。
-const 自分の実行ファイルで走らせる段の一覧: [&str; 4] = ["conform", "design-verify", "graphite-check", "supply-source-assets"];
-
-/// cargoで走らせる段の一覧。実行時間の短い検査ほど前に置き、落ちる場合は早く落とす。fmtはコンパイルを伴わないためcheckより前に置く。
-const 検証列の手順一覧: [(&str, &[&str]); 4] = [
-    ("fmt", &["fmt", "--all", "--check"]),
-    ("check", &["check", "--workspace"]),
-    ("clippy", &["clippy", "--all-targets", "--features", "editor_server/typescript", "--", "-D", "warnings"]),
-    ("test", &["test", "--workspace", "--no-fail-fast", "--features", "editor_server/typescript"]),
-];
-
 pub struct 検証列の実行係 {
     出力係: 端末とログの両方へ流す出力係,
     ログのパス: 絶対ファイルパス,
@@ -44,7 +27,9 @@ impl 検証列の実行係 {
     pub fn try_ログを開いて作る(ログのパス: 絶対ファイルパス) -> Result<Self, 検証列Error> {
         let 出力係 = 端末とログの両方へ流す出力係::try_ログのファイルを開く(&ログのパス)?;
         Ok(Self {
-            出力係, ログのパス, 指定: 検証の指定::途中
+            出力係,
+            ログのパス,
+            指定: 検証の指定::途中の検証,
         })
     }
 
@@ -92,31 +77,14 @@ impl 検証列の実行係 {
     }
 
     fn try_全段を走らせる(&self) -> Result<ExitCode, 検証列Error> {
-        for 段の名前 in 自分の実行ファイルで走らせる段の一覧 {
-            if !self.try_自分の実行ファイルの段を走らせる(段の名前)? {
-                return Ok(ExitCode::FAILURE);
-            }
-            // 足場の試験の段を conform の次に置くのは、実行時間が短く、足場の試験が残っている場合に早く落とせるためである。
-            if 段の名前 == "conform" && self.指定.足場の試験の段を含むか() && !self.try_自分の実行ファイルの段を走らせる("scaffold-check")? {
-                return Ok(ExitCode::FAILURE);
-            }
-        }
-        for (段の名前, cargo引数) in 検証列の手順一覧 {
-            let mut 命令 = Command::new("cargo");
-            命令.args(cargo引数).args(self.指定.cargoの段へ足す引数(段の名前));
-            if !self.try_段を走らせて結果を告げる(段の名前, &format!("cargo {段の名前}"), &mut 命令)? {
+        for 段 in self.指定.段の列() {
+            let mut 命令 = 段.try_命令を作る()?;
+            if !self.try_段を走らせて結果を告げる(段.名前(), &段.実行の表示(), &mut 命令)? {
                 return Ok(ExitCode::FAILURE);
             }
         }
         self.出力係.try_標準出力へ行を流す("[xtask] 検証列すべて成功")?;
         Ok(ExitCode::SUCCESS)
-    }
-
-    fn try_自分の実行ファイルの段を走らせる(&self, 段の名前: &str) -> Result<bool, 検証列Error> {
-        let 自分の実行ファイル = std::env::current_exe().map_err(検証列Error::自分の実行ファイルの場所を読めなかった)?;
-        let mut 命令 = Command::new(自分の実行ファイル);
-        命令.arg(段の名前);
-        self.try_段を走らせて結果を告げる(段の名前, 段の名前, &mut 命令)
     }
 
     fn try_段を走らせて結果を告げる(&self, 段の名前: &str, 実行の表示: &str, 命令: &mut Command) -> Result<bool, 検証列Error> {

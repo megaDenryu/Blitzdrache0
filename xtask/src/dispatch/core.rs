@@ -1,5 +1,5 @@
 //! 検証・規約系コマンドの割り当て。command_catalogの`core`分類と同じ範囲(検証列・規約検査・Graphiteの生成物の照合・設計の命題の検証・
-//! 型計測・起動スモーク確認・描画の出力の照合・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場の試験の検査の11件)を担当する。
+//! 型計測・起動スモーク確認・描画の出力の照合・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場テストの検査の11件)を担当する。
 
 use std::process::ExitCode;
 
@@ -10,7 +10,7 @@ pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &
     match 名前 {
         "verify" => Some(verify::検証列を実行する(引数一覧)),
         "conform" => Some(conform::規約を検査する()),
-        "scaffold-check" => Some(conform::足場の試験の残りを検査する()),
+        "scaffold-check" => Some(conform::足場テストの残りを検査する()),
         "conform-docs" => Some(conform::文書の規約を検査する()),
         "graphite-check" => Some(graphiteの生成物の照合::生成物を宣言から生成し直した結果と照合する()),
         "design-verify" => Some(設計の検証::check設計の命題()),
