@@ -40,36 +40,3 @@ impl 本体Kind {
         }
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 種別ごとに数える行が変わる() {
-        assert!(本体Kind::構造体.数える対象か("    件数: usize,"));
-        assert!(!本体Kind::実装(実装Kind::固有).数える対象か("    件数: usize,"));
-        assert!(本体Kind::実装(実装Kind::固有).数える対象か("    pub fn 数える(&self) {"));
-        assert!(本体Kind::列挙.数える対象か("    値なし,"));
-        assert!(!本体Kind::列挙.数える対象か("    #[error(\"説明\")]"));
-    }
-
-    #[test]
-    fn 種別ごとに観測の種類が変わる() {
-        let 観測 = 本体Kind::構造体.to観測("台帳".to_string(), 3);
-        assert!(matches!(
-            観測,
-            観測::型定義 {
-                分量: 宣言の分量::構造体のフィールド数(3), ..
-            }
-        ));
-        let 観測 = 本体Kind::列挙.to観測("観測".to_string(), 2);
-        assert!(matches!(
-            観測,
-            観測::型定義 {
-                分量: 宣言の分量::列挙の選択肢数(2), ..
-            }
-        ));
-    }
-}

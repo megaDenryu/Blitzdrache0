@@ -57,32 +57,3 @@ fn 深さ0の読点で項へ分ける(中身: &str) -> Vec<String> {
     一覧.push(途中);
     一覧
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 波括弧の中の名前をそれぞれの経路にする() {
-        assert_eq!(
-            取り込みの項を経路へ展開する("", "super::{ 建物外形カタログ, 建物外形定義 }"),
-            vec!["super::建物外形カタログ".to_string(), "super::建物外形定義".to_string()]
-        );
-    }
-
-    #[test]
-    fn 入れ子の波括弧も段を繋いで展開する() {
-        assert_eq!(
-            取り込みの項を経路へ展開する("", "crate::{cli::{設定, 指定}, 起動}"),
-            vec!["crate::cli::設定".to_string(), "crate::cli::指定".to_string(), "crate::起動".to_string()]
-        );
-    }
-
-    #[test]
-    fn 改名と全部の持ち込みは経路にしない() {
-        assert!(取り込みの項を経路へ展開する("", "crate::far::設定 as 遠い設定").is_empty());
-        assert!(取り込みの項を経路へ展開する("", "crate::far::*").is_empty());
-        assert_eq!(取り込みの項を経路へ展開する("", "crate::{far::*, near::設定}"), vec!["crate::near::設定".to_string()]);
-    }
-}

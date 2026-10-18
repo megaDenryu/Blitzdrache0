@@ -58,28 +58,3 @@ impl fmt::Display for 型の所在 {
         write!(書き手, "{}::{}", self.定義ファイル, self.型名)
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 文字列はファイルと型名を二重コロンで分ける() {
-        let 所在 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "cli/types.rs", "起動設定");
-        assert_eq!(所在.to_string(), "crates/blitz_app/src/cli/types.rs::起動設定");
-    }
-
-    #[test]
-    fn 逆斜線の区切りでも台帳の文字列と一致する() {
-        let 走査 = 型の所在::from走査したファイル(Path::new(r"xtask\src\smoke\launch_setting.rs"), "起動設定");
-        assert_eq!(走査, 型の所在::from区画の根と相対パス("xtask/src", "smoke/launch_setting.rs", "起動設定"));
-    }
-
-    #[test]
-    fn 同じ名前でもファイルが違えば別の所在とみなす() {
-        let 片方 = 型の所在::from区画の根と相対パス("crates/blitz_app/src", "cli/types.rs", "起動設定");
-        let もう片方 = 型の所在::from区画の根と相対パス("xtask/src", "smoke/launch_setting.rs", "起動設定");
-        assert_ne!(片方, もう片方);
-    }
-}

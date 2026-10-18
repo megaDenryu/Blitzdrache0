@@ -53,31 +53,3 @@ fn calc子のモジュールのディレクトリ(定義ファイル: &Path) -> 
     }
     親.join(語幹)
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn モジュールの木は本体のファイルの子孫だけを含む() {
-        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_app/src/app.rs"));
-        assert!(位置.この木の中のファイルか(Path::new("crates/blitz_app/src/app/frame/描画入力.rs")));
-        assert!(!位置.この木の中のファイルか(Path::new("crates/blitz_app/src/input/ingest.rs")));
-    }
-
-    #[test]
-    fn 自分のディレクトリは語幹が本体かで変わる() {
-        let 近接ファイル = モジュールの位置::from定義ファイル(Path::new("a/src/near/impl.rs"));
-        assert_eq!(近接ファイル.自分のモジュールのディレクトリ(), モジュールのディレクトリ::fromパス(Path::new("a/src/near/impl")));
-        let 本体 = モジュールの位置::from定義ファイル(Path::new("a/src/near/mod.rs"));
-        assert_eq!(本体.自分のモジュールのディレクトリ(), モジュールのディレクトリ::fromパス(Path::new("a/src/near")));
-    }
-
-    #[test]
-    fn クレートの根は最も近いsrcの祖先になる() {
-        let 位置 = モジュールの位置::from定義ファイル(Path::new("crates/blitz_collision/src/triangle/sweep.rs"));
-        assert_eq!(位置.クレートの根のディレクトリ().unwrap(), モジュールのディレクトリ::fromパス(Path::new("crates/blitz_collision/src")));
-        assert!(モジュールの位置::from定義ファイル(Path::new("build.rs")).クレートの根のディレクトリ().is_none());
-    }
-}

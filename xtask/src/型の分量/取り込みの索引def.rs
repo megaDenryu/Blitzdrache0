@@ -28,24 +28,3 @@ impl 取り込みの索引 {
         self.型名ごとの経路一覧.get(型名).map_or(&[][..], Vec::as_slice)
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-    use std::path::Path;
-
-    #[test]
-    fn 持ち込んだ名前から経路を引ける() {
-        let 索引 = 取り込みの索引::fromファイルの内容("use super::sweep_solver::求解;\nuse std::path::Path;\n");
-        let 経路一覧 = 索引.型名から経路一覧を引く("求解");
-        assert_eq!(経路一覧.len(), 1);
-        assert!(経路一覧[0].定義ファイルの候補一覧(Path::new("a/src/triangle/dispatch.rs")).contains(&"a/src/triangle/sweep_solver.rs".to_string()));
-    }
-
-    #[test]
-    fn 持ち込んでいない名前は空を返す() {
-        let 索引 = 取り込みの索引::fromファイルの内容("use super::求解;\n");
-        assert!(索引.型名から経路一覧を引く("設定").is_empty());
-    }
-}

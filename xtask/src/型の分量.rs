@@ -36,37 +36,28 @@ mod scan;
 mod ファイルの観測def;
 #[path = "型の分量/メンバーの行.rs"]
 mod メンバーの行;
-#[cfg(test)]
-#[path = "型の分量/分量tests.rs"]
-mod 分量tests;
 #[path = "型の分量/取り込みの木.rs"]
 mod 取り込みの木;
 #[path = "型の分量/取り込みの索引def.rs"]
-mod 取り込みの索引def;
+pub(crate) mod 取り込みの索引def;
 #[path = "型の分量/取り込みの行.rs"]
 mod 取り込みの行;
 #[path = "型の分量/型の所在def.rs"]
 mod 型の所在def;
 #[path = "型の分量/型の経路.rs"]
-mod 型の経路;
+pub(crate) mod 型の経路;
 #[path = "型の分量/定義の索引def.rs"]
-mod 定義の索引def;
-#[cfg(test)]
-#[path = "型の分量/定義の索引tests.rs"]
-mod 定義の索引tests;
-#[cfg(test)]
-#[path = "型の分量/定義の索引test準備.rs"]
-mod 定義の索引test準備;
+pub(crate) mod 定義の索引def;
 #[path = "型の分量/定義の行.rs"]
 mod 定義の行;
 #[path = "型の分量/実装の行.rs"]
-mod 実装の行;
+pub(crate) mod 実装の行;
 #[path = "型の分量/実装ブロックの引き当てdef.rs"]
-mod 実装ブロックの引き当てdef;
+pub(crate) mod 実装ブロックの引き当てdef;
 #[path = "型の分量/宣言の分量def.rs"]
 mod 宣言の分量def;
 #[path = "型の分量/引き当ての材料def.rs"]
-mod 引き当ての材料def;
+pub(crate) mod 引き当ての材料def;
 #[path = "型の分量/所在ごとの計測mapdef.rs"]
 mod 所在ごとの計測mapdef;
 #[path = "型の分量/所在に現れた宣言listdef.rs"]
