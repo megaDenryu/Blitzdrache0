@@ -55,7 +55,7 @@ impl 参照との比較 {
     }
 
     /// 期待が0のときは相対誤差を定義できないため、絶対誤差をそのまま返す。
-    pub(super) fn 相対誤差(&self) -> f64 {
+    pub(super) fn calc相対誤差(&self) -> f64 {
         let 実測 = f64::from(self.実測);
         if self.期待 == 0.0 {
             return 実測.abs();
@@ -66,14 +66,14 @@ impl 参照との比較 {
     /// 一致しないときの失敗の文。一致するときは`None`である。
     pub(super) fn 一致しないときの文(&self) -> Option<String> {
         let 一致する = if self.相対誤差で比べるか() {
-            self.相対誤差() < 相対誤差の許容差
+            self.calc相対誤差() < 相対誤差の許容差
         } else {
             f64::from(self.実測).abs() < 表現下限()
         };
         if 一致する {
             return None;
         }
-        Some(format!("{}で誤差{}、実測{}、参照{}", self.説明, self.相対誤差(), self.実測, self.期待))
+        Some(format!("{}で誤差{}、実測{}、参照{}", self.説明, self.calc相対誤差(), self.実測, self.期待))
     }
 }
 
