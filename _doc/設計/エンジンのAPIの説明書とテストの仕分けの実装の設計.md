@@ -120,16 +120,16 @@ B1 から B13 は互いに触るファイルが重ならないので、どの組
 
 | 単位 | 受け持つもの | テストツールの外のテスト | 兵士のモデル | 状態 |
 |---|---|---|---|---|
-| D1 | blitz_math の全部(候補の一覧 `blitz_math.md`) | 58件 | Sonnet 5.5 | 検収待ち(58件→1件。b9a35c584・f34eac1e1。軽い検証で blitz_math のテストは全部通った。計測の足場テスト2件は測った誤差が0で、段階Bで区分1の理由を探す) |
-| D2 | blitz_collision の全部(`blitz_collision.md`) | 73件 | Sonnet 5.5 | 直し中(73件→8件→直しで2件消し6件残る。直しの命令 `仕分けの実行/直し_D2.md` の14項目を f3e4b9c08 で入れた。f34eac1e1 の軽い検証で5件が落ち、直させている) |
-| D3a | blitz_sim の剛体の部分(剛体の状態と作用・剛体のxpbd・contact・intervention。`blitz_sim_剛体.md`) | 209件を2つで分ける | Opus 5.5 | 途中(兵士の文脈が30万を超えて止めた。消す19ファイルと剛体のxpbd・剛体の状態と作用は済み。contact の移す行の約56件が残る。`テストツール/往復/剛体のgpuバッファ.rs` は契約へ移して残すと大佐が決めた) |
-| D3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology。`blitz_sim_XPBDと布.md`) | 同上 | Sonnet 5.5 | 検収待ち(75件→1件。56a52eadb。許容差15定数を測る区分のまま残し、計測の足場テストを8ファイル書いた) |
-| D4a | blitz_engine の描画の準備(`blitz_engine_描画の準備.md` の節4の範囲) | 337件を2つで分ける | Sonnet 5.5 | 検収待ち(151件→2件。29bbd7c4e・0c0d7c061・28ee7b42f) |
-| D4b | blitz_engine の世界(`blitz_engine_世界.md` の節4の範囲) | 同上 | Opus 5.5 | 途中(兵士の文脈が33万を超えて止めた。asset の T1〜T21 は済み(837f534b4)。T22〜T59 の128件が残る) |
-| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 検収待ち(112件→10件。直しの命令 `仕分けの実行/直し_D5.md` の11項目を 107977206 で入れた。f34eac1e1 の軽い検証で全部通った) |
-| F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 検収待ち(広げた可視性の13項目を戻し、宣言に無い4項目は宣言へ2行を足した。b56dc5875・67bc2e8d9) |
-| T | 根拠の無い判定の閾値(blitz_render の粗さ0の倍率の下限 0.5、法線の再構成の 0.99 と 0.1、blitz_engine の画素内ずらしの重心 0.1)と、中の倍精度の計算を映した測った値の4倍の許容差と、単精度と倍精度が混ざる境界の許容差 | なし | Opus 5.5 | 検収待ち(1a09d6bfe・6e8a51ea9。反射率積分表の粗さ0の法則を 1−(1−c)^5 との比較へ改めた) |
-| E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 検収待ち(命名の検収の指摘を直した。3d2526c45・ded64d088。検証のコンパイルで確かめる) |
+| D1 | blitz_math の全部(候補の一覧 `blitz_math.md`) | 58件 | Sonnet 5.5 | 直し済み・検証待ち(58件→1件。検収の指摘10件のうち9件を 65fe59707 で直した。計測の2件は測った誤差が0) |
+| D2 | blitz_collision の全部(`blitz_collision.md`) | 73件 | Sonnet 5.5 | 検証待ち(73件→6件。直し f3e4b9c08・74eaa9d2f・058a86198。b0e0902d7 の軽い検証で残り1件まで通り、その1件を直した) |
+| D3a | blitz_sim の剛体の部分(剛体の状態と作用・剛体のxpbd・contact・intervention。`blitz_sim_剛体.md`) | 209件を2つで分ける | Opus 5.5 | 検収中(134件→54件。前半 9a87e512c・ad7285ac7、続き 9d35c8a1e・9a6730f7f。元の場所に残した53件の多くは私有の場面の比べる側。計測の足場テスト13件) |
+| D3b | blitz_sim の XPBD の共通と布(xpbd・cloth・拘束グラフ・gpuレイアウト・ontology。`blitz_sim_XPBDと布.md`) | 同上 | Sonnet 5.5 | 直し中(75件→1件。56a52eadb。検収の指摘を `仕分けの実行/直し_D3b.md` で直させている) |
+| D4a | blitz_engine の描画の準備(`blitz_engine_描画の準備.md` の節4の範囲) | 337件を2つで分ける | Sonnet 5.5 | 直し中(151件→2件。検収の指摘を `仕分けの実行/直し_D4a.md` で直させている) |
+| D4b | blitz_engine の世界(`blitz_engine_世界.md` の節4の範囲) | 同上 | Opus 5.5 | 検収中(186件→1件。837f534b4・596e491c3・70bfa6ea8・b882d49b3・43c1d8302。3人の兵士で行った) |
+| D5 | blitz_asset_compiler の全部と `tests/integration/`(`blitz_asset_compiler.md`) | 112件 | Sonnet 5.5 | 検証待ち(112件→10件。直し 107977206。f34eac1e1 の軽い検証で通った) |
+| F | blitz_render の、元の場所に残したテストのために `pub(crate)` へ広げたままの項目を戻すことと、blitz_render の「試験」の語 | なし | Sonnet 5.5 | 直し済み・検証待ち(37194d065。narrowing の2つを私有へ戻し宣言の行を消した) |
+| T | 根拠の無い判定の閾値(blitz_render の粗さ0の倍率の下限 0.5、法線の再構成の 0.99 と 0.1、blitz_engine の画素内ずらしの重心 0.1)と、中の倍精度の計算を映した測った値の4倍の許容差と、単精度と倍精度が混ざる境界の許容差 | なし | Opus 5.5 | 直し済み・検証待ち(cc928e4d1) |
+| E1 | 「試験」の語のうち、D・F・E2 の範囲の外のクレート(blitz_app・blitz_appearance・blitz_assembly・blitz_design_verification・blitz_display・blitz_ecs・blitz_editor・blitz_esca・blitz_file・blitz_scene_conversion・blitz_terrain_bake・blitz_chunk_editing_core)と xtask。検査器の判定の規則に残る古い接尾辞 `の試験.rs` を消すこと | なし | Sonnet 5.5 | 検証待ち(3d2526c45・ded64d088) |
 | E2 | D と F の後に残った「試験」の語を、D の5つのクレートでクレートごとに直す | なし | 未定(リネーム員) | 未着手 |
 
 D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つファイルがほぼ重ならないので並列にできる。T は D4a と blitz_engine の `テストツール/` の同じファイルを触ることがあり、書く直前に読み直す。E2 は D と F の全部の後である。
@@ -141,16 +141,16 @@ D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つフ
 | 単位 | 中身 | 兵士のモデル | 状態 |
 |---|---|---|---|
 | G0 | blitz_math の外の `new` の呼び出しの分類 | Sonnet 5.5・medium | 完了(3315930f8。本番の (a) 外から来た値 101件・(c) 番兵 2件・非有限を渡すテスト38行) |
-| G1 | blitz_math の単位の量の作り方 | Sonnet 5.5・medium | 検収待ち(09b2b47ba。軽い検証の clippy の redundant_field_names 2件を c91ac569c で、new の panic で落ちたテスト6件を 9119ec049 で同じ兵士が直した) |
-| G2 | blitz_sim の剛体と h | Opus 5.5・medium | 未着手 |
-| G3 | blitz_sim の XPBD と布 | Sonnet 5.5・medium | 未着手 |
-| G4 | blitz_engine の描画の準備 | Opus 5.5・medium | 未着手 |
-| G5 | blitz_engine の世界のアセットの型 | Sonnet 5.5・medium | 未着手 |
-| G6 | blitz_engine の並びの順 | Sonnet 5.5・medium | 検収待ち(d54008b2f。将軍の起動の停止の指示の前に起動した) |
-| G7 | blitz_asset_compiler の片付けと識別子の重なり | Opus 5.5・medium | 未着手 |
-| G8 | アセットコンパイラと blitz_collision の非有限 | Sonnet 5.5・medium | 未着手 |
-| G9a | blitz_app・blitz_render・blitz_editor の外から来た値 | Opus 5.5・medium | 未着手 |
-| G9b | blitz_chunk_editing_core・view の外から来た値 | Sonnet 5.5・medium | 未着手 |
+| G1 | blitz_math の単位の量の作り方 | Sonnet 5.5・medium | 完了(09b2b47ba。検収で1回差し戻した: 演算の2か所とベクトル量の雛形に new が残った・説明書 1.1 の言い過ぎ・命名。直しは 777967cfa。途中で軽い検証の clippy 2件と、new の panic で落ちたテスト7件と blitz_collision の本番の1か所を同じ兵士が直した) |
+| G2 | blitz_sim の剛体と h | Codex(4時50分から) | 未着手 |
+| G3 | blitz_sim の XPBD と布 | Sonnet 5.5・medium | 検収待ち |
+| G4 | blitz_engine の描画の準備 | Opus 5.5・medium | 実行中 |
+| G5 | blitz_engine の世界のアセットの型 | Sonnet 5.5・medium | 実行中 |
+| G6 | blitz_engine の並びの順 | Sonnet 5.5・medium | 完了(d54008b2f。検収で1回差し戻した: 空の並びを確かめて何も守っていないテスト・偶然通る件数・ファイル名。直しは 777967cfa・192d363c1。準備完了の並びのテストは、作業スレッドの読み終わりを公開の境界から観測できず時間の待ちに頼るため消し、破棄の並びのテストと整列のコードで守る) |
+| G7 | blitz_asset_compiler の片付けと識別子の重なり | Opus 5.5・medium | 実行中 |
+| G8 | アセットコンパイラと blitz_collision の非有限 | Sonnet 5.5・medium | 検収待ち |
+| G9a | blitz_app・blitz_render・blitz_editor の外から来た値 | Codex(4時50分から) | 未着手 |
+| G9b | blitz_chunk_editing_core・view の外から来た値 | Sonnet 5.5・medium | 検収待ち |
 | G10 | 物理の量の非有限の回帰テスト | Sonnet 5.5・medium | 未着手 |
 
 2026-10-19: 参謀の反論を受けて設計を直した。外から来た値を `new` へ渡す既存の呼び出しを分類する G0 と、受け持ちの無いクレートの G9、非有限の表を後でまとめて書く G10 を足し、片付けの規則を判断事項1の推奨の文(目印の項目の規則)にそろえた。5時間の使用率が82%のため、G0 と G1 だけを先に起動した。
@@ -158,3 +158,5 @@ D1・D2・D3a・D3b・D4a・D4b・D5・F・T・E1 は、互いに受け持つフ
 2026-10-19 3時: もう1人の大佐(決まった変更の任務。設計は `決まった変更/設計と命令.md`)と、本番のファイルの所有で線を引いた。もう1人の大佐の単位(G1〜G8)が直す本番のファイルの中のテストは、D の兵士が触らない。G の単位がコミットを終えたら知らせを受け、そのファイルの中に残ったテストを D の後の回で移すか消す。非有限を拒む仕様の回帰テストは、クレートごとに `テストツール/仕様/物理の量の非有限.rs` の1件の表にそろえ、両方の任務の兵士が見本を足す。
 
 2026-10-19 3時10分: 将軍の指示で、5時間の使用率が戻る4時10分まで G2 以降を起動しない。G0 の結果で、受け持ちの無いモジュールを G2・G4・G5・G8 へ割り当て、G9 を G9a と G9b に分けた。
+
+2026-10-19 4時11分: 使用率の枠が戻ったので、G3・G4・G5・G7・G8・G9b を起動し、G1 と G6 の検収(総合・命名・回帰テスト)を始めた。G2 と G9a は、Codex が使えるようになる4時50分から Codex の兵士にする。オーナーの「兵士は Codex と Sonnet 5.5 を交互にする」に近づけるためである。
