@@ -7,7 +7,7 @@ use super::添字の変換::u32へ;
 use super::距離拘束def::{距離拘束, 距離拘束Kind};
 
 pub(super) fn 距離拘束一覧を作る(仕様: &布の生成条件, 一辺粒子数: usize) -> Vec<距離拘束> {
-    let 間隔 = 仕様.粒子間隔();
+    let 間隔 = 仕様.粒子間隔().値();
     let 斜め静止長 = (間隔 * 間隔 * 2.0).sqrt();
     let mut 拘束一覧 = Vec::new();
 
