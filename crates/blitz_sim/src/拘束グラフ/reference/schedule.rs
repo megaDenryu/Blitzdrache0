@@ -7,8 +7,11 @@
 //! 逆数を緩和係数として乗数の増分と補正の両方へ掛ける。乗数と補正へ同じ係数を掛けるのは、乗数が「実際に加えた
 //! 補正の総量」であるという正典の意味を保つためである(補正だけを縮めると乗数が加えていない力を数える)。
 
+use std::num::NonZeroU16;
+
 use super::super::adjacency::点ごとの拘束の隣接表;
 use super::super::添字付き距離拘束def::添字付き距離拘束;
+use crate::xpbd::有限の比;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 反復の更新の順序 {
@@ -18,16 +21,17 @@ pub enum 反復の更新の順序 {
 
 impl 反復の更新の順序 {
     /// その拘束の乗数の増分と補正へ掛ける緩和係数。逐次は常に1である。
-    pub(super) fn 緩和係数(self, 拘束: &添字付き距離拘束, 隣接表: &点ごとの拘束の隣接表) -> f32 {
+    pub(super) fn 緩和係数(self, 拘束: &添字付き距離拘束, 隣接表: &点ごとの拘束の隣接表) -> 有限の比 {
         match self {
-            Self::逐次 => 1.0,
+            Self::逐次 => 有限の比::等倍(),
             Self::同時 => 同時の緩和係数(隣接表.接続数(拘束.a), 隣接表.接続数(拘束.b)),
         }
     }
 }
 
 /// 両端の接続数の大きい方の逆数。GPUの同時に更新する方式(`shaders/xpbd_projection.slang`)が同じ式を持つ。
-pub fn 同時の緩和係数(接続数a: u32, 接続数b: u32) -> f32 {
-    let 大きい方 = 接続数a.max(接続数b).max(1);
-    1.0 / f32::from(u16::try_from(大きい方).unwrap_or(u16::MAX))
+/// 接続数0は1として、65535を超える接続数は65535として扱う。
+pub fn 同時の緩和係数(接続数a: u32, 接続数b: u32) -> 有限の比 {
+    let 大きい方 = NonZeroU16::new(u16::try_from(接続数a.max(接続数b)).unwrap_or(u16::MAX)).unwrap_or(NonZeroU16::MIN);
+    有限の比::from正の整数の逆数(大きい方)
 }

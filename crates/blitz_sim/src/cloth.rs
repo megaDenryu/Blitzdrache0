@@ -13,6 +13,8 @@ mod particle;
 mod reference;
 #[path = "cloth/spec.rs"]
 mod spec;
+#[path = "cloth/布の初期形状def.rs"]
+mod 布の初期形状def;
 #[path = "cloth/布の彩色済み拘束def.rs"]
 mod 布の彩色済み拘束def;
 #[path = "cloth/拘束グラフへの写像.rs"]
