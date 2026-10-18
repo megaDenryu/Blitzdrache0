@@ -5,23 +5,23 @@
 
 /// クレートの表記と、そのクレートの置き場の外にある足場テストでないテストの関数の件数。
 const 台帳: [(&str, usize); 17] = [
-    ("blitz_app", 249),
-    ("blitz_appearance", 64),
+    ("blitz_app", 83),
+    ("blitz_appearance", 68),
     ("blitz_assembly", 127),
-    ("blitz_asset_compiler", 211),
-    ("blitz_collision", 97),
+    ("blitz_asset_compiler", 112),
+    ("blitz_collision", 73),
     ("blitz_design", 4),
-    ("blitz_design_verification", 148),
-    ("blitz_display", 41),
-    ("blitz_ecs", 2),
-    ("blitz_engine", 428),
-    ("blitz_file", 34),
+    ("blitz_design_verification", 149),
+    ("blitz_display", 40),
+    ("blitz_ecs", 38),
+    ("blitz_engine", 337),
+    ("blitz_file", 30),
     ("blitz_math", 58),
-    ("blitz_render", 798),
-    ("blitz_scene_conversion", 9),
-    ("blitz_sim", 232),
-    ("blitz_terrain_bake", 11),
-    ("xtask", 44),
+    ("blitz_render", 115),
+    ("blitz_scene_conversion", 10),
+    ("blitz_sim", 213),
+    ("blitz_terrain_bake", 8),
+    ("xtask", 41),
 ];
 
 /// そのクレートの表記に載っている件数。載っていなければ無い。
