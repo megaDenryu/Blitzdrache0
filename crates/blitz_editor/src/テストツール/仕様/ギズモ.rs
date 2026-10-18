@@ -1,4 +1,4 @@
-//! ギズモのドラッグを放すまでファイルを変えず、放すと1つの操作になり、取りやめると何も残らない仕様の回帰テスト。
+//! ギズモのドラッグを放すと1つの操作になり、1回の取り消しで操作の前に戻る仕様の回帰テスト。
 
 use blitz_chunk_editing_core::{
     チャンクあたりの格子解像度, ファイルの中の編集中のチャンク, 一軸あたりのチャンク数, 世界のファイル, 世界の区画割り, 動物Command, 動物定義, 座標軸, 建物Command, 建物外形定義, 編集中のチャンク, 選んでいる配置情報, 選んでいる配置情報のTransform,
@@ -71,39 +71,29 @@ fn 取っ手をつかんで2回動かす光線を作る(種類: ギズモの操�
 
 // 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.8 ギズモ」
 #[test]
-fn ギズモで動かす操作と回す操作と大きさを変える操作は放したときに1つの操作になり1回の取り消しで動かす前に戻る() {
+fn ギズモで動かす操作と回す操作と大きさを変える操作は放したときに1つの操作になり1回の取り消しで操作の前に戻る() {
     let (mut 開いた, 建物, 動物) = 建物と動物を置いたファイルを開く();
     for (対象, 種類) in [(建物.clone(), ギズモの操作Kind::動かす), (建物, ギズモの操作Kind::回す), (動物, ギズモの操作Kind::大きさを変える)] {
         let つかむ前のファイル = 開いた.ファイル().clone();
         let 元 = 対象.find_transform(開いた.ファイル()).unwrap();
         let 取り消せる件数 = 開いた.取り消せる件数();
-        for 放すか in [true, false] {
-            let mut 最後のtransform = 元.clone();
-            let コマンド = {
-                let (mut ドラッグ, 光線の並び) = 取っ手をつかんで2回動かす光線を作る(種類, 元.clone());
-                for 光線 in 光線の並び {
-                    let 動かした先 = ドラッグ.try_動かした先(&光線).unwrap();
-                    assert_ne!(動かした先, 最後のtransform);
-                    最後のtransform = 動かした先.clone();
-                    ドラッグ = ドラッグ.with今のtransform(動かした先);
-                }
-                // 取りやめる側は、このブロックを抜けてドラッグを捨てる製品と同じ扱いにする。
-                if 放すか {
-                    Some(ドラッグ.try_into置き換えるコマンド(開いた.ファイル()).unwrap().unwrap())
-                } else {
-                    None
-                }
-            };
-            if 放すか {
-                開いた.try_applyコマンド(コマンド.unwrap()).unwrap();
-                assert_eq!(開いた.取り消せる件数(), 取り消せる件数 + 1);
-                assert_ne!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
-                assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 最後のtransform);
-                開いた.取り消す().unwrap();
-                assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
-                assert_eq!(開いた.ファイル(), &つかむ前のファイル);
-                assert_eq!(開いた.取り消せる件数(), 取り消せる件数);
-            }
+        let mut 最後のtransform = 元.clone();
+        let (mut ドラッグ, 光線の並び) = 取っ手をつかんで2回動かす光線を作る(種類, 元.clone());
+        for 光線 in 光線の並び {
+            let 動かした先 = ドラッグ.try_動かした先(&光線).unwrap();
+            assert_ne!(動かした先, 最後のtransform);
+            最後のtransform = 動かした先.clone();
+            ドラッグ = ドラッグ.with今のtransform(動かした先);
         }
+        let コマンド = ドラッグ.try_into置き換えるコマンド(開いた.ファイル()).unwrap().unwrap();
+
+        開いた.try_applyコマンド(コマンド).unwrap();
+        assert_eq!(開いた.取り消せる件数(), 取り消せる件数 + 1);
+        assert_ne!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
+        assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 最後のtransform);
+        開いた.取り消す().unwrap();
+        assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
+        assert_eq!(開いた.ファイル(), &つかむ前のファイル);
+        assert_eq!(開いた.取り消せる件数(), 取り消せる件数);
     }
 }
