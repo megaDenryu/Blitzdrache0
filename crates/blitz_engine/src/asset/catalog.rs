@@ -59,11 +59,6 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
         self.登録一覧.get(id)
     }
 
-    /// ホットリロード監視用にID・生成物の組を列挙する。
-    pub fn 全登録を走査する(&self) -> impl Iterator<Item = (&アセットID, &生成物の指し方)> {
-        self.登録一覧.iter().map(|(id, 項目)| (id, 項目.実行時パス()))
-    }
-
     /// アセットIDの文字列のバイトの昇順に返す。
     pub fn 全項目を走査する(&self) -> impl Iterator<Item = (&アセットID, &カタログ項目<生成物の指し方>)> {
         self.登録一覧.iter()
