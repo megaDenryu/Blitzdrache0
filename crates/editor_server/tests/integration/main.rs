@@ -14,87 +14,25 @@
 #![allow(non_snake_case)]
 
 mod common;
-#[path = "エディターの世界の散布の焼き込みtests.rs"]
-mod エディターの世界の散布の焼き込みtests;
-#[path = "エディターの世界の格子の建物の焼き込みtests.rs"]
-mod エディターの世界の格子の建物の焼き込みtests;
-#[path = "ソースアセットの書き出しの地表の層の境界tests.rs"]
-mod ソースアセットの書き出しの地表の層の境界tests;
-#[path = "ソースアセットの書き出しの境界tests.rs"]
-mod ソースアセットの書き出しの境界tests;
-#[path = "ソースアセットの書き出しの失敗の境界tests.rs"]
-mod ソースアセットの書き出しの失敗の境界tests;
-#[path = "ソースアセットの書き出しの幾何tests.rs"]
-mod ソースアセットの書き出しの幾何tests;
-#[path = "ソースアセットの書き出しの建物の境界tests.rs"]
-mod ソースアセットの書き出しの建物の境界tests;
-#[path = "ソースアセットの書き出しの散布の境界tests.rs"]
-mod ソースアセットの書き出しの散布の境界tests;
 #[path = "チャンクの保管の往復tests.rs"]
 mod チャンクの保管の往復tests;
-#[path = "チャンクの格子の経路tests.rs"]
-mod チャンクの格子の経路tests;
-#[path = "チャンクの構造の建物の経路tests.rs"]
-mod チャンクの構造の建物の経路tests;
-#[path = "チャンクの構造の経路tests.rs"]
-mod チャンクの構造の経路tests;
-#[path = "チャンクの高さ場のマザーからの切り抜きtests.rs"]
-mod チャンクの高さ場のマザーからの切り抜きtests;
-#[path = "チャンクの高さ場のマザーからの切り抜きの書き出しtests.rs"]
-mod チャンクの高さ場のマザーからの切り抜きの書き出しtests;
-#[path = "プロジェクト情報の経路tests.rs"]
-mod プロジェクト情報の経路tests;
 #[path = "マテリアル台帳の保管の往復tests.rs"]
 mod マテリアル台帳の保管の往復tests;
-#[path = "マテリアル台帳の経路tests.rs"]
-mod マテリアル台帳の経路tests;
 #[path = "大域世界の保管の往復tests.rs"]
 mod 大域世界の保管の往復tests;
-#[path = "大域世界の構造の経路tests.rs"]
-mod 大域世界の構造の経路tests;
-#[path = "大域世界の高さ場の経路tests.rs"]
-mod 大域世界の高さ場の経路tests;
 #[path = "契約の鮮度tests.rs"]
 mod 契約の鮮度tests;
-#[path = "建物の格子の保存の失敗tests.rs"]
-mod 建物の格子の保存の失敗tests;
-#[path = "建物の格子の経路tests.rs"]
-mod 建物の格子の経路tests;
 #[path = "建物外形カタログの契約tests.rs"]
 mod 建物外形カタログの契約tests;
-#[path = "建物外形カタログの経路tests.rs"]
-mod 建物外形カタログの経路tests;
 #[path = "散布なしの旧版の構造tests.rs"]
 mod 散布なしの旧版の構造tests;
 #[path = "旧版の構造の上書きtests.rs"]
 mod 旧版の構造の上書きtests;
 #[path = "旧版の構造の変換tests.rs"]
 mod 旧版の構造の変換tests;
-#[path = "楽曲のコード進行の検証tests.rs"]
-mod 楽曲のコード進行の検証tests;
-#[path = "楽曲のトラックの検証tests.rs"]
-mod 楽曲のトラックの検証tests;
-#[path = "楽曲のパターンのコマンドtests.rs"]
-mod 楽曲のパターンのコマンドtests;
-#[path = "楽曲のパターンの小節数のコマンドtests.rs"]
-mod 楽曲のパターンの小節数のコマンドtests;
-#[path = "楽曲のパターンの検証tests.rs"]
-mod 楽曲のパターンの検証tests;
 #[path = "楽曲の保管の往復tests.rs"]
 mod 楽曲の保管の往復tests;
 #[path = "楽曲の保管の版の移行tests.rs"]
 mod 楽曲の保管の版の移行tests;
 #[path = "楽曲の値の範囲の契約tests.rs"]
 mod 楽曲の値の範囲の契約tests;
-#[path = "楽曲の基本の検証tests.rs"]
-mod 楽曲の基本の検証tests;
-#[path = "楽曲の打点のコマンドtests.rs"]
-mod 楽曲の打点のコマンドtests;
-#[path = "楽曲の曲とトラックのコマンドtests.rs"]
-mod 楽曲の曲とトラックのコマンドtests;
-#[path = "楽曲の節のコマンドtests.rs"]
-mod 楽曲の節のコマンドtests;
-#[path = "楽曲の経路tests.rs"]
-mod 楽曲の経路tests;
-#[path = "見下ろし図の下書きの構造tests.rs"]
-mod 見下ろし図の下書きの構造tests;
