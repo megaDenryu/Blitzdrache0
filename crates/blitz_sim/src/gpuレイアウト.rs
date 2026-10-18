@@ -8,5 +8,3 @@ pub mod rigid;
 pub mod xpbd;
 #[path = "gpuレイアウト/粒子のバイト列.rs"]
 mod 粒子のバイト列;
-#[path = "gpuレイアウト/表面流のバイト列.rs"]
-mod 表面流のバイト列;

@@ -7,7 +7,7 @@ pub(super) struct 取り込む側 {
     pub(super) 取り込むモジュール一覧: &'static [&'static str],
 }
 
-pub(super) const 検査対象一覧: [取り込む側; 14] = [
+pub(super) const 検査対象一覧: [取り込む側; 12] = [
     取り込む側 {
         パス: "shaders/shadow.slang",
         取り込むモジュール一覧: &["cascade_shadow_uniform"],
@@ -54,14 +54,6 @@ pub(super) const 検査対象一覧: [取り込む側; 14] = [
     },
     取り込む側 {
         パス: "shaders/particle.slang",
-        取り込むモジュール一覧: &["view_uniform"],
-    },
-    取り込む側 {
-        パス: "shaders/sph.slang",
-        取り込むモジュール一覧: &["view_uniform"],
-    },
-    取り込む側 {
-        パス: "shaders/surface_flow.slang",
         取り込むモジュール一覧: &["view_uniform"],
     },
 ];
