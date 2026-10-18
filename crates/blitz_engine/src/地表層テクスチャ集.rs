@@ -14,6 +14,8 @@ mod reader;
 mod tile;
 #[path = "地表層テクスチャ集/エンジン材質名def.rs"]
 mod エンジン材質名def;
+#[path = "地表層テクスチャ集/エンジン材質名の生成errordef.rs"]
+mod エンジン材質名の生成errordef;
 #[path = "地表層テクスチャ集/地表層ごとの材質索引def.rs"]
 mod 地表層ごとの材質索引def;
 #[path = "地表層テクスチャ集/地表層テクスチャ集def.rs"]
@@ -27,6 +29,7 @@ pub use error::地表層テクスチャ集の生成Error;
 pub use reader::地表層テクスチャ集の読み口;
 pub use tile::地表層のタイル;
 pub use エンジン材質名def::エンジン材質名;
+pub use エンジン材質名の生成errordef::エンジン材質名の生成Error;
 pub use 地表層ごとの材質索引def::地表層ごとの材質索引;
 pub use 地表層テクスチャ集def::地表層テクスチャ集;
 pub use 地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
