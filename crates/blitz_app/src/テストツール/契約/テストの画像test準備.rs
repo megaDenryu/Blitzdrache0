@@ -60,7 +60,7 @@ pub(crate) struct テスト用の圧縮前のhdr {
 impl テスト用の圧縮前のhdr {
     /// 成分を添字ごとに違う正の値で埋めた中間画像。
     pub(crate) fn 模様を描いて作る(寸法: シーンの描画寸法) -> Self {
-        let 成分の並び = (0..中間画像の画素の数(寸法) * 4).map(|番号| f32::from(u16::try_from(番号 % 1000).unwrap()) * 0.25 + 0.5).collect();
+        let 成分の並び = (0..calc中間画像の画素の数(寸法) * 4).map(|番号| f32::from(u16::try_from(番号 % 1000).unwrap()) * 0.25 + 0.5).collect();
         Self { 寸法, 成分の並び }
     }
 
