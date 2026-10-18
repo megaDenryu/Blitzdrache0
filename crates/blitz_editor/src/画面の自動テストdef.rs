@@ -8,13 +8,13 @@
 #[path = "画面の自動テストdef/この描画の描き方def.rs"]
 mod この描画の描き方def;
 #[path = "画面の自動テストdef/シーンビュー4つの自動テストdef.rs"]
-mod シーンビュー4つの自動テストdef;
+pub(crate) mod シーンビュー4つの自動テストdef;
 #[path = "画面の自動テストdef/性能の要求の自動テストdef.rs"]
 mod 性能の要求の自動テストdef;
 #[path = "画面の自動テストdef/描画の進みdef.rs"]
 mod 描画の進みdef;
 #[path = "画面の自動テストdef/提示画像の画素の判定.rs"]
-mod 提示画像の画素の判定;
+pub(crate) mod 提示画像の画素の判定;
 #[path = "画面の自動テストdef/画面の自動テストの結果def.rs"]
 mod 画面の自動テストの結果def;
 #[path = "画面の自動テストdef/自動露出の一次計測def.rs"]
