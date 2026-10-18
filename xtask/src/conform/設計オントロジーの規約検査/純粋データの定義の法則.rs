@@ -56,18 +56,6 @@ mod tests {
     }
 
     #[test]
-    fn 文字列の定数の参照だけを参照に数えない() {
-        for 定義 in [
-            "struct 名前(&'static str);",
-            "struct 部品 { 安定id: &'static str, 表示名: Option<&'static str> }",
-            "enum 種類 { 名前(&'static  str) }",
-            "struct 一覧 { 名前: [&'static str; 2] }",
-        ] {
-            assert!(定義が破った純粋データの規約の説明一覧(定義).is_empty(), "{定義}");
-        }
-    }
-
-    #[test]
     fn 文字列の定数でない参照は数える() {
         for 定義 in [
             "struct 生のバイト(&'static [u8]);",

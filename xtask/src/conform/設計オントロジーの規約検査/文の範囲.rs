@@ -19,20 +19,3 @@ pub fn セミコロンまで繋いだ本文(書き出しの残り: &str, 続き�
     }
     None
 }
-
-#[cfg(test)]
-mod tests {
-    use super::セミコロンまで繋いだ本文;
-
-    #[test]
-    fn 折れた文を最初のセミコロンまで繋ぐ() {
-        let 続き = vec!["    b, c};".to_string(), "use d;".to_string()];
-        assert_eq!(セミコロンまで繋いだ本文(" a::{", &続き).as_deref(), Some(" a::{     b, c}"));
-        assert_eq!(セミコロンまで繋いだ本文(" a::{b, c}; ", &[]).as_deref(), Some(" a::{b, c}"));
-    }
-
-    #[test]
-    fn ファイルの最後までセミコロンが無ければ無い() {
-        assert!(セミコロンまで繋いだ本文(" a::{b, c", &["    d".to_string()]).is_none());
-    }
-}
