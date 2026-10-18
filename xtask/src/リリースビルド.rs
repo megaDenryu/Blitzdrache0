@@ -12,7 +12,7 @@
 #[path = "リリースビルド/error.rs"]
 mod error;
 #[path = "リリースビルド/provenance.rs"]
-mod provenance;
+pub(crate) mod provenance;
 #[path = "リリースビルド/tsvの前置きdef.rs"]
 mod tsvの前置きdef;
 #[path = "リリースビルド/生値のファイル.rs"]

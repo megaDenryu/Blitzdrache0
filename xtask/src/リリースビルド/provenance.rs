@@ -29,10 +29,7 @@
 #[path = "provenance/capture.rs"]
 mod capture;
 #[path = "provenance/差分の有無def.rs"]
-mod 差分の有無def;
-#[cfg(test)]
-#[path = "provenance/注記tests.rs"]
-mod 注記tests;
+pub(crate) mod 差分の有無def;
 
 use blitz_file::絶対ファイルパス;
 
@@ -41,12 +38,12 @@ use 差分の有無def::差分の有無;
 /// 計測に使った実行ファイルの出どころ。`未追跡のパス一覧`は、読めなかった実行と1件も無い実行ではどちらも
 /// 空である(その別は`未追跡のファイル`が持つ)。
 pub struct 構築の由来 {
-    基準コミット: String,
-    追跡済みの変更: 差分の有無,
-    未追跡のファイル: 差分の有無,
-    未追跡のパス一覧: Vec<String>, // 未追跡のファイルのパス
-    実行ファイルの更新時刻: String,
-    実行ファイルのバイト数: u64,
+    pub(crate) 基準コミット: String,
+    pub(crate) 追跡済みの変更: 差分の有無,
+    pub(crate) 未追跡のファイル: 差分の有無,
+    pub(crate) 未追跡のパス一覧: Vec<String>, // 未追跡のファイルのパス
+    pub(crate) 実行ファイルの更新時刻: String,
+    pub(crate) 実行ファイルのバイト数: u64,
 }
 
 impl 構築の由来 {
