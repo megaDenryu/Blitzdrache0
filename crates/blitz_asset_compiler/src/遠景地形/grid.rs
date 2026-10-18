@@ -42,8 +42,8 @@ impl 遠景格子 {
     ///
     /// 行ごとにまとめて取り出すのは、標本1つずつに添字を組み立て直すのをやめるためである。走査は数千万の標本に及び、
     /// 標本ごとの添字の掛け算と範囲検査がそのまま数千万回になる。
-    pub(super) fn try_セルの細かい高さの行(&self, 東セル: u32, 細南: u32) -> Result<&[メートル], 遠景のコンパイルError> {
-        let 東の先頭 = 東セル.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
+    pub(super) fn try_セルの細かい高さの行(&self, セル: 粗い格子点の添字, 細南: u32) -> Result<&[メートル], 遠景のコンパイルError> {
+        let 東の先頭 = セル.東添字().checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         let 先頭 = 細南.checked_mul(self.諸元().東方向の格子点数()).and_then(|行の先頭| 行の先頭.checked_add(東の先頭)).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         let 先頭 = usize::try_from(先頭).map_err(|_| 遠景のコンパイルError::格子添字表現不能)?;
         let 終端 = 先頭.checked_add(try_セルの一辺の細分点の数()?).ok_or(遠景のコンパイルError::格子添字表現不能)?;
