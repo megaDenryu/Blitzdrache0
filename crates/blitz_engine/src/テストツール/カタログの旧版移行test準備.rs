@@ -9,7 +9,7 @@ use blitz_file::相対ファイルパス;
 use crate::{アセットID, アセットメタデータ, ファイルに書くカタログ};
 
 impl ファイルに書くカタログ {
-    pub(crate) fn from試験の植生チャンク1件の個体数(個体数: u64) -> Self {
+    pub(crate) fn fromテストの植生チャンク1件の個体数(個体数: u64) -> Self {
         let mut カタログ = Self::empty();
         カタログ.詳細を登録する(
             アセットID::try_new("vegetation_chunk").unwrap(),
@@ -26,7 +26,7 @@ impl ファイルに書くカタログ {
         カタログ
     }
 
-    pub(crate) fn from試験の村チャンク1件() -> Self {
+    pub(crate) fn fromテストの村チャンク1件() -> Self {
         let mut カタログ = Self::empty();
         カタログ.詳細を登録する(
             アセットID::try_new("village_chunk").unwrap(),

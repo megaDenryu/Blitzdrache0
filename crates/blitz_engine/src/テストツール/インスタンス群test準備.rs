@@ -11,11 +11,11 @@ use crate::{
 };
 
 impl シーンデータ {
-    pub(crate) fn from試験の植生の個体数(個体数: usize) -> Self {
+    pub(crate) fn fromテストの植生の個体数(個体数: usize) -> Self {
         let 群 = インスタンス群::try_new(
-            原型::try_new(vec![メッシュデータ::from試験の1頂点の最小()]).unwrap(),
-            (0..個体数).map(個体配置::from試験の添字).collect(),
-            群境界::from試験の3個体を覆う(),
+            原型::try_new(vec![メッシュデータ::fromテストの1頂点の最小()]).unwrap(),
+            (0..個体数).map(個体配置::fromテストの添字).collect(),
+            群境界::fromテストの3個体を覆う(),
         )
         .unwrap();
         let 対象 = 描画対象データ::new(
@@ -23,7 +23,7 @@ impl シーンデータ {
             チャンク座標::new(-2, 3),
             変換::<ローカル, ワールド>::原点と軸が一致する変換(),
             描画形状::インスタンス群(群),
-            材質集合::from単一材質(マテリアルデータ::from試験の植生の白い材質()),
+            材質集合::from単一材質(マテリアルデータ::fromテストの植生の白い材質()),
         );
         Self::new(対象, Vec::new(), Vec::new(), None, Vec::new())
     }
@@ -32,13 +32,13 @@ impl シーンデータ {
 impl 群境界 {
     /// 検査で使う個体数(最大3)の配置をすべて覆う境界。球は最小メッシュの唯一の頂点(0, 1, 0)を覆い、
     /// 包囲領域は最も遠い配置(X=10)の球まで含む。覆わない境界は生成が拒否するため、材料は覆う値でなければならない。
-    pub(crate) fn from試験の3個体を覆う() -> Self {
+    pub(crate) fn fromテストの3個体を覆う() -> Self {
         Self::new(軸平行包囲領域::try_new([-1.5, -1.0, -1.5], [11.5, 2.0, 1.5]).unwrap(), 境界球::try_new([0.0, 0.5, 0.0], 1.5).unwrap())
     }
 }
 
 impl 個体配置 {
-    pub(crate) fn from試験の添字(添字: usize) -> Self {
+    pub(crate) fn fromテストの添字(添字: usize) -> Self {
         let x = f32::from(u16::try_from(添字).unwrap()) * 5.0;
         Self::try_new([x, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0, 1.0, 1.0]).unwrap()
     }
@@ -46,7 +46,7 @@ impl 個体配置 {
 
 impl メッシュデータ {
     /// 頂点属性の中身は検査対象でないため、1頂点1インデックスの最小メッシュを全検査で共有する。
-    pub(crate) fn from試験の1頂点の最小() -> Self {
+    pub(crate) fn fromテストの1頂点の最小() -> Self {
         Self::from単一プリミティブ(
             vec![メッシュ頂点属性 {
                 位置: [0.0, 1.0, 0.0],
@@ -61,7 +61,7 @@ impl メッシュデータ {
 }
 
 impl マテリアルデータ {
-    fn from試験の植生の白い材質() -> Self {
+    fn fromテストの植生の白い材質() -> Self {
         Self::金属粗さPBR(金属粗さPBRデータ {
             ベースカラー: None,
             金属粗さ: None,
