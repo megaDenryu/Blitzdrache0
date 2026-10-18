@@ -5,8 +5,7 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 10] = [
-    未是正の自由関数::new("blitz_asset_compiler/src/loader/contract/archetype_fixture.rs", "原型の文書jsonを作る", "原型の文書の指定"),
+const 項目一覧: [未是正の自由関数; 9] = [
     未是正の自由関数::new("blitz_asset_compiler/src/実行時形式へのコンパイル/world/部品で組む散布の宣言def.rs", "try_指定を1件作る", "部品で組む散布の宣言"),
     未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/eviction.rs", "try_目標使用量", "チャンク台帳"),
     未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/eviction.rs", "try_calc退避", "チャンク台帳"),
