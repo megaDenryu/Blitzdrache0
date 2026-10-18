@@ -15,7 +15,7 @@ fn 拘束の工程は零化一本の後に色の数かける反復回数だけ�
     assert!(零化の位置 < 最初の拘束の位置);
     assert_eq!(名前一覧.iter().filter(|名前| **名前 == "布乗数零化").count(), 1);
     assert_eq!(名前一覧.iter().filter(|名前| **名前 == "布拘束").count(), 検査の色の数 * usize::try_from(布の拘束の反復回数).unwrap());
-    assert!(名前一覧.len() <= usize::try_from(super::一刻みのパス数).unwrap() + 1);
+    assert!(名前一覧.len() <= usize::try_from(crate::vulkan::frame::record::布のパス::一刻みのパス数).unwrap() + 1);
 }
 
 /// 反証: 目標拘束を反復の外に1回だけ積むと、距離拘束が反復のたびに固定の粒子を動かして固定が緩む。目標拘束は各反復の距離拘束の色の後ろに1回ずつ積む。

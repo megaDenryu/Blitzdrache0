@@ -31,13 +31,13 @@ mod クリア指定def;
 #[path = "graph/バッファの登録簿.rs"]
 mod バッファの登録簿;
 #[path = "graph/バッファバリアの導出.rs"]
-mod バッファバリアの導出;
+pub(crate) mod バッファバリアの導出;
 #[path = "graph/バッファ状態.rs"]
-mod バッファ状態;
+pub(crate) mod バッファ状態;
 #[path = "graph/バッファ用途列.rs"]
 mod バッファ用途列;
 #[path = "graph/バリアの導出.rs"]
-mod バリアの導出;
+pub(crate) mod バリアの導出;
 #[path = "graph/バリア発行器.rs"]
 mod バリア発行器;
 #[path = "graph/パスの区切りdef.rs"]

@@ -13,10 +13,10 @@ use crate::vulkan::graph;
 use crate::vulkan::時間再構成の資源def::{履歴の画像とビューの組, 時間再構成描画入力};
 
 /// 時間再構成のパスが読み書きする画像のハンドル。`今のフレームの色`はシーン・空・粒子の描画先であり、時間再構成のパスがこれを読む。
-pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) struct 時間再構成の登録 {
-    pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) 今のフレームの色: graph::画像ハンドル,
-    pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) 履歴読み: 履歴の画像ハンドルの組,
-    pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) 履歴書き: 履歴の画像ハンドルの組,
+pub(crate) struct 時間再構成の登録 {
+    pub(crate) 今のフレームの色: graph::画像ハンドル,
+    pub(crate) 履歴読み: 履歴の画像ハンドルの組,
+    pub(crate) 履歴書き: 履歴の画像ハンドルの組,
 }
 
 pub(super) fn 登録する(グラフ: &mut graph::グラフ<'_>, 入力: &時間再構成描画入力, 寸法: シーンの描画寸法) -> 時間再構成の登録 {

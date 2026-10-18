@@ -7,8 +7,8 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::基本画像ハンドル;
 use crate::cascade::影の一辺解像度;
+use crate::vulkan::frame::record::フレームのグラフの組み立て::基本画像::基本画像ハンドル;
 use crate::vulkan::graph;
 use crate::vulkan::graph::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::{地点別バリア, 画像状態, 配置切り替え位置};

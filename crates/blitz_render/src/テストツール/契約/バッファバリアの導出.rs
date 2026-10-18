@@ -1,25 +1,14 @@
-//! バッファ版バリア導出の純粋部分の単体テスト。
+//! バッファ版バリア導出の純粋部分の試験。
 //! 参照: `_doc/設計/レンダーグラフ.md`「同期導出の規則」。
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use std::collections::HashMap;
 
-use super::{calc差分, バッファバリアを導出する, バッファバリア記述};
-use crate::vulkan::graph::handle::バッファハンドル;
-use crate::vulkan::graph::usage::バッファ用途;
+use super::パスリソース使用test準備::空のパス;
+use crate::vulkan::graph::バッファバリアの導出::{calc差分, バッファバリアを導出する, バッファバリア記述};
 use crate::vulkan::graph::バッファ状態::バッファ状態;
 use crate::vulkan::graph::パスリソース使用::パスリソース使用;
-use crate::vulkan::graph::初期状態::前フレーム粒子読み直後状態;
-
-fn 空のパス(名前: &'static str) -> パスリソース使用<'static> {
-    パスリソース使用 {
-        名前,
-        読み画像: &[],
-        書き画像: &[],
-        読みバッファ: &[],
-        書きバッファ: &[],
-    }
-}
+use crate::vulkan::graph::{バッファハンドル, バッファ用途, 前フレーム粒子読み直後状態};
 
 /// 導出の結果をパスごとの一覧へ写す。添字で取り出して検査するためである。
 fn 導出してパスごとに分ける(初期状態: &HashMap<バッファハンドル, バッファ状態>, パス列: &[パスリソース使用]) -> Vec<Vec<バッファバリア記述>> {

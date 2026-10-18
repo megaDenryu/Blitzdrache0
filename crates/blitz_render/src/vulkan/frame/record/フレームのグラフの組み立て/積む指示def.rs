@@ -7,28 +7,28 @@
 use super::フレームに1回のパスの積んだ記録def::フレームに1回のパスKind;
 
 /// 1つの視点が1つの処理位置で積むパスと、そのパスに伴う1フレームに1回のパスのうちその視点が積む番のものと、その中身。
-pub(super) struct 積む指示<パスKind, 中身> {
+pub(crate) struct 積む指示<パスKind, 中身> {
     パス: パスKind,
     積む番のパス: Option<フレームに1回のパスKind>, // この視点が積む番でなければ`None`
     積む番の中身: 中身,                            // 積む番の種類の中身だけを運び、積む番でなければ何も運ばない
 }
 
 impl<パスKind: Copy, 中身> 積む指示<パスKind, 中身> {
-    pub(super) fn new(パス: パスKind, 積む番のパス: Option<フレームに1回のパスKind>, 積む番の中身: 中身) -> Self {
+    pub(crate) fn new(パス: パスKind, 積む番のパス: Option<フレームに1回のパスKind>, 積む番の中身: 中身) -> Self {
         Self {
             パス, 積む番のパス, 積む番の中身
         }
     }
 
-    pub(super) fn パス(&self) -> パスKind {
+    pub(crate) fn パス(&self) -> パスKind {
         self.パス
     }
 
-    pub(super) fn 積む番のパス(&self) -> Option<フレームに1回のパスKind> {
+    pub(crate) fn 積む番のパス(&self) -> Option<フレームに1回のパスKind> {
         self.積む番のパス
     }
 
-    pub(super) fn 積む番の中身(&self) -> &中身 {
+    pub(crate) fn 積む番の中身(&self) -> &中身 {
         &self.積む番の中身
     }
 }

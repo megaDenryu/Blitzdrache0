@@ -23,17 +23,17 @@ mod スキニング処理パス;
 #[path = "record/パスの名前.rs"]
 pub(crate) mod パスの名前;
 #[path = "record/フレームのグラフの組み立て.rs"]
-mod フレームのグラフの組み立て;
+pub(crate) mod フレームのグラフの組み立て;
 #[path = "record/光のにじみの拡大パス.rs"]
-mod 光のにじみの拡大パス;
+pub(crate) mod 光のにじみの拡大パス;
 #[path = "record/光のにじみの縮小パス.rs"]
-mod 光のにじみの縮小パス;
+pub(crate) mod 光のにじみの縮小パス;
 #[path = "record/全画面の描画.rs"]
 mod 全画面の描画;
 #[path = "record/局所可視性のパス.rs"]
 mod 局所可視性のパス;
 #[path = "record/布のパス.rs"]
-mod 布のパス;
+pub(crate) mod 布のパス;
 #[path = "record/影の描画.rs"]
 mod 影の描画;
 #[path = "record/影の描画パス.rs"]

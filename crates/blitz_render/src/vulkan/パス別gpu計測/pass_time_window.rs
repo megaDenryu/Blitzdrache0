@@ -61,7 +61,3 @@ impl パス時間の窓 {
 fn 順位の値(標本列: &昇順に並べた標本List<'_, f64>, 順位: f32) -> f64 {
     標本列.calcパーセンタイル値(パーセンタイル順位::from百分率(順位), 添字を選ぶ規則).unwrap_or(0.0)
 }
-
-#[cfg(test)]
-#[path = "pass_time_window/検証.rs"]
-mod 検証;

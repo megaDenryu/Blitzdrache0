@@ -8,9 +8,9 @@
 #[path = "パス別gpu計測/create.rs"]
 mod create;
 #[path = "パス別gpu計測/pass_time_window.rs"]
-mod pass_time_window;
+pub(crate) mod pass_time_window;
 #[path = "パス別gpu計測/readback.rs"]
-mod readback;
+pub(crate) mod readback;
 #[path = "パス別gpu計測/クエリプールdef.rs"]
 mod クエリプールdef;
 #[path = "パス別gpu計測/パスのクエリの割り当てdef.rs"]
@@ -22,13 +22,13 @@ mod パス別gpu計測def;
 #[path = "パス別gpu計測/フレームのgpu時間の標本def.rs"]
 mod フレームのgpu時間の標本def;
 #[path = "パス別gpu計測/フレームのgpu時間の記録def.rs"]
-mod フレームのgpu時間の記録def;
+pub(crate) mod フレームのgpu時間の記録def;
 #[path = "パス別gpu計測/フレーム別の標本def.rs"]
 mod フレーム別の標本def;
 #[path = "パス別gpu計測/合成区間の宣言def.rs"]
-mod 合成区間の宣言def;
+pub(crate) mod 合成区間の宣言def;
 #[path = "パス別gpu計測/読み取り待ちのクエリ対応表def.rs"]
-mod 読み取り待ちのクエリ対応表def;
+pub(crate) mod 読み取り待ちのクエリ対応表def;
 
 #[cfg(test)]
 pub(crate) use クエリプールdef::布を除くパス数上限;
