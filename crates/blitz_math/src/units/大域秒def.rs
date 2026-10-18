@@ -27,11 +27,6 @@ impl 大域秒 {
         Ok(Self(値))
     }
 
-    /// 値を検査せずに作る。単位の型どうしの演算と `blitz_math` の内側が使い、演算は検査しない(0秒で割れば無限大になる)。
-    pub(crate) const fn from検査なしの値(値: f64) -> Self {
-        Self(値)
-    }
-
     pub fn 値(&self) -> f64 {
         self.0
     }
