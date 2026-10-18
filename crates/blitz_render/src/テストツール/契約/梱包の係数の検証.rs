@@ -8,8 +8,8 @@ use crate::vulkan::材質資源表::資源表世代id::資源表世代ID;
 use crate::vulkan::材質資源表::資源表世代の構築::try_資源表世代を構築する;
 use crate::vulkan::材質資源表::{大域材質id::大域材質ID, 梱包対象材質::梱包対象材質};
 
-use super::供給元test準備::検査用供給元;
-use super::材質test準備::余裕のあるレイアウト容量;
+use super::材質資源表の供給元test準備::検査用供給元;
+use super::材質資源表の梱包材料test準備::余裕のあるレイアウト容量;
 
 #[test]
 fn 範囲外の係数を型付きの失敗にする() {

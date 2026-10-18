@@ -7,7 +7,7 @@ use crate::error::レンダラーError;
 
 use super::key::パイプラインキー;
 
-pub(super) trait パイプライン供給元 {
+pub(crate) trait パイプライン供給元 {
     type 実体;
 
     fn try_生成する(&mut self, キー: パイプラインキー) -> Result<Self::実体, レンダラーError>;

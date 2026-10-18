@@ -12,7 +12,7 @@ use crate::テクスチャ素材def::テクスチャ素材;
 use super::generation_record::世代内材質レコード;
 use super::supplier::常駐テクスチャ供給元;
 
-pub(in crate::vulkan::材質資源表) struct 検査専用供給元;
+pub(crate) struct 検査専用供給元;
 
 impl 常駐テクスチャ供給元 for 検査専用供給元 {
     /// 画像そのものを持たない。スロットの発番と並びの一致は台帳と世代の構築が数だけで確かめる。

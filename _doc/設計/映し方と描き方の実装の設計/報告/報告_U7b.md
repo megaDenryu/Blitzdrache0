@@ -3,7 +3,7 @@
 ## 1. 変更したファイルとコミット
 
 - d3867e85 2つの写像をまとめる型・ヘッダの詰め方・突き合わせ・試験・語の登録
-  - 新: `crates/blitz_render/src/クラスタ多光源/映し方ごとのクラスタ写像def.rs`・`クラスタ格子のセルの立体def.rs`・`vulkan/照明問い合わせ資源/ヘッダのバイト列/平行投影のヘッダのレイアウトtests.rs`
+  - 新: `crates/blitz_render/src/クラスタ多光源/映し方ごとのクラスタ写像def.rs`・`クラスタ格子のセルの立体def.rs`・https://github.com/megaDenryu/Blitzdrache0/blob/a7ca16d75/crates/blitz_render/src/vulkan/照明問い合わせ資源/ヘッダのバイト列/平行投影のヘッダのレイアウトtests.rs
   - 変: `クラスタ多光源.rs`(mod 2つと `pub use 映し方ごとのクラスタ写像`)・`割り当ての突き合わせ.rs`・`vulkan/照明問い合わせ資源/ヘッダのバイト列.rs`・`ヘッダのレイアウトtests.rs`・`照明問い合わせヘッダ内容def.rs`・`梱包tests.rs`(固定値を `.into()` で包むだけ)・`renderer/シェーダー定数の書き込み/照明問い合わせの書き込み内容def.rs`・`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/クラスタ多光源.md`
 - 9a50fc63(注意: 別の体のコミット「検証の流れを改める…」に私のステージした第2段階が巻き込まれた。私が `git add` した直後に別の体が `git commit` を走らせたためである。中身は私の書いたもので欠けは無い。履歴は書き換えていない)
   - `shaders/lighting_query_records.slang`・`cluster_mapping.slang`・`cluster_cell_frustum.slang`・`cluster_cell_box.slang`(新)・`cluster_light_assignment.slang`・`local_light_shading.slang`、`vulkan/照明問い合わせ資源/シェーダーの構造体tests.rs`、`xtask/src/conform/シェーダーの定数/table/クラスタ多光源.rs`、`_doc/設計/GPU資源束縛の分離と索引化.md`(ヘッダの表の2行)

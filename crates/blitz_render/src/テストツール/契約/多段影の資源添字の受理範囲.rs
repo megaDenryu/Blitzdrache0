@@ -4,10 +4,10 @@
 //! 非0を通すと、CPUは「別の影を見る光」を作れたつもりになるのにGPUは黙って組0を読む。この食い違いは
 //! 絵に出ないため、梱包の時点で落とす。
 
-use super::super::capacity::多段影資源の組数;
-use super::super::pack::照明問い合わせのバイト列;
-use super::誤りを取り出す;
+use super::照明問い合わせの梱包test準備::誤りを取り出す;
 use crate::error::照明問い合わせの梱包Error;
+use crate::vulkan::照明問い合わせ資源::capacity::多段影資源の組数;
+use crate::vulkan::照明問い合わせ資源::pack::照明問い合わせのバイト列;
 use crate::vulkan::照明問い合わせ資源::{局所光レコードList, 方向光レコード内容, 照明問い合わせヘッダ内容};
 use crate::フレーム照明入力::直接光の可視性;
 
