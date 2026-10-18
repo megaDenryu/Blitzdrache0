@@ -143,7 +143,7 @@ set 3を**照明問い合わせセット**とし、set 2のアセットテクス
 
 ### 照明問い合わせ資源のフィールドレイアウト(段5で確定)
 
-CPU側の正本は`crates/blitz_render/src/vulkan/照明問い合わせ資源/`の`header_bytes.rs`・`directional_bytes.rs`・`local_bytes.rs`であり、GPU側の宣言の正本は`shaders/lighting_query.slang`である。バイト長と全フィールドの開始位置の一致は`crates/blitz_render/src/テストツール/契約/`の`ヘッダの区画の開始位置.rs`と`シェーダーの構造体の宣言とCPU側の並びの一致.rs`が単体テストで見る。
+CPU側の正本は`crates/blitz_render/src/vulkan/照明問い合わせ資源/`の`header_bytes.rs`・`directional_bytes.rs`・`local_bytes.rs`であり、GPU側の宣言の正本は`shaders/lighting_query.slang`である。バイト長と全フィールドの開始位置の一致は`crates/blitz_render/src/テストツール/契約/`の`ヘッダの区画の開始位置.rs`と`シェーダーの構造体の宣言とcpu側の並びの一致.rs`が回帰テストで見る。
 
 照明問い合わせヘッダ(80バイト、照明問い合わせのセットのbinding1、宣言名`LightingQueryHeader`。順3-Ic-2で16バイトから32バイトへ、着手順5の第2段階で80バイトへ広げた):
 
