@@ -20,7 +20,7 @@ const 揃える前の区切り: char = '\\';
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]
-pub(in crate::ソースアセットの生成) struct 文書の相対パス(PathBuf);
+pub(crate) struct 文書の相対パス(PathBuf);
 
 impl 文書の相対パス {
     /// 前置きを落とせない文字列はそのまま収める。落とせないのは走査の起点の外を指す文字列だけであり、
