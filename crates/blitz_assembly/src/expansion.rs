@@ -64,23 +64,14 @@ mod 骨格へ張る床def;
 #[cfg(test)]
 mod tree_scale_tests;
 #[cfg(test)]
-#[path = "expansion/壁面test準備.rs"]
-mod 壁面test準備;
-#[cfg(test)]
 #[path = "expansion/展開tests.rs"]
 mod 展開tests;
-#[cfg(test)]
-#[path = "expansion/展開test準備.rs"]
-mod 展開test準備;
 #[cfg(test)]
 #[path = "expansion/展開の棄却tests.rs"]
 mod 展開の棄却tests;
 #[cfg(test)]
 #[path = "expansion/木の形tests.rs"]
 mod 木の形tests;
-#[cfg(test)]
-#[path = "expansion/木の規則test準備.rs"]
-mod 木の規則test準備;
 #[cfg(test)]
 #[path = "expansion/積み重ねtests.rs"]
 mod 積み重ねtests;

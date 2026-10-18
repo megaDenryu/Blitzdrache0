@@ -13,37 +13,23 @@
 
 #[path = "骨格方式tests/ベイ格子と規則の突き合わせtests.rs"]
 mod ベイ格子と規則の突き合わせtests;
-#[path = "骨格方式tests/ベイ格子と規則の突き合わせtest準備.rs"]
-mod ベイ格子と規則の突き合わせtest準備;
-#[path = "骨格方式tests/一間四方の骨格test準備.rs"]
-mod 一間四方の骨格test準備;
 #[path = "骨格方式tests/一間四方の骨格の屋根tests.rs"]
 mod 一間四方の骨格の屋根tests;
 #[path = "骨格方式tests/一間四方の骨格の床tests.rs"]
 mod 一間四方の骨格の床tests;
-#[path = "骨格方式tests/一間四方の骨格の接合点test準備.rs"]
-mod 一間四方の骨格の接合点test準備;
 #[path = "骨格方式tests/一間四方の骨格の規則tests.rs"]
 mod 一間四方の骨格の規則tests;
-#[path = "骨格方式tests/一間四方の骨格の規則test準備.rs"]
-mod 一間四方の骨格の規則test準備;
 #[path = "骨格方式tests/一間四方の骨格の連なりtests.rs"]
 mod 一間四方の骨格の連なりtests;
+#[path = "骨格方式tests/一間四方の骨格の配置tests.rs"]
+mod 一間四方の骨格の配置tests;
+#[path = "骨格方式tests/壁の外面の飾りtests.rs"]
+mod 壁の外面の飾りtests;
+#[path = "骨格方式tests/煙突tests.rs"]
+mod 煙突tests;
 #[path = "骨格方式tests/一間四方の骨格の連なりtest準備.rs"]
 mod 一間四方の骨格の連なりtest準備;
 #[path = "骨格方式tests/一間四方の骨格の連なりの規則test準備.rs"]
 mod 一間四方の骨格の連なりの規則test準備;
 #[path = "骨格方式tests/一間四方の骨格の連なりの選択肢test準備.rs"]
 mod 一間四方の骨格の連なりの選択肢test準備;
-#[path = "骨格方式tests/一間四方の骨格の配置tests.rs"]
-mod 一間四方の骨格の配置tests;
-#[path = "骨格方式tests/一間四方の骨格へ取り付く部品の接合点test準備.rs"]
-mod 一間四方の骨格へ取り付く部品の接合点test準備;
-#[path = "骨格方式tests/壁の外面の飾りtests.rs"]
-mod 壁の外面の飾りtests;
-#[path = "骨格方式tests/壁の外面の飾りtest準備.rs"]
-mod 壁の外面の飾りtest準備;
-#[path = "骨格方式tests/煙突tests.rs"]
-mod 煙突tests;
-#[path = "骨格方式tests/煙突の接合点test準備.rs"]
-mod 煙突の接合点test準備;

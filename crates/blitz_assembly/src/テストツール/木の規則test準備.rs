@@ -14,20 +14,20 @@ use blitz_engine::個体配置;
 use crate::joint::接合点名;
 use crate::木のカタログtest準備::{幹の部品, 枝の部品, 樫の木のカタログ, 葉房の部品};
 
-use super::expander::展開器;
-use super::rule::組み立て規則;
-use super::幹の節数def::幹の節数;
-use super::木の規則def::木の規則;
-use super::木の部品::{幹の指定, 枝の指定, 葉房の指定};
-use super::枝の選択肢::{節ごとの枝の候補, 節の枝};
-use super::生成の種def::生成の種;
-use super::部品ごとの配置表::部品ごとの配置List;
+use crate::展開器;
+use crate::組み立て規則;
+use crate::幹の節数;
+use crate::木の規則;
+use crate::{幹の指定, 枝の指定, 葉房の指定};
+use crate::{節ごとの枝の候補, 節の枝};
+use crate::生成の種;
+use crate::部品ごとの配置List;
 
-pub(super) fn 名前(文字列: &str) -> 接合点名 {
+pub(crate) fn 名前(文字列: &str) -> 接合点名 {
     接合点名::try_new(文字列).unwrap()
 }
 
-pub(super) fn 根の配置() -> 個体配置 {
+pub(crate) fn 根の配置() -> 個体配置 {
     個体配置::try_new([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [1.0; 3]).unwrap()
 }
 
@@ -62,24 +62,24 @@ impl 葉房の指定 {
 }
 
 /// 3つの生え口のどれかから必ず枝を出す候補。どの節にも枝が1本付く。
-pub(super) fn 必ず枝を出す候補() -> 節ごとの枝の候補 {
+pub(crate) fn 必ず枝を出す候補() -> 節ごとの枝の候補 {
     let 候補一覧 = ["生え口1", "生え口2", "生え口3"].into_iter().map(|文字列| 節の枝::生やす { 生え口: 名前(文字列) }).collect();
     節ごとの枝の候補::try_new(候補一覧).unwrap()
 }
 
 /// 生やさない枝を3つ並べた候補。どの節からも枝が出ない。
-pub(super) fn 枝を出さない候補() -> 節ごとの枝の候補 {
+pub(crate) fn 枝を出さない候補() -> 節ごとの枝の候補 {
     節ごとの枝の候補::try_new(vec![節の枝::生やさない, 節の枝::生やさない, 節の枝::生やさない]).unwrap()
 }
 
-pub(super) fn 樫の木の規則(節数: usize, 候補: 節ごとの枝の候補) -> 組み立て規則 {
+pub(crate) fn 樫の木の規則(節数: usize, 候補: 節ごとの枝の候補) -> 組み立て規則 {
     組み立て規則::木(木の規則::new(幹の指定::from試験の樫の木(), 幹の節数::try_new(節数).unwrap(), 候補, 枝の指定::from試験の樫の木(), 葉房の指定::from試験の樫の木()))
 }
 
-pub(super) fn 樫の木を展開する(節数: usize) -> 部品ごとの配置List {
+pub(crate) fn 樫の木を展開する(節数: usize) -> 部品ごとの配置List {
     種を決めて樫の木を展開する(節数, 7)
 }
 
-pub(super) fn 種を決めて樫の木を展開する(節数: usize, 種の値: u64) -> 部品ごとの配置List {
+pub(crate) fn 種を決めて樫の木を展開する(節数: usize, 種の値: u64) -> 部品ごとの配置List {
     展開器::fromカタログ(樫の木のカタログ()).try_規則から展開する(&樫の木の規則(節数, 必ず枝を出す候補()), 生成の種::from値(種の値), 根の配置()).unwrap()
 }

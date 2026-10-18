@@ -82,21 +82,21 @@ blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	カ�
 blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	候補が空の壁面の指定を拒む	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/展開の棄却tests.rs	部品に無い接合点を指す手順を拒む	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	一本の木は幹と枝と葉房と冠になる	残す_公開		
-blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	同じ規則からの2回の展開は文字列まで完全に一致する	移す_境界待ち	expansion の私有モジュール 木の規則test準備(樫の木を展開する)	本体は公開の API だけを通すが、準備が同じ層の私有のテスト準備モジュールにあり、テストツールからは見えない。準備を公開の入口へ書き直せば移せる
+blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	同じ規則からの2回の展開は文字列まで完全に一致する	移す_決定性			crates/blitz_assembly/src/テストツール/決定性/木の規則の展開.rs
 blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	枝の本数は幹の節数を超えない	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	生やさない候補だけなら幹と冠だけになる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	種を変えると枝の姿勢が変わる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/木の形tests.rs	葉房は枝の先と冠にだけ付く	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/積み重ねtests.rs	階は飾りでなく直前の階の上へ乗る	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	候補のどの選択肢も選ばれうる	残す_公開		
-blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	同じ種からは同じ配置表が出る	移す_境界待ち	expansion の私有モジュール 展開test準備(原点の配置・名前・識別子)と 壁面test準備(出窓つきのカタログ)	本体は公開の API だけを通すが、準備が同じ層の私有のテスト準備モジュールにあり、テストツールからは見えない。準備を公開の入口へ書き直せば移せる
+blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	同じ種からは同じ配置表が出る	移す_決定性			crates/blitz_assembly/src/テストツール/決定性/出窓つきの家の規則の展開.rs
 blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	壁面の数が変わると選択の並びが変わる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/規則tests.rs	種を変えると配置列が変わる	残す_公開		
-blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	同じ種の並びからは同じ集約が出る	移す_境界待ち	expansion の私有モジュール 展開test準備(名前・識別子)と 壁面test準備(出窓つきのカタログ)	本体は公開の API だけを通すが、準備が同じ層の私有のテスト準備モジュールにあり、テストツールからは見えない。準備を公開の入口へ書き直せば移せる
+blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	同じ種の並びからは同じ集約が出る	移す_決定性			crates/blitz_assembly/src/テストツール/決定性/家並みの集約.rs
 blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	部品の種類数は件数に依らない	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/集約tests.rs	配置の総数だけが件数とともに増える	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	二段に積んだ格子が規則と同じ配置表になる	残す_公開		
-blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	同じ格子からは同じ配置表が出る	移す_境界待ち	expansion の私有モジュール 骨格方式tests の ベイ格子と規則の突き合わせtest準備(格子を展開する)	本体は公開の API だけを通すが、準備が同じ層の私有のテスト準備モジュールにあり、テストツールからは見えない。準備を公開の入口へ書き直せば移せる
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	同じ格子からは同じ配置表が出る	移す_決定性			crates/blitz_assembly/src/テストツール/決定性/ベイ格子の配置表への展開.rs
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	壁三種を入れた一升目が規則と同じ配置表になる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	床と屋根を持つ一升目が規則と同じ配置表になる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/ベイ格子と規則の突き合わせtests.rs	床と屋根を持つ二段の格子が規則と同じ配置表になる	残す_公開		
@@ -112,7 +112,7 @@ blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四�
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	候補が空のはめ口の指定を拒む	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	候補のどの選択肢も選ばれうる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	入れない選択肢だけの候補では骨格だけが置かれる	残す_公開		
-blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	同じ種からは同じ配置表が出る	移す_境界待ち	expansion の私有モジュール 骨格方式tests の 一間四方の骨格の規則test準備(規則と種で展開する・四面とも同じ候補の規則・壁をはめる候補)	本体は公開の API だけを通すが、準備が同じ層の私有のテスト準備モジュールにあり、テストツールからは見えない。準備を公開の入口へ書き直せば移せる
+blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	同じ種からは同じ配置表が出る	移す_決定性			crates/blitz_assembly/src/テストツール/決定性/一間四方の骨格の規則の展開.rs
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	必ず入れる面を持つ規則では部品の種類数が種に依らない	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の規則tests.rs	必ず入れる面を持つ規則でも候補を持つ面は種で変わる	残す_公開		
 blitz_assembly	crates/blitz_assembly/src/expansion/骨格方式tests/一間四方の骨格の連なりtests.rs	上の階の壁が下の階の真上へ置かれる	残す_公開		

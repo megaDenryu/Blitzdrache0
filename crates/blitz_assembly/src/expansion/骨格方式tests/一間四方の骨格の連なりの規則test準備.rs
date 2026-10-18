@@ -14,8 +14,8 @@ use super::super::frame_extension::{継ぎ足しの指定, 骨格へ継ぎ足す
 use super::super::rule::組み立て規則;
 use super::super::一間四方の骨格の規則def::一間四方の骨格の規則;
 use super::super::骨格へ張る床def::骨格へ張る床;
-use super::一間四方の骨格test準備::{名前, 骨格の部品};
-use super::一間四方の骨格の接合点test準備::骨格の下面の名前;
+use crate::テストツール::一間四方の骨格test準備::{名前, 骨格の部品};
+use crate::テストツール::一間四方の骨格の接合点test準備::骨格の下面の名前;
 use super::一間四方の骨格の連なりtest準備::{四面すべてのはめ口の文字列, 平壁を必ず入れるはめ口一覧};
 use super::一間四方の骨格の連なりの選択肢test準備::{上面の継ぎ足し, 屋根を載せる候補, 床を張る宣言, 継いだ骨格が床を張る候補, 骨格を継ぐ候補};
 

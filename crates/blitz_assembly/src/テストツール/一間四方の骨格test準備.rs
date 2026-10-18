@@ -18,39 +18,39 @@ use super::一間四方の骨格へ取り付く部品の接合点test準備::{�
 use super::煙突の接合点test準備::煙突の接合点一覧;
 
 /// 壁3種の文字列と、扉の吊り元を持つかどうか。実データの材質スロットは平壁が2・窓壁が3・扉枠付きの壁が2である。
-pub(super) const 壁の宣言一覧: [(&str, bool); 3] = [("平壁", false), ("窓壁", false), ("扉枠付きの壁", true)];
+pub(crate) const 壁の宣言一覧: [(&str, bool); 3] = [("平壁", false), ("窓壁", false), ("扉枠付きの壁", true)];
 
-pub(super) fn 識別子(文字列: &str) -> 部品ID {
+pub(crate) fn 識別子(文字列: &str) -> 部品ID {
     部品ID::try_new(文字列).unwrap()
 }
 
-pub(super) fn 名前(文字列: &str) -> 接合点名 {
+pub(crate) fn 名前(文字列: &str) -> 接合点名 {
     接合点名::try_new(文字列).unwrap()
 }
 
-pub(super) fn 骨格の部品() -> 部品ID {
+pub(crate) fn 骨格の部品() -> 部品ID {
     識別子("一間四方の骨格")
 }
 
-pub(super) fn 屋根の部品() -> 部品ID {
+pub(crate) fn 屋根の部品() -> 部品ID {
     識別子("切妻屋根")
 }
 
-pub(super) fn 床板の部品() -> 部品ID {
+pub(crate) fn 床板の部品() -> 部品ID {
     識別子("床板")
 }
 
-pub(super) fn 出窓の部品() -> 部品ID {
+pub(crate) fn 出窓の部品() -> 部品ID {
     識別子("出窓")
 }
 
-pub(super) fn 煙突の部品() -> 部品ID {
+pub(crate) fn 煙突の部品() -> 部品ID {
     識別子("煙突")
 }
 
 /// 実データの骨格1件と壁3種と切妻屋根と床板を写したカタログ。扉枠付きの壁は扉の吊り元も持つが、様式が未定であるため
 /// 対の相手がカタログに無くても組み上げは通る。**その道が実際に通ることをこの材料が一緒に確かめる。**
-pub(super) fn 一間四方の骨格のカタログ() -> 部品カタログ {
+pub(crate) fn 一間四方の骨格のカタログ() -> 部品カタログ {
     let mut 組み立て器 = 部品カタログ組み立て器::empty();
     組み立て器.try_部品を1つ積む(骨格の部品(), 部品定義::try_new(骨格の接合点一覧()).unwrap()).unwrap();
     for (文字列, 扉の吊り元を持つか) in 壁の宣言一覧 {

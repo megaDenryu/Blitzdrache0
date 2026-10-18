@@ -11,7 +11,7 @@ use crate::joint::接合点名;
 
 use super::super::frame_extension::継ぎ足しの指定;
 use super::super::規則のerror::規則の生成Error;
-use super::一間四方の骨格の規則test準備::規則と種で展開する;
+use crate::テストツール::一間四方の骨格の規則test準備::規則と種で展開する;
 use super::一間四方の骨格の連なりtest準備::{屋根の文字列, 平行移動が近いか, 恒等の姿勢か, 文字列ごとの配置, 骨格の文字列};
 use super::一間四方の骨格の連なりの規則test準備::{上面が三択の規則, 屋根を載せた一間四方の家の規則, 屋根を載せた二段の家の規則};
 
