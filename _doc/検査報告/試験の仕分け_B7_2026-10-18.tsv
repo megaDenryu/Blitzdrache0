@@ -167,13 +167,13 @@ blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/�
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def/物理画素の実数tests.rs	非数の物理画素は丸められない	迷う	物理画素の実数::from倍率を掛けた値(pub(super))・非負の整数へ丸める(pub(crate))	丸めの境目は反証の試験(外向きの丸め)の前提だが、私有の入口を通しているため消さない	
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の応答tests.rs	再描画の要求はeguiの特別な待ち時間を選択肢へ写し早い要求を選ぶ	迷う	再描画の要求::from_eguiの待ち時間(pub(in crate::アプリのウインドウdef))	eguiの特別な待ち時間の写し先を確かめる契約の面があり、私有のコンストラクタを通しているため消さない	
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の応答tests.rs	複数回の実行の操作を連結せず最後の応答だけを返す	残す_公開			
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	ウィンドウからはみ出す矩形でもシーンを描く矩形とuiのシザー矩形の切り詰めた辺が一致する	移す_境界待ち	to_uiシザー矩形px(pub(crate))	to_uiシザー矩形px(pub(crate))を通す。本番の図形一覧の描画データへの変換が呼んでいる。宣言の候補	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	ウィンドウからはみ出す矩形でもシーンを描く矩形とuiのシザー矩形の切り詰めた辺が一致する	移す_法則	to_uiシザー矩形px(pub(crate))	N の決定 (b): 宣言した境界「論理座標の矩形の物理画素への変換」を通して移した	crates/blitz_display/src/テストツール/法則/論理座標の矩形の物理画素への変換.rs
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	ウィンドウの外へはみ出す分を切り詰める	残す_公開			
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	シーンを描く矩形とuiのシザー矩形の辺が一致する	移す_境界待ち	to_uiシザー矩形px(pub(crate))	to_uiシザー矩形px(pub(crate))を通す。本番の図形一覧の描画データへの変換が呼んでいる。宣言の候補	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	シーンを描く矩形とuiのシザー矩形の辺が一致する	移す_法則	to_uiシザー矩形px(pub(crate))	N の決定 (b): 宣言した境界「論理座標の矩形の物理画素への変換」を通して移した	crates/blitz_display/src/テストツール/法則/論理座標の矩形の物理画素への変換.rs
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	丸めて切り詰めた面積が0なら表示しない	残す_公開			
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	小数の点あたり画素数でも角ごとに丸める	残す_公開			
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	端が端数のときは幅でなく右下の角を丸める	残す_公開			
-blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	論理座標で接する2つの矩形は物理画素でも接する	移す_境界待ち	to_uiシザー矩形px(pub(crate))	to_uiシザー矩形px(pub(crate))を通す。本番の図形一覧の描画データへの変換が呼んでいる。宣言の候補	
+blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形tests.rs	論理座標で接する2つの矩形は物理画素でも接する	移す_法則	to_uiシザー矩形px(pub(crate))	N の決定 (b): 宣言した境界「論理座標の矩形の物理画素への変換」を通して移した	crates/blitz_display/src/テストツール/法則/論理座標の矩形の物理画素への変換.rs
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形の生成tests.rs	クリップしないことを表す無限大の矩形はウィンドウ全体へ切り詰める	残す_公開			
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/論理座標の矩形の生成tests.rs	非数の座標を持つ矩形は型付きのエラーで拒む	残す_公開			
 blitz_display	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef/この描画で描いたものtests.rs	同じビューポートを2回描いても描いた順に1回だけ入る	残す_受入・反証	この描画で描いたもの(pub(super))	_doc/設計/複数のウインドウの実装の設計.md がこの試験の関数名を名指している	
@@ -216,10 +216,10 @@ blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	相対パスの�
 blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	空のパスはルートにならない	残す_公開			
 blitz_file	crates/blitz_file/src/ルートの作り方tests.rs	起動引数のファイルは入っているディレクトリと名前に分かれ拡張子を後ろへ足せる	残す_公開			
 blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	一時ファイルの接尾辞はtmpである	残す_公開			
-blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	一時ファイルへ書けずに失敗すると保存先の前の内容が残る	移す_境界待ち	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
-blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	作らない扱いでは親のディレクトリが無いと失敗し保存先を作らない	移す_境界待ち	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
-blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	書いた内容が保存先に残り一時ファイルは残らない	移す_境界待ち	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
-blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	無ければ作る扱いでは親のディレクトリを作って書き込む	移す_境界待ち	一時ファイル経由の書き込み::new・親のディレクトリの扱い(pub(crate))	一時ファイル経由の書き込み::new・親のディレクトリの扱い(クレート外へ再公開されていない)を通す。公開の定数で書き直せば移せる。準備を公開の入口へ書き直せば移せる	
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	一時ファイルへ書けずに失敗すると保存先の前の内容が残る	移す_契約		N の決定 (a): 公開の2つの定数で書き直して移した	crates/blitz_file/src/テストツール/契約/一時ファイル経由の書き込み.rs
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	作らない扱いでは親のディレクトリが無いと失敗し保存先を作らない	移す_契約		N の決定 (a): 公開の2つの定数で書き直して移した	crates/blitz_file/src/テストツール/契約/一時ファイル経由の書き込み.rs
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	書いた内容が保存先に残り一時ファイルは残らない	移す_契約		N の決定 (a): 公開の2つの定数で書き直して移した	crates/blitz_file/src/テストツール/契約/一時ファイル経由の書き込み.rs
+blitz_file	crates/blitz_file/src/一時ファイル経由の書き込みtests.rs	無ければ作る扱いでは親のディレクトリを作って書き込む	移す_契約		N の決定 (a): 公開の2つの定数で書き直して移した	crates/blitz_file/src/テストツール/契約/一時ファイル経由の書き込み.rs
 blitz_file	crates/blitz_file/src/名前tests.rs	ディレクトリ名は日本語と点を1つ含む名前を受ける	残す_公開			
 blitz_file	crates/blitz_file/src/名前tests.rs	ディレクトリ名は空と区切り文字と点の並びを拒む	残す_公開			
 blitz_file	crates/blitz_file/src/名前tests.rs	ファイルシステムが作れない名前をディレクトリ名とファイル名の両方で拒む	残す_公開			
@@ -236,8 +236,8 @@ blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	基準の下に無いファイルにはディレクトリからの相対が無い	残す_公開			
 blitz_file	crates/blitz_file/src/斜線で区切った表記の読み取りtests.rs	読んだ表記を繋いだファイルからディレクトリからの相対を計算すると元の表記に戻る	移す_往復			crates/blitz_file/src/テストツール/往復/斜線で区切った表記の読み取り.rs
 blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿tests.rs	借りた受け皿は詰め直されており手放すと台帳へ戻る	消した_私有	台帳.発行受け皿(私有のフィールド)	私有のフィールドをDebugの表記で比べる試験であり、借りた受け皿が詰め直されることを見る公開の読み口が無い	
-blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	シーンを捨てた後も台帳のプリミティブ描画項目から区間と材質束縛へ到達できる	移す_境界待ち	束のプリミティブ描画項目(cfg(test)のpub(crate))	束のプリミティブ描画項目(cfg(test)のpub(crate))と変換test準備を通す。準備を公開の入口へ書き直せば移せる	
-blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	解除した束のプリミティブ描画項目は台帳から読めない	移す_境界待ち	束のプリミティブ描画項目(cfg(test)のpub(crate))	束のプリミティブ描画項目(cfg(test)のpub(crate))と変換test準備を通す。準備を公開の入口へ書き直せば移せる	
+blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	シーンを捨てた後も台帳のプリミティブ描画項目から区間と材質束縛へ到達できる	消した_私有	束のプリミティブ描画項目(cfg(test)のpub(crate))	N の決定 (c): テストのためだけの読み出しの関数を通しており、本番の読み手は発行受け皿への詰め直しである	
+blitz_scene_conversion	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/読み手tests.rs	解除した束のプリミティブ描画項目は台帳から読めない	消した_私有	束のプリミティブ描画項目(cfg(test)のpub(crate))	N の決定 (c): テストのためだけの読み出しの関数を通しており、本番の読み手は発行受け皿への詰め直しである	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無い原点以外の束を拒む	迷う	anchor::try_calc基準原点(pub(super))	私有の拒否。この2つのエラーを確かめるテストがほかに無い	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	一辺が無くても原点チャンクの基準原点を導出する	迷う	anchor::try_calc基準原点(pub(super))	上の拒否の受理の対照	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/基準点tests.rs	所有チャンクが束座標と違う描画対象を拒む	迷う	anchor::try_calc基準原点(pub(super))	私有の拒否。この2つのエラーを確かめるテストがほかに無い	
@@ -250,8 +250,8 @@ blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/描画入�
 blitz_scene_conversion	crates/blitz_scene_conversion/src/描画入力/格子配置tests.rs	二対象はx軸の左右へ対称に配置される	消した_私有	layout::calc格子内の配置変換(pub(super))	私有のモジュールの格子配置の式を直接呼ぶ試験である	
 blitz_scene_conversion	crates/blitz_scene_conversion/src/格納バイト数の一致tests.rs	正本とレンダラーの縮小段の格納バイト数が格子の全点で一致する	移す_契約			crates/blitz_scene_conversion/src/テストツール/契約/縮小段の格納バイト数の一致.rs
 blitz_scene_conversion	crates/blitz_scene_conversion/src/格納バイト数の一致tests.rs	零の寸法は正本が拒む	残す_公開			
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	任意の粗い段の四辺は細かい段の辺の部分集合である	移す_境界待ち	try_calc頂点添字・地形段諸元(pub(super))	try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	隣接チャンクの共有辺で高さと法線が全段一致する	移す_境界待ち	try_calc頂点添字・地形段諸元(pub(super))	try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	任意の粗い段の四辺は細かい段の辺の部分集合である	移す_法則	try_calc頂点添字・地形段諸元(pub(super))	N の決定 (b): 宣言した境界「地形メッシュの組み立て」を通して移した	crates/blitz_terrain_bake/src/テストツール/法則/地形メッシュの辺の整合.rs
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/boundary.rs	隣接チャンクの共有辺で高さと法線が全段一致する	移す_法則	try_calc頂点添字・地形段諸元(pub(super))	N の決定 (b): 宣言した境界「地形メッシュの組み立て」を通して移した	crates/blitz_terrain_bake/src/テストツール/法則/地形メッシュの辺の整合.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	全段のスカート頂点は外周頂点を同じ深さだけ下げた複製である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/skirt.rs	深さは四辺と全段対の最大偏差に安全幅を足した値である	迷う	try_calcスカート深さ・地形段諸元(pub(super))	継ぎ目を隠す深さの契約を私有の関数で確かめており、式の細部(安全幅)と契約を切り分けられないため消さない	
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/structure.rs	同じ格子から二度焼いた実行時バイト列が一致する	移す_決定性			crates/blitz_terrain_bake/src/テストツール/決定性/地形の焼きの再現.rs
@@ -261,7 +261,7 @@ blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の�
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	格子点の上では標本そのものを返す	移す_法則			crates/blitz_terrain_bake/src/テストツール/法則/地表の高さの取り出し.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	負の座標を型付きエラーで拒む	残す_公開			
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さ.rs	隣接チャンクの共有境界の上で高さが一致する	移す_法則			crates/blitz_terrain_bake/src/テストツール/法則/地表の高さの取り出し.rs
-blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さと面.rs	鞍型の升目の内部が実描画面の三角形と一致する	移す_境界待ち	地形メッシュ組み立て::try_from高さ格子の表面(pub(super))	try_calc頂点添字・地形段諸元・地形メッシュ組み立て(pub(super))を通す。本番の別のモジュールが呼んでいる。宣言の候補	
+blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/地表の高さと面.rs	鞍型の升目の内部が実描画面の三角形と一致する	移す_法則	地形メッシュ組み立て::try_from高さ格子の表面(pub(super))	N の決定 (b): 宣言した境界「地形メッシュの組み立て」を通して移した	crates/blitz_terrain_bake/src/テストツール/法則/地形の表面の三角形と地表高さ.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	同じ書き込み先へ別の格子を焼き直すと前の格子の頂点を残さずその格子だけの頂点になる	残す_公開			
 blitz_terrain_bake	crates/blitz_terrain_bake/src/terrain/地形tests/頂点だけの焼きtests.rs	頂点だけの焼きはゲームの経路の段ごとの頂点と一致する	移す_契約			crates/blitz_terrain_bake/src/テストツール/契約/頂点だけの焼きとゲームの経路の一致.rs
 blitz_terrain_bake	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャtests.rs	列の並びは格子のx方向のままである	移す_契約			crates/blitz_terrain_bake/src/テストツール/契約/重みのテクスチャの南北と列の向き.rs
