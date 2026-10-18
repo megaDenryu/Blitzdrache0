@@ -57,7 +57,7 @@ pub(crate) mod 接触test準備;
 #[path = "contact/接触に参加する剛体def.rs"]
 pub(crate) mod 接触に参加する剛体def;
 #[path = "contact/接触の射影の行.rs"]
-mod 接触の射影の行;
+pub(crate) mod 接触の射影の行;
 #[path = "contact/接触の特徴の識別def.rs"]
 mod 接触の特徴の識別def;
 #[path = "contact/接触の閾値.rs"]
@@ -123,7 +123,7 @@ mod 静的世界の接触相手def;
 #[path = "contact/静的世界の接触相手の識別子def.rs"]
 mod 静的世界の接触相手の識別子def;
 #[path = "contact/非貫通.rs"]
-mod 非貫通;
+pub(crate) mod 非貫通;
 
 pub use contact_batches::接触拘束の二つのバッチ;
 pub use history::{剛体と静的世界の接触の履歴, 剛体どうしの接触の履歴, 接触の併走の結果, 接触の対応付け, 接触の履歴, 接触の履歴の項目};
