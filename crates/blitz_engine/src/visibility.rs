@@ -14,6 +14,8 @@ mod plane;
 mod selector;
 #[path = "visibility/カメラからの距離.rs"]
 mod カメラからの距離;
+#[path = "visibility/カメラ相対ビュー射影def.rs"]
+mod カメラ相対ビュー射影def;
 #[path = "visibility/キャスター距離分布def.rs"]
 mod キャスター距離分布def;
 #[path = "visibility/キャスター距離分布の走査.rs"]
@@ -50,6 +52,7 @@ pub use count::可視判定計数;
 pub use error::可視判定材料の生成Error;
 pub use frustum::視錐台;
 pub use selector::可視個体と段の選別係;
+pub use カメラ相対ビュー射影def::カメラ相対ビュー射影;
 pub use キャスター距離分布def::キャスター距離分布;
 pub use パス判定def::可視判定方式;
 pub use 個体境界球def::個体境界球;

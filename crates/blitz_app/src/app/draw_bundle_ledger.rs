@@ -15,7 +15,8 @@ mod 描画束の出し入れdef;
 #[path = "draw_bundle_ledger/束ごとの台帳の対def.rs"]
 mod 束ごとの台帳の対def;
 
-use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
+use blitz_engine::カメラ相対ビュー射影;
+use blitz_math::大域ワールド位置;
 use blitz_render::ライティング入力;
 
 use super::persistent_bundles::永続束の状態;
@@ -54,7 +55,7 @@ impl 描画束の台帳 {
 
     /// カメラ更新の後、描画入力の組み立てより前に呼ぶ。
     pub(in crate::app) fn try_この描画の可視個体を選別する(
-        &mut self, ビュー射影: 変換<ワールド, クリップ>, ライティング: ライティング入力, カメラ大域位置: 大域ワールド位置
+        &mut self, ビュー射影: カメラ相対ビュー射影, ライティング: ライティング入力, カメラ大域位置: 大域ワールド位置
     ) -> Result<(), 起動Error> {
         self.束ごとの台帳.try_この描画の可視個体を選別する(ビュー射影, ライティング, カメラ大域位置)
     }

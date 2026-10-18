@@ -19,6 +19,11 @@ impl プリミティブ描画項目List {
         self.一覧.clear();
     }
 
+    /// 積んだ件数を、積む前の件数まで戻す。失敗した組み立てが半端に積んだぶんを取り除くために、組み立ての工程だけが呼ぶ。
+    pub(super) fn 件数まで切り詰める(&mut self, 件数: usize) {
+        self.一覧.truncate(件数);
+    }
+
     pub fn 積む(&mut self, 項目: プリミティブ描画項目) {
         self.一覧.push(項目);
     }
