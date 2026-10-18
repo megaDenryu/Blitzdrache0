@@ -15,6 +15,6 @@ pub(super) fn try_補間種別を変換する(補間: gltf::animation::Interpola
     }
 }
 
-pub(super) fn 時刻列を変換する(時刻列: Vec<f32>) -> Vec<秒> {
-    時刻列.into_iter().map(秒::new).collect()
+pub(super) fn try_時刻列を変換する(時刻列: Vec<f32>) -> Result<Vec<秒>, アセットのコンパイルError> {
+    Ok(時刻列.into_iter().map(秒::try_new).collect::<Result<_, _>>()?)
 }

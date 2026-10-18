@@ -10,18 +10,26 @@ mod joint;
 mod pbr_material_data;
 #[path = "asset/static_trs.rs"]
 mod static_trs;
+#[path = "asset/静的TRSの生成errordef.rs"]
+mod 静的TRSの生成errordef;
 #[path = "asset/アセットメタデータdef.rs"]
 mod アセットメタデータdef;
 #[path = "asset/アニメーションクリップdef.rs"]
 mod アニメーションクリップdef;
+#[path = "asset/アニメーションクリップの生成errordef.rs"]
+mod アニメーションクリップの生成errordef;
 #[path = "asset/カタログ項目def.rs"]
 mod カタログ項目def;
 #[path = "asset/キーフレームのチャンネル.rs"]
 mod キーフレームのチャンネル;
+#[path = "asset/キーフレームのチャンネルの生成errordef.rs"]
+mod キーフレームのチャンネルの生成errordef;
 #[path = "asset/シーンデータdef.rs"]
 mod シーンデータdef;
 #[path = "asset/ジョイントアニメーションチャンネルdef.rs"]
 mod ジョイントアニメーションチャンネルdef;
+#[path = "asset/ジョイントの生成errordef.rs"]
+mod ジョイントの生成errordef;
 #[path = "asset/スキンデータdef.rs"]
 mod スキンデータdef;
 #[path = "asset/スキン頂点属性def.rs"]
@@ -38,6 +46,8 @@ mod メッシュデータdef;
 mod メッシュプリミティブdef;
 #[path = "asset/メッシュ頂点属性def.rs"]
 mod メッシュ頂点属性def;
+#[path = "asset/メッシュ頂点属性の生成errordef.rs"]
+mod メッシュ頂点属性の生成errordef;
 #[path = "asset/世界の由来def.rs"]
 mod 世界の由来def;
 #[path = "asset/地形詳細段のメッシュ群.rs"]
@@ -80,12 +90,16 @@ pub use instance::{インスタンス群, インスタンス群の生成Error, �
 pub use joint::ジョイント;
 pub use pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
 pub use static_trs::静的TRS;
+pub use 静的TRSの生成errordef::静的TRSの生成Error;
 pub use アセットメタデータdef::アセットメタデータ;
 pub use アニメーションクリップdef::アニメーションクリップ;
+pub use アニメーションクリップの生成errordef::アニメーションクリップの生成Error;
 pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
+pub use キーフレームのチャンネルの生成errordef::チャンネルの生成Error;
 pub use シーンデータdef::シーンデータ;
 pub use ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル;
+pub use ジョイントの生成errordef::ジョイントの生成Error;
 pub use スキンデータdef::スキンデータ;
 pub use スキン頂点属性def::スキン頂点属性;
 pub use テクスチャデータdef::テクスチャデータ;
@@ -93,6 +107,7 @@ pub use マテリアルデータdef::{マテリアルデータ, 地表の層の�
 pub use メッシュデータdef::メッシュデータ;
 pub use メッシュプリミティブdef::メッシュプリミティブ;
 pub use メッシュ頂点属性def::メッシュ頂点属性;
+pub use メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
 pub use 世界の由来def::{世界の乱数の種, 世界の生成器の版, 世界の由来};
 pub use 地形詳細段のメッシュ群::{地形LODメッシュ群, 地形LODメッシュ群の生成Error};
 pub use 実行時アセットのパスの宣言::{実行時アセットのパス, 生成物のファイル名の雛形};

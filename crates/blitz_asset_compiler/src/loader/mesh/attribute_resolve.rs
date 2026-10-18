@@ -1,13 +1,13 @@
 //! 未確定頂点属性(NORMAL/TANGENT欠如の可能性あり)を最終的なメッシュ頂点属性へ解決する
 //! (判断46)。複数プリミティブ連結後の全体に対して1回だけ計算する。
 
-use blitz_engine::メッシュ頂点属性;
+use blitz_engine::{メッシュ頂点属性, メッシュ頂点属性の生成Error};
 
 use super::primitive::未確定頂点属性;
 use super::接線を埋める::接線を確定する;
 use super::法線を埋める::法線を確定する;
 
-pub(super) fn 頂点属性を確定する(頂点一覧: Vec<未確定頂点属性>, インデックス一覧: &[u32]) -> Vec<メッシュ頂点属性> {
+pub(super) fn try_頂点属性を確定する(頂点一覧: Vec<未確定頂点属性>, インデックス一覧: &[u32]) -> Result<Vec<メッシュ頂点属性>, メッシュ頂点属性の生成Error> {
     let 頂点数 = 頂点一覧.len();
     let mut 位置一覧 = Vec::with_capacity(頂点数);
     let mut 法線一覧 = Vec::with_capacity(頂点数);
@@ -28,6 +28,6 @@ pub(super) fn 頂点属性を確定する(頂点一覧: Vec<未確定頂点属�
         .zip(確定法線一覧)
         .zip(確定接線一覧)
         .zip(uv一覧)
-        .map(|(((位置, 法線), 接線), uv)| メッシュ頂点属性 { 位置, 法線, 接線, uv })
+        .map(|(((位置, 法線), 接線), uv)| メッシュ頂点属性::try_new(位置, 法線, 接線, uv))
         .collect()
 }

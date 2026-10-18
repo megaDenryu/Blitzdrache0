@@ -53,7 +53,7 @@ fn check基本内容(メッシュ: &メッシュデータ) -> Result<(), アセ�
 }
 
 fn try_頂点を書く(出力: &mut 書込先, 頂点: &メッシュ頂点属性) -> Result<(), アセットの実行時形式の読み書きError> {
-    for 値 in 頂点.位置.into_iter().chain(頂点.法線).chain(頂点.接線).chain(頂点.uv) {
+    for 値 in 頂点.位置().into_iter().chain(頂点.法線()).chain(頂点.接線()).chain(頂点.uv()) {
         出力.try_f32(値)?;
     }
     Ok(())

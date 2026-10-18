@@ -45,6 +45,18 @@ pub enum アセットのコンパイルError {
     地形の焼きの失敗(#[from] blitz_terrain_bake::地形の焼きError),
     #[error("インスタンス群の組み立てに失敗した: {0}")]
     インスタンス群失敗(#[from] blitz_engine::インスタンス群の生成Error),
+    #[error("glTFの頂点属性を作れなかった: {0}")]
+    頂点属性不正(#[from] blitz_engine::メッシュ頂点属性の生成Error),
+    #[error("glTFのバインド時姿勢を作れなかった: {0}")]
+    バインド時姿勢不正(#[from] blitz_engine::静的TRSの生成Error),
+    #[error("glTFのジョイントを作れなかった: {0}")]
+    ジョイント不正(#[from] blitz_engine::ジョイントの生成Error),
+    #[error("glTFのアニメーションクリップを作れなかった: {0}")]
+    アニメーションクリップ不正(#[from] blitz_engine::アニメーションクリップの生成Error),
+    #[error("glTFのアニメーションチャンネルを作れなかった: {0}")]
+    アニメーションチャンネル不正(#[from] blitz_engine::チャンネルの生成Error),
+    #[error("glTFの単位の量を作れなかった: {0}")]
+    単位の量不正(#[from] blitz_math::単位の量の生成Error),
     #[error("材質集合の組み立てに失敗した: {0}")]
     材質集合失敗(#[from] blitz_engine::材質集合の生成Error),
     #[error("プリミティブのマテリアルが材質スロットの語彙に無い")]
