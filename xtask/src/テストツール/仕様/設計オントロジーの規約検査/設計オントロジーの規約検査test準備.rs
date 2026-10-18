@@ -20,3 +20,13 @@ pub(super) fn 警告の在り処一覧(ソース一覧: Vec<(PathBuf, String)>) 
 pub(super) fn 警告の説明一覧(ソース一覧: Vec<(PathBuf, String)>) -> Vec<String> {
     原文一覧を検査する(ソース一覧).警告一覧().iter().map(|警告| 警告.説明.clone()).collect()
 }
+
+pub(super) fn 違反の説明が期待どおりであることを確かめる(見本の名前: &str, ソース一覧: Vec<(&str, String)>, 期待する説明: &[&[&str]]) {
+    let 説明一覧 = 違反の説明一覧(ソース一覧.into_iter().map(|(パス, 内容)| ソース(パス, &内容)).collect());
+    assert_eq!(説明一覧.len(), 期待する説明.len(), "{見本の名前}: {説明一覧:?}");
+    for (説明, 期待) in 説明一覧.iter().zip(期待する説明) {
+        for 一部 in *期待 {
+            assert!(説明.contains(一部), "{見本の名前}: `{一部}` が {説明一覧:?} に無い");
+        }
+    }
+}

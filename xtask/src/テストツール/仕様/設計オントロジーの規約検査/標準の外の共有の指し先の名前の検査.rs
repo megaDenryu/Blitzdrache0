@@ -9,40 +9,59 @@ const 定義の違反: &str = "共有の指し先の名前(`Arc`・`Rc`・`Weak`
 
 const 共有される地図: &str = "pub struct 地図 {\n    つながり: Vec<u8>,\n}\nimpl M共有される不変Data for 地図 {}\n";
 
+struct 見本 {
+    見本の名前: &'static str,
+    前置き: &'static str,
+}
+
 // 前置きの後に、地図を修飾の無い `Arc<地図>` のフィールドで持つ規則を置いた内容を検査した違反の説明。
 fn 前置きの違反の説明一覧(前置き: &str) -> Vec<String> {
     let 内容 = format!("{前置き}{共有される地図}pub struct 規則 {{\n    地図: Arc<地図>,\n}}\nimpl M不変Data for 規則 {{}}\nimpl MStateMachineReadOnlyInput for 規則 {{}}\n");
     違反の説明一覧(vec![ソース("crates/a/src/x.rs", &内容)])
 }
 
+fn 前置きごとに1件の違反が出ることを確かめる(見本一覧: &[見本], 違反の一部: &str) {
+    for 見本 in 見本一覧 {
+        let 説明一覧 = 前置きの違反の説明一覧(見本.前置き);
+        assert_eq!(説明一覧.len(), 1, "{}: {説明一覧:?}", 見本.見本の名前);
+        assert!(説明一覧[0].contains(違反の一部), "{}: {説明一覧:?}", 見本.見本の名前);
+    }
+}
+
 #[test]
 fn 共有の指し先の名前を標準の外から取り込むと違反にする() {
-    for 前置き in [
-        "use crate::自前::Arc;\n",
-        "pub(in crate::x) use crate::自前::{Arc, 設定};\n",
-        "use crate::自前::共有 as Arc;\n",
-        "use crate::自前::Rc;\n",
-        "use std::sync::{\n    Mutex,\n    Weak as Rc,\n};\n",
-    ] {
-        let 説明一覧 = 前置きの違反の説明一覧(前置き);
-        assert!(説明一覧.iter().any(|説明| 説明.contains(取り込みの違反)), "{前置き}: {説明一覧:?}");
+    let 見本一覧 = [
+        見本 { 見本の名前: "自前の Arc を取り込む", 前置き: "use crate::自前::Arc;\n" },
+        見本 { 見本の名前: "可視性の修飾付きの波括弧の群の中で取り込む", 前置き: "pub(in crate::x) use crate::自前::{Arc, 設定};\n" },
+        見本 { 見本の名前: "別の名前を Arc の名前で取り込む", 前置き: "use crate::自前::共有 as Arc;\n" },
+        見本 { 見本の名前: "自前の Rc を取り込む", 前置き: "use crate::自前::Rc;\n" },
+        見本 { 見本の名前: "標準の Weak を Rc の名前で取り込む", 前置き: "use std::sync::{\n    Mutex,\n    Weak as Rc,\n};\n" },
+    ];
+    for 見本 in 見本一覧 {
+        let 説明一覧 = 前置きの違反の説明一覧(見本.前置き);
+        assert!(説明一覧.iter().any(|説明| 説明.contains(取り込みの違反)), "{}: {説明一覧:?}", 見本.見本の名前);
     }
 }
 
 #[test]
 fn 共有の指し先の名前を含む読み切れない取り込みの文は違反にする() {
-    for 前置き in ["use crate::自前::{Arc}::甲;\n", "use crate::自前::{Arc, $名前};\n"] {
-        let 説明一覧 = 前置きの違反の説明一覧(前置き);
-        assert_eq!(説明一覧.len(), 1, "{前置き}: {説明一覧:?}");
-        assert!(説明一覧[0].contains(読み切れない取り込みの違反), "{説明一覧:?}");
-    }
+    前置きごとに1件の違反が出ることを確かめる(
+        &[
+            見本 { 見本の名前: "波括弧の後に区切りが続く", 前置き: "use crate::自前::{Arc}::甲;\n" },
+            見本 { 見本の名前: "波括弧の中にマクロの変数がある", 前置き: "use crate::自前::{Arc, $名前};\n" },
+        ],
+        読み切れない取り込みの違反,
+    );
 }
 
 #[test]
 fn 共有の指し先の名前で型を定義すると違反にする() {
-    for 前置き in ["pub struct Arc<T>(T);\n", "#[derive(Clone)] pub(crate) enum Rc {\n    甲,\n}\n", "union Weak {\n    値: u8,\n}\n"] {
-        let 説明一覧 = 前置きの違反の説明一覧(前置き);
-        assert_eq!(説明一覧.len(), 1, "{前置き}: {説明一覧:?}");
-        assert!(説明一覧[0].contains(定義の違反), "{説明一覧:?}");
-    }
+    前置きごとに1件の違反が出ることを確かめる(
+        &[
+            見本 { 見本の名前: "Arc の名前の構造体", 前置き: "pub struct Arc<T>(T);\n" },
+            見本 { 見本の名前: "Rc の名前の列挙", 前置き: "#[derive(Clone)] pub(crate) enum Rc {\n    甲,\n}\n" },
+            見本 { 見本の名前: "Weak の名前の共用体", 前置き: "union Weak {\n    値: u8,\n}\n" },
+        ],
+        定義の違反,
+    );
 }
