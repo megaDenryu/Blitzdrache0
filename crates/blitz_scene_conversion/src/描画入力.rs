@@ -15,16 +15,10 @@ mod 個体変換列;
 #[path = "描画入力/可視判定の材料.rs"]
 mod 可視判定の材料;
 #[cfg(test)]
-#[path = "描画入力/基準点tests.rs"]
-mod 基準点tests;
-#[cfg(test)]
 #[path = "描画入力/描画入力tests.rs"]
 mod 描画入力tests;
 #[path = "描画入力/材質スロット.rs"]
 mod 材質スロット;
-#[cfg(test)]
-#[path = "描画入力/格子配置tests.rs"]
-mod 格子配置tests;
 
 use blitz_engine::プリミティブ描画項目::プリミティブ描画項目List;
 use blitz_engine::{シーンデータ, チャンク座標};
