@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テストツール::テクスチャ格納形式test準備::寸法;
 use crate::テクスチャの格納::テクスチャ格納形式;
+use crate::テストツール::テクスチャ格納形式test準備::寸法;
 
 #[test]
 fn rgba8の段のバイト数は画素数の4倍() {

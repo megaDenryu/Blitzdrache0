@@ -16,8 +16,8 @@ use blitz_math::メートル;
 
 use super::super::storage::チャンクごとの静的物理形状の保管;
 use super::super::静的な衝突対象def::静的な衝突対象;
-use super::問い合わせtest準備::{calc選別, 大域の位置, 東へ進む変位};
 use crate::チャンク座標;
+use crate::テストツール::静的物理形状の問い合わせtest準備::{calc選別, 大域の位置, 東へ進む変位};
 use crate::世界への問い合わせ::問い合わせ完全性;
 
 // 東の座標がマイナス1と0の2チャンクだけを読み込んだ世界。東の座標1は読み込まない。

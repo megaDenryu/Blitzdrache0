@@ -3,8 +3,5 @@
 
 #[path = "chunk/チャンク座標def.rs"]
 mod チャンク座標def;
-#[cfg(test)]
-#[path = "chunk/チャンク座標tests.rs"]
-mod チャンク座標tests;
 
 pub use チャンク座標def::チャンク座標;

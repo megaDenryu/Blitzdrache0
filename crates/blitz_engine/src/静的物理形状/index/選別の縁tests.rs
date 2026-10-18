@@ -5,10 +5,10 @@ use blitz_math::メートル;
 
 use super::super::storage::チャンクごとの静的物理形状の保管;
 use super::super::静的な衝突対象def::静的な衝突対象;
-use super::問い合わせtest準備::{calc選別, 候補を組へ落とす, 大域の位置, 東へ進む変位};
-use super::空間索引test準備::東西に2棟を置いた保管;
 use super::静的世界の候補の選別Error;
 use crate::チャンク座標;
+use crate::テストツール::静的物理形状の問い合わせtest準備::{calc選別, 候補を組へ落とす, 大域の位置, 東へ進む変位};
+use crate::テストツール::静的物理形状の空間索引test準備::東西に2棟を置いた保管;
 use crate::世界への問い合わせ::問い合わせ完全性;
 
 #[test]

@@ -22,9 +22,6 @@ mod v7;
 mod テクスチャ格納形式のタグ;
 #[path = "scene/メッシュ要素のバイト長.rs"]
 pub(crate) mod メッシュ要素のバイト長;
-#[cfg(test)]
-#[path = "scene/地表の層の重ね合わせtest準備.rs"]
-mod 地表の層の重ね合わせtest準備;
 #[path = "scene/描画形状のタグ.rs"]
 mod 描画形状のタグ;
 #[path = "scene/複数材質の本体.rs"]

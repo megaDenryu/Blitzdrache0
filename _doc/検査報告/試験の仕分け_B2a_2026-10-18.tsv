@@ -1,4 +1,4 @@
-クレート	ファイル	関数名	区分	私有に頼る	理由
+クレート	ファイル	関数名	区分	私有に頼る	理由	移した先
 blitz_engine	crates/blitz_engine/src/asset/catalog.rs	全登録を走査できる	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/catalog.rs	未登録のidはnoneを返す	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/catalog.rs	登録したパスを参照できる	残す_公開		
@@ -9,18 +9,18 @@ blitz_engine	crates/blitz_engine/src/asset/instance/個体配置tests.rs	有限�
 blitz_engine	crates/blitz_engine/src/asset/instance/個体配置tests.rs	正規でない回転と可逆でないスケールを拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/instance/個体配置tests.rs	非有限の成分を拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/instance/個体配置tests.rs	順序の壊れた包囲領域と正でない半径を拒否する	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	テクスチャの有無から確定した3ビットを導出する	移す_契約		
+blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	テクスチャの有無から確定した3ビットを導出する	移す_契約			crates/blitz_engine/src/テストツール/契約/材質特徴集合の生値.rs
 blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	ビット有りでデータ無しの宣言を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	ビット無しでデータ有りの宣言を拒む	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	既知の8通りは復元できて生値が保たれる	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	既知の8通りは復元できて生値が保たれる	移す_往復			crates/blitz_engine/src/テストツール/往復/材質特徴集合の生値.rs
 blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	未知のビットは復元を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/pbr_material_data/材質特徴集合tests.rs	材質から導出した特徴集合はテクスチャの有無に一致する	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	bc1の段のバイト数はブロック数の8倍	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	bc1は非圧縮の8分の1のバイト数になる	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	rgba8の段のバイト数は画素数の4倍	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	ブロック数は4で切り上げて割る	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	一辺の倍数の段はブロック数がちょうど割り切れる	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	最小の段も1ブロックを持つ	移す_契約		
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	bc1の段のバイト数はブロック数の8倍	移す_契約			crates/blitz_engine/src/テストツール/契約/テクスチャ格納形式のバイト数.rs
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	bc1は非圧縮の8分の1のバイト数になる	移す_契約			crates/blitz_engine/src/テストツール/契約/テクスチャ格納形式のバイト数.rs
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	rgba8の段のバイト数は画素数の4倍	移す_契約			crates/blitz_engine/src/テストツール/契約/テクスチャ格納形式のバイト数.rs
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	ブロック数は4で切り上げて割る	移す_契約			crates/blitz_engine/src/テストツール/契約/ブロック格子のブロック数.rs
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	一辺の倍数の段はブロック数がちょうど割り切れる	移す_契約			crates/blitz_engine/src/テストツール/契約/ブロック格子のブロック数.rs
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	最小の段も1ブロックを持つ	移す_契約			crates/blitz_engine/src/テストツール/契約/ブロック格子のブロック数.rs
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	表現できないバイト数は拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納形式tests.rs	零の寸法の段は拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	bc1の全段を受理し画素列を返さない	残す_公開		
@@ -28,13 +28,13 @@ blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済み
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	rgba8の原寸を1段の格納済みテクスチャへ写す	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	段のバイト数が算術と食い違う並びを拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	段の本数が上限を超える並びと空の並びを拒む	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	段番号が増えるごとに寸法が半分になり1で止まる	移す_法則		
-blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	別種別のアセットを高さ場として読むと拒む	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	同じ高さ場は同じバイト列になる	移す_決定性		
-blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	標本の実体より大きい格子点数を確保前に拒む	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	高さ場のヘッダーは種別4の版1である	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	高さ場は往復して同じ値になる	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時カタログtests.rs	カタログを安定id順で決定的に往復する	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャtests.rs	段番号が増えるごとに寸法が半分になり1で止まる	移す_法則			crates/blitz_engine/src/テストツール/法則/テクスチャの縮小段の寸法.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	別種別のアセットを高さ場として読むと拒む	移す_往復			crates/blitz_engine/src/テストツール/往復/高さ場の実行時形式.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	同じ高さ場は同じバイト列になる	移す_決定性			crates/blitz_engine/src/テストツール/決定性/高さ場の実行時形式.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	標本の実体より大きい格子点数を確保前に拒む	移す_往復			crates/blitz_engine/src/テストツール/往復/高さ場の実行時形式.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	高さ場のヘッダーは種別4の版1である	移す_契約			crates/blitz_engine/src/テストツール/契約/高さ場の実行時形式.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時の高さ場tests.rs	高さ場は往復して同じ値になる	移す_往復			crates/blitz_engine/src/テストツール/往復/高さ場の実行時形式.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時カタログtests.rs	カタログを安定id順で決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時カタログ.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時カタログtests.rs	シーンをカタログとして読むと種別不一致になる	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時カタログtests.rs	種から生成した世界の生成器の版0を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時カタログのエラーtests.rs	カタログの不正utf8を型付きエラーにする	残す_公開		
@@ -42,8 +42,8 @@ blitz_engine	crates/blitz_engine/src/asset/実行時カタログのエラーtest
 blitz_engine	crates/blitz_engine/src/asset/実行時カタログのエラーtests.rs	カタログの重複idを型付きエラーにする	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンtests.rs	描画対象が0件のシーンを拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンtests.rs	重複idと範囲外係数を拒否する	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンtests.rs	静的シーンを決定的に往復する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタンス群tests/バイトの境界tests.rs	インスタンス群を持つシーンを決定的に往復する	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンtests.rs	静的シーンを決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーン.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタンス群tests/バイトの境界tests.rs	インスタンス群を持つシーンを決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンのインスタンス群.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタンス群tests/バイトの境界tests.rs	チャンクの基準原点から離れすぎた配置を拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタンス群tests/バイトの境界tests.rs	個体数を宣言だけ増やしたバイト列を確保前に拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタンス群tests/バイトの境界tests.rs	非有限の配置を拒否する	残す_公開		
@@ -53,10 +53,10 @@ blitz_engine	crates/blitz_engine/src/asset/実行時シーンのインスタン�
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンのファイルtests.rs	カタログの実行時形式を読み生成物だけを監視対象にする	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンのファイルtests.rs	未登録idからはファイルを作れない	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンの地形tests.rs	スキン頂点属性を持つ地形段を拒否する	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	二材質のシーンを決定的に往復する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	往復したプリミティブ列が区間と頂点基準とスロットを保つ	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	往復した材質集合がスロットごとの材質と特徴集合を保つ	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	焼いた長さが積み上げと一致する	移す_契約		
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	二材質のシーンを決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの複数材質.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	往復したプリミティブ列が区間と頂点基準とスロットを保つ	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの複数材質.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	往復した材質集合がスロットごとの材質と特徴集合を保つ	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの複数材質.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests.rs	焼いた長さが積み上げと一致する	移す_契約			crates/blitz_engine/src/テストツール/契約/実行時シーンの複数材質.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests/テクスチャの負の対照tests.rs	未知のテクスチャ格納形式の判別値を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests/テクスチャの負の対照tests.rs	段の宣言長が格納形式の算術と食い違うバイト列を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests/材質スロットの負の対照tests.rs	インデックス一覧をはみ出す区間を拒む	残す_公開		
@@ -71,46 +71,46 @@ blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質test
 blitz_engine	crates/blitz_engine/src/asset/実行時シーンの複数材質tests/材質特徴の負の対照tests.rs	材質特徴集合の未知ビットを拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時チャンク目録tests.rs	シーンをチャンク目録として読むと種別不一致になる	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時チャンク目録tests.rs	チャンク目録をカタログとして読むと種別不一致になる	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時チャンク目録tests.rs	チャンク目録を座標順で決定的に往復する	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/実行時チャンク目録tests.rs	チャンク目録を座標順で決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時チャンク目録.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時チャンク目録tests.rs	座標が重複した内容を拒否する	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v1/変換tests.rs	最新版は個体数を往復する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v1/変換tests.rs	版1のカタログを個体数0として最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v2/変換tests.rs	最新版の形式版は4である	移す_契約		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v2/変換tests.rs	版2のカタログのテクスチャ格納バイト数をそのまま最新版へ写して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v3/変換tests.rs	版3を由来なし高さ場標本数0の最新版へ変換する	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v1/変換tests.rs	最新版は個体数を往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時カタログ.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v1/変換tests.rs	版1のカタログを個体数0として最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v2/変換tests.rs	最新版の形式版は4である	移す_契約			crates/blitz_engine/src/テストツール/契約/実行時形式のカタログ.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v2/変換tests.rs	版2のカタログのテクスチャ格納バイト数をそのまま最新版へ写して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/catalog/v3/変換tests.rs	版3を由来なし高さ場標本数0の最新版へ変換する	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v1/変換tests.rs	版1と最新版で先頭のヘッダー形式版が異なる	消した_私有		試験専用の旧版の書き出し(super::write::シーン内容を書く か super::シーン内容を書く)が引数で渡した形式版を数え直すだけであり、旧版の書き出しの作りを確かめている。最新版の形式版は複数材質の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v1/変換tests.rs	版1のシーンを通常メッシュとして最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v1/変換tests.rs	版1のシーンを通常メッシュとして最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v2/変換tests.rs	版2と最新版で先頭のヘッダー形式版が異なる	消した_私有		試験専用の旧版の書き出し(super::write::シーン内容を書く か super::シーン内容を書く)が引数で渡した形式版を数え直すだけであり、旧版の書き出しの作りを確かめている。最新版の形式版は複数材質の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v2/変換tests.rs	版2のシーンを最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v2/変換tests.rs	版2のシーンを最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3と最新版で先頭のヘッダー形式版が異なる	消した_私有		試験専用の旧版の書き出し(super::write::シーン内容を書く か super::シーン内容を書く)が引数で渡した形式版を数え直すだけであり、旧版の書き出しの作りを確かめている。最新版の形式版は複数材質の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3のシーンを最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3のメッシュは全インデックスを塗る1件のプリミティブ列になる	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3の単一マテリアルは要素1件の材質集合になる	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3のシーンを最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3のメッシュは全インデックスを塗る1件のプリミティブ列になる	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3の単一マテリアルは要素1件の材質集合になる	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v3/変換tests.rs	版3は複数プリミティブのメッシュを表せない	消した_私有		試験専用の旧版の書き出し(super::write::シーン内容を書く)が複数プリミティブを拒むことを確かめており、旧版の書き出しの作りだけを見ている。最新版が複数プリミティブを往復することは複数材質の往復の試験が見る
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4と最新版で先頭のヘッダー形式版が異なる	消した_私有		試験専用の旧版の書き出し(super::write::シーン内容を書く か super::シーン内容を書く)が引数で渡した形式版を数え直すだけであり、旧版の書き出しの作りを確かめている。最新版の形式版は複数材質の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4のシーンを最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4のテクスチャは格納形式rgba8の1段として読める	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4のシーンを最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4のテクスチャは格納形式rgba8の1段として読める	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v4/変換tests.rs	版4はブロック圧縮のテクスチャを表せない	迷う		前半は試験専用の旧版の書き出しの拒否(私有)だが、後半は最新版がブロック圧縮のテクスチャを書けること(公開)を確かめ、ほかにブロック圧縮のテクスチャを持つシーンを書く試験が範囲に無い
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v5/変換tests.rs	版5と最新版の違いは形式版と静的物理形状の節だけである	移す_契約	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v5/変換tests.rs	版5のシーンを最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v5/変換tests.rs	版5と最新版の違いは形式版と静的物理形状の節だけである	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v5/変換tests.rs	版5のシーンを最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v5/変換tests.rs	版5は地表の層の重ね合わせを表せない	消した_私有		試験専用の旧版の書き出し(super::シーン内容を書く)が地表の層の重ね合わせを拒むことを確かめている。最新版が地表の層の重ね合わせを往復することは版6の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/変換tests.rs	版6と最新版の違いは共通ヘッダーの形式版だけである	移す_契約	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/変換tests.rs	版6のシーンを最新版へ変換して読む	移す_往復	試験専用の旧版の書き出し(super::write::シーン内容を書く か カタログ内容を書く)	
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/変換tests.rs	版6と最新版の違いは共通ヘッダーの形式版だけである	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/変換tests.rs	版6のシーンを最新版へ変換して読む	移す_境界待ち	はい	試験専用の旧版の書き出し(同じ版の write.rs か v5・v6・v4 の シーン内容を書く)が 書込先・bytes などの私有の項目を呼ぶ
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/変換tests.rs	版6は静的物理形状を表せない	消した_私有		試験専用の旧版の書き出し(super::シーン内容を書く)が静的物理形状を拒むことを確かめている。最新版が静的物理形状を往復することは版7の往復の試験が見る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	地表の層の重ね合わせのシーンを決定的に往復する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	往復した重みの画素とタイル倍率が入力と一致する	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	地表の層の重ね合わせのシーンを決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの地表の層の重ね合わせ.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	往復した重みの画素とタイル倍率が入力と一致する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの地表の層の重ね合わせ.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	正でないタイル倍率を持つ材質を作れない	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v6/往復tests.rs	範囲の外の係数を持つ材質を作れない	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v7/往復tests.rs	安定識別子が重複したバイト列を読み取りが拒む	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v7/往復tests.rs	往復した直方体の値と識別子が入力と一致する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v7/往復tests.rs	静的物理形状を持つシーンを決定的に往復する	移す_往復		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	同じ内容は同じバイト列になる	移す_決定性		
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v7/往復tests.rs	往復した直方体の値と識別子が入力と一致する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの静的物理形状.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/scene/v7/往復tests.rs	静的物理形状を持つシーンを決定的に往復する	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時シーンの静的物理形状.rs
+blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	同じ内容は同じバイト列になる	移す_決定性			crates/blitz_engine/src/テストツール/決定性/実行時形式.rs
 blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	固定識別値と未知の番号を型付きエラーにする	残す_公開		
 blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	壊れたヘッダーと内容長を型付きエラーにする	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	格納した内容を検証して開く	移す_往復		
-blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	四象限の異なる座標は互いに異なる番号になる	移す_法則		
-blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	番号はxを上位32ビットzを下位32ビットへ置く	移す_契約		
-blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	番号への往復は負座標とi32両端で一致する	移す_往復		
+blitz_engine	crates/blitz_engine/src/asset/実行時形式tests.rs	格納した内容を検証して開く	移す_往復			crates/blitz_engine/src/テストツール/往復/実行時形式.rs
+blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	四象限の異なる座標は互いに異なる番号になる	移す_法則			crates/blitz_engine/src/テストツール/法則/チャンク座標の番号.rs
+blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	番号はxを上位32ビットzを下位32ビットへ置く	移す_契約			crates/blitz_engine/src/テストツール/契約/チャンク座標の番号.rs
+blitz_engine	crates/blitz_engine/src/chunk/チャンク座標tests.rs	番号への往復は負座標とi32両端で一致する	移す_往復			crates/blitz_engine/src/テストツール/往復/チャンク座標の番号.rs
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests.rs	gpu転送を報告すると常駐へ進み離脱で解除まで進む	残す_公開		
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests.rs	予算が足りないと外周を縮退させる	残す_公開		
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests.rs	準備済みでない座標の取り出しは値なしを返す	残す_公開		
@@ -120,11 +120,11 @@ blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests/静的物理形
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests/静的物理形状tests.rs	実破棄の報告まで形状は残り報告の後は参照できない	残す_公開		
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests/静的物理形状tests.rs	常駐したチャンクの形状は必ず座標で参照できる	残す_公開		
 blitz_engine	crates/blitz_engine/src/streaming_coordinator_tests/静的物理形状tests.rs	描かれる前に不要になったチャンクの形状はcpuデータと同時に消える	残す_公開		
-blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	i32両端のチャンク座標を正確に変換する	移す_法則		
+blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	i32両端のチャンク座標を正確に変換する	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングのチャンク座標.rs
 blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	不正寸法と非有限位置を型付きエラーにする	残す_公開		
-blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	必要集合は中心から外周へ決定的に並ぶ	移す_決定性		
-blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	異なる座標は負値を含めて異なる番号になる	移す_法則		
-blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	負座標はゼロ方向でなく負方向へ床を取る	移す_法則		
+blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	必要集合は中心から外周へ決定的に並ぶ	移す_決定性			crates/blitz_engine/src/テストツール/決定性/ストリーミングの必要集合.rs
+blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	異なる座標は負値を含めて異なる番号になる	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングのチャンク座標.rs
+blitz_engine	crates/blitz_engine/src/ストリーミングtests.rs	負座標はゼロ方向でなく負方向へ床を取る	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングのチャンク座標.rs
 blitz_engine	crates/blitz_engine/src/ストリーミングのリセットtests.rs	リセットは台帳と準備済みと読込量の観測を空にする	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングのリセットtests.rs	リセット前に投入した読込の完了を破棄として数え観測へ戻さない	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングのリセットtests.rs	リセット後に同じ座標を読み直しても古い完了で停止しない	残す_公開		
@@ -143,14 +143,14 @@ blitz_engine	crates/blitz_engine/src/ストリーミングの台帳の取り消�
 blitz_engine	crates/blitz_engine/src/ストリーミングの台帳の取り消しtests.rs	読込中に不要になったcpuデータはgpuへ送らず破棄する	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの台帳の取り消しtests.rs	転送中に不要となったgpu資源は再要求されても解除待ちのまま残る	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの台帳の取り消しtests.rs	重複要求と順序違反を型付きエラーにする	残す_公開		
-blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	三十二ビットを超える番号でも往復周期どおりの位置を返す	移す_法則		
-blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	同じフレーム番号からは同じ位置を返す	移す_決定性		
-blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	往復周期をまたいでも位置が一致する	移す_法則		
+blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	三十二ビットを超える番号でも往復周期どおりの位置を返す	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングの固定経路.rs
+blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	同じフレーム番号からは同じ位置を返す	移す_決定性			crates/blitz_engine/src/テストツール/決定性/ストリーミングの固定経路.rs
+blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	往復周期をまたいでも位置が一致する	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングの固定経路.rs
 blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	移動量が正でなければ拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	端点が同じなら向きを決められないため拒否する	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	端点が非有限なら拒否する	残す_公開		
-blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	終点で折り返して始点まで戻る	移す_法則		
-blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	経路外の軸は始点の値を保つ	移す_法則		
+blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	終点で折り返して始点まで戻る	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングの固定経路.rs
+blitz_engine	crates/blitz_engine/src/ストリーミングの固定経路tests.rs	経路外の軸は始点の値を保つ	移す_法則			crates/blitz_engine/src/テストツール/法則/ストリーミングの固定経路.rs
 blitz_engine	crates/blitz_engine/src/ストリーミングの形の版tests.rs	リセットと目録の差し替えは保管が空でも版を進める	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの形の版tests.rs	実破棄の報告で形が外れると版が進む	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの形の版tests.rs	形が変わらないフレームでは版が進まない	残す_公開		
@@ -180,22 +180,22 @@ blitz_engine	crates/blitz_engine/src/ストリーミングの読込器tests/設�
 blitz_engine	crates/blitz_engine/src/ストリーミングの転送tests.rs	読込とgpu転送と解除の累計を数える	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの追い出しtests.rs	上限を超えたら最も遠い常駐から退避して上限以下へ戻す	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミングの追い出しtests.rs	中心だけで上限を超えたら退避せず超過を報告し続ける	残す_公開		
-blitz_engine	crates/blitz_engine/src/ストリーミングの追い出しtests.rs	同距離の退避順は実行のたびに同じになる	移す_決定性		
+blitz_engine	crates/blitz_engine/src/ストリーミングの追い出しtests.rs	同距離の退避順は実行のたびに同じになる	移す_境界待ち	はい	通している準備 streaming_coordinator_fixture と ストリーミングのチャンク世界test準備 が lib.rs 直下の私有のテスト準備で、約10ファイルのテストも使う。準備を テストツール へ移して可視性を広げれば移せる
 blitz_engine	crates/blitz_engine/src/ストリーミング予算tests.rs	中心優先の接頭辞だけを予算内へ収容する	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミング予算tests.rs	全件収容と現在使用量超過を区別する	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミング予算tests.rs	収まらない候補以降の小さい外周も飛び越して収容しない	残す_公開		
 blitz_engine	crates/blitz_engine/src/ストリーミング予算のあふれtests.rs	バイト数の加算オーバーフローをram超過として縮退する	残す_公開		
-blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/カプセルの問い合わせtests.rs	同じ問い合わせを二度評価しても答えのビット列が一致する	移す_決定性		
-blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/カプセルの問い合わせtests.rs	掃引したカプセルは地形より手前の建物の天面に触れる	移す_法則		
+blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/カプセルの問い合わせtests.rs	同じ問い合わせを二度評価しても答えのビット列が一致する	移す_決定性			crates/blitz_engine/src/テストツール/決定性/世界の形への問い合わせ.rs
+blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/カプセルの問い合わせtests.rs	掃引したカプセルは地形より手前の建物の天面に触れる	移す_法則			crates/blitz_engine/src/テストツール/法則/世界の形への問い合わせ.rs
 blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた完全性tests.rs	当たりより後ろだけが未読込の線分は確定した当たりを返す	残す_公開		
 blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた完全性tests.rs	接触のところで既に未読込へかかる掃引は接触を捨てる	残す_公開		
 blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた完全性tests.rs	接触より後ろだけが未読込の掃引は確定した接触を返す	残す_公開		
-blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	地形にも建物にも当たらない線分は何にも当たらない	移す_法則		
-blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	地形より手前の建物に当たる	移す_法則		
-blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	建物より手前の地形に当たる	移す_法則		
+blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	地形にも建物にも当たらない線分は何にも当たらない	移す_法則			crates/blitz_engine/src/テストツール/法則/世界の形への問い合わせ.rs
+blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	地形より手前の建物に当たる	移す_法則			crates/blitz_engine/src/テストツール/法則/世界の形への問い合わせ.rs
+blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	建物より手前の地形に当たる	移す_法則			crates/blitz_engine/src/テストツール/法則/世界の形への問い合わせ.rs
 blitz_engine	crates/blitz_engine/src/世界の形への問い合わせ/線分の問い合わせtests.rs	当たりが無いまま未読込のチャンクを覆いが含むと完全性が落ちる	残す_公開		
 blitz_engine	crates/blitz_engine/src/静的物理形状/index/候補の選別tests.rs	チャンクを跨ぐ覆いは座標の昇順に候補を挙げる	残す_公開		
-blitz_engine	crates/blitz_engine/src/静的物理形状/index/候補の選別tests.rs	同じ入力を2回列挙すると同じ並びが出る	移す_決定性		
+blitz_engine	crates/blitz_engine/src/静的物理形状/index/候補の選別tests.rs	同じ入力を2回列挙すると同じ並びが出る	移す_決定性			crates/blitz_engine/src/テストツール/決定性/静的物理形状の候補の選別.rs
 blitz_engine	crates/blitz_engine/src/静的物理形状/index/候補の選別tests.rs	覆いに触れる衝突対象だけが候補に挙がる	残す_公開		
 blitz_engine	crates/blitz_engine/src/静的物理形状/index/切り詰めの丸めtests.rs	掃引の切り詰めた端がチャンクの境界から離れていれば完全と答える	残す_公開		
 blitz_engine	crates/blitz_engine/src/静的物理形状/index/切り詰めの丸めtests.rs	掃引の切り詰めた端が丸めで内側へ落ちても未読込の隣チャンクを矩形から外さない	残す_公開		
@@ -223,25 +223,25 @@ blitz_engine	crates/blitz_engine/src/静的物理形状/静的物理形状tests.
 blitz_engine	crates/blitz_engine/src/静的物理形状/静的物理形状tests.rs	安定識別子が空なら拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/静的物理形状/静的物理形状tests.rs	安定識別子の前後に空白が付いていたら拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/静的物理形状/静的物理形状tests.rs	数え上げは親の文字列と子形状の組を置いた順に返す	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	始めから地表に触れているカプセルは一歩も動けない	移す_法則		
-blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	真下へ落ちるカプセルは面の特徴で触れる	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	始めから地表に触れているカプセルは一歩も動けない	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場のカプセルの掃引.rs
+blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	真下へ落ちるカプセルは面の特徴で触れる	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場のカプセルの掃引.rs
 blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	覆いが広がりの外へ出る掃引は完全性で伝える	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/カプセルの掃引tests.rs	読み口は3つの選択肢で答える	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	同一平面の升目では接線が面の傾きを表す	移す_法則		
-blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	対角の手前側では所在の三角形が切り替わる	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	同一平面の升目では接線が面の傾きを表す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の地表の面.rs
+blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	対角の手前側では所在の三角形が切り替わる	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の地表の面.rs
 blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	読み口は地表の面も3つの選択肢で答える	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	鞍型の升目では双一次でなく三角形の面の高さを返す	移す_法則		
-blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	鞍型の升目の面は地表の位置と所在と法線を返す	移す_法則		
-blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	地表の上を水平に通る線分は当たらないまま全体を調べる	移す_法則		
-blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	始点が地表の下にある線分は交差時刻0で当たる	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	鞍型の升目では双一次でなく三角形の面の高さを返す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の地表の面.rs
+blitz_engine	crates/blitz_engine/src/高さ場/地表の面tests.rs	鞍型の升目の面は地表の位置と所在と法線を返す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の地表の面.rs
+blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	地表の上を水平に通る線分は当たらないまま全体を調べる	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の線分の問い合わせ.rs
+blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	始点が地表の下にある線分は交差時刻0で当たる	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の線分の問い合わせ.rs
 blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	広がりの外へ出る線分は完全性で伝える	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	真下へ落ちる線分は地表の面と交差時刻を返す	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	真下へ落ちる線分は地表の面と交差時刻を返す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の線分の問い合わせ.rs
 blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	端点が有限でない線分は評価できない選択肢で答える	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/線分の問い合わせtests.rs	読み口は高さ場を持たない世界を選択肢で答える	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	上限を越えた高さの標本を含む高さ場を拒む	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	同一平面の升目の中央では四隅の平均を返す	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	同一平面の升目の中央では四隅の平均を返す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の格子.rs
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	広がりの外の問い合わせを型付きエラーにする	残す_公開		
-blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	格子点の上では標本そのものを返す	移す_法則		
+blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	格子点の上では標本そのものを返す	移す_法則			crates/blitz_engine/src/テストツール/法則/高さ場の格子.rs
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	格子点数が2未満の諸元を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	標本数が諸元と合わない高さ場を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	読み口は高さ場の有無と広がりの外を選択肢で答える	残す_公開		

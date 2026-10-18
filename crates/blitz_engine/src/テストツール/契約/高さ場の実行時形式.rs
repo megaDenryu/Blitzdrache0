@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::高さ場::高さ場tests::calc検査用の高さ場;
 use crate::高さ場::try_高さ場を実行時形式へ格納する;
+use crate::高さ場::高さ場tests::calc検査用の高さ場;
 use crate::{try_実行時アセットを開く, アセット形式版, 実行時アセットKind};
 
 #[test]

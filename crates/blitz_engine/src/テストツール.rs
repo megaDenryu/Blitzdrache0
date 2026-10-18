@@ -70,3 +70,7 @@ mod 自動露出test準備;
 mod 時間適応test準備;
 #[path = "テストツール/目標補正段の導出test準備.rs"]
 mod 目標補正段の導出test準備;
+#[path = "テストツール/静的物理形状の問い合わせtest準備.rs"]
+pub(crate) mod 静的物理形状の問い合わせtest準備;
+#[path = "テストツール/静的物理形状の空間索引test準備.rs"]
+pub(crate) mod 静的物理形状の空間索引test準備;

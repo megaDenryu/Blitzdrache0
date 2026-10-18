@@ -26,34 +26,6 @@ impl 金属粗さPBRデータ {
 }
 
 #[test]
-fn テクスチャの有無から確定した3ビットを導出する() {
-    let 事例一覧: [(bool, bool, bool, u32); 8] = [
-        (false, false, false, 0),
-        (true, false, false, 1),
-        (false, true, false, 2),
-        (true, true, false, 3),
-        (false, false, true, 4),
-        (true, false, true, 5),
-        (false, true, true, 6),
-        (true, true, true, 7),
-    ];
-    for (ベースカラー有, 金属粗さ有, 法線有, 期待) in 事例一覧 {
-        let 特徴 = 材質特徴集合::fromテクスチャの有無(ベースカラー有, 金属粗さ有, 法線有);
-        assert_eq!(特徴.生値(), 期待);
-        assert_eq!(特徴.ベースカラーテクスチャ有(), ベースカラー有);
-        assert_eq!(特徴.金属粗さテクスチャ有(), 金属粗さ有);
-        assert_eq!(特徴.法線テクスチャ有(), 法線有);
-    }
-}
-
-#[test]
-fn 既知の8通りは復元できて生値が保たれる() {
-    for 生値 in [0, 1, 2, 3, 4, 5, 6, 7] {
-        assert_eq!(材質特徴集合::try_生値から復元する(生値).map(材質特徴集合::生値), Ok(生値));
-    }
-}
-
-#[test]
 fn 未知のビットは復元を拒む() {
     assert_eq!(材質特徴集合::try_生値から復元する(8), Err(材質特徴集合の確認Error::未知のビット { 生値: 8, 未知のビット: 8 }));
     assert_eq!(
