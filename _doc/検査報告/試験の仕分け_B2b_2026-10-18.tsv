@@ -1,0 +1,296 @@
+クレート	ファイル	関数名	区分	私有に頼る	理由
+blitz_engine	crates/blitz_engine/src/animation/スキン行列tests.rs	恒等姿勢と単位逆バインドでスキン行列は単位行列になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/スキン行列tests.rs	親の平行移動は子へ伝播する	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/バインド時姿勢の評価tests.rs	チャンネルが全く無いジョイントはバインド時trsと一致する	残す_受入・反証		注釈が判断49(チャンネルが無いプロパティはバインド時TRSを使う)の回帰防止を参照している
+blitz_engine	crates/blitz_engine/src/animation/バインド時姿勢の評価tests.rs	回転チャンネルだけ持つジョイントは平行移動がバインド時のまま保たれる	残す_受入・反証		注釈が判断49(チャンネルが無いプロパティはバインド時TRSを使う)の回帰防止を参照している
+blitz_engine	crates/blitz_engine/src/animation/ブレンドtests.rs	係数0と1は単独クリップ評価と一致する	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/ブレンドtests.rs	係数0_5は中間値になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/姿勢の評価tests.rs	線形補間はキー間の中間値になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/姿勢の評価tests.rs	ステップ補間は手前の値を保持する	移す_法則		
+blitz_engine	crates/blitz_engine/src/animation/姿勢の評価tests.rs	継続秒を超えた時刻はループする	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/clamp.rs	上限を超える距離は上限で止まる	消した_私有	camera::clamp の 距離を上下限へ収める(pub(super))と私有の定数 最大距離メートル・最小距離メートル	私有の関数と定数を直接呼ぶ。同じ上下限は公開の set姿勢 を通す camera/姿勢tests の「絶対姿勢の俯角と距離は上下限へ収まる」が確かめる
+blitz_engine	crates/blitz_engine/src/camera/clamp.rs	下限を下回る距離は下限で止まる	消した_私有	camera::clamp の 距離を上下限へ収める(pub(super))と私有の定数 最大距離メートル・最小距離メートル	私有の関数と定数を直接呼ぶ。同じ上下限は公開の set姿勢 を通す camera/姿勢tests の「絶対姿勢の俯角と距離は上下限へ収まる」が確かめる
+blitz_engine	crates/blitz_engine/src/camera/clamp.rs	上下限の内側の距離はそのまま通る	消した_私有	camera::clamp の 距離を上下限へ収める(pub(super))と私有の定数 最大距離メートル・最小距離メートル	私有の関数と定数を直接呼ぶ。同じ上下限は公開の set姿勢 を通す camera/姿勢tests の「絶対姿勢の俯角と距離は上下限へ収まる」が確かめる
+blitz_engine	crates/blitz_engine/src/camera/projection.rs	大規模世界を覆う遠クリップを返す	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/ピッチの範囲def/ピッチの範囲tests.rs	逆転した範囲と非数の端は構築できない	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/ピッチの範囲def/ピッチの範囲tests.rs	一点だけの範囲はどちらへ回しても同じ角を返す	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/世界の境界箱def/世界の境界箱tests.rs	角の並びから作った箱は軸ごとの最小と最大を角に持ち角が無ければ無い	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/世界の境界箱def/世界の境界箱tests.rs	合わせた箱は両方の箱を囲む最小の箱である	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/世界の境界箱def/世界の境界箱tests.rs	各軸へ広げた箱は両側へ同じ長さだけ広がる	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/世界の境界箱def/世界の境界箱tests.rs	負の長さで縮めすぎた軸は中点の1点へ潰れ元より広がらない	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/世界の境界箱def/世界の境界箱tests.rs	箱の並びから作った箱は全部の箱を囲む最小の箱であり箱が無ければ無い	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/姿勢tests.rs	生成時と回転時のピッチは指定した範囲へ収まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/姿勢tests.rs	ゲームのピッチ範囲は従来どおり正負80度で止まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/姿勢tests.rs	絶対姿勢は注視点と方位と俯角と距離を書き換え表示距離も揃える	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/姿勢tests.rs	絶対姿勢の俯角と距離は上下限へ収まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/平行投影の視野def/平行投影の視野tests.rs	画素の中心から出した光線は描画の行列で同じ画素へ戻る	移す_往復		
+blitz_engine	crates/blitz_engine/src/camera/平行投影の視野def/平行投影の視野tests.rs	カメラと光線の始点は世界の境界箱の外にあり箱の角はどれも近と遠のあいだに入る	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/平行投影の視野def/平行投影の視野tests.rs	真下を見る視野でもビュー変換が定まり画面の上は方位の向きである	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/平行投影の視野def/箱の外の注視点tests.rs	注視点が世界の境界箱の上か下の外にあっても近クリップと遠クリップの間にある	移す_法則		
+blitz_engine	crates/blitz_engine/src/camera/表示距離tests.rs	生成直後の表示距離は理想距離に等しい	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/表示距離tests.rs	表示距離を縮めると視点だけが注視点へ寄る	残す_受入・反証		注釈が「反証:」で、表示距離が視点位置へ効かなければ遮蔽の回避が効かない欠陥(判断11)を反証すると書く
+blitz_engine	crates/blitz_engine/src/camera/表示距離tests.rs	理想距離より長い表示距離を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/表示距離tests.rs	最小距離より短い表示距離を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/camera/表示距離tests.rs	カメラ操作の更新は表示距離を新しい理想距離へ合わせる	残す_受入・反証		注釈が「反証:」で、更新が表示距離を理想距離へ合わせなければ遮蔽の消えた後も視点が寄ったままになる欠陥(判断11)を反証すると書く
+blitz_engine	crates/blitz_engine/src/lighting/天空状態からの写しtests.rs	夜は方向光の強度が0になり影が落ちない	残す_公開		
+blitz_engine	crates/blitz_engine/src/lighting/天空状態からの写しtests.rs	下敷きの点光源と影の注視点は写しても変わらない	残す_公開		
+blitz_engine	crates/blitz_engine/src/lighting/天空状態からの写しtests.rs	空ありの既定時刻は既定ライティングと同じ色と強度になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/lighting/照明tests.rs	点光源と影注視点へ同じ三軸ずらし量を足す	残す_公開		
+blitz_engine	crates/blitz_engine/src/lighting/照明tests.rs	影を落とす既定ライティングは同じ位置の点光源だけが立方体の影を落とす	残す_受入・反証		注釈が「反証:」で、点光源が影を宣言しないと画面の自動テストの点光源の影の判定が落ちる欠陥を反証すると書く
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	地球標準の各成分は自身の検証を通る	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	値域外の入力を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	テント分布の係数が3つの高度から決まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気媒体の各成分の不変条件tests.rs	ミーの消散係数は散乱と吸収の和になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	同じ物理定数は同じ鍵へ写る	移す_決定性		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	変形一覧が鍵の全パラメータを覆う	消した_私有	キー畳み込みdef::大気パラメータ数(pub(super))	私有の定数 大気パラメータ数 と検査用の変形一覧の件数が一致するかだけを確かめる(検査用の一覧の網羅の確認であり、公開の振る舞いではない)。鍵が全パラメータを覆うことは同じファイルの「どのパラメータを替えても鍵が変わる」が公開の静的キーを通して確かめる
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	どのパラメータを替えても鍵が変わる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	正のゼロと負のゼロを鍵が区別する	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/atmosphere/大気tests/大気静的キーtests.rs	成分ごとの違いが鍵の違いへ出る	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/世界の間接照明の方式def.rs	定数近似は大気の有無によらず定数近似の契約になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/世界の間接照明の方式def.rs	天空の遠方環境は大気の媒体があれば遠方環境の契約になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/世界の間接照明の方式def.rs	天空の遠方環境で大気の媒体が無ければ型付きの失敗になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	同一時刻の二回の導出は完全に一致する	移す_決定性		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	日境界をまたいでも同じ天空状態になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	負の世界時刻でも同じ循環に乗る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	太陽方向は常に単位長で全出力が有限になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	正午が最も高く真夜中が最も低い	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/天空状態の導出tests.rs	夜は方向光が消えて影が無効になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/太陽の対称性tests.rs	南中対称の時刻は同じ高度で違う方位になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	初期値は二百区間である	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	境界ちょうどは上側の区間へ入る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	境界の直下は一つ下の区間へ入る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	値域の上端はいちばん上の区間へ入る	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	代表天頂余弦は区間の中央である	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	区間が一つの刻みは全入力を同じ代表値へ写す	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間tests.rs	代表天頂余弦は同じ区間へ戻る	移す_往復		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間の跨ぎtests.rs	跨いだ時刻の前後で区間が変わる	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間の跨ぎtests.rs	跨ぎの方向は天頂余弦の動く向きと一致する	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間の跨ぎtests.rs	境界ごとに上りと下りが対で並ぶ	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間の跨ぎtests.rs	上りの識別は重複のない連番である	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/太陽天頂区間の跨ぎtests.rs	区間が一つの刻みは跨ぎを持たない	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/昼夜の連続性tests.rs	日の出の帯を連続して横切る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/昼夜の連続性tests.rs	日の入りの帯を連続して横切る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/昼夜の連続性tests.rs	日境界でも跳ばない	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/昼夜の連続性tests.rs	一日を通して跳ばない	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/空と太陽の設定の値域tests.rs	直角を超える緯度と赤緯を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/空と太陽の設定の値域tests.rs	正でない薄明帯の幅と色が天頂の色になる高度を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/空と太陽の設定の値域tests.rs	値域外の値オブジェクトを拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/空と太陽の設定の値域tests.rs	赤道の正午は太陽が天頂へ来る	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/空と太陽の設定の値域tests.rs	日の出の太陽は東にある	移す_法則		
+blitz_engine	crates/blitz_engine/src/sky/空中遠近キーtests.rs	同じ高度で方位が違う太陽はスカイビューキーを等しくする	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/空中遠近キーtests.rs	同じ高度で方位が違う太陽は空中遠近キーを違える	残す_公開		
+blitz_engine	crates/blitz_engine/src/sky/空中遠近キーtests.rs	同じ太陽の向きは同じ空中遠近キーへ写る	移す_決定性		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	負または非有限の倍率は拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	倍率のぶんだけ世界時間が進む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	停止中は進まず再開すると再び進む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	倍率を変えると以後の進みが変わる	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	時刻を設定すると進行と独立に飛べる	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/ゲーム時計tests.rs	等速は実時間と同じ速さで進む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	非有限の世界時刻は拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	正でない一日の長さは拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	一日内時刻は日境界で循環する	移す_法則		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	負の世界時刻も数学的な剰余で循環する	移す_法則		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	周期の整数倍だけ前の時刻は正のゼロになる	残す_公開		
+blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	位相は0以上1未満に収まる	移す_法則		
+blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	帯の下限はその帯へ入り上限は次の帯へ入る	移す_契約	帯番号・帯の幅・帯の数(いずれも私有)	
+blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	最後の帯は上限を持たない	移す_契約	帯番号・帯の幅・帯の数(いずれも私有)	
+blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	距離区分別と和集合を別々に数える	残す_公開		
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	シーンだけ可視なら立つのはシーンのビットだけである	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	距離区分ごとのビットがその距離区分のパスの添字と一致する	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	全距離区分とシーンが可視なら全パスのビットが立つ	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	どのパスにも可視でなければビット列は0である	移す_契約	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	
+blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	書き出したid列がパス正典順の区間と区間内の段順に並ぶ	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
+blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	段別描画範囲の開始と描画数が手で数えた値と一致する	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
+blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	パス別可視数が手で数えた値と一致する	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる
+blitz_engine	crates/blitz_engine/src/フレーム構成/フレーム構成tests.rs	ポスト処理と空の有無だけを切り替える	残す_公開		
+blitz_engine	crates/blitz_engine/src/プリミティブ描画項目/組み立てtests.rs	二材質のプリミティブごとに項目を作り可視個体区間を共有する	残す_公開		
+blitz_engine	crates/blitz_engine/src/プリミティブ描画項目/組み立てtests.rs	参照されないスロットの項目を作らない	残す_公開		
+blitz_engine	crates/blitz_engine/src/プリミティブ描画項目/組み立てtests.rs	材質集合に無いスロットの参照を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/プリミティブ描画項目/組み立てtests.rs	プリミティブを持たないメッシュを拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	初回は基準距離の床関数で段が決まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	距離が基準距離ちょうどなら初回は1段粗い側になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	ヒステリシス帯の内側では前回の段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	帯の内側の往復では段が振動しない	移す_法則		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	粗い側の境界ちょうどでは段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	細かい側の境界ちょうどでは段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	帯を越えると粗い側へ進み戻ると細かい側へ戻る	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/boundary.rs	段数の上限で飽和する	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/independence.rs	同じ群の個体が距離に応じて別々の段になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/independence.rs	前回の段の記憶は個体ごとに分かれる	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/independence.rs	状態は個体数と段数を覚えている	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/independence.rs	基準距離が正でない設定は拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/個体詳細段の選択tests/independence.rs	ヒステリシス幅が基準距離の半分以上の設定は拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/placement.rs	平行移動が境界球の中心へ効く	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/placement.rs	軸ごとに違うスケールでは全成分の二乗和が半径へ効く	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/placement.rs	負のスケールでも半径は符号によらない	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/placement.rs	回転を混ぜても半径はスケールだけで決まる	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/placement.rs	せん断を含む変換でも写した球が単位球上の全方向を覆う	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	完全に外の群は個体を1件も判定しない	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	完全に外の群でも段の個体数は全個体を数える	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	平面をまたぐ群は個体別に内外が分かれる	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	シーンの区間には可視個体だけが並ぶ	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	カメラ相対の基準原点が個体の内外を動かす	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/selection.rs	複数の群を1本のid列へ連ねる	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/パスの区間.rs	パス別の区間が正典順に並ぶ	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/パスの区間.rs	各パスの区間が期待するid集合と一致する	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/パスの区間.rs	同じ個体が複数の距離区分の区間へ現れる	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/パスの区間.rs	段の個体数は全個体を数える	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/パスの区間.rs	距離区分別の可視数と距離区分の和集合の可視数を別々に数える	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体.rs	全距離区分の外の群は距離区分別の可視数が0になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体.rs	正射影の側面より外の個体は距離区分へ入らない	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体.rs	正射影の遠平面より遠い個体は距離区分へ入らない	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体.rs	正射影の近平面より手前の個体は距離区分へ入らない	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の半径.rs	半径が側面へ届く個体は距離区分へ入る	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の半径.rs	半径が側面へ届かない個体は距離区分へ入らない	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の半径.rs	非等方な正射影でも半径は軸によらず効く	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の退化.rs	定数が非有限な距離区分は全個体を含む	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の退化.rs	除算が非有限になる距離区分は全個体を含む	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の退化.rs	中心の算出が非有限になる距離区分は全個体を含む	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/光空間直方体の退化.rs	軸が線形従属な距離区分は全個体を含む	残す_公開		
+blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	境界球が平面へ接する個体は描く側へ倒す	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	平面へ届かない個体だけを棄却する	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透視投影ではカメラ後方の個体を棄却する	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透視投影では前方の個体を可視にする	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透視投影では遠クリップより遠い個体を棄却する	移す_法則		
+blitz_engine	crates/blitz_engine/src/可視判定tests/群の包囲領域の退化.rs	群の包囲領域がオーバーフローしても距離区分マスクは落ちない	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差は連鎖して隣まで伝播する	移す_法則	隣接差を緩和する(pub(super))	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差が1以下の並びは変わらない	移す_法則	隣接差を緩和する(pub(super))	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	常駐しない隣接は制約にならない	移す_法則	隣接差を緩和する(pub(super))	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	縦横の両方向へ伝播する	移す_法則	隣接差を緩和する(pub(super))	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	同じ入力から同じ結果を得る	移す_決定性	隣接差を緩和する(pub(super))	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	初回は基準距離の床関数で段が決まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	距離が基準距離ちょうどなら初回は1段粗い側になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	ヒステリシス帯の内側では前回の段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	粗い側の境界ちょうどでは段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	細かい側の境界ちょうどでは段を保つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	帯を越えると粗い側へ進み戻ると細かい側へ戻る	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/selection.rs	選択は緩和を通して隣接差を1以下にする	移す_法則		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/selection.rs	常駐しない隣接は緩和の制約に数えない	残す_公開		
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/selection.rs	受け皿は座標の辞書順に並ぶ	残す_公開		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	混ぜない式は光のにじみを足して露出を掛けトーンカーブで収める	移す_契約		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が0の画素は光のにじみと露出に依らず背景の色を出す	移す_法則		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が1の画素は混ぜない式と同じ値を出す	移す_法則		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が間の画素は割り戻して圧縮した色と背景を覆いの割合で結ぶ	移す_法則		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	トーンカーブは無限大と有限の最大値を1へ収め1の前後で連続する	移す_法則	calcトーンカーブで収めた成分(pub(super))	
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	露出が溢れる画素は非数を出さず1へ収める	残す_公開		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	極小の覆いの割合で割り戻しが溢れる画素と露出0の画素は非数を出さず背景の色に近い値を出す	残す_公開		
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	露出と表示の線形色は値域の外を受け付けない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	寄与率が零なら履歴がそのまま残る	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	寄与率が一なら今のフレームがそのまま出る	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	中間の寄与率は成分ごとの内分点になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	寄与率を上げるほど今のフレームへ寄る	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	寄与率は値域の外を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/ブレンドtests.rs	履歴の寄与率は今のフレームの寄与率の余りである	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/値オブジェクトtests.rs	画素を単位とするずらしは半画素の外を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/値オブジェクトtests.rs	画素数が零なら正規化装置座標へ写せない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/値オブジェクトtests.rs	画面上の位置は非有限を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/値オブジェクトtests.rs	画面の縁は内側とみなす	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/値オブジェクトtests.rs	エラーは項目と値を表示に含める	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	この場面では二つの合成順が別の色を出す	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	履歴を採るときは収めてから混ぜる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	採るときの結果は収めと輝度の重みの両方を通っている	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	捨てるときは今のフレームの色がそのまま出る	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	採ると捨てるで結果が変わる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/再構成tests.rs	範囲の内側の履歴では収めが結果を変えない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	平行投影の長さは縦の長さと相対許容と遠クリップから決まる	移す_契約		
+blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	平行投影の許容は今の奥行きに依らない	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	透視投影の許容は相対許容と同じ判定をする	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/出現領域の許容tests.rs	縦の長さが小さいとき半精度の丸めを覆うのは遠クリップの項である	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	二つの位置から作った値を今の位置へ足すと前の位置へ戻る	移す_往復		
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	成分の符号は前のフレームへ向かう向きである	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	動いていない値は位置を動かさない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	非有限の成分を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/動きベクトルtests.rs	前のフレームの位置は画面の外へ出られる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	奥行きが揃えば履歴を採る	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	奥行きが大きく食い違えば出現領域とする	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	許容の境界の内と外で判定が変わる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	同じ食い違いでも奥行きが遠いほど許される	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	画面の外は奥行きによらず捨てる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	奥行きは正でない値と非有限を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/履歴の採否tests.rs	相対許容は値域の外を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	同じ添字からは同じ値が出る	移す_決定性		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	フレーム番号は列の長さで折り返す	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	三十二ビットを超える番号でも列の長さで折り返す	残す_受入・反証		注釈が「反証:」で、添字が番号を32ビットで受けると長時間の実行が失敗する欠陥を反証すると書く
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	列の全要素が半画素の内側にある	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	列の要素は互いに異なる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	列の重心は画素の中心の近くにある	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	列の先頭は基数ごとの一番目の値である	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	列の長さを超えた添字を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/画素内ずらしの列tests.rs	画素の単位から正規化装置座標へ写せる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	範囲は近傍の成分ごとの最小と最大である	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	範囲より上の履歴は上端まで落ちる	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	範囲より下の履歴は下端まで上がる	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	範囲の内側の履歴は動かない	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	外にある成分だけが動く	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	近傍が空なら失敗する	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	一色だけの近傍は履歴をその色へ落とす	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/範囲に収めるtests.rs	線形色は非有限と負を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	色の側は覆いの割合を持たない再構成と同じ値を返す	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	履歴を捨てる画素は今のフレームの色と覆いの割合をそのまま返す	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	全部が覆われた近傍では履歴の覆いの割合によらず結果の覆いの割合が1ちょうどになる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	覆いの割合は近傍の範囲で収めてから色と同じ重みで混ぜる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	今のフレームと履歴の輝度が違う画素では覆いの割合を寄与率でなく輝度で決めた重みで混ぜる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	混ぜた色を混ぜた覆いの割合で割り戻すと混ぜる前の二つの色の間に入る	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/覆いの割合の再構成tests.rs	覆いの割合は0から1の外と非数を受け付けない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	明るい履歴は結果を引っ張らない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	明るい今のフレームも結果を引っ張らない	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	輝度が等しければ指数移動平均と一致する	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	両端の寄与率では片方がそのまま残る	移す_法則		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	相対輝度は緑に最も大きな重みを載せる	残す_公開		
+blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	相対輝度は非有限と負を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	ビンの本数と幅が制定した範囲を過不足なく覆う	移す_法則	範囲の上端の対数輝度(cfg(test)の私有定数)・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(pub(super))	
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	線形の境界値は区間の下端の対数輝度と対応する	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	整数の段に当たる境界は2の整数乗そのものである	移す_契約		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	境界ちょうどの輝度は明るい側のビンへ入る	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	範囲の外の輝度は捨てずに端のビンへ張り付く	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	ビンの添字は範囲の外を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	代表する対数輝度は区間の中央である	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	相対輝度は成分ごとに定めた重みを掛ける	消した_私有	calc相対輝度と赤の重み・緑の重み・青の重み(いずれもpub(super))	私有の calc相対輝度 と私有の重みの定数を直接読み、関数が定数どおりに掛けるかだけを確かめる。外から見た結果は同じファイルの「境界をまたぐ画素の対は別のビンへ入る」と公開の画素の区分を判定するが確かめる
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	境界をまたぐ画素の対は別のビンへ入る	移す_契約	calc相対輝度(pub(super))	
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	積の丸めを省くと答えが変わる画素は境界の上側のビンへ入る	移す_契約	calc相対輝度(pub(super))	
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	零以下と非有限は別枠へ数える	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	集計は3つの枠へ画素を振り分ける	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	画素の列と相対輝度の列は同じヒストグラムを作る	移す_法則	calc相対輝度(pub(super))	
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限は下限が上限を上回る組を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限は非有限の端を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限の既定値は現行の時刻別固定補正を帯へ含む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限は帯の外の段を端へ収める	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	目標中間灰は0以下と非有限を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	適応速度は0以下と非有限を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	画素の割合は値域の外を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	画素件数は16ビットを超える件数も実数へ正確に写す	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	露出方式は自動の選択肢だけが芸術的バイアスを持つ	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	ビンの本数は8ビットの添字に収まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/探針の画素tests.rs	探り色は半精度で正確に表せる	残す_受入・反証		設計正本 _doc/設計/放射輝度問い合わせ階層.md(「境界をまたぐRGBの対は背景へ流して実機で見る」)がこのファイルのパスを名指して性質の固定を委ねている
+blitz_engine	crates/blitz_engine/src/自動露出/探針の画素tests.rs	探り色は境界ちょうどに落ちて上側のビンへ入る	残す_受入・反証	calc相対輝度(pub(super))	設計正本 _doc/設計/放射輝度問い合わせ階層.md(「境界をまたぐRGBの対は背景へ流して実機で見る」)がこのファイルのパスを名指して性質の固定を委ねている
+blitz_engine	crates/blitz_engine/src/自動露出/探針の画素tests.rs	積の丸めを省くと探り色は1つ下のビンへ入る	残す_受入・反証		設計正本 _doc/設計/放射輝度問い合わせ階層.md(「境界をまたぐRGBの対は背景へ流して実機で見る」)がこのファイルのパスを名指して性質の固定を委ねている
+blitz_engine	crates/blitz_engine/src/自動露出/時間再構成との輝度の一致tests.rs	二つの層の相対輝度は完全に一致する	残す_受入・反証	自動露出の calc相対輝度(pub(super))	設計正本 _doc/設計/時間再構成.md がこのファイルのパスを名指して2つの層の相対輝度の一致の固定を委ねている
+blitz_engine	crates/blitz_engine/src/自動露出/時間再構成との輝度の一致tests.rs	相対輝度は色によって変わる	残す_受入・反証		設計正本 _doc/設計/時間再構成.md がこのファイルのパスを名指して2つの層の相対輝度の一致の固定を委ねている
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	未初期化からは補間せず目標をそのまま初期値にする	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	明るい側へは補正段を上げる速さで近づき目標を跨がない	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	暗い側へは補正段を下げる速さで近づき目標を跨がない	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	補正段を下げる向きと上げる向きで速さを使い分ける	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	同じ固定刻みの列からは同じ系列が出る	移す_決定性		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	系列は上下限の帯を出ない	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/時間適応tests.rs	経過秒が負や非有限なら型付きの失敗になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/最終補正段tests.rs	未初期化のあいだは芸術的バイアスだけになる	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/最終補正段tests.rs	追従中は芸術的バイアスへ自動補正段を足す	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/最終補正段tests.rs	時刻別固定の選択肢は自動補正を1段も足さない	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	単一のビンに全画素が入るとそのビンの代表値から補正段が決まる	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	少数の極端に明るい画素は切り詰めた平均を支配しない	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	少数の黒潰れした画素は切り詰めた平均を支配しない	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	目標補正段は上下限へ収まる	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	暗い画面では上限へ張り付き明るい画面では下限へ張り付く	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/目標補正段の導出tests.rs	ビンに画素が1つも無ければ型付きの失敗になる	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/覆いの割合tests.rs	覆いの割合が0の画素はどの枠にも数えない	移す_契約		
+blitz_engine	crates/blitz_engine/src/自動露出/覆いの割合tests.rs	覆いの割合が非数の画素は数えない	移す_契約		
+blitz_engine	crates/blitz_engine/src/自動露出/覆いの割合tests.rs	覆いのある画素は覆いの割合を持たない画素と同じ枠へ数える	移す_契約		
+blitz_engine	crates/blitz_engine/src/自動露出/覆いの割合tests.rs	覆いの割合が0の画素を混ぜても覆いのある画素だけの集計と同じになる	移す_契約		
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	対数輝度と正の相対輝度は非有限を拒む	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	正の相対輝度は0以下を拒み対数輝度は負を受ける	残す_公開		
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	正の相対輝度から採る対数輝度は2の対数である	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	写すための補正段は写す先が明るいほど正になる	移す_法則		
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	最初のビンが代表する対数輝度は範囲の下端に幅の半分を足した値である	消した_私有	histogram_scale の 最初のビンが代表する対数輝度・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(いずれもpub(super))	私有の定数どうしが今の式のとおりかだけを確かめる
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の平均が代表する対数輝度は整数の添字ではビンの代表値と一致する	消した_私有	histogram_scale::添字の平均が代表する対数輝度(pub(super))	私有の関数を直接呼び、公開の代表する対数輝度と一致するかだけを確かめる。外から見た結果は目標補正段の導出testsの単一ビンのテストが確かめる
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の重み付き総和は足す順に依らず同じ整数になる	移す_法則	添字の重み付き総和::足す(pub(super))	
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の重み付き総和は32ビット2語との往復で値を保つ	移す_往復		

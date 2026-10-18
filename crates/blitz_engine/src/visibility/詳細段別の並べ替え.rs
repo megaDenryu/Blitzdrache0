@@ -15,9 +15,6 @@
 
 #[path = "詳細段別の並べ替え/tally.rs"]
 mod tally;
-#[cfg(test)]
-#[path = "詳細段別の並べ替え/書き出しtests.rs"]
-mod 書き出しtests;
 
 use blitz_render::段別描画範囲;
 
