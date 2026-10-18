@@ -36,8 +36,10 @@ mod 任意姿勢の直方体def;
 mod 任意姿勢の直方体の倍精度の幾何def;
 #[path = "shape/任意姿勢の直方体の外接する箱.rs"]
 mod 任意姿勢の直方体の外接する箱;
-#[path = "shape/全方向へ広げた箱の計算errordef.rs"]
-mod 全方向へ広げた箱の計算errordef;
+#[path = "shape/全方向へ広げる長さdef.rs"]
+mod 全方向へ広げる長さdef;
+#[path = "shape/全方向へ広げる長さの生成errordef.rs"]
+mod 全方向へ広げる長さの生成errordef;
 #[path = "shape/動く任意姿勢の直方体def.rs"]
 mod 動く任意姿勢の直方体def;
 #[path = "shape/外向きに丸めて狭める.rs"]
@@ -94,7 +96,8 @@ pub use 三角形の面の向きdef::三角形の面の向き;
 pub use 三角形の頂点の番号def::三角形の頂点の番号;
 pub use 任意姿勢の直方体def::任意姿勢の直方体;
 pub use 任意姿勢の直方体の倍精度の幾何def::任意姿勢の直方体の倍精度の幾何;
-pub use 全方向へ広げた箱の計算errordef::全方向へ広げた箱の計算Error;
+pub use 全方向へ広げる長さdef::全方向へ広げる長さ;
+pub use 全方向へ広げる長さの生成errordef::全方向へ広げる長さの生成Error;
 pub use 動く任意姿勢の直方体def::動く任意姿勢の直方体;
 pub use 大域の軸平行の直方体def::大域の軸平行の直方体;
 pub use 局所座標の軸平行の直方体def::局所座標の軸平行の直方体;
