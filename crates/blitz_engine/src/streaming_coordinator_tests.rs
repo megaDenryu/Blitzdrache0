@@ -4,8 +4,8 @@
 #[path = "streaming_coordinator_tests/静的物理形状tests.rs"]
 mod 静的物理形状tests;
 
-use crate::streaming_coordinator_fixture::{準備完了を待つ, 起動する, 進める};
-use crate::ストリーミングのチャンク世界test準備::{世界を作る, 後始末する};
+use crate::テストツール::ストリーミング調停の動かし方test準備::{準備完了を待つ, 起動する, 進める};
+use crate::テストツール::ストリーミングのチャンク世界test準備::{世界を作る, 後始末する};
 use crate::{ストリーミングメモリ量, チャンク座標, 予算判定};
 
 #[test]

@@ -9,7 +9,7 @@ use blitz_render::地形詳細段;
 
 use crate::チャンク座標;
 
-pub(super) fn 隣接差を緩和する(選択: &mut [(チャンク座標, 地形詳細段)]) {
+pub(crate) fn 隣接差を緩和する(選択: &mut [(チャンク座標, 地形詳細段)]) {
     let 位置表: HashMap<チャンク座標, usize> = 選択.iter().enumerate().map(|(添字, (座標, _))| (*座標, 添字)).collect();
     loop {
         let mut 変化した = false;

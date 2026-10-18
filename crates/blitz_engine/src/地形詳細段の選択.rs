@@ -10,14 +10,11 @@ mod error;
 #[path = "地形詳細段の選択/hysteresis.rs"]
 mod hysteresis;
 #[path = "地形詳細段の選択/relaxation.rs"]
-mod relaxation;
+pub(crate) mod relaxation;
 #[path = "地形詳細段の選択/selector.rs"]
 mod selector;
 #[path = "地形詳細段の選択/地形詳細段の選択設定.rs"]
 mod 地形詳細段の選択設定;
-#[cfg(test)]
-#[path = "地形詳細段の選択/緩和tests.rs"]
-mod 緩和tests;
 
 pub use error::地形LOD選択の生成Error;
 pub use selector::地形LOD選択器;

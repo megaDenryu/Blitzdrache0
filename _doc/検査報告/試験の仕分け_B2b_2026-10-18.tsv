@@ -92,13 +92,13 @@ blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	一日内時刻�
 blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	負の世界時刻も数学的な剰余で循環する	移す_法則			crates/blitz_engine/src/テストツール/法則/世界時刻の一日内時刻への還元.rs
 blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	周期の整数倍だけ前の時刻は正のゼロになる	残す_公開			
 blitz_engine	crates/blitz_engine/src/time/世界時刻tests.rs	位相は0以上1未満に収まる	移す_法則			crates/blitz_engine/src/テストツール/法則/世界時刻の一日内時刻への還元.rs
-blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	帯の下限はその帯へ入り上限は次の帯へ入る	移す_境界待ち	帯番号・帯の幅・帯の数(いずれも私有)	帯番号・帯の幅・帯の数(いずれも私有)を通す	
-blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	最後の帯は上限を持たない	移す_境界待ち	帯番号・帯の幅・帯の数(いずれも私有)	帯番号・帯の幅・帯の数(いずれも私有)を通す	
+blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	帯の下限はその帯へ入り上限は次の帯へ入る	移す_法則			crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs
+blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	最後の帯は上限を持たない	移す_法則			crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs
 blitz_engine	crates/blitz_engine/src/visibility/キャスター距離分布def/距離区分tests.rs	距離区分別と和集合を別々に数える	残す_公開			
-blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	シーンだけ可視なら立つのはシーンのビットだけである	移す_境界待ち	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か。本番の選別が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	距離区分ごとのビットがその距離区分のパスの添字と一致する	移す_境界待ち	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か。本番の選別が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	全距離区分とシーンが可視なら全パスのビットが立つ	移す_境界待ち	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か。本番の選別が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	どのパスにも可視でなければビット列は0である	移す_境界待ち	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か	可視パス集合(pub(super))の from判定・パス別ビット列・いずれかの距離区分に可視か。本番の選別が呼ぶ。宣言の候補	
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	シーンだけ可視なら立つのはシーンのビットだけである	移す_契約			crates/blitz_engine/src/テストツール/契約/可視パス集合のビット割り当て.rs
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	距離区分ごとのビットがその距離区分のパスの添字と一致する	移す_契約			crates/blitz_engine/src/テストツール/契約/可視パス集合のビット割り当て.rs
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	全距離区分とシーンが可視なら全パスのビットが立つ	移す_契約			crates/blitz_engine/src/テストツール/契約/可視パス集合のビット割り当て.rs
+blitz_engine	crates/blitz_engine/src/visibility/可視パス集合def/パス別のビット列tests.rs	どのパスにも可視でなければビット列は0である	移す_契約			crates/blitz_engine/src/テストツール/契約/可視パス集合のビット割り当て.rs
 blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	書き出したid列がパス正典順の区間と区間内の段順に並ぶ	残す_受入・反証	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	設計正本が中身を文で書く(空と時間帯と遠距離シャドウ.md 105行)	
 blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	段別描画範囲の開始と描画数が手で数えた値と一致する	残す_受入・反証	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	設計正本が中身を文で書く(植生インスタンスと物量計測.md 70行)	
 blitz_engine	crates/blitz_engine/src/visibility/詳細段別の並べ替え/書き出しtests.rs	パス別可視数が手で数えた値と一致する	消した_私有	段別並べ替え(pub(super))の 群を始める・個体を積む・書き出す・パス別可視数	私有の段別並べ替えへ個体を直接積み、書き出したID列・段別描画範囲・パス別可視数という中間の並びを手で数えた値で固定する。外から見た並びは可視判定tests/パスの区間の「パス別の区間が正典順に並ぶ」と「各パスの区間が期待するid集合と一致する」と「距離区分別の可視数と距離区分の和集合の可視数を別々に数える」が公開の選別係を通して確かめる	
@@ -153,11 +153,11 @@ blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透
 blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透視投影では前方の個体を可視にする	移す_法則			crates/blitz_engine/src/テストツール/法則/視錐台の平面との境界.rs
 blitz_engine	crates/blitz_engine/src/可視判定tests/平面との境界.rs	透視投影では遠クリップより遠い個体を棄却する	移す_法則			crates/blitz_engine/src/テストツール/法則/視錐台の平面との境界.rs
 blitz_engine	crates/blitz_engine/src/可視判定tests/群の包囲領域の退化.rs	群の包囲領域がオーバーフローしても距離区分マスクは落ちない	残す_公開			
-blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差は連鎖して隣まで伝播する	移す_境界待ち	隣接差を緩和する(pub(super))	隣接差を緩和する(pub(super))を通す。本番の選択器が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差が1以下の並びは変わらない	移す_境界待ち	隣接差を緩和する(pub(super))	隣接差を緩和する(pub(super))を通す。本番の選択器が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	常駐しない隣接は制約にならない	移す_境界待ち	隣接差を緩和する(pub(super))	隣接差を緩和する(pub(super))を通す。本番の選択器が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	縦横の両方向へ伝播する	移す_境界待ち	隣接差を緩和する(pub(super))	隣接差を緩和する(pub(super))を通す。本番の選択器が呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	同じ入力から同じ結果を得る	移す_境界待ち	隣接差を緩和する(pub(super))	隣接差を緩和する(pub(super))を通す。本番の選択器が呼ぶ。宣言の候補	
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差は連鎖して隣まで伝播する	移す_法則			crates/blitz_engine/src/テストツール/法則/地形詳細段の隣接差の緩和.rs
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	段差が1以下の並びは変わらない	移す_法則			crates/blitz_engine/src/テストツール/法則/地形詳細段の隣接差の緩和.rs
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	常駐しない隣接は制約にならない	移す_法則			crates/blitz_engine/src/テストツール/法則/地形詳細段の隣接差の緩和.rs
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	縦横の両方向へ伝播する	移す_法則			crates/blitz_engine/src/テストツール/法則/地形詳細段の隣接差の緩和.rs
+blitz_engine	crates/blitz_engine/src/地形詳細段の選択/緩和tests.rs	同じ入力から同じ結果を得る	移す_法則			crates/blitz_engine/src/テストツール/法則/地形詳細段の隣接差の緩和.rs
 blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	初回は基準距離の床関数で段が決まる	残す_公開			
 blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	距離が基準距離ちょうどなら初回は1段粗い側になる	残す_公開			
 blitz_engine	crates/blitz_engine/src/地形詳細段の選択tests/distance.rs	ヒステリシス帯の内側では前回の段を保つ	残す_公開			
@@ -171,7 +171,7 @@ blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が0の画素は光のにじみと露出に依らず背景の色を出す	移す_法則			crates/blitz_engine/src/テストツール/法則/背景の色と混ぜる圧縮.rs
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が1の画素は混ぜない式と同じ値を出す	移す_法則			crates/blitz_engine/src/テストツール/法則/背景の色と混ぜる圧縮.rs
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	覆いの割合が間の画素は割り戻して圧縮した色と背景を覆いの割合で結ぶ	移す_法則			crates/blitz_engine/src/テストツール/法則/背景の色と混ぜる圧縮.rs
-blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	トーンカーブは無限大と有限の最大値を1へ収め1の前後で連続する	移す_境界待ち	calcトーンカーブで収めた成分(pub(super))	calcトーンカーブで収めた成分(pub(super))を通す	
+blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	トーンカーブは無限大と有限の最大値を1へ収め1の前後で連続する	移す_法則			crates/blitz_engine/src/テストツール/法則/明るさの圧縮のトーンカーブ.rs
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	露出が溢れる画素は非数を出さず1へ収める	残す_公開			
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	極小の覆いの割合で割り戻しが溢れる画素と露出0の画素は非数を出さず背景の色に近い値を出す	残す_公開			
 blitz_engine	crates/blitz_engine/src/明るさの圧縮/画素の圧縮tests.rs	露出と表示の線形色は値域の外を受け付けない	残す_公開			
@@ -238,7 +238,7 @@ blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.
 blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	両端の寄与率では片方がそのまま残る	移す_法則			crates/blitz_engine/src/テストツール/法則/輝度の重み付け.rs
 blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	相対輝度は緑に最も大きな重みを載せる	残す_公開			
 blitz_engine	crates/blitz_engine/src/時間再構成/輝度の重み付けtests.rs	相対輝度は非有限と負を拒む	残す_公開			
-blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	ビンの本数と幅が制定した範囲を過不足なく覆う	移す_境界待ち	範囲の上端の対数輝度(cfg(test)の私有定数)・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(pub(super))	範囲の上端の対数輝度(cfg(test)の私有定数)・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(pub(super))を通す	
+blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	ビンの本数と幅が制定した範囲を過不足なく覆う	消した_私有	範囲の上端の対数輝度(cfg(test)の私有定数)・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(pub(super))	N の決定 (c)。定数どうしの整合を見ているだけで、範囲の上端の定数もこの検査のためだけにあった	
 blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	線形の境界値は区間の下端の対数輝度と対応する	移す_法則			crates/blitz_engine/src/テストツール/法則/ヒストグラムの目盛り.rs
 blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	整数の段に当たる境界は2の整数乗そのものである	移す_契約			crates/blitz_engine/src/テストツール/契約/ヒストグラムの目盛りの整数段.rs
 blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	境界ちょうどの輝度は明るい側のビンへ入る	移す_法則			crates/blitz_engine/src/テストツール/法則/ヒストグラムの目盛り.rs
@@ -246,11 +246,11 @@ blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	範�
 blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	ビンの添字は範囲の外を拒む	残す_公開			
 blitz_engine	crates/blitz_engine/src/自動露出/histogram_scale_tests.rs	代表する対数輝度は区間の中央である	残す_公開			
 blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	相対輝度は成分ごとに定めた重みを掛ける	消した_私有	calc相対輝度と赤の重み・緑の重み・青の重み(いずれもpub(super))	私有の calc相対輝度 と私有の重みの定数を直接読み、関数が定数どおりに掛けるかだけを確かめる。外から見た結果は同じファイルの「境界をまたぐ画素の対は別のビンへ入る」と公開の画素の区分を判定するが確かめる	
-blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	境界をまたぐ画素の対は別のビンへ入る	移す_境界待ち	calc相対輝度(pub(super))	calc相対輝度(pub(super))を通す。本番のヒストグラムが呼ぶ。宣言の候補	
-blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	積の丸めを省くと答えが変わる画素は境界の上側のビンへ入る	移す_境界待ち	calc相対輝度(pub(super))	calc相対輝度(pub(super))を通す。本番のヒストグラムが呼ぶ。宣言の候補	
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	境界をまたぐ画素の対は別のビンへ入る	移す_法則			crates/blitz_engine/src/テストツール/法則/自動露出の集計.rs
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	積の丸めを省くと答えが変わる画素は境界の上側のビンへ入る	移す_法則			crates/blitz_engine/src/テストツール/法則/自動露出の集計.rs
 blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	零以下と非有限は別枠へ数える	残す_公開			
 blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	集計は3つの枠へ画素を振り分ける	残す_公開			
-blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	画素の列と相対輝度の列は同じヒストグラムを作る	移す_境界待ち	calc相対輝度(pub(super))	calc相対輝度(pub(super))を通す。本番のヒストグラムが呼ぶ。宣言の候補	
+blitz_engine	crates/blitz_engine/src/自動露出/ヒストグラムtests.rs	画素の列と相対輝度の列は同じヒストグラムを作る	移す_法則			crates/blitz_engine/src/テストツール/法則/自動露出の集計.rs
 blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限は下限が上限を上回る組を拒む	残す_公開			
 blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限は非有限の端を拒む	残す_公開			
 blitz_engine	crates/blitz_engine/src/自動露出/値オブジェクトtests.rs	上下限の既定値は現行の時刻別固定補正を帯へ含む	残す_公開			
@@ -292,5 +292,5 @@ blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	正の相
 blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	写すための補正段は写す先が明るいほど正になる	移す_法則			crates/blitz_engine/src/テストツール/法則/露出の量.rs
 blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	最初のビンが代表する対数輝度は範囲の下端に幅の半分を足した値である	消した_私有	histogram_scale の 最初のビンが代表する対数輝度・範囲の下端の対数輝度・ビンが覆う対数輝度の幅(いずれもpub(super))	私有の定数どうしが今の式のとおりかだけを確かめる	
 blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の平均が代表する対数輝度は整数の添字ではビンの代表値と一致する	消した_私有	histogram_scale::添字の平均が代表する対数輝度(pub(super))	私有の関数を直接呼び、公開の代表する対数輝度と一致するかだけを確かめる。外から見た結果は目標補正段の導出testsの単一ビンのテストが確かめる	
-blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の重み付き総和は足す順に依らず同じ整数になる	移す_境界待ち	添字の重み付き総和::足す(pub(super))	添字の重み付き総和::足す(pub(super))を通す。本番の集計が呼ぶ。宣言の候補	
+blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の重み付き総和は足す順に依らず同じ整数になる	移す_法則			crates/blitz_engine/src/テストツール/法則/自動露出の集計.rs
 blitz_engine	crates/blitz_engine/src/自動露出/露出の量tests.rs	添字の重み付き総和は32ビット2語との往復で値を保つ	移す_往復			crates/blitz_engine/src/テストツール/往復/添字の重み付き総和.rs

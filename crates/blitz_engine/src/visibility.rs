@@ -27,7 +27,7 @@ mod 光空間区間def;
 #[path = "visibility/包囲領域の変換.rs"]
 mod 包囲領域の変換;
 #[path = "visibility/可視パス集合def.rs"]
-mod 可視パス集合def;
+pub(crate) mod 可視パス集合def;
 #[path = "visibility/可視判定と詳細段の選択.rs"]
 mod 可視判定と詳細段の選択;
 #[path = "visibility/影の視距離def.rs"]

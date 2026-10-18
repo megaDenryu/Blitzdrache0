@@ -2,19 +2,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use super::histogram_scale::{ビンが覆う対数輝度の幅, 範囲の上端の対数輝度, 範囲の下端の対数輝度};
-use super::{calcビンの添字, ビンの添字, ビン数, 全ビンの添字, 最後のビンの添字};
+use super::histogram_scale::ビンが覆う対数輝度の幅;
+use super::{calcビンの添字, ビンの添字, 最後のビンの添字};
 use crate::テストツール::自動露出test準備::正の輝度;
-
-#[test]
-fn ビンの本数と幅が制定した範囲を過不足なく覆う() {
-    assert_eq!(usize::from(最後のビンの添字) + 1, ビン数);
-    assert_eq!(全ビンの添字().count(), ビン数);
-    let 最後の区間の上端 = ビンの添字::try_new(最後のビンの添字).unwrap().区間の下端の対数輝度().値() + ビンが覆う対数輝度の幅;
-    assert_eq!(最後の区間の上端, 範囲の上端の対数輝度);
-    assert_eq!(ビンの添字::try_new(0).unwrap().区間の下端の対数輝度().値(), 範囲の下端の対数輝度);
-    const { assert!(ビンが覆う対数輝度の幅 <= 0.25) };
-}
 
 #[test]
 fn 範囲の外の輝度は捨てずに端のビンへ張り付く() {

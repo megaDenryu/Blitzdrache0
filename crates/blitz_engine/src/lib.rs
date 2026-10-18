@@ -10,17 +10,12 @@ mod lighting;
 pub mod sky;
 mod streaming;
 #[cfg(test)]
-mod streaming_coordinator_fixture;
-#[cfg(test)]
 mod streaming_coordinator_tests;
 pub mod time;
 mod visibility;
 #[cfg(test)]
 #[path = "ストリーミングtests.rs"]
 mod ストリーミングtests;
-#[cfg(test)]
-#[path = "ストリーミングのチャンク世界test準備.rs"]
-mod ストリーミングのチャンク世界test準備;
 #[cfg(test)]
 #[path = "ストリーミングのリセットtests.rs"]
 mod ストリーミングのリセットtests;
