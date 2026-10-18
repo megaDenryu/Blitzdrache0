@@ -8,7 +8,6 @@ use blitz_render::ウィンドウ寸法;
 use super::super::super::提示画像の画素の判定::画素を読める提示画像;
 use crate::シーンビューdef::シーンを描いた報告;
 
-
 /// UIを重ねた提示画像とは、読み戻した提示画像と、同じ描画のUIがその上に描いた範囲の組のことである。提示画像と範囲を借りて指す参照を持つため、`M不変Data` を付けない。
 #[derive(Clone, Copy)]
 struct UIを重ねた提示画像<'画像> {

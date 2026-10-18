@@ -29,7 +29,6 @@ mod 開いているシーンビューの様子def;
 #[path = "フレームの観測def/開いているシーンビューの様子listdef.rs"]
 mod 開いているシーンビューの様子listdef;
 
-
 pub(crate) use シーンビューのカメラの様子def::シーンビューのカメラの様子;
 pub(crate) use シーンビューの配線の観測def::{シーンビューの配線の観測, 記録した絵の入力の世界の境界箱};
 pub(crate) use パス別gpu時間の観測def::{パス別gpu時間の観測, 諦めたフレームの数};

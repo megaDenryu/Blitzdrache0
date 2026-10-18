@@ -122,4 +122,3 @@ impl 通しの自動テスト {
         self.食い違い.get_or_insert(食い違い);
     }
 }
-

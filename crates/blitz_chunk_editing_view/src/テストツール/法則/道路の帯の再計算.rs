@@ -4,11 +4,11 @@ use blitz_chunk_editing_core::道路::{チャンクの道路, 道路Command, 道
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 編集中のチャンク};
 use blitz_editor_core::編集できるファイル;
 
-use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り};
-use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
-use blitz_math::メートル;
-use crate::道路の編集::{道路の編集, 道路点の指定};
 use crate::道路の編集::編集中のチャンクの道路;
+use crate::道路の編集::{道路の編集, 道路点の指定};
+use blitz_chunk_editing_core::道路の形の計算::道路の制御点;
+use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り};
+use blitz_math::メートル;
 
 // 東西に引いた道路と南北に引いた道路の2本を足したファイル。
 fn 二本の道路を足したファイル() -> 世界のファイル {
