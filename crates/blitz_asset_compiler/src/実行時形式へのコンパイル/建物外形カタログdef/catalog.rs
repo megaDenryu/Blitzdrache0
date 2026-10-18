@@ -2,6 +2,7 @@
 
 use serde::Serialize;
 
+use super::建物の入口方向def::建物の入口方向;
 use super::建物定義の識別子::建物定義ID;
 
 pub const 現在の形式版: u32 = 1;
@@ -17,12 +18,6 @@ pub struct ベイ構造 {
     pub 横: u32,
     pub 奥: u32,
     pub 階: u32,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
-pub struct 建物の入口方向 {
-    pub x: f32,
-    pub z: f32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]

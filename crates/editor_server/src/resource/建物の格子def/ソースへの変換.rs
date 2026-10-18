@@ -22,10 +22,7 @@ impl 建物の格子 {
             形式版: self.形式版,
             建物定義ID: blitz_asset_compiler::建物定義ID::try_new(self.建物定義ID.文字列())?,
             表示名: self.表示名.clone(),
-            入口のローカル方向: 建物の入口方向ソース {
-                x: self.入口のローカル方向.x,
-                z: self.入口のローカル方向.z,
-            },
+            入口のローカル方向: 建物の入口方向ソース::try_new(self.入口のローカル方向.x, self.入口のローカル方向.z).map_err(|原因| 原因.to_string())?,
             格子: 升目の複体ソース {
                 根の升目: self.格子.根の升目.toソース(),
                 升目一覧: self.格子.升目一覧.iter().map(|升目| 升目.toソース()).collect(),

@@ -46,6 +46,8 @@ mod 大域の箱の成分;
 mod 大域の箱の覆い;
 #[path = "shape/大域の軸平行の直方体def.rs"]
 mod 大域の軸平行の直方体def;
+#[path = "shape/全方向へ広げた箱の計算errordef.rs"]
+mod 全方向へ広げた箱の計算errordef;
 #[path = "shape/局所の変位の方向.rs"]
 mod 局所の変位の方向;
 #[path = "shape/局所の変位の求解.rs"]
@@ -96,6 +98,7 @@ pub use 動く任意姿勢の直方体def::動く任意姿勢の直方体;
 pub use 大域の軸平行の直方体def::大域の軸平行の直方体;
 pub use 局所座標の軸平行の直方体def::局所座標の軸平行の直方体;
 pub use 座標の上限::形状の座標の絶対値の上限メートル;
+pub use 全方向へ広げた箱の計算errordef::全方向へ広げた箱の計算Error;
 pub use 形の局所座標の位置def::形の局所座標の位置;
 pub use 形の局所座標の変位def::形の局所座標の変位;
 pub use 形の局所座標の生成errordef::形の局所座標の生成Error;
