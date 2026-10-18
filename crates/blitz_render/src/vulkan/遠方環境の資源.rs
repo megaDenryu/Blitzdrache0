@@ -15,7 +15,7 @@ mod descriptor;
 #[path = "遠方環境の資源/image.rs"]
 pub(in crate::vulkan) mod image;
 #[path = "遠方環境の資源/inputs.rs"]
-mod inputs;
+pub(crate) mod inputs;
 #[path = "遠方環境の資源/pass.rs"]
 pub(crate) mod pass;
 #[path = "遠方環境の資源/probe.rs"]

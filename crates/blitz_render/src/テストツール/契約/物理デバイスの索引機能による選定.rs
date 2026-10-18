@@ -1,0 +1,56 @@
+//! ディスクリプタ索引の機能による選び分けの回帰テスト。索引の機能を欠く候補を飛ばすこと、discreteを優先すること、
+//! 1台も残らないときに候補別の不足を報告することを見る。機材の機能(ブロック圧縮・立方体の配列画像)による
+//! 選び分けは`物理デバイスの機能による選定`が持つ。
+//! 参照: `crate::vulkan::物理デバイスの選定`
+
+#![allow(clippy::unwrap_used)]
+
+use super::物理デバイスの選定test準備::候補;
+use crate::error::{ディスクリプタ索引機能項目, デバイス要件Error};
+use crate::vulkan::ディスクリプタ索引機能::ディスクリプタ索引機能;
+use crate::vulkan::物理デバイスの選定::candidate::選定候補;
+use crate::vulkan::物理デバイスの選定::choose::try_選ぶ;
+
+fn 不足内訳を取り出す(候補一覧: &[選定候補]) -> Vec<(String, Vec<ディスクリプタ索引機能項目>)> {
+    match try_選ぶ(候補一覧) {
+        Ok(添字) => panic!("失敗するはずの候補一覧で添字{添字}が選ばれた"),
+        Err(デバイス要件Error::ディスクリプタ索引機能不足(内訳一覧)) => 内訳一覧.iter().map(|内訳| (内訳.機材名().to_string(), 内訳.不足一覧().to_vec())).collect(),
+        Err(誤り) => panic!("候補別の不足以外のエラーが返った: {誤り}"),
+    }
+}
+
+#[test]
+fn 先頭候補が索引の機能を欠くなら対応する次の候補を選ぶ() {
+    let 候補一覧 = [候補(0, "統合GPU", false, false), 候補(1, "別の統合GPU", false, true)];
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
+}
+
+#[test]
+fn 索引に対応する候補の中でdiscreteを優先する() {
+    let 候補一覧 = [候補(0, "統合GPU", false, true), 候補(1, "discrete GPU", true, true)];
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
+}
+
+/// discreteが索引の機能を欠く機材でも、対応する統合GPUがあるなら起動できなければならない。
+#[test]
+fn discreteが索引の機能を欠くなら対応する非discreteの候補を選ぶ() {
+    let 候補一覧 = [候補(0, "discrete GPU", true, false), 候補(1, "統合GPU", false, true)];
+    assert_eq!(try_選ぶ(&候補一覧).ok(), Some(1));
+}
+
+#[test]
+fn 全候補が索引の機能を欠くと候補別の不足を報告する() {
+    let 欠ける候補 = 選定候補::new(1, "統合GPU".to_string(), false, ディスクリプタ索引機能::new(false, true), true, true);
+    let 候補一覧 = [候補(0, "discrete GPU", true, false), 欠ける候補];
+    let 内訳一覧 = 不足内訳を取り出す(&候補一覧);
+    assert_eq!(内訳一覧.len(), 2);
+    assert_eq!(内訳一覧[0].0, "discrete GPU");
+    assert_eq!(内訳一覧[0].1, ディスクリプタ索引機能項目::全項目.to_vec());
+    assert_eq!(内訳一覧[1].0, "統合GPU");
+    assert_eq!(内訳一覧[1].1, vec![ディスクリプタ索引機能項目::非一様な添字での画像参照]);
+}
+
+#[test]
+fn 基礎要件を満たす候補が無ければ適合物理デバイスなしになる() {
+    assert!(matches!(try_選ぶ(&[]), Err(デバイス要件Error::適合物理デバイスなし)));
+}

@@ -6,9 +6,6 @@
 
 #[path = "material_record/bytes.rs"]
 pub(crate) mod bytes;
-#[cfg(test)]
-#[path = "material_record/材質レコードのレイアウトtests.rs"]
-mod 材質レコードのレイアウトtests;
 
 use ash::vk;
 

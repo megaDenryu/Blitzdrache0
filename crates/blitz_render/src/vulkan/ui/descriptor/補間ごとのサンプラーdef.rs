@@ -80,15 +80,3 @@ fn try_サンプラーを作る(確保係: &GPU資源の確保係<'_>, 拡大: �
         .unnormalized_coordinates(false);
     確保係.try_標本の取り方からサンプラーを確保する(&create_info)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::{並びの位置, 補間の並び};
-
-    #[test]
-    fn 補間の並びの位置と並びの位置を求める関数が一致する() {
-        for (位置, 補間) in 補間の並び.into_iter().enumerate() {
-            assert_eq!(並びの位置(補間), 位置);
-        }
-    }
-}

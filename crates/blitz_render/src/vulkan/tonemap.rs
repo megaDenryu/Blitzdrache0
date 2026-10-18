@@ -9,7 +9,7 @@ mod rebind;
 #[path = "tonemap/明るさの圧縮の即時定数def.rs"]
 pub(crate) mod 明るさの圧縮の即時定数def;
 #[path = "tonemap/空の描き方ごとのパイプラインdef.rs"]
-mod 空の描き方ごとのパイプラインdef;
+pub(crate) mod 空の描き方ごとのパイプラインdef;
 
 pub(crate) use 空の描き方ごとのパイプラインdef::明るさの圧縮の空の描き方ごとのパイプライン;
 

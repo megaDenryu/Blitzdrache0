@@ -54,7 +54,3 @@ impl 部分の書き換えの待ち行列 {
         std::mem::take(&mut self.並び)
     }
 }
-
-#[cfg(test)]
-#[path = "部分の書き換えの待ち行列def/部分の書き換えの待ち行列tests.rs"]
-mod 部分の書き換えの待ち行列tests;

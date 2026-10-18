@@ -14,11 +14,11 @@ mod 深度を読むディスクリプタdef;
 #[path = "重ね描き/重ね描きのパイプラインdef.rs"]
 mod 重ね描きのパイプラインdef;
 #[path = "重ね描き/重ね描きのプッシュ定数def.rs"]
-mod 重ね描きのプッシュ定数def;
+pub(crate) mod 重ね描きのプッシュ定数def;
 #[path = "重ね描き/重ね描きの視点ごとの資源def.rs"]
 mod 重ね描きの視点ごとの資源def;
 #[path = "重ね描き/重ね描きの頂点の並びdef.rs"]
-mod 重ね描きの頂点の並びdef;
+pub(crate) mod 重ね描きの頂点の並びdef;
 
 use ash::vk;
 use blitz_math::大域ワールド位置;

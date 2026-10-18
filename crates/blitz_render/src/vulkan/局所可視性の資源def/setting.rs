@@ -15,10 +15,6 @@ use ash::vk;
 
 use crate::局所可視性補正::{位置を戻す射影の量, 局所可視性の設定};
 
-#[cfg(test)]
-#[path = "setting/即時定数のレイアウトtests.rs"]
-mod 即時定数のレイアウトtests;
-
 /// 押し込む定数のバイト数。単精度12個と符号なし整数4個の並びである。
 pub(crate) const 即時定数バイト数: u32 = 64;
 

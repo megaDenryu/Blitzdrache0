@@ -6,10 +6,6 @@
 //! 別の画像とセマフォを参照したまま描画が成立する。別型にすることで入れ替えをコンパイルエラーにする。
 //! 参照: crates/blitz_render/src/vulkan/sync/フレームスロット添字def.rs がもう一方の添字型を持つ。
 
-#[cfg(test)]
-#[path = "スワップチェーン画像添字def/スワップチェーン画像添字tests.rs"]
-mod スワップチェーン画像添字tests;
-
 #[derive(Clone, Copy)]
 #[repr(transparent)]
 pub(crate) struct スワップチェーン画像添字 {

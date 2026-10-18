@@ -31,7 +31,3 @@ pub(crate) fn toインデックスのバイト列(インデックス一覧: &[u3
     }
     バイト列
 }
-
-#[cfg(test)]
-#[path = "bytes/頂点の並びtests.rs"]
-mod 頂点の並びtests;

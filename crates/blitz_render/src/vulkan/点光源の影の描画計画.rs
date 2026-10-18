@@ -17,10 +17,6 @@ use crate::クラスタ多光源::影響半径;
 use crate::ライティング入力def::局所光源列;
 use crate::点光源の影::{影を持てる灯の上限件数, 影資源添字, 投影の契約};
 
-#[cfg(test)]
-#[path = "点光源の影の描画計画/灯を原点にした発行の位置tests.rs"]
-mod 灯を原点にした発行の位置tests;
-
 /// 影を落とす灯1件ぶんの、面ごとの描画パスが要る値。
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct 影を落とす灯 {

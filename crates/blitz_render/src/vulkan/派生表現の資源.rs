@@ -17,7 +17,7 @@ mod descriptors;
 #[path = "派生表現の資源/images.rs"]
 mod images;
 #[path = "派生表現の資源/inputs.rs"]
-mod inputs;
+pub(crate) mod inputs;
 #[path = "派生表現の資源/pass.rs"]
 pub(crate) mod pass;
 #[path = "派生表現の資源/pipelines.rs"]

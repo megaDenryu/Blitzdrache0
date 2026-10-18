@@ -70,12 +70,8 @@ fn 整数列をリトルエンディアンで並べる(書込先: &mut [u8], 値
     }
 }
 
-fn 実数列をリトルエンディアンで並べる<const 成分数: usize>(書込先: &mut [u8], 値一覧: &[[f32; 成分数]]) {
+pub(crate) fn 実数列をリトルエンディアンで並べる<const 成分数: usize>(書込先: &mut [u8], 値一覧: &[[f32; 成分数]]) {
     for (区画, 値) in 書込先.chunks_exact_mut(size_of::<f32>()).zip(値一覧.iter().flatten()) {
         区画.copy_from_slice(&値.to_le_bytes());
     }
 }
-
-#[cfg(test)]
-#[path = "ホストからの書き込み/検証.rs"]
-mod 検証;

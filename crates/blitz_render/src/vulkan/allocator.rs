@@ -26,7 +26,7 @@ mod メモリ置き場;
 #[path = "allocator/専用メモリの確保.rs"]
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]
-mod 専用メモリ付きバッファdef;
+pub(crate) mod 専用メモリ付きバッファdef;
 #[path = "allocator/巻き戻せる確保の台帳def.rs"]
 mod 巻き戻せる確保の台帳def;
 #[path = "allocator/画像のメモリ.rs"]

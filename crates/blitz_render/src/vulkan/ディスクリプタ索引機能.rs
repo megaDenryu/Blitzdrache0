@@ -9,9 +9,6 @@
 
 #[path = "ディスクリプタ索引機能/query.rs"]
 mod query;
-#[cfg(test)]
-#[path = "ディスクリプタ索引機能/ディスクリプタ索引機能tests.rs"]
-mod ディスクリプタ索引機能tests;
 
 pub(in crate::vulkan) use query::{上限を採取する, 機能を採取する};
 

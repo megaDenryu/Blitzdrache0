@@ -12,7 +12,7 @@ mod distant_skyview;
 #[path = "大気のベイク済み画像の資源/image.rs"]
 pub(in crate::vulkan) mod image;
 #[path = "大気のベイク済み画像の資源/inputs.rs"]
-mod inputs;
+pub(crate) mod inputs;
 #[path = "大気のベイク済み画像の資源/march_descriptor.rs"]
 mod march_descriptor;
 #[path = "大気のベイク済み画像の資源/pass.rs"]

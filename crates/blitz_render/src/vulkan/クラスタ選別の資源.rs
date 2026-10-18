@@ -16,7 +16,7 @@ mod input;
 #[path = "クラスタ選別の資源/pipeline.rs"]
 mod pipeline;
 #[path = "クラスタ選別の資源/ビューの行.rs"]
-mod ビューの行;
+pub(crate) mod ビューの行;
 #[path = "クラスタ選別の資源/映し方ごとのパイプラインdef.rs"]
 mod 映し方ごとのパイプラインdef;
 #[path = "クラスタ選別の資源/視点ごとの束縛def.rs"]

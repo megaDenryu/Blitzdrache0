@@ -7,16 +7,12 @@
 //! 波及させないためである。シャドウの20バイト定数(`シャドウ描画定数`)とも別のままにする。
 //! `材質レコード添字`は世代に拘束されない、束の内側の添字である。
 
-#[cfg(test)]
-#[path = "シーン描画定数/シーン描画定数のレイアウトtests.rs"]
-mod シーン描画定数のレイアウトtests;
-
 use ash::vk;
 
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 
-const バイト長: u32 = 16;
+pub(crate) const バイト長: u32 = 16;
 const 材質レコード添字の開始位置: usize = 12; // 基準原点のxyzが占める12バイトの直後
 
 #[derive(Clone, Copy)]
@@ -30,7 +26,7 @@ impl シーン描画定数 {
         Self { 基準原点, 材質レコード添字 }
     }
 
-    fn バイト列(self) -> [u8; 16] {
+    pub(crate) fn バイト列(self) -> [u8; 16] {
         let mut バイト列 = self.基準原点.バイト列();
         バイト列[材質レコード添字の開始位置..].copy_from_slice(&self.材質レコード添字.to_le_bytes());
         バイト列

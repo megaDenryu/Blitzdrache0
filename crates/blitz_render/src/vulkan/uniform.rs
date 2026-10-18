@@ -26,16 +26,6 @@ pub(crate) mod 空パス定数の書込指示;
 #[path = "uniform/空パス定数内容def.rs"]
 pub(crate) mod 空パス定数内容def;
 
-#[cfg(test)]
-#[path = "uniform/シェーダーの構造体tests.rs"]
-mod シェーダーの構造体tests;
-#[cfg(test)]
-#[path = "uniform/シェーダー定数のレイアウトtests.rs"]
-mod シェーダー定数のレイアウトtests;
-#[cfg(test)]
-#[path = "uniform/空パス定数の書込指示tests.rs"]
-mod 空パス定数の書込指示tests;
-
 use ash::vk;
 
 use crate::error::レンダラーError;

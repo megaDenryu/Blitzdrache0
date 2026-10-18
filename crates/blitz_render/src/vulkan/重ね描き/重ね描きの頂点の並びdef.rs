@@ -10,15 +10,15 @@ use crate::error::重ね描きError;
 use crate::フレーム描画入力def::{重ね描きの線と面, 重ね描きの頂点};
 
 /// 頂点1つのバイト長(位置の32ビット実数3つと色の8ビット4つ)。
-pub(super) const 頂点1つのバイト長: usize = 16;
+pub(crate) const 頂点1つのバイト長: usize = 16;
 
-pub(super) struct 重ね描きの頂点List {
+pub(crate) struct 重ね描きの頂点List {
     バイト列: Vec<u8>,
     容量: usize, // 並べられる頂点の数の上限
 }
 
 impl 重ね描きの頂点List {
-    pub(super) fn 容量ぶん確保して作る(容量: usize) -> Self {
+    pub(crate) fn 容量ぶん確保して作る(容量: usize) -> Self {
         Self {
             バイト列: Vec::with_capacity(容量 * 頂点1つのバイト長),
             容量,
@@ -27,7 +27,7 @@ impl 重ね描きの頂点List {
 
     /// 線の頂点の後に三角形の頂点を、カメラ相対の位置で並べ直す。容量を超える並びと、カメラ相対へ狭められない位置を拒む。
     /// 拒んだときの中身は使わない(呼び出し元はそのフレームの描画をエラーで終える)。
-    pub(super) fn try_並べ直す(&mut self, 線と面: &重ね描きの線と面<'_>, カメラ大域原点: 大域ワールド位置) -> Result<(), 重ね描きError> {
+    pub(crate) fn try_並べ直す(&mut self, 線と面: &重ね描きの線と面<'_>, カメラ大域原点: 大域ワールド位置) -> Result<(), 重ね描きError> {
         let 総数 = 線と面.頂点の総数();
         if 総数 > self.容量 {
             return Err(重ね描きError::頂点の数が容量を超えた {
@@ -50,11 +50,7 @@ impl 重ね描きの頂点List {
         Ok(())
     }
 
-    pub(super) fn バイト列(&self) -> &[u8] {
+    pub(crate) fn バイト列(&self) -> &[u8] {
         &self.バイト列
     }
 }
-
-#[cfg(test)]
-#[path = "重ね描きの頂点の並びdef/重ね描きの頂点の並びtests.rs"]
-mod 重ね描きの頂点の並びtests;

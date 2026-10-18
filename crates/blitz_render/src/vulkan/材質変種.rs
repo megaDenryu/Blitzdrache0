@@ -14,15 +14,12 @@ mod error;
 mod シェーディングモデル種別def;
 #[path = "材質変種/材質の3軸def.rs"]
 mod 材質の3軸def;
-#[cfg(test)]
-#[path = "材質変種/材質変種tests.rs"]
-mod 材質変種tests;
 #[path = "材質変種/材質変種キーdef.rs"]
 mod 材質変種キーdef;
 #[path = "材質変種/能力表.rs"]
-mod 能力表;
+pub(crate) mod 能力表;
 #[path = "材質変種/表面描画状態def.rs"]
-mod 表面描画状態def;
+pub(crate) mod 表面描画状態def;
 
 pub(crate) use error::材質能力Error;
 pub(crate) use シェーディングモデル種別def::シェーディングモデル種別;
