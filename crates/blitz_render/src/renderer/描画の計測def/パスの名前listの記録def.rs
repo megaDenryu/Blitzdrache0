@@ -21,7 +21,7 @@ pub(in crate::renderer) enum パスの名前listの記録 {
 }
 
 impl パスの名前listの記録 {
-    pub(crate) const fn new() -> Self {
+    pub(super) const fn new() -> Self {
         Self::記録しない
     }
 

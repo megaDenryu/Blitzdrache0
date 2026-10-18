@@ -15,7 +15,7 @@ pub(super) enum フレームのGPU時間の記録 {
 }
 
 impl フレームのGPU時間の記録 {
-    pub(crate) const fn new() -> Self {
+    pub(super) const fn new() -> Self {
         Self::採らない
     }
 

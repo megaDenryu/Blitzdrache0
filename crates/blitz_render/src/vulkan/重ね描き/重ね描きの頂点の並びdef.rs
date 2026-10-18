@@ -50,7 +50,7 @@ impl 重ね描きの頂点List {
         Ok(())
     }
 
-    pub(crate) fn バイト列(&self) -> &[u8] {
+    pub(super) fn バイト列(&self) -> &[u8] {
         &self.バイト列
     }
 }
