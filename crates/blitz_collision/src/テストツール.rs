@@ -33,8 +33,6 @@ pub(crate) mod 回転済みの直方体への線分test準備;
 pub(crate) mod 接触点集合の問い合わせtest準備;
 #[path = "テストツール/擬似乱数test準備.rs"]
 pub(crate) mod 擬似乱数test準備;
-#[path = "テストツール/誤差の最大test準備.rs"]
-pub(crate) mod 誤差の最大test準備;
 #[path = "テストツール/決定性.rs"]
 mod 決定性;
 #[path = "テストツール/法則.rs"]
@@ -51,6 +49,8 @@ pub(crate) mod 直方体の詳細判定の問い合わせtest準備;
 pub(crate) mod 直方体の詳細判定の掃引test準備;
 #[path = "テストツール/直方体の辺の線分test準備.rs"]
 pub(crate) mod 直方体の辺の線分test準備;
+#[path = "テストツール/誤差の最大test準備.rs"]
+pub(crate) mod 誤差の最大test準備;
 #[path = "テストツール/軸平行の直方体test準備.rs"]
 pub(crate) mod 軸平行の直方体test準備;
 #[path = "テストツール/高さ場のカプセルの掃引の問い合わせtest準備.rs"]
