@@ -64,7 +64,6 @@ mod 索引の問い合わせ;
 #[path = "動く形の空間索引/覆いに触れる葉の走査def.rs"]
 mod 覆いに触れる葉の走査def;
 
-
 pub use error::{動く形の空間索引の問い合わせError, 動く形の空間索引の操作Error, 箱に持たせるゆとりの幅の生成Error};
 pub use identifier::動く形の識別子;
 pub use index::動く形の空間索引;

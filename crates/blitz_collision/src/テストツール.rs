@@ -19,6 +19,8 @@ pub(crate) mod 三角形網の問い合わせtest準備;
 pub(crate) mod 三角形網の総当たりtest準備;
 #[path = "テストツール/丸めの単位test準備.rs"]
 pub(crate) mod 丸めの単位test準備;
+#[path = "テストツール/仕様.rs"]
+mod 仕様;
 #[path = "テストツール/任意姿勢の直方体の外接する箱test準備.rs"]
 pub(crate) mod 任意姿勢の直方体の外接する箱test準備;
 #[path = "テストツール/動く形の対test準備.rs"]
@@ -37,8 +39,6 @@ pub(crate) mod 接触点集合の問い合わせtest準備;
 pub(crate) mod 擬似乱数test準備;
 #[path = "テストツール/決定性.rs"]
 mod 決定性;
-#[path = "テストツール/仕様.rs"]
-mod 仕様;
 #[path = "テストツール/法則.rs"]
 mod 法則;
 #[path = "テストツール/無作為の直方体test準備.rs"]

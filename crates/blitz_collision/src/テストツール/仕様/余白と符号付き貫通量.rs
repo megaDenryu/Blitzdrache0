@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::接触点集合::{接触生成の余白メートル, 接触点集合の問い合わせError, 符号付き貫通量メートル};
+use crate::接触点集合::{接触点集合の問い合わせError, 接触生成の余白メートル, 符号付き貫通量メートル};
 
 // 参照: `_doc/設計/エンジンのAPI/blitz_collisionのAPI.md`「8.2 余白と優位幅」
 #[test]

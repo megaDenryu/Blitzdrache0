@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::shape::大域の軸平行の直方体;
-use crate::テストツール::動く形の空間索引test準備::{既定の幅の索引, 対の一覧};
+use crate::テストツール::動く形の空間索引test準備::{対の一覧, 既定の幅の索引};
 use crate::動く形の空間索引::{動く形の空間索引, 動く形の識別子};
 
 fn 覆いに出る件数(索引: &動く形の空間索引) -> usize {

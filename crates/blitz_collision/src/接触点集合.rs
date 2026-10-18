@@ -102,7 +102,6 @@ mod 軸への射影の区間def;
 #[path = "接触点集合/辺どうしの接触点を組む工程def.rs"]
 mod 辺どうしの接触点を組む工程def;
 
-
 pub use error::接触点集合の問い合わせError;
 pub use manifold::接触点集合;
 pub use 外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;

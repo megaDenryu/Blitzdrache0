@@ -5,7 +5,7 @@ use crate::自動露出::{ビン数, 画素件数, 輝度ヒストグラム};
 pub(crate) const 中間のビン: u8 = 64;
 
 impl 輝度ヒストグラム {
-    pub(crate) fn fromテストのビンの位置と件数の組(組: &[(u8, u32)]) -> Self {
+    pub(crate) fn fromテスト用のビンの位置と件数の組(組: &[(u8, u32)]) -> Self {
         let mut ビンの件数 = [画素件数::零件(); ビン数];
         for (位置, 件数) in 組 {
             ビンの件数[usize::from(*位置)] = 画素件数::new(*件数);
