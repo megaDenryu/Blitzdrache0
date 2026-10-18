@@ -2,8 +2,8 @@
 
 use crate::文字の入力の状態;
 
-// 焦点を求めた部品を1回目の描画で描き、焦点が移った2回目の描画で木を描いた後の文字の入力の状態を読む。部品は、描いて egui の反応を返す関数で描く。
-fn 焦点を求めて2回描いた後に読む(mut 部品を描く: impl FnMut(&mut egui::Ui) -> egui::Response) -> 文字の入力の状態 {
+// 焦点を当てた部品を1回目の描画で描き、焦点が移った2回目の描画で木を描いた後の文字の入力の状態を読む。部品は、描いて egui の反応を返す関数で描く。
+fn 焦点を当てて2回描いた後に読む(mut 部品を描く: impl FnMut(&mut egui::Ui) -> egui::Response) -> 文字の入力の状態 {
     let eguiの本体 = egui::Context::default();
     let mut 読んだ状態 = 文字の入力の状態::打っていない;
     for 何回目 in 0..2 {
@@ -23,19 +23,19 @@ fn 焦点を求めて2回描いた後に読む(mut 部品を描く: impl FnMut(&
 #[test]
 fn 文字の入力欄が焦点を持つ描画は打っている最中と読む() {
     let mut 文 = String::new();
-    assert_eq!(焦点を求めて2回描いた後に読む(|ui| ui.text_edit_singleline(&mut 文)), 文字の入力の状態::文字か数を打っている最中);
+    assert_eq!(焦点を当てて2回描いた後に読む(|ui| ui.text_edit_singleline(&mut 文)), 文字の入力の状態::文字か数を打っている最中);
 }
 
 #[test]
 fn 数の欄が焦点を持ち数を打っている描画は打っている最中と読む() {
     let mut 数 = 1.0_f32;
-    assert_eq!(焦点を求めて2回描いた後に読む(|ui| ui.add(egui::DragValue::new(&mut 数))), 文字の入力の状態::文字か数を打っている最中);
+    assert_eq!(焦点を当てて2回描いた後に読む(|ui| ui.add(egui::DragValue::new(&mut 数))), 文字の入力の状態::文字か数を打っている最中);
 }
 
 #[test]
 fn スライダーが焦点を持つ描画は打っていないと読む() {
     let mut 数 = 1.0_f32;
-    assert_eq!(焦点を求めて2回描いた後に読む(|ui| ui.add(egui::Slider::new(&mut 数, 0.0..=2.0).show_value(false))), 文字の入力の状態::打っていない);
+    assert_eq!(焦点を当てて2回描いた後に読む(|ui| ui.add(egui::Slider::new(&mut 数, 0.0..=2.0).show_value(false))), 文字の入力の状態::打っていない);
 }
 
 #[test]
