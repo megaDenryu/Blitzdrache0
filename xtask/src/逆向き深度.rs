@@ -1,19 +1,19 @@
 //! 第4段階の標準Zと逆Zの移行検収。反転前の対照を保存し、同じ構図の反転後候補と意味で比較する。
 
 #[path = "逆向き深度/compare.rs"]
-mod compare;
+pub(crate) mod compare;
 #[path = "逆向き深度/error.rs"]
-mod error;
+pub(crate) mod error;
 #[path = "逆向き深度/plan.rs"]
 mod plan;
 #[path = "逆向き深度/run.rs"]
 mod run;
 #[path = "逆向き深度/深度画像def.rs"]
-mod 深度画像def;
+pub(crate) mod 深度画像def;
 #[path = "逆向き深度/精度の反例.rs"]
-mod 精度の反例;
+pub(crate) mod 精度の反例;
 #[path = "逆向き深度/重なりの反例.rs"]
-mod 重なりの反例;
+pub(crate) mod 重なりの反例;
 
 use std::process::ExitCode;
 

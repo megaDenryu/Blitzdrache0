@@ -24,7 +24,7 @@ mod scale;
 #[path = "多光源クラスタ/summary.rs"]
 mod summary;
 #[path = "多光源クラスタ/屋内の判定.rs"]
-mod 屋内の判定;
+pub(crate) mod 屋内の判定;
 
 use std::process::ExitCode;
 

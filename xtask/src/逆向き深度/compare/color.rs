@@ -1,8 +1,5 @@
 //! 提示色の差を診断し、候補の輪郭から離れた重大差だけを拒む。
 
-#[cfg(test)]
-#[path = "color/color_tests.rs"]
-mod color_tests;
 #[path = "color/edge.rs"]
 mod edge;
 
@@ -15,14 +12,14 @@ const 重大差の下限: u8 = 1;
 // ラスタ勝者差が時間再構成で2画素まで広がった2000mの実測を包む。
 const 輪郭から許す距離: usize = 2;
 
-pub(super) struct 色差の集計 {
+pub(crate) struct 色差の集計 {
     pub(super) 最大差: u8,
     pub(super) 差画素数: usize,
     pub(super) 輪郭外の検査画素数: usize,
     pub(super) 輪郭外の幾何画素数: usize,
 }
 
-pub(super) fn try_色を比べる(対照: &読み戻し画像, 候補: &読み戻し画像, 候補深度: &深度画像) -> Result<色差の集計, 逆Z検収Error> {
+pub(crate) fn try_色を比べる(対照: &読み戻し画像, 候補: &読み戻し画像, 候補深度: &深度画像) -> Result<色差の集計, 逆Z検収Error> {
     let 幅 = 候補.幅().画素数();
     let 高さ = 候補.高さ().画素数();
     let 輪郭 = edge::輪郭画像を作る(候補, 候補深度);

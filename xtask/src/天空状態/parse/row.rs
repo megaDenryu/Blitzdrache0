@@ -19,7 +19,7 @@ pub(in crate::天空状態) const 方向の鍵一覧: [報告の行の鍵; 3] = 
 /// 鍵と値が等号で結ばれる形。この報告の行は全項目がこの形で並ぶ。
 const 値の結ばれ方: 鍵に値が結ばれる形 = 鍵に値が結ばれる形::等号の後ろが値である;
 
-pub(in crate::天空状態) struct 状態行 {
+pub(crate) struct 状態行 {
     行: 報告の行,
     pub(in crate::天空状態) 系列: String,
     pub(in crate::天空状態) 名前: String,

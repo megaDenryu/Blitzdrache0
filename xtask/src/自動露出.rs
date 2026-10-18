@@ -24,7 +24,7 @@ mod run;
 #[path = "自動露出/summary.rs"]
 mod summary;
 #[path = "自動露出/補正段の許容差.rs"]
-mod 補正段の許容差;
+pub(crate) mod 補正段の許容差;
 
 use std::process::ExitCode;
 

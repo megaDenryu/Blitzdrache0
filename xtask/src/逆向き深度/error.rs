@@ -3,7 +3,7 @@
 use blitz_file::絶対ファイルパス;
 
 #[derive(Debug)]
-pub(super) enum 逆Z検収Error {
+pub(crate) enum 逆Z検収Error {
     引数が不正(String),
     検証用アセットを生成できなかった,
     構築が失敗した(crate::リリースビルド::計測用の構築Error),

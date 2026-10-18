@@ -8,14 +8,11 @@ mod error;
 #[path = "天空状態/judgment.rs"]
 mod judgment;
 #[path = "天空状態/parse.rs"]
-mod parse;
+pub(crate) mod parse;
 #[path = "天空状態/table.rs"]
 mod table;
 #[path = "天空状態/系列の確認.rs"]
-mod 系列の確認;
-#[cfg(test)]
-#[path = "天空状態/系列の確認tests.rs"]
-mod 系列の確認tests;
+pub(crate) mod 系列の確認;
 #[path = "天空状態/行の確認.rs"]
 mod 行の確認;
 #[path = "天空状態/高度の確認.rs"]

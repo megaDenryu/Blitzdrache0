@@ -1,7 +1,7 @@
 //! 対照と候補を背景の意味と提示色で比べ、raw深度の相補関係を診断として数える。
 
 #[path = "compare/color.rs"]
-mod color;
+pub(crate) mod color;
 #[path = "compare/provenance.rs"]
 mod provenance;
 

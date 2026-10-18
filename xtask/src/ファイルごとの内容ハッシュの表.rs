@@ -13,7 +13,7 @@ mod 表のエラー;
 #[path = "ファイルごとの内容ハッシュの表/走査.rs"]
 mod 走査;
 #[path = "ファイルごとの内容ハッシュの表/食い違い.rs"]
-mod 食い違い;
+pub(crate) mod 食い違い;
 
 use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 use blitz_file::{ディレクトリ名, 相対ファイルパス, 絶対ディレクトリパス};

@@ -8,7 +8,7 @@ const 背面距離: f32 = 5000.01;
 const 前面色: [u8; 3] = [31, 104, 64];
 const 背面色: [u8; 3] = [163, 175, 193];
 
-pub(super) fn try_前面色の保持を反証する() -> Result<String, 逆Z検収Error> {
+pub(crate) fn try_前面色の保持を反証する() -> Result<String, 逆Z検収Error> {
     let 標準前面 = 標準投影の深度(前面距離);
     let 標準背面 = 標準投影の深度(背面距離);
     let 逆向き前面 = 逆向き投影の深度(前面距離);
@@ -25,14 +25,4 @@ pub(super) fn try_前面色の保持を反証する() -> Result<String, 逆Z検�
 
 fn 前面の後に背面を描く(前面深度: f32, 背面深度: f32, 通るか: impl Fn(f32, f32) -> bool) -> [u8; 3] {
     if 通るか(背面深度, 前面深度) { 背面色 } else { 前面色 }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::try_前面色の保持を反証する;
-
-    #[test]
-    fn 標準では潰れる前後を逆向き深度は区別する() {
-        assert!(try_前面色の保持を反証する().is_ok());
-    }
 }
