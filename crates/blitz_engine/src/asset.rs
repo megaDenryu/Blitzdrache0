@@ -1,3 +1,5 @@
+#[path = "asset/TRSの成分の生成errordef.rs"]
+mod TRSの成分の生成errordef;
 #[path = "asset/catalog.rs"]
 mod catalog;
 #[path = "asset/id.rs"]
@@ -82,18 +84,13 @@ mod 材質集合def;
 mod 材質集合の生成errordef;
 #[path = "asset/補間方式.rs"]
 mod 補間方式;
-#[path = "asset/軸ごとの倍率def.rs"]
-mod 軸ごとの倍率def;
-#[path = "asset/軸ごとの倍率の生成errordef.rs"]
-mod 軸ごとの倍率の生成errordef;
-#[path = "asset/静的TRSの生成errordef.rs"]
-mod 静的TRSの生成errordef;
 #[path = "asset/頂点の接線def.rs"]
 mod 頂点の接線def;
 #[path = "asset/頂点の接線の生成errordef.rs"]
 mod 頂点の接線の生成errordef;
 #[path = "asset/高さ場の標本数def.rs"]
 mod 高さ場の標本数def;
+pub use TRSの成分の生成errordef::TRSの成分の生成Error;
 pub use catalog::{カタログ, ファイルに書くカタログ};
 pub use id::{アセットID, アセットIDの生成Error};
 pub use instance::{インスタンス群, インスタンス群の生成Error, チャンクの基準原点からの許容メートル, 個体配置, 原型, 境界球, 群境界, 軸平行包囲領域};
@@ -140,9 +137,6 @@ pub use 材質スロット割当def::材質スロット割当;
 pub use 材質集合def::材質集合;
 pub use 材質集合の生成errordef::材質集合の生成Error;
 pub use 補間方式::補間Kind;
-pub use 軸ごとの倍率def::軸ごとの倍率;
-pub use 軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
-pub use 静的TRSの生成errordef::静的TRSの生成Error;
 pub use 頂点の接線def::頂点の接線;
 pub use 頂点の接線の生成errordef::頂点の接線の生成Error;
 pub use 高さ場の標本数def::高さ場の標本数;

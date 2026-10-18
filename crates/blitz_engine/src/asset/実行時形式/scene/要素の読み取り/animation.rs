@@ -3,12 +3,12 @@
 #[path = "animation/channel.rs"]
 mod channel;
 
-use blitz_math::{クォータニオン, ローカル, 位置, 秒};
+use blitz_math::{クォータニオン, ローカル, 位置, 秒, 軸ごとの倍率};
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use crate::asset::{
-    アニメーションクリップdef::アニメーションクリップ, ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル, スキンデータdef::スキンデータ, 軸ごとの倍率def::軸ごとの倍率, 静的TRSの生成errordef::静的TRSの生成Error,
+    TRSの成分の生成errordef::TRSの成分の生成Error, アニメーションクリップdef::アニメーションクリップ, ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル, スキンデータdef::スキンデータ
 };
 
 const クリップ最小長: usize = 15;
@@ -41,23 +41,23 @@ fn try_クリップを読む(入力: &mut 読取位置<'_>, ジョイント数: 
     let mut ジョイントチャンネル一覧 = Vec::with_capacity(チャンネル数);
     for _ in 0..チャンネル数 {
         ジョイントチャンネル一覧.push(ジョイントアニメーションチャンネル {
-            平行移動: channel::try_読む(入力, 三成分値長, 継続秒, try_平行移動を読む)?,
-            回転: channel::try_読む(入力, 四成分値長, 継続秒, try_回転を読む)?,
-            スケール: channel::try_読む(入力, 三成分値長, 継続秒, try_スケールを読む)?,
+            平行移動: channel::try_読む(入力, 三成分値長, try_平行移動を読む)?,
+            回転: channel::try_読む(入力, 四成分値長, try_回転を読む)?,
+            スケール: channel::try_読む(入力, 三成分値長, try_スケールを読む)?,
         });
     }
     Ok(アニメーションクリップ::try_new(名前, 秒::new(継続秒), ジョイントチャンネル一覧)?)
 }
 
 fn try_平行移動を読む(入力: &mut 読取位置<'_>) -> Result<位置<ローカル>, アセットの実行時形式の読み書きError> {
-    位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(静的TRSの生成Error::平行移動が非有限))
+    位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(TRSの成分の生成Error::平行移動が非有限))
 }
 
 fn try_回転を読む(入力: &mut 読取位置<'_>) -> Result<クォータニオン<ローカル, ローカル>, アセットの実行時形式の読み書きError> {
     let [x, y, z, w] = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    クォータニオン::try_from単位長の成分(x, y, z, w).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(静的TRSの生成Error::回転が不正))
+    クォータニオン::try_from単位長の成分(x, y, z, w).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(TRSの成分の生成Error::回転が不正))
 }
 
 fn try_スケールを読む(入力: &mut 読取位置<'_>) -> Result<軸ごとの倍率, アセットの実行時形式の読み書きError> {
-    軸ごとの倍率::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(静的TRSの生成Error::スケールが非有限))
+    軸ごとの倍率::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| アセットの実行時形式の読み書きError::キーフレームの値が不正(TRSの成分の生成Error::スケールが非有限))
 }

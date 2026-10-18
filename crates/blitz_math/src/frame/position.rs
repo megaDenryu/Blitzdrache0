@@ -31,6 +31,16 @@ impl<空間種: 空間> 位置<空間種> {
         Ok(Self::new(メートル::try_new(x)?, メートル::try_new(y)?, メートル::try_new(z)?))
     }
 
+    /// 空間の原点。どの成分も0メートルである。
+    pub fn zero() -> Self {
+        Self::from内部(Vec3::ZERO)
+    }
+
+    /// x・y・zの順のメートルの成分。実行時形式への書き出しと外部へ渡す境界で使う。
+    pub fn 境界用xyz配列(&self) -> [f32; 3] {
+        self.内部.to_array()
+    }
+
     pub fn x(&self) -> メートル {
         メートル::from検査なしの値(self.内部.x)
     }

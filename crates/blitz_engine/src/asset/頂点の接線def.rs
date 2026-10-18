@@ -42,4 +42,10 @@ impl 頂点の接線 {
     pub fn 掌の向き(&self) -> 掌の向きKind {
         self.掌の向き
     }
+
+    /// glTF と実行時形式の接線の並び(x・y・zの向きと、掌の向きの符号の w 成分)。`try_fromxyzw配列` の逆であり、書き出しと GPU へ渡す境界で使う。
+    pub fn 境界用xyzw配列(&self) -> [f32; 4] {
+        let [x, y, z] = self.向き.境界用xyz配列();
+        [x, y, z, self.掌の向き.符号()]
+    }
 }

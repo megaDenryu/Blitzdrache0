@@ -1,8 +1,6 @@
 //! 関節TRS: 1ジョイントぶんのローカル姿勢(平行移動・回転・スケール)。
 
-use blitz_math::{クォータニオン, メートル, ローカル, 位置, 変換};
-
-use crate::asset::軸ごとの倍率;
+use blitz_math::{クォータニオン, メートル, ローカル, 位置, 変換, 軸ごとの倍率};
 
 /// ローカル(親ジョイント基準)のTRS。`to変換`で`変換<ローカル, ローカル>`へ合成する。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -40,6 +38,6 @@ impl 関節TRS {
 
     /// TRSを`変換<ローカル, ローカル>`へ合成する。
     pub fn to変換(&self) -> 変換<ローカル, ローカル> {
-        変換::from_trs(self.平行移動, self.回転, self.スケール.境界用xyz配列())
+        変換::from_trs(self.平行移動, self.回転, self.スケール)
     }
 }

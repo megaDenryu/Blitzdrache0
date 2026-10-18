@@ -48,9 +48,9 @@ pub enum アセットのコンパイルError {
     #[error("glTFの頂点属性を作れなかった: {0}")]
     頂点属性不正(#[from] blitz_engine::メッシュ頂点属性の生成Error),
     #[error("glTFのバインド時姿勢を作れなかった: {0}")]
-    バインド時姿勢不正(#[from] blitz_engine::静的TRSの生成Error),
+    バインド時姿勢不正(#[from] blitz_engine::TRSの成分の生成Error),
     #[error("glTFのキーフレームの値を作れなかった: {0}")]
-    キーフレームの値不正(blitz_engine::静的TRSの生成Error),
+    キーフレームの値不正(blitz_engine::TRSの成分の生成Error),
     #[error("glTFのジョイントを作れなかった: {0}")]
     ジョイント不正(#[from] blitz_engine::ジョイントの生成Error),
     #[error("glTFのアニメーションクリップを作れなかった: {0}")]

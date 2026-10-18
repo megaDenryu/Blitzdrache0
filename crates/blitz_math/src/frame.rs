@@ -80,6 +80,10 @@ mod 角の勾配def;
 mod 角速度def;
 #[path = "frame/軸から求める回転.rs"]
 mod 軸から求める回転;
+#[path = "frame/軸ごとの倍率def.rs"]
+mod 軸ごとの倍率def;
+#[path = "frame/軸ごとの倍率の生成errordef.rs"]
+mod 軸ごとの倍率の生成errordef;
 #[path = "frame/軸のまわりの角度と回転の行き来.rs"]
 mod 軸のまわりの角度と回転の行き来;
 #[path = "frame/逆慣性テンソルdef.rs"]
@@ -115,6 +119,8 @@ pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成E
 pub use 符号付きの座標軸def::符号付きの座標軸;
 pub use 角の勾配def::角の勾配;
 pub use 角速度def::角速度;
+pub use 軸ごとの倍率def::軸ごとの倍率;
+pub use 軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
 pub use 逆慣性テンソルdef::逆慣性テンソル;
 pub use 透視投影の量def::透視投影の量;
 pub use 面積ベクトルdef::面積ベクトル;

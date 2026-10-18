@@ -42,6 +42,17 @@ impl<空間種: 空間> 方向<空間種> {
         Self::try_new(狭めた.x, 狭めた.y, 狭めた.z)
     }
 
+    /// x・y・zの順に並べた成分から作る。外から読んだ向きを受け入れるときに使い、`try_new` と同じ入力を拒む。
+    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 方向の生成Error> {
+        let [x, y, z] = 成分;
+        Self::try_new(x, y, z)
+    }
+
+    /// x・y・zの順の成分。実行時形式への書き出しと外部へ渡す境界で使う。
+    pub fn 境界用xyz配列(&self) -> [f32; 3] {
+        self.内部.to_array()
+    }
+
     pub fn x(&self) -> f32 {
         self.内部.x
     }
