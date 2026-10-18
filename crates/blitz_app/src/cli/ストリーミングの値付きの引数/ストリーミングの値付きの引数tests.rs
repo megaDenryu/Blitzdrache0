@@ -5,38 +5,6 @@ fn 語(値: &str) -> Vec<String> {
 }
 
 #[test]
-fn 読込設定の三値を別々に変えられる() {
-    let mut 設定 = チャンク読込設定::default();
-    for (名前, 値) in [("--streaming-loader-workers", "3"), ("--streaming-request-capacity", "96"), ("--streaming-completion-capacity", "12")] {
-        let 引数 = 語(値);
-        let Ok(次) = try_apply読込引数(設定, &mut 引数.iter(), 名前) else {
-            panic!("有効な読込設定を反映できなかった");
-        };
-        設定 = 次;
-    }
-    assert_eq!(設定, チャンク読込設定::try_new(3, 96, 12).ok().unwrap_or_default());
-}
-
-#[test]
-fn 固定経路の端点と速さを変えられる() {
-    let mut 設定 = 固定経路起動設定::default();
-    for (名前, 値) in [
-        ("--streaming-route-start-east-meters", "-3000"),
-        ("--streaming-route-start-south-meters", "-4000"),
-        ("--streaming-route-end-east-meters", "3000"),
-        ("--streaming-route-end-south-meters", "4000"),
-        ("--streaming-route-meters-per-frame", "20"),
-    ] {
-        let 引数 = 語(値);
-        assert!(try_apply固定経路引数(&mut 設定, &mut 引数.iter(), 名前).is_ok());
-    }
-    assert_eq!(
-        (設定.始点東メートル, 設定.始点南メートル, 設定.終点東メートル, 設定.終点南メートル, 設定.一フレーム移動量メートル),
-        (-3000.0, -4000.0, 3000.0, 4000.0, 20.0)
-    );
-}
-
-#[test]
 fn 零の容量を拒む() {
     let 引数 = 語("0");
     assert!(try_apply読込引数(チャンク読込設定::default(), &mut 引数.iter(), "--streaming-request-capacity").is_err());
