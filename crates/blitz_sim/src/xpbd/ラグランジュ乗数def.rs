@@ -7,6 +7,8 @@ use std::ops::{Add, Mul, Sub};
 
 use blitz_math::{キログラムメートル, メートル, 符号付き逆キログラム, 逆キログラム};
 
+use super::ラグランジュ乗数の比で伸ばすerrordef::ラグランジュ乗数の比で伸ばすError;
+
 /// キログラム・メートル単位のラグランジュ乗数。符号は任意であり、伸びた距離拘束を縮める向きの補正で負になる。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
@@ -40,10 +42,12 @@ impl ラグランジュ乗数 {
         if self.0 > 0.0 { self } else { Self(0.0) }
     }
 
-    /// 無次元の比で伸ばした乗数。同時に更新する方式が増分へ緩和係数を掛けるときに使う。
-    #[must_use]
-    pub fn 比で伸ばす(self, 比: f32) -> Self {
-        Self(self.0 * 比)
+    /// 無次元の比で伸ばした乗数。同時に更新する方式が増分へ緩和係数を掛けるときに使う。非有限の比は型付きエラーで拒む。
+    pub fn try_比で伸ばす(self, 比: f32) -> Result<Self, ラグランジュ乗数の比で伸ばすError> {
+        if !比.is_finite() {
+            return Err(ラグランジュ乗数の比で伸ばすError::比が非有限 { 指定値: 比 });
+        }
+        Ok(Self(self.0 * 比))
     }
 
     /// 3つの成分を持つ乗数のベクトルの大きさ √(x² + y² + z²)。接線の乗数がクーロン円錐の判定に読む(判断13)。

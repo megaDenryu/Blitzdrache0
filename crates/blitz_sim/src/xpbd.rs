@@ -11,6 +11,8 @@ mod compliance;
 mod pbd_distance_distribution;
 #[path = "xpbd/ラグランジュ乗数def.rs"]
 mod ラグランジュ乗数def;
+#[path = "xpbd/ラグランジュ乗数の比で伸ばすerrordef.rs"]
+mod ラグランジュ乗数の比で伸ばすerrordef;
 #[path = "xpbd/刻み幅def.rs"]
 mod 刻み幅def;
 #[path = "xpbd/曲げのラグランジュ乗数def.rs"]
@@ -48,6 +50,7 @@ pub use bending_compliance::{曲げのコンプライアンス, 曲げのコン�
 pub use compliance::{コンプライアンス, コンプライアンスの生成Error};
 pub use pbd_distance_distribution::距離の誤差を逆質量の比で分配する;
 pub use ラグランジュ乗数def::ラグランジュ乗数;
+pub use ラグランジュ乗数の比で伸ばすerrordef::ラグランジュ乗数の比で伸ばすError;
 pub use 刻み幅def::{刻み幅, 刻み幅の生成Error};
 pub use 曲げのラグランジュ乗数def::曲げのラグランジュ乗数;
 pub use 曲げの射影の結果::{線の曲げ拘束の一回の射影の結果, 面の曲げ拘束の一回の射影の結果};

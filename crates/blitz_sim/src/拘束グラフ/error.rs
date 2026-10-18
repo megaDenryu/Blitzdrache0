@@ -42,6 +42,8 @@ pub enum 拘束グラフの生成Error {
     コンプライアンスを作れない(#[from] コンプライアンスの生成Error),
     #[error("静止角を作れない: {0}")]
     静止角を作れない(#[from] 静止角の生成Error),
+    #[error("粒子を作れない: {0}")]
+    粒子を作れない(#[from] crate::cloth::粒子の生成Error),
     #[error("逆質量を作れない: {0}")]
     逆質量を作れない(#[from] blitz_math::質量の生成Error),
 }

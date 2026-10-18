@@ -7,6 +7,10 @@ use thiserror::Error;
 pub(crate) enum 布の構築Error {
     #[error("布の生成条件か布データを作れない: {0}")]
     布の生成の失敗(#[from] blitz_sim::布の生成Error),
+    #[error("布の粒子を作れない: {0}")]
+    粒子の不正(#[from] blitz_sim::粒子の生成Error),
+    #[error("布の参照計算の条件を作れない: {0}")]
+    参照計算の条件の不正(#[from] blitz_sim::布の参照計算の条件の生成Error),
     #[error("布の拘束グラフを作れない: {0}")]
     拘束グラフの組み立ての失敗(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("布のコンプライアンスを作れない: {0}")]

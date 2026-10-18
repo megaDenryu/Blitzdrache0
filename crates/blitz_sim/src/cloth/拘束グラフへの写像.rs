@@ -14,7 +14,7 @@ impl 布データ {
     pub fn try_拘束グラフへ写す(&self, 物性: &布の物性) -> Result<拘束グラフ, 拘束グラフの生成Error> {
         let mut 点一覧 = Vec::with_capacity(self.粒子一覧.len());
         for 粒子 in &self.粒子一覧 {
-            点一覧.push(点自由度の初期状態::new(粒子.ワールド位置(), 逆キログラム::try_new(粒子.逆質量)?));
+            点一覧.push(点自由度の初期状態::new(粒子.ワールド位置(), 逆キログラム::try_new(粒子.逆質量())?));
         }
         let mut 拘束一覧 = Vec::with_capacity(self.距離拘束一覧.len());
         for 拘束 in &self.距離拘束一覧 {
