@@ -30,7 +30,7 @@ pub enum 検証の段 {
 
 enum 段の走らせ方 {
     自分の実行ファイル(&'static str),
-    cargo(&'static str, &'static [&'static str]),
+    cargoのサブコマンド(&'static str, &'static [&'static str]),
 }
 
 impl 検証の段 {
@@ -41,18 +41,18 @@ impl 検証の段 {
             Self::設計の検証 => 段の走らせ方::自分の実行ファイル("design-verify"),
             Self::Graphiteの生成物の照合 => 段の走らせ方::自分の実行ファイル("graphite-check"),
             Self::ソースアセットの取り揃え => 段の走らせ方::自分の実行ファイル("supply-source-assets"),
-            Self::書式の確認 => 段の走らせ方::cargo("fmt", 書式の確認の引数),
-            Self::コンパイルの確認 => 段の走らせ方::cargo("check", コンパイルの確認の引数),
-            Self::静的解析で未使用の宣言も数える => 段の走らせ方::cargo("clippy", 静的解析の引数),
-            Self::静的解析で未使用の宣言を許す => 段の走らせ方::cargo("clippy", 静的解析で未使用の宣言を許す引数),
-            Self::テストの実行 => 段の走らせ方::cargo("test", テストの実行の引数),
+            Self::書式の確認 => 段の走らせ方::cargoのサブコマンド("fmt", 書式の確認の引数),
+            Self::コンパイルの確認 => 段の走らせ方::cargoのサブコマンド("check", コンパイルの確認の引数),
+            Self::静的解析で未使用の宣言も数える => 段の走らせ方::cargoのサブコマンド("clippy", 静的解析の引数),
+            Self::静的解析で未使用の宣言を許す => 段の走らせ方::cargoのサブコマンド("clippy", 静的解析で未使用の宣言を許す引数),
+            Self::テストの実行 => 段の走らせ方::cargoのサブコマンド("test", テストの実行の引数),
         }
     }
 
     /// 段が落ちたときの行に出す名前。
     pub fn 名前(self) -> &'static str {
         match self.走らせ方() {
-            段の走らせ方::自分の実行ファイル(名前) | 段の走らせ方::cargo(名前, _) => 名前,
+            段の走らせ方::自分の実行ファイル(名前) | 段の走らせ方::cargoのサブコマンド(名前, _) => 名前,
         }
     }
 
@@ -60,7 +60,7 @@ impl 検証の段 {
     pub fn 実行の表示(self) -> String {
         match self.走らせ方() {
             段の走らせ方::自分の実行ファイル(名前) => 名前.to_string(),
-            段の走らせ方::cargo(名前, _) => format!("cargo {名前}"),
+            段の走らせ方::cargoのサブコマンド(名前, _) => format!("cargo {名前}"),
         }
     }
 
@@ -72,7 +72,7 @@ impl 検証の段 {
                 命令.arg(名前);
                 Ok(命令)
             }
-            段の走らせ方::cargo(_, 引数) => {
+            段の走らせ方::cargoのサブコマンド(_, 引数) => {
                 let mut 命令 = Command::new("cargo");
                 命令.args(引数);
                 Ok(命令)
