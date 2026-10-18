@@ -10,6 +10,7 @@ use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
 
 use super::error::{格子点の高さの読み出しError, 高さ場の問い合わせError, 高さ場の生成Error};
 use super::specification::高さ場諸元;
+use super::格子点の添字def::格子点の添字;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 高さ場 {
@@ -44,12 +45,12 @@ impl 高さ場 {
     }
 
     /// 格子添字で標本そのものを参照する。範囲外は型付きエラーにする。
-    pub fn try_格子点の高さ(&self, 東添字: u32, 南添字: u32) -> Result<メートル, 格子点の高さの読み出しError> {
-        let 範囲外 = 格子点の高さの読み出しError { 東添字, 南添字 };
-        if 東添字 >= self.諸元.東方向の格子点数() || 南添字 >= self.諸元.南方向の格子点数() {
+    pub fn try_格子点の高さ(&self, 添字: 格子点の添字) -> Result<メートル, 格子点の高さの読み出しError> {
+        let 範囲外 = 格子点の高さの読み出しError::new(添字);
+        if 添字.東添字() >= self.諸元.東方向の格子点数() || 添字.南添字() >= self.諸元.南方向の格子点数() {
             return Err(範囲外);
         }
-        let 位置 = 南添字.checked_mul(self.諸元.東方向の格子点数()).and_then(|行の先頭| 行の先頭.checked_add(東添字)).ok_or(範囲外)?;
+        let 位置 = 添字.南添字().checked_mul(self.諸元.東方向の格子点数()).and_then(|行の先頭| 行の先頭.checked_add(添字.東添字())).ok_or(範囲外)?;
         let 位置 = usize::try_from(位置).map_err(|_| 範囲外)?;
         self.高さ一覧.get(位置).copied().ok_or(範囲外)
     }

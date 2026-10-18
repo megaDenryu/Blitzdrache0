@@ -1,6 +1,6 @@
 //! 高さ場を25メートル刻みの粗い格子として参照する器。
 
-use blitz_engine::高さ場::{高さ場, 高さ場諸元};
+use blitz_engine::高さ場::{格子点の添字, 高さ場, 高さ場諸元};
 use blitz_math::メートル;
 
 use super::error::遠景のコンパイルError;
@@ -53,7 +53,7 @@ impl 遠景格子 {
     pub(super) fn try_粗い高さ(&self, 東: u32, 南: u32) -> Result<メートル, 遠景のコンパイルError> {
         let 細東 = 東.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
         let 細南 = 南.checked_mul(細分数).ok_or(遠景のコンパイルError::格子添字表現不能)?;
-        Ok(self.高さ場.try_格子点の高さ(細東, 細南)?)
+        Ok(self.高さ場.try_格子点の高さ(格子点の添字::default().with東添字(細東).with南添字(細南))?)
     }
 
     pub(super) fn try_頂点添字(&self, 東: u32, 南: u32) -> Result<usize, 遠景のコンパイルError> {
