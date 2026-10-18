@@ -17,6 +17,8 @@ pub(crate) mod 三角形網test準備;
 pub(crate) mod 三角形網の問い合わせtest準備;
 #[path = "テストツール/三角形網の総当たりtest準備.rs"]
 pub(crate) mod 三角形網の総当たりtest準備;
+#[path = "テストツール/丸めの単位test準備.rs"]
+pub(crate) mod 丸めの単位test準備;
 #[path = "テストツール/任意姿勢の直方体の外接する箱test準備.rs"]
 pub(crate) mod 任意姿勢の直方体の外接する箱test準備;
 #[path = "テストツール/動く形の対test準備.rs"]
