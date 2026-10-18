@@ -20,7 +20,7 @@ impl 大域メートル {
     /// 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
     pub fn try_new(値: f64) -> Result<Self, 単位の量の生成Error> {
         if !値.is_finite() {
-            return Err(単位の量の生成Error::非有限値 { 値: 値 });
+            return Err(単位の量の生成Error::非有限値 { 値 });
         }
         Ok(Self(値))
     }
