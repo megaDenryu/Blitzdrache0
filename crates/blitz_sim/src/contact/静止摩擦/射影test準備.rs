@@ -25,7 +25,7 @@ pub(super) fn 下向きの接触法線() -> 方向<ワールド> {
     方向::try_new(0.0, -1.0, 0.0).unwrap()
 }
 
-pub(crate) fn 試験の接触物性() -> 接触物性 {
+pub(crate) fn テストの接触物性() -> 接触物性 {
     接触物性::try_new(摩擦係数::try_new(静止摩擦係数の値).unwrap(), 摩擦係数::try_new(静止摩擦係数の値).unwrap(), 反発係数::零()).unwrap()
 }
 

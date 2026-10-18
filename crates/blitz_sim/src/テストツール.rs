@@ -23,8 +23,8 @@ pub(crate) mod 剛体のgpuバッファtest準備;
 pub(crate) mod 参照計算test準備;
 #[path = "テストツール/姿勢test準備.rs"]
 pub(crate) mod 姿勢test準備;
-#[path = "テストツール/接触の試験のパイプラインの場面test準備.rs"]
-pub(crate) mod 接触の試験のパイプラインの場面test準備;
+#[path = "テストツール/接触のテストのパイプラインの場面test準備.rs"]
+pub(crate) mod 接触のテストのパイプラインの場面test準備;
 #[path = "テストツール/接触物性test準備.rs"]
 pub(crate) mod 接触物性test準備;
 #[path = "テストツール/擬似乱数test準備.rs"]
