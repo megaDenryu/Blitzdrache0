@@ -246,6 +246,6 @@ blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	格子点数が
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	標本数が諸元と合わない高さ場を拒む	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	読み口は高さ場の有無と広がりの外を選択肢で答える	残す_公開		
 blitz_engine	crates/blitz_engine/src/高さ場/高さ場tests.rs	読み口は高さ場の水平な広がりの中心を返す	残す_公開		
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs	材質割当の確認Error::旧版が表せないプリミティブ列	本体の残り		この選択肢を作る分岐(メッシュプリミティブの書き込み::check旧版が表せるか)は試験専用の旧版の書き出しの中にあり、観測していた試験を消したため、試験専用のコードだけが値を作る
-blitz_engine	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs	材質割当の確認Error::旧版が表せない地表の層の重ね合わせ	本体の残り		この選択肢を作る分岐(材質の種別::版5までの材質1件を書く と material::書く)は試験専用の旧版の書き出しの中にあり、観測していた試験を消したため、試験専用のコードだけが値を作る
-blitz_engine	crates/blitz_engine/src/静的物理形状/error.rs	静的物理形状の生成Error::節を持たない旧版で焼こうとした	本体の残り		この選択肢を作る分岐(静的物理形状の書き込み::版6までの静的物理形状を書く)は試験専用の旧版の書き出しの中にあり、観測していた試験を消したため、試験専用のコードだけが値を作る
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs	材質割当の確認Error::旧版が表せないプリミティブ列	本体の残り		メッシュプリミティブの書き込み::check旧版が表せるか を呼ぶ旧版の書き出しを scene/v4・v5・v6/変換tests.rs の移す_往復のテストが今も使うため残す
+blitz_engine	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs	材質割当の確認Error::旧版が表せない地表の層の重ね合わせ	本体の残り		材質の種別::版5までの材質1件を書く を呼ぶ旧版の書き出しを scene/v4・v5/変換tests.rs の移す_往復のテストが今も使うため残す
+blitz_engine	crates/blitz_engine/src/静的物理形状/error.rs	静的物理形状の生成Error::節を持たない旧版で焼こうとした	本体の残り		静的物理形状の書き込み::版6までの静的物理形状を書く を呼ぶ旧版の書き出しを scene/v4・v5・v6/変換tests.rs の移す_往復のテストが今も使うため残す
