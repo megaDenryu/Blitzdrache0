@@ -205,7 +205,7 @@ blitz_asset_compiler	crates/blitz_asset_compiler/src/生成台帳def/生成台�
 blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	受け取らない座標系の正解表を拒む	移す_往復		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	実物の文字列をそのまま読む	移す_往復		
 blitz_asset_compiler	crates/blitz_asset_compiler/src/組み立ての正解表/正解表の読み取りtests.rs	成分の数が足りない姿勢を拒む	移す_往復		
-blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/ソースの高さ格子の確認tests.rs	目録と高さ格子の一辺が一致すれば通る	迷う	check目録と高さ格子の一辺が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
+blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/ソースの高さ格子の確認tests.rs	目録と高さ格子の一辺が一致すれば通る	消した_私有		私有の check目録と高さ格子の一辺が一致すること の受理だけを確かめる(兵士の報告と表の食い違いを大佐が表へ合わせた)
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/ソースの高さ格子の確認tests.rs	目録と高さ格子の一辺が違えば座標つきで拒む	迷う	check目録と高さ格子の一辺が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	共有する列は揃っていても重なり帯が食い違えば拒む	迷う	check隣り合うチャンクの重なり帯が一致すること	私有の関数の拒否の試験であり、公開の入口から同じ拒否を観測できるかを移す段で決める
 blitz_asset_compiler	crates/blitz_asset_compiler/src/縁の一致/縁の一致tests.rs	同じ大域格子から切り出した隣り合う格子は一致する	移す_法則	check隣り合うチャンクの重なり帯が一致すること	
