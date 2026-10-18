@@ -1,8 +1,8 @@
 //! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「6.3 調べ切れなかったとき」
-use super::境界の接触test準備::{境界の接触の見本一覧, calc保管と掃引の軸};
-use crate::テストツール::静的物理形状への掃引test準備::calc最初に触れたもの;
+use super::境界の接触test準備::{calc保管と掃引の軸, 境界の接触の見本一覧};
 use crate::テストツール::世界への問い合わせtest準備::{calc問い合わせ, 地形を持たない読み口};
 use crate::テストツール::掃引の問い合わせtest準備::calc掃引の答え;
+use crate::テストツール::静的物理形状への掃引test準備::calc最初に触れたもの;
 use crate::テストツール::高さ場の問い合わせtest準備::変位;
 use blitz_math::メートル;
 // 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「6.3 調べ切れなかったとき」

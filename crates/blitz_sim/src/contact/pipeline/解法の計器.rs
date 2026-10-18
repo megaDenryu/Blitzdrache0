@@ -11,7 +11,7 @@
 mod production;
 
 #[cfg(test)]
-use crate::contact::normal_tangential_system::{接触点集合の法線と接線の連立方程式, テスト用の許容差の適用規則};
+use crate::contact::normal_tangential_system::{テスト用の許容差の適用規則, 接触点集合の法線と接線の連立方程式};
 
 /// 解法が持つ計器。
 #[cfg(test)]

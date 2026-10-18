@@ -76,7 +76,7 @@ pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
 #[cfg(test)]
-pub(in crate::contact) use 許容差の適用::{接線の行への許容差の適用規則, テスト用の許容差の適用規則};
+pub(in crate::contact) use 許容差の適用::{テスト用の許容差の適用規則, 接線の行への許容差の適用規則};
 pub use 錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 
 // 解と結末を外へ出す口。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。

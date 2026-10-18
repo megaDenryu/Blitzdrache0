@@ -11,7 +11,7 @@
 
 use std::f32::consts::PI;
 
-use super::super::normal_tangential_system::{接線の行への許容差の適用規則, 解けたと見なす許容差の倍率, テスト用の許容差の適用規則};
+use super::super::normal_tangential_system::{テスト用の許容差の適用規則, 接線の行への許容差の適用規則, 解けたと見なす許容差の倍率};
 use super::super::摩擦係数def::摩擦係数;
 use super::坂の場面の組み立ての指定def::{坂の場面の一刻みの細分数, 坂の場面の組み立ての指定};
 use super::坂の幾何::坂の場面の条件;

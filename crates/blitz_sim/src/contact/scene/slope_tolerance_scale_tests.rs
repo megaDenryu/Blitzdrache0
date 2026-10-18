@@ -13,7 +13,7 @@ use std::f32::consts::PI;
 
 use blitz_math::メートル;
 
-use super::super::normal_tangential_system::{解けたと見なす許容差の倍率, テスト用の許容差の適用規則};
+use super::super::normal_tangential_system::{テスト用の許容差の適用規則, 解けたと見なす許容差の倍率};
 use super::super::摩擦係数def::摩擦係数;
 use super::坂test準備::一刻みの細分数;
 use super::坂の幾何::坂の場面の条件;
