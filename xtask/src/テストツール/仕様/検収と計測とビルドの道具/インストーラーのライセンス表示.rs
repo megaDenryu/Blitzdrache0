@@ -31,8 +31,7 @@ fn ライセンスを決められなかった第三者のクレートが1つで�
         },
         見本 {
             見本の名前: "クレートの名前が読めない警告を通さない",
-            警告の文: "warning: unable to synthesize license expression for '': x
-",
+            警告の文: "warning: unable to synthesize license expression for '': x\n",
             ワークスペース自身のクレート: &[],
             期待: 期待の失敗::クレート名が読めない,
         },

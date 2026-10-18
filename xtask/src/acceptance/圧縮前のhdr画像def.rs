@@ -10,7 +10,7 @@
 //! するためである。読み込みの工程は`load`が、成分の並べ方を知る読み出しは`画素の読み出し`が持つ。
 
 #[path = "圧縮前のhdr画像def/load.rs"]
-pub(crate) mod load;
+mod load;
 #[path = "圧縮前のhdr画像def/画素の読み出し.rs"]
 mod 画素の読み出し;
 

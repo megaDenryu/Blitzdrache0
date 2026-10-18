@@ -73,7 +73,7 @@ mod 読み戻しの寸法;
 #[path = "acceptance/読み戻し画像def.rs"]
 mod 読み戻し画像def;
 #[path = "acceptance/読み戻し置き場def.rs"]
-mod 読み戻し置き場def;
+pub(crate) mod 読み戻し置き場def;
 
 pub use error::{判定Error, 判定ErrorKind, 検収Error};
 pub use アプリの起こし方def::アプリの起こし方;
