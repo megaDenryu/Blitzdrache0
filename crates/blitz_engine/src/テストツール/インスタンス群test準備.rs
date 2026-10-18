@@ -58,7 +58,7 @@ impl メッシュデータ {
 impl メッシュ頂点属性 {
     /// 法線が上、接線がxの向きで、位置とUVだけが検査ごとに違うテスト用の頂点。
     pub(crate) fn fromテストの上向き法線の頂点(位置: [f32; 3], uv: [f32; 2]) -> Self {
-        match Self::try_new(位置, [0.0, 1.0, 0.0], [1.0, 0.0, 0.0, 1.0], uv) {
+        match Self::default().try_with位置(位置).map(|頂点| 頂点.with_uv(uv)) {
             Ok(頂点) => 頂点,
             Err(原因) => panic!("テストの頂点は有限のはず: {原因}"),
         }

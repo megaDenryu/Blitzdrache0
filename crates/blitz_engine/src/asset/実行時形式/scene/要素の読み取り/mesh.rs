@@ -57,5 +57,5 @@ fn try_頂点を読む(入力: &mut 読取位置<'_>) -> Result<メッシュ頂�
     let 法線 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
     let 接線 = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
     let uv = [入力.try_f32()?, 入力.try_f32()?];
-    Ok(メッシュ頂点属性::try_new(位置, 法線, 接線, uv)?)
+    Ok(メッシュ頂点属性::default().try_with位置(位置)?.try_with法線(法線)?.try_with接線(接線)?.with_uv(uv))
 }

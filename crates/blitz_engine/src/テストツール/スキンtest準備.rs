@@ -11,7 +11,7 @@ pub(crate) fn 恒等バインド時() -> 静的TRS {
 impl 静的TRS {
     /// 全成分が有限であるテスト用の姿勢。
     pub(crate) fn fromテスト(平行移動: [f32; 3], 回転: [f32; 4], スケール: [f32; 3]) -> Self {
-        match Self::try_new(平行移動, 回転, スケール) {
+        match Self::default().try_with平行移動(平行移動).and_then(|姿勢| 姿勢.try_with回転(回転)).and_then(|姿勢| 姿勢.try_withスケール(スケール)) {
             Ok(姿勢) => 姿勢,
             Err(原因) => panic!("テストの姿勢は有限のはず: {原因}"),
         }

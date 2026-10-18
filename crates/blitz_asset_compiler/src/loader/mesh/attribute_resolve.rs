@@ -28,6 +28,6 @@ pub(super) fn try_頂点属性を確定する(頂点一覧: Vec<未確定頂点�
         .zip(確定法線一覧)
         .zip(確定接線一覧)
         .zip(uv一覧)
-        .map(|(((位置, 法線), 接線), uv)| メッシュ頂点属性::try_new(位置, 法線, 接線, uv))
+        .map(|(((位置, 法線), 接線), uv)| メッシュ頂点属性::default().try_with位置(位置).and_then(|頂点| 頂点.try_with法線(法線)).and_then(|頂点| 頂点.try_with接線(接線)).map(|頂点| 頂点.with_uv(uv)))
         .collect()
 }

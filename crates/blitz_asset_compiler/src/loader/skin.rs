@@ -57,7 +57,7 @@ pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メ�
 /// TRSへ分解するため、指定方式によらず一様に扱える。
 fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, アセットのコンパイルError> {
     let (平行移動, 回転, スケール) = ノード.transform().decomposed();
-    Ok(静的TRS::try_new(平行移動, 回転, スケール)?)
+    Ok(静的TRS::default().try_with平行移動(平行移動)?.try_with回転(回転)?.try_withスケール(スケール)?)
 }
 
 fn メッシュを持つノードのスキン(文書: &開いた文書, 対象メッシュ添字: usize) -> Option<gltf::Skin<'_>> {
