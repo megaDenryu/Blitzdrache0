@@ -29,12 +29,6 @@ mod 建物の格子のファイルdef;
 mod 格子由来の建物定義def;
 
 #[cfg(test)]
-#[path = "建物の格子のソース/ソースtest準備.rs"]
-pub(crate) mod ソースtest準備;
-#[cfg(test)]
-#[path = "建物の格子のソース/初期の格子tests.rs"]
-mod 初期の格子tests;
-#[cfg(test)]
 #[path = "建物の格子のソース/台帳tests.rs"]
 mod 台帳tests;
 #[cfg(test)]

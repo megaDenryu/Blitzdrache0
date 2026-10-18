@@ -29,9 +29,6 @@ mod テクスチャの格納;
 mod 固定物を置く場所の指定def;
 #[path = "地表材質.rs"]
 mod 地表材質;
-#[cfg(test)]
-#[path = "地面の描画対象の往復tests.rs"]
-mod 地面の描画対象の往復tests;
 #[path = "実行時形式へのコンパイル.rs"]
 mod 実行時形式へのコンパイル;
 #[path = "建物の格子のソース.rs"]
@@ -56,9 +53,6 @@ mod 組み立ての正解表;
 mod 縁の一致;
 #[path = "置いた個体の数def.rs"]
 mod 置いた個体の数def;
-#[cfg(test)]
-#[path = "試験置き場.rs"]
-mod 試験置き場;
 #[path = "遠景地形.rs"]
 mod 遠景地形;
 #[path = "遠景地形の焼き方def.rs"]

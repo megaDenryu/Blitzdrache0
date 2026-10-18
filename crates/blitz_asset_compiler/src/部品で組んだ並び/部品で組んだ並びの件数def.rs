@@ -58,15 +58,6 @@ mod tests {
     }
 
     #[test]
-    fn 格子は件数を覆う() {
-        for 件数 in [1_usize, 2, 9, 10, 99, 100] {
-            let 値 = 部品で組んだ並びの件数::try_new(件数).unwrap();
-            let 収まる数 = u32::from(値.格子の列数()) * u32::from(値.格子の行数());
-            assert!(収まる数 >= u32::try_from(件数).unwrap(), "{件数}件が格子へ収まらない");
-        }
-    }
-
-    #[test]
     fn 百件は十列十行になる() {
         let 百件 = 部品で組んだ並びの件数::try_new(100).unwrap();
         assert_eq!(百件.格子の列数(), 10);

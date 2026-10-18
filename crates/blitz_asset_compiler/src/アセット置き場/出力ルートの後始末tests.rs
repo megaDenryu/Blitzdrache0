@@ -9,7 +9,7 @@ use super::実行時形式の出力ルートdef::実行時形式の出力ルー�
 
 #[test]
 fn 現行対象を残して残置物だけを削除する() {
-    let 置き場 = crate::試験置き場::作り直す("output_cleanup_residual");
+    let 置き場 = crate::テストツール::試験置き場test準備::作り直す("output_cleanup_residual");
     let ルート = 実行時形式の出力ルート::try_fromルート(置き場.clone()).unwrap();
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     let 残すid = アセットID::try_new("kept").unwrap();
@@ -27,10 +27,10 @@ fn 現行対象を残して残置物だけを削除する() {
 
 #[test]
 fn 全消去は出力ルート自体を残して直下を空にする() {
-    let 置き場 = crate::試験置き場::作り直す("output_cleanup_all");
+    let 置き場 = crate::テストツール::試験置き場test準備::作り直す("output_cleanup_all");
     let ルート = 実行時形式の出力ルート::try_fromルート(置き場.clone()).unwrap();
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
-    let 子のディレクトリ = crate::試験置き場::作らない子のディレクトリ(&置き場, "old");
+    let 子のディレクトリ = crate::テストツール::試験置き場test準備::作らない子のディレクトリ(&置き場, "old");
     子のディレクトリ.try_ディレクトリを作る().unwrap();
     宣言.カタログ().try_一時ファイル経由で書き込む(b"old").unwrap();
     ルート.try_生成物を削除する().unwrap();
