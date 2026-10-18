@@ -18,17 +18,29 @@ fn 見本ごとに違反が1件であることを確かめる(見本一覧: &[�
 }
 
 #[test]
-fn 局所光の束縛先とその記録の定義を台帳の許した_1_箇所以外のシェーダーが_import_したら違反として報告する() {
+fn 局所光の束縛先とその記録の定義を台帳の許した1箇所以外のシェーダーがimportしたら違反として報告する() {
     見本ごとに違反が1件であることを確かめる(&[
-        取り込みの見本 { 名前: "直接光のシェーダーが束縛先を取り込む", パス: "shaders/direct_light_shading.slang", 内容: "import local_light_binding;\n" },
-        取り込みの見本 { 名前: "布のシェーダーが束縛先を取り込む", パス: "shaders/cloth_shading.slang", 内容: "import local_light_binding;\n" },
-        取り込みの見本 { 名前: "場面のシェーダーが記録の定義を取り込む", パス: "shaders/scene.slang", 内容: "import local_light_records;\n" },
+        取り込みの見本 {
+            名前: "直接光のシェーダーが束縛先を取り込む",
+            パス: "shaders/direct_light_shading.slang",
+            内容: "import local_light_binding;\n",
+        },
+        取り込みの見本 {
+            名前: "布のシェーダーが束縛先を取り込む",
+            パス: "shaders/cloth_shading.slang",
+            内容: "import local_light_binding;\n",
+        },
+        取り込みの見本 {
+            名前: "場面のシェーダーが記録の定義を取り込む",
+            パス: "shaders/scene.slang",
+            内容: "import local_light_records;\n",
+        },
     ]);
 }
 
 /// 再輸出は取り込みの並びを変えずに境界だけを消す。許した1箇所からでも落とす。
 #[test]
-fn 台帳が許した_1_箇所でも束縛先を_exported_import_で再輸出したら違反として報告する() {
+fn 台帳が許した1箇所でも束縛先をexported_importで再輸出したら違反として報告する() {
     見本ごとに違反が1件であることを確かめる(&[取り込みの見本 {
         名前: "許した1箇所からの再輸出",
         パス: "shaders/local_light_shading.slang",

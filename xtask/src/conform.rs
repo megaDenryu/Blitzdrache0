@@ -54,7 +54,7 @@ mod ワークスペースの依存の機能;
 #[path = "conform/不正なallow.rs"]
 pub(crate) mod 不正なallow;
 #[path = "conform/依存の白リスト.rs"]
-mod 依存の白リスト;
+pub(crate) mod 依存の白リスト;
 #[path = "conform/剛体の生の3つ組.rs"]
 pub(crate) mod 剛体の生の3つ組;
 #[path = "conform/助詞形の参照.rs"]

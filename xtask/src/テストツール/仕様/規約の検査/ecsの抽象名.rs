@@ -12,11 +12,19 @@ struct 配置の見本 {
 }
 
 #[test]
-fn blitz_ecs_の中で一般的な_ecs_の抽象名を使うと違反になりほかのクレートは巻き添えにしない() {
+fn blitz_ecsの中で一般的なecsの抽象名を使うと違反になりほかのクレートは巻き添えにしない() {
     let 原文 = concat!("pub struct Wor", "ld;\n");
     let 見本一覧 = [
-        配置の見本 { 名前: "blitz_ecs の中は違反", パス: "crates/blitz_ecs/src/lib.rs", 期待する違反の件数: 1 },
-        配置の見本 { 名前: "ほかのクレートは巻き添えにしない", パス: "crates/blitz_app/src/世界実行def/個体の識別子.rs", 期待する違反の件数: 0 },
+        配置の見本 {
+            名前: "blitz_ecs の中は違反",
+            パス: "crates/blitz_ecs/src/lib.rs",
+            期待する違反の件数: 1,
+        },
+        配置の見本 {
+            名前: "ほかのクレートは巻き添えにしない",
+            パス: "crates/blitz_app/src/世界実行def/個体の識別子.rs",
+            期待する違反の件数: 0,
+        },
     ];
     for 見本 in 見本一覧 {
         assert_eq!(個体群の基盤の抽象名を検査する(Path::new(見本.パス), 原文).len(), 見本.期待する違反の件数, "{}", 見本.名前);
