@@ -1,4 +1,5 @@
 //! 読めないフラグの値が、起動の引数の解析の境界で型付きの失敗になり、失敗の種類が見本ごとに合うことを確かめる。
+//! 布の参照比較の方式より前に置いた指定の拒否は、値が読めても並びで落ちる別の約束なので、別のテストにする。
 //! 種類を見本ごとに比べるのは、`is_err` だけでは別の理由で落ちた見本も通ってしまうためである。
 
 use crate::cli::{try_引数を解析する, 起動引数の解析Error};
@@ -11,14 +12,12 @@ struct 拒否の見本 {
 }
 
 #[rustfmt::skip]
-fn 見本一覧() -> [拒否の見本; 7] {
+fn 見本一覧() -> [拒否の見本; 5] {
     [
         拒否の見本 { 名前: "段差走査の範囲が1つの数", 引数一覧: &["--ibl-step-scan", "81", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
         拒否の見本 { 名前: "段差走査の範囲が3つの数", 引数一覧: &["--ibl-step-scan", "81,2,3", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
         拒否の見本 { 名前: "段差走査の範囲に数でない語", 引数一覧: &["--ibl-step-scan", "a,2", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
         拒否の見本 { 名前: "知らない形の語", 引数一覧: &["--local-visibility-shape", "torus"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::局所可視性の検収指定不正(_)) },
-        拒否の見本 { 名前: "曲げを方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-bending", "1", "--cloth-xpbd-reference", "0"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の曲げのコンプライアンス不正(_)) },
-        拒否の見本 { 名前: "題材の形を方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-shape", "horizontal-top-row"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::参照比較の題材の形不正(_)) },
         拒否の見本 { 名前: "読めない題材の形", 引数一覧: &["--cloth-xpbd-reference", "0", "--cloth-xpbd-reference-shape", "diagonal"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::参照比較の題材の形不正(_)) },
     ]
 }
@@ -33,9 +32,23 @@ fn 見本の失敗を確かめる(見本: &拒否の見本) -> Option<String> {
     }
 }
 
-/// 反証: 方式より前の指定を黙って読み捨てると、曲げを与えたつもりの検収が既定の曲げで通る。
 #[test]
 fn 読めないフラグの値は型付きの失敗になる() {
     let 失敗一覧: Vec<String> = 見本一覧().iter().filter_map(|見本| 見本の失敗を確かめる(見本).map(|理由| format!("見本「{}」: {理由}", 見本.名前))).collect();
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
+}
+
+#[rustfmt::skip]
+fn 方式より前の指定の見本一覧() -> [拒否の見本; 2] {
+    [
+        拒否の見本 { 名前: "曲げを方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-bending", "1", "--cloth-xpbd-reference", "0"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の曲げのコンプライアンス不正(_)) },
+        拒否の見本 { 名前: "題材の形を方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-shape", "horizontal-top-row"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::参照比較の題材の形不正(_)) },
+    ]
+}
+
+/// 反証: 方式より前の指定を黙って読み捨てると、曲げを与えたつもりの検収が既定の曲げで通る。
+#[test]
+fn 方式より前に置いた布の参照比較の指定は型付きの失敗になる() {
+    let 失敗一覧: Vec<String> = 方式より前の指定の見本一覧().iter().filter_map(|見本| 見本の失敗を確かめる(見本).map(|理由| format!("見本「{}」: {理由}", 見本.名前))).collect();
     assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
