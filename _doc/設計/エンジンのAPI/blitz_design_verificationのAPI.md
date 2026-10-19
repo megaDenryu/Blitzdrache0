@@ -2,7 +2,7 @@
 
 状態: 草案(今のコードの振る舞いをそのまま書いたもの。オーナー未承認)
 
-この文書は、`blitz_design_verification` の `lib.rs` が再公開する API を使う側から見た説明書である。根拠: `crates/blitz_design_verification/src/lib.rs:64`。
+この文書は、`blitz_design_verification` の `lib.rs` が再公開する API を使う側から見た説明書である。根拠: `crates/blitz_design_verification/src/lib.rs:52`。
 
 概念の定義は `_doc/設計/設計オントロジー.md` の第6節(関係・宣言・定義の式・グラフ)、第7節(モデルと依存の向き)、第8節(命題とルール)、第9節(三値・証拠・網羅性)、第10節(状態遷移モデルと探索)を参照する。参照元: `crates/blitz_design_verification/src/lib.rs:11`。
 
@@ -20,9 +20,9 @@
 
 ### 2.1 命題と項
 
-`命題` は `原子`・`否定`・`連言`・`選言`・`含意`・`全称`・`存在` を受け取り、各組み立てメソッドは渡された式を保持する。根拠: `crates/blitz_design_verification/src/proposition.rs:31`、`crates/blitz_design_verification/src/proposition.rs:50`。
+`命題` は `原子`・`否定`・`連言`・`選言`・`含意`・`全称`・`存在` を受け取り、各組み立てメソッドは渡された式を保持する。根拠: `crates/blitz_design_verification/src/proposition.rs:28`、`crates/blitz_design_verification/src/proposition.rs:47`。
 
-`非空の命題List::try_new`、`命題::try_連言を組む`、`命題::try_選言を組む` は、空の並びを `非空の命題Listの生成Error::並びが空である` で拒む。根拠: `crates/blitz_design_verification/src/proposition/nonempty.rs:32`、`crates/blitz_design_verification/src/proposition.rs:61`。
+`非空の命題List::try_new`、`命題::try_連言を組む`、`命題::try_選言を組む` は、空の並びを `非空の命題Listの生成Error::並びが空である` で拒む。根拠: `crates/blitz_design_verification/src/proposition/nonempty.rs:32`、`crates/blitz_design_verification/src/proposition.rs:58`。
 
 `非空の命題List::from先頭と残り` は先頭の後ろに残りを並べ、`一覧` と `件数` はその並びを読む。根拠: `crates/blitz_design_verification/src/proposition/nonempty.rs:40`。
 
@@ -52,9 +52,9 @@
 
 ### 2.2 三値と量化
 
-`命題の検証器::check命題` は `検証結果::証明済み(証拠)`・`反証済み(反例)`・`未決定(未決定の理由)` のどれかを返す。根拠: `crates/blitz_design_verification/src/verifier.rs:37`、`crates/blitz_design_verification/src/evidence.rs:30`。
+`命題の検証器::check命題` は `検証結果::証明済み(証拠)`・`反証済み(反例)`・`未決定(未決定の理由)` のどれかを返す。根拠: `crates/blitz_design_verification/src/verifier.rs:31`、`crates/blitz_design_verification/src/evidence.rs:30`。
 
-`結合を解く工程::new` は `原子と量化の対象集合の解き手` を借り、`命題を解く` は空の割り当てから評価を始め、原子の評価・対象の列挙・証拠の方式をその解き手へ問い合わせる。根拠: `crates/blitz_design_verification/src/verifier/combination.rs:21`、`crates/blitz_design_verification/src/verifier.rs:43`。
+`結合を解く工程::new` は `原子と量化の対象集合の解き手` を借り、`命題を解く` は空の割り当てから評価を始め、原子の評価・対象の列挙・証拠の方式をその解き手へ問い合わせる。根拠: `crates/blitz_design_verification/src/verifier/combination.rs:21`、`crates/blitz_design_verification/src/verifier.rs:37`。
 
 否定の評価と `検証結果::否定へ反転する` は証明済みと反証済みを交換し、未決定の理由を保つ。根拠: `crates/blitz_design_verification/src/verifier/combination.rs:33`、`crates/blitz_design_verification/src/verifier/三値の論理.rs:24`。
 
@@ -62,7 +62,7 @@
 
 含意の評価と `calc前件だけで含意が決まる結果` は、前件が反証済みなら証明済み、未決定なら未決定とし、前件が証明済みのときだけ後件の結果を使う。根拠: `crates/blitz_design_verification/src/verifier/三値の論理.rs:35`、`crates/blitz_design_verification/src/verifier/combination.rs:50`。
 
-`列挙した対象::new` は `呼び名`・`参照一覧`・`網羅性` を保持し、同名のメソッドは渡された値を返す。根拠: `crates/blitz_design_verification/src/verifier.rs:64`。
+`列挙した対象::new` は `呼び名`・`参照一覧`・`網羅性` を保持し、同名のメソッドは渡された値を返す。根拠: `crates/blitz_design_verification/src/verifier.rs:58`。
 
 全称の評価は、対象0件なら未決定、反例があれば反証済み、残る未決定があれば未決定、全件成立なら網羅性に従う結果を返す。根拠: `crates/blitz_design_verification/src/verifier/量化の判定.rs:47`。
 
@@ -78,11 +78,11 @@
 
 `検証結果::証明済みか` と `反証済みか` は該当する選択肢だけに真を返し、`反証済みの再現の材料` は反証済み以外では空の並びを返し、`表記` は結果と説明または未決定の理由を返す。根拠: `crates/blitz_design_verification/src/evidence.rs:91`。
 
-`検証の方式` の選択肢は方式の値であり、`記号実行` や `充足可能性判定` の値が在っても、このクレートが公開する具体の検証器は `構造の検証器` と `有限全数の検証器` である。根拠: `crates/blitz_design_verification/src/evidence.rs:70`、`crates/blitz_design_verification/src/lib.rs:69`、`crates/blitz_design_verification/src/lib.rs:79`。
+`検証の方式` の選択肢は方式の値であり、`記号実行` や `充足可能性判定` の値が在っても、このクレートが公開する具体の検証器は `構造の検証器` と `有限全数の検証器` である。根拠: `crates/blitz_design_verification/src/evidence.rs:70`、`crates/blitz_design_verification/src/lib.rs:57`、`crates/blitz_design_verification/src/lib.rs:67`。
 
-`命題名::new` は空白や空文字列を検査せず名前を保持し、`名前付きの命題::new` と `命題の集合::new` は渡された名前と命題を保持する。根拠: `crates/blitz_design_verification/src/specification/命題名def.rs:11`、`crates/blitz_design_verification/src/specification.rs:43`、`crates/blitz_design_verification/src/specification.rs:60`。
+`命題名::new` は空白や空文字列を検査せず名前を保持し、`名前付きの命題::new` と `命題の集合::new` は渡された名前と命題を保持する。根拠: `crates/blitz_design_verification/src/specification/命題名def.rs:11`、`crates/blitz_design_verification/src/specification.rs:40`、`crates/blitz_design_verification/src/specification.rs:57`。
 
-`命題の集合::check全件` は命題を並び順に検証し、`検証の集計` は証明済みの件数、反証済みの名前と反例、未決定の名前と理由を返し、空の集合では3つの件数を0にする。根拠: `crates/blitz_design_verification/src/specification.rs:75`、`crates/blitz_design_verification/src/specification.rs:84`。
+`命題の集合::check全件` は命題を並び順に検証し、`検証の集計` は証明済みの件数、反証済みの名前と反例、未決定の名前と理由を返し、空の集合では3つの件数を0にする。根拠: `crates/blitz_design_verification/src/specification.rs:72`、`crates/blitz_design_verification/src/specification.rs:81`。
 
 ## 3. 設計関係グラフを検証する
 
@@ -126,9 +126,9 @@
 
 `マーカーの実装::new` と `上位トレイトの宣言::new` は端点と出どころを保持し、`設計解釈マーカーの宣言の一覧::new` はマーカー・実装・上位トレイトの宣言の各並びを保持する。根拠: `crates/blitz_design_verification/src/各型に付いているマーカーの一覧def/設計解釈マーカーの宣言/マーカーの実装と上位トレイトの宣言def.rs:26`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def/設計解釈マーカーの宣言.rs:34`。
 
-グラフの `各型に付いているマーカーの一覧を貸す` が返す一覧は、宣言された設計解釈マーカーだけを上位へ辿り、標準トレイトを閉包へ加えない。根拠: `crates/blitz_design_verification/src/設計関係グラフdef.rs:111`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:39`。
+グラフの `各型に付いているマーカーの一覧を貸す` が返す一覧は、宣言された設計解釈マーカーだけを上位へ辿り、標準トレイトを閉包へ加えない。根拠: `crates/blitz_design_verification/src/設計関係グラフdef.rs:111`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:36`。
 
-`各型に付いているマーカーの一覧` は、概念のマーカー、マーカーを含むか、同じ名前のマーカーを持つ概念、同じ名前の設計解釈マーカー、宣言の端点に現れるかを返し、未登録の概念のマーカーは空になる。根拠: `crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:79`。
+`各型に付いているマーカーの一覧` は、概念のマーカー、マーカーを含むか、同じ名前のマーカーを持つ概念、同じ名前の設計解釈マーカー、宣言の端点に現れるかを返し、未登録の概念のマーカーは空になる。根拠: `crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:76`。
 
 ### 3.3 構造の検証で断定できる条件
 
@@ -226,13 +226,13 @@
 
 ### 5.2 有限全数の検証
 
-`有限全数の検証器::new` は探索結果のモデルと網羅性を受け取り、`状態遷移モデル` と `網羅性` で読み出せる。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:47`。
+`有限全数の検証器::new` は探索結果のモデルと網羅性を受け取り、`状態遷移モデル` と `網羅性` で読み出せる。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:44`。
 
-有限全数の列挙は到達可能な状態と到達可能な状態遷移だけを扱い、100,000件を超える対象を `未決定の理由::有限に列挙できない` で拒み、構造の対象集合も拒む。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:36`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:51`。
+有限全数の列挙は到達可能な状態と到達可能な状態遷移だけを扱い、100,000件を超える対象を `未決定の理由::有限に列挙できない` で拒み、構造の対象集合も拒む。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:33`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:51`。
 
 `発生命題` の評価は項が名指す状態遷移をモデル全体から探し、生成した出来事の有無で証明済みか反証済みを返し、状態遷移が無ければ未決定を返す。根拠: `crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:18`、`crates/blitz_design_verification/src/有限全数の検証器def/振る舞いの原子命題の答え.rs:16`。
 
-`状態遷移命題` の評価は、割り当ての中で最初にモデルの状態遷移と一致した項目を対象にし、指定した前状態・入力・後状態の一致を調べ、割り当てに状態遷移が無ければ未決定にする(判断3)。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:65`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:28`、`crates/blitz_design_verification/src/有限全数の検証器def/振る舞いの原子命題の答え.rs:38`。
+`状態遷移命題` の評価は、割り当ての中で最初にモデルの状態遷移と一致した項目を対象にし、指定した前状態・入力・後状態の一致を調べ、割り当てに状態遷移が無ければ未決定にする(判断3)。根拠: `crates/blitz_design_verification/src/有限全数の検証器def.rs:62`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:28`、`crates/blitz_design_verification/src/有限全数の検証器def/振る舞いの原子命題の答え.rs:38`。
 
 `到達可能性命題` の評価は、対象に到達すれば証明済み、到達せず網羅性が全件なら反証済み、全件でなければ未決定を返す。根拠: `crates/blitz_design_verification/src/有限全数の検証器def/振る舞いの原子命題の答え.rs:58`。
 
@@ -240,11 +240,11 @@
 
 ## 6. ルールから結論を導く
 
-`設計ルール::new` は名前と命題を保持し、`名前` と `命題` を返す。根拠: `crates/blitz_design_verification/src/ルールdef.rs:43`。
+`設計ルール::new` は名前と命題を保持し、`名前` と `命題` を返す。根拠: `crates/blitz_design_verification/src/ルールdef.rs:40`。
 
-`結論を導くためのルール::new` は名前・非空の前提・結論を保持し、`前提から結論を導出する` は前提を順に検証して、全て証明済みなら結論の証拠を `検証の方式::推論` として返す。根拠: `crates/blitz_design_verification/src/ルールdef.rs:61`、`crates/blitz_design_verification/src/ルールdef.rs:79`、`crates/blitz_design_verification/src/ルールdef.rs:107`。
+`結論を導くためのルール::new` は名前・非空の前提・結論を保持し、`前提から結論を導出する` は前提を順に検証して、全て証明済みなら結論の証拠を `検証の方式::推論` として返す。根拠: `crates/blitz_design_verification/src/ルールdef.rs:58`、`crates/blitz_design_verification/src/ルールdef.rs:76`、`crates/blitz_design_verification/src/ルールdef.rs:104`。
 
-同メソッドは結論自体を検証せず、前提が反証済みでも未決定でも `結論を導くためのルールの前提を証明できない` を返し、説明で両者を区別する。根拠: `crates/blitz_design_verification/src/ルールdef.rs:79`、`crates/blitz_design_verification/src/ルールdef.rs:92`。
+同メソッドは結論自体を検証せず、前提が反証済みでも未決定でも `結論を導くためのルールの前提を証明できない` を返し、説明で両者を区別する。根拠: `crates/blitz_design_verification/src/ルールdef.rs:76`、`crates/blitz_design_verification/src/ルールdef.rs:89`。
 
 `排他から不発生を導くためのルール` は、全称の本体が含意で、その後件が全称の変数における指定した一方の発生である場合だけ、後件を他方の不発生へ置き換え、それ以外では `None` を返す。根拠: `crates/blitz_design_verification/src/ルールdef/排他から不発生を導くためのルールdef.rs:26`。
 
@@ -259,17 +259,17 @@
 
 ### 判断2. 任意のモデルへ全件の網羅性を付けられる
 
-現在の `探索が組んだ状態遷移モデルと網羅性::new` は手作業のモデルにも `全件を数え上げた` を付けられ、有限全数の検証器は渡された網羅性を使う。根拠: `crates/blitz_design_verification/src/domain/exploration.rs:43`、`crates/blitz_design_verification/src/有限全数の検証器def.rs:47`。
-問題は、第10節の実物の状態遷移を呼ぶ探索を通さず証明済みを作れることであり、推奨は、任意のモデルを受ける生成を検証器自身のテスト専用にするか、呼び出し側の保証を要求する別の生成として明示することである。根拠: `crates/blitz_design_verification/src/有限全数の検証器def/有限全数tests/代表ケースtests.rs:13`。
+現在の `探索が組んだ状態遷移モデルと網羅性::new` は手作業のモデルにも `全件を数え上げた` を付けられ、有限全数の検証器は渡された網羅性を使う。根拠: `crates/blitz_design_verification/src/domain/exploration.rs:43`、`crates/blitz_design_verification/src/有限全数の検証器def.rs:44`。
+問題は、第10節の実物の状態遷移を呼ぶ探索を通さず証明済みを作れることであり、推奨は、任意のモデルを受ける生成を検証器自身のテスト専用にするか、呼び出し側の保証を要求する別の生成として明示することである。根拠: `crates/blitz_design_verification/src/テストツール/有限全数test準備/探索の結果.rs:8`。
 
 ### 判断3. 状態遷移命題の対象が暗黙の割り当て順で決まる
 
-現在の `状態遷移命題` は対象の状態遷移を持たず、検証器は割り当てで最初に見つかった状態遷移を照合するため、名指した3項だけの問いは未決定になり、複数の状態遷移を量化すると選択が割り当て順に依る。根拠: `crates/blitz_design_verification/src/原子命題def/状態遷移命題def.rs:9`、`crates/blitz_design_verification/src/有限全数の検証器def.rs:65`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:36`。
+現在の `状態遷移命題` は対象の状態遷移を持たず、検証器は割り当てで最初に見つかった状態遷移を照合するため、名指した3項だけの問いは未決定になり、複数の状態遷移を量化すると選択が割り当て順に依る。根拠: `crates/blitz_design_verification/src/原子命題def/状態遷移命題def.rs:9`、`crates/blitz_design_verification/src/有限全数の検証器def.rs:62`、`crates/blitz_design_verification/src/有限全数の検証器def/原子と量化の対象集合の解き手の実装.rs:36`。
 問題は、第8節の3項の問いだけから評価対象を読めないことであり、推奨は、対象の状態遷移を項で指定する形か、3項に合う状態遷移の有無を問う形の裁定である。根拠: `crates/blitz_design_verification/src/有限全数の検証器def/振る舞いの原子命題の答え.rs:38`。
 
 ### 判断4. 同じ名前のマーカーが複数あると原子と列挙で扱いが違う
 
-現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:94`。
+現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:91`。
 問題は、同じ名前の問いの一意性の扱いが揃わないことであり、推奨は、マーカーを識別用情報で指定するか、列挙にも一意性の検査を加えることである。根拠: `crates/blitz_design_verification/src/量化の語彙.rs:22`、`crates/blitz_design_verification/src/原子命題def/マーカー保有命題def.rs:12`。
 
 ### 判断5. Arc 以外の包みは別モジュールの同名型も剥がす
