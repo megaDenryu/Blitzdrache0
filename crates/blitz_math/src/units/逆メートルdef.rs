@@ -3,6 +3,7 @@
 use std::ops::{Add, Mul, Sub};
 
 use super::メートル;
+use super::単位の量の生成Error;
 
 /// 毎メートル単位の逆長さ。生値の取り出しは境界（GPU・外部API）専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
@@ -10,7 +11,21 @@ use super::メートル;
 pub struct 逆メートル(f32);
 
 impl 逆メートル {
-    pub fn new(値: f32) -> Self {
+    pub const fn new(値: f32) -> Self {
+        assert!(値.is_finite(), "逆メートル::new に渡す値は有限でなければならない。外から来た値は try_new で作る");
+        Self(値)
+    }
+
+    /// 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
+    pub fn try_new(値: f32) -> Result<Self, 単位の量の生成Error> {
+        if !値.is_finite() {
+            return Err(単位の量の生成Error::非有限値 { 値: f64::from(値) });
+        }
+        Ok(Self(値))
+    }
+
+    /// 値を検査せずに作る。単位の型どうしの演算と `blitz_math` の内側が使い、演算は検査しない(0秒で割れば無限大になる)。
+    pub(crate) const fn from検査なしの値(値: f32) -> Self {
         Self(値)
     }
 

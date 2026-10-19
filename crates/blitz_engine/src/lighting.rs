@@ -7,12 +7,6 @@ use blitz_render::{ライティング入力, ライティング入力Error, 光�
 
 #[path = "lighting/天空状態からの写し.rs"]
 mod 天空状態からの写し;
-#[cfg(test)]
-#[path = "lighting/天空状態からの写しtests.rs"]
-mod 天空状態からの写しtests;
-#[cfg(test)]
-#[path = "lighting/照明tests.rs"]
-mod 照明tests;
 
 /// 影の正射影が見る範囲の中心。既定シーンは原点近傍に置くため世界原点を注視する。
 const 影注視点メートル: f64 = 0.0;

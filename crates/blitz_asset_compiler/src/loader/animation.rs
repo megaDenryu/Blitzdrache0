@@ -27,9 +27,7 @@ pub(super) fn try_アニメーション一覧を取り出す(文書: &開いた�
             let 名前 = アニメーション.name().map(str::to_string).unwrap_or_else(|| format!("animation_{添字}"));
             let ジョイントチャンネル一覧 = チャンネルの群::try_ジョイントチャンネル一覧を取り出す(文書, &アニメーション, 関節解決, ジョイント数)?;
             let 継続秒 = calc継続秒(&ジョイントチャンネル一覧);
-            Ok(アニメーションクリップ {
-                名前, 継続秒, ジョイントチャンネル一覧
-            })
+            Ok(アニメーションクリップ::try_new(名前, 継続秒, ジョイントチャンネル一覧)?)
         })
         .collect()
 }
@@ -39,9 +37,9 @@ fn calc継続秒(一覧: &[ジョイントアニメーションチャンネル])
     let mut 最大 = 秒::default();
     for チャンネル in 一覧 {
         for 候補 in [
-            チャンネル.平行移動.as_ref().and_then(|c| c.時刻列.last()),
-            チャンネル.回転.as_ref().and_then(|c| c.時刻列.last()),
-            チャンネル.スケール.as_ref().and_then(|c| c.時刻列.last()),
+            チャンネル.平行移動.as_ref().and_then(|c| c.時刻列().last()),
+            チャンネル.回転.as_ref().and_then(|c| c.時刻列().last()),
+            チャンネル.スケール.as_ref().and_then(|c| c.時刻列().last()),
         ]
         .into_iter()
         .flatten()

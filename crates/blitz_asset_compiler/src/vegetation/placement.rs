@@ -4,7 +4,7 @@
 
 use blitz_engine::個体配置;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::{アセットのコンパイルError, 植生の配置のコンパイルError};
 use crate::placement::決定的な値::{用途, 零以上一未満};
 
 /// 配置を敷き詰める正方領域の一辺。一辺100メートルのチャンクの内側に収め、個体数が変わっても領域は変えない。
@@ -28,14 +28,14 @@ const 個体数の上限: usize = 65_535 * 65_535;
 
 pub(crate) fn try_calc配置列(個体数: usize) -> Result<Vec<個体配置>, アセットのコンパイルError> {
     if 個体数 == 0 || 個体数 > 個体数の上限 {
-        return Err(アセットのコンパイルError::植生個体数不正(個体数));
+        return Err(植生の配置のコンパイルError::植生個体数不正(個体数).into());
     }
     let 列数 = 正方格子の列数(個体数);
     let 刻み = 配置領域の一辺メートル / f32::from(列数);
     let 中心添字 = (f32::from(列数) - 1.0) * 0.5;
     let mut 配置一覧 = Vec::with_capacity(個体数);
     for 添字 in 0..個体数 {
-        let 添字u64 = u64::try_from(添字).map_err(|_| アセットのコンパイルError::植生個体数不正(個体数))?;
+        let 添字u64 = u64::try_from(添字).map_err(|_| 植生の配置のコンパイルError::植生個体数不正(個体数))?;
         let 列 = f32::from(try_to整数(添字 % usize::from(列数), 個体数)?);
         let 行 = f32::from(try_to整数(添字 / usize::from(列数), 個体数)?);
         let x = calc座標(列, 中心添字, 刻み, 零以上一未満(種, 添字u64, 用途::X方向の揺らぎ));
@@ -66,5 +66,5 @@ fn 正方格子の列数(個体数: usize) -> u16 {
 }
 
 fn try_to整数(値: usize, 個体数: usize) -> Result<u16, アセットのコンパイルError> {
-    u16::try_from(値).map_err(|_| アセットのコンパイルError::植生個体数不正(個体数))
+    u16::try_from(値).map_err(|_| 植生の配置のコンパイルError::植生個体数不正(個体数).into())
 }

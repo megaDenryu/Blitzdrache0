@@ -23,18 +23,14 @@ mod ニュートンメートルdef;
 mod ニュートンメートル秒def;
 #[path = "units/ニュートン秒def.rs"]
 mod ニュートン秒def;
-#[cfg(test)]
-#[path = "units/メートルtests.rs"]
-mod メートルtests;
 #[path = "units/メートル毎秒def.rs"]
 mod メートル毎秒def;
 #[path = "units/メートル毎秒毎秒def.rs"]
 mod メートル毎秒毎秒def;
 #[path = "units/ラジアン毎秒def.rs"]
 mod ラジアン毎秒def;
-#[cfg(test)]
-#[path = "units/単位の算術tests.rs"]
-mod 単位の算術tests;
+#[path = "units/単位の量の生成errordef.rs"]
+mod 単位の量の生成errordef;
 #[path = "units/単位変換errordef.rs"]
 mod 単位変換errordef;
 #[path = "units/大域メートルdef.rs"]
@@ -68,6 +64,7 @@ pub use ニュートン秒def::ニュートン秒;
 pub use メートル毎秒def::メートル毎秒;
 pub use メートル毎秒毎秒def::メートル毎秒毎秒;
 pub use ラジアン毎秒def::ラジアン毎秒;
+pub use 単位の量の生成errordef::単位の量の生成Error;
 pub use 単位変換errordef::単位変換Error;
 pub use 大域メートルdef::大域メートル;
 pub use 大域秒def::大域秒;

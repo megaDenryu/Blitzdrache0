@@ -10,6 +10,6 @@ use blitz_math::メートル;
 fn 影響半径は有限かつ正でなければ作れない() {
     assert!(影響半径::try_new(メートル::new(0.0)).is_err());
     assert!(影響半径::try_new(メートル::new(-1.0)).is_err());
-    assert!(影響半径::try_new(メートル::new(f32::INFINITY)).is_err());
-    assert!(影響半径::try_new(メートル::new(f32::NAN)).is_err());
+    assert!(影響半径::try_new(メートル::new(1.0) * f32::INFINITY).is_err());
+    assert!(影響半径::try_new(メートル::new(1.0) * f32::NAN).is_err());
 }

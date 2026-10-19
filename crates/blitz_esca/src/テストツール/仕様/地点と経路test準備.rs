@@ -65,7 +65,7 @@ pub fn テストの地図を組む() -> Arc<地点と経路のグラフ> {
 
 impl 経路の開閉の規則 {
     /// テストの地図を持つ規則。
-    pub(crate) fn fromテストの地図() -> Self {
+    pub(crate) fn fromテスト用の地図() -> Self {
         Self::new(テストの地図を組む())
     }
 }

@@ -22,13 +22,12 @@ mod vertex;
 mod セルの四隅def;
 #[path = "遠景地形/粗い格子の寸法.rs"]
 mod 粗い格子の寸法;
+#[path = "遠景地形/粗い格子点の添字def.rs"]
+mod 粗い格子点の添字def;
 #[path = "遠景地形/細分点def.rs"]
 mod 細分点def;
 #[path = "遠景地形/細分点の走査def.rs"]
 mod 細分点の走査def;
-#[cfg(test)]
-#[path = "遠景地形/遠景地形tests.rs"]
-mod 遠景地形tests;
 
 use std::path::PathBuf;
 

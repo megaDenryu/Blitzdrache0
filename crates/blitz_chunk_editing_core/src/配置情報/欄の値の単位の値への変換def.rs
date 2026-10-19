@@ -29,8 +29,7 @@ impl 欄の値の単位の値への変換 for 欄の値 {
 
     fn try_to大域メートル(&self) -> Result<大域メートル, 配置情報の欄の適用Error> {
         match self {
-            Self::メートル(数) if 数.値().is_finite() => Ok(大域メートル::new(数.値())),
-            Self::メートル(_) => Err(配置情報の値の生成Error::位置が有限でない.into()),
+            Self::メートル(数) => 大域メートル::try_new(数.値()).map_err(|_| 配置情報の値の生成Error::位置が有限でない.into()),
             Self::文字列(_) | Self::度(_) | Self::倍率(_) => Err(配置情報の欄の適用Error::欄の値の種類が違う),
         }
     }

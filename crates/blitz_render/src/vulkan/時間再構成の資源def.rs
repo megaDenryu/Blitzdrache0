@@ -23,7 +23,7 @@ mod input;
 #[path = "時間再構成の資源def/pipeline.rs"]
 mod pipeline;
 #[path = "時間再構成の資源def/setting.rs"]
-pub(crate) mod setting;
+mod setting;
 #[path = "時間再構成の資源def/履歴の状態def.rs"]
 mod 履歴の状態def;
 #[path = "時間再構成の資源def/履歴の組def.rs"]

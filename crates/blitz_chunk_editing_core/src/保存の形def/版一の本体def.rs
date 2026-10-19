@@ -30,12 +30,12 @@ impl 版1の本体 {
         let (_南北, 残り) = 残り.split_first_chunk::<番号1つのバイト数>().ok_or(足りない)?;
         let (点の数, 残り) = 残り.split_first_chunk::<{ size_of::<u16>() }>().ok_or(足りない)?;
         let (一辺の長さ, 残り) = 残り.split_first_chunk::<単精度1つのバイト数>().ok_or(足りない)?;
-        let 寸法 = 高さ場の格子の寸法::try_new(u16::from_le_bytes(*点の数), メートル::new(f32::from_le_bytes(*一辺の長さ))).map_err(世界のファイルの読み込みError::寸法が不正)?;
+        let 寸法 = 高さ場の格子の寸法::try_new(u16::from_le_bytes(*点の数), メートル::try_new(f32::from_le_bytes(*一辺の長さ))?).map_err(世界のファイルの読み込みError::寸法が不正)?;
         let (高さのバイト列, 余り) = 残り.as_chunks::<単精度1つのバイト数>();
         if !余り.is_empty() {
             return Err(世界のファイルの読み込みError::高さの並びが4バイトで割り切れない);
         }
-        let 高さの並び = 高さのバイト列.iter().map(|四バイト| メートル::new(f32::from_le_bytes(*四バイト))).collect();
+        let 高さの並び = 高さのバイト列.iter().map(|四バイト| メートル::try_new(f32::from_le_bytes(*四バイト))).collect::<Result<Vec<_>, _>>()?;
         let 高さ場 = 高さ場::try_from高さの並び(寸法, 高さの並び).map_err(世界のファイルの読み込みError::高さの並びが不正)?;
         Ok(Self { 高さ場 })
     }

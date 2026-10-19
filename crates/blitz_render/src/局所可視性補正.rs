@@ -25,7 +25,7 @@ mod bake;
 #[path = "局所可視性補正/error.rs"]
 mod error;
 #[path = "局所可視性補正/narrowing.rs"]
-pub(crate) mod narrowing;
+mod narrowing;
 #[path = "局所可視性補正/rotation.rs"]
 mod rotation;
 #[path = "局所可視性補正/settings.rs"]

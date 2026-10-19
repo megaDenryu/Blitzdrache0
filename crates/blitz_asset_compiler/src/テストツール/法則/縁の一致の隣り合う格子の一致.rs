@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_engine::チャンク座標;
+use blitz_math::メートル;
 
 use crate::テストツール::縁の一致test準備::{大域の高さ, 東西に並ぶ二つの格子, 格子をファイルへ書いたソース一覧, 目録の一辺, 諸元, 重なり幅};
 use crate::{checkソースの高さ格子の重なり帯が一致すること, チャンクの高さ格子, 縁の一致の確認Error};
@@ -50,7 +51,7 @@ fn calc重なり帯の一点を書き換えた格子(元の格子: &高さ格子
     let 辺 = i32::try_from(諸元.保存辺長()).unwrap();
     let 位置 = usize::try_from((格子添字z + 重なり) * 辺 + (格子添字x + 重なり)).unwrap();
     let mut 高さ一覧 = 元の格子.高さ一覧().to_vec();
-    高さ一覧[位置] += 1.0;
+    高さ一覧[位置] = 高さ一覧[位置] + メートル::new(1.0);
     高さ格子::try_new(諸元, 高さ一覧).unwrap()
 }
 

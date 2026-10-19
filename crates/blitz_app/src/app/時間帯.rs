@@ -10,6 +10,9 @@ mod wiring;
 #[cfg(test)]
 #[path = "時間帯/ゲームとエディターの描画入力の一致tests.rs"]
 mod ゲームとエディターの描画入力の一致tests;
+#[cfg(test)]
+#[path = "時間帯/テストの起動設定の作成.rs"]
+mod テストの起動設定の作成;
 #[path = "時間帯/段差走査def.rs"]
 mod 段差走査def;
 #[path = "時間帯/自動露出の経過秒.rs"]
@@ -19,9 +22,6 @@ pub(in crate::app) mod 見え方の方式の組の決定;
 #[cfg(test)]
 #[path = "時間帯/見え方の方式の組の決定tests.rs"]
 mod 見え方の方式の組の決定tests;
-#[cfg(test)]
-#[path = "時間帯/試験の起動設定の作成.rs"]
-mod 試験の起動設定の作成;
 #[cfg(test)]
 #[path = "時間帯/間接照明の連鎖tests.rs"]
 mod 間接照明の連鎖tests;

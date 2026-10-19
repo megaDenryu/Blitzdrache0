@@ -5,8 +5,6 @@
 mod data;
 #[path = "cloth/error.rs"]
 mod error;
-#[path = "cloth/generate.rs"]
-mod generate;
 #[path = "cloth/material.rs"]
 mod material;
 #[path = "cloth/particle.rs"]
@@ -15,23 +13,10 @@ mod particle;
 mod reference;
 #[path = "cloth/spec.rs"]
 mod spec;
-#[cfg(test)]
-#[path = "cloth/参照計算tests.rs"]
-mod 参照計算tests;
-#[cfg(test)]
-#[path = "cloth/参照計算test準備.rs"]
-mod 参照計算test準備;
-#[cfg(test)]
-#[path = "cloth/参照計算の床tests.rs"]
-mod 参照計算の床tests;
-#[cfg(test)]
-#[path = "cloth/参照計算の曲げtests.rs"]
-mod 参照計算の曲げtests;
+#[path = "cloth/布の初期形状def.rs"]
+mod 布の初期形状def;
 #[path = "cloth/布の彩色済み拘束def.rs"]
 mod 布の彩色済み拘束def;
-#[cfg(test)]
-#[path = "cloth/布の彩色済み拘束tests.rs"]
-mod 布の彩色済み拘束tests;
 #[path = "cloth/拘束グラフへの写像.rs"]
 mod 拘束グラフへの写像;
 #[path = "cloth/曲げ拘束def.rs"]
@@ -50,9 +35,6 @@ mod 格子の粒子;
 mod 格子の距離拘束;
 #[path = "cloth/添字の変換.rs"]
 mod 添字の変換;
-#[cfg(test)]
-#[path = "cloth/生成tests.rs"]
-mod 生成tests;
 #[path = "cloth/距離拘束def.rs"]
 mod 距離拘束def;
 
@@ -60,7 +42,7 @@ pub use data::布データ;
 pub use error::布の生成Error;
 pub use material::布の物性;
 pub use particle::粒子;
-pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計};
+pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計, 速度減衰係数, 速度減衰係数の生成Error};
 pub use spec::{布の敷き方, 布の生成条件, 既定一辺粒子数};
 pub use 布の彩色済み拘束def::布の彩色済み拘束;
 pub use 曲げ拘束def::曲げ拘束;

@@ -70,20 +70,20 @@ impl 設定の保存の形 {
         match 版だけ.版 {
             今の版 => serde_json::from_slice(内容).map_err(設定の読み込みError::内容を読めなかった),
             版1 => serde_json::from_slice::<版1の設定の保存の形>(内容)
-                .map(版1の設定の保存の形::into今の版の設定の保存の形)
-                .map_err(設定の読み込みError::内容を読めなかった),
+                .map_err(設定の読み込みError::内容を読めなかった)
+                .and_then(版1の設定の保存の形::try_into今の版の設定の保存の形),
             知らない版 => Err(設定の読み込みError::知らない版(知らない版)),
         }
     }
 
     /// 設定へ変える。
-    pub(super) fn into設定(self) -> エディターの利用者ごとの設定 {
-        エディターの利用者ごとの設定 {
+    pub(super) fn try_into設定(self) -> Result<エディターの利用者ごとの設定, 設定の読み込みError> {
+        Ok(エディターの利用者ごとの設定 {
             メインのウインドウ: self
                 .メインのウインドウ
                 .map(|ウインドウ| メインのウインドウの位置と大きさ::new(PhysicalPosition::new(ウインドウ.左, ウインドウ.上), PhysicalSize::new(ウインドウ.幅, ウインドウ.高さ))),
             並べ方: エディターのパネルの並べ方::from保存した並べ方(self.並べ方),
-            シーンビューの状態: self.シーンビューの状態list.into_iter().map(シーンビューの状態の保存の形::into番号と保存した状態).collect(),
-        }
+            シーンビューの状態: self.シーンビューの状態list.into_iter().map(シーンビューの状態の保存の形::try_into番号と保存した状態).collect::<Result<_, _>>()?,
+        })
     }
 }

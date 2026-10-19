@@ -42,14 +42,8 @@ mod 升目の中の掃引の問い合わせ;
 mod 升目の地表の三角形def;
 #[path = "カプセルの掃引/半径の下限.rs"]
 mod 半径の下限;
-#[cfg(test)]
-#[path = "カプセルの掃引/半径の下限tests.rs"]
-mod 半径の下限tests;
 #[path = "カプセルの掃引/地表の三角形の内側.rs"]
 mod 地表の三角形の内側;
-#[cfg(test)]
-#[path = "カプセルの掃引/掃引の問い合わせtests.rs"]
-mod 掃引の問い合わせtests;
 #[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]
 mod 掃引の走査が調べた範囲def;
 #[path = "カプセルの掃引/接触の向き.rs"]

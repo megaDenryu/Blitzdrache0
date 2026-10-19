@@ -38,7 +38,7 @@ impl 超過を許すファイル {
 }
 
 /// 注意: 完成物の形をそのまま写す宣言の並びが1つのデータを成すファイルだけを載せる。上限は置かない。
-pub(super) const 宣言的データリテラルの一覧: [超過を許すファイル; 27] = [
+pub(super) const 宣言的データリテラルの一覧: [超過を許すファイル; 24] = [
     超過を許すファイル {
         パス: "xtask/src/main.rs",
         超過を許した理由: "Rustがクレートの根の mod の宣言を1つのファイルへ集めることを要求するため、コマンドを足すたびに必ず超える。並びは宣言的なデータであり、分割すると一覧性そのものが壊れる",
@@ -67,24 +67,21 @@ pub(super) const 宣言的データリテラルの一覧: [超過を許すファ
         パス: "crates/blitz_design_verification/src/導出/役割の型引数の規則表.rs",
         超過を許した理由: "関数の役割の型引数の位置1つにつき1行の規則を並べた表であり、手続きを持たない。関数の役割の名前が長いため行が折り返されて伸び、表を分けると、関数の役割ごとにどの位置を何の役目で受け取るかを1か所で見渡せなくなる",
     },
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_collision/src/shape.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_collision/src/高さ場.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_math/src/frame.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_sim/src/contact.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_sim/src/xpbd.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_app/src/cli.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_asset_compiler/src/lib.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_chunk_editing_view/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_editor_view/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_editor_core/src/lib.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/sky.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/vulkan.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/クラスタ多光源.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/局所可視性補正.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("xtask/src/conform.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/テストツール/仕様.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/vulkan/frame/record.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_collision/src/テストツール/法則.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/テストツール/契約.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/テストツール/法則.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_sim/src/テストツール/法則.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/テストツール/法則.rs"),
 ];

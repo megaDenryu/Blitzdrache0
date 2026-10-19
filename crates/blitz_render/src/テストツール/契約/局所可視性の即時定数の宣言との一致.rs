@@ -71,29 +71,40 @@ fn 欄の一覧(期待: &[(&str, &str, usize)]) -> Vec<宣言の欄> {
         .collect()
 }
 
-#[test]
-fn シェーダーの射影の量はcpu側の先頭24バイトと同じ並びである() {
-    let 並び = 欄の並びを読む(射影の原文, "LocalVisibilityProjectionConstants");
-    let 期待 = 欄の一覧(&[("float", "nearClip", 0), ("float", "farClip", 4), ("float", "ndcToVerticalScale", 8), ("float", "aspectRatio", 12), ("float2", "pixelJitterNdc", 16)]);
-    assert_eq!(並び.欄一覧, 期待);
-    assert_eq!(並び.バイト数, 24);
+/// 局所可視性のシェーダーの構造体1つの宣言と、CPU側の欄の並び(型・名前・開始位置)とバイト数。
+struct 局所可視性の宣言の見本 {
+    名前: &'static str,
+    原文: &'static str,
+    構造体名: &'static str,
+    欄一覧: &'static [(&'static str, &'static str, usize)],
+    バイト数: usize,
+}
+
+/// 即時定数の見本の欄一覧に映し方の番号が無いことが、映し方を即時定数でなく特殊化定数で運ぶ約束を固定する。
+#[rustfmt::skip]
+fn 局所可視性の宣言の見本一覧() -> [局所可視性の宣言の見本; 2] {
+    [
+        局所可視性の宣言の見本 { 名前: "射影の量", 原文: 射影の原文, 構造体名: "LocalVisibilityProjectionConstants", 欄一覧: &[("float", "nearClip", 0), ("float", "farClip", 4), ("float", "ndcToVerticalScale", 8), ("float", "aspectRatio", 12), ("float2", "pixelJitterNdc", 16)], バイト数: 24 },
+        局所可視性の宣言の見本 { 名前: "即時定数", 原文: 即時定数の原文, 構造体名: "LocalVisibilitySetting", 欄一覧: &[("LocalVisibilityProjectionConstants", "projectionConstants", 0), ("uint2", "extent", 24), ("float", "occlusionRadius", 32), ("float", "depthBiasScale", 36), ("float", "falloffHoldScale", 40), ("float", "falloffEndScale", 44), ("uint", "sampleCount", 48), ("float", "occlusionSameSurfaceTolerance", 52), ("uint", "blurPixelRadius", 56), ("float", "blurSameSurfaceTolerance", 60)], バイト数: 即時定数のバイト数() },
+    ]
+}
+
+fn 即時定数のバイト数() -> usize {
+    usize::try_from(即時定数バイト数).unwrap_or_else(|誤り| panic!("即時定数のバイト数がusizeに収まらない: {誤り}"))
 }
 
 #[test]
-fn シェーダーの即時定数はcpu側と同じ並びで映し方の番号を置かない() {
-    let 並び = 欄の並びを読む(即時定数の原文, "LocalVisibilitySetting");
-    let 期待 = 欄の一覧(&[
-        ("LocalVisibilityProjectionConstants", "projectionConstants", 0),
-        ("uint2", "extent", 24),
-        ("float", "occlusionRadius", 32),
-        ("float", "depthBiasScale", 36),
-        ("float", "falloffHoldScale", 40),
-        ("float", "falloffEndScale", 44),
-        ("uint", "sampleCount", 48),
-        ("float", "occlusionSameSurfaceTolerance", 52),
-        ("uint", "blurPixelRadius", 56),
-        ("float", "blurSameSurfaceTolerance", 60),
-    ]);
-    assert_eq!(並び.欄一覧, 期待);
-    assert_eq!(Ok(並び.バイト数), usize::try_from(即時定数バイト数));
+fn 局所可視性のシェーダーの宣言はcpu側と同じ並びである() {
+    let mut 失敗一覧 = Vec::new();
+    for 見本 in 局所可視性の宣言の見本一覧() {
+        let 並び = 欄の並びを読む(見本.原文, 見本.構造体名);
+        let 期待 = 欄の一覧(見本.欄一覧);
+        if 並び.欄一覧 != 期待 {
+            失敗一覧.push(format!("見本「{}」: 欄の並び{:?}が期待{期待:?}と食い違う", 見本.名前, 並び.欄一覧));
+        }
+        if 並び.バイト数 != 見本.バイト数 {
+            失敗一覧.push(format!("見本「{}」: バイト数{}が期待{}と食い違う", 見本.名前, 並び.バイト数, 見本.バイト数));
+        }
+    }
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }

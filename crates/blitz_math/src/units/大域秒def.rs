@@ -4,6 +4,7 @@ use std::ops::{Add, Mul, Sub};
 
 use glam::DVec3;
 
+use super::単位の量の生成Error;
 use super::{単位変換Error, 秒};
 
 /// 永続世界の絶対時刻や長い経過を表すf64精度の秒。
@@ -13,8 +14,17 @@ use super::{単位変換Error, 秒};
 pub struct 大域秒(f64);
 
 impl 大域秒 {
-    pub fn new(値: f64) -> Self {
+    pub const fn new(値: f64) -> Self {
+        assert!(値.is_finite(), "大域秒::new に渡す値は有限でなければならない。外から来た値は try_new で作る");
         Self(値)
+    }
+
+    /// 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
+    pub fn try_new(値: f64) -> Result<Self, 単位の量の生成Error> {
+        if !値.is_finite() {
+            return Err(単位の量の生成Error::非有限値 { 値 });
+        }
+        Ok(Self(値))
     }
 
     pub fn 値(&self) -> f64 {
@@ -56,28 +66,5 @@ impl Mul<f64> for 大域秒 {
 
     fn mul(self, 倍率: f64) -> Self {
         Self(self.0 * 倍率)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{単位変換Error, 大域秒};
-
-    #[test]
-    fn 一日ぶんの秒はf32へ正確に狭まる() {
-        let 狭めた = 大域秒::new(86_400.0).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Ok(86_400.0));
-    }
-
-    #[test]
-    fn f32の表現範囲を超えたら型付きエラーになる() {
-        let 狭めた = 大域秒::new(f64::from(f32::MAX) * 2.0).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::単精度範囲外));
-    }
-
-    #[test]
-    fn 非有限値は型付きエラーになる() {
-        let 狭めた = 大域秒::new(f64::NAN).try_to秒();
-        assert_eq!(狭めた.map(|値| 値.値()), Err(単位変換Error::非有限値));
     }
 }

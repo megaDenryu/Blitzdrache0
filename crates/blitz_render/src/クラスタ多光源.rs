@@ -22,7 +22,7 @@ mod cell_frustum;
 #[path = "クラスタ多光源/interval.rs"]
 mod interval;
 #[path = "クラスタ多光源/narrowing.rs"]
-pub(crate) mod narrowing;
+mod narrowing;
 #[path = "クラスタ多光源/クラスタの奥行き範囲def.rs"]
 mod クラスタの奥行き範囲def;
 #[path = "クラスタ多光源/クラスタ写像def.rs"]

@@ -20,12 +20,6 @@ mod プリミティブ描画範囲def;
 mod 可視個体区間参照def;
 #[path = "プリミティブ描画項目/材質束縛参照def.rs"]
 mod 材質束縛参照def;
-#[cfg(test)]
-#[path = "プリミティブ描画項目/組み立てtests.rs"]
-mod 組み立てtests;
-#[cfg(test)]
-#[path = "プリミティブ描画項目/組み立てtest準備.rs"]
-mod 組み立てtest準備;
 
 pub use error::プリミティブ描画項目の組み立てError;
 pub use fragment::静的描画片;

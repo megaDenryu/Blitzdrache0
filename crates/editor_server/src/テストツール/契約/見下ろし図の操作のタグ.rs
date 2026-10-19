@@ -45,12 +45,19 @@ fn 見下ろし図の8つのコマンドの選択肢() -> Vec<編集コマンド
 // 参照: `_doc/設計/見下ろし図による地形編集.md`「判断2」
 #[test]
 fn 見下ろし図の8つのコマンドの選択肢は保存の文字列を往復して一致する() {
+    let mut 失敗一覧 = Vec::new();
     for コマンド in 見下ろし図の8つのコマンドの選択肢() {
         let 直列化した値 = serde_json::to_value(&コマンド).unwrap();
-        assert!(直列化した値.get("種類").is_some(), "種類のタグが無い: {直列化した値}");
+        let 名前 = 直列化した値.get("種類").map_or_else(|| format!("{コマンド:?}"), ToString::to_string);
+        if 直列化した値.get("種類").is_none() {
+            失敗一覧.push(format!("見本「{名前}」: 種類のタグが無い: {直列化した値}"));
+        }
         let 戻り: 編集コマンド = serde_json::from_value(直列化した値).unwrap();
-        assert_eq!(戻り, コマンド);
+        if 戻り != コマンド {
+            失敗一覧.push(format!("見本「{名前}」: 往復して一致しない"));
+        }
     }
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
 
 // 参照: `_doc/設計/見下ろし図による地形編集.md`「判断2」

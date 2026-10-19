@@ -9,9 +9,6 @@ mod displacement;
 mod force;
 #[path = "frame/impulse.rs"]
 mod impulse;
-#[cfg(test)]
-#[path = "frame/light_clip_projection_tests.rs"]
-mod light_clip_projection_tests;
 #[path = "frame/position.rs"]
 mod position;
 #[path = "frame/rotation.rs"]
@@ -26,21 +23,12 @@ mod transform;
 mod trs;
 #[path = "frame/two_tier_position.rs"]
 mod two_tier_position;
-#[cfg(test)]
-#[path = "frame/two_tier_position_accumulation_tests.rs"]
-mod two_tier_position_accumulation_tests;
 #[path = "frame/two_tier_position_algebra.rs"]
 mod two_tier_position_algebra;
 #[path = "frame/two_tier_position_error.rs"]
 mod two_tier_position_error;
-#[cfg(test)]
-#[path = "frame/two_tier_position_tests.rs"]
-mod two_tier_position_tests;
 #[path = "frame/velocity.rs"]
 mod velocity;
-#[cfg(test)]
-#[path = "frame/カメラ相対の変換tests.rs"]
-mod カメラ相対の変換tests;
 #[path = "frame/カメラ相対位置def.rs"]
 mod カメラ相対位置def;
 #[path = "frame/クォータニオンの生成errordef.rs"]
@@ -49,9 +37,6 @@ mod クォータニオンの生成errordef;
 mod ベクトル量;
 #[path = "frame/位置と変位.rs"]
 mod 位置と変位;
-#[cfg(test)]
-#[path = "frame/回転tests.rs"]
-mod 回転tests;
 #[path = "frame/回転の力学.rs"]
 mod 回転の力学;
 #[cfg(test)]
@@ -61,9 +46,6 @@ mod 回転の力学tests;
 mod 回転の合成;
 #[path = "frame/回転の角度の組def.rs"]
 mod 回転の角度の組def;
-#[cfg(test)]
-#[path = "frame/回転の角度の組tests.rs"]
-mod 回転の角度の組tests;
 #[path = "frame/回転ベクトルdef.rs"]
 mod 回転ベクトルdef;
 #[path = "frame/回転衝撃def.rs"]
@@ -74,23 +56,14 @@ mod 変位の代数;
 mod 変換の生成;
 #[path = "frame/大域ワールド位置def.rs"]
 mod 大域ワールド位置def;
-#[cfg(test)]
-#[path = "frame/大域ワールド位置tests.rs"]
-mod 大域ワールド位置tests;
 #[path = "frame/大域ワールド位置と変位.rs"]
 mod 大域ワールド位置と変位;
-#[cfg(test)]
-#[path = "frame/射影の量tests.rs"]
-mod 射影の量tests;
 #[path = "frame/射影の量の生成errordef.rs"]
 mod 射影の量の生成errordef;
 #[path = "frame/平行投影の量def.rs"]
 mod 平行投影の量def;
 #[path = "frame/慣性テンソルdef.rs"]
 mod 慣性テンソルdef;
-#[cfg(test)]
-#[path = "frame/方向tests.rs"]
-mod 方向tests;
 #[path = "frame/方向の代数.rs"]
 mod 方向の代数;
 #[path = "frame/方向の生成errordef.rs"]
@@ -107,9 +80,10 @@ mod 角の勾配def;
 mod 角速度def;
 #[path = "frame/軸から求める回転.rs"]
 mod 軸から求める回転;
-#[cfg(test)]
-#[path = "frame/軸から求める回転tests.rs"]
-mod 軸から求める回転tests;
+#[path = "frame/軸ごとの倍率def.rs"]
+mod 軸ごとの倍率def;
+#[path = "frame/軸ごとの倍率の生成errordef.rs"]
+mod 軸ごとの倍率の生成errordef;
 #[path = "frame/軸のまわりの角度と回転の行き来.rs"]
 mod 軸のまわりの角度と回転の行き来;
 #[path = "frame/逆慣性テンソルdef.rs"]
@@ -145,6 +119,8 @@ pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成E
 pub use 符号付きの座標軸def::符号付きの座標軸;
 pub use 角の勾配def::角の勾配;
 pub use 角速度def::角速度;
+pub use 軸ごとの倍率def::軸ごとの倍率;
+pub use 軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
 pub use 逆慣性テンソルdef::逆慣性テンソル;
 pub use 透視投影の量def::透視投影の量;
 pub use 面積ベクトルdef::面積ベクトル;

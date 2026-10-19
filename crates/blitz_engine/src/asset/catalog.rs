@@ -6,7 +6,7 @@
 //! 2つを型で分けるのは、相対のまま読み口へ渡すと作業ディレクトリを基準に開いてしまい、置き場を移した実行で生成物が見つからないためである。
 //! 参照: `_doc/計画/ユビキタス言語/資産ストリーミング/オープンワールド/確定した語.md`「カタログ」、`_doc/設計/パスの宣言.md`。
 
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use blitz_file::{相対ファイルパス, 絶対ファイルパス};
@@ -17,7 +17,7 @@ use super::{アセットメタデータdef::アセットメタデータ, カタ�
 /// アセットID → 生成物の対応表。
 #[derive(Debug)]
 pub struct カタログ<生成物の指し方 = 絶対ファイルパス> {
-    登録一覧: HashMap<アセットID, カタログ項目<生成物の指し方>>,
+    登録一覧: BTreeMap<アセットID, カタログ項目<生成物の指し方>>,
     世界の由来: 世界の由来,
 }
 
@@ -28,7 +28,7 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
     /// 空のカタログを作る。
     pub fn empty() -> Self {
         Self {
-            登録一覧: HashMap::new(),
+            登録一覧: BTreeMap::new(),
             世界の由来: 世界の由来::生成による由来を持たない,
         }
     }
@@ -59,11 +59,7 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
         self.登録一覧.get(id)
     }
 
-    /// ホットリロード監視用にID・生成物の組を列挙する。
-    pub fn 全登録を走査する(&self) -> impl Iterator<Item = (&アセットID, &生成物の指し方)> {
-        self.登録一覧.iter().map(|(id, 項目)| (id, 項目.実行時パス()))
-    }
-
+    /// アセットIDの文字列のバイトの昇順に返す。
     pub fn 全項目を走査する(&self) -> impl Iterator<Item = (&アセットID, &カタログ項目<生成物の指し方>)> {
         self.登録一覧.iter()
     }
@@ -72,54 +68,5 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
 impl<生成物の指し方> Default for カタログ<生成物の指し方> {
     fn default() -> Self {
         Self::empty()
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use blitz_file::相対ファイルパス;
-
-    use super::super::id::アセットID;
-    use super::ファイルに書くカタログ;
-
-    fn 試験用id(名前: &str) -> アセットID {
-        match アセットID::try_new(名前) {
-            Ok(id) => id,
-            Err(誤り) => panic!("テスト用IDの生成に失敗した: {誤り}"),
-        }
-    }
-
-    fn 試験用の生成物() -> 相対ファイルパス {
-        match 相対ファイルパス::try_from斜線で区切った表記("smoke/quad.blitzasset") {
-            Ok(パス) => パス,
-            Err(誤り) => panic!("試験用の相対ファイルパスを作れない: {誤り}"),
-        }
-    }
-
-    #[test]
-    fn 登録したパスを参照できる() {
-        let id = 試験用id("quad");
-        let mut カタログ = ファイルに書くカタログ::empty();
-        カタログ.登録する(id.clone(), 試験用の生成物());
-
-        assert_eq!(カタログ.パスを参照する(&id), Some(&試験用の生成物()));
-    }
-
-    #[test]
-    fn 未登録のidはnoneを返す() {
-        let カタログ = ファイルに書くカタログ::empty();
-
-        assert_eq!(カタログ.パスを参照する(&試験用id("未登録")), None);
-    }
-
-    #[test]
-    fn 全登録を走査できる() {
-        let id = 試験用id("quad");
-        let mut カタログ = ファイルに書くカタログ::empty();
-        カタログ.登録する(id.clone(), 試験用の生成物());
-
-        let 生成物 = 試験用の生成物();
-        let 走査結果: Vec<_> = カタログ.全登録を走査する().collect();
-        assert_eq!(走査結果, vec![(&id, &生成物)]);
     }
 }

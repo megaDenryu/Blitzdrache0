@@ -57,9 +57,6 @@ mod 掃引の幾何;
 mod 線分が三角形に最初に当たる点def;
 #[path = "triangle/線分が当たった特徴.rs"]
 mod 線分が当たった特徴;
-#[cfg(test)]
-#[path = "triangle/線分が当たった特徴tests.rs"]
-mod 線分が当たった特徴tests;
 #[path = "triangle/線分と平面の関わりdef.rs"]
 mod 線分と平面の関わりdef;
 #[path = "triangle/線分に合わせた剪断の座標枠def.rs"]

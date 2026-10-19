@@ -14,18 +14,12 @@ mod reader;
 mod specification;
 #[path = "高さ場/カプセルと地表の接触def.rs"]
 mod カプセルと地表の接触def;
-#[cfg(test)]
-#[path = "高さ場/カプセルの掃引tests.rs"]
-mod カプセルの掃引tests;
 #[path = "高さ場/世界の地表の面def.rs"]
 mod 世界の地表の面def;
 #[path = "高さ場/升目の中の位置def.rs"]
 mod 升目の中の位置def;
 #[path = "高さ場/地表の三角形の所在def.rs"]
 mod 地表の三角形の所在def;
-#[cfg(test)]
-#[path = "高さ場/地表の面tests.rs"]
-mod 地表の面tests;
 #[path = "高さ場/地表の面の問い合わせ結果def.rs"]
 mod 地表の面の問い合わせ結果def;
 #[path = "高さ場/地表高さの問い合わせ結果def.rs"]
@@ -36,18 +30,14 @@ mod 掃引したカプセルが最初に触れる地表の問い合わせ結果d
 mod 格子の添字;
 #[path = "高さ場/格子原点の座標系フレーム.rs"]
 mod 格子原点の座標系フレーム;
+#[path = "高さ場/格子点の添字def.rs"]
+mod 格子点の添字def;
 #[path = "高さ場/線分が最初に当たる地表の問い合わせ結果def.rs"]
 mod 線分が最初に当たる地表の問い合わせ結果def;
 #[path = "高さ場/線分と地表の当たりdef.rs"]
 mod 線分と地表の当たりdef;
-#[cfg(test)]
-#[path = "高さ場/線分の問い合わせtests.rs"]
-mod 線分の問い合わせtests;
 #[path = "高さ場/遠景地形の安定id.rs"]
 mod 遠景地形の安定id;
-#[cfg(test)]
-#[path = "高さ場/高さ場tests.rs"]
-mod 高さ場tests;
 #[path = "高さ場/高さ場のカプセルの掃引.rs"]
 mod 高さ場のカプセルの掃引;
 #[path = "高さ場/高さ場の升目の四隅の供給元.rs"]
@@ -62,7 +52,7 @@ mod 高さ場の線分の問い合わせ;
 mod 高さ場の読み込みerrordef;
 
 pub use blitz_collision::高さ場::{カプセルの掃引の問い合わせError, 升目の三角形, 升目の隅, 地表に触れた特徴, 掃引で動けた割合, 線分の問い合わせError, 線分の媒介変数};
-pub use error::高さ場の生成Error;
+pub use error::{格子点の高さの読み出しError, 高さ場の生成Error};
 pub use field::高さ場;
 pub use reader::高さ場の読み口;
 pub use specification::高さ場諸元;
@@ -72,6 +62,7 @@ pub use 地表の三角形の所在def::地表の三角形の所在;
 pub use 地表の面の問い合わせ結果def::地表の面の問い合わせ結果;
 pub use 地表高さの問い合わせ結果def::地表高さの問い合わせ結果;
 pub use 掃引したカプセルが最初に触れる地表の問い合わせ結果def::掃引したカプセルが最初に触れる地表の問い合わせ結果;
+pub use 格子点の添字def::格子点の添字;
 pub use 線分が最初に当たる地表の問い合わせ結果def::線分が最初に当たる地表の問い合わせ結果;
 pub use 線分と地表の当たりdef::{線分が最初に当たる地表, 線分と地表の当たり};
 pub use 遠景地形の安定id::世界の遠景地形の安定IDの文字列;

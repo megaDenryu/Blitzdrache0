@@ -5,8 +5,9 @@
 
 use crate::建物の格子のソース::格子由来の建物定義;
 
-use super::catalog::{建物の入口方向, 建物定義の用途};
+use super::catalog::建物定義の用途;
 use super::error::建物外形カタログの構築Error;
+use super::建物の入口方向def::建物の入口方向;
 use super::建物の組み立ての由来def::建物の組み立ての由来;
 use super::建物定義の正本def::建物定義の正本;
 use super::建物定義の識別子::建物定義ID;

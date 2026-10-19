@@ -2,10 +2,6 @@
 
 use thiserror::Error;
 
-#[cfg(test)]
-#[path = "世界の広がりdef/世界の広がりtests.rs"]
-mod 世界の広がりtests;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 世界の広がり {
     東西チャンク数: u16,

@@ -59,34 +59,6 @@ mod 輝度で重み付けたブレンド;
 #[path = "時間再構成/近傍の色の範囲def.rs"]
 mod 近傍の色の範囲def;
 
-#[cfg(test)]
-#[path = "時間再構成/値オブジェクトtests.rs"]
-mod 値オブジェクトtests;
-#[cfg(test)]
-#[path = "時間再構成/再構成tests.rs"]
-mod 再構成tests;
-#[cfg(test)]
-#[path = "時間再構成/出現領域の許容tests.rs"]
-mod 出現領域の許容tests;
-#[cfg(test)]
-#[path = "時間再構成/動きベクトルtests.rs"]
-mod 動きベクトルtests;
-#[cfg(test)]
-#[path = "時間再構成/履歴の採否tests.rs"]
-mod 履歴の採否tests;
-#[cfg(test)]
-#[path = "時間再構成/画素内ずらしの列tests.rs"]
-mod 画素内ずらしの列tests;
-#[cfg(test)]
-#[path = "時間再構成/範囲に収めるtests.rs"]
-mod 範囲に収めるtests;
-#[cfg(test)]
-#[path = "時間再構成/覆いの割合の再構成tests.rs"]
-mod 覆いの割合の再構成tests;
-#[cfg(test)]
-#[path = "時間再構成/輝度の重み付けtests.rs"]
-mod 輝度の重み付けtests;
-
 pub use error::時間再構成の計算Error;
 pub use method::時間再構成方式;
 pub use ずらしの列の添字def::ずらしの列の添字;

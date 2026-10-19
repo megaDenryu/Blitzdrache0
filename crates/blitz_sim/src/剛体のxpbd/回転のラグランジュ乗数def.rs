@@ -4,7 +4,9 @@
 
 use std::ops::{Add, Mul};
 
-use blitz_math::{キログラム平方メートル, ラジアン, 逆キログラム平方メートル};
+use blitz_math::{キログラム平方メートル, ラジアン, 単位の量の生成Error, 逆キログラム平方メートル};
+
+use super::回転のラグランジュ乗数の生成errordef::回転のラグランジュ乗数の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
@@ -16,9 +18,15 @@ impl 回転のラグランジュ乗数 {
     }
 
     /// 角を逆慣性で割った量。Δλ = (−C − α̃λ) ÷ (有効逆慣性 + α̃) がこの形である。
-    /// 前提: 逆慣性は正である(有効逆慣性が0の拘束は射影の前に退化として除かれる)。
-    pub fn from角と逆慣性(角: ラジアン, 逆慣性: 逆キログラム平方メートル) -> Self {
-        Self(角.値() / 逆慣性.値())
+    /// 非有限の入力と、零除算や範囲超過による非有限の結果を拒む。
+    pub fn try_from角と逆慣性(角: ラジアン, 逆慣性: 逆キログラム平方メートル) -> Result<Self, 回転のラグランジュ乗数の生成Error> {
+        Self::check有限であること(角.値())?;
+        Self::check有限であること(逆慣性.値())?;
+        Ok(Self(Self::check有限であること(角.値() / 逆慣性.値())?))
+    }
+
+    fn check有限であること(値: f32) -> Result<f32, 回転のラグランジュ乗数の生成Error> {
+        if 値.is_finite() { Ok(値) } else { Err(単位の量の生成Error::非有限値 { 値: f64::from(値) }.into()) }
     }
 
     /// 逆慣性テンソルへ渡す大きさ。

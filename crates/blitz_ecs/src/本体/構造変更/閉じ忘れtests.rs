@@ -59,7 +59,7 @@ fn 反映か取消しを通った予約は捨てても止まらない() {
 }
 
 #[test]
-#[should_panic(expected = "試験が起こすpanic")]
+#[should_panic(expected = "テストが起こすpanic")]
 fn panicの最中は予約と途中が二重のpanicを起こさない() {
     let (mut 世界, mut 予約, 個体list) = 位置を持つ世界を用意する(1);
     予約.位置.削除を予約する(個体list[0]);
@@ -67,5 +67,5 @@ fn panicの最中は予約と途中が二重のpanicを起こさない() {
     let mut 途中へ貸す予約 = 個体の生成と破棄の予約::new();
     途中へ貸す予約.破棄を予約する(個体list[0]);
     let _途中 = 途中へ貸す予約.反映を始める(&mut 世界.生存台帳);
-    panic!("試験が起こすpanic");
+    panic!("テストが起こすpanic");
 }

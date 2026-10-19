@@ -74,22 +74,6 @@ mod 読まれない材質の宣言の走査;
 #[path = "contract/部品の走査.rs"]
 mod 部品の走査;
 
-#[cfg(test)]
-#[path = "contract/archetype_fixture.rs"]
-mod archetype_fixture;
-#[cfg(test)]
-#[path = "contract/バイナリ文書test準備.rs"]
-mod バイナリ文書test準備;
-#[cfg(test)]
-#[path = "contract/契約tests.rs"]
-mod 契約tests;
-#[cfg(test)]
-#[path = "contract/文書test準備.rs"]
-mod 文書test準備;
-#[cfg(test)]
-#[path = "contract/部品の詳細段test準備.rs"]
-mod 部品の詳細段test準備;
-
 pub use finding::{契約指摘, 重大度};
 pub use result::{契約検査概要, 契約検査結果};
 pub use 検査する契約def::検査する契約;

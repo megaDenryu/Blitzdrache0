@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use super::error::建物の格子のソースエラー;
 use super::升目ソースdef::{升目の座標ソース, 升目ソース};
 use super::格子由来の建物定義def::格子由来の建物定義;
-use crate::実行時形式へのコンパイル::{建物の入口方向, 建物定義ID};
+use crate::実行時形式へのコンパイル::{建物の入口方向, 建物の入口方向の生成Error, 建物定義ID};
 
 pub const 建物の格子ソースの現在の形式版: u32 = 1;
 
@@ -19,10 +19,33 @@ pub const 建物の格子ソースの現在の形式版: u32 = 1;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct 建物の装飾ソース {}
 
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+/// 保存物の入口方向。JSON の形は成分 x と z の2欄であり、読み込みは `建物の入口方向` と同じ非有限の検査を通る。
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
+#[serde(transparent)]
 pub struct 建物の入口方向ソース {
-    pub x: f32,
-    pub z: f32,
+    方向: 建物の入口方向,
+}
+
+impl 建物の入口方向ソース {
+    pub fn try_with_x(self, x: f32) -> Result<Self, 建物の入口方向の生成Error> {
+        Ok(Self { 方向: self.方向.try_with_x(x)? })
+    }
+
+    pub fn try_with_z(self, z: f32) -> Result<Self, 建物の入口方向の生成Error> {
+        Ok(Self { 方向: self.方向.try_with_z(z)? })
+    }
+
+    pub fn x(&self) -> f32 {
+        self.方向.x()
+    }
+
+    pub fn z(&self) -> f32 {
+        self.方向.z()
+    }
+
+    fn to建物の入口方向(self) -> 建物の入口方向 {
+        self.方向
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -52,15 +75,7 @@ impl 建物の格子ソース {
             組み手.try_升目を1つ置く(升目.座標.領域の座標へ解く(), 宣言).map_err(|原因| self.calc升目が成り立たないerror(原因))?;
         }
         let 格子 = 組み手.try_根を定めて閉じる(self.格子.根の升目.領域の座標へ解く()).map_err(|原因| self.calc升目が成り立たないerror(原因))?;
-        Ok(格子由来の建物定義::from解けた材料(
-            self.建物定義ID.clone(),
-            self.表示名.clone(),
-            建物の入口方向 {
-                x: self.入口のローカル方向.x,
-                z: self.入口のローカル方向.z,
-            },
-            格子,
-        ))
+        Ok(格子由来の建物定義::from解けた材料(self.建物定義ID.clone(), self.表示名.clone(), self.入口のローカル方向.to建物の入口方向(), 格子))
     }
 
     fn calc升目が成り立たないerror(&self, 原因: blitz_assembly::ベイ格子の生成Error) -> 建物の格子のソースエラー {

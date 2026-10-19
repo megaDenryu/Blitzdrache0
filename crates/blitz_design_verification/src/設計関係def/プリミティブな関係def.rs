@@ -32,7 +32,7 @@ impl プリミティブな関係Kind {
         [Self::保持する]
     }
 
-    /// 人が読む語。報告と試験の判定がこの語を使う。
+    /// 人が読む語。報告とテストの判定がこの語を使う。
     pub const fn 語(self) -> &'static str {
         match self {
             Self::保持する => "保持する",

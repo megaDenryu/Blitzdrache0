@@ -8,11 +8,11 @@ use crate::クラスタ多光源::影響半径;
 use crate::ライティング入力def::{光強度, 光色, 点光源の可視性};
 
 impl 点光源入力 {
-    pub(crate) fn from横の位置で影なし(x: f64) -> Self {
+    pub(super) fn from横の位置で影なし(x: f64) -> Self {
         Self::from横の位置と半径と可視性(x, 既定の半径(), 点光源の可視性::影なし)
     }
 
-    pub(crate) fn from横の位置で影を落とす(x: f64) -> Self {
+    pub(super) fn from横の位置で影を落とす(x: f64) -> Self {
         Self::from横の位置と半径と可視性(x, 既定の半径(), 点光源の可視性::立方体影)
     }
 

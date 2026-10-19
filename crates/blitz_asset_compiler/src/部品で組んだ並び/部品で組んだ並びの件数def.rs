@@ -45,22 +45,3 @@ impl 部品で組んだ並びの件数 {
         self.0.div_ceil(列数)
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::部品で組んだ並びの件数;
-
-    #[test]
-    fn 零件と上限超えを拒む() {
-        assert!(部品で組んだ並びの件数::try_new(0).is_err());
-        assert!(部品で組んだ並びの件数::try_new(100_000).is_err());
-    }
-
-    #[test]
-    fn 百件は十列十行になる() {
-        let 百件 = 部品で組んだ並びの件数::try_new(100).unwrap();
-        assert_eq!(百件.格子の列数(), 10);
-        assert_eq!(百件.格子の行数(), 10);
-    }
-}

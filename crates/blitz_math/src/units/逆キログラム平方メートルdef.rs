@@ -37,16 +37,3 @@ impl Add for 逆キログラム平方メートル {
         Self(self.0 + 右辺.0)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 逆慣性どうしは足せて負と非有限は拒む() {
-        assert_eq!(逆キログラム平方メートル::try_new(0.5).map(|左| 左 + 逆キログラム平方メートル::零()), 逆キログラム平方メートル::try_new(0.5));
-        assert!(逆キログラム平方メートル::零().零か());
-        assert_eq!(逆キログラム平方メートル::try_new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
-        assert!(逆キログラム平方メートル::try_new(f32::NAN).is_err());
-    }
-}

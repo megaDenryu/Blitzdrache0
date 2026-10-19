@@ -33,21 +33,36 @@ fn 続けて書く2パスの2つめの前のバリア(初期状態の値: 画像
     結果[1].バリア一覧[0]
 }
 
-/// 空中遠近合成は直前のシーンカラーをLOADし、ブレンドで宛先カラーも読む。この2種類の読みに対して、
-/// 直前のカラー書き込みが可視化されていなければならない。
-#[test]
-fn カラー出力はロードとブレンドの読みを可視化する() {
-    let バリア = 続けて書く2パスの2つめの前のバリア(取得直後の色画像状態(), 画像用途::カラー出力);
-    assert!(バリア.前.access.contains(vk::AccessFlags2::COLOR_ATTACHMENT_WRITE), "依存の元は直前のカラー書き込みである");
-    assert!(バリア.今.access.contains(vk::AccessFlags2::COLOR_ATTACHMENT_READ), "LOADとブレンドの読みが依存の先に入っていない");
-    assert!(バリア.今.access.contains(vk::AccessFlags2::COLOR_ATTACHMENT_WRITE), "書き込みも依然として依存の先に入る");
+/// 続けて書くアタッチメントの用途1つと、2つめのパスの前のバリアが依存の元と先に持つべきアクセス。
+struct アタッチメントの読みの見本 {
+    名前: &'static str,
+    初期状態: 画像状態,
+    用途: 画像用途,
+    書き込み: vk::AccessFlags2,
+    読み: vk::AccessFlags2,
 }
 
-/// 深度も同じ理由で読みを持つ。深度テストが既存の値を比べ、LOADするパスはレンダリング開始そのものが読みである。
-/// カラーと深度が同じ扱いであることを1箇所で固定する。
+/// 空中遠近合成は直前のシーンカラーをLOADし、ブレンドで宛先カラーも読む。深度も同じ理由で読みを持ち、深度テストが既存の値を比べ、
+/// LOADするパスはレンダリング開始そのものが読みである。この読みに対して、直前の書き込みが可視化されていなければならない。
+#[rustfmt::skip]
+fn アタッチメントの読みの見本一覧() -> [アタッチメントの読みの見本; 2] {
+    [
+        アタッチメントの読みの見本 { 名前: "カラー出力のロードとブレンド", 初期状態: 取得直後の色画像状態(), 用途: 画像用途::カラー出力, 書き込み: vk::AccessFlags2::COLOR_ATTACHMENT_WRITE, 読み: vk::AccessFlags2::COLOR_ATTACHMENT_READ },
+        アタッチメントの読みの見本 { 名前: "深度出力の深度テストとロード", 初期状態: 前フレーム深度書き込み直後状態(), 用途: 画像用途::深度出力, 書き込み: vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_WRITE, 読み: vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_READ },
+    ]
+}
+
 #[test]
-fn 深度出力も深度テストとロードの読みを可視化する() {
-    let バリア = 続けて書く2パスの2つめの前のバリア(前フレーム深度書き込み直後状態(), 画像用途::深度出力);
-    assert!(バリア.今.access.contains(vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_READ));
-    assert!(バリア.今.access.contains(vk::AccessFlags2::DEPTH_STENCIL_ATTACHMENT_WRITE));
+fn 同じアタッチメントを続けて書く2つめのパスの前で直前の書き込みが読みと書き込みへ可視化される() {
+    let mut 失敗一覧 = Vec::new();
+    for 見本 in アタッチメントの読みの見本一覧() {
+        let バリア = 続けて書く2パスの2つめの前のバリア(見本.初期状態, 見本.用途);
+        if !バリア.前.access.contains(見本.書き込み) {
+            失敗一覧.push(format!("見本「{}」: 依存の元が直前の書き込みでない({:?})", 見本.名前, バリア.前.access));
+        }
+        if !バリア.今.access.contains(見本.読み | 見本.書き込み) {
+            失敗一覧.push(format!("見本「{}」: 依存の先に読みと書き込みが入っていない({:?})", 見本.名前, バリア.今.access));
+        }
+    }
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }

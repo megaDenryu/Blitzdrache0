@@ -20,10 +20,10 @@ pub struct 布の彩色の区間 {
 
 /// 拘束の引数バイト列から数えた拘束の数。1以上であることを生成が保証する。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 拘束の数(u32);
+pub(super) struct 拘束の数(u32);
 
 impl 拘束の数 {
-    pub(crate) fn 値(self) -> u32 {
+    pub(super) fn 値(self) -> u32 {
         self.0
     }
 

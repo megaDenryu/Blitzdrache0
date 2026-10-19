@@ -12,14 +12,12 @@ mod intent;
 mod position;
 #[path = "camera/projection.rs"]
 mod projection;
-#[cfg(test)]
-#[path = "camera/姿勢tests.rs"]
-mod 姿勢tests;
+#[path = "camera/カメラの操作意図の生成errordef.rs"]
+mod カメラの操作意図の生成errordef;
+#[path = "camera/カメラ相対ビュー射影の変換errordef.rs"]
+mod カメラ相対ビュー射影の変換errordef;
 #[path = "camera/表示距離.rs"]
 mod 表示距離;
-#[cfg(test)]
-#[path = "camera/表示距離tests.rs"]
-mod 表示距離tests;
 
 #[path = "camera/ピッチの範囲def.rs"]
 mod ピッチの範囲def;
@@ -47,6 +45,8 @@ pub use 視線と画面の向きdef::視線と画面の向き;
 use blitz_math::{メートル, ラジアン, ワールド};
 
 pub use intent::カメラの操作意図;
+pub use カメラの操作意図の生成errordef::カメラの操作意図の生成Error;
+pub use カメラ相対ビュー射影の変換errordef::カメラ相対ビュー射影の変換Error;
 pub use 表示距離::表示距離の書き換えError;
 
 /// 注視点中心に回り込む視点。ヨー・ピッチはラジアン、距離はメートルで持つ。
@@ -77,10 +77,11 @@ impl カメラ {
 
     /// 操作意図ぶんヨー・ピッチ・距離を更新する。ピッチは生成時の範囲、距離は0.5メートル以上1000メートル以下へ収める。
     /// 表示距離は理想距離へ合わせる。前の描画の遮蔽をこの描画へ持ち越さず、遮蔽の回避が毎描画あらためて書き換えるためである。
+    /// 距離倍率が有限であることは操作意図を作る時点で確かめてあるため、当てる操作は失敗しない。
     pub fn apply操作意図(&mut self, 意図: カメラの操作意図) {
-        self.ヨー = self.ヨー + 意図.ヨー差分;
-        self.ピッチ = self.ピッチ範囲.収める(self.ピッチ + 意図.ピッチ差分);
-        self.距離 = clamp::距離を上下限へ収める(self.距離 * 意図.距離倍率);
+        self.ヨー = self.ヨー + 意図.ヨー差分();
+        self.ピッチ = self.ピッチ範囲.収める(self.ピッチ + 意図.ピッチ差分());
+        self.距離 = clamp::距離を上下限へ収める(self.距離 * 意図.距離倍率());
         self.表示距離 = self.距離;
     }
 

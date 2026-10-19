@@ -9,7 +9,7 @@
 
 use blitz_engine::個体配置;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::{アセットのコンパイルError, 植生の配置のコンパイルError};
 
 /// 視点と個体の境界球中心の高さ差。この距離はどの個体でも共通のため、弧の半径から水平の奥行きを解ける。
 const 高さ差メートル: f32 = 37.4711;
@@ -44,7 +44,7 @@ pub(super) fn try_calc配置列() -> Result<Vec<個体配置>, アセットの�
 fn try_奥行きを解く(距離: f32, 横のずれ: f32) -> Result<f32, アセットのコンパイルError> {
     let 残り = 距離 * 距離 - 高さ差メートル * 高さ差メートル - 横のずれ * 横のずれ;
     if 残り <= 0.0 {
-        return Err(アセットのコンパイルError::植生詳細段弧の距離不足(距離));
+        return Err(植生の配置のコンパイルError::植生詳細段弧の距離不足(距離).into());
     }
     Ok(残り.sqrt())
 }

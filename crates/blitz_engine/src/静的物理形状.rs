@@ -33,13 +33,6 @@ mod 読込済みチャンクの形の版def;
 #[path = "静的物理形状/静的な衝突対象def.rs"]
 mod 静的な衝突対象def;
 
-#[cfg(test)]
-#[path = "静的物理形状/保管tests.rs"]
-mod 保管tests;
-#[cfg(test)]
-#[path = "静的物理形状/静的物理形状tests.rs"]
-mod 静的物理形状tests;
-
 pub use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 形状の座標の絶対値の上限メートル, 直方体の生成Error, 直方体の軸ごとの半分の長さ, 軸平行の直方体};
 pub use error::静的物理形状の生成Error;
 pub use storage::チャンクごとの静的物理形状の保管;

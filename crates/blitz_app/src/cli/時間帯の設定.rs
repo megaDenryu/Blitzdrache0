@@ -56,7 +56,7 @@ pub(crate) struct 時間帯起動設定 {
     pub(crate) 自動露出: 自動露出の起動指定,   // --no-auto-exposureで時刻別固定へ落とす
     pub(crate) 空中遠近合成: 空中遠近合成指定, // --no-aerial-compositeで切る
     pub(crate) 太陽円盤: 太陽円盤指定,         // --sun-disk-offで消す
-    pub(crate) 一日内時刻の秒: Option<f64>,    // --time-of-day <秒>。既定は世界の空の宣言の既定時刻
+    pub(crate) 一日内時刻の秒: Option<大域秒>, // --time-of-day <秒>。既定は世界の空の宣言の既定時刻
     pub(crate) 時間倍率: Option<時間倍率>,     // --time-scale <倍率>。既定は停止(決定性を壊さないため)
 }
 
@@ -77,7 +77,6 @@ impl 時間帯起動設定 {
     /// 起動指定があればその一日内秒を紀元から数えた時刻。無ければ無く、天空の時刻と照明が世界の空の宣言の既定時刻を使う。
     /// 紀元は一日の始まりであるため、指定した秒がそのまま一日内時刻になる。
     pub(crate) fn 初期時刻の上書き(&self) -> Option<世界時刻> {
-        self.一日内時刻の秒
-            .map(|秒| 世界時刻::try_new(大域秒::new(秒)).unwrap_or_else(|誤り| panic!("--time-of-dayの検証済みの値から世界時刻を作れなかった: {誤り}")))
+        self.一日内時刻の秒.map(|秒| 世界時刻::try_new(秒).unwrap_or_else(|誤り| panic!("--time-of-dayの検証済みの値から世界時刻を作れなかった: {誤り}")))
     }
 }

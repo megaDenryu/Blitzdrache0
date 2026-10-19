@@ -14,7 +14,7 @@ pub fn 高さ格子を格納する(格子: &高さ格子) -> Vec<u8> {
     バイト列.extend_from_slice(&諸元.重なり幅().to_le_bytes());
     バイト列.extend_from_slice(&諸元.一辺メートル().to_le_bytes());
     for 高さ in 格子.高さ一覧() {
-        バイト列.extend_from_slice(&高さ.to_le_bytes());
+        バイト列.extend_from_slice(&高さ.値().to_le_bytes());
     }
     バイト列
 }

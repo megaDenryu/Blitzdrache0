@@ -15,7 +15,7 @@ fn 導出してパスごとに分ける(初期状態: &HashMap<バッファハ�
     バッファバリアを導出する(初期状態, パス列).パス順に読み出す().map(<[バッファバリア記述]>::to_vec).collect()
 }
 
-/// コンピュートで書いてから同じフレームの中で読む2本のパスを導出に掛ける。読む段だけが違う2つの検査が同じ形の列を要るため、組み立てをここへ寄せる。
+/// コンピュートで書いてから同じフレームの中で読む2本のパスを導出に掛ける。
 fn コンピュートで書いてから読む(読み用途: バッファ用途) -> Vec<Vec<バッファバリア記述>> {
     let バッファ = バッファハンドル::new(0, 0);
     let mut 初期状態 = HashMap::new();
@@ -33,32 +33,45 @@ fn コンピュートで書いてから読む(読み用途: バッファ用途) 
     導出してパスごとに分ける(&初期状態, &パス列)
 }
 
-#[test]
-fn コンピュート書きから頂点段シェーダー読みへの切り替えでバリアが出る() {
-    let 結果 = コンピュートで書いてから読む(バッファ用途::頂点段シェーダー読み);
-
-    assert_eq!(結果.len(), 2, "パスごとに1エントリ(グラフ終端は無い)になるはず");
-    assert_eq!(結果[0].len(), 1, "初回は前フレーム読み直後→コンピュート書きで切り替わるはず");
-    assert_eq!(結果[0][0].今.access, ash::vk::AccessFlags2::SHADER_STORAGE_WRITE);
-    assert_eq!(結果[0][0].今.stage, ash::vk::PipelineStageFlags2::COMPUTE_SHADER);
-
-    assert_eq!(結果[1].len(), 1, "コンピュート書き→頂点段シェーダー読みで切り替わるはず(書きが絡む)");
-    assert_eq!(結果[1][0].今.access, ash::vk::AccessFlags2::SHADER_STORAGE_READ);
-    assert_eq!(結果[1][0].今.stage, ash::vk::PipelineStageFlags2::VERTEX_SHADER);
+/// コンピュートで書いたバッファを同じフレームで読むシェーダーの段1つ。
+struct コンピュート書きからの読みの見本 {
+    名前: &'static str,
+    読み用途: バッファ用途,
+    読む段: ash::vk::PipelineStageFlags2,
 }
 
-/// クラスタの選別が書いた格子と光添字列を、同じフレームのシーン描画が画素段で読む形である。
+/// 画素段の見本は、クラスタの選別が書いた格子と光添字列を、同じフレームのシーン描画が画素段で読む形である。
 /// 読み宣言を落としても検証層は競合を報告しないため、導出そのものをここで固定する。
-#[test]
-fn コンピュート書きから画素段シェーダー読みへの切り替えでバリアが出る() {
-    let 結果 = コンピュートで書いてから読む(バッファ用途::画素段シェーダー読み);
+#[rustfmt::skip]
+fn コンピュート書きからの読みの見本一覧() -> [コンピュート書きからの読みの見本; 2] {
+    [
+        コンピュート書きからの読みの見本 { 名前: "頂点段シェーダー読み", 読み用途: バッファ用途::頂点段シェーダー読み, 読む段: ash::vk::PipelineStageFlags2::VERTEX_SHADER },
+        コンピュート書きからの読みの見本 { 名前: "画素段シェーダー読み", 読み用途: バッファ用途::画素段シェーダー読み, 読む段: ash::vk::PipelineStageFlags2::FRAGMENT_SHADER },
+    ]
+}
 
-    assert_eq!(結果.len(), 2, "パスごとに1エントリ(グラフ終端は無い)になるはず");
-    assert_eq!(結果[1].len(), 1, "コンピュート書き→画素段シェーダー読みで切り替わるはず(書きが絡む)");
-    assert_eq!(結果[1][0].前.stage, ash::vk::PipelineStageFlags2::COMPUTE_SHADER);
-    assert_eq!(結果[1][0].前.access, ash::vk::AccessFlags2::SHADER_STORAGE_WRITE);
-    assert_eq!(結果[1][0].今.access, ash::vk::AccessFlags2::SHADER_STORAGE_READ);
-    assert_eq!(結果[1][0].今.stage, ash::vk::PipelineStageFlags2::FRAGMENT_SHADER);
+#[test]
+fn コンピュート書きからシェーダー読みへの切り替えでバリアが出る() {
+    let 書き込み = (ash::vk::PipelineStageFlags2::COMPUTE_SHADER, ash::vk::AccessFlags2::SHADER_STORAGE_WRITE);
+    let mut 失敗一覧 = Vec::new();
+    for 見本 in コンピュート書きからの読みの見本一覧() {
+        let 結果 = コンピュートで書いてから読む(見本.読み用途);
+        let 区切りごとの件数: Vec<usize> = 結果.iter().map(Vec::len).collect();
+        if 区切りごとの件数 != [1, 1] {
+            失敗一覧.push(format!("見本「{}」: パスごとのバリアの件数が{区切りごとの件数:?}で、期待は[1, 1]", 見本.名前));
+            continue;
+        }
+        if (結果[0][0].今.stage, 結果[0][0].今.access) != 書き込み {
+            失敗一覧.push(format!("見本「{}」: 1本目のパスの前の切り替え先がコンピュートの書き込みでない", 見本.名前));
+        }
+        if (結果[1][0].前.stage, 結果[1][0].前.access) != 書き込み {
+            失敗一覧.push(format!("見本「{}」: 2本目のパスの前の依存の元がコンピュートの書き込みでない", 見本.名前));
+        }
+        if (結果[1][0].今.stage, 結果[1][0].今.access) != (見本.読む段, ash::vk::AccessFlags2::SHADER_STORAGE_READ) {
+            失敗一覧.push(format!("見本「{}」: 2本目のパスの前の依存の先が{:?}の読みでない", 見本.名前, 見本.読む段));
+        }
+    }
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
 
 #[test]

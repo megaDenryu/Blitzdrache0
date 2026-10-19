@@ -15,8 +15,4 @@ mod ブロックの走査;
 #[path = "ブロック圧縮/端点の探索.rs"]
 mod 端点の探索;
 
-#[cfg(test)]
-#[path = "ブロック圧縮/符号化tests.rs"]
-mod 符号化tests;
-
 pub use ブロックの走査::try_rgba8の縮小段をbc1のバイト列へ符号化する;

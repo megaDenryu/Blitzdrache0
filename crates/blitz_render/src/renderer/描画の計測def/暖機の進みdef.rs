@@ -25,7 +25,7 @@ pub(super) enum 暖機の進み {
 }
 
 impl 暖機の進み {
-    pub(crate) const fn new() -> Self {
+    pub(super) const fn new() -> Self {
         Self::焼き上げを送信していない
     }
 

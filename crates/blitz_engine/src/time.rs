@@ -16,13 +16,6 @@ mod 世界時刻def;
 #[path = "time/時刻の計算errordef.rs"]
 mod 時刻の計算errordef;
 
-#[cfg(test)]
-#[path = "time/ゲーム時計tests.rs"]
-mod ゲーム時計tests;
-#[cfg(test)]
-#[path = "time/世界時刻tests.rs"]
-mod 世界時刻tests;
-
 pub use time_scale::時間倍率;
 pub use ゲーム時計def::{ゲーム時計, 時計進行状態};
 pub use 一日の長さdef::一日の長さ;

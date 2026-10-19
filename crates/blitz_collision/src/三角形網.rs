@@ -36,9 +36,6 @@ mod number;
 mod カプセルが三角形網に最初に触れる点def;
 #[path = "三角形網/三角形網の検証.rs"]
 mod 三角形網の検証;
-#[cfg(test)]
-#[path = "三角形網/三角形網の検証tests.rs"]
-mod 三角形網の検証tests;
 #[path = "三角形網/三角形網の階層の構築def.rs"]
 mod 三角形網の階層の構築def;
 #[path = "三角形網/掃引の問い合わせ.rs"]

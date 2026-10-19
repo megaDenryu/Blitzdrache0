@@ -102,22 +102,6 @@ mod 軸への射影の区間def;
 #[path = "接触点集合/辺どうしの接触点を組む工程def.rs"]
 mod 辺どうしの接触点を組む工程def;
 
-#[cfg(test)]
-#[path = "接触点集合/特徴の順序tests.rs"]
-mod 特徴の順序tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体と三角形tests.rs"]
-mod 直方体と三角形tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体と三角形の軸の優位幅tests.rs"]
-mod 直方体と三角形の軸の優位幅tests;
-#[cfg(test)]
-#[path = "接触点集合/直方体どうしの軸の優位幅tests.rs"]
-mod 直方体どうしの軸の優位幅tests;
-#[cfg(test)]
-#[path = "接触点集合/符号付き貫通量tests.rs"]
-mod 符号付き貫通量tests;
-
 pub use error::接触点集合の問い合わせError;
 pub use manifold::接触点集合;
 pub use 外積の軸へ切り替える優位幅メートルdef::外積の軸へ切り替える優位幅メートル;

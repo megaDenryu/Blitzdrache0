@@ -4,21 +4,12 @@
 //! `blitz_collision` の接触点集合を読むのはこのモジュールだけである。
 //! 公開面は`blitz_app`のコンポジションルートが組み立てと登録に使う型だけであり、拘束・履歴・錨・行の型は`contact`の中に留める(判断23)。
 //! 接触島(判断17の`island/`)・休止(判断18の`rest/`)・粗い選別(判断11の`粗い選別/`)・細分の工程(判断19の`pipeline/`)もここが持つ。
-//! 場面を進めて判断13と判断14の定量の基準を測るのは`scene/`の試験専用の材料である。
+//! 場面を進めて判断13と判断14の定量の基準を測るのは`scene/`のテスト専用の材料である。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断11: 接触拘束は接触点集合から細分ごとに生成する一時のバッチであり、参加者の組ごとに別のバッチを持ち、座標系の写しは剛体の側が行う」
 #[path = "contact/batch_builder.rs"]
 pub(crate) mod batch_builder;
 #[path = "contact/batch_builder_push.rs"]
 mod batch_builder_push;
-#[cfg(test)]
-#[path = "contact/batch_generation_order_tests.rs"]
-mod batch_generation_order_tests;
-#[cfg(test)]
-#[path = "contact/batch_generation_static_tests.rs"]
-mod batch_generation_static_tests;
-#[cfg(test)]
-#[path = "contact/batch_generation_tests.rs"]
-mod batch_generation_tests;
 #[path = "contact/contact_batches.rs"]
 mod contact_batches;
 #[path = "contact/history.rs"]
@@ -62,12 +53,6 @@ pub(crate) mod 接触の射影の行;
 mod 接触の特徴の識別def;
 #[path = "contact/接触の閾値.rs"]
 mod 接触の閾値;
-#[cfg(test)]
-#[path = "contact/接触の閾値tests.rs"]
-mod 接触の閾値tests;
-#[cfg(test)]
-#[path = "contact/接触を解く品質tests.rs"]
-mod 接触を解く品質tests;
 #[path = "contact/接触を解く品質の生成errordef.rs"]
 mod 接触を解く品質の生成errordef;
 #[path = "contact/接触を解く品質の設定def.rs"]
@@ -95,14 +80,8 @@ mod 材質の対def;
 mod 材質の識別子def;
 #[path = "contact/混合則def.rs"]
 mod 混合則def;
-#[cfg(test)]
-#[path = "contact/混合則tests.rs"]
-mod 混合則tests;
 #[path = "contact/混合則の組み立てdef.rs"]
 mod 混合則の組み立てdef;
-#[cfg(test)]
-#[path = "contact/混合則の組み立てtests.rs"]
-mod 混合則の組み立てtests;
 #[cfg(test)]
 #[path = "contact/積み上げた箱test準備.rs"]
 pub(crate) mod 積み上げた箱test準備;

@@ -1,10 +1,10 @@
 //! ジョイント階層を読み、頂点スキン属性との整合を検査する。
 
-use blitz_math::{ローカル, 変換};
+use blitz_math::{クォータニオン, ローカル, 位置, 変換, 軸ごとの倍率};
 
 use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
-use crate::asset::{joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
+use crate::asset::{joint::ジョイント, static_trs::静的TRS, trsの成分の生成errordef::TRSの成分の生成Error, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
 
 const ジョイント最小長: usize = 105;
 
@@ -38,19 +38,15 @@ fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント�
         return Err(アセットの実行時形式の読み書きError::親添字順序違反 { ジョイント添字, 親添字 });
     }
     let 逆バインド行列 = 変換::<ローカル, ローカル>::from列優先配列(super::matrix::try_行列を読む(入力)?);
-    Ok(ジョイント {
-        親添字,
-        逆バインド行列,
-        バインド時: try_静的trsを読む(入力)?,
-    })
+    Ok(ジョイント::try_new(親添字, 逆バインド行列, try_静的trsを読む(入力)?)?)
 }
 
 fn try_静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, アセットの実行時形式の読み書きError> {
-    Ok(静的TRS {
-        平行移動: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
-        回転: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
-        スケール: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
-    })
+    let 平行移動 = 位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| TRSの成分の生成Error::平行移動が非有限)?;
+    let [x, y, z, w] = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
+    let 回転 = クォータニオン::try_from単位長の成分(x, y, z, w).map_err(|_| TRSの成分の生成Error::回転が不正)?;
+    let スケール = 軸ごとの倍率::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| TRSの成分の生成Error::スケールが非有限)?;
+    Ok(静的TRS::new(平行移動, 回転, スケール))
 }
 
 /// 描画対象でなく属性一覧そのものを受け取るのは、描画対象の形状が版で変わる一方この検査の内容は変わらないためである。

@@ -4,8 +4,8 @@
 
 use std::fmt;
 
-/// アセットの論理名。
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+/// アセットの論理名。順序は文字列のバイトの昇順である。カタログが全項目を決まった順に返すために持つ。
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct アセットID(String);
 
 impl アセットID {
@@ -34,24 +34,4 @@ impl fmt::Display for アセットID {
 pub enum アセットIDの生成Error {
     #[error("アセットIDは空文字にできない")]
     空文字,
-}
-
-#[cfg(test)]
-mod tests {
-    use super::アセットID;
-
-    #[test]
-    fn 空文字は拒否される() {
-        let 結果 = アセットID::try_new("");
-        assert!(結果.is_err());
-    }
-
-    #[test]
-    fn 空でない名前は生成できる() {
-        let 結果 = アセットID::try_new("quad");
-        match 結果 {
-            Ok(id) => assert_eq!(id.文字列を返す(), "quad"),
-            Err(誤り) => panic!("空でない名前は生成に成功するはず: {誤り}"),
-        }
-    }
 }

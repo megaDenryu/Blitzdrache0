@@ -16,16 +16,14 @@ mod placement;
 mod transition_error;
 #[path = "剛体の状態と作用/transition_reservation.rs"]
 mod transition_reservation;
-#[cfg(test)]
-#[path = "剛体の状態と作用/transition_tests.rs"]
-mod transition_tests;
 #[path = "剛体の状態と作用/主慣性def.rs"]
 mod 主慣性def;
+#[path = "剛体の状態と作用/主慣性と主軸def.rs"]
+mod 主慣性と主軸def;
+#[path = "剛体の状態と作用/主慣性の生成errordef.rs"]
+mod 主慣性の生成errordef;
 #[path = "剛体の状態と作用/休止から起きた理由def.rs"]
 mod 休止から起きた理由def;
-#[cfg(test)]
-#[path = "剛体の状態と作用/作用tests.rs"]
-mod 作用tests;
 #[path = "剛体の状態と作用/作用の蓄積器.rs"]
 mod 作用の蓄積器;
 #[path = "剛体の状態と作用/作用点def.rs"]
@@ -38,32 +36,20 @@ mod 剛体の操作errordef;
 mod 剛体の識別子def;
 #[path = "剛体の状態と作用/剛体への作用.rs"]
 mod 剛体への作用;
-#[cfg(test)]
-#[path = "剛体の状態と作用/台帳tests.rs"]
-mod 台帳tests;
 #[path = "剛体の状態と作用/台帳の作用.rs"]
 mod 台帳の作用;
-#[cfg(test)]
-#[path = "剛体の状態と作用/姿勢tests.rs"]
-mod 姿勢tests;
 #[path = "剛体の状態と作用/実行状態def.rs"]
 mod 実行状態def;
 #[path = "剛体の状態と作用/形の質量特性.rs"]
 mod 形の質量特性;
 #[path = "剛体の状態と作用/質量特性def.rs"]
 mod 質量特性def;
-#[cfg(test)]
-#[path = "剛体の状態と作用/質量特性tests.rs"]
-mod 質量特性tests;
 #[path = "剛体の状態と作用/質量特性の生成errordef.rs"]
 mod 質量特性の生成errordef;
 #[path = "剛体の状態と作用/運動kinddef.rs"]
 mod 運動kinddef;
 #[path = "剛体の状態と作用/運動学的な速度.rs"]
 mod 運動学的な速度;
-#[cfg(test)]
-#[path = "剛体の状態と作用/運動学的な速度tests.rs"]
-mod 運動学的な速度tests;
 #[path = "剛体の状態と作用/運動状態def.rs"]
 mod 運動状態def;
 #[path = "剛体の状態と作用/静穏が続いた細分の本数def.rs"]
@@ -77,7 +63,9 @@ pub use orientation::{姿勢, 姿勢の生成Error};
 pub use placement::配置;
 pub use transition_error::運動種別の状態遷移Error;
 pub use transition_reservation::運動種別の状態遷移の予約;
-pub use 主慣性def::{主慣性, 主慣性と主軸};
+pub use 主慣性def::主慣性;
+pub use 主慣性と主軸def::主慣性と主軸;
+pub use 主慣性の生成errordef::主慣性の生成Error;
 pub use 休止から起きた理由def::休止から起きた理由;
 pub use 作用の蓄積器::一刻みの作用の蓄積器;
 pub use 作用点def::作用点;

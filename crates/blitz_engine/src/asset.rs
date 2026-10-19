@@ -10,16 +10,24 @@ mod joint;
 mod pbr_material_data;
 #[path = "asset/static_trs.rs"]
 mod static_trs;
+#[path = "asset/trsの成分の生成errordef.rs"]
+mod trsの成分の生成errordef;
 #[path = "asset/アセットメタデータdef.rs"]
 mod アセットメタデータdef;
 #[path = "asset/アニメーションクリップdef.rs"]
 mod アニメーションクリップdef;
+#[path = "asset/アニメーションクリップの生成errordef.rs"]
+mod アニメーションクリップの生成errordef;
 #[path = "asset/カタログ項目def.rs"]
 mod カタログ項目def;
 #[path = "asset/キーフレームのチャンネル.rs"]
 mod キーフレームのチャンネル;
+#[path = "asset/キーフレームのチャンネルの生成errordef.rs"]
+mod キーフレームのチャンネルの生成errordef;
 #[path = "asset/シーンデータdef.rs"]
 mod シーンデータdef;
+#[path = "asset/ジョイントの生成errordef.rs"]
+mod ジョイントの生成errordef;
 #[path = "asset/ジョイントアニメーションチャンネルdef.rs"]
 mod ジョイントアニメーションチャンネルdef;
 #[path = "asset/スキンデータdef.rs"]
@@ -38,51 +46,28 @@ mod メッシュデータdef;
 mod メッシュプリミティブdef;
 #[path = "asset/メッシュ頂点属性def.rs"]
 mod メッシュ頂点属性def;
+#[path = "asset/メッシュ頂点属性の生成errordef.rs"]
+mod メッシュ頂点属性の生成errordef;
 #[path = "asset/世界の由来def.rs"]
 mod 世界の由来def;
 #[path = "asset/地形詳細段のメッシュ群.rs"]
 mod 地形詳細段のメッシュ群;
 #[path = "asset/実行時アセットのパスの宣言.rs"]
 mod 実行時アセットのパスの宣言;
-#[cfg(test)]
-#[path = "asset/実行時カタログtests.rs"]
-mod 実行時カタログtests;
-#[cfg(test)]
-#[path = "asset/実行時カタログのエラーtests.rs"]
-mod 実行時カタログのエラーtests;
 #[path = "asset/実行時カタログのファイルdef.rs"]
 mod 実行時カタログのファイルdef;
 #[path = "asset/実行時カタログの読み込みerrordef.rs"]
 mod 実行時カタログの読み込みerrordef;
-#[cfg(test)]
-#[path = "asset/実行時シーンtests.rs"]
-pub(crate) mod 実行時シーンtests;
-#[cfg(test)]
-#[path = "asset/実行時シーンのインスタンス群tests.rs"]
-mod 実行時シーンのインスタンス群tests;
 #[path = "asset/実行時シーンのファイルdef.rs"]
 mod 実行時シーンのファイルdef;
-#[cfg(test)]
-#[path = "asset/実行時シーンのファイルtests.rs"]
-mod 実行時シーンのファイルtests;
-#[cfg(test)]
-#[path = "asset/実行時シーンの地形tests.rs"]
-mod 実行時シーンの地形tests;
-#[cfg(test)]
-#[path = "asset/実行時シーンの複数材質tests.rs"]
-pub(crate) mod 実行時シーンの複数材質tests;
 #[path = "asset/実行時シーンの読み込みerrordef.rs"]
 mod 実行時シーンの読み込みerrordef;
-#[cfg(test)]
-#[path = "asset/実行時チャンク目録tests.rs"]
-mod 実行時チャンク目録tests;
 #[path = "asset/実行時形式.rs"]
 pub(crate) mod 実行時形式;
-#[cfg(test)]
-#[path = "asset/実行時形式tests.rs"]
-mod 実行時形式tests;
 #[path = "asset/実行時形式のファイルdef.rs"]
 mod 実行時形式のファイルdef;
+#[path = "asset/掌の向きdef.rs"]
+mod 掌の向きdef;
 #[path = "asset/描画対象の識別子.rs"]
 mod 描画対象の識別子;
 #[path = "asset/描画対象データdef.rs"]
@@ -99,6 +84,10 @@ mod 材質集合def;
 mod 材質集合の生成errordef;
 #[path = "asset/補間方式.rs"]
 mod 補間方式;
+#[path = "asset/頂点の接線def.rs"]
+mod 頂点の接線def;
+#[path = "asset/頂点の接線の生成errordef.rs"]
+mod 頂点の接線の生成errordef;
 #[path = "asset/高さ場の標本数def.rs"]
 mod 高さ場の標本数def;
 pub use catalog::{カタログ, ファイルに書くカタログ};
@@ -107,11 +96,15 @@ pub use instance::{インスタンス群, インスタンス群の生成Error, �
 pub use joint::ジョイント;
 pub use pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
 pub use static_trs::静的TRS;
+pub use trsの成分の生成errordef::TRSの成分の生成Error;
 pub use アセットメタデータdef::アセットメタデータ;
 pub use アニメーションクリップdef::アニメーションクリップ;
+pub use アニメーションクリップの生成errordef::アニメーションクリップの生成Error;
 pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
+pub use キーフレームのチャンネルの生成errordef::チャンネルの生成Error;
 pub use シーンデータdef::シーンデータ;
+pub use ジョイントの生成errordef::ジョイントの生成Error;
 pub use ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル;
 pub use スキンデータdef::スキンデータ;
 pub use スキン頂点属性def::スキン頂点属性;
@@ -120,6 +113,7 @@ pub use マテリアルデータdef::{マテリアルデータ, 地表の層の�
 pub use メッシュデータdef::メッシュデータ;
 pub use メッシュプリミティブdef::メッシュプリミティブ;
 pub use メッシュ頂点属性def::メッシュ頂点属性;
+pub use メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
 pub use 世界の由来def::{世界の乱数の種, 世界の生成器の版, 世界の由来};
 pub use 地形詳細段のメッシュ群::{地形LODメッシュ群, 地形LODメッシュ群の生成Error};
 pub use 実行時アセットのパスの宣言::{実行時アセットのパス, 生成物のファイル名の雛形};
@@ -134,6 +128,7 @@ pub use 実行時形式::{
     高さ場の実行時形式の読み書きError,
 };
 pub use 実行時形式のファイルdef::*;
+pub use 掌の向きdef::掌の向きKind;
 pub use 描画対象の識別子::描画対象ID;
 pub use 描画対象データdef::描画対象データ;
 pub use 描画形状def::描画形状;
@@ -142,4 +137,6 @@ pub use 材質スロット割当def::材質スロット割当;
 pub use 材質集合def::材質集合;
 pub use 材質集合の生成errordef::材質集合の生成Error;
 pub use 補間方式::補間Kind;
+pub use 頂点の接線def::頂点の接線;
+pub use 頂点の接線の生成errordef::頂点の接線の生成Error;
 pub use 高さ場の標本数def::高さ場の標本数;

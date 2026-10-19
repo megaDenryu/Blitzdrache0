@@ -24,19 +24,3 @@ impl キログラム {
         self.0
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 質量0の逆数は拒む() {
-        assert_eq!(キログラム::try_new(0.0).and_then(|質量| 質量.try_逆質量()), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
-    }
-
-    #[test]
-    fn 負と非数を拒む() {
-        assert_eq!(キログラム::try_new(-1.0), Err(質量の生成Error::負の値 { 値: -1.0 }));
-        assert!(matches!(キログラム::try_new(f32::NAN), Err(質量の生成Error::非有限値 { .. })));
-    }
-}

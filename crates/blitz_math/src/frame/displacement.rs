@@ -39,15 +39,15 @@ impl<空間種: 空間> 変位<空間種> {
     }
 
     pub fn x(&self) -> メートル {
-        メートル::new(self.内部.x)
+        メートル::from検査なしの値(self.内部.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::new(self.内部.y)
+        メートル::from検査なしの値(self.内部.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::new(self.内部.z)
+        メートル::from検査なしの値(self.内部.z)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {

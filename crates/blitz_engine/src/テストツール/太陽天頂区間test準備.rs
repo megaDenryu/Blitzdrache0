@@ -9,7 +9,7 @@ use blitz_render::atmosphere::天頂余弦;
 use crate::sky::{太陽天頂区間, 間引きの刻みの設定};
 
 impl 間引きの刻みの設定 {
-    pub(crate) fn fromテストの区間の数(区間の数: u16) -> Self {
+    pub(crate) fn fromテスト用の区間の数(区間の数: u16) -> Self {
         Self::new(NonZeroU16::new(区間の数).unwrap())
     }
 }
@@ -19,5 +19,5 @@ pub(crate) fn from天頂余弦の値(値: f32) -> 天頂余弦 {
 }
 
 pub(crate) fn calc区間識別(天頂余弦: f32, 区間の数: u16) -> u16 {
-    太陽天頂区間::属する区間(from天頂余弦の値(天頂余弦), 間引きの刻みの設定::fromテストの区間の数(区間の数)).区間識別()
+    太陽天頂区間::属する区間(from天頂余弦の値(天頂余弦), 間引きの刻みの設定::fromテスト用の区間の数(区間の数)).区間識別()
 }

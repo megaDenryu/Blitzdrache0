@@ -6,14 +6,14 @@
 /// 番号が指す位置と、その番号を渡したときの位置の世代。番号の型が持ち、並びへ渡すときにこの値へ写す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) struct 位置と世代 {
-    pub(crate) 位置: usize,
+    pub(in crate::renderer) 位置: usize,
     pub(in crate::renderer) 世代: u32,
 }
 
 /// 番号の世代が並びのその位置の世代と違うときの、番号と並びの値。表がそれぞれの型付きの失敗へ写す。
 #[derive(Debug, Clone, Copy)]
 pub(in crate::renderer) struct 古い番号 {
-    pub(crate) 位置: usize,
+    pub(in crate::renderer) 位置: usize,
     pub(in crate::renderer) 番号の世代: u32,
     pub(in crate::renderer) 表の世代: u32,
 }

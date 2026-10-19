@@ -1,7 +1,8 @@
 //! 1チャンネルの読み取り結果をプロパティ種別ごとにジョイントチャンネルへ格納する。
 //! モーフターゲットウェイトはM8スコープ外のため読み飛ばす(判断42)。
 
-use blitz_engine::{ジョイントアニメーションチャンネル, チャンネル, 補間Kind};
+use blitz_engine::{TRSの成分の生成Error, ジョイントアニメーションチャンネル, チャンネル, 補間Kind};
+use blitz_math::{クォータニオン, 位置, 軸ごとの倍率};
 
 use crate::error::アセットのコンパイルError;
 
@@ -25,25 +26,33 @@ where
 
     match プロパティ {
         gltf::animation::Property::Translation => {
-            格納先.平行移動 = Some(チャンネルを組み立てる(時刻列, try_平行移動出力を読む(&読み取り器)?, 補間));
+            let 値列 = try_平行移動出力を読む(&読み取り器)?
+                .into_iter()
+                .map(|成分| 位置::try_fromxyz配列(成分).map_err(|_| TRSの成分の生成Error::平行移動が非有限))
+                .collect::<Result<Vec<_>, _>>();
+            格納先.平行移動 = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(アセットのコンパイルError::キーフレームの値不正)?, 補間)?);
         }
         gltf::animation::Property::Rotation => {
-            格納先.回転 = Some(チャンネルを組み立てる(時刻列, try_回転出力を読む(&読み取り器)?, 補間));
+            let 値列 = try_回転出力を読む(&読み取り器)?
+                .into_iter()
+                .map(|[x, y, z, w]| クォータニオン::try_new(x, y, z, w).map_err(|_| TRSの成分の生成Error::回転が不正))
+                .collect::<Result<Vec<_>, _>>();
+            格納先.回転 = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(アセットのコンパイルError::キーフレームの値不正)?, 補間)?);
         }
         gltf::animation::Property::Scale => {
-            格納先.スケール = Some(チャンネルを組み立てる(時刻列, try_スケール出力を読む(&読み取り器)?, 補間));
+            let 値列 = try_スケール出力を読む(&読み取り器)?
+                .into_iter()
+                .map(|成分| 軸ごとの倍率::try_fromxyz配列(成分).map_err(|_| TRSの成分の生成Error::スケールが非有限))
+                .collect::<Result<Vec<_>, _>>();
+            格納先.スケール = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(アセットのコンパイルError::キーフレームの値不正)?, 補間)?);
         }
         gltf::animation::Property::MorphTargetWeights => {}
     }
     Ok(())
 }
 
-fn チャンネルを組み立てる<値>(時刻列: Vec<f32>, 値列: Vec<値>, 補間: 補間Kind) -> チャンネル<値> {
-    チャンネル {
-        時刻列: keyframe::時刻列を変換する(時刻列),
-        値列,
-        補間,
-    }
+fn try_チャンネルを組み立てる<値>(時刻列: Vec<f32>, 値列: Vec<値>, 補間: 補間Kind) -> Result<チャンネル<値>, アセットのコンパイルError> {
+    Ok(チャンネル::try_new(keyframe::try_時刻列を変換する(時刻列)?, 値列, 補間)?)
 }
 
 fn try_時刻列を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<f32>, アセットのコンパイルError>

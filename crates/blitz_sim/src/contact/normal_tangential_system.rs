@@ -6,7 +6,7 @@
 //! 払うことになる。前段の有限回転を後段の線形化が完全には取り消せず、錨の接線変位が反復のたびに作り直されて
 //! 接線の乗数が積み増され、傾きの正接が静止摩擦係数より小さい坂でも円錐を超える。
 //! 有効集合は、有効な点の数が多い階層から順に部分集合を走査し、相補条件を満たす候補が見つかった階層で打ち切って
-//! 選ぶ(`部分集合の探索`)。決着の第1の鍵が点の数であるため、結果は全走査と1ビットも変わらない。全走査は試験専用の
+//! 選ぶ(`部分集合の探索`)。決着の第1の鍵が点の数であるため、結果は全走査と1ビットも変わらない。全走査はテスト専用の
 //! 正典(`全走査の正典test準備`)として残し、一致を回帰テストが固定する。枢軸を順に動かす形は、外す条件と入れ直す条件が
 //! 同じ点について同時に成り立つ材料が坂の場面に実在するため終了しない。
 //! 行が2つの参加者への符号付きの勾配を持つのは、法線と接線の交差の項の符号が参加者ごとの勾配で決まるためである。
@@ -40,12 +40,6 @@ pub(crate) mod system_fixture;
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
 #[cfg(test)]
-#[path = "normal_tangential_system/一点だけの接触tests.rs"]
-mod 一点だけの接触tests;
-#[cfg(test)]
-#[path = "normal_tangential_system/一点だけの接触test準備.rs"]
-mod 一点だけの接触test準備;
-#[cfg(test)]
 #[path = "normal_tangential_system/倍精度の参照計算.rs"]
 pub(crate) mod 倍精度の参照計算;
 #[path = "normal_tangential_system/参加者への補正.rs"]
@@ -65,9 +59,6 @@ mod 相補条件を満たす有効集合を探した結末def;
 #[path = "normal_tangential_system/解いた行の残差と補正の大きさdef.rs"]
 mod 解いた行の残差と補正の大きさdef;
 #[cfg(test)]
-#[path = "normal_tangential_system/許容差tests.rs"]
-mod 許容差tests;
-#[cfg(test)]
 #[path = "normal_tangential_system/許容差の候補.rs"]
 mod 許容差の候補;
 #[cfg(test)]
@@ -77,9 +68,6 @@ mod 許容差の適用;
 mod 部分集合の探索;
 #[path = "normal_tangential_system/錨の接線変位を零へ戻す一行def.rs"]
 mod 錨の接線変位を零へ戻す一行def;
-#[cfg(test)]
-#[path = "normal_tangential_system/順序tests.rs"]
-mod 順序tests;
 
 pub use acceptance::混合連立方程式の受理の結果;
 #[cfg(test)]
@@ -88,7 +76,7 @@ pub use system::接触点集合の法線と接線の連立方程式;
 #[cfg(test)]
 pub(in crate::contact) use tolerance_scale::解けたと見なす許容差の倍率;
 #[cfg(test)]
-pub(in crate::contact) use 許容差の適用::{接線の行への許容差の適用規則, 試験の許容差の適用規則};
+pub(in crate::contact) use 許容差の適用::{テスト用の許容差の適用規則, 接線の行への許容差の適用規則};
 pub use 錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 
 // 解と結末を外へ出す口。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。

@@ -6,7 +6,7 @@ use std::marker::PhantomData;
 use glam::Vec3;
 
 use super::space::空間;
-use crate::units::メートル;
+use crate::units::{メートル, 単位の量の生成Error};
 
 /// 型パラメータ`空間`が属する座標系を表す位置。異なる空間どうしの位置は
 /// 直接演算できず、`変換`を介してのみ写像できる。
@@ -25,16 +25,32 @@ impl<空間種: 空間> 位置<空間種> {
         }
     }
 
+    /// x・y・zの順に並べたメートルの成分から位置を作る。外から読んだ成分(ファイル・外部のライブラリ)を受け入れるときに使い、非有限の成分を拒む。
+    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 単位の量の生成Error> {
+        let [x, y, z] = 成分;
+        Ok(Self::new(メートル::try_new(x)?, メートル::try_new(y)?, メートル::try_new(z)?))
+    }
+
+    /// 空間の原点。どの成分も0メートルである。
+    pub fn zero() -> Self {
+        Self::from内部(Vec3::ZERO)
+    }
+
+    /// x・y・zの順のメートルの成分。実行時形式への書き出しと外部へ渡す境界で使う。
+    pub fn 境界用xyz配列(&self) -> [f32; 3] {
+        self.内部.to_array()
+    }
+
     pub fn x(&self) -> メートル {
-        メートル::new(self.内部.x)
+        メートル::from検査なしの値(self.内部.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::new(self.内部.y)
+        メートル::from検査なしの値(self.内部.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::new(self.内部.z)
+        メートル::from検査なしの値(self.内部.z)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {

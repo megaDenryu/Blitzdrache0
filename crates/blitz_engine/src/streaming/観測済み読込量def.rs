@@ -34,8 +34,4 @@ impl 観測済み読込量 {
             None => 見積,
         }
     }
-
-    pub fn 件数(&self) -> usize {
-        self.座標ごとの読込量.len()
-    }
 }

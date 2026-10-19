@@ -16,15 +16,15 @@ impl カメラ相対位置 {
     }
 
     pub fn x(&self) -> メートル {
-        メートル::new(self.0.x)
+        メートル::from検査なしの値(self.0.x)
     }
 
     pub fn y(&self) -> メートル {
-        メートル::new(self.0.y)
+        メートル::from検査なしの値(self.0.y)
     }
 
     pub fn z(&self) -> メートル {
-        メートル::new(self.0.z)
+        メートル::from検査なしの値(self.0.z)
     }
 }
 

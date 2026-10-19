@@ -31,7 +31,12 @@ impl 高さ格子 {
         let 刻み = self.諸元().刻みメートル();
         let (添字x, 比x) = try_calc升目(局所x / 刻み)?;
         let (添字z, 比z) = try_calc升目(局所z / 刻み)?;
-        let 四隅 = 升目の四隅の高さ::try_new(self.try_高さ(添字x, 添字z)?, self.try_高さ(添字x + 1, 添字z)?, self.try_高さ(添字x, 添字z + 1)?, self.try_高さ(添字x + 1, 添字z + 1)?)?;
+        let 四隅 = 升目の四隅の高さ::try_new(
+            self.try_高さ(添字x, 添字z)?.値(),
+            self.try_高さ(添字x + 1, 添字z)?.値(),
+            self.try_高さ(添字x, 添字z + 1)?.値(),
+            self.try_高さ(添字x + 1, 添字z + 1)?.値(),
+        )?;
         Ok(四隅.try_calc地表の面(升目の中の比::try_new(比x, 比z)?, 升目の一辺::try_new(刻み)?)?)
     }
 }

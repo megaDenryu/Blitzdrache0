@@ -37,14 +37,3 @@ impl Add for 逆キログラム {
         Self(self.0 + 右辺.0)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 負と非有限を拒む() {
-        assert_eq!(逆キログラム::try_new(-0.5), Err(質量の生成Error::負の値 { 値: -0.5 }));
-        assert_eq!(逆キログラム::try_new(f32::INFINITY), Err(質量の生成Error::非有限値 { 値: f32::INFINITY }));
-    }
-}

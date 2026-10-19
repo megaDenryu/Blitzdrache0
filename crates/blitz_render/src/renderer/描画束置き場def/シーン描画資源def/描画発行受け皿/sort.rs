@@ -19,7 +19,7 @@ pub(in crate::renderer) struct シーン発行の整列鍵 {
 }
 
 impl シーン発行の整列鍵 {
-    pub(crate) const fn new(パイプラインキー: パイプラインキー, 材質id: 大域材質ID) -> Self {
+    pub(in crate::renderer) const fn new(パイプラインキー: パイプラインキー, 材質id: 大域材質ID) -> Self {
         Self { パイプラインキー, 材質id }
     }
 }

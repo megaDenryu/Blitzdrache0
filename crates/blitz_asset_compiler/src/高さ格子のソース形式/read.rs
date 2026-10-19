@@ -2,9 +2,10 @@
 //! 未知の版を無言で最新として読まないのは、標本の並びが変わったときに壊れた地形を黙って焼くことになるためである。
 
 use blitz_file::絶対ファイルパス;
+use blitz_math::メートル;
 
 use super::{ヘッダー長, 固定識別値, 形式版, 高さ格子ファイルの読み込みError};
-use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
+use blitz_terrain_bake::{高さ格子, 高さ格子エラー, 高さ格子諸元};
 
 pub fn try_高さ格子を読み込む(ファイル: &絶対ファイルパス) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
     let バイト列 = ファイル.try_読む().map_err(|誤り| 高さ格子ファイルの読み込みError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
@@ -36,11 +37,11 @@ fn try_諸元を読む(ヘッダー: &[u8]) -> Result<高さ格子諸元, 高さ
     Ok(高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル)?)
 }
 
-fn try_高さ一覧を読む(本体: &[u8]) -> Result<Vec<f32>, 高さ格子ファイルの読み込みError> {
+fn try_高さ一覧を読む(本体: &[u8]) -> Result<Vec<メートル>, 高さ格子ファイルの読み込みError> {
     let mut 結果 = Vec::with_capacity(本体.len() / 4);
     for 塊 in 本体.chunks_exact(4) {
         let 値 = <[u8; 4]>::try_from(塊).map_err(|_| 高さ格子ファイルの読み込みError::本体長不一致 { 期待: 4, 実際: 塊.len() })?;
-        結果.push(f32::from_le_bytes(値));
+        結果.push(メートル::try_new(f32::from_le_bytes(値)).map_err(|誤り| 高さ格子ファイルの読み込みError::値が不正(高さ格子エラー::from(誤り)))?);
     }
     Ok(結果)
 }

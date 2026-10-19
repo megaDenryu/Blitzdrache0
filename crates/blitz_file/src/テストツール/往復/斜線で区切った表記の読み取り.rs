@@ -4,10 +4,30 @@
 
 use crate::{相対ファイルパス, 絶対ディレクトリパス};
 
+struct 表記の見本 {
+    名前: &'static str,
+    表記: &'static str,
+}
+
+#[rustfmt::skip]
+fn 表記の見本一覧() -> [表記の見本; 2] {
+    [
+        表記の見本 { 名前: "名前1つ", 表記: "catalog.blitzcatalog" },
+        表記の見本 { 名前: "入れ子", 表記: "textures/草/base.png" },
+    ]
+}
+
 #[test]
 fn ファイルの表記は名前1つと入れ子の両方を読み表記どおりに表示する() {
-    assert_eq!(相対ファイルパス::try_from斜線で区切った表記("catalog.blitzcatalog").unwrap().to_string(), "catalog.blitzcatalog");
-    assert_eq!(相対ファイルパス::try_from斜線で区切った表記("textures/草/base.png").unwrap().to_string(), "textures/草/base.png");
+    let mut 失敗一覧 = Vec::new();
+    for 見本 in 表記の見本一覧() {
+        match 相対ファイルパス::try_from斜線で区切った表記(見本.表記) {
+            Ok(パス) if パス.to_string() == 見本.表記 => {}
+            Ok(パス) => 失敗一覧.push(format!("見本「{}」: 表記 {} が {} と表示された", 見本.名前, 見本.表記, パス)),
+            Err(誤り) => 失敗一覧.push(format!("見本「{}」: 表記 {} を読めなかった: {誤り}", 見本.名前, 見本.表記)),
+        }
+    }
+    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
 }
 
 #[test]

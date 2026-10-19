@@ -44,7 +44,10 @@ impl 区画の内容 {
         let (種類, 内容) = (外枠.種類(), 外枠.内容());
         match 種類 {
             区画Kind::高さ => {
-                let 高さの並び = try_格子点ごとの4バイト(種類, 区画割り, 内容)?.iter().map(|四バイト| blitz_math::メートル::new(f32::from_le_bytes(*四バイト))).collect();
+                let 高さの並び = try_格子点ごとの4バイト(種類, 区画割り, 内容)?
+                    .iter()
+                    .map(|四バイト| blitz_math::メートル::try_new(f32::from_le_bytes(*四バイト)))
+                    .collect::<Result<Vec<_>, _>>()?;
                 Ok(Self::高さ(世界の高さの格子::try_from高さの並び(区画割り, 高さの並び).map_err(世界のファイルの読み込みError::高さの並びが不正)?))
             }
             区画Kind::材質 => {

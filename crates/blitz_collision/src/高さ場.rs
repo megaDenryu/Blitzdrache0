@@ -23,9 +23,6 @@ mod triangle;
 mod カプセルの掃引;
 #[path = "高さ場/傾斜の向き.rs"]
 mod 傾斜の向き;
-#[cfg(test)]
-#[path = "高さ場/共有する辺tests.rs"]
-mod 共有する辺tests;
 #[path = "高さ場/升目に居る区間の端def.rs"]
 mod 升目に居る区間の端def;
 #[path = "高さ場/升目の一辺def.rs"]
@@ -50,9 +47,6 @@ mod 升目の横断の走査def;
 mod 升目の隅def;
 #[path = "高さ場/地表の単位向きdef.rs"]
 mod 地表の単位向きdef;
-#[cfg(test)]
-#[path = "高さ場/地表の面tests.rs"]
-mod 地表の面tests;
 #[path = "高さ場/媒介変数の1次式def.rs"]
 mod 媒介変数の1次式def;
 #[path = "高さ場/実数の升目の添字.rs"]
@@ -66,21 +60,12 @@ mod 線分が地表に最初に当たる点def;
 mod 線分と高さ場の当たりの結果def;
 #[path = "高さ場/線分の問い合わせerrordef.rs"]
 mod 線分の問い合わせerrordef;
-#[cfg(test)]
-#[path = "高さ場/線分の問い合わせtests.rs"]
-mod 線分の問い合わせtests;
-#[cfg(test)]
-#[path = "高さ場/線分の走査tests.rs"]
-mod 線分の走査tests;
 #[path = "高さ場/線分の走査が調べた範囲def.rs"]
 mod 線分の走査が調べた範囲def;
 #[path = "高さ場/軸ごとの升目の横断def.rs"]
 mod 軸ごとの升目の横断def;
 #[path = "高さ場/長さの上限.rs"]
 mod 長さの上限;
-#[cfg(test)]
-#[path = "高さ場/長さの上限tests.rs"]
-mod 長さの上限tests;
 #[path = "高さ場/高さ場の中の変位def.rs"]
 mod 高さ場の中の変位def;
 #[path = "高さ場/高さ場の中の変位の求解.rs"]

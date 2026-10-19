@@ -9,6 +9,6 @@
 
 use glam::DVec3;
 
-pub(crate) fn 単精度へ狭める(値: f64) -> f32 {
+pub(super) fn 単精度へ狭める(値: f64) -> f32 {
     DVec3::splat(値).as_vec3().x
 }

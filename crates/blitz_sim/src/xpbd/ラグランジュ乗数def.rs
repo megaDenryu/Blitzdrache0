@@ -7,6 +7,8 @@ use std::ops::{Add, Mul, Sub};
 
 use blitz_math::{キログラムメートル, メートル, 符号付き逆キログラム, 逆キログラム};
 
+use super::倍率def::倍率;
+
 /// キログラム・メートル単位のラグランジュ乗数。符号は任意であり、伸びた距離拘束を縮める向きの補正で負になる。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]
@@ -40,10 +42,10 @@ impl ラグランジュ乗数 {
         if self.0 > 0.0 { self } else { Self(0.0) }
     }
 
-    /// 無次元の比で伸ばした乗数。同時に更新する方式が増分へ緩和係数を掛けるときに使う。
+    /// 有限の無次元の倍率を掛けた乗数。同時に更新する方式が増分へ緩和係数を掛けるとき、摩擦が法線の乗数へ係数を掛けるときに使う。
     #[must_use]
-    pub fn 比で伸ばす(self, 比: f32) -> Self {
-        Self(self.0 * 比)
+    pub fn 倍率を掛ける(self, 倍率: 倍率) -> Self {
+        Self(self.0 * 倍率.値())
     }
 
     /// 3つの成分を持つ乗数のベクトルの大きさ √(x² + y² + z²)。接線の乗数がクーロン円錐の判定に読む(判断13)。
@@ -104,20 +106,5 @@ impl Mul<符号付き逆キログラム> for ラグランジュ乗数 {
     type Output = メートル;
     fn mul(self, 交差の寄与: 符号付き逆キログラム) -> メートル {
         メートル::new(self.0 * 交差の寄与.値())
-    }
-}
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 逆質量で割って作り逆質量を掛けると長さへ戻る() {
-        let 逆質量 = 逆キログラム::try_new(0.5).unwrap();
-        let 乗数 = ラグランジュ乗数::from長さと逆質量(メートル::new(-2.0), 逆質量);
-        assert_eq!(乗数, ラグランジュ乗数(-4.0));
-        assert_eq!(乗数 * 逆質量, メートル::new(-2.0));
-        assert_eq!(乗数 + ラグランジュ乗数::零(), 乗数);
     }
 }
