@@ -16,15 +16,15 @@ mod step;
 mod target;
 #[path = "reference/条件def.rs"]
 mod 条件def;
-#[path = "reference/速度減衰def.rs"]
-mod 速度減衰def;
+#[path = "reference/速度減衰係数def.rs"]
+mod 速度減衰係数def;
 
 use blitz_math::{ワールド, 位置, 逆キログラム};
 
 pub use bending::曲げの違反の統計;
 pub use error::布の参照計算Error;
 pub use 条件def::布の参照計算の条件;
-pub use 速度減衰def::{速度減衰, 速度減衰の生成Error};
+pub use 速度減衰係数def::{速度減衰係数, 速度減衰係数の生成Error};
 
 use super::布の彩色済み拘束def::布の彩色済み拘束;
 use crate::xpbd::{ラグランジュ乗数, 曲げのラグランジュ乗数, 距離拘束の一刻みの係数};

@@ -42,7 +42,7 @@ pub use data::布データ;
 pub use error::布の生成Error;
 pub use material::布の物性;
 pub use particle::粒子;
-pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計, 速度減衰, 速度減衰の生成Error};
+pub use reference::{布の参照計算, 布の参照計算Error, 布の参照計算の条件, 曲げの違反の統計, 速度減衰係数, 速度減衰係数の生成Error};
 pub use spec::{布の敷き方, 布の生成条件, 既定一辺粒子数};
 pub use 布の彩色済み拘束def::布の彩色済み拘束;
 pub use 曲げ拘束def::曲げ拘束;

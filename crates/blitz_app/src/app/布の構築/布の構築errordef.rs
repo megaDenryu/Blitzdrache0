@@ -10,7 +10,7 @@ pub(crate) enum 布の構築Error {
     #[error("マントの初期形状の粒子位置が有限でない: {0}")]
     初期形状の位置が非有限(#[from] blitz_math::単位の量の生成Error),
     #[error("布の参照計算の速度減衰を作れない: {0}")]
-    速度減衰の不正(#[from] blitz_sim::速度減衰の生成Error),
+    速度減衰の不正(#[from] blitz_sim::速度減衰係数の生成Error),
     #[error("布の拘束グラフを作れない: {0}")]
     拘束グラフの組み立ての失敗(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("布のコンプライアンスを作れない: {0}")]

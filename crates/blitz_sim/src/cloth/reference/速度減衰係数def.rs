@@ -7,16 +7,16 @@ use thiserror::Error;
 /// 0以上1以下の有限の速度減衰。0は刻みごとに速度を全部消し、1は速度を減らさない。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
-pub struct 速度減衰(f32);
+pub struct 速度減衰係数(f32);
 
-impl 速度減衰 {
+impl 速度減衰係数 {
     /// 非有限の値と、0未満か1を超える値を型付きエラーで拒む。
-    pub fn try_new(比: f32) -> Result<Self, 速度減衰の生成Error> {
+    pub fn try_new(比: f32) -> Result<Self, 速度減衰係数の生成Error> {
         if !比.is_finite() {
-            return Err(速度減衰の生成Error::非有限 { 指定値: 比 });
+            return Err(速度減衰係数の生成Error::非有限 { 指定値: 比 });
         }
         if !(0.0..=1.0).contains(&比) {
-            return Err(速度減衰の生成Error::値が0以上1以下でない { 指定値: 比 });
+            return Err(速度減衰係数の生成Error::値が0以上1以下でない { 指定値: 比 });
         }
         Ok(Self(比))
     }
@@ -29,7 +29,7 @@ impl 速度減衰 {
 
 /// 速度減衰の生成が拒む入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
-pub enum 速度減衰の生成Error {
+pub enum 速度減衰係数の生成Error {
     #[error("速度減衰が有限でない(指定値: {指定値})")]
     非有限 { 指定値: f32 },
     #[error("速度減衰は0以上1以下でなければならない(指定値: {指定値})")]
