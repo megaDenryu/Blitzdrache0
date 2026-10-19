@@ -10,7 +10,7 @@ use super::violation::違反;
 const 禁止語一覧: [&str; 3] = [concat!("TO", "DO"), concat!("FIX", "ME"), concat!("HA", "CK")];
 
 /// そのファイルが何を担当するかではなく分割の経緯だけを述べる語。
-/// 参照: CLAUDE.md「切り出しの根拠義務(パーシャル規約)」。
+/// 参照: `.claude/規約/コード/分割.md` の「切り出しの根拠義務」。
 const 経緯語一覧: [&str; 3] = [concat!("行数", "分割"), concat!("行数", "のため"), concat!("行数制限", "のため")];
 
 pub fn 行に禁止語を含むか(行: &str) -> Option<&'static str> {

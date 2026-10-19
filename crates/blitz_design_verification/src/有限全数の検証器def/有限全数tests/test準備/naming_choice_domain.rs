@@ -8,7 +8,7 @@
 //! 繋いだ表記が紛れる名前を選べるのは、状態遷移の識別子が前状態と入力を1本の文字列へ連結しないことを見るためである
 //! 参照: `crates/blitz_design_verification/src/状態遷移モデルdef/状態遷移の識別子def.rs`。
 //!
-//! 名指しの実装は子モジュールに置く(CLAUDE.md「切り出しの根拠義務」の5号の、名前の付く工程の分離)。
+//! 名指しの実装は子モジュールに置く(`.claude/規約/コード/分割.md` の「切り出しの根拠義務」の5号の、名前の付く工程の分離)。
 
 #[path = "naming_choice_domain/enumeration.rs"]
 mod enumeration;
