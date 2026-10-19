@@ -14,9 +14,6 @@ mod 全称命題def;
 mod 含意命題def;
 #[path = "proposition/存在命題def.rs"]
 mod 存在命題def;
-#[cfg(test)]
-#[path = "proposition/非空tests.rs"]
-mod 非空tests;
 
 pub use nonempty::{非空の命題List, 非空の命題Listの生成Error};
 pub use 全称命題def::全称命題;

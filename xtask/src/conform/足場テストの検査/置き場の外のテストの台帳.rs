@@ -10,7 +10,7 @@ const 台帳: [(&str, usize); 15] = [
     ("blitz_asset_compiler", 5),
     ("blitz_collision", 6),
     ("blitz_design", 4),
-    ("blitz_design_verification", 149),
+    ("blitz_design_verification", 1),
     ("blitz_display", 40),
     ("blitz_ecs", 38),
     ("blitz_engine", 2),

@@ -17,10 +17,10 @@ mod identity_domain;
 mod naming_choice_domain;
 #[path = "有限全数test準備/proposition.rs"]
 mod proposition;
-#[path = "有限全数test準備/探索の結果.rs"]
-mod 探索の結果;
 #[path = "有限全数test準備/元の状態を書き換える題材.rs"]
 mod 元の状態を書き換える題材;
+#[path = "有限全数test準備/探索の結果.rs"]
+mod 探索の結果;
 
 pub use concepts::{対戦の結果, 対戦相手の名前, 対戦進行, 対戦進行の事象, 対戦進行の規則, 専用の事象が起きる対戦回数};
 pub use countable_domain::目盛りを進める領域;
@@ -29,9 +29,9 @@ pub use naming_choice_domain::{初期状態の数え上げ方, 名指しの選�
 pub use 元の状態を書き換える題材::元の状態を書き換える領域;
 pub use 探索の結果::{全件を数え上げた探索の結果, 名指しの選び方で組んだ状態遷移モデルと網羅性};
 
-use crate::{状態遷移, 状態遷移の材料, 状態遷移の識別子, 状態遷移モデル};
 use crate::設計概念の識別用情報;
 use crate::{命題, 排他から不発生を導くためのルール};
+use crate::{状態遷移, 状態遷移の材料, 状態遷移の識別子, 状態遷移モデル};
 use proposition::専用の事象が起きる命題の材料;
 
 /// 対戦進行の題材。対戦相手2人と、専用の事象が起きる対戦回数までの有限の進行を持つ。

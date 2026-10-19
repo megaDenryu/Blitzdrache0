@@ -19,6 +19,9 @@ mod evidence;
 mod proposition;
 mod specification;
 mod verifier;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ルールdef.rs"]
 mod ルールdef;
 #[path = "原子命題def.rs"]
@@ -27,14 +30,8 @@ mod 原子命題def;
 mod 各型に付いているマーカーの一覧def;
 #[path = "命題が問う答え.rs"]
 mod 命題が問う答え;
-#[cfg(test)]
-#[path = "命題が問う答えtests.rs"]
-mod 命題が問う答えtests;
 #[path = "導出.rs"]
 mod 導出;
-#[cfg(test)]
-#[path = "排他から不発生を導くためのルールtests.rs"]
-mod 排他から不発生を導くためのルールtests;
 #[path = "有限全数の検証器def.rs"]
 mod 有限全数の検証器def;
 #[path = "欠落が弱める答えdef.rs"]
@@ -43,23 +40,14 @@ mod 欠落が弱める答えdef;
 mod 状態遷移モデルdef;
 #[path = "設計概念.rs"]
 mod 設計概念;
-#[cfg(test)]
-#[path = "設計概念tests.rs"]
-mod 設計概念tests;
 #[path = "設計関係def.rs"]
 mod 設計関係def;
 #[path = "設計関係の抽出漏れdef.rs"]
 mod 設計関係の抽出漏れdef;
 #[path = "設計関係グラフdef.rs"]
 mod 設計関係グラフdef;
-#[cfg(test)]
-#[path = "設計関係グラフtests.rs"]
-mod 設計関係グラフtests;
 #[path = "量化の語彙.rs"]
 mod 量化の語彙;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 
 pub use coverage::数え上げの網羅性;
 pub use domain::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 状態遷移失敗結果の元の状態の確認Error};
