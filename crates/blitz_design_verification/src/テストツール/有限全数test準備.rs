@@ -17,6 +17,8 @@ mod identity_domain;
 mod naming_choice_domain;
 #[path = "有限全数test準備/proposition.rs"]
 mod proposition;
+#[path = "有限全数test準備/探索の結果.rs"]
+mod 探索の結果;
 #[path = "有限全数test準備/元の状態を書き換える題材.rs"]
 mod 元の状態を書き換える題材;
 
@@ -25,6 +27,7 @@ pub use countable_domain::目盛りを進める領域;
 pub use identity_domain::{歩数を動かす領域, 状態の名指し方, 状態の識別用情報への変換の仕方};
 pub use naming_choice_domain::{初期状態の数え上げ方, 名指しの選び方, 名指しを選ぶ領域, 名指しを選ぶ領域の構成};
 pub use 元の状態を書き換える題材::元の状態を書き換える領域;
+pub use 探索の結果::{全件を数え上げた探索の結果, 名指しの選び方で組んだ状態遷移モデルと網羅性};
 
 use crate::{状態遷移, 状態遷移の材料, 状態遷移の識別子, 状態遷移モデル};
 use crate::設計概念の識別用情報;
