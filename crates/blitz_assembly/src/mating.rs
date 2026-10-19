@@ -25,32 +25,5 @@ mod 親の変換;
 #[path = "mating/面上の位置が中心かの確認.rs"]
 mod 面上の位置が中心かの確認;
 
-#[cfg(test)]
-mod derived_scale_tests;
-#[cfg(test)]
-#[path = "mating/出窓の配置tests.rs"]
-mod 出窓の配置tests;
-#[cfg(test)]
-#[path = "mating/回転した根tests.rs"]
-mod 回転した根tests;
-#[cfg(test)]
-#[path = "mating/床の配置tests.rs"]
-mod 床の配置tests;
-#[cfg(test)]
-#[path = "mating/接合tests.rs"]
-mod 接合tests;
-#[cfg(test)]
-#[path = "mating/接合test準備.rs"]
-mod 接合test準備;
-#[cfg(test)]
-#[path = "mating/接合の棄却tests.rs"]
-mod 接合の棄却tests;
-#[cfg(test)]
-#[path = "mating/法線方向のずらしtests.rs"]
-mod 法線方向のずらしtests;
-#[cfg(test)]
-#[path = "mating/煙突の配置tests.rs"]
-mod 煙突の配置tests;
-
 pub use error::接合の生成Error;
 pub use 接合def::接合;

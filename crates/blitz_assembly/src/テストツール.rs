@@ -1,11 +1,16 @@
 //! blitz_assemblyの回帰テストの置き場。
 
+#[path = "テストツール/仕様.rs"]
+mod 仕様;
 #[path = "テストツール/往復.rs"]
 mod 往復;
 #[path = "テストツール/決定性.rs"]
 mod 決定性;
 #[path = "テストツール/法則.rs"]
 mod 法則;
+
+#[path = "テストツール/接合test準備.rs"]
+pub(crate) mod 接合test準備;
 
 #[path = "テストツール/ベイ格子test準備.rs"]
 pub(crate) mod ベイ格子test準備;
