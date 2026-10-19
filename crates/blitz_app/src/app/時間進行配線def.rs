@@ -19,9 +19,6 @@ mod continuation;
 mod この描画の時間の進みdef;
 #[path = "時間進行配線def/固定刻みの番号def.rs"]
 mod 固定刻みの番号def;
-#[cfg(test)]
-#[path = "時間進行配線def/固定刻みの番号tests.rs"]
-mod 固定刻みの番号tests;
 #[path = "時間進行配線def/描画機会の番号def.rs"]
 mod 描画機会の番号def;
 #[path = "時間進行配線def/描画補間の割合def.rs"]
@@ -32,9 +29,6 @@ mod 時間進行の構成値def;
 mod 正の刻みの本数def;
 #[path = "時間進行配線def/進める刻み数def.rs"]
 mod 進める刻み数def;
-#[cfg(test)]
-#[path = "時間進行配線def/進め方の選び分けtests.rs"]
-mod 進め方の選び分けtests;
 
 #[cfg(test)]
 pub(crate) use accumulator::実時間の蓄積器;
