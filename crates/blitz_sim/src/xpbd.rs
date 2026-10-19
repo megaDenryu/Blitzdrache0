@@ -23,8 +23,8 @@ mod 曲げの線の射影;
 mod 曲げの面の射影;
 #[path = "xpbd/曲げ拘束の引数def.rs"]
 mod 曲げ拘束の引数def;
-#[path = "xpbd/有限の比def.rs"]
-mod 有限の比def;
+#[path = "xpbd/倍率def.rs"]
+mod 倍率def;
 #[path = "xpbd/目標の正典の射影.rs"]
 mod 目標の正典の射影;
 #[path = "xpbd/目標拘束の一回の射影の結果def.rs"]
@@ -54,7 +54,7 @@ pub use 曲げの正典の射影::曲げ拘束の一刻みの係数;
 pub use 曲げの線の射影::線の折れ角の幾何;
 pub use 曲げの面の射影::二面角の幾何;
 pub use 曲げ拘束の引数def::曲げ拘束の引数;
-pub use 有限の比def::{有限の比, 有限の比の生成Error};
+pub use 倍率def::{倍率, 倍率の生成Error};
 pub use 目標の正典の射影::目標拘束の一刻みの係数;
 pub use 目標拘束の一回の射影の結果def::目標拘束の一回の射影の結果;
 pub use 目標拘束の引数def::目標拘束の引数;

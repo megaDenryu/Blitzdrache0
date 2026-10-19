@@ -9,7 +9,7 @@ use std::ops::Add;
 
 use blitz_math::{ワールド, 方向};
 
-use crate::xpbd::{ラグランジュ乗数, 有限の比};
+use crate::xpbd::{ラグランジュ乗数, 倍率};
 
 /// 接触1点がその細分に累積した接線の乗数。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -64,5 +64,5 @@ impl Add for 接線のラグランジュ乗数 {
 
 /// 前提: 方向の成分は有限である。
 fn 増分を方向の成分で伸ばす(増分: ラグランジュ乗数, 成分: f32) -> ラグランジュ乗数 {
-    増分.比で伸ばす(有限の比::try_new(成分).unwrap_or_else(|誤り| panic!("方向の成分は有限である不変条件が破れた: {誤り}")))
+    増分.倍率を掛ける(倍率::try_new(成分).unwrap_or_else(|誤り| panic!("方向の成分は有限である不変条件が破れた: {誤り}")))
 }

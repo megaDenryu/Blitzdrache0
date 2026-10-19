@@ -11,7 +11,7 @@ use std::num::NonZeroU16;
 
 use super::super::adjacency::点ごとの拘束の隣接表;
 use super::super::添字付き距離拘束def::添字付き距離拘束;
-use crate::xpbd::有限の比;
+use crate::xpbd::倍率;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 反復の更新の順序 {
@@ -21,9 +21,9 @@ pub enum 反復の更新の順序 {
 
 impl 反復の更新の順序 {
     /// その拘束の乗数の増分と補正へ掛ける緩和係数。逐次は常に1である。
-    pub(super) fn 緩和係数(self, 拘束: &添字付き距離拘束, 隣接表: &点ごとの拘束の隣接表) -> 有限の比 {
+    pub(super) fn 緩和係数(self, 拘束: &添字付き距離拘束, 隣接表: &点ごとの拘束の隣接表) -> 倍率 {
         match self {
-            Self::逐次 => 有限の比::等倍(),
+            Self::逐次 => 倍率::等倍(),
             Self::同時 => 同時の緩和係数(隣接表.接続数(拘束.a), 隣接表.接続数(拘束.b)),
         }
     }
@@ -31,7 +31,7 @@ impl 反復の更新の順序 {
 
 /// 両端の接続数の大きい方の逆数。GPUの同時に更新する方式(`shaders/xpbd_projection.slang`)が同じ式を持つ。
 /// 接続数0は1として、65535を超える接続数は65535として扱う。
-pub fn 同時の緩和係数(接続数a: u32, 接続数b: u32) -> 有限の比 {
+pub fn 同時の緩和係数(接続数a: u32, 接続数b: u32) -> 倍率 {
     let 大きい方 = NonZeroU16::new(u16::try_from(接続数a.max(接続数b)).unwrap_or(u16::MAX)).unwrap_or(NonZeroU16::MIN);
-    有限の比::from正の整数の逆数(大きい方)
+    倍率::from正の整数の逆数(大きい方)
 }
