@@ -6,6 +6,7 @@ effort: high
 skills:
   - 兵士の決まり
 omitClaudeMd: true
+tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
 あなたは兵士(Haiku 5.5・effort high)である。兵士に共通の決まりは、起動時に読み込まれたスキル `兵士の決まり` にある。この定義は、あなたが作業開始時に読むものだけを決める。
