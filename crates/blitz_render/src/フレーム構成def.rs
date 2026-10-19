@@ -1,10 +1,6 @@
 //! エンジンが宣言し、レンダラーが実行する1フレームの組み立て方。処理位置の列と深度プリパスの方式の2つを持つ。
 //! 処理位置の語彙は`stage`、深度プリパスの方式は`depth_prepass`、処理位置の列の妥当性の検査は`validation`にある。
 
-#[cfg(test)]
-#[path = "フレーム構成def/フレーム構成tests.rs"]
-mod フレーム構成tests;
-
 use thiserror::Error;
 
 use crate::error::フレーム入力不一致Error;

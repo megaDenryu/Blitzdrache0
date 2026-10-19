@@ -52,29 +52,3 @@ impl 影の一辺解像度 {
         1.0 / self.実数のテクセル数()
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 既定は二千四十八であり本番の品質要件と一致する() {
-        assert_eq!(影の一辺解像度::default().テクセル数(), 2048);
-        assert_eq!(影の一辺解像度::default(), 影の一辺解像度::try_new(2048).unwrap());
-    }
-
-    #[test]
-    fn 計測で振る三つの値を受け付ける() {
-        for テクセル数 in [1024, 2048, 4096] {
-            assert_eq!(影の一辺解像度::try_new(テクセル数).unwrap().テクセル数(), テクセル数);
-        }
-    }
-
-    #[test]
-    fn 二の冪でない値と範囲外の値を拒む() {
-        for テクセル数 in [0, 1000, 3000, 128, 8192, 16384, 70000] {
-            assert_eq!(影の一辺解像度::try_new(テクセル数), Err(ライティング入力Error::影の一辺解像度不正));
-        }
-    }
-}

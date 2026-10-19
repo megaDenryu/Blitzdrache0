@@ -13,10 +13,6 @@ use crate::ui描画データ::UI描画データ;
 use crate::vulkan::readback::読み戻し対象;
 use crate::映し方と描き方def::{平行投影を受け取らない完全な描き方, 透視投影};
 
-#[cfg(test)]
-#[path = "ウインドウごとの入力def/ウインドウごとの入力tests.rs"]
-mod ウインドウごとの入力tests;
-
 /// メインのウインドウへ1フレームに出す絵の入力。`fromuiだけ`で作ったもののほかは、視点ごとの入力を1つ以上持つ。
 #[derive(Debug, Clone)]
 pub struct ウインドウごとの入力<'a> {

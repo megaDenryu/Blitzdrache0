@@ -15,16 +15,6 @@ use super::{ライティング入力Error, 点光源入力};
 use crate::点光源の影::{影資源添字, 投影の契約};
 use 影を落とす灯の割り当てdef::{try_宣言の順に影の資源を割り当てる, 影を落とす灯の割り当て};
 
-#[cfg(test)]
-#[path = "局所光源列def/局所光源列tests.rs"]
-mod 局所光源列tests;
-#[cfg(test)]
-#[path = "局所光源列def/影の資源の割り当てtests.rs"]
-mod 影の資源の割り当てtests;
-#[cfg(test)]
-#[path = "局所光源列def/点光源の宣言test準備.rs"]
-mod 点光源の宣言test準備;
-
 /// 1フレームが持てる局所光の件数の上限。GPUの局所光レコード列の要素数がこの値であり
 /// (`crates/blitz_render/src/vulkan/照明問い合わせ資源/capacity.rs`が同じ値をここから読む)、
 /// 超える宣言は梱包まで進ませず生成の時点で型付きの失敗にする。

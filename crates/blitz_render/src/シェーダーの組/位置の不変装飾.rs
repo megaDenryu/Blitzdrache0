@@ -14,9 +14,6 @@
 mod error;
 #[path = "位置の不変装飾/不変装飾の走査.rs"]
 mod 不変装飾の走査;
-#[cfg(test)]
-#[path = "位置の不変装飾/位置の不変装飾tests.rs"]
-mod 位置の不変装飾tests;
 #[path = "位置の不変装飾/語の列.rs"]
 mod 語の列;
 

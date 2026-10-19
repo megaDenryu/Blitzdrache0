@@ -43,17 +43,3 @@ impl 粒子素材 {
         })
     }
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 要素数とバイト長が一致する素材だけを受理する() {
-        assert!(粒子素材::try_new(vec![0; 2048], 64).is_ok());
-        assert!(matches!(粒子素材::try_new(vec![0; 32], 64), Err(粒子素材の生成Error::バイト長不一致 { .. })));
-        assert!(matches!(粒子素材::try_new(vec![0; 32], 1), Err(粒子素材の生成Error::計算の班幅不一致(1))));
-        assert!(matches!(粒子素材::try_new(Vec::new(), 0), Err(粒子素材の生成Error::要素なし)));
-    }
-}

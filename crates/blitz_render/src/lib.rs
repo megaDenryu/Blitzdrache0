@@ -60,9 +60,6 @@ mod フレーム構成def;
 mod フレーム照明入力;
 #[path = "ライティング入力def.rs"]
 mod ライティング入力def;
-#[cfg(test)]
-#[path = "ライティング入力tests.rs"]
-mod ライティング入力tests;
 #[path = "可視個体の選別.rs"]
 mod 可視個体の選別;
 #[path = "地形の詳細段.rs"]

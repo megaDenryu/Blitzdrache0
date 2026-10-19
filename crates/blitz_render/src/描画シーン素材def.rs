@@ -10,16 +10,10 @@
 mod 動く個体の宣言def;
 #[path = "描画シーン素材def/描画対象へ付ける素材def.rs"]
 mod 描画対象へ付ける素材def;
-#[cfg(test)]
-#[path = "描画シーン素材def/重みの画像の書き換えtest準備.rs"]
-pub(crate) mod 重みの画像の書き換えtest準備;
 #[path = "描画シーン素材def/重みの画像を書き換える描画対象の宣言def.rs"]
 mod 重みの画像を書き換える描画対象の宣言def;
 #[path = "描画シーン素材def/頂点の原点からの距離の上限def.rs"]
 mod 頂点の原点からの距離の上限def;
-#[cfg(test)]
-#[path = "描画シーン素材def/頂点の書き換えtest準備.rs"]
-pub(crate) mod 頂点の書き換えtest準備;
 #[path = "描画シーン素材def/頂点を書き換える描画対象の宣言def.rs"]
 mod 頂点を書き換える描画対象の宣言def;
 

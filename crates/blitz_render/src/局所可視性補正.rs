@@ -99,10 +99,6 @@ mod 遮蔽半径def;
 #[path = "局所可視性補正/隣点の選択def.rs"]
 mod 隣点の選択def;
 
-#[cfg(test)]
-#[path = "局所可視性補正/局所可視性補正tests.rs"]
-mod 局所可視性補正tests;
-
 pub use bake::{try_局所可視度画像を焼く, 生の局所可視度を焼く};
 pub use error::局所可視性Error;
 pub use rotation::{全回転, 標本の回転, 標本の回転の本数, 画素位置から回転を選ぶ};

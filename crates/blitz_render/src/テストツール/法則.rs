@@ -163,3 +163,30 @@ mod 遠方環境の消費式;
 mod 錐台の標本test準備;
 #[path = "法則/面の錐台と球の交差.rs"]
 mod 面の錐台と球の交差;
+
+#[path = "法則/観測点の高度tests.rs"]
+mod 観測点の高度tests;
+
+#[path = "法則/描く場所の寸法と原点tests.rs"]
+mod 描く場所の寸法と原点tests;
+
+#[path = "法則/カーソルの原点tests.rs"]
+mod カーソルの原点tests;
+
+#[path = "法則/カーソルの正規化装置座標tests.rs"]
+mod カーソルの正規化装置座標tests;
+
+#[path = "法則/平行投影の割り当ての突き合わせtests.rs"]
+mod 平行投影の割り当ての突き合わせtests;
+
+#[path = "法則/遠方環境の粗さtests.rs"]
+mod 遠方環境の粗さtests;
+
+#[path = "法則/方向光の逆方向の位置tests.rs"]
+mod 方向光の逆方向の位置tests;
+
+#[path = "法則/射影の近クリップtests.rs"]
+mod 射影の近クリップtests;
+
+#[path = "法則/平行投影の割り当てtest準備.rs"]
+mod 平行投影の割り当てtest準備;

@@ -47,10 +47,6 @@ mod 鏡面畳込み;
 #[path = "derived/鏡面畳込みの解像度def.rs"]
 mod 鏡面畳込みの解像度def;
 
-#[cfg(test)]
-#[path = "derived/派生表現tests.rs"]
-mod 派生表現tests;
-
 pub use brdf_axis::{calc法線と視線の余弦, try_calc粗さ};
 pub use brdf_integration::{try_反射率積分表のテクセル値, try_反射率積分表を焼く, 反射率積分表の標本数, 積分する};
 pub use brdf_resolution::反射率積分表の解像度;
