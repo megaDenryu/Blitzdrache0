@@ -20,8 +20,6 @@
 
 #[path = "テストツール/仕様.rs"]
 mod 仕様;
-#[path = "テストツール/契約.rs"]
-mod 契約;
 #[path = "テストツール/法則.rs"]
 mod 法則;
 
@@ -29,5 +27,3 @@ mod 法則;
 pub(crate) mod グラフと命題test準備;
 #[path = "テストツール/命題test準備.rs"]
 pub(crate) mod 命題test準備;
-#[path = "テストツール/有限全数test準備.rs"]
-pub(crate) mod 有限全数test準備;
