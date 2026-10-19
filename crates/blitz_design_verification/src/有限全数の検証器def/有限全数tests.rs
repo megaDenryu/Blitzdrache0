@@ -7,8 +7,6 @@
 //! 純粋な計算だけであり外部とのやり取りを持たないため、`tests/` へ実行ファイルを増やさず `src` の中に置く
 //! (`.claude/規約/コード/分割.md` の「ファイル・関数の分割」のクレートの `tests/` の直下についての条)。
 
-#[path = "有限全数tests/test準備.rs"]
-mod test準備;
 #[path = "有限全数tests/代表ケースtests.rs"]
 mod 代表ケースtests;
 #[path = "有限全数tests/探索tests.rs"]

@@ -7,17 +7,17 @@
 //!
 //! 実ゲームの振る舞いの命題は、ドメインのクレートのテストが `有限に数え上げられる領域` を実装し、実物の状態遷移関数を呼んで検証する。
 
-#[path = "test準備/concepts.rs"]
+#[path = "有限全数test準備/concepts.rs"]
 mod concepts;
-#[path = "test準備/countable_domain.rs"]
+#[path = "有限全数test準備/countable_domain.rs"]
 mod countable_domain;
-#[path = "test準備/identity_domain.rs"]
+#[path = "有限全数test準備/identity_domain.rs"]
 mod identity_domain;
-#[path = "test準備/naming_choice_domain.rs"]
+#[path = "有限全数test準備/naming_choice_domain.rs"]
 mod naming_choice_domain;
-#[path = "test準備/proposition.rs"]
+#[path = "有限全数test準備/proposition.rs"]
 mod proposition;
-#[path = "test準備/元の状態を書き換える題材.rs"]
+#[path = "有限全数test準備/元の状態を書き換える題材.rs"]
 mod 元の状態を書き換える題材;
 
 pub use concepts::{対戦の結果, 対戦相手の名前, 対戦進行, 対戦進行の事象, 対戦進行の規則, 専用の事象が起きる対戦回数};
@@ -26,7 +26,7 @@ pub use identity_domain::{歩数を動かす領域, 状態の名指し方, 状�
 pub use naming_choice_domain::{初期状態の数え上げ方, 名指しの選び方, 名指しを選ぶ領域, 名指しを選ぶ領域の構成};
 pub use 元の状態を書き換える題材::元の状態を書き換える領域;
 
-use crate::状態遷移モデルdef::{状態遷移, 状態遷移の材料, 状態遷移の識別子, 状態遷移モデル};
+use crate::{状態遷移, 状態遷移の材料, 状態遷移の識別子, 状態遷移モデル};
 use crate::設計概念の識別用情報;
 use crate::{命題, 排他から不発生を導くためのルール};
 use proposition::専用の事象が起きる命題の材料;

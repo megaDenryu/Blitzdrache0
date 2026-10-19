@@ -3,8 +3,6 @@
 
 #![allow(clippy::unwrap_used)]
 
-#[path = "構造の検証tests/グラフと命題test準備.rs"]
-mod グラフと命題test準備;
 #[path = "構造の検証tests/マーカー保有命題の定義域tests.rs"]
 mod マーカー保有命題の定義域tests;
 #[path = "構造の検証tests/偽で答えない未決定tests.rs"]

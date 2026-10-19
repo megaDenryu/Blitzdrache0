@@ -25,9 +25,6 @@ mod ルールdef;
 mod 原子命題def;
 #[path = "各型に付いているマーカーの一覧def.rs"]
 mod 各型に付いているマーカーの一覧def;
-#[cfg(test)]
-#[path = "命題test準備.rs"]
-mod 命題test準備;
 #[path = "命題が問う答え.rs"]
 mod 命題が問う答え;
 #[cfg(test)]
@@ -60,6 +57,9 @@ mod 設計関係グラフdef;
 mod 設計関係グラフtests;
 #[path = "量化の語彙.rs"]
 mod 量化の語彙;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 
 pub use coverage::数え上げの網羅性;
 pub use domain::{探索が組んだ状態遷移モデルと網羅性, 探索の上限, 数え上げ, 有限に数え上げられる領域, 状態遷移の帰結, 状態遷移失敗結果の元の状態の確認Error};
