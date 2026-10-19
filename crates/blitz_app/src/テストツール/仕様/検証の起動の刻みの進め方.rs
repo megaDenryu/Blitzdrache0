@@ -8,7 +8,7 @@ use crate::cli::{try_引数を解析する, 起動モード, 起動要求};
 fn 段差走査実行の起動モードを引数から得る() -> Result<起動モード, String> {
     let 引数一覧: Vec<String> = ["--ibl-step-scan", "81,2", "--dump-hdr-frame", "target/ibl_step/shot"].iter().map(|語| (*語).to_string()).collect();
     match try_引数を解析する(&引数一覧) {
-        Ok(起動要求::描画実行(設定)) => Ok((*設定).モード),
+        Ok(起動要求::描画実行(設定)) => Ok(設定.モード),
         Ok(他) => Err(format!("描画実行にならなかった: {}", 他.呼び名())),
         Err(誤り) => Err(誤り.to_string()),
     }
