@@ -8,7 +8,7 @@ use blitz_math::メートル;
 
 struct 頂点の宣言の見本 {
     名前: &'static str,
-    対象: u32,
+    対象: usize,
     上限: f32,
     登録済みか: bool,
     期待: 頂点の書き換えError,

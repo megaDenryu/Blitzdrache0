@@ -10,7 +10,7 @@ use crate::{
 struct 重みの宣言の見本 {
     名前: &'static str,
     素材: 描画対象素材,
-    対象: u32,
+    対象: usize,
     登録済みか: bool,
     期待: 重みの画像の書き換えError,
 }
