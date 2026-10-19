@@ -4,7 +4,7 @@
 
 ## 通常の工程
 
-Codexは通常、単独で作業する。GPT-6 Astraは設計から検収まで自分で担当し、Lunaへ作業を渡さない。Codexは [CLAUDE.md](../CLAUDE.md) と共通規約を引き続き読むが、委譲を要求する工程を次のように置き換える。この置き換えは、ホームのCLAUDE.md、リポジトリ内の複製、それらが参照するスキル・役割定義にも適用する。
+Codexは通常、単独で作業する。GPT-6 Astraは設計から検収まで自分で担当し、Lunaへ作業を渡さない。Codexは [CLAUDE.md](../CLAUDE.md) と共通規約を引き続き読み、コードを書くときは `.claude/規約/コード/共通.md`・`.claude/規約/コード/分割.md`・`.claude/規約/コード/型と誤り.md`・`.claude/規約/コード/依存とパス.md`・`.claude/規約/命名と語彙.md`・非推奨語の2つの一覧(`_doc/計画/deprecated_words.csv` と `.claude/global-reference/deprecated_words.csv`)も読むが、委譲を要求する工程を次のように置き換える。この置き換えは、ホームのCLAUDE.md、リポジトリ内の複製、それらが参照するスキル・役割定義にも適用する。
 
 | Claude側の工程 | Codex自身が行う工程 |
 | --- | --- |
