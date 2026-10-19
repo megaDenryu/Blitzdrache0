@@ -5,7 +5,7 @@
 
 use blitz_math::{キログラム, メートル, ワールド, 位置};
 
-use crate::{布の生成Error, 布の生成条件, 倍率, 倍率の生成Error, 速度減衰係数, 速度減衰係数の生成Error};
+use crate::{倍率, 倍率の生成Error, 布の生成Error, 布の生成条件, 速度減衰係数, 速度減衰係数の生成Error};
 
 const 非有限の全部: &[f32] = &[f32::NAN, f32::INFINITY, f32::NEG_INFINITY];
 
