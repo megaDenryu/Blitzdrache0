@@ -28,7 +28,7 @@ use blitz_render::xpbdソルバーの計測::{XPBD計測の条件, try_xpbdの�
 use crate::cli::XPBD並列方式計測の指定;
 use crate::error::起動Error;
 
-pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計測の指定) -> ExitCode {
+pub(crate) fn print_xpbd並列方式の計測表(指定: &XPBD並列方式計測の指定) -> ExitCode {
     match try_報告する(指定) {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {

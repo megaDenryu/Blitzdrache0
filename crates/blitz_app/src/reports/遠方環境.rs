@@ -34,7 +34,7 @@ use 報告error::遠方環境の報告Error;
 /// 端の条件(天頂・地平線・地平線下)は6面それぞれの代表テクセルの取り方が覆う。
 const 検査する太陽天頂余弦: f32 = 0.866_025_4;
 
-pub(crate) fn 遠方環境表を出す() -> ExitCode {
+pub(crate) fn print遠方環境の表() -> ExitCode {
     match try_報告する() {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {

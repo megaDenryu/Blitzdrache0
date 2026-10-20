@@ -11,16 +11,16 @@ use crate::error::起動Error;
 
 impl アプリ {
     /// resumed/window_event内で発生した起動時エラーを取り出す。
-    pub(crate) fn 起動時エラーを取り出す(&mut self) -> Option<起動Error> {
+    pub(crate) fn take起動時エラー(&mut self) -> Option<起動Error> {
         self.起動時エラー.take()
     }
 
     /// 破棄後に読むための検証カウンタ。レンダラー未生成なら`None`(一度も描画していないため検証層のメッセージも発生し得ない)。
-    pub(crate) fn 検証カウンタを取得する(&self) -> Option<検証カウンタ> {
+    pub(crate) fn 検証カウンタ(&self) -> Option<検証カウンタ> {
         self.ゲームのウインドウ
             .as_ref()
             .map(|ゲームのウインドウ| ゲームのウインドウ.表示().レンダラー())
-            .map(blitz_render::レンダラー::検証カウンタを取得する)
+            .map(blitz_render::レンダラー::検証カウンタ)
     }
 
     /// イベントループ終了後に呼び、破棄順序を明示する。ゲームのウインドウの中の破棄順はその型の宣言順が決める。

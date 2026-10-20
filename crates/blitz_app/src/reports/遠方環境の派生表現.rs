@@ -32,7 +32,7 @@ use 報告error::派生表現の報告Error;
 /// 1つだけでは、どんな入力にも同じ値を返す実装が通ってしまう。
 const 定数環境の放射輝度一覧: [[f64; 3]; 2] = [[0.25, 1.5, 3.75], [1.0, 6.0, 15.0]];
 
-pub(crate) fn 派生表現表を出す() -> ExitCode {
+pub(crate) fn print遠方環境の派生表現の表() -> ExitCode {
     match try_報告する() {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {

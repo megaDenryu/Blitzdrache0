@@ -6,7 +6,7 @@
 //! `ゲームのウインドウを破棄する`より前に1回だけ呼ぶ。
 
 impl super::アプリ {
-    pub(crate) fn 終了時報告を出す(&self) {
+    pub(crate) fn print終了時の報告(&self) {
         let 観測 = self.終了時の観測一式を集める();
         crate::reports::終了時の報告::終了時報告を出す(&観測);
         self.スキンと布の入力の出どころ
