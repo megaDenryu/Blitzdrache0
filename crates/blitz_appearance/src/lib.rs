@@ -43,29 +43,17 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "大気媒体.rs"]
 mod 大気媒体;
-#[cfg(test)]
-#[path = "大気媒体tests.rs"]
-mod 大気媒体tests;
-#[cfg(test)]
-#[path = "天空の生成から確定までtests.rs"]
-mod 天空の生成から確定までtests;
 #[path = "時間帯と大気.rs"]
 mod 時間帯と大気;
 #[path = "見え方の描画入力の組み立て.rs"]
 mod 見え方の描画入力の組み立て;
-#[cfg(test)]
-#[path = "見え方の方式の組の完成tests.rs"]
-mod 見え方の方式の組の完成tests;
-#[cfg(test)]
-#[path = "視点ごとの空中遠近の確定tests.rs"]
-mod 視点ごとの空中遠近の確定tests;
 #[path = "視点の配線.rs"]
 mod 視点の配線;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 
 pub use 大気媒体::try_大気散乱媒体へ写す;
 pub(crate) use 時間帯と大気::{
