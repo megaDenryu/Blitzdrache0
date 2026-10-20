@@ -88,7 +88,7 @@ impl 布の配線 {
             return;
         };
         let 読み戻し = レンダラー.map(レンダラー::try_布の粒子と乗数を読み戻す);
-        crate::reports::布のxpbd参照比較::参照比較を表示する(比較, 読み戻し);
+        crate::reports::布のxpbd参照比較::print布の参照比較(比較, 読み戻し);
     }
 }
 

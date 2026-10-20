@@ -101,9 +101,9 @@ impl 描画入力の出どころ<'_> {
             .with動く個体の大域の位置と向きの指定一覧(受け皿.動く個体の大域の位置と向きの指定一覧);
         let 描画入力 = 見え方の手順.try_フレーム描画入力を組む(self.天空.天空の見え方を見る(), self.表示設定.露出(), 番号, 見え方の外)?;
         if 描画機会の番号.最初の描画機会か() && self.描画対象の並べ方.件数().is_some() {
-            crate::reports::composition::描画視点構成を表示する(描画入力.メインのウインドウ.視点の数());
+            crate::reports::composition::print描画視点構成(描画入力.メインのウインドウ.視点の数());
             let 原点 = blitz_math::大域ワールド位置::原点();
-            crate::reports::composition::座標変換を表示する(原点, 原点.try_toカメラ相対(カメラ大域原点));
+            crate::reports::composition::print座標変換の結果(原点, 原点.try_toカメラ相対(カメラ大域原点));
         }
         Ok(描画入力)
     }

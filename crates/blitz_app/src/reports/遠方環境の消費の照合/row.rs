@@ -11,7 +11,7 @@ use super::projection::板の投影;
 use super::期待の色::板の期待;
 use crate::reports::空の代表画素::to_srgbの8ビット相当;
 
-pub(super) fn 行を出す(板番号: usize, 投影: &板の投影, 期待: &板の期待, 実測: [u8; 3]) {
+pub(super) fn print代表板の行(板番号: usize, 投影: &板の投影, 期待: &板の期待, 実測: [u8; 3]) {
     let 期待srgb = 期待.放射輝度.map(to_srgbの8ビット相当);
     println!(
         "間接照明代表板 番号={} 画素={},{} 期待={:.3},{:.3},{:.3} 実測={},{},{} 面={} 段={:.4} 面余裕={:.4}",
