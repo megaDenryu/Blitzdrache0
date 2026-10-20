@@ -40,8 +40,4 @@ impl 見本の小さな状態 {
     pub(crate) fn 残り体力(&self) -> u32 {
         self.残り体力
     }
-
-    pub(crate) fn 地面に接しているか(&self) -> bool {
-        self.地面に接しているか
-    }
 }
