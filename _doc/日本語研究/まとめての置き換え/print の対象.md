@@ -60,8 +60,17 @@
 
 | 単位 | 件数 | 状態 | 兵士 | トークン | 弾かれた回数と理由 | 直し |
 |---|---|---|---|---|---|---|
-| blitz_asset_compiler | 2 | 実行中 | 兵士Haiku高 | — | — | — |
-| xtask | 43 | 実行中 | 兵士Haiku高 | — | — | — |
-| blitz_app | 96 | 実行中 | 兵士Haiku高 | — | — | — |
+| blitz_asset_compiler | 2 | 完了 | 兵士Haiku高 | 不明 | 不明 | 不明 |
+| xtask | 43 | 完了 | 兵士Haiku高 | 不明 | 不明 | 不明 |
+| blitz_app | 96 | 完了 | 兵士Haiku高 | 不明 | 不明 | 不明 |
+
+3つの単位を受け持った大佐は、コミットの後、記録を残す前に止められた。そのため、トークン・弾かれた回数・直しは残っていない。引き継いだ大佐が、3つのクレートのコミットを確かめ、次を通した。
+
+- `cargo clippy -p blitz_asset_compiler -p xtask -p blitz_app --all-targets -- -D warnings` と、同じ3つのクレートの `cargo test`
+- `cargo fmt --all` と `cargo xtask conform`
+- 表の今の名前が `crates/` と `xtask/` のコードに残っていないこと。コメントと文書に残る同じ字面は、一般の文の動詞か、過去の記録である。`xtask/src/ゲームのパスの並びの照合.rs` の `今の並びを表示する` は列挙の値であり、関数ではない
+- `Result` を返す `print〜` が無いこと。`print` の直後に `_` と日本語が続く名前と、`print` の直後に `_` を挟まず英字が続く名前が無いこと
+
+引き継いだ大佐は、3つのクレートのほかに残りが無いかを、名前が「〜を表示する」「〜を出す」「表示する」で終わる関数を `crates/` と `xtask/` の全体で探して確かめた。見つかったのは、上の「対象から外したもの」の7件と、テストの関数(`blitz_assembly` 2件・`blitz_engine` 3件・`blitz_file` 1件・`blitz_asset_compiler` 1件・`xtask` 2件)だけである。そのため、置き換えはこの3つの単位で終わる。
 
 足場テストは足さない。
