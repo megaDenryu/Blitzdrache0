@@ -2,12 +2,12 @@
 
 #[path = "仕様/一つの見え方の天空test準備.rs"]
 pub(crate) mod 一つの見え方の天空test準備;
-#[path = "仕様/視点ごとの一描画test準備.rs"]
-pub(crate) mod 視点ごとの一描画test準備;
 #[path = "仕様/停止の文test準備.rs"]
 pub(crate) mod 停止の文test準備;
 #[path = "仕様/見下ろす視点test準備.rs"]
 pub(crate) mod 見下ろす視点test準備;
+#[path = "仕様/視点ごとの一描画test準備.rs"]
+pub(crate) mod 視点ごとの一描画test準備;
 
 #[path = "仕様/カメラ大域位置.rs"]
 mod カメラ大域位置;

@@ -1,5 +1,6 @@
 //! 露出倍率が受け取る値の範囲と、時刻の露出補正を掛けるかの規則を確かめる。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「4.2 見え方を集めて描画入力を組む」
+//! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「9. そのほかの公開の項目」
 
 use blitz_engine::sky::露出補正段;
 
@@ -52,6 +53,6 @@ fn 露出倍率は時刻別固定の露出方式の世界だけ時刻の露出�
         ),
         ("時刻の露出補正が無い世界は基準の1.0のままである", 空の無い.try_calc露出倍率(露出倍率::default(), None).ok().map(露出倍率::値), 1.0),
     ];
-    let 失敗: Vec<&str> = 表.iter().filter(|(_, 実際, 期待)| !実際.is_some_and(|値| (値 - *期待).abs() < f32::EPSILON)).map(|(名前, _, _)| *名前).collect();
+    let 失敗: Vec<&str> = 表.iter().filter(|(_, 実際, 期待)| !実際.is_some_and(|値| 値 == *期待)).map(|(名前, _, _)| *名前).collect();
     assert!(失敗.is_empty(), "露出倍率の計算が合わない行: {失敗:?}");
 }
