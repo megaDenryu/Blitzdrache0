@@ -66,9 +66,6 @@ mod 所在に現れた宣言listdef;
 mod 本体kinddef;
 #[path = "型の分量/生成物の除外.rs"]
 mod 生成物の除外;
-#[cfg(test)]
-#[path = "型の分量/走査tests.rs"]
-mod 走査tests;
 
 use std::path::PathBuf;
 use std::process::ExitCode;

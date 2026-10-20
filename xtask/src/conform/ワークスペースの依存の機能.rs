@@ -10,9 +10,6 @@
 mod declaration;
 #[path = "ワークスペースの依存の機能/ledger.rs"]
 mod ledger;
-#[cfg(test)]
-#[path = "ワークスペースの依存の機能/宣言tests.rs"]
-mod 宣言tests;
 #[path = "ワークスペースの依存の機能/機能一覧.rs"]
 mod 機能一覧;
 
@@ -31,7 +28,7 @@ pub fn try_全依存を検査する(読み手: &リポジトリの中のソー�
 }
 
 /// 台帳に無い依存と、台帳にあるのに宣言が無い依存の両方を違反にする。片方だけだと、依存を消したときに台帳が腐る。
-fn 内容から違反を集める(パス: &std::path::Path, 内容: &str) -> Vec<違反> {
+pub(crate) fn 内容から違反を集める(パス: &std::path::Path, 内容: &str) -> Vec<違反> {
     let mut 違反一覧 = Vec::new();
     let mut 見つけた依存名一覧: Vec<String> = Vec::new();
     for 行 in 依存節の行一覧を切り出す(内容) {

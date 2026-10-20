@@ -11,9 +11,6 @@
 
 #[path = "文言の契約/table.rs"]
 mod table;
-#[cfg(test)]
-#[path = "文言の契約/文言の契約tests.rs"]
-mod 文言の契約tests;
 #[path = "文言の契約/未登録のキー.rs"]
 mod 未登録のキー;
 

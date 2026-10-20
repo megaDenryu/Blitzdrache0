@@ -42,31 +42,3 @@ fn 文字列の定数の参照か(アンパサンドの後ろ: &str) -> bool {
         .and_then(|残り| 残り.trim_start().strip_prefix("str"))
         .is_some_and(|残り| 残り.chars().next().is_none_or(|文字| !識別子の文字か(文字)))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 参照と生ポインタと内部可変性をそれぞれ1件の説明にする() {
-        assert!(定義が破った純粋データの規約の説明一覧("struct 位置 { 東: f32 }").is_empty());
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 借り<'a> { 元: &'a str }").len(), 1);
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 生ポインタ持ち { 先: *const u8 }").len(), 1);
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 箱 { 中: RefCell<u8> }").len(), 1);
-    }
-
-    #[test]
-    fn 文字列の定数でない参照は数える() {
-        for 定義 in [
-            "struct 生のバイト(&'static [u8]);",
-            "struct 借り<'a> { 名前: &'a str }",
-            "struct 書き換え(&'static mut str);",
-            "struct 文字列(&'static string::X);",
-            "struct 二重(&&'static str);",
-            "struct 混在 { 名前: &'static str, 位置: &'static 位置 }",
-            "struct 寿命の名前(&'staticstr);",
-        ] {
-            assert_eq!(定義が破った純粋データの規約の説明一覧(定義).len(), 1, "{定義}");
-        }
-    }
-}

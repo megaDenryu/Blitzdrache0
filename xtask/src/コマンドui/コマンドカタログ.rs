@@ -37,6 +37,3 @@ pub(crate) fn 全件() -> Vec<コマンド項目> {
         .copied()
         .collect()
 }
-#[cfg(test)]
-#[path = "コマンドカタログ/引数tests.rs"]
-mod 引数tests;

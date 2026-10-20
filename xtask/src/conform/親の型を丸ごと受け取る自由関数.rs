@@ -19,9 +19,6 @@ mod ledger;
 mod parameter;
 #[path = "親の型を丸ごと受け取る自由関数/signature.rs"]
 mod signature;
-#[cfg(test)]
-#[path = "親の型を丸ごと受け取る自由関数/親の型を丸ごと受け取る自由関数tests.rs"]
-mod 親の型を丸ごと受け取る自由関数tests;
 
 use super::error::規約検査Error;
 use super::graphiteのコード::対象外にした生成物;

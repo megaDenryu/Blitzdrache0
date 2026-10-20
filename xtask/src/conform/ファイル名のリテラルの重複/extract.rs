@@ -52,16 +52,3 @@ fn 拡張子が始まるか(中身: &str, 点の位置: usize) -> bool {
     let 後ろが英数字でない = 中身[点の位置 + 1 + 続き.len()..].chars().next().is_none_or(|文字| !文字.is_ascii_alphanumeric());
     長さが拡張子の範囲 && 英字始まり && 後ろが英数字でない
 }
-
-#[cfg(test)]
-mod tests {
-    use super::特定のファイルを指すか;
-
-    #[test]
-    fn 差し込む場所と拡張子だけの雛形は特定のファイルを指さない() {
-        assert!(!特定のファイルを指すか("{}.json"));
-        assert!(!特定のファイルを指すか("songs/{名前}.json"));
-        assert!(特定のファイルを指すか("shaders/scene.slang"));
-        assert!(特定のファイルを指すか("chunk_{}.json"));
-    }
-}

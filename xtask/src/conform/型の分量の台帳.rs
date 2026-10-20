@@ -11,14 +11,11 @@
 //! 参照: `.claude/規約/検査と検証.md` の「機械的強制（変更禁止の設定）」の型ごとの分量の台帳。
 
 #[path = "型の分量の台帳/amount.rs"]
-mod amount;
+pub(crate) mod amount;
 #[path = "型の分量の台帳/ledger.rs"]
-mod ledger;
+pub(crate) mod ledger;
 #[path = "型の分量の台帳/limit.rs"]
-mod limit;
-#[cfg(test)]
-#[path = "型の分量の台帳/台帳tests.rs"]
-mod 台帳tests;
+pub(crate) mod limit;
 #[cfg(test)]
 #[path = "型の分量の台帳/型の分量の台帳tests.rs"]
 mod 型の分量の台帳tests;
@@ -27,9 +24,6 @@ mod 宣言の食い違い;
 #[cfg(test)]
 #[path = "型の分量の台帳/生成物を外すtests.rs"]
 mod 生成物を外すtests;
-#[cfg(test)]
-#[path = "型の分量の台帳/重複した定義tests.rs"]
-mod 重複した定義tests;
 
 use std::path::PathBuf;
 
@@ -63,7 +57,7 @@ fn 照合する(計測: &走査範囲の型計測) -> Vec<違反> {
     違反一覧
 }
 
-fn 計測1件を照合する(台帳: &台帳, 計測: &型計測) -> Vec<違反> {
+pub(crate) fn 計測1件を照合する(台帳: &台帳, 計測: &型計測) -> Vec<違反> {
     let 分量 = 型の分量::from計測(計測);
     let パス = 計測.所在.定義ファイルのパス();
     let 台帳の上限 = 台帳.上限を参照する(&計測.所在);

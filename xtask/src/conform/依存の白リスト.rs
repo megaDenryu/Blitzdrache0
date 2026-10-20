@@ -6,7 +6,7 @@
 #[path = "依存の白リスト/ledger.rs"]
 mod ledger;
 #[path = "依存の白リスト/共有の層の包含の検査.rs"]
-mod 共有の層の包含の検査;
+pub(crate) mod 共有の層の包含の検査;
 
 use std::path::Path;
 

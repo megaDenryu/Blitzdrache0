@@ -36,14 +36,3 @@ fn 生成先の項の左辺で終わるか(コード: &str) -> bool {
     };
     左辺.trim_end().strip_suffix("generated").is_some_and(|前| !前.chars().next_back().is_some_and(|文字| 文字.is_alphanumeric() || 文字 == '_'))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::生成先の表記一覧;
-
-    #[test]
-    fn コメントの中の生成先の項は読まない() {
-        assert!(生成先の表記一覧("// generated = \"generated/a.rs\";\nlet 値 = \"generated/a.rs\";\n").is_empty());
-        assert!(生成先の表記一覧("let pregenerated = \"a.rs\";\n").is_empty());
-    }
-}

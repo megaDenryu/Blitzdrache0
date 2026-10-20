@@ -11,7 +11,7 @@
 #[path = "シェーダーの束縛/table.rs"]
 mod table;
 #[path = "シェーダーの束縛/シェーダーの属性.rs"]
-mod シェーダーの属性;
+pub(crate) mod シェーダーの属性;
 #[path = "シェーダーの束縛/正本の束縛番号.rs"]
 mod 正本の束縛番号;
 

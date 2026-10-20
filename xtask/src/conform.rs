@@ -32,7 +32,7 @@ mod シェーダーの定数;
 #[path = "conform/シェーダーの形.rs"]
 pub(crate) mod シェーダーの形;
 #[path = "conform/シェーダーの束縛.rs"]
-mod シェーダーの束縛;
+pub(crate) mod シェーダーの束縛;
 #[path = "conform/シェーダー定数の別名.rs"]
 mod シェーダー定数の別名;
 #[path = "conform/ソースごとの判定.rs"]
@@ -54,7 +54,7 @@ pub(crate) mod モジュールの取り込みの境界;
 #[path = "conform/リポジトリの中のソースの読み手def.rs"]
 pub(crate) mod リポジトリの中のソースの読み手def;
 #[path = "conform/ワークスペースの依存の機能.rs"]
-mod ワークスペースの依存の機能;
+pub(crate) mod ワークスペースの依存の機能;
 #[path = "conform/不正なallow.rs"]
 pub(crate) mod 不正なallow;
 #[path = "conform/依存の白リスト.rs"]
@@ -66,7 +66,7 @@ mod 助詞形の参照;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
 #[path = "conform/型の分量の台帳.rs"]
-mod 型の分量の台帳;
+pub(crate) mod 型の分量の台帳;
 #[path = "conform/宣言の間のコメント行.rs"]
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
@@ -80,7 +80,7 @@ pub(crate) mod 廃止した材質スロットごとのセット;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
 mod 抽出器が受理する正規形の検査;
 #[path = "conform/文書の参照.rs"]
-mod 文書の参照;
+pub(crate) mod 文書の参照;
 #[path = "conform/文書の節.rs"]
 pub(crate) mod 文書の節;
 #[path = "conform/文書の規約の検査の入口.rs"]
