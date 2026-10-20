@@ -1,33 +1,6 @@
 //! CLI引数の解析。CLIはプロセス境界のため、引数名はASCIIのまま扱う。
 //! 型定義は`types`、値を伴う引数の個別処理は`値の引数`、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
 
-#[cfg(test)]
-mod ibl_step_scan_args_tests;
-#[cfg(test)]
-#[path = "cli/フレームの書き出しの引数tests.rs"]
-mod フレームの書き出しの引数tests;
-#[cfg(test)]
-#[path = "cli/報告だけの要求tests.rs"]
-mod 報告だけの要求tests;
-#[cfg(test)]
-#[path = "cli/局所可視性の引数tests.rs"]
-mod 局所可視性の引数tests;
-#[cfg(test)]
-#[path = "cli/布の参照比較の引数tests.rs"]
-mod 布の参照比較の引数tests;
-#[cfg(test)]
-#[path = "cli/時刻の引数tests.rs"]
-mod 時刻の引数tests;
-#[cfg(test)]
-#[path = "cli/起動引数tests.rs"]
-mod 起動引数tests;
-#[cfg(test)]
-#[path = "cli/起動要求tests.rs"]
-mod 起動要求tests;
-#[cfg(test)]
-#[path = "cli/遠景の影のフラグtests.rs"]
-mod 遠景の影のフラグtests;
-
 mod cloth_bending_compliance;
 mod cloth_compliance;
 mod depth_prepass_args;
@@ -97,9 +70,6 @@ mod 遊ぶゲームの指定def;
 mod 遠方環境の検収条件の引数;
 #[path = "cli/配置の引数.rs"]
 mod 配置の引数;
-#[cfg(test)]
-#[path = "cli/配置の引数tests.rs"]
-mod 配置の引数tests;
 pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use cloth_bending_compliance::布の曲げのコンプライアンス指定;
 pub(crate) use cloth_compliance::布のコンプライアンス指定;

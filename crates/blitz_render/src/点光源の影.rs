@@ -25,10 +25,6 @@ mod 点光源の影の入力の生成error;
 #[path = "点光源の影/面の直交基底def.rs"]
 mod 面の直交基底def;
 
-#[cfg(test)]
-#[path = "点光源の影/投影の契約tests.rs"]
-mod 投影の契約tests;
-
 pub use capacity::{影を持てる灯の上限件数, 点光源の影の層の総数, 点光源の影の面の一辺};
 pub use face_frustum::面の錐台;
 pub use 主軸の距離::calc光から表面へのベクトルの主軸の距離;

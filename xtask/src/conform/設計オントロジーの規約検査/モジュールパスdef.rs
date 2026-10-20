@@ -7,9 +7,6 @@
 
 #[path = "モジュールパスdef/囲むモジュール.rs"]
 pub mod 囲むモジュール;
-#[cfg(test)]
-#[path = "モジュールパスdef/囲むモジュールtests.rs"]
-mod 囲むモジュールtests;
 #[path = "モジュールパスdef/在るモジュールの一覧.rs"]
 pub mod 在るモジュールの一覧;
 

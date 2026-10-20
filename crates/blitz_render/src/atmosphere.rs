@@ -26,10 +26,6 @@ pub(crate) mod quantity;
 mod supply;
 mod table;
 
-#[cfg(test)]
-#[path = "atmosphere/大気tests.rs"]
-mod 大気tests;
-
 pub use bake::skyview_condition::スカイビュー観測条件;
 pub use bake::skyview_lut::{try_スカイビューのベイク済み画像のテクセル値, try_スカイビューのベイク済み画像を焼く};
 pub use bake::多重散乱のベイク済み画像を焼く::{try_多重散乱のベイク済み画像のテクセル値, try_多重散乱のベイク済み画像を焼く};

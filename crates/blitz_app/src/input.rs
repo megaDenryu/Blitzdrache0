@@ -11,9 +11,6 @@ mod ingest;
 #[cfg(test)]
 #[path = "input/カメラの操作意図tests.rs"]
 mod カメラの操作意図tests;
-#[cfg(test)]
-#[path = "input/カメラの距離tests.rs"]
-mod カメラの距離tests;
 #[path = "input/カメラ操作の適用の方式def.rs"]
 mod カメラ操作の適用の方式def;
 #[path = "input/ゲーム操作のキー.rs"]
@@ -26,9 +23,6 @@ pub(crate) mod 入力状態test準備;
 #[cfg(test)]
 #[path = "input/刻みと入力の確定の順序tests.rs"]
 mod 刻みと入力の確定の順序tests;
-#[cfg(test)]
-#[path = "input/掴み操作tests.rs"]
-mod 掴み操作tests;
 #[path = "input/操作入力の配り.rs"]
 mod 操作入力の配り;
 

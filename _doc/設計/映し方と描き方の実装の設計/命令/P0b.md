@@ -25,7 +25,7 @@
 
 ## 読むもの
 
-1. `/rule` で規約。特に CLAUDE.md の「unsafe の規律」「日常の性能規律」と、vulkan と renderer の配下での Drop の禁止
+1. `/rule` で規約。特に `.claude/規約/コード/型と誤り.md` の「unsafe の規律」と `.claude/規約/コード/共通.md` の「日常の性能規律」と、vulkan と renderer の配下での Drop の禁止
 2. 語彙: `_doc/計画/ユビキタス言語/描画/` の時間再構成・局所可視性・パイプラインに当たる題目の `確定した語.md` と、触るモジュールの裁定待ちの語のファイル
 3. `crates/blitz_render/src/vulkan/局所可視性の資源def/`、`crates/blitz_render/src/vulkan/時間再構成の資源def/`、`crates/blitz_render/src/vulkan/クラスタ選別の資源/`、`crates/blitz_render/src/vulkan/tonemap/`、`crates/blitz_render/src/vulkan/allocator/` のパイプラインの生成、`crates/blitz_render/src/renderer/シーンの描画寸法の中間画像def/`、記録でそれらのパイプラインを使う所(`crates/blitz_render/src/vulkan/frame/record/` の該当パス)
 4. 試しの版の差分が参考になる: `git -C C:/devs/Blitzdrache0_exp_gpu show a0568a844`(局所可視性を特殊化定数で作った版。`try_特殊化定数付きのコンピュートパイプラインを生成する` を足している)と `show 35b1dc1a6`(時間再構成を2枚書きに戻した版)。試しの版は規約を守っていないので、形だけを参考にする
@@ -43,4 +43,4 @@ push しない。
 
 ## 報告
 
-最後の応答で返す。コミットのハッシュ・受け皿と鍵の型と、それを P1・P2 がどう埋めるか(どのファイルのどの関数に変種を足せばよいか)・持ち主を移したパイプラインとレイアウトの一覧と理由・特殊化定数の型の形・新しい型の位置づけ(CLAUDE.md「受理条件は動くことで終わらない」の5点)・迷って自分で決めた点。
+最後の応答で返す。コミットのハッシュ・受け皿と鍵の型と、それを P1・P2 がどう埋めるか(どのファイルのどの関数に変種を足せばよいか)・持ち主を移したパイプラインとレイアウトの一覧と理由・特殊化定数の型の形・新しい型の位置づけ(`.claude/規約/コード/共通.md` の「受理条件は「動くこと」で終わらない」の5点)・迷って自分で決めた点。

@@ -11,9 +11,6 @@ mod comment;
 mod escape;
 #[path = "トークンの読み取り/string.rs"]
 mod string;
-#[cfg(test)]
-#[path = "トークンの読み取り/エスケープtests.rs"]
-mod エスケープtests;
 
 use super::字句の区分;
 

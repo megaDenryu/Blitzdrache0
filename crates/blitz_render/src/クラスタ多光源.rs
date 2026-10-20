@@ -96,28 +96,6 @@ mod 視野の半角の正接def;
 #[path = "クラスタ多光源/読み戻した割り当ての確認.rs"]
 mod 読み戻した割り当ての確認;
 
-#[cfg(test)]
-#[path = "クラスタ多光源/セル添字tests.rs"]
-mod セル添字tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影のセル添字tests.rs"]
-mod 平行投影のセル添字tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の写像の材料の拒否tests.rs"]
-mod 平行投影の写像の材料の拒否tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/平行投影の割り当ての突き合わせtests.rs"]
-mod 平行投影の割り当ての突き合わせtests;
-#[cfg(test)]
-#[path = "クラスタ多光源/推奨の影響半径tests.rs"]
-mod 推奨の影響半径tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/減衰tests.rs"]
-mod 減衰tests;
-#[cfg(test)]
-#[path = "クラスタ多光源/読み戻した割り当ての書式tests.rs"]
-mod 読み戻した割り当ての書式tests;
-
 pub use attenuation_window::減衰の窓;
 pub use cell_frustum::クラスタ格子のセルの錐台;
 pub use interval::区間;

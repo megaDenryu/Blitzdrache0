@@ -56,7 +56,3 @@ impl<'a> 重ね描きの線と面<'a> {
         self.線の頂点一覧.len() + self.三角形の頂点一覧.len()
     }
 }
-
-#[cfg(test)]
-#[path = "重ね描きの線と面def/重ね描きの線と面tests.rs"]
-mod 重ね描きの線と面tests;

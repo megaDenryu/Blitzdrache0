@@ -4,7 +4,7 @@
 use super::超過を許すファイル;
 
 /// 注意: 未正当な分割を避けるために統合した結果100行を超えたファイルだけを載せる。上限は150行である。
-pub(super) const 統合した結果の一覧: [超過を許すファイル; 6] = [
+pub(crate) const 統合した結果の一覧: [超過を許すファイル; 6] = [
     超過を許すファイル {
         パス: "crates/blitz_chunk_editing_view/src/チャンク編集のパネルdef.rs",
         超過を許した理由: "選んでいるものを読み書きする局面を別のファイルへ分けていた同じ型の impl を、排他を保つ部分構造(選んでいるものを持つ部分のパネル)へ移し、層6が読む選んでいるものの読み出しの委譲を定義へ統合したため超える。読み出しを再び別のファイルへ分けると、局面で型を分けた形に戻る",
@@ -69,7 +69,6 @@ pub(super) const 宣言的データリテラルの一覧: [超過を許すファ
     },
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_math/src/frame.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_sim/src/contact.rs"),
-    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_app/src/cli.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_asset_compiler/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_chunk_editing_view/src/lib.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_editor_view/src/lib.rs"),
@@ -84,4 +83,5 @@ pub(super) const 宣言的データリテラルの一覧: [超過を許すファ
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_engine/src/テストツール/法則.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_sim/src/テストツール/法則.rs"),
     超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/テストツール/法則.rs"),
+    超過を許すファイル::子のモジュールの宣言と再公開の並び("crates/blitz_render/src/テストツール/契約.rs"),
 ];

@@ -12,14 +12,8 @@
 mod combination;
 #[path = "verifier/三値の論理.rs"]
 mod 三値の論理;
-#[cfg(test)]
-#[path = "verifier/三値の論理tests.rs"]
-mod 三値の論理tests;
 #[path = "verifier/構造の検証.rs"]
 mod 構造の検証;
-#[cfg(test)]
-#[path = "verifier/構造の検証tests.rs"]
-mod 構造の検証tests;
 #[path = "verifier/量化の判定.rs"]
 mod 量化の判定;
 

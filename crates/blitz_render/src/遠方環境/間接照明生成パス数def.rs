@@ -43,20 +43,3 @@ impl 間接照明生成パス数 {
         self.遠方環境用スカイビュー + self.遠方環境 + self.最詳細段の複製 + self.拡散照度 + self.鏡面畳込み + self.反射率積分表
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 焼かないフレームは全部0で合計も0() {
-        let 本数 = 間接照明生成パス数::焼かない();
-        assert_eq!(本数.遠方環境用スカイビュー, 0);
-        assert_eq!(本数.遠方環境, 0);
-        assert_eq!(本数.最詳細段の複製, 0);
-        assert_eq!(本数.拡散照度, 0);
-        assert_eq!(本数.鏡面畳込み, 0);
-        assert_eq!(本数.反射率積分表, 0);
-        assert_eq!(本数.合計(), 0);
-    }
-}

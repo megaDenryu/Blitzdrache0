@@ -61,30 +61,6 @@ mod 飾りの上へ積み足す部品def;
 #[path = "expansion/骨格へ張る床def.rs"]
 mod 骨格へ張る床def;
 
-#[cfg(test)]
-mod tree_scale_tests;
-#[cfg(test)]
-#[path = "expansion/展開tests.rs"]
-mod 展開tests;
-#[cfg(test)]
-#[path = "expansion/展開の棄却tests.rs"]
-mod 展開の棄却tests;
-#[cfg(test)]
-#[path = "expansion/木の形tests.rs"]
-mod 木の形tests;
-#[cfg(test)]
-#[path = "expansion/積み重ねtests.rs"]
-mod 積み重ねtests;
-#[cfg(test)]
-#[path = "expansion/規則tests.rs"]
-mod 規則tests;
-#[cfg(test)]
-#[path = "expansion/集約tests.rs"]
-mod 集約tests;
-#[cfg(test)]
-#[path = "expansion/骨格方式tests.rs"]
-mod 骨格方式tests;
-
 /// ベイ格子の変換が同じ規律で指示を積むための口。クレートの外へは出さない。
 pub(crate) use 指示の並びの組み手def::指示の並びの組み手;
 

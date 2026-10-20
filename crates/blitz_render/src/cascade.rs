@@ -40,10 +40,6 @@ mod 距離区分マスクdef;
 #[path = "cascade/透視投影の視錐台の分け方.rs"]
 mod 透視投影の視錐台の分け方;
 
-#[cfg(test)]
-#[path = "cascade/多段tests.rs"]
-mod 多段tests;
-
 /// 距離区分の数。設計正本が目標値として定めた4で確定している。
 pub const 距離区分数: usize = 4;
 /// 距離区分の境界の数。分割深度とブレンド幅はこの数だけある。

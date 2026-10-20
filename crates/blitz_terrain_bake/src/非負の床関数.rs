@@ -20,25 +20,3 @@ pub fn 負でない床をu16にする(床: f32) -> Option<u16> {
     }
     Some(整数)
 }
-
-#[cfg(test)]
-#[allow(clippy::unwrap_used)]
-mod tests {
-    use super::負でない床をu16にする;
-
-    #[test]
-    fn 整数はそのまま写る() {
-        assert_eq!(負でない床をu16にする(0.0), Some(0));
-        assert_eq!(負でない床をu16にする(1.0), Some(1));
-        assert_eq!(負でない床をu16にする(4096.0), Some(4096));
-        assert_eq!(負でない床をu16にする(65_535.0), Some(65_535));
-    }
-
-    #[test]
-    fn 範囲の外と非有限は値なしである() {
-        assert_eq!(負でない床をu16にする(-1.0), None);
-        assert_eq!(負でない床をu16にする(65_536.0), None);
-        assert_eq!(負でない床をu16にする(f32::NAN), None);
-        assert_eq!(負でない床をu16にする(f32::INFINITY), None);
-    }
-}

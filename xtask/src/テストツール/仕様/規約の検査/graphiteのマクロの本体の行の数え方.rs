@@ -1,5 +1,5 @@
 //! Graphite のコードの行数の数え方が、規約の文のとおりであることを確かめる。
-//! 参照: CLAUDE.md「ファイル・関数の分割」(Graphiteのマクロの本体を数えから除くこと)
+//! 参照: `.claude/規約/コード/分割.md` の「ファイル・関数の分割」(Graphiteのマクロの本体を数えから除くこと)
 
 use crate::conform::graphiteのコード::Graphiteのマクロの本体の行;
 

@@ -19,25 +19,19 @@ mod evidence;
 mod proposition;
 mod specification;
 mod verifier;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 #[path = "ルールdef.rs"]
 mod ルールdef;
 #[path = "原子命題def.rs"]
 mod 原子命題def;
 #[path = "各型に付いているマーカーの一覧def.rs"]
 mod 各型に付いているマーカーの一覧def;
-#[cfg(test)]
-#[path = "命題test準備.rs"]
-mod 命題test準備;
 #[path = "命題が問う答え.rs"]
 mod 命題が問う答え;
-#[cfg(test)]
-#[path = "命題が問う答えtests.rs"]
-mod 命題が問う答えtests;
 #[path = "導出.rs"]
 mod 導出;
-#[cfg(test)]
-#[path = "排他から不発生を導くためのルールtests.rs"]
-mod 排他から不発生を導くためのルールtests;
 #[path = "有限全数の検証器def.rs"]
 mod 有限全数の検証器def;
 #[path = "欠落が弱める答えdef.rs"]
@@ -46,18 +40,12 @@ mod 欠落が弱める答えdef;
 mod 状態遷移モデルdef;
 #[path = "設計概念.rs"]
 mod 設計概念;
-#[cfg(test)]
-#[path = "設計概念tests.rs"]
-mod 設計概念tests;
 #[path = "設計関係def.rs"]
 mod 設計関係def;
 #[path = "設計関係の抽出漏れdef.rs"]
 mod 設計関係の抽出漏れdef;
 #[path = "設計関係グラフdef.rs"]
 mod 設計関係グラフdef;
-#[cfg(test)]
-#[path = "設計関係グラフtests.rs"]
-mod 設計関係グラフtests;
 #[path = "量化の語彙.rs"]
 mod 量化の語彙;
 

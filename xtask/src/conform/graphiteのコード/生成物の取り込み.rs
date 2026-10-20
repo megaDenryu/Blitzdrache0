@@ -45,16 +45,3 @@ pub(super) fn 波括弧の中の取り込み先(原文: &str, 宣言の行番号
         _ => None,
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::波括弧の中の取り込み先;
-
-    #[test]
-    fn 本体に手書きのコードが混ざれば取り込みと認めない() {
-        let 原文 = "pub mod 経路網 {\n    include!(\"generated/経路網.rs\");\n    pub struct 手書き;\n}\n";
-        assert_eq!(波括弧の中の取り込み先(原文, 1), None);
-        assert_eq!(波括弧の中の取り込み先("mod 網 { include!(\"a.rs\"); include!(\"b.rs\"); }\n", 1), None);
-        assert_eq!(波括弧の中の取り込み先("mod 網 { fn 何か() {} }\n", 1), None);
-    }
-}

@@ -18,16 +18,10 @@ mod 命令の組を通した変換用の素材にする規則;
 mod 型の名前の定義の探索def;
 #[path = "導出/型の表記の読み方.rs"]
 mod 型の表記の読み方;
-#[cfg(test)]
-#[path = "導出/型の表記の読み方tests.rs"]
-mod 型の表記の読み方tests;
 #[path = "導出/型の表記を読めない理由def.rs"]
 mod 型の表記を読めない理由def;
 #[path = "導出/定義の式の規則一覧.rs"]
 mod 定義の式の規則一覧;
-#[cfg(test)]
-#[path = "導出/導出tests.rs"]
-mod 導出tests;
 #[path = "導出/導出の結果def.rs"]
 mod 導出の結果def;
 #[path = "導出/役割の型引数の規則表.rs"]

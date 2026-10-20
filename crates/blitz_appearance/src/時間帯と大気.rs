@@ -46,9 +46,6 @@ mod 焼き上げの判定の発行元def;
 mod 焼き上げの判断の世代tests;
 #[path = "時間帯と大気/焼き上げ入力の組def.rs"]
 mod 焼き上げ入力の組def;
-#[cfg(test)]
-#[path = "時間帯と大気/焼き直しの確定tests.rs"]
-mod 焼き直しの確定tests;
 #[path = "時間帯と大気/確定を待つ焼き上げの判断def.rs"]
 mod 確定を待つ焼き上げの判断def;
 #[path = "時間帯と大気/確定を待つ遠方環境の判断def.rs"]
@@ -61,12 +58,6 @@ mod 空中遠近の入力def;
 mod 空中遠近を組む視点def;
 #[path = "時間帯と大気/空中遠近更新判定def.rs"]
 mod 空中遠近更新判定def;
-#[cfg(test)]
-#[path = "時間帯と大気/空中遠近更新判定tests.rs"]
-mod 空中遠近更新判定tests;
-#[cfg(test)]
-#[path = "時間帯と大気/空入力と再現条件tests.rs"]
-mod 空入力と再現条件tests;
 #[path = "時間帯と大気/空入力の組み立て.rs"]
 mod 空入力の組み立て;
 #[path = "時間帯と大気/自動露出の経過秒の作り方def.rs"]
@@ -84,12 +75,6 @@ mod 遠方環境の鍵の記録def;
 mod 遠方環境入力の材料def;
 #[path = "時間帯と大気/遠方環境更新判定def.rs"]
 mod 遠方環境更新判定def;
-#[cfg(test)]
-#[path = "時間帯と大気/遠方環境更新判定tests.rs"]
-mod 遠方環境更新判定tests;
-#[cfg(test)]
-#[path = "時間帯と大気/間引きの確定tests.rs"]
-mod 間引きの確定tests;
 
 pub use aerial_distance_record::空中遠近の最遠距離の記録;
 pub use 太陽天頂区間の上書きdef::太陽天頂区間の上書き;

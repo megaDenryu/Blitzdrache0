@@ -25,40 +25,22 @@ mod ディレクトリの並びdef;
 mod ディレクトリの中の項目def;
 #[path = "ディレクトリの中身を写す操作def.rs"]
 mod ディレクトリの中身を写す操作def;
-#[cfg(test)]
-#[path = "ディレクトリの中身を写す操作tests.rs"]
-mod ディレクトリの中身を写す操作tests;
 #[path = "ディレクトリ名def.rs"]
 mod ディレクトリ名def;
 #[path = "パスの木.rs"]
 mod パスの木;
-#[cfg(test)]
-#[path = "パスの木tests.rs"]
-mod パスの木tests;
 #[path = "ファイルの大きさと最終更新時刻def.rs"]
 mod ファイルの大きさと最終更新時刻def;
 #[path = "ファイルの開き方def.rs"]
 mod ファイルの開き方def;
-#[cfg(test)]
-#[path = "ファイルの開き方tests.rs"]
-mod ファイルの開き方tests;
 #[path = "ファイル名def.rs"]
 mod ファイル名def;
 #[path = "ファイル名の雛形def.rs"]
 mod ファイル名の雛形def;
-#[cfg(test)]
-#[path = "ルートの作り方tests.rs"]
-mod ルートの作り方tests;
 #[path = "ルートを作れない理由def.rs"]
 mod ルートを作れない理由def;
 #[path = "一時ファイル経由の書き込みdef.rs"]
 mod 一時ファイル経由の書き込みdef;
-#[cfg(test)]
-#[path = "一時ファイル経由の書き込みtests.rs"]
-mod 一時ファイル経由の書き込みtests;
-#[cfg(test)]
-#[path = "名前tests.rs"]
-mod 名前tests;
 #[path = "名前の字の検査.rs"]
 mod 名前の字の検査;
 #[path = "名前を作れない理由def.rs"]
@@ -67,9 +49,6 @@ mod 名前を作れない理由def;
 mod 拡張子def;
 #[path = "斜線で区切った表記の読み取り.rs"]
 mod 斜線で区切った表記の読み取り;
-#[cfg(test)]
-#[path = "斜線で区切った表記の読み取りtests.rs"]
-mod 斜線で区切った表記の読み取りtests;
 #[path = "相対ディレクトリパスdef.rs"]
 mod 相対ディレクトリパスdef;
 #[path = "相対ファイルパスdef.rs"]

@@ -26,9 +26,6 @@ mod 描画対象の並べ方def;
 mod 描画対象の走査順def;
 #[path = "描画対象数def.rs"]
 mod 描画対象数def;
-#[cfg(test)]
-#[path = "格納バイト数の一致tests.rs"]
-mod 格納バイト数の一致tests;
 #[path = "群可視材料の登録def.rs"]
 mod 群可視材料の登録def;
 // 変換のテストが共有する材料。このクレートの単体テストだけが読む。

@@ -1,5 +1,5 @@
 //! type-metrics と conform の型の分量の台帳が、implブロックを定義へ引き当てるときに、クレートの境目を越えて同名の型へ寄せないことの仕様。
-//! 参照: `xtask/src/型の分量/定義の索引def.rs` の冒頭と `xtask/src/型の分量/型の経路.rs` の冒頭。CLAUDE.md「機械的強制」の type-metrics の識別鍵
+//! 参照: `xtask/src/型の分量/定義の索引def.rs` の冒頭と `xtask/src/型の分量/型の経路.rs` の冒頭。`.claude/規約/検査と検証.md` の「機械的強制（変更禁止の設定）」の type-metrics の識別鍵
 
 use crate::型の分量::実装の行::実装Kind;
 

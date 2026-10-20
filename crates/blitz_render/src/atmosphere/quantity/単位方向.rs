@@ -66,7 +66,3 @@ impl 単位方向 {
         self.成分
     }
 }
-
-#[cfg(test)]
-#[path = "単位方向/成分を保持する入口tests.rs"]
-mod 成分を保持する入口tests;

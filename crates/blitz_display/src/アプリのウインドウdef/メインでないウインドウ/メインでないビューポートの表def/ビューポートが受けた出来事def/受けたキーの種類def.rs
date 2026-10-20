@@ -8,7 +8,7 @@ use winit::keyboard::{Key, KeyCode, PhysicalKey};
 
 /// 受けたキーの種類とは、修飾キーの変化か、取り消しかやり直しのキー(Ctrl+Z・Ctrl+Y・Ctrl+Shift+Z)の入力か、ほかのキーの入力か、キーでない出来事かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 受けたキーの種類 {
+pub(crate) enum 受けたキーの種類 {
     修飾キーの変化,
     取り消しかやり直しのキー,
     ほかのキーの入力,
@@ -20,7 +20,7 @@ impl MValueObject for 受けたキーの種類 {}
 
 impl 受けたキーの種類 {
     /// OS の出来事と、その出来事を受けた時点の修飾キーから分ける。
-    pub(super) fn from出来事(出来事: &WindowEvent, 修飾キー: egui::Modifiers) -> Self {
+    pub(crate) fn from出来事(出来事: &WindowEvent, 修飾キー: egui::Modifiers) -> Self {
         match 出来事 {
             WindowEvent::ModifiersChanged(_) => Self::修飾キーの変化,
             WindowEvent::KeyboardInput { event, .. } => Self::from押したキー(&event.logical_key, &event.physical_key, 修飾キー),
@@ -31,7 +31,7 @@ impl 受けたキーの種類 {
 
     // メインのウインドウの egui_winit が egui のキーを作るのと同じ規則で読む。押したキーが出す文字が egui の知るキーならそれで読み、知らない(日本語の入力が文字を変換している・ラテン文字でない配列)ならキーボードの上の位置で読む。
     // Shift の有無は問わず、Ctrl+Shift+Z のやり直しも含める。どの組み合わせが操作になるかは、メインのウインドウの近道の照合が決める。
-    fn from押したキー(押したキー: &Key, 位置: &PhysicalKey, 修飾キー: egui::Modifiers) -> Self {
+    pub(crate) fn from押したキー(押したキー: &Key, 位置: &PhysicalKey, 修飾キー: egui::Modifiers) -> Self {
         let 文字で読んだキー = match 押したキー {
             Key::Character(文字) => egui::Key::from_name(文字.as_str()),
             _ => None,
@@ -49,7 +49,3 @@ impl 受けたキーの種類 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "受けたキーの種類def/受けたキーの種類tests.rs"]
-mod 受けたキーの種類tests;

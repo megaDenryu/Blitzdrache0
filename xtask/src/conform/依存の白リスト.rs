@@ -6,7 +6,7 @@
 #[path = "依存の白リスト/ledger.rs"]
 mod ledger;
 #[path = "依存の白リスト/共有の層の包含の検査.rs"]
-mod 共有の層の包含の検査;
+pub(crate) mod 共有の層の包含の検査;
 
 use std::path::Path;
 
@@ -56,7 +56,7 @@ pub fn 共有の層の包含を検査する() -> 検査の報告 {
 }
 
 /// ゲームの実行ファイルのクレートの名前。台帳が共有の層を包むクレートとして名指したものを返し、名前を2か所に持たない。
-pub(super) const fn ゲームの実行ファイルのクレート名() -> &'static str {
+pub(crate) const fn ゲームの実行ファイルのクレート名() -> &'static str {
     共有の層.包むクレート()
 }
 

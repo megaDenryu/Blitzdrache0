@@ -14,9 +14,6 @@ mod テストツール;
 mod デバッグツール;
 #[path = "本体.rs"]
 mod 本体;
-#[cfg(test)]
-#[path = "置き場の組のマクロtests.rs"]
-mod 置き場の組のマクロtests;
 #[path = "置き場の組の宣言.rs"]
 mod 置き場の組の宣言;
 

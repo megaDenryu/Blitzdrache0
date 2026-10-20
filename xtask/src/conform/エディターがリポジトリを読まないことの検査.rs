@@ -9,14 +9,8 @@
 mod コードの語の判定;
 #[path = "エディターがリポジトリを読まないことの検査/リポジトリに頼る書き方の判定def.rs"]
 pub(crate) mod リポジトリに頼る書き方の判定def;
-#[cfg(test)]
-#[path = "エディターがリポジトリを読まないことの検査/全クレートの走査tests.rs"]
-mod 全クレートの走査tests;
 #[path = "エディターがリポジトリを読まないことの検査/検査するエディターのクレートdef.rs"]
 mod 検査するエディターのクレートdef;
-#[cfg(test)]
-#[path = "エディターがリポジトリを読まないことの検査/検査するエディターのクレートtests.rs"]
-mod 検査するエディターのクレートtests;
 
 use super::error::規約検査Error;
 use super::report::検査の報告;

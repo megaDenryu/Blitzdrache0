@@ -51,6 +51,7 @@ fn try_空いている名前で場所を押さえる(ディレクトリ: &絶対
     })
 }
 
+/// 参照: `_doc/設計/xtaskの検査器と道具の細かい仕様.md`「5. 検証のログ」
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {

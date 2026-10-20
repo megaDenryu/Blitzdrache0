@@ -30,16 +30,6 @@ mod 正で有限な長さdef;
 #[path = "joint/法線方向のずらしdef.rs"]
 mod 法線方向のずらしdef;
 
-#[cfg(test)]
-#[path = "joint/接合点tests.rs"]
-mod 接合点tests;
-#[cfg(test)]
-#[path = "joint/接合種別の対応表tests.rs"]
-mod 接合種別の対応表tests;
-#[cfg(test)]
-#[path = "joint/接合種別の様式tests.rs"]
-mod 接合種別の様式tests;
-
 pub use error::接合点の生成Error;
 pub use 接合の様式def::{包含の役割, 接合の様式};
 pub use 接合点def::接合点;

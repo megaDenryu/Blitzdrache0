@@ -52,19 +52,6 @@ mod 骨格方式の役割ごとの部品の識別子の組み手def;
 #[path = "ベイ格子def/骨格方式の部品の役割def.rs"]
 mod 骨格方式の部品の役割def;
 
-#[cfg(test)]
-#[path = "ベイ格子def/grid_recipe_tests.rs"]
-mod grid_recipe_tests;
-#[cfg(test)]
-#[path = "ベイ格子def/ornament_recipe_tests.rs"]
-mod ornament_recipe_tests;
-#[cfg(test)]
-#[path = "ベイ格子def/ベイ格子の棄却tests.rs"]
-mod ベイ格子の棄却tests;
-#[cfg(test)]
-#[path = "ベイ格子def/値の棄却tests.rs"]
-mod 値の棄却tests;
-
 pub use cell::升目の宣言;
 pub use error::ベイ格子の生成Error;
 pub use grid::ベイ格子;

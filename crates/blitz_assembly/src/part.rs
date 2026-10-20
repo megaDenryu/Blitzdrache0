@@ -18,16 +18,6 @@ mod 部品の識別子;
 #[path = "part/部品カタログ組み立て器def.rs"]
 mod 部品カタログ組み立て器def;
 
-#[cfg(test)]
-#[path = "part/向き付きの直方体tests.rs"]
-mod 向き付きの直方体tests;
-#[cfg(test)]
-#[path = "part/部品tests.rs"]
-mod 部品tests;
-#[cfg(test)]
-#[path = "part/部品test準備.rs"]
-mod 部品test準備;
-
 pub use catalog::{接合種別ごとの員数, 部品カタログ};
 pub use definition::部品定義;
 pub use error::{対の不足, 部品カタログの生成Error};

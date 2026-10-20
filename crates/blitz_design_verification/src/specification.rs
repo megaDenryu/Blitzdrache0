@@ -5,9 +5,6 @@
 //! この型はその集合そのものを表す。
 //! 参照: `_doc/設計/設計オントロジー.md` 第8節。
 
-#[cfg(test)]
-#[path = "specification/命題の集合tests.rs"]
-mod 命題の集合tests;
 #[path = "specification/命題名def.rs"]
 mod 命題名def;
 

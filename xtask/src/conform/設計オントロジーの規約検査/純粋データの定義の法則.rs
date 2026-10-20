@@ -2,7 +2,7 @@
 //!
 //! 禁じる構文の一覧と、破れ1件ごとの報告の文言をこのモジュールだけが持つ。構文検査の型が持つと、
 //! ソースを走査して定義を採るという責務と、採った本文へ当てる規約の中身が同じ型へ溜まる。
-//! 状態を1つも持たない規約であるため、フィールドの無い型へ包まず自由関数で置く(参照: グローバルCLAUDE.md「Rustの書き方の選択」条5(a))。
+//! 状態を1つも持たない規約であるため、フィールドの無い型へ包まず自由関数で置く(参照: `.claude/global-reference/規約/コード/設計.md` の「Rustの書き方の選択 — パラダイムを目的化しない」条5(a))。
 //! 参照は、プログラムが終わるまで変わらない文字列の定数 `&'static str` だけを数えない(2026-10-09 のオーナー裁定。PR #226 の判断事項1(a))。
 //! 借りる参照を禁じる理由(借りた先より長く生きられず、値として持ち運べなくなる)が `'static` の参照には当てはまらないためである。
 //! 例外は `&'static str` に限り、`&'static [u8]` などほかの `&'static T` と、`&'a str`・`&'static mut str` は参照として数える。
@@ -41,32 +41,4 @@ fn 文字列の定数の参照か(アンパサンドの後ろ: &str) -> bool {
         .filter(|残り| 残り.starts_with(char::is_whitespace))
         .and_then(|残り| 残り.trim_start().strip_prefix("str"))
         .is_some_and(|残り| 残り.chars().next().is_none_or(|文字| !識別子の文字か(文字)))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 参照と生ポインタと内部可変性をそれぞれ1件の説明にする() {
-        assert!(定義が破った純粋データの規約の説明一覧("struct 位置 { 東: f32 }").is_empty());
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 借り<'a> { 元: &'a str }").len(), 1);
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 生ポインタ持ち { 先: *const u8 }").len(), 1);
-        assert_eq!(定義が破った純粋データの規約の説明一覧("struct 箱 { 中: RefCell<u8> }").len(), 1);
-    }
-
-    #[test]
-    fn 文字列の定数でない参照は数える() {
-        for 定義 in [
-            "struct 生のバイト(&'static [u8]);",
-            "struct 借り<'a> { 名前: &'a str }",
-            "struct 書き換え(&'static mut str);",
-            "struct 文字列(&'static string::X);",
-            "struct 二重(&&'static str);",
-            "struct 混在 { 名前: &'static str, 位置: &'static 位置 }",
-            "struct 寿命の名前(&'staticstr);",
-        ] {
-            assert_eq!(定義が破った純粋データの規約の説明一覧(定義).len(), 1, "{定義}");
-        }
-    }
 }
