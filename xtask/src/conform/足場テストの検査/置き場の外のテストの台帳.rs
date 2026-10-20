@@ -8,14 +8,14 @@ const 台帳: [(&str, usize); 12] = [
     ("blitz_app", 31),
     ("blitz_appearance", 6),
     ("blitz_asset_compiler", 5),
-    ("blitz_collision", 6),
+    ("blitz_collision", 5),
     ("blitz_design_verification", 1),
     ("blitz_display", 2),
     ("blitz_ecs", 6),
     ("blitz_engine", 2),
     ("blitz_math", 1),
     ("blitz_scene_conversion", 1),
-    ("blitz_sim", 58),
+    ("blitz_sim", 46),
     ("xtask", 13),
 ];
 
