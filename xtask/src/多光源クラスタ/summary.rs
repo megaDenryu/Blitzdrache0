@@ -6,7 +6,7 @@ use blitz_file::絶対ファイルパス;
 use super::interior::屋内の測り;
 use super::scale::{件数ごとの結果, 反復回数};
 
-pub(super) fn 表を表示する(結果一覧: &[件数ごとの結果]) {
+pub(super) fn print光の件数ごとの表(結果一覧: &[件数ごとの結果]) {
     println!("光の件数ごとのGPU時間と割り当て(各{反復回数}回の中央値):");
     println!("  光の件数 | クラスタの選別ms | シーン描画ms | 光を持つセル数 | 総件数 | 最大件数 | 平均件数 | 絞りの比 | 偽陽性件数 | 偽陽性率");
     for 結果 in 結果一覧 {

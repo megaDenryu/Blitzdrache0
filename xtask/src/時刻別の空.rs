@@ -70,7 +70,7 @@ fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String
         実測一覧.push(stats::try_採る(時刻の絵, &区分)?);
     }
     let 名前一覧: Vec<&str> = moment::代表時刻一覧.iter().map(|時刻| 時刻.名前).collect();
-    report::表を出す(&名前一覧, &実測一覧);
+    report::print時刻別の領域実測の表(&名前一覧, &実測一覧);
 
     画像の判定::check決定性(&絵)?;
     judgment::check時刻間の変化(&名前一覧, &実測一覧, 区分.幾何画素数)?;

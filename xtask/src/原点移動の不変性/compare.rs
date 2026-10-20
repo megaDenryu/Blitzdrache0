@@ -54,7 +54,7 @@ pub(super) fn calc一致(名前: &'static str, 左: &読み戻し画像, 右: &�
     判定結果 { 名前, 合否 }
 }
 
-pub(super) fn 結果を表示する(判定一覧: &[判定結果]) -> ExitCode {
+pub(super) fn print合否の一覧(判定一覧: &[判定結果]) -> ExitCode {
     let mut 全て合格 = true;
     for 判定 in 判定一覧 {
         match &判定.合否 {

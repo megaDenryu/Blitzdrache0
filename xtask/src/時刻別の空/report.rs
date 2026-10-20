@@ -10,7 +10,7 @@ use super::moment;
 use super::stats::領域別実測;
 use crate::acceptance::検収Error;
 
-pub(super) fn 表を出す(名前一覧: &[&str], 実測一覧: &[領域別実測]) {
+pub(super) fn print時刻別の領域実測の表(名前一覧: &[&str], 実測一覧: &[領域別実測]) {
     println!("時刻別の領域実測(空の平均色、明部p95、明部p99、暗部画素数、地形の黒潰れ・飽和・全成分0の画素数):");
     for (名前, 実測) in 名前一覧.iter().zip(実測一覧) {
         let [赤, 緑, 青] = 実測.空平均色;
