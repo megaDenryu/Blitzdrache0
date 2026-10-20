@@ -16,7 +16,7 @@
   - `大気のベイク済み画像報告`: `--report-atmosphere-lut` の指定で選ばれる。ウィンドウを作らず、ウィンドウなし実行のGPUで透過率表・多重散乱表・スカイビュー表・空中遠近ボリュームを2回焼いて再現性を確かめ、代表テクセルと統計を標準出力へ出して終了する。
   - `遠方環境報告`: `--report-distant-environment` の指定で選ばれる。ウィンドウを作らず、ウィンドウなし実行のGPUで遠方環境の立方体画像を焼き、1回目は通常の尺度、2回目は太陽円盤放射輝度だけを変えた尺度で焼く負の対照を行い、ビット単位の不一致数を `遠方環境円盤対照 不一致=` として出力し、統計を出力して終了する（同一入力の再現性を確かめるのではない）。
   - `派生表現報告`: `--report-derived-environment` の指定で選ばれる。ウィンドウを作らず、ウィンドウなし実行のGPUで定数環境2つと方向性の強い環境1つを1回ずつ焼き、解析解・統計・CPU正本との差・面境界を出力して終了する（同一入力を2回焼く比較ではない）。
-  - `太陽天頂区間の跨ぎ報告`: `--report-sun-zenith-crossings` の指定で選ばれる。GPUを使わず、1日で太陽天頂区間の境界を跨ぐ瞬間の表を標準出力へ出して終了する。
+  - `太陽天頂区間の境目通過の報告`: `--report-sun-zenith-crossings` の指定で選ばれる。GPUを使わず、1日で太陽天頂区間の境目を通過する瞬間の表を標準出力へ出して終了する。
   - `XPBD並列方式計測(XPBD並列方式計測の指定)`: `--report-xpbd-solver-bench` の指定で選ばれる。ウィンドウを作らず、ウィンドウなし実行のGPUでXPBDの並列方式を1つ走らせ、位置・乗数・GPU時間を標準出力へ出して終了する。
 - 優先順: `--report-xpbd-solver-bench` は他の報告だけの要求より先に見分けられ、同時に指定されてもXPBD計測が選ばれる。報告だけの4つの要求が複数指定された場合、引数の記述順ではなく固定の順序(大気のベイク済み画像、遠方環境、派生表現、太陽天頂区間)で最初に見つかった要求を1つだけ選び、他は無視する(判断 J1)。
 - `XPBD並列方式計測の指定` は、方式(`--xpbd-method` の `atomic`・`coloring`・`two-stage`)と拘束グラフ(`--xpbd-graph` の `grid`・`irregular`)を必須とし、`--xpbd-iterations`・`--xpbd-steps`・`--xpbd-points`・`--xpbd-compare-steps` で反復回数(既定4)・刻み数(既定240)・点の数(既定1024)・比較の刻み数(既定10)を受け取る。各数値は1以上でなければならず、0はエラーになる。
@@ -24,7 +24,7 @@
   - `無期限実行`: `--frames` や `--benchmark-frames` を指定しない既定のモードである。利用者がウィンドウを閉じるまで無期限に実行し、実時間を蓄積して固定刻みを進め、カメラ操作を受け付ける。
   - `スモーク実行 { 描画機会の数 }`: `--frames <数>` で指定される。指定した描画機会の数を描画したら自動終了する。世界ごとに計画が異なり、多くの世界では読み戻しだけを行うが、平面板(`quad`)など一部の世界ではウィンドウ自己操作や書き換え、画素判定を行う。実時間は読まず、1描画につき1刻みを進める。
   - `ベンチ実行 { 描画機会の数 }`: `--benchmark-frames <数>` で指定される。自己操作やピクセル判定を行わず、指定した描画機会の数を描画して性能を計測する。実時間は読まず、1描画につき1刻みを進める。
-  - `段差走査実行 { 走査指定 }`: `--ibl-step-scan <最初の跨ぎ番号>,<跨ぎの件数>` か、対照の走査を選ぶ `--ibl-step-control <跨ぎ番号>` で指定される。遠方環境の更新間引き区間の境界を跨ぐ瞬間ごとに、区間を差し替えた対の絵を撮影して終了する。
+  - `段差走査実行 { 走査指定 }`: `--ibl-step-scan <最初の境目通過番号>,<境目通過の件数>` か、対照の走査を選ぶ `--ibl-step-control <境目通過番号>` で指定される。遠方環境の更新間引き区間の境目を通過する瞬間ごとに、区間を差し替えた対の絵を撮影して終了する。
 
 根拠: `crates/blitz_app/src/main.rs`・`crates/blitz_app/src/cli/起動要求def.rs`・`crates/blitz_app/src/cli/報告だけの要求.rs`・`crates/blitz_app/src/cli/xpbd並列方式の計測の要求.rs`・`crates/blitz_app/src/cli/types/launch_mode.rs`・`crates/blitz_app/src/reports/遠方環境.rs`・`crates/blitz_app/src/reports/遠方環境の派生表現.rs`。
 
@@ -237,11 +237,11 @@
   - `大気のベイク済み画像報告`: `--report-atmosphere-lut` の指定で選ばれる。大気のベイク済み画像をGPUで生成し、代表テクセルとCPU計算との統計を出力する。
   - `遠方環境報告`: `--report-distant-environment` の指定で選ばれる。遠方環境の立方体画像を生成し、負の対照とのビット単位不一致数と統計を出力する。
   - `派生表現報告`: `--report-derived-environment` の指定で選ばれる。拡散照度・鏡面畳込み・反射率積分表を生成し、統計を出力する。
-  - `太陽天頂区間の跨ぎ報告`: `--report-sun-zenith-crossings` の指定で選ばれる。太陽天頂区間の境界を跨ぐ時刻の表を出力する。
+  - `太陽天頂区間の境目通過の報告`: `--report-sun-zenith-crossings` の指定で選ばれる。太陽天頂区間の境目を通過する時刻の表を出力する。
   - `XPBD並列方式計測`: `--report-xpbd-solver-bench` の指定で選ばれる。指定された並列方式と拘束グラフでXPBDシミュレーションを実行し、位置・乗数・GPU時間を出力する。
   - 終了コードとエラー: 各独立報告は失敗時に標準エラー出力へ原因を表示して `ExitCode::FAILURE` を返し、成功時は `ExitCode::SUCCESS` を返す。
 
-根拠: `crates/blitz_app/src/main.rs`・`crates/blitz_app/src/app/終了時の報告.rs`・`crates/blitz_app/src/reports/終了時の報告.rs`・`crates/blitz_app/src/reports/終了時の報告/大気のベイク済み画像の生成パスの節.rs`・`crates/blitz_app/src/reports/game.rs`・`crates/blitz_app/src/reports/大気のベイク済み画像.rs`・`crates/blitz_app/src/reports/遠方環境.rs`・`crates/blitz_app/src/reports/遠方環境の派生表現.rs`・`crates/blitz_app/src/reports/太陽天頂区間の跨ぎ.rs`・`crates/blitz_app/src/reports/xpbd並列方式の計測.rs`・`crates/blitz_app/src/reports/実表示間隔.rs`。
+根拠: `crates/blitz_app/src/main.rs`・`crates/blitz_app/src/app/終了時の報告.rs`・`crates/blitz_app/src/reports/終了時の報告.rs`・`crates/blitz_app/src/reports/終了時の報告/大気のベイク済み画像の生成パスの節.rs`・`crates/blitz_app/src/reports/game.rs`・`crates/blitz_app/src/reports/大気のベイク済み画像.rs`・`crates/blitz_app/src/reports/遠方環境.rs`・`crates/blitz_app/src/reports/遠方環境の派生表現.rs`・`crates/blitz_app/src/reports/太陽天頂区間の境目通過.rs`・`crates/blitz_app/src/reports/xpbd並列方式の計測.rs`・`crates/blitz_app/src/reports/実表示間隔.rs`。
 
 ## 11. 宣言済みの内部境界
 

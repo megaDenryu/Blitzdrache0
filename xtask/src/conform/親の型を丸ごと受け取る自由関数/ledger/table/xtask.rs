@@ -14,7 +14,7 @@ const 項目一覧: [未是正の自由関数; 26] = [
     未是正の自由関数::new("ibl_step/control.rs", "後始末する", "対照の対象"),
     未是正の自由関数::new("ibl_step/control.rs", "try_撮影1枚の実行名", "対照の対象"),
     未是正の自由関数::new("ibl_step/measure.rs", "try_一枚を読む", "測る材料"),
-    未是正の自由関数::new("ibl_step/measure.rs", "try_跨ぎを測る", "測る材料"),
+    未是正の自由関数::new("ibl_step/measure.rs", "try_境目通過を測る", "測る材料"),
     未是正の自由関数::new("ibl_step/scan.rs", "try_一件を測る", "走査の結果"),
     未是正の自由関数::new("個体の間引き/judgment.rs", "check正の判定", "実行の対"),
     未是正の自由関数::new("個体の間引き/judgment.rs", "check負の対照と影", "実行の対"),

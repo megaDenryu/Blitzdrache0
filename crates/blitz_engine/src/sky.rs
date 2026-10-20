@@ -34,10 +34,10 @@ mod 太陽光強度def;
 mod 太陽光色def;
 #[path = "sky/太陽天頂区間def.rs"]
 mod 太陽天頂区間def;
-#[path = "sky/太陽天頂区間の跨ぎdef.rs"]
-mod 太陽天頂区間の跨ぎdef;
-#[path = "sky/太陽天頂区間の跨ぎの探索.rs"]
-mod 太陽天頂区間の跨ぎの探索;
+#[path = "sky/太陽天頂区間の境目通過def.rs"]
+mod 太陽天頂区間の境目通過def;
+#[path = "sky/太陽天頂区間の境目通過の探索.rs"]
+mod 太陽天頂区間の境目通過の探索;
 #[path = "sky/太陽方向def.rs"]
 mod 太陽方向def;
 #[path = "sky/影の有効性def.rs"]
@@ -56,8 +56,8 @@ mod 空と太陽の設定def;
 mod 空の描画設定def;
 #[path = "sky/空中遠近キーdef.rs"]
 mod 空中遠近キーdef;
-#[path = "sky/跨ぎの方向def.rs"]
-mod 跨ぎの方向def;
+#[path = "sky/太陽が境目を通過する向きdef.rs"]
+mod 太陽が境目を通過する向きdef;
 #[path = "sky/遠方環境キーdef.rs"]
 mod 遠方環境キーdef;
 #[path = "sky/間引きの刻みの設定def.rs"]
@@ -78,7 +78,7 @@ pub use 太陽光の導出係数def::太陽光の導出係数;
 pub use 太陽光強度def::太陽光強度;
 pub use 太陽光色def::太陽光色;
 pub use 太陽天頂区間def::太陽天頂区間;
-pub use 太陽天頂区間の跨ぎdef::{try_一日の区間の跨ぎを列挙する, 太陽天頂区間の跨ぎ};
+pub use 太陽天頂区間の境目通過def::{try_一日の太陽天頂区間の境目通過を列挙する, 太陽天頂区間の境目通過};
 pub use 太陽方向def::太陽方向;
 pub use 影の有効性def::影の有効性;
 pub use 放射輝度色def::放射輝度色;
@@ -87,7 +87,7 @@ pub use 昼夜の移り方の係数def::昼夜の移り方の係数;
 pub use 空と太陽の設定def::空と太陽の設定;
 pub use 空の描画設定def::空の描画設定;
 pub use 空中遠近キーdef::空中遠近キー;
-pub use 跨ぎの方向def::跨ぎの方向;
+pub use 太陽が境目を通過する向きdef::太陽が境目を通過する向き;
 pub use 遠方環境キーdef::遠方環境キー;
 pub use 間引きの刻みの設定def::間引きの刻みの設定;
 pub use 露出補正段def::露出補正段;
