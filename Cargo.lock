@@ -3839,6 +3839,7 @@ dependencies = [
  "blitz_math",
  "crossterm",
  "ctrlc",
+ "serde_json",
  "win32job",
 ]
 

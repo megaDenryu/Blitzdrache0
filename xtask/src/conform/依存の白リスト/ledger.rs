@@ -17,6 +17,7 @@
 //! 検収が測る値と計器が報告する値を同じ式で求めるために足した。写しを持つと、同じ「95パーセンタイル値」という
 //! 名前の数が検収と計器で別の標本を指す(この2つの入口は実際に別の式を持っていた)。
 //! crossterm は`cargo xtask menu`の端末の生モード制御専用である。
+//! xtask の serde_json は`cargo xtask gemini-japanese-check`が Gemini の書いた結果の JSON を読み書きするためだけの依存であり、gltf-json が既に引いているため依存の木を広げない。
 //! editor_server はゲーム開発用エディター段1で新設した、ブラウザからの静的配信と生存確認の口を持つ独立サーバーである。
 //! 判断5(ソースアセットの書き出し)で blitz_asset_compiler への依存を追加したのは、高さ格子のバイト書式の正本(書き手)を
 //! 再利用し、editor_server 側では書式を写さないためである。blitz_engine はその関数(`try_高さ格子を切り出す`)の引数型
@@ -186,7 +187,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "winit",
         ],
     ),
-    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
+    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_math", "crossterm", "ctrlc", "serde_json", "win32job"]), // 検収が写しを持たないための例外
     (
         "editor_server",
         &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_file", "blitz_engine"],
