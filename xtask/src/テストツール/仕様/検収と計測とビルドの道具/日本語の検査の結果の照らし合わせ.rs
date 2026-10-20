@@ -1,0 +1,78 @@
+//! `cargo xtask japanese-check-reconcile` のうち、Gemini を呼ばずにテストできる工程(指摘を現物と照らし合わせること)の仕様。候補置き場へ候補を足す工程は `日本語の検査の結果の照らし合わせの候補の追記.rs` にある。
+//! 参照: `.claude/agents/観点外のキモイ日本語チェック員.md` の「返ってきた結果の確かめ方」
+
+#![allow(clippy::unwrap_used)]
+
+use serde_json::{Value, json};
+
+use crate::リポジトリのパス::リポジトリのルート;
+use crate::日本語の検査の依頼::ファイルの原文def::ファイルの原文;
+use crate::日本語の検査の依頼::ファイルの表記def::ファイルの表記;
+use crate::日本語の検査の依頼::判定結果def::Geminiの判定結果;
+use crate::日本語の検査の依頼::対象のファイルの表記def::対象のファイルの表記;
+use crate::日本語の検査の依頼::指摘の照らし合わせdef::指摘の照らし合わせ;
+
+const 対象の表記: &str = "crates/例/src/対象.rs";
+const 別のファイルの表記: &str = "crates/例/src/別.rs";
+const 対象の原文: &str = "fn 跨ぎ表を作る() {}
+// 区間の跨ぎを数える
+struct 太陽天頂区間の跨ぎ;
+
+fn 呼ぶ() { 跨ぎ表を作る(); }
+";
+
+fn 絶対パス(表記: &str) -> blitz_file::絶対ファイルパス {
+    ファイルの表記::new(表記.to_string()).try_to絶対ファイルパス(&リポジトリのルート()).unwrap()
+}
+
+fn 照らし合わせた指摘一覧(指摘一覧: Value) -> Vec<Value> {
+    let 本文 = json!({ "対象": 対象の表記, "指摘": 指摘一覧, "新しい観点の案": [], "不自然なものが無かったか": false }).to_string();
+    let ルート = リポジトリのルート();
+    let 照らし合わせ = 指摘の照らし合わせ::new(対象のファイルの表記::from絶対ファイルパス(&ルート, &絶対パス(対象の表記)), ファイルの原文::new(対象の原文.to_string()))
+        .with別のファイルの原文(ファイルの表記::new(別のファイルの表記.to_string()), ファイルの原文::new("pub struct 別の型;\n".to_string()));
+    let 書き戻した本文 = Geminiの判定結果::try_parse結果の本文(&本文).unwrap().with照らし合わせ(&照らし合わせ).try_to_jsonの本文().unwrap();
+    let 書き戻した値: Value = serde_json::from_str(&書き戻した本文).unwrap();
+    書き戻した値["指摘"].as_array().unwrap().clone()
+}
+
+#[test]
+fn 指摘の照らし合わせは場所の行を現物の行へ直し現物に無い表記と確かめられない宣言の場所に欄を足し判定と対案を変えない() {
+    // (見本の名前, 場所, 表記, 宣言の場所, 直した後の場所, 現物に無いか, 宣言の場所を確かめられないか)
+    let 見本一覧 = [
+        ("行が合っている", "crates/例/src/対象.rs:1", "跨ぎ表を作る", "同じ", "crates/例/src/対象.rs:1", false, false),
+        ("行がずれている", "crates/例/src/対象.rs:4", "区間の跨ぎを数える", "", "crates/例/src/対象.rs:2", false, false),
+        ("同じ表記が2行にあれば言われた行に近いほう", "crates/例/src/対象.rs:4", "跨ぎ表を作る", "", "crates/例/src/対象.rs:5", false, false),
+        ("どこにも無い", "crates/例/src/対象.rs:1", "存在しない名前", "", "crates/例/src/対象.rs:1", true, false),
+        ("宣言の場所に名前が無い", "crates/例/src/対象.rs:3", "太陽天頂区間の跨ぎ", "crates/例/src/別.rs:1", "crates/例/src/対象.rs:3", false, true),
+        ("宣言の場所の前後2行に名前がある", "crates/例/src/対象.rs:5", "呼ぶ", "crates/例/src/対象.rs:3", "crates/例/src/対象.rs:5", false, false),
+        (
+            "原文の無いファイルの宣言は確かめられない",
+            "crates/例/src/対象.rs:1",
+            "跨ぎ表を作る",
+            "crates/例/src/無い.rs:1",
+            "crates/例/src/対象.rs:1",
+            false,
+            true,
+        ),
+    ];
+    let 指摘一覧: Vec<Value> = 見本一覧
+        .iter()
+        .map(|(_, 場所, 表記, 宣言の場所, ..)| json!({ "種類": "識別子", "場所": 場所, "表記": 表記, "宣言の場所": 宣言の場所, "区分": "観点の外", "なぜ不自然か": "理由", "対案": ["案"] }))
+        .collect();
+    let 照らし合わせた一覧 = 照らし合わせた指摘一覧(Value::Array(指摘一覧));
+    assert_eq!(照らし合わせた一覧.len(), 見本一覧.len(), "指摘を消した");
+    for ((見本の名前, _, 表記, _, 直した後の場所, 現物に無いか, 確かめられないか), 指摘) in 見本一覧.iter().zip(&照らし合わせた一覧) {
+        assert_eq!(指摘["場所"], json!(直した後の場所), "[{見本の名前}] 場所");
+        assert_eq!(指摘.get("現物に無い").cloned(), (*現物に無いか).then_some(json!(true)), "[{見本の名前}] 現物に無い(偽のときは書き出さない)");
+        assert_eq!(
+            指摘.get("宣言の場所を確かめられない").cloned(),
+            (*確かめられないか).then_some(json!(true)),
+            "[{見本の名前}] 宣言の場所を確かめられない(偽のときは書き出さない)"
+        );
+        assert_eq!(
+            (&指摘["表記"], &指摘["区分"], &指摘["対案"], &指摘["なぜ不自然か"]),
+            (&json!(表記), &json!("観点の外"), &json!(["案"]), &json!("理由")),
+            "[{見本の名前}] 判定・対案が変わった"
+        );
+    }
+}

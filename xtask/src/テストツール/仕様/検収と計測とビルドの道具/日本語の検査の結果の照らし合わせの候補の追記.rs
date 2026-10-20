@@ -1,4 +1,4 @@
-//! `cargo xtask gemini-japanese-check` が、照らし合わせた結果から候補置き場(`_doc/計画/日本語の観点の候補.md`)へ候補を足す工程の仕様。
+//! `cargo xtask japanese-check-reconcile` が、照らし合わせた結果から候補置き場(`_doc/計画/日本語の観点の候補.md`)へ候補を足す工程の仕様。
 //! 参照: `.claude/agents/観点外のキモイ日本語チェック員.md` の「候補の一覧へ足す」
 
 #![allow(clippy::unwrap_used)]
