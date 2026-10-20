@@ -47,7 +47,7 @@ impl 部品で組んだ並びの勘定 {
         self.置いた部品の個体数 += 個体の件数;
     }
 
-    pub(super) fn 報告を出す(&self) {
+    pub(super) fn print報告の行(&self) {
         println!("[compile_assets] {}", self.to報告の行());
     }
 
