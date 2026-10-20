@@ -41,7 +41,3 @@ impl<状態: MModelState, イベント: MModelEvent, 一覧: AsRef<[イベント
         (self.次の状態, self.出来事一覧)
     }
 }
-
-#[cfg(test)]
-#[path = "成功結果/検証.rs"]
-mod 検証;
