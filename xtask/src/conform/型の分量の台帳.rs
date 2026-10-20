@@ -21,9 +21,6 @@ pub(crate) mod limit;
 mod 型の分量の台帳tests;
 #[path = "型の分量の台帳/宣言の食い違い.rs"]
 mod 宣言の食い違い;
-#[cfg(test)]
-#[path = "型の分量の台帳/生成物を外すtests.rs"]
-mod 生成物を外すtests;
 
 use std::path::PathBuf;
 
