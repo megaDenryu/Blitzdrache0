@@ -15,7 +15,7 @@ fn 生成物を取り込む波括弧付きのモジュールだけを取り込�
     let 見本一覧 = [
         ("生成物でないファイルの取り込み", "pub mod 経路網 {\n    include!(\"generated/手書き.rs\");\n}\n"),
         ("本体に手書きのコードが混ざる取り込み", "pub mod 経路網 {\n    include!(\"generated/経路網.rs\");\n    pub struct 手書き;\n}\n"),
-        ("include!が2つある本体", "mod 網 { include!(\"a.rs\"); include!(\"b.rs\"); }\n"),
+        ("include!が2つある本体", "pub mod 経路網 {\n    include!(\"generated/経路網.rs\");\n    include!(\"b.rs\");\n}\n"),
         ("include!が無い本体", "mod 網 { fn 何か() {} }\n"),
     ];
     for (名前, 原文) in 見本一覧 {
