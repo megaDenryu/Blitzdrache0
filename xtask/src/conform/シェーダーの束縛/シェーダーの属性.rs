@@ -8,6 +8,10 @@
 //! サンプラー付きの画像は同じ番号でテクスチャとサンプラーの2つを宣言するため、後者から属性が消えても前者の番号を
 //! 借りて期待値と一致し、検査が素通りしていた。
 
+#[cfg(test)]
+#[path = "シェーダーの属性/属性tests.rs"]
+mod 属性tests;
+
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use std::path::Path;
 
@@ -16,12 +20,12 @@ use crate::conform::error::規約検査Error;
 const 属性の書き出し: &str = "[[vk::binding(";
 
 /// 1つの宣言に付いた束縛の属性。番号とセット番号を名前で持つのは、2つの数の並びを取り違えないためである。
-pub(crate) struct 束縛の属性 {
-    pub(crate) 番号: u32,
-    pub(crate) セット番号: u32,
+pub(super) struct 束縛の属性 {
+    pub(super) 番号: u32,
+    pub(super) セット番号: u32,
 }
 
-pub(crate) fn try_写しの束縛の属性を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査Error> {
+pub(super) fn try_写しの束縛の属性を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査Error> {
     let 内容 = 読み手.try_読む(Path::new(パス))?;
     find属性(&内容, 変数名).ok_or(規約検査Error::束縛の属性が無い { パス, 変数名 })
 }

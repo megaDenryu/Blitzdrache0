@@ -19,7 +19,7 @@ const 台帳: [(&str, usize); 15] = [
     ("blitz_scene_conversion", 10),
     ("blitz_sim", 58),
     ("blitz_terrain_bake", 8),
-    ("xtask", 11),
+    ("xtask", 13),
 ];
 
 /// そのクレートの表記に載っている件数。載っていなければ無い。

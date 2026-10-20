@@ -32,7 +32,7 @@ mod シェーダーの定数;
 #[path = "conform/シェーダーの形.rs"]
 pub(crate) mod シェーダーの形;
 #[path = "conform/シェーダーの束縛.rs"]
-pub(crate) mod シェーダーの束縛;
+mod シェーダーの束縛;
 #[path = "conform/シェーダー定数の別名.rs"]
 mod シェーダー定数の別名;
 #[path = "conform/ソースごとの判定.rs"]

@@ -11,14 +11,11 @@
 //! 参照: `.claude/規約/検査と検証.md` の「機械的強制（変更禁止の設定）」の型ごとの分量の台帳。
 
 #[path = "型の分量の台帳/amount.rs"]
-pub(crate) mod amount;
+mod amount;
 #[path = "型の分量の台帳/ledger.rs"]
-pub(crate) mod ledger;
+mod ledger;
 #[path = "型の分量の台帳/limit.rs"]
-pub(crate) mod limit;
-#[cfg(test)]
-#[path = "型の分量の台帳/型の分量の台帳tests.rs"]
-mod 型の分量の台帳tests;
+mod limit;
 #[path = "型の分量の台帳/宣言の食い違い.rs"]
 mod 宣言の食い違い;
 
@@ -31,9 +28,11 @@ use super::graphiteのコード::対象外にした生成物;
 use super::report::検査の報告;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
-use amount::型の分量;
-use ledger::台帳;
-use limit::型ごとの上限;
+pub(crate) use amount::型の分量;
+#[cfg(test)]
+pub(crate) use amount::{フィールド数の閾値, メソッド総数の閾値, 列挙の選択肢数の閾値, 実装ファイル数の閾値};
+pub(crate) use ledger::台帳;
+pub(crate) use limit::型ごとの上限;
 
 /// Graphiteの生成物から外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "型ごとの分量の台帳";
