@@ -16,7 +16,9 @@ pub(super) fn try_引数を処理する(引数: &mut Iter<String>, 引数名: &s
     let 値 = &try_次の値を読む(引数, 引数名, 起動引数の解析Error::段差走査範囲不正)?;
     if 引数名 == "--ibl-step-control" {
         return Ok(起動モード::段差走査実行 {
-            走査指定: 段差走査の指定::対照 { 境目通過番号: try_数を読む(値, 値)? },
+            走査指定: 段差走査の指定::対照 {
+                境目通過番号: try_数を読む(値, 値)?
+            },
         });
     }
     let 成分一覧: Vec<&str> = 値.split(',').collect();

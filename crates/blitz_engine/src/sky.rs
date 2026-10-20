@@ -24,6 +24,8 @@ mod 天球の幾何条件def;
 mod 天空状態def;
 #[path = "sky/天空状態の計算errordef.rs"]
 mod 天空状態の計算errordef;
+#[path = "sky/太陽が境目を通過する向きdef.rs"]
+mod 太陽が境目を通過する向きdef;
 #[path = "sky/太陽の位置.rs"]
 mod 太陽の位置;
 #[path = "sky/太陽光の導出係数def.rs"]
@@ -56,8 +58,6 @@ mod 空と太陽の設定def;
 mod 空の描画設定def;
 #[path = "sky/空中遠近キーdef.rs"]
 mod 空中遠近キーdef;
-#[path = "sky/太陽が境目を通過する向きdef.rs"]
-mod 太陽が境目を通過する向きdef;
 #[path = "sky/遠方環境キーdef.rs"]
 mod 遠方環境キーdef;
 #[path = "sky/間引きの刻みの設定def.rs"]
@@ -74,6 +74,7 @@ pub use 代表天頂余弦def::代表天頂余弦;
 pub use 天球の幾何条件def::天球の幾何条件;
 pub use 天空状態def::天空状態;
 pub use 天空状態の計算errordef::天空状態の計算Error;
+pub use 太陽が境目を通過する向きdef::太陽が境目を通過する向き;
 pub use 太陽光の導出係数def::太陽光の導出係数;
 pub use 太陽光強度def::太陽光強度;
 pub use 太陽光色def::太陽光色;
@@ -87,7 +88,6 @@ pub use 昼夜の移り方の係数def::昼夜の移り方の係数;
 pub use 空と太陽の設定def::空と太陽の設定;
 pub use 空の描画設定def::空の描画設定;
 pub use 空中遠近キーdef::空中遠近キー;
-pub use 太陽が境目を通過する向きdef::太陽が境目を通過する向き;
 pub use 遠方環境キーdef::遠方環境キー;
 pub use 間引きの刻みの設定def::間引きの刻みの設定;
 pub use 露出補正段def::露出補正段;
