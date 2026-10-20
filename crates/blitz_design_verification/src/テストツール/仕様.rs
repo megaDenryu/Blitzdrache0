@@ -2,6 +2,8 @@
 
 #[path = "仕様/命令の組test準備.rs"]
 pub(crate) mod 命令の組test準備;
+#[path = "仕様/命題test準備.rs"]
+pub(crate) mod 命題test準備;
 #[path = "仕様/導出test準備.rs"]
 pub(crate) mod 導出test準備;
 #[path = "仕様/有限全数test準備.rs"]

@@ -25,5 +25,3 @@ mod 法則;
 
 #[path = "テストツール/グラフと命題test準備.rs"]
 pub(crate) mod グラフと命題test準備;
-#[path = "テストツール/命題test準備.rs"]
-pub(crate) mod 命題test準備;

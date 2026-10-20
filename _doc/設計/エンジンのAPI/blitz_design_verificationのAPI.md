@@ -58,7 +58,7 @@
 
 否定の評価と `検証結果::否定へ反転する` は証明済みと反証済みを交換し、未決定の理由を保つ。根拠: `crates/blitz_design_verification/src/verifier/combination.rs:33`、`crates/blitz_design_verification/src/verifier/三値の論理.rs:24`。
 
-連言の評価は反証済み、未決定、全項成立の順に結果を選び、選言の評価は証明済み、未決定、全項反証の順に結果を選ぶ。根拠: `crates/blitz_design_verification/src/verifier/三値の論理.rs:51`、`crates/blitz_design_verification/src/verifier/三値の論理.rs:62`。
+連言の評価は反証済み、未決定、全項成立の順に結果を選び、選言の評価は証明済み、未決定、全項反証の順に結果を選ぶ。根拠: `crates/blitz_design_verification/src/verifier/三値の論理.rs:51`、`crates/blitz_design_verification/src/verifier/三値の論理.rs:62`。選言が全項反証のとき、反例は再現の材料を持たず、説明に項の数と各項の結果の表記を持つ。根拠: `crates/blitz_design_verification/src/verifier/三値の論理.rs:68`、`crates/blitz_design_verification/src/verifier/三値の論理.rs:78`。
 
 含意の評価と `calc前件だけで含意が決まる結果` は、前件が反証済みなら証明済み、未決定なら未決定とし、前件が証明済みのときだけ後件の結果を使う。根拠: `crates/blitz_design_verification/src/verifier/三値の論理.rs:35`、`crates/blitz_design_verification/src/verifier/combination.rs:50`。
 
@@ -260,7 +260,7 @@
 ### 判断2. 任意のモデルへ全件の網羅性を付けられる
 
 現在の `探索が組んだ状態遷移モデルと網羅性::new` は手作業のモデルにも `全件を数え上げた` を付けられ、有限全数の検証器は渡された網羅性を使う。根拠: `crates/blitz_design_verification/src/domain/exploration.rs:43`、`crates/blitz_design_verification/src/有限全数の検証器def.rs:44`。
-問題は、第10節の実物の状態遷移を呼ぶ探索を通さず証明済みを作れることであり、推奨は、任意のモデルを受ける生成を検証器自身のテスト専用にするか、呼び出し側の保証を要求する別の生成として明示することである。根拠: `crates/blitz_design_verification/src/テストツール/有限全数test準備/探索の結果.rs:8`。
+問題は、第10節の実物の状態遷移を呼ぶ探索を通さず証明済みを作れることであり、推奨は、任意のモデルを受ける生成を検証器自身のテスト専用にするか、呼び出し側の保証を要求する別の生成として明示することである。根拠: `crates/blitz_design_verification/src/テストツール/仕様/有限全数test準備/探索の結果.rs:8`。
 
 ### 判断3. 状態遷移命題の対象が暗黙の割り当て順で決まる
 
