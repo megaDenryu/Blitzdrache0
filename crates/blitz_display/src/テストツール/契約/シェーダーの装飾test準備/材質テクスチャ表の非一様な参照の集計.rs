@@ -8,15 +8,15 @@
 use super::シェーダー中間表現の読み解き::{try_名前からidを参照する, try_命令へ読み解く, 装飾の付いたidを集める};
 use super::シェーダー中間表現の読み解きエラーdef::シェーダー中間表現の読み解きError;
 
-pub(super) struct 非一様装飾の集計 {
-    pub(super) 参照件数: usize,             // その変数を基点とするアクセス連鎖の件数
-    pub(super) 非一様装飾付きの件数: usize, // そのうち、アクセス連鎖の結果にNonUniformの装飾が付いていた件数
+pub(in crate::テストツール::契約) struct 非一様装飾の集計 {
+    pub(in crate::テストツール::契約) 参照件数: usize,             // その変数を基点とするアクセス連鎖の件数
+    pub(in crate::テストツール::契約) 非一様装飾付きの件数: usize, // そのうち、アクセス連鎖の結果にNonUniformの装飾が付いていた件数
 }
 
 const 命令コード_添字連鎖: u16 = 65;
 const 装飾種別_非一様: u32 = 5300;
 
-pub(super) fn try_集計する(spirv: &[u8], 変数名: &str) -> Result<非一様装飾の集計, シェーダー中間表現の読み解きError> {
+pub(in crate::テストツール::契約) fn try_集計する(spirv: &[u8], 変数名: &str) -> Result<非一様装飾の集計, シェーダー中間表現の読み解きError> {
     let 命令一覧 = try_命令へ読み解く(spirv)?;
     let 対象id = try_名前からidを参照する(&命令一覧, 変数名)?;
     let 非一様id一覧 = 装飾の付いたidを集める(&命令一覧, 装飾種別_非一様);

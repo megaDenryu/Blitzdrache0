@@ -1,7 +1,8 @@
-//! 固定の画像を1枚だけ描くテスト用の画面と、その画面を変換器へ通す固定の入力。
+//! テクスチャの更新のテストが共有する画面と固定の入力。固定の画像を1枚描く画面と、登録した画像へ差分を1回ずつ出す画面を持ち、その画面を変換器へ通す固定の入力を作る。
 //! 入力は画面の矩形・倍率・時刻・予測した1描画の秒数・イベント列をすべて固定し、実時計もOSのフォント探索も使わない。
+//! 参照: `_doc/設計/エンジンのAPI/blitz_displayのAPI.md`「5. ウインドウなしで画面を変換する」
 
-use super::super::super::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器, 再描画の要求, 画面の応答};
 
 const 画面の論理寸法: egui::Vec2 = egui::vec2(800.0, 600.0);
 const 画面の倍率: f32 = 1.25; // 物理画素への丸めを通すため、整数でない倍率にする
@@ -20,11 +21,6 @@ impl 固定の画面 {
         Self {
             画像: Some(コンテキスト.load_texture("固定の画像", 画像, egui::TextureOptions::NEAREST)),
         }
-    }
-
-    /// 固定画像のeguiの識別子を返す。
-    pub(super) fn 画像のeguiの識別子(&self) -> egui::TextureId {
-        self.画像.as_ref().map(egui::TextureHandle::id).unwrap_or_else(|| panic!("固定画像を手放した後に識別子を求めた"))
     }
 
     /// 固定画像の一部の画素を書き換える。
@@ -55,6 +51,38 @@ impl UIへ描く画面 for 固定の画面 {
                 ui.image((画像.id(), egui::vec2(32.0, 32.0)));
             }
         });
+        画面の応答::new(Vec::new(), 再描画の要求::要求なし)
+    }
+}
+
+/// 登録した画像へ、次の描画で差分を1回だけ出す画面。差分の位置が無ければ全体の差分になり、画像をまだ持たなければ登録になる。
+pub(super) struct 差分を出す画面 {
+    画像: Option<egui::TextureHandle>,
+    次の差分: Option<(Option<[usize; 2]>, egui::ColorImage)>,
+}
+
+impl 差分を出す画面 {
+    /// 画像をまだ持たない画面を作る。
+    pub(super) fn new() -> Self {
+        Self { 画像: None, 次の差分: None }
+    }
+
+    /// 次の描画で出す差分を決める。位置が `Some` なら部分の差分、`None` なら全体の差分になる。
+    pub(super) fn 次の差分を決める(&mut self, 位置: Option<[usize; 2]>, 画像: egui::ColorImage) {
+        self.次の差分 = Some((位置, 画像));
+    }
+}
+
+impl UIへ描く画面 for 差分を出す画面 {
+    type 操作 = ();
+    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+        if let Some((位置, 画像)) = self.次の差分.take() {
+            match (&mut self.画像, 位置) {
+                (Some(ハンドル), Some(位置)) => ハンドル.set_partial(位置, 画像, egui::TextureOptions::NEAREST),
+                (Some(ハンドル), None) => ハンドル.set(画像, egui::TextureOptions::NEAREST),
+                (保持, _) => *保持 = Some(コンテキスト.load_texture("差分の画像", 画像, egui::TextureOptions::NEAREST)),
+            }
+        }
         画面の応答::new(Vec::new(), 再描画の要求::要求なし)
     }
 }

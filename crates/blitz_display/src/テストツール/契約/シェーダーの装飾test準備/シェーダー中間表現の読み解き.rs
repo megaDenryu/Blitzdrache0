@@ -6,16 +6,16 @@
 use super::シェーダー中間表現の読み解きエラーdef::シェーダー中間表現の読み解きError;
 
 // SPIR-Vの語の並びに現れる命令1つ。
-pub(super) struct 命令 {
-    pub(super) 命令コード: u16,
-    pub(super) 語一覧: Vec<u32>,
+pub(in crate::テストツール::契約) struct 命令 {
+    pub(in crate::テストツール::契約) 命令コード: u16,
+    pub(in crate::テストツール::契約) 語一覧: Vec<u32>,
 }
 
 const 命令コード_名前指定: u16 = 5;
 const 命令コード_装飾指定: u16 = 71;
 const 魔法数: u32 = 0x0723_0203;
 
-pub(super) fn try_命令へ読み解く(spirv: &[u8]) -> Result<Vec<命令>, シェーダー中間表現の読み解きError> {
+pub(in crate::テストツール::契約) fn try_命令へ読み解く(spirv: &[u8]) -> Result<Vec<命令>, シェーダー中間表現の読み解きError> {
     let 語一覧 = try_語へ分解する(spirv)?;
     let mut 命令一覧 = Vec::new();
     let mut 位置 = 5usize;
@@ -52,7 +52,7 @@ const 装飾種別_組み込み変数: u32 = 11;
 const 組み込み変数種別_位置: u32 = 0;
 
 // 位置の組み込み出力として装飾された変数のid。頂点段のSPIR-Vには必ず1つある。
-pub(super) fn try_位置の組み込み出力のidを参照する(命令一覧: &[命令]) -> Result<u32, シェーダー中間表現の読み解きError> {
+pub(in crate::テストツール::契約) fn try_位置の組み込み出力のidを参照する(命令一覧: &[命令]) -> Result<u32, シェーダー中間表現の読み解きError> {
     命令一覧
         .iter()
         .filter(|命令| 命令.命令コード == 命令コード_装飾指定 && 命令.語一覧.len() >= 3)
@@ -62,7 +62,7 @@ pub(super) fn try_位置の組み込み出力のidを参照する(命令一覧: 
 }
 
 // OpDecorateの語は[対象id, 装飾, 追加の値...]の順に並ぶ。
-pub(super) fn 装飾の付いたidを集める(命令一覧: &[命令], 装飾: u32) -> Vec<u32> {
+pub(in crate::テストツール::契約) fn 装飾の付いたidを集める(命令一覧: &[命令], 装飾: u32) -> Vec<u32> {
     命令一覧
         .iter()
         .filter(|命令| 命令.命令コード == 命令コード_装飾指定 && 命令.語一覧.len() >= 2 && 命令.語一覧[1] == 装飾)

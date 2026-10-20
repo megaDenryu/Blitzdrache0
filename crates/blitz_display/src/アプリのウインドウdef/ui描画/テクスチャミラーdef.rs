@@ -101,7 +101,3 @@ fn to_rgba8の画像データ(データ: &egui::ImageData) -> Vec<u8> {
         egui::ImageData::Color(画像) => 画像.pixels.iter().flat_map(|色| 色.to_array()).collect(),
     }
 }
-
-#[cfg(test)]
-#[path = "テクスチャミラーdef/鏡像tests.rs"]
-mod 鏡像tests;

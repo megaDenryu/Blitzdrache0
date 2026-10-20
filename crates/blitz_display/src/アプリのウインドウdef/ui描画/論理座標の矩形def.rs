@@ -6,12 +6,6 @@
 
 #[path = "論理座標の矩形def/物理画素へ丸めた矩形def.rs"]
 mod 物理画素へ丸めた矩形def;
-#[cfg(test)]
-#[path = "論理座標の矩形def/論理座標の矩形tests.rs"]
-mod 論理座標の矩形tests;
-#[cfg(test)]
-#[path = "論理座標の矩形def/論理座標の矩形の生成tests.rs"]
-mod 論理座標の矩形の生成tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{UIシザー矩形px, ウィンドウ寸法, シーンを描く矩形};

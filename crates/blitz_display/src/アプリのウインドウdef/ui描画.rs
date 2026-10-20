@@ -13,9 +13,6 @@ mod uiテクスチャの更新def;
 mod ui入力の扱いdef;
 #[path = "ui描画/ui描画の入力と変換def.rs"]
 mod ui描画の入力と変換def;
-#[cfg(test)]
-#[path = "ui描画/ui描画の変換のテクスチャの更新tests.rs"]
-mod ui描画の変換のテクスチャの更新tests;
 #[path = "ui描画/ui描画の変換の成果def.rs"]
 mod ui描画の変換の成果def;
 #[path = "ui描画/ui描画の変換器def.rs"]
@@ -40,9 +37,6 @@ mod 物理画素の実数def;
 mod 画像の部分更新def;
 #[path = "ui描画/画面の応答def.rs"]
 mod 画面の応答def;
-#[cfg(test)]
-#[path = "ui描画/画面の応答tests.rs"]
-mod 画面の応答tests;
 #[path = "ui描画/画面の描画失敗def.rs"]
 mod 画面の描画失敗def;
 #[path = "ui描画/論理座標の実数def.rs"]
