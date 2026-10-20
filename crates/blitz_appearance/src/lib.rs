@@ -63,6 +63,9 @@ mod 見え方の方式の組の完成tests;
 mod 視点ごとの空中遠近の確定tests;
 #[path = "視点の配線.rs"]
 mod 視点の配線;
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
 
 pub use 大気媒体::try_大気散乱媒体へ写す;
 pub(crate) use 時間帯と大気::{
