@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 
 /// 指摘1件に足す、照らし合わせの結果の欄。
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct 照らし合わせで足す欄 {
     #[serde(default, skip_serializing_if = "偽か")]
     現物に無い: bool,

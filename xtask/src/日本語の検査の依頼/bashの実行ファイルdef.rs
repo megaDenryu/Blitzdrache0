@@ -1,7 +1,7 @@
 //! Bashの実行ファイル: Gemini を呼び出すスクリプトを動かす bash。Windows では Git for Windows の bash を、Program Files の下から探す。
 //!
-//! 名前だけで `bash` を起こさないのは、Windows で名前だけを渡すと、Rust の子プロセスの起こし方が PATH より先に System32 を探し、WSL の `bash.exe` を起こすためである。
-//! WSL の bash では、Windows のパスで書いたスクリプトも作業ディレクトリも読めない。PowerShell から agy を直に起こすと応答しないまま止まるため、bash を通すこと自体は欠かせない。
+//! 名前だけで `bash` を起動しないのは、Windows で名前だけを渡すと、Rust の子プロセスの起動のしかたが PATH より先に System32 を探し、WSL の `bash.exe` を起動するためである。
+//! WSL の bash では、Windows のパスで書いたスクリプトも作業ディレクトリも読めない。PowerShell から agy を直に起動すると応答しないまま止まるため、bash を通すこと自体は欠かせない。
 //! Windows 以外では、同じ場所に無ければ PATH から `bash` を探す。
 
 use std::process::Command;
@@ -46,7 +46,7 @@ impl Bashの実行ファイル {
         }
     }
 
-    /// この bash を起こすコマンド。引数はまだ付けていない。
+    /// この bash を起動するコマンド。引数はまだ付けていない。
     pub(crate) fn toコマンド(&self) -> Command {
         match self {
             Self::Gitに付いてくるもの(実行ファイル) => Command::new(実行ファイル.外部の道具へ渡すパス()),

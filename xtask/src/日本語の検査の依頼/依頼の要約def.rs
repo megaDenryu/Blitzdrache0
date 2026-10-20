@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use super::geminiの呼び出しdef::依頼の経過;
+use super::依頼の経過def::依頼の経過;
 use super::判定結果def::Geminiの判定結果;
 
 /// 表示する要約の行一覧。

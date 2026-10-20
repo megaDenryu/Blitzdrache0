@@ -34,6 +34,16 @@ impl ファイルの表記 {
         そろえた.strip_prefix("./").map_or_else(|| そろえた.clone(), ToString::to_string)
     }
 
+    /// 斜線にそろえた表記から、ルートの下の絶対パスならルートの部分を除いた表記。ルートの下に無い絶対パスと相対パスは、斜線にそろえたままにする。ルートの部分は英字の大文字と小文字を区別せずに比べる。
+    pub(crate) fn ルートからの相対にそろえた表記(&self, ルート: &絶対ディレクトリパス) -> String {
+        let そろえた = self.斜線にそろえた表記();
+        let ルートの表記 = format!("{}/", ルート.to_string().replace('\\', "/").trim_end_matches('/'));
+        match そろえた.get(..ルートの表記.len()) {
+            Some(頭) if 頭.eq_ignore_ascii_case(&ルートの表記) => そろえた.get(ルートの表記.len()..).unwrap_or_default().to_string(),
+            _ => そろえた,
+        }
+    }
+
     /// 絶対パスならそのまま、相対パスならリポジトリのルートからのパスとして、絶対ファイルパスへ直す。
     pub(crate) fn try_to絶対ファイルパス(&self, ルート: &絶対ディレクトリパス) -> Result<絶対ファイルパス, 日本語の検査の依頼Error> {
         let パスにできない = |理由: String| 日本語の検査の依頼Error::パスにできない { 表記: self.0.clone(), 理由 };

@@ -33,6 +33,11 @@ pub(crate) struct 指摘 {
 }
 
 impl 指摘 {
+    /// 表記が、識別子かコメントか。
+    pub(crate) fn 種類(&self) -> 指摘の種類 {
+        self.種類
+    }
+
     /// ファイルに書かれているとおりの表記。
     pub(crate) fn 表記(&self) -> &str {
         &self.表記
@@ -84,6 +89,15 @@ impl 指摘 {
     #[must_use]
     pub(crate) fn with場所(self, 場所: &場所の表記) -> Self {
         Self { 場所: 場所.to_string(), ..self }
+    }
+
+    /// 前の照らし合わせが足した2つの欄を空にした指摘。照らし合わせ直すときに、前の結果を引き継がないために使う。
+    #[must_use]
+    pub(crate) fn with足す欄を空に(self) -> Self {
+        Self {
+            足す欄: 照らし合わせで足す欄::default(),
+            ..self
+        }
     }
 
     /// `現物に無い` の欄を真にした指摘。

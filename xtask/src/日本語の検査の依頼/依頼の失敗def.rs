@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use super::geminiの出力def::やり直しの理由;
+use super::やり直しの理由def::やり直しの理由;
 use super::判定結果のparse_errordef::判定結果のparseError;
 
 /// 検査の依頼が止まった理由。
@@ -22,6 +22,7 @@ pub(crate) enum 日本語の検査の依頼Error {
     ファイルに書けない { パス: String, 誤り: std::io::Error },
     判定結果を書き出せない { 誤り: serde_json::Error },
     判定結果を読めない { パス: String, 理由: 判定結果のparseError },
+    結果のファイルが書かれていない { パス: String },
 }
 
 impl fmt::Display for 日本語の検査の依頼Error {
@@ -34,12 +35,13 @@ impl fmt::Display for 日本語の検査の依頼Error {
             Self::スクリプトが無い { パス } => write!(書き先, "Gemini を呼び出すスクリプト {パス} が無い"),
             Self::Bashが見つからない => write!(書き先, "Git for Windows の bash が Program Files の下に見つからない。WSL の bash では動かないため、Git for Windows を入れてから再実行する"),
             Self::Bashを起動できない { 誤り } => write!(書き先, "bash を起動できなかった({誤り})"),
-            Self::やり直しても応答が得られない { 理由, 出力 } => write!(書き先, "同じ依頼文で1回やり直しても、{理由}。スクリプトの出力:\n{出力}"),
+            Self::やり直しても応答が得られない { 理由, 出力 } => write!(書き先, "1回やり直しても、{理由}。やり直した回のスクリプトの出力:\n{出力}"),
             Self::ファイルを読めない { パス, 誤り } => write!(書き先, "{パス} を読めなかった({誤り})"),
             Self::ファイルを消せない { パス, 誤り } => write!(書き先, "前の回の結果のファイル {パス} を消せなかった({誤り})"),
             Self::ファイルに書けない { パス, 誤り } => write!(書き先, "{パス} に書けなかった({誤り})"),
             Self::判定結果を書き出せない { 誤り } => write!(書き先, "判定結果を JSON の本文にできなかった({誤り})"),
             Self::判定結果を読めない { パス, 理由 } => write!(書き先, "Gemini が書いた {パス}: {理由}"),
+            Self::結果のファイルが書かれていない { パス } => write!(書き先, "Gemini が結果のファイル {パス} を書かなかった"),
         }
     }
 }

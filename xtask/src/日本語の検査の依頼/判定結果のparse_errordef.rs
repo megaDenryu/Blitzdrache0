@@ -10,6 +10,15 @@ pub(crate) enum 判定結果のparseError {
     雛形の形に合わない { 理由: String },
 }
 
+impl 判定結果のparseError {
+    /// serde_json が返した誤りの文。Gemini に、どこをどう直すかを伝えるときにそのまま渡す。
+    pub(crate) fn serdeの誤りの文(&self) -> &str {
+        match self {
+            Self::JSONとして読めない { 理由 } | Self::雛形の形に合わない { 理由 } => 理由,
+        }
+    }
+}
+
 impl fmt::Display for 判定結果のparseError {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
