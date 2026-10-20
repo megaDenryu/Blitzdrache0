@@ -6,7 +6,7 @@
 use serde_json::{Map, Value};
 
 use super::ファイルの表記def::ファイルの表記;
-use super::判定結果のparseErrordef::判定結果のparseError;
+use super::判定結果のparse_errordef::判定結果のparseError;
 use super::指摘def::指摘;
 use super::指摘の照らし合わせdef::指摘の照らし合わせ;
 use super::観点の候補def::観点の候補;
@@ -35,12 +35,12 @@ impl Geminiの判定結果 {
             Ok(値) => return Self::try_from値(値, 結果の本文の読み方::そのまま読めた),
             Err(誤り) => 誤り,
         };
-        let 読めないError = |理由: String| 判定結果のparseError::JSONとして読めない { 理由 };
+        let 読めないときのエラー = |理由: String| 判定結果のparseError::JSONとして読めない { 理由 };
         let 取り出した本文 = match (本文.find('{'), 本文.rfind('}')) {
             (Some(始め), Some(終わり)) if 始め < 終わり => &本文[始め..=終わり],
-            _ => return Err(読めないError(最初の誤り.to_string())),
+            _ => return Err(読めないときのエラー(最初の誤り.to_string())),
         };
-        let 値 = serde_json::from_str::<Value>(取り出した本文).map_err(|誤り| 読めないError(format!("そのままでは {最初の誤り}、括弧の間を取り出しても {誤り}")))?;
+        let 値 = serde_json::from_str::<Value>(取り出した本文).map_err(|誤り| 読めないときのエラー(format!("そのままでは {最初の誤り}、括弧の間を取り出しても {誤り}")))?;
         Self::try_from値(値, 結果の本文の読み方::括弧の間を取り出して読めた)
     }
 
@@ -56,7 +56,9 @@ impl Geminiの判定結果 {
             .enumerate()
             .map(|(添字, 値)| 指摘::from値(値).ok_or(判定結果のparseError::指摘がオブジェクトでない { 何件目か: 添字 + 1 }))
             .collect::<Result<Vec<指摘>, 判定結果のparseError>>()?;
-        Ok(Self { 指摘を除いた欄一覧, 指摘一覧, 読み方 })
+        Ok(Self {
+            指摘を除いた欄一覧, 指摘一覧, 読み方
+        })
     }
 
     /// 本文をどう読めたか。
@@ -87,9 +89,13 @@ impl Geminiの判定結果 {
     /// 全部の指摘を照らし合わせた判定結果。指摘を消さず、並びの順も変えない。
     #[must_use]
     pub(crate) fn with照らし合わせ(self, 照らし合わせ: &指摘の照らし合わせ) -> Self {
-        let Self { 指摘を除いた欄一覧, 指摘一覧, 読み方 } = self;
+        let Self {
+            指摘を除いた欄一覧, 指摘一覧, 読み方
+        } = self;
         let 指摘一覧 = 指摘一覧.into_iter().map(|指摘| 照らし合わせ.照らし合わせる(指摘)).collect();
-        Self { 指摘を除いた欄一覧, 指摘一覧, 読み方 }
+        Self {
+            指摘を除いた欄一覧, 指摘一覧, 読み方
+        }
     }
 
     /// 結果のファイルへ書き戻す本文。字下げをした JSON であり、欄は serde_json が鍵の字の順に並べる。

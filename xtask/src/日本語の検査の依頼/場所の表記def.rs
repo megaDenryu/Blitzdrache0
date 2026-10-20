@@ -19,8 +19,14 @@ impl 場所の表記 {
     /// `<ファイル>:<行>` の形の表記を読む。行が読めなければ行の無い場所になる。
     pub(crate) fn parse表記(表記: &str) -> Self {
         match 表記.rsplit_once(':').and_then(|(ファイル, 行)| 行番号::parse表記(行).map(|行| (ファイル, 行))) {
-            Some((ファイル, 行)) => Self { ファイル: ファイルの表記::new(ファイル.to_string()), 行: Some(行) },
-            None => Self { ファイル: ファイルの表記::new(表記.to_string()), 行: None },
+            Some((ファイル, 行)) => Self {
+                ファイル: ファイルの表記::new(ファイル.to_string()),
+                行: Some(行),
+            },
+            None => Self {
+                ファイル: ファイルの表記::new(表記.to_string()),
+                行: None,
+            },
         }
     }
 
@@ -42,7 +48,9 @@ impl 場所の表記 {
     /// 行だけを置き換えた場所。
     #[must_use]
     pub(crate) fn with行(self, 行: 行番号) -> Self {
-        Self { ファイル: self.ファイル, 行: Some(行) }
+        Self {
+            ファイル: self.ファイル, 行: Some(行)
+        }
     }
 }
 

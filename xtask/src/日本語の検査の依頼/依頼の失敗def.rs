@@ -4,7 +4,7 @@
 use std::fmt;
 
 use super::geminiの出力def::やり直しの理由;
-use super::判定結果のparseErrordef::判定結果のparseError;
+use super::判定結果のparse_errordef::判定結果のparseError;
 
 /// 検査の依頼が止まった理由。
 #[derive(Debug)]
@@ -13,8 +13,8 @@ pub(crate) enum 日本語の検査の依頼Error {
     パスにできない { 表記: String, 理由: String },
     ホームが分からない,
     スクリプトが無い { パス: String },
-    bashが見つからない,
-    bashを起動できない { 誤り: std::io::Error },
+    Bashが見つからない,
+    Bashを起動できない { 誤り: std::io::Error },
     やり直しても応答が得られない { 理由: やり直しの理由, 出力: String },
     ファイルを読めない { パス: String, 誤り: std::io::Error },
     ファイルを消せない { パス: String, 誤り: std::io::Error },
@@ -29,8 +29,8 @@ impl fmt::Display for 日本語の検査の依頼Error {
             Self::パスにできない { 表記, 理由 } => write!(書き先, "{表記} をファイルのパスにできない({理由})"),
             Self::ホームが分からない => write!(書き先, "利用者のホームが分からない(環境変数 USERPROFILE も HOME も無い)。Gemini を呼び出すスクリプトの場所を決められない"),
             Self::スクリプトが無い { パス } => write!(書き先, "Gemini を呼び出すスクリプト {パス} が無い"),
-            Self::bashが見つからない => write!(書き先, "Git for Windows の bash が Program Files の下に見つからない。WSL の bash では動かないため、Git for Windows を入れてから再実行する"),
-            Self::bashを起動できない { 誤り } => write!(書き先, "bash を起動できなかった({誤り})"),
+            Self::Bashが見つからない => write!(書き先, "Git for Windows の bash が Program Files の下に見つからない。WSL の bash では動かないため、Git for Windows を入れてから再実行する"),
+            Self::Bashを起動できない { 誤り } => write!(書き先, "bash を起動できなかった({誤り})"),
             Self::やり直しても応答が得られない { 理由, 出力 } => write!(書き先, "同じ依頼文で1回やり直しても、{理由}。スクリプトの出力:\n{出力}"),
             Self::ファイルを読めない { パス, 誤り } => write!(書き先, "{パス} を読めなかった({誤り})"),
             Self::ファイルを消せない { パス, 誤り } => write!(書き先, "前の回の結果のファイル {パス} を消せなかった({誤り})"),

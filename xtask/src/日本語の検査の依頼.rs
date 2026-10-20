@@ -23,8 +23,8 @@ pub(crate) mod 依頼の失敗def;
 pub(crate) mod 依頼文def;
 #[path = "日本語の検査の依頼/判定結果def.rs"]
 pub(crate) mod 判定結果def;
-#[path = "日本語の検査の依頼/判定結果のparseErrordef.rs"]
-pub(crate) mod 判定結果のparseErrordef;
+#[path = "日本語の検査の依頼/判定結果のparse_errordef.rs"]
+pub(crate) mod 判定結果のparse_errordef;
 #[path = "日本語の検査の依頼/場所の表記def.rs"]
 pub(crate) mod 場所の表記def;
 #[path = "日本語の検査の依頼/対象のファイルの表記def.rs"]

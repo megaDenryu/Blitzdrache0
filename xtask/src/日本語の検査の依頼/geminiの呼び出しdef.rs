@@ -9,10 +9,10 @@ use std::fmt;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::bashの実行ファイルdef::Bashの実行ファイル;
+use super::geminiのモデルdef::Geminiのモデル;
 use super::geminiの出力def::{Geminiの出力, やり直しの理由};
 use super::依頼の失敗def::日本語の検査の依頼Error;
 use super::依頼文def::依頼文;
-use super::geminiのモデルdef::Geminiのモデル;
 use super::応答を待つ秒数def::応答を待つ秒数;
 
 blitz_file::パスの木! {
@@ -50,24 +50,37 @@ pub(crate) struct Geminiの呼び出し {
 impl Geminiの呼び出し {
     /// 利用者のホーム(環境変数 `USERPROFILE`、無ければ `HOME`)の下のスクリプトと、Git for Windows の bash を探して組む。
     pub(crate) fn try_環境から組む(作業ディレクトリ: 絶対ディレクトリパス, モデル: Geminiのモデル, 待つ秒数: 応答を待つ秒数) -> Result<Self, 日本語の検査の依頼Error> {
-        let ホーム = 絶対ディレクトリパス::try_from環境変数("USERPROFILE").or_else(|_| 絶対ディレクトリパス::try_from環境変数("HOME")).map_err(|_| 日本語の検査の依頼Error::ホームが分からない)?;
+        let ホーム = 絶対ディレクトリパス::try_from環境変数("USERPROFILE")
+            .or_else(|_| 絶対ディレクトリパス::try_from環境変数("HOME"))
+            .map_err(|_| 日本語の検査の依頼Error::ホームが分からない)?;
         let スクリプト = 利用者のホームのパス::ルートから組み立てる(ホーム).claudeの設定().スクリプト().agyを起こすスクリプト().clone();
         if !スクリプト.在るか() {
             return Err(日本語の検査の依頼Error::スクリプトが無い { パス: スクリプト.to_string() });
         }
-        let bash = Bashの実行ファイル::find環境から().ok_or(日本語の検査の依頼Error::bashが見つからない)?;
-        Ok(Self { bash, スクリプト, 作業ディレクトリ, モデル, 待つ秒数 })
+        let bash = Bashの実行ファイル::find環境から().ok_or(日本語の検査の依頼Error::Bashが見つからない)?;
+        Ok(Self {
+            bash,
+            スクリプト,
+            作業ディレクトリ,
+            モデル,
+            待つ秒数,
+        })
     }
 
     /// 依頼文を渡し、やり直しの理由があれば同じ依頼文で1回だけやり直す。結果のファイルは、Gemini が結果を書くファイルである。
     pub(crate) fn try_やり直しを1回まで許して依頼する(&self, 依頼文: &依頼文, 結果のファイル: &絶対ファイルパス) -> Result<依頼の経過, 日本語の検査の依頼Error> {
         let 最初の回の理由 = self.try_1回依頼する(依頼文, 結果のファイル)?.1;
         let Some(最初の回の理由) = 最初の回の理由 else {
-            return Ok(依頼の経過 { 呼んだ回数: 1, やり直しの理由: None });
+            return Ok(依頼の経過 {
+                呼んだ回数: 1, やり直しの理由: None
+            });
         };
         println!("[xtask] gemini-japanese-check: {最初の回の理由}。同じ依頼文でやり直す");
         match self.try_1回依頼する(依頼文, 結果のファイル)? {
-            (_, None) => Ok(依頼の経過 { 呼んだ回数: 2, やり直しの理由: Some(最初の回の理由) }),
+            (_, None) => Ok(依頼の経過 {
+                呼んだ回数: 2,
+                やり直しの理由: Some(最初の回の理由),
+            }),
             (出力, Some(やり直した回の理由)) => Err(日本語の検査の依頼Error::やり直しても応答が得られない {
                 理由: やり直した回の理由,
                 出力: 出力.本文().to_string(),
@@ -77,7 +90,9 @@ impl Geminiの呼び出し {
 
     fn try_1回依頼する(&self, 依頼文: &依頼文, 結果のファイル: &絶対ファイルパス) -> Result<(Geminiの出力, Option<やり直しの理由>), 日本語の検査の依頼Error> {
         if 結果のファイル.在るか() {
-            結果のファイル.try_消す().map_err(|誤り| 日本語の検査の依頼Error::ファイルを消せない { パス: 結果のファイル.to_string(), 誤り })?;
+            結果のファイル.try_消す().map_err(|誤り| 日本語の検査の依頼Error::ファイルを消せない {
+                パス: 結果のファイル.to_string(), 誤り
+            })?;
         }
         let 終わったプロセスの出力 = self
             .bash
@@ -89,7 +104,7 @@ impl Geminiの呼び出し {
             .arg(読むだけの指定)
             .arg(self.モデル.to_string())
             .output()
-            .map_err(|誤り| 日本語の検査の依頼Error::bashを起動できない { 誤り })?;
+            .map_err(|誤り| 日本語の検査の依頼Error::Bashを起動できない { 誤り })?;
         let 出力 = Geminiの出力::from終わったプロセスの出力(&終わったプロセスの出力);
         let 理由 = 出力.やり直しの理由を判定する(結果のファイル.在るか());
         Ok((出力, 理由))
