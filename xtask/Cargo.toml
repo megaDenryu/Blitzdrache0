@@ -13,7 +13,7 @@ version.workspace = true
 # 写しを持つと、同じ「95パーセンタイル値」という名前の数が検収と計器で別の標本を指す。
 # blitz_fileはパスの宣言の基底の型と`パスの木!`の正本であり、xtaskもリポジトリの中の木と検証の出力置き場をこの形で宣言する
 # (参照: `_doc/設計/パスの宣言.md`)。
-# 外部依存はcrosstermとctrlcとwin32jobとserde_jsonの4つだけである。serde_jsonは`cargo xtask gemini-japanese-check`がGeminiの書いた結果のJSONを読み書きするためだけに使う。crosstermは`cargo xtask menu`の端末の生モード制御と
+# 外部依存はcrosstermとctrlcとwin32jobとserdeとserde_jsonの5つだけである。serdeとserde_jsonは`cargo xtask gemini-japanese-check`がGeminiの書いた結果のJSONを、型(`xtask/src/日本語の検査の依頼/判定結果def.rs`と`指摘def.rs`)として読み書きするためだけに使う。crosstermは`cargo xtask menu`の端末の生モード制御と
 # キー入力読み取りに、ctrlcは`cargo xtask editor`のCtrl+C捕捉に、win32jobは`cargo xtask editor`が強制終了された
 # ときの子孫の道連れにのみ使う(参照: README「利用ライブラリ」crossterm・ctrlc・win32job の採用審査)。
 [dependencies]
@@ -23,6 +23,7 @@ blitz_file = { path = "../crates/blitz_file" }
 blitz_math = { path = "../crates/blitz_math" }
 crossterm = { workspace = true }
 ctrlc = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 
 # 仕事の束(Job Object)はWindowsの仕組みであり、他のOSには対応する道具が無いため、Windows向けのビルドでだけ依存する。

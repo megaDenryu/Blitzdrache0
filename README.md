@@ -205,7 +205,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: `プロジェクト保管庫`（段2）とts-rs契約生成の両方がserdeの型情報を前提にする。第3段階ではblitz_asset_compilerが建物定義の正本から版付きの建物外形カタログを生成するため、同じ直列化契約を使う。ネイティブ版エディターは、パネルの並べ方(SengenEgui の `パネルの並べ方` が serde で書ける)とシーンビューごとのカメラの向きと距離を、利用者ごとの設定のファイル(JSON)へ保存して読み戻す。JSONの利用はオフラインの生成と編集サーバーの境界と、エディターの起動と終了のときの設定のファイルに閉じ、実行時の描画経路へ持ち込まない
 - 再構築判定: (a) 定型コード生成。超える対象が無く、価値は記述コストの削減のみ
 - 差し替えコスト: 低。利用箇所は`editor_server`の編集資源境界と`blitz_asset_compiler`の生成カタログ境界と、`blitz_editor`の利用者ごとの設定の保存の形(`エディターの利用者ごとの設定def/設定の保存の形def.rs`)に閉じている
-- 制約: `editor_server`と`blitz_asset_compiler`と、ネイティブ版エディターの`blitz_editor`(serde・serde_json)と`blitz_editor_view`(serde。パネルの番号を並べ方と一緒に保存するため)と、`xtask`(serde_json。`cargo xtask gemini-japanese-check` が Gemini の書いた結果の JSON を `Value` として読み、照らし合わせた結果を書き直すため。導出マクロは使わない)だけが依存する
+- 制約: `editor_server`と`blitz_asset_compiler`と、ネイティブ版エディターの`blitz_editor`(serde・serde_json)と`blitz_editor_view`(serde。パネルの番号を並べ方と一緒に保存するため)と、`xtask`(serde・serde_json。`cargo xtask gemini-japanese-check` が Gemini の書いた結果の JSON を、型の導出(`Deserialize`・`Serialize`)で読み、照らし合わせた結果を書き直すため)だけが依存する
 
 ### axum + tower + tower-http — 編集サーバーのHTTP層（ゲーム開発用エディター段1で採用）
 

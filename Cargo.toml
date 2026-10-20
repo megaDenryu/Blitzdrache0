@@ -79,7 +79,7 @@ ctrlc = "3.5"
 # xtaskのみがWindows向けのビルドでのみ依存する
 win32job = "2"
 # 参照: README「利用ライブラリ」editor_server(ゲーム開発用エディター段1)の採用審査。
-# serdeはeditor_serverの編集契約とblitz_asset_compilerの建物外形カタログ生成が依存する。
+# serdeはeditor_serverの編集契約とblitz_asset_compilerの建物外形カタログ生成が依存する。xtaskは`cargo xtask gemini-japanese-check`がGeminiの書いた結果のJSONを型として読み書きするために依存する。
 # axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する
 serde = { version = "1", features = ["derive"] }
 axum = "0.8"

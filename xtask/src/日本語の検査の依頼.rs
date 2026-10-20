@@ -3,7 +3,7 @@
 //! 手順は観点外のキモイ日本語チェック員の定義(`.claude/agents/観点外のキモイ日本語チェック員.md`)の「Gemini の呼び方」「依頼文」「返ってきた結果の確かめ方」「候補の一覧へ足す」「親へ返すもの」のとおりであり、判断の要らない作業だけをコードで行う。
 //! 日本語の良し悪しは Gemini が判定し、このコマンドは判定も対案も変えない。直してよいのは指摘の `場所` の行と、照らし合わせで足す2つの欄だけである。
 //! 作業ディレクトリ(リポジトリのルート)・Gemini を呼び出すスクリプト(ホームの下の `.claude/scripts/agy-bash.sh`)・候補置き場(`_doc/計画/日本語の観点の候補.md`)はコードが決める。
-//! 書き戻す結果の JSON の欄は、serde_json が鍵の字の順に並べ直す。中身は変えない。
+//! 結果の JSON の形は、依頼文の雛形(`日本語の検査の依頼/依頼文の雛形.txt`)の見本を写した型(`判定結果def.rs`・`指摘def.rs`)が正本である。書き戻す JSON の欄は、型の欄の定義の順に並ぶ。雛形に無い欄は、読むときに捨てる。
 
 #[path = "日本語の検査の依頼/bashの実行ファイルdef.rs"]
 pub(crate) mod bashの実行ファイルdef;
@@ -35,14 +35,22 @@ pub(crate) mod 引数def;
 pub(crate) mod 応答を待つ秒数def;
 #[path = "日本語の検査の依頼/指摘def.rs"]
 pub(crate) mod 指摘def;
+#[path = "日本語の検査の依頼/指摘の区分def.rs"]
+pub(crate) mod 指摘の区分def;
 #[path = "日本語の検査の依頼/指摘の照らし合わせdef.rs"]
 pub(crate) mod 指摘の照らし合わせdef;
+#[path = "日本語の検査の依頼/指摘の種類def.rs"]
+pub(crate) mod 指摘の種類def;
 #[path = "日本語の検査の依頼/検査で読み書きするファイルdef.rs"]
 pub(crate) mod 検査で読み書きするファイルdef;
 #[path = "日本語の検査の依頼/検査の係def.rs"]
 pub(crate) mod 検査の係def;
 #[path = "日本語の検査の依頼/検査の要約def.rs"]
 pub(crate) mod 検査の要約def;
+#[path = "日本語の検査の依頼/照らし合わせで足す欄def.rs"]
+pub(crate) mod 照らし合わせで足す欄def;
+#[path = "日本語の検査の依頼/結果の本文の読み方def.rs"]
+pub(crate) mod 結果の本文の読み方def;
 #[path = "日本語の検査の依頼/行番号def.rs"]
 pub(crate) mod 行番号def;
 #[path = "日本語の検査の依頼/観点の候補def.rs"]

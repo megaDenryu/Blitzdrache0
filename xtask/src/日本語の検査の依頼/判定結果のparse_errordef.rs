@@ -7,18 +7,14 @@ use std::fmt;
 #[derive(Debug)]
 pub(crate) enum 判定結果のparseError {
     JSONとして読めない { 理由: String },
-    最上位がオブジェクトでない,
-    指摘の並びが無い,
-    指摘がオブジェクトでない { 何件目か: usize },
+    雛形の形に合わない { 理由: String },
 }
 
 impl fmt::Display for 判定結果のparseError {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::JSONとして読めない { 理由 } => write!(書き先, "結果のファイルを JSON として読めない({理由})"),
-            Self::最上位がオブジェクトでない => write!(書き先, "結果の JSON の一番外側がオブジェクトでない"),
-            Self::指摘の並びが無い => write!(書き先, "結果の JSON に `指摘` の並びが無い"),
-            Self::指摘がオブジェクトでない { 何件目か } => write!(書き先, "結果の JSON の `指摘` の{何件目か}件目がオブジェクトでない"),
+            Self::雛形の形に合わない { 理由 } => write!(書き先, "結果の JSON が依頼文の雛形の形に合わない({理由})"),
         }
     }
 }
