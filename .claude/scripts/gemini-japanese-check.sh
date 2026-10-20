@@ -7,9 +7,9 @@
 #   パスはすべてリポジトリのルートからの相対パス。対象はファイルかディレクトリで、差分のファイルを並べてもよい。
 #
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
-# 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(応答を待つ秒数。既定 560)
+# 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 1500)
 #
-# 空の応答・時間切れで結果のファイルが無いとき、Gemini のフィルタに止められたときは、同じ依頼文で1回だけやり直す。
+# 時間切れで結果のファイルが無いときは、同じ会話の続きで残りを終えさせる。フィルタに止められたときと、結果のファイルが無いときは、新しい会話で1回だけやり直す。やり直しは合わせて1回まで。
 # PowerShell から agy を起動すると止まるため、このスクリプトは bash から起動する。
 
 set -uo pipefail
@@ -22,7 +22,7 @@ fi
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 OUT="$1"; shift
 MODEL="${GEMINI_MODEL:-gemini-3.8-flash-high}"
-TIMEOUT="${GEMINI_TIMEOUT:-560}"
+TIMEOUT="${GEMINI_TIMEOUT:-1500}"
 
 TARGETS=""
 for t in "$@"; do TARGETS="${TARGETS}- ${t}"$'\n'; done
@@ -64,24 +64,48 @@ ${TARGETS}
   \"不自然なものが無かったか\": true または false
 }"
 
-run_once() {
+BRAIN="$HOME/.gemini/antigravity-cli/brain"
+NONCE="GEMINI-JAPANESE-CHECK-$(date +%s%N)-$$-$RANDOM"
+TAGGED="<<${NONCE}>>
+${PROMPT}"
+CONTINUE_TEXT="途中で時間切れになった。現状を確かめ、残りの対象を読み終えて、結果のファイル ${OUT} を書け。"
+
+# 依頼文の先頭に付けた NONCE を含む会話を、会話の記録から探す。並行して別の検査が agy を起動していても取り違えない。
+find_conversation() {
+  local f
+  for f in "$BRAIN"/*/.system_generated/logs/transcript.jsonl; do
+    [ -f "$f" ] && grep -q -F "$NONCE" "$f" && { basename "$(dirname "$(dirname "$(dirname "$f")")")"; return 0; }
+  done
+  return 1
+}
+
+run_new() {
   rm -f "$ROOT/$OUT"
-  (cd "$ROOT" && agy -p "$PROMPT" --print-timeout "${TIMEOUT}s" --model "$MODEL" 2>&1)
+  (cd "$ROOT" && agy -p "$TAGGED" --print-timeout "${TIMEOUT}s" --model "$MODEL" 2>&1)
+}
+
+run_continue() {
+  (cd "$ROOT" && agy -p "$CONTINUE_TEXT" --conversation "$1" --print-timeout "${TIMEOUT}s" --model "$MODEL" 2>&1)
 }
 
 needs_retry() {
   local output="$1"
-  [[ "$output" == *"This request was blocked by Gemini's filters"* ]] && { echo "Gemini のフィルタに止められた"; return 0; }
+  [[ "$output" == *"This request was blocked by Gemini's filters"* ]] && { echo "フィルタ"; return 0; }
   [ -f "$ROOT/$OUT" ] && return 1
-  [ -z "${output//[[:space:]]/}" ] && { echo "応答が空で、結果のファイルも無い"; return 0; }
-  [[ "$output" == *timeout* ]] && { echo "時間切れで、結果のファイルも無い"; return 0; }
+  [[ "$output" == *timeout* ]] && { echo "時間切れ"; return 0; }
   echo "結果のファイルが無い"; return 0
 }
 
-output="$(run_once)"
+output="$(run_new)"
 if reason="$(needs_retry "$output")"; then
-  echo "[gemini-japanese-check] ${reason}。同じ依頼文で1回やり直す"
-  output="$(run_once)"
+  conversation="$(find_conversation || true)"
+  if [ "$reason" = "時間切れ" ] && [ -n "$conversation" ]; then
+    echo "[gemini-japanese-check] 時間切れで、結果のファイルも無い。同じ会話 ${conversation} で続けさせる"
+    output="$(run_continue "$conversation")"
+  else
+    echo "[gemini-japanese-check] ${reason}。同じ依頼文で、新しい会話で1回やり直す"
+    output="$(run_new)"
+  fi
   if reason="$(needs_retry "$output")"; then
     echo "[gemini-japanese-check] やり直しても結果が得られない: ${reason}" >&2
     echo "$output" | tail -30 >&2
