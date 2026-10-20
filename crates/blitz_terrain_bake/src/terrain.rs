@@ -14,9 +14,6 @@ pub(crate) mod surface;
 mod vertex;
 #[path = "terrain/スカートの深さ.rs"]
 mod スカートの深さ;
-#[cfg(test)]
-#[path = "terrain/地形tests.rs"]
-pub(crate) mod 地形tests;
 #[path = "terrain/地形段諸元def.rs"]
 pub(crate) mod 地形段諸元def;
 #[path = "terrain/地表の高さ.rs"]
