@@ -22,7 +22,7 @@ pub(super) struct 書き出したチャンク {
 }
 
 impl ソースアセット書き出しコマンド {
-    pub(super) fn try_チャンクを書き出す(&self, x: u32, z: u32, 諸元: 高さ格子諸元, マザーバイト列: &[u8], マザー一辺頂点数: u32) -> Result<書き出したチャンク, 書き出しError> {
+    pub(super) fn try_writeチャンク(&self, x: u32, z: u32, 諸元: 高さ格子諸元, マザーバイト列: &[u8], マザー一辺頂点数: u32) -> Result<書き出したチャンク, 書き出しError> {
         let x = try_toチャンク添字(x)?;
         let z = try_toチャンク添字(z)?;
         let 座標 = チャンク座標::new(x, z);

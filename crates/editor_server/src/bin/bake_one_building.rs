@@ -11,7 +11,7 @@ use editor_server::{
 };
 
 fn main() -> std::process::ExitCode {
-    match try_一棟検証の世界ソースを書き出す() {
+    match try_write一棟検証の世界ソース() {
         Ok(文字列) => {
             println!("一棟検証の世界のソース: {文字列}");
             std::process::ExitCode::SUCCESS
@@ -23,7 +23,7 @@ fn main() -> std::process::ExitCode {
     }
 }
 
-fn try_一棟検証の世界ソースを書き出す() -> Result<String, String> {
+fn try_write一棟検証の世界ソース() -> Result<String, String> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
     let 建物定義の識別子 = try_建物定義の識別子を引数から取り出す(&引数一覧)?;
     let リポジトリルート = リポジトリルート::解決する();
