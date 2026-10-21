@@ -51,8 +51,18 @@ fn コピーを積む<'a>(グラフ: &mut グラフ<'a>, 受け皿: &'a 読み�
             let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
             // 安全性: command_bufferは記録中、転送元は用途の宣言からグラフがバリアを導き、受け皿は同じ長さで確保済みである。
             unsafe {
-                device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(粒子), 粒子のコピー.コピー先バッファ, &[vk::BufferCopy::default().size(粒子のコピー.バイト数)]);
-                device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(乗数), 乗数のコピー.コピー先バッファ, &[vk::BufferCopy::default().size(乗数のコピー.バイト数)]);
+                device.cmd_copy_buffer(
+                    command_buffer,
+                    積み先と取り出し口.宣言済みのバッファを参照する(粒子),
+                    粒子のコピー.コピー先バッファ,
+                    &[vk::BufferCopy::default().size(粒子のコピー.バイト数)],
+                );
+                device.cmd_copy_buffer(
+                    command_buffer,
+                    積み先と取り出し口.宣言済みのバッファを参照する(乗数),
+                    乗数のコピー.コピー先バッファ,
+                    &[vk::BufferCopy::default().size(乗数のコピー.バイト数)],
+                );
             }
         },
     ));
