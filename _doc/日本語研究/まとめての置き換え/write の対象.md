@@ -55,4 +55,11 @@
 
 ## 進み具合
 
-(兵士を起動した後に書く。)
+単位は2つである。1つ目は blitz_asset_compiler(45 行)、2つ目は blitz_app → editor_server → xtask の順の残り(道具の行は 23。xtask のトレイトの実装 4 か所は宣言に追随する)。xtask は blitz_asset_compiler に依存するので、1つ目を先に終えた。名前の置き換えは、表の行ごとに VS Code の LSP の rename を呼ぶ道具(大佐の作業場の `rename_batch.mjs`)で行い、残った参照の検査・clippy・test・クレートごとのコミットまでを兵士が行った。editor_server は `--all-features` で clippy と test を走らせた(ビン `contract_export` が feature `typescript` を要るため)。
+
+| 単位 | 件数 | 状態 | 兵士 | トークン | 弾かれた回数と理由 | 直し |
+|---|---|---|---|---|---|---|
+| blitz_asset_compiler | 45 | 完了 | 兵士Haiku高 | 約 8.5 万 | 0 | なし |
+| blitz_app・editor_server・xtask | 27(道具の行は 23) | 完了 | 兵士Haiku高 | 約 13.5 万(途中で一度止め、続けさせた分を含む) | 0 | なし。道具が LSP の例外で失敗した2件(blitz_app の `try_書き出す` と xtask の `try_絵を書き出す`)は、兵士が定義と呼び出しを手で置き換えた |
+
+大佐は、コミットの差分の各まとまりで、消した行へ表の対応を当てると足した行と一致することと、表の今の名前がコードに残っていないことを確かめた。2つ目の単位の兵士は `cargo fmt` を権限の判定で走らせられなかったので、大佐が `cargo fmt --all --check` で整形の崩れが無いことを確かめた。どの兵士もコミットの帰属の行を Haiku 5.5 と書いた。

@@ -150,4 +150,10 @@
 
 ## 進み具合
 
-(兵士を起動した後に書く。)
+単位は、型「取り出す」の置き換えを9つのクレートの順(blitz_editor_core → blitz_collision → blitz_design_verification → blitz_display → blitz_engine → blitz_sim → blitz_render → blitz_editor → blitz_app)に行う1つである。名前の置き換えは、表の行ごとに VS Code の LSP の rename を呼ぶ道具(大佐の作業場の `rename_batch.mjs`)で行い、残った参照の検査・コメントの中の名前の追随・clippy・test・クレートごとのコミットまでを兵士が行った。blitz_engine の `try_take_gpu転送するシーンデータ` の呼び出しが blitz_app にあり、その変更は blitz_engine のコミットに入っている。
+
+| 単位 | 件数 | 状態 | 兵士 | トークン | 弾かれた回数と理由 | 直し |
+|---|---|---|---|---|---|---|
+| 取り出す(9つのクレート) | 21 | 完了 | 兵士Haiku高 | 約 8.4 万 | 0 | なし |
+
+大佐は、コミットの差分の各まとまりで、消した行へ表の対応を当てると足した行と一致することと、消した `取り出す` の呼び出しがどれも表の関数(木の走査のスタック・ファイル置き場・部分の書き換えの待ち行列・アニメーション再生)を指していることを確かめた。表の外の `取り出す`(作用の蓄積器・語list など)は残っている。兵士は `cargo fmt` を走らせず、大佐が最後に `cargo fmt --all --check` で確かめた。
