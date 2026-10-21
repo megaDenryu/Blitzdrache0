@@ -51,7 +51,7 @@ impl メインでないウインドウの集まり {
             return Ok(None);
         };
         if let (WindowEvent::Resized(寸法), Some(番号)) = (出来事, self.描画先.get(&受けた.識別子())) {
-            レンダラー.try_ウインドウの描画先のサイズ変更を通知する(番号, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
+            レンダラー.try_ウインドウの描画先の寸法変更を通知する(番号, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
         }
         Ok(Some(受けた))
     }

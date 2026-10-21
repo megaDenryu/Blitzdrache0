@@ -86,7 +86,7 @@ impl 検証の追加の描画先 {
             return Ok(false);
         };
         if let WindowEvent::Resized(寸法) = event {
-            レンダラー.try_ウインドウの描画先のサイズ変更を通知する(&開いた.描画先, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
+            レンダラー.try_ウインドウの描画先の寸法変更を通知する(&開いた.描画先, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
         }
         Ok(true)
     }

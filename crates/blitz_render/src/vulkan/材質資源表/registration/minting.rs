@@ -15,14 +15,14 @@ use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
 use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::画像id::画像ID;
 
-pub(super) struct 安定IDの発番 {
+pub(super) struct 安定IDの発番器 {
     次の材質番号: u64,
     次のテクスチャ番号: u64,
     次の画像番号: u64,
     指紋別: HashMap<u64, Vec<(テクスチャ素材, 画像ID)>>, // 画素の指紋から、画像の中身と発番済み画像IDの対応
 }
 
-impl 安定IDの発番 {
+impl 安定IDの発番器 {
     pub(super) fn new() -> Self {
         Self {
             次の材質番号: 0,
