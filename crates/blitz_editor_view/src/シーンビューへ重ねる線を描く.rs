@@ -21,7 +21,7 @@ impl 重ねる色 {
 }
 
 impl 重ねる折れ線 {
-    fn 描く(&self, 筆: &Painter, 矩形の左上: Pos2, 点あたり画素数: f32) {
+    fn render折れ線(&self, 筆: &Painter, 矩形の左上: Pos2, 点あたり画素数: f32) {
         let 点の並び: Vec<Pos2> = self
             .点の並び()
             .iter()
@@ -33,9 +33,9 @@ impl 重ねる折れ線 {
 
 impl シーンビューへ重ねる線 {
     /// 全部の折れ線を、矩形の左上を原点にして筆へ描く。筆は欄の矩形で切り抜いたものを渡す。
-    pub(crate) fn 描く(&self, 筆: &Painter, 矩形の左上: Pos2, 点あたり画素数: f32) {
+    pub(crate) fn render重ねる線(&self, 筆: &Painter, 矩形の左上: Pos2, 点あたり画素数: f32) {
         for 折れ線 in self.折れ線の並び() {
-            折れ線.描く(筆, 矩形の左上, 点あたり画素数);
+            折れ線.render折れ線(筆, 矩形の左上, 点あたり画素数);
         }
     }
 }
