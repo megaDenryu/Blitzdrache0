@@ -2,7 +2,7 @@
 12	コメント	接触拘束のバッチの組み立て(判断11の生成の工程の3段目)。	接触拘束のバッチの組み立て(判断11の生成の工程の第3段階)。		crates/blitz_sim/src/contact/batch_builder_push.rs:1	対案0
 13	コメント	索引の更新と候補の列挙(前2段)は細分の工程が持つ。	索引の更新と候補の列挙(前の2つの工程)は細分の工程が持つ。		crates/blitz_sim/src/contact/batch_builder_push.rs:2	対案0
 20	コメント	一致を回帰テストが固定する。	回帰テストで一致を確かめる。		crates/blitz_sim/src/contact/normal_tangential_system.rs:10	対案1
-23	コメント	// 解と結末を外へ出す口。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。	/ 解と結末を公開する再エクスポート。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。		crates/blitz_sim/src/contact/normal_tangential_system.rs:82	大佐が名を付けた
+23	コメント	// 解と結末を外へ出す口。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。	// 解と結末を公開する再エクスポート。本番の細分の工程(判断19)が接触点集合ごとの粘着の候補を解くために読む。		crates/blitz_sim/src/contact/normal_tangential_system.rs:82	大佐が名を付けた
 29	識別子	calc対角の最大	calc対角成分の最大値	crates/blitz_sim/src/contact/symmetric_system.rs:40	crates/blitz_sim/src/contact/symmetric_system.rs:40	対案0
 31	コメント	刻みを跨いで持つ口を持たない(刻みを跨ぐのは判断16の履歴である)。	刻みを跨いで保持するメソッドを持たない(刻みを跨ぐのは判断16の履歴である)。		crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:2	対案1
 32	コメント	前の細分から続く接触は、履歴の併走が引き継いだ記録でこの後に置き直す。	前の細分から続く接触は、履歴の併走が引き継いだ項目でこの後に置き直す。		crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:35	対案0
