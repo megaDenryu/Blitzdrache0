@@ -55,7 +55,9 @@ impl 距離拘束の引数 {
             }
         }
         if self.第1の端点添字 == self.第2の端点添字 {
-            return Err(布素材の生成Error::拘束の両端が同じ粒子 { 拘束番号, 添字: self.第1の端点添字 });
+            return Err(布素材の生成Error::拘束の両端が同じ粒子 {
+                拘束番号, 添字: self.第1の端点添字
+            });
         }
         if !(self.静止長.is_finite() && self.静止長 >= 0.0) {
             return Err(布素材の生成Error::拘束の静止長が0以上の有限でない { 拘束番号, 静止長: self.静止長 });
