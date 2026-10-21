@@ -1002,3 +1002,30 @@ from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意�
 from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意化def.rs:26	深度だけへ描く	from深度のみ / from深度形式のみ
 名詞	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:17	照明束縛レイアウト	照明束縛レイアウトKind
 from	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:24	契約から選ぶ	from契約 / from照明問い合わせ契約
+名詞	crates/blitz_render/src/vulkan/cloth/buffers.rs:26	介入一覧	フレームスロットごとの介入バッファ / 介入バッファ
+名詞	crates/blitz_render/src/vulkan/cloth/buffers.rs:27	定数一覧	フレームスロットごとの定数バッファ / 定数バッファ
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/クエリプールdef.rs:35	積み始めに書く計測のクエリ	開始時計測クエリKind / 積み始めの計測クエリKind
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/パスのクエリの割り当てdef.rs:25	積んだパスのクエリ	コマンドバッファのパスクエリKind / 積まれたパスクエリKind
+from	crates/blitz_render/src/vulkan/パス別gpu計測/パスのクエリの割り当てdef.rs:40	fromプールのリセットを積んで	fromリセット済みプール / fromプールリセット
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/パス別gpu計測def.rs:108	分布一覧を取得する	分布一覧
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs:12	共有の焼き上げの有無	共有の焼き上げの有無Kind / 共有焼き上げKind
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs:54	フレームのGPU時間の読み出し	フレームのGPU時間の読み出し結果Kind / フレームGPU時間の計測状態Kind
+名詞	crates/blitz_render/src/vulkan/xpbd計測の資源/pipelines.rs:15	方式の工程	方式別工程Kind / 方式の工程Kind
+to	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:52	to転送の材料	to解析入力の注入 / calc解析入力の注入
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:76	検収の注入	検収の注入Kind
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs.rs:54	間接照明の焼く組	間接照明の焼き上げKind / 間接照明の生成対象Kind
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs.rs:60	鏡面畳込み一覧	鏡面畳込みList / 鏡面畳込み生成入力List
+find	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:48	to派生表現へ直に与える注入	find解析入力の注入 / to解析入力の注入
+find	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:49	to遠方環境へ与える注入	find焼かせる注入 / to焼かせる注入
+calc	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:57	計算で焼く段の入力一覧	calc計算で焼く段の入力List
+calc	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:64	計算で焼く段を集める	calc計算で焼く段の生成入力List
+名詞	crates/blitz_render/src/vulkan/texture/create.rs:22	縮小段の積み方	縮小段の積み方Kind
+名詞	crates/blitz_render/src/vulkan/texture/create.rs:56	縮小段の積み方を選ぶ	縮小段の積み方を判定する
+名詞	crates/blitz_render/src/vulkan/texture/upload.rs:56	全レベルをshader_readへ切り替える	全縮小段をシェーダー読み取り専用レイアウトへ切り替える / 全段をシェーダー読み取り専用へ切り替える
+try_	crates/blitz_render/src/vulkan/texture/形式の対応.rs:17	try_vulkan形式を選ぶ	try_vulkan形式を判定する
+calc	crates/blitz_render/src/vulkan/texture/upload/copy.rs:49	toコピー領域	calcコピー領域
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:27	レベルをsrcへ切り替える	段を転送元レイアウトへ切り替える
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:43	レベルをshader_readへ切り替える	段をシェーダー読み取り専用へ切り替える
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:64	最終レベルをshader_readへ切り替える	最終段をシェーダー読み取り専用へ切り替える
+calc	crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs:15	toバイト列	calcバイト列
+try_	crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示.rs:17	try_calc空パス定数の書込指示	try_空パス定数の書き込み指示を判定する

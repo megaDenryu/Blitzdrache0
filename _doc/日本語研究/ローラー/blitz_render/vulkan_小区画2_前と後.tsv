@@ -1,0 +1,18 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+7	コメント	布一式	布の資源		crates/blitz_render/src/vulkan/cloth/create.rs:1	対案0
+8	識別子	一式	ディスクリプタ	crates/blitz_render/src/vulkan/cloth/create.rs:26	crates/blitz_render/src/vulkan/cloth/create.rs:26	対案0
+10	コメント	布シミュ	布シミュレーション		crates/blitz_render/src/vulkan/cloth/descriptor.rs:1	対案0
+12	識別子	記憶	ストレージバッファ	crates/blitz_render/src/vulkan/cloth/descriptor.rs:29	crates/blitz_render/src/vulkan/cloth/descriptor.rs:29	対案0
+20	コメント	3語	3ワード		crates/blitz_render/src/vulkan/cloth/pipelines.rs:1	対案0
+22	コメント	写し	コピーし		crates/blitz_render/src/vulkan/cloth/readback.rs:1	対案0
+23	識別子	try_受け皿へ写して読む	try_受け皿へコピーして読む	crates/blitz_render/src/vulkan/cloth/readback.rs:26	crates/blitz_render/src/vulkan/cloth/readback.rs:26	大佐が名を付けた
+24	識別子	受け	コピー先バッファ	crates/blitz_render/src/vulkan/cloth/読み戻しの受け皿.rs:19	crates/blitz_render/src/vulkan/cloth/readback.rs:54	対案0
+26	コメント	読む口	読むメソッド		crates/blitz_render/src/vulkan/cloth/読み戻しの受け皿.rs:1	大佐が名を付けた
+36	識別子	値の写し	値のコピー	crates/blitz_render/src/vulkan/パス別gpu計測/pass_time_window.rs:50	crates/blitz_render/src/vulkan/パス別gpu計測/pass_time_window.rs:50	対案0
+40	コメント	クエリの置き場	クエリ置き場		crates/blitz_render/src/vulkan/パス別gpu計測/クエリプールdef.rs:1	対案0
+48	コメント	計測できないか・始めていないか・記録した標本と読めなかったフレームの数かの区別のことである。	計測できないか・始めていないか・記録した標本と読めなかったフレームの数を持つかの区別のことである。		crates/blitz_render/src/vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs:52	大佐が名を付けた
+61	識別子	記憶	ストレージバッファ	crates/blitz_render/src/vulkan/xpbd計測の資源/descriptor.rs:23	crates/blitz_render/src/vulkan/xpbd計測の資源/descriptor.rs:23	対案0
+65	識別子	位置の受け	位置のコピー先バッファ	crates/blitz_render/src/vulkan/xpbd計測の資源/readback.rs:39	crates/blitz_render/src/vulkan/xpbd計測の資源/readback.rs:39	対案0
+66	識別子	乗数の受け	乗数のコピー先バッファ	crates/blitz_render/src/vulkan/xpbd計測の資源/readback.rs:40	crates/blitz_render/src/vulkan/xpbd計測の資源/readback.rs:40	対案0
+68	識別子	一刻みの計算の発行数	刻みごとの計算の発行数	crates/blitz_render/src/vulkan/xpbd計測の資源/run.rs:23	crates/blitz_render/src/vulkan/xpbd計測の資源/run.rs:23	大佐が名を付けた
+69	コメント	口	関数		crates/blitz_render/src/vulkan/xpbd計測の資源/timing.rs:3	対案1
