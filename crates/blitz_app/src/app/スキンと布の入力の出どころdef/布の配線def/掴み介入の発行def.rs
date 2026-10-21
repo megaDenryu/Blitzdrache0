@@ -19,7 +19,9 @@ pub(in crate::app) struct 掴み介入の発行 {
 
 impl 掴み介入の発行 {
     pub(in crate::app) fn 掴んでいない状態から始める() -> Self {
-        Self { 直前フレームで掴んでいたか: false }
+        Self {
+            直前フレームで掴んでいたか: false
+        }
     }
 
     /// その描画でGPUへ渡す介入一覧を作る。目標位置が`None`なのは掴んでいない描画である。
