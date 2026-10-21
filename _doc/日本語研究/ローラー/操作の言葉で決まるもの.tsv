@@ -537,3 +537,24 @@ try_from	crates/blitz_engine/src/asset/pbr_material_data/features.rs:45	try_生�
 名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:35	高さを返す	高さ
 calc	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:41	縮小段番号が指す寸法	calc縮小段の寸法 / 段の寸法
 名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:49	縮小段数の上限を返す	縮小段数の上限
+名詞	crates/blitz_engine/src/sky/atmosphere.rs:8	asymmetry	位相非対称係数def
+from	crates/blitz_engine/src/sky/世界の空の宣言def.rs:31	空ありの既定	from空ありの既定値 / new_空あり
+with	crates/blitz_engine/src/sky/世界の空の宣言def.rs:40	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+try_calc	crates/blitz_engine/src/sky/太陽光の導出係数def.rs:52	try_高度に応じた色	try_calc高度に応じた色 / try_calc太陽光色
+try_calc	crates/blitz_engine/src/sky/太陽光の導出係数def.rs:58	try_昼係数に応じた強度	try_calc昼係数に応じた強度 / try_calc太陽光強度
+from	crates/blitz_engine/src/sky/太陽天頂区間def.rs:21	属する区間	from天頂余弦 / from天頂余弦と設定
+to	crates/blitz_engine/src/sky/太陽方向def.rs:39	倍精度で正規化し直した単位方向	to倍精度単位方向 / to正規化済み倍精度単位方向
+to	crates/blitz_engine/src/sky/太陽方向def.rs:47	単精度の成分をそのまま倍精度にした単位方向	to単精度保持倍精度単位方向 / to非再正規化倍精度単位方向
+calc	crates/blitz_engine/src/sky/昼係数def.rs:31	滑らかに移す	calc_smoothstep / calc滑らかな補間 / calc滑らかな移行
+try_calc	crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:57	try_昼係数に応じた環境光	try_calc環境光強度 / try_calc昼係数に応じた環境光強度
+try_calc	crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:61	try_昼係数に応じた露出補正段	try_calc露出補正段 / try_calc昼係数に応じた露出補正段
+with	crates/blitz_engine/src/sky/空と太陽の設定def.rs:60	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+with	crates/blitz_engine/src/sky/空の描画設定def.rs:52	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+名詞	crates/blitz_engine/src/sky/間引きの刻みの設定def.rs:28	初期値	Default::default / default
+from	crates/blitz_engine/src/sky/atmosphere/asymmetry.rs:19	検証済みの値から	from検証済みの値
+try_from	crates/blitz_engine/src/sky/atmosphere/密度分布def.rs:23	try_指数分布	try_from尺度高度 / try_from指数分布の尺度高度
+from	crates/blitz_engine/src/sky/atmosphere/密度分布def.rs:34	検証済みの指数分布	from検証済みの尺度高度 / from検証済みの指数分布
+from	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:39	検証済みで組む	from検証済みの係数 / from検証済みの値
+empty	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:46	空	empty / zero
+try_from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:27	try_毎メートルから	try_from毎メートル
+from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:33	検証済みの毎メートルから	from検証済みの毎メートル
