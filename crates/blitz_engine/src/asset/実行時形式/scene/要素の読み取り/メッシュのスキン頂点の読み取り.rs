@@ -17,7 +17,7 @@ pub(super) fn try_読む(入力: &mut 読取位置<'_>, 頂点数: usize) -> Res
             let mut 一覧 = Vec::with_capacity(属性数);
             for _ in 0..属性数 {
                 一覧.push(スキン頂点属性 {
-                    ジョイント: [入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?],
+                    ジョイント添字: [入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?, 入力.try_u16()?],
                     ウェイト: [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?],
                 });
             }
