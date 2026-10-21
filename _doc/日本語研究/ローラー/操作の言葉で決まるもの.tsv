@@ -690,3 +690,35 @@ to	crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.
 to	crates/blitz_render/src/クラスタ多光源/四角形までの距離.rs:55	ベクトルへ写す	toベクトル / to_vec3
 from	crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs:25	距離と強度と影響半径から求める	from距離と強度と影響半径 / from距離_強度_影響半径
 to	crates/blitz_render/src/クラスタ多光源/読み戻した割り当ての確認.rs:47	件数へ写す	to件数 / to_u32 / 件数をu32へ変換する
+名詞	crates/blitz_render/src/局所可視性補正/bake.rs:1	bake	局所可視度の生成 / 焼き上げ
+名詞	crates/blitz_render/src/局所可視性補正/error.rs:3	派生表現エラー	派生表現Error
+名詞	crates/blitz_render/src/局所可視性補正/narrowing.rs:1	narrowing	単精度への縮小 / 縮小変換
+名詞	crates/blitz_render/src/局所可視性補正/rotation.rs:1	rotation	標本の回転
+apply	crates/blitz_render/src/局所可視性補正/rotation.rs:46	平面の向きを回す	apply回転 / calc回転後の向き
+calc	crates/blitz_render/src/局所可視性補正/rotation.rs:52	画素位置から回転を選ぶ	calc画素の回転
+iter	crates/blitz_render/src/局所可視性補正/rotation.rs:57	全回転	iter全回転 / iter標本の全回転
+名詞	crates/blitz_render/src/局所可視性補正/visibility.rs:1	visibility	局所可視度
+from	crates/blitz_render/src/局所可視性補正/visibility.rs:36	遮蔽の割合から求める	from遮蔽の割合
+calc	crates/blitz_render/src/局所可視性補正/ビュー空間の向きdef.rs:39	内積	calc内積
+from	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:23	位置の差から	from位置の差
+from	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:28	向きと長さから	from向きと長さ
+calc	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:44	向きへの射影	calc向きへの射影の長さ / calc向きの成分
+to	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:50	向きへ正規化する	toビュー空間の向き / to単位向き
+to	crates/blitz_render/src/局所可視性補正/半球の標本.rs:32	接空間から戻す	toビュー空間の向き_from接空間 / calcビュー空間の向き_from接空間
+名詞	crates/blitz_render/src/局所可視性補正/合成深度.rs:21	深度一覧	深度list / 深度の並び
+to	crates/blitz_render/src/局所可視性補正/合成深度.rs:39	深度へ写す	to深度 / calc深度
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:24	try_平面	try_from平面
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:33	try_段差	try_from段差
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:45	try_球	try_from球
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:56	try_凹面	try_from凹面
+from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:68	包む	from場面の形 / from形
+check	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:73	try_正の長さであること	check正の長さ / check長さが正であること
+名詞	crates/blitz_render/src/局所可視性補正/場面の形.rs:11	場面の形	場面の形Kind
+from	crates/blitz_render/src/局所可視性補正/局所可視度の符号値def.rs:26	量子化する	from局所可視度 / from可視度
+to	crates/blitz_render/src/局所可視性補正/局所可視度の符号値def.rs:44	局所可視度へ戻す	to局所可視度
+名詞	crates/blitz_render/src/局所可視性補正/局所可視度画像def.rs:18	可視度一覧	可視度list / 可視度の並び
+名詞	crates/blitz_render/src/局所可視性補正/局所可視度画像def.rs:42	可視度一覧	可視度list / 可視度のスライス
+名詞	crates/blitz_render/src/局所可視性補正/深度画像def.rs:21	深度一覧	深度list / 深度の並び
+calc	crates/blitz_render/src/局所可視性補正/画素へ写す射影def.rs:38	画素中心の位置を復元する	calc画素中心の位置
+名詞	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:22	差分の軸	差分の軸Kind
+find	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:41	軸の隣点を選ぶ	find軸の隣点

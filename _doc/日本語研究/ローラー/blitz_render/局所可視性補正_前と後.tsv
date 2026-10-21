@@ -1,0 +1,9 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	識別子	生	生の局所可視度	crates/blitz_render/src/局所可視性補正/bake.rs:43	crates/blitz_render/src/局所可視性補正/bake.rs:43	対案1
+12	コメント	束ねる	まとめる		crates/blitz_render/src/局所可視性補正/settings.rs:3	大佐が名を付けた
+51	コメント	AO	局所可視度		crates/blitz_render/src/局所可視性補正/局所可視度画像def.rs:4	対案0
+54	コメント	束	組		crates/blitz_render/src/局所可視性補正/局所可視性のシェーダーdef.rs:1	対案0
+55	コメント	束	組		crates/blitz_render/src/局所可視性補正/局所可視性のシェーダーdef.rs:3	対案0
+66	識別子	混ぜの乗数	ハッシュ乗数	crates/blitz_render/src/局所可視性補正/画素位置のハッシュ.rs:15	crates/blitz_render/src/局所可視性補正/画素位置のハッシュ.rs:15	対案0
+83	識別子	正	正側の変位	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:45	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:45	対案0
+84	識別子	負	負側の変位	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:45	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:45	対案0
