@@ -722,3 +722,11 @@ to	crates/blitz_render/src/局所可視性補正/局所可視度の符号値def.
 calc	crates/blitz_render/src/局所可視性補正/画素へ写す射影def.rs:38	画素中心の位置を復元する	calc画素中心の位置
 名詞	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:22	差分の軸	差分の軸Kind
 find	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:41	軸の隣点を選ぶ	find軸の隣点
+calc	crates/blitz_render/src/cascade/blend.rs:22	距離区分を選ぶ	calc距離区分のブレンド
+to	crates/blitz_render/src/cascade/snap.rs:55	ベクトルから大域ワールド位置を生成する	to大域ワールド位置
+try_calc	crates/blitz_render/src/cascade/多段def.rs:32	try_距離区分のライトビュー射影	try_calc距離区分のライトビュー射影
+try_calc	crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:47	try_分割する	try_calc分割結果
+with	crates/blitz_render/src/cascade/距離区分マスクdef.rs:23	距離区分を立てる	with距離区分 / with立った距離区分
+名詞	crates/blitz_render/src/error/デバイス要件error.rs:9	shortfall	不足内訳def / 機材別の不足def
+名詞	crates/blitz_render/src/error/重ね描きの失敗.rs:1	重ね描きの失敗.rs	重ね描きerror.rs / 重ね描きdef.rs
+into	crates/blitz_render/src/error/描き方の変更error.rs:39	map番号	写す番号 / into写した番号
