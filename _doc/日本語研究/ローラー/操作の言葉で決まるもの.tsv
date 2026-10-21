@@ -1153,3 +1153,49 @@ try_	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:61	try_カ
 take	crates/blitz_app/src/世界実行def/呼ばれた処理def.rs:51	呼ばれた処理を取り出して空にする	take呼ばれた処理List / take呼ばれた処理
 to	crates/blitz_app/src/世界実行def/問い合わせ件数の分布def.rs:76	to合計の倍精度	to倍精度 / to_f64
 to	crates/blitz_app/src/世界実行def/地面の高さ.rs:9	足元の地面の高さへ写す	to足元の地面の高さ
+名詞	crates/blitz_app/src/cli/起動引数の解析error.rs:12	起動引数の解析Error	起動引数のparseError
+名詞	crates/blitz_app/src/cli.rs:61	起動引数の解析error	起動引数のparse_error / 起動引数のparseError
+try_	crates/blitz_app/src/cli/parse.rs:13	try_引数を解析する	try_parse引数
+try_	crates/blitz_app/src/cli/xpbd並列方式の計測の要求.rs:94	try_数を読む	try_parse数 / try_parse_u32
+try_	crates/blitz_app/src/cli/ibl_step_scan_args.rs:33	try_数を読む	try_parse数 / try_parse_u16
+try_	crates/blitz_app/src/cli/画面の画素の引数.rs:31	try_一組を読む	try_parse画面画素位置 / try_parse画素の組
+try_	crates/blitz_app/src/cli/地形詳細段の継ぎ目検査の引数.rs:33	try_成分を読む	try_parse成分 / try_parse_i32成分
+try_	crates/blitz_app/src/cli/地形詳細段の継ぎ目検査の引数.rs:38	try_u8を読む	try_parse_u8
+try_	crates/blitz_app/src/cli/自動露出の探針の引数.rs:23	try_成分を読む	try_parse色成分 / try_parse_f32成分
+try_	crates/blitz_app/src/cli/xpbd並列方式の計測の要求.rs:103	try_値を求める	try_値を取り出す / try_次の値
+find	crates/blitz_app/src/cli/parse.rs:14	計測の要求を見分ける	find計測の要求
+find	crates/blitz_app/src/cli/parse.rs:17	報告だけの要求を見分ける	find報告だけの要求
+名詞	crates/blitz_app/src/cli/シーンの選択/parse.rs:13	文字列から世界の種別を見分ける	文字列から世界の種別を判定する / 世界の種別を判定する
+find	crates/blitz_app/src/cli/シーンの選択/parse.rs:20	名前つきの世界を見分ける	名前つきの世界を判定する / find名前つきの世界
+名詞	crates/blitz_app/src/cli/シーンの選択/parse.rs:49	接頭辞の群を見分ける	接頭辞から世界の種別を判定する / 接頭辞の群を判定する
+mut	crates/blitz_app/src/cli/アニメーションのブレンド係数def.rs:54	スライダーへ貸す	値mut / 生値mut
+try_	crates/blitz_app/src/cli/types/default.rs:13	try_既定値	try_new / try_from引数一覧と既定置き場
+try_	crates/blitz_app/src/cli/パスの引数.rs:32	try_calcシェーダー入口	try_引数または既定のシェーダー入口 / try_決定シェーダー入口
+to	crates/blitz_app/src/cli/シーンの選択/差し替える生成物の対def.rs:54	安定idへ写す	toアセットID / アセットID_from文字列
+名詞	crates/blitz_app/src/cli.rs:6	depth_prepass_args	深度プリパスの引数
+名詞	crates/blitz_app/src/cli.rs:7	ibl_step_scan_args	段差走査の引数 / ibl段差走査の引数
+名詞	crates/blitz_app/src/cli.rs:4	cloth_bending_compliance	布の曲げのコンプライアンスの引数
+名詞	crates/blitz_app/src/cli.rs:5	cloth_compliance	布のコンプライアンスの引数
+名詞	crates/blitz_app/src/cli/types.rs:4	launch_mode	起動モードdef / 起動モード
+try_	crates/blitz_app/src/cli/値の引数.rs:13	try_frames引数を処理する	try_parse_frames引数 / try_frames引数から起動モード
+check	crates/blitz_app/src/smoke.rs:51	アニメーション差分を判定する	checkアニメーション差分
+名詞	crates/blitz_app/src/smoke.rs:58	スモークアクション	スモーク動作Kind / スモーク操作Kind
+名詞	crates/blitz_app/src/smoke/plan.rs:7	現在フレームから複数描画対象の動作を導出する	現在フレームから複数描画対象の動作を判定する / 描画機会の番号から複数描画対象の動作を判定する
+名詞	crates/blitz_app/src/smoke/plan.rs:53	読み戻しだけの動作を導出する	読み戻しだけの動作を判定する / 読み戻しのみ動作
+名詞	crates/blitz_app/src/smoke/uiだけの描画との交互の計画.rs:38	calc描画機会の番号からuiだけの描画との交互の動作	描画機会の番号からUIのみ描画との交互動作を判定する
+名詞	crates/blitz_app/src/smoke/uiだけの描画との交互の計画.rs:43	calc描画機会の番号からシーンを描く場所	描画機会の番号からシーンを描く場所を判定する
+名詞	crates/blitz_app/src/smoke/シーンの矩形の判定def.rs:8	シーンの矩形の判定	シーンの矩形の判定Kind / シーンの矩形の検証動作Kind
+check	crates/blitz_app/src/smoke/シーンの矩形の検証の経過def.rs:36	try_原点を動かした圧縮前のhdrを比べる	check原点移動後の高ダイナミックレンジ画像の一致
+check	crates/blitz_app/src/smoke/シーンの矩形の検証の経過def.rs:41	try_原点を動かした提示画像を比べる	check原点移動後の提示画像の一致
+名詞	crates/blitz_app/src/smoke/世界ごとの計画.rs:11	世界ごとの動作を導出する	世界ごとの動作を判定する
+名詞	crates/blitz_app/src/smoke/布の付け外しの期待def.rs:11	布の付け外しの期待	布の付け外し期待Kind / 布の検証期待条件Kind
+名詞	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef.rs:11	先頭の視点だけが積むパスの名前一覧	先頭の視点だけが積むパスの名前List / 先頭の視点だけが積むパスの名前の並び
+check	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef.rs:28	try_時間再構成を使う世界の期待を満たす	check時間再構成を使う世界の期待 / check時間再構成世界のパス構成
+名詞	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs:31	書き換えの適用の待ちError	書き換え適用の待機Error
+from	crates/blitz_app/src/smoke/execution/construction.rs:9	try_from起動設定	from起動設定
+iter	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定.rs:34	位置の一覧	iter位置
+from	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/矩形の中の位置def.rs:14	提示画像の中の位置から原点を引いて作る	from提示画像位置と原点
+check	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定.rs:13	check左右の矩形の中が一致する	check左右の矩形の一致
+名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:15	画素の区分	画素の区分Kind / 画素区分Kind
+名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:50	calc画素の区分	画素の区分を判定する
+try_	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/矩形の画素def.rs:52	try_矩形の全画素を読む	try_read矩形全画素 / try_from画像と矩形
