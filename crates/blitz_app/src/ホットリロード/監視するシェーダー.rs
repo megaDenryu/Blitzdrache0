@@ -37,7 +37,7 @@ impl 監視するシェーダーの入口ファイル {
     }
 
     /// 入口ファイルの本文を差し替える。
-    pub(crate) fn try_本文を書き出す(&self, 本文: &str) -> std::io::Result<()> {
+    pub(crate) fn try_write本文(&self, 本文: &str) -> std::io::Result<()> {
         self.入口.try_一時ファイル経由で書き込む(本文.as_bytes())
     }
 

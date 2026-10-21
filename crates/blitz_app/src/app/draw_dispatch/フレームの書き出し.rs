@@ -17,7 +17,7 @@ mod 空の代表画素の照合;
 #[path = "フレームの書き出し/間接照明の代表板の照合.rs"]
 mod 間接照明の代表板の照合;
 
-pub(in crate::app) use 提示画像の書き出し::try_提示画像を書き出す;
+pub(in crate::app) use 提示画像の書き出し::try_write提示画像;
 pub(in crate::app) use 明るさの圧縮前の画像の書き出し::try_明るさ圧縮前画像を読み戻して書き出す;
 pub(in crate::app) use 深度の書き出し::try_最終深度を読み戻して書き出す;
 
