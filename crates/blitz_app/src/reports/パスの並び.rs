@@ -13,7 +13,7 @@ pub(crate) fn print最後のフレームのパスの並び(レンダラー: Opti
         println!("{見出し} レンダラーが生成されなかったため取得できない");
         return;
     };
-    let Some(並び) = レンダラー.最後のフレームのパスの名前listを取得する() else {
+    let Some(並び) = レンダラー.最後のフレームのパスの名前list() else {
         println!("{見出し} 3Dの描画を1回も送信しなかったため無い");
         return;
     };

@@ -16,7 +16,7 @@ pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積
     // クリップされ、範囲外がクリアもされない未定義領域になる(M6で全面影バグとして実際に踏んだ。
     // 検証層はrender_areaの縮小を検出しない)。
     let 基準ハンドル = カラー.先頭().or(深度.map(|深度| 深度.ハンドル)).unwrap_or_else(|| panic!("グラフィックスパスにカラーも深度も無い(パス宣言の誤り)"));
-    let 寸法 = レジストリ.寸法を取得する(基準ハンドル);
+    let 寸法 = レジストリ.寸法(基準ハンドル);
     let (カラーのロード操作, 深度のロード操作, カラークリア値) = クリア指定からロード操作とクリア値を導出する(クリア指定);
     let カラーアタッチメント一覧 = カラー.記述を並べる(レジストリ, カラーのロード操作, カラークリア値);
 
@@ -29,7 +29,7 @@ pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積
             depth_stencil: vk::ClearDepthStencilValue { depth: 深度.消去値(), stencil: 0 },
         };
         vk::RenderingAttachmentInfo::default()
-            .image_view(深度.描画先ビュー(レジストリ.ビューを取得する(深度.ハンドル)))
+            .image_view(深度.描画先ビュー(レジストリ.ビュー(深度.ハンドル)))
             .image_layout(vk::ImageLayout::DEPTH_ATTACHMENT_OPTIMAL)
             .load_op(深度のロード操作)
             .store_op(vk::AttachmentStoreOp::STORE)

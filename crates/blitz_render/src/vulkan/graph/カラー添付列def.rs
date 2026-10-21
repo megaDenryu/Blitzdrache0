@@ -82,7 +82,7 @@ impl カラー添付列 {
 
 fn 記述を作る(レジストリ: &画像レジストリ, ハンドル: 画像ハンドル, ロード操作: vk::AttachmentLoadOp, クリア値: vk::ClearValue, レイアウト: vk::ImageLayout) -> vk::RenderingAttachmentInfo<'static> {
     vk::RenderingAttachmentInfo::default()
-        .image_view(レジストリ.ビューを取得する(ハンドル))
+        .image_view(レジストリ.ビュー(ハンドル))
         .image_layout(レイアウト)
         .load_op(ロード操作)
         .store_op(vk::AttachmentStoreOp::STORE)
