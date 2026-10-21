@@ -17,7 +17,7 @@ impl MValueObject for シーンビューの番号 {}
 
 impl シーンビューの番号 {
     /// 初めて起動したときに開く、最初のシーンビューの番号。
-    pub const 最初の: Self = Self { 番号: 0 };
+    pub const 最初の番号: Self = Self { 番号: 0 };
 
     /// この番号の次の番号。
     #[must_use]
@@ -27,7 +27,7 @@ impl シーンビューの番号 {
 
     /// 使っている番号のどれとも重ならない、いちばん小さい番号。
     pub fn find最初の空いた番号(使っている: &[Self]) -> Self {
-        let mut 番号 = Self::最初の;
+        let mut 番号 = Self::最初の番号;
         while 使っている.contains(&番号) {
             番号 = 番号.次の番号();
         }
