@@ -389,3 +389,39 @@ from	crates/blitz_collision/src/triangle/線分の枠へ写した頂点def.rs:18
 try_to	crates/blitz_collision/src/triangle/三角形のカプセルの掃引の問い合わせdef.rs:82	try_面の単位法線を狭める	try_to単精度の面の単位法線 / try_calc単精度の面の単位法線
 try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/掃引の幾何.rs:31	try_時刻の軸の端の位置	try_calc時刻における軸の端の位置 / try_calc時刻の軸の端の位置
 to	crates/blitz_collision/src/triangle/線分に合わせた剪断の座標枠def.rs:51	頂点を写す	to枠へ写した頂点 / calc写した頂点
+new	crates/blitz_collision/src/動く形の空間索引/margin.rs:64	人型と家具の大きさに見合う既定の幅	new_人型と家具の大きさ用 / from人型と家具の大きさ
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:91	親を差し替えたノード	with親
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:95	境界と高さを差し替えたノード	with境界と高さ
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:100	子を差し替えたノード	with子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree.rs:44	ノードを読む	ノード / ノードの参照
+名詞	crates/blitz_collision/src/動く形の空間索引/動く形の木のノード置き場def.rs:58	ノードを読む	ノード
+try_	crates/blitz_collision/src/動く形の空間索引/覆いに触れる葉の走査def.rs:38	try_次の葉の識別子を取り出す	try_take次の葉の識別子 / try_次の葉の識別子
+find	crates/blitz_collision/src/動く形の空間索引/tree/insertion.rs:21	挿す先の兄弟を選ぶ	find挿す先の兄弟 / calc挿す先の兄弟
+set	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:17	親の子を差し替える	set親の子 / setノードの子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:23	葉を外すときに繰り上げる兄弟をこれで求める。	葉を外すときに繰り上げる兄弟をこれで特定する。 / 葉を外すときに繰り上げる兄弟をこれで取得する。
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:24	calcもう一方の子	もう一方の子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:30	内部の子を読む	内部の子
+from	crates/blitz_collision/src/三角形網/hierarchy.rs:24	検査済みの部品から組む	from検査済みの部品
+名詞	crates/blitz_collision/src/三角形網/hierarchy.rs:34	ノードを読む	ノード
+calc	crates/blitz_collision/src/三角形網/mesh.rs:55	三角形の幾何を読む	calc三角形の幾何 / 三角形の幾何
+calc	crates/blitz_collision/src/三角形網/mesh.rs:62	面の向きを備えた三角形を読む	calc面の向きを備えた三角形 / 面の向きを備えた三角形
+from	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:37	三角形ごとの境界から始める	from三角形ごとの境界
+try_	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:46	try_木を組み上げる	try_into境界の木 / try_into木
+名詞	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:52	三角形の境界を読む	三角形の境界
+from	crates/blitz_collision/src/三角形網/木の走査のスタックdef.rs:24	根だけを積んだ状態から始める	from根の位置 / from根
+set	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査def.rs:53	覆いを縮める	set覆い / set切り詰めた覆い
+try_	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査def.rs:58	try_次の三角形の番号を取り出す	try_take次の三角形の番号 / try_次の三角形の番号
+calc	crates/blitz_collision/src/capsule/sweep_dispatch.rs:16	候補の方程式を組む	calc候補の方程式 / calc候補の2次方程式
+iter	crates/blitz_collision/src/capsule/静止したカプセルとの接触の特徴の候補def.rs:33	並べる	iter候補 / iter全候補
+try_calc	crates/blitz_collision/src/capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs:63	try_接触を組む	try_calc接触 / try_calc静止したカプセルへの接触
+名詞	crates/blitz_collision/src/continuous/error.rs:27	静止させたカプセルへの掃引が失敗した	静止カプセルへの掃引Error / 静止カプセルへの掃引失敗
+名詞	crates/blitz_collision/src/continuous/error.rs:30	静止させた直方体への掃引が失敗した	静止直方体への掃引Error / 静止直方体への掃引失敗
+try_calc	crates/blitz_collision/src/continuous/reduction.rs:61	try_静止させた側で得た点を接触の時刻の位置へ戻す	try_calc接触時刻の位置 / try_calc接触時の位置
+iter	crates/blitz_collision/src/solver/quadratic.rs:38	根を小さい順に並べる	iter昇順の根 / iter小さい順の根
+from	crates/blitz_collision/src/solver/ratio.rs:38	根を端へ寄せて受理する	from端へ寄せた根 / fromクランプ根
+名詞	crates/blitz_collision/src/solver/smallest.rs:35	覚えている候補を見る	最小候補 / 現在の最小候補
+into	crates/blitz_collision/src/solver/smallest.rs:39	覚えている候補を取り出す	into最小候補 / take最小候補
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:17	平面と球の隔たりから組む	from平面と球の隔たり
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:22	点と球の隔たりから組む	from点と球の隔たり
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:29	直線と球の隔たりから組む	from直線と球の隔たり
+名詞	crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs:30	線分と平面の関わりを判ずる	線分と平面の位置関係を判定する / 線分と平面の交差状態を判定する
