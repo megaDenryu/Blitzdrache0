@@ -21,7 +21,7 @@ impl 候補を引く器 {
 
     /// 次の0以上1未満の値を引き、通し番号を1つ進める。
     pub(super) fn calc次の値(&mut self) -> f32 {
-        let 値 = self.種.to混合の生成器().calc0以上1未満の値(self.通し番号, self.用途.番号());
+        let 値 = self.種.to混合の生成器().calc0以上1未満の小数(self.通し番号, self.用途.番号());
         self.通し番号 += 1;
         値
     }
