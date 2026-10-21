@@ -828,3 +828,17 @@ to	crates/blitz_render/src/xpbdソルバーの計測/material.rs:80	to_usizeの�
 calc	crates/blitz_render/src/パス時間の分布.rs:53	足し合わせる	calc合算 / add / calc合計
 名詞	crates/blitz_render/src/gpuメモリ統計/usage.rs:11	GPUメモリ用途	GPUメモリ用途Kind
 名詞	crates/blitz_render/src/gpuメモリ統計.rs:5	usage	用途def / 用途
+calc	crates/blitz_render/src/cascade.rs:49	距離区分を選ぶ	calc距離区分のブレンド / 距離区分のブレンドを判定する
+as	crates/blitz_render/src/draw_bundle_id.rs:30	番号を返す	番号 / as_u64
+名詞	crates/blitz_render/src/error.rs:34	重ね描きの失敗	重ね描きerror / 重ね描きError
+名詞	crates/blitz_render/src/pbr_material.rs:12	マテリアル素材Error	マテリアル素材の生成Error
+名詞	crates/blitz_render/src/ui頂点.rs:9	位置px	位置pixel / 画素位置
+名詞	crates/blitz_render/src/シェーダーの組.rs:15	シェーダーError	シェーダーの組の生成Error / シェーダー検証Error
+名詞	crates/blitz_render/src/フレーム描画入力def.rs:147	メインでないウインドウを返す	メインでないウインドウ
+with	crates/blitz_render/src/フレーム構成def.rs:81	処理位置を足した値	with足した処理位置 / with追加処理位置
+find	crates/blitz_render/src/地形の詳細段.rs:12	段を参照する	find詳細段 / find描画束の詳細段
+calc	crates/blitz_render/src/局所可視性補正.rs:126	ビュー空間法線を再構成する	calcビュー空間法線
+try_	crates/blitz_render/src/布素材def.rs:82	try_本数を読む	try_parse本数 / try_calc本数
+try_	crates/blitz_render/src/布素材def.rs:83	try_内容を確かめて本数を読む	try_check内容とparse本数 / try_検査して本数を計算する
+名詞	crates/blitz_render/src/描画シーン素材def.rs:6	頂点を書き換える描画対象の宣言の定義.rs	頂点を書き換える描画対象の宣言def.rs
+calc	crates/blitz_render/src/提示の方式def.rs:22	toメインでないウインドウの方式	メインでないウインドウの提示の方式 / calcメインでないウインドウの方式
