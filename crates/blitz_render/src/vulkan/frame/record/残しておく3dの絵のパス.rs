@@ -59,7 +59,14 @@ pub(super) fn 残しておく3dの絵へ写すパスを宣言する<'a>(写す�
             // 写す先の2枚は描き先の長方形と同じ寸法で確保してあり、中間画像の深度もその寸法で確保してある(`中間画像を合わせた矩形`)。
             unsafe {
                 let device = 積み先.論理デバイス();
-                device.cmd_copy_image(積み先.コマンドバッファ(), 取り出す(提示画像), vk::ImageLayout::TRANSFER_SRC_OPTIMAL, 取り出す(写す先.色), vk::ImageLayout::TRANSFER_DST_OPTIMAL, &色の領域);
+                device.cmd_copy_image(
+                    積み先.コマンドバッファ(),
+                    取り出す(提示画像),
+                    vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+                    取り出す(写す先.色),
+                    vk::ImageLayout::TRANSFER_DST_OPTIMAL,
+                    &色の領域,
+                );
                 device.cmd_copy_image(
                     積み先.コマンドバッファ(),
                     取り出す(深度),
