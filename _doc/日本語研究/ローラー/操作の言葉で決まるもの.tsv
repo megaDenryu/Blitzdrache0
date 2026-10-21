@@ -842,3 +842,22 @@ try_	crates/blitz_render/src/布素材def.rs:82	try_本数を読む	try_parse本
 try_	crates/blitz_render/src/布素材def.rs:83	try_内容を確かめて本数を読む	try_check内容とparse本数 / try_検査して本数を計算する
 名詞	crates/blitz_render/src/描画シーン素材def.rs:6	頂点を書き換える描画対象の宣言の定義.rs	頂点を書き換える描画対象の宣言def.rs
 calc	crates/blitz_render/src/提示の方式def.rs:22	toメインでないウインドウの方式	メインでないウインドウの提示の方式 / calcメインでないウインドウの方式
+from	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/create.rs:26	描画シーン素材から集める	from描画シーン素材
+from	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/create.rs:47	段と個体から求める	from段と個体 / calc境界球
+mut	crates/blitz_render/src/renderer/描画束置き場def.rs:60	シーン描画資源を可変で貸す	シーン描画資源_mut / シーン描画資源mut
+try_calc	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画発行受け皿/点光源の影の発行.rs:47	try_灯ごとの位置を計算する	try_calc灯ごとの位置
+calc	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/描画対象の境界球def/combine.rs:19	個体の球をまとめる	calc個体の球をまとめた球 / calc全体の球
+check	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/共有の単一の列.rs:16	try_書き込み要求を受理する	check書き込み要求
+try_	crates/blitz_render/src/renderer/描画束置き場def/作業領域の充填.rs:38	try_フレームに1回の書き込みを済ませる	try_フレームに1回書き込む / try_フレームに1回の書き込みを行う
+set	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/チャンク描画資源def/重みの画像を書き換える資源def/重みの控えと写した版def.rs:57	世代の画像へ写したことを書き留める	set写した世代 / update写した世代
+set	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def.rs:50	スロットへ写したことを記す	setスロットへ写した版 / updateスロットへ写した版
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/チャンク描画資源def.rs:6	重みの画像を書き換える資源の定義	重みの画像を書き換える資源def
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def.rs:16	毎フレーム書き換える段別ジオメトリの定義	毎フレーム書き換える段別ジオメトリdef
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def.rs:16	書き換える頂点の最新の内容の定義	書き換える頂点の最新の内容def
+find	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/スロットの束縛.rs:15	材質スロット番号から大域材質idを参照する	find大域材質id / 大域材質id
+try_from	crates/blitz_render/src/renderer/描画束置き場def/描画対象に付けたスキンと布def/描画シーン素材からの作成.rs:28	try_描画シーン素材から作る	try_from描画シーン素材
+on	crates/blitz_render/src/renderer/presentation.rs:123	on提示した	on提示 / on提示完了
+try_	crates/blitz_render/src/renderer/uiテクスチャ.rs:23	try_set_uiテクスチャの一部	try_書き換えるuiテクスチャの一部 / try_uiテクスチャの一部を書き換える
+update	crates/blitz_render/src/renderer/ウインドウの描画先の表def.rs:95	update提示した後	update提示後
+from	crates/blitz_render/src/renderer/描画先構成def.rs:23	決める	fromフレーム構成と提示画像の形式 / 判定する
+set	crates/blitz_render/src/renderer/視点ごとの描画資源def.rs:108	set結んだビュー	setビュー / setスロット結びビュー
