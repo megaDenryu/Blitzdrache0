@@ -1,28 +1,10 @@
 番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
 9	コメント	親添字{親添字}がトポロジカル順に違反した	親添字{親添字}がトポロジカル順になっていない		crates/blitz_engine/src/asset/実行時形式/error.rs:62	対案1
-10	識別子	世界の由来が不正	世界の由来不正	crates/blitz_engine/src/asset/実行時形式/error.rs:83	crates/blitz_engine/src/asset/実行時形式/error.rs:83	対案0
-11	識別子	キーフレームの値が不正	キーフレーム値不正	crates/blitz_engine/src/asset/実行時形式/error.rs:91	crates/blitz_engine/src/asset/実行時形式/error.rs:91	対案0
 17	コメント	番号との相互の写しを1箇所で持つことである。	番号との相互の対応を1箇所で持つことである。		crates/blitz_engine/src/asset/実行時形式/アセット形式版def.rs:2	対案0
 18	コメント	静的物理形状の節	静的物理形状のセクション		crates/blitz_engine/src/asset/実行時形式/アセット形式版def.rs:25	対案0
 20	コメント	番号との相互の写しを1箇所で持つことである。	番号との相互の対応を1箇所で持つことである。		crates/blitz_engine/src/asset/実行時形式/実行時アセットの種別.rs:2	対案0
-22	識別子	地表の層の重ね合わせに重みテクスチャが無い	地表の層の重ね合わせの重みテクスチャなし	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs:26	crates/blitz_engine/src/asset/実行時形式/材質割当の確認errordef.rs:26	対案0
 24	識別子	一辺不正	一辺の長さ不正	crates/blitz_engine/src/asset/実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs:8	crates/blitz_engine/src/asset/実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs:8	対案0
-40	識別子	タイルにベースカラーが無い	タイルのベースカラーなし	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:22	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:22	対案1
-41	識別子	材質名が文字列として読めない	材質名のUTF8不正	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:24	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:24	対案1
 44	識別子	材質名の一文字の最小長	材質名の最小バイト長	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:15	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:15	対案1
 48	識別子	安定id順に並べる	安定id順に整列する	crates/blitz_engine/src/asset/実行時形式/catalog/bytes.rs:39	crates/blitz_engine/src/asset/実行時形式/catalog/bytes.rs:39	対案0
 50	コメント	写しがそのまま正しい値になる。	そのままコピーした値が正しい値になる。		crates/blitz_engine/src/asset/実行時形式/catalog/v2.rs:23	対案1
 53	コメント	実行時アセット一式	実行時アセット		crates/blitz_engine/src/asset/実行時形式のファイルdef/実行時アセットの公開完了印def.rs:1	対案0
-56	識別子	タイル倍率が正の有限値でない	タイル倍率不正	crates/blitz_engine/src/asset/マテリアルデータdef/地表の層の重ね合わせデータdef/error.rs:11	crates/blitz_engine/src/asset/マテリアルデータdef/地表の層の重ね合わせデータdef/error.rs:11	対案0
-67	識別子	回転を正規化できない	回転正規化不能	crates/blitz_engine/src/asset/instance/error.rs:17	crates/blitz_engine/src/asset/instance/error.rs:17	対案0
-68	識別子	原型段にスキン頂点属性がある	原型段のスキン頂点属性あり	crates/blitz_engine/src/asset/instance/error.rs:27	crates/blitz_engine/src/asset/instance/error.rs:27	対案0
-69	識別子	境界球が原型を覆わない	境界球の原型未被覆	crates/blitz_engine/src/asset/instance/error.rs:33	crates/blitz_engine/src/asset/instance/error.rs:33	対案0
-70	識別子	包囲領域が個体を覆わない	包囲領域の個体未被覆	crates/blitz_engine/src/asset/instance/error.rs:35	crates/blitz_engine/src/asset/instance/error.rs:35	対案0
-73	識別子	縮小段の寸法が零	縮小段の寸法零	crates/blitz_engine/src/asset/テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs:10	crates/blitz_engine/src/asset/テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs:10	対案0
-74	識別子	格納バイト数が64ビットで表せない	格納バイト数表現不能	crates/blitz_engine/src/asset/テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs:12	crates/blitz_engine/src/asset/テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs:12	対案0
-83	識別子	縮小段が1本も無い	縮小段なし	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:13	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:13	対案0
-85	識別子	縮小段数が上限を超える	縮小段数上限超過	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:17	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:17	対案1
-86	識別子	縮小段数が32ビットで表せない	縮小段数表現不能	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:21	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:21	対案0
-87	識別子	縮小段のバイト数が64ビットで表せない	縮小段バイト数表現不能	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:23	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:23	対案0
-88	識別子	宣言長と実長が一致しない	宣言長と実長不一致	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:27	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:27	対案0
-89	識別子	寸法が0である	寸法零	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:29	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:29	対案0
