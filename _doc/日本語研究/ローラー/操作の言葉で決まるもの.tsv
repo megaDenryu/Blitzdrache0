@@ -470,3 +470,19 @@ try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/t
 check	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/メッシュプリミティブの書き込み.rs:27	check旧版が表せるか	check旧版での表現可能性 / check旧版が表せる形式
 try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/材質の種別.rs:21	版5までの材質1件を書く	try_版5までの材質1件を書く
 try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/静的物理形状の書き込み.rs:16	版6までの静的物理形状を書く	try_版6までの静的物理形状を書く
+名詞	crates/blitz_engine/src/streaming/退避優位計数def.rs:27	優位を進める	優位フレーム数を進めて発火すべきか / 計数を進めて閾値に達したか
+into	crates/blitz_engine/src/streaming/loader/result.rs:36	try_結果	into成果 / into結果
+try_calc	crates/blitz_engine/src/streaming/チャンク台帳def/eviction.rs:39	try_目標使用量	try_calc目標使用量
+try_	crates/blitz_engine/src/streaming/実行時チャンク目録のファイルdef.rs:17	try_読み込む	try_read目録 / try_readチャンク目録
+名詞	crates/blitz_engine/src/streaming/実行時チャンク目録の読み込みerrordef.rs:7	実行時チャンク目録の読み込みError	実行時チャンク目録のreadError
+try_	crates/blitz_engine/src/streaming/coordinator.rs:89	try_一フレーム進める	try_update進行 / try_update調停
+名詞	crates/blitz_engine/src/streaming/チャンク台帳def/update.rs:22	apply不要	解除待ちへ進める / 不要チャンクを解除する
+find	crates/blitz_engine/src/streaming/チャンク台帳def.rs:41	状態を参照する	状態 / find状態
+find	crates/blitz_engine/src/streaming/チャンク台帳def.rs:46	メモリ量を参照する	メモリ量 / findメモリ量
+find	crates/blitz_engine/src/streaming/チャンク目録def.rs:37	アセットを参照する	アセット / findアセット
+名詞	crates/blitz_engine/src/streaming/退避結果def.rs:22	退避後も超過	退避後も超過か
+calc	crates/blitz_engine/src/streaming/ストリーミングメモリ量def.rs:14	加算する	calc加算 / calc合計
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:38	ディスク読込を足す	withディスク読込
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:46	gpu転送を足す	with_gpu転送
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:54	gpu解除を足す	with_gpu解除
+名詞	crates/blitz_engine/src/streaming/チャンク集合差分def.rs:28	解除要求を足す	解除要求を追加する / 解除要求を加算する

@@ -1,0 +1,13 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+17	コメント	その`退避一覧`は上限超過を解く分を中心から遠い順に置き、	その`退避一覧`は上限超過を解消する分を中心から遠い順に置き、		crates/blitz_engine/src/streaming/ストリーミング予算結果def.rs:3	対案0
+18	コメント	// 上限超過を解く分を先に計画し、収容余地の分はその結果が残す集合へ適用する。	// 上限超過を解消する分を先に計画し、収容余地の分はその結果が残す集合へ適用する。		crates/blitz_engine/src/streaming/coordinator/使いすぎの追い出し.rs:26	対案0
+22	識別子	使用量オーバーフロー	使用量超過	crates/blitz_engine/src/streaming/チャンク台帳の更新errordef.rs:16	crates/blitz_engine/src/streaming/チャンク台帳の更新errordef.rs:16	対案0
+36	識別子	チャンク一辺変更	チャンク一辺の変更	crates/blitz_engine/src/streaming/チャンク目録の差し替えerrordef.rs:8	crates/blitz_engine/src/streaming/チャンク目録の差し替えerrordef.rs:8	対案1
+37	識別子	転送完了時に不要化	転送完了時の不要化	crates/blitz_engine/src/streaming/coordinator_error.rs:30	crates/blitz_engine/src/streaming/coordinator_error.rs:30	対案0
+39	コメント	/// コンポジションルートが毎フレームの選択に使う可視ID列の写しを足した量である。	/// コンポジションルートが毎フレームの選択に使う可視ID列のコピーを足した量である。		crates/blitz_engine/src/streaming/メモリの見積.rs:20	対案0
+40	コメント	//! 実行時アセット一式を差し替えるときの調停のリセットを所有する。何を捨てて何を残すかの規則をここが持つ。	//! 実行時アセットを差し替えるときの調停のリセットを所有する。何を捨てて何を残すかの規則をここが持つ。		crates/blitz_engine/src/streaming/coordinator/reset.rs:1	対案0
+41	コメント	/// RAMとVRAMは現時点で同じ合計になるが、ライフサイクルが別で将来のアラインメント要件や圧縮テクスチャで値が分かれるため別々に求める。	/// RAMとVRAMは現時点で同じ合計になるが、寿命が別で将来のアラインメント要件や圧縮テクスチャで値が分かれるため別々に求める。		crates/blitz_engine/src/streaming/メモリの見積.rs:14	対案0
+42	コメント	/// 中心から最も遠い常駐記録を選ぶ。同距離のタイブレークは座標の永続化番号の降順とし、走査順が不定なHashMapからも同じ入力で同じ順を得る。	/// 中心から最も遠い常駐記録を選ぶ。同距離の決着は座標の永続化番号の降順とし、走査順が不定なHashMapからも同じ入力で同じ順を得る。		crates/blitz_engine/src/streaming/チャンク台帳def/追い出す相手の選び方.rs:10	対案0
+43	コメント	//! 注意: 観測はファイル長の代理指標であり、デシリアライズ後のヒープ常駐量へは置き換えない。OW3の検証用地形世界では見積との差が1.0004倍以内であり、大きく乖離するのはテスト専用の盤面世界だけである。	//! 注意: 観測はファイル長の代理指標であり、復元後のヒープ常駐量へは置き換えない。OW3の検証用地形世界では見積との差が1.0004倍以内であり、大きく乖離するのはテスト専用の盤面世界だけである。		crates/blitz_engine/src/streaming/観測済み読込量def.rs:4	対案0
+53	コメント	/// 現在使用量が上限を超えているか。超えている状態で`適用する`を呼ぶと入力状態のエラーになるため、呼出し側はこれで先に分岐する。	/// 現在使用量が上限を超えているか。超えている状態で`try_apply候補一覧`を呼ぶと入力状態のエラーになるため、呼出し側はこれで先に分岐する。		crates/blitz_engine/src/streaming/ストリーミング予算def.rs:34	対案0
+54	コメント	実破棄の報告が状態遷移不正になる。	実破棄の報告が不正な状態遷移になる。		crates/blitz_engine/src/streaming/チャンク台帳def.rs:3	対案0
