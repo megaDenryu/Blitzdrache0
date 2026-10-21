@@ -4,7 +4,7 @@
 
 use blitz_math::メートル;
 
-use crate::{個体詳細段状態, 個体詳細段, 個体詳細段選択設定};
+use crate::{個体詳細段, 個体詳細段状態, 個体詳細段選択設定};
 
 pub(crate) const 基準距離: f32 = 50.0;
 pub(crate) const ヒステリシス幅: f32 = 5.0;
