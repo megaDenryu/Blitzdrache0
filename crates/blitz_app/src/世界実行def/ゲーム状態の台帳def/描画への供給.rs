@@ -41,7 +41,7 @@ impl ゲーム状態の台帳 {
         std::mem::take(&mut self.指定一覧)
     }
 
-    pub(in crate::世界実行def) fn 指定一覧を戻す(&mut self, 受け皿: Vec<動く個体の大域の位置と向きの指定>) {
-        self.指定一覧 = 受け皿;
+    pub(in crate::世界実行def) fn 指定一覧を戻す(&mut self, 指定一覧: Vec<動く個体の大域の位置と向きの指定>) {
+        self.指定一覧 = 指定一覧;
     }
 }

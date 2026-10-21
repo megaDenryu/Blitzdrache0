@@ -4,13 +4,13 @@
 /// 1刻み進めた結果、イベントループを閉じるべきかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 刻み結果 {
-    続ける,
-    終了する,
+    継続,
+    終了,
 }
 
 impl 刻み結果 {
-    /// 物理の後の処理が、この刻みまでに終了が決まったかから組む。
+    /// 物理の後の処理が、この刻みまでに終了が決まったかどうかから組み立てる。
     pub(in crate::世界実行def) fn from終了が決まったか(終了が決まったか: bool) -> Self {
-        if 終了が決まったか { Self::終了する } else { Self::続ける }
+        if 終了が決まったか { Self::終了 } else { Self::継続 }
     }
 }
