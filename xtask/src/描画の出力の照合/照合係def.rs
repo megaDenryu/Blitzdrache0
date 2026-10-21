@@ -30,7 +30,7 @@ impl 描画の出力の照合係 {
     }
 
     // 入口ごとに2回走らせ、2回で一致した出力を基準の表へ書く。違反が1件でもあれば表を書かない。
-    pub(super) fn try_基準の表を書き出す(&self, ラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
+    pub(super) fn try_write基準の表(&self, ラベル: &基準のラベル) -> Result<String, 描画の出力の照合Error> {
         let mut 入口ごとの出力 = BTreeMap::new();
         let mut 違反の件数 = 0;
         for 入口 in 検収の入口::全部 {

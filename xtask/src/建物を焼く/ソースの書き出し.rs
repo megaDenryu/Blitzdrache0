@@ -10,7 +10,7 @@ use blitz_file::絶対ディレクトリパス;
 
 const ビン名: &str = "bake_one_building";
 
-pub(super) fn try_編集サーバーのビンで書き出す(リポジトリルート: &絶対ディレクトリパス, 建物定義の識別子: &str, 引数一覧: &[String]) -> Result<(), String> {
+pub(super) fn try_write一棟検証の世界ソース(リポジトリルート: &絶対ディレクトリパス, 建物定義の識別子: &str, 引数一覧: &[String]) -> Result<(), String> {
     let 終了状態 = Command::new("cargo")
         .args(["run", "-p", "editor_server", "--bin", ビン名, "--"])
         .arg(建物定義の識別子)

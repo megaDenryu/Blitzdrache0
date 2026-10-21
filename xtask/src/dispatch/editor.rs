@@ -13,9 +13,9 @@ use crate::建物を焼く;
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
         "editor" => Some(to終了コード(editor::try_エディターサーバーを起動する(引数一覧))),
-        "building-outline-catalog" => Some(to終了コード(建物外形カタログ::try_建物外形カタログを書き出す(引数一覧))),
+        "building-outline-catalog" => Some(to終了コード(建物外形カタログ::try_write建物外形カタログ(引数一覧))),
         "bake-building" => Some(建物を焼く::建物1棟を焼いて起動する(引数一覧)),
-        "contract-export" => Some(to終了コード(契約の書き出し::try_型契約を書き出す())),
+        "contract-export" => Some(to終了コード(契約の書き出し::try_write型契約())),
         "installer" => Some(to終了コード(インストーラーの組み立ての材料::check揃っていること().and_then(|材料| 材料.try_インストーラーを組み立てる()))),
         "editor-smoke" => Some(エディターの画面の自動テスト::checkエディターの画面()),
         "editor-four-views-gpu-time" => Some(エディターのシーンビュー4つのgpu時間の計測::エディターのシーンビュー4つのgpu時間を計測する(引数一覧)),

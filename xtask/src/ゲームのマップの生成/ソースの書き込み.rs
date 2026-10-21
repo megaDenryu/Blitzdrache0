@@ -8,11 +8,11 @@ use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, �
 
 use crate::アセット生成器::{アセット生成器の起動, 生成の指定, 生成器の起動Error};
 
-pub fn try_既定のソースルートへ書き出す(種: マップ生成の乱数の種) -> Result<String, 生成器の起動Error> {
+pub fn try_write既定のソースルートの場所巡りの世界(種: マップ生成の乱数の種) -> Result<String, 生成器の起動Error> {
     try_書き出させる(種, None, None)
 }
 
-pub fn try_ソースルートと広がりを指定して書き出す(種: マップ生成の乱数の種, ソースルート: &ソースルート, 広がり: 世界の広がり) -> Result<String, 生成器の起動Error> {
+pub fn try_write指定したソースルートと広がりの場所巡りの世界(種: マップ生成の乱数の種, ソースルート: &ソースルート, 広がり: 世界の広がり) -> Result<String, 生成器の起動Error> {
     try_書き出させる(種, Some(ソースルート), Some(広がり))
 }
 

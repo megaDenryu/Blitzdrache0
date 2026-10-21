@@ -14,9 +14,9 @@ pub trait ソースアセットの生成器を起こす係 {
     /// 生成器を組み立てさせ、組み上がった実行ファイルの中身を1つの値へ畳んで返す。生成の新しさの判定がこれを材料にする。
     fn try_生成器を組み立てて実行ファイルの内容ハッシュを求める(&self) -> Result<内容ハッシュ, 生成物のソースアセットの取り揃えError>;
 
-    fn try_検証用の世界一式を書き出す(&self, 理由: &str) -> Result<(), 生成器の起動Error>;
+    fn try_write検証用の世界一式(&self, 理由: &str) -> Result<(), 生成器の起動Error>;
 
-    fn try_場所巡りの世界を種から書き出す(&self, 種: マップ生成の乱数の種, 理由: &str) -> Result<(), 生成器の起動Error>;
+    fn try_write種からの場所巡りの世界(&self, 種: マップ生成の乱数の種, 理由: &str) -> Result<(), 生成器の起動Error>;
 }
 
 /// 生成器のexampleをcargoから起こす、実物の起こし方。
@@ -28,12 +28,12 @@ impl ソースアセットの生成器を起こす係 for 生成器の実行例�
         内容ハッシュ::try_fromファイルの中身(実行ファイル.外部の道具へ渡すパス()).map_err(生成物のソースアセットの取り揃えError::生成器の実行ファイルの中身を読めなかった)
     }
 
-    fn try_検証用の世界一式を書き出す(&self, 理由: &str) -> Result<(), 生成器の起動Error> {
+    fn try_write検証用の世界一式(&self, 理由: &str) -> Result<(), 生成器の起動Error> {
         println!("[xtask] {理由}ため、検証用の世界一式を生成する");
         try_起こす(None)
     }
 
-    fn try_場所巡りの世界を種から書き出す(&self, 種: マップ生成の乱数の種, 理由: &str) -> Result<(), 生成器の起動Error> {
+    fn try_write種からの場所巡りの世界(&self, 種: マップ生成の乱数の種, 理由: &str) -> Result<(), 生成器の起動Error> {
         println!("[xtask] {理由}ため、場所巡りの世界を種{}から生成する", 種.値());
         try_起こす(Some(種))
     }

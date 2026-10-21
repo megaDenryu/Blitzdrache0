@@ -17,7 +17,7 @@ const 各行の説明: &str = "\
 # phase <散乱角余弦> <レイリー> <ミー>                     位相関数の値
 ";
 
-pub(super) fn try_書き出す(本文: &str, リビジョン: &実測リビジョン) -> Result<String, 大気の期待値の焼き出しError> {
+pub(super) fn try_write大気の期待値(本文: &str, リビジョン: &実測リビジョン) -> Result<String, 大気の期待値の焼き出しError> {
     let 行数 = 本文.lines().filter(|行| !行.trim().is_empty()).count();
     if 行数 == 0 {
         return Err(大気の期待値の焼き出しError::焼き出しが1行も出さなかった);

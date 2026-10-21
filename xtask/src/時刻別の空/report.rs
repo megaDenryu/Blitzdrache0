@@ -21,7 +21,7 @@ pub(super) fn print時刻別の領域実測の表(名前一覧: &[&str], 実測�
     }
 }
 
-pub(super) fn try_絵を書き出す(出力先: &絶対ディレクトリパス) -> Result<String, 検収Error> {
+pub(super) fn try_write目視用の絵(出力先: &絶対ディレクトリパス) -> Result<String, 検収Error> {
     let ファイル名一覧 = moment::代表時刻一覧.iter().map(|時刻| 時刻.ファイル名).chain([moment::太陽円盤のファイル名, moment::太陽円盤対照のファイル名]);
     let mut 置き場 = Vec::new();
     for ファイル名 in ファイル名一覧 {
