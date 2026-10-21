@@ -486,3 +486,54 @@ with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:38	�
 with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:46	gpu転送を足す	with_gpu転送
 with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:54	gpu解除を足す	with_gpu解除
 名詞	crates/blitz_engine/src/streaming/チャンク集合差分def.rs:28	解除要求を足す	解除要求を追加する / 解除要求を加算する
+try_	crates/blitz_engine/src/asset/実行時形式/header.rs:6	try_実行時アセットを格納する	try_write実行時アセット / try_実行時アセットをシリアライズする
+parse	crates/blitz_engine/src/asset/実行時形式/header.rs:36	u32を読む	parse_u32
+parse	crates/blitz_engine/src/asset/実行時形式/header.rs:40	u64を読む	parse_u64
+名詞	crates/blitz_engine/src/asset/実行時形式/error.rs:3	アセットの実行時形式の読み書きError	アセットの実行時形式Error / アセット実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/catalog.rs:19	try_カタログを実行時形式へ格納する	try_writeカタログ / try_カタログを実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/catalog.rs:24	try_実行時形式からカタログを読む	try_parseカタログ / try_parseカタログ実行時形式
+try_	crates/blitz_engine/src/asset/実行時形式/scene.rs:37	try_シーンを実行時形式へ格納する	try_writeシーン / try_シーンを実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/scene.rs:41	try_実行時形式からシーンを読む	try_parseシーン / try_parseシーン実行時形式
+try_from	crates/blitz_engine/src/asset/実行時形式/アセット形式版def.rs:41	try_番号から読む	try_from番号 / try_from_u32
+try_from	crates/blitz_engine/src/asset/実行時形式/実行時アセットの種別.rs:30	try_番号から読む	try_from番号 / try_from_u32
+名詞	crates/blitz_engine/src/asset/実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs:4	チャンク目録の実行時形式の読み書きError	チャンク目録の実行時形式Error / チャンク目録実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs:11	try_チャンク目録を実行時形式へ格納する	try_writeチャンク目録 / try_チャンク目録を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs:16	try_実行時形式からチャンク目録を読む	try_parseチャンク目録
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/read.rs:13	try_チャンク目録内容を読む	try_parseチャンク目録内容
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:7	try_チャンク目録内容を書く	try_writeチャンク目録内容
+to	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:13	番号を返す	番号 / to_u64
+as	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:14	文字列を返す	文字列 / as文字列
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:11	高さ場の実行時形式の読み書きError	高さ場の実行時形式Error / 高さ場実行時形式のparseError
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:13	共通形式の失敗	共通ヘッダー不正 / 共通形式Error
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:15	高さ場の内容の失敗	高さ場生成Error / 高さ場内容不正
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1.rs:13	try_高さ場を実行時形式へ格納する	try_write高さ場 / try_高さ場を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1.rs:18	try_実行時形式から高さ場を読む	try_parse高さ場
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1/read.rs:14	try_高さ場内容を読む	try_parse高さ場内容
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1/write.rs:8	try_高さ場内容を書く	try_write高さ場内容
+名詞	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:12	地表層テクスチャ集の実行時形式の読み書きError	地表層テクスチャ集の実行時形式Error / 地表層テクスチャ集実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1.rs:14	try_地表層テクスチャ集を実行時形式へ格納する	try_write地表層テクスチャ集 / try_地表層テクスチャ集を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1.rs:19	try_実行時形式から地表層テクスチャ集を読む	try_parse地表層テクスチャ集
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:17	try_地表層テクスチャ集内容を読む	try_parse地表層テクスチャ集内容
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:33	try_タイルを1件読む	try_parseタイル
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/write.rs:11	try_地表層テクスチャ集内容を書く	try_write地表層テクスチャ集内容
+iter	crates/blitz_engine/src/asset/実行時形式/catalog/bytes.rs:40	全項目を走査する	iter全項目
+write	crates/blitz_engine/src/asset/実行時形式/catalog/v4.rs:56	由来を書く	write世界の由来
+try_	crates/blitz_engine/src/asset/実行時形式/catalog/v4.rs:71	try_由来を読む	try_parse世界の由来
+名詞	crates/blitz_engine/src/asset/実行時形式のファイルdef/実行時形式のファイルの読み取りerrordef.rs:10	実行時形式のファイルの読み取りError	実行時形式のファイルのreadError
+try_from	crates/blitz_engine/src/asset/pbr_material_data/features.rs:45	try_生値から復元する	try_from生値 / try_from_u32
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:61	ベースカラーテクスチャ有	ベースカラーテクスチャを持つか / ベースカラーテクスチャがあるか
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:65	金属粗さテクスチャ有	金属粗さテクスチャを持つか / 金属粗さテクスチャがあるか
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:69	法線テクスチャ有	法線テクスチャを持つか / 法線テクスチャがあるか
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/format.rs:36	数える単位1つのバイト数を返す	単位バイト数 / 1単位のバイト数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:26	横のブロック数を返す	横のブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:30	縦のブロック数を返す	縦のブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:35	総ブロック数を返す	総ブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:33	幅を返す	幅
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:37	高さを返す	高さ
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:41	格納形式を返す	格納形式
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:45	段ごとのバイト列を返す	段ごとのバイト列
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:51	rgba8の原寸の画素列を返す	rgba8の原寸の画素列
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:31	幅を返す	幅
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:35	高さを返す	高さ
+calc	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:41	縮小段番号が指す寸法	calc縮小段の寸法 / 段の寸法
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:49	縮小段数の上限を返す	縮小段数の上限
