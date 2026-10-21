@@ -31,10 +31,10 @@ pub(super) fn 曲げ拘束一覧を作る(一辺粒子数: usize) -> Vec<曲げ�
 impl 曲げ拘束 {
     fn from格子の4つの位置(一辺粒子数: usize, (行a, 列a): (usize, usize), (行b, 列b): (usize, usize), (行c, 列c): (usize, usize), (行d, 列d): (usize, usize)) -> Self {
         Self {
-            辺a添字: u32へ(calc線形添字(一辺粒子数, 行a, 列a)),
-            辺b添字: u32へ(calc線形添字(一辺粒子数, 行b, 列b)),
-            翼c添字: u32へ(calc線形添字(一辺粒子数, 行c, 列c)),
-            翼d添字: u32へ(calc線形添字(一辺粒子数, 行d, 列d)),
+            共有辺の第1の点の添字: u32へ(calc線形添字(一辺粒子数, 行a, 列a)),
+            共有辺の第2の点の添字: u32へ(calc線形添字(一辺粒子数, 行b, 列b)),
+            翼の第1の点の添字: u32へ(calc線形添字(一辺粒子数, 行c, 列c)),
+            翼の第2の点の添字: u32へ(calc線形添字(一辺粒子数, 行d, 列d)),
         }
     }
 }

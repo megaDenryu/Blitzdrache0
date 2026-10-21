@@ -4,8 +4,8 @@
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 曲げ拘束 {
-    pub 辺a添字: u32,
-    pub 辺b添字: u32,
-    pub 翼c添字: u32,
-    pub 翼d添字: u32,
+    pub 共有辺の第1の点の添字: u32,
+    pub 共有辺の第2の点の添字: u32,
+    pub 翼の第1の点の添字: u32,
+    pub 翼の第2の点の添字: u32,
 }
