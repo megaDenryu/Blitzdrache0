@@ -1125,3 +1125,31 @@ calc	crates/blitz_app/src/reports/遠方環境の消費の照合/projection.rs:6
 calc	crates/blitz_app/src/reports/遠方環境の消費の照合/期待の色.rs:56	反射させる	calc反射方向
 calc	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:37	段を混ぜる	calc段の補間色 / calc段間の補間色
 to	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:60	添字を実数へ直す	to_f64 / 添字to_f64
+名詞	crates/blitz_app/src/世界実行def/contract.rs:7	世界の形を尋ねる口の実装エラー	世界の形を尋ねる口の実装Error
+to	crates/blitz_app/src/世界実行def/contract/カメラの入力.rs:17	to遮蔽の判定の状態遷移パラメータ	to遮蔽の判定Parameter
+名詞	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef.rs:9	移動と到達判定の有無kinddef	移動と到達判定の有無def
+to	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef.rs:63	to胴体の移動の状態遷移parameter	to胴体の移動の状態遷移Parameter
+to	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/ゲームの規則の実装.rs:61	足元の地面の高さへ写す	to足元の地面の高さ / 足元の地面の高さへ変換する
+calc	crates/blitz_app/src/世界実行def/game/操作の台本.rs:37	calc刻みの番号から操作入力	calc刻みの操作入力 / calc操作入力
+calc	crates/blitz_app/src/世界実行def/game/読込時の向き.rs:23	世界での向きを読込時からの回転角へ写す	calc読込時からの回転角 / 世界での向きを読込時からの回転角へ変換する
+to	crates/blitz_app/src/世界実行def/ゲームの規則def/ゲームへの刻み入力def.rs:37	to適用の方式を通した操作の意図	toゲームの操作意図 / calc適用の方式を通した操作の意図
+try_	crates/blitz_app/src/世界実行def/ゲームの規則def/ゲームへの刻み入力def.rs:47	try_世界の形を尋ねる口を組む	try_世界の形への問い合わせを作る / try_to世界の形を尋ねる口
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:55	跳ばしたプレイヤーを前後とも書き込む	set再配置したプレイヤーの前と現在 / set瞬間移動したプレイヤーの前と現在
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:67	跳ばした大域の位置と向きを前後とも書き込む	set再配置した大域の位置と向きの前と現在 / set瞬間移動した大域の位置と向きの前と現在
+mut	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:73	確定値を借りる	確定値mut
+from	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/前と現在の確定値def.rs:18	どちらも同じ値で始める	from初期確定値 / from同じ確定値
+take	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:40	指定一覧を預ける	take指定一覧 / take指定list
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:44	指定一覧を戻す	set指定一覧
+try_from	crates/blitz_app/src/世界実行def/世界の形のポート.rs:38	try_組む	try_from高さ場の読み口と出どころ
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:12	try_地表の問い合わせ結果を写す	try_to掃引の答え
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:27	try_世界の形の答えを写す	try_to掃引の答え
+to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:36	完全性を写す	to掃引の完全性
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:44	try_接触を写す	try_to掃引の接触 / try_from動けた割合と位置と法線
+try_	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:41	try_updateこの描画の世界を描画機会の時間意味で	try_update描画機会の世界 / try_updateフレーム状態
+take	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:52	動く個体の大域の位置と向きの指定一覧を預ける	take動く個体の大域の位置と向きの指定一覧
+set	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:55	動く個体の大域の位置と向きの指定一覧を戻す	set動く個体の大域の位置と向きの指定一覧
+try_	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:61	try_カタログから高さ場を読み込む	try_readカタログの高さ場 / try_read高さ場
+名詞	crates/blitz_app/src/世界実行def/呼ばれた処理def.rs:46	set呼ばれた処理を末尾へ足す	push呼ばれた処理 / 呼ばれた処理を末尾へ追加する
+take	crates/blitz_app/src/世界実行def/呼ばれた処理def.rs:51	呼ばれた処理を取り出して空にする	take呼ばれた処理List / take呼ばれた処理
+to	crates/blitz_app/src/世界実行def/問い合わせ件数の分布def.rs:76	to合計の倍精度	to倍精度 / to_f64
+to	crates/blitz_app/src/世界実行def/地面の高さ.rs:9	足元の地面の高さへ写す	to足元の地面の高さ
