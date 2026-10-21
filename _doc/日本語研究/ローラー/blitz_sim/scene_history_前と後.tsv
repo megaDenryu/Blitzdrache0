@@ -1,0 +1,22 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+1	コメント	この作業は値を運ぶところまでを持つ	この実装は値を運ぶところまでを担当する		crates/blitz_sim/src/contact/history/continuation_record.rs:4	対案1
+4	コメント	エラーの文へ鍵そのものを綴れないためである	エラー文に鍵そのものを含められないためである		crates/blitz_sim/src/contact/history/error.rs:2	対案0
+5	識別子	小さい方の剛体	識別子が小さい方の剛体	crates/blitz_sim/src/contact/history/剛体どうしの接触の鍵def.rs:15	crates/blitz_sim/src/contact/history/剛体どうしの接触の鍵def.rs:15	対案0
+6	識別子	大きい方の剛体	識別子が大きい方の剛体	crates/blitz_sim/src/contact/history/剛体どうしの接触の鍵def.rs:16	crates/blitz_sim/src/contact/history/剛体どうしの接触の鍵def.rs:16	対案0
+10	識別子	受理の倍率零点五倍でも正接零点五零と零点五五を三方向で保持し零点六一で滑走する	受理の倍率0_5倍でも正接0_50と0_55を3方向で保持し0_61で滑走する	crates/blitz_sim/src/contact/scene/slope_tolerance_scale_tests.rs:62	crates/blitz_sim/src/contact/scene/slope_tolerance_scale_tests.rs:62	対案0
+16	識別子	静止摩擦係数の三分の二の坂の箱は三千六百刻みで一ミリメートル以下しか動かない	静止摩擦係数の3分の2の坂の箱は3600刻みで1ミリメートル以下しか動かない	crates/blitz_sim/src/contact/scene/坂tests.rs:50	crates/blitz_sim/src/contact/scene/坂tests.rs:50	対案0
+17	識別子	鉛直軸まわりに回しても正接零点五零と零点五五を保持し正接零点六一で滑走する	鉛直軸まわりに回転させても正接0_50と0_55を保持し正接0_61で滑走する	crates/blitz_sim/src/contact/scene/坂tests.rs:56	crates/blitz_sim/src/contact/scene/坂tests.rs:56	対案0
+18	識別子	鉛直軸まわりの回し	鉛直軸まわりの回転角	crates/blitz_sim/src/contact/scene/坂の幾何.rs:22	crates/blitz_sim/src/contact/scene/坂の幾何.rs:22	対案0
+23	識別子	本番の細分数十六で正接零点五五の箱が三方向とも保持する	本番の細分数16で正接0_55の箱が3方向とも保持する	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs:50	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs:50	対案0
+24	識別子	対照の旧の形では細分数十六で正接零点五五の箱が滑走する	対照の旧方式では細分数16で正接0_55の箱が滑走する	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs:61	crates/blitz_sim/src/contact/scene/坂の細分16tests.rs:61	対案0
+25	コメント	このテストはそれを刺す。	このテストはその現象を検証する。		crates/blitz_sim/src/contact/scene/坂の遠方への平行移動tests.rs:3	対案0
+26	識別子	刻み二倍の平行移動と正接零点五八で行を落としても行を落とさない候補と分類が一致する	刻み2倍の平行移動と正接0_58で行を落としても行を落とさない候補と分類が一致する	crates/blitz_sim/src/contact/scene/坂の遠方への平行移動tests.rs:45	crates/blitz_sim/src/contact/scene/坂の遠方への平行移動tests.rs:45	対案0
+27	コメント	反発の口が与えた法線の衝撃の符号付きの合計	反発の処理が与えた法線の衝撃の符号付きの合計		crates/blitz_sim/src/contact/scene/場面の設定def.rs:44	対案0
+30	識別子	初めの食い込みが残る一細分目でも粘着の候補が滑走へ落ちない	初めの食い込みが残る1細分目でも粘着の候補が滑走へ落ちない	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs:23	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs:23	対案1
+31	識別子	保持中に一点が離れる細分でも粘着の候補が相補条件と円錐を満たす	保持中に1点が離れる細分でも粘着の候補が相補条件と円錐を満たす	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs:42	crates/blitz_sim/src/contact/scene/粘着の候補tests.rs:42	対案0
+32	識別子	立っているか	ビットが1か	crates/blitz_sim/src/contact/scene/粘着の候補test準備.rs:77	crates/blitz_sim/src/contact/scene/粘着の候補test準備.rs:77	対案1
+37	識別子	静置の最も高い隙間を測る	静置の最大の隙間を測る	crates/blitz_sim/src/contact/scene/落下tests.rs:83	crates/blitz_sim/src/contact/scene/落下tests.rs:83	対案0
+38	識別子	最も高い隙間	最大の隙間	crates/blitz_sim/src/contact/scene/落下tests.rs:85	crates/blitz_sim/src/contact/scene/落下tests.rs:85	対案0
+39	識別子	反発係数が高い箱を静置しても三千六百刻みで跳ねない	反発係数が高い箱を静置しても3600刻みで跳ねない	crates/blitz_sim/src/contact/scene/落下tests.rs:94	crates/blitz_sim/src/contact/scene/落下tests.rs:94	対案0
+40	識別子	許容差が二倍になる場面でも保持できる傾きの上限が動かない	許容差が2倍になる場面でも保持できる傾きの上限が動かない	crates/blitz_sim/src/contact/scene/許容差の境界tests.rs:35	crates/blitz_sim/src/contact/scene/許容差の境界tests.rs:35	対案0
+42	識別子	二段の位置では過渡の後の再構成した速さが一万分の一メートル毎秒を超えない	二段の位置では過渡の後の再構成した速さが1万分の1メートル毎秒を超えない	crates/blitz_sim/src/contact/scene/量子化の周期tests.rs:49	crates/blitz_sim/src/contact/scene/量子化の周期tests.rs:49	対案0

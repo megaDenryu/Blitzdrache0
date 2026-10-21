@@ -1,0 +1,153 @@
+型	場所	今の名前	Gemini の対案
+名詞	crates/blitz_math/src/frame.rs:82	軸から求める回転	軸から計算する回転 / 軸による回転
+名詞	crates/blitz_math/src/statistics/全順序で比べられる値def.rs:15	全順序で比べる	全順序の大小を判定する / 大小を判定する
+from	crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:18	from値一覧を並べ替え	from並べ替えスライス / from可変スライス
+try_to	crates/blitz_math/src/units/kilogram.rs:18	try_逆質量	try_to逆キログラム
+from	crates/blitz_math/src/units/radian.rs:33	度から	from度
+try_to	crates/blitz_math/src/units/キログラム平方メートルdef.rs:28	try_逆慣性	try_to逆キログラム平方メートル
+from	crates/blitz_math/src/units/ラジアン毎秒def.rs:36	度毎秒から	from度毎秒
+zero	crates/blitz_math/src/units/符号付き逆キログラムdef.rs:21	零	zero
+check	crates/blitz_math/src/units/質量の生成errordef.rs:26	try_質量の量として検査する	check質量値 / check質量
+zero	crates/blitz_math/src/units/逆キログラムdef.rs:20	零	zero
+zero	crates/blitz_math/src/units/逆キログラム平方メートルdef.rs:20	零	zero
+from	crates/blitz_math/src/units/逆メートルdef.rs:34	長さの逆数	fromメートルの逆数 / from長さの逆数
+zero	crates/blitz_math/src/frame/displacement.rs:37	零	zero
+calc	crates/blitz_math/src/frame/force.rs:28	腕に掛かる力の回転力	calc回転力 / calcトルク
+calc	crates/blitz_math/src/frame/impulse.rs:18	腕に掛かる衝撃の回転衝撃	calc回転衝撃 / calc角力積
+to	crates/blitz_math/src/frame/transform.rs:47	逆変換する	to逆変換
+apply	crates/blitz_math/src/frame/transform.rs:61	適用する	apply位置 / apply_to位置
+to	crates/blitz_math/src/frame/two_tier_position_algebra.rs:33	倍精度で評価した位置	to大域ワールド位置
+calc	crates/blitz_math/src/frame/two_tier_position_algebra.rs:44	向きへ射影した粗い位置の表現の刻み幅	calc射影刻み幅 / calc向き射影の刻み幅
+try_to	crates/blitz_math/src/frame/velocity.rs:23	try_単位方向	try_to単位方向 / try_to方向
+from	crates/blitz_math/src/frame/ベクトル量.rs:17	成分から生成する	from成分 / new
+from	crates/blitz_math/src/frame/ベクトル量.rs:22	方向へ生成する	from方向と大きさ
+zero	crates/blitz_math/src/frame/ベクトル量.rs:26	零	zero
+to	crates/blitz_math/src/frame/回転の力学.rs:46	微小回転として回転ベクトルへ	to回転ベクトル_微小回転 / to回転ベクトル_微小回転近似
+to	crates/blitz_math/src/frame/回転の力学.rs:52	対数写像で回転ベクトルへ	to回転ベクトル_対数写像 / to回転ベクトル
+calc	crates/blitz_math/src/frame/回転の力学.rs:89	長さの1からのずれ	calc単位長からのずれ / 単位長からのずれ
+with	crates/blitz_math/src/frame/変位の代数.rs:49	長さを付け替える	with長さ / 長さを変更する
+from	crates/blitz_math/src/frame/変換の生成.rs:15	注視	from注視 / from視点と注視点
+calc	crates/blitz_math/src/frame/平行投影の量def.rs:91	奥行きを復元する	calc奥行き / to奥行き
+calc	crates/blitz_math/src/frame/平行投影の量def.rs:98	深度へ写す	calc深度 / to深度
+calc	crates/blitz_math/src/frame/慣性テンソルdef.rs:31	角速度を角運動量へ写す	calc角運動量 / to角運動量
+zero	crates/blitz_math/src/frame/画素内ずらしdef.rs:22	ずらさない	zero
+calc	crates/blitz_math/src/frame/角の勾配def.rs:34	逆質量で重み付けた2乗の大きさ	calc有効逆慣性の寄与 / calc重み付け2乗の大きさ
+calc	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:40	回転衝撃を角速度へ写す	calc角速度 / to角速度
+calc	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:63	腕と向きの一般化逆質量の回転の寄与の上界	calc一般化逆質量の回転寄与上界
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:38	積まなかった点を記す	set積まなかった点の残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:43	積んだ接線の行を記す	set積んだ接線の行の残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:48	捨てた成分を戻した残差を記す	set捨てた成分を戻した残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:53	相補条件の判定を記す	set相補条件を満たすか
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:58	円錐の判定を記す	set円錐の内側か
+with	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:63	円錐の判定を記して判定する	with円錐の内側かで判定する / 円錐結果を含めて判定する
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system_fixture.rs:1	system_fixture	連立方程式test準備 / 接触点集合の連立方程式test準備
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:1	tolerance_scale_entry	許容差の倍率の入口 / 許容差の適用規則の入口
+set	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:29	接線の行を積まなかった点を記す	set接線の行を積まなかった点 / set積まなかった点の残差
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:70	法線の一行を読む	法線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:74	接線の一行を読む	接線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:40	積まなかった点の残差を読む	積まなかった点の残差
+from	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:47	empty点の数	from点の数
+from	crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:21	empty点の数とテスト用の許容差の適用規則	from点の数とテスト用の許容差の適用規則
+empty	crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:21	空	empty
+set	crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:29	一点の解を書き込む	set一点の解
+from	crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:34	解と質と受理の材料と有効集合から組む	from解と質と受理の材料と有効集合 / from材料
+from	crates/blitz_sim/src/contact/normal_tangential_system/抜き出した行の並びdef.rs:31	有効集合から組む	from有効集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/解いた行の残差と補正の大きさdef.rs:19	三つの量から組む	from残差と補正のノルムと許容差内か / from三つの量
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs:31	定まった解を取り出す	定まった解
+apply	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_tolerance_scale.rs:22	テスト用の許容差の適用規則を反映する	applyテスト用の許容差の適用規則 / apply適用規則
+with	crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs:12	受理の倍率を差し替える	with受理の倍率
+calc	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:22	解いた行の残差と補正の大きさを測る	calc解いた行の残差と補正の大きさ
+calc	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:40	混合連立方程式の受理の材料を測る	calc混合連立方程式の受理の材料
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:35	誤差一覧	誤差List / 誤差list
+calc	crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:33	第1の参加者への補正の合計	calc第1の参加者への補正の合計
+calc	crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:38	第2の参加者への補正の合計	calc第2の参加者への補正の合計
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:1	reduced_system_point_mapping	抜き出した連立方程式の点への写像 / 抜き出した連立方程式の点への復元
+calc	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:28	相補条件を満たす有効集合で同時に解く	calc相補条件を満たす有効集合の同時解 / find相補条件を満たす有効集合
+名詞	crates/blitz_sim/src/contact.rs:10	batch_builder	バッチの組み立て / 接触拘束のバッチの組み立て
+名詞	crates/blitz_sim/src/contact.rs:12	batch_builder_push	バッチへ積む工程 / バッチへの追加
+名詞	crates/blitz_sim/src/contact.rs:14	contact_batches	接触拘束の二つのバッチdef / 接触バッチ
+名詞	crates/blitz_sim/src/contact.rs:20	normal_tangential_system	法線と接線の連立方程式
+名詞	crates/blitz_sim/src/contact.rs:29	symmetric_system	対称な連立方程式
+calc	crates/blitz_sim/src/contact.rs:109	接触島の一覧を構築する	calc接触島の一覧
+into	crates/blitz_sim/src/contact/batch_builder.rs:82	二つのバッチを組み立てる	into二つのバッチ / into接触拘束の二つのバッチ
+from	crates/blitz_sim/src/contact/contact_batches.rs:23	積み終えた一覧から組む	from積み終えた一覧
+mut	crates/blitz_sim/src/contact/contact_batches.rs:65	剛体どうしの接触拘束を反復のために借りる	剛体どうしの接触拘束mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:70	剛体と静的世界の接触拘束を反復のために借りる	剛体と静的世界の接触拘束mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:86	剛体どうしの接触点集合を反復のために借りる	剛体どうしの接触点集合mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:93	剛体と静的世界の接触点集合を反復のために借りる	剛体と静的世界の接触点集合mut
+名詞	crates/blitz_sim/src/contact/normal_tangential_system.rs:38	system_fixture	system_test準備 / 連立方程式test準備
+名詞	crates/blitz_sim/src/contact/scene.rs:8	slope_tolerance_scale_tests	坂の許容差倍率tests / 坂の許容差の倍率tests
+名詞	crates/blitz_sim/src/contact/scene.rs:10	substep_sliding_fallback	細分の滑走の代替 / 細分の滑走の退避
+to	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:62	to同時解法の一行	to非貫通の接触点集合の一行
+apply	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:73	同時解法の乗数の増分を取り込む	apply同時解法の乗数の増分
+apply	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:85	法線と接線の連立方程式の法線の乗数の増分を取り込む	apply法線と接線の連立方程式の法線の乗数の増分
+to	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:71	to同時解法の一行	to非貫通の接触点集合の一行
+apply	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:82	同時解法の乗数の増分を取り込む	apply同時解法の乗数の増分
+apply	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:94	法線と接線の連立方程式の法線の乗数の増分を取り込む	apply法線と接線の連立方程式の法線の乗数の増分
+名詞	crates/blitz_sim/src/contact/反発係数def.rs:29	calc大きい方	max / 大きい方を選ぶ
+名詞	crates/blitz_sim/src/contact/形の最小の厚みdef.rs:24	薄い方を選ぶ	min / 薄い方
+with	crates/blitz_sim/src/contact/接触に参加する剛体def.rs:57	基準原点を付け替える	with基準原点
+名詞	crates/blitz_sim/src/contact/接触の射影の行.rs:6	participant	参加点 / 参加する点
+try_calc	crates/blitz_sim/src/contact/接触の閾値.rs:36	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+名詞	crates/blitz_sim/src/contact/接触点集合test準備.rs:1	接触生成の余白を求めることと、その余白で接触点集合の問い合わせを回すことである。	接触生成の余白を計算することと、その余白で接触点集合の問い合わせを回すことである。 / 接触生成の余白を導出することと、その余白で接触点集合の問い合わせを回すことである。
+from	crates/blitz_sim/src/contact/接触物性def.rs:23	検査済みの係数から組む	from検査済みの係数
+名詞	crates/blitz_sim/src/contact/接触生成の余白.rs:10	derivation	導出
+名詞	crates/blitz_sim/src/contact/接触生成の余白.rs:12	motion	運動
+from	crates/blitz_sim/src/contact/混合則def.rs:25	検査済みの表から組む	from検査済みの表
+try_	crates/blitz_sim/src/contact/混合則def.rs:41	try_表面物性を参照する	try_表面物性 / find表面物性
+try_	crates/blitz_sim/src/contact/混合則の組み立てdef.rs:53	try_組み立てる	try_into混合則
+from	crates/blitz_sim/src/contact/符号付き貫通量def.rs:15	検査済みの長さから組む	from検査済みの長さ
+from	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:50	剛体の粗い位置から選ぶ	from剛体の粗い位置 / from配置
+calc	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:93	相対の位置を世界の位置として読む	calc世界の位置 / to世界の位置
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:98	大域の原点として読む	to大域ワールド位置 / to大域の原点
+from	crates/blitz_sim/src/contact/表面物性def.rs:28	検査済みの係数から組む	from検査済みの係数
+名詞	crates/blitz_sim/src/contact/速度段階.rs:6	condition	条件
+名詞	crates/blitz_sim/src/contact/速度段階.rs:8	participant	参加点
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:12	anchor	錨
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:14	projection	射影
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:25	接触点集合の仮の乗数の集まり	接触点集合の仮の乗数と集計 / 接触点集合の仮の乗数情報
+名詞	crates/blitz_sim/src/contact/非貫通.rs:6	coefficients	係数
+名詞	crates/blitz_sim/src/contact/非貫通.rs:8	projection	射影
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:27	点の数から空で始める	from点の数 / empty点の数
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:35	法線の一行を積む	set法線の1行 / set法線の一行
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:39	接線の一行を積む	set接線の1行 / set接線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:47	法線の一行を読む	法線の1行 / 法線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:51	接線の一行を読む	接線の1行 / 接線の一行
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:25	単精度の姿勢から広げる	from単精度の姿勢 / from姿勢
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:30	単精度の四元数から広げる	from単精度の四元数 / fromクォータニオン
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:41	xyzw配列から組む	from_xyzw配列 / from_xyzw
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/participant.rs:25	単精度の配置と質量特性から広げる	from単精度の配置と質量特性 / from配置と質量特性
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/placement.rs:22	単精度の配置から広げる	from単精度の配置 / from配置
+new	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/placement.rs:30	from原点に置いた恒等の姿勢	new恒等 / 恒等
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:42	固有分解する	calc固有分解 / to固有分解
+to	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:52	もとの点へ戻す	to同時解 / to接触点集合の同時解
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:78	行ごとの勾配を読む	calc行ごとの勾配 / 行ごとの勾配
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:36	解いた行の残差と補正の大きさを測る	calc解いた行の残差と補正の大きさ / calc残差と補正の大きさ
+empty	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:19	空	empty
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:27	一点の解を書き込む	set1点の解 / set一点の解
+zero	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:26	零	zero
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:32	二段の位置から広げる	from二段の位置
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:37	単精度の変位から広げる	from単精度の変位 / from変位
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:41	単精度の方向から広げる	from単精度の方向 / from方向
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:22	質量特性と姿勢から組む	from質量特性と姿勢
+zero	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:36	零	zero
+apply	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:44	ベクトルへ作用させる	applyベクトル / calc作用
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:24	参照の解と単精度の接触点集合から集計する	from参照の解と単精度の接触点集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照の解def.rs:34	単精度の接触点集合から求める	from単精度の接触点集合 / calc単精度の接触点集合から
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:56	許容差を変えずに残して倍精度で解く	calc倍精度の参照の解_許容差維持 / calc許容差維持の倍精度解
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の抜き出した行の並びdef.rs:69	有効集合から組む	from有効集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/単精度からの橋渡し.rs:25	単精度の接触点集合から広げる	from単精度の接触点集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/単精度の法線の行から広げた量def.rs:29	単精度の行から広げる	from単精度の行
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/擬似逆行列.rs:35	擬似逆行列で解く	calc擬似逆行列の解 / calc解
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:37	先に選ぶ方を採る	優先する候補 / より良い候補
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:54	相補条件を満たす有効集合で同時に解く	calc相補条件を満たす同時解 / calc相補条件を満たす有効集合の解
+from	crates/blitz_sim/src/contact/history/correspondence.rs:39	併走が組む	from対応付け一覧と終了数 / from併走結果
+try_	crates/blitz_sim/src/contact/history/接触の履歴def.rs:60	try_細分の終わりの記録で置き換える	try_set細分の終わりの項目 / try_細分の終わりの項目で更新する
+名詞	crates/blitz_sim/src/contact/scene/substep_sliding_fallback.rs:19	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走へ移行する / 粘着候補を捨てて滑走状態にする
+from	crates/blitz_sim/src/contact/scene/一回の反復の結果def.rs:21	from解けなかった集合を含まない	from全集合求解成功 / from予測
+from	crates/blitz_sim/src/contact/scene/一回の反復の結果def.rs:30	from粘着の候補が解けなかった	from粘着候補求解失敗 / from粘着候補失敗
+as	crates/blitz_sim/src/contact/scene/坂の幾何.rs:58	世界から世界への回転として読む	as世界から世界への回転 / toワールド間回転
+名詞	crates/blitz_sim/src/contact/scene/坂の箱の保持と滑走def.rs:28	保持と滑走を分類する	保持か滑走かを判定する / 保持と滑走を判定する
+from	crates/blitz_sim/src/contact/scene/細分の粘着の行.rs:57	積んだ行の向きと乗数の増分から決める	from行の向きと乗数の増分 / calc仮の接線の乗数
+from	crates/blitz_sim/src/contact/scene/細分の静止摩擦の逐次射影.rs:37	射影の結果と解の状態から決める	from射影結果と解の状態
+find	crates/blitz_sim/src/contact/scene/許容差の境界の走査def.rs:45	下端から連続して保持する最後の正接	find保持限界の正接 / find連続保持する最大の正接

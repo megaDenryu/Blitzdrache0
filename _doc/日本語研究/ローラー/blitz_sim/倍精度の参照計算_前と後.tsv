@@ -1,0 +1,30 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+	コメント	連立方程式の型が持つ口を1つ増やすほどの概念ではないためである。	連立方程式の型が持つ公開メソッドを1つ増やすほどの概念ではないためである。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/complementarity.rs:7	対案0
+1	コメント	有効でない点が、求めた増分を適用してもなお表現の刻みを超えて食い込むか。	有効でない点が、計算した増分を適用してもなお表現の刻みを超えて食い込むか。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/complementarity.rs:36	対案0
+4	識別子	倍精度の一行の二つの符号付き勾配	倍精度の1行の2つの符号付き勾配	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/gradient.rs:14	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/gradient.rs:14	対案0
+5	識別子	第2の勾配の向きへ射影した二つの点の世界位置の差	第2の勾配の向きへ射影した2つの点の世界位置の差	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/gradient.rs:49	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/gradient.rs:49	対案1
+6	識別子	掃きの回数	スイープの回数	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/jacobi.rs:12	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/jacobi.rs:12	対案0
+8	識別子	一つの非対角を消す	非対角成分を1つ消す	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/jacobi.rs:50	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/jacobi.rs:50	大佐が名を付けた
+9	コメント	抜き出しが読む口	抜き出しが参照するメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:2	対案0
+10	コメント	抜き出した行の勾配・右辺・対角へ足す量を返す口	抜き出した行の勾配・右辺・対角へ足す量を返すメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:4	対案0
+16	コメント	単精度から広げる口が2つあるのは、	単精度から広げる関数が2つあるのは、		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:6	対案0
+22	コメント	参加点を作る口・法線の行を組む口・接線の行を組む口	参加点を作る関数・法線の行を組む関数・接線の行を組む関数		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/participant.rs:4	対案0
+36	識別子	残差の二乗和	残差の2乗和	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:38	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:38	対案0
+37	識別子	補正の二乗	補正の2乗	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:39	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:39	対案0
+40	識別子	一点の法線の乗数の増分	指定点の法線の乗数の増分	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:34	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:34	対案1
+41	コメント	単精度のドメイン型を倍精度へ広げる口	単精度のドメイン型を倍精度へ広げるメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:3	対案0
+42	コメント	向きを反転する口と正規化する口	向きを反転するメソッドと正規化するメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:4	対案0
+45	コメント	単精度の位置だけを広げる口	単精度の位置だけを広げるメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:31	対案0
+50	コメント	錨の接線変位を求める式が読む。	錨の接線変位を計算する式が読む。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:69	対案0
+55	コメント	倍精度の参照計算が求めた、接触点集合1つの円錐の判定の材料。	倍精度の参照計算が計算した、接触点集合1つの円錐の判定の材料。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:15	対案0
+58	識別子	合力と法線の合計の比	接線の合力と法線の乗数の合計の比	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:45	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:45	対案1
+59	コメント	倍精度の参照計算が1つの接触点集合について求めた解と、そこから読める量(Issue #59)。	倍精度の参照計算が1つの接触点集合について計算した解と、そこから読める量(Issue #59)。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照の解def.rs:1	対案0
+62	コメント	結末を1語で表す文字列。解が定まらなかったときにテストが理由として綴る。	結末を1語で表す文字列。解が定まらなかったときにテストが理由として出力する。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照の解def.rs:43	大佐が名を付けた
+64	コメント	初めの食い込みと錨のずらし。2の冪を除算で綴るのは、十進の表記だと単精度の有効数字を超えるためである。	初めの食い込みと錨のずらし。2の冪の除算で書くのは、十進の表記だと単精度の有効数字を超えるためである。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:23	対案0
+66	コメント	行の積み方は本番の細分の工程と同じ2つの口を読む。	行の積み方は本番の細分の工程と同じ2つのメソッドを呼ぶ。		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:45	対案0
+67	識別子	fromテスト用の接触点一つの拘束と配置	fromテスト用の接触点1つの拘束と配置	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:46	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:46	対案0
+69	コメント	行の勾配・右辺・対角へ足す量を返す口	行の勾配・右辺・対角へ足す量を返すメソッド		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の抜き出した行の並びdef.rs:4	対案0
+72	コメント	2つの錨と接触法線から接線変位を求めて行を作る工程をこの型の生成が持つのは、	2つの錨と接触法線から接線変位を計算して行を作る工程をこの型の生成が持つのは、		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の接線の一行def.rs:3	対案0
+77	コメント	単精度の型をそのまま借りず写しを置くのは、	単精度の型をそのまま借りず定義を複製して置くのは、		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の連立方程式の有効集合def.rs:3	対案1
+88	コメント	決着の順は4段	決着の順は4段階		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:3	大佐が名を付けた
+90	識別子	質	残差と補正の大きさ	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:32	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:32	大佐が名を付けた
