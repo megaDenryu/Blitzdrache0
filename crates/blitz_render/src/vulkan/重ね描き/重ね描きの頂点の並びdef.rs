@@ -42,7 +42,7 @@ impl 重ね描きの頂点List {
     }
 
     fn try_頂点を1つ足す(&mut self, 頂点: &重ね描きの頂点, カメラ大域原点: 大域ワールド位置) -> Result<(), 重ね描きError> {
-        let 相対 = 頂点.位置().try_toカメラ相対(カメラ大域原点).map_err(重ね描きError::位置をカメラ相対へ変換できない)?;
+        let 相対 = 頂点.位置().try_toカメラ相対位置(カメラ大域原点).map_err(重ね描きError::位置をカメラ相対へ変換できない)?;
         for 成分 in [相対.x().値(), 相対.y().値(), 相対.z().値()] {
             self.バイト列.extend_from_slice(&成分.to_le_bytes());
         }

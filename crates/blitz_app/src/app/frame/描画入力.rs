@@ -103,7 +103,7 @@ impl 描画入力の出どころ<'_> {
         if 描画機会の番号.最初の描画機会か() && self.描画対象の並べ方.件数().is_some() {
             crate::reports::composition::print描画視点構成(描画入力.メインのウインドウ.視点の数());
             let 原点 = blitz_math::大域ワールド位置::原点();
-            crate::reports::composition::print座標変換の結果(原点, 原点.try_toカメラ相対(カメラ大域原点));
+            crate::reports::composition::print座標変換の結果(原点, 原点.try_toカメラ相対位置(カメラ大域原点));
         }
         Ok(描画入力)
     }

@@ -6,7 +6,7 @@
 
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, チャンク座標, 世界の材質の格子, 世界の高さの格子, 編集中のチャンク};
 use blitz_design::{MValueObject, M不変Data};
-use blitz_math::{ワールド, 位置, 座標変換Error};
+use blitz_math::{ワールド, 位置, 大域ワールド位置の変換Error};
 
 use crate::{地面の三角形, 地面の表示Error, 焼く対象のチャンク};
 
@@ -44,7 +44,7 @@ impl 映すチャンクの集まり {
     }
 
     /// 編集中のチャンクの中心のワールドの位置。映している地面に当たった点の押し当てた場所を、ここから測る。
-    pub fn try_編集中のチャンクの中心(&self) -> Result<位置<ワールド>, 座標変換Error> {
+    pub fn try_編集中のチャンクの中心(&self) -> Result<位置<ワールド>, 大域ワールド位置の変換Error> {
         焼く対象のチャンク::from範囲(self.編集中.範囲()).try_チャンクの中心()
     }
 

@@ -32,7 +32,7 @@ pub(crate) fn printフレーム構成(構成: &blitz_render::フレーム構成)
     }
 }
 
-pub(crate) fn print座標変換の結果(大域位置: blitz_math::大域ワールド位置, カメラ相対結果: Result<blitz_math::カメラ相対位置, blitz_math::座標変換Error>) {
+pub(crate) fn print座標変換の結果(大域位置: blitz_math::大域ワールド位置, カメラ相対結果: Result<blitz_math::カメラ相対位置, blitz_math::大域ワールド位置の変換Error>) {
     println!("座標変換:");
     println!("  大域ワールド位置: [{:.4}, {:.4}, {:.4}] m", 大域位置.x().値(), 大域位置.y().値(), 大域位置.z().値());
     match カメラ相対結果 {
