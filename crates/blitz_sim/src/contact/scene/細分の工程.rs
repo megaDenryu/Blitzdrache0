@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::batch_builder::接触拘束のバッチの組み立て;
-use super::super::contact_batches::接触拘束の二つのバッチ;
+use super::super::contact_batches::接触拘束の2つのバッチ;
 use super::super::剛体と静的世界の接触拘束def::剛体と静的世界の接触拘束;
 use super::super::形の最小の厚みdef::形の最小の厚み;
 use super::super::接触に参加する剛体def::接触に参加する剛体;
@@ -43,13 +43,13 @@ impl 一つの箱と静的な直方体の場面 {
     }
 
     // 反復を終えた配置で最も深い食い込み。隔たりが正の点しか無ければ零である。
-    pub(super) fn 反復を終えた最大の食い込み(&self, バッチ: &接触拘束の二つのバッチ, 予測: &予測の状態) -> メートル {
+    pub(super) fn 反復を終えた最大の食い込み(&self, バッチ: &接触拘束の2つのバッチ, 予測: &予測の状態) -> メートル {
         let 参加者 = 姿勢自由度の参加者::動的(*予測.配置(), &self.箱の質量特性);
         let 最も深い = バッチ.剛体と静的世界の接触拘束().iter().map(|拘束| -拘束.to同時解法の一行(&参加者).隔たり().値()).fold(0.0, f32::max);
         メートル::new(最も深い)
     }
 
-    pub(super) fn 接触拘束のバッチを組む(&self, 予測: &予測の状態) -> 接触拘束の二つのバッチ {
+    pub(super) fn 接触拘束のバッチを組む(&self, 予測: &予測の状態) -> 接触拘束の2つのバッチ {
         let 剛体 = 接触に参加する剛体::new(
             self.箱の識別子,
             *予測.配置(),

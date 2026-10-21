@@ -6,7 +6,7 @@ use super::error::布の生成Error;
 use super::particle::粒子;
 use super::spec::布の生成条件;
 use super::曲げ拘束def::曲げ拘束;
-use super::格子の描画用インデックス::{インデックス一覧を作る, 上端行を作る};
+use super::格子の描画用添字::{インデックス一覧を作る, 上端行を作る};
 use super::格子の曲げ拘束::曲げ拘束一覧を作る;
 use super::格子の粒子::try_粒子の一覧を作る;
 use super::格子の距離拘束::try_距離拘束一覧を作る;

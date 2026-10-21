@@ -9,7 +9,7 @@
 use blitz_collision::接触点集合::{接触点集合, 直方体どうしの接触の特徴の対};
 
 use super::batch_builder::接触拘束のバッチの組み立て;
-use super::contact_batches::接触拘束の二つのバッチ;
+use super::contact_batches::接触拘束の2つのバッチ;
 use super::接触test準備::{テストの刻み幅, 世界の位置を作る, 台帳へ登録する, 形の位置を作る, 直方体を作る};
 use super::接触に参加する剛体def::接触に参加する剛体;
 use super::接触点集合test準備::{calc二つの形の運動から接触生成の余白, calc直方体どうしの接触点集合};
@@ -46,7 +46,7 @@ pub(crate) fn 鉛直軸まわりに90度回した姿勢() -> 姿勢 {
     姿勢::try_new(0.0, 半角の正弦, 0.0, 半角の正弦).unwrap()
 }
 
-impl 接触拘束の二つのバッチ {
+impl 接触拘束の2つのバッチ {
     pub(crate) fn fromテスト用の上下の箱(混合則: &混合則, 上の姿勢: 姿勢, 接触点集合: &接触点集合<直方体どうしの接触の特徴の対>) -> Self {
         let (上の配置, 下の配置) = (上の箱の配置(上の姿勢), 下の箱の配置());
         let mut 台帳 = 剛体の台帳::空();

@@ -10,7 +10,7 @@ use super::接触の工程errordef::接触の工程Error;
 use super::接触の空間と世界def::接触の空間と世界;
 use super::細分の配置::接触点集合を作る配置;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;
-use crate::contact::contact_batches::接触拘束の二つのバッチ;
+use crate::contact::contact_batches::接触拘束の2つのバッチ;
 use crate::contact::接触に参加する剛体def::接触に参加する剛体;
 use crate::contact::接触生成の余白::{try_calc細分の運動から接触点集合の生成が読む長さ, 接触生成の余白を導く形の運動};
 use crate::contact::粗い選別::剛体どうしの候補対;
@@ -20,7 +20,7 @@ pub fn try_接触拘束の二つのバッチを構築する(
     空間: &接触の空間と世界,
     候補対一覧: &[剛体どうしの候補対],
     配置一覧: &[接触点集合を作る配置],
-) -> Result<接触拘束の二つのバッチ, 接触の工程Error> {
+) -> Result<接触拘束の2つのバッチ, 接触の工程Error> {
     let mut 組み立て = 品質と時間の構成値.接触拘束のバッチの組み立てを作る(候補対一覧.len());
     for 対 in 候補対一覧 {
         try_剛体どうしの接触を積む(品質と時間の構成値, 対, 空間, 配置一覧, &mut 組み立て)?;

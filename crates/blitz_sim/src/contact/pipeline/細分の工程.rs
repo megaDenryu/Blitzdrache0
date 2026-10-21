@@ -13,7 +13,7 @@ use super::接触の工程errordef::接触の工程Error;
 use super::細分の予測::{try_calc始点と終点の配置から大域の箱, 細分の動的剛体};
 use super::細分の休止の判定::休止の判定の実施;
 use super::細分の配置::細分の予測の結果;
-use crate::contact::contact_batches::接触拘束の二つのバッチ;
+use crate::contact::contact_batches::接触拘束の2つのバッチ;
 use crate::contact::island::接触島の一覧を構築する;
 use crate::contact::粗い選別::try_剛体どうしの候補対を絞り込む;
 use crate::剛体の状態と作用::{剛体の台帳, 運動Kind, 運動状態};
@@ -21,7 +21,7 @@ use crate::剛体の状態と作用::{剛体の台帳, 運動Kind, 運動状態}
 impl 剛体の接触の一刻みの工程 {
     /// 細分1本を回し、この細分が組んだ接触拘束のバッチを返す。組み直した島の分割は工程が持ち越すため戻り値に出さない。
     /// バッチを返すのは、細分ごとの接触点を出力する計器がこの値だけを読むためである。本番の経路はこの値を捨てる。
-    pub(super) fn try_一細分進める(&mut self, 台帳: &mut 剛体の台帳, 作用: &mut 刻みの初めに取り出した作用, 休止の判定: 休止の判定の実施) -> Result<接触拘束の二つのバッチ, 接触の工程Error> {
+    pub(super) fn try_一細分進める(&mut self, 台帳: &mut 剛体の台帳, 作用: &mut 刻みの初めに取り出した作用, 休止の判定: 休止の判定の実施) -> Result<接触拘束の2つのバッチ, 接触の工程Error> {
         if let Some(衝撃一覧) = 作用.take一度だけ適用する衝撃() {
             self.try_apply最初の細分の衝撃(台帳, &衝撃一覧)?;
         }

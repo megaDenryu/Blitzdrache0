@@ -8,7 +8,7 @@ use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
 use super::接触の工程errordef::接触の工程Error;
 use super::細分の休止の判定::休止の判定の実施;
 #[cfg(test)]
-use crate::contact::contact_batches::接触拘束の二つのバッチ;
+use crate::contact::contact_batches::接触拘束の2つのバッチ;
 use crate::剛体の状態と作用::{休止から起きた理由, 剛体の台帳, 運動Kind};
 
 impl 剛体の接触の一刻みの工程 {
@@ -21,7 +21,7 @@ impl 剛体の接触の一刻みの工程 {
     // 全部の細分のバッチを持ち帰るには一覧の確保が要り、本番の経路へ入れると毎刻み確保が起きるためである。
     // 休止の判定は本番の経路と同じく細分の末で行う。計器が読む値を本番と別の条件で作らないためである。
     #[cfg(test)]
-    pub(in crate::contact) fn 一刻み進めて細分ごとのバッチを返す(&mut self, 台帳: &mut 剛体の台帳) -> Result<Vec<接触拘束の二つのバッチ>, 接触の工程Error> {
+    pub(in crate::contact) fn 一刻み進めて細分ごとのバッチを返す(&mut self, 台帳: &mut 剛体の台帳) -> Result<Vec<接触拘束の2つのバッチ>, 接触の工程Error> {
         self.try_構造変更を反映する(台帳)?;
         let mut 作用 = self.try_take動的な剛体の作用(台帳)?;
         let mut 細分ごと = Vec::new();

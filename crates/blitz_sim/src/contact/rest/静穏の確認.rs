@@ -4,14 +4,14 @@
 //! 静穏と数えることになり、まだ動いている島が休止する。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断18: 休止は島の単位で行い、物理の結果を変えない最適化として再開の条件を型で持つ」
 
-use crate::contact::contact_batches::接触拘束の二つのバッチ;
+use crate::contact::contact_batches::接触拘束の2つのバッチ;
 use crate::contact::island::接触島;
 use crate::contact::接触の閾値::休止と判定する接触余白;
 use crate::剛体の状態と作用::剛体;
 
 impl 接触島 {
     /// この島がこの細分で静穏(速度・角速度・貫通残差・錨の置き直しなし)であるかを判定する。
-    pub fn 静穏か(&self, バッチ: &接触拘束の二つのバッチ, 剛体一覧: &[剛体]) -> bool {
+    pub fn 静穏か(&self, バッチ: &接触拘束の2つのバッチ, 剛体一覧: &[剛体]) -> bool {
         for &識別子 in self.含まれる動的剛体() {
             let Some(剛体) = 剛体一覧.get(識別子.配列添字()) else {
                 return false;
