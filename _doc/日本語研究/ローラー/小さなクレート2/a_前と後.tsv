@@ -1,0 +1,9 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+15	コメント	複製の口	Cloneの実装		crates/blitz_design/src/設計解釈マーカー.rs:25	対案1
+27	コメント	このSPIR-Vは、組み立て境界または生成物の検査へバイト列を渡す。	組み立て境界または生成物の検査へ渡すバイト列を返す。		crates/blitz_shader_spirv/src/コンピュートシェーダー.rs:17	対案0
+29	コメント	焼く	生成する		crates/blitz_shader_spirv/シェーダーのビルド/コンパイル対象.rs:1	対案0
+31	コメント	1つずつ焼く	1つずつコンパイルする		crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:1	対案0
+36	識別子	コンピュートシェーダー	コンピュート段	crates/blitz_shader_spirv/シェーダーのビルド/シェーダー段.rs:5	crates/blitz_shader_spirv/シェーダーのビルド/シェーダー段.rs:5	対案1
+37	識別子	パッケージ置き場を教える環境変数	パッケージディレクトリの環境変数名	crates/blitz_shader_spirv/シェーダーのビルド/シェーダー置き場.rs:12	crates/blitz_shader_spirv/シェーダーのビルド/シェーダー置き場.rs:12	対案1
+38	識別子	パスから探させる	PATH環境変数経由	crates/blitz_shader_spirv/シェーダーのビルド/スラングコンパイラの所在.rs:25	crates/blitz_shader_spirv/シェーダーのビルド/スラングコンパイラの所在.rs:25	対案0
+39	識別子	出力先を教える環境変数	出力先ディレクトリの環境変数名	crates/blitz_shader_spirv/シェーダーのビルド/ビルドの出力先.rs:8	crates/blitz_shader_spirv/シェーダーのビルド/ビルドの出力先.rs:8	対案0

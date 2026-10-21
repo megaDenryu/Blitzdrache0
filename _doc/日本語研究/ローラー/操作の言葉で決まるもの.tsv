@@ -1423,3 +1423,43 @@ try_	crates/blitz_file/src/絶対ファイルパスdef.rs:38	try_一時ファイ
 try_	crates/blitz_file/src/絶対ファイルパスdef.rs:43	try_親のディレクトリを作って一時ファイル経由で書き込む	try_write親ディレクトリを作って一時ファイル経由
 with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:35	拡張子を足したファイル	with拡張子を追加 / with拡張子
 with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:44	拡張子を除いたファイル	with拡張子を除去 / without拡張子
+take	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def.rs:45	発行受け皿を預ける	take発行受け皿
+try_from	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿def.rs:22	try_台帳から出して詰め直す	try_from台帳 / try_from台帳の詰め直し
+to	crates/blitz_scene_conversion/src/地表の層ごとのタイル素材def.rs:48	写す材料を組む	toシーンを描画入力へ写す材料 / to写す材料
+into	crates/blitz_scene_conversion/src/描画入力.rs:71	描画シーンを手放して登録内容を返す	into_登録 / into登録 / into可視材料とプリミティブ描画項目の登録
+into	crates/blitz_scene_conversion/src/描画入力.rs:95	可視材料一覧とプリミティブ描画項目一覧へ分ける	into_可視材料Listとプリミティブ描画項目List / into可視材料とプリミティブ描画項目
+名詞	crates/blitz_scene_conversion/src/描画入力.rs:12	mod tray;	mod 変換の受け皿; / mod 受け皿;
+try_	crates/blitz_scene_conversion/src/描画入力/tray.rs:31	try_積む	try_追加する / try_登録する
+into	crates/blitz_scene_conversion/src/描画入力/tray.rs:53	仕上げる	into_束の描画入力 / into束の描画入力
+to	crates/blitz_scene_conversion/src/描画入力/個体変換列.rs:10	個体変換列を組み立てる	to個体変換列 / calc個体変換列
+to	crates/blitz_scene_conversion/src/描画入力/可視判定の材料.rs:27	to描画入力の変換のエラー	to描画入力の変換Error
+名詞	crates/blitz_scene_conversion/src/描画対象の並べ方def.rs:28	そのまま読む	元の順 / シーンの並びのまま / 標準
+名詞	crates/blitz_terrain_bake/src/lib.rs:29	地表材質の重み格子エラー	地表材質の重み格子Error
+名詞	crates/blitz_terrain_bake/src/lib.rs:31	高さ格子エラー	高さ格子Error
+名詞	crates/blitz_terrain_bake/src/terrain.rs:10	mod skirt;	mod スカート; / mod 外周スカート;
+名詞	crates/blitz_terrain_bake/src/terrain.rs:12	pub(crate) mod surface;	pub(crate) mod 地表面; / pub(crate) mod 表面メッシュ;
+try_calc	crates/blitz_terrain_bake/src/terrain/surface.rs:35	try_三角形を並べる	try_calc三角形インデックス列 / try_calcインデックス列
+名詞	crates/blitz_terrain_bake/src/terrain.rs:14	mod vertex;	mod 格子点頂点; / mod 頂点生成;
+try_calc	crates/blitz_terrain_bake/src/terrain/詳細段の焼き.rs:13	try_段別メッシュを焼く	try_calc詳細段別メッシュ群 / try_calc地形LODメッシュ群
+名詞	crates/blitz_terrain_bake/src/lib.rs:19	mod 地形の焼きのエラーdef;	mod 地形の焼きErrordef; / mod 地形の焼きError_def;
+名詞	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/地表材質の重み格子エラーdef.rs:8	地表材質の重み格子エラー	地表材質の重み格子Error
+名詞	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/地表材質の重み格子エラーdef.rs:52	テクスチャへ写せない	テクスチャ生成失敗 / テクスチャ変換Error
+iter	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャ.rs:20	テクスチャの行の順の標本添字z	iter_テクスチャ行順の標本添字z / iter_標本添字z_テクスチャ行順
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し.rs:7	mod cutout;	mod 切り出し;
+calc	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/cutout.rs:15	大域高さを求める	大域高さを計算する / calc大域高さ
+into	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子def.rs:37	高さ一覧を手放す	into_高さList / into高さList
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子エラーdef.rs:8	高さ格子エラー	高さ格子Error
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子エラーdef.rs:11	辺分割数が2の冪でない	辺分割数非2冪 / 辺分割数が非2冪
+into	crates/blitz_design/src/問い合わせを伴う関数.rs:45	次の状態を取り出す	into_次の状態
+into	crates/blitz_design/src/問い合わせを伴う関数.rs:50	次の状態と観測へ分ける	into_次の状態と観測 / into_タプル
+into	crates/blitz_design/src/状態遷移関数.rs:46	失敗の理由を取り出す	into_失敗の理由
+into	crates/blitz_design/src/状態遷移関数.rs:51	元の状態と失敗の理由へ分ける	into_元の状態と失敗の理由 / into_タプル
+名詞	crates/blitz_design/src/状態遷移関数.rs:66	一覧	List / イベントList
+名詞	crates/blitz_design/src/状態遷移関数/成功結果.rs:10	出来事一覧	出来事List / イベントList
+into	crates/blitz_design/src/状態遷移関数/成功結果.rs:35	次の状態を取り出す	into_次の状態
+into	crates/blitz_design/src/状態遷移関数/成功結果.rs:40	次の状態と出来事一覧へ分ける	into_次の状態と出来事List / into_タプル
+名詞	crates/blitz_shader_spirv/シェーダーのビルド.rs:16	シェーダービルドエラー	シェーダーのビルドError / シェーダーのビルドdef
+to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:37	calc入力ファイル	to入力ファイル / to_シェーダーの入力ファイル
+to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:38	calc出力ファイル	to出力ファイル / to_シェーダーの出力ファイル
+名詞	crates/blitz_shader_spirv/シェーダーのビルド/埋め込みシェーダーの対応表の展開.rs:24	コンパイル対象の一覧	コンパイル対象List / コンパイル対象の並び
+名詞	crates/blitz_shader_spirv/シェーダーのビルド/シェーダービルドエラー.rs:9	シェーダー置き場を取得できない	シェーダー置き場を作れない / シェーダー置き場を特定できない
