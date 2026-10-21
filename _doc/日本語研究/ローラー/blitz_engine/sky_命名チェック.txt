@@ -1,0 +1,36 @@
+# sky 命名ローラー検査(既存コード)
+
+対象: crates/blitz_engine/src/sky 配下の .rs 45ファイル(tests・default.rs を含む、既存コードであり差分ではない)
+基準: .claude/global-reference/規約/命名.md の「日本語命名の受理条件」(条1〜8)と「日本語命名の質」、.claude/規約/命名と語彙.md、deprecated_words.csv 2本(共通・描画)
+報告に入れないもの: 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・try_・empty/zero・Default・名詞形・「取り出す」等。例: 「差し替えた」「属する区間」「高度に応じた色」「初期値()」「空ありの既定()」)、Error の末尾、集まりの末尾、ファイル名・モジュール名、今のコードに残る生成する()、マーカーと末尾のずれ、新しいドメイン概念の検出
+
+## 違反
+
+crates/blitz_engine/src/sky/atmosphere/キー畳み込みdef.rs:21 | キー畳み込み | 7, 4 | 「畳み込み」は fold の直訳であり、何を畳み込むのかが読めない。値を取り込んで要約を作る器を、動作の名詞形で型名にしており、型が何であるかを答えない | 大気パラメータの取り込み器
+crates/blitz_engine/src/sky/atmosphere/キー畳み込みdef.rs:67 | 要約する | 3, 5 | 自由関数の裸の動詞である。ビット列から64ビットの要約を作ると読むための目的語と結果の型が名前に無く、補完も効かない | calcビット列の64ビット要約
+crates/blitz_engine/src/sky/昼係数def.rs:31 | 滑らかに移す | 3, 1 | 何を移すか(値・係数)と、どこからどこへ写すかが名前に無い。「移す」は smoothstep の比喩であり、区間内の位置を0から1の係数へ写すと答えない。自由関数で補完も効かない | 区間内の値を三次の滑らかな係数へ写す
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過def.rs:24 | 太陽天頂区間の境目通過 | 3, 4 | 動作名詞「通過」を「の」でつないでいる。「区間の境目」が通過されるのか通過するのかが決まらず、格が読めない(「太陽天頂区間の跨ぎ」と同じ失敗)。値は通過の瞬間であるが、名前がそれを答えていない | 太陽天頂区間の境目を通過した瞬間
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過def.rs:46 | try_一日の太陽天頂区間の境目通過を列挙する | 3 | 上の型名と同じく「の」で動作名詞をつないでおり、「一日の…通過」の主語と格が読めない。列挙するものが太陽の通過であることが名前から分からない | try_一日に太陽が太陽天頂区間の境目を通過する瞬間を列挙する
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過の探索.rs:23 | try_通過した秒を挟み撃つ | 1 | 「挟み撃つ」は二分探索を指す比喩であり、何をどうするかが読めない。区間が変わる秒を詰めて返すことを答えない | try_区間の変わる秒を二分探索で詰める
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過の探索.rs:13 | 挟み撃ちの回数 | 1 | 上と同じ比喩であり、何の回数かが読めない | 二分探索の回数
+crates/blitz_engine/src/sky/太陽光の導出係数def.rs:20 | 太陽光の導出係数 | 1 | 「係数」は1つの数を指すと読まれるが、実体は最大強度・天頂の色・地平の色・色が天頂の色になる高度を束ねた設定である。語が実体を表していない | 太陽光の強度と色の設定
+crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:21 | 昼夜の移り方の係数 | 1 | 「係数」は1つの数を指すと読まれるが、実体は薄明帯の幅と昼・夜の環境光強度と露出補正段を束ねた設定である。語が実体を表していない | 昼夜の移り方の設定
+crates/blitz_engine/src/sky/既定値の定数.rs:7 | 確定値 | 4, 1 | 結果から値を取り出して確定する処理を名詞形で書いている。何を確定するのかが名前から読めない | 既定定数の生成結果を値に確定する
+crates/blitz_engine/src/sky/空と太陽の設定def.rs:14 | 空描画(フィールド) | 8 | 「の」を省いた圧縮である。型名「空の描画設定」と読み違える一方、「描画する」の処理とも読める。フィールドの型と名前がずれる | 空の描画設定
+crates/blitz_engine/src/sky/空と太陽の設定def.rs:54 | 空描画() | 8 | 上と同じ。戻り値の型は「空の描画設定」であり、名前は助詞を落とした圧縮になっている | 空の描画設定()
+
+## 違反の疑い
+
+crates/blitz_engine/src/sky/atmosphere/消散係数.rs:45 | 加える | 疑い(3, 1) | 戻り値は足した新しい値(和)だが、「加える」は元の値へ足す(書き換える)とも読める。着点と結果が名前に無い。呼び出しは crates/blitz_engine/src/sky/atmosphere/ミー成分def.rs:58 | 他との和を計算する(calc他との和)
+crates/blitz_engine/src/sky/太陽天頂区間def.rs:59 | 下・上・中(find識別の局所変数。:60・:62 を含む) | 疑い(3) | 一字の局所名であり、下端・上端・中点のどれを指すか名前から読めない | 下端・上端・中点
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過の探索.rs:24 | 下・上・中(try_通過した秒を挟み撃つの局所変数。:26 を含む) | 疑い(3) | 上と同じ。下側・上側の秒のどちらの端かを名前から読めない | 下端の秒・上端の秒・中点の秒
+crates/blitz_engine/src/sky/太陽天頂区間の境目通過def.rs:49 | 前 | 疑い(3) | 一字の局所名であり、何の前かが読めない。直前の標本の(秒, 区間識別)の組を指す | 直前の標本
+crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:46 | 空() | 疑い(6) | 「空」は描画の区切られた領域で天空を指す語であり、ここでは密度が0の層を指す。1語で2義になる。呼び出しは crates/blitz_engine/src/sky/atmosphere/密度分布def.rs:40。表の付け替え(empty)とは別の語の衝突として見る | empty()
+crates/blitz_engine/src/sky/atmosphere/キー畳み込みdef.rs:17 | FNVの初期値(:18 の FNVの乗数を含む) | 疑い(質: 頭字語) | FNV は Fowler-Noll-Vo のハッシュ関数名の頭字語である。外部仕様の名前なら許容されるが、非専門家には読めない。外部名として残すかをオーナーに確かめる | 64ビット要約の初期値(外部名を残すなら FNVの初期値のまま)
+
+## 検査範囲
+
+- 検査したファイル: 45件(crates/blitz_engine/src/sky 配下の .rs 全部)
+- 識別子: 機械数で316件(fn 173・型と列挙 37・定数 36・let 70)。フィールドと列挙子は数えていない
+- 違反: 12行(識別子は11件。「空描画」はフィールドとメソッドの2行)。違反の疑い: 6行
+- 違反ゼロ(疑いも無し)の領域: sky 配下の次の34ファイル。ambient.rs・atmosphere.rs・atmosphere/asymmetry.rs・atmosphere/ミー成分def.rs・atmosphere/レイリー成分def.rs・atmosphere/吸収成分def.rs・atmosphere/地表反射率.rs・atmosphere/大気tests.rs・atmosphere/大気tests/大気静的キーtests.rs・atmosphere/大気媒体の物理定数def.rs・atmosphere/密度分布def.rs・atmosphere/惑星形状def.rs・atmosphere/大気静的キーdef.rs・derive.rs・skyview_key.rs・世界の空の宣言def.rs・世界の間接照明の方式def.rs・代表天頂余弦def.rs・天球の幾何条件def.rs・天空状態def.rs・天空状態の計算errordef.rs・太陽が境目を通過する向きdef.rs・太陽の位置.rs・太陽光強度def.rs・太陽光色def.rs・太陽方向def.rs・影の有効性def.rs・空の描画設定def.rs・空の描画設定def/default.rs・空中遠近キーdef.rs・遠方環境キーdef.rs・間引きの刻みの設定def.rs・露出補正段def.rs・放射輝度色def.rs
