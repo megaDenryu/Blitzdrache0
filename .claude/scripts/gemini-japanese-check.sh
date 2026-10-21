@@ -7,7 +7,7 @@
 #   パスはすべてリポジトリのルートからの相対パス。対象はファイルかディレクトリで、差分のファイルを並べてもよい。
 #
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
-# 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 1500)
+# 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 7200)
 #
 # 時間切れで結果のファイルが無いときは、同じ会話の続きで残りを終えさせる。フィルタに止められたときと、結果のファイルが無いときは、新しい会話で1回だけやり直す。やり直しは合わせて1回まで。
 # PowerShell から agy を起動すると止まるため、このスクリプトは bash から起動する。
@@ -22,7 +22,7 @@ fi
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 OUT="$1"; shift
 MODEL="${GEMINI_MODEL:-gemini-3.8-flash-high}"
-TIMEOUT="${GEMINI_TIMEOUT:-1500}"
+TIMEOUT="${GEMINI_TIMEOUT:-7200}"
 
 TARGETS=""
 for t in "$@"; do TARGETS="${TARGETS}- ${t}"$'\n'; done
