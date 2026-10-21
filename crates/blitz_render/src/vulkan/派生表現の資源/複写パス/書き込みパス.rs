@@ -13,7 +13,7 @@ use super::{四成分テクセルのバイト数, 層の部分範囲};
 use crate::vulkan::graph;
 
 /// 立方体画像の最詳細段だけを書き込む。検査が与える遠方環境の中身がこの形を取る。
-pub(in crate::vulkan) fn 書き込みパスを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 層数: u32, 元: vk::Buffer) -> graph::パス宣言<'static> {
+pub(in crate::vulkan) fn 最詳細段の書き込みパスを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 層数: u32, 元: vk::Buffer) -> graph::パス宣言<'static> {
     転送パスを作る("検査用遠方環境の書き込み", 画像, vec![範囲], 層数, 元, 四成分テクセルのバイト数)
 }
 

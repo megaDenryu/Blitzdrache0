@@ -11,7 +11,7 @@ use super::super::super::時間再構成パス;
 use super::super::基本画像::基本画像ハンドル;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::graph;
-use crate::vulkan::時間再構成の資源def::{合成入力の書き戻し先, 合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の書き戻し先, 合成入力の注入入力, 時間再構成の描画入力};
 
 /// 入力と画像の登録は必ず対で有るか対で無い。片方だけが有る状態はレンダラーの配線の誤りである。
 #[allow(clippy::too_many_arguments)]
@@ -19,7 +19,7 @@ pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) fn
     グラフ: &mut graph::グラフ<'a>,
     再構成後の色: graph::画像ハンドル,
     基本: &基本画像ハンドル,
-    入力: Option<&'a 時間再構成描画入力>,
+    入力: Option<&'a 時間再構成の描画入力>,
     合成入力: Option<合成入力の注入入力>,
     寸法: シーンの描画寸法,
 ) {

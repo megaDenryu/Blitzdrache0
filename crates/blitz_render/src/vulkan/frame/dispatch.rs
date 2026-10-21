@@ -6,7 +6,7 @@ use super::{
 use crate::vulkan::クラスタ選別の資源::クラスタ選別の描画入力;
 use crate::vulkan::合成深度の注入::合成深度の注入入力;
 use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
-use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成の描画入力};
 use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
 use crate::vulkan::自動露出の資源::自動露出描画入力;
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
@@ -52,7 +52,7 @@ pub(crate) struct 任意描画入力<'a> {
     pub(crate) 明るさの圧縮: Option<&'a 明るさの圧縮描画入力>,
     pub(crate) 自動露出: Option<&'a 自動露出描画入力>,
     pub(crate) 局所可視性: Option<&'a 局所可視性描画入力>,
-    pub(crate) 時間再構成: Option<&'a 時間再構成描画入力>,
+    pub(crate) 時間再構成: Option<&'a 時間再構成の描画入力>,
     pub(crate) 時間再構成の合成入力: Option<合成入力の注入入力>,
     pub(crate) 合成深度の注入: Option<合成深度の注入入力>,
     pub(crate) 重ね描き: Option<&'a crate::vulkan::重ね描き::重ね描き描画入力>,

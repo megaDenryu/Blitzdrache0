@@ -10,7 +10,7 @@ use ash::vk;
 use super::{四成分テクセルのバイト数, 層の部分範囲};
 use crate::vulkan::graph;
 
-pub(in crate::vulkan) fn 立方体の読み戻しを作る(パス名: &'static str, 画像: graph::画像ハンドル, 段ごとの範囲: Vec<vk::Extent3D>, 層数: u32, 受け: vk::Buffer) -> graph::パス宣言<'static> {
+pub(in crate::vulkan) fn 立方体の読み戻しパスを作る(パス名: &'static str, 画像: graph::画像ハンドル, 段ごとの範囲: Vec<vk::Extent3D>, 層数: u32, 受け: vk::Buffer) -> graph::パス宣言<'static> {
     graph::パス宣言::new(パス名, vec![(画像, graph::画像用途::転送元)], Vec::new(), Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         let 画像ハンドル = 積み先と取り出し口.宣言済みの画像を参照する(画像);
         let 領域一覧 = 段ごとの領域を並べる(&段ごとの範囲, 層数);
@@ -25,7 +25,7 @@ pub(in crate::vulkan) fn 立方体の読み戻しを作る(パス名: &'static s
     })
 }
 
-pub(in crate::vulkan) fn 表の読み戻しを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 受け: vk::Buffer) -> graph::パス宣言<'static> {
+pub(in crate::vulkan) fn 表の読み戻しパスを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 受け: vk::Buffer) -> graph::パス宣言<'static> {
     graph::パス宣言::new(
         "反射率積分表読み戻し",
         vec![(画像, graph::画像用途::転送元)],

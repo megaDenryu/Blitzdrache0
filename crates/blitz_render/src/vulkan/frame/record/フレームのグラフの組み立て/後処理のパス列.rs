@@ -19,7 +19,7 @@ use super::後処理の構成::ポスト構成;
 use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph;
 use crate::vulkan::tonemap::明るさの圧縮の即時定数def::明るさの圧縮の背景;
-use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成の描画入力};
 use 明るさの圧縮パス::{提示画像の消去, 明るさの圧縮が読む画像};
 
 #[allow(clippy::too_many_arguments)]
@@ -27,7 +27,7 @@ pub(super) fn ポストプロセスパス列を積む<'a>(
     グラフ: &mut graph::グラフ<'a>,
     構成: &ポスト構成<'a>,
     基本: &基本画像ハンドル,
-    時間再構成: Option<&'a 時間再構成描画入力>,
+    時間再構成: Option<&'a 時間再構成の描画入力>,
     合成入力: Option<合成入力の注入入力>,
     シーンを描く矩形: シーンを描く矩形,
     消去: 提示画像の消去,

@@ -42,7 +42,7 @@ use crate::時間再構成::時間再構成の描画設定;
 
 pub(crate) use images::動きベクトルの形式;
 pub(crate) use injection::{合成入力の書き戻し先, 合成入力の注入入力};
-pub(crate) use input::{履歴の画像とビューの組, 時間再構成描画入力};
+pub(crate) use input::{履歴の画像とビューの組, 時間再構成の描画入力};
 pub(crate) use 履歴の組def::時間再構成の履歴の組Kind;
 pub(crate) use 履歴の組ごとのパイプラインdef::時間再構成の履歴の組ごとのパイプライン;
 

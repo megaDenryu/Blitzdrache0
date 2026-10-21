@@ -29,12 +29,12 @@ pub(super) struct 積む材料<'a> {
     pub(super) 拡散照度入力: &'a 派生表現の生成入力,
     pub(super) 鏡面畳込み入力一覧: &'a [派生表現の生成入力],
     pub(super) 反射率積分表入力: &'a 派生表現の生成入力,
-    pub(super) 受け: 受けバッファの口,
+    pub(super) 受け: 受けバッファのハンドルの組,
 }
 
 /// 記録が書き込み先に取るバッファのハンドルだけの組。所有は`受けバッファ四点`が持つ。
 #[derive(Clone, Copy)]
-pub(super) struct 受けバッファの口 {
+pub(super) struct 受けバッファのハンドルの組 {
     pub(super) 遠方環境: vk::Buffer,
     pub(super) 拡散照度: vk::Buffer,
     pub(super) 鏡面畳込み: vk::Buffer,

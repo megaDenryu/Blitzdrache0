@@ -15,7 +15,7 @@ use crate::vulkan::合成深度の注入::合成深度の注入入力;
 use crate::vulkan::大気のベイク済み画像の資源::空中遠近の描画入力;
 use crate::vulkan::局所可視性の資源def::局所可視性描画入力;
 use crate::vulkan::後処理の資源::ポスト描画入力;
-use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{合成入力の注入入力, 時間再構成の描画入力};
 use crate::vulkan::重ね描き::重ね描き描画入力;
 use crate::フレーム描画入力def::フレーム描画入力;
 
@@ -33,7 +33,7 @@ pub(super) struct 視点の任意入力の材料 {
     pub(super) 空中遠近合成: Option<空中遠近合成描画入力>,
     pub(super) 空中遠近: Option<空中遠近の描画入力>,
     pub(super) 局所可視性: Option<局所可視性描画入力>,
-    pub(super) 時間再構成: Option<時間再構成描画入力>,
+    pub(super) 時間再構成: Option<時間再構成の描画入力>,
     pub(super) 時間再構成の合成入力: Option<合成入力の注入入力>,
     pub(super) 合成深度の注入: Option<合成深度の注入入力>,
     pub(super) 重ね描き: Option<重ね描き描画入力>,
