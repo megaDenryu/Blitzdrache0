@@ -28,13 +28,13 @@ impl 高さ場諸元 {
         }
         // 区分線形の面は升目の四隅を読むため、どちらの方向にも升目が1つ以上要る。
         if 東方向の格子点数 < 2 || 南方向の格子点数 < 2 {
-            return Err(高さ場の生成Error::格子点数不足 {
+            return Err(高さ場の生成Error::格子点数が足りない {
                 東方向: 東方向の格子点数,
                 南方向: 南方向の格子点数,
             });
         }
         if 東方向の格子点数 > 格子点数上限 || 南方向の格子点数 > 格子点数上限 {
-            return Err(高さ場の生成Error::格子点数過大 {
+            return Err(高さ場の生成Error::格子点数が上限を超えている {
                 東方向: 東方向の格子点数,
                 南方向: 南方向の格子点数,
                 上限: 格子点数上限,
@@ -75,6 +75,6 @@ impl 高さ場諸元 {
     }
 
     pub(super) fn try_calc標本数のusize(&self) -> Result<usize, 高さ場の生成Error> {
-        usize::try_from(self.標本数()).map_err(|_| 高さ場の生成Error::標本数表現不能(self.標本数()))
+        usize::try_from(self.標本数()).map_err(|_| 高さ場の生成Error::標本数をusizeで表せない(self.標本数()))
     }
 }

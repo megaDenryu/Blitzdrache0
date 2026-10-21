@@ -10,13 +10,13 @@ use super::可視パス集合def::可視パス集合;
 use super::詳細段別の並べ替え::段別並べ替え;
 
 #[derive(Default)]
-pub(super) struct 段別ID受け皿 {
+pub(super) struct 段別IDバッファ {
     id列: Vec<u32>,
     段範囲列: Vec<段別描画範囲>,
     並べ替え: 段別並べ替え,
 }
 
-impl 段別ID受け皿 {
+impl 段別IDバッファ {
     pub(super) fn 空にする(&mut self) {
         self.id列.clear();
         self.段範囲列.clear();

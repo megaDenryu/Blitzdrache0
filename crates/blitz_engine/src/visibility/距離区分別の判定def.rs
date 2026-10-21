@@ -64,7 +64,7 @@ impl<'a> 距離区分別の判定<'a> {
         let Some(直方体) = self.直方体 else {
             return self.群のマスク;
         };
-        if self.群のマスク.空か() || self.影の視距離.is_some_and(|視距離| 視距離.外か(カメラからの距離)) {
+        if self.群のマスク.空か() || self.影の視距離.is_some_and(|視距離| 視距離.上限の外か(カメラからの距離)) {
             return 距離区分マスク::default();
         }
         let 光空間の中心 = 直方体.calc写した点(中心);
