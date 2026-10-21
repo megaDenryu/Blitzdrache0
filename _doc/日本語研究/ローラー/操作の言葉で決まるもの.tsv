@@ -300,3 +300,37 @@ zero	crates/blitz_sim/src/cloth/material.rs:25	硬い	硬い物性
 set	crates/blitz_sim/src/cloth/reference/bending.rs:39	set乗数を零	乗数を零化する
 set	crates/blitz_sim/src/cloth/reference/target.rs:33	set乗数を零	乗数を零化する
 apply	crates/blitz_sim/src/cloth/reference/step.rs:62	床で止める	床の押し出しを当てる
+from	crates/blitz_collision/src/接触点集合/二つの線分の最近接の点def.rs:22	二本の線分から求める	from二本の線分
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:29	第1の形の上の位置を選ぶ	calc第1の形の位置 / 第1の形の位置
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:37	第2の形の上の位置を選ぶ	calc第2の形の位置 / 第2の形の位置
+zero	crates/blitz_collision/src/接触点集合/外積の軸へ切り替える優位幅メートルdef.rs:38	優位幅を持たない	zero
+zero	crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs:45	余白を持たない	zero
+empty	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:45	まだ何も無い状態から始める	empty / new
+into	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:73	覚えている軸を取り出す	into最小の貫通の軸 / into覚えている軸
+iter	crates/blitz_collision/src/接触点集合/manifold.rs:43	接触解法の候補点を順に並べる	iter接触解法の候補点
+calc	crates/blitz_collision/src/接触点集合/三角形の射影.rs:22	基準点から最も遠い頂点までの隔たりの上界のメートル	calc基準点から最も遠い頂点までの隔たりの上界メートル
+calc	crates/blitz_collision/src/接触点集合/直方体の射影.rs:24	半分の長さの総和のメートル	calc半分の長さの総和メートル
+from	crates/blitz_collision/src/接触点集合/clip_reference_feature.rs:25	参照面を囲む辺そのものの特徴を組む	from参照面を囲む辺
+to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:29	面から参照の枠を組む	to参照面の枠 / to参照の枠
+try_to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:46	try_面から入射の多角形を組む	try_to入射の多角形
+to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:26	参照の枠を組む	to参照面の枠
+try_to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:37	try_入射の多角形を組む	try_to入射の多角形
+try_calc	crates/blitz_collision/src/接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+try_calc	crates/blitz_collision/src/接触点集合/辺どうしの接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+from	crates/blitz_collision/src/接触点集合/二つの線分の最近接の点def.rs:22	二本の線分から求める	from二本の線分
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:29	第1の形の上の位置を選ぶ	calc第1の形の位置 / 第1の形の位置
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:37	第2の形の上の位置を選ぶ	calc第2の形の位置 / 第2の形の位置
+zero	crates/blitz_collision/src/接触点集合/外積の軸へ切り替える優位幅メートルdef.rs:38	優位幅を持たない	zero
+zero	crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs:45	余白を持たない	zero
+empty	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:45	まだ何も無い状態から始める	empty / new
+into	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:73	覚えている軸を取り出す	into最小の貫通の軸 / into覚えている軸
+iter	crates/blitz_collision/src/接触点集合/manifold.rs:43	接触解法の候補点を順に並べる	iter接触解法の候補点
+calc	crates/blitz_collision/src/接触点集合/三角形の射影.rs:22	基準点から最も遠い頂点までの隔たりの上界のメートル	calc基準点から最も遠い頂点までの隔たりの上界メートル
+calc	crates/blitz_collision/src/接触点集合/直方体の射影.rs:24	半分の長さの総和のメートル	calc半分の長さの総和メートル
+from	crates/blitz_collision/src/接触点集合/clip_reference_feature.rs:25	参照面を囲む辺そのものの特徴を組む	from参照面を囲む辺
+to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:29	面から参照の枠を組む	to参照面の枠 / to参照の枠
+try_to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:46	try_面から入射の多角形を組む	try_to入射の多角形
+to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:26	参照の枠を組む	to参照面の枠
+try_to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:37	try_入射の多角形を組む	try_to入射の多角形
+try_calc	crates/blitz_collision/src/接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+try_calc	crates/blitz_collision/src/接触点集合/辺どうしの接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
