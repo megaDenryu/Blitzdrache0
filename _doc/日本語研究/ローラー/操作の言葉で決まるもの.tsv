@@ -194,3 +194,7 @@ to	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/速度段階.r
 with	crates/blitz_sim/src/拘束グラフ/coloring.rs:39	拘束を並べ替えた	with拘束一覧 / with並べ替えた拘束
 to	crates/blitz_sim/src/拘束グラフ/irregular/neighbors.rs:51	添字へ	to点添字 / into点添字
 step	crates/blitz_sim/src/拘束グラフ/reference/step.rs:10	一刻み進める	step / step参照計算 / step物理刻み
+set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:84	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする
+set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:92	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する
+set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:70	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする
+set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:95	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する

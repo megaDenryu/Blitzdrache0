@@ -13,22 +13,18 @@
 21	コメント	二度目の起床を起こさない。	二度目の起床を行わない。		crates/blitz_sim/src/contact/rest/新しい接触での起床.rs:12	対案2
 26	識別子	小さい方の剛体	識別子が小さい方の剛体	crates/blitz_sim/src/contact/粗い選別/候補の絞り込み.rs:12	crates/blitz_sim/src/contact/粗い選別/候補の絞り込み.rs:12	対案1
 27	識別子	大きい方の剛体	識別子が大きい方の剛体	crates/blitz_sim/src/contact/粗い選別/候補の絞り込み.rs:13	crates/blitz_sim/src/contact/粗い選別/候補の絞り込み.rs:13	対案1
-36	識別子	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:84	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:84	対案0
-37	識別子	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:92	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:92	対案0
-43	識別子	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:70	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:70	対案0
-44	識別子	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:95	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:95	対案0
 47	コメント	一刻みの変位へ写す口を持つのは、	一刻みの変位へ変換するメソッドを持つのは、		crates/blitz_sim/src/拘束グラフ/acceleration.rs:2	対案0
 48	コメント	一刻みの速度の変化へ写す口は	一刻みの速度の変化へ変換するメソッドは		crates/blitz_sim/src/拘束グラフ/acceleration.rs:2	対案0
 49	コメント	添字と側を引く表であり、	添字と側を検索する表であり、		crates/blitz_sim/src/拘束グラフ/adjacency.rs:1	対案0
-50	識別子	辺a	共有辺の点1	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:13	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:13	対案0
-51	識別子	辺b	共有辺の点2	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:14	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:14	対案0
-52	識別子	翼c	翼の点1	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:15	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:15	対案0
-53	識別子	翼d	翼の点2	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:16	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:16	対案0
+50	識別子	辺a	共有辺の第1の点	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:13	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:13	大佐が名を付けた(第1の・第2の にそろえた)
+51	識別子	辺b	共有辺の第2の点	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:14	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:14	大佐が名を付けた(第1の・第2の にそろえた)
+52	識別子	翼c	翼の第1の点	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:15	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:15	大佐が名を付けた(第1の・第2の にそろえた)
+53	識別子	翼d	翼の第2の点	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:16	crates/blitz_sim/src/拘束グラフ/bending_batch.rs:16	大佐が名を付けた(第1の・第2の にそろえた)
 55	コメント	規則格子の題材の仕様。	規則格子の題材の生成条件。		crates/blitz_sim/src/拘束グラフ/grid.rs:12	対案0
 56	識別子	仕様	生成条件	crates/blitz_sim/src/拘束グラフ/grid.rs:52	crates/blitz_sim/src/拘束グラフ/grid.rs:52	対案1
 57	コメント	不規則グラフの題材の仕様。	不規則グラフの題材の生成条件。		crates/blitz_sim/src/拘束グラフ/irregular.rs:24	対案0
 58	識別子	仕様	生成条件	crates/blitz_sim/src/拘束グラフ/irregular.rs:68	crates/blitz_sim/src/拘束グラフ/irregular.rs:68	対案1
 59	コメント	GPUの読み戻しにも同じ式を当てる。	GPUから読み戻した値にも同じ式を当てる。		crates/blitz_sim/src/拘束グラフ/reference.rs:90	対案1
 60	識別子	点を使った	点が使用済みか	crates/blitz_sim/src/拘束グラフ/target_batch.rs:22	crates/blitz_sim/src/拘束グラフ/target_batch.rs:22	大佐が名を付けた
-62	識別子	a	点1	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:10	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:10	対案0
-63	識別子	b	点2	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:11	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:11	対案0
+62	識別子	a	第1の点	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:10	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:10	大佐が名を付けた(第1の・第2の にそろえた)
+63	識別子	b	第2の点	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:11	crates/blitz_sim/src/拘束グラフ/添字付き距離拘束def.rs:11	大佐が名を付けた(第1の・第2の にそろえた)
