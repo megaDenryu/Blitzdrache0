@@ -1,0 +1,13 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	コメント	光のにじみピラミッドの視点ごとのディスクリプタ一式	光のにじみピラミッドの視点ごとのディスクリプタ群		crates/blitz_render/src/vulkan/bloom.rs:1	対案1
+5	識別子	一式	資源	crates/blitz_render/src/vulkan/bloom.rs:36	crates/blitz_render/src/vulkan/bloom.rs:36	対案0
+9	コメント	布シミュレーション一式	布シミュレーションの資源		crates/blitz_render/src/vulkan/cloth.rs:1	対案0
+12	コメント	割り当て済みのセットへ現物を書き込む口は	割り当て済みのセットへ現物を書き込むメソッドは		crates/blitz_render/src/vulkan/descriptor.rs:9	対案0
+17	コメント	未書込のまま	未書き込みのまま		crates/blitz_render/src/vulkan/device.rs:30	対案0
+26	コメント	待機の口	待機メソッド		crates/blitz_render/src/vulkan/gpuの装置.rs:13	対案0
+39	コメント	有効化一式	有効化のまとまり		crates/blitz_render/src/vulkan/headless.rs:2	対案0
+47	コメント	GPU粒子トイ(判断29)一式	GPU粒子トイ(判断29)の資源		crates/blitz_render/src/vulkan/particles.rs:1	大佐が名を付けた
+56	コメント	GPUスキニング一式	GPUスキニングの資源		crates/blitz_render/src/vulkan/skinning.rs:1	対案0
+66	識別子	一式	資源	crates/blitz_render/src/vulkan/tonemap.rs:38	crates/blitz_render/src/vulkan/tonemap.rs:38	対案0
+67	コメント	開発用UI(egui)描画一式	開発用UI(egui)描画の資源		crates/blitz_render/src/vulkan/ui.rs:1	対案0
+72	コメント	XPBDの並列方式の計測一式	XPBDの並列方式の計測の資源		crates/blitz_render/src/vulkan/xpbd計測の資源.rs:1	対案0

@@ -966,3 +966,23 @@ to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み
 to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/空の工程.rs:48	calc読み画像	to読み画像一覧 / to読み画像の組
 名詞	crates/blitz_render/src/vulkan/frame/record/シーン描画パス.rs:15	布ドロー	布の描画入力 / 布描画指定
 check	crates/blitz_render/src/vulkan/frame/record/空の描き方の材料def.rs:32	assert組と一致	check組との一致
+try_	crates/blitz_render/src/vulkan/frame/送信後の結末def.rs:18	try_提示劣化一覧として取り出す	try_into提示劣化一覧 / into_result
+名詞	crates/blitz_render/src/vulkan/bloom.rs:52	縮小一覧	縮小List / 縮小段List
+名詞	crates/blitz_render/src/vulkan/device.rs:21	拡張一覧	拡張List / 有効化する拡張List
+名詞	crates/blitz_render/src/vulkan/geometry.rs:23	頂点一覧	頂点List / 頂点の並び
+名詞	crates/blitz_render/src/vulkan/geometry.rs:23	インデックス一覧	インデックスList / インデックスの並び
+名詞	crates/blitz_render/src/vulkan/gpuの装置.rs:95	資源の確保係を貸す	資源の確保係
+名詞	crates/blitz_render/src/vulkan/headless.rs:55	検証カウンタを複製する	検証カウンタ
+名詞	crates/blitz_render/src/vulkan/headless.rs:59	資源の確保係を貸す	資源の確保係
+calc	crates/blitz_render/src/vulkan/headless.rs:67	タイムスタンプ計測条件を調べる	タイムスタンプ計測条件 / calcタイムスタンプ計測条件
+名詞	crates/blitz_render/src/vulkan/instance.rs:15	拡張一覧	拡張List
+名詞	crates/blitz_render/src/vulkan/pipeline.rs:59	ディスクリプタlayout一覧	ディスクリプタレイアウトList
+名詞	crates/blitz_render/src/vulkan/skinning.rs:38	行列一覧	行列List / スキン行列の並び
+名詞	crates/blitz_render/src/vulkan/swapchain.rs:20	画像一覧	画像List
+名詞	crates/blitz_render/src/vulkan/swapchain.rs:21	画像ビュー一覧	画像ビューList
+try_	crates/blitz_render/src/vulkan/ui.rs:113	try_on見送ったフレーム	try_onフレーム見送り / try_onフレームの見送り
+名詞	crates/blitz_render/src/vulkan/xpbd計測の資源.rs:37	色の区間一覧	色の区間List
+名詞	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:16	フィールド一覧	フィールドList
+try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読み取る	try_parseシェーダー構造体の並び / try_parse構造体の並び
+名詞	crates/blitz_render/src/vulkan/シャドウマップ.rs:33	距離区分別のビュー一覧	距離区分別のビューList / 距離区分別のビューの並び
+名詞	crates/blitz_render/src/vulkan/ディスクリプタ索引機能.rs:33	不足一覧	不足List / 不足項目List
