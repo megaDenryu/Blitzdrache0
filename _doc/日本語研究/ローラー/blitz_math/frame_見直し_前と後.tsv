@@ -1,0 +1,4 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+21	識別子	ジャイロ項を陰的に1段階解く	calcジャイロ項を陰的に解いた角速度	crates/blitz_math/src/frame/慣性テンソルdef.rs:38	crates/blitz_math/src/frame/慣性テンソルdef.rs:38	見直しの対案は助詞を省いた膠着のため大佐が名を付けた
+23	識別子	ジャイロ項を陽的に1段階足す	calcジャイロ項を陽的に足した角速度	crates/blitz_math/src/frame/慣性テンソルdef.rs:49	crates/blitz_math/src/frame/慣性テンソルdef.rs:49	同上
+27	識別子	try_1成分を正規化装置座標へ写す	try_calc正規化装置座標の1成分	crates/blitz_math/src/frame/画素内ずらしdef.rs:47	crates/blitz_math/src/frame/画素内ずらしdef.rs:47	見直しの対案0から下線を除いた
