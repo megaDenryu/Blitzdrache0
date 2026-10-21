@@ -27,7 +27,7 @@ pub(in crate::vulkan) fn try_生成する(
     // shader_draw_parameters: SV_VertexIDの再現に使うSPIR-V DrawParameters機能に必要
     // （`physical_device::機能要件を満たすか`の選定基準と対にする）。
     let mut vulkan11機能 = vk::PhysicalDeviceVulkan11Features::default().shader_draw_parameters(true);
-    // 材質テクスチャ表を非一様な添字で参照し、世代の常駐枚数に満たない残りの要素を未書込のまま束縛するために要る2機能。
+    // 材質テクスチャ表を非一様な添字で参照し、世代の常駐枚数に満たない残りの要素を未書き込みのまま束縛するために要る2機能。
     // 同じ2つを`physical_device`が選定の条件として掛けるため、ここで有効化に失敗する候補は選ばれていない
     // (参照: `crates/blitz_render/src/vulkan/ディスクリプタ索引機能.rs`)。
     // 注意: 表をシェーダーで要素数固定の配列として宣言するため`runtimeDescriptorArray`は要らない。要らない機能を
