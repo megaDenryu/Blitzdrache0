@@ -334,3 +334,33 @@ to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:26	参照�
 try_to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:37	try_入射の多角形を組む	try_to入射の多角形
 try_calc	crates/blitz_collision/src/接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
 try_calc	crates/blitz_collision/src/接触点集合/辺どうしの接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:23	高さの差を傾きへ直す	calc傾き
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:30	メートルを実数添字へ直す	calc実数添字
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:35	実数添字をメートルへ直す	calcメートル
+into	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:38	隣の升目から見た比にする	into隣の升目から見た比
+to	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:88	隣の升目から見た端にする	to隣の升目から見た端
+from	crates/blitz_collision/src/高さ場/高さ場の中の変位def.rs:43	単位向きから読む	from地表の単位向き / from単位向き
+find	crates/blitz_collision/src/高さ場/升目の四隅の高さの供給元def.rs:20	升目の四隅の高さを参照する	find升目の四隅の高さ
+iter	crates/blitz_collision/src/高さ場/カプセルの掃引/candidate.rs:30	並べる	iter候補 / iter
+iter	crates/blitz_collision/src/高さ場/カプセルの掃引/covering.rs:50	升目を並べる	iter升目
+iter	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:49	走査の始まりに在りうる横断を並べる	iter走査開始の横断候補 / iter開始横断
+名詞	crates/blitz_collision/src/高さ場/カプセルの掃引/capsule.rs:74	軸の端点を並べる	軸の端点
+名詞	crates/blitz_collision/src/高さ場/カプセルの掃引/升目の地表の三角形def.rs:58	頂点の隅を並べる	頂点の隅
+try_calc	crates/blitz_collision/src/高さ場/升目の中の比def.rs:54	try_比を0以上1以下へ寄せる	try_calc比を0以上1以下に丸める / try_calc比のクランプ
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/candidate_dispatch.rs:15	候補の方程式を組む	calc候補の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の内側の求解.rs:22	辺と軸の内側の方程式を組む	calc辺と軸の内側の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の端の求解.rs:18	辺と軸の端の方程式を組む	calc辺と軸の端の方程式
+try_calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の端の求解.rs:50	try_辺に触れた最近接を組む	try_calc辺に触れた最近接
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:20	頂点と軸の端の方程式を組む	calc頂点と軸の端の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:30	頂点と軸の内側の方程式を組む	calc頂点と軸の内側の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:62	頂点に触れた最近接を組む	calc頂点に触れた最近接
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:20	面と軸の端の方程式を組む	calc面と軸の端の方程式
+from	crates/blitz_collision/src/高さ場/高さ場の線分の問い合わせdef.rs:83	供給元が答えられる最初の升目から走査を組む	from有効な最初の升目 / calc最初の走査
+calc	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:102	升目を出る端を組む	calc升目を出る端
+zero	crates/blitz_collision/src/高さ場/カプセルの掃引/升目の中の掃引の問い合わせ.rs:31	一歩も動けなかった	zero / from動けなかった割合 / new静止
+from	crates/blitz_collision/src/高さ場/高さ場の線分の問い合わせdef.rs:69	升目の横断の走査を始める	from線分 / calc走査開始
+step	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:76	次の升目へ進む	step次の升目 / step
+step	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:79	隣の升目へ移る	step隣の升目
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:43	面に触れた単位法線	calc面に触れた単位法線
+calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:83	奥側の三角形の高さ	calc奥側の三角形の高さ
+calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:91	手前側の三角形の高さ	calc手前側の三角形の高さ
