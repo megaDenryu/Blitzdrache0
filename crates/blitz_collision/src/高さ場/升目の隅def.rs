@@ -19,7 +19,7 @@ pub enum 升目の隅 {
 
 impl 升目の隅 {
     /// 升目の左手前の格子点から東へいくつ進んだ格子点か。0か1である。
-    pub fn 東へ進む格子点の数(self) -> u32 {
+    pub fn 東への添字の増分(self) -> u32 {
         match self {
             Self::手前右 | Self::奥右 => 1,
             Self::手前左 | Self::奥左 => 0,
@@ -27,7 +27,7 @@ impl 升目の隅 {
     }
 
     /// 升目の左手前の格子点から南へいくつ進んだ格子点か。0か1である。
-    pub fn 南へ進む格子点の数(self) -> u32 {
+    pub fn 南への添字の増分(self) -> u32 {
         match self {
             Self::奥左 | Self::奥右 => 1,
             Self::手前左 | Self::手前右 => 0,
