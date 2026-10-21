@@ -1,0 +1,46 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	識別子	最小の剛体の識別子	最小の識別子	crates/blitz_sim/src/contact/island/contact_island.rs:13	crates/blitz_sim/src/contact/island/contact_island.rs:13	対案0
+1	識別子	ペア一覧	剛体対一覧	crates/blitz_sim/src/contact/island/island_builder.rs:20	crates/blitz_sim/src/contact/island/island_builder.rs:20	対案0
+4	識別子	切り出し	切り出した拘束	crates/blitz_sim/src/contact/island/island_reorder.rs:37	crates/blitz_sim/src/contact/island/island_reorder.rs:37	対案1
+6	コメント	離れた塔が別の島になることは `テストツール/法則/接触島の分け方.rs` が確かめる。	離れた塔が別の島になることは、`テストツール/法則/接触島の分け方.rs` で確かめる。		crates/blitz_sim/src/contact/island/island_tests.rs:2	対案0
+10	コメント	3つ並べた箱の端へ衝撃を加えた細分の末に反対の端まで起きていること、および3つが同じ理由を記録していることを固定する。	3つ並べた箱の端へ衝撃を加えた細分の末に反対の端まで起きていること、および3つが同じ理由を保持していることを固定する。		crates/blitz_sim/src/contact/pipeline/island_wake_tests.rs:4	対案0
+11	識別子	置いた配置	配置	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:28	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:28	対案0
+12	識別子	置いた	配置	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:40	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:40	対案0
+13	識別子	静的箱	静的な直方体	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:80	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:80	対案0
+14	コメント	同一入力の2回実行によるビット一致は`テストツール/決定性/箱の塔の二回の実行の一致.rs`が固定する。	同一入力の2回実行によるビット一致は、`テストツール/決定性/箱の塔の二回の実行の一致.rs` で固定する。		crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:2	対案0
+15	識別子	箱id一覧	箱の識別子一覧	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:11	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:11	対案1
+16	識別子	休止を通った	一度でも休止したか	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:14	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:14	対案0
+19	識別子	id_a	第1の剛体の識別子	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:28	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:28	対案0
+20	識別子	id_b	第2の剛体の識別子	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:28	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:28	対案0
+23	コメント	台帳からの剛体の引き	台帳からの剛体の検索		crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復/参加者の検索.rs:1	対案0
+24	識別子	予測a	第1の予測	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:20	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:20	対案0
+25	識別子	予測b	第2の予測	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:21	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:21	対案0
+26	識別子	台帳a	第1の台帳剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	対案0
+27	識別子	台帳b	第2の台帳剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	対案0
+28	識別子	補正a	第1の参加者の補正	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	対案0
+29	識別子	補正b	第2の参加者の補正	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	対案0
+30	識別子	補正の合計a	第1の参加者の補正の合計	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:57	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:57	対案0
+31	識別子	補正の合計b	第2の参加者の補正の合計	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:58	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:58	対案0
+32	識別子	初回	初回か	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:17	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:17	対案0
+33	識別子	剛体間区間	剛体どうしの接触拘束の区間	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:19	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:19	対案1
+34	識別子	書き戻す	運動状態を動的剛体一覧へ書き戻す	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:59	crates/blitz_sim/src/contact/pipeline/剛体どうしの速度段階.rs:59	対案0
+35	コメント	4つの自律型を統括し	独立した4つの型を統括し		crates/blitz_sim/src/contact/pipeline/剛体の接触の工程def.rs:2	対案0
+36	識別子	初めの下	下の箱の初期の下り向きの成分	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:50	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:50	大佐が名を付けた
+37	識別子	初めの上	上の箱の初期の下り向きの成分	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:51	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:51	大佐が名を付けた
+38	識別子	下の変位	下の箱の変位	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:59	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:59	対案0
+39	識別子	上の変位	上の箱の変位	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:60	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:60	対案0
+40	識別子	変位の内側	変位が上限以内か	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:61	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱tests.rs:61	対案0
+41	識別子	半分	半分の長さ	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱test準備.rs:52	crates/blitz_sim/src/contact/pipeline/坂の上の二段の箱test準備.rs:52	対案0
+42	識別子	持ち込み剛体	剛体どうしの持ち込み履歴項目一覧	crates/blitz_sim/src/contact/pipeline/履歴の引き継ぎ.rs:20	crates/blitz_sim/src/contact/pipeline/履歴の引き継ぎ.rs:20	対案0
+43	識別子	持ち込み静的	静的世界の持ち込み履歴項目一覧	crates/blitz_sim/src/contact/pipeline/履歴の引き継ぎ.rs:34	crates/blitz_sim/src/contact/pipeline/履歴の引き継ぎ.rs:34	対案0
+44	識別子	バッチ組み立て器を作る	接触拘束のバッチの組み立てを作る	crates/blitz_sim/src/contact/pipeline/接触の品質と時間の構成値def.rs:63	crates/blitz_sim/src/contact/pipeline/接触の品質と時間の構成値def.rs:63	対案0
+47	識別子	大域箱	大域の軸平行の直方体	crates/blitz_sim/src/contact/pipeline/接触の空間と世界def.rs:35	crates/blitz_sim/src/contact/pipeline/接触の空間と世界def.rs:35	対案2
+48	識別子	最も薄い半分	最も薄い向きの半分の長さ	crates/blitz_sim/src/contact/pipeline/接触の空間と世界def.rs:58	crates/blitz_sim/src/contact/pipeline/接触の空間と世界def.rs:58	対案0
+49	コメント	累積インパルス	累積力積		crates/blitz_sim/src/contact/pipeline/接触履歴の保持def.rs:2	対案1
+50	識別子	初期配置を記録する	初期配置を保持する	crates/blitz_sim/src/contact/pipeline/接触履歴の保持def.rs:31	crates/blitz_sim/src/contact/pipeline/接触履歴の保持def.rs:31	対案0
+53	コメント	刻み1本の工程を本番の経路と別に綴っているのは、	刻み1本の工程を本番の経路と別に書いているのは、		crates/blitz_sim/src/contact/pipeline/物理刻みの工程.rs:20	大佐が名を付けた
+57	コメント	細分ごとの接触点を綴る計器がこの値だけを読むためである。	細分ごとの接触点を出力する計器がこの値だけを読むためである。		crates/blitz_sim/src/contact/pipeline/細分の工程.rs:23	大佐が名を付けた
+59	識別子	巡	巡回番号	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:19	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:19	対案1
+60	識別子	参加点a	剛体の参加点	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:43	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:43	対案0
+61	識別子	参加点b	静的世界の参加点	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:44	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:44	対案0
+62	識別子	適用後のaの運動状態	適用後の運動状態	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:53	crates/blitz_sim/src/contact/pipeline/速度段階の工程.rs:53	対案0

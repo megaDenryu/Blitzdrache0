@@ -151,3 +151,35 @@ as	crates/blitz_sim/src/contact/scene/坂の幾何.rs:58	世界から世界へ�
 from	crates/blitz_sim/src/contact/scene/細分の粘着の行.rs:57	積んだ行の向きと乗数の増分から決める	from行の向きと乗数の増分 / calc仮の接線の乗数
 from	crates/blitz_sim/src/contact/scene/細分の静止摩擦の逐次射影.rs:37	射影の結果と解の状態から決める	from射影結果と解の状態
 find	crates/blitz_sim/src/contact/scene/許容差の境界の走査def.rs:45	下端から連続して保持する最後の正接	find保持限界の正接 / find連続保持する最大の正接
+empty	crates/blitz_sim/src/contact/island/island_range.rs:20	空	empty / Default::default
+名詞	crates/blitz_sim/src/contact/island/island_union_find.rs:59	島マップ	島ごとの動的剛体Map / 代表元ごとの剛体Map
+empty	crates/blitz_sim/src/contact/pipeline/刻みの初めに取り出した作用def.rs:17	空	empty / Default::default
+名詞	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:74	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走中として解く / 粘着の候補を捨てて滑走へ移行する
+名詞	crates/blitz_sim/src/contact/pipeline/接触の工程errordef.rs:16	剛体エラー	剛体の操作Error
+名詞	crates/blitz_sim/src/contact/pipeline/接触の工程errordef.rs:43	クォータニオンエラー	クォータニオンの生成Error
+try_	crates/blitz_sim/src/contact/pipeline/物理刻みの工程.rs:24	一刻み進めて細分ごとのバッチを返す	try_一刻み進めて細分ごとのバッチを返す
+try_	crates/blitz_sim/src/contact/pipeline/物理刻みの工程.rs:37	休止を判定せずに一刻み進める	try_休止を判定せずに一刻み進める
+名詞	crates/blitz_sim/src/contact/pipeline/解法の計器.rs:11	production	本番
+名詞	crates/blitz_sim/src/contact/pipeline/静的世界の位置反復.rs:65	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走中として解く / 粘着の候補を捨てて滑走へ移行する
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:93	相対の位置を世界の位置として読む	to世界の位置 / toワールド位置
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:98	大域の原点として読む	to大域の原点 / to大域ワールド位置
+from	crates/blitz_sim/src/contact/静止摩擦/接触点の仮の接線の乗数def.rs:32	射影の結果と解の状態から決める	from射影の結果と解の状態
+from	crates/blitz_sim/src/contact/静止摩擦/接触点の仮の接線の乗数def.rs:45	積んだ行の向きと乗数の増分から決める	from積んだ行の向きと乗数の増分
+from	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:50	剛体の粗い位置から選ぶ	from剛体の粗い位置 / from配置の粗い位置
+from	crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:19	二つの長さから組む	from二つの長さ / from余白と優位幅
+from	crates/blitz_sim/src/contact/非貫通/接触点集合の法線の同時解def.rs:29	接触点集合を同時に解く	from行の一覧 / from接触点集合の行
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:46	錨を置き直した状態	with錨を置き直した / with置き直した錨
+with	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐.rs:30	一点の仮の乗数を足した集計	with一点の仮の乗数 / apply一点の仮の乗数
+from	crates/blitz_sim/src/contact/非貫通/法線の有効集合def.rs:22	貫通と乗数から始める	from貫通と乗数 / from行の一覧
+from	crates/blitz_sim/src/contact/非貫通/接触点集合の法線の有効逆質量行列def/reduced_system.rs:24	有効な行だけを抜き出す	from有効集合 / from有効な行
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:62	仮の乗数を確定した状態	with確定した仮の乗数 / with確定した乗数
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:70	接線の乗数を零へ解放した状態	with接線の乗数を零へ解放 / with零へ解放した乗数
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:78	接触点集合が滑走中になった状態	with滑走中 / with接触点集合が滑走中
+with	crates/blitz_sim/src/contact/非貫通/非貫通の一細分の解の状態def.rs:66	乗数の増分を足した状態	with乗数の増分 / apply乗数の増分
+to	crates/blitz_sim/src/contact/非貫通/非貫通の接触点集合の一行def.rs:109	乗数の増分を足した解の状態	to更新後の解の状態 / calc乗数の増分を足した解の状態
+try_calc	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:70	try_剛体の相対の直方体を組む	try_calc剛体の相対の直方体 / try_to剛体の相対の直方体
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:77	try_静的な直方体を相対の形へ写す	try_to相対の直方体 / try_to相対の形
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:19	try_接触点を基準原点からの変位へ写す	try_to基準原点からの変位 / try_接触点を基準原点からの変位へ変換する
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:32	try_接触法線をワールドへ写す	try_toワールドの接触法線 / try_toワールド接触法線
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:43	try_メートルへ狭める	try_toメートル / try_to単精度のメートル
+to	crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:27	直方体どうしの問い合わせを組む	to直方体どうしの問い合わせ / to直方体どうしの接触点集合の問い合わせ
