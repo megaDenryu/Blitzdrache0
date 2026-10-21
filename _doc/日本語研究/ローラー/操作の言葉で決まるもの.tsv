@@ -1281,3 +1281,50 @@ mut	crates/blitz_app/src/画面へ重ねるui/panel.rs:29	スライダーへ貸�
 名詞	crates/blitz_app/src/input/カメラ操作の適用の方式def.rs:22	カメラ操作の適用の方式	カメラ操作の適用Kind
 名詞	crates/blitz_app/src/input/ゲーム操作の適用.rs:16	ゲーム操作の適用の方式	ゲーム操作の適用Kind
 take	crates/blitz_app/src/input/操作入力の配り.rs:39	次の刻みぶんを取り出す	take次の刻み / take次の刻みの操作入力
+try_to	crates/blitz_appearance/src/大気媒体.rs:14	try_大気散乱媒体へ写す	try_to大気散乱媒体
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:11	aerial_distance_record	空中遠近の最遠距離の記録def
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:13	clock	時間帯def
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:15	thinning	遠方環境の間引きdef
+update	crates/blitz_appearance/src/時間帯と大気/aerial_distance_record.rs:25	記録する	update最遠距離 / 記録を追加する
+calc	crates/blitz_appearance/src/時間帯と大気/大気入力の材料def.rs:52	追加の視点の空中遠近を組む	calc追加の視点の空中遠近
+calc	crates/blitz_appearance/src/時間帯と大気/大気入力の材料def.rs:61	スカイビュー条件を組む	calcスカイビュー観測条件
+calc	crates/blitz_appearance/src/時間帯と大気/天空からの焼き上げ入力の組み立て.rs:24	天空から焼き上げ入力を組む	calc天空からの焼き上げ入力 / calc焼き上げ入力の組
+calc	crates/blitz_appearance/src/時間帯と大気/天空からの焼き上げ入力の組み立て.rs:43	天空から追加の視点の空中遠近を組む	calc天空からの追加の視点の空中遠近
+update	crates/blitz_appearance/src/時間帯と大気/天空の時刻と照明def.rs:90	ライティングを導き直す	updateライティング
+to	crates/blitz_appearance/src/時間帯と大気/天空の見え方の構成def.rs:41	空の宣言から天空の時刻と照明を作る	to天空の時刻と照明
+update	crates/blitz_appearance/src/時間帯と大気/太陽天頂区間の記録def.rs:35	記録する	update区間 / 記録を追加する
+to	crates/blitz_appearance/src/時間帯と大気/時間帯と大気def.rs:50	再現条件を組む	to空の再現条件 / calc再現条件
+calc	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:83	焼き上げ入力を組む	calc焼き上げ入力の組
+calc	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:114	遠方環境入力を組む	calc遠方環境の入力
+into	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:126	焼く判断へ分ける	into焼く判断
+new	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定の発行元def.rs:19	払い出す	new
+empty	crates/blitz_appearance/src/時間帯と大気/焼き上げ入力の組def.rs:30	何も焼かない	empty
+empty	crates/blitz_appearance/src/時間帯と大気/確定を待つ焼き上げの判断def.rs:34	何も焼かない	empty
+calc	crates/blitz_appearance/src/時間帯と大気/空中遠近の入力def.rs:37	条件を組む	calc空中遠近観測条件
+calc	crates/blitz_appearance/src/時間帯と大気/空入力の組み立て.rs:17	空入力を作る	calc空入力
+名詞	crates/blitz_appearance/src/時間帯と大気/自動露出の経過秒の作り方def.rs:5	自動露出の経過秒の作り方	自動露出の経過秒Kind / 自動露出経過秒Kind
+名詞	crates/blitz_appearance/src/時間帯と大気/自動露出の経過秒源def.rs:15	刻みの決め方	刻みKind / 刻み方式Kind
+to	crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離tests.rs:52	ワールドの向きへ写す	toワールド位置
+update	crates/blitz_appearance/src/時間帯と大気/遠方環境の鍵の記録def.rs:28	記録する	update判定結果 / 記録を追加する
+to	crates/blitz_appearance/src/時間帯と大気/遠方環境の鍵の記録def.rs:48	直近の鍵の表記	to直近の鍵の表記 / to直近の鍵の文字列
+to	crates/blitz_appearance/src/時間帯と大気/遠方環境入力の材料def.rs:41	尺度を組む	to天空放射輝度の尺度 / calc天空放射輝度の尺度
+名詞	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての不整合def.rs:1	フレームの組み立ての不整合def.rs	フレームの組み立ての整合の確認Errordef.rs
+into	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def.rs:52	整合を確かめる前の方式へ戻す	into整合を確かめる前のフレームの組み立ての方式 / into整合を確かめる前の方式
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:41	拡散間接を環境のみへ落とした	with拡散間接環境のみ / with環境のみの拡散間接方式
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:49	時間再構成を外した	with時間再構成なし / with時間再構成を使わない
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:64	ポスト処理を外した	withポスト処理なし / withポスト処理を組まない
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:70	空中遠近合成を外した	with空中遠近合成なし / with空中遠近合成を合成しない
+to	crates/blitz_appearance/src/見え方の描画入力の組み立て/レンダラーの生成条件の作成.rs:19	レンダラーの生成条件を作る	toレンダラーの生成条件 / calcレンダラーの生成条件
+from	crates/blitz_appearance/src/見え方の描画入力の組み立て/世界級の遠景の有無def.rs:20	new	from真偽 / from世界級の遠景があるか / from有無
+set	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/時計と露出を進めた描画の手順def.rs:24	天空の時刻を書き換える	set天空の時刻
+set	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/時計と露出を進めた描画の手順def.rs:30	天空へ太陽天頂区間の上書きを書き込む	set天空の太陽天頂区間の上書き / apply天空の太陽天頂区間の上書き
+from	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順の世代def.rs:18	発行元から手順を始める前の世代を生成する	from発行元 / from手順開始前
+as	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順の世代def.rs:31	最後に始めた手順の世代と等しいことを確かめる	assert_世代一致 / check世代一致
+to	crates/blitz_appearance/src/見え方の描画入力の組み立て/局所可視性の描画設定の作成.rs:17	局所可視性の描画設定を作る	to局所可視性の描画設定
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:56	空ありへ上書きした	with空あり / with空ありの既定
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:66	空の描画を外した	with空の描画なし / with空の描画を外す
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:74	太陽円盤を消した	with太陽円盤なし / with太陽円盤を消す
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:83	露出を時刻別固定へ落とした	with時刻別固定露出 / with露出方式時刻別固定
+try_	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率def.rs:58	try_補正段を掛ける	try_apply補正段 / try_calc補正段を掛けた倍率
+step	crates/blitz_appearance/src/視点の配線/画素内ずらしの列を選ぶ描画機会の番号def.rs:23	次の描画機会の番号	step次の番号 / step次の描画機会の番号
+calc	crates/blitz_appearance/src/視点の配線/視点の履歴def.rs:145	カメラ大域位置を組み立てる	calcカメラ大域位置
