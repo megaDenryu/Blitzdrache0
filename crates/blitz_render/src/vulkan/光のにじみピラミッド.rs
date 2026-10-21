@@ -23,31 +23,31 @@ impl 光のにじみピラミッド {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, フル解像度: vk::Extent2D) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 寸法一覧 = 段の寸法列(フル解像度);
-        let mut 一式 = Self {
+        let mut ピラミッド = Self {
             縮小一覧: Vec::new(),
             拡大一覧: Vec::new(),
             寸法一覧,
         };
-        for 添字 in 0..一式.寸法一覧.len() {
-            let 寸法 = 一式.寸法一覧[添字];
+        for 添字 in 0..ピラミッド.寸法一覧.len() {
+            let 寸法 = ピラミッド.寸法一覧[添字];
             match HDRターゲット::try_new(確保係, 寸法) {
-                Ok(画像) => 一式.縮小一覧.push(画像),
+                Ok(画像) => ピラミッド.縮小一覧.push(画像),
                 Err(誤り) => {
-                    一式.破棄する(device);
+                    ピラミッド.破棄する(device);
                     return Err(誤り);
                 }
             }
-            if 添字 + 1 < 一式.寸法一覧.len() {
+            if 添字 + 1 < ピラミッド.寸法一覧.len() {
                 match HDRターゲット::try_new(確保係, 寸法) {
-                    Ok(画像) => 一式.拡大一覧.push(画像),
+                    Ok(画像) => ピラミッド.拡大一覧.push(画像),
                     Err(誤り) => {
-                        一式.破棄する(device);
+                        ピラミッド.破棄する(device);
                         return Err(誤り);
                     }
                 }
             }
         }
-        Ok(一式)
+        Ok(ピラミッド)
     }
 
     /// 明るさの圧縮が読む最終結果のビュー。2段以上なら拡大チェーンの最上段、1段のみなら縮小結果。

@@ -73,7 +73,7 @@ impl 全画面パスのパイプライン {
         結果
     }
 
-    /// `create_graphics_pipelines`の生成結果から組を作り、失敗していたらレイアウトをその場で片付ける。ブレンドや深度の要否が違う全画面パス(空中遠近合成・時間再構成)も、失敗時の後始末は同じであるためこの口を通る。
+    /// `create_graphics_pipelines`の生成結果から組を作り、失敗していたらレイアウトをその場で片付ける。ブレンドや深度の要否が違う全画面パス(空中遠近合成・時間再構成)も、失敗時の後始末は同じであるためこの関数を経由する。
     pub(crate) fn try_生成結果から取り出す(device: &ash::Device, layout: vk::PipelineLayout, 生成結果: Result<Vec<vk::Pipeline>, (Vec<vk::Pipeline>, vk::Result)>) -> Result<Self, レンダラーError> {
         match 生成結果 {
             Ok(一覧) => {

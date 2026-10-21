@@ -70,8 +70,8 @@ impl 読み戻しの受け皿 {
 
     /// 前提: コピーの送信がフェンス待機で完了済みである。
     pub(super) fn try_読む(&self, device: &ash::Device) -> Result<布の読み戻し, レンダラーError> {
-        let 粒子のバイト列 = self.粒子.try_ホスト可視のバイト列を写し取る(device, self.粒子のバイト数)?;
-        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列を写し取る(device, self.乗数のバイト数)?;
+        let 粒子のバイト列 = self.粒子.try_ホスト可視のバイト列をコピーする(device, self.粒子のバイト数)?;
+        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列をコピーする(device, self.乗数のバイト数)?;
         let mut 乗数一覧: Vec<f32> = 乗数のバイト列.chunks_exact(乗数1件のバイト数).map(|塊| 単精度(塊, 0)).collect();
         let mut 目標拘束のラグランジュ乗数一覧 = 乗数一覧.split_off(self.距離拘束の数);
         let 曲げ拘束のラグランジュ乗数一覧 = 目標拘束のラグランジュ乗数一覧.split_off(self.目標拘束の数);

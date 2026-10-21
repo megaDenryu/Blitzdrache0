@@ -59,8 +59,8 @@ impl 読み戻しの受け皿 {
 
     /// 前提: コピーの送信がフェンス待機で完了済みである。
     pub(super) fn try_読む(&self, device: &ash::Device) -> Result<(Vec<[f32; 4]>, Vec<f32>), レンダラーError> {
-        let 位置のバイト列 = self.位置.try_ホスト可視のバイト列を写し取る(device, self.点の数 * 16)?;
-        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列を写し取る(device, self.拘束の数 * 4)?;
+        let 位置のバイト列 = self.位置.try_ホスト可視のバイト列をコピーする(device, self.点の数 * 16)?;
+        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列をコピーする(device, self.拘束の数 * 4)?;
         let 位置 = 位置のバイト列.chunks_exact(16).map(|塊| [単精度(塊, 0), 単精度(塊, 4), 単精度(塊, 8), 単精度(塊, 12)]).collect();
         let 乗数 = 乗数のバイト列.chunks_exact(4).map(|塊| 単精度(塊, 0)).collect();
         Ok((位置, 乗数))
