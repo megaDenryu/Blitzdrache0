@@ -7,6 +7,7 @@
 #   パスはすべてリポジトリのルートからの相対パス。対象はファイルかディレクトリで、差分のファイルを並べてもよい。
 #
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
+# 前の回が時間切れで終わったときは、表示された会話の ID を GEMINI_CONVERSATION に入れて走らせると、その会話の続きから始める。
 # 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 7200)
 #
 # 時間切れで結果のファイルが無いときは、同じ会話の続きで残りを終えさせる。フィルタに止められたときと、結果のファイルが無いときは、新しい会話で1回だけやり直す。やり直しは合わせて1回まで。
@@ -96,7 +97,12 @@ needs_retry() {
   echo "結果のファイルが無い"; return 0
 }
 
-output="$(run_new)"
+if [ -n "${GEMINI_CONVERSATION:-}" ]; then
+  echo "[gemini-japanese-check] 前の会話 ${GEMINI_CONVERSATION} の続きから始める"
+  output="$(run_continue "$GEMINI_CONVERSATION")"
+else
+  output="$(run_new)"
+fi
 if reason="$(needs_retry "$output")"; then
   conversation="$(find_conversation || true)"
   if [ "$reason" = "時間切れ" ] && [ -n "$conversation" ]; then
@@ -108,6 +114,8 @@ if reason="$(needs_retry "$output")"; then
   fi
   if reason="$(needs_retry "$output")"; then
     echo "[gemini-japanese-check] やり直しても結果が得られない: ${reason}" >&2
+    last="$(find_conversation || true)"
+    [ -n "$last" ] && echo "[gemini-japanese-check] 続きから始めるには: GEMINI_CONVERSATION=${last} を付けて走らせ直す" >&2
     echo "$output" | tail -30 >&2
     exit 1
   fi
