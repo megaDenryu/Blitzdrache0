@@ -23,7 +23,7 @@ impl 剛体の接触の一刻みの工程 {
     #[cfg(test)]
     pub(in crate::contact) fn 一刻み進めて細分ごとのバッチを返す(&mut self, 台帳: &mut 剛体の台帳) -> Result<Vec<接触拘束の二つのバッチ>, 接触の工程Error> {
         self.try_構造変更を反映する(台帳)?;
-        let mut 作用 = self.try_作用を取り出す(台帳)?;
+        let mut 作用 = self.try_take動的な剛体の作用(台帳)?;
         let mut 細分ごと = Vec::new();
         for _ in 0..self.品質と時間の構成値.細分数().値() {
             細分ごと.push(self.try_一細分進める(台帳, &mut 作用, 休止の判定の実施::行う)?);
@@ -40,7 +40,7 @@ impl 剛体の接触の一刻みの工程 {
 
     fn try_休止の判定を選んで一刻み進める(&mut self, 台帳: &mut 剛体の台帳, 休止の判定: 休止の判定の実施) -> Result<(), 接触の工程Error> {
         self.try_構造変更を反映する(台帳)?;
-        let mut 作用 = self.try_作用を取り出す(台帳)?;
+        let mut 作用 = self.try_take動的な剛体の作用(台帳)?;
         for _ in 0..self.品質と時間の構成値.細分数().値() {
             self.try_一細分進める(台帳, &mut 作用, 休止の判定)?;
         }
@@ -61,11 +61,11 @@ impl 剛体の接触の一刻みの工程 {
     }
 
     // 工程2: 動的な剛体の蓄積器を空へ戻し、この刻みの入力と最初の細分だけへ渡す衝撃を受け取る。
-    pub(super) fn try_作用を取り出す(&self, 台帳: &mut 剛体の台帳) -> Result<刻みの初めに取り出した作用, 接触の工程Error> {
+    pub(super) fn try_take動的な剛体の作用(&self, 台帳: &mut 剛体の台帳) -> Result<刻みの初めに取り出した作用, 接触の工程Error> {
         let 動的な識別子一覧: Vec<_> = 台帳.剛体一覧().iter().filter(|剛体| matches!(剛体.運動種別(), 運動Kind::動的 { .. })).map(|剛体| 剛体.識別子()).collect();
         let mut 作用 = 刻みの初めに取り出した作用::空();
         for 識別子 in 動的な識別子一覧 {
-            let (入力, 衝撃) = 台帳.try_作用を取り出す(識別子)?;
+            let (入力, 衝撃) = 台帳.try_take作用(識別子)?;
             作用.一つの剛体の作用を足す(識別子, 入力, 衝撃);
         }
         Ok(作用)

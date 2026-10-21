@@ -35,7 +35,7 @@ impl 剛体の台帳 {
     }
 
     // 工程2の取り出し。物理刻みの開始で動的な剛体ごとに1回呼び、蓄積器を空へ戻す。
-    pub(crate) fn try_作用を取り出す(&mut self, 識別子: 剛体の識別子) -> Result<(一刻みの入力, 一度だけ適用する衝撃), 剛体の操作Error> {
-        self.try_書き換える(識別子)?.try_作用を取り出す()
+    pub(crate) fn try_take作用(&mut self, 識別子: 剛体の識別子) -> Result<(一刻みの入力, 一度だけ適用する衝撃), 剛体の操作Error> {
+        self.try_書き換える(識別子)?.try_take作用()
     }
 }

@@ -26,7 +26,7 @@ fn 端へ加えた衝撃が細分一本で三つの箱の島の全部を同じ�
     let Ok(()) = 工程.try_構造変更を反映する(&mut 台帳) else {
         panic!("構造変更の反映に失敗した");
     };
-    let Ok(mut 作用) = 工程.try_作用を取り出す(&mut 台帳) else {
+    let Ok(mut 作用) = 工程.try_take動的な剛体の作用(&mut 台帳) else {
         panic!("作用の取り出しに失敗した");
     };
     let Ok(_この細分のバッチ) = 工程.try_一細分進める(&mut 台帳, &mut 作用, 休止の判定の実施::行う) else {
