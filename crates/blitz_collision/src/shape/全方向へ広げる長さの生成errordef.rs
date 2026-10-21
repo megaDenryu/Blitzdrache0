@@ -2,7 +2,7 @@
 
 use thiserror::Error;
 
-/// 全方向へ広げる長さの生成が拒否する理由。
+/// 全方向へ広げる長さの生成で失敗した理由。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 全方向へ広げる長さの生成Error {
     /// 広げる長さが有限でない値だった。
