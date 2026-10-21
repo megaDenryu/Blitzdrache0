@@ -10,7 +10,7 @@ impl チャンク台帳 {
     pub fn try_calc現在使用量(&self) -> Result<ストリーミングメモリ量, チャンク台帳の更新Error> {
         let mut 合計 = ストリーミングメモリ量::default();
         for 記録 in self.登録一覧.values() {
-            合計 = 合計.加算する(calc記録の使用量(記録)).ok_or(チャンク台帳の更新Error::使用量オーバーフロー)?;
+            合計 = 合計.加算する(calc記録の使用量(記録)).ok_or(チャンク台帳の更新Error::使用量超過)?;
         }
         Ok(合計)
     }
