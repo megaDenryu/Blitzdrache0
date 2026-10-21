@@ -23,7 +23,7 @@ mod 導出の運動tests;
 mod 接触点集合の生成が読む長さdef;
 
 pub(in crate::contact) use derivation::try_calc細分の運動から接触点集合の生成が読む長さ;
-// 余白だけを導く口は、余白を単独で固定する反証の材料が読む。本番の経路は上の対で導く口だけを通る。
+// 余白だけを導く関数は、余白を単独で固定する反証の材料が読む。本番の経路は上の対で導く関数だけを通る。
 #[cfg(test)]
 pub(in crate::contact) use derivation::try_calc細分の運動から接触生成の余白;
 pub(in crate::contact) use motion::接触生成の余白を導く形の運動;
