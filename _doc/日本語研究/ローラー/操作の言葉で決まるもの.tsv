@@ -943,3 +943,16 @@ into	crates/blitz_render/src/vulkan/gpuの装置/組み立て途中のgpuの装�
 to	crates/blitz_render/src/vulkan/ui/descriptor/補間ごとのサンプラーdef.rs:61	tovulkanのフィルター	to_vulkanのフィルター / to_vk_filter
 check	crates/blitz_render/src/vulkan/ui/部分の書き換え/待っている部分の書き換えdef.rs:35	try_テクスチャの内側か確かめる	checkテクスチャの内側 / checkテクスチャ領域内
 empty	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def.rs:24	空で作る	empty / from容量
+to	crates/blitz_render/src/vulkan/時間再構成の資源def/bind.rs:47	fn to標本器つきで結ぶ履歴(&self, ビュー: vk::ImageView) -> 結ぶ現物	toサンプラー付き画像 / toサンプラー付きの結ぶ現物
+calc	crates/blitz_render/src/vulkan/時間再構成の資源def/setting.rs:19	pub(crate) fn 即時定数を組み立てる	calc即時定数バイト列 / 即時定数バイト列を作る
+名詞	crates/blitz_render/src/vulkan/時間再構成の資源def/pipeline/固定機能.rs:55	.push_next(&mut rendering情報);	描画情報 / パイプライン描画情報
+from	crates/blitz_render/src/vulkan/pipeline/色パスの深度状態def.rs:22	方式から決める	from方式 / from深度プリパス方式
+名詞	crates/blitz_render/src/vulkan/pipeline/グラフィックスパイプライン.rs:59	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef/assemble.rs:55	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/点光源の影のパイプラインdef/assemble.rs:46	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/空パイプラインdef/assemble.rs:48	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/空中遠近合成パイプラインdef/assemble.rs:55	rendering情報	動的描画情報 / 動的レンダリング情報
+iter	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光の並び.rs:43	局所光レコードを先頭から順に返す	iter局所光レコード
+from	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光レコード内容def.rs:37	点光として写す	from点光 / from点光源
+to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ格子の読み戻し.rs:42	区間表へ意味づける	to区間一覧 / toセルの光の区間List
+to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ選別の束縛.rs:12	クラスタ選別が読むバッファ組を全スロットぶん返す	全スロットのクラスタ選別用バッファ組 / toクラスタ選別の全スロットのバッファ組List
