@@ -912,3 +912,20 @@ try_from	crates/blitz_render/src/vulkan/材質資源表/世代の常駐枚数.rs
 名詞	crates/blitz_render/src/vulkan/材質資源表/材質テクスチャ役割def.rs:17	材質テクスチャ役割	材質テクスチャ役割Kind
 from	crates/blitz_render/src/vulkan/材質資源表/材質特徴集合def.rs:29	役割ごとの有無から導出する	from役割ごとの有無 / from有無
 名詞	crates/blitz_render/src/vulkan/材質資源表/材質資源表def.rs:43	最初の世代の公開	初期世代公開状態Kind / 初期世代公開Kind
+名詞	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe.rs:25	受け皿一式	読み戻し受け皿の組 / 読み戻しの受け皿 / 受け皿の組
+try_	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe/読み戻しの受け皿.rs:17	try_確保する	try_new / try_fromテクセル数一覧
+into	crates/blitz_render/src/vulkan/graph/builder.rs:112	分解する	into構成要素 / intoタプル
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:40	宣言済みの画像を参照する	宣言済み画像 / 画像
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:48	宣言済みの画像の寸法を参照する	宣言済み画像の寸法 / 画像の寸法
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:55	宣言済みのバッファを参照する	宣言済みバッファ / バッファ
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:17	画像レジストリ	画像台帳
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:18	エントリ一覧	エントリList
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:39	ハンドルの指すエントリを参照する	エントリ
+名詞	crates/blitz_render/src/vulkan/graph/カラー添付列def.rs:23	カラー添付列	カラーアタッチメントKind / カラーアタッチメント構成
+to	crates/blitz_render/src/vulkan/graph/カラー添付列def.rs:61	記述を並べる	toアタッチメント記述列 / to記述list
+名詞	crates/blitz_render/src/vulkan/graph/バッファの登録簿.rs:32	ハンドルの指すエントリを参照する	エントリ
+名詞	crates/blitz_render/src/vulkan/graph/パスの名前listdef.rs:17	範囲を取り出す	範囲のList / 部分List
+to	crates/blitz_render/src/vulkan/graph/動的レンダリング.rs:56	クリア指定からロード操作とクリア値を導出する	クリア指定のロード操作とクリア値 / toロード操作とクリア値
+to	crates/blitz_render/src/vulkan/graph/usage/バッファ用途の写像.rs:11	状態へ写像する	toバッファ状態 / to同期状態
+to	crates/blitz_render/src/vulkan/graph/usage/画像用途の写像.rs:10	状態へ写像する	to画像状態 / to同期状態
+iter	crates/blitz_render/src/vulkan/graph/バッファバリアの導出/バッファバリアの導出結果.rs:28	パス順に読み出す	iterパス順のバリア / iterパス順

@@ -1,0 +1,8 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+4	コメント	入力の記録	入力		crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs.rs:1	対案0
+6	コメント	計算の発行する計算の班数	計算の発行で指定する計算の班数		crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs.rs:4	対案1
+20	識別子	受け	コピー先バッファ	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe/record/複写パス.rs:11	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe/record/複写パス.rs:11	対案1
+27	コメント	部分的に生成された束は呼び出し元から見えない。	部分的に生成された束縛は呼び出し元から見えない。		crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/大気のベイク済み画像の束縛def/create.rs:3	大佐が名を付けた
+28	識別子	ディスクリプタ五点	生成ディスクリプタの組	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/大気のベイク済み画像の束縛def/create/descriptors.rs:25	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/大気のベイク済み画像の束縛def/create/descriptors.rs:25	対案2
+37	コメント	書く量は画像1枚ぶんの記述子であり、	書く量は画像1枚ぶんのディスクリプタであり、		crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/空中遠近合成ディスクリプタdef.rs:11	対案0
+38	識別子	二本	サンプラー配列	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/空中遠近合成ディスクリプタdef/create.rs:27	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/空中遠近合成ディスクリプタdef/create.rs:27	対案2
