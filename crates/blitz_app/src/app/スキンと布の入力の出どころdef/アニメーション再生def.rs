@@ -28,8 +28,8 @@ impl アニメーション再生 {
         if 残り.is_empty() {
             return None;
         }
-        let クリップa = 取り出す(&mut 残り, 主クリップ名);
-        let クリップb = if 残り.is_empty() { None } else { Some(取り出す(&mut 残り, 副クリップ名)) };
+        let クリップa = take指定名か先頭のクリップ(&mut 残り, 主クリップ名);
+        let クリップb = if 残り.is_empty() { None } else { Some(take指定名か先頭のクリップ(&mut 残り, 副クリップ名)) };
         Some(Self {
             スキン,
             主クリップ: クリップa,
@@ -51,7 +51,7 @@ impl アニメーション再生 {
 
 /// 指定名のクリップがあればそれを、無ければ先頭を取り出す。
 /// 前提: 一覧は空でないこと(呼び出し元が確認済み)。
-fn 取り出す(一覧: &mut Vec<アニメーションクリップ>, 名前: &str) -> アニメーションクリップ {
+fn take指定名か先頭のクリップ(一覧: &mut Vec<アニメーションクリップ>, 名前: &str) -> アニメーションクリップ {
     let 添字 = 一覧.iter().position(|クリップ| クリップ.名前() == 名前).unwrap_or(0);
     一覧.swap_remove(添字)
 }
