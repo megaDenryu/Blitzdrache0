@@ -425,3 +425,22 @@ from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:17	平面
 from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:22	点と球の隔たりから組む	from点と球の隔たり
 from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:29	直線と球の隔たりから組む	from直線と球の隔たり
 名詞	crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs:30	線分と平面の関わりを判ずる	線分と平面の位置関係を判定する / 線分と平面の交差状態を判定する
+find	crates/blitz_engine/src/asset/catalog.rs:54	パスを参照する	findパス / find生成物
+find	crates/blitz_engine/src/asset/catalog.rs:58	項目を参照する	find項目
+iter	crates/blitz_engine/src/asset/catalog.rs:63	全項目を走査する	iter全項目 / iter項目
+as	crates/blitz_engine/src/asset/id.rs:21	文字列を返す	文字列 / as_str
+check	crates/blitz_engine/src/asset/アニメーションクリップdef.rs:46	check時刻が継続秒に収まること	check時刻の範囲 / check時刻の継続秒への収まり
+with	crates/blitz_engine/src/asset/シーンデータdef.rs:49	静的物理形状を添える	with静的物理形状
+take	crates/blitz_engine/src/asset/シーンデータdef.rs:56	静的物理形状を取り分ける	take静的物理形状 / intoシーンと静的物理形状
+with	crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30	with高さを下げた位置	with下げた高さ / with深さを引いた位置
+try_	crates/blitz_engine/src/asset/実行時カタログのファイルdef.rs:22	try_読み込む	try_readカタログ / try_read
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:31	try_読み込む	try_readシーン / try_read
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:35	try_内容を読み込む	try_read内容
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:40	try_読み込んで読み込んだバイト数も返す	try_readシーンとバイト数 / try_read_withバイト数
+try_	crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:33	try_バイト列を読む	try_readバイト列
+as	crates/blitz_engine/src/asset/描画対象の識別子.rs:14	番号を返す	番号 / as_u64
+as	crates/blitz_engine/src/asset/材質スロットの識別子.rs:16	番号を返す	番号 / as_u32
+find	crates/blitz_engine/src/asset/材質集合def.rs:54	材質を参照する	find材質 / findマテリアル
+to	crates/blitz_engine/src/asset/頂点の接線def.rs:47	境界用xyzw配列	to_xyzw配列 / to境界用xyzw配列
+try_	crates/blitz_engine/src/asset/実行時形式.rs:31	try_カタログを実行時形式へ格納する	try_カタログto実行時形式 / try_to実行時形式
+try_	crates/blitz_engine/src/asset/実行時形式.rs:33	try_実行時アセットを開く	try_parse実行時アセット
