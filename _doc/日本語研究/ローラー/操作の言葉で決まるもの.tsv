@@ -956,3 +956,13 @@ iter	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光の並�
 from	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光レコード内容def.rs:37	点光として写す	from点光 / from点光源
 to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ格子の読み戻し.rs:42	区間表へ意味づける	to区間一覧 / toセルの光の区間List
 to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ選別の束縛.rs:12	クラスタ選別が読むバッファ組を全スロットぶん返す	全スロットのクラスタ選別用バッファ組 / toクラスタ選別の全スロットのバッファ組List
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/composition.rs:1	composition	完全な描き方の展開
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages.rs:1	stages	工程 / 処理位置の工程
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages.rs:4	depth_prepass_stage	深度プリパスの工程
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/大気のベイク済み画像の工程.rs:11	register	登録 / 画像の登録
+set	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/フレームに1回のパスの積んだ記録def.rs:67	set積んだ	set積み済み / set積んだ状態
+take	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/前段を割り当てた視点def.rs:48	次の視点の前段を取り出す	take次の視点の前段
+to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/大気のベイク済み画像の工程/register.rs:29	二枚を読む	toコンピュート読みの組 / to透過率と多重散乱の読み宣言
+to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/空の工程.rs:48	calc読み画像	to読み画像一覧 / to読み画像の組
+名詞	crates/blitz_render/src/vulkan/frame/record/シーン描画パス.rs:15	布ドロー	布の描画入力 / 布描画指定
+check	crates/blitz_render/src/vulkan/frame/record/空の描き方の材料def.rs:32	assert組と一致	check組との一致

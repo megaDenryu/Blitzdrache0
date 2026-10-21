@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+10	識別子	読みバッファ一覧ローカル	読みバッファ一覧	crates/blitz_render/src/vulkan/frame/record/シーン描画パス.rs:40	crates/blitz_render/src/vulkan/frame/record/シーン描画パス.rs:40	対案1
+13	識別子	小さい方	低解像度画像	crates/blitz_render/src/vulkan/frame/record/光のにじみの拡大パス.rs:13	crates/blitz_render/src/vulkan/frame/record/光のにじみの拡大パス.rs:13	対案0
+34	識別子	色	色の領域	crates/blitz_render/src/vulkan/frame/record/残しておく3dの絵のパス.rs:54	crates/blitz_render/src/vulkan/frame/record/残しておく3dの絵のパス.rs:54	対案0
+47	コメント	写しと突き合わせる	コピーと突き合わせる		crates/blitz_render/src/vulkan/frame/record/布のパス/dispatch.rs:2	対案0
