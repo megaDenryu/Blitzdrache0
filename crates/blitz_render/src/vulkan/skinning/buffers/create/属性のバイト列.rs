@@ -1,4 +1,4 @@
-//! ジョイント参照と重みをGPU転送用バイト列へ直列化する。
+//! ジョイント参照とウェイトをGPU転送用バイト列へ直列化する。
 
 use crate::スキンメッシュ素材def::スキンメッシュ素材;
 
@@ -8,7 +8,7 @@ pub(super) fn to属性のバイト列(素材: &スキンメッシュ素材) -> V
         for 参照 in 属性.ジョイント {
             バイト列.extend_from_slice(&参照.to_le_bytes());
         }
-        for 重み in 属性.重み {
+        for 重み in 属性.ウェイト {
             バイト列.extend_from_slice(&重み.to_le_bytes());
         }
     }

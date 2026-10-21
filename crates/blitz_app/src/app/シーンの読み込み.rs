@@ -41,7 +41,7 @@ pub(super) fn try_スキン素材へ変換する(シーン: &シーンデータ)
                 .iter()
                 .map(|属性| blitz_render::スキン頂点属性 {
                     ジョイント: 属性.ジョイント添字.map(u32::from),
-                    重み: 属性.ウェイト,
+                    ウェイト: 属性.ウェイト,
                 })
                 .collect();
             Ok(Some(blitz_render::スキンメッシュ素材::try_new(変換済み, スキン.ジョイント一覧.len())?))

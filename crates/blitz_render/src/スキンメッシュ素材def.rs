@@ -1,4 +1,4 @@
-//! スキンメッシュのGPU境界型(判断44)。頂点ごとのジョイント参照と重みを保持し、
+//! スキンメッシュのGPU境界型(判断44)。頂点ごとのジョイント参照とウェイトを保持し、
 //! スキニングコンピュートパスの入力になる。フレーム型・単位型を外した生の数値のみを持つ。
 
 use thiserror::Error;
@@ -9,7 +9,7 @@ use thiserror::Error;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct スキン頂点属性 {
     pub ジョイント: [u32; 4],
-    pub 重み: [f32; 4],
+    pub ウェイト: [f32; 4],
 }
 
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
