@@ -45,7 +45,7 @@ impl 可視ID列の内容検査 {
                         Some(true) => {}
                         Some(false) => return Err(可視ID列Error::パス内で重複する可視ID { パス, 可視id }),
                         None => {
-                            return Err(可視ID列Error::個体数外の可視ID { 可視id, 個体数: self.個体数 });
+                            return Err(可視ID列Error::個体数以上の可視ID { 可視id, 個体数: self.個体数 });
                         }
                     }
                 }
