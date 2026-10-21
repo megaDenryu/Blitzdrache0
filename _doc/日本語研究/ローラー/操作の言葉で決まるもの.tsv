@@ -1413,3 +1413,13 @@ try_	crates/blitz_esca/src/状態遷移パラメータ.rs:50	try_step次の刻�
 名詞	crates/blitz_esca/src/経路の開閉と旅行者の歩行/経路の開閉と旅行者の歩行の更新の型.rs:13	経路の開閉と旅行者の歩行の更新Commands	経路の開閉と旅行者の歩行の更新CommandTuple / 経路の開閉と旅行者の歩行の更新Command
 名詞	crates/blitz_esca/src/地点と経路/区域の形.rs:25	頂点一覧	頂点List
 try_from	crates/blitz_esca/src/平面の幾何/多角形.rs:15	try_from頂点一覧	try_from頂点List / try_from頂点
+名詞	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳のスロットdef.rs:11	スロットの再利用の可否	スロットの再利用の可否Kind
+名詞	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/添字の昇順の順列def.rs:8	位置ごとの移動元	位置ごとの移動元list
+as	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/疎な集合の索引def.rs:83	並びが崩れていないことを確かめる	assert昇順 / assert並びが崩れていない
+try_	crates/blitz_file/src/一時ファイル経由の書き込みdef.rs:31	try_書き込む	try_write
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:28	try_読む	try_read / try_readバイト列
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:33	try_文字列として読む	try_read文字列 / try_read_to_string
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:38	try_一時ファイル経由で書き込む	try_write一時ファイル経由
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:43	try_親のディレクトリを作って一時ファイル経由で書き込む	try_write親ディレクトリを作って一時ファイル経由
+with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:35	拡張子を足したファイル	with拡張子を追加 / with拡張子
+with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:44	拡張子を除いたファイル	with拡張子を除去 / without拡張子
