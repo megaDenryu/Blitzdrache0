@@ -1,0 +1,11 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	コメント	束ねた値	まとめた値		crates/blitz_app/src/app/時間帯/wiring/天空の終了時の観測def.rs:2	対案0
+9	コメント	組み立てを写して書くと	組み立てをコピーして書くと		crates/blitz_app/src/app/時間帯/wiring/起動設定からの組み立て.rs:6	大佐が名を付けた
+23	コメント	組を作る口	組を作る関数		crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs:1	大佐が名を付けた
+25	コメント	段ごとに	段階ごとに		crates/blitz_app/src/app/時間帯/間接照明の連鎖tests.rs:4	対案0
+34	コメント	外部形式への写し	外部形式への書き出し		crates/blitz_app/src/app/draw_dispatch/フレームの書き出し.rs:1	対案0
+40	コメント	写し	コピー		crates/blitz_app/src/app/draw_dispatch/局所可視度の検収.rs:9	対案0
+57	識別子	近	近面	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/canon/出現領域の許容の写しの一致tests.rs:11	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/canon/出現領域の許容の写しの一致tests.rs:11	対案0
+58	識別子	遠	遠面	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/canon/出現領域の許容の写しの一致tests.rs:11	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/canon/出現領域の許容の写しの一致tests.rs:11	対案0
+66	識別子	空代表画素を照合する	空の代表画素を照合する	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/空の代表画素の照合.rs:15	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/空の代表画素の照合.rs:15	対案0
+67	識別子	間接照明代表板を照合する	間接照明の代表板を照合する	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/間接照明の代表板の照合.rs:16	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/間接照明の代表板の照合.rs:16	対案0

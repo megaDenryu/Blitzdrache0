@@ -1199,3 +1199,24 @@ check	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判�
 名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:15	画素の区分	画素の区分Kind / 画素区分Kind
 名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:50	calc画素の区分	画素の区分を判定する
 try_	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/矩形の画素def.rs:52	try_矩形の全画素を読む	try_read矩形全画素 / try_from画像と矩形
+from	crates/blitz_app/src/app/create.rs:53	起動設定から作る	from起動設定
+empty	crates/blitz_app/src/app/create.rs:55	何も付けていない状態から始める	empty / new
+empty	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:37	布を持たない状態から始める	empty / new
+take	crates/blitz_app/src/app/draw_bundle_ledger.rs:63	受け皿を預ける	take受け皿 / takeバッファ
+set	crates/blitz_app/src/app/draw_bundle_ledger.rs:67	受け皿を戻す	set受け皿 / setバッファ
+on	crates/blitz_app/src/app/handler.rs:28	メインでないウインドウの出来事を受ける	onサブウインドウイベント / on副ウインドウイベント
+take	crates/blitz_app/src/app/window_setup.rs:64	描画シーンを手放して登録内容を返す	take登録内容
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:85	レンダラーmutと視点の番号	レンダラーと視点の番号mut
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:89	ゲームの画面を借りる	画面へ重ねるuimut / ゲーム画面mut
+from	crates/blitz_app/src/app/布の参照比較def.rs:32	始める	from題材 / new
+zero	crates/blitz_app/src/app/時間進行配線def.rs:68	起動時の最初	zero / new / 初期値
+名詞	crates/blitz_app/src/app/検収の起動設定def.rs:72	この描画の検収の経路を選ぶ	検収の経路を判定する
+名詞	crates/blitz_app/src/app/時間帯/wiring.rs:44	天空の見え方を見る	天空の見え方
+update	crates/blitz_app/src/app/時間帯/wiring.rs:49	この描画の時計と露出を進める	update時計と露出
+名詞	crates/blitz_app/src/app/時間帯/段差走査def.rs:13	presence	撮影の有無
+名詞	crates/blitz_app/src/app/時間帯/段差走査def.rs:17	shot	撮影指定 / 撮影
+try_calc	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs:17	calc見え方	try_calc見え方
+名詞	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入.rs:14	canon	正本
+名詞	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入.rs:16	synthesis	合成入力の生成 / 合成
+to	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/synthesis/value.rs:23	小さい整数へ	to実数 / 小さい整数を実数へ変換する
+名詞	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/明るさの圧縮前の画像の書き出し.rs:57	hdrパス	明るさ圧縮前画像のパス / 高ダイナミックレンジ画像のパス

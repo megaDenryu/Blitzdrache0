@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	口	メソッド		crates/blitz_app/src/app.rs:2	対案1
+41	コメント	解決表	対応表		crates/blitz_app/src/app/シーンの読み込み.rs:30	対案0
+54	コメント	2つの口を正しい順で叩く	2つのメソッドを正しい順序で呼び出す		crates/blitz_app/src/app/時間進行配線def.rs:105	対案0
+65	識別子	一刻みの秒	基本刻みの秒	crates/blitz_app/src/app/frame/ゲームの刻み.rs:45	crates/blitz_app/src/app/frame/ゲームの刻み.rs:45	大佐が名を付けた
