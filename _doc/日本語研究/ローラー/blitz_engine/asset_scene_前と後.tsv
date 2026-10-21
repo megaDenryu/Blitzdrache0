@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+13	コメント	食い違いは`cargo xtask conform`の定数一致検査が拒む。	食い違いは`cargo xtask conform`の定数一致検査で拒まれる。		crates/blitz_engine/src/asset/実行時形式/scene/メッシュ要素のバイト長.rs:27	大佐が名を付けた(無生物主語を受け身にし、「弾く」を使わない)
+14	コメント	写し	コピー		crates/blitz_engine/src/asset/実行時形式/scene/メッシュ要素のバイト長.rs:42	対案0
+33	コメント	その組み合わせは工程の側が型付きエラーで拒む。	その組み合わせは、工程の側で型付きエラーとして拒まれる。		crates/blitz_engine/src/asset/実行時形式/scene/複数材質の本体/write.rs:2	同上
+67	コメント	写し	変換		crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り/texture.rs:4	対案0

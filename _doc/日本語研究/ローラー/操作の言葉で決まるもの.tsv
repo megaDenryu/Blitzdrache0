@@ -444,3 +444,29 @@ find	crates/blitz_engine/src/asset/材質集合def.rs:54	材質を参照する	f
 to	crates/blitz_engine/src/asset/頂点の接線def.rs:47	境界用xyzw配列	to_xyzw配列 / to境界用xyzw配列
 try_	crates/blitz_engine/src/asset/実行時形式.rs:31	try_カタログを実行時形式へ格納する	try_カタログto実行時形式 / try_to実行時形式
 try_	crates/blitz_engine/src/asset/実行時形式.rs:33	try_実行時アセットを開く	try_parse実行時アセット
+into	crates/blitz_engine/src/asset/実行時形式/scene/v1.rs:39	into最新	intoシーンデータ / into最新版
+into	crates/blitz_engine/src/asset/実行時形式/scene/v1.rs:51	into最新	into描画対象データ
+into	crates/blitz_engine/src/asset/実行時形式/scene/v2.rs:63	into最新	into描画形状
+try_from	crates/blitz_engine/src/asset/実行時形式/scene/テクスチャ格納形式のタグ.rs:11	try_判別値から格納形式を読む	try_from判別値
+to	crates/blitz_engine/src/asset/実行時形式/scene/テクスチャ格納形式のタグ.rs:19	格納形式の判別値を返す	to判別値
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:40	アニメーション一覧を書く	try_アニメーション一覧を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:45	メッシュを書く	try_メッシュを書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:48	スキンを書く	try_スキンを書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:50	メッシュ列を書く	try_メッシュ列を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:51	材質集合を書く	try_材質集合を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:39	アニメーション一覧を読む	try_アニメーション一覧を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:41	マテリアルを読む	try_マテリアルを読む / try_材質を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:43	旧版のメッシュを読む	try_旧版のメッシュを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:43	メッシュを読む	try_メッシュを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:44	スキンを読む	try_スキンを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:46	メッシュ列を読む	try_メッシュ列を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:47	材質集合を読む	try_材質集合を読む
+into	crates/blitz_engine/src/asset/実行時形式/scene/bytes/write.rs:11	完了する	into_vec / intoバイト列 / into内容
+名詞	crates/blitz_engine/src/asset/実行時形式/scene/v1/read.rs:24	識別子一覧	識別子Set / 既出識別子Set
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/material.rs:15	書く	try_マテリアルを書く / try_材質を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/mesh.rs:11	旧版を書く	try_旧版のメッシュを書く
+名詞	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/pbr_material_body.rs:1	pbr_material_body.rs	金属粗さPBRの本体.rs / 金属粗さ材質の本体.rs
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/texture.rs:18	版4までのテクスチャを書く	try_版4までのテクスチャを書く
+check	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/メッシュプリミティブの書き込み.rs:27	check旧版が表せるか	check旧版での表現可能性 / check旧版が表せる形式
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/材質の種別.rs:21	版5までの材質1件を書く	try_版5までの材質1件を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/静的物理形状の書き込み.rs:16	版6までの静的物理形状を書く	try_版6までの静的物理形状を書く
