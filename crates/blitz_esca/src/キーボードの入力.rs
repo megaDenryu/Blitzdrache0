@@ -43,19 +43,19 @@ impl キーボード歩行入力 {
         Self { 右: 押しているか, ..self }
     }
 
-    pub fn 上(&self) -> bool {
+    pub fn 上を押しているか(&self) -> bool {
         self.上
     }
 
-    pub fn 下(&self) -> bool {
+    pub fn 下を押しているか(&self) -> bool {
         self.下
     }
 
-    pub fn 左(&self) -> bool {
+    pub fn 左を押しているか(&self) -> bool {
         self.左
     }
 
-    pub fn 右(&self) -> bool {
+    pub fn 右を押しているか(&self) -> bool {
         self.右
     }
 
