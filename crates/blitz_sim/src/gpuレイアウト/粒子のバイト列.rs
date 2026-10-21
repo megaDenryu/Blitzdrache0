@@ -6,7 +6,7 @@ use crate::cloth::布データ;
 const 粒子1件のバイト数: usize = 32;
 
 impl 布データ {
-    pub fn to粒子バイト列(&self) -> Vec<u8> {
+    pub fn to粒子のバイト列(&self) -> Vec<u8> {
         let mut バイト列 = Vec::with_capacity(self.粒子一覧().len() * 粒子1件のバイト数);
         for 粒子 in self.粒子一覧() {
             let 位置 = 粒子.ワールド位置();
