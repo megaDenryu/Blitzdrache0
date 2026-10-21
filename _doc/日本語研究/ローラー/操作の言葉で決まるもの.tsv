@@ -680,3 +680,13 @@ calc	crates/blitz_render/src/atmosphere/table/透過率表.rs:35	テクセルを
 to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:65	倍精度へ広げる	to_f64配列 / to_倍精度
 to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:70	単精度へ狭める	to_f32配列 / to_単精度
 名詞	crates/blitz_render/src/atmosphere/supply.rs:10	radiance_scale	天空放射輝度の尺度
+from	crates/blitz_render/src/クラスタ多光源/attenuation_window.rs:21	距離と影響半径から求める	from距離と影響半径
+to	crates/blitz_render/src/クラスタ多光源/クラスタ格子のセル添字def.rs:48	一次元の添字へ畳む	to一次元の添字 / to_一次元添字 / into_一次元添字
+try_from	crates/blitz_render/src/クラスタ多光源/クラスタ格子のセル添字def.rs:52	try_一次元の添字から戻す	try_from一次元の添字 / try_from_一次元添字
+calc	crates/blitz_render/src/クラスタ多光源/セルの面の四角形.rs:19	六面を並べる	calc六面の四角形 / calc六面の四隅
+into	crates/blitz_render/src/クラスタ多光源/割り当ての数え.rs:38	統計へ写す	into統計 / to統計 / toクラスタ選別の割り当て統計
+try_calc	crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.rs:25	try_from割り当ての突き合わせ	try_calc割り当て統計 / try_calc統計
+to	crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.rs:55	配列添字へ写す	to配列添字 / to_usize
+to	crates/blitz_render/src/クラスタ多光源/四角形までの距離.rs:55	ベクトルへ写す	toベクトル / to_vec3
+from	crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs:25	距離と強度と影響半径から求める	from距離と強度と影響半径 / from距離_強度_影響半径
+to	crates/blitz_render/src/クラスタ多光源/読み戻した割り当ての確認.rs:47	件数へ写す	to件数 / to_u32 / 件数をu32へ変換する
