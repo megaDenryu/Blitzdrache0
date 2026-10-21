@@ -52,7 +52,7 @@ pub(super) fn calc区間の本数の合計(区間一覧: &[色の区間]) -> usi
 }
 
 pub(super) fn 元の拘束の集合(グラフ: &拘束グラフ) -> BTreeSet<(u32, u32)> {
-    グラフ.拘束一覧().iter().map(|拘束| (拘束.a.値(), 拘束.b.値())).collect()
+    グラフ.拘束一覧().iter().map(|拘束| (拘束.第1の点.値(), 拘束.第2の点.値())).collect()
 }
 
 pub(super) struct 彩色の見本 {

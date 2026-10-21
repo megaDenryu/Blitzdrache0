@@ -14,7 +14,7 @@ const 従属と見なす枢軸の比: f32 = 1.0e-6;
 pub(in crate::contact) struct 対称な連立方程式の分解 {
     下三角: [[f32; 接触点の上限]; 接触点の上限],
     対角: [f32; 接触点の上限],
-    残す: [bool; 接触点の上限],
+    残す行か: [bool; 接触点の上限],
     個数: usize,
 }
 
@@ -23,14 +23,14 @@ impl 対称な連立方程式の分解 {
         let mut 分解 = Self {
             下三角: [[0.0; 接触点の上限]; 接触点の上限],
             対角: [1.0; 接触点の上限],
-            残す: [false; 接触点の上限],
+            残す行か: [false; 接触点の上限],
             個数,
         };
         let 枢軸の下限 = 従属と見なす枢軸の比 * calc対角成分の最大値(対称行列, 個数);
         for k in 0..個数 {
             let 枢軸 = 分解.calc第k行の下三角を埋めて残る枢軸(対称行列, k);
-            分解.残す[k] = 枢軸 > 枢軸の下限;
-            分解.対角[k] = if 分解.残す[k] { 枢軸 } else { 1.0 };
+            分解.残す行か[k] = 枢軸 > 枢軸の下限;
+            分解.対角[k] = if 分解.残す行か[k] { 枢軸 } else { 1.0 };
         }
         分解
     }
@@ -39,12 +39,12 @@ impl 対称な連立方程式の分解 {
     pub(in crate::contact) fn 前進後退代入で解く(&self, 定数項: &[f32; 接触点の上限]) -> [f32; 接触点の上限] {
         let mut 途中 = [0.0; 接触点の上限];
         for k in 0..self.個数 {
-            if !self.残す[k] {
+            if !self.残す行か[k] {
                 continue;
             }
             let mut 値 = 定数項[k];
             for (m, 途中の値) in 途中.iter().enumerate().take(k) {
-                if self.残す[m] {
+                if self.残す行か[m] {
                     値 -= self.下三角[k][m] * 途中の値;
                 }
             }
@@ -52,12 +52,12 @@ impl 対称な連立方程式の分解 {
         }
         let mut 解 = [0.0; 接触点の上限];
         for k in (0..self.個数).rev() {
-            if !self.残す[k] {
+            if !self.残す行か[k] {
                 continue;
             }
             let mut 値 = 途中[k] / self.対角[k];
             for (m, 解の値) in 解.iter().enumerate().take(self.個数).skip(k + 1) {
-                if self.残す[m] {
+                if self.残す行か[m] {
                     値 -= self.下三角[m][k] * 解の値;
                 }
             }
@@ -71,12 +71,12 @@ impl 対称な連立方程式の分解 {
         let mut 枢軸 = 対称行列[k][k];
         // 対称であるため A_km は m 行の k 列から読める。行を走らせると、下三角の書き込みと読みの借用が分かれる。
         for (m, 第m行) in 対称行列.iter().enumerate().take(k) {
-            if !self.残す[m] {
+            if !self.残す行か[m] {
                 continue;
             }
             let mut 値 = 第m行[k];
             for p in 0..m {
-                if self.残す[p] {
+                if self.残す行か[p] {
                     値 -= self.下三角[k][p] * self.対角[p] * self.下三角[m][p];
                 }
             }
