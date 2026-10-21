@@ -12,7 +12,7 @@ use thiserror::Error;
 
 use super::identifier::動く形の識別子;
 
-/// ゆとりの幅の生成が拒む理由。
+/// ゆとりの幅の生成で失敗した理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum 箱に持たせるゆとりの幅の生成Error {
     /// 幅が有限でない。
@@ -26,7 +26,7 @@ pub enum 箱に持たせるゆとりの幅の生成Error {
     幅が上限を越えている,
 }
 
-/// 動く形の登録・除去・箱の更新が拒む理由。
+/// 動く形の登録・除去・箱の更新で失敗した理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum 動く形の空間索引の操作Error {
     /// 同じ識別子の形が既に登録されている。
