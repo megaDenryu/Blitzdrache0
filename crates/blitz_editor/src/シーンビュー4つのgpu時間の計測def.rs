@@ -86,7 +86,7 @@ impl シーンビュー4つのGPU時間の計測 {
     }
 
     /// 計測が終わっていれば観測結果を1度だけ返す。終わっていなければ無い。
-    pub(crate) fn 結果を取り出す(&mut self) -> Option<シーンビュー4つのGPU時間の観測結果> {
-        self.進み.結果を取り出す()
+    pub(crate) fn take観測結果(&mut self) -> Option<シーンビュー4つのGPU時間の観測結果> {
+        self.進み.take観測結果()
     }
 }

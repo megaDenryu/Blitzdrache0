@@ -54,7 +54,7 @@ impl 計測の進み {
     }
 
     /// 終わっていれば観測結果を1度だけ返し、引き渡した状態にする。終わっていなければ無く、進みは変わらない。
-    pub(super) fn 結果を取り出す(&mut self) -> Option<シーンビュー4つのGPU時間の観測結果> {
+    pub(super) fn take観測結果(&mut self) -> Option<シーンビュー4つのGPU時間の観測結果> {
         match mem::replace(self, Self::引き渡した) {
             Self::終わった(結果) => Some(結果),
             進み @ (Self::測っている(_) | Self::引き渡した) => {

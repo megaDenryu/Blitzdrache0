@@ -77,7 +77,7 @@ impl 開いているシーンビューMap {
     }
 
     /// 渡した番号のシーンビューをMapから取り出して、順に返す。呼び出し側は、それぞれの描画資源をレンダラーへ返す。
-    pub(super) fn iter取り出す<'a>(&'a mut self, 閉じる: &'a [シーンビューの番号]) -> impl Iterator<Item = シーンビュー> + 'a {
+    pub(super) fn take閉じるシーンビュー<'a>(&'a mut self, 閉じる: &'a [シーンビューの番号]) -> impl Iterator<Item = シーンビュー> + 'a {
         self.番号ごとのシーンビュー.extract_if(.., |番号, _| 閉じる.contains(番号)).map(|(_, シーンビュー)| シーンビュー)
     }
 
