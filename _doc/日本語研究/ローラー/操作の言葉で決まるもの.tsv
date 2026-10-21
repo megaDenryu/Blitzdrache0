@@ -1328,3 +1328,37 @@ with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と�
 try_	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率def.rs:58	try_補正段を掛ける	try_apply補正段 / try_calc補正段を掛けた倍率
 step	crates/blitz_appearance/src/視点の配線/画素内ずらしの列を選ぶ描画機会の番号def.rs:23	次の描画機会の番号	step次の番号 / step次の描画機会の番号
 calc	crates/blitz_appearance/src/視点の配線/視点の履歴def.rs:145	カメラ大域位置を組み立てる	calcカメラ大域位置
+from	crates/blitz_display/src/アプリのウインドウdef.rs:108	fromメインでないウインドウ	fromメインでないウインドウの応答 / fromサブウインドウの応答
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiの描画成果def.rs:36	メインでないウインドウのuiを引き取る	takeメインでないウインドウのUI / takeメインでないウインドウのui
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiの描画成果def.rs:41	メインのuiを描いた範囲を引き取る	takeメインのuiを描いた範囲
+from	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def.rs:35	fromuiが覆う物理画素の矩形の並び	from_uiが覆う物理画素の矩形の並び
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の入力と変換def.rs:69	入れ子の図形を描画データにする	to入れ子の図形のui描画データ / to_ui描画データ
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:20	osへの出力を引き取る	take_osへの出力
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:25	テクスチャの更新一覧を引き取る	takeテクスチャの更新一覧
+名詞	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:36	テクスチャの更新を見る	テクスチャの更新一覧 / テクスチャの更新
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換器def.rs:77	図形を描画データにする	to_ui描画データと点あたり画素数 / to_ui描画データ
+calc	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def.rs:36	足す	calc足す / calc加算 / calc和
+calc	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def.rs:41	引く	calc引く / calc減算 / calc差
+名詞	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の描画失敗def.rs:12	画面の描画失敗	画面の描画Error
+into	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def.rs:62	物理画素へ丸める	into物理画素へ丸めた矩形 / to物理画素へ丸めた矩形
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/物理画素へ丸めた矩形def.rs:54	ウィンドウの内側へ切り詰める	toウィンドウの内側のシーンを描く矩形 / intoウィンドウの内側のシーンを描く矩形 / calcウィンドウの内側へ切り詰めた矩形
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:8	ウィンドウ生成失敗	ウィンドウの生成 / ウィンドウ生成
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:11	レンダラー失敗	レンダラー / レンダラーの操作
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:14	埋め込みシェーダーの組み立て失敗	埋め込みシェーダーの組み立て
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:17	UIテクスチャ素材不正	UIテクスチャ素材の生成 / UIテクスチャ素材
+update	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def.rs:47	メインの情報を受けて全部の情報を返す	updateメインの情報と全部の情報 / calc全部のビューポート情報
+with	crates/blitz_display/src/アプリのウインドウdef/表示の生成条件def.rs:47	withuiを描いた範囲の計算	with_uiを描いた範囲の計算
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立て.rs:27	try_粒子シェーダー一式を生成する	try_粒子シェーダーを生成する
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/粒子シェーダーの選択.rs:10	一式	粒子シェーダー / シェーダー
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/派生表現シェーダーの組み立て.rs:52	try_埋め込み遠方環境シェーダー一式を生成する	try_埋め込み遠方環境シェーダーを生成する
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立てエラーdef.rs:8	シェーダー一式不正	シェーダー不正
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立てエラーdef.rs:11	粒子シェーダー一式不正	粒子シェーダー不正
+take	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef.rs:42	テクスチャの差分を引き取る	takeテクスチャの差分 / takeテクスチャ差分
+take	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef.rs:47	描いた順の図形を引き取る	take描いた順の図形
+apply	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/開いたビューポートdef.rs:83	設定の命令を当てる	apply設定の命令 / applyビューポート命令
+update	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/開いたビューポートdef.rs:91	情報を今のウインドウに合わせる	update情報 / updateビューポート情報
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef.rs:31	埋め込みシェーダーの組み立てエラーdef	埋め込みシェーダーの組み立てErrordef
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef.rs:33	粒子のシェーダーの種類def	粒子のシェーダーKinddef
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/粒子シェーダーの選択.rs:9	try_粒子のシェーダーを種類に応じて組む	try_粒子のシェーダーを生成する / try_from粒子のシェーダーKind
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/シーン描画シェーダーの組み立て.rs:15	try_契約別のシーン描画シェーダーを組む	try_契約別のシーン描画シェーダーを生成する
+try_from	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/空シェーダーの組み立て.rs:22	try_画素段からシェーダー一式を生成する	try_from画素段 / try_シェーダーを生成する
