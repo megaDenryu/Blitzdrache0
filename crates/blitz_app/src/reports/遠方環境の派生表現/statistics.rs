@@ -8,7 +8,7 @@ pub(super) fn print立方体の統計(種別: &str, テクセル一覧: &[[f32; 
     let mut 負 = 0_usize;
     let mut 予約が非零 = 0_usize;
     for テクセル in テクセル一覧 {
-        破れを数える(&テクセル[0..3], &mut 非有限, &mut 負);
+        異常値を数える(&テクセル[0..3], &mut 非有限, &mut 負);
         if テクセル[3] != 0.0 {
             予約が非零 += 1;
         }
@@ -20,12 +20,12 @@ pub(super) fn print反射率積分表の統計(テクセル一覧: &[[f32; 2]]) 
     let mut 非有限 = 0_usize;
     let mut 負 = 0_usize;
     for テクセル in テクセル一覧 {
-        破れを数える(テクセル, &mut 非有限, &mut 負);
+        異常値を数える(テクセル, &mut 非有限, &mut 負);
     }
     println!("派生表現統計 種別=反射率積分表 テクセル数={} 非有限={非有限} 負={負} 予約が非零=0", テクセル一覧.len());
 }
 
-fn 破れを数える(成分一覧: &[f32], 非有限: &mut usize, 負: &mut usize) {
+fn 異常値を数える(成分一覧: &[f32], 非有限: &mut usize, 負: &mut usize) {
     for 値 in 成分一覧 {
         if !値.is_finite() {
             *非有限 += 1;

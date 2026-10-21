@@ -5,7 +5,7 @@
 #[path = "sha256/constants.rs"]
 mod constants;
 
-use constants::{丸め定数, 初期ハッシュ};
+use constants::{ラウンド定数, 初期ハッシュ};
 
 /// バイト列のSHA-256を小文字の十六進64桁で返す。
 pub(crate) fn calc十六進の指紋(バイト列: &[u8]) -> String {
@@ -15,7 +15,7 @@ pub(crate) fn calc十六進の指紋(バイト列: &[u8]) -> String {
 fn calc_sha256の語の列(バイト列: &[u8]) -> [u32; 8] {
     let mut 詰めた = バイト列.to_vec();
     詰めた.push(0x80);
-    詰め物を足す(&mut 詰めた);
+    パディングを足す(&mut 詰めた);
     let ビット長 = u64::try_from(バイト列.len()).unwrap_or_else(|_| panic!("入力長がu64に収まらない")) * 8;
     詰めた.extend_from_slice(&ビット長.to_be_bytes());
     let mut 状態 = 初期ハッシュ;
@@ -26,27 +26,27 @@ fn calc_sha256の語の列(バイト列: &[u8]) -> [u32; 8] {
 }
 
 /// 長さの8バイトを足したときに64バイトの倍数になるまで0を詰める。
-fn 詰め物を足す(詰めた: &mut Vec<u8>) {
+fn パディングを足す(詰めた: &mut Vec<u8>) {
     while 詰めた.len() % 64 != 56 {
         詰めた.push(0);
     }
 }
 
 fn 塊を圧縮する(状態: &mut [u32; 8], 塊: &[u8]) {
-    let mut 予定 = [0u32; 64];
+    let mut メッセージスケジュール = [0u32; 64];
     for (添字, 語) in 塊.chunks_exact(4).enumerate() {
-        予定[添字] = u32::from_be_bytes([語[0], 語[1], 語[2], 語[3]]);
+        メッセージスケジュール[添字] = u32::from_be_bytes([語[0], 語[1], 語[2], 語[3]]);
     }
     for 添字 in 16..64 {
-        let 小0 = 予定[添字 - 15].rotate_right(7) ^ 予定[添字 - 15].rotate_right(18) ^ (予定[添字 - 15] >> 3);
-        let 小1 = 予定[添字 - 2].rotate_right(17) ^ 予定[添字 - 2].rotate_right(19) ^ (予定[添字 - 2] >> 10);
-        予定[添字] = 予定[添字 - 16].wrapping_add(小0).wrapping_add(予定[添字 - 7]).wrapping_add(小1);
+        let 小0 = メッセージスケジュール[添字 - 15].rotate_right(7) ^ メッセージスケジュール[添字 - 15].rotate_right(18) ^ (メッセージスケジュール[添字 - 15] >> 3);
+        let 小1 = メッセージスケジュール[添字 - 2].rotate_right(17) ^ メッセージスケジュール[添字 - 2].rotate_right(19) ^ (メッセージスケジュール[添字 - 2] >> 10);
+        メッセージスケジュール[添字] = メッセージスケジュール[添字 - 16].wrapping_add(小0).wrapping_add(メッセージスケジュール[添字 - 7]).wrapping_add(小1);
     }
     let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut h] = *状態;
     for 添字 in 0..64 {
         let 大1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
         let 選択 = (e & f) ^ (!e & g);
-        let 一時1 = h.wrapping_add(大1).wrapping_add(選択).wrapping_add(丸め定数[添字]).wrapping_add(予定[添字]);
+        let 一時1 = h.wrapping_add(大1).wrapping_add(選択).wrapping_add(ラウンド定数[添字]).wrapping_add(メッセージスケジュール[添字]);
         let 大0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
         let 多数決 = (a & b) ^ (a & c) ^ (b & c);
         let 一時2 = 大0.wrapping_add(多数決);
