@@ -1,0 +1,11 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+3	識別子	ウィンドウ生成失敗	ウインドウ生成失敗	crates/blitz_app/src/error.rs:22	crates/blitz_app/src/error.rs:22	大佐が名を付けた
+14	コメント	フレームごとに`try_意図を確定する`でカメラの操作意図へ変換する。	フレームごとに`カメラの操作意図を確定する`でカメラの操作意図へ変換する。		crates/blitz_app/src/input.rs:38	大佐が名を付けた
+15	コメント	ドラッグの差分を求めるためだけの、直前に届いた横と縦	ドラッグの差分を計算するためだけの、直前に届いた横と縦		crates/blitz_app/src/input.rs:46	対案0
+16	コメント	適用の方式を既定値で埋めずに必ず受け取るのは	適用の方式を既定値で補わずに必ず受け取るのは		crates/blitz_app/src/input.rs:60	対案0
+17	識別子	winit事象を入力状態へ反映する	winitイベントを入力状態へ反映する	crates/blitz_app/src/input/ingest.rs:15	crates/blitz_app/src/input.rs:88	対案0
+18	識別子	意図を確定する	カメラの操作意図を確定する	crates/blitz_app/src/input.rs:96	crates/blitz_app/src/input.rs:96	対案0
+19	コメント	シーンの中の位置への写しと目標位置への	シーンの中の位置への写像と目標位置への		crates/blitz_app/src/input.rs:102	対案0
+34	コメント	公開済みのアセット一式を差し替える。	公開済みの実行時アセットを差し替える。		crates/blitz_app/src/ホットリロード.rs:1	対案0
+70	コメント	エディターの写しと同じ	エディターのコピーと同じ		crates/blitz_app/src/input/confirm.rs:31	大佐が名を付けた
+65	識別子	族	フォントファミリ	crates/blitz_app/src/画面へ重ねるui/フォントの準備.rs:38	crates/blitz_app/src/画面へ重ねるui/フォントの準備.rs:38	対案0

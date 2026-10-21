@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+3	識別子	束と一緒にスキンと布を外す	描画束と一緒にスキンと布を外す	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:47	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:47	大佐が名を付けた
+10	識別子	カプセル端点a	第1のカプセル端点	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:66	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:66	対案0
+11	識別子	カプセル端点b	第2のカプセル端点	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:66	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:66	対案0
+13	識別子	掴み中だった	直前フレームで掴んでいたか	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行def.rs:17	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行def.rs:17	対案0
+15	コメント	描画の下流がゲームのウインドウを無条件に借りる口。	描画の下流がゲームのウインドウを無条件に借りるメソッド。		crates/blitz_app/src/app/ゲームのウインドウdef.rs:46	対案0
+24	コメント	部品が揃ったことを検査して完成させる口はblitz_render側が持つため、	部品が揃ったことを検査して完成させるメソッドはblitz_render側が持つため、		crates/blitz_app/src/app/window_setup.rs:4	大佐が名を付けた
+27	コメント	「何を読むか」と「どう描くか」の2つの束へ分け、	「何を読むか」と「どう描くか」の2つのまとまりへ分け、		crates/blitz_app/src/app/window_setup/materials.rs:2	対案0
+37	コメント	私有にすると取り出す口が生えるためである。	私有にすると取り出すメソッドが生えるためである。		crates/blitz_app/src/app/視点の配線def.rs:7	大佐が名を付けた
+46	コメント	読み戻した画像をCPU正本と突き合わせる照合の指定一式	読み戻した画像をCPU正本と突き合わせる照合の設定		crates/blitz_app/src/app/検収の起動設定def.rs:30	対案0
+61	識別子	遠景をレンダラーへ登録済み	遠景をレンダラーへ登録済みか	crates/blitz_app/src/app/persistent_bundles.rs:27	crates/blitz_app/src/app/persistent_bundles.rs:27	対案0
+62	コメント	窓の作り直し	ウインドウの作り直し		crates/blitz_app/src/app/persistent_bundles/placement.rs:17	対案0

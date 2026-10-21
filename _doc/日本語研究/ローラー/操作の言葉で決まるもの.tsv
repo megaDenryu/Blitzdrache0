@@ -1245,3 +1245,39 @@ iter	crates/blitz_app/src/app/visibility/registry.rs:32	走査する	iter_登録
 into	crates/blitz_app/src/app/visibility/判定範囲の組def.rs:39	配列にする	into固定長配列 / into距離区分配列 / into配列
 as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:21	可視選択を見る	可視選択 / as可視選択
 as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:25	プリミティブ発行を見る	プリミティブ発行 / asプリミティブ発行
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:33	何も付けていない状態から始める	new / empty
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:34	布を持たない状態から始める	new / empty
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行def.rs:21	掴んでいない状態から始める	new / empty
+as	crates/blitz_app/src/app/ゲームのウインドウdef.rs:51	描画の最中に借りる	as_mut / unwrap_mut / ゲームのウインドウmut
+as	crates/blitz_app/src/app/ゲームのウインドウdef.rs:59	描画の最中に見る	as_ref / unwrap_ref / ゲームのウインドウ
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:89	ゲームの画面を借りる	画面へ重ねるuimut / 画面へ重ねるui_mut
+try_	crates/blitz_app/src/app/ゲームのウインドウdef/検証の追加の描画先def.rs:84	try_二つ目のウインドウの出来事を受ける	try_on二つ目のウインドウWindowEvent / try_on二つ目のウインドウイベント
+calc	crates/blitz_app/src/app/window_setup/粒子の描画の指定.rs:36	次の球面座標を作る	calc次の球面座標
+calc	crates/blitz_app/src/app/window_setup/粒子の描画の指定.rs:43	次の一様乱数を作る	calc次の一様乱数
+on	crates/blitz_app/src/app/handler.rs:28	メインでないウインドウの出来事を受ける	on副ウインドウWindowEvent / on副ウインドウイベント / on二つ目のウインドウイベント
+on	crates/blitz_app/src/app/handler/画面へ重ねるuiの表示切り替え.rs:11	f3押下を確認する	onF3押下 / f3押下時に開発パネルを切り替える
+名詞	crates/blitz_app/src/app/視点の配線def.rs:86	視点の履歴を見る	視点の履歴
+名詞	crates/blitz_app/src/app/視点の配線def.rs:105	カメラを見る	カメラ
+apply	crates/blitz_app/src/app/自己操作の配線def/個体詳細段探査def.rs:26	適用する	apply探査 / applyカメラずれ
+名詞	crates/blitz_app/src/app/検収の起動設定def.rs:72	この描画の検収の経路を選ぶ	この描画の検収の経路を判定する / 検収の経路を判定する
+名詞	crates/blitz_app/src/app/検収の起動設定def/書き出しの経路.rs:24	ダンプの経路を選ぶ	ダンプの経路を判定する
+try_	crates/blitz_app/src/app/シーンの読み込み.rs:31	try_チャンク目録を構築する	try_readチャンク目録 / try_チャンク目録を読み込む
+new	crates/blitz_app/src/app/create/時間進行の構成値の組み立て.rs:16	from既定の基本刻みと上限	new / Default トレイトの実装
+名詞	crates/blitz_app/src/error/埋め込みシェーダーの組み立てエラーからの変換.rs:1	埋め込みシェーダーの組み立てエラーからの変換	埋め込みシェーダーの組み立てerrorからの変換
+from	crates/blitz_app/src/error/平行投影の完全な描き方の判定失敗の作り方.rs:7	from平行投影の完全な描き方の判定失敗	from平行投影の判定失敗理由
+try_	crates/blitz_app/src/実行時アセット置き場def.rs:47	try_生成台帳の公開内容を読む	try_read生成台帳の公開内容
+try_	crates/blitz_app/src/実行時アセット置き場def/生成台帳の公開内容def.rs:7	try_ファイルから読む	try_readファイル / try_read_fromファイル / try_fromファイル
+名詞	crates/blitz_app/src/error.rs:9	埋め込みシェーダーの組み立てエラーからの変換	埋め込みシェーダーの組み立てErrorからの変換
+名詞	crates/blitz_app/src/error.rs:11	局所可視性エラーからの変換	局所可視性Errorからの変換
+名詞	crates/blitz_app/src/error.rs:13	平行投影の完全な描き方の判定失敗の作り方	平行投影の完全な描き方の判定Errorの変換 / 平行投影の完全な描き方の判定Errorの生成
+take	crates/blitz_app/src/main.rs:75	take起動時エラー	take起動時Error / take起動Error
+名詞	crates/blitz_app/src/ゲームの既定置き場def.rs:27	既定置き場を導けない理由	既定置き場の導出Error / ゲーム既定置き場の導出Error
+名詞	crates/blitz_app/src/ホットリロード.rs:30	実行時アセット一式の再読込エラー	実行時アセットの再読み込みError
+find	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs:15	最新更新時刻を取得する	find最新更新時刻 / 最新更新時刻を探す
+try_	crates/blitz_app/src/ホットリロード/監視するシェーダー.rs:35	try_本文を読む	try_read本文
+名詞	crates/blitz_app/src/ホットリロード/compile/画素段の契約.rs:13	画素段の組	画素段の組Kind
+mut	crates/blitz_app/src/画面へ重ねるui/panel.rs:26	露出を借りる	露出mut
+mut	crates/blitz_app/src/画面へ重ねるui/panel.rs:29	スライダーへ貸す	スライダー用mut / as_mut_f32
+名詞	crates/blitz_app/src/input/カメラ操作の適用の方式def.rs:22	カメラ操作の適用の方式	カメラ操作の適用Kind
+名詞	crates/blitz_app/src/input/ゲーム操作の適用.rs:16	ゲーム操作の適用の方式	ゲーム操作の適用Kind
+take	crates/blitz_app/src/input/操作入力の配り.rs:39	次の刻みぶんを取り出す	take次の刻み / take次の刻みの操作入力
