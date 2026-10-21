@@ -38,7 +38,7 @@ impl チャンク読込器 {
         }
     }
 
-    pub fn try_完了を取り出す(&self) -> Result<Option<チャンク読込完了>, チャンクの読み込みError> {
+    pub fn try_takeチャンク読込完了(&self) -> Result<Option<チャンク読込完了>, チャンクの読み込みError> {
         let 受信 = self.完了受信.as_ref().ok_or(チャンクの読み込みError::ワーカー停止)?;
         match 受信.try_recv() {
             Ok(完了) => Ok(Some(完了)),

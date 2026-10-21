@@ -15,7 +15,7 @@ use crate::{シーンデータ, チャンク座標};
 impl ストリーミング調停 {
     /// 準備済みチャンクのCPUデータをGPU転送のために引き渡し、台帳を`GPU転送中`へ進める。準備済みでない座標には値なしを返す。
     /// 注意: 保管からの削除と段階の前進を同時に行う。片方だけを行うと、台帳が準備済みとして数えるRAMと実際に保持している量が食い違う。
-    pub fn try_gpu転送のためにシーンデータを取り出す(&mut self, 座標: チャンク座標) -> Result<Option<シーンデータ>, ストリーミング調停Error> {
+    pub fn try_take_gpu転送するシーンデータ(&mut self, 座標: チャンク座標) -> Result<Option<シーンデータ>, ストリーミング調停Error> {
         let Some(シーン) = self.準備済みシーン.remove(&座標) else {
             return Ok(None);
         };
