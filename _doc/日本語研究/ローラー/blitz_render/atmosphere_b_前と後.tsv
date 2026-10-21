@@ -1,0 +1,26 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	プリコンピュート	事前計算		crates/blitz_render/src/atmosphere.rs:5	対案0
+1	コメント	写しになる	コピーになる		crates/blitz_render/src/atmosphere.rs:5	対案0
+2	コメント	写しである	コピーである		crates/blitz_render/src/atmosphere.rs:6	対案0
+4	コメント	数値の地雷	数値計算上の破綻		crates/blitz_render/src/atmosphere/geometry.rs:6	対案1
+5	コメント	GPUの写し	GPUのコピー		crates/blitz_render/src/atmosphere/integration.rs:4	対案0
+7	コメント	色が静かにずれる	気付かないうちに色がずれる		crates/blitz_render/src/atmosphere/mapping.rs:5	対案0
+8	コメント	媒体の私的な構造	内部構造		crates/blitz_render/src/atmosphere/medium.rs:4	対案0
+12	コメント	標本取り	サンプリング		crates/blitz_render/src/atmosphere/table.rs:2	対案0
+14	コメント	大気の入力一式	大気の入力		crates/blitz_render/src/atmosphere/medium/大気散乱媒体.rs:5	対案0
+19	コメント	大気の入力一式	大気の入力		crates/blitz_render/src/atmosphere/medium/消散媒体.rs:7	対案0
+20	コメント	この段では扱わない	この段階では扱わない		crates/blitz_render/src/atmosphere/bake/skyview_condition.rs:39	対案0
+23	コメント	写しを持つ	コピーを持つ		crates/blitz_render/src/atmosphere/bake/skyview_lut.rs:5	対案0
+26	コメント	写しである	コピーである		crates/blitz_render/src/atmosphere/bake/多重散乱のベイク済み画像を焼く.rs:3	対案0
+29	コメント	写しを持つ	コピーを持つ		crates/blitz_render/src/atmosphere/bake/空中遠近ボリュームを焼く.rs:4	対案0
+33	コメント	写しである	コピーである		crates/blitz_render/src/atmosphere/bake/透過率のベイク済み画像を焼く.rs:3	対案0
+35	コメント	写しを持つ	コピーを持つ		crates/blitz_render/src/atmosphere/bake/遠方環境を焼く.rs:5	対案0
+38	コメント	写しの誤り	コピーの誤り		crates/blitz_render/src/atmosphere/table/bilinear.rs:5	対案0
+40	コメント	標本取り	サンプリング		crates/blitz_render/src/atmosphere/table/skyview_table.rs:1	対案0
+42	コメント	写し	コピー		crates/blitz_render/src/atmosphere/table/skyview_table.rs:34	対案0
+46	コメント	標本取り	サンプリング		crates/blitz_render/src/atmosphere/table/多重散乱表.rs:1	対案0
+50	コメント	標本取り	サンプリング		crates/blitz_render/src/atmosphere/table/透過率表.rs:1	対案0
+51	コメント	写しの誤り	コピーの誤り		crates/blitz_render/src/atmosphere/table/透過率表.rs:5	対案0
+66	コメント	写しを持つ	コピーを持つ		crates/blitz_render/src/atmosphere/geometry/球面の向き.rs:9	対案0
+70	コメント	写しを持つ	コピーを持つ		crates/blitz_render/src/atmosphere/supply/天空放射輝度供給.rs:9	対案0
+72	コメント	表の写しを作る理由が無いためである	表のコピーを作る理由が無いためである		crates/blitz_render/src/atmosphere/supply/天空放射輝度供給.rs:18	対案0

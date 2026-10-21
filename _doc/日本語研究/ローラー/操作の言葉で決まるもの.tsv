@@ -658,3 +658,25 @@ from	crates/blitz_render/src/atmosphere/integration/skyview_step.rs:30	求める
 calc	crates/blitz_render/src/atmosphere/integration/transmittance.rs:14	上端までの透過率	calc上端までの透過率
 calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:22	上端までの光学距離	calc上端までの光学距離
 calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:26	上端までの光学距離の生値	calc上端までの光学距離の生値
+to	crates/blitz_render/src/atmosphere/narrowing.rs:17	実数へ狭める	to_f32 / 単精度へ狭める
+to	crates/blitz_render/src/atmosphere/narrowing.rs:21	長さへ狭める	to_メートル / to_長さ
+try_from	crates/blitz_render/src/atmosphere/medium/密度分布.rs:21	try_指数分布	try_from指数分布 / try_from尺度高度
+calc	crates/blitz_render/src/atmosphere/bake/skyview_condition.rs:40	観測半径	calc観測半径
+try_calc	crates/blitz_render/src/atmosphere/bake/skyview_lut.rs:19	try_スカイビューのベイク済み画像のテクセル値	try_calcスカイビューのベイク済み画像のテクセル値
+calc	crates/blitz_render/src/atmosphere/bake/skyview_lut.rs:59	幾何を組む	calc視線の幾何
+try_calc	crates/blitz_render/src/atmosphere/bake/多重散乱のベイク済み画像を焼く.rs:17	try_多重散乱のベイク済み画像のテクセル値	try_calc多重散乱のベイク済み画像のテクセル値
+try_calc	crates/blitz_render/src/atmosphere/bake/空中遠近ボリュームを焼く.rs:30	try_空中遠近ボリュームのボクセル値	try_calc空中遠近ボリュームのボクセル値
+calc	crates/blitz_render/src/atmosphere/bake/空中遠近ボリュームを焼く.rs:64	幾何を組む	calc視線の幾何
+calc	crates/blitz_render/src/atmosphere/bake/空中遠近観測条件.rs:53	観測半径	calc観測半径
+try_calc	crates/blitz_render/src/atmosphere/bake/透過率のベイク済み画像を焼く.rs:17	try_透過率のベイク済み画像のテクセル値	try_calc透過率のベイク済み画像のテクセル値
+try_calc	crates/blitz_render/src/atmosphere/bake/遠方環境を焼く.rs:18	try_遠方環境のテクセル値	try_calc遠方環境のテクセル値
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:36	単位位置から標本を参照する	calc単位位置の標本 / calc単位位置の放射輝度
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:44	標本を参照する	calc標本 / calc補間標本
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:50	テクセルを参照する	calcテクセル / テクセル値
+calc	crates/blitz_render/src/atmosphere/table/多重散乱表.rs:31	標本を参照する	calc標本
+calc	crates/blitz_render/src/atmosphere/table/多重散乱表.rs:39	テクセルを参照する	calcテクセル / テクセル値
+calc	crates/blitz_render/src/atmosphere/table/透過率表.rs:29	標本を参照する	calc標本
+calc	crates/blitz_render/src/atmosphere/table/透過率表.rs:35	テクセルを参照する	calcテクセル / テクセル値
+to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:65	倍精度へ広げる	to_f64配列 / to_倍精度
+to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:70	単精度へ狭める	to_f32配列 / to_単精度
+名詞	crates/blitz_render/src/atmosphere/supply.rs:10	radiance_scale	天空放射輝度の尺度
