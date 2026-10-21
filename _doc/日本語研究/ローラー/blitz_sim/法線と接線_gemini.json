@@ -1,0 +1,621 @@
+{
+  "指摘": [
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:16",
+      "表記": "積まなかった点の最悪",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:16",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 名詞が「何の」を言えていない",
+      "なぜ不自然か": "英語の worst（残差と許容差の比が最も大きいもの）を辞書通り「最悪」と直訳している。データ構造のフィールド名として「最悪」とだけ書かれても何が最悪なのかが分からず、口語的・比喩的で不自然である。",
+      "対案": [
+        "積まなかった点の最大比残差",
+        "積まなかった点の中で比が最大の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:17",
+      "表記": "積んだ接線の行の最悪",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:17",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 名詞が「何の」を言えていない",
+      "なぜ不自然か": "英語の worst の直訳であり、フィールド名として「最悪」とだけ書かれても残差と許容差の比が最大であることを表していると復元できない。",
+      "対案": [
+        "積んだ接線の行の最大比残差",
+        "積んだ接線の行の中で比が最大の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:18",
+      "表記": "捨てた成分を戻した最悪",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:18",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 名詞が「何の」を言えていない",
+      "なぜ不自然か": "同様に worst の直訳であり、「最悪」という感情的・口語的な語をそのままフィールド名にするのは不自然である。",
+      "対案": [
+        "捨てた成分を戻した最大比残差",
+        "捨てた成分を戻した行の中で比が最大の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:38",
+      "表記": "積まなかった点を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:38",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールドに値を設定する書き換えメソッドであるのに、規約で指定されている set〜 ではなく「〜を記す」としている。「記す」は非推奨語の「記録」を避けるために作られた不自然な言い換えであり、手書きでメモを書き留めるような古風な響きがありコードのメソッド名として奇妙である。",
+      "対案": [
+        "set積まなかった点の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:43",
+      "表記": "積んだ接線の行を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:43",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールドへの値の設定操作を「〜を記す」と名付けており、規約の「フィールドをその場で書き換える(&mut self): set〜」に反している。",
+      "対案": [
+        "set積んだ接線の行の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:48",
+      "表記": "捨てた成分を戻した残差を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:48",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールドへの値の設定操作を「〜を記す」と名付けており、規約の「フィールドをその場で書き換える(&mut self): set〜」に反している。",
+      "対案": [
+        "set捨てた成分を戻した残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:53",
+      "表記": "相補条件の判定を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:53",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "真偽値をフィールドにセットする操作を「判定を記す」としており、規約の set〜 に反している。",
+      "対案": [
+        "set相補条件を満たすか"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:58",
+      "表記": "円錐の判定を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:58",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "真偽値をフィールドにセットする操作を「判定を記す」としており、規約の set〜 に反している。",
+      "対案": [
+        "set円錐の内側か"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:63",
+      "表記": "円錐の判定を記して判定する",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:63",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "「記して判定する」と不自然な動詞を重ねており、操作の言葉の規律に反している。",
+      "対案": [
+        "with円錐の内側かで判定する",
+        "円錐結果を含めて判定する"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/result.rs:37",
+      "表記": "退避先へ落ちるか",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/result.rs:37",
+      "区分": "観点に当たる",
+      "観点": "文章規範 の 未定義の造語・比喩を使わない",
+      "なぜ不自然か": "ユビキタス言語で確定している用語は「退避の経路」であり、「退避先」と勝手に造語・略称化している。また「落ちる」という比喩的な口語表現を使っており、真偽メソッドとして不自然である。",
+      "対案": [
+        "退避の経路へ進むか",
+        "退避の経路を通るか",
+        "退避の経路か"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/受理の倍率の届く先def.rs:9",
+      "表記": "受理の倍率の届く先",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/受理の倍率の届く先def.rs:9",
+      "区分": "観点の外",
+      "観点": "",
+      "なぜ不自然か": "「倍率が届く」という言い回しは日本語として極めて不自然。倍率は「掛ける」または「適用する」ものであり、「届く」ものではない。英語の reach や destination を機械的に直訳したような奇妙な表現になっている。ユビキタス言語でも「解法が掛ける先は…」と説明されている。",
+      "対案": [
+        "受理の倍率の掛け先",
+        "受理の倍率の適用先",
+        "受理の倍率を掛ける先"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用.rs:43",
+      "表記": "届く先",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用.rs:43",
+      "区分": "観点の外",
+      "観点": "",
+      "なぜ不自然か": "倍率を掛ける対象（適用先）のことであるのに「届く先」と表現されており、何かが移動して届く場所のように読めて不自然である。",
+      "対案": [
+        "掛け先",
+        "適用先",
+        "倍率の掛け先"
+      ]
+    },
+    {
+      "種類": "コメント",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/許容差の候補.rs:12",
+      "表記": "この軸は擬似逆行列の採否だけへ届き、行を積む閾値と受理の判定(A・B1・B4)へは届かない。",
+      "宣言の場所": "",
+      "区分": "観点の外",
+      "観点": "",
+      "なぜ不自然か": "設定や軸がどの判定に影響・適用されるかを「届く／届かない」と表現しているが、日本語の技術文書として不自然である（手紙や荷物が届くわけではない）。「適用され／適用されない」または「反映され／反映されない」と言うべきである。",
+      "対案": [
+        "この軸は擬似逆行列の採否だけに適用され、行を積む閾値と受理の判定(A・B1・B4)には適用されない。"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system_fixture.rs:1",
+      "表記": "system_fixture",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system_fixture.rs:1",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の ファイル名の末尾",
+      "なぜ不自然か": "fixture はオーナーが知らない英語として非推奨語一覧に載っており、test準備 への置き換えが義務付けられている。また、英語を2語以上つなげた名前（system + fixture）も規約違反である。",
+      "対案": [
+        "連立方程式test準備",
+        "接触点集合の連立方程式test準備"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:1",
+      "表記": "tolerance_scale_entry",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:15",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の オーナーが分かると答えた英語の一覧",
+      "なぜ不自然か": "英語を3語つなげたファイル名・モジュール名（tolerance + scale + entry）であり、「英語は1語なら分かるがつながると分からなくなる」という規約に違反している。日本語に直すべきである。",
+      "対案": [
+        "許容差の倍率の入口",
+        "許容差の適用規則の入口"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/抜き出しの読み取り.rs:1",
+      "表記": "抜き出しの読み取り",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:17",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 動作を名詞にして、名前の部品にする(「の」でつないでも、直接つないでも)",
+      "なぜ不自然か": "動詞の連用形名詞化である「抜き出し」と「読み取り」を「の」で直接つないでおり、「誰が何を抜き出し、何を読み取るのか」という格関係が消えてしまっている。実体は抜き出した連立方程式が連立方程式から必要な要素を取得するための参照提供である。",
+      "対案": [
+        "抜き出し用参照",
+        "抜き出しが読む口",
+        "抜き出し用要素"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:1",
+      "表記": "行の許容",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:19",
+      "区分": "観点の外",
+      "観点": "",
+      "なぜ不自然か": "英語の row_acceptance または row_tolerance の直訳と思われるが、日本語で「行の許容」と言われても、「行を積むかどうかの判定」なのか「行の許容差」なのか意味が通じない。日本人には「行を許すこと」のように読めて奇妙である。",
+      "対案": [
+        "接線の行を積むかの判定",
+        "行の採否",
+        "行の判定"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:29",
+      "表記": "接線の行を積まなかった点を記す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:29",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールド 点ごとの積まなかった接線の残差 に値をセットする操作であるのに「〜を記す」としており、規約の set〜 に反している。",
+      "対案": [
+        "set接線の行を積まなかった点",
+        "set積まなかった点の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:70",
+      "表記": "法線の一行を読む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:70",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "規約で「中身を読む参照を返す操作は名詞にする。ファイルから読むなら read〜 とする」と定められている。自身の配列フィールドの要素を返すメソッドに「〜を読む」と付けるのは規約違反であり、外部ファイル等から読み込む操作と混同される。",
+      "対案": [
+        "法線の一行"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:74",
+      "表記": "接線の一行を読む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:74",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "内部配列の要素を返すアクセサであるのに「〜を読む」と名付けており、規約の「中身を読む参照を返す: 名詞」に反している。",
+      "対案": [
+        "接線の一行"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:40",
+      "表記": "積まなかった点の残差を読む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:40",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "内部の値を返すアクセサであるのに「〜を読む」と名付けており、規約の「中身を読む参照を返す: 名詞」に反している。",
+      "対案": [
+        "積まなかった点の残差"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:47",
+      "表記": "empty点の数",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system.rs:47",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "empty は引数なしで空の値を作る操作に使う語である。引数 点の数: usize を受け取って初期化するファクトリ関数であるため、規約の「材料から作る(関連関数): from〜」に従って from点の数 とすべきである。「empty点の数」は日本語として「空の点の数」と読めてしまい不自然である。",
+      "対案": [
+        "from点の数"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:21",
+      "表記": "empty点の数とテスト用の許容差の適用規則",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:21",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "引数を受け取って構築するファクトリ関数であるのに empty で始めており、「空の点の数と…」という奇妙な読まれ方をする。材料から作るので from〜 で始めるべきである。",
+      "対案": [
+        "from点の数とテスト用の許容差の適用規則"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:21",
+      "表記": "空",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:21",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "規約の表で「空の値・零の値を作る: empty・zero(中身が Default と同じなら Default へ寄せる)」と定められている。「空」と日本語で書くのではなく empty とすべきである（または Default を実装する）。",
+      "対案": [
+        "empty"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:29",
+      "表記": "一点の解を書き込む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:29",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールドの一部を更新するメソッドであるため、規約の「フィールドをその場で書き換える(&mut self): set〜」に従うべきである。「〜を書き込む」はファイルへの書き出し（write〜）と混同されやすい。",
+      "対案": [
+        "set一点の解"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:34",
+      "表記": "解と質と受理の材料と有効集合から組む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:34",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "材料から値を作る関連関数（ファクトリ）であるため、規約では from〜 と名付けることが固定されている。「〜から組む」という独自の動詞句を発明して付けており規約違反である。",
+      "対案": [
+        "from解と質と受理の材料と有効集合",
+        "from材料"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system.rs:32",
+      "表記": "抜き出す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system.rs:32",
+      "区分": "観点に当たる",
+      "観点": "日本語命名の受理条件 の 裸の動詞の禁止",
+      "なぜ不自然か": "Self を返す関連関数（ファクトリ）であるにもかかわらず、裸の動詞「抜き出す」になっている。型に属する関連関数のうち値を作るものは材料からなら from〜 と名付ける決まりに反している。",
+      "対案": [
+        "from連立方程式と有効集合",
+        "from有効集合"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/抜き出した行の並びdef.rs:31",
+      "表記": "有効集合から組む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/抜き出した行の並びdef.rs:31",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "材料から値を作る関連関数であるため、規約の「材料から作る(関連関数): from〜」に従うべきである。「〜から組む」は規約外の動詞句である。",
+      "対案": [
+        "from有効集合"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/解いた行の残差と補正の大きさdef.rs:19",
+      "表記": "三つの量から組む",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/解いた行の残差と補正の大きさdef.rs:19",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "材料から値を作る関連関数であるため、from〜 とすべきである。「三つの量から組む」という名前は不自然な動詞句であり、「三つの量」も具体的に何の量かを言えていない。",
+      "対案": [
+        "from残差と補正のノルムと許容差内か",
+        "from三つの量"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:18",
+      "表記": "もとの点へ戻す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:18",
+      "区分": "観点に当たる",
+      "観点": "日本語命名の受理条件 の 5W1Hの必要格",
+      "なぜ不自然か": "戻り値は 接触点集合の法線と接線の同時解 であり、行ごとの増分を接触点ごとの同時解へ変換する処理である。「もとの点へ戻す」では何を戻すのか目的語が欠落しており、操作の言葉（別の型へ変える: to〜）にも合っていない。",
+      "対案": [
+        "to点ごとの同時解",
+        "to接触点集合の同時解"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs:31",
+      "表記": "定まった解を取り出す",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs:31",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "規約で「書き手は、取り出しを日本語の「取り出す」で書かない。自分の値を見せるなら名詞」と明示されている。中身の解を返すアクセサに「取り出す」と付けているのは直接の違反である。",
+      "対案": [
+        "定まった解"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/法線と接線の連立方程式の有効集合def.rs:38",
+      "表記": "点の数を数える",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/法線と接線の連立方程式の有効集合def.rs:38",
+      "区分": "観点に当たる",
+      "観点": "日本語命名の受理条件 の 品詞の規律",
+      "なぜ不自然か": "要素数を返すメソッドに「数える」と動詞を付けている。値（usize）を返すメソッドは「値=名詞句」「中身を読む参照を返す: 名詞」の規律に従い名詞句にすべきである。「数える」と動詞にすると時間のかかる走査処理のように誤解される。",
+      "対案": [
+        "点の数"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_tolerance_scale.rs:22",
+      "表記": "テスト用の許容差の適用規則を反映する",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_tolerance_scale.rs:22",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "変化を記述したデータ（規則・設定）を当てる操作であるため、規約では apply〜 を使うことが定められている。「〜を反映する」という日本語動詞をそのまま使うのは規約違反である。",
+      "対案": [
+        "applyテスト用の許容差の適用規則",
+        "apply適用規則"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs:12",
+      "表記": "受理の倍率を差し替える",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs:12",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "フィールドの一部を変更した新しい値を返す操作であるため、規約では with〜 を使うことが定められている。「〜を差し替える」という日本語動詞をそのまま使うのは規約違反である。",
+      "対案": [
+        "with受理の倍率"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:22",
+      "表記": "解いた行の残差と補正の大きさを測る",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:22",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "数値を計算して構造体を返す操作であるため、規約では calc〜 を使うことが定められている。「測る」は操作の言葉にない動詞である。",
+      "対案": [
+        "calc解いた行の残差と補正の大きさ"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:40",
+      "表記": "混合連立方程式の受理の材料を測る",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:40",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "同様に、受理の材料を計算・集計して返す処理であるため calc〜 を使うべきであり、「測る」は操作の言葉に反する。",
+      "対案": [
+        "calc混合連立方程式の受理の材料"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:34",
+      "表記": "find点の数の多い階層から順に候補",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:34",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 動詞と目的語の組み合わせを英語から写す",
+      "なぜ不自然か": "接頭辞 find の直後に目的語ではなく長い条件修飾句「点の数の多い階層から順に」を挟み、末尾に「候補」を置いており、語順が極めて不自然で読みにくい。英語の接頭辞の直後は目的語（何を探すか）が来るべきである。",
+      "対案": [
+        "find候補_点の数の多い階層順",
+        "find最優先の候補",
+        "find有効点の多い階層の候補"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:28",
+      "表記": "質",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:28",
+      "区分": "観点に当たる",
+      "観点": "日本語の名前のよくある失敗の要因 の 名詞が「何の」を言えていない",
+      "なぜ不自然か": "型が 解いた行の残差と補正の大きさ であるのに、フィールド名を英語の quality から漢字1文字「質」と直訳している。「何の質か」が抜け落ちており、コード上で唐突に見えて不自然である。",
+      "対案": [
+        "残差と補正の大きさ",
+        "解の精度",
+        "解の質"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:15",
+      "表記": "遠くまでの長さ",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:15",
+      "区分": "観点の外",
+      "観点": "",
+      "なぜ不自然か": "「遠くまでの長さ」という日本語表現は非常に不自然。「遠く」は距離の形容・副詞的表現であり、「遠方への平行移動量」「平行移動距離」等とすべきところを、英語の distance to far away などを機械的に直訳したように読めてしまう。",
+      "対案": [
+        "遠方への平行移動量",
+        "平行移動の距離",
+        "遠方までの距離"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:35",
+      "表記": "誤差一覧",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:35",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 集まりと種類の末尾",
+      "なぜ不自然か": "規約では Vec などの順に並べた集まりの末尾は List（変数名では小文字可）に統一することとされており、「一覧」という語は使わないよう指定されている。",
+      "対案": [
+        "誤差List",
+        "誤差list"
+      ]
+    },
+    {
+      "種類": "コメント",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/tolerance_scale.rs:40",
+      "表記": "表の見出しに綴るための比。計器だけが読む。",
+      "宣言の場所": "",
+      "区分": "観点に当たる",
+      "観点": "非推奨語の一覧 の 共通の非推奨語一覧",
+      "なぜ不自然か": "非推奨語一覧に「日本語の「綴り」が指すのは外国語の字の並びであり、用途が極めて狭い。実際に書かれている語・文字列・表記の意味で使うのは誤用である」とある。「表の見出しに綴る」は英語の spell / record の誤用である。",
+      "対案": [
+        "表の見出しに書くための比。計器だけが読む。",
+        "表の見出しに出力するための比。計器だけが読む。"
+      ]
+    },
+    {
+      "種類": "コメント",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算.rs:4",
+      "表記": "本番の型を倍精度へ変えず写しを置くのは、",
+      "宣言の場所": "",
+      "区分": "観点に当たる",
+      "観点": "非推奨語の一覧 の 共通の非推奨語一覧",
+      "なぜ不自然か": "非推奨語一覧で「写し」は「意味不明な言葉であり、普通の言葉を使う。ファイルを別の場所へ同じ中身で置いたものはコピーと呼ぶ」として非推奨に指定されている。",
+      "対案": [
+        "本番の型を倍精度へ変えずコピーを置くのは、"
+      ]
+    },
+    {
+      "種類": "コメント",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算.rs:12",
+      "表記": "写しを置く費用はこのモジュールに閉じ、写し違いは単純な材料で",
+      "宣言の場所": "",
+      "区分": "観点に当たる",
+      "観点": "非推奨語の一覧 の 共通の非推奨語一覧",
+      "なぜ不自然か": "「写し」が非推奨語であるため、それから派生した「写し違い」も同様に不自然である。",
+      "対案": [
+        "コピーを置く費用はこのモジュールに閉じ、コピー違いは単純な材料で",
+        "複製品を置く費用はこのモジュールに閉じ、実装の差は単純な材料で"
+      ]
+    },
+    {
+      "種類": "コメント",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/acceptance/残差と受理の許容差def.rs:3",
+      "表記": "1つの値に束ねる",
+      "宣言の場所": "",
+      "区分": "観点に当たる",
+      "観点": "非推奨語の一覧 の 共通の非推奨語一覧",
+      "なぜ不自然か": "非推奨語一覧で「束」は「英語の bundle の直訳であり、日本語の束は細長い物を物理的にくくったものを指す。状態や値に使うと比喩になり、中に何が入っているかも答えない」として非推奨に指定されている。",
+      "対案": [
+        "1つの値にまとめる",
+        "1つの組にする"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:33",
+      "表記": "第1の参加者への補正の合計",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:33",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "引数 同時解 を受け取ってループで計算し補正の合計を算出する処理である。名詞句になっているが、計算操作であるため規約の calc〜 で始めるべきである。",
+      "対案": [
+        "calc第1の参加者への補正の合計"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:38",
+      "表記": "第2の参加者への補正の合計",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:38",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "同様に、引数から計算して合計を返す処理であるため calc〜 で始めるべきである。",
+      "対案": [
+        "calc第2の参加者への補正の合計"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:1",
+      "表記": "reduced_system_point_mapping",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:1",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の オーナーが分かると答えた英語の一覧",
+      "なぜ不自然か": "英語を4語つなげたASCIIファイル名（reduced + system + point + mapping）になっている。規約では英語を2語以上つなげた名前は禁止され、日本語に直すことが求められている（reduced_system_pseudo_inverse_inputs.rs, reduced_system_residual.rs, reduced_system_tolerance_scale.rs も同様）。",
+      "対案": [
+        "抜き出した連立方程式の点への写像",
+        "抜き出した連立方程式の点への復元"
+      ]
+    },
+    {
+      "種類": "識別子",
+      "場所": "crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:28",
+      "表記": "相補条件を満たす有効集合で同時に解く",
+      "宣言の場所": "crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:28",
+      "区分": "観点に当たる",
+      "観点": "操作の言葉と役割の言葉 の 操作の言葉",
+      "なぜ不自然か": "「〜で同時に解く」という動詞文になっている。戻り値は 相補条件を満たす有効集合を探した結末 であり、操作の言葉 calc〜 または find〜 で始めるべきである。",
+      "対案": [
+        "calc相補条件を満たす有効集合の同時解",
+        "find相補条件を満たす有効集合"
+      ]
+    }
+  ],
+  "新しい観点の案": [
+    "倍率や規則・設定の適用先を「届く先」「届く」と表現する不自然さ: 英語の reach（scope of influence, reaching out）や destination の直訳から生まれる。日本語では倍率や係数は「掛ける」「適用する」「反映する」ものであり、何かが空間的に移動して「届く」わけではない。設定や規則が影響を及ぼす範囲を「届く」「届く先」と表現すると、メッセージや物理的な荷物の配達のように読めてしまい不自然になる。",
+    "判定や条件付け（acceptance / condition）を「許容」と直訳する不自然さ: 英語の acceptance や tolerance を機械的に「許容」と訳すことから生じる。「行の許容」のように名詞を膠着させると、「行を積むかどうかの判定」なのか「行ごとの許容差（tolerance）」なのか意味が通じなくなる。日本語としては「行の採否」「行を積むかの判定」のように、動作や実体を明確に表現すべきである。",
+    "英語の worst をそのまま「最悪」と直訳してフィールド名にする不自然さ: 英語圏のアルゴリズム実装でよくある worst_residual などの命名を、そのまま「最悪」と名詞化してしまうことから生じる。データ構造のフィールド名として「最悪」とだけ書かれても、口語の比喩や感情的表現のように読め、残差と許容差の比が最大であることを表していると復元できない。「比が最大の残差」「最大比残差」のように、具体的に何を保持しているかを名指すべきである。",
+    "フィールドへの設定操作（setter）を「記す」と言い換える不自然さ: 非推奨語の「記録」を避けようとするあまり、あるいは辞書の訳語から「記す」を採用し、フィールドを更新するメソッドに「〜を記す」と名付けてしまう。日本語として台帳やメモ帳に手書きするような古風なニュアンスが生じ、プログラムの内部状態の更新として非常に奇妙になる。規約の操作の言葉である set〜 に統一すべきである。"
+  ],
+  "不自然なものが無かったか": false
+}
