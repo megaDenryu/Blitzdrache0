@@ -37,11 +37,11 @@ impl 大域秒 {
         if !self.0.is_finite() {
             return Err(単位変換Error::非有限値);
         }
-        let 狭めた = DVec3::splat(self.0).as_vec3().x;
-        if !狭めた.is_finite() {
+        let 狭めた値 = DVec3::splat(self.0).as_vec3().x;
+        if !狭めた値.is_finite() {
             return Err(単位変換Error::単精度範囲外);
         }
-        Ok(秒::new(狭めた))
+        Ok(秒::new(狭めた値))
     }
 }
 

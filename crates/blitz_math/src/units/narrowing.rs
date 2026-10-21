@@ -11,9 +11,9 @@ pub fn try_to単精度の無次元量(値: f64) -> Result<f32, 単位変換Error
     if !値.is_finite() {
         return Err(単位変換Error::非有限値);
     }
-    let 狭めた = DVec3::splat(値).as_vec3().x;
-    if !狭めた.is_finite() {
+    let 狭めた値 = DVec3::splat(値).as_vec3().x;
+    if !狭めた値.is_finite() {
         return Err(単位変換Error::単精度範囲外);
     }
-    Ok(狭めた)
+    Ok(狭めた値)
 }
