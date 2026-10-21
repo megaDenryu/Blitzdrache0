@@ -51,7 +51,7 @@ pub(super) fn 残しておく3dの絵へ写すパスを宣言する<'a>(写す�
             let 描き先の原点 = vk::Offset3D {
                 x: 描き先.offset.x, y: 描き先.offset.y, z: 0
             };
-            let 色 = [複写の領域(vk::ImageAspectFlags::COLOR, 描き先の原点, 原点, 描き先.extent)];
+            let 色の領域 = [複写の領域(vk::ImageAspectFlags::COLOR, 描き先の原点, 原点, 描き先.extent)];
             let 深度の領域 = [複写の領域(vk::ImageAspectFlags::DEPTH, 原点, 原点, 描き先.extent)];
             let 取り出す = |ハンドル| 積み先と取り出し口.宣言済みの画像を参照する(ハンドル);
             let 積み先 = 積み先と取り出し口.積み先();
@@ -59,7 +59,7 @@ pub(super) fn 残しておく3dの絵へ写すパスを宣言する<'a>(写す�
             // 写す先の2枚は描き先の長方形と同じ寸法で確保してあり、中間画像の深度もその寸法で確保してある(`中間画像を合わせた矩形`)。
             unsafe {
                 let device = 積み先.論理デバイス();
-                device.cmd_copy_image(積み先.コマンドバッファ(), 取り出す(提示画像), vk::ImageLayout::TRANSFER_SRC_OPTIMAL, 取り出す(写す先.色), vk::ImageLayout::TRANSFER_DST_OPTIMAL, &色);
+                device.cmd_copy_image(積み先.コマンドバッファ(), 取り出す(提示画像), vk::ImageLayout::TRANSFER_SRC_OPTIMAL, 取り出す(写す先.色), vk::ImageLayout::TRANSFER_DST_OPTIMAL, &色の領域);
                 device.cmd_copy_image(
                     積み先.コマンドバッファ(),
                     取り出す(深度),

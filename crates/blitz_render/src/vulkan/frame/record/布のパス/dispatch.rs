@@ -1,5 +1,5 @@
 //! 1つの布コンピュートパスをレンダーグラフへ登録する。拘束の工程だけがプッシュ定数(拘束の区間: 開始・本数・乗数の開始)を伴う。
-//! 班のスレッド数は布のシェーダーの`numthreads`と同じ値であり、`cargo xtask conform`が`cloth_constraint.slang`の写しと突き合わせる。
+//! 班のスレッド数は布のシェーダーの`numthreads`と同じ値であり、`cargo xtask conform`が`cloth_constraint.slang`のコピーと突き合わせる。
 
 use arrayvec::ArrayVec;
 use ash::vk;
