@@ -50,7 +50,7 @@ impl 光のにじみの資源 {
             旧い.破棄する(device);
         }
         self.セット群 = Some(descriptor::光のにじみセット群::try_from段数(device, &self.単一読みレイアウト, &self.二読みレイアウト, ピラミッド.縮小一覧.len())?);
-        self.ビューを書く(device, hdrビュー, ピラミッド);
+        self.ビューをディスクリプタへ結ぶ(device, hdrビュー, ピラミッド);
         Ok(())
     }
 

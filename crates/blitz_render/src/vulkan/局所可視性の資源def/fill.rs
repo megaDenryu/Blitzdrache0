@@ -30,7 +30,7 @@ pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環�
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     for 画像 in 画像一覧 {
-        汎用へ切り替える(積み先, 画像);
+        汎用レイアウトへ切り替える(積み先, 画像);
     }
     for 画像 in 画像一覧 {
         // 安全性: command_bufferは積み込み中で、画像は直前のバリアでGENERALへ移っている。
@@ -42,7 +42,7 @@ pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環�
 }
 
 /// 消去の宛先にも記憶画像の書き込みにも使えるGENERALへ移す。以降このレイアウトから二度と動かさない。
-fn 汎用へ切り替える(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
+fn 汎用レイアウトへ切り替える(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let バリア = vk::ImageMemoryBarrier2::default()

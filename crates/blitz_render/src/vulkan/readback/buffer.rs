@@ -37,7 +37,7 @@ impl 読み戻しバッファ {
     }
 
     /// 次のコピーが写す転送元の画像の寸法。
-    pub(crate) fn 記録した寸法(&self) -> vk::Extent2D {
+    pub(crate) fn 転送元の寸法(&self) -> vk::Extent2D {
         self.寸法
     }
 

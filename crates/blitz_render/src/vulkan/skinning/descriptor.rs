@@ -12,7 +12,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
-const バインディング数: u32 = 4;
+const 束縛数: u32 = 4;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
@@ -48,7 +48,7 @@ impl スキニングディスクリプタ {
         let layout = 束縛の宣言.try_セットレイアウトを確保する(device)?;
 
         let セット数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
-        let pool_size = vk::DescriptorPoolSize::default().ty(vk::DescriptorType::STORAGE_BUFFER).descriptor_count(バインディング数 * セット数);
+        let pool_size = vk::DescriptorPoolSize::default().ty(vk::DescriptorType::STORAGE_BUFFER).descriptor_count(束縛数 * セット数);
         let pool_size一覧 = [pool_size];
         let pool_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&pool_size一覧);
         // 安全性: deviceは生成済みで有効。失敗時はlayoutを片付ける。
@@ -70,10 +70,10 @@ impl スキニングディスクリプタ {
             }
         };
 
-        let 一式 = Self { layout, pool, set一覧 };
+        let ディスクリプタ = Self { layout, pool, set一覧 };
         for フレーム添字 in フレームスロット添字::全スロット() {
-            write::書く(device, &一式.set一覧[フレーム添字.配列添字()], バッファ, フレーム添字);
+            write::書く(device, &ディスクリプタ.set一覧[フレーム添字.配列添字()], バッファ, フレーム添字);
         }
-        Ok(一式)
+        Ok(ディスクリプタ)
     }
 }

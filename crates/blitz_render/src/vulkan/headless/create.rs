@@ -15,7 +15,7 @@ use crate::検証カウンタdef::検証カウンタ;
 
 /// インスタンスから作る論理デバイス側の一式。生成の途中で失敗したときにインスタンスを別に片付けられるよう、
 /// インスタンスとは別の組で返す。
-struct デバイス一式 {
+struct デバイスの生成結果 {
     physical_device: vk::PhysicalDevice,
     device: GPUデバイス,
     queue: vk::Queue,
@@ -29,7 +29,7 @@ impl ウィンドウなし実行GPU環境 {
         let entry = unsafe { ash::Entry::load()? };
         let 検証カウンタ = 検証カウンタ::new();
         let 検証 = validation::検証つきインスタンス::try_new(&entry, &検証カウンタ)?;
-        match デバイス一式::try_fromインスタンス(&検証.instance) {
+        match デバイスの生成結果::try_fromインスタンス(&検証.instance) {
             Ok(一式) => Ok(Self {
                 entry,
                 検証,
@@ -49,7 +49,7 @@ impl ウィンドウなし実行GPU環境 {
     }
 }
 
-impl デバイス一式 {
+impl デバイスの生成結果 {
     fn try_fromインスタンス(instance: &ash::Instance) -> Result<Self, レンダラーError> {
         let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
         let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
