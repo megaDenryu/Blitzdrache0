@@ -1,0 +1,8 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+22	識別子	安定IDの発番	安定IDの発番器	crates/blitz_render/src/vulkan/材質資源表/registration/minting.rs:18	crates/blitz_render/src/vulkan/材質資源表/registration/minting.rs:18	対案0
+28	コメント	世代1つぶんの束縛先を仕上げる口。	世代1つぶんの束縛先を仕上げるトレイト。		crates/blitz_render/src/vulkan/材質資源表/supplier.rs:1	対案1
+32	コメント	テクスチャIDからスロットへの解決を行う唯一の口。	テクスチャIDからスロットへの解決を行う唯一のメソッド。		crates/blitz_render/src/vulkan/材質資源表/テクスチャ台帳.rs:72	大佐が名を付けた
+35	コメント	世代の構築と退役から呼べる1つの口へ束ねることである。	世代の構築と退役から呼べる1つのメソッドへまとめることである。		crates/blitz_render/src/vulkan/材質資源表/デバイス常駐供給元.rs:2	大佐が名を付けた
+44	コメント	世代の検査を通す口とは別に公開しない。	世代の検査を通すメソッドとは別に公開しない。		crates/blitz_render/src/vulkan/材質資源表/材質gpu参照.rs:26	対案0
+57	コメント	表から束縛を借りる口を作らないためである。	表から束縛を借りるメソッドを作らないためである。		crates/blitz_render/src/vulkan/材質資源表/材質資源表def/publish.rs:53	大佐が名を付けた
+69	識別子	常駐の結果	テクスチャの常駐の結果	crates/blitz_render/src/vulkan/材質資源表/資源表世代の構築/residency.rs:17	crates/blitz_render/src/vulkan/材質資源表/資源表世代の構築/residency.rs:17	対案1

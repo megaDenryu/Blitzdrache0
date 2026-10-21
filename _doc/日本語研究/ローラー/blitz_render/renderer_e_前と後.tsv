@@ -1,0 +1,11 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	ハンドル束	ハンドルの組		crates/blitz_render/src/renderer/presentation/permit.rs:1	対案0
+12	コメント	クラスタ写像は映し方の口(`完全な描き方で描く映し方`)で作り	クラスタ写像は映し方のトレイト(`完全な描き方で描く映し方`)で作り		crates/blitz_render/src/renderer/シェーダー定数の書き込み.rs:3	大佐が名を付けた
+14	コメント	その視点の映し方の口(`完全な描き方で描く映し方`)で作ったクラスタ写像で	その視点の映し方のトレイト(`完全な描き方で描く映し方`)で作ったクラスタ写像で		crates/blitz_render/src/renderer/シェーダー定数の書き込み.rs:89	大佐が名を付けた
+31	識別子	try_ウインドウの描画先のサイズ変更を通知する	try_ウインドウの描画先の寸法変更を通知する	crates/blitz_render/src/renderer/ウインドウの描画先の表def/ウインドウの描画先の出し入れ.rs:33	crates/blitz_render/src/renderer/ウインドウの描画先の表def/ウインドウの描画先の出し入れ.rs:33	対案0
+34	コメント	束の追加・	描画束の追加・		crates/blitz_render/src/renderer/queries.rs:115	対案0
+35	コメント	写像は、毎フレームの書き込みと同じ映し方ごとの口(`完全な描き方で描く映し方`)から作る。	写像は、毎フレームの書き込みと同じ映し方ごとのトレイト(`完全な描き方で描く映し方`)から作る。		crates/blitz_render/src/renderer/queries/クラスタ選別の割り当て統計の読み戻し.rs:12	大佐が名を付けた
+41	コメント	提示側の資源の束: スワップチェーン・提示同期。	提示側の資源の組: スワップチェーン・提示同期。		crates/blitz_render/src/renderer/提示資源.rs:1	対案0
+45	コメント	片方だけが残った束を作れないことである。	片方だけが残った組を作れないことである。		crates/blitz_render/src/renderer/提示資源/destroy.rs:4	対案0
+55	コメント	積み始めの口を同じ型へ置き	積み始めの関数を同じ型へ置き		crates/blitz_render/src/renderer/フレーム進行def.rs:5	大佐が名を付けた
+65	コメント	選ぶ口をこの1か所に置くのは	選ぶ関数をこの1か所に置くのは		crates/blitz_render/src/renderer/完全な描き方で描く映し方def.rs:2	大佐が名を付けた

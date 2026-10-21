@@ -884,3 +884,31 @@ check	crates/blitz_render/src/renderer/generate/レンダラーの作り方def.r
 on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:33	on送信した	on送信完了 / on送信
 on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:40	onスロットの前回の描画が終わった	onスロットの前回描画完了 / on前回描画完了
 名詞	crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計.rs:16	生成パス数の記録一式	生成パス数の記録組 / 生成パス数記録
+from	crates/blitz_render/src/renderer/presentation/permit.rs:25	束ねる	from提示資源
+名詞	crates/blitz_render/src/renderer/presentation/permit.rs:35	残しておいた絵の複写に対応	残しておいた絵の複写に対応しているか / 残しておいた絵の複写に対応するか
+to	crates/blitz_render/src/renderer/presentation/permit.rs:51	取得した画像を束ねる	to取得済み提示
+from	crates/blitz_render/src/renderer/presentation/state.rs:29	生成直後	fromウィンドウ寸法
+on	crates/blitz_render/src/renderer/presentation/state.rs:54	再構築を終えた	on作り直し完了 / on再構築完了
+from	crates/blitz_render/src/renderer/presentation/要求寸法への追従の状況def.rs:39	生成直後	fromウィンドウ寸法
+on	crates/blitz_render/src/renderer/presentation/要求寸法への追従の状況def.rs:68	再構築を終えた	on作り直し完了 / on再構築完了
+from	crates/blitz_render/src/renderer/シェーダー定数の書き込み/空パスの定数の書き込み.rs:23	組み立てる	from空入力と逆行列
+名詞	crates/blitz_render/src/renderer/queries/パス別gpu時間の取得.rs:13	パス別gpu時間を取得する	パス別gpu時間の分布一覧
+calc	crates/blitz_render/src/renderer/queries/描画の観測の取得.rs:32	描き方ごとの視点ごとの描画資源の数を取得する	calc描き方ごとの視点の数 / 描き方ごとの視点の数
+名詞	crates/blitz_render/src/renderer/提示資源.rs:62	読み戻し対応	読み戻しに対応しているか / 読み戻し対応か
+名詞	crates/blitz_render/src/renderer/提示資源.rs:67	残しておいた絵の複写に対応	残しておいた絵の複写に対応しているか
+from	crates/blitz_render/src/renderer/描画発行内訳def/段別個体数def.rs:12	from一覧	from段ごとの個体数
+from	crates/blitz_render/src/renderer/フレーム進行def/フレームスロット巡回def.rs:21	描画結果から判定する	from描画結果
+new	crates/blitz_render/src/renderer/フレーム進行def/フレームスロット巡回def.rs:35	先頭から始める	new
+try_	crates/blitz_render/src/renderer/シーンの描画寸法の中間画像def/確保と作り直し.rs:53	try_絵を残さずに作る	try_new保持画像なし / try_from材料_保持画像なし
+try_from	crates/blitz_render/src/vulkan/材質資源表/capacity.rs:32	try_起動時に決める	try_from起動時の上限 / try_from上限
+try_from	crates/blitz_render/src/vulkan/材質資源表/capacity.rs:39	try_決める	try_from上限と予約枠と要素数 / try_from予算と要素数
+empty	crates/blitz_render/src/vulkan/材質資源表/generation.rs:53	空にする	empty / from空の世代
+into	crates/blitz_render/src/vulkan/材質資源表/generation.rs:86	資源を取り出す	into資源 / into画像集合と付属資源
+名詞	crates/blitz_render/src/vulkan/材質資源表/registration/保持材質.rs:24	テクスチャの書き換えの頻度	テクスチャの書き換え頻度Kind
+calc	crates/blitz_render/src/vulkan/材質資源表/テクスチャ台帳/必要枚数.rs:13	必要枚数を数える	calc必要枚数
+名詞	crates/blitz_render/src/vulkan/材質資源表/デバイス常駐供給元/世代束縛資源def.rs:21	pool	ディスクリプタプール / プール
+名詞	crates/blitz_render/src/vulkan/材質資源表/フレーム保持状況.rs:15	フレーム保持	フレーム保持Kind
+try_from	crates/blitz_render/src/vulkan/材質資源表/世代の常駐枚数.rs:19	try_確かめる	try_from必要枚数とレイアウト容量 / try_from必要枚数
+名詞	crates/blitz_render/src/vulkan/材質資源表/材質テクスチャ役割def.rs:17	材質テクスチャ役割	材質テクスチャ役割Kind
+from	crates/blitz_render/src/vulkan/材質資源表/材質特徴集合def.rs:29	役割ごとの有無から導出する	from役割ごとの有無 / from有無
+名詞	crates/blitz_render/src/vulkan/材質資源表/材質資源表def.rs:43	最初の世代の公開	初期世代公開状態Kind / 初期世代公開Kind
