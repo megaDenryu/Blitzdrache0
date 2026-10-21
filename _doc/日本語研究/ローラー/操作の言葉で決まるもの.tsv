@@ -183,3 +183,14 @@ try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/�
 try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:32	try_接触法線をワールドへ写す	try_toワールドの接触法線 / try_toワールド接触法線
 try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:43	try_メートルへ狭める	try_toメートル / try_to単精度のメートル
 to	crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:27	直方体どうしの問い合わせを組む	to直方体どうしの問い合わせ / to直方体どうしの接触点集合の問い合わせ
+apply	crates/blitz_sim/src/contact/速度段階/participant.rs:57	衝撃を受けた参加点	apply衝撃 / with衝撃
+from	crates/blitz_sim/src/contact/symmetric_system/factorization.rs:22	分解する	from対称行列 / from行列
+from	crates/blitz_sim/src/contact/symmetric_system/対称な連立方程式の固有分解def.rs:24	分解する	from対称行列 / from行列
+new	crates/blitz_sim/src/contact/symmetric_system/擬似逆行列で解いた増分と捨てた右辺def.rs:20	二つの並びから組む	new / from増分と捨てた右辺 / from増分と右辺残差
+calc	crates/blitz_sim/src/contact/接触の射影の行/participant.rs:59	二つの点の一般化逆質量の交差の寄与	calc相手の点との交差の一般化逆質量 / calc交差の一般化逆質量
+to	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/速度段階.rs:25	速度段階の条件を組む	to速度段階の条件 / to速度段階の接触点の条件
+calc	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:107	第2の剛体から見た錨の点	calc第2剛体から見た錨の点 / calc第2剛体の局所錨点
+to	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/速度段階.rs:25	速度段階の条件を組む	to速度段階の条件 / to速度段階の接触点の条件
+with	crates/blitz_sim/src/拘束グラフ/coloring.rs:39	拘束を並べ替えた	with拘束一覧 / with並べ替えた拘束
+to	crates/blitz_sim/src/拘束グラフ/irregular/neighbors.rs:51	添字へ	to点添字 / into点添字
+step	crates/blitz_sim/src/拘束グラフ/reference/step.rs:10	一刻み進める	step / step参照計算 / step物理刻み
