@@ -77,7 +77,7 @@ impl 検収の観測 {
         self.可視個体の選別の計測.is_some()
     }
 
-    pub(in crate::app) fn 選別の時間を貯める(&mut self, 所要時間: Duration) {
+    pub(in crate::app) fn 選別の時間を記録する(&mut self, 所要時間: Duration) {
         if let Some(計測) = &mut self.可視個体の選別の計測 {
             計測.記録する(所要時間);
         }
