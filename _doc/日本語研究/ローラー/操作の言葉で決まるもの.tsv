@@ -730,3 +730,36 @@ with	crates/blitz_render/src/cascade/距離区分マスクdef.rs:23	距離区分
 名詞	crates/blitz_render/src/error/デバイス要件error.rs:9	shortfall	不足内訳def / 機材別の不足def
 名詞	crates/blitz_render/src/error/重ね描きの失敗.rs:1	重ね描きの失敗.rs	重ね描きerror.rs / 重ね描きdef.rs
 into	crates/blitz_render/src/error/描き方の変更error.rs:39	map番号	写す番号 / into写した番号
+try_calc	crates/blitz_render/src/遠方環境/derived.rs:51	try_反射率積分表のテクセル値	try_calc反射率積分表のテクセル値
+calc	crates/blitz_render/src/遠方環境/derived.rs:57	拡散照度のテクセル値	calc拡散照度のテクセル値
+try_from	crates/blitz_render/src/遠方環境/derived.rs:60	try_定数の遠方環境	try_from一様な放射輝度 / try_calc定数の遠方環境
+try_from	crates/blitz_render/src/遠方環境/derived.rs:60	try_方向性の強い遠方環境	try_from方向性の強い放射輝度 / try_calc方向性の強い遠方環境
+calc	crates/blitz_render/src/遠方環境/derived.rs:61	立方体テクセルの通し番号	calc立方体テクセルの通し番号 / calc立方体テクセル添字
+calc	crates/blitz_render/src/遠方環境/derived.rs:64	鏡面畳込みのテクセル値	calc鏡面畳込みのテクセル値
+名詞	crates/blitz_render/src/遠方環境/input.rs:15	遠方環境の生成指示	遠方環境の生成指示Kind
+名詞	crates/blitz_render/src/遠方環境/probe.rs:31	テクセル一覧	テクセルlist / テクセルの並び / テクセル列
+名詞	crates/blitz_render/src/遠方環境/probe.rs:37	テクセル一覧	テクセルlist / テクセルの並び
+from	crates/blitz_render/src/遠方環境/遠方環境の入力def.rs:25	new	from尺度と太陽方向と条件と指示 / fromパラメータ
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:18	鏡面畳込みの解析入力	鏡面畳込みの解析入力Kind
+check	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:58	try_粗さ段数と噛み合うか	check粗さ段数の一致 / check粗さ段数との整合
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:67	与えた	指定段数 / 実際
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:9	遠方環境の解析入力Error	遠方環境の解析入力の生成Error / 遠方環境の解析入力の検証Error
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:14	与えた	実際 / 指定段数
+zero	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:24	焼かない	zero / Default::default
+from	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:31	焼いたフレーム	from焼き上げ状況 / from各パスの実行有無
+calc	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:42	合計	calc合計
+try_calc	crates/blitz_render/src/遠方環境/derived/brdf_integration.rs:22	try_反射率積分表のテクセル値	try_calc反射率積分表のテクセル値
+名詞	crates/blitz_render/src/遠方環境/derived/error.rs:9	派生表現Error	派生表現の生成Error / 派生表現の計算Error
+calc	crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:35	半ベクトルで反射させる	calc半ベクトルの反射方向 / calc反射光の向き
+calc	crates/blitz_render/src/遠方環境/derived/roughness.rs:30	分布の広がり	calc分布の広がり / calc粗さの二乗
+calc	crates/blitz_render/src/遠方環境/derived/拡散照度.rs:26	拡散照度のテクセル値	calc拡散照度のテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/拡散照度.rs:59	余弦分布の接空間の向き	calc余弦分布の接空間の向き
+calc	crates/blitz_render/src/遠方環境/derived/接基底.rs:13	接基底を組む	calc接基底
+calc	crates/blitz_render/src/遠方環境/derived/接空間の向き.rs:11	天頂余弦と方位の割合から接空間の向きを組む	calc天頂余弦と方位の割合から接空間の向き
+calc	crates/blitz_render/src/遠方環境/derived/確認用の遠方環境.rs:54	山の値	calcピーク放射輝度 / calc方向性放射輝度
+calc	crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照.rs:22	面内位置の添字	calc面内位置の添字
+calc	crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照.rs:28	立方体テクセルの通し番号	calc立方体テクセルの通し番号 / calc立方体テクセル添字
+名詞	crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:19	テクセル一覧	テクセルlist / テクセルの並び
+calc	crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:63	向きの値を参照する	calc向きの値 / 向きのテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs:28	鏡面畳込みのテクセル値	calc鏡面畳込みのテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込みの解像度def.rs:59	段の粗さ	calc段の粗さ

@@ -1,0 +1,38 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	シェーダーはこの式の写しである。	シェーダーはこの式のコピーである。		crates/blitz_render/src/遠方環境/consume.rs:6	対案0
+1	コメント	コンピュートシェーダーはこの式の写しであり、写しが正本からずれる欠陥は読み戻し検査だけが捉えられる。	コンピュートシェーダーはこの式のコピーであり、コピーが正本からずれる欠陥は読み戻し検査だけが捉えられる。		crates/blitz_render/src/遠方環境/derived.rs:6	対案0
+11	コメント	焼く条件一式。引数の列が伸び続けるのを避けて1つに束ねる。	焼く条件。引数の列が伸び続けるのを避けて1つにまとめる。		crates/blitz_render/src/遠方環境/probe.rs:16	対案0
+17	コメント	その写しに要る唯一の外部入力がこの向きであり	その写像に要る唯一の外部入力がこの向きであり		crates/blitz_render/src/遠方環境/ワールドの太陽方向def.rs:4	対案0
+19	コメント	焼く条件一式。引数の列が伸び続けるのを避けて1つに束ねる。	焼く条件。引数の列が伸び続けるのを避けて1つにまとめる。		crates/blitz_render/src/遠方環境/派生表現の読み戻し.rs:15	対案0
+23	コメント	遠方環境と3つの派生表現を焼くコンピュートシェーダーの束。	遠方環境と3つの派生表現を焼くコンピュートシェーダーの組。		crates/blitz_render/src/遠方環境/遠方環境のシェーダーdef.rs:1	対案0
+24	コメント	4本を1つの束にするのは	4本を1つの組にするのは		crates/blitz_render/src/遠方環境/遠方環境のシェーダーdef.rs:3	対案0
+25	コメント	大気のベイク済み画像の束と別に持つのは	大気のベイク済み画像の組と別に持つのは		crates/blitz_render/src/遠方環境/遠方環境のシェーダーdef.rs:4	対案0
+26	コメント	焼き直すかどうかの指示と、焼く内容を決める明るさの尺度を1つに束ねる。	焼き直すかどうかの指示と、焼く内容を決める明るさの尺度を1つにまとめる。		crates/blitz_render/src/遠方環境/遠方環境の入力def.rs:1	対案0
+42	コメント	拡散の間接光の色を求める工程。	拡散の間接光の色を計算する工程。		crates/blitz_render/src/遠方環境/consume/diffuse.rs:1	対案0
+44	コメント	間接光が表面で跳ね返る割合を求める工程。	間接光が表面で跳ね返る割合を計算する工程。		crates/blitz_render/src/遠方環境/consume/fresnel.rs:1	対案0
+47	コメント	鏡面の間接光の色を求める工程と、粗さから鏡面畳込みの縮小段の位置を求める工程。	鏡面の間接光の色を計算する工程と、粗さから鏡面畳込みの縮小段の位置を計算する工程。		crates/blitz_render/src/遠方環境/consume/specular.rs:1	対案0
+50	コメント	横の添字から法線と視線の余弦を求める。	横の添字から法線と視線の余弦を計算する。		crates/blitz_render/src/遠方環境/derived/brdf_axis.rs:13	対案0
+51	コメント	縦の添字から粗さを求める。	縦の添字から粗さを計算する。		crates/blitz_render/src/遠方環境/derived/brdf_axis.rs:18	対案0
+53	コメント	反射率積分表の1テクセルの値を求める工程	反射率積分表の1テクセルの値を計算する工程		crates/blitz_render/src/遠方環境/derived/brdf_integration.rs:1	対案0
+56	コメント	検収が高い標本数の参照値を求めるのに使うため	検収が高い標本数の参照値を計算するのに使うため		crates/blitz_render/src/遠方環境/derived/brdf_integration.rs:37	対案0
+65	コメント	標本1つから半ベクトルを求める。	標本1つから半ベクトルを計算する。		crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:16	対案0
+67	コメント	分布の累積を逆に解いて天頂余弦を求める。	分布の累積を逆に解いて天頂余弦を計算する。		crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:23	対案0
+68	コメント	半ベクトルで視線を反射させて光の向きを求める。	半ベクトルで視線を反射させて光の向きを計算する。		crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:33	対案0
+70	コメント	ハンマーズリー列の1標本を求める工程。	ハンマーズリー列の1標本を計算する工程。		crates/blitz_render/src/遠方環境/derived/hammersley.rs:1	対案0
+75	コメント	拡散照度の立方体画像の1テクセルの値を求める工程	拡散照度の立方体画像の1テクセルの値を計算する工程		crates/blitz_render/src/遠方環境/derived/拡散照度.rs:1	対案0
+88	コメント	向きから立方体画像のテクセルの添字を求める工程。	向きから立方体画像のテクセルの添字を計算する工程。		crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照.rs:1	対案0
+93	コメント	残る差が写しの誤りだけになる。	残る差がコピーの誤りだけになる。		crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:56	対案0
+96	コメント	鏡面畳込みの立方体画像の1テクセルの値を求める工程	鏡面畳込みの立方体画像の1テクセルの値を計算する工程		crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs:1	対案0
+34	識別子	求める	期待	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:66	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:66	対案1
+37	識別子	求める	期待	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:14	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:14	対案0
+43	コメント	注意: この式は`shaders/distant_environment_shading.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/distant_environment_shading.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/consume/diffuse.rs:11	大佐が名を付けた
+45	コメント	注意: この式は`shaders/distant_environment_shading.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/distant_environment_shading.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/consume/fresnel.rs:9	大佐が名を付けた
+48	コメント	注意: この式は`shaders/distant_environment_shading.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/distant_environment_shading.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/consume/specular.rs:11	大佐が名を付けた
+49	コメント	注意: この写像は`shaders/brdf_integration.slang`の写しを持つ。ここが正本である。	注意: この写像は`shaders/brdf_integration.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/brdf_axis.rs:7	大佐が名を付けた
+54	コメント	注意: この式は`shaders/brdf_integration.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/brdf_integration.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/brdf_integration.rs:9	大佐が名を付けた
+64	コメント	注意: この標本は`shaders/ggx_sample.slang`の写しを持つ。ここが正本である。	注意: この標本は`shaders/ggx_sample.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:10	大佐が名を付けた
+71	コメント	注意: この列は`shaders/hammersley.slang`の写しを持つ。ここが正本である。	注意: この列は`shaders/hammersley.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/hammersley.rs:7	大佐が名を付けた
+76	コメント	注意: この式は`shaders/diffuse_irradiance.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/diffuse_irradiance.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/拡散照度.rs:11	大佐が名を付けた
+80	コメント	注意: この組み方は`shaders/tangent_basis.slang`の写しを持つ。ここが正本である。	注意: この組み方は`shaders/tangent_basis.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/接基底.rs:9	大佐が名を付けた
+83	コメント	注意: この式は`shaders/sampling_math.slang`の`tangentSpaceDirection`の写しを持つ。ここが正本である。	注意: この式は`shaders/sampling_math.slang`の`tangentSpaceDirection`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/接空間の向き.rs:7	大佐が名を付けた
+97	コメント	注意: この式は`shaders/specular_prefilter.slang`の写しを持つ。ここが正本である。	注意: この式は`shaders/specular_prefilter.slang`のコピーを持つ。ここが正本である。		crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs:13	大佐が名を付けた
