@@ -1,0 +1,16 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+9	コメント	計測の起動指定だけが記録を始めさせる	計測の起動指定があるときだけ記録を始める		crates/blitz_render/src/vulkan/パス別gpu計測.rs:5	対案0
+13	コメント	束の読込時	描画束の読込時		crates/blitz_render/src/vulkan/個体変換バッファ.rs:3	大佐が名を付けた
+16	識別子	一式	ピラミッド	crates/blitz_render/src/vulkan/光のにじみピラミッド.rs:26	crates/blitz_render/src/vulkan/光のにじみピラミッド.rs:26	対案0
+21	コメント	この口を通る	この関数を経由する		crates/blitz_render/src/vulkan/全画面パスのパイプライン.rs:76	対案0
+22	識別子	初期列	初期バイト列	crates/blitz_render/src/vulkan/可視id列バッファ.rs:41	crates/blitz_render/src/vulkan/可視id列バッファ.rs:41	対案0
+26	コメント	プリコンピュート大気のベイク済み画像の資源一式	事前計算された大気のベイク済み画像の資源		crates/blitz_render/src/vulkan/大気のベイク済み画像の資源.rs:1	対案0
+35	コメント	この束はその1段として呼ばれる	この資源はその1段階として呼ばれる		crates/blitz_render/src/vulkan/後処理の資源.rs:53	対案0
+36	コメント	変える口	変える関数		crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs:1	大佐が名を付けた
+48	コメント	GPU添字へ写す	GPU添字へ対応付ける		crates/blitz_render/src/vulkan/材質資源表.rs:1	対案0
+49	コメント	束	描画束		crates/blitz_render/src/vulkan/材質資源表.rs:4	対案0
+73	コメント	分かれ道を畳んだ	分岐を畳み込んだ		crates/blitz_render/src/vulkan/特殊化定数def.rs:1	対案2
+77	コメント	深度が一番遠い画素だけを塗る口	深度が一番遠い画素だけを塗る関数		crates/blitz_render/src/vulkan/簡単な描き方の資源.rs:6	大佐が名を付けた
+82	識別子	一式	資源	crates/blitz_render/src/vulkan/自動露出の資源.rs:48	crates/blitz_render/src/vulkan/自動露出の資源.rs:48	対案0
+89	コメント	材質テクスチャ表の画像へ写す	材質テクスチャ表の画像へコピーする		crates/blitz_render/src/vulkan/重みの画像の書き換え.rs:1	対案0
+90	コメント	束	描画束		crates/blitz_render/src/vulkan/重みの画像の書き換え.rs:10	対案0

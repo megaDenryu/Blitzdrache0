@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+1	コメント	口	メソッド		crates/blitz_render/src/vulkan/allocator/image.rs:4	対案1
+4	コメント	口	メソッド		crates/blitz_render/src/vulkan/allocator/sampler.rs:4	対案1
+16	コメント	ここで受け取るのは同じ長さのバイト列を埋めるだけの手であり	ここで受け取るのは同じ長さのバイト列を埋めるだけのクロージャであり		crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef/ホストからの書き込み.rs:52	対案0
+18	識別子	try_ホスト可視のバイト列を写し取る	try_ホスト可視のバイト列をコピーする	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef/ホストからの読み取り.rs:18	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef/ホストからの読み取り.rs:18	対案1
+22	コメント	遠方環境一式の生成局面	遠方環境の資源の生成局面		crates/blitz_render/src/vulkan/遠方環境の資源/create.rs:1	対案0
+23	コメント	スカイビューを参照する写像が惑星下端半径と大気上端半径を要るためである。	スカイビューを参照する写像に惑星下端半径と大気上端半径が要るためである。		crates/blitz_render/src/vulkan/遠方環境の資源/descriptor.rs:7	対案1
+25	コメント	この画像は遠方環境一式の1段として呼ばれる	この画像は遠方環境の資源の1段階として呼ばれる		crates/blitz_render/src/vulkan/遠方環境の資源/image.rs:52	大佐が名を付けた
+26	コメント	埋め草の実数が1つ入るからである	パディングの実数が1つ入るからである		crates/blitz_render/src/vulkan/遠方環境の資源/inputs.rs:33	対案0
+28	コメント	焼く条件一式	焼く条件		crates/blitz_render/src/vulkan/遠方環境の資源/probe.rs:26	対案1
+35	識別子	try_差し替えを行う	try_差し替える	crates/blitz_render/src/vulkan/パイプライン台帳/reload.rs:58	crates/blitz_render/src/vulkan/パイプライン台帳/reload.rs:58	対案0
+36	識別子	try_生成する	try_パイプラインを生成する	crates/blitz_render/src/vulkan/パイプライン台帳/supplier.rs:13	crates/blitz_render/src/vulkan/パイプライン台帳/supplier.rs:13	対案0

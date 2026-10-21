@@ -986,3 +986,19 @@ try_	crates/blitz_render/src/vulkan/ui.rs:113	try_on見送ったフレーム	try
 try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読み取る	try_parseシェーダー構造体の並び / try_parse構造体の並び
 名詞	crates/blitz_render/src/vulkan/シャドウマップ.rs:33	距離区分別のビュー一覧	距離区分別のビューList / 距離区分別のビューの並び
 名詞	crates/blitz_render/src/vulkan/ディスクリプタ索引機能.rs:33	不足一覧	不足List / 不足項目List
+try_	crates/blitz_render/src/vulkan/パイプライン台帳.rs:64	try_参照する	try_findパイプライン / try_パイプライン
+to	crates/blitz_render/src/vulkan/合成深度の注入.rs:54	バイト列へ写す	toバイト列 / バイト列へコピーする
+on	crates/blitz_render/src/vulkan/実表示計測.rs:76	スワップチェーンを作り直した	onスワップチェーン再構築 / onスワップチェーン再作成
+to	crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs:15	映し方のシェーダーの番号	toシェーダー番号 / to映し方のシェーダー番号
+名詞	crates/blitz_render/src/vulkan/材質変種.rs:25	シェーディングモデル種別	シェーディングモデルKind
+into	crates/blitz_render/src/vulkan/点光源の影の描画定数.rs:28	バイト列	intoバイト列
+iter	crates/blitz_render/src/vulkan/点光源の影の描画計画.rs:66	灯を宣言の順に返す	iter点光源 / iter影を落とす点光源
+to	crates/blitz_render/src/vulkan/重ね描き.rs:108	to頂点の数のu32	to頂点数u32 / to_u32頂点数
+to	crates/blitz_render/src/vulkan/allocator/フレームスロットごとのバッファdef.rs:59	控え一覧を返す	to控えList / 全バッファの複製List
+名詞	crates/blitz_render/src/vulkan/allocator/メモリ置き場.rs:10	メモリ置き場	メモリ置き場Kind / メモリ配置Kind
+as	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef.rs:39	写像で触る長さが確保量に収まることを確かめる	assert_写像長が確保量以内 / check写像長が確保量以内
+名詞	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef.rs:47	控えを返す	複製する / clone_ハンドル
+from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意化def.rs:18	色と深度へ描く	from色と深度 / from色と深度形式
+from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意化def.rs:26	深度だけへ描く	from深度のみ / from深度形式のみ
+名詞	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:17	照明束縛レイアウト	照明束縛レイアウトKind
+from	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:24	契約から選ぶ	from契約 / from照明問い合わせ契約
