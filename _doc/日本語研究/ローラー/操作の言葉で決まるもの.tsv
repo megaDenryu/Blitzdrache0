@@ -1362,3 +1362,54 @@ update	crates/blitz_display/src/アプリのウインドウdef/メインでな�
 try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/粒子シェーダーの選択.rs:9	try_粒子のシェーダーを種類に応じて組む	try_粒子のシェーダーを生成する / try_from粒子のシェーダーKind
 try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/シーン描画シェーダーの組み立て.rs:15	try_契約別のシーン描画シェーダーを組む	try_契約別のシーン描画シェーダーを生成する
 try_from	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/空シェーダーの組み立て.rs:22	try_画素段からシェーダー一式を生成する	try_from画素段 / try_シェーダーを生成する
+new	crates/blitz_game/src/キツネの場所巡りの道順.rs:23	fromキツネの場所巡りの表	newキツネの場所巡り / fromキツネの場所巡り
+名詞	crates/blitz_game/src/ゲームの状態.rs:25	/// 場所を巡るゲームが1刻みごとに更新する状態一式。	/// 場所を巡るゲームが1刻みごとに更新する状態。
+try_	crates/blitz_game/src/ゲームの状態.rs:59	try_プレイヤーを胴体の移動の命令の組で動かした状態を返す	try_stepプレイヤーの移動 / try_step移動
+step	crates/blitz_game/src/ゲームの状態.rs:80	目的地への到達を判定して場所巡りの進行を進めた状態を返す	step目的地への到達判定 / apply到達判定
+try_	crates/blitz_game/src/プレイヤー.rs:48	try_胴体の移動の命令の組で動かした状態を返す	try_step胴体の移動 / try_step移動
+step	crates/blitz_game/src/位置と向き.rs:56	倒した向きへ回る速さの上限まで回した位置と向きを返す	step倒した向きへの回転 / rotate倒した向きへ
+try_	crates/blitz_game/src/前の描画.rs:33	try_遮蔽を判定して次の描画の表示距離へ進める	try_update表示距離 / try_step表示距離
+step	crates/blitz_game/src/向いている方位角.rs:39	目標の向きへ回る速さの上限まで回した向きを返す	step目標の向きへの回転 / rotate目標の向きへ
+step	crates/blitz_game/src/巡りの進行.rs:37	到達を判定して進めた進行を返す	step到達判定 / apply到達判定
+名詞	crates/blitz_game/src/操作意図の命令/胴体の移動.rs:16	胴体の移動Commands	胴体の移動CommandTuple / 胴体の移動の命令の組
+try_	crates/blitz_game/src/歩くだけのゲーム.rs:33	try_プレイヤーを胴体の移動の命令の組で動かした状態を返す	try_stepプレイヤーの移動 / try_step移動
+with	crates/blitz_game/src/確定済みの入力.rs:49	押した瞬間の操作を落とした入力	without押した瞬間の操作 / with押した瞬間の操作なし
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:29	決定操作を押した瞬間かを置き換えた入力	with決定操作 / with決定操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:34	キャンセル操作を押した瞬間かを置き換えた入力	withキャンセル操作 / withキャンセル操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:41	ジャンプ操作を押した瞬間かを置き換えた入力	withジャンプ操作 / withジャンプ操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:48	カメラの系統を切り替える操作を押した瞬間かを置き換えた入力	withカメラ系統切替操作 / withカメラの系統を切り替える操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:27	前へ進む操作を押しているかを置き換えた入力	with前へ進む操作 / with前へ進む操作を押しているか
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:34	後ろへ下がる操作を押しているかを置き換えた入力	with後ろへ下がる操作 / with後ろへ下がる操作を押しているか
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:41	左へ寄る操作を押しているかを置き換えた入力	with左へ進む操作 / with左移動操作
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:48	右へ寄る操作を押しているかを置き換えた入力	with右へ進む操作 / with右移動操作
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:55	走る操作を押しているかを置き換えた入力	with走る操作 / with走る操作を押しているか
+名詞	crates/blitz_game/src/移動/下への探り.rs:9	下へ探ったResult	下方探りResult / 下方向探査Result
+new	crates/blitz_game/src/移動/動き方.rs:23	開始時は空中で静止している	new空中静止 / 初期状態 / from空中静止
+from	crates/blitz_game/src/移動/胴体の移動の規則.rs:96	動かなかった結果	from未移動 / from動かなかった場合
+new	crates/blitz_game/src/移動/観測.rs:26	移動を行わなかった刻み	new無移動 / from無移動
+from	crates/blitz_game/src/移動/観測.rs:35	完全性で動かなかった刻み	from未評価中断 / from不完全性停止
+from	crates/blitz_game/src/移動/観測.rs:44	動いた刻み	from移動 / from変位
+calc	crates/blitz_game/src/胴体の形.rs:57	足元から上へ	calc上方の位置 / calc上へのオフセット位置
+名詞	crates/blitz_game/src/道順.rs:34	目的地の列	目的地List
+名詞	crates/blitz_game/src/道順.rs:53	目的地一覧	目的地List / 目的地
+find	crates/blitz_game/src/道順.rs:58	番号の目的地を参照する	find目的地 / 番号の目的地
+with	crates/blitz_esca/src/キーボードの入力.rs:27	with上を押しているか	with上
+with	crates/blitz_esca/src/キーボードの入力.rs:32	with下を押しているか	with下
+with	crates/blitz_esca/src/キーボードの入力.rs:37	with左を押しているか	with左
+with	crates/blitz_esca/src/キーボードの入力.rs:42	with右を押しているか	with右
+try_from	crates/blitz_esca/src/地点と経路/地図.rs:56	try_検証して生成する	try_fromグラフ / try_fromつながり
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:87	経路の識別子一覧	経路の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:94	地点の識別子一覧	地点の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:101	封鎖できる経路の識別子一覧	封鎖できる経路の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:127	通り口一覧	通り口
+try_	crates/blitz_esca/src/地点と経路/開閉の状態.rs:86	try_開閉を状態遷移させる	try_step開閉 / try_開閉を進める
+try_	crates/blitz_esca/src/居場所.rs:48	try_歩行を状態遷移させる	try_step歩行 / try_歩行を進める
+to	crates/blitz_esca/src/居場所.rs:85	描画位置を射影する	to描画位置 / to旅行者の描画位置
+calc	crates/blitz_esca/src/平面の幾何/境界に沿わせる.rs:12	境界に沿わせた終点	calc境界に沿わせた終点 / calc沿わせた終点
+calc	crates/blitz_esca/src/平面の幾何/線分の交わり.rs:11	相手に触れる媒介変数一覧	calc触れる媒介変数List / calc交差媒介変数List
+try_	crates/blitz_esca/src/旅行者.rs:69	try_平行移動する	try_平行移動 / try_with変位
+new	crates/blitz_esca/src/旅行者.rs:108	標準	Default::default / new_標準
+try_	crates/blitz_esca/src/状態遷移パラメータ.rs:50	try_step次の刻み	try_step / try_次の刻みへ進める
+名詞	crates/blitz_esca/src/経路の開閉と旅行者の歩行/経路の開閉と旅行者の歩行の更新の型.rs:13	経路の開閉と旅行者の歩行の更新Commands	経路の開閉と旅行者の歩行の更新CommandTuple / 経路の開閉と旅行者の歩行の更新Command
+名詞	crates/blitz_esca/src/地点と経路/区域の形.rs:25	頂点一覧	頂点List
+try_from	crates/blitz_esca/src/平面の幾何/多角形.rs:15	try_from頂点一覧	try_from頂点List / try_from頂点
