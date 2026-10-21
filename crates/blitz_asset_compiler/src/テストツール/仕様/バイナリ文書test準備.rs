@@ -25,7 +25,7 @@ pub(super) fn 三角形のバイナリ() -> Vec<u8> {
     バイト列
 }
 
-pub(super) fn glbを書き出す(名前: &str, 文書json: &str, バイナリ: &[u8]) -> Result<絶対ファイルパス, String> {
+pub(super) fn try_write_glb(名前: &str, 文書json: &str, バイナリ: &[u8]) -> Result<絶対ファイルパス, String> {
     let バイト列 = glbバイト列を組み立てる(文書json, バイナリ)?;
     let ファイル = crate::テストツール::テスト置き場test準備::直下のファイル(&crate::テストツール::テスト置き場test準備::消さずに用意する("contract_fixture"), &format!("{名前}.glb"));
     ファイル.try_一時ファイル経由で書き込む(&バイト列).map_err(|誤り| 誤り.to_string())?;

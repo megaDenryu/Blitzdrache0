@@ -57,21 +57,21 @@ impl 実行時形式の出力ルート {
     }
 
     /// アセット1件を書き出し、カタログが実行時パスとして持つ相対ファイルパスを返す。ゲームはその相対ファイルパスをカタログの入っているディレクトリへ繋ぐ。
-    pub fn try_アセットを書き出す(&self, 安定id: &アセットID, バイト列: &[u8]) -> Result<相対ファイルパス, アセットの配置Error> {
+    pub fn try_writeアセット(&self, 安定id: &アセットID, バイト列: &[u8]) -> Result<相対ファイルパス, アセットの配置Error> {
         let 書き出し先 = self.try_アセットの書き出し先(安定id)?;
         Self::try_宣言したファイルへ書き込む(書き出し先.ファイル(), バイト列)?;
         println!("[compile_assets] {}: {}バイト", 書き出し先.ファイル(), バイト列.len());
         Ok(書き出し先.カタログに書くパス().clone())
     }
 
-    pub fn try_実行時カタログを書き出す(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
+    pub fn try_write実行時カタログ(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
         let カタログ = self.パス.カタログ();
         Self::try_宣言したファイルへ書き込む(カタログ, バイト列)?;
         println!("[compile_assets] {カタログ}: {}バイト", バイト列.len());
         Ok(())
     }
 
-    pub fn try_チャンク目録を書き出す(&self, バイト列: &[u8], チャンク数: usize) -> Result<(), アセットの配置Error> {
+    pub fn try_writeチャンク目録(&self, バイト列: &[u8], チャンク数: usize) -> Result<(), アセットの配置Error> {
         let 目録 = self.パス.チャンク目録();
         Self::try_宣言したファイルへ書き込む(目録, バイト列)?;
         println!("[compile_assets] {目録}: {}バイト({}チャンク)", バイト列.len(), チャンク数);

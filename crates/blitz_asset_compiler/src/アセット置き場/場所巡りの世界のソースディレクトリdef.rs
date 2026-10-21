@@ -59,11 +59,11 @@ impl 場所巡りの世界のソースディレクトリ {
         self.パス.高さ格子(&名前).map_err(|理由| アセットの配置Error::名前がファイル名にならない { 名前, 理由 })
     }
 
-    pub fn try_目録ソースを書き出す(&self, 本文: &str) -> Result<(), アセットの配置Error> {
+    pub fn try_write目録ソース(&self, 本文: &str) -> Result<(), アセットの配置Error> {
         Self::try_書き込む(self.パス.チャンク目録ソース(), 本文.as_bytes())
     }
 
-    pub fn try_目印の柱を書き出す(&self, バッファのバイト列: &[u8], 文書の文字列: &str) -> Result<(), アセットの配置Error> {
+    pub fn try_write目印の柱(&self, バッファのバイト列: &[u8], 文書の文字列: &str) -> Result<(), アセットの配置Error> {
         Self::try_書き込む(self.パス.目印の柱の共有バッファ(), バッファのバイト列)?;
         Self::try_書き込む(self.パス.目印の柱(), 文書の文字列.as_bytes())
     }
