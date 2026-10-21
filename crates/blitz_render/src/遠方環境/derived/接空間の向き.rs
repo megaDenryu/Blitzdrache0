@@ -4,7 +4,7 @@
 //! 拡散照度の余弦分布とGGXの分布は天頂余弦の決め方だけが違い、そこから向きを組む段は同じである。
 //! 2箇所へ書くと、一周の定数や正弦の求め方が片方だけ変わったときに2つの畳み込みが別の座標系を使う。
 //!
-//! 注意: この式は`shaders/sampling_math.slang`の`tangentSpaceDirection`の写しを持つ。ここが正本である。
+//! 注意: この式は`shaders/sampling_math.slang`の`tangentSpaceDirection`のコピーを持つ。ここが正本である。
 
 use std::f64::consts::TAU;
 
