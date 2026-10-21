@@ -65,7 +65,7 @@ impl メインでないビューポートの表 {
             }
         }
         let 全部 = self.全部の情報();
-        let mut 入力 = self.開いたビューポートmut(識別子.this).map(開いたビューポート::入力を取り出す).unwrap_or_default();
+        let mut 入力 = self.開いたビューポートmut(識別子.this).map(開いたビューポート::take_eguiの入力).unwrap_or_default();
         入力.viewport_id = 識別子.this;
         入力.viewports = 全部;
         入力
