@@ -6,7 +6,7 @@
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
 //! `NewMultiScattCS`の8x8の向き。
 //!
-//! 注意: この並びは`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
+//! 注意: この並びは`shaders/atmosphere_multiscatter.slang`のコピーを持つ。ここが正本である。
 
 use std::f64::consts::PI;
 

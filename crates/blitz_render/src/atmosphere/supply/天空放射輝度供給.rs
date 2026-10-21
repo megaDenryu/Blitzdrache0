@@ -6,7 +6,7 @@
 //! (参照: `_doc/設計/放射輝度問い合わせ階層.md`「大気のベイク済み画像・空・太陽との接続」)。
 //! 夜間背景放射輝度は昼夜の切替なしに常時足す。これも連続な環境の一部である。
 //!
-//! 注意: この式は`shaders/sky_radiance_supply.slang`の`skyRadianceSupply`の写しを持つ。ここが正本である。
+//! 注意: この式は`shaders/sky_radiance_supply.slang`の`skyRadianceSupply`のコピーを持つ。ここが正本である。
 
 use super::radiance_scale::天空放射輝度の尺度;
 use crate::atmosphere::mapping::skyview_lookup::try_calcワールドの視線からスカイビューのベイク済み画像の視線;
@@ -15,7 +15,7 @@ use crate::atmosphere::mapping::太陽相対フレーム::太陽相対座標の�
 use crate::atmosphere::{スカイビュー表, スカイビュー観測条件, 単位方向, 大気散乱媒体, 大気数学Error};
 
 /// 焼き上げたスカイビューの表の上に置く、方向1本ぶんの天空放射輝度の問い合わせ口。
-/// 表と媒体を借用で持つのは、この供給が表の寿命の内側でしか意味を持たず、表の写しを作る理由が無いためである。
+/// 表と媒体を借用で持つのは、この供給が表の寿命の内側でしか意味を持たず、表のコピーを作る理由が無いためである。
 pub struct 天空放射輝度供給<'a> {
     媒体: &'a 大気散乱媒体,
     スカイビュー表: &'a スカイビュー表,
