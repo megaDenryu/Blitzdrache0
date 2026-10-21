@@ -24,17 +24,17 @@ impl 空中遠近合成ディスクリプタ {
             Ok(sampler) => sampler,
             Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &[深度サンプラー], 誤り)),
         };
-        let 二本 = [深度サンプラー, ボリュームサンプラー];
+        let サンプラー配列 = [深度サンプラー, ボリュームサンプラー];
         let pool = match binding::try_プールを作る(device) {
             Ok(pool) => pool,
-            Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り)),
+            Err(誤り) => return Err(作ったサンプラーを片付けて返す(device, &サンプラー配列, 誤り)),
         };
         let set一覧 = match self.layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
             Err(誤り) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                return Err(作ったサンプラーを片付けて返す(device, &二本, 誤り));
+                return Err(作ったサンプラーを片付けて返す(device, &サンプラー配列, 誤り));
             }
         };
         for 添字 in フレームスロット添字::全スロット() {

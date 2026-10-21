@@ -11,7 +11,7 @@ use crate::vulkan::光のにじみピラミッド::光のにじみピラミッ�
 impl 光のにじみの資源 {
     /// 前提: 呼び出し時点でGPUがこれらのディスクリプタセットを使用していないこと
     /// (`try_ディスクリプタを作り直す`経由でのみ呼ばれ、その前提を引き継ぐ)。
-    pub(super) fn ビューを書く(&self, device: &ash::Device, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) {
+    pub(super) fn ビューをディスクリプタへ結ぶ(&self, device: &ash::Device, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) {
         let セット群 = self.確保済みのセット群();
         self.読み元1枚を書く(device, &セット群.前処理セット, hdrビュー);
         for (添字, set) in セット群.縮小セット一覧.iter().enumerate() {

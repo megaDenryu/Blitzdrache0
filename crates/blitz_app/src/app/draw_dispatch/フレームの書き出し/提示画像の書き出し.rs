@@ -9,7 +9,7 @@ use super::{try_ファイルへ書く, try_寸法を書く};
 use crate::cli::フレームダンプの書き出し先;
 use crate::error::起動Error;
 
-pub(in crate::app) fn try_提示画像を書き出す(画像: &読み戻し画像, 書き出し先: &フレームダンプの書き出し先) -> Result<(), 起動Error> {
+pub(in crate::app) fn try_write提示画像(画像: &読み戻し画像, 書き出し先: &フレームダンプの書き出し先) -> Result<(), 起動Error> {
     let 幅 = 画像.幅();
     let 高さ = 画像.高さ();
     let mut バイト列 = Vec::with_capacity(usize::try_from(u64::from(幅) * u64::from(高さ) * 4).unwrap_or(0));

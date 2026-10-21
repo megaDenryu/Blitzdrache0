@@ -93,6 +93,6 @@ impl 高さ場の中の変位 {
         if !self.長さの二乗().is_finite() || self.長さの二乗() <= 0.0 {
             return None;
         }
-        Some(地表の単位向き::from長さを正す前の三成分(self.東のメートル, self.天頂のメートル, self.南のメートル))
+        Some(地表の単位向き::from長さを1にする前の3成分(self.東のメートル, self.天頂のメートル, self.南のメートル))
     }
 }

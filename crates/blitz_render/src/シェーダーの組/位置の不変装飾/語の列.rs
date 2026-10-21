@@ -6,7 +6,7 @@
 
 use super::error::位置の不変装飾Error;
 
-const 魔法数: u32 = 0x0723_0203;
+const マジックナンバー: u32 = 0x0723_0203;
 const ヘッダ語数: usize = 5;
 
 pub(super) fn try_語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の不変装飾Error> {
@@ -14,8 +14,8 @@ pub(super) fn try_語へ分解する(spirv: &[u8]) -> Result<Vec<u32>, 位置の
         return Err(位置の不変装飾Error::語の並びとして読めない(spirv.len()));
     }
     let 語一覧: Vec<u32> = spirv.chunks_exact(4).map(|塊| u32::from_le_bytes([塊[0], 塊[1], 塊[2], 塊[3]])).collect();
-    if 語一覧[0] != 魔法数 {
-        return Err(位置の不変装飾Error::魔法数が合わない(語一覧[0]));
+    if 語一覧[0] != マジックナンバー {
+        return Err(位置の不変装飾Error::マジックナンバーが合わない(語一覧[0]));
     }
     Ok(語一覧)
 }

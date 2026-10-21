@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data, M観測結果};
 
 use crate::{検査した件数, 検査の指摘, 重大度};
 
-/// 検査の結果とは、検査の指摘の並びと検査した件数の組のことである。
+/// 検査の観測結果とは、検査の指摘の並びと検査した件数の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 検査の観測結果<位置> {
     指摘の並び: Vec<検査の指摘<位置>>,

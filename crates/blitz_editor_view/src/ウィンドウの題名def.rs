@@ -14,7 +14,7 @@ const 未保存の印: &str = "*";
 /// ウィンドウの題名とは、開いているファイルの名前と保存済みかの組、またはファイルを開いていない状態のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ウィンドウの題名 {
-    開いているファイル: Option<題名に出すファイル>, // ファイルを開いていない状態では無い
+    開いているファイル: Option<題名に出すファイル>, // ファイルを開いていないときは None
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

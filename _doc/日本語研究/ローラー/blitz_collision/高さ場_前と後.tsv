@@ -1,0 +1,27 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+3	識別子	商が丸めで一になる区間の当たりは終わりの端の面と時刻を返す	商が丸めで1になる区間の当たりは終わりの端の面と時刻を返す	crates/blitz_collision/src/高さ場/端の正準値tests.rs:48	crates/blitz_collision/src/高さ場/端の正準値tests.rs:48	対案0
+4	識別子	東の比が零の縁の隅の高さメートル	東の比が0の縁の隅の高さメートル	crates/blitz_collision/src/高さ場/端の正準値tests.rs:49	crates/blitz_collision/src/高さ場/端の正準値tests.rs:49	対案0
+5	識別子	東の比が一の縁の隅の高さメートル	東の比が1の縁の隅の高さメートル	crates/blitz_collision/src/高さ場/端の正準値tests.rs:50	crates/blitz_collision/src/高さ場/端の正準値tests.rs:50	対案0
+8	識別子	calc長さの上限の六乗	calc長さの上限の6乗	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:25	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:25	対案0
+12	識別子	上限の二乗	上限の2乗	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:54	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:54	対案0
+13	識別子	上限の三乗	上限の3乗	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:55	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:55	対案0
+14	識別子	上限の六乗	上限の6乗	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:56	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:56	対案0
+15	識別子	二次の係数	時刻の2次の係数	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:64	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:64	大佐が名を付けた
+16	識別子	一次の係数	時刻の1次の係数	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:65	crates/blitz_collision/src/高さ場/カプセルの掃引/長さの上限の算術tests.rs:65	大佐が名を付けた
+17	コメント	高さだけを要る呼び出しも同じ1つの工程を通す。	高さだけを必要とする呼び出しも同じ1つの工程を通す。		crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:4	対案0
+18	コメント	この範囲に収まる床の整数は32ビット符号付き整数へ必ず収まり、	この範囲に収まる切り捨て後の整数は32ビット符号付き整数へ必ず収まり、		crates/blitz_collision/src/高さ場/実数の升目の添字.rs:8	対案0
+19	識別子	実数の床を升目の添字へ写す	実数を切り捨てて升目の添字へ写す	crates/blitz_collision/src/高さ場/実数の升目の添字.rs:13	crates/blitz_collision/src/高さ場/実数の升目の添字.rs:13	大佐が名を付けた
+20	識別子	床	切り捨て値	crates/blitz_collision/src/高さ場/実数の升目の添字.rs:17	crates/blitz_collision/src/高さ場/実数の升目の添字.rs:17	対案0
+21	識別子	始点の床	始点の切り捨て添字	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:21	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:21	対案0
+22	コメント	// 床の側を先に並べるため、両側とも実在する内部の境界では床の側が選ばれ、これまでの選び方が変わらない。	// 切り捨て側を先に並べるため、両側とも実在する内部の境界では切り捨て側が選ばれ、これまでの選び方が変わらない。		crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:48	対案0
+25	識別子	from長さを正す前の三成分	from長さを1にする前の3成分	crates/blitz_collision/src/高さ場/地表の単位向きdef.rs:20	crates/blitz_collision/src/高さ場/地表の単位向きdef.rs:20	対案1
+30	コメント	// 時刻での、三角形の面と軸の端の最近接。球の中心を平面へ落とした点が三角形の外にあるなら、	// 時刻での、三角形の面と軸の端の最近接。球の中心から平面へ下ろした垂線の足が三角形の外にあるなら、		crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:25	対案0
+38	識別子	添字の側の縁にあり零	添字の側の縁の比0	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:19	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:19	大佐が名を付けた
+39	識別子	次の添字の側の縁にあり一	次の添字の側の縁の比1	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:20	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:20	大佐が名を付けた
+40	識別子	升目の内側にあり1次式で求める	升目の内側の1次式	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:21	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:21	大佐が名を付けた
+43	識別子	まだ終わっていない	継続中	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:54	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:54	対案0
+44	識別子	掃引の始まりから触れている	掃引の始まりからの接触	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:13	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:13	大佐が名を付けた(助詞を入れ、実体の語を残した)
+45	識別子	掃引の途中で触れ始める	掃引の途中からの接触	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:17	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:17	大佐が名を付けた(助詞を入れ、実体の語を残した)
+46	識別子	どこでも触れない	接触なし	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:21	crates/blitz_collision/src/高さ場/カプセルの掃引/三角形の中の接触def.rs:21	対案0
+63	識別子	東へ進む格子点の数	東への添字の増分	crates/blitz_collision/src/高さ場/升目の隅def.rs:22	crates/blitz_collision/src/高さ場/升目の隅def.rs:22	大佐が名を付けた(助詞を入れ、実体の語を残した)
+64	識別子	南へ進む格子点の数	南への添字の増分	crates/blitz_collision/src/高さ場/升目の隅def.rs:30	crates/blitz_collision/src/高さ場/升目の隅def.rs:30	大佐が名を付けた(助詞を入れ、実体の語を残した)

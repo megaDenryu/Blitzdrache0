@@ -8,18 +8,18 @@ pub struct 可視個体選択 {
     束id: 描画束ID,
     描画対象添字: usize,
     id列開始: usize,
-    id列長: usize,
+    id列の長さ: usize,
     段範囲開始: usize,
     段数: usize,
 }
 
 impl 可視個体選択 {
-    pub fn new(束id: 描画束ID, 描画対象添字: usize, id列開始: usize, id列長: usize, 段範囲開始: usize, 段数: usize) -> Self {
+    pub fn new(束id: 描画束ID, 描画対象添字: usize, id列開始: usize, id列の長さ: usize, 段範囲開始: usize, 段数: usize) -> Self {
         Self {
             束id,
             描画対象添字,
             id列開始,
-            id列長,
+            id列の長さ,
             段範囲開始,
             段数,
         }
@@ -38,7 +38,7 @@ impl 可視個体選択 {
     }
 
     pub(super) fn id列終端(self) -> Option<usize> {
-        self.id列開始.checked_add(self.id列長)
+        self.id列開始.checked_add(self.id列の長さ)
     }
 
     pub(super) fn 段範囲開始(self) -> usize {

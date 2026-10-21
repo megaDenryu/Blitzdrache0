@@ -1,0 +1,36 @@
+# 倍精度の参照計算 命名チェック(ローラー)
+
+対象: crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算 の .rs 25ファイル(既存のコード。差分ではない)
+基準: .claude/global-reference/規約/命名.md の「日本語命名の受理条件」1〜8。報告しないもの: 操作の言葉の表だけで決まる付け替え、失敗の型の末尾 Error、集まり・種類の末尾、ファイル名とモジュール名。新しいドメイン概念の検出は省く。
+形式: ファイル:行 | 識別子 | 落ちた条件 | なぜ読めないか | 改名の素案
+
+## 違反
+
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:49 | 引く(&self, 相手) -> Self | 6 | 廃語表の「引く」(lookup・sample の直訳。正しくなる場面は「辞書を引く」だけ)に載っている。ここはベクトルの差の意味で、表の場面には当たらないが、表の規則どおり違反とする | 差を取る
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:17 | 倍精度の円錐の判定 | 1 | 名前は判定そのものを指すが、実体は判定の材料(法線の乗数の合計と接線の乗数の合力)であり、型の役割(集計の材料)と食い違う。doc は「判定の材料」と書いている | 倍精度の円錐の判定の材料
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/擬似逆行列.rs:65 | 第k番の向きへの許容差の射影 | 1 | 名前は射影だが、実体は許容差を√(Σ(v_ik δ_i)²)で積み上げた大きさである。射影(内積)とは計算が違う | 第k番の向きへの許容差の積み上げた大きさ
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:18 | 倍精度の接触点集合の連立方程式 | 6 | 登録語は「接触点集合の法線と接線の連立方程式」(物理/剛体/確定した語.md)。法線と接線が落ちており、何の連立方程式か名前だけでは読めない(doc の1行目も法線と接線と書く) | 倍精度の接触点集合の法線と接線の連立方程式
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:12 | 倍精度の接触点集合の同時解 | 6 | 登録語は「接触点集合の法線と接線の同時解」。法線と接線が落ちており、何の同時解か読めない | 倍精度の接触点集合の法線と接線の同時解
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の連立方程式の有効集合def.rs:14 | 倍精度の連立方程式の有効集合 | 6 | 登録語は「法線と接線の連立方程式の有効集合」。法線と接線が落ちている。実体は法線の反力を持たせる接触点の集合 | 倍精度の法線と接線の連立方程式の有効集合
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:19 | 倍精度の有効集合を探した結末 | 6 | 登録語は「相補条件を満たす有効集合を探した結末」(doc も単精度の同名の定義を写したと書く)。相補条件が落ちている | 倍精度の相補条件を満たす有効集合を探した結末
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/participant.rs:35 | 倍精度の姿勢自由度の参加者::動かせない(配置) | 4 | 値を作る関連関数の名前が形容詞句(動かせない)で、名詞句にも動詞句にもならない。品詞が実体(静的世界の接触相手)を予告しない | 静的世界の参加者(配置)
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:32 | 質(フィールド) | 8 + 文章と語「呼称と語の選択」1 | 1字の漢字への切り詰め。「結果の質」(doc の語)を1字に縮めた形で、何の質かが名前から読めない | 残差と補正の大きさ
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:38 | 順(let) | 1 + 文章と語「呼称と語の選択」1 | 1字の語で、比べた結果のどの順かを名前が言わない。廃語表の段・順は「中国語的な1字の圧縮」として禁じられている | 比べた結果
+
+## 違反の疑い
+
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/complementarity.rs:29 | 有効な点の乗数が範囲に収まるか | 1・3 | 「範囲」が何の範囲か名前が言わない(実体は0以上かつ上限以下)。読み手は範囲の両端を名前から復元できない | 有効な点の乗数が0以上で上限以下か
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/擬似逆行列.rs:60 | 第k番の向きへの射影 | 3 | 何を射影するかが落ちている(実体は定数項(右辺)の第k番の向きへの射影)。名前だけでは右辺か固有ベクトルか読めない | 定数項の第k番の向きへの射影
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:87 | 一行の数値を埋める | 3 | 「数値」が何の数値か言わない(実体は対称行列の行・定数項・行ごとの許容差)。格が欠けている | 一行の行列・右辺・許容差を埋める
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:52 | もとの点へ戻す | 3 | 戻す対象が名前に無い(実体は行ごとの増分を点ごとの同時解へ戻す)。紛れるなら格を足す | 行ごとの増分をもとの点へ戻す
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/gradient.rs:43 | 交差の寄与 | 1・7 | 何と何の交差かが言えない。cross の訳語の「交差」を名前に使っており、実体(二つの行が参加者を通して結び付く量 J_i M⁻¹ J_jᵀ)が読めない。この名前は同じ語を他の型でも使っている | 二つの行の参加者を通した結び付き
+crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/jacobi.rs:12 | 掃きの回数 | 7 | 「掃き」は sweep の訳で、非専門家は1回の掃きが何を回すのかを名前から復元できない(非対角の組を一巡して回す回数) | 非対角の組を一巡させる回数
+
+## 検査の範囲
+
+- ファイル数: 25(上記ディレクトリの .rs 全部)
+- 識別子数: 概数で約300(型・関数・メソッド・フィールド・列挙子・定数と局所変数を含む)
+- 違反ゼロのファイル(違反も疑いも無し): orientation.rs・placement.rs・倍精度のワールドの逆慣性def.rs・倍精度の抜き出した行の並びdef.rs・倍精度の法線の一行def.rs・倍精度の接線の一行def.rs・単精度からの橋渡し.rs・単精度の法線の行から広げた量def.rs・外した点の解放の効果.rs・倍精度の参照の解def.rs・倍精度の参照計算test準備.rs・倍精度の接触の射影に参加する点def.rs・residual.rs
+- 違反ゼロで疑いのみのファイル: complementarity.rs・gradient.rs・jacobi.rs・reduced_system.rs
+- 判定の注記: 数学の言葉(ノルム・ラグランジュ乗数・計量・ヤコビ法・固有値など)は規則が保留中のため違反としていない。`k`・`p`・`q` を添字に使う「第k行」「第k番」は数式の添字として容認した。「一行」「一点」の漢数字は自然な日本語として容認した。`x`・`y`・`z` の成分と `xyzw` は外部仕様の名前として容認した。付け替えだけの名前(`生成する`系・`空()`・`零()`・`分解する`・`求める`・`書き込む`・`広げる`・`読む`・`from原点に置いた恒等の姿勢`など)は、規則により報告しない。
+- 参照した裁定: 物理/剛体/確定した語.md(錨・一行・接触点集合の法線と接線の連立方程式などの登録句)。廃語表は全リポジトリ共通と blitz_sim 固有の2つを照合した。

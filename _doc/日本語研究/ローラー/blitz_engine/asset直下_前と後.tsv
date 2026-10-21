@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	ゲームの読み口はこれだけを受け取る。	ゲームの読み込み関数はこれだけを受け取る。		crates/blitz_engine/src/asset/catalog.rs:4	対案1
+1	コメント	相対のまま読み口へ渡すと	相対のまま読み込み関数へ渡すと		crates/blitz_engine/src/asset/catalog.rs:6	対案1
+8	識別子	バインド時	バインド時姿勢	crates/blitz_engine/src/asset/joint.rs:21	crates/blitz_engine/src/asset/joint.rs:21	対案1
+9	識別子	バインド時	バインド時姿勢	crates/blitz_engine/src/asset/joint.rs:43	crates/blitz_engine/src/asset/joint.rs:43	対案1
+15	コメント	ゲームの読み口はこちらだけを受け取る。	ゲームの読み込み関数はこちらだけを受け取る。		crates/blitz_engine/src/asset/カタログ項目def.rs:4	大佐が名を付けた
+22	識別子	ジョイント	ジョイント添字	crates/blitz_engine/src/asset/スキン頂点属性def.rs:8	crates/blitz_engine/src/asset/スキン頂点属性def.rs:8	対案0
+36	コメント	読み込みの口へソースのパスや出力先のパスを渡しても	読み込み関数へソースのパスや出力先のパスを渡しても		crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:3	対案0
+37	コメント	種別ごとの読み口(カタログ・シーン・チャンク目録・高さ場)はこの型を保持し、	種別ごとの読み込み型(カタログ・シーン・チャンク目録・高さ場)はこの型を保持し、		crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:5	対案0
+38	コメント	読み口が自分で`std::fs`を呼ぶと、	読み込み型が自分で`std::fs`を呼ぶと、		crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:7	大佐が名を付けた
+39	コメント	blitz_engineがファイルの中身を読む唯一の口である。	blitz_engineがファイルの中身を読む唯一のメソッドである。		crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:32	対案1
+41	コメント	生値へ戻る唯一の口である。	生値へ戻る唯一のメソッドである。		crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:42	対案0

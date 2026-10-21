@@ -40,7 +40,7 @@ impl 数える供給元 {
 impl パイプライン供給元 for 数える供給元 {
     type 実体 = u32;
 
-    fn try_生成する(&mut self, _キー: パイプラインキー) -> Result<u32, レンダラーError> {
+    fn try_パイプラインを生成する(&mut self, _キー: パイプラインキー) -> Result<u32, レンダラーError> {
         self.生成回数 += 1;
         if self.失敗させる回 == Some(self.生成回数) {
             return Err(crate::error::生成要求不一致Error::粒子入力不一致.into());

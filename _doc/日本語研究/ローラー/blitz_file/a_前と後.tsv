@@ -1,0 +1,9 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+21	コメント	名前の誤りはコンパイルを止める。	名前の誤りがあるとコンパイルが止まる。		crates/blitz_file/src/パスの木.rs:5	対案0
+27	識別子	拡張子を持つか	この拡張子を持つか	crates/blitz_file/src/ファイル名def.rs:36	crates/blitz_file/src/ファイル名def.rs:36	対案0
+34	コメント	いま動いている実行ファイルの場所をOSが答えなかった。	いま動いている実行ファイルの場所をOSから取得できなかった。		crates/blitz_file/src/ルートを作れない理由def.rs:26	対案0
+40	識別子	印	探すバイト	crates/blitz_file/src/名前の字の検査.rs:109	crates/blitz_file/src/名前の字の検査.rs:109	対案0
+42	コメント	書き出す段になって初めて失敗する形を残さない。	書き出す段階になって初めて失敗する形を残さない。		crates/blitz_file/src/名前の字の検査/ファイルシステムが拒む名前の検査.rs:4	対案0
+54	コメント	段の数	階層の数		crates/blitz_file/src/絶対ディレクトリパスdef/ビルドの出力先の探し方.rs:4	対案0
+62	識別子	入っているディレクトリ	親のディレクトリ	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:16	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:16	対案0
+63	識別子	拡張子を持つか	この拡張子を持つか	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:29	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:29	対案0

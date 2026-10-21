@@ -1,0 +1,10 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+9	識別子	本文が空である	本文が空	crates/blitz_editor_core/src/指摘の内容def.rs:34	crates/blitz_editor_core/src/指摘の内容def.rs:34	対案0
+10	識別子	本文が空である	本文が空	crates/blitz_editor_core/src/是正方法def.rs:34	crates/blitz_editor_core/src/是正方法def.rs:34	対案0
+18	コメント	開けない理由	編集ファイルを開くError		crates/blitz_editor_core/src/開けない理由def.rs:5	大佐が名を付けた
+21	コメント	検査の結果	検査の観測結果		crates/blitz_editor_core/src/検査の結果def.rs:7	大佐が名を付けた
+37	識別子	取り消した	取り消した項目	crates/blitz_editor_core/src/ファイルと操作の履歴def.rs:71	crates/blitz_editor_core/src/ファイルと操作の履歴def.rs:71	対案0
+46	コメント	戻すまでのあいだ置き場を読む呼び出しを借用の規則が拒み	戻すまでのあいだ置き場を読む呼び出しは借用の規則で拒まれ		crates/blitz_editor_core/src/ファイル置き場def.rs:3	大佐が名を付けた
+47	コメント	定数の文脈で	定数式の中で		crates/blitz_editor_core/src/ファイルの拡張子def.rs:4	対案1
+48	コメント	定数の文脈では	定数式では		crates/blitz_editor_core/src/ファイルの拡張子def.rs:21	対案1
+51	コメント	編集ファイルを保存の内容へ写し	編集ファイルを保存の内容へ変換し		crates/blitz_editor_core/src/保存できるファイルdef.rs:1	対案0

@@ -22,7 +22,7 @@ blitz_file::パスの木! {
 
 pub(crate) enum スラングコンパイラの所在 {
     開発キットの中(絶対ファイルパス),
-    パスから探させる,
+    PATH環境変数経由,
 }
 
 impl スラングコンパイラの所在 {
@@ -33,7 +33,7 @@ impl スラングコンパイラの所在 {
                 return Ok(Self::開発キットの中(候補));
             }
         }
-        let パス経由 = Self::パスから探させる;
+        let パス経由 = Self::PATH環境変数経由;
         if パス経由.toコマンド().arg("-v").output().map(|出力| 出力.status.success()).unwrap_or(false) {
             return Ok(パス経由);
         }
@@ -43,7 +43,7 @@ impl スラングコンパイラの所在 {
     pub(super) fn toコマンド(&self) -> Command {
         match self {
             Self::開発キットの中(実行ファイル) => Command::new(実行ファイル.外部の道具へ渡すパス()),
-            Self::パスから探させる => Command::new(パス経由のコマンドの名前),
+            Self::PATH環境変数経由 => Command::new(パス経由のコマンドの名前),
         }
     }
 }

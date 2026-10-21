@@ -1,0 +1,46 @@
+crates/blitz_engine/src/streaming/coordinator/candidates.rs:12 | try_目録とカタログで解決する | 3, 7 | 「解決する」は resolve の直訳で、規約の失敗例(resolve→解決)に当たる。何を(要求の座標を)何へ(予算候補へ)するかが名前から読めず、目録とカタログを順に参照する処理だと読めない | try_目録とカタログで要求を予算候補へ変える
+crates/blitz_engine/src/streaming/coordinator.rs:93 | 解決済み一覧(変数。同名が coordinator/degradation.rs:25 と coordinator/使いすぎの追い出し.rs:19 の引数にもある) | 7 | resolve の直訳。「解決済み」は問題を解いた後と読め、目録とカタログで座標から候補を参照した一覧だと読めない | 候補一覧
+crates/blitz_engine/src/streaming/coordinator_error.rs:26 | 目録解決不整合 | 7 | 「解決」が resolve の直訳。目録が問題を解くと読め、座標からアセットを参照した結果の食い違いだと読めない | 目録のアセット参照の不整合
+crates/blitz_engine/src/streaming/loader/worker.rs:23 | try_起動する | 2 | ASCIIモジュール worker 直下の自由関数が、対象を持たない裸の動詞である。名前だけでは何を起動するかが答えられず、呼び出し元 loader.rs:28 も worker::try_起動する と書く | try_チャンク読込ワーカーを起動する
+crates/blitz_engine/src/streaming/loader/worker.rs:67 | 読み込む | 2 | ASCIIモジュール worker 直下の自由関数が、対象を持たない裸の動詞である。何を読み込んで何を返すのかが名前から読めない | 読込ジョブのファイルを読み込んで完了にする
+crates/blitz_engine/src/streaming/ストリーミング予算結果def.rs:17 | ram超過(真偽のフィールド) | 4 | 真偽を表す名前に「か」がない。名詞の「超過」(超過した量)と読め、真偽か量かが読めない | ram超過か
+crates/blitz_engine/src/streaming/ストリーミング予算結果def.rs:18 | vram超過(真偽のフィールド) | 4 | 同上 | vram超過か
+crates/blitz_engine/src/streaming/ストリーミング予算結果def.rs:22 | 退避後も超過(使用量超過による退避の真偽のフィールド) | 4 | 真偽を表す名前に「か」がない。状態の説明と読め、真偽だと読めない | 退避後も超過か
+crates/blitz_engine/src/streaming/退避結果def.rs:8 | 退避後も超過(真偽のフィールド) | 4 | 同上 | 退避後も超過か
+crates/blitz_engine/src/streaming/退避結果def.rs:22 | 退避後も超過(&self) -> bool のメソッド) | 4 | 真偽を返すメソッドに「か」がない。呼び出し側(coordinator/使いすぎの追い出し.rs:35)が状態の説明と読める | 退避後も超過か
+crates/blitz_engine/src/streaming/チャンク台帳def.rs:32 | 必要(真偽のフィールド) | 4 | 真偽を表す名前に「か」がない。状態の名と読め、真偽だと読めない | 必要か
+crates/blitz_engine/src/streaming/退避優位計数def.rs:27 | 優位を進める(戻り値が bool) | 4 | 戻り値は閾値へ達したかの真偽だが、名前は処理だけを言い、真偽を答えると読めない。「優位」が何の優位かも名前からは読めない(裁定待ちの語。下の節) | 優位の計数を1つ進め、閾値へ達したか
+crates/blitz_engine/src/streaming/coordinator/優先度による追い出し.rs:30 | 閾値到達(真偽の変数) | 4 | 真偽を表す名前に「か」がない | 閾値へ達したか
+crates/blitz_engine/src/streaming/チャンク台帳def.rs:29 | チャンク記録(型) | 7 | 英語 record の直訳。台帳の1件(データの1件)を指すが、「記録」は起きたことの履歴を指すため、履歴か1件かが読めない(非推奨語「記録」。データの1件のときは「項目」) | チャンク項目
+crates/blitz_engine/src/streaming/チャンク台帳def/transitions.rs:19 | 記録(変数。同名の変数が update.rs・eviction.rs・usage.rs・transitions.rs の複数箇所にある) | 7 | 同上。台帳の1件を「記録」と呼ぶと、起きたことの履歴と読める | 項目(型名を改めた後の変数名)
+crates/blitz_engine/src/streaming/チャンク台帳def/usage.rs:22 | calc記録の使用量 | 7 | 「記録」が台帳の1件の直訳で、「記録の使用量」が履歴の使用量と読める | calcチャンク項目の使用量
+crates/blitz_engine/src/streaming/チャンク格子def.rs:74 | calc整数f64のi32 | 8, 3 | 助詞を省いた膠着である。「整数f64」と「i32」を「の」でつなぎ、f64の整数値をi32へ変えるのか、整数の型を比べるのかが読めない | f64の整数値をi32へ変える(変換の動詞は to〜 の表に従う)
+crates/blitz_engine/src/streaming/固定経路def.rs:36 | フレーム番号(引数。同名が 43・45・53〜55 行にもある) | 6 | 非推奨語「フレーム番号」の旧称である(「描画機会の番号」が正しい。時間の規律は、描画機会の番号と固定刻みの番号を名前で分けると定め、固定経路は描画機会の番号を受けると境界の定義が書く) | 描画機会の番号
+crates/blitz_engine/src/streaming/固定経路def.rs:53 | calcフレーム番号の実数 | 6 | 上と同じ非推奨語を含む。関数名だけでは、どの時計の番号を実数へ写すのかが読めない | calc描画機会の番号の実数
+crates/blitz_engine/src/streaming/固定経路def.rs:43 | calc進行 | 3, 4 | 「進行」だけでは何の進行か分からない。戻り値は始点からの道のり(定義文の記述)であり、動作名詞の「進行」を値の名前に使っている | calc始点からの道のり
+crates/blitz_engine/src/streaming/チャンク台帳def/update.rs:56 | apply不要 | 3 | 目的語が無く、「不要」が何かと何を進めるのかが読めない。名前の形の apply(変化データを当てる語)も、ここの操作を名指さない | 不要になった記録を解除待ちへ進める
+## 違反の疑い
+crates/blitz_engine/src/streaming/coordinator.rs:89 | try_一フレーム進める | 疑い: 6 | 「フレーム」が描画機会か固定刻みかを名前で示していない。時間の規律は両者を名前の語で分けると定める | try_描画機会1回ぶんストリーミングを進める(操作の語は update〜 の表に従う)
+crates/blitz_engine/src/streaming/coordinator/準備済みデータ.rs:24 | try_完了を回収する | 疑い: 3 | 同じ型に GPU 転送の完了(gpuへの受け渡し.rs:30)も扱うため、どの完了かの格が欠けて読める | try_読込の完了を回収する
+crates/blitz_engine/src/streaming/coordinator/degradation.rs:20 | try_必要集合を確定させる | 疑い: 3 | 「確定させる」が何へ反映するのか(台帳へ)の格がなく、予算で縮退させて判定と差分を返す処理だと読めない | try_予算で縮退させた必要集合を台帳へ反映する
+crates/blitz_engine/src/streaming/coordinator/使いすぎの追い出し.rs:14 | try_退避へ倒す | 疑い: 1 | 「倒す」は比喩であり、どの条件でどの経路へ進むのかが読めない | try_使用量超過なら退避へ分岐する
+crates/blitz_engine/src/streaming/coordinator/使いすぎの追い出し.rs:25 | 上限超過(変数) | 疑い: 1 | 超過の状態と読めるが、実際は退避の計画(退避結果)を入れている | 上限超過の退避計画
+crates/blitz_engine/src/streaming/チャンク格子def.rs:35 | try_calc所属座標 | 疑い: 3 | 「所属」の対象(どの位置の所属か)の格が欠けている | try_calc大域位置の所属座標
+crates/blitz_engine/src/streaming/チャンク台帳def/eviction.rs:39 | try_目標使用量 | 疑い: 3 | 「目標」が何についての目標か読めない。実体は、退避後の見込み使用量に追加量を足したもの | try_退避後の見込み使用量
+crates/blitz_engine/src/streaming/チャンク台帳def/transitions.rs:33 | try_フレーム境界で常駐化する | 疑い: 6 | 「フレーム」が描画機会か固定刻みかを示していない | try_描画機会の境界で常駐化する
+crates/blitz_engine/src/streaming/チャンク台帳def/update.rs:80 | check重複 | 疑い: 3 | 何の重複を確かめるかの格がない(必要集合の座標の重複) | check必要集合の座標の重複
+crates/blitz_engine/src/streaming/チャンク台帳def/追い出す相手の選び方.rs:14 | 残す最短距離(引数) | 疑い: 1 | 「最短」は最小の距離と読めるが、実体は「この距離以下の常駐を残す」という上限の距離である(find次の犠牲は距離がこれより大きい記録だけを選ぶ) | 残す距離の上限
+crates/blitz_engine/src/streaming/チャンク台帳def/追い出す相手の選び方.rs:28 | 超過次元を減らせるか | 疑い: 7 | 「次元」が数学の次元と読め、RAMとVRAMという資源の種類を指すことが読めない | 超過している資源の種類を減らせるか
+crates/blitz_engine/src/streaming/固定経路def.rs:13 | 一フレーム移動量 | 疑い: 6 | 「フレーム」が描画機会か固定刻みかを示していない | 描画機会1回ぶんの移動量
+crates/blitz_engine/src/streaming/固定経路def.rs:36 | calc位置 | 疑い: 3 | 誰の何時点の位置かの格が欠けている(固定経路の、描画機会の番号ぶん進んだ位置) | calc描画機会の番号ぶん進んだ位置
+crates/blitz_engine/src/streaming/退避優位計数def.rs:17 | 連続フレーム数(フィールド) | 疑い: 6 | 「フレーム」が時計を示さない(定義文は調停のフレーム数で数えると書く) | 連続する描画機会の数
+crates/blitz_engine/src/streaming/チャンク状態def.rs:9 | フレーム反映待ち(列挙子。同名が チャンク集合差分def.rs:41 の GPU転送完了結果にもある) | 疑い: 6 | 「フレーム」が時計を示さず、描画機会の境界での反映待ちかが読めない | 描画機会の反映待ち
+crates/blitz_engine/src/streaming/チャンク集合差分def.rs:49 | 台帳から削除した(解除報告結果の列挙子。50 行の 台帳に無かった も同じ) | 疑い: 4 | 値の名前が動詞句の過去形である(値は名詞句で書く) | 台帳からの削除(50 行は 台帳の外)
+crates/blitz_engine/src/streaming/coordinator_error.rs:30 | 転送完了時に不要化(列挙子) | 疑い: 4 | 動作名詞「不要化」を失敗の名前の部品にしている。誰が不要になったかが名前から読めない | 転送完了時に不要になっていた
+crates/blitz_engine/src/streaming/coordinator_settings.rs:10 | 読込(フィールド。型は チャンク読込設定) | 疑い: 4 | 動作名詞1語で、読込の設定か読込の動作かが読めない | 読込設定
+## 裁定待ちの語
+優位を進める | 暫定の定義: 優位を進めるとは、チャンク座標ごとの退避の優位を1つ進める処理のことである | 共通/裁定待ちの語/blitz_engine/streaming.md(crates/blitz_engine/src/streaming/退避優位計数def.rs:27 で使用)
+from宣言したファイル | 暫定の定義: 宣言したファイルから作るとは、実行時アセットのパスが宣言した絶対ファイルパスから、エンジンの実行時形式のファイルの読み口を作る関連関数のことである | 共通/裁定待ちの語/blitz_engine/asset.md の 2026-10-07 の節(crates/blitz_engine/src/streaming/実行時チャンク目録のファイルdef.rs:13 で使用)
+## 検査の範囲と結果
+検査したファイルは streaming 配下の .rs 52件、識別子は関数・メソッド 152件(fn 宣言の数)、型 44件(struct・enum)、ほかに列挙子・フィールド・主要な変数を読んだ。同名の識別子が複数箇所にあるときは、最初の宣言箇所の1行にまとめ、他の箇所を括弧で添えた。
+違反は21件、違反の疑いは18件である。違反ゼロのファイルは、違反のある14件を除く38件である。違反のあるファイル(14件)は、coordinator.rs・coordinator/candidates.rs・coordinator_error.rs・loader/worker.rs・ストリーミング予算結果def.rs・退避結果def.rs・チャンク台帳def.rs・退避優位計数def.rs・coordinator/優先度による追い出し.rs・チャンク台帳def/transitions.rs・チャンク台帳def/usage.rs・チャンク格子def.rs・固定経路def.rs・チャンク台帳def/update.rs である。

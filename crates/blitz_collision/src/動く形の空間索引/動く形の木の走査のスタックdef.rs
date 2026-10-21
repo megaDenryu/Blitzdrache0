@@ -41,7 +41,7 @@ impl 動く形の木の走査のスタック {
         Ok(())
     }
 
-    pub(super) fn 取り出す(&mut self) -> Option<動く形の木のノードの位置> {
+    pub(super) fn take最後に積んだノードの位置(&mut self) -> Option<動く形の木のノードの位置> {
         let 取り出す位置 = self.積んだ数.checked_sub(1)?;
         self.積んだ数 = 取り出す位置;
         self.積んだ位置.get(取り出す位置).copied()

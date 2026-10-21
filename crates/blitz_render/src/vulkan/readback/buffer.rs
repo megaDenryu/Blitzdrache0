@@ -37,13 +37,13 @@ impl 読み戻しバッファ {
     }
 
     /// 次のコピーが写す転送元の画像の寸法。
-    pub(crate) fn 記録した寸法(&self) -> vk::Extent2D {
+    pub(crate) fn 転送元の寸法(&self) -> vk::Extent2D {
         self.寸法
     }
 
     /// 前提: 呼び出し元はこのバッファへのコピーがフェンス待機で完了済みであることを保証する。
     pub(crate) fn try_バイト列を写し取る(&self, device: &ash::Device, バイト数: usize) -> Result<Vec<u8>, レンダラーError> {
-        self.バッファ.try_ホスト可視のバイト列を写し取る(device, バイト数)
+        self.バッファ.try_ホスト可視のバイト列をコピーする(device, バイト数)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元(読み戻しは同期的にfence待機済み)が保証する。

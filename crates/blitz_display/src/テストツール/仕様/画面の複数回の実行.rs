@@ -10,7 +10,7 @@ struct 複数回描く画面 {
 impl UIへ描く画面 for 複数回描く画面 {
     type 操作 = u32;
 
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         self.実行回数 += 1;
         if self.実行回数 == 1 {
             コンテキスト.request_discard("最後の応答を使うテスト");

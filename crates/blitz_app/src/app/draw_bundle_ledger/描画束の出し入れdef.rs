@@ -20,14 +20,14 @@ impl<'a> 描画束の出し入れ<'a> {
     }
 
     // レンダラーへ束を追加し、成功したときだけ同じ束IDで台帳へ登録する。追加が失敗したら台帳は触らない。
-    pub(in crate::app) fn try_追加する(&mut self, 束id: 描画束ID, 描画入力: 束の描画入力) -> Result<(), 起動Error> {
+    pub(in crate::app) fn try_描画束を追加する(&mut self, 束id: 描画束ID, 描画入力: 束の描画入力) -> Result<(), 起動Error> {
         self.レンダラー.try_描画束を追加する(束id, 描画入力.描画シーン())?;
         self.台帳.束ごとの台帳.束を登録する(束id, 描画入力.描画シーンを手放して登録内容を返す());
         Ok(())
     }
 
     // レンダラーの束(と、その束へ付けたスキンと布)を外し、同じ束IDで台帳からも外す。登録の無い番号でも異常ではない。
-    pub(in crate::app) fn 解除する(&mut self, 束id: 描画束ID) {
+    pub(in crate::app) fn 描画束を解除する(&mut self, 束id: 描画束ID) {
         self.レンダラー.描画束を解除する(束id);
         self.台帳.束ごとの台帳.束を解除する(束id);
     }

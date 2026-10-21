@@ -1,0 +1,10 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+	識別子	積まなかった点の最悪	積まなかった点の中で比が最大の残差	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:16	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:16	対案1
+1	識別子	積んだ接線の行の最悪	積んだ接線の行の中で比が最大の残差	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:17	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:17	対案1
+2	識別子	捨てた成分を戻した最悪	捨てた成分を戻した行の中で比が最大の残差	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:18	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:18	対案1
+9	識別子	退避先へ落ちるか	退避の経路を通るか	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/result.rs:37	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/result.rs:37	対案1
+37	識別子	質	残差と補正の大きさ	crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:28	crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:28	対案0
+40	コメント	表の見出しに綴るための比。計器だけが読む。	表の見出しに書くための比。計器だけが読む。		crates/blitz_sim/src/contact/normal_tangential_system/tolerance_scale.rs:40	対案0
+41	コメント	本番の型を倍精度へ変えず写しを置くのは、	本番の型を倍精度へ変えずコピーを置くのは、		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算.rs:4	対案0
+42	コメント	写しを置く費用はこのモジュールに閉じ、写し違いは単純な材料で	コピーを置く費用はこのモジュールに閉じ、コピーと本番の食い違いは単純な材料で		crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算.rs:12	大佐が名を付けた
+43	コメント	1つの値に束ねる	1つの値にまとめる		crates/blitz_sim/src/contact/normal_tangential_system/acceptance/残差と受理の許容差def.rs:3	対案0

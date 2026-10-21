@@ -48,7 +48,7 @@ impl<'領域, 領域型: 有限に数え上げられる領域> 辿る状態の�
     }
 
     /// まだ辿っていない状態を1件取り出す。無ければ値なしである。
-    pub(super) fn 次に辿る状態を取り出す(&mut self) -> Option<領域型::状態> {
+    pub(super) fn take次に辿る状態(&mut self) -> Option<領域型::状態> {
         self.待ち.pop_front()
     }
 

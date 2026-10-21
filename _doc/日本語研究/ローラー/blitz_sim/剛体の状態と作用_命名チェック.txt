@@ -1,0 +1,37 @@
+# 剛体の状態と作用 区画の命名チェック(ローラー、既存コード)
+
+検査日: 2026-10-21
+基準: .claude/global-reference/規約/命名.md の「日本語命名の受理条件」(条1〜8)と、リポジトリの非推奨語の一覧(global と _doc/計画/deprecated_words.csv)
+行の表記: リポジトリのルートからの相対パス。「条N」は受理条件の番号。「非推奨語」は一覧の裁定に当たる語。
+除外: 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・mut・read・write・parse・print・render・take・名詞・iter・apply・step・update など)、失敗の型の末尾 Error、集まりの末尾(一覧・表・List・Set・Map・Kind)、ファイル名とモジュール名、生成する()・マーカーと末尾のずれ(既存の古い形)、新しいドメイン概念の検出。
+
+## 違反
+
+crates/blitz_sim/src/intervention/encode.rs:16 (再公開: crates/blitz_sim/src/intervention.rs:9) | toバイト列 | 条2・条3 | ASCIIモジュール intervention の直下の自由関数で、「バイト列」が何のバイト列かを名前が言わない。モジュール名は補完にならず、「to」の後ろに対象の格が無いため、名前単独では介入の並びのバイト列だと読めない | to介入の並びのバイト列
+crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:11 (impl 18行、取り出す 57行。再公開: crates/blitz_sim/src/剛体の状態と作用.rs:70、crates/blitz_sim/src/lib.rs:50。使用: 剛体の状態と作用/body.rs:9・64、剛体への作用.rs:8・43、運動kinddef.rs:6・18・28) | 一刻みの作用の蓄積器 | 条3・非推奨語「一刻み」(2026-09-26 のオーナー裁定。かわりの候補は「何を進めるかを名指す」。正しくなる場面は無し) | 「一刻み」が、どの長さの刻みに何を積むかを名指さない。実体は基本刻み1本のあいだに動的剛体が受ける合力・合回転力・衝撃の和・回転衝撃の和 | 基本刻み1本ぶんの作用の蓄積器
+crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:11 (impl 16行。再公開: crates/blitz_sim/src/剛体の状態と作用.rs:72、crates/blitz_sim/src/lib.rs:50。使用: 剛体の状態と作用/剛体への作用.rs:10・41、台帳の作用.rs:8・38、作用の蓄積器.rs:8・57) | 一刻みの入力 | 条3・非推奨語「一刻み」 | 力と回転力だけを持つ型の名が、どの刻みの入力かを名指さない。実体は基本刻み1本ぶんの合力と合回転力 | 基本刻み1本ぶんの力と回転力
+crates/blitz_sim/src/contact.rs:110 (定義は crates/blitz_sim/src/contact/pipeline/ 側。再公開: crates/blitz_sim/src/lib.rs:32) | 剛体の接触の一刻みの工程 | 条3・非推奨語「一刻み」 | 基本刻み1本の工程という実体を「一刻み」で言っている。何の工程かは読めるが、非推奨語を含む | 剛体の接触の基本刻み1本の工程(改名は定義側の pipeline で行う)
+crates/blitz_sim/src/xpbd.rs:54 (再公開: crates/blitz_sim/src/lib.rs:40。定義は xpbd/曲げの正典の射影.rs 側) | 曲げ拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 係数がどの刻みのものかを名指さない。実体は細分1本ぶん(刻み幅で決まる)の係数と読めるが、非推奨語 | 曲げ拘束の細分1本ぶんの係数(係数の実体を定義で確かめてから決める)
+crates/blitz_sim/src/xpbd.rs:58 (再公開: crates/blitz_sim/src/lib.rs:41。定義は xpbd/目標の正典の射影.rs 側) | 目標拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | 目標拘束の細分1本ぶんの係数
+crates/blitz_sim/src/xpbd.rs:62 (再公開: crates/blitz_sim/src/lib.rs:41。定義は xpbd/距離の正典の射影.rs 側) | 距離拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | 距離拘束の細分1本ぶんの係数
+crates/blitz_sim/src/剛体のxpbd.rs:52 (再公開: crates/blitz_sim/src/lib.rs:45。定義は 剛体のxpbd/ねじり拘束.rs 側) | ねじり拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | ねじり拘束の細分1本ぶんの係数
+crates/blitz_sim/src/剛体のxpbd.rs:57 (再公開: crates/blitz_sim/src/lib.rs:45。定義は 剛体のxpbd/剛体の目標拘束.rs 側) | 剛体の目標拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | 剛体の目標拘束の細分1本ぶんの係数
+crates/blitz_sim/src/剛体のxpbd.rs:61 (再公開: crates/blitz_sim/src/lib.rs:46。定義は 剛体のxpbd/接続拘束.rs 側) | 接続拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | 接続拘束の細分1本ぶんの係数
+crates/blitz_sim/src/剛体のxpbd.rs:63 (再公開: crates/blitz_sim/src/lib.rs:47。定義は 剛体のxpbd/点と剛体の距離拘束.rs 側) | 点と剛体の距離拘束の一刻みの係数 | 条3・非推奨語「一刻み」 | 同上 | 点と剛体の距離拘束の細分1本ぶんの係数
+crates/blitz_sim/src/剛体の状態と作用/休止から起きた理由def.rs:11 | 作用の投入 | 条1(実体との照合) | 「作用」は力と回転力を含む語で、この剛体の作用の蓄積器は合力も持つ。ところがこの理由が起こすのは速度を変える衝撃と回転衝撃だけで、力と回転力では島は起きない(同ファイル3行目の説明と一致しない)。名前が実体より広い | 速度を変える衝撃の投入
+crates/blitz_sim/src/剛体の状態と作用/剛体の操作errordef.rs:8 (再公開: crates/blitz_sim/src/lib.rs:50) | 剛体の操作Error | 条3 | 型の名が「何の操作か」を言わない。作用の拒否・速度の読み・未登録の参照・数の超過の4種の失敗を、操作の名詞を欠いた「操作」の1語で束ねている。〈対象〉の〈操作を名詞にした語〉Error の形を満たさない | 失敗の種類ごとに分ける(例: 剛体の作用Error・剛体の参照Error。速度の読みと数の超過は別の型へ)
+crates/blitz_sim/src/lib.rs:33 (再公開。定義は crates/blitz_sim/src/contact/pipeline/接触の解法ソルバーdef.rs 側。contact.rs:110 にも再公開) | 接触の解法ソルバー | 条7 | 「ソルバー」は英語 solver の音写であり、非専門家は英語の対応語を知らないと、解く道具を指すと復元できない | 接触を解く道具の組(細分の予測器と接触の速度段階を持つ型)
+crates/blitz_sim/src/intervention/encode.rs:24 (呼び出し: encode.rs:19) | 介入1件をエンコードする | 条7 | 「エンコード」は encode の音写の業界語であり、名前だけから「符号化」か「並びへの変換」かを復元できない | 介入1件を32バイトの並びへ符号化する
+crates/blitz_sim/src/intervention/encode.rs:25・33 | ペイロード | 条7 | payload の音写の業界語であり、名前だけから「4成分の積み荷」と復元できない(変数名) | 成分の並び
+
+## 違反の疑い
+
+crates/blitz_sim/src/剛体の状態と作用/実行状態def.rs:19 | 休止したことがなく起きている() | 条4(値を作る関連関数の名が、述語句「〜している」のまま名詞句になっていない) | 型の変種名(休止している)は状態の名として読めるため影響は小さいが、値を作る関数の名としては文の形のまま。新しく作るなら名詞句にする | 休止の経験がない起きた状態
+crates/blitz_sim/src/contact/pipeline/接触履歴の保持def.rs:16 (再公開: crates/blitz_sim/src/lib.rs:34、contact.rs:110) | 接触履歴の保持 | 条4(動作を表す名詞「保持」を型の名に使っており、保持する値なのか保持の動作なのか読み分けにくい) | 型の実体は保持器であり、保持器の名で読むと値として読める | 接触履歴の保持器(定義は pipeline 側)
+crates/blitz_sim/src/ontology.rs:15・18 | M時間尺度・M時間局所状態 | 受理条件の外(命名と語彙の「設計解釈マーカーの名前は英語を基本にする」。例外は不変・可変・観測結果のみ。設計オントロジー E 節は同じ日本語名を blitz_sim のマーカーとして載せる) | 規約と設計文書のどちらに従うかをオーナーが裁定する必要がある | 英語名への改名、または時間尺度を例外へ加える裁定(オーナー判断)
+crates/blitz_sim/src/剛体の状態と作用/body_transition.rs:18・body/状態の変更.rs:55・69 | 静穏が続いた細分の本数を零にする・静穏が続いた細分の本数を零へ戻す | 条6(同じ操作を2つの語で呼んでいる) | 変種名と私有関数で、同じ操作(本数を零へ戻す)に「零にする」と「零へ戻す」の2つの語が付いている | 静穏が続いた細分の本数を零にする に揃える
+
+## 検査の範囲
+
+検査したファイル 39件(剛体の状態と作用/ 27件、剛体の状態と作用/body/ 1件を含む。intervention/ 2件、crates/blitz_sim/src 直下 10件。テストツール.rs は除外)。識別子は、fn・型・定数・トレイト・変種・フィールドの定義が概数で約300件、再公開の名前を含めて概数で約400件。表の付け替えのみで直る名前は報告していない。
+違反ゼロの領域: 剛体の状態と作用/ の body.rs・ledger.rs・orientation.rs・placement.rs・transition_error.rs・transition_reservation.rs・主慣性def.rs・主慣性と主軸def.rs・主慣性の生成errordef.rs・作用点def.rs・台帳の作用.rs・剛体への作用.rs・剛体の識別子def.rs・形の質量特性.rs・質量特性def.rs・質量特性の生成errordef.rs・運動kinddef.rs・運動学的な速度.rs・運動状態def.rs・静穏が続いた細分の本数def.rs、intervention/kind.rs、src 直下の cloth.rs・gpuレイアウト.rs・intervention.rs・拘束グラフ.rs。

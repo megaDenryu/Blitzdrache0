@@ -28,7 +28,7 @@ use blitz_render::xpbdソルバーの計測::{XPBD計測の条件, try_xpbdの�
 use crate::cli::XPBD並列方式計測の指定;
 use crate::error::起動Error;
 
-pub(crate) fn xpbd並列方式の計測表を出す(指定: &XPBD並列方式計測の指定) -> ExitCode {
+pub(crate) fn print_xpbd並列方式の計測表(指定: &XPBD並列方式計測の指定) -> ExitCode {
     match try_報告する(指定) {
         Ok(()) => ExitCode::SUCCESS,
         Err(誤り) => {
@@ -53,7 +53,7 @@ fn try_報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起�
         刻みの定数一覧: 加速度の予定::刻みの定数一覧(指定.比較の刻み数, 刻み幅),
     };
     let 素材 = 題材.try_to素材()?;
-    lines::題材を出す(指定, &題材);
+    lines::print題材の行(指定, &題材);
     let 一回目 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &条件, &シェーダー)?;
     let 二回目 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &条件, &シェーダー)?;
     let 比較用 = try_xpbdの並列方式をgpuで走らせて読み戻す(&素材, &比較の条件, &シェーダー)?;
@@ -61,12 +61,12 @@ fn try_報告する(指定: &XPBD並列方式計測の指定) -> Result<(), 起�
     let 比較用の参照 = cpuの参照計算::try_参照計算を回す(&題材, 指定.方式, 指定.比較の刻み数, 指定.反復回数, 刻み幅)?;
     let 突き合わせ = comparison::突き合わせる(&題材, &一回目, &二回目, &参照);
     let 短い突き合わせ = comparison::突き合わせる(&題材, &比較用, &比較用, &比較用の参照);
-    lines::検証を出す(&[&一回目, &二回目, &比較用]);
-    lines::再現性を出す(&突き合わせ);
-    lines::収束を出す(&突き合わせ, &参照);
-    lines::参照との差を出す(指定.比較の刻み数, &短い突き合わせ);
-    lines::資源を出す(指定.方式, &一回目);
-    crate::reports::gpu時間の表::パス別gpu時間の表を表示する(&一回目.gpu時間の分布一覧);
-    crate::reports::gpuのフレーム別の標本::パス別gpu時間のフレーム別生値を表示する(&一回目.刻み別のgpu時間);
+    lines::print検証層の行(&[&一回目, &二回目, &比較用]);
+    lines::print再現性の行(&突き合わせ);
+    lines::print収束の行(&突き合わせ, &参照);
+    lines::print参照との差の行(指定.比較の刻み数, &短い突き合わせ);
+    lines::print資源の行(指定.方式, &一回目);
+    crate::reports::gpu時間の表::printパス別gpu時間の表(&一回目.gpu時間の分布一覧);
+    crate::reports::gpuのフレーム別の標本::printパス別gpu時間のフレーム別生値(&一回目.刻み別のgpu時間);
     Ok(())
 }

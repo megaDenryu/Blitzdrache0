@@ -1,6 +1,6 @@
 //! レンダラーのVulkanメモリ確保の統計(現在確保数・最大同時確保数・デバイス上限・用途別の現在量)を表示する。
 
-pub(crate) fn gpuメモリ統計を表示する(統計: &blitz_render::GPUメモリ統計) {
+pub(crate) fn print_gpuメモリ統計(統計: &blitz_render::GPUメモリ統計) {
     println!("Vulkanメモリ確保:");
     println!("  現在確保数: {}", 統計.現在確保数());
     println!("  最大同時確保数: {}", 統計.最大同時確保数());

@@ -18,7 +18,7 @@ const 操作の一覧: [&str; 10] = [
     "F3: 開発用UI / F4: カメラの系統を切り替える",
 ];
 
-pub(super) fn 内容を描く(ctx: &egui::Context, 計器: &移動とカメラの計器) {
+pub(super) fn render移動とカメラの計器(ctx: &egui::Context, 計器: &移動とカメラの計器) {
     egui::Window::new("移動とカメラ").resizable(false).show(ctx, |ui| 計器を並べる(ui, 計器));
 }
 

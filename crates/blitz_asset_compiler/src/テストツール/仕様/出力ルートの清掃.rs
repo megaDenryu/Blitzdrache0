@@ -17,10 +17,10 @@ fn 現行対象外の削除はカタログとチャンク目録と生成台帳�
     let 宣言 = 実行時アセットのパス::ルートから組み立てる(置き場.clone());
     let 残すid = アセットID::try_new("kept").unwrap();
     let 消すid = アセットID::try_new("residual").unwrap();
-    ルート.try_実行時カタログを書き出す(b"catalog").unwrap();
-    ルート.try_チャンク目録を書き出す(b"directory", 0).unwrap();
+    ルート.try_write実行時カタログ(b"catalog").unwrap();
+    ルート.try_writeチャンク目録(b"directory", 0).unwrap();
     宣言.生成台帳().try_一時ファイル経由で書き込む(b"ledger").unwrap();
-    ルート.try_アセットを書き出す(&残すid, b"asset").unwrap();
+    ルート.try_writeアセット(&残すid, b"asset").unwrap();
     宣言.生成物(&消すid).unwrap().try_一時ファイル経由で書き込む(b"old").unwrap();
     let 見知らぬファイル = 直下のファイル(&置き場, "stray.txt");
     見知らぬファイル.try_一時ファイル経由で書き込む(b"old").unwrap();

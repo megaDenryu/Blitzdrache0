@@ -15,7 +15,7 @@ impl 指摘の内容 {
     /// 文が空でないことを確かめて指摘の内容として包む。
     pub fn try_new(本文: String) -> Result<Self, 指摘の内容の生成Error> {
         if 本文.is_empty() {
-            return Err(指摘の内容の生成Error::本文が空である);
+            return Err(指摘の内容の生成Error::本文が空);
         }
         Ok(Self { 本文 })
     }
@@ -31,7 +31,7 @@ impl 指摘の内容 {
 pub enum 指摘の内容の生成Error {
     /// 空の文は、読み手に何が破れているかを伝えない。
     #[error("指摘の内容の文が空である")]
-    本文が空である,
+    本文が空,
 }
 
 impl M不変Data for 指摘の内容の生成Error {}

@@ -1,0 +1,16 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	識別子	錨a	第1の錨	crates/blitz_sim/src/contact/静止摩擦/projection.rs:21	crates/blitz_sim/src/contact/静止摩擦/projection.rs:21	対案0
+1	識別子	錨b	第2の錨	crates/blitz_sim/src/contact/静止摩擦/projection.rs:21	crates/blitz_sim/src/contact/静止摩擦/projection.rs:21	対案0
+2	識別子	補正a	補正第1	crates/blitz_sim/src/contact/静止摩擦/result.rs:18	crates/blitz_sim/src/contact/静止摩擦/result.rs:18	対案0
+3	識別子	補正b	補正第2	crates/blitz_sim/src/contact/静止摩擦/result.rs:19	crates/blitz_sim/src/contact/静止摩擦/result.rs:19	対案0
+4	識別子	錨a	第1の錨	crates/blitz_sim/src/contact/静止摩擦/接触点集合の行の組み立て.rs:28	crates/blitz_sim/src/contact/静止摩擦/接触点集合の行の組み立て.rs:28	対案0
+5	識別子	錨b	第2の錨	crates/blitz_sim/src/contact/静止摩擦/接触点集合の行の組み立て.rs:29	crates/blitz_sim/src/contact/静止摩擦/接触点集合の行の組み立て.rs:29	対案0
+6	識別子	a	第1の点	crates/blitz_sim/src/contact/非貫通/projection.rs:26	crates/blitz_sim/src/contact/非貫通/projection.rs:26	対案0
+7	識別子	b	第2の点	crates/blitz_sim/src/contact/非貫通/projection.rs:26	crates/blitz_sim/src/contact/非貫通/projection.rs:26	対案0
+8	識別子	二十メートルの帯の刻み	原点から20メートルの帯の刻み	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/基準原点test準備.rs:25	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/基準原点test準備.rs:25	大佐が名を付けた
+9	識別子	逆向きの細かい位置が貫通量を六割刻み深くするが個別に畳むと動かない	逆向きの細かい位置が貫通量を6割刻み深くするが個別に畳むと動かない	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs:41	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/対tests.rs:41	大佐が名を付けた
+10	識別子	z軸まわりの四分の一回転の姿勢	z軸まわりの4分の1回転の姿勢	crates/blitz_sim/src/contact/非貫通/非貫通test準備.rs:94	crates/blitz_sim/src/contact/非貫通/非貫通test準備.rs:94	対案0
+11	識別子	求めた増分を一度だけ適用すると四点の食い込みが解ける	求めた増分を1度だけ適用すると4点の食い込みが解ける	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs:52	crates/blitz_sim/src/contact/非貫通/接触点集合の求解tests.rs:52	対案0
+12	識別子	段	角度番号	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs:26	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs:26	対案0
+14	コメント	呼び出し側に2回導かせると、片方だけを別の刻み幅や別の運動から導く取り違えを型が止められない。	呼び出し側に2回導かせると、片方だけを別の刻み幅や別の運動から導く取り違えを型で防げない。		crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:3	対案0
+34	識別子	一点の集合の円錐の判定	一点の集合の円錐の内側か	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs:15	crates/blitz_sim/src/contact/静止摩擦/等方性tests.rs:15	対案0

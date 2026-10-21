@@ -21,7 +21,7 @@ mod チャンネルの評価;
 #[path = "animation/姿勢のブレンド係数def.rs"]
 mod 姿勢のブレンド係数def;
 
-pub use blend::ブレンドする;
+pub use blend::姿勢をブレンドする;
 pub use evaluate::姿勢を評価する;
 pub use pose::姿勢;
 pub use ジョイントの姿勢::関節TRS;

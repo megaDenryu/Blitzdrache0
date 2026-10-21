@@ -10,7 +10,7 @@ use super::key::パイプラインキー;
 pub(crate) trait パイプライン供給元 {
     type 実体;
 
-    fn try_生成する(&mut self, キー: パイプラインキー) -> Result<Self::実体, レンダラーError>;
+    fn try_パイプラインを生成する(&mut self, キー: パイプラインキー) -> Result<Self::実体, レンダラーError>;
 
     /// 前提: 呼び出し元がGPUの使用完了を保証してから渡す。
     fn 破棄する(&mut self, 実体: Self::実体);

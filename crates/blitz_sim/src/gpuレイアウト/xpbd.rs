@@ -35,8 +35,8 @@ impl 拘束グラフ {
     pub fn to拘束の引数バイト列(&self) -> Vec<u8> {
         let mut バイト列 = Vec::with_capacity(self.拘束の数() * 拘束1件のバイト数);
         for 拘束 in self.拘束一覧() {
-            バイト列.extend_from_slice(&拘束.a.値().to_le_bytes());
-            バイト列.extend_from_slice(&拘束.b.値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.第1の点.値().to_le_bytes());
+            バイト列.extend_from_slice(&拘束.第2の点.値().to_le_bytes());
             バイト列.extend_from_slice(&拘束.引数.静止長.値().値().to_le_bytes());
             バイト列.extend_from_slice(&拘束.引数.コンプライアンス.値().to_le_bytes());
         }

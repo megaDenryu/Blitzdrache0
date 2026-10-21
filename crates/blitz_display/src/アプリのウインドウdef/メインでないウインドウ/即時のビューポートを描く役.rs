@@ -13,11 +13,11 @@ use super::メインでないビューポートの表def::メインでないビ�
 pub(super) fn 即時のビューポートを描く役を登録する(本体: &egui::Context, 表: &Rc<RefCell<メインでないビューポートの表>>) {
     本体.set_embed_viewports(false);
     let 弱い参照 = Rc::downgrade(表);
-    egui::Context::set_immediate_viewport_renderer(move |本体, ビューポート| 即時のビューポートを描く(&弱い参照, 本体, ビューポート));
+    egui::Context::set_immediate_viewport_renderer(move |本体, ビューポート| render即時のビューポート(&弱い参照, 本体, ビューポート));
 }
 
 // 表から入力を作って中身を組む関数を実行し、出力を表へ返す。実行のあいだ表を借りないのは、中身を組む関数がさらにビューポートを開くと同じ表を借り直すためである。
-fn 即時のビューポートを描く(表: &Weak<RefCell<メインでないビューポートの表>>, 本体: &egui::Context, ビューポート: egui::ImmediateViewport<'_>) {
+fn render即時のビューポート(表: &Weak<RefCell<メインでないビューポートの表>>, 本体: &egui::Context, ビューポート: egui::ImmediateViewport<'_>) {
     let egui::ImmediateViewport { ids, builder, mut viewport_ui_cb } = ビューポート;
     let Some(表) = 表.upgrade() else {
         let 入力 = egui::RawInput { viewport_id: ids.this, ..Default::default() };
@@ -38,8 +38,8 @@ pub(in crate::アプリのウインドウdef) struct 表の始めを知らせる
 impl<画面: UIへ描く画面 + ?Sized> UIへ描く画面 for 表の始めを知らせる画面<'_, 画面> {
     type 操作 = 画面::操作;
 
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         self.表.borrow_mut().画面の実行を始める();
-        self.画面.uiを描く(コンテキスト)
+        self.画面.render_ui(コンテキスト)
     }
 }

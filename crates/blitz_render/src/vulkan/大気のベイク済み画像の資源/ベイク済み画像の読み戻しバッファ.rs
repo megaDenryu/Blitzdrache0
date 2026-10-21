@@ -40,7 +40,7 @@ impl ベイク済み画像の読み戻しバッファ {
     }
 
     fn try_バイト列を写す(&self, device: &ash::Device) -> Result<Vec<u8>, レンダラーError> {
-        self.バッファ.try_ホスト可視のバイト列を写し取る(device, self.テクセル数 * self.テクセルのバイト数)
+        self.バッファ.try_ホスト可視のバイト列をコピーする(device, self.テクセル数 * self.テクセルのバイト数)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。

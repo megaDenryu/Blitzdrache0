@@ -11,7 +11,7 @@ use super::super::target::読み戻し対象;
 use crate::error::レンダラーError;
 
 pub(super) fn try_読む(device: &ash::Device, バッファ: &読み戻しバッファ, 対象: 読み戻し対象) -> Result<Vec<u8>, レンダラーError> {
-    let 必要バイト数 = 対象.寸法の画像を写すのに要るバイト数(バッファ.記録した寸法());
+    let 必要バイト数 = 対象.寸法の画像を写すのに要るバイト数(バッファ.転送元の寸法());
     let 要素数 = usize::try_from(必要バイト数).unwrap_or_else(|_| panic!("読み戻しバイト数がusizeに収まらない: {必要バイト数}"));
     バッファ.try_バイト列を写し取る(device, 要素数)
 }

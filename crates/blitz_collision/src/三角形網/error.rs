@@ -12,7 +12,7 @@ use crate::triangle::三角形の問い合わせError;
 
 use super::number::{三角形網の三角形の番号, 三角形網の頂点の番号};
 
-/// 三角形網の生成が拒む理由。
+/// 三角形網の生成で失敗した理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum 三角形網の生成Error {
     /// 三角形が1件も無かった。

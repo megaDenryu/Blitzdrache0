@@ -1,0 +1,8 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	写しは止まらない	座標変換は止まらない		crates/blitz_render/src/extent/シーンの中のカーソルの位置def.rs:3	対案0
+47	コメント	口	操作		crates/blitz_render/src/ライティング入力def/局所光源列def.rs:7	対案0
+51	コメント	シャドウマップを1度も引かない	シャドウマップを1度も参照しない		crates/blitz_render/src/ライティング入力def/影の落ち方def.rs:6	対案0
+53	コメント	口	関数		crates/blitz_render/src/ライティング入力def/点光源の可視性def.rs:12	対案1
+56	コメント	口	関数		crates/blitz_render/src/点光源の影/capacity.rs:8	対案0
+59	コメント	口	関数		crates/blitz_render/src/点光源の影/影資源添字def.rs:5	対案1
+65	コメント	面から3つ組を引く	面から3つ組を計算する		crates/blitz_render/src/点光源の影/面の直交基底def.rs:49	大佐が名を付けた

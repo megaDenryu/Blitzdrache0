@@ -45,7 +45,7 @@ impl 段差の持ち上げ {
     }
 
     pub(crate) fn try_上へ前へ下へ掃引する<口: 世界の形を尋ねる口 + ?Sized>(mut self, 口: &mut 口) -> Result<持ち上げResult, 口::問い合わせError> {
-        let 上へ = 変位::方向へ進む(方向::from符号付きの座標軸(符号付きの座標軸::第二軸の正), self.段差の上限);
+        let 上へ = 変位::from方向と長さ(方向::from符号付きの座標軸(符号付きの座標軸::第二軸の正), self.段差の上限);
         let 持ち上げた長さ = match self.try_余白を残して進める(口, 上へ)? {
             掃引の続きResult::打ち切る(答え) => return Ok(答え),
             掃引の続きResult::続ける { 進んだ割合 } => self.段差の上限 * 進んだ割合,

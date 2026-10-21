@@ -24,7 +24,7 @@ impl 点光源の影の立方体配列 {
             .level_count(1)
             .base_array_layer(0)
             .layer_count(点光源の影の層数());
-        let 障壁 = vk::ImageMemoryBarrier2::default()
+        let バリア = vk::ImageMemoryBarrier2::default()
             .src_stage_mask(vk::PipelineStageFlags2::NONE)
             .src_access_mask(vk::AccessFlags2::NONE)
             .dst_stage_mask(vk::PipelineStageFlags2::FRAGMENT_SHADER)
@@ -35,7 +35,7 @@ impl 点光源の影の立方体配列 {
             .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
             .image(self.画像)
             .subresource_range(部分範囲);
-        let 障壁一覧 = [障壁];
+        let 障壁一覧 = [バリア];
         let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&障壁一覧);
         // 安全性: コマンドバッファは積み込み中であり、画像はbind_image_memory済みで他の誰も使っていない。
         let 積み先 = セッション.積み先();

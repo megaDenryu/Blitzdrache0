@@ -35,8 +35,8 @@ pub(super) fn 日本語フォントを追加する(コンテキスト: &egui::Co
 
     let mut フォント定義 = egui::FontDefinitions::default();
     フォント定義.font_data.insert("japanese".to_string(), Arc::new(egui::FontData::from_owned(フォントバイト列)));
-    for 族 in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
-        if let Some(一覧) = フォント定義.families.get_mut(&族) {
+    for フォントファミリ in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+        if let Some(一覧) = フォント定義.families.get_mut(&フォントファミリ) {
             一覧.push("japanese".to_string());
         }
     }

@@ -1,0 +1,18 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	コメント	その画素が引く2つの距離区分とその重みを決める工程。	その画素が参照する2つの距離区分とその重みを決める工程。		crates/blitz_render/src/cascade/blend.rs:1	対案0
+4	識別子	進み	ブレンド進行度	crates/blitz_render/src/cascade/blend.rs:32	crates/blitz_render/src/cascade/blend.rs:32	対案0
+7	コメント	多段1式を組み立てる工程。	多段を組み立てる工程。		crates/blitz_render/src/cascade/build.rs:1	対案0
+8	コメント	シェーダー定数書込と可視判定はこの関数を通して同じ値を読む。	シェーダー定数の書き込みと可視判定はこの関数を通して同じ値を読む。		crates/blitz_render/src/cascade/build.rs:3	対案0
+10	識別子	出さない	診断なし	crates/blitz_render/src/cascade/diagnostic.rs:17	crates/blitz_render/src/cascade/diagnostic.rs:17	対案1
+11	コメント	4距離区分すべてに地形と植生が入る視点の向きを要るため、短縮に合わせて向きを選び直してある。	4距離区分すべてに地形と植生が入る視点の向きが必要なため、短縮に合わせて向きを選び直してある。		crates/blitz_render/src/cascade/settings.rs:40	対案0
+13	コメント	分割深度とブレンド幅から区間を組む共通の口。平行投影の分け方は 平行投影の奥行きの帯def.rs が持ち、区間を組む口だけをここから使う。	分割深度とブレンド幅から区間を組む共通の関数。平行投影の分け方は 平行投影の奥行きの帯def.rs が持ち、区間を組む関数だけをここから使う。		crates/blitz_render/src/cascade/split.rs:2	対案0
+14	コメント	シェーダー定数書込・距離区分別のシャドウ記録・距離区分別のシャドウ候補の可視判定	シェーダー定数の書き込み・距離区分別のシャドウ記録・距離区分別のシャドウ候補の可視判定		crates/blitz_render/src/cascade/多段def.rs:1	大佐が名を付けた
+19	識別子	近へ	近へのオフセット	crates/blitz_render/src/cascade/平行投影の視野の直方体def.rs:81	crates/blitz_render/src/cascade/平行投影の視野の直方体def.rs:81	対案0
+20	識別子	遠へ	遠へのオフセット	crates/blitz_render/src/cascade/平行投影の視野の直方体def.rs:82	crates/blitz_render/src/cascade/平行投影の視野の直方体def.rs:82	対案0
+25	識別子	シーンの書き換えError	シーンの差し替えError	crates/blitz_render/src/error/シーンの差し替え.rs:17	crates/blitz_render/src/error/シーンの差し替え.rs:17	対案0
+28	識別子	色の無い描画先でシーンを描く	色の無い描画先への描画	crates/blitz_render/src/error/パイプライン台帳error.rs:19	crates/blitz_render/src/error/パイプライン台帳error.rs:19	対案0
+31	コメント	シェーダー一式	シェーダー		crates/blitz_render/src/error/レンダラーerror.rs:24	対案0
+33	識別子	簡単な描き方が後処理を要る	簡単な描き方に後処理が必要	crates/blitz_render/src/error/生成要求不一致error.rs:46	crates/blitz_render/src/error/生成要求不一致error.rs:46	対案0
+34	識別子	局所可視性補正が深度プリパスを要る	局所可視性補正に深度プリパスが必要	crates/blitz_render/src/error/生成要求不一致error.rs:55	crates/blitz_render/src/error/生成要求不一致error.rs:55	対案0
+35	識別子	時間再構成がポスト処理を要る	時間再構成に後処理が必要	crates/blitz_render/src/error/生成要求不一致error.rs:58	crates/blitz_render/src/error/生成要求不一致error.rs:58	対案0
+40	識別子	読込時の頂点が距離の上限の外	読み込み時の頂点が距離の上限の外	crates/blitz_render/src/error/頂点の書き換え.rs:28	crates/blitz_render/src/error/頂点の書き換え.rs:28	対案0

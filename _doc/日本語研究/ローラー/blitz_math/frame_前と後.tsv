@@ -1,0 +1,16 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+	コメント	書き出し器が綴った十進表記の丸め	書き出し器が出力した十進表記の丸め		crates/blitz_math/src/frame/direction.rs:11	対案0
+2	識別子	方向へ進む	from方向と長さ	crates/blitz_math/src/frame/displacement.rs:26	crates/blitz_math/src/frame/displacement.rs:26	対案0
+7	コメント	押し込み定数	即時定数		crates/blitz_math/src/frame/space.rs:43	対案0
+12	識別子	基準原点を選ぶための粗い位置	基準原点用の粗い位置	crates/blitz_math/src/frame/two_tier_position_algebra.rs:27	crates/blitz_math/src/frame/two_tier_position_algebra.rs:27	対案0
+17	識別子	座標変換Error	大域ワールド位置の変換Error	crates/blitz_math/src/frame/カメラ相対位置def.rs:32	crates/blitz_math/src/frame/カメラ相対位置def.rs:32	対案1
+18	識別子	ゼロ長	長さがゼロ	crates/blitz_math/src/frame/クォータニオンの生成errordef.rs:14	crates/blitz_math/src/frame/クォータニオンの生成errordef.rs:14	対案0
+26	識別子	続けて回す	合成する	crates/blitz_math/src/frame/回転の合成.rs:14	crates/blitz_math/src/frame/回転の合成.rs:14	対案0
+29	識別子	相手の側へ係数ぶん寄せる	線形補間する	crates/blitz_math/src/frame/大域ワールド位置def.rs:43	crates/blitz_math/src/frame/大域ワールド位置def.rs:43	対案0
+30	識別子	try_toカメラ相対	try_toカメラ相対位置	crates/blitz_math/src/frame/大域ワールド位置def.rs:50	crates/blitz_math/src/frame/大域ワールド位置def.rs:50	対案0
+34	識別子	ジャイロ項を陰的に一段解く	ジャイロ項を陰的に1段階解く	crates/blitz_math/src/frame/慣性テンソルdef.rs:38	crates/blitz_math/src/frame/慣性テンソルdef.rs:38	大佐が名を付けた
+35	識別子	ジャイロ項を陽的に一段足す	ジャイロ項を陽的に1段階足す	crates/blitz_math/src/frame/慣性テンソルdef.rs:49	crates/blitz_math/src/frame/慣性テンソルdef.rs:49	大佐が名を付けた
+37	識別子	try_一成分を写す	try_1成分を正規化装置座標へ写す	crates/blitz_math/src/frame/画素内ずらしdef.rs:47	crates/blitz_math/src/frame/画素内ずらしdef.rs:47	大佐が名を付けた
+39	識別子	try_calc三つの軸を重ねる回転	try_calc3つの軸を重ねる回転	crates/blitz_math/src/frame/軸から求める回転.rs:24	crates/blitz_math/src/frame/軸から求める回転.rs:24	対案0
+43	識別子	腕に作用する乗数の回転	calc位置拘束の補正回転ベクトル	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:75	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:75	対案1
+44	識別子	向きに作用する回転の乗数の回転	calc回転拘束の補正回転ベクトル	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:81	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:81	対案0

@@ -15,7 +15,7 @@ use crate::局所可視性補正::位置を戻す射影の量;
 #[derive(Clone)]
 pub(crate) struct 局所可視性描画入力 {
     pub(crate) 生の画像: vk::Image,
-    pub(crate) 生のビュー: vk::ImageView,
+    pub(crate) 生の画像ビュー: vk::ImageView,
     pub(crate) ぼかし後の画像: vk::Image,
     pub(crate) ぼかし後の画像ビュー: vk::ImageView,
     pub(crate) 遮蔽の標本化パイプライン: vk::Pipeline,
@@ -31,7 +31,7 @@ impl 局所可視性の資源 {
         let 変種 = パイプライン.映し方のパイプライン(射::映し方);
         局所可視性描画入力 {
             生の画像: self.画像組.生.画像,
-            生のビュー: self.画像組.生.画像ビュー,
+            生の画像ビュー: self.画像組.生.画像ビュー,
             ぼかし後の画像: self.画像組.ぼかし後.画像,
             ぼかし後の画像ビュー: self.画像組.ぼかし後.画像ビュー,
             遮蔽の標本化パイプライン: 変種.遮蔽の標本化,

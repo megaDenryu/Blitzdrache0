@@ -1,0 +1,23 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+23	コメント	そのセットを配った論理デバイスの組である。	そのセットを割り当てた論理デバイスの組である。		crates/blitz_render/src/vulkan/descriptor/sink.rs:1	対案0
+24	コメント	パイプラインレイアウトの宣言としてここが配る	パイプラインレイアウトの宣言としてこの型が提供する		crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef.rs:3	対案0
+25	コメント	材質テクスチャ表を読む固定サンプラーと、その表の要素数もここが持つ。	材質テクスチャ表を読む固定サンプラーと、その表の要素数もこの型が持つ。		crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef.rs:6	対案0
+26	コメント	書き込みの工程へ論理デバイスとセットを別々に運ばせると、	書き込みの工程へ論理デバイスとセットを別々に渡すと、		crates/blitz_render/src/vulkan/descriptor/sink.rs:3	対案0
+27	コメント	計器を同じ組で運ぶのは、	計器を同じ組で保持するのは、		crates/blitz_render/src/vulkan/descriptor/共有ディスクリプタセットdef.rs:21	対案1
+28	コメント	結び直しを落とすと、破棄済みのビューを指したままのセットで描くことになる。	結び直しを忘れると、破棄済みのビューを指したままのセットで描くことになる。		crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/局所可視度の束縛def.rs:26	対案0
+29	コメント	名前で結ぶことでその間違いを閉じる。	名前で結ぶことでその取り違えを防ぐ。		crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせのバッファ組def.rs:5	対案0
+31	コメント	旧の巨大な共有セットは、	以前の巨大な共有セットは、		crates/blitz_render/src/vulkan/descriptor/共有ディスクリプタセットdef.rs:5	対案0
+35	コメント	生のレイアウトのハンドルを受け取る割り当ての口は持たない。	生のレイアウトのハンドルを受け取る割り当てメソッドは持たない。		crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から作ったセットレイアウトdef.rs:5	対案0
+37	コメント	/// 刻まれた宣言の並び順に現物を結ぶ口。	/// 刻まれた宣言の並び順に現物を結ぶメソッド。		crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から割り当てたセットdef.rs:20	大佐が名を付けた
+38	コメント	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る口は無い。	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る関数は無い。		crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から割り当てたセットdef.rs:26	大佐が名を付けた
+40	コメント	/// このセットへ材質の束縛番号だけを結ぶ口。	/// このセットへ材質の束縛番号だけを結ぶメソッド。		crates/blitz_render/src/vulkan/descriptor/材質のセット/材質の割り当て済みセットdef.rs:17	対案0
+41	コメント	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る口は無い。	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る関数は無い。		crates/blitz_render/src/vulkan/descriptor/材質のセット/材質の割り当て済みセットdef.rs:23	大佐が名を付けた
+42	コメント	/// 自分の束縛番号を持つモジュールが、その番号だけを結ぶために借りる口。	/// 自分の束縛番号を持つモジュールが、その番号だけを結ぶために借りるメソッド。		crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせのセットの書き込み先def.rs:25	大佐が名を付けた
+44	コメント	/// このセットへ照明問い合わせの束縛番号だけを結ぶ口。	/// このセットへ照明問い合わせの束縛番号だけを結ぶメソッド。		crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせの割り当て済みセットdef.rs:17	対案0
+45	コメント	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る口は無い。	/// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る関数は無い。		crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせの割り当て済みセットdef.rs:23	大佐が名を付けた
+48	コメント	束ごとに複製しないのは、内容が描画対象で変わらないためである。	描画束ごとに複製しないのは、内容が描画対象で変わらないためである。		crates/blitz_render/src/vulkan/descriptor/共有ディスクリプタセットdef.rs:5	対案0
+50	コメント	//! 1つの束に属する描画対象のジオメトリのセット(set1)を、その束専用のディスクリプタプールから確保して保持する。	//! 1つの描画束に属する描画対象のジオメトリのセット(set1)を、その描画束専用のディスクリプタプールから確保して保持する。		crates/blitz_render/src/vulkan/descriptor/描画対象のセット.rs:1	対案0
+52	コメント	assert!(描画対象添字 < self.描画対象数, "ジオメトリのセットの描画対象添字が束の配置の外だった");	assert!(描画対象添字 < self.描画対象数, "ジオメトリのセットの描画対象添字が描画束の配置の外だった");		crates/blitz_render/src/vulkan/descriptor/描画対象のセット.rs:43	対案0
+53	コメント	//! 部分的に生成された一式は呼び出し元から見えない。	//! 部分的に生成されたレイアウト群は呼び出し元から見えない。		crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef/create.rs:3	対案0
+55	識別子	件数一式	件数の組	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool.rs:47	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool.rs:47	対案0
+60	識別子	空きレイアウト	空のレイアウト	crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef.rs:30	crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef.rs:30	対案0

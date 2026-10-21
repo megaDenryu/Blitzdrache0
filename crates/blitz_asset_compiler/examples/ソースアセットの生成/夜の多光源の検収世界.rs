@@ -39,12 +39,12 @@ const シーン名: &str = "terrain_night_lights";
 /// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。
 const 格子の名前: &str = "terrain_night_lights";
 
-pub(crate) fn try_夜の多光源世界のソースを書き出す(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
-    try_地面を書き出す(世界)?;
-    obstacle::try_遮蔽物2件を書き出す(世界)
+pub(crate) fn try_write夜の多光源世界のソース(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
+    try_write地面(世界)?;
+    obstacle::try_write遮蔽物2件(世界)
 }
 
-fn try_地面を書き出す(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
+fn try_write地面(世界: &夜の多光源の世界のソースのパス) -> Result<(), String> {
     let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let 座標 = チャンク座標::new(チャンクのX, チャンクのZ);
     let 格子 = try_高さ格子を切り出す(諸元, 座標, height::calc大域高さ).map_err(|誤り| 誤り.to_string())?;

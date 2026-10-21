@@ -5,7 +5,7 @@ use thiserror::Error;
 pub enum アプリのウインドウError {
     /// OSがウィンドウを作れなかった。
     #[error("ウィンドウの生成に失敗した: {0}")]
-    ウィンドウ生成失敗(#[from] winit::error::OsError),
+    ウインドウ生成失敗(#[from] winit::error::OsError),
     /// レンダラーが生成またはUIテクスチャの反映に失敗した。
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーError),

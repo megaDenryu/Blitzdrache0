@@ -8,7 +8,7 @@ use ash::vk;
 
 use crate::vulkan::graph;
 
-pub(super) fn コピーパスを作る(名前: &'static str, 画像: graph::画像ハンドル, 範囲: vk::Extent3D, 受け: vk::Buffer) -> graph::パス宣言<'static> {
+pub(super) fn コピーパスを作る(名前: &'static str, 画像: graph::画像ハンドル, 範囲: vk::Extent3D, コピー先バッファ: vk::Buffer) -> graph::パス宣言<'static> {
     graph::パス宣言::new(名前, vec![(画像, graph::画像用途::転送元)], Vec::new(), Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
         let 画像ハンドル = 積み先と取り出し口.宣言済みの画像を参照する(画像);
         let 領域 = [vk::BufferImageCopy::default()
@@ -20,7 +20,7 @@ pub(super) fn コピーパスを作る(名前: &'static str, 画像: graph::画�
             積み先と取り出し口
                 .積み先()
                 .論理デバイス()
-                .cmd_copy_image_to_buffer(積み先と取り出し口.積み先().コマンドバッファ(), 画像ハンドル, vk::ImageLayout::TRANSFER_SRC_OPTIMAL, 受け, &領域);
+                .cmd_copy_image_to_buffer(積み先と取り出し口.積み先().コマンドバッファ(), 画像ハンドル, vk::ImageLayout::TRANSFER_SRC_OPTIMAL, コピー先バッファ, &領域);
         }
     })
 }

@@ -12,7 +12,7 @@ const 項目最小長: usize = 12;
 
 pub(super) fn try_チャンク目録内容を読む(内容: &[u8]) -> Result<チャンク目録, アセットの実行時形式の読み書きError> {
     let mut 入力 = 読取位置::new(内容);
-    let 一辺 = チャンク一辺::try_new(入力.try_f32()?).map_err(|_| チャンク目録の実行時形式の読み書きError::一辺不正)?;
+    let 一辺 = チャンク一辺::try_new(入力.try_f32()?).map_err(|_| チャンク目録の実行時形式の読み書きError::一辺の長さ不正)?;
     let 項目数 = 入力.try_件数(項目最小長)?;
     let mut 目録 = チャンク目録::from一辺(一辺);
     for _ in 0..項目数 {

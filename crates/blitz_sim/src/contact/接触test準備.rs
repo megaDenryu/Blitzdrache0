@@ -54,7 +54,7 @@ pub(crate) fn 単一の材質の混合則() -> 混合則 {
 impl 質量特性 {
     pub(super) fn from質量と等方の主慣性(質量: f32, 主慣性の値: f32) -> Self {
         let 成分 = キログラム平方メートル::new(主慣性の値);
-        let 主慣性と主軸 = 主慣性と主軸::try_new(主慣性::try_new(成分, 成分, 成分).unwrap_or_else(|誤り| panic!("テストの主慣性の成分は有限である: {誤り}")), クォータニオン::軸が一致する回転()).unwrap();
+        let 主慣性と主軸 = 主慣性と主軸::try_new(主慣性::try_new(成分, 成分, 成分).unwrap_or_else(|エラー| panic!("テストの主慣性の成分は有限である: {エラー}")), クォータニオン::軸が一致する回転()).unwrap();
         Self::try_new(キログラム::try_new(質量).unwrap(), 変位::零(), 主慣性と主軸).unwrap()
     }
 }

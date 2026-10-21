@@ -1,20 +1,20 @@
 //! レンダラーがフレームごとに測ったCPU区間(フェンス待機・フレームデータ準備・画像取得・記録と送信と提示など)の分布を、区間ごとに1行で表示する。
 
-pub(crate) fn レンダラーcpu区間を表示する(時間一覧: &[blitz_render::CPU区間時間]) {
+pub(crate) fn printレンダラーcpu区間(時間一覧: &[blitz_render::CPU区間時間]) {
     if 時間一覧.is_empty() {
         println!("レンダラーCPU区間: 計測できなかった");
         return;
     }
     println!("レンダラーCPU区間(先頭120フレーム除外):");
-    区間を表示する("フェンス待機", 時間一覧.iter().map(|値| 値.フェンス待機ms).collect());
-    区間を表示する("フレームデータ準備", 時間一覧.iter().map(|値| 値.フレームデータ準備ms).collect());
-    区間を表示する("画像取得", 時間一覧.iter().map(|値| 値.画像取得ms).collect());
-    区間を表示する("記録・送信・提示", 時間一覧.iter().map(|値| 値.記録送信提示ms).collect());
-    区間を表示する("作業領域更新", 時間一覧.iter().map(|値| 値.作業領域更新ms).collect());
-    区間を表示する("描画記録・送信・提示", 時間一覧.iter().map(|値| 値.描画記録送信提示ms).collect());
+    print区間の統計の行("フェンス待機", 時間一覧.iter().map(|値| 値.フェンス待機ms).collect());
+    print区間の統計の行("フレームデータ準備", 時間一覧.iter().map(|値| 値.フレームデータ準備ms).collect());
+    print区間の統計の行("画像取得", 時間一覧.iter().map(|値| 値.画像取得ms).collect());
+    print区間の統計の行("記録・送信・提示", 時間一覧.iter().map(|値| 値.記録送信提示ms).collect());
+    print区間の統計の行("作業領域更新", 時間一覧.iter().map(|値| 値.作業領域更新ms).collect());
+    print区間の統計の行("描画記録・送信・提示", 時間一覧.iter().map(|値| 値.描画記録送信提示ms).collect());
 }
 
-fn 区間を表示する(名前: &str, 時間一覧: Vec<f64>) {
+fn print区間の統計の行(名前: &str, 時間一覧: Vec<f64>) {
     let Some(統計) = crate::app::フレーム間隔から統計を集計する(&時間一覧) else {
         return;
     };

@@ -17,7 +17,7 @@ use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 use crate::vulkan::材質資源表::画像id::画像ID;
 use crate::テクスチャ素材def::テクスチャ素材;
 
-use super::minting::安定IDの発番;
+use super::minting::安定IDの発番器;
 
 /// テクスチャを読込時のまま持つか、毎フレーム書き換えるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -45,7 +45,7 @@ pub(super) struct 保持材質 {
 
 impl 保持材質 {
     /// `重みの書き換え方`は地表の層の重みの役割にだけ当てはめ、ほかの役割は読込時のまま持つ。
-    pub(super) fn 素材から取り込む(発番: &mut 安定IDの発番, マテリアル: &マテリアル素材, 重みの書き換え方: テクスチャの書き換えの頻度) -> Self {
+    pub(super) fn 素材から取り込む(発番: &mut 安定IDの発番器, マテリアル: &マテリアル素材, 重みの書き換え方: テクスチャの書き換えの頻度) -> Self {
         let 役割別テクスチャ = std::array::from_fn(|添字| {
             let 役割 = 材質テクスチャ役割::全役割[添字];
             let 書き換え方 = if 役割 == 材質テクスチャ役割::地表の層の重み {

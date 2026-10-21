@@ -27,7 +27,7 @@ pub(super) fn try_文書を開く(ファイル: &絶対ファイルパス) -> Re
     let バイト列 = ファイル.try_読む().map_err(|誤り| アセットのコンパイルError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
     let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(|誤り| アセットのコンパイルError::解析失敗(誤り.to_string()))?;
 
-    let 基準ディレクトリ = ファイル.入っているディレクトリ();
+    let 基準ディレクトリ = ファイル.親のディレクトリ();
     let (バッファ一覧, バッファ参照パス一覧) = try_バッファ一覧を解決する(&document, &基準ディレクトリ, blob)?;
 
     let mut 参照ファイル一覧 = vec![ファイル.外部の道具へ渡すパス().to_path_buf()];

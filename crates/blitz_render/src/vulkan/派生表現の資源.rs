@@ -53,11 +53,11 @@ pub(in crate::vulkan) struct 派生表現の資源 {
 }
 
 impl 派生表現の資源 {
-    pub(in crate::vulkan) fn 拡散照度画像(&self) -> &派生の立方体画像 {
+    pub(in crate::vulkan) fn 拡散照度の画像(&self) -> &派生の立方体画像 {
         &self.画像.拡散照度
     }
 
-    pub(in crate::vulkan) fn 鏡面畳込み画像(&self) -> &派生の立方体画像 {
+    pub(in crate::vulkan) fn 鏡面畳込みの画像(&self) -> &派生の立方体画像 {
         &self.画像.鏡面畳込み
     }
 

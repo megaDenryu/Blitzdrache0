@@ -56,7 +56,7 @@ impl 検証カウンタ {
     }
 
     /// 現在までの合計件数を読む。
-    pub fn 件数を読む(&self) -> u64 {
+    pub fn 指摘件数(&self) -> u64 {
         self.件数.load(Ordering::SeqCst)
     }
 }

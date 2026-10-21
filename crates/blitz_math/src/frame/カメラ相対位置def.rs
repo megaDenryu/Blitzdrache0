@@ -29,12 +29,12 @@ impl カメラ相対位置 {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 座標変換Error {
+pub enum 大域ワールド位置の変換Error {
     非有限値,
     単精度範囲外,
 }
 
-impl fmt::Display for 座標変換Error {
+impl fmt::Display for 大域ワールド位置の変換Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限値 => write!(formatter, "大域ワールド位置の差分が有限値でない"),
@@ -43,4 +43,4 @@ impl fmt::Display for 座標変換Error {
     }
 }
 
-impl std::error::Error for 座標変換Error {}
+impl std::error::Error for 大域ワールド位置の変換Error {}

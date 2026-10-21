@@ -35,12 +35,12 @@ pub(in crate::contact) fn try_接触法線をワールドへ写す(法線: 方�
 
 impl 符号付き貫通量 {
     pub(in crate::contact) fn try_from倍精度の符号付き貫通量(貫通: 符号付き貫通量メートル) -> Result<Self, 接触拘束の生成Error> {
-        let 長さ = try_to単精度の無次元量(貫通.値()).map_err(接触拘束の生成Error::符号付き貫通量を狭められない)?;
+        let 長さ = try_to単精度の無次元量(貫通.値()).map_err(接触拘束の生成Error::符号付き貫通量が単精度に収まらない)?;
         Ok(Self::検査済みの長さから組む(メートル::new(長さ)))
     }
 }
 
 fn try_メートルへ狭める(値: f64) -> Result<メートル, 接触拘束の生成Error> {
-    let 狭めた = try_to単精度の無次元量(値).map_err(接触拘束の生成Error::接触点の位置を狭められない)?;
+    let 狭めた = try_to単精度の無次元量(値).map_err(接触拘束の生成Error::接触点の位置が単精度に収まらない)?;
     Ok(メートル::new(狭めた))
 }

@@ -57,7 +57,7 @@ pub(crate) fn calc読込バイト数(名前: &str) -> u64 {
 pub(crate) fn 常駐まで進める(調停: &mut ストリーミング調停, カタログ: &カタログ, x: f64, 件数: usize) -> Vec<チャンク座標> {
     let 座標一覧 = 準備完了を待つ(調停, カタログ, x, 件数);
     for 座標 in &座標一覧 {
-        let Ok(Some(_シーン)) = 調停.try_gpu転送のためにシーンデータを取り出す(*座標) else {
+        let Ok(Some(_シーン)) = 調停.try_take_gpu転送するシーンデータ(*座標) else {
             panic!("準備済みチャンクのシーンデータを取り出せなかった");
         };
         if let Err(誤り) = 調停.try_gpu転送の完了を報告する(*座標) {

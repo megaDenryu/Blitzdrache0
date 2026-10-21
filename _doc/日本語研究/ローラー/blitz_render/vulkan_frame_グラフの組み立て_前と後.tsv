@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+10	コメント	ポストプロセスの登録済みハンドル一式	ポストプロセスの登録済みハンドルの組		crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/後処理の構成.rs:11	大佐が名を付けた
+28	コメント	方式が積むと言ったときだけ	方式で積むよう指定されているときだけ		crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/depth_prepass_stage.rs:1	対案0
+29	コメント	返す代わりに	戻り値は無く		crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/depth_prepass_stage.rs:1	大佐が名を付けた
+30	コメント	誰も標本しない	どのパスも標本しない		crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/点光源の影の工程.rs:5	対案0

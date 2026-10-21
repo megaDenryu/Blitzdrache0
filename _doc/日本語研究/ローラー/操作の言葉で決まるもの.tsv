@@ -1,0 +1,1497 @@
+型	場所	今の名前	Gemini の対案
+名詞	crates/blitz_math/src/frame.rs:82	軸から求める回転	軸から計算する回転 / 軸による回転
+名詞	crates/blitz_math/src/statistics/全順序で比べられる値def.rs:15	全順序で比べる	全順序の大小を判定する / 大小を判定する
+from	crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:18	from値一覧を並べ替え	from並べ替えスライス / from可変スライス
+try_to	crates/blitz_math/src/units/kilogram.rs:18	try_逆質量	try_to逆キログラム
+from	crates/blitz_math/src/units/radian.rs:33	度から	from度
+try_to	crates/blitz_math/src/units/キログラム平方メートルdef.rs:28	try_逆慣性	try_to逆キログラム平方メートル
+from	crates/blitz_math/src/units/ラジアン毎秒def.rs:36	度毎秒から	from度毎秒
+zero	crates/blitz_math/src/units/符号付き逆キログラムdef.rs:21	零	zero
+check	crates/blitz_math/src/units/質量の生成errordef.rs:26	try_質量の量として検査する	check質量値 / check質量
+zero	crates/blitz_math/src/units/逆キログラムdef.rs:20	零	zero
+zero	crates/blitz_math/src/units/逆キログラム平方メートルdef.rs:20	零	zero
+from	crates/blitz_math/src/units/逆メートルdef.rs:34	長さの逆数	fromメートルの逆数 / from長さの逆数
+zero	crates/blitz_math/src/frame/displacement.rs:37	零	zero
+calc	crates/blitz_math/src/frame/force.rs:28	腕に掛かる力の回転力	calc回転力 / calcトルク
+calc	crates/blitz_math/src/frame/impulse.rs:18	腕に掛かる衝撃の回転衝撃	calc回転衝撃 / calc角力積
+to	crates/blitz_math/src/frame/transform.rs:47	逆変換する	to逆変換
+apply	crates/blitz_math/src/frame/transform.rs:61	適用する	apply位置 / apply_to位置
+to	crates/blitz_math/src/frame/two_tier_position_algebra.rs:33	倍精度で評価した位置	to大域ワールド位置
+calc	crates/blitz_math/src/frame/two_tier_position_algebra.rs:44	向きへ射影した粗い位置の表現の刻み幅	calc射影刻み幅 / calc向き射影の刻み幅
+try_to	crates/blitz_math/src/frame/velocity.rs:23	try_単位方向	try_to単位方向 / try_to方向
+from	crates/blitz_math/src/frame/ベクトル量.rs:17	成分から生成する	from成分 / new
+from	crates/blitz_math/src/frame/ベクトル量.rs:22	方向へ生成する	from方向と大きさ
+zero	crates/blitz_math/src/frame/ベクトル量.rs:26	零	zero
+to	crates/blitz_math/src/frame/回転の力学.rs:46	微小回転として回転ベクトルへ	to回転ベクトル_微小回転 / to回転ベクトル_微小回転近似
+to	crates/blitz_math/src/frame/回転の力学.rs:52	対数写像で回転ベクトルへ	to回転ベクトル_対数写像 / to回転ベクトル
+calc	crates/blitz_math/src/frame/回転の力学.rs:89	長さの1からのずれ	calc単位長からのずれ / 単位長からのずれ
+with	crates/blitz_math/src/frame/変位の代数.rs:49	長さを付け替える	with長さ / 長さを変更する
+from	crates/blitz_math/src/frame/変換の生成.rs:15	注視	from注視 / from視点と注視点
+calc	crates/blitz_math/src/frame/平行投影の量def.rs:91	奥行きを復元する	calc奥行き / to奥行き
+calc	crates/blitz_math/src/frame/平行投影の量def.rs:98	深度へ写す	calc深度 / to深度
+calc	crates/blitz_math/src/frame/慣性テンソルdef.rs:31	角速度を角運動量へ写す	calc角運動量 / to角運動量
+zero	crates/blitz_math/src/frame/画素内ずらしdef.rs:22	ずらさない	zero
+calc	crates/blitz_math/src/frame/角の勾配def.rs:34	逆質量で重み付けた2乗の大きさ	calc有効逆慣性の寄与 / calc重み付け2乗の大きさ
+calc	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:40	回転衝撃を角速度へ写す	calc角速度 / to角速度
+calc	crates/blitz_math/src/frame/逆慣性テンソルdef.rs:63	腕と向きの一般化逆質量の回転の寄与の上界	calc一般化逆質量の回転寄与上界
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:38	積まなかった点を記す	set積まなかった点の残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:43	積んだ接線の行を記す	set積んだ接線の行の残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:48	捨てた成分を戻した残差を記す	set捨てた成分を戻した残差
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:53	相補条件の判定を記す	set相補条件を満たすか
+set	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:58	円錐の判定を記す	set円錐の内側か
+with	crates/blitz_sim/src/contact/normal_tangential_system/acceptance/material.rs:63	円錐の判定を記して判定する	with円錐の内側かで判定する / 円錐結果を含めて判定する
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system_fixture.rs:1	system_fixture	連立方程式test準備 / 接触点集合の連立方程式test準備
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:1	tolerance_scale_entry	許容差の倍率の入口 / 許容差の適用規則の入口
+set	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:29	接線の行を積まなかった点を記す	set接線の行を積まなかった点 / set積まなかった点の残差
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:70	法線の一行を読む	法線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:74	接線の一行を読む	接線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/system/行の許容.rs:40	積まなかった点の残差を読む	積まなかった点の残差
+from	crates/blitz_sim/src/contact/normal_tangential_system/system.rs:47	empty点の数	from点の数
+from	crates/blitz_sim/src/contact/normal_tangential_system/system/tolerance_scale_entry.rs:21	empty点の数とテスト用の許容差の適用規則	from点の数とテスト用の許容差の適用規則
+empty	crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:21	空	empty
+set	crates/blitz_sim/src/contact/normal_tangential_system/solution.rs:29	一点の解を書き込む	set一点の解
+from	crates/blitz_sim/src/contact/normal_tangential_system/candidate.rs:34	解と質と受理の材料と有効集合から組む	from解と質と受理の材料と有効集合 / from材料
+from	crates/blitz_sim/src/contact/normal_tangential_system/抜き出した行の並びdef.rs:31	有効集合から組む	from有効集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/解いた行の残差と補正の大きさdef.rs:19	三つの量から組む	from残差と補正のノルムと許容差内か / from三つの量
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs:31	定まった解を取り出す	定まった解
+apply	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_tolerance_scale.rs:22	テスト用の許容差の適用規則を反映する	applyテスト用の許容差の適用規則 / apply適用規則
+with	crates/blitz_sim/src/contact/normal_tangential_system/許容差の適用/variants.rs:12	受理の倍率を差し替える	with受理の倍率
+calc	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:22	解いた行の残差と補正の大きさを測る	calc解いた行の残差と補正の大きさ
+calc	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_residual.rs:40	混合連立方程式の受理の材料を測る	calc混合連立方程式の受理の材料
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/平行移動tests.rs:35	誤差一覧	誤差List / 誤差list
+calc	crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:33	第1の参加者への補正の合計	calc第1の参加者への補正の合計
+calc	crates/blitz_sim/src/contact/normal_tangential_system/参加者への補正.rs:38	第2の参加者への補正の合計	calc第2の参加者への補正の合計
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/reduced_system_point_mapping.rs:1	reduced_system_point_mapping	抜き出した連立方程式の点への写像 / 抜き出した連立方程式の点への復元
+calc	crates/blitz_sim/src/contact/normal_tangential_system/部分集合の探索.rs:28	相補条件を満たす有効集合で同時に解く	calc相補条件を満たす有効集合の同時解 / find相補条件を満たす有効集合
+名詞	crates/blitz_sim/src/contact.rs:10	batch_builder	バッチの組み立て / 接触拘束のバッチの組み立て
+名詞	crates/blitz_sim/src/contact.rs:12	batch_builder_push	バッチへ積む工程 / バッチへの追加
+名詞	crates/blitz_sim/src/contact.rs:14	contact_batches	接触拘束の二つのバッチdef / 接触バッチ
+名詞	crates/blitz_sim/src/contact.rs:20	normal_tangential_system	法線と接線の連立方程式
+名詞	crates/blitz_sim/src/contact.rs:29	symmetric_system	対称な連立方程式
+calc	crates/blitz_sim/src/contact.rs:109	接触島の一覧を構築する	calc接触島の一覧
+into	crates/blitz_sim/src/contact/batch_builder.rs:82	二つのバッチを組み立てる	into二つのバッチ / into接触拘束の二つのバッチ
+from	crates/blitz_sim/src/contact/contact_batches.rs:23	積み終えた一覧から組む	from積み終えた一覧
+mut	crates/blitz_sim/src/contact/contact_batches.rs:65	剛体どうしの接触拘束を反復のために借りる	剛体どうしの接触拘束mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:70	剛体と静的世界の接触拘束を反復のために借りる	剛体と静的世界の接触拘束mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:86	剛体どうしの接触点集合を反復のために借りる	剛体どうしの接触点集合mut
+mut	crates/blitz_sim/src/contact/contact_batches.rs:93	剛体と静的世界の接触点集合を反復のために借りる	剛体と静的世界の接触点集合mut
+名詞	crates/blitz_sim/src/contact/normal_tangential_system.rs:38	system_fixture	system_test準備 / 連立方程式test準備
+名詞	crates/blitz_sim/src/contact/scene.rs:8	slope_tolerance_scale_tests	坂の許容差倍率tests / 坂の許容差の倍率tests
+名詞	crates/blitz_sim/src/contact/scene.rs:10	substep_sliding_fallback	細分の滑走の代替 / 細分の滑走の退避
+to	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:62	to同時解法の一行	to非貫通の接触点集合の一行
+apply	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:73	同時解法の乗数の増分を取り込む	apply同時解法の乗数の増分
+apply	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def.rs:85	法線と接線の連立方程式の法線の乗数の増分を取り込む	apply法線と接線の連立方程式の法線の乗数の増分
+to	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:71	to同時解法の一行	to非貫通の接触点集合の一行
+apply	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:82	同時解法の乗数の増分を取り込む	apply同時解法の乗数の増分
+apply	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def.rs:94	法線と接線の連立方程式の法線の乗数の増分を取り込む	apply法線と接線の連立方程式の法線の乗数の増分
+名詞	crates/blitz_sim/src/contact/反発係数def.rs:29	calc大きい方	max / 大きい方を選ぶ
+名詞	crates/blitz_sim/src/contact/形の最小の厚みdef.rs:24	薄い方を選ぶ	min / 薄い方
+with	crates/blitz_sim/src/contact/接触に参加する剛体def.rs:57	基準原点を付け替える	with基準原点
+名詞	crates/blitz_sim/src/contact/接触の射影の行.rs:6	participant	参加点 / 参加する点
+try_calc	crates/blitz_sim/src/contact/接触の閾値.rs:36	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+名詞	crates/blitz_sim/src/contact/接触点集合test準備.rs:1	接触生成の余白を求めることと、その余白で接触点集合の問い合わせを回すことである。	接触生成の余白を計算することと、その余白で接触点集合の問い合わせを回すことである。 / 接触生成の余白を導出することと、その余白で接触点集合の問い合わせを回すことである。
+from	crates/blitz_sim/src/contact/接触物性def.rs:23	検査済みの係数から組む	from検査済みの係数
+名詞	crates/blitz_sim/src/contact/接触生成の余白.rs:10	derivation	導出
+名詞	crates/blitz_sim/src/contact/接触生成の余白.rs:12	motion	運動
+from	crates/blitz_sim/src/contact/混合則def.rs:25	検査済みの表から組む	from検査済みの表
+try_	crates/blitz_sim/src/contact/混合則def.rs:41	try_表面物性を参照する	try_表面物性 / find表面物性
+try_	crates/blitz_sim/src/contact/混合則の組み立てdef.rs:53	try_組み立てる	try_into混合則
+from	crates/blitz_sim/src/contact/符号付き貫通量def.rs:15	検査済みの長さから組む	from検査済みの長さ
+from	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:50	剛体の粗い位置から選ぶ	from剛体の粗い位置 / from配置
+calc	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:93	相対の位置を世界の位置として読む	calc世界の位置 / to世界の位置
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:98	大域の原点として読む	to大域ワールド位置 / to大域の原点
+from	crates/blitz_sim/src/contact/表面物性def.rs:28	検査済みの係数から組む	from検査済みの係数
+名詞	crates/blitz_sim/src/contact/速度段階.rs:6	condition	条件
+名詞	crates/blitz_sim/src/contact/速度段階.rs:8	participant	参加点
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:12	anchor	錨
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:14	projection	射影
+名詞	crates/blitz_sim/src/contact/静止摩擦.rs:25	接触点集合の仮の乗数の集まり	接触点集合の仮の乗数と集計 / 接触点集合の仮の乗数情報
+名詞	crates/blitz_sim/src/contact/非貫通.rs:6	coefficients	係数
+名詞	crates/blitz_sim/src/contact/非貫通.rs:8	projection	射影
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:27	点の数から空で始める	from点の数 / empty点の数
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:35	法線の一行を積む	set法線の1行 / set法線の一行
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:39	接線の一行を積む	set接線の1行 / set接線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:47	法線の一行を読む	法線の1行 / 法線の一行
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/manifold_system.rs:51	接線の一行を読む	接線の1行 / 接線の一行
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:25	単精度の姿勢から広げる	from単精度の姿勢 / from姿勢
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:30	単精度の四元数から広げる	from単精度の四元数 / fromクォータニオン
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/orientation.rs:41	xyzw配列から組む	from_xyzw配列 / from_xyzw
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/participant.rs:25	単精度の配置と質量特性から広げる	from単精度の配置と質量特性 / from配置と質量特性
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/placement.rs:22	単精度の配置から広げる	from単精度の配置 / from配置
+new	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/placement.rs:30	from原点に置いた恒等の姿勢	new恒等 / 恒等
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:42	固有分解する	calc固有分解 / to固有分解
+to	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:52	もとの点へ戻す	to同時解 / to接触点集合の同時解
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/reduced_system.rs:78	行ごとの勾配を読む	calc行ごとの勾配 / 行ごとの勾配
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/residual.rs:36	解いた行の残差と補正の大きさを測る	calc解いた行の残差と補正の大きさ / calc残差と補正の大きさ
+empty	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:19	空	empty
+set	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/solution.rs:27	一点の解を書き込む	set1点の解 / set一点の解
+zero	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:26	零	zero
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:32	二段の位置から広げる	from二段の位置
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:37	単精度の変位から広げる	from単精度の変位 / from変位
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/vector.rs:41	単精度の方向から広げる	from単精度の方向 / from方向
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:22	質量特性と姿勢から組む	from質量特性と姿勢
+zero	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:36	零	zero
+apply	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度のワールドの逆慣性def.rs:44	ベクトルへ作用させる	applyベクトル / calc作用
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の円錐の判定def.rs:24	参照の解と単精度の接触点集合から集計する	from参照の解と単精度の接触点集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照の解def.rs:34	単精度の接触点集合から求める	from単精度の接触点集合 / calc単精度の接触点集合から
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の参照計算test準備.rs:56	許容差を変えずに残して倍精度で解く	calc倍精度の参照の解_許容差維持 / calc許容差維持の倍精度解
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/倍精度の抜き出した行の並びdef.rs:69	有効集合から組む	from有効集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/単精度からの橋渡し.rs:25	単精度の接触点集合から広げる	from単精度の接触点集合
+from	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/単精度の法線の行から広げた量def.rs:29	単精度の行から広げる	from単精度の行
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/擬似逆行列.rs:35	擬似逆行列で解く	calc擬似逆行列の解 / calc解
+名詞	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:37	先に選ぶ方を採る	優先する候補 / より良い候補
+calc	crates/blitz_sim/src/contact/normal_tangential_system/倍精度の参照計算/部分集合の探索.rs:54	相補条件を満たす有効集合で同時に解く	calc相補条件を満たす同時解 / calc相補条件を満たす有効集合の解
+from	crates/blitz_sim/src/contact/history/correspondence.rs:39	併走が組む	from対応付け一覧と終了数 / from併走結果
+try_	crates/blitz_sim/src/contact/history/接触の履歴def.rs:60	try_細分の終わりの記録で置き換える	try_set細分の終わりの項目 / try_細分の終わりの項目で更新する
+名詞	crates/blitz_sim/src/contact/scene/substep_sliding_fallback.rs:19	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走へ移行する / 粘着候補を捨てて滑走状態にする
+from	crates/blitz_sim/src/contact/scene/一回の反復の結果def.rs:21	from解けなかった集合を含まない	from全集合求解成功 / from予測
+from	crates/blitz_sim/src/contact/scene/一回の反復の結果def.rs:30	from粘着の候補が解けなかった	from粘着候補求解失敗 / from粘着候補失敗
+as	crates/blitz_sim/src/contact/scene/坂の幾何.rs:58	世界から世界への回転として読む	as世界から世界への回転 / toワールド間回転
+名詞	crates/blitz_sim/src/contact/scene/坂の箱の保持と滑走def.rs:28	保持と滑走を分類する	保持か滑走かを判定する / 保持と滑走を判定する
+from	crates/blitz_sim/src/contact/scene/細分の粘着の行.rs:57	積んだ行の向きと乗数の増分から決める	from行の向きと乗数の増分 / calc仮の接線の乗数
+from	crates/blitz_sim/src/contact/scene/細分の静止摩擦の逐次射影.rs:37	射影の結果と解の状態から決める	from射影結果と解の状態
+find	crates/blitz_sim/src/contact/scene/許容差の境界の走査def.rs:45	下端から連続して保持する最後の正接	find保持限界の正接 / find連続保持する最大の正接
+empty	crates/blitz_sim/src/contact/island/island_range.rs:20	空	empty / Default::default
+名詞	crates/blitz_sim/src/contact/island/island_union_find.rs:59	島マップ	島ごとの動的剛体Map / 代表元ごとの剛体Map
+empty	crates/blitz_sim/src/contact/pipeline/刻みの初めに取り出した作用def.rs:17	空	empty / Default::default
+名詞	crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復.rs:74	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走中として解く / 粘着の候補を捨てて滑走へ移行する
+名詞	crates/blitz_sim/src/contact/pipeline/接触の工程errordef.rs:16	剛体エラー	剛体の操作Error
+名詞	crates/blitz_sim/src/contact/pipeline/接触の工程errordef.rs:43	クォータニオンエラー	クォータニオンの生成Error
+try_	crates/blitz_sim/src/contact/pipeline/物理刻みの工程.rs:24	一刻み進めて細分ごとのバッチを返す	try_一刻み進めて細分ごとのバッチを返す
+try_	crates/blitz_sim/src/contact/pipeline/物理刻みの工程.rs:37	休止を判定せずに一刻み進める	try_休止を判定せずに一刻み進める
+名詞	crates/blitz_sim/src/contact/pipeline/解法の計器.rs:11	production	本番
+名詞	crates/blitz_sim/src/contact/pipeline/静的世界の位置反復.rs:65	set粘着の候補を捨てた滑走中	粘着候補を破棄して滑走中として解く / 粘着の候補を捨てて滑走へ移行する
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:93	相対の位置を世界の位置として読む	to世界の位置 / toワールド位置
+to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:98	大域の原点として読む	to大域の原点 / to大域ワールド位置
+from	crates/blitz_sim/src/contact/静止摩擦/接触点の仮の接線の乗数def.rs:32	射影の結果と解の状態から決める	from射影の結果と解の状態
+from	crates/blitz_sim/src/contact/静止摩擦/接触点の仮の接線の乗数def.rs:45	積んだ行の向きと乗数の増分から決める	from積んだ行の向きと乗数の増分
+from	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:50	剛体の粗い位置から選ぶ	from剛体の粗い位置 / from配置の粗い位置
+from	crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:19	二つの長さから組む	from二つの長さ / from余白と優位幅
+from	crates/blitz_sim/src/contact/非貫通/接触点集合の法線の同時解def.rs:29	接触点集合を同時に解く	from行の一覧 / from接触点集合の行
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:46	錨を置き直した状態	with錨を置き直した / with置き直した錨
+with	crates/blitz_sim/src/contact/静止摩擦/接触点集合の円錐.rs:30	一点の仮の乗数を足した集計	with一点の仮の乗数 / apply一点の仮の乗数
+from	crates/blitz_sim/src/contact/非貫通/法線の有効集合def.rs:22	貫通と乗数から始める	from貫通と乗数 / from行の一覧
+from	crates/blitz_sim/src/contact/非貫通/接触点集合の法線の有効逆質量行列def/reduced_system.rs:24	有効な行だけを抜き出す	from有効集合 / from有効な行
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:62	仮の乗数を確定した状態	with確定した仮の乗数 / with確定した乗数
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:70	接線の乗数を零へ解放した状態	with接線の乗数を零へ解放 / with零へ解放した乗数
+with	crates/blitz_sim/src/contact/静止摩擦/静止摩擦の一細分の解の状態def.rs:78	接触点集合が滑走中になった状態	with滑走中 / with接触点集合が滑走中
+with	crates/blitz_sim/src/contact/非貫通/非貫通の一細分の解の状態def.rs:66	乗数の増分を足した状態	with乗数の増分 / apply乗数の増分
+to	crates/blitz_sim/src/contact/非貫通/非貫通の接触点集合の一行def.rs:109	乗数の増分を足した解の状態	to更新後の解の状態 / calc乗数の増分を足した解の状態
+try_calc	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:70	try_剛体の相対の直方体を組む	try_calc剛体の相対の直方体 / try_to剛体の相対の直方体
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def.rs:77	try_静的な直方体を相対の形へ写す	try_to相対の直方体 / try_to相対の形
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:19	try_接触点を基準原点からの変位へ写す	try_to基準原点からの変位 / try_接触点を基準原点からの変位へ変換する
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:32	try_接触法線をワールドへ写す	try_toワールドの接触法線 / try_toワールド接触法線
+try_to	crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/共有の座標系.rs:43	try_メートルへ狭める	try_toメートル / try_to単精度のメートル
+to	crates/blitz_sim/src/contact/接触生成の余白/接触点集合の生成が読む長さdef.rs:27	直方体どうしの問い合わせを組む	to直方体どうしの問い合わせ / to直方体どうしの接触点集合の問い合わせ
+apply	crates/blitz_sim/src/contact/速度段階/participant.rs:57	衝撃を受けた参加点	apply衝撃 / with衝撃
+from	crates/blitz_sim/src/contact/symmetric_system/factorization.rs:22	分解する	from対称行列 / from行列
+from	crates/blitz_sim/src/contact/symmetric_system/対称な連立方程式の固有分解def.rs:24	分解する	from対称行列 / from行列
+new	crates/blitz_sim/src/contact/symmetric_system/擬似逆行列で解いた増分と捨てた右辺def.rs:20	二つの並びから組む	new / from増分と捨てた右辺 / from増分と右辺残差
+calc	crates/blitz_sim/src/contact/接触の射影の行/participant.rs:59	二つの点の一般化逆質量の交差の寄与	calc相手の点との交差の一般化逆質量 / calc交差の一般化逆質量
+to	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/速度段階.rs:25	速度段階の条件を組む	to速度段階の条件 / to速度段階の接触点の条件
+calc	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:107	第2の剛体から見た錨の点	calc第2剛体から見た錨の点 / calc第2剛体の局所錨点
+to	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/速度段階.rs:25	速度段階の条件を組む	to速度段階の条件 / to速度段階の接触点の条件
+with	crates/blitz_sim/src/拘束グラフ/coloring.rs:39	拘束を並べ替えた	with拘束一覧 / with並べ替えた拘束
+to	crates/blitz_sim/src/拘束グラフ/irregular/neighbors.rs:51	添字へ	to点添字 / into点添字
+step	crates/blitz_sim/src/拘束グラフ/reference/step.rs:10	一刻み進める	step / step参照計算 / step物理刻み
+set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:84	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする
+set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:92	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する
+set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:70	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする
+set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:95	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する
+zero	crates/blitz_sim/src/剛体のxpbd/rotational_compliance.rs:26	硬い	zero / 硬い拘束
+try_calc	crates/blitz_sim/src/剛体のxpbd/rotational_compliance.rs:31	try_刻み依存量	try_calc刻み依存量
+from	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:17	配置から保存する	from配置
+to	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:34	保存した配置	to配置
+calc	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:40	確定した配置から速度を再構成する	calc再構成した運動状態 / calc速度の再構成
+check	crates/blitz_sim/src/剛体のxpbd/回転のラグランジュ乗数def.rs:28	check有限であること	check有限 / check有限値
+名詞	crates/blitz_sim/src/剛体のxpbd.rs:34	回転のラグランジュ乗数の生成errordef	回転のラグランジュ乗数の生成error / 回転のラグランジュ乗数の生成def
+zero	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:39	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:40	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/target_batch.rs:39	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/point_distance_batch.rs:41	set乗数を零	zero乗数一覧 / 乗数を零化する
+apply	crates/blitz_sim/src/剛体のxpbd/reference/細分の中の剛体def.rs:37	補正を適用した剛体	apply補正
+try_	crates/blitz_sim/src/剛体のxpbd/reference/step.rs:14	try_一刻み進める	try_step基本刻み
+try_	crates/blitz_sim/src/剛体のxpbd/reference/step.rs:34	try_一細分進める	try_step細分
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:25	try_剛体前状態をバイト列から読む	try_parse剛体の前の状態のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:26	try_剛体実行状態をバイト列から読む	try_parse剛体の実行状態のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:27	try_剛体質量特性をバイト列から読む	try_parse剛体の質量特性のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:28	try_剛体運動状態をバイト列から読む	try_parse剛体の運動状態のバイト列
+名詞	crates/blitz_sim/src/gpuレイアウト/rigid/error.rs:8	剛体レイアウトの読み取りError	剛体のレイアウトのparseError / 剛体のバイト列のparseError
+from	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:35	運動種別から	from運動種別
+名詞	crates/blitz_sim/src/gpuレイアウト/xpbd.rs:49	toラグランジュ乗数の初期バイト列	ラグランジュ乗数の初期値のバイト列
+try_	crates/blitz_sim/src/剛体の状態と作用/body.rs:64	try_蓄積器を借りる	try_蓄積器mut
+empty	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:21	空	empty
+try_	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:41	try_書き換える	try_剛体mut
+mut	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:59	剛体一覧を可変で参照する	剛体一覧mut
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:52	世界位置を重心局所へ写す	to重心局所変位 / to重心局所座標
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:57	二段の世界位置を重心局所へ写す	to二段の世界位置からの重心局所変位 / to重心局所変位_二段
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:68	並進で動かす	apply並進
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:77	微小回転で回す	apply微小回転
+empty	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:37	空	empty
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:41	set動的	予約する動的 / 積む動的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:45	set運動学的	予約する運動学的 / 積む運動学的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:49	set静的	予約する静的 / 積む静的
+try_	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:58	try_反映する	try_apply / try_apply予約
+empty	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:19	空	empty
+into	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:57	取り出す	into_刻みの入力と衝撃 / into_入力と衝撃
+zero	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:22	無し	zero / empty
+apply	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:49	運動状態へ適用する	apply運動状態 / apply
+to	crates/blitz_sim/src/剛体の状態と作用/剛体の識別子def.rs:19	配列添字	to配列添字 / as配列添字
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:14	try_一様な箱	try_from一様な箱
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:27	try_一様な球	try_from一様な球
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:33	try_一様なカプセル	try_from一様なカプセル
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:25	動的で始める	from動的 / 動的
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:34	運動学的で始める	from運動学的 / 運動学的
+try_calc	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度.rs:26	try_次の配置へ移る速度	try_calc次の配置への速度 / try_calc運動学的速度
+zero	crates/blitz_sim/src/剛体の状態と作用/静穏が続いた細分の本数def.rs:12	零	zero
+try_calc	crates/blitz_sim/src/contact.rs:115	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+try_	crates/blitz_sim/src/contact.rs:127	try_剛体どうしの候補対を絞り込む	try_find剛体どうしの候補対 / try_絞り込む剛体どうしの候補対
+名詞	crates/blitz_sim/src/拘束グラフ.rs:61	目標拘束の有効	目標拘束の有効Kind / 目標拘束の有効状態 / 目標拘束の有効無効Kind
+名詞	crates/blitz_sim/src/lib.rs:45	剛体の拘束の一覧	剛体の拘束List
+try_	crates/blitz_sim/src/剛体の状態と作用/body.rs:64	try_蓄積器を借りる	try_蓄積器mut
+empty	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:21	空	empty
+try_	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:41	try_書き換える	try_剛体mut
+mut	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:59	剛体一覧を可変で参照する	剛体一覧mut
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:52	世界位置を重心局所へ写す	to重心局所変位 / to重心局所座標
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:57	二段の世界位置を重心局所へ写す	to二段の世界位置からの重心局所変位 / to重心局所変位_二段
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:68	並進で動かす	apply並進
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:77	微小回転で回す	apply微小回転
+empty	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:37	空	empty
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:41	set動的	予約する動的 / 積む動的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:45	set運動学的	予約する運動学的 / 積む運動学的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:49	set静的	予約する静的 / 積む静的
+try_	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:58	try_反映する	try_apply / try_apply予約
+empty	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:19	空	empty
+into	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:57	取り出す	into_刻みの入力と衝撃 / into_入力と衝撃
+zero	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:22	無し	zero / empty
+apply	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:49	運動状態へ適用する	apply運動状態 / apply
+to	crates/blitz_sim/src/剛体の状態と作用/剛体の識別子def.rs:19	配列添字	to配列添字 / as配列添字
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:14	try_一様な箱	try_from一様な箱
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:27	try_一様な球	try_from一様な球
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:33	try_一様なカプセル	try_from一様なカプセル
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:25	動的で始める	from動的 / 動的
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:34	運動学的で始める	from運動学的 / 運動学的
+try_calc	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度.rs:26	try_次の配置へ移る速度	try_calc次の配置への速度 / try_calc運動学的速度
+zero	crates/blitz_sim/src/剛体の状態と作用/静穏が続いた細分の本数def.rs:12	零	zero
+try_calc	crates/blitz_sim/src/contact.rs:115	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+try_	crates/blitz_sim/src/contact.rs:127	try_剛体どうしの候補対を絞り込む	try_find剛体どうしの候補対 / try_絞り込む剛体どうしの候補対
+名詞	crates/blitz_sim/src/拘束グラフ.rs:61	目標拘束の有効	目標拘束の有効Kind / 目標拘束の有効状態 / 目標拘束の有効無効Kind
+名詞	crates/blitz_sim/src/lib.rs:45	剛体の拘束の一覧	剛体の拘束List
+zero	crates/blitz_sim/src/xpbd/静止長def.rs:26	零	zero
+zero	crates/blitz_sim/src/xpbd/静止角def.rs:26	零	zero
+zero	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs:19	零	zero
+zero	crates/blitz_sim/src/xpbd/曲げのラグランジュ乗数def.rs:17	零	zero
+try_calc	crates/blitz_sim/src/xpbd/compliance.rs:33	try_刻み依存量	try_calc刻み依存量
+try_calc	crates/blitz_sim/src/xpbd/bending_compliance.rs:35	try_刻み依存量	try_calc刻み依存量
+to	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs:58	キログラムメートル	toキログラムメートル
+calc	crates/blitz_sim/src/xpbd/曲げの正典の射影.rs:39	拘束違反	calc拘束違反
+with	crates/blitz_sim/src/cloth/material.rs:40	曲げを差し替える	with曲げのコンプライアンス
+try_to	crates/blitz_sim/src/cloth/拘束グラフへの写像.rs:11	try_拘束グラフへ写す	try_to拘束グラフ
+try_to	crates/blitz_sim/src/cloth/曲げ拘束への写像.rs:12	try_曲げ拘束のバッチへ写す	try_to曲げ拘束のバッチ
+into	crates/blitz_sim/src/cloth/添字の変換.rs:5	usizeへ	into_usize / to_usize
+into	crates/blitz_sim/src/cloth/添字の変換.rs:12	u32へ	into_u32 / to_u32
+calc	crates/blitz_sim/src/cloth/reference.rs:98	曲げの違反の統計	calc曲げの違反の統計 / calc曲げ拘束の違反統計
+calc	crates/blitz_sim/src/cloth/reference.rs:103	拘束違反の二乗平均平方根	calc拘束違反の二乗平均平方根
+calc	crates/blitz_sim/src/cloth/reference.rs:108	拘束違反の平均	calc拘束違反の平均
+zero	crates/blitz_sim/src/xpbd/compliance.rs:27	硬い	硬い拘束
+zero	crates/blitz_sim/src/xpbd/bending_compliance.rs:29	硬い	硬い曲げ
+zero	crates/blitz_sim/src/xpbd/目標拘束の引数def.rs:23	硬い	硬い接続
+zero	crates/blitz_sim/src/cloth/material.rs:25	硬い	硬い物性
+set	crates/blitz_sim/src/cloth/reference/bending.rs:39	set乗数を零	乗数を零化する
+set	crates/blitz_sim/src/cloth/reference/target.rs:33	set乗数を零	乗数を零化する
+apply	crates/blitz_sim/src/cloth/reference/step.rs:62	床で止める	床の押し出しを当てる
+from	crates/blitz_collision/src/接触点集合/二つの線分の最近接の点def.rs:22	二本の線分から求める	from二本の線分
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:29	第1の形の上の位置を選ぶ	calc第1の形の位置 / 第1の形の位置
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:37	第2の形の上の位置を選ぶ	calc第2の形の位置 / 第2の形の位置
+zero	crates/blitz_collision/src/接触点集合/外積の軸へ切り替える優位幅メートルdef.rs:38	優位幅を持たない	zero
+zero	crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs:45	余白を持たない	zero
+empty	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:45	まだ何も無い状態から始める	empty / new
+into	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:73	覚えている軸を取り出す	into最小の貫通の軸 / into覚えている軸
+iter	crates/blitz_collision/src/接触点集合/manifold.rs:43	接触解法の候補点を順に並べる	iter接触解法の候補点
+calc	crates/blitz_collision/src/接触点集合/三角形の射影.rs:22	基準点から最も遠い頂点までの隔たりの上界のメートル	calc基準点から最も遠い頂点までの隔たりの上界メートル
+calc	crates/blitz_collision/src/接触点集合/直方体の射影.rs:24	半分の長さの総和のメートル	calc半分の長さの総和メートル
+from	crates/blitz_collision/src/接触点集合/clip_reference_feature.rs:25	参照面を囲む辺そのものの特徴を組む	from参照面を囲む辺
+to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:29	面から参照の枠を組む	to参照面の枠 / to参照の枠
+try_to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:46	try_面から入射の多角形を組む	try_to入射の多角形
+to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:26	参照の枠を組む	to参照面の枠
+try_to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:37	try_入射の多角形を組む	try_to入射の多角形
+try_calc	crates/blitz_collision/src/接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+try_calc	crates/blitz_collision/src/接触点集合/辺どうしの接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+from	crates/blitz_collision/src/接触点集合/二つの線分の最近接の点def.rs:22	二本の線分から求める	from二本の線分
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:29	第1の形の上の位置を選ぶ	calc第1の形の位置 / 第1の形の位置
+calc	crates/blitz_collision/src/接触点集合/参照にした側def.rs:37	第2の形の上の位置を選ぶ	calc第2の形の位置 / 第2の形の位置
+zero	crates/blitz_collision/src/接触点集合/外積の軸へ切り替える優位幅メートルdef.rs:38	優位幅を持たない	zero
+zero	crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs:45	余白を持たない	zero
+empty	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:45	まだ何も無い状態から始める	empty / new
+into	crates/blitz_collision/src/接触点集合/最小の貫通の軸def.rs:73	覚えている軸を取り出す	into最小の貫通の軸 / into覚えている軸
+iter	crates/blitz_collision/src/接触点集合/manifold.rs:43	接触解法の候補点を順に並べる	iter接触解法の候補点
+calc	crates/blitz_collision/src/接触点集合/三角形の射影.rs:22	基準点から最も遠い頂点までの隔たりの上界のメートル	calc基準点から最も遠い頂点までの隔たりの上界メートル
+calc	crates/blitz_collision/src/接触点集合/直方体の射影.rs:24	半分の長さの総和のメートル	calc半分の長さの総和メートル
+from	crates/blitz_collision/src/接触点集合/clip_reference_feature.rs:25	参照面を囲む辺そのものの特徴を組む	from参照面を囲む辺
+to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:29	面から参照の枠を組む	to参照面の枠 / to参照の枠
+try_to	crates/blitz_collision/src/接触点集合/box_clip_parts.rs:46	try_面から入射の多角形を組む	try_to入射の多角形
+to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:26	参照の枠を組む	to参照面の枠
+try_to	crates/blitz_collision/src/接触点集合/triangle_clip_parts.rs:37	try_入射の多角形を組む	try_to入射の多角形
+try_calc	crates/blitz_collision/src/接触点集合/直方体の辺と三角形の辺の接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+try_calc	crates/blitz_collision/src/接触点集合/辺どうしの接触点を組む工程def.rs:36	try_接触点を組む	try_calc接触解法の候補点 / try_calc接触点
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:23	高さの差を傾きへ直す	calc傾き
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:30	メートルを実数添字へ直す	calc実数添字
+calc	crates/blitz_collision/src/高さ場/升目の一辺def.rs:35	実数添字をメートルへ直す	calcメートル
+into	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:38	隣の升目から見た比にする	into隣の升目から見た比
+to	crates/blitz_collision/src/高さ場/升目に居る区間の端def.rs:88	隣の升目から見た端にする	to隣の升目から見た端
+from	crates/blitz_collision/src/高さ場/高さ場の中の変位def.rs:43	単位向きから読む	from地表の単位向き / from単位向き
+find	crates/blitz_collision/src/高さ場/升目の四隅の高さの供給元def.rs:20	升目の四隅の高さを参照する	find升目の四隅の高さ
+iter	crates/blitz_collision/src/高さ場/カプセルの掃引/candidate.rs:30	並べる	iter候補 / iter
+iter	crates/blitz_collision/src/高さ場/カプセルの掃引/covering.rs:50	升目を並べる	iter升目
+iter	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:49	走査の始まりに在りうる横断を並べる	iter走査開始の横断候補 / iter開始横断
+名詞	crates/blitz_collision/src/高さ場/カプセルの掃引/capsule.rs:74	軸の端点を並べる	軸の端点
+名詞	crates/blitz_collision/src/高さ場/カプセルの掃引/升目の地表の三角形def.rs:58	頂点の隅を並べる	頂点の隅
+try_calc	crates/blitz_collision/src/高さ場/升目の中の比def.rs:54	try_比を0以上1以下へ寄せる	try_calc比を0以上1以下に丸める / try_calc比のクランプ
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/candidate_dispatch.rs:15	候補の方程式を組む	calc候補の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の内側の求解.rs:22	辺と軸の内側の方程式を組む	calc辺と軸の内側の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の端の求解.rs:18	辺と軸の端の方程式を組む	calc辺と軸の端の方程式
+try_calc	crates/blitz_collision/src/高さ場/カプセルの掃引/辺と軸の端の求解.rs:50	try_辺に触れた最近接を組む	try_calc辺に触れた最近接
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:20	頂点と軸の端の方程式を組む	calc頂点と軸の端の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:30	頂点と軸の内側の方程式を組む	calc頂点と軸の内側の方程式
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/頂点の求解.rs:62	頂点に触れた最近接を組む	calc頂点に触れた最近接
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:20	面と軸の端の方程式を組む	calc面と軸の端の方程式
+from	crates/blitz_collision/src/高さ場/高さ場の線分の問い合わせdef.rs:83	供給元が答えられる最初の升目から走査を組む	from有効な最初の升目 / calc最初の走査
+calc	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:102	升目を出る端を組む	calc升目を出る端
+zero	crates/blitz_collision/src/高さ場/カプセルの掃引/升目の中の掃引の問い合わせ.rs:31	一歩も動けなかった	zero / from動けなかった割合 / new静止
+from	crates/blitz_collision/src/高さ場/高さ場の線分の問い合わせdef.rs:69	升目の横断の走査を始める	from線分 / calc走査開始
+step	crates/blitz_collision/src/高さ場/升目の横断の走査def.rs:76	次の升目へ進む	step次の升目 / step
+step	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:79	隣の升目へ移る	step隣の升目
+calc	crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:43	面に触れた単位法線	calc面に触れた単位法線
+calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:83	奥側の三角形の高さ	calc奥側の三角形の高さ
+calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:91	手前側の三角形の高さ	calc手前側の三角形の高さ
+名詞	crates/blitz_collision/src/shape/box_face_side.rs:17	並べる	すべての向き / 全要素
+名詞	crates/blitz_collision/src/shape/三角形の頂点の番号def.rs:21	並べる	すべての頂点番号 / すべての番号 / 全要素
+名詞	crates/blitz_collision/src/shape/直方体自身の座標軸def.rs:22	並べる	すべての座標軸 / すべての軸 / 全要素
+to	crates/blitz_collision/src/shape/外向きに丸めて狭める.rs:73	ビット列の下位16ビットを取り出す	ビット列の下位16ビット / to下位16ビット
+to	crates/blitz_collision/src/shape/外向きに丸めて狭める.rs:78	ビット列の下位32ビットを取り出す	ビット列の下位32ビット / to下位32ビット
+to	crates/blitz_collision/src/shape/大域の箱の成分.rs:17	大域の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+calc	crates/blitz_collision/src/shape/大域の箱の成分.rs:22	変位を動けた割合のぶんだけ進める移動を軸の順に並べる	calc進んだ変位の成分 / calc動いた変位の成分
+to	crates/blitz_collision/src/shape/大域の箱の成分.rs:27	局所の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+from	crates/blitz_collision/src/shape/大域の箱の成分.rs:34	軸の順の3成分から大域の位置を組む	from軸の順の3成分 / from3成分
+from	crates/blitz_collision/src/shape/大域の箱の覆い.rs:42	局所の箱を大域原点から写して求める	from局所の箱と大域原点 / from局所の箱
+to	crates/blitz_collision/src/shape/局所座標の軸平行の直方体def.rs:91	形の局所座標の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+zero	crates/blitz_collision/src/shape/形の局所座標の変位def.rs:37	零	zero
+to	crates/blitz_collision/src/shape/形を掃引するカプセルdef.rs:54	calc動きを取り去ったカプセル	カプセル / toカプセル / 静止カプセル
+名詞	crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs:30	線分と平面の関わりを判ずる	線分と平面の位置関係を判定する / 線分と平面の交差関係を判定する
+from	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/slab.rs:25	隔たりと速度から求める	from隔たりと速度と半分の長さ / from始点の隔たりと速度と半分の長さ
+from	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/線分が直方体の中に居る時刻の区間def.rs:25	軸ごとの区間を交差させて求める	from軸ごとの区間の交差 / try_from軸ごとの区間
+from	crates/blitz_collision/src/triangle/平面の中を走る線分.rs:55	線分の両端から求める	from線分の両端
+calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/sweep_dispatch.rs:16	候補の方程式を組む	calc候補の方程式
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体のカプセルの掃引の問い合わせdef.rs:74	try_接触を組む	try_calc接触 / try_calc接触情報
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体の線分の問い合わせdef.rs:68	try_当たりを組む	try_calc当たり / try_calc当たり結果
+from	crates/blitz_collision/src/triangle/線分の枠へ写した三角形def.rs:31	枠で写して組む	from枠と三角形
+from	crates/blitz_collision/src/triangle/線分の枠へ写した頂点def.rs:18	三つの座標から組む	from三つの座標 / from横と縦と媒介変数の座標
+try_to	crates/blitz_collision/src/triangle/三角形のカプセルの掃引の問い合わせdef.rs:82	try_面の単位法線を狭める	try_to単精度の面の単位法線 / try_calc単精度の面の単位法線
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/掃引の幾何.rs:31	try_時刻の軸の端の位置	try_calc時刻における軸の端の位置 / try_calc時刻の軸の端の位置
+to	crates/blitz_collision/src/triangle/線分に合わせた剪断の座標枠def.rs:51	頂点を写す	to枠へ写した頂点 / calc写した頂点
+new	crates/blitz_collision/src/動く形の空間索引/margin.rs:64	人型と家具の大きさに見合う既定の幅	new_人型と家具の大きさ用 / from人型と家具の大きさ
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:91	親を差し替えたノード	with親
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:95	境界と高さを差し替えたノード	with境界と高さ
+with	crates/blitz_collision/src/動く形の空間索引/node.rs:100	子を差し替えたノード	with子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree.rs:44	ノードを読む	ノード / ノードの参照
+名詞	crates/blitz_collision/src/動く形の空間索引/動く形の木のノード置き場def.rs:58	ノードを読む	ノード
+try_	crates/blitz_collision/src/動く形の空間索引/覆いに触れる葉の走査def.rs:38	try_次の葉の識別子を取り出す	try_take次の葉の識別子 / try_次の葉の識別子
+find	crates/blitz_collision/src/動く形の空間索引/tree/insertion.rs:21	挿す先の兄弟を選ぶ	find挿す先の兄弟 / calc挿す先の兄弟
+set	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:17	親の子を差し替える	set親の子 / setノードの子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:23	葉を外すときに繰り上げる兄弟をこれで求める。	葉を外すときに繰り上げる兄弟をこれで特定する。 / 葉を外すときに繰り上げる兄弟をこれで取得する。
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:24	calcもう一方の子	もう一方の子
+名詞	crates/blitz_collision/src/動く形の空間索引/tree/links.rs:30	内部の子を読む	内部の子
+from	crates/blitz_collision/src/三角形網/hierarchy.rs:24	検査済みの部品から組む	from検査済みの部品
+名詞	crates/blitz_collision/src/三角形網/hierarchy.rs:34	ノードを読む	ノード
+calc	crates/blitz_collision/src/三角形網/mesh.rs:55	三角形の幾何を読む	calc三角形の幾何 / 三角形の幾何
+calc	crates/blitz_collision/src/三角形網/mesh.rs:62	面の向きを備えた三角形を読む	calc面の向きを備えた三角形 / 面の向きを備えた三角形
+from	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:37	三角形ごとの境界から始める	from三角形ごとの境界
+try_	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:46	try_木を組み上げる	try_into境界の木 / try_into木
+名詞	crates/blitz_collision/src/三角形網/三角形網の階層の構築def.rs:52	三角形の境界を読む	三角形の境界
+from	crates/blitz_collision/src/三角形網/木の走査のスタックdef.rs:24	根だけを積んだ状態から始める	from根の位置 / from根
+set	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査def.rs:53	覆いを縮める	set覆い / set切り詰めた覆い
+try_	crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査def.rs:58	try_次の三角形の番号を取り出す	try_take次の三角形の番号 / try_次の三角形の番号
+calc	crates/blitz_collision/src/capsule/sweep_dispatch.rs:16	候補の方程式を組む	calc候補の方程式 / calc候補の2次方程式
+iter	crates/blitz_collision/src/capsule/静止したカプセルとの接触の特徴の候補def.rs:33	並べる	iter候補 / iter全候補
+try_calc	crates/blitz_collision/src/capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs:63	try_接触を組む	try_calc接触 / try_calc静止したカプセルへの接触
+名詞	crates/blitz_collision/src/continuous/error.rs:27	静止させたカプセルへの掃引が失敗した	静止カプセルへの掃引Error / 静止カプセルへの掃引失敗
+名詞	crates/blitz_collision/src/continuous/error.rs:30	静止させた直方体への掃引が失敗した	静止直方体への掃引Error / 静止直方体への掃引失敗
+try_calc	crates/blitz_collision/src/continuous/reduction.rs:61	try_静止させた側で得た点を接触の時刻の位置へ戻す	try_calc接触時刻の位置 / try_calc接触時の位置
+iter	crates/blitz_collision/src/solver/quadratic.rs:38	根を小さい順に並べる	iter昇順の根 / iter小さい順の根
+from	crates/blitz_collision/src/solver/ratio.rs:38	根を端へ寄せて受理する	from端へ寄せた根 / fromクランプ根
+名詞	crates/blitz_collision/src/solver/smallest.rs:35	覚えている候補を見る	最小候補 / 現在の最小候補
+into	crates/blitz_collision/src/solver/smallest.rs:39	覚えている候補を取り出す	into最小候補 / take最小候補
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:17	平面と球の隔たりから組む	from平面と球の隔たり
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:22	点と球の隔たりから組む	from点と球の隔たり
+from	crates/blitz_collision/src/solver/幾何からの2次方程式.rs:29	直線と球の隔たりから組む	from直線と球の隔たり
+名詞	crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs:30	線分と平面の関わりを判ずる	線分と平面の位置関係を判定する / 線分と平面の交差状態を判定する
+find	crates/blitz_engine/src/asset/catalog.rs:54	パスを参照する	findパス / find生成物
+find	crates/blitz_engine/src/asset/catalog.rs:58	項目を参照する	find項目
+iter	crates/blitz_engine/src/asset/catalog.rs:63	全項目を走査する	iter全項目 / iter項目
+as	crates/blitz_engine/src/asset/id.rs:21	文字列を返す	文字列 / as_str
+check	crates/blitz_engine/src/asset/アニメーションクリップdef.rs:46	check時刻が継続秒に収まること	check時刻の範囲 / check時刻の継続秒への収まり
+with	crates/blitz_engine/src/asset/シーンデータdef.rs:49	静的物理形状を添える	with静的物理形状
+take	crates/blitz_engine/src/asset/シーンデータdef.rs:56	静的物理形状を取り分ける	take静的物理形状 / intoシーンと静的物理形状
+with	crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30	with高さを下げた位置	with下げた高さ / with深さを引いた位置
+try_	crates/blitz_engine/src/asset/実行時カタログのファイルdef.rs:22	try_読み込む	try_readカタログ / try_read
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:31	try_読み込む	try_readシーン / try_read
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:35	try_内容を読み込む	try_read内容
+try_	crates/blitz_engine/src/asset/実行時シーンのファイルdef.rs:40	try_読み込んで読み込んだバイト数も返す	try_readシーンとバイト数 / try_read_withバイト数
+try_	crates/blitz_engine/src/asset/実行時形式のファイルdef.rs:33	try_バイト列を読む	try_readバイト列
+as	crates/blitz_engine/src/asset/描画対象の識別子.rs:14	番号を返す	番号 / as_u64
+as	crates/blitz_engine/src/asset/材質スロットの識別子.rs:16	番号を返す	番号 / as_u32
+find	crates/blitz_engine/src/asset/材質集合def.rs:54	材質を参照する	find材質 / findマテリアル
+to	crates/blitz_engine/src/asset/頂点の接線def.rs:47	境界用xyzw配列	to_xyzw配列 / to境界用xyzw配列
+try_	crates/blitz_engine/src/asset/実行時形式.rs:31	try_カタログを実行時形式へ格納する	try_カタログto実行時形式 / try_to実行時形式
+try_	crates/blitz_engine/src/asset/実行時形式.rs:33	try_実行時アセットを開く	try_parse実行時アセット
+into	crates/blitz_engine/src/asset/実行時形式/scene/v1.rs:39	into最新	intoシーンデータ / into最新版
+into	crates/blitz_engine/src/asset/実行時形式/scene/v1.rs:51	into最新	into描画対象データ
+into	crates/blitz_engine/src/asset/実行時形式/scene/v2.rs:63	into最新	into描画形状
+try_from	crates/blitz_engine/src/asset/実行時形式/scene/テクスチャ格納形式のタグ.rs:11	try_判別値から格納形式を読む	try_from判別値
+to	crates/blitz_engine/src/asset/実行時形式/scene/テクスチャ格納形式のタグ.rs:19	格納形式の判別値を返す	to判別値
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:40	アニメーション一覧を書く	try_アニメーション一覧を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:45	メッシュを書く	try_メッシュを書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:48	スキンを書く	try_スキンを書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:50	メッシュ列を書く	try_メッシュ列を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs:51	材質集合を書く	try_材質集合を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:39	アニメーション一覧を読む	try_アニメーション一覧を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:41	マテリアルを読む	try_マテリアルを読む / try_材質を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:43	旧版のメッシュを読む	try_旧版のメッシュを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:43	メッシュを読む	try_メッシュを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:44	スキンを読む	try_スキンを読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:46	メッシュ列を読む	try_メッシュ列を読む
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り.rs:47	材質集合を読む	try_材質集合を読む
+into	crates/blitz_engine/src/asset/実行時形式/scene/bytes/write.rs:11	完了する	into_vec / intoバイト列 / into内容
+名詞	crates/blitz_engine/src/asset/実行時形式/scene/v1/read.rs:24	識別子一覧	識別子Set / 既出識別子Set
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/material.rs:15	書く	try_マテリアルを書く / try_材質を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/mesh.rs:11	旧版を書く	try_旧版のメッシュを書く
+名詞	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/pbr_material_body.rs:1	pbr_material_body.rs	金属粗さPBRの本体.rs / 金属粗さ材質の本体.rs
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/texture.rs:18	版4までのテクスチャを書く	try_版4までのテクスチャを書く
+check	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/メッシュプリミティブの書き込み.rs:27	check旧版が表せるか	check旧版での表現可能性 / check旧版が表せる形式
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/材質の種別.rs:21	版5までの材質1件を書く	try_版5までの材質1件を書く
+try_	crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/静的物理形状の書き込み.rs:16	版6までの静的物理形状を書く	try_版6までの静的物理形状を書く
+名詞	crates/blitz_engine/src/streaming/退避優位計数def.rs:27	優位を進める	優位フレーム数を進めて発火すべきか / 計数を進めて閾値に達したか
+into	crates/blitz_engine/src/streaming/loader/result.rs:36	try_結果	into成果 / into結果
+try_calc	crates/blitz_engine/src/streaming/チャンク台帳def/eviction.rs:39	try_目標使用量	try_calc目標使用量
+try_	crates/blitz_engine/src/streaming/実行時チャンク目録のファイルdef.rs:17	try_読み込む	try_read目録 / try_readチャンク目録
+名詞	crates/blitz_engine/src/streaming/実行時チャンク目録の読み込みerrordef.rs:7	実行時チャンク目録の読み込みError	実行時チャンク目録のreadError
+try_	crates/blitz_engine/src/streaming/coordinator.rs:89	try_一フレーム進める	try_update進行 / try_update調停
+名詞	crates/blitz_engine/src/streaming/チャンク台帳def/update.rs:22	apply不要	解除待ちへ進める / 不要チャンクを解除する
+find	crates/blitz_engine/src/streaming/チャンク台帳def.rs:41	状態を参照する	状態 / find状態
+find	crates/blitz_engine/src/streaming/チャンク台帳def.rs:46	メモリ量を参照する	メモリ量 / findメモリ量
+find	crates/blitz_engine/src/streaming/チャンク目録def.rs:37	アセットを参照する	アセット / findアセット
+名詞	crates/blitz_engine/src/streaming/退避結果def.rs:22	退避後も超過	退避後も超過か
+calc	crates/blitz_engine/src/streaming/ストリーミングメモリ量def.rs:14	加算する	calc加算 / calc合計
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:38	ディスク読込を足す	withディスク読込
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:46	gpu転送を足す	with_gpu転送
+with	crates/blitz_engine/src/streaming/ストリーミング転送量def.rs:54	gpu解除を足す	with_gpu解除
+名詞	crates/blitz_engine/src/streaming/チャンク集合差分def.rs:28	解除要求を足す	解除要求を追加する / 解除要求を加算する
+try_	crates/blitz_engine/src/asset/実行時形式/header.rs:6	try_実行時アセットを格納する	try_write実行時アセット / try_実行時アセットをシリアライズする
+parse	crates/blitz_engine/src/asset/実行時形式/header.rs:36	u32を読む	parse_u32
+parse	crates/blitz_engine/src/asset/実行時形式/header.rs:40	u64を読む	parse_u64
+名詞	crates/blitz_engine/src/asset/実行時形式/error.rs:3	アセットの実行時形式の読み書きError	アセットの実行時形式Error / アセット実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/catalog.rs:19	try_カタログを実行時形式へ格納する	try_writeカタログ / try_カタログを実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/catalog.rs:24	try_実行時形式からカタログを読む	try_parseカタログ / try_parseカタログ実行時形式
+try_	crates/blitz_engine/src/asset/実行時形式/scene.rs:37	try_シーンを実行時形式へ格納する	try_writeシーン / try_シーンを実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/scene.rs:41	try_実行時形式からシーンを読む	try_parseシーン / try_parseシーン実行時形式
+try_from	crates/blitz_engine/src/asset/実行時形式/アセット形式版def.rs:41	try_番号から読む	try_from番号 / try_from_u32
+try_from	crates/blitz_engine/src/asset/実行時形式/実行時アセットの種別.rs:30	try_番号から読む	try_from番号 / try_from_u32
+名詞	crates/blitz_engine/src/asset/実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs:4	チャンク目録の実行時形式の読み書きError	チャンク目録の実行時形式Error / チャンク目録実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs:11	try_チャンク目録を実行時形式へ格納する	try_writeチャンク目録 / try_チャンク目録を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs:16	try_実行時形式からチャンク目録を読む	try_parseチャンク目録
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/read.rs:13	try_チャンク目録内容を読む	try_parseチャンク目録内容
+try_	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:7	try_チャンク目録内容を書く	try_writeチャンク目録内容
+to	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:13	番号を返す	番号 / to_u64
+as	crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2/write.rs:14	文字列を返す	文字列 / as文字列
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:11	高さ場の実行時形式の読み書きError	高さ場の実行時形式Error / 高さ場実行時形式のparseError
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:13	共通形式の失敗	共通ヘッダー不正 / 共通形式Error
+名詞	crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:15	高さ場の内容の失敗	高さ場生成Error / 高さ場内容不正
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1.rs:13	try_高さ場を実行時形式へ格納する	try_write高さ場 / try_高さ場を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1.rs:18	try_実行時形式から高さ場を読む	try_parse高さ場
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1/read.rs:14	try_高さ場内容を読む	try_parse高さ場内容
+try_	crates/blitz_engine/src/asset/実行時形式/高さ場の版1/write.rs:8	try_高さ場内容を書く	try_write高さ場内容
+名詞	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:12	地表層テクスチャ集の実行時形式の読み書きError	地表層テクスチャ集の実行時形式Error / 地表層テクスチャ集実行時形式のparseError
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1.rs:14	try_地表層テクスチャ集を実行時形式へ格納する	try_write地表層テクスチャ集 / try_地表層テクスチャ集を実行時形式バイト列へ変換する
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1.rs:19	try_実行時形式から地表層テクスチャ集を読む	try_parse地表層テクスチャ集
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:17	try_地表層テクスチャ集内容を読む	try_parse地表層テクスチャ集内容
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/read.rs:33	try_タイルを1件読む	try_parseタイル
+try_	crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1/write.rs:11	try_地表層テクスチャ集内容を書く	try_write地表層テクスチャ集内容
+iter	crates/blitz_engine/src/asset/実行時形式/catalog/bytes.rs:40	全項目を走査する	iter全項目
+write	crates/blitz_engine/src/asset/実行時形式/catalog/v4.rs:56	由来を書く	write世界の由来
+try_	crates/blitz_engine/src/asset/実行時形式/catalog/v4.rs:71	try_由来を読む	try_parse世界の由来
+名詞	crates/blitz_engine/src/asset/実行時形式のファイルdef/実行時形式のファイルの読み取りerrordef.rs:10	実行時形式のファイルの読み取りError	実行時形式のファイルのreadError
+try_from	crates/blitz_engine/src/asset/pbr_material_data/features.rs:45	try_生値から復元する	try_from生値 / try_from_u32
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:61	ベースカラーテクスチャ有	ベースカラーテクスチャを持つか / ベースカラーテクスチャがあるか
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:65	金属粗さテクスチャ有	金属粗さテクスチャを持つか / 金属粗さテクスチャがあるか
+名詞	crates/blitz_engine/src/asset/pbr_material_data/features.rs:69	法線テクスチャ有	法線テクスチャを持つか / 法線テクスチャがあるか
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/format.rs:36	数える単位1つのバイト数を返す	単位バイト数 / 1単位のバイト数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:26	横のブロック数を返す	横のブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:30	縦のブロック数を返す	縦のブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:35	総ブロック数を返す	総ブロック数
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:33	幅を返す	幅
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:37	高さを返す	高さ
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:41	格納形式を返す	格納形式
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:45	段ごとのバイト列を返す	段ごとのバイト列
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:51	rgba8の原寸の画素列を返す	rgba8の原寸の画素列
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:31	幅を返す	幅
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:35	高さを返す	高さ
+calc	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:41	縮小段番号が指す寸法	calc縮小段の寸法 / 段の寸法
+名詞	crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:49	縮小段数の上限を返す	縮小段数の上限
+名詞	crates/blitz_engine/src/sky/atmosphere.rs:8	asymmetry	位相非対称係数def
+from	crates/blitz_engine/src/sky/世界の空の宣言def.rs:31	空ありの既定	from空ありの既定値 / new_空あり
+with	crates/blitz_engine/src/sky/世界の空の宣言def.rs:40	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+try_calc	crates/blitz_engine/src/sky/太陽光の導出係数def.rs:52	try_高度に応じた色	try_calc高度に応じた色 / try_calc太陽光色
+try_calc	crates/blitz_engine/src/sky/太陽光の導出係数def.rs:58	try_昼係数に応じた強度	try_calc昼係数に応じた強度 / try_calc太陽光強度
+from	crates/blitz_engine/src/sky/太陽天頂区間def.rs:21	属する区間	from天頂余弦 / from天頂余弦と設定
+to	crates/blitz_engine/src/sky/太陽方向def.rs:39	倍精度で正規化し直した単位方向	to倍精度単位方向 / to正規化済み倍精度単位方向
+to	crates/blitz_engine/src/sky/太陽方向def.rs:47	単精度の成分をそのまま倍精度にした単位方向	to単精度保持倍精度単位方向 / to非再正規化倍精度単位方向
+calc	crates/blitz_engine/src/sky/昼係数def.rs:31	滑らかに移す	calc_smoothstep / calc滑らかな補間 / calc滑らかな移行
+try_calc	crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:57	try_昼係数に応じた環境光	try_calc環境光強度 / try_calc昼係数に応じた環境光強度
+try_calc	crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:61	try_昼係数に応じた露出補正段	try_calc露出補正段 / try_calc昼係数に応じた露出補正段
+with	crates/blitz_engine/src/sky/空と太陽の設定def.rs:60	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+with	crates/blitz_engine/src/sky/空の描画設定def.rs:52	太陽円盤放射輝度を差し替えた	with太陽円盤放射輝度
+名詞	crates/blitz_engine/src/sky/間引きの刻みの設定def.rs:28	初期値	Default::default / default
+from	crates/blitz_engine/src/sky/atmosphere/asymmetry.rs:19	検証済みの値から	from検証済みの値
+try_from	crates/blitz_engine/src/sky/atmosphere/密度分布def.rs:23	try_指数分布	try_from尺度高度 / try_from指数分布の尺度高度
+from	crates/blitz_engine/src/sky/atmosphere/密度分布def.rs:34	検証済みの指数分布	from検証済みの尺度高度 / from検証済みの指数分布
+from	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:39	検証済みで組む	from検証済みの係数 / from検証済みの値
+empty	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:46	空	empty / zero
+try_from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:27	try_毎メートルから	try_from毎メートル
+from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:33	検証済みの毎メートルから	from検証済みの毎メートル
+名詞	crates/blitz_engine/src/visibility/band_visibility_mode.rs:16	距離区分ごとの直方体で絞る	距離区分ごとの直方体による絞り込み / 直方体による絞り込み
+calc	crates/blitz_engine/src/visibility/frustum.rs:42	足す	calc成分ごとの和 / calc和
+calc	crates/blitz_engine/src/visibility/frustum.rs:46	引く	calc成分ごとの差 / calc差
+calc	crates/blitz_engine/src/visibility/plane.rs:25	符号付き距離	calc符号付き距離
+to	crates/blitz_engine/src/visibility/カメラからの距離.rs:12	基点にする	to基点座標 / to成分配列 / to基点の成分
+calc	crates/blitz_engine/src/visibility/カメラからの距離.rs:18	カメラからの距離	calcカメラからの距離
+calc	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87	帯番号	calc帯番号
+名詞	crates/blitz_engine/src/visibility/パス判定def.rs:32	群を棄却した	群を棄却したか / 群が棄却されたか
+from	crates/blitz_engine/src/visibility/パス判定def.rs:36	準備する	from視錐台と領域と基点 / new
+calc	crates/blitz_engine/src/visibility/パス判定def.rs:54	平行移動する	calc平行移動後の座標 / calc平行移動
+calc	crates/blitz_engine/src/visibility/個体境界球def.rs:72	距離	calc距離
+calc	crates/blitz_engine/src/visibility/包囲領域の変換.rs:9	calc写した包囲領域	calc変換後の包囲領域 / calc包囲領域の変換
+calc	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:64	段を決める	段を判定する / calc段 / 段を選択する
+名詞	crates/blitz_engine/src/visibility/群可視材料def.rs:15	個体境界球一覧	個体境界球List / 個体境界球の並び
+to	crates/blitz_engine/src/visibility/詳細段別の並べ替え.rs:84	calc書込位置のusize	to_usize / to書込位置usize
+to	crates/blitz_engine/src/visibility/詳細段別の並べ替え.rs:89	calc添字のid	to個体id / to_id
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def.rs:42	calc写した点	calc光空間の点 / to光空間の点 / calc変換後の点
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def.rs:68	内積	calc内積
+from	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:29	準備する	from方式と領域と基点 / new
+from	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:51	直方体を持たない	from直方体なし / fromマスクのみ
+calc	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:63	個体のマスク	calc個体のマスク
+mut	crates/blitz_engine/src/visibility/詳細段別の並べ替え/tally.rs:90	段の枠を取得する	段の枠mut / 段の集計mut
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def/rebase.rs:28	別の基底で見た区間	calc別の基底で見た区間 / calc基底変換後の区間
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def/rebase.rs:46	成分の和	calc成分の絶対値の和 / calc成分の和
+名詞	crates/blitz_engine/src/高さ場/field.rs:18	高さ一覧	高さList / 高さの並び
+try_	crates/blitz_engine/src/高さ場/reader.rs:27	try_カタログから読み込む	try_readカタログ / try_fromカタログ
+calc	crates/blitz_engine/src/高さ場/reader.rs:92	世界の中心の水平位置	calc世界の中心の水平位置
+try_to	crates/blitz_engine/src/高さ場/specification.rs:77	try_calc標本数のusize	try_to_usize / try_to標本数usize
+名詞	crates/blitz_engine/src/高さ場/カプセルと地表の接触def.rs:17	地表に触れる(カプセルと地表の接触)	接触あり(カプセルと地表の接触) / 触れた(カプセルと地表の接触)
+名詞	crates/blitz_engine/src/高さ場/線分と地表の当たりdef.rs:13	地表に当たる(線分と地表の当たり)	当たりあり(線分と地表の当たり) / 当たった(線分と地表の当たり)
+to	crates/blitz_engine/src/高さ場/高さ場の升目の四隅の供給元.rs:32	格子点の高さを倍精度で読む	to倍精度の格子点の高さ / calc倍精度の格子点の高さ
+名詞	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:75	升目の値を取り出す	升目の値を確定する / unwrap升目の値
+to	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:85	calc単位向きの方向	to単位方向 / to方向
+名詞	crates/blitz_engine/src/高さ場/高さ場の読み込みerrordef.rs:13	ファイル読込失敗	ファイルの読み込みに失敗した / ファイルが読めない
+名詞	crates/blitz_engine/src/camera.rs:24	mod ピッチの範囲を作れない理由def;	mod ピッチの範囲の生成errordef;
+try_calc	crates/blitz_engine/src/streaming.rs:84	try_calcチャンクメモリ量の見積	try_calcチャンクメモリ量
+from	crates/blitz_engine/src/テストの一時ファイルのパスの宣言.rs:20	osの一時ディレクトリから組み立てる	from_osの一時ディレクトリ
+try_calc	crates/blitz_engine/src/時間再構成.rs:71	try_指数移動平均で混ぜる	try_calc指数移動平均の混合色 / try_calc指数移動平均
+try_calc	crates/blitz_engine/src/自動露出.rs:70	try_最終補正段を合成する	try_calc最終補正段
+to	crates/blitz_engine/src/自動露出/正の相対輝度def.rs:26	対数輝度で表す	to対数輝度
+to	crates/blitz_engine/src/自動露出/添字の重み付き総和def.rs:41	実数で表す	tof32 / to実数
+calc	crates/blitz_engine/src/個体詳細段の選択/state.rs:47	段を決める	calc個体詳細段 / 選択する
+zero	crates/blitz_engine/src/時間再構成/動きベクトルdef.rs:44	動いていない	zero / 静止
+try_calc	crates/blitz_engine/src/時間再構成/動きベクトルdef.rs:65	try_前のフレームの位置	try_calc前のフレームの位置
+try_calc	crates/blitz_engine/src/時間再構成/指数移動平均.rs:16	try_指数移動平均で混ぜる	try_calc指数移動平均の混合 / try_calc指数移動平均ブレンド
+try_to	crates/blitz_engine/src/時間再構成/画素を単位とするずらしdef.rs:40	try_正規化装置座標へ写す	try_to正規化装置座標 / try_to画素内ずらし
+try_calc	crates/blitz_engine/src/時間再構成/輝度で重み付けたブレンド.rs:19	try_輝度で重み付けて混ぜる	try_calc輝度重み付けブレンド / try_calc輝度で重み付けた混合色
+try_calc	crates/blitz_engine/src/時間再構成/輝度で重み付けたブレンド.rs:44	try_色を混ぜる	try_calc混合色 / try_calc色ブレンド
+iter	crates/blitz_engine/src/静的物理形状/storage.rs:62	座標の昇順で数え上げる	iter座標の昇順 / iter形状
+名詞	crates/blitz_engine/src/静的物理形状/子形状識別子def.rs:18	番号を返す	番号 / 値
+名詞	crates/blitz_engine/src/静的物理形状/読込済みチャンクの形の版def.rs:26	番号を返す	番号 / 値
+try_	crates/blitz_engine/src/静的物理形状/index/切り詰めた覆い.rs:32	try_calc線分を当たりの時刻まで切り詰めた覆いの完全性	try_線分を当たりの時刻まで切り詰めた覆いの完全性を判定する
+try_	crates/blitz_engine/src/静的物理形状/index/切り詰めた覆い.rs:41	try_calc掃引を接触の割合まで切り詰めた覆いの完全性	try_掃引を接触の割合まで切り詰めた覆いの完全性を判定する
+名詞	crates/blitz_engine/src/静的物理形状/index/覆いが跨ぐチャンク座標の矩形def.rs:45	読込済みチャンクで埋まるかを判定する	読込済みチャンクによる充足を判定する / 完全性を判定する
+名詞	crates/blitz_engine/src/世界の形への問い合わせ/composition.rs:11	地形と建物のどちらが先か	先行当たりKind / 先行接触Kind / 先着当たりKind
+名詞	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた当たりの確認.rs:25	切り詰めて問い直す必要があるか	切り詰め再判定Kind / 切り詰め問い直し要否Kind / 切り詰め方針Kind
+名詞	crates/blitz_engine/src/camera/ピッチの範囲を作れない理由def.rs:3	ピッチの範囲を作れない理由とは、カメラへ渡せる閉区間を作れなかった理由のことである。	ピッチの範囲の生成Errorとは、カメラへ渡せる閉区間を作れなかった理由のことである。
+名詞	crates/blitz_engine/src/camera.rs:24	ピッチの範囲を作れない理由def	ピッチの範囲の生成errordef
+apply	crates/blitz_engine/src/camera.rs:106	注視点をずらす	apply注視点の変位 / apply注視点の平行移動
+try_	crates/blitz_engine/src/地表層テクスチャ集/reader.rs:20	try_カタログから読み込む	try_readカタログから / try_read地表層テクスチャ集
+check	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集def.rs:65	check重複した材質名が無いこと	check材質名の重複
+名詞	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs:10	地表層テクスチャ集の読み込みError	地表層テクスチャ集のreadError
+名詞	crates/blitz_engine/src/プリミティブ描画項目/build.rs:39	番号を返す	番号
+名詞	crates/blitz_engine/src/プリミティブ描画項目/error.rs:4	プリミティブ描画項目の組み立てError	プリミティブ描画項目の生成Error / プリミティブ描画項目の構築Error
+calc	crates/blitz_engine/src/animation/evaluate.rs:37	時刻をループさせる	calc周期内の時刻 / calcループ時刻 / calc折り返し時刻
+calc	crates/blitz_engine/src/地形詳細段の選択/distance.rs:8	チャンクとの最短距離	calcチャンクとの最短距離
+calc	crates/blitz_engine/src/地形詳細段の選択/distance.rs:16	軸の距離	calc軸の距離
+to	crates/blitz_engine/src/地形詳細段の選択/地形詳細段の選択設定.rs:33	calc地形lod選択の生成error	to地形詳細段選択の生成Error / from詳細段の閾値帯の生成Error
+try_	crates/blitz_engine/src/time/世界時刻def.rs:30	try_進めた時刻	try_step / try_calc進めた世界時刻 / try_時刻を進める
+try_to	crates/blitz_engine/src/time/世界時刻def.rs:41	try_一日内時刻へ	try_to一日内時刻
+名詞	crates/blitz_engine/src/明るさの圧縮/画素の圧縮.rs:29	覆われていない画素の埋め方	覆われていない画素の埋め方Kind / 背景合成Kind
+to	crates/blitz_engine/src/個体詳細段の選択/settings.rs:28	calc個体詳細段選択設定の生成error	to個体詳細段選択設定の生成Error / from詳細段の閾値帯の生成Error
+calc	crates/blitz_engine/src/個体詳細段の選択/state.rs:47	段を決める	calc個体詳細段 / update個体詳細段
+calc	crates/blitz_engine/src/詳細段の閾値/band.rs:31	境界距離	calc境界距離
+calc	crates/blitz_engine/src/詳細段の閾値/band.rs:37	初回の段番号	calc初回の段番号
+名詞	crates/blitz_engine/src/世界への問い合わせ/completeness.rs:25	問い合わせ完全性	問い合わせ完全性Kind
+名詞	crates/blitz_engine/src/局所可視性/拡散間接方式def.rs:8	拡散間接方式	拡散間接方式Kind
+名詞	crates/blitz_engine/src/lighting.rs:62	定数の検証結果から値を取り出す	unwrap定数の検証結果 / 定数の検証結果の値
+名詞	crates/blitz_engine/src/lighting.rs:66	クラスタ多光源の検証結果から値を取り出す	unwrapクラスタ多光源の検証結果 / クラスタ多光源の検証結果の値
+to	crates/blitz_engine/src/chunk/チャンク座標def.rs:22	番号を返す	to番号 / into番号
+from	crates/blitz_engine/src/chunk/チャンク座標def.rs:29	番号から復元する	from番号
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:36	try_単精度の成分をそのまま倍精度にして生成する	try_from単精度成分 / try_from単精度の成分
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:42	try_倍精度の成分をそのまま保持して生成する	try_from倍精度成分 / try_from倍精度の成分
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:47	try_許容幅の内側の成分をそのまま保持する	try_from成分と許容幅 / try_from許容幅と成分
+try_from	crates/blitz_render/src/atmosphere/quantity/消散係数rgb.rs:26	try_毎メートルから	try_from毎メートル / try_from生値
+calc	crates/blitz_render/src/atmosphere/mapping/テクセルの単位位置.rs:21	単位位置からテクセル中心のuv	calc単位位置からテクセル中心のuv / calcテクセル中心uv
+calc	crates/blitz_render/src/atmosphere/mapping/多重散乱のベイク済み画像の写像.rs:64	端から端への位置	calc端から端への位置 / calc両端を含む正規化位置
+to	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:49	ワールドの向きを写す	to太陽相対の向き / to太陽相対向き
+to	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:54	ワールドの向きへ戻す	toワールドの向き / toワールド向き
+calc	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:66	太陽相対座標の太陽方向	calc太陽相対座標の太陽方向 / calc太陽相対の太陽方向
+calc	crates/blitz_render/src/atmosphere/mapping/空中遠近ボリュームの写像.rs:45	空中遠近ボリュームの奥行き添字の位置	calc空中遠近ボリュームの奥行き添字の位置 / calc空中遠近ボリュームの奥行き位置from添字
+calc	crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:52	透過率のベイク済み画像のuvの生値	calc透過率のベイク済み画像のuvの生値
+calc	crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:64	テクセル中心のuv	calcテクセル中心のuv
+calc	crates/blitz_render/src/atmosphere/integration/multiscatter_march.rs:28	経路を積分する	calc経路の積分 / calc多重散乱の経路積分
+calc	crates/blitz_render/src/atmosphere/integration/phase.rs:13	レイリー位相関数	calcレイリー位相関数値 / calcレイリー位相関数
+calc	crates/blitz_render/src/atmosphere/integration/phase.rs:23	ミー位相関数	calcミー位相関数値 / calcミー位相関数
+from	crates/blitz_render/src/atmosphere/integration/skyview_step.rs:30	求める	from媒体と位置 / calc標本
+calc	crates/blitz_render/src/atmosphere/integration/transmittance.rs:14	上端までの透過率	calc上端までの透過率
+calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:22	上端までの光学距離	calc上端までの光学距離
+calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:26	上端までの光学距離の生値	calc上端までの光学距離の生値
+to	crates/blitz_render/src/atmosphere/narrowing.rs:17	実数へ狭める	to_f32 / 単精度へ狭める
+to	crates/blitz_render/src/atmosphere/narrowing.rs:21	長さへ狭める	to_メートル / to_長さ
+try_from	crates/blitz_render/src/atmosphere/medium/密度分布.rs:21	try_指数分布	try_from指数分布 / try_from尺度高度
+calc	crates/blitz_render/src/atmosphere/bake/skyview_condition.rs:40	観測半径	calc観測半径
+try_calc	crates/blitz_render/src/atmosphere/bake/skyview_lut.rs:19	try_スカイビューのベイク済み画像のテクセル値	try_calcスカイビューのベイク済み画像のテクセル値
+calc	crates/blitz_render/src/atmosphere/bake/skyview_lut.rs:59	幾何を組む	calc視線の幾何
+try_calc	crates/blitz_render/src/atmosphere/bake/多重散乱のベイク済み画像を焼く.rs:17	try_多重散乱のベイク済み画像のテクセル値	try_calc多重散乱のベイク済み画像のテクセル値
+try_calc	crates/blitz_render/src/atmosphere/bake/空中遠近ボリュームを焼く.rs:30	try_空中遠近ボリュームのボクセル値	try_calc空中遠近ボリュームのボクセル値
+calc	crates/blitz_render/src/atmosphere/bake/空中遠近ボリュームを焼く.rs:64	幾何を組む	calc視線の幾何
+calc	crates/blitz_render/src/atmosphere/bake/空中遠近観測条件.rs:53	観測半径	calc観測半径
+try_calc	crates/blitz_render/src/atmosphere/bake/透過率のベイク済み画像を焼く.rs:17	try_透過率のベイク済み画像のテクセル値	try_calc透過率のベイク済み画像のテクセル値
+try_calc	crates/blitz_render/src/atmosphere/bake/遠方環境を焼く.rs:18	try_遠方環境のテクセル値	try_calc遠方環境のテクセル値
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:36	単位位置から標本を参照する	calc単位位置の標本 / calc単位位置の放射輝度
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:44	標本を参照する	calc標本 / calc補間標本
+calc	crates/blitz_render/src/atmosphere/table/skyview_table.rs:50	テクセルを参照する	calcテクセル / テクセル値
+calc	crates/blitz_render/src/atmosphere/table/多重散乱表.rs:31	標本を参照する	calc標本
+calc	crates/blitz_render/src/atmosphere/table/多重散乱表.rs:39	テクセルを参照する	calcテクセル / テクセル値
+calc	crates/blitz_render/src/atmosphere/table/透過率表.rs:29	標本を参照する	calc標本
+calc	crates/blitz_render/src/atmosphere/table/透過率表.rs:35	テクセルを参照する	calcテクセル / テクセル値
+to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:65	倍精度へ広げる	to_f64配列 / to_倍精度
+to	crates/blitz_render/src/atmosphere/geometry/frustum_rays.rs:70	単精度へ狭める	to_f32配列 / to_単精度
+名詞	crates/blitz_render/src/atmosphere/supply.rs:10	radiance_scale	天空放射輝度の尺度
+from	crates/blitz_render/src/クラスタ多光源/attenuation_window.rs:21	距離と影響半径から求める	from距離と影響半径
+to	crates/blitz_render/src/クラスタ多光源/クラスタ格子のセル添字def.rs:48	一次元の添字へ畳む	to一次元の添字 / to_一次元添字 / into_一次元添字
+try_from	crates/blitz_render/src/クラスタ多光源/クラスタ格子のセル添字def.rs:52	try_一次元の添字から戻す	try_from一次元の添字 / try_from_一次元添字
+calc	crates/blitz_render/src/クラスタ多光源/セルの面の四角形.rs:19	六面を並べる	calc六面の四角形 / calc六面の四隅
+into	crates/blitz_render/src/クラスタ多光源/割り当ての数え.rs:38	統計へ写す	into統計 / to統計 / toクラスタ選別の割り当て統計
+try_calc	crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.rs:25	try_from割り当ての突き合わせ	try_calc割り当て統計 / try_calc統計
+to	crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.rs:55	配列添字へ写す	to配列添字 / to_usize
+to	crates/blitz_render/src/クラスタ多光源/四角形までの距離.rs:55	ベクトルへ写す	toベクトル / to_vec3
+from	crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs:25	距離と強度と影響半径から求める	from距離と強度と影響半径 / from距離_強度_影響半径
+to	crates/blitz_render/src/クラスタ多光源/読み戻した割り当ての確認.rs:47	件数へ写す	to件数 / to_u32 / 件数をu32へ変換する
+名詞	crates/blitz_render/src/局所可視性補正/bake.rs:1	bake	局所可視度の生成 / 焼き上げ
+名詞	crates/blitz_render/src/局所可視性補正/error.rs:3	派生表現エラー	派生表現Error
+名詞	crates/blitz_render/src/局所可視性補正/narrowing.rs:1	narrowing	単精度への縮小 / 縮小変換
+名詞	crates/blitz_render/src/局所可視性補正/rotation.rs:1	rotation	標本の回転
+apply	crates/blitz_render/src/局所可視性補正/rotation.rs:46	平面の向きを回す	apply回転 / calc回転後の向き
+calc	crates/blitz_render/src/局所可視性補正/rotation.rs:52	画素位置から回転を選ぶ	calc画素の回転
+iter	crates/blitz_render/src/局所可視性補正/rotation.rs:57	全回転	iter全回転 / iter標本の全回転
+名詞	crates/blitz_render/src/局所可視性補正/visibility.rs:1	visibility	局所可視度
+from	crates/blitz_render/src/局所可視性補正/visibility.rs:36	遮蔽の割合から求める	from遮蔽の割合
+calc	crates/blitz_render/src/局所可視性補正/ビュー空間の向きdef.rs:39	内積	calc内積
+from	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:23	位置の差から	from位置の差
+from	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:28	向きと長さから	from向きと長さ
+calc	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:44	向きへの射影	calc向きへの射影の長さ / calc向きの成分
+to	crates/blitz_render/src/局所可視性補正/ビュー空間の変位def.rs:50	向きへ正規化する	toビュー空間の向き / to単位向き
+to	crates/blitz_render/src/局所可視性補正/半球の標本.rs:32	接空間から戻す	toビュー空間の向き_from接空間 / calcビュー空間の向き_from接空間
+名詞	crates/blitz_render/src/局所可視性補正/合成深度.rs:21	深度一覧	深度list / 深度の並び
+to	crates/blitz_render/src/局所可視性補正/合成深度.rs:39	深度へ写す	to深度 / calc深度
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:24	try_平面	try_from平面
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:33	try_段差	try_from段差
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:45	try_球	try_from球
+try_from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:56	try_凹面	try_from凹面
+from	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:68	包む	from場面の形 / from形
+check	crates/blitz_render/src/局所可視性補正/合成深度の場面def.rs:73	try_正の長さであること	check正の長さ / check長さが正であること
+名詞	crates/blitz_render/src/局所可視性補正/場面の形.rs:11	場面の形	場面の形Kind
+from	crates/blitz_render/src/局所可視性補正/局所可視度の符号値def.rs:26	量子化する	from局所可視度 / from可視度
+to	crates/blitz_render/src/局所可視性補正/局所可視度の符号値def.rs:44	局所可視度へ戻す	to局所可視度
+名詞	crates/blitz_render/src/局所可視性補正/局所可視度画像def.rs:18	可視度一覧	可視度list / 可視度の並び
+名詞	crates/blitz_render/src/局所可視性補正/局所可視度画像def.rs:42	可視度一覧	可視度list / 可視度のスライス
+名詞	crates/blitz_render/src/局所可視性補正/深度画像def.rs:21	深度一覧	深度list / 深度の並び
+calc	crates/blitz_render/src/局所可視性補正/画素へ写す射影def.rs:38	画素中心の位置を復元する	calc画素中心の位置
+名詞	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:22	差分の軸	差分の軸Kind
+find	crates/blitz_render/src/局所可視性補正/隣点の選択def.rs:41	軸の隣点を選ぶ	find軸の隣点
+calc	crates/blitz_render/src/cascade/blend.rs:22	距離区分を選ぶ	calc距離区分のブレンド
+to	crates/blitz_render/src/cascade/snap.rs:55	ベクトルから大域ワールド位置を生成する	to大域ワールド位置
+try_calc	crates/blitz_render/src/cascade/多段def.rs:32	try_距離区分のライトビュー射影	try_calc距離区分のライトビュー射影
+try_calc	crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:47	try_分割する	try_calc分割結果
+with	crates/blitz_render/src/cascade/距離区分マスクdef.rs:23	距離区分を立てる	with距離区分 / with立った距離区分
+名詞	crates/blitz_render/src/error/デバイス要件error.rs:9	shortfall	不足内訳def / 機材別の不足def
+名詞	crates/blitz_render/src/error/重ね描きの失敗.rs:1	重ね描きの失敗.rs	重ね描きerror.rs / 重ね描きdef.rs
+into	crates/blitz_render/src/error/描き方の変更error.rs:39	map番号	写す番号 / into写した番号
+try_calc	crates/blitz_render/src/遠方環境/derived.rs:51	try_反射率積分表のテクセル値	try_calc反射率積分表のテクセル値
+calc	crates/blitz_render/src/遠方環境/derived.rs:57	拡散照度のテクセル値	calc拡散照度のテクセル値
+try_from	crates/blitz_render/src/遠方環境/derived.rs:60	try_定数の遠方環境	try_from一様な放射輝度 / try_calc定数の遠方環境
+try_from	crates/blitz_render/src/遠方環境/derived.rs:60	try_方向性の強い遠方環境	try_from方向性の強い放射輝度 / try_calc方向性の強い遠方環境
+calc	crates/blitz_render/src/遠方環境/derived.rs:61	立方体テクセルの通し番号	calc立方体テクセルの通し番号 / calc立方体テクセル添字
+calc	crates/blitz_render/src/遠方環境/derived.rs:64	鏡面畳込みのテクセル値	calc鏡面畳込みのテクセル値
+名詞	crates/blitz_render/src/遠方環境/input.rs:15	遠方環境の生成指示	遠方環境の生成指示Kind
+名詞	crates/blitz_render/src/遠方環境/probe.rs:31	テクセル一覧	テクセルlist / テクセルの並び / テクセル列
+名詞	crates/blitz_render/src/遠方環境/probe.rs:37	テクセル一覧	テクセルlist / テクセルの並び
+from	crates/blitz_render/src/遠方環境/遠方環境の入力def.rs:25	new	from尺度と太陽方向と条件と指示 / fromパラメータ
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:18	鏡面畳込みの解析入力	鏡面畳込みの解析入力Kind
+check	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:58	try_粗さ段数と噛み合うか	check粗さ段数の一致 / check粗さ段数との整合
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs:67	与えた	指定段数 / 実際
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:9	遠方環境の解析入力Error	遠方環境の解析入力の生成Error / 遠方環境の解析入力の検証Error
+名詞	crates/blitz_render/src/遠方環境/遠方環境の解析入力error.rs:14	与えた	実際 / 指定段数
+zero	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:24	焼かない	zero / Default::default
+from	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:31	焼いたフレーム	from焼き上げ状況 / from各パスの実行有無
+calc	crates/blitz_render/src/遠方環境/間接照明生成パス数def.rs:42	合計	calc合計
+try_calc	crates/blitz_render/src/遠方環境/derived/brdf_integration.rs:22	try_反射率積分表のテクセル値	try_calc反射率積分表のテクセル値
+名詞	crates/blitz_render/src/遠方環境/derived/error.rs:9	派生表現Error	派生表現の生成Error / 派生表現の計算Error
+calc	crates/blitz_render/src/遠方環境/derived/ggxの半ベクトルの標本.rs:35	半ベクトルで反射させる	calc半ベクトルの反射方向 / calc反射光の向き
+calc	crates/blitz_render/src/遠方環境/derived/roughness.rs:30	分布の広がり	calc分布の広がり / calc粗さの二乗
+calc	crates/blitz_render/src/遠方環境/derived/拡散照度.rs:26	拡散照度のテクセル値	calc拡散照度のテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/拡散照度.rs:59	余弦分布の接空間の向き	calc余弦分布の接空間の向き
+calc	crates/blitz_render/src/遠方環境/derived/接基底.rs:13	接基底を組む	calc接基底
+calc	crates/blitz_render/src/遠方環境/derived/接空間の向き.rs:11	天頂余弦と方位の割合から接空間の向きを組む	calc天頂余弦と方位の割合から接空間の向き
+calc	crates/blitz_render/src/遠方環境/derived/確認用の遠方環境.rs:54	山の値	calcピーク放射輝度 / calc方向性放射輝度
+calc	crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照.rs:22	面内位置の添字	calc面内位置の添字
+calc	crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照.rs:28	立方体テクセルの通し番号	calc立方体テクセルの通し番号 / calc立方体テクセル添字
+名詞	crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:19	テクセル一覧	テクセルlist / テクセルの並び
+calc	crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:63	向きの値を参照する	calc向きの値 / 向きのテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs:28	鏡面畳込みのテクセル値	calc鏡面畳込みのテクセル値
+calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込みの解像度def.rs:59	段の粗さ	calc段の粗さ
+名詞	crates/blitz_render/src/フレーム描画入力def.rs:147	メインでないウインドウを返す	メインでないウインドウ / メインでないウインドウ参照
+new	crates/blitz_render/src/フレーム描画入力def/ウインドウごとの入力def.rs:32	fromuiだけ	new_ui専用 / from_uiだけ
+try_to	crates/blitz_render/src/フレーム描画入力def/プリミティブ描画発行def.rs:53	try_u32へ狭める	try_to_u32 / try_u32へ変換
+step	crates/blitz_render/src/フレーム描画入力def/プリミティブ発行区間.rs:21	件数を1つ足す	件数を増やす / step件数
+名詞	crates/blitz_render/src/フレーム描画入力def/プリミティブ発行受け皿def.rs:38	参照する	発行スライス / プリミティブ発行の並び
+名詞	crates/blitz_render/src/フレーム描画入力def/空入力def.rs:9	validation	検証 / 検証def / 材料の確認
+with	crates/blitz_render/src/フレーム描画入力def/視点ごとの入力def.rs:162	with残しておいた絵を使う	with残した絵 / with保存絵の再利用
+try_	crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def.rs:26	try_線を置き換える	try_with線 / try_with線の頂点
+try_	crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def.rs:34	try_三角形を置き換える	try_with三角形 / try_with三角形の頂点
+名詞	crates/blitz_render/src/布素材def/constants.rs:8	布の自己衝突	布の自己衝突Kind / 自己衝突Kind
+to	crates/blitz_render/src/布素材def/長さと添字の確認.rs:23	to_usizeの添字	to_usize添字 / to_usize
+from	crates/blitz_render/src/extent/シーンの中のカーソルの位置def.rs:16	提示画像の中の位置から原点を引いて作る	from提示画像の位置と原点 / fromカーソル位置と原点
+to	crates/blitz_render/src/extent/シーンを描く場所def.rs:19	calcウィンドウの寸法からシーンの描画寸法	to寸法を決めたシーンを描く場所 / withウィンドウ寸法 / calc寸法を決めたシーンを描く場所
+from	crates/blitz_render/src/extent/シーンを描く矩形def.rs:37	提示画像の全面	from提示の全面 / from提示画像の全面
+try_	crates/blitz_render/src/extent/寸法を決めたシーンを描く場所def.rs:72	try_矩形を確定する	try_判定するシーンを描く矩形 / try_判定する描画矩形
+with	crates/blitz_render/src/extent/提示の寸法def.rs:26	幅を置き換える	with幅
+with	crates/blitz_render/src/extent/提示の寸法def.rs:32	高さを置き換える	with高さ
+with	crates/blitz_render/src/extent/提示画像の中のカーソルの位置def.rs:20	横の位置を置き換える	with横 / with横の位置
+with	crates/blitz_render/src/extent/提示画像の中のカーソルの位置def.rs:26	縦の位置を置き換える	with縦 / with縦の位置
+with	crates/blitz_render/src/extent/提示画像の中の物理画素の位置def.rs:19	横の位置を置き換える	with横 / with横の位置
+with	crates/blitz_render/src/extent/提示画像の中の物理画素の位置def.rs:25	縦の位置を置き換える	with縦 / with縦の位置
+名詞	crates/blitz_render/src/extent/確保した中間画像の扱いdef.rs:2	確保した中間画像の扱いを決める	確保した中間画像の扱いを判定する
+to	crates/blitz_render/src/extent/非ゼロ寸法def.rs:17	ウィンドウ寸法へ	toウィンドウ寸法
+名詞	crates/blitz_render/src/間接照明/error.rs:17	間接照明契約Error	照明問い合わせ契約の構築Error / 間接照明契約の生成Error
+名詞	crates/blitz_render/src/間接照明/契約別のシーン描画シェーダーdef.rs:54	束縛レイアウトで選ぶ	束縛レイアウトの画素段 / 画素段
+名詞	crates/blitz_render/src/間接照明/契約別の描画シェーダーdef.rs:38	束縛レイアウトで選ぶ	束縛レイアウトのシェーダー / シェーダー
+名詞	crates/blitz_render/src/間接照明/契約別のシーン描画シェーダーdef/材質変種別の画素段def.rs:25	材質変種で選ぶ	材質変種のシェーダー / シェーダー
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:66	点光源を宣言の順に返す	iter点光源 / iter宣言順の点光源
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:71	点光源と影の割り当てを宣言の順に返す	iter点光源と影の割り当て
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:76	影の描画計画を宣言の順に返す	iter影の描画計画
+try_calc	crates/blitz_render/src/ライティング入力def/局所光源列def/影を落とす灯の割り当てdef.rs:20	try_宣言の順に影の資源を割り当てる	try_calc影の割り当て / try_calc影資源の割り当て
+calc	crates/blitz_render/src/点光源の影/影資源添字def.rs:45	calc層番号から影資源添字と面	calc層番号の影資源添字と面 / calc影資源添字と面
+calc	crates/blitz_render/src/点光源の影/投影の契約def.rs:55	calc主軸の距離から比較深度	calc比較深度
+名詞	crates/blitz_render/src/可視個体の選別/list.rs:20	可視個体選択一覧	可視個体選択List / 可視個体選択と資源
+find	crates/blitz_render/src/可視個体の選別/list.rs:38	参照する	find個体描画計画
+check	crates/blitz_render/src/可視個体の選別/パス区間の配置.rs:17	checkパス区間が列を隙間なく埋めるか	checkパス区間の配置 / checkパス区間が列を隙間なく埋める配置
+from	crates/blitz_render/src/可視個体の選別/段別描画範囲def.rs:28	全個体を描く	from全個体描画 / from全個体
+名詞	crates/blitz_render/src/描画シーン素材def.rs:6	頂点を書き換える描画対象の宣言の定義.rs	頂点を書き換える描画対象の宣言def.rs
+名詞	crates/blitz_render/src/描画シーン素材def.rs:7	重みの画像を書き換える描画対象の宣言の定義.rs	重みの画像を書き換える描画対象の宣言def.rs
+名詞	crates/blitz_render/src/描画シーン素材def/描画対象へ付ける素材def.rs:41	並び順を返す	並び順 / 添字
+check	crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def.rs:61	check重みの画像が書き換えられる形か	check重みの画像の形式 / check重みの画像が書き換え可能
+名詞	crates/blitz_render/src/テクスチャ素材def/usage.rs:6	テクスチャ用途	テクスチャ用途Kind
+名詞	crates/blitz_render/src/テクスチャ素材def/テクスチャ格納形式def.rs:18	テクスチャ格納形式	テクスチャ格納形式Kind
+calc	crates/blitz_render/src/テクスチャ素材def/縮小段の寸法.rs:24	半分にする回数だけ縮める	calc縮小寸法 / calc半減後の寸法
+from	crates/blitz_render/src/フレーム照明入力/直接影入力def.rs:31	多段影を指す	from多段影資源添字 / from多段影
+名詞	crates/blitz_render/src/描画対象素材def/個体変換列def.rs:8	個体変換列	個体変換List
+名詞	crates/blitz_render/src/描画対象素材def/材質スロット素材一覧def.rs:8	材質スロット素材一覧	材質スロット素材List
+名詞	crates/blitz_render/src/実表示時刻計測.rs:6	observation	実表示観測def
+名詞	crates/blitz_render/src/実表示時刻計測.rs:8	request	実表示計測要求def
+名詞	crates/blitz_render/src/実表示時刻計測.rs:10	status	実表示計測状況def
+with	crates/blitz_render/src/フレーム構成def.rs:81	処理位置を足した値	with処理位置 / with追加処理位置
+名詞	crates/blitz_render/src/フレーム構成def.rs:14	validation	検証 / 検査
+名詞	crates/blitz_render/src/numeric.rs:1	numeric	数値
+名詞	crates/blitz_render/src/numeric/半精度.rs:10	subnormal	非正規化数
+名詞	crates/blitz_render/src/draw_bundle_id.rs:1	draw_bundle_id	描画束id / 描画束Iddef
+as	crates/blitz_render/src/draw_bundle_id.rs:30	番号を返す	番号 / as_u64
+as	crates/blitz_render/src/draw_bundle_id/描画対象の添字def.rs:18	並び順を返す	並び順 / as_usize
+名詞	crates/blitz_render/src/詳細段のメッシュ/list.rs:7	詳細段メッシュ列	詳細段メッシュList
+from	crates/blitz_render/src/立方体画像/face.rs:39	層番号から求める	from層番号 / find面
+calc	crates/blitz_render/src/立方体画像/面の写像.rs:65	テクセル中心の面内位置	calcテクセル中心の面内位置
+名詞	crates/blitz_render/src/xpbdソルバーの計測/material.rs:27	彩色の区間が拘束を覆わない	彩色区間の被覆不足 / 彩色区間未被覆
+to	crates/blitz_render/src/xpbdソルバーの計測/material.rs:80	to_usizeの件数	to_usize / usizeへ変換
+calc	crates/blitz_render/src/パス時間の分布.rs:53	足し合わせる	calc合算 / add / calc合計
+名詞	crates/blitz_render/src/gpuメモリ統計/usage.rs:11	GPUメモリ用途	GPUメモリ用途Kind
+名詞	crates/blitz_render/src/gpuメモリ統計.rs:5	usage	用途def / 用途
+calc	crates/blitz_render/src/cascade.rs:49	距離区分を選ぶ	calc距離区分のブレンド / 距離区分のブレンドを判定する
+as	crates/blitz_render/src/draw_bundle_id.rs:30	番号を返す	番号 / as_u64
+名詞	crates/blitz_render/src/error.rs:34	重ね描きの失敗	重ね描きerror / 重ね描きError
+名詞	crates/blitz_render/src/pbr_material.rs:12	マテリアル素材Error	マテリアル素材の生成Error
+名詞	crates/blitz_render/src/ui頂点.rs:9	位置px	位置pixel / 画素位置
+名詞	crates/blitz_render/src/シェーダーの組.rs:15	シェーダーError	シェーダーの組の生成Error / シェーダー検証Error
+名詞	crates/blitz_render/src/フレーム描画入力def.rs:147	メインでないウインドウを返す	メインでないウインドウ
+with	crates/blitz_render/src/フレーム構成def.rs:81	処理位置を足した値	with足した処理位置 / with追加処理位置
+find	crates/blitz_render/src/地形の詳細段.rs:12	段を参照する	find詳細段 / find描画束の詳細段
+calc	crates/blitz_render/src/局所可視性補正.rs:126	ビュー空間法線を再構成する	calcビュー空間法線
+try_	crates/blitz_render/src/布素材def.rs:82	try_本数を読む	try_parse本数 / try_calc本数
+try_	crates/blitz_render/src/布素材def.rs:83	try_内容を確かめて本数を読む	try_check内容とparse本数 / try_検査して本数を計算する
+名詞	crates/blitz_render/src/描画シーン素材def.rs:6	頂点を書き換える描画対象の宣言の定義.rs	頂点を書き換える描画対象の宣言def.rs
+calc	crates/blitz_render/src/提示の方式def.rs:22	toメインでないウインドウの方式	メインでないウインドウの提示の方式 / calcメインでないウインドウの方式
+from	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/create.rs:26	描画シーン素材から集める	from描画シーン素材
+from	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/create.rs:47	段と個体から求める	from段と個体 / calc境界球
+mut	crates/blitz_render/src/renderer/描画束置き場def.rs:60	シーン描画資源を可変で貸す	シーン描画資源_mut / シーン描画資源mut
+try_calc	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画発行受け皿/点光源の影の発行.rs:47	try_灯ごとの位置を計算する	try_calc灯ごとの位置
+calc	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/描画対象の境界球def/combine.rs:19	個体の球をまとめる	calc個体の球をまとめた球 / calc全体の球
+check	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/共有の単一の列.rs:16	try_書き込み要求を受理する	check書き込み要求
+try_	crates/blitz_render/src/renderer/描画束置き場def/作業領域の充填.rs:38	try_フレームに1回の書き込みを済ませる	try_フレームに1回書き込む / try_フレームに1回の書き込みを行う
+set	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/チャンク描画資源def/重みの画像を書き換える資源def/重みの控えと写した版def.rs:57	世代の画像へ写したことを書き留める	set写した世代 / update写した世代
+set	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def.rs:50	スロットへ写したことを記す	setスロットへ写した版 / updateスロットへ写した版
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/チャンク描画資源def.rs:6	重みの画像を書き換える資源の定義	重みの画像を書き換える資源def
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def.rs:16	毎フレーム書き換える段別ジオメトリの定義	毎フレーム書き換える段別ジオメトリdef
+名詞	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def.rs:16	書き換える頂点の最新の内容の定義	書き換える頂点の最新の内容def
+find	crates/blitz_render/src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/スロットの束縛.rs:15	材質スロット番号から大域材質idを参照する	find大域材質id / 大域材質id
+try_from	crates/blitz_render/src/renderer/描画束置き場def/描画対象に付けたスキンと布def/描画シーン素材からの作成.rs:28	try_描画シーン素材から作る	try_from描画シーン素材
+on	crates/blitz_render/src/renderer/presentation.rs:123	on提示した	on提示 / on提示完了
+try_	crates/blitz_render/src/renderer/uiテクスチャ.rs:23	try_set_uiテクスチャの一部	try_書き換えるuiテクスチャの一部 / try_uiテクスチャの一部を書き換える
+update	crates/blitz_render/src/renderer/ウインドウの描画先の表def.rs:95	update提示した後	update提示後
+from	crates/blitz_render/src/renderer/描画先構成def.rs:23	決める	fromフレーム構成と提示画像の形式 / 判定する
+set	crates/blitz_render/src/renderer/視点ごとの描画資源def.rs:108	set結んだビュー	setビュー / setスロット結びビュー
+名詞	crates/blitz_render/src/renderer/generate/フレーム資源.rs:21	ui一式	ui資源
+名詞	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/bundle.rs:18	ui一式	ui資源
+名詞	crates/blitz_render/src/renderer/draw_dispatch/視点の記録の材料.rs:58	画像一式	画像 / フレーム画像
+to	crates/blitz_render/src/renderer/draw_dispatch/記録の材料が読む資源def.rs:77	toフレーム画像一式	toフレーム画像
+from	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/bundle.rs:24	段別資源をフレーム資源へ束ねる	段別資源からフレーム資源を作る / from段別資源
+step	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/破棄待ちの列def.rs:46	update提示した後	step提示後 / update提示経過
+step	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/視点の破棄待ちdef.rs:37	update提示した後	step提示後 / update提示経過
+as	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/描き方ごとの視点の資源def.rs:45	check描き方	assert描き方 / assert描き方が一致
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:88	try_参照する	try_資源
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:92	try_参照するmut	try_資源mut
+to	crates/blitz_render/src/renderer/draw_dispatch/ウインドウの記録の材料.rs:35	to提示する画像一覧	to提示する画像List
+to	crates/blitz_render/src/renderer/draw_dispatch/ウインドウの記録の材料.rs:50	toウインドウの記録の材料一覧	toウインドウの記録の材料List
+to	crates/blitz_render/src/renderer/draw_dispatch/視点の記録の材料.rs:22	to置いた視点の記録の材料一覧	to置いた視点の記録の材料List
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:84	try_位置	try_find位置 / try_確かめた位置を求める
+try_	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/粒子資源の組み立て.rs:17	try_to粒子リソース	try_粒子資源を作る / try_粒子資源を生成する
+check	crates/blitz_render/src/renderer/generate/レンダラーの作り方def.rs:114	checkフレーム構成が素材の要る処理位置を持つか	checkフレーム構成が素材の要る処理位置を持つ
+名詞	crates/blitz_render/src/renderer/描画段階資源def/atmosphere.rs:28	一式	大気資源 / 大気の資源
+名詞	crates/blitz_render/src/renderer/描画段階資源def/間接照明の描画入力.rs:64	一式	遠方環境の照明 / 照明資源
+名詞	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:30	残しておいた絵を使えるフレームか	残しておいた絵の利用可否Kind / 残しておいた絵のフレーム利用可否
+名詞	crates/blitz_render/src/renderer/描画の計測def/パスの名前listの記録def.rs:14	パスの名前listの記録	パスの名前の記録 / 記録されたパスの名前List
+on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:33	on送信した	on送信完了 / on送信
+on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:40	onスロットの前回の描画が終わった	onスロットの前回描画完了 / on前回描画完了
+名詞	crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計.rs:16	生成パス数の記録一式	生成パス数の記録組 / 生成パス数記録
+from	crates/blitz_render/src/renderer/presentation/permit.rs:25	束ねる	from提示資源
+名詞	crates/blitz_render/src/renderer/presentation/permit.rs:35	残しておいた絵の複写に対応	残しておいた絵の複写に対応しているか / 残しておいた絵の複写に対応するか
+to	crates/blitz_render/src/renderer/presentation/permit.rs:51	取得した画像を束ねる	to取得済み提示
+from	crates/blitz_render/src/renderer/presentation/state.rs:29	生成直後	fromウィンドウ寸法
+on	crates/blitz_render/src/renderer/presentation/state.rs:54	再構築を終えた	on作り直し完了 / on再構築完了
+from	crates/blitz_render/src/renderer/presentation/要求寸法への追従の状況def.rs:39	生成直後	fromウィンドウ寸法
+on	crates/blitz_render/src/renderer/presentation/要求寸法への追従の状況def.rs:68	再構築を終えた	on作り直し完了 / on再構築完了
+from	crates/blitz_render/src/renderer/シェーダー定数の書き込み/空パスの定数の書き込み.rs:23	組み立てる	from空入力と逆行列
+名詞	crates/blitz_render/src/renderer/queries/パス別gpu時間の取得.rs:13	パス別gpu時間を取得する	パス別gpu時間の分布一覧
+calc	crates/blitz_render/src/renderer/queries/描画の観測の取得.rs:32	描き方ごとの視点ごとの描画資源の数を取得する	calc描き方ごとの視点の数 / 描き方ごとの視点の数
+名詞	crates/blitz_render/src/renderer/提示資源.rs:62	読み戻し対応	読み戻しに対応しているか / 読み戻し対応か
+名詞	crates/blitz_render/src/renderer/提示資源.rs:67	残しておいた絵の複写に対応	残しておいた絵の複写に対応しているか
+from	crates/blitz_render/src/renderer/描画発行内訳def/段別個体数def.rs:12	from一覧	from段ごとの個体数
+from	crates/blitz_render/src/renderer/フレーム進行def/フレームスロット巡回def.rs:21	描画結果から判定する	from描画結果
+new	crates/blitz_render/src/renderer/フレーム進行def/フレームスロット巡回def.rs:35	先頭から始める	new
+try_	crates/blitz_render/src/renderer/シーンの描画寸法の中間画像def/確保と作り直し.rs:53	try_絵を残さずに作る	try_new保持画像なし / try_from材料_保持画像なし
+try_from	crates/blitz_render/src/vulkan/材質資源表/capacity.rs:32	try_起動時に決める	try_from起動時の上限 / try_from上限
+try_from	crates/blitz_render/src/vulkan/材質資源表/capacity.rs:39	try_決める	try_from上限と予約枠と要素数 / try_from予算と要素数
+empty	crates/blitz_render/src/vulkan/材質資源表/generation.rs:53	空にする	empty / from空の世代
+into	crates/blitz_render/src/vulkan/材質資源表/generation.rs:86	資源を取り出す	into資源 / into画像集合と付属資源
+名詞	crates/blitz_render/src/vulkan/材質資源表/registration/保持材質.rs:24	テクスチャの書き換えの頻度	テクスチャの書き換え頻度Kind
+calc	crates/blitz_render/src/vulkan/材質資源表/テクスチャ台帳/必要枚数.rs:13	必要枚数を数える	calc必要枚数
+名詞	crates/blitz_render/src/vulkan/材質資源表/デバイス常駐供給元/世代束縛資源def.rs:21	pool	ディスクリプタプール / プール
+名詞	crates/blitz_render/src/vulkan/材質資源表/フレーム保持状況.rs:15	フレーム保持	フレーム保持Kind
+try_from	crates/blitz_render/src/vulkan/材質資源表/世代の常駐枚数.rs:19	try_確かめる	try_from必要枚数とレイアウト容量 / try_from必要枚数
+名詞	crates/blitz_render/src/vulkan/材質資源表/材質テクスチャ役割def.rs:17	材質テクスチャ役割	材質テクスチャ役割Kind
+from	crates/blitz_render/src/vulkan/材質資源表/材質特徴集合def.rs:29	役割ごとの有無から導出する	from役割ごとの有無 / from有無
+名詞	crates/blitz_render/src/vulkan/材質資源表/材質資源表def.rs:43	最初の世代の公開	初期世代公開状態Kind / 初期世代公開Kind
+名詞	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe.rs:25	受け皿一式	読み戻し受け皿の組 / 読み戻しの受け皿 / 受け皿の組
+try_	crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/probe/読み戻しの受け皿.rs:17	try_確保する	try_new / try_fromテクセル数一覧
+into	crates/blitz_render/src/vulkan/graph/builder.rs:112	分解する	into構成要素 / intoタプル
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:40	宣言済みの画像を参照する	宣言済み画像 / 画像
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:48	宣言済みの画像の寸法を参照する	宣言済み画像の寸法 / 画像の寸法
+名詞	crates/blitz_render/src/vulkan/graph/context.rs:55	宣言済みのバッファを参照する	宣言済みバッファ / バッファ
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:17	画像レジストリ	画像台帳
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:18	エントリ一覧	エントリList
+名詞	crates/blitz_render/src/vulkan/graph/registry.rs:39	ハンドルの指すエントリを参照する	エントリ
+名詞	crates/blitz_render/src/vulkan/graph/カラー添付列def.rs:23	カラー添付列	カラーアタッチメントKind / カラーアタッチメント構成
+to	crates/blitz_render/src/vulkan/graph/カラー添付列def.rs:61	記述を並べる	toアタッチメント記述列 / to記述list
+名詞	crates/blitz_render/src/vulkan/graph/バッファの登録簿.rs:32	ハンドルの指すエントリを参照する	エントリ
+名詞	crates/blitz_render/src/vulkan/graph/パスの名前listdef.rs:17	範囲を取り出す	範囲のList / 部分List
+to	crates/blitz_render/src/vulkan/graph/動的レンダリング.rs:56	クリア指定からロード操作とクリア値を導出する	クリア指定のロード操作とクリア値 / toロード操作とクリア値
+to	crates/blitz_render/src/vulkan/graph/usage/バッファ用途の写像.rs:11	状態へ写像する	toバッファ状態 / to同期状態
+to	crates/blitz_render/src/vulkan/graph/usage/画像用途の写像.rs:10	状態へ写像する	to画像状態 / to同期状態
+iter	crates/blitz_render/src/vulkan/graph/バッファバリアの導出/バッファバリアの導出結果.rs:28	パス順に読み出す	iterパス順のバリア / iterパス順
+from	crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から割り当てたセットdef.rs:16	刻む	from宣言とセット
+from	crates/blitz_render/src/vulkan/descriptor/材質のセット/材質の割り当て済みセットdef.rs:13	刻む	fromセット / new
+from	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせの割り当て済みセットdef.rs:13	刻む	fromセット / new
+名詞	crates/blitz_render/src/vulkan/descriptor/宣言した束縛/結ぶ現物def.rs:9	結ぶ現物	結ぶ資源Kind / 束縛資源Kind
+from	crates/blitz_render/src/vulkan/descriptor/描画対象のセット.rs:35	束ねる	fromプールとセット一覧
+calc	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool.rs:25	セットあたりの件数	calcセットあたりの件数 / calcセット1つの件数
+名詞	crates/blitz_render/src/vulkan/descriptor/材質のセット/材質のセットの書き込み先def.rs:21	画像集合	テクスチャ一覧 / 画像一覧
+with	crates/blitz_render/src/vulkan/個体変換バッファ/content.rs:39	天頂軸まわりに回して平行移動成分を置き換えた内容を返す	with天頂軸回転と相対位置 / with天頂軸回転と平行移動
+名詞	crates/blitz_render/src/vulkan/gpuの装置/物理デバイス問い合わせdef.rs:33	gpuの名前を読み出す	gpuの名前
+名詞	crates/blitz_render/src/vulkan/gpuの装置/組み立て途中のgpuの装置def.rs:51	try_失敗したら片付ける	失敗時に破棄する / 破棄して結果を通過させる
+into	crates/blitz_render/src/vulkan/gpuの装置/組み立て途中のgpuの装置def.rs:58	into完成した装置	into_gpuの装置 / into装置
+to	crates/blitz_render/src/vulkan/ui/descriptor/補間ごとのサンプラーdef.rs:61	tovulkanのフィルター	to_vulkanのフィルター / to_vk_filter
+check	crates/blitz_render/src/vulkan/ui/部分の書き換え/待っている部分の書き換えdef.rs:35	try_テクスチャの内側か確かめる	checkテクスチャの内側 / checkテクスチャ領域内
+empty	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def.rs:24	空で作る	empty / from容量
+to	crates/blitz_render/src/vulkan/時間再構成の資源def/bind.rs:47	fn to標本器つきで結ぶ履歴(&self, ビュー: vk::ImageView) -> 結ぶ現物	toサンプラー付き画像 / toサンプラー付きの結ぶ現物
+calc	crates/blitz_render/src/vulkan/時間再構成の資源def/setting.rs:19	pub(crate) fn 即時定数を組み立てる	calc即時定数バイト列 / 即時定数バイト列を作る
+名詞	crates/blitz_render/src/vulkan/時間再構成の資源def/pipeline/固定機能.rs:55	.push_next(&mut rendering情報);	描画情報 / パイプライン描画情報
+from	crates/blitz_render/src/vulkan/pipeline/色パスの深度状態def.rs:22	方式から決める	from方式 / from深度プリパス方式
+名詞	crates/blitz_render/src/vulkan/pipeline/グラフィックスパイプライン.rs:59	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef/assemble.rs:55	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/点光源の影のパイプラインdef/assemble.rs:46	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/空パイプラインdef/assemble.rs:48	rendering情報	動的描画情報 / 動的レンダリング情報
+名詞	crates/blitz_render/src/vulkan/pipeline/空中遠近合成パイプラインdef/assemble.rs:55	rendering情報	動的描画情報 / 動的レンダリング情報
+iter	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光の並び.rs:43	局所光レコードを先頭から順に返す	iter局所光レコード
+from	crates/blitz_render/src/vulkan/照明問い合わせ資源/局所光レコード内容def.rs:37	点光として写す	from点光 / from点光源
+to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ格子の読み戻し.rs:42	区間表へ意味づける	to区間一覧 / toセルの光の区間List
+to	crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ選別の束縛.rs:12	クラスタ選別が読むバッファ組を全スロットぶん返す	全スロットのクラスタ選別用バッファ組 / toクラスタ選別の全スロットのバッファ組List
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/composition.rs:1	composition	完全な描き方の展開
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages.rs:1	stages	工程 / 処理位置の工程
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages.rs:4	depth_prepass_stage	深度プリパスの工程
+名詞	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/大気のベイク済み画像の工程.rs:11	register	登録 / 画像の登録
+set	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/フレームに1回のパスの積んだ記録def.rs:67	set積んだ	set積み済み / set積んだ状態
+take	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/前段を割り当てた視点def.rs:48	次の視点の前段を取り出す	take次の視点の前段
+to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/大気のベイク済み画像の工程/register.rs:29	二枚を読む	toコンピュート読みの組 / to透過率と多重散乱の読み宣言
+to	crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/stages/空の工程.rs:48	calc読み画像	to読み画像一覧 / to読み画像の組
+名詞	crates/blitz_render/src/vulkan/frame/record/シーン描画パス.rs:15	布ドロー	布の描画入力 / 布描画指定
+check	crates/blitz_render/src/vulkan/frame/record/空の描き方の材料def.rs:32	assert組と一致	check組との一致
+try_	crates/blitz_render/src/vulkan/frame/送信後の結末def.rs:18	try_提示劣化一覧として取り出す	try_into提示劣化一覧 / into_result
+名詞	crates/blitz_render/src/vulkan/bloom.rs:52	縮小一覧	縮小List / 縮小段List
+名詞	crates/blitz_render/src/vulkan/device.rs:21	拡張一覧	拡張List / 有効化する拡張List
+名詞	crates/blitz_render/src/vulkan/geometry.rs:23	頂点一覧	頂点List / 頂点の並び
+名詞	crates/blitz_render/src/vulkan/geometry.rs:23	インデックス一覧	インデックスList / インデックスの並び
+名詞	crates/blitz_render/src/vulkan/gpuの装置.rs:95	資源の確保係を貸す	資源の確保係
+名詞	crates/blitz_render/src/vulkan/headless.rs:55	検証カウンタを複製する	検証カウンタ
+名詞	crates/blitz_render/src/vulkan/headless.rs:59	資源の確保係を貸す	資源の確保係
+calc	crates/blitz_render/src/vulkan/headless.rs:67	タイムスタンプ計測条件を調べる	タイムスタンプ計測条件 / calcタイムスタンプ計測条件
+名詞	crates/blitz_render/src/vulkan/instance.rs:15	拡張一覧	拡張List
+名詞	crates/blitz_render/src/vulkan/pipeline.rs:59	ディスクリプタlayout一覧	ディスクリプタレイアウトList
+名詞	crates/blitz_render/src/vulkan/skinning.rs:38	行列一覧	行列List / スキン行列の並び
+名詞	crates/blitz_render/src/vulkan/swapchain.rs:20	画像一覧	画像List
+名詞	crates/blitz_render/src/vulkan/swapchain.rs:21	画像ビュー一覧	画像ビューList
+try_	crates/blitz_render/src/vulkan/ui.rs:113	try_on見送ったフレーム	try_onフレーム見送り / try_onフレームの見送り
+名詞	crates/blitz_render/src/vulkan/xpbd計測の資源.rs:37	色の区間一覧	色の区間List
+名詞	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:16	フィールド一覧	フィールドList
+try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読み取る	try_parseシェーダー構造体の並び / try_parse構造体の並び
+名詞	crates/blitz_render/src/vulkan/シャドウマップ.rs:33	距離区分別のビュー一覧	距離区分別のビューList / 距離区分別のビューの並び
+名詞	crates/blitz_render/src/vulkan/ディスクリプタ索引機能.rs:33	不足一覧	不足List / 不足項目List
+try_	crates/blitz_render/src/vulkan/パイプライン台帳.rs:64	try_参照する	try_findパイプライン / try_パイプライン
+to	crates/blitz_render/src/vulkan/合成深度の注入.rs:54	バイト列へ写す	toバイト列 / バイト列へコピーする
+on	crates/blitz_render/src/vulkan/実表示計測.rs:76	スワップチェーンを作り直した	onスワップチェーン再構築 / onスワップチェーン再作成
+to	crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs:15	映し方のシェーダーの番号	toシェーダー番号 / to映し方のシェーダー番号
+名詞	crates/blitz_render/src/vulkan/材質変種.rs:25	シェーディングモデル種別	シェーディングモデルKind
+into	crates/blitz_render/src/vulkan/点光源の影の描画定数.rs:28	バイト列	intoバイト列
+iter	crates/blitz_render/src/vulkan/点光源の影の描画計画.rs:66	灯を宣言の順に返す	iter点光源 / iter影を落とす点光源
+to	crates/blitz_render/src/vulkan/重ね描き.rs:108	to頂点の数のu32	to頂点数u32 / to_u32頂点数
+to	crates/blitz_render/src/vulkan/allocator/フレームスロットごとのバッファdef.rs:59	控え一覧を返す	to控えList / 全バッファの複製List
+名詞	crates/blitz_render/src/vulkan/allocator/メモリ置き場.rs:10	メモリ置き場	メモリ置き場Kind / メモリ配置Kind
+as	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef.rs:39	写像で触る長さが確保量に収まることを確かめる	assert_写像長が確保量以内 / check写像長が確保量以内
+名詞	crates/blitz_render/src/vulkan/allocator/専用メモリ付きバッファdef.rs:47	控えを返す	複製する / clone_ハンドル
+from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意化def.rs:18	色と深度へ描く	from色と深度 / from色と深度形式
+from	crates/blitz_render/src/vulkan/パイプライン台帳/描画先の一意化def.rs:26	深度だけへ描く	from深度のみ / from深度形式のみ
+名詞	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:17	照明束縛レイアウト	照明束縛レイアウトKind
+from	crates/blitz_render/src/vulkan/パイプライン台帳/照明束縛レイアウトdef.rs:24	契約から選ぶ	from契約 / from照明問い合わせ契約
+名詞	crates/blitz_render/src/vulkan/cloth/buffers.rs:26	介入一覧	フレームスロットごとの介入バッファ / 介入バッファ
+名詞	crates/blitz_render/src/vulkan/cloth/buffers.rs:27	定数一覧	フレームスロットごとの定数バッファ / 定数バッファ
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/クエリプールdef.rs:35	積み始めに書く計測のクエリ	開始時計測クエリKind / 積み始めの計測クエリKind
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/パスのクエリの割り当てdef.rs:25	積んだパスのクエリ	コマンドバッファのパスクエリKind / 積まれたパスクエリKind
+from	crates/blitz_render/src/vulkan/パス別gpu計測/パスのクエリの割り当てdef.rs:40	fromプールのリセットを積んで	fromリセット済みプール / fromプールリセット
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/パス別gpu計測def.rs:108	分布一覧を取得する	分布一覧
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs:12	共有の焼き上げの有無	共有の焼き上げの有無Kind / 共有焼き上げKind
+名詞	crates/blitz_render/src/vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs:54	フレームのGPU時間の読み出し	フレームのGPU時間の読み出し結果Kind / フレームGPU時間の計測状態Kind
+名詞	crates/blitz_render/src/vulkan/xpbd計測の資源/pipelines.rs:15	方式の工程	方式別工程Kind / 方式の工程Kind
+to	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:52	to転送の材料	to解析入力の注入 / calc解析入力の注入
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:76	検収の注入	検収の注入Kind
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs.rs:54	間接照明の焼く組	間接照明の焼き上げKind / 間接照明の生成対象Kind
+名詞	crates/blitz_render/src/vulkan/遠方環境の照明資源/inputs.rs:60	鏡面畳込み一覧	鏡面畳込みList / 鏡面畳込み生成入力List
+find	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:48	to派生表現へ直に与える注入	find解析入力の注入 / to解析入力の注入
+find	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:49	to遠方環境へ与える注入	find焼かせる注入 / to焼かせる注入
+calc	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:57	計算で焼く段の入力一覧	calc計算で焼く段の入力List
+calc	crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs:64	計算で焼く段を集める	calc計算で焼く段の生成入力List
+名詞	crates/blitz_render/src/vulkan/texture/create.rs:22	縮小段の積み方	縮小段の積み方Kind
+名詞	crates/blitz_render/src/vulkan/texture/create.rs:56	縮小段の積み方を選ぶ	縮小段の積み方を判定する
+名詞	crates/blitz_render/src/vulkan/texture/upload.rs:56	全レベルをshader_readへ切り替える	全縮小段をシェーダー読み取り専用レイアウトへ切り替える / 全段をシェーダー読み取り専用へ切り替える
+try_	crates/blitz_render/src/vulkan/texture/形式の対応.rs:17	try_vulkan形式を選ぶ	try_vulkan形式を判定する
+calc	crates/blitz_render/src/vulkan/texture/upload/copy.rs:49	toコピー領域	calcコピー領域
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:27	レベルをsrcへ切り替える	段を転送元レイアウトへ切り替える
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:43	レベルをshader_readへ切り替える	段をシェーダー読み取り専用へ切り替える
+名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:64	最終レベルをshader_readへ切り替える	最終段をシェーダー読み取り専用へ切り替える
+calc	crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs:15	toバイト列	calcバイト列
+try_	crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示.rs:17	try_calc空パス定数の書込指示	try_空パス定数の書き込み指示を判定する
+名詞	crates/blitz_render/src/vulkan/局所可視性の資源def/bind.rs:18	資源を束縛する	ディスクリプタへ画像を書き込む / ディスクリプタを更新する
+to	crates/blitz_render/src/vulkan/局所可視性の資源def/fill.rs:65	消去色へ写す	toクリアカラー / to消去色
+名詞	crates/blitz_render/src/vulkan/自動露出の資源/bind.rs:17	資源を束縛する	ディスクリプタへ資源を書き込む / ディスクリプタを更新する
+from	crates/blitz_render/src/vulkan/自動露出の資源/readback.rs:22	観測へ組む	fromバッファデータ / to観測値
+名詞	crates/blitz_render/src/vulkan/材質変種/error.rs:10	材質能力Error	材質能力の判定Error / 材質変種キーの解決Error
+名詞	crates/blitz_render/src/vulkan/材質変種/シェーディングモデル種別def.rs:11	シェーディングモデル種別	シェーディングモデルKind
+try_	crates/blitz_render/src/vulkan/材質変種/材質の3軸def.rs:35	try_変種キーへ正規化する	try_into材質変種キー / try_to材質変種キー
+try_	crates/blitz_render/src/vulkan/材質変種/材質の3軸def.rs:36	try_モデルと表面描画状態から変種キーを参照する	try_find変種キー / try_to変種キー
+名詞	crates/blitz_render/src/vulkan/材質変種/材質変種キーdef.rs:16	材質変種キー	材質変種Kind / 材質変種キーKind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:10	アルファ様式	アルファKind / アルファ処理Kind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:19	面の向き	描画面Kind / カリングKind / 面の向きKind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:25	深度書込	深度書き込みKind / 深度書き込み有効か
+名詞	crates/blitz_render/src/vulkan/材質変種/能力表/モデルの表.rs:18	描画能力	描画対応Kind / 描画能力Kind
+find	crates/blitz_render/src/vulkan/材質変種/能力表/モデルの表.rs:65	モデルの表を参照する	モデルの能力表 / findモデルの能力表
+try_	crates/blitz_render/src/vulkan/readback/buffer.rs:26	収まるなら寸法を記録し直す	収まるなら寸法を更新するか / try_寸法を更新する
+to	crates/blitz_render/src/vulkan/重ね描き.rs:108	to頂点の数のu32	to_u32の頂点数 / to頂点数u32
+名詞	crates/blitz_render/src/vulkan/headless.rs:59	資源の確保係を貸す	資源の確保係
+try_	crates/blitz_render/src/vulkan/headless/validation.rs:54	try_層と拡張の有無を調べる	try_検証層の状況を判定する / try_層と拡張の有効性を判定する
+名詞	crates/blitz_render/src/vulkan/空の処理位置の資源.rs:1	空パイプラインと、ベイク済み画像を参照する標本ディスクリプタと空中遠近合成の一式。	空パイプラインと、ベイク済み画像を参照する標本ディスクリプタと空中遠近合成の資源。
+try_	crates/blitz_render/src/vulkan/物理デバイスの選定.rs:21	try_物理デバイスとキューファミリを選定する	try_find物理デバイスとキューファミリ
+try_	crates/blitz_render/src/vulkan/物理デバイスの選定/choose.rs:13	try_選ぶ	try_find適合候補添字 / try_find候補添字
+to	crates/blitz_render/src/vulkan/物理デバイスの選定/choose.rs:31	索引の不足を報告する	to索引不足Error / calc索引不足Error
+on	crates/blitz_render/src/vulkan/実表示計測.rs:76	スワップチェーンを作り直した	onスワップチェーン再作成 / onスワップチェーン再構築
+try_	crates/blitz_render/src/vulkan/可視id列バッファ/write.rs:12	try_書き込む	try_write可視id列
+try_from	crates/blitz_render/src/vulkan/全画面パスのパイプライン.rs:77	try_生成結果から取り出す	try_from生成結果
+名詞	crates/blitz_render/src/vulkan/シャドウマップ.rs:33	距離区分別のビュー一覧	距離区分別のビューList / 距離区分別のビューの並び
+try_	crates/blitz_render/src/vulkan/swapchain/select.rs:9	try_形式を選ぶ	try_find形式
+try_	crates/blitz_render/src/vulkan/swapchain/select.rs:32	try_提示モードを選ぶ	try_提示モードを判定する
+into	crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def.rs:22	gpu境界用u32	into_u32 / as_u32
+to	crates/blitz_render/src/vulkan/合成深度の注入.rs:54	バイト列へ写す	toバイト列 / バイト列へ変換する
+to	crates/blitz_render/src/vulkan/material_record/bytes.rs:27	層ごとのタイル倍率をvec4へ写す	toタイル倍率vec4 / 層ごとのタイル倍率をvec4へ変換する
+try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読み取る	try_parseシェーダー構造体 / try_parse構造体宣言
+名詞	crates/blitz_render/src/vulkan/material_record.rs:1	material_record	材質レコード / 材質レコードバッファ
+名詞	crates/blitz_render/src/vulkan/geometry.rs:1	geometry	ジオメトリ / ジオメトリバッファ
+名詞	crates/blitz_render/src/vulkan/depth.rs:1	depth	深度 / 深度バッファ
+名詞	crates/blitz_app/src/reports/game.rs:38	番号を返す	番号 / 値
+to	crates/blitz_app/src/reports/gpu時間の表.rs:26	分布を並べる	to表示文字列 / to書式化文字列 / 分布の書式化
+try_calc	crates/blitz_app/src/reports/xpbd並列方式の計測.rs:60	try_参照計算を回す	try_calc参照 / try_参照計算を実行する
+print	crates/blitz_app/src/reports/クラスタの割り当て.rs:27	読み戻せなかったことを告げる	print読み戻し失敗理由 / print読み戻せなかった理由
+print	crates/blitz_app/src/reports/動きベクトル.rs:25	見送りを報告する	print見送り理由 / print見送り
+calc	crates/blitz_app/src/reports/動きベクトル.rs:48	数え上げる	calc動きベクトルの統計 / calc画素集計
+print	crates/blitz_app/src/reports/大気のベイク済み画像.rs:84	生成の条件を報告する	print生成の条件 / print生成条件
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/rows.rs:61	テクセルを参照する	テクセル / テクセル値
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/報告error.rs:8	GPU生成失敗	GPU生成Error / GPU生成
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/実行の行.rs:26	不一致数	calc不一致数 / calc不一致の件数
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/成分の件数.rs:16	数え上げる	calc破れの数 / calc破れの集計
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の統計.rs:30	代表透過率の破れを数える	calc代表透過率の破れ / calc透過率の破れ
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の行.rs:40	ボクセルを参照する	ボクセル / ボクセル値
+try_calc	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の観測条件.rs:22	try_空中遠近の観測条件を組み立てる	try_calc空中遠近観測条件 / try_calc観測条件
+to	crates/blitz_app/src/reports/実表示間隔.rs:37	間隔の一覧を集める	to間隔List / to間隔の一覧
+to	crates/blitz_app/src/reports/実表示間隔.rs:41	停止時間の一覧を集める	to停止時間List / to停止時間の一覧
+print	crates/blitz_app/src/reports/局所可視性.rs:47	見送りを報告する	print見送り / print見送り理由
+to	crates/blitz_app/src/reports/局所可視性.rs:52	性質を並べる	to性質文字列 / to表示文字列
+to	crates/blitz_app/src/reports/局所可視性.rs:59	真偽を文字列にする	to真偽文字列
+check	crates/blitz_app/src/reports/局所可視性.rs:65	寸法の一致を確かめる	check寸法の一致
+try_calc	crates/blitz_app/src/reports/布のxpbd参照比較.rs:29	try_参照計算を回す	try_calc参照 / try_参照計算を実行する
+to	crates/blitz_app/src/reports/影の距離区分の割り当て.rs:25	分け方の呼び名	to分け方の呼び名 / to分け方の名称
+to	crates/blitz_app/src/reports/影の距離区分の割り当て.rs:33	境界の文字列	to境界文字列 / to境界の表示文字列
+to	crates/blitz_app/src/reports/描画の発行.rs:38	段別個体数を並べる	to段別個体数文字列 / to表示文字列
+to	crates/blitz_app/src/reports/描画の発行.rs:89	距離区分別の可視数を並べる	to距離区分別の可視数文字列 / to表示文字列
+print	crates/blitz_app/src/reports/時間再構成.rs:20	フレーム間差分を報告する	printフレーム間差分
+print	crates/blitz_app/src/reports/時間再構成.rs:26	無効化直後を報告する	print無効化直後
+print	crates/blitz_app/src/reports/時間再構成.rs:32	要約を報告する	print要約
+print	crates/blitz_app/src/reports/時間再構成.rs:37	注入の突き合わせを報告する	print注入の突き合わせ
+print	crates/blitz_app/src/reports/時間再構成.rs:44	見送りを報告する	print見送り
+print	crates/blitz_app/src/reports/空の代表画素.rs:42	代表画素を照合する	print空の代表画素の照合 / print代表画素の照合
+to	crates/blitz_app/src/reports/空中遠近の最遠距離.rs:17	距離の表記	to距離の表記 / to距離文字列
+名詞	crates/blitz_app/src/reports/立方体画像の面境界.rs:16	テクセルの取り出し	テクセル参照 / テクセルの取得
+calc	crates/blitz_app/src/reports/立方体画像の面境界.rs:34	面境界を突き合わせる	calc面境界の観測 / calc面境界の突き合わせ
+to	crates/blitz_app/src/reports/終了時の報告.rs:25	パス別gpu時間を取得する	パス別gpu時間の表 / to_gpu時間の表
+to	crates/blitz_app/src/reports/自動露出.rs:28	探り色の照合	to探り色照合文字列 / 探り色の照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:39	ヒストグラムの照合	toヒストグラム照合文字列 / ヒストグラムの照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:55	補正段の照合	to補正段照合文字列 / 補正段の照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:82	真偽を文字列にする	to真偽文字列
+try_calc	crates/blitz_app/src/reports/遠方環境.rs:53	try_尺度を作る	try_calc尺度 / try_from空描画
+try_calc	crates/blitz_app/src/reports/遠方環境.rs:58	try_円盤だけ変えた尺度を作る	try_calc円盤変更尺度
+try_to	crates/blitz_app/src/reports/遠方環境の派生表現.rs:72	try_丸めた環境	try_to丸めた環境 / try_to半精度丸め環境
+print	crates/blitz_app/src/reports/遠方環境の消費の照合.rs:46	代表板を照合する	print代表板の照合 / print代表板の照合行
+try_	crates/blitz_app/src/reports/遠方環境の消費の照合.rs:54	try_板1枚を照合する	try_print板1枚の照合 / try_print板の照合行
+to	crates/blitz_app/src/reports/xpbd並列方式の計測/計測の題材def.rs:79	to_u32の数	to_u32
+try_calc	crates/blitz_app/src/reports/xpbd並列方式の計測/cpuの参照計算.rs:20	try_参照計算を回す	try_calc参照計算 / try_参照計算を進める
+to	crates/blitz_app/src/reports/xpbd並列方式の計測/lines.rs:71	方式の報告の語を選ぶ	to_方式の報告の語 / 方式の呼び名
+calc	crates/blitz_app/src/reports/局所可視性/面の性質def.rs:27	面の性質を読む	calc面の性質 / from符号値
+to	crates/blitz_app/src/reports/空の代表画素/srgbの符号化.rs:5	to_srgbの8ビット相当	to_srgb_u8相当 / to_srgb8ビット値
+try_to	crates/blitz_app/src/reports/空の代表画素/画素の視線.rs:49	try_単位化する	try_to単位ベクトル / try_calc正規化
+名詞	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの取り出し.rs:1	テクセルの取り出し	テクセル参照 / テクセルの取得
+find	crates/blitz_app/src/reports/立方体画像の面境界/最近傍のテクセル.rs:12	辺の上で最も近い添字	find辺の上で最も近い添字 / calc辺の上で最も近い添字
+find	crates/blitz_app/src/reports/立方体画像の面境界/辺の対.rs:59	相手側の辺	find相手側の辺 / find共有する辺
+calc	crates/blitz_app/src/reports/遠方環境/キーの判定の行.rs:53	鍵を導く	キーを導出する / calcキー
+find	crates/blitz_app/src/reports/遠方環境の派生表現/方向性の行.rs:28	最詳細段を取る	最詳細段 / find最詳細段
+名詞	crates/blitz_app/src/reports/遠方環境の消費の照合/injection_dispatch.rs:1	injection_dispatch	注入の振り分け / 注入の分岐
+try_to	crates/blitz_app/src/reports/遠方環境の消費の照合/projection.rs:47	try_画素番号へ直す	try_to画素番号
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/projection.rs:60	切り捨てる	calc切り捨て / floor_to_u32
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/期待の色.rs:56	反射させる	calc反射方向
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:37	段を混ぜる	calc段の補間色 / calc段間の補間色
+to	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:60	添字を実数へ直す	to_f64 / 添字to_f64
+名詞	crates/blitz_app/src/世界実行def/contract.rs:7	世界の形を尋ねる口の実装エラー	世界の形を尋ねる口の実装Error
+to	crates/blitz_app/src/世界実行def/contract/カメラの入力.rs:17	to遮蔽の判定の状態遷移パラメータ	to遮蔽の判定Parameter
+名詞	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef.rs:9	移動と到達判定の有無kinddef	移動と到達判定の有無def
+to	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef.rs:63	to胴体の移動の状態遷移parameter	to胴体の移動の状態遷移Parameter
+to	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/ゲームの規則の実装.rs:61	足元の地面の高さへ写す	to足元の地面の高さ / 足元の地面の高さへ変換する
+calc	crates/blitz_app/src/世界実行def/game/操作の台本.rs:37	calc刻みの番号から操作入力	calc刻みの操作入力 / calc操作入力
+calc	crates/blitz_app/src/世界実行def/game/読込時の向き.rs:23	世界での向きを読込時からの回転角へ写す	calc読込時からの回転角 / 世界での向きを読込時からの回転角へ変換する
+to	crates/blitz_app/src/世界実行def/ゲームの規則def/ゲームへの刻み入力def.rs:37	to適用の方式を通した操作の意図	toゲームの操作意図 / calc適用の方式を通した操作の意図
+try_	crates/blitz_app/src/世界実行def/ゲームの規則def/ゲームへの刻み入力def.rs:47	try_世界の形を尋ねる口を組む	try_世界の形への問い合わせを作る / try_to世界の形を尋ねる口
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:55	跳ばしたプレイヤーを前後とも書き込む	set再配置したプレイヤーの前と現在 / set瞬間移動したプレイヤーの前と現在
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:67	跳ばした大域の位置と向きを前後とも書き込む	set再配置した大域の位置と向きの前と現在 / set瞬間移動した大域の位置と向きの前と現在
+mut	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:73	確定値を借りる	確定値mut
+from	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/前と現在の確定値def.rs:18	どちらも同じ値で始める	from初期確定値 / from同じ確定値
+take	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:40	指定一覧を預ける	take指定一覧 / take指定list
+set	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:44	指定一覧を戻す	set指定一覧
+try_from	crates/blitz_app/src/世界実行def/世界の形のポート.rs:38	try_組む	try_from高さ場の読み口と出どころ
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:12	try_地表の問い合わせ結果を写す	try_to掃引の答え
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:27	try_世界の形の答えを写す	try_to掃引の答え
+to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:36	完全性を写す	to掃引の完全性
+try_to	crates/blitz_app/src/世界実行def/世界の形のポート/答えの写像.rs:44	try_接触を写す	try_to掃引の接触 / try_from動けた割合と位置と法線
+try_	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:41	try_updateこの描画の世界を描画機会の時間意味で	try_update描画機会の世界 / try_updateフレーム状態
+take	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:52	動く個体の大域の位置と向きの指定一覧を預ける	take動く個体の大域の位置と向きの指定一覧
+set	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:55	動く個体の大域の位置と向きの指定一覧を戻す	set動く個体の大域の位置と向きの指定一覧
+try_	crates/blitz_app/src/世界実行def/世界実行の入口def.rs:61	try_カタログから高さ場を読み込む	try_readカタログの高さ場 / try_read高さ場
+名詞	crates/blitz_app/src/世界実行def/呼ばれた処理def.rs:46	set呼ばれた処理を末尾へ足す	push呼ばれた処理 / 呼ばれた処理を末尾へ追加する
+take	crates/blitz_app/src/世界実行def/呼ばれた処理def.rs:51	呼ばれた処理を取り出して空にする	take呼ばれた処理List / take呼ばれた処理
+to	crates/blitz_app/src/世界実行def/問い合わせ件数の分布def.rs:76	to合計の倍精度	to倍精度 / to_f64
+to	crates/blitz_app/src/世界実行def/地面の高さ.rs:9	足元の地面の高さへ写す	to足元の地面の高さ
+名詞	crates/blitz_app/src/cli/起動引数の解析error.rs:12	起動引数の解析Error	起動引数のparseError
+名詞	crates/blitz_app/src/cli.rs:61	起動引数の解析error	起動引数のparse_error / 起動引数のparseError
+try_	crates/blitz_app/src/cli/parse.rs:13	try_引数を解析する	try_parse引数
+try_	crates/blitz_app/src/cli/xpbd並列方式の計測の要求.rs:94	try_数を読む	try_parse数 / try_parse_u32
+try_	crates/blitz_app/src/cli/ibl_step_scan_args.rs:33	try_数を読む	try_parse数 / try_parse_u16
+try_	crates/blitz_app/src/cli/画面の画素の引数.rs:31	try_一組を読む	try_parse画面画素位置 / try_parse画素の組
+try_	crates/blitz_app/src/cli/地形詳細段の継ぎ目検査の引数.rs:33	try_成分を読む	try_parse成分 / try_parse_i32成分
+try_	crates/blitz_app/src/cli/地形詳細段の継ぎ目検査の引数.rs:38	try_u8を読む	try_parse_u8
+try_	crates/blitz_app/src/cli/自動露出の探針の引数.rs:23	try_成分を読む	try_parse色成分 / try_parse_f32成分
+try_	crates/blitz_app/src/cli/xpbd並列方式の計測の要求.rs:103	try_値を求める	try_値を取り出す / try_次の値
+find	crates/blitz_app/src/cli/parse.rs:14	計測の要求を見分ける	find計測の要求
+find	crates/blitz_app/src/cli/parse.rs:17	報告だけの要求を見分ける	find報告だけの要求
+名詞	crates/blitz_app/src/cli/シーンの選択/parse.rs:13	文字列から世界の種別を見分ける	文字列から世界の種別を判定する / 世界の種別を判定する
+find	crates/blitz_app/src/cli/シーンの選択/parse.rs:20	名前つきの世界を見分ける	名前つきの世界を判定する / find名前つきの世界
+名詞	crates/blitz_app/src/cli/シーンの選択/parse.rs:49	接頭辞の群を見分ける	接頭辞から世界の種別を判定する / 接頭辞の群を判定する
+mut	crates/blitz_app/src/cli/アニメーションのブレンド係数def.rs:54	スライダーへ貸す	値mut / 生値mut
+try_	crates/blitz_app/src/cli/types/default.rs:13	try_既定値	try_new / try_from引数一覧と既定置き場
+try_	crates/blitz_app/src/cli/パスの引数.rs:32	try_calcシェーダー入口	try_引数または既定のシェーダー入口 / try_決定シェーダー入口
+to	crates/blitz_app/src/cli/シーンの選択/差し替える生成物の対def.rs:54	安定idへ写す	toアセットID / アセットID_from文字列
+名詞	crates/blitz_app/src/cli.rs:6	depth_prepass_args	深度プリパスの引数
+名詞	crates/blitz_app/src/cli.rs:7	ibl_step_scan_args	段差走査の引数 / ibl段差走査の引数
+名詞	crates/blitz_app/src/cli.rs:4	cloth_bending_compliance	布の曲げのコンプライアンスの引数
+名詞	crates/blitz_app/src/cli.rs:5	cloth_compliance	布のコンプライアンスの引数
+名詞	crates/blitz_app/src/cli/types.rs:4	launch_mode	起動モードdef / 起動モード
+try_	crates/blitz_app/src/cli/値の引数.rs:13	try_frames引数を処理する	try_parse_frames引数 / try_frames引数から起動モード
+check	crates/blitz_app/src/smoke.rs:51	アニメーション差分を判定する	checkアニメーション差分
+名詞	crates/blitz_app/src/smoke.rs:58	スモークアクション	スモーク動作Kind / スモーク操作Kind
+名詞	crates/blitz_app/src/smoke/plan.rs:7	現在フレームから複数描画対象の動作を導出する	現在フレームから複数描画対象の動作を判定する / 描画機会の番号から複数描画対象の動作を判定する
+名詞	crates/blitz_app/src/smoke/plan.rs:53	読み戻しだけの動作を導出する	読み戻しだけの動作を判定する / 読み戻しのみ動作
+名詞	crates/blitz_app/src/smoke/uiだけの描画との交互の計画.rs:38	calc描画機会の番号からuiだけの描画との交互の動作	描画機会の番号からUIのみ描画との交互動作を判定する
+名詞	crates/blitz_app/src/smoke/uiだけの描画との交互の計画.rs:43	calc描画機会の番号からシーンを描く場所	描画機会の番号からシーンを描く場所を判定する
+名詞	crates/blitz_app/src/smoke/シーンの矩形の判定def.rs:8	シーンの矩形の判定	シーンの矩形の判定Kind / シーンの矩形の検証動作Kind
+check	crates/blitz_app/src/smoke/シーンの矩形の検証の経過def.rs:36	try_原点を動かした圧縮前のhdrを比べる	check原点移動後の高ダイナミックレンジ画像の一致
+check	crates/blitz_app/src/smoke/シーンの矩形の検証の経過def.rs:41	try_原点を動かした提示画像を比べる	check原点移動後の提示画像の一致
+名詞	crates/blitz_app/src/smoke/世界ごとの計画.rs:11	世界ごとの動作を導出する	世界ごとの動作を判定する
+名詞	crates/blitz_app/src/smoke/布の付け外しの期待def.rs:11	布の付け外しの期待	布の付け外し期待Kind / 布の検証期待条件Kind
+名詞	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef.rs:11	先頭の視点だけが積むパスの名前一覧	先頭の視点だけが積むパスの名前List / 先頭の視点だけが積むパスの名前の並び
+check	crates/blitz_app/src/smoke/平行投影の完全な描き方の計画/視点ごとに積んだパスdef.rs:28	try_時間再構成を使う世界の期待を満たす	check時間再構成を使う世界の期待 / check時間再構成世界のパス構成
+名詞	crates/blitz_app/src/smoke/書き換えの適用の待ち合わせdef.rs:31	書き換えの適用の待ちError	書き換え適用の待機Error
+from	crates/blitz_app/src/smoke/execution/construction.rs:9	try_from起動設定	from起動設定
+iter	crates/blitz_app/src/smoke/画素の判定/uiだけの描画の画素の判定.rs:34	位置の一覧	iter位置
+from	crates/blitz_app/src/smoke/画素の判定/シーンの矩形の画素の判定/矩形の中の位置def.rs:14	提示画像の中の位置から原点を引いて作る	from提示画像位置と原点
+check	crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定.rs:13	check左右の矩形の中が一致する	check左右の矩形の一致
+名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:15	画素の区分	画素の区分Kind / 画素区分Kind
+名詞	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/床の画素の範囲def.rs:50	calc画素の区分	画素の区分を判定する
+try_	crates/blitz_app/src/smoke/画素の判定/平行投影の完全な描き方の画素の判定/矩形の画素def.rs:52	try_矩形の全画素を読む	try_read矩形全画素 / try_from画像と矩形
+from	crates/blitz_app/src/app/create.rs:53	起動設定から作る	from起動設定
+empty	crates/blitz_app/src/app/create.rs:55	何も付けていない状態から始める	empty / new
+empty	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:37	布を持たない状態から始める	empty / new
+take	crates/blitz_app/src/app/draw_bundle_ledger.rs:63	受け皿を預ける	take受け皿 / takeバッファ
+set	crates/blitz_app/src/app/draw_bundle_ledger.rs:67	受け皿を戻す	set受け皿 / setバッファ
+on	crates/blitz_app/src/app/handler.rs:28	メインでないウインドウの出来事を受ける	onサブウインドウイベント / on副ウインドウイベント
+take	crates/blitz_app/src/app/window_setup.rs:64	描画シーンを手放して登録内容を返す	take登録内容
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:85	レンダラーmutと視点の番号	レンダラーと視点の番号mut
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:89	ゲームの画面を借りる	画面へ重ねるuimut / ゲーム画面mut
+from	crates/blitz_app/src/app/布の参照比較def.rs:32	始める	from題材 / new
+zero	crates/blitz_app/src/app/時間進行配線def.rs:68	起動時の最初	zero / new / 初期値
+名詞	crates/blitz_app/src/app/検収の起動設定def.rs:72	この描画の検収の経路を選ぶ	検収の経路を判定する
+名詞	crates/blitz_app/src/app/時間帯/wiring.rs:44	天空の見え方を見る	天空の見え方
+update	crates/blitz_app/src/app/時間帯/wiring.rs:49	この描画の時計と露出を進める	update時計と露出
+名詞	crates/blitz_app/src/app/時間帯/段差走査def.rs:13	presence	撮影の有無
+名詞	crates/blitz_app/src/app/時間帯/段差走査def.rs:17	shot	撮影指定 / 撮影
+try_calc	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tests.rs:17	calc見え方	try_calc見え方
+名詞	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入.rs:14	canon	正本
+名詞	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入.rs:16	synthesis	合成入力の生成 / 合成
+to	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/synthesis/value.rs:23	小さい整数へ	to実数 / 小さい整数を実数へ変換する
+名詞	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/明るさの圧縮前の画像の書き出し.rs:57	hdrパス	明るさ圧縮前画像のパス / 高ダイナミックレンジ画像のパス
+名詞	crates/blitz_app/src/app/streaming.rs:49	差し替え前の実破棄待ち束	差し替え前の実破棄待ち描画束IDList / 差し替え前の実破棄待ちの描画束IDList
+check	crates/blitz_app/src/app/streaming.rs:63	try_チャンク目録の一辺を検査する	checkチャンク目録の一辺 / check一辺
+take	crates/blitz_app/src/app/streaming.rs:78	地形詳細段選択を預かる	take地形詳細段選択
+try_calc	crates/blitz_app/src/app/streaming/チャンク目録の差し替え.rs:12	try_旧世界の束一覧を集める	try_calc旧世界の描画束IDList / try_旧世界の描画束IDListを生成する
+名詞	crates/blitz_app/src/app/streaming/measurement.rs:21	処理時間一覧ms	処理時間msList / 処理時間List_ms
+名詞	crates/blitz_app/src/app/streaming/presence.rs:22	配線を借りる	配線
+名詞	crates/blitz_app/src/app/streaming/route.rs:17	プレイヤー位置決定	プレイヤー位置決定Kind / プレイヤー位置源Kind
+take	crates/blitz_app/src/app/streaming/地形詳細段の同期.rs:55	束別選択を預ける	take束別選択
+名詞	crates/blitz_app/src/app/streaming/地形詳細段の同期.rs:76	座標別の段を参照する	座標別の段
+to	crates/blitz_app/src/app/シーンの初期カメラ.rs:40	calc既定の起動の初期カメラ	to既定の起動の初期カメラ / to既定の初期カメラ
+to	crates/blitz_app/src/app/検収の観測def/summary.rs:24	to終了時の統計	to検収の観測の統計
+名詞	crates/blitz_app/src/app/検収の観測def/区間計測def.rs:11	時間一覧ms	時間msList
+名詞	crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定/二つの視点の判定.rs:12	番号一覧	番号List
+名詞	crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定/平行投影の完全な描き方の判定.rs:19	平行投影の視点の位置一覧	平行投影の視点の位置List
+calc	crates/blitz_app/src/app/時間進行配線def/時間進行の構成値def.rs:46	蓄積を上限で切り詰める	calc上限で切り詰めた蓄積 / calc上限で切り詰めた秒 / calc切り詰め蓄積
+try_to	crates/blitz_app/src/app/シーンの初期ライティング.rs:30	try_toシーンの初期ライティング	try_toライティング入力 / try_to初期ライティング入力
+名詞	crates/blitz_app/src/app/資源の配線def/ストリーミングを進める.rs:18	カタログを参照する	カタログ
+名詞	crates/blitz_app/src/app/布の構築/布の構築errordef.rs:9	布の生成の失敗	布の生成Error / 布生成
+名詞	crates/blitz_app/src/app/布の構築/布の構築errordef.rs:15	拘束グラフの組み立ての失敗	拘束グラフ生成Error / 拘束グラフ組み立て
+take	crates/blitz_app/src/app/visibility.rs:91	受け皿を預ける	take可視選択バッファ / take受け皿
+iter	crates/blitz_app/src/app/visibility/registry.rs:32	走査する	iter_登録mut / iter_群可視材料mut / iter_mut
+名詞	crates/blitz_app/src/app/visibility/settings.rs:39	段選択方式を選ぶ	段選択方式を判定する
+into	crates/blitz_app/src/app/visibility/判定範囲の組def.rs:39	配列にする	into固定長配列 / into距離区分配列 / into配列
+as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:21	可視選択を見る	可視選択 / as可視選択
+as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:25	プリミティブ発行を見る	プリミティブ発行 / asプリミティブ発行
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef.rs:33	何も付けていない状態から始める	new / empty
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def.rs:34	布を持たない状態から始める	new / empty
+new	crates/blitz_app/src/app/スキンと布の入力の出どころdef/布の配線def/掴み介入の発行def.rs:21	掴んでいない状態から始める	new / empty
+as	crates/blitz_app/src/app/ゲームのウインドウdef.rs:51	描画の最中に借りる	as_mut / unwrap_mut / ゲームのウインドウmut
+as	crates/blitz_app/src/app/ゲームのウインドウdef.rs:59	描画の最中に見る	as_ref / unwrap_ref / ゲームのウインドウ
+mut	crates/blitz_app/src/app/ゲームのウインドウdef.rs:89	ゲームの画面を借りる	画面へ重ねるuimut / 画面へ重ねるui_mut
+try_	crates/blitz_app/src/app/ゲームのウインドウdef/検証の追加の描画先def.rs:84	try_二つ目のウインドウの出来事を受ける	try_on二つ目のウインドウWindowEvent / try_on二つ目のウインドウイベント
+calc	crates/blitz_app/src/app/window_setup/粒子の描画の指定.rs:36	次の球面座標を作る	calc次の球面座標
+calc	crates/blitz_app/src/app/window_setup/粒子の描画の指定.rs:43	次の一様乱数を作る	calc次の一様乱数
+on	crates/blitz_app/src/app/handler.rs:28	メインでないウインドウの出来事を受ける	on副ウインドウWindowEvent / on副ウインドウイベント / on二つ目のウインドウイベント
+on	crates/blitz_app/src/app/handler/画面へ重ねるuiの表示切り替え.rs:11	f3押下を確認する	onF3押下 / f3押下時に開発パネルを切り替える
+名詞	crates/blitz_app/src/app/視点の配線def.rs:86	視点の履歴を見る	視点の履歴
+名詞	crates/blitz_app/src/app/視点の配線def.rs:105	カメラを見る	カメラ
+apply	crates/blitz_app/src/app/自己操作の配線def/個体詳細段探査def.rs:26	適用する	apply探査 / applyカメラずれ
+名詞	crates/blitz_app/src/app/検収の起動設定def.rs:72	この描画の検収の経路を選ぶ	この描画の検収の経路を判定する / 検収の経路を判定する
+名詞	crates/blitz_app/src/app/検収の起動設定def/書き出しの経路.rs:24	ダンプの経路を選ぶ	ダンプの経路を判定する
+try_	crates/blitz_app/src/app/シーンの読み込み.rs:31	try_チャンク目録を構築する	try_readチャンク目録 / try_チャンク目録を読み込む
+new	crates/blitz_app/src/app/create/時間進行の構成値の組み立て.rs:16	from既定の基本刻みと上限	new / Default トレイトの実装
+名詞	crates/blitz_app/src/error/埋め込みシェーダーの組み立てエラーからの変換.rs:1	埋め込みシェーダーの組み立てエラーからの変換	埋め込みシェーダーの組み立てerrorからの変換
+from	crates/blitz_app/src/error/平行投影の完全な描き方の判定失敗の作り方.rs:7	from平行投影の完全な描き方の判定失敗	from平行投影の判定失敗理由
+try_	crates/blitz_app/src/実行時アセット置き場def.rs:47	try_生成台帳の公開内容を読む	try_read生成台帳の公開内容
+try_	crates/blitz_app/src/実行時アセット置き場def/生成台帳の公開内容def.rs:7	try_ファイルから読む	try_readファイル / try_read_fromファイル / try_fromファイル
+名詞	crates/blitz_app/src/error.rs:9	埋め込みシェーダーの組み立てエラーからの変換	埋め込みシェーダーの組み立てErrorからの変換
+名詞	crates/blitz_app/src/error.rs:11	局所可視性エラーからの変換	局所可視性Errorからの変換
+名詞	crates/blitz_app/src/error.rs:13	平行投影の完全な描き方の判定失敗の作り方	平行投影の完全な描き方の判定Errorの変換 / 平行投影の完全な描き方の判定Errorの生成
+take	crates/blitz_app/src/main.rs:75	take起動時エラー	take起動時Error / take起動Error
+名詞	crates/blitz_app/src/ゲームの既定置き場def.rs:27	既定置き場を導けない理由	既定置き場の導出Error / ゲーム既定置き場の導出Error
+名詞	crates/blitz_app/src/ホットリロード.rs:30	実行時アセット一式の再読込エラー	実行時アセットの再読み込みError
+find	crates/blitz_app/src/ホットリロード/ディレクトリの更新時刻.rs:15	最新更新時刻を取得する	find最新更新時刻 / 最新更新時刻を探す
+try_	crates/blitz_app/src/ホットリロード/監視するシェーダー.rs:35	try_本文を読む	try_read本文
+名詞	crates/blitz_app/src/ホットリロード/compile/画素段の契約.rs:13	画素段の組	画素段の組Kind
+mut	crates/blitz_app/src/画面へ重ねるui/panel.rs:26	露出を借りる	露出mut
+mut	crates/blitz_app/src/画面へ重ねるui/panel.rs:29	スライダーへ貸す	スライダー用mut / as_mut_f32
+名詞	crates/blitz_app/src/input/カメラ操作の適用の方式def.rs:22	カメラ操作の適用の方式	カメラ操作の適用Kind
+名詞	crates/blitz_app/src/input/ゲーム操作の適用.rs:16	ゲーム操作の適用の方式	ゲーム操作の適用Kind
+take	crates/blitz_app/src/input/操作入力の配り.rs:39	次の刻みぶんを取り出す	take次の刻み / take次の刻みの操作入力
+try_to	crates/blitz_appearance/src/大気媒体.rs:14	try_大気散乱媒体へ写す	try_to大気散乱媒体
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:11	aerial_distance_record	空中遠近の最遠距離の記録def
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:13	clock	時間帯def
+名詞	crates/blitz_appearance/src/時間帯と大気.rs:15	thinning	遠方環境の間引きdef
+update	crates/blitz_appearance/src/時間帯と大気/aerial_distance_record.rs:25	記録する	update最遠距離 / 記録を追加する
+calc	crates/blitz_appearance/src/時間帯と大気/大気入力の材料def.rs:52	追加の視点の空中遠近を組む	calc追加の視点の空中遠近
+calc	crates/blitz_appearance/src/時間帯と大気/大気入力の材料def.rs:61	スカイビュー条件を組む	calcスカイビュー観測条件
+calc	crates/blitz_appearance/src/時間帯と大気/天空からの焼き上げ入力の組み立て.rs:24	天空から焼き上げ入力を組む	calc天空からの焼き上げ入力 / calc焼き上げ入力の組
+calc	crates/blitz_appearance/src/時間帯と大気/天空からの焼き上げ入力の組み立て.rs:43	天空から追加の視点の空中遠近を組む	calc天空からの追加の視点の空中遠近
+update	crates/blitz_appearance/src/時間帯と大気/天空の時刻と照明def.rs:90	ライティングを導き直す	updateライティング
+to	crates/blitz_appearance/src/時間帯と大気/天空の見え方の構成def.rs:41	空の宣言から天空の時刻と照明を作る	to天空の時刻と照明
+update	crates/blitz_appearance/src/時間帯と大気/太陽天頂区間の記録def.rs:35	記録する	update区間 / 記録を追加する
+to	crates/blitz_appearance/src/時間帯と大気/時間帯と大気def.rs:50	再現条件を組む	to空の再現条件 / calc再現条件
+calc	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:83	焼き上げ入力を組む	calc焼き上げ入力の組
+calc	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:114	遠方環境入力を組む	calc遠方環境の入力
+into	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定def.rs:126	焼く判断へ分ける	into焼く判断
+new	crates/blitz_appearance/src/時間帯と大気/焼き上げの判定の発行元def.rs:19	払い出す	new
+empty	crates/blitz_appearance/src/時間帯と大気/焼き上げ入力の組def.rs:30	何も焼かない	empty
+empty	crates/blitz_appearance/src/時間帯と大気/確定を待つ焼き上げの判断def.rs:34	何も焼かない	empty
+calc	crates/blitz_appearance/src/時間帯と大気/空中遠近の入力def.rs:37	条件を組む	calc空中遠近観測条件
+calc	crates/blitz_appearance/src/時間帯と大気/空入力の組み立て.rs:17	空入力を作る	calc空入力
+名詞	crates/blitz_appearance/src/時間帯と大気/自動露出の経過秒の作り方def.rs:5	自動露出の経過秒の作り方	自動露出の経過秒Kind / 自動露出経過秒Kind
+名詞	crates/blitz_appearance/src/時間帯と大気/自動露出の経過秒源def.rs:15	刻みの決め方	刻みKind / 刻み方式Kind
+to	crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離tests.rs:52	ワールドの向きへ写す	toワールド位置
+update	crates/blitz_appearance/src/時間帯と大気/遠方環境の鍵の記録def.rs:28	記録する	update判定結果 / 記録を追加する
+to	crates/blitz_appearance/src/時間帯と大気/遠方環境の鍵の記録def.rs:48	直近の鍵の表記	to直近の鍵の表記 / to直近の鍵の文字列
+to	crates/blitz_appearance/src/時間帯と大気/遠方環境入力の材料def.rs:41	尺度を組む	to天空放射輝度の尺度 / calc天空放射輝度の尺度
+名詞	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての不整合def.rs:1	フレームの組み立ての不整合def.rs	フレームの組み立ての整合の確認Errordef.rs
+into	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def.rs:52	整合を確かめる前の方式へ戻す	into整合を確かめる前のフレームの組み立ての方式 / into整合を確かめる前の方式
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:41	拡散間接を環境のみへ落とした	with拡散間接環境のみ / with環境のみの拡散間接方式
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:49	時間再構成を外した	with時間再構成なし / with時間再構成を使わない
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:64	ポスト処理を外した	withポスト処理なし / withポスト処理を組まない
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/フレームの組み立ての方式def/整合を確かめる前のフレームの組み立ての方式def.rs:70	空中遠近合成を外した	with空中遠近合成なし / with空中遠近合成を合成しない
+to	crates/blitz_appearance/src/見え方の描画入力の組み立て/レンダラーの生成条件の作成.rs:19	レンダラーの生成条件を作る	toレンダラーの生成条件 / calcレンダラーの生成条件
+from	crates/blitz_appearance/src/見え方の描画入力の組み立て/世界級の遠景の有無def.rs:20	new	from真偽 / from世界級の遠景があるか / from有無
+set	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/時計と露出を進めた描画の手順def.rs:24	天空の時刻を書き換える	set天空の時刻
+set	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順/時計と露出を進めた描画の手順def.rs:30	天空へ太陽天頂区間の上書きを書き込む	set天空の太陽天頂区間の上書き / apply天空の太陽天頂区間の上書き
+from	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順の世代def.rs:18	発行元から手順を始める前の世代を生成する	from発行元 / from手順開始前
+as	crates/blitz_appearance/src/見え方の描画入力の組み立て/天空の見え方def/描画ごとの見え方の手順の世代def.rs:31	最後に始めた手順の世代と等しいことを確かめる	assert_世代一致 / check世代一致
+to	crates/blitz_appearance/src/見え方の描画入力の組み立て/局所可視性の描画設定の作成.rs:17	局所可視性の描画設定を作る	to局所可視性の描画設定
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:56	空ありへ上書きした	with空あり / with空ありの既定
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:66	空の描画を外した	with空の描画なし / with空の描画を外す
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:74	太陽円盤を消した	with太陽円盤なし / with太陽円盤を消す
+with	crates/blitz_appearance/src/見え方の描画入力の組み立て/空と照明と露出の方式def.rs:83	露出を時刻別固定へ落とした	with時刻別固定露出 / with露出方式時刻別固定
+try_	crates/blitz_appearance/src/見え方の描画入力の組み立て/露出倍率def.rs:58	try_補正段を掛ける	try_apply補正段 / try_calc補正段を掛けた倍率
+step	crates/blitz_appearance/src/視点の配線/画素内ずらしの列を選ぶ描画機会の番号def.rs:23	次の描画機会の番号	step次の番号 / step次の描画機会の番号
+calc	crates/blitz_appearance/src/視点の配線/視点の履歴def.rs:145	カメラ大域位置を組み立てる	calcカメラ大域位置
+from	crates/blitz_display/src/アプリのウインドウdef.rs:108	fromメインでないウインドウ	fromメインでないウインドウの応答 / fromサブウインドウの応答
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiの描画成果def.rs:36	メインでないウインドウのuiを引き取る	takeメインでないウインドウのUI / takeメインでないウインドウのui
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiの描画成果def.rs:41	メインのuiを描いた範囲を引き取る	takeメインのuiを描いた範囲
+from	crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def.rs:35	fromuiが覆う物理画素の矩形の並び	from_uiが覆う物理画素の矩形の並び
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の入力と変換def.rs:69	入れ子の図形を描画データにする	to入れ子の図形のui描画データ / to_ui描画データ
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:20	osへの出力を引き取る	take_osへの出力
+take	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:25	テクスチャの更新一覧を引き取る	takeテクスチャの更新一覧
+名詞	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換の成果def.rs:36	テクスチャの更新を見る	テクスチャの更新一覧 / テクスチャの更新
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/ui描画の変換器def.rs:77	図形を描画データにする	to_ui描画データと点あたり画素数 / to_ui描画データ
+calc	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def.rs:36	足す	calc足す / calc加算 / calc和
+calc	crates/blitz_display/src/アプリのウインドウdef/ui描画/物理画素の実数def.rs:41	引く	calc引く / calc減算 / calc差
+名詞	crates/blitz_display/src/アプリのウインドウdef/ui描画/画面の描画失敗def.rs:12	画面の描画失敗	画面の描画Error
+into	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def.rs:62	物理画素へ丸める	into物理画素へ丸めた矩形 / to物理画素へ丸めた矩形
+to	crates/blitz_display/src/アプリのウインドウdef/ui描画/論理座標の矩形def/物理画素へ丸めた矩形def.rs:54	ウィンドウの内側へ切り詰める	toウィンドウの内側のシーンを描く矩形 / intoウィンドウの内側のシーンを描く矩形 / calcウィンドウの内側へ切り詰めた矩形
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:8	ウィンドウ生成失敗	ウィンドウの生成 / ウィンドウ生成
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:11	レンダラー失敗	レンダラー / レンダラーの操作
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:14	埋め込みシェーダーの組み立て失敗	埋め込みシェーダーの組み立て
+名詞	crates/blitz_display/src/アプリのウインドウdef/アプリのウインドウerrordef.rs:17	UIテクスチャ素材不正	UIテクスチャ素材の生成 / UIテクスチャ素材
+update	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def.rs:47	メインの情報を受けて全部の情報を返す	updateメインの情報と全部の情報 / calc全部のビューポート情報
+with	crates/blitz_display/src/アプリのウインドウdef/表示の生成条件def.rs:47	withuiを描いた範囲の計算	with_uiを描いた範囲の計算
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立て.rs:27	try_粒子シェーダー一式を生成する	try_粒子シェーダーを生成する
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/粒子シェーダーの選択.rs:10	一式	粒子シェーダー / シェーダー
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/派生表現シェーダーの組み立て.rs:52	try_埋め込み遠方環境シェーダー一式を生成する	try_埋め込み遠方環境シェーダーを生成する
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立てエラーdef.rs:8	シェーダー一式不正	シェーダー不正
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/埋め込みシェーダーの組み立てエラーdef.rs:11	粒子シェーダー一式不正	粒子シェーダー不正
+take	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef.rs:42	テクスチャの差分を引き取る	takeテクスチャの差分 / takeテクスチャ差分
+take	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/この描画で描いたものdef.rs:47	描いた順の図形を引き取る	take描いた順の図形
+apply	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/開いたビューポートdef.rs:83	設定の命令を当てる	apply設定の命令 / applyビューポート命令
+update	crates/blitz_display/src/アプリのウインドウdef/メインでないウインドウ/メインでないビューポートの表def/開いたビューポートdef.rs:91	情報を今のウインドウに合わせる	update情報 / updateビューポート情報
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef.rs:31	埋め込みシェーダーの組み立てエラーdef	埋め込みシェーダーの組み立てErrordef
+名詞	crates/blitz_display/src/埋め込みシェーダーの組み立てdef.rs:33	粒子のシェーダーの種類def	粒子のシェーダーKinddef
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/粒子シェーダーの選択.rs:9	try_粒子のシェーダーを種類に応じて組む	try_粒子のシェーダーを生成する / try_from粒子のシェーダーKind
+try_	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/描画用シェーダーの組み立て/シーン描画シェーダーの組み立て.rs:15	try_契約別のシーン描画シェーダーを組む	try_契約別のシーン描画シェーダーを生成する
+try_from	crates/blitz_display/src/埋め込みシェーダーの組み立てdef/空シェーダーの組み立て.rs:22	try_画素段からシェーダー一式を生成する	try_from画素段 / try_シェーダーを生成する
+new	crates/blitz_game/src/キツネの場所巡りの道順.rs:23	fromキツネの場所巡りの表	newキツネの場所巡り / fromキツネの場所巡り
+名詞	crates/blitz_game/src/ゲームの状態.rs:25	/// 場所を巡るゲームが1刻みごとに更新する状態一式。	/// 場所を巡るゲームが1刻みごとに更新する状態。
+try_	crates/blitz_game/src/ゲームの状態.rs:59	try_プレイヤーを胴体の移動の命令の組で動かした状態を返す	try_stepプレイヤーの移動 / try_step移動
+step	crates/blitz_game/src/ゲームの状態.rs:80	目的地への到達を判定して場所巡りの進行を進めた状態を返す	step目的地への到達判定 / apply到達判定
+try_	crates/blitz_game/src/プレイヤー.rs:48	try_胴体の移動の命令の組で動かした状態を返す	try_step胴体の移動 / try_step移動
+step	crates/blitz_game/src/位置と向き.rs:56	倒した向きへ回る速さの上限まで回した位置と向きを返す	step倒した向きへの回転 / rotate倒した向きへ
+try_	crates/blitz_game/src/前の描画.rs:33	try_遮蔽を判定して次の描画の表示距離へ進める	try_update表示距離 / try_step表示距離
+step	crates/blitz_game/src/向いている方位角.rs:39	目標の向きへ回る速さの上限まで回した向きを返す	step目標の向きへの回転 / rotate目標の向きへ
+step	crates/blitz_game/src/巡りの進行.rs:37	到達を判定して進めた進行を返す	step到達判定 / apply到達判定
+名詞	crates/blitz_game/src/操作意図の命令/胴体の移動.rs:16	胴体の移動Commands	胴体の移動CommandTuple / 胴体の移動の命令の組
+try_	crates/blitz_game/src/歩くだけのゲーム.rs:33	try_プレイヤーを胴体の移動の命令の組で動かした状態を返す	try_stepプレイヤーの移動 / try_step移動
+with	crates/blitz_game/src/確定済みの入力.rs:49	押した瞬間の操作を落とした入力	without押した瞬間の操作 / with押した瞬間の操作なし
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:29	決定操作を押した瞬間かを置き換えた入力	with決定操作 / with決定操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:34	キャンセル操作を押した瞬間かを置き換えた入力	withキャンセル操作 / withキャンセル操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:41	ジャンプ操作を押した瞬間かを置き換えた入力	withジャンプ操作 / withジャンプ操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs:48	カメラの系統を切り替える操作を押した瞬間かを置き換えた入力	withカメラ系統切替操作 / withカメラの系統を切り替える操作を押した瞬間か
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:27	前へ進む操作を押しているかを置き換えた入力	with前へ進む操作 / with前へ進む操作を押しているか
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:34	後ろへ下がる操作を押しているかを置き換えた入力	with後ろへ下がる操作 / with後ろへ下がる操作を押しているか
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:41	左へ寄る操作を押しているかを置き換えた入力	with左へ進む操作 / with左移動操作
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:48	右へ寄る操作を押しているかを置き換えた入力	with右へ進む操作 / with右移動操作
+with	crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs:55	走る操作を押しているかを置き換えた入力	with走る操作 / with走る操作を押しているか
+名詞	crates/blitz_game/src/移動/下への探り.rs:9	下へ探ったResult	下方探りResult / 下方向探査Result
+new	crates/blitz_game/src/移動/動き方.rs:23	開始時は空中で静止している	new空中静止 / 初期状態 / from空中静止
+from	crates/blitz_game/src/移動/胴体の移動の規則.rs:96	動かなかった結果	from未移動 / from動かなかった場合
+new	crates/blitz_game/src/移動/観測.rs:26	移動を行わなかった刻み	new無移動 / from無移動
+from	crates/blitz_game/src/移動/観測.rs:35	完全性で動かなかった刻み	from未評価中断 / from不完全性停止
+from	crates/blitz_game/src/移動/観測.rs:44	動いた刻み	from移動 / from変位
+calc	crates/blitz_game/src/胴体の形.rs:57	足元から上へ	calc上方の位置 / calc上へのオフセット位置
+名詞	crates/blitz_game/src/道順.rs:34	目的地の列	目的地List
+名詞	crates/blitz_game/src/道順.rs:53	目的地一覧	目的地List / 目的地
+find	crates/blitz_game/src/道順.rs:58	番号の目的地を参照する	find目的地 / 番号の目的地
+with	crates/blitz_esca/src/キーボードの入力.rs:27	with上を押しているか	with上
+with	crates/blitz_esca/src/キーボードの入力.rs:32	with下を押しているか	with下
+with	crates/blitz_esca/src/キーボードの入力.rs:37	with左を押しているか	with左
+with	crates/blitz_esca/src/キーボードの入力.rs:42	with右を押しているか	with右
+try_from	crates/blitz_esca/src/地点と経路/地図.rs:56	try_検証して生成する	try_fromグラフ / try_fromつながり
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:87	経路の識別子一覧	経路の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:94	地点の識別子一覧	地点の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:101	封鎖できる経路の識別子一覧	封鎖できる経路の識別子List
+名詞	crates/blitz_esca/src/地点と経路/地図.rs:127	通り口一覧	通り口
+try_	crates/blitz_esca/src/地点と経路/開閉の状態.rs:86	try_開閉を状態遷移させる	try_step開閉 / try_開閉を進める
+try_	crates/blitz_esca/src/居場所.rs:48	try_歩行を状態遷移させる	try_step歩行 / try_歩行を進める
+to	crates/blitz_esca/src/居場所.rs:85	描画位置を射影する	to描画位置 / to旅行者の描画位置
+calc	crates/blitz_esca/src/平面の幾何/境界に沿わせる.rs:12	境界に沿わせた終点	calc境界に沿わせた終点 / calc沿わせた終点
+calc	crates/blitz_esca/src/平面の幾何/線分の交わり.rs:11	相手に触れる媒介変数一覧	calc触れる媒介変数List / calc交差媒介変数List
+try_	crates/blitz_esca/src/旅行者.rs:69	try_平行移動する	try_平行移動 / try_with変位
+new	crates/blitz_esca/src/旅行者.rs:108	標準	Default::default / new_標準
+try_	crates/blitz_esca/src/状態遷移パラメータ.rs:50	try_step次の刻み	try_step / try_次の刻みへ進める
+名詞	crates/blitz_esca/src/経路の開閉と旅行者の歩行/経路の開閉と旅行者の歩行の更新の型.rs:13	経路の開閉と旅行者の歩行の更新Commands	経路の開閉と旅行者の歩行の更新CommandTuple / 経路の開閉と旅行者の歩行の更新Command
+名詞	crates/blitz_esca/src/地点と経路/区域の形.rs:25	頂点一覧	頂点List
+try_from	crates/blitz_esca/src/平面の幾何/多角形.rs:15	try_from頂点一覧	try_from頂点List / try_from頂点
+名詞	crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳のスロットdef.rs:11	スロットの再利用の可否	スロットの再利用の可否Kind
+名詞	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/添字の昇順の順列def.rs:8	位置ごとの移動元	位置ごとの移動元list
+as	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/疎な集合の索引def.rs:83	並びが崩れていないことを確かめる	assert昇順 / assert並びが崩れていない
+try_	crates/blitz_file/src/一時ファイル経由の書き込みdef.rs:31	try_書き込む	try_write
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:28	try_読む	try_read / try_readバイト列
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:33	try_文字列として読む	try_read文字列 / try_read_to_string
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:38	try_一時ファイル経由で書き込む	try_write一時ファイル経由
+try_	crates/blitz_file/src/絶対ファイルパスdef.rs:43	try_親のディレクトリを作って一時ファイル経由で書き込む	try_write親ディレクトリを作って一時ファイル経由
+with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:35	拡張子を足したファイル	with拡張子を追加 / with拡張子
+with	crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs:44	拡張子を除いたファイル	with拡張子を除去 / without拡張子
+take	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def.rs:45	発行受け皿を預ける	take発行受け皿
+try_from	crates/blitz_scene_conversion/src/プリミティブ描画項目台帳def/台帳へ戻す発行受け皿def.rs:22	try_台帳から出して詰め直す	try_from台帳 / try_from台帳の詰め直し
+to	crates/blitz_scene_conversion/src/地表の層ごとのタイル素材def.rs:48	写す材料を組む	toシーンを描画入力へ写す材料 / to写す材料
+into	crates/blitz_scene_conversion/src/描画入力.rs:71	描画シーンを手放して登録内容を返す	into_登録 / into登録 / into可視材料とプリミティブ描画項目の登録
+into	crates/blitz_scene_conversion/src/描画入力.rs:95	可視材料一覧とプリミティブ描画項目一覧へ分ける	into_可視材料Listとプリミティブ描画項目List / into可視材料とプリミティブ描画項目
+名詞	crates/blitz_scene_conversion/src/描画入力.rs:12	mod tray;	mod 変換の受け皿; / mod 受け皿;
+try_	crates/blitz_scene_conversion/src/描画入力/tray.rs:31	try_積む	try_追加する / try_登録する
+into	crates/blitz_scene_conversion/src/描画入力/tray.rs:53	仕上げる	into_束の描画入力 / into束の描画入力
+to	crates/blitz_scene_conversion/src/描画入力/個体変換列.rs:10	個体変換列を組み立てる	to個体変換列 / calc個体変換列
+to	crates/blitz_scene_conversion/src/描画入力/可視判定の材料.rs:27	to描画入力の変換のエラー	to描画入力の変換Error
+名詞	crates/blitz_scene_conversion/src/描画対象の並べ方def.rs:28	そのまま読む	元の順 / シーンの並びのまま / 標準
+名詞	crates/blitz_terrain_bake/src/lib.rs:29	地表材質の重み格子エラー	地表材質の重み格子Error
+名詞	crates/blitz_terrain_bake/src/lib.rs:31	高さ格子エラー	高さ格子Error
+名詞	crates/blitz_terrain_bake/src/terrain.rs:10	mod skirt;	mod スカート; / mod 外周スカート;
+名詞	crates/blitz_terrain_bake/src/terrain.rs:12	pub(crate) mod surface;	pub(crate) mod 地表面; / pub(crate) mod 表面メッシュ;
+try_calc	crates/blitz_terrain_bake/src/terrain/surface.rs:35	try_三角形を並べる	try_calc三角形インデックス列 / try_calcインデックス列
+名詞	crates/blitz_terrain_bake/src/terrain.rs:14	mod vertex;	mod 格子点頂点; / mod 頂点生成;
+try_calc	crates/blitz_terrain_bake/src/terrain/詳細段の焼き.rs:13	try_段別メッシュを焼く	try_calc詳細段別メッシュ群 / try_calc地形LODメッシュ群
+名詞	crates/blitz_terrain_bake/src/lib.rs:19	mod 地形の焼きのエラーdef;	mod 地形の焼きErrordef; / mod 地形の焼きError_def;
+名詞	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/地表材質の重み格子エラーdef.rs:8	地表材質の重み格子エラー	地表材質の重み格子Error
+名詞	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/地表材質の重み格子エラーdef.rs:52	テクスチャへ写せない	テクスチャ生成失敗 / テクスチャ変換Error
+iter	crates/blitz_terrain_bake/src/地表材質の重み格子の値と写し/重みのテクスチャ.rs:20	テクスチャの行の順の標本添字z	iter_テクスチャ行順の標本添字z / iter_標本添字z_テクスチャ行順
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し.rs:7	mod cutout;	mod 切り出し;
+calc	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/cutout.rs:15	大域高さを求める	大域高さを計算する / calc大域高さ
+into	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子def.rs:37	高さ一覧を手放す	into_高さList / into高さList
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子エラーdef.rs:8	高さ格子エラー	高さ格子Error
+名詞	crates/blitz_terrain_bake/src/高さ格子の値と切り出し/高さ格子エラーdef.rs:11	辺分割数が2の冪でない	辺分割数非2冪 / 辺分割数が非2冪
+into	crates/blitz_design/src/問い合わせを伴う関数.rs:45	次の状態を取り出す	into_次の状態
+into	crates/blitz_design/src/問い合わせを伴う関数.rs:50	次の状態と観測へ分ける	into_次の状態と観測 / into_タプル
+into	crates/blitz_design/src/状態遷移関数.rs:46	失敗の理由を取り出す	into_失敗の理由
+into	crates/blitz_design/src/状態遷移関数.rs:51	元の状態と失敗の理由へ分ける	into_元の状態と失敗の理由 / into_タプル
+名詞	crates/blitz_design/src/状態遷移関数.rs:66	一覧	List / イベントList
+名詞	crates/blitz_design/src/状態遷移関数/成功結果.rs:10	出来事一覧	出来事List / イベントList
+into	crates/blitz_design/src/状態遷移関数/成功結果.rs:35	次の状態を取り出す	into_次の状態
+into	crates/blitz_design/src/状態遷移関数/成功結果.rs:40	次の状態と出来事一覧へ分ける	into_次の状態と出来事List / into_タプル
+名詞	crates/blitz_shader_spirv/シェーダーのビルド.rs:16	シェーダービルドエラー	シェーダーのビルドError / シェーダーのビルドdef
+to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:37	calc入力ファイル	to入力ファイル / to_シェーダーの入力ファイル
+to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:38	calc出力ファイル	to出力ファイル / to_シェーダーの出力ファイル
+名詞	crates/blitz_shader_spirv/シェーダーのビルド/埋め込みシェーダーの対応表の展開.rs:24	コンパイル対象の一覧	コンパイル対象List / コンパイル対象の並び
+名詞	crates/blitz_shader_spirv/シェーダーのビルド/シェーダービルドエラー.rs:9	シェーダー置き場を取得できない	シェーダー置き場を作れない / シェーダー置き場を特定できない
+read	crates/blitz_editor_core/src/開けない理由def.rs:7	読めない理由	読込Error / readError / parseError
+名詞	crates/blitz_editor_core/src/lib.rs:95	開けない理由def	編集ファイルを開くErrordef
+名詞	crates/blitz_editor_core/src/lib.rs:115	検査の結果def	検査の観測結果def
+try_	crates/blitz_editor_core/src/保存先def.rs:31	try_書き込む	try_write / try_write内容
+try_	crates/blitz_editor_core/src/保存先def.rs:38	try_読む	try_read / try_read内容
+with	crates/blitz_editor_core/src/保存先def.rs:64	拡張子を補った保存先	with拡張子 / with補った拡張子
+名詞	crates/blitz_editor_core/src/ファイル置き場def.rs:16	ファイルを参照する	ファイル
+名詞	crates/blitz_editor_core/src/保存できるファイルdef.rs:8	保存の内容の読み込みError	保存の内容のreadError / 保存の内容のparseError
+名詞	crates/blitz_editor_core/src/編集できるファイルdef.rs:5	適用した結果の定義 と 戻した結果の定義	適用した結果def と 戻した結果def
+new	crates/blitz_editor_view/src/ウィンドウの題名def.rs:33	ファイルを開いていない題名	new / empty
+from	crates/blitz_editor_view/src/ウィンドウの題名def.rs:38	開いているファイルの題名	fromファイル名と保存済みか / fromファイル名
+with	crates/blitz_editor_view/src/エディターのパネルの並べ方def.rs:94	パネルを開いた値	with開いたパネル
+with	crates/blitz_editor_view/src/エディターのパネルの並べ方def.rs:112	見本へ置き換えた値	with見本
+名詞	crates/blitz_editor_view/src/エディターのパネルの並べ方def/ビューポートから並べ方のウインドウを求める.rs:1	ビューポートから並べ方のウインドウを求める	ビューポートから並べ方のウインドウへの変換 / ビューポートのウインドウ判定
+名詞	crates/blitz_editor_view/src/エディターの操作の宣言def/ヘルプとメニューの条件.rs:1	キーだけで求める操作	キー操作のみで行う操作 / ショートカット専用の操作
+take	crates/blitz_editor_view/src/エディターの画面def.rs:76	映し方と描き方を選ぶ操作を渡す	take映し方と描き方を選ぶ操作
+take	crates/blitz_editor_view/src/エディターの画面def.rs:81	道具が求めた操作を渡す	take道具が求めた操作
+update	crates/blitz_editor_view/src/エディターの画面def.rs:121	描く前に時刻と操作の表示に使う値を受ける	update表示に使う値 / set時刻と表示に使う値
+take	crates/blitz_editor_view/src/エディターの画面def/道具と求めた操作def.rs:24	求めた操作を渡す	take求めた操作
+from	crates/blitz_editor_view/src/お知らせdef.rs:39	失敗を知らせる	from失敗
+from	crates/blitz_editor_view/src/お知らせdef.rs:48	完了を知らせる	from完了
+new	crates/blitz_editor_view/src/お知らせの帯def.rs:30	何も出していない	new / empty
+with	crates/blitz_editor_view/src/お知らせの帯def.rs:36	お知らせを出した値	withお知らせ
+with	crates/blitz_editor_view/src/お知らせの帯def.rs:44	失敗のお知らせを消した値	without失敗のお知らせ / with失敗のお知らせ消去
+step	crates/blitz_editor_view/src/お知らせの帯def.rs:51	時刻に合わせて消した値	step時刻 / with期限切れ消去
+take	crates/blitz_editor_view/src/シーンビューごとの描画の知らせmapdef.rs:46	映し方と描き方のボタンの操作を渡す	take映し方と描き方のボタンの操作
+名詞	crates/blitz_editor_view/src/シーンビューごとの描画の知らせmapdef.rs:51	捨てる	クリアする / 空にする
+try_calc	crates/blitz_editor_view/src/シーンビュー欄の前回の状態def.rs:63	try_シーンビューの論理座標の矩形	try_calcシーンビューの論理座標の矩形 / try_toシーンビューの論理座標の矩形
+名詞	crates/blitz_editor_view/src/パネルの番号def.rs:80	一つしか開けないパネル	単一パネルの番号 / 固有パネルの番号
+from	crates/blitz_editor_view/src/ファイルの開閉def.rs:35	ファイルを開いていない状態で作る	from選び方と拡張子 / new
+check	crates/blitz_editor_view/src/ファイルの開閉def.rs:106	未保存なら確かめる	check未保存の変更 / 未保存の変更を確認する
+mut	crates/blitz_editor_view/src/ファイルの開閉def/開いているファイルの貸し出し.rs:19	開いているファイルを借りる	開いているファイルmut

@@ -50,7 +50,7 @@ impl 部分の書き換えの書き込み元 {
     pub(crate) fn try_スロットへ写す(
         &mut self, device: &ash::Device, スロット: フレームスロット添字, 表: &HashMap<UIテクスチャID, 登録したUIテクスチャ>
     ) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーError> {
-        let 一覧 = self.待ち行列.取り出す();
+        let 一覧 = self.待ち行列.take待っている部分の書き換え();
         let mut 開始位置 = 0;
         for 書き換え in &一覧 {
             self.スロットごとの書き込み元.try_スロットの一部を書き換える(device, スロット, 開始位置, 書き換え.画素())?;

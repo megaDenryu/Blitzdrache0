@@ -30,7 +30,7 @@ pub(crate) struct 遠方環境の即時定数 {
 
 /// 押し込むバイト数。`shaders/distant_environment.slang`の`DistantEnvironmentCondition`と一致させる。
 /// 実数8個ぶんあるのは、シェーダー側の構造体が夜空放射輝度を16バイト境界へ置くため、前の3つの後ろに
-/// 埋め草の実数が1つ入るからである。
+/// パディングの実数が1つ入るからである。
 pub(crate) const 遠方環境の即時定数のバイト数: u32 = 32;
 
 impl 遠方環境の即時定数 {

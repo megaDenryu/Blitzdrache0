@@ -219,7 +219,7 @@
 - `blitz_engine/src/asset/instance/coverage.rs`: 62
 - `blitz_engine/src/lighting.rs`: 59
 - `blitz_engine/src/sky/atmosphere/消散係数.rs`: 27,33
-- `blitz_engine/src/sky/太陽天頂区間の跨ぎの探索.rs`: 17
+- `blitz_engine/src/sky/太陽天頂区間の境目通過の探索.rs`: 17
 - `blitz_engine/src/visibility/個体境界球def.rs`: 62
 - `blitz_game/src/キツネの場所巡りの道順.rs`: 31
 - `blitz_render/src/atmosphere/quantity/消散係数rgb.rs`: 27

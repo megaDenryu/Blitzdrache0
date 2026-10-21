@@ -63,8 +63,8 @@ impl<T: 個体構成要素> 個体構成要素置き場<T> {
     }
 
     /// 個体の値を取り除いて返す。索引が密な列の末尾を空いた位置へ動かしたなら、値の列も同じ入れ替えをする。
-    pub(in crate::本体) fn 取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<T> {
-        let 位置 = self.索引.取り除く(個体)?;
+    pub(in crate::本体) fn 値を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<T> {
+        let 位置 = self.索引.個体を取り除く(個体)?;
         Some(self.密な値list.swap_remove(位置))
     }
 

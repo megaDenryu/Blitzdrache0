@@ -56,7 +56,7 @@ pub(super) fn try_shadow_caster_range引数を処理する(引数: &mut Iter<Str
     影の視距離::try_new(長さ).map_err(|誤り| 起動引数の解析Error::影の視距離不正(format!("{値}: {誤り}")))
 }
 
-/// `--caster-margin <メートル>`の値を読む。0を許すのは、余白の寄与そのものを消した対照を計測が要るためである。
+/// `--caster-margin <メートル>`の値を読む。0を許すのは、余白の寄与そのものを消した対照の計測が必要であるためである。
 pub(super) fn try_caster_margin引数を処理する(引数: &mut Iter<String>) -> Result<メートル, 起動引数の解析Error> {
     let 値 = try_次の値を読む(引数, "--caster-margin", 起動引数の解析Error::キャスター余白不正)?;
     let 長さ = 値.parse::<f32>().map_err(|_| 起動引数の解析Error::キャスター余白不正(値.clone()))?;

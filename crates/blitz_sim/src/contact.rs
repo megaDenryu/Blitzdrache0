@@ -104,7 +104,7 @@ mod 静的世界の接触相手の識別子def;
 #[path = "contact/非貫通.rs"]
 pub(crate) mod 非貫通;
 
-pub use contact_batches::接触拘束の二つのバッチ;
+pub use contact_batches::接触拘束の2つのバッチ;
 pub use history::{剛体と静的世界の接触の履歴, 剛体どうしの接触の履歴, 接触の併走の結果, 接触の対応付け, 接触の履歴, 接触の履歴の項目};
 pub use island::{島の拘束の添字区間, 接触島, 接触島の一覧を構築する, 直前の細分の接触島List};
 pub use pipeline::{剛体の接触の一刻みの工程, 接触の品質と時間の構成値, 接触の工程Error, 接触の空間と世界, 接触の解法ソルバー, 接触履歴の保持};

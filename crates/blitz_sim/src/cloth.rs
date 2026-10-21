@@ -23,8 +23,8 @@ mod 拘束グラフへの写像;
 mod 曲げ拘束def;
 #[path = "cloth/曲げ拘束への写像.rs"]
 mod 曲げ拘束への写像;
-#[path = "cloth/格子の描画用インデックス.rs"]
-mod 格子の描画用インデックス;
+#[path = "cloth/格子の描画用添字.rs"]
+mod 格子の描画用添字;
 #[path = "cloth/格子の曲げ拘束.rs"]
 mod 格子の曲げ拘束;
 #[path = "cloth/格子の添字.rs"]

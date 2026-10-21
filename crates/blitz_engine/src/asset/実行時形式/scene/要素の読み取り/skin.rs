@@ -62,7 +62,7 @@ pub(in crate::asset::実行時形式::scene) fn check頂点属性<'a>(
             return Err(アセットの実行時形式の読み書きError::スキンなし頂点属性);
         };
         for 属性 in 属性一覧 {
-            for &添字 in &属性.ジョイント {
+            for &添字 in &属性.ジョイント添字 {
                 if usize::from(添字) >= ジョイント数 {
                     return Err(アセットの実行時形式の読み書きError::スキンジョイント範囲外 {
                         ジョイント添字: 添字, ジョイント数

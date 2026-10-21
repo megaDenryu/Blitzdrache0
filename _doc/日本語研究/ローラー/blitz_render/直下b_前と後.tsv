@@ -1,0 +1,7 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	添付処理の切片	アタッチメント処理の切片		crates/blitz_render/src/フレーム描画入力def.rs:69	対案0
+6	コメント	入力一式	入力		crates/blitz_render/src/ライティング入力def.rs:29	対案0
+20	コメント	シェーダー束	シェーダーの組		crates/blitz_render/src/布シェーダーdef.rs:1	対案0
+23	コメント	生成の口	生成関数		crates/blitz_render/src/布素材def.rs:8	対案1
+33	コメント	作る口の境界	作る関数の境界		crates/blitz_render/src/映し方と描き方def.rs:4	対案0
+38	コメント	添付の枚数	アタッチメントの枚数		crates/blitz_render/src/時間再構成.rs:58	対案0

@@ -10,7 +10,7 @@ use ash::vk;
 use crate::extent::シーンの描画寸法;
 use crate::vulkan::frame::画像とビュー;
 use crate::vulkan::graph;
-use crate::vulkan::時間再構成の資源def::{履歴の画像とビューの組, 時間再構成描画入力};
+use crate::vulkan::時間再構成の資源def::{履歴の画像とビューの組, 時間再構成の描画入力};
 
 /// 時間再構成のパスが読み書きする画像のハンドル。`今のフレームの色`はシーン・空・粒子の描画先であり、時間再構成のパスがこれを読む。
 pub(crate) struct 時間再構成の登録 {
@@ -19,7 +19,7 @@ pub(crate) struct 時間再構成の登録 {
     pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) 履歴書き: 履歴の画像ハンドルの組,
 }
 
-pub(super) fn 登録する(グラフ: &mut graph::グラフ<'_>, 入力: &時間再構成描画入力, 寸法: シーンの描画寸法) -> 時間再構成の登録 {
+pub(super) fn 登録する(グラフ: &mut graph::グラフ<'_>, 入力: &時間再構成の描画入力, 寸法: シーンの描画寸法) -> 時間再構成の登録 {
     let 寸法 = 寸法.to_vulkanの範囲();
     let 色 = graph::前フレーム今のフレームの色読み直後状態();
     let 履歴 = graph::履歴画像の前フレーム直後状態();

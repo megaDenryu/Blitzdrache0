@@ -5,24 +5,24 @@
 //! 粗い側へ切り替えるのは距離が境界にヒステリシス幅を足した値を超えたとき、細かい側へ戻すのは境界から
 //! ヒステリシス幅を引いた値を下回ったときである。帯の内側では前回の段を保つため、境界をまたぐ往復で段が毎フレーム入れ替わらない。
 
-use super::error::段閾値帯の生成Error;
+use super::error::詳細段の閾値帯の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 段閾値帯 {
+pub struct 詳細段の閾値帯 {
     基準距離: f64,
     ヒステリシス幅: f64,
 }
 
-impl 段閾値帯 {
-    pub fn try_new(基準距離: f64, ヒステリシス幅: f64) -> Result<Self, 段閾値帯の生成Error> {
+impl 詳細段の閾値帯 {
+    pub fn try_new(基準距離: f64, ヒステリシス幅: f64) -> Result<Self, 詳細段の閾値帯の生成Error> {
         if !基準距離.is_finite() || 基準距離 <= 0.0 {
-            return Err(段閾値帯の生成Error::基準距離不正);
+            return Err(詳細段の閾値帯の生成Error::基準距離不正);
         }
         if !ヒステリシス幅.is_finite() || ヒステリシス幅 < 0.0 {
-            return Err(段閾値帯の生成Error::ヒステリシス幅不正);
+            return Err(詳細段の閾値帯の生成Error::ヒステリシス幅不正);
         }
         if ヒステリシス幅 * 2.0 >= 基準距離 {
-            return Err(段閾値帯の生成Error::ヒステリシス幅過大);
+            return Err(詳細段の閾値帯の生成Error::ヒステリシス幅過大);
         }
         Ok(Self { 基準距離, ヒステリシス幅 })
     }

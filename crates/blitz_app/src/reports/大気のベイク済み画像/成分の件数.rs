@@ -38,13 +38,13 @@ pub(super) fn 数え上げる(テクセル一覧: &[[f32; 4]]) -> 破れの数 {
 }
 
 pub(super) fn calc有限な成分の最小値(テクセル一覧: &[[f32; 4]]) -> f32 {
-    有限な三成分(テクセル一覧).fold(f32::INFINITY, f32::min)
+    有限な3成分(テクセル一覧).fold(f32::INFINITY, f32::min)
 }
 
 pub(super) fn calc有限な成分の最大値(テクセル一覧: &[[f32; 4]]) -> f32 {
-    有限な三成分(テクセル一覧).fold(f32::NEG_INFINITY, f32::max)
+    有限な3成分(テクセル一覧).fold(f32::NEG_INFINITY, f32::max)
 }
 
-fn 有限な三成分(テクセル一覧: &[[f32; 4]]) -> impl Iterator<Item = f32> + '_ {
+fn 有限な3成分(テクセル一覧: &[[f32; 4]]) -> impl Iterator<Item = f32> + '_ {
     テクセル一覧.iter().flat_map(|テクセル| テクセル[0..3].iter().copied()).filter(|値| 値.is_finite())
 }

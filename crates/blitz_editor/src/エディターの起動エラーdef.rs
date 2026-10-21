@@ -1,7 +1,7 @@
 //! エディターの起動エラー: エディターが起動の引数を読み、ウィンドウを開き、シーンビューを作るまでに起こる失敗と、イベントループの失敗。
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウError;
-use blitz_math::座標変換Error;
+use blitz_math::大域ワールド位置の変換Error;
 use thiserror::Error;
 
 use crate::起動の指定def::起動の指定の読み込みError;
@@ -20,5 +20,5 @@ pub(crate) enum エディターの起動Error {
     #[error("シーンビューの視点ごとの描画資源を作れなかった: {0}")]
     シーンビューの描画資源を作れなかった(blitz_render::レンダラーError),
     #[error("カメラが注視するチャンクの中心を局所の位置へ狭められなかった: {0}")]
-    注視点を求められなかった(#[from] 座標変換Error),
+    注視点を求められなかった(#[from] 大域ワールド位置の変換Error),
 }

@@ -35,7 +35,7 @@ pub(crate) fn コマンド行の引数を割り当てる() -> ExitCode {
 /// 持たず、メニュー側はコマンド名と引数を組み立ててこの関数へ渡すだけにする。
 pub(crate) fn 割り当てる(引数一覧: &[String]) -> ExitCode {
     let Some(名前) = 引数一覧.first().map(String::as_str) else {
-        usage::使い方を表示する();
+        usage::print使い方();
         return ExitCode::FAILURE;
     };
     let 残り引数 = &引数一覧[1..];
@@ -49,7 +49,7 @@ pub(crate) fn 割り当てる(引数一覧: &[String]) -> ExitCode {
         .or_else(|| 空と環境::空環境コマンドを割り当てる(名前, 残り引数))
         .or_else(|| editor::エディターコマンドを割り当てる(名前, 残り引数))
         .unwrap_or_else(|| {
-            usage::使い方を表示する();
+            usage::print使い方();
             ExitCode::FAILURE
         })
 }

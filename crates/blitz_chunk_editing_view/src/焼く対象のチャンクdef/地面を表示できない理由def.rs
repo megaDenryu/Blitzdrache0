@@ -1,7 +1,7 @@
 //! 地面を表示できない理由: チャンクの地面を焼き、描画の形式へ変換し、レンダラーと描画項目の台帳へ載せるか差し替える工程のどこで失敗したか。
 
 use blitz_engine::チャンク一辺の生成Error;
-use blitz_math::座標変換Error;
+use blitz_math::大域ワールド位置の変換Error;
 use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use blitz_terrain_bake::地形の焼きError;
@@ -27,7 +27,7 @@ pub enum 地面の表示Error {
     チャンク一辺にできなかった(#[from] チャンク一辺の生成Error),
     /// チャンクの中心のワールドの位置を求められなかった。
     #[error("チャンクの中心のワールドの位置を求められなかった: {0}")]
-    チャンクの中心を求められなかった(#[from] 座標変換Error),
+    チャンクの中心を求められなかった(#[from] 大域ワールド位置の変換Error),
     /// 地面の描画対象を描画の形式へ変換できなかった。
     #[error("地面の描画対象を描画の形式へ変換できなかった: {0}")]
     描画の形式へ変換できなかった(#[from] 描画入力の変換Error),

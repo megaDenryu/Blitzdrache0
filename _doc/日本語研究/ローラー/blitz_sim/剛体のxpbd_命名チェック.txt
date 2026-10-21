@@ -1,0 +1,56 @@
+剛体のxpbd と gpuレイアウト の命名チェック(ローラー。既存のコード。差分ではない)
+
+検査日: 2026-10-21
+基点: C:/devs/Blitzdrache0/
+対象: crates/blitz_sim/src/剛体のxpbd と crates/blitz_sim/src/gpuレイアウト の下の .rs 39件、および親の 剛体のxpbd.rs と gpuレイアウト.rs の 2件(計41件)。
+読んだファイル: 対象41件に、規約・語彙・非推奨語の一覧9件(命名.md・文章と語.md・命名と語彙.md・ユビキタス言語の README・共通とリポジトリ固有の deprecated_words.csv・rust SKILL.md・物理の確定した語2件は一部を検索)を加えて計50件。
+
+検査時点の注意: 検査中に別の作業が 10:52〜11:04 に同じ領域を改名していた(commit 9706be0b5・ceec79b5d)。21件を読み直し、以下は 11:05 時点の内容に基づく。改名済みの箇所は報告していない。
+報告から外したもの: 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・mut・read・write・parse・take・名詞・動詞の書き分け)、失敗の型の末尾 Error、集まりの末尾(List/Set/Map/Kind)、ファイル名とモジュール名、既存の `生成する()`(例: 運動状態のバイト列.rs:52-53 の `成分から生成する`)、零・硬い(零の値は zero の表に従う)、#[from] の包み変種(台帳・コンプライアンス など)、物理の数式記号(h・w・q・x・y・z と数式の量)。
+
+## 違反
+
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/step.rs:14 | try_一刻み進める | 非推奨語・条3 | 非推奨語「一刻み」を含む。ゲーム実行の行で、正しくなる場面は無し。ただし物理の確定した語が「一刻みの係数」等を登録しており、親の裁定が要る。何を進めるか(基本刻み1本を細分数ぶん)が名前に無い | try_基本刻みを細分数ぶん進める
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/predictor.rs:40 | 一刻みの入力(型。定義は crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:11) | 非推奨語 | 同上(「一刻み」が基本刻みを指すと読めない) | 基本刻みの入力
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/predictor.rs:35 | 重力の一刻みの変位 | 非推奨語 | 同上(何の刻みかが読めない) | 重力による基本刻みの変位
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:39 | 接続拘束の一刻みの係数 | 非推奨語 | 同上 | 刻み幅で解く接続拘束の係数(try_calc刻み幅で解く係数と同じ語)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/点と剛体の距離拘束.rs:39 | 点と剛体の距離拘束の一刻みの係数 | 非推奨語 | 同上 | 刻み幅で解く点と剛体の距離拘束の係数
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束.rs:37 | 剛体の目標拘束の一刻みの係数 | 非推奨語 | 同上 | 刻み幅で解く剛体の目標拘束の係数
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/ねじり拘束.rs:43 | ねじり拘束の一刻みの係数 | 非推奨語 | 同上 | 刻み幅で解くねじり拘束の係数
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/剛体の目標拘束.rs:44 | 一回射影する | 非推奨語(「距離拘束を射影する」と同じ理由)・条1 | 「射影する」は何を補正するかを答えない(2026-09-02 の非推奨語の裁定)。型名が目的語を担うため「剛体の目標拘束を一回射影する」と読まれ、同じ語の誤用になる | 目標への誤差を一回の反復で分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:47 | 一回射影する | 非推奨語(同上)・条1 | 同上 | 一致の誤差を一回の反復で分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/点と剛体の距離拘束.rs:47 | 一回射影する | 非推奨語(同上)・条1 | 同上(距離拘束の場合は裁定済みの語そのものと同じ形) | 距離の誤差を逆質量の比で分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/ねじり拘束.rs:51 | try_一回射影する | 非推奨語(同上)・条1 | 同上 | try_ねじりの誤差を一回の反復で分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/剛体の拘束の一覧def.rs:56 | into四種類の拘束 | 日本語命名の質(算用数字を漢数字へ置き換えない) | 「四種類」は4種類の数量であり、規約の例「六十四ビット」と同類 | into4種類の拘束
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid/前の状態のバイト列.rs:23 | try_剛体前状態をバイト列から読む(同じ型の表記は rigid.rs:25 の再公開と :31 の定数 剛体前状態1件のバイト数、前の状態のバイト列.rs:8・13・24 にも) | 日本語命名の質(同じ概念を別の表記で書く) | 同じ「前の状態」を「前状態」と書いて表記が割れる。型名は前の状態、to の名前は剛体の前の状態のバイト列で、同じ物に別の綴りが付く | try_剛体の前の状態をバイト列から読む(定数も剛体の前の状態1件のバイト数へそろえる)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:26 | v(let (v, 剛体の角速度)。使用は :27 の v.x()・v.y()・v.z()) | 条8・日本語命名の質(略語禁止・英字1文字) | v は速度の略語で、オーナーが許可した略語の一覧に無い。1文字では並進速度の何かが読めない | 並進速度(:27 は 並進速度.x() などへ)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:44 | vx・vy・vz(使用は :46 と :52) | 条8・日本語命名の質(略語禁止) | v は速度の略語。vx が速度の x 成分と読めない | 並進速度x・並進速度y・並進速度z
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:50 | (a, b)(使用は :51・:56・:57) | 条8(英字1文字を区別の記号に使う) | a・b は剛体の第1・第2の添字を指す記号で、座標軸ではない(issue #106 裁定2の「剛体b」と同形) | (第1の添字, 第2の添字)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:52 | (a, b)(使用は :54・:60・:61) | 条8 | 同上 | (第1の添字, 第2の添字)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:57 | 補正a・補正b | 条8 | 補正の後ろの英字1文字は区別の記号。補正a が第1の剛体の補正と読めない(接続の batch は 補正第1 と書いている) | 補正第1・補正第2
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/ねじり拘束.rs:52 | 引数 a・b(try_一回射影する。使用は :54-65) | 条8 | 2つの参加者を英字1文字で区別している | 第1の参加者・第2の参加者
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:47 | 引数 a・b(一回射影する。使用は :48-64) | 条8 | 同上 | 第1の参加者・第2の参加者
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/step.rs:69 | try_確定して書き戻す | 条3 | 何を確定し、何へ書き戻すかが名前から読めない(対象は細分の中の剛体の一覧、書き戻し先は台帳) | try_細分の剛体を台帳へ書き戻す
+
+## 違反の疑い
+
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid/質量特性のバイト列.rs:23 | [a, b, c](逆主慣性の3成分。同じ形は :35 の [w, a, b, c] と :38 の [a, b, c]) | 条8(英字1文字の区別の記号) | 逆主慣性の3軸を a・b・c で区別し、座標軸の意味を持たない。w は数式の逆質量として容認 | [第1軸, 第2軸, 第3軸]
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:45 | 角速度x・角速度y・角速度z | 条8 | 角速度は3次元ベクトルで x・y・z は座標軸と読めるため容認の余地があるが、英字を名前の後ろに付ける形は「箱x」と同形。親の判断に回す | 角速度の成分の名前へ改める案(座標軸の扱いの裁定待ち)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/gpuレイアウト/rigid.rs:38 | 単精度3つと詰め物を書く(:45 の 単精度4つを書く も同じ形) | 条3 | 書く先(バイト列)が名前に無く、ファイルへの書き込みと読み違える | バイト列へ単精度3つと詰め物を足す
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/participant.rs:35 | 動かせない(値を作る関連関数。使用は細分の中の剛体def.rs:30) | 条4 | 値を作る名前が動詞の否定形で、名詞句ではない | 非可動(姿勢自由度の参加者::非可動(配置))
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/細分の中の剛体def.rs:15 | 動かせない { 配置 }(列挙子。使用は :30・:39) | 条4 | 同上(列挙子の名前が動詞の否定形) | 非可動 { 配置 }
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/participant.rs:67 | 二つの点の一般化逆質量の交差の寄与 | 条1 | 動作名詞「交差」が「の」で連なり、何と何が交差するのか読めない(失敗要因の動作名詞の連続) | 二つの点に作用する拘束どうしの一般化逆質量の交差項
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/predictor.rs:53 | 回転衝撃を角速度へ写す(呼び出し。定義は剛体の状態と作用側の慣性の型) | 条1・条7 | 「写す」はコピーとも変換とも読める。衝撃を角速度の変化へ変える実体を言えない。「写し」は非推奨語でコピーと裁定済み | 回転衝撃を角速度の変化へ変換する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference.rs:38 | 剛体の参照計算 | 条7(直訳の疑い) | 「参照」は英語 reference の直訳として読まれ、「参照して計算する」と読める。実体は CPU の正典計算で、確定した語の定義を読まないと分からない | 剛体のCPU正典計算
+C:/devs/Blitzdrache0/crates/blitz_sim/src/剛体のxpbd/reference/step.rs:53 | try_予測する | 条3 | 予測の対象が名前に無い。同じ語「予測する」は点の細分の状態(点)と予測器(動的剛体)にも使われる | try_細分の剛体を予測する
+
+## 裁定待ちの語
+
+なし。この領域の 裁定待ちの語 のファイル(物理/裁定待ちの語/blitz_sim/)は cloth.md と contact.md だけで、今回の対象の語は登録されていない。ただし「一刻み」は物理の確定した語に登録済みで、非推奨語の一覧(ゲーム実行の行)と食い違う。親の裁定が要る(違反1〜7)。
+
+## 検査の範囲と違反ゼロの領域
+
+検査: 対象41ファイル。宣言(fn・型・列挙子・定数・let 束縛・フィールド)は概数で約370行を読んだ。
+違反: 21件。違反の疑い: 9件。
+違反ゼロ(違反なし。疑いの有無は別): gpuレイアウト/xpbd.rs・xpbd/bending.rs・xpbd/target.rs・粒子のバイト列.rs・rigid/error.rs・rigid/剛体のバイト列の読み手def.rs・rigid/実行状態のバイト列.rs、剛体のxpbd/error.rs・correction.rs・予測の状態def.rs・前の状態def.rs・点の細分の状態def.rs・細分数def.rs・rotational_compliance.rs・回転のラグランジュ乗数def.rs・回転のラグランジュ乗数の生成errordef.rs・ジャイロ項の扱いdef.rs・ねじり拘束の一回の射影の結果def.rs・剛体の目標拘束の一回の射影の結果def.rs・接続拘束の一回の射影の結果def.rs・点と剛体の距離拘束の一回の射影の結果def.rs。
+使用のみで宣言側に違反を報告した箇所: reference/target_batch.rs・point_distance_batch.rs・connection_batch.rs・predictor.rs(一刻みの係数の使用)・step.rs(一刻み進める・一刻みの入力の使用)。

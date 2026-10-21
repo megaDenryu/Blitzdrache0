@@ -1,0 +1,15 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+15	識別子	静止長零の距離の係数	静止長0の距離の係数	crates/blitz_sim/src/xpbd/目標の正典の射影.rs:26	crates/blitz_sim/src/xpbd/目標の正典の射影.rs:26	対案1
+17	識別子	線を一回射影する	線の曲げ拘束を一回射影する	crates/blitz_sim/src/xpbd/曲げの線の射影.rs:73	crates/blitz_sim/src/xpbd/曲げの線の射影.rs:73	対案0
+18	識別子	面を一回射影する	面の曲げ拘束を一回射影する	crates/blitz_sim/src/xpbd/曲げの面の射影.rs:80	crates/blitz_sim/src/xpbd/曲げの面の射影.rs:80	対案0
+21	識別子	線の折れ角の幾何	線の折れ角と勾配	crates/blitz_sim/src/xpbd/曲げの線の射影.rs:24	crates/blitz_sim/src/xpbd/曲げの線の射影.rs:24	対案1
+22	識別子	二面角の幾何	二面角と勾配	crates/blitz_sim/src/xpbd/曲げの面の射影.rs:31	crates/blitz_sim/src/xpbd/曲げの面の射影.rs:31	対案1
+24	識別子	仕様	布の生成条件	crates/blitz_sim/src/cloth/data.rs:29	crates/blitz_sim/src/cloth/data.rs:29	対案1
+30	識別子	粒子間隔が非正	粒子間隔が正の有限値でない	crates/blitz_sim/src/cloth/error.rs:15	crates/blitz_sim/src/cloth/error.rs:15	対案0
+31	識別子	総質量が非正	総質量が正でない	crates/blitz_sim/src/cloth/error.rs:18	crates/blitz_sim/src/cloth/error.rs:18	対案1
+34	識別子	from格子の四つの位置	from格子の4つの位置	crates/blitz_sim/src/cloth/格子の曲げ拘束.rs:32	crates/blitz_sim/src/cloth/格子の曲げ拘束.rs:32	対案1
+36	識別子	結ぶ粒子の対の一覧	結ぶ粒子の対の一覧を作る	crates/blitz_sim/src/cloth/格子の距離拘束.rs:21	crates/blitz_sim/src/cloth/格子の距離拘束.rs:21	対案1
+43	識別子	色順に逐次に反復する	色順に距離拘束を射影する	crates/blitz_sim/src/cloth/reference/step.rs:45	crates/blitz_sim/src/cloth/reference/step.rs:45	対案0
+50	識別子	絶対値の最大	絶対値の最大値	crates/blitz_sim/src/cloth/reference/bending.rs:16	crates/blitz_sim/src/cloth/reference/bending.rs:16	対案1
+54	コメント	/// 垂直に吊るす布の仕様。	/// 垂直に吊るす布の生成条件。		crates/blitz_sim/src/cloth/spec.rs:30	対案0
+大佐1	識別子	上端行を作る	上端行の粒子添字一覧を作る	crates/blitz_sim/src/cloth/格子の描画用添字.rs:24	crates/blitz_sim/src/cloth/格子の描画用添字.rs:24	兵士の案(Gemini の場所の誤りを直した)

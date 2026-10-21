@@ -18,7 +18,7 @@ static 通し番号: AtomicU64 = AtomicU64::new(0);
 
 /// 注意: 書き出し先のファイル名へ通し番号を混ぜる。同じテスト材料を要求するテストが同じテストバイナリの中で並行して走るため、
 /// 固定のファイル名にすると、片方が上書きしている最中にもう片方が読み、glTFの解析が途中のバイト列で失敗する。
-pub(crate) fn glbを書き出す(名前: &str) -> 絶対ファイルパス {
+pub(crate) fn write複数材質のglb(名前: &str) -> 絶対ファイルパス {
     let バイト列 = glbバイト列を組み立てる(&gltf文書::calc文書json(), &バッファ実体::二三角形のバイナリ());
     let 置き場 = crate::テストツール::テスト置き場test準備::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);

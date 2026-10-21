@@ -19,7 +19,7 @@ use blitz_chunk_editing_core::地表材質::地表材質の重み;
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, 世界の高さの格子, 高さ場, 高さ場の格子の寸法};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::{シーンデータ, チャンク一辺, 描画対象ID};
-use blitz_math::{メートル, ワールド, 位置, 大域メートル, 大域ワールド位置, 座標変換Error};
+use blitz_math::{メートル, ワールド, 位置, 大域メートル, 大域ワールド位置, 大域ワールド位置の変換Error};
 use blitz_scene_conversion::{try_to束の描画入力, 描画対象の並べ方, 束の描画入力};
 use blitz_terrain_bake::{try_calc地表の層の重ね合わせの材質, try_calc高さ格子の地面の描画対象, 地形の焼きError, 高さ格子, 高さ格子諸元};
 
@@ -89,7 +89,7 @@ impl 焼く対象のチャンク {
 
     /// カメラが注視するチャンクの中心の位置。チャンクの北西の角がチャンクの基準原点であり、東がX、南がZの正の向きである。
     /// エディターは大域ずらし量を原点に置くため、大域の位置を原点から測った局所の位置へ狭める。
-    pub fn try_チャンクの中心(&self) -> Result<位置<ワールド>, 座標変換Error> {
+    pub fn try_チャンクの中心(&self) -> Result<位置<ワールド>, 大域ワールド位置の変換Error> {
         let 一辺 = 大域メートル::new(f64::from(self.高さ場の格子の寸法().一辺の長さ().値()));
         let 半分 = 大域メートル::new(一辺.値() / 2.0);
         let 中心 = self.エンジンのチャンク座標().calc大域原点(一辺).平行移動する(大域ワールド位置::new(半分, 大域メートル::new(0.0), 半分));

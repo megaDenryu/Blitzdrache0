@@ -18,7 +18,7 @@ struct 塗った矩形を描く画面;
 impl UIへ描く画面 for 塗った矩形を描く画面 {
     type 操作 = ();
 
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         コンテキスト
             .layer_painter(egui::LayerId::background())
             .rect_filled(Rect::from_min_max(pos2(20.0, 20.0), pos2(30.0, 25.0)), CornerRadius::ZERO, Color32::GRAY);

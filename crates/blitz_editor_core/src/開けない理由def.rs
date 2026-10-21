@@ -2,7 +2,7 @@
 
 use crate::保存先の入出力Error;
 
-/// 開けない理由とは、保存先から編集ファイルを開けなかった理由のことである。
+/// 編集ファイルを開くErrorとは、保存先から編集ファイルを開けなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub enum 編集ファイルを開くError<読めない理由: std::error::Error> {
     /// 保存先のファイルを読めなかった。

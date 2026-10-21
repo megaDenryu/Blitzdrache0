@@ -12,7 +12,7 @@ fn テスト用カタログ() -> (コンパイル時カタログ, アセットID
         Err(誤り) => panic!("テスト用IDの生成に失敗した: {誤り}"),
     };
     let mut カタログ = コンパイル時カタログ::default();
-    カタログ.登録する(id.clone(), fixture::glbを書き出す("multi_material"));
+    カタログ.登録する(id.clone(), fixture::write複数材質のglb("multi_material"));
     (カタログ, id)
 }
 

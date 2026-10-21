@@ -6,7 +6,7 @@
 
 use super::座標の上限::形状の座標の絶対値の上限メートル;
 
-/// 直方体の生成が拒否する理由。
+/// 直方体の生成で失敗した理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 直方体の生成Error {
     /// 任意姿勢の直方体の中心に有限でない成分が含まれる。

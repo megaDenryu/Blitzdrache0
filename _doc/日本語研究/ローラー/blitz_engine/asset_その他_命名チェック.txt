@@ -1,0 +1,70 @@
+# asset その他 命名チェック(ローラー・既存コード。差分ではない)
+# 報告形式: ファイル:行 | 識別子 | 落ちた条件の番号 | なぜ読めないか | 改名の素案
+# 対象: crates/blitz_engine/src/asset の 実行時形式 直下の .rs、実行時形式/{catalog,高さ場の版1,地表層テクスチャ集の版1,チャンク目録の版2}、instance、テクスチャの格納、実行時形式のファイルdef、マテリアルデータdef、pbr_material_data、実行時シーンのファイルdef(実行時形式/scene は除く)
+# 除外(規約に従い報告しない): 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・mut・read・write・parse・print・render・take・名詞化・返す→名詞・読む・真偽の〜か)、失敗の型の末尾 Error、集まり末尾 List/Set/Map/Kind、ファイル名・モジュール名、生成する()・マーカー末尾のずれ(既存の古い形)。
+# 条件番号は命名.md「日本語命名の受理条件」(1〜8)。非推奨語・日本語命名の質(頭字語・略語)の違反は、落ちた条件を括弧で示す。
+
+## 違反
+
+crates/blitz_engine/src/asset/instance/archetype.rs:10 | 段数の上限(定数) | 1(非推奨語「段」) | 「段」は1字の語で、単独では何の段か読めない。同じ「段」が縮小段(縮小版)と個体詳細段(詳細度)の両方に使われ、1語1義が破れる。確定した語の「個体詳細段」「地形詳細段」の語へ寄せる | 詳細段数の上限
+crates/blitz_engine/src/asset/instance/archetype.rs:14 | 段一覧(フィールド。L20・21・24・32・35・36・50 にも) | 1(非推奨語「段」) | 同上 | 詳細段一覧
+crates/blitz_engine/src/asset/instance/archetype.rs:35 | 段一覧()(メソッド) | 1(非推奨語「段」) | 同上 | 詳細段一覧()
+crates/blitz_engine/src/asset/instance/archetype.rs:39 | 段数()(メソッド) | 1(非推奨語「段」) | 同上 | 詳細段数()
+crates/blitz_engine/src/asset/instance/archetype.rs:44 | 最粗段()(メソッド) | 1(非推奨語「段」) | 同上 | 最粗詳細段()
+crates/blitz_engine/src/asset/instance/archetype.rs:27 | 段番号・段(局所変数) | 1(非推奨語「段」) | 同上 | 詳細段番号・詳細段
+crates/blitz_engine/src/asset/instance/coverage.rs:28 | 段(局所変数) | 1(非推奨語「段」) | 同上 | 詳細段
+crates/blitz_engine/src/asset/instance/error.rs:23 | 原型段なし(列挙子) | 1(非推奨語「段」) | 「段」が単独で、何の段が無いのか読めない | 原型の詳細段なし
+crates/blitz_engine/src/asset/instance/error.rs:25 | 原型段数過大 { 段数 }(列挙子・フィールド) | 1(非推奨語「段」) | 同上 | 原型の詳細段数過大 { 詳細段数 }
+crates/blitz_engine/src/asset/instance/error.rs:27 | 原型段にスキン頂点属性がある { 段番号 }(列挙子・フィールド) | 1(非推奨語「段」) | 同上 | 原型の詳細段にスキン頂点属性がある { 詳細段番号 }
+crates/blitz_engine/src/asset/テクスチャの格納/format.rs:24 | 段の寸法(引数。L26・27・30・31 にも) | 1(非推奨語「段」) | 「段」が縮小段を指すと読めず、何の寸法か名前から答えられない | 縮小段の寸法
+crates/blitz_engine/src/asset/テクスチャの格納/ブロック格子def.rs:19 | new(段の寸法)(引数。L21・22 にも) | 1(非推奨語「段」) | 同上 | 縮小段の寸法
+crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャdef.rs:16 | 段ごとのバイト列(フィールド。L20・21・23・45・46・53 にも) | 1(非推奨語「段」) | 「段ごと」の段が縮小段を指すと読めない | 縮小段ごとのバイト列
+crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:19 | 段番号(フィールド。縮小段のバイト数不一致。L23 の縮小段のバイト数が64ビットで表せないも同じ語) | 1(非推奨語「段」) | 「段番号」の段が縮小段と読めない | 縮小段番号
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の並びの確認.rs:24 | 段ごとのバイト列(引数。L12 にも) | 1(非推奨語「段」) | 同上 | 縮小段ごとのバイト列
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の並びの確認.rs:25 | 段番号(局所変数。L26・31・37 にも) | 1(非推奨語「段」) | 同上 | 縮小段番号
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の並びの確認.rs:31 | check段のバイト数(関数) | 1(非推奨語「段」) | 「段のバイト数」の段が縮小段と読めない | check縮小段のバイト数
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:41 | 段番号(引数。縮小段番号が指す寸法。L43・44 にも) | 1(非推奨語「段」) | 同上 | 縮小段番号
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:54 | 段番号(引数。半分にする回数だけ縮める。L55・58 にも) | 1(非推奨語「段」) | 同上 | 縮小段番号
+crates/blitz_engine/src/asset/実行時形式/error.rs:35 | 地形LOD段なし(列挙子) | 7(頭字語 LOD)・1(非推奨語「段」) | 「LOD」は英語の頭字語で非専門家が読めない(日本語命名の質)。「段」も単独では読めない | 地形詳細段なし
+crates/blitz_engine/src/asset/実行時形式/error.rs:37 | 地形LODメッシュ群不正(#[from] の列挙子) | 7(頭字語 LOD) | 同上。英語の頭字語を日本語の名前に混ぜている | 地形詳細段のメッシュ群不正
+crates/blitz_engine/src/asset/実行時形式/error.rs:89 | 静的TRS不正(#[from] の列挙子。参照先の型 TRSの成分の生成Error も同じ語) | 7(頭字語 TRS) | 「TRS」(平行移動・回転・スケール)は英語の頭字語で、日本語の名前に直結すると意味が取れない。共通/blitz_engine/asset.md の裁定待ちの語も「変換の成分」へ寄せている | 静的変換の成分不正(参照先の型も変換の成分の生成Error へ。裁定待ちの語の扱いを確認)
+crates/blitz_engine/src/asset/マテリアルデータdef.rs:15 | 金属粗さPBR(列挙子) | 7(頭字語 PBR。非推奨語 PBR) | 「PBR」は頭字語で、所有する日本語の識別子に直結すると意味が取れない(オーナー裁定の非推奨語 PBR の行)。外部仕様の文字列ではなく、この列挙子は自分の命名 | 金属粗さの物理ベース材質
+crates/blitz_engine/src/asset/pbr_material_data.rs:16 | 金属粗さPBRデータ(型。L25 の impl も) | 7(頭字語 PBR。非推奨語 PBR) | 同上 | 金属粗さの物理ベース材質データ
+crates/blitz_engine/src/asset/実行時形式/アセット形式版def.rs:19 | V1〜V7(列挙子。L19〜25) | 7(略語 V。命名.md の許可された略語の一覧に無い) | 「V」は version の略語で、規約が許す略語に無い。番号の意味が名前から読めない。既存の「高さ場の版1」「チャンク目録の版2」と形がそろわない | 版1〜版7
+crates/blitz_engine/src/asset/実行時形式/catalog/v1.rs:13 | メタデータV1(型) | 7(略語 V) | 同上 | 版1のメタデータ
+crates/blitz_engine/src/asset/実行時形式/catalog/v2.rs:15 | メタデータV2(型) | 7(略語 V) | 同上 | 版2のメタデータ
+crates/blitz_engine/src/asset/実行時形式/catalog/v3.rs:13 | カタログ項目V3(型) | 7(略語 V) | 同上 | 版3のカタログ項目
+crates/blitz_engine/src/asset/実行時形式/catalog/v3.rs:20 | カタログV3(型) | 7(略語 V) | 同上 | 版3のカタログ
+crates/blitz_engine/src/asset/実行時形式/catalog/bytes.rs:39 | 安定id順に整列する(関数。bytes は英語のモジュール名で補完が働かない) | 3(目的語が無く裸の動詞)・5 | 「整列する」の目的語(カタログの項目)が名前に無い。さらに本体は並べ替えをせず、全項目を走査して返すだけなので、名前が実体と食い違う | カタログの項目を安定id順に走査する
+
+## 違反の疑い
+
+crates/blitz_engine/src/asset/instance/coverage.rs:19 | check被覆(関数。英語のモジュール名 coverage の中で補完が働かない) | 3 | 「被覆」は何と何の被覆かが読めない(原型・配置・境界の3者にまたがる関係) | check群の境界が中身を覆うこと
+crates/blitz_engine/src/asset/instance/placement.rs:29・30・31・73 | check有限(関数・引数の検査) | 3(目的語が形容詞の語幹「有限」で、何の有限性かが欠ける) | 「有限を確かめる」は性質を目的語にしていて、どの値の何が有限かが名前に無い | check成分が有限であること
+crates/blitz_engine/src/asset/instance/error.rs:19 | スケール非可逆(列挙子) | 3・8(助詞の省略) | 「非可逆」は「可逆でない」の圧縮で、非可逆圧縮と読み違えられる。何の変換が可逆でないかの格が欠ける | スケールで変換が可逆でない
+crates/blitz_engine/src/asset/テクスチャの格納/format.rs:36 | 数える単位1つのバイト数を返す(メソッド。「返す」の表の付け替えは除外) | 1・3 | 「数える単位」は連体形+名詞で、何を数える単位か名前から読めない | 格納の単位1つのバイト数
+crates/blitz_engine/src/asset/テクスチャの格納/縮小段の寸法def.rs:54 | 半分にする回数だけ縮める(関数) | 3(縮める対象の格が欠ける) | 何を縮めるか(原寸を)が関数名に無い | 原寸を半分にする回数だけ縮める
+crates/blitz_engine/src/asset/実行時形式/error.rs:15 | 内容長表現不能(列挙子) | 8(膠着圧縮。助詞の省略) | 「内容長(を)表現不能」の助詞が無く、膠着して読む負担が増える | 内容長の表現不能
+crates/blitz_engine/src/asset/実行時形式/error.rs:23 | 件数表現不能(列挙子) | 8(膠着圧縮) | 同上 | 件数の表現不能
+crates/blitz_engine/src/asset/実行時形式/error.rs:27 | 長さ表現不能(列挙子) | 8(膠着圧縮) | 同上 | 長さの表現不能
+crates/blitz_engine/src/asset/実行時形式/error.rs:19 | 内容終端(列挙子) | 1 | 「内容終端」は、内容の正常な終わりとも途中での打ち切りとも読める。何が途中で終わったかの格が無い(message は「途中で終わった」) | 内容の途中終端
+crates/blitz_engine/src/asset/実行時形式/error.rs:21 | 未読末尾(列挙子) | 8(膠着圧縮) | 「未読の末尾」の助詞が無く、未読のバイトの末尾か末尾の未読かが揺れる | 未読の末尾
+crates/blitz_engine/src/asset/実行時形式/error.rs:69 | スキンなしアニメーション(列挙子) | 3 | 「スキンが無いのにアニメーションがある」の格が欠け、スキン無しのアニメーションという型のように読める | スキンなしにアニメーションがある
+crates/blitz_engine/src/asset/実行時形式/error.rs:71 | スキンなし頂点属性(列挙子) | 3 | 同上 | スキンなしに頂点属性がある
+crates/blitz_engine/src/asset/実行時形式/catalog/v1.rs:21 | into最新(self)(メソッド。v2.rs:24・v3.rs:23 も同じ語) | 3 | 「最新」が何の最新か(版の最新か)が名前に無い | into最新版のメタデータ(v3 は into最新版のカタログ)
+crates/blitz_engine/src/asset/実行時形式/catalog/v1.rs:50・v2.rs:54・v3.rs:26・v4.rs:33 | 詳細を登録する(メソッド) | 3 | 「詳細」が何の詳細か(容量メタデータ付きの項目か)読めない | 容量メタデータ付きで項目を登録する
+crates/blitz_engine/src/asset/実行時形式/catalog/v4.rs:11 | 種から生成(定数。判別値) | 4(連用形を値の名前にしている。同じ判別の列挙子は「種から生成した」) | 動詞の連用形が名詞の位置に来ていて、値を名指す名前になっていない | 種から生成の判別値
+crates/blitz_engine/src/asset/実行時形式/高さ場の実行時形式の読み書きerrordef.rs:13・15 | 共通形式の失敗・高さ場の内容の失敗(列挙子) | 疑い(失敗を表す語。「〜の失敗」は規約が使わない) | 変種の名前が「〜の失敗」で、規約が失敗の語として使わないとする形。包む型の名前で足りる | 共通形式・高さ場の内容
+crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs:14・16・18・20 | 共通形式の失敗・テクスチャ集の内容の失敗・タイルの材質名の失敗・タイルのテクスチャの失敗(列挙子) | 疑い(同上) | 同上 | 共通形式・テクスチャ集の内容・タイルの材質名・タイルのテクスチャ
+crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチャの生成errordef.rs:25 | 格納バイト数の算術失敗(#[from] の列挙子) | 疑い(同上) | 同上 | 格納バイト数の算術
+
+## 検査の範囲と注記
+
+- 読んだファイル: 対象 51 ファイルをすべて読んだ。規約・語彙の参照として、命名.md・命名と語彙.md・文章と語.md・ユビキタス言語 README・2つの deprecated_words.csv・資産ストリーミング/データ/確定した語.md(一部)・共通/裁定待ちの語/blitz_engine/asset.md・streaming.md を読んだ。
+- 識別子: 宣言(fn・struct・enum・const・mod 等)213行を含み、フィールド・列挙子・引数・主要な局所変数を検査した。
+- 件数: 違反 30 件(ファイル:行の単位)、違反の疑い 18 件(同)。
+- 違反ゼロ(疑いも無し)のファイル: instance.rs、instance/bounds.rs、instance/group.rs、instance/境界球def.rs、instance/軸平行包囲領域def.rs、pbr_material_data/features.rs、pbr_material_data/材質特徴集合の確認errordef.rs、テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs、実行時シーンのファイルdef.rs、実行時シーンのファイルdef/content.rs、実行時形式のファイルdef.rs、実行時形式のファイルdef/実行時アセットの公開完了印def.rs、実行時形式のファイルdef/実行時形式のファイルの読み取りerrordef.rs、実行時形式/header.rs、実行時形式/実行時アセットの種別.rs、実行時形式/材質割当の確認errordef.rs、実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs、実行時形式/地表の層の重ね合わせデータdef.rs(と error.rs)、実行時形式/高さ場の版1.rs(と read.rs・write.rs)、実行時形式/地表層テクスチャ集の版1.rs(と read.rs・write.rs)、実行時形式/チャンク目録の版2.rs(と read.rs・write.rs)、実行時形式/catalog.rs。
+- 検査しなかったもの: 実行時形式/scene(除外指定)、実行時形式.rs(親モジュール)、新しいドメイン概念の検出(指示により省略)。
+- コメント内の語は識別子の検査の対象外として数えていない。ただし非推奨語「写し」(2026-10-19 の裁定)が 実行時形式のファイルdef.rs:42 のコメントに残っている。
+- 「段」の扱い: オーナーが縮小段・個体詳細段・地形詳細段を語彙として確定しているため、これらの複合語は違反にしていない。単独の「段」・「段番号」・「段ごと」・「段の寸法」・「段の〜」のみ違反とした。
+- 「V1」等の列挙子は実行時形式の版の番号で、同じ列挙子を使う read.rs・write.rs・版1.rs 等は、改名は アセット形式版def.rs の1箇所で連動する。

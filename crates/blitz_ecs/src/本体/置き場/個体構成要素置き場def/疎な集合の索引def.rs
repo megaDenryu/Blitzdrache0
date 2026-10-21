@@ -52,7 +52,7 @@ impl 疎な集合の索引 {
     }
 
     /// 個体を密な列から取り除き、値の列が同じ入れ替え(末尾との交換)をするための位置を返す。末尾を動かしたなら並びが崩れたことを覚える。
-    pub(super) fn 取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<usize> {
+    pub(super) fn 個体を取り除く(&mut self, 個体: ゲーム世界の実行時個体ID) -> Option<usize> {
         let 位置 = self.find密な列の位置(個体)?;
         let 末尾を動かしたか = 位置 != self.密な個体list.len() - 1;
         self.密な個体list.swap_remove(位置);

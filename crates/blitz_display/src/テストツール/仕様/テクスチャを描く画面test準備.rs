@@ -45,7 +45,7 @@ impl 固定の画面 {
 
 impl UIへ描く画面 for 固定の画面 {
     type 操作 = ();
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         egui::Area::new(egui::Id::new("固定の画面の画像の欄")).fixed_pos(egui::pos2(480.0, 360.0)).show(コンテキスト, |ui| {
             if let Some(画像) = &self.画像 {
                 ui.image((画像.id(), egui::vec2(32.0, 32.0)));
@@ -75,7 +75,7 @@ impl 差分を出す画面 {
 
 impl UIへ描く画面 for 差分を出す画面 {
     type 操作 = ();
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         if let Some((位置, 画像)) = self.次の差分.take() {
             match (&mut self.画像, 位置) {
                 (Some(ハンドル), Some(位置)) => ハンドル.set_partial(位置, 画像, egui::TextureOptions::NEAREST),

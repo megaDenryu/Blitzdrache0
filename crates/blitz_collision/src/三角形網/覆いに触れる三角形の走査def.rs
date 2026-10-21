@@ -60,7 +60,7 @@ impl<'網> 覆いに触れる三角形の走査<'網> {
             if let Some(位置) = self.今の葉の残り.next() {
                 return Ok(Some(self.木.並べ替えの位置が指す三角形(位置)));
             }
-            let Some(ノードの位置) = self.スタック.取り出す() else {
+            let Some(ノードの位置) = self.スタック.take最後に積んだノードの位置() else {
                 return Ok(None);
             };
             self.try_ノードを1つ調べる(ノードの位置)?;

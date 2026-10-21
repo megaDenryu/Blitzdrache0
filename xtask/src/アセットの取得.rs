@@ -58,7 +58,7 @@ impl 標準サンプルの取得対象 {
             println!("[xtask] 既に取得済み: {取得先}");
             return ExitCode::SUCCESS;
         }
-        if let Err(誤り) = 取得先.入っているディレクトリ().try_ディレクトリを作る() {
+        if let Err(誤り) = 取得先.親のディレクトリ().try_ディレクトリを作る() {
             eprintln!("[xtask] 取得先ディレクトリの作成に失敗: {誤り}");
             return ExitCode::FAILURE;
         }

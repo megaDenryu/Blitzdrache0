@@ -23,7 +23,7 @@ const 辺分割数: u16 = 64;
 /// 隣接チャンクと重ねる縁の幅。中央差分で法線を求めるのに前後1点あれば足りる。
 const 重なり幅: u8 = 1;
 
-pub(crate) fn try_地形検証用世界のソースを書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
+pub(crate) fn try_write地形検証用世界のソース(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
     let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let mut 項目一覧 = Vec::new();
     for z in 座標最小..=座標最大 {

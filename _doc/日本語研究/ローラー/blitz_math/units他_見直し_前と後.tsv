@@ -1,0 +1,2 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+46	識別子	calc0以上1未満の値	calc0以上1未満の小数	crates/blitz_math/src/決定的な値.rs:30	crates/blitz_math/src/決定的な値.rs:30	見直しの対案0

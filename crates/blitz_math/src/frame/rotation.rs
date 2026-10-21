@@ -42,7 +42,7 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
         }
         let 内部 = Quat::from_xyzw(x, y, z, w);
         if 内部.length_squared() <= f32::EPSILON {
-            return Err(クォータニオンの生成Error::ゼロ長);
+            return Err(クォータニオンの生成Error::長さがゼロ);
         }
         Ok(Self::from内部(内部.normalize()))
     }

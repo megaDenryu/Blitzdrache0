@@ -8,7 +8,7 @@ use blitz_math::{メートル, ラジアン};
 
 use super::{天空状態の計算Error, 放射輝度色};
 
-/// 空パスが要る設定一式。太陽方向のような時刻から決まる値は含まない。
+/// 空パスが要る設定。太陽方向のような時刻から決まる値は含まない。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 空の描画設定 {
     夜空放射輝度: 放射輝度色,

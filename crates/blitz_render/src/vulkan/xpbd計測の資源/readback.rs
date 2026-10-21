@@ -36,8 +36,8 @@ impl 読み戻しの受け皿 {
     pub(super) fn コピーを積む<'a>(&'a self, グラフ: &mut グラフ<'a>, 点: バッファハンドル, 乗数: バッファハンドル) {
         let 点のバイト数 = to_u64のバイト数(self.点の数 * 16);
         let 乗数のバイト数 = to_u64のバイト数(self.拘束の数 * 4);
-        let 位置の受け = self.位置.バッファのハンドル();
-        let 乗数の受け = self.乗数.バッファのハンドル();
+        let 位置のコピー先バッファ = self.位置.バッファのハンドル();
+        let 乗数のコピー先バッファ = self.乗数.バッファのハンドル();
         グラフ.パスを積む(パス宣言::new(
             "XPBD読み戻し",
             Vec::new(),
@@ -50,8 +50,8 @@ impl 読み戻しの受け皿 {
                 let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
                 // 安全性: command_bufferは記録中、転送元は用途の宣言からグラフがバリアを導き、受け皿は同じ長さで確保済みである。
                 unsafe {
-                    device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(点), 位置の受け, &[vk::BufferCopy::default().size(点のバイト数)]);
-                    device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(乗数), 乗数の受け, &[vk::BufferCopy::default().size(乗数のバイト数)]);
+                    device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(点), 位置のコピー先バッファ, &[vk::BufferCopy::default().size(点のバイト数)]);
+                    device.cmd_copy_buffer(command_buffer, 積み先と取り出し口.宣言済みのバッファを参照する(乗数), 乗数のコピー先バッファ, &[vk::BufferCopy::default().size(乗数のバイト数)]);
                 }
             },
         ));
@@ -59,8 +59,8 @@ impl 読み戻しの受け皿 {
 
     /// 前提: コピーの送信がフェンス待機で完了済みである。
     pub(super) fn try_読む(&self, device: &ash::Device) -> Result<(Vec<[f32; 4]>, Vec<f32>), レンダラーError> {
-        let 位置のバイト列 = self.位置.try_ホスト可視のバイト列を写し取る(device, self.点の数 * 16)?;
-        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列を写し取る(device, self.拘束の数 * 4)?;
+        let 位置のバイト列 = self.位置.try_ホスト可視のバイト列をコピーする(device, self.点の数 * 16)?;
+        let 乗数のバイト列 = self.乗数.try_ホスト可視のバイト列をコピーする(device, self.拘束の数 * 4)?;
         let 位置 = 位置のバイト列.chunks_exact(16).map(|塊| [単精度(塊, 0), 単精度(塊, 4), 単精度(塊, 8), 単精度(塊, 12)]).collect();
         let 乗数 = 乗数のバイト列.chunks_exact(4).map(|塊| 単精度(塊, 0)).collect();
         Ok((位置, 乗数))

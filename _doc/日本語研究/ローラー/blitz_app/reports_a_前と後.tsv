@@ -1,0 +1,4 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+25	識別子	数え上げ	動きベクトルの画素の集計	crates/blitz_app/src/reports/動きベクトル.rs:42	crates/blitz_app/src/reports/動きベクトル.rs:42	対案2
+37	識別子	有限な三成分	有限な3成分	crates/blitz_app/src/reports/大気のベイク済み画像/成分の件数.rs:48	crates/blitz_app/src/reports/大気のベイク済み画像/成分の件数.rs:48	対案0
+55	コメント	// 最初の1件を種にするのは、零を種にすると標本数の最小が常に0になり、標本の有無を読めなくなるためである。	// 最初の1件を初期値にするのは、零を初期値にすると標本数の最小が常に0になり、標本の有無を読めなくなるためである。		crates/blitz_app/src/reports/影のgpu時間.rs:18	大佐が名を付けた

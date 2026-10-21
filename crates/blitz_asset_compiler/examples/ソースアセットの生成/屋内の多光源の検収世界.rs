@@ -30,7 +30,7 @@ const シーン名: &str = "prop_stone_hut_interior";
 /// 地面の高さ格子の名前。ファイル名の雛形へ入れる鍵であり、目録の1行もこの名前のファイルを指す。
 const 格子の名前: &str = "prop_stone_hut_interior";
 
-pub(crate) fn try_屋内検収世界のソースを書き出す(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
+pub(crate) fn try_write屋内検収世界のソース(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
     let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
     let 座標 = チャンク座標::new(チャンクのX, チャンクのZ);
     let 格子 = try_高さ格子を切り出す(諸元, 座標, calc平らな地面の高さ).map_err(|誤り| 誤り.to_string())?;

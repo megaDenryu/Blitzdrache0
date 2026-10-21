@@ -1,0 +1,2 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+12	識別子	パスのクエリの割り当てを断られたか	パスのクエリの割り当てに失敗したか	crates/blitz_render/src/vulkan/graph/executor.rs:68	crates/blitz_render/src/vulkan/graph/executor.rs:68	対案0

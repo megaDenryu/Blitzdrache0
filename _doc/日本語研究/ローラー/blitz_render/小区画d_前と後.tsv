@@ -1,0 +1,13 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	マテリアルを束ねる	マテリアルをまとめる		crates/blitz_render/src/描画対象素材def.rs:1	大佐が名を付けた
+25	識別子	十六ビットへ狭める	u16へ狭める	crates/blitz_render/src/numeric/半精度.rs:63	crates/blitz_render/src/numeric/半精度.rs:63	大佐が名を付けた
+26	識別子	切り上げる	切り上げるか	crates/blitz_render/src/numeric/半精度/subnormal.rs:32	crates/blitz_render/src/numeric/半精度/subnormal.rs:32	対案0
+27	識別子	十六ビットへ狭める	u16へ狭める	crates/blitz_render/src/numeric/半精度/subnormal.rs:36	crates/blitz_render/src/numeric/半精度/subnormal.rs:36	大佐が名を付けた
+37	コメント	写し	コピー		crates/blitz_render/src/立方体画像.rs:9	対案0
+39	コメント	面を引く	面を検索する		crates/blitz_render/src/立方体画像/face.rs:36	対案0
+42	コメント	口を設けない	関数を用意しない		crates/blitz_render/src/描画視点def.rs:3	対案1
+63	識別子	一刻みの計算の発行数	刻みごとの計算の発行数	crates/blitz_render/src/xpbdソルバーの計測.rs:45	crates/blitz_render/src/xpbdソルバーの計測.rs:45	大佐が名を付けた
+65	コメント	1枚を引く	1枚を取得する		crates/blitz_render/src/material.rs:35	対案1
+66	コメント	写し	コピー		crates/blitz_render/src/material.rs:1	対案0
+67	コメント	4枚を引いて	4枚を取得して		crates/blitz_render/src/material/地表の層の重ね合わせ素材def.rs:6	対案0
+71	コメント	添字を引く	添字を取得する		crates/blitz_render/src/gpuメモリ統計/usage.rs:1	対案0

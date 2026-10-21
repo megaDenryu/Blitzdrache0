@@ -1,0 +1,3 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	コメント	この工程が両者を1つの素材へ結ぶ段である。	この工程が両者を1つの素材へ結ぶ段階である。		crates/blitz_scene_conversion/src/convert/material.rs:36	対案0
+28	コメント	材料と記憶が別々に生き死にすると	材料と記憶が別々に生成・破棄されると		crates/blitz_scene_conversion/src/群可視材料の登録def.rs:4	対案1

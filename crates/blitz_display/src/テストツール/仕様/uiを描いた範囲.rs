@@ -16,7 +16,7 @@ struct 形を描く画面 {
 impl UIへ描く画面 for 形を描く画面 {
     type 操作 = ();
 
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         let 描く先 = コンテキスト.layer_painter(egui::LayerId::background()).with_clip_rect(self.切り抜き);
         for 形 in &self.形 {
             描く先.add(形.clone());

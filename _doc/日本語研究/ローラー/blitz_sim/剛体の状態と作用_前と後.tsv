@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	このモジュールの木の中へ閉じる	このモジュール階層の中へ閉じる		crates/blitz_sim/src/剛体の状態と作用/body.rs:2	対案0
+2	コメント	口	メソッド		crates/blitz_sim/src/剛体の状態と作用/body.rs:63	対案0
+8	コメント	口	メソッド		crates/blitz_sim/src/剛体の状態と作用/ledger.rs:40	対案0
+11	コメント	口	メソッド		crates/blitz_sim/src/剛体の状態と作用/orientation.rs:2	対案0
+14	コメント	生値出口	生値を返すメソッド		crates/blitz_sim/src/剛体の状態と作用/orientation.rs:71	大佐が名を付けた(取り出すを使わない)
+30	コメント	2選択肢	2つの選択肢		crates/blitz_sim/src/剛体の状態と作用/作用点def.rs:1	対案0
+38	コメント	3選択肢	3つの選択肢		crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:1	対案0
+46	コメント	口	関連関数		crates/blitz_sim/src/剛体の状態と作用/静穏が続いた細分の本数def.rs:16	対案0
+53	識別子	格子の描画用インデックス	格子の描画用添字	crates/blitz_sim/src/cloth.rs:26	crates/blitz_sim/src/cloth.rs:26	対案0
+55	識別子	接触拘束の二つのバッチ	接触拘束の2つのバッチ	crates/blitz_sim/src/contact/contact_batches.rs:14	crates/blitz_sim/src/contact.rs:107	対案0
+59	コメント	設計意味オントロジー	設計上の意味体系		crates/blitz_sim/src/ontology.rs:1	対案0

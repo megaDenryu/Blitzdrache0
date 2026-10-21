@@ -12,7 +12,7 @@ use blitz_render::提示画像の中のカーソルの位置;
 /// PixelDelta(トラックパッド等)を1行相当のホイール量へ換算する係数。
 const ピクセルあたりの行相当: f32 = 20.0;
 
-pub(super) fn winit事象を入力状態へ反映する(状態: &mut 入力状態, event: &WindowEvent) {
+pub(super) fn winitイベントを入力状態へ反映する(状態: &mut 入力状態, event: &WindowEvent) {
     match event {
         WindowEvent::MouseInput { state, button: MouseButton::Left, .. } => apply左ボタン(状態, *state),
         WindowEvent::MouseInput { state, button: MouseButton::Right, .. } => 状態.右ボタン押下中 = *state == ElementState::Pressed,

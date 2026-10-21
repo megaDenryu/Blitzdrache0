@@ -1,0 +1,6 @@
+[gemini-japanese-check] 結果のファイルが無い。同じ依頼文で、新しい会話で1回やり直す
+[gemini-japanese-check] やり直しても結果が得られない: 結果のファイルが無い
+[gemini-japanese-check] 続きから始めるには: GEMINI_CONVERSATION=86cd892e-d9e5-41b0-ab2c-ce43b793f789 を付けて走らせ直す
+error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 89h56m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 89h56m51s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"7d879993-089c-49ce-9cab-951270d909bb-1"}
+exit=1

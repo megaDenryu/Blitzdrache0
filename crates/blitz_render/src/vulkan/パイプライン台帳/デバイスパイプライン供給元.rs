@@ -73,7 +73,7 @@ impl<'借用> デバイスパイプライン供給元<'借用> {
 impl パイプライン供給元 for デバイスパイプライン供給元<'_> {
     type 実体 = vk::Pipeline;
 
-    fn try_生成する(&mut self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーError> {
+    fn try_パイプラインを生成する(&mut self, キー: パイプラインキー) -> Result<vk::Pipeline, レンダラーError> {
         self.try_族とキーからパイプラインを生成する(キー)
     }
 

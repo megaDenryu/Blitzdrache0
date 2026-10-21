@@ -1,0 +1,11 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+4	コメント	状態遷移パラメータへ写す	状態遷移パラメータへ変換する		crates/blitz_app/src/世界実行def/contract/カメラの入力.rs:16	大佐が名を付けた
+10	識別子	続ける	継続	crates/blitz_app/src/世界実行def/contract/刻み結果def.rs:7	crates/blitz_app/src/世界実行def/contract/刻み結果def.rs:7	対案0
+11	識別子	終了する	終了	crates/blitz_app/src/世界実行def/contract/刻み結果def.rs:8	crates/blitz_app/src/世界実行def/contract/刻み結果def.rs:8	対案0
+12	コメント	終了が決まったかから組む	終了が決まったかどうかから組み立てる		crates/blitz_app/src/世界実行def/contract/刻み結果def.rs:12	対案0
+29	識別子	移動と到達判定を行う	移動と到達判定あり	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/移動と到達判定の有無kinddef.rs:5	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/移動と到達判定の有無kinddef.rs:5	対案1
+30	識別子	移動も到達判定も行わない	移動と到達判定なし	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/移動と到達判定の有無kinddef.rs:6	crates/blitz_app/src/世界実行def/game/キツネの場所巡りdef/移動と到達判定の有無kinddef.rs:6	対案1
+31	コメント	同時に無く、プレイヤーを持つゲームで3つが同時に在るためである	同時に存在せず、プレイヤーを持つゲームで3つが同時に存在するためである		crates/blitz_app/src/世界実行def/game/刻み境界で確定したプレイヤーdef.rs:3	対案0
+35	識別子	読込時に向いている方位の度	読込時に向いている方位角の度数	crates/blitz_app/src/世界実行def/game/読込時の向き.rs:15	crates/blitz_app/src/世界実行def/game/読込時の向き.rs:15	対案0
+48	識別子	入力	カメラの入力	crates/blitz_app/src/世界実行def/カメラの配線.rs:52	crates/blitz_app/src/世界実行def/カメラの配線.rs:52	対案0
+61	コメント	固定刻みの番号の口	固定刻みの番号のメソッド		crates/blitz_app/src/世界実行def/ゲームの規則def/周期def.rs:5	対案0

@@ -5,7 +5,7 @@ use glam::DVec3;
 
 use super::position::位置;
 use super::space::ワールド;
-use super::カメラ相対位置def::{カメラ相対位置, 座標変換Error};
+use super::カメラ相対位置def::{カメラ相対位置, 大域ワールド位置の変換Error};
 use crate::units::{メートル, 大域メートル};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -40,14 +40,14 @@ impl 大域ワールド位置 {
     /// 後者が満たさないのは負のゼロがあるためである。成分が-0.0でその成分の相手が正のとき、差は正、差へ0を
     /// 掛けた値は+0.0、-0.0に+0.0を足した値は+0.0になり、符号のビットが落ちる。係数0の場合はそのまま返すことで塞ぐ。
     #[must_use]
-    pub fn 相手の側へ係数ぶん寄せる(self, 相手: Self, 係数: f32) -> Self {
+    pub fn 線形補間する(self, 相手: Self, 係数: f32) -> Self {
         if 係数 == 0.0 {
             return self;
         }
         Self(self.0 + (相手.0 - self.0) * f64::from(係数))
     }
 
-    pub fn try_toカメラ相対(self, カメラ原点: Self) -> Result<カメラ相対位置, 座標変換Error> {
+    pub fn try_toカメラ相対位置(self, カメラ原点: Self) -> Result<カメラ相対位置, 大域ワールド位置の変換Error> {
         Ok(カメラ相対位置::from内部(self.try_calc_f32へ狭めた差分(カメラ原点)?))
     }
 
@@ -55,7 +55,7 @@ impl 大域ワールド位置 {
     /// 大域位置をカメラの注視点(局所ワールド位置)へ写すときの両方が使う。
     /// カメラ相対位置と別の型を返すのは、引く相手がカメラ大域原点ではないためである。カメラ大域原点を引いた値を
     /// 個体の変換に使うと、その個体がカメラの動きに引きずられて動く。
-    pub fn try_to局所ワールド位置(self, 基準の大域位置: Self) -> Result<位置<ワールド>, 座標変換Error> {
+    pub fn try_to局所ワールド位置(self, 基準の大域位置: Self) -> Result<位置<ワールド>, 大域ワールド位置の変換Error> {
         let 差分 = self.try_calc_f32へ狭めた差分(基準の大域位置)?;
         Ok(位置::new(メートル::from検査なしの値(差分.x), メートル::from検査なしの値(差分.y), メートル::from検査なしの値(差分.z)))
     }
@@ -68,13 +68,13 @@ impl 大域ワールド位置 {
         Self(内部)
     }
 
-    fn try_calc_f32へ狭めた差分(self, 基準: Self) -> Result<glam::Vec3, 座標変換Error> {
+    fn try_calc_f32へ狭めた差分(self, 基準: Self) -> Result<glam::Vec3, 大域ワールド位置の変換Error> {
         let 差分 = self.0 - 基準.0;
         if !差分.is_finite() {
-            return Err(座標変換Error::非有限値);
+            return Err(大域ワールド位置の変換Error::非有限値);
         }
         if 差分.abs().max_element() > f64::from(f32::MAX) {
-            return Err(座標変換Error::単精度範囲外);
+            return Err(大域ワールド位置の変換Error::単精度範囲外);
         }
         Ok(差分.as_vec3())
     }

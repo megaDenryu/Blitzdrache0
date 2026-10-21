@@ -14,7 +14,7 @@ pub trait UIへ描く画面 {
     /// 画面から呼び出し側へ渡す操作の型。
     type 操作;
     /// eguiが複数回呼ぶ場合も編集値を持ち続け、最後の実行の応答を返す。
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作>;
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作>;
 }
 
 /// eguiの入力からUI描画データと画像の更新を作るGPU不要の変換器。
@@ -47,7 +47,7 @@ impl UI描画の変換器 {
         入れ子の差分を引き取る: impl FnOnce() -> Vec<egui::TexturesDelta>,
     ) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 応答 = None;
-        let 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.uiを描く(コンテキスト)));
+        let 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.render_ui(コンテキスト)));
         // egui::Context::runは少なくとも1回画面を実行する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
         let 応答 = 応答.unwrap_or_else(|| panic!("eguiが画面を実行しなかった"));
         let 最も短い待ち時間 = 出力.viewport_output.values().map(|出力| 出力.repaint_delay).min();

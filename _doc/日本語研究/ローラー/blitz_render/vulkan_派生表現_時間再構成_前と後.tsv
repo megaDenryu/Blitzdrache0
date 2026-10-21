@@ -1,0 +1,11 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+3	識別子	pub(super) struct 受けバッファの口	受けバッファのハンドルの組	crates/blitz_render/src/vulkan/派生表現の資源/probe/resources.rs:37	crates/blitz_render/src/vulkan/派生表現の資源/probe/resources.rs:37	大佐が名を付けた
+4	識別子	pub(super) fn 口(&self) -> 受けバッファの口	受けバッファのハンドルの組	crates/blitz_render/src/vulkan/派生表現の資源/probe/読み戻しの受け皿.rs:50	crates/blitz_render/src/vulkan/派生表現の資源/probe/読み戻しの受け皿.rs:50	大佐が名を付けた
+25	識別子	pub(in crate::vulkan) fn 最詳細段の複製を作る(元: graph::画像ハンドル, 先: graph::画像ハンドル, 範囲: vk::Extent3D, 層数: u32) -> graph::パス宣言<'static>	最詳細段の複製パスを作る	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/最詳細段の複製.rs:16	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/最詳細段の複製.rs:16	対案0
+26	識別子	pub(in crate::vulkan) fn 立方体の読み戻しを作る(パス名: &'static str, 画像: graph::画像ハンドル, 段ごとの範囲: Vec<vk::Extent3D>, 層数: u32, 受け: vk::Buffer) -> graph::パス宣言<'static>	立方体の読み戻しパスを作る	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/読み戻しパス.rs:13	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/読み戻しパス.rs:13	対案0
+27	識別子	pub(in crate::vulkan) fn 表の読み戻しを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 受け: vk::Buffer) -> graph::パス宣言<'static>	表の読み戻しパスを作る	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/読み戻しパス.rs:28	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/読み戻しパス.rs:28	対案0
+28	識別子	pub(in crate::vulkan) fn 書き込みパスを作る(画像: graph::画像ハンドル, 範囲: vk::Extent3D, 層数: u32, 元: vk::Buffer) -> graph::パス宣言<'static>	最詳細段の書き込みパスを作る	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/書き込みパス.rs:16	crates/blitz_render/src/vulkan/派生表現の資源/複写パス/書き込みパス.rs:16	対案0
+29	識別子	pub(crate) struct 時間再構成描画入力	時間再構成の描画入力	crates/blitz_render/src/vulkan/時間再構成の資源def/input.rs:26	crates/blitz_render/src/vulkan/時間再構成の資源def/input.rs:26	対案0
+32	識別子	pub(in crate::vulkan) fn 拡散照度画像(&self) -> &派生の立方体画像	拡散照度の画像	crates/blitz_render/src/vulkan/派生表現の資源.rs:56	crates/blitz_render/src/vulkan/派生表現の資源.rs:56	対案0
+33	識別子	pub(in crate::vulkan) fn 鏡面畳込み画像(&self) -> &派生の立方体画像	鏡面畳込みの画像	crates/blitz_render/src/vulkan/派生表現の資源.rs:60	crates/blitz_render/src/vulkan/派生表現の資源.rs:60	対案0
+37	識別子	fn try_一式の上で焼く	try_派生表現の資源の上で焼く	crates/blitz_render/src/vulkan/派生表現の資源/probe/record.rs:49	crates/blitz_render/src/vulkan/派生表現の資源/probe/record.rs:49	対案0

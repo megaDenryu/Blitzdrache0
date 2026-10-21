@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+7	コメント	テスト用の構築を使ってここに残す	テスト用の生成関数を使ってここに残す		crates/blitz_ecs/src/本体/個体の識別と生存/生存台帳def/生存台帳tests.rs:2	対案0
+13	コメント	契約4(複数のスレッドから同時に読める)を束ねる	契約4(複数のスレッドから同時に読める)をまとめる		crates/blitz_ecs/src/本体/個体構成要素def.rs:2	対案1
+28	識別子	取り除く	値を取り除く	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def.rs:66	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def.rs:66	対案0
+32	識別子	取り除く	個体を取り除く	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/疎な集合の索引def.rs:55	crates/blitz_ecs/src/本体/置き場/個体構成要素置き場def/疎な集合の索引def.rs:55	対案0

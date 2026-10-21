@@ -1,0 +1,7 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+17	コメント	依存段であり、後続段が要る	依存段階であり、後続段階が要る		crates/blitz_render/src/renderer/generate/コア資源.rs:2	大佐が名を付けた
+18	コメント	別の写しへ分けない	別のコピーへ分けない		crates/blitz_render/src/renderer/generate/レンダラーの生成条件def.rs:4	対案0
+19	コメント	ここへ写して持つ	ここへコピーして持つ		crates/blitz_render/src/renderer/視点ごとの描画資源の表def/生成材料def.rs:3	対案0
+31	コメント	完全な描き方の視点があるかのことである	完全な描き方の視点があるかどうかの真偽のことである		crates/blitz_render/src/renderer/draw_dispatch/フレームに1回の材料.rs:20	対案0
+42	コメント	描き先の長方形	描き先の矩形		crates/blitz_render/src/renderer/draw_dispatch/視点の記録の材料.rs:3	対案0
+46	コメント	描き先の長方形	描き先の矩形		crates/blitz_render/src/renderer/視点ごとの描画資源の表def/視点ごとの描画資源の作り方def.rs:26	対案0

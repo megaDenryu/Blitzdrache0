@@ -1,0 +1,6 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+5	識別子	上	上を押しているか	crates/blitz_esca/src/キーボードの入力.rs:46	crates/blitz_esca/src/キーボードの入力.rs:46	対案0
+6	識別子	下	下を押しているか	crates/blitz_esca/src/キーボードの入力.rs:50	crates/blitz_esca/src/キーボードの入力.rs:50	対案0
+7	識別子	左	左を押しているか	crates/blitz_esca/src/キーボードの入力.rs:54	crates/blitz_esca/src/キーボードの入力.rs:54	対案0
+8	識別子	右	右を押しているか	crates/blitz_esca/src/キーボードの入力.rs:58	crates/blitz_esca/src/キーボードの入力.rs:58	対案0
+43	識別子	その時刻がこの刻みに来るか	時刻を含むか	crates/blitz_esca/src/状態遷移パラメータ.rs:45	crates/blitz_esca/src/状態遷移パラメータ.rs:45	対案0

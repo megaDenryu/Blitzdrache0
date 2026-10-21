@@ -45,7 +45,7 @@ impl 高さ格子のファイル {
         self.0.外部の道具へ渡すパス().to_path_buf()
     }
 
-    pub fn try_書き出す(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
+    pub fn try_write高さ格子(&self, バイト列: &[u8]) -> Result<(), アセットの配置Error> {
         self.0.try_一時ファイル経由で書き込む(バイト列).map_err(|誤り| アセットの配置Error::宣言したファイルへ書き出せなかった {
             ファイル: self.0.clone(),
             事由: 誤り.to_string(),

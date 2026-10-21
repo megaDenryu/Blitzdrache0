@@ -7,7 +7,7 @@ use crate::asset::実行時形式::scene::bytes::書込先;
 use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
 
 pub(crate) fn 版1のカタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
-    let 一覧 = bytes::安定id順に並べる(カタログ);
+    let 一覧 = bytes::安定id順に整列する(カタログ);
     let mut 出力 = 書込先::new();
     出力.try_件数(一覧.len())?;
     for (id, 項目) in 一覧 {
@@ -21,7 +21,7 @@ pub(crate) fn 版1のカタログ内容を書く(カタログ: &ファイルに�
 }
 
 pub(crate) fn 版2のカタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
-    let 一覧 = bytes::安定id順に並べる(カタログ);
+    let 一覧 = bytes::安定id順に整列する(カタログ);
     let mut 出力 = 書込先::new();
     出力.try_件数(一覧.len())?;
     for (id, 項目) in 一覧 {
@@ -36,7 +36,7 @@ pub(crate) fn 版2のカタログ内容を書く(カタログ: &ファイルに�
 }
 
 pub(crate) fn 版3のカタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
-    let 一覧 = bytes::安定id順に並べる(カタログ);
+    let 一覧 = bytes::安定id順に整列する(カタログ);
     let mut 出力 = 書込先::new();
     出力.try_件数(一覧.len())?;
     for (id, 項目) in 一覧 {

@@ -1,0 +1,38 @@
+ローラー検査: blitz_math の units・statistics・決定的な値 ほか(命名の受理条件と日本語命名の質)
+検査日: 2026-10-21
+対象: crates/blitz_math/src の units/・statistics/・決定的な値/ の下の全部の .rs と、直下の frame.rs・lib.rs・statistics.rs・units.rs・決定的な値.rs(テストツール.rs は除外)。計37ファイル。
+
+## 違反
+
+crates/blitz_math/src/決定的な値.rs:30 | calc零以上一未満の値 | 質(算用数字を漢数字へ置き換えない) | 「零以上一未満」は0と1を漢数字で書いている。規約の失敗例「六十四ビットの値を混ぜ合わせる」と同じ型であり、数の範囲は算用数字で書く | calc0以上1未満の値
+crates/blitz_math/src/決定的な値.rs:32 | 十六ビット(let の変数) | 質(算用数字を漢数字へ置き換えない) | 「十六」は16の漢数字であり、失敗例と同じ型。上位16ビットの値であることを名前が言わない | 上位16ビットの値(行31の上位を混合値の上位16ビットへ改め、行36の参照を合わせて直す)
+crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:36 | 件数を数へ(let の変数) | 条件4(品詞の規律)・質(文語の仮名遣い) | 名前が「件数を数えて」の途中で切れており、名詞として何の値かを答えられない。「数へ」は現代の日本語の表記でない。使用箇所は37・44・45行 | 件数の64ビット値
+crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:37 | 最後の添字を数へ(let の変数) | 条件4(品詞の規律)・質(文語の仮名遣い) | 上と同じ。名前が動詞の連用形で止まり、値の名前になっていない。使用箇所は41・42・43・47行 | 最後の添字の64ビット値
+crates/blitz_math/src/units/質量の生成errordef.rs:7 | 質量の生成Error(型名。キログラム・逆キログラム・符号付き逆キログラム・逆キログラム平方メートルの生成の失敗) | 条件3(必要格の欠落で紛れる) | 逆質量(逆キログラム。units/逆キログラムdef.rs:15 が返す)と逆慣性(逆キログラム平方メートル。units/キログラム平方メートルdef.rs:28 が返す)の生成の失敗にもこの型を使い、型の doc も「質量または逆質量」と言う。名前は質量しか言わないため、逆慣性の失敗を質量の失敗と読ませる。末尾の Error は対象外で、対象の部分だけを扱う | 質量と逆質量と逆慣性の生成Error(対象の数が増えるなら、操作ごとの型へ分けることも検討する)
+
+## 違反の疑い
+
+crates/blitz_math/src/決定的な値.rs:31 | 上位(let の変数) | 条件1(「これは何?」に単独で答えられない) | 64ビットの混合値の上位16ビットを指すが、何の上位かを名前だけでは言えない | 混合値の上位16ビット
+crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:18 | from値一覧を並べ替え(関連関数) | 条件4(動作名が連用形で止まる) | 「並べ替え」が名詞か動詞の連用形か読み分けられず、文として完結しない。関数は値一覧を並べ替えてから標本の並びを作る。from の形は規約が決めた語のため、止め方だけを直す | from値一覧を並べ替える
+crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:45 と 18 | 昇順の値一覧(メソッド)・値一覧(引数) | 質(同じ並びを別の語で呼ぶ) | 同じ昇順の標本の並びを、型名は List、メソッドは一覧、引数は一覧と呼ぶ。「一覧・並び・列・集まり・表・台帳」を併用しないという規約の趣旨に触れる。語を1つに定める裁定が要る | 昇順の標本の並び(裁定待ち)
+crates/blitz_math/src/決定的な値.rs:20 | 決定的な値の生成器(型名) | 役割の言葉の固定集合の外(操作の言葉と役割の言葉の節) | 「器」は、規約が固定した役割の語(Error・List・Set・Map・Kind)のどれにも入らない。型が何をする物かを名指す語として読めるかは、裁定に回す | 素案なし(裁定待ち)
+
+## 除外(操作の言葉の表で決まる付け替え・末尾の役割語。命令により報告しない)
+
+- try_ の付いた名詞形: units/kilogram.rs:18 try_逆質量、units/キログラム平方メートルdef.rs:28 try_逆慣性(表の calc〜 への付け替えの範囲)
+- 零(zero の表): units/符号付き逆キログラムdef.rs:21・units/逆キログラムdef.rs:20・units/逆キログラム平方メートルdef.rs:20 の 零()
+- from・to の付け替え: units/radian.rs:33 度から、units/radian.rs:38 to度、units/ラジアン毎秒def.rs:36 度毎秒から、units/大域メートルdef.rs:38 fromメートル、units/大域メートルdef.rs:44 try_toメートル、units/大域秒def.rs:36 try_to秒、units/narrowing.rs:10 try_to単精度の無次元量、units/符号付き逆キログラムdef.rs:26 from逆質量、units/逆メートルdef.rs:34 長さの逆数(材料から作る関連関数の表の付け替え)
+- check 系の付け替え: units/質量の生成errordef.rs:26 try_質量の量として検査する
+- 末尾の Error・List・Kind: 単位の量の生成Error・単位変換Error・質量の生成Error(末尾のみ)・昇順に並べた標本List・順位から添字を選ぶ規則(列挙の Kind 末尾)
+- ファイル名・モジュール名(英語の two_tier_… など)
+
+## 報告の対象外(命名ではない注記)
+
+- コメント内の非推奨語「写し」(共通・裁定 2026-10-19): crates/blitz_math/src/lib.rs:2、statistics.rs:5、決定的な値.rs:7、statistics/昇順に並べた標本listdef.rs:7。命名の検査は識別子だけを対象にしたため未報告。文書側の検査で扱う
+
+## 検査した範囲と結果
+
+- 読んだ対象ファイル: 37(units/ 27 ・statistics/ 4 ・決定的な値/ 1 ・直下 5)。宣言された識別子(fn・let・const・型・列挙・トレイト・モジュール名を含む)は約174件。
+- 必読として読んだ規約: .claude/global-reference/規約/命名.md、.claude/規約/命名と語彙.md、.claude/global-reference/規約/文章と語.md、.claude/skills/rust/SKILL.md の 8.1〜8.8、_doc/計画/ユビキタス言語/README.md、共通/数学DDD・共通/製品構造 の確定した語、共通/裁定待ちの語/blitz_math の frame.md と units.md、deprecated_words.csv の2つ。
+- 違反ゼロの領域: frame.rs・lib.rs・statistics.rs・units.rs(宣言と再公開のみ)、決定的な値/用途番号def.rs、statistics/全順序で比べられる値def.rs、statistics/パーセンタイル順位def.rs、units/ のうち 質量の生成errordef.rs を除く残り(kilogram.rs・キログラム平方メートルdef.rs は除外のみ)。
+- 違反は 決定的な値.rs・statistics/順位から添字を選ぶ規則def.rs・units/質量の生成errordef.rs の3ファイルに集中している。

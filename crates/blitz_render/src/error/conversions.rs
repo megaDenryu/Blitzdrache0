@@ -23,8 +23,8 @@ impl From<crate::ライティング入力def::ライティング入力Error> for
     }
 }
 
-impl From<blitz_math::座標変換Error> for レンダラーError {
-    fn from(誤り: blitz_math::座標変換Error) -> Self {
+impl From<blitz_math::大域ワールド位置の変換Error> for レンダラーError {
+    fn from(誤り: blitz_math::大域ワールド位置の変換Error) -> Self {
         Self::カメラ相対変換失敗(誤り)
     }
 }

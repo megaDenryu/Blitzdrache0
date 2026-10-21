@@ -43,8 +43,8 @@ const 反復回数: usize = 3;
 pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitCode {
     match condition::try_引数を読む(引数一覧).and_then(|読み| sweep::try_測る(&検証の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
         Ok(結果一覧) => {
-            table::表示する(&結果一覧);
-            budget::表示する(&結果一覧);
+            table::print物量点の表(&結果一覧);
+            budget::print予算判定(&結果一覧);
             let 件数 = 結果一覧.len();
             println!("[xtask] ow4-bench成功: 物量点{件数}件を各{反復回数}回、検証層を有効にしたデバッグ実行が全物量点で0件");
             ExitCode::SUCCESS

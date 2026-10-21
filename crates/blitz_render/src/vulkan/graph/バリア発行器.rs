@@ -47,7 +47,7 @@ impl<'a> バリア発行器<'a> {
 impl 画像バリア記述 {
     // 生成する記述はハンドルと数値だけを持ち、p_nextも空であるため、入力を借用しない。
     fn to画像メモリバリア(&self, レジストリ: &画像レジストリ) -> vk::ImageMemoryBarrier2<'static> {
-        let 部分範囲 = レジストリ.アスペクトを取得する(self.ハンドル).部分範囲();
+        let 部分範囲 = レジストリ.アスペクト(self.ハンドル).部分範囲();
         vk::ImageMemoryBarrier2::default()
             .src_stage_mask(self.前.stage)
             .src_access_mask(self.前.access)
@@ -57,7 +57,7 @@ impl 画像バリア記述 {
             .new_layout(self.今.layout)
             .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
             .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-            .image(レジストリ.画像を取得する(self.ハンドル))
+            .image(レジストリ.画像(self.ハンドル))
             .subresource_range(部分範囲)
     }
 }
@@ -71,7 +71,7 @@ impl バッファバリア記述 {
             .dst_access_mask(self.今.access)
             .src_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
             .dst_queue_family_index(vk::QUEUE_FAMILY_IGNORED)
-            .buffer(レジストリ.バッファを取得する(self.ハンドル))
+            .buffer(レジストリ.バッファ(self.ハンドル))
             .offset(0)
             .size(vk::WHOLE_SIZE)
     }

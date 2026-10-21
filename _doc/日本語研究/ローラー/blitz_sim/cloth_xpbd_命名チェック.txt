@@ -1,0 +1,37 @@
+# ローラー検査: crates/blitz_sim/src/cloth と xpbd の .rs 44ファイル(既存コード。差分ではない)
+# 注記: 検査中に作業ツリーへ並行の改名が入り、未コミット変更が増減した(11:16〜11:20ごろ)。下の行番号と識別子は、読んだ時点の作業ツリーに基づく。改名で既に直ったもの(仕様→生成条件、上端行を作る→上端行の粒子添字一覧を作る、二面角の幾何→二面角と勾配、静止長零→静止長0、線を一回射影する→線の曲げ拘束を一回射影する、面を一回射影する→面の曲げ拘束を一回射影する)は載せていない。
+# 除外: 操作の言葉の表だけで決まる付け替え(零()・with・from/new・to・Error・一覧→List)、ファイル名・モジュール名、生成する()。
+# 番号の意味: 1=英字1文字の区別記号、3=何を・どうするの欠落、4=品詞の規律、6=同じ概念の別表記・1語1義、7=直訳、3(非推奨語)=非推奨語の一覧に当たる
+
+## 違反
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/曲げ拘束def.rs:7-10 | pub 辺a添字・辺b添字・翼c添字・翼d添字(フィールド4つ) | 1 | 英字1文字の a〜d が4点を区別するだけの記号で、どの点かが名前から読めない。同じ型の「クリップa」と同じ違反。格子の曲げ拘束.rs:34-37 と 曲げ拘束への写像.rs:16 が使う | 辺の第1の端添字・辺の第2の端添字・第1の翼の添字・第2の翼の添字
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/格子の曲げ拘束.rs:32 | from格子の4つの位置 の引数 (行a, 列a)〜(行d, 列d)、同ファイル34〜37行の行a・列a などの使用 | 1 | 行a・列aなどの英字1文字が、4点のどれの行と列かを区別しない | (行, 列) の組の引数を、第1の端・第2の端・第1の翼・第2の翼 の行と列 として書く
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/距離拘束def.rs:17-18・24・30・34 | 粒子a添字・粒子b添字(フィールド・new引数・getter) と 格子の距離拘束.rs:44 の try_calc静止長の引数 | 1 | 英字1文字の a・b が2粒子のどちらかを区別するだけで、名前から粒子が読めない。拘束グラフへの写像.rs:19 も同じ名前を呼ぶ | 第1の粒子の添字・第2の粒子の添字
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/material.rs:25 | 布の物性::硬い() | 4 | 形容詞だけの名前が値を作る関連関数になっている。値の名前は名詞句の規律に反し、「硬い」は真偽(〜か)にも読める | 硬い拘束の物性()
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/compliance.rs:27 | コンプライアンス::硬い() | 4 | 同上。硬さの値を作る関数の名前が形容詞のみ | 硬い拘束の値()
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/bending_compliance.rs:29 | 曲げのコンプライアンス::硬い() | 4 | 同上 | 硬い曲げの値()
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/目標拘束の引数def.rs:23 | 目標拘束の引数::硬い() | 4 | 同上。硬い接続(世界固定点・硬いアタッチ)の引数を作る | 硬い接続の引数()
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/compliance.rs:33 | コンプライアンス::try_刻み依存量 | 4 | try_の後ろが名詞だけで、何を計算するかの動作が無い。値なのか処理なのか読めない(同型の calc〜 が使える) | try_calc刻み依存量
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/bending_compliance.rs:35 | 曲げのコンプライアンス::try_刻み依存量 | 4 | 同上 | try_calc刻み依存量
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/reference/step.rs:45 | fn 色順に距離拘束を射影する | 3(非推奨語) | 非推奨語の一覧(物理)の「距離拘束を射影する」に当たる。一覧の理由は「射影するが何をするのか答えていない」。作業ツリーの未コミット改名で新しく生じた | 色順に距離の誤差を逆質量の比で分配する(一覧が定めた置き換え)
+
+## 違反の疑い
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/曲げの射影の結果.rs:32-35 | 面の曲げ拘束の一回の射影の結果::補正した の補正a・補正b・補正c・補正d | 1 | 数式の a〜d(doc の x_a〜x_d)と同じ記号だが、名前だけでは点を区別できない。cloth/reference/bending.rs:51-54 の第1の補正: 補正a などの束縛も同じ | 辺の第1の端への補正・辺の第2の端への補正・第1の翼への補正・第2の翼への補正
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/距離拘束の一回の射影の結果def.rs:13 | 距離拘束の一回の射影の結果::補正した の補正a・補正b | 1 | 2つの参加点の補正だと読めるが、名前から a と b のどちらかを区別できない | 第1の参加点への補正・第2の参加点への補正
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/曲げの面の射影.rs:33-36 | 二面角と勾配 の勾配a・勾配b・勾配c・勾配d(フィールド) | 1 | 上の補正a〜dと同じ。4点のどれの勾配かを名前が言わない | 辺の第1の端の勾配・辺の第2の端の勾配・第1の翼の勾配・第2の翼の勾配
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/曲げの面の射影.rs:41 と 81 | 二面角と勾配::try_位置から測る の引数 辺a・辺b・翼c・翼d と 面の曲げ拘束を一回射影する の同名の引数 | 1 | 同上 | 辺の第1の端・辺の第2の端・第1の翼・第2の翼
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/距離の正典の射影.rs:42 | 距離拘束の一刻みの係数::一回射影する の引数 a・b | 1 | 数式の参加点 a・b を指すが、名前の上では2点のどちらかを区別する記号にすぎない | 第1の参加点・第2の参加点
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/距離の正典の射影.rs:42 | 距離拘束の一刻みの係数::一回射影する | 3・7 | 「射影する」が、何の誤差を求めて位置へどう足すかを答えない。射影は物理の確定した語に定義が無く、非推奨語「距離拘束を射影する」と同じ型 | 一回の反復で距離の誤差を分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/目標の正典の射影.rs:37 | 目標拘束の一刻みの係数::一回射影する | 3・7 | 同上 | 一回の反復で粒子を目標へ寄せる
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/曲げの線の射影.rs:73 | 線の折れ角と勾配 の一回射影: 曲げ拘束の一刻みの係数::線の曲げ拘束を一回射影する | 3・7 | 同上。何の誤差を分配するかが読めない | 一回の反復で線の曲げの誤差を分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/曲げの面の射影.rs:80 | 曲げ拘束の一刻みの係数::面の曲げ拘束を一回射影する | 3・7 | 同上 | 一回の反復で面の曲げの誤差を分配する
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/reference/bending.rs:46 | 曲げ拘束の参照状態::逐次に射影する | 3・7 | 同上。レシーバは曲げ拘束だが、何の補正を位置へ足すかは名前に無い | 曲げ拘束の補正を順に位置へ足す
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/reference/target.rs:40 | 目標拘束の参照状態::逐次に射影する | 3・7 | 同上 | 目標拘束の補正を順に位置へ足す
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/格子の添字.rs:3 | calc線形添字 | 7 | linear index の直訳。「線形」は数学の1次の意味で読まれ、行と列を1列に並べた添字だと名前から復元できない | calc1列に並べた添字
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/reference/step.rs:62 | 床で止める | 3 | 何を(床より下へ出た粒子)どうする(床の高さへ戻す)かが読めず、「止める」は速度を止める意味にも読める。実際は位置だけを戻す | 床より下へ出た粒子を床の高さへ戻す
+C:/devs/Blitzdrache0/crates/blitz_sim/src/cloth/reference/step.rs:17 | 一刻み進める | 6(非推奨語) | 非推奨語の一覧の「一刻み」(区切りはゲーム実行。今後リポジトリから無くす方針)に当たる。一方、物理の確定した語には「一刻みの係数」等が定義済みで、区切りの違いの裁定が要る | 裁定待ち(候補: step刻みを1本ぶん進める)
+C:/devs/Blitzdrache0/crates/blitz_sim/src/xpbd/距離の正典の射影.rs:31 | 距離拘束の一刻みの係数(同型: 曲げ拘束の一刻みの係数・目標拘束の一刻みの係数) | 6(非推奨語) | 同上。型名の「一刻み」が、一覧の区切りでは対象外になるか裁定が要る | 裁定待ち
+
+## 検査の範囲
+検査した.rsは44ファイル。宣言の概数は約400件(fn 143・型とconst 53・let 81・フィールド 127)。
+違反ゼロ・疑いゼロの領域: cloth の data.rs・error.rs・particle.rs・reference.rs・spec.rs・布の初期形状def.rs・布の彩色済み拘束def.rs・拘束グラフへの写像.rs・曲げ拘束への写像.rs・格子の描画用添字.rs・格子の粒子.rs・添字の変換.rs・reference/error.rs・reference/条件def.rs・reference/速度減衰係数def.rs、および xpbd の刻み幅def.rs・倍率def.rs・静止長def.rs・静止角def.rs・距離拘束の参加点def.rs・距離拘束の引数def.rs・曲げ拘束の引数def.rs・ラグランジュ乗数def.rs・曲げのラグランジュ乗数def.rs・目標拘束の一回の射影の結果def.rs。

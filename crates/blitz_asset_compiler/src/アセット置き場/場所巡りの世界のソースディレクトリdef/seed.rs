@@ -5,7 +5,7 @@ use crate::アセットの配置Error;
 use crate::生成台帳def::マップ生成の乱数の種;
 
 impl 場所巡りの世界のソースディレクトリ {
-    pub fn try_生成に使った乱数の種を書き出す(&self, 種: マップ生成の乱数の種) -> Result<(), アセットの配置Error> {
+    pub fn try_write生成に使った乱数の種(&self, 種: マップ生成の乱数の種) -> Result<(), アセットの配置Error> {
         Self::try_書き込む(self.パス.乱数の種(), format!("{}\n", 種.値()).as_bytes())
     }
 

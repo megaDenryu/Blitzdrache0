@@ -61,7 +61,7 @@ impl 段別並べ替え {
 
     pub(super) fn 書き出す(&mut self, id列: &mut Vec<u32>, 段範囲列: &mut Vec<段別描画範囲>) {
         let 基準 = id列.len();
-        let 総数 = self.集計.書込位置を書き換えて範囲を積む(段範囲列);
+        let 総数 = self.集計.書込位置を更新して描画範囲を積む(段範囲列);
         id列.resize(基準 + calc書込位置のusize(総数), 0);
         for (添字, 判定) in self.個体別判定.iter().enumerate() {
             let id = calc添字のid(添字);

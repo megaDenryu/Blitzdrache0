@@ -1,0 +1,17 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	識別子	丸め定数	ラウンド定数	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256/constants.rs:6	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256/constants.rs:6	対案0
+1	識別子	予定	メッセージスケジュール	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256.rs:36	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256.rs:36	対案0
+2	識別子	詰め物を足す	パディングを足す	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256.rs:29	crates/blitz_app/src/reports/xpbd並列方式の計測/sha256.rs:29	対案0
+9	コメント	対応はここが1箇所で決める。	対応はこのモジュール1箇所で決める。		crates/blitz_app/src/reports/xpbd並列方式の計測/cpuの参照計算.rs:2	対案0
+11	コメント	非有限値は最大値の比較で必ず勝つように扱う(比較で落ちて見えなくなることを避ける)。	非有限値は最大値の比較で必ず優先されるように扱う(比較で落ちて見えなくなることを避ける)。		crates/blitz_app/src/reports/xpbd並列方式の計測/comparison.rs:52	大佐が名を付けた
+20	コメント	正本で立った性質がGPUでも残ることを同じ物差しで見るためである	正本で成立した性質がGPUでも残ることを同じ物差しで見るためである		crates/blitz_app/src/reports/局所可視性/面の性質def.rs:3	大佐が名を付けた
+21	コメント	検収はその不在で落ちる。	検収はその不在で失敗する。		crates/blitz_app/src/reports/布のxpbd参照比較/lines.rs:28	大佐が名を付けた
+27	識別子	try_calc期待	try_calc期待値	crates/blitz_app/src/reports/空の代表画素/期待の放射輝度.rs:28	crates/blitz_app/src/reports/空の代表画素/期待の放射輝度.rs:28	対案0
+31	識別子	遠点	遠面の点	crates/blitz_app/src/reports/空の代表画素/画素の視線.rs:26	crates/blitz_app/src/reports/空の代表画素/画素の視線.rs:26	対案0
+32	識別子	視線の長さが零	視線の長さが0	crates/blitz_app/src/reports/空の代表画素/報告error.rs:19	crates/blitz_app/src/reports/空の代表画素/報告error.rs:19	対案0
+39	識別子	try_焼く	try_遠方環境を焼く	crates/blitz_app/src/reports/遠方環境/bake.rs:9	crates/blitz_app/src/reports/遠方環境/bake.rs:9	対案0
+44	コメント	統計・面境界・代表テクセルの3つが同じ切り分けを要るためである。	統計・面境界・代表テクセルの3つが同じ切り分けを必要とするためである。		crates/blitz_app/src/reports/遠方環境の派生表現/slices.rs:4	対案0
+47	識別子	破れを数える	異常値を数える	crates/blitz_app/src/reports/遠方環境の派生表現/statistics.rs:28	crates/blitz_app/src/reports/遠方環境の派生表現/statistics.rs:28	対案0
+49	コメント	同じ値を要るために持つ	同じ値を必要とするために持つ		crates/blitz_app/src/reports/遠方環境の消費の照合/plates.rs:4	大佐が名を付けた
+50	識別子	一覧	板の宣言一覧	crates/blitz_app/src/reports/遠方環境の消費の照合/plates.rs:22	crates/blitz_app/src/reports/遠方環境の消費の照合/plates.rs:22	対案0
+54	コメント	返すのは無しである。	戻り値は無い。		crates/blitz_app/src/reports/遠方環境の消費の照合/row.rs:1	対案0

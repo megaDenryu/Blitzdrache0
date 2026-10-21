@@ -19,7 +19,7 @@ pub(crate) enum 起動Error {
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
-    ウィンドウ生成失敗(#[from] winit::error::OsError),
+    ウインドウ生成失敗(#[from] winit::error::OsError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーError),
     #[error("クリアカラーの生成に失敗した: {0}")]

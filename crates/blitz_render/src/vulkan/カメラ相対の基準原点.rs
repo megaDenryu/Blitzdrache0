@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「適用点: チャンク由来の描画の基準原点」
 
 use ash::vk;
-use blitz_math::{カメラ相対位置, 大域ワールド位置, 座標変換Error};
+use blitz_math::{カメラ相対位置, 大域ワールド位置, 大域ワールド位置の変換Error};
 
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
@@ -25,8 +25,8 @@ impl カメラ相対の基準原点 {
     }
 
     /// 布と粒子の頂点位置は世界原点を基準にGPUで計算されるため、所有チャンクを持たない対象として世界原点を基準原点にする。
-    pub(crate) fn try_from世界原点(カメラ大域原点: 大域ワールド位置) -> Result<Self, 座標変換Error> {
-        Ok(Self::from相対位置(大域ワールド位置::原点().try_toカメラ相対(カメラ大域原点)?))
+    pub(crate) fn try_from世界原点(カメラ大域原点: 大域ワールド位置) -> Result<Self, 大域ワールド位置の変換Error> {
+        Ok(Self::from相対位置(大域ワールド位置::原点().try_toカメラ相対位置(カメラ大域原点)?))
     }
 
     pub(crate) fn バイト列(self) -> [u8; 16] {

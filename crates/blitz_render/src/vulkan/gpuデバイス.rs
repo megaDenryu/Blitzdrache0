@@ -30,12 +30,12 @@ impl GPUデバイス {
         unsafe { self.handle.free_memory(memory, None) };
     }
 
-    pub(crate) fn メモリ統計を取得する(&self) -> GPUメモリ統計 {
-        self.メモリ台帳.統計を取得する()
+    pub(crate) fn メモリ統計(&self) -> GPUメモリ統計 {
+        self.メモリ台帳.メモリ統計()
     }
 
     pub(crate) fn 全メモリ解放を確認する(&self) {
-        let 残数 = self.メモリ統計を取得する().現在確保数();
+        let 残数 = self.メモリ統計().現在確保数();
         if 残数 != 0 {
             panic!("論理デバイス破棄前にVulkan専用メモリが{残数}件残っている");
         }

@@ -44,12 +44,12 @@ pub(crate) struct 照明問い合わせのディスクリプタプール(vk::Des
 impl 照明問い合わせのディスクリプタプール {
     pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, スロット数: usize, 束縛レイアウト: 照明束縛レイアウト) -> Result<Self, レンダラーError> {
         let スロット数 = toスロット数のu32(スロット数);
-        let 件数一式 = セットあたりの件数(束縛レイアウト);
+        let 件数の組 = セットあたりの件数(束縛レイアウト);
         let プールサイズ一覧 = [
-            種別ごとのプールサイズ(vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 件数一式.サンプラー付き画像 * スロット数),
-            種別ごとのプールサイズ(vk::DescriptorType::SAMPLED_IMAGE, 件数一式.サンプラー無し画像 * スロット数),
-            種別ごとのプールサイズ(vk::DescriptorType::UNIFORM_BUFFER, 件数一式.定数バッファ * スロット数),
-            種別ごとのプールサイズ(vk::DescriptorType::STORAGE_BUFFER, 件数一式.ストレージバッファ * スロット数),
+            種別ごとのプールサイズ(vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 件数の組.サンプラー付き画像 * スロット数),
+            種別ごとのプールサイズ(vk::DescriptorType::SAMPLED_IMAGE, 件数の組.サンプラー無し画像 * スロット数),
+            種別ごとのプールサイズ(vk::DescriptorType::UNIFORM_BUFFER, 件数の組.定数バッファ * スロット数),
+            種別ごとのプールサイズ(vk::DescriptorType::STORAGE_BUFFER, 件数の組.ストレージバッファ * スロット数),
         ];
         let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(スロット数).pool_sizes(&プールサイズ一覧);
         // 安全性: 論理デバイスは生成済みで有効。create_infoは本メソッド内で構築した値のみを参照する。

@@ -80,7 +80,7 @@ fn 一巡する(子: &mut Child, 開始: Instant, 標本一覧: &mut Vec<sample:
         Ok(Some(状態)) => 一巡結果::子が終了した(状態),
         Ok(None) => {
             if let Some(標本) = 標本 {
-                標本.表示する();
+                標本.print標本の行();
                 標本一覧.push(標本);
             }
             一巡結果::継続

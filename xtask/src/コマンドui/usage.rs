@@ -4,7 +4,7 @@
 
 use super::コマンドカタログ;
 
-pub(crate) fn 使い方を表示する() {
+pub(crate) fn print使い方() {
     println!("使い方: cargo xtask <コマンド>");
     println!();
     println!("コマンド一覧:");

@@ -14,7 +14,7 @@ struct 描画を求める画面 {
 impl UIへ描く画面 for 描画を求める画面 {
     type 操作 = ();
 
-    fn uiを描く(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
+    fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         if let Some(待ち時間) = self.待ち時間 {
             コンテキスト.request_repaint_after(待ち時間);
         }

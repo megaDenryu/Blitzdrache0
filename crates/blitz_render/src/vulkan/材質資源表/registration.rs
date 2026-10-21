@@ -22,20 +22,20 @@ use crate::描画対象素材def::描画対象素材;
 use super::テクスチャid::テクスチャID;
 use super::梱包対象材質::梱包対象材質;
 
-use minting::安定IDの発番;
+use minting::安定IDの発番器;
 
 pub(in crate::vulkan::材質資源表) use entry::描画対象別の材質ID;
 pub(crate) use entry::束の保持材質;
 
 pub(in crate::vulkan::材質資源表) struct 材質登録簿 {
     束別: Vec<(描画束ID, 束の保持材質)>, // 束ごとの保持材質
-    発番: 安定IDの発番,
+    発番: 安定IDの発番器,
 }
 
 impl 材質登録簿 {
     pub(in crate::vulkan::材質資源表) fn new() -> Self {
         Self {
-            束別: Vec::new(), 発番: 安定IDの発番::new()
+            束別: Vec::new(), 発番: 安定IDの発番器::new()
         }
     }
 

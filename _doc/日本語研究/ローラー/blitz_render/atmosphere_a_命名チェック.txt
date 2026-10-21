@@ -1,0 +1,47 @@
+# ローラー検査: crates/blitz_render/src/atmosphere の quantity・mapping・integration（既存のコード。差分ではない）
+
+検査の対象は .rs 41ファイル（依頼文の38ファイルとは食い違う。quantity.rs と quantity/ 16、mapping.rs と mapping/ 12、integration.rs と integration/ 10 の数え上げ）。
+生成する()・マーカーと末尾のずれ、操作の言葉の表だけで決まる付け替え、名詞形の関数名、ファイル名・モジュール名は報告していない。
+
+## 違反
+
+crates/blitz_render/src/atmosphere/quantity/skyview_rgb.rs:11 | スカイビュー放射輝度RGB | 7（略語。命名の節の略語禁止） | RGB は英語の略語で、赤・緑・青の3成分と読めるのは略語を知る読み手だけである。確定した語（資産ストリーミング/オープンワールド）の透過率RGB・消散係数RGB・地表反射率RGB と同じ表記で、語の改名は語彙の改訂と一緒に行う必要がある | スカイビュー放射輝度赤緑青 または 赤緑青のスカイビュー放射輝度
+crates/blitz_render/src/atmosphere/quantity/地表反射率rgb.rs:8 | 地表反射率RGB | 7（略語） | 上と同じ。確定した語の地表反射率RGB と同じ表記 | 赤緑青の地表反射率
+crates/blitz_render/src/atmosphere/quantity/多重散乱rgb.rs:9 | 多重散乱RGB | 7（略語） | 上と同じ | 赤緑青の多重散乱
+crates/blitz_render/src/atmosphere/quantity/天空放射輝度rgb.rs:13 | 天空放射輝度RGB | 7（略語） | 上と同じ | 赤緑青の天空放射輝度
+crates/blitz_render/src/atmosphere/quantity/消散係数rgb.rs:10 | 消散係数RGB | 7（略語） | 確定した語の消散係数RGB と同じ表記。型の名前だけでは成分の数が分からず、略語を知らない読み手は3成分と読めない | 赤緑青の消散係数
+crates/blitz_render/src/atmosphere/quantity/透過率rgb.rs:9 | 透過率RGB | 7（略語） | 確定した語の透過率RGB と同じ表記（integration/transmittance.rs と 太陽の見え方.rs が使う） | 赤緑青の透過率
+crates/blitz_render/src/atmosphere/mapping/テクセルの単位位置.rs:21 | 単位位置からテクセル中心のuv | 7（略語） | uv は英語の略語で、テクスチャ座標を知らない読み手には何の座標か読めない。略語禁止の規則に反する | 単位位置からテクセル中心のテクスチャ座標
+crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:24 | try_calc透過率のベイク済み画像の視線 の引数 横uv・縦uv | 7（略語） | 同上。引数名に略語が2つ並ぶ | 横のテクスチャ座標・縦のテクスチャ座標
+crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:44 | calc透過率のベイク済み画像のuv | 7（略語） | 同上 | calc透過率のベイク済み画像のテクスチャ座標
+crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:52 | 透過率のベイク済み画像のuvの生値 | 7（略語） | 同上 | 透過率のベイク済み画像のテクスチャ座標の生値
+crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:64 | テクセル中心のuv | 7（略語） | 同上 | テクセル中心のテクスチャ座標
+crates/blitz_render/src/atmosphere/integration/太陽の見え方.rs:33 | 変数 横uv・縦uv | 7（略語） | 同上（局所変数名。定義は mapping/透過率のベイク済み画像の写像.rs） | 横のテクスチャ座標・縦のテクスチャ座標
+crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:78 | 割る | 1・3 | 「割る」は何を何で割るかの格が無く、ASCII モジュール skyview_mapping の自由関数として名前だけで読むと、分子と分母と0割りの扱いが読めない（doc は分母0のとき0を返す除算と書く）。自由関数は名前単独で答えなければならない | calc分子を分母で割った商（分母0なら0）
+crates/blitz_render/src/atmosphere/integration/skyview_step.rs:27 | 区間を積む | 2・3 | 呼び出し箇所（skyview_march.rs・aerial_march.rs）は use で取り込んだ関数を名前だけで呼ぶため、モジュール名 skyview_step（英語）の補完が働かない。何を積むか（放射輝度と通過率）が名前から読めない | 1区間ぶんの散乱と通過率を積む
+crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:22 | 区間を積む | 2・3・6 | 同上（呼び出しは multiscatter_march.rs で名前だけ）。skyview_step.rs の同名の関数と違い、残存率を積むものを指す。同じ名前で別の処理を指すため、1語1義が破れる | 1区間ぶんの放射輝度と残存率を積む
+crates/blitz_render/src/atmosphere/integration/多重散乱の等比級数.rs:22 | try_等比級数を閉じる | 7（直訳） | 「閉じる」は closed form（閉形式）の直訳であり、級数の和を求める操作だと読めない（doc は閉形式で積むと書く） | try_calc等比級数の無限和
+crates/blitz_render/src/atmosphere/integration/aerial_march.rs:54 | 経路の散乱と通過率（型の名前） | 6（同じ概念の表記の揺れ。日本語命名の質） | 同じ概念（経路を通り抜けた光が元の何割残るか。確定した語の透過率RGB と同じ定義）に、通過率と透過率の2つの表記が付いている。近くの区間透過率・透過率表が「透過率」を使うため、通過率だけが別の語に読める | 経路の散乱と透過率
+crates/blitz_render/src/atmosphere/integration/aerial_march.rs:56 | 通過率（フィールド） | 6（表記の揺れ） | 上と同じ。skyview_step.rs・multiscatter_march.rs・skyview_march.rs の通過率の引数と局所変数も同じ語を使う | 透過率
+crates/blitz_render/src/atmosphere/integration/skyview_step.rs:23 | 視線の幾何.太陽（フィールド） | 3（何の格か読めない） | 型は [f64; 3] の単位ベクトルで、doc は「太陽の向き」と定めている。名前の「太陽」は太陽という物を指すとも読める。同じ量を mapping/太陽相対フレーム.rs では「太陽方向」と書いている | 太陽の向き
+crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:18 | 区間の条件.太陽（フィールド） | 3（何の格か読めない） | 上と同じ（単位ベクトル。太陽の向きと読めない） | 太陽の向き
+
+## 違反の疑い
+
+crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:36 と :39 | 寄せ（局所変数） | 違反の疑い（条件3・1） | 「寄せ」だけでは、何をどこへ寄せる割合かが読めない。2か所で天頂側と天底側の別の式を指す | 天頂側の寄せ割合（:36）・天底側の寄せ割合（:39）
+crates/blitz_render/src/atmosphere/mapping/空中遠近ボリュームの写像.rs:45 | 奥（引数） | 違反の疑い（条件3。1字の圧縮の疑い） | 1字の「奥」は奥行きの添字を指すと読めるが、語として完結していない。段・順と同じ1字の圧縮に近い | 奥行きの添字
+crates/blitz_render/src/atmosphere/integration/光学距離.rs:28 と :29 | r・mu（局所変数） | 違反の疑い（条件3。英字1字の区別記号の疑い） | 同じ関数内で半径・天頂余弦を日本語名で書きながら、英字1字の r・mu を使っている。数式の記号と読めるかは数学と物理の言葉の規則が保留中のため、断定しない | 半径・天頂余弦の値
+crates/blitz_render/src/atmosphere/quantity/空中遠近ボクセル値.rs:16 | 空中遠近ボクセル値 | 違反の疑い（日本語命名の質。カタカナの専門語） | ボクセルは非専門家が読めない専門語で、確定した語にも裁定待ちの語にも定義が見当たらない（語での検索で確認）。mapping/大気のベイク済み画像の解像度/accessors.rs:40 の 空中遠近のボクセル数 も同じ | 空中遠近の格子の1マスの値
+crates/blitz_render/src/atmosphere/mapping/大気のベイク済み画像の解像度/accessors.rs:40 | 空中遠近のボクセル数 | 違反の疑い（日本語命名の質。カタカナの専門語） | 上と同じ | 空中遠近の格子のマス数
+
+## 裁定待ちの語
+
+空中遠近ボリューム | 描画。1つの視点の視錐台に沿って焼く空中遠近の3次元の画像と、それを焼く経路生成のセットの組 | _doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.md:151（本検査では mapping/空中遠近ボリュームの写像.rs の関数名に現れる）
+
+## 範囲と結果
+
+検査した範囲: .rs 41ファイル、識別子は概算で約270件（関数・型・定数・モジュール名155、局所変数83、フィールド34。重複を除いた数の概算で、引数を含まない）。
+違反の件数 20、違反の疑い 5。
+違反ゼロの領域: quantity の位相非対称係数・位相関数値・天頂余弦・散乱角余弦・方位余弦・規格化密度・積分標本数・減衰成分・単位方向、mapping の大気のベイク済み画像の解像度（既定・accessors・validate を含む）・遠方環境の解像度・太陽相対フレーム・skyview_lookup.rs、integration の phase.rs・skyview_march.rs・transmittance.rs（上に挙げた識別子を除く）。
+除外（報告していない）: 生成する()、操作の言葉の表だけで決まる付け替え（try_毎メートルから・new(消散係数, 密度分布)・求める・写す・参照する など）、名詞形の関数名（上端までの透過率・端から端への単位位置 など）、ファイル名・モジュール名（skyview_rgb.rs・skyview_step など）。
+読んだ資料（参照の範囲）: 命名.md（必読の節）、命名と語彙.md、文章と語.md（該当節）、skills/rust/SKILL.md（8.1・8.2・8.8 の該当節）、ユビキタス言語/README.md、deprecated_words.csv 2件（いずれも該当語なし）、大気のベイク済み画像の入力.md、資産ストリーミング/オープンワールド/確定した語.md と 描画/描画/確定した語.md（大気の語を検索して確認。全文は読んでいない）、vulkan.md（該当行のみ）。

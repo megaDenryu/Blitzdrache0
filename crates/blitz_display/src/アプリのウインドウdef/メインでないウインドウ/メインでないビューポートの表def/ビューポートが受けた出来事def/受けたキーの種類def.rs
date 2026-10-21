@@ -6,13 +6,13 @@ use blitz_design::{MValueObject, M不変Data};
 use winit::event::WindowEvent;
 use winit::keyboard::{Key, KeyCode, PhysicalKey};
 
-/// 受けたキーの種類とは、修飾キーの変化か、取り消しかやり直しのキー(Ctrl+Z・Ctrl+Y・Ctrl+Shift+Z)の入力か、ほかのキーの入力か、キーでない出来事かの区別のことである。
+/// 受けたキーの種類とは、修飾キーの変化か、取り消しかやり直しのキー(Ctrl+Z・Ctrl+Y・Ctrl+Shift+Z)の入力か、ほかのキーの入力か、キー以外の出来事かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 受けたキーの種類 {
     修飾キーの変化,
     取り消しかやり直しのキー,
     ほかのキーの入力,
-    キーでない,
+    キー以外,
 }
 
 impl M不変Data for 受けたキーの種類 {}
@@ -25,7 +25,7 @@ impl 受けたキーの種類 {
             WindowEvent::ModifiersChanged(_) => Self::修飾キーの変化,
             WindowEvent::KeyboardInput { event, .. } => Self::from押したキー(&event.logical_key, &event.physical_key, 修飾キー),
             WindowEvent::Ime(_) => Self::ほかのキーの入力,
-            _ => Self::キーでない,
+            _ => Self::キー以外,
         }
     }
 

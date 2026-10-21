@@ -45,13 +45,13 @@ impl 自動露出の資源 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 設定: 自動露出の設定, hdrビュー: vk::ImageView, バッファ: &storage::自動露出のバッファ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let ディスクリプタ = descriptor::自動露出のディスクリプタ::try_new(device)?;
-        let 一式 = Self {
+        let 資源 = Self {
             バッファ: バッファ.to束縛先(),
             ディスクリプタ,
             設定,
         };
-        一式.資源を束縛する(device, hdrビュー);
-        Ok(一式)
+        資源.資源を束縛する(device, hdrビュー);
+        Ok(資源)
     }
 
     /// 明るさの圧縮のディスクリプタが束縛する、GPU上の露出状態。

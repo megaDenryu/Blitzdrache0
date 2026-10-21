@@ -2,7 +2,7 @@
 
 #[derive(Clone, Copy)]
 pub(super) enum シェーダー段 {
-    コンピュートシェーダー,
+    コンピュート段,
     頂点段,
     画素段,
 }
@@ -10,7 +10,7 @@ pub(super) enum シェーダー段 {
 impl シェーダー段 {
     pub(super) fn コンパイラへ渡すシェーダー段の名前(self) -> &'static str {
         match self {
-            Self::コンピュートシェーダー => "compute",
+            Self::コンピュート段 => "compute",
             Self::頂点段 => "vertex",
             Self::画素段 => "fragment",
         }

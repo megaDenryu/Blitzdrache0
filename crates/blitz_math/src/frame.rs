@@ -105,7 +105,7 @@ pub use transform::変換;
 pub use two_tier_position::二段の位置;
 pub use two_tier_position_error::二段の位置の生成Error;
 pub use velocity::速度;
-pub use カメラ相対位置def::{カメラ相対位置, 座標変換Error};
+pub use カメラ相対位置def::{カメラ相対位置, 大域ワールド位置の変換Error};
 pub use クォータニオンの生成errordef::クォータニオンの生成Error;
 pub use 回転の角度の組def::回転の角度の組;
 pub use 回転ベクトルdef::回転ベクトル;

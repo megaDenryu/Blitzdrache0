@@ -1,0 +1,4 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+6	コメント	公開エントリの束	公開エントリの集まり		crates/blitz_render/src/renderer/injection.rs:1	大佐が名を付けた
+10	識別子	サイズ変更を通知する	寸法変更を通知する	crates/blitz_render/src/renderer/reconstruct.rs:38	crates/blitz_render/src/renderer/reconstruct.rs:38	大佐が名を付けた
+21	識別子	command_buffer	コマンドバッファ	crates/blitz_render/src/renderer/フレーム進行def.rs:38	crates/blitz_render/src/renderer/フレーム進行def.rs:38	大佐が名を付けた

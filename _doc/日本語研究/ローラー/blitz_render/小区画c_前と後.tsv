@@ -1,0 +1,10 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	識別子	個体数外の可視ID	個体数以上の可視ID	crates/blitz_render/src/可視個体の選別/error.rs:44	crates/blitz_render/src/可視個体の選別/error.rs:44	対案0
+5	識別子	id列長	id列の長さ	crates/blitz_render/src/可視個体の選別/selection.rs:11	crates/blitz_render/src/可視個体の選別/selection.rs:11	対案0
+8	コメント	口	メソッド		crates/blitz_render/src/映し方と描き方def.rs:3	対案1
+12	識別子	かつ	論理積	crates/blitz_render/src/映し方と描き方def/平行投影への対応の宣言def.rs:42	crates/blitz_render/src/映し方と描き方def/平行投影への対応の宣言def.rs:42	対案0
+24	コメント	結末	結果		crates/blitz_render/src/読み戻し画像def.rs:1	対案0
+25	コメント	読み戻した枝	読み戻した選択肢		crates/blitz_render/src/読み戻し画像def/result.rs:4	対案0
+28	コメント	写し	コピー		crates/blitz_render/src/時間再構成/出現領域の許容def.rs:1	対案0
+33	識別子	魔法数が合わない	マジックナンバーが合わない	crates/blitz_render/src/シェーダーの組/位置の不変装飾/error.rs:14	crates/blitz_render/src/シェーダーの組/位置の不変装飾/error.rs:14	対案0
+34	識別子	魔法数	マジックナンバー	crates/blitz_render/src/シェーダーの組/位置の不変装飾/語の列.rs:9	crates/blitz_render/src/シェーダーの組/位置の不変装飾/語の列.rs:9	対案0

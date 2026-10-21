@@ -1,0 +1,31 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+	コメント	GPU境界でのみ生値を露出する	GPU境界でのみ生の値を公開する		crates/blitz_math/src/lib.rs:1	対案0
+1	コメント	ここが1つだけ持つ(写しが2つあると、同じ種から違う配置が出る)	ここが1つだけ持つ(コピーが2つあると、同じ種から違う配置が出る)		crates/blitz_math/src/lib.rs:2	大佐が名を付けた
+2	コメント	写しが散ると、報告に並んだ数どうしを比べられなくなる	実装のコピーが分散すると、報告に並んだ数どうしを比べられなくなる		crates/blitz_math/src/lib.rs:3	大佐が名を付けた
+5	コメント	写しが散ると、報告に並んだ数どうしを比べられなくなる。	実装のコピーが分散すると、報告に並んだ数どうしを比べられなくなる。		crates/blitz_math/src/statistics.rs:5	対案0
+6	コメント	順位(50・95・99など)を識別子の文字列へ焼き込まず、値として受け渡すのもこの層の役目である。	順位(50・95・99など)を識別子の名前に直接埋め込まず、値として受け渡すのもこの層の役目である。		crates/blitz_math/src/statistics.rs:7	対案0
+7	コメント	どちらか一方が写しを持つと、同じ種から違う配置が出る形の食い違いが生まれるためである。	どちらか一方がコピーを持つと、同じ種から違う配置が出る形の食い違いが生まれるためである。		crates/blitz_math/src/決定的な値.rs:7	対案0
+8	コメント	種の生の値から作る。種を表す型は層ごとに違うため、この口は生の値を受ける。	種の生の値から作る。種を表す型は層ごとに違うため、この関数は生の値を受ける。		crates/blitz_math/src/決定的な値.rs:25	対案1
+9	識別子	calc零以上一未満の値	calc0以上1未満の値	crates/blitz_math/src/決定的な値.rs:30	crates/blitz_math/src/決定的な値.rs:30	対案0
+10	識別子	十六ビット	上位16ビットの値	crates/blitz_math/src/決定的な値.rs:32	crates/blitz_math/src/決定的な値.rs:32	大佐が名を付けた
+11	コメント	splitmix64の混合段。	splitmix64の混合ステップ。		crates/blitz_math/src/決定的な値.rs:40	対案0
+12	識別子	千倍した百分率の全体	百分率の1000倍で表した全体	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:18	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:18	大佐が名を付けた
+13	コメント	注意: 丸めは黙って起きる。	注意: 丸めは暗黙に行われる。		crates/blitz_math/src/statistics/パーセンタイル順位def.rs:31	対案0
+14	識別子	千倍した百分率	百分率の1000倍	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:37	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:37	大佐が名を付けた
+15	識別子	千倍した百分率へ写す	calc百分率の1000倍の整数	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:46	crates/blitz_math/src/statistics/パーセンタイル順位def.rs:46	大佐が名を付けた
+16	コメント	ここで黙って捨てると取り除いたことが呼び出し側から見えなくなる。	ここで暗黙に破棄すると取り除いたことが呼び出し側から見えなくなる。		crates/blitz_math/src/statistics/全順序で比べられる値def.rs:6	対案1
+18	コメント	裸の切片でなく型で持つのは、「昇順に並んでいる」ことがパーセンタイル値の前提だからである。	裸のスライスでなく型で持つのは、「昇順に並んでいる」ことがパーセンタイル値の前提だからである。		crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:3	対案0
+19	コメント	借りた切片をその場で並べ替えて持つのは、標本が画面の全画素に及ぶ入口があり、写しを作る費用を避けるためである。	渡されたスライスをその場で並べ替えて保持するのは、標本が画面の全画素に及ぶ入口があり、コピーのコストを避けるためである。		crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:7	対案0
+21	コメント	平均や度数など、順位で選ぶ以外の集計がここから読む。	平均や度数など、順位で選ぶ以外の集計ではこのスライスを参照する。		crates/blitz_math/src/statistics/昇順に並べた標本listdef.rs:44	対案1
+23	識別子	件数を数へ	u64にした件数	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:36	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:36	大佐が名を付けた
+24	識別子	最後の添字を数へ	u64にした最後の添字	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:37	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:37	大佐が名を付けた
+25	識別子	千倍した百分率	百分率の1000倍	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:38	crates/blitz_math/src/statistics/順位から添字を選ぶ規則def.rs:38	大佐が名を付けた
+26	コメント	大小の比較を導出でなく手で書いているのも同じ理由であり、導出された実装には埋め込みの指示を付けられない。	大小の比較をderiveでなく手動で書いているのも同じ理由であり、deriveマクロによる実装にはインライン指示を付けられない。		crates/blitz_math/src/units/meter.rs:7	対案0
+28	識別子	狭めた	狭めた値	crates/blitz_math/src/units/narrowing.rs:14	crates/blitz_math/src/units/narrowing.rs:14	対案0
+32	コメント	剛体の角運動量の大きさもこの型で読み、自由回転で発散しないことの検査がそれを比べる。	剛体の角運動量の大きさもこの型で読み、自由回転で発散しないことの検査で比較される。		crates/blitz_math/src/units/ニュートンメートル秒def.rs:2	対案0
+33	コメント	接線の相対速度を零にする衝撃	接線の相対速度を0にする衝撃		crates/blitz_math/src/units/ニュートン秒def.rs:3	対案0
+34	コメント	反発係数を掛ける式と、低速の抑制の閾値の倍率がこれを読む(判断14)。	反発係数を掛ける計算や、低速の抑制の閾値の判定でこの値を参照する(判断14)。		crates/blitz_math/src/units/メートル毎秒def.rs:33	対案0
+36	コメント	低速の反発の抑制が閾値と比べるのはこの値である(判断14)。	低速の反発を抑制する際に閾値と比較するのはこの値である(判断14)。		crates/blitz_math/src/units/メートル毎秒def.rs:39	対案0
+38	識別子	狭めた	狭めた値	crates/blitz_math/src/units/大域メートルdef.rs:48	crates/blitz_math/src/units/大域メートルdef.rs:48	対案0
+39	識別子	狭めた	狭めた値	crates/blitz_math/src/units/大域秒def.rs:40	crates/blitz_math/src/units/大域秒def.rs:40	対案0
+49	コメント	光学的深さを値として扱う段でその型を作り、そのときにこの積を戻す。	光学的深さを値として扱う段階でその型を作り、そのときにこの積を戻す。		crates/blitz_math/src/units/逆メートルdef.rs:68	対案0

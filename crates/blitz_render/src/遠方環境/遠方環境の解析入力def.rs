@@ -59,12 +59,12 @@ impl 遠方環境の解析入力 {
         let 鏡面畳込みの解析入力::段ごとの一様な色(色一覧) = &self.鏡面畳込み else {
             return Ok(());
         };
-        let 求める = usize::try_from(粗さ段数).unwrap_or(usize::MAX);
-        if 色一覧.len() == 求める {
+        let 期待 = usize::try_from(粗さ段数).unwrap_or(usize::MAX);
+        if 色一覧.len() == 期待 {
             return Ok(());
         }
         Err(遠方環境の解析入力Error::段数不一致 {
-            求める: 粗さ段数, 与えた: 色一覧.len()
+            期待: 粗さ段数, 与えた: 色一覧.len()
         })
     }
 }

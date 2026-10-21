@@ -42,7 +42,7 @@ impl ストリーミング配線 {
         self.地形lod.try_update選択(&self.調停, カメラ位置)?;
         self.計測.記録する(現在フレーム, 開始.elapsed(), &進行, self.地形lod.座標別の段を参照する());
         if self.報告する {
-            crate::reports::streaming::進行を表示する(材料.描画機会の番号, &進行);
+            crate::reports::streaming::printストリーミングの進行(材料.描画機会の番号, &進行);
         }
         Ok(())
     }

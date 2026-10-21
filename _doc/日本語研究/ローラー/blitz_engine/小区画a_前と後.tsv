@@ -1,0 +1,16 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+1	コメント	この回転だけを要るためである	この回転だけを必要とするためである		crates/blitz_engine/src/camera/projection.rs:31	対案0
+8	コメント	名前で引く経路は持たない	名前で検索する経路は持たない		crates/blitz_engine/src/地表層テクスチャ集.rs:6	対案0
+12	コメント	この口を通る	このメソッドを通る		crates/blitz_engine/src/地表層テクスチャ集/エンジン材質名def.rs:24	対案0
+13	コメント	材質名で引く経路を持たない	材質名で検索する経路を持たない		crates/blitz_engine/src/地表層テクスチャ集/地表層ごとの材質索引def.rs:4	対案0
+15	コメント	層番号のタイルを引く	層番号のタイルを参照する		crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集def.rs:54	対案0
+22	コメント	描画対象を引くときの添字	描画対象を参照するときの添字		crates/blitz_engine/src/プリミティブ描画項目/fragment.rs:16	対案1
+21	識別子	材質スロット未定義	材質スロットが未定義	crates/blitz_engine/src/プリミティブ描画項目/error.rs:6	crates/blitz_engine/src/プリミティブ描画項目/error.rs:6	対案0
+18	識別子	ファイル読込失敗	ファイルが読めない	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs:14	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs:14	対案2
+24	識別子	ブレンドする	姿勢をブレンドする	crates/blitz_engine/src/animation/blend.rs:12	crates/blitz_engine/src/animation/blend.rs:12	対案0
+25	識別子	姿勢a	第1の姿勢	crates/blitz_engine/src/animation/blend.rs:12	crates/blitz_engine/src/animation/blend.rs:12	大佐が名を付けた
+26	識別子	姿勢b	第2の姿勢	crates/blitz_engine/src/animation/blend.rs:12	crates/blitz_engine/src/animation/blend.rs:12	大佐が名を付けた
+30	識別子	グローバル一覧	ワールド行列一覧	crates/blitz_engine/src/animation/スキン行列.rs:36	crates/blitz_engine/src/animation/スキン行列.rs:36	対案0
+31	識別子	グローバル行列	ワールド行列	crates/blitz_engine/src/animation/スキン行列.rs:39	crates/blitz_engine/src/animation/スキン行列.rs:39	対案0
+34	コメント	空チェックを行う	空かどうかの確認を行う		crates/blitz_engine/src/animation/キーフレームの補間.rs:12	対案0
+35	コメント	姿勢を混ぜる口へ	姿勢を混ぜる関数へ		crates/blitz_engine/src/animation/姿勢のブレンド係数def.rs:3	対案0

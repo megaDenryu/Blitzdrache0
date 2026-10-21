@@ -39,7 +39,7 @@ fn 解析する(経過秒: f64, 行: &str) -> Option<メモリ標本> {
 }
 
 impl メモリ標本 {
-    pub(super) fn 表示する(&self) {
+    pub(super) fn print標本の行(&self) {
         let vram = self.専用vramのメビバイト数.map_or_else(|| "取得不可".to_string(), |値| format!("{値:.2}"));
         println!("{:.2},{:.2},{:.2},{vram}", self.経過秒, self.ワーキングセットのメビバイト数, self.プライベートメモリのメビバイト数);
     }

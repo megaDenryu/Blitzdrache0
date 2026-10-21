@@ -43,7 +43,7 @@ pub use cloth::布Error;
 pub use sky::空Error;
 pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えError;
 pub use ウインドウの描画先error::ウインドウの描画先Error;
-pub use シーンの差し替え::シーンの書き換えError;
+pub use シーンの差し替え::シーンの差し替えError;
 pub use テクスチャ形式error::テクスチャ形式Error;
 pub use デバイス要件error::{ディスクリプタ索引機能項目, デバイス要件Error};
 pub use パイプライン台帳error::パイプライン台帳Error;

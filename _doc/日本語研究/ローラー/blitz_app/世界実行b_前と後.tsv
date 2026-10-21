@@ -1,0 +1,7 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	束の読込時	描画束の読込時		crates/blitz_app/src/世界実行def/ゲーム状態の台帳def.rs:14	対案0
+4	コメント	口	関数		crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/registration.rs:7	対案0
+12	識別子	受け皿	指定一覧	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:44	crates/blitz_app/src/世界実行def/ゲーム状態の台帳def/描画への供給.rs:44	対案0
+16	コメント	世界の形を尋ねる口の実装が拒む理由	世界の形を尋ねる口の実装で失敗した理由		crates/blitz_app/src/世界実行def/世界の形のポート/error.rs:1	大佐が名を付けた
+31	識別子	ヨーを載せた器	ヨーを載せた操作入力	crates/blitz_app/src/世界実行def/刻み入力tests.rs:16	crates/blitz_app/src/世界実行def/刻み入力tests.rs:16	対案0
+38	コメント	結果を要るため	結果を必要とするため		crates/blitz_app/src/世界実行def/固定刻みの順序tests.rs:5	対案0

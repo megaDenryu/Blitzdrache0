@@ -1,0 +1,19 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	遠方環境から間接照明を答えるためのGPU資源一式。	遠方環境から間接照明を答えるためのGPU資源。		crates/blitz_render/src/vulkan/遠方環境の照明資源.rs:1	対案0
+1	コメント	2つの一式を1つの型にするのは、どちらか片方だけが在る状態が意味を持たないためである。	2つの資源を1つの型にするのは、どちらか片方だけが在る状態が意味を持たないためである。		crates/blitz_render/src/vulkan/遠方環境の照明資源.rs:4	対案0
+3	コメント	参照するスカイビューのベイク済み画像と媒体のシェーダー定数は大気のベイク済み画像一式が所有し、この型は	参照するスカイビューのベイク済み画像と媒体のシェーダー定数は大気のベイク済み画像の資源が所有し、この型は		crates/blitz_render/src/vulkan/遠方環境の照明資源.rs:8	対案0
+5	コメント	受け取るのは大気のベイク済み画像から借りる束縛先と4本のシェーダー、返すのは組み上がった一式である。	受け取るのは大気のベイク済み画像から借りる束縛先と4本のシェーダー、返すのは組み上がった資源である。		crates/blitz_render/src/vulkan/遠方環境の照明資源/create.rs:4	対案0
+7	識別子	既定の解像度一式	既定の派生表現の解像度	crates/blitz_render/src/vulkan/遠方環境の照明資源/create.rs:47	crates/blitz_render/src/vulkan/遠方環境の照明資源/create.rs:47	対案0
+11	識別子	拡散照度の元	拡散照度の注入元バッファ	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:35	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:35	対案1
+12	識別子	鏡面畳込みの元	鏡面畳込みの注入元バッファ	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:36	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:36	対案1
+13	識別子	反射率積分表の元	反射率積分表の注入元バッファ	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:37	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs:37	対案1
+27	コメント	呼ばれるのは検収が注入の入口を叩いた1回だけであり、以降のフレームは	呼ばれるのは検収が注入処理を呼び出した1回だけであり、以降のフレームは		crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/create.rs:1	対案0
+30	識別子	遠方環境の元	遠方環境の注入元バッファ	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/焼かせる注入def.rs:23	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/焼かせる注入def.rs:23	対案1
+31	識別子	反射率積分表の元	反射率積分表の注入元バッファ	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/焼かせる注入def.rs:24	crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/焼かせる注入def.rs:24	対案1
+38	識別子	縮小段チェーンを積む	縮小段の連鎖を積む	crates/blitz_render/src/vulkan/texture/縮小段の連鎖.rs:16	crates/blitz_render/src/vulkan/texture/upload.rs:52	対案0
+40	識別子	mip数	縮小段数	crates/blitz_render/src/vulkan/texture/view.rs:8	crates/blitz_render/src/vulkan/texture/view.rs:8	対案0
+44	識別子	幅段階	段の幅	crates/blitz_render/src/vulkan/texture/縮小段の連鎖.rs:44	crates/blitz_render/src/vulkan/texture/縮小段の連鎖.rs:44	対案0
+45	識別子	高さ段階	段の高さ	crates/blitz_render/src/vulkan/texture/縮小段の連鎖.rs:44	crates/blitz_render/src/vulkan/texture/縮小段の連鎖.rs:44	対案0
+51	コメント	部分的に生成された一式は呼び出し元から見えない。	部分的に生成された資源は呼び出し元から見えない。		crates/blitz_render/src/vulkan/uniform/create.rs:3	対案0
+58	コメント	この一式はレイアウトとパイプラインとバッファだけを全視点で共有する。	この資源はレイアウトとパイプラインとバッファだけを全視点で共有する。		crates/blitz_render/src/vulkan/particles.rs:4	対案0
+66	識別子	uniform	ビュー定数バッファ	crates/blitz_render/src/vulkan/particles/descriptor/set.rs:9	crates/blitz_render/src/vulkan/particles/descriptor/set.rs:9	対案0

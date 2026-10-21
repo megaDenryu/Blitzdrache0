@@ -10,7 +10,7 @@
 
 use super::起動要求def::起動要求;
 
-/// 報告だけを求める引数を、選ぶ順に並べた一覧。太陽天頂区間の跨ぎはGPUを1度も使わず、
+/// 報告だけを求める引数を、選ぶ順に並べた一覧。太陽天頂区間の境目通過はGPUを1度も使わず、
 /// 残りはウィンドウを作らずにウィンドウなし実行のGPUだけを使う。
 const 選ぶ順の引数一覧: [&str; 4] = ["--report-atmosphere-lut", "--report-distant-environment", "--report-derived-environment", "--report-sun-zenith-crossings"];
 
@@ -28,7 +28,7 @@ impl 起動要求 {
             "--report-atmosphere-lut" => Some(Self::大気のベイク済み画像報告),
             "--report-distant-environment" => Some(Self::遠方環境報告),
             "--report-derived-environment" => Some(Self::派生表現報告),
-            "--report-sun-zenith-crossings" => Some(Self::太陽天頂区間の跨ぎ報告),
+            "--report-sun-zenith-crossings" => Some(Self::太陽天頂区間の境目通過の報告),
             _ => None,
         }
     }

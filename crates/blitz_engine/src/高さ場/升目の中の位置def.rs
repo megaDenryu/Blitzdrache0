@@ -8,7 +8,7 @@ use blitz_math::大域ワールド位置;
 
 use super::error::高さ場の問い合わせError;
 use super::specification::高さ場諸元;
-use super::格子の添字::calc実数添字の床の格子添字;
+use super::格子の添字::calc実数添字を切り捨てた格子添字;
 use super::格子点の添字def::格子点の添字;
 
 /// 問い合わせ位置が属する升目の左手前の格子点の添字と、その升目の中での比。
@@ -42,7 +42,7 @@ fn calc軸ごとの升目の添字と比(実数添字: f64, 格子点数: u32) -
     if !(0.0..=f64::from(上限の添字)).contains(&実数添字) {
         return None;
     }
-    let 床 = calc実数添字の床の格子添字(実数添字)?;
+    let 床 = calc実数添字を切り捨てた格子添字(実数添字)?;
     let 升目の添字 = 床.min(上限の添字.checked_sub(1)?);
     Some((升目の添字, 実数添字 - f64::from(升目の添字)))
 }

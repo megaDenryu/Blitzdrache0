@@ -60,7 +60,7 @@ fn 読み込み中に不要になったチャンクは読み込みが済んで�
         破棄累積.extend_from_slice(進行.cpuデータ破棄一覧());
     }
     assert_eq!(破棄累積, [座標]);
-    let Ok(None) = 調停.try_gpu転送のためにシーンデータを取り出す(座標) else {
+    let Ok(None) = 調停.try_take_gpu転送するシーンデータ(座標) else {
         panic!("不要になったチャンクのCPUデータがGPUへの受け渡しに残っていた");
     };
     後始末する(&パス一覧);

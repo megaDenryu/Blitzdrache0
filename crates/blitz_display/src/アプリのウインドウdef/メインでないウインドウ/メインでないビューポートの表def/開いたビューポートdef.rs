@@ -93,7 +93,7 @@ impl 開いたビューポート {
     }
 
     /// 書き留めた入力を取り出し、閉じる要求を届けたものとして消す。全部のビューポートの情報は、呼び出し側が後で入れる。
-    pub(in crate::アプリのウインドウdef) fn 入力を取り出す(&mut self) -> egui::RawInput {
+    pub(in crate::アプリのウインドウdef) fn take_eguiの入力(&mut self) -> egui::RawInput {
         self.情報.events.clear();
         self.winit統合.take_egui_input(&self.ウインドウ)
     }
