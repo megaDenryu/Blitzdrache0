@@ -364,3 +364,16 @@ step	crates/blitz_collision/src/高さ場/軸ごとの升目の横断def.rs:79	�
 calc	crates/blitz_collision/src/高さ場/カプセルの掃引/面と軸の端の求解.rs:43	面に触れた単位法線	calc面に触れた単位法線
 calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:83	奥側の三角形の高さ	calc奥側の三角形の高さ
 calc	crates/blitz_collision/src/高さ場/升目の四隅の高さdef.rs:91	手前側の三角形の高さ	calc手前側の三角形の高さ
+名詞	crates/blitz_collision/src/shape/box_face_side.rs:17	並べる	すべての向き / 全要素
+名詞	crates/blitz_collision/src/shape/三角形の頂点の番号def.rs:21	並べる	すべての頂点番号 / すべての番号 / 全要素
+名詞	crates/blitz_collision/src/shape/直方体自身の座標軸def.rs:22	並べる	すべての座標軸 / すべての軸 / 全要素
+to	crates/blitz_collision/src/shape/外向きに丸めて狭める.rs:73	ビット列の下位16ビットを取り出す	ビット列の下位16ビット / to下位16ビット
+to	crates/blitz_collision/src/shape/外向きに丸めて狭める.rs:78	ビット列の下位32ビットを取り出す	ビット列の下位32ビット / to下位32ビット
+to	crates/blitz_collision/src/shape/大域の箱の成分.rs:17	大域の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+calc	crates/blitz_collision/src/shape/大域の箱の成分.rs:22	変位を動けた割合のぶんだけ進める移動を軸の順に並べる	calc進んだ変位の成分 / calc動いた変位の成分
+to	crates/blitz_collision/src/shape/大域の箱の成分.rs:27	局所の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+from	crates/blitz_collision/src/shape/大域の箱の成分.rs:34	軸の順の3成分から大域の位置を組む	from軸の順の3成分 / from3成分
+from	crates/blitz_collision/src/shape/大域の箱の覆い.rs:42	局所の箱を大域原点から写して求める	from局所の箱と大域原点 / from局所の箱
+to	crates/blitz_collision/src/shape/局所座標の軸平行の直方体def.rs:91	形の局所座標の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
+zero	crates/blitz_collision/src/shape/形の局所座標の変位def.rs:37	零	zero
+to	crates/blitz_collision/src/shape/形を掃引するカプセルdef.rs:54	calc動きを取り去ったカプセル	カプセル / toカプセル / 静止カプセル
