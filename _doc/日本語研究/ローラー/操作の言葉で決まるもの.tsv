@@ -861,3 +861,26 @@ try_	crates/blitz_render/src/renderer/uiテクスチャ.rs:23	try_set_uiテク�
 update	crates/blitz_render/src/renderer/ウインドウの描画先の表def.rs:95	update提示した後	update提示後
 from	crates/blitz_render/src/renderer/描画先構成def.rs:23	決める	fromフレーム構成と提示画像の形式 / 判定する
 set	crates/blitz_render/src/renderer/視点ごとの描画資源def.rs:108	set結んだビュー	setビュー / setスロット結びビュー
+名詞	crates/blitz_render/src/renderer/generate/フレーム資源.rs:21	ui一式	ui資源
+名詞	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/bundle.rs:18	ui一式	ui資源
+名詞	crates/blitz_render/src/renderer/draw_dispatch/視点の記録の材料.rs:58	画像一式	画像 / フレーム画像
+to	crates/blitz_render/src/renderer/draw_dispatch/記録の材料が読む資源def.rs:77	toフレーム画像一式	toフレーム画像
+from	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/bundle.rs:24	段別資源をフレーム資源へ束ねる	段別資源からフレーム資源を作る / from段別資源
+step	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/破棄待ちの列def.rs:46	update提示した後	step提示後 / update提示経過
+step	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/視点の破棄待ちdef.rs:37	update提示した後	step提示後 / update提示経過
+as	crates/blitz_render/src/renderer/視点ごとの描画資源の表def/描き方ごとの視点の資源def.rs:45	check描き方	assert描き方 / assert描き方が一致
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:88	try_参照する	try_資源
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:92	try_参照するmut	try_資源mut
+to	crates/blitz_render/src/renderer/draw_dispatch/ウインドウの記録の材料.rs:35	to提示する画像一覧	to提示する画像List
+to	crates/blitz_render/src/renderer/draw_dispatch/ウインドウの記録の材料.rs:50	toウインドウの記録の材料一覧	toウインドウの記録の材料List
+to	crates/blitz_render/src/renderer/draw_dispatch/視点の記録の材料.rs:22	to置いた視点の記録の材料一覧	to置いた視点の記録の材料List
+try_	crates/blitz_render/src/renderer/視点ごとの描画資源の表def.rs:84	try_位置	try_find位置 / try_確かめた位置を求める
+try_	crates/blitz_render/src/renderer/generate/フレーム資源の組み立て/粒子資源の組み立て.rs:17	try_to粒子リソース	try_粒子資源を作る / try_粒子資源を生成する
+check	crates/blitz_render/src/renderer/generate/レンダラーの作り方def.rs:114	checkフレーム構成が素材の要る処理位置を持つか	checkフレーム構成が素材の要る処理位置を持つ
+名詞	crates/blitz_render/src/renderer/描画段階資源def/atmosphere.rs:28	一式	大気資源 / 大気の資源
+名詞	crates/blitz_render/src/renderer/描画段階資源def/間接照明の描画入力.rs:64	一式	遠方環境の照明 / 照明資源
+名詞	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:30	残しておいた絵を使えるフレームか	残しておいた絵の利用可否Kind / 残しておいた絵のフレーム利用可否
+名詞	crates/blitz_render/src/renderer/描画の計測def/パスの名前listの記録def.rs:14	パスの名前listの記録	パスの名前の記録 / 記録されたパスの名前List
+on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:33	on送信した	on送信完了 / on送信
+on	crates/blitz_render/src/renderer/描画の計測def/暖機の進みdef.rs:40	onスロットの前回の描画が終わった	onスロットの前回描画完了 / on前回描画完了
+名詞	crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計.rs:16	生成パス数の記録一式	生成パス数の記録組 / 生成パス数記録

@@ -1,0 +1,9 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+9	コメント	写しの誤り	コピーの誤り		crates/blitz_render/src/renderer/視点ごとの描画資源def/中間画像と検収の入力.rs:77	大佐が名を付けた
+13	コメント	パイプラインを引く元	パイプラインを参照する元		crates/blitz_render/src/renderer/描画段階資源def.rs:109	対案0
+14	識別子	必ず	必須資源	crates/blitz_render/src/renderer/描画段階資源def/create.rs:46	crates/blitz_render/src/renderer/描画段階資源def/create.rs:46	対案0
+15	識別子	任意	任意資源	crates/blitz_render/src/renderer/描画段階資源def/create.rs:54	crates/blitz_render/src/renderer/描画段階資源def/create.rs:54	対案0
+22	識別子	写す	書き込む	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:17	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:17	対案2
+23	識別子	写さない	書き込まない	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:18	crates/blitz_render/src/renderer/一フレームの描画/描くウインドウdef/この描画での3dの絵def.rs:18	対案2
+37	コメント	記録の束	記録の組		crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計.rs:1	対案0
+38	コメント	結果を引く	結果を参照する		crates/blitz_render/src/renderer/描画の計測def/視点ごとに区切ったパスの名前def.rs:3	対案0
