@@ -20,7 +20,7 @@ impl 影の視距離 {
     /// 距離の水準として意味を持たないためである。
     pub fn try_new(上限: メートル) -> Result<Self, 可視判定材料の生成Error> {
         if !上限.値().is_finite() || 上限.値() <= 0.0 {
-            return Err(可視判定材料の生成Error::影の視距離が正の有限でない);
+            return Err(可視判定材料の生成Error::影の視距離が正の有限値でない);
         }
         Ok(Self { 上限 })
     }
