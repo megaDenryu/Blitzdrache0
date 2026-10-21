@@ -61,7 +61,7 @@ impl<画像, 付属> 資源表世代台帳<画像, 付属> {
     }
 
     /// 破棄の経路が使う、全世代の取り出し。前提: 呼び出し元がGPUの全作業完了を待ってから呼ぶ。
-    pub(crate) fn 全世代を取り出す(&mut self) -> Vec<資源表世代<画像, 付属>> {
+    pub(crate) fn take全世代(&mut self) -> Vec<資源表世代<画像, 付属>> {
         let 置き換え = 資源表世代::空にする(self.公開中.世代id());
         let 公開中 = std::mem::replace(&mut self.公開中, 置き換え);
         let mut 一覧 = vec![公開中];
