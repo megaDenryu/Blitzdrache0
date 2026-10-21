@@ -11,7 +11,7 @@ const 項目一覧: [未是正の自由関数; 17] = [
     未是正の自由関数::new("src/input/ingest.rs", "applyカーソル移動", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "applyキー入力", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "applyホイール", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "winit事象を入力状態へ反映する", "入力状態"),
+    未是正の自由関数::new("src/input/ingest.rs", "winitイベントを入力状態へ反映する", "入力状態"),
     未是正の自由関数::new("src/input/ingest.rs", "apply左ボタン", "入力状態"),
     未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "print曲げの硬さの行", "曲げの硬さの観測"),
     未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "print硬さの行", "硬さの観測"),
