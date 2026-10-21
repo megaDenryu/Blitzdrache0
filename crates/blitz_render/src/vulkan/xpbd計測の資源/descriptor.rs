@@ -20,18 +20,18 @@ pub(crate) const 隣接の項目の束縛番号: 束縛番号 = 束縛番号::ne
 
 const 束縛の本数: usize = 9;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
-const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
+const ストレージバッファ: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
 const 束縛の宣言: 宣言した束縛List<束縛の本数> = 宣言した束縛List::new([
     (定数の束縛番号, vk::DescriptorType::UNIFORM_BUFFER, 計算段),
-    (点の束縛番号, 記憶, 計算段),
-    (前の位置の束縛番号, 記憶, 計算段),
-    (拘束の引数の束縛番号, 記憶, 計算段),
-    (ラグランジュ乗数の束縛番号, 記憶, 計算段),
-    (補正の累積の束縛番号, 記憶, 計算段),
-    (補正の候補の束縛番号, 記憶, 計算段),
-    (隣接の区間の束縛番号, 記憶, 計算段),
-    (隣接の項目の束縛番号, 記憶, 計算段),
+    (点の束縛番号, ストレージバッファ, 計算段),
+    (前の位置の束縛番号, ストレージバッファ, 計算段),
+    (拘束の引数の束縛番号, ストレージバッファ, 計算段),
+    (ラグランジュ乗数の束縛番号, ストレージバッファ, 計算段),
+    (補正の累積の束縛番号, ストレージバッファ, 計算段),
+    (補正の候補の束縛番号, ストレージバッファ, 計算段),
+    (隣接の区間の束縛番号, ストレージバッファ, 計算段),
+    (隣接の項目の束縛番号, ストレージバッファ, 計算段),
 ]);
 
 pub(super) struct XPBD計測ディスクリプタ {
