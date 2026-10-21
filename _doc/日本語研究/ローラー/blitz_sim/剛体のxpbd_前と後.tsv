@@ -1,0 +1,31 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	// 参加者が分配した並進と回転を組にする口。分配の式は参加者が持つため、この生成は検証を持たない。	// 参加者が分配した並進と回転を組にする関数。分配の式は参加者が持つため、この生成は検証を持たない。		crates/blitz_sim/src/剛体のxpbd/correction.rs:23	大佐が名を付けた
+1	識別子	合わせる	足し合わせる	crates/blitz_sim/src/剛体のxpbd/correction.rs:39	crates/blitz_sim/src/剛体のxpbd/correction.rs:39	対案0
+2	コメント	//! 一般化逆質量 w̃ = w + (r × n)ᵀ I⁻¹ (r × n) と、回転だけの拘束の w̃ = nᵀ I⁻¹ n をここが求める。	//! 一般化逆質量 w̃ = w + (r × n)ᵀ I⁻¹ (r × n) と、回転だけの拘束の w̃ = nᵀ I⁻¹ n はこの型で計算する。		crates/blitz_sim/src/剛体のxpbd/participant.rs:3	対案0
+3	コメント	//! 乗数の増分 Δλ を並進の補正と回転の補正へ分配する式もここが持つ(補正は逆質量と逆慣性から決まる)。	//! 乗数の増分 Δλ を並進の補正と回転の補正へ分配する式もこの型で定める(補正は逆質量と逆慣性から決まる)。		crates/blitz_sim/src/剛体のxpbd/participant.rs:4	大佐が名を付けた
+4	識別子	二つの点の一般化逆質量の交差の寄与	2つの点の一般化逆質量の交差の寄与	crates/blitz_sim/src/剛体のxpbd/participant.rs:67	crates/blitz_sim/src/剛体のxpbd/participant.rs:67	対案0
+5	識別子	ジャイロ項を進めた	ジャイロ項適用後の局所の角速度	crates/blitz_sim/src/剛体のxpbd/predictor.rs:51	crates/blitz_sim/src/剛体のxpbd/predictor.rs:51	大佐が名を付けた
+6	識別子	回転力を足した	回転力加算後の局所の角速度	crates/blitz_sim/src/剛体のxpbd/predictor.rs:53	crates/blitz_sim/src/剛体のxpbd/predictor.rs:53	大佐が名を付けた
+12	識別子	補正a	第1の補正	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の一回の射影の結果def.rs:11	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の一回の射影の結果def.rs:11	対案1
+13	識別子	補正b	第2の補正	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の一回の射影の結果def.rs:12	crates/blitz_sim/src/剛体のxpbd/ねじり拘束の一回の射影の結果def.rs:12	対案1
+14	識別子	陰的に一段解く	陰的に解く	crates/blitz_sim/src/剛体のxpbd/ジャイロ項の扱いdef.rs:8	crates/blitz_sim/src/剛体のxpbd/ジャイロ項の扱いdef.rs:8	大佐が名を付けた
+16	コメント	/// 保存した重心の位置と姿勢を配置として読む。細分の予測の前の配置を要る工程がここから作る	/// 保存した重心の位置と姿勢を配置として読む。細分の予測の前の配置を必要とする工程がここから作る		crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:32	対案0
+21	コメント	//! 姿勢自由度の逆慣性テンソルへ写す口を持つのがこちらである。	//! 姿勢自由度の逆慣性テンソルへ写すメソッドを持つのがこちらである。		crates/blitz_sim/src/剛体のxpbd/回転のラグランジュ乗数def.rs:3	大佐が名を付けた
+24	識別子	局所点第1	第1の局所点	crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:17	crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:17	対案0
+25	識別子	局所点第2	第2の局所点	crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:18	crates/blitz_sim/src/剛体のxpbd/接続拘束.rs:18	対案0
+28	識別子	補正第1	第1の補正	crates/blitz_sim/src/剛体のxpbd/接続拘束の一回の射影の結果def.rs:10	crates/blitz_sim/src/剛体のxpbd/接続拘束の一回の射影の結果def.rs:10	対案0
+29	識別子	補正第2	第2の補正	crates/blitz_sim/src/剛体のxpbd/接続拘束の一回の射影の結果def.rs:11	crates/blitz_sim/src/剛体のxpbd/接続拘束の一回の射影の結果def.rs:11	対案0
+32	識別子	剛体第1	第1の剛体	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:12	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:12	対案0
+33	識別子	剛体第2	第2の剛体	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:13	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:13	対案0
+36	識別子	剛体第1	第1の剛体	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:13	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:13	対案0
+37	識別子	剛体第2	第2の剛体	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:14	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:14	対案0
+48	識別子	to剛体前状態バイト列	to剛体の前の状態のバイト列	crates/blitz_sim/src/gpuレイアウト/rigid/前の状態のバイト列.rs:12	crates/blitz_sim/src/gpuレイアウト/rigid.rs:25	大佐が名を付けた
+50	識別子	to剛体実行状態バイト列	to剛体の実行状態のバイト列	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:51	crates/blitz_sim/src/gpuレイアウト/rigid.rs:26	大佐が名を付けた
+52	識別子	to剛体質量特性バイト列	to剛体の質量特性のバイト列	crates/blitz_sim/src/gpuレイアウト/rigid/質量特性のバイト列.rs:19	crates/blitz_sim/src/gpuレイアウト/rigid.rs:27	大佐が名を付けた
+54	識別子	to剛体運動状態バイト列	to剛体の運動状態のバイト列	crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:19	crates/blitz_sim/src/gpuレイアウト/rigid.rs:28	大佐が名を付けた
+57	識別子	一件のバイト数	1件のバイト数	crates/blitz_sim/src/gpuレイアウト/rigid/error.rs:10	crates/blitz_sim/src/gpuレイアウト/rigid/error.rs:10	対案0
+60	識別子	件	添字	crates/blitz_sim/src/gpuレイアウト/rigid/剛体のバイト列の読み手def.rs:26	crates/blitz_sim/src/gpuレイアウト/rigid/剛体のバイト列の読み手def.rs:26	対案1
+65	識別子	剛体実行状態の読み取り	剛体の実行状態の読み取り結果	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:46	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:46	対案0
+66	識別子	剛体質量特性の読み取り	剛体の質量特性の読み取り結果	crates/blitz_sim/src/gpuレイアウト/rigid/質量特性のバイト列.rs:13	crates/blitz_sim/src/gpuレイアウト/rigid/質量特性のバイト列.rs:13	対案0
+68	識別子	剛体運動状態の読み取り	剛体の運動状態の読み取り結果	crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:14	crates/blitz_sim/src/gpuレイアウト/rigid/運動状態のバイト列.rs:14	対案0
+70	識別子	to粒子バイト列	to粒子のバイト列	crates/blitz_sim/src/gpuレイアウト/粒子のバイト列.rs:9	crates/blitz_sim/src/gpuレイアウト/粒子のバイト列.rs:9	大佐が名を付けた

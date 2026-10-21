@@ -198,3 +198,24 @@ set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴�
 set	crates/blitz_sim/src/contact/剛体と静的世界の接触拘束def/履歴と摩擦.rs:92	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する
 set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:70	静止摩擦の接線の乗数を零へ解放する	静止摩擦の接線の乗数を零にする
 set	crates/blitz_sim/src/contact/剛体と剛体の接触拘束def/履歴と摩擦.rs:95	接触点集合が滑走中になったと印す	接触点集合を滑走中に設定する
+zero	crates/blitz_sim/src/剛体のxpbd/rotational_compliance.rs:26	硬い	zero / 硬い拘束
+try_calc	crates/blitz_sim/src/剛体のxpbd/rotational_compliance.rs:31	try_刻み依存量	try_calc刻み依存量
+from	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:17	配置から保存する	from配置
+to	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:34	保存した配置	to配置
+calc	crates/blitz_sim/src/剛体のxpbd/前の状態def.rs:40	確定した配置から速度を再構成する	calc再構成した運動状態 / calc速度の再構成
+check	crates/blitz_sim/src/剛体のxpbd/回転のラグランジュ乗数def.rs:28	check有限であること	check有限 / check有限値
+名詞	crates/blitz_sim/src/剛体のxpbd.rs:34	回転のラグランジュ乗数の生成errordef	回転のラグランジュ乗数の生成error / 回転のラグランジュ乗数の生成def
+zero	crates/blitz_sim/src/剛体のxpbd/reference/connection_batch.rs:39	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/twist_batch.rs:40	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/target_batch.rs:39	set乗数を零	zero乗数一覧 / 乗数を零化する
+zero	crates/blitz_sim/src/剛体のxpbd/reference/point_distance_batch.rs:41	set乗数を零	zero乗数一覧 / 乗数を零化する
+apply	crates/blitz_sim/src/剛体のxpbd/reference/細分の中の剛体def.rs:37	補正を適用した剛体	apply補正
+try_	crates/blitz_sim/src/剛体のxpbd/reference/step.rs:14	try_一刻み進める	try_step基本刻み
+try_	crates/blitz_sim/src/剛体のxpbd/reference/step.rs:34	try_一細分進める	try_step細分
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:25	try_剛体前状態をバイト列から読む	try_parse剛体の前の状態のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:26	try_剛体実行状態をバイト列から読む	try_parse剛体の実行状態のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:27	try_剛体質量特性をバイト列から読む	try_parse剛体の質量特性のバイト列
+try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:28	try_剛体運動状態をバイト列から読む	try_parse剛体の運動状態のバイト列
+名詞	crates/blitz_sim/src/gpuレイアウト/rigid/error.rs:8	剛体レイアウトの読み取りError	剛体のレイアウトのparseError / 剛体のバイト列のparseError
+from	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:35	運動種別から	from運動種別
+名詞	crates/blitz_sim/src/gpuレイアウト/xpbd.rs:49	toラグランジュ乗数の初期バイト列	ラグランジュ乗数の初期値のバイト列
