@@ -929,3 +929,17 @@ to	crates/blitz_render/src/vulkan/graph/動的レンダリング.rs:56	クリア
 to	crates/blitz_render/src/vulkan/graph/usage/バッファ用途の写像.rs:11	状態へ写像する	toバッファ状態 / to同期状態
 to	crates/blitz_render/src/vulkan/graph/usage/画像用途の写像.rs:10	状態へ写像する	to画像状態 / to同期状態
 iter	crates/blitz_render/src/vulkan/graph/バッファバリアの導出/バッファバリアの導出結果.rs:28	パス順に読み出す	iterパス順のバリア / iterパス順
+from	crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から割り当てたセットdef.rs:16	刻む	from宣言とセット
+from	crates/blitz_render/src/vulkan/descriptor/材質のセット/材質の割り当て済みセットdef.rs:13	刻む	fromセット / new
+from	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/照明問い合わせの割り当て済みセットdef.rs:13	刻む	fromセット / new
+名詞	crates/blitz_render/src/vulkan/descriptor/宣言した束縛/結ぶ現物def.rs:9	結ぶ現物	結ぶ資源Kind / 束縛資源Kind
+from	crates/blitz_render/src/vulkan/descriptor/描画対象のセット.rs:35	束ねる	fromプールとセット一覧
+calc	crates/blitz_render/src/vulkan/descriptor/照明問い合わせのセット/pool.rs:25	セットあたりの件数	calcセットあたりの件数 / calcセット1つの件数
+名詞	crates/blitz_render/src/vulkan/descriptor/材質のセット/材質のセットの書き込み先def.rs:21	画像集合	テクスチャ一覧 / 画像一覧
+with	crates/blitz_render/src/vulkan/個体変換バッファ/content.rs:39	天頂軸まわりに回して平行移動成分を置き換えた内容を返す	with天頂軸回転と相対位置 / with天頂軸回転と平行移動
+名詞	crates/blitz_render/src/vulkan/gpuの装置/物理デバイス問い合わせdef.rs:33	gpuの名前を読み出す	gpuの名前
+名詞	crates/blitz_render/src/vulkan/gpuの装置/組み立て途中のgpuの装置def.rs:51	try_失敗したら片付ける	失敗時に破棄する / 破棄して結果を通過させる
+into	crates/blitz_render/src/vulkan/gpuの装置/組み立て途中のgpuの装置def.rs:58	into完成した装置	into_gpuの装置 / into装置
+to	crates/blitz_render/src/vulkan/ui/descriptor/補間ごとのサンプラーdef.rs:61	tovulkanのフィルター	to_vulkanのフィルター / to_vk_filter
+check	crates/blitz_render/src/vulkan/ui/部分の書き換え/待っている部分の書き換えdef.rs:35	try_テクスチャの内側か確かめる	checkテクスチャの内側 / checkテクスチャ領域内
+empty	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の書き換えの待ち行列def.rs:24	空で作る	empty / from容量

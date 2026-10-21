@@ -1,0 +1,5 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	コメント	(参照: `mod.rs`のメモリ配置の理由)	(参照: `個体変換バッファ.rs`のメモリ配置の理由)		crates/blitz_render/src/vulkan/個体変換バッファ/dynamic.rs:7	対案0
+54	識別子	画素段で読む	画素段での読み取り	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:16	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:16	対案1
+55	識別子	コピーで書く	コピーでの書き込み	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:22	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:22	対案1
+56	識別子	後	次の使われ方	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:43	crates/blitz_render/src/vulkan/ui/部分の書き換え/部分の転送のバリア.rs:43	対案1
