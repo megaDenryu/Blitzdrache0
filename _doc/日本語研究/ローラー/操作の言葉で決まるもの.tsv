@@ -1029,3 +1029,21 @@ calc	crates/blitz_render/src/vulkan/texture/upload/copy.rs:49	toコピー領域	
 名詞	crates/blitz_render/src/vulkan/texture/縮小段の連鎖/縮小段のバリア.rs:64	最終レベルをshader_readへ切り替える	最終段をシェーダー読み取り専用へ切り替える
 calc	crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs:15	toバイト列	calcバイト列
 try_	crates/blitz_render/src/vulkan/uniform/空パス定数の書込指示.rs:17	try_calc空パス定数の書込指示	try_空パス定数の書き込み指示を判定する
+名詞	crates/blitz_render/src/vulkan/局所可視性の資源def/bind.rs:18	資源を束縛する	ディスクリプタへ画像を書き込む / ディスクリプタを更新する
+to	crates/blitz_render/src/vulkan/局所可視性の資源def/fill.rs:65	消去色へ写す	toクリアカラー / to消去色
+名詞	crates/blitz_render/src/vulkan/自動露出の資源/bind.rs:17	資源を束縛する	ディスクリプタへ資源を書き込む / ディスクリプタを更新する
+from	crates/blitz_render/src/vulkan/自動露出の資源/readback.rs:22	観測へ組む	fromバッファデータ / to観測値
+名詞	crates/blitz_render/src/vulkan/材質変種/error.rs:10	材質能力Error	材質能力の判定Error / 材質変種キーの解決Error
+名詞	crates/blitz_render/src/vulkan/材質変種/シェーディングモデル種別def.rs:11	シェーディングモデル種別	シェーディングモデルKind
+try_	crates/blitz_render/src/vulkan/材質変種/材質の3軸def.rs:35	try_変種キーへ正規化する	try_into材質変種キー / try_to材質変種キー
+try_	crates/blitz_render/src/vulkan/材質変種/材質の3軸def.rs:36	try_モデルと表面描画状態から変種キーを参照する	try_find変種キー / try_to変種キー
+名詞	crates/blitz_render/src/vulkan/材質変種/材質変種キーdef.rs:16	材質変種キー	材質変種Kind / 材質変種キーKind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:10	アルファ様式	アルファKind / アルファ処理Kind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:19	面の向き	描画面Kind / カリングKind / 面の向きKind
+名詞	crates/blitz_render/src/vulkan/材質変種/表面描画状態def.rs:25	深度書込	深度書き込みKind / 深度書き込み有効か
+名詞	crates/blitz_render/src/vulkan/材質変種/能力表/モデルの表.rs:18	描画能力	描画対応Kind / 描画能力Kind
+find	crates/blitz_render/src/vulkan/材質変種/能力表/モデルの表.rs:65	モデルの表を参照する	モデルの能力表 / findモデルの能力表
+try_	crates/blitz_render/src/vulkan/readback/buffer.rs:26	収まるなら寸法を記録し直す	収まるなら寸法を更新するか / try_寸法を更新する
+to	crates/blitz_render/src/vulkan/重ね描き.rs:108	to頂点の数のu32	to_u32の頂点数 / to頂点数u32
+名詞	crates/blitz_render/src/vulkan/headless.rs:59	資源の確保係を貸す	資源の確保係
+try_	crates/blitz_render/src/vulkan/headless/validation.rs:54	try_層と拡張の有無を調べる	try_検証層の状況を判定する / try_層と拡張の有効性を判定する

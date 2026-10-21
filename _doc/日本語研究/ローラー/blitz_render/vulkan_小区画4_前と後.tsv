@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+9	識別子	汎用へ切り替える	汎用レイアウトへ切り替える	crates/blitz_render/src/vulkan/局所可視性の資源def/fill.rs:45	crates/blitz_render/src/vulkan/局所可視性の資源def/fill.rs:45	対案0
+17	識別子	生のビュー	生の画像ビュー	crates/blitz_render/src/vulkan/局所可視性の資源def/input.rs:18	crates/blitz_render/src/vulkan/局所可視性の資源def/input.rs:18	対案0
+22	コメント	写し	コピー		crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs:10	対案0
+35	コメント	そのレイアウトの束。	そのレイアウトの組。		crates/blitz_render/src/vulkan/自動露出の資源/pipelines.rs:1	対案0
+45	識別子	一式	バッファ	crates/blitz_render/src/vulkan/自動露出の資源/storage.rs:53	crates/blitz_render/src/vulkan/自動露出の資源/storage.rs:53	対案0
+47	コメント	転送元も開ける。	転送元フラグも有効にする。		crates/blitz_render/src/vulkan/自動露出の資源/記憶バッファ.rs:14	対案0
+54	コメント	写しのハンドル	ハンドルのコピー		crates/blitz_render/src/vulkan/クラスタ選別の資源/input.rs:4	対案0
+62	コメント	ハンドルの写し	ハンドルのコピー		crates/blitz_render/src/vulkan/クラスタ選別の資源/視点ごとの束縛def.rs:1	対案0
+69	識別子	バインディング数	束縛数	crates/blitz_render/src/vulkan/skinning/descriptor.rs:15	crates/blitz_render/src/vulkan/skinning/descriptor.rs:15	対案0
+72	識別子	一式	ディスクリプタ	crates/blitz_render/src/vulkan/skinning/descriptor.rs:73	crates/blitz_render/src/vulkan/skinning/descriptor.rs:73	対案0
+74	コメント	スキニング一式	スキニングの資源		crates/blitz_render/src/vulkan/skinning/inputs.rs:1	対案0

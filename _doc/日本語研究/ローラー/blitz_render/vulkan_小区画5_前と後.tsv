@@ -1,0 +1,8 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+2	識別子	記録した寸法	転送元の寸法	crates/blitz_render/src/vulkan/readback/buffer.rs:40	crates/blitz_render/src/vulkan/readback/buffer.rs:40	対案1
+3	コメント	//! 注意: 呼び出し元は、このバッファへのGPU書き込み(コピーコマンド)がフェンス待機で完了済みであることを保証すること。ここでは写像の前の同期を行わない。	//! 注意: 呼び出し元は、このバッファへのGPU書き込み(コピーコマンド)がフェンス待機で完了済みであることを保証すること。ここではメモリマップ前の同期を行わない。		crates/blitz_render/src/vulkan/readback/read.rs:7	対案0
+14	識別子	ビューを書く	ビューをディスクリプタへ結ぶ	crates/blitz_render/src/vulkan/bloom/rebind.rs:14	crates/blitz_render/src/vulkan/bloom/rebind.rs:14	対案0
+16	コメント	//! 値はハンドルの写しであり、持ち主の破棄はレンダラーの破棄順が受け持つ。	//! 値はハンドルのコピーであり、持ち主の破棄はレンダラーの破棄順が受け持つ。		crates/blitz_render/src/vulkan/簡単な描き方の資源/簡単な描き方の共有のパイプラインdef.rs:3	対案0
+19	識別子	障壁	バリア	crates/blitz_render/src/vulkan/点光源の影の立方体配列/初期レイアウト.rs:27	crates/blitz_render/src/vulkan/点光源の影の立方体配列/初期レイアウト.rs:27	対案0
+28	コメント	//! 進行中フレーム2のための同期プリミティブ。	//! 2つの進行中フレームのための同期プリミティブ。		crates/blitz_render/src/vulkan/sync.rs:1	対案0
+30	識別子	デバイス一式	デバイスの生成結果	crates/blitz_render/src/vulkan/headless/create.rs:18	crates/blitz_render/src/vulkan/headless/create.rs:18	対案0
