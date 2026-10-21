@@ -614,3 +614,12 @@ try_	crates/blitz_engine/src/静的物理形状/index/切り詰めた覆い.rs:4
 名詞	crates/blitz_engine/src/静的物理形状/index/覆いが跨ぐチャンク座標の矩形def.rs:45	読込済みチャンクで埋まるかを判定する	読込済みチャンクによる充足を判定する / 完全性を判定する
 名詞	crates/blitz_engine/src/世界の形への問い合わせ/composition.rs:11	地形と建物のどちらが先か	先行当たりKind / 先行接触Kind / 先着当たりKind
 名詞	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた当たりの確認.rs:25	切り詰めて問い直す必要があるか	切り詰め再判定Kind / 切り詰め問い直し要否Kind / 切り詰め方針Kind
+名詞	crates/blitz_engine/src/camera/ピッチの範囲を作れない理由def.rs:3	ピッチの範囲を作れない理由とは、カメラへ渡せる閉区間を作れなかった理由のことである。	ピッチの範囲の生成Errorとは、カメラへ渡せる閉区間を作れなかった理由のことである。
+名詞	crates/blitz_engine/src/camera.rs:24	ピッチの範囲を作れない理由def	ピッチの範囲の生成errordef
+apply	crates/blitz_engine/src/camera.rs:106	注視点をずらす	apply注視点の変位 / apply注視点の平行移動
+try_	crates/blitz_engine/src/地表層テクスチャ集/reader.rs:20	try_カタログから読み込む	try_readカタログから / try_read地表層テクスチャ集
+check	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集def.rs:65	check重複した材質名が無いこと	check材質名の重複
+名詞	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs:10	地表層テクスチャ集の読み込みError	地表層テクスチャ集のreadError
+名詞	crates/blitz_engine/src/プリミティブ描画項目/build.rs:39	番号を返す	番号
+名詞	crates/blitz_engine/src/プリミティブ描画項目/error.rs:4	プリミティブ描画項目の組み立てError	プリミティブ描画項目の生成Error / プリミティブ描画項目の構築Error
+calc	crates/blitz_engine/src/animation/evaluate.rs:37	時刻をループさせる	calc周期内の時刻 / calcループ時刻 / calc折り返し時刻
