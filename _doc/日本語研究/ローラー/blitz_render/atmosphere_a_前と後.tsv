@@ -1,0 +1,13 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	識別子	毎ステラジアン	値	crates/blitz_render/src/atmosphere/quantity/位相関数値.rs:25	crates/blitz_render/src/atmosphere/quantity/位相関数値.rs:25	対案0
+7	コメント	経路の光学的深さの指数の負を取った値。	光学的深さの符号を反転させた指数関数の値。		crates/blitz_render/src/atmosphere/quantity/透過率rgb.rs:5	対案1
+10	識別子	天頂から地平線まで	天頂から地平線までの角	crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:27	crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:27	対案0
+11	識別子	地平線から天底まで	地平線から天底までの角	crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:28	crates/blitz_render/src/atmosphere/mapping/skyview_mapping.rs:28	対案0
+19	コメント	プリコンピュートのベイク済み画像	事前計算のベイク済み画像		crates/blitz_render/src/atmosphere/mapping/大気のベイク済み画像の解像度.rs:1	対案0
+28	識別子	経路の散乱と通過率	経路の散乱と透過率	crates/blitz_render/src/atmosphere/integration/aerial_march.rs:54	crates/blitz_render/src/atmosphere/integration/aerial_march.rs:54	対案0
+29	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/aerial_march.rs:56	crates/blitz_render/src/atmosphere/integration/aerial_march.rs:56	対案0
+32	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/multiscatter_march.rs:37	crates/blitz_render/src/atmosphere/integration/multiscatter_march.rs:37	対案0
+36	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/skyview_march.rs:41	crates/blitz_render/src/atmosphere/integration/skyview_march.rs:41	対案0
+38	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/skyview_step.rs:28	crates/blitz_render/src/atmosphere/integration/skyview_step.rs:28	対案0
+45	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:22	crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:22	対案0
+46	識別子	通過率	透過率	crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:46	crates/blitz_render/src/atmosphere/integration/多重散乱の区間を積む.rs:46	対案0

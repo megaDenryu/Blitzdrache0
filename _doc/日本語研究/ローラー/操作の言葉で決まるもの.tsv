@@ -639,3 +639,22 @@ calc	crates/blitz_engine/src/詳細段の閾値/band.rs:37	初回の段番号	ca
 名詞	crates/blitz_engine/src/lighting.rs:66	クラスタ多光源の検証結果から値を取り出す	unwrapクラスタ多光源の検証結果 / クラスタ多光源の検証結果の値
 to	crates/blitz_engine/src/chunk/チャンク座標def.rs:22	番号を返す	to番号 / into番号
 from	crates/blitz_engine/src/chunk/チャンク座標def.rs:29	番号から復元する	from番号
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:36	try_単精度の成分をそのまま倍精度にして生成する	try_from単精度成分 / try_from単精度の成分
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:42	try_倍精度の成分をそのまま保持して生成する	try_from倍精度成分 / try_from倍精度の成分
+try_from	crates/blitz_render/src/atmosphere/quantity/単位方向.rs:47	try_許容幅の内側の成分をそのまま保持する	try_from成分と許容幅 / try_from許容幅と成分
+try_from	crates/blitz_render/src/atmosphere/quantity/消散係数rgb.rs:26	try_毎メートルから	try_from毎メートル / try_from生値
+calc	crates/blitz_render/src/atmosphere/mapping/テクセルの単位位置.rs:21	単位位置からテクセル中心のuv	calc単位位置からテクセル中心のuv / calcテクセル中心uv
+calc	crates/blitz_render/src/atmosphere/mapping/多重散乱のベイク済み画像の写像.rs:64	端から端への位置	calc端から端への位置 / calc両端を含む正規化位置
+to	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:49	ワールドの向きを写す	to太陽相対の向き / to太陽相対向き
+to	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:54	ワールドの向きへ戻す	toワールドの向き / toワールド向き
+calc	crates/blitz_render/src/atmosphere/mapping/太陽相対フレーム.rs:66	太陽相対座標の太陽方向	calc太陽相対座標の太陽方向 / calc太陽相対の太陽方向
+calc	crates/blitz_render/src/atmosphere/mapping/空中遠近ボリュームの写像.rs:45	空中遠近ボリュームの奥行き添字の位置	calc空中遠近ボリュームの奥行き添字の位置 / calc空中遠近ボリュームの奥行き位置from添字
+calc	crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:52	透過率のベイク済み画像のuvの生値	calc透過率のベイク済み画像のuvの生値
+calc	crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の写像.rs:64	テクセル中心のuv	calcテクセル中心のuv
+calc	crates/blitz_render/src/atmosphere/integration/multiscatter_march.rs:28	経路を積分する	calc経路の積分 / calc多重散乱の経路積分
+calc	crates/blitz_render/src/atmosphere/integration/phase.rs:13	レイリー位相関数	calcレイリー位相関数値 / calcレイリー位相関数
+calc	crates/blitz_render/src/atmosphere/integration/phase.rs:23	ミー位相関数	calcミー位相関数値 / calcミー位相関数
+from	crates/blitz_render/src/atmosphere/integration/skyview_step.rs:30	求める	from媒体と位置 / calc標本
+calc	crates/blitz_render/src/atmosphere/integration/transmittance.rs:14	上端までの透過率	calc上端までの透過率
+calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:22	上端までの光学距離	calc上端までの光学距離
+calc	crates/blitz_render/src/atmosphere/integration/光学距離.rs:26	上端までの光学距離の生値	calc上端までの光学距離の生値
