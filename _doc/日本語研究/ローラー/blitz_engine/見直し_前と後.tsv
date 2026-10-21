@@ -1,0 +1,6 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+23	識別子	影の視距離が正の有限でない	影の視距離が正の有限値でない	crates/blitz_engine/src/visibility/error.rs:9	crates/blitz_engine/src/visibility/error.rs:9	見直しの対案0
+22	コメント	`影の視距離が正の有限でない`	`影の視距離が正の有限値でない`		crates/blitz_engine/src/visibility/error.rs:2	23 の追随
+40	識別子	段別IDバッファ	詳細段別IDバッファ	crates/blitz_engine/src/visibility/詳細段別の受け皿.rs:13	crates/blitz_engine/src/visibility/詳細段別の受け皿.rs:13	見直しの対案0。段→詳細段にそろえる
+25	識別子	段別	詳細段別	crates/blitz_engine/src/visibility/selector.rs:20	crates/blitz_engine/src/visibility/selector.rs:20	見直しの対案0(フィールド)
+28	識別子	段選択	詳細段選択	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:38	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:38	見直しの対案0(フィールド)
