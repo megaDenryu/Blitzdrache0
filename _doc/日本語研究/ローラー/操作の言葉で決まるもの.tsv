@@ -763,3 +763,36 @@ calc	crates/blitz_render/src/遠方環境/derived/立方体テクセルの参照
 calc	crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs:63	向きの値を参照する	calc向きの値 / 向きのテクセル値
 calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込み.rs:28	鏡面畳込みのテクセル値	calc鏡面畳込みのテクセル値
 calc	crates/blitz_render/src/遠方環境/derived/鏡面畳込みの解像度def.rs:59	段の粗さ	calc段の粗さ
+名詞	crates/blitz_render/src/フレーム描画入力def.rs:147	メインでないウインドウを返す	メインでないウインドウ / メインでないウインドウ参照
+new	crates/blitz_render/src/フレーム描画入力def/ウインドウごとの入力def.rs:32	fromuiだけ	new_ui専用 / from_uiだけ
+try_to	crates/blitz_render/src/フレーム描画入力def/プリミティブ描画発行def.rs:53	try_u32へ狭める	try_to_u32 / try_u32へ変換
+step	crates/blitz_render/src/フレーム描画入力def/プリミティブ発行区間.rs:21	件数を1つ足す	件数を増やす / step件数
+名詞	crates/blitz_render/src/フレーム描画入力def/プリミティブ発行受け皿def.rs:38	参照する	発行スライス / プリミティブ発行の並び
+名詞	crates/blitz_render/src/フレーム描画入力def/空入力def.rs:9	validation	検証 / 検証def / 材料の確認
+with	crates/blitz_render/src/フレーム描画入力def/視点ごとの入力def.rs:162	with残しておいた絵を使う	with残した絵 / with保存絵の再利用
+try_	crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def.rs:26	try_線を置き換える	try_with線 / try_with線の頂点
+try_	crates/blitz_render/src/フレーム描画入力def/重ね描きの入力/重ね描きの線と面def.rs:34	try_三角形を置き換える	try_with三角形 / try_with三角形の頂点
+名詞	crates/blitz_render/src/布素材def/constants.rs:8	布の自己衝突	布の自己衝突Kind / 自己衝突Kind
+to	crates/blitz_render/src/布素材def/長さと添字の確認.rs:23	to_usizeの添字	to_usize添字 / to_usize
+from	crates/blitz_render/src/extent/シーンの中のカーソルの位置def.rs:16	提示画像の中の位置から原点を引いて作る	from提示画像の位置と原点 / fromカーソル位置と原点
+to	crates/blitz_render/src/extent/シーンを描く場所def.rs:19	calcウィンドウの寸法からシーンの描画寸法	to寸法を決めたシーンを描く場所 / withウィンドウ寸法 / calc寸法を決めたシーンを描く場所
+from	crates/blitz_render/src/extent/シーンを描く矩形def.rs:37	提示画像の全面	from提示の全面 / from提示画像の全面
+try_	crates/blitz_render/src/extent/寸法を決めたシーンを描く場所def.rs:72	try_矩形を確定する	try_判定するシーンを描く矩形 / try_判定する描画矩形
+with	crates/blitz_render/src/extent/提示の寸法def.rs:26	幅を置き換える	with幅
+with	crates/blitz_render/src/extent/提示の寸法def.rs:32	高さを置き換える	with高さ
+with	crates/blitz_render/src/extent/提示画像の中のカーソルの位置def.rs:20	横の位置を置き換える	with横 / with横の位置
+with	crates/blitz_render/src/extent/提示画像の中のカーソルの位置def.rs:26	縦の位置を置き換える	with縦 / with縦の位置
+with	crates/blitz_render/src/extent/提示画像の中の物理画素の位置def.rs:19	横の位置を置き換える	with横 / with横の位置
+with	crates/blitz_render/src/extent/提示画像の中の物理画素の位置def.rs:25	縦の位置を置き換える	with縦 / with縦の位置
+名詞	crates/blitz_render/src/extent/確保した中間画像の扱いdef.rs:2	確保した中間画像の扱いを決める	確保した中間画像の扱いを判定する
+to	crates/blitz_render/src/extent/非ゼロ寸法def.rs:17	ウィンドウ寸法へ	toウィンドウ寸法
+名詞	crates/blitz_render/src/間接照明/error.rs:17	間接照明契約Error	照明問い合わせ契約の構築Error / 間接照明契約の生成Error
+名詞	crates/blitz_render/src/間接照明/契約別のシーン描画シェーダーdef.rs:54	束縛レイアウトで選ぶ	束縛レイアウトの画素段 / 画素段
+名詞	crates/blitz_render/src/間接照明/契約別の描画シェーダーdef.rs:38	束縛レイアウトで選ぶ	束縛レイアウトのシェーダー / シェーダー
+名詞	crates/blitz_render/src/間接照明/契約別のシーン描画シェーダーdef/材質変種別の画素段def.rs:25	材質変種で選ぶ	材質変種のシェーダー / シェーダー
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:66	点光源を宣言の順に返す	iter点光源 / iter宣言順の点光源
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:71	点光源と影の割り当てを宣言の順に返す	iter点光源と影の割り当て
+iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:76	影の描画計画を宣言の順に返す	iter影の描画計画
+try_calc	crates/blitz_render/src/ライティング入力def/局所光源列def/影を落とす灯の割り当てdef.rs:20	try_宣言の順に影の資源を割り当てる	try_calc影の割り当て / try_calc影資源の割り当て
+calc	crates/blitz_render/src/点光源の影/影資源添字def.rs:45	calc層番号から影資源添字と面	calc層番号の影資源添字と面 / calc影資源添字と面
+calc	crates/blitz_render/src/点光源の影/投影の契約def.rs:55	calc主軸の距離から比較深度	calc比較深度

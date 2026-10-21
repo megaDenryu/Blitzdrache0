@@ -1,0 +1,10 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+10	識別子	カプセル端点a	第1のカプセル端点	crates/blitz_render/src/フレーム描画入力def/布フレーム入力def.rs:10	crates/blitz_render/src/フレーム描画入力def/布フレーム入力def.rs:10	大佐が名を付けた
+11	識別子	カプセル端点b	第2のカプセル端点	crates/blitz_render/src/フレーム描画入力def/布フレーム入力def.rs:11	crates/blitz_render/src/フレーム描画入力def/布フレーム入力def.rs:11	大佐が名を付けた
+15	コメント	プリコンピュート大気のベイク済み画像	事前計算した大気のベイク済み画像		crates/blitz_render/src/フレーム描画入力def/空入力def.rs:2	対案0
+34	識別子	行う	有効	crates/blitz_render/src/布素材def/constants.rs:9	crates/blitz_render/src/布素材def/constants.rs:9	対案0
+35	識別子	行わない	無効	crates/blitz_render/src/布素材def/constants.rs:10	crates/blitz_render/src/布素材def/constants.rs:10	対案0
+38	識別子	曲げ拘束の引数の読み	曲げ拘束の引数	crates/blitz_render/src/布素材def/布素材の曲げ拘束def/曲げ拘束の確認.rs:56	crates/blitz_render/src/布素材def/布素材の曲げ拘束def/曲げ拘束の確認.rs:56	対案0
+40	識別子	拘束の引数の読み	距離拘束の引数	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:32	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:32	対案0
+41	識別子	a	第1の端点添字	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:33	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:33	大佐が名を付けた
+42	識別子	b	第2の端点添字	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:34	crates/blitz_render/src/布素材def/布素材の距離拘束def/拘束の確認.rs:34	大佐が名を付けた
