@@ -1,0 +1,41 @@
+# blitz_engine 直下と自動露出の命名チェック(既存コードのローラー)
+
+検査日: 2026-10-21
+検査範囲: crates/blitz_engine/src 直下の .rs 27 ファイル(テストツール.rs を除く。テスト用の ストリーミングの観測済み読込量tests.rs と テストの一時ファイルのパスの宣言.rs を含む)と、crates/blitz_engine/src/自動露出 の .rs 23 ファイル。計 50 ファイル。
+識別子: この範囲の fn・型・列挙子・定数・フィールド・メソッド・ローカル変数と、この範囲のファイルが pub use で再公開する名前。概数で約400。
+除外: 古い形(生成する()・マーカーと末尾のずれ)、操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・mut・read・write・parse・print・render・take・名詞・読む・求める・決める・取り出す・読み込み・読み出し・差し替え・零件())、失敗型の末尾 Error、集まりの末尾、ファイル名・モジュール名、新しいドメイン概念の検出。
+注記: 描画/描画・資産ストリーミング/オープンワールド・数学DDD の確定した語は全文を読まず、語の検索で確かめた。
+
+## 違反
+
+crates/blitz_engine/src/ストリーミングの観測済み読込量tests.rs:10 | 観測.記録する | 7(直訳。非推奨語「記録」の「無し」の場面) | record の直訳であり、観測の読込量を入れる操作が「履歴を書き残す」と読める。12行目も同じ | 座標の観測を書き込む
+crates/blitz_engine/src/自動露出/hdr画素.rs:14 | 明るさの圧縮前のHDR画素 | 非推奨語 HDR・質(頭字語) | HDR を日本語の型名へ直結している。非専門家には高ダイナミックレンジと読めない。再公開は自動露出.rs:62、参照は aggregation.rs・luminance.rs | 明るさの圧縮前の高ダイナミックレンジ画素
+crates/blitz_engine/src/自動露出/hdr画素.rs:69 | 覆いの割合を持つHDR画素 | 非推奨語 HDR・質(頭字語) | 同上 | 覆いの割合を持つ高ダイナミックレンジ画素
+crates/blitz_engine/src/lib.rs:58 | 金属粗さPBRデータ | 非推奨語 PBR・質(頭字語) | PBR を所有する日本語の型名へ直結している。定義は asset/pbr_material_data.rs(範囲外) | 金属粗さの物理ベース材質データ
+crates/blitz_engine/src/lib.rs:52 | TRSの成分の生成Error | 質(頭字語) | TRS は分野で通じても非専門家が読めない。平行移動・回転・拡大のどれの成分かが名前から読めない | 平行移動と回転と拡大の成分の生成Error
+crates/blitz_engine/src/lib.rs:58 | 静的TRS | 質(頭字語) | 同上 | 静的な変換の成分(バインド時姿勢)
+crates/blitz_engine/src/animation.rs:27 | 関節TRS | 質(頭字語) | 同上 | 関節の変換の成分
+crates/blitz_engine/src/lib.rs:56 | 地形LODメッシュ群・地形LODメッシュ群の生成Error | 質(頭字語) | LOD は日本語の中に混ぜない頭字語である。モジュール名 地形詳細段のメッシュ群 と食い違う | 地形詳細段のメッシュ群・地形詳細段のメッシュ群の生成Error
+crates/blitz_engine/src/lib.rs:77 | 地形LOD選択の生成Error・地形LOD選択器・地形LOD選択設定 | 質(頭字語) | 同上。モジュール名 地形詳細段の選択 と食い違う | 地形詳細段の選択の生成Error・地形詳細段の選択器・地形詳細段の選択設定
+crates/blitz_engine/src/高さ場.rs:57 | 高さ場の読み口 | 非推奨語「口」・7 | 口は何を指すか読めず、型か入口かメソッドかが決まらない(「口」に例外の場面は無い) | 高さ場の読み取り入口(候補の「入口」)
+crates/blitz_engine/src/地表層テクスチャ集.rs:29 | 地表層テクスチャ集の読み口 | 非推奨語「口」・7 | 同上 | 地表層テクスチャ集の読み取り入口
+crates/blitz_engine/src/自動露出/添字の重み付き総和def.rs:25 | from二語 | 質(算用数字を漢数字へ置き換えない) | 2 を漢数字の「二」で書いている。自然な日本語は算用数字を混ぜて書く | from2語
+crates/blitz_engine/src/自動露出/対数輝度def.rs:27 | try_写すための補正段 | 4・3 | try_ の後ろが、操作の言葉の表に無い名詞句「写すための補正段」である。処理の名前が名詞句になっており、何を何へ写す補正段かの格(この明るさから写す先の明るさへ)が名前から読めない。呼び出しは自動露出/derivation.rs:24 | try_calc写す先への補正段
+
+## 違反の疑い
+
+crates/blitz_engine/src/lighting.rs:12 | 影注視点メートル | 質(膠着圧縮)・3 | 名詞3語が助詞なしで続く。影の注視点の値なのか、単位なのか読めない | 影の注視点のメートル値
+crates/blitz_engine/src/lighting.rs:14 | 影光源距離 | 質(膠着圧縮)・3 | 距離の起点(どこから離すか)が名前から読めない | 注視点から影の光源までの距離
+crates/blitz_engine/src/自動露出/露出方式def.rs:16 | ヒストグラム自動(使用は最終補正段.rs:14) | 3・質(膠着圧縮) | 「ヒストグラムで決める自動」か「ヒストグラムの自動」か、格が読めない | ヒストグラムによる自動
+crates/blitz_engine/src/自動露出/error.rs:18 | 割合の分母が零件(使用は画素の割合def.rs:20) | 1 | 「零件」は辞書にない造語で、0件のことと読めない | 割合の分母が0件
+crates/blitz_engine/src/visibility.rs:54 | 可視個体と段の選別係(再公開は lib.rs:72) | 7(selector の直訳) | 「係」は役割の人を指し、型が何をするかを答えていない | 可視個体と段の選別器
+crates/blitz_engine/src/visibility.rs:56 | キャスター距離分布(再公開は lib.rs:72) | 7(業界のカタカナ語) | 「キャスター」は非専門家に意味が取れず、影を落とす物と読めない | 影を落とす物の距離分布
+crates/blitz_engine/src/自動露出/露出の導出結果def.rs:20 | 上端のビンの到達率・下端のビンの到達率(フィールドは21・33・34行、メソッドは55・60行) | 1 | 「到達率」は定義のない造語で、何が到達した割合かが名前から読めない | 上端のビンへ入った画素の割合・下端のビンへ入った画素の割合
+
+## 違反ゼロの領域
+
+違反ゼロ(疑いを含めても無し)のファイル: camera.rs・chunk.rs・sky.rs・time.rs・streaming.rs・フレーム構成.rs・プリミティブ描画項目.rs・世界の形への問い合わせ.rs・世界への問い合わせ.rs・個体詳細段の選択.rs・地形詳細段の選択.rs・局所可視性.rs・明るさの圧縮.rs・詳細段の閾値.rs・静的物理形状.rs・時間再構成.rs・テストの一時ファイルのパスの宣言.rs。自動露出の中では adaptation.rs・aggregation.rs・clamp.rs・derivation.rs・histogram.rs・histogram_scale.rs・luminance.rs・ヒストグラムの境界.rs・正の相対輝度def.rs・画素件数def.rs・目標中間灰def.rs・補正段毎秒def.rs・露出の適応速度def.rs・露出適応状態def.rs。
+
+## 読んだ範囲
+
+規約: 命名.md・命名と語彙.md・ユビキタス言語の README.md・deprecated_words.csv(2件)・rust/SKILL.md(8.1・8.2・8.8)・文章と語.md(呼称と語の選択・専門用語の表記)。裁定待ちの語: 描画/裁定待ちの語/blitz_engine の 自動露出.md と 明るさの圧縮.md のみ全文を読んだ。他の確定した語は語の検索で確かめた。ソース: 50 ファイル全文。
