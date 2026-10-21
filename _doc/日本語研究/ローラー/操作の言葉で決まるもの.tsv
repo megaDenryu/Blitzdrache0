@@ -1220,3 +1220,28 @@ try_calc	crates/blitz_app/src/app/時間帯/見え方の方式の組の決定tes
 名詞	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入.rs:16	synthesis	合成入力の生成 / 合成
 to	crates/blitz_app/src/app/draw_dispatch/時間再構成の合成入力の注入/synthesis/value.rs:23	小さい整数へ	to実数 / 小さい整数を実数へ変換する
 名詞	crates/blitz_app/src/app/draw_dispatch/フレームの書き出し/明るさの圧縮前の画像の書き出し.rs:57	hdrパス	明るさ圧縮前画像のパス / 高ダイナミックレンジ画像のパス
+名詞	crates/blitz_app/src/app/streaming.rs:49	差し替え前の実破棄待ち束	差し替え前の実破棄待ち描画束IDList / 差し替え前の実破棄待ちの描画束IDList
+check	crates/blitz_app/src/app/streaming.rs:63	try_チャンク目録の一辺を検査する	checkチャンク目録の一辺 / check一辺
+take	crates/blitz_app/src/app/streaming.rs:78	地形詳細段選択を預かる	take地形詳細段選択
+try_calc	crates/blitz_app/src/app/streaming/チャンク目録の差し替え.rs:12	try_旧世界の束一覧を集める	try_calc旧世界の描画束IDList / try_旧世界の描画束IDListを生成する
+名詞	crates/blitz_app/src/app/streaming/measurement.rs:21	処理時間一覧ms	処理時間msList / 処理時間List_ms
+名詞	crates/blitz_app/src/app/streaming/presence.rs:22	配線を借りる	配線
+名詞	crates/blitz_app/src/app/streaming/route.rs:17	プレイヤー位置決定	プレイヤー位置決定Kind / プレイヤー位置源Kind
+take	crates/blitz_app/src/app/streaming/地形詳細段の同期.rs:55	束別選択を預ける	take束別選択
+名詞	crates/blitz_app/src/app/streaming/地形詳細段の同期.rs:76	座標別の段を参照する	座標別の段
+to	crates/blitz_app/src/app/シーンの初期カメラ.rs:40	calc既定の起動の初期カメラ	to既定の起動の初期カメラ / to既定の初期カメラ
+to	crates/blitz_app/src/app/検収の観測def/summary.rs:24	to終了時の統計	to検収の観測の統計
+名詞	crates/blitz_app/src/app/検収の観測def/区間計測def.rs:11	時間一覧ms	時間msList
+名詞	crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定/二つの視点の判定.rs:12	番号一覧	番号List
+名詞	crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定/平行投影の完全な描き方の判定.rs:19	平行投影の視点の位置一覧	平行投影の視点の位置List
+calc	crates/blitz_app/src/app/時間進行配線def/時間進行の構成値def.rs:46	蓄積を上限で切り詰める	calc上限で切り詰めた蓄積 / calc上限で切り詰めた秒 / calc切り詰め蓄積
+try_to	crates/blitz_app/src/app/シーンの初期ライティング.rs:30	try_toシーンの初期ライティング	try_toライティング入力 / try_to初期ライティング入力
+名詞	crates/blitz_app/src/app/資源の配線def/ストリーミングを進める.rs:18	カタログを参照する	カタログ
+名詞	crates/blitz_app/src/app/布の構築/布の構築errordef.rs:9	布の生成の失敗	布の生成Error / 布生成
+名詞	crates/blitz_app/src/app/布の構築/布の構築errordef.rs:15	拘束グラフの組み立ての失敗	拘束グラフ生成Error / 拘束グラフ組み立て
+take	crates/blitz_app/src/app/visibility.rs:91	受け皿を預ける	take可視選択バッファ / take受け皿
+iter	crates/blitz_app/src/app/visibility/registry.rs:32	走査する	iter_登録mut / iter_群可視材料mut / iter_mut
+名詞	crates/blitz_app/src/app/visibility/settings.rs:39	段選択方式を選ぶ	段選択方式を判定する
+into	crates/blitz_app/src/app/visibility/判定範囲の組def.rs:39	配列にする	into固定長配列 / into距離区分配列 / into配列
+as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:21	可視選択を見る	可視選択 / as可視選択
+as	crates/blitz_app/src/app/draw_bundle_ledger/束ごとの台帳の対def/預けた受け皿def.rs:25	プリミティブ発行を見る	プリミティブ発行 / asプリミティブ発行

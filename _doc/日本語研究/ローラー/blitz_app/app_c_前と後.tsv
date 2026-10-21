@@ -1,0 +1,17 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+1	コメント	描画は`&mut アプリ`を要るため、選択を`アプリ`の中から借りたままにはできない。	描画には`&mut アプリ`が要るため、選択を`アプリ`の中から借りたままにはできない。		crates/blitz_app/src/app/streaming.rs:77	対案1
+9	コメント	空いた分へ新束を収容して実VRAMが上限を超える。	空いた分へ新しい描画束を収容して実VRAMが上限を超える。		crates/blitz_app/src/app/streaming/bundle_sync.rs:55	対案0
+15	識別子	フレーム番号	描画機会の番号	crates/blitz_app/src/app/streaming/measurement.rs:55	crates/blitz_app/src/app/streaming/measurement.rs:55	対案0
+17	識別子	前回	前回の座標別の段	crates/blitz_app/src/app/streaming/measurement/地形詳細段の変更の計測.rs:7	crates/blitz_app/src/app/streaming/measurement/地形詳細段の変更の計測.rs:7	対案0
+21	コメント	`ゲームのプレイヤー位置`の選択肢がそのフレームの値を要るためである。	`ゲームのプレイヤー位置`の選択肢にそのフレームの値が要るためである。		crates/blitz_app/src/app/streaming/route.rs:40	対案1
+22	コメント	この選択肢がその値を要るのに供給が無い状態は配線の誤りであり、黙ってカメラ視点へ落とさず型付きエラーにする。	この選択肢にその値が要るのに供給が無い状態は配線の誤りであり、黙ってカメラ視点へ落とさず型付きエラーにする。		crates/blitz_app/src/app/streaming/route.rs:41	対案1
+23	識別子	フレーム番号	描画機会の番号	crates/blitz_app/src/app/streaming/route.rs:42	crates/blitz_app/src/app/streaming/route.rs:42	対案0
+24	識別子	フレーム番号	描画機会の番号	crates/blitz_app/src/app/streaming/route.rs:52	crates/blitz_app/src/app/streaming/route.rs:52	対案0
+31	識別子	フレーム番号	描画機会の番号	crates/blitz_app/src/app/streaming/統合経路.rs:29	crates/blitz_app/src/app/streaming/統合経路.rs:29	対案0
+32	識別子	フレーム番号	描画機会の番号	crates/blitz_app/src/app/streaming/統合経路.rs:34	crates/blitz_app/src/app/streaming/統合経路.rs:34	対案0
+34	識別子	選別の時間を貯める	選別の時間を記録する	crates/blitz_app/src/app/検収の観測def.rs:80	crates/blitz_app/src/app/検収の観測def.rs:80	対案0
+40	識別子	組	結末	crates/blitz_app/src/app/検収の観測def/シーンの矩形の判定.rs:19	crates/blitz_app/src/app/検収の観測def/シーンの矩形の判定.rs:19	対案0
+41	コメント	組を読む	結末を読む		crates/blitz_app/src/app/検収の観測def/シーンの矩形の判定.rs:53	対案0
+43	コメント	組をレンダラーが返したフレームの描画の報告から読む	結末をレンダラーが返したフレームの描画の報告から読む		crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定.rs:2	対案0
+44	コメント	組を読む	結末を読む		crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定.rs:78	対案0
+47	コメント	見え方の手順を閉じる組は、この描画機会の最後に描いた3フレーム目の報告から読む。	見え方の手順を閉じる結末は、この描画機会の最後に描いた3フレーム目の報告から読む。		crates/blitz_app/src/app/検収の観測def/時間再構成の観測.rs:68	対案0
