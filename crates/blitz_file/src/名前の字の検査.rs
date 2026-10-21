@@ -106,10 +106,10 @@ const fn 最後の点の位置(バイト列: &[u8]) -> Option<usize> {
     None
 }
 
-const fn 指定のバイトを含むか(バイト列: &[u8], 印: u8) -> bool {
+const fn 指定のバイトを含むか(バイト列: &[u8], 探すバイト: u8) -> bool {
     let mut 位置 = 0;
     while 位置 < バイト列.len() {
-        if バイト列[位置] == 印 {
+        if バイト列[位置] == 探すバイト {
             return true;
         }
         位置 += 1;

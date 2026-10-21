@@ -71,7 +71,7 @@ fn ファイル名は最後の点の前も後も空でないときだけ作れ�
     期待どおりか確かめる(&mut 失敗, "拡張子が空", ファイル名の理由("catalog."), Some(名前の生成Error::拡張子が空である));
     期待どおりか確かめる(&mut 失敗, "点の無い名前", ファイル名の理由("LICENSE"), None);
     期待どおりか確かめる(&mut 失敗, "拡張子を持つ名前", ファイル名の理由("catalog.blitzcatalog"), None);
-    let 判定 = ファイル名::try_new("catalog.blitzcatalog".to_string()).map(|名前| (名前.拡張子を持つか(拡張子::new("blitzcatalog")), 名前.拡張子を持つか(拡張子::new("blitzchunks"))));
+    let 判定 = ファイル名::try_new("catalog.blitzcatalog".to_string()).map(|名前| (名前.この拡張子を持つか(拡張子::new("blitzcatalog")), 名前.この拡張子を持つか(拡張子::new("blitzchunks"))));
     期待どおりか確かめる(&mut 失敗, "拡張子の判定", 判定, Ok((true, false)));
     assert!(失敗.is_empty(), "{}", 失敗.join("\n"));
 }

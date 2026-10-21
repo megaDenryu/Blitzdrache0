@@ -42,7 +42,7 @@ impl シェーダー置き場 {
         println!("cargo:rerun-if-changed={}", self.0);
         for 項目 in self.0.try_中身を並べる().map_err(シェーダーのビルドError::シェーダー置き場を読めない)? {
             if let ディレクトリの中の項目::ファイル(ファイル) = 項目
-                && ファイル.拡張子を持つか(シェーダーのソースの拡張子)
+                && ファイル.この拡張子を持つか(シェーダーのソースの拡張子)
             {
                 println!("cargo:rerun-if-changed={ファイル}");
             }
