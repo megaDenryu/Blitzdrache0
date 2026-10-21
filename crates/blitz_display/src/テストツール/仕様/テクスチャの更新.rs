@@ -73,7 +73,7 @@ fn 何も描かない描画を通す(変換器: &mut UI描画の変換器) {
 }
 
 // 差分1件を次の描画で出し、変換器で描いた成果を返す。
-fn 差分を描く(変換器: &mut UI描画の変換器, 画面: &mut 差分を出す画面, 位置: Option<[usize; 2]>, 一辺: usize, 値: u8) -> UI描画の変換の成果<()> {
+fn render差分(変換器: &mut UI描画の変換器, 画面: &mut 差分を出す画面, 位置: Option<[usize; 2]>, 一辺: usize, 値: u8) -> UI描画の変換の成果<()> {
     画面.次の差分を決める(位置, 塗った画像(一辺, 値));
     変換器.try_画面を描いて変換する(画面, egui::RawInput::default()).unwrap_or_else(|誤り| panic!("{誤り}"))
 }
@@ -83,10 +83,10 @@ fn テクスチャの更新は寸法の変わらない差分を部分の書き�
     let mut 変換器 = UI描画の変換器::new(egui::Context::default(), UIを描いた範囲の計算の有無::計算しない);
     let mut 画面 = 差分を出す画面::new();
     何も描かない描画を通す(&mut 変換器);
-    let 初回 = 差分を描く(&mut 変換器, &mut 画面, None, 4, 0);
-    let 部分 = 差分を描く(&mut 変換器, &mut 画面, Some([1, 2]), 2, 9);
-    let 同じ寸法 = 差分を描く(&mut 変換器, &mut 画面, None, 4, 5);
-    let 違う寸法 = 差分を描く(&mut 変換器, &mut 画面, None, 8, 1);
+    let 初回 = render差分(&mut 変換器, &mut 画面, None, 4, 0);
+    let 部分 = render差分(&mut 変換器, &mut 画面, Some([1, 2]), 2, 9);
+    let 同じ寸法 = render差分(&mut 変換器, &mut 画面, None, 4, 5);
+    let 違う寸法 = render差分(&mut 変換器, &mut 画面, None, 8, 1);
 
     let 見本 = [
         ("初めての画像は登録になる", matches!(初回.テクスチャの更新を見る(), [UIテクスチャの更新::登録(..)])),
