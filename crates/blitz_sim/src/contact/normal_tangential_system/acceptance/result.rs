@@ -34,7 +34,7 @@ pub enum 混合連立方程式の受理の結果 {
 
 impl 混合連立方程式の受理の結果 {
     /// 退避先へ落ちる結末か。円錐の超過は退避ではない。
-    pub fn 退避先へ落ちるか(&self) -> bool {
+    pub fn 退避の経路を通るか(&self) -> bool {
         matches!(self, Self::数値の契約を破った(_))
     }
 }
