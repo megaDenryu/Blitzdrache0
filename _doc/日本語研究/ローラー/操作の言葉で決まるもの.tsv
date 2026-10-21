@@ -796,3 +796,35 @@ iter	crates/blitz_render/src/ライティング入力def/局所光源列def.rs:7
 try_calc	crates/blitz_render/src/ライティング入力def/局所光源列def/影を落とす灯の割り当てdef.rs:20	try_宣言の順に影の資源を割り当てる	try_calc影の割り当て / try_calc影資源の割り当て
 calc	crates/blitz_render/src/点光源の影/影資源添字def.rs:45	calc層番号から影資源添字と面	calc層番号の影資源添字と面 / calc影資源添字と面
 calc	crates/blitz_render/src/点光源の影/投影の契約def.rs:55	calc主軸の距離から比較深度	calc比較深度
+名詞	crates/blitz_render/src/可視個体の選別/list.rs:20	可視個体選択一覧	可視個体選択List / 可視個体選択と資源
+find	crates/blitz_render/src/可視個体の選別/list.rs:38	参照する	find個体描画計画
+check	crates/blitz_render/src/可視個体の選別/パス区間の配置.rs:17	checkパス区間が列を隙間なく埋めるか	checkパス区間の配置 / checkパス区間が列を隙間なく埋める配置
+from	crates/blitz_render/src/可視個体の選別/段別描画範囲def.rs:28	全個体を描く	from全個体描画 / from全個体
+名詞	crates/blitz_render/src/描画シーン素材def.rs:6	頂点を書き換える描画対象の宣言の定義.rs	頂点を書き換える描画対象の宣言def.rs
+名詞	crates/blitz_render/src/描画シーン素材def.rs:7	重みの画像を書き換える描画対象の宣言の定義.rs	重みの画像を書き換える描画対象の宣言def.rs
+名詞	crates/blitz_render/src/描画シーン素材def/描画対象へ付ける素材def.rs:41	並び順を返す	並び順 / 添字
+check	crates/blitz_render/src/描画シーン素材def/重みの画像を書き換える描画対象の宣言def.rs:61	check重みの画像が書き換えられる形か	check重みの画像の形式 / check重みの画像が書き換え可能
+名詞	crates/blitz_render/src/テクスチャ素材def/usage.rs:6	テクスチャ用途	テクスチャ用途Kind
+名詞	crates/blitz_render/src/テクスチャ素材def/テクスチャ格納形式def.rs:18	テクスチャ格納形式	テクスチャ格納形式Kind
+calc	crates/blitz_render/src/テクスチャ素材def/縮小段の寸法.rs:24	半分にする回数だけ縮める	calc縮小寸法 / calc半減後の寸法
+from	crates/blitz_render/src/フレーム照明入力/直接影入力def.rs:31	多段影を指す	from多段影資源添字 / from多段影
+名詞	crates/blitz_render/src/描画対象素材def/個体変換列def.rs:8	個体変換列	個体変換List
+名詞	crates/blitz_render/src/描画対象素材def/材質スロット素材一覧def.rs:8	材質スロット素材一覧	材質スロット素材List
+名詞	crates/blitz_render/src/実表示時刻計測.rs:6	observation	実表示観測def
+名詞	crates/blitz_render/src/実表示時刻計測.rs:8	request	実表示計測要求def
+名詞	crates/blitz_render/src/実表示時刻計測.rs:10	status	実表示計測状況def
+with	crates/blitz_render/src/フレーム構成def.rs:81	処理位置を足した値	with処理位置 / with追加処理位置
+名詞	crates/blitz_render/src/フレーム構成def.rs:14	validation	検証 / 検査
+名詞	crates/blitz_render/src/numeric.rs:1	numeric	数値
+名詞	crates/blitz_render/src/numeric/半精度.rs:10	subnormal	非正規化数
+名詞	crates/blitz_render/src/draw_bundle_id.rs:1	draw_bundle_id	描画束id / 描画束Iddef
+as	crates/blitz_render/src/draw_bundle_id.rs:30	番号を返す	番号 / as_u64
+as	crates/blitz_render/src/draw_bundle_id/描画対象の添字def.rs:18	並び順を返す	並び順 / as_usize
+名詞	crates/blitz_render/src/詳細段のメッシュ/list.rs:7	詳細段メッシュ列	詳細段メッシュList
+from	crates/blitz_render/src/立方体画像/face.rs:39	層番号から求める	from層番号 / find面
+calc	crates/blitz_render/src/立方体画像/面の写像.rs:65	テクセル中心の面内位置	calcテクセル中心の面内位置
+名詞	crates/blitz_render/src/xpbdソルバーの計測/material.rs:27	彩色の区間が拘束を覆わない	彩色区間の被覆不足 / 彩色区間未被覆
+to	crates/blitz_render/src/xpbdソルバーの計測/material.rs:80	to_usizeの件数	to_usize / usizeへ変換
+calc	crates/blitz_render/src/パス時間の分布.rs:53	足し合わせる	calc合算 / add / calc合計
+名詞	crates/blitz_render/src/gpuメモリ統計/usage.rs:11	GPUメモリ用途	GPUメモリ用途Kind
+名詞	crates/blitz_render/src/gpuメモリ統計.rs:5	usage	用途def / 用途
