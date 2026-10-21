@@ -1463,3 +1463,35 @@ to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコ�
 to	crates/blitz_shader_spirv/シェーダーのビルド/シェーダーのコンパイル.rs:38	calc出力ファイル	to出力ファイル / to_シェーダーの出力ファイル
 名詞	crates/blitz_shader_spirv/シェーダーのビルド/埋め込みシェーダーの対応表の展開.rs:24	コンパイル対象の一覧	コンパイル対象List / コンパイル対象の並び
 名詞	crates/blitz_shader_spirv/シェーダーのビルド/シェーダービルドエラー.rs:9	シェーダー置き場を取得できない	シェーダー置き場を作れない / シェーダー置き場を特定できない
+read	crates/blitz_editor_core/src/開けない理由def.rs:7	読めない理由	読込Error / readError / parseError
+名詞	crates/blitz_editor_core/src/lib.rs:95	開けない理由def	編集ファイルを開くErrordef
+名詞	crates/blitz_editor_core/src/lib.rs:115	検査の結果def	検査の観測結果def
+try_	crates/blitz_editor_core/src/保存先def.rs:31	try_書き込む	try_write / try_write内容
+try_	crates/blitz_editor_core/src/保存先def.rs:38	try_読む	try_read / try_read内容
+with	crates/blitz_editor_core/src/保存先def.rs:64	拡張子を補った保存先	with拡張子 / with補った拡張子
+名詞	crates/blitz_editor_core/src/ファイル置き場def.rs:16	ファイルを参照する	ファイル
+名詞	crates/blitz_editor_core/src/保存できるファイルdef.rs:8	保存の内容の読み込みError	保存の内容のreadError / 保存の内容のparseError
+名詞	crates/blitz_editor_core/src/編集できるファイルdef.rs:5	適用した結果の定義 と 戻した結果の定義	適用した結果def と 戻した結果def
+new	crates/blitz_editor_view/src/ウィンドウの題名def.rs:33	ファイルを開いていない題名	new / empty
+from	crates/blitz_editor_view/src/ウィンドウの題名def.rs:38	開いているファイルの題名	fromファイル名と保存済みか / fromファイル名
+with	crates/blitz_editor_view/src/エディターのパネルの並べ方def.rs:94	パネルを開いた値	with開いたパネル
+with	crates/blitz_editor_view/src/エディターのパネルの並べ方def.rs:112	見本へ置き換えた値	with見本
+名詞	crates/blitz_editor_view/src/エディターのパネルの並べ方def/ビューポートから並べ方のウインドウを求める.rs:1	ビューポートから並べ方のウインドウを求める	ビューポートから並べ方のウインドウへの変換 / ビューポートのウインドウ判定
+名詞	crates/blitz_editor_view/src/エディターの操作の宣言def/ヘルプとメニューの条件.rs:1	キーだけで求める操作	キー操作のみで行う操作 / ショートカット専用の操作
+take	crates/blitz_editor_view/src/エディターの画面def.rs:76	映し方と描き方を選ぶ操作を渡す	take映し方と描き方を選ぶ操作
+take	crates/blitz_editor_view/src/エディターの画面def.rs:81	道具が求めた操作を渡す	take道具が求めた操作
+update	crates/blitz_editor_view/src/エディターの画面def.rs:121	描く前に時刻と操作の表示に使う値を受ける	update表示に使う値 / set時刻と表示に使う値
+take	crates/blitz_editor_view/src/エディターの画面def/道具と求めた操作def.rs:24	求めた操作を渡す	take求めた操作
+from	crates/blitz_editor_view/src/お知らせdef.rs:39	失敗を知らせる	from失敗
+from	crates/blitz_editor_view/src/お知らせdef.rs:48	完了を知らせる	from完了
+new	crates/blitz_editor_view/src/お知らせの帯def.rs:30	何も出していない	new / empty
+with	crates/blitz_editor_view/src/お知らせの帯def.rs:36	お知らせを出した値	withお知らせ
+with	crates/blitz_editor_view/src/お知らせの帯def.rs:44	失敗のお知らせを消した値	without失敗のお知らせ / with失敗のお知らせ消去
+step	crates/blitz_editor_view/src/お知らせの帯def.rs:51	時刻に合わせて消した値	step時刻 / with期限切れ消去
+take	crates/blitz_editor_view/src/シーンビューごとの描画の知らせmapdef.rs:46	映し方と描き方のボタンの操作を渡す	take映し方と描き方のボタンの操作
+名詞	crates/blitz_editor_view/src/シーンビューごとの描画の知らせmapdef.rs:51	捨てる	クリアする / 空にする
+try_calc	crates/blitz_editor_view/src/シーンビュー欄の前回の状態def.rs:63	try_シーンビューの論理座標の矩形	try_calcシーンビューの論理座標の矩形 / try_toシーンビューの論理座標の矩形
+名詞	crates/blitz_editor_view/src/パネルの番号def.rs:80	一つしか開けないパネル	単一パネルの番号 / 固有パネルの番号
+from	crates/blitz_editor_view/src/ファイルの開閉def.rs:35	ファイルを開いていない状態で作る	from選び方と拡張子 / new
+check	crates/blitz_editor_view/src/ファイルの開閉def.rs:106	未保存なら確かめる	check未保存の変更 / 未保存の変更を確認する
+mut	crates/blitz_editor_view/src/ファイルの開閉def/開いているファイルの貸し出し.rs:19	開いているファイルを借りる	開いているファイルmut

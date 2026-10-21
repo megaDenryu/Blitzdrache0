@@ -1,0 +1,12 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+3	コメント	// ファイルを開いていない状態では無い	// ファイルを開いていないときは None		crates/blitz_editor_view/src/ウィンドウの題名def.rs:17	対案0
+8	識別子	来た	出来事のウインドウ	crates/blitz_editor_view/src/エディターのパネルの並べ方def/ビューポートから並べ方のウインドウを求める.rs:23	crates/blitz_editor_view/src/エディターのパネルの並べ方def/ビューポートから並べ方のウインドウを求める.rs:23	対案0
+11	コメント	写す	コピーする		crates/blitz_editor_view/src/エディターのパネルの並べ方def/見本の木.rs:34	対案0
+17	識別子	名前が違う履歴の行	取り消しとやり直しの行	crates/blitz_editor_view/src/エディターの操作の一覧/宣言を組む.rs:36	crates/blitz_editor_view/src/エディターの操作の一覧/宣言を組む.rs:36	対案0
+21	コメント	空の文	空の文字列		crates/blitz_editor_view/src/エディターの操作の一覧/道具のボタンの説明def.rs:87	対案1
+22	コメント	斜線で分ける	スラッシュで区切る		crates/blitz_editor_view/src/エディターの操作の宣言def.rs:50	対案0
+30	コメント	無いを返す	None を返す		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:24	対案0
+31	コメント	表の閉鎖	表を閉じること		crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:88	対案1
+55	識別子	この入力をシーンビューへ流すか	入力をシーンビューへ流すか	crates/blitz_editor_view/src/シーンビュー欄の前回の状態def.rs:68	crates/blitz_editor_view/src/シーンビュー欄の前回の状態def.rs:68	対案0
+56	識別子	最初の	最初の番号	crates/blitz_editor_view/src/パネルの番号def.rs:20	crates/blitz_editor_view/src/パネルの番号def.rs:20	対案0
+68	コメント	貸す口	貸すメソッド		crates/blitz_editor_view/src/ファイルの開閉def/開いているファイルの貸し出し.rs:1	大佐が名を付けた
