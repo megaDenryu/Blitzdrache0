@@ -35,7 +35,7 @@ impl 起動設定 {
             遠景影キャスター有効: true,
             個体詳細段探査刻み: None,
             開発ui初期有効: false,
-            画素診断: blitz_render::cascade::画素診断::出さない,
+            画素診断: blitz_render::cascade::画素診断::診断なし,
             フレームダンプ先: フレームダンプ指定::指定なし,
             深度プリパス方式: None,
             局所可視性: crate::cli::局所可視性の設定::局所可視性の起動指定::default(),

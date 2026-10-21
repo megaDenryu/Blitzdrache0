@@ -20,7 +20,7 @@ impl 簡単な描き方の有無 {
     pub(in crate::renderer) fn try_from指定(指定: Option<Self>, 構成: &フレーム構成) -> Result<Self, 生成要求不一致Error> {
         match 指定 {
             None => Err(生成要求不一致Error::簡単な描き方を指定していない),
-            Some(Self::使う) if !構成.含むか(フレームの処理位置::光のにじみと明るさの圧縮) => Err(生成要求不一致Error::簡単な描き方が後処理を要る),
+            Some(Self::使う) if !構成.含むか(フレームの処理位置::光のにじみと明るさの圧縮) => Err(生成要求不一致Error::簡単な描き方に後処理が必要),
             Some(有無) => Ok(有無),
         }
     }
