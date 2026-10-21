@@ -1,0 +1,10 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+4	識別子	個体別段状態	個体別詳細段状態	crates/blitz_engine/src/個体詳細段の選択/state.rs:15	crates/blitz_engine/src/lib.rs:76	対案0
+11	コメント	減衰の窓を掛ける段でこの光の絵が動かないことを、	減衰の窓を掛ける段階でこの光の絵が動かないことを、		crates/blitz_engine/src/lighting.rs:15	大佐が名を付けた
+14	コメント	描画への配線は空パスと時間帯統合の段が行い、この層は絵を知らない。	描画への配線は空パスと時間帯統合の段階が行い、この層は絵を知らない。		crates/blitz_engine/src/sky.rs:3	大佐が名を付けた
+21	識別子	段選択方式	詳細段選択方式	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:28	crates/blitz_engine/src/visibility.rs:59	対案0
+27	コメント	固定の安定IDでカタログから引く単一のアセットであり、	固定の安定IDでカタログから検索する単一のアセットであり、		crates/blitz_engine/src/地表層テクスチャ集.rs:2	対案0
+28	コメント	名前から索引への解決は	名前から索引への対応付けは		crates/blitz_engine/src/地表層テクスチャ集.rs:5	対案0
+34	コメント	照明の供給ではなく画の完成の段である	照明の供給ではなく画の完成の段階である		crates/blitz_engine/src/自動露出.rs:4	対案0
+38	識別子	段閾値帯	詳細段の閾値帯	crates/blitz_engine/src/詳細段の閾値/band.rs:11	crates/blitz_engine/src/詳細段の閾値.rs:11	対案1
+41	コメント	目標を跨いで振動しないためである。	目標を越えて振動しないためである。		crates/blitz_engine/src/自動露出/adaptation.rs:7	対案1

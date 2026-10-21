@@ -592,3 +592,11 @@ to	crates/blitz_engine/src/高さ場/高さ場の升目の四隅の供給元.rs:
 名詞	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:75	升目の値を取り出す	升目の値を確定する / unwrap升目の値
 to	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:85	calc単位向きの方向	to単位方向 / to方向
 名詞	crates/blitz_engine/src/高さ場/高さ場の読み込みerrordef.rs:13	ファイル読込失敗	ファイルの読み込みに失敗した / ファイルが読めない
+名詞	crates/blitz_engine/src/camera.rs:24	mod ピッチの範囲を作れない理由def;	mod ピッチの範囲の生成errordef;
+try_calc	crates/blitz_engine/src/streaming.rs:84	try_calcチャンクメモリ量の見積	try_calcチャンクメモリ量
+from	crates/blitz_engine/src/テストの一時ファイルのパスの宣言.rs:20	osの一時ディレクトリから組み立てる	from_osの一時ディレクトリ
+try_calc	crates/blitz_engine/src/時間再構成.rs:71	try_指数移動平均で混ぜる	try_calc指数移動平均の混合色 / try_calc指数移動平均
+try_calc	crates/blitz_engine/src/自動露出.rs:70	try_最終補正段を合成する	try_calc最終補正段
+to	crates/blitz_engine/src/自動露出/正の相対輝度def.rs:26	対数輝度で表す	to対数輝度
+to	crates/blitz_engine/src/自動露出/添字の重み付き総和def.rs:41	実数で表す	tof32 / to実数
+calc	crates/blitz_engine/src/個体詳細段の選択/state.rs:47	段を決める	calc個体詳細段 / 選択する
