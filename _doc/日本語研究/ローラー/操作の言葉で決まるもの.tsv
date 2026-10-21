@@ -1064,3 +1064,64 @@ try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読�
 名詞	crates/blitz_render/src/vulkan/material_record.rs:1	material_record	材質レコード / 材質レコードバッファ
 名詞	crates/blitz_render/src/vulkan/geometry.rs:1	geometry	ジオメトリ / ジオメトリバッファ
 名詞	crates/blitz_render/src/vulkan/depth.rs:1	depth	深度 / 深度バッファ
+名詞	crates/blitz_app/src/reports/game.rs:38	番号を返す	番号 / 値
+to	crates/blitz_app/src/reports/gpu時間の表.rs:26	分布を並べる	to表示文字列 / to書式化文字列 / 分布の書式化
+try_calc	crates/blitz_app/src/reports/xpbd並列方式の計測.rs:60	try_参照計算を回す	try_calc参照 / try_参照計算を実行する
+print	crates/blitz_app/src/reports/クラスタの割り当て.rs:27	読み戻せなかったことを告げる	print読み戻し失敗理由 / print読み戻せなかった理由
+print	crates/blitz_app/src/reports/動きベクトル.rs:25	見送りを報告する	print見送り理由 / print見送り
+calc	crates/blitz_app/src/reports/動きベクトル.rs:48	数え上げる	calc動きベクトルの統計 / calc画素集計
+print	crates/blitz_app/src/reports/大気のベイク済み画像.rs:84	生成の条件を報告する	print生成の条件 / print生成条件
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/rows.rs:61	テクセルを参照する	テクセル / テクセル値
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/報告error.rs:8	GPU生成失敗	GPU生成Error / GPU生成
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/実行の行.rs:26	不一致数	calc不一致数 / calc不一致の件数
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/成分の件数.rs:16	数え上げる	calc破れの数 / calc破れの集計
+calc	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の統計.rs:30	代表透過率の破れを数える	calc代表透過率の破れ / calc透過率の破れ
+名詞	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の行.rs:40	ボクセルを参照する	ボクセル / ボクセル値
+try_calc	crates/blitz_app/src/reports/大気のベイク済み画像/空中遠近の観測条件.rs:22	try_空中遠近の観測条件を組み立てる	try_calc空中遠近観測条件 / try_calc観測条件
+to	crates/blitz_app/src/reports/実表示間隔.rs:37	間隔の一覧を集める	to間隔List / to間隔の一覧
+to	crates/blitz_app/src/reports/実表示間隔.rs:41	停止時間の一覧を集める	to停止時間List / to停止時間の一覧
+print	crates/blitz_app/src/reports/局所可視性.rs:47	見送りを報告する	print見送り / print見送り理由
+to	crates/blitz_app/src/reports/局所可視性.rs:52	性質を並べる	to性質文字列 / to表示文字列
+to	crates/blitz_app/src/reports/局所可視性.rs:59	真偽を文字列にする	to真偽文字列
+check	crates/blitz_app/src/reports/局所可視性.rs:65	寸法の一致を確かめる	check寸法の一致
+try_calc	crates/blitz_app/src/reports/布のxpbd参照比較.rs:29	try_参照計算を回す	try_calc参照 / try_参照計算を実行する
+to	crates/blitz_app/src/reports/影の距離区分の割り当て.rs:25	分け方の呼び名	to分け方の呼び名 / to分け方の名称
+to	crates/blitz_app/src/reports/影の距離区分の割り当て.rs:33	境界の文字列	to境界文字列 / to境界の表示文字列
+to	crates/blitz_app/src/reports/描画の発行.rs:38	段別個体数を並べる	to段別個体数文字列 / to表示文字列
+to	crates/blitz_app/src/reports/描画の発行.rs:89	距離区分別の可視数を並べる	to距離区分別の可視数文字列 / to表示文字列
+print	crates/blitz_app/src/reports/時間再構成.rs:20	フレーム間差分を報告する	printフレーム間差分
+print	crates/blitz_app/src/reports/時間再構成.rs:26	無効化直後を報告する	print無効化直後
+print	crates/blitz_app/src/reports/時間再構成.rs:32	要約を報告する	print要約
+print	crates/blitz_app/src/reports/時間再構成.rs:37	注入の突き合わせを報告する	print注入の突き合わせ
+print	crates/blitz_app/src/reports/時間再構成.rs:44	見送りを報告する	print見送り
+print	crates/blitz_app/src/reports/空の代表画素.rs:42	代表画素を照合する	print空の代表画素の照合 / print代表画素の照合
+to	crates/blitz_app/src/reports/空中遠近の最遠距離.rs:17	距離の表記	to距離の表記 / to距離文字列
+名詞	crates/blitz_app/src/reports/立方体画像の面境界.rs:16	テクセルの取り出し	テクセル参照 / テクセルの取得
+calc	crates/blitz_app/src/reports/立方体画像の面境界.rs:34	面境界を突き合わせる	calc面境界の観測 / calc面境界の突き合わせ
+to	crates/blitz_app/src/reports/終了時の報告.rs:25	パス別gpu時間を取得する	パス別gpu時間の表 / to_gpu時間の表
+to	crates/blitz_app/src/reports/自動露出.rs:28	探り色の照合	to探り色照合文字列 / 探り色の照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:39	ヒストグラムの照合	toヒストグラム照合文字列 / ヒストグラムの照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:55	補正段の照合	to補正段照合文字列 / 補正段の照合文字列
+to	crates/blitz_app/src/reports/自動露出.rs:82	真偽を文字列にする	to真偽文字列
+try_calc	crates/blitz_app/src/reports/遠方環境.rs:53	try_尺度を作る	try_calc尺度 / try_from空描画
+try_calc	crates/blitz_app/src/reports/遠方環境.rs:58	try_円盤だけ変えた尺度を作る	try_calc円盤変更尺度
+try_to	crates/blitz_app/src/reports/遠方環境の派生表現.rs:72	try_丸めた環境	try_to丸めた環境 / try_to半精度丸め環境
+print	crates/blitz_app/src/reports/遠方環境の消費の照合.rs:46	代表板を照合する	print代表板の照合 / print代表板の照合行
+try_	crates/blitz_app/src/reports/遠方環境の消費の照合.rs:54	try_板1枚を照合する	try_print板1枚の照合 / try_print板の照合行
+to	crates/blitz_app/src/reports/xpbd並列方式の計測/計測の題材def.rs:79	to_u32の数	to_u32
+try_calc	crates/blitz_app/src/reports/xpbd並列方式の計測/cpuの参照計算.rs:20	try_参照計算を回す	try_calc参照計算 / try_参照計算を進める
+to	crates/blitz_app/src/reports/xpbd並列方式の計測/lines.rs:71	方式の報告の語を選ぶ	to_方式の報告の語 / 方式の呼び名
+calc	crates/blitz_app/src/reports/局所可視性/面の性質def.rs:27	面の性質を読む	calc面の性質 / from符号値
+to	crates/blitz_app/src/reports/空の代表画素/srgbの符号化.rs:5	to_srgbの8ビット相当	to_srgb_u8相当 / to_srgb8ビット値
+try_to	crates/blitz_app/src/reports/空の代表画素/画素の視線.rs:49	try_単位化する	try_to単位ベクトル / try_calc正規化
+名詞	crates/blitz_app/src/reports/立方体画像の面境界/テクセルの取り出し.rs:1	テクセルの取り出し	テクセル参照 / テクセルの取得
+find	crates/blitz_app/src/reports/立方体画像の面境界/最近傍のテクセル.rs:12	辺の上で最も近い添字	find辺の上で最も近い添字 / calc辺の上で最も近い添字
+find	crates/blitz_app/src/reports/立方体画像の面境界/辺の対.rs:59	相手側の辺	find相手側の辺 / find共有する辺
+calc	crates/blitz_app/src/reports/遠方環境/キーの判定の行.rs:53	鍵を導く	キーを導出する / calcキー
+find	crates/blitz_app/src/reports/遠方環境の派生表現/方向性の行.rs:28	最詳細段を取る	最詳細段 / find最詳細段
+名詞	crates/blitz_app/src/reports/遠方環境の消費の照合/injection_dispatch.rs:1	injection_dispatch	注入の振り分け / 注入の分岐
+try_to	crates/blitz_app/src/reports/遠方環境の消費の照合/projection.rs:47	try_画素番号へ直す	try_to画素番号
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/projection.rs:60	切り捨てる	calc切り捨て / floor_to_u32
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/期待の色.rs:56	反射させる	calc反射方向
+calc	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:37	段を混ぜる	calc段の補間色 / calc段間の補間色
+to	crates/blitz_app/src/reports/遠方環境の消費の照合/鏡面の参照.rs:60	添字を実数へ直す	to_f64 / 添字to_f64
