@@ -1,0 +1,17 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+0	コメント	添付処理の切片	アタッチメント処理の切片		crates/blitz_engine/src/visibility/band_visibility_mode.rs:8	「添付」だけを替え、数学の語「切片」を残した
+5	コメント	0以下が影を落とす個体を1体も持たない状態、非有限が比較の意味を持たない状態になるためである。	0以下だと影を落とす個体を1体も持たなくなり、非有限だと比較の意味を成さなくなるためである。		crates/blitz_engine/src/visibility/error.rs:2	対案0
+6	識別子	影の視距離不正	影の視距離が正の有限でない	crates/blitz_engine/src/visibility/error.rs:9	crates/blitz_engine/src/visibility/error.rs:9	対案0
+11	コメント	全帯	すべての距離帯		crates/blitz_engine/src/visibility/selector.rs:53	対案0
+17	識別子	群1つのキャスターのカメラ距離分布を数える	群のキャスターのカメラ距離分布を数える	crates/blitz_engine/src/visibility/キャスター距離分布の走査.rs:17	crates/blitz_engine/src/visibility/キャスター距離分布の走査.rs:17	対案0
+26	識別子	群1つの可視個体と段を選ぶ	群の可視個体と段を選ぶ	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:44	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:44	対案0
+28	識別子	外か	上限の外か	crates/blitz_engine/src/visibility/影の視距離def.rs:30	crates/blitz_engine/src/visibility/影の視距離def.rs:30	対案0
+34	識別子	書込位置を書き換えて範囲を積む	書込位置を更新して描画範囲を積む	crates/blitz_engine/src/visibility/詳細段別の並べ替え/tally.rs:60	crates/blitz_engine/src/visibility/詳細段別の並べ替え.rs:64	対案1
+37	識別子	段別ID受け皿	段別IDバッファ	crates/blitz_engine/src/visibility/詳細段別の受け皿.rs:13	crates/blitz_engine/src/visibility/詳細段別の受け皿.rs:13	対案0
+48	コメント	綴らず	直接書かずに		crates/blitz_engine/src/高さ場/field.rs:5	対案0
+53	識別子	calc実数添字の床の格子添字	calc実数添字を切り捨てた格子添字	crates/blitz_engine/src/高さ場/格子の添字.rs:8	crates/blitz_engine/src/高さ場/格子の添字.rs:8	対案1
+54	コメント	実数添字の床を	実数添字を切り捨てた値を		crates/blitz_engine/src/高さ場/格子の添字.rs:7	対案0
+61	識別子	格子点数不足	格子点数が足りない	crates/blitz_engine/src/高さ場/error.rs:20	crates/blitz_engine/src/高さ場/error.rs:20	対案0
+62	識別子	格子点数過大	格子点数が上限を超えている	crates/blitz_engine/src/高さ場/error.rs:22	crates/blitz_engine/src/高さ場/error.rs:22	対案1
+63	識別子	標本数不一致	標本数が諸元と合わない	crates/blitz_engine/src/高さ場/error.rs:24	crates/blitz_engine/src/高さ場/error.rs:24	対案0
+64	識別子	標本数表現不能	標本数をusizeで表せない	crates/blitz_engine/src/高さ場/error.rs:26	crates/blitz_engine/src/高さ場/error.rs:26	対案0

@@ -558,3 +558,37 @@ from	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:39	検証済�
 empty	crates/blitz_engine/src/sky/atmosphere/密度分布層def.rs:46	空	empty / zero
 try_from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:27	try_毎メートルから	try_from毎メートル
 from	crates/blitz_engine/src/sky/atmosphere/消散係数.rs:33	検証済みの毎メートルから	from検証済みの毎メートル
+名詞	crates/blitz_engine/src/visibility/band_visibility_mode.rs:16	距離区分ごとの直方体で絞る	距離区分ごとの直方体による絞り込み / 直方体による絞り込み
+calc	crates/blitz_engine/src/visibility/frustum.rs:42	足す	calc成分ごとの和 / calc和
+calc	crates/blitz_engine/src/visibility/frustum.rs:46	引く	calc成分ごとの差 / calc差
+calc	crates/blitz_engine/src/visibility/plane.rs:25	符号付き距離	calc符号付き距離
+to	crates/blitz_engine/src/visibility/カメラからの距離.rs:12	基点にする	to基点座標 / to成分配列 / to基点の成分
+calc	crates/blitz_engine/src/visibility/カメラからの距離.rs:18	カメラからの距離	calcカメラからの距離
+calc	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87	帯番号	calc帯番号
+名詞	crates/blitz_engine/src/visibility/パス判定def.rs:32	群を棄却した	群を棄却したか / 群が棄却されたか
+from	crates/blitz_engine/src/visibility/パス判定def.rs:36	準備する	from視錐台と領域と基点 / new
+calc	crates/blitz_engine/src/visibility/パス判定def.rs:54	平行移動する	calc平行移動後の座標 / calc平行移動
+calc	crates/blitz_engine/src/visibility/個体境界球def.rs:72	距離	calc距離
+calc	crates/blitz_engine/src/visibility/包囲領域の変換.rs:9	calc写した包囲領域	calc変換後の包囲領域 / calc包囲領域の変換
+calc	crates/blitz_engine/src/visibility/可視判定と詳細段の選択.rs:64	段を決める	段を判定する / calc段 / 段を選択する
+名詞	crates/blitz_engine/src/visibility/群可視材料def.rs:15	個体境界球一覧	個体境界球List / 個体境界球の並び
+to	crates/blitz_engine/src/visibility/詳細段別の並べ替え.rs:84	calc書込位置のusize	to_usize / to書込位置usize
+to	crates/blitz_engine/src/visibility/詳細段別の並べ替え.rs:89	calc添字のid	to個体id / to_id
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def.rs:42	calc写した点	calc光空間の点 / to光空間の点 / calc変換後の点
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def.rs:68	内積	calc内積
+from	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:29	準備する	from方式と領域と基点 / new
+from	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:51	直方体を持たない	from直方体なし / fromマスクのみ
+calc	crates/blitz_engine/src/visibility/距離区分別の判定def.rs:63	個体のマスク	calc個体のマスク
+mut	crates/blitz_engine/src/visibility/詳細段別の並べ替え/tally.rs:90	段の枠を取得する	段の枠mut / 段の集計mut
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def/rebase.rs:28	別の基底で見た区間	calc別の基底で見た区間 / calc基底変換後の区間
+calc	crates/blitz_engine/src/visibility/距離区分別の光空間直方体def/rebase.rs:46	成分の和	calc成分の絶対値の和 / calc成分の和
+名詞	crates/blitz_engine/src/高さ場/field.rs:18	高さ一覧	高さList / 高さの並び
+try_	crates/blitz_engine/src/高さ場/reader.rs:27	try_カタログから読み込む	try_readカタログ / try_fromカタログ
+calc	crates/blitz_engine/src/高さ場/reader.rs:92	世界の中心の水平位置	calc世界の中心の水平位置
+try_to	crates/blitz_engine/src/高さ場/specification.rs:77	try_calc標本数のusize	try_to_usize / try_to標本数usize
+名詞	crates/blitz_engine/src/高さ場/カプセルと地表の接触def.rs:17	地表に触れる(カプセルと地表の接触)	接触あり(カプセルと地表の接触) / 触れた(カプセルと地表の接触)
+名詞	crates/blitz_engine/src/高さ場/線分と地表の当たりdef.rs:13	地表に当たる(線分と地表の当たり)	当たりあり(線分と地表の当たり) / 当たった(線分と地表の当たり)
+to	crates/blitz_engine/src/高さ場/高さ場の升目の四隅の供給元.rs:32	格子点の高さを倍精度で読む	to倍精度の格子点の高さ / calc倍精度の格子点の高さ
+名詞	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:75	升目の値を取り出す	升目の値を確定する / unwrap升目の値
+to	crates/blitz_engine/src/高さ場/高さ場の地表の面の問い合わせ.rs:85	calc単位向きの方向	to単位方向 / to方向
+名詞	crates/blitz_engine/src/高さ場/高さ場の読み込みerrordef.rs:13	ファイル読込失敗	ファイルの読み込みに失敗した / ファイルが読めない
