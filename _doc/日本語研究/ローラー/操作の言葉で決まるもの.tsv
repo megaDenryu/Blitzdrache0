@@ -600,3 +600,17 @@ try_calc	crates/blitz_engine/src/自動露出.rs:70	try_最終補正段を合成
 to	crates/blitz_engine/src/自動露出/正の相対輝度def.rs:26	対数輝度で表す	to対数輝度
 to	crates/blitz_engine/src/自動露出/添字の重み付き総和def.rs:41	実数で表す	tof32 / to実数
 calc	crates/blitz_engine/src/個体詳細段の選択/state.rs:47	段を決める	calc個体詳細段 / 選択する
+zero	crates/blitz_engine/src/時間再構成/動きベクトルdef.rs:44	動いていない	zero / 静止
+try_calc	crates/blitz_engine/src/時間再構成/動きベクトルdef.rs:65	try_前のフレームの位置	try_calc前のフレームの位置
+try_calc	crates/blitz_engine/src/時間再構成/指数移動平均.rs:16	try_指数移動平均で混ぜる	try_calc指数移動平均の混合 / try_calc指数移動平均ブレンド
+try_to	crates/blitz_engine/src/時間再構成/画素を単位とするずらしdef.rs:40	try_正規化装置座標へ写す	try_to正規化装置座標 / try_to画素内ずらし
+try_calc	crates/blitz_engine/src/時間再構成/輝度で重み付けたブレンド.rs:19	try_輝度で重み付けて混ぜる	try_calc輝度重み付けブレンド / try_calc輝度で重み付けた混合色
+try_calc	crates/blitz_engine/src/時間再構成/輝度で重み付けたブレンド.rs:44	try_色を混ぜる	try_calc混合色 / try_calc色ブレンド
+iter	crates/blitz_engine/src/静的物理形状/storage.rs:62	座標の昇順で数え上げる	iter座標の昇順 / iter形状
+名詞	crates/blitz_engine/src/静的物理形状/子形状識別子def.rs:18	番号を返す	番号 / 値
+名詞	crates/blitz_engine/src/静的物理形状/読込済みチャンクの形の版def.rs:26	番号を返す	番号 / 値
+try_	crates/blitz_engine/src/静的物理形状/index/切り詰めた覆い.rs:32	try_calc線分を当たりの時刻まで切り詰めた覆いの完全性	try_線分を当たりの時刻まで切り詰めた覆いの完全性を判定する
+try_	crates/blitz_engine/src/静的物理形状/index/切り詰めた覆い.rs:41	try_calc掃引を接触の割合まで切り詰めた覆いの完全性	try_掃引を接触の割合まで切り詰めた覆いの完全性を判定する
+名詞	crates/blitz_engine/src/静的物理形状/index/覆いが跨ぐチャンク座標の矩形def.rs:45	読込済みチャンクで埋まるかを判定する	読込済みチャンクによる充足を判定する / 完全性を判定する
+名詞	crates/blitz_engine/src/世界の形への問い合わせ/composition.rs:11	地形と建物のどちらが先か	先行当たりKind / 先行接触Kind / 先着当たりKind
+名詞	crates/blitz_engine/src/世界の形への問い合わせ/切り詰めた当たりの確認.rs:25	切り詰めて問い直す必要があるか	切り詰め再判定Kind / 切り詰め問い直し要否Kind / 切り詰め方針Kind
