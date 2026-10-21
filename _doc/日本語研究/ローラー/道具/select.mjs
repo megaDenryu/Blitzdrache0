@@ -6,7 +6,7 @@ const [, , jp, out, ...specs] = process.argv;
 const j = JSON.parse(fs.readFileSync(jp, 'utf8'));
 const list = j['指摘'];
 const rows = ['番号\t種類\t旧\t新\t宣言の場所\t指摘の場所\t選んだ根拠'];
-const t = s => String(s || '').replace(/[\t\r\n]/g, ' ');
+const t = s => String(s ?? '').replace(/[\t\r\n]/g, ' ');
 for (const s of specs) {
   let m, i, nu, why;
   if ((m = s.match(/^(\d+)=(.*)$/s))) { i = +m[1]; nu = m[2]; why = '大佐が名を付けた'; }

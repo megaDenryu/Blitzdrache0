@@ -1,11 +1,8 @@
 番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
-0	識別子	最小の剛体の識別子	最小の識別子	crates/blitz_sim/src/contact/island/contact_island.rs:13	crates/blitz_sim/src/contact/island/contact_island.rs:13	対案0
-1	識別子	ペア一覧	剛体対一覧	crates/blitz_sim/src/contact/island/island_builder.rs:20	crates/blitz_sim/src/contact/island/island_builder.rs:20	対案0
 4	識別子	切り出し	切り出した拘束	crates/blitz_sim/src/contact/island/island_reorder.rs:37	crates/blitz_sim/src/contact/island/island_reorder.rs:37	対案1
 6	コメント	離れた塔が別の島になることは `テストツール/法則/接触島の分け方.rs` が確かめる。	離れた塔が別の島になることは、`テストツール/法則/接触島の分け方.rs` で確かめる。		crates/blitz_sim/src/contact/island/island_tests.rs:2	対案0
 10	コメント	3つ並べた箱の端へ衝撃を加えた細分の末に反対の端まで起きていること、および3つが同じ理由を記録していることを固定する。	3つ並べた箱の端へ衝撃を加えた細分の末に反対の端まで起きていること、および3つが同じ理由を保持していることを固定する。		crates/blitz_sim/src/contact/pipeline/island_wake_tests.rs:4	対案0
 11	識別子	置いた配置	配置	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:28	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:28	対案0
-12	識別子	置いた	配置	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:40	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:40	対案0
 13	識別子	静的箱	静的な直方体	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:80	crates/blitz_sim/src/contact/pipeline/pipeline_contact_batch.rs:80	対案0
 14	コメント	同一入力の2回実行によるビット一致は`テストツール/決定性/箱の塔の二回の実行の一致.rs`が固定する。	同一入力の2回実行によるビット一致は、`テストツール/決定性/箱の塔の二回の実行の一致.rs` で固定する。		crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:2	対案0
 15	識別子	箱id一覧	箱の識別子一覧	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:11	crates/blitz_sim/src/contact/pipeline/tower_invariance_tests.rs:11	対案1
@@ -15,8 +12,8 @@
 23	コメント	台帳からの剛体の引き	台帳からの剛体の検索		crates/blitz_sim/src/contact/pipeline/剛体どうしの位置反復/参加者の検索.rs:1	対案0
 24	識別子	予測a	第1の予測	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:20	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:20	対案0
 25	識別子	予測b	第2の予測	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:21	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:21	対案0
-26	識別子	台帳a	第1の台帳剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	対案0
-27	識別子	台帳b	第2の台帳剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	対案0
+26	識別子	台帳a	台帳の第1の剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	大佐が名を付けた(膠着を避けた)
+27	識別子	台帳b	台帳の第2の剛体	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:25	大佐が名を付けた(膠着を避けた)
 28	識別子	補正a	第1の参加者の補正	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	対案0
 29	識別子	補正b	第2の参加者の補正	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:29	対案0
 30	識別子	補正の合計a	第1の参加者の補正の合計	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:57	crates/blitz_sim/src/contact/pipeline/剛体どうしの行.rs:57	対案0
