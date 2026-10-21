@@ -14,7 +14,7 @@ use crate::cli::アニメーションのブレンド係数;
 // UIの語彙であるため露出倍率の型(`blitz_appearance`)に置かず、スライダーを置くここが持つ。
 const 露出のスライダーの範囲: RangeInclusive<f32> = 0.25..=4.0;
 
-pub(super) fn 内容を描く(ctx: &egui::Context, 統計: &開発UI統計, 設定: &mut 表示設定) {
+pub(super) fn render開発パネル(ctx: &egui::Context, 統計: &開発UI統計, 設定: &mut 表示設定) {
     egui::Window::new("Blitzdrache0 dev").resizable(false).show(ctx, |ui| {
         // フレーム間隔はFIFO提示のvsync待ちを含むため、60Hz環境では約16.7msが基準になるが、OS合成や提示期限超過で倍周期になり得る。
         // GPUの実仕事量はパス別GPU時間の合計で読む(判断50・67: 両者を分離して診断する)。

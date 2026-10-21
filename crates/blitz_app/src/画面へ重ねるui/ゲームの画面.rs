@@ -25,20 +25,20 @@ const 文字の色: egui::Color32 = egui::Color32::from_rgb(245, 245, 240);
 const 敷く板の色: egui::Color32 = egui::Color32::from_black_alpha(170);
 const 板の内側の余白: f32 = 28.0;
 
-pub(super) fn 内容を描く(ctx: &egui::Context, 表示内容: ゲーム画面の表示内容) {
+pub(super) fn renderゲームの画面(ctx: &egui::Context, 表示内容: ゲーム画面の表示内容) {
     match 表示内容.進行段階 {
-        ゲームの進行段階::タイトル表示中 => タイトルを描く(ctx),
-        ゲームの進行段階::場所巡り中 => 進行を描く(ctx, 表示内容),
+        ゲームの進行段階::タイトル表示中 => renderタイトル(ctx),
+        ゲームの進行段階::場所巡り中 => render場所巡りの進行(ctx, 表示内容),
         ゲームの進行段階::終了確認中 { .. } => {
-            進行を描く(ctx, 表示内容);
-            終了確認を描く(ctx);
+            render場所巡りの進行(ctx, 表示内容);
+            render終了確認(ctx);
         }
         // 終了が決まったフレームはイベントループを閉じる途中であり、次の絵を出さない。
         ゲームの進行段階::終了決定済み => {}
     }
 }
 
-fn タイトルを描く(ctx: &egui::Context) {
+fn renderタイトル(ctx: &egui::Context) {
     画面の中央へ重ねる(ctx, "キツネの場所巡りのタイトル", |ui| {
         ui.label(見出しの文字("キツネの場所巡り"));
         ui.add_space(16.0);
@@ -49,7 +49,7 @@ fn タイトルを描く(ctx: &egui::Context) {
     });
 }
 
-fn 終了確認を描く(ctx: &egui::Context) {
+fn render終了確認(ctx: &egui::Context) {
     画面の中央へ重ねる(ctx, "キツネの場所巡りの終了確認", |ui| {
         ui.label(見出しの文字("終了しますか"));
         ui.add_space(16.0);
@@ -60,7 +60,7 @@ fn 終了確認を描く(ctx: &egui::Context) {
 
 /// 到達済みの目的地の数を画面の左上へ出す。進行が絵から読み取れないと、巡ったかどうかを確かめるのに
 /// 終了時の報告を待つことになる。
-fn 進行を描く(ctx: &egui::Context, 表示内容: ゲーム画面の表示内容) {
+fn render場所巡りの進行(ctx: &egui::Context, 表示内容: ゲーム画面の表示内容) {
     egui::Area::new(egui::Id::new("キツネの場所巡りの進行")).anchor(egui::Align2::LEFT_TOP, egui::vec2(24.0, 24.0)).show(ctx, |ui| {
         敷く板を作る().show(ui, |ui| {
             ui.label(
