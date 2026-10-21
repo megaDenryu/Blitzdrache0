@@ -1047,3 +1047,20 @@ try_	crates/blitz_render/src/vulkan/readback/buffer.rs:26	収まるなら寸法�
 to	crates/blitz_render/src/vulkan/重ね描き.rs:108	to頂点の数のu32	to_u32の頂点数 / to頂点数u32
 名詞	crates/blitz_render/src/vulkan/headless.rs:59	資源の確保係を貸す	資源の確保係
 try_	crates/blitz_render/src/vulkan/headless/validation.rs:54	try_層と拡張の有無を調べる	try_検証層の状況を判定する / try_層と拡張の有効性を判定する
+名詞	crates/blitz_render/src/vulkan/空の処理位置の資源.rs:1	空パイプラインと、ベイク済み画像を参照する標本ディスクリプタと空中遠近合成の一式。	空パイプラインと、ベイク済み画像を参照する標本ディスクリプタと空中遠近合成の資源。
+try_	crates/blitz_render/src/vulkan/物理デバイスの選定.rs:21	try_物理デバイスとキューファミリを選定する	try_find物理デバイスとキューファミリ
+try_	crates/blitz_render/src/vulkan/物理デバイスの選定/choose.rs:13	try_選ぶ	try_find適合候補添字 / try_find候補添字
+to	crates/blitz_render/src/vulkan/物理デバイスの選定/choose.rs:31	索引の不足を報告する	to索引不足Error / calc索引不足Error
+on	crates/blitz_render/src/vulkan/実表示計測.rs:76	スワップチェーンを作り直した	onスワップチェーン再作成 / onスワップチェーン再構築
+try_	crates/blitz_render/src/vulkan/可視id列バッファ/write.rs:12	try_書き込む	try_write可視id列
+try_from	crates/blitz_render/src/vulkan/全画面パスのパイプライン.rs:77	try_生成結果から取り出す	try_from生成結果
+名詞	crates/blitz_render/src/vulkan/シャドウマップ.rs:33	距離区分別のビュー一覧	距離区分別のビューList / 距離区分別のビューの並び
+try_	crates/blitz_render/src/vulkan/swapchain/select.rs:9	try_形式を選ぶ	try_find形式
+try_	crates/blitz_render/src/vulkan/swapchain/select.rs:32	try_提示モードを選ぶ	try_提示モードを判定する
+into	crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def.rs:22	gpu境界用u32	into_u32 / as_u32
+to	crates/blitz_render/src/vulkan/合成深度の注入.rs:54	バイト列へ写す	toバイト列 / バイト列へ変換する
+to	crates/blitz_render/src/vulkan/material_record/bytes.rs:27	層ごとのタイル倍率をvec4へ写す	toタイル倍率vec4 / 層ごとのタイル倍率をvec4へ変換する
+try_	crates/blitz_render/src/vulkan/シェーダー構造体の並び.rs:26	読み取る	try_parseシェーダー構造体 / try_parse構造体宣言
+名詞	crates/blitz_render/src/vulkan/material_record.rs:1	material_record	材質レコード / 材質レコードバッファ
+名詞	crates/blitz_render/src/vulkan/geometry.rs:1	geometry	ジオメトリ / ジオメトリバッファ
+名詞	crates/blitz_render/src/vulkan/depth.rs:1	depth	深度 / 深度バッファ
