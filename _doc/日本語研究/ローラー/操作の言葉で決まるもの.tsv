@@ -377,3 +377,15 @@ from	crates/blitz_collision/src/shape/大域の箱の覆い.rs:42	局所の箱�
 to	crates/blitz_collision/src/shape/局所座標の軸平行の直方体def.rs:91	形の局所座標の位置の成分を軸の順に並べる	to軸ごとの成分 / to3成分
 zero	crates/blitz_collision/src/shape/形の局所座標の変位def.rs:37	零	zero
 to	crates/blitz_collision/src/shape/形を掃引するカプセルdef.rs:54	calc動きを取り去ったカプセル	カプセル / toカプセル / 静止カプセル
+名詞	crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs:30	線分と平面の関わりを判ずる	線分と平面の位置関係を判定する / 線分と平面の交差関係を判定する
+from	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/slab.rs:25	隔たりと速度から求める	from隔たりと速度と半分の長さ / from始点の隔たりと速度と半分の長さ
+from	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/線分が直方体の中に居る時刻の区間def.rs:25	軸ごとの区間を交差させて求める	from軸ごとの区間の交差 / try_from軸ごとの区間
+from	crates/blitz_collision/src/triangle/平面の中を走る線分.rs:55	線分の両端から求める	from線分の両端
+calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/sweep_dispatch.rs:16	候補の方程式を組む	calc候補の方程式
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体のカプセルの掃引の問い合わせdef.rs:74	try_接触を組む	try_calc接触 / try_calc接触情報
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/直方体の線分の問い合わせdef.rs:68	try_当たりを組む	try_calc当たり / try_calc当たり結果
+from	crates/blitz_collision/src/triangle/線分の枠へ写した三角形def.rs:31	枠で写して組む	from枠と三角形
+from	crates/blitz_collision/src/triangle/線分の枠へ写した頂点def.rs:18	三つの座標から組む	from三つの座標 / from横と縦と媒介変数の座標
+try_to	crates/blitz_collision/src/triangle/三角形のカプセルの掃引の問い合わせdef.rs:82	try_面の単位法線を狭める	try_to単精度の面の単位法線 / try_calc単精度の面の単位法線
+try_calc	crates/blitz_collision/src/任意姿勢の直方体への詳細判定/掃引の幾何.rs:31	try_時刻の軸の端の位置	try_calc時刻における軸の端の位置 / try_calc時刻の軸の端の位置
+to	crates/blitz_collision/src/triangle/線分に合わせた剪断の座標枠def.rs:51	頂点を写す	to枠へ写した頂点 / calc写した頂点
