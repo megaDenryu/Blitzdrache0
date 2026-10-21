@@ -65,7 +65,7 @@ impl<ファイル: 編集できるファイル> 操作の履歴<ファイル> {
         戻れなくなった位置
     }
 
-    pub(crate) fn 取り消す項目を取り出す(&mut self) -> Option<適用済みの項目<ファイル>> {
+    pub(crate) fn take取り消す項目(&mut self) -> Option<適用済みの項目<ファイル>> {
         self.適用済み.pop_back()
     }
 
@@ -73,7 +73,7 @@ impl<ファイル: 編集できるファイル> 操作の履歴<ファイル> {
         self.取り消し済み.push(項目);
     }
 
-    pub(crate) fn やり直す項目を取り出す(&mut self) -> Option<取り消した項目<ファイル>> {
+    pub(crate) fn takeやり直す項目(&mut self) -> Option<取り消した項目<ファイル>> {
         self.取り消し済み.pop()
     }
 
