@@ -219,3 +219,61 @@ try_	crates/blitz_sim/src/gpuレイアウト/rigid.rs:28	try_剛体運動状態�
 名詞	crates/blitz_sim/src/gpuレイアウト/rigid/error.rs:8	剛体レイアウトの読み取りError	剛体のレイアウトのparseError / 剛体のバイト列のparseError
 from	crates/blitz_sim/src/gpuレイアウト/rigid/実行状態のバイト列.rs:35	運動種別から	from運動種別
 名詞	crates/blitz_sim/src/gpuレイアウト/xpbd.rs:49	toラグランジュ乗数の初期バイト列	ラグランジュ乗数の初期値のバイト列
+try_	crates/blitz_sim/src/剛体の状態と作用/body.rs:64	try_蓄積器を借りる	try_蓄積器mut
+empty	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:21	空	empty
+try_	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:41	try_書き換える	try_剛体mut
+mut	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:59	剛体一覧を可変で参照する	剛体一覧mut
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:52	世界位置を重心局所へ写す	to重心局所変位 / to重心局所座標
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:57	二段の世界位置を重心局所へ写す	to二段の世界位置からの重心局所変位 / to重心局所変位_二段
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:68	並進で動かす	apply並進
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:77	微小回転で回す	apply微小回転
+empty	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:37	空	empty
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:41	set動的	予約する動的 / 積む動的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:45	set運動学的	予約する運動学的 / 積む運動学的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:49	set静的	予約する静的 / 積む静的
+try_	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:58	try_反映する	try_apply / try_apply予約
+empty	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:19	空	empty
+into	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:57	取り出す	into_刻みの入力と衝撃 / into_入力と衝撃
+zero	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:22	無し	zero / empty
+apply	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:49	運動状態へ適用する	apply運動状態 / apply
+to	crates/blitz_sim/src/剛体の状態と作用/剛体の識別子def.rs:19	配列添字	to配列添字 / as配列添字
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:14	try_一様な箱	try_from一様な箱
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:27	try_一様な球	try_from一様な球
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:33	try_一様なカプセル	try_from一様なカプセル
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:25	動的で始める	from動的 / 動的
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:34	運動学的で始める	from運動学的 / 運動学的
+try_calc	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度.rs:26	try_次の配置へ移る速度	try_calc次の配置への速度 / try_calc運動学的速度
+zero	crates/blitz_sim/src/剛体の状態と作用/静穏が続いた細分の本数def.rs:12	零	zero
+try_calc	crates/blitz_sim/src/contact.rs:115	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+try_	crates/blitz_sim/src/contact.rs:127	try_剛体どうしの候補対を絞り込む	try_find剛体どうしの候補対 / try_絞り込む剛体どうしの候補対
+名詞	crates/blitz_sim/src/拘束グラフ.rs:61	目標拘束の有効	目標拘束の有効Kind / 目標拘束の有効状態 / 目標拘束の有効無効Kind
+名詞	crates/blitz_sim/src/lib.rs:45	剛体の拘束の一覧	剛体の拘束List
+try_	crates/blitz_sim/src/剛体の状態と作用/body.rs:64	try_蓄積器を借りる	try_蓄積器mut
+empty	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:21	空	empty
+try_	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:41	try_書き換える	try_剛体mut
+mut	crates/blitz_sim/src/剛体の状態と作用/ledger.rs:59	剛体一覧を可変で参照する	剛体一覧mut
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:52	世界位置を重心局所へ写す	to重心局所変位 / to重心局所座標
+to	crates/blitz_sim/src/剛体の状態と作用/placement.rs:57	二段の世界位置を重心局所へ写す	to二段の世界位置からの重心局所変位 / to重心局所変位_二段
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:68	並進で動かす	apply並進
+apply	crates/blitz_sim/src/剛体の状態と作用/placement.rs:77	微小回転で回す	apply微小回転
+empty	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:37	空	empty
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:41	set動的	予約する動的 / 積む動的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:45	set運動学的	予約する運動学的 / 積む運動学的
+名詞	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:49	set静的	予約する静的 / 積む静的
+try_	crates/blitz_sim/src/剛体の状態と作用/transition_reservation.rs:58	try_反映する	try_apply / try_apply予約
+empty	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:19	空	empty
+into	crates/blitz_sim/src/剛体の状態と作用/作用の蓄積器.rs:57	取り出す	into_刻みの入力と衝撃 / into_入力と衝撃
+zero	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:22	無し	zero / empty
+apply	crates/blitz_sim/src/剛体の状態と作用/刻みの入力.rs:49	運動状態へ適用する	apply運動状態 / apply
+to	crates/blitz_sim/src/剛体の状態と作用/剛体の識別子def.rs:19	配列添字	to配列添字 / as配列添字
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:14	try_一様な箱	try_from一様な箱
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:27	try_一様な球	try_from一様な球
+try_from	crates/blitz_sim/src/剛体の状態と作用/形の質量特性.rs:33	try_一様なカプセル	try_from一様なカプセル
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:25	動的で始める	from動的 / 動的
+from	crates/blitz_sim/src/剛体の状態と作用/運動kinddef.rs:34	運動学的で始める	from運動学的 / 運動学的
+try_calc	crates/blitz_sim/src/剛体の状態と作用/運動学的な速度.rs:26	try_次の配置へ移る速度	try_calc次の配置への速度 / try_calc運動学的速度
+zero	crates/blitz_sim/src/剛体の状態と作用/静穏が続いた細分の本数def.rs:12	零	zero
+try_calc	crates/blitz_sim/src/contact.rs:115	try_休止と判定する連続静穏の細分の本数	try_calc休止と判定する連続静穏の細分の本数
+try_	crates/blitz_sim/src/contact.rs:127	try_剛体どうしの候補対を絞り込む	try_find剛体どうしの候補対 / try_絞り込む剛体どうしの候補対
+名詞	crates/blitz_sim/src/拘束グラフ.rs:61	目標拘束の有効	目標拘束の有効Kind / 目標拘束の有効状態 / 目標拘束の有効無効Kind
+名詞	crates/blitz_sim/src/lib.rs:45	剛体の拘束の一覧	剛体の拘束List
