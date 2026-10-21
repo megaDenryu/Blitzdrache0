@@ -277,3 +277,26 @@ try_calc	crates/blitz_sim/src/contact.rs:115	try_休止と判定する連続静�
 try_	crates/blitz_sim/src/contact.rs:127	try_剛体どうしの候補対を絞り込む	try_find剛体どうしの候補対 / try_絞り込む剛体どうしの候補対
 名詞	crates/blitz_sim/src/拘束グラフ.rs:61	目標拘束の有効	目標拘束の有効Kind / 目標拘束の有効状態 / 目標拘束の有効無効Kind
 名詞	crates/blitz_sim/src/lib.rs:45	剛体の拘束の一覧	剛体の拘束List
+zero	crates/blitz_sim/src/xpbd/静止長def.rs:26	零	zero
+zero	crates/blitz_sim/src/xpbd/静止角def.rs:26	零	zero
+zero	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs:19	零	zero
+zero	crates/blitz_sim/src/xpbd/曲げのラグランジュ乗数def.rs:17	零	zero
+try_calc	crates/blitz_sim/src/xpbd/compliance.rs:33	try_刻み依存量	try_calc刻み依存量
+try_calc	crates/blitz_sim/src/xpbd/bending_compliance.rs:35	try_刻み依存量	try_calc刻み依存量
+to	crates/blitz_sim/src/xpbd/ラグランジュ乗数def.rs:58	キログラムメートル	toキログラムメートル
+calc	crates/blitz_sim/src/xpbd/曲げの正典の射影.rs:39	拘束違反	calc拘束違反
+with	crates/blitz_sim/src/cloth/material.rs:40	曲げを差し替える	with曲げのコンプライアンス
+try_to	crates/blitz_sim/src/cloth/拘束グラフへの写像.rs:11	try_拘束グラフへ写す	try_to拘束グラフ
+try_to	crates/blitz_sim/src/cloth/曲げ拘束への写像.rs:12	try_曲げ拘束のバッチへ写す	try_to曲げ拘束のバッチ
+into	crates/blitz_sim/src/cloth/添字の変換.rs:5	usizeへ	into_usize / to_usize
+into	crates/blitz_sim/src/cloth/添字の変換.rs:12	u32へ	into_u32 / to_u32
+calc	crates/blitz_sim/src/cloth/reference.rs:98	曲げの違反の統計	calc曲げの違反の統計 / calc曲げ拘束の違反統計
+calc	crates/blitz_sim/src/cloth/reference.rs:103	拘束違反の二乗平均平方根	calc拘束違反の二乗平均平方根
+calc	crates/blitz_sim/src/cloth/reference.rs:108	拘束違反の平均	calc拘束違反の平均
+zero	crates/blitz_sim/src/xpbd/compliance.rs:27	硬い	硬い拘束
+zero	crates/blitz_sim/src/xpbd/bending_compliance.rs:29	硬い	硬い曲げ
+zero	crates/blitz_sim/src/xpbd/目標拘束の引数def.rs:23	硬い	硬い接続
+zero	crates/blitz_sim/src/cloth/material.rs:25	硬い	硬い物性
+set	crates/blitz_sim/src/cloth/reference/bending.rs:39	set乗数を零	乗数を零化する
+set	crates/blitz_sim/src/cloth/reference/target.rs:33	set乗数を零	乗数を零化する
+apply	crates/blitz_sim/src/cloth/reference/step.rs:62	床で止める	床の押し出しを当てる
