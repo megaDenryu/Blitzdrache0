@@ -623,3 +623,19 @@ check	crates/blitz_engine/src/地表層テクスチャ集/地表層テクスチ�
 名詞	crates/blitz_engine/src/プリミティブ描画項目/build.rs:39	番号を返す	番号
 名詞	crates/blitz_engine/src/プリミティブ描画項目/error.rs:4	プリミティブ描画項目の組み立てError	プリミティブ描画項目の生成Error / プリミティブ描画項目の構築Error
 calc	crates/blitz_engine/src/animation/evaluate.rs:37	時刻をループさせる	calc周期内の時刻 / calcループ時刻 / calc折り返し時刻
+calc	crates/blitz_engine/src/地形詳細段の選択/distance.rs:8	チャンクとの最短距離	calcチャンクとの最短距離
+calc	crates/blitz_engine/src/地形詳細段の選択/distance.rs:16	軸の距離	calc軸の距離
+to	crates/blitz_engine/src/地形詳細段の選択/地形詳細段の選択設定.rs:33	calc地形lod選択の生成error	to地形詳細段選択の生成Error / from詳細段の閾値帯の生成Error
+try_	crates/blitz_engine/src/time/世界時刻def.rs:30	try_進めた時刻	try_step / try_calc進めた世界時刻 / try_時刻を進める
+try_to	crates/blitz_engine/src/time/世界時刻def.rs:41	try_一日内時刻へ	try_to一日内時刻
+名詞	crates/blitz_engine/src/明るさの圧縮/画素の圧縮.rs:29	覆われていない画素の埋め方	覆われていない画素の埋め方Kind / 背景合成Kind
+to	crates/blitz_engine/src/個体詳細段の選択/settings.rs:28	calc個体詳細段選択設定の生成error	to個体詳細段選択設定の生成Error / from詳細段の閾値帯の生成Error
+calc	crates/blitz_engine/src/個体詳細段の選択/state.rs:47	段を決める	calc個体詳細段 / update個体詳細段
+calc	crates/blitz_engine/src/詳細段の閾値/band.rs:31	境界距離	calc境界距離
+calc	crates/blitz_engine/src/詳細段の閾値/band.rs:37	初回の段番号	calc初回の段番号
+名詞	crates/blitz_engine/src/世界への問い合わせ/completeness.rs:25	問い合わせ完全性	問い合わせ完全性Kind
+名詞	crates/blitz_engine/src/局所可視性/拡散間接方式def.rs:8	拡散間接方式	拡散間接方式Kind
+名詞	crates/blitz_engine/src/lighting.rs:62	定数の検証結果から値を取り出す	unwrap定数の検証結果 / 定数の検証結果の値
+名詞	crates/blitz_engine/src/lighting.rs:66	クラスタ多光源の検証結果から値を取り出す	unwrapクラスタ多光源の検証結果 / クラスタ多光源の検証結果の値
+to	crates/blitz_engine/src/chunk/チャンク座標def.rs:22	番号を返す	to番号 / into番号
+from	crates/blitz_engine/src/chunk/チャンク座標def.rs:29	番号から復元する	from番号

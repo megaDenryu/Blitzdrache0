@@ -1,0 +1,7 @@
+番号	種類	旧	新	宣言の場所	指摘の場所	選んだ根拠
+7	識別子	選択する	詳細段を選択する	crates/blitz_engine/src/地形詳細段の選択/selector.rs:34	crates/blitz_engine/src/地形詳細段の選択/selector.rs:34	対案0
+11	コメント	#[error("一日内時刻をf32精度へ狭められなかった: {0}")]	#[error("一日内時刻をf32へ変換できなかった: {0}")]		crates/blitz_engine/src/time/時刻の計算errordef.rs:18	対案1
+12	識別子	一日内時刻を狭められない	一日内時刻をf32へ変換できない	crates/blitz_engine/src/time/時刻の計算errordef.rs:19	crates/blitz_engine/src/time/時刻の計算errordef.rs:19	対案0
+19	識別子	個体別詳細段状態	個体詳細段状態	crates/blitz_engine/src/個体詳細段の選択/state.rs:15	crates/blitz_engine/src/個体詳細段の選択.rs:19	対案0
+32	識別子	既定の影正射影範囲	既定の影正射影範囲を作る	crates/blitz_engine/src/lighting.rs:54	crates/blitz_engine/src/lighting.rs:54	対案0
+36	コメント	//! 天空状態をレンダラーのライティング入力へ写す工程。	//! 天空状態をレンダラーのライティング入力へ変換する工程。		crates/blitz_engine/src/lighting/天空状態からの写し.rs:1	対案0
