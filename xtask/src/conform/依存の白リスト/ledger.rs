@@ -65,6 +65,7 @@
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
+//! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
@@ -178,7 +179,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 28] = [
             "blitz_design",
             "blitz_display",
             "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_gateway", // Web ゲートウェイを画面なしの起動で起動し、要求の届け先を実装して配線する
             "blitz_editor_view",
+            "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作り、確認用の道具を道具の通信の変換として登録する
             "blitz_engine",
             "blitz_math",
             "blitz_render",
@@ -187,6 +190,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 28] = [
             "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
             "serde_json",  // 利用者ごとの設定のファイルの形
             "thiserror",
+            "tokio", // 変更の通知の broadcast と、返事の oneshot の送信側を、実行時を持たずに使う(機能 sync だけ)
             "winit",
         ],
     ),

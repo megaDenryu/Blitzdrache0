@@ -1,4 +1,4 @@
-//! エディターのウィンドウ: 待機型のイベントループの中で、エディターを開いてから閉じるまでの状態を持ち、イベントループの出来事をエディターへ配る型。
+//! エディターのウィンドウ: 待機型のイベントループの中で、エディターを開いてから閉じるまでの状態を持ち、イベントループの出来事をエディターへ配る型。出来事はイベントループの受け手(最上位の型)が、ウィンドウのある起動のときだけここへ配る。
 //!
 //! 開くのはイベントループが最初に再開を知らせたときであり、閉じるのは利用者がウィンドウを閉じたとき、決まった回数を描く起動が描き終えたとき、開けなかったとき、描画か筆の適用の後の地面の映し直しが失敗したときである。
 //! 閉じたときにエディターを手放すのは、レンダラーをイベントループが生きているうちに破棄するためである。
@@ -10,7 +10,6 @@
 use std::time::Instant;
 
 use blitz_render::検証カウンタ;
-use winit::application::ApplicationHandler;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
@@ -54,10 +53,9 @@ impl エディターのウィンドウ {
         イベントループ.exit();
         Some(次の状態)
     }
-}
 
-impl ApplicationHandler for エディターのウィンドウ {
-    fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
+    /// イベントループが再開を知らせたときに呼ぶ。開く前なら、エディターを開く。
+    pub(crate) fn on再開(&mut self, イベントループ: &ActiveEventLoop) {
         let Self::開く前(指定) = self else {
             return;
         };
@@ -71,7 +69,7 @@ impl ApplicationHandler for エディターのウィンドウ {
     }
 
     // ウィンドウの出来事は winit の列挙であり、版を上げると選択肢が増えうるため、描画と閉じる要求のほかはエディターへまとめて配る。
-    fn window_event(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
+    pub(crate) fn onウィンドウの出来事(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
         let Self::開いている(エディター) = self else {
             return;
         };
@@ -101,7 +99,8 @@ impl ApplicationHandler for エディターのウィンドウ {
         }
     }
 
-    fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {
+    /// イベントループが眠る前に呼ぶ。メニューからの終了とメインでないウインドウの要求を片付け、次の描画を予約する。
+    pub(crate) fn on待機に入る前(&mut self, イベントループ: &ActiveEventLoop) {
         if let Self::開いている(エディター) = self {
             if エディター.メニューからの終了が決まったか() {
                 エディター.利用者ごとの設定を保存する();
