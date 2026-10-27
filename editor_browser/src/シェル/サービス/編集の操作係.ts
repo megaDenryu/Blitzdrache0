@@ -28,7 +28,7 @@ export class 編集の操作係 {
     async 保存する(): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
-        await タブ.送信中.全部が終わるまで待つ()
+        if (!(await this.待った後も選んでいるか(タブ))) return
         const 結果 = await this.通信.保存する(タブ.基準())
         if (結果.種類 !== '成功') {
             await this.失敗の扱い.扱う(タブ, `「${タブ.名前()}」の保存`, 結果)
@@ -46,7 +46,7 @@ export class 編集の操作係 {
     ): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
-        await タブ.送信中.全部が終わるまで待つ()
+        if (!(await this.待った後も選んでいるか(タブ))) return
         const 結果 = await 呼ぶ(タブ.基準())
         if (結果.種類 !== '成功') {
             await this.失敗の扱い.扱う(タブ, 操作, 結果)
@@ -58,6 +58,14 @@ export class 編集の操作係 {
             return
         }
         await this.同期係.取得し直す(タブ)
+    }
+
+    // 送っている途中の送信が終わるのを待つ。待つ間に別のタブを選んだら送らない(戻ったときに、押したときに見ていなかった変更へ効くため)。
+    private async 待った後も選んでいるか(タブ: 文書タブ): Promise<boolean> {
+        await タブ.送信中.全部が終わるまで待つ()
+        if (this.モデル.タブ.選んでいるタブ() === タブ) return true
+        this.モデル.知らせる(`「${タブ.名前()}」への操作は、待つ間に別のタブを選んだため送らなかった`)
+        return false
     }
 
     private 送れるタブ(): 文書タブ | null {
