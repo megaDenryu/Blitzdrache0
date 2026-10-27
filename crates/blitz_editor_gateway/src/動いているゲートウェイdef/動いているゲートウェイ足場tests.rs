@@ -40,7 +40,7 @@ fn 接続した直後に起動の印を1回送る() {
     let 印 = 起動の印::from今の時刻と乱数の種();
     let ゲートウェイ = 起動する(ポートの方式::ランダム, 印.clone()).unwrap();
     let 接続先 = ゲートウェイ.配信のurl().外部の道具へ渡すソケットアドレス();
-    let 応答 = 手書きの要求::new(要求の種類::WebSocketの接続, "/api/%E5%A4%89%E6%9B%B4%E3%81%AE%E9%80%9A%E7%9F%A5").送る(接続先);
+    let 応答 = 手書きの要求::new(要求の種類::WebSocketの接続, "/api/%E5%A4%89%E6%9B%B4%E3%81%AE%E9%80%9A%E7%9F%A5").withホスト(Some(接続先.to_string())).送る(接続先);
     assert_eq!(応答.状態の番号(), 101);
     let 期待する文 = serde_json::to_string(&変更の通知::接続した { 起動の印: 印 }).unwrap();
     assert_eq!(応答.into最初の枠の文(), 期待する文);
