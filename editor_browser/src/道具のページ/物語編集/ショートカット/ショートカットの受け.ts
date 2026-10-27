@@ -1,0 +1,59 @@
+import { DocumentBodyC } from 'sengen-ui'
+import { 押されたキーから組み合わせを読む } from '../キー入力/押されたキーから組み合わせを読む.ts'
+import { 変換中のキーか } from '../キー入力/変換中のキーか.ts'
+import { 既定のキー割り当て } from '../キー割り当て/既定のキー割り当て.ts'
+import { 割り当てられた操作を探す } from '../キー割り当て/キーを割り当てる.ts'
+import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
+import { ショートカットを実行する } from './ショートカットを実行する.ts'
+
+// ショートカットの受けの設定とは、ショートカットの受けを置く配置によって決まる、2つの違いのことである。
+// 重ねて出す区画を持つ配置(広い画面)は、区画が開いている間、Escape で閉じるだけにする。先に受けるは、キー割り当ての区画が待受の間にキーを読むために使う。
+export interface ショートカットの受けの設定 {
+    readonly 重ねて出す区画を持つか: boolean
+    readonly 先に受ける?: (キー: KeyboardEvent) => boolean
+}
+
+// ショートカットの受けとは、キーボードのキーを文書の body で受け、キー割り当て表に合う操作を実行する係のことである。
+// キーはフォーカスの位置に依存しないように body で受ける。画面の部品で受けると、何もフォーカスしていないときにキーが届かない。
+// 配置を作るときに作り、片付けるときに片付ける(body のキーの聞き取りを外す)。日本語入力の変換中のキーは受けない。
+export class ショートカットの受け {
+    private readonly 本体 = new DocumentBodyC()
+    private readonly 聞き取り = (キー: KeyboardEvent): void => this.キーを受ける(キー)
+
+    constructor(
+        private readonly 状態: 物語編集のページの状態,
+        private readonly 設定: ショートカットの受けの設定,
+    ) {
+        this.本体.addTypedEventListener('keydown', this.聞き取り)
+    }
+
+    片付ける(): void {
+        this.本体.removeTypedEventListener('keydown', this.聞き取り)
+    }
+
+    private キーを受ける(キー: KeyboardEvent): void {
+        if (変換中のキーか(キー)) return
+        if (this.設定.先に受ける?.(キー) === true) return
+        if (this.設定.重ねて出す区画を持つか && this.重ねて出している区画を扱った(キー)) return
+        const 組み合わせ = 押されたキーから組み合わせを読む(キー)
+        if (組み合わせ === undefined) return
+        const 操作 = 割り当てられた操作を探す(this.状態.見せ方.キー割り当て() ?? 既定のキー割り当て, 組み合わせ)
+        if (操作 === undefined) return
+        キー.preventDefault()
+        ショートカットを実行する(操作, this.状態)
+    }
+
+    // 重ねて出している区画が開いている間は、ショートカットを効かせず、Escape で閉じるだけにする。扱ったら(区画が開いていたら)true を返す。
+    private 重ねて出している区画を扱った(キー: KeyboardEvent): boolean {
+        const 見せ方 = this.状態.見せ方
+        if (見せ方.キー割り当ての区画を開いているか()) {
+            if (キー.key === 'Escape') 見せ方.キー割り当ての区画の開閉を切り替える()
+            return true
+        }
+        if (見せ方.登場人物の区画を開いているか()) {
+            if (キー.key === 'Escape') 見せ方.登場人物の区画の開閉を切り替える()
+            return true
+        }
+        return false
+    }
+}
