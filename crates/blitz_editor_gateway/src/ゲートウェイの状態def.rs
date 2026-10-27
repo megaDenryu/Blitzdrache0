@@ -13,10 +13,11 @@ use crate::{
     webの要求の入口,
     入口の処理errordef::入口の処理Error,
     変更の通知の入口::{変更の通知の経路, 変更の通知を送り続ける},
+    届ける要求,
     接続の検査の層::接続を検査する,
     最初のページ::最初のページを返す,
     経路の符号を解く層::経路の符号を解く,
-    届ける要求, 要求の届け先,
+    要求の届け先,
 };
 
 // イベントループの返事を待つ時間。OS 標準の画面(ファイルを選ぶ画面など)がイベントループを止めている間、ブラウザを固めずに 503 を返し、利用者に送り直させるためである。人がその画面を閉じるまでの時間は待たない。
@@ -73,9 +74,6 @@ impl ゲートウェイの状態 {
             .route("/api/保存する", post(webの要求の入口::保存する))
             .route(変更の通知の経路, get(変更の通知を送り続ける))
             .with_state(self);
-        Router::new()
-            .fallback_service(入口を並べたルーター)
-            .layer(middleware::from_fn(接続を検査する))
-            .layer(middleware::from_fn(経路の符号を解く))
+        Router::new().fallback_service(入口を並べたルーター).layer(middleware::from_fn(接続を検査する)).layer(middleware::from_fn(経路の符号を解く))
     }
 }
