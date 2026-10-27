@@ -8,7 +8,7 @@ use std::process::ExitStatus;
 #[derive(Debug)]
 pub(super) enum 確認の失敗 {
     置き場を空にできない(io::Error),
-    cargoを起こせない(io::Error),
+    Cargoを起こせない(io::Error),
     実行ファイルの置き場を決められない(String),
     エディターを起こせない(io::Error),
     ビルドが失敗した(ExitStatus),
@@ -24,7 +24,7 @@ impl fmt::Display for 確認の失敗 {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::置き場を空にできない(理由) => write!(書き先, "プロジェクト置き場を空にできなかった: {理由}"),
-            Self::cargoを起こせない(理由) => write!(書き先, "cargo を起こせなかった: {理由}"),
+            Self::Cargoを起こせない(理由) => write!(書き先, "cargo を起こせなかった: {理由}"),
             Self::実行ファイルの置き場を決められない(事由) => write!(書き先, "エディターの実行ファイルの置き場を決められなかった: {事由}"),
             Self::エディターを起こせない(理由) => write!(書き先, "エディターの実行ファイルを起こせなかった: {理由}"),
             Self::ビルドが失敗した(状態) => write!(書き先, "エディターのビルドが失敗した({状態})"),

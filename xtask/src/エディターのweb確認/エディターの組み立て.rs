@@ -16,7 +16,7 @@ pub(super) fn try_エディターを組む(リポジトリ: &絶対ディレク�
         .args(["build", "--package"])
         .arg(エディターの実行ファイルのクレート::クレート名())
         .status()
-        .map_err(確認の失敗::cargoを起こせない)?;
+        .map_err(確認の失敗::Cargoを起こせない)?;
     if 状態.success() { Ok(()) } else { Err(確認の失敗::ビルドが失敗した(状態)) }
 }
 

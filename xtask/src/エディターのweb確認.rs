@@ -26,7 +26,7 @@ use 手書きのhttpの利用者def::手書きのhttpの利用者;
 use 確認の失敗def::確認の失敗;
 use 起こしたエディターdef::起こしたエディター;
 
-pub(crate) fn エディターのWebを確認する(引数一覧: &[String]) -> ExitCode {
+pub(crate) fn エディターのwebを確認する(引数一覧: &[String]) -> ExitCode {
     if let Some(知らない引数) = 引数一覧.first() {
         eprintln!("[xtask] editor-web-check失敗: このコマンドは引数を受け付けない(受け取った: {知らない引数})");
         return ExitCode::FAILURE;
