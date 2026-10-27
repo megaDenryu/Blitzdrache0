@@ -7,7 +7,9 @@
 #![forbid(unsafe_code)]
 
 use blitz_editor_web_core::TypeScriptの本文;
-use blitz_story_editing_web::{ブロックの中身の表示用の素データ, ブロックの表示用の素データ, 物語帳のコマンドの素データ, 物語帳の表示用の素データ, 物語編集の道具, 登場人物の表示用の素データ, 章の表示用の素データ};
+use blitz_story_editing_web::{
+    ブロックの中身の表示用の素データ, ブロックの表示用の素データ, 物語帳のコマンドの素データ, 物語帳の表示用の素データ, 物語編集の道具, 登場人物の表示用の素データ, 章の表示用の素データ
+};
 
 fn main() {
     TypeScriptの本文::new()

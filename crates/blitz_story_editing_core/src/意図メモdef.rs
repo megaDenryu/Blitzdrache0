@@ -9,9 +9,7 @@ pub struct 意図メモ {
 impl 意図メモ {
     /// 文字列から意図メモを作る。
     pub fn new(文字列: String) -> Self {
-        Self {
-            文字列
-        }
+        Self { 文字列 }
     }
 
     /// 意図メモの文字列。

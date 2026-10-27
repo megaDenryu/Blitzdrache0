@@ -11,9 +11,7 @@ pub struct 文 {
 impl 文 {
     /// 文字列から文を作る。
     pub fn new(文字列: String) -> Self {
-        Self {
-            文字列
-        }
+        Self { 文字列 }
     }
 
     /// 文の文字列。

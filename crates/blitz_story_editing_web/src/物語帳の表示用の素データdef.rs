@@ -3,8 +3,8 @@
 use blitz_story_editing_core::物語帳;
 use serde::Serialize;
 
-use crate::章の表示用の素データdef::章の表示用の素データ;
 use crate::登場人物の表示用の素データdef::登場人物の表示用の素データ;
+use crate::章の表示用の素データdef::章の表示用の素データ;
 
 /// 物語帳の表示用の素データとは、ブラウザへ送る、物語帳の登場人物の並びと章の並びのことである。保存の改訂は出さない(この道具は照合に使わず、変えずに書き戻すだけである)。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

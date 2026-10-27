@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::ブロック素データ;
-use crate::{物語帳の検証Error, 意図メモ, 章, 章識別子, 表題};
+use crate::{意図メモ, 物語帳の検証Error, 章, 章識別子, 表題};
 
 // 欄の名前と並びは移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
 #[derive(Serialize, Deserialize)]

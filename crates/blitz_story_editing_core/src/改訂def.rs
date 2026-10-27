@@ -9,9 +9,7 @@ pub struct 改訂 {
 impl 改訂 {
     /// 通し番号から改訂を作る。
     pub fn new(通し番号: u32) -> Self {
-        Self {
-            通し番号
-        }
+        Self { 通し番号 }
     }
 
     /// 通し番号。

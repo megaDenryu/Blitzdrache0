@@ -7,7 +7,7 @@ use std::collections::HashSet;
 
 use blitz_editor_core::ファイルの拡張子;
 
-use crate::{ブロックの中身, ブロック識別子, 改訂, 物語帳の検証Error, 章, 章識別子, 登場人物, 登場人物識別子};
+use crate::{ブロックの中身, ブロック識別子, 改訂, 物語帳の検証Error, 登場人物, 登場人物識別子, 章, 章識別子};
 
 /// 物語帳とは、検証を通った、登場人物の並びと章の並びと改訂の組のことである。台詞の話者は登場人物の並びに在ることが検証済みである。新しく作る物語帳(`Default`)は、改訂0で、登場人物も章も無い。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -26,9 +26,7 @@ impl 物語帳 {
         check登場人物の識別子が重ならない(&登場人物list)?;
         check章とブロックの識別子が重ならない(&章list)?;
         check台詞の話者が登録されている(&登場人物list, &章list)?;
-        Ok(Self {
-            改訂, 登場人物list, 章list
-        })
+        Ok(Self { 改訂, 登場人物list, 章list })
     }
 
     /// 改訂(保存の通し番号)。
@@ -68,9 +66,7 @@ impl 物語帳 {
 
     // 前提: 部品は、確かめを通った書き換えを帳から分けた部品へ行った結果であり、物語帳の不変条件を満たす。ここでは確かめ直さない。
     pub(crate) fn from検証を通った部品(改訂: 改訂, 登場人物list: Vec<登場人物>, 章list: Vec<章>) -> Self {
-        Self {
-            改訂, 登場人物list, 章list
-        }
+        Self { 改訂, 登場人物list, 章list }
     }
 }
 
@@ -78,9 +74,7 @@ fn check登場人物の識別子が重ならない(登場人物list: &[登場人
     let mut 使用済み = HashSet::new();
     for 登場人物 in 登場人物list {
         if !使用済み.insert(登場人物.識別子()) {
-            return Err(物語帳の検証Error::登場人物識別子が重複 {
-                識別子: 登場人物.識別子().clone()
-            });
+            return Err(物語帳の検証Error::登場人物識別子が重複 { 識別子: 登場人物.識別子().clone() });
         }
     }
     Ok(())
@@ -90,9 +84,7 @@ fn check章とブロックの識別子が重ならない(章list: &[章]) -> Res
     let (mut 使用済みの章, mut 使用済みのブロック) = (HashSet::new(), HashSet::new());
     for 章 in 章list {
         if !使用済みの章.insert(章.識別子()) {
-            return Err(物語帳の検証Error::章識別子が重複 {
-                識別子: 章.識別子().clone()
-            });
+            return Err(物語帳の検証Error::章識別子が重複 { 識別子: 章.識別子().clone() });
         }
         for ブロック in 章.本文() {
             if !使用済みのブロック.insert(ブロック.識別子()) {

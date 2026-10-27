@@ -9,10 +9,10 @@
 mod ブロック内容素データdef;
 #[path = "保存の形def/ブロック素データdef.rs"]
 mod ブロック素データdef;
-#[path = "保存の形def/物語帳素データdef.rs"]
-mod 物語帳素データdef;
 #[path = "保存の形def/物語帳の読み込みerrordef.rs"]
 mod 物語帳の読み込みerrordef;
+#[path = "保存の形def/物語帳素データdef.rs"]
+mod 物語帳素データdef;
 #[path = "保存の形def/登場人物素データdef.rs"]
 mod 登場人物素データdef;
 #[path = "保存の形def/章素データdef.rs"]

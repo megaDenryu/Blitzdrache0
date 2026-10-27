@@ -365,6 +365,9 @@ name = "bitflags"
 version = "2.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
+dependencies = [
+ "serde_core",
+]
 
 [[package]]
 name = "blitz_app"
@@ -510,6 +513,8 @@ dependencies = [
  "blitz_math",
  "blitz_render",
  "blitz_scene_conversion",
+ "blitz_spec_editing_web",
+ "blitz_story_editing_web",
  "sengen_egui",
  "serde",
  "serde_json",
@@ -662,6 +667,51 @@ dependencies = [
  "blitz_design",
  "blitz_math",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_spec_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_spec_editing_web"
+version = "0.1.0"
+dependencies = [
+ "blitz_editor_core",
+ "blitz_editor_web_core",
+ "blitz_spec_editing_core",
+ "serde",
+ "serde_json",
+ "ts-rs",
+]
+
+[[package]]
+name = "blitz_story_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_editor_core",
+ "ron",
+ "serde",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_story_editing_web"
+version = "0.1.0"
+dependencies = [
+ "blitz_editor_core",
+ "blitz_editor_web_core",
+ "blitz_story_editing_core",
+ "serde",
+ "thiserror 2.0.19",
+ "ts-rs",
 ]
 
 [[package]]
@@ -2655,6 +2705,19 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "ron"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "beceb6f7bf81c73e73aeef6dd1356d9a1b2b4909e1f0fc3e59b034f9572d7b7f"
+dependencies = [
+ "base64 0.22.1",
+ "bitflags 2.13.1",
+ "serde",
+ "serde_derive",
+ "unicode-ident",
 ]
 
 [[package]]

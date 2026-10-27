@@ -7,7 +7,7 @@ use blitz_editor_core::保存の内容;
 use ron::ser::PrettyConfig;
 use serde::{Deserialize, Serialize};
 
-use super::{章素データ, 登場人物素データ};
+use super::{登場人物素データ, 章素データ};
 use crate::{改訂, 物語帳, 物語帳の検証Error, 物語帳の読み込みError};
 
 // このクレートが読める保存の形の版。保存は常にこの版で書く。

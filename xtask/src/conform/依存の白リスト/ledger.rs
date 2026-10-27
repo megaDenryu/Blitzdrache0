@@ -121,9 +121,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 33] = [
     ("blitz_editor_check_tools", &["blitz_editor_core", "blitz_editor_web_core", "serde", "serde_json", "thiserror", "ts-rs"]), // 確認用の道具(層5)。ゲートウェイも画面も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面の置き場を配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]),                              // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
-    ("blitz_story_editing_core", &["blitz_editor_core", "ron", "serde", "thiserror"]),                                           // 物語編集の道具のコア(層5)。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
+    ("blitz_story_editing_core", &["blitz_editor_core", "ron", "serde", "thiserror"]),                                            // 物語編集の道具のコア(層5)。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
-    ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                       // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
+    ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
@@ -198,11 +198,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 33] = [
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
-            "blitz_spec_editing_web", // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_spec_editing_web",  // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
-            "sengen_egui", // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
-            "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
-            "serde_json",  // 利用者ごとの設定のファイルの形
+            "sengen_egui",             // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
+            "serde",                   // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",              // 利用者ごとの設定のファイルの形
             "thiserror",
             "tokio", // 変更の通知の broadcast と、返事の oneshot の送信側を、実行時を持たずに使う(機能 sync だけ)
             "winit",

@@ -9,9 +9,7 @@ pub struct 表題 {
 impl 表題 {
     /// 文字列から表題を作る。
     pub fn new(文字列: String) -> Self {
-        Self {
-            文字列
-        }
+        Self { 文字列 }
     }
 
     /// 表題の文字列。
