@@ -7,6 +7,7 @@ import type { 文書タブの同期係 } from './文書タブの同期係.ts'
 import type { 送信の失敗を扱う係 } from './送信の失敗を扱う係.ts'
 
 // 編集の操作係とは、選んでいる文書タブの編集ファイルへ、取り消し・やり直し・保存を送る係のことである。この3つは道具に依らない入口であるため、道具のページではなくシェルが持つ。
+// タブの今の基準で送るため、送る前に、そのタブの窓口が送っている途中のコマンドの送信が全部終わるのを待つ。ページの送信の列に積まれただけで窓口へ来ていない操作は待たない。
 export class 編集の操作係 {
     constructor(
         private readonly 通信: Web通信,
@@ -27,6 +28,7 @@ export class 編集の操作係 {
     async 保存する(): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
+        await タブ.送信中.全部が終わるまで待つ()
         const 結果 = await this.通信.保存する(タブ.基準())
         if (結果.種類 !== '成功') {
             await this.失敗の扱い.扱う(タブ, `「${タブ.名前()}」の保存`, 結果)
@@ -44,6 +46,7 @@ export class 編集の操作係 {
     ): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
+        await タブ.送信中.全部が終わるまで待つ()
         const 結果 = await 呼ぶ(タブ.基準())
         if (結果.種類 !== '成功') {
             await this.失敗の扱い.扱う(タブ, 操作, 結果)
