@@ -6,6 +6,7 @@ members = [
     "crates/blitz_file",
     "crates/blitz_editor_core",
     "crates/blitz_editor_web_core",
+    "crates/blitz_editor_gateway",
     "crates/blitz_chunk_editing_core",
     "crates/blitz_math",
     "crates/blitz_collision",
@@ -81,10 +82,12 @@ ctrlc = "3.5"
 win32job = "2"
 # 参照: README「利用ライブラリ」editor_server(ゲーム開発用エディター段1)の採用審査。
 # serdeはeditor_serverの編集契約とblitz_asset_compilerの建物外形カタログ生成が依存する。
-# axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する
+# axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する。
+# 例外として axum と tokio は、エディターの実行ファイルの中で動くWebゲートウェイのblitz_editor_gatewayも依存する(tokioの sync はその変更の通知の配りのために足した。
+# axum の ws は同クレートが機能を足す。参照: README「利用ライブラリ」の axum の ws の機能と tokio の採用審査)
 serde = { version = "1", features = ["derive"] }
 axum = "0.8"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "sync"] }
 tower = "0.5"
 tower-http = { version = "0.6", features = ["fs"] }
 ts-rs = "12"

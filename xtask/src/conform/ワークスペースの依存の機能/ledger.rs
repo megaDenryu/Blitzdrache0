@@ -39,7 +39,7 @@ pub(super) const 機能台帳: [機能台帳の項; 26] = [
     // ゲーム開発用エディター段1で新設。editor_serverのみが依存する
     機能台帳の項::new("serde", true, &["derive"]),
     機能台帳の項::new("axum", true, &[]),
-    機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs"]),
+    機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs", "sync"]),
     機能台帳の項::new("tower", true, &[]),
     機能台帳の項::new("tower-http", true, &["fs"]),
     機能台帳の項::new("ts-rs", true, &[]),

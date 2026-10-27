@@ -215,7 +215,17 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: ブラウザ向けの開発ツールサーバーを自作のHTTP実装で書く利益が無い（枯れた仕様の実装であり、このエンジンの存在意義に関わらない）。GameScriptingTheoryで既に同じ構成が動いており、実装形を引き写せる
 - 再構築判定: (a) 導出可能な定型実装。HTTP/1.1というよく仕様化されたプロトコルの実装であり、自作の利益がない
 - 差し替えコスト: 低〜中。依存は`editor_server`クレート1つに閉じ、公開APIは`経路正規化アプリ::fromサーバー状態の経路一覧`等のこのクレートの語彙だけを出す
-- 制約: `editor_server`だけが依存する
+- 制約: `editor_server`と、エディターの実行ファイルの中で動くWebゲートウェイの`blitz_editor_gateway`だけが依存する。`blitz_editor_gateway`だけが axum の機能 `ws` を足す(次の項)
+
+### axum の ws の機能 — 変更の通知の WebSocket（エディターのWeb配信基盤の段1で採用）
+
+- 何か: axum の機能 `ws`。axum の入口(ハンドラー)で、HTTP の接続を WebSocket へ切り替える `WebSocketUpgrade` を使えるようにする。内部で `tokio-tungstenite` と、その切り替えの合意に使う `sha1` と `base64` を引く
+- メリット: ブラウザへ、編集ファイルの変更と起動の印を、ブラウザからの問い合わせなしに送れる(スマホと PC の複数の画面が同じ編集ファイルを見る)。自作の WebSocket の実装(合意の鍵の計算・枠の組み立て・切断の扱い)を持たずに済む
+- デメリット: 依存の木に `tokio-tungstenite`・`tungstenite`・`sha1`・`base64` などが増える。接続を保つためゲートウェイを止めるとき、実行時を閉じて接続を切る必要がある
+- 採用理由: 設計正本の判断で、変更の通知は WebSocket と決めた(`_doc/設計/エディターのWeb配信基盤.md`)。axum を使う以上、同じ作者の機能を足すのが差し替えの費用が最も低い
+- 再構築判定: (a) 導出可能な定型実装。WebSocket(RFC 6455)の枠と切り替えの合意はよく仕様化されている
+- 差し替えコスト: 低。使うのは `blitz_editor_gateway` の変更の通知の入口1か所だけで、型は axum の `WebSocketUpgrade` と `Message` に閉じる
+- 制約: 機能 `ws` を足してよいのは `blitz_editor_gateway` だけである。試験の WebSocket の利用者は、外部のクレートを足さず、標準ライブラリの TcpStream で切り替えの要求を手で書く
 
 ### tokio — 非同期ランタイム（ゲーム開発用エディター段1で採用）
 
@@ -224,8 +234,8 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - デメリット: このエンジンの本体（blitz_app等）はフレームループを自前で持ちtokioを使わないため、editor_serverだけが持つ独立した実行モデルになる
 - 採用理由: axumを使う以上必須
 - 再構築判定: (b)寄り。非同期I/Oのスケジューリングという経験的知識の蓄積があるが、editor_serverの用途では自作する動機が無い
-- 差し替えコスト: 低。`editor_server`だけが依存する
-- 制約: `editor_server`だけが依存する
+- 差し替えコスト: 低。`editor_server`と`blitz_editor_gateway`だけが依存する
+- 制約: `editor_server`と`blitz_editor_gateway`だけが依存する。機能 `sync`(変更の通知の broadcast と、返事を1回だけ返す oneshot)は、Webゲートウェイの変更の通知の配りと要求の届け先のために、ワークスペースの宣言へ足した(エディターのWeb配信基盤の段1)。`blitz_editor_gateway`の実行時は、ゲートウェイを起動するスレッド1本が自分で持ち、エディターのイベントループとは別である
 
 ### ts-rs — Rust型からTypeScript型契約の生成（ゲーム開発用エディター段1で採用）
 
