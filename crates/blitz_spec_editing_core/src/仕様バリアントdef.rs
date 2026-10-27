@@ -9,7 +9,7 @@ use crate::仕様カラムdef::仕様カラム;
 
 /// 仕様バリアントとは、判別共用体の枝1つ分の、タグと列と行のことである。行は列のキーから文字列の値への対応であり、行は識別子を持たない。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub(crate) struct 仕様バリアント {
+pub struct 仕様バリアント {
     #[serde(rename = "tag")]
     タグ: String,
     #[serde(rename = "columns")]
@@ -22,12 +22,28 @@ impl M不変Data for 仕様バリアント {}
 impl MValueObject for 仕様バリアント {}
 
 impl 仕様バリアント {
+    /// タグと列と行から作る。
+    pub fn new(タグ: String, カラムlist: Vec<仕様カラム>, 行list: Vec<BTreeMap<String, String>>) -> Self {
+        Self { タグ, カラムlist, 行list }
+    }
+
     /// 新しい仕様シートの最初のバリアント。タグは `DefaultVariant` であり、自動採番の `id` の列を1つ持ち、行は無い。
     pub(crate) fn 最初のバリアント() -> Self {
-        Self {
-            タグ: "DefaultVariant".to_owned(),
-            カラムlist: vec![仕様カラム::自動採番のid列()],
-            行list: Vec::new(),
-        }
+        Self::new("DefaultVariant".to_owned(), vec![仕様カラム::自動採番のid列()], Vec::new())
+    }
+
+    /// 枝のタグ。
+    pub fn タグ(&self) -> &str {
+        &self.タグ
+    }
+
+    /// 列の並び。
+    pub fn カラムlist(&self) -> &[仕様カラム] {
+        &self.カラムlist
+    }
+
+    /// 行の並び。
+    pub fn 行list(&self) -> &[BTreeMap<String, String>] {
+        &self.行list
     }
 }

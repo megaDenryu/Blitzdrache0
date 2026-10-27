@@ -14,14 +14,14 @@ const 複数のシートを持つ素データのJSON: &str = concat!(
 #[test]
 fn 新しい編集ファイルの素データは仕様データへ戻すと元と同じになる足場tests() {
     let 元 = 仕様データ::default();
-    let 戻した = 仕様データの素データ::from仕様データ(&元).try_into仕様データ().unwrap();
+    let 戻した = 仕様データの素データ::from仕様データ(&元).into仕様データ();
     assert_eq!(戻した, 元);
 }
 
 #[test]
 fn 複数のシートを持つ素データは仕様データを経由しても元と同じになる足場tests() {
     let 素データ: 仕様データの素データ = serde_json::from_str(複数のシートを持つ素データのJSON).unwrap();
-    let ファイル = 素データ.clone().try_into仕様データ().unwrap();
+    let ファイル = 素データ.clone().into仕様データ();
     assert_eq!(仕様データの素データ::from仕様データ(&ファイル), 素データ);
 }
 

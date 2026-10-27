@@ -15,7 +15,6 @@ blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_spec_editing_core = { path = "../blitz_spec_editing_core" }
 serde = { workspace = true }
 serde_json = { workspace = true }
-thiserror = { workspace = true }
 ts-rs = { workspace = true, optional = true }
 
 [features]

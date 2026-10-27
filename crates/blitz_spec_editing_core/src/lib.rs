@@ -35,7 +35,12 @@ mod 値オブジェクト定義def;
 #[path = "置き換える前の仕様データdef.rs"]
 mod 置き換える前の仕様データdef;
 
+pub use 仕様カラムdef::仕様カラム;
+pub use 仕様シートdef::仕様シート;
 pub use 仕様データdef::仕様データ;
 pub use 仕様データの置き換えのコマンドdef::仕様データの置き換えCommand;
 pub use 仕様データの読み込みerrordef::仕様データの読み込みError;
+pub use 仕様バリアントdef::仕様バリアント;
+pub use 値オブジェクトの基底型def::値オブジェクトの基底型Kind;
+pub use 値オブジェクト定義def::値オブジェクト定義;
 pub use 置き換える前の仕様データdef::置き換える前の仕様データ;

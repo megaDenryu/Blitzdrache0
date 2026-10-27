@@ -1,5 +1,6 @@
-//! 仕様シート素データ: 1つの判別共用体に対応する仕様の1枚の通信の形。
+//! 仕様シート素データ: 1つの判別共用体に対応する仕様の1枚の通信の形。道具のコアの `仕様シート` と、型付きで相互に写す。
 
+use blitz_spec_editing_core::仕様シート;
 use serde::{Deserialize, Serialize};
 
 use crate::仕様バリアント素データdef::仕様バリアント素データ;
@@ -21,4 +22,36 @@ pub struct 仕様シート素データ {
     値オブジェクトlist: Vec<値オブジェクト素データ>,
     #[serde(rename = "variants")]
     バリアントlist: Vec<仕様バリアント素データ>,
+}
+
+impl 仕様シート素データ {
+    pub(crate) fn from仕様シート(シート: &仕様シート) -> Self {
+        Self {
+            識別子: シート.識別子().to_owned(),
+            シート名: シート.シート名().to_owned(),
+            共用体名: シート.共用体名().to_owned(),
+            説明: シート.説明().to_owned(),
+            値オブジェクトlist: シート.値オブジェクトlist().iter().map(値オブジェクト素データ::from値オブジェクト定義).collect(),
+            バリアントlist: シート.バリアントlist().iter().map(仕様バリアント素データ::from仕様バリアント).collect(),
+        }
+    }
+
+    // 欄を全部取り出して作る。素データの欄が増えると、ここで取り出しが足りずコンパイルが止まる。
+    pub(crate) fn into仕様シート(self) -> 仕様シート {
+        let Self {
+            識別子,
+            シート名,
+            共用体名,
+            説明,
+            値オブジェクトlist,
+            バリアントlist,
+        } = self;
+        仕様シート::default()
+            .with識別子(識別子)
+            .withシート名(シート名)
+            .with共用体名(共用体名)
+            .with説明(説明)
+            .with値オブジェクトlist(値オブジェクトlist.into_iter().map(値オブジェクト素データ::into値オブジェクト定義).collect())
+            .withバリアントlist(バリアントlist.into_iter().map(仕様バリアント素データ::into仕様バリアント).collect())
+    }
 }

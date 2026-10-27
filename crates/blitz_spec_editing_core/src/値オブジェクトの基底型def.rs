@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 /// 値オブジェクトの基底型Kindとは、値オブジェクト定義が土台に取る組み込みの型を、文字列・数値・真偽値・列挙の4つで数え上げたもののことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub(crate) enum 値オブジェクトの基底型Kind {
+pub enum 値オブジェクトの基底型Kind {
     /// 文字列。
     #[serde(rename = "string")]
     文字列,
