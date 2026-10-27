@@ -1,9 +1,11 @@
-//! 手書きの要求の準備。Host と Origin を自由に付けるため、標準ライブラリの TcpStream へ HTTP の要求を手で書いて送り、状態の番号と、WebSocket の最初の枠の文を読む。
+//! 手書きの要求の準備。Host と Origin を自由に付けるため、標準ライブラリの TcpStream へ HTTP の要求(方法・経路・ヘッダー・JSON の本文)を手で書いて送る。応答は `受け取った応答` が読む。
 #![allow(clippy::unwrap_used)]
 
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufReader, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::time::Duration;
+
+use super::受け取った応答test準備::受け取った応答;
 
 /// 手書きの要求の方法。
 #[derive(Clone, Copy)]
@@ -19,7 +21,7 @@ pub(crate) enum 要求の種類 {
     WebSocketの接続,
 }
 
-/// 手書きの要求。方法(既定は GET)・経路・種類・本文・Host・Origin を持ち、ヘッダーは付けるものだけを書く。
+/// 手書きの要求。方法(既定は GET)・経路・種類・本文・Host・Origin を持ち、ヘッダーは付けるものだけを書く。経路は日本語のまま渡してよい。
 pub(crate) struct 手書きの要求 {
     方法: 要求の方法,
     種類: 要求の種類,
@@ -62,18 +64,33 @@ impl 手書きの要求 {
     }
 
     fn 文面(&self) -> String {
-        let mut 文面 = format!("GET {} HTTP/1.1\r\n", self.経路);
+        let 方法 = match self.方法 {
+            要求の方法::Get => "GET",
+            要求の方法::Post => "POST",
+        };
+        let mut 行list = vec![format!("{方法} {} HTTP/1.1", 符号化した経路(&self.経路))];
         if let Some(ホスト) = &self.ホスト {
-            文面.push_str(&format!("Host: {ホスト}\r\n"));
+            行list.push(format!("Host: {ホスト}"));
         }
         if let Some(オリジン) = &self.オリジン {
-            文面.push_str(&format!("Origin: {オリジン}\r\n"));
+            行list.push(format!("Origin: {オリジン}"));
         }
         match self.種類 {
-            要求の種類::ふつうの要求 => 文面.push_str("Connection: close\r\n"),
-            要求の種類::WebSocketの接続 => 文面.push_str("Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"),
+            要求の種類::ふつうの要求 => 行list.push("Connection: close".to_string()),
+            要求の種類::WebSocketの接続 => {
+                for 行 in ["Connection: Upgrade", "Upgrade: websocket", "Sec-WebSocket-Version: 13", "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=="] {
+                    行list.push(行.to_string());
+                }
+            }
         }
+        if let Some(本文) = &self.本文 {
+            行list.push("Content-Type: application/json".to_string());
+            行list.push(format!("Content-Length: {}", 本文.len()));
+        }
+        // ヘッダーの後の空の行で区切り、本文を続ける。HTTP の行の区切りは CR と LF の2バイトである。
+        let mut 文面: String = 行list.into_iter().map(|行| 行 + "\r\n").collect();
         文面.push_str("\r\n");
+        文面.push_str(self.本文.as_deref().unwrap_or(""));
         文面
     }
 
@@ -82,40 +99,11 @@ impl 手書きの要求 {
         let mut 接続 = TcpStream::connect(接続先).unwrap();
         接続.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
         接続.write_all(self.文面().as_bytes()).unwrap();
-        let mut 読み手 = BufReader::new(接続);
-        let mut 状態行 = String::new();
-        読み手.read_line(&mut 状態行).unwrap();
-        let 状態の番号 = 状態行.split_whitespace().nth(1).unwrap().parse::<u16>().unwrap();
-        受け取った応答 { 状態の番号, 読み手 }
+        受け取った応答::from状態行まで読んだ接続(BufReader::new(接続))
     }
 }
 
-/// 受け取った応答。状態の番号と、状態行より後を読む読み手を持つ。
-pub(crate) struct 受け取った応答 {
-    状態の番号: u16,
-    読み手: BufReader<TcpStream>,
-}
-
-impl 受け取った応答 {
-    pub(crate) fn 状態の番号(&self) -> u16 {
-        self.状態の番号
-    }
-
-    /// ヘッダーを読み飛ばし、サーバーが最初に送った WebSocket の文の枠(125バイト以下)の本文を読む。
-    pub(crate) fn into最初の枠の文(mut self) -> String {
-        loop {
-            let mut 行 = String::new();
-            self.読み手.read_line(&mut 行).unwrap();
-            if 行 == "\r\n" || 行.is_empty() {
-                break;
-            }
-        }
-        let mut 枠の先頭 = [0u8; 2];
-        self.読み手.read_exact(&mut 枠の先頭).unwrap();
-        let 長さ = usize::from(枠の先頭[1] & 0x7f);
-        assert!(長さ < 126, "枠の長さが125バイトを超えた");
-        let mut 本文 = vec![0u8; 長さ];
-        self.読み手.read_exact(&mut 本文).unwrap();
-        String::from_utf8(本文).unwrap()
-    }
+// 経路の ASCII でないバイトを、ブラウザと同じく大文字のパーセント符号にする。ASCII の文字(符号化済みの `%` を含む)はそのまま書く。
+fn 符号化した経路(経路: &str) -> String {
+    経路.bytes().map(|バイト| if バイト.is_ascii() { char::from(バイト).to_string() } else { format!("%{バイト:02X}") }).collect()
 }

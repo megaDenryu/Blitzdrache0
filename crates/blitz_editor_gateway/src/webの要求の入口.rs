@@ -1,0 +1,68 @@
+//! HTTP の入口。どの入口も、経路と本文を Web の要求へ読み、イベントループへ届けて返事を待ち、返事を JSON で返す。道具を知らず、本文の素データは中身を見ずに運ぶ。
+//! 失敗は `入口の処理Error` が状態の番号へ写す。本文は JSON の値として読み、読めなければ 422 である(Content-Type は問わない)。
+//! 入口の署名(状態と本文を受け、答えを返す非同期の関数)は axum が決める。
+//! 参照: `_doc/設計/エディターのWeb配信基盤の段1の実装の設計.md`「基準と入口」の入口の一覧。
+
+use axum::Json;
+use axum::body::Bytes;
+use axum::extract::{Path, State};
+use blitz_editor_web_core::{Webの要求, Webの返事, 開いている編集ファイルの識別子の番号};
+
+use crate::ゲートウェイの状態def::ゲートウェイの状態;
+use crate::入口の処理errordef::入口の処理Error;
+
+/// 入口の答えとは、入口が HTTP へ返す、返事の JSON か、答えられなかった理由のことである。
+pub(crate) type 入口の答え = Result<Json<Webの返事>, 入口の処理Error>;
+
+/// GET `/api/保存先の一覧`。
+pub(crate) async fn 保存先を一覧する(State(状態): State<ゲートウェイの状態>) -> 入口の答え {
+    状態.try_届けて返事を待つ(Webの要求::保存先を一覧する).await.map(Json)
+}
+
+/// POST `/api/開く`。本文は道具と保存先の指定である。
+pub(crate) async fn 開く(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 指定 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::開く(指定)).await.map(Json)
+}
+
+/// POST `/api/新しく作る`。本文は道具と保存先の指定である。
+pub(crate) async fn 新しく作る(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 指定 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::新しく作る(指定)).await.map(Json)
+}
+
+/// GET `/api/編集ファイルの一覧`。
+pub(crate) async fn 編集ファイルを一覧する(State(状態): State<ゲートウェイの状態>) -> 入口の答え {
+    状態.try_届けて返事を待つ(Webの要求::編集ファイルを一覧する).await.map(Json)
+}
+
+/// GET `/api/編集ファイル/{識別子}`。番号として読めない識別子の編集ファイルは無いとして 404 を返す。
+pub(crate) async fn 編集ファイルを取得する(State(状態): State<ゲートウェイの状態>, Path(識別子の表記): Path<String>) -> 入口の答え {
+    let 番号 = 識別子の表記.parse::<u64>().map_err(|_| 入口の処理Error::識別子を読めない(識別子の表記.clone()))?;
+    let 識別子 = 開いている編集ファイルの識別子の番号::from番号(番号);
+    状態.try_届けて返事を待つ(Webの要求::編集ファイルを取得する(識別子)).await.map(Json)
+}
+
+/// POST `/api/コマンド`。本文は基準とコマンドの素データの列である。
+pub(crate) async fn コマンドを送信する(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 要求 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::コマンドを送信する(要求)).await.map(Json)
+}
+
+/// POST `/api/取り消す`。本文は基準である。
+pub(crate) async fn 取り消す(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 基準 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::取り消す(基準)).await.map(Json)
+}
+
+/// POST `/api/やり直す`。本文は基準である。
+pub(crate) async fn やり直す(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 基準 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::やり直す(基準)).await.map(Json)
+}
+
+/// POST `/api/保存する`。本文は基準である。
+pub(crate) async fn 保存する(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 基準 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::保存する(基準)).await.map(Json)
+}

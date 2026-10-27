@@ -8,9 +8,14 @@ workspace = true
 
 # Web ゲートウェイ。axum と tokio の実行時を自分のスレッドで持ち、待ち受けと接続の検査と入口を受け持つ。
 # axum の ws の機能は変更の通知の WebSocket のために足す。参照: README「利用ライブラリ」の axum の ws の機能の採用審査
+# tokio の機能 time は、入口がイベントループの返事を決まった時間だけ待つために足す。axum が引く hyper-util が既に同じ機能を有効にしており、依存の木は増えない
 [dependencies]
 axum = { workspace = true, features = ["ws"] }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-tokio = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+
+# 試験の準備のダミーの道具が、層3の編集できるファイルと保存できるファイルを実装し、OS の一時ディレクトリにプロジェクト置き場を作るために使う。製品のビルドには入らない
+[dev-dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }
