@@ -27,3 +27,45 @@ globalStyle(`${下書きの状態の帯のクラス}[${下書きの状態の属�
     backgroundColor: 見た目.色.危険の面,
     color: 見た目.色.危険の文字,
 })
+
+export const 一行の入力欄のクラス = style({ width: '100%', minWidth: 0 })
+
+// 複数行の入力欄の高さは、入力欄と同じ文を、見えない状態で同じ格子の同じ場所へ重ね、格子の行の高さが文の量と幅に従って決まるようにして合わせる。
+// 幅が変わっても、作ったときに入力欄が画面に付いていなくても、高さは文の折り返しに従う。重ねる文は、枠の属性 data-mirror に入れる。
+export const 重ねる文の属性 = 'data-mirror'
+
+const 入力欄の文字 = { padding: '8px', fontFamily: 'inherit', fontSize: '16px', lineHeight: 1.7 } as const
+
+export const 自動で伸びる枠のクラス = style({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    width: '100%',
+    minWidth: 0,
+    '::after': {
+        ...入力欄の文字,
+        content: `attr(${重ねる文の属性}) " "`,
+        gridArea: '1 / 1',
+        boxSizing: 'border-box',
+        border: '1px solid transparent',
+        visibility: 'hidden',
+        pointerEvents: 'none',
+        whiteSpace: 'pre-wrap',
+        overflowWrap: 'break-word',
+    },
+})
+
+export const 複数行の欄のクラス = style({
+    ...入力欄の文字,
+    gridArea: '1 / 1',
+    width: '100%',
+    minHeight: 見た目.寸法.押せる高さ,
+    border: `1px solid ${見た目.色.線}`,
+    borderRadius: 見た目.寸法.角丸,
+    backgroundColor: 見た目.色.背景,
+    color: 見た目.色.文字,
+    resize: 'none',
+    overflow: 'hidden',
+    ':focus': { outline: 'none', borderColor: 見た目.色.強調 },
+})
+
+export const 意図メモの枠のクラス = style({ minHeight: '6rem' })

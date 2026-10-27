@@ -23,11 +23,11 @@ export class 文のブロック extends DivC {
         this.入力欄 = new 文の入力欄(ブロック, 状態, 操作)
         this.帯 = new 下書きの状態の帯(状態)
         this.話者 = 台詞か ? new 話者の選択欄(ブロック, 状態, 操作) : undefined
-        this.childs([this.話者, this.入力欄, this.帯, new ブロックの操作帯(ブロック, 台詞か, 操作)])
+        this.childs([this.話者, this.入力欄, this.帯, new ブロックの操作帯(ブロック, 台詞か, 操作, this.入力欄)])
     }
 
     映す(中身: ブロックの中身の表示用の素データ, 登場人物List: readonly 登場人物の表示用の素データ[]): void {
-        this.入力欄.映す()
+        this.入力欄.映す(this.宛先)
         this.帯.映す(this.宛先)
         if (中身.種類 === '台詞') this.話者?.映す(登場人物List, 中身.話者識別子)
     }

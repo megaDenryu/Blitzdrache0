@@ -12,22 +12,6 @@ export const 文のブロックのクラス = style({
     backgroundColor: 見た目.色.面,
 })
 
-export const 文の入力欄のクラス = style({
-    width: '100%',
-    minHeight: 見た目.寸法.押せる高さ,
-    padding: '8px',
-    border: `1px solid ${見た目.色.線}`,
-    borderRadius: 見た目.寸法.角丸,
-    backgroundColor: 見た目.色.背景,
-    color: 見た目.色.文字,
-    fontFamily: 'inherit',
-    fontSize: '16px',
-    lineHeight: 1.7,
-    resize: 'none',
-    overflow: 'hidden',
-    ':focus': { outline: 'none', borderColor: 見た目.色.強調 },
-})
-
 export const 話者の選択欄のクラス = style({
     width: '100%',
     maxWidth: '16rem',
