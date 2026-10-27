@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{置き場からの相対パスの表記, 編集ファイルの変更の通知, 要求の処理Error};
+use crate::{編集ファイルの変更の通知, 置き場からの相対パスの表記, 要求の処理Error};
 
 /// 未保存の編集ファイルの保存の結果とは、未保存だった編集ファイル1つの保存先と、保存できたときの変更の通知か保存できなかった理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
