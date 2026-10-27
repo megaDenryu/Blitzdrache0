@@ -547,9 +547,11 @@ dependencies = [
  "axum",
  "blitz_editor_core",
  "blitz_editor_web_core",
+ "blitz_file",
  "serde_json",
  "thiserror 2.0.19",
  "tokio",
+ "tower-http",
 ]
 
 [[package]]

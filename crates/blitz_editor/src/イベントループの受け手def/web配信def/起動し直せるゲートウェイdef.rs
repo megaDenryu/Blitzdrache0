@@ -58,8 +58,7 @@ impl 起動し直せるゲートウェイ {
     /// 動いているゲートウェイがあれば止めてから、設定で起動し、配信の URL を返す。起動できなければ、ゲートウェイの無い状態のまま理由を返す。
     pub(crate) fn try_起動し直す(&mut self, 設定: 待ち受けの設定) -> Result<配信のURL, ゲートウェイの起動Error> {
         self.止める();
-        let ゲートウェイ = 動いているゲートウェイ::try_起動(設定, self.起動の印.clone(), Arc::clone(&self.届け先), self.通知の送信側.clone(), self.画面の置き場.clone())
-            .inspect_err(|理由| self.起動できなかった理由 = Some(理由.to_string()))?;
+        let ゲートウェイ = 動いているゲートウェイ::try_起動(設定, self.起動の印.clone(), Arc::clone(&self.届け先), self.通知の送信側.clone(), self.画面の置き場.clone()).inspect_err(|理由| self.起動できなかった理由 = Some(理由.to_string()))?;
         let 配信のurl = ゲートウェイ.配信のurl();
         self.動いている = Some(ゲートウェイ);
         self.効いている待ち受け = Some(設定);

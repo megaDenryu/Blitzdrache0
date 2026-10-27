@@ -18,10 +18,10 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
-#[path = "webの要求の入口.rs"]
-mod webの要求の入口;
 #[path = "webの画面の置き場def.rs"]
 mod webの画面の置き場def;
+#[path = "webの要求の入口.rs"]
+mod webの要求の入口;
 #[path = "ゲートウェイの状態def.rs"]
 mod ゲートウェイの状態def;
 #[path = "ゲートウェイの起動errordef.rs"]
