@@ -7,6 +7,7 @@ use crate::基準と保存の状態;
 
 /// 取り消しとやり直しの返事とは、取り消しかやり直しを1回行えたか、行える項目が無かったかと、その後の基準と保存の状態のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "結果")]
 pub enum 取り消しとやり直しの返事 {
     /// 1回行い、版が1つ進んだ。

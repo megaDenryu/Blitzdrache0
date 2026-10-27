@@ -9,6 +9,7 @@ use crate::{基準と保存の状態, 起動の印};
 
 /// 変更の通知とは、Web ゲートウェイが WebSocket で送る、接続した直後の起動の印か、編集ファイルの変更のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
 pub enum 変更の通知 {
     /// 接続した直後に1回送る、今の起動の印。
@@ -25,6 +26,7 @@ impl MValueObject for 変更の通知 {}
 
 /// 編集ファイルの変更の通知とは、編集ファイルが開いた・作られた・変わった・保存されたときに、要求の受け手が返す、その編集ファイルの基準と保存の状態(起動の印・識別子・新しい版・保存済みか)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS), ts(as = "基準と保存の状態"))]
 #[serde(transparent)]
 pub struct 編集ファイルの変更の通知 {
     基準と保存の状態: 基準と保存の状態,

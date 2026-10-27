@@ -4,6 +4,8 @@
 //! 道具(層5の道具の通信の変換)は `道具の通信の変換` を実装し、コンポジションルート(層6)が登録簿へ登録する。Web ゲートウェイは JSON を Web の要求へ読み、要求の受け手の返事と失敗を HTTP へ写すだけである。
 //! 要求の受け手はイベントループの1か所で動き、基準の照合と適用を1回の処理の中で行う。照合と適用の間に版が進まないようにするためである。
 //!
+//! 機能 `typescript` のときだけ、ブラウザが送るか受ける型の TypeScript の本文を組み立て、実行ファイル `web_core_typescript` がそれを標準出力へ出す。
+//!
 //! 注意: このクレートは axum・tokio・HTTP を知らない。依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! 参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断2」、`_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「単位の境目の契約」。
 
@@ -14,6 +16,9 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[cfg(feature = "typescript")]
+#[path = "typescriptの本文def.rs"]
+mod typescriptの本文def;
 #[path = "webの要求def.rs"]
 mod webの要求def;
 #[path = "webの返事def.rs"]
@@ -44,6 +49,8 @@ mod 基準と保存の状態def;
 mod 変更の通知def;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
+#[path = "拡張子の表記def.rs"]
+mod 拡張子の表記def;
 #[path = "登録簿とプロジェクト置き場def.rs"]
 mod 登録簿とプロジェクト置き場def;
 #[path = "編集ファイルの一覧の返事def.rs"]
@@ -83,6 +90,8 @@ mod 道具の通信の変換の登録簿def;
 #[path = "開いている編集ファイルの識別子の番号def.rs"]
 mod 開いている編集ファイルの識別子の番号def;
 
+#[cfg(feature = "typescript")]
+pub use typescriptの本文def::TypeScriptの本文;
 pub use webの要求def::Webの要求;
 pub use webの返事def::Webの返事;
 pub use webの道具の開いている編集ファイルの集まりdef::Webの道具の開いている編集ファイルの集まり;
@@ -94,6 +103,7 @@ pub use 取り消しとやり直しの返事def::取り消しとやり直しの�
 pub use 基準def::基準;
 pub use 基準と保存の状態def::基準と保存の状態;
 pub use 変更の通知def::{変更の通知, 編集ファイルの変更の通知};
+pub use 拡張子の表記def::拡張子の表記;
 pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
 pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
 pub use 編集ファイルの版の番号def::編集ファイルの版の番号;

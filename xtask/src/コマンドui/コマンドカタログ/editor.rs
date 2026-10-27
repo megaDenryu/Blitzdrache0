@@ -42,7 +42,10 @@ pub(super) const 一覧: &[コマンド項目] = &[
         "  bake-building <建物定義ID> [--project <ルート>] [--bake-only]  建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界を焼き、歩行の器で開く。--bake-onlyを付けると焼きまでで止めて窓を開かない",
         建物1棟の焼きと起動の引数定義,
     ),
-    コマンド項目::new("型契約の書き出し", "  contract-export  editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直す"),
+    コマンド項目::new(
+        "型契約の書き出し",
+        "  contract-export  editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを、型を生成するクレート(blitz_editor_web_core・blitz_editor_check_tools)の型からeditor_browser/src/生成配下のファイルを生成し直す",
+    ),
     コマンド項目::new(
         "エディターのインストーラーの組み立て",
         "  installer  ネイティブ版エディター(crates/blitz_editor)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeをビルドの出力先のeditor_installerへ組み立てる。クレート・ISCC.exe・cargo-aboutのどれかが無ければ、何が足りないかを出して止まる",

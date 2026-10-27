@@ -7,6 +7,7 @@ use crate::{編集ファイルの版の番号, 置き場からの相対パスの
 
 /// 編集ファイルの一覧の返事とは、今の起動の印と、Web の道具の開いている編集ファイルを開いた順に並べたもののことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 編集ファイルの一覧の返事 {
     起動の印: 起動の印,
     編集ファイルの一覧: Vec<編集ファイルの一覧の項目>,
@@ -33,6 +34,7 @@ impl 編集ファイルの一覧の返事 {
 
 /// 編集ファイルの一覧の項目とは、開いている編集ファイル1つの、識別子・道具の種類・保存先・版・保存済みかの組のことである。ファイルの名前は、保存先の最後の成分からブラウザが導く。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 編集ファイルの一覧の項目 {
     識別子: 開いている編集ファイルの識別子の番号,
     道具の種類: 道具の種類の名前,

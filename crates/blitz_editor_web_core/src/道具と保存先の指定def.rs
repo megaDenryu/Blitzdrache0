@@ -7,6 +7,7 @@ use crate::{置き場からの相対パスの表記, 道具の種類の名前};
 
 /// 道具と保存先の指定とは、開く・新しく作るの要求が送る、道具の種類の名前と、プロジェクト置き場からの相対パスの表記の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道具と保存先の指定 {
     道具の種類: 道具の種類の名前,
     保存先: 置き場からの相対パスの表記,

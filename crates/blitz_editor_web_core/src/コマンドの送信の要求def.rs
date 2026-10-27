@@ -7,8 +7,10 @@ use crate::基準;
 
 /// コマンドの送信の要求とは、基準と、1つの履歴の項目として適用するコマンドの素データの列の組のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct コマンドの送信の要求 {
     基準: 基準,
+    #[cfg_attr(feature = "typescript", ts(type = "Array<unknown>"))]
     コマンドの列: Vec<serde_json::Value>,
 }
 

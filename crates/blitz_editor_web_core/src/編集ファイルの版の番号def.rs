@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 /// 編集ファイルの版の番号とは、ブラウザと Web の契約がやり取りする、編集ファイルの版を表す番号のことである。同じ開いている編集ファイルの中でだけ比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
 pub struct 編集ファイルの版の番号(u64);
 

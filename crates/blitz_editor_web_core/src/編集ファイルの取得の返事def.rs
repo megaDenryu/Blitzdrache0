@@ -7,10 +7,12 @@ use crate::{基準と保存の状態, 置き場からの相対パスの表記, �
 
 /// 編集ファイルの取得の返事とは、開いている編集ファイル1つの、基準と保存の状態・道具の種類・保存先・道具の通信の変換が作った表示用の素データの組のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 編集ファイルの取得の返事 {
     基準と保存の状態: 基準と保存の状態,
     道具の種類: 道具の種類の名前,
     保存先: 置き場からの相対パスの表記,
+    #[cfg_attr(feature = "typescript", ts(type = "unknown"))]
     表示用の素データ: serde_json::Value,
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// 起動の印とは、エディターが起動のたびに新しく作り、ブラウザが送る基準に含める値のことである。前の起動の基準を拒むために使う。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
 pub struct 起動の印(String);
 

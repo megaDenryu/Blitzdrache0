@@ -6,6 +6,7 @@ members = [
     "crates/blitz_file",
     "crates/blitz_editor_core",
     "crates/blitz_editor_web_core",
+    "crates/blitz_editor_check_tools",
     "crates/blitz_editor_gateway",
     "crates/blitz_chunk_editing_core",
     "crates/blitz_math",
@@ -85,6 +86,7 @@ win32job = "2"
 # 参照: README「利用ライブラリ」editor_server(ゲーム開発用エディター段1)の採用審査。
 # serdeはeditor_serverの編集契約とblitz_asset_compilerの建物外形カタログ生成が依存する。
 # axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する。
+# 例外として ts-rs は、Web の契約の blitz_editor_web_core と確認用の道具の blitz_editor_check_tools も、機能 typescript のときだけ依存する(ブラウザの型の生成。エディターのWeb配信基盤の第2段)。
 # 例外として axum と tokio は、エディターの実行ファイルの中で動くWebゲートウェイのblitz_editor_gatewayも依存する。tokio はエディターの実行ファイル blitz_editor も、イベントループから返事と通知を送るために sync の機能だけを使う(tokioの sync はその変更の通知の配りのために足した。
 # axum の ws は同クレートが機能を足す。参照: README「利用ライブラリ」の axum の ws の機能と tokio の採用審査)
 serde = { version = "1", features = ["derive"] }

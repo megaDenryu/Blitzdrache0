@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 /// 道具の種類の名前とは、道具の通信の変換が名乗り、ブラウザが道具を名指すときに送る名前のことである。登録簿の中で同じ名前の道具は1つだけである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
 pub struct 道具の種類の名前(String);
 

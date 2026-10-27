@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 /// 置き場からの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクト置き場からの相対パスを斜線で区切って書いた文字列のことである。確かめる前であり、置き場の外を指しうる。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
 pub struct 置き場からの相対パスの表記(String);
 
