@@ -234,8 +234,8 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - デメリット: このエンジンの本体（blitz_app等）はフレームループを自前で持ちtokioを使わないため、editor_serverだけが持つ独立した実行モデルになる
 - 採用理由: axumを使う以上必須
 - 再構築判定: (b)寄り。非同期I/Oのスケジューリングという経験的知識の蓄積があるが、editor_serverの用途では自作する動機が無い
-- 差し替えコスト: 低。`editor_server`と`blitz_editor_gateway`だけが依存する
-- 制約: `editor_server`と`blitz_editor_gateway`だけが依存する。機能 `sync`(変更の通知の broadcast と、返事を1回だけ返す oneshot)は、Webゲートウェイの変更の通知の配りと要求の届け先のために、ワークスペースの宣言へ足した(エディターのWeb配信基盤の段1)。`blitz_editor_gateway`の実行時は、ゲートウェイを起動するスレッド1本が自分で持ち、エディターのイベントループとは別である
+- 差し替えコスト: 低。`editor_server`と`blitz_editor_gateway`が依存し、`blitz_editor`は sync の2つの型だけを使う
+- 制約: `editor_server`と`blitz_editor_gateway`が依存する。エディターの実行ファイル`blitz_editor`は、イベントループから返事(oneshot)と変更の通知(broadcast)を送るために機能 `sync` だけを使う。機能 `sync`(変更の通知の broadcast と、返事を1回だけ返す oneshot)は、Webゲートウェイの変更の通知の配りと要求の届け先のために、ワークスペースの宣言へ足した(エディターのWeb配信基盤の段1)。`blitz_editor_gateway`の実行時は、ゲートウェイを起動するスレッド1本が自分で持ち、エディターのイベントループとは別である
 
 ### ts-rs — Rust型からTypeScript型契約の生成（ゲーム開発用エディター段1で採用）
 
