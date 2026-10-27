@@ -1,10 +1,12 @@
 ﻿; Blitzdrache0 のエディターの Windows のインストーラーの定義(Inno Setup 6)。
-; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・NoticesFile・OutputDir の5つを /D で渡して組み立てる。
+; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・NoticesFile・WebScreenDir・WebScreenDirName・OutputDir の7つを /D で渡して組み立てる。
 ; AppVersion は版の文字列(先行版の印を含みうる)であり、NumericVersion はそこから先行版の印を除いた数字だけの版である。
 ; 実行ファイルの版の情報(VersionInfoVersion)は数字とピリオドだけを受けるため NumericVersion を渡し、利用者に見える版には AppVersion を使う。
 ; 実行ファイルの名前は SourceExe のファイル名から取る。クレート名を持つのは xtask の1か所だけにするためである。
 ; 既定は利用者ごとのインストール(管理者の権限が要らない。%LOCALAPPDATA%\Programs\Blitzdrache0Editor)であり、開始時の問いで全利用者向け(Program Files)も選べる。
-; 入れるものは、エディターの実行ファイル・第三者のライセンス表示(THIRD-PARTY-NOTICES.html)・スタートメニューのショートカット・選んだときだけデスクトップのショートカット・アンインストーラーである。
+; 入れるものは、エディターの実行ファイル・Web の画面・第三者のライセンス表示(THIRD-PARTY-NOTICES.html)・スタートメニューのショートカット・選んだときだけデスクトップのショートカット・アンインストーラーである。
+; Web の画面は、WebScreenDir(xtask がビルドした editor_browser のビルド結果)を、実行ファイルの隣の WebScreenDirName のフォルダ(Web の画面の置き場)へ下の階層ごと写す。フォルダの名前は xtask の定数1つから受け、ゲートウェイが配る置き場とそろえる。
+; 入れ直す前に Web の画面の置き場を消す。ビルドし直すと名前の変わるファイルが、古いまま残らないためである。
 ; 前提: エディターは実行時にリポジトリの中のファイルを読まない(設計正本 _doc/設計/ネイティブ版エディター基盤.md の判断9)。この定義はリポジトリのパスをインストール先へ書き込まない。
 ; setup.exe のアイコンは icon\blitz_editor.ico(この定義ファイルの置き場から解く)であり、エディターの build.rs が実行ファイルへ埋め込むアイコンと同じファイルである。
 ; ショートカットとアンインストールの表示は、実行ファイルに埋め込んだアイコンを使う([Icons] は IconFilename を書かず実行ファイルのアイコンを使い、UninstallDisplayIcon は実行ファイルを指す)。
@@ -21,6 +23,12 @@
 #endif
 #ifndef NoticesFile
   #error NoticesFile が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef WebScreenDir
+  #error WebScreenDir が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef WebScreenDirName
+  #error WebScreenDirName が渡されていない。cargo xtask installer から組み立てる
 #endif
 #ifndef OutputDir
   #error OutputDir が渡されていない。cargo xtask installer から組み立てる
@@ -62,8 +70,12 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\{#WebScreenDirName}"
+
 [Files]
 Source: "{#SourceExe}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#WebScreenDir}\*"; DestDir: "{app}\{#WebScreenDirName}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#NoticesFile}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.html"; Flags: ignoreversion
 
 [Icons]

@@ -1,5 +1,10 @@
-//! ブラウザ側: `editor_browser` の npm パッケージの、ビルドと検証が要る材料(サブモジュール SengenUI と npm の依存)を揃える係と、npm のスクリプトを走らせる命令を作る係。
-//! ビルドする開発用のコマンドとインストーラーの組み立て(第2段の U3)も、同じ取り揃えを使う。
+//! ブラウザ側: `editor_browser` の npm パッケージの、ビルドと検証が要る材料(サブモジュール SengenUI と npm の依存)を揃える係と、npm のスクリプトを走らせる命令を作る係と、揃えてビルドする係。
+//! ビルドする開発用のコマンド(`editor-browser`)とインストーラーの組み立ては、同じ「揃えてビルドする」を使う。
+
+#[path = "ブラウザ側def/ブラウザ側のビルドerrordef.rs"]
+mod ブラウザ側のビルドerrordef;
+#[path = "ブラウザ側def/ブラウザ側のビルド結果def.rs"]
+mod ブラウザ側のビルド結果def;
 
 use std::fmt;
 use std::process::Command;
@@ -7,6 +12,11 @@ use std::process::Command;
 use blitz_file::絶対ディレクトリパス;
 
 use crate::リポジトリのパス::ブラウザのパッケージのパス;
+pub(crate) use ブラウザ側のビルドerrordef::ブラウザ側のビルドError;
+pub(crate) use ブラウザ側のビルド結果def::ブラウザ側のビルド結果;
+
+// ビルド結果を書く npm のスクリプトの名前。
+const ビルドのスクリプト: &str = "build";
 
 /// ブラウザ側とは、`editor_browser` の npm パッケージを、リポジトリのルートと一緒に持つ値のことである。
 pub(crate) struct ブラウザ側 {
@@ -27,6 +37,16 @@ impl ブラウザ側 {
             self.依存を導入し直す()?;
         }
         Ok(())
+    }
+
+    /// 材料を揃えてから `npm run build` でビルドし、ビルド結果を返す。標準出力と標準エラー出力はそのまま画面へ流す。
+    pub(crate) fn try_取り揃えてビルドする(&self) -> Result<ブラウザ側のビルド結果, ブラウザ側のビルドError> {
+        self.try_取り揃える().map_err(ブラウザ側のビルドError::取り揃えられなかった)?;
+        let 終了状態 = self.スクリプトの命令を作る(ビルドのスクリプト).status().map_err(ブラウザ側のビルドError::起動できなかった)?;
+        if !終了状態.success() {
+            return Err(ブラウザ側のビルドError::失敗した(終了状態));
+        }
+        ブラウザ側のビルド結果::try_new(self.パッケージ.ビルド結果().このディレクトリ().clone())
     }
 
     /// `editor_browser` で `npm run <スクリプト>` を走らせる命令。標準出力と標準エラー出力は呼ぶ側が受ける。

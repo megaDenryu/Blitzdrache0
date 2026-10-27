@@ -215,7 +215,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: ブラウザ向けの開発ツールサーバーを自作のHTTP実装で書く利益が無い（枯れた仕様の実装であり、このエンジンの存在意義に関わらない）。GameScriptingTheoryで既に同じ構成が動いており、実装形を引き写せる
 - 再構築判定: (a) 導出可能な定型実装。HTTP/1.1というよく仕様化されたプロトコルの実装であり、自作の利益がない
 - 差し替えコスト: 低〜中。依存は`editor_server`クレート1つに閉じ、公開APIは`経路正規化アプリ::fromサーバー状態の経路一覧`等のこのクレートの語彙だけを出す
-- 制約: `editor_server`と、エディターの実行ファイルの中で動くWebゲートウェイの`blitz_editor_gateway`だけが依存する。`blitz_editor_gateway`だけが axum の機能 `ws` を足す(次の項)
+- 制約: `editor_server`と、エディターの実行ファイルの中で動くWebゲートウェイの`blitz_editor_gateway`だけが依存する。`blitz_editor_gateway`だけが axum の機能 `ws` を足す(次の項)。`blitz_editor_gateway`は tower-http の機能 `fs` の `ServeFile` で、実行ファイルの隣の Web の画面の置き場(`editor_browser`)のファイルを配る(エディターのWeb配信基盤の第2段)。tower には直接依存しない
 
 ### axum の ws の機能 — 変更の通知の WebSocket（エディターのWeb配信基盤の段1で採用）
 

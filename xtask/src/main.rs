@@ -20,6 +20,8 @@ mod ow3_dod;
 mod ow4_bench;
 mod smoke;
 mod verify;
+#[path = "webの画面の写し.rs"]
+mod webの画面の写し;
 #[path = "xpbdソルバーの計測.rs"]
 mod xpbdソルバーの計測;
 #[path = "アセットのコンパイル.rs"]

@@ -17,7 +17,7 @@
 //! 検収が測る値と計器が報告する値を同じ式で求めるために足した。写しを持つと、同じ「95パーセンタイル値」という
 //! 名前の数が検収と計器で別の標本を指す(この2つの入口は実際に別の式を持っていた)。
 //! crossterm は`cargo xtask menu`の端末の生モード制御専用である。
-//! editor_server はゲーム開発用エディター段1で新設した、ブラウザからの静的配信と生存確認の口を持つ独立サーバーである。
+//! editor_server はゲーム開発用エディターの第1段で新設した、ブラウザからの静的配信と生存確認の口を持つ独立サーバーである。
 //! 判断5(ソースアセットの書き出し)で blitz_asset_compiler への依存を追加したのは、高さ格子のバイト書式の正本(書き手)を
 //! 再利用し、editor_server 側では書式を写さないためである。blitz_engine はその関数(`try_高さ格子を切り出す`)の引数型
 //! (チャンク座標)を組み立てるために直接要る。blitz_asset_compiler が既に blitz_engine(→blitz_render→ash)を連鎖依存に
@@ -54,7 +54,7 @@
 //! blitz_editor_web_core は Web の契約(クレート名は仮の名前)であり、層3と、パスの基盤と、通信の形の serde と serde_json だけを知り、axum・tokio・画面・ゲートウェイを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」)。
 //! blitz_editor_web_core と blitz_editor_check_tools の ts-rs は、機能 typescript のときだけ、ブラウザが使う TypeScript の型を Rust の型から生成するための依存である(参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_editor_check_tools は確認用の道具(層5)であり、層3と Web の契約と通信の形の serde と serde_json と thiserror だけを知り、ゲートウェイ・画面・ゲームを知らない。第3段と第4段で本物の道具ができたら消す。
-//! blitz_editor_gateway は Web ゲートウェイであり、Web の契約と、HTTP の axum と非同期の tokio と、通知を JSON にする serde_json と thiserror だけを知り、層3・道具・画面・ゲームを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」)。
+//! blitz_editor_gateway は Web ゲートウェイであり、Web の契約と、HTTP の axum と非同期の tokio と、通知を JSON にする serde_json と thiserror と、Web の画面の置き場のファイルを配る tower-http と、置き場を絶対パスの型で持つ blitz_file だけを知り、層3・道具・画面・ゲームを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断9」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
 //! チャンク座標を自分の型で持つ。数学の型に blitz_math を使う(blitz_math は glam だけに依存する)。
 //! blitz_terrain_bake は地形の焼き(裁定待ちの語)の層であり、blitz_collision・blitz_engine・blitz_math・thiserror だけを知る。アセットコンパイラとエディターが使い、
@@ -116,7 +116,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 29] = [
     ("blitz_editor_core", &["blitz_file", "blitz_design", "thiserror"]),            // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_check_tools", &["blitz_editor_core", "blitz_editor_web_core", "serde", "serde_json", "thiserror", "ts-rs"]), // 確認用の道具(層5)。ゲートウェイも画面も知らない。ts-rs は機能 typescript のときだけ
-    ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "serde_json", "thiserror", "tokio"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時だけを知る。層3も道具も画面も知らない
+    ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面の置き場を配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
     ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
