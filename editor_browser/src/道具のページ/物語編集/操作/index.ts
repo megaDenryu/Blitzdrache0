@@ -1,0 +1,8 @@
+export type { 入力位置の求め } from './入力位置の求め.ts'
+export type { 下書きの中身, 下書きの読み手 } from './下書きの中身.ts'
+export type { 送る要求 } from './送る要求.ts'
+export type { 物語編集の操作 } from './物語編集の操作.ts'
+export type { コマンドの列を作った結果, 章の選び直し, 適用後の変化, 宛先と文 } from './コマンドの列を作った結果.ts'
+export { コマンドの列を作る } from './コマンドの列を作る.ts'
+export { type 欄の鍵, type 文字の欄の宛先, 宛先の値を読む, 宛先の鍵 } from './文字の欄の宛先.ts'
+export { スカラー値の数, スカラー値の数を入力欄の位置へ換算する, 入力欄の位置をスカラー値の数へ換算する } from './文字位置.ts'
