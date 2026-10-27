@@ -5,7 +5,7 @@
 
 use super::定数の組;
 
-pub(super) const 定数一覧: [定数の組; 10] = [
+pub(super) const 定数一覧: [定数の組; 9] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const 画面の自動テストの語: &str = ",
