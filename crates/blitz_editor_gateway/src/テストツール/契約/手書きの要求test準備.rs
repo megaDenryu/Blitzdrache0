@@ -5,17 +5,26 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::time::Duration;
 
-/// 手書きの要求の種類。
+/// 手書きの要求の方法。
+#[derive(Clone, Copy)]
+pub(crate) enum 要求の方法 {
+    GET,
+    POST,
+}
+
+/// 手書きの要求の種類。接続の扱いのヘッダーを決める。
 #[derive(Clone, Copy)]
 pub(crate) enum 要求の種類 {
-    ふつうのGET,
+    ふつうの要求,
     WebSocketの接続,
 }
 
-/// 手書きの要求。経路・種類・Host・Origin を持ち、ヘッダーは付けるものだけを書く。
+/// 手書きの要求。方法(既定は GET)・経路・種類・本文・Host・Origin を持ち、ヘッダーは付けるものだけを書く。
 pub(crate) struct 手書きの要求 {
+    方法: 要求の方法,
     種類: 要求の種類,
     経路: String,
+    本文: Option<String>,
     ホスト: Option<String>,
     オリジン: Option<String>,
 }
@@ -23,11 +32,23 @@ pub(crate) struct 手書きの要求 {
 impl 手書きの要求 {
     pub(crate) fn new(種類: 要求の種類, 経路: &str) -> Self {
         Self {
+            方法: 要求の方法::GET,
             種類,
             経路: 経路.to_string(),
+            本文: None,
             ホスト: None,
             オリジン: None,
         }
+    }
+
+    pub(crate) fn with方法(mut self, 方法: 要求の方法) -> Self {
+        self.方法 = 方法;
+        self
+    }
+
+    pub(crate) fn with本文(mut self, 本文: Option<String>) -> Self {
+        self.本文 = 本文;
+        self
     }
 
     pub(crate) fn withホスト(mut self, ホスト: Option<String>) -> Self {
@@ -49,7 +70,7 @@ impl 手書きの要求 {
             文面.push_str(&format!("Origin: {オリジン}\r\n"));
         }
         match self.種類 {
-            要求の種類::ふつうのGET => 文面.push_str("Connection: close\r\n"),
+            要求の種類::ふつうの要求 => 文面.push_str("Connection: close\r\n"),
             要求の種類::WebSocketの接続 => 文面.push_str("Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"),
         }
         文面.push_str("\r\n");
