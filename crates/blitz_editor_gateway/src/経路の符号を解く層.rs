@@ -63,7 +63,7 @@ fn try_経路を解く(経路: &str) -> Result<String, 経路を解けない理�
             return Err(経路を解けない理由::符号が壊れている);
         };
         let 値 = u8::try_from(上位 * 16 + 下位).map_err(|_| 経路を解けない理由::符号が壊れている)?;
-        if matches!(値, b'/' | b'\') {
+        if matches!(値, b'/' | b'\\') {
             return Err(経路を解けない理由::符号化された経路区切りを含む);
         }
         解いたバイト列.push(値);

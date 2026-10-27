@@ -16,8 +16,8 @@ use blitz_editor_web_core::{変更の通知, 起動の印};
 use tokio::sync::broadcast;
 
 use crate::ゲートウェイの状態def::ゲートウェイの状態;
-use 動いている実行時def::動いている実行時;
 use crate::{ゲートウェイの起動Error, 待ち受けの設定, 要求の届け先, 配信のURL};
+use 動いている実行時def::動いている実行時;
 
 /// 動いているゲートウェイとは、待ち受けを始めたWebゲートウェイのことである。止めるか捨てると、待ち受けと全部の接続を閉じ、実行時のスレッドが終わるまで待つ。
 #[derive(Debug)]
