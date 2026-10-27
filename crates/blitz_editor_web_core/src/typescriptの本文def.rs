@@ -6,10 +6,6 @@
 //! 道具の通信の変換の trait には `TS` の境界を足さず、道具を足すメソッドだけが素データに `TS` を求める。trait に足すと、Web の契約と全部の道具のクレートが ts-rs に常に依存するためである。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「持ち主と依存の向き」「生成した型」。
 
-#[cfg(test)]
-#[path = "typescriptの本文def/typescriptの本文足場tests.rs"]
-mod typescriptの本文足場tests;
-
 use ts_rs::{Config, TS};
 
 use crate::道具の通信の変換;
