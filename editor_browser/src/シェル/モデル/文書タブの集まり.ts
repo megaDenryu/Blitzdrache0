@@ -1,0 +1,50 @@
+import type { 文書タブ, 文書タブの番号 } from './文書タブ.ts'
+
+// 文書タブの集まりとは、開いている文書タブを開いた順に並べ、そのうち1つを選んでいる状態のことである。
+// 追加・選ぶ・閉じるのたびに、変化の知らせ先を呼ぶ。
+export class 文書タブの集まり {
+    private readonly 並び: 文書タブ[] = []
+    private 選んでいる番号: 文書タブの番号 | null = null
+    private 次の番号 = 1
+
+    constructor(private readonly 変化の知らせ先: () => void) {}
+
+    // 作る関数は、払い出した番号を受けてタブを作る。番号の払い出しをこの集まりに閉じるためである。
+    追加して選ぶ(作る: (番号: 文書タブの番号) => 文書タブ): 文書タブ {
+        const タブ = 作る(this.次の番号)
+        this.次の番号 += 1
+        this.並び.push(タブ)
+        this.選んでいる番号 = タブ.番号
+        this.変化の知らせ先()
+        return タブ
+    }
+
+    全部(): readonly 文書タブ[] {
+        return this.並び
+    }
+
+    識別子で探す(識別子: number): 文書タブ | undefined {
+        return this.並び.find((タブ) => タブ.基準().識別子 === 識別子)
+    }
+
+    選んでいるタブ(): 文書タブ | null {
+        return this.並び.find((タブ) => タブ.番号 === this.選んでいる番号) ?? null
+    }
+
+    選ぶ(番号: 文書タブの番号): void {
+        if (!this.並び.some((タブ) => タブ.番号 === 番号)) return
+        this.選んでいる番号 = 番号
+        this.変化の知らせ先()
+    }
+
+    // 選んでいるタブを閉じたときは、閉じた位置の隣のタブを選ぶ。
+    閉じる(番号: 文書タブの番号): void {
+        const 位置 = this.並び.findIndex((タブ) => タブ.番号 === 番号)
+        if (位置 < 0) return
+        this.並び.splice(位置, 1)
+        if (this.選んでいる番号 === 番号) {
+            this.選んでいる番号 = this.並び[Math.min(位置, this.並び.length - 1)]?.番号 ?? null
+        }
+        this.変化の知らせ先()
+    }
+}

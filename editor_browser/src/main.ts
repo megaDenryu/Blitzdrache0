@@ -1,28 +1,18 @@
-import { div, DocumentBodyC } from 'sengen-ui'
 import { 幅の区分の見張り } from './シェル/幅の区分/index.ts'
+import { 型を消す } from './シェル/道具のページの契約/index.ts'
+import { シェルを起動する } from './シェル/起動/シェルを起動する.ts'
+import { 確認用のメモのページの登録 } from './道具のページ/確認用のメモ/index.ts'
+import { 確認用の数の並びのページの登録 } from './道具のページ/確認用の数の並び/index.ts'
 import { Web通信, 変更の通知の接続, 経路 } from './通信/index.ts'
 
-// コンポジションルート。通信の層と幅の区分の見張りを作ってつなぐ。
-// シェルの画面と道具のページの登録は、このあと足す。ここでは、つながったことが画面の文で分かる程度に留める。
+// コンポジションルート。ブラウザの機能(fetch・WebSocket・matchMedia)を通信の層と見張りへ渡し、道具のページを登録して、シェルを起動する。
+// 道具を1つ足すときに書き換えるのは、この登録の行だけである。
 function 起動する(): void {
     const 通信 = new Web通信((入力, 設定) => window.fetch(入力, 設定))
     const 通知の接続先 = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${経路.変更の通知}`
     const 接続 = new 変更の通知の接続(通知の接続先, (url) => new WebSocket(url))
     const 見張り = new 幅の区分の見張り((条件) => window.matchMedia(条件))
-
-    const 接続の表示 = div({ text: `通知の接続: ${接続.状態()}` })
-    const 幅の表示 = div({ text: `幅の区分: ${見張り.今の区分()}` })
-    const 保存先の表示 = div({ text: '保存先の一覧: 取得中' })
-    new DocumentBodyC().childs([div().childs([接続の表示, 幅の表示, 保存先の表示])])
-
-    接続.状態を購読する((状態) => 接続の表示.setTextContent(`通知の接続: ${状態}`))
-    接続.通知を購読する((通知) => 接続の表示.setTextContent(`通知の接続: ${接続.状態()}(最後の通知: ${通知.種類})`))
-    見張り.購読する((区分) => 幅の表示.setTextContent(`幅の区分: ${区分}`))
-    接続.開始する()
-
-    void 通信.保存先を一覧する().then((結果) => {
-        保存先の表示.setTextContent(`保存先の一覧: ${結果.種類}`)
-    })
+    シェルを起動する({ 通信, 接続, 見張り }, [型を消す(確認用のメモのページの登録), 型を消す(確認用の数の並びのページの登録)])
 }
 
 起動する()
