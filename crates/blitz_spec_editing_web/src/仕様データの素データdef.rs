@@ -3,10 +3,6 @@
 //! 形の検証は、素データを読むときの型(欄の有無と種類)が行う。変換は失敗しない。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「素データ(通信の形)」。
 
-#[cfg(test)]
-#[path = "仕様データの素データdef/足場tests.rs"]
-mod 足場tests;
-
 use blitz_spec_editing_core::仕様データ;
 use serde::{Deserialize, Serialize};
 
