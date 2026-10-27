@@ -2,6 +2,10 @@
 //! コマンドの素データ1つが、置き換えのコマンド1つになる。仕様データとの変換は、保存の形と同じ JSON の配列の値を経由する。形の検証は、仕様データ側が行う。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「素データ(通信の形)」。
 
+#[cfg(test)]
+#[path = "仕様データの素データdef/足場tests.rs"]
+mod 足場tests;
+
 use blitz_spec_editing_core::仕様データ;
 use serde::{Deserialize, Serialize};
 

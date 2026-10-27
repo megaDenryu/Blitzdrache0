@@ -1,7 +1,7 @@
 //! 仕様編集の道具の通信の変換(ネイティブ版エディターの層5のうち、Web の契約を知る側)。
 //!
 //! 仕様編集の道具のコア(`blitz_spec_editing_core`)と Web の契約を結ぶ。素データ(通信の形)の型と、素データと編集ファイルの変換と、道具の通信の変換の実装を持つ。
-//! 素データの型の名前と JSON の形は、移植元(GameScriptingTheory)の `crates/editor_server/src/spec_repository/raw_data.rs` と同じである。ブラウザの編集モデルを、取り込みの置き場だけ変えて移せるようにするためである。
+//! 素データの型の名前と JSON の形は、移植元(GameScriptingTheory)の `crates/editor_server/src/spec_repository/raw_data.rs` と同じである。ブラウザの編集モデルを、取り込み先だけ変えて移せるようにするためである。
 //! 機能 `typescript` のときだけ ts-rs で素データの TypeScript の宣言を出し、実行ファイル `spec_editing_typescript` が本文を標準出力へ出す(`cargo xtask contract-export` が書く)。
 //! 層6が、ビルドの種類と起動の仕方に依らずこの道具を登録する。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」「素データ」。
