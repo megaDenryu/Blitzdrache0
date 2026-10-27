@@ -1,5 +1,5 @@
 //! 他のサイトから来た要求の契約は、ゲートウェイが、他のサイトの Origin・`Origin: null`・DNS の名前の Host を持つ要求を、HTTP の入口(GET と POST)でも WebSocket の接続でも 403 で断り、Origin が無い要求と Origin が Host と一致する要求を通すことを守る。
-//! 参照: `_doc/設計/エディターのWeb配信基盤の段1の実装の設計.md`「接続の検査」と「回帰テスト」。
+//! 参照: `_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「接続の検査」と「回帰テスト」。
 #![allow(clippy::unwrap_used)]
 
 use std::sync::Arc;

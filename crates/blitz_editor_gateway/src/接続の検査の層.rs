@@ -1,5 +1,5 @@
 //! 接続の検査を、全部の入口と WebSocket の接続の要求に当てる axum の層。断る状態の番号は 403 である。
-//! 参照: `_doc/設計/エディターのWeb配信基盤の段1の実装の設計.md`「接続の検査」。
+//! 参照: `_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「接続の検査」。
 
 use axum::extract::Request;
 use axum::http::StatusCode;
