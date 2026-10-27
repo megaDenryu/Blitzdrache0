@@ -1,0 +1,17 @@
+import { globalStyle, style } from '@vanilla-extract/css'
+import { 見た目 } from '../../../シェル/道具のページの契約/共通の見た目.css.ts'
+
+export const 結果の印 = { attribute: 'data-result', value: { 失敗: 'failed', 成功: 'done' } } as const
+
+export const 道具の帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+
+export const ファイル入力のクラス = style({ display: 'none' })
+
+export const 結果の文のクラス = style({ padding: '4px 8px', borderRadius: 見た目.寸法.角丸, fontSize: 見た目.文字.小さい, ':empty': { display: 'none' } })
+
+globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の印.value.失敗}"]`, {
+    backgroundColor: 見た目.色.危険の面,
+    color: 見た目.色.危険の文字,
+})
+
+globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の印.value.成功}"]`, { color: 見た目.色.弱い文字 })

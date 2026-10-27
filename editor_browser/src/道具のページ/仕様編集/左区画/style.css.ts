@@ -53,4 +53,4 @@ export const バリアントの見出しのクラス = style({
 
 export const バリアントの見出しの操作のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
 
-export const タグの表示のクラス = style({ fontWeight: 'bold' })
+export const タグの枠のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 14em', minWidth: 0 })
