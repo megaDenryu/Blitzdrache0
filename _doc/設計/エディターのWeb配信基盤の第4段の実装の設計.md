@@ -67,7 +67,7 @@
 
 ### ページの状態と送り方
 
-- 上の「文書保管型のページは…」の6つの規則を実装する部品である。画面の部品は、この部品の口(操作を渡す・文字の欄の下書きを置く・確定する・最後に映した文書と下書きと送信中かを読む)だけを呼び、窓口を直接呼ばない。規則を画面の部品ごとに書き散らさないためである
+- 上の「この段で決めたこと」の文書保管型のページの6つの規則を実装する部品である。画面の部品は、この部品の口(操作を渡す・文字の欄の下書きを置く・確定する・最後に映した文書と下書きと送信中かを読む)だけを呼び、窓口を直接呼ばない。規則を画面の部品ごとに書き散らさないためである
 - この部品は、文書を生成した型(`仕様データの素データ`)で持ち、操作を「素データを受けて新しい素データを返すもの」として受ける。編集モデルの型を知らない。編集モデル(U2)と並列に作れるようにするためである。画面の部品が、編集モデルの操作を素データの操作へ包んで渡す
 - 名前と署名の細部は U3 の兵士が決め、U3 の検収で大佐が固める
 
@@ -156,7 +156,7 @@
 ### U1 の命令(兵士Sonnet高)
 
 - 目的: 仕様編集の道具のコアと道具の通信の変換を Rust で作り、エディターへ登録し、移植元の仕様データを画面なしの起動で読み書きできることを確かめる
-- 読むもの: この文書の「この段で決めたこと」「持ち主と依存の向き」「素データ」「保存の形と編集ファイル」「editor-web-check の筋書き」「共有するファイルと持ち主」「回帰テスト」。設計正本の判断3と判断4。見本として `crates/blitz_editor_check_tools/`(全部)と `crates/blitz_chunk_editing_core/src/世界/世界のファイルdef.rs`(拡張子の定数の置き方)。`crates/blitz_editor_core/src/` の `編集できるファイル`・`保存できるファイル`・`保存の内容` の定義。`crates/blitz_editor_web_core/src/道具の通信の変換def.rs` と `typescriptの本文def.rs`。層6の登録の所(`crates/blitz_editor/src/イベントループの受け手def.rs` と `画面なしの起動def.rs` の `確認用の道具を足す` を使う所)。`xtask/src/エディターのweb確認.rs` とその下。`xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs`。`xtask/src/conform/依存の白リスト/ledger.rs`。README の ts-rs の採用審査の節。移植元(このリポジトリと同じ親フォルダの `GameScriptingTheory`)の `crates/editor_server/src/spec_repository/`(全部)・`crates/editor_server/src/contract.rs`・`crates/editor_server/tests/spec_validation.rs`・`editor_data/仕様データ.json`・`editor_web/src/ツール/仕様編集/編集モデル/初期仕様データを作る.ts` と `テスト用シート.ts` と `素データ変換.ts`。`editor_browser/src/生成/仕様編集.ts`(大佐の手書き)。`.claude/規約/テストの方針.md`
+- 読むもの: この文書の「この段で決めたこと」「持ち主と依存の向き」「素データ」「保存の形と編集ファイル」「editor-web-check の筋書き」「共有するファイルと持ち主」「回帰テスト」。設計正本の判断3と判断4。見本として `crates/blitz_editor_check_tools/`(全部)と `crates/blitz_chunk_editing_core/src/世界/世界のファイルdef.rs`(拡張子の定数の置き方)。`crates/blitz_editor_core/src/` の `編集できるファイル`・`保存できるファイル`・`保存の内容` の定義。`crates/blitz_editor_web_core/src/道具の通信の変換def.rs` と `typescriptの本文def.rs`。層6の登録の所(`crates/blitz_editor/src/イベントループの受け手def.rs` と `画面なしの起動def.rs` の `確認用の道具を足す` を使う所)。`xtask/src/エディターのweb確認.rs` とその下。`xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs`。`xtask/src/conform/依存の白リスト/ledger.rs`。README のうち、ts-rs の採用審査を書いた所。移植元(このリポジトリと同じ親フォルダの `GameScriptingTheory`)の `crates/editor_server/src/spec_repository/`(全部)・`crates/editor_server/src/contract.rs`・`crates/editor_server/tests/spec_validation.rs`・`editor_data/仕様データ.json`・`editor_web/src/ツール/仕様編集/編集モデル/初期仕様データを作る.ts` と `テスト用シート.ts` と `素データ変換.ts`。`editor_browser/src/生成/仕様編集.ts`(大佐の手書き)。`.claude/規約/テストの方針.md`
 - 書くもの:
   1. `crates/blitz_spec_editing_core`(ワークスペースへ登録)。編集ファイル・置き換えのコマンド・取り消しの材料・保存の形の版1・検証の誤りの型・拡張子の定数・新しい編集ファイルの中身。回帰テスト2つと見本の JSON(`src/テストツール.rs` の冒頭に、通す境界と守る約束を1行ずつ書く)
   2. `crates/blitz_spec_editing_web`(ワークスペースへ登録)。道具の通信の変換の実装・素データの型(ts-rs は機能 `typescript` の optional)・編集ファイルとの変換・実行ファイル `spec_editing_typescript`(`required-features = ["typescript"]`。出す本文は上の「素データ」の形であり、大佐の手書きの `editor_browser/src/生成/仕様編集.ts` と宣言が同じ意味になること)

@@ -1,5 +1,5 @@
 //! 値オブジェクト基底型: 仕様シートが定義する独自型が土台に取る組み込みの型の区別の、通信の形。JSON の文字列(`string`・`number`・`boolean`・`enum`)と1対1に対応する。
-//! 名前と形は移植元(GameScriptingTheory)の `crates/editor_server/src/spec_repository/raw_data.rs` と同じであり、ブラウザの編集モデルを移植元から移せるようにする。
+//! 名前と形は移植元(GameScriptingTheory)の editor_server の仕様データの素データの型と同じであり、ブラウザの編集モデルを移植元から移せるようにする。
 //! 道具のコアの `値オブジェクトの基底型Kind` との変換は、網羅した対応で書く。どちらかの選択肢が増えるとコンパイルが止まる。
 
 use blitz_spec_editing_core::値オブジェクトの基底型Kind;
