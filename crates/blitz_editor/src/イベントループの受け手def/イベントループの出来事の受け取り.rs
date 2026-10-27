@@ -18,9 +18,17 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
         self.出していない失敗を出す();
     }
 
+    // 描画の要求の前に Web の画面のパネルへ表示を渡し、後にパネルが求めた操作を行う。描画以外の出来事は、パネルの表示も求めも変えないため、何もしない。
     fn window_event(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
+        let 描画の要求か = matches!(ウィンドウの出来事, WindowEvent::RedrawRequested);
+        if 描画の要求か {
+            self.web画面へ表示を渡す();
+        }
         if let Some(ウィンドウ) = &mut self.ウィンドウ {
             ウィンドウ.onウィンドウの出来事(イベントループ, ウィンドウの識別子, ウィンドウの出来事);
+        }
+        if 描画の要求か {
+            self.web画面の求めを行う();
         }
     }
 

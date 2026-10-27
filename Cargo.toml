@@ -70,6 +70,8 @@ egui-winit = { version = "0.32", default-features = false }
 sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "118a54138adae433165c1e5b131018dbd7567081" }
 # 参照: README「利用ライブラリ」rfd の採用審査。OS 標準のファイル選択と確認の画面専用、blitz_editor_view(エディター基盤の画面)のみが依存する(判断19)
 rfd = "0.15"
+# 参照: README「利用ライブラリ」qrcode の採用審査。Web の画面のパネルの QR コードの升目を作る専用、blitz_editor_view(エディター基盤の画面)のみが依存する。既定機能(image と svg)を切り、画像のクレートを引かない
+qrcode = { version = "0.14", default-features = false }
 # 参照: README「利用ライブラリ」winresource の採用審査。エディターの実行ファイルへアプリのアイコンを Windows のリソースとして埋め込む専用、
 # blitz_editor のビルドスクリプトだけが組み立て用の依存として使う。既定機能の toml を切り、依存の木に増えるのを version_check だけにする
 winresource = { version = "0.1", default-features = false }
