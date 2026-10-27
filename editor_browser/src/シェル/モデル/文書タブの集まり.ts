@@ -39,11 +39,13 @@ export class 文書タブの集まり {
         this.変化の知らせ先()
     }
 
-    // 選んでいるタブを閉じたときは、閉じた位置の隣のタブを選ぶ。
+    // 選んでいるタブを閉じたときは、閉じた位置の隣のタブを選ぶ。閉じたタブの映し終えを待つ送信は、映せなかったとして終わらせる。
     閉じる(番号: 文書タブの番号): void {
-        const 位置 = this.並び.findIndex((タブ) => タブ.番号 === 番号)
-        if (位置 < 0) return
+        const 閉じるタブ = this.並び.find((タブ) => タブ.番号 === 番号)
+        if (閉じるタブ === undefined) return
+        const 位置 = this.並び.indexOf(閉じるタブ)
         this.並び.splice(位置, 1)
+        閉じるタブ.閉じる()
         if (this.選んでいる番号 === 番号) {
             this.選んでいる番号 = this.並び[Math.min(位置, this.並び.length - 1)]?.番号 ?? null
         }
