@@ -41,7 +41,9 @@ impl ブラウザ側 {
             .current_dir(self.リポジトリのルート.外部の道具へ渡すパス())
             .status()
             .map_err(ブラウザ側の取り揃えError::起動できなかった)?;
-        終了状態.success().then_some(()).ok_or(ブラウザ側の取り揃えError::失敗した { 命令: "git submodule update --init", 終了状態 })
+        終了状態.success().then_some(()).ok_or(ブラウザ側の取り揃えError::失敗した {
+            命令: "git submodule update --init", 終了状態
+        })
     }
 
     /// 導入した版の記録が無いか、依存の固定より古ければ、導入し直す。npm は導入のたびに記録を書き直す。

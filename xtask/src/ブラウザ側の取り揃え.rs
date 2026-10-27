@@ -8,7 +8,7 @@ pub(crate) mod ブラウザ側def;
 
 use std::process::ExitCode;
 
-use crate::リポジトリのパス::{リポジトリの中の木を組み立てる, リポジトリのルート};
+use crate::リポジトリのパス::{リポジトリのルート, リポジトリの中の木を組み立てる};
 use ブラウザ側def::ブラウザ側;
 
 pub(crate) fn ブラウザ側を取り揃える() -> ExitCode {
