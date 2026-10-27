@@ -24,6 +24,7 @@ blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }
+blitz_story_editing_web = { path = "../blitz_story_editing_web" }
 sengen_egui = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

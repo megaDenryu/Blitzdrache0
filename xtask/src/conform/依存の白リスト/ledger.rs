@@ -199,6 +199,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 32] = [
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_spec_editing_web", // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "sengen_egui", // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
             "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
             "serde_json",  // 利用者ごとの設定のファイルの形
