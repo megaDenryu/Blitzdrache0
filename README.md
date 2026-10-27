@@ -245,7 +245,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 判断1（操作コマンドはTS側1実装）・判断2（永続化境界）を支える型契約の正本をRust側に置くという設計判断（`_doc/設計/ゲーム開発用エディター基盤.md`）に必須
 - 再構築判定: (a) 導出可能な定型変換。型情報からの機械的な文字列生成であり、自作の動機が薄い
 - 差し替えコスト: 低。`editor_server`の`typescript`フィーチャの中に閉じ、既定ビルドでは依存しない（`optional = true`）
-- 制約: `editor_server`と、Web の契約の`blitz_editor_web_core`と、確認用の道具の`blitz_editor_check_tools`と、仕様編集の道具の通信の変換の`blitz_spec_editing_web`だけが依存する（どれも`typescript`フィーチャのみ）。後の3つはエディターのWeb配信基盤の第2段(`blitz_spec_editing_web`は第4段)で足し、ブラウザ(`editor_browser`)が使う型を、`TypeScriptの本文`で組み立てて標準出力へ出し、`cargo xtask contract-export`が書いて検証の手順の`contract-check`が照合する。エディターの実行ファイルとインストーラーには入らない
+- 制約: `editor_server`と、Web の契約の`blitz_editor_web_core`と、確認用の道具の`blitz_editor_check_tools`と、仕様編集の道具の通信の変換の`blitz_spec_editing_web`と、物語編集の道具の通信の変換の`blitz_story_editing_web`だけが依存する（どれも`typescript`フィーチャのみ）。後の4つはエディターのWeb配信基盤の第2段(`blitz_spec_editing_web`は第4段、`blitz_story_editing_web`は第3段前半)で足し、ブラウザ(`editor_browser`)が使う型を、`TypeScriptの本文`で組み立てて標準出力へ出し、`cargo xtask contract-export`が書いて検証の手順の`contract-check`が照合する。エディターの実行ファイルとインストーラーには入らない
 
 ### graphite — 型付きのグラフの記述言語（Issue #187 の作業Cで採用を決め、依存は作業G1で入れた）
 
