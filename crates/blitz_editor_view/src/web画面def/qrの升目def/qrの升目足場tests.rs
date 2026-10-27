@@ -2,11 +2,11 @@
 
 use super::{QRの升目, QRの升目の生成Error};
 
-const 確かめるurl: &str = "http://192.168.0.5:7903/";
+const 確かめるURL: &str = "http://192.168.0.5:7903/";
 
 #[test]
 fn urlから作った升目の一辺は版の規則に合う() -> Result<(), QRの升目の生成Error> {
-    let 升目 = QRの升目::try_from文(確かめるurl)?;
+    let 升目 = QRの升目::try_from文(確かめるURL)?;
     let 一辺 = 升目.一辺の升目の数();
     assert_eq!((一辺 - 17) % 4, 0, "一辺 {一辺} が 17 + 4 × 版にならない");
     assert!((21..=29).contains(&一辺), "24文字の URL は版1から3に収まるはずが、一辺が {一辺} になった");
@@ -16,7 +16,7 @@ fn urlから作った升目の一辺は版の規則に合う() -> Result<(), QR�
 
 #[test]
 fn 暗い矩形は白い縁の内側に収まり一つ以上ある() -> Result<(), QRの升目の生成Error> {
-    let 升目 = QRの升目::try_from文(確かめるurl)?;
+    let 升目 = QRの升目::try_from文(確かめるURL)?;
     let 全体 = 升目.全体の矩形(8.0);
     let 矩形の並び = 升目.暗い連なりの矩形の並び(8.0);
     assert!(!矩形の並び.is_empty(), "暗い矩形が1つも無い");
