@@ -8,8 +8,8 @@ use std::time::Duration;
 /// 手書きの要求の方法。
 #[derive(Clone, Copy)]
 pub(crate) enum 要求の方法 {
-    GET,
-    POST,
+    Get,
+    Post,
 }
 
 /// 手書きの要求の種類。接続の扱いのヘッダーを決める。
@@ -32,7 +32,7 @@ pub(crate) struct 手書きの要求 {
 impl 手書きの要求 {
     pub(crate) fn new(種類: 要求の種類, 経路: &str) -> Self {
         Self {
-            方法: 要求の方法::GET,
+            方法: 要求の方法::Get,
             種類,
             経路: 経路.to_string(),
             本文: None,
