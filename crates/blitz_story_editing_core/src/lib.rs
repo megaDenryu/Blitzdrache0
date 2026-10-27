@@ -11,6 +11,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "ブロック識別子def.rs"]
 mod ブロック識別子def;
 #[path = "ブロックdef.rs"]
@@ -21,6 +25,8 @@ mod ブロックの中身def;
 mod 意図メモdef;
 #[path = "改訂def.rs"]
 mod 改訂def;
+#[path = "保存の形def.rs"]
+mod 保存の形def;
 #[path = "文def.rs"]
 mod 文def;
 #[path = "文の中の位置def.rs"]
@@ -49,6 +55,7 @@ pub use ブロックdef::ブロック;
 pub use ブロックの中身def::ブロックの中身;
 pub use 意図メモdef::意図メモ;
 pub use 改訂def::改訂;
+pub use 保存の形def::物語帳の読み込みError;
 pub use 文def::文;
 pub use 文の中の位置def::文の中の位置;
 pub use 物語帳def::物語帳;

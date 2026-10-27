@@ -2,16 +2,20 @@
 
 /// 改訂とは、移植元の保存の楽観ロックの通し番号のことである。この道具は保存の内容から読み、変えずに書き戻す。編集ファイルの照合には使わない。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct 改訂(u32);
+pub struct 改訂 {
+    通し番号: u32,
+}
 
 impl 改訂 {
     /// 通し番号から改訂を作る。
     pub fn new(通し番号: u32) -> Self {
-        Self(通し番号)
+        Self {
+            通し番号
+        }
     }
 
     /// 通し番号。
     pub fn 通し番号(&self) -> u32 {
-        self.0
+        self.通し番号
     }
 }
