@@ -3,7 +3,6 @@
 
 use std::net::SocketAddr;
 
-use super::変更の通知の読み手test準備::変更の通知の読み手;
 use super::手書きの要求test準備::{手書きの要求, 要求の方法, 要求の種類};
 
 /// テスト用の利用者。ゲートウェイの接続先を持つ。
@@ -45,13 +44,6 @@ impl テスト用の利用者 {
     /// POST の入口へ、本文の文字列をそのまま送る。JSON として読めない本文を送るときに使う。
     pub(crate) fn 本文の文字列を書く(&self, 経路: &str, 本文: &str) -> 本文をjsonで読んだ応答 {
         self.送る(self.要求(要求の種類::ふつうの要求, 経路).with方法(要求の方法::Post).with本文(Some(本文.to_string())))
-    }
-
-    /// 変更の通知の WebSocket へつなぐ。切り替えに失敗したら落とす。
-    pub(crate) fn 変更の通知へつなぐ(&self) -> 変更の通知の読み手 {
-        let 応答 = self.要求(要求の種類::WebSocketの接続, "/api/変更の通知").送る(self.接続先);
-        assert_eq!(応答.状態の番号(), 101, "WebSocket へ切り替わらなかった");
-        応答.into変更の通知の読み手()
     }
 
     fn 要求(&self, 種類: 要求の種類, 経路: &str) -> 手書きの要求 {

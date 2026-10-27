@@ -1,10 +1,8 @@
-//! 受け取った応答の準備。手書きの要求が受けた HTTP の応答の状態の番号を読み、続けて本文を JSON として読むか、WebSocket の変更の通知の読み手になる。
+//! 受け取った応答の準備。手書きの要求が受けた HTTP の応答の状態の番号を読み、続けて本文を JSON として読む。
 #![allow(clippy::unwrap_used)]
 
 use std::io::{BufRead, BufReader, Read};
 use std::net::TcpStream;
-
-use super::変更の通知の読み手test準備::変更の通知の読み手;
 
 /// 受け取った応答。状態の番号と、状態行より後を読む読み手を持つ。
 pub(crate) struct 受け取った応答 {
@@ -34,12 +32,6 @@ impl 受け取った応答 {
             return serde_json::Value::Null;
         }
         serde_json::from_str(&本文).unwrap_or(serde_json::Value::String(本文))
-    }
-
-    /// ヘッダーを読み飛ばし、WebSocket の枠を読む変更の通知の読み手になる。
-    pub(crate) fn into変更の通知の読み手(mut self) -> 変更の通知の読み手 {
-        self.ヘッダーを読み飛ばす();
-        変更の通知の読み手::new(self.読み手)
     }
 
     fn ヘッダーを読み飛ばす(&mut self) {
