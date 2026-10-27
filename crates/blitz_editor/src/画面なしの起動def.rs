@@ -11,15 +11,14 @@ mod 標準入力の見張りdef;
 mod 確認用の道具def;
 
 use std::iter::Peekable;
-use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス};
-use blitz_editor_gateway::{ポートの方式, ポート番号, 動いているゲートウェイ, 待ち受けの設定, 待ち受け範囲};
-use blitz_editor_web_core::{プロジェクト置き場, 起動の印, 道具の通信の変換の登録簿のビルダー};
+use blitz_editor_gateway::{ポートの方式, ポート番号, 待ち受けの設定, 待ち受け範囲};
+use blitz_editor_web_core::{プロジェクト置き場, 道具の通信の変換の登録簿のビルダー};
 use winit::event_loop::EventLoopProxy;
 
-use crate::イベントループの受け手def::{イベントループの届け先def::イベントループの届け先, 要求を受けて返す係def::要求を受けて返す係};
+use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::起動の指定def::起動の指定の読み込みError;
@@ -64,17 +63,15 @@ impl 画面なしの起動の指定 {
         self.ポートの方式
     }
 
-    /// 確認用の道具を登録した要求を受けて返す係を作り、「このPCだけ」でゲートウェイを起動し、標準入力の見張りを始めて、配信の URL の行を標準出力へ出す。
-    /// 見張りを始められなければ、起動したゲートウェイを手放して(止まる)失敗を返す。
-    pub(crate) fn try_始める(self, 出来事の送り手: EventLoopProxy<エディターの利用者の出来事>) -> Result<(要求を受けて返す係, 動いているゲートウェイ), エディターの起動Error> {
+    /// 確認用の道具を登録した Web配信を作り、「このPCだけ」でゲートウェイを起動し、標準入力の見張りを始めて、配信の URL の行を標準出力へ出す。利用者ごとの設定は持たない。
+    /// 見張りを始められなければ、Web配信を手放して(ゲートウェイが止まる)失敗を返す。
+    pub(crate) fn try_始める(self, 出来事の送り手: EventLoopProxy<エディターの利用者の出来事>) -> Result<Web配信, エディターの起動Error> {
         let 設定 = 待ち受けの設定::new(待ち受け範囲::このPCだけ, self.ポートの方式());
         let 登録簿 = 道具の通信の変換の登録簿のビルダー::default().with道具(確認用のメモの道具).try_into登録簿()?;
-        let 起動の印 = 起動の印::from今の時刻と乱数の種();
-        let 係 = 要求を受けて返す係::new(登録簿, Some(プロジェクト置き場::new(self.置き場)), 起動の印.clone());
-        let 届け先 = Arc::new(イベントループの届け先::new(出来事の送り手.clone()));
-        let ゲートウェイ = 動いているゲートウェイ::try_起動(設定, 起動の印, 届け先, 係.通知の送信側())?;
+        let mut web配信 = Web配信::new(登録簿, Some(プロジェクト置き場::new(self.置き場)), 出来事の送り手.clone(), None);
+        let 配信のurl = web配信.try_ゲートウェイを起動する(設定)?;
         標準入力の見張りdef::標準入力が閉じたら終えるよう知らせる(出来事の送り手).map_err(エディターの起動Error::標準入力の見張りを始められなかった)?;
-        println!("{配信のURLの行の前置き}{}", ゲートウェイ.配信のurl());
-        Ok((係, ゲートウェイ))
+        println!("{配信のURLの行の前置き}{配信のurl}");
+        Ok(web配信)
     }
 }
