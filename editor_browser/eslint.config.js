@@ -13,6 +13,8 @@ const 通信 = '通信'
 // 先に書いた要素が先に当たるため、契約を シェル より前に置く。
 const 道具のページの契約 = '道具のページの契約'
 const シェル = 'シェル'
+// 道具のページの編集モデルは、画面と通信を知らない純粋な TypeScript であり、生成した型だけを知る。
+const 編集モデル = '編集モデル'
 const 道具のページ = '道具のページ'
 const コンポジションルート = 'main'
 // SengenUI は Git サブモジュールであり、本リポジトリの層の対象外。知ってよい層だけが参照する。
@@ -42,6 +44,7 @@ export default tseslint.config(
                 { type: 通信, mode: 'full', pattern: ['src/通信/**'] },
                 { type: 道具のページの契約, mode: 'full', pattern: ['src/シェル/道具のページの契約/**'] },
                 { type: シェル, mode: 'full', pattern: ['src/シェル/**'] },
+                { type: 編集モデル, mode: 'full', pattern: ['src/道具のページ/*/編集モデル/**'] },
                 { type: 道具のページ, mode: 'full', pattern: ['src/道具のページ/**'] },
                 { type: コンポジションルート, mode: 'full', pattern: ['src/main.ts'] },
                 { type: SengenUI, mode: 'full', pattern: ['submodules/SengenUI/**'] },
@@ -59,10 +62,11 @@ export default tseslint.config(
                         { from: [通信], allow: [通信, 生成] },
                         { from: [道具のページの契約], allow: [道具のページの契約, 生成, SengenUI] },
                         { from: [シェル], allow: [シェル, 道具のページの契約, 通信, 生成, SengenUI] },
-                        { from: [道具のページ], allow: [道具のページ, 道具のページの契約, 生成, SengenUI] },
+                        { from: [編集モデル], allow: [編集モデル, 生成] },
+                        { from: [道具のページ], allow: [道具のページ, 編集モデル, 道具のページの契約, 生成, SengenUI] },
                         {
                             from: [コンポジションルート],
-                            allow: [コンポジションルート, シェル, 道具のページの契約, 道具のページ, 通信, 生成, SengenUI],
+                            allow: [コンポジションルート, シェル, 道具のページの契約, 道具のページ, 編集モデル, 通信, 生成, SengenUI],
                         },
                     ],
                 },
