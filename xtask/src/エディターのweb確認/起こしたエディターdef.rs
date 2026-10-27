@@ -12,7 +12,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use blitz_file::{ファイル名, 絶対ディレクトリパス, 絶対ファイルパス, 相対ディレクトリパス};
+use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::確認の失敗def::確認の失敗;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
