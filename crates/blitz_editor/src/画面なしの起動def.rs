@@ -13,7 +13,7 @@ use std::iter::Peekable;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_check_tools::確認用の道具を足す;
 use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス};
-use blitz_editor_gateway::{ポートの方式, ポート番号, 待ち受けの設定, 待ち受け範囲};
+use blitz_editor_gateway::{Webの画面の置き場, ポートの方式, ポート番号, 待ち受けの設定, 待ち受け範囲};
 use blitz_editor_web_core::{プロジェクト置き場, 道具の通信の変換の登録簿のビルダー};
 use winit::event_loop::EventLoopProxy;
 
@@ -61,12 +61,12 @@ impl 画面なしの起動の指定 {
         self.ポートの方式
     }
 
-    /// 確認用の道具を登録した Web配信を作り、「このPCだけ」でゲートウェイを起動し、標準入力の見張りを始めて、配信の URL の行を標準出力へ出す。利用者ごとの設定は持たない。
+    /// 確認用の道具を登録した Web配信を作り、「このPCだけ」でゲートウェイを起動し、標準入力の見張りを始めて、配信の URL の行を標準出力へ出す。利用者ごとの設定は持たない。Web の画面の置き場は、ウィンドウのある起動と同じものを受ける。
     /// 見張りを始められなければ、Web配信を手放して(ゲートウェイが止まる)失敗を返す。
-    pub(crate) fn try_始める(self, 出来事の送り手: EventLoopProxy<エディターの利用者の出来事>) -> Result<Web配信, エディターの起動Error> {
+    pub(crate) fn try_始める(self, 出来事の送り手: EventLoopProxy<エディターの利用者の出来事>, 画面の置き場: Webの画面の置き場) -> Result<Web配信, エディターの起動Error> {
         let 設定 = 待ち受けの設定::new(待ち受け範囲::このPCだけ, self.ポートの方式());
         let 登録簿 = 確認用の道具を足す(道具の通信の変換の登録簿のビルダー::default()).try_into登録簿()?;
-        let mut web配信 = Web配信::new(登録簿, Some(プロジェクト置き場::new(self.置き場)), 出来事の送り手.clone(), None);
+        let mut web配信 = Web配信::new(登録簿, Some(プロジェクト置き場::new(self.置き場)), 出来事の送り手.clone(), None, 画面の置き場);
         let 配信のurl = web配信.try_ゲートウェイを起動する(設定)?;
         標準入力の見張りdef::標準入力が閉じたら終えるよう知らせる(出来事の送り手).map_err(エディターの起動Error::標準入力の見張りを始められなかった)?;
         println!("{配信のURLの行の前置き}{配信のurl}");

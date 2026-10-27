@@ -9,12 +9,16 @@ workspace = true
 # Web ゲートウェイ。axum と tokio の実行時を自分のスレッドで持ち、待ち受けと接続の検査と入口を受け持つ。
 # axum の ws の機能は変更の通知の WebSocket のために足す。参照: README「利用ライブラリ」の axum の ws の機能の採用審査
 # tokio の機能 time は、入口がイベントループの返事を決まった時間だけ待つために足す。axum が引く hyper-util が既に同じ機能を有効にしており、依存の木は増えない
+# tower-http(機能 fs)は、Web の画面の置き場のファイルを配るために使う。blitz_file は、置き場のディレクトリとその中の最初のページを絶対パスの型で持つために使う。
+# 参照: README「利用ライブラリ」の axum + tower + tower-http の採用審査、_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md の「Web の画面の置き場と配信」
 [dependencies]
 axum = { workspace = true, features = ["ws"] }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
+blitz_file = { path = "../blitz_file" }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
+tower-http = { workspace = true }
 
 # 試験の準備のダミーの道具が、層3の編集できるファイルと保存できるファイルを実装し、OS の一時ディレクトリにプロジェクト置き場を作るために使う。製品のビルドには入らない
 [dev-dependencies]
