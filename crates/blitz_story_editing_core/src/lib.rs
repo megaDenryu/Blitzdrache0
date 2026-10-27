@@ -35,8 +35,14 @@ mod 文の中の位置def;
 mod 物語帳def;
 #[path = "物語帳のコマンドdef.rs"]
 mod 物語帳のコマンドdef;
+#[path = "物語帳のコマンドの確認errordef.rs"]
+mod 物語帳のコマンドの確認errordef;
 #[path = "物語帳の検証errordef.rs"]
 mod 物語帳の検証errordef;
+#[path = "物語帳の書き換えdef.rs"]
+mod 物語帳の書き換えdef;
+#[path = "物語帳の編集def.rs"]
+mod 物語帳の編集def;
 #[path = "登場人物def.rs"]
 mod 登場人物def;
 #[path = "登場人物識別子def.rs"]
@@ -45,6 +51,8 @@ mod 登場人物識別子def;
 mod 登場人物名def;
 #[path = "章def.rs"]
 mod 章def;
+#[path = "章の所在def.rs"]
+mod 章の所在def;
 #[path = "章識別子def.rs"]
 mod 章識別子def;
 #[path = "表題def.rs"]
@@ -60,7 +68,9 @@ pub use 文def::文;
 pub use 文の中の位置def::文の中の位置;
 pub use 物語帳def::物語帳;
 pub use 物語帳のコマンドdef::物語帳Command;
+pub use 物語帳のコマンドの確認errordef::物語帳のコマンドの確認Error;
 pub use 物語帳の検証errordef::物語帳の検証Error;
+pub use 物語帳の書き換えdef::物語帳の書き換え;
 pub use 登場人物def::登場人物;
 pub use 登場人物識別子def::{登場人物識別子, 登場人物識別子の生成Error};
 pub use 登場人物名def::登場人物名;

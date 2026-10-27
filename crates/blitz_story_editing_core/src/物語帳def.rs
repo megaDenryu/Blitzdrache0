@@ -60,6 +60,18 @@ impl 物語帳 {
     pub fn findブロックを持つ章(&self, 識別子: &ブロック識別子) -> Option<&章> {
         self.章list.iter().find(|章| 章.findブロック(識別子).is_some())
     }
+
+    // 帳を改訂と登場人物の並びと章の並びへ分ける。物語帳の書き換えが、並びの一部を書き換えて組み直すために使う。
+    pub(crate) fn into部品(self) -> (改訂, Vec<登場人物>, Vec<章>) {
+        (self.改訂, self.登場人物list, self.章list)
+    }
+
+    // 前提: 部品は、確かめを通った書き換えを帳から分けた部品へ行った結果であり、物語帳の不変条件を満たす。ここでは確かめ直さない。
+    pub(crate) fn from検証を通った部品(改訂: 改訂, 登場人物list: Vec<登場人物>, 章list: Vec<章>) -> Self {
+        Self {
+            改訂, 登場人物list, 章list
+        }
+    }
 }
 
 fn check登場人物の識別子が重ならない(登場人物list: &[登場人物]) -> Result<(), 物語帳の検証Error> {
