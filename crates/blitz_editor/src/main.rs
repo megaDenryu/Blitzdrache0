@@ -63,6 +63,8 @@ mod 再描画の予定def;
 mod 帯へ出す失敗def;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
+#[path = "本物の道具を足す工程.rs"]
+mod 本物の道具を足す工程;
 #[path = "決まった回数を描き終えた結果def.rs"]
 mod 決まった回数を描き終えた結果def;
 #[path = "画面なしの起動def.rs"]

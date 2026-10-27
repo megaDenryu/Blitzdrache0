@@ -8,6 +8,8 @@
 
 #[path = "エディターのweb確認/エディターの組み立て.rs"]
 mod エディターの組み立て;
+#[path = "エディターのweb確認/切り出した基準def.rs"]
+mod 切り出した基準def;
 #[path = "エディターのweb確認/手書きのhttpの利用者def.rs"]
 mod 手書きのhttpの利用者def;
 #[path = "エディターのweb確認/確認の失敗def.rs"]

@@ -5,6 +5,8 @@ use std::io::{self, Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::time::Duration;
 
+use super::確認の失敗def::確認の失敗;
+
 /// 応答を待つ上限。エディターは画面なしで要求を数ミリ秒で返すため、これを超えたら止まっているとみなす。
 const 応答を待つ時間: Duration = Duration::from_secs(10);
 
@@ -21,6 +23,22 @@ impl 受け取った応答 {
 
     pub(super) fn 本文(&self) -> &str {
         &self.本文
+    }
+
+    /// 状態の番号が 200 なら応答をそのまま返し、そうでなければ何をしたかと本文を添えて失敗にする。
+    pub(super) fn check成功(self, 何をしたか: &str) -> Result<Self, 確認の失敗> {
+        if self.状態の番号 == 200 {
+            return Ok(self);
+        }
+        Err(確認の失敗::応答が想定と違う(format!("{何をしたか}が状態の番号 {} を返した(本文: {})", self.状態の番号, self.本文)))
+    }
+
+    /// 本文に断片が含まれることを確かめる。含まれなければ、確かめたことと本文を添えて失敗にする。
+    pub(super) fn check本文に含まれる(&self, 断片: &str, 確かめたこと: &str) -> Result<(), 確認の失敗> {
+        if self.本文.contains(断片) {
+            return Ok(());
+        }
+        Err(確認の失敗::応答が想定と違う(format!("「{確かめたこと}」が成り立たない。本文に {断片} が無い(本文: {})", self.本文)))
     }
 }
 
