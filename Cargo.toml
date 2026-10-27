@@ -9,6 +9,8 @@ members = [
     "crates/blitz_editor_check_tools",
     "crates/blitz_editor_gateway",
     "crates/blitz_chunk_editing_core",
+    "crates/blitz_story_editing_core",
+    "crates/blitz_spec_editing_core",
     "crates/blitz_math",
     "crates/blitz_collision",
     "crates/blitz_render",
@@ -95,6 +97,8 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "
 tower = "0.5"
 tower-http = { version = "0.6", features = ["fs"] }
 ts-rs = "12"
+# 参照: README「利用ライブラリ」ron の採用審査。物語編集の道具のコア(blitz_story_editing_core)の保存の形を、移植元と同じ RON のまま読み書きする専用、同クレートのみが依存する。版は移植元(GameScriptingTheory)にそろえる
+ron = "0.10"
 # 参照: README「利用ライブラリ」graphite の採用審査(Issue #187)。Escaの地点と経路のグラフを型付きのグラフで書く専用、blitz_escaのみが依存する
 # crates.ioへ未公開のためgit依存であり、版はCargo.lockが固定する
 graphite = { git = "https://github.com/megaDenryu/Graphite" }
