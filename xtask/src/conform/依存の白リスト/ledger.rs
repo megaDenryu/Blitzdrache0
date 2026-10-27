@@ -57,7 +57,7 @@
 //! blitz_editor_gateway は Web ゲートウェイであり、Web の契約と、HTTP の axum と非同期の tokio と、通知を JSON にする serde_json と thiserror と、Web の画面の置き場のファイルを配る tower-http と、置き場を絶対パスの型で持つ blitz_file だけを知り、層3・道具・画面・ゲームを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断9」)。
 //! blitz_story_editing_core は物語編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の ron と serde と、失敗の型の thiserror だけを知り、Web の契約と ts-rs を知らない。ron は移植元の保存の形(RON)を変換せずに読み書きするための依存であり、この行にだけ書く(参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_story_editing_web は物語編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と、失敗の型の thiserror だけを知る。保存の形の素データはコアの中に閉じるため、通信の形の素データは別の型にし、コアは Web の契約を知らない(参照: 同「持ち主と依存の向き」「道具の通信の変換と通信の形」)。
-//! blitz_spec_editing_core は仕様編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の serde と serde_json と thiserror だけを知り、Web の契約と ts-rs を知らない。blitz_spec_editing_web は仕様編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と serde_json と thiserror だけを知る(参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」)。
+//! blitz_spec_editing_core は仕様編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の serde と serde_json と thiserror だけを知り、Web の契約と ts-rs を知らない。blitz_spec_editing_web は仕様編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と serde_json だけを知る(参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
 //! チャンク座標を自分の型で持つ。数学の型に blitz_math を使う(blitz_math は glam だけに依存する)。
 //! blitz_terrain_bake は地形の焼き(裁定待ちの語)の層であり、blitz_collision・blitz_engine・blitz_math・thiserror だけを知る。アセットコンパイラとエディターが使い、
@@ -124,7 +124,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 33] = [
     ("blitz_story_editing_core", &["blitz_editor_core", "ron", "serde", "thiserror"]),                                           // 物語編集の道具のコア(層5)。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                       // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
-    ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "thiserror", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
+    ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
