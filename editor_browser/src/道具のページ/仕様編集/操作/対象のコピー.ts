@@ -16,25 +16,25 @@ export function バリアントを探す(文書: 仕様データの素データ,
     return 文書.find((シート) => シート.id === 位置.シート識別子)?.variants[位置.バリアント位置]
 }
 
-// 対象の写しとは、位置で指す対象を、後で同じものかを確かめるために取る値のことである。対象が無ければ undefined を返す。
-// 要素の写しは、バリアントの見分けと対象の要素だけを持つ(バリアント全体を入れると、相手が同じバリアントの別の要素を変えるたびに食い違うため)。
-export function バリアントの写しを取る(文書: 仕様データの素データ, 位置: バリアントの位置): unknown {
+// 対象のコピーとは、位置で指す対象を、後で同じものかを確かめるために取る値のことである。対象が無ければ undefined を返す。
+// 要素のコピーは、バリアントの見分けと対象の要素だけを持つ(バリアント全体を入れると、相手が同じバリアントの別の要素を変えるたびに食い違うため)。
+export function バリアントのコピーを取る(文書: 仕様データの素データ, 位置: バリアントの位置): unknown {
     const バリアント = バリアントを探す(文書, 位置)
     return バリアント === undefined ? undefined : { 見分け: 見分けを作る(バリアント) }
 }
 
-export function カラムの写しを取る(文書: 仕様データの素データ, 位置: バリアントの位置, カラム位置: number): unknown {
+export function カラムのコピーを取る(文書: 仕様データの素データ, 位置: バリアントの位置, カラム位置: number): unknown {
     const バリアント = バリアントを探す(文書, 位置)
     const カラム = バリアント?.columns[カラム位置]
     return バリアント === undefined || カラム === undefined ? undefined : { 見分け: 見分けを作る(バリアント), 対象: カラム }
 }
 
-export function 行の写しを取る(文書: 仕様データの素データ, 位置: バリアントの位置, 行位置: number): unknown {
+export function 行のコピーを取る(文書: 仕様データの素データ, 位置: バリアントの位置, 行位置: number): unknown {
     const バリアント = バリアントを探す(文書, 位置)
     const 行 = バリアント?.rows[行位置]
     return バリアント === undefined || 行 === undefined ? undefined : { 見分け: 見分けを作る(バリアント), 対象: 行 }
 }
 
-export function 値オブジェクトの写しを取る(文書: 仕様データの素データ, シート識別子: string, 位置: number): unknown {
+export function 値オブジェクトのコピーを取る(文書: 仕様データの素データ, シート識別子: string, 位置: number): unknown {
     return 文書.find((シート) => シート.id === シート識別子)?.valueObjects[位置]
 }

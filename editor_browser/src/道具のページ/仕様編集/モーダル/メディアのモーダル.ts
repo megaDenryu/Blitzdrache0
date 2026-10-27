@@ -17,7 +17,7 @@ import {
 // 枠か×を押すと閉じる(中身を押しても閉じない)。閉じたときは中身を捨てる(動画と音声の再生を止めるため)。
 // 内容が変わったときだけメディアを作り直す(映し直しのたびに動画を最初から再生しないため)。
 export class メディアのモーダル extends DivC {
-    private readonly メディアの置き場 = div({ class: モーダルのメディアのクラス })
+    private readonly メディア置き場 = div({ class: モーダルのメディアのクラス })
     private 内容の鍵 = ''
 
     constructor(
@@ -28,7 +28,7 @@ export class メディアのモーダル extends DivC {
         this.onClick(() => 操作.モーダルを閉じる())
         const 閉じるボタン = new 押せるボタン('×').setAttribute('aria-label', '閉じる')
         閉じるボタン.onClick(() => 操作.モーダルを閉じる())
-        const 中身 = div({ class: モーダルの中身のクラス }).childs([閉じるボタン, this.メディアの置き場])
+        const 中身 = div({ class: モーダルの中身のクラス }).childs([閉じるボタン, this.メディア置き場])
         中身.onClick((イベント) => イベント.stopPropagation())
         this.child(中身)
     }
@@ -39,8 +39,8 @@ export class メディアのモーダル extends DivC {
         const 鍵 = 内容.表示中 ? `${内容.種別}\n${内容.url}` : ''
         if (鍵 === this.内容の鍵) return
         this.内容の鍵 = 鍵
-        this.メディアの置き場.clearChildren()
-        if (内容.表示中) this.メディアの置き場.child(メディアを作る(内容.種別, 内容.url))
+        this.メディア置き場.clearChildren()
+        if (内容.表示中) this.メディア置き場.child(メディアを作る(内容.種別, 内容.url))
     }
 }
 
