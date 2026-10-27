@@ -10,3 +10,6 @@
 [submodule "editor_web/submodules/SengenAudio"]
 	path = editor_web/submodules/SengenAudio
 	url = https://github.com/megaDenryu/SengenAudio.git
+[submodule "editor_browser/submodules/SengenUI"]
+	path = editor_browser/submodules/SengenUI
+	url = https://github.com/megaDenryu/SengenUI.git
