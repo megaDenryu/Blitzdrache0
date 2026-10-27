@@ -8,7 +8,7 @@ use super::super::{区画の一覧, 台帳の行};
 
 const モジュールの根: &str = "crates";
 
-const 行一覧: [台帳の行; 23] = [
+const 行一覧: [台帳の行; 24] = [
     台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界のファイルdef.rs", "世界のファイル", 2, 6, 18),
     台帳の行::構造体("blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs", "世界の高さの格子", 1, 0, 16),
     台帳の行::列挙("blitz_chunk_editing_core/src/世界/操作の名前def.rs", "操作の名前", 1, 36, 1),
