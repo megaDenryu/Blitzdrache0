@@ -10,9 +10,9 @@ use std::string::FromUtf8Error;
 use blitz_editor_core::{ファイルの拡張子, 保存できるファイル, 保存の内容, 戻した結果, 編集できるファイル, 適用した結果};
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 
-/// 確認用の道具の種類の名前。`cargo xtask editor-web-check` が同じ名前で道具を指す。xtask が持つ同じ値との一致は `cargo xtask conform` が確かめる。
+/// 確認用の道具の種類の名前。`cargo xtask editor-web-check` が同じ名前で道具を指す。xtask が持つ同じ値とずれると、`cargo xtask editor-web-check` が道具の名前の違いで落ちる。
 const 確認用の道具の種類の語: &str = "確認用のメモ";
-/// 確認用の道具の編集ファイルの拡張子(点を除く)。`cargo xtask editor-web-check` が同じ拡張子で保存先を作る。xtask が持つ同じ値との一致は `cargo xtask conform` が確かめる。
+/// 確認用の道具の編集ファイルの拡張子(点を除く)。`cargo xtask editor-web-check` が同じ拡張子で保存先を作る。xtask が持つ同じ値とずれると、`cargo xtask editor-web-check` が拡張子の違いで落ちる。
 const 確認用の拡張子の語: &str = "blitzcheck";
 
 /// 確認用のメモとは、確認用の道具の編集ファイルであり、文字列1つのことである。

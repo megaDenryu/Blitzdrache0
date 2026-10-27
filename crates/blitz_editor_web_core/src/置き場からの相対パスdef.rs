@@ -5,6 +5,8 @@
 //! 在る部分を正規化した実体が置き場の下にあるかの確かめを `プロジェクト置き場` と `置き場の実体` が別に持つ。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の段1の実装の設計.md`「基準と入口」。
 
+use std::path::{Component, Path};
+
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ファイルの拡張子, 名前の生成Error};
 use blitz_file::相対ファイルパス;
@@ -30,7 +32,7 @@ impl 置き場からの相対パス {
         if 文字列.contains(':') {
             return Err(置き場からの相対パスの生成Error::ドライブを含む);
         }
-        if 文字列.split(['/', '\\']).any(|成分| 成分 == "..") {
+        if 文字列.split(['/', '\\']).any(|成分| Path::new(成分).components().eq(std::iter::once(Component::ParentDir))) {
             return Err(置き場からの相対パスの生成Error::親へ出る成分を含む);
         }
         let ファイル = 相対ファイルパス::try_from斜線で区切った表記(文字列).map_err(置き場からの相対パスの生成Error::名前の規則を破る)?;
