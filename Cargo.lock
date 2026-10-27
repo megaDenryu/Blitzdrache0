@@ -501,7 +501,9 @@ dependencies = [
  "blitz_design",
  "blitz_display",
  "blitz_editor_core",
+ "blitz_editor_gateway",
  "blitz_editor_view",
+ "blitz_editor_web_core",
  "blitz_engine",
  "blitz_file",
  "blitz_math",
@@ -511,6 +513,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.19",
+ "tokio",
  "winit",
  "winresource",
 ]

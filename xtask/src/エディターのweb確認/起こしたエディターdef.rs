@@ -12,10 +12,10 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
+use blitz_file::絶対ディレクトリパス;
 
+use super::エディターの組み立て::try_実行ファイルのパスを求める;
 use super::確認の失敗def::確認の失敗;
-use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 
 /// エディターへ渡す、画面なしの起動を選ぶ引数。エディターの起動の仕方(`crates/blitz_editor/src/エディターの起動の仕方def.rs` の `画面なしの語`)と同じ語である。
 const 画面なしの引数: &str = "--headless";
@@ -32,26 +32,6 @@ pub(super) struct 起こしたエディター {
     子: Child,
     標準入力: Option<ChildStdin>,
     標準出力の行: mpsc::Receiver<String>,
-}
-
-/// エディターをデバッグ版で組む。検証層がデバッグ版だけで有効になるため、`editor-smoke` と同じくデバッグ版である。
-pub(super) fn try_エディターを組む(リポジトリ: &絶対ディレクトリパス) -> Result<(), 確認の失敗> {
-    println!("> cargo build --package {}", エディターの実行ファイルのクレート::クレート名());
-    let 状態 = Command::new("cargo")
-        .current_dir(リポジトリ.外部の道具へ渡すパス())
-        .args(["build", "--package"])
-        .arg(エディターの実行ファイルのクレート::クレート名())
-        .status()
-        .map_err(確認の失敗::cargoを起こせない)?;
-    if 状態.success() { Ok(()) } else { Err(確認の失敗::ビルドが失敗した(状態)) }
-}
-
-// 組んだエディターの実行ファイルのパスを、xtask 自身の実行ファイルの置き場から導く。
-fn try_実行ファイルのパスを求める() -> Result<絶対ファイルパス, 確認の失敗> {
-    let 決められない = |事由: String| 確認の失敗::実行ファイルの置き場を決められない(事由);
-    let 置き場 = 絶対ディレクトリパス::try_実行ファイル置き場().map_err(|理由| 決められない(理由.to_string()))?;
-    let 名前 = ファイル名::try_new(format!("{}{}", エディターの実行ファイルのクレート::クレート名(), std::env::consts::EXE_SUFFIX)).map_err(|理由| 決められない(理由.to_string()))?;
-    Ok(置き場.相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(名前)))
 }
 
 impl 起こしたエディター {
