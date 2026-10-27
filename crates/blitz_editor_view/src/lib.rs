@@ -13,12 +13,12 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[path = "web画面def.rs"]
+mod web画面def;
 #[path = "お知らせdef.rs"]
 mod お知らせdef;
 #[path = "お知らせの帯def.rs"]
 mod お知らせの帯def;
-#[path = "web画面def.rs"]
-mod web画面def;
 #[path = "ウィンドウの題名def.rs"]
 mod ウィンドウの題名def;
 #[path = "エディターのパネルの並べ方def.rs"]
@@ -120,9 +120,11 @@ mod 欄の上に重ねたものdef;
 mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
+pub use web画面def::{
+    Web画面の変更, Web画面の表示, Web配信が動いている様子, Web配信のポートの方式, Web配信のポートの方式の種類, Web配信のポート番号, Web配信のポート番号の生成Error, Web配信の動き, Web配信の待ち受け範囲, Web配信の操作, Web配信の設定,
+};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせの帯def::お知らせの帯;
-pub use web画面def::{Web画面の表示, Web画面の変更, Web配信が動いている様子, Web配信の動き, Web配信のポートの方式, Web配信のポートの方式の種類, Web配信のポート番号, Web配信のポート番号の生成Error, Web配信の待ち受け範囲, Web配信の操作, Web配信の設定};
 pub use ウィンドウの題名def::ウィンドウの題名;
 pub use エディターのパネルの並べ方def::{エディターのパネルの並べ方, 見本が決めた見え方, 見本が置いたシーンビュー};
 pub use エディターの操作の一覧::エディターの操作の一覧;
