@@ -5,6 +5,7 @@ members = [
     "crates/blitz_design_verification",
     "crates/blitz_file",
     "crates/blitz_editor_core",
+    "crates/blitz_editor_web_core",
     "crates/blitz_chunk_editing_core",
     "crates/blitz_math",
     "crates/blitz_collision",

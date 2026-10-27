@@ -1,0 +1,17 @@
+[package]
+name = "blitz_editor_web_core"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# Web の契約(クレート名は仮の名前)。道具の Web 口の trait・登録簿・Web の道具の開いている編集ファイルの集まり・起動の印・基準・口の要求と返事と変更の通知・要求の受け手を持つ。
+# HTTP と非同期の実行時(axum・tokio)を知らない。参照: _doc/設計/エディターのWeb配信基盤.md の「層と依存の向き」
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_file = { path = "../blitz_file" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
