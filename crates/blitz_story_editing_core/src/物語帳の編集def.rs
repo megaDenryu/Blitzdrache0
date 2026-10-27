@@ -11,6 +11,28 @@ mod 章の確かめ;
 #[path = "物語帳の編集def/登場人物の確かめ.rs"]
 mod 登場人物の確かめ;
 
+#[cfg(test)]
+#[path = "物語帳の編集def/コマンドの意味足場tests.rs"]
+mod コマンドの意味足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/コマンドの列足場tests.rs"]
+mod コマンドの列足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/移植元の物語帳の編集足場tests.rs"]
+mod 移植元の物語帳の編集足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/適用できるコマンドの見本足場tests.rs"]
+mod 適用できるコマンドの見本足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/断られるコマンドの見本足場tests.rs"]
+mod 断られるコマンドの見本足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/見本のコマンド足場tests.rs"]
+mod 見本のコマンド足場tests;
+#[cfg(test)]
+#[path = "物語帳の編集def/見本の帳足場tests.rs"]
+mod 見本の帳足場tests;
+
 use blitz_editor_core::{戻した結果, 編集できるファイル, 適用した結果};
 
 use crate::{物語帳, 物語帳Command, 物語帳のコマンドの確認Error, 物語帳の書き換え};

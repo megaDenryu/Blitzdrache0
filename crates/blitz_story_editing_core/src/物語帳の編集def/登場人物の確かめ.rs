@@ -47,6 +47,9 @@ impl 物語帳 {
 
     // 名指した登場人物が並びに在ることを確かめる。無ければ登場人物が無い失敗にする。
     pub(crate) fn check登場人物が在る(&self, 識別子: &登場人物識別子) -> Result<(), 物語帳のコマンドの確認Error> {
-        self.find登場人物(識別子).map(|_| ()).ok_or_else(|| 物語帳のコマンドの確認Error::登場人物が無い { 登場人物: 識別子.clone() })
+        match self.find登場人物(識別子) {
+            Some(_) => Ok(()),
+            None => Err(物語帳のコマンドの確認Error::登場人物が無い { 登場人物: 識別子.clone() }),
+        }
     }
 }
