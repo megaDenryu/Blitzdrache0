@@ -7,12 +7,9 @@ use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディ�
 
 use super::切り出した基準def::切り出した基準;
 use super::手書きのhttpの利用者def::手書きのhttpの利用者;
+use super::物語編集の筋書きdef::{物語編集の拡張子の語, 物語編集の道具の種類の語};
 use super::確認の失敗def::確認の失敗;
 
-/// 物語編集の道具の種類の名前。物語編集の道具(`crates/blitz_story_editing_web/src/物語編集の道具def.rs` の `物語編集の道具の種類の語`)と同じ名前である。
-const 物語編集の道具の種類の語: &str = "物語編集";
-/// 物語編集の編集ファイルの拡張子(点を除く)。物語帳(`crates/blitz_story_editing_core/src/物語帳def.rs` の `保存先の拡張子`)と同じ拡張子である。
-const 物語編集の拡張子の語: &str = "blitzstory";
 /// 足す登場人物の名前。保存したファイルにこの名前があることを、筋書きの最後に確かめる。
 const 足す登場人物の名前: &str = "ミナ";
 /// 登場人物を足すコマンドの列。

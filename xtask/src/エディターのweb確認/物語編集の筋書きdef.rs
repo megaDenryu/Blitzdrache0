@@ -11,9 +11,9 @@ use super::物語編集の筋書きの見本def::{書く文, 空の識別子の�
 use super::確認の失敗def::確認の失敗;
 
 /// 物語編集の道具の種類の名前。物語編集の道具(`crates/blitz_story_editing_web/src/物語編集の道具def.rs` の `物語編集の道具の種類の語`)と同じ名前である。
-const 物語編集の道具の種類の語: &str = "物語編集";
+pub(super) const 物語編集の道具の種類の語: &str = "物語編集";
 /// 物語編集の編集ファイルの拡張子(点を除く)。物語帳(`crates/blitz_story_editing_core/src/物語帳def.rs` の `保存先の拡張子`)と同じ拡張子である。
-const 物語編集の拡張子の語: &str = "blitzstory";
+pub(super) const 物語編集の拡張子の語: &str = "blitzstory";
 
 /// 筋書きを最後まで通す。置き場は、エディターへプロジェクト置き場として渡したディレクトリである。
 pub(super) fn try_通す(利用者: &手書きのhttpの利用者, 置き場: &絶対ディレクトリパス) -> Result<(), 確認の失敗> {
