@@ -6,12 +6,12 @@
 //! デバッグ版を cargo に構築させて起こすのは、`editor-smoke` と同じである。GPU とウィンドウは使わない。段3で本物の道具ができたら、確認をそちらへ移して確認用の道具を消す。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の段1の実装の設計.md`「画面なしの起動(U3a)」。
 
+#[path = "エディターのweb確認/手書きのhttpの利用者def.rs"]
+mod 手書きのhttpの利用者def;
 #[path = "エディターのweb確認/確認の失敗def.rs"]
 mod 確認の失敗def;
 #[path = "エディターのweb確認/確認の筋書きdef.rs"]
 mod 確認の筋書きdef;
-#[path = "エディターのweb確認/手書きのhttpの利用者def.rs"]
-mod 手書きのhttpの利用者def;
 #[path = "エディターのweb確認/起こしたエディターdef.rs"]
 mod 起こしたエディターdef;
 
@@ -19,8 +19,8 @@ use std::process::ExitCode;
 
 use crate::verify::検証の出力ルート;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
-use 確認の失敗def::確認の失敗;
 use 手書きのhttpの利用者def::手書きのhttpの利用者;
+use 確認の失敗def::確認の失敗;
 use 起こしたエディターdef::{try_エディターを組む, 起こしたエディター};
 
 pub(crate) fn エディターのWebを確認する(引数一覧: &[String]) -> ExitCode {
@@ -57,5 +57,9 @@ fn try_確認する() -> Result<(), 確認の失敗> {
         return Err(確認の失敗::応答が想定と違う(format!("保存したファイルの中身が「{中身}」であり、置き換えた文字列と違う")));
     }
     let 状態 = エディター.try_標準入力を閉じて終わりを待つ()?;
-    if 状態.success() { Ok(()) } else { Err(確認の失敗::エディターが正しく終わらなかった(format!("終了コードが0でない({状態})"))) }
+    if 状態.success() {
+        Ok(())
+    } else {
+        Err(確認の失敗::エディターが正しく終わらなかった(format!("終了コードが0でない({状態})")))
+    }
 }

@@ -178,7 +178,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 28] = [
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
-            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_core",    // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
             "blitz_editor_gateway", // Web ゲートウェイを画面なしの起動で起動し、要求の届け先を実装して配線する
             "blitz_editor_view",
             "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作り、確認用の道具を道具の通信の変換として登録する

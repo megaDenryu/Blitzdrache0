@@ -27,20 +27,20 @@ mod イベントループの受け手def;
 mod エディターdef;
 #[path = "エディターのウィンドウdef.rs"]
 mod エディターのウィンドウdef;
-#[path = "エディターの利用者の出来事def.rs"]
-mod エディターの利用者の出来事def;
 #[path = "エディターの停止エラーdef.rs"]
 mod エディターの停止エラーdef;
 #[path = "エディターの利用者ごとの設定def.rs"]
 mod エディターの利用者ごとの設定def;
+#[path = "エディターの利用者の出来事def.rs"]
+mod エディターの利用者の出来事def;
 #[path = "エディターの動作の種類def.rs"]
 mod エディターの動作の種類def;
 #[path = "エディターの描画エラーdef.rs"]
 mod エディターの描画エラーdef;
-#[path = "エディターの起動エラーdef.rs"]
-mod エディターの起動エラーdef;
 #[path = "エディターの起動の仕方def.rs"]
 mod エディターの起動の仕方def;
+#[path = "エディターの起動エラーdef.rs"]
+mod エディターの起動エラーdef;
 #[path = "シーンビュー4つのgpu時間の計測def.rs"]
 mod シーンビュー4つのgpu時間の計測def;
 #[path = "シーンビューdef.rs"]
@@ -78,8 +78,8 @@ use winit::event_loop::{ControlFlow, EventLoop};
 use イベントループの受け手def::イベントループの受け手;
 use エディターのウィンドウdef::{エディターの停止Error, 閉じた後の終わり方};
 use エディターの利用者の出来事def::エディターの利用者の出来事;
-use エディターの起動エラーdef::エディターの起動Error;
 use エディターの起動の仕方def::エディターの起動の仕方;
+use エディターの起動エラーdef::エディターの起動Error;
 
 fn main() -> ExitCode {
     match try_エディターを開いて閉じられるまで待つ() {

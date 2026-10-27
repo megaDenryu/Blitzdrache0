@@ -52,7 +52,9 @@ impl 保存できるファイル for 確認用のメモ {
     }
 
     fn try_from保存の内容(内容: &保存の内容) -> Result<Self, FromUtf8Error> {
-        Ok(Self { 本文: String::from_utf8(内容.バイト列().to_vec())? })
+        Ok(Self {
+            本文: String::from_utf8(内容.バイト列().to_vec())?,
+        })
     }
 }
 

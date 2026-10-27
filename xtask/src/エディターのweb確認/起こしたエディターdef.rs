@@ -35,7 +35,12 @@ pub(super) struct 起こしたエディター {
 /// エディターをデバッグ版で組む。検証層がデバッグ版だけで有効になるため、`editor-smoke` と同じくデバッグ版である。
 pub(super) fn try_エディターを組む(リポジトリ: &絶対ディレクトリパス) -> Result<(), 確認の失敗> {
     println!("> cargo build --package {}", エディターの実行ファイルのクレート::クレート名());
-    let 状態 = Command::new("cargo").current_dir(リポジトリ.外部の道具へ渡すパス()).args(["build", "--package"]).arg(エディターの実行ファイルのクレート::クレート名()).status().map_err(確認の失敗::cargoを起こせない)?;
+    let 状態 = Command::new("cargo")
+        .current_dir(リポジトリ.外部の道具へ渡すパス())
+        .args(["build", "--package"])
+        .arg(エディターの実行ファイルのクレート::クレート名())
+        .status()
+        .map_err(確認の失敗::cargoを起こせない)?;
     if 状態.success() { Ok(()) } else { Err(確認の失敗::ビルドが失敗した(状態)) }
 }
 
@@ -114,5 +119,7 @@ impl Drop for 起こしたエディター {
 // 配信の URL(`http://127.0.0.1:番号/`)の表記から、接続先のソケットアドレスを読む。
 fn 接続先を読む(配信のURLの表記: &str) -> Result<SocketAddr, 確認の失敗> {
     let アドレス部 = 配信のURLの表記.trim().strip_prefix("http://").map(|残り| 残り.trim_end_matches('/'));
-    アドレス部.and_then(|表記| 表記.parse::<SocketAddr>().ok()).ok_or_else(|| 確認の失敗::エディターが配信のURLを出さなかった(format!("配信の URL として読めない: {配信のURLの表記}")))
+    アドレス部
+        .and_then(|表記| 表記.parse::<SocketAddr>().ok())
+        .ok_or_else(|| 確認の失敗::エディターが配信のURLを出さなかった(format!("配信の URL として読めない: {配信のURLの表記}")))
 }

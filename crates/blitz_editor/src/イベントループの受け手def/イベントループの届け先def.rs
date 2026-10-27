@@ -17,7 +17,9 @@ pub(crate) struct イベントループの届け先 {
 impl イベントループの届け先 {
     /// イベントループへ出来事を送る送り手から作る。
     pub(crate) fn new(出来事の送り手: EventLoopProxy<エディターの利用者の出来事>) -> Self {
-        Self { 出来事の送り手: Mutex::new(出来事の送り手) }
+        Self {
+            出来事の送り手: Mutex::new(出来事の送り手)
+        }
     }
 }
 

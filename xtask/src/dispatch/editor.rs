@@ -5,8 +5,8 @@ use std::process::ExitCode;
 
 use crate::editor::{self, 建物外形カタログ};
 use crate::インストーラーの組み立て::インストーラーの組み立ての材料;
-use crate::エディターのシーンビュー4つのgpu時間の計測;
 use crate::エディターのweb確認;
+use crate::エディターのシーンビュー4つのgpu時間の計測;
 use crate::エディターの画面の自動テスト;
 use crate::契約の書き出し;
 use crate::建物を焼く;
