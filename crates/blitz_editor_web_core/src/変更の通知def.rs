@@ -4,7 +4,7 @@
 use blitz_design::{MModelEvent, MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{起動の印, 開いている編集ファイルの識別子の番号, 編集ファイルの版の番号};
+use crate::{編集ファイルの版の番号, 起動の印, 開いている編集ファイルの識別子の番号};
 
 /// 変更の通知とは、Web ゲートウェイが WebSocket で送る、接続した直後の起動の印か、編集ファイルの変更のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

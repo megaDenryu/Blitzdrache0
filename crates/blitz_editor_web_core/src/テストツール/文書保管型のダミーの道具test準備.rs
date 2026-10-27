@@ -62,7 +62,9 @@ impl 保存できるファイル for メモ {
     }
 
     fn try_from保存の内容(内容: &保存の内容) -> Result<Self, serde_json::Error> {
-        Ok(Self { 素データ: serde_json::from_slice(内容.バイト列())? })
+        Ok(Self {
+            素データ: serde_json::from_slice(内容.バイト列())?,
+        })
     }
 }
 
@@ -84,7 +86,9 @@ impl 道具のWeb口 for 文書保管型のダミーの道具 {
 
     fn 新しい編集ファイル(&self) -> メモ {
         メモ {
-            素データ: メモの素データ { 題: "無題".to_string(), 本文: String::new() },
+            素データ: メモの素データ {
+                題: "無題".to_string(), 本文: String::new()
+            },
         }
     }
 

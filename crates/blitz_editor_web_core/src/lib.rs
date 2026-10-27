@@ -20,32 +20,38 @@ mod webの道具の開いている編集ファイルの集まりdef;
 mod コマンドの送信の要求def;
 #[path = "プロジェクト置き場def.rs"]
 mod プロジェクト置き場def;
+#[path = "保存先の一覧の返事def.rs"]
+mod 保存先の一覧の返事def;
 #[path = "取り消しとやり直しの返事def.rs"]
 mod 取り消しとやり直しの返事def;
 #[path = "口の要求def.rs"]
 mod 口の要求def;
 #[path = "口の返事def.rs"]
 mod 口の返事def;
+#[path = "型を消した編集ファイルdef.rs"]
+mod 型を消した編集ファイルdef;
+#[path = "型を消した道具def.rs"]
+mod 型を消した道具def;
 #[path = "基準def.rs"]
 mod 基準def;
 #[path = "基準と保存済みかdef.rs"]
 mod 基準と保存済みかdef;
-#[path = "型を消した道具def.rs"]
-mod 型を消した道具def;
-#[path = "型を消した編集ファイルdef.rs"]
-mod 型を消した編集ファイルdef;
 #[path = "変更の通知def.rs"]
 mod 変更の通知def;
-#[path = "保存先の一覧の返事def.rs"]
-mod 保存先の一覧の返事def;
+#[path = "登録簿とプロジェクト置き場def.rs"]
+mod 登録簿とプロジェクト置き場def;
+#[path = "編集ファイルの一覧の返事def.rs"]
+mod 編集ファイルの一覧の返事def;
+#[path = "編集ファイルの取得の返事def.rs"]
+mod 編集ファイルの取得の返事def;
+#[path = "編集ファイルの版の番号def.rs"]
+mod 編集ファイルの版の番号def;
 #[path = "置き場からの相対パスdef.rs"]
 mod 置き場からの相対パスdef;
 #[path = "置き場からの相対パスの表記def.rs"]
 mod 置き場からの相対パスの表記def;
 #[path = "置き場の下の保存先def.rs"]
 mod 置き場の下の保存先def;
-#[path = "登録簿とプロジェクト置き場def.rs"]
-mod 登録簿とプロジェクト置き場def;
 #[path = "要求の処理errordef.rs"]
 mod 要求の処理errordef;
 #[path = "要求の受け手def.rs"]
@@ -66,23 +72,20 @@ mod 道具の種類の名前def;
 mod 道具の編集ファイルdef;
 #[path = "開いている編集ファイルの識別子の番号def.rs"]
 mod 開いている編集ファイルの識別子の番号def;
-#[path = "編集ファイルの一覧の返事def.rs"]
-mod 編集ファイルの一覧の返事def;
-#[path = "編集ファイルの取得の返事def.rs"]
-mod 編集ファイルの取得の返事def;
-#[path = "編集ファイルの版の番号def.rs"]
-mod 編集ファイルの版の番号def;
 
 pub use webの道具の開いている編集ファイルの集まりdef::Webの道具の開いている編集ファイルの集まり;
 pub use コマンドの送信の要求def::コマンドの送信の要求;
 pub use プロジェクト置き場def::{プロジェクト置き場, 置き場からの相対パスの変換Error};
+pub use 保存先の一覧の返事def::{保存先の一覧の返事, 道具ごとの保存先の一覧};
 pub use 取り消しとやり直しの返事def::取り消しとやり直しの返事;
 pub use 口の要求def::口の要求;
 pub use 口の返事def::口の返事;
 pub use 基準def::基準;
 pub use 基準と保存済みかdef::基準と保存済みか;
 pub use 変更の通知def::{変更の通知, 編集ファイルの変更の通知};
-pub use 保存先の一覧の返事def::{保存先の一覧の返事, 道具ごとの保存先の一覧};
+pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
+pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
+pub use 編集ファイルの版の番号def::編集ファイルの版の番号;
 pub use 置き場からの相対パスdef::{置き場からの相対パス, 置き場からの相対パスの生成Error};
 pub use 置き場からの相対パスの表記def::置き場からの相対パスの表記;
 pub use 置き場の下の保存先def::置き場の下の保存先;
@@ -95,6 +98,3 @@ pub use 道具のweb口def::道具のWeb口;
 pub use 道具のweb口の登録簿def::{道具のWeb口の登録簿, 道具のWeb口の登録簿のビルダー, 道具の登録Error};
 pub use 道具の種類の名前def::道具の種類の名前;
 pub use 開いている編集ファイルの識別子の番号def::開いている編集ファイルの識別子の番号;
-pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
-pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
-pub use 編集ファイルの版の番号def::編集ファイルの版の番号;

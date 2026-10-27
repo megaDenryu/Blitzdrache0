@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{起動の印, 開いている編集ファイルの識別子の番号, 編集ファイルの版の番号};
+use crate::{編集ファイルの版の番号, 起動の印, 開いている編集ファイルの識別子の番号};
 
 /// 基準とは、ブラウザが書き込みの要求に付ける、起動の印・開いている編集ファイルの識別子・編集ファイルの版の組のことである。今の組と違えば、要求は拒まれる。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
