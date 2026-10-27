@@ -17,7 +17,9 @@ impl MValueObject for 保存先の検索結果 {}
 
 impl 保存先の検索結果 {
     pub(crate) fn new(保存先list: Vec<置き場からの相対パス>, 読めずに飛ばした項目の数: usize) -> Self {
-        Self { 保存先list, 読めずに飛ばした項目の数 }
+        Self {
+            保存先list, 読めずに飛ばした項目の数
+        }
     }
 
     // 見つけた保存先のうち、その拡張子で終わるもの。

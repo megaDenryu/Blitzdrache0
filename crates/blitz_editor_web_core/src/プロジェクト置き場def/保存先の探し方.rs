@@ -9,8 +9,8 @@ use blitz_editor_core::ファイルの拡張子;
 use blitz_file::{ディレクトリの中の項目, 相対ファイルパス, 絶対ファイルパス};
 
 use super::プロジェクト置き場;
-use crate::置き場の実体def::置き場の実体;
 use crate::保存先の検索結果def::保存先の検索結果;
+use crate::置き場の実体def::置き場の実体;
 use crate::{置き場からの相対パス, 置き場からの相対パスの表記};
 
 impl プロジェクト置き場 {

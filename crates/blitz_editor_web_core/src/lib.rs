@@ -74,12 +74,12 @@ mod 起動の印def;
 mod 道具と保存先の指定def;
 #[path = "道具の種類の名前def.rs"]
 mod 道具の種類の名前def;
+#[path = "道具の編集ファイルdef.rs"]
+mod 道具の編集ファイルdef;
 #[path = "道具の通信の変換def.rs"]
 mod 道具の通信の変換def;
 #[path = "道具の通信の変換の登録簿def.rs"]
 mod 道具の通信の変換の登録簿def;
-#[path = "道具の編集ファイルdef.rs"]
-mod 道具の編集ファイルdef;
 #[path = "開いている編集ファイルの識別子の番号def.rs"]
 mod 開いている編集ファイルの識別子の番号def;
 
