@@ -11,6 +11,7 @@ members = [
     "crates/blitz_chunk_editing_core",
     "crates/blitz_story_editing_core",
     "crates/blitz_spec_editing_core",
+    "crates/blitz_spec_editing_web",
     "crates/blitz_math",
     "crates/blitz_collision",
     "crates/blitz_render",

@@ -1,0 +1,27 @@
+[package]
+name = "blitz_spec_editing_web"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 仕様編集の道具の通信の変換(層5)。仕様編集の道具のコアと Web の契約を結び、素データ(通信の形)と編集ファイルを相互に変換する。
+# 層6が、ビルドの種類と起動の仕方に依らず登録する。機能 typescript のときだけ ts-rs に依存し、素データの TypeScript の本文を実行ファイル spec_editing_typescript が標準出力へ出す。
+# 参照: _doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md の「持ち主と依存の向き」「素データ」
+[dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_web_core = { path = "../blitz_editor_web_core" }
+blitz_spec_editing_core = { path = "../blitz_spec_editing_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+ts-rs = { workspace = true, optional = true }
+
+[features]
+typescript = ["dep:ts-rs", "blitz_editor_web_core/typescript"]
+
+[[bin]]
+name = "spec_editing_typescript"
+path = "src/bin/typescriptの本文を出す.rs"
+required-features = ["typescript"]

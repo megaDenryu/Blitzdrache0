@@ -1,0 +1,16 @@
+[package]
+name = "blitz_spec_editing_core"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 仕様編集の道具のコア(層5のうち画面と Web を持たない側)。層3と、保存の形の serde と serde_json と、thiserror だけを知る。
+# 参照: _doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md の「持ち主と依存の向き」「保存の形と編集ファイル」
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
