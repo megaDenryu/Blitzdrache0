@@ -1,6 +1,6 @@
 //! 文書保管型のダミーの道具の準備。編集ファイルは題と本文のメモであり、コマンドは「メモ全体を新しい素データで置き換える」1種類だけである。
-//! 素データの検証(題が空でないこと)は道具のコアの `checkコマンド` が行い、道具の Web 口の変換は状態を読まずに包むだけである。
-//! 道具の Web 口の trait の形が、文書保管型の道具でもコマンド型と同じまま実装できることを確かめるための最小の道具である。製品のコードには入らない。
+//! 素データの検証(題が空でないこと)は道具のコアの `checkコマンド` が行い、道具の通信の変換は状態を読まずに包むだけである。
+//! 道具の通信の変換の trait の形が、文書保管型の道具でもコマンド型と同じまま実装できることを確かめるための最小の道具である。製品のコードには入らない。
 #![allow(clippy::unwrap_used)]
 
 use std::convert::Infallible;
@@ -8,8 +8,9 @@ use std::convert::Infallible;
 use blitz_editor_core::{ファイルの拡張子, 保存できるファイル, 保存の内容, 戻した結果, 編集できるファイル, 適用した結果};
 use serde::{Deserialize, Serialize};
 
-use crate::{道具のWeb口, 道具の種類の名前};
+use crate::{道具の種類の名前, 道具の通信の変換};
 
+pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new("dummydoc");
 pub(crate) const 道具の種類: &str = "ダミーの文書保管型";
 
 // 検証の前の、メモ全体の素データ。通信と保存と表示が同じ形を使う。
@@ -25,20 +26,20 @@ pub(crate) struct メモ {
 }
 
 #[derive(Clone)]
-pub(crate) struct メモを置き換える(メモの素データ);
+pub(crate) struct メモの置き換えのコマンド(メモの素データ);
 
 #[derive(Debug, thiserror::Error)]
 #[error("メモの題が空である")]
 pub(crate) struct メモの確認Error;
 
 impl 編集できるファイル for メモ {
-    type コマンド = メモを置き換える;
+    type コマンド = メモの置き換えのコマンド;
     type 確かめた適用 = メモの素データ;
     type 取り消しの材料 = メモの素データ;
     type 変更の範囲 = ();
     type コマンドの確認Error = メモの確認Error;
 
-    fn checkコマンド(&self, コマンド: &メモを置き換える) -> Result<メモの素データ, メモの確認Error> {
+    fn checkコマンド(&self, コマンド: &メモの置き換えのコマンド) -> Result<メモの素データ, メモの確認Error> {
         if コマンド.0.題.is_empty() {
             return Err(メモの確認Error);
         }
@@ -70,7 +71,7 @@ impl 保存できるファイル for メモ {
 
 pub(crate) struct 文書保管型のダミーの道具;
 
-impl 道具のWeb口 for 文書保管型のダミーの道具 {
+impl 道具の通信の変換 for 文書保管型のダミーの道具 {
     type 編集ファイル = メモ;
     type 表示用の素データ = メモの素データ;
     type コマンドの素データ = メモの素データ;
@@ -81,7 +82,7 @@ impl 道具のWeb口 for 文書保管型のダミーの道具 {
     }
 
     fn 拡張子(&self) -> ファイルの拡張子 {
-        ファイルの拡張子::new("dummydoc")
+        拡張子
     }
 
     fn 新しい編集ファイル(&self) -> メモ {
@@ -96,7 +97,7 @@ impl 道具のWeb口 for 文書保管型のダミーの道具 {
         ファイル.素データ.clone()
     }
 
-    fn try_toコマンド(&self, 素データ: メモの素データ) -> Result<メモを置き換える, Infallible> {
-        Ok(メモを置き換える(素データ))
+    fn try_toコマンド(&self, 素データ: メモの素データ) -> Result<メモの置き換えのコマンド, Infallible> {
+        Ok(メモの置き換えのコマンド(素データ))
     }
 }

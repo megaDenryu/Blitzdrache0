@@ -1,4 +1,4 @@
-//! コマンドの送信の要求。コマンドの素データは道具ごとに形が違うため、Web の契約は JSON の値のまま運び、道具の Web 口が道具のコマンドへ変換する。
+//! コマンドの送信の要求。コマンドの素データは道具ごとに形が違うため、Web の契約は JSON の値のまま運び、道具の通信の変換が道具のコマンドへ変換する。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

@@ -1,7 +1,7 @@
 //! Web の契約(クレート名は仮の名前)。Web の契約とは、ブラウザの操作を層3の開いている編集ファイルへ届けるための、HTTP と非同期の実行時を知らない部分のことである。
 //!
-//! 持つものは、道具の Web 口の trait・道具の Web 口の登録簿・Web の道具の開いている編集ファイルの集まり・起動の印・基準・口の要求と返事と変更の通知・要求の受け手・プロジェクト置き場からの相対パスである。
-//! 道具(層5の道具の Web 口)は `道具のWeb口` を実装し、コンポジションルート(層6)が登録簿へ登録する。Web ゲートウェイは JSON を口の要求へ読み、要求の受け手の返事と失敗を HTTP へ写すだけである。
+//! 持つものは、道具の通信の変換の trait・道具の通信の変換の登録簿・Web の道具の開いている編集ファイルの集まり・起動の印・基準・Web の要求と返事と変更の通知・要求の受け手・プロジェクト置き場からの相対パスである。
+//! 道具(層5の道具の通信の変換)は `道具の通信の変換` を実装し、コンポジションルート(層6)が登録簿へ登録する。Web ゲートウェイは JSON を Web の要求へ読み、要求の受け手の返事と失敗を HTTP へ写すだけである。
 //! 要求の受け手はイベントループの1か所で動き、基準の照合と適用を1回の処理の中で行う。照合と適用の間に版が進まないようにするためである。
 //!
 //! 注意: このクレートは axum・tokio・HTTP を知らない。依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
@@ -14,30 +14,36 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[path = "webの要求def.rs"]
+mod webの要求def;
+#[path = "webの返事def.rs"]
+mod webの返事def;
 #[path = "webの道具の開いている編集ファイルの集まりdef.rs"]
 mod webの道具の開いている編集ファイルの集まりdef;
 #[path = "コマンドの送信の要求def.rs"]
 mod コマンドの送信の要求def;
 #[path = "プロジェクト置き場def.rs"]
 mod プロジェクト置き場def;
+#[path = "プロジェクト置き場の書き換えerrordef.rs"]
+mod プロジェクト置き場の書き換えerrordef;
 #[path = "保存先の一覧の返事def.rs"]
 mod 保存先の一覧の返事def;
+#[path = "保存先の検索結果def.rs"]
+mod 保存先の検索結果def;
 #[path = "取り消しとやり直しの返事def.rs"]
 mod 取り消しとやり直しの返事def;
-#[path = "口の要求def.rs"]
-mod 口の要求def;
-#[path = "口の返事def.rs"]
-mod 口の返事def;
 #[path = "型を消した編集ファイルdef.rs"]
 mod 型を消した編集ファイルdef;
 #[path = "型を消した道具def.rs"]
 mod 型を消した道具def;
 #[path = "基準def.rs"]
 mod 基準def;
-#[path = "基準と保存済みかdef.rs"]
-mod 基準と保存済みかdef;
+#[path = "基準と保存の状態def.rs"]
+mod 基準と保存の状態def;
 #[path = "変更の通知def.rs"]
 mod 変更の通知def;
+#[path = "実体の表記def.rs"]
+mod 実体の表記def;
 #[path = "登録簿とプロジェクト置き場def.rs"]
 mod 登録簿とプロジェクト置き場def;
 #[path = "編集ファイルの一覧の返事def.rs"]
@@ -46,12 +52,16 @@ mod 編集ファイルの一覧の返事def;
 mod 編集ファイルの取得の返事def;
 #[path = "編集ファイルの版の番号def.rs"]
 mod 編集ファイルの版の番号def;
+#[path = "編集ファイルを開く係def.rs"]
+mod 編集ファイルを開く係def;
 #[path = "置き場からの相対パスdef.rs"]
 mod 置き場からの相対パスdef;
 #[path = "置き場からの相対パスの表記def.rs"]
 mod 置き場からの相対パスの表記def;
 #[path = "置き場の下の保存先def.rs"]
 mod 置き場の下の保存先def;
+#[path = "置き場の実体def.rs"]
+mod 置き場の実体def;
 #[path = "要求の処理errordef.rs"]
 mod 要求の処理errordef;
 #[path = "要求の受け手def.rs"]
@@ -62,26 +72,27 @@ mod 要求を受けた結果def;
 mod 起動の印def;
 #[path = "道具と保存先の指定def.rs"]
 mod 道具と保存先の指定def;
-#[path = "道具のweb口def.rs"]
-mod 道具のweb口def;
-#[path = "道具のweb口の登録簿def.rs"]
-mod 道具のweb口の登録簿def;
 #[path = "道具の種類の名前def.rs"]
 mod 道具の種類の名前def;
+#[path = "道具の通信の変換def.rs"]
+mod 道具の通信の変換def;
+#[path = "道具の通信の変換の登録簿def.rs"]
+mod 道具の通信の変換の登録簿def;
 #[path = "道具の編集ファイルdef.rs"]
 mod 道具の編集ファイルdef;
 #[path = "開いている編集ファイルの識別子の番号def.rs"]
 mod 開いている編集ファイルの識別子の番号def;
 
+pub use webの要求def::Webの要求;
+pub use webの返事def::Webの返事;
 pub use webの道具の開いている編集ファイルの集まりdef::Webの道具の開いている編集ファイルの集まり;
 pub use コマンドの送信の要求def::コマンドの送信の要求;
 pub use プロジェクト置き場def::{プロジェクト置き場, 置き場からの相対パスの変換Error};
-pub use 保存先の一覧の返事def::{保存先の一覧の返事, 道具ごとの保存先の一覧};
+pub use プロジェクト置き場の書き換えerrordef::プロジェクト置き場の書き換えError;
+pub use 保存先の一覧の返事def::{保存先の一覧の返事, 道具の保存先List};
 pub use 取り消しとやり直しの返事def::取り消しとやり直しの返事;
-pub use 口の要求def::口の要求;
-pub use 口の返事def::口の返事;
 pub use 基準def::基準;
-pub use 基準と保存済みかdef::基準と保存済みか;
+pub use 基準と保存の状態def::基準と保存の状態;
 pub use 変更の通知def::{変更の通知, 編集ファイルの変更の通知};
 pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
 pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
@@ -89,12 +100,12 @@ pub use 編集ファイルの版の番号def::編集ファイルの版の番号;
 pub use 置き場からの相対パスdef::{置き場からの相対パス, 置き場からの相対パスの生成Error};
 pub use 置き場からの相対パスの表記def::置き場からの相対パスの表記;
 pub use 置き場の下の保存先def::置き場の下の保存先;
-pub use 要求の処理errordef::{要求の処理Error, 要求の処理Errorの分類};
+pub use 要求の処理errordef::{要求の処理Error, 要求の処理ErrorKind};
 pub use 要求の受け手def::要求の受け手;
 pub use 要求を受けた結果def::要求を受けた結果;
 pub use 起動の印def::起動の印;
 pub use 道具と保存先の指定def::道具と保存先の指定;
-pub use 道具のweb口def::道具のWeb口;
-pub use 道具のweb口の登録簿def::{道具のWeb口の登録簿, 道具のWeb口の登録簿のビルダー, 道具の登録Error};
 pub use 道具の種類の名前def::道具の種類の名前;
+pub use 道具の通信の変換def::道具の通信の変換;
+pub use 道具の通信の変換の登録簿def::{道具の登録Error, 道具の通信の変換の登録簿, 道具の通信の変換の登録簿のビルダー};
 pub use 開いている編集ファイルの識別子の番号def::開いている編集ファイルの識別子の番号;

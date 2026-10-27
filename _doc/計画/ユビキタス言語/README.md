@@ -70,7 +70,7 @@
   - 確定した語: `エディター/ネイティブ版エディターのパネルへ渡す内容と操作/確定した語.md`
   - 確定した語: `エディター/ネイティブ版エディターの地形の表示/確定した語.md`
   - 確定した語: `エディター/ネイティブ版エディターの筆と画面の自動テスト/確定した語.md`
-  - 裁定待ちの語: `エディター/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_chunk_editing_core・blitz_chunk_editing_view・blitz_editor・blitz_editor_core・blitz_editor_view・blitz_scene_conversion・editor_server・editor_web・xtask・文書)
+  - 裁定待ちの語: `エディター/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_chunk_editing_core・blitz_chunk_editing_view・blitz_editor・blitz_editor_core・blitz_editor_view・blitz_editor_web_core・blitz_scene_conversion・editor_server・editor_web・xtask・文書)
 - `開発基盤/`
   - 確定した語: `開発基盤/パスの宣言/確定した語.md`
   - 確定した語: `開発基盤/裁定待ちの語の一覧の生成/確定した語.md`
