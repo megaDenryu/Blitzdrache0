@@ -2,7 +2,7 @@
 
 #[path = "契約/他のサイトから来た要求.rs"]
 mod 他のサイトから来た要求;
-#[path = "契約/手書きの要求test準備.rs"]
-pub(crate) mod 手書きの要求test準備;
 #[path = "契約/何も届けない届け先test準備.rs"]
 pub(crate) mod 何も届けない届け先test準備;
+#[path = "契約/手書きの要求test準備.rs"]
+pub(crate) mod 手書きの要求test準備;

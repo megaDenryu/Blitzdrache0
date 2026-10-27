@@ -22,7 +22,12 @@ pub(crate) struct 手書きの要求 {
 
 impl 手書きの要求 {
     pub(crate) fn new(種類: 要求の種類, 経路: &str) -> Self {
-        Self { 種類, 経路: 経路.to_string(), ホスト: None, オリジン: None }
+        Self {
+            種類,
+            経路: 経路.to_string(),
+            ホスト: None,
+            オリジン: None,
+        }
     }
 
     pub(crate) fn withホスト(mut self, ホスト: Option<String>) -> Self {
@@ -45,9 +50,7 @@ impl 手書きの要求 {
         }
         match self.種類 {
             要求の種類::ふつうのGET => 文面.push_str("Connection: close\r\n"),
-            要求の種類::WebSocketの接続 => {
-                文面.push_str("Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n")
-            }
+            要求の種類::WebSocketの接続 => 文面.push_str("Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"),
         }
         文面.push_str("\r\n");
         文面

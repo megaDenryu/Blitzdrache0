@@ -40,7 +40,10 @@ impl 接続元の申告 {
             (ヘッダーの申告::無し, Some(権限)) => ヘッダーの申告::一つ(権限.as_str().to_string()),
             (申告, _) => 申告,
         };
-        Self { host, origin: ヘッダーの申告::fromヘッダー(ヘッダー一覧, &ORIGIN) }
+        Self {
+            host,
+            origin: ヘッダーの申告::fromヘッダー(ヘッダー一覧, &ORIGIN),
+        }
     }
 
     /// Host が IP アドレスか localhost であり、Origin があれば Origin のホストと番号が Host と一致するときだけ通す。Origin が無ければ通す。
@@ -64,6 +67,9 @@ impl 接続元の申告 {
         if origin == host {
             return Ok(());
         }
-        Err(接続を断る理由::OriginがHostと一致しない { origin: origin表記.clone(), host: host表記.clone() })
+        Err(接続を断る理由::OriginがHostと一致しない {
+            origin: origin表記.clone(),
+            host: host表記.clone(),
+        })
     }
 }

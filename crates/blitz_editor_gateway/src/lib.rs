@@ -26,14 +26,16 @@ mod ポート番号def;
 mod 動いているゲートウェイdef;
 #[path = "変更の通知の入口.rs"]
 mod 変更の通知の入口;
-#[path = "待ち受け範囲def.rs"]
-mod 待ち受け範囲def;
+#[path = "届ける要求def.rs"]
+mod 届ける要求def;
 #[path = "待ち受けの設定def.rs"]
 mod 待ち受けの設定def;
-#[path = "接続を断る理由def.rs"]
-mod 接続を断る理由def;
+#[path = "待ち受け範囲def.rs"]
+mod 待ち受け範囲def;
 #[path = "接続の検査の層.rs"]
 mod 接続の検査の層;
+#[path = "接続を断る理由def.rs"]
+mod 接続を断る理由def;
 #[path = "接続元の申告def.rs"]
 mod 接続元の申告def;
 #[path = "最初のページ.rs"]
@@ -46,15 +48,13 @@ mod 経路の符号化;
 mod 要求の届け先def;
 #[path = "配信のURLdef.rs"]
 mod 配信のURLdef;
-#[path = "届ける要求def.rs"]
-mod 届ける要求def;
 
 pub use ゲートウェイの起動errordef::ゲートウェイの起動Error;
 pub use ポートの方式def::ポートの方式;
 pub use ポート番号def::{ポート番号, ポート番号の生成Error};
 pub use 動いているゲートウェイdef::動いているゲートウェイ;
-pub use 待ち受け範囲def::待ち受け範囲;
+pub use 届ける要求def::{届ける要求, 要求の返事};
 pub use 待ち受けの設定def::待ち受けの設定;
+pub use 待ち受け範囲def::待ち受け範囲;
 pub use 要求の届け先def::{要求の届け先, 要求の届け先が閉じたError};
 pub use 配信のURLdef::配信のURL;
-pub use 届ける要求def::{届ける要求, 要求の返事};
