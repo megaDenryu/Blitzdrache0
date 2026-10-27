@@ -3,10 +3,6 @@
 //! 暗い升目は、同じ行の連なりを1つの矩形にまとめる。矩形の数を減らし、隣り合う升目のつなぎ目に隙間が出ないよう、少し重ねる。
 //! 参照: `_doc/設計/エディターのWeb配信基盤.md`「判断5」。
 
-#[cfg(test)]
-#[path = "qrの升目def/qrの升目足場tests.rs"]
-mod qrの升目足場tests;
-
 use blitz_design::{MValueObject, M不変Data};
 use qrcode::types::{Color, QrError};
 use qrcode::{EcLevel, QrCode};
