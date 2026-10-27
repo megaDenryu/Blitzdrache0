@@ -60,8 +60,7 @@ impl ブラウザ側 {
     }
 
     fn npmの命令を作る(&self, 引数: &[&str]) -> Command {
-        let プログラム名 = if cfg!(windows) { "npm.cmd" } else { "npm" };
-        let mut 命令 = Command::new(プログラム名);
+        let mut 命令 = Command::new(npmのプログラム名());
         命令.args(引数).current_dir(self.パッケージ.このディレクトリ().外部の道具へ渡すパス());
         命令
     }
@@ -81,4 +80,9 @@ impl fmt::Display for ブラウザ側の取り揃えError {
             Self::失敗した { 命令, 終了状態 } => write!(書き先, "{命令} が失敗した({終了状態})"),
         }
     }
+}
+
+/// npm を起こすときのプログラム名。Windows の npm はバッチのファイルなので、拡張子まで書かないと `Command` が見つけられない。旧ブラウザ版の開発サーバーの起動もこれを使う。
+pub(crate) fn npmのプログラム名() -> &'static str {
+    if cfg!(windows) { "npm.cmd" } else { "npm" }
 }
