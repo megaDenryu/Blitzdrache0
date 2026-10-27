@@ -3,8 +3,6 @@ import { 型を消す } from './シェル/道具のページの契約/index.ts'
 import { シェルを起動する } from './シェル/起動/シェルを起動する.ts'
 import { 仕様編集のページの登録 } from './道具のページ/仕様編集/index.ts'
 import { 物語編集のページの登録 } from './道具のページ/物語編集/index.ts'
-import { 確認用のメモのページの登録 } from './道具のページ/確認用のメモ/index.ts'
-import { 確認用の数の並びのページの登録 } from './道具のページ/確認用の数の並び/index.ts'
 import { Web通信, 変更の通知の接続, 経路 } from './通信/index.ts'
 
 // コンポジションルート。ブラウザの機能(fetch・WebSocket・matchMedia)を通信の層と見張りへ渡し、道具のページを登録して、シェルを起動する。
@@ -15,8 +13,6 @@ function 起動する(): void {
     const 接続 = new 変更の通知の接続(通知の接続先, (url) => new WebSocket(url))
     const 見張り = new 幅の区分の見張り((条件) => window.matchMedia(条件))
     シェルを起動する({ 通信, 接続, 見張り }, [
-        型を消す(確認用のメモのページの登録),
-        型を消す(確認用の数の並びのページの登録),
         型を消す(仕様編集のページの登録),
         型を消す(物語編集のページの登録),
     ])

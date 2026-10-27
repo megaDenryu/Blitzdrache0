@@ -14,7 +14,6 @@ blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
 blitz_chunk_editing_view = { path = "../blitz_chunk_editing_view" }
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
-blitz_editor_check_tools = { path = "../blitz_editor_check_tools" }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_editor_gateway = { path = "../blitz_editor_gateway" }
 blitz_editor_view = { path = "../blitz_editor_view" }

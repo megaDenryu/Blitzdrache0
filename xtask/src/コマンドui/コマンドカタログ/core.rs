@@ -45,7 +45,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "生成した型の照合",
-        "  contract-check   型を生成するクレート(blitz_editor_web_core・blitz_editor_check_tools)ごとに、contract-export と同じ実行ファイルの出力と editor_browser/src/生成 の下のファイルを比べ、違うか無いファイルがあれば全部並べ、cargo xtask contract-export で生成し直すよう案内して失敗する (editor_server の契約ファイルは見ない)",
+        "  contract-check   型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web)ごとに、contract-export と同じ実行ファイルの出力と editor_browser/src/生成 の下のファイルを比べ、違うか無いファイルがあれば全部並べ、cargo xtask contract-export で生成し直すよう案内して失敗する (editor_server の契約ファイルは見ない)",
     ),
     コマンド項目::new(
         "ブラウザ側の取り揃え",

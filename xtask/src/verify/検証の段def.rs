@@ -13,7 +13,7 @@ use crate::リポジトリのパス::{リポジトリのルート, リポジト�
 const 書式の確認の引数: &[&str] = &["fmt", "--all", "--check"];
 const コンパイルの確認の引数: &[&str] = &["check", "--workspace"];
 /// 型を生成するクレートの機能 `typescript`。入れないと `cfg_attr` の中の derive と型の本文を出す実行ファイルを静的解析とテストが見ない。
-const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_editor_check_tools/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript";
+const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript";
 const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--", "-D", "warnings"];
 const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--", "-D", "warnings", "-A", "dead_code"];
 const テストの実行の引数: &[&str] = &["test", "--workspace", "--no-fail-fast", "--features", 型を生成する機能];
