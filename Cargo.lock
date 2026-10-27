@@ -530,6 +530,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_editor_web_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_file",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_engine"
 version = "0.1.0"
 dependencies = [
