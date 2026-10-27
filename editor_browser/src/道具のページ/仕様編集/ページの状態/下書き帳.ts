@@ -1,0 +1,64 @@
+import type { 欄の鍵, 文字の欄の宛先 } from './文字の欄の宛先.ts'
+
+// 入力中は、打っている途中か、確定の前である。未送信は、確定したが送れなかったことである。
+// 食い違ったは、打ち始めたときの行の写しと今の行が違い、送らずに止めたことである。
+export type 下書きの状態 = '入力中' | '未送信' | '食い違った'
+
+// 下書きとは、文字の欄の打っている途中の文を、宛先と打ち始めたときの宛先の行の写しと組にして持つ値のことである。
+export interface 下書き {
+    readonly 宛先: 文字の欄の宛先
+    readonly 行の写し: unknown
+    readonly 文: string
+    readonly 状態: 下書きの状態
+}
+
+// 下書き帳とは、ページの状態が持つ、欄の鍵ごとの下書きの集まりのことである。入力欄(DOM)は文を持たず、ここが持つ。
+// 書き換えるメソッドの戻り値は、画面の表示が変わったかである。打つだけで文が変わった場合は、表示が変わらない(入力欄が文を持っているため)。
+export class 下書き帳 {
+    private readonly 集まり = new Map<欄の鍵, 下書き>()
+
+    探す(鍵: 欄の鍵): 下書き | undefined {
+        return this.集まり.get(鍵)
+    }
+
+    // 打ち始めの行の写しは、最初の1回だけ取る。打っている間に取り直すと、相手の変更を食い違いとして見つけられなくなる。
+    打つ(宛先: 文字の欄の宛先, 文: string, 今の行: unknown): boolean {
+        const 既存 = this.集まり.get(宛先.鍵)
+        if (既存 === undefined) {
+            this.集まり.set(宛先.鍵, { 宛先, 行の写し: structuredClone(今の行), 文, 状態: '入力中' })
+            return true
+        }
+        const 状態 = 既存.状態 === '未送信' ? '入力中' : 既存.状態
+        this.集まり.set(宛先.鍵, { ...既存, 宛先, 文, 状態 })
+        return 状態 !== 既存.状態
+    }
+
+    状態を置く(鍵: 欄の鍵, 状態: 下書きの状態): boolean {
+        const 既存 = this.集まり.get(鍵)
+        if (既存 === undefined || 既存.状態 === 状態) return false
+        this.集まり.set(鍵, { ...既存, 状態 })
+        return true
+    }
+
+    // 送れた文と下書きの文が同じなら下書きを消す。送っている間にさらに打っていたなら、下書きを残し、行の写しを送った後の行へ取り直す。
+    送れたことを写す(鍵: 欄の鍵, 送った文: string, 送った後の行: unknown): boolean {
+        const 既存 = this.集まり.get(鍵)
+        if (既存 === undefined) return false
+        if (既存.文 === 送った文) return this.集まり.delete(鍵)
+        const 行の写し = 送った後の行 === undefined ? 既存.行の写し : structuredClone(送った後の行)
+        this.集まり.set(鍵, { ...既存, 行の写し, 状態: '入力中' })
+        return true
+    }
+
+    // 利用者が、今の行を見たうえで、下書きを今の行へ付け替えて送り直すと決めたとき。
+    付け替える(鍵: 欄の鍵, 今の行: unknown): boolean {
+        const 既存 = this.集まり.get(鍵)
+        if (既存 === undefined) return false
+        this.集まり.set(鍵, { ...既存, 行の写し: structuredClone(今の行), 状態: '未送信' })
+        return true
+    }
+
+    捨てる(鍵: 欄の鍵): boolean {
+        return this.集まり.delete(鍵)
+    }
+}
