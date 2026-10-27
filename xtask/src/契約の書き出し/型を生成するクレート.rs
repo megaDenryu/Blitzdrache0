@@ -28,7 +28,7 @@ pub(crate) struct 型を生成するクレート {
     生成物の名前: 生成物の名前,
 }
 
-/// 型を生成するクレートの一覧。生成物の名前は互いに重ならない。
+/// 型を生成するクレートの一覧。生成物の名前は互いに重ならない。クレートを足すときは、`verify/検証の段def.rs` の `型を生成する機能` にもそのクレートの機能 `typescript` を足す(足さないと clippy と test がそのクレートの derive と bin を見ない)。
 pub(crate) const 型を生成するクレートの一覧: [型を生成するクレート; 2] = [
     型を生成するクレート {
         クレートの名前: "blitz_editor_web_core",
@@ -61,8 +61,7 @@ impl 型を生成するクレート {
             .stderr(std::process::Stdio::inherit())
             .output()
             .map_err(|誤り| 型の本文の生成Error::起動できなかった {
-                クレート: self.クレートの名前,
-                誤り,
+                クレート: self.クレートの名前, 誤り
             })?;
         if !出力.status.success() {
             return Err(型の本文の生成Error::失敗した {

@@ -13,18 +13,18 @@ use crate::契約の書き出し::型を生成するクレート::{型の本文�
 
 pub fn 生成した型をディスクの写しと照合する() -> ExitCode {
     match try_全部のクレートを照合する() {
-        Ok(食い違うファイルList) if 食い違うファイルList.is_empty() => {
+        Ok(食い違うファイルlist) if 食い違うファイルlist.is_empty() => {
             println!("[xtask] contract-check: 成功(照合したファイル{}件)", 型を生成するクレートの一覧.len());
             ExitCode::SUCCESS
         }
-        Ok(食い違うファイルList) => {
-            for 生成物 in &食い違うファイルList {
+        Ok(食い違うファイルlist) => {
+            for 生成物 in &食い違うファイルlist {
                 eprintln!("[xtask] contract-check: {生成物} が Rust の型から生成した本文と違うか、無い");
             }
             eprintln!(
                 "[xtask] contract-check: 生成した型{}件のうち{}件が古い。リポジトリの根で `cargo xtask contract-export` を実行して生成し直し、生成物をコミットする",
                 型を生成するクレートの一覧.len(),
-                食い違うファイルList.len()
+                食い違うファイルlist.len()
             );
             ExitCode::FAILURE
         }
@@ -38,14 +38,14 @@ pub fn 生成した型をディスクの写しと照合する() -> ExitCode {
 // 一覧のクレートを全部照合し、本文がディスクの写しと違うか、写しが無い生成物を返す。途中で違いが見つかっても、残りも照合する。
 fn try_全部のクレートを照合する() -> Result<Vec<絶対ファイルパス>, 型の本文の生成Error> {
     let リポジトリ = リポジトリの中の木を組み立てる();
-    let mut 食い違うファイルList = Vec::new();
+    let mut 食い違うファイルlist = Vec::new();
     for クレート in &型を生成するクレートの一覧 {
         println!("[xtask] contract-check: {} の型の本文を生成して照合する", クレート.クレートの名前());
         let 本文 = クレート.try_本文を出させる(リポジトリ.このディレクトリ())?;
         let 生成物 = クレート.try_生成物のパス(&リポジトリ)?;
         if 生成物.try_文字列として読む().ok().as_deref() != Some(本文.as_str()) {
-            食い違うファイルList.push(生成物);
+            食い違うファイルlist.push(生成物);
         }
     }
-    Ok(食い違うファイルList)
+    Ok(食い違うファイルlist)
 }

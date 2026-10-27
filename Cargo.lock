@@ -500,6 +500,7 @@ dependencies = [
  "blitz_chunk_editing_view",
  "blitz_design",
  "blitz_display",
+ "blitz_editor_check_tools",
  "blitz_editor_core",
  "blitz_editor_gateway",
  "blitz_editor_view",
@@ -516,6 +517,18 @@ dependencies = [
  "tokio",
  "winit",
  "winresource",
+]
+
+[[package]]
+name = "blitz_editor_check_tools"
+version = "0.1.0"
+dependencies = [
+ "blitz_editor_core",
+ "blitz_editor_web_core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+ "ts-rs",
 ]
 
 [[package]]
@@ -564,6 +577,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.19",
+ "ts-rs",
 ]
 
 [[package]]
