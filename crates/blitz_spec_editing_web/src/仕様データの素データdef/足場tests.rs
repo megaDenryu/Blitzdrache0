@@ -5,7 +5,7 @@ use blitz_spec_editing_core::仕様データ;
 
 use super::仕様データの素データ;
 
-const 複数のシートを持つ素データのjson: &str = concat!(
+const 複数のシートを持つ素データのJSON: &str = concat!(
     r#"[{"id":"sheet_1","name":"キャラクター仕様","unionName":"Character","description":"","valueObjects":[{"name":"Element","baseType":"enum","options":["火","水"]}],"#,
     r#""variants":[{"tag":"Player","columns":[{"key":"id","type":"autoid","prefix":"No."},{"key":"element","type":"Element","options":["火","水"]}],"rows":[{"id":"No.1","element":"火"}]}]},"#,
     r#"{"id":"sheet_2","name":"道具仕様","unionName":"Item","description":"","valueObjects":[],"variants":[]}]"#,
@@ -20,7 +20,7 @@ fn 新しい編集ファイルの素データは仕様データへ戻すと元�
 
 #[test]
 fn 複数のシートを持つ素データは仕様データを経由しても元と同じになる足場tests() {
-    let 素データ: 仕様データの素データ = serde_json::from_str(複数のシートを持つ素データのjson).unwrap();
+    let 素データ: 仕様データの素データ = serde_json::from_str(複数のシートを持つ素データのJSON).unwrap();
     let ファイル = 素データ.clone().try_into仕様データ().unwrap();
     assert_eq!(仕様データの素データ::from仕様データ(&ファイル), 素データ);
 }

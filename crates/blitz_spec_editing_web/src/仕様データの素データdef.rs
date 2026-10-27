@@ -10,7 +10,7 @@ use blitz_spec_editing_core::仕様データ;
 use serde::{Deserialize, Serialize};
 
 use crate::仕様シート素データdef::仕様シート素データ;
-use crate::仕様データの素データの変換Errordef::仕様データの素データの変換Error;
+use crate::仕様データの素データの変換errordef::仕様データの素データの変換Error;
 
 /// 仕様データの素データとは、仕様シート素データの並びの通信の形のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

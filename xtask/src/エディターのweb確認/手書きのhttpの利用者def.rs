@@ -17,10 +17,6 @@ pub(super) struct 受け取った応答 {
 }
 
 impl 受け取った応答 {
-    pub(super) fn 状態の番号(&self) -> u16 {
-        self.状態の番号
-    }
-
     pub(super) fn 本文(&self) -> &str {
         &self.本文
     }

@@ -8,7 +8,7 @@ use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 use blitz_spec_editing_core::{仕様データ, 仕様データの置き換えCommand};
 
 use crate::仕様データの素データdef::仕様データの素データ;
-use crate::仕様データの素データの変換Errordef::仕様データの素データの変換Error;
+use crate::仕様データの素データの変換errordef::仕様データの素データの変換Error;
 
 /// 仕様編集の道具の種類の名前。ブラウザのページの登録は、生成した型の定数でこの名前を使う。xtask が持つ同じ値との一致は `cargo xtask conform` が確かめる。
 const 仕様編集の道具の種類の語: &str = "仕様編集";

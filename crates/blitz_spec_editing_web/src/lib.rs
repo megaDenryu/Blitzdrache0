@@ -15,8 +15,8 @@ mod 仕様カラム素データdef;
 mod 仕様シート素データdef;
 #[path = "仕様データの素データdef.rs"]
 mod 仕様データの素データdef;
-#[path = "仕様データの素データの変換Errordef.rs"]
-mod 仕様データの素データの変換Errordef;
+#[path = "仕様データの素データの変換errordef.rs"]
+mod 仕様データの素データの変換errordef;
 #[path = "仕様バリアント素データdef.rs"]
 mod 仕様バリアント素データdef;
 #[path = "仕様編集の道具def.rs"]
@@ -29,7 +29,7 @@ mod 値オブジェクト素データdef;
 pub use 仕様カラム素データdef::仕様カラム素データ;
 pub use 仕様シート素データdef::仕様シート素データ;
 pub use 仕様データの素データdef::仕様データの素データ;
-pub use 仕様データの素データの変換Errordef::仕様データの素データの変換Error;
+pub use 仕様データの素データの変換errordef::仕様データの素データの変換Error;
 pub use 仕様バリアント素データdef::仕様バリアント素データ;
 pub use 仕様編集の道具def::仕様編集の道具;
 pub use 値オブジェクト基底型def::値オブジェクト基底型;
