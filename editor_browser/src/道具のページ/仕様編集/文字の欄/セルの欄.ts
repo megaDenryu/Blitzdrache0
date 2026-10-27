@@ -1,0 +1,33 @@
+import type { 仕様データの素データ } from '../../../生成/仕様編集.ts'
+import { セル値を変更するコマンド } from '../編集モデル/コマンド/セル値を変更するコマンド.ts'
+import { 素データの操作へ包む } from '../編集モデル/コマンド/文書コマンド.ts'
+import { シートを探す } from './シートを探す.ts'
+import type { 欄の指定 } from './欄の指定.ts'
+
+// セルの欄とは、データの表のセル1つを、シートの識別子・バリアントの位置・行の位置・カラムのキーで指す欄の指定である。
+// 宛先の行は、そのセルが属する表の1行である。行は識別子を持たないため、位置と下書きの行の写しで指す。
+export class セルの欄 implements 欄の指定 {
+    readonly 鍵: string
+
+    constructor(
+        private readonly シート識別子: string,
+        private readonly バリアント位置: number,
+        private readonly 行位置: number,
+        private readonly キー: string,
+    ) {
+        this.鍵 = `${シート識別子}/セル/${バリアント位置}/${行位置}/${キー}`
+    }
+
+    行を読む(文書: 仕様データの素データ): Readonly<Record<string, string>> | undefined {
+        return シートを探す(文書, this.シート識別子)?.variants[this.バリアント位置]?.rows[this.行位置]
+    }
+
+    値を読む(文書: 仕様データの素データ): string {
+        return this.行を読む(文書)?.[this.キー] ?? ''
+    }
+
+    文を当てる(文書: 仕様データの素データ, 文: string): 仕様データの素データ {
+        const コマンド = new セル値を変更するコマンド(this.シート識別子, this.バリアント位置, this.行位置, this.キー, 文)
+        return 素データの操作へ包む(コマンド)(文書)
+    }
+}
