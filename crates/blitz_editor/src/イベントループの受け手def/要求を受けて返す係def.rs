@@ -2,7 +2,9 @@
 
 use blitz_editor_core::履歴の上限の件数;
 use blitz_editor_gateway::{届ける要求, 要求の返事};
-use blitz_editor_web_core::{Webの道具の開いている編集ファイルの集まり, プロジェクト置き場, プロジェクト置き場の書き換えError, 変更の通知, 要求の受け手, 起動の印, 道具の通信の変換の登録簿};
+use blitz_editor_web_core::{
+    Webの道具の開いている編集ファイルの集まり, プロジェクト置き場, プロジェクト置き場の書き換えError, 変更の通知, 要求の受け手, 起動の印, 道具の通信の変換の登録簿
+};
 use tokio::sync::broadcast;
 
 /// Web の道具の編集ファイルを1つ開いている間、取り消しとやり直しのために覚えておく履歴の件数の上限。
