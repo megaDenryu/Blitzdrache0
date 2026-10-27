@@ -6,11 +6,11 @@
 use blitz_story_editing_core::{ブロック識別子, 文, 文の中の位置, 意図メモ, 物語帳Command, 章識別子, 表題, 登場人物名, 登場人物識別子};
 
 use crate::物語帳のコマンドの素データdef::物語帳のコマンドの素データ;
-use crate::物語帳のコマンドの素データの変換Errordef::物語帳のコマンドの素データの変換Error;
+use crate::物語帳のコマンドの素データの変換errordef::物語帳のコマンドの素データの変換Error;
 
 impl 物語帳のコマンドの素データ {
     /// 素データを物語帳Commandへ変換する。識別子が空なら断る。
-    pub(crate) fn try_into物語帳Command(self) -> Result<物語帳Command, 物語帳のコマンドの素データの変換Error> {
+    pub(crate) fn try_into物語帳command(self) -> Result<物語帳Command, 物語帳のコマンドの素データの変換Error> {
         Ok(match self {
             Self::章を足す { 章, 先頭のブロック } => 物語帳Command::章を足す {
                 章: 章識別子::try_new(章)?,
