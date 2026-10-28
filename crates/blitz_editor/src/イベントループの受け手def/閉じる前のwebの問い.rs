@@ -15,8 +15,8 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
-use super::イベントループの受け手;
 use super::web配信def::Web配信;
+use super::イベントループの受け手;
 use crate::エディターdef::エディター;
 use crate::エディターのウィンドウdef::エディターのウィンドウ;
 

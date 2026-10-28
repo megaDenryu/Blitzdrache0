@@ -19,14 +19,14 @@ mod イベントループの出来事の受け取り;
 mod イベントループの届け先def;
 #[path = "イベントループの受け手def/実行ファイルの置き場のパスの宣言.rs"]
 mod 実行ファイルの置き場のパスの宣言;
-#[path = "イベントループの受け手def/閉じる要求の受け付けdef.rs"]
-mod 閉じる要求の受け付けdef;
 #[path = "イベントループの受け手def/自動保存の復旧の仕方def.rs"]
 pub(crate) mod 自動保存の復旧の仕方def;
 #[path = "イベントループの受け手def/要求を受けて返す係def.rs"]
 mod 要求を受けて返す係def;
 #[path = "イベントループの受け手def/閉じる前のwebの問い.rs"]
 mod 閉じる前のwebの問い;
+#[path = "イベントループの受け手def/閉じる要求の受け付けdef.rs"]
+mod 閉じる要求の受け付けdef;
 
 use std::time::Instant;
 

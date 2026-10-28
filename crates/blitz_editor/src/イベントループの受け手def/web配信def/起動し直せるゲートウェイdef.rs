@@ -21,8 +21,8 @@ use blitz_editor_web_core::{変更の通知, 起動の印};
 use tokio::sync::broadcast;
 
 use crate::プロジェクト置き場と待ち受けの設定def::プロジェクト置き場と待ち受けの設定;
-pub(crate) use ゲートウェイの起動し直しerrordef::ゲートウェイの起動し直しError;
 pub(crate) use ゲートウェイの起動resultdef::ゲートウェイの起動Result;
+pub(crate) use ゲートウェイの起動し直しerrordef::ゲートウェイの起動し直しError;
 use 設定の効いているゲートウェイdef::設定の効いているゲートウェイ;
 
 /// 起動し直せるゲートウェイとは、ゲートウェイの起動に要る起動の印と届け先と通知の送信側と Web の画面の置き場(求められなかったときはその理由の文)と、設定の効いているゲートウェイ(止めているか、起動できなかったときは無い)と、直近の起動できなかった理由の組のことである。
@@ -37,9 +37,7 @@ pub(crate) struct 起動し直せるゲートウェイ {
 
 impl 起動し直せるゲートウェイ {
     /// この起動の起動の印と、要求の届け先と、変更の通知の送信側と、Web の画面の置き場(求められなかったなら、その理由の文)から、まだ起動していないゲートウェイを作る。
-    pub(crate) fn new(
-        起動の印: 起動の印, 届け先: Arc<dyn 要求の届け先>, 通知の送信側: broadcast::Sender<変更の通知>, 画面の置き場: Result<Webの画面の置き場, String>
-    ) -> Self {
+    pub(crate) fn new(起動の印: 起動の印, 届け先: Arc<dyn 要求の届け先>, 通知の送信側: broadcast::Sender<変更の通知>, 画面の置き場: Result<Webの画面の置き場, String>) -> Self {
         Self {
             起動の印,
             届け先,
