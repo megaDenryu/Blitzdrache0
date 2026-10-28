@@ -9,6 +9,7 @@ import type { 欄の指定 } from './欄の指定.ts'
 // 宛先の行は、バリアントの見分けと、そのセルが属する表の1行である。行は識別子を持たないため、位置と下書きの行のコピーで指す。
 export class セルの欄 implements 欄の指定 {
     readonly 鍵: string
+    readonly 呼び名: string
     private readonly 位置: バリアントの位置
 
     constructor(
@@ -19,6 +20,7 @@ export class セルの欄 implements 欄の指定 {
     ) {
         this.位置 = { シート識別子, バリアント位置 }
         this.鍵 = `${シート識別子}/セル/${バリアント位置}/${行位置}/${キー}`
+        this.呼び名 = `カラム「${キー}」のセル`
     }
 
     行を読む(文書: 仕様データの素データ): unknown {

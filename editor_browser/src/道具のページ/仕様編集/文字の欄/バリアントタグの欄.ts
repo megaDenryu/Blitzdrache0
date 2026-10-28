@@ -8,6 +8,7 @@ import type { 欄の指定 } from './欄の指定.ts'
 // バリアントタグの欄とは、バリアント1つのタグの欄の指定である。宛先の行は、バリアントの見分け(タグとカラムのキーの並び)である。
 export class バリアントタグの欄 implements 欄の指定 {
     readonly 鍵: string
+    readonly 呼び名 = 'バリアントのタグ'
 
     constructor(private readonly 位置: バリアントの位置) {
         this.鍵 = `${位置.シート識別子}/タグ/${位置.バリアント位置}`

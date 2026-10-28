@@ -7,6 +7,7 @@ import type { 欄の指定 } from './欄の指定.ts'
 // 共用体名の欄とは、シート1枚の判別共用体名の欄の指定である。宛先の行には、この欄の値そのものを使う(同じ欄を相手が書き換えたときだけ食い違うため)。
 export class 共用体名の欄 implements 欄の指定 {
     readonly 鍵: string
+    readonly 呼び名 = '判別共用体名'
 
     constructor(private readonly シート識別子: string) {
         this.鍵 = `${シート識別子}/共用体名`

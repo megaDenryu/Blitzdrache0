@@ -8,6 +8,7 @@ import type { 欄の指定 } from './欄の指定.ts'
 // 空の名前で確定したときは、移植元と同じく「シート 位置」の名前にする(タブが空になって押せなくなるのを防ぐため)。
 export class シート名の欄 implements 欄の指定 {
     readonly 鍵: string
+    readonly 呼び名 = 'シートの名前'
 
     constructor(private readonly シート識別子: string) {
         this.鍵 = `${シート識別子}/シート名`

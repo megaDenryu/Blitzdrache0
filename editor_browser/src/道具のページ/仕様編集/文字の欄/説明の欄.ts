@@ -7,6 +7,7 @@ import type { 欄の指定 } from './欄の指定.ts'
 // 説明の欄とは、シート1枚の仕様説明の欄の指定である。宛先の行には、この欄の値そのものを使う。
 export class 説明の欄 implements 欄の指定 {
     readonly 鍵: string
+    readonly 呼び名 = '仕様説明'
 
     constructor(private readonly シート識別子: string) {
         this.鍵 = `${シート識別子}/説明`
