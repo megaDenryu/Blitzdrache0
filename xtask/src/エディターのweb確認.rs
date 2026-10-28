@@ -36,7 +36,7 @@ use crate::リポジトリのパス::リポジトリの中の木を組み立て�
 use エディターの組み立て::try_エディターを組む;
 use 手書きのhttpの利用者def::手書きのhttpの利用者;
 use 確認の失敗def::確認の失敗;
-use 起こしたエディターdef::{起こし方, 起こしたエディター};
+use 起こしたエディターdef::{起こしたエディター, 起こし方};
 
 pub(crate) fn エディターのwebを確認する(引数一覧: &[String]) -> ExitCode {
     if let Some(知らない引数) = 引数一覧.first() {

@@ -21,9 +21,7 @@ impl MValueObject for 未保存の編集ファイルの保存の結果 {}
 impl 未保存の編集ファイルの保存の結果 {
     pub(crate) fn new(保存先: 置き場からの相対パスの表記, 結果: Result<編集ファイルの変更の通知, 要求の処理Error>) -> Self {
         Self {
-            保存先,
-            結果,
-            自動保存の失敗: None,
+            保存先, 結果, 自動保存の失敗: None
         }
     }
 

@@ -72,12 +72,6 @@ mod 置き場からの相対パスの表記def;
 mod 置き場の下の保存先def;
 #[path = "置き場の実体def.rs"]
 mod 置き場の実体def;
-#[path = "要求の処理errordef.rs"]
-mod 要求の処理errordef;
-#[path = "要求の受け手def.rs"]
-mod 要求の受け手def;
-#[path = "要求を受けた結果def.rs"]
-mod 要求を受けた結果def;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存の使い方def.rs"]
@@ -92,6 +86,12 @@ mod 自動保存の失敗def;
 mod 自動保存の復旧def;
 #[path = "自動保存の操作def.rs"]
 mod 自動保存の操作def;
+#[path = "要求の処理errordef.rs"]
+mod 要求の処理errordef;
+#[path = "要求の受け手def.rs"]
+mod 要求の受け手def;
+#[path = "要求を受けた結果def.rs"]
+mod 要求を受けた結果def;
 #[path = "起動の印def.rs"]
 mod 起動の印def;
 #[path = "道具と保存先の指定def.rs"]
@@ -128,13 +128,13 @@ pub use 編集ファイルの版の番号def::編集ファイルの版の番号;
 pub use 置き場からの相対パスdef::{置き場からの相対パス, 置き場からの相対パスの生成Error};
 pub use 置き場からの相対パスの表記def::置き場からの相対パスの表記;
 pub use 置き場の下の保存先def::置き場の下の保存先;
-pub use 要求の処理errordef::{要求の処理Error, 要求の処理ErrorKind};
-pub use 要求の受け手def::要求の受け手;
-pub use 要求を受けた結果def::要求を受けた結果;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;
 pub use 自動保存の復旧def::自動保存の復旧;
+pub use 要求の処理errordef::{要求の処理Error, 要求の処理ErrorKind};
+pub use 要求の受け手def::要求の受け手;
+pub use 要求を受けた結果def::要求を受けた結果;
 pub use 起動の印def::起動の印;
 pub use 道具と保存先の指定def::道具と保存先の指定;
 pub use 道具の種類の名前def::道具の種類の名前;
