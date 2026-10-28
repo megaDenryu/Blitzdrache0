@@ -15,3 +15,16 @@ globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の�
 })
 
 globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の印.value.成功}"]`, { color: 見た目.色.弱い文字 })
+
+export const 送れなかった理由の帯のクラス = style({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '8px 12px',
+    borderRadius: 見た目.寸法.角丸,
+    backgroundColor: 見た目.色.危険の面,
+    color: 見た目.色.危険の文字,
+})
+
+globalStyle(`${送れなかった理由の帯のクラス}[hidden]`, { display: 'none' })
