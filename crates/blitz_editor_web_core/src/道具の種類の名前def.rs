@@ -51,19 +51,17 @@ const fn 識別子に使える名前か(名前: &str) -> bool {
         return false;
     }
     while 位置 < バイト.len() {
-        if matches!(バイト[位置], b'a'..=b'z' | b'A'..=b'Z' | b'_' | b'$') || (位置 > 0 && matches!(バイト[位置], b'0'..=b'9')) {
+        if matches!(バイト[位置], b'a'..=b'z' | b'A'..=b'Z' | b'_' | b'$') || (位置 > 0 && バイト[位置].is_ascii_digit()) {
             位置 += 1;
             continue;
         }
         if 位置 + 2 >= バイト.len() || !matches!(バイト[位置 + 2], 0x80..=0xbf) {
             return false;
         }
-        let 日本語の字か = match (バイト[位置], バイト[位置 + 1], バイト[位置 + 2]) {
-            (0xe3, 0x81, 0x81..=0xbf) | (0xe3, 0x82, 0x80..=0x96) => true,
-            (0xe3, 0x82, 0xa1..=0xbf) | (0xe3, 0x83, 0x80..=0xba) | (0xe3, 0x83, 0xbc..=0xbf) => true,
-            (0xe4, 0xb8..=0xbf, _) | (0xe5..=0xe9, 0x80..=0xbf, _) => true,
-            _ => false,
-        };
+        let 日本語の字か = matches!(
+            (バイト[位置], バイト[位置 + 1], バイト[位置 + 2]),
+            (0xe3, 0x81, 0x81..=0xbf) | (0xe3, 0x82, 0x80..=0x96) | (0xe3, 0x82, 0xa1..=0xbf) | (0xe3, 0x83, 0x80..=0xba) | (0xe3, 0x83, 0xbc..=0xbf) | (0xe4, 0xb8..=0xbf, _) | (0xe5..=0xe9, 0x80..=0xbf, _)
+        );
         if !日本語の字か {
             return false;
         }
