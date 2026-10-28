@@ -21,12 +21,12 @@ impl 置き場の受け付け {
         self.今の置き場.as_ref().map(使用中のプロジェクト置き場::置き場)
     }
     pub(crate) fn try_set置き場(&mut self, 置き場: Option<プロジェクト置き場>, 使い方: 自動保存の使い方) -> Result<(), プロジェクト置き場の書き換えError> {
-        if let (Some(今), Some(新しい)) = (&mut self.今の置き場, &置き場) {
-            if 今.同じ実体か(新しい).map_err(|失敗| プロジェクト置き場の書き換えError::ロックの入出力 { 説明: 失敗.to_string() })? {
-                今.置き場の表記を替える(新しい.clone());
-                self.起動時の失敗 = None;
-                return Ok(());
-            }
+        if let (Some(今), Some(新しい)) = (&mut self.今の置き場, &置き場)
+            && 今.同じ実体か(新しい).map_err(|失敗| プロジェクト置き場の書き換えError::ロックの入出力 { 説明: 失敗.to_string() })?
+        {
+            今.置き場の表記を替える(新しい.clone());
+            self.起動時の失敗 = None;
+            return Ok(());
         }
         let 新しい = 置き場.map(|置き場| 使用中のプロジェクト置き場::try_new(置き場, 使い方)).transpose()?;
         let 古い = std::mem::replace(&mut self.今の置き場, 新しい);
