@@ -34,13 +34,13 @@ pub(super) const 定数一覧: [定数の組; 11] = [
         正本パス: "crates/blitz_spec_editing_web/src/仕様編集の道具def.rs",
         正本の前置き: "const 仕様編集の道具の種類の語: &str = ",
         写しパス: "xtask/src/エディターのweb確認/仕様編集の筋書きdef.rs",
-        写しの前置き: "const 仕様編集の道具の種類の語: &str = ",
+        写しの前置き: "pub(super) const 仕様編集の道具の種類の語: &str = ",
     },
     定数の組 {
         正本パス: "crates/blitz_spec_editing_core/src/保存の形def.rs",
         正本の前置き: "pub(crate) const 仕様データの点を除いた拡張子: &str = ",
         写しパス: "xtask/src/エディターのweb確認/仕様編集の筋書きdef.rs",
-        写しの前置き: "const 仕様編集の拡張子の語: &str = ",
+        写しの前置き: "pub(super) const 仕様編集の拡張子の語: &str = ",
     },
     定数の組 {
         正本パス: "crates/blitz_story_editing_web/src/物語編集の道具def.rs",
