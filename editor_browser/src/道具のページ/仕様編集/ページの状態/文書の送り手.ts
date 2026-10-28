@@ -1,9 +1,11 @@
 import type { 仕様データの素データ } from '../../../生成/仕様編集.ts'
 import type { 下書き帳 } from './下書き帳.ts'
-import type { 欄の鍵, 文字の欄の宛先 } from './文字の欄の宛先.ts'
+import type { 文字の欄の宛先 } from './文字の欄の宛先.ts'
 import type { 映しの状況, 送り先 } from './映しの状況.ts'
 import { 本文が大きすぎる理由 } from './本文の上限.ts'
 import type { 送れなかった理由の記録 } from './送れなかった理由の記録.ts'
+import { 送信の列 } from './送信の列.ts'
+import type { 送信の途中の確定 } from './送信の途中の確定.ts'
 import { 操作を当てる, type 当てた結果, type 送る操作 } from './送る操作.ts'
 
 // 文書の送り手とは、最後に映した文書と、送信の列を持ち、利用者の1つの操作ごとに、最後に映した文書へ操作を当てた文書を、置き換えのコマンド1つとして直列に送るもののことである。
@@ -13,19 +15,19 @@ import { 操作を当てる, type 当てた結果, type 送る操作 } from './�
 // 送った結果が適用したでなければ、文字の欄の操作は未送信の下書きとして残し、文字の欄でない操作は捨てる。どちらも自動では送り直さず、購読者へ知らせて映し直させる。
 export class 文書の送り手 {
     private 動いているか = false
-    private readonly 待ち: 送る操作[] = []
-    private 処理中の操作: 送る操作 | undefined
+    private readonly 列 = new 送信の列()
 
     constructor(
         private readonly 映し: 映しの状況,
         private readonly 下書き帳: 下書き帳,
         private readonly 送れなかった理由: 送れなかった理由の記録,
+        private readonly 途中の確定: 送信の途中の確定,
         private readonly 変化の知らせ先: () => void,
     ) {}
 
     // 送信が動いているか、列に待っている操作がある間は真である。
     送信中か(): boolean {
-        return this.動いているか || this.待ち.length > 0
+        return this.動いているか || this.列.待っているか()
     }
 
     宛先の行を読む(宛先: 文字の欄の宛先): unknown {
@@ -38,10 +40,8 @@ export class 文書の送り手 {
         void this.排出する()
     }
 
-    // 同じ欄の同じ文の確定が、列に待っているか送っている途中なら、積まない(change と blur の両方が確定を求めても、同じ文を重ねて送らないため)。
     積む(操作: 送る操作): void {
-        if (this.同じ確定を抱えているか(操作)) return
-        this.待ち.push(操作)
+        if (!this.列.積む(操作)) return
         this.変化の知らせ先()
         void this.排出する()
     }
@@ -51,26 +51,17 @@ export class 文書の送り手 {
         this.動いているか = true
         let 処理した = false
         try {
-            for (let 先 = this.映し.送り先を探す(); 先 !== undefined && this.待ち.length > 0; 先 = this.映し.送り先を探す()) {
-                const 操作 = this.待ち.shift()
+            for (let 先 = this.映し.送り先を探す(); 先 !== undefined && this.列.待っているか(); 先 = this.映し.送り先を探す()) {
+                const 操作 = this.列.取る()
                 if (操作 === undefined) continue
                 処理した = true
-                this.処理中の操作 = 操作
                 await this.操作を1つ処理する(操作, 先)
             }
         } finally {
-            this.処理中の操作 = undefined
+            this.列.処理を終える()
             this.動いているか = false
             if (処理した) this.変化の知らせ先()
         }
-    }
-
-    private 同じ確定を抱えているか(操作: 送る操作): boolean {
-        if (操作.種類 !== '文字の欄の確定') return false
-        const { 宛先, 文 } = 操作
-        const 同じ確定か = (抱えた: 送る操作 | undefined): boolean =>
-            抱えた?.種類 === '文字の欄の確定' && 抱えた.宛先.鍵 === 宛先.鍵 && 抱えた.文 === 文
-        return 同じ確定か(this.処理中の操作) || this.待ち.some(同じ確定か)
     }
 
     private async 操作を1つ処理する(操作: 送る操作, 先: 送り先): Promise<void> {
@@ -85,20 +76,11 @@ export class 文書の送り手 {
             return
         }
         this.送れなかった理由.消す()
+        if (操作.種類 === '文字の欄の確定') this.途中の確定.覚える(操作.宛先.鍵, 先.文書, 当てた.文書)
         this.変化の知らせ先()
         const 結果 = await 先.窓口.コマンドの列を送る([当てた.文書])
-        const 適用したか = 結果.種類 === '適用した'
-        if (適用したか && 操作.種類 === '文字の欄の確定') this.コピーを取り直す(操作.宛先.鍵, 先.文書, 当てた.文書)
-        this.送った結果を写す(操作, 適用したか)
-    }
-
-    // 自分の文字の欄の確定が適用されたら、送信の途中に打ち始めたほかの下書きの行のコピーを、送信の結果の行へ取り直す(偽の食い違いを出さないため)。
-    // 文字の欄の確定は、行とバリアントの位置を変えない。位置を変える操作(行を足す・消すなど)の後は取り直さない。
-    // 位置が変わると、宛先の位置が別の行を指すようになり、取り直したコピーが別の行のものになって、黙って別の行へ書くためである。
-    private コピーを取り直す(確定した鍵: 欄の鍵, 送る前: 仕様データの素データ, 送った: 仕様データの素データ): void {
-        const 映した後 = this.映し.映した文書()
-        if (映した後 === undefined) return
-        this.下書き帳.コピーを取り直す({ 送る前, 送った, 映した後 }, 確定した鍵)
+        if (結果.種類 !== '結果が分からない') this.途中の確定.忘れる()
+        this.送った結果を写す(操作, 結果.種類 === '適用した')
     }
 
     // 操作の関数が投げても、列を止めない。列に残る後続の操作を送れなくするより、投げた操作1つを捨てて、誤りを見えるところへ出す。
