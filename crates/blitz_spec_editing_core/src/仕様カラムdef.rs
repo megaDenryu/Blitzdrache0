@@ -35,12 +35,7 @@ impl 仕様カラム {
 
     /// 新しい仕様シートの最初のバリアントが持つ、自動で番号を振る `id` の列。接頭辞は `No.` である。
     pub(crate) fn 自動採番のid列() -> Self {
-        Self::new(
-            仕様カラムのキー::new("id".to_owned()),
-            仕様カラムの型の名前::new("autoid".to_owned()),
-            Some(仕様カラムの接頭辞::new("No.".to_owned())),
-            None,
-        )
+        Self::new(仕様カラムのキー::new("id".to_owned()), 仕様カラムの型の名前::new("autoid".to_owned()), Some(仕様カラムの接頭辞::new("No.".to_owned())), None)
     }
 
     /// 列のキー。
