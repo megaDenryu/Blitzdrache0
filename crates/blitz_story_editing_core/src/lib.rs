@@ -84,7 +84,7 @@ pub use 章def::章;
 pub use 章識別子def::{章識別子, 章識別子の生成Error};
 pub use 表題def::表題;
 
-pub(crate) use 場面区切りの新しいブロックdef::{場面区切りのブロック識別子Parameter, 場面区切りの新しいブロック};
+pub(crate) use 場面区切りの新しいブロックdef::場面区切りの新しいブロック;
 pub(crate) use 新しいブロック識別子def::新しいブロック識別子;
 pub(crate) use 登場人物listdef::登場人物List;
 pub(crate) use 章listdef::{章List, 章Listの書き換え};
