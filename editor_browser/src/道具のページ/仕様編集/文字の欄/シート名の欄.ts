@@ -22,6 +22,11 @@ export class シート名の欄 implements 欄の指定 {
         return this.行を読む(文書) ?? ''
     }
 
+    // シートの識別子だけで指すため、位置は動かない。
+    位置が動くか(): boolean {
+        return false
+    }
+
     文を当てる(文書: 仕様データの素データ, 文: string): 仕様データの素データ {
         const 位置 = 文書.findIndex((シート) => シート.id === this.シート識別子)
         const 新しい名前 = 文.trim() === '' ? `シート ${位置 + 1}` : 文.trim()

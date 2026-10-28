@@ -21,6 +21,11 @@ export class 説明の欄 implements 欄の指定 {
         return this.行を読む(文書) ?? ''
     }
 
+    // シートの識別子だけで指すため、位置は動かない。
+    位置が動くか(): boolean {
+        return false
+    }
+
     文を当てる(文書: 仕様データの素データ, 文: string): 仕様データの素データ {
         return 素データの操作へ包む(new 仕様説明を変更するコマンド(this.シート識別子, 文))(文書)
     }
