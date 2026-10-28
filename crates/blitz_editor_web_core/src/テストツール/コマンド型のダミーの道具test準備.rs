@@ -8,8 +8,7 @@ use serde::Deserialize;
 use crate::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new("dummycmd");
-pub(crate) const 道具の種類: &str = "ダミーのコマンド型";
-pub(crate) const コマンド型のダミーの道具の種類の名前: 道具の種類の名前 = 道具の種類の名前::new(道具の種類);
+pub(crate) const コマンド型のダミーの道具の種類の名前: 道具の種類の名前 = 道具の種類の名前::new("ダミーのコマンド型");
 
 pub(crate) struct 数の並び {
     数list: Vec<i64>,
