@@ -8,6 +8,8 @@
 
 #[path = "エディターのweb確認/エディターの組み立て.rs"]
 mod エディターの組み立て;
+#[path = "エディターのweb確認/応答の確認def.rs"]
+mod 応答の確認def;
 #[path = "エディターのweb確認/仕様編集の筋書きdef.rs"]
 mod 仕様編集の筋書きdef;
 #[path = "エディターのweb確認/仕様編集の筋書きの見本def.rs"]
