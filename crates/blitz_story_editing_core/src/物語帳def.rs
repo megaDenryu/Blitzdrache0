@@ -68,7 +68,7 @@ impl 物語帳 {
 
     // 登場人物の並びの置き換えを、物語帳の書き換えにする。置き換えた後の並びに無い話者を持つ台詞があるなら断る。
     pub(crate) fn check登場人物Listの置き換え(&self, 新しい並び: 登場人物List) -> Result<物語帳の書き換え, 物語帳のコマンドの確認Error> {
-        let 全部のブロック = self.章.章list().iter().flat_map(|章| 章.本文().ブロックlist());
+        let mut 全部のブロック = self.章.章list().iter().flat_map(|章| 章.本文().ブロックlist());
         let 話者を失う台詞 = 全部のブロック.find_map(|ブロック| ブロック.中身().話者().filter(|話者| 新しい並び.find登場人物(話者).is_none()).map(|話者| (ブロック, 話者)));
         if let Some((台詞, 話者)) = 話者を失う台詞 {
             return Err(物語帳のコマンドの確認Error::話者として使われている登場人物は消せない {
