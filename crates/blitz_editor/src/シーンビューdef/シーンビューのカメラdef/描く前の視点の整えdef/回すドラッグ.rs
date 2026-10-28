@@ -11,10 +11,10 @@ impl 描く前の視点の整え {
     }
 
     pub(super) fn 回転後の相対高さを取り直す(&mut self, 地面: Option<&視点が沿う地面<'_>>) {
-        if let Some(注視点) = self.回転を終えた注視点.take() {
-            if let Some(地面) = 地面 {
-                self.地形に沿う.相対高さを取り直す(注視点, 地面);
-            }
+        if let Some(注視点) = self.回転を終えた注視点.take()
+            && let Some(地面) = 地面
+        {
+            self.地形に沿う.相対高さを取り直す(注視点, 地面);
         }
     }
 }
