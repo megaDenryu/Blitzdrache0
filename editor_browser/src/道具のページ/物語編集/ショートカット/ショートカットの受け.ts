@@ -1,4 +1,4 @@
-import { DocumentBodyC } from 'sengen-ui'
+import { type DivC, DocumentBodyC } from 'sengen-ui'
 import { 押されたキーから組み合わせを読む } from '../キー入力/押されたキーから組み合わせを読む.ts'
 import { 変換中のキーか } from '../キー入力/変換中のキーか.ts'
 import { 既定のキー割り当て } from '../キー割り当て/既定のキー割り当て.ts'
@@ -15,23 +15,32 @@ export interface ショートカットの受けの設定 {
 
 // ショートカットの受けとは、キーボードのキーを文書の body で受け、キー割り当て表に合う操作を実行する係のことである。
 // キーはフォーカスの位置に依存しないように body で受ける。画面の部品で受けると、何もフォーカスしていないときにキーが届かない。
+// ただし、フォーカスが body 以外の要素にあり、その要素がページの根の外(シェルのエクスプローラーの入力欄など)なら、素通しする。ページの根の中から来たキーは、根で受けた印を付けて見分ける。
 // 配置を作るときに作り、片付けるときに片付ける(body のキーの聞き取りを外す)。日本語入力の変換中のキーは受けない。
 export class ショートカットの受け {
     private readonly 本体 = new DocumentBodyC()
     private readonly 聞き取り = (キー: KeyboardEvent): void => this.キーを受ける(キー)
+    private readonly ページの中のキー = new WeakSet<KeyboardEvent>()
+    private readonly 根の聞き取り = (キー: KeyboardEvent): void => {
+        this.ページの中のキー.add(キー)
+    }
 
     constructor(
         private readonly 状態: 物語編集のページの状態,
         private readonly 設定: ショートカットの受けの設定,
+        private readonly ページの根: DivC,
     ) {
+        this.ページの根.addTypedEventListener('keydown', this.根の聞き取り)
         this.本体.addTypedEventListener('keydown', this.聞き取り)
     }
 
     片付ける(): void {
         this.本体.removeTypedEventListener('keydown', this.聞き取り)
+        this.ページの根.removeTypedEventListener('keydown', this.根の聞き取り)
     }
 
     private キーを受ける(キー: KeyboardEvent): void {
+        if (!this.ページに向けたキーか(キー)) return
         if (変換中のキーか(キー)) return
         if (this.設定.先に受ける?.(キー) === true) return
         if (this.設定.重ねて出す区画を持つか && this.重ねて出している区画を扱った(キー)) return
@@ -41,6 +50,13 @@ export class ショートカットの受け {
         if (操作 === undefined) return
         キー.preventDefault()
         ショートカットを実行する(操作, this.状態)
+    }
+
+    // フォーカスが無い(body)か、ページの根の中なら true を返す。根の外の要素にフォーカスがあれば false を返す。
+    private ページに向けたキーか(キー: KeyboardEvent): boolean {
+        const 押された場所 = キー.target
+        if (!(押された場所 instanceof HTMLElement) || 押された場所 === document.body) return true
+        return this.ページの中のキー.has(キー)
     }
 
     // 重ねて出している区画が開いている間は、ショートカットを効かせず、Escape で閉じるだけにする。扱ったら(区画が開いていたら)true を返す。
