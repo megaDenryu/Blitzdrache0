@@ -3,7 +3,7 @@ import { type 下書き, 下書き帳 } from './下書き帳.ts'
 import type { 文字の欄の宛先 } from './文字の欄の宛先.ts'
 import { 文書の送り手 } from './文書の送り手.ts'
 import { 送信の途中の確定 } from './送信の途中の確定.ts'
-import { 送れなかった理由の記録 } from './送れなかった理由の記録.ts'
+import { 送れなかった理由置き場 } from './送れなかった理由置き場.ts'
 import { シートの選び直し } from './シートの選び直し.ts'
 import { 映しの状況, type 仕様編集の窓口 } from './映しの状況.ts'
 import type { 文書の操作 } from './送る操作.ts'
@@ -21,7 +21,7 @@ export class 仕様編集のページの状態 {
     private readonly 下書き帳 = new 下書き帳()
     private readonly 映し = new 映しの状況()
     private readonly 選び直し = new シートの選び直し()
-    private readonly 送れなかった理由の今 = new 送れなかった理由の記録()
+    private readonly 送れなかった理由の今 = new 送れなかった理由置き場()
     private readonly 途中の確定 = new 送信の途中の確定(this.下書き帳)
     private readonly 送り手 = new 文書の送り手(this.映し, this.下書き帳, this.送れなかった理由の今, this.途中の確定, () => this.購読者へ知らせる())
     private readonly 購読者 = new Set<() => void>()
