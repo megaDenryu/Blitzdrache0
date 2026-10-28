@@ -28,6 +28,10 @@ globalStyle(`${下書きの状態の帯のクラス}[${下書きの状態の属�
     color: 見た目.色.危険の文字,
 })
 
+export const 相手の今の値のクラス = style({ flexBasis: '100%', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+
+globalStyle(`${相手の今の値のクラス}[hidden]`, { display: 'none' })
+
 export const 一行の入力欄のクラス = style({ width: '100%', minWidth: 0 })
 
 // 複数行の入力欄の高さは、入力欄と同じ文を、見えない状態で同じ格子の同じ場所へ重ね、格子の行の高さが文の量と幅に従って決まるようにして合わせる。
