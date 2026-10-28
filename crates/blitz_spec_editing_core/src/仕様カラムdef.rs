@@ -23,13 +23,13 @@ impl MValueObject for 仕様カラム {}
 impl 仕様カラム {
     /// 全ての欄を名前付きで受け取り、1つの列を作る。
     pub fn from全ての欄(欄: crate::仕様カラムの欄Parameter) -> Self {
-        let crate::仕様カラムの欄Parameter::全て { キー, 型の名前, 接頭辞, 列挙の選択肢 } = 欄;
+        let crate::仕様カラムの欄Parameter { キー, 型の名前, 接頭辞, 列挙の選択肢 } = 欄;
         Self { キー, 型の名前, 接頭辞, 列挙の選択肢 }
     }
 
     /// 新しい仕様シートの最初のバリアントが持つ、自動で番号を振る `id` の列。接頭辞は `No.` である。
     pub(crate) fn 自動採番のid列() -> Self {
-        Self::from全ての欄(crate::仕様カラムの欄Parameter::全て { キー: "id".to_owned(), 型の名前: "autoid".to_owned(), 接頭辞: Some("No.".to_owned()), 列挙の選択肢: None })
+        Self::from全ての欄(crate::仕様カラムの欄Parameter { キー: "id".to_owned(), 型の名前: "autoid".to_owned(), 接頭辞: Some("No.".to_owned()), 列挙の選択肢: None })
     }
 
     /// 列のキー。
