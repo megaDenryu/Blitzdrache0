@@ -43,7 +43,6 @@ export class 新しく作るフォーム extends LV2HtmlComponentBase implements
         const 名前 = 名前の入力.getValue().trim()
         const 道具 = this._道具の選択.選んでいる道具()
         if (名前 === '' || 道具 === null) return
-        名前の入力.setValue('')
         this._配線.先.on作る(道具.道具の種類, 保存先の表記(名前, 道具.拡張子))
     }
 }

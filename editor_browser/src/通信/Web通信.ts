@@ -11,6 +11,8 @@ import type {
 import { 経路, type 失敗の本文 } from './経路と失敗の本文.ts'
 import { 届かなかった, 成功, 状態の番号から失敗を作る, type 通信の結果 } from './通信の結果.ts'
 
+const 通信の時間の上限 = 30_000
+
 // Web の入口を、生成した型で呼ぶ。fetch は外から受け取り、グローバルの fetch を直に呼ばない。
 // 失敗は例外にせず、通信の結果の値として返す。呼ぶ側が失敗の分類(409 と 503 など)で分岐するため。
 export class Web通信 {
@@ -58,15 +60,21 @@ export class Web通信 {
 
     // 成功の本文は生成した型を信じて読む(Rust の変換が作った値だけが届く)。JSON.parse が返す値の型で受けるため、型の変換は書かない。
     private async 呼ぶ<値>(経路の文: string, 設定: RequestInit): Promise<通信の結果<値>> {
+        const 中止 = new AbortController()
+        const 予約 = setTimeout(() => 中止.abort(), 通信の時間の上限)
         try {
-            const 応答 = await this.fetch実装(経路の文, 設定)
+            const 応答 = await this.fetch実装(経路の文, { ...設定, signal: 中止.signal })
             if (応答.ok) {
                 const 本文: 値 = await 応答.json()
                 return 成功<値>(本文)
             }
-            return 状態の番号から失敗を作る<値>(応答.status, await this.失敗の理由を読む(応答))
+            const 理由 = await this.失敗の理由を読む(応答)
+            中止.signal.throwIfAborted()
+            return 状態の番号から失敗を作る<値>(応答.status, 理由)
         } catch (誤り) {
             return 届かなかった<値>(誤り instanceof Error ? 誤り.message : String(誤り))
+        } finally {
+            clearTimeout(予約)
         }
     }
 

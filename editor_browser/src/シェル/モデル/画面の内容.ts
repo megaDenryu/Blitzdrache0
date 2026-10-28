@@ -12,5 +12,5 @@ export interface 画面の内容 {
     readonly 選んでいるタブ: 文書タブ | null
     readonly 選んでいるタブの表示: 文書タブの表示 | null
     readonly 接続の状態: 接続の状態
-    readonly 知らせ: string | null
+    readonly 知らせ: readonly string[]
 }

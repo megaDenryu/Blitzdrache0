@@ -38,6 +38,7 @@ export class 変更の通知の接続 {
     }
 
     開始する(): void {
+        if (this.今のソケット !== null || this.次の試みの予約 !== null) return
         this.止めたか = false
         this.接続を試みる()
     }
@@ -48,28 +49,38 @@ export class 変更の通知の接続 {
             clearTimeout(this.次の試みの予約)
             this.次の試みの予約 = null
         }
-        this.今のソケット?.close()
+        const ソケット = this.今のソケット
         this.今のソケット = null
+        ソケット?.close()
     }
 
     private 接続を試みる(): void {
         this.次の試みの予約 = null
-        this.状態を変える('再接続している')
+        if (this.止めたか || this.今のソケット !== null) return
         const ソケット = this.WebSocketを開く(this.接続先のURL)
         this.今のソケット = ソケット
-        ソケット.onopen = () => this.状態を変える('接続している')
+        ソケット.onopen = () => {
+            if (this.今のソケット === ソケット) this.状態を変える('接続している')
+        }
         ソケット.onmessage = (受信) => {
+            if (this.今のソケット !== ソケット) return
             if (typeof 受信.data === 'string') {
                 const 通知: 変更の通知 = JSON.parse(受信.data)
                 this.通知の購読者.forEach((受け手) => 受け手(通知))
             }
         }
-        ソケット.onclose = () => this.切れた()
+        ソケット.onclose = () => {
+            if (this.今のソケット !== ソケット) return
+            this.今のソケット = null
+            this.切れた()
+        }
+        this.状態を変える('再接続している')
     }
 
     private 切れた(): void {
         if (this.止めたか) return
         this.状態を変える('切れた')
+        if (this.止めたか || this.今のソケット !== null || this.次の試みの予約 !== null) return
         this.次の試みの予約 = setTimeout(() => this.接続を試みる(), 再接続の間隔)
     }
 

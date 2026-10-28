@@ -3,6 +3,7 @@ import type { 道具のページの登録簿 } from '../登録簿/道具のペ�
 import type { 画面の内容 } from './画面の内容.ts'
 import { 文書タブの集まり } from './文書タブの集まり.ts'
 import type { 保存先の一覧の状態 } from './保存先の一覧の状態.ts'
+import { 知らせの集まり } from './知らせの集まり.ts'
 
 // シェルのモデルとは、画面が映す状態(文書タブ・保存先の一覧・接続の状態・知らせ)を1か所で持ち、変わったら購読者へ知らせるもののことである。
 // 通信と操作は、この値を書き換えるだけで、画面の部品を知らない。
@@ -10,7 +11,7 @@ export class シェルのモデル {
     readonly タブ: 文書タブの集まり
     private 保存先の一覧の今: 保存先の一覧の状態 = { 種類: '取得中' }
     private 接続の状態の今: 接続の状態 = '再接続している'
-    private 知らせの今: string | null = null
+    private readonly 知らせの今 = new 知らせの集まり(() => this.変わったと知らせる())
     private readonly 購読者 = new Set<() => void>()
 
     constructor(readonly 登録簿: 道具のページの登録簿) {
@@ -41,14 +42,11 @@ export class シェルのモデル {
     }
 
     知らせる(文: string): void {
-        this.知らせの今 = 文
-        this.変わったと知らせる()
+        this.知らせの今.追加する(文)
     }
 
     知らせを消す(): void {
-        if (this.知らせの今 === null) return
-        this.知らせの今 = null
-        this.変わったと知らせる()
+        this.知らせの今.全部を消す()
     }
 
     画面の内容(): 画面の内容 {
@@ -61,7 +59,7 @@ export class シェルのモデル {
             選んでいるタブ: 選んでいる,
             選んでいるタブの表示: 表示List.find((表示) => 表示.選ばれているか) ?? null,
             接続の状態: this.接続の状態の今,
-            知らせ: this.知らせの今,
+            知らせ: this.知らせの今.文List(),
         }
     }
 }
