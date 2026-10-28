@@ -16,6 +16,10 @@ pub(crate) struct 編集ファイルを開く係 {
 }
 
 impl 編集ファイルを開く係 {
+    pub(crate) fn 自動保存の使い方(&self) -> 自動保存の使い方 {
+        self.自動保存の使い方
+    }
+
     pub(crate) fn new(履歴の上限: 履歴の上限の件数) -> Self {
         Self {
             発行元: 開いている編集ファイルの識別子の発行元::default(),

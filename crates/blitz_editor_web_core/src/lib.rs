@@ -13,6 +13,11 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "自動保存と保存先def.rs"]
+mod 自動保存と保存先def;
+#[path = "自動保存の持ち主def.rs"]
+mod 自動保存の持ち主def;
+
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
@@ -144,3 +149,9 @@ pub use 道具の種類の名前の生成errordef::道具の種類の名前の�
 pub use 道具の通信の変換def::道具の通信の変換;
 pub use 道具の通信の変換の登録簿def::{道具の登録Error, 道具の通信の変換の登録簿, 道具の通信の変換の登録簿のビルダー};
 pub use 開いている編集ファイルの識別子の番号def::開いている編集ファイルの識別子の番号;
+
+#[path = "使用中のプロジェクト置き場def.rs"]
+mod 使用中のプロジェクト置き場def;
+
+#[path = "置き場の受け付けdef.rs"]
+mod 置き場の受け付けdef;

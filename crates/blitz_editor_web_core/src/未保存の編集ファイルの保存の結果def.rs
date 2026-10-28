@@ -11,24 +11,15 @@ use crate::{編集ファイルの変更の通知, 置き場からの相対パス
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 未保存の編集ファイルの保存の結果 {
     保存先: 置き場からの相対パスの表記,
-    結果: Result<編集ファイルの変更の通知, 要求の処理Error>,
-    自動保存の失敗: Option<自動保存の失敗>,
+    結果: Result<(編集ファイルの変更の通知, Option<自動保存の失敗>), 要求の処理Error>,
 }
 
 impl M不変Data for 未保存の編集ファイルの保存の結果 {}
 impl MValueObject for 未保存の編集ファイルの保存の結果 {}
 
 impl 未保存の編集ファイルの保存の結果 {
-    pub(crate) fn new(保存先: 置き場からの相対パスの表記, 結果: Result<編集ファイルの変更の通知, 要求の処理Error>) -> Self {
-        Self {
-            保存先, 結果, 自動保存の失敗: None
-        }
-    }
-
-    // 自動保存のファイルを消せなかったことを足した結果。
-    #[must_use]
-    pub(crate) fn with自動保存の失敗(self, 自動保存の失敗: Option<自動保存の失敗>) -> Self {
-        Self { 自動保存の失敗, ..self }
+    pub(crate) fn new(保存先: 置き場からの相対パスの表記, 結果: Result<(編集ファイルの変更の通知, Option<自動保存の失敗>), 要求の処理Error>) -> Self {
+        Self { 保存先, 結果 }
     }
 
     /// 保存しようとした編集ファイルの、置き場からの相対パス。
@@ -38,11 +29,11 @@ impl 未保存の編集ファイルの保存の結果 {
 
     /// 保存できたなら保存した後の変更の通知を、できなかったならその理由を返す。
     pub fn 結果(&self) -> Result<&編集ファイルの変更の通知, &要求の処理Error> {
-        self.結果.as_ref()
+        self.結果.as_ref().map(|(通知, _)| 通知)
     }
 
     /// 保存できたときに、自動保存のファイルを消せなかったこと。自動保存を使わない起動と、消せたときと、保存できなかったときは無い。
     pub fn 自動保存の失敗(&self) -> Option<&自動保存の失敗> {
-        self.自動保存の失敗.as_ref()
+        self.結果.as_ref().ok().and_then(|(_, 失敗)| 失敗.as_ref())
     }
 }

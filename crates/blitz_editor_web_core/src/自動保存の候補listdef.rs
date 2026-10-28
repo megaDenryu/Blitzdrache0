@@ -49,8 +49,8 @@ impl 自動保存の候補List {
         self.読めずに飛ばした項目の数
     }
 
-    /// 戻せるものの自動保存のファイルを全部消す。消せなかったものを並べて返す。戻せないものは消さない。
-    pub fn 捨てる(self) -> Vec<自動保存の失敗> {
-        self.候補list.iter().filter_map(|候補| 候補.try_自動保存のファイルを消す().err()).collect()
+    /// 復旧の問いに並べる保存先と、保存先が後で書き換わっていればその説明。
+    pub fn iter確認の文(&self) -> impl Iterator<Item = String> + '_ {
+        self.候補list.iter().map(自動保存の候補::確認の文)
     }
 }
