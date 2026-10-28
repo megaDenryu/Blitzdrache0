@@ -17,7 +17,9 @@ const シェル = 'シェル'
 const 編集モデル = '編集モデル'
 const 道具のページ = '道具のページ'
 const コンポジションルート = 'main'
-// SengenUI は Git サブモジュールであり、本リポジトリの層の対象外。知ってよい層だけが参照する。
+// SengenUI は Git サブモジュールであり、本リポジトリの層の対象外(検査はしない)。
+// ただし参照される側の要素としては宣言し、boundaries/include にも入れる。include の外のファイルは
+// 依存の相手として見られず、SengenUI を知ってよい層の規則が効かなくなるためである。知ってよい層だけが参照する。
 const SengenUI = 'SengenUI'
 
 export default tseslint.config(
@@ -38,7 +40,7 @@ export default tseslint.config(
                     project: ['./tsconfig.json'],
                 },
             },
-            'boundaries/include': ['src/**/*.ts'],
+            'boundaries/include': ['src/**/*.ts', 'submodules/SengenUI/**/*.ts'],
             'boundaries/elements': [
                 { type: 生成, mode: 'full', pattern: ['src/生成/**'] },
                 { type: 通信, mode: 'full', pattern: ['src/通信/**'] },
