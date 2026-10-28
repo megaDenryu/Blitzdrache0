@@ -12,6 +12,7 @@ use crate::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new("dummydoc");
 pub(crate) const 道具の種類: &str = "ダミーの文書保管型";
+pub(crate) const 文書保管型のダミーの道具の種類の名前: 道具の種類の名前 = 道具の種類の名前::new(道具の種類);
 
 // 検証の前の、メモ全体の素データ。通信と保存と表示が同じ形を使う。
 #[derive(Clone, Serialize, Deserialize)]
@@ -78,7 +79,7 @@ impl 道具の通信の変換 for 文書保管型のダミーの道具 {
     type コマンドの素データの変換Error = Infallible;
 
     fn 道具の種類の名前(&self) -> 道具の種類の名前 {
-        道具の種類の名前::new(道具の種類)
+        文書保管型のダミーの道具の種類の名前
     }
 
     fn 拡張子(&self) -> ファイルの拡張子 {

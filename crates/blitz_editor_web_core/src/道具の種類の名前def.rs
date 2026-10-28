@@ -15,7 +15,7 @@ impl M不変Data for 道具の種類の名前 {}
 impl MValueObject for 道具の種類の名前 {}
 
 impl 道具の種類の名前 {
-    /// 道具が名乗る名前の定数を作る。`const` の初期化で使い、不正な定数はコンパイル時に止める。外部の名前は `try_new` で読む。
+    /// 道具が名乗る名前の定数を作る。`const` の初期化でだけ呼ぶ。コンパイル時に評価され、不正な定数はコンパイルが止まる。実行時に呼ぶと不正な名前で panic になるため、実行時に作る名前は `try_new` を使う。
     pub const fn new(名前: &'static str) -> Self {
         assert!(識別子に使える名前か(名前), "道具が名乗る名前の定数は TypeScript の識別子に使える");
         Self(Cow::Borrowed(名前))

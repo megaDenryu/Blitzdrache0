@@ -9,6 +9,7 @@ use blitz_editor_core::{ファイルの拡張子, 保存できるファイル, �
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 道具の種類: &str = "ダミーの文書保管型";
+const 文書保管型のダミーの道具の種類の名前: 道具の種類の名前 = 道具の種類の名前::new(道具の種類);
 
 pub(crate) struct メモ {
     本文: String,
@@ -62,7 +63,7 @@ impl 道具の通信の変換 for 文書保管型のダミーの道具 {
     type コマンドの素データの変換Error = Infallible;
 
     fn 道具の種類の名前(&self) -> 道具の種類の名前 {
-        道具の種類の名前::new(道具の種類)
+        文書保管型のダミーの道具の種類の名前
     }
 
     fn 拡張子(&self) -> ファイルの拡張子 {
