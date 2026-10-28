@@ -12,12 +12,12 @@ use blitz_file::{ディレクトリ名, 拡張子, 相対ディレクトリパ�
 
 use super::super::error::規約検査Error;
 use super::super::violation::違反;
-use super::テストのファイルの取り込みdef::テストのファイルの取り込み;
 use super::super::クレート依存の一覧def::{クレート依存の一覧, クレート名};
 use super::super::ソースごとの判定::集めたソース;
 use super::super::テストのファイル::テストのためのファイルか;
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::super::依存の白リスト;
+use super::テストのファイルの取り込みdef::テストのファイルの取り込み;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 use crate::リポジトリのパス::パッケージのパス;
 
