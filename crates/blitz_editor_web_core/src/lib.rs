@@ -13,6 +13,11 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "保存先と自動保存の更新順def.rs"]
+mod 保存先と自動保存の更新順def;
+#[path = "自動保存の失敗の通知状態def.rs"]
+mod 自動保存の失敗の通知状態def;
+
 #[path = "自動保存と保存先def.rs"]
 mod 自動保存と保存先def;
 #[path = "自動保存の持ち主def.rs"]
