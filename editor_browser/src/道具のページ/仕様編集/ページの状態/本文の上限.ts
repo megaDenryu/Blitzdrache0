@@ -6,7 +6,8 @@ const 基準などの余白のバイト数 = 4 * 1024
 
 const 送れるバイト数 = 本文の上限のバイト数 - 基準などの余白のバイト数
 
-// 送るコマンドの列が、本文の上限を超えるなら、送らない理由の文を返す。超えなければ undefined を返す。
+// 送るコマンドの列が、本文の上限を超えるなら、超えた理由の文(「文書が大きすぎる(…)」)を返す。超えなければ undefined を返す。
+// 文には、送る本文の大きさ・判定に使う送れる大きさ・超えた量を、同じ単位(KiB)で入れる。大きさと超えた量は切り上げ、送れる大きさは切り捨てて、表示が「超えている」と矛盾しないようにする。
 // ゲートウェイは、超えた本文を 413 で断る。理由の文は JSON でない本文から作られて分かりにくく、本文を読み切る前に接続を閉じられると、ブラウザが届かなかったとして扱うことがあるため、送る前にページが見る。
 export function 本文が大きすぎる理由(コマンドの列: readonly unknown[]): string | undefined {
     const 本文 = JSON.stringify(コマンドの列)
@@ -14,9 +15,9 @@ export function 本文が大きすぎる理由(コマンドの列: readonly unkn
     if (本文.length * 3 <= 送れるバイト数) return undefined
     const 大きさ = new TextEncoder().encode(本文).length
     if (大きさ <= 送れるバイト数) return undefined
-    return `送らなかった。文書が大きすぎる(${大きさを言う(大きさ)}。上限は ${大きさを言う(本文の上限のバイト数)})。メディアのセルへ落としたファイルを減らす`
+    return `文書が大きすぎる(${切り上げたKiB(大きさ)} KiB。上限は ${Math.floor(送れるバイト数 / 1024)} KiB。${切り上げたKiB(大きさ - 送れるバイト数)} KiB 超えている)`
 }
 
-function 大きさを言う(バイト数: number): string {
-    return `${(バイト数 / (1024 * 1024)).toFixed(1)} MiB`
+function 切り上げたKiB(バイト数: number): number {
+    return Math.ceil(バイト数 / 1024)
 }

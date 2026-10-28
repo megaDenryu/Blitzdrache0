@@ -1,11 +1,13 @@
 import { DivC, fileInput, SpanC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 仕様編集の操作係 } from '../操作/仕様編集の操作係.ts'
+import { 本文が大きすぎる理由 } from '../ページの状態/index.ts'
+import { 文書を素データにする } from '../編集モデル/素データ変換.ts'
 import { JSONを読み込む } from '../編集モデル/読み込みの検査/JSONの読み込み.ts'
 import { ファイル入力のクラス, 結果の印, 結果の文のクラス, 道具の帯のクラス } from './style.css.ts'
 
 // JSONの読み込み帯とは、選んだ JSON のファイルを仕様データとして読み込み、文書の置き換えとして送る操作の帯のことである。
-// 読めなかったとき・空のとき・形が合わないときは、何も送らず、理由をこの帯の中に示す。
+// 読めなかったとき・空のとき・形が合わないとき・送る本文が上限を超えるときは、何も送らず、理由をこの帯の中に示す。
 export class JSONの読み込み帯 extends DivC {
     private readonly ファイル入力 = fileInput({ class: ファイル入力のクラス, accept: '.json' })
     private readonly 結果の文 = new SpanC({ class: 結果の文のクラス })
@@ -38,10 +40,16 @@ export class JSONの読み込み帯 extends DivC {
         }
         const 結果 = JSONを読み込む(解析.値)
         switch (結果.区分) {
-            case '読み込める':
+            case '読み込める': {
+                const 大きすぎる理由 = 本文が大きすぎる理由([文書を素データにする(結果.コマンド.新しい文書)])
+                if (大きすぎる理由 !== undefined) {
+                    this.結果を示す('失敗', `読み込まなかった。${大きすぎる理由}。JSON のファイルを小さくする`)
+                    return
+                }
                 this.操作.文書を置き換える(結果.コマンド)
                 this.結果を示す('成功', `読み込んだ(シート ${結果.コマンド.新しい文書.length} 枚)。編集ファイルへ送っている`)
                 return
+            }
             case '空':
             case '形が合わない':
                 this.結果を示す('失敗', `読み込まなかった。${結果.理由}`)
