@@ -1,9 +1,9 @@
 //! 道具の種類の名前。型を作るときに、TypeScript の識別子の先頭に使えることを確かめる。
 
-use std::{borrow::Cow, fmt};
+use crate::道具の種類の名前の生成Error;
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Deserializer, Serialize};
-use crate::道具の種類の名前の生成Error;
+use std::{borrow::Cow, fmt};
 
 /// 道具の種類の名前とは、道具の通信の変換が名乗り、ブラウザが道具を名指すときに送る名前のことである。名前は TypeScript の識別子にも使える。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]

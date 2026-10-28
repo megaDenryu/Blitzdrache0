@@ -5,9 +5,7 @@ use std::collections::HashSet;
 use crate::{ブロック, ブロック識別子, 物語帳のコマンドの確認Error, 章};
 
 // 元の章にあった識別子は検証済みなので、増えた識別子だけを残る章と照らす。
-pub(super) fn check入る章の重なり<'並び>(
-    残る章: impl Iterator<Item = &'並び 章> + Clone, 元の章: Option<&章>, 入る章: &章,
-) -> Result<(), 物語帳のコマンドの確認Error> {
+pub(super) fn check入る章の重なり<'並び>(残る章: impl Iterator<Item = &'並び 章> + Clone, 元の章: Option<&章>, 入る章: &章) -> Result<(), 物語帳のコマンドの確認Error> {
     if 残る章.clone().any(|章| 章.識別子() == 入る章.識別子()) {
         return Err(物語帳のコマンドの確認Error::新しい章識別子が重複 { 識別子: 入る章.識別子().clone() });
     }

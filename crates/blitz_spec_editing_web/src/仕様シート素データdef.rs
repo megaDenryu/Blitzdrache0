@@ -47,7 +47,10 @@ impl 仕様シート素データ {
             バリアントlist,
         } = self;
         仕様シート::from全ての欄(仕様シートの欄Parameter {
-            識別子, シート名, 共用体名, 説明,
+            識別子,
+            シート名,
+            共用体名,
+            説明,
             値オブジェクトlist: 値オブジェクトlist.into_iter().map(値オブジェクト素データ::into値オブジェクト定義).collect(),
             バリアントlist: バリアントlist.into_iter().map(仕様バリアント素データ::into仕様バリアント).collect(),
         })
