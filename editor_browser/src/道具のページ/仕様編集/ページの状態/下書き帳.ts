@@ -30,6 +30,10 @@ export class 下書き帳 {
         return this.集まり.get(鍵)
     }
 
+    すべて(): readonly 下書き[] {
+        return Array.from(this.集まり.values())
+    }
+
     // 打ち始めの行のコピーは、最初の1回だけ取る。打っている間に取り直すと、相手の変更を食い違いとして見つけられなくなる。
     打つ(宛先: 文字の欄の宛先, 文: string, 今の行: unknown): boolean {
         const 既存 = this.集まり.get(宛先.鍵)

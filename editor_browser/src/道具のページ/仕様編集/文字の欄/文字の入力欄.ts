@@ -4,7 +4,7 @@ import type { 仕様編集のページの状態 } from '../ページの状態/in
 import type { 欄の指定 } from './欄の指定.ts'
 import { 文字の入力欄のクラス } from './style.css.ts'
 
-// 文字の入力欄とは、文字の欄1つの1行の入力欄のことである。打つたびに下書きを置き、確定(blur か Enter。IME の変換中の Enter は change が起きない)で送る。
+// 文字の入力欄とは、文字の欄1つの1行の入力欄のことである。打つたびに下書きを置き、確定(change と blur。Enter で change が起き、IME の変換中の Enter では起きない)で送る。
 // 入力欄に出す文は、下書きがあれば下書きの文、無ければ最後に映した文書の値である。入力中の欄へ同じ文を書き戻すとキャレットが飛ぶため、違うときだけ書く。
 export class 文字の入力欄 extends TextInputC {
     private 欄: 欄の指定 | undefined
@@ -16,6 +16,7 @@ export class 文字の入力欄 extends TextInputC {
         super({ class: 文字の入力欄のクラス, placeholder: 補助の文 })
         this.onInput(() => this.打った())
         this.onChange(() => this.確定した())
+        this.onBlur(() => this.確定した())
     }
 
     映す(欄: 欄の指定, 文書: 仕様データの素データ): void {
@@ -37,6 +38,6 @@ export class 文字の入力欄 extends TextInputC {
     }
 
     private 確定した(): void {
-        if (this.欄 !== undefined) this.状態.確定する(this.欄)
+        if (this.欄 !== undefined) this.状態.入力中なら確定する(this.欄)
     }
 }

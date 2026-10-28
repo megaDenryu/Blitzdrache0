@@ -11,6 +11,7 @@ import { 操作を当てる, type 当てた結果, type 送る操作 } from './�
 export class 文書の送り手 {
     private 動いているか = false
     private readonly 待ち: 送る操作[] = []
+    private 処理中の操作: 送る操作 | undefined
 
     constructor(
         private readonly 映し: 映しの状況,
@@ -33,7 +34,9 @@ export class 文書の送り手 {
         void this.排出する()
     }
 
+    // 同じ欄の同じ文の確定が、列に待っているか送っている途中なら、積まない(change と blur の両方が確定を求めても、同じ文を重ねて送らないため)。
     積む(操作: 送る操作): void {
+        if (this.同じ確定を抱えているか(操作)) return
         this.待ち.push(操作)
         this.変化の知らせ先()
         void this.排出する()
@@ -48,12 +51,22 @@ export class 文書の送り手 {
                 const 操作 = this.待ち.shift()
                 if (操作 === undefined) continue
                 処理した = true
+                this.処理中の操作 = 操作
                 await this.操作を1つ処理する(操作, 先)
             }
         } finally {
+            this.処理中の操作 = undefined
             this.動いているか = false
             if (処理した) this.変化の知らせ先()
         }
+    }
+
+    private 同じ確定を抱えているか(操作: 送る操作): boolean {
+        if (操作.種類 !== '文字の欄の確定') return false
+        const { 宛先, 文 } = 操作
+        const 同じ確定か = (抱えた: 送る操作 | undefined): boolean =>
+            抱えた?.種類 === '文字の欄の確定' && 抱えた.宛先.鍵 === 宛先.鍵 && 抱えた.文 === 文
+        return 同じ確定か(this.処理中の操作) || this.待ち.some(同じ確定か)
     }
 
     private async 操作を1つ処理する(操作: 送る操作, 先: 送り先): Promise<void> {
