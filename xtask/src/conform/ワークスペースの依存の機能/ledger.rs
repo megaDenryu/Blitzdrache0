@@ -18,8 +18,8 @@ impl 機能台帳の項 {
     }
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceの3件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpの6件である。残りは版だけを綴る。
-pub(super) const 機能台帳: [機能台帳の項; 26] = [
+/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpの6件である。残りは版だけを綴る。
+pub(super) const 機能台帳: [機能台帳の項; 28] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
@@ -39,12 +39,14 @@ pub(super) const 機能台帳: [機能台帳の項; 26] = [
     // ゲーム開発用エディター段1で新設。editor_serverのみが依存する
     機能台帳の項::new("serde", true, &["derive"]),
     機能台帳の項::new("axum", true, &[]),
-    機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs"]),
+    機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs", "sync"]),
     機能台帳の項::new("tower", true, &[]),
     機能台帳の項::new("tower-http", true, &["fs"]),
     機能台帳の項::new("ts-rs", true, &[]),
+    機能台帳の項::new("ron", true, &[]),          // 物語編集の道具のコアで新設。blitz_story_editing_coreのみが依存し、移植元の保存の形(RON)を読み書きする
     機能台帳の項::new("graphite", true, &[]),     // Issue #187 で新設。blitz_escaのみが依存するgit依存であり、版を綴らない
     機能台帳の項::new("sengen_egui", true, &[]),  // ネイティブ版エディターの手順(9)で新設。エディターのクレートだけが依存するgit依存であり、rev でコミットを固定する
     機能台帳の項::new("rfd", true, &[]),          // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
+    機能台帳の項::new("qrcode", false, &[]),      // Web の画面のパネルの QR コードで新設。blitz_editor_viewのみが依存し、既定機能のimageとsvgを切る
     機能台帳の項::new("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
 ];

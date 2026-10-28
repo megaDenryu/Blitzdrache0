@@ -1,5 +1,5 @@
-//! 検証・規約系コマンドの一覧。担当するのは検証列・規約検査・Graphiteの生成物の照合・型計測・起動スモーク確認・
-//! 描画の出力の照合・設計の命題の検証・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場テストの検査の11件であり、開発者がツールへ最初に触れる入口をまとめて持つ。
+//! 検証・規約系コマンドの一覧。担当するのは検証列・規約検査・Graphiteの生成物の照合・生成した型の照合・型計測・起動スモーク確認・
+//! 描画の出力の照合・設計の命題の検証・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場テストの検査・ブラウザ側の取り揃えの13件であり、開発者がツールへ最初に触れる入口をまとめて持つ。
 //! 引数を解釈するのは検証の標準列と描画の出力の照合とビルドの中間データの掃除の3件であり、その定義もこのファイルが持つ。
 
 use super::argument::省略したときの扱い::受け付けずに聞き直す;
@@ -21,7 +21,7 @@ const 描画の出力の照合の引数定義: &[引数定義] = &[
 pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::from引数定義(
         "検証の標準列",
-        "  verify [--before-merge]  検証の標準列 (conform -> design-verify -> graphite-check -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後の検証で付ける",
+        "  verify [--before-merge]  検証の標準列 (conform -> design-verify -> graphite-check -> contract-check -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後の検証で付ける",
         &[引数定義::有無だけの旗を定義する(
             マージの前を指定する引数,
             "マージの前の最後の検証として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える",
@@ -42,6 +42,14 @@ pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::new(
         "Graphiteの生成物の照合",
         "  graphite-check   Graphiteに依存するパッケージごとに cargo graphite generate --check を実行し、生成物が宣言から生成し直した結果と一致することを確かめる (生成物を持つパッケージが対象から漏れたときと、生成器が Cargo.lock の固定の版から入れられていないときは、Cargo.lock の版を含む入れ直しのコマンドを表示して失敗する)",
+    ),
+    コマンド項目::new(
+        "生成した型の照合",
+        "  contract-check   型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web)ごとに、contract-export と同じ実行ファイルの出力と editor_browser/src/生成 の下のファイルを比べ、違うか無いファイルがあれば全部並べ、cargo xtask contract-export で生成し直すよう案内して失敗する (editor_server の契約ファイルは見ない)",
+    ),
+    コマンド項目::new(
+        "ブラウザ側の取り揃え",
+        "  browser-supply   editor_browser のビルドと検証が要る材料を、揃っていなければ揃える (サブモジュール SengenUI の git submodule update --init と、node_modules の導入の記録が package-lock.json より古いか無いときの npm ci)。揃っていれば何もしない。verify の段として走る",
     ),
     コマンド項目::new(
         "設計の命題の検証",

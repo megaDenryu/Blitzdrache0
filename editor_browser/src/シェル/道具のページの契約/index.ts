@@ -1,0 +1,7 @@
+export type { コマンド送信の結果, 編集ファイルの窓口 } from './編集ファイルの窓口.ts'
+export type { 配置 } from './配置.ts'
+export type { 配置を作る関数, 道具のページの登録 } from './道具のページの登録.ts'
+export type { 型を消した登録, 型を消した道具のページ } from './型を消した登録.ts'
+export { 型を消す } from './型を消した登録.ts'
+export { ボタンのクラス, 入力欄のクラス } from './共通の見た目.css.ts'
+export { 押せるボタン } from './押せるボタン.ts'

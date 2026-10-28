@@ -5,7 +5,13 @@ members = [
     "crates/blitz_design_verification",
     "crates/blitz_file",
     "crates/blitz_editor_core",
+    "crates/blitz_editor_web_core",
+    "crates/blitz_editor_gateway",
     "crates/blitz_chunk_editing_core",
+    "crates/blitz_story_editing_core",
+    "crates/blitz_story_editing_web",
+    "crates/blitz_spec_editing_core",
+    "crates/blitz_spec_editing_web",
     "crates/blitz_math",
     "crates/blitz_collision",
     "crates/blitz_render",
@@ -68,6 +74,8 @@ egui-winit = { version = "0.32", default-features = false }
 sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "118a54138adae433165c1e5b131018dbd7567081" }
 # 参照: README「利用ライブラリ」rfd の採用審査。OS 標準のファイル選択と確認の画面専用、blitz_editor_view(エディター基盤の画面)のみが依存する(判断19)
 rfd = "0.15"
+# 参照: README「利用ライブラリ」qrcode の採用審査。Web の画面のパネルの QR コードの升目を作る専用、blitz_editor_view(エディター基盤の画面)のみが依存する。既定機能(image と svg)を切り、画像のクレートを引かない
+qrcode = { version = "0.14", default-features = false }
 # 参照: README「利用ライブラリ」winresource の採用審査。エディターの実行ファイルへアプリのアイコンを Windows のリソースとして埋め込む専用、
 # blitz_editor のビルドスクリプトだけが組み立て用の依存として使う。既定機能の toml を切り、依存の木に増えるのを version_check だけにする
 winresource = { version = "0.1", default-features = false }
@@ -78,15 +86,20 @@ ctrlc = "3.5"
 # 参照: README「利用ライブラリ」win32job の採用審査。`cargo xtask editor`が強制終了されたときに子孫を道連れにする専用、
 # xtaskのみがWindows向けのビルドでのみ依存する
 win32job = "2"
-# 参照: README「利用ライブラリ」editor_server(ゲーム開発用エディター段1)の採用審査。
+# 参照: README「利用ライブラリ」editor_server(ゲーム開発用エディターの第1段)の採用審査。
 # serdeはeditor_serverの編集契約とblitz_asset_compilerの建物外形カタログ生成が依存する。
-# axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する
+# axum/tokio/tower/tower-http/ts-rsはeditor_serverのみが依存する。
+# 例外として ts-rs は、Web の契約の blitz_editor_web_core と仕様編集の道具の通信の変換の blitz_spec_editing_web も、機能 typescript のときだけ依存する(ブラウザの型の生成。エディターのWeb配信基盤の第2段)。
+# 例外として axum と tokio と tower-http は、エディターの実行ファイルの中で動くWebゲートウェイのblitz_editor_gatewayも依存する(tower-http は Web の画面の置き場のファイルを配るため。エディターのWeb配信基盤の第2段)。tokio はエディターの実行ファイル blitz_editor も、イベントループから返事と通知を送るために sync の機能だけを使う(tokioの sync はその変更の通知の配りのために足した。
+# axum の ws は同クレートが機能を足す。参照: README「利用ライブラリ」の axum の ws の機能と tokio の採用審査)
 serde = { version = "1", features = ["derive"] }
 axum = "0.8"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "sync"] }
 tower = "0.5"
 tower-http = { version = "0.6", features = ["fs"] }
 ts-rs = "12"
+# 参照: README「利用ライブラリ」ron の採用審査。物語編集の道具のコア(blitz_story_editing_core)の保存の形を、移植元と同じ RON のまま読み書きする専用、同クレートのみが依存する。版は移植元(GameScriptingTheory)にそろえる
+ron = "0.10"
 # 参照: README「利用ライブラリ」graphite の採用審査(Issue #187)。Escaの地点と経路のグラフを型付きのグラフで書く専用、blitz_escaのみが依存する
 # crates.ioへ未公開のためgit依存であり、版はCargo.lockが固定する
 graphite = { git = "https://github.com/megaDenryu/Graphite" }

@@ -17,7 +17,7 @@
 //! 検収が測る値と計器が報告する値を同じ式で求めるために足した。写しを持つと、同じ「95パーセンタイル値」という
 //! 名前の数が検収と計器で別の標本を指す(この2つの入口は実際に別の式を持っていた)。
 //! crossterm は`cargo xtask menu`の端末の生モード制御専用である。
-//! editor_server はゲーム開発用エディター段1で新設した、ブラウザからの静的配信と生存確認の口を持つ独立サーバーである。
+//! editor_server はゲーム開発用エディターの第1段で新設した、ブラウザからの静的配信と生存確認の口を持つ独立サーバーである。
 //! 判断5(ソースアセットの書き出し)で blitz_asset_compiler への依存を追加したのは、高さ格子のバイト書式の正本(書き手)を
 //! 再利用し、editor_server 側では書式を写さないためである。blitz_engine はその関数(`try_高さ格子を切り出す`)の引数型
 //! (チャンク座標)を組み立てるために直接要る。blitz_asset_compiler が既に blitz_engine(→blitz_render→ash)を連鎖依存に
@@ -51,6 +51,12 @@
 //! xtask の blitz_file は、リポジトリの中の木と検証の出力置き場をパスの木で宣言するための依存である(参照: `_doc/設計/パスの宣言.md`)。
 //! blitz_editor_core はネイティブ版エディターの層3であり、画面(egui・sengen_egui)も描画(blitz_render・blitz_engine)もゲームドメインも知らない。
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
+//! blitz_editor_web_core は Web の契約(クレート名は仮の名前)であり、層3と、パスの基盤と、通信の形の serde と serde_json だけを知り、axum・tokio・画面・ゲートウェイを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」)。
+//! blitz_editor_web_core と blitz_spec_editing_web と blitz_story_editing_web の ts-rs は、機能 typescript のときだけ、ブラウザが使う TypeScript の型を Rust の型から生成するための依存である(参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「持ち主と依存の向き」)。
+//! blitz_editor_gateway は Web ゲートウェイであり、Web の契約と、HTTP の axum と非同期の tokio と、通知を JSON にする serde_json と thiserror と、Web の画面の置き場のファイルを配る tower-http と、置き場を絶対パスの型で持つ blitz_file だけを知り、層3・道具・画面・ゲームを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断9」)。
+//! blitz_story_editing_core は物語編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の ron と serde と、失敗の型の thiserror だけを知り、Web の契約と ts-rs を知らない。ron は移植元の保存の形(RON)を変換せずに読み書きするための依存であり、この行にだけ書く(参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md`「持ち主と依存の向き」)。
+//! blitz_story_editing_web は物語編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と、失敗の型の thiserror だけを知る。保存の形の素データはコアの中に閉じるため、通信の形の素データは別の型にし、コアは Web の契約を知らない(参照: 同「持ち主と依存の向き」「道具の通信の変換と通信の形」)。
+//! blitz_spec_editing_core は仕様編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の serde と serde_json と thiserror だけを知り、Web の契約と ts-rs を知らない。blitz_spec_editing_web は仕様編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と serde_json だけを知る(参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_chunk_editing_core はチャンク編集の道具のコア(層5のうち画面を持たない側)であり、blitz_engine を知らない。blitz_engine は blitz_render に依存するため、
 //! チャンク座標を自分の型で持つ。数学の型に blitz_math を使う(blitz_math は glam だけに依存する)。
 //! blitz_terrain_bake は地形の焼き(裁定待ちの語)の層であり、blitz_collision・blitz_engine・blitz_math・thiserror だけを知る。アセットコンパイラとエディターが使い、
@@ -63,7 +69,8 @@
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
-//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd だけを知る。rfd はこの行にだけ書く(判断19)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
+//! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
+//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! blitz_editor のビルドスクリプトがアプリのアイコンを埋め込むために使う winresource は組み立て用の依存(`[build-dependencies]`)であり、成果物へ入らないためこの表は数えない(`cargo設定ファイルの解析`)。採否はREADMEの採用審査とワークスペースの依存の機能台帳が持つ。
@@ -77,7 +84,7 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 26] = [
+pub(super) const 白リスト: [(&str, &[&str]); 32] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -109,11 +116,17 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
     ("blitz_game", &["blitz_design", "blitz_math"]),                                // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
     ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),       // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
     ("blitz_editor_core", &["blitz_file", "blitz_design", "thiserror"]),            // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない
-    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
-    ("blitz_shader_spirv", &[]),                                                    // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
-    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
-    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
-    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]), // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
+    ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
+    ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面の置き場を配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
+    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]),                              // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
+    ("blitz_story_editing_core", &["blitz_editor_core", "ron", "serde", "thiserror"]),                                            // 物語編集の道具のコア(層5)。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
+    ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
+    ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
+    ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
+    ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
+    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     (
         "blitz_app",
         &[
@@ -141,7 +154,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_display",
             "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
             "egui",
-            "rfd", // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
+            "qrcode", // Web の画面のパネルの QR コードの升目を作る。依存してよいのはこの行だけである(判断5)
+            "rfd",    // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
             "sengen_egui",
             "serde", // パネルの番号を、パネルの並べ方と一緒に利用者ごとの設定へ保存する
             "thiserror",
@@ -173,16 +187,21 @@ pub(super) const 白リスト: [(&str, &[&str]); 26] = [
             "blitz_chunk_editing_view",
             "blitz_design",
             "blitz_display",
-            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_core",    // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_gateway", // Web ゲートウェイを画面なしの起動で起動し、要求の届け先を実装して配線する
             "blitz_editor_view",
+            "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作る
             "blitz_engine",
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
-            "sengen_egui", // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
-            "serde",       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
-            "serde_json",  // 利用者ごとの設定のファイルの形
+            "blitz_spec_editing_web",  // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "sengen_egui",             // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
+            "serde",                   // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",              // 利用者ごとの設定のファイルの形
             "thiserror",
+            "tokio", // 変更の通知の broadcast と、返事の oneshot の送信側を、実行時を持たずに使う(機能 sync だけ)
             "winit",
         ],
     ),

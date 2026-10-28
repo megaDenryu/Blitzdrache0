@@ -1,0 +1,22 @@
+[
+  {
+    "description": "新しい仕様定義です。",
+    "id": "sheet_1786839014825",
+    "name": "新規仕様 2",
+    "unionName": "NewSpec2",
+    "valueObjects": [],
+    "variants": [
+      {
+        "columns": [
+          {
+            "key": "id",
+            "prefix": "No.",
+            "type": "autoid"
+          }
+        ],
+        "rows": [],
+        "tag": "DefaultVariant"
+      }
+    ]
+  }
+]

@@ -34,8 +34,11 @@ impl エディター画面置き場 {
             println!("編集サーバーだけを起動して続ける。");
             return None;
         }
-        let npmプログラム名 = if cfg!(windows) { "npm.cmd" } else { "npm" };
-        match Command::new(npmプログラム名).args(["run", "dev"]).current_dir(self.パッケージ.このディレクトリ().外部の道具へ渡すパス()).spawn() {
+        match Command::new(crate::ブラウザ側の取り揃え::ブラウザ側def::npmのプログラム名())
+            .args(["run", "dev"])
+            .current_dir(self.パッケージ.このディレクトリ().外部の道具へ渡すパス())
+            .spawn()
+        {
             Ok(子) => Some(子プロセスの木::from起動済みの子(子)),
             Err(原因) => {
                 println!("editor_webの開発サーバーを起動できない: {原因}");

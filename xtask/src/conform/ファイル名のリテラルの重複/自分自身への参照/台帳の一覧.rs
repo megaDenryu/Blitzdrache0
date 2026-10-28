@@ -2,7 +2,7 @@
 //! 台帳を足すたびにこの一覧だけが伸びる。一覧を使う判定と陳腐化の検査は親の`自分自身への参照`が持つ。
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 76] = [
+pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 77] = [
     "xtask/src/conform/深度の契約/table/camera.rs",
     "xtask/src/conform/深度の契約/table/カメラの比較.rs",
     "xtask/src/conform/深度の契約/table/shadow.rs",
@@ -59,6 +59,7 @@ pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 76] = [
     "xtask/src/conform/シェーダーの定数/table/計算の班のスレッド.rs",
     "xtask/src/conform/シェーダーの定数/table/xpbd計測.rs",
     "xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs",
+    "xtask/src/conform/エディターがリポジトリを読まないことの検査/リポジトリに頼る書き方の判定def.rs",
     "xtask/src/conform/シェーダーの形/table.rs",
     "xtask/src/conform/シェーダー定数の別名/table.rs",
     "xtask/src/conform/照明スロットへの単一の書き込み.rs",

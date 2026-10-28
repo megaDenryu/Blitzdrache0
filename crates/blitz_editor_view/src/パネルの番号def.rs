@@ -4,46 +4,12 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// シーンビューの番号とは、開いているシーンビューを見分ける、0から数えた番号のことである。閉じたシーンビューの番号は、新しく開くシーンビューへ配り直してよい。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize)]
-#[serde(transparent)]
-#[repr(transparent)]
-pub struct シーンビューの番号 {
-    番号: u32,
-}
+#[path = "パネルの番号def/シーンビューの番号def.rs"]
+mod シーンビューの番号def;
 
-impl M不変Data for シーンビューの番号 {}
-impl MValueObject for シーンビューの番号 {}
+pub use シーンビューの番号def::シーンビューの番号;
 
-impl シーンビューの番号 {
-    /// 初めて起動したときに開く、最初のシーンビューの番号。
-    pub const 最初の番号: Self = Self { 番号: 0 };
-
-    /// この番号の次の番号。
-    #[must_use]
-    pub const fn 次の番号(self) -> Self {
-        Self { 番号: self.番号.saturating_add(1) }
-    }
-
-    /// 使っている番号のどれとも重ならない、いちばん小さい番号。
-    pub fn find最初の空いた番号(使っている: &[Self]) -> Self {
-        let mut 番号 = Self::最初の番号;
-        while 使っている.contains(&番号) {
-            番号 = 番号.次の番号();
-        }
-        番号
-    }
-
-    /// タブに出す題名。最初の番号は「シーンビュー」、ほかは1から数えた番号を添える(例「シーンビュー 2」)。
-    pub fn 題名(self) -> String {
-        match self.番号 {
-            0 => "シーンビュー".to_string(),
-            番号 => format!("シーンビュー {}", u64::from(番号) + 1),
-        }
-    }
-}
-
-/// パネルの種類とは、パネルがシーンビュー・見下ろし図・インスペクター・棚・配置情報の一覧のどれかのことである。「表示」の「パネル」の行が、開くパネルをこの値で指す。
+/// パネルの種類とは、パネルがシーンビュー・見下ろし図・インスペクター・棚・配置情報の一覧・Webの画面のどれかのことである。「表示」の「パネル」の行が、開くパネルをこの値で指す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum パネルの種類 {
     /// 三次元の地面を映すパネル。何枚でも開ける。
@@ -56,6 +22,8 @@ pub enum パネルの種類 {
     棚,
     /// 世界の配置情報を種類ごとにまとめて名前で並べ、選ぶためのパネル。1つだけ開ける。
     配置情報の一覧,
+    /// Web ゲートウェイの配信の URL と QR コードと設定を出すパネル。1つだけ開ける。初めて起動したときの並べ方には入れず、メニューから開いたときだけ出す。
+    Webの画面,
 }
 
 impl M不変Data for パネルの種類 {}
@@ -63,7 +31,7 @@ impl MValueObject for パネルの種類 {}
 
 impl パネルの種類 {
     /// 「表示」の「パネル」に並べる順の全部の種類。
-    pub const 全部: [Self; 5] = [Self::シーンビュー, Self::見下ろし図, Self::インスペクター, Self::棚, Self::配置情報の一覧];
+    pub const 全部: [Self; 6] = [Self::シーンビュー, Self::見下ろし図, Self::インスペクター, Self::棚, Self::配置情報の一覧, Self::Webの画面];
 
     /// メニューの行とタブに出す名前。
     pub fn 表示名(self) -> &'static str {
@@ -73,6 +41,7 @@ impl パネルの種類 {
             Self::インスペクター => "インスペクター",
             Self::棚 => "棚",
             Self::配置情報の一覧 => "配置情報の一覧",
+            Self::Webの画面 => "Webの画面",
         }
     }
 
@@ -84,6 +53,7 @@ impl パネルの種類 {
             Self::インスペクター => Some(パネルの番号::インスペクター),
             Self::棚 => Some(パネルの番号::棚),
             Self::配置情報の一覧 => Some(パネルの番号::配置情報の一覧),
+            Self::Webの画面 => Some(パネルの番号::Webの画面),
         }
     }
 }
@@ -101,6 +71,8 @@ pub enum パネルの番号 {
     棚,
     /// 配置情報の一覧。
     配置情報の一覧,
+    /// Webの画面。
+    Webの画面,
 }
 
 impl M不変Data for パネルの番号 {}
@@ -111,7 +83,7 @@ impl パネルの番号 {
     pub fn 操作中のパネルになれるか(self) -> bool {
         match self {
             Self::シーンビュー(_) | Self::見下ろし図 => true,
-            Self::インスペクター | Self::棚 | Self::配置情報の一覧 => false,
+            Self::インスペクター | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 => false,
         }
     }
 
@@ -119,7 +91,7 @@ impl パネルの番号 {
     pub fn シーンビューの番号(self) -> Option<シーンビューの番号> {
         match self {
             Self::シーンビュー(番号) => Some(番号),
-            Self::見下ろし図 | Self::インスペクター | Self::棚 | Self::配置情報の一覧 => None,
+            Self::見下ろし図 | Self::インスペクター | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 => None,
         }
     }
 
@@ -131,6 +103,7 @@ impl パネルの番号 {
             Self::インスペクター => パネルの種類::インスペクター,
             Self::棚 => パネルの種類::棚,
             Self::配置情報の一覧 => パネルの種類::配置情報の一覧,
+            Self::Webの画面 => パネルの種類::Webの画面,
         }
     }
 
@@ -138,7 +111,7 @@ impl パネルの番号 {
     pub fn 題名(self) -> String {
         match self {
             Self::シーンビュー(番号) => 番号.題名(),
-            Self::見下ろし図 | Self::インスペクター | Self::棚 | Self::配置情報の一覧 => self.種類().表示名().to_string(),
+            Self::見下ろし図 | Self::インスペクター | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 => self.種類().表示名().to_string(),
         }
     }
 }

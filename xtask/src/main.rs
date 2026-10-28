@@ -20,6 +20,8 @@ mod ow3_dod;
 mod ow4_bench;
 mod smoke;
 mod verify;
+#[path = "webの画面の写し.rs"]
+mod webの画面の写し;
 #[path = "xpbdソルバーの計測.rs"]
 mod xpbdソルバーの計測;
 #[path = "アセットのコンパイル.rs"]
@@ -32,6 +34,8 @@ mod アセットの監視;
 mod アセット生成器;
 #[path = "インストーラーの組み立て.rs"]
 mod インストーラーの組み立て;
+#[path = "エディターのweb確認.rs"]
+mod エディターのweb確認;
 #[path = "エディターのシーンビュー4つのgpu時間の計測.rs"]
 mod エディターのシーンビュー4つのgpu時間の計測;
 #[path = "エディターの画面の自動テスト.rs"]
@@ -64,6 +68,8 @@ mod テストツール;
 mod ファイルごとの内容ハッシュの表;
 #[path = "ファイルの走査.rs"]
 mod ファイルの走査;
+#[path = "ブラウザ側の取り揃え.rs"]
+mod ブラウザ側の取り揃え;
 #[path = "メモリの標本抽出.rs"]
 mod メモリの標本抽出;
 #[path = "リポジトリのパス.rs"]
@@ -154,6 +160,8 @@ mod 点光源の影;
 mod 焼いた実行時形式の照合;
 #[path = "生のpng.rs"]
 mod 生のpng;
+#[path = "生成した型の照合.rs"]
+mod 生成した型の照合;
 #[path = "画素の領域.rs"]
 mod 画素の領域;
 #[path = "目視見本の世界の目視確認.rs"]

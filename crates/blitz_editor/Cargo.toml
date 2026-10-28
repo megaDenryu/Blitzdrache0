@@ -15,15 +15,21 @@ blitz_chunk_editing_view = { path = "../blitz_chunk_editing_view" }
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
 blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_gateway = { path = "../blitz_editor_gateway" }
 blitz_editor_view = { path = "../blitz_editor_view" }
+blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }
+blitz_story_editing_web = { path = "../blitz_story_editing_web" }
 sengen_egui = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+# 機能 sync は、変更の通知を配る broadcast の送信側と、返事を返す oneshot の送信側を、実行時を持たずに使うために足す。実行時はゲートウェイが自分のスレッドで持つ
+tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。

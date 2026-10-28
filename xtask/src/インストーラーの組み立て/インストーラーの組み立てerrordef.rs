@@ -8,6 +8,7 @@ use std::process::ExitStatus;
 use blitz_file::{名前の生成Error, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::パッケージ名def::パッケージ名;
+use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルドError;
 
 #[derive(Debug)]
 pub(crate) enum インストーラーの組み立てError {
@@ -16,6 +17,7 @@ pub(crate) enum インストーラーの組み立てError {
         探したマニフェストのパス: 絶対ファイルパス,
     },
     InnoSetupのコンパイラが無い,
+    ブラウザ側をビルドできなかった(ブラウザ側のビルドError),
     出力の木を決められなかった(blitz_file::ルートの生成Error),
     ライセンス表示を作る道具が無い,
     ワークスペースのクレートを読めなかった {
@@ -74,6 +76,7 @@ impl std::fmt::Display for インストーラーの組み立てError {
             ),
             Self::出力の木を決められなかった(理由) => write!(書き手, "いまのビルドが使っている出力の木を決められなかった: {理由}"),
             Self::InnoSetupのコンパイラが無い => write!(書き手, "Inno Setup 6 のコンパイラ(ISCC.exe)が PATH にも既定のインストール先にも無い。`winget install JRSoftware.InnoSetup` で入れてから実行し直す"),
+            Self::ブラウザ側をビルドできなかった(理由) => write!(書き手, "Web の画面(editor_browser)をビルドできなかった: {理由}"),
             Self::ライセンス表示を作る道具が無い => write!(書き手, "第三者のライセンス表示を作る cargo-about が無い。`cargo install cargo-about --locked --features cli` で入れてから実行し直す"),
             Self::ワークスペースのクレートを読めなかった { パス, 誤り } => write!(書き手, "ワークスペースのクレートの宣言を読めなかった({パス}): {誤り}"),
             Self::クレート名をディレクトリ名にできない { クレート名, 理由 } => write!(書き手, "クレート名 {クレート名} をディレクトリやファイルの名前にできない: {理由}"),

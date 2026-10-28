@@ -1,0 +1,93 @@
+[
+  {
+    "description": "",
+    "id": "sheet_1",
+    "name": "キャラクター仕様",
+    "unionName": "Character",
+    "valueObjects": [
+      {
+        "baseType": "string",
+        "name": "CharacterName"
+      },
+      {
+        "baseType": "number",
+        "name": "HitPoint"
+      },
+      {
+        "baseType": "boolean",
+        "name": "IsBoss"
+      },
+      {
+        "baseType": "enum",
+        "name": "Element",
+        "options": [
+          "火",
+          "水",
+          "風"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "columns": [
+          {
+            "key": "id",
+            "prefix": "No.",
+            "type": "autoid"
+          },
+          {
+            "key": "name",
+            "type": "CharacterName"
+          },
+          {
+            "key": "hp",
+            "type": "HitPoint"
+          },
+          {
+            "key": "element",
+            "options": [
+              "火",
+              "水",
+              "風"
+            ],
+            "type": "Element"
+          },
+          {
+            "key": "icon",
+            "type": "image"
+          }
+        ],
+        "rows": [
+          {
+            "element": "火",
+            "hp": "120",
+            "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+            "id": "No.1",
+            "name": "炎の戦士"
+          },
+          {
+            "element": "",
+            "hp": "",
+            "icon": "",
+            "id": "No.2",
+            "name": ""
+          }
+        ],
+        "tag": "Player"
+      },
+      {
+        "columns": [],
+        "rows": [],
+        "tag": "Empty"
+      }
+    ]
+  },
+  {
+    "description": "説明は空でなく、日本語と \"引用符\" と改行\nを含む。",
+    "id": "sheet_2",
+    "name": "道具仕様",
+    "unionName": "Item",
+    "valueObjects": [],
+    "variants": []
+  }
+]

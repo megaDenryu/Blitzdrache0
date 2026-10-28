@@ -16,7 +16,7 @@ use crate::{シーンビューの番号, 操作の表示に使う値, 映し方�
 pub(crate) struct 操作の入口 {
     表示に使う値: 操作の表示に使う値,
     操作の一覧を出しているか: bool,
-    終了が決まったか: bool,
+    終了を求められたか: bool,               // メニューから終了を求められ、層6がまだ取り上げていない
     メニューの引き出しを開いているか: bool, // 直近の描画を描き終えた時点で、egui のポップアップ(メニューの引き出し)を開いていたか
 }
 
@@ -39,11 +39,11 @@ impl 操作の入口 {
     pub(crate) fn 操作の一覧を出しているか(&self) -> bool {
         self.操作の一覧を出しているか
     }
-    pub(crate) fn エディターの終了を確定する(&mut self) {
-        self.終了が決まったか = true;
+    pub(crate) fn エディターの終了を求める(&mut self) {
+        self.終了を求められたか = true;
     }
-    pub(crate) fn エディターの終了が決まったか(&self) -> bool {
-        self.終了が決まったか
+    pub(crate) fn take終了の求め(&mut self) -> bool {
+        std::mem::take(&mut self.終了を求められたか)
     }
     pub(crate) fn メニューの引き出しの開閉を受ける(&mut self, 開いているか: bool) {
         self.メニューの引き出しを開いているか = 開いているか;

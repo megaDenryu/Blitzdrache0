@@ -11,6 +11,8 @@ use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;
 use super::作ったライセンス表示def::作ったライセンス表示;
 use super::組んだエディターの実行ファイルdef::組んだエディターの実行ファイル;
+use crate::webの画面の写し::WEBの画面の置き場の名前;
+use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルド結果;
 
 blitz_file::パスの木! {
     /// Inno Setup 6 を入れたフォルダの中身。
@@ -70,12 +72,13 @@ impl InnoSetupのコンパイラ {
         })
     }
 
-    /// 定義ファイルへ版・実行ファイル・ライセンス表示・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
+    /// 定義ファイルへ版・実行ファイル・ライセンス表示・Web の画面のビルド結果とその置き場の名前・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
     pub(super) fn try_インストーラーを組み立てる(
         &self,
         版: &エディターの版,
         実行ファイル: &組んだエディターの実行ファイル,
         ライセンス表示: &作ったライセンス表示,
+        画面: &ブラウザ側のビルド結果,
         出力先: &ビルドの出力先,
     ) -> Result<絶対ディレクトリパス, インストーラーの組み立てError> {
         let 置き場所 = 出力先.インストーラーの置き場所().clone();
@@ -85,6 +88,8 @@ impl InnoSetupのコンパイラ {
             .arg(format!("/DNumericVersion={}", 版.数字だけの版()))
             .arg(format!("/DSourceExe={}", 実行ファイル.パス()))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス()))
+            .arg(format!("/DWebScreenDir={}", 画面.ディレクトリ()))
+            .arg(format!("/DWebScreenDirName={WEBの画面の置き場の名前}"))
             .arg(format!("/DOutputDir={置き場所}"))
             .arg(self.定義ファイル.外部の道具へ渡すパス())
             .status()

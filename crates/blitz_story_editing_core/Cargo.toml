@@ -1,0 +1,15 @@
+[package]
+name = "blitz_story_editing_core"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 物語編集の道具のコア(層5のうち画面を持たない側)。層3のコアと、保存の形(RON)の ron と serde と、失敗の型の thiserror だけを知る。Web の契約もブラウザも知らない。
+# 参照: _doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md の「持ち主と依存の向き」
+[dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }
+ron = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
