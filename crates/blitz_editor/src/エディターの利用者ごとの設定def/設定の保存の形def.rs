@@ -72,7 +72,9 @@ impl 設定の保存の形 {
         let 版だけ: 版だけの保存の形 = serde_json::from_slice(内容).map_err(設定の読み込みError::内容を読めなかった)?;
         match 版だけ.版 {
             今の版 => serde_json::from_slice(内容).map_err(設定の読み込みError::内容を読めなかった),
-            2 => serde_json::from_slice::<版2の設定の保存の形>(内容).map(版2の設定の保存の形::into今の版の設定の保存の形).map_err(設定の読み込みError::内容を読めなかった),
+            2 => serde_json::from_slice::<版2の設定の保存の形>(内容)
+                .map(版2の設定の保存の形::into今の版の設定の保存の形)
+                .map_err(設定の読み込みError::内容を読めなかった),
             版1 => serde_json::from_slice::<版1の設定の保存の形>(内容)
                 .map_err(設定の読み込みError::内容を読めなかった)
                 .and_then(版1の設定の保存の形::try_into今の版の設定の保存の形),

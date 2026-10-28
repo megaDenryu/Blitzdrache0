@@ -54,8 +54,10 @@ fn 版1が書いていた内容は透視投影の完全な描き方として読�
     assert_eq!(設定.メインのウインドウ(), Some(メインのウインドウの位置と大きさ::new(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900))));
     let (並べ方, 状態) = 設定.into並べ方とシーンビューの状態();
     assert_eq!(並べ方, エディターのパネルの並べ方::from初めの並べ方(画素の組(1280.0, 720.0)));
-    let 期待する = crate::シーンビューの並びdef::保存したシーンビューの状態::from透視投影の完全な描き方の向きと距離(
-        crate::シーンビューdef::カメラの向きと距離::new(blitz_math::ラジアン::new(0.25), blitz_math::ラジアン::new(0.5), blitz_math::メートル::new(180.0)),
-    );
+    let 期待する = crate::シーンビューの並びdef::保存したシーンビューの状態::from透視投影の完全な描き方の向きと距離(crate::シーンビューdef::カメラの向きと距離::new(
+        blitz_math::ラジアン::new(0.25),
+        blitz_math::ラジアン::new(0.5),
+        blitz_math::メートル::new(180.0),
+    ));
     assert_eq!(状態, std::collections::BTreeMap::from([(シーンビューの番号::最初の番号, 期待する)]));
 }
