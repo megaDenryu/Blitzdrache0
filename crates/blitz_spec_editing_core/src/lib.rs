@@ -16,8 +16,22 @@
 mod テストツール;
 #[path = "仕様カラムdef.rs"]
 mod 仕様カラムdef;
+#[path = "仕様カラムのキーdef.rs"]
+mod 仕様カラムのキーdef;
+#[path = "仕様カラムの型の名前def.rs"]
+mod 仕様カラムの型の名前def;
+#[path = "仕様カラムの接頭辞def.rs"]
+mod 仕様カラムの接頭辞def;
 #[path = "仕様シートdef.rs"]
 mod 仕様シートdef;
+#[path = "仕様シートの共用体名def.rs"]
+mod 仕様シートの共用体名def;
+#[path = "仕様シートの説明def.rs"]
+mod 仕様シートの説明def;
+#[path = "仕様シートの識別子def.rs"]
+mod 仕様シートの識別子def;
+#[path = "仕様シート名def.rs"]
+mod 仕様シート名def;
 #[path = "仕様データdef.rs"]
 mod 仕様データdef;
 #[path = "仕様データの置き換えのコマンドdef.rs"]
@@ -36,7 +50,14 @@ mod 値オブジェクト定義def;
 mod 置き換える前の仕様データdef;
 
 pub use 仕様カラムdef::仕様カラム;
+pub use 仕様カラムのキーdef::仕様カラムのキー;
+pub use 仕様カラムの型の名前def::仕様カラムの型の名前;
+pub use 仕様カラムの接頭辞def::仕様カラムの接頭辞;
 pub use 仕様シートdef::仕様シート;
+pub use 仕様シートの共用体名def::仕様シートの共用体名;
+pub use 仕様シートの説明def::仕様シートの説明;
+pub use 仕様シートの識別子def::仕様シートの識別子;
+pub use 仕様シート名def::仕様シート名;
 pub use 仕様データdef::仕様データ;
 pub use 仕様データの置き換えのコマンドdef::仕様データの置き換えCommand;
 pub use 仕様データの読み込みerrordef::仕様データの読み込みError;
@@ -44,10 +65,3 @@ pub use 仕様バリアントdef::仕様バリアント;
 pub use 値オブジェクトの基底型def::値オブジェクトの基底型Kind;
 pub use 値オブジェクト定義def::値オブジェクト定義;
 pub use 置き換える前の仕様データdef::置き換える前の仕様データ;
-
-#[path = "仕様カラムの欄parameterdef.rs"]
-mod 仕様カラムの欄parameterdef;
-#[path = "仕様シートの欄parameterdef.rs"]
-mod 仕様シートの欄parameterdef;
-pub use 仕様カラムの欄parameterdef::仕様カラムの欄Parameter;
-pub use 仕様シートの欄parameterdef::仕様シートの欄Parameter;
