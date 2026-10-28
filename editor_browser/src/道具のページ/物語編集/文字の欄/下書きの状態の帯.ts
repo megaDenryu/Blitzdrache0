@@ -34,7 +34,7 @@ export class 下書きの状態の帯 extends DivC {
         this.相手の今の値の今 = 相手の値
         this.相手の今の値を映す(相手の値)
         this.状態を映す(状態)
-        this.送り直すボタン.toggleAttribute('hidden', 状態 !== '未送信', '')
+        this.送り直すボタン.toggleAttribute('hidden', 状態 !== '未送信' && 状態 !== '分割を送れなかった', '')
         this.付け替えるボタン.toggleAttribute('hidden', 状態 !== '食い違った', '')
     }
 
@@ -48,6 +48,10 @@ export class 下書きの状態の帯 extends DivC {
             case '未送信':
                 this.setAttribute(下書きの状態の属性.attribute, 下書きの状態の属性.value.未送信)
                 this.文言.setTextContent('未送信の編集が残っている(送れなかった)')
+                return
+            case '分割を送れなかった':
+                this.setAttribute(下書きの状態の属性.attribute, 下書きの状態の属性.value.未送信)
+                this.文言.setTextContent('Enter の分割を送らなかった(前の送信が返る前に打ち続けた)。送り直すと文だけが送られる。分割するなら、もう一度 Enter を押す')
                 return
             case '食い違った':
                 this.setAttribute(下書きの状態の属性.attribute, 下書きの状態の属性.value.食い違った)
