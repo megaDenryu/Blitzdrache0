@@ -5,6 +5,7 @@
 use std::fmt::Display;
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_web_core::自動保存の失敗;
 
 /// 帯へ出す失敗とは、できなかったことの文と、その理由の文の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -38,5 +39,10 @@ impl 帯へ出す失敗 {
     /// お知らせの帯が無いとき(画面なしの起動と、エディターを閉じた後)に、標準エラー出力へ1行出す。帯へ出すときと同じ形の文にする。
     pub(crate) fn print失敗の行(&self) {
         eprintln!("[blitz_editor] {}: {}", self.できなかったこと, self.理由);
+    }
+
+    /// 自動保存のファイルを書けなかった・消せなかった・戻せなかったことを、標準エラー出力へ1行出す。帯へ出さず、編集は止めない。
+    pub(crate) fn print自動保存の失敗の行(失敗: &自動保存の失敗) {
+        Self::new(&失敗.できなかったこと(), 失敗.説明()).print失敗の行();
     }
 }

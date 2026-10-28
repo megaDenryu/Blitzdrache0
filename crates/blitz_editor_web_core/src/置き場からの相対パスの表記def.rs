@@ -3,6 +3,7 @@
 use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::ファイルの拡張子;
 use serde::{Deserialize, Serialize};
 
 /// 置き場からの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクト置き場からの相対パスを斜線で区切って書いた文字列のことである。確かめる前であり、置き場の外を指しうる。
@@ -22,6 +23,11 @@ impl 置き場からの相対パスの表記 {
 
     pub(crate) fn 文字列(&self) -> &str {
         &self.0
+    }
+
+    // 表記の最後の点と拡張子を除いた表記。その拡張子で終わっていなければ無い。
+    pub(crate) fn 拡張子を除いた表記(&self, 拡張子: &ファイルの拡張子) -> Option<Self> {
+        self.0.strip_suffix(&format!(".{拡張子}")).map(Self::new)
     }
 }
 
