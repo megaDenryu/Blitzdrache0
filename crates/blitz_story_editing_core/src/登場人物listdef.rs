@@ -54,13 +54,21 @@ impl 登場人物List {
     pub(crate) fn try_with名前を変えた登場人物(&self, 対象の登場人物: &登場人物識別子, 新しい名前: &登場人物名) -> Result<Self, 物語帳のコマンドの確認Error> {
         self.try_find登場人物(対象の登場人物)?;
         let 登場人物list = self.登場人物list.iter();
-        let 替えた = 登場人物list.map(|既存| if 既存.識別子() == 対象の登場人物 { 登場人物::new(対象の登場人物.clone(), 新しい名前.clone()) } else { 既存.clone() });
+        let 替えた = 登場人物list.map(|既存| {
+            if 既存.識別子() == 対象の登場人物 {
+                登場人物::new(対象の登場人物.clone(), 新しい名前.clone())
+            } else {
+                既存.clone()
+            }
+        });
         Ok(Self { 登場人物list: 替えた.collect() })
     }
 
     // 登場人物を除いた並び。台詞の話者として使われているかは、物語帳が確かめる。
     pub(crate) fn try_with除いた登場人物(&self, 消す登場人物: &登場人物識別子) -> Result<Self, 物語帳のコマンドの確認Error> {
         self.try_find登場人物(消す登場人物)?;
-        Ok(Self { 登場人物list: self.登場人物list.iter().filter(|既存| 既存.識別子() != 消す登場人物).cloned().collect() })
+        Ok(Self {
+            登場人物list: self.登場人物list.iter().filter(|既存| 既存.識別子() != 消す登場人物).cloned().collect(),
+        })
     }
 }

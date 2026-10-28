@@ -15,7 +15,9 @@ impl 場面区切りの新しいブロック {
         if 区切り == 続き {
             return Err(物語帳のコマンドの確認Error::新しいブロック識別子どうしが重複 { 識別子: 区切り.clone() });
         }
-        Ok(Self { 区切り: 区切り.clone(), 続き: 続き.clone() })
+        Ok(Self {
+            区切り: 区切り.clone(), 続き: 続き.clone()
+        })
     }
 
     pub(crate) fn 区切りのブロック(&self) -> ブロック {

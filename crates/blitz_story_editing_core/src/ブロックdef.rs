@@ -43,7 +43,9 @@ impl ブロック {
     // 話者だけを替えたブロック。文は保つ。台詞でないブロックは断る。
     pub(crate) fn try_with話者(&self, 新しい話者: Option<登場人物識別子>) -> Result<Self, 物語帳のコマンドの確認Error> {
         let 新しい中身 = self.中身.with話者(新しい話者);
-        新しい中身.map(|中身| Self::new(self.識別子.clone(), 中身)).ok_or_else(|| 物語帳のコマンドの確認Error::台詞でないブロックは話者を持たない { ブロック: self.識別子.clone() })
+        新しい中身
+            .map(|中身| Self::new(self.識別子.clone(), 中身))
+            .ok_or_else(|| 物語帳のコマンドの確認Error::台詞でないブロックは話者を持たない { ブロック: self.識別子.clone() })
     }
 
     // 地の文を話者を決めていない台詞へ、台詞を地の文へ切り替えたブロック。場面区切りは断る。

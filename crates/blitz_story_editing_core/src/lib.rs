@@ -23,20 +23,20 @@ mod ブロックの中身def;
 mod ブロック識別子def;
 #[path = "保存の形def.rs"]
 mod 保存の形def;
+#[path = "場面区切りの新しいブロックdef.rs"]
+mod 場面区切りの新しいブロックdef;
 #[path = "意図メモdef.rs"]
 mod 意図メモdef;
 #[path = "改訂def.rs"]
 mod 改訂def;
-#[path = "新しいブロック識別子def.rs"]
-mod 新しいブロック識別子def;
-#[path = "本文def.rs"]
-mod 本文def;
 #[path = "文def.rs"]
 mod 文def;
 #[path = "文の中の位置def.rs"]
 mod 文の中の位置def;
-#[path = "場面区切りの新しいブロックdef.rs"]
-mod 場面区切りの新しいブロックdef;
+#[path = "新しいブロック識別子def.rs"]
+mod 新しいブロック識別子def;
+#[path = "本文def.rs"]
+mod 本文def;
 #[path = "物語帳def.rs"]
 mod 物語帳def;
 #[path = "物語帳のコマンドdef.rs"]
@@ -49,10 +49,10 @@ mod 物語帳の検証errordef;
 mod 物語帳の編集def;
 #[path = "登場人物def.rs"]
 mod 登場人物def;
-#[path = "登場人物名def.rs"]
-mod 登場人物名def;
 #[path = "登場人物listdef.rs"]
 mod 登場人物listdef;
+#[path = "登場人物名def.rs"]
+mod 登場人物名def;
 #[path = "登場人物識別子def.rs"]
 mod 登場人物識別子def;
 #[path = "章def.rs"]
@@ -70,9 +70,9 @@ pub use ブロック識別子def::{ブロック識別子, ブロック識別子�
 pub use 保存の形def::物語帳の読み込みError;
 pub use 意図メモdef::意図メモ;
 pub use 改訂def::改訂;
-pub use 本文def::本文;
 pub use 文def::文;
 pub use 文の中の位置def::文の中の位置;
+pub use 本文def::本文;
 pub use 物語帳def::{物語帳, 物語帳の書き換え};
 pub use 物語帳のコマンドdef::物語帳Command;
 pub use 物語帳のコマンドの確認errordef::物語帳のコマンドの確認Error;
