@@ -2,11 +2,11 @@
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウError;
 use blitz_editor_core::ルートの生成Error;
-use blitz_editor_gateway::ゲートウェイの起動Error;
 use blitz_editor_web_core::道具の登録Error;
 use blitz_math::大域ワールド位置の変換Error;
 use thiserror::Error;
 
+use crate::イベントループの受け手def::web配信def::ゲートウェイの起動し直しError;
 use crate::起動の指定def::起動の指定の読み込みError;
 
 /// エディターの起動エラーとは、起動の引数・イベントループ・天空の見え方・アプリのウインドウ・シーンビューの描画資源・カメラの注視点・道具の登録簿・Web の画面の置き場・ゲートウェイ・標準入力の見張りのどれかを作れなかったか、イベントループが失敗したことである。
@@ -29,7 +29,7 @@ pub(crate) enum エディターの起動Error {
     #[error("Web の画面の置き場を、実行ファイルの置き場から求められなかった: {0}")]
     Webの画面の置き場を求められなかった(ルートの生成Error),
     #[error("Web ゲートウェイを始められなかった: {0}")]
-    ゲートウェイを始められなかった(#[from] ゲートウェイの起動Error),
+    ゲートウェイを始められなかった(#[from] ゲートウェイの起動し直しError),
     #[error("標準入力が閉じたことを見張るスレッドを始められなかった: {0}")]
     標準入力の見張りを始められなかった(std::io::Error),
 }

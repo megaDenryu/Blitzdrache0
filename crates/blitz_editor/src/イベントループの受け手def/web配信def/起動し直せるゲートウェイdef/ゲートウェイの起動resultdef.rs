@@ -2,15 +2,14 @@
 //! 起動できなかったときも、エディターは止めず、ゲートウェイの無い状態で動く。
 
 use blitz_design::MResult;
-use blitz_editor_gateway::ゲートウェイの起動Error;
-
+use super::ゲートウェイの起動し直しerrordef::ゲートウェイの起動し直しError;
 use crate::帯へ出す失敗def::帯へ出す失敗;
 
 /// ゲートウェイの起動Resultとは、設定どおりに起動したか、「同じネットワーク」の配信の IP アドレスを求められず(その理由を持つ)「このPCだけ」で起動したか、起動できなかったか(その理由を持つ)の区別のことである。
 pub(crate) enum ゲートウェイの起動Result {
     起動した,
     このPCだけで起動した(std::io::Error),
-    起動できなかった(ゲートウェイの起動Error),
+    起動できなかった(ゲートウェイの起動し直しError),
 }
 
 impl MResult for ゲートウェイの起動Result {}
