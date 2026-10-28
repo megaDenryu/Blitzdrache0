@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use blitz_design::MEntity;
 use blitz_editor_core::{保存できるファイル, 編集できるファイル, 開いている編集ファイル};
 
 use crate::型を消した編集ファイルdef::型を消した編集ファイル;
