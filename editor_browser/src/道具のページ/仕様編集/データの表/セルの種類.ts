@@ -7,6 +7,7 @@ import {
     type カラム型,
 } from '../編集モデル/カラム型.ts'
 import type { メディア種別 } from '../編集モデル/メディア種別.ts'
+import { 素データが等しいか } from '../ページの状態/素データの等しさ.ts'
 
 // セルの種類とは、データの表のセルの作り分けのことである。自動IDは読み取り専用、メディアは拡大とファイルの落とし込み、選択は選択肢から選ぶ、文字列は自由に打つ。
 export type セルの種類 =
@@ -14,6 +15,10 @@ export type セルの種類 =
     | { readonly 区分: 'メディア'; readonly 種別: メディア種別 }
     | { readonly 区分: '選択'; readonly 選択肢List: readonly string[] }
     | { readonly 区分: '文字列' }
+
+export function セルの種類が等しいか(左: セルの種類 | undefined, 右: セルの種類): boolean {
+    return 素データが等しいか(左, 右)
+}
 
 export function セルの種類を並べる(
     カラムList: readonly 仕様カラム素データ[],

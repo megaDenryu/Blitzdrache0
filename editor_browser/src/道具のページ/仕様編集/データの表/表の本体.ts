@@ -7,7 +7,7 @@ import type { セルの種類 } from './セルの種類.ts'
 import { 表の行 } from './表の行.ts'
 
 // 表の本体とは、データの表の行を持つ部分のことである。映し直すときは、行の数を末尾で合わせ、中身だけを書き換える。
-// 行の数が変わっても既存の行を作り直さないため、打っている途中のセルの入力欄とフォーカスを残せる。構造(カラム)が変わるときだけ、全部の行を作り直す。
+// 行の数が変わっても既存の行を作り直さないため、打っている途中のセルの入力欄とフォーカスを残せる。カラムのセルの種類が変わるときは、種類が変わった列のセルだけを作り直す。
 export class 表の本体 extends TBodyC {
     private readonly 行List: 表の行[] = []
     private 種類List: readonly セルの種類[] = []
@@ -19,9 +19,10 @@ export class 表の本体 extends TBodyC {
         super()
     }
 
-    作り直す(種類List: readonly セルの種類[]): void {
-        while (this.行List.length > 0) this.行List.pop()?.delete()
-        this.種類List = 種類List
+    種類を合わせる(新しい種類List: readonly セルの種類[]): void {
+        const 前の種類List = this.種類List
+        this.種類List = 新しい種類List
+        this.行List.forEach((行) => 行.種類を合わせる(前の種類List, 新しい種類List))
     }
 
     映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ, 文書: 仕様データの素データ): void {
