@@ -58,16 +58,16 @@ impl 物語帳 {
     }
 
     // 章の並びの書き換えを、物語帳の書き換えにする。書き換えで並びへ入る章の台詞の話者が、登場人物の並びに在ることを確かめる。
-    pub(crate) fn check章Listの書き換え(&self, 書き換え: 章Listの書き換え) -> Result<物語帳の書き換え, 物語帳のコマンドの確認Error> {
+    pub(crate) fn check章listの書き換え(&self, 書き換え: 章Listの書き換え) -> Result<物語帳の書き換え, 物語帳のコマンドの確認Error> {
         let 入る章のブロック = 書き換え.入る章().into_iter().flat_map(|章| 章.本文().ブロックlist());
         for 話者 in 入る章のブロック.filter_map(|ブロック| ブロック.中身().話者()) {
             self.登場人物.try_find登場人物(話者)?;
         }
-        Ok(物語帳の書き換え::from章List(書き換え))
+        Ok(物語帳の書き換え::from章list(書き換え))
     }
 
     // 登場人物の並びの置き換えを、物語帳の書き換えにする。置き換えた後の並びに無い話者を持つ台詞があるなら断る。
-    pub(crate) fn check登場人物Listの置き換え(&self, 新しい並び: 登場人物List) -> Result<物語帳の書き換え, 物語帳のコマンドの確認Error> {
+    pub(crate) fn check登場人物listの置き換え(&self, 新しい並び: 登場人物List) -> Result<物語帳の書き換え, 物語帳のコマンドの確認Error> {
         let mut 全部のブロック = self.章.章list().iter().flat_map(|章| 章.本文().ブロックlist());
         let 話者を失う台詞 = 全部のブロック.find_map(|ブロック| ブロック.中身().話者().filter(|話者| 新しい並び.find登場人物(話者).is_none()).map(|話者| (ブロック, 話者)));
         if let Some((台詞, 話者)) = 話者を失う台詞 {
@@ -77,7 +77,7 @@ impl 物語帳 {
                 ブロック: 台詞.識別子().clone(),
             });
         }
-        Ok(物語帳の書き換え::from登場人物List(新しい並び))
+        Ok(物語帳の書き換え::from登場人物list(新しい並び))
     }
 }
 
