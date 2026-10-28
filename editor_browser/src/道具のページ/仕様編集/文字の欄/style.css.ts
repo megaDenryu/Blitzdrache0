@@ -45,3 +45,7 @@ globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute
     backgroundColor: 見た目.色.危険の面,
     color: 見た目.色.危険の文字,
 })
+
+export const 相手の今の値のクラス = style({ flexBasis: '100%', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+
+globalStyle(`${相手の今の値のクラス}[hidden]`, { display: 'none' })
