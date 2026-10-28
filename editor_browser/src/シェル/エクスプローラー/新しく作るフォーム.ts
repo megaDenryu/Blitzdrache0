@@ -1,15 +1,12 @@
 import { div, LV2HtmlComponentBase, textInput, 配線ポート, type DivC, type I配線可能, type TextInputC } from 'sengen-ui'
-import type { 拡張子の表記, 置き場からの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
+import type { 置き場からの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
 import { 入力欄のクラス, 押せるボタン } from '../道具のページの契約/index.ts'
 import { 道具の選択, type 新しく作れる道具 } from './道具の選択.ts'
 import { フォームのクラス, 小見出しのクラス } from './style.css.ts'
+import { 保存先の表記 } from './保存先の表記.ts'
 
 export interface I新しく作るフォーム配線 {
     on作る(道具: 道具の種類の名前, 保存先: 置き場からの相対パスの表記): void
-}
-
-function 保存先の表記(名前: string, 拡張子: 拡張子の表記): 置き場からの相対パスの表記 {
-    return 名前.endsWith(`.${拡張子}`) ? 名前 : `${名前}.${拡張子}`
 }
 
 // 新しく作るフォームとは、道具を選び、名前を打って、新しい編集ファイルを作る入力のことである。名前の打ちかけは、画面の幅の区分が変わっても残る(同じ部品を差し替えず移すため)。

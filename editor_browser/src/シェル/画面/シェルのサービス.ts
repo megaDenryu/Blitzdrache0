@@ -2,6 +2,7 @@ import type { 編集ファイルの窓口 } from '../道具のページの契約
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
 import type { 文書タブ } from '../モデル/文書タブ.ts'
 import type { 文書タブを開く係 } from '../サービス/文書タブを開く係.ts'
+import type { 文書タブを閉じる係 } from '../サービス/文書タブを閉じる係.ts'
 import type { 編集の操作係 } from '../サービス/編集の操作係.ts'
 import type { 保存先の一覧の取得係 } from '../サービス/保存先の一覧の取得係.ts'
 
@@ -9,6 +10,7 @@ import type { 保存先の一覧の取得係 } from '../サービス/保存先�
 export interface シェルのサービス {
     readonly モデル: シェルのモデル
     readonly 開く係: 文書タブを開く係
+    readonly 閉じる係: 文書タブを閉じる係
     readonly 操作係: 編集の操作係
     readonly 一覧係: 保存先の一覧の取得係
     readonly 窓口を作る: (タブ: 文書タブ) => 編集ファイルの窓口
