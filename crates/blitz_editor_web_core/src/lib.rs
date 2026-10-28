@@ -98,6 +98,8 @@ mod 起動の印def;
 mod 道具と保存先の指定def;
 #[path = "道具の種類の名前def.rs"]
 mod 道具の種類の名前def;
+#[path = "道具の種類の名前の生成errordef.rs"]
+mod 道具の種類の名前の生成errordef;
 #[path = "道具の編集ファイルdef.rs"]
 mod 道具の編集ファイルdef;
 #[path = "道具の通信の変換def.rs"]
@@ -138,6 +140,7 @@ pub use 要求を受けた結果def::要求を受けた結果;
 pub use 起動の印def::起動の印;
 pub use 道具と保存先の指定def::道具と保存先の指定;
 pub use 道具の種類の名前def::道具の種類の名前;
+pub use 道具の種類の名前の生成errordef::道具の種類の名前の生成Error;
 pub use 道具の通信の変換def::道具の通信の変換;
 pub use 道具の通信の変換の登録簿def::{道具の登録Error, 道具の通信の変換の登録簿, 道具の通信の変換の登録簿のビルダー};
 pub use 開いている編集ファイルの識別子の番号def::開いている編集ファイルの識別子の番号;

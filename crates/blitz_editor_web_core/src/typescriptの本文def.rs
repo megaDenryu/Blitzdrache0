@@ -49,10 +49,6 @@ impl TypeScriptの本文 {
         変換::コマンドの素データ: TS,
     {
         let 名前 = 変換.道具の種類の名前().to_string();
-        assert!(
-            識別子に使える名前か(&名前),
-            "道具の種類の名前 {名前} が TypeScript の識別子の頭に使えない。道具の種類の名前は字と数字と下線だけで、数字で始まらないという不変条件に違反した"
-        );
         let 表示用の素データ = <変換::表示用の素データ as TS>::name(&self.設定);
         let コマンドの素データ = <変換::コマンドの素データ as TS>::name(&self.設定);
         self.行を足す(&format!("export const {名前}の道具の種類の名前 = \"{名前}\" as const;"));
@@ -76,9 +72,4 @@ impl Default for TypeScriptの本文 {
     fn default() -> Self {
         Self::new()
     }
-}
-
-// 道具の種類の名前を、定数と型の別名の名前の頭として、引用符も逃がしも無しにそのまま書けるか。
-fn 識別子に使える名前か(名前: &str) -> bool {
-    名前.chars().next().is_some_and(|最初の字| !最初の字.is_numeric()) && 名前.chars().all(|字| 字.is_alphanumeric() || 字 == '_')
 }

@@ -44,3 +44,10 @@ pub use 仕様バリアントdef::仕様バリアント;
 pub use 値オブジェクトの基底型def::値オブジェクトの基底型Kind;
 pub use 値オブジェクト定義def::値オブジェクト定義;
 pub use 置き換える前の仕様データdef::置き換える前の仕様データ;
+
+#[path = "仕様カラムの欄parameterdef.rs"]
+mod 仕様カラムの欄parameterdef;
+#[path = "仕様シートの欄parameterdef.rs"]
+mod 仕様シートの欄parameterdef;
+pub use 仕様カラムの欄parameterdef::仕様カラムの欄Parameter;
+pub use 仕様シートの欄parameterdef::仕様シートの欄Parameter;

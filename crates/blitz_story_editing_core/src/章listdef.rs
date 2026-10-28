@@ -5,8 +5,8 @@
 //! 台詞の話者が登場人物の並びに在ることは、この型では確かめず、物語帳が確かめる。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md` の「編集ファイルの型と値の型」。
 
-#[path = "章listdef/入る章の重なりの確かめdef.rs"]
-mod 入る章の重なりの確かめdef;
+#[path = "章listdef/入る章の重なりの確認.rs"]
+mod 入る章の重なりの確認;
 #[path = "章listdef/章listの書き換えdef.rs"]
 mod 章listの書き換えdef;
 #[path = "章listdef/章の位置def.rs"]
@@ -16,12 +16,12 @@ mod 章の所在def;
 
 use std::collections::HashSet;
 
-use 入る章の重なりの確かめdef::入る章の重なりの確かめ;
+use 入る章の重なりの確認::check入る章の重なり;
 pub(crate) use 章listの書き換えdef::章Listの書き換え;
 use 章の位置def::章の位置;
 use 章の所在def::章の所在;
 
-use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子, 本文, 物語帳のコマンドの確認Error, 物語帳の検証Error, 章, 章識別子, 表題};
+use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子, 物語帳のコマンドの確認Error, 物語帳の検証Error, 章, 章識別子, 表題};
 
 /// 章Listとは、物語帳の章を読む順に並べたもののことである。章の識別子は重ならず、ブロックの識別子は全部の章を通して重ならない。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -78,16 +78,16 @@ impl 章List {
         self.try_置き換える(&所在, 所在.章().with意図メモ(新しい意図メモ.clone()))
     }
 
-    // 名指した章を探し、その章の本文を、替えるが返す本文へ置き換える書き換え。替えるは、章を探した後に1回だけ呼ぶ。
-    pub(crate) fn try_章の本文を替える(&self, 対象の章: &章識別子, 替える: impl FnOnce(&章) -> Result<本文, 物語帳のコマンドの確認Error>) -> Result<章Listの書き換え, 物語帳のコマンドの確認Error> {
-        self.try_本文を置き換える(self.try_find章の所在(対象の章)?, 替える)
+    pub(crate) fn try_find章(&self, 対象: &章識別子) -> Result<&章, 物語帳のコマンドの確認Error> {
+        Ok(self.try_find章の所在(対象)?.章())
     }
 
-    // 名指したブロックを持つ章を探し、その章の本文を、替えるが返す本文へ置き換える書き換え。替えるは、章を探した後に1回だけ呼ぶ。
-    pub(crate) fn try_ブロックを持つ章の本文を替える(
-        &self, ブロック: &ブロック識別子, 替える: impl FnOnce(&章) -> Result<本文, 物語帳のコマンドの確認Error>
-    ) -> Result<章Listの書き換え, 物語帳のコマンドの確認Error> {
-        self.try_本文を置き換える(self.try_findブロックを持つ章の所在(ブロック)?, 替える)
+    pub(crate) fn try_findブロックを持つ章(&self, 対象: &ブロック識別子) -> Result<&章, 物語帳のコマンドの確認Error> {
+        Ok(self.try_findブロックを持つ章の所在(対象)?.章())
+    }
+
+    pub(crate) fn try_章を置き換える(&self, 対象: &章識別子, 新しい章: 章) -> Result<章Listの書き換え, 物語帳のコマンドの確認Error> {
+        self.try_置き換える(&self.try_find章の所在(対象)?, 新しい章)
     }
 
     // 並びへ書き換えを当て、書き換えの前へ戻す逆の書き換えを返す。
@@ -111,11 +111,6 @@ impl 章List {
         Some(章の所在::new(章の位置::new(添字), 章))
     }
 
-    fn try_本文を置き換える(&self, 所在: 章の所在<'_>, 替える: impl FnOnce(&章) -> Result<本文, 物語帳のコマンドの確認Error>) -> Result<章Listの書き換え, 物語帳のコマンドの確認Error> {
-        let 新しい章 = 所在.章().with本文(替える(所在.章())?);
-        self.try_置き換える(&所在, 新しい章)
-    }
-
     fn try_置き換える(&self, 所在: &章の所在<'_>, 新しい章: 章) -> Result<章Listの書き換え, 物語帳のコマンドの確認Error> {
         self.確かめる(Some(所在.位置()), Some(所在.章()), &新しい章)?;
         Ok(章Listの書き換え::from置き換え(所在.位置(), 新しい章))
@@ -124,6 +119,6 @@ impl 章List {
     // 入る章を、置き換える章(挿すときは無い)を除いた残る章と照らす。
     fn 確かめる(&self, 置き換える位置: Option<章の位置>, 元の章: Option<&章>, 入る章: &章) -> Result<(), 物語帳のコマンドの確認Error> {
         let 残る章 = self.章list.iter().enumerate().filter(|(添字, _)| Some(章の位置::new(*添字)) != 置き換える位置).map(|(_, 章)| 章);
-        入る章の重なりの確かめ::new(残る章.collect(), 元の章).try_確かめる(入る章)
+        check入る章の重なり(残る章, 元の章, 入る章)
     }
 }

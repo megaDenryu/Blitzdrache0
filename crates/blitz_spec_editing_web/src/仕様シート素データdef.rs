@@ -1,6 +1,6 @@
 //! 仕様シート素データ: 1つの判別共用体に対応する仕様の1枚の通信の形。道具のコアの `仕様シート` と、型付きで相互に写す。
 
-use blitz_spec_editing_core::仕様シート;
+use blitz_spec_editing_core::{仕様シート, 仕様シートの欄Parameter};
 use serde::{Deserialize, Serialize};
 
 use crate::仕様バリアント素データdef::仕様バリアント素データ;
@@ -46,12 +46,10 @@ impl 仕様シート素データ {
             値オブジェクトlist,
             バリアントlist,
         } = self;
-        仕様シート::default()
-            .with識別子(識別子)
-            .withシート名(シート名)
-            .with共用体名(共用体名)
-            .with説明(説明)
-            .with値オブジェクトlist(値オブジェクトlist.into_iter().map(値オブジェクト素データ::into値オブジェクト定義).collect())
-            .withバリアントlist(バリアントlist.into_iter().map(仕様バリアント素データ::into仕様バリアント).collect())
+        仕様シート::from全ての欄(仕様シートの欄Parameter::全て {
+            識別子, シート名, 共用体名, 説明,
+            値オブジェクトlist: 値オブジェクトlist.into_iter().map(値オブジェクト素データ::into値オブジェクト定義).collect(),
+            バリアントlist: バリアントlist.into_iter().map(仕様バリアント素データ::into仕様バリアント).collect(),
+        })
     }
 }
