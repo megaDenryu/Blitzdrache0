@@ -53,7 +53,7 @@ impl Webの画面の置き場 {
     async fn 最初のページの応答(&self, 要求: Request) -> Response {
         let mut 応答 = match 配ってよいファイル::try_from置き場の中のファイル(self.パス.このディレクトリ(), self.パス.最初のページ()).await {
             Some(ファイル) => ファイル.into応答(要求).await,
-            None => 案内のページ::案内のページの応答(),
+            None => 案内のページ::案内のページの応答(self.パス.このディレクトリ()),
         };
         応答.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
         応答

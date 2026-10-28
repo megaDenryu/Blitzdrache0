@@ -5,7 +5,7 @@
 
 use super::定数の組;
 
-pub(super) const 定数一覧: [定数の組; 12] = [
+pub(super) const 定数一覧: [定数の組; 11] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/起動の指定def.rs",
         正本の前置き: "const 画面の自動テストの語: &str = ",
@@ -71,11 +71,5 @@ pub(super) const 定数一覧: [定数の組; 12] = [
         正本の前置き: "const WEBの画面の置き場の名前: &str = ",
         写しパス: "xtask/src/webの画面の写し.rs",
         写しの前置き: "pub(crate) const WEBの画面の置き場の名前: &str = ",
-    },
-    定数の組 {
-        正本パス: "crates/blitz_editor/src/イベントループの受け手def/実行ファイルの置き場のパスの宣言.rs",
-        正本の前置き: "const WEBの画面の置き場の名前: &str = ",
-        写しパス: "crates/blitz_editor_gateway/src/webの画面の置き場def/案内のページ.rs",
-        写しの前置き: "const 案内に書く置き場の名前: &str = ",
     },
 ];
