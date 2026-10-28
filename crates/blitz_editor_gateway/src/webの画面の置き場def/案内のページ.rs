@@ -8,11 +8,11 @@ use blitz_file::絶対ディレクトリパス;
 
 /// 案内のページの応答。置き場は、案内の文に書く置き場のフォルダの名前を読むために受け取る。
 pub(super) fn 案内のページの応答(置き場: &絶対ディレクトリパス) -> Response {
-    Html(案内のページのHTML.replace(置き場の名前の差し込み先, &HTMLの文字を逃がす(&置き場.名前の表記()))).into_response()
+    Html(案内のページのHTML.replace(置き場の名前の差し込み先, &htmlの文字を逃がす(&置き場.名前の表記()))).into_response()
 }
 
 // 置き場の名前を HTML の本文へ差し込む前に、`&`・`<`・`>`・`"` を文字参照へ直す。`&` を最初に直さないと、後の置き換えが作った `&` をもう一度直してしまう。
-fn HTMLの文字を逃がす(文字列: &str) -> String {
+fn htmlの文字を逃がす(文字列: &str) -> String {
     文字列.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
