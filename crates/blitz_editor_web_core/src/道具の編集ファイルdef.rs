@@ -3,7 +3,6 @@
 
 use std::sync::Arc;
 
-use blitz_design::MEntity;
 use blitz_editor_core::{保存できるファイル, 編集できるファイル, 開いている編集ファイル};
 
 use crate::型を消した編集ファイルdef::型を消した編集ファイル;
@@ -90,6 +89,14 @@ impl<変換: 道具の通信の変換> 型を消した編集ファイル for 道
 
     fn try_保存する(&mut self) -> Result<(), 要求の処理Error> {
         self.開いている編集ファイル.try_保存する().map_err(要求の処理Error::保存できない)
+    }
+
+    fn try_名前を付けて保存する(&mut self, 保存先: 置き場の下の保存先) -> Result<Option<自動保存の失敗>, 要求の処理Error> {
+        self.開いている編集ファイル.try_名前を付けて保存する(保存先.保存先().clone()).map_err(要求の処理Error::保存できない)?;
+        let 失敗 = self.自動保存.保存先を替える(&保存先);
+        self.保存先 = 保存先;
+        self.自動保存の通知 = 自動保存の失敗の通知状態::通知できる;
+        Ok(失敗)
     }
 
     fn 自動保存を合わせる(&mut self) -> Option<自動保存の失敗> {

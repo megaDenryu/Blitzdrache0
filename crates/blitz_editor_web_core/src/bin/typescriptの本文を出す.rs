@@ -30,6 +30,11 @@ fn main() {
         .with型の宣言::<編集ファイルの取得の返事>()
         .with型の宣言::<取り消しとやり直しの返事>()
         .with型の宣言::<編集ファイルの変更の通知>()
+        .with型の宣言::<blitz_editor_web_core::未保存の変更の扱い>()
+        .with型の宣言::<blitz_editor_web_core::閉じる要求>()
+        .with型の宣言::<blitz_editor_web_core::名前を付けて保存する要求>()
+        .with型の宣言::<blitz_editor_web_core::編集ファイルを閉じた通知>()
+        .with型の宣言::<blitz_editor_web_core::編集ファイルの保存先の通知>()
         .with型の宣言::<変更の通知>()
         .print();
 }

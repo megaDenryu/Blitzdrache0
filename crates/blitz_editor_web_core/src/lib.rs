@@ -13,6 +13,26 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "名前を付けて保存する要求def.rs"]
+mod 名前を付けて保存する要求def;
+#[path = "未保存の変更の扱いdef.rs"]
+mod 未保存の変更の扱いdef;
+#[path = "編集ファイルの並びdef.rs"]
+mod 編集ファイルの並びdef;
+#[path = "編集ファイルの保存先の通知def.rs"]
+mod 編集ファイルの保存先の通知def;
+#[path = "編集ファイルの開閉.rs"]
+mod 編集ファイルの開閉;
+#[path = "編集ファイルを閉じた通知def.rs"]
+mod 編集ファイルを閉じた通知def;
+#[path = "閉じる要求def.rs"]
+mod 閉じる要求def;
+pub use 名前を付けて保存する要求def::名前を付けて保存する要求;
+pub use 未保存の変更の扱いdef::未保存の変更の扱い;
+pub use 編集ファイルの保存先の通知def::編集ファイルの保存先の通知;
+pub use 編集ファイルを閉じた通知def::編集ファイルを閉じた通知;
+pub use 閉じる要求def::閉じる要求;
+
 #[path = "保存先と自動保存の更新順def.rs"]
 mod 保存先と自動保存の更新順def;
 #[path = "自動保存の失敗の通知状態def.rs"]
@@ -144,7 +164,10 @@ pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;
 pub use 自動保存の復旧def::自動保存の復旧;
-pub use 要求の処理errordef::{要求の処理Error, 要求の処理ErrorKind};
+pub use 要求の処理errordef::要求の処理Error;
+#[path = "要求の処理errorkinddef.rs"]
+mod 要求の処理errorkinddef;
+pub use 要求の処理errorkinddef::要求の処理ErrorKind;
 pub use 要求の受け手def::要求の受け手;
 pub use 要求を受けた結果def::要求を受けた結果;
 pub use 起動の印def::起動の印;

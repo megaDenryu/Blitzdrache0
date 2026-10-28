@@ -18,7 +18,7 @@ use crate::{
 /// Web の道具の開いている編集ファイルの集まりとは、種類の違う道具の開いている編集ファイルを、道具の通信の変換の trait を通して型を消して並べ、識別子で引ける入れ物のことである。識別子の発行元を持つ編集ファイルを開く係を1つ持つ。
 pub struct Webの道具の開いている編集ファイルの集まり {
     係: 編集ファイルを開く係,
-    編集ファイルlist: Vec<Box<dyn 型を消した編集ファイル>>, // 開いた順
+    編集ファイルlist: crate::編集ファイルの並びdef::編集ファイルの並び,
 }
 
 impl Webの道具の開いている編集ファイルの集まり {
@@ -30,7 +30,7 @@ impl Webの道具の開いている編集ファイルの集まり {
     pub fn new(履歴の上限: 履歴の上限の件数) -> Self {
         Self {
             係: 編集ファイルを開く係::new(履歴の上限),
-            編集ファイルlist: Vec::new(),
+            編集ファイルlist: crate::編集ファイルの並びdef::編集ファイルの並び::default(),
         }
     }
 
@@ -44,11 +44,11 @@ impl Webの道具の開いている編集ファイルの集まり {
     }
 
     pub(crate) fn 開いている数(&self) -> usize {
-        self.編集ファイルlist.len()
+        self.編集ファイルlist.開いている数()
     }
 
     pub(crate) fn iter編集ファイル(&self) -> impl Iterator<Item = &(dyn 型を消した編集ファイル + 'static)> {
-        self.編集ファイルlist.iter().map(|ファイル| ファイル.as_ref())
+        self.編集ファイルlist.iter編集ファイル()
     }
 
     pub(crate) fn find編集ファイル(&self, 識別子: 開いている編集ファイルの識別子の番号) -> Option<&(dyn 型を消した編集ファイル + 'static)> {
@@ -67,27 +67,22 @@ impl Webの道具の開いている編集ファイルの集まり {
 
     // 保存していない編集ファイルを全部保存する。1つの保存が失敗しても、残りは保存する。結果は開いた順に並べる。
     pub(crate) fn 未保存を全部保存する(&mut self, 起動の印: &起動の印) -> Vec<未保存の編集ファイルの保存の結果> {
-        self.編集ファイルlist.iter_mut().filter(|ファイル| !ファイル.保存済みか()).map(|ファイル| ファイル.保存して結果を返す(起動の印)).collect()
+        self.編集ファイルlist.iter編集ファイルmut().filter(|ファイル| !ファイル.保存済みか()).map(|ファイル| ファイル.保存して結果を返す(起動の印)).collect()
     }
 
     // 基準の起動の印・識別子・版が今のものと同じなら、その編集ファイルを書き換えのために貸す。違えば何も変えずに落ちた理由を返す。
     pub(crate) fn try_find照合した編集ファイルmut(&mut self, 基準: &基準, 起動の印: &起動の印) -> Result<&mut (dyn 型を消した編集ファイル + 'static), 要求の処理Error> {
-        if 基準.起動の印() != 起動の印 {
-            return Err(要求の処理Error::起動の印が違う);
-        }
-        let ファイル = self
-            .編集ファイルlist
-            .iter_mut()
-            .find(|ファイル| ファイル.識別子() == 基準.識別子())
-            .ok_or(要求の処理Error::編集ファイルが無い { 識別子: 基準.識別子() })?;
-        if ファイル.版() != 基準.版() {
-            return Err(要求の処理Error::版が違う { 今の版: ファイル.版() });
-        }
-        Ok(ファイル.as_mut())
+        self.編集ファイルlist.try_find照合mut(基準, 起動の印)
     }
 
     // 新しい編集ファイルを作って足す。同じ実体の保存先を既に開いているときと、保存先にファイルがあるときは、作らずに断る。
     pub(crate) fn try_新しい編集ファイルを作って足す(&mut self, 道具: &dyn 型を消した道具, 保存先: 置き場の下の保存先) -> Result<&(dyn 型を消した編集ファイル + 'static), 要求の処理Error> {
+        self.try_新しい保存先を確かめる(&保存先)?;
+        let 作った = 道具.新しい編集ファイルを作る(保存先, &mut self.係);
+        Ok(self.足す(作った))
+    }
+
+    pub(crate) fn try_新しい保存先を確かめる(&self, 保存先: &置き場の下の保存先) -> Result<(), 要求の処理Error> {
         if self.find保存先の編集ファイル(保存先.実体()).is_some() {
             return Err(要求の処理Error::保存先を既に開いている {
                 保存先: 保存先.相対パス().to表記()
@@ -98,8 +93,11 @@ impl Webの道具の開いている編集ファイルの集まり {
                 保存先: 保存先.相対パス().to表記()
             });
         }
-        let 作った = 道具.新しい編集ファイルを作る(保存先, &mut self.係);
-        Ok(self.足す(作った))
+        Ok(())
+    }
+
+    pub(crate) fn try_閉じる(&mut self, 要求: &crate::閉じる要求, 起動の印: &起動の印) -> Result<Option<自動保存の失敗>, 要求の処理Error> {
+        self.編集ファイルlist.try_閉じる(要求, 起動の印)
     }
 
     pub(crate) fn try_編集ファイルを開いて足す(&mut self, 道具: &dyn 型を消した道具, 保存先: 置き場の下の保存先) -> Result<&(dyn 型を消した編集ファイル + 'static), 要求の処理Error> {
@@ -121,12 +119,10 @@ impl Webの道具の開いている編集ファイルの集まり {
 
     // この起動が持つ自動保存のファイルを全部消す。消せなかったものを並べて返す。
     pub(crate) fn 自動保存を全部捨てる(&mut self) -> Vec<自動保存の失敗> {
-        self.編集ファイルlist.iter_mut().filter_map(|ファイル| ファイル.自動保存を捨てる()).collect()
+        self.編集ファイルlist.iter編集ファイルmut().filter_map(|ファイル| ファイル.自動保存を捨てる()).collect()
     }
 
     fn 足す(&mut self, ファイル: Box<dyn 型を消した編集ファイル>) -> &(dyn 型を消した編集ファイル + 'static) {
-        let 位置 = self.編集ファイルlist.len();
-        self.編集ファイルlist.push(ファイル);
-        self.編集ファイルlist[位置].as_ref()
+        self.編集ファイルlist.足す(ファイル)
     }
 }

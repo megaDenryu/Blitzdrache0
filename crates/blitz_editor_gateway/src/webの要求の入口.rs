@@ -66,3 +66,15 @@ pub(crate) async fn 保存する(State(状態): State<ゲートウェイの状�
     let 基準 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
     状態.try_届けて返事を待つ(Webの要求::保存する(基準)).await.map(Json)
 }
+
+/// POST `/api/閉じる`。本文は閉じる要求である。
+pub(crate) async fn 閉じる(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 要求 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::閉じる(要求)).await.map(Json)
+}
+
+/// POST `/api/名前を付けて保存する`。本文は名前を付けて保存する要求である。
+pub(crate) async fn 名前を付けて保存する(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の答え {
+    let 要求 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::名前を付けて保存する(要求)).await.map(Json)
+}
