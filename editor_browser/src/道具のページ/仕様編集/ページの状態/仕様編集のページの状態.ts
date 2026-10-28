@@ -2,6 +2,7 @@ import type { 仕様データの素データ, 仕様シート素データ } from
 import { type 下書き, 下書き帳 } from './下書き帳.ts'
 import type { 文字の欄の宛先 } from './文字の欄の宛先.ts'
 import { 文書の送り手 } from './文書の送り手.ts'
+import { シートの選び直し } from './シートの選び直し.ts'
 import { 映しの状況, type 仕様編集の窓口 } from './映しの状況.ts'
 import type { 文書の操作 } from './送る操作.ts'
 import { 見せ方の状態 } from './見せ方の状態.ts'
@@ -16,6 +17,7 @@ export class 仕様編集のページの状態 {
     readonly 見せ方: 見せ方の状態 = new 見せ方の状態(() => this.購読者へ知らせる())
     private readonly 下書き帳 = new 下書き帳()
     private readonly 映し = new 映しの状況()
+    private readonly 選び直し = new シートの選び直し()
     private readonly 送り手 = new 文書の送り手(this.映し, this.下書き帳, () => this.購読者へ知らせる())
     private readonly 購読者 = new Set<() => void>()
 
@@ -23,10 +25,9 @@ export class 仕様編集のページの状態 {
         return this.映し.映した文書()
     }
 
-    // 識別子に当たるシートが無ければ先頭のシートを返す。シートが0枚なら undefined を返す。
+    // 識別子に当たるシートが無ければ、シートの選び直しが決めたシートを返す。シートが0枚なら undefined を返す。
     選んでいるシート(): 仕様シート素データ | undefined {
-        const シートList = this.映した文書() ?? []
-        return シートList.find((シート) => シート.id === this.見せ方.選んでいるシートの識別子()) ?? シートList[0]
+        return this.選び直し.見せるシート(this.映した文書() ?? [], this.見せ方.選んでいるシートの識別子())
     }
 
     送信中か(): boolean {
@@ -97,7 +98,20 @@ export class 仕様編集のページの状態 {
         if (今の行 !== undefined && this.下書き帳.付け替える(宛先.鍵, 今の行)) this.購読者へ知らせる()
     }
 
+    // 購読者へ知らせる前に、選んでいるシートの識別子を整える。購読者が映し直すとき、識別子と見せるシートが食い違っていないようにするためである。
+    // 送信中は書き直さない。送信が終わると、送り手が知らせを出すので、そのときに書き直す。
     private 購読者へ知らせる(): void {
+        this.選び直す()
         this.購読者.forEach((受け手) => 受け手())
+    }
+
+    private 選び直す(): void {
+        const 文書 = this.映した文書()
+        if (文書 === undefined) return
+        const 識別子 = this.見せ方.選んでいるシートの識別子()
+        this.選び直し.位置を覚える(文書, 識別子)
+        if (this.送信中か()) return
+        const 先 = this.選び直し.書き直す先(文書, 識別子)
+        if (先 !== undefined) this.見せ方.シートを選び直す(先)
     }
 }
