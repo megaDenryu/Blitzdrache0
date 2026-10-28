@@ -28,6 +28,8 @@ mod 物語編集の筋書きの見本def;
 mod 確認の失敗def;
 #[path = "エディターのweb確認/起こしたエディターdef.rs"]
 mod 起こしたエディターdef;
+#[path = "エディターのweb確認/起こし方def.rs"]
+mod 起こし方def;
 
 use std::process::ExitCode;
 
@@ -36,7 +38,8 @@ use crate::リポジトリのパス::リポジトリの中の木を組み立て�
 use エディターの組み立て::try_エディターを組む;
 use 手書きのhttpの利用者def::手書きのhttpの利用者;
 use 確認の失敗def::確認の失敗;
-use 起こしたエディターdef::{起こしたエディター, 起こし方};
+use 起こしたエディターdef::起こしたエディター;
+use 起こし方def::起こし方;
 
 pub(crate) fn エディターのwebを確認する(引数一覧: &[String]) -> ExitCode {
     if let Some(知らない引数) = 引数一覧.first() {

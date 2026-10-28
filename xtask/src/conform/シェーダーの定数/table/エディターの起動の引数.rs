@@ -57,7 +57,7 @@ pub(super) const 定数一覧: [定数の組; 11] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/画面なしの起動def.rs",
         正本の前置き: "const 自動保存の語: &str = ",
-        写しパス: "xtask/src/エディターのweb確認/起こしたエディターdef.rs",
+        写しパス: "xtask/src/エディターのweb確認/起こし方def.rs",
         写しの前置き: "const 自動保存の引数: &str = ",
     },
     定数の組 {
