@@ -68,8 +68,8 @@ fn 取り込む先(宣言した側: &Path, 名前: &str, パスの指定: Option
     let 置き場 = 宣言した側.parent().unwrap_or(Path::new(""));
     match (パスの指定, 宣言した側.file_name().and_then(|ファイル名| ファイル名.to_str())) {
         (Some(指定), _) => 字句で正規化する(&置き場.join(指定)),
-        (None, Some("lib.rs" | "main.rs" | "mod.rs")) => 置き場.join(format!("{名前}.rs")),
-        (None, _) => 置き場.join(宣言した側.file_stem().unwrap_or_default()).join(format!("{名前}.rs")),
+        (None, Some("lib.rs" | "main.rs" | "mod.rs")) => 置き場.join(名前).with_extension("rs"),
+        (None, _) => 置き場.join(宣言した側.file_stem().unwrap_or_default()).join(名前).with_extension("rs"),
     }
 }
 
