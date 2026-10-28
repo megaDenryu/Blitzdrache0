@@ -11,9 +11,9 @@ use super::手書きのhttpの利用者def::手書きのhttpの利用者;
 use super::確認の失敗def::確認の失敗;
 
 /// 仕様編集の道具の種類の名前。仕様編集の道具(`crates/blitz_spec_editing_web/src/仕様編集の道具def.rs` の `仕様編集の道具の種類の語`)と同じ名前である。
-const 仕様編集の道具の種類の語: &str = "仕様編集";
+pub(super) const 仕様編集の道具の種類の語: &str = "仕様編集";
 /// 仕様編集の編集ファイルの拡張子(点を除く)。仕様データ(`crates/blitz_spec_editing_core/src/保存の形def.rs` の `仕様データの点を除いた拡張子`)と同じ拡張子である。
-const 仕様編集の拡張子の語: &str = "blitzspec";
+pub(super) const 仕様編集の拡張子の語: &str = "blitzspec";
 
 /// 筋書きを最後まで通す。置き場は、エディターへプロジェクト置き場として渡したディレクトリである。
 pub(super) fn try_通す(利用者: &手書きのhttpの利用者, 置き場: &絶対ディレクトリパス) -> Result<(), 確認の失敗> {
@@ -69,7 +69,7 @@ pub(super) fn try_通す(利用者: &手書きのhttpの利用者, 置き場: &�
 }
 
 // 保存したファイルが、置き換えた仕様データを移植元と同じ整形(配列の始まりが改行つき・欄が文字順・末尾に改行なし)で持つことを確かめる。
-fn 保存したファイルを確かめる(中身: &str) -> Result<(), 確認の失敗> {
+pub(super) fn 保存したファイルを確かめる(中身: &str) -> Result<(), 確認の失敗> {
     let 満たすこと = [
         (中身.starts_with("[\n  {\n"), "配列で始まり整形されている"),
         (中身.contains(r#""unionName": "Hero""#), "置き換えた共用体名を持つ"),
