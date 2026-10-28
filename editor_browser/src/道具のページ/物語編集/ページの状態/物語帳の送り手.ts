@@ -57,6 +57,9 @@ export class 物語帳の送り手 {
             case '食い違った':
                 this.反映.食い違った(作った.宛先)
                 break
+            case '分割を送れない':
+                this.反映.分割を送れなかった(作った.宛先)
+                break
             case '送らない':
                 this.反映.文が物語帳へ入った(作った.帳と同じ文)
                 break
