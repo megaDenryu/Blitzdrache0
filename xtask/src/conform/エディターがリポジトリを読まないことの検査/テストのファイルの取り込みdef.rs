@@ -8,9 +8,9 @@ use blitz_file::絶対ファイルパス;
 use super::super::error::規約検査Error;
 use super::super::report::検査の報告;
 use super::super::violation::違反;
-use super::super::検査した件数の報告::検査した件数;
 use super::super::テストのファイル::テストの側からだけ取り込まれているべきファイルか;
 use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::super::検査した件数の報告::検査した件数;
 use super::モジュールの宣言def::モジュールの宣言;
 
 const 違反の説明: &str =
