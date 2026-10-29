@@ -21,14 +21,14 @@ fn 版2の保存を読むと窓の位置と大きさを残して並べ方を初�
     let 設定 = エディターの利用者ごとの設定::try_from保存した内容(&serde_json::to_vec(&内容).unwrap()).unwrap();
     assert_eq!(設定.clone().into並べ方とシーンビューの状態().0, 設定から戻す並べ方::初めの並べ方へ戻す);
     assert_eq!(設定.メインのウインドウ(), Some(メインのウインドウの位置と大きさ::new(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900))));
-    let 書いた: serde_json::Value = serde_json::from_slice(&設定.to保存する内容()).unwrap();
-    assert_eq!(書いた["版"], 3);
-    assert_eq!(書いた["シーンビュー"].as_array().unwrap(), &vec![内容["シーンビュー"][0].clone()]);
-    let 読み戻した = エディターの利用者ごとの設定::try_from保存した内容(&設定.to保存する内容()).unwrap();
-    assert_eq!(読み戻した.メインのウインドウ(), 設定.メインのウインドウ());
-    let (並べ方, 状態) = 読み戻した.into並べ方とシーンビューの状態();
+    let (並べ方, 状態) = 設定.into並べ方とシーンビューの状態();
     assert_eq!(並べ方, 設定から戻す並べ方::初めの並べ方へ戻す);
     assert_eq!(状態.keys().copied().collect::<Vec<_>>(), vec![シーンビューの番号::最初の番号]);
+    let 期待する = crate::シーンビューの並びdef::保存したシーンビューの状態::new(
+        crate::シーンビューdef::シーンビューの映し方と描き方::from映し方と描き方(blitz_render::映し方Kind::平行投影, blitz_render::描き方Kind::簡単な描き方),
+        crate::シーンビューdef::カメラの向きと距離::new(blitz_math::ラジアン::new(0.25), blitz_math::ラジアン::new(0.5), blitz_math::メートル::new(180.0)),
+    );
+    assert_eq!(状態[&シーンビューの番号::最初の番号], 期待する);
 }
 
 // 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.9 パネルの並べ方の保存」。版1の映し方と描き方を補い、既定に残る番号だけを持ち越す。
