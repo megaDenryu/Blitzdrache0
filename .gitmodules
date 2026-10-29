@@ -13,3 +13,6 @@
 [submodule "editor_browser/submodules/SengenUI"]
 	path = editor_browser/submodules/SengenUI
 	url = https://github.com/megaDenryu/SengenUI.git
+[submodule ".claude/GlobalAI"]
+	path = .claude/GlobalAI
+	url = https://github.com/megaDenryu/GlobalAI.git

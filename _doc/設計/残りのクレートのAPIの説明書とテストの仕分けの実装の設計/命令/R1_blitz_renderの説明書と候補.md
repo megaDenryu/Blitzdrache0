@@ -42,7 +42,7 @@
 ## 書き方の決まり
 
 - 文書は常体で、普通の日本語で書く。主語を省かない。定義は「〜とは〜のことである」で書く
-- 非推奨語の一覧 `.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(例: 「写し」でなく「コピー」、「試験」でなく「テスト」)
+- 非推奨語の一覧 `.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(例: 「写し」でなく「コピー」、「試験」でなく「テスト」)
 - 英語の略語(LUT・UBO など)を日本語に混ぜない。型の名前はコードのとおりに書く
 - 値の名前を新しく作るときは、それが何の値かを先に一文で言い、その値そのものを名指す名詞にする
 

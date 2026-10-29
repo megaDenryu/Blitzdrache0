@@ -37,8 +37,8 @@ ${TARGETS}
 あなたが読んでよいもの:
 - 対象のファイル
 - 対象の名前が別のファイルで宣言されているときの、その宣言のファイル(何であるかを読むため)
-- 規約: .claude/global-reference/規約/命名.md の「日本語プログラミングの目的」「操作の言葉と役割の言葉」「日本語命名の質」「日本語の名前のよくある失敗の要因」、.claude/global-reference/規約/文章と語.md の「呼称と語の選択」「文章規範」
-- 非推奨語の一覧: .claude/global-reference/deprecated_words.csv と _doc/計画/deprecated_words.csv
+- 規約: .claude/GlobalAI/rules/命名.md の「日本語プログラミングの目的」「操作の言葉と役割の言葉」「日本語命名の質」「日本語の名前のよくある失敗の要因」、.claude/GlobalAI/rules/文章と語.md の「呼称と語の選択」「文章規範」
+- 非推奨語の一覧: .claude/GlobalAI/data/deprecated_words.csv と _doc/計画/deprecated_words.csv
 - 用語集: _doc/計画/ユビキタス言語/ の下(読み方は _doc/計画/ユビキタス言語/README.md。対象の名前に関わる所だけ)
 
 上に無いファイル・git log は見るな。結果を書くファイルのほかは、どのファイルも作るな、書き換えるな。

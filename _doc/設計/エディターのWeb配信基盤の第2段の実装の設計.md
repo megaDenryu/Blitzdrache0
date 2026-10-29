@@ -128,7 +128,7 @@
 - U3: 開発用のコマンドの後に画面なしの起動で `/` が `editor_browser` の `index.html` を返し、ビルド結果が無いと案内を返す。置き場の外のファイルは配られない。`cargo xtask verify`・`editor-smoke`・`editor-web-check` が通る。`cargo xtask installer` の定義がビルド結果を含む(インストーラーを組めるかは Inno Setup のある PC で確かめ、無ければ未検証と申告する)
 - U4: 広い画面と狭い画面で、エクスプローラーから2つの確認用の道具の編集ファイルを新しく作り・開き・編集し・取り消し・やり直し・保存できる配線がある。幅を跨ぐと配置が差し替わり、ページの状態が残る。通知が切れると帯が出て、再接続する。`cargo xtask verify` が通る
 
-実画面での確認(スマホの幅で2つのページが動く)は、ブラウザの自動操作にオーナーの事前の許可が要るため(`.claude/global-reference/規約/テスト方法の選定.md` の「ブラウザE2Eの選定条件」)、将軍を通してオーナーに許可かオーナー自身の試用を求める。
+実画面での確認(スマホの幅で2つのページが動く)は、ブラウザの自動操作にオーナーの事前の許可が要るため(`.claude/GlobalAI/rules/テスト方法の選定.md` の「ブラウザE2Eの選定条件」)、将軍を通してオーナーに許可かオーナー自身の試用を求める。
 
 ## 回帰テスト
 
@@ -155,7 +155,7 @@
 ### U1 の命令(兵士Opus)
 
 - 目的: 第2段のブラウザが使う TypeScript の型を Rust の型から生成し、確認用の道具2つを実行ファイルへ登録する
-- 読むもの: この文書の「持ち主と依存の向き」「生成した型」「確認用の道具のクレート」「保存先の一覧の返事の拡張子」「検証の手順」。`crates/blitz_editor_web_core/src/`(lib.rs と、serde を derive した型のファイル)・`crates/blitz_editor/src/画面なしの起動def.rs` と `画面なしの起動def/確認用の道具def.rs`・ウィンドウのある起動で登録簿を組む所(`crates/blitz_editor/src/イベントループの受け手def/web配信def.rs` から辿る)・`crates/blitz_editor_web_core/src/テストツール/コマンド型のダミーの道具test準備.rs`(数の並びの見本)・`crates/editor_server/src/contract.rs` と `bin/contract_export.rs`(ts-rs の先例)・`xtask/src/契約の書き出し.rs`・`xtask/src/verify/検証の段def.rs` と `検証の指定def.rs`・`xtask/src/conform/依存の白リスト/ledger.rs`・`xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs`(確認用のメモの名前と拡張子の一致の表)・README の「ts-rs」の採用審査の節・規約 `.claude/global-reference/規約/コード/設計.md` と `.claude/global-reference/規約/コード/分割とコメント.md` と `.claude/global-reference/規約/命名.md`
+- 読むもの: この文書の「持ち主と依存の向き」「生成した型」「確認用の道具のクレート」「保存先の一覧の返事の拡張子」「検証の手順」。`crates/blitz_editor_web_core/src/`(lib.rs と、serde を derive した型のファイル)・`crates/blitz_editor/src/画面なしの起動def.rs` と `画面なしの起動def/確認用の道具def.rs`・ウィンドウのある起動で登録簿を組む所(`crates/blitz_editor/src/イベントループの受け手def/web配信def.rs` から辿る)・`crates/blitz_editor_web_core/src/テストツール/コマンド型のダミーの道具test準備.rs`(数の並びの見本)・`crates/editor_server/src/contract.rs` と `bin/contract_export.rs`(ts-rs の先例)・`xtask/src/契約の書き出し.rs`・`xtask/src/verify/検証の段def.rs` と `検証の指定def.rs`・`xtask/src/conform/依存の白リスト/ledger.rs`・`xtask/src/conform/シェーダーの定数/table/エディターの起動の引数.rs`(確認用のメモの名前と拡張子の一致の表)・README の「ts-rs」の採用審査の節・規約 `.claude/GlobalAI/rules/設計.md` と `.claude/GlobalAI/rules/分割とコメント.md` と `.claude/GlobalAI/rules/命名.md`
 - 書くもの:
   1. `blitz_editor_web_core` に機能 `typescript`(ts-rs は optional)。通信に出る型へ `#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]`。番号は `number`、`serde_json::Value` は `unknown`。型の TypeScript の本文を組み立てる関数と、それを標準出力へ出す bin(`required-features = ["typescript"]`)
   2. `道具の保存先List` へ拡張子(点を除いた文)を足す

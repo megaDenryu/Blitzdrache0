@@ -6,7 +6,7 @@
 
 1. Codexはユーザーが指定した全タスク共通の事前確認を先に行う。この環境では `C:/Users/pokr301qup/.claude/CLAUDE.md` が対象である。
 2. Codexは作業ディレクトリの上位と対象領域の `AGENTS.md`・`CLAUDE.md` を確認する。
-3. Codexは [CLAUDE.md](../CLAUDE.md) と [.claude/global-reference/規約/](../.claude/global-reference/規約/) の下の `コード/設計.md`・`コード/分割とコメント.md`・`命名.md`・`文章と語.md` を、設計・命名・型・文章・禁止事項の共通規約として読む。Codexは共通規約を別の写しへ転記しない。
+3. Codexは [CLAUDE.md](../CLAUDE.md) と [.claude/GlobalAI/rules/](../.claude/GlobalAI/rules/) の下の `設計.md`・`分割とコメント.md`・`命名.md`・`文章と語.md` を、設計・命名・型・文章・禁止事項の共通規約として読む。Codexは共通規約を別の写しへ転記しない。
 4. Codexは [README.md](../README.md) の索引から対象の設計正本と [_doc/計画/ユビキタス言語/README.md](../_doc/計画/ユビキタス言語/README.md) の読み方に従って触る領域の語彙を確認し、規約が要求する追加文書を読む。語彙の全部は読まない。
 
 Codexの実行手順については、この文書がClaude専用の工程を置き換える。Codexは `CLAUDE.md`・`.claude/規約/` の下のファイル・その参照先にある、参謀への相談、実装員・検査員・検証員の起動、常駐・並列監査、外部AIへの検索委譲の要求を適用しない。参照をたどった先のスキルにも、この置き換えを適用する。Codex自身が設計・実装・検証・レビューを担い、共通の設計制約と品質条件、必要なユーザーの設計裁定を維持する。システム・開発者・ユーザーの指示が優先し、Codexは衝突した規約と採用理由を報告する。
@@ -31,7 +31,7 @@ Codexの実行手順については、この文書がClaude専用の工程を置
 
 ## 通常の工程
 
-Codexは通常、単独で作業する。GPT-6 Astraは設計から検収まで自分で担当し、Lunaへ作業を渡さない。Codexは [CLAUDE.md](../CLAUDE.md) と共通規約を引き続き読み、コードを書くときは `.claude/規約/コード/共通.md`・`.claude/規約/コード/分割.md`・`.claude/規約/コード/型と誤り.md`・`.claude/規約/コード/依存とパス.md`・`.claude/規約/命名と語彙.md`・非推奨語の2つの一覧(`_doc/計画/deprecated_words.csv` と `.claude/global-reference/deprecated_words.csv`)も読むが、委譲を要求する工程を次のように置き換える。この置き換えは、ホームのCLAUDE.md、リポジトリ内の複製、それらが参照するスキル・役割定義にも適用する。
+Codexは通常、単独で作業する。GPT-6 Astraは設計から検収まで自分で担当し、Lunaへ作業を渡さない。Codexは [CLAUDE.md](../CLAUDE.md) と共通規約を引き続き読み、コードを書くときは `.claude/規約/コード/共通.md`・`.claude/規約/コード/分割.md`・`.claude/規約/コード/型と誤り.md`・`.claude/規約/コード/依存とパス.md`・`.claude/規約/命名と語彙.md`・非推奨語の2つの一覧(`_doc/計画/deprecated_words.csv` と `.claude/GlobalAI/data/deprecated_words.csv`)も読むが、委譲を要求する工程を次のように置き換える。この置き換えは、ホームのCLAUDE.md、リポジトリ内の複製、それらが参照するスキル・役割定義にも適用する。
 
 | Claude側の工程 | Codex自身が行う工程 |
 | --- | --- |

@@ -33,6 +33,6 @@ crates/blitz_math/src/決定的な値.rs:20 | 決定的な値の生成器(型名
 ## 検査した範囲と結果
 
 - 読んだ対象ファイル: 37(units/ 27 ・statistics/ 4 ・決定的な値/ 1 ・直下 5)。宣言された識別子(fn・let・const・型・列挙・トレイト・モジュール名を含む)は約174件。
-- 必読として読んだ規約: .claude/global-reference/規約/命名.md、.claude/規約/命名と語彙.md、.claude/global-reference/規約/文章と語.md、.claude/skills/rust/SKILL.md の 8.1〜8.8、_doc/計画/ユビキタス言語/README.md、共通/数学DDD・共通/製品構造 の確定した語、共通/裁定待ちの語/blitz_math の frame.md と units.md、deprecated_words.csv の2つ。
+- 必読として読んだ規約: .claude/GlobalAI/rules/命名.md、.claude/規約/命名と語彙.md、.claude/GlobalAI/rules/文章と語.md、.claude/skills/rust/SKILL.md の 8.1〜8.8、_doc/計画/ユビキタス言語/README.md、共通/数学DDD・共通/製品構造 の確定した語、共通/裁定待ちの語/blitz_math の frame.md と units.md、deprecated_words.csv の2つ。
 - 違反ゼロの領域: frame.rs・lib.rs・statistics.rs・units.rs(宣言と再公開のみ)、決定的な値/用途番号def.rs、statistics/全順序で比べられる値def.rs、statistics/パーセンタイル順位def.rs、units/ のうち 質量の生成errordef.rs を除く残り(kilogram.rs・キログラム平方メートルdef.rs は除外のみ)。
 - 違反は 決定的な値.rs・statistics/順位から添字を選ぶ規則def.rs・units/質量の生成errordef.rs の3ファイルに集中している。
