@@ -1,7 +1,7 @@
 contact 直下 ローラー命名チェック(crates/blitz_sim/src/contact の直下の .rs 46件と contact.rs。計47件)
 検査日: 2026-10-21 / 検査: 命名チェック員(Haiku 5.5) / 対象は既存のコードで、差分ではない
 ファイルの基底: C:/devs/Blitzdrache0/crates/blitz_sim/src/ (以下 contact/ は基底からの相対パス)
-基準: .claude/global-reference/規約/命名.md の受理条件8つ・日本語命名の質・非推奨語(共通の一覧と _doc/計画/deprecated_words.csv)
+基準: .claude/GlobalAI/rules/命名.md の受理条件8つ・日本語命名の質・非推奨語(共通の一覧と _doc/計画/deprecated_words.csv)
 除外(報告していない): 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・read・write・parse・print・render・take・名詞・〜を読む・〜を求める・〜を決める)、失敗の型の末尾 Error、集まりの末尾(List/Set/Map/Kind)、英語のファイル名とモジュール名の付け替え、今のコードの生成する()、マーカーと末尾のずれ
 新しいドメイン概念の検出は省いた(裁定待ちの語の節は作らない)
 

@@ -11,4 +11,4 @@ skills:
 
 ## 作業開始時に読むもの
 
-次のファイルを全文読む: `.claude/規約/コード/共通.md`・`.claude/規約/コード/分割.md`・`.claude/規約/コード/型と誤り.md`・`.claude/規約/コード/依存とパス.md`・`.claude/規約/命名と語彙.md`。テストを書く・直すときは `.claude/規約/テストの方針.md` と `.claude/global-reference/規約/テスト方法の選定.md` も全文読む。グローバルの規約は、`.claude/global-reference/規約/コード/設計.md`・`.claude/global-reference/規約/コード/分割とコメント.md`・`.claude/global-reference/規約/命名.md`・`.claude/global-reference/規約/文章と語.md` を全文読む。語彙は全部を読まず、`_doc/計画/ユビキタス言語/README.md` の読み方に従って、触る領域の区切られたドメインの題目の `確定した語.md` と、触るクレートとモジュールの裁定待ちの語のファイルだけを読む。それ以外の文書(設計正本・スキル・issue)は、命令が指定した範囲を読む。命令が読むものを絞って書いていれば、命令に従う
+次のファイルを全文読む: `.claude/規約/コード/共通.md`・`.claude/規約/コード/分割.md`・`.claude/規約/コード/型と誤り.md`・`.claude/規約/コード/依存とパス.md`・`.claude/規約/命名と語彙.md`。テストを書く・直すときは `.claude/規約/テストの方針.md` と `.claude/GlobalAI/rules/テスト方法の選定.md` も全文読む。グローバルの規約は、`.claude/GlobalAI/rules/設計.md`・`.claude/GlobalAI/rules/分割とコメント.md`・`.claude/GlobalAI/rules/命名.md`・`.claude/GlobalAI/rules/文章と語.md` を全文読む。語彙は全部を読まず、`_doc/計画/ユビキタス言語/README.md` の読み方に従って、触る領域の区切られたドメインの題目の `確定した語.md` と、触るクレートとモジュールの裁定待ちの語のファイルだけを読む。それ以外の文書(設計正本・スキル・issue)は、命令が指定した範囲を読む。命令が読むものを絞って書いていれば、命令に従う

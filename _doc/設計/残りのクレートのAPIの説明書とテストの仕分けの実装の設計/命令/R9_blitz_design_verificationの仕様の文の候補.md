@@ -51,7 +51,7 @@ blitz_design_verification のテストを、短い API の説明書の文に対�
 ## 書き方の決まり
 
 - 常体で、普通の日本語で書く。主語を省かない
-- 非推奨語の一覧 `.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(この2つは読まなくてよい。例: 「写し」でなく「コピー」、「試験」でなく「テスト」、「〜の置き場」でなく「〜置き場」)。英語の略語を日本語に混ぜない
+- 非推奨語の一覧 `.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(この2つは読まなくてよい。例: 「写し」でなく「コピー」、「試験」でなく「テスト」、「〜の置き場」でなく「〜置き場」)。英語の略語を日本語に混ぜない
 - 型・関数・選択肢の名前は、説明書のとおりに書く
 
 ## してはいけないこと

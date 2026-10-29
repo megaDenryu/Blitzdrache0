@@ -16,7 +16,7 @@
 2. **過去に起きたことの記録**(報告・検収・進み具合の過去の項目など、「CLAUDE.md に書いた」のように、その時点の出来事を述べた文): 書き換えない。過去の事実として正しいためである
 3. **CLAUDE.md というファイルそのものを指すもの**(入口のファイルとしての CLAUDE.md、グローバルの CLAUDE.md の仕組みの説明、`AGENTS.md` から Codex へ「CLAUDE.md を読む」と案内する文など): 入口の2文を読めば正しい場所へ行けるなら書き換えない。入口を読むだけでは足りないなら、`.claude/規約/` の要るファイルを書き足す
 
-`AGENTS.md` と `.codex/README.md` は Codex の入口である。Codex はサブエージェントの定義を持たないため、入口の2文の「定義を持たない体には、起動した者が命令で読むファイルを指定する」に当たる。ここには、Codex が兵士としてコードを書くときに読む `.claude/規約/` のファイル(`コード/` の4つ・`命名と語彙.md`・非推奨語の2つの一覧 `_doc/計画/deprecated_words.csv` と `.claude/global-reference/deprecated_words.csv`)を書く。
+`AGENTS.md` と `.codex/README.md` は Codex の入口である。Codex はサブエージェントの定義を持たないため、入口の2文の「定義を持たない体には、起動した者が命令で読むファイルを指定する」に当たる。ここには、Codex が兵士としてコードを書くときに読む `.claude/規約/` のファイル(`コード/` の4つ・`命名と語彙.md`・非推奨語の2つの一覧 `_doc/計画/deprecated_words.csv` と `.claude/GlobalAI/data/deprecated_words.csv`)を書く。
 
 ## 書き方の決まり
 

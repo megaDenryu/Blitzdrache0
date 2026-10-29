@@ -50,7 +50,7 @@ blitz_appearance の、`src/` の下のテスト(`#[test]` の付いた関数。
 
 ## 書き方の決まり
 
-- 常体で、普通の日本語で書く。非推奨語の一覧 `.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(この2つは読まなくてよい。例: 「写し」でなく「コピー」、「試験」でなく「テスト」、「口」でなく「メソッド」)
+- 常体で、普通の日本語で書く。非推奨語の一覧 `.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない(この2つは読まなくてよい。例: 「写し」でなく「コピー」、「試験」でなく「テスト」、「口」でなく「メソッド」)
 
 ## してはいけないこと
 

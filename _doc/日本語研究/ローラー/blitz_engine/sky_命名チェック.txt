@@ -1,7 +1,7 @@
 # sky 命名ローラー検査(既存コード)
 
 対象: crates/blitz_engine/src/sky 配下の .rs 45ファイル(tests・default.rs を含む、既存コードであり差分ではない)
-基準: .claude/global-reference/規約/命名.md の「日本語命名の受理条件」(条1〜8)と「日本語命名の質」、.claude/規約/命名と語彙.md、deprecated_words.csv 2本(共通・描画)
+基準: .claude/GlobalAI/rules/命名.md の「日本語命名の受理条件」(条1〜8)と「日本語命名の質」、.claude/規約/命名と語彙.md、deprecated_words.csv 2本(共通・描画)
 報告に入れないもの: 操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・try_・empty/zero・Default・名詞形・「取り出す」等。例: 「差し替えた」「属する区間」「高度に応じた色」「初期値()」「空ありの既定()」)、Error の末尾、集まりの末尾、ファイル名・モジュール名、今のコードに残る生成する()、マーカーと末尾のずれ、新しいドメイン概念の検出
 
 ## 違反

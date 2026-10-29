@@ -35,7 +35,7 @@ blitz_app の、`src/テストツール/` の外にあるテスト(`#[test]` の
 
 ## 書き方の決まり
 
-- 常体で、普通の日本語で書く。非推奨語の一覧 `.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない
+- 常体で、普通の日本語で書く。非推奨語の一覧 `.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv` の語を使わない
 
 ## してはいけないこと
 

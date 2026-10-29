@@ -32,7 +32,7 @@ R5 で書いた blitz_assembly の回帰テストは、`cargo test -p blitz_asse
 ## 書き方の決まり
 
 - 準備のファイルの冒頭に `//!` で、何の見本を作るファイルかを1文で書く。関数の `///` の説明は、元のまま移す
-- 日本語命名の受理条件と非推奨語の一覧(`.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv`)を守る
+- 日本語命名の受理条件と非推奨語の一覧(`.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv`)を守る
 
 ## してはいけないこと
 

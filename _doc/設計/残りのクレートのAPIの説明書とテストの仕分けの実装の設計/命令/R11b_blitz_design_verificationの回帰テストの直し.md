@@ -33,7 +33,7 @@ R11 で書いた回帰テスト(`crates/blitz_design_verification/src/テスト�
 
 - R11 の命令 `_doc/設計/残りのクレートのAPIの説明書とテストの仕分けの実装の設計/命令/R11_blitz_design_verificationのテストの仕分け.md` の節「共通の決まり」のうち、境界・impl を書かない・まとめ方・強さを守る。読むのはその節だけでよい
 - テストの名前は、上の表で改めるもののほかは変えない。見本の行を消すのは、上の表で消すと書いたものだけである
-- 日本語命名の受理条件と、非推奨語の一覧(`.claude/global-reference/deprecated_words.csv` と `_doc/計画/deprecated_words.csv`。読まなくてよい)を守る
+- 日本語命名の受理条件と、非推奨語の一覧(`.claude/GlobalAI/data/deprecated_words.csv` と `_doc/計画/deprecated_words.csv`。読まなくてよい)を守る
 
 ## してはいけないこと
 

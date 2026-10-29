@@ -1,5 +1,5 @@
 # 命名チェック(ローラー): crates/blitz_collision/src/任意姿勢の直方体への詳細判定 と crates/blitz_collision/src/triangle(48ファイル)
-# 検査の基準: .claude/global-reference/規約/命名.md「日本語命名の受理条件」(条1〜8)、命名と語彙.md の命名の節、rust SKILL 8.1・8.2・8.8、確定した語(物理/世界の形と衝突)、deprecated_words.csv 2本
+# 検査の基準: .claude/GlobalAI/rules/命名.md「日本語命名の受理条件」(条1〜8)、命名と語彙.md の命名の節、rust SKILL 8.1・8.2・8.8、確定した語(物理/世界の形と衝突)、deprecated_words.csv 2本
 # 対象外: 操作の言葉の表だけで決まる付け替え、失敗型の末尾 Error、集まりの末尾、ファイル名・モジュール名、生成する()・マーカーと末尾のずれ、新しいドメイン概念の検出
 
 違反:
@@ -20,4 +20,4 @@ crates/blitz_collision/src/triangle/平面を横切る線分の当たり.rs:59(�
 
 検査した範囲: ファイル48(任意姿勢の直方体への詳細判定 24・triangle 24)。宣言の識別子は機械で数えて約360(fn 188・型37・let 132。フィールドと列挙子を含めるとさらに増える)。違反9件、違反の疑い3件。
 違反ゼロの領域: 任意姿勢 の error.rs・feature.rs・slab.rs・sweep_dispatch.rs・内側からの始まり.rs・掃引の向き.rs・掃引の幾何.rs・特徴の列挙.rs・特徴の場所.rs・特徴の幾何.rs・特徴の法線.rs・直方体で触れた場所def.rs・直方体との接触の特徴の候補def.rs・線分が直方体の中に居る時刻の区間def.rs・線分の中で直方体へ入る様子def.rs・辺と軸の内側の求解.rs・辺と軸の端の求解.rs・面と軸の端の求解.rs・頂点の求解.rs・カプセルが直方体に最初に触れる点def.rs / triangle の error.rs・feature.rs・sweep_dispatch.rs・カプセルが三角形に最初に触れる点def.rs・三角形との接触の特徴の候補def.rs・三角形で触れた場所def.rs・線分が三角形に最初に当たる点def.rs・線分が当たった特徴.rs・線分と平面の関わりdef.rs・線分の枠へ写した三角形def.rs・線分の枠へ写した頂点def.rs・線分に合わせた剪断の座標枠def.rs・平面の中を走る線分.rs・掃引の向き.rs・掃引の始まりの重なり.rs・掃引の幾何.rs・辺と軸の内側の求解.rs・辺と軸の端の求解.rs・面と軸の端の求解.rs・頂点の求解.rs
-非推奨語の一覧(.claude/global-reference/deprecated_words.csv、_doc/計画/deprecated_words.csv)への該当は、対象ファイルに無し。
+非推奨語の一覧(.claude/GlobalAI/data/deprecated_words.csv、_doc/計画/deprecated_words.csv)への該当は、対象ファイルに無し。
