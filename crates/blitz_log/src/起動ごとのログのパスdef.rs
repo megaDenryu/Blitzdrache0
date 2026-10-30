@@ -31,17 +31,17 @@ impl 起動ごとのログのパス {
         Err(ログのwriteError::名前の連番を使い切った)
     }
 
-    pub(crate) fn 通常(&self) -> &絶対ファイルパス {
+    pub(crate) fn 通常のパス(&self) -> &絶対ファイルパス {
         &self.通常
     }
 
-    pub(crate) fn 古いログを消す(&self, 時刻: std::time::SystemTime, 場所: &str) {
-        self.置き場.古いログを消す(&self.通常, 時刻, 場所);
+    pub(crate) fn 置き場(&self) -> &ログのディレクトリのパス {
+        &self.置き場
     }
 
-    pub(crate) fn try_write_panicのファイル(&self, 行: &ログの1件) -> Result<(), ログのwriteError> {
+    pub(crate) fn try_write_panicのファイル(&self, ログの1件: &ログの1件) -> Result<(), ログのwriteError> {
         let mut ファイル = ファイルの開き方::書き足す形.try_開く(&self.panic用)?;
-        行.try_write_panicのファイル(&mut ファイル)?;
+        ログの1件.try_write_panicのファイル(&mut ファイル)?;
         Ok(())
     }
 }

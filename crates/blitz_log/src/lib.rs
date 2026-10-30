@@ -2,6 +2,17 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "プロセス番号def.rs"]
+mod プロセス番号def;
+#[path = "ログのwrite結果def.rs"]
+mod ログのwrite結果def;
+#[path = "ログの出力元def.rs"]
+mod ログの出力元def;
+#[path = "ログを出した場所def.rs"]
+mod ログを出した場所def;
+#[path = "通知するログの件数def.rs"]
+mod 通知するログの件数def;
+
 #[path = "ログの1件def.rs"]
 mod ログの1件def;
 #[path = "ログのwriteerrordef.rs"]
@@ -31,11 +42,14 @@ mod 起動ごとのログのファイルdef;
 #[path = "起動ごとのログ名def.rs"]
 mod 起動ごとのログ名def;
 
+pub use プロセス番号def::プロセス番号;
 pub use ログの1件def::ログの1件;
 pub use ログのwriteerrordef::ログのwriteError;
 pub use ログのパスの宣言::{エディターのログのディレクトリのパス, エディターのログのパス, ログのディレクトリのパス};
+pub use ログの出力元def::ログの出力元;
 pub use ログの書き手def::ログの書き手;
 pub use ログの起動kinddef::ログの起動Kind;
 pub use ログの重さdef::ログの重さ;
+pub use ログを出した場所def::ログを出した場所;
 pub use 協定世界時の時刻def::協定世界時の時刻;
 pub use 起動ごとのログ名def::起動ごとのログ名;

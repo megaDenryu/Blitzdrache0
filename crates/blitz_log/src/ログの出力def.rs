@@ -1,11 +1,12 @@
+use crate::ログのwrite結果def::ログのwrite結果;
 use crate::ログの保存先def::ログの保存先;
 use crate::起動ごとのログのファイルdef::起動ごとのログのファイル;
-use crate::{ログの1件, ログのwriteError, ログの起動Kind};
+use crate::{ログの1件, ログのwriteError, ログの出力元, ログの起動Kind};
 
 pub(crate) enum ログの出力 {
     起動の種類が未決,
     起動の種類が決定(ログの起動Kind),
-    ファイルを作成済み(起動ごとのログのファイル),
+    ファイルを作成済み { ファイル: 起動ごとのログのファイル, 古いログを削除済みか: bool },
 }
 
 impl ログの出力 {
@@ -15,20 +16,29 @@ impl ログの出力 {
                 *self = Self::起動の種類が決定(種類);
                 Ok(())
             }
-            Self::起動の種類が決定(_) | Self::ファイルを作成済み(_) => Err(ログのwriteError::起動の種類を再設定した),
+            Self::起動の種類が決定(_) | Self::ファイルを作成済み { .. } => Err(ログのwriteError::起動の種類を再設定した),
         }
     }
 
-    pub(crate) fn try_write通常のファイル(&mut self, 保存先: &ログの保存先, 行: &ログの1件, 上限の行: &ログの1件) -> Result<bool, ログのwriteError> {
+    pub(crate) fn try_write通常のログ(&mut self, 保存先: &ログの保存先, ログの1件: &ログの1件, 出力元: &ログの出力元) -> Result<ログのwrite結果, ログのwriteError> {
         let 種類 = match self {
-            Self::起動の種類が未決 => None,
-            Self::起動の種類が決定(種類) => Some(*種類),
-            Self::ファイルを作成済み(ファイル) => return ファイル.try_write通常のファイル(行, 上限の行),
+            Self::起動の種類が未決 => ログの起動Kind::種類が未決,
+            Self::起動の種類が決定(種類) => *種類,
+            Self::ファイルを作成済み { ファイル, .. } => return ファイル.try_write通常のログ(ログの1件),
         };
         let パス = 保存先.try_ファイルのパスを確保する(種類)?;
-        let mut ファイル = 起動ごとのログのファイル::from確保済みのパス(パス);
-        let 結果 = ファイル.try_write通常のファイル(行, 上限の行);
-        *self = Self::ファイルを作成済み(ファイル);
+        let mut ファイル = 起動ごとのログのファイル::try_from確保済みのパス(パス, 出力元)?;
+        let 結果 = ファイル.try_write通常のログ(ログの1件);
+        *self = Self::ファイルを作成済み {
+            ファイル, 古いログを削除済みか: false
+        };
         結果
+    }
+
+    pub(crate) fn take古いログの削除が必要か(&mut self) -> bool {
+        match self {
+            Self::ファイルを作成済み { 古いログを削除済みか, .. } => !std::mem::replace(古いログを削除済みか, true),
+            Self::起動の種類が未決 | Self::起動の種類が決定(_) => false,
+        }
     }
 }

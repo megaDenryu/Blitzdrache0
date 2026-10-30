@@ -1,6 +1,8 @@
-/// ログのファイルの寿命を別々に数える起動の種類。
+/// ログのファイルの寿命を別々に数える起動の種類。未決も独立して数える。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ログの起動Kind {
+    /// 起動引数の解析前、または解析できずに終わった起動。
+    種類が未決,
     /// 人が編集する起動。
     編集,
     /// ウィンドウを作らない起動。
@@ -11,23 +13,25 @@ pub enum ログの起動Kind {
     GPU時間の計測,
 }
 
-impl ログの起動Kind {
-    pub(crate) fn iter全種類() -> impl Iterator<Item = Self> {
-        std::iter::successors(Some(Self::編集), |種類| match 種類 {
-            Self::編集 => Some(Self::画面なし),
-            Self::画面なし => Some(Self::画面の自動テスト),
-            Self::画面の自動テスト => Some(Self::GPU時間の計測),
-            Self::GPU時間の計測 => None,
-        })
-    }
-
-    /// ファイル名の先頭に使う表記。
-    pub const fn 文字列(self) -> &'static str {
-        match self {
-            Self::編集 => "編集",
-            Self::画面なし => "画面なし",
-            Self::画面の自動テスト => "画面の自動テスト",
-            Self::GPU時間の計測 => "GPU時間の計測",
+// 表記のmatchと全種類の配列を同じ対応から作る。列挙へ足して対応を書かなければmatchが網羅せず、対応へ足せば必ず配列にも入る。
+macro_rules! ログの起動kindの表記と一覧を定義する {
+    ($( $種類:ident => $名前:literal ),+ $(,)?) => {
+        impl ログの起動Kind {
+            pub(crate) fn iter全種類() -> impl Iterator<Item = Self> {
+                [$(Self::$種類),+].into_iter()
+            }
+            /// ファイル名の先頭に使う表記。
+            pub const fn 文字列(self) -> &'static str {
+                match self { $(Self::$種類 => $名前),+ }
+            }
         }
-    }
+    };
+}
+
+ログの起動kindの表記と一覧を定義する! {
+    種類が未決 => "起動の種類が未決",
+    編集 => "編集",
+    画面なし => "画面なし",
+    画面の自動テスト => "画面の自動テスト",
+    GPU時間の計測 => "GPU時間の計測",
 }

@@ -1,19 +1,18 @@
 // 入力はログのディレクトリと自分のパスであり、起動の種類ごとの保持規則に従って古いファイルを消す工程を持つ。
 use std::collections::BTreeMap;
-use std::time::SystemTime;
 
 use blitz_file::{ディレクトリの中の項目, 絶対ファイルパス};
 
-use crate::{ログの1件, ログのディレクトリのパス, ログの起動Kind, ログの重さ, 起動ごとのログ名};
+use crate::{ログの1件, ログのディレクトリのパス, ログの出力元, ログの起動Kind, ログの重さ, 起動ごとのログ名};
 
 const 種類ごとに残す起動の数: usize = 20;
 
 impl ログのディレクトリのパス {
-    pub(crate) fn 古いログを消す(&self, 自分: &絶対ファイルパス, 時刻: SystemTime, 場所: &str) {
+    pub(crate) fn 古いログを消す(&self, 自分: &絶対ファイルパス, 出力元: &ログの出力元) {
         let 項目list = match self.このディレクトリ().try_中身を並べる() {
             Ok(項目list) => 項目list,
             Err(理由) => {
-                ログの1件::from内容(時刻, ログの重さ::警告, 場所, format_args!("古いログを消せなかった: {理由}")).print標準エラーへ写す行();
+                ログの1件::from内容(出力元, ログの重さ::警告, format_args!("古いログを消せなかった: {理由}")).print標準エラーへ写すログの1件();
                 return;
             }
         };
@@ -35,7 +34,7 @@ impl ログのディレクトリのパス {
             for (_, ファイルlist) in 起動list.into_iter().skip(種類ごとに残す起動の数) {
                 for ファイル in ファイルlist {
                     if let Err(理由) = ファイル.try_消す() {
-                        ログの1件::from内容(時刻, ログの重さ::警告, 場所, format_args!("古いログを消せなかった: {理由}")).print標準エラーへ写す行();
+                        ログの1件::from内容(出力元, ログの重さ::警告, format_args!("古いログを消せなかった: {理由}")).print標準エラーへ写すログの1件();
                     }
                 }
             }

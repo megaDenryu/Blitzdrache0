@@ -1,14 +1,13 @@
 use std::sync::Arc;
 
-use blitz_log::{エディターのログのパス, ログの書き手};
+use blitz_log::{エディターのログのパス, プロセス番号, ログの出力元, ログの書き手, ログを出した場所};
 
 // 引数の読み取りとOSへの問い合わせより先に、ファイルに触らない書き手をフックへ渡す。
 pub(crate) fn ログの書き手を作ってフックと受け手を登録する() -> Arc<ログの書き手> {
     let ログ = Arc::new(ログの書き手::new(
         std::time::SystemTime::now(),
-        std::process::id(),
-        module_path!(),
-        std::time::SystemTime::now,
+        プロセス番号::from_osの値(std::process::id()),
+        ログの出力元::new(ログを出した場所::from文字列(module_path!()), std::time::SystemTime::now),
         エディターのログのパス::try_osの利用者の状態の置き場から組み立てる,
     ));
     let panic用 = Arc::clone(&ログ);

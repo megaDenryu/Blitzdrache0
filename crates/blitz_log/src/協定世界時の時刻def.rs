@@ -27,7 +27,7 @@ impl 協定世界時の時刻 {
     }
 
     /// yyyyMMdd-HHmmssを逆変換する。存在しない日付は同じ暦への往復で除く。
-    pub fn try_from文字列(文字列: &str) -> Option<Self> {
+    pub fn parse文字列(文字列: &str) -> Option<Self> {
         let 字 = 文字列.as_bytes();
         if 字.len() != 15 || 字[8] != b'-' || !字.iter().enumerate().all(|(位置, 字)| 位置 == 8 || 字.is_ascii_digit()) {
             return None;
