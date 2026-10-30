@@ -19,13 +19,13 @@ use blitz_render::フレーム描画入力def::読込時の向きから天頂軸
 use crate::キツネの場所巡りdef::キツネの場所巡り;
 use crate::ゲーム操作の出どころ;
 use blitz_world_execution::ゲームが使う名前::ゲームの規則;
-use blitz_world_execution::共有のtest準備::テスト用のプレイヤーの描画先;
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_world_execution::ホストが使う名前::世界実行;
 use blitz_world_execution::ホストが使う名前::世界実行の入口;
 use blitz_world_execution::ホストが使う名前::刻みごとの操作入力;
 use blitz_world_execution::ホストが使う名前::{ゲーム用高さ場, 刻み入力, 読込済みチャンクの形の出どころ};
 use blitz_world_execution::ホストが使う名前::{固定刻みの番号, 描画補間の割合};
+use blitz_world_execution::共有のtest準備::テスト用のプレイヤーの描画先;
 
 fn 平坦な高さ場を作る() -> 高さ場 {
     let 諸元 = 高さ場諸元::try_new(大域メートル::new(-100.0), 大域メートル::new(-100.0), メートル::new(100.0), 3, 3).unwrap();
