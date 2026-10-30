@@ -14,7 +14,7 @@ const 行一覧: [台帳の行; 7] = [
     台帳の行::列挙("blitz_assembly/src/joint/接合種別def.rs", "接合種別", 4, 21, 7),
     台帳の行::構造体("blitz_design_verification/src/verifier/構造の検証.rs", "構造の検証器", 4, 2, 19),
     台帳の行::構造体("blitz_ecs/src/本体/置き場/個体構成要素置き場def.rs", "個体構成要素置き場", 1, 2, 11),
-    台帳の行::構造体("blitz_file/src/絶対ディレクトリパスdef.rs", "絶対ディレクトリパス", 3, 0, 27),
+    台帳の行::構造体("blitz_file/src/絶対ディレクトリパスdef.rs", "絶対ディレクトリパス", 3, 0, 29),
     台帳の行::構造体("blitz_file/src/絶対ファイルパスdef.rs", "絶対ファイルパス", 3, 0, 19),
 ];
 
