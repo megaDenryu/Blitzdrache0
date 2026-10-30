@@ -5,7 +5,7 @@
 
 /// クレートの表記と、そのクレートの置き場の外にある足場テストでないテストの関数の件数。
 const 台帳: [(&str, usize); 14] = [
-    ("blitz_app", 17),
+    ("blitz_app", 16),
     ("blitz_appearance", 6),
     ("blitz_asset_compiler", 5),
     ("blitz_collision", 5),
@@ -17,7 +17,7 @@ const 台帳: [(&str, usize); 14] = [
     ("blitz_math", 1),
     ("blitz_scene_conversion", 1),
     ("blitz_sim", 46),
-    ("blitz_world_execution", 8),
+    ("blitz_world_execution", 9), // 世界実行のクレートの切り出しで、刻みを回す工程のテスト1件を、工程と一緒に blitz_app から移した。合計の件数は増えていない
     ("xtask", 13),
 ];
 
