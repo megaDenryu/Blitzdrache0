@@ -32,6 +32,8 @@ pub(crate) mod シーンの読み込み;
 mod スキンと布の入力の出どころdef;
 #[path = "app/フレーム間隔計測def.rs"]
 mod フレーム間隔計測def;
+#[path = "app/動く個体の宣言の適用.rs"]
+mod 動く個体の宣言の適用;
 #[path = "app/報告要求def.rs"]
 mod 報告要求def;
 #[path = "app/布の参照比較def.rs"]

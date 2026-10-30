@@ -23,8 +23,12 @@ mod 使いすぎの追い出し;
 mod 優先度による追い出し;
 #[path = "coordinator/準備済みデータ.rs"]
 mod 準備済みデータ;
+#[path = "coordinator/読込済みチャンクの形の読み取りdef.rs"]
+mod 読込済みチャンクの形の読み取りdef;
 #[path = "coordinator/静的物理形状の登録簿.rs"]
 mod 静的物理形状の登録簿;
+
+pub use 読込済みチャンクの形の読み取りdef::読込済みチャンクの形の読み取り;
 
 use std::collections::HashMap;
 

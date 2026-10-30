@@ -34,7 +34,7 @@ impl UIへ描く画面 for 画面へ重ねる内容 {
 
     // 開発パネルを後に描くのは、ゲームの画面と重なる位置でも計器が読めるようにするためである。
     fn render_ui(&mut self, ctx: &egui::Context) -> 画面の応答<Self::操作> {
-        if let Some(表示内容) = self.ゲーム画面 {
+        if let Some(表示内容) = &self.ゲーム画面 {
             ゲームの画面::renderゲームの画面(ctx, 表示内容);
         }
         let Some(開発パネル) = &mut self.開発パネル else {

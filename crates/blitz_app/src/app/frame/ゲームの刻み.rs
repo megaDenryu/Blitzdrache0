@@ -11,13 +11,14 @@
 
 use super::super::アプリ;
 use crate::error::起動Error;
-use blitz_world_execution::ホストが使う名前::try_刻み数ぶんの固定刻みを回す;
 use blitz_world_execution::ホストが使う名前::刻み結果;
 use blitz_world_execution::ホストが使う名前::進める刻み数;
+use blitz_world_execution::ホストが使う名前::{try_刻み数ぶんの固定刻みを回す, 刻みを進めて操作を受け取る描画の入力を確定する};
 
 impl アプリ {
     pub(in crate::app) fn try_この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動Error> {
-        let 刻みごとの操作入力 = self.世界実行.この描画で進める刻みへ配る操作入力を確定する(&mut self.入力状態, 刻み数, self.視点.ヨー());
+        let 確定した入力 = 刻みを進めて操作を受け取る描画の入力を確定する(&mut self.入力状態, 刻み数, self.世界実行.操作入力を受け取るか());
+        let 刻みごとの操作入力 = 確定した入力.and_then(|入力| self.世界実行.この描画で進める刻みへ配る操作入力を確定する(入力, self.視点.ヨー()));
         let 出どころ = self.資源の配線.to読込済みチャンクの形の出どころ();
         Ok(try_刻み数ぶんの固定刻みを回す(&mut *self.世界実行, self.時間進行.固定刻みの番号の持ち主mut(), 刻みごとの操作入力, 出どころ, 刻み数)?)
     }

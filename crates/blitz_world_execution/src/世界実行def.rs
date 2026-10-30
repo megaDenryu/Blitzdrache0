@@ -40,6 +40,8 @@ mod カメラの配線tests;
 #[cfg(test)]
 #[path = "世界実行def/カメラの配線のポートtest準備.rs"]
 mod カメラの配線のポートtest準備;
+#[path = "世界実行def/ゲームの報告行def.rs"]
+pub(crate) mod ゲームの報告行def;
 #[path = "世界実行def/ゲームの規則def.rs"]
 pub(crate) mod ゲームの規則def;
 #[path = "世界実行def/ゲーム状態の台帳def.rs"]
@@ -93,7 +95,6 @@ mod 遊ばない起動の世界実行def;
 #[path = "世界実行def/順序を確かめるテスト用のゲームdef.rs"]
 mod 順序を確かめるテスト用のゲームdef;
 
-pub(crate) use crate::ゲームの操作入力の蓄積def::ゲームの操作入力の蓄積;
 pub(crate) use crate::ゲーム画面の表示内容def::ゲーム画面の表示内容;
 pub(crate) use crate::操作入力の配り::刻みごとの操作入力;
 pub use 世界実行の入口def::世界実行の入口;

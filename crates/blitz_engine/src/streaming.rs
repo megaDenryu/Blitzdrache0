@@ -59,7 +59,7 @@ mod 退避優位計数def;
 #[path = "streaming/退避結果def.rs"]
 mod 退避結果def;
 
-pub use coordinator::ストリーミング調停;
+pub use coordinator::{ストリーミング調停, 読込済みチャンクの形の読み取り};
 pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
