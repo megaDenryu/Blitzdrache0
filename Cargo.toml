@@ -4,6 +4,7 @@ members = [
     "crates/blitz_design",
     "crates/blitz_design_verification",
     "crates/blitz_file",
+    "crates/blitz_log",
     "crates/blitz_editor_core",
     "crates/blitz_editor_web_core",
     "crates/blitz_editor_gateway",
@@ -56,6 +57,7 @@ winit = "0.30"
 raw-window-handle = "0.6"
 glam = "0.30"
 thiserror = "2"
+log = { version = "0.4.33", features = ["std"] }
 # 参照: README「利用ライブラリ」gltf/image の採用審査(M3)。imageは機能を絞って依存を軽くする
 # gltfのextrasは部品の接合点をglTFのextrasから読むために要る。既定に入っておらず、無いとextrasが空の型別名になる
 # (参照: `_doc/設計/部品カタログと接合点.md`「実地で確かめた事実」)。機能一覧はconformの機能台帳が検査する

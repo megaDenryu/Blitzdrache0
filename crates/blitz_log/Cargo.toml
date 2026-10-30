@@ -1,0 +1,11 @@
+[package]
+name = "blitz_log"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_file = { path = "../blitz_file" }
+log = { workspace = true }

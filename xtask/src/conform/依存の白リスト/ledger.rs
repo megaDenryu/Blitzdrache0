@@ -84,12 +84,13 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 32] = [
+pub(super) const 白リスト: [(&str, &[&str]); 33] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
     ("blitz_collision", &["blitz_math", "thiserror"]),                                               // 衝突数学層。世界もチャンクもアセットもGPUも知らない
     ("blitz_file", &[]),                                                                             // 一時ファイル経由の書き込みの正本。依存ゼロ
+    ("blitz_log", &["blitz_file", "log"]),                                                           // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
     ("blitz_engine", &["blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     (
@@ -154,6 +155,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 32] = [
             "blitz_display",
             "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
             "egui",
+            "log",    // ログの書き手を知らずに失敗を出す
             "qrcode", // Web の画面のパネルの QR コードの升目を作る。依存してよいのはこの行だけである(判断5)
             "rfd",    // OS 標準の保存先の選択と確認の画面。依存してよいのはこの行だけである(判断19)
             "sengen_egui",
@@ -192,6 +194,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 32] = [
             "blitz_editor_view",
             "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作る
             "blitz_engine",
+            "blitz_log", // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
+            "log",
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
@@ -205,7 +209,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 32] = [
             "winit",
         ],
     ),
-    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_math", "crossterm", "ctrlc", "win32job"]), // 検収が写しを持たないための例外
+    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_log", "blitz_math", "crossterm", "ctrlc", "win32job"]), // UTCの書式を含め検収がコピーを持たないための例外
     (
         "editor_server",
         &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_file", "blitz_engine"],

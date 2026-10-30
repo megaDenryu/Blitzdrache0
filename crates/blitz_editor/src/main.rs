@@ -11,6 +11,7 @@
 //! リポジトリからの相対パス・ビルドの出力先のパス・ビルド時のパスの環境変数・ファイルの埋め込み・作業ディレクトリに頼るパスを書くと、`cargo xtask conform` が落とす。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」「判断14」と段階Dの手順(9)。
 #![forbid(unsafe_code)]
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 #[path = "この描画のウインドウdef.rs"]
 mod この描画のウインドウdef;
@@ -57,6 +58,8 @@ mod テストツール;
 mod ファイルの変更の種類def;
 #[path = "プロジェクト置き場と待ち受けの設定def.rs"]
 mod プロジェクト置き場と待ち受けの設定def;
+#[path = "ログの配線.rs"]
+mod ログの配線;
 #[path = "再描画の予定def.rs"]
 mod 再描画の予定def;
 #[path = "帯へ出す失敗def.rs"]
@@ -89,7 +92,8 @@ use エディターの起動の仕方def::エディターの起動の仕方;
 use エディターの起動エラーdef::エディターの起動Error;
 
 fn main() -> ExitCode {
-    match try_エディターを開いて閉じられるまで待つ() {
+    let ログ = ログの配線::panicフックを登録する();
+    match try_エディターを開いて閉じられるまで待つ(&ログ) {
         Ok(閉じた後の終わり方::閉じられた) => ExitCode::SUCCESS,
         // 検証層の指摘の件数は、エディターを手放してレンダラーを破棄した後に読む。破棄のときに出る指摘も数えるためである。
         Ok(閉じた後の終わり方::決まった回数を描き終えた(結果, カウンタ)) => {
@@ -98,15 +102,16 @@ fn main() -> ExitCode {
             if 結果.合格したか(件数) { ExitCode::SUCCESS } else { ExitCode::FAILURE }
         }
         Err(理由) => {
-            eprintln!("[blitz_editor] {理由}");
+            log::error!("[blitz_editor] {理由}");
             ExitCode::FAILURE
         }
     }
 }
 
 // 起動の引数を読み、利用者の出来事つきの待機型のイベントループを回して、ウィンドウが閉じられた後の終わり方を返す。画面なしの起動は、標準入力が閉じて終わると、閉じられたとして返す。
-fn try_エディターを開いて閉じられるまで待つ() -> Result<閉じた後の終わり方, エディターの停止Error> {
+fn try_エディターを開いて閉じられるまで待つ(ログ: &blitz_log::ログの書き手) -> Result<閉じた後の終わり方, エディターの停止Error> {
     let 仕方 = エディターの起動の仕方::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動Error::from)?;
+    ログ.起動を始める(ログの配線::ログの起動の種類(&仕方));
     let イベントループ = EventLoop::<エディターの利用者の出来事>::with_user_event().build().map_err(エディターの起動Error::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
     let mut 受け手 = イベントループの受け手::try_from起動の仕方(仕方, イベントループ.create_proxy())?;

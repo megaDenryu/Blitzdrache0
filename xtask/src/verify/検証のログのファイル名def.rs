@@ -6,8 +6,8 @@
 
 use std::process::Command;
 
-use super::協定世界時の時刻def::協定世界時の時刻;
 use super::検証列errordef::検証列Error;
+use blitz_log::協定世界時の時刻;
 
 const ブランチの名前の問い合わせ: &str = "--abbrev-ref";
 const 先端の短いハッシュの問い合わせ: &str = "--short";
@@ -26,7 +26,7 @@ impl 検証のログのファイル名 {
     pub fn try_fromブランチと先端と時刻() -> Result<Self, 検証列Error> {
         let ブランチの前置き = ブランチの名前を前置きへ写す(&try_ブランチまたは先端をgitから読む(ブランチの名前の問い合わせ)?);
         let 先端の短いハッシュ = try_ブランチまたは先端をgitから読む(先端の短いハッシュの問い合わせ)?;
-        let 時刻 = 協定世界時の時刻::try_いまを読む()?.文字列();
+        let 時刻 = 協定世界時の時刻::try_いまを読む().map_err(|_| 検証列Error::時計が1970年より前を指している)?.文字列();
         Ok(Self {
             拡張子を除く文字列: format!("{ブランチの前置き}{先端の短いハッシュ}_{時刻}"),
         })

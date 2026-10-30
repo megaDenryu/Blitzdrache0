@@ -9,8 +9,6 @@ mod sequence;
 mod tee;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
-#[path = "verify/協定世界時の時刻def.rs"]
-pub(crate) mod 協定世界時の時刻def;
 #[path = "verify/検証のログのファイル名def.rs"]
 mod 検証のログのファイル名def;
 #[path = "verify/検証のログ置き場def.rs"]

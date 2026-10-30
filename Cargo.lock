@@ -509,11 +509,13 @@ dependencies = [
  "blitz_editor_web_core",
  "blitz_engine",
  "blitz_file",
+ "blitz_log",
  "blitz_math",
  "blitz_render",
  "blitz_scene_conversion",
  "blitz_spec_editing_web",
  "blitz_story_editing_web",
+ "log",
  "sengen_egui",
  "serde",
  "serde_json",
@@ -554,6 +556,7 @@ dependencies = [
  "blitz_display",
  "blitz_editor_core",
  "egui",
+ "log",
  "qrcode",
  "rfd",
  "sengen_egui",
@@ -606,6 +609,14 @@ version = "0.1.0"
 dependencies = [
  "blitz_design",
  "blitz_math",
+]
+
+[[package]]
+name = "blitz_log"
+version = "0.1.0"
+dependencies = [
+ "blitz_file",
+ "log",
 ]
 
 [[package]]
@@ -4045,6 +4056,7 @@ dependencies = [
  "blitz_asset_compiler",
  "blitz_design_verification",
  "blitz_file",
+ "blitz_log",
  "blitz_math",
  "crossterm",
  "ctrlc",
