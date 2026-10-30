@@ -17,7 +17,7 @@ const 台帳: [(&str, usize); 14] = [
     ("blitz_math", 1),
     ("blitz_scene_conversion", 1),
     ("blitz_sim", 46),
-    ("blitz_world_execution", 9), // 世界実行のクレートの切り出しで、刻みを回す工程のテスト1件を、工程と一緒に blitz_app から移した。合計の件数は増えていない
+    ("blitz_world_execution", 9),
     ("xtask", 13),
 ];
 

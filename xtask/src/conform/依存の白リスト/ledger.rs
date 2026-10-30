@@ -128,7 +128,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 35] = [
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
-    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_scene_conversion", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームを知らない
+    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_scene_conversion", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]),                                    // 2つのゲームの規則の実装。winit・egui・blitz_display・blitz_appを知らない
     (
         "blitz_app",

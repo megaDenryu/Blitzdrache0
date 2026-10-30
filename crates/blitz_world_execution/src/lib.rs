@@ -29,5 +29,8 @@ mod 刻み数ぶんの固定刻みを回すtests;
 mod 動く個体の描画先def;
 #[path = "操作入力の配り.rs"]
 mod 操作入力の配り;
+#[cfg(feature = "test準備")]
+#[path = "操作入力の配りtest準備.rs"]
+mod 操作入力の配りtest準備;
 #[path = "時間def.rs"]
 mod 時間def;
