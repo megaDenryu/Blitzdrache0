@@ -5,9 +5,9 @@ use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::移動の観測結果;
 
 use super::contract::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
-use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use super::ゲームの規則;
 use super::ゲームの規則def::{ゲームの描画への供給, ゲームへの刻み入力, 物理の前の結果, 物理の結果, 物理への要求List};
+use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理, 呼ばれた処理の記録};
 use super::観測の記録::移動の観測の要約;
 use crate::時間def::固定刻みの番号;

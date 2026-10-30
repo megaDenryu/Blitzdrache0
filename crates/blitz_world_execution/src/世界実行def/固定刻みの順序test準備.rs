@@ -4,13 +4,13 @@ use blitz_game::確定済みの操作入力;
 use blitz_math::ラジアン;
 
 use super::contract::{刻み入力, 刻み結果, 読込済みチャンクの形の出どころ};
-use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
+use super::プレイヤーの描画先test準備::テスト用のプレイヤーの描画先;
 use super::世界実行;
 use super::世界実行の入口;
 use super::呼ばれた処理def::呼ばれた処理の記録;
-use crate::操作入力の配り::刻みごとの操作入力;
-use super::プレイヤーの描画先test準備::テスト用のプレイヤーの描画先;
 use super::順序を確かめるテスト用のゲームdef::順序を確かめるテスト用のゲーム;
+use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
+use crate::操作入力の配り::刻みごとの操作入力;
 use crate::時間def::固定刻みの番号;
 
 pub(super) use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理};

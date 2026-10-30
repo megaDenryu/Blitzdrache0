@@ -9,8 +9,8 @@ use blitz_math::大域ワールド位置;
 use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 
 use super::ゲーム状態の台帳;
-use crate::時間def::描画補間の割合;
 use crate::世界実行def::個体の識別子::エンティティID;
+use crate::時間def::描画補間の割合;
 
 impl ゲーム状態の台帳 {
     /// 描画へ渡す指定の列を、前と現在の確定値をこの描画の割合で混ぜた値へ作り直す。

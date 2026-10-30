@@ -8,8 +8,8 @@
 #[cfg(test)]
 #[path = "テストツール/契約.rs"]
 mod 契約;
+#[path = "テストツール/時間進行の構成値test準備.rs"]
+mod 時間進行の構成値test準備;
 #[cfg(test)]
 #[path = "テストツール/法則.rs"]
 mod 法則;
-#[path = "テストツール/時間進行の構成値test準備.rs"]
-mod 時間進行の構成値test準備;

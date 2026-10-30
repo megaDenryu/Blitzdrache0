@@ -29,6 +29,9 @@ mod instrument;
 mod shape_version_record;
 #[path = "世界実行def/summary.rs"]
 mod summary;
+#[cfg(feature = "テスト準備")]
+#[path = "世界実行def/カメラの入力test準備.rs"]
+mod カメラの入力test準備;
 #[path = "世界実行def/カメラの配線.rs"]
 mod カメラの配線;
 #[cfg(test)]
@@ -37,13 +40,13 @@ mod カメラの配線tests;
 #[cfg(test)]
 #[path = "世界実行def/カメラの配線のポートtest準備.rs"]
 mod カメラの配線のポートtest準備;
-#[cfg(feature = "テスト準備")]
-#[path = "世界実行def/カメラの入力test準備.rs"]
-mod カメラの入力test準備;
 #[path = "世界実行def/ゲームの規則def.rs"]
 pub(crate) mod ゲームの規則def;
 #[path = "世界実行def/ゲーム状態の台帳def.rs"]
 mod ゲーム状態の台帳def;
+#[cfg(any(test, feature = "テスト準備"))]
+#[path = "世界実行def/プレイヤーの描画先test準備.rs"]
+pub(crate) mod プレイヤーの描画先test準備;
 #[path = "世界実行def/世界の形のポート.rs"]
 pub(crate) mod 世界の形のポート;
 #[path = "世界実行def/世界実行の入口def.rs"]
@@ -52,8 +55,6 @@ mod 世界実行の入口def;
 mod 世界実行の入口の実装;
 #[path = "世界実行def/個体の識別子.rs"]
 pub(crate) mod 個体の識別子;
-#[path = "世界実行def/刻み境界で確定したプレイヤーdef.rs"]
-pub(crate) mod 刻み境界で確定したプレイヤーdef;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
 mod 刻みの所要時間の分布def;
 #[cfg(feature = "テスト準備")]
@@ -64,6 +65,8 @@ mod 刻みの秒数;
 #[cfg(test)]
 #[path = "世界実行def/刻み入力tests.rs"]
 mod 刻み入力tests;
+#[path = "世界実行def/刻み境界で確定したプレイヤーdef.rs"]
+pub(crate) mod 刻み境界で確定したプレイヤーdef;
 #[cfg(test)]
 #[path = "世界実行def/呼ばれた処理def.rs"]
 mod 呼ばれた処理def;
@@ -71,9 +74,6 @@ mod 呼ばれた処理def;
 mod 問い合わせ件数の分布def;
 #[path = "世界実行def/問い合わせ件数別の刻みの所要時間.rs"]
 mod 問い合わせ件数別の刻みの所要時間;
-#[cfg(any(test, feature = "テスト準備"))]
-#[path = "世界実行def/プレイヤーの描画先test準備.rs"]
-pub(crate) mod プレイヤーの描画先test準備;
 #[cfg(test)]
 #[path = "世界実行def/固定刻みの順序tests.rs"]
 mod 固定刻みの順序tests;
@@ -92,9 +92,9 @@ mod 順序を確かめるテスト用のゲームdef;
 
 pub(crate) use crate::ゲームの操作入力を確定する口def::ゲームの操作入力を確定する口;
 pub(crate) use crate::ゲーム画面の表示内容def::ゲーム画面の表示内容;
+pub(crate) use crate::操作入力の配り::刻みごとの操作入力;
 pub use 世界実行の入口def::世界実行の入口;
 pub use 刻みの秒数::ゲーム更新の刻みの長さ;
-pub(crate) use crate::操作入力の配り::刻みごとの操作入力;
 pub use 遊ばない起動の世界実行def::遊ばない起動の世界実行;
 
 use blitz_engine::高さ場::高さ場の読み口;

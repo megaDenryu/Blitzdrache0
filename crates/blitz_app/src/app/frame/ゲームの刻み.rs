@@ -11,9 +11,9 @@
 
 use super::super::アプリ;
 use crate::error::起動Error;
+use blitz_world_execution::ホストの面::try_刻み数ぶんの固定刻みを回す;
 use blitz_world_execution::ホストの面::刻み結果;
 use blitz_world_execution::ホストの面::進める刻み数;
-use blitz_world_execution::ホストの面::try_刻み数ぶんの固定刻みを回す;
 
 impl アプリ {
     pub(in crate::app) fn try_この描画の刻み数だけゲームを進める(&mut self, 刻み数: 進める刻み数) -> Result<刻み結果, 起動Error> {

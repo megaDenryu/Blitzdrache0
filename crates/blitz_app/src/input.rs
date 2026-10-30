@@ -13,10 +13,10 @@ mod ingest;
 mod カメラの操作意図tests;
 #[path = "input/カメラ操作の適用の方式def.rs"]
 mod カメラ操作の適用の方式def;
-#[path = "input/ゲーム操作のキー.rs"]
-mod ゲーム操作のキー;
 #[path = "input/ゲームの操作入力を確定する口の実装.rs"]
 mod ゲームの操作入力を確定する口の実装;
+#[path = "input/ゲーム操作のキー.rs"]
+mod ゲーム操作のキー;
 #[cfg(test)]
 #[path = "input/入力状態test準備.rs"]
 pub(crate) mod 入力状態test準備;

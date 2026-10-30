@@ -22,11 +22,11 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_rules` / `blitz_math` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
-| `crates/blitz_app` | 起動バイナリ 兼 コンポジションルート。ウィンドウ生成と依存の配線のみ | unsafe禁止。ロジックを書かない |
+| `crates/blitz_app` | 起動バイナリ 兼 コンポジションルート(ホスト)。ウィンドウ生成・レンダラーと資源の配線・視点とカメラの追従・1描画の工程の並び・入力の取り込み・画面へ重ねるUI・起動引数からの変換と、世界実行のクレートとゲームの規則の実装のクレートの配線 | unsafe禁止。ゲームの世界を進めるロジックは世界実行のクレートへ置き、ここには書かない |
 | `crates/blitz_appearance` | 見え方の描画入力の組み立て(裁定待ちの語)。空・大気・遠方環境・照明と露出の方式・視点の毎フレームの描画入力と、その継続状態(時刻・焼き直しの判断・視点の履歴)を作る。ゲームとエディターが共有する | unsafe禁止。blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない |
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
@@ -43,11 +43,13 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
 | `crates/blitz_esca` | ゲーム『Esca』のロジック層。旅行者の居場所・意図・出来事・歩行の規則と、地点と経路(区域・通り口・経路の開閉)と、旅の1刻みの組み立て | unsafe禁止。blitz_design と blitz_math と thiserror と graphite 以外に依存しない |
 | `crates/blitz_game` | ゲームロジック層。クソゲー1本目「キツネの場所巡り」の状態・進行・操作の意味付け | unsafe禁止。blitz_math と blitz_design 以外に依存しない |
+| `crates/blitz_game_rules` | ゲームの規則の実装。具体のゲーム「キツネの場所巡り」「歩くだけ」の `ゲームの規則` の実装と、2つが共有するプレイヤーのエンティティID・読込時の向き・決定的な操作の台本・ゲーム操作の出どころ。世界実行のクレートの上に載る(参照: `_doc/設計/世界実行のクレートの切り出しの実装の設計.md`) | unsafe禁止。blitz_world_execution・blitz_game・blitz_engine・blitz_math・blitz_render 以外に依存しない。winit・egui・blitz_display・blitz_app を知らない |
 | `crates/blitz_math` | 座標系フレームと単位を区別する数学型 | unsafe禁止。glam型を公開APIへ露出しない |
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_scene_conversion` | 描画の形式への変換(裁定待ちの語)。エンジンのシーンデータを、レンダラーの描画シーン素材と、アプリの台帳が受け取る登録(可視判定の材料とプリミティブ描画項目)へ写す。ゲームとエディターが同じ変換の関数を呼ぶ | unsafe禁止。blitz_design・blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない。カタログもファイルも起動引数も知らない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_shader_spirv` | ビルド時に `shaders/` の Slang を SPIR-V へコンパイルするビルドスクリプトと、そのバイト列。実行時の処理を持たない | unsafe禁止。依存ゼロ。blitz_renderを知らない |
 | `crates/blitz_sim` | 布・介入の数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
+| `crates/blitz_world_execution` | 世界実行のクレート。ゲームの世界を作って固定刻みで進め、描画への供給を答える。`世界実行`・`ゲームの規則` とその入出力の型・ゲーム状態の台帳・世界の形のポート・プレイヤーカメラの配線・時間の値の型と刻み数を決める機構・ゲーム操作の適用の方式を持つ。ホスト(blitz_app やエディター)から呼ばれる(参照: 同設計) | unsafe禁止。blitz_design・blitz_engine・blitz_game・blitz_math・blitz_render・blitz_scene_conversion・thiserror 以外に依存しない。winit・egui・blitz_display・blitz_app・具体のゲームのクレートを知らない |
 | `crates/blitz_terrain_bake` | 地形の焼き(裁定待ちの語)。高さ格子と地表材質の重み格子から、詳細段つきの地面の描画対象と地表の面の問い合わせを作る。アセットコンパイラとエディターが同じ焼きの関数を呼ぶ | unsafe禁止。blitz_collision・blitz_engine・blitz_math・thiserror 以外に依存しない。ファイルも安定IDもアセットコンパイラのコンパイル係も知らない |
 
 ## ライブラリ採用方針

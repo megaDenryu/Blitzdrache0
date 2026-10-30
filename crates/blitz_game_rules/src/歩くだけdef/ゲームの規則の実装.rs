@@ -5,13 +5,13 @@ use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::歩くだけのゲームの状態;
 
 use super::歩くだけ;
-use blitz_world_execution::ゲームの面::固定刻みの番号;
-use blitz_world_execution::ゲームの面::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 use crate::キツネのプレイヤー::キツネのプレイヤーを確定する;
 use blitz_world_execution::ゲームの面::刻み境界で確定したプレイヤー;
-use blitz_world_execution::ゲームの面::{ゲームの描画への供給, ゲームの規則, ゲームへの刻み入力, 周期を持たないKind, 物理の前の結果, 物理の結果, 物理への要求List};
+use blitz_world_execution::ゲームの面::固定刻みの番号;
 use blitz_world_execution::ゲームの面::地面の高さ;
 use blitz_world_execution::ゲームの面::移動の観測の要約;
+use blitz_world_execution::ゲームの面::{ゲームの描画への供給, ゲームの規則, ゲームへの刻み入力, 周期を持たないKind, 物理の前の結果, 物理の結果, 物理への要求List};
+use blitz_world_execution::ゲームの面::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 
 impl ゲームの規則 for 歩くだけ {
     type 周期 = 周期を持たないKind;

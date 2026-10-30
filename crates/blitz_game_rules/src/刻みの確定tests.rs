@@ -16,15 +16,15 @@ use blitz_game::確定済みの操作入力;
 use blitz_math::{メートル, ラジアン, 大域メートル};
 use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 
-use blitz_world_execution::ゲームの面::{ゲーム用高さ場, 刻み入力, 読込済みチャンクの形の出どころ};
 use crate::キツネの場所巡りdef::キツネの場所巡り;
 use crate::ゲーム操作の出どころ;
-use blitz_world_execution::ゲームの面::ゲーム操作の適用の方式;
 use blitz_world_execution::ゲームの面::ゲームの規則;
+use blitz_world_execution::ゲームの面::ゲーム操作の適用の方式;
+use blitz_world_execution::ゲームの面::テスト用のプレイヤーの描画先;
 use blitz_world_execution::ゲームの面::世界実行;
 use blitz_world_execution::ゲームの面::世界実行の入口;
 use blitz_world_execution::ゲームの面::刻みごとの操作入力;
-use blitz_world_execution::ゲームの面::テスト用のプレイヤーの描画先;
+use blitz_world_execution::ゲームの面::{ゲーム用高さ場, 刻み入力, 読込済みチャンクの形の出どころ};
 use blitz_world_execution::ゲームの面::{固定刻みの番号, 描画補間の割合};
 
 fn 平坦な高さ場を作る() -> 高さ場 {
