@@ -15,7 +15,7 @@ pub(in crate::app) use route::{時間再構成の観測の局面, 検収の経�
 
 use super::報告要求def::報告要求;
 use super::時間帯::撮影の有無;
-use super::時間進行配線def::描画機会の番号;
+use crate::動いている世界::描画機会の番号;
 use crate::cli::{フレームダンプ指定, 読み戻し検収起動設定, 起動モード};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;

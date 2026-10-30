@@ -1,0 +1,27 @@
+//! `--cloth-xpbd-reference-shape <文字列>`の文字列と参照比較の題材の形の相互の変換。題材の形の選択肢は動いている世界の木が持ち、
+//! 起動引数の綴りはここだけが持つ。解析と綴りの2つを同じファイルに置くのは、2つが同じ綴りの表の両向きであり、片方だけを直して食い違わせないためである。
+//! 型の側ではなくここに置くのは、型が動いている世界の木にあり、木の外では型へ`impl`を書けないためである。
+
+use super::{参照比較の題材の形, 起動引数の解析Error};
+
+pub(super) fn try_参照比較の題材の形を読む(文字列: &str) -> Result<参照比較の題材の形, 起動引数の解析Error> {
+    match 文字列 {
+        "vertical-top-row" => Ok(参照比較の題材の形::垂直に吊るして上端の行を固定),
+        "horizontal-top-row" => Ok(参照比較の題材の形::水平に敷いて上端の行を固定),
+        "horizontal-two-edges" => Ok(参照比較の題材の形::水平に敷いて上端の行と右端の列を固定),
+        "horizontal-one-point" => Ok(参照比較の題材の形::水平に敷いて上端の左の一点を固定),
+        _ => Err(起動引数の解析Error::参照比較の題材の形不正(format!(
+            "vertical-top-row / horizontal-top-row / horizontal-two-edges / horizontal-one-point のいずれかでない({文字列})"
+        ))),
+    }
+}
+
+/// 報告の行へ書く文字列。`try_参照比較の題材の形を読む`の逆である。
+pub(crate) fn 参照比較の題材の形の引数の綴り(形: 参照比較の題材の形) -> &'static str {
+    match 形 {
+        参照比較の題材の形::垂直に吊るして上端の行を固定 => "vertical-top-row",
+        参照比較の題材の形::水平に敷いて上端の行を固定 => "horizontal-top-row",
+        参照比較の題材の形::水平に敷いて上端の行と右端の列を固定 => "horizontal-two-edges",
+        参照比較の題材の形::水平に敷いて上端の左の一点を固定 => "horizontal-one-point",
+    }
+}

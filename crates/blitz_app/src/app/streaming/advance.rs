@@ -13,7 +13,7 @@ use blitz_render::レンダラー;
 
 use super::ストリーミング配線;
 use crate::app::draw_bundle_ledger::描画束の台帳;
-use crate::app::時間進行配線def::描画機会の番号;
+use crate::動いている世界::描画機会の番号;
 use crate::error::起動Error;
 
 /// その描画のストリーミングを進めるために、配線の外から要る材料。6つは毎回そろって渡るため1つの値で持つ。

@@ -4,14 +4,12 @@ use std::time::Instant;
 
 use blitz_math::{パーセンタイル順位, 昇順に並べた標本List, 順位から添字を選ぶ規則};
 
-use crate::cli::起動モード;
-
 pub(crate) const ウォームアップフレーム数: u32 = 120;
 const 突発遅延境界MS: f64 = 25.0;
 /// この統計が添字を選ぶ規則。寄せる前からこの規則であり、報告の値を動かさないために変えない。
 const 添字を選ぶ規則: 順位から添字を選ぶ規則 = 順位から添字を選ぶ規則::件数を基準にした切り上げの1つ手前;
 
-pub(super) struct フレーム間隔計測 {
+pub(crate) struct フレーム間隔計測 {
     前回開始: Option<Instant>,
     呼出回数: u32,
     間隔一覧ms: Vec<f64>,
@@ -28,15 +26,16 @@ pub(crate) struct フレーム時間統計 {
 }
 
 impl フレーム間隔計測 {
-    pub(super) fn new(モード: 起動モード) -> Self {
+    /// 標本の容量は、描画機会の数が決まった実行がウォームアップの後に貯める本数であり、起動モードから決める側が値で渡す。
+    pub(crate) fn new(標本容量: usize) -> Self {
         Self {
             前回開始: None,
             呼出回数: 0,
-            間隔一覧ms: Vec::with_capacity(標本容量(モード)),
+            間隔一覧ms: Vec::with_capacity(標本容量),
         }
     }
 
-    pub(super) fn 記録する(&mut self) {
+    pub(crate) fn 記録する(&mut self) {
         let 今 = Instant::now();
         if let Some(前回開始) = self.前回開始
             && self.呼出回数 >= ウォームアップフレーム数
@@ -50,15 +49,6 @@ impl フレーム間隔計測 {
     pub(crate) fn 集計する(&self) -> Option<フレーム時間統計> {
         フレーム間隔から統計を集計する(&self.間隔一覧ms)
     }
-}
-
-pub(crate) fn 標本容量(モード: 起動モード) -> usize {
-    let 容量 = match モード {
-        起動モード::段差走査実行 { 走査指定 } => 走査指定.描画機会の総数().saturating_sub(ウォームアップフレーム数),
-        起動モード::スモーク実行 { 描画機会の数 } | 起動モード::ベンチ実行 { 描画機会の数 } => 描画機会の数.saturating_sub(ウォームアップフレーム数),
-        起動モード::無期限実行 => 0,
-    };
-    usize::try_from(容量).unwrap_or_else(|_| panic!("フレーム数がusizeに収まらない"))
 }
 
 pub(crate) fn フレーム間隔から統計を集計する(間隔一覧ms: &[f64]) -> Option<フレーム時間統計> {

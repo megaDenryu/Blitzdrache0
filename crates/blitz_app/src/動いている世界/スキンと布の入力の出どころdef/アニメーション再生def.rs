@@ -7,13 +7,13 @@ use blitz_engine::{
 };
 use blitz_math::秒;
 
-use crate::cli::アニメーションのブレンド係数;
+use crate::動いている世界::アニメーションのブレンド係数;
 
 /// ブレンドの主クリップと副クリップの名前(Foxの歩き/走り)。無ければ先頭から順に選ぶ。
 const 主クリップ名: &str = "Walk";
 const 副クリップ名: &str = "Run";
 
-pub(in crate::app) struct アニメーション再生 {
+pub(crate) struct アニメーション再生 {
     スキン: スキンデータ,
     主クリップ: アニメーションクリップ,
     副クリップ: Option<アニメーションクリップ>,
@@ -22,7 +22,7 @@ pub(in crate::app) struct アニメーション再生 {
 impl アニメーション再生 {
     /// クリップが1本も無い(または スキンが無い)シーンでは`None`(静的表示)。
     /// 名前がWalk/Runのクリップを優先し、無ければ先頭の2本を主/副に選ぶ。
-    pub(in crate::app) fn new(スキン: Option<スキンデータ>, クリップ一覧: Vec<アニメーションクリップ>) -> Option<Self> {
+    pub(crate) fn new(スキン: Option<スキンデータ>, クリップ一覧: Vec<アニメーションクリップ>) -> Option<Self> {
         let スキン = スキン?;
         let mut 残り: Vec<アニメーションクリップ> = クリップ一覧;
         if 残り.is_empty() {

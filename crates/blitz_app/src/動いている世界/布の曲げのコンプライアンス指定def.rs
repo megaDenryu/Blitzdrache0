@@ -1,8 +1,15 @@
 //! `--cloth-xpbd-reference-bending <曲げのコンプライアンス>`が受け取る布の曲げのコンプライアンス(毎ニュートンメートル)。
 //! 0以上の有限値だけを受け取り、blitz_simの`曲げのコンプライアンス`へ写す。距離のコンプライアンス(メートル毎ニュートン)の指定と別の型にするのは、
-//! 次元が違う2つの値が起動設定の中で取り違えられないようにするためである。
+//! 次元が違う2つの値が起動設定の中で取り違えられないようにするためである。文字列からの解析は起動引数を読む側が持ち、この型は数の受理だけを持つ。
 
-use super::起動引数の解析error::起動引数の解析Error;
+use thiserror::Error;
+
+/// 布の曲げのコンプライアンスが受け取れない値だったこと。
+#[derive(Debug, Error)]
+pub(crate) enum 布の曲げのコンプライアンス指定の生成Error {
+    #[error("0以上の有限値でない({実測})")]
+    範囲の外 { 実測: f32 },
+}
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
@@ -16,10 +23,9 @@ impl Default for 布の曲げのコンプライアンス指定 {
 }
 
 impl 布の曲げのコンプライアンス指定 {
-    pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
-        let 値: f32 = 文字列.parse().map_err(|_| 起動引数の解析Error::布の曲げのコンプライアンス不正(format!("数として読めない({文字列})")))?;
+    pub(crate) fn try_new(値: f32) -> Result<Self, 布の曲げのコンプライアンス指定の生成Error> {
         if !値.is_finite() || 値 < 0.0 {
-            return Err(起動引数の解析Error::布の曲げのコンプライアンス不正(format!("0以上の有限値でない({値})")));
+            return Err(布の曲げのコンプライアンス指定の生成Error::範囲の外 { 実測: 値 });
         }
         Ok(Self(値))
     }

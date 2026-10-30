@@ -15,7 +15,7 @@ pub(crate) fn printレンダラーcpu区間(時間一覧: &[blitz_render::CPU区
 }
 
 fn print区間の統計の行(名前: &str, 時間一覧: Vec<f64>) {
-    let Some(統計) = crate::app::フレーム間隔から統計を集計する(&時間一覧) else {
+    let Some(統計) = crate::動いている世界::フレーム間隔から統計を集計する(&時間一覧) else {
         return;
     };
     println!(

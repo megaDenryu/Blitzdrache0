@@ -12,7 +12,7 @@
 use blitz_engine::カメラの操作意図;
 
 use super::super::アプリ;
-use super::super::時間進行配線def::この描画の時間の進み;
+use crate::動いている世界::この描画の時間の進み;
 use crate::error::起動Error;
 
 impl アプリ {

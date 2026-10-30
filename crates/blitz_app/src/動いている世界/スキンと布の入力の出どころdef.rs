@@ -10,19 +10,16 @@ mod アニメーション再生def;
 #[path = "スキンと布の入力の出どころdef/布の配線def.rs"]
 mod 布の配線def;
 
-pub(in crate::app) use アニメーション再生def::アニメーション再生;
+pub(crate) use アニメーション再生def::アニメーション再生;
 
 use blitz_math::秒;
-use blitz_render::{レンダラー, 寸法を決めたシーンを描く場所, 布フレーム入力, 提示画像の中のカーソルの位置};
+use blitz_render::{寸法を決めたシーンを描く場所, 布フレーム入力, 提示画像の中のカーソルの位置};
 
-use crate::app::布の参照比較def::布の参照比較;
-use crate::app::布の構築::布プリセット;
-use crate::cli::アニメーションのブレンド係数;
-use crate::error::起動Error;
+use crate::動いている世界::{アニメーションのブレンド係数, 動いている世界Error, 布の参照比較, 布プリセット};
 use blitz_world_execution::ホストが使う名前::進める刻み数;
 use 布の配線def::布の配線;
 
-pub(in crate::app) struct スキンと布の入力の出どころ {
+pub(crate) struct スキンと布の入力の出どころ {
     アニメーション: Option<アニメーション再生>, // スキンを付けた束のスキン行列を計算する。スキンを付けていなければ`None`
     アニメーション時刻: 秒,                     // その描画で進めた刻み数×基本刻みで歩進する
     布の配線: 布の配線,
@@ -30,7 +27,7 @@ pub(in crate::app) struct スキンと布の入力の出どころ {
 
 impl スキンと布の入力の出どころ {
     /// スキンと布の題材はカタログを読んで初めて決まるため、起動の最初はどちらも付けていない状態で始める。
-    pub(in crate::app) fn 何も付けていない状態から始める() -> Self {
+    pub(crate) fn 何も付けていない状態から始める() -> Self {
         Self {
             アニメーション: None,
             アニメーション時刻: 秒::new(0.0),
@@ -38,43 +35,44 @@ impl スキンと布の入力の出どころ {
         }
     }
 
-    pub(in crate::app) fn set起動時のスキンと布(&mut self, アニメーション: Option<アニメーション再生>, 布プリセット: Option<布プリセット>, 布の参照比較: Option<布の参照比較>) {
+    pub(crate) fn set起動時のスキンと布(&mut self, アニメーション: Option<アニメーション再生>, 布プリセット: Option<布プリセット>, 布の参照比較: Option<布の参照比較>) {
         self.アニメーション = アニメーション;
         self.布の配線.set起動時の布(布プリセット, 布の参照比較);
     }
 
     /// 起動時の束を外したフレームから、スキン行列も布の入力も作らない。
-    pub(in crate::app) fn 描画束と一緒にスキンと布を外す(&mut self) {
+    pub(crate) fn 描画束と一緒にスキンと布を外す(&mut self) {
         self.アニメーション = None;
         self.布の配線.描画束と一緒に布を外す();
     }
 
     /// スキンを付けて載せ直した束のスキン行列の出どころを書き換える。束を足し終えた後に呼ぶ。
-    pub(in crate::app) fn set載せ直した束のスキン(&mut self, アニメーション: Option<アニメーション再生>) {
+    pub(crate) fn set載せ直した束のスキン(&mut self, アニメーション: Option<アニメーション再生>) {
         self.アニメーション = アニメーション;
     }
 
     /// 布を付けて載せ直した束の布の入力の出どころを書き換える。束を足し終えた後に呼ぶ。
-    pub(in crate::app) fn set載せ直した束の布(&mut self, プリセット: 布プリセット, 参照比較: Option<布の参照比較>) {
+    pub(crate) fn set載せ直した束の布(&mut self, プリセット: 布プリセット, 参照比較: Option<布の参照比較>) {
         self.布の配線.set載せ直した束の布(プリセット, 参照比較);
     }
 
-    pub(in crate::app) fn アニメーション時刻を進める(&mut self, この描画で進んだゲームの時間: 秒) {
+    pub(crate) fn アニメーション時刻を進める(&mut self, この描画で進んだゲームの時間: 秒) {
         self.アニメーション時刻 = self.アニメーション時刻 + この描画で進んだゲームの時間;
     }
 
     /// スキンを付けていない描画では`None`を返し、描画入力はスキン行列を持たない。
-    pub(in crate::app) fn calcスキン行列(&self, ブレンド: アニメーションのブレンド係数) -> Option<Vec<[f32; 16]>> {
+    pub(crate) fn calcスキン行列(&self, ブレンド: アニメーションのブレンド係数) -> Option<Vec<[f32; 16]>> {
         self.アニメーション.as_ref().map(|再生| 再生.calcスキン行列(self.アニメーション時刻, ブレンド))
     }
 
-    pub(in crate::app) fn try_この描画の布入力を作る(
+    pub(crate) fn try_この描画の布入力を作る(
         &mut self, 掴み: Option<提示画像の中のカーソルの位置>, 場所: 寸法を決めたシーンを描く場所, 刻み数: 進める刻み数
-    ) -> Result<Option<布フレーム入力>, 起動Error> {
+    ) -> Result<Option<布フレーム入力>, 動いている世界Error> {
         self.布の配線.try_この描画の入力を作る(掴み, 場所, 刻み数)
     }
 
-    pub(in crate::app) fn 終了時に布を参照計算と突き合わせる(&self, レンダラー: Option<&レンダラー>) {
-        self.布の配線.終了時に参照計算と突き合わせる(レンダラー);
+    /// 参照比較の方式で起動したときだけ在る、終了時にCPUの参照計算と突き合わせる材料。読み戻しと報告は貸し先が行う。
+    pub(crate) fn 布の参照比較を見る(&self) -> Option<&布の参照比較> {
+        self.布の配線.参照比較を見る()
     }
 }

@@ -15,8 +15,8 @@ mod 曲げの剛性;
 use blitz_render::レンダラーError;
 use blitz_render::布素材def::布の読み戻し;
 
-use crate::app::布の参照比較def::布の参照比較;
 use crate::cli::参照比較の題材の形;
+use crate::動いている世界::布の参照比較;
 
 pub(crate) fn print布の参照比較(比較: &布の参照比較, 読み戻し: Option<Result<Option<布の読み戻し>, レンダラーError>>) {
     lines::print題材の行(比較);

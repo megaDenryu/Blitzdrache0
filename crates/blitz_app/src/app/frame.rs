@@ -28,12 +28,12 @@ use winit::event_loop::ActiveEventLoop;
 
 use super::アプリ;
 use super::ゲームのウインドウdef::ゲームのウインドウ;
-use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
+use super::描画機会の続きdef::描画機会の続き;
+use crate::動いている世界::描画機会の番号;
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_world_execution::ホストが使う名前::刻み結果;
 
-pub(crate) use super::視点の配線def::フレーム視点;
 pub(super) use 描画入力::{描画の計測つまみ, 描画入力が借りる受け皿, 描画入力の出どころ};
 
 impl アプリ {
@@ -51,7 +51,8 @@ impl アプリ {
         let 待ち合わせ = self.自己操作.この描画の前に書き換えの適用を待ち始める(描画機会の番号);
         match self.try_ホットリロードを確認する(待ち合わせ).and_then(|()| self.try_描画機会を通す(描画機会の番号)) {
             Ok(刻み結果::継続) => {
-                if self.時間進行.次の描画機会へ進める() == 描画機会の続き::描画機会の総数に達した {
+                self.時間進行.次の描画機会へ進める();
+                if 描画機会の続き::calc進めた後の続き(self.時間進行.現在の描画機会の番号(), self.描画機会の総数) == 描画機会の続き::描画機会の総数に達した {
                     event_loop.exit();
                 }
             }

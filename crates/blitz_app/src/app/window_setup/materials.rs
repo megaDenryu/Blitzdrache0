@@ -4,10 +4,8 @@
 //! 位置で並べた引数とタプルの戻り値をやめるのは、どちらも取り違えを型が止められないためである。引数側は同じ
 //! `bool`が3つ並び、戻り値側は`Option`が2つ並んでいて、順序を入れ替えてもコンパイルが通っていた。
 
-use super::super::スキンと布の入力の出どころdef::アニメーション再生;
-use super::super::布の参照比較def::布の参照比較;
-use super::super::布の構築::布プリセット;
-use crate::cli::{布モード, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
+use crate::動いている世界::{アニメーション再生, 布の参照比較, 布プリセット};
+use crate::cli::{布の作り方, 描画対象の並べ方, 粒子表示モード, 起動時シーン};
 use crate::実行時アセット置き場def::実行時アセット置き場;
 use crate::画面へ重ねるui::画面へ重ねるUI;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
@@ -20,7 +18,7 @@ pub(in crate::app) struct 読み込む世界の材料<'材料> {
     pub(in crate::app) 描画対象の並べ方: 描画対象の並べ方,
     pub(in crate::app) 大域平行移動: blitz_math::大域ワールド位置, // --global-offsetが世界全体へ加える平行移動。描画の基準原点へ最後に合成する
     pub(in crate::app) チャンク一辺: Option<blitz_engine::チャンク一辺>,
-    pub(in crate::app) 布モード: 布モード,
+    pub(in crate::app) 布の作り方: 布の作り方,
     pub(in crate::app) 基本刻み: blitz_math::秒, // 時間の規律の正本から注入した固定刻み1本の長さ。布の刻み幅はこの値から作る
 }
 

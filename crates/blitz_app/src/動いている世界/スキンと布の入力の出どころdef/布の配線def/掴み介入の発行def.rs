@@ -13,12 +13,12 @@ use blitz_sim::拘束グラフ::目標拘束添字;
 use blitz_world_execution::ホストが使う名前::進める刻み数;
 
 /// 掴み操作のエッジ検出と、その描画ぶんの介入一覧の発行。
-pub(in crate::app) struct 掴み介入の発行 {
+pub(super) struct 掴み介入の発行 {
     直前フレームで掴んでいたか: bool,
 }
 
 impl 掴み介入の発行 {
-    pub(in crate::app) fn 掴んでいない状態から始める() -> Self {
+    pub(super) fn 掴んでいない状態から始める() -> Self {
         Self {
             直前フレームで掴んでいたか: false
         }
@@ -26,7 +26,7 @@ impl 掴み介入の発行 {
 
     /// その描画でGPUへ渡す介入一覧を作る。目標位置が`None`なのは掴んでいない描画である。
     /// 刻みを1本も進めない描画では、掴み中の記憶を書き換えず空の一覧を返す。
-    pub(in crate::app) fn この描画の介入一覧を作る(&mut self, 掴みの目標位置: Option<位置<ワールド>>, 掴みの拘束添字: 目標拘束添字, 刻み数: 進める刻み数) -> Vec<介入> {
+    pub(super) fn この描画の介入一覧を作る(&mut self, 掴みの目標位置: Option<位置<ワールド>>, 掴みの拘束添字: 目標拘束添字, 刻み数: 進める刻み数) -> Vec<介入> {
         if 刻み数.一本も進めないか() {
             return Vec::new();
         }

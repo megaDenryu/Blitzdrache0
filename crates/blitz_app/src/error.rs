@@ -16,6 +16,8 @@ mod 平行投影の完全な描き方の判定失敗の作り方;
 // 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
 pub(crate) enum 起動Error {
+    #[error(transparent)]
+    動いている世界の失敗(#[from] crate::動いている世界::動いている世界Error),
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
@@ -67,7 +69,7 @@ pub(crate) enum 起動Error {
     #[error("スキンメッシュ素材の生成に失敗した: {0}")]
     スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材の生成Error),
     #[error("布の構築に失敗した: {0}")]
-    布の構築失敗(#[from] crate::app::布の構築::布の構築Error),
+    布の構築失敗(#[from] crate::動いている世界::布の構築Error),
     #[error("シーンのスキン情報が不整合だった: {0}")]
     スキン整合性不正(String),
     #[error("フレームダンプに失敗した: {0}")]
@@ -88,8 +90,6 @@ pub(crate) enum 起動Error {
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
     世界の形を尋ねる口の失敗(#[from] blitz_world_execution::ホストが使う名前::世界の形を尋ねる口の実装Error),
-    #[error("遮蔽で決めた表示距離へカメラを書き換えられない: {0}")]
-    カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
     XPBD計測の拘束グラフ不正(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("XPBDの計測素材の生成に失敗した: {0}")]

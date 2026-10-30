@@ -18,7 +18,7 @@ use winit::window::Window;
 
 use blitz_engine::カメラ;
 
-use super::時間進行配線def::描画機会の番号;
+use crate::動いている世界::描画機会の番号;
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;

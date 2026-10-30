@@ -8,7 +8,7 @@
 use super::描画機会の番号def::描画機会の番号;
 use blitz_world_execution::ホストが使う名前::{描画補間の割合, 進める刻み数};
 
-pub(in crate::app) struct この描画の時間の進み {
+pub(crate) struct この描画の時間の進み {
     描画機会の番号: 描画機会の番号, // この描画機会の番号。検収の経路の判定と自己操作と画素内ずらしがこれを読む
     刻み数: 進める刻み数,
     補間の割合: 描画補間の割合,
@@ -21,15 +21,15 @@ impl この描画の時間の進み {
         }
     }
 
-    pub(in crate::app) fn 描画機会の番号(&self) -> 描画機会の番号 {
+    pub(crate) fn 描画機会の番号(&self) -> 描画機会の番号 {
         self.描画機会の番号
     }
 
-    pub(in crate::app) fn 刻み数(&self) -> 進める刻み数 {
+    pub(crate) fn 刻み数(&self) -> 進める刻み数 {
         self.刻み数
     }
 
-    pub(in crate::app) fn 補間の割合(&self) -> 描画補間の割合 {
+    pub(crate) fn 補間の割合(&self) -> 描画補間の割合 {
         self.補間の割合
     }
 }

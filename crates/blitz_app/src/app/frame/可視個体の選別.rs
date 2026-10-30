@@ -7,7 +7,7 @@
 //! 計測が無効な実行では時刻を1度も読まない。読むと既存の性能時系列の条件が指定なしで変わる。
 
 use super::super::アプリ;
-use super::フレーム視点;
+use crate::動いている世界::フレーム視点;
 use crate::error::起動Error;
 
 impl アプリ {

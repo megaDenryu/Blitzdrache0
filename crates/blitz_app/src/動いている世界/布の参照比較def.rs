@@ -5,7 +5,7 @@
 use blitz_sim::拘束グラフ::{拘束グラフの生成Error, 目標拘束のバッチ};
 use blitz_sim::{刻み幅, 布の参照計算, 布の参照計算Error, 布の参照計算の条件, 布の彩色済み拘束, 布の物性, 布データ, 曲げのコンプライアンス};
 
-use crate::cli::参照比較の題材の形;
+use crate::動いている世界::参照比較の題材の形;
 
 use blitz_world_execution::ホストが使う名前::進める刻み数;
 
