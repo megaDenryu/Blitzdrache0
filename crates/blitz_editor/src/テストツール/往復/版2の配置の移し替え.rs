@@ -20,7 +20,10 @@ fn 版2の保存を読むと窓の位置と大きさを残して並べ方を初�
     });
     let 設定 = エディターの利用者ごとの設定::try_from保存した内容(&serde_json::to_vec(&内容).unwrap()).unwrap();
     assert_eq!(設定.clone().into並べ方とシーンビューの状態().0, 設定から戻す並べ方::初めの並べ方へ戻す);
-    assert_eq!(設定.メインのウインドウ(), Some(メインのウインドウの位置と大きさ::new(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900))));
+    assert_eq!(
+        設定.メインのウインドウ(),
+        Some(メインのウインドウの位置と大きさ::from外側の左上と中の大きさ(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900)).unwrap())
+    );
     let (並べ方, 状態) = 設定.into並べ方とシーンビューの状態();
     assert_eq!(並べ方, 設定から戻す並べ方::初めの並べ方へ戻す);
     assert_eq!(状態.keys().copied().collect::<Vec<_>>(), vec![シーンビューの番号::最初の番号]);
@@ -44,7 +47,10 @@ fn 版1が書いていた内容は透視投影の完全な描き方として読�
         ]
     });
     let 設定 = エディターの利用者ごとの設定::try_from保存した内容(&serde_json::to_vec(&内容).unwrap()).unwrap();
-    assert_eq!(設定.メインのウインドウ(), Some(メインのウインドウの位置と大きさ::new(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900))));
+    assert_eq!(
+        設定.メインのウインドウ(),
+        Some(メインのウインドウの位置と大きさ::from外側の左上と中の大きさ(PhysicalPosition::new(-120, 64), PhysicalSize::new(1600, 900)).unwrap())
+    );
     let (並べ方, 状態) = 設定.into並べ方とシーンビューの状態();
     assert_eq!(並べ方, 設定から戻す並べ方::初めの並べ方へ戻す);
     let 期待する = crate::シーンビューの並びdef::保存したシーンビューの状態::from透視投影の完全な描き方の向きと距離(crate::シーンビューdef::カメラの向きと距離::new(
