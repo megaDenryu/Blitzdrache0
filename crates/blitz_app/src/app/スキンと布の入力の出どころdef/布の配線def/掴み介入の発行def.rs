@@ -10,7 +10,7 @@ use blitz_math::{ワールド, 位置};
 use blitz_sim::介入;
 use blitz_sim::拘束グラフ::目標拘束添字;
 
-use crate::app::進める刻み数;
+use blitz_world_execution::ホストが使う名前::進める刻み数;
 
 /// 掴み操作のエッジ検出と、その描画ぶんの介入一覧の発行。
 pub(in crate::app) struct 掴み介入の発行 {

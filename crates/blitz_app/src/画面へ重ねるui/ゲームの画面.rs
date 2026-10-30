@@ -4,16 +4,11 @@
 //! 本番のUI系統を新設せずeguiで代用するのは、1本目の役割が要求を記録することだからである
 //! (参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「第1段階の定義」の項目9)。
 //! この画面はマウスもキーも受け取らない。操作は共通入力層が確定してゲームの操作意図へ写すためである。
+//! 描く値の型`ゲーム画面の表示内容`は世界実行が作って運ぶため、世界実行の側(`crates/blitz_world_execution/src/ゲーム画面の表示内容def.rs`)にある。
 
 use blitz_game::ゲームの進行段階;
 
-/// そのフレームにゲームの画面が出す値。ゲームの状態から写した供給値であり、正本はゲームの状態である。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct ゲーム画面の表示内容 {
-    pub(crate) 進行段階: ゲームの進行段階,
-    pub(crate) 到達済みの目的地数: usize,
-    pub(crate) 目的地の総数: usize,
-}
+use blitz_world_execution::ホストが使う名前::ゲーム画面の表示内容;
 
 const 見出しの文字の大きさ: f32 = 44.0;
 const 案内の文字の大きさ: f32 = 20.0;
@@ -26,7 +21,7 @@ const 敷く板の色: egui::Color32 = egui::Color32::from_black_alpha(170);
 const 板の内側の余白: f32 = 28.0;
 
 pub(super) fn renderゲームの画面(ctx: &egui::Context, 表示内容: ゲーム画面の表示内容) {
-    match 表示内容.進行段階 {
+    match 表示内容.進行段階() {
         ゲームの進行段階::タイトル表示中 => renderタイトル(ctx),
         ゲームの進行段階::場所巡り中 => render場所巡りの進行(ctx, 表示内容),
         ゲームの進行段階::終了確認中 { .. } => {
@@ -64,7 +59,7 @@ fn render場所巡りの進行(ctx: &egui::Context, 表示内容: ゲーム画�
     egui::Area::new(egui::Id::new("キツネの場所巡りの進行")).anchor(egui::Align2::LEFT_TOP, egui::vec2(24.0, 24.0)).show(ctx, |ui| {
         敷く板を作る().show(ui, |ui| {
             ui.label(
-                egui::RichText::new(format!("巡った場所 {} / {}", 表示内容.到達済みの目的地数, 表示内容.目的地の総数))
+                egui::RichText::new(format!("巡った場所 {} / {}", 表示内容.到達済みの目的地数(), 表示内容.目的地の総数()))
                     .size(進行の文字の大きさ)
                     .color(文字の色)
                     .strong(),

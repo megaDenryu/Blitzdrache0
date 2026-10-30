@@ -4,11 +4,11 @@
 use super::error::実行時アセットの反映Error;
 use crate::app::streaming::{ストリーミングの有無, ストリーミング配線};
 use crate::ホットリロード::公開済みの実行時アセット一式;
-use crate::世界実行def::世界実行の入口;
 use blitz_scene_conversion::地表の層ごとのタイル素材;
+use blitz_world_execution::ホストが使う名前::世界実行の入口;
 
 pub(super) struct 検査を通った材料 {
-    pub(super) 高さ場: crate::世界実行def::contract::ゲーム用高さ場,
+    pub(super) 高さ場: blitz_world_execution::ホストが使う名前::ゲーム用高さ場,
     pub(super) 一辺: Option<blitz_engine::チャンク一辺>,
     pub(super) 地表の層のタイル: 地表の層ごとのタイル素材,
 }

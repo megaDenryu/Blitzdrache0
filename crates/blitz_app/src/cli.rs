@@ -12,8 +12,6 @@ mod types;
 mod xpbd並列方式の計測の要求;
 #[path = "cli/アニメーションのブレンド係数def.rs"]
 mod アニメーションのブレンド係数def;
-#[path = "cli/ゲーム操作の出どころdef.rs"]
-mod ゲーム操作の出どころdef;
 #[path = "cli/シーンの選択.rs"]
 mod シーンの選択;
 #[path = "cli/ストリーミングの値付きの引数.rs"]
@@ -78,7 +76,6 @@ pub(crate) use parse::try_引数を解析する;
 pub(crate) use types::{フレームダンプの書き出し先, フレームダンプ指定, 書き出す画像, 読み戻し検収起動設定, 起動モード, 起動設定};
 pub(crate) use xpbd並列方式の計測の要求::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 pub(crate) use アニメーションのブレンド係数def::アニメーションのブレンド係数;
-pub(crate) use ゲーム操作の出どころdef::ゲーム操作の出どころ;
 pub(crate) use シーンの選択::{
     世界Kind, 地形の夜灯り世界のシーン名, 地形世界Kind, 小物世界Kind, 差し替える生成物の対, 植生の検収世界Kind, 石の小屋の屋内の小物世界のシーン名, 起動時シーン
 };

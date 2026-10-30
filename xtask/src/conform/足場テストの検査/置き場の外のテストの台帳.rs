@@ -4,8 +4,8 @@
 //! 表記は、`crates/` の下のクレートのディレクトリ名と、`xtask` である。
 
 /// クレートの表記と、そのクレートの置き場の外にある足場テストでないテストの関数の件数。
-const 台帳: [(&str, usize); 12] = [
-    ("blitz_app", 31),
+const 台帳: [(&str, usize); 14] = [
+    ("blitz_app", 16),
     ("blitz_appearance", 6),
     ("blitz_asset_compiler", 5),
     ("blitz_collision", 5),
@@ -13,9 +13,11 @@ const 台帳: [(&str, usize); 12] = [
     ("blitz_display", 2),
     ("blitz_ecs", 6),
     ("blitz_engine", 2),
+    ("blitz_game_rules", 6),
     ("blitz_math", 1),
     ("blitz_scene_conversion", 1),
     ("blitz_sim", 46),
+    ("blitz_world_execution", 9),
     ("xtask", 13),
 ];
 

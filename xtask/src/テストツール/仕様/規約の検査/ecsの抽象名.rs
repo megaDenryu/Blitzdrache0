@@ -22,7 +22,7 @@ fn blitz_ecsの中で一般的なecsの抽象名を使うと違反になりほ�
         },
         配置の見本 {
             名前: "ほかのクレートは巻き添えにしない",
-            パス: "crates/blitz_app/src/世界実行def/個体の識別子.rs",
+            パス: "crates/blitz_world_execution/src/世界実行def/個体の識別子.rs",
             期待する違反の件数: 0,
         },
     ];

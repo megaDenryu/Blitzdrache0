@@ -379,11 +379,13 @@ dependencies = [
  "blitz_engine",
  "blitz_file",
  "blitz_game",
+ "blitz_game_rules",
  "blitz_math",
  "blitz_render",
  "blitz_scene_conversion",
  "blitz_shader_spirv",
  "blitz_sim",
+ "blitz_world_execution",
  "egui",
  "thiserror 2.0.19",
  "winit",
@@ -612,6 +614,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_game_rules"
+version = "0.1.0"
+dependencies = [
+ "blitz_engine",
+ "blitz_game",
+ "blitz_math",
+ "blitz_render",
+ "blitz_world_execution",
+]
+
+[[package]]
 name = "blitz_log"
 version = "0.1.0"
 dependencies = [
@@ -719,6 +732,19 @@ dependencies = [
  "blitz_collision",
  "blitz_engine",
  "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_world_execution"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_engine",
+ "blitz_game",
+ "blitz_math",
+ "blitz_render",
+ "blitz_scene_conversion",
  "thiserror 2.0.19",
 ]
 

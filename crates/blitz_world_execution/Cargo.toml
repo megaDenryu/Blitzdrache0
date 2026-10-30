@@ -1,0 +1,19 @@
+[package]
+name = "blitz_world_execution"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_game = { path = "../blitz_game" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+thiserror = { workspace = true }
+
+[features]
+"test準備" = []
