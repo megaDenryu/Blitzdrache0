@@ -20,8 +20,6 @@ mod チェックアウトのパスの宣言;
 mod テストツール;
 #[path = "ホットリロード.rs"]
 mod ホットリロード;
-#[path = "世界実行def.rs"]
-mod 世界実行def;
 #[path = "埋め込みのxpbdシェーダー.rs"]
 mod 埋め込みのxpbdシェーダー;
 #[path = "実行時アセット置き場def.rs"]

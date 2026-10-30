@@ -12,7 +12,7 @@ pub(in crate::app) use カタログの構築::try_カタログを構築して高
 use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, チャンク目録, 実行時シーンのファイル, 実行時シーンの読み込みError};
 
 use crate::error::起動Error;
-use crate::世界実行def::動く個体の描画先;
+use blitz_world_execution::ホストの面::動く個体の描画先;
 use crate::実行時アセット置き場def::実行時アセット置き場;
 use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 描画対象の並べ方, 束の描画入力};
 

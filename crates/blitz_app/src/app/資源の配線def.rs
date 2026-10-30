@@ -19,7 +19,7 @@ use blitz_render::地形詳細段選択;
 
 use super::streaming::{ストリーミングの有無, ストリーミング要約, ストリーミング配線};
 use crate::ホットリロード::ホットリローダー;
-use crate::世界実行def::contract::読込済みチャンクの形の出どころ;
+use blitz_world_execution::ホストの面::読込済みチャンクの形の出どころ;
 
 pub(in crate::app) struct 資源の配線 {
     ホットリローダー: ホットリローダー,

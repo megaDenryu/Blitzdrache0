@@ -11,7 +11,7 @@ use super::{streaming, アプリ};
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
-use crate::世界実行def::時間def::時間進行の構成値;
+use blitz_world_execution::ホストの面::時間進行の構成値;
 use crate::ホットリロード::ホットリローダー;
 use blitz_render::クリアカラー;
 use 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方def::遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方;

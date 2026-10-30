@@ -8,8 +8,9 @@ use blitz_math::ラジアン;
 use super::{カメラ操作の適用の方式, 入力状態};
 use crate::app::シーンの読み込み::起動時シーンのプレイヤーの描画先;
 use crate::cli::起動モード;
-use crate::世界実行def::時間def::進める刻み数;
-use crate::世界実行def::{世界実行, 世界実行の入口, 歩くだけ, 遊ばない起動の世界実行};
+use blitz_world_execution::ホストの面::進める刻み数;
+use blitz_game_rules::{歩くだけ};
+use blitz_world_execution::ホストの面::{世界実行, 世界実行の入口, 遊ばない起動の世界実行};
 
 fn 決定を押した入力状態() -> 入力状態 {
     入力状態::from決定のキーを押した直後の状態(カメラ操作の適用の方式::from起動モード(起動モード::無期限実行))

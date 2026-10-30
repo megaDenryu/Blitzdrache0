@@ -7,6 +7,8 @@ version.workspace = true
 workspace = true
 
 [dependencies]
+blitz_world_execution = { path = "../blitz_world_execution" }
+blitz_game_rules = { path = "../blitz_game_rules" }
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_design = { path = "../blitz_design" }
 blitz_file = { path = "../blitz_file" }
@@ -21,3 +23,6 @@ blitz_sim = { path = "../blitz_sim" }
 winit = { workspace = true }
 thiserror = { workspace = true }
 egui = { workspace = true }
+
+[dev-dependencies]
+blitz_world_execution = { path = "../blitz_world_execution", features = ["テスト準備"] }

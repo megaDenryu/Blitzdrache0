@@ -7,7 +7,7 @@
 use std::slice::Iter;
 
 use super::{値の引数, 起動引数の解析Error};
-use crate::世界実行def::ゲーム操作の出どころ;
+use blitz_game_rules::ゲーム操作の出どころ;
 
 /// `--game`に渡すクソゲー1本目の名前。CLIはプロセス境界のためASCIIで書く。
 const キツネの場所巡りの引数値: &str = "fox_tour";

@@ -23,7 +23,7 @@ pub(crate) use 描画機会の番号def::描画機会の番号;
 use blitz_math::秒;
 
 use crate::cli::起動モード;
-use crate::世界実行def::時間def::{固定刻みの進め方, 固定刻みの番号, 固定刻みの番号の持ち主, 時間進行の構成値, 進める刻み数};
+use blitz_world_execution::ホストの面::{固定刻みの進め方, 固定刻みの番号, 固定刻みの番号の持ち主, 時間進行の構成値, 進める刻み数};
 
 pub(in crate::app) struct 時間進行配線 {
     構成値: 時間進行の構成値,

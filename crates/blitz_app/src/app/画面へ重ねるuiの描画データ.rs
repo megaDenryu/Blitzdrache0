@@ -5,7 +5,7 @@
 use super::アプリ;
 use super::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::error::起動Error;
-use crate::世界実行def::contract::描画供給;
+use blitz_world_execution::ホストの面::描画供給;
 use crate::画面へ重ねるui::{画面へ重ねる内容, 開発パネルの表示内容};
 
 impl アプリ {

@@ -14,7 +14,7 @@ use crate::ホットリロード::公開済みの実行時アセット一式;
 use blitz_scene_conversion::地表の層ごとのタイル素材;
 
 pub(super) struct 反映準備 {
-    pub(super) 高さ場: crate::世界実行def::contract::ゲーム用高さ場,
+    pub(super) 高さ場: blitz_world_execution::ホストの面::ゲーム用高さ場,
     pub(super) 地表の層のタイル: 地表の層ごとのタイル素材,
     pub(super) 起動時シーン: 起動時シーンの反映準備,
     pub(super) チャンク目録: blitz_engine::チャンク目録,

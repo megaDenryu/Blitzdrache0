@@ -28,6 +28,8 @@ members = [
     "crates/blitz_appearance",
     "crates/blitz_display",
     "crates/blitz_scene_conversion",
+    "crates/blitz_world_execution",
+    "crates/blitz_game_rules",
     "crates/blitz_app",
     "crates/blitz_editor_view",
     "crates/blitz_chunk_editing_view",

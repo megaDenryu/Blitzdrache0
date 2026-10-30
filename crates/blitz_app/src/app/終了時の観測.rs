@@ -17,7 +17,7 @@ use super::アプリ;
 use super::報告要求def::報告要求;
 use super::時間帯::天空の終了時の観測;
 use super::検収の観測def::検収の観測の統計;
-use crate::世界実行def::contract::ゲーム進行の要約;
+use blitz_world_execution::ホストの面::ゲーム進行の要約;
 
 pub(crate) struct 終了時の観測一式<'a> {
     pub(crate) 報告要求: &'a 報告要求,

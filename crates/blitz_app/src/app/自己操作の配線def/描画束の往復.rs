@@ -17,7 +17,7 @@ use crate::app::スキンと布の入力の出どころdef::{アニメーショ�
 use crate::app::布の構築::{try_布モードから構築する, 布の構築物};
 use crate::error::起動Error;
 use crate::smoke::{スモークアクション, スモーク実行, 布の付け外しの期待, 求められた描画束の操作, 載せ直す束へのスキンと布};
-use crate::世界実行def::世界実行の入口;
+use blitz_world_execution::ホストの面::世界実行の入口;
 use blitz_scene_conversion::{try_to束の描画入力, 描画対象の並べ方};
 
 /// 描画束の操作が触るものと、載せ直すシーンを起動時と同じ形へ写すのに要る値。どれもアプリの別の階層が持つため、この型は借りるだけである。

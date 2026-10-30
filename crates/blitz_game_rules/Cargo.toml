@@ -1,0 +1,17 @@
+[package]
+name = "blitz_game_rules"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_world_execution = { path = "../blitz_world_execution" }
+blitz_game = { path = "../blitz_game" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+
+[dev-dependencies]
+blitz_world_execution = { path = "../blitz_world_execution", features = ["テスト準備"] }

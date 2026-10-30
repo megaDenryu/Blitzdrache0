@@ -6,9 +6,10 @@ use blitz_math::{ラジアン, 秒};
 use crate::app::シーンの読み込み::起動時シーンのプレイヤーの描画先;
 use crate::cli::起動モード;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
-use crate::世界実行def::contract::読込済みチャンクの形の出どころ;
-use crate::世界実行def::時間def::{固定刻みの番号, 固定刻みの番号の持ち主, 進める刻み数};
-use crate::世界実行def::{キツネの場所巡り, ゲーム操作の出どころ, 世界実行, 世界実行の入口, 遊ばない起動の世界実行, try_刻み数ぶんの固定刻みを回す};
+use blitz_world_execution::ホストの面::読込済みチャンクの形の出どころ;
+use blitz_world_execution::ホストの面::{固定刻みの番号, 固定刻みの番号の持ち主, 進める刻み数};
+use blitz_game_rules::{キツネの場所巡り, ゲーム操作の出どころ};
+use blitz_world_execution::ホストの面::{世界実行, 世界実行の入口, 遊ばない起動の世界実行, try_刻み数ぶんの固定刻みを回す};
 
 fn 検証の時間進行() -> 固定刻みの番号の持ち主 {
     固定刻みの番号の持ち主::from基本刻み(秒::new(1.0 / 60.0))

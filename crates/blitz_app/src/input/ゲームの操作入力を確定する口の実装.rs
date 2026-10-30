@@ -4,7 +4,7 @@
 use blitz_game::確定済みの操作入力;
 
 use super::入力状態;
-use crate::世界実行def::ゲームの操作入力を確定する口;
+use blitz_world_execution::ホストの面::ゲームの操作入力を確定する口;
 
 impl ゲームの操作入力を確定する口 for 入力状態 {
     fn ゲームの操作入力を確定する(&mut self) -> 確定済みの操作入力 {

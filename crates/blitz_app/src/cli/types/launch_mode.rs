@@ -5,8 +5,8 @@
 //! 起動モードを知らないため、型の固有のメソッドを書ける起動モードの側が変換を持つ。
 
 use crate::app::時間帯::段差走査の指定;
-use crate::世界実行def::ゲーム操作の適用の方式;
-use crate::世界実行def::時間def::{固定刻みの進め方, 実時間の蓄積器};
+use blitz_world_execution::ホストの面::ゲーム操作の適用の方式;
+use blitz_world_execution::ホストの面::{固定刻みの進め方, 実時間の蓄積器};
 
 /// 起動時に指定できる実行モード。
 #[derive(Debug, Clone, Copy)]
