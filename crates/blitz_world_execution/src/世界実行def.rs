@@ -37,6 +37,9 @@ mod カメラの配線tests;
 #[cfg(test)]
 #[path = "世界実行def/カメラの配線のポートtest準備.rs"]
 mod カメラの配線のポートtest準備;
+#[cfg(feature = "テスト準備")]
+#[path = "世界実行def/カメラの入力test準備.rs"]
+mod カメラの入力test準備;
 #[path = "世界実行def/ゲームの規則def.rs"]
 pub(crate) mod ゲームの規則def;
 #[path = "世界実行def/ゲーム状態の台帳def.rs"]
@@ -53,6 +56,9 @@ pub(crate) mod 個体の識別子;
 pub(crate) mod 刻み境界で確定したプレイヤーdef;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
 mod 刻みの所要時間の分布def;
+#[cfg(feature = "テスト準備")]
+#[path = "世界実行def/刻みの確定test準備.rs"]
+mod 刻みの確定test準備;
 #[path = "世界実行def/刻みの秒数.rs"]
 mod 刻みの秒数;
 #[cfg(test)]
@@ -84,7 +90,6 @@ mod 遊ばない起動の世界実行def;
 #[path = "世界実行def/順序を確かめるテスト用のゲームdef.rs"]
 mod 順序を確かめるテスト用のゲームdef;
 
-pub(crate) use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
 pub(crate) use crate::ゲームの操作入力を確定する口def::ゲームの操作入力を確定する口;
 pub(crate) use crate::ゲーム画面の表示内容def::ゲーム画面の表示内容;
 pub use 世界実行の入口def::世界実行の入口;
@@ -94,6 +99,7 @@ pub use 遊ばない起動の世界実行def::遊ばない起動の世界実行;
 
 use blitz_engine::高さ場::高さ場の読み口;
 
+use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
 use カメラの配線::プレイヤーカメラの配線;
 use ゲームの規則def::{ゲームの規則, 固定刻みの物理, 物理への要求List};
 use ゲーム状態の台帳def::ゲーム状態の台帳;
@@ -113,10 +119,3 @@ pub struct 世界実行<G: ゲームの規則> {
     物理への要求: 物理への要求List,
     物理: 固定刻みの物理,
 }
-
-#[cfg(feature = "テスト準備")]
-#[path = "世界実行def/刻みの確定test準備.rs"]
-mod 刻みの確定test準備;
-#[cfg(feature = "テスト準備")]
-#[path = "世界実行def/カメラの入力test準備.rs"]
-mod カメラの入力test準備;

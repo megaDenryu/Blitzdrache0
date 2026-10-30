@@ -22,9 +22,6 @@ mod 時間def;
 pub mod ホストの面;
 #[path = "ゲームの面.rs"]
 pub mod ゲームの面;
-#[cfg(test)]
+#[cfg(any(test, feature = "テスト準備"))]
 #[path = "テストツール.rs"]
 mod テストツール;
-#[cfg(any(test, feature = "テスト準備"))]
-#[path = "テストツール/時間進行の構成値test準備.rs"]
-mod 時間進行の構成値test準備;
