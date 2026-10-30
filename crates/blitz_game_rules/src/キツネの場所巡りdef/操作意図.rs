@@ -39,6 +39,11 @@ impl ゲームの操作意図 {
         Self::new(進行Command::from確定済みの操作入力(&入力), 胴体の移動Commands::from確定済みの操作入力(&入力))
     }
 
+    /// 適用の方式を通した入力が無い刻みでは、無操作の意図を作る。
+    pub fn from適用の方式を通した操作入力(入力: Option<確定済みの操作入力>) -> Self {
+        入力.map(Self::from確定済みの操作入力).unwrap_or_else(Self::無操作)
+    }
+
     pub fn 進行の操作(&self) -> 進行Command {
         self.進行の操作
     }

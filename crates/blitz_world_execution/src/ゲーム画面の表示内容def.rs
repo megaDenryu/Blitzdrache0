@@ -2,12 +2,15 @@
 
 #[path = "ゲーム画面の表示内容def/ゲーム画面の板def.rs"]
 mod ゲーム画面の板def;
+#[path = "ゲーム画面の表示内容def/ゲーム画面の板の名前def.rs"]
+mod ゲーム画面の板の名前def;
 #[path = "ゲーム画面の表示内容def/ゲーム画面の板の配置def.rs"]
 mod ゲーム画面の板の配置def;
 #[path = "ゲーム画面の表示内容def/ゲーム画面の行def.rs"]
 mod ゲーム画面の行def;
 
 pub use ゲーム画面の板def::ゲーム画面の板;
+pub use ゲーム画面の板の名前def::ゲーム画面の板の名前;
 pub use ゲーム画面の板の配置def::ゲーム画面の板の配置;
 pub use ゲーム画面の行def::ゲーム画面の行;
 
