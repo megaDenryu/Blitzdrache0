@@ -40,7 +40,7 @@ impl ログの保存先 {
     }
 
     pub(crate) fn try_write_panicのファイル(&self, ログの1件: &ログの1件) -> Result<(), ログのwriteError> {
-        self.try_ファイルのパスを確保する(ログの起動Kind::種類が未決)?.try_write_panicのファイル(ログの1件)
+        self.try_ファイルのパスを確保する(ログの起動Kind::起動の失敗)?.try_write_panicのファイル(ログの1件)
     }
 
     pub(crate) fn 確保済みのパス(&self) -> Option<&起動ごとのログのパス> {

@@ -22,7 +22,7 @@ impl ログの出力 {
 
     pub(crate) fn try_write通常のログ(&mut self, 保存先: &ログの保存先, ログの1件: &ログの1件, 出力元: &ログの出力元) -> Result<ログのwrite結果, ログのwriteError> {
         let 種類 = match self {
-            Self::起動の種類が未決 => ログの起動Kind::種類が未決,
+            Self::起動の種類が未決 => ログの起動Kind::起動の失敗,
             Self::起動の種類が決定(種類) => *種類,
             Self::ファイルを作成済み { ファイル, .. } => return ファイル.try_write通常のログ(ログの1件),
         };
