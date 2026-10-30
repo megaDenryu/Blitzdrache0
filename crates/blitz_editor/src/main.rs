@@ -37,6 +37,8 @@ mod エディターの利用者ごとの設定def;
 mod エディターの利用者の出来事def;
 #[path = "エディターの動作の種類def.rs"]
 mod エディターの動作の種類def;
+#[path = "エディターの実行.rs"]
+mod エディターの実行;
 #[path = "エディターの描画エラーdef.rs"]
 mod エディターの描画エラーdef;
 #[path = "エディターの起動の仕方def.rs"]
@@ -58,8 +60,8 @@ mod テストツール;
 mod ファイルの変更の種類def;
 #[path = "プロジェクト置き場と待ち受けの設定def.rs"]
 mod プロジェクト置き場と待ち受けの設定def;
-#[path = "ログの配線.rs"]
-mod ログの配線;
+#[path = "ログの書き手とフックの登録.rs"]
+mod ログの書き手とフックの登録;
 #[path = "再描画の予定def.rs"]
 mod 再描画の予定def;
 #[path = "帯へ出す失敗def.rs"]
@@ -83,17 +85,21 @@ mod 配置情報と散布の表示;
 
 use std::process::ExitCode;
 
-use winit::event_loop::{ControlFlow, EventLoop};
-
-use イベントループの受け手def::イベントループの受け手;
-use エディターのウィンドウdef::{エディターの停止Error, 閉じた後の終わり方};
-use エディターの利用者の出来事def::エディターの利用者の出来事;
+use エディターのウィンドウdef::閉じた後の終わり方;
 use エディターの起動の仕方def::エディターの起動の仕方;
 use エディターの起動エラーdef::エディターの起動Error;
 
 fn main() -> ExitCode {
-    let ログ = ログの配線::panicフックを登録する();
-    match try_エディターを開いて閉じられるまで待つ(&ログ) {
+    let ログ = ログの書き手とフックの登録::ログの書き手を作ってフックと受け手を登録する();
+    let 起動 = エディターの起動の仕方::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動Error::from);
+    let 結果 = match 起動 {
+        Ok(仕方) => {
+            ログ.起動を始める(仕方.ログの起動の種類());
+            エディターの実行::try_エディターを開いて閉じられるまで待つ(仕方)
+        }
+        Err(理由) => Err(理由.into()),
+    };
+    match 結果 {
         Ok(閉じた後の終わり方::閉じられた) => ExitCode::SUCCESS,
         // 検証層の指摘の件数は、エディターを手放してレンダラーを破棄した後に読む。破棄のときに出る指摘も数えるためである。
         Ok(閉じた後の終わり方::決まった回数を描き終えた(結果, カウンタ)) => {
@@ -106,15 +112,4 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
-}
-
-// 起動の引数を読み、利用者の出来事つきの待機型のイベントループを回して、ウィンドウが閉じられた後の終わり方を返す。画面なしの起動は、標準入力が閉じて終わると、閉じられたとして返す。
-fn try_エディターを開いて閉じられるまで待つ(ログ: &blitz_log::ログの書き手) -> Result<閉じた後の終わり方, エディターの停止Error> {
-    let 仕方 = エディターの起動の仕方::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動Error::from)?;
-    ログ.起動を始める(ログの配線::ログの起動の種類(&仕方));
-    let イベントループ = EventLoop::<エディターの利用者の出来事>::with_user_event().build().map_err(エディターの起動Error::from)?;
-    イベントループ.set_control_flow(ControlFlow::Wait);
-    let mut 受け手 = イベントループの受け手::try_from起動の仕方(仕方, イベントループ.create_proxy())?;
-    イベントループ.run_app(&mut 受け手).map_err(エディターの起動Error::from)?;
-    受け手.try_into閉じた後の終わり方()
 }

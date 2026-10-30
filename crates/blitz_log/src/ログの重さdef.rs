@@ -2,7 +2,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ログの重さ {
     /// できなかったこと。
-    誤り,
+    エラー,
     /// 続行するが、開発者が確かめる必要のあること。
     警告,
     /// 実行中の出来事。
@@ -13,7 +13,7 @@ impl ログの重さ {
     /// 保存する重さだけを外部の分類から選ぶ。詳細なログは保存しない。
     pub fn from外部の重さ(重さ: log::Level) -> Option<Self> {
         match 重さ {
-            log::Level::Error => Some(Self::誤り),
+            log::Level::Error => Some(Self::エラー),
             log::Level::Warn => Some(Self::警告),
             log::Level::Info => Some(Self::情報),
             log::Level::Debug | log::Level::Trace => None,
@@ -24,7 +24,7 @@ impl ログの重さ {
 impl std::fmt::Display for ログの重さ {
     fn fmt(&self, 書き先: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         書き先.write_str(match self {
-            Self::誤り => "誤り",
+            Self::エラー => "エラー",
             Self::警告 => "警告",
             Self::情報 => "情報",
         })

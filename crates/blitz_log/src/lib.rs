@@ -2,16 +2,18 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "ログの1件def.rs"]
+mod ログの1件def;
+#[path = "ログのwriteerrordef.rs"]
+mod ログのwriteerrordef;
 #[path = "ログのパスの宣言.rs"]
 mod ログのパスの宣言;
 #[path = "ログの保存先def.rs"]
 mod ログの保存先def;
+#[path = "ログの出力def.rs"]
+mod ログの出力def;
 #[path = "ログの書き手def.rs"]
 mod ログの書き手def;
-#[path = "ログの書き込みerrordef.rs"]
-mod ログの書き込みerrordef;
-#[path = "ログの行.rs"]
-mod ログの行;
 #[path = "ログの起動kinddef.rs"]
 mod ログの起動kinddef;
 #[path = "ログの重さdef.rs"]
@@ -20,14 +22,19 @@ mod ログの重さdef;
 mod 協定世界時の時刻def;
 #[path = "古いログの削除.rs"]
 mod 古いログの削除;
-#[path = "起動ごとのログファイルdef.rs"]
-mod 起動ごとのログファイルdef;
+#[path = "書けなかったログの件数def.rs"]
+mod 書けなかったログの件数def;
+#[path = "起動ごとのログのパスdef.rs"]
+mod 起動ごとのログのパスdef;
+#[path = "起動ごとのログのファイルdef.rs"]
+mod 起動ごとのログのファイルdef;
 #[path = "起動ごとのログ名def.rs"]
 mod 起動ごとのログ名def;
 
+pub use ログの1件def::ログの1件;
+pub use ログのwriteerrordef::ログのwriteError;
 pub use ログのパスの宣言::{エディターのログのディレクトリのパス, エディターのログのパス, ログのディレクトリのパス};
 pub use ログの書き手def::ログの書き手;
-pub use ログの書き込みerrordef::ログの書き込みError;
 pub use ログの起動kinddef::ログの起動Kind;
 pub use ログの重さdef::ログの重さ;
 pub use 協定世界時の時刻def::協定世界時の時刻;

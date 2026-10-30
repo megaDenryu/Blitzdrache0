@@ -20,10 +20,32 @@ pub struct 協定世界時の時刻 {
 }
 
 impl 協定世界時の時刻 {
-    /// 現在のUTCを読む。時計が1970年より前なら失敗する。
-    pub fn try_いまを読む() -> Result<Self, SystemTimeError> {
-        let 経過 = SystemTime::now().duration_since(UNIX_EPOCH)?;
+    /// 呼び出し側の時計をUTCへ写す。時計が1970年より前なら失敗する。
+    pub fn try_from時刻(時刻: SystemTime) -> Result<Self, SystemTimeError> {
+        let 経過 = 時刻.duration_since(UNIX_EPOCH)?;
         Ok(Self::from経過秒(経過.as_secs()))
+    }
+
+    /// yyyyMMdd-HHmmssを逆変換する。存在しない日付は同じ暦への往復で除く。
+    pub fn try_from文字列(文字列: &str) -> Option<Self> {
+        let 字 = 文字列.as_bytes();
+        if 字.len() != 15 || 字[8] != b'-' || !字.iter().enumerate().all(|(位置, 字)| 位置 == 8 || 字.is_ascii_digit()) {
+            return None;
+        }
+        let 数 = |開始: usize, 終わり: usize| 文字列.get(開始..終わり)?.parse::<u64>().ok();
+        let (年, 月, 日, 時, 分, 秒) = (数(0, 4)?, 数(4, 6)?, 数(6, 8)?, 数(9, 11)?, 数(11, 13)?, 数(13, 15)?);
+        if 年 < 1970 || !(1..=12).contains(&月) || !(1..=31).contains(&日) || 時 >= 24 || 分 >= 60 || 秒 >= 60 {
+            return None;
+        }
+        // from経過秒の3月起点の変換を逆に行い、日数表による別の暦の検査を持たない。
+        let 三月起点の年 = if 月 <= 2 { 年 - 1 } else { 年 };
+        let 四百年紀内の年 = 三月起点の年 % 400;
+        let 三月起点の月番号 = if 月 > 2 { 月 - 3 } else { 月 + 9 };
+        let 年内の日 = (153 * 三月起点の月番号 + 2) / 5 + 日 - 1;
+        let 四百年紀内の日 = 四百年紀内の年 * 365 + 四百年紀内の年 / 4 - 四百年紀内の年 / 100 + 年内の日;
+        let 通日 = (三月起点の年 / 400 * 146097 + 四百年紀内の日).checked_sub(719468)?;
+        let 候補 = Self::from経過秒(通日 * 一日の秒数 + 時 * 3600 + 分 * 60 + 秒);
+        (候補.文字列() == 文字列).then_some(候補)
     }
 
     /// 1970年1月1日からの経過秒をUTCへ写す。
