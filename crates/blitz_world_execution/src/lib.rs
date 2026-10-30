@@ -3,8 +3,8 @@
 //! ゲームの世界を組み立て、固定刻みで進め、描画と報告へ値を供給する。ウインドウとイベントループはホストが所有する。
 
 #[cfg(feature = "test準備")]
-#[path = "test準備.rs"]
-pub mod test準備;
+#[path = "共有のtest準備.rs"]
+pub mod 共有のtest準備;
 #[path = "ゲームの操作入力の蓄積def.rs"]
 mod ゲームの操作入力の蓄積def;
 #[path = "ゲームが使う名前.rs"]
