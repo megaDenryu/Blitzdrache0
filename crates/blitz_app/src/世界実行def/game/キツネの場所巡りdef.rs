@@ -12,9 +12,9 @@ use blitz_game::{ゲームの操作意図, 場所巡りのゲームの状態, �
 use blitz_math::大域ワールド位置;
 
 use self::移動と到達判定の有無kinddef::移動と到達判定の有無Kind;
+use super::ゲーム操作の出どころ;
 use super::操作の台本;
 use super::読込時の向き::キツネが読込時に向いている方位角;
-use crate::cli::ゲーム操作の出どころ;
 use crate::世界実行def::contract::世界の形を尋ねる口の実装Error;
 use crate::世界実行def::ゲームの規則def::{ゲームへの刻み入力, 物理の前の結果};
 

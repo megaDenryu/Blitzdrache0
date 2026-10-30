@@ -35,9 +35,9 @@ pub(crate) use 物理への要求listdef::物理への要求List;
 use blitz_engine::高さ場::高さ場の読み口;
 
 use super::contract::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
-use super::game::刻み境界で確定したプレイヤー;
+use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use super::観測の記録::移動の観測の要約;
-use crate::app::固定刻みの番号;
+use crate::世界実行def::時間def::固定刻みの番号;
 
 /// 世界実行が回すゲーム。ゲーム固有の状態と、1つの処理の中の順序を持つ。
 pub(crate) trait ゲームの規則 {

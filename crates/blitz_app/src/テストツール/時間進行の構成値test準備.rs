@@ -2,8 +2,7 @@
 
 use blitz_math::秒;
 
-use crate::app::時間進行の構成値;
-use crate::app::進める刻み数;
+use crate::世界実行def::時間def::{時間進行の構成値, 進める刻み数};
 
 impl 時間進行の構成値 {
     /// 基本刻みは1/60秒、上限は4本である。

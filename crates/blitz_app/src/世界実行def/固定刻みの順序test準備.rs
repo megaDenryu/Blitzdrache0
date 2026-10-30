@@ -4,13 +4,14 @@ use blitz_game::確定済みの操作入力;
 use blitz_math::ラジアン;
 
 use super::contract::{刻み入力, 刻み結果, 読込済みチャンクの形の出どころ};
+use super::ゲーム操作の適用::ゲーム操作の適用の方式;
 use super::世界実行;
 use super::世界実行の入口;
 use super::呼ばれた処理def::呼ばれた処理の記録;
+use super::操作入力の配り::刻みごとの操作入力;
+use super::プレイヤーの描画先test準備::テスト用のプレイヤーの描画先;
 use super::順序を確かめるテスト用のゲームdef::順序を確かめるテスト用のゲーム;
-use crate::app::固定刻みの番号;
-use crate::cli::起動モード;
-use crate::input::刻みごとの操作入力;
+use crate::世界実行def::時間def::固定刻みの番号;
 
 pub(super) use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理};
 
@@ -23,7 +24,7 @@ pub(super) struct 記録つきの世界実行 {
 impl 記録つきの世界実行 {
     pub(super) fn new() -> Self {
         let 記録 = 呼ばれた処理の記録::new();
-        let 世界実行 = 世界実行::fromゲーム(順序を確かめるテスト用のゲーム::new(記録.clone()), 起動モード::無期限実行);
+        let 世界実行 = 世界実行::fromゲーム(順序を確かめるテスト用のゲーム::new(記録.clone()), ゲーム操作の適用の方式::対話入力を適用する, テスト用のプレイヤーの描画先);
         Self { 世界実行: Box::new(世界実行), 記録 }
     }
 

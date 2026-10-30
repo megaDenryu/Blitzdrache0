@@ -8,7 +8,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::app::{固定刻みの番号, 正の刻みの本数};
+use crate::世界実行def::時間def::{固定刻みの番号, 正の刻みの本数};
 
 /// ゲームが周期を宣言する列挙が実装するトレイト。`宣言の並び`の順が、同じ刻みに重なった周期を回す順である。
 pub(crate) trait ゲームの周期: Copy + 'static {

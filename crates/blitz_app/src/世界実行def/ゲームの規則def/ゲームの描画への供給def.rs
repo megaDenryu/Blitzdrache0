@@ -4,7 +4,7 @@
 use blitz_design::M不変Data;
 use blitz_game::移動状態;
 
-use crate::画面へ重ねるui::ゲーム画面の表示内容;
+use crate::世界実行def::ゲーム画面の表示内容;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct ゲームの描画への供給 {

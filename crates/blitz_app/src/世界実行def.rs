@@ -39,8 +39,14 @@ mod カメラの配線tests;
 #[cfg(test)]
 #[path = "世界実行def/カメラの配線のポートtest準備.rs"]
 mod カメラの配線のポートtest準備;
+#[path = "世界実行def/ゲーム操作の適用.rs"]
+mod ゲーム操作の適用;
 #[path = "世界実行def/ゲームの規則def.rs"]
 mod ゲームの規則def;
+#[path = "世界実行def/ゲームの操作入力を確定する口def.rs"]
+mod ゲームの操作入力を確定する口def;
+#[path = "世界実行def/ゲーム画面の表示内容def.rs"]
+mod ゲーム画面の表示内容def;
 #[path = "世界実行def/ゲーム状態の台帳def.rs"]
 mod ゲーム状態の台帳def;
 #[path = "世界実行def/世界の形のポート.rs"]
@@ -51,6 +57,8 @@ mod 世界実行の入口def;
 mod 世界実行の入口の実装;
 #[path = "世界実行def/個体の識別子.rs"]
 mod 個体の識別子;
+#[path = "世界実行def/刻み境界で確定したプレイヤーdef.rs"]
+mod 刻み境界で確定したプレイヤーdef;
 #[path = "世界実行def/刻みの所要時間の分布def.rs"]
 mod 刻みの所要時間の分布def;
 #[cfg(test)]
@@ -58,6 +66,8 @@ mod 刻みの所要時間の分布def;
 mod 刻みの確定tests;
 #[path = "世界実行def/刻みの秒数.rs"]
 mod 刻みの秒数;
+#[path = "世界実行def/刻み数ぶんの固定刻みを回す工程.rs"]
+mod 刻み数ぶんの固定刻みを回す工程;
 #[cfg(test)]
 #[path = "世界実行def/刻み入力tests.rs"]
 mod 刻み入力tests;
@@ -69,13 +79,22 @@ mod 問い合わせ件数の分布def;
 #[path = "世界実行def/問い合わせ件数別の刻みの所要時間.rs"]
 mod 問い合わせ件数別の刻みの所要時間;
 #[cfg(test)]
+#[path = "世界実行def/プレイヤーの描画先test準備.rs"]
+mod プレイヤーの描画先test準備;
+#[cfg(test)]
 #[path = "世界実行def/固定刻みの順序tests.rs"]
 mod 固定刻みの順序tests;
 #[cfg(test)]
 #[path = "世界実行def/固定刻みの順序test準備.rs"]
 mod 固定刻みの順序test準備;
+#[path = "世界実行def/動く個体の描画先def.rs"]
+mod 動く個体の描画先def;
 #[path = "世界実行def/地面の高さ.rs"]
 mod 地面の高さ;
+#[path = "世界実行def/操作入力の配り.rs"]
+mod 操作入力の配り;
+#[path = "世界実行def/時間def.rs"]
+pub(crate) mod 時間def;
 #[path = "世界実行def/観測の記録.rs"]
 mod 観測の記録;
 #[cfg(test)]
@@ -90,9 +109,15 @@ mod 遊ばない起動の世界実行def;
 #[path = "世界実行def/順序を確かめるテスト用のゲームdef.rs"]
 mod 順序を確かめるテスト用のゲームdef;
 
-pub(crate) use game::{キツネの場所巡り, 歩くだけ};
+pub(crate) use game::{キツネの場所巡り, ゲーム操作の出どころ, 歩くだけ};
+pub(crate) use ゲーム操作の適用::ゲーム操作の適用の方式;
+pub(crate) use ゲームの操作入力を確定する口def::ゲームの操作入力を確定する口;
+pub(crate) use ゲーム画面の表示内容def::ゲーム画面の表示内容;
 pub(crate) use 世界実行の入口def::世界実行の入口;
 pub(crate) use 刻みの秒数::ゲーム更新の刻みの長さ;
+pub(crate) use 刻み数ぶんの固定刻みを回す工程::try_刻み数ぶんの固定刻みを回す;
+pub(crate) use 動く個体の描画先def::動く個体の描画先;
+pub(crate) use 操作入力の配り::刻みごとの操作入力;
 pub(crate) use 遊ばない起動の世界実行def::遊ばない起動の世界実行;
 
 use blitz_engine::高さ場::高さ場の読み口;
@@ -101,8 +126,6 @@ use カメラの配線::プレイヤーカメラの配線;
 use ゲームの規則def::{ゲームの規則, 固定刻みの物理, 物理への要求List};
 use ゲーム状態の台帳def::ゲーム状態の台帳;
 use 観測の記録::移動の観測の記録;
-
-use crate::input::ゲーム操作の適用の方式;
 
 /// `ゲーム`は回すゲームであり、ゲーム固有の状態と1つの処理の中の順序だけを持つ。
 /// `操作の適用の方式`は実ウィンドウから届く操作をフレーム数の決まった実行で遮断する方式であり、ゲームの種類によらない。

@@ -6,7 +6,7 @@
 //! 参照: `_doc/設計/時間の規律.md`「判断6」。
 
 use super::供給値::動く個体の大域の位置と向き;
-use crate::app::描画補間の割合;
+use crate::世界実行def::時間def::描画補間の割合;
 
 pub(super) struct 前と現在の確定値 {
     前: 動く個体の大域の位置と向き,

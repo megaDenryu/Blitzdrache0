@@ -23,7 +23,6 @@ mod 表示設定の操作def;
 #[path = "画面へ重ねるui/stats.rs"]
 pub(crate) mod stats;
 
-pub(crate) use ゲームの画面::ゲーム画面の表示内容;
 pub(crate) use 画面へ重ねる内容def::{画面へ重ねる内容, 開発パネルの表示内容};
 pub(crate) use 表示設定def::表示設定;
 pub(crate) use 表示設定の操作def::表示設定の操作;

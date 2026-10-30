@@ -7,8 +7,8 @@ use blitz_engine::高さ場::高さ場の読み口;
 use blitz_game::{ゲームの操作意図, 胴体の移動の状態遷移Parameter};
 use blitz_math::秒;
 
-use crate::app::固定刻みの番号;
-use crate::input::ゲーム操作の適用の方式;
+use crate::世界実行def::時間def::固定刻みの番号;
+use crate::世界実行def::ゲーム操作の適用の方式;
 use crate::世界実行def::contract::{世界の形を尋ねる口の実装Error, 刻み入力};
 use crate::世界実行def::世界の形のポート::エンジンの問い合わせを包んだ世界の形を尋ねる口;
 

@@ -5,7 +5,7 @@
 
 use blitz_math::秒;
 
-use crate::app::描画補間の割合;
+use crate::世界実行def::時間def::描画補間の割合;
 
 struct 余りの見本 {
     名前: &'static str,

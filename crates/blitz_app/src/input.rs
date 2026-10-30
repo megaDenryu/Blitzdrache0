@@ -15,23 +15,18 @@ mod カメラの操作意図tests;
 mod カメラ操作の適用の方式def;
 #[path = "input/ゲーム操作のキー.rs"]
 mod ゲーム操作のキー;
-#[path = "input/ゲーム操作の適用.rs"]
-mod ゲーム操作の適用;
+#[path = "input/ゲームの操作入力を確定する口の実装.rs"]
+mod ゲームの操作入力を確定する口の実装;
 #[cfg(test)]
 #[path = "input/入力状態test準備.rs"]
 pub(crate) mod 入力状態test準備;
 #[cfg(test)]
 #[path = "input/刻みと入力の確定の順序tests.rs"]
 mod 刻みと入力の確定の順序tests;
-#[path = "input/操作入力の配り.rs"]
-mod 操作入力の配り;
 
 pub(crate) use カメラ操作の適用の方式def::カメラ操作の適用の方式;
-pub(crate) use ゲーム操作の適用::ゲーム操作の適用の方式;
-pub(crate) use 操作入力の配り::刻みごとの操作入力;
 
 use blitz_engine::カメラの操作意図;
-use blitz_game::確定済みの操作入力;
 use blitz_render::提示画像の中のカーソルの位置;
 use winit::event::WindowEvent;
 
@@ -76,12 +71,6 @@ impl 入力状態 {
             カメラ操作の適用の方式,
             ゲーム操作のキー: ゲーム操作のキー::ゲーム操作のキー状態::default(),
         }
-    }
-
-    /// このフレームぶんのゲームの操作入力を確定する。決定とキャンセルは押し下げが届いたフレームだけ真になる。
-    /// 意味付け(ゲームの操作意図への写像)はゲーム側が持つため、ここが返すのは確定済みの操作入力までである。
-    pub(crate) fn ゲームの操作入力を確定する(&mut self) -> 確定済みの操作入力 {
-        self.ゲーム操作のキー.確定する()
     }
 
     pub(crate) fn winitイベントを取り込む(&mut self, event: &WindowEvent) {

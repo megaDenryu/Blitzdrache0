@@ -14,7 +14,7 @@ use blitz_math::{メートル, 大域ワールド位置};
 use super::camera_system::カメラの系統;
 use super::contract::この描画のカメラの入力;
 use super::instrument::{カメラの計器, 直前の描画のカメラ};
-use crate::input::ゲーム操作の適用の方式;
+use crate::世界実行def::ゲーム操作の適用の方式;
 
 pub(super) struct プレイヤーカメラの配線 {
     系統: カメラの系統,

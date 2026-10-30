@@ -32,20 +32,20 @@ impl 進める刻み数 {
     }
 
     /// 境界向けの生値取り出し。刻みを回す繰り返しの回数にだけ使う。
-    pub(in crate::app) fn 本数(self) -> u16 {
+    pub(crate) fn 本数(self) -> u16 {
         self.0
     }
 
     /// 本数ぶんの倍率。基本刻みへ掛けてその描画で進む時間を作る。
-    pub(in crate::app) fn to倍率(self) -> f32 {
+    pub(super) fn to倍率(self) -> f32 {
         f32::from(self.0)
     }
 
-    pub(in crate::app) fn 上限に達したか(self, 上限: Self) -> bool {
+    pub(super) fn 上限に達したか(self, 上限: Self) -> bool {
         self.0 >= 上限.0
     }
 
-    pub(in crate::app) fn 一つ増やす(self) -> Self {
+    pub(super) fn 一つ増やす(self) -> Self {
         Self(self.0.saturating_add(1))
     }
 }
