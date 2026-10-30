@@ -3,7 +3,7 @@
 
 use blitz_design::{MStateMachineReadOnlyInput, MValueObject, M不変Data};
 
-use crate::巡る目的地::目的地;
+use super::巡る目的地::目的地;
 
 /// 道順の中で何番目の目的地かを表す番号。0が最初の目的地である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

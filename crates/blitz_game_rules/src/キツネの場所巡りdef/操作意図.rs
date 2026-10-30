@@ -8,8 +8,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::操作意図の命令::{胴体の移動Commands, 進行Command};
-use crate::確定済みの入力::確定済みの操作入力;
+use blitz_game::胴体の移動Commands;
+use super::進行::進行Command;
+use blitz_game::確定済みの操作入力;
 
 /// 1刻みぶんのゲームの操作意図。進行段階の状態遷移が読む進行の操作と、胴体の移動の状態遷移が読む胴体の移動の命令の組の2つである。
 #[derive(Debug, Clone, Copy, PartialEq)]

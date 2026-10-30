@@ -5,14 +5,14 @@ use blitz_design::{
 };
 use blitz_math::大域ワールド位置;
 
-use crate::プレイヤー::プレイヤーの状態;
-use crate::世界の形::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 口の実装を代表する口};
-use crate::操作意図の命令::胴体の移動Commands;
-use crate::移動::移動の観測結果;
-use crate::移動::移動状態;
-use crate::移動::胴体の移動;
-use crate::移動::胴体の移動の状態遷移Parameter;
-use crate::{プレイヤーの位置と向き, 動く個体が向いている方位角, 足元の地面の高さ};
+use blitz_game::プレイヤーの状態;
+use blitz_game::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 口の実装を代表する口};
+use blitz_game::胴体の移動Commands;
+use blitz_game::移動の観測結果;
+use blitz_game::移動状態;
+use blitz_game::胴体の移動;
+use blitz_game::胴体の移動の状態遷移Parameter;
+use blitz_game::{プレイヤーの位置と向き, 動く個体が向いている方位角, 足元の地面の高さ};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 歩くだけのゲームの状態 {

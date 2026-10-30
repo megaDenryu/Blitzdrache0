@@ -9,10 +9,31 @@ mod ゲーム画面の宣言;
 mod 目的地の地表への置き直し;
 #[path = "キツネの場所巡りdef/移動と到達判定の有無kinddef.rs"]
 mod 移動と到達判定の有無kinddef;
+#[path = "キツネの場所巡りdef/キツネの場所巡りの道順.rs"]
+mod キツネの場所巡りの道順;
+#[path = "キツネの場所巡りdef/ゲームの状態.rs"]
+mod ゲームの状態;
+#[path = "キツネの場所巡りdef/到達の判定.rs"]
+mod 到達の判定;
+#[path = "キツネの場所巡りdef/巡りの進行.rs"]
+mod 巡りの進行;
+#[path = "キツネの場所巡りdef/巡る目的地.rs"]
+mod 巡る目的地;
+#[path = "キツネの場所巡りdef/操作意図.rs"]
+mod 操作意図;
+#[path = "キツネの場所巡りdef/進行.rs"]
+mod 進行;
+#[path = "キツネの場所巡りdef/進行段階.rs"]
+mod 進行段階;
+#[path = "キツネの場所巡りdef/道順.rs"]
+mod 道順;
 
-use blitz_game::{ゲームの操作意図, 場所巡りのゲームの状態, 場所巡りの道順, 移動の観測結果, 胴体の移動};
+use blitz_game::{移動の観測結果, 胴体の移動};
 use blitz_math::大域ワールド位置;
 
+use self::ゲームの状態::場所巡りのゲームの状態;
+pub(crate) use self::操作意図::ゲームの操作意図;
+use self::道順::場所巡りの道順;
 use self::移動と到達判定の有無kinddef::移動と到達判定の有無Kind;
 use super::ゲーム操作の出どころ;
 use super::操作の台本;

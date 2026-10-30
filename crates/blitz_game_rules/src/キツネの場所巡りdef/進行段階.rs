@@ -5,11 +5,11 @@
 //! 参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「判断6」。
 //!
 //! 段階を動かすのは進行の操作だけである。決定とキャンセルが同じ刻みに届いたときにキャンセルを先に効かせる決まりは、
-//! 確定済みの操作入力から進行の操作への解釈(`crates/blitz_game/src/操作意図の命令/進行.rs`)が持つ。
+//! 確定済みの操作入力から進行の操作への解釈(`crates/blitz_game_rules/src/キツネの場所巡りdef/進行.rs`)が持つ。
 
 use blitz_design::{MModelState, MValueObject, Mコマンドで決まる状態遷移関数, M不変Data};
 
-use crate::操作意図の命令::進行Command;
+use super::進行::進行Command;
 
 /// ゲームの進行がどの段階にあるか。`終了確認中`は終了してよいかを尋ねている段階である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

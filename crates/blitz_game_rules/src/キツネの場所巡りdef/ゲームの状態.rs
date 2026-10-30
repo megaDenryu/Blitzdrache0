@@ -11,16 +11,17 @@ use blitz_design::{
 };
 use blitz_math::大域ワールド位置;
 
-use crate::プレイヤー::プレイヤーの状態;
-use crate::世界の形::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 口の実装を代表する口};
-use crate::到達の判定::到達の判定の状態遷移Parameter;
-use crate::向いている方位角::動く個体が向いている方位角;
-use crate::巡りの進行::場所巡りの進行;
-use crate::操作意図の命令::{胴体の移動Commands, 進行Command};
-use crate::移動::{移動の観測結果, 移動状態, 胴体の移動, 胴体の移動の状態遷移Parameter};
-use crate::足元の地面::足元の地面の高さ;
-use crate::進行段階::ゲームの進行段階;
-use crate::道順::場所巡りの道順;
+use blitz_game::プレイヤーの状態;
+use blitz_game::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 口の実装を代表する口};
+use super::到達の判定::到達の判定の状態遷移Parameter;
+use blitz_game::動く個体が向いている方位角;
+use super::巡りの進行::場所巡りの進行;
+use blitz_game::胴体の移動Commands;
+use super::進行::進行Command;
+use blitz_game::{移動の観測結果, 移動状態, 胴体の移動, 胴体の移動の状態遷移Parameter};
+use blitz_game::足元の地面の高さ;
+use super::進行段階::ゲームの進行段階;
+use super::道順::場所巡りの道順;
 
 /// 場所を巡るゲームが1刻みごとに更新する状態一式。
 #[derive(Debug, Clone, Copy, PartialEq)]
