@@ -128,7 +128,7 @@
   - 14. 天空・間接照明の焼き上げ入力とフレーム描画入力を組み立てる。
   - 15. レンダラーへ描画を発行し、検収の経路(読み戻し・判定・ダンプ)を実行する。
 
-根拠: `crates/blitz_app/src/app/frame.rs`・`crates/blitz_app/src/app/時間進行配線def.rs`・`crates/blitz_app/src/app/時間進行配線def/advance.rs`・`crates/blitz_app/src/app/時間進行配線def/accumulator.rs`・`crates/blitz_app/src/app/時間進行配線def/描画補間の割合def.rs`・`crates/blitz_app/src/世界実行def/世界実行の入口の実装.rs`。
+根拠: `crates/blitz_app/src/app/frame.rs`・`crates/blitz_app/src/app/時間進行配線def.rs`・`crates/blitz_world_execution/src/時間def/advance.rs`・`crates/blitz_world_execution/src/時間def/accumulator.rs`・`crates/blitz_world_execution/src/時間def/描画補間の割合def.rs`・`crates/blitz_world_execution/src/世界実行def/世界実行の入口の実装.rs`。
 
 ## 5. 世界実行とゲームの配線
 
@@ -147,7 +147,7 @@
   - `プレイヤー用` 系統は、混ぜたプレイヤー位置を注視点とし、注視点から理想視点へ向けて読込済みチャンクの形状に対して球を掃引し、地形や障害物に埋没しない表示距離を毎描画機会に決定する。遮蔽が消えた後は、復帰の速さで理想距離へ戻す。
   - `デバッグ用` 系統は、遮蔽判定を行わず、理想距離のまま表示する。
 
-根拠: `crates/blitz_app/src/世界実行def.rs`・`crates/blitz_app/src/世界実行def/世界実行の入口def.rs`・`crates/blitz_app/src/世界実行def/世界実行の入口の実装.rs`・`crates/blitz_app/src/世界実行def/game.rs`・`crates/blitz_app/src/世界実行def/game/歩くだけdef.rs`・`crates/blitz_app/src/世界実行def/game/歩くだけdef/ゲームの規則の実装.rs`・`crates/blitz_app/src/世界実行def/ゲームの規則def/固定刻みの物理def.rs`・`crates/blitz_app/src/世界実行def/カメラの配線.rs`・`crates/blitz_app/src/世界実行def/遊ばない起動の世界実行def.rs`。
+根拠: `crates/blitz_world_execution/src/世界実行def.rs`・`crates/blitz_world_execution/src/世界実行def/世界実行の入口def.rs`・`crates/blitz_world_execution/src/世界実行def/世界実行の入口の実装.rs`・`crates/blitz_game_rules/src/lib.rs`・`crates/blitz_game_rules/src/歩くだけdef.rs`・`crates/blitz_game_rules/src/歩くだけdef/ゲームの規則の実装.rs`・`crates/blitz_world_execution/src/世界実行def/ゲームの規則def/固定刻みの物理def.rs`・`crates/blitz_world_execution/src/世界実行def/カメラの配線.rs`・`crates/blitz_world_execution/src/世界実行def/遊ばない起動の世界実行def.rs`。
 
 ## 6. カメラ・視点と入力の確定
 
@@ -251,9 +251,9 @@
 |---|---|
 | `cli::try_引数を解析する` | 引数の並びから `起動要求` か型付きのエラーを返し、クレート外(`xtask`)との構文の約束を守る。 |
 | `smoke::画素の判定` | 提示画像を受け取って合否を返す判定において、判定条件と合否の基準を変えない。 |
-| `app::時間進行配線def` (`実時間の蓄積器`・`描画補間の割合`・`固定刻みの進め方` と組み立ての `from起動モード`、引数型 `時間進行の構成値`・`cli::起動モード`、答えの型 `進める刻み数`) | 実時間から固定刻みの数と補間の割合を、時間の刻み方の約束どおりに決める。 |
+| `blitz_world_execution::時間def` (`実時間の蓄積器`・`描画補間の割合`・`固定刻みの進め方` と組み立ての `from起動モード`、引数型 `時間進行の構成値`・`cli::起動モード`、答えの型 `進める刻み数`) | 実時間から固定刻みの数と補間の割合を、時間の刻み方の約束どおりに決める。 |
 | `input` (`入力状態` と `刻みごとの操作入力` と `カメラ操作の適用の方式::from起動モード`) | 同じ入力の列から同じ操作意図と刻みごとの操作入力を作り、カメラ操作を起動の種類ごとに通すか遮断する。 |
-| `世界実行def::世界実行の入口` (`この描画で進める刻みへ配る操作入力を確定する`、組み立ての `世界実行::fromゲーム` に渡す `歩くだけ`) | 進める刻み数が0の描画では押し下げの旗を消費せず、次の実刻みへ一度だけ届ける。 |
+| `blitz_world_execution::世界実行def::世界実行の入口` (`この描画で進める刻みへ配る操作入力を確定する`、組み立ての `世界実行::fromゲーム` に渡す `歩くだけ`) | 進める刻み数が0の描画では押し下げの旗を消費せず、次の実刻みへ一度だけ届ける。 |
 | `reports::立方体画像の面境界` (`辺の対` と `最近傍のテクセル`) | 立方体の辺の隣り合いという幾何の法則どおりに辺とテクセルを対応させる。 |
 | `reports::xpbd並列方式の計測::sha256::calc十六進の指紋` | 標準の既知の値(SHA-256)と一致する指紋を返す。 |
 
