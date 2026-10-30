@@ -20,6 +20,12 @@ pub struct 歩くだけ {
     胴体の移動: 胴体の移動, // 起動時に1度だけ組む移動の規則。刻みごとに借りて渡す
 }
 
+impl Default for 歩くだけ {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl 歩くだけ {
     /// 読込時の向きを出発時の向きとし、原点から歩くだけのゲームを始める。
     pub fn new() -> Self {

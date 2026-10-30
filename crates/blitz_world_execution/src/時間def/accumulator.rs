@@ -23,6 +23,12 @@ pub struct 実時間の蓄積器 {
     貯めた秒: 秒,
 }
 
+impl Default for 実時間の蓄積器 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl 実時間の蓄積器 {
     /// 実時刻も経過もまだ持たない空の蓄積器を作る。
     pub fn new() -> Self {

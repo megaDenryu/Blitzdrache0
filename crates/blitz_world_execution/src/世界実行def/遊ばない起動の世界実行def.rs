@@ -16,6 +16,12 @@ pub struct 遊ばない起動の世界実行 {
     台帳: ゲーム状態の台帳,
 }
 
+impl Default for 遊ばない起動の世界実行 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl 遊ばない起動の世界実行 {
     /// 動く個体を持たない空の台帳で遊ばない世界を作る。
     pub fn new() -> Self {
