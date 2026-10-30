@@ -11,8 +11,8 @@ use crate::app::シーンの読み込み::起動時シーンのプレイヤー�
 use crate::cli::起動モード;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
 use blitz_game_rules::歩くだけ;
-use blitz_world_execution::ホストの面::進める刻み数;
-use blitz_world_execution::ホストの面::{世界実行, 世界実行の入口};
+use blitz_world_execution::ホストが使う名前::進める刻み数;
+use blitz_world_execution::ホストが使う名前::{世界実行, 世界実行の入口};
 
 /// 1描画ぶんの操作入力を確定し、その描画の最初と2本目の刻みが決定の押した瞬間を受けたかを返す。配りの器が無ければ `None`。
 fn 一描画を確定する(世界: &mut 世界実行<歩くだけ>, 状態: &mut 入力状態) -> Option<(bool, bool)> {

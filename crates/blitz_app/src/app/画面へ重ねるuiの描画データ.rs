@@ -6,7 +6,7 @@ use super::アプリ;
 use super::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::error::起動Error;
 use crate::画面へ重ねるui::{画面へ重ねる内容, 開発パネルの表示内容};
-use blitz_world_execution::ホストの面::描画供給;
+use blitz_world_execution::ホストが使う名前::描画供給;
 
 impl アプリ {
     /// 重ねるものが1つも無いフレームは`None`(UIの側がeguiを実行せずに答える)。

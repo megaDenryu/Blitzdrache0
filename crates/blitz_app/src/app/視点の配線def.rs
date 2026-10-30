@@ -24,7 +24,7 @@ use blitz_math::{ラジアン, ワールド, 位置, 大域ワールド位置, �
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use blitz_appearance::描き直して提示した描画の視点;
-use blitz_world_execution::ホストの面::{この描画のカメラの入力, 表示距離の指示};
+use blitz_world_execution::ホストが使う名前::{この描画のカメラの入力, 表示距離の指示};
 
 pub(in crate::app) struct 視点の配線 {
     カメラ: カメラ,

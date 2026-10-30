@@ -11,8 +11,8 @@ use blitz_game::{プレイヤーの位置と向き, 歩くだけのゲームの�
 use blitz_math::大域ワールド位置;
 
 use super::読込時の向き::キツネが読込時に向いている方位角;
-use blitz_world_execution::ゲームの面::ゲームへの刻み入力;
-use blitz_world_execution::ゲームの面::世界の形を尋ねる口の実装Error;
+use blitz_world_execution::ゲームが使う名前::ゲームへの刻み入力;
+use blitz_world_execution::ゲームが使う名前::世界の形を尋ねる口の実装Error;
 
 /// 目的地と終了を持たず、プレイヤーの移動だけを進めるゲームの規則。
 pub struct 歩くだけ {

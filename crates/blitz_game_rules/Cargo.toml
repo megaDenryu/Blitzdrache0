@@ -14,4 +14,4 @@ blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 
 [dev-dependencies]
-blitz_world_execution = { path = "../blitz_world_execution", features = ["テスト準備"] }
+blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }

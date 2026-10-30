@@ -87,7 +87,7 @@ pub(crate) enum 起動Error {
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
-    世界の形を尋ねる口の失敗(#[from] blitz_world_execution::ホストの面::世界の形を尋ねる口の実装Error),
+    世界の形を尋ねる口の失敗(#[from] blitz_world_execution::ホストが使う名前::世界の形を尋ねる口の実装Error),
     #[error("遮蔽で決めた表示距離へカメラを書き換えられない: {0}")]
     カメラの表示距離不正(#[from] blitz_engine::表示距離の書き換えError),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]

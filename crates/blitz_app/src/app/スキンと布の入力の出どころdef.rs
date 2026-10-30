@@ -19,7 +19,7 @@ use crate::app::布の参照比較def::布の参照比較;
 use crate::app::布の構築::布プリセット;
 use crate::cli::アニメーションのブレンド係数;
 use crate::error::起動Error;
-use blitz_world_execution::ホストの面::進める刻み数;
+use blitz_world_execution::ホストが使う名前::進める刻み数;
 use 布の配線def::布の配線;
 
 pub(in crate::app) struct スキンと布の入力の出どころ {

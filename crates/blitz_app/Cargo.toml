@@ -25,4 +25,4 @@ thiserror = { workspace = true }
 egui = { workspace = true }
 
 [dev-dependencies]
-blitz_world_execution = { path = "../blitz_world_execution", features = ["テスト準備"] }
+blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }

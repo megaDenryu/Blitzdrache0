@@ -7,8 +7,8 @@
 use super::stats::開発UI統計;
 use super::{panel, ゲームの画面, ゲームの計器の面, 表示設定, 表示設定の操作};
 use blitz_display::アプリのウインドウdef::{UIへ描く画面, 再描画の要求, 画面の応答};
-use blitz_world_execution::ホストの面::ゲーム画面の表示内容;
-use blitz_world_execution::ホストの面::移動とカメラの計器;
+use blitz_world_execution::ホストが使う名前::ゲーム画面の表示内容;
+use blitz_world_execution::ホストが使う名前::移動とカメラの計器;
 
 // 開発パネルを表示するフレームだけ作る中身。統計・計器・編集用の表示設定は、パネルの表示と同時に生まれて同時に消える。
 pub(crate) struct 開発パネルの表示内容 {

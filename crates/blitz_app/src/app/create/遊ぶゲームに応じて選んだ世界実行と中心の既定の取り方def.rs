@@ -8,7 +8,7 @@ use crate::app::streaming::ストリーミングの中心の既定の取り方Ki
 use crate::app::シーンの読み込み::起動時シーンのプレイヤーの描画先;
 use crate::cli::{起動モード, 遊ぶゲームの指定};
 use blitz_game_rules::{キツネの場所巡り, 歩くだけ};
-use blitz_world_execution::ホストの面::{世界実行, 世界実行の入口, 遊ばない起動の世界実行};
+use blitz_world_execution::ホストが使う名前::{世界実行, 世界実行の入口, 遊ばない起動の世界実行};
 
 pub(super) struct 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方 {
     世界実行: Box<dyn 世界実行の入口>,

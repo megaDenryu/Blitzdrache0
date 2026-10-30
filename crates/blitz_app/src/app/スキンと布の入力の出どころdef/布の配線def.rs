@@ -19,7 +19,7 @@ use blitz_render::{レンダラー, 寸法を決めたシーンを描く場所, 
 use crate::app::布の参照比較def::布の参照比較;
 use crate::app::布の構築::{布プリセット, 掴み写像};
 use crate::error::起動Error;
-use blitz_world_execution::ホストの面::進める刻み数;
+use blitz_world_execution::ホストが使う名前::進める刻み数;
 
 use 掴み介入の発行def::掴み介入の発行;
 

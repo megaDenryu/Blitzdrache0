@@ -5,28 +5,23 @@
 //! 食い違うと、動く個体はその束に宣言されず、エラーにならずに静止したまま描かれる。
 //! 参照: `_doc/設計/世界実行のクレートの切り出しの実装の設計.md`「2.1」。
 
-use blitz_render::描画束ID;
+use blitz_render::描画束の中の対象;
 
 /// 1体の動く個体が、どの束のどの描画対象のどの個体として描かれるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 動く個体の描画先 {
-    束id: 描画束ID,
-    描画対象添字: usize,
+    描画対象: 描画束の中の対象,
     個体添字: u32,
 }
 
 impl 動く個体の描画先 {
-    /// ホストが割り当てた束と描画対象と個体の添字から描画先を作る。
-    pub const fn new(束id: 描画束ID, 描画対象添字: usize, 個体添字: u32) -> Self {
-        Self { 束id, 描画対象添字, 個体添字 }
+    /// ホストが割り当てた描画束の中の描画対象と、その描画対象の中の個体の添字から描画先を作る。
+    pub const fn new(描画対象: 描画束の中の対象, 個体添字: u32) -> Self {
+        Self { 描画対象, 個体添字 }
     }
 
-    pub(crate) fn 束id(self) -> 描画束ID {
-        self.束id
-    }
-
-    pub(crate) fn 描画対象添字(self) -> usize {
-        self.描画対象添字
+    pub(crate) fn 描画対象(self) -> 描画束の中の対象 {
+        self.描画対象
     }
 
     pub(crate) fn 個体添字(self) -> u32 {

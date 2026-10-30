@@ -16,4 +16,4 @@ blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 thiserror = { workspace = true }
 
 [features]
-"テスト準備" = []
+"test準備" = []

@@ -31,7 +31,7 @@ use super::ゲームのウインドウdef::ゲームのウインドウ;
 use super::時間進行配線def::{描画機会の番号, 描画機会の続き};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
-use blitz_world_execution::ホストの面::刻み結果;
+use blitz_world_execution::ホストが使う名前::刻み結果;
 
 pub(crate) use super::視点の配線def::フレーム視点;
 pub(super) use 描画入力::{描画の計測つまみ, 描画入力が借りる受け皿, 描画入力の出どころ};

@@ -3,12 +3,12 @@
 
 use crate::キツネの場所巡りdef::キツネの場所巡り;
 use crate::ゲーム操作の出どころ;
-use blitz_world_execution::ゲームの面::ゲーム操作の適用の方式;
-use blitz_world_execution::ゲームの面::テスト用のプレイヤーの描画先;
-use blitz_world_execution::ゲームの面::世界実行;
-use blitz_world_execution::ゲームの面::世界実行の入口;
-use blitz_world_execution::ゲームの面::描画補間の割合;
-use blitz_world_execution::ゲームの面::遊ばない起動の世界実行;
+use blitz_world_execution::test準備::テスト用のプレイヤーの描画先;
+use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
+use blitz_world_execution::ホストが使う名前::世界実行;
+use blitz_world_execution::ホストが使う名前::世界実行の入口;
+use blitz_world_execution::ホストが使う名前::描画補間の割合;
+use blitz_world_execution::ホストが使う名前::遊ばない起動の世界実行;
 
 pub(super) fn 遊ばない起動の世界実行を組む() -> Box<dyn 世界実行の入口> {
     Box::new(遊ばない起動の世界実行::new())
