@@ -17,6 +17,18 @@ pub(crate) enum エディターの起動の仕方 {
 }
 
 impl エディターの起動の仕方 {
+    pub(crate) fn ログの起動の種類(&self) -> blitz_log::ログの起動Kind {
+        use blitz_log::ログの起動Kind;
+        match self {
+            Self::画面なしで動かす(_) => ログの起動Kind::画面なし,
+            Self::ウィンドウを開く(指定) => match 指定 {
+                起動の指定::編集する => ログの起動Kind::編集,
+                起動の指定::画面を自動テストする(_, _) => ログの起動Kind::画面の自動テスト,
+                起動の指定::シーンビュー4つのGPU時間を計測する(_, _) => ログの起動Kind::GPU時間の計測,
+            },
+        }
+    }
+
     /// 実行ファイルの名前を除いた起動の引数を読む。先頭が画面なしの語なら画面なしの起動であり、そうでなければ `起動の指定` が読む。
     pub(crate) fn try_from起動の引数(引数: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定の読み込みError> {
         let mut 引数 = 引数.into_iter().peekable();

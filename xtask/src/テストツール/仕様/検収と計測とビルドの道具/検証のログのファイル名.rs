@@ -1,7 +1,7 @@
 //! 検証のログのファイル名に入る時刻の書式の仕様。
-//! 参照: `xtask/src/verify/協定世界時の時刻def.rs` の冒頭。ログのファイル名は `<ブランチ>_<先端>_<yyyyMMdd-HHmmss>` である
+//! 参照: `crates/blitz_log/src/協定世界時の時刻def.rs` の冒頭。ログのファイル名は `<ブランチ>_<先端>_<yyyyMMdd-HHmmss>` である
 
-use crate::verify::協定世界時の時刻def::協定世界時の時刻;
+use blitz_log::協定世界時の時刻;
 
 #[test]
 fn 時刻は年月日と時分秒を桁で揃えた文字列になり年月日と時分秒はハイフンで区切られる() {

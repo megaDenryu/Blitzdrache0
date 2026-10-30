@@ -19,12 +19,14 @@ blitz_editor_gateway = { path = "../blitz_editor_gateway" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
+blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }
 blitz_story_editing_web = { path = "../blitz_story_editing_web" }
 sengen_egui = { workspace = true }
+log = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

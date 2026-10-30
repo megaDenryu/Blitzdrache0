@@ -1,4 +1,4 @@
-//! ルートの作り方: 絶対ディレクトリパスを外の世界(起動引数・ダイアログ・OS・環境変数・ビルド)から作る8つの関連関数。呼ばれるのは、ルートが決まった時点(起動・ダイアログで選んだ時点)の1回だけである。
+//! ルートの作り方: 絶対ディレクトリパスを外の世界(起動引数・ダイアログ・OS・環境変数・ビルド)から作る9つの関連関数。呼ばれるのは、ルートが決まった時点(起動・ダイアログで選んだ時点)の1回だけである。
 //!
 //! どの関連関数も作る時点で `std::path::absolute` で絶対パスへ直す。作業ディレクトリへの依存は、この1回に閉じる。
 //! OSのフォントのディレクトリは、Windowsでは環境変数 `WINDIR` の下の `Fonts` を、それ以外ではOSが決めた場所を指す。
@@ -61,6 +61,25 @@ impl 絶対ディレクトリパス {
         let 置き場 = match std::env::var_os("XDG_CONFIG_HOME").filter(|値| !値.is_empty()) {
             Some(値) => PathBuf::from(値),
             None => PathBuf::from(std::env::var_os("HOME").ok_or(ルートの生成Error::利用者の設定の置き場が分からない)?).join(ホームの下の設定の置き場の名前),
+        };
+        Self::try_fromパス(置き場)
+    }
+
+    /// OSが利用者ごとに用意する状態保存先。ログだけに使い、Roamingへ同期しない。
+    #[cfg(windows)]
+    pub fn try_osの利用者の状態の置き場() -> Result<Self, ルートの生成Error> {
+        let 置き場 = std::env::var_os("LOCALAPPDATA").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態の置き場が分からない)?;
+        Self::try_fromパス(PathBuf::from(置き場))
+    }
+
+    /// OSが利用者ごとに用意する状態保存先。XDG_STATE_HOMEが空か無ければHOMEの下の.local/stateを使う。
+    #[cfg(not(windows))]
+    pub fn try_osの利用者の状態の置き場() -> Result<Self, ルートの生成Error> {
+        let 置き場 = match std::env::var_os("XDG_STATE_HOME").filter(|値| !値.is_empty()) {
+            Some(値) => PathBuf::from(値),
+            None => PathBuf::from(std::env::var_os("HOME").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態の置き場が分からない)?)
+                .join(".local")
+                .join("state"),
         };
         Self::try_fromパス(置き場)
     }

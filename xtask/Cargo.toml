@@ -3,7 +3,7 @@ name = "xtask"
 edition.workspace = true
 version.workspace = true
 
-# 開発ツールの唯一の入口。ワークスペース内から依存するのはblitz_asset_compilerとblitz_mathとblitz_design_verificationの3つである。
+# 開発ツールの唯一の入口。ワークスペース内の依存はblitz_asset_compiler・blitz_math・blitz_design_verification・blitz_file・blitz_logの5つである。
 # blitz_design_verificationは設計の命題と検証の共通語彙の正本がそこにあり、写しを持つと、構造の検証(xtaskが抽出した
 # グラフの上で走る)と振る舞いの検証(ドメイン側のテストが実物の状態遷移関数を呼んで走る)が別の`命題`の型を語ることになり、
 # 構造の原子と振る舞いの原子を1つの連言へ結べなくなるためである(参照: Issue #174 のオーナー裁定)。
@@ -20,6 +20,7 @@ version.workspace = true
 blitz_asset_compiler = { path = "../crates/blitz_asset_compiler" }
 blitz_design_verification = { path = "../crates/blitz_design_verification" }
 blitz_file = { path = "../crates/blitz_file" }
+blitz_log = { path = "../crates/blitz_log" } # UTCの書式と暦の変換を、エディターのログと検証で1か所に保つため。
 blitz_math = { path = "../crates/blitz_math" }
 crossterm = { workspace = true }
 ctrlc = { workspace = true }

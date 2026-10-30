@@ -18,8 +18,8 @@ impl 機能台帳の項 {
     }
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpの6件である。残りは版だけを綴る。
-pub(super) const 機能台帳: [機能台帳の項; 28] = [
+/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogの7件である。
+pub(super) const 機能台帳: [機能台帳の項; 29] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
@@ -27,6 +27,7 @@ pub(super) const 機能台帳: [機能台帳の項; 28] = [
     機能台帳の項::new("raw-window-handle", true, &[]),
     機能台帳の項::new("glam", true, &[]),
     機能台帳の項::new("thiserror", true, &[]),
+    機能台帳の項::new("log", true, &["std"]),
     機能台帳の項::new("gltf", true, &["extras"]),
     機能台帳の項::new("image", false, &["png", "jpeg"]),
     機能台帳の項::new("serde_json", true, &["raw_value"]),
