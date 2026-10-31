@@ -29,9 +29,6 @@ pub use 再生の選択肢def::再生の選択肢;
 pub use 歩くだけdef::歩くだけ;
 
 #[cfg(test)]
-#[path = "刻みの確定tests.rs"]
-mod 刻みの確定tests;
-#[cfg(test)]
 #[path = "遊ばない起動tests.rs"]
 mod 遊ばない起動tests;
 #[cfg(test)]

@@ -13,7 +13,7 @@ const 台帳: [(&str, usize); 15] = [
     ("blitz_display", 2),
     ("blitz_ecs", 6),
     ("blitz_engine", 2),
-    ("blitz_game_rules", 6),
+    ("blitz_game_rules", 5),
     ("blitz_math", 1),
     ("blitz_running_world", 3), // blitz_app の streaming/経路tests.rs から移した3件
     ("blitz_scene_conversion", 1),

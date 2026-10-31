@@ -64,14 +64,8 @@ mod 刻みの秒数;
 #[cfg(test)]
 #[path = "世界実行def/刻み入力tests.rs"]
 mod 刻み入力tests;
-#[cfg(feature = "test準備")]
-#[path = "世界実行def/刻み入力test準備.rs"]
-mod 刻み入力test準備;
 #[path = "世界実行def/刻み境界で確定したプレイヤーdef.rs"]
 pub(crate) mod 刻み境界で確定したプレイヤーdef;
-#[cfg(feature = "test準備")]
-#[path = "世界実行def/刻み境界で確定したプレイヤーtest準備.rs"]
-mod 刻み境界で確定したプレイヤーtest準備;
 #[cfg(test)]
 #[path = "世界実行def/呼ばれた処理def.rs"]
 mod 呼ばれた処理def;
