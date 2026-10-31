@@ -4,18 +4,29 @@
 
 use std::fmt;
 
+use super::dllの名前の生成errordef::DLLの名前の生成Error;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DLLの名前(String);
 
 impl DLLの名前 {
-    /// 読み取りが、ASCIIであることを確かめた名前から作る。
-    pub(super) fn new(名前: String) -> Self {
-        Self(名前)
+    /// 文字列から作る。ASCIIでない文字があれば、その文字列を持つエラーを返す。
+    pub(super) fn try_fromasciiの文字列(名前: String) -> Result<Self, DLLの名前の生成Error> {
+        if 名前.is_ascii() {
+            Ok(Self(名前))
+        } else {
+            Err(DLLの名前の生成Error::ASCIIでない { 文字: 名前 })
+        }
     }
 
     /// 大文字と小文字を区別せず、名前が全体で等しいか。
     pub fn 大文字と小文字を区別せず等しいか(&self, 他の名前: &str) -> bool {
         self.0.eq_ignore_ascii_case(他の名前)
+    }
+
+    /// 大文字と小文字を区別せず、他のDLLの名前と全体で等しいか。
+    pub fn 大文字と小文字を区別せず同じ名前か(&self, 他の名前: &Self) -> bool {
+        self.0.eq_ignore_ascii_case(&他の名前.0)
     }
 
     /// 大文字と小文字を区別せず、名前が前置きで始まるか。

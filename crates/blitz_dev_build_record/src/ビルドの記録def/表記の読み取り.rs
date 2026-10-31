@@ -25,6 +25,6 @@ impl ビルドの記録 {
         for (添字, 行) in 行の並び.enumerate() {
             記載list.push(ファイルの記載::try_parse行(添字 + 2, 行)?);
         }
-        Self::try_from記載list(記載list).map_err(|理由| ビルドの記録のparseError::組み立てられない { 理由 })
+        Self::try_from記載list(記載list).map_err(|理由| ビルドの記録のparseError::役割がそろわない { 理由 })
     }
 }

@@ -2,7 +2,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::peの表の読み取りerrordef::PEの表の読み取りError;
+use super::super::peの表のparseerrordef::PEの表のparseError;
 use super::PEの表;
 use super::peの表足場test準備::{値を書く16, 値を書く32, 最小のpe};
 
@@ -36,44 +36,44 @@ fn 公開表も取り込みの表も無いpeは公開表が無く取り込みが
 }
 
 #[test]
-fn 取り込みの表が途中で切れていれば範囲の外の誤りになる() {
+fn 取り込みの表が途中で切れていれば範囲の外のエラーになる() {
     let mut バイト列 = 最小のpe();
     バイト列.truncate(0x310);
-    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表の読み取りError::範囲の外 { .. })));
+    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表のparseError::範囲の外 { .. })));
 }
 
 #[test]
-fn 公開のアドレスの表が範囲の外へ伸びていれば範囲の外の誤りになる() {
+fn 公開のアドレスの表が範囲の外へ伸びていれば範囲の外のエラーになる() {
     let mut バイト列 = 最小のpe();
     値を書く32(&mut バイト列, 0x200 + 20, 0x4000_0000);
-    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表の読み取りError::範囲の外 { .. })));
+    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表のparseError::範囲の外 { .. })));
 }
 
 #[test]
-fn 区画の外を指す名前の位置は誤りになる() {
+fn 区画の外を指す名前の位置はエラーになる() {
     let mut バイト列 = 最小のpe();
     値を書く32(&mut バイト列, 0x300 + 12, 0x9000);
-    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表の読み取りError::区画に無いアドレス { .. })));
+    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表のparseError::区画に無いアドレス { .. })));
 }
 
 #[test]
-fn ビット幅32の形は対応しない形の誤りになる() {
+fn ビット幅32の形は対応しない形のエラーになる() {
     let mut バイト列 = 最小のpe();
     値を書く16(&mut バイト列, 0x98, 0x10B);
-    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表の読み取りError::対応しない形 { 魔法の数: 0x10B })));
+    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表のparseError::対応しない形 { 魔法の数: 0x10B })));
 }
 
 #[test]
-fn 属性の最下位のビットが立っていない遅延の取り込みは対応しない形の誤りになる() {
+fn 属性の最下位のビットが立っていない遅延の取り込みは対応しない形のエラーになる() {
     let mut バイト列 = 最小のpe();
     値を書く32(&mut バイト列, 0x380, 0);
     値を書く32(&mut バイト列, 0x380 + 4, 0x3C0);
-    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表の読み取りError::対応しない遅延の取り込みの形 { .. })));
+    assert!(matches!(PEの表::try_parseバイト列(&バイト列), Err(PEの表のparseError::対応しない遅延の取り込みの形 { .. })));
 }
 
 #[test]
-fn peでないバイト列は署名が無い誤りになる() {
-    assert!(matches!(PEの表::try_parseバイト列(&[0u8; 0x600]), Err(PEの表の読み取りError::PEの署名が無い { .. })));
+fn peでないバイト列は署名が無いエラーになる() {
+    assert!(matches!(PEの表::try_parseバイト列(&[0u8; 0x600]), Err(PEの表のparseError::PEの署名が無い { .. })));
 }
 
 #[test]

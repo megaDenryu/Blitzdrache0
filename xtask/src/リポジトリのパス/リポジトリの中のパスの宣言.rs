@@ -17,7 +17,7 @@ blitz_file::パスの木! {
         /// 依存の版を固定したファイル。graphite-check が graphite の固定のコミットを読む。
         依存の版を固定したファイル: ファイル = "Cargo.lock",
         /// cargo の設定の置き場。標準ライブラリを動的に取り込む指定が無いことの検査が読む。
-        cargoの設定の置き場: ディレクトリ(Cargoの設定の置き場のパス) = ".cargo" {
+        cargo設定置き場: ディレクトリ(Cargo設定置き場のパス) = ".cargo" {
             /// ワークスペースの cargo の設定。
             設定: ファイル = "config.toml",
         },

@@ -8,7 +8,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use super::ビルドの記録def::ビルドの記録;
 use super::ビルドの記録のreaderrordef::ビルドの記録のreadError;
 use super::ビルドの記録のwriteerrordef::ビルドの記録のwriteError;
-use super::置き場のパスの宣言::開発中のビルドの置き場のパス;
+use super::置き場のパスの宣言::開発中のビルド置き場のパス;
 
 /// 置き場の中のビルドの記録のファイル。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -19,7 +19,7 @@ pub struct ビルドの記録のファイル {
 impl ビルドの記録のファイル {
     /// 置き場のディレクトリから、その中のビルドの記録のファイルを指す。ファイルが在るかは問わない。
     pub fn from置き場(置き場: &絶対ディレクトリパス) -> Self {
-        let 配置 = 開発中のビルドの置き場のパス::ルートから組み立てる(置き場.clone());
+        let 配置 = 開発中のビルド置き場のパス::ルートから組み立てる(置き場.clone());
         Self { パス: 配置.ビルドの記録().clone() }
     }
 

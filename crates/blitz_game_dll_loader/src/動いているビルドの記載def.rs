@@ -2,7 +2,7 @@
 
 use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
-use blitz_dev_build_record::{ビルドの記録, ファイルの記載, 記録するファイルの役割Kind};
+use blitz_dev_build_record::{ビルドの記録, ファイルの記載, 記録されるファイルの役割Kind};
 use blitz_file::絶対ファイルパス;
 use std::sync::OnceLock;
 
@@ -24,7 +24,7 @@ impl 動いているビルドの記載 {
     }
 
     fn try_from記録(記録: &ビルドの記録, 実行ファイル: &絶対ファイルパス) -> Result<Self, ビルドの照合Error> {
-        use 記録するファイルの役割Kind::{エディターの実行ファイル, エンジンの共有DLL, 標準ライブラリのDLL};
+        use 記録されるファイルの役割Kind::{エディターの実行ファイル, エンジンの共有DLL, 標準ライブラリのDLL};
         let try_read記載 = |役割| ビルドのファイル::from記録と役割(記録, 実行ファイル, 役割).try_read記載();
         Ok(Self {
             記載list: [try_read記載(エディターの実行ファイル)?, try_read記載(エンジンの共有DLL)?, try_read記載(標準ライブラリのDLL)?],

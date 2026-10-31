@@ -5,10 +5,10 @@ use blitz_file::{ディレクトリ名, ファイル名, 相対ディレクト�
 use super::super::ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
 use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::super::ビルドの記録のファイルdef::ビルドの記録のファイル;
-use super::super::ビルドの記録の組み立てerrordef::ビルドの記録の組み立てError;
+use super::super::ビルドの記録の生成errordef::ビルドの記録の生成Error;
 use super::super::ファイルの記載def::ファイルの記載;
 use super::super::内容の識別値def::内容の識別値;
-use super::super::記録するファイルの役割def::記録するファイルの役割Kind as 役割;
+use super::super::記録されるファイルの役割def::記録されるファイルの役割Kind as 役割;
 use super::ビルドの記録;
 
 fn 記載(役割: 役割, 名前: &str, 内容: &[u8]) -> ファイルの記載 {
@@ -30,10 +30,10 @@ fn 組み立てと表記の往復() {
     assert_eq!(ビルドの記録::try_parse表記(&記録.to_string()).unwrap(), 記録);
     let mut 三つの記載 = 四つの記載();
     三つの記載.pop();
-    assert_eq!(ビルドの記録::try_from記載list(三つの記載), Err(ビルドの記録の組み立てError::役割が欠けた { 役割: 役割::標準ライブラリのDLL }));
+    assert_eq!(ビルドの記録::try_from記載list(三つの記載), Err(ビルドの記録の生成Error::役割が欠けた { 役割: 役割::標準ライブラリのDLL }));
     let mut 五つの記載 = 四つの記載();
     五つの記載.push(記載(役割::ゲームのDLL, "other.dll", b"x"));
-    assert_eq!(ビルドの記録::try_from記載list(五つの記載), Err(ビルドの記録の組み立てError::役割が重なった { 役割: 役割::ゲームのDLL }));
+    assert_eq!(ビルドの記録::try_from記載list(五つの記載), Err(ビルドの記録の生成Error::役割が重なった { 役割: 役割::ゲームのDLL }));
 }
 
 #[test]

@@ -3,7 +3,7 @@
 use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
 use crate::動いているビルドの記載def::動いているビルドの記載;
-use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録するファイルの役割Kind};
+use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind};
 use blitz_file::絶対ファイルパス;
 use std::fs::{File, OpenOptions};
 #[cfg(windows)]
@@ -23,7 +23,7 @@ impl 照合済みのゲームDLL {
         let 置き場 = 実行ファイル.親のディレクトリ();
         let 記録 = ビルドの記録のファイル::from置き場(&置き場).try_readビルドの記録().map_err(ビルドの照合Error::from記録の読み込みのエラー)?;
         動いているビルドの記載::check記録(&記録, &実行ファイル)?;
-        let ファイル = ビルドのファイル::from記録と役割(&記録, &実行ファイル, 記録するファイルの役割Kind::ゲームのDLL);
+        let ファイル = ビルドのファイル::from記録と役割(&記録, &実行ファイル, 記録されるファイルの役割Kind::ゲームのDLL);
         let mut 開き方 = OpenOptions::new();
         開き方.read(true);
         // FILE_SHARE_READ だけを認め、別の手からの書き換えと削除による置換を拒む。

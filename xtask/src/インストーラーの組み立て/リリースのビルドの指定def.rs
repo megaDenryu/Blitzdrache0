@@ -4,11 +4,12 @@
 //! 参照: megaDenryu/ClipViewer の xtask/src/installer/release_flags.rs(同じ形の写しである)。
 
 use std::ffi::OsString;
+use std::process::Command;
 
 use super::置き換えるフォルダdef::置き換えるフォルダ;
 
 /// rustc の指定を渡す環境変数。区切りに 0x1f を使うため、空白を含むパスもそのまま渡せる(RUSTFLAGS は空白で区切る)。
-pub(super) const 指定を渡す環境変数: &str = "CARGO_ENCODED_RUSTFLAGS";
+const 指定を渡す環境変数: &str = "CARGO_ENCODED_RUSTFLAGS";
 /// CARGO_ENCODED_RUSTFLAGS が指定どうしの区切りに使う文字。
 const 指定の区切り: &str = "\u{1f}";
 
@@ -20,6 +21,11 @@ impl リリースのビルドの指定 {
         let 静的な実行時ライブラリ = ["-C".to_string(), "target-feature=+crt-static".to_string()];
         let 置き換え = フォルダ.置き換えの並び().into_iter().map(|置き換え| 置き換え.rustcへ渡す指定());
         Self(静的な実行時ライブラリ.into_iter().chain(置き換え).collect())
+    }
+
+    /// 組む cargo の起動へ、この指定を環境変数 CARGO_ENCODED_RUSTFLAGS として渡す。本番のビルドを組む操作が、rustc の指定の環境変数を外した後に呼ぶ。
+    pub(crate) fn apply環境変数(&self, 命令: &mut Command) {
+        命令.env(指定を渡す環境変数, self.環境変数へ渡す値());
     }
 
     /// 環境変数 CARGO_ENCODED_RUSTFLAGS へ渡す値。

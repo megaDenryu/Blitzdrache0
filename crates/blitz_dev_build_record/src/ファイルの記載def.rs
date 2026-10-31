@@ -8,24 +8,24 @@ use blitz_file::ファイル名;
 
 use super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::内容の識別値def::内容の識別値;
-use super::記録するファイルの役割def::記録するファイルの役割Kind;
+use super::記録されるファイルの役割def::記録されるファイルの役割Kind;
 
 /// ある役割のファイルの、置き場の中のファイル名と内容の識別値。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ファイルの記載 {
-    役割: 記録するファイルの役割Kind,
+    役割: 記録されるファイルの役割Kind,
     ファイル名: ファイル名,
     識別値: 内容の識別値,
 }
 
 impl ファイルの記載 {
     /// 役割とファイル名と内容の識別値から作る。
-    pub fn new(役割: 記録するファイルの役割Kind, 名前: ファイル名, 識別値: 内容の識別値) -> Self {
+    pub fn new(役割: 記録されるファイルの役割Kind, 名前: ファイル名, 識別値: 内容の識別値) -> Self {
         Self { 役割, ファイル名: 名前, 識別値 }
     }
 
     /// このファイルの役割。
-    pub fn 役割(&self) -> 記録するファイルの役割Kind {
+    pub fn 役割(&self) -> 記録されるファイルの役割Kind {
         self.役割
     }
 
@@ -45,7 +45,7 @@ impl ファイルの記載 {
         let [見出し, ファイル名の文字, 識別値の文字] = 項目list[..] else {
             return Err(ビルドの記録のparseError::項目の数が違う { 行番号, 項目の数: 項目list.len() });
         };
-        let 役割 = 記録するファイルの役割Kind::parse見出し(見出し).ok_or_else(|| ビルドの記録のparseError::知らない役割 { 行番号, 見出し: 見出し.to_owned() })?;
+        let 役割 = 記録されるファイルの役割Kind::parse見出し(見出し).ok_or_else(|| ビルドの記録のparseError::知らない役割 { 行番号, 見出し: 見出し.to_owned() })?;
         let 読み取った名前 = ファイル名::try_new(ファイル名の文字.to_owned()).map_err(|理由| ビルドの記録のparseError::ファイル名が不正 {
             行番号,
             文字: ファイル名の文字.to_owned(),

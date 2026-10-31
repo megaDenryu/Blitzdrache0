@@ -1,6 +1,6 @@
 //! 照合の失敗を、ファイルの役割と所有する文字列だけで読み込み器の外へ返す。
 
-use blitz_dev_build_record::{ファイルの記載, 記録するファイルの役割Kind};
+use blitz_dev_build_record::{ファイルの記載, 記録されるファイルの役割Kind};
 use blitz_file::絶対ファイルパス;
 use thiserror::Error;
 
@@ -23,7 +23,7 @@ pub enum ビルドの照合Error {
     #[error("{役割} {ファイル} を照合できない: {理由}")]
     ファイルのread {
         /// 確かめるファイルの役割。
-        役割: 記録するファイルの役割Kind,
+        役割: 記録されるファイルの役割Kind,
         /// 対象のファイルの表記。
         ファイル: String,
         /// 入出力の失敗の表記。
@@ -33,7 +33,7 @@ pub enum ビルドの照合Error {
     #[error("{役割} {ファイル} がビルドの記録と合わない: {理由}")]
     不一致 {
         /// 合わなかったファイルの役割。
-        役割: 記録するファイルの役割Kind,
+        役割: 記録されるファイルの役割Kind,
         /// 合わなかったファイル名。
         ファイル: String,
         /// 名前か内容の食い違いの表記。
@@ -53,7 +53,7 @@ impl ビルドの照合Error {
         Self::ビルドの記録の読み込み { 理由: エラー.to_string() }
     }
 
-    pub(crate) fn fromファイルのreadのエラー(役割: 記録するファイルの役割Kind, ファイル: &絶対ファイルパス, エラー: impl std::fmt::Display) -> Self {
+    pub(crate) fn fromファイルのreadのエラー(役割: 記録されるファイルの役割Kind, ファイル: &絶対ファイルパス, エラー: impl std::fmt::Display) -> Self {
         Self::ファイルのread {
             役割,
             ファイル: ファイル.to_string(),
