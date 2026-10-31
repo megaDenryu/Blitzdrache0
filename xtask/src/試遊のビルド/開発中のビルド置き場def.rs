@@ -31,9 +31,9 @@ impl 開発中のビルド置き場 {
         for (役割, コピー元) in 残りの役割ごとのコピー元 {
             記載list.push(self.try_変わったものだけコピーする(コピー元)?.try_toファイルの記載(役割)?);
         }
-        let 標準ライブラリのpdb = Some(標準ライブラリのdll.拡張子を除いたファイル().拡張子を足したファイル(拡張子::new("pdb"))).filter(絶対ファイルパス::在るか);
-        for pdb in 成果物.デバッグ情報list().iter().chain(標準ライブラリのpdb.as_ref()) {
-            self.try_変わったものだけコピーする(pdb)?;
+        let 標準ライブラリのデバッグ情報 = Some(標準ライブラリのdll.拡張子を除いたファイル().拡張子を足したファイル(拡張子::new("pdb"))).filter(絶対ファイルパス::在るか);
+        for デバッグ情報 in 成果物.デバッグ情報list().iter().chain(標準ライブラリのデバッグ情報.as_ref()) {
+            self.try_変わったものだけコピーする(デバッグ情報)?;
         }
         let 記録 = ビルドの記録::try_from記載list(記載list).map_err(置き場への配置Error::記録を作れなかった)?;
         ビルドの記録のファイル::from置き場(&self.0).try_writeビルドの記録(&記録).map_err(置き場への配置Error::記録を書けなかった)?;

@@ -11,7 +11,7 @@ use crate::peの表の読み取り::PEの表のparseError;
 
 #[derive(Debug)]
 pub enum 本番の漏れの検査Error {
-    依存の解決の道具cargoを起こせなかった {
+    依存の解決の道具cargoを起動できなかった {
         ビルド: 本番のビルド,
         エラー: std::io::Error,
     },
@@ -53,7 +53,7 @@ impl std::error::Error for 本番の漏れの検査Error {}
 impl std::fmt::Display for 本番の漏れの検査Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::依存の解決の道具cargoを起こせなかった { ビルド, エラー } => write!(書き手, "{}の依存の解決を調べる cargo tree を起動できなかった: {エラー}", ビルド.名前()),
+            Self::依存の解決の道具cargoを起動できなかった { ビルド, エラー } => write!(書き手, "{}の依存の解決を調べる cargo tree を起動できなかった: {エラー}", ビルド.名前()),
             Self::依存の解決の道具cargoが失敗した { ビルド, 終了状態, 標準エラー } => write!(書き手, "{}の依存の解決を調べる cargo tree が失敗した({終了状態})\n{標準エラー}", ビルド.名前()),
             Self::依存の解決の出力がUTF8でない { ビルド } => write!(書き手, "{}の依存の解決を調べる cargo tree の出力が、UTF-8の文字列として読めない", ビルド.名前()),
             Self::依存の解決の出力を解析できない { ビルド, 行 } => write!(書き手, "{}の依存の解決を調べる cargo tree の出力の行を、クレートの名前と版として読めない: {行}", ビルド.名前()),

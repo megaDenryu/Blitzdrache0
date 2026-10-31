@@ -44,8 +44,8 @@ impl 読み込んだゲームのDLL {
 
     /// 呼び出し側が捕まえたゲームのpanicの本文をホストへコピーし、DLLを保って中身を捨てる。後始末がpanicした場合はDLLを残して以後の読み込みを断る。
     /// `try_外す` より前に呼ぶ。中身を持ったまま外すと、DLL が外れた後に中身を捨てる関数を呼ぶ。
-    pub fn try_panicの本文へ写して捨てる(&self, 中身: Box<dyn Any + Send>) -> Result<String, ゲームのDLLの操作Error> {
-        panicの後始末::try_本文へ写して捨てる(中身, &self.入口.持ち主())
+    pub fn try_panicの本文へコピーして捨てる(&self, 中身: Box<dyn Any + Send>) -> Result<String, ゲームのDLLの操作Error> {
+        panicの後始末::try_本文へコピーして捨てる(中身, &self.入口.持ち主())
     }
 
     /// 入口を先に捨てて持ち主を手放す。世界実行が残っていれば最後の世界実行の破棄まで DLL を保つ。

@@ -26,9 +26,10 @@ impl コンパイラの成果物 {
             道具: Cargoの出力::道具の名前,
             事由: format!("{成果物の知らせの種類}の{事由}"),
         };
+        // 注意: "target" は cargo の JSON の項目名であり、検証の出力の木ではない。
         let クレート名 = 知らせ.pointer("/target/name").and_then(Value::as_str).ok_or_else(|| 読めない("組んだクレートの名前が無い"))?;
-        let ファイル名の並び = 知らせ.get("filenames").and_then(Value::as_array).ok_or_else(|| 読めない("filenames が無い"))?;
-        let ファイルlist = ファイル名の並び
+        let ファイル名list = 知らせ.get("filenames").and_then(Value::as_array).ok_or_else(|| 読めない("filenames が無い"))?;
+        let ファイルlist = ファイル名list
             .iter()
             .map(|名前| 名前.as_str().ok_or_else(|| 読めない("filenames に文字列でない項目がある")).and_then(Self::try_from出力のパス))
             .collect::<Result<Vec<_>, _>>()?;
@@ -56,10 +57,11 @@ impl コンパイラの成果物 {
 
     /// 作ったファイルのうち、名前がこの名前のDLL。
     pub(super) fn find名前のdll(&self, 名前: &ファイル名) -> Option<&絶対ファイルパス> {
-        // `名前` は規則を満たす名前であり、ファイル名にできないパスはこの名前と等しくなり得ないため、作れなかった場合は一致しないものとして読み飛ばす。
+        // Windows のファイル名は大文字と小文字を区別しないため、区別せずに比べる。
+        let 探す名前 = 名前.to_string();
         self.ファイルlist
             .iter()
-            .find(|パス| パス.この拡張子を持つか(拡張子::new("dll")) && パス.try_toファイル名().is_ok_and(|作ったファイルの名前| &作ったファイルの名前 == 名前))
+            .find(|パス| パス.この拡張子を持つか(拡張子::new("dll")) && パス.名前の表記().eq_ignore_ascii_case(&探す名前))
     }
 
     /// 作ったファイルのうち、デバッグ情報(PDB)。

@@ -58,7 +58,7 @@ impl<'バイト列> バイト列の読み手<'バイト列> {
         let 長さ = 残り.iter().position(|バイト| *バイト == 0).ok_or(PEの表のparseError::名前が終わらない { 何を, 位置 })?;
         let 名前のエラー = || PEの表のparseError::名前がASCIIでない { 何を, 位置 };
         let 文字列 = std::str::from_utf8(&残り[..長さ]).map_err(|_| 名前のエラー())?;
-        DLLの名前::try_fromasciiの文字列(文字列.to_string()).map_err(|_| 名前のエラー())
+        DLLの名前::try_from_asciiの文字列(文字列.to_string()).map_err(|_| 名前のエラー())
     }
 
     fn 範囲を借りる(&self, 位置: ファイル上の位置, 長さ: u64) -> Option<&'バイト列 [u8]> {

@@ -43,8 +43,8 @@ impl fmt::Display for 取り込みの確認Error {
                 write!(書き手, "{ファイル} が共有DLL {共有dllの名前} を取り込んでいない。開発中のビルドの組み(`-C prefer-dynamic` と feature `試遊`)から外れた")
             }
             Self::標準ライブラリのDLLが1つに決まらない { ファイル, 取り込みlist } => {
-                let 名前の並び: Vec<String> = 取り込みlist.iter().map(ToString::to_string).collect();
-                write!(書き手, "{ファイル} が取り込む標準ライブラリのDLLが1つに決まらない(取り込み: [{}])", 名前の並び.join(", "))
+                let 名前list: Vec<String> = 取り込みlist.iter().map(ToString::to_string).collect();
+                write!(書き手, "{ファイル} が取り込む標準ライブラリのDLLが1つに決まらない(取り込み: [{}])", 名前list.join(", "))
             }
             Self::標準ライブラリのDLLが食い違う {
                 先のファイル,

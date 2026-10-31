@@ -23,7 +23,7 @@ impl 解決したクレートSet {
         let mut 命令 = Command::new("cargo");
         命令.args(ビルド.依存の解決の引数()).current_dir(ルート.外部の道具へ渡すパス());
         rustcの指定の環境変数を外す(&mut 命令);
-        let 出力 = 命令.output().map_err(|エラー| 本番の漏れの検査Error::依存の解決の道具cargoを起こせなかった { ビルド, エラー })?;
+        let 出力 = 命令.output().map_err(|エラー| 本番の漏れの検査Error::依存の解決の道具cargoを起動できなかった { ビルド, エラー })?;
         if !出力.status.success() {
             return Err(本番の漏れの検査Error::依存の解決の道具cargoが失敗した {
                 ビルド,
@@ -40,13 +40,13 @@ impl 解決したクレートSet {
         let mut 名前set = BTreeSet::new();
         for 行 in 出力.lines().filter(|行| !行.trim().is_empty()) {
             let mut 語 = 行.split_whitespace();
-            let (Some(綴り), Some(版)) = (語.next(), 語.next()) else {
+            let (Some(名前), Some(版)) = (語.next(), 語.next()) else {
                 return Err(本番の漏れの検査Error::依存の解決の出力を解析できない { ビルド, 行: 行.to_string() });
             };
             if !版.starts_with('v') {
                 return Err(本番の漏れの検査Error::依存の解決の出力を解析できない { ビルド, 行: 行.to_string() });
             }
-            名前set.insert(正規化したクレート名::from宣言の綴り(綴り));
+            名前set.insert(正規化したクレート名::from宣言の名前(名前));
         }
         let 起点のクレート名 = 正規化したクレート名::fromパッケージ名(&ビルド.パッケージ名());
         if !名前set.contains(&起点のクレート名) {

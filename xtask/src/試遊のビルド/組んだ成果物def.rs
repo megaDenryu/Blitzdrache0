@@ -32,8 +32,8 @@ impl 組んだ成果物 {
             } else {
                 continue;
             }
-            for pdb in 成果物.iterデバッグ情報().filter(|pdb| !デバッグ情報list.contains(*pdb)).cloned().collect::<Vec<_>>() {
-                デバッグ情報list.push(pdb);
+            for デバッグ情報 in 成果物.iterデバッグ情報().filter(|情報| !デバッグ情報list.contains(*情報)).cloned().collect::<Vec<_>>() {
+                デバッグ情報list.push(デバッグ情報);
             }
         }
         let 欠けた = |何を: &str| 外部の道具の呼び出しError::出力を読めない {

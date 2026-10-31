@@ -6,7 +6,7 @@ use std::any::Any;
 use std::mem;
 use std::sync::Arc;
 
-pub(crate) fn try_本文へ写して捨てる(中身: Box<dyn Any + Send>, 持ち主: &Arc<DLLの持ち主>) -> Result<String, ゲームのDLLの操作Error> {
+pub(crate) fn try_本文へコピーして捨てる(中身: Box<dyn Any + Send>, 持ち主: &Arc<DLLの持ち主>) -> Result<String, ゲームのDLLの操作Error> {
     let 本文 = to所有する本文(中身.as_ref());
     match dllの操作::try_値を捨てる(中身) {
         Ok(()) => Ok(本文),

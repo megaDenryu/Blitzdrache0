@@ -38,7 +38,7 @@ impl<T> DLLに属する値<T> {
         match catch_unwind(AssertUnwindSafe(|| 呼び出し(self.値()))) {
             Ok(値) => Ok(値),
             Err(中身) => Err(ゲームのDLLの操作Error::呼び出しのpanic {
-                本文: panicの後始末::try_本文へ写して捨てる(中身, &self.持ち主)?,
+                本文: panicの後始末::try_本文へコピーして捨てる(中身, &self.持ち主)?,
             }),
         }
     }

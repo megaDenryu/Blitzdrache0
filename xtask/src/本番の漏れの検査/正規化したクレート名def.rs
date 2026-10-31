@@ -12,13 +12,13 @@ pub(crate) struct 正規化したクレート名(String);
 
 impl 正規化したクレート名 {
     /// cargo tree の出力など、宣言のとおりに綴った名前から作る。ハイフンを下線に直す。
-    pub(super) fn from宣言の綴り(綴り: &str) -> Self {
-        Self(綴り.replace('-', "_"))
+    pub(super) fn from宣言の名前(名前: &str) -> Self {
+        Self(名前.replace('-', "_"))
     }
 
     /// パッケージ名から作る。
     pub(super) fn fromパッケージ名(名前: &パッケージ名) -> Self {
-        Self::from宣言の綴り(&名前.to_string())
+        Self::from宣言の名前(&名前.to_string())
     }
 
     /// 名前が全体で等しいか。
