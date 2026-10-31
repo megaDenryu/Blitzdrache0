@@ -20,6 +20,7 @@ blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_engine_shared = { path = "../blitz_engine_shared", optional = true }
+blitz_game_dll_loader = { path = "../blitz_game_dll_loader", optional = true }
 blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
@@ -35,10 +36,10 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
 
-# 試遊: feature `試遊` のときだけ、エンジンの共有DLLへの依存を開く(配るエディターには入れない)。
+# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器への依存を開く(配るエディターには入れない)。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1
 [features]
-"試遊" = ["dep:blitz_engine_shared"]
+"試遊" = ["dep:blitz_engine_shared", "dep:blitz_game_dll_loader"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]

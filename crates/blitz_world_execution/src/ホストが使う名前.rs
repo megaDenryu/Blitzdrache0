@@ -1,5 +1,13 @@
 //! ウインドウとイベントループを持つホストが、世界実行を組み立てて進めるための公開の名前。
 
+// 世界実行の入口の全メソッドを実装するホスト側の包みが、下位のクレートへ直接依存せず署名を書けるようにする。
+pub use blitz_engine::カタログ;
+pub use blitz_engine::高さ場::高さ場の読み込みError;
+pub use blitz_game::確定済みの操作入力;
+pub use blitz_math::{ラジアン, 大域ワールド位置, 秒};
+pub use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
+pub use blitz_render::{動く個体の宣言, 描画束ID};
+
 pub use crate::ゲームのdllの入口def::{ゲームのDLLの入口, ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
 pub use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
 pub use crate::ゲーム操作の適用::ゲーム操作の適用の方式;

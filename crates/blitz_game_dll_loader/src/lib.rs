@@ -1,0 +1,33 @@
+//! 同じ開発中のビルドのゲームの DLL を照合して読み込み、入口と世界実行の寿命を保つ読み込み器。
+//!
+//! 公開する世界実行はホスト側の包みであり、中身を捨てるまで DLL を保つ。
+//! 後始末が panic したときは DLL を外さず、以後の読み込みを断る。
+//! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.3と3.4。
+#![deny(unsafe_code)]
+#![warn(missing_docs)]
+
+#[path = "ゲームのdllの操作errordef.rs"]
+mod ゲームのdllの操作errordef;
+#[path = "ビルドの照合errordef.rs"]
+mod ビルドの照合errordef;
+#[path = "動いているビルドの記載def.rs"]
+mod 動いているビルドの記載def;
+#[path = "照合済みのゲームdlldef.rs"]
+mod 照合済みのゲームdlldef;
+#[path = "読み込んだゲームのdlldef.rs"]
+mod 読み込んだゲームのdlldef;
+#[path = "dllに属する値def.rs"]
+mod dllに属する値def;
+#[path = "dllの世界実行def.rs"]
+mod dllの世界実行def;
+#[path = "dllの持ち主def.rs"]
+mod dllの持ち主def;
+#[allow(unsafe_code)]
+#[path = "dllの操作.rs"]
+mod dllの操作;
+#[path = "panicの後始末.rs"]
+mod panicの後始末;
+
+pub use ゲームのdllの操作errordef::ゲームのDLLの操作Error;
+pub use ビルドの照合errordef::ビルドの照合Error;
+pub use 読み込んだゲームのdlldef::読み込んだゲームのDLL;

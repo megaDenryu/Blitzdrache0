@@ -1,0 +1,17 @@
+[package]
+name = "blitz_game_dll_loader"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_world_execution = { path = "../blitz_world_execution" }
+blitz_dev_build_record = { path = "../blitz_dev_build_record" }
+blitz_file = { path = "../blitz_file" }
+libloading = { workspace = true }
+thiserror = { workspace = true }
