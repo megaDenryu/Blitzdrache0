@@ -1,6 +1,5 @@
 //! ウインドウを作らずに DLL の照合、入口、世界実行の生成と破棄、取り外しを通す起動。
 
-use crate::起動の指定def::起動の指定の読み込みError;
 use blitz_engine_shared::blitz_running_world::起動時シーンのプレイヤーの描画先;
 use blitz_engine_shared::blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, 読み込んだゲームのDLL};
@@ -11,12 +10,12 @@ const 成功の終了コード: u8 = 0;
 const 照合で断った終了コード: u8 = 2;
 const そのほかの失敗の終了コード: u8 = 1;
 
-pub(crate) fn print引数のエラー(エラー: &起動の指定の読み込みError) -> ExitCode {
-    println!("{報告の行の前置き} {エラー}");
-    ExitCode::from(そのほかの失敗の終了コード)
-}
-
-pub(crate) fn print確認の結果() -> ExitCode {
+/// 確認の語を読み終えた後の残りの引数を受け取る。確認は引数を取らないため、残りがあれば確認せずに断る。
+pub(crate) fn print確認の結果(mut 残りの引数: impl Iterator<Item = String>) -> ExitCode {
+    if let Some(余り) = 残りの引数.next() {
+        println!("{報告の行の前置き} 確認の起動は引数を取らない。余分な引数「{余り}」を受け取った");
+        return ExitCode::from(そのほかの失敗の終了コード);
+    }
     match try_置き場のゲームを確認する() {
         Ok(()) => ExitCode::from(成功の終了コード),
         Err(エラー) => {

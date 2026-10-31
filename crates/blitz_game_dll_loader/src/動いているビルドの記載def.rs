@@ -6,7 +6,7 @@ use blitz_dev_build_record::{ビルドの記録, ファイルの記載, 記録�
 use blitz_file::絶対ファイルパス;
 use std::sync::OnceLock;
 
-static 動いているビルドの記載の一度きりの計算: OnceLock<動いているビルドの記載> = OnceLock::new();
+static 照合に成功した動いているビルドの記載: OnceLock<動いているビルドの記載> = OnceLock::new();
 
 pub(crate) struct 動いているビルドの記載 {
     記載list: [ファイルの記載; 3],
@@ -14,12 +14,12 @@ pub(crate) struct 動いているビルドの記載 {
 
 impl 動いているビルドの記載 {
     pub(crate) fn check記録(記録: &ビルドの記録, 実行ファイル: &絶対ファイルパス) -> Result<(), ビルドの照合Error> {
-        if let Some(実際) = 動いているビルドの記載の一度きりの計算.get() {
+        if let Some(実際) = 照合に成功した動いているビルドの記載.get() {
             return 実際.check記載(記録);
         }
         let 実際 = Self::try_from記録(記録, 実行ファイル)?;
         実際.check記載(記録)?;
-        let _ = 動いているビルドの記載の一度きりの計算.set(実際);
+        let _ = 照合に成功した動いているビルドの記載.set(実際);
         Ok(())
     }
 

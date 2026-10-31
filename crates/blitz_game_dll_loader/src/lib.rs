@@ -20,7 +20,7 @@ mod panicの後始末;
 #[path = "ゲームのdllの操作errordef.rs"]
 mod ゲームのdllの操作errordef;
 #[path = "ゲームのdllの操作kinddef.rs"]
-pub mod ゲームのdllの操作kinddef;
+mod ゲームのdllの操作kinddef;
 #[path = "ビルドのファイルdef.rs"]
 mod ビルドのファイルdef;
 #[path = "ビルドの照合errordef.rs"]
@@ -33,5 +33,6 @@ mod 照合済みのゲームdlldef;
 mod 読み込んだゲームのdlldef;
 
 pub use ゲームのdllの操作errordef::ゲームのDLLの操作Error;
+pub use ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
 pub use ビルドの照合errordef::ビルドの照合Error;
 pub use 読み込んだゲームのdlldef::読み込んだゲームのDLL;
