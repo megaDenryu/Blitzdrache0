@@ -17,19 +17,19 @@ pub use ゲーム画面の行def::ゲーム画面の行;
 /// その描画で画面へ重ねる、ゲームが宣言した板の列。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ゲーム画面の表示内容 {
-    板の列: Vec<ゲーム画面の板>,
+    板List: Vec<ゲーム画面の板>,
 }
 
 impl blitz_design::M不変Data for ゲーム画面の表示内容 {}
 
 impl ゲーム画面の表示内容 {
     /// 指定の順で重ねる板の列から、画面の表示内容を作る。
-    pub fn from板の列(板の列: Vec<ゲーム画面の板>) -> Self {
-        Self { 板の列 }
+    pub fn from板List(板List: Vec<ゲーム画面の板>) -> Self {
+        Self { 板List }
     }
 
     /// ゲームが指定した順で重ねる板の列。
-    pub fn 板の列(&self) -> &[ゲーム画面の板] {
-        &self.板の列
+    pub fn 板List(&self) -> &[ゲーム画面の板] {
+        &self.板List
     }
 }
