@@ -5,7 +5,7 @@
 use blitz_engine::カメラの操作意図;
 use blitz_math::{メートル, ラジアン, 位置};
 
-use super::世界の初期構図def::世界の初期構図;
+use blitz_game_host::世界の初期構図;
 
 const 方位度: f32 = 90.0;
 const 俯角度: f32 = 10.0;

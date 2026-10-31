@@ -4,10 +4,11 @@
 use super::super::局所可視性の設定::拡散間接方式の起動上書き;
 use super::super::時間再構成の設定::時間再構成方式の起動上書き;
 use super::super::{プレイヤー位置源, 布の作り方, 描画対象の走査順, 検証計画指定, 粒子表示モード, 起動設定};
+use blitz_game_host::{入り切りの上書き, 外すかの上書き};
 
 pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
     match 引数値 {
-        "--unlit" => 設定.ライティング.有効 = false,
+        "--unlit" => 設定.ライティング.入り切り = 入り切りの上書き::切る,
         "--particles" => 設定.粒子表示 = 粒子表示モード::粒子トイ,
         "--report-gpu-times" => 設定.gpu時間報告 = true,
         "--report-gpu-frame-times" => 設定.gpu時間のフレーム別生値報告 = true,
@@ -20,11 +21,11 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--report-caster-distance" => 設定.キャスター距離分布報告 = true,
         "--report-instance-sections" => 設定.インスタンス区間報告 = true,
         "--reverse-draw-order" => 設定.描画対象の並べ方 = 設定.描画対象の並べ方.with走査順(描画対象の走査順::逆順),
-        "--no-instance-cull" => 設定.インスタンス可視判定有効 = false,
-        "--no-instance-lod" => 設定.インスタンス段選択有効 = false,
-        "--no-instance-shadow" => 設定.インスタンス影キャスター有効 = false,
+        "--no-instance-cull" => 設定.インスタンス可視判定 = 入り切りの上書き::切る,
+        "--no-instance-lod" => 設定.インスタンス段選択 = 入り切りの上書き::切る,
+        "--no-instance-shadow" => 設定.インスタンス影キャスター = 入り切りの上書き::切る,
         "--no-shadow-casters" => 設定.影キャスター全体有効 = false,
-        "--no-distant-shadow" => 設定.遠景影キャスター有効 = false,
+        "--no-distant-shadow" => 設定.遠景影キャスター = 入り切りの上書き::切る,
         "--no-explicit-shadow-bands" => 設定.シャドウ計測.明示境界を使わない = true,
         "--no-ssao" => 設定.局所可視性.方式の上書き = 拡散間接方式の起動上書き::環境のみで描く,
         "--no-taa" => 設定.時間再構成 = 時間再構成方式の起動上書き::使わないで描く,
@@ -37,7 +38,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--debug-cascade-bands" => 設定.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
         "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
         _ if super::super::時間帯のフラグ::apply引数値(&mut 設定.時間帯, 引数値) => {}
-        "--no-post" => 設定.ポスト処理有効 = false,
+        "--no-post" => 設定.ポスト処理 = 外すかの上書き::外す,
         "--cloth" => 設定.布の作り方 = 布の作り方::吊るし布,
         "--cloth-cape" => 設定.布の作り方 = 布の作り方::マント,
         "--window-rebuild" => 設定.検証計画 = 検証計画指定::ウィンドウ再構築,

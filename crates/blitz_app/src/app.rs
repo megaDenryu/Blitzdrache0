@@ -20,6 +20,8 @@ mod ゲームのウインドウdef;
 pub(crate) mod シーンの初期カメラ;
 #[path = "app/シーンの初期ライティング.rs"]
 mod シーンの初期ライティング;
+#[path = "app/シーンの既定の組み立て.rs"]
+mod シーンの既定の組み立て;
 #[path = "app/ホットリロードの確認.rs"]
 mod ホットリロードの確認;
 #[path = "app/動作中の組def.rs"]
