@@ -10,7 +10,7 @@ use super::外部の道具の呼び出しerrordef::外部の道具の呼び出�
 
 const 成果物の知らせの種類: &str = "compiler-artifact";
 
-pub(super) struct コンパイラの成果物 {
+pub(crate) struct コンパイラの成果物 {
     クレート名: String,
     実行ファイル: Option<絶対ファイルパス>, // 実行ファイルを作らないクレートでは None
     ファイルlist: Vec<絶対ファイルパス>,    // クレートが作った全部のファイル(DLL・インポートライブラリ・PDB など)
@@ -47,11 +47,11 @@ impl コンパイラの成果物 {
         })
     }
 
-    pub(super) fn クレート名(&self) -> &str {
+    pub(crate) fn クレート名(&self) -> &str {
         &self.クレート名
     }
 
-    pub(super) fn 実行ファイル(&self) -> Option<&絶対ファイルパス> {
+    pub(crate) fn 実行ファイル(&self) -> Option<&絶対ファイルパス> {
         self.実行ファイル.as_ref()
     }
 

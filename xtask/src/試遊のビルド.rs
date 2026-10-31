@@ -50,7 +50,9 @@ mod 開発中のビルド置き場def;
 
 use std::process::ExitCode;
 
+pub(crate) use cargoの出力def::Cargoの出力;
 pub(crate) use 並べた置き場def::並べた置き場;
+pub(crate) use 外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 pub(crate) use 置き場のコピーerrordef::置き場のコピーError;
 pub(crate) use 試遊のビルドerrordef::試遊のビルドError;
 pub(crate) use 試遊のビルドの工程def::試遊のビルドの工程;
