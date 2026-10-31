@@ -52,8 +52,8 @@ impl 束の描画入力 {
     }
 
     /// 列の順で動く個体を宣言し、失敗した時点でそのエラーを返す。
-    pub fn try_動く個体の列を宣言する(&mut self, 宣言List: Vec<動く個体の宣言>) -> Result<(), レンダラーError> {
-        for 宣言 in 宣言List {
+    pub fn try_動く個体の列を宣言する(&mut self, 宣言一覧: Vec<動く個体の宣言>) -> Result<(), レンダラーError> {
+        for 宣言 in 宣言一覧 {
             self.try_動く個体を宣言する(宣言)?;
         }
         Ok(())
