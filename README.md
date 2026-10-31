@@ -22,7 +22,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -35,15 +35,19 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_chunk_editing_view` | チャンク編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。道具のコアのファイルを、地形の焼きと描画の形式への変換を通してレンダラーの描画束と描画項目の台帳へ載せるか差し替える(ファイルを絵へ変える処理。判断18)。あわせて筆の入力(カーソルが指す地面の点の求め方・筆の設定のパネル・筆のドラッグ・筆の範囲の輪)を持つ | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_display・blitz_editor_core・blitz_editor_view・blitz_engine・blitz_math・blitz_render・blitz_scene_conversion・blitz_terrain_bake・sengen_egui・thiserror 以外に依存しない |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
+| `crates/blitz_dev_build_record` | 開発中のビルドの記録のクレート。記録の形・記録のファイル名・ファイルの内容の識別値の計算・実際のファイルと記録の照らし合わせを1か所に持つ。`cargo xtask playtest-build` が記録を書き、読み込み器が読む(参照: `_doc/設計/エンジンのAPI/blitz_dev_build_recordのAPI.md`) | unsafe禁止。blitz_file 以外に依存しない。本番のビルドに入らない |
 | `crates/blitz_display` | アプリのウインドウ(裁定待ちの語)。1つのウィンドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素置き場と問い合わせ | unsafe禁止。thiserror以外に依存しない |
 | `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今は、ウィンドウ1つに層4の画面(blitz_editor_view)を組み、パネルを置き直せ、シーンビューを何枚でも開け、終了するときにパネルの並べ方を利用者ごとの設定として保存して次の起動で戻す。起動直後はファイルを開いていない状態(地面を描かない)で始まる。Ctrl+N で保存先を選んで新しい世界のファイル(1辺1024メートル・4×4のチャンク・高さ0で草だけ。植生散布は初期の設定で効くため木が並ぶ)を作り、Ctrl+O・Ctrl+S・Ctrl+W で開く・保存する・閉じる(拡張子 `.blitzchunk`)。開いているファイルは層5の道具の画面(blitz_chunk_editing_view)が焼いて、開いているシーンビューの欄の矩形へゲームと同じ見え方で1フレームにまとめて描く。待機型のイベントループは、描画を続ける理由が無いあいだ眠る。起動の引数 `--screen-check` で、決まった回数だけ描き、新しく作る・筆で盛る・取り消す・やり直す・保存する・閉じる・開き直すの通しの自動テストを通して、画面が出たことと開き直した高さ場が保存前と一致することを自分で判定する(`cargo xtask editor-smoke`) | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートと blitz_editor_view と blitz_chunk_editing_view だけである。Windows 向けのビルドでは、ビルドスクリプトが `installer/icon/blitz_editor.ico` をアプリのアイコンとして実行ファイルへ埋め込み、ウィンドウはそれを実行時に自分のリソースから読む |
 | `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集ファイルの開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_file・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
 | `crates/blitz_editor_view` | エディター基盤の画面(ネイティブ版エディターの層4。クレート名は裁定待ちの語)。SengenEgui で組む上の3つの帯(メニューバー・操作帯・お知らせの帯)と、その下でパネル(シーンビュー・見下ろし図・インスペクター・棚・配置情報の一覧・Webの画面)を置き直せる並べ方の容器と、パネルの並べ方の規則(初めの並べ方・並べ方の見本・パネルを開く規則)と、シーンビューごとの欄が知らせた前回の状態から答える入力の振り分けとシーンビューの配置。ファイルの開閉(新しく作る・開く・保存する・閉じると未保存のファイルの確認)と Ctrl+N/O/S/W の受け取りと、未保存の印 `*` を付けたウィンドウの題名 | unsafe禁止。blitz_design・blitz_display・blitz_editor_core・egui・qrcode・rfd・sengen_egui・serde・thiserror 以外に依存しない。rfd と qrcode に依存してよいのはこのクレートだけである。エンジン・見え方・地形・winit・ゲームドメインを知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
+| `crates/blitz_engine_shared` | エンジンの共有DLL(dylib)を組むクレート。ソースは依存の再公開だけを持つ。ゲームのクレートの依存の閉包(直接の依存と、そこから推移してたどれる依存の全部)と、エディターとゲームが共に使うものを含む。開発中のビルドだけに入り、エディターは feature `試遊` のときだけ依存する(参照: `_doc/設計/エンジンのAPI/blitz_engine_sharedのAPI.md`) | unsafe禁止。ゲームのクレートと読み込み器と xtask は依存しない。本番のビルドに入らない(`cargo xtask release-leak-check` が検査する) |
 | `crates/blitz_esca` | ゲーム『Esca』のロジック層。旅行者の居場所・意図・出来事・歩行の規則と、地点と経路(区域・通り口・経路の開閉)と、旅の1刻みの組み立て | unsafe禁止。blitz_design と blitz_math と thiserror と graphite 以外に依存しない |
 | `crates/blitz_game` | ゲームの部品。確定済みの操作入力・世界の形を尋ねる口・胴体の移動・掃引・接地・遮蔽と復帰・表示距離の決定・プレイヤーの状態など、どのゲームも使える部品。具体のゲームの状態はこのクレートへ置かない | unsafe禁止。blitz_math と blitz_design 以外に依存しない |
+| `crates/blitz_game_dll_loader` | 読み込み器。エディターがゲームのDLLを、ビルドの記録と照らし合わせてから読み込み、入口と世界実行の寿命を保ち、外す。DLL の中を指す値は全部、このクレートの型の中に DLL の持ち主と一緒に置く(参照: `_doc/設計/エンジンのAPI/blitz_game_dll_loaderのAPI.md`) | unsafe は `dllの操作.rs` の1つのモジュールだけに許す。blitz_world_execution・blitz_dev_build_record・blitz_file・libloading・thiserror 以外に依存しない。共有DLLのクレートに依存しない。本番のビルドに入らない |
 | `crates/blitz_game_rules` | ゲームの規則の実装。具体のゲーム「キツネの場所巡り」「歩くだけ」の `ゲームの規則` の実装と、2つのゲームに固有の状態(キツネの場所巡りの進行・歩くだけの状態)と、2つが共有するプレイヤーのエンティティID・読込時の向き・決定的な操作の台本・ゲーム操作の出どころ・再生の選択肢。世界実行のクレートの上に載り、動いている世界のクレートを知らない(参照: `_doc/設計/世界実行のクレートの切り出しの実装の設計.md`) | unsafe禁止。blitz_design・blitz_world_execution・blitz_game・blitz_engine・blitz_math・blitz_render 以外に依存しない。winit・egui・blitz_display・blitz_app を知らない |
+| `crates/blitz_game_rules_dll` | ゲームのDLL(dylib)を組むクレート。ゲームのクレート `blitz_game_rules` を、入口の関数 `blitz_game_dll_entry` 1つで外へ公開する。開発中のビルドだけに入る | 入口の関数1つだけが unsafe を許す(`#[unsafe(no_mangle)]`)。blitz_game_rules と共有DLLのクレート以外に依存しない。本番のビルドに入らない |
 | `crates/blitz_math` | 座標系フレームと単位を区別する数学型 | unsafe禁止。glam型を公開APIへ露出しない |
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_running_world` | 動いている世界のクレート。ウインドウとイベントループを持たずに、1つのゲームの世界を、ストリーミング調停を含む資源の配線・描画束の台帳・時間進行の固定刻みの部分・視点の配線(カメラの追従)・天空・布とアニメーション時刻と一緒に1描画ずつ進め、描画の材料を貸す。ゲームの操作入力の蓄積(トレイト)と、起動引数の値の型(布の作り方・参照比較の題材の形・アニメーションのブレンド係数など)も持つ。ホスト(blitz_app。試遊ではエディターの再生)から呼ばれる(参照: `_doc/設計/試遊の境目の下ごしらえの実装の設計.md`) | unsafe禁止。blitz_appearance・blitz_engine・blitz_game・blitz_math・blitz_render・blitz_scene_conversion・blitz_sim・blitz_world_execution・thiserror 以外に依存しない。winit・egui・blitz_display・blitz_app・具体のゲームのクレート・起動引数の読み取りを知らない |
@@ -178,7 +182,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 部品の接合点はglTFの`extras`にJSONとして載っており、`gltf`が返すのは生のJSON文字列である。解くには解析器が要る。自作すると、UTF-8とエスケープと数値の解析を書き直すことになり、日本語のキーを使う設計と相性が悪い。**導出マクロは使わず、`Value`として受けて型ガードで絞る**（外部境界はunknownで受ける、のRust版）
 - 再構築判定: (a/c) 公開仕様の実装。書けるが超える余地は無い
 - 差し替えコスト: 低。使うのは`blitz_asset_compiler`の接合点の読みの1箇所だけである
-- 制約: `blitz_asset_compiler`だけが依存する
+- 制約: `blitz_asset_compiler`と、`xtask`(`cargo xtask playtest-build`が cargo の `--message-format json` の出力を `Value` で読むためだけに使い、導出マクロは使わない)だけが依存する
 
 ### crossterm — 端末の生モード制御とキー入力読み取り（`cargo xtask menu`で採用）
 
@@ -320,6 +324,16 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 差し替えコスト: 低。使うのは `blitz_story_editing_core` の保存の形(`保存の形def/` の素データの読み書き)の1か所だけで、他のクレートは ron を知らない
 - 制約: `blitz_story_editing_core` だけが依存する。通信の形には使わない(道具の通信の変換は JSON を使い、ron を知らない)。版は移植元の `GameScriptingTheory` の `ron` と同じ 0.10 にそろえる
 
+### libloading — ゲームのDLLの実行時の読み込み（試遊のDLLで採用）
+
+- 何か: 動的ライブラリ(Windows の DLL)を実行時に開き、中の関数の記号を探す Rust のライブラリ。版は `=0.8.9` に固定する
+- メリット: エディターがビルドし直したゲームのDLLを、エディターを閉じずに読み込める。OS の読み込みの呼び出し(`LoadLibrary`・`GetProcAddress`)を安全な型で包む。`ash` の既定の機能 `loaded` が Vulkan の読み込みのためにすでに推移する依存として使っており、依存の木は増えない
+- デメリット: 記号を探して得た関数の型は呼び出し側が保証する(`unsafe`)。読み込んだ DLL の外し方を誤ると、DLL の中を指す値が残って落ちる
+- 採用理由: ゲームのDLLを実行時に読み込むためである。OS の読み込みの呼び出しを自作で包むと、記号の解決と解放の境界の事例の経験的知識の再発見になる(判断基準5の(b))
+- 再構築判定: (b) OS ごとの読み込みの境界の事例という経験的知識の蓄積。自作の費用が採用より高い
+- 差し替えコスト: 低。直接使うのは読み込み器のクレート(blitz_game_dll_loader)の `unsafe` を書く1つのモジュールだけで、他のクレートは libloading を知らない
+- 制約: 直接依存してよいのは blitz_game_dll_loader だけである(依存の白リストが強制する)。`ash` が推移して使うことは禁じない
+
 ## 候補ライブラリ（未採用。採用時に上記方針の審査を通す）
 
 以下は計画上の候補であり、**まだ採用していない**。各節目の着手時に説明責任テストを通し、本節へ移してから使う。
@@ -342,8 +356,11 @@ cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編�
 cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界を焼き、歩行の器で開く(--bake-onlyで焼きまでで止める)
 cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直す
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)
+cargo xtask playtest-build  # 試遊のための開発中のビルド。エディター(feature `試遊`)・エンジンの共有DLL・ゲームのDLLを、`--target <ホストのターゲット名>`(`x86_64-pc-windows-msvc` のような、CPU・OS・ABI を並べたターゲットの名前)と `-C prefer-dynamic -C panic=unwind` を付けた1回の cargo の起動で組む。組んだ後に、取り込みの表(実行ファイルが読み込む DLL の名前の一覧。PE のインポートテーブル)を確かめる。次に、`target` の下の開発中のビルド置き場へ成果物を並べ、ビルドの記録を最後に書き、共有DLLの公開名の数を出す。`RUSTFLAGS` の類と `CARGO_TARGET_DIR` が残っていれば、コマンドは断る(参照: _doc/設計/試遊.md の判断13)
+cargo xtask playtest-check  # `playtest-build` の後に、コマンドは置き場のエディターを `--playtest-load-check` で起こす。起こされたエディターは、ゲームのDLLを照らし合わせて読み込み、再生の選択肢ごとに世界実行を作って捨て、DLL を外す。コマンドは、この通しが成功することと、記録と合わないゲームのDLLをエディターが断ることを確かめる。`CARGO_TARGET_DIR` があると、コマンドは断る
+cargo xtask release-leak-check  # 本番のビルド(配布するゲームと配るエディター)の依存の解決に、共有DLLのクレート・ゲームのDLLのクレート・読み込み器・ビルドの記録のクレート(配布するゲームにはエディターのクレートも)が無いことを、組まずに確かめる。この検査は verify の検査の項目であり、`installer` と計測用のリリースのビルドも、組む前にこの検査を走らせる(参照: _doc/設計/試遊.md の判断16)
 cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(`--screen-check <通しの自動テスト置き場> [描く回数]`。置き場は検証の出力ルートの下の `editor_smoke` を走らせる前に空にして渡し、走らせた後も残す。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の外の上の操作帯・下の棚・右のインスペクターのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたこと・見下ろし図を出したメインでないウインドウの寸法を変えるあいだ GPU の全作業の完了を待った回数が0回であること・3Dの絵に関係しない操作と1つのシーンビューの視点だけを動かす操作でほかのシーンビューの3Dを描き直さないこと・二つ目のシーンビューを置いたメインでないウインドウの寸法を変えるあいだ待った回数が0回でそのシーンビューが3Dを描き直し、閉じる要求でそのウインドウと二つ目のシーンビューが閉じることをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
-cargo xtask verify      # 検証の標準列 (conform -> design-verify -> graphite-check -> supply-source-assets -> fmt --check -> check -> clippy -D warnings -A dead_code -> test)。--before-merge を付けると、マージの前の最後の検証として conform の次に scaffold-check が入り、clippy が dead_code も数える。全段の出力を1文字も落とさず<出力の木>/verify-logs/<ブランチ>_<先端の短いハッシュ>_<時刻>.logへ書き、その絶対パスを端末の最初と最後に表示する。ログが一次の記録であり端末はその複製先であるため、端末へ書けなくなっても流れは最後までログへ残る(その場合は段が全部通っていても検証を失敗にする)
+cargo xtask verify      # 検証の標準列 (conform -> release-leak-check -> design-verify -> graphite-check -> supply-source-assets -> fmt --check -> check -> clippy(feature `blitz_editor/試遊` つき) -D warnings -A dead_code -> test)。--before-merge を付けると、マージの前の最後の検証として conform の次に scaffold-check が入り、clippy が dead_code も数える。全段の出力を1文字も落とさず<出力の木>/verify-logs/<ブランチ>_<先端の短いハッシュ>_<時刻>.logへ書き、その絶対パスを端末の最初と最後に表示する。ログが一次の記録であり端末はその複製先であるため、端末へ書けなくなっても流れは最後までログへ残る(その場合は段が全部通っていても検証を失敗にする)
 cargo xtask scaffold-check  # 回帰テストの置き場(クレートの src/テストツール/)の外に残ったテストの関数を列挙し、1つでもあれば失敗する。名前の末尾が 足場tests のファイルの分は消し忘れとして分けて示す(参照: `.claude/規約/テストの方針.md` の「テストの方針」)
 cargo xtask conform     # 規約適合の機械検査（行数・禁止文字列・依存白リスト・参照パス実在・文書内の節参照実在・vulkan配下のDrop実装禁止）
 cargo xtask conform-docs  # 文書だけを直したときに効く検査（_doc/ と README.md の節参照の実在）だけを走らせる。ソースを直したときは conform を走らせる
@@ -474,6 +491,7 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [剛体の状態と接触](_doc/設計/剛体の状態と接触.md) — 変形しない動的物体(剛体)が持つ状態と時間発展と、世界の形や他の剛体と触れたときの運動の設計正本。XPBD共通拘束基盤の上に載り世界の形と衝突基盤を消費する。剛体力学の `blitz_sim` への配置と `blitz_collision` への依存・状態の4群と運動種別の列挙・重心と単位四元数の配置・質量特性の検証・単位を持つ力学の型・一刻みの作用の蓄積器・姿勢自由度の予測と一般化逆質量による補正と速度の再構成・接触拘束の一時のバッチ・非貫通と静止摩擦の位置拘束・反発と動摩擦の衝撃・混合則・接触の履歴・接触島と休止・基本刻みの細分・連続衝突の方針・極端条件の目録・GPUレイアウトの契約・公開APIの規律の23判断と、実装順(Issue #39〜#43)と未決定の事項6件を定める(Issue #7の2026-08-28と2026-09-01のオーナー裁定とIssue #5の横断裁定を正本化)
 - [ネイティブ版エディター基盤](_doc/設計/ネイティブ版エディター基盤.md) — ゲーム開発用エディターのRustネイティブ版(画面はSengenEgui、エンジンのウィンドウとVulkanの描画の上に載せる)の設計正本。エンジン・エンジンのアプリのウインドウ・見え方の描画入力の組み立て(クレート `blitz_appearance`)・基盤のコアと画面・道具のコアと画面・実行ファイル・画面なしの入口の層と依存の向き、ゲームの実行ファイルがエディターを知らないこと、道具をコアと画面に分けること、ブラウザ版のデータを移行しないこと、エンジン側の準備を性能計測つきの単独作業にすること、シーンビューの最初の構図、SengenEguiへ部品を足す方針、移植の順、エディター基盤のコアが取り消しの材料の形を決めず道具のコアが変更前の情報を返すことなどの判断と、チャンク編集の道具の約束(保存の形・通しの自動テスト・画面の構成と各機能の計算の規則と見た目の値・層ごとに新しく要るもの・実装を並列に分ける切れ目)を定める
 - [試遊](_doc/設計/試遊.md) — エディターからゲームを起動して遊ぶ方式の設計正本。ゲームのコードを薄いDLL(ゲームの部分だけを入れ、エンジン・描画・標準ライブラリ・`log` はエディターと共有する1つの DLL から使う DLL)にしてエディターと同じプロセスで動かす第一候補の方式、ゲームビューとシーンビューが同じ1つの世界を描くこと、開発中のビルドと配布するゲームのビルドの組み方の違い、再生中のインスペクターへの見せ方を trait で取り決めて feature `editor` で本番から外すこと、エディターがゲームの失敗を止められる範囲、試作で確かめた事実、未決の項目と推奨を定める
+- [試遊のDLLの実装の設計](_doc/設計/試遊のDLLの実装の設計.md) — 試遊の任務1b-2。エンジンの共有DLLとゲームのDLLのクレート・読み込み器・ビルドの記録のクレートの持ち主と依存の向き、境目の契約(再生の選択肢の値・ゲームのDLLの入口・読み込み器の公開メソッド・開発中のビルド置き場とビルドの記録・本番の漏れの検査)、判断、単位の分け方と進み具合を定める
 - [エディターのWeb配信基盤](_doc/設計/エディターのWeb配信基盤.md) — ネイティブ版エディターの実行ファイルが、ブラウザ(PC とスマホ)で使う道具の画面(物語編集・仕様編集)を配信し、ブラウザの操作をネイティブの操作と同じ入口(層3の開いている編集ファイル)へ届ける仕組みの設計正本。編集ファイルの持ち主がイベントループの1か所であること、道具を知らないWebゲートウェイと道具の通信の変換、コマンド型と文書保管型の2種類の道具のコア、保存の形・編集ファイルの型・素データの3つの型の変換の流れ、待ち受け範囲とポートの3方式と接続の検査、再接続、全道具の狭い画面への対応、実装段階を定める
 - [エディターのWeb配信基盤の第1段の実装の設計](_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md) — Web配信基盤の第1段(道具を持たない骨組み)を単位に分けて兵士へ渡す任務の設計。持ち主と依存の向き・道具の通信の変換の trait と入口の契約・単位の分け方と完了の条件・回帰テストを定める
 - [エディターのWeb配信基盤の第2段の実装の設計](_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md) — Web配信基盤の第2段(ブラウザのシェル・型の生成・Web の画面の配置)を単位に分けて兵士へ渡す任務の設計。生成した型と確認用の道具のクレート・道具のページの契約・幅の区分と再接続・Web の画面の置き場と配信・検証の手順・単位の分け方を定める
@@ -518,6 +536,9 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [blitz_scene_conversionのAPI](_doc/設計/エンジンのAPI/blitz_scene_conversionのAPI.md) — 描画の形式への変換のクレート `blitz_scene_conversion` を使うゲームとエディターから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。束の描画入力・基準原点・材質スロット・プリミティブ描画項目の台帳を定める
 - [blitz_terrain_bakeのAPI](_doc/設計/エンジンのAPI/blitz_terrain_bakeのAPI.md) — 地形の焼きのクレート `blitz_terrain_bake` を使う資産のコンパイラとエディターから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。高さ格子と重み格子・詳細段の焼き・焼き直し・地表の高さの問い合わせ・地面の材質を定める
 - [blitz_running_worldのAPI](_doc/設計/エンジンのAPI/blitz_running_worldのAPI.md) — 動いている世界のクレート `blitz_running_world` を使うウインドウを持つ側(今は `blitz_app`、試遊ではエディターの再生)から見た、公開の API の振る舞いの約束(公開の型・セッションの外の入口・1描画ごとの借り・終了時の観測)
+- [blitz_game_dll_loaderのAPI](_doc/設計/エンジンのAPI/blitz_game_dll_loaderのAPI.md) — 読み込み器 `blitz_game_dll_loader` を使うエディター(任務1b-3の再生の層)から見た、公開メソッド(読み込み・世界実行の生成・panic の本文をコピーして捨てる・外す)・照らし合わせ・DLL を外す順序・後始末の失敗の扱いの約束(草案で、オーナー未承認)
+- [blitz_dev_build_recordのAPI](_doc/設計/エンジンのAPI/blitz_dev_build_recordのAPI.md) — ビルドの記録のクレート `blitz_dev_build_record` を使う `cargo xtask playtest-build` と読み込み器から見た、記録の形・内容の識別値・読み書きと照らし合わせの約束(草案で、オーナー未承認)
+- [blitz_engine_sharedのAPI](_doc/設計/エンジンのAPI/blitz_engine_sharedのAPI.md) — 共有DLLのクレート `blitz_engine_shared` が再公開だけを持つこと、ゲームのクレートの依存を含める決まりとその conform の検査、依存してよい側と本番のビルドに入らないことの約束(草案で、オーナー未承認)
 - [ゲーム開発用エディター基盤](_doc/設計/ゲーム開発用エディター基盤.md) — ブラウザ版のオープンワールド編集の道具の設計正本(2026-10-04にエディターはRustネイティブへ移すと決定。ブラウザ版は残し、ネイティブ版の設計は `_doc/設計/ネイティブ版エディター基盤.md` が持つ)。GameScriptingTheoryから引き写す層と機械強制(eslint-plugin-boundaries・ts-rs契約鮮度検査)、操作コマンドをブラウザとブラウザなしの適用の2入口から同じTS実装で適用してAIと人の操作の意味を割らない判断、ゲームプロジェクトごとの永続化を差し替える`プロジェクト保管庫`境界、三次元表示の宣言層SengenThree(新設submodule)の方針、エンジンへの明示の書き出し、表示と正本の一致検査、エクスプローラーとファイルタブの画面、型契約の素データ様式、三次元表示は識別色で足りるという原則、建物の外形と焼き上げの契約、建物の格子の正本と保存の検査の11判断を定める
 - [見下ろし図による地形編集](_doc/設計/見下ろし図による地形編集.md) — チャンク編集へ、上から見た図の上で等高線を描く方式と粗マスを塗る方式を足す設計正本。正本を高さ格子と材質重み格子のまま残して下書きを併存保存する判断、下書きの編集と生成をすべて編集コマンドの8枝にしてAIと人の操作を割らない判断、等高線からの生成をラプラス方程式の離散解で行い外周を固定する判断、粗マスからの生成を中心の双線形補間で行う判断、逆変換は情報が落ちることを前提にする判断、見下ろし図を中央で三次元と切り替える判断の8件と、正準の通しの自動テスト・操作契約・検収の形を定める(2026-09-03制定)
 - [楽曲エディター](_doc/設計/楽曲エディター.md) — ブラウザで動く楽曲の打ち込みの道具を、ゲーム開発用エディターの1つのツールとして立てる設計正本。音をSengenAudio(新設submodule)へ出してWeb Audioの生APIを画面層に出さない判断、演奏の時刻を音声の時計への先読み予約にして画面のタイマーで音を出さない判断、格子のセル・コード進行の参照・打楽器の音をマジック値から判別共用体へ改める3判断、永続化を既存のプロジェクト保管庫へ通して試作の状態ポーリングを移植しない判断、トラックの構成を楽曲データが持つ判断の7件と、層への写像・単位の値オブジェクト・試作からの意図的な改変8件・検収の形を定める

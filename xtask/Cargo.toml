@@ -3,7 +3,9 @@ name = "xtask"
 edition.workspace = true
 version.workspace = true
 
-# 開発ツールの唯一の入口。ワークスペース内の依存はblitz_asset_compiler・blitz_math・blitz_design_verification・blitz_file・blitz_logの5つである。
+# 開発ツールの唯一の入口。ワークスペース内の依存はblitz_asset_compiler・blitz_math・blitz_design_verification・blitz_dev_build_record・blitz_file・blitz_logの6つである。
+# blitz_dev_build_recordは`cargo xtask playtest-build`が書くビルドの記録の形と、ファイルの内容を識別する値の計算の正本であり、
+# エディターの読み込み器と同じ計算を使わないと、書いた記録と読む側の照らし合わせが食い違う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。
 # blitz_design_verificationは設計の命題と検証の共通語彙の正本がそこにあり、写しを持つと、構造の検証(xtaskが抽出した
 # グラフの上で走る)と振る舞いの検証(ドメイン側のテストが実物の状態遷移関数を呼んで走る)が別の`命題`の型を語ることになり、
 # 構造の原子と振る舞いの原子を1つの連言へ結べなくなるためである(参照: Issue #174 のオーナー裁定)。
@@ -13,17 +15,21 @@ version.workspace = true
 # 写しを持つと、同じ「95パーセンタイル値」という名前の数が検収と計器で別の標本を指す。
 # blitz_fileはパスの宣言の基底の型と`パスの木!`の正本であり、xtaskもリポジトリの中の木と検証の出力置き場をこの形で宣言する
 # (参照: `_doc/設計/パスの宣言.md`)。
-# 外部依存はcrosstermとctrlcとwin32jobの3つだけである。crosstermは`cargo xtask menu`の端末の生モード制御と
+# 外部依存はcrosstermとctrlcとwin32jobとserde_jsonの4つだけである。crosstermは`cargo xtask menu`の端末の生モード制御と
 # キー入力読み取りに、ctrlcは`cargo xtask editor`のCtrl+C捕捉に、win32jobは`cargo xtask editor`が強制終了された
 # ときの子孫の道連れにのみ使う(参照: README「利用ライブラリ」crossterm・ctrlc・win32job の採用審査)。
+# serde_jsonは`cargo xtask playtest-build`が読むcargoのJSONの出力の解析にのみ使い、`Value`で受けて導出マクロは使わない
+# (参照: README「利用ライブラリ」serde_json の採用審査)。
 [dependencies]
 blitz_asset_compiler = { path = "../crates/blitz_asset_compiler" }
 blitz_design_verification = { path = "../crates/blitz_design_verification" }
+blitz_dev_build_record = { path = "../crates/blitz_dev_build_record" } # 開発中のビルドの記録の形と内容の識別値の計算を、読み込み器と同じ1か所から使うため。
 blitz_file = { path = "../crates/blitz_file" }
 blitz_log = { path = "../crates/blitz_log" } # UTCの書式と暦の変換を、エディターのログと検証で1か所に保つため。
 blitz_math = { path = "../crates/blitz_math" }
 crossterm = { workspace = true }
 ctrlc = { workspace = true }
+serde_json = { workspace = true }
 
 # 仕事の束(Job Object)はWindowsの仕組みであり、他のOSには対応する道具が無いため、Windows向けのビルドでだけ依存する。
 [target.'cfg(windows)'.dependencies]

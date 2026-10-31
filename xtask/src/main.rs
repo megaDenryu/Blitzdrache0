@@ -18,6 +18,8 @@ mod ibl_step;
 mod lodのひび割れ;
 mod ow3_dod;
 mod ow4_bench;
+#[path = "peの表の読み取り.rs"]
+mod peの表の読み取り;
 mod smoke;
 mod verify;
 #[path = "webの画面の写し.rs"]
@@ -144,6 +146,8 @@ mod 時刻別の空;
 mod 時間再構成;
 #[path = "時間再構成の目視.rs"]
 mod 時間再構成の目視;
+#[path = "本番の漏れの検査.rs"]
+mod 本番の漏れの検査;
 #[path = "材質の確認.rs"]
 mod 材質の確認;
 #[path = "板の領域.rs"]
@@ -186,6 +190,10 @@ mod 計数の整合;
 mod 設計の検証;
 #[path = "設計関係のモデル.rs"]
 mod 設計関係のモデル;
+#[path = "試遊のビルド.rs"]
+mod 試遊のビルド;
+#[path = "試遊の確認.rs"]
+mod 試遊の確認;
 #[path = "距離区分の影の継ぎ目.rs"]
 mod 距離区分の影の継ぎ目;
 #[path = "遠方環境.rs"]

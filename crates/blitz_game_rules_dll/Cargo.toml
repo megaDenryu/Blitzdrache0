@@ -1,0 +1,18 @@
+[package]
+name = "blitz_game_rules_dll"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["dylib"]
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+# ゲームのクレート(blitz_game_rules)をゲームのDLLとして組むクレート。開発中のビルドだけに入る。
+# 参照: _doc/設計/試遊のDLLの実装の設計.md の2節
+[dependencies]
+blitz_game_rules = { path = "../blitz_game_rules" }
+blitz_engine_shared = { path = "../blitz_engine_shared" }

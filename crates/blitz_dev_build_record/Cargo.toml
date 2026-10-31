@@ -1,0 +1,13 @@
+[package]
+name = "blitz_dev_build_record"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 開発中のビルドの記録の形と、ファイルの内容を識別する値の計算を1か所に持つ。xtask と読み込み器の両方が依存する。
+# ゲーム・エンジン・エディターのどのクレートにも依存しない。外部のクレートも持ち込まない。
+# 参照: _doc/設計/試遊のDLLの実装の設計.md の2節と3.4
+[dependencies]
+blitz_file = { path = "../blitz_file" }

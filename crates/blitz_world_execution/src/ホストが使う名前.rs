@@ -1,5 +1,14 @@
 //! ウインドウとイベントループを持つホストが、世界実行を組み立てて進めるための公開の名前。
 
+// 世界実行の入口の全メソッドを実装するホスト側の包みが、下位のクレートへ直接依存せず署名を書けるようにする。
+pub use blitz_engine::カタログ;
+pub use blitz_engine::高さ場::高さ場の読み込みError;
+pub use blitz_game::確定済みの操作入力;
+pub use blitz_math::{ラジアン, 大域ワールド位置, 秒};
+pub use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
+pub use blitz_render::{動く個体の宣言, 描画束ID};
+
+pub use crate::ゲームのdllの入口def::{ゲームのDLLの入口, ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
 pub use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
 pub use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
 pub use crate::ゲーム画面の表示内容def::{ゲーム画面の板, ゲーム画面の板の名前, ゲーム画面の板の配置, ゲーム画面の行, ゲーム画面の表示内容};
@@ -9,6 +18,12 @@ pub use crate::世界実行def::contract::{
 };
 pub use crate::世界実行def::ゲームの報告行def::ゲームの報告行;
 pub use crate::世界実行def::{ゲーム更新の刻みの長さ, 世界実行, 世界実行の入口, 遊ばない起動の世界実行};
+pub use crate::再生の選択肢listdef::再生の選択肢List;
+pub use crate::再生の選択肢listの生成errordef::再生の選択肢Listの生成Error;
+pub use crate::再生の選択肢の名前def::再生の選択肢の名前;
+pub use crate::再生の選択肢の名前の生成errordef::再生の選択肢の名前の生成Error;
+pub use crate::再生の選択肢の検索errordef::再生の選択肢の検索Error;
+pub use crate::再生の選択肢の項目def::再生の選択肢の項目;
 pub use crate::刻み数ぶんの固定刻みを回す::try_刻み数ぶんの固定刻みを回す;
 pub use crate::動く個体の描画先def::動く個体の描画先;
 pub use crate::操作入力の配り::刻みごとの操作入力;

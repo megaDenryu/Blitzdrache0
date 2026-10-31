@@ -5,6 +5,8 @@
 
 use std::ffi::OsString;
 
+use super::super::ファイル名def::ファイル名;
+use super::super::名前を作れない理由def::名前の生成Error;
 use super::super::拡張子def::拡張子;
 use super::super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 use super::絶対ファイルパス;
@@ -23,6 +25,11 @@ impl 絶対ファイルパス {
     /// 人へ見せるための、ディレクトリを除いたファイルの名前の表記。
     pub fn 名前の表記(&self) -> String {
         self.0.file_name().map_or_else(|| self.0.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
+    }
+
+    /// ディレクトリを除いたファイルの名前。OS がファイルの名前に許しても `ファイル名` の規則を破る名前なら、作れない理由を返す。
+    pub fn try_toファイル名(&self) -> Result<ファイル名, 名前の生成Error> {
+        ファイル名::try_new(self.名前の表記())
     }
 
     /// ファイルの名前の最後の点より後ろがこの拡張子か。

@@ -59,6 +59,8 @@ pub(crate) mod ワークスペースの依存の機能;
 pub(crate) mod 不正なallow;
 #[path = "conform/依存の白リスト.rs"]
 pub(crate) mod 依存の白リスト;
+#[path = "conform/共有dllの依存の包含の検査.rs"]
+mod 共有dllの依存の包含の検査;
 #[path = "conform/剛体の生の3つ組.rs"]
 pub(crate) mod 剛体の生の3つ組;
 #[path = "conform/助詞形の参照.rs"]
@@ -87,10 +89,14 @@ pub(crate) mod 文書の節;
 mod 文書の規約の検査の入口;
 #[path = "conform/文言の契約.rs"]
 mod 文言の契約;
+#[path = "conform/既定の実装を持たない入口のトレイト.rs"]
+mod 既定の実装を持たない入口のトレイト;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
 #[path = "conform/検証の出力置き場.rs"]
 mod 検証の出力置き場;
+#[path = "conform/標準ライブラリを動的に取り込む指定の検査.rs"]
+mod 標準ライブラリを動的に取り込む指定の検査;
 #[path = "conform/深度の契約.rs"]
 mod 深度の契約;
 #[path = "conform/照明スロットへの単一の書き込み.rs"]

@@ -478,6 +478,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_dev_build_record"
+version = "0.1.0"
+dependencies = [
+ "blitz_file",
+]
+
+[[package]]
 name = "blitz_display"
 version = "0.1.0"
 dependencies = [
@@ -511,7 +518,9 @@ dependencies = [
  "blitz_editor_view",
  "blitz_editor_web_core",
  "blitz_engine",
+ "blitz_engine_shared",
  "blitz_file",
+ "blitz_game_dll_loader",
  "blitz_log",
  "blitz_math",
  "blitz_render",
@@ -592,6 +601,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_engine_shared"
+version = "0.1.0"
+dependencies = [
+ "arrayvec",
+ "ash",
+ "ash-window",
+ "blitz_appearance",
+ "blitz_collision",
+ "blitz_design",
+ "blitz_display",
+ "blitz_engine",
+ "blitz_file",
+ "blitz_game",
+ "blitz_math",
+ "blitz_render",
+ "blitz_running_world",
+ "blitz_scene_conversion",
+ "blitz_shader_spirv",
+ "blitz_sim",
+ "blitz_world_execution",
+ "egui",
+ "egui-winit",
+ "glam",
+ "log",
+ "raw-window-handle",
+ "thiserror 2.0.19",
+ "winit",
+]
+
+[[package]]
 name = "blitz_esca"
 version = "0.1.0"
 dependencies = [
@@ -615,6 +654,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_game_dll_loader"
+version = "0.1.0"
+dependencies = [
+ "blitz_dev_build_record",
+ "blitz_file",
+ "blitz_world_execution",
+ "libloading",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_game_rules"
 version = "0.1.0"
 dependencies = [
@@ -624,6 +674,14 @@ dependencies = [
  "blitz_math",
  "blitz_render",
  "blitz_world_execution",
+]
+
+[[package]]
+name = "blitz_game_rules_dll"
+version = "0.1.0"
+dependencies = [
+ "blitz_engine_shared",
+ "blitz_game_rules",
 ]
 
 [[package]]
@@ -4097,11 +4155,13 @@ version = "0.1.0"
 dependencies = [
  "blitz_asset_compiler",
  "blitz_design_verification",
+ "blitz_dev_build_record",
  "blitz_file",
  "blitz_log",
  "blitz_math",
  "crossterm",
  "ctrlc",
+ "serde_json",
  "win32job",
 ]
 

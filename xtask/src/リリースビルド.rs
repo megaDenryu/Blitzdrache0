@@ -18,9 +18,7 @@ mod tsvの前置きdef;
 #[path = "リリースビルド/生値のファイル.rs"]
 mod 生値のファイル;
 
-use std::process::Command;
-
-use crate::acceptance::アプリの起こし方;
+use crate::本番の漏れの検査::本番のビルド;
 
 pub use error::計測用の構築Error;
 pub use provenance::構築の由来;
@@ -29,20 +27,13 @@ pub(crate) use 生値のファイル::計測の出力のパス;
 
 /// 計測を始める前の構築。成功したら構築したバイナリの由来を返す。
 ///
+/// 本番のビルドの構築は、`RUSTFLAGS` の類の環境変数を外して組む。そのため、`cargo run --release` で組むほかの入口(acceptance・bench など)とは、組む構成が違う。
 /// 失敗をコマンド名とどの前提が破れたかを添えた型付きエラーで返すのは、構築が失敗した実行を「計測が失敗した」と読み替えないためである。
 /// 構築が通らないまま条件列へ進むと、そこに在る前の構築物で測った値が、いま直したはずの版の値として残る。
 pub fn try_計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築Error> {
     println!("[xtask] {コマンド名}用リリースビルド");
-    let 状態 = Command::new("cargo")
-        .args(["build", "--release", "-p", "blitz_app"])
-        .status()
-        .map_err(|誤り| 計測用の構築Error::構築の道具cargoを起こせなかった { コマンド名, 誤り })?;
-    if !状態.success() {
-        return Err(計測用の構築Error::構築が失敗して終わった {
-            コマンド名, 終了状態: 状態.to_string()
-        });
-    }
-    let 由来 = 構築の由来::採る(&アプリの起こし方::リリース実行ファイルのパス());
+    let 実行ファイル = 本番のビルド::配布するゲーム.try_リリースで構築する(None).map_err(|理由| 計測用の構築Error::本番のビルドを構築できなかった { コマンド名, 理由 })?;
+    let 由来 = 構築の由来::採る(&実行ファイル);
     for 注記 in 由来.注記一覧() {
         println!("[xtask] {コマンド名}: {注記}");
     }
