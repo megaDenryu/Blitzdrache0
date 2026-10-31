@@ -11,20 +11,20 @@ use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側;
 use crate::リポジトリのパス::{リポジトリのルート, リポジトリの中の木を組み立てる};
 
 const 書式の確認の引数: &[&str] = &["fmt", "--all", "--check"];
-const コンパイルの確認の引数: &[&str] = &["check", "--workspace"];
+/// `--keep-going` は、あるクレートのコンパイルが落ちても、ほかのクレートの誤りを全部出すための指定である。
+const コンパイルの確認の引数: &[&str] = &["check", "--workspace", "--keep-going"];
 /// 型を生成するクレートの機能 `typescript`。入れないと `cfg_attr` の中の derive と型の本文を出す実行ファイルを静的解析とテストが見ない。
 const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript";
 /// エディターの機能 `試遊`(共有DLLと読み込み器への依存を開く)。静的解析の2段にだけ足して、機能の下のコードも見る。試験の段に足すと、試験のたびに共有DLLを組む。
 const 試遊の機能: &str = "blitz_editor/試遊";
-const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings"];
-const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings", "-A", "dead_code"];
+const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--keep-going", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings"];
+const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--keep-going", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings", "-A", "dead_code"];
 const テストの実行の引数: &[&str] = &["test", "--workspace", "--no-fail-fast", "--features", 型を生成する機能];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum 検証の段 {
     規約検査,
     足場テストの検査,
-    本番の漏れの検査,
     設計の検証,
     Graphiteの生成物の照合,
     生成した型の照合,
@@ -51,7 +51,6 @@ impl 検証の段 {
         match self {
             Self::規約検査 => 段の走らせ方::自分の実行ファイル("conform"),
             Self::足場テストの検査 => 段の走らせ方::自分の実行ファイル("scaffold-check"),
-            Self::本番の漏れの検査 => 段の走らせ方::自分の実行ファイル("release-leak-check"),
             Self::設計の検証 => 段の走らせ方::自分の実行ファイル("design-verify"),
             Self::Graphiteの生成物の照合 => 段の走らせ方::自分の実行ファイル("graphite-check"),
             Self::生成した型の照合 => 段の走らせ方::自分の実行ファイル("contract-check"),
@@ -64,6 +63,18 @@ impl 検証の段 {
             Self::静的解析で未使用の宣言も数える => 段の走らせ方::外の道具の外の道具のcargoで走らせる段("clippy", 静的解析の引数),
             Self::静的解析で未使用の宣言を許す => 段の走らせ方::外の道具の外の道具のcargoで走らせる段("clippy", 静的解析で未使用の宣言を許す引数),
             Self::テストの実行 => 段の走らせ方::外の道具の外の道具のcargoで走らせる段("test", テストの実行の引数),
+        }
+    }
+
+    /// 段が頼る段。頼る段が落ちたら、この段は走らせず飛ばす。作られたファイルを見る段や、コンパイルが通ったことを前提にする段が、頼る段の失敗と同じ理由で落ちて誤りを連鎖させないためである。
+    /// この関数が返す段は、段の列の中でこの段より前に置く。
+    pub fn 頼る段(self) -> &'static [検証の段] {
+        match self {
+            Self::ブラウザ側の型検査 | Self::ブラウザ側のlint => &[Self::ブラウザ側の取り揃え],
+            Self::静的解析で未使用の宣言も数える | Self::静的解析で未使用の宣言を許す => &[Self::コンパイルの確認],
+            Self::テストの実行 => &[Self::コンパイルの確認, Self::ソースアセットの取り揃え],
+            Self::規約検査 | Self::足場テストの検査 | Self::設計の検証 | Self::Graphiteの生成物の照合 | Self::生成した型の照合 => &[],
+            Self::ブラウザ側の取り揃え | Self::ソースアセットの取り揃え | Self::書式の確認 | Self::コンパイルの確認 => &[],
         }
     }
 

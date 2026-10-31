@@ -31,10 +31,6 @@ mod 標準ライブラリ置き場def;
 mod 組んだ成果物def;
 #[path = "試遊のビルド/置き場に置いたファイルdef.rs"]
 mod 置き場に置いたファイルdef;
-#[path = "試遊のビルド/置き場のコピーdef.rs"]
-mod 置き場のコピーdef;
-#[path = "試遊のビルド/置き場のコピーerrordef.rs"]
-mod 置き場のコピーerrordef;
 #[path = "試遊のビルド/置き場への配置errordef.rs"]
 mod 置き場への配置errordef;
 #[path = "試遊のビルド/表を読んだ成果物def.rs"]
@@ -51,10 +47,7 @@ mod 開発中のビルド置き場def;
 use std::process::ExitCode;
 
 pub(crate) use cargoの出力def::Cargoの出力;
-pub(crate) use 並べた置き場def::並べた置き場;
 pub(crate) use 外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
-pub(crate) use 置き場のコピーerrordef::置き場のコピーError;
-pub(crate) use 試遊のビルドerrordef::試遊のビルドError;
 pub(crate) use 試遊のビルドの工程def::試遊のビルドの工程;
 
 /// `playtest-build` の入口。成功の行と失敗の行は、検証員がログの末尾で照らす形に固定する。
