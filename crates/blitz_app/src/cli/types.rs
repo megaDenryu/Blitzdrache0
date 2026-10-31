@@ -17,7 +17,7 @@ use super::{シャドウ計測起動設定, ストリーミング起動設定, �
 use super::{描画対象の並べ方, 時間帯起動設定, 画面画素位置, 粒子表示モード};
 use crate::ホットリロード::監視するシェーダーの入口ファイル;
 use crate::実行時アセット置き場def::実行時アセット置き場;
-use blitz_game_host::{入り切りの上書き, 外すかの上書き};
+use blitz_game_host::{入り切りの上書き, 除外の上書き};
 
 /// CLI引数から得た起動設定。
 ///
@@ -89,7 +89,7 @@ pub(crate) struct 起動設定 {
     pub(crate) 読み戻し検収: 読み戻し検収起動設定,
     pub(crate) 時間帯: 時間帯起動設定,                                   // 空を描くかどうかの世界の空の宣言への上書き
     pub(crate) シャドウ計測: シャドウ計測起動設定,                       // 多段シャドウの費用計測用の起動指定
-    pub(crate) ポスト処理: 外すかの上書き,                               // --no-post で外す。既定は既定に従う
+    pub(crate) ポスト処理: 除外の上書き,                               // --no-post で外す。既定は既定に従う
     pub(crate) 露出: blitz_appearance::露出倍率,                         // --exposure <倍率>。既定1.0
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布の作り方: 布の作り方,                                   // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし

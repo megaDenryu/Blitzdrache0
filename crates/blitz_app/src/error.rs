@@ -26,6 +26,8 @@ pub(crate) enum 起動Error {
     ウインドウ生成失敗(#[from] winit::error::OsError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーError),
+    #[error("基準ライティングの上書きが検証を満たさない: {0}")]
+    基準ライティング不正(#[from] blitz_render::ライティング入力Error),
     #[error("クリアカラーの生成に失敗した: {0}")]
     クリアカラー不正(#[from] blitz_render::クリアカラーの生成Error),
     #[error("シェーダー一式の生成に失敗した: {0}")]

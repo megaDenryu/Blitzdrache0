@@ -9,8 +9,6 @@ mod ライティングの上書きdef;
 mod 入り切りの上書きdef;
 #[path = "ホストの上書きdef/刻みの進め方の上書きdef.rs"]
 mod 刻みの進め方の上書きdef;
-#[path = "ホストの上書きdef/外すかの上書きdef.rs"]
-mod 外すかの上書きdef;
 #[path = "ホストの上書きdef/平行移動の上書きdef.rs"]
 mod 平行移動の上書きdef;
 #[path = "ホストの上書きdef/空の上書きdef.rs"]
@@ -21,16 +19,18 @@ mod 自動露出の経過秒の上書きdef;
 mod 見え方の上書きdef;
 #[path = "ホストの上書きdef/選別の上書きdef.rs"]
 mod 選別の上書きdef;
+#[path = "ホストの上書きdef/除外の上書きdef.rs"]
+mod 除外の上書きdef;
 
 pub use ライティングの上書きdef::ライティングの上書き;
 pub use 入り切りの上書きdef::入り切りの上書き;
 pub use 刻みの進め方の上書きdef::刻みの進め方の上書き;
-pub use 外すかの上書きdef::外すかの上書き;
 pub use 平行移動の上書きdef::平行移動の上書き;
 pub use 空の上書きdef::空の上書き;
 pub use 自動露出の経過秒の上書きdef::自動露出の経過秒の上書き;
 pub use 見え方の上書きdef::見え方の上書き;
 pub use 選別の上書きdef::選別の上書き;
+pub use 除外の上書きdef::除外の上書き;
 
 use blitz_engine::time::{世界時刻, 時間倍率};
 

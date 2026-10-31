@@ -4,7 +4,7 @@
 use super::super::局所可視性の設定::拡散間接方式の起動上書き;
 use super::super::時間再構成の設定::時間再構成方式の起動上書き;
 use super::super::{プレイヤー位置源, 布の作り方, 描画対象の走査順, 検証計画指定, 粒子表示モード, 起動設定};
-use blitz_game_host::{入り切りの上書き, 外すかの上書き};
+use blitz_game_host::{入り切りの上書き, 除外の上書き};
 
 pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
     match 引数値 {
@@ -38,7 +38,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--debug-cascade-bands" => 設定.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
         "--debug-shadow-loss" => 設定.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
         _ if super::super::時間帯のフラグ::apply引数値(&mut 設定.時間帯, 引数値) => {}
-        "--no-post" => 設定.ポスト処理 = 外すかの上書き::外す,
+        "--no-post" => 設定.ポスト処理 = 除外の上書き::外す,
         "--cloth" => 設定.布の作り方 = 布の作り方::吊るし布,
         "--cloth-cape" => 設定.布の作り方 = 布の作り方::マント,
         "--window-rebuild" => 設定.検証計画 = 検証計画指定::ウィンドウ再構築,

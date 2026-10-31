@@ -85,7 +85,7 @@ impl 地形の表示 {
         let Some(表示中) = self.表示中の地面.as_mut() else {
             return Ok(());
         };
-        let mut 登録先 = self.描画束.出どころを開く(レンダラー);
+        let mut 登録先 = self.描画束.出どころを開いて登録先を借りる(レンダラー);
         match 格子 {
             Some(格子) => 表示中.try_散布の個体を映す(&mut 登録先, 格子, 並び),
             None => {
