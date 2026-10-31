@@ -42,14 +42,8 @@ pub(crate) enum 起動Error {
     起動引数不正(#[from] crate::cli::起動引数の解析Error),
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
-    #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み込みError),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     チャンク目録読込失敗(blitz_engine::実行時チャンク目録の読み込みError),
-    #[error("束の描画入力を組み立てられない: {0}")]
-    描画入力不正(#[from] blitz_scene_conversion::描画入力の変換Error),
-    #[error("布の構築に失敗した: {0}")]
-    布の構築失敗(#[from] crate::動いている世界::布の構築Error),
     #[error("フレームダンプに失敗した: {0}")]
     フレームダンプ失敗(String),
     #[error("スモークのシェーダー書き換えに失敗した: {0}")]
@@ -66,8 +60,6 @@ pub(crate) enum 起動Error {
     布の付け外しの期待外れ(crate::smoke::布の付け外しの期待),
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
-    #[error("世界の形を尋ねる口の実装が答えられない: {0}")]
-    世界の形を尋ねる口の失敗(#[from] blitz_world_execution::ホストが使う名前::世界の形を尋ねる口の実装Error),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]
     XPBD計測の拘束グラフ不正(#[from] blitz_sim::拘束グラフ::拘束グラフの生成Error),
     #[error("XPBDの計測素材の生成に失敗した: {0}")]

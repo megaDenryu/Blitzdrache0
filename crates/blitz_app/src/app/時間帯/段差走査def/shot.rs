@@ -38,6 +38,11 @@ pub(in crate::app) struct 撮影指定 {
 }
 
 impl 撮影指定 {
+    /// 撮影の一日内秒を、一日の始まりを紀元とする世界時刻にする。天空の時計へ書き込む時刻である。
+    pub(in crate::app) fn to世界時刻(&self) -> blitz_engine::time::世界時刻 {
+        blitz_engine::time::世界時刻::try_new(blitz_math::大域秒::new(self.一日内秒)).unwrap_or_else(|誤り| panic!("段差の走査が時計へ書き込む一日内秒から世界時刻を作れなかった: {誤り}"))
+    }
+
     pub(in crate::app) fn 区間の上書き(&self) -> 太陽天頂区間の上書き {
         太陽天頂区間の上書き::指定の区間 { 区間識別: self.区間.区間識別() }
     }

@@ -9,7 +9,9 @@ use blitz_render::レンダラー;
 
 impl super::アプリ {
     pub(crate) fn print終了時の報告(&self) {
-        let 観測 = self.終了時の観測一式を集める();
+        let Some(観測) = self.終了時の観測一式を集める() else {
+            return;
+        };
         crate::reports::終了時の報告::print終了時の報告(&観測);
         self.print布の参照比較の突き合わせ();
     }
@@ -17,7 +19,7 @@ impl super::アプリ {
     /// 参照比較の方式で起動したときだけ、GPUの布を読み戻してCPUの参照計算と突き合わせる行を出す。
     /// 材料の有無を見てから読み戻すのは、突き合わせない起動で読み戻し(GPUの全作業の待ち)を起こさないためである。
     fn print布の参照比較の突き合わせ(&self) {
-        let Some(比較) = self.スキンと布の入力の出どころ.布の参照比較を見る() else {
+        let Some(比較) = self.動いている世界.as_ref().and_then(|世界| 世界.布の参照比較を見る()) else {
             return;
         };
         let レンダラー = self.ゲームのウインドウ.as_ref().map(|ゲームのウインドウ| ゲームのウインドウ.表示().レンダラー());
