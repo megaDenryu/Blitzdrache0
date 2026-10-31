@@ -77,7 +77,7 @@ mod 起動時に載せた世界の観測def;
 mod 載せ直す起動時の描画束の材料def;
 
 pub use draw_bundle_ledger::描画束の台帳;
-pub(crate) use draw_bundle_ledger::描画束の終了時の観測;
+pub(crate) use draw_bundle_ledger::{描画束の出し入れ, 描画束の終了時の観測};
 pub(crate) use streaming::ストリーミング進行の材料;
 pub use streaming::{ストリーミングの中心の既定の取り方Kind, ストリーミングの構成値, ストリーミングの起動材料, ストリーミング要約};
 pub(crate) use visibility::可視選択受け皿;
