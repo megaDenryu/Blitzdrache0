@@ -42,20 +42,20 @@
   - 確定した語: `描画/スケルタルアニメーション/確定した語.md`
   - 確定した語: `描画/描画/確定した語.md`
   - 確定した語: `描画/文字とUI/確定した語.md`
-  - 裁定待ちの語: `描画/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_appearance・blitz_chunk_editing_view・blitz_design・blitz_display・blitz_engine・blitz_game・blitz_render・blitz_scene_conversion・blitz_shader_spirv・blitz_terrain_bake・blitz_world_execution・xtask・文書)
+  - 裁定待ちの語: `描画/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_appearance・blitz_chunk_editing_view・blitz_design・blitz_display・blitz_engine・blitz_game・blitz_render・blitz_running_world・blitz_scene_conversion・blitz_shader_spirv・blitz_terrain_bake・blitz_world_execution・xtask・文書)
 - `物理/`
   - 確定した語: `物理/XPBD共通拘束基盤/確定した語.md`
   - 確定した語: `物理/キャラクターシミュレーション/確定した語.md`
   - 確定した語: `物理/世界の形と衝突/確定した語.md`
   - 確定した語: `物理/剛体/確定した語.md`
-  - 裁定待ちの語: `物理/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_sim・blitz_world_execution・文書)
+  - 裁定待ちの語: `物理/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_collision・blitz_engine・blitz_running_world・blitz_sim・blitz_world_execution・文書)
 - `ゲーム実行/`
   - 確定した語: `ゲーム実行/キャラクターの移動とカメラ/確定した語.md`
   - 確定した語: `ゲーム実行/ゲームEsca/確定した語.md`
   - 確定した語: `ゲーム実行/ゲームの操作の選択肢と入力の変換/確定した語.md`
   - 確定した語: `ゲーム実行/実行モデル/確定した語.md`
   - 確定した語: `ゲーム実行/時間の規律/確定した語.md`
-  - 裁定待ちの語: `ゲーム実行/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_assembly・blitz_engine・blitz_esca・blitz_game・blitz_game_rules・blitz_world_execution・文書)
+  - 裁定待ちの語: `ゲーム実行/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_assembly・blitz_engine・blitz_esca・blitz_game・blitz_game_rules・blitz_running_world・blitz_world_execution・文書)
 - `ECS/`
   - 確定した語: `ECS/ゲーム世界の個体と個体構成要素/確定した語.md`
   - 裁定待ちの語: `ECS/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_ecs)
@@ -63,6 +63,7 @@
   - 確定した語: `資産ストリーミング/オープンワールド/確定した語.md`
   - 確定した語: `資産ストリーミング/データ/確定した語.md`
   - 確定した語: `資産ストリーミング/部品と接合/確定した語.md`
+  - 裁定待ちの語: `資産ストリーミング/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_running_world)
 - `エディター/`
   - 確定した語: `エディター/エディターのパネルとウインドウ/確定した語.md`
   - 確定した語: `エディター/ゲーム制作/確定した語.md`

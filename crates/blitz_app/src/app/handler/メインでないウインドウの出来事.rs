@@ -10,7 +10,7 @@ use crate::app::アプリ;
 impl アプリ {
     // 2つ目のウインドウの出来事を検証の追加の描画先へ渡す。レンダラーが失敗を返したら、起動時エラーを預かってイベントループを閉じる。
     pub(super) fn メインでないウインドウの出来事を受ける(&mut self, event_loop: &ActiveEventLoop, window_id: WindowId, event: &WindowEvent) {
-        let Some(ゲームのウインドウ) = &mut self.ゲームのウインドウ else {
+        let Some(ゲームのウインドウ) = self.段階.ゲームのウインドウmut() else {
             return;
         };
         let (追加の描画先, レンダラー) = ゲームのウインドウ.追加の描画先とレンダラーmut();

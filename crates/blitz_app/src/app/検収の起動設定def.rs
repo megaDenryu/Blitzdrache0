@@ -15,12 +15,12 @@ pub(in crate::app) use route::{時間再構成の観測の局面, 検収の経�
 
 use super::報告要求def::報告要求;
 use super::時間帯::撮影の有無;
-use super::時間進行配線def::描画機会の番号;
 use crate::cli::{フレームダンプ指定, 読み戻し検収起動設定, 起動モード};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_render::レンダラー;
 use blitz_render::局所可視性補正::局所可視性の設定;
+use blitz_running_world::描画機会の番号;
 
 /// 時間再構成の観測を採るフレーム数。画素内ずらしの列の長さの2周ぶんであり、周期の全体を2度見る。
 /// 列の長さの倍数に採るのは、定常状態が列の長さを周期とする周期軌道であり、周期の全体を跨がないとフレーム間差分の上限を見誤るためである。

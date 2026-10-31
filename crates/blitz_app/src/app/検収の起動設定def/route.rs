@@ -9,10 +9,10 @@
 
 use blitz_render::局所可視性補正::局所可視性の設定;
 
-use crate::app::時間進行配線def::描画機会の番号;
 use crate::cli::{フレームダンプの書き出し先, 書き出す画像, 読み戻し検収起動設定};
 use crate::reports::局所可視性::合成深度の形;
 use crate::smoke::スモークアクション;
+use blitz_running_world::描画機会の番号;
 
 /// この描画が進む検収の経路。
 pub(in crate::app) enum 検収の経路<'設定> {

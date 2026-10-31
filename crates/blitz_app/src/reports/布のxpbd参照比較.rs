@@ -15,16 +15,15 @@ mod 曲げの剛性;
 use blitz_render::レンダラーError;
 use blitz_render::布素材def::布の読み戻し;
 
-use crate::app::布の参照比較def::布の参照比較;
 use crate::cli::参照比較の題材の形;
+use blitz_running_world::布の参照比較;
 
-pub(crate) fn print布の参照比較(比較: &布の参照比較, 読み戻し: Option<Result<Option<布の読み戻し>, レンダラーError>>) {
+pub(crate) fn print布の参照比較(比較: &布の参照比較, 読み戻し: Result<Option<布の読み戻し>, レンダラーError>) {
     lines::print題材の行(比較);
     let 読み戻し = match 読み戻し {
-        Some(Ok(Some(読み戻し))) => 読み戻し,
-        Some(Ok(None)) => return lines::print中止の行("レンダラーが布を持っていない"),
-        Some(Err(誤り)) => return lines::print中止の行(&format!("読み戻しに失敗した: {誤り}")),
-        None => return lines::print中止の行("レンダラーが生成されなかった"),
+        Ok(Some(読み戻し)) => 読み戻し,
+        Ok(None) => return lines::print中止の行("レンダラーが布を持っていない"),
+        Err(誤り) => return lines::print中止の行(&format!("読み戻しに失敗した: {誤り}")),
     };
     let 参照 = match 比較.try_参照計算を回す() {
         Ok(参照) => 参照,

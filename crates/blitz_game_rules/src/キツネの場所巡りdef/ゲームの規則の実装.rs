@@ -10,8 +10,8 @@ use crate::キツネのプレイヤー::キツネのプレイヤーを刻み境�
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定したプレイヤー;
 use blitz_world_execution::ゲームが使う名前::固定刻みの番号;
 use blitz_world_execution::ゲームが使う名前::移動の観測の要約;
+use blitz_world_execution::ゲームが使う名前::{ゲームの報告行, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 use blitz_world_execution::ゲームが使う名前::{ゲームの描画への供給, ゲームの規則, ゲームへの刻み入力, 周期を持たないKind, 物理の前の結果, 物理の結果, 物理への要求List};
-use blitz_world_execution::ゲームが使う名前::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 
 impl ゲームの規則 for キツネの場所巡り {
     type 周期 = 周期を持たないKind;
@@ -57,9 +57,12 @@ impl ゲームの規則 for キツネの場所巡り {
 
     fn to進行の要約(&self, 移動の観測: 移動の観測の要約, 終了時の固定刻みの番号: 固定刻みの番号) -> Option<ゲーム進行の要約> {
         Some(ゲーム進行の要約::new(
-            self.操作の出どころ.キツネの場所巡りの表示名(),
+            self.操作の出どころ.キツネの場所巡りの表示名().to_owned(),
             終了時の固定刻みの番号,
-            self.to画面の表示内容(),
+            vec![
+                ゲームの報告行::from見出し("最後の進行段階".to_owned()).with値(self.状態.進行段階().呼び名().to_owned()),
+                ゲームの報告行::from見出し("到達済みの目的地".to_owned()).with値(format!("{} / {}", self.状態.場所巡り().到達済みの目的地数(), self.道順.目的地の総数())),
+            ],
             self.状態.プレイヤーの大域位置(),
             self.状態.プレイヤーの移動状態(),
             移動の観測,

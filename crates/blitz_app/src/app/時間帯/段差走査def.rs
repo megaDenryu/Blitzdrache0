@@ -15,6 +15,8 @@ mod presence;
 mod range;
 #[path = "段差走査def/shot.rs"]
 mod shot;
+#[path = "段差走査def/段差走査の有無def.rs"]
+mod 段差走査の有無def;
 
 use blitz_engine::sky::{try_一日の太陽天頂区間の境目通過を列挙する, 太陽天頂区間の境目通過, 空と太陽の設定, 間引きの刻みの設定};
 pub(in crate::app) use presence::撮影の有無;
@@ -22,9 +24,10 @@ use range::一撮影のフレーム数;
 pub(crate) use range::段差走査の指定;
 use shot::撮影の側;
 pub(in crate::app) use shot::撮影指定;
+pub(in crate::app) use 段差走査の有無def::段差走査の有無;
 
-use crate::app::時間進行配線def::描画機会の番号;
 use crate::cli::起動引数の解析Error;
+use blitz_running_world::描画機会の番号;
 
 pub(in crate::app) struct 段差走査 {
     撮影一覧: Vec<撮影指定>,
@@ -48,14 +51,14 @@ impl 段差走査 {
     }
 
     /// そのフレームで撮っている撮影。撮り終えた後のフレームでは無い。
-    pub(in crate::app) fn このフレームの撮影(&self, 描画機会の番号: 描画機会の番号) -> Option<撮影指定> {
+    pub(in crate::app) fn この描画の撮影(&self, 描画機会の番号: 描画機会の番号) -> Option<撮影指定> {
         let 番号 = usize::try_from(描画機会の番号.区切りの通し番号(一撮影のフレーム数)).unwrap_or(usize::MAX);
         self.撮影一覧.get(番号).copied()
     }
 
     /// そのフレームが撮影の中にあるか。撮影の最後のフレームだけが読み戻して書き出す。
     pub(in crate::app) fn この描画の撮影の有無(&self, 描画機会の番号: 描画機会の番号) -> 撮影の有無 {
-        match self.このフレームの撮影(描画機会の番号) {
+        match self.この描画の撮影(描画機会の番号) {
             Some(撮影) => 撮影の有無::撮っている {
                 撮影,
                 このフレームで読み戻すか: 描画機会の番号.区切りの最後の描画機会か(一撮影のフレーム数),

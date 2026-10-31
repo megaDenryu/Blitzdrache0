@@ -7,7 +7,7 @@ use blitz_game::移動状態;
 use crate::世界実行def::ゲーム画面の表示内容;
 
 /// ゲームが答える画面の内容と移動状態。持たないものはNoneで表す。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct ゲームの描画への供給 {
     画面へ重ねる表示内容: Option<ゲーム画面の表示内容>, // 画面を持たないゲームでは無い
     移動状態: Option<移動状態>,                         // プレイヤーを持たないゲームでは無い
@@ -21,7 +21,7 @@ impl ゲームの描画への供給 {
         Self { 画面へ重ねる表示内容, 移動状態 }
     }
 
-    pub(in crate::世界実行def) fn 画面へ重ねる表示内容(&self) -> Option<ゲーム画面の表示内容> {
+    pub(in crate::世界実行def) fn into画面へ重ねる表示内容(self) -> Option<ゲーム画面の表示内容> {
         self.画面へ重ねる表示内容
     }
 

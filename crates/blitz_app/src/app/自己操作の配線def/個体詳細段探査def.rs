@@ -10,7 +10,7 @@
 use blitz_engine::カメラ;
 use blitz_math::メートル;
 
-use crate::app::時間進行配線def::描画機会の番号;
+use blitz_running_world::描画機会の番号;
 
 pub(super) struct 個体詳細段探査 {
     刻み: メートル,

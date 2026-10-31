@@ -4,7 +4,7 @@
 
 use blitz_engine::{ストリーミング進行, チャンク座標, 予算判定};
 
-pub(crate) fn printストリーミングの進行(描画機会の番号: crate::app::描画機会の番号, 進行: &ストリーミング進行) {
+pub(crate) fn printストリーミングの進行(描画機会の番号: blitz_running_world::描画機会の番号, 進行: &ストリーミング進行) {
     if !進行.事象があるか() {
         return;
     }

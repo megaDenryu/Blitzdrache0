@@ -7,24 +7,26 @@ use std::time::Duration;
 
 use blitz_engine::カタログ;
 use blitz_engine::高さ場::高さ場の読み込みError;
+use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
-use blitz_render::{レンダラーError, 描画束ID};
-use blitz_scene_conversion::束の描画入力;
+use blitz_render::{動く個体の宣言, 描画束ID};
 
 use super::遊ばない起動の世界実行;
+use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
 use crate::世界実行def::contract::{
     この描画のカメラの入力, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み入力, 刻み結果, 描画供給, 表示距離の指示, 読込済みチャンクの形の出どころ
 };
-use crate::世界実行def::ゲームの操作入力の蓄積;
 use crate::世界実行def::世界実行の入口;
 use crate::世界実行def::刻みごとの操作入力;
-use crate::時間def::{固定刻みの番号, 描画補間の割合, 進める刻み数};
+use crate::時間def::{固定刻みの番号, 描画補間の割合};
 
 impl 世界実行の入口 for 遊ばない起動の世界実行 {
-    fn この描画で進める刻みへ配る操作入力を確定する(
-        &mut self, _入力の蓄積: &mut dyn ゲームの操作入力の蓄積, _刻み数: 進める刻み数, _カメラのヨー: ラジアン
-    ) -> Option<刻みごとの操作入力> {
+    fn 操作入力の受け取り(&self) -> ゲームの操作入力の受け取りKind {
+        ゲームの操作入力の受け取りKind::受け取らない
+    }
+
+    fn この描画で進める刻みへ確定済みの入力を配る(&mut self, _入力: 確定済みの操作入力, _カメラのヨー: ラジアン) -> Option<刻みごとの操作入力> {
         None
     }
 
@@ -78,7 +80,7 @@ impl 世界実行の入口 for 遊ばない起動の世界実行 {
 
     fn set高さ場(&mut self, _高さ場: ゲーム用高さ場) {}
 
-    fn try_動く個体を描画束へ宣言する(&self, 束id: 描画束ID, 描画入力: &mut 束の描画入力) -> Result<(), レンダラーError> {
-        self.台帳.try_動く個体を描画束へ宣言する(束id, 描画入力)
+    fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
+        self.台帳.find束の動く個体の宣言(束id)
     }
 }

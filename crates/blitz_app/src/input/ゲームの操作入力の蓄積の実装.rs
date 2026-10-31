@@ -4,7 +4,7 @@
 use blitz_game::確定済みの操作入力;
 
 use super::入力状態;
-use blitz_world_execution::ホストが使う名前::ゲームの操作入力の蓄積;
+use blitz_running_world::ゲームの操作入力の蓄積;
 
 impl ゲームの操作入力の蓄積 for 入力状態 {
     fn ゲームの操作入力を確定する(&mut self) -> 確定済みの操作入力 {

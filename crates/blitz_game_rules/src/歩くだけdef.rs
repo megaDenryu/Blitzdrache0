@@ -6,10 +6,13 @@
 
 #[path = "歩くだけdef/ゲームの規則の実装.rs"]
 mod ゲームの規則の実装;
+#[path = "歩くだけdef/歩くだけのゲーム.rs"]
+mod 歩くだけのゲーム;
 
-use blitz_game::{プレイヤーの位置と向き, 歩くだけのゲームの状態, 移動の観測結果, 移動状態, 胴体の移動, 胴体の移動Commands};
+use blitz_game::{プレイヤーの位置と向き, 移動の観測結果, 移動状態, 胴体の移動, 胴体の移動Commands};
 use blitz_math::大域ワールド位置;
 
+use self::歩くだけのゲーム::歩くだけのゲームの状態;
 use super::読込時の向き::キツネが読込時に向いている方位角;
 use blitz_world_execution::ゲームが使う名前::ゲームへの刻み入力;
 use blitz_world_execution::ゲームが使う名前::世界の形を尋ねる口の実装Error;
