@@ -1,9 +1,9 @@
 //! 世界実行の入口の実装をホスト側に置き、ゲームの値と DLL の持ち主を外へ分離させない。
 //! 各メソッドの panic は、この入口を使う再生の実行側が捕まえる。
 
-use std::time::Duration;
-use blitz_world_execution::ホストが使う名前::*;
 use crate::dllに属する値def::DLLに属する値;
+use blitz_world_execution::ホストが使う名前::*;
+use std::time::Duration;
 
 pub(crate) struct DLLの世界実行 {
     中身: DLLに属する値<Box<dyn 世界実行の入口>>,
@@ -34,7 +34,12 @@ impl 世界実行の入口 for DLLの世界実行 {
     fn カメラの注視点にする混ぜた大域位置(&self, 割合: 描画補間の割合) -> Option<大域ワールド位置> {
         self.中身.値().カメラの注視点にする混ぜた大域位置(割合)
     }
-    fn try_updateこの描画の世界を描画機会の時間意味で(&mut self, 割合: 描画補間の割合, 出どころ: 読込済みチャンクの形の出どころ<'_>, 入力: この描画のカメラの入力) -> Result<表示距離の指示, 世界の形を尋ねる口の実装Error> {
+    fn try_updateこの描画の世界を描画機会の時間意味で(
+        &mut self,
+        割合: 描画補間の割合,
+        出どころ: 読込済みチャンクの形の出どころ<'_>,
+        入力: この描画のカメラの入力,
+    ) -> Result<表示距離の指示, 世界の形を尋ねる口の実装Error> {
         self.中身.値mut().try_updateこの描画の世界を描画機会の時間意味で(割合, 出どころ, 入力)
     }
     fn to描画供給(&self) -> 描画供給 {

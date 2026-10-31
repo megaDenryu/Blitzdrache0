@@ -8,18 +8,18 @@
 //! この検査が見ないもの: 機能の指定が組む側と食い違う変更は、同じ定数から引数を作ることで防ぐが、`cargo build` の別の入口(手で打つコマンド)は見ない。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.5、`_doc/設計/試遊.md` の判断3と判断4
 
-#[path = "本番の漏れの検査/禁じるdlldef.rs"]
-pub(crate) mod 禁じるdlldef;
-#[path = "本番の漏れの検査/組む環境の固定.rs"]
-mod 組む環境の固定;
-#[path = "本番の漏れの検査/解決したクレートdef.rs"]
-mod 解決したクレートdef;
 #[path = "本番の漏れの検査/本番のビルドdef.rs"]
 mod 本番のビルドdef;
 #[path = "本番の漏れの検査/本番の漏れerrordef.rs"]
 mod 本番の漏れerrordef;
+#[path = "本番の漏れの検査/禁じるdlldef.rs"]
+pub(crate) mod 禁じるdlldef;
 #[path = "本番の漏れの検査/禁じるクレートdef.rs"]
 mod 禁じるクレートdef;
+#[path = "本番の漏れの検査/組む環境の固定.rs"]
+mod 組む環境の固定;
+#[path = "本番の漏れの検査/解決したクレートdef.rs"]
+mod 解決したクレートdef;
 
 use std::process::ExitCode;
 

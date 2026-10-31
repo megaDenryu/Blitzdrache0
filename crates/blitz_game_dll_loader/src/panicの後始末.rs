@@ -1,10 +1,10 @@
 //! panic の本文を所有する文字列へ写し、payload 自身の破棄の panic も DLL が残っている間に捕まえる。
 
+use crate::dllの持ち主def::DLLの持ち主;
+use crate::{dllの操作, ゲームのDLLの操作Error};
 use std::any::Any;
 use std::mem;
 use std::sync::Arc;
-use crate::dllの持ち主def::DLLの持ち主;
-use crate::{dllの操作, ゲームのDLLの操作Error};
 
 pub(crate) fn try_本文へ写して捨てる(中身: Box<dyn Any + Send>, 持ち主: &Arc<DLLの持ち主>) -> Result<String, ゲームのDLLの操作Error> {
     let 本文 = to所有する本文(中身.as_ref());
@@ -14,7 +14,9 @@ pub(crate) fn try_本文へ写して捨てる(中身: Box<dyn Any + Send>, 持�
             let 後始末の本文 = to所有する本文(後始末のpanic.as_ref());
             持ち主.外さずに残す(&後始末の本文);
             mem::forget(後始末のpanic);
-            Err(ゲームのDLLの操作Error::後始末のpanic { 本文: format!("{本文}; panic の中身の後始末: {後始末の本文}") })
+            Err(ゲームのDLLの操作Error::後始末のpanic {
+                本文: format!("{本文}; panic の中身の後始末: {後始末の本文}"),
+            })
         }
     }
 }

@@ -6,16 +6,6 @@
 #![deny(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "ゲームのdllの操作errordef.rs"]
-mod ゲームのdllの操作errordef;
-#[path = "ビルドの照合errordef.rs"]
-mod ビルドの照合errordef;
-#[path = "動いているビルドの記載def.rs"]
-mod 動いているビルドの記載def;
-#[path = "照合済みのゲームdlldef.rs"]
-mod 照合済みのゲームdlldef;
-#[path = "読み込んだゲームのdlldef.rs"]
-mod 読み込んだゲームのdlldef;
 #[path = "dllに属する値def.rs"]
 mod dllに属する値def;
 #[path = "dllの世界実行def.rs"]
@@ -27,6 +17,16 @@ mod dllの持ち主def;
 mod dllの操作;
 #[path = "panicの後始末.rs"]
 mod panicの後始末;
+#[path = "ゲームのdllの操作errordef.rs"]
+mod ゲームのdllの操作errordef;
+#[path = "ビルドの照合errordef.rs"]
+mod ビルドの照合errordef;
+#[path = "動いているビルドの記載def.rs"]
+mod 動いているビルドの記載def;
+#[path = "照合済みのゲームdlldef.rs"]
+mod 照合済みのゲームdlldef;
+#[path = "読み込んだゲームのdlldef.rs"]
+mod 読み込んだゲームのdlldef;
 
 pub use ゲームのdllの操作errordef::ゲームのDLLの操作Error;
 pub use ビルドの照合errordef::ビルドの照合Error;

@@ -20,11 +20,7 @@ pub(super) enum 禁じるDLL {
 
 impl 禁じるDLL {
     /// 本番の実行ファイルに出てはならないDLLの規則の全部。
-    pub(super) const 全部: [Self; 3] = [
-        Self::前置きが一致(標準ライブラリのDLLのファイル名の前置き),
-        Self::名前が一致(共有DLLのファイル名),
-        Self::名前が一致(ゲームのDLLのファイル名),
-    ];
+    pub(super) const 全部: [Self; 3] = [Self::前置きが一致(標準ライブラリのDLLのファイル名の前置き), Self::名前が一致(共有DLLのファイル名), Self::名前が一致(ゲームのDLLのファイル名)];
 
     /// 取り込みの表に出るDLLの名前が、この規則に当たるか。大文字と小文字を区別しない。
     pub(super) fn 当たるか(self, 名前: &DLLの名前) -> bool {

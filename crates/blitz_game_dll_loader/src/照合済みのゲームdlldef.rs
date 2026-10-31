@@ -1,12 +1,12 @@
 //! 照合したファイルを、Library の読み込みが終わるまで書き換えも削除もできない形で保つ。
 
+use crate::ビルドの照合Error;
+use crate::動いているビルドの記載def::{check記載, 動いているビルドの記載, 置き場のファイル};
+use blitz_dev_build_record::{ビルドの記録のファイル, ファイルの記載, 内容の識別値, 記録するファイルの役割Kind};
+use blitz_file::絶対ファイルパス;
 use std::fs::{File, OpenOptions};
 #[cfg(windows)]
 use std::os::windows::fs::OpenOptionsExt;
-use blitz_dev_build_record::{ビルドの記録のファイル, ファイルの記載, 内容の識別値, 記録するファイルの役割Kind};
-use blitz_file::絶対ファイルパス;
-use crate::ビルドの照合Error;
-use crate::動いているビルドの記載def::{check記載, 置き場のファイル, 動いているビルドの記載};
 
 pub(crate) struct 照合済みのゲームDLL {
     パス: 絶対ファイルパス,
@@ -26,7 +26,11 @@ impl 照合済みのゲームDLL {
         let 役割 = 記録するファイルの役割Kind::ゲームのDLL;
         let 名前 = 記録.記載(役割).ファイル名().clone();
         let パス = 置き場のファイル(&置き場, 名前.clone());
-        let readの誤り = |理由: std::io::Error| ビルドの照合Error::ファイルのread { 役割, ファイル: パス.to_string(), 理由: 理由.to_string() };
+        let readの誤り = |理由: std::io::Error| ビルドの照合Error::ファイルのread {
+            役割,
+            ファイル: パス.to_string(),
+            理由: 理由.to_string(),
+        };
         let mut 開き方 = OpenOptions::new();
         開き方.read(true);
         // FILE_SHARE_READ だけを認め、別の手からの書き換えと削除による置換を拒む。

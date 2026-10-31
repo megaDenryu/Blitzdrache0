@@ -40,16 +40,22 @@ impl 解決したクレートSet {
         for 行 in 出力.lines().filter(|行| !行.trim().is_empty()) {
             let mut 語 = 行.split_whitespace();
             let (Some(名前), Some(版)) = (語.next(), 語.next()) else {
-                return Err(本番の漏れError::依存の解決の出力を解析できない { ビルド名: ビルド.名前(), 行: 行.to_string() });
+                return Err(本番の漏れError::依存の解決の出力を解析できない {
+                    ビルド名: ビルド.名前(), 行: 行.to_string()
+                });
             };
             if !版.starts_with('v') {
-                return Err(本番の漏れError::依存の解決の出力を解析できない { ビルド名: ビルド.名前(), 行: 行.to_string() });
+                return Err(本番の漏れError::依存の解決の出力を解析できない {
+                    ビルド名: ビルド.名前(), 行: 行.to_string()
+                });
             }
             名前set.insert(名前.replace('-', "_"));
         }
         let 起点のクレート名 = ビルド.パッケージ名().to_string().replace('-', "_");
         if !名前set.contains(&起点のクレート名) {
-            return Err(本番の漏れError::依存の解決の出力に起点のクレートが無い { ビルド名: ビルド.名前(), 起点のクレート名 });
+            return Err(本番の漏れError::依存の解決の出力に起点のクレートが無い {
+                ビルド名: ビルド.名前(), 起点のクレート名
+            });
         }
         Ok(Self(名前set))
     }

@@ -1,9 +1,9 @@
 //! 入口、入口の関数、世界実行のいずれも同じ順序で破棄し、それまで DLL の持ち主を離さない。
 
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
 use crate::dllの持ち主def::DLLの持ち主;
 use crate::{dllの操作, panicの後始末, ゲームのDLLの操作Error};
+use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::sync::Arc;
 
 pub(crate) struct DLLに属する値<T> {
     値: Option<T>,
@@ -36,7 +36,9 @@ impl<T> DLLに属する値<T> {
     pub(crate) fn try_呼び出す<U>(&self, 呼び出し: impl FnOnce(&T) -> U) -> Result<U, ゲームのDLLの操作Error> {
         match catch_unwind(AssertUnwindSafe(|| 呼び出し(self.値()))) {
             Ok(値) => Ok(値),
-            Err(中身) => Err(ゲームのDLLの操作Error::呼び出しのpanic { 本文: panicの後始末::try_本文へ写して捨てる(中身, &self.持ち主)? }),
+            Err(中身) => Err(ゲームのDLLの操作Error::呼び出しのpanic {
+                本文: panicの後始末::try_本文へ写して捨てる(中身, &self.持ち主)?,
+            }),
         }
     }
 

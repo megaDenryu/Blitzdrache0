@@ -10,12 +10,12 @@ use super::公開表の要約def::公開表の要約;
 use super::取り込みの表def::PEの取り込みの表;
 
 #[cfg(test)]
-#[path = "peの表def/peの表足場test準備.rs"]
-mod peの表足場test準備;
-#[cfg(test)]
 #[allow(clippy::unwrap_used)]
 #[path = "peの表def/peの表足場tests.rs"]
 mod peの表足場tests;
+#[cfg(test)]
+#[path = "peの表def/peの表足場test準備.rs"]
+mod peの表足場test準備;
 
 #[derive(Debug)]
 pub struct PEの表 {

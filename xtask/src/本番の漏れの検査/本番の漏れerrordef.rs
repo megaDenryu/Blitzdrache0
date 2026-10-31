@@ -9,14 +9,41 @@ use crate::peの表の読み取り::PEの表の読み取りError;
 
 #[derive(Debug)]
 pub enum 本番の漏れError {
-    依存の解決の道具cargoを起こせなかった { ビルド名: &'static str, 誤り: std::io::Error },
-    依存の解決の道具cargoが失敗した { ビルド名: &'static str, 終了状態: String, 標準エラー: String },
-    依存の解決の出力がUTF8でない { ビルド名: &'static str },
-    依存の解決の出力を解析できない { ビルド名: &'static str, 行: String },
-    依存の解決の出力に起点のクレートが無い { ビルド名: &'static str, 起点のクレート名: String },
-    禁じるクレートが入っている { ビルド名: &'static str, クレート名list: Vec<String> },
-    取り込みの表を読めなかった { ビルド名: &'static str, 実行ファイル: 絶対ファイルパス, 理由: PEの表の読み取りError },
-    禁じるDLLを取り込んでいる { ビルド名: &'static str, 実行ファイル: 絶対ファイルパス, 通常の取り込みlist: Vec<String>, 遅延の取り込みlist: Vec<String> },
+    依存の解決の道具cargoを起こせなかった {
+        ビルド名: &'static str,
+        誤り: std::io::Error,
+    },
+    依存の解決の道具cargoが失敗した {
+        ビルド名: &'static str,
+        終了状態: String,
+        標準エラー: String,
+    },
+    依存の解決の出力がUTF8でない {
+        ビルド名: &'static str,
+    },
+    依存の解決の出力を解析できない {
+        ビルド名: &'static str,
+        行: String,
+    },
+    依存の解決の出力に起点のクレートが無い {
+        ビルド名: &'static str,
+        起点のクレート名: String,
+    },
+    禁じるクレートが入っている {
+        ビルド名: &'static str,
+        クレート名list: Vec<String>,
+    },
+    取り込みの表を読めなかった {
+        ビルド名: &'static str,
+        実行ファイル: 絶対ファイルパス,
+        理由: PEの表の読み取りError,
+    },
+    禁じるDLLを取り込んでいる {
+        ビルド名: &'static str,
+        実行ファイル: 絶対ファイルパス,
+        通常の取り込みlist: Vec<String>,
+        遅延の取り込みlist: Vec<String>,
+    },
 }
 
 impl std::error::Error for 本番の漏れError {}
@@ -37,7 +64,12 @@ impl std::fmt::Display for 本番の漏れError {
                 クレート名list.join(", ")
             ),
             Self::取り込みの表を読めなかった { ビルド名, 実行ファイル, 理由 } => write!(書き手, "{ビルド名}の実行ファイル {実行ファイル} の取り込みの表を確かめられなかった(合格にしない): {理由}"),
-            Self::禁じるDLLを取り込んでいる { ビルド名, 実行ファイル, 通常の取り込みlist, 遅延の取り込みlist } => write!(
+            Self::禁じるDLLを取り込んでいる {
+                ビルド名,
+                実行ファイル,
+                通常の取り込みlist,
+                遅延の取り込みlist,
+            } => write!(
                 書き手,
                 "{ビルド名}の実行ファイル {実行ファイル} が、本番へ入れてはならないDLLを取り込んでいる(通常の取り込み: [{}]、遅延の取り込み: [{}])。組む環境の指定(`-C prefer-dynamic`)が漏れたか、DLLのクレートが組みへ入った",
                 通常の取り込みlist.join(", "),

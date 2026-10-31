@@ -4,8 +4,6 @@
 //! コマンドを1つ足すたびに下の並びが1行ずつ伸びるからである。並びは1つのデータを成す宣言であり、行数で切ると
 //! どのコマンドが在るかを1画面で読めるという一覧性そのものが壊れるため分割しない。
 //! 参照: `xtask/src/conform/行数の超過を許す台帳.rs`(超過を許す台帳)、`.claude/規約/コード/分割.md` の「100行超過の再設計と台帳の現状」。
-#[path = "peの表の読み取り.rs"]
-mod peの表の読み取り;
 mod acceptance;
 mod bench;
 mod conform;
@@ -20,6 +18,8 @@ mod ibl_step;
 mod lodのひび割れ;
 mod ow3_dod;
 mod ow4_bench;
+#[path = "peの表の読み取り.rs"]
+mod peの表の読み取り;
 mod smoke;
 mod verify;
 #[path = "webの画面の写し.rs"]

@@ -1,14 +1,14 @@
 //! Library の読み込み、型を指定した公開名の検索、再試行しない破棄の unsafe を、この境界だけに置く。
 
+use crate::dllに属する値def::DLLに属する値;
+use crate::dllの持ち主def::DLLの持ち主;
+use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
+use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
+use libloading::Library;
 use std::any::Any;
 use std::mem::{self, ManuallyDrop};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
-use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
-use libloading::Library;
-use crate::dllに属する値def::DLLに属する値;
-use crate::dllの持ち主def::DLLの持ち主;
-use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 
 pub(crate) fn try_readライブラリ(照合済み: &照合済みのゲームDLL) -> Result<Library, libloading::Error> {
     // 安全性: この値は動いているエディターの隣の同じビルドの DLL を照合し、書き換えと削除を防いだ手を保持する。DLL は初期化の処理を持たず、終了処理もゲームの値を残さない持ち主が制御する。

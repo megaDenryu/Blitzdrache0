@@ -1,10 +1,10 @@
 //! ウインドウを作らずに DLL の照合、入口、世界実行の生成と破棄、取り外しを通す起動。
 
-use std::process::ExitCode;
+use crate::起動の指定def::起動の指定の読み込みError;
 use blitz_engine_shared::blitz_running_world::起動時シーンのプレイヤーの描画先;
 use blitz_engine_shared::blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, 読み込んだゲームのDLL};
-use crate::起動の指定def::起動の指定の読み込みError;
+use std::process::ExitCode;
 
 const 試遊の読み込みの確認の語: &str = "--playtest-load-check";
 const 報告の行の前置き: &str = "[試遊の読み込みの確認]";
@@ -24,11 +24,9 @@ pub(crate) fn 起動の引数から確認する() -> Option<ExitCode> {
             eprintln!("{報告の行の前置き} {理由}");
             match 理由 {
                 ゲームのDLLの操作Error::照合(_) => ExitCode::from(2),
-                ゲームのDLLの操作Error::ライブラリ { .. }
-                | ゲームのDLLの操作Error::呼び出しのpanic { .. }
-                | ゲームのDLLの操作Error::後始末のpanic { .. }
-                | ゲームのDLLの操作Error::外せないDLLがある { .. }
-                | ゲームのDLLの操作Error::選択肢 { .. } => ExitCode::FAILURE,
+                ゲームのDLLの操作Error::ライブラリ { .. } | ゲームのDLLの操作Error::呼び出しのpanic { .. } | ゲームのDLLの操作Error::後始末のpanic { .. } | ゲームのDLLの操作Error::外せないDLLがある { .. } | ゲームのDLLの操作Error::選択肢 { .. } => {
+                    ExitCode::FAILURE
+                }
             }
         }
     })

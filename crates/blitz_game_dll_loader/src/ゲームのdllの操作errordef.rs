@@ -1,7 +1,7 @@
 //! DLL の内側の誤りや panic の値を、その DLL の寿命から独立した誤りへ写す。
 
-use thiserror::Error;
 use crate::ビルドの照合Error;
+use thiserror::Error;
 
 /// 読み込み器の公開の口が返す失敗。DLL の関数の表や借用を持たない。
 #[derive(Debug, Error)]

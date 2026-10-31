@@ -4,7 +4,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::super::peの表の読み取りerrordef::PEの表の読み取りError;
 use super::PEの表;
-use super::peの表足場test準備::{最小のpe, 値を書く16, 値を書く32};
+use super::peの表足場test準備::{値を書く16, 値を書く32, 最小のpe};
 
 fn 名前の文字列(名前の並び: &[super::super::DLLの名前]) -> Vec<String> {
     名前の並び.iter().map(ToString::to_string).collect()

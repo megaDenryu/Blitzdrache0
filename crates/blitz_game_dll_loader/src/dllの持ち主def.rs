@@ -1,12 +1,12 @@
 //! Library の最後の持ち主が取り外す。後始末が失敗した DLL は共有の参照を漏らして残す。
 
-use std::mem;
-use std::sync::{Arc, OnceLock};
-use libloading::Library;
-use blitz_world_execution::ホストが使う名前::ゲームのDLLの入口の関数;
 use crate::dllに属する値def::DLLに属する値;
 use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 use crate::{dllの操作, ゲームのDLLの操作Error};
+use blitz_world_execution::ホストが使う名前::ゲームのDLLの入口の関数;
+use libloading::Library;
+use std::mem;
+use std::sync::{Arc, OnceLock};
 
 static 外せない理由: OnceLock<String> = OnceLock::new();
 
@@ -24,17 +24,25 @@ impl DLLの持ち主 {
 
     pub(crate) fn try_from照合済み(照合済み: 照合済みのゲームDLL) -> Result<Arc<Self>, ゲームのDLLの操作Error> {
         Self::check読み込めるか()?;
-        let ライブラリ = dllの操作::try_readライブラリ(&照合済み).map_err(|理由| ゲームのDLLの操作Error::ライブラリ { 操作: "読み込み".to_owned(), 理由: 理由.to_string() })?;
+        let ライブラリ = dllの操作::try_readライブラリ(&照合済み).map_err(|理由| ゲームのDLLの操作Error::ライブラリ {
+            操作: "読み込み".to_owned(),
+            理由: 理由.to_string(),
+        })?;
         // 照合済みの手は Library::new が返った後に離す。以後の寿命は持ち主が保つ。
         Ok(Arc::new(Self { ライブラリ: Some(ライブラリ) }))
     }
 
     pub(crate) fn try_入口の関数(self: &Arc<Self>) -> Result<DLLに属する値<ゲームのDLLの入口の関数>, ゲームのDLLの操作Error> {
-        dllの操作::try_find入口の関数(Arc::clone(self)).map_err(|理由| ゲームのDLLの操作Error::ライブラリ { 操作: "入口の検索".to_owned(), 理由: 理由.to_string() })
+        dllの操作::try_find入口の関数(Arc::clone(self)).map_err(|理由| ゲームのDLLの操作Error::ライブラリ {
+            操作: "入口の検索".to_owned(),
+            理由: 理由.to_string(),
+        })
     }
 
     pub(crate) fn ライブラリ(&self) -> &Library {
-        let Some(ライブラリ) = &self.ライブラリ else { panic!("生きている DLL の持ち主が Library を持たない") };
+        let Some(ライブラリ) = &self.ライブラリ else {
+            panic!("生きている DLL の持ち主が Library を持たない")
+        };
         ライブラリ
     }
 
