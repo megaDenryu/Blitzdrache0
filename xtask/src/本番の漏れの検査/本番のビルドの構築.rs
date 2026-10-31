@@ -35,9 +35,9 @@ impl 本番のビルド {
         if let Some(指定) = 配る指定 {
             指定.apply環境変数(&mut 命令);
         }
-        let 終了状態 = 命令.status().map_err(|エラー| 本番のビルドの構築Error::cargoを起こせなかった { ビルド: self, エラー })?;
+        let 終了状態 = 命令.status().map_err(|エラー| 本番のビルドの構築Error::ビルドの道具cargoを起動できなかった { ビルド: self, エラー })?;
         if !終了状態.success() {
-            return Err(本番のビルドの構築Error::cargoが失敗して終わった {
+            return Err(本番のビルドの構築Error::ビルドの道具cargoが失敗して終わった {
                 ビルド: self, 終了状態: 終了状態.to_string()
             });
         }

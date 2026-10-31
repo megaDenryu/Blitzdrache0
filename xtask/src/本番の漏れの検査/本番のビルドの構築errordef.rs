@@ -8,8 +8,8 @@ use super::本番の漏れの検査errordef::本番の漏れの検査Error;
 
 #[derive(Debug)]
 pub enum 本番のビルドの構築Error {
-    cargoを起こせなかった { ビルド: 本番のビルド, エラー: std::io::Error },
-    cargoが失敗して終わった { ビルド: 本番のビルド, 終了状態: String },
+    ビルドの道具cargoを起動できなかった { ビルド: 本番のビルド, エラー: std::io::Error },
+    ビルドの道具cargoが失敗して終わった { ビルド: 本番のビルド, 終了状態: String },
     本番の漏れを検出した(本番の漏れの検査Error),
 }
 
@@ -18,8 +18,8 @@ impl std::error::Error for 本番のビルドの構築Error {}
 impl std::fmt::Display for 本番のビルドの構築Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::cargoを起こせなかった { ビルド, エラー } => write!(書き手, "{}のリリースビルドで cargo を起動できなかった: {エラー}", ビルド.名前()),
-            Self::cargoが失敗して終わった { ビルド, 終了状態 } => write!(書き手, "{}のリリースビルドが失敗した({終了状態})", ビルド.名前()),
+            Self::ビルドの道具cargoを起動できなかった { ビルド, エラー } => write!(書き手, "{}のリリースビルドで cargo を起動できなかった: {エラー}", ビルド.名前()),
+            Self::ビルドの道具cargoが失敗して終わった { ビルド, 終了状態 } => write!(書き手, "{}のリリースビルドが失敗した({終了状態})", ビルド.名前()),
             Self::本番の漏れを検出した(理由) => write!(書き手, "本番の漏れの検査が落ちた: {理由}"),
         }
     }
