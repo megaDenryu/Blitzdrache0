@@ -3,8 +3,8 @@
 use crate::dllに属する値def::DLLに属する値;
 use crate::dllの世界実行def::DLLの世界実行;
 use crate::dllの持ち主def::DLLの持ち主;
-use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 use crate::ゲームのDLLの操作Error;
+use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 use blitz_dev_build_record::開発中のビルド置き場のパス;
 use blitz_file::絶対ファイルパス;
 use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口, ゲーム操作の適用の方式, 世界実行の入口, 再生の選択肢List, 再生の選択肢の名前, 動く個体の描画先};

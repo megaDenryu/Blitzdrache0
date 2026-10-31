@@ -11,12 +11,12 @@
 
 #[path = "本番の漏れの検査/本番のビルドdef.rs"]
 mod 本番のビルドdef;
-#[path = "本番の漏れの検査/本番のビルドの起動def.rs"]
-mod 本番のビルドの起動def;
 #[path = "本番の漏れの検査/本番のビルドの構築.rs"]
 mod 本番のビルドの構築;
 #[path = "本番の漏れの検査/本番のビルドの構築errordef.rs"]
 mod 本番のビルドの構築errordef;
+#[path = "本番の漏れの検査/本番のビルドの起動def.rs"]
+mod 本番のビルドの起動def;
 #[path = "本番の漏れの検査/本番の漏れの検査errordef.rs"]
 mod 本番の漏れの検査errordef;
 #[path = "本番の漏れの検査/正規化したクレート名def.rs"]

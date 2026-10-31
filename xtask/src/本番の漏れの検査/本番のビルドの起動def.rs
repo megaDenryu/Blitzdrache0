@@ -40,8 +40,7 @@ impl<'参照> 本番のビルドの起動<'参照> {
         let 出力 = 命令.output().map_err(|エラー| 本番のビルドの構築Error::ビルドの道具cargoを起動できなかった { ビルド, エラー })?;
         if !出力.status.success() {
             return Err(本番のビルドの構築Error::ビルドの道具cargoが失敗して終わった {
-                ビルド,
-                終了状態: 出力.status.to_string(),
+                ビルド, 終了状態: 出力.status.to_string()
             });
         }
         let 標準出力 = String::from_utf8(出力.stdout).map_err(|_| 本番のビルドの構築Error::ビルドの知らせを読めなかった {

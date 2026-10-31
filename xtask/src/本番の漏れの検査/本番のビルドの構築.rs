@@ -13,8 +13,8 @@ use std::process::Command;
 use blitz_file::絶対ファイルパス;
 
 use super::本番のビルドdef::本番のビルド;
-use super::本番のビルドの起動def::本番のビルドの起動;
 use super::本番のビルドの構築errordef::本番のビルドの構築Error;
+use super::本番のビルドの起動def::本番のビルドの起動;
 use crate::インストーラーの組み立て::リリースのビルドの指定def::リリースのビルドの指定;
 use crate::試遊のビルド::Cargoの出力;
 
