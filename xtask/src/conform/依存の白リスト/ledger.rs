@@ -273,6 +273,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
             "blitz_math",
             "crossterm",
             "ctrlc",
+            "serde_json",
             "win32job",
         ],
     ), // UTCの書式を含め検収がコピーを持たないための例外

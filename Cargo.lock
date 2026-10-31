@@ -4155,11 +4155,13 @@ version = "0.1.0"
 dependencies = [
  "blitz_asset_compiler",
  "blitz_design_verification",
+ "blitz_dev_build_record",
  "blitz_file",
  "blitz_log",
  "blitz_math",
  "crossterm",
  "ctrlc",
+ "serde_json",
  "win32job",
 ]
 
