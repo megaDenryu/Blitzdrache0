@@ -227,9 +227,9 @@ U2a と U2b の境目は、ビルドの記録のクレートの口と、エデ�
 | U2b | 完了(47d39646d。置き場は `target/playtest`) | 兵士Sonnet高 | 約39万 | clippy と conform で1回。検収で1回(JSON の読み手を自前で書いた・子の PATH を限らない・終了コードの約束が結ばれていない・命名) | U2b直し(兵士Sonnet高・約40万。6829fb6c7) |
 | U4 | 完了(16cdf69f6) | 兵士Sonnet中 | 約28万 | 検収で1回(文章33件・設計正本整合) | U4直し(兵士Sonnet中・約20万。dcb2e2b28) |
 | U5 | 完了(80967e8d9) | 統合員(Sonnet) | 約6万 | なし | 80967e8d9 で途中の `cargo xtask verify` と `cargo xtask playtest-check` が通った |
-| 仕上げ | 実行中 | 兵士Sonnet中 | | | 直しの検収の軽い指摘・公開メソッドの改名・足場テストを消す(`命令/仕上げ.md`) |
+| 仕上げ | 完了(3ffaea5db・0ade6e9d1。整形は大佐が 44c822f1e で入れた) | 兵士Sonnet中 | 約14万 | 検証で1回(fmt 1か所と、大佐の書いた文書の節の参照の言い回し2件。99839c150 で直した) | 直しの検収の軽い指摘・公開メソッドの改名・命名9件・足場テスト4ファイルを消した(`命令/仕上げ.md`)。99839c150 で `cargo xtask verify` と `cargo xtask playtest-check` が通った |
 
-残した足場テスト: なし(仕上げで、`crates/blitz_dev_build_record` の `内容の識別値足場tests.rs`・`ビルドの記録足場tests.rs` と、`xtask/src/peの表の読み取り/peの表def/peの表足場tests.rs`・`peの表足場test準備.rs` を消す)
+残した足場テスト: なし(仕上げで、`crates/blitz_dev_build_record` の `内容の識別値足場tests.rs`・`ビルドの記録足場tests.rs` と、`xtask/src/peの表の読み取り/peの表def/peの表足場tests.rs`・`peの表足場test準備.rs` を消した)
 
 オーナーの言葉(2026-10-31、将軍の命令に引かれた原文):
 
@@ -266,5 +266,5 @@ U2a と U2b の境目は、ビルドの記録のクレートの口と、エデ�
 前の大佐2人の文脈は、どちらもこの文書と各単位の命令(`_doc/設計/試遊のDLLの実装の設計/命令/`)と `_codex/1b-2_*` の報告から引き継いだ。今の大佐は3人目であり、リーダーの大佐である。
 
 - 済んだもの: U0 から U5 までと、その直しの単位。80967e8d9 で途中の `cargo xtask verify`(ビルド用のチェックアウトの `target/verify-logs/Blitzdrache0_80967e8d9_20261101-014050_verify.log`)と `cargo xtask playtest-check`(同じ置き場の `Blitzdrache0_80967e8d9_20261101-014840_playtest.log`。3つの選択肢で世界実行を作って捨て、1バイト足したゲームのDLLを断った。共有DLLの公開名は25906個・39.5%)が通った
-- 残り: 仕上げ(`命令/仕上げ.md`)→ `cargo fmt --all` → `cargo xtask verify` と `cargo xtask playtest-check` → `cargo xtask smoke` と `cargo xtask editor-smoke` → push と draft PR。最後の検証(`--before-merge`)と総合レビューは将軍が行う
+- 仕上げの後: 99839c150 で `cargo xtask verify`(`Blitzdrache0_99839c150_20261101-015706.log`)・`cargo xtask playtest-check`(`Blitzdrache0_99839c150_playtest-check-rerun_20261101-020145.log`)・`cargo xtask smoke`(`Blitzdrache0_99839c15_smoke_20261101-020520.log`)・`cargo xtask editor-smoke`(`Blitzdrache0_99839c15_editor-smoke_20261101-020706.log`)が通った。ログはどれもビルド用のチェックアウトの `target/verify-logs/` にある。大佐の任務の検収は済んだ。最後の検証(`--before-merge`)と総合レビューは将軍が行う
 - アイコンの件: `--target` を付けたエディターの実行ファイルにもアイコンは埋め込まれている。原因は winit 0.30.13 の `get_instance_handle()` が `__ImageBase` で「その関数を含むモジュール」を返すことであり、開発中のビルドでは winit が共有DLLに入るため、アイコンを共有DLLのリソースから探して読めない。直すなら、共有DLLにも同じアイコンのリソースを埋め込むか、エディターが別の方法でアイコンを読む。開発中のビルドだけの見た目の件なので、任務1b-3 へ回す
