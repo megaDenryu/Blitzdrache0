@@ -44,7 +44,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TcsHgnnomnyyokaQmCKkex
 ```
 
-コミットしたら、大佐へ SendMessage で知らせ、報告を返して終わる。大佐が検証員に文書の節の参照の検査(`cargo xtask conform-docs`)を回させる。
+コミットしたら、大佐へ SendMessage で知らせ、報告を返して終わる。大佐が検証員に `cargo xtask conform-docs` を回させる。
 
 ## 報告の形
 
