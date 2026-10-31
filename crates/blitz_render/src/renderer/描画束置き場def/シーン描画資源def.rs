@@ -26,7 +26,7 @@ mod 描画対象の頂点の書き換え;
 pub(crate) mod 描画対象資源def;
 #[path = "シーン描画資源def/描画発行受け皿.rs"]
 mod 描画発行受け皿;
-#[path = "シーン描画資源def/描画束の出どころMapdef.rs"]
+#[path = "シーン描画資源def/描画束の出どころmapdef.rs"]
 mod 描画束の出どころmapdef;
 #[path = "シーン描画資源def/束の可視id列def.rs"]
 mod 束の可視id列def;
