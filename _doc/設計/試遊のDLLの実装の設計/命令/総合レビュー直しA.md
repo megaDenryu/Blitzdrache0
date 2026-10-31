@@ -9,7 +9,7 @@
 ## 読むもの
 
 1. `/rule` で規約を読む
-2. 上の3つの文書の該当の節
+2. 上の3つの文書の該当する箇所
 3. `crates/blitz_game_dll_loader/src/` の全部、`crates/blitz_world_execution/src/世界実行def/世界実行の入口def.rs`、`crates/blitz_editor/src/試遊の読み込みの確認.rs` と、エディターの中でその終了コードを決める所、`xtask/src/試遊の確認.rs` と `xtask/src/試遊の確認/` の下、`crates/blitz_dev_build_record/src/ビルドの記録のファイルdef.rs`・`置き場のパスの宣言.rs`、`xtask/src/試遊のビルド/開発中のビルド置き場def.rs`
 
 ## 直すもの
