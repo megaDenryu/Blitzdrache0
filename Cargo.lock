@@ -520,6 +520,7 @@ dependencies = [
  "blitz_engine",
  "blitz_engine_shared",
  "blitz_file",
+ "blitz_game_dll_loader",
  "blitz_log",
  "blitz_math",
  "blitz_render",
@@ -650,6 +651,17 @@ version = "0.1.0"
 dependencies = [
  "blitz_design",
  "blitz_math",
+]
+
+[[package]]
+name = "blitz_game_dll_loader"
+version = "0.1.0"
+dependencies = [
+ "blitz_dev_build_record",
+ "blitz_file",
+ "blitz_world_execution",
+ "libloading",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
