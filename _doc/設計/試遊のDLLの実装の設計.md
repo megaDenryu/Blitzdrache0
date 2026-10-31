@@ -227,7 +227,7 @@ U2a と U2b の境目は、ビルドの記録のクレートの口と、エデ�
 | U2b | 完了(47d39646d。置き場は `target/playtest`) | 兵士Sonnet高 | 約39万 | clippy と conform で1回。検収で1回(JSON の読み手を自前で書いた・子の PATH を限らない・終了コードの約束が結ばれていない・命名) | U2b直し(兵士Sonnet高・約40万。6829fb6c7) |
 | U4 | 完了(16cdf69f6) | 兵士Sonnet中 | 約28万 | 検収で1回(文章33件・設計正本整合) | U4直し(兵士Sonnet中・約20万。dcb2e2b28) |
 | U5 | 完了(80967e8d9) | 統合員(Sonnet) | 約6万 | なし | 80967e8d9 で途中の `cargo xtask verify` と `cargo xtask playtest-check` が通った |
-| 仕上げ | 完了(3ffaea5db・0ade6e9d1。整形は大佐が 44c822f1e で入れた) | 兵士Sonnet中 | 約14万 | 検証で1回(fmt 1か所と、大佐の書いた文書の節の参照の言い回し2件。99839c150 で直した) | 直しの検収の軽い指摘・公開メソッドの改名・命名9件・足場テスト4ファイルを消した(`命令/仕上げ.md`)。99839c150 で `cargo xtask verify` と `cargo xtask playtest-check` が通った |
+| 仕上げ | 完了(3ffaea5db・0ade6e9d1。整形は大佐が 44c822f1e で入れた) | 兵士Sonnet中 | 約14万 | 検証で1回(fmt 1か所と、大佐が文書に書いた、節を指す言い回し2件。99839c150 で直した) | 直しの検収の軽い指摘・公開メソッドの改名・命名9件・足場テスト4ファイルを消した(`命令/仕上げ.md`)。99839c150 で `cargo xtask verify` と `cargo xtask playtest-check` が通った |
 
 残した足場テスト: なし(仕上げで、`crates/blitz_dev_build_record` の `内容の識別値足場tests.rs`・`ビルドの記録足場tests.rs` と、`xtask/src/peの表の読み取り/peの表def/peの表足場tests.rs`・`peの表足場test準備.rs` を消した)
 
