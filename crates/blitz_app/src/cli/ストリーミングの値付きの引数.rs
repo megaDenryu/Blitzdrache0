@@ -4,7 +4,7 @@ use std::slice::Iter;
 
 use blitz_engine::チャンク読込設定;
 
-use super::ストリーミング起動設定def::固定経路起動設定;
+use crate::動いている世界::固定経路起動設定;
 use super::{値の引数::try_次の値を読む, 起動引数の解析Error};
 
 pub(super) fn try_apply固定経路引数(設定: &mut 固定経路起動設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), 起動引数の解析Error> {

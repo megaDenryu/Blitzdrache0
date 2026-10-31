@@ -11,7 +11,7 @@ const 敷く板の色: egui::Color32 = egui::Color32::from_black_alpha(170); // 
 const 板の内側の余白: f32 = 28.0;
 
 pub(super) fn renderゲームの画面(ctx: &egui::Context, 表示内容: &ゲーム画面の表示内容) {
-    for 板 in 表示内容.板の列() {
+    for 板 in 表示内容.板List() {
         let (基準, ずらし量) = match 板.配置() {
             ゲーム画面の板の配置::中央 => (egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0)),
             ゲーム画面の板の配置::左上 => (egui::Align2::LEFT_TOP, egui::vec2(24.0, 24.0)),
@@ -29,7 +29,7 @@ pub(super) fn renderゲームの画面(ctx: &egui::Context, 表示内容: &ゲ�
 }
 
 fn render板の行(ui: &mut egui::Ui, 板: &ゲーム画面の板) {
-    for 行 in 板.行の列() {
+    for 行 in 板.行List() {
         match 行 {
             ゲーム画面の行::見出し(文) => {
                 ui.label(egui::RichText::new(文).size(見出しの文字の大きさ).color(文字の色).strong());

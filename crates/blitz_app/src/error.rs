@@ -34,8 +34,6 @@ pub(crate) enum 起動Error {
     粒子素材不正(#[from] blitz_render::粒子素材の生成Error),
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),
-    #[error("シーン名の生成に失敗した: {0}")]
-    シーン名不正(#[from] blitz_engine::アセットIDの生成Error),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     カタログ読込失敗(blitz_engine::実行時カタログの読み込みError),
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
@@ -44,34 +42,14 @@ pub(crate) enum 起動Error {
     起動引数不正(#[from] crate::cli::起動引数の解析Error),
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
-    #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場の読み込みError),
     #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
     地表層テクスチャ集読込失敗(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み込みError),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     チャンク目録読込失敗(blitz_engine::実行時チャンク目録の読み込みError),
-    #[error("チャンクストリーミングの進行に失敗した: {0}")]
-    ストリーミング進行失敗(#[from] blitz_engine::ストリーミング調停Error),
-    #[error("チャンク目録の差し替えに失敗した: {0}")]
-    チャンク目録差し替え失敗(#[from] blitz_engine::チャンク目録の差し替えError),
-    #[error("チャンクストリーミングにアセットカタログが必要だが、まだ構築されていない")]
-    ストリーミングカタログ未構築,
-    #[error("必要チャンク集合の中心をゲームのプレイヤーの大域位置で決める配線だが、そのフレームにゲームが位置を1つも供給しなかった")]
-    必要チャンク集合の中心にするプレイヤーの大域位置が未供給,
-    #[error("固定経路を組み立てられない: {0}")]
-    固定経路不正(#[from] blitz_engine::固定経路の生成Error),
-    #[error("チャンク座標(x={}, z={})が準備完了と報告されたのに準備済みデータが無い", .0.x(), .0.z())]
-    ストリーミング準備済みデータ不在(blitz_engine::チャンク座標),
-    #[error("チャンク座標(x={}, z={})の描画束IDが起動時シーンまたは遠景の予約束IDと衝突する", .0.x(), .0.z())]
-    ストリーミング束ID衝突(blitz_engine::チャンク座標),
     #[error("束の描画入力を組み立てられない: {0}")]
     描画入力不正(#[from] blitz_scene_conversion::描画入力の変換Error),
-    #[error("スキンメッシュ素材の生成に失敗した: {0}")]
-    スキンメッシュ素材不正(#[from] blitz_render::スキンメッシュ素材の生成Error),
     #[error("布の構築に失敗した: {0}")]
     布の構築失敗(#[from] crate::動いている世界::布の構築Error),
-    #[error("シーンのスキン情報が不整合だった: {0}")]
-    スキン整合性不正(String),
     #[error("フレームダンプに失敗した: {0}")]
     フレームダンプ失敗(String),
     #[error("スモークのシェーダー書き換えに失敗した: {0}")]

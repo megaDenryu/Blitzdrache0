@@ -11,8 +11,7 @@
 use blitz_math::大域ワールド位置;
 use blitz_render::{レンダラー, 描画発行内訳};
 
-use super::draw_bundle_ledger::描画束の終了時の観測;
-use super::streaming::ストリーミング要約;
+use crate::動いている世界::{ストリーミング要約, 描画束の終了時の観測};
 use super::アプリ;
 use super::報告要求def::報告要求;
 use crate::動いている世界::天空の終了時の観測;
