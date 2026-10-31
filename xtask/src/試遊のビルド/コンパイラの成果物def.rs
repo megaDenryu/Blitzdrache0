@@ -59,9 +59,7 @@ impl コンパイラの成果物 {
     pub(super) fn find名前のdll(&self, 名前: &ファイル名) -> Option<&絶対ファイルパス> {
         // Windows のファイル名は大文字と小文字を区別しないため、区別せずに比べる。
         let 探す名前 = 名前.to_string();
-        self.ファイルlist
-            .iter()
-            .find(|パス| パス.この拡張子を持つか(拡張子::new("dll")) && パス.名前の表記().eq_ignore_ascii_case(&探す名前))
+        self.ファイルlist.iter().find(|パス| パス.この拡張子を持つか(拡張子::new("dll")) && パス.名前の表記().eq_ignore_ascii_case(&探す名前))
     }
 
     /// 作ったファイルのうち、デバッグ情報(PDB)。
