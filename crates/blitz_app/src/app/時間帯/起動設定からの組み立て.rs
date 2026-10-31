@@ -12,7 +12,7 @@ use super::自動露出の経過秒の作り方を選ぶ;
 use super::見え方の方式の組の決定::try_calc見え方の方式の組;
 use crate::cli::起動設定;
 use crate::error::起動Error;
-use crate::動いている世界::天空配線;
+use blitz_running_world::天空配線;
 
 impl 起動設定 {
     /// 距離区分の分け方はまだ確定しない。確定はチャンク目録を読んで世界級の遠景の有無が分かった後に`天空配線`の`距離区分の分け方を確定する`で行う。

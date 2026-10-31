@@ -5,7 +5,7 @@ use blitz_render::{レンダラー, 実表示計測状況};
 
 use super::検収の観測;
 use crate::app::報告要求def::報告要求;
-use crate::動いている世界::ウォームアップフレーム数;
+use blitz_running_world::ウォームアップフレーム数;
 
 impl 検収の観測 {
     /// 注意: 実表示計測はCPU区間計測と独立に切り替える。実表示計測は`vkWaitForPresentKHR`で描画ループを

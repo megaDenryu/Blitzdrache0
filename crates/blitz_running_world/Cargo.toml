@@ -1,0 +1,18 @@
+[package]
+name = "blitz_running_world"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_appearance = { path = "../blitz_appearance" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_game = { path = "../blitz_game" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+blitz_sim = { path = "../blitz_sim" }
+blitz_world_execution = { path = "../blitz_world_execution" }
+thiserror = { workspace = true }

@@ -9,7 +9,7 @@ use super::動作中の組def::動作中の組;
 use crate::error::起動Error;
 use crate::smoke::書き換えの適用の待ち合わせ;
 use crate::ホットリロード::{ホットリローダー, ホットリロードの確認Result, ホットリロード結果, 公開済みの実行時アセット一式};
-use crate::動いている世界::実行時アセットの反映Error;
+use blitz_running_world::実行時アセットの反映Error;
 
 /// 契約別のシェーダー束でシーンのパイプライン表を交換できたときに1回だけ出す行。
 const 差し替え成功の行: &str = "[hot-reload] 契約別のシェーダー束でシーンのパイプラインを差し替えた";

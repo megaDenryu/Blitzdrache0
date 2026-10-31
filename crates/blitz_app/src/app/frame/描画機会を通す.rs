@@ -7,7 +7,7 @@
 
 use super::描画の工程が借りるアプリのフィールド;
 use crate::error::起動Error;
-use crate::動いている世界::{刻みを進めた結果, 動いている世界, 描画機会の番号};
+use blitz_running_world::{刻みを進めた結果, 動いている世界, 描画機会の番号};
 use blitz_world_execution::ホストが使う名前::刻み結果;
 
 impl 描画の工程が借りるアプリのフィールド<'_> {

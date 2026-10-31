@@ -5,7 +5,7 @@ use blitz_sim::布の参照計算;
 
 use super::comparison::突き合わせの結果;
 use crate::cli::参照比較の題材の形の引数の文字列;
-use crate::動いている世界::布の参照比較;
+use blitz_running_world::布の参照比較;
 
 pub(super) fn print題材の行(比較: &布の参照比較) {
     let 題材 = 比較.題材();

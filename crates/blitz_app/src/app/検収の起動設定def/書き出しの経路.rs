@@ -7,7 +7,7 @@
 use super::route::検収の経路;
 use super::検収の起動設定;
 use crate::app::時間帯::撮影の有無;
-use crate::動いている世界::描画機会の番号;
+use blitz_running_world::描画機会の番号;
 use crate::smoke::スモークアクション;
 
 /// 差し替え前のフレームへ足す後置き。

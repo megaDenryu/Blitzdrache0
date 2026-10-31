@@ -14,7 +14,7 @@ use super::アプリ;
 use super::アプリの段階def::アプリの段階;
 use super::報告要求def::報告要求;
 use super::検収の観測def::検収の観測の統計;
-use crate::動いている世界::動いている世界の終了時の観測;
+use blitz_running_world::動いている世界の終了時の観測;
 
 pub(crate) struct 終了時の観測一式<'a> {
     pub(crate) 報告要求: &'a 報告要求,

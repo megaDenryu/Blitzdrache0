@@ -17,7 +17,7 @@ use crate::app::アプリの段階def::アプリの段階;
 use crate::app::動作中の組def::動作中の組;
 use crate::app::起動時に一度だけ使う設定def::起動時に一度だけ使う設定;
 use crate::error::起動Error;
-use crate::動いている世界::動いている世界;
+use blitz_running_world::動いている世界;
 use crate::画面へ重ねるui::画面へ重ねるUI;
 
 impl アプリ {

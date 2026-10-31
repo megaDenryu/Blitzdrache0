@@ -5,7 +5,7 @@
 //! 起動モードを知らないため、型の固有のメソッドを書ける起動モードの側が変換を持つ。
 
 use crate::app::時間帯::段差走査の指定;
-use crate::動いている世界::{ウォームアップフレーム数, 標本容量};
+use blitz_running_world::{ウォームアップフレーム数, 標本容量};
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_world_execution::ホストが使う名前::{固定刻みの進め方, 実時間の蓄積器};
 

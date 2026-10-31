@@ -6,7 +6,7 @@ use blitz_math::秒;
 use blitz_sim::{刻み幅, 曲げのコンプライアンス};
 
 use super::lines;
-use crate::動いている世界::布の参照比較;
+use blitz_running_world::布の参照比較;
 
 /// 曲げのコンプライアンス(毎ニュートンメートル)の候補。0は硬い曲げ、1000はほぼ曲げ無しである。
 const 曲げの候補: [f32; 4] = [0.0, 10.0, 100.0, 1000.0];

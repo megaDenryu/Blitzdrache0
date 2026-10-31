@@ -14,7 +14,7 @@ use super::時間帯::段差走査の有無;
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
-use crate::動いている世界::{動いている世界の部品, 時間進行配線, 視点の配線, 選別のつまみ, 描画束の台帳};
+use blitz_running_world::{動いている世界の部品, 時間進行配線, 視点の配線, 選別のつまみ, 描画束の台帳};
 use crate::ホットリロード::ホットリローダー;
 use blitz_render::クリアカラー;
 use blitz_world_execution::ホストが使う名前::{時間進行の構成値, 進める刻み数};

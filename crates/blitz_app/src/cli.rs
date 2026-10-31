@@ -65,7 +65,7 @@ mod 遠方環境の検収条件の引数;
 #[path = "cli/配置の引数.rs"]
 mod 配置の引数;
 pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
-pub(crate) use crate::動いている世界::{
+pub(crate) use blitz_running_world::{
     アニメーションのブレンド係数, プレイヤー位置源, 参照比較の床の下の固定点, 参照比較の題材の形, 布のコンプライアンス指定, 布の作り方, 布の曲げのコンプライアンス指定, 詳細段継ぎ目検査設定
 };
 pub(crate) use modes::粒子表示モード;

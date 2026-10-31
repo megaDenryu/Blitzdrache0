@@ -6,10 +6,10 @@
 use blitz_render::{フレーム描画入力, 可視個体選択一覧, 寸法を決めたシーンを描く場所, 平行投影, 描画視点, 視点ごとの入力};
 
 use super::視点を足した描画入力::calc視点を足した描画入力;
-use crate::動いている世界::描画入力が借りる受け皿;
+use blitz_running_world::描画入力が借りる受け皿;
 use crate::app::ゲームのウインドウdef::検証の追加の描画先;
-use crate::動いている世界::描画機会の番号;
-use crate::動いている世界::視点の配線;
+use blitz_running_world::描画機会の番号;
+use blitz_running_world::視点の配線;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::{self, 平行投影の自動テストの世界};
 

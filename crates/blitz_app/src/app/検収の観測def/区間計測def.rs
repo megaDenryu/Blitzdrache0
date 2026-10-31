@@ -4,7 +4,7 @@
 use std::time::Duration;
 
 use crate::cli::起動モード;
-use crate::動いている世界::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する};
+use blitz_running_world::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する};
 
 pub(super) struct 区間計測 {
     呼出回数: u32,

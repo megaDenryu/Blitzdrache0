@@ -29,7 +29,7 @@ use blitz_render::{UI描画データ, シーンの描画寸法, 布フレーム�
 use super::frame::{描画の工程が借りるアプリのフィールド, 描画入力の出どころ};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
-use crate::動いている世界::材料を貸している描画;
+use blitz_running_world::材料を貸している描画;
 use 描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結末;
 use 平行投影の完全な描き方の視点::平行投影の完全な描き方の視点の材料;
 

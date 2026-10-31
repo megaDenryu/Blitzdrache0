@@ -15,7 +15,7 @@ use blitz_render::{フレーム描画入力, レンダラー, 読み戻し結果
 
 use super::検収の観測;
 use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結末;
-use crate::動いている世界::描画機会の番号;
+use blitz_running_world::描画機会の番号;
 use crate::app::検収の起動設定def::時間再構成の観測の局面;
 use crate::error::起動Error;
 use crate::reports::時間再構成;

@@ -17,7 +17,7 @@ mod 平行投影の完全な描き方の判定失敗の作り方;
 #[derive(Debug, Error)]
 pub(crate) enum 起動Error {
     #[error(transparent)]
-    動いている世界Error(#[from] crate::動いている世界::動いている世界Error),
+    動いている世界Error(#[from] blitz_running_world::動いている世界Error),
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]

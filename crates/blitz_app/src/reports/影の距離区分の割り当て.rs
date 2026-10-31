@@ -8,7 +8,7 @@
 
 use blitz_render::cascade::{距離区分の分け方, 距離区分の割り当て};
 
-use crate::動いている世界::距離区分の分け方の根拠;
+use blitz_running_world::距離区分の分け方の根拠;
 
 pub(crate) fn print影の距離区分の分け方(割り当て: 距離区分の割り当て, 分け方の根拠: 距離区分の分け方の根拠) {
     let 根拠 = match 分け方の根拠 {

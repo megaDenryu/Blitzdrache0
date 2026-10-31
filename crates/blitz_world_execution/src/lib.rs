@@ -6,8 +6,6 @@
 pub mod ゲームが使う名前;
 #[path = "ゲームの操作入力の受け取りkinddef.rs"]
 mod ゲームの操作入力の受け取りkinddef;
-#[path = "ゲームの操作入力の蓄積def.rs"]
-mod ゲームの操作入力の蓄積def;
 #[path = "ゲーム操作の適用.rs"]
 mod ゲーム操作の適用;
 #[path = "ゲーム画面の表示内容def.rs"]

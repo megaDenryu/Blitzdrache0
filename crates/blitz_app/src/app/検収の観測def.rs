@@ -31,7 +31,7 @@ use blitz_render::{HDR読み戻し画像, 読み戻し画像};
 
 use crate::cli::{起動モード, 起動設定};
 use crate::smoke::{UIだけの描画との交互の検証の経過, シーンの矩形の検証の経過};
-use crate::動いている世界::フレーム間隔計測;
+use blitz_running_world::フレーム間隔計測;
 use シーン読込計数def::シーン読込計数;
 use 区間計測def::区間計測;
 

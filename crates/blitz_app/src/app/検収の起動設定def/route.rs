@@ -9,7 +9,7 @@
 
 use blitz_render::局所可視性補正::局所可視性の設定;
 
-use crate::動いている世界::描画機会の番号;
+use blitz_running_world::描画機会の番号;
 use crate::cli::{フレームダンプの書き出し先, 書き出す画像, 読み戻し検収起動設定};
 use crate::reports::局所可視性::合成深度の形;
 use crate::smoke::スモークアクション;
