@@ -28,7 +28,7 @@ impl 描画束の出どころの持ち主 {
     }
 
     /// 閉じるメソッドが持ち主を使い切るときに、閉じたものとして出どころIDを返す。
-    pub(crate) fn into閉じた出どころID(mut self) -> 描画束の出どころID {
+    pub(crate) fn into閉じた出どころid(mut self) -> 描画束の出どころID {
         self.閉じたか = true;
         self.出どころ
     }
