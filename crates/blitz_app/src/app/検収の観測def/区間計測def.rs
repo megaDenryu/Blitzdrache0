@@ -15,7 +15,7 @@ impl 区間計測 {
     pub(super) fn new(モード: 起動モード) -> Self {
         Self {
             呼出回数: 0,
-            時間一覧ms: Vec::with_capacity(モード.標本容量()),
+            時間一覧ms: Vec::with_capacity(モード.標本容量().to確保する本数()),
         }
     }
 

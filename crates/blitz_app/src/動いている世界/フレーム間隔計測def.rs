@@ -4,6 +4,8 @@ use std::time::Instant;
 
 use blitz_math::{パーセンタイル順位, 昇順に並べた標本List, 順位から添字を選ぶ規則};
 
+use crate::動いている世界::標本容量;
+
 pub(crate) const ウォームアップフレーム数: u32 = 120;
 const 突発遅延境界MS: f64 = 25.0;
 /// この統計が添字を選ぶ規則。寄せる前からこの規則であり、報告の値を動かさないために変えない。
@@ -27,11 +29,11 @@ pub(crate) struct フレーム時間統計 {
 
 impl フレーム間隔計測 {
     /// 標本の容量は、描画機会の数が決まった実行がウォームアップの後に貯める本数であり、起動モードから決める側が値で渡す。
-    pub(crate) fn new(標本容量: usize) -> Self {
+    pub(crate) fn new(標本容量: 標本容量) -> Self {
         Self {
             前回開始: None,
             呼出回数: 0,
-            間隔一覧ms: Vec::with_capacity(標本容量),
+            間隔一覧ms: Vec::with_capacity(標本容量.to確保する本数()),
         }
     }
 

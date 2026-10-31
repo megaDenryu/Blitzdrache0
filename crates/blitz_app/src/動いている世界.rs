@@ -54,8 +54,12 @@ mod 描画のセッション;
 mod 描画入力が借りる受け皿def;
 #[path = "動いている世界/描画束の往復.rs"]
 mod 描画束の往復;
+#[path = "動いている世界/載せ直す起動時の描画束の材料def.rs"]
+mod 載せ直す起動時の描画束の材料def;
 #[path = "動いている世界/時間進行配線def.rs"]
 mod 時間進行配線def;
+#[path = "動いている世界/標本容量def.rs"]
+mod 標本容量def;
 #[path = "動いている世界/視点の配線def.rs"]
 mod 視点の配線def;
 #[path = "動いている世界/詳細段継ぎ目検査設定def.rs"]
@@ -75,15 +79,16 @@ pub(crate) use フレーム間隔計測def::{ウォームアップフレーム�
 pub(crate) use プレイヤー位置源def::プレイヤー位置源;
 pub(crate) use 動いている世界errordef::動いている世界Error;
 pub(crate) use 参照比較の題材の形def::参照比較の題材の形;
-pub(crate) use 天空配線def::{天空の終了時の観測, 天空配線};
+pub(crate) use 天空配線def::{天空の終了時の観測, 天空配線, 距離区分の分け方の根拠};
 pub(crate) use 固定経路起動設定def::固定経路起動設定;
 pub(crate) use 布のコンプライアンス指定def::布のコンプライアンス指定;
 pub(crate) use 布の作り方def::{参照比較の床の下の固定点, 布の作り方};
 pub(crate) use 布の参照比較def::布の参照比較;
 pub(crate) use 布の曲げのコンプライアンス指定def::布の曲げのコンプライアンス指定;
 pub(crate) use 布の構築::{布プリセット, 布の構築Error, 布の構築物, try_布の作り方から構築する};
-pub(crate) use 資源の配線def::{公開済みの世界の一式, 実行時アセットの反映Error, 資源の配線, 起動時シーンの更新};
+pub(crate) use 資源の配線def::{公開済みの世界の組, 実行時アセットの反映Error, 資源の配線, 起動時シーンの更新};
 pub(crate) use 時間進行配線def::{この描画の時間の進み, 時間進行配線, 描画機会の番号};
+pub(crate) use 標本容量def::標本容量;
 pub(crate) use 視点の配線def::視点の配線;
 pub(crate) use 詳細段継ぎ目検査設定def::詳細段継ぎ目検査設定;
 pub(crate) use 動いている世界def::動いている世界;
@@ -92,7 +97,7 @@ pub(crate) use 動いている世界の起動材料def::動いている世界の
 pub(crate) use 動いている世界の終了時の観測def::動いている世界の終了時の観測;
 pub(crate) use 描画のセッション::{刻みを進めた結果, ストリーミングを進めた描画, 時計を進めた描画, 材料を貸している描画};
 pub(crate) use 描画入力が借りる受け皿def::描画入力が借りる受け皿;
-pub(crate) use 描画束の往復::載せ直す起動時の束;
+pub(crate) use 載せ直す起動時の描画束の材料def::載せ直す起動時の描画束の材料;
 pub(crate) use 起動時に載せた世界の観測def::起動時に載せた世界の観測;
 
 use 布の参照比較def::参照比較の題材;

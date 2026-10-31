@@ -5,7 +5,7 @@
 //! 起動モードを知らないため、型の固有のメソッドを書ける起動モードの側が変換を持つ。
 
 use crate::app::時間帯::段差走査の指定;
-use crate::動いている世界::ウォームアップフレーム数;
+use crate::動いている世界::{ウォームアップフレーム数, 標本容量};
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_world_execution::ホストが使う名前::{固定刻みの進め方, 実時間の蓄積器};
 
@@ -45,8 +45,12 @@ impl 起動モード {
     }
 
     /// 計測の標本の容量。描画機会の総数からウォームアップの描画機会を除いた本数であり、無期限実行は標本を貯めない。
-    pub(crate) fn 標本容量(self) -> usize {
-        let 容量 = self.描画機会の総数().map_or(0, |総数| 総数.saturating_sub(ウォームアップフレーム数));
-        usize::try_from(容量).unwrap_or_else(|_| panic!("フレーム数がusizeに収まらない"))
+    pub(crate) fn 標本容量(self) -> 標本容量 {
+        match self.描画機会の総数() {
+            Some(総数) => 標本容量::貯める {
+                本数: usize::try_from(総数.saturating_sub(ウォームアップフレーム数)).unwrap_or_else(|_| panic!("フレーム数がusizeに収まらない")),
+            },
+            None => 標本容量::貯めない,
+        }
     }
 }

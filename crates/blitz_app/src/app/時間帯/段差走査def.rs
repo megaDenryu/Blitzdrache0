@@ -15,8 +15,8 @@ mod presence;
 mod range;
 #[path = "段差走査def/shot.rs"]
 mod shot;
-#[path = "段差走査def/段差走査の上書き.rs"]
-mod 段差走査の上書き;
+#[path = "段差走査def/段差走査の有無def.rs"]
+mod 段差走査の有無def;
 
 use blitz_engine::sky::{try_一日の太陽天頂区間の境目通過を列挙する, 太陽天頂区間の境目通過, 空と太陽の設定, 間引きの刻みの設定};
 pub(in crate::app) use presence::撮影の有無;
@@ -24,6 +24,7 @@ use range::一撮影のフレーム数;
 pub(crate) use range::段差走査の指定;
 use shot::撮影の側;
 pub(in crate::app) use shot::撮影指定;
+pub(in crate::app) use 段差走査の有無def::段差走査の有無;
 
 use crate::動いている世界::描画機会の番号;
 use crate::cli::起動引数の解析Error;

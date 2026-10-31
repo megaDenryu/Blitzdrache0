@@ -27,6 +27,6 @@ mod 起動設定からの組み立て;
 #[path = "時間帯/間接照明の連鎖tests.rs"]
 mod 間接照明の連鎖tests;
 
-pub(in crate::app) use 段差走査def::{撮影の有無, 段差走査};
+pub(in crate::app) use 段差走査def::{撮影の有無, 段差走査の有無};
 pub(crate) use 段差走査def::段差走査の指定;
 pub(in crate::app) use 自動露出の経過秒::自動露出の経過秒の作り方を選ぶ;

@@ -17,7 +17,7 @@ mod 平行投影の完全な描き方の判定失敗の作り方;
 #[derive(Debug, Error)]
 pub(crate) enum 起動Error {
     #[error(transparent)]
-    動いている世界の失敗(#[from] crate::動いている世界::動いている世界Error),
+    動いている世界Error(#[from] crate::動いている世界::動いている世界Error),
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
     #[error("ウィンドウの生成に失敗した: {0}")]
@@ -35,7 +35,7 @@ pub(crate) enum 起動Error {
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
     UIテクスチャ素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    カタログ読込失敗(blitz_engine::実行時カタログの読み込みError),
+    カタログ読込失敗(#[from] blitz_engine::実行時カタログの読み込みError),
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     シーン読込失敗(blitz_engine::実行時シーンの読み込みError),
     #[error("{0}")]
@@ -43,7 +43,7 @@ pub(crate) enum 起動Error {
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    チャンク目録読込失敗(blitz_engine::実行時チャンク目録の読み込みError),
+    チャンク目録読込失敗(#[from] blitz_engine::実行時チャンク目録の読み込みError),
     #[error("フレームダンプに失敗した: {0}")]
     フレームダンプ失敗(String),
     #[error("スモークのシェーダー書き換えに失敗した: {0}")]
