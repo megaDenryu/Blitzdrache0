@@ -38,7 +38,7 @@ winit = { workspace = true }
 # 試遊: feature `試遊` のときだけ、エンジンの共有DLLへの依存を開く(配るエディターには入れない)。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1
 [features]
-試遊 = ["dep:blitz_engine_shared"]
+"試遊" = ["dep:blitz_engine_shared"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]
