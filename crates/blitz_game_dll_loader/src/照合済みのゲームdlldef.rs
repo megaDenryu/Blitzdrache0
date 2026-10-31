@@ -1,9 +1,10 @@
 //! 照合したファイルを、Library の読み込みが終わるまで書き換えも削除もできない形で保つ。
+//! 実行ファイルと置き場はエディターのコンポジションルートが組んで渡す。このモジュールはパスを組み立てない。
 
 use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
 use crate::動いているビルドの記載def::動いているビルドの記載;
-use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind};
+use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind, 開発中のビルド置き場のパス};
 use blitz_file::絶対ファイルパス;
 use std::fs::{File, OpenOptions};
 #[cfg(windows)]
@@ -15,15 +16,17 @@ pub(crate) struct 照合済みのゲームDLL {
 }
 
 impl 照合済みのゲームDLL {
-    pub(crate) fn try_new() -> Result<Self, ビルドの照合Error> {
+    /// 置き場は、動いているエディターの実行ファイルのディレクトリから組んだものに限る。ほかのディレクトリを渡されたら、記録を読まずに断る。
+    pub(crate) fn try_new(実行ファイル: &絶対ファイルパス, 置き場: &開発中のビルド置き場のパス) -> Result<Self, ビルドの照合Error> {
         if !cfg!(windows) {
             return Err(ビルドの照合Error::未対応のOS);
         }
-        let 実行ファイル = 絶対ファイルパス::try_実行ファイル().map_err(ビルドの照合Error::from実行ファイルのエラー)?;
-        let 置き場 = 実行ファイル.親のディレクトリ();
-        let 記録 = ビルドの記録のファイル::from置き場(&置き場).try_readビルドの記録().map_err(ビルドの照合Error::from記録の読み込みのエラー)?;
-        動いているビルドの記載::check記録(&記録, &実行ファイル)?;
-        let ファイル = ビルドのファイル::from記録と役割(&記録, &実行ファイル, 記録されるファイルの役割Kind::ゲームのDLL);
+        if 置き場.このディレクトリ() != &実行ファイル.親のディレクトリ() {
+            return Err(ビルドの照合Error::from実行ファイルの隣でない置き場(実行ファイル, 置き場));
+        }
+        let 記録 = ビルドの記録のファイル::from置き場(置き場).try_readビルドの記録().map_err(ビルドの照合Error::from記録の読み込みのエラー)?;
+        動いているビルドの記載::check記録(&記録, 実行ファイル)?;
+        let ファイル = ビルドのファイル::from記録と役割(&記録, 実行ファイル, 記録されるファイルの役割Kind::ゲームのDLL);
         let mut 開き方 = OpenOptions::new();
         開き方.read(true);
         // FILE_SHARE_READ だけを認め、別の手からの書き換えと削除による置換を拒む。

@@ -32,6 +32,6 @@ impl 動いているビルドの記載 {
     }
 
     fn check記載(&self, 記録: &ビルドの記録) -> Result<(), ビルドの照合Error> {
-        self.記載list.iter().try_for_each(|実際| 記録.check実際のファイルとの一致(実際).map_err(|エラー| ビルドの照合Error::from不一致(実際, エラー)))
+        self.記載list.iter().try_for_each(|実際| 記録.check実際のファイルとの一致(実際).map_err(ビルドの照合Error::不一致))
     }
 }

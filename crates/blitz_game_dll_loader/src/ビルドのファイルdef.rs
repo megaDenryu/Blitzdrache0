@@ -32,7 +32,7 @@ impl ビルドのファイル {
 
     pub(crate) fn check記載(&self, 記録: &ビルドの記録, 識別値: 内容の識別値) -> Result<(), ビルドの照合Error> {
         let 実際 = self.try_calc記載(識別値)?;
-        記録.check実際のファイルとの一致(&実際).map_err(|エラー| ビルドの照合Error::from不一致(&実際, エラー))
+        記録.check実際のファイルとの一致(&実際).map_err(ビルドの照合Error::不一致)
     }
 
     pub(crate) fn to_readのエラー(&self, エラー: impl std::fmt::Display) -> ビルドの照合Error {
