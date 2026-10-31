@@ -26,8 +26,8 @@ use shot::撮影の側;
 pub(in crate::app) use shot::撮影指定;
 pub(in crate::app) use 段差走査の有無def::段差走査の有無;
 
-use blitz_running_world::描画機会の番号;
 use crate::cli::起動引数の解析Error;
+use blitz_running_world::描画機会の番号;
 
 pub(in crate::app) struct 段差走査 {
     撮影一覧: Vec<撮影指定>,

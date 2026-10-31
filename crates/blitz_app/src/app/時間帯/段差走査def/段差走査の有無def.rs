@@ -6,7 +6,7 @@ use blitz_appearance::天空の見え方;
 
 use super::{撮影の有無, 段差走査};
 use crate::cli::{起動モード, 起動引数の解析Error};
-use blitz_running_world::{撮影の条件, 時計を進めた描画, 描画機会の番号};
+use blitz_running_world::{描画機会の番号, 撮影の条件, 時計を進めた描画};
 
 /// 段差の走査を選んだ実行だけが走査を持つ。
 pub(in crate::app) enum 段差走査の有無 {

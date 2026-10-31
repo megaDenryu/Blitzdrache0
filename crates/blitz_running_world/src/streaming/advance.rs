@@ -13,8 +13,8 @@ use blitz_render::レンダラー;
 
 use super::ストリーミング配線;
 use crate::draw_bundle_ledger::描画束の台帳;
-use crate::描画機会の番号;
 use crate::動いている世界Error;
+use crate::描画機会の番号;
 
 /// その描画のストリーミングを進めるために、配線の外から要る材料。6つは毎回そろって渡るため1つの値で持つ。
 pub struct ストリーミング進行の材料<'借用> {

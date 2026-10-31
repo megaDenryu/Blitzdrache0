@@ -15,7 +15,6 @@ mod フレーム視点def;
 #[path = "視点の配線def/視野を与えた平行投影の視点.rs"]
 mod 視野を与えた平行投影の視点;
 
-
 use blitz_appearance::{カメラ大域位置を組み立てる, 視点の履歴};
 use blitz_engine::時間再構成::時間再構成方式;
 use blitz_engine::{カメラ, カメラの操作意図};

@@ -3,10 +3,10 @@
 
 use blitz_math::ラジアン;
 
-use blitz_running_world::{刻みを進める描画の入力を確定する, 起動時シーンのプレイヤーの描画先};
 use crate::cli::起動モード;
 use crate::input::{カメラ操作の適用の方式, 入力状態};
 use blitz_game_rules::{キツネの場所巡り, ゲーム操作の出どころ};
+use blitz_running_world::{刻みを進める描画の入力を確定する, 起動時シーンのプレイヤーの描画先};
 use blitz_world_execution::ホストが使う名前::読込済みチャンクの形の出どころ;
 use blitz_world_execution::ホストが使う名前::{try_刻み数ぶんの固定刻みを回す, 世界実行, 世界実行の入口};
 use blitz_world_execution::ホストが使う名前::{固定刻みの番号の持ち主, 時間進行の構成値, 進める刻み数};

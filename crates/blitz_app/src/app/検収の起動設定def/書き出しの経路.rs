@@ -7,8 +7,8 @@
 use super::route::検収の経路;
 use super::検収の起動設定;
 use crate::app::時間帯::撮影の有無;
-use blitz_running_world::描画機会の番号;
 use crate::smoke::スモークアクション;
+use blitz_running_world::描画機会の番号;
 
 /// 差し替え前のフレームへ足す後置き。
 const 差し替え前の後置き: &str = "_before";

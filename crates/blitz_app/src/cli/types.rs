@@ -91,7 +91,7 @@ pub(crate) struct 起動設定 {
     pub(crate) ポスト処理有効: bool,                                     // --no-post でfalse。既定true
     pub(crate) 露出: blitz_appearance::露出倍率,                         // --exposure <倍率>。既定1.0
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
-    pub(crate) 布の作り方: 布の作り方,                                       // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
+    pub(crate) 布の作り方: 布の作り方,                                   // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
     pub(crate) 実表示時間報告: bool,                                     // --report-display-timing
     pub(crate) 検証計画: super::検証計画指定,                            // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation / --two-views
     pub(crate) ストリーミング: ストリーミング起動設定,                   // チャンクストリーミングの有効化と容量上限。既定は無効

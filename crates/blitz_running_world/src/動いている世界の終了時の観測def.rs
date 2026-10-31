@@ -2,7 +2,7 @@
 
 use blitz_math::大域ワールド位置;
 
-use crate::{ストリーミング要約, 描画束の終了時の観測, 天空の終了時の観測};
+use crate::{ストリーミング要約, 天空の終了時の観測, 描画束の終了時の観測};
 use blitz_world_execution::ホストが使う名前::ゲーム進行の要約;
 
 pub struct 動いている世界の終了時の観測<'a> {

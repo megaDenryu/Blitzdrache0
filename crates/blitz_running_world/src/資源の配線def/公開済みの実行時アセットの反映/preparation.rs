@@ -8,8 +8,8 @@ use blitz_render::描画束ID;
 use super::error::実行時アセットの反映Error;
 use super::validation::try_反映前の検査を通す;
 use super::公開済みの世界の組def::公開済みの世界の組;
-use super::起動時シーンの反映準備def::起動時シーンの反映準備;
 use super::公開済みの世界の組の反映先def::公開済みの世界の組の反映先;
+use super::起動時シーンの反映準備def::起動時シーンの反映準備;
 use crate::streaming::ストリーミングの有無;
 use blitz_scene_conversion::地表の層ごとのタイル素材;
 

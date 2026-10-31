@@ -20,7 +20,9 @@ pub(super) struct 判定範囲の組 {
 }
 
 impl 判定範囲の組 {
-    pub(super) fn try_fromビュー射影とライティング(ビュー射影: カメラ相対ビュー射影, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置) -> Result<Self, 動いている世界Error> {
+    pub(super) fn try_fromビュー射影とライティング(
+        ビュー射影: カメラ相対ビュー射影, ライティング: ライティング入力, カメラ大域原点: 大域ワールド位置
+    ) -> Result<Self, 動いている世界Error> {
         // 基準原点をカメラ相対へ狭める境界と同じ失敗であるため、同じ破れを2つの型で表さず描画側の型付きエラーで表す。
         let 多段 = ライティング.try_calc多段(カメラ大域原点, ビュー射影.as変換()).map_err(blitz_render::レンダラーError::from)?;
         let mut 距離区分ごとの行列 = Vec::with_capacity(距離区分数);

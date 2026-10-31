@@ -10,8 +10,8 @@ use blitz_render::{レンダラーの生成条件, 実表示計測要求};
 use super::window_setup::画面の作り方;
 use crate::cli::{粒子表示モード, 起動時シーン};
 use crate::error::起動Error;
-use blitz_running_world::{ストリーミングの構成値, ストリーミングの起動材料, 動いている世界の起動材料, 動いている世界の部品};
 use crate::実行時アセット置き場def::実行時アセット置き場;
+use blitz_running_world::{ストリーミングの構成値, ストリーミングの起動材料, 動いている世界の起動材料, 動いている世界の部品};
 
 pub(in crate::app) struct 起動時に一度だけ使う設定 {
     シーン: 起動時シーン,

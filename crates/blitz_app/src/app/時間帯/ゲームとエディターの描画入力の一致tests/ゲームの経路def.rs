@@ -13,8 +13,8 @@ use blitz_render::{寸法を決めたシーンを描く場所, 描画結果, 視
 use super::経路が作る描画入力;
 use crate::app::時間帯::段差走査の有無;
 use crate::cli::起動設定;
-use blitz_running_world::{天空配線, 描画機会の番号, 視点の配線};
 use crate::画面へ重ねるui::表示設定;
+use blitz_running_world::{天空配線, 描画機会の番号, 視点の配線};
 
 // 起動設定から組んだ、ゲームの見え方に関わる値の組。
 pub(super) struct ゲームの経路 {

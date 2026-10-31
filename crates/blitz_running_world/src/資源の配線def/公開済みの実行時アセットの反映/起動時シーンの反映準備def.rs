@@ -6,9 +6,9 @@ use blitz_engine::実行時シーンの内容;
 use blitz_render::描画シーン素材;
 
 use super::error::実行時アセットの反映Error;
+use super::公開済みの世界の組def::起動時シーンの更新;
 use crate::draw_bundle_ledger::描画束の台帳;
 use crate::シーンの読み込み::{起動時シーンの所有チャンク, 起動時シーンの束ID};
-use super::公開済みの世界の組def::起動時シーンの更新;
 use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 可視材料とプリミティブ描画項目の登録, 描画対象の並べ方, 束の描画入力};
 use blitz_world_execution::ホストが使う名前::世界実行の入口;
 

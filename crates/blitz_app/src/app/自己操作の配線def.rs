@@ -18,13 +18,12 @@ use winit::window::Window;
 
 use blitz_engine::カメラ;
 
-use blitz_running_world::描画機会の番号;
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;
 use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
+use blitz_running_world::描画機会の番号;
 use 個体詳細段探査def::個体詳細段探査;
-
 
 pub(in crate::app) struct 自己操作の配線 {
     スモーク実行: Option<スモーク実行>,     // `--frames`で起動したときだけ`Some`

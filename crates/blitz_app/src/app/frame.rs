@@ -10,14 +10,14 @@
 #[cfg(test)]
 #[path = "frame/ゲームの刻みtests.rs"]
 mod ゲームの刻みtests;
+#[path = "frame/ホットリロードを確認し終える.rs"]
+mod ホットリロードを確認し終える;
 #[path = "frame/描画の工程が借りるアプリのフィールドdef.rs"]
 mod 描画の工程が借りるアプリのフィールドdef;
 #[path = "frame/描画入力.rs"]
 mod 描画入力;
 #[path = "frame/描画機会を通す.rs"]
 mod 描画機会を通す;
-#[path = "frame/ホットリロードを確認し終える.rs"]
-mod ホットリロードを確認し終える;
 
 use winit::event_loop::ActiveEventLoop;
 
@@ -47,7 +47,9 @@ impl アプリ {
             event_loop.exit();
             return;
         }
-        let 動作中の組 { ゲームのウインドウ, 動いている世界 } = &mut **動作中;
+        let 動作中の組 {
+            ゲームのウインドウ, 動いている世界
+        } = &mut **動作中;
         let mut 借りるアプリのフィールド = 描画の工程が借りるアプリのフィールド {
             ゲームのウインドウ,
             自己操作: &mut self.自己操作,

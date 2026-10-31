@@ -84,7 +84,7 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 35] = [
+pub(super) const 白リスト: [(&str, &[&str]); 36] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -128,8 +128,22 @@ pub(super) const 白リスト: [(&str, &[&str]); 35] = [
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
-    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_scene_conversion", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
-    ("blitz_game_rules", &["blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]),                                    // 2つのゲームの規則の実装。winit・egui・blitz_display・blitz_appを知らない
+    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
+    ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
+    (
+        "blitz_running_world",
+        &[
+            "blitz_appearance",
+            "blitz_engine",
+            "blitz_game",
+            "blitz_math",
+            "blitz_render",
+            "blitz_scene_conversion",
+            "blitz_sim",
+            "blitz_world_execution",
+            "thiserror",
+        ],
+    ), // 動いている世界。ウインドウ・イベントループ・画面へ重ねるUI・起動引数・具体のゲームを知らない
     (
         "blitz_app",
         &[
@@ -142,6 +156,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 35] = [
             "blitz_game_rules", // 具体のゲームの規則の実装。ゲームの選択のmatchが組む
             "blitz_math",
             "blitz_render",
+            "blitz_running_world", // 動いている世界。ホストがウインドウの側から1描画ずつ進める
             "blitz_scene_conversion",
             "blitz_shader_spirv",
             "blitz_sim",

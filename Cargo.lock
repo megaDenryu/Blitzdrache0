@@ -382,6 +382,7 @@ dependencies = [
  "blitz_game_rules",
  "blitz_math",
  "blitz_render",
+ "blitz_running_world",
  "blitz_scene_conversion",
  "blitz_shader_spirv",
  "blitz_sim",
@@ -654,6 +655,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_running_world"
+version = "0.1.0"
+dependencies = [
+ "blitz_appearance",
+ "blitz_engine",
+ "blitz_game",
+ "blitz_math",
+ "blitz_render",
+ "blitz_scene_conversion",
+ "blitz_sim",
+ "blitz_world_execution",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_scene_conversion"
 version = "0.1.0"
 dependencies = [
@@ -745,7 +761,6 @@ dependencies = [
  "blitz_game",
  "blitz_math",
  "blitz_render",
- "blitz_scene_conversion",
  "thiserror 2.0.19",
 ]
 

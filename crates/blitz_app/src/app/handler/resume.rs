@@ -12,13 +12,13 @@
 use winit::event_loop::ActiveEventLoop;
 
 use crate::app::アプリ;
-use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::app::アプリの段階def::アプリの段階;
+use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::app::動作中の組def::動作中の組;
 use crate::app::起動時に一度だけ使う設定def::起動時に一度だけ使う設定;
 use crate::error::起動Error;
-use blitz_running_world::動いている世界;
 use crate::画面へ重ねるui::画面へ重ねるUI;
+use blitz_running_world::動いている世界;
 
 impl アプリ {
     // 起動時に一度だけ使う設定を消費し、表示と動いている世界を組み上げてアプリへ収める。設定が消費済みなら何もしない。

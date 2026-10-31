@@ -13,6 +13,8 @@ pub(in crate::app) struct 動作中の組 {
 
 impl 動作中の組 {
     pub(in crate::app) fn new(ゲームのウインドウ: ゲームのウインドウ, 動いている世界: 動いている世界) -> Self {
-        Self { ゲームのウインドウ, 動いている世界 }
+        Self {
+            ゲームのウインドウ, 動いている世界
+        }
     }
 }
