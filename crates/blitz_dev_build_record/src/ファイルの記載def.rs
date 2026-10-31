@@ -6,6 +6,7 @@ use std::fmt;
 
 use blitz_file::ファイル名;
 
+use super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::内容の識別値def::内容の識別値;
 use super::記録するファイルの役割def::記録するファイルの役割Kind;
 
@@ -36,6 +37,24 @@ impl ファイルの記載 {
     /// 内容の識別値。
     pub fn 識別値(&self) -> 内容の識別値 {
         self.識別値
+    }
+
+    // ビルドの記録の役割の行1つ(役割の見出し・ファイル名・内容の識別値をタブで区切ったもの)から作る。行番号は誤りの診断に使う。ビルドの記録の読み取りだけが呼ぶ。
+    pub(crate) fn try_parse行(行番号: usize, 行: &str) -> Result<Self, ビルドの記録のparseError> {
+        let 項目list: Vec<&str> = 行.split('	').collect();
+        let [見出し, ファイル名の文字, 識別値の文字] = 項目list[..] else {
+            return Err(ビルドの記録のparseError::項目の数が違う { 行番号, 項目の数: 項目list.len() });
+        };
+        let 役割 = 記録するファイルの役割Kind::parse見出し(見出し).ok_or_else(|| ビルドの記録のparseError::知らない役割 { 行番号, 見出し: 見出し.to_owned() })?;
+        let 読み取った名前 = ファイル名::try_new(ファイル名の文字.to_owned()).map_err(|理由| ビルドの記録のparseError::ファイル名が不正 {
+            行番号,
+            文字: ファイル名の文字.to_owned(),
+            理由,
+        })?;
+        let 識別値 = 内容の識別値::parse表記(識別値の文字).ok_or_else(|| ビルドの記録のparseError::識別値が不正 {
+            行番号, 文字: 識別値の文字.to_owned()
+        })?;
+        Ok(Self::new(役割, 読み取った名前, 識別値))
     }
 }
 

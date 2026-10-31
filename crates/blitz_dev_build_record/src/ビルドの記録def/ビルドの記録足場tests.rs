@@ -28,12 +28,12 @@ fn 四つの記載() -> Vec<ファイルの記載> {
 fn 組み立てと表記の往復() {
     let 記録 = ビルドの記録::try_from記載list(四つの記載()).unwrap();
     assert_eq!(ビルドの記録::try_parse表記(&記録.to_string()).unwrap(), 記録);
-    let mut 欠けた = 四つの記載();
-    欠けた.pop();
-    assert_eq!(ビルドの記録::try_from記載list(欠けた), Err(ビルドの記録の組み立てError::役割が欠けた { 役割: 役割::標準ライブラリのDLL }));
-    let mut 重なった = 四つの記載();
-    重なった.push(記載(役割::ゲームのDLL, "other.dll", b"x"));
-    assert_eq!(ビルドの記録::try_from記載list(重なった), Err(ビルドの記録の組み立てError::役割が重なった { 役割: 役割::ゲームのDLL }));
+    let mut 三つの記載 = 四つの記載();
+    三つの記載.pop();
+    assert_eq!(ビルドの記録::try_from記載list(三つの記載), Err(ビルドの記録の組み立てError::役割が欠けた { 役割: 役割::標準ライブラリのDLL }));
+    let mut 五つの記載 = 四つの記載();
+    五つの記載.push(記載(役割::ゲームのDLL, "other.dll", b"x"));
+    assert_eq!(ビルドの記録::try_from記載list(五つの記載), Err(ビルドの記録の組み立てError::役割が重なった { 役割: 役割::ゲームのDLL }));
 }
 
 #[test]

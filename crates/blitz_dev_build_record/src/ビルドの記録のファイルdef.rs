@@ -25,17 +25,17 @@ impl ビルドの記録のファイル {
 
     /// ファイルを読み、ビルドの記録を作る。ファイルが無い・読めない・版が違う・形が壊れているときは、型付きの誤りで断る。
     pub fn try_readビルドの記録(&self) -> Result<ビルドの記録, ビルドの記録のreadError> {
-        let 表記 = self.パス.try_文字列として読む().map_err(|誤り| ビルドの記録のreadError::ファイルを読めない {
-            ファイル: self.パス.to_string(),
-            事由: 誤り.to_string(),
+        let 表記 = self.パス.try_文字列として読む().map_err(|エラー| ビルドの記録のreadError::ファイルを読めない {
+            ファイル: self.パス.clone(),
+            事由: エラー.to_string(),
         })?;
-        ビルドの記録::try_parse表記(&表記).map_err(|理由| ビルドの記録のreadError::中身が壊れている { ファイル: self.パス.to_string(), 理由 })
+        ビルドの記録::try_parse表記(&表記).map_err(|理由| ビルドの記録のreadError::中身が壊れている { ファイル: self.パス.clone(), 理由 })
     }
 
     /// ビルドの記録をファイルへ書く。置き場のディレクトリが無ければ作り、一時ファイル経由で書く。
     pub fn try_writeビルドの記録(&self, 記録: &ビルドの記録) -> Result<(), ビルドの記録のwriteError> {
         self.パス
             .try_親のディレクトリを作って一時ファイル経由で書き込む(記録.to_string().as_bytes())
-            .map_err(|誤り| ビルドの記録のwriteError::new(self.パス.to_string(), 誤り.to_string()))
+            .map_err(|エラー| ビルドの記録のwriteError::new(self.パス.clone(), エラー.to_string()))
     }
 }
