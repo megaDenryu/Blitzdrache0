@@ -15,18 +15,18 @@ use super::原文の字句解析::コードだけの行一覧;
 use super::検査した件数の報告::検査した件数;
 
 /// 既定の実装を持たせないトレイトの、宣言を持つファイルの表記とトレイトの名前。
-const 対象のトレイトlist: [(&str, &str); 2] = [
+const 対象のトレイトの一覧: [(&str, &str); 2] = [
     ("crates/blitz_world_execution/src/世界実行def/世界実行の入口def.rs", "世界実行の入口"),
     ("crates/blitz_world_execution/src/ゲームのdllの入口def.rs", "ゲームのDLLの入口"),
 ];
 
 pub fn try_全トレイトを検査する(読み手: &リポジトリの中のソースの読み手) -> Result<検査の報告, 規約検査Error> {
     let mut 違反list = Vec::new();
-    for (表記, 名前) in 対象のトレイトlist {
+    for (表記, 名前) in 対象のトレイトの一覧 {
         let 内容 = 読み手.try_読む(Path::new(表記))?;
         違反list.extend(find既定の実装(Path::new(表記), 名前, &コードだけの行一覧(&内容)));
     }
-    let 件数 = 検査した件数::new("既定の実装を持たないことを確かめた、読み込み器の包みが中身へ渡す入口のトレイト".to_string(), 対象のトレイトlist.len());
+    let 件数 = 検査した件数::new("既定の実装を持たないことを確かめた、読み込み器の包みが中身へ渡す入口のトレイト".to_string(), 対象のトレイトの一覧.len());
     Ok(検査の報告::new(違反list, Vec::new()).検査した件数を足す(件数))
 }
 
