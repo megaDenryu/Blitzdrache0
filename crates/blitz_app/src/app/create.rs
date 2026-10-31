@@ -13,8 +13,8 @@ use super::アプリの段階def::アプリの段階;
 use super::時間帯::段差走査の有無;
 use crate::cli::起動設定;
 use crate::error::起動Error;
-use crate::input::{カメラ操作の適用の方式, 入力状態};
 use crate::ホットリロード::ホットリローダー;
+use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 use blitz_running_world::{再生の構成値, 描画束の台帳, 時間進行配線, 選別のつまみ};
 use blitz_world_execution::ホストが使う名前::{時間進行の構成値, 進める刻み数};
@@ -53,7 +53,7 @@ impl アプリ {
                 世界の部品,
                 ストリーミングの構成値,
             ))),
-            入力状態: 入力状態::new(カメラ操作の適用の方式::from起動モード(起動設定.モード)),
+            入力状態: 入力状態::new(起動設定.モード.toカメラ操作の適用の方式()),
             描画機会の総数: 起動設定.モード.描画機会の総数(),
             クリア色,
             段差走査,

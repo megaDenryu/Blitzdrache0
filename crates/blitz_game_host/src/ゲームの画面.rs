@@ -1,5 +1,6 @@
 //! ゲームが宣言した板と行をeguiで描く。文字と配置の宣言はゲーム側、数値による描き方はここで持つ。
-//! この画面はマウスもキーも受け取らない。操作は共通入力層が確定してゲームの操作意図へ写すためである。
+//! 板は呼び出し側が渡す描く範囲(egui の矩形)の中央か左上へ置き、範囲の外には描かない。画面全体へ描く側は画面全体の矩形を渡す。
+//! この画面はマウスもキーも受け取らない。操作は共通入力層が確定してゲームの操作意図へ写すためである。日本語のフォントは呼ぶ側が用意する。
 
 use blitz_world_execution::ホストが使う名前::{ゲーム画面の板, ゲーム画面の板の配置, ゲーム画面の行, ゲーム画面の表示内容};
 
@@ -10,13 +11,15 @@ const 文字の色: egui::Color32 = egui::Color32::from_rgb(245, 245, 240); // �
 const 敷く板の色: egui::Color32 = egui::Color32::from_black_alpha(170); // 地面の緑と空の水色のどちらの上でも文字が浮くだけの濃さを取る。
 const 板の内側の余白: f32 = 28.0;
 
-pub(super) fn renderゲームの画面(ctx: &egui::Context, 表示内容: &ゲーム画面の表示内容) {
+/// 宣言された板を、`範囲`の中へ描く。範囲の外には描かない。
+pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示内容: &ゲーム画面の表示内容) {
     for 板 in 表示内容.板一覧() {
         let (基準, ずらし量) = match 板.配置() {
             ゲーム画面の板の配置::中央 => (egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0)),
             ゲーム画面の板の配置::左上 => (egui::Align2::LEFT_TOP, egui::vec2(24.0, 24.0)),
         };
-        egui::Area::new(egui::Id::new(板.名前().as文字列())).anchor(基準, ずらし量).show(ctx, |ui| {
+        // 置き位置の基準と範囲の外の切り取りは、egui が `constrain_to` の範囲で決める。範囲が画面全体なら、constrain_to を呼ばない既定と同じ絵になる。
+        egui::Area::new(egui::Id::new(板.名前().as文字列())).constrain_to(範囲).anchor(基準, ずらし量).show(ctx, |ui| {
             // 地面の明るさは時刻と自動露出で動くため、板を敷かないと読める時刻と読めない時刻ができる。
             egui::Frame::NONE.fill(敷く板の色).inner_margin(板の内側の余白).corner_radius(8.0).show(ui, |ui| match 板.配置() {
                 ゲーム画面の板の配置::中央 => {

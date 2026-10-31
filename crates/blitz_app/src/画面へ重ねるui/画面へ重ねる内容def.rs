@@ -5,8 +5,9 @@
 //! 2つを別々の引数で受け取らないのは、重ねるものが増えるたびに描画データの組み立ての引数が伸びるためである。
 
 use super::stats::開発UI統計;
-use super::{panel, ゲームの画面, ゲームの計器の面, 表示設定, 表示設定の操作};
+use super::{panel, ゲームの計器の面, 表示設定, 表示設定の操作};
 use blitz_display::アプリのウインドウdef::{UIへ描く画面, 再描画の要求, 画面の応答};
+use blitz_game_host::renderゲームの画面;
 use blitz_world_execution::ホストが使う名前::ゲーム画面の表示内容;
 use blitz_world_execution::ホストが使う名前::移動とカメラの計器;
 
@@ -35,7 +36,7 @@ impl UIへ描く画面 for 画面へ重ねる内容 {
     // 開発パネルを後に描くのは、ゲームの画面と重なる位置でも計器が読めるようにするためである。
     fn render_ui(&mut self, ctx: &egui::Context) -> 画面の応答<Self::操作> {
         if let Some(表示内容) = &self.ゲーム画面 {
-            ゲームの画面::renderゲームの画面(ctx, 表示内容);
+            renderゲームの画面(ctx, ctx.screen_rect(), 表示内容);
         }
         let Some(開発パネル) = &mut self.開発パネル else {
             return 画面の応答::new(Vec::new(), 再描画の要求::要求なし);

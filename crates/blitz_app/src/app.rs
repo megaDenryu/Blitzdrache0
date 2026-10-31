@@ -43,7 +43,8 @@ mod 自己操作の配線def;
 #[path = "app/起動時に一度だけ使う設定def.rs"]
 mod 起動時に一度だけ使う設定def;
 use crate::ホットリロード::ホットリローダー;
-use crate::{error::起動Error, input::入力状態};
+use crate::error::起動Error;
+use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
 use アプリの段階def::アプリの段階;

@@ -11,6 +11,7 @@ mod 画面へ重ねるuiの表示切り替え;
 
 use super::アプリ;
 
+use blitz_render::提示画像の中の物理画素の位置;
 use winit::application::ApplicationHandler;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
@@ -33,7 +34,7 @@ impl ApplicationHandler for アプリ {
 
         // 入力層はwinitイベントを蓄積するだけで、以降のmatchが既存の責務を続ける（カメラの操作意図への写像は`入力状態`内部で完結し、blitz_engineはwinitを知らない）。eguiが消費したイベント(ポインタ/キーボードがUI操作中)はカメラ入力へ流さない。
         if !egui消費済みか {
-            self.入力状態.winitイベントを取り込む(&event);
+            self.入力状態.winitイベントを取り込む(&event, 提示画像の中の物理画素の位置::左上の角());
         }
 
         match event {

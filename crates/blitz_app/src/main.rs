@@ -8,7 +8,6 @@
 mod app;
 mod cli;
 mod error;
-mod input;
 mod reports;
 mod smoke;
 #[path = "ゲームの既定置き場def.rs"]

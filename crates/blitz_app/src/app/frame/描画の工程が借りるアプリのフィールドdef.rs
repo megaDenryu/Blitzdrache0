@@ -13,9 +13,9 @@ use crate::app::検収の観測def::検収の観測;
 use crate::app::検収の起動設定def::検収の起動設定;
 use crate::app::自己操作の配線def::自己操作の配線;
 use crate::error::起動Error;
-use crate::input::入力状態;
 use crate::smoke::スモークアクション;
 use crate::画面へ重ねるui::{画面へ重ねる内容, 表示設定, 開発パネルの表示内容};
+use blitz_game_host::入力状態;
 use blitz_running_world::{ストリーミングを進めた描画, 描画機会の番号};
 use blitz_world_execution::ホストが使う名前::描画供給;
 
