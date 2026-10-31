@@ -1,0 +1,25 @@
+//! ビルドの記録のwriteError: ビルドの記録を置き場のファイルへ書けなかった理由。
+
+use std::fmt;
+
+/// ビルドの記録のファイルを書けなかった理由。書き込みは一時ファイル経由であり、失敗したとき前のビルドの記録は残る。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ビルドの記録のwriteError {
+    ファイル: String, // ビルドの記録のファイルの表記
+    事由: String,     // 標準ライブラリが返した失敗の説明
+}
+
+impl ビルドの記録のwriteError {
+    // 書き込みに失敗したファイルの表記と、標準ライブラリが返した失敗の説明から作る。ビルドの記録のファイルだけが呼ぶ。
+    pub(crate) fn new(ファイル: String, 事由: String) -> Self {
+        Self { ファイル, 事由 }
+    }
+}
+
+impl fmt::Display for ビルドの記録のwriteError {
+    fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(フォーマッタ, "ビルドの記録 {} を書けない: {}", self.ファイル, self.事由)
+    }
+}
+
+impl std::error::Error for ビルドの記録のwriteError {}

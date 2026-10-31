@@ -4,6 +4,7 @@ members = [
     "crates/blitz_design",
     "crates/blitz_design_verification",
     "crates/blitz_file",
+    "crates/blitz_dev_build_record",
     "crates/blitz_log",
     "crates/blitz_editor_core",
     "crates/blitz_editor_web_core",
@@ -114,4 +115,9 @@ graphite = { git = "https://github.com/megaDenryu/Graphite" }
 [profile.dev]
 # シェーダー・アセット処理はデバッグビルドでも最適化がないと遅すぎるため、依存クレートのみ最適化
 [profile.dev.package."*"]
+opt-level = 2
+
+# 開発中のビルドの記録のクレートは、数百MBのファイルの内容を畳み込むため、開発中のビルドでも最適化する。最適化しない計算では1回に秒単位かかる。
+# ワークスペースのクレートは上の "*" の対象外なので、名前で指定する。参照: _doc/設計/試遊のDLLの実装の設計.md の2節
+[profile.dev.package.blitz_dev_build_record]
 opt-level = 2
