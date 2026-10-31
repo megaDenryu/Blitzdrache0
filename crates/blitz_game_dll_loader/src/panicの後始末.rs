@@ -21,7 +21,7 @@ pub(crate) fn try_本文へ写して捨てる(中身: Box<dyn Any + Send>, 持�
     }
 }
 
-fn to所有する本文(中身: &(dyn Any + Send)) -> String {
+pub(crate) fn to所有する本文(中身: &(dyn Any + Send)) -> String {
     if let Some(本文) = 中身.downcast_ref::<String>() {
         本文.clone()
     } else if let Some(本文) = 中身.downcast_ref::<&str>() {

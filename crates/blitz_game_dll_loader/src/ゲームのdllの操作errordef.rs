@@ -1,5 +1,6 @@
-//! DLL の内側の誤りや panic の値を、その DLL の寿命から独立した誤りへ写す。
+//! DLLの内側のエラーやpanicを、そのDLLの寿命から独立したエラーへ変換する。
 
+use crate::ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
 use crate::ビルドの照合Error;
 use thiserror::Error;
 
@@ -13,7 +14,7 @@ pub enum ゲームのDLLの操作Error {
     #[error("ゲームの DLL の{操作}に失敗した: {理由}")]
     ライブラリ {
         /// 行っていた操作。
-        操作: String,
+        操作: ゲームのDLLの操作Kind,
         /// 失敗の表記。
         理由: String,
     },

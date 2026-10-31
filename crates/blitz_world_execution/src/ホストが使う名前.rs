@@ -18,11 +18,13 @@ pub use crate::世界実行def::contract::{
 };
 pub use crate::世界実行def::ゲームの報告行def::ゲームの報告行;
 pub use crate::世界実行def::{ゲーム更新の刻みの長さ, 世界実行, 世界実行の入口, 遊ばない起動の世界実行};
-pub use crate::再生の選択肢の一覧def::再生の選択肢の一覧;
-pub use crate::再生の選択肢の一覧の生成errordef::再生の選択肢の一覧の生成Error;
+pub use crate::再生の選択肢listdef::再生の選択肢List;
+pub use crate::再生の選択肢listの生成errordef::再生の選択肢Listの生成Error;
+pub use crate::再生の選択肢の名前def::再生の選択肢の名前;
+pub use crate::再生の選択肢の名前の生成errordef::再生の選択肢の名前の生成Error;
+pub use crate::再生の選択肢の項目def::再生の選択肢の項目;
 pub use crate::再生の選択肢の検索errordef::再生の選択肢の検索Error;
 pub use crate::刻み数ぶんの固定刻みを回す::try_刻み数ぶんの固定刻みを回す;
 pub use crate::動く個体の描画先def::動く個体の描画先;
 pub use crate::操作入力の配り::刻みごとの操作入力;
 pub use crate::時間def::{固定刻みの番号, 固定刻みの番号の持ち主, 固定刻みの進め方, 実時間の蓄積器, 描画補間の割合, 時間進行の構成値, 正の刻みの本数, 進める刻み数};
-pub use crate::選んだ再生の選択肢def::選んだ再生の選択肢;

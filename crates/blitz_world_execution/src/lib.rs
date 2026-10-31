@@ -22,12 +22,18 @@ mod 世界実行def;
 #[cfg(feature = "test準備")]
 #[path = "共有のtest準備.rs"]
 pub mod 共有のtest準備;
-#[path = "再生の選択肢の一覧def.rs"]
-mod 再生の選択肢の一覧def;
-#[path = "再生の選択肢の一覧の生成errordef.rs"]
-mod 再生の選択肢の一覧の生成errordef;
+#[path = "再生の選択肢listdef.rs"]
+mod 再生の選択肢listdef;
+#[path = "再生の選択肢listの生成errordef.rs"]
+mod 再生の選択肢listの生成errordef;
+#[path = "再生の選択肢の名前def.rs"]
+mod 再生の選択肢の名前def;
+#[path = "再生の選択肢の名前の生成errordef.rs"]
+mod 再生の選択肢の名前の生成errordef;
 #[path = "再生の選択肢の検索errordef.rs"]
 mod 再生の選択肢の検索errordef;
+#[path = "再生の選択肢の項目def.rs"]
+mod 再生の選択肢の項目def;
 #[path = "刻み数ぶんの固定刻みを回す.rs"]
 mod 刻み数ぶんの固定刻みを回す;
 #[cfg(test)]
@@ -42,5 +48,3 @@ mod 操作入力の配り;
 mod 操作入力の配りtest準備;
 #[path = "時間def.rs"]
 mod 時間def;
-#[path = "選んだ再生の選択肢def.rs"]
-mod 選んだ再生の選択肢def;

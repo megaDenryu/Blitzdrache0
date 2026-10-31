@@ -1,8 +1,9 @@
 //! 照合したファイルを、Library の読み込みが終わるまで書き換えも削除もできない形で保つ。
 
+use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
-use crate::動いているビルドの記載def::{check記載, 動いているビルドの記載, 置き場のファイル};
-use blitz_dev_build_record::{ビルドの記録のファイル, ファイルの記載, 内容の識別値, 記録するファイルの役割Kind};
+use crate::動いているビルドの記載def::動いているビルドの記載;
+use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録するファイルの役割Kind};
 use blitz_file::絶対ファイルパス;
 use std::fs::{File, OpenOptions};
 #[cfg(windows)]
@@ -10,7 +11,7 @@ use std::os::windows::fs::OpenOptionsExt;
 
 pub(crate) struct 照合済みのゲームDLL {
     パス: 絶対ファイルパス,
-    _手: File,
+    _開いたファイル: File,
 }
 
 impl 照合済みのゲームDLL {
@@ -18,28 +19,23 @@ impl 照合済みのゲームDLL {
         if !cfg!(windows) {
             return Err(ビルドの照合Error::未対応のOS);
         }
-        let 実行ファイル = std::env::current_exe().map_err(|理由| ビルドの照合Error::実行ファイルの場所 { 理由: 理由.to_string() })?;
-        let 実行ファイル = 絶対ファイルパス::try_from起動引数(実行ファイル).map_err(|理由| ビルドの照合Error::実行ファイルの場所 { 理由: 理由.to_string() })?;
+        let 実行ファイル = 絶対ファイルパス::try_実行ファイル().map_err(ビルドの照合Error::from実行ファイルのエラー)?;
         let 置き場 = 実行ファイル.親のディレクトリ();
-        let 記録 = ビルドの記録のファイル::from置き場(&置き場).try_readビルドの記録().map_err(|理由| ビルドの照合Error::記録 { 理由: 理由.to_string() })?;
+        let 記録 = ビルドの記録のファイル::from置き場(&置き場).try_readビルドの記録().map_err(ビルドの照合Error::from記録の読み込みのエラー)?;
         動いているビルドの記載::check記録(&記録, &実行ファイル)?;
-        let 役割 = 記録するファイルの役割Kind::ゲームのDLL;
-        let 名前 = 記録.記載(役割).ファイル名().clone();
-        let パス = 置き場のファイル(&置き場, 名前.clone());
-        let readの誤り = |理由: std::io::Error| ビルドの照合Error::ファイルのread {
-            役割,
-            ファイル: パス.to_string(),
-            理由: 理由.to_string(),
-        };
+        let ファイル = ビルドのファイル::from記録と役割(&記録, &実行ファイル, 記録するファイルの役割Kind::ゲームのDLL);
         let mut 開き方 = OpenOptions::new();
         開き方.read(true);
         // FILE_SHARE_READ だけを認め、別の手からの書き換えと削除による置換を拒む。
         #[cfg(windows)]
         開き方.share_mode(1);
-        let mut 手 = 開き方.open(パス.外部の道具へ渡すパス()).map_err(readの誤り)?;
-        let 識別値 = 内容の識別値::try_from読み手(&mut 手).map_err(readの誤り)?;
-        check記載(&記録, &ファイルの記載::new(役割, 名前, 識別値))?;
-        Ok(Self { パス, _手: 手 })
+        let mut 開いたファイル = 開き方.open(ファイル.パス().外部の道具へ渡すパス()).map_err(|エラー| ファイル.to_readのエラー(エラー))?;
+        let 識別値 = 内容の識別値::try_from読み手(&mut 開いたファイル).map_err(|エラー| ファイル.to_readのエラー(エラー))?;
+        ファイル.check記載(&記録, 識別値)?;
+        Ok(Self {
+            パス: ファイル.パス().clone(),
+            _開いたファイル: 開いたファイル,
+        })
     }
 
     pub(crate) fn パス(&self) -> &絶対ファイルパス {

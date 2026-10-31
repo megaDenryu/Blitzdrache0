@@ -51,6 +51,8 @@ mod エディターの動作の種類def;
 mod エディターの実行;
 #[path = "エディターの描画エラーdef.rs"]
 mod エディターの描画エラーdef;
+#[path = "エディターの起動.rs"]
+mod エディターの起動;
 #[path = "エディターの起動の仕方def.rs"]
 mod エディターの起動の仕方def;
 #[path = "エディターの起動エラーdef.rs"]
@@ -95,35 +97,6 @@ mod 配置情報と散布の表示;
 
 use std::process::ExitCode;
 
-use エディターのウィンドウdef::閉じた後の終わり方;
-use エディターの起動の仕方def::エディターの起動の仕方;
-use エディターの起動エラーdef::エディターの起動Error;
-
 fn main() -> ExitCode {
-    #[cfg(feature = "試遊")]
-    if let Some(終了コード) = 試遊の読み込みの確認::起動の引数から確認する() {
-        return 終了コード;
-    }
-    let ログ = ログの書き手とフックの登録::ログの書き手を作ってフックと受け手を登録する();
-    let 起動 = エディターの起動の仕方::try_from起動の引数(std::env::args().skip(1)).map_err(エディターの起動Error::from);
-    let 結果 = match 起動 {
-        Ok(仕方) => {
-            ログ.起動を始める(仕方.ログの起動の種類());
-            エディターの実行::try_エディターを開いて閉じられるまで待つ(仕方)
-        }
-        Err(理由) => Err(理由.into()),
-    };
-    match 結果 {
-        Ok(閉じた後の終わり方::閉じられた) => ExitCode::SUCCESS,
-        // 検証層の指摘の件数は、エディターを手放してレンダラーを破棄した後に読む。破棄のときに出る指摘も数えるためである。
-        Ok(閉じた後の終わり方::決まった回数を描き終えた(結果, カウンタ)) => {
-            let 件数 = カウンタ.指摘件数();
-            結果.報告の行(件数).iter().for_each(|行| println!("{行}"));
-            if 結果.合格したか(件数) { ExitCode::SUCCESS } else { ExitCode::FAILURE }
-        }
-        Err(理由) => {
-            log::error!("[blitz_editor] {理由}");
-            ExitCode::FAILURE
-        }
-    }
+    エディターの起動::エディターを起動して終了コードを返す()
 }

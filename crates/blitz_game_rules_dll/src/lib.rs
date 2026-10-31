@@ -5,7 +5,7 @@
 #![deny(unsafe_code)]
 
 use blitz_engine_shared as _;
-use blitz_engine_shared::blitz_world_execution::ホストが使う名前::ゲームのDLLの入口;
+use blitz_engine_shared::blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口, ゲームのDLLの入口の関数};
 
 #[path = "再生の入口def.rs"]
 mod 再生の入口def;
@@ -14,6 +14,8 @@ mod 再生の入口def;
 #[allow(unsafe_code)]
 // 安全性: この公開名は本クレートのこの関数だけが定義する。同じビルドの読み込み器が共有の関数型で呼び、入口と世界実行を捨てるまでDLLを保持する。
 #[unsafe(no_mangle)]
-pub fn blitz_game_rules_entry() -> Box<dyn ゲームのDLLの入口> {
+pub fn blitz_game_dll_entry() -> Box<dyn ゲームのDLLの入口> {
     Box::new(再生の入口def::再生の入口)
 }
+
+const _: ゲームのDLLの入口の関数 = blitz_game_dll_entry;

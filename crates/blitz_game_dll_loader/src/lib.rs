@@ -19,6 +19,10 @@ mod dllの操作;
 mod panicの後始末;
 #[path = "ゲームのdllの操作errordef.rs"]
 mod ゲームのdllの操作errordef;
+#[path = "ゲームのdllの操作kinddef.rs"]
+pub mod ゲームのdllの操作kinddef;
+#[path = "ビルドのファイルdef.rs"]
+mod ビルドのファイルdef;
 #[path = "ビルドの照合errordef.rs"]
 mod ビルドの照合errordef;
 #[path = "動いているビルドの記載def.rs"]

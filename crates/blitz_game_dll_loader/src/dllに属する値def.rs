@@ -2,6 +2,7 @@
 
 use crate::dllの持ち主def::DLLの持ち主;
 use crate::{dllの操作, panicの後始末, ゲームのDLLの操作Error};
+use std::mem;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 
@@ -11,7 +12,7 @@ pub(crate) struct DLLに属する値<T> {
 }
 
 impl<T> DLLに属する値<T> {
-    pub(crate) fn new(値: T, 持ち主: Arc<DLLの持ち主>) -> Self {
+    pub(crate) fn from値と持ち主(値: T, 持ち主: Arc<DLLの持ち主>) -> Self {
         Self { 値: Some(値), 持ち主 }
     }
 
@@ -57,7 +58,8 @@ impl<T> DLLに属する値<T> {
             Ok(()) => Ok(()),
             Err(中身) => {
                 self.持ち主.外さずに残す("ゲームの値の後始末が panic した");
-                let 本文 = panicの後始末::try_本文へ写して捨てる(中身, &self.持ち主)?;
+                let 本文 = panicの後始末::to所有する本文(中身.as_ref());
+                mem::forget(中身);
                 Err(ゲームのDLLの操作Error::後始末のpanic { 本文 })
             }
         }

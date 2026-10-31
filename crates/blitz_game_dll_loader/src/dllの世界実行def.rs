@@ -10,7 +10,7 @@ pub(crate) struct DLLの世界実行 {
 }
 
 impl DLLの世界実行 {
-    pub(crate) fn new(中身: DLLに属する値<Box<dyn 世界実行の入口>>) -> Self {
+    pub(crate) fn from中身(中身: DLLに属する値<Box<dyn 世界実行の入口>>) -> Self {
         Self { 中身 }
     }
 }
