@@ -8,8 +8,8 @@
 
 pub use blitz_appearance;
 pub use blitz_collision;
-// 設計解釈マーカーは再公開せず、DLL へリンクさせるためだけに取り込む(再公開すると設計オントロジーの検査が実装の行を認識できない)。
-use blitz_design as _;
+// blitz_design(設計解釈マーカー)はここで名指さない。conform の設計オントロジーの検査は、マーカーのクレートの再公開も別名での取り込みも認めない。
+// blitz_design は blitz_world_execution などが使うため、名指さなくても DLL へ入る。
 pub use blitz_display;
 pub use blitz_engine;
 pub use blitz_file;
