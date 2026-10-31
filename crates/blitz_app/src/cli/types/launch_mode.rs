@@ -5,7 +5,7 @@
 //! 起動モードを知らないため、型の固有のメソッドを書ける起動モードの側が変換を持つ。
 
 use crate::app::時間帯::段差走査の指定;
-use blitz_running_world::{ウォームアップフレーム数, 標本容量};
+use blitz_running_world::{ウォームアップフレーム数, 先に確保する標本の本数};
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 use blitz_world_execution::ホストが使う名前::{固定刻みの進め方, 実時間の蓄積器};
 
@@ -44,13 +44,11 @@ impl 起動モード {
         }
     }
 
-    /// 計測の標本の容量。描画機会の総数からウォームアップの描画機会を除いた本数であり、無期限実行は標本を貯めない。
-    pub(crate) fn 標本容量(self) -> 標本容量 {
+    /// 計測が標本の並びを先に確保する本数。描画機会の総数からウォームアップの描画機会を除いた本数であり、総数を持たない無期限実行は0本である。
+    pub(crate) fn 先に確保する標本の本数(self) -> 先に確保する標本の本数 {
         match self.描画機会の総数() {
-            Some(総数) => 標本容量::貯める {
-                本数: usize::try_from(総数.saturating_sub(ウォームアップフレーム数)).unwrap_or_else(|_| panic!("フレーム数がusizeに収まらない")),
-            },
-            None => 標本容量::貯めない,
+            Some(総数) => 先に確保する標本の本数::new(usize::try_from(総数.saturating_sub(ウォームアップフレーム数)).unwrap_or_else(|_| panic!("フレーム数がusizeに収まらない"))),
+            None => 先に確保する標本の本数::default(),
         }
     }
 }

@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use blitz_engine::{ストリーミングメモリ量, ストリーミング転送量, ストリーミング進行, 予算判定};
 
-use crate::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する, 標本容量};
+use crate::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する, 先に確保する標本の本数};
 
 #[path = "measurement/台帳登録数の観測def.rs"]
 mod 台帳登録数の観測def;
@@ -40,9 +40,9 @@ pub struct ストリーミング要約 {
 }
 
 impl ストリーミング計測 {
-    pub(super) fn new(標本容量: 標本容量) -> Self {
+    pub(super) fn new(先に確保する標本の本数: 先に確保する標本の本数) -> Self {
         Self {
-            処理時間一覧ms: Vec::with_capacity(標本容量.to確保する本数()),
+            処理時間一覧ms: Vec::with_capacity(先に確保する標本の本数.to本数()),
             観測フレーム数: 0,
             最大使用量: ストリーミングメモリ量::new(0, 0),
             台帳登録数: 台帳登録数の観測def::台帳登録数の観測::new(),

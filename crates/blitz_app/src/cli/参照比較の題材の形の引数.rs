@@ -17,7 +17,7 @@ pub(super) fn try_parse参照比較の題材の形(文字列: &str) -> Result<�
 }
 
 /// 報告の行へ書く文字列。`try_parse参照比較の題材の形`の逆である。
-pub(crate) fn 参照比較の題材の形の引数の文字列(形: 参照比較の題材の形) -> &'static str {
+pub(crate) fn to参照比較の題材の形の引数の文字列(形: 参照比較の題材の形) -> &'static str {
     match 形 {
         参照比較の題材の形::垂直に吊るして上端の行を固定 => "vertical-top-row",
         参照比較の題材の形::水平に敷いて上端の行を固定 => "horizontal-top-row",

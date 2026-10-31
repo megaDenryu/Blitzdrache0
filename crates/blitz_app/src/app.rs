@@ -1,5 +1,5 @@
 //! コンポジションルートが所有する `アプリ`(ApplicationHandler実装)。ウィンドウ生成・レンダラー生成・1フレーム実行の配線だけを行い、ロジックは書かない。
-//! `main.rs`が呼ぶメソッドは、生成する・take起動時エラー・検証カウンタ・print終了時の報告・ゲームのウインドウを破棄する、の5つだけである。
+//! `main.rs`が呼ぶメソッドは、生成する・take起動時エラー・検証カウンタ・print終了時の報告・動作中の組を破棄する、の5つだけである。
 #[path = "app/create.rs"]
 mod create;
 #[path = "app/draw_dispatch.rs"]
@@ -48,7 +48,7 @@ use blitz_render::クリアカラー;
 use アプリの段階def::アプリの段階;
 use 検収の観測def::検収の観測;
 use 検収の起動設定def::検収の起動設定;
-pub(crate) use 終了時の観測::終了時の観測一式;
+pub(crate) use 終了時の観測::終了時の観測の組;
 use 自己操作の配線def::自己操作の配線;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
 

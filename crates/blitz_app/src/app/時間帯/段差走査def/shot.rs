@@ -8,6 +8,7 @@
 
 use blitz_appearance::太陽天頂区間の上書き;
 use blitz_engine::sky::{太陽が境目を通過する向き, 太陽天頂区間};
+use blitz_running_world::撮影の条件;
 
 /// 境界のどちら側の区間で焼いた撮影か。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,13 +39,10 @@ pub(in crate::app) struct 撮影指定 {
 }
 
 impl 撮影指定 {
-    /// 撮影の一日内秒を、一日の始まりを紀元とする世界時刻にする。天空の時計へ書き込む時刻である。
-    pub(in crate::app) fn to世界時刻(&self) -> blitz_engine::time::世界時刻 {
-        blitz_engine::time::世界時刻::try_new(blitz_math::大域秒::new(self.一日内秒)).unwrap_or_else(|誤り| panic!("段差の走査が時計へ書き込む一日内秒から世界時刻を作れなかった: {誤り}"))
-    }
-
-    pub(in crate::app) fn 区間の上書き(&self) -> 太陽天頂区間の上書き {
-        太陽天頂区間の上書き::指定の区間 { 区間識別: self.区間.区間識別() }
+    /// 動いている世界へ当てる撮影の条件にする。撮影の一日内秒は、一日の始まりを紀元とする世界時刻として天空の時計へ書き込まれる。
+    pub(in crate::app) fn to撮影の条件(&self) -> 撮影の条件 {
+        let 時刻 = blitz_engine::time::世界時刻::try_new(blitz_math::大域秒::new(self.一日内秒)).unwrap_or_else(|誤り| panic!("段差の走査が時計へ書き込む一日内秒から世界時刻を作れなかった: {誤り}"));
+        撮影の条件::new(時刻, 太陽天頂区間の上書き::指定の区間 { 区間識別: self.区間.区間識別() })
     }
 
     /// 書き出しのベース名に足す語。境界の識別と通過する向きと側だけで一意になる。
