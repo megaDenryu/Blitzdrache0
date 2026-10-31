@@ -182,9 +182,9 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 部品の接合点はglTFの`extras`にJSONとして載っており、`gltf`が返すのは生のJSON文字列である。解くには解析器が要る。自作すると、UTF-8とエスケープと数値の解析を書き直すことになり、日本語のキーを使う設計と相性が悪い。**導出マクロは使わず、`Value`として受けて型ガードで絞る**（外部境界はunknownで受ける、のRust版）
 - 再構築判定: (a/c) 公開仕様の実装。書けるが超える余地は無い
 - 差し替えコスト: 低。使うのは`blitz_asset_compiler`の接合点の読みの1箇所だけである
-- 制約: `blitz_asset_compiler`だけが依存する
-
 - 制約: `blitz_asset_compiler`と、`xtask`(`cargo xtask playtest-build`が cargo の `--message-format json` の出力を `Value` で読むためだけに使い、導出マクロは使わない)だけが依存する
+
+### crossterm — 端末の生モード制御とキー入力読み取り（`cargo xtask menu`で採用）
 
 - 何か: 端末の生モード（raw mode）切り替え・カーソル移動・画面消去・キー入力イベント読み取りをクロスプラットフォームに抽象化する純Rustライブラリ。Windows Console API と Unix の termios/VT100を両方吸収する
 - メリット: 番号入力に加えて矢印キー・ページ送りでコマンドを選べる対話メニューは、端末の生モード制御なしには作れない。Windows/Unix双方のキー入力APIの差異を1つの`KeyEvent`型へ吸収する
