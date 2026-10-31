@@ -14,14 +14,17 @@ const 書式の確認の引数: &[&str] = &["fmt", "--all", "--check"];
 const コンパイルの確認の引数: &[&str] = &["check", "--workspace"];
 /// 型を生成するクレートの機能 `typescript`。入れないと `cfg_attr` の中の derive と型の本文を出す実行ファイルを静的解析とテストが見ない。
 const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript";
-const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--", "-D", "warnings"];
-const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--", "-D", "warnings", "-A", "dead_code"];
+/// エディターの機能 `試遊`(共有DLLと読み込み器への依存を開く)。静的解析の2段にだけ足して、機能の下のコードも見る。試験の段に足すと、試験のたびに共有DLLを組む。
+const 試遊の機能: &str = "blitz_editor/試遊";
+const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings"];
+const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings", "-A", "dead_code"];
 const テストの実行の引数: &[&str] = &["test", "--workspace", "--no-fail-fast", "--features", 型を生成する機能];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum 検証の段 {
     規約検査,
     足場テストの検査,
+    本番の漏れの検査,
     設計の検証,
     Graphiteの生成物の照合,
     生成した型の照合,
@@ -48,6 +51,7 @@ impl 検証の段 {
         match self {
             Self::規約検査 => 段の走らせ方::自分の実行ファイル("conform"),
             Self::足場テストの検査 => 段の走らせ方::自分の実行ファイル("scaffold-check"),
+            Self::本番の漏れの検査 => 段の走らせ方::自分の実行ファイル("release-leak-check"),
             Self::設計の検証 => 段の走らせ方::自分の実行ファイル("design-verify"),
             Self::Graphiteの生成物の照合 => 段の走らせ方::自分の実行ファイル("graphite-check"),
             Self::生成した型の照合 => 段の走らせ方::自分の実行ファイル("contract-check"),

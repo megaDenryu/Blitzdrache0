@@ -21,6 +21,7 @@ mod 生値のファイル;
 use std::process::Command;
 
 use crate::acceptance::アプリの起こし方;
+use crate::本番の漏れの検査::{rustcの指定の環境変数を外す, 本番のビルド};
 
 pub use error::計測用の構築Error;
 pub use provenance::構築の由来;
@@ -33,16 +34,20 @@ pub(crate) use 生値のファイル::計測の出力のパス;
 /// 構築が通らないまま条件列へ進むと、そこに在る前の構築物で測った値が、いま直したはずの版の値として残る。
 pub fn try_計測用に構築する(コマンド名: &'static str) -> Result<構築の由来, 計測用の構築Error> {
     println!("[xtask] {コマンド名}用リリースビルド");
-    let 状態 = Command::new("cargo")
-        .args(["build", "--release", "-p", "blitz_app"])
-        .status()
-        .map_err(|誤り| 計測用の構築Error::構築の道具cargoを起こせなかった { コマンド名, 誤り })?;
+    let ビルド = 本番のビルド::配布するゲーム;
+    ビルド.check依存の解決に禁じるクレートが無いこと().map_err(|理由| 計測用の構築Error::本番の漏れを検出した { コマンド名, 理由 })?;
+    let mut 命令 = Command::new("cargo");
+    命令.args(ビルド.リリースのビルドの引数());
+    rustcの指定の環境変数を外す(&mut 命令);
+    let 状態 = 命令.status().map_err(|誤り| 計測用の構築Error::構築の道具cargoを起こせなかった { コマンド名, 誤り })?;
     if !状態.success() {
         return Err(計測用の構築Error::構築が失敗して終わった {
             コマンド名, 終了状態: 状態.to_string()
         });
     }
-    let 由来 = 構築の由来::採る(&アプリの起こし方::リリース実行ファイルのパス());
+    let 実行ファイル = アプリの起こし方::リリース実行ファイルのパス();
+    ビルド.check組んだ実行ファイルの取り込み(&実行ファイル).map_err(|理由| 計測用の構築Error::本番の漏れを検出した { コマンド名, 理由 })?;
+    let 由来 = 構築の由来::採る(&実行ファイル);
     for 注記 in 由来.注記一覧() {
         println!("[xtask] {コマンド名}: {注記}");
     }
