@@ -6,7 +6,7 @@
 
 use blitz_engine::チャンク座標;
 use blitz_math::大域ワールド位置;
-use blitz_render::レンダラー;
+use blitz_render::出どころを名指したレンダラー;
 
 use super::try_束idを作る;
 use crate::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
@@ -16,7 +16,7 @@ use crate::動いている世界Error;
 impl ストリーミング配線 {
     /// 描画対象数へ複製の指定を渡さないのは、複製配置がベンチ専用の機能でありチャンクの実体を歪めるためである。
     /// 描画の基準原点は変換境界がこの座標から導出する。座標を渡すことで、シーンの全描画対象がこの束に属することも同じ境界で検証される。
-    pub(super) fn try_描画束を追加する(&mut self, レンダラー: &mut レンダラー, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置) -> Result<(), 動いている世界Error> {
+    pub(super) fn try_描画束を追加する(&mut self, レンダラー: 出どころを名指したレンダラー<'_>, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置) -> Result<(), 動いている世界Error> {
         let 束id = try_束idを作る(座標)?;
         let Some(シーン) = self.調停.try_take_gpu転送するシーンデータ(座標)? else {
             return Err(動いている世界Error::ストリーミング準備済みデータ不在(座標));
@@ -25,7 +25,7 @@ impl ストリーミング配線 {
             let 材料 = 台帳.toシーンを写す材料(大域ずらし量, Some(self.チャンク一辺));
             blitz_scene_conversion::try_to束の描画入力(&シーン, blitz_scene_conversion::描画対象の並べ方::そのまま読む(), 座標, 材料)?
         };
-        描画束の出し入れ::new(レンダラー, 台帳, self.描画束の出どころ).try_描画束を追加する(束id, 描画入力)?;
+        描画束の出し入れ::new(レンダラー, 台帳).try_描画束を追加する(束id, 描画入力)?;
         self.調停.try_gpu転送の完了を報告する(座標)?;
         Ok(())
     }

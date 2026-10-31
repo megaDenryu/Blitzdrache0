@@ -21,6 +21,8 @@ mod 描画対象に付けたスキンと布def;
 mod 描画束と材質の世代def;
 #[path = "描画束置き場def/描画束の出し入れ.rs"]
 mod 描画束の出し入れ;
+#[path = "描画束置き場def/描画束の追加の指定def.rs"]
+mod 描画束の追加の指定def;
 
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::シーンセットレイアウト;
@@ -34,7 +36,7 @@ pub(in crate::renderer) use シーン描画資源def::{シーン描画資源, �
 pub(in crate::renderer) use 作業領域の充填::視点の充填の材料;
 pub(in crate::renderer) use 描画対象に付けたスキンと布def::描画対象に付けたスキンと布;
 pub use 描画束と材質の世代def::描画束と材質の世代;
-pub(in crate::renderer) use 描画束の出し入れ::描画束の追加の指定;
+pub(in crate::renderer) use 描画束の追加の指定def::描画束の追加の指定;
 
 pub(in crate::renderer) struct 描画束置き場 {
     シーン描画資源: シーン描画資源,           // 束ごとのGPU資源・描画入力作業領域・解除予約された束の待機列

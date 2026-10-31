@@ -23,7 +23,7 @@ pub(super) fn find使用箇所(内容: &str) -> Vec<usize> {
     }
     トークンlist
         .windows(4)
-        .filter(|並び| 並び[0].0 == "thread" && 並び[1].0 == ":" && 並び[2].0 == ":" && matches!(並び[3].0.as_str(), "spawn" | "Builder"))
-        .map(|並び| 並び[0].1)
+        .filter(|連続した字句| 連続した字句[0].0 == "thread" && 連続した字句[1].0 == ":" && 連続した字句[2].0 == ":" && matches!(連続した字句[3].0.as_str(), "spawn" | "Builder"))
+        .map(|連続した字句| 連続した字句[0].1)
         .collect()
 }
