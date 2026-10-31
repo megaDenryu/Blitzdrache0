@@ -55,7 +55,7 @@
   - 確定した語: `ゲーム実行/ゲームの操作の選択肢と入力の変換/確定した語.md`
   - 確定した語: `ゲーム実行/実行モデル/確定した語.md`
   - 確定した語: `ゲーム実行/時間の規律/確定した語.md`
-  - 裁定待ちの語: `ゲーム実行/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_assembly・blitz_engine・blitz_esca・blitz_game・blitz_game_rules・blitz_running_world・blitz_world_execution・文書)
+  - 裁定待ちの語: `ゲーム実行/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_assembly・blitz_engine・blitz_esca・blitz_game・blitz_game_rules・blitz_game_rules_dll・blitz_running_world・blitz_world_execution・文書)
 - `ECS/`
   - 確定した語: `ECS/ゲーム世界の個体と個体構成要素/確定した語.md`
   - 裁定待ちの語: `ECS/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_ecs)
@@ -77,4 +77,4 @@
   - 確定した語: `開発基盤/裁定待ちの語の一覧の生成/確定した語.md`
   - 確定した語: `開発基盤/設計の検証/確定した語.md`
   - 確定した語: `開発基盤/開発思想/確定した語.md`
-  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_editor・blitz_engine・blitz_file・xtask・文書)
+  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_dev_build_record・blitz_editor・blitz_engine・blitz_file・blitz_game_dll_loader・xtask・文書)
