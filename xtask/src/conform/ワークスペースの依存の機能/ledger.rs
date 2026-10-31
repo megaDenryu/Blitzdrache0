@@ -19,7 +19,7 @@ impl 機能台帳の項 {
 }
 
 /// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogの7件である。
-pub(super) const 機能台帳: [機能台帳の項; 29] = [
+pub(super) const 機能台帳: [機能台帳の項; 30] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
@@ -50,4 +50,5 @@ pub(super) const 機能台帳: [機能台帳の項; 29] = [
     機能台帳の項::new("rfd", true, &[]),          // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
     機能台帳の項::new("qrcode", false, &[]),      // Web の画面のパネルの QR コードで新設。blitz_editor_viewのみが依存し、既定機能のimageとsvgを切る
     機能台帳の項::new("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
+    機能台帳の項::new("libloading", true, &[]),   // 試遊のDLLで新設。blitz_game_dll_loaderのみが直接依存し、ゲームのDLLを実行時に読み込む(ashの既定機能loadedも推移する依存として使う)
 ];

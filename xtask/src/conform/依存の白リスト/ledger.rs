@@ -84,7 +84,7 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 39] = [
+pub(super) const 白リスト: [(&str, &[&str]); 40] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -160,6 +160,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 39] = [
         ],
     ), // エンジンの共有DLL。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_dev_build_record", &["blitz_file"]), // 開発中のビルドの記録の形と内容の識別値の計算。xtask と読み込み器が依存する。ゲーム・エンジン・エディターを知らない(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節「ビルドの記録のクレート」)
+    ("blitz_game_dll_loader", &["blitz_world_execution", "blitz_dev_build_record", "blitz_file", "libloading", "thiserror"]), // ゲームのDLLの読み込み器。開発中のエディターだけが依存する(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_game_rules_dll", &["blitz_engine_shared", "blitz_game_rules"]), // ゲームの規則の実装をDLLとして組む。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     (
         "blitz_running_world",
@@ -245,6 +246,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 39] = [
             "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作る
             "blitz_engine",
             "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+            "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_log",           // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
             "log",
             "blitz_math",
@@ -260,7 +262,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 39] = [
             "winit",
         ],
     ),
-    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_file", "blitz_log", "blitz_math", "crossterm", "ctrlc", "win32job"]), // UTCの書式を含め検収がコピーを持たないための例外
+    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_dev_build_record", "blitz_file", "blitz_log", "blitz_math", "crossterm", "ctrlc", "win32job"]), // UTCの書式を含め検収がコピーを持たないための例外
     (
         "editor_server",
         &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_file", "blitz_engine"],
