@@ -1,5 +1,6 @@
 [package]
 name = "blitz_engine_shared"
+build = "../blitz_editor/build.rs"
 edition.workspace = true
 version.workspace = true
 
