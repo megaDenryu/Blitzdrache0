@@ -12,9 +12,9 @@
 
 `blitz_app` は、読み込んだ地表層テクスチャ集を `地表の層ごとのタイル素材::try_from読み口` へ渡し、大域平行移動・チャンク一辺・タイルから `シーンを描画入力へ写す材料::new` で変換の材料を作る。根拠: `crates/blitz_app/src/app/window_setup.rs:45`、`crates/blitz_app/src/app/window_setup.rs:46`、`crates/blitz_app/src/app/window_setup.rs:47`。
 
-`blitz_app` は、起動時のシーンとチャンクのシーンを `try_to束の描画入力` へ渡し、チャンクでは `描画対象の並べ方::そのまま読む()` を使う。根拠: `crates/blitz_app/src/app/シーンの読み込み.rs:63`、`crates/blitz_app/src/app/streaming/bundle_sync/bundle_add.rs:26`。
+動いている世界(`blitz_running_world`)は、起動時のシーンとチャンクのシーンを `try_to束の描画入力` へ渡し、チャンクでは `描画対象の並べ方::そのまま読む()` を使う。根拠: `crates/blitz_running_world/src/シーンの読み込み.rs`、`crates/blitz_running_world/src/streaming/bundle_sync/bundle_add.rs`。
 
-`blitz_app` は、`束の描画入力::描画シーン` で借りた素材をレンダラーへ渡した後、`描画シーンを手放して登録内容を返す` で受け取った登録を同じ束の番号で台帳へ入れる。根拠: `crates/blitz_app/src/app/draw_bundle_ledger/描画束の出し入れdef.rs:24`、`crates/blitz_app/src/app/draw_bundle_ledger/描画束の出し入れdef.rs:25`。
+動いている世界は、`束の描画入力::描画シーン` で借りた素材をレンダラーへ渡した後、`描画シーンを手放して登録内容を返す` で受け取った登録を同じ束の番号で台帳へ入れる。根拠: `crates/blitz_running_world/src/draw_bundle_ledger/描画束の出し入れdef.rs`。
 
 `blitz_chunk_editing_view` は、識別色のタイルで `写す材料を組む` を呼び、ゲームと同じ `try_to束の描画入力` に、そのまま読む並べ方と編集対象のチャンク座標を渡す。根拠: `crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:102`、`crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:103`、`crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:104`。
 
