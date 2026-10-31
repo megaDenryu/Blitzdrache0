@@ -6,5 +6,5 @@ use super::文言の契約;
 
 pub(super) const 文言一覧: [文言の契約; 1] = [文言の契約 {
     文言: "[hot-reload] 契約別のシェーダー束でシーンのパイプラインを差し替えた",
-    現れるファイル一覧: &["crates/blitz_app/src/app/資源の配線def/ホットリロードの確認.rs", "xtask/src/シェーダーの再読み込みの描画/judgment.rs"],
+    現れるファイル一覧: &["crates/blitz_app/src/app/ホットリロードの確認.rs", "xtask/src/シェーダーの再読み込みの描画/judgment.rs"],
 }];
