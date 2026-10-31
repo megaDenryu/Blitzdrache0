@@ -1,7 +1,7 @@
 //! Cargoの出力: `cargo build --message-format json-render-diagnostics` が標準出力へ出す、1行に1つのJSONの知らせの列。
 //!
 //! 知らせは `serde_json` の `Value` で受け、導出マクロは使わない(参照: README「利用ライブラリ」serde_json の採用審査)。
-//! 開発中のビルドと本番のビルド(`本番の漏れの検査`)の2つが、組んだ成果物を cargo の知らせから選ぶのに使う。
+//! 開発中のビルドと本番のビルド(`本番のビルド`)の2つが、組んだ成果物を cargo の知らせから選ぶのに使う。
 //! 欲しいのは成果物の知らせ(`compiler-artifact`)だけであり、ほかの知らせ(ビルドスクリプトの出力・ビルドの完了)は読み飛ばす。
 
 use serde_json::Value;

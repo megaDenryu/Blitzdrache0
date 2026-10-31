@@ -6,7 +6,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::取り込みの確認errordef::取り込みの確認Error;
 use crate::peの表の読み取り::{DLLの名前, PEの取り込みの表, PEの表, 公開表の要約};
-use crate::本番の漏れの検査::禁じるdlldef::{共有DLLのファイル名, 標準ライブラリのDLLのファイル名の前置き};
+use crate::開発中のビルドのDLLのファイル名::{共有DLLのファイル名, 標準ライブラリのDLLのファイル名の前置き};
 
 pub(super) struct 表を読んだ成果物<'参照> {
     ファイル: &'参照 絶対ファイルパス,

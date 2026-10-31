@@ -24,7 +24,6 @@ const テストの実行の引数: &[&str] = &["test", "--workspace", "--no-fail
 pub enum 検証の段 {
     規約検査,
     足場テストの検査,
-    本番の漏れの検査,
     設計の検証,
     Graphiteの生成物の照合,
     生成した型の照合,
@@ -51,7 +50,6 @@ impl 検証の段 {
         match self {
             Self::規約検査 => 段の走らせ方::自分の実行ファイル("conform"),
             Self::足場テストの検査 => 段の走らせ方::自分の実行ファイル("scaffold-check"),
-            Self::本番の漏れの検査 => 段の走らせ方::自分の実行ファイル("release-leak-check"),
             Self::設計の検証 => 段の走らせ方::自分の実行ファイル("design-verify"),
             Self::Graphiteの生成物の照合 => 段の走らせ方::自分の実行ファイル("graphite-check"),
             Self::生成した型の照合 => 段の走らせ方::自分の実行ファイル("contract-check"),

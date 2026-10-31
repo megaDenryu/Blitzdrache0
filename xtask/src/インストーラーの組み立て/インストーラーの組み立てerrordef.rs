@@ -9,7 +9,7 @@ use blitz_file::{名前の生成Error, 絶対ディレクトリパス, 絶対フ
 
 use super::パッケージ名def::パッケージ名;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルドError;
-use crate::本番の漏れの検査::本番のビルドの構築Error;
+use crate::本番のビルド::本番のビルドの構築Error;
 
 #[derive(Debug)]
 pub(crate) enum インストーラーの組み立てError {

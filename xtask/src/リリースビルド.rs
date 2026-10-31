@@ -18,7 +18,7 @@ mod tsvの前置きdef;
 #[path = "リリースビルド/生値のファイル.rs"]
 mod 生値のファイル;
 
-use crate::本番の漏れの検査::本番のビルド;
+use crate::本番のビルド::本番のビルド;
 
 pub use error::計測用の構築Error;
 pub use provenance::構築の由来;
