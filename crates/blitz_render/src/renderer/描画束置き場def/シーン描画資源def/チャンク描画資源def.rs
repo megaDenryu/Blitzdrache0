@@ -13,7 +13,7 @@ mod 対象のディスクリプタ選択def;
 mod 重みの画像を書き換える資源def;
 
 use super::描画対象資源def::描画対象資源;
-use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
+use crate::draw_bundle_id::{描画束ID, 描画束の中の対象, 描画束の区画ID};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
@@ -28,6 +28,7 @@ pub(in crate::renderer) struct チャンク描画資源 {
     id: 描画束ID, // 呼び出し元が与えた識別子。解除するときはこの値で対象を特定する
     版: u64,      // 束を作るたびに進む番号。同じIDの差し替えを視点ごとの可視ID列が見分ける
     影の出し方: crate::描画束の影の出し方,
+    区画: 描画束の区画ID, // この束を足した区画
     描画対象資源一覧: Vec<描画対象資源>,
     単一個体用可視id列: 可視ID列バッファ,                            // 値0だけの可視ID列。内容は生成後に変えない
     重みの画像を書き換える資源一覧: Vec<重みの画像を書き換える資源>, // 重みの画像を書き換えると宣言した描画対象ごとに1つ
@@ -36,6 +37,10 @@ pub(in crate::renderer) struct チャンク描画資源 {
 impl チャンク描画資源 {
     pub(super) fn id(&self) -> 描画束ID {
         self.id
+    }
+
+    pub(super) fn 区画(&self) -> 描画束の区画ID {
+        self.区画
     }
 
     pub(super) fn 版(&self) -> u64 {

@@ -16,13 +16,15 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::描画対象素材def::描画対象素材;
 
 impl シーン描画資源 {
+    /// 新しい束は材料が名指す区画の束になる。その区画が名指したIDの束を持っていなければ登録の無い描画束として拒む。
     pub(in crate::renderer) fn try_set束(&mut self, 確保係: &GPU資源の確保係<'_>, 材料: 束追加材料<'_>, id: 描画束ID, 描画対象一覧: &[描画対象素材]) -> Result<(), レンダラーError> {
-        if !self.チャンク一覧.iter().any(|束| 束.id() == id) {
+        let 区画 = 材料.区画;
+        if !self.区画が束を持つか(区画, id) {
             return Err(シーンの差し替えError::登録の無い描画束(id).into());
         }
         let 新しい束 = チャンク描画資源::try_new(確保係, 材料, id, self.次の束の版, 描画対象一覧)?;
         self.次の束の版 += 1;
-        self.束を解除予約する(id, スキンと布の資源::default());
+        self.束を解除予約する(区画, id, スキンと布の資源::default());
         self.チャンク一覧.push(新しい束);
         self.世代 = self.世代.次の世代();
         Ok(())

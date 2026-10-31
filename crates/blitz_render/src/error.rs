@@ -23,6 +23,8 @@ mod フレーム入力不一致error;
 mod レンダラーerror;
 #[path = "error/描き方の変更error.rs"]
 mod 描き方の変更error;
+#[path = "error/描画束の追加error.rs"]
+mod 描画束の追加error;
 #[path = "error/材質資源表error.rs"]
 mod 材質資源表error;
 #[path = "error/照明問い合わせの梱包error.rs"]
@@ -50,6 +52,7 @@ pub use パイプライン台帳error::パイプライン台帳Error;
 pub use フレーム入力不一致error::フレーム入力不一致Error;
 pub use レンダラーerror::レンダラーError;
 pub use 描き方の変更error::描き方の変更Error;
+pub use 描画束の追加error::描画束の追加Error;
 pub use 材質資源表error::材質資源表Error;
 pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
 pub use 生成要求不一致error::生成要求不一致Error;
