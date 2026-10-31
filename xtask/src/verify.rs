@@ -19,6 +19,8 @@ mod 検証の指定def;
 mod 検証の段def;
 #[path = "verify/検証列errordef.rs"]
 mod 検証列errordef;
+#[path = "verify/検証列の経過def.rs"]
+mod 検証列の経過def;
 
 use std::process::ExitCode;
 
@@ -28,8 +30,8 @@ pub(crate) use ビルドのキャッシュの整理::{ビルドの中間デー�
 use sequence::検証列の実行係;
 use 検証のログのファイル名def::検証のログのファイル名;
 use 検証のログ置き場def::検証のログ置き場;
-pub(crate) use 検証の指定def::マージの前を指定する引数;
 use 検証の指定def::検証の指定;
+pub(crate) use 検証の指定def::{マージの前を指定する引数, 最初の失敗で止める指定の引数};
 use 検証列errordef::検証列Error;
 
 pub fn 検証列を実行する(引数一覧: &[String]) -> ExitCode {

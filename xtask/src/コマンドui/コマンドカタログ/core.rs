@@ -5,7 +5,7 @@
 use super::argument::省略したときの扱い::受け付けずに聞き直す;
 use super::argument::{引数定義, 選択肢};
 use super::entry::コマンド項目;
-use crate::verify::{マージの前を指定する引数, 消さずに一覧だけ出す旗};
+use crate::verify::{マージの前を指定する引数, 最初の失敗で止める指定の引数, 消さずに一覧だけ出す旗};
 use crate::描画の出力の照合::{基準の表を書き出す動作, 照合の動作};
 
 const 描画の出力の照合の動作の選択肢一覧: &[選択肢] = &[
@@ -21,11 +21,14 @@ const 描画の出力の照合の引数定義: &[引数定義] = &[
 pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::from引数定義(
         "検証の標準列",
-        "  verify [--before-merge]  検証の標準列 (conform -> design-verify -> graphite-check -> contract-check -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後の検証で付ける。clippy は試遊の機能 (blitz_editor/試遊) も付けて、機能の下のコードも見る",
-        &[引数定義::有無だけの旗を定義する(
-            マージの前を指定する引数,
-            "マージの前の最後の検証として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える",
-        )],
+        "  verify [--before-merge] [--fail-fast]  検証の標準列 (conform -> design-verify -> graphite-check -> contract-check -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後の検証で付ける。clippy は試遊の機能 (blitz_editor/試遊) も付けて、機能の下のコードも見る。既定は落ちた段があっても全部の段を走らせ、最後に落ちた段を一覧で出す。--fail-fast を付けると最初に落ちた段で止める",
+        &[
+            引数定義::有無だけの旗を定義する(マージの前を指定する引数, "マージの前の最後の検証として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える"),
+            引数定義::有無だけの旗を定義する(
+                最初の失敗で止める指定の引数,
+                "最初に落ちた段で止める。落ちた段があっても全部を見たいふつうの検証では付けない。前の段が落ちたら後ろの段の結果が直しの後に変わる見込みが高いときと、通ったかだけを早く知りたいときに付ける",
+            ),
+        ],
     ),
     コマンド項目::new(
         "規約適合の機械検査",
