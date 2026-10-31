@@ -3,7 +3,9 @@ name = "xtask"
 edition.workspace = true
 version.workspace = true
 
-# 開発ツールの唯一の入口。ワークスペース内の依存はblitz_asset_compiler・blitz_math・blitz_design_verification・blitz_file・blitz_logの5つである。
+# 開発ツールの唯一の入口。ワークスペース内の依存はblitz_asset_compiler・blitz_math・blitz_design_verification・blitz_dev_build_record・blitz_file・blitz_logの6つである。
+# blitz_dev_build_recordは`cargo xtask playtest-build`が書くビルドの記録の形と、ファイルの内容を識別する値の計算の正本であり、
+# エディターの読み込み器と同じ計算を使わないと、書いた記録と読む側の照らし合わせが食い違う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。
 # blitz_design_verificationは設計の命題と検証の共通語彙の正本がそこにあり、写しを持つと、構造の検証(xtaskが抽出した
 # グラフの上で走る)と振る舞いの検証(ドメイン側のテストが実物の状態遷移関数を呼んで走る)が別の`命題`の型を語ることになり、
 # 構造の原子と振る舞いの原子を1つの連言へ結べなくなるためである(参照: Issue #174 のオーナー裁定)。
@@ -19,6 +21,7 @@ version.workspace = true
 [dependencies]
 blitz_asset_compiler = { path = "../crates/blitz_asset_compiler" }
 blitz_design_verification = { path = "../crates/blitz_design_verification" }
+blitz_dev_build_record = { path = "../crates/blitz_dev_build_record" } # 開発中のビルドの記録の形と内容の識別値の計算を、読み込み器と同じ1か所から使うため。
 blitz_file = { path = "../crates/blitz_file" }
 blitz_log = { path = "../crates/blitz_log" } # UTCの書式と暦の変換を、エディターのログと検証で1か所に保つため。
 blitz_math = { path = "../crates/blitz_math" }
