@@ -41,7 +41,7 @@ impl ファイルの記載 {
 
     // ビルドの記録の役割の行1つ(役割の見出し・ファイル名・内容の識別値をタブで区切ったもの)から作る。行番号は誤りの診断に使う。ビルドの記録の読み取りだけが呼ぶ。
     pub(crate) fn try_parse行(行番号: usize, 行: &str) -> Result<Self, ビルドの記録のparseError> {
-        let 項目list: Vec<&str> = 行.split('	').collect();
+        let 項目list: Vec<&str> = 行.split('\t').collect();
         let [見出し, ファイル名の文字, 識別値の文字] = 項目list[..] else {
             return Err(ビルドの記録のparseError::項目の数が違う { 行番号, 項目の数: 項目list.len() });
         };
