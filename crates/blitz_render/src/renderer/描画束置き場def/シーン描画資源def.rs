@@ -36,7 +36,6 @@ mod 視点の描画命令の作業領域def;
 mod 重みの画像の書き換え;
 
 use super::描画束と材質の世代def::描画束と材質の世代;
-use crate::draw_bundle_id::描画束ID;
 
 use crate::vulkan::frame::点光源の影の描画発行;
 use crate::vulkan::gpuデバイス::GPUデバイス;
