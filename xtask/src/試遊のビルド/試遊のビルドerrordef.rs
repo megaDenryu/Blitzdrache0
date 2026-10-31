@@ -4,8 +4,8 @@
 
 use std::fmt;
 
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 use super::取り込みの確認errordef::取り込みの確認Error;
+use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 use super::置き場への配置errordef::置き場への配置Error;
 
 #[derive(Debug)]

@@ -12,11 +12,7 @@ pub struct DLLの名前(String);
 impl DLLの名前 {
     /// 文字列から作る。ASCIIでない文字があれば、その文字列を持つエラーを返す。
     pub(super) fn try_fromasciiの文字列(名前: String) -> Result<Self, DLLの名前の生成Error> {
-        if 名前.is_ascii() {
-            Ok(Self(名前))
-        } else {
-            Err(DLLの名前の生成Error::ASCIIでない { 文字: 名前 })
-        }
+        if 名前.is_ascii() { Ok(Self(名前)) } else { Err(DLLの名前の生成Error::ASCIIでない { 文字: 名前 }) }
     }
 
     /// 大文字と小文字を区別せず、名前が全体で等しいか。

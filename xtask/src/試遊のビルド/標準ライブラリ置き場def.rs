@@ -31,10 +31,6 @@ impl 標準ライブラリ置き場 {
     pub(super) fn try_find名前のdll(&self, 名前: &DLLの名前) -> Result<絶対ファイルパス, 置き場への配置Error> {
         let ファイルの名前 = ファイル名::try_new(名前.to_string()).map_err(|理由| 置き場への配置Error::DLLの名前をファイル名にできない { 名前: 名前.clone(), 理由 })?;
         let dll = self.0.相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(ファイルの名前));
-        if dll.在るか() {
-            Ok(dll)
-        } else {
-            Err(置き場への配置Error::標準ライブラリのDLLが無い { パス: dll })
-        }
+        if dll.在るか() { Ok(dll) } else { Err(置き場への配置Error::標準ライブラリのDLLが無い { パス: dll }) }
     }
 }

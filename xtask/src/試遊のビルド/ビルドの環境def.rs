@@ -20,7 +20,9 @@ impl ビルドの環境 {
     }
 
     fn from在るかの問い(在るか: impl Fn(&str) -> bool) -> Self {
-        Self { 残っている環境変数list: 食い違わせる環境変数.into_iter().filter(|名前| 在るか(名前)).collect() }
+        Self {
+            残っている環境変数list: 食い違わせる環境変数.into_iter().filter(|名前| 在るか(名前)).collect(),
+        }
     }
 
     /// 食い違わせる環境変数が残っていれば、その名前の並びで断る。
@@ -28,7 +30,9 @@ impl ビルドの環境 {
         if self.残っている環境変数list.is_empty() {
             Ok(())
         } else {
-            Err(試遊のビルドError::環境変数が残っている { 名前list: self.残っている環境変数list.clone() })
+            Err(試遊のビルドError::環境変数が残っている {
+                名前list: self.残っている環境変数list.clone()
+            })
         }
     }
 }

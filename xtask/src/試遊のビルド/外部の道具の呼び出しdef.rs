@@ -27,6 +27,9 @@ impl 外部の道具の呼び出し {
                 標準エラー: String::from_utf8_lossy(&出力.stderr).into_owned(),
             });
         }
-        String::from_utf8(出力.stdout).map_err(|_| 外部の道具の呼び出しError::出力を読めない { 道具, 事由: String::from("標準出力がUTF-8でない") })
+        String::from_utf8(出力.stdout).map_err(|_| 外部の道具の呼び出しError::出力を読めない {
+            道具,
+            事由: String::from("標準出力がUTF-8でない"),
+        })
     }
 }

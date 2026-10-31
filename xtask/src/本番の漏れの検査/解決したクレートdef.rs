@@ -7,10 +7,10 @@
 use std::collections::BTreeSet;
 use std::process::Command;
 
-use super::正規化したクレート名def::正規化したクレート名;
 use super::本番のビルドdef::本番のビルド;
 use super::本番のビルドの構築::rustcの指定の環境変数を外す;
 use super::本番の漏れの検査errordef::本番の漏れの検査Error;
+use super::正規化したクレート名def::正規化したクレート名;
 use super::禁じるクレートdef::禁じるクレート;
 use crate::リポジトリのパス::リポジトリのルート;
 

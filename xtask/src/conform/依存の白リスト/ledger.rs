@@ -245,9 +245,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
             "blitz_editor_view",
             "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作る
             "blitz_engine",
-            "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+            "blitz_engine_shared",   // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
-            "blitz_log",           // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
+            "blitz_log",             // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
             "log",
             "blitz_math",
             "blitz_render",
@@ -262,7 +262,20 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
             "winit",
         ],
     ),
-    ("xtask", &["blitz_asset_compiler", "blitz_design_verification", "blitz_dev_build_record", "blitz_file", "blitz_log", "blitz_math", "crossterm", "ctrlc", "win32job"]), // UTCの書式を含め検収がコピーを持たないための例外
+    (
+        "xtask",
+        &[
+            "blitz_asset_compiler",
+            "blitz_design_verification",
+            "blitz_dev_build_record",
+            "blitz_file",
+            "blitz_log",
+            "blitz_math",
+            "crossterm",
+            "ctrlc",
+            "win32job",
+        ],
+    ), // UTCの書式を含め検収がコピーを持たないための例外
     (
         "editor_server",
         &["serde", "serde_json", "thiserror", "axum", "tokio", "tower", "tower-http", "ts-rs", "blitz_asset_compiler", "blitz_file", "blitz_engine"],

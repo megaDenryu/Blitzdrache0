@@ -22,7 +22,10 @@ impl Cargoの出力 {
     pub(super) fn try_to成果物list(&self) -> Result<Vec<コンパイラの成果物>, 外部の道具の呼び出しError> {
         let mut 成果物list = Vec::new();
         for 行 in self.0.lines().filter(|行| !行.trim().is_empty()) {
-            let 知らせ: Value = serde_json::from_str(行).map_err(|エラー| 外部の道具の呼び出しError::出力を読めない { 道具: Self::道具の名前, 事由: format!("{エラー}: {行}") })?;
+            let 知らせ: Value = serde_json::from_str(行).map_err(|エラー| 外部の道具の呼び出しError::出力を読めない {
+                道具: Self::道具の名前,
+                事由: format!("{エラー}: {行}"),
+            })?;
             成果物list.extend(コンパイラの成果物::try_from知らせ(&知らせ)?);
         }
         Ok(成果物list)

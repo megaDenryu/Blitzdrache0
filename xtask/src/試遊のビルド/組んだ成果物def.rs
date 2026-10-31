@@ -36,7 +36,10 @@ impl 組んだ成果物 {
                 デバッグ情報list.push(pdb);
             }
         }
-        let 欠けた = |何を: &str| 外部の道具の呼び出しError::出力を読めない { 道具: Cargoの出力::道具の名前, 事由: format!("{何を}を組んだ知らせ(compiler-artifact)が無い") };
+        let 欠けた = |何を: &str| 外部の道具の呼び出しError::出力を読めない {
+            道具: Cargoの出力::道具の名前,
+            事由: format!("{何を}を組んだ知らせ(compiler-artifact)が無い"),
+        };
         Ok(Self {
             エディターの実行ファイル: エディター.ok_or_else(|| 欠けた("エディターの実行ファイル"))?,
             エンジンの共有dll: 共有dll.ok_or_else(|| 欠けた("エンジンの共有DLL"))?,

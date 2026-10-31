@@ -8,10 +8,10 @@
 
 use blitz_file::絶対ファイルパス;
 
+use super::本番の漏れの検査errordef::本番の漏れの検査Error;
 use super::禁じるdlldef::禁じるDLL;
 use super::禁じるクレートdef::禁じるクレート;
 use super::解決したクレートdef::解決したクレートSet;
-use super::本番の漏れの検査errordef::本番の漏れの検査Error;
 use crate::conform::依存の白リスト::ゲームの実行ファイルのクレート名;
 use crate::peの表の読み取り::PEの表;
 use crate::インストーラーの組み立て::パッケージ名def::パッケージ名;

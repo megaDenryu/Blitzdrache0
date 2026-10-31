@@ -5,8 +5,8 @@
 //! 読めるのは64ビットの形(任意ヘッダの魔法の数が 0x020b)だけである。32ビットの形は合格にせず、対応しない形のエラーで返す。
 
 use super::peの表のparseerrordef::PEの表のparseError;
-use super::ファイル上の位置def::ファイル上の位置;
 use super::バイト列の読み手def::バイト列の読み手;
+use super::ファイル上の位置def::ファイル上の位置;
 use super::区画の表def::区画の表;
 use super::相対仮想アドレスdef::相対仮想アドレス;
 

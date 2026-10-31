@@ -38,8 +38,7 @@ impl 本番のビルド {
         let 終了状態 = 命令.status().map_err(|エラー| 本番のビルドの構築Error::cargoを起こせなかった { ビルド: self, エラー })?;
         if !終了状態.success() {
             return Err(本番のビルドの構築Error::cargoが失敗して終わった {
-                ビルド: self,
-                終了状態: 終了状態.to_string(),
+                ビルド: self, 終了状態: 終了状態.to_string()
             });
         }
         self.check組んだ実行ファイルに禁じるdllが無いこと(組んだ実行ファイル).map_err(本番のビルドの構築Error::本番の漏れを検出した)

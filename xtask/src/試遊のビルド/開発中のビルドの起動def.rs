@@ -9,8 +9,8 @@ use std::process::{Command, Stdio};
 
 use blitz_file::絶対ディレクトリパス;
 
-use super::ホストのターゲット名def::ホストのターゲット名;
 use super::cargoの出力def::Cargoの出力;
+use super::ホストのターゲット名def::ホストのターゲット名;
 use super::外部の道具の呼び出しdef::外部の道具の呼び出し;
 use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 use crate::インストーラーの組み立て::{エディターの実行ファイルのクレート, パッケージ名def::パッケージ名};
@@ -37,7 +37,8 @@ impl<'参照> 開発中のビルドの起動<'参照> {
     pub(super) fn try_組む(&self) -> Result<Cargoの出力, 外部の道具の呼び出しError> {
         let エディター = エディターの実行ファイルのクレート::クレート名();
         let mut 命令 = Command::new("cargo");
-        命令.current_dir(self.リポジトリ.外部の道具へ渡すパス())
+        命令
+            .current_dir(self.リポジトリ.外部の道具へ渡すパス())
             .args(["build", "--target"])
             .arg(self.ホスト)
             .arg("-p")
@@ -49,7 +50,10 @@ impl<'参照> 開発中のビルドの起動<'参照> {
             .args(["--message-format", "json-render-diagnostics"])
             .env("RUSTFLAGS", 子へ渡すRUSTCの指定)
             .stderr(Stdio::inherit());
-        println!("> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {ゲームのDLLのクレート}", self.ホスト);
+        println!(
+            "> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {ゲームのDLLのクレート}",
+            self.ホスト
+        );
         外部の道具の呼び出し::new(Cargoの出力::道具の名前, 命令).try_read標準出力().map(Cargoの出力::from標準出力)
     }
 }
