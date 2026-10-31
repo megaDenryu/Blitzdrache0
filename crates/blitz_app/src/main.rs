@@ -68,9 +68,14 @@ fn try_ゲームを実行する(起動設定: cli::起動設定) -> Result<ExitC
     イベントループ.set_control_flow(ControlFlow::Poll);
 
     let mut アプリ = アプリ::try_new(起動設定, クリアカラー)?;
-    イベントループ.run_app(&mut アプリ)?;
-
-    if let Some(エラー) = アプリ.take起動時エラー() {
+    let 実行の結果 = イベントループ.run_app(&mut アプリ);
+    let 起動時エラー = アプリ.take起動時エラー();
+    // エラーで返るときも、動作中の組を破棄して描画束の出どころを閉じる。閉じずに捨てると、出どころの閉じ忘れの1行が本当のエラーより先に出る。
+    if 実行の結果.is_err() || 起動時エラー.is_some() {
+        アプリ.動作中の組を破棄する();
+    }
+    実行の結果?;
+    if let Some(エラー) = 起動時エラー {
         return Err(エラー);
     }
 

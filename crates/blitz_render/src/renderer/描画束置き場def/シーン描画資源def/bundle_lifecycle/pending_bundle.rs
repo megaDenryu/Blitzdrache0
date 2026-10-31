@@ -6,7 +6,7 @@
 //! 束と同じ回数を待てば使い終えていることが同じ根拠で言えるためである。
 
 use super::super::チャンク描画資源def::チャンク描画資源;
-use crate::draw_bundle_id::描画束ID;
+use super::super::描画束の出どころmapdef::描画束の出どころMap;
 use crate::renderer::描画束置き場def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;
@@ -27,12 +27,12 @@ impl 破棄待ち束 {
         }
     }
 
-    // 待ちを終えた束と、その束へ付けていたスキンと布をGPUから解放し、会計へ載せる束IDを返す。
+    // 待ちを終えた束と、その束へ付けていたスキンと布をGPUから解放し、会計へ載せる束IDを、束を足した出どころの列へ積む。出どころを閉じていれば知らせは捨てられる。
     // 前提: 呼び出し元がGPU側の使用完了を保証している。
-    pub(super) fn 破棄してその束の識別子を返す(self, device: &GPUデバイス) -> 描画束ID {
+    pub(super) fn 破棄して出どころmapへ積む(self, device: &GPUデバイス, 出どころmap: &mut 描画束の出どころMap) {
         self.付けていたスキンと布.破棄する(device);
         self.束.破棄する(device);
-        self.束.id()
+        出どころmap.実破棄した描画束を積む(self.束.出どころ(), self.束.id());
     }
 
     // 解除した束へ付けていた布を、破棄するまで預かっているか。

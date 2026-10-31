@@ -19,15 +19,18 @@ use std::fmt;
 pub struct 描画機会の番号(u64);
 
 impl 描画機会の番号 {
+    /// 起動時の最初の描画機会の番号(0)。
     pub fn 起動時の最初() -> Self {
         Self(0)
     }
 
+    /// 次の描画機会の番号を返す。
     #[must_use]
     pub fn 次へ進める(self) -> Self {
         Self(self.0 + 1)
     }
 
+    /// 起動から数えて最初の描画機会か。
     pub fn 最初の描画機会か(self) -> bool {
         self.0 == 0
     }

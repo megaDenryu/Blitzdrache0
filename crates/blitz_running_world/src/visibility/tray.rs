@@ -8,7 +8,9 @@
 //! 注意: 描画入力が借用するため、預けるときも戻すときもこの型ごと動かす。預けている間の中身は空であり計数も0である。
 
 use blitz_engine::{キャスター距離分布, 可視個体と段の選別係, 可視判定計数};
-use blitz_render::{cascade::影の解像度密度, 可視個体選択, 段別描画範囲};
+use blitz_render::{cascade::影の解像度密度, 可視個体選択, 可視個体選択一覧, 段別描画範囲};
+
+use crate::動いている世界Error;
 
 #[derive(Default)]
 pub struct 可視選択受け皿 {
@@ -80,5 +82,10 @@ impl 可視選択受け皿 {
 
     pub(crate) fn 選択一覧(&self) -> &[可視個体選択] {
         &self.選択一覧
+    }
+
+    /// 選んだ可視個体を、視点へ渡せる値にする。ゲームの視点と追加の視点が同じ式で作る。
+    pub(crate) fn try_可視個体選択一覧を作る(&self) -> Result<可視個体選択一覧<'_>, 動いている世界Error> {
+        Ok(可視個体選択一覧::try_new(self.選択一覧(), self.id列(), self.段範囲列())?)
     }
 }

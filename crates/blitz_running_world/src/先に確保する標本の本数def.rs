@@ -8,10 +8,12 @@ pub struct 先に確保する標本の本数 {
 }
 
 impl 先に確保する標本の本数 {
+    /// 本数を指定して作る。
     pub fn new(本数: usize) -> Self {
         Self { 本数 }
     }
 
+    /// 並びを確保する境界へ渡す整数へ戻す。
     pub fn to本数(self) -> usize {
         self.本数
     }

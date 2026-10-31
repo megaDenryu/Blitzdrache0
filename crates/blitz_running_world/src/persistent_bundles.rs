@@ -13,7 +13,7 @@
 #[path = "persistent_bundles/placement.rs"]
 mod placement;
 
-use blitz_render::{レンダラー, 描画束ID, 描画束の影の出し方};
+use blitz_render::{出どころを名指したレンダラー, 描画束ID, 描画束の影の出し方};
 
 use super::draw_bundle_ledger::束ごとの台帳の対;
 use crate::動いている世界Error;
@@ -46,7 +46,7 @@ impl 永続束の状態 {
     /// 行うのは、2つが別々に起きると旗とシーンが食い違うためである。
     pub(super) fn try_起動時に登録する(
         &mut self,
-        レンダラー: &mut レンダラー,
+        レンダラー: &mut 出どころを名指したレンダラー<'_>,
         束ごとの台帳: &mut 束ごとの台帳の対,
         登録内容: 可視材料とプリミティブ描画項目の登録,
         遠景: Option<(blitz_engine::シーンデータ, 束の描画入力)>,

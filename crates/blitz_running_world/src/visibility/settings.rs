@@ -27,11 +27,16 @@ pub(super) fn 段の閾値設定を作る() -> 個体詳細段選択設定 {
 /// - `キャスター距離分布を数える`: `--report-caster-distance`でtrue。選別と同じ判定でキャスター候補のカメラ距離分布を数える走査を1本足すだけであり、どの個体を描くかは1つも変えない。
 #[derive(Clone, Copy)]
 pub struct 選別のつまみ {
-    pub 可視判定有効: bool,               // --no-instance-cullでfalse。falseは視錐台で絞らず全個体を可視とする
-    pub 段選択有効: bool,                 // --no-instance-lodでfalse。falseは全個体を最詳細段で描く
-    pub 影キャスター有効: bool,           // --no-instance-shadowでfalse。falseはどの距離区分も個体を1体も影の候補にしない
-    pub キャスター距離分布を数える: bool, // --report-caster-distanceでtrue
-    pub 影の視距離: Option<影の視距離>,   // --shadow-caster-rangeで与える。Noneが本番であり切断を1回も評価しない
+    /// `--no-instance-cull`でfalse。falseは視錐台で絞らず全個体を可視とする。
+    pub 可視判定有効: bool,
+    /// `--no-instance-lod`でfalse。falseは全個体を最詳細段で描く。
+    pub 段選択有効: bool,
+    /// `--no-instance-shadow`でfalse。falseはどの距離区分も個体を1体も影の候補にしない。
+    pub 影キャスター有効: bool,
+    /// `--report-caster-distance`でtrue。
+    pub キャスター距離分布を数える: bool,
+    /// `--shadow-caster-range`で与える。無しが本番であり、切断を1回も評価しない。
+    pub 影の視距離: Option<影の視距離>,
 }
 
 /// そのフレームの段選択の方式。段の選択を止めた実行では全個体を最詳細段で描く。

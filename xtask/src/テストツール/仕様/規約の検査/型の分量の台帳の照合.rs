@@ -29,9 +29,9 @@ pub(super) fn 構造体の計測(型名: &str, 実装ファイル数: usize, フ
 fn 同じ名前でも定義ファイルが違えば別の行として台帳を引く() {
     let 台帳 = 台帳::全区画から組む();
     let 起動設定 = |定義ファイル: &str, 実装ファイル数: usize, フィールド数: usize, メソッド総数: usize| 計測(定義ファイル, "起動設定", 実装ファイル数, 宣言の分量::構造体のフィールド数(フィールド数), メソッド総数);
-    assert!(計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 4, 40, 5)).is_empty());
+    assert!(計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 4, 40, 6)).is_empty());
     assert!(計測1件を照合する(&台帳, &起動設定("xtask/src/smoke/起動設定def.rs", 2, 10, 8)).is_empty());
-    let 違反一覧 = 計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 4, 41, 5));
+    let 違反一覧 = 計測1件を照合する(&台帳, &起動設定("crates/blitz_app/src/cli/types.rs", 4, 41, 6));
     assert_eq!(違反一覧.len(), 1);
     assert_eq!(違反一覧[0].パス, PathBuf::from("crates/blitz_app/src/cli/types.rs"));
     assert!(違反一覧[0].説明.contains("フィールド数が40から41へ増えた"));
