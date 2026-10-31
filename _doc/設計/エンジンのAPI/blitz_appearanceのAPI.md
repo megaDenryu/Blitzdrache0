@@ -10,9 +10,9 @@
 
 ## 1. 主な使い手が頼る流れ
 
-ゲームの実行ファイル(`blitz_app`)は、世界の種別から名前の付いた既定値を選び、起動引数の上書きを当てて `見え方の方式の組` を作る。根拠: `crates/blitz_app/src/app/時間帯/見え方の方式の組の決定.rs:19`、`crates/blitz_app/src/app/時間帯/見え方の方式の組の決定/世界の種別ごとの見え方.rs:10`。
+ゲームの実行ファイル(`blitz_app`)は、世界の種別から名前の付いた既定値を選んでシーンの既定を作り、起動引数を見え方の上書きへ写す。ホストの部品のクレート(`blitz_game_host`)の組む口が、上書きを既定へ当てて `見え方の方式の組` を作る。根拠: `crates/blitz_app/src/app/シーンの既定の組み立て.rs`、`crates/blitz_app/src/app/時間帯/見え方の方式の組の決定.rs`、`crates/blitz_game_host/src/再生の構成値の組み立て/再生の構成値を組む.rs`。
 
-ゲームの天空配線(`blitz_running_world`)は、`天空の生成条件::new` と `天空の見え方::try_new` で天空の見え方を作って所有し、`見え方の方式の組::レンダラーの生成条件を作る` で起動時のレンダラーの生成条件を作る。根拠: `crates/blitz_app/src/app/時間帯/起動設定からの組み立て.rs`、`crates/blitz_running_world/src/天空配線def.rs`。
+ゲームの天空配線(`blitz_running_world`)は、`天空の生成条件::new` と `天空の見え方::try_new` で天空の見え方を作って所有し、`見え方の方式の組::レンダラーの生成条件を作る` で起動時のレンダラーの生成条件を作る。根拠: `crates/blitz_game_host/src/再生の構成値の組み立て/再生の構成値を組む.rs`、`crates/blitz_running_world/src/天空配線def.rs`。
 
 ゲームは毎描画、`天空の見え方::update時計と露出` でセッションを始め、`時計と露出を進めた描画の手順::視点を受けて焼き上げ入力を組む` で進め、`視点を受けて焼き上げ入力を組んだ描画の手順::try_フレーム描画入力を組む` で描画入力を作り、`描画結果を受けて閉じる` で閉じる。根拠: `crates/blitz_running_world/src/天空配線def.rs`、`crates/blitz_app/src/app/frame/描画入力.rs`。閉じたときに返った `描き直して提示した描画の視点` は、ゲームの視点の配線が `視点の履歴::描き直して提示した描画の視点を記録する` へ渡す。根拠: `crates/blitz_running_world/src/視点の配線def.rs`。
 
