@@ -82,9 +82,9 @@ use super::共有の層の包含の検査::共有の層の宣言;
 pub(super) const 台帳のファイル: &str = file!();
 
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
-pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv"]);
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv"]);
 
-pub(super) const 白リスト: [(&str, &[&str]); 40] = [
+pub(super) const 白リスト: [(&str, &[&str]); 41] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -177,6 +177,21 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
         ],
     ), // 動いている世界。ウインドウ・イベントループ・画面へ重ねるUI・起動引数・具体のゲームを知らない
     (
+        "blitz_game_host",
+        &[
+            "blitz_appearance",
+            "blitz_engine",
+            "blitz_game",
+            "blitz_math",
+            "blitz_render",
+            "blitz_running_world",
+            "blitz_world_execution",
+            "egui",
+            "thiserror",
+            "winit",
+        ],
+    ), // ホストの部品。winit の出来事のゲームとカメラへの入力への確定・ゲーム画面の板の描画・シーンの既定からの再生の構成値の組み立て。ウインドウ・イベントループ・起動引数・具体のゲーム・エディターを知らない。ゲームの実行ファイルとエディターの両方が使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
+    (
         "blitz_app",
         &[
             "blitz_appearance",
@@ -185,6 +200,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
             "blitz_display",
             "blitz_engine",
             "blitz_game",
+            "blitz_game_host", // ホストの部品。winit の出来事の確定とゲーム画面の板の描画を共有の層から使う
             "blitz_game_rules", // 具体のゲームの規則の実装。ゲームの選択のmatchが組む
             "blitz_math",
             "blitz_render",
@@ -247,6 +263,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 40] = [
             "blitz_engine",
             "blitz_engine_shared",   // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+            "blitz_game_host",       // feature 試遊のときだけ入る任意の依存。再生のホストの部品(入力の確定・ゲーム画面の板の描画)を使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
             "blitz_log",             // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
             "log",
             "blitz_math",

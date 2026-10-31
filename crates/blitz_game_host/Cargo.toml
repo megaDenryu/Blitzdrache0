@@ -1,0 +1,28 @@
+[package]
+name = "blitz_game_host"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[lints]
+workspace = true
+
+# ホストの部品のクレート。ホスト(単独で起動したときは blitz_app、再生のときはエディター)が、winit の出来事の確定・ゲーム画面の板の描画・シーンの既定からの再生の構成値の組み立てに使う部品を持つ。
+# 参照: _doc/設計/試遊のホストの部品の実装の設計.md の2節
+[dependencies]
+blitz_appearance = { path = "../blitz_appearance" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_game = { path = "../blitz_game" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+blitz_running_world = { path = "../blitz_running_world" }
+blitz_world_execution = { path = "../blitz_world_execution" }
+egui = { workspace = true }
+thiserror = { workspace = true }
+winit = { workspace = true }
+
+# 機能 test準備 は、ホストの側のテストが入力状態を作る準備を、このクレートの外から使うために開く。
+[features]
+"test準備" = []

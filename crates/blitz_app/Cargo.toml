@@ -16,6 +16,7 @@ blitz_file = { path = "../blitz_file" }
 blitz_display = { path = "../blitz_display" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_game = { path = "../blitz_game" }
+blitz_game_host = { path = "../blitz_game_host" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
@@ -26,4 +27,5 @@ thiserror = { workspace = true }
 egui = { workspace = true }
 
 [dev-dependencies]
+blitz_game_host = { path = "../blitz_game_host", features = ["test準備"] }
 blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }

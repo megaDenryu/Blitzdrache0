@@ -379,6 +379,7 @@ dependencies = [
  "blitz_engine",
  "blitz_file",
  "blitz_game",
+ "blitz_game_host",
  "blitz_game_rules",
  "blitz_math",
  "blitz_render",
@@ -521,6 +522,7 @@ dependencies = [
  "blitz_engine_shared",
  "blitz_file",
  "blitz_game_dll_loader",
+ "blitz_game_host",
  "blitz_log",
  "blitz_math",
  "blitz_render",
@@ -662,6 +664,22 @@ dependencies = [
  "blitz_world_execution",
  "libloading",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_game_host"
+version = "0.1.0"
+dependencies = [
+ "blitz_appearance",
+ "blitz_engine",
+ "blitz_game",
+ "blitz_math",
+ "blitz_render",
+ "blitz_running_world",
+ "blitz_world_execution",
+ "egui",
+ "thiserror 2.0.19",
+ "winit",
 ]
 
 [[package]]
