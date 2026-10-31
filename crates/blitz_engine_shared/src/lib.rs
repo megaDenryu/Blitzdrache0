@@ -10,6 +10,9 @@ pub use blitz_appearance;
 pub use blitz_collision;
 // blitz_design(設計解釈マーカー)はここで名指さない。conform の設計オントロジーの検査は、マーカーのクレートの再公開も別名での取り込みも認めない。
 // blitz_design は blitz_world_execution などが使うため、名指さなくても DLL へ入る。
+pub use arrayvec;
+pub use ash;
+pub use ash_window;
 pub use blitz_display;
 pub use blitz_engine;
 pub use blitz_file;
@@ -21,9 +24,6 @@ pub use blitz_scene_conversion;
 pub use blitz_shader_spirv;
 pub use blitz_sim;
 pub use blitz_world_execution;
-pub use arrayvec;
-pub use ash;
-pub use ash_window;
 pub use egui;
 pub use egui_winit;
 pub use glam;

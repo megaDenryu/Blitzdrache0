@@ -59,7 +59,10 @@ impl 内容の識別値 {
         if 値の表記.len() != 16 || !値の表記.bytes().all(|字| 字.is_ascii_hexdigit()) {
             return None;
         }
-        Some(Self { 長さ: 長さの表記.parse().ok()?, 畳んだ値: u64::from_str_radix(値の表記, 16).ok()? })
+        Some(Self {
+            長さ: 長さの表記.parse().ok()?,
+            畳んだ値: u64::from_str_radix(値の表記, 16).ok()?,
+        })
     }
 }
 

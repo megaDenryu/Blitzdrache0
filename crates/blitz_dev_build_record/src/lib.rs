@@ -10,22 +10,22 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "ファイルの記載def.rs"]
-mod ファイルの記載def;
 #[path = "ビルドの記録def.rs"]
 mod ビルドの記録def;
 #[path = "ビルドの記録との一致の確認errordef.rs"]
 mod ビルドの記録との一致の確認errordef;
-#[path = "ビルドの記録の組み立てerrordef.rs"]
-mod ビルドの記録の組み立てerrordef;
-#[path = "ビルドの記録のファイルdef.rs"]
-mod ビルドの記録のファイルdef;
 #[path = "ビルドの記録のparseerrordef.rs"]
 mod ビルドの記録のparseerrordef;
 #[path = "ビルドの記録のreaderrordef.rs"]
 mod ビルドの記録のreaderrordef;
 #[path = "ビルドの記録のwriteerrordef.rs"]
 mod ビルドの記録のwriteerrordef;
+#[path = "ビルドの記録のファイルdef.rs"]
+mod ビルドの記録のファイルdef;
+#[path = "ビルドの記録の組み立てerrordef.rs"]
+mod ビルドの記録の組み立てerrordef;
+#[path = "ファイルの記載def.rs"]
+mod ファイルの記載def;
 #[path = "内容の識別値def.rs"]
 mod 内容の識別値def;
 #[path = "置き場のパスの宣言.rs"]
@@ -33,14 +33,14 @@ mod 置き場のパスの宣言;
 #[path = "記録するファイルの役割def.rs"]
 mod 記録するファイルの役割def;
 
-pub use ファイルの記載def::ファイルの記載;
 pub use ビルドの記録def::ビルドの記録;
 pub use ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
-pub use ビルドの記録の組み立てerrordef::ビルドの記録の組み立てError;
-pub use ビルドの記録のファイルdef::ビルドの記録のファイル;
 pub use ビルドの記録のparseerrordef::ビルドの記録のparseError;
 pub use ビルドの記録のreaderrordef::ビルドの記録のreadError;
 pub use ビルドの記録のwriteerrordef::ビルドの記録のwriteError;
+pub use ビルドの記録のファイルdef::ビルドの記録のファイル;
+pub use ビルドの記録の組み立てerrordef::ビルドの記録の組み立てError;
+pub use ファイルの記載def::ファイルの記載;
 pub use 内容の識別値def::内容の識別値;
 pub use 置き場のパスの宣言::開発中のビルドの置き場のパス;
 pub use 記録するファイルの役割def::記録するファイルの役割Kind;

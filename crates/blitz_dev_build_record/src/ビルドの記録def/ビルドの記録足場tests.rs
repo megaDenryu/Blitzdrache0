@@ -2,13 +2,13 @@
 
 use blitz_file::{ディレクトリ名, ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス};
 
+use super::super::ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
+use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::super::ビルドの記録のファイルdef::ビルドの記録のファイル;
 use super::super::ビルドの記録の組み立てerrordef::ビルドの記録の組み立てError;
-use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
-use super::super::ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
+use super::super::ファイルの記載def::ファイルの記載;
 use super::super::内容の識別値def::内容の識別値;
 use super::super::記録するファイルの役割def::記録するファイルの役割Kind as 役割;
-use super::super::ファイルの記載def::ファイルの記載;
 use super::ビルドの記録;
 
 fn 記載(役割: 役割, 名前: &str, 内容: &[u8]) -> ファイルの記載 {

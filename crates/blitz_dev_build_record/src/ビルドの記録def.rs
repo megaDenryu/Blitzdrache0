@@ -12,9 +12,9 @@ mod 表記の読み取り;
 
 use std::fmt;
 
-use super::ファイルの記載def::ファイルの記載;
 use super::ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
 use super::ビルドの記録の組み立てerrordef::ビルドの記録の組み立てError;
+use super::ファイルの記載def::ファイルの記載;
 use super::記録するファイルの役割def::記録するファイルの役割Kind;
 
 const 版の行: &str = "ビルドの記録 版1";

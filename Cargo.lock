@@ -478,6 +478,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_dev_build_record"
+version = "0.1.0"
+dependencies = [
+ "blitz_file",
+]
+
+[[package]]
 name = "blitz_display"
 version = "0.1.0"
 dependencies = [
