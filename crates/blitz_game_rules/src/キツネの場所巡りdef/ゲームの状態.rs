@@ -16,10 +16,7 @@ use super::巡りの進行::場所巡りの進行;
 use super::進行::進行Command;
 use super::進行段階::ゲームの進行段階;
 use super::道順::場所巡りの道順;
-use blitz_game::プレイヤーの状態;
-use blitz_game::動く個体が向いている方位角;
-use blitz_game::胴体の移動Commands;
-use blitz_game::足元の地面の高さ;
+use blitz_game::{プレイヤーの状態, 動く個体が向いている方位角, 胴体の移動Commands, 足元の地面の高さ};
 use blitz_game::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 口の実装を代表する口};
 use blitz_game::{移動の観測結果, 移動状態, 胴体の移動, 胴体の移動の状態遷移Parameter};
 
