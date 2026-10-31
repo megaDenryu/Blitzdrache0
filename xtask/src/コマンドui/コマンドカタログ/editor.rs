@@ -68,10 +68,10 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "試遊のビルド",
-        "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLLを、ホストの三つ組を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確かめ、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルドの置き場へ内容の変わったものだけ写し、ビルドの記録を最後に書く。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS・CARGO_TARGET_DIR が環境に残っていれば、外すよう出して断る。置き場のエディターが動いていて書けないときは、閉じるよう出して失敗で終わる。引数は取らない",
+        "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLLを、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確かめ、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルド置き場へ内容の変わったものだけコピーし、ビルドの記録を最後に書く。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS・CARGO_TARGET_DIR が環境に残っていれば、外すよう出して断る。置き場のエディターが動いていて書けないときは、閉じるよう出して失敗で終わる。引数は取らない",
     ),
     コマンド項目::new(
         "試遊の確認",
-        "  playtest-check  playtest-build を走らせた後、置き場のエディターを PATH を足さずに --playtest-load-check で起こし、ゲームのDLLを記録と照らし合わせて読み込み、再生の選択肢ごとに世界実行を作って捨て、DLLを外して終了コード0で終わることを判定する。続けて置き場の写しのゲームのDLLの末尾に1バイト足し(記録は変えず)、写しのエディターが読み込まずに断って終了コード2で終わることを判定する(一時ディレクトリは終わったら消す)。引数は取らない。GPUもウィンドウも使わない",
+        "  playtest-check  playtest-build を走らせた後、置き場のエディターを、子の PATH をシステムのディレクトリ(%SystemRoot% の下の System32 と %SystemRoot% 自身)だけに限って --playtest-load-check で起動し、ゲームのDLLを記録と照らし合わせて読み込み、再生の選択肢ごとに世界実行を作って捨て、DLLを外して終了コード0で終わることを判定する。続けて置き場のコピーのゲームのDLLの末尾に1バイト足し(記録は変えず)、コピーのエディターが読み込まずに断って終了コード2で終わることを判定する(一時ディレクトリは終わったら消す)。引数は取らない。GPUもウィンドウも使わない",
     ),
 ];

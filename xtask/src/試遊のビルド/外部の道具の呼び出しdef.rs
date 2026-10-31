@@ -17,9 +17,9 @@ impl 外部の道具の呼び出し {
     }
 
     /// 命令を走らせ、成功したときの標準出力をUTF-8の文字列で返す。
-    pub(super) fn try_標準出力を読む(mut self) -> Result<String, 外部の道具の呼び出しError> {
+    pub(super) fn try_read標準出力(mut self) -> Result<String, 外部の道具の呼び出しError> {
         let 道具 = self.道具;
-        let 出力 = self.命令.output().map_err(|誤り| 外部の道具の呼び出しError::起こせなかった { 道具, 誤り })?;
+        let 出力 = self.命令.output().map_err(|エラー| 外部の道具の呼び出しError::起動できなかった { 道具, エラー })?;
         if !出力.status.success() {
             return Err(外部の道具の呼び出しError::失敗した {
                 道具,

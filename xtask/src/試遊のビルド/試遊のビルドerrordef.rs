@@ -1,19 +1,19 @@
-//! 試遊のビルドError: `cargo xtask playtest-build` が失敗した理由。環境・外部の道具・取り込みの確認・置き場へ並べる工程のどれで失敗したかを、選択肢で言う。
+//! 試遊のビルドError: `cargo xtask playtest-build` が失敗した理由。環境・外部の道具・取り込みの確認・置き場への配置の工程のどれで失敗したかを、選択肢で言う。
 //!
-//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。工程の誤りは、工程ごとの型付きエラーを`From`で包む。
+//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。工程のエラーは、工程ごとの型付きエラーを`From`で包む。
 
 use std::fmt;
 
 use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 use super::取り込みの確認errordef::取り込みの確認Error;
-use super::置き場へ並べるerrordef::置き場へ並べるError;
+use super::置き場への配置errordef::置き場への配置Error;
 
 #[derive(Debug)]
 pub(crate) enum 試遊のビルドError {
     環境変数が残っている { 名前list: Vec<&'static str> },
     外部の道具(外部の道具の呼び出しError),
     取り込み(取り込みの確認Error),
-    置き場へ並べる(置き場へ並べるError),
+    置き場への配置(置き場への配置Error),
 }
 
 impl std::error::Error for 試遊のビルドError {}
@@ -26,7 +26,7 @@ impl fmt::Display for 試遊のビルドError {
             }
             Self::外部の道具(理由) => write!(書き手, "{理由}"),
             Self::取り込み(理由) => write!(書き手, "{理由}"),
-            Self::置き場へ並べる(理由) => write!(書き手, "{理由}"),
+            Self::置き場への配置(理由) => write!(書き手, "{理由}"),
         }
     }
 }
@@ -43,8 +43,8 @@ impl From<取り込みの確認Error> for 試遊のビルドError {
     }
 }
 
-impl From<置き場へ並べるError> for 試遊のビルドError {
-    fn from(理由: 置き場へ並べるError) -> Self {
-        Self::置き場へ並べる(理由)
+impl From<置き場への配置Error> for 試遊のビルドError {
+    fn from(理由: 置き場への配置Error) -> Self {
+        Self::置き場への配置(理由)
     }
 }
