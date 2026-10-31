@@ -1,0 +1,40 @@
+[package]
+name = "blitz_engine_shared"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["dylib"]
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+# エンジンの共有DLL。ゲームのクレート(blitz_game_rules)の依存の閉包と、エディターとゲームが共に使うものを全部含む。
+# 参照: _doc/設計/試遊のDLLの実装の設計.md の2節
+[dependencies]
+blitz_appearance = { path = "../blitz_appearance" }
+blitz_collision = { path = "../blitz_collision" }
+blitz_design = { path = "../blitz_design" }
+blitz_display = { path = "../blitz_display" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_file = { path = "../blitz_file" }
+blitz_game = { path = "../blitz_game" }
+blitz_math = { path = "../blitz_math" }
+blitz_render = { path = "../blitz_render" }
+blitz_running_world = { path = "../blitz_running_world" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+blitz_shader_spirv = { path = "../blitz_shader_spirv" }
+blitz_sim = { path = "../blitz_sim" }
+blitz_world_execution = { path = "../blitz_world_execution" }
+arrayvec = { workspace = true }
+ash = { workspace = true }
+ash-window = { workspace = true }
+egui = { workspace = true }
+egui-winit = { workspace = true }
+glam = { workspace = true }
+log = { workspace = true }
+raw-window-handle = { workspace = true }
+thiserror = { workspace = true }
+winit = { workspace = true }

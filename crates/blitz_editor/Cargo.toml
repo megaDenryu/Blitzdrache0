@@ -19,6 +19,7 @@ blitz_editor_gateway = { path = "../blitz_editor_gateway" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
+blitz_engine_shared = { path = "../blitz_engine_shared", optional = true }
 blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
@@ -33,6 +34,11 @@ thiserror = { workspace = true }
 # 機能 sync は、変更の通知を配る broadcast の送信側と、返事を返す oneshot の送信側を、実行時を持たずに使うために足す。実行時はゲートウェイが自分のスレッドで持つ
 tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
+
+# 試遊: feature `試遊` のときだけ、エンジンの共有DLLへの依存を開く(配るエディターには入れない)。
+# 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1
+[features]
+試遊 = ["dep:blitz_engine_shared"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]

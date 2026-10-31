@@ -31,6 +31,8 @@ members = [
     "crates/blitz_world_execution",
     "crates/blitz_running_world",
     "crates/blitz_game_rules",
+    "crates/blitz_engine_shared",
+    "crates/blitz_game_rules_dll",
     "crates/blitz_app",
     "crates/blitz_editor_view",
     "crates/blitz_chunk_editing_view",
