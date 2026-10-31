@@ -38,3 +38,9 @@ log = { workspace = true }
 raw-window-handle = { workspace = true }
 thiserror = { workspace = true }
 winit = { workspace = true }
+
+# Windows 向けのビルドで、共有DLLへアプリのアイコンをリソースとして埋め込む(build.rs)。winit の Icon::from_resource は winit が入ったモジュールからリソースを探すため、開発中のビルドでは共有DLLに要る。
+# 参照: _doc/設計/試遊のホストの部品の実装の設計.md の3.4
+[build-dependencies]
+blitz_file = { path = "../blitz_file" }
+winresource = { workspace = true }
