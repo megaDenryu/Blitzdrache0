@@ -11,5 +11,5 @@ pub(crate) struct 公開済みの世界の組の反映先<'借用> {
     pub(crate) 世界実行: &'借用 mut dyn blitz_world_execution::ホストが使う名前::世界実行の入口,
     pub(crate) 描画対象の並べ方: 描画対象の並べ方,
     pub(crate) 大域ずらし量: blitz_math::大域ワールド位置,
-    pub(crate) 描画束の区画: blitz_render::描画束の区画ID, // 起動時シーンの束を差し替える区画
+    pub(crate) 描画束の出どころ: blitz_render::描画束の出どころID, // 起動時シーンの束を差し替える出どころ
 }
