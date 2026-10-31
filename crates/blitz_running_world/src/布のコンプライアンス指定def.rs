@@ -11,11 +11,13 @@ pub enum 布のコンプライアンス指定の生成Error {
     範囲の外 { 実測: f32 },
 }
 
+/// 布のコンプライアンス(メートル毎ニュートン)。0以上の有限値だけを受け取る。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 布のコンプライアンス指定(f32);
 
 impl 布のコンプライアンス指定 {
+    /// 0以上の有限値だけを受け取り、それ以外は誤りを返す。
     pub fn try_new(値: f32) -> Result<Self, 布のコンプライアンス指定の生成Error> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(布のコンプライアンス指定の生成Error::範囲の外 { 実測: 値 });

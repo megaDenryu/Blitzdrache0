@@ -11,6 +11,7 @@ pub enum 布の曲げのコンプライアンス指定の生成Error {
     範囲の外 { 実測: f32 },
 }
 
+/// 布の曲げのコンプライアンス(毎ニュートンメートル)。0以上の有限値だけを受け取る。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 布の曲げのコンプライアンス指定(f32);
@@ -23,6 +24,7 @@ impl Default for 布の曲げのコンプライアンス指定 {
 }
 
 impl 布の曲げのコンプライアンス指定 {
+    /// 0以上の有限値だけを受け取り、それ以外は誤りを返す。
     pub fn try_new(値: f32) -> Result<Self, 布の曲げのコンプライアンス指定の生成Error> {
         if !値.is_finite() || 値 < 0.0 {
             return Err(布の曲げのコンプライアンス指定の生成Error::範囲の外 { 実測: 値 });
