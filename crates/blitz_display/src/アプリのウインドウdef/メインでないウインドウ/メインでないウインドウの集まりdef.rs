@@ -43,16 +43,16 @@ impl メインでないウインドウの集まり {
         self.描画先.get(&識別子)
     }
 
-    // OS のウインドウが開いているメインでないビューポートのどれのものかを、egui の入力へ何も渡さずに見分ける。表に無いウインドウなら無い。
-    pub(in crate::アプリのウインドウdef) fn ウインドウを見分ける(&self, ウインドウ: WindowId) -> Option<egui::ViewportId> {
-        self.表.borrow().ウインドウを見分ける(ウインドウ)
+    // OS のウインドウを開いているメインでないビューポートを、egui の入力へ何も渡さずに探す。表に無いウインドウなら無い。
+    pub(in crate::アプリのウインドウdef) fn findウインドウのビューポート(&self, ウインドウ: WindowId) -> Option<egui::ViewportId> {
+        self.表.borrow().findウインドウのビューポート(ウインドウ)
     }
 
-    // OS の出来事をそのウインドウのビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いウインドウなら無い。
+    // OS の出来事を、それが来たウインドウを開いているビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いビューポートなら無い。
     pub(in crate::アプリのウインドウdef) fn try_on出来事(
-        &mut self, ウインドウ: WindowId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
+        &mut self, 識別子: egui::ViewportId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
     ) -> Result<Option<ビューポートが受けた出来事>, アプリのウインドウError> {
-        let Some(受けた) = self.表.borrow_mut().on出来事(ウインドウ, 出来事) else {
+        let Some(受けた) = self.表.borrow_mut().on出来事(識別子, 出来事) else {
             return Ok(None);
         };
         if let (WindowEvent::Resized(寸法), Some(番号)) = (出来事, self.描画先.get(&受けた.識別子())) {
@@ -115,9 +115,9 @@ impl メインでないウインドウの集まり {
 
     /// OS のウインドウを開いたメインでないウインドウのそれぞれへ、閉じるボタンを押したときと同じ閉じる要求を渡す。次の描画で容器がウインドウを閉じる操作を返し、その次の描画の終わりまでに OS のウインドウと描画先が消える。メインのウインドウには渡さない。検証の計画が使う。
     pub fn 閉じる要求を渡す(&self) {
-        let ウインドウ: Vec<WindowId> = self.表.borrow().iter開いたビューポート().map(|開いた| 開いた.ウインドウ().id()).collect();
+        let 開いた識別子list: Vec<egui::ViewportId> = self.描画先.keys().copied().collect();
         let mut 表 = self.表.borrow_mut();
-        for 識別子 in ウインドウ {
+        for 識別子 in 開いた識別子list {
             let _ = 表.on出来事(識別子, &WindowEvent::CloseRequested);
         }
     }

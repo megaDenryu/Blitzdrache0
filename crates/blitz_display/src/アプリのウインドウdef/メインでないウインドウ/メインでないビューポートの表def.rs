@@ -65,20 +65,16 @@ impl メインでないビューポートの表 {
             }
         }
         let 全部 = self.全部の情報();
-        let mut 入力 = self.開いたビューポートmut(識別子.this).map(開いたビューポート::take_eguiの入力).unwrap_or_default();
+        let mut 入力 = self.ビューポート.get_mut(&識別子.this).and_then(メインでないビューポート::開いたmut).map(開いたビューポート::take_eguiの入力).unwrap_or_default();
         入力.viewport_id = 識別子.this;
         入力.viewports = 全部;
         入力
     }
 
-    fn 開いたビューポートmut(&mut self, 識別子: egui::ViewportId) -> Option<&mut 開いたビューポート> {
-        self.ビューポート.get_mut(&識別子)?.開いたmut()
-    }
-
     /// 入れ子の実行の出力を受ける。テクスチャの差分は OS のウインドウの有無に関わらず順に残し、OS への出力と図形は OS のウインドウを開いたビューポートの分だけ使う。
     pub(super) fn 入れ子の実行の出力を受ける(&mut self, 識別子: egui::ViewportId, 出力: egui::FullOutput) {
         self.描いたもの.テクスチャの差分を足す(出力.textures_delta);
-        let Some(開いた) = self.開いたビューポートmut(識別子) else {
+        let Some(開いた) = self.ビューポート.get_mut(&識別子).and_then(メインでないビューポート::開いたmut) else {
             return;
         };
         開いた.osへの出力を反映する(出力.platform_output);
@@ -126,13 +122,13 @@ impl メインでないビューポートの表 {
         }
     }
 
-    /// OS のウインドウが、開いているメインでないビューポートのどれのものかを、egui の入力へ何も渡さずに見分ける。表に無いウインドウなら無い。
-    pub(super) fn ウインドウを見分ける(&self, ウインドウの識別子: WindowId) -> Option<egui::ViewportId> {
-        self.ビューポート.iter().find(|(_, ビューポート)| ビューポート.開いた().is_some_and(|開いた| 開いた.ウインドウ().id() == ウインドウの識別子)).map(|(識別子, _)| *識別子)
+    /// OS のウインドウを開いているメインでないビューポートを、egui の入力へ何も渡さずに探す。表に無いウインドウなら無い。
+    pub(super) fn findウインドウのビューポート(&self, ウインドウの識別子: WindowId) -> Option<egui::ViewportId> {
+        self.ビューポート.iter().find(|(_, ビューポート)| ビューポート.このウインドウを開いているか(ウインドウの識別子)).map(|(識別子, _)| *識別子)
     }
 
-    /// OS の出来事を、そのウインドウの egui の入力へ渡すものならそのウインドウのビューポートへ書き留め、受けた出来事を返す。表に無いウインドウなら無い。
-    pub(super) fn on出来事(&mut self, ウインドウの識別子: WindowId, 出来事: &WindowEvent) -> Option<ビューポートが受けた出来事> {
-        self.ビューポート.iter_mut().find_map(|(識別子, ビューポート)| ビューポート.on出来事(*識別子, ウインドウの識別子, 出来事))
+    /// OS の出来事を、そのウインドウの egui の入力へ渡すものならビューポートへ書き留め、受けた出来事を返す。表に無いか OS のウインドウを開いていないビューポートなら無い。
+    pub(super) fn on出来事(&mut self, 識別子: egui::ViewportId, 出来事: &WindowEvent) -> Option<ビューポートが受けた出来事> {
+        self.ビューポート.get_mut(&識別子)?.on出来事(識別子, 出来事)
     }
 }

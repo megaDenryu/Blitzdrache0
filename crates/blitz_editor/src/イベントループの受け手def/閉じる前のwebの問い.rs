@@ -18,7 +18,6 @@ use winit::window::WindowId;
 
 use super::web配信def::Web配信;
 use super::イベントループの受け手;
-use super::再生の層への入口::再生を止めて閉じる手順へ進んでよいか;
 use crate::エディターdef::エディター;
 
 // Web の問いの結果。通ったときだけ、ネイティブのファイルを閉じる手順へ進む。
@@ -43,13 +42,14 @@ impl イベントループの受け手 {
         if !self.閉じる要求.受け付けるか() {
             return false;
         }
-        if !再生を止めて閉じる手順へ進んでよいか(ウィンドウ, イベントループ) {
+        let 今 = Instant::now();
+        if !ウィンドウ.再生を止めて閉じる手順へ進んでよいか(イベントループ, 今) {
             return false;
         }
         let Some(エディター) = ウィンドウ.開いているエディターmut() else {
             return true;
         };
-        let 結果 = webの未保存を問う(&mut self.web配信, エディター, Instant::now());
+        let 結果 = webの未保存を問う(&mut self.web配信, エディター, 今);
         self.閉じる要求.on処理し終えた();
         結果 == Webの問いの結果::通った
     }
@@ -62,10 +62,10 @@ impl イベントループの受け手 {
         if !ウィンドウ.take終了の求め() {
             return;
         }
-        if !再生を止めて閉じる手順へ進んでよいか(ウィンドウ, イベントループ) {
+        let 今 = Instant::now();
+        if !ウィンドウ.再生を止めて閉じる手順へ進んでよいか(イベントループ, 今) {
             return;
         }
-        let 今 = Instant::now();
         let Some(エディター) = ウィンドウ.開いているエディターmut() else {
             return;
         };

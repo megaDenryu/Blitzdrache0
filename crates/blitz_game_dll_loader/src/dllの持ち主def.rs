@@ -23,7 +23,7 @@ impl DLLの持ち主 {
         }
     }
 
-    pub(crate) fn 外せないDLLがあるか() -> bool {
+    pub(crate) fn 外せないdllがあるか() -> bool {
         外せない理由.get().is_some()
     }
 
