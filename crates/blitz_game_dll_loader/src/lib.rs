@@ -24,8 +24,6 @@ mod ゲームのdllの操作errordef;
 mod ゲームのdllの操作kinddef;
 #[path = "ゲームのpanicの本文def.rs"]
 mod ゲームのpanicの本文def;
-#[path = "ゲームのpanicの本文の入口足場.rs"]
-mod ゲームのpanicの本文の入口足場;
 #[path = "ビルドのファイルdef.rs"]
 mod ビルドのファイルdef;
 #[path = "ビルドの照合errordef.rs"]
