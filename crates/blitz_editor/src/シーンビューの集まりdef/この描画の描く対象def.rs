@@ -7,7 +7,7 @@ use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::シーンを描いた報告;
 use crate::シーンビューの並びdef::シーンビューの並び;
 use crate::再描画の予定def::描画の終わり方;
-use crate::再生の層def::描く視点の番号を付けた視点ごとの入力;
+use crate::描く工程の取り決め::描く視点の番号を付けた視点ごとの入力;
 use crate::画面の自動テストdef::この描画の描き方;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_render::フレーム描画入力;

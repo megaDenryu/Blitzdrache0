@@ -22,14 +22,14 @@ impl 再生前へ戻した視点の記憶 {
     }
 
     pub(super) fn try_地面を反映して注視点を揃える(
-        &mut self,
+        self,
         地面: &mut シーンビューが映す地面,
         並び: &mut シーンビューの並び,
         レンダラー: &mut レンダラー,
         ファイル: Option<&世界のファイル>,
         変更の種類: &ファイルの変更Kind,
     ) -> Result<(), 地面の表示Error> {
-        let 戻した = std::mem::take(&mut self.番号list);
+        let 戻した = self.番号list;
         if let Some(中心の地面) = 地面.try_onファイルが変わった(レンダラー, ファイル, 変更の種類)? {
             let 移す = 並び.開いているシーンビューmapmut().iterシーンビューmut().filter(|(番号, _)| !戻した.contains(番号));
             移す.for_each(|(_, シーンビュー)| シーンビュー.視野mut().シーンビューのカメラmut().set注視点(中心の地面));

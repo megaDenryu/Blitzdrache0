@@ -37,15 +37,6 @@ pub(crate) use 出来事の振り分けの結果def::出来事の振り分けRes
 pub(crate) use 描画の生成条件がゲームと合うかの答えdef::描画の生成条件がゲームと合うかの答えResult;
 pub(crate) use 遊ぶ世界の生成エラーdef::遊ぶ世界の生成Error;
 
-#[path = "再生の層def/シーンビューごとの3dの扱いdef.rs"]
-mod シーンビューごとの3dの扱いdef;
-#[path = "再生の層def/先頭の手順の出どころ.rs"]
-pub(crate) mod 先頭の手順の出どころ;
-#[path = "再生の層def/描く視点の番号を付けた視点ごとの入力def.rs"]
-mod 描く視点の番号を付けた視点ごとの入力def;
-pub(crate) use シーンビューごとの3dの扱いdef::シーンビューごとの3Dの扱い;
-pub(crate) use 描く視点の番号を付けた視点ごとの入力def::描く視点の番号を付けた視点ごとの入力;
-
 use std::time::Instant;
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
