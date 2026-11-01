@@ -52,4 +52,4 @@ macro_rules! 途中の手順を定める {
 #[cfg(feature = "test準備")]
 途中の手順を定める!(pub);
 #[cfg(not(feature = "test準備"))]
-途中の手順を定める!();
+途中の手順を定める!(pub(self));
