@@ -14,8 +14,6 @@ mod run;
 mod sweep;
 mod table;
 mod validation;
-#[path = "ow4_bench/大規模世界の計測.rs"]
-mod 大規模世界の計測;
 #[path = "ow4_bench/影の条件.rs"]
 mod 影の条件;
 
@@ -54,10 +52,6 @@ pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitC
             ExitCode::FAILURE
         }
     }
-}
-
-pub(crate) fn try_大規模世界を測る(指定: &crate::大規模世界の計測::大規模世界の計測指定) -> Result<(), String> {
-    大規模世界の計測::try_測る(指定).map_err(|誤り| 誤り.to_string())
 }
 
 /// 物量点の指定が無ければ既定の3点を使う。折れが1倍と10倍のあいだにあったときに2倍・5倍を足して

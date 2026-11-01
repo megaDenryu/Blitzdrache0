@@ -9,9 +9,8 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::error::{検収Error, 読み戻しError};
+use super::super::error::検収Error;
 use super::super::圧縮前のhdr画像def::圧縮前のHDR画像;
-use super::super::書き出しの形式def::書き出しの形式;
 use super::super::検収の実行名def::検収の実行名;
 use super::super::読み戻し画像def::読み戻し画像;
 use super::描画検収の実行環境;
@@ -25,12 +24,6 @@ impl 描画検収の実行環境 {
     /// 同じ置き場に既に書かれている、明るさの圧縮を通す前の書き出しを読む。
     pub fn try_同じ置き場の圧縮前の画素を読み戻す(&self, 実行名: 検収の実行名) -> Result<圧縮前のHDR画像, 検収Error> {
         圧縮前のHDR画像::try_読み込む(&self.出力ディレクトリ.中の書き出し先(実行名))
-    }
-
-    /// 同じ置き場に既に書かれている書き出しのバイト列。形式ごとの読み手をまだ型で持てていない判定が読む。
-    pub fn try_同じ置き場の書き出しのバイト列を読む(&self, 実行名: 検収の実行名, 形式: 書き出しの形式) -> Result<Vec<u8>, 検収Error> {
-        let パス = self.出力ディレクトリ.中の書き出し先(実行名).形式のパス(形式);
-        パス.try_読む().map_err(|誤り| 検収Error::読み戻しが破れた(読み戻しError::ファイルを読めない { パス, 誤り }))
     }
 
     /// 同じ置き場に既に書かれている書き出しをPNGへ変換して、絵置き場を返す。

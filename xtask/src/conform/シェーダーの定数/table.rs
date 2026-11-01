@@ -4,8 +4,6 @@
 
 #[path = "table/atmosphere.rs"]
 mod atmosphere;
-#[path = "table/bloom.rs"]
-mod bloom;
 #[path = "table/cloth.rs"]
 mod cloth;
 #[path = "table/scene.rs"]
@@ -58,10 +56,9 @@ pub(super) struct 定数の組 {
 }
 
 /// 領域ごとの台帳。並びは検査の順にだけ効く。
-pub(super) const 領域一覧: [&[定数の組]; 23] = [
+pub(super) const 領域一覧: [&[定数の組]; 22] = [
     &atmosphere::定数一覧,
     &自動露出::定数一覧,
-    &bloom::定数一覧,
     &建物の格子のソース::定数一覧,
     &建物外形カタログ::定数一覧,
     &cloth::定数一覧,

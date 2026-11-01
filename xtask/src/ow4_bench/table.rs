@@ -16,11 +16,6 @@ pub(super) fn print物量点の表(結果一覧: &[物量点の結果]) {
     comparison::print物量点の突き合わせ(結果一覧);
 }
 
-pub(super) fn print大規模世界の結果(検査候補数: u64, 実行一覧: &[super::run::一回の実行]) {
-    println!("\n大規模世界: 検証層の検査候補数{検査候補数}、反復{}回", 実行一覧.len());
-    実行の表示::print実行の一覧(実行一覧);
-}
-
 fn print物量点の実行一覧(結果: &物量点の結果) {
     println!();
     println!(
