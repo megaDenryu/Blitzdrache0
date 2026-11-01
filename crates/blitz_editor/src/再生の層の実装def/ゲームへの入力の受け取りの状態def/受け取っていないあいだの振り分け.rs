@@ -4,6 +4,7 @@
 //! 受け取りの有無を書き換えるのは持ち主(`ゲームへの入力の受け取りの状態`)であり、この工程は答えを返すだけである。
 
 use blitz_game_host::入力状態;
+use blitz_render::提示画像の中の物理画素の位置;
 use winit::event::{ElementState, WindowEvent};
 
 use super::受け取りの前から押していたキーを放させる::try_受け取りの前から押していたキーを放させる;
@@ -31,7 +32,7 @@ pub(super) fn try_受け取っていないあいだに振り分ける(
     try_受け取りの前から押していたキーを放させる(借りるもの, 出来事.ウインドウ())?;
     借りるもの.予定.on絵を変える出来事();
     if let Some(位置) = 直前に見たもの.カーソル() {
-        入力層.winitイベントを取り込む(&WindowEvent::CursorMoved { device_id: *device_id, position: 位置 }, 出来事.原点());
+        入力層.winitイベントを取り込む(&WindowEvent::CursorMoved { device_id: *device_id, position: 位置 }, 提示画像の中の物理画素の位置::左上の角());
     }
     Ok(受け取りを始めるか::始めた {
         欄の中で押しているボタンlist: 欄の中で押しているボタンList::from押したボタン(*button),
