@@ -17,7 +17,7 @@ A2b の書き出しのクレート `crates/blitz_chunk_editing_export` の検収
 
 - 触ってよい: `crates/blitz_chunk_editing_export/src/` だけ
 - 触らない: ほかの全部(コンパイラも)。同じ作業ツリーで、A3 の兵士が `crates/blitz_editor/` を、B1直し の兵士が `crates/blitz_world_execution/`・`crates/blitz_game_rules/`・`crates/blitz_running_world/`・`crates/blitz_game_dll_loader/` を書いている
-- 公開の署名(`世界のファイルの書き出しCommand::new`・`try_書き出して焼く`・誤りの選択肢)は変えない(A3 が並行して使う)
+- 公開の署名(`世界のファイルの書き出しCommand::from材料のソースルートとチャンクのソースのパスと出力置き場`・`try_書き出して焼く`・誤りの選択肢)は変えない(A3 が並行して使う)
 
 ## 直すこと
 

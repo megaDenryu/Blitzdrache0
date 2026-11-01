@@ -25,14 +25,14 @@ mod 変換したチャンクdef;
 mod 実行時のチャンク内座標def;
 #[path = "書き出した世界def.rs"]
 mod 書き出した世界def;
-#[path = "書き出しの所要時間def.rs"]
-mod 書き出しの所要時間def;
-#[path = "止まった原因の本文を取り出す.rs"]
-mod 止まった原因の本文を取り出す;
+#[path = "書き出しの所要時間観測結果def.rs"]
+mod 書き出しの所要時間観測結果def;
+#[path = "into止まった原因の本文.rs"]
+mod into止まった原因の本文;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
 pub use チャンクの変換errordef::チャンクの変換Error;
 pub use 世界のファイルの書き出しerrordef::世界のファイルの書き出しError;
 pub use 世界のファイルの書き出しコマンドdef::世界のファイルの書き出しCommand;
 pub use 書き出した世界def::書き出した世界;
-pub use 書き出しの所要時間def::書き出しの所要時間;
+pub use 書き出しの所要時間観測結果def::書き出しの所要時間観測結果;

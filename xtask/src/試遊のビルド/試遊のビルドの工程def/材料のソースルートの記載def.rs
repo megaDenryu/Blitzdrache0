@@ -11,11 +11,11 @@ pub(super) struct 材料のソースルートの記載 {
 }
 
 impl 材料のソースルートの記載 {
-    pub(super) fn new(ファイル: 材料のソースルートのファイル, 材料のソースルート: 絶対ディレクトリパス) -> Self {
+    pub(super) fn fromファイルと材料のソースルート(ファイル: 材料のソースルートのファイル, 材料のソースルート: 絶対ディレクトリパス) -> Self {
         Self { ファイル, 材料のソースルート }
     }
 
-    pub(super) fn try_記す(&self) -> Result<(), 試遊のビルドError> {
-        self.ファイル.try_write材料のソースルート(&self.材料のソースルート).map_err(試遊のビルドError::材料のソースルートを記せなかった)
+    pub(super) fn try_write材料のソースルート(&self) -> Result<(), 試遊のビルドError> {
+        self.ファイル.try_write材料のソースルート(&self.材料のソースルート).map_err(試遊のビルドError::材料のソースルートのwrite)
     }
 }

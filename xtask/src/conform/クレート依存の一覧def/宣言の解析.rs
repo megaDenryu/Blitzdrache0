@@ -9,7 +9,7 @@ pub(super) fn try_名前と依存を取り出す(内容: &str) -> Result<(String
     let mut 依存節か = false;
     let mut パッケージ節か = false;
     let mut 名前を読んだか = false;
-    let mut featureで開く依存 = Vec::new();
+    let mut featureで開く依存list = Vec::new();
     let mut 正規化した内容 = String::new();
     for (番号, 行) in 内容.lines().enumerate() {
         let 行 = 行.split_once('#').map_or(行, |(本文, _)| 本文).trim();
@@ -32,7 +32,7 @@ pub(super) fn try_名前と依存を取り出す(内容: &str) -> Result<(String
                     return Err(失敗());
                 }
                 if 任意の依存か(値) {
-                    featureで開く依存.push(キー.to_string());
+                    featureで開く依存list.push(キー.to_string());
                 }
             } else if キー == "name" {
                 if 名前を読んだか || !文字列として読めるか(値) {
@@ -47,7 +47,7 @@ pub(super) fn try_名前と依存を取り出す(内容: &str) -> Result<(String
     let Some(名前) = クレート名を取り出す(&正規化した内容).filter(|名前| 名前を読んだか && 名前として読めるか(名前)) else {
         return Err("パッケージ名が読み取れない".to_string());
     };
-    Ok((名前, 依存名一覧を取り出す(&正規化した内容), featureで開く依存))
+    Ok((名前, 依存名一覧を取り出す(&正規化した内容), featureで開く依存list))
 }
 
 fn 名前として読めるか(名前: &str) -> bool {

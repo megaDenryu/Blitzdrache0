@@ -13,7 +13,7 @@ pub struct 材料のソースルートのwriteError {
 
 impl 材料のソースルートのwriteError {
     // 書き込みに失敗したファイルと、失敗の説明から作る。材料のソースルートのファイルだけが呼ぶ。
-    pub(crate) fn new(ファイル: 絶対ファイルパス, 事由: String) -> Self {
+    pub(crate) fn fromファイルと事由(ファイル: 絶対ファイルパス, 事由: String) -> Self {
         Self { ファイル, 事由 }
     }
 }

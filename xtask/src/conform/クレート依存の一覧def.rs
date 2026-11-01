@@ -116,7 +116,7 @@ impl クレート依存の一覧 {
                 if featureで開く依存を辿るか {
                     待つクレート.extend(宣言.依存一覧().iter().cloned());
                 } else {
-                    待つクレート.extend(宣言.featureなしの依存一覧().cloned());
+                    待つクレート.extend(宣言.iter_featureなしの依存list().cloned());
                 }
             }
         }

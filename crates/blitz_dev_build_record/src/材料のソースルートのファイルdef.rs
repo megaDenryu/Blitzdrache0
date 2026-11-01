@@ -28,10 +28,10 @@ impl 材料のソースルートのファイル {
 
     /// 材料のソースルートを1行で書く。内容が同じなら書き直さず、違えば一時ファイル経由で書く。置き場のディレクトリが無ければ作る。ビルドの記録より先に書けるようにするためである。
     pub fn try_write材料のソースルート(&self, 材料のソースルート: &絶対ディレクトリパス) -> Result<(), 材料のソースルートのwriteError> {
-        self.try_変わった中身を書く(材料のソースルート).map_err(|事由| 材料のソースルートのwriteError::new(self.パス.clone(), 事由))
+        self.try_write変わった中身(材料のソースルート).map_err(|事由| 材料のソースルートのwriteError::fromファイルと事由(self.パス.clone(), 事由))
     }
 
-    fn try_変わった中身を書く(&self, 材料のソースルート: &絶対ディレクトリパス) -> Result<(), String> {
+    fn try_write変わった中身(&self, 材料のソースルート: &絶対ディレクトリパス) -> Result<(), String> {
         let 表記 = 材料のソースルート.外部の道具へ渡すパス().to_str().filter(|表記| !表記.contains('\n') && !表記.contains('\r'));
         let 本文 = format!("{}\n", 表記.ok_or("材料のソースルートをUTF-8の1行で表せない")?);
         match self.パス.try_文字列として読む() {
