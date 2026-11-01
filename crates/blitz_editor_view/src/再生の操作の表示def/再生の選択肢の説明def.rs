@@ -8,7 +8,7 @@ impl M不変Data for 再生の選択肢の説明 {}
 impl MValueObject for 再生の選択肢の説明 {}
 impl 再生の選択肢の説明 {
     /// 説明はゲームが答えた文字列を受ける。
-    pub fn new(説明: String) -> Self {
+    pub fn from表記(説明: String) -> Self {
         Self(説明)
     }
     /// 説明は画面へ出す表記を返す。

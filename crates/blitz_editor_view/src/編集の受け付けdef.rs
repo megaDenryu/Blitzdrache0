@@ -7,10 +7,9 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::操作の対象;
 
 /// 編集の受け付けとは、再生の状態から求めた、どの操作の対象を受け付けるかの答えのことである。
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 編集の受け付け {
     /// どの操作の対象も受け付ける。再生していないとき(と再生を持たないとき)の値である。
-    #[default]
     いつでも受け付ける,
     /// 編集のデータを書き換える操作を受け付けない。再生中の値である。
     編集のデータを受け付けない,

@@ -8,7 +8,7 @@ impl M不変Data for 押せない理由の文 {}
 impl MValueObject for 押せない理由の文 {}
 impl 押せない理由の文 {
     /// 理由の文は層6が決めた文字列を受ける。
-    pub fn new(理由: String) -> Self {
+    pub fn from表記(理由: String) -> Self {
         Self(理由)
     }
     /// 理由の文は画面へ出す表記を返す。

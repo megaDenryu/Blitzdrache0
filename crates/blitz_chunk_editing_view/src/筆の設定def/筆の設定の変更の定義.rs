@@ -2,9 +2,10 @@
 
 use blitz_chunk_editing_core::筆の半径;
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::道具の識別子;
 use blitz_math::メートル;
 
-use crate::{筆Kind, 筆の強さ};
+use crate::{筆Kind, 筆の強さ, 造成の名乗り};
 
 /// 筆の設定の変更とは、筆のパネルの操作が発する、種類を選んだ・半径を動かした・強さを動かしたのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -21,6 +22,14 @@ impl M不変Data for 筆の設定の変更 {}
 impl MValueObject for 筆の設定の変更 {}
 
 impl 筆の設定の変更 {
+    /// この変更が移す編集モード(道具)。筆の種類のボタンを押すと造成の道具へ移す。棚は常に見えているため、モードを移さないと選んだ結果が画面へ返らないからである(画面の構成の契約4)。スライダーはモードを移さない。
+    pub fn 移す道具(&self) -> Option<道具の識別子> {
+        match self {
+            Self::種類を選んだ(_) => Some(造成の名乗り.識別子()),
+            Self::半径を動かした(_) | Self::強さを動かした(_) => None,
+        }
+    }
+
     /// 半径のスライダーが返した値(メートル)から作る。スライダーは `筆の設定::半径の範囲` の中の値だけを返すため、半径の検査に落ちる値はスライダーの不変条件が破れたことを表す。
     pub fn from半径のスライダーの値(値: f32) -> Self {
         let 半径 = 筆の半径::try_new(メートル::new(値)).unwrap_or_else(|誤り| panic!("半径のスライダーが半径の範囲の外の値を返した({値}): {誤り}"));

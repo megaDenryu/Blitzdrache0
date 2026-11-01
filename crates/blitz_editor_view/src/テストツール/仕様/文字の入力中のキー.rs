@@ -3,7 +3,7 @@
 use egui::{Event, Key, Modifiers};
 
 use crate::押された順の画面から求めた操作の列def::押された順の画面から求めた操作の列;
-use crate::{履歴の操作, 画面から求めた操作};
+use crate::{再生の有無, 履歴の操作, 画面から求めた操作};
 
 fn キーを押した出来事を作る(修飾キー: Modifiers, キー: Key) -> Event {
     Event::Key {
@@ -29,7 +29,7 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
                 ..egui::RawInput::default()
             },
             |eguiの本体| {
-                押された順の操作の列.この描画のキーを積む(eguiの本体, true);
+                押された順の操作の列.この描画のキーを積む(eguiの本体, true, 再生の有無::持たない);
                 残ったキーの数 += eguiの本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
                 let _ = egui::CentralPanel::default().show(eguiの本体, |ui| {
                     let 反応 = ui.text_edit_singleline(&mut 入力欄の文字列);

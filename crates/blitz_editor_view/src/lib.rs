@@ -125,8 +125,8 @@ mod 再生の操作の表示def;
 mod 再生の有無def;
 #[path = "操作の対象def.rs"]
 mod 操作の対象def;
-#[path = "欄と出来事のウインドウdef.rs"]
-mod 欄と出来事のウインドウdef;
+#[path = "絵を描く欄の前回の状態def.rs"]
+mod 絵を描く欄の前回の状態def;
 #[path = "編集の受け付けdef.rs"]
 mod 編集の受け付けdef;
 pub use エディターの操作の一覧::道具のボタンの説明;

@@ -12,7 +12,7 @@ impl M不変Data for 再生の選択肢の項目 {}
 impl MValueObject for 再生の選択肢の項目 {}
 impl 再生の選択肢の項目 {
     /// 項目は名前と説明を受ける。
-    pub fn new(名前: 再生の選択肢の名前, 説明: 再生の選択肢の説明) -> Self {
+    pub fn from名前と説明(名前: 再生の選択肢の名前, 説明: 再生の選択肢の説明) -> Self {
         Self { 名前, 説明 }
     }
     /// 項目の名前。

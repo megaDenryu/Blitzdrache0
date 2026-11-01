@@ -8,12 +8,12 @@ pub struct 再生の選択肢の位置(usize);
 impl M不変Data for 再生の選択肢の位置 {}
 impl MValueObject for 再生の選択肢の位置 {}
 impl 再生の選択肢の位置 {
-    /// 位置は、先頭を0番目とした一覧の何番目かを受ける。
-    pub const fn new(何番目: usize) -> Self {
-        Self(何番目)
+    /// 位置は、先頭を0番目とした一覧の番号を受ける。
+    pub const fn from番号(番号: usize) -> Self {
+        Self(番号)
     }
-    /// 先頭を0番目とした、一覧の何番目か。
-    pub const fn 何番目か(self) -> usize {
+    /// 先頭を0番目とした、一覧の番号。
+    pub const fn 番号(self) -> usize {
         self.0
     }
 }
