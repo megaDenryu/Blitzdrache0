@@ -9,7 +9,6 @@
 //! assets/terrain_world/ へ25チャンク分の高さ格子と目録ソースを、
 //! assets/vegetation_world/ へ植生の原型glTFと1チャンクの目録ソースを、
 //! assets/part_house_row_world/ へ部品で組んだ家の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
-//! assets/part_tree_row_world/ へ部品で組んだ木の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/terrain_visual_world/ へ目視見本の地面1チャンク分の高さ格子と目録ソースと材質見本の立体のglTFを、
 //! assets/night_lights_world/ へ夜の多光源の地面1チャンク分の高さ格子と目録ソースを、
 //! assets/stone_hut_world/ へ屋内の多光源の平らな地面1チャンク分の高さ格子と目録ソースを、
@@ -32,8 +31,6 @@ mod チャンク世界;
 mod チャンク目録ソース;
 #[path = "ブロック圧縮の対照世界.rs"]
 mod ブロック圧縮の対照世界;
-#[path = "一間四方の骨格の並びの世界.rs"]
-mod 一間四方の骨格の並びの世界;
 #[path = "動作確認のアセット.rs"]
 mod 動作確認のアセット;
 #[path = "四角形のgltf文書.rs"]
@@ -56,8 +53,6 @@ mod 影の検証シーンのgltf文書;
 mod 影の検証シーンのテクスチャ;
 #[path = "影の検証シーンの幾何.rs"]
 mod 影の検証シーンの幾何;
-#[path = "木の並びの世界.rs"]
-mod 木の並びの世界;
 #[path = "材質境界の検収シーンのgltf文書.rs"]
 mod 材質境界の検収シーンのgltf文書;
 #[path = "材質境界の検収シーンの幾何.rs"]

@@ -99,12 +99,25 @@ impl クレート依存の一覧 {
     }
     /// 起点と、起点から通常の依存で辿れるワークスペース内のクレートの名前を集める。起点の宣言が無ければ空を返す。
     pub(super) fn 辿れるクレートを集める(&self, 起点: &クレート名) -> BTreeSet<クレート名> {
+        self.辿る(起点, true)
+    }
+
+    /// 起点と、起点から feature を付けずに辿れるワークスペース内のクレートの名前を集める。`optional = true` の依存は辿らない。起点の宣言が無ければ空を返す。
+    pub(super) fn featureなしで辿れるクレートを集める(&self, 起点: &クレート名) -> BTreeSet<クレート名> {
+        self.辿る(起点, false)
+    }
+
+    fn 辿る(&self, 起点: &クレート名, featureで開く依存を辿るか: bool) -> BTreeSet<クレート名> {
         let mut 辿れるクレート = BTreeSet::new();
         let mut 待つクレート = vec![起点.clone()];
         while let Some(現在) = 待つクレート.pop() {
             let Some(宣言) = self.宣言一覧.get(&現在) else { continue };
             if 辿れるクレート.insert(現在) {
-                待つクレート.extend(宣言.依存一覧().iter().cloned());
+                if featureで開く依存を辿るか {
+                    待つクレート.extend(宣言.依存一覧().iter().cloned());
+                } else {
+                    待つクレート.extend(宣言.iter_featureなしの依存list().cloned());
+                }
             }
         }
         辿れるクレート

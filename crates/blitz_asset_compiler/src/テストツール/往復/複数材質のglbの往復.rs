@@ -52,7 +52,7 @@ fn 読み戻す() -> blitz_engine::シーンデータ {
     }
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「glTF の入力契約の検査と読み取り」
+// 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「6. glTF の読み取り」
 #[test]
 fn 二つのプリミティブがインデックス区間とスロットを分けて持つ() {
     let 読み取り = 読み戻す();
@@ -72,7 +72,7 @@ fn 二つのプリミティブがインデックス区間とスロットを分�
     assert_eq!(メッシュ.プリミティブ列[1].材質スロット.番号を返す(), 1);
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「glTF の入力契約の検査と読み取り」
+// 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「6. glTF の読み取り」
 #[test]
 fn 材質集合が入力の2材質をスロット順に持つ() {
     let 読み取り = 読み戻す();

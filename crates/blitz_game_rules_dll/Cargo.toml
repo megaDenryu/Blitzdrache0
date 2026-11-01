@@ -16,3 +16,7 @@ workspace = true
 [dependencies]
 blitz_game_rules = { path = "../blitz_game_rules" }
 blitz_engine_shared = { path = "../blitz_engine_shared" }
+
+# 開発中のビルド(playtest-build)だけが付ける。ゲームのクレートの見せる処理を有効にする。
+[features]
+editor = ["blitz_game_rules/editor"]

@@ -22,6 +22,12 @@ impl 目的地番号 {
         Self(self.0 + 1)
     }
 
+    /// 道順の添字から番号を作る。再生中にインスペクターから書き込まれた番号が、道順の範囲に収まるかは呼び出し側が確かめる。
+    #[cfg(feature = "editor")]
+    pub fn from添字(添字: usize) -> Self {
+        Self(添字)
+    }
+
     /// 目的地の列の添字として使うための取り出し。
     pub fn 添字(self) -> usize {
         self.0

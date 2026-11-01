@@ -44,6 +44,18 @@ mod 保存先def;
 mod 保存先と保存した時点def;
 #[path = "入出力の向きdef.rs"]
 mod 入出力の向きdef;
+#[path = "再生中の世界の見せ方def.rs"]
+mod 再生中の世界の見せ方def;
+#[path = "再生中の世界への書き込みdef.rs"]
+mod 再生中の世界への書き込みdef;
+#[path = "再生中の欄の名前def.rs"]
+mod 再生中の欄の名前def;
+#[path = "再生中の欄の識別子def.rs"]
+mod 再生中の欄の識別子def;
+#[path = "再生中の物def.rs"]
+mod 再生中の物def;
+#[path = "再生中の物の名前def.rs"]
+mod 再生中の物の名前def;
 #[path = "履歴の上限の件数def.rs"]
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
@@ -76,8 +88,12 @@ mod 欄の変更def;
 mod 欄の数値def;
 #[path = "欄の書き換えの可否def.rs"]
 mod 欄の書き換えの可否def;
+#[path = "欄の番号def.rs"]
+mod 欄の番号def;
 #[path = "欄の見出しdef.rs"]
 mod 欄の見出しdef;
+#[path = "欄の選択肢def.rs"]
+mod 欄の選択肢def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
 #[path = "編集ファイルの版def.rs"]
@@ -105,6 +121,12 @@ pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
 pub use 保存先def::{保存先, 保存先の入出力Error};
 pub use 入出力の向きdef::入出力の向き;
+pub use 再生中の世界の見せ方def::再生中の世界の見せ方;
+pub use 再生中の世界への書き込みdef::再生中の世界への書き込み;
+pub use 再生中の欄の名前def::再生中の欄の名前;
+pub use 再生中の欄の識別子def::再生中の欄の識別子;
+pub use 再生中の物def::再生中の物;
+pub use 再生中の物の名前def::再生中の物の名前;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の通し番号def::履歴の通し番号;
@@ -119,7 +141,9 @@ pub use 欄の値def::欄の値;
 pub use 欄の変更def::欄の変更;
 pub use 欄の数値def::{欄の数値, 欄の数値の置き換えError};
 pub use 欄の書き換えの可否def::欄の書き換えの可否;
+pub use 欄の番号def::欄の番号;
 pub use 欄の見出しdef::欄の見出し;
+pub use 欄の選択肢def::欄の選択肢;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの版def::編集ファイルの版;
 pub use 適用した結果def::適用した結果;

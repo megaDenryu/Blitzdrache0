@@ -34,7 +34,7 @@
 
 - `起動設定` は、描画実行に必要な設定一式を保持する。各項目はCLI引数に対応する。
 - `--scene <シーン名>` は表示する起動時シーンを指定する。既定値は平面板の世界(`quad`)である。
-  - 単独のシーン名: 平面板 `quad`、ヘルメット `helmet`、影の検収世界 `shadow_scene`、キツネ `fox`、材質差し替え `material_reload`、間接照明 `indirect_probe`、両視錐台外の群 `instance_all_culled`、地形の起点 `terrain_origin`、地形の目視見本 `terrain_visual`、地形の場所巡り `terrain_fox_tour`、地形のエディター `terrain_editor_world`、地形の夜灯り `terrain_night_lights`、部品で組んだ家の並びの小物 `prop_part_house_row`、部品で組んだ木の並びの小物 `prop_part_tree_row`、部品で組んだ一間四方の骨格の並びの小物 `prop_part_frame_row`、石の小屋の屋内の小物 `prop_stone_hut_interior`、床を同居させた植生の検収世界 `vegetation_cull`・`vegetation_single`。
+  - 単独のシーン名: 平面板 `quad`、ヘルメット `helmet`、影の検収世界 `shadow_scene`、キツネ `fox`、材質差し替え `material_reload`、間接照明 `indirect_probe`、両視錐台外の群 `instance_all_culled`、地形の起点 `terrain_origin`、地形の目視見本 `terrain_visual`、地形の場所巡り `terrain_fox_tour`、地形のエディター `terrain_editor_world`、地形の夜灯り `terrain_night_lights`、部品で組んだ家の並びの小物 `prop_part_house_row`、石の小屋の屋内の小物 `prop_stone_hut_interior`、床を同居させた植生の検収世界 `vegetation_cull`・`vegetation_single`。
   - 接頭辞で選ぶ世界: 植生の検収世界 `vegetation_*`、小物世界 `prop_*`、地形世界 `terrain_*`、二材質の検収世界 `multi_material*`、テクスチャ圧縮の検収世界 `texture_compression*`。
   - 名前にも接頭辞にも当たらない文字列も、拒まずにシーン名として受け付け、どの設定も既定のままの世界になる。
 - `--game <ゲーム名>` は遊ぶゲームを指定する。`fox_tour`(キツネの場所巡り)、`fox_tour_scripted`(決定的な台本の操作で回すキツネの場所巡り)、`walk_only`(歩くだけ)の3つを受け付ける。未指定時はゲームを遊ばない。
@@ -65,14 +65,14 @@
 - ストリーミング:
   - `--streaming` はチャンクストリーミングを有効化する(既定は無効)。
   - `--streaming-route` は位置源を固定経路にする。`--streaming-route-start-east-meters`、`--streaming-route-start-south-meters`、`--streaming-route-end-east-meters`、`--streaming-route-end-south-meters`、`--streaming-route-meters-per-frame` で経路を指定する。
-  - `--ow3-dod-route` は大規模世界定点巡回経路を、`--instance-stream-route` はインスタンスストリーム経路を選ぶ。
+  - `--instance-stream-route` はインスタンスストリーム経路を選ぶ。
   - `--streaming-ram-limit <バイト数>` はRAM上限を指定する(既定400バイト。検証用の暫定値)。
   - `--streaming-vram-limit <バイト数>` はVRAM上限を指定する(既定4096バイト。検証用の暫定値)。
   - `--streaming-preload-radius <半径>` は先読み半径を指定する(既定1、上限16)。
   - `--streaming-loader-workers <数>`、`--streaming-request-capacity <数>`、`--streaming-completion-capacity <数>` は読込設定を指定する。
 - フレームダンプ:
   - `--dump-frame <基準名>` は最終フレームの提示画像、`--dump-hdr-frame <基準名>` は圧縮前の高ダイナミックレンジ中間画像、`--dump-depth-frame <基準名>` は最終深度画像の書き出しを指定する。1回の起動で選べるのは多くて1つであり、重複指定は排他エラーになる。
-- 検証計画: `--window-rebuild`、`--shader-reload`、`--bundle-roundtrip`、`--scene-rect`、`--ui-only-alternation`、`--two-views`、`--parallel-full-view`、`--two-windows` は直に検証計画を指定する。
+- 検証計画: `--window-rebuild`、`--shader-reload`、`--bundle-roundtrip`、`--scene-rect`、`--ui-only-alternation`、`--parallel-full-view`、`--two-windows` は直に検証計画を指定する。
 - 未知の引数: 未知のオプションやフラグはエラーにならず黙って無視される(判断 J2)。
 - 組み合わせの検査と時点の区別:
   - CLI解析時(`try_引数を解析する`): 段差走査実行におけるフレームダンプ先指定の必須検査、`--local-visibility-shape` とフレームダンプの排他検査、固定経路の有限性および正値検査を行い、違反時は `起動引数の解析Error` を返す。`--lod-crack-missing` を `--lod-crack-pair` より前に書いた場合も、解析中にエラーになる。空の代表画素(`--report-sky-pixel`)と自動露出(`--report-auto-exposure`)の検収は、逆にフレームダンプの指定を要る。
@@ -173,7 +173,7 @@
 
 - チャンクストリーミングの有効化: `--streaming` を指定した起動でのみ有効化される(既定は無効)。
 - メモリ上限と先読み: 既定のメモリ上限は RAM 400バイト、VRAM 4096バイトである(検証用の暫定値)。先読み半径の既定値は1、上限は16である。
-- 位置源と読込設定: 既定の位置源はカメラ視点である（ゲームを遊ぶ起動ではプレイヤー位置、遊ばない起動ではカメラ視点が自動で選ばれる）。CLI引数により固定経路(`--streaming-route`)や定点巡回経路(`--ow3-dod-route`、`--instance-stream-route`)を指定できる。読込器のワーカー数やキュー容量もCLI引数で指定できる。
+- 位置源と読込設定: 既定の位置源はカメラ視点である（ゲームを遊ぶ起動ではプレイヤー位置、遊ばない起動ではカメラ視点が自動で選ばれる）。CLI引数により固定経路(`--streaming-route`)やインスタンスストリーム経路(`--instance-stream-route`)を指定できる。読込器のワーカー数やキュー容量もCLI引数で指定できる。
 - `実行時アセット置き場` は、カタログ・チャンク目録・生成物の配置ディレクトリを管理する。
 - ストリーミングの調停と資源の配線(カタログの持ち主)は動いている世界(`blitz_running_world`)が持つ。`blitz_app` は、起動引数からストリーミングの構成値を組んで渡し、進行の報告(`--report-streaming`)を値で受けて出す。
 - `ストリーミング配線` は、プレイヤーの大域位置(または固定経路)を中心に、指定されたメモリ上限の範囲で周囲のチャンクの読み込み・保持・破棄を調停する。
@@ -208,7 +208,7 @@
   - 平面板の計画は、平面板の世界(`quad`)のほか、`terrain_origin`、名前で選ばれない `terrain_*`、どの名前にも当たらないシーン名でも使われる。この計画は、ウィンドウ自己操作(480×360への縮小リサイズ、最小化、復帰)、監視対象シェーダーやアセットの書き換えとホットリロード待ち合わせ、描画束の往復(解除と載せ直し)、初期色判定などを行う。注意: 平面板の計画はリポジトリのシェーダーファイルと既存の生成物を直接書き換える。上に挙げたどの世界を `--frames` で動かしても書き換わる。
   - ヘルメット、影の検収世界、キツネの世界など一部の世界は、それぞれの固有計画(自己操作や特定判定)を持つ。
 - 画素判定: 読み戻した画像(提示画像・高ダイナミックレンジ画像・深度画像)について、指定位置のピクセル値、影領域と日向領域の輝度比、アニメーションによる差分、矩形領域の境界などを機械判定する。
-- 検証計画: 二つの視点(左右分割)、二つのウインドウ、シーンの矩形、UIだけの描画との交互など、特定の検証シナリオを実行する。
+- 検証計画: 二つのウインドウ、シーンの矩形、UIだけの描画との交互など、特定の検証シナリオを実行する。
 
 根拠: `crates/blitz_app/src/smoke.rs`・`crates/blitz_app/src/smoke/execution.rs`・`crates/blitz_app/src/smoke/画素の判定.rs`・`crates/blitz_app/src/smoke/世界ごとの計画.rs`・`crates/blitz_app/src/app/自己操作の配線def.rs`。
 
@@ -218,7 +218,6 @@
   - `game`: `--game` を指定し、かつゲームが進行要約を持つ場合(キツネの場所巡り)に出力される(歩くだけは要約を持たないため出力されない)。出力項目はゲーム更新回数、最後の進行段階、到達済みの目的地、プレイヤーの大域位置、カメラの大域位置、最後の移動状態、問い合わせ件数、刻みの所要時間、世界の形の版などである(移動距離は出力しない)。
   - `--report-gpu-times`: パス別GPU時間の平均・中央値・95パーセンタイル。
   - `--report-gpu-frame-times`: フレームごとの生のパス別GPU時間標本。
-  - `--report-pass-order`: 最終フレームで積まれたパス名の順序。
   - `--report-atmosphere-passes`: 大気のベイク済み画像生成パス数、間接照明生成パス数・見込み、空中遠近の最遠距離、遠方環境の鍵、太陽天頂区間の記録を出力する。
   - `--report-memory`: Vulkanメモリ用途別確保量・上限。
   - `--report-draw-issue`: 最終フレームのパス別描画発行数・候補数・可視個体数。

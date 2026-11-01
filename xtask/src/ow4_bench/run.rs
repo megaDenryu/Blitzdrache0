@@ -46,7 +46,7 @@ pub(super) fn try_走らせる(
     try_起動引数で走らせる(出力先, 名前, &引数一覧)
 }
 
-pub(super) fn try_起動引数で走らせる(出力先: &計測の出力のパス, 名前: &str, 引数一覧: &[String]) -> Result<一回の実行, 物量計測Error> {
+fn try_起動引数で走らせる(出力先: &計測の出力のパス, 名前: &str, 引数一覧: &[String]) -> Result<一回の実行, 物量計測Error> {
     let 標準出力先 = 出力先.実行のログのファイル(名前.to_string());
     let 引数参照: Vec<&str> = 引数一覧.iter().map(String::as_str).collect();
     println!("[xtask] 計測実行{名前}: {}", 引数参照.join(" "));

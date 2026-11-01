@@ -11,3 +11,7 @@ pub use crate::世界実行def::刻み境界で確定したプレイヤーdef::�
 pub use crate::世界実行def::地面の高さ;
 pub use crate::世界実行def::観測の記録::移動の観測の要約;
 pub use crate::時間def::固定刻みの番号;
+pub use crate::見せる名前の生成errordef::見せる名前の生成Error;
+pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
+pub use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};

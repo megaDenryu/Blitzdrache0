@@ -8,11 +8,11 @@
 use blitz_chunk_editing_core::地表材質::{地表材質の層, 材質の押し当て, 筆の流量};
 use blitz_chunk_editing_core::筆の半径;
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{棚のカードを組む, 道具を選ぶボタンを組む};
+use blitz_editor_view::{棚のカードを組む, 道具の識別子, 道具を選ぶボタンを組む};
 use blitz_math::メートル;
 use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
 
-use crate::地面の上の点;
+use crate::{地表ペイントの名乗り, 地面の上の点};
 
 /// 材質の筆の設定とは、塗る地表材質の層と筆の半径と筆の流量の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -120,6 +120,14 @@ impl M不変Data for 材質の筆の設定の変更 {}
 impl MValueObject for 材質の筆の設定の変更 {}
 
 impl 材質の筆の設定の変更 {
+    /// この変更が移す編集モード(道具)。層のボタンを押すと地表ペイントの道具へ移す。棚は常に見えているため、モードを移さないと選んだ結果が画面へ返らないからである(画面の構成の契約4)。スライダーはモードを移さない。
+    pub fn 移す道具(&self) -> Option<道具の識別子> {
+        match self {
+            Self::層を選んだ(_) => Some(地表ペイントの名乗り.識別子()),
+            Self::半径を動かした(_) | Self::流量を動かした(_) => None,
+        }
+    }
+
     /// 半径のスライダーが返した値(メートル)を1メートル刻みへ丸めて作る。スライダーは範囲の中の値だけを返すため、検査に落ちる値はスライダーの不変条件が破れたことを表す。
     pub fn from半径のスライダーの値(値: f32) -> Self {
         let 半径 = 筆の半径::try_new(メートル::new(値.round())).unwrap_or_else(|誤り| panic!("材質の筆の半径のスライダーが範囲の外の値を返した({値}): {誤り}"));

@@ -40,6 +40,7 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
     fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {
         self.閉じる要求.on待機に入る();
         self.メニューの終了を進める(イベントループ);
+        self.再生を始める求めがあれば手順を順に行う(イベントループ);
         if let Some(ウィンドウ) = &mut self.ウィンドウ {
             ウィンドウ.on待機に入る前(イベントループ);
         }

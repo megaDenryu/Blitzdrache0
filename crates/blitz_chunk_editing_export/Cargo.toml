@@ -1,0 +1,19 @@
+[package]
+name = "blitz_chunk_editing_export"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 編集中の世界(世界のファイル)を、アセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼くクレート。エディターの層(blitz_editor*)と描画を知らない。
+# 参照: _doc/設計/試遊の編集した世界の再生の実装の設計.md の2節と3.2
+[dependencies]
+blitz_asset_compiler = { path = "../blitz_asset_compiler" }
+blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
+blitz_design = { path = "../blitz_design" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_file = { path = "../blitz_file" }
+blitz_math = { path = "../blitz_math" }
+thiserror = { workspace = true }
+

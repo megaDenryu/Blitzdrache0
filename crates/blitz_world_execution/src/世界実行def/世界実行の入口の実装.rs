@@ -19,24 +19,32 @@
 
 use std::time::Duration;
 
-use blitz_engine::カタログ;
-use blitz_engine::高さ場::{高さ場の読み口, 高さ場の読み込みError};
+use blitz_engine::{
+    カタログ,
+    高さ場::{高さ場の読み口, 高さ場の読み込みError},
+};
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
-use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
-use blitz_render::{動く個体の宣言, 描画束ID};
+use blitz_render::{フレーム描画入力def::動く個体の大域の位置と向きの指定, 動く個体の宣言, 描画束ID};
 
 use super::contract::{
     この描画のカメラの入力, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み入力, 刻み結果, 描画供給, 移動とカメラの計器, 表示距離の指示, 読込済みチャンクの形の出どころ
 };
-use super::ゲームの規則;
-use super::ゲームの規則def::{ゲームの周期, ゲームへの刻み入力};
-use super::世界の形のポート::エンジンの問い合わせを包んだ世界の形を尋ねる口;
-use super::世界実行;
-use super::世界実行の入口;
-use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
-use crate::操作入力の配り::刻みごとの操作入力;
-use crate::時間def::{固定刻みの番号, 描画補間の割合};
+use super::{
+    ゲームの規則,
+    ゲームの規則def::{ゲームの周期, ゲームへの刻み入力},
+    世界の形のポート::エンジンの問い合わせを包んだ世界の形を尋ねる口,
+    世界実行, 世界実行の入口,
+};
+use crate::{
+    ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind,
+    操作入力の配り::刻みごとの操作入力,
+    時間def::{固定刻みの番号, 描画補間の割合},
+};
+use crate::{
+    見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError},
+    見せる物def::見せる物List,
+};
 
 impl<G: ゲームの規則> 世界実行の入口 for 世界実行<G> {
     fn 操作入力の受け取り(&self) -> ゲームの操作入力の受け取りKind {
@@ -135,12 +143,18 @@ impl<G: ゲームの規則> 世界実行の入口 for 世界実行<G> {
         };
         self.ゲーム.on高さ場を差し替えた(&読み口);
         self.高さ場の読み口 = 読み口;
-        if let Some(確定したプレイヤー) = self.ゲーム.刻み境界で確定したプレイヤー() {
-            self.台帳.跳ばしたプレイヤーを前後とも書き込む(確定したプレイヤー);
-        }
+        self.set台帳の前と現在の確定したプレイヤー();
     }
 
     fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
         self.台帳.find束の動く個体の宣言(束id)
+    }
+
+    fn to見せる物list(&self) -> 見せる物List {
+        self.ゲーム.to見せる物list()
+    }
+
+    fn try_apply見せる欄への書き込み(&mut self, 命令: 見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
+        self.try_apply書き込みを確かめて当て台帳を合わせる(命令)
     }
 }

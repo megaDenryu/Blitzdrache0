@@ -48,3 +48,13 @@ mod 操作入力の配り;
 mod 操作入力の配りtest準備;
 #[path = "時間def.rs"]
 mod 時間def;
+#[path = "見せる名前の生成errordef.rs"]
+mod 見せる名前の生成errordef;
+#[path = "見せる欄def.rs"]
+mod 見せる欄def;
+#[path = "見せる欄への書き込みcommanddef.rs"]
+mod 見せる欄への書き込みcommanddef;
+#[path = "見せる物def.rs"]
+mod 見せる物def;
+#[path = "遊べる世界kinddef.rs"]
+mod 遊べる世界kinddef;

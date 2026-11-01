@@ -39,6 +39,7 @@ members = [
     "crates/blitz_app",
     "crates/blitz_editor_view",
     "crates/blitz_chunk_editing_view",
+    "crates/blitz_chunk_editing_export",
     "crates/blitz_editor",
     "crates/editor_server",
     "xtask",
@@ -123,4 +124,12 @@ opt-level = 2
 # 開発中のビルドの記録のクレートは、数百MBのファイルの内容を畳み込むため、開発中のビルドでも最適化する。最適化しない計算では1回に秒単位かかる。
 # ワークスペースのクレートは上の "*" の対象外なので、名前で指定する。参照: _doc/設計/試遊のDLLの実装の設計.md の2節
 [profile.dev.package.blitz_dev_build_record]
+opt-level = 2
+
+# 再生のための書き出しは、編集中の世界(散布の個体が約2万)を変換して焼くあいだ利用者を待たせるため、変換と焼きのクレートを開発中のビルドでも最適化する。最適化しない計算では1回に2〜4秒かかった。参照: _doc/設計/試遊の編集した世界の再生の実装の設計.md の4節
+[profile.dev.package.blitz_chunk_editing_export]
+opt-level = 2
+[profile.dev.package.blitz_chunk_editing_core]
+opt-level = 2
+[profile.dev.package.blitz_asset_compiler]
 opt-level = 2

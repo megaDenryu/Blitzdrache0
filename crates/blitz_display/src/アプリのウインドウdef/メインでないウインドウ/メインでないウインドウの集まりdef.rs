@@ -4,24 +4,23 @@
 //! 番号はレンダラーより先に消す必要があるため、アプリのウインドウの破棄が `全部をレンダラーへ返す` を呼ぶ。
 //! 参照: `_doc/設計/レンダラーとアプリのウインドウのAPI.md`「操作」の「ウインドウの描画先を作る・消す」と「アプリのウインドウ」。
 
+use blitz_render::{UI描画データ, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
 use std::cell::RefCell;
 use std::rc::Rc;
-use std::sync::Arc;
-
-use blitz_render::{UI描画データ, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
 
 use super::super::{アプリのウインドウError, 点あたり画素数};
 use super::メインでないウインドウのUI;
+use super::メインでないウインドウの描画先mapdef::メインでないウインドウの描画先Map;
 use super::メインでないビューポートの表def::{ビューポートが受けた出来事, メインでないビューポートの表, 入れ子の描画の図形, 開いたビューポート};
 use super::即時のビューポートを描く役::即時のビューポートを描く役を登録する;
 
-/// メインでないウインドウの集まりとは、メインでないビューポートの表と、ビューポートごとのウインドウの描画先の番号の組のことである。開き閉じのたびに書き換え、使い切る番号を持つため、設計解釈マーカーを付けない。
+/// メインでないウインドウの集まりとは、メインでないビューポートの表と、ビューポートごとのウインドウの描画先の番号の表の組のことである。開き閉じのたびに書き換えるため、設計解釈マーカーを付けない。
 pub struct メインでないウインドウの集まり {
     表: Rc<RefCell<メインでないビューポートの表>>, // 即時のビューポートを描く役と共有する
-    描画先: egui::ViewportIdMap<ウインドウの描画先の番号>,
+    描画先: メインでないウインドウの描画先Map,
 }
 
 impl メインでないウインドウの集まり {
@@ -29,9 +28,7 @@ impl メインでないウインドウの集まり {
     pub(in crate::アプリのウインドウdef) fn new(本体: &egui::Context) -> Self {
         let 表 = Rc::new(RefCell::new(メインでないビューポートの表::default()));
         即時のビューポートを描く役を登録する(本体, &表);
-        Self {
-            表, 描画先: egui::ViewportIdMap::default()
-        }
+        Self { 表, 描画先: Default::default() }
     }
 
     pub(in crate::アプリのウインドウdef) fn 表(&self) -> &RefCell<メインでないビューポートの表> {
@@ -40,18 +37,26 @@ impl メインでないウインドウの集まり {
 
     /// ビューポートのウインドウの描画先。まだ OS のウインドウを作っていなければ無い。
     pub fn 描画先(&self, 識別子: egui::ViewportId) -> Option<&ウインドウの描画先の番号> {
-        self.描画先.get(&識別子)
+        self.描画先.番号(識別子)
     }
 
-    // OS の出来事をそのウインドウのビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いウインドウなら無い。
+    // OS のウインドウを開いているメインでないビューポートを、egui の入力へ何も渡さずに探す。表に無いウインドウなら無い。
+    pub(in crate::アプリのウインドウdef) fn findウインドウのビューポート(&self, ウインドウ: WindowId) -> Option<egui::ViewportId> {
+        self.表.borrow().findウインドウのビューポート(ウインドウ)
+    }
+
+    // OS の出来事を、それが来たウインドウを開いているビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いビューポートなら無い。
     pub(in crate::アプリのウインドウdef) fn try_on出来事(
-        &mut self, ウインドウ: WindowId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
+        &mut self,
+        ビューポートの識別子: egui::ViewportId,
+        出来事: &WindowEvent,
+        レンダラー: &mut レンダラー,
     ) -> Result<Option<ビューポートが受けた出来事>, アプリのウインドウError> {
-        let Some(受けた) = self.表.borrow_mut().on出来事(ウインドウ, 出来事) else {
+        let Some(受けた) = self.表.borrow_mut().on出来事(ビューポートの識別子, 出来事) else {
             return Ok(None);
         };
-        if let (WindowEvent::Resized(寸法), Some(番号)) = (出来事, self.描画先.get(&受けた.識別子())) {
-            レンダラー.try_ウインドウの描画先の寸法変更を通知する(番号, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
+        if let WindowEvent::Resized(寸法) = 出来事 {
+            self.描画先.try_寸法の変更を知らせる(受けた.識別子(), ウィンドウ寸法::new(寸法.width, 寸法.height), レンダラー)?;
         }
         Ok(Some(受けた))
     }
@@ -67,8 +72,7 @@ impl メインでないウインドウの集まり {
         let 要求 = self.表.borrow().作る要求();
         for (識別子, 設定) in &要求 {
             let 開いた = 開いたビューポート::try_ウインドウを作って開く(イベントループ, 本体, *識別子, 設定, 持ち主)?;
-            let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = 開いた.ウインドウ().clone();
-            self.描画先.insert(*識別子, レンダラー.try_ウインドウの描画先を作る(ハンドルの元, 開いた.物理寸法())?);
+            self.描画先.try_作る(*識別子, &開いた, レンダラー)?;
             self.表.borrow_mut().ウインドウを開いた(*識別子, 開いた);
         }
         Ok(!要求.is_empty())
@@ -80,12 +84,7 @@ impl メインでないウインドウの集まり {
         レンダラー: &mut レンダラー,
         描画データにする: impl Fn(入れ子の描画の図形) -> (UI描画データ, 点あたり画素数),
     ) -> Result<Vec<メインでないウインドウのUI>, アプリのウインドウError> {
-        let 外した = self.表.borrow_mut().描かれなかったビューポートを外す();
-        for 識別子 in 外した {
-            if let Some(番号) = self.描画先.remove(&識別子) {
-                レンダラー.try_ウインドウの描画先を消す(番号)?;
-            }
-        }
+        self.描画先.try_外した分を返す(self.表.borrow_mut().描かれなかったビューポートを外す(), レンダラー)?;
         let 描いた = self.表.borrow_mut().描いた順の図形を引き取る();
         Ok(描いた
             .into_iter()
@@ -98,29 +97,27 @@ impl メインでないウインドウの集まり {
 
     /// OS のウインドウを開いたメインでないウインドウの今の物理寸法の並び。検証の計画が、寸法の変更が届いたかを確かめるために読む。
     pub fn 物理寸法の並び(&self) -> Vec<ウィンドウ寸法> {
-        self.表.borrow().iter開いたビューポート().map(開いたビューポート::物理寸法).collect()
+        self.表.borrow().iter開いたビューポート().map(|(_, 開いた)| 開いた.物理寸法()).collect()
     }
 
     /// OS のウインドウを開いたメインでないウインドウのそれぞれへ、中の大きさの変更を OS へ頼む。変わった寸法は、後で届く寸法の変更の出来事がそのウインドウの描画先へ知らせる。検証の計画が使う。
     pub fn 寸法の変更を頼む(&self, 寸法: ウィンドウ寸法) {
-        for 開いた in self.表.borrow().iter開いたビューポート() {
+        for (_, 開いた) in self.表.borrow().iter開いたビューポート() {
             let _ = 開いた.ウインドウ().request_inner_size(winit::dpi::PhysicalSize::new(寸法.幅(), 寸法.高さ()));
         }
     }
 
     /// OS のウインドウを開いたメインでないウインドウのそれぞれへ、閉じるボタンを押したときと同じ閉じる要求を渡す。次の描画で容器がウインドウを閉じる操作を返し、その次の描画の終わりまでに OS のウインドウと描画先が消える。メインのウインドウには渡さない。検証の計画が使う。
     pub fn 閉じる要求を渡す(&self) {
-        let ウインドウ: Vec<WindowId> = self.表.borrow().iter開いたビューポート().map(|開いた| 開いた.ウインドウ().id()).collect();
+        let 開いた識別子list: Vec<egui::ViewportId> = self.表.borrow().iter開いたビューポート().map(|(識別子, _)| 識別子).collect();
         let mut 表 = self.表.borrow_mut();
-        for 識別子 in ウインドウ {
+        for 識別子 in 開いた識別子list {
             let _ = 表.on出来事(識別子, &WindowEvent::CloseRequested);
         }
     }
 
-    /// 全部の描画先をレンダラーへ返す。アプリのウインドウの破棄のときに、レンダラーより先に1回だけ呼ぶ。失敗を返す先が無いため、失敗したときはレンダラーの破棄の検査が残った番号を報告する。
+    /// 全部の描画先をレンダラーへ返す。アプリのウインドウの破棄のときに、レンダラーより先に1回だけ呼ぶ。
     pub(in crate::アプリのウインドウdef) fn 全部をレンダラーへ返す(&mut self, レンダラー: &mut レンダラー) {
-        for (_, 番号) in self.描画先.drain() {
-            let _ = レンダラー.try_ウインドウの描画先を消す(番号);
-        }
+        self.描画先.全部をレンダラーへ返す(レンダラー);
     }
 }

@@ -14,12 +14,18 @@ mod キツネのプレイヤー;
 mod キツネの場所巡りdef;
 #[path = "ゲーム操作の出どころdef.rs"]
 mod ゲーム操作の出どころdef;
+#[cfg(feature = "editor")]
+#[path = "プレイヤーを見せる.rs"]
+mod プレイヤーを見せる;
 #[path = "再生の選択肢def.rs"]
 mod 再生の選択肢def;
 #[path = "操作の台本.rs"]
 mod 操作の台本;
 #[path = "歩くだけdef.rs"]
 mod 歩くだけdef;
+#[cfg(feature = "editor")]
+#[path = "見せる物の組み立て.rs"]
+mod 見せる物の組み立て;
 #[path = "読込時の向き.rs"]
 mod 読込時の向き;
 

@@ -1,5 +1,5 @@
 //! 布のXPBD参照比較の検収が返す型付きエラー。破れうる前提を選択肢で数え上げ、どの前提が破れたかを型で言う。
-//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く(様式は`描画対象が無いときの布/error.rs`に倣う)。
+//! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
 //! 人が読む1文へ写すのは`display`が持つ。
 
 #[path = "error/display.rs"]

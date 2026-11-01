@@ -14,5 +14,9 @@ blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 
+# 再生中のインスペクターへ見せる処理。開発中のビルド(ゲームのDLL)だけが付け、配布するゲームのビルドは付けない。
+[features]
+editor = []
+
 [dev-dependencies]
 blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }

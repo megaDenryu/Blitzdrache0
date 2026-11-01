@@ -20,6 +20,8 @@ use crate::世界実行def::contract::{
 use crate::世界実行def::世界実行の入口;
 use crate::世界実行def::刻みごとの操作入力;
 use crate::時間def::{固定刻みの番号, 描画補間の割合};
+use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+use crate::見せる物def::見せる物List;
 
 impl 世界実行の入口 for 遊ばない起動の世界実行 {
     fn 操作入力の受け取り(&self) -> ゲームの操作入力の受け取りKind {
@@ -82,5 +84,13 @@ impl 世界実行の入口 for 遊ばない起動の世界実行 {
 
     fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
         self.台帳.find束の動く個体の宣言(束id)
+    }
+
+    fn to見せる物list(&self) -> 見せる物List {
+        見せる物List::empty()
+    }
+
+    fn try_apply見せる欄への書き込み(&mut self, 命令: 見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
+        Err(命令.to物が無いerror())
     }
 }

@@ -3,6 +3,7 @@
 
 use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
+use crate::ビルドの記録の識別def::ビルドの記録の識別;
 use crate::動いているビルドの記載def::動いているビルドの記載;
 use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind, 開発中のビルド置き場のパス};
 use blitz_file::絶対ファイルパス;
@@ -12,6 +13,7 @@ use std::os::windows::fs::OpenOptionsExt;
 
 pub(crate) struct 照合済みのゲームDLL {
     パス: 絶対ファイルパス,
+    記録の識別: ビルドの記録の識別, // 照合に使った置き場のビルドの記録
     _開いたファイル: File,
 }
 
@@ -37,11 +39,16 @@ impl 照合済みのゲームDLL {
         ファイル.check記載(&記録, 識別値)?;
         Ok(Self {
             パス: ファイル.パス().clone(),
+            記録の識別: ビルドの記録の識別::from記録(記録),
             _開いたファイル: 開いたファイル,
         })
     }
 
     pub(crate) fn パス(&self) -> &絶対ファイルパス {
         &self.パス
+    }
+
+    pub(crate) fn 記録の識別(&self) -> &ビルドの記録の識別 {
+        &self.記録の識別
     }
 }

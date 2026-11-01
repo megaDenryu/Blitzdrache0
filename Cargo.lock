@@ -441,6 +441,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_chunk_editing_export"
+version = "0.1.0"
+dependencies = [
+ "blitz_asset_compiler",
+ "blitz_chunk_editing_core",
+ "blitz_design",
+ "blitz_engine",
+ "blitz_file",
+ "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_chunk_editing_view"
 version = "0.1.0"
 dependencies = [
@@ -511,8 +524,10 @@ version = "0.1.0"
 dependencies = [
  "blitz_appearance",
  "blitz_chunk_editing_core",
+ "blitz_chunk_editing_export",
  "blitz_chunk_editing_view",
  "blitz_design",
+ "blitz_dev_build_record",
  "blitz_display",
  "blitz_editor_core",
  "blitz_editor_gateway",
@@ -526,9 +541,11 @@ dependencies = [
  "blitz_log",
  "blitz_math",
  "blitz_render",
+ "blitz_running_world",
  "blitz_scene_conversion",
  "blitz_spec_editing_web",
  "blitz_story_editing_web",
+ "blitz_world_execution",
  "log",
  "sengen_egui",
  "serde",
@@ -673,6 +690,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_appearance",
  "blitz_engine",
+ "blitz_file",
  "blitz_game",
  "blitz_math",
  "blitz_render",

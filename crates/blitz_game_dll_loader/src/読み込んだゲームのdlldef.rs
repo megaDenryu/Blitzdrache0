@@ -4,6 +4,7 @@ use crate::dllに属する値def::DLLに属する値;
 use crate::dllの世界実行def::DLLの世界実行;
 use crate::dllの持ち主def::DLLの持ち主;
 use crate::ゲームのDLLの操作Error;
+use crate::ビルドの記録の識別def::ビルドの記録の識別;
 use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 use blitz_dev_build_record::開発中のビルド置き場のパス;
 use blitz_file::絶対ファイルパス;
@@ -13,22 +14,35 @@ use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口, 
 pub struct 読み込んだゲームのDLL {
     入口: DLLに属する値<Box<dyn ゲームのDLLの入口>>,
     選択肢list: 再生の選択肢List,
+    記録の識別: ビルドの記録の識別,
 }
 
 impl 読み込んだゲームのDLL {
     /// 動いているエディターの実行ファイルと、そのディレクトリから組んだ置き場を受け、置き場の記録でファイルを照合してからゲームの DLL を読み込む。
     pub fn try_from置き場(実行ファイル: &絶対ファイルパス, 置き場: &開発中のビルド置き場のパス) -> Result<Self, ゲームのDLLの操作Error> {
         DLLの持ち主::check読み込めること()?;
-        let 持ち主 = DLLの持ち主::try_from照合済み(照合済みのゲームDLL::try_new(実行ファイル, 置き場)?)?;
+        let 照合済み = 照合済みのゲームDLL::try_new(実行ファイル, 置き場)?;
+        let 記録の識別 = 照合済み.記録の識別().clone();
+        let 持ち主 = DLLの持ち主::try_from照合済み(照合済み)?;
         let 関数 = 持ち主.try_入口の関数()?;
         let 入口 = DLLに属する値::from値と持ち主(関数.try_呼び出す(|関数| 関数())?, 持ち主);
         let 選択肢list = 入口.try_呼び出す(|入口| 入口.再生の選択肢list())?;
-        Ok(Self { 入口, 選択肢list })
+        Ok(Self { 入口, 選択肢list, 記録の識別 })
     }
 
     /// 読み込み時にゲームから受け取った、所有する名前と説明の一覧を貸す。
     pub fn 再生の選択肢list(&self) -> &再生の選択肢List {
         &self.選択肢list
+    }
+
+    /// 読み込むときにファイルを照合した、置き場のビルドの記録の識別。後で `ビルドの記録の識別::try_from置き場` で読み直した識別と比べ、置き場が組み直されたかを確かめる。
+    pub fn ビルドの記録の識別(&self) -> &ビルドの記録の識別 {
+        &self.記録の識別
+    }
+
+    /// 前の後始末の失敗で外せない DLL がプロセスに残っているか。残っていれば、エディターを起動し直すまで、どの DLL も読み込めない。DLL を読み込まずに答える。
+    pub fn 外せないdllがあるか() -> bool {
+        DLLの持ち主::外せないdllがあるか()
     }
 
     /// ゲームの世界実行を作り、中身を捨てるまで DLL を保つホスト側の包みで返す。

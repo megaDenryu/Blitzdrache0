@@ -9,14 +9,11 @@ mod bench;
 mod conform;
 mod dispatch;
 mod editor;
-#[path = "glbの確認.rs"]
-mod glbの確認;
 #[path = "graphiteの生成物の照合.rs"]
 mod graphiteの生成物の照合;
 mod ibl_step;
 #[path = "lodのひび割れ.rs"]
 mod lodのひび割れ;
-mod ow3_dod;
 mod ow4_bench;
 #[path = "peの表の読み取り.rs"]
 mod peの表の読み取り;
@@ -42,8 +39,6 @@ mod エディターのweb確認;
 mod エディターのシーンビュー4つのgpu時間の計測;
 #[path = "エディターの画面の自動テスト.rs"]
 mod エディターの画面の自動テスト;
-#[path = "ゲームのパスの並びの照合.rs"]
-mod ゲームのパスの並びの照合;
 #[path = "ゲームのマップの生成.rs"]
 mod ゲームのマップの生成;
 #[path = "コマンドui.rs"]
@@ -66,8 +61,6 @@ mod テストの一時ディレクトリdef;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
-#[path = "ファイルごとの内容ハッシュの表.rs"]
-mod ファイルごとの内容ハッシュの表;
 #[path = "ファイルの走査.rs"]
 mod ファイルの走査;
 #[path = "ブラウザ側の取り揃え.rs"]
@@ -102,8 +95,6 @@ mod 報告の行の鍵def;
 mod 報告の見出しdef;
 #[path = "報告の解析.rs"]
 mod 報告の解析;
-#[path = "場所巡りのゲーム.rs"]
-mod 場所巡りのゲーム;
 #[path = "場所巡りのマップの種.rs"]
 mod 場所巡りのマップの種;
 #[path = "場所巡りの起動.rs"]
@@ -118,10 +109,6 @@ mod 多光源クラスタ;
 mod 大気のベイク済み画像;
 #[path = "大気の参照の生成.rs"]
 mod 大気の参照の生成;
-#[path = "大規模世界のアセット.rs"]
-mod 大規模世界のアセット;
-#[path = "大規模世界の計測.rs"]
-mod 大規模世界の計測;
 #[path = "契約の書き出し.rs"]
 mod 契約の書き出し;
 #[path = "局所可視度.rs"]
@@ -134,12 +121,8 @@ mod 布の夜;
 mod 布の影の順序;
 #[path = "建物を焼く.rs"]
 mod 建物を焼く;
-#[path = "影の診断画像.rs"]
-mod 影の診断画像;
 #[path = "描画の出力の照合.rs"]
 mod 描画の出力の照合;
-#[path = "描画対象が無いときの布.rs"]
-mod 描画対象が無いときの布;
 #[path = "時刻別の空.rs"]
 mod 時刻別の空;
 #[path = "時間再構成.rs"]
@@ -160,12 +143,8 @@ mod 検証層の件数;
 mod 派生した環境;
 #[path = "点光源の影.rs"]
 mod 点光源の影;
-#[path = "焼いた実行時形式の照合.rs"]
-mod 焼いた実行時形式の照合;
 #[path = "生のpng.rs"]
 mod 生のpng;
-#[path = "生成した型の照合.rs"]
-mod 生成した型の照合;
 #[path = "画素の領域.rs"]
 mod 画素の領域;
 #[path = "目視見本の世界の目視確認.rs"]
@@ -196,12 +175,8 @@ mod 試遊のビルド;
 mod 距離区分の影の継ぎ目;
 #[path = "遠方環境.rs"]
 mod 遠方環境;
-#[path = "遠景.rs"]
-mod 遠景;
 #[path = "部品の並びの描画.rs"]
 mod 部品の並びの描画;
-#[path = "部品の道具.rs"]
-mod 部品の道具;
 #[path = "開発中のビルドだけのクレート名.rs"]
 mod 開発中のビルドだけのクレート名;
 #[path = "開発中のビルドのdllのファイル名.rs"]
