@@ -12,3 +12,4 @@ pub enum 見せる選択肢の生成Error {
 }
 
 impl blitz_design::M不変Data for 見せる選択肢の生成Error {}
+impl blitz_design::MValueObject for 見せる選択肢の生成Error {}

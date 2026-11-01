@@ -10,6 +10,7 @@ pub struct 見せる選択肢 {
 }
 
 impl blitz_design::M不変Data for 見せる選択肢 {}
+impl blitz_design::MValueObject for 見せる選択肢 {}
 
 impl 見せる選択肢 {
     /// 今の名前と選べる名前の並びから作る。今の名前が並びに無ければ断る。

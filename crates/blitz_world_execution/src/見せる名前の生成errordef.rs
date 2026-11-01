@@ -9,3 +9,4 @@ pub enum 見せる名前の生成Error {
 }
 
 impl blitz_design::M不変Data for 見せる名前の生成Error {}
+impl blitz_design::MValueObject for 見せる名前の生成Error {}

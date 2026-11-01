@@ -12,7 +12,7 @@ pub(crate) fn 見せる物を組み立てる(名前: &str, 欄list: Vec<見せ�
 }
 
 /// 見せる物の並びを、ゲームが答える順のまま組み立てる。
-pub(crate) fn 見せる物Listを組み立てる(物list: Vec<見せる物>) -> 見せる物List {
+pub(crate) fn 見せる物listを組み立てる(物list: Vec<見せる物>) -> 見せる物List {
     見せる物List::try_from物list(物list).unwrap_or_else(|エラー| panic!("ゲームが組んだ見せる物の名前は重ならない: {エラー}"))
 }
 

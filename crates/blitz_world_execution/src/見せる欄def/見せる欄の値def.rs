@@ -30,3 +30,45 @@ pub enum 見せる欄の値 {
 
 impl blitz_design::M不変Data for 見せる欄の値 {}
 impl blitz_design::MValueObject for 見せる欄の値 {}
+
+impl 見せる欄の値 {
+    /// 長さの値なら中身を、そうでなければ `None` を返す。
+    pub fn to長さ(&self) -> Option<大域メートル> {
+        match self {
+            Self::長さ(長さ) => Some(*長さ),
+            Self::角度(_) | Self::番号(_) | Self::選択肢(_) | Self::文(_) => None,
+        }
+    }
+
+    /// 角度の値なら中身を、そうでなければ `None` を返す。
+    pub fn to角度(&self) -> Option<ラジアン> {
+        match self {
+            Self::角度(角度) => Some(*角度),
+            Self::長さ(_) | Self::番号(_) | Self::選択肢(_) | Self::文(_) => None,
+        }
+    }
+
+    /// 番号の値なら中身を、そうでなければ `None` を返す。
+    pub fn to番号(&self) -> Option<見せる番号> {
+        match self {
+            Self::番号(番号) => Some(*番号),
+            Self::長さ(_) | Self::角度(_) | Self::選択肢(_) | Self::文(_) => None,
+        }
+    }
+
+    /// 選択肢の値なら中身を貸し、そうでなければ `None` を返す。
+    pub fn to選択肢(&self) -> Option<&見せる選択肢> {
+        match self {
+            Self::選択肢(選択肢) => Some(選択肢),
+            Self::長さ(_) | Self::角度(_) | Self::番号(_) | Self::文(_) => None,
+        }
+    }
+
+    /// 文の値なら中身を貸し、そうでなければ `None` を返す。
+    pub fn to文(&self) -> Option<&str> {
+        match self {
+            Self::文(文) => Some(文),
+            Self::長さ(_) | Self::角度(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+}

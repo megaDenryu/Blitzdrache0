@@ -40,7 +40,7 @@ impl 世界実行の入口 for DLLの世界実行 {
         割合: 描画補間の割合,
         出どころ: 読込済みチャンクの形の出どころ<'_>,
         入力: この描画のカメラの入力,
-    ) -> Result<カメラへの指示, 世界の形を尋ねる口の実装Error> {
+    ) -> Result<表示距離の指示, 世界の形を尋ねる口の実装Error> {
         self.中身.呼び出すmut(|中身| 中身.try_updateこの描画の世界を描画機会の時間意味で(割合, 出どころ, 入力))
     }
     fn to描画供給(&self) -> 描画供給 {
@@ -64,8 +64,8 @@ impl 世界実行の入口 for DLLの世界実行 {
     fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
         self.中身.呼び出す(|中身| 中身.find束の動く個体の宣言(束id))
     }
-    fn to見せる物List(&self) -> 見せる物List {
-        self.中身.呼び出す(|中身| 中身.to見せる物List())
+    fn to見せる物list(&self) -> 見せる物List {
+        self.中身.呼び出す(|中身| 中身.to見せる物list())
     }
     fn try_apply見せる欄への書き込み(&mut self, 命令: 見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
         self.中身.呼び出すmut(|中身| 中身.try_apply見せる欄への書き込み(命令))

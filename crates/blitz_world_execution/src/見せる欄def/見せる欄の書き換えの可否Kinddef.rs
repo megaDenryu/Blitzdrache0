@@ -10,3 +10,4 @@ pub enum 見せる欄の書き換えの可否Kind {
 }
 
 impl blitz_design::M不変Data for 見せる欄の書き換えの可否Kind {}
+impl blitz_design::MValueObject for 見せる欄の書き換えの可否Kind {}

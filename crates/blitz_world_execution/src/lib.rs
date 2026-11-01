@@ -26,8 +26,8 @@ pub mod 共有のtest準備;
 mod 見せる名前の生成errordef;
 #[path = "見せる欄def.rs"]
 mod 見せる欄def;
-#[path = "見せる欄への書き込みCommanddef.rs"]
-mod 見せる欄への書き込みCommanddef;
+#[path = "見せる欄への書き込みcommanddef.rs"]
+mod 見せる欄への書き込みcommanddef;
 #[path = "見せる物def.rs"]
 mod 見せる物def;
 #[path = "再生の選択肢listdef.rs"]

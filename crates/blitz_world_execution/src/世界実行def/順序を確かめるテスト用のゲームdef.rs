@@ -11,7 +11,7 @@ use super::刻み境界で確定したプレイヤーdef::刻み境界で確定�
 use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理, 呼ばれた処理の記録};
 use super::観測の記録::移動の観測の要約;
 use crate::時間def::固定刻みの番号;
-use crate::見せる欄への書き込みCommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError, 書き込みの影響Kind};
+use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 use crate::見せる物def::見せる物List;
 
 /// 物理の前の処理が物理の後へ渡す値。`Clone`も`Copy`も持たず、ゲームの契約が課す「渡す値は1度だけ使われる」形に合わせる。
@@ -74,11 +74,11 @@ impl ゲームの規則 for 順序を確かめるテスト用のゲーム {
         None
     }
 
-    fn to見せる物List(&self) -> 見せる物List {
+    fn to見せる物list(&self) -> 見せる物List {
         見せる物List::empty()
     }
 
-    fn try_apply見せる欄への書き込み(&mut self, 命令: &見せる欄への書き込みCommand) -> Result<書き込みの影響Kind, 見せる欄への書き込みError> {
-        Err(命令.to物が無いError())
+    fn try_apply見せる欄への書き込み(&mut self, 命令: &見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
+        Err(命令.to物が無いerror())
     }
 }
