@@ -27,7 +27,7 @@ impl 再生の選択肢の一覧の状態 {
             Err(誤り) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {誤り}"), None),
         };
         let 記録の識別 = 置き場.try_ビルドの記録の識別().ok();
-        let ゲームのdll = match 置き場.try_ゲームのDLLを読み込む() {
+        let ゲームのdll = match 置き場.try_ゲームのdllを読み込む() {
             Ok(ゲームのdll) => ゲームのdll,
             Err(誤り) => return Self::読めない理由から(誤り.to_string(), 記録の識別),
         };

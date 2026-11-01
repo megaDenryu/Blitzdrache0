@@ -105,9 +105,9 @@ impl メインでないビューポートの表 {
         外す.into_iter().filter(|識別子| self.ビューポート.remove(識別子).is_some_and(|外した| 外した.開いた().is_some())).collect()
     }
 
-    /// OS のウインドウを開いたビューポートの開いたビューポートの並び。
-    pub(super) fn iter開いたビューポート(&self) -> impl Iterator<Item = &開いたビューポート> {
-        self.ビューポート.values().filter_map(メインでないビューポート::開いた)
+    /// OS のウインドウを開いたビューポートの、識別子と開いたビューポートの組の並び。
+    pub(super) fn iter開いたビューポート(&self) -> impl Iterator<Item = (egui::ViewportId, &開いたビューポート)> {
+        self.ビューポート.iter().filter_map(|(識別子, ビューポート)| Some((*識別子, ビューポート.開いた()?)))
     }
 
     /// OS のウインドウを作る要求のあるビューポートと、その積み重ねた設定。
@@ -128,7 +128,7 @@ impl メインでないビューポートの表 {
     }
 
     /// OS の出来事を、そのウインドウの egui の入力へ渡すものならビューポートへ書き留め、受けた出来事を返す。表に無いか OS のウインドウを開いていないビューポートなら無い。
-    pub(super) fn on出来事(&mut self, 識別子: egui::ViewportId, 出来事: &WindowEvent) -> Option<ビューポートが受けた出来事> {
-        self.ビューポート.get_mut(&識別子)?.on出来事(識別子, 出来事)
+    pub(super) fn on出来事(&mut self, ビューポートの識別子: egui::ViewportId, 出来事: &WindowEvent) -> Option<ビューポートが受けた出来事> {
+        self.ビューポート.get_mut(&ビューポートの識別子)?.on出来事(ビューポートの識別子, 出来事)
     }
 }

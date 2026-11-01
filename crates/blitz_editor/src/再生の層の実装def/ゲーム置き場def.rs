@@ -21,7 +21,7 @@ impl ゲーム置き場 {
     }
 
     /// 置き場の記録でファイルを照合して、ゲームのDLLを読み込む。
-    pub(super) fn try_ゲームのDLLを読み込む(&self) -> Result<読み込んだゲームのDLL, ゲームのDLLの操作Error> {
+    pub(super) fn try_ゲームのdllを読み込む(&self) -> Result<読み込んだゲームのDLL, ゲームのDLLの操作Error> {
         読み込んだゲームのDLL::try_from置き場(&self.実行ファイル, &self.置き場)
     }
 

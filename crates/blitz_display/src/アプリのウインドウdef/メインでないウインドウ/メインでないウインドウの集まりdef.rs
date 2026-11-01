@@ -50,9 +50,9 @@ impl メインでないウインドウの集まり {
 
     // OS の出来事を、それが来たウインドウを開いているビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いビューポートなら無い。
     pub(in crate::アプリのウインドウdef) fn try_on出来事(
-        &mut self, 識別子: egui::ViewportId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
+        &mut self, ビューポートの識別子: egui::ViewportId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
     ) -> Result<Option<ビューポートが受けた出来事>, アプリのウインドウError> {
-        let Some(受けた) = self.表.borrow_mut().on出来事(識別子, 出来事) else {
+        let Some(受けた) = self.表.borrow_mut().on出来事(ビューポートの識別子, 出来事) else {
             return Ok(None);
         };
         if let (WindowEvent::Resized(寸法), Some(番号)) = (出来事, self.描画先.get(&受けた.識別子())) {
@@ -103,19 +103,19 @@ impl メインでないウインドウの集まり {
 
     /// OS のウインドウを開いたメインでないウインドウの今の物理寸法の並び。検証の計画が、寸法の変更が届いたかを確かめるために読む。
     pub fn 物理寸法の並び(&self) -> Vec<ウィンドウ寸法> {
-        self.表.borrow().iter開いたビューポート().map(開いたビューポート::物理寸法).collect()
+        self.表.borrow().iter開いたビューポート().map(|(_, 開いた)| 開いた.物理寸法()).collect()
     }
 
     /// OS のウインドウを開いたメインでないウインドウのそれぞれへ、中の大きさの変更を OS へ頼む。変わった寸法は、後で届く寸法の変更の出来事がそのウインドウの描画先へ知らせる。検証の計画が使う。
     pub fn 寸法の変更を頼む(&self, 寸法: ウィンドウ寸法) {
-        for 開いた in self.表.borrow().iter開いたビューポート() {
+        for (_, 開いた) in self.表.borrow().iter開いたビューポート() {
             let _ = 開いた.ウインドウ().request_inner_size(winit::dpi::PhysicalSize::new(寸法.幅(), 寸法.高さ()));
         }
     }
 
     /// OS のウインドウを開いたメインでないウインドウのそれぞれへ、閉じるボタンを押したときと同じ閉じる要求を渡す。次の描画で容器がウインドウを閉じる操作を返し、その次の描画の終わりまでに OS のウインドウと描画先が消える。メインのウインドウには渡さない。検証の計画が使う。
     pub fn 閉じる要求を渡す(&self) {
-        let 開いた識別子list: Vec<egui::ViewportId> = self.描画先.keys().copied().collect();
+        let 開いた識別子list: Vec<egui::ViewportId> = self.表.borrow().iter開いたビューポート().map(|(識別子, _)| 識別子).collect();
         let mut 表 = self.表.borrow_mut();
         for 識別子 in 開いた識別子list {
             let _ = 表.on出来事(識別子, &WindowEvent::CloseRequested);
