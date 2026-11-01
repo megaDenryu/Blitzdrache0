@@ -8,8 +8,6 @@ mod archetype;
 mod archetype_material;
 #[path = "loader/buffer.rs"]
 mod buffer;
-#[path = "loader/contract.rs"]
-mod contract;
 #[path = "loader/document.rs"]
 mod document;
 #[path = "loader/file.rs"]
@@ -40,7 +38,6 @@ pub(crate) mod 画像の復号;
 mod 静的シーン;
 
 pub use archetype::原型ソース;
-pub use contract::{入力契約を検査するglTFのファイル, 契約指摘, 契約検査概要, 契約検査結果, 検査する契約, 重大度};
 pub use joint::{
     接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログの読み込みError, 部品カタログの読み込み係
 };
