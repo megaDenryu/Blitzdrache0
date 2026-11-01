@@ -68,6 +68,6 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "試遊のビルド",
-        "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLLを、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確かめ、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルド置き場へ内容の変わったものだけコピーし、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を人が場所巡りを遊ぶ置き場(fox_tour_assets)へ焼く(材料の変わっていないチャンクは焼き直さない)。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS・CARGO_TARGET_DIR が環境に残っていれば、外すよう出して断る。置き場のエディターが動いていて書けないときは、閉じるよう出して失敗で終わる。引数は取らない",
+        "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLL(feature は blitz_game_rules_dll/editor)を、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確かめ、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルド置き場へ内容の変わったものだけコピーし、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を人が場所巡りを遊ぶ置き場(fox_tour_assets)へ焼く(材料の変わっていないチャンクは焼き直さない)。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS・CARGO_TARGET_DIR が環境に残っていれば、外すよう出して断る。置き場のエディターが動いていて書けないときは、閉じるよう出して失敗で終わる。引数は取らない",
     ),
 ];

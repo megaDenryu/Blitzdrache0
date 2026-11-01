@@ -20,6 +20,8 @@ use crate::開発中のビルドだけのクレート名::ゲームのDLLのク�
 const 子へ渡すRUSTCの指定: &str = "-C prefer-dynamic -C panic=unwind";
 /// 共有DLLに依存してエディターを組む、エディターの feature の名前。
 const エディターの試遊の機能: &str = "試遊";
+/// ゲームのDLLのクレートが持つ、エディターの画面へ状態を見せる処理を組む feature の名前。
+const ゲームのDLLのエディターの機能: &str = "editor";
 /// ゲームのDLLのクレートの名前(裁定待ちの語)。
 const ゲームのDLLのクレート: パッケージ名 = パッケージ名::from定数(ゲームのDLLのクレート名);
 
@@ -47,11 +49,13 @@ impl<'参照> 開発中のビルドの起動<'参照> {
             .arg(format!("{エディター}/{エディターの試遊の機能}"))
             .arg("-p")
             .arg(ゲームのDLLのクレート)
+            .arg("--features")
+            .arg(format!("{ゲームのDLLのクレート名}/{ゲームのDLLのエディターの機能}"))
             .args(["--message-format", "json-render-diagnostics"])
             .env("RUSTFLAGS", 子へ渡すRUSTCの指定)
             .stderr(Stdio::inherit());
         println!(
-            "> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {ゲームのDLLのクレート}",
+            "> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {ゲームのDLLのクレート} --features {ゲームのDLLのクレート名}/{ゲームのDLLのエディターの機能}",
             self.ホスト
         );
         外部の道具の呼び出し::new(Cargoの出力::道具の名前, 命令).try_read標準出力().map(Cargoの出力::from標準出力)
