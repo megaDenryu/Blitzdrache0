@@ -26,6 +26,10 @@ pub struct 資源の配線 {
 }
 
 impl 資源の配線 {
+    pub(crate) fn calc載せたチャンクの地面を囲む箱(&self) -> Option<blitz_engine::世界の境界箱> {
+        self.ストリーミング.配線を借りる().and_then(ストリーミング配線::calc載せたチャンクの地面を囲む箱)
+    }
+
     /// 起動時の世界を読んだカタログを受け取る。以後、ストリーミングの進行が読み、公開済みの世界の組の反映が差し替える。
     pub(crate) fn try_new(カタログ: カタログ, ストリーミングの起動材料: Option<ストリーミングの起動材料>) -> Result<Self, 動いている世界Error> {
         Ok(Self {
