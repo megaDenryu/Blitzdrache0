@@ -7,7 +7,7 @@
 use std::cell::Cell;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use blitz_asset_compiler::{アセットの配置Error, マップ生成の乱数の種, ソースルート, 場所巡りの世界のソースディレクトリ};
+use blitz_asset_compiler::{アセットの配置Error, ソースルート, マップ生成の乱数の種, 場所巡りの世界のソースディレクトリ};
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 絶対ディレクトリパス};
 
 use super::生成物のソースアセットを揃える係;

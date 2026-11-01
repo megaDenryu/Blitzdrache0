@@ -93,8 +93,6 @@ mod 描く回数def;
 mod 本物の道具を足す工程;
 #[path = "決まった回数を描き終えた結果def.rs"]
 mod 決まった回数を描き終えた結果def;
-#[path = "閉じた後の終わり方def.rs"]
-mod 閉じた後の終わり方def;
 #[path = "画面なしの起動def.rs"]
 mod 画面なしの起動def;
 #[path = "画面の自動テストdef.rs"]
@@ -105,6 +103,8 @@ mod 見下ろし図の下地のテクスチャdef;
 mod 起動の指定def;
 #[path = "配置情報と散布の表示.rs"]
 mod 配置情報と散布の表示;
+#[path = "閉じた後の終わり方def.rs"]
+mod 閉じた後の終わり方def;
 
 use std::process::ExitCode;
 

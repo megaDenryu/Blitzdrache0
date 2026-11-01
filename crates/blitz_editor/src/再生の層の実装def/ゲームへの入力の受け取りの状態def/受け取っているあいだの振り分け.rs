@@ -5,8 +5,8 @@
 use blitz_game_host::入力状態;
 use winit::event::{ElementState, WindowEvent};
 
-use super::{受け取りの振り分けの答えResult, 受け取り中のキーの行き先def::受け取り中のキーの行き先, 振り分ける出来事, 直前に見たカーソルと修飾キー};
 use super::欄の中で押しているボタンdef::欄の中で押しているボタンList;
+use super::{受け取りの振り分けの答えResult, 受け取り中のキーの行き先def::受け取り中のキーの行き先, 振り分ける出来事, 直前に見たカーソルと修飾キー};
 
 /// 受け取りの続きとは、受け取っているあいだの出来事を振り分けた後、受け取りを続けるか、終えるかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

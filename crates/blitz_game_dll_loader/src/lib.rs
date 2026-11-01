@@ -18,12 +18,12 @@ mod dllの持ち主def;
 mod dllの操作;
 #[path = "panicの後始末.rs"]
 mod panicの後始末;
-#[path = "ゲームのpanicの本文def.rs"]
-mod ゲームのpanicの本文def;
 #[path = "ゲームのdllの操作errordef.rs"]
 mod ゲームのdllの操作errordef;
 #[path = "ゲームのdllの操作kinddef.rs"]
 mod ゲームのdllの操作kinddef;
+#[path = "ゲームのpanicの本文def.rs"]
+mod ゲームのpanicの本文def;
 #[path = "ビルドのファイルdef.rs"]
 mod ビルドのファイルdef;
 #[path = "ビルドの照合errordef.rs"]

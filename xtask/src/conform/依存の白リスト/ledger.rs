@@ -269,9 +269,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 41] = [
             "log",
             "blitz_math",
             "blitz_render",
+            "blitz_running_world", // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "blitz_scene_conversion",
             "blitz_spec_editing_web",  // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_world_execution",   // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "sengen_egui",             // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
             "serde",                   // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
             "serde_json",              // 利用者ごとの設定のファイルの形

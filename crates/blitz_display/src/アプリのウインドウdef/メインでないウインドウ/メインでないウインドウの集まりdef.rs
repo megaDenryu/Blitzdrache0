@@ -50,7 +50,10 @@ impl メインでないウインドウの集まり {
 
     // OS の出来事を、それが来たウインドウを開いているビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いビューポートなら無い。
     pub(in crate::アプリのウインドウdef) fn try_on出来事(
-        &mut self, ビューポートの識別子: egui::ViewportId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
+        &mut self,
+        ビューポートの識別子: egui::ViewportId,
+        出来事: &WindowEvent,
+        レンダラー: &mut レンダラー,
     ) -> Result<Option<ビューポートが受けた出来事>, アプリのウインドウError> {
         let Some(受けた) = self.表.borrow_mut().on出来事(ビューポートの識別子, 出来事) else {
             return Ok(None);

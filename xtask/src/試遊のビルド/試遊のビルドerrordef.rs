@@ -10,7 +10,9 @@ use super::置き場への配置errordef::置き場への配置Error;
 
 #[derive(Debug)]
 pub(crate) enum 試遊のビルドError {
-    環境変数が残っている { 名前list: Vec<&'static str> },
+    環境変数が残っている {
+        名前list: Vec<&'static str>,
+    },
     外部の道具(外部の道具の呼び出しError),
     取り込み(取り込みの確認Error),
     置き場への配置(置き場への配置Error),
