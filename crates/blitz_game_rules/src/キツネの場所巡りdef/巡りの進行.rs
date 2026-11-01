@@ -8,7 +8,9 @@ mod エディターへ見せる処理;
 #[cfg(feature = "editor")]
 pub(super) const 次に向かう目的地の番号の欄の名前: &str = "次に向かう目的地の番号";
 
-use blitz_design::{MModelState, Mステートマシンを通さない書き換え関数, M不変Data, M読むだけの入力とParameterで決まる状態遷移関数};
+#[cfg(feature = "editor")]
+use blitz_design::Mステートマシンを通さない書き換え関数;
+use blitz_design::{MModelState, M不変Data, M読むだけの入力とParameterで決まる状態遷移関数};
 
 use super::到達の判定::到達の判定の状態遷移Parameter;
 use super::道順::{場所巡りの道順, 目的地番号};
