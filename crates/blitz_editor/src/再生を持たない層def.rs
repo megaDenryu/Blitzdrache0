@@ -5,6 +5,7 @@
 use std::time::Instant;
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
+use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
@@ -18,8 +19,8 @@ use crate::再生の層def::{
 /// 再生を持たない層とは、再生を持たないエディターの、何もしない再生の層のことである。
 pub(crate) struct 再生を持たない層;
 
-/// 再生を持たない再生の層を作る。feature `試遊` を付けないビルドの分かれ目が、この関数でエディターの再生の層を作る。
-pub(crate) fn 再生の層を作る() -> Box<dyn 再生の層> {
+/// 再生を持たない再生の層を作る。feature `試遊` を付けないビルドの分かれ目が、この関数でエディターの再生の層を作る。保存先は、再生を持つ層だけが使う。
+pub(crate) fn 再生の層を作る(_保存先: Option<エディターの利用者ごとの設定のパス>) -> Box<dyn 再生の層> {
     Box::new(再生を持たない層)
 }
 

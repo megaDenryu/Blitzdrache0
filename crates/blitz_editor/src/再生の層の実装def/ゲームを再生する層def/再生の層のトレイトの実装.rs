@@ -11,6 +11,7 @@ use winit::window::WindowId;
 
 use super::super::ゲームへの入力の受け取りの状態def::受け取りの振り分けの答えResult;
 use super::super::再生の層のお知らせ;
+use super::super::再生中の状態def::再生中の状態;
 use super::ゲームを再生する層;
 use crate::この描画のウインドウdef::{この描画のウインドウ, 矩形へ描くシーンビュー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
@@ -25,7 +26,7 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn 再生の操作の表示(&self) -> 再生の操作の表示 {
-        self.選び方.操作の表示(self.再生中か())
+        self.選び方.操作の表示(self.再生中か()).with入力を受け取っているか(self.再生中.as_ref().is_some_and(再生中の状態::入力を受け取っているか))
     }
 
     fn 編集の受け付け(&self) -> 編集の受け付け {
