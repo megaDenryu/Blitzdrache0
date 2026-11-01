@@ -1,5 +1,13 @@
 //! どこまで巡ったかの進行を所有する。触れるのは次に向かう目的地の番号だけであり、目的地の位置と半径は道順の側が持つ。
 
+#[cfg(feature = "editor")]
+#[path = "巡りの進行/エディターへ見せる処理.rs"]
+mod エディターへ見せる処理;
+
+/// インスペクターで次に向かう目的地の番号を見せる欄の名前。
+#[cfg(feature = "editor")]
+pub(super) const 次に向かう目的地の番号の欄の名前: &str = "次に向かう目的地の番号";
+
 use blitz_design::{MModelState, M不変Data, M読むだけの入力とParameterで決まる状態遷移関数};
 
 use super::到達の判定::到達の判定の状態遷移Parameter;

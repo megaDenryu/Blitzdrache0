@@ -2,6 +2,10 @@
 
 pub use crate::ゲーム画面の表示内容def::{ゲーム画面の板, ゲーム画面の板の名前, ゲーム画面の板の配置, ゲーム画面の行, ゲーム画面の表示内容};
 pub use crate::世界実行def::contract::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
+pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
+pub use crate::見せる欄への書き込みCommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError, 書き込みの影響Kind};
+pub use crate::見せる名前の生成errordef::見せる名前の生成Error;
+pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};
 pub use crate::世界実行def::ゲームの報告行def::ゲームの報告行;
 pub use crate::世界実行def::ゲームの規則def::{
     ゲームの周期, ゲームの描画への供給, ゲームの規則, ゲームへの刻み入力, 周期の宣言, 周期の間隔, 周期を持たないKind, 物理の前の結果, 物理の結果, 物理への要求List

@@ -12,6 +12,7 @@ use blitz_world_execution::ゲームが使う名前::固定刻みの番号;
 use blitz_world_execution::ゲームが使う名前::移動の観測の要約;
 use blitz_world_execution::ゲームが使う名前::{ゲームの報告行, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 use blitz_world_execution::ゲームが使う名前::{ゲームの描画への供給, ゲームの規則, ゲームへの刻み入力, 周期を持たないKind, 物理の前の結果, 物理の結果, 物理への要求List};
+use blitz_world_execution::ゲームが使う名前::{書き込みの影響Kind, 見せる欄への書き込みCommand, 見せる欄への書き込みError, 見せる物List};
 
 impl ゲームの規則 for キツネの場所巡り {
     type 周期 = 周期を持たないKind;
@@ -67,5 +68,29 @@ impl ゲームの規則 for キツネの場所巡り {
             self.状態.プレイヤーの移動状態(),
             移動の観測,
         ))
+    }
+
+    fn to見せる物List(&self) -> 見せる物List {
+        #[cfg(feature = "editor")]
+        {
+            self.状態.to見せる物List(&self.道順)
+        }
+        #[cfg(not(feature = "editor"))]
+        {
+            見せる物List::empty()
+        }
+    }
+
+    fn try_apply見せる欄への書き込み(&mut self, 命令: &見せる欄への書き込みCommand) -> Result<書き込みの影響Kind, 見せる欄への書き込みError> {
+        #[cfg(feature = "editor")]
+        {
+            let (次の状態, 影響) = self.状態.try_apply見せる欄への書き込み(&self.道順, 命令)?;
+            self.状態 = 次の状態;
+            Ok(影響)
+        }
+        #[cfg(not(feature = "editor"))]
+        {
+            Err(命令.to物が無いError())
+        }
     }
 }

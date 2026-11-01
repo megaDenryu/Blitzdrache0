@@ -22,6 +22,14 @@ mod 世界実行def;
 #[cfg(feature = "test準備")]
 #[path = "共有のtest準備.rs"]
 pub mod 共有のtest準備;
+#[path = "見せる名前の生成errordef.rs"]
+mod 見せる名前の生成errordef;
+#[path = "見せる欄def.rs"]
+mod 見せる欄def;
+#[path = "見せる欄への書き込みCommanddef.rs"]
+mod 見せる欄への書き込みCommanddef;
+#[path = "見せる物def.rs"]
+mod 見せる物def;
 #[path = "再生の選択肢listdef.rs"]
 mod 再生の選択肢listdef;
 #[path = "再生の選択肢listの生成errordef.rs"]

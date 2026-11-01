@@ -81,6 +81,8 @@ mod 固定刻みの順序tests;
 mod 固定刻みの順序test準備;
 #[path = "世界実行def/地面の高さ.rs"]
 pub mod 地面の高さ;
+#[path = "世界実行def/見せる欄への書き込みの台帳合わせ.rs"]
+mod 見せる欄への書き込みの台帳合わせ;
 #[path = "世界実行def/観測の記録.rs"]
 pub(crate) mod 観測の記録;
 #[path = "世界実行def/遊ばない起動の世界実行def.rs"]

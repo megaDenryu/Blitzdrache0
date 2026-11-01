@@ -8,21 +8,27 @@
 
 #[path = "contract/カメラの入力.rs"]
 mod カメラの入力;
+#[path = "contract/カメラへの指示def.rs"]
+mod カメラへの指示def;
 #[path = "contract/ゲーム用高さ場def.rs"]
 mod ゲーム用高さ場def;
 #[path = "contract/刻み入力def.rs"]
 mod 刻み入力def;
 #[path = "contract/刻み結果def.rs"]
 mod 刻み結果def;
+#[path = "contract/注視点の指示def.rs"]
+mod 注視点の指示def;
 #[path = "contract/描画供給def.rs"]
 mod 描画供給def;
 #[path = "contract/表示距離.rs"]
 mod 表示距離;
 
 pub use カメラの入力::この描画のカメラの入力;
+pub use カメラへの指示def::カメラへの指示;
 pub use ゲーム用高さ場def::ゲーム用高さ場;
 pub use 刻み入力def::刻み入力;
 pub use 刻み結果def::刻み結果;
+pub use 注視点の指示def::注視点の指示;
 pub use 描画供給def::描画供給;
 pub use 表示距離::表示距離の指示;
 
