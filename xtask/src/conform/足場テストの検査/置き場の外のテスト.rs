@@ -6,11 +6,10 @@ use std::path::{Path, PathBuf};
 
 use super::クレートの名前def::クレートの名前;
 use crate::conform::violation::違反;
-use crate::conform::テストのファイル::回帰テストの置き場の下か;
+use crate::conform::テストのファイル::{回帰テストの置き場の下か, 足場テストのファイルか};
 use crate::conform::原文の字句解析::{字句の区分, 字句へ分ける};
 
 const テストの属性の書き出し一覧: [&str; 2] = ["#[test]", "#[tokio::test"];
-const 足場テストのファイル名の末尾: &str = "足場tests";
 
 pub struct 置き場の外のテストの位置 {
     パス: PathBuf,
@@ -58,11 +57,6 @@ impl 置き場の外のテストの位置一覧 {
     pub fn 足場でないテスト(self) -> Vec<置き場の外のテストの位置> {
         self.その他
     }
-}
-
-/// ファイル名の拡張子を除いた名前が `足場tests` で終わるファイルか。
-fn 足場テストのファイルか(パス: &Path) -> bool {
-    パス.file_stem().and_then(|名前| 名前.to_str()).is_some_and(|名前| 名前.ends_with(足場テストのファイル名の末尾))
 }
 
 /// 原文の中の置き場の外のテストを、現れた順に集める。パスが回帰テストの置き場の下なら、テストがあっても空である。
