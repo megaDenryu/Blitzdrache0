@@ -17,7 +17,7 @@ impl MValueObject for 再生中の物 {}
 
 impl 再生中の物 {
     /// 名前と欄の並びから作る。
-    pub fn new(名前: 再生中の物の名前, 欄list: Vec<インスペクターの欄<再生中の欄の識別子>>) -> Self {
+    pub fn from名前と欄list(名前: 再生中の物の名前, 欄list: Vec<インスペクターの欄<再生中の欄の識別子>>) -> Self {
         Self { 名前, 欄list }
     }
 

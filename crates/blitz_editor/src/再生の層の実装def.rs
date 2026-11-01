@@ -11,8 +11,8 @@ mod ゲームを再生する層def;
 mod ゲーム置き場def;
 #[path = "再生の層の実装def/再生の層のお知らせ.rs"]
 mod 再生の層のお知らせ;
-#[path = "再生の層の実装def/再生の選択肢の一覧の状態def.rs"]
-mod 再生の選択肢の一覧の状態def;
+#[path = "再生の層の実装def/再生の選択肢listの状態def.rs"]
+mod 再生の選択肢listの状態def;
 #[path = "再生の層の実装def/再生の選択肢の選び方def.rs"]
 mod 再生の選択肢の選び方def;
 #[path = "再生の層の実装def/再生中の状態def.rs"]

@@ -12,7 +12,7 @@ impl MValueObject for 再生中の物の名前 {}
 
 impl 再生中の物の名前 {
     /// 名前の文字列から作る。
-    pub fn new(名前: String) -> Self {
+    pub fn from文字列(名前: String) -> Self {
         Self(名前)
     }
 

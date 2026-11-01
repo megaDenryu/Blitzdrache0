@@ -7,7 +7,7 @@ pub(crate) struct 動いている世界の失敗の原因(Box<dyn std::error::Er
 
 impl 動いている世界の失敗の原因 {
     /// 世界の失敗として分類した原因を包む。一般の描画エラーへの From は作らない。
-    pub(crate) fn new(原因: Box<dyn std::error::Error + Send + Sync>) -> Self {
+    pub(crate) fn from原因(原因: Box<dyn std::error::Error + Send + Sync>) -> Self {
         Self(原因)
     }
 

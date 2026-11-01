@@ -6,7 +6,7 @@ use blitz_render::{レンダラー, レンダラーError};
 use super::ui描画::UIテクスチャの更新;
 
 /// 変換器が作ったUIテクスチャの更新の列を、順にレンダラーへ当てる。最初の失敗で止める。
-pub(super) fn try_apply_uiテクスチャの更新一覧(レンダラー: &mut レンダラー, 一覧: Vec<UIテクスチャの更新>) -> Result<(), レンダラーError> {
+pub(super) fn try_apply_uiテクスチャの更新list(レンダラー: &mut レンダラー, 一覧: Vec<UIテクスチャの更新>) -> Result<(), レンダラーError> {
     一覧.into_iter().try_for_each(|更新| try_apply_uiテクスチャの更新(レンダラー, 更新))
 }
 

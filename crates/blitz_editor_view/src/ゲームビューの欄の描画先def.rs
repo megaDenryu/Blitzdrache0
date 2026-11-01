@@ -7,7 +7,7 @@ pub struct ゲームビューの欄の描画先<'描画> {
 }
 
 impl<'描画> ゲームビューの欄の描画先<'描画> {
-    pub(crate) fn new(画面の部品の状態: &'描画 egui::Context, 欄の矩形: egui::Rect) -> Self {
+    pub(crate) fn from画面の部品の状態と欄の矩形(画面の部品の状態: &'描画 egui::Context, 欄の矩形: egui::Rect) -> Self {
         Self { 画面の部品の状態, 欄の矩形 }
     }
 

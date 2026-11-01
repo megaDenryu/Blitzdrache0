@@ -15,7 +15,7 @@ impl<'a> 描く視点の番号を付けた視点ごとの入力<'a> {
     pub(crate) fn into入力(self) -> 並べる視点ごとの入力<'a> {
         self.入力
     }
-    pub(crate) fn new(番号: 描く視点の番号, 入力: 並べる視点ごとの入力<'a>) -> Self {
+    pub(crate) fn from番号と入力(番号: 描く視点の番号, 入力: 並べる視点ごとの入力<'a>) -> Self {
         Self { 番号, 入力 }
     }
 }

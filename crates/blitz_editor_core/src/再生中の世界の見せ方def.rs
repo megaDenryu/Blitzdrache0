@@ -16,7 +16,7 @@ impl M観測結果 for 再生中の世界の見せ方 {}
 
 impl 再生中の世界の見せ方 {
     /// 見せる物の並びから作る。
-    pub fn new(物list: Vec<再生中の物>) -> Self {
+    pub fn from物list(物list: Vec<再生中の物>) -> Self {
         Self { 物list }
     }
 

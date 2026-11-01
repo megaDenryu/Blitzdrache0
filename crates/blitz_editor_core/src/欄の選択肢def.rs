@@ -15,7 +15,7 @@ impl MValueObject for 欄の選択肢 {}
 
 impl 欄の選択肢 {
     /// 今の名前と選べる名前の並びから作る。
-    pub fn new(今の名前: String, 選べる名前list: Vec<String>) -> Self {
+    pub fn from今の名前と選べる名前list(今の名前: String, 選べる名前list: Vec<String>) -> Self {
         Self { 今の名前, 選べる名前list }
     }
 

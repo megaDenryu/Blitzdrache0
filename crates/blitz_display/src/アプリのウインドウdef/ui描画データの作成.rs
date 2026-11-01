@@ -4,7 +4,7 @@
 
 use blitz_render::{ウィンドウ寸法, レンダラー};
 
-use super::uiテクスチャの更新の適用::try_apply_uiテクスチャの更新一覧;
+use super::uiテクスチャの更新の適用::try_apply_uiテクスチャの更新list;
 use super::ui描画::{UIの描画成果, UIへ描く画面, UI描画の入力と変換, 画面の描画Error};
 use super::メインでないウインドウ::メインでないウインドウの集まり;
 
@@ -17,7 +17,7 @@ pub(super) fn try_作る<画面: UIへ描く画面 + ?Sized>(
     メインの寸法: ウィンドウ寸法,
 ) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
     let mut 成果 = ui.try_画面を描いて変換する(画面, メインでない.表())?;
-    if let Err(原因) = try_apply_uiテクスチャの更新一覧(レンダラー, 成果.テクスチャの更新一覧を引き取る()) {
+    if let Err(原因) = try_apply_uiテクスチャの更新list(レンダラー, 成果.テクスチャの更新一覧を引き取る()) {
         return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
     }
     let ui = &*ui;
