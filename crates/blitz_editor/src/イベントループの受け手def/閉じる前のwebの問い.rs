@@ -10,7 +10,7 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::{未保存のファイルの名前List, 未保存のファイルを手放す前の答え};
+use blitz_editor_view::{未保存のファイルの名前List, 未保存のファイルを手放す前の答え, 未保存の確認の文言};
 use blitz_editor_web_core::置き場からの相対パスの表記;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
@@ -82,7 +82,7 @@ fn webの未保存を問う(web配信: &mut Web配信, エディター: &mut エ
     let Some(名前) = 名前を並べる(web配信.未保存の編集ファイルの保存先の並び()) else {
         return Webの問いの結果::通った;
     };
-    match エディター.未保存のファイルを手放す前に聞く(&名前) {
+    match エディター.未保存のファイルを手放す前に聞く(&名前, &未保存の確認の文言::閉じるとき()) {
         未保存のファイルを手放す前の答え::保存せずに閉じる => Webの問いの結果::通った,
         未保存のファイルを手放す前の答え::キャンセル => Webの問いの結果::取りやめた,
         未保存のファイルを手放す前の答え::保存して閉じる => 全部保存して通るか(web配信, エディター, 今),

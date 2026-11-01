@@ -18,7 +18,7 @@ impl イベントループの受け手 {
         if !エディター.take再生を始める求め() {
             return;
         }
-        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&self.web配信, エディター, Instant::now()) {
+        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&mut self.web配信, エディター, Instant::now()) {
             ウィンドウ.止まる(イベントループ, 誤り);
         }
     }
