@@ -71,6 +71,20 @@ mod プロジェクト置き場と待ち受けの設定def;
 mod ログの書き手とフックの登録;
 #[path = "再描画の予定def.rs"]
 mod 再描画の予定def;
+#[path = "再生の層def.rs"]
+mod 再生の層def;
+// 再生の層の分かれ目。feature `試遊` の有無で、再生の層を実装するモジュールを1つだけ組み、同じ名前の関数 `再生の層を作る` でエディターの再生の層を作る。
+// ほかのコードは feature を見ない。feature 無しのビルドで組む `再生を持たない層` も cfg の内側に置くのは、feature 付きのビルドで作られない型が使われず、警告になるためである。
+#[cfg(feature = "試遊")]
+#[path = "再生の層の実装def.rs"]
+mod 再生の層の実装def;
+#[cfg(not(feature = "試遊"))]
+#[path = "再生を持たない層def.rs"]
+mod 再生を持たない層def;
+#[cfg(feature = "試遊")]
+use 再生の層の実装def::再生の層を作る;
+#[cfg(not(feature = "試遊"))]
+use 再生を持たない層def::再生の層を作る;
 #[path = "帯へ出す失敗def.rs"]
 mod 帯へ出す失敗def;
 #[path = "描く回数def.rs"]
