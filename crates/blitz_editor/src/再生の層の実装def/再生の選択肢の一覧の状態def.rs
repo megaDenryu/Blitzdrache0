@@ -11,7 +11,7 @@ pub(super) use 一覧を読んだ結果def::一覧を読んだ結果;
 use blitz_editor_core::ルートの生成Error;
 use blitz_editor_view::{再生の選択肢の位置, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 use blitz_game_dll_loader::ビルドの記録の識別;
-use blitz_world_execution::ホストが使う名前::{再生の選択肢List, 再生の選択肢の名前};
+use blitz_world_execution::ホストが使う名前::{再生の選択肢List, 再生の選択肢の名前, 遊べる世界Kind};
 
 use super::ゲーム置き場def::ゲーム置き場;
 use crate::再生の層def::一覧を読み直した結果Result;
@@ -105,6 +105,14 @@ impl 再生の選択肢の一覧の状態 {
     pub(super) fn 選んでいる名前(&self) -> Option<&再生の選択肢の名前> {
         match self {
             Self::読めた { 一覧, 選んでいる位置, .. } => 一覧.項目list().get(*選んでいる位置).map(|項目| 項目.名前()),
+            Self::読めない { .. } => None,
+        }
+    }
+
+    /// 選んでいる再生の選択肢の遊べる世界。一覧を読めていなければ無い。
+    pub(super) fn 選んでいる遊べる世界(&self) -> Option<遊べる世界Kind> {
+        match self {
+            Self::読めた { 一覧, 選んでいる位置, .. } => 一覧.項目list().get(*選んでいる位置).map(|項目| 項目.遊べる世界()),
             Self::読めない { .. } => None,
         }
     }
