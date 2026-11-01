@@ -19,7 +19,7 @@ pub(in crate::再生の層の実装def) struct 再生を始めるまでの状態
 
 impl 再生を始めるまでの状態 {
     /// 再生を始める求めを書き留める。再生していないときの「切り替える」が呼ぶ。
-    pub(in crate::再生の層の実装def) fn 始める求めを書き留める(&mut self) {
+    pub(in crate::再生の層の実装def) fn set始める求め(&mut self) {
         self.始める求め = true;
     }
 

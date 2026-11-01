@@ -24,7 +24,7 @@ use 遊べる世界の説明の文::to表示する説明;
 pub(super) enum 再生の選択肢Listの状態 {
     /// 一覧を読めた。
     読めた {
-        一覧: 再生の選択肢List, 選んでいる位置: usize, 記録の識別: ビルドの記録の識別
+        再生の選択肢list: 再生の選択肢List, 選んでいる位置: usize, 記録の識別: ビルドの記録の識別
     },
     /// 一覧を読めなかった。記録の識別は、記録を読めたときだけ持つ。
     読めない { 理由: 押せない理由の文, 記録の識別: Option<ビルドの記録の識別> },
@@ -38,18 +38,18 @@ impl 再生の選択肢Listの状態 {
             Err(誤り) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {誤り}"), None),
         };
         let 記録の識別 = 置き場.try_ビルドの記録の識別().ok();
-        let ゲームのdll = match 置き場.try_ゲームのdllを読み込む() {
+        let ゲームのdll = match 置き場.try_readゲームのdll() {
             Ok(ゲームのdll) => ゲームのdll,
             Err(誤り) => return Self::読めない理由から(誤り.to_string(), 記録の識別),
         };
-        let 一覧 = ゲームのdll.再生の選択肢list().clone();
+        let 再生の選択肢list = ゲームのdll.再生の選択肢list().clone();
         let 記録の識別 = ゲームのdll.ビルドの記録の識別().clone();
         if let Err(誤り) = ゲームのdll.try_外す() {
             log::error!("[blitz_editor] 再生の選択肢の一覧を読んだ後に、ゲームのDLLを外せなかった: {誤り}");
         }
-        let 選んでいる位置 = 選んでいた名前.and_then(|名前| 一覧.項目list().iter().position(|項目| 項目.名前() == 名前)).unwrap_or(0);
+        let 選んでいる位置 = 選んでいた名前.and_then(|名前| 再生の選択肢list.項目list().iter().position(|項目| 項目.名前() == 名前)).unwrap_or(0);
         Self::読めた {
-            一覧, 選んでいる位置, 記録の識別
+            再生の選択肢list, 選んでいる位置, 記録の識別
         }
     }
 
@@ -95,8 +95,8 @@ impl 再生の選択肢Listの状態 {
 
     /// 選び箱の一覧で選んだ位置の選択肢を選ぶ。一覧を読めていないときと、範囲の外の位置は何もしない。
     pub(super) fn set選んでいる位置(&mut self, 位置: 再生の選択肢の位置) {
-        if let Self::読めた { 一覧, 選んでいる位置, .. } = self
-            && 位置.番号() < 一覧.項目list().len()
+        if let Self::読めた { 再生の選択肢list, 選んでいる位置, .. } = self
+            && 位置.番号() < 再生の選択肢list.項目list().len()
         {
             *選んでいる位置 = 位置.番号();
         }
@@ -105,7 +105,7 @@ impl 再生の選択肢Listの状態 {
     // 選んでいる再生の選択肢の項目。一覧を読めていなければ無い。名前も遊べる世界も、選んでいる項目からここだけで引く。
     fn 選んでいる項目(&self) -> Option<&blitz_world_execution::ホストが使う名前::再生の選択肢の項目> {
         match self {
-            Self::読めた { 一覧, 選んでいる位置, .. } => 一覧.項目list().get(*選んでいる位置),
+            Self::読めた { 再生の選択肢list, 選んでいる位置, .. } => 再生の選択肢list.項目list().get(*選んでいる位置),
             Self::読めない { .. } => None,
         }
     }
@@ -121,10 +121,10 @@ impl 再生の選択肢Listの状態 {
     }
 
     /// 選び箱へ出す一覧と、選んでいる名前と、一覧を読めなかった理由。
-    pub(super) fn 表示する再生の選択肢list(&self) -> (Vec<再生の選択肢の項目>, Option<blitz_editor_view::再生の選択肢の名前>, Option<&押せない理由の文>) {
+    pub(super) fn 表示用の再生の選択肢list(&self) -> (Vec<再生の選択肢の項目>, Option<blitz_editor_view::再生の選択肢の名前>, Option<&押せない理由の文>) {
         match self {
-            Self::読めた { 一覧, .. } => {
-                let 項目list = 一覧
+            Self::読めた { 再生の選択肢list, .. } => {
+                let 項目list = 再生の選択肢list
                     .項目list()
                     .iter()
                     .map(|項目| 再生の選択肢の項目::from名前と説明(to表示する名前(項目.名前()), to表示する説明(項目.説明(), 項目.遊べる世界())))

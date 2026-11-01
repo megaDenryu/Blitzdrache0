@@ -5,17 +5,17 @@ use blitz_editor_view::シーンビューの番号;
 
 /// シーンビューごとの3Dの扱いListとは、この描画で判定したシーンビューの番号と3Dの扱いの組を所有する並びのことである。描画中だけの作業の値のため、設計解釈マーカーを付けない。
 pub(crate) struct シーンビューごとの3Dの扱いList {
-    並び: Vec<シーンビューごとの3Dの扱い>,
+    扱いlist: Vec<シーンビューごとの3Dの扱い>,
 }
 
 impl シーンビューごとの3Dの扱いList {
-    pub(crate) fn from扱いlist(並び: Vec<シーンビューごとの3Dの扱い>) -> Self {
-        Self { 並び }
+    pub(crate) fn from扱いlist(扱いlist: Vec<シーンビューごとの3Dの扱い>) -> Self {
+        Self { 扱いlist }
     }
 
     /// 前提: 番号のシーンビューは、この描画で扱いを判定した並びにある。
     pub(crate) fn find番号の扱い(&self, 番号: シーンビューの番号) -> この描画の3Dの扱い {
-        self.並び
+        self.扱いlist
             .iter()
             .find(|扱い| 扱い.番号() == 番号)
             .map(|扱い| 扱い.扱い())
