@@ -54,11 +54,6 @@ impl 相対ディレクトリパス {
         Some(ディレクトリ)
     }
 
-    pub(crate) fn 前にディレクトリを足す(mut self, 名前: ディレクトリ名) -> Self {
-        self.0.insert(0, 名前);
-        self
-    }
-
     pub(crate) fn ディレクトリ名の並び(&self) -> &[ディレクトリ名] {
         &self.0
     }
