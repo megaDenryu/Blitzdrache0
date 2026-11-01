@@ -19,7 +19,7 @@ impl blitz_design::M不変Data for 見せる欄への書き込みCommand {}
 
 impl 見せる欄への書き込みCommand {
     /// 書き込み先の物と欄の組と、書き込む値から命令を作る。
-    pub fn new(指し先: 見せる欄の指し先, 値: 見せる欄の値) -> Self {
+    pub fn from指し先と値(指し先: 見せる欄の指し先, 値: 見せる欄の値) -> Self {
         Self { 指し先, 値 }
     }
 

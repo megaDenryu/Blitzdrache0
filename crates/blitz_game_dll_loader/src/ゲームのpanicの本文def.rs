@@ -12,7 +12,7 @@ pub struct ゲームのpanicの本文 {
 }
 
 impl ゲームのpanicの本文 {
-    pub(crate) fn new(本文: String) -> Self {
+    pub(crate) fn from文字列(本文: String) -> Self {
         Self { 本文 }
     }
 

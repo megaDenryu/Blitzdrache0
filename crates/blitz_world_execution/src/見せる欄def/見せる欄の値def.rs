@@ -38,7 +38,7 @@ impl 見せる欄の値 {
     }
 
     /// 長さの値なら中身を、そうでなければ `None` を返す。
-    pub fn to長さ(&self) -> Option<大域メートル> {
+    pub fn as長さ(&self) -> Option<大域メートル> {
         match self {
             Self::長さ(長さ) => Some(*長さ),
             Self::角度(_) | Self::番号(_) | Self::選択肢(_) | Self::文(_) => None,
@@ -46,7 +46,7 @@ impl 見せる欄の値 {
     }
 
     /// 角度の値なら中身を、そうでなければ `None` を返す。
-    pub fn to角度(&self) -> Option<ラジアン> {
+    pub fn as角度(&self) -> Option<ラジアン> {
         match self {
             Self::角度(角度) => Some(*角度),
             Self::長さ(_) | Self::番号(_) | Self::選択肢(_) | Self::文(_) => None,
@@ -54,7 +54,7 @@ impl 見せる欄の値 {
     }
 
     /// 番号の値なら中身を、そうでなければ `None` を返す。
-    pub fn to番号(&self) -> Option<見せる番号> {
+    pub fn as番号(&self) -> Option<見せる番号> {
         match self {
             Self::番号(番号) => Some(*番号),
             Self::長さ(_) | Self::角度(_) | Self::選択肢(_) | Self::文(_) => None,
@@ -62,7 +62,7 @@ impl 見せる欄の値 {
     }
 
     /// 選択肢の値なら中身を貸し、そうでなければ `None` を返す。
-    pub fn to選択肢(&self) -> Option<&見せる選択肢> {
+    pub fn as選択肢(&self) -> Option<&見せる選択肢> {
         match self {
             Self::選択肢(選択肢) => Some(選択肢),
             Self::長さ(_) | Self::角度(_) | Self::番号(_) | Self::文(_) => None,
@@ -70,7 +70,7 @@ impl 見せる欄の値 {
     }
 
     /// 文の値なら中身を貸し、そうでなければ `None` を返す。
-    pub fn to文(&self) -> Option<&str> {
+    pub fn as文(&self) -> Option<&str> {
         match self {
             Self::文(文) => Some(文),
             Self::長さ(_) | Self::角度(_) | Self::番号(_) | Self::選択肢(_) => None,

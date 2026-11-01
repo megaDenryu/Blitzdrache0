@@ -73,7 +73,7 @@ impl<T> DLLに属する値<T> {
     // 中身を捨てる処理が panic したときは、本文の後始末が DLL を外せない状態にし、その誤りの文言を本文として投げる。
     fn panicを本文で投げ直す(&self, 中身: Box<dyn Any + Send>) -> ! {
         let 本文 = panicの後始末::try_本文へコピーして捨てる(中身, &self.持ち主).unwrap_or_else(|後始末のエラー| 後始末のエラー.to_string());
-        resume_unwind(Box::new(ゲームのpanicの本文::new(本文)))
+        resume_unwind(Box::new(ゲームのpanicの本文::from文字列(本文)))
     }
 
     fn try_値を捨てる(&mut self) -> Result<(), ゲームのDLLの操作Error> {

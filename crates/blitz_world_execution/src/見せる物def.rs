@@ -29,12 +29,12 @@ impl blitz_design::M不変Data for 見せる物 {}
 
 impl 見せる物 {
     /// 名前と欄の並びから見せる物を作る。欄の名前が重なれば断り、欄の順序を保つ。
-    pub fn try_new(名前: 見せる物の名前, 欄list: Vec<見せる欄>) -> Result<Self, 見せる物の生成Error> {
+    pub fn try_from名前と欄list(名前: 見せる物の名前, 欄list: Vec<見せる欄>) -> Result<Self, 見せる物の生成Error> {
         let mut 名前set = BTreeSet::new();
         for 欄 in &欄list {
             if !名前set.insert(欄.名前()) {
                 return Err(見せる物の生成Error::欄の名前の重複 {
-                    指し先: 見せる欄の指し先::new(名前, 欄.名前().clone()),
+                    指し先: 見せる欄の指し先::from物の名前と欄の名前(名前, 欄.名前().clone()),
                 });
             }
         }

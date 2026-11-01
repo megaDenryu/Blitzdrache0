@@ -13,7 +13,7 @@ impl blitz_design::MValueObject for 見せる欄の名前 {}
 
 impl 見せる欄の名前 {
     /// 所有する文字列から名前を作る。空の文字列は断る。
-    pub fn try_new(名前: String) -> Result<Self, 見せる名前の生成Error> {
+    pub fn try_from文字列(名前: String) -> Result<Self, 見せる名前の生成Error> {
         if 名前.is_empty() {
             return Err(見せる名前の生成Error::空の名前);
         }

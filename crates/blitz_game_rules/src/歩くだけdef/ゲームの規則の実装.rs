@@ -63,7 +63,7 @@ impl ゲームの規則 for 歩くだけ {
     fn to見せる物list(&self) -> 見せる物List {
         #[cfg(feature = "editor")]
         {
-            self.今の状態から見せる物listを組み立てる()
+            self.to今の状態の見せる物list()
         }
         #[cfg(not(feature = "editor"))]
         {
@@ -74,7 +74,7 @@ impl ゲームの規則 for 歩くだけ {
     fn try_apply見せる欄への書き込み(&mut self, 命令: &見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
         #[cfg(feature = "editor")]
         {
-            self.try_見せる欄への書き込みを状態へ当てる(命令)
+            self.try_apply状態への書き込み(命令)
         }
         #[cfg(not(feature = "editor"))]
         {
