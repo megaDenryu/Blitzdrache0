@@ -36,6 +36,9 @@ impl 操作の入口 {
     pub(crate) fn 再生の有無(&self) -> 再生の有無 {
         self.表示に使う値.再生の有無()
     }
+    pub(crate) fn 再生中か(&self) -> bool {
+        self.表示に使う値.再生の操作の表示().再生中か()
+    }
     /// ヘルプの操作の一覧を出す。
     pub fn 操作の一覧を出す(&mut self) {
         self.操作の一覧を出しているか = true;
