@@ -17,6 +17,7 @@ use super::{シャドウ計測起動設定, ストリーミング起動設定, �
 use super::{描画対象の並べ方, 時間帯起動設定, 画面画素位置, 粒子表示モード};
 use crate::ホットリロード::監視するシェーダーの入口ファイル;
 use crate::実行時アセット置き場def::実行時アセット置き場;
+use blitz_game_host::{入り切りの上書き, 除外の上書き};
 
 /// CLI引数から得た起動設定。
 ///
@@ -36,18 +37,18 @@ use crate::実行時アセット置き場def::実行時アセット置き場;
 /// - `描画発行報告`: `--report-draw-issue`指定でtrue。最終フレームのパス別描画発行数・候補数・可視数・個体数を終了時に出力する。
 /// - `キャスター距離分布報告`: `--report-caster-distance`指定でtrue。最終フレームのキャスター候補をカメラからの距離帯へ振り分けた分布を終了時に出力する。
 /// - `インスタンス区間報告`: `--report-instance-sections`指定で、可視個体の選別とレンダラーCPU区間を終了時に出す。物量計測専用なのでフレーム時間報告へ相乗りしない。
-/// - `インスタンス可視判定有効`: `--no-instance-cull`指定でfalse。既定はtrue。falseは全個体を描くため、可視判定の有無で読み戻し画像を比べる検収が成立する。
-/// - `インスタンス段選択有効`: `--no-instance-lod`指定でfalse。既定はtrue。falseは全個体を最詳細段で描くため、段の選択の有無で読み戻し画像を比べる検収が成立する。
-/// - `インスタンス影キャスター有効`: `--no-instance-shadow`指定でfalse。既定はtrue。falseはどの距離区分も個体を影の候補にしないため、シャドウパスに残る費用が地形と添付処理だけになる計測用の対照が作れる。
+/// - `インスタンス可視判定`: `--no-instance-cull`指定で切る。指定が無ければ既定に従う(既定は視錐台で絞る)。切ると全個体を描くため、可視判定の有無で読み戻し画像を比べる検収が成立する。
+/// - `インスタンス段選択`: `--no-instance-lod`指定で切る。指定が無ければ既定に従う(既定は段を選ぶ)。切ると全個体を最詳細段で描くため、段の選択の有無で読み戻し画像を比べる検収が成立する。
+/// - `インスタンス影キャスター`: `--no-instance-shadow`指定で切る。指定が無ければ既定に従う(既定は個体を影の候補にする)。切るとどの距離区分も個体を影の候補にしないため、シャドウパスに残る費用が地形と添付処理だけになる計測用の対照が作れる。
 /// - `影キャスター全体有効`: `--no-shadow-casters`指定でfalse。既定はtrue。falseは地形も個体も布も距離区分のパスへ積まないため、シャドウパスに残る費用が深度配列の消去と保存だけになる。個体だけを外す指定との差が地形の描画費用になる。
-/// - `遠景影キャスター有効`: `--no-distant-shadow`指定でfalse。遠景束だけを影の距離区分へ積まない帰属診断に使う。
+/// - `遠景影キャスター`: `--no-distant-shadow`指定で切る。指定が無ければ既定に従う(既定は遠景も影の候補にする)。遠景束だけを影の距離区分へ積まない帰属診断に使う。
 /// - `個体詳細段探査刻み`: `--lod-probe-step <メートル>`指定でSome。1フレームおきにカメラをZ方向へこの距離だけ動かして戻し、段の境界をまたぐ往復を作る。
 /// - `開発ui初期有効`: `--dev-ui`指定でtrue。既定はfalse(開発用UIの起動時有効化、判断34。実行中はF3でも切替可能)。
 /// - `画素診断`: シーンの画素段が本番の色の代わりに出す診断。`--debug-cascade-bands`が距離区分の可視化を、`--debug-shadow-loss`が影可視度の診断を選ぶ。既定は出さない。
 /// - `フレームダンプ先`: `--dump-frame <ベース名>`と`--dump-hdr-frame <ベース名>`指定で、最終フレーム(--frames必須)の読み戻しを書き出す。書き出す画像と外部形式と、同時指定を拒むことは指定の型が持つ。既定は指定なし。
 /// - `時間帯`: 空と時刻の起動指定。空を描くかどうかは既定では世界の空の宣言が決め、この指定はその上書きである。
 /// - `シャドウ計測`: 多段シャドウの費用を測るための起動指定。指定が無ければ本番の多段設定と同じ値になる。
-/// - `ポスト処理有効`: `--no-post`指定でfalse。既定はtrue(HDR中間バッファ+明るさの圧縮パス、判断38・39)。falseならシーンが直接スワップチェーンへ描く構成に戻る(DoD「チェーンの追加・削除可能」の機械実証)。
+/// - `ポスト処理`: `--no-post`指定で外す。指定が無ければ既定に従う(既定はHDR中間バッファ+明るさの圧縮パスを組む、判断38・39)。外すとシーンが直接スワップチェーンへ描く構成に戻る(DoD「チェーンの追加・削除可能」の機械実証)。
 /// - `露出`: `--exposure <倍率>`指定で変更。既定は1.0(明るさの圧縮前にHDR輝度へ掛ける露出倍率、判断39)。
 /// - `ブレンド`: `--blend <0..1>`指定で変更。既定は0.0(アニメーションクリップ2本のブレンド係数、判断45)。
 /// - `布の作り方`: 布シミュレーションの方式(判断52・56)。`--cloth`=吊るし布(全シーン可)、`--cloth-cape`=マント(fox限定、キャラ追従)、`--cloth-xpbd-reference <コンプライアンス>`=CPUの参照計算と突き合わせる吊るし布(Issue #36の検証)、`--cloth-xpbd-reference-below-floor <コンプライアンス>`=同じ突き合わせで、目標が床の下にある世界固定点を1本持つ布(Issue #37の是正)。参照比較の後ろに`--cloth-xpbd-reference-bending <曲げのコンプライアンス>`(既定10)と`--cloth-xpbd-reference-shape <vertical-top-row|horizontal-top-row|horizontal-two-edges|horizontal-one-point>`(既定vertical-top-row)を足せる(Issue #38)。既定はなし。
@@ -76,11 +77,11 @@ pub(crate) struct 起動設定 {
     pub(crate) 描画発行報告: bool,                                                 // --report-draw-issue。既定false
     pub(crate) キャスター距離分布報告: bool,                                       // --report-caster-distance。既定false
     pub(crate) インスタンス区間報告: bool,                                         // --report-instance-sections。既定false
-    pub(crate) インスタンス可視判定有効: bool,                                     // --no-instance-cull でfalse。既定true
-    pub(crate) インスタンス段選択有効: bool,                                       // --no-instance-lod でfalse。既定true
-    pub(crate) インスタンス影キャスター有効: bool,                                 // --no-instance-shadow でfalse。既定true
+    pub(crate) インスタンス可視判定: 入り切りの上書き,                             // --no-instance-cull で切る。既定は既定に従う
+    pub(crate) インスタンス段選択: 入り切りの上書き,                               // --no-instance-lod で切る。既定は既定に従う
+    pub(crate) インスタンス影キャスター: 入り切りの上書き,                         // --no-instance-shadow で切る。既定は既定に従う
     pub(crate) 影キャスター全体有効: bool,                                         // --no-shadow-casters でfalse。既定true
-    pub(crate) 遠景影キャスター有効: bool,                                         // --no-distant-shadow でfalse
+    pub(crate) 遠景影キャスター: 入り切りの上書き,                                 // --no-distant-shadow で切る。既定は既定に従う
     pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>,                   // --lod-probe-step <メートル>
     pub(crate) 開発ui初期有効: bool,                                               // --dev-ui。既定false
     pub(crate) 画素診断: blitz_render::cascade::画素診断,                          // --debug-cascade-bands / --debug-shadow-loss。既定は出さない
@@ -88,7 +89,7 @@ pub(crate) struct 起動設定 {
     pub(crate) 読み戻し検収: 読み戻し検収起動設定,
     pub(crate) 時間帯: 時間帯起動設定,                                   // 空を描くかどうかの世界の空の宣言への上書き
     pub(crate) シャドウ計測: シャドウ計測起動設定,                       // 多段シャドウの費用計測用の起動指定
-    pub(crate) ポスト処理有効: bool,                                     // --no-post でfalse。既定true
+    pub(crate) ポスト処理: 除外の上書き,                                 // --no-post で外す。既定は既定に従う
     pub(crate) 露出: blitz_appearance::露出倍率,                         // --exposure <倍率>。既定1.0
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布の作り方: 布の作り方,                                   // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし

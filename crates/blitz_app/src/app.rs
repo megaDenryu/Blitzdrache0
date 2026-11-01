@@ -20,6 +20,8 @@ mod ゲームのウインドウdef;
 pub(crate) mod シーンの初期カメラ;
 #[path = "app/シーンの初期ライティング.rs"]
 mod シーンの初期ライティング;
+#[path = "app/シーンの既定の組み立て.rs"]
+mod シーンの既定の組み立て;
 #[path = "app/ホットリロードの確認.rs"]
 mod ホットリロードの確認;
 #[path = "app/動作中の組def.rs"]
@@ -42,8 +44,9 @@ mod 終了時の観測;
 mod 自己操作の配線def;
 #[path = "app/起動時に一度だけ使う設定def.rs"]
 mod 起動時に一度だけ使う設定def;
+use crate::error::起動Error;
 use crate::ホットリロード::ホットリローダー;
-use crate::{error::起動Error, input::入力状態};
+use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
 use アプリの段階def::アプリの段階;

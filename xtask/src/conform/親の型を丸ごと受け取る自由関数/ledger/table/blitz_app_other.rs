@@ -5,14 +5,8 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 17] = [
+const 項目一覧: [未是正の自由関数; 11] = [
     未是正の自由関数::new("src/cli/types/フレームの書き出しの指定.rs", "check走査の書き出し先", "フレームダンプ指定"),
-    未是正の自由関数::new("src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "applyカーソル移動", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "applyキー入力", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "applyホイール", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "winitイベントを入力状態へ反映する", "入力状態"),
-    未是正の自由関数::new("src/input/ingest.rs", "apply左ボタン", "入力状態"),
     未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "print曲げの硬さの行", "曲げの硬さの観測"),
     未是正の自由関数::new("src/reports/布のxpbd参照比較/lines.rs", "print硬さの行", "硬さの観測"),
     未是正の自由関数::new("src/reports/遠方環境の消費の照合.rs", "代表板を照合する", "照合の材料"),

@@ -23,11 +23,11 @@ use super::起動引数の解析Error;
 /// - `明示境界を使わない`: `--no-explicit-shadow-bands`で真になる。大規模世界でも明示境界へ移らず実用分割のまま走る。再配分の前後を同じバイナリで撮り比べるために置く。作業ツリーを分けて撮ると、比べている差に再配分以外のコミットの差が混ざる。
 #[derive(Default)]
 pub(crate) struct シャドウ計測起動設定 {
-    pub(crate) 一辺解像度: 影の一辺解像度,       // --shadow-resolution <テクセル数>。既定は本番と同じ2048
-    pub(crate) キャスター余白: Option<メートル>, // --caster-margin <メートル>
-    pub(crate) 最大影距離: Option<メートル>,     // --max-shadow-distance <メートル>
-    pub(crate) 影の視距離: Option<影の視距離>,   // --shadow-caster-range <メートル>。Noneなら切断を1回も評価しない(段S2-1の品質の選択βの計測)
-    pub(crate) 明示境界を使わない: bool,         // --no-explicit-shadow-bands
+    pub(crate) 一辺解像度: Option<影の一辺解像度>, // --shadow-resolution <テクセル数>。Noneなら世界の多段設定の解像度(本番は2048)のままである
+    pub(crate) キャスター余白: Option<メートル>,   // --caster-margin <メートル>
+    pub(crate) 最大影距離: Option<メートル>,       // --max-shadow-distance <メートル>
+    pub(crate) 影の視距離: Option<影の視距離>,     // --shadow-caster-range <メートル>。Noneなら切断を1回も評価しない(段S2-1の品質の選択βの計測)
+    pub(crate) 明示境界を使わない: bool,           // --no-explicit-shadow-bands
 }
 
 /// `--shadow-resolution <テクセル数>`の値を読む。2の冪と範囲の検証は値オブジェクトが持つため、ここは数の解釈だけを行う。

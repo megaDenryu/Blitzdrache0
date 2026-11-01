@@ -6,6 +6,8 @@ use thiserror::Error;
 mod アプリのウインドウerrorからの変換;
 #[path = "error/フレームの組み立ての不整合からの変換.rs"]
 mod フレームの組み立ての不整合からの変換;
+#[path = "error/再生の構成値への変換errorからの変換.rs"]
+mod 再生の構成値への変換errorからの変換;
 #[path = "error/埋め込みシェーダーの組み立てエラーからの変換.rs"]
 mod 埋め込みシェーダーの組み立てエラーからの変換;
 #[path = "error/局所可視性エラーからの変換.rs"]
@@ -24,6 +26,8 @@ pub(crate) enum 起動Error {
     ウインドウ生成失敗(#[from] winit::error::OsError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーError),
+    #[error("基準ライティングの上書きが検証を満たさない: {0}")]
+    基準ライティング不正(blitz_render::ライティング入力Error),
     #[error("クリアカラーの生成に失敗した: {0}")]
     クリアカラー不正(#[from] blitz_render::クリアカラーの生成Error),
     #[error("シェーダー一式の生成に失敗した: {0}")]

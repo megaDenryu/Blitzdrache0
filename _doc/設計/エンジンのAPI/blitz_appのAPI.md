@@ -167,7 +167,7 @@
 - 掴み操作:
   - マウス右ボタン押下中のカーソル位置を提示画像座標として取得し、布の掴みシミュレーションへ渡す。
 
-根拠: `crates/blitz_app/src/input.rs`・`crates/blitz_app/src/input/confirm.rs`・`crates/blitz_app/src/input/ingest.rs`・`crates/blitz_app/src/input/ゲーム操作のキー.rs`・`crates/blitz_running_world/src/視点の配線def.rs`・`crates/blitz_running_world/src/描画のセッション/カメラを動かす前の描画def.rs`・`crates/blitz_running_world/src/描画のセッション/表示距離を更新する前の描画def.rs`。
+根拠: `crates/blitz_game_host/src/input.rs`・`crates/blitz_game_host/src/input/confirm.rs`・`crates/blitz_game_host/src/input/ingest.rs`・`crates/blitz_game_host/src/input/ゲーム操作のキー.rs`・`crates/blitz_app/src/cli/types/launch_mode.rs`・`crates/blitz_running_world/src/視点の配線def.rs`・`crates/blitz_running_world/src/描画のセッション/カメラを動かす前の描画def.rs`・`crates/blitz_running_world/src/描画のセッション/表示距離を更新する前の描画def.rs`。
 
 ## 7. チャンクストリーミングとアセット
 
@@ -254,8 +254,8 @@
 |---|---|
 | `cli::try_引数を解析する` | 引数の並びから `起動要求` か型付きのエラーを返し、クレート外(`xtask`)との構文の約束を守る。 |
 | `smoke::画素の判定` | 提示画像を受け取って合否を返す判定において、判定条件と合否の基準を変えない。 |
-| `cli::起動モード::to固定刻みの進め方` | 検収では実時間を読まず1描画につき1刻みだけ進め、無期限実行では最初の描画を0刻みとする。 |
-| `input` (`入力状態` と、起動モードから選ぶ `カメラ操作の適用の方式::from起動モード`) | 同じ入力の列から同じ操作意図を作り、カメラ操作を起動の種類ごとに通すか遮断する。 |
+| `cli::起動モード::to刻みの進め方の上書き` と、その結果を固定刻みの進め方へ解く `blitz_game_host::刻みの進め方の上書き::to固定刻みの進め方` | 検収(フレーム数の決まった実行)では実時間を読まず1描画につき1刻みだけ進め、無期限実行では最初の描画を0刻みとする。 |
+| `blitz_game_host` の入力層 (`入力状態` と、起動モードから選ぶ `起動モード::toカメラ操作の適用の方式`) | 同じ入力の列から同じ操作意図を作り、カメラ操作を起動の種類ごとに通すか遮断する。 |
 | `blitz_running_world::刻みを進める描画の入力を確定する`(自由関数。受け取り・入力の蓄積・刻み数を受ける)。テストは受け取りの選択肢と刻み数、`入力状態::from決定のキーを押した直後の状態`で作った蓄積を使う。世界実行の入口は、確定した値とカメラのヨーだけを`この描画で進める刻みへ確定済みの入力を配る`で受け取る | 刻みが0本の描画と遊ばない起動では押し下げの旗を消費せず、ゲームを回す次の実刻みへ一度だけ届ける。 |
 | `reports::立方体画像の面境界` (`辺の対` と `最近傍のテクセル`) | 立方体の辺の隣り合いという幾何の法則どおりに辺とテクセルを対応させる。 |
 | `reports::xpbd並列方式の計測::sha256::calc十六進の指紋` | 標準の既知の値(SHA-256)と一致する指紋を返す。 |

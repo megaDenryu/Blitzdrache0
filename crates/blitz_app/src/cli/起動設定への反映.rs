@@ -35,7 +35,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--camera-nudge" => 設定.平行移動.カメラずれ = 配置の引数::try_カメラずれの引数を処理する(残り)?,
         "--camera-pitch" => 設定.平行移動.カメラ俯角差分 = 配置の引数::try_カメラ俯角の引数を処理する(残り)?,
         "--camera-yaw" => 設定.平行移動.カメラ方位差分 = 配置の引数::try_カメラ方位の引数を処理する(残り)?,
-        "--shadow-resolution" => 設定.シャドウ計測.一辺解像度 = 影の引数::try_shadow_resolution引数を処理する(残り)?,
+        "--shadow-resolution" => 設定.シャドウ計測.一辺解像度 = Some(影の引数::try_shadow_resolution引数を処理する(残り)?),
         "--caster-margin" => 設定.シャドウ計測.キャスター余白 = Some(影の引数::try_caster_margin引数を処理する(残り)?),
         "--max-shadow-distance" => 設定.シャドウ計測.最大影距離 = Some(影の引数::try_max_shadow_distance引数を処理する(残り)?),
         "--shadow-caster-range" => 設定.シャドウ計測.影の視距離 = Some(影の引数::try_shadow_caster_range引数を処理する(残り)?),
