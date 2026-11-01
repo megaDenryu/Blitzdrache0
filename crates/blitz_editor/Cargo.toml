@@ -11,8 +11,10 @@ workspace = true
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
+blitz_chunk_editing_export = { path = "../blitz_chunk_editing_export", optional = true }
 blitz_chunk_editing_view = { path = "../blitz_chunk_editing_view" }
 blitz_design = { path = "../blitz_design" }
+blitz_dev_build_record = { path = "../blitz_dev_build_record", optional = true }
 blitz_display = { path = "../blitz_display" }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_editor_gateway = { path = "../blitz_editor_gateway" }
@@ -39,10 +41,10 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
 
-# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品と動いている世界と世界実行のクレートへの依存を開く(配るエディターには入れない)。
-# 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1、_doc/設計/試遊のホストの部品の実装の設計.md の2節
+# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品と動いている世界と世界実行と、編集中の世界の書き出しと開発中のビルドの記録のクレートへの依存を開く(配るエディターには入れない)。
+# 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1、_doc/設計/試遊のホストの部品の実装の設計.md の2節、_doc/設計/試遊の編集した世界の再生の実装の設計.md の2節
 [features]
-"試遊" = ["dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host", "dep:blitz_running_world", "dep:blitz_world_execution"]
+"試遊" = ["dep:blitz_chunk_editing_export", "dep:blitz_dev_build_record", "dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host", "dep:blitz_running_world", "dep:blitz_world_execution"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]
