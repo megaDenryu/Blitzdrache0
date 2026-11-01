@@ -5,13 +5,12 @@
 use std::time::Instant;
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の局面, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
 use super::super::ゲームへの入力の受け取りの状態def::受け取りの振り分けの答えResult;
 use super::super::再生の層のお知らせ;
-use super::super::再生中の状態def::再生中の状態;
 use super::ゲームを再生する層;
 use crate::この描画のウインドウdef::{この描画のウインドウ, 矩形へ描くシーンビュー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
@@ -26,7 +25,12 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn 再生の操作の表示(&self) -> 再生の操作の表示 {
-        self.選び方.操作の表示(self.再生中か()).with入力を受け取っているか(self.再生中.as_ref().is_some_and(再生中の状態::入力を受け取っているか))
+        let 局面 = match self.再生中.as_ref() {
+            None => 再生の局面::再生していない,
+            Some(状態) if 状態.入力を受け取っているか() => 再生の局面::再生中で入力を受け取っている,
+            Some(_) => 再生の局面::再生中,
+        };
+        self.選び方.操作の表示(局面)
     }
 
     fn 編集の受け付け(&self) -> 編集の受け付け {

@@ -12,7 +12,6 @@ impl Default for 操作の表示に使う値 {
             選んでいるものがあるか: false,
             建物を選んでいるか: false,
             地面に沿わせているか: false,
-            操作中のパネルがシーンビューか: false,
             操作中のパネル: None,
             次の履歴の項目: None,
             映し方と描き方のボタンの表示: BTreeMap::new(),
