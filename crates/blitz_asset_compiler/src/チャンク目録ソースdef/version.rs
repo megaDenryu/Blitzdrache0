@@ -6,6 +6,10 @@ use crate::error::チャンク目録のコンパイルError;
 
 const 形式名: &str = "blitz_chunk_directory";
 
+pub(super) fn to最新の宣言行(一辺: チャンク一辺) -> String {
+    format!("{形式名} 2 {}\n", 一辺.f32値())
+}
+
 pub(super) fn try_to最新の一辺(宣言行: &str) -> Result<チャンク一辺, チャンク目録のコンパイルError> {
     let 欄一覧: Vec<&str> = 宣言行.split_whitespace().collect();
     match 欄一覧.as_slice() {
