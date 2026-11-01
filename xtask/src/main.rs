@@ -14,7 +14,6 @@ mod graphiteの生成物の照合;
 mod ibl_step;
 #[path = "lodのひび割れ.rs"]
 mod lodのひび割れ;
-mod ow3_dod;
 mod ow4_bench;
 #[path = "peの表の読み取り.rs"]
 mod peの表の読み取り;
@@ -40,8 +39,6 @@ mod エディターのweb確認;
 mod エディターのシーンビュー4つのgpu時間の計測;
 #[path = "エディターの画面の自動テスト.rs"]
 mod エディターの画面の自動テスト;
-#[path = "ゲームのパスの並びの照合.rs"]
-mod ゲームのパスの並びの照合;
 #[path = "ゲームのマップの生成.rs"]
 mod ゲームのマップの生成;
 #[path = "コマンドui.rs"]
@@ -126,8 +123,6 @@ mod 布の影の順序;
 mod 建物を焼く;
 #[path = "描画の出力の照合.rs"]
 mod 描画の出力の照合;
-#[path = "描画対象が無いときの布.rs"]
-mod 描画対象が無いときの布;
 #[path = "時刻別の空.rs"]
 mod 時刻別の空;
 #[path = "時間再構成.rs"]
@@ -150,8 +145,6 @@ mod 派生した環境;
 mod 点光源の影;
 #[path = "生のpng.rs"]
 mod 生のpng;
-#[path = "生成した型の照合.rs"]
-mod 生成した型の照合;
 #[path = "画素の領域.rs"]
 mod 画素の領域;
 #[path = "目視見本の世界の目視確認.rs"]

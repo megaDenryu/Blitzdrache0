@@ -27,7 +27,7 @@ pub enum 検証の段 {
     足場テストの検査,
     設計の検証,
     Graphiteの生成物の照合,
-    生成した型の照合,
+    ブラウザ側の型の書き出し,
     ブラウザ側の取り揃え,
     ブラウザ側の型検査,
     ブラウザ側のlint,
@@ -53,7 +53,7 @@ impl 検証の段 {
             Self::足場テストの検査 => 段の走らせ方::自分の実行ファイル("scaffold-check"),
             Self::設計の検証 => 段の走らせ方::自分の実行ファイル("design-verify"),
             Self::Graphiteの生成物の照合 => 段の走らせ方::自分の実行ファイル("graphite-check"),
-            Self::生成した型の照合 => 段の走らせ方::自分の実行ファイル("contract-check"),
+            Self::ブラウザ側の型の書き出し => 段の走らせ方::自分の実行ファイル("browser-contract-export"),
             Self::ブラウザ側の取り揃え => 段の走らせ方::自分の実行ファイル("browser-supply"),
             Self::ブラウザ側の型検査 => 段の走らせ方::ブラウザ側のnpmスクリプトで走らせる段("browser-type-check", "type-check"),
             Self::ブラウザ側のlint => 段の走らせ方::ブラウザ側のnpmスクリプトで走らせる段("browser-lint", "lint"),
@@ -70,10 +70,10 @@ impl 検証の段 {
     /// この関数が返す段は、段の列の中でこの段より前に置く。
     pub fn 頼る段(self) -> &'static [検証の段] {
         match self {
-            Self::ブラウザ側の型検査 | Self::ブラウザ側のlint => &[Self::ブラウザ側の取り揃え],
+            Self::ブラウザ側の型検査 | Self::ブラウザ側のlint => &[Self::ブラウザ側の型の書き出し, Self::ブラウザ側の取り揃え],
             Self::静的解析で未使用の宣言も数える | Self::静的解析で未使用の宣言を許す => &[Self::コンパイルの確認],
             Self::テストの実行 => &[Self::コンパイルの確認, Self::ソースアセットの取り揃え],
-            Self::規約検査 | Self::足場テストの検査 | Self::設計の検証 | Self::Graphiteの生成物の照合 | Self::生成した型の照合 => &[],
+            Self::規約検査 | Self::足場テストの検査 | Self::設計の検証 | Self::Graphiteの生成物の照合 | Self::ブラウザ側の型の書き出し => &[],
             Self::ブラウザ側の取り揃え | Self::ソースアセットの取り揃え | Self::書式の確認 | Self::コンパイルの確認 => &[],
         }
     }
