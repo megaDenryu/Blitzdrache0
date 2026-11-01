@@ -31,7 +31,6 @@ use blitz_editor_view::ゲームビュー欄の前回の状態;
 use blitz_engine::カメラの操作意図;
 use blitz_game_host::{カメラ操作の適用の方式, 入力状態};
 use blitz_render::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, 提示画像の中のカーソルの位置};
-use blitz_running_world::{動いている世界Error, 刻みを進めた結果, 刻みを進める前の描画};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
@@ -73,9 +72,9 @@ impl ゲームへの入力の受け取りの状態 {
         self.入力層.カメラの操作意図を確定する()
     }
 
-    /// ゲームへ渡した入力を溜めた入力層を使って、固定刻みを進める。
-    pub(in crate::再生の層の実装def) fn try_step刻み<'w>(&mut self, 描画: 刻みを進める前の描画<'w>) -> Result<刻みを進めた結果<'w>, 動いている世界Error> {
-        描画.try_step刻み(&mut self.入力層)
+    /// 固定刻みを進めるときにゲームへ渡す、ゲームへ渡した入力を溜めた入力層。
+    pub(in crate::再生の層の実装def) fn 刻みに渡す入力(&mut self) -> &mut 入力状態 {
+        &mut self.入力層
     }
 
     /// ゲームへ渡した入力が持つ、提示画像の中の掴みの操作。
