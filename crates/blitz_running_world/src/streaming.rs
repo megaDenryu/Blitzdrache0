@@ -34,8 +34,6 @@ mod 経路tests;
 mod 統合経路;
 #[path = "streaming/起動材料def.rs"]
 mod 起動材料def;
-#[path = "streaming/載せたチャンクの地面の箱def.rs"]
-mod 載せたチャンクの地面の箱def;
 
 pub use advance::ストリーミング進行の材料;
 use blitz_engine::{ストリーミングメモリ量, ストリーミング調停, チャンク一辺};
@@ -56,14 +54,9 @@ pub(super) struct ストリーミング配線 {
     実破棄受け皿: Vec<blitz_render::描画束ID>,             // 実破棄済み束IDの受け皿
     差し替え前の実破棄待ち束: Vec<blitz_render::描画束ID>, // 世界差し替えをまたぐ実破棄の識別一覧
     地形lod: 地形詳細段の同期::地形LOD配線,
-    地面の箱: 載せたチャンクの地面の箱def::載せたチャンクの地面の箱,
 }
 
 impl ストリーミング配線 {
-    pub(super) fn calc載せたチャンクの地面を囲む箱(&self) -> Option<blitz_engine::世界の境界箱> {
-        self.地面の箱.calc地面を囲む箱()
-    }
-
     pub(super) fn 一辺(&self) -> チャンク一辺 {
         self.チャンク一辺
     }
