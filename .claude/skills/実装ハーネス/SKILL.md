@@ -27,7 +27,7 @@ description: 実装を層ごとの専任実装員へ振り分け、並列に走�
 | `crates/blitz_sim` `crates/blitz_collision` | 物理実装員 | Opus medium |
 | `_doc/` の生存型文書、`README.md` の索引 | 文書実装員 | sonnet medium |
 | 移動・分割・整形の取り込み(判断が残っていない作業) | 機械的置換員 | sonnet low |
-| 日本語識別子のリネーム | リネーム員 | sonnet medium |
+| 日本語識別子のリネーム | リネーム員(名前は親が決めて表で渡す) | Haiku 5.5 high |
 | 上のどれにも収まらない、または複数層を1人で通す必要がある | 実装員 | Opus medium |
 
 **モデルを選ぶ前に、同じフォルダの `モデルの単価と公式の紹介.md` を読む。** Opus 5.5・Sonnet 5.5・Haiku 5.5 の単価と、Haiku だけが応答ごとの入力の長さで単価が変わることと、公式による各モデルの紹介を書いてある。
