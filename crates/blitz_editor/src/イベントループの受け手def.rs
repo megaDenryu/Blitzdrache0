@@ -32,6 +32,8 @@ pub(crate) mod 自動保存の復旧の仕方def;
 mod 要求を受けて返す係def;
 #[path = "イベントループの受け手def/閉じる前のwebの問い.rs"]
 mod 閉じる前のwebの問い;
+#[path = "イベントループの受け手def/webの未保存の保存.rs"]
+mod webの未保存の保存;
 #[path = "イベントループの受け手def/閉じる要求の受け付けdef.rs"]
 mod 閉じる要求の受け付けdef;
 

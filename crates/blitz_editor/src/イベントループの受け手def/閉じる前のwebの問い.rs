@@ -10,13 +10,13 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::{未保存のファイルの名前List, 未保存のファイルを手放す前の答え, 未保存の確認の文言};
-use blitz_editor_web_core::置き場からの相対パスの表記;
+use blitz_editor_view::{未保存のファイルを手放す前の答え, 未保存の確認の文言};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::web配信def::Web配信;
+use super::webの未保存の保存::{全部保存して通るか, 名前を並べる};
 use super::イベントループの受け手;
 use crate::エディターdef::エディター;
 
@@ -79,29 +79,14 @@ impl イベントループの受け手 {
 
 // 未保存の Web の編集ファイルが無ければ問わずに通る。あれば確認の画面で1回問い、答えで通るか取りやめるかを決める。
 fn webの未保存を問う(web配信: &mut Web配信, エディター: &mut エディター, 今: Instant) -> Webの問いの結果 {
-    let Some(名前) = 名前を並べる(web配信.未保存の編集ファイルの保存先の並び()) else {
+    let Some(名前) = 名前を並べる(None, web配信) else {
         return Webの問いの結果::通った;
     };
     match エディター.未保存のファイルを手放す前に聞く(&名前, &未保存の確認の文言::閉じるとき()) {
         未保存のファイルを手放す前の答え::保存せずに閉じる => Webの問いの結果::通った,
         未保存のファイルを手放す前の答え::キャンセル => Webの問いの結果::取りやめた,
-        未保存のファイルを手放す前の答え::保存して閉じる => 全部保存して通るか(web配信, エディター, 今),
+        未保存のファイルを手放す前の答え::保存して閉じる => {
+            if 全部保存して通るか(web配信, エディター, 今) { Webの問いの結果::通った } else { Webの問いの結果::取りやめた }
+        }
     }
-}
-
-// 未保存の Web の編集ファイルを全部保存する。1つでも保存できなければ、できなかったものを帯で知らせて取りやめる。
-fn 全部保存して通るか(web配信: &mut Web配信, エディター: &mut エディター, 今: Instant) -> Webの問いの結果 {
-    let 失敗の並び = web配信.未保存の編集ファイルを全部保存する();
-    if 失敗の並び.is_empty() {
-        return Webの問いの結果::通った;
-    }
-    失敗の並び.iter().for_each(|失敗| エディター.失敗を知らせる(失敗, 今));
-    Webの問いの結果::取りやめた
-}
-
-// 保存先を確認の画面に並べる名前にする。保存先が無ければ無い。
-fn 名前を並べる(保存先の並び: Vec<置き場からの相対パスの表記>) -> Option<未保存のファイルの名前List> {
-    let mut 名前の並び = 保存先の並び.iter().map(ToString::to_string);
-    let 先頭 = 名前の並び.next()?;
-    Some(未保存のファイルの名前List::new(先頭, 名前の並び.collect()))
 }
