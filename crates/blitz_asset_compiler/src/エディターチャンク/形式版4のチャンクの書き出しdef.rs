@@ -4,6 +4,7 @@ use blitz_file::ファイル名;
 use serde::Serialize;
 
 use super::{建物配置の書き出し, 散布の群の書き出し};
+use crate::error::アセットのコンパイルError;
 use crate::建物の格子ソース;
 
 /// 読み手と共有する、書き出す形式版の値。
@@ -22,8 +23,8 @@ pub struct 形式版4のチャンクの書き出し {
 }
 
 impl 形式版4のチャンクの書き出し {
-    /// ファイルはチャンクのJSONと同じディレクトリに置く。建物と散布の初期値は空である。
-    pub fn new(高さ格子: ファイル名, 地表材質の重み格子: ファイル名) -> Self {
+    /// ファイルはチャンクのJSONと同じディレクトリに置く。建物と散布の初期値は空である。2つのファイル名を取り違えないよう、呼ぶのはチャンクの素材のファイルだけであり、公開しない。
+    pub(crate) fn new(高さ格子: ファイル名, 地表材質の重み格子: ファイル名) -> Self {
         Self {
             形式版: エディターチャンクソースに書く形式版,
             高さ格子: 高さ格子.to_string(),
@@ -59,8 +60,8 @@ impl 形式版4のチャンクの書き出し {
     }
 
     /// 最後に改行を1つ付けたUTF-8のJSONを返す。ファイルへの書き込みは呼び出し側が行う。
-    pub fn try_to整形済みjson(&self) -> Result<Vec<u8>, serde_json::Error> {
-        let mut バイト列 = serde_json::to_vec_pretty(self)?;
+    pub fn try_to整形済みjson(&self) -> Result<Vec<u8>, アセットのコンパイルError> {
+        let mut バイト列 = serde_json::to_vec_pretty(self).map_err(|原因| アセットのコンパイルError::エディターチャンクのJSON直列化失敗(原因.to_string()))?;
         バイト列.push(b'\n');
         Ok(バイト列)
     }

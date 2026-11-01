@@ -8,7 +8,7 @@ mod 編集中の世界の書き出しerrordef;
 pub(super) use 編集中の世界の書き出しerrordef::編集中の世界の書き出しError;
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_chunk_editing_export::世界のファイルの書き出しCommand;
+use blitz_chunk_editing_export::{ソースルート, 世界のソースのパス, 世界のファイルの書き出しCommand};
 use blitz_dev_build_record::材料のソースルートのファイル;
 use blitz_world_execution::ホストが使う名前::遊べる世界Kind;
 
@@ -39,8 +39,11 @@ impl 編集中の世界の書き出し {
     fn try_from置き場(置き場: &ゲーム置き場) -> Result<Self, 編集中の世界の書き出しError> {
         let 材料のソースルート = 材料のソースルートのファイル::from置き場(置き場.開発中のビルド置き場()).try_read材料のソースルート()?;
         let 出力 = 置き場.try_ビルドの出力のパス().map_err(編集中の世界の書き出しError::ビルドの出力先を見つけられなかった)?;
-        let チャンクのソースの置き場 = 出力.再生のチャンクのソース置き場().このディレクトリ().clone();
-        let コマンド = 世界のファイルの書き出しCommand::new(材料のソースルート, チャンクのソースの置き場, 出力.再生の世界の実行時アセット置き場().clone());
+        let コマンド = 世界のファイルの書き出しCommand::new(
+            ソースルート::ルートから組み立てる(材料のソースルート),
+            世界のソースのパス::ルートから組み立てる(出力.再生のチャンクのソース置き場().このディレクトリ().clone()),
+            出力.再生の世界の実行時アセット置き場().clone(),
+        );
         Ok(Self { コマンド })
     }
 

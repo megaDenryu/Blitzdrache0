@@ -11,9 +11,9 @@ workspace = true
 [dependencies]
 blitz_asset_compiler = { path = "../blitz_asset_compiler" }
 blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
+blitz_design = { path = "../blitz_design" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_file = { path = "../blitz_file" }
 blitz_math = { path = "../blitz_math" }
-serde_json = { workspace = true }
 thiserror = { workspace = true }
 

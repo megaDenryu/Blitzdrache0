@@ -2,16 +2,20 @@
 //! 編集のモデルの位置は倍精度の長さで持つため、書き出しの境界でこの型へ狭め、失敗を型付きの誤りにする。
 
 use blitz_chunk_editing_core::チャンクの北西の角から測った水平の位置;
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::チャンクの変換Error;
 
 /// 実行時のチャンク内座標とは、チャンクの北西角から東と南へ測った、単精度の長さの組のことである。
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 実行時のチャンク内座標 {
     東へ測った長さ: メートル,
     南へ測った長さ: メートル,
 }
+
+impl M不変Data for 実行時のチャンク内座標 {}
+impl MValueObject for 実行時のチャンク内座標 {}
 
 impl 実行時のチャンク内座標 {
     /// 倍精度の位置を単精度へ狭める。有限でない位置と、単精度の範囲を超える位置は失敗にする。
