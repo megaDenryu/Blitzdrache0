@@ -263,7 +263,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 判断1（操作コマンドはTS側1実装）・判断2（永続化境界）を支える型契約の正本をRust側に置くという設計判断（`_doc/設計/ゲーム開発用エディター基盤.md`）に必須
 - 再構築判定: (a) 導出可能な定型変換。型情報からの機械的な文字列生成であり、自作の動機が薄い
 - 差し替えコスト: 低。`editor_server`の`typescript`フィーチャの中に閉じ、既定ビルドでは依存しない（`optional = true`）
-- 制約: `editor_server`と、Web の契約の`blitz_editor_web_core`と、仕様編集の道具の通信の変換の`blitz_spec_editing_web`と、物語編集の道具の通信の変換の`blitz_story_editing_web`だけが依存する（どれも`typescript`フィーチャのみ）。後の3つはエディターのWeb配信基盤の第2段(`blitz_spec_editing_web`は第4段、`blitz_story_editing_web`は第3段前半)で足し、ブラウザ(`editor_browser`)が使う型を、`TypeScriptの本文`で組み立てて標準出力へ出し、`cargo xtask contract-export`が書いて検証の手順の`contract-check`が照合する。エディターの実行ファイルとインストーラーには入らない
+- 制約: `editor_server`と、Web の契約の`blitz_editor_web_core`と、仕様編集の道具の通信の変換の`blitz_spec_editing_web`と、物語編集の道具の通信の変換の`blitz_story_editing_web`だけが依存する（どれも`typescript`フィーチャのみ）。後の3つはエディターのWeb配信基盤の第2段(`blitz_spec_editing_web`は第4段、`blitz_story_editing_web`は第3段前半)で足し、ブラウザ(`editor_browser`)が使う型を、`TypeScriptの本文`で組み立てて標準出力へ出し、`cargo xtask browser-contract-export`が`editor_browser/src/生成/`の下へ書く(コミットしない生成物であり、検証の標準列とブラウザ側のビルドの前に書き直す)。エディターの実行ファイルとインストーラーには入らない
 
 ### graphite — 型付きのグラフの記述言語（Issue #187 の作業Cで採用を決め、依存は作業G1で入れた）
 
@@ -355,7 +355,8 @@ cargo run -p blitz_app  # 実行（--scene <id> / --dev-ui / --particles / --rep
 cargo xtask             # 開発ツールの一覧表示（xtask のツールの一覧。Python と bash の道具は scripts/ にある）
 cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編集サーバーとeditor_webの開発サーバーを併せて起動する(--project <ルート>で開くゲームプロジェクトを選ぶ。大域編集・チャンク編集・建物編集・マテリアル台帳の4ツール・保存・ソースアセット書き出し・ブラウザなしの適用まで実装済み)
 cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界を焼き、歩行の器で開く(--bake-onlyで焼きまでで止める)
-cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直す
+cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直し、型を生成するクレートの型から editor_browser/src/生成配下のファイルを生成し直す
+cargo xtask browser-contract-export # 型を生成するクレートの型から editor_browser/src/生成配下のTypeScriptのファイルだけを生成し直す(コミットしない生成物。検証の標準列とブラウザ側のビルドの前に走る)
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)
 cargo xtask playtest-build  # 試遊のための開発中のビルド。エディター(feature `試遊`)・エンジンの共有DLL・ゲームのDLLを、`--target <ホストのターゲット名>`(`x86_64-pc-windows-msvc` のような、CPU・OS・ABI を並べたターゲットの名前)と `-C prefer-dynamic -C panic=unwind` を付けた1回の cargo の起動で組む。組んだ後に、取り込みの表(実行ファイルが読み込む DLL の名前の一覧。PE のインポートテーブル)を確かめる。次に、`target` の下の開発中のビルド置き場へ成果物を並べ、ビルドの記録を最後に書き、共有DLLの公開名の数を出す。`RUSTFLAGS` の類と `CARGO_TARGET_DIR` が残っていれば、コマンドは断る(参照: _doc/設計/試遊.md の判断13)
 cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(`--screen-check <通しの自動テスト置き場> [描く回数]`。置き場は検証の出力ルートの下の `editor_smoke` を走らせる前に空にして渡し、走らせた後も残す。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の外の上の操作帯・下の棚・右のインスペクターのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたこと・見下ろし図を出したメインでないウインドウの寸法を変えるあいだ GPU の全作業の完了を待った回数が0回であること・3Dの絵に関係しない操作と1つのシーンビューの視点だけを動かす操作でほかのシーンビューの3Dを描き直さないこと・二つ目のシーンビューを置いたメインでないウインドウの寸法を変えるあいだ待った回数が0回でそのシーンビューが3Dを描き直し、閉じる要求でそのウインドウと二つ目のシーンビューが閉じることをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
@@ -371,7 +372,6 @@ cargo xtask bench-display-timing  # benchに実表示間隔の計測を追加（
 cargo xtask streaming-bench [フレーム数]  # 固定経路のチャンク読込: 予算を十分に取った反復のRAM・VRAM推移と、縮退させた読込・解除順の再現
 cargo xtask origin-invariance # 世界全体へkm級の大域平行移動を加えても読み戻し画像がバイト一致し、カメラの微小移動には応答することを確認する
 cargo xtask lod-crack   # 地形LODの段差0・1・最大を四方向・細粗入替・片側欠落で描き、共有辺の投影帯に背景色が露出しないことを確認する
-cargo xtask ow3-dod     # 原点移動不変性・LOD継ぎ目・先読み半径2のストリーミングをまとめて測るOW3のDoD入口
 cargo xtask sky-draw    # 地形世界を空ありと空なしで描き、空が塗った画素・天頂と地平の色の違い・ジオメトリ画素のバイト一致・空パスのGPU時間を判定して絵をPNGへ書き出す
 cargo xtask sky-time    # 空を持つ地形世界を4時刻で描き、同一時刻のバイト一致・隣り合う時刻の空色と明部と暗部の変化・夜の環境光だけの明るさ・空の非飽和・太陽円盤の高輝度画素を判定して絵をPNGへ書き出す
 cargo xtask distant-environment # 遠方環境の立方体画像をvalidation層を有効にしたウィンドウ無しのGPUで焼いて読み戻し、遠方環境キーの判定・validationの指摘0件・太陽円盤放射輝度だけを変えた対のバイト一致・全テクセルの有限性と非負・代表テクセルのCPU正本との一致・面境界の連続性を判定する
@@ -382,7 +382,6 @@ cargo xtask motion-vector    # 目視見本の庭をカメラを止めた実行�
 cargo xtask instance-draw # 植生インスタンス群を実機描画し、4個体が画面の4分割へ離れて描かれること・両パスの発行が群×段ごと1回であること・個体数を増やしてもGPU確保数が増えないことを確認する
 cargo xtask instance-cull # 可視判定のオンとオフで植生シーンを描き、画面内の絵がバイト一致すること・視錐台外の個体が描かれなくなること・画面外の個体が落とす影が残ることを確認する
 cargo xtask instance-lod  # 段を2つ持つ原型の植生シーンを描き、同じ群で2段が同時に立つこと・段の違いが遠景の画素に出ること・ヒステリシス帯の内側の往復で段が振動しないことを確認する
-cargo xtask multi-material-draw # 同じ形を2材質2プリミティブで塗るシーンと1材質1プリミティブの対照を実機描画し、材質の境界が画素に出ること・シーンパスの発行がプリミティブの数ぶん増えること・可視ID数とシーン可視数が対照と変わらないことを確認する
 cargo xtask surface-layer-draw # 地表材質の4層で塗った専用のエディター世界を本番のストリーミング経路で実機描画し、層ごとのタイルの純色が四隅に出ること・北を向いた絵と南を向いた絵で四隅の層が180度入れ替わること・チャンクの境目をまたいで一様に塗った世界で混ざり物が出ないことを確認する
 cargo xtask material-reload-draw # 同じ形を2材質で塗るシーンを1つのプロセスで走らせ、材質の係数だけが違う生成物へ実行時アセットを差し替えた前後の絵を読み戻し、差し替え前が旧世代の色・差し替え後が新世代の色であること・どちらの絵にも相手の世代の色を持つ画素が1つも無いことを確認する
 cargo xtask shader-reload-draw # 遠方環境の契約を選ぶ世界を1つのプロセスで走らせ、複製した検収用シェーダーディレクトリの定数近似側だけを書き換えて、差し替え成功の行がちょうど1回出ること・validationの指摘0件・差し替えの前後の読み戻し画像がバイト一致することを確認する
@@ -391,7 +390,6 @@ cargo xtask instance-stream # 地形と植生が同居する25チャンク世界
 cargo xtask terrain-visual # 金属度と粗さの水準ごとに並べた球とBlender生成の小物を置いた庭を、一日の代表4時刻で実機描画し、validationの指摘0件と地面の破綻防止帯を確かめて目視用のPNGを4枚書き出す（画素の基準値は持たない）
 cargo xtask ibl-step # 遠方環境の更新を間引く区間の境目を通過する瞬間を一日ぶん全部（現在の刻みで上りと下りの326件）走査し、通過した時刻へカメラ・太陽方向・直接光・空背景を固定したまま、間接照明を焼く太陽天頂区間だけを下側と上側へ差し替えた対の圧縮前HDRを撮って、目視見本の固定領域（地面の拡散と粗さ水準別の球8つ）ごとに明るさと色の段差（最大・p95とそれが出た境目通過）を報告する。地面の段差が最大の境目通過では下側・上側・下側の3枚を撮ってA/B/A対照を判定し、順位で選んだ代表4点の対をトーンマップ後のPNGで書き出す（刻みの最終値と上限を制定するための実測。段差の大きさの判定値は持たず、機械判定はvalidation 0件・全値の有限性・A/B/A対照の3つ。生値はtarget/ibl_step/raw.tsv）
 cargo xtask auto-exposure # 目視見本の庭を正午で3回実機描画し(うち1回は積和融合の有無でビンが変わる探り色を背景へ流す)、圧縮前のHDRから求めたCPU正本のヒストグラムがGPUの写しと全ビン一致すること・導出の整数の中間値がバイト一致すること・目標補正段が一致すること・2実行で追従中の補正段が一致すること・探り色が融合しない計算どおりのビンへ入ること・導出できなかったフレームが0回であること・validationの指摘0件を確認する
-cargo xtask cloth-empty # 群がカメラ視錐台にもライト視錐台にも入らないシーンを布ありと布なしで描き、両パスの発行が0件のフレームでも布のシーン描画と影の記録が成立することを確認する
 cargo xtask cloth-shadow-order # 異なる配置変換を持つ描画対象を2つ並べたシーンを布ありで描き、束の中の走査順を入れ替えても布の影が覆う画素が変わらないことを確認する
 cargo xtask cloth-xpbd-reference # 床にも自己衝突にも触れない高さから吊るした布を硬い拘束と有限のコンプライアンスの2条件で12刻み進め、読み戻した粒子の位置とラグランジュ乗数をCPUの参照計算(正典式)と突き合わせ、あわせて布の1刻みのGPU時間がシミュレーションの枠3.0msに収まることを確認する(Issue #36)
 cargo xtask ow4-bench [チャンクあたり個体数...] [--production-draw] [--time-of-day <秒>] # 植生の密度だけを変えた25チャンク世界を各3回走らせ、CPU区間・GPU時間・計数・会計・プロセス実測と4予算の判定を採る物量計測入口（既定は400・4000・40000体、ライティングとポスト処理と空を止めた従来条件。--production-drawで本番の描画、--time-of-dayで時刻を選ぶ）
