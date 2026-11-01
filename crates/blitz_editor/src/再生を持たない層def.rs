@@ -7,6 +7,7 @@ use std::time::Instant;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
+use winit::window::WindowId;
 
 use crate::この描画のウインドウdef::{この描画のウインドウ, 矩形へ描くシーンビュー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
@@ -63,10 +64,10 @@ impl 再生の層 for 再生を持たない層 {
         再生を止めたか::止めていない
     }
 
-    fn ウインドウの出来事を振り分ける(
-        &mut self, _出来事: &WindowEvent, _ゲームビュー欄の前回の状態: ゲームビュー欄の前回の状態, _借りるもの: &mut 再生の層が借りるもの<'_>
-    ) -> 出来事の振り分けResult {
-        出来事の振り分けResult::エディターへ渡す
+    fn try_ウインドウの出来事を振り分ける(
+        &mut self, _ウインドウ: WindowId, _出来事: &WindowEvent, _ゲームビュー欄の前回の状態: ゲームビュー欄の前回の状態, _借りるもの: &mut 再生の層が借りるもの<'_>
+    ) -> Result<出来事の振り分けResult, エディターの描画Error> {
+        Ok(出来事の振り分けResult::エディターへ渡す)
     }
 
     fn try_ゲームの1フレームを進めて描く(

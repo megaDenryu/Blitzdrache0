@@ -43,6 +43,11 @@ impl メインでないウインドウの集まり {
         self.描画先.get(&識別子)
     }
 
+    // OS のウインドウが開いているメインでないビューポートのどれのものかを、egui の入力へ何も渡さずに見分ける。表に無いウインドウなら無い。
+    pub(in crate::アプリのウインドウdef) fn ウインドウを見分ける(&self, ウインドウ: WindowId) -> Option<egui::ViewportId> {
+        self.表.borrow().ウインドウを見分ける(ウインドウ)
+    }
+
     // OS の出来事をそのウインドウのビューポートへ渡し、寸法の変更ならそのウインドウの描画先へ知らせる。表に無いウインドウなら無い。
     pub(in crate::アプリのウインドウdef) fn try_on出来事(
         &mut self, ウインドウ: WindowId, 出来事: &WindowEvent, レンダラー: &mut レンダラー
