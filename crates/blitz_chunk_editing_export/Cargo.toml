@@ -17,6 +17,3 @@ blitz_math = { path = "../blitz_math" }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 
-# 書き捨ての example(焼く時間の計測足場)だけが使う。世界のファイルへ建物を置くコマンドの適用と、高さの格子の組み立てに要る。
-[dev-dependencies]
-blitz_editor_core = { path = "../blitz_editor_core" }
