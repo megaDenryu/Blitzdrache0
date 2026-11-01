@@ -10,14 +10,14 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::{未保存の確認の答え, 未保存の確認の文言};
+use blitz_editor_view::{未保存の確認の文言, 未保存の確認の答え};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::web配信def::Web配信;
-use super::未保存のファイルの保存::{全部保存して失敗が無いか, 未保存のファイルの名前を並べる};
 use super::イベントループの受け手;
+use super::未保存のファイルの保存::{全部保存して失敗が無いか, 未保存のファイルの名前を並べる};
 use crate::エディターdef::エディター;
 
 // Web の問いの結果。通ったときだけ、ネイティブのファイルを閉じる手順へ進む。
@@ -86,7 +86,11 @@ fn webの未保存を問う(web配信: &mut Web配信, エディター: &mut エ
         未保存の確認の答え::保存しない => Webの問いの結果::通った,
         未保存の確認の答え::キャンセル => Webの問いの結果::取りやめた,
         未保存の確認の答え::保存する => {
-            if 全部保存して失敗が無いか(web配信, エディター, 今) { Webの問いの結果::通った } else { Webの問いの結果::取りやめた }
+            if 全部保存して失敗が無いか(web配信, エディター, 今) {
+                Webの問いの結果::通った
+            } else {
+                Webの問いの結果::取りやめた
+            }
         }
     }
 }

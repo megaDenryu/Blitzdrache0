@@ -4,9 +4,9 @@
 //! 番号はレンダラーより先に消す必要があるため、アプリのウインドウの破棄が `全部をレンダラーへ返す` を呼ぶ。
 //! 参照: `_doc/設計/レンダラーとアプリのウインドウのAPI.md`「操作」の「ウインドウの描画先を作る・消す」と「アプリのウインドウ」。
 
+use blitz_render::{UI描画データ, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
 use std::cell::RefCell;
 use std::rc::Rc;
-use blitz_render::{UI描画データ, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};

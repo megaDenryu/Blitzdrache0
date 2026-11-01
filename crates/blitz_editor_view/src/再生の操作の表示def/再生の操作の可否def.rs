@@ -1,7 +1,7 @@
 //! 再生の操作の可否: 再生していないときだけ押せない理由を受け、停止はいつでも押せることを保つ。
 
-use blitz_design::{MValueObject, M不変Data};
 use super::{再生の局面, 押せない理由の文};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 再生の操作の可否とは、再生していないときの押せない理由か、停止を押せる再生中の局面のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

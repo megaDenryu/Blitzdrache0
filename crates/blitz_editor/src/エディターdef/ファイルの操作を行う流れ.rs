@@ -18,7 +18,6 @@ use blitz_editor_view::{ファイルの操作, ファイルの操作Result, 画�
 use super::エディター;
 #[path = "ファイルの操作を行う流れ/ネイティブの保存resultdef.rs"]
 mod ネイティブの保存resultdef;
-pub(crate) use ネイティブの保存resultdef::ネイティブの保存Result;
 use super::ファイルに揃える表示def::表示を揃える先;
 use super::取り消しとやり直しを行う流れ::履歴を戻した結果;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
@@ -26,6 +25,7 @@ use super::起動のときの設定def::パネルを並べる領域;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::揃える先;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
+pub(crate) use ネイティブの保存resultdef::ネイティブの保存Result;
 
 impl エディター {
     /// 画面から求めた操作を1つ行い、ファイルの変更の種類で絵と題名を揃える。ファイルの操作なら操作の結果を返し、ほかの操作なら無い。
@@ -118,7 +118,11 @@ impl エディター {
     /// ネイティブの世界のファイルを保存し、結果を帯へ知らせて絵と題名を揃える。誤りは絵と題名を揃える途中の描画の失敗である。
     pub(crate) fn try_ネイティブのファイルを保存する(&mut self, 今: Instant) -> Result<ネイティブの保存Result, エディターの描画Error> {
         let 結果 = self.try_ファイルの操作と表示の更新を行う(ファイルの操作::保存する, 今)?;
-        Ok(if matches!(結果, ファイルの操作Result::失敗した(_)) { ネイティブの保存Result::保存できなかった } else { ネイティブの保存Result::保存できた })
+        Ok(if matches!(結果, ファイルの操作Result::失敗した(_)) {
+            ネイティブの保存Result::保存できなかった
+        } else {
+            ネイティブの保存Result::保存できた
+        })
     }
 
     // 操作の結果を帯へ出したときだけ、絵の変更を予定へ知らせる。

@@ -7,12 +7,12 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::{未保存の確認の答え, 未保存の確認の文言};
+use blitz_editor_view::{未保存の確認の文言, 未保存の確認の答え};
 
 use super::web配信def::Web配信;
 use super::未保存のファイルの保存::{全部保存して失敗が無いか, 未保存のファイルの名前を並べる};
-use crate::エディターdef::ファイルの操作を行う流れ::ネイティブの保存Result;
 use crate::エディターdef::エディター;
+use crate::エディターdef::ファイルの操作を行う流れ::ネイティブの保存Result;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::再生の層def::再生前の確認の答え;
 

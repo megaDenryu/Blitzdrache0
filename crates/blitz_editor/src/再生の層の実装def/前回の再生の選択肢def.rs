@@ -53,7 +53,9 @@ impl 前回の再生の選択肢 {
     /// 選んだ名前を書く。保存先が無ければ何もしない。書けなかったら、ログへ書いて続ける。
     pub(super) fn write前回の選んだ名前(&self, 名前: &再生の選択肢の名前) {
         let Some(保存先) = &self.保存先 else { return };
-        let 内容 = match serde_json::to_vec_pretty(&保存の形 { 版: 今の版, 名前: 名前.名前().to_string() }) {
+        let 内容 = match serde_json::to_vec_pretty(&保存の形 {
+            版: 今の版, 名前: 名前.名前().to_string()
+        }) {
             Ok(内容) => 内容,
             Err(誤り) => {
                 log::warn!("[blitz_editor] 前回の再生の選択肢を JSON へ書けなかった: {誤り}");

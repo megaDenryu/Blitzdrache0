@@ -100,7 +100,11 @@ impl ファイルの選び方 {
             .set_level(MessageLevel::Warning)
             .set_title("未保存のファイル")
             .set_description(文言.画面の説明(名前))
-            .set_buttons(MessageButtons::YesNoCancelCustom(文言.保存する選択肢().to_string(), 文言.保存しない選択肢().to_string(), 未保存の確認の文言::キャンセル選択肢().to_string()))
+            .set_buttons(MessageButtons::YesNoCancelCustom(
+                文言.保存する選択肢().to_string(),
+                文言.保存しない選択肢().to_string(),
+                未保存の確認の文言::キャンセル選択肢().to_string(),
+            ))
             .show();
         // rfd の結果は外部の列挙であり、文言を出せる画面は文言を、出せない画面ははい・いいえ・キャンセルを返す。どれにも当たらない結果は、今のファイルを残す側のキャンセルとして扱う。
         match 選んだもの {

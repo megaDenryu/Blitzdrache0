@@ -7,7 +7,7 @@ mod 先頭を選んだ知らせdef;
 use 先頭を選んだ知らせdef::先頭を選んだ知らせ;
 
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, ルートの生成Error};
-use blitz_editor_view::{再生の操作の可否, 再生の局面, 再生の操作の表示, 再生の選択肢の位置, 押せない理由の文};
+use blitz_editor_view::{再生の局面, 再生の操作の可否, 再生の操作の表示, 再生の選択肢の位置, 押せない理由の文};
 use blitz_game_dll_loader::読み込んだゲームのDLL;
 
 use super::ゲーム置き場def::ゲーム置き場;
