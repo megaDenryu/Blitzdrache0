@@ -19,7 +19,7 @@ impl 再生を始める準備 {
     #[must_use]
     pub(crate) fn with遊ぶ世界の出どころ(self, 出どころ: 遊ぶ世界の出どころ) -> Self {
         Self {
-            遊ぶ世界の出どころ: Some(出どころ), ..self
+            遊ぶ世界の出どころ: Some(出どころ)
         }
     }
 
