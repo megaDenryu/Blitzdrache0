@@ -5,14 +5,14 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-#[path = "再生の操作の表示def/押せない理由の文def.rs"]
-mod 押せない理由の文def;
-#[path = "再生の操作の表示def/再生の選択肢の項目def.rs"]
-mod 再生の選択肢の項目def;
-#[path = "再生の操作の表示def/再生の選択肢の説明def.rs"]
-mod 再生の選択肢の説明def;
 #[path = "再生の操作の表示def/再生の選択肢の名前def.rs"]
 mod 再生の選択肢の名前def;
+#[path = "再生の操作の表示def/再生の選択肢の説明def.rs"]
+mod 再生の選択肢の説明def;
+#[path = "再生の操作の表示def/再生の選択肢の項目def.rs"]
+mod 再生の選択肢の項目def;
+#[path = "再生の操作の表示def/押せない理由の文def.rs"]
+mod 押せない理由の文def;
 
 pub use 再生の選択肢の名前def::再生の選択肢の名前;
 pub use 再生の選択肢の説明def::再生の選択肢の説明;
@@ -24,7 +24,7 @@ pub use 押せない理由の文def::押せない理由の文;
 pub struct 再生の操作の表示 {
     再生中か: bool,
     押せない理由: Option<押せない理由の文>,
-    選択肢の項目list: Vec<再生の選択肢の項目>, // ゲームが答えた順。一覧を読めないときは空
+    選択肢の項目list: Vec<再生の選択肢の項目>,  // ゲームが答えた順。一覧を読めないときは空
     選んでいる名前: Option<再生の選択肢の名前>, // 一覧を読めないときは無い
 }
 

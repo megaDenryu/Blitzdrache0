@@ -37,7 +37,6 @@ impl 相対ファイルパス {
     pub fn 名前(&self) -> &ファイル名 {
         &self.名前
     }
-
 }
 
 impl fmt::Display for 相対ファイルパス {

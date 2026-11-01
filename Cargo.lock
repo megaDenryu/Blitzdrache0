@@ -673,6 +673,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_appearance",
  "blitz_engine",
+ "blitz_file",
  "blitz_game",
  "blitz_math",
  "blitz_render",

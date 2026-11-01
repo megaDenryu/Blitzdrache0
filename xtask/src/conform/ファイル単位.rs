@@ -16,10 +16,10 @@ use super::error::規約検査Error;
 use super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
 use super::report::検査の報告;
 use super::violation::違反;
+use super::テストのファイル::行数を数えないテストのファイルか;
 use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::宣言の間のコメント行::説明の注釈の行数の検査;
-use super::テストのファイル::行数を数えないテストのファイルか;
 use super::走査した原文の一覧::走査した原文List;
 use super::{
     drop実装, ecsの抽象名, two_tier_fold_boundary, テストのディレクトリのレイアウト, モジュールの取り込みの境界, 不正なallow, 剛体の生の3つ組, 宣言の間のコメント行, 文書の参照, 禁止文字列, 行数

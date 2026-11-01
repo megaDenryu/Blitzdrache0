@@ -11,8 +11,8 @@ use sengen_egui::{ノード, 修飾キー, 登録したテクスチャの参照}
 use blitz_chunk_editing_core::世界のファイル;
 
 use super::{チャンク編集のパネル, チャンク編集のパネルの木, 受けた結果};
-use crate::チャンク編集のパネルの変更 as 変更;
 use crate::チャンク編集のパネルが求める操作 as 求める操作;
+use crate::チャンク編集のパネルの変更 as 変更;
 #[path = "道具のパネルの実装/道具の操作の表示の実装.rs"]
 mod 道具の操作の表示の実装;
 

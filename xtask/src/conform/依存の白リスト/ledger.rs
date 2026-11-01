@@ -181,6 +181,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 41] = [
         &[
             "blitz_appearance",
             "blitz_engine",
+            "blitz_file", // 既定の実行時アセット置き場を求める入口 `ビルドの出力のパス` を blitz_app から移したため(任務1b-3b-B の U6)
             "blitz_game",
             "blitz_math",
             "blitz_render",

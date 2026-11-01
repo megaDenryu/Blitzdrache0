@@ -3,7 +3,7 @@
 #[path = "操作の表示に使う値def/既定の値.rs"]
 mod 既定の値;
 
-use crate::{シーンビューの番号, 履歴の操作, 映し方と描き方のボタンの表示, 次の履歴の項目, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use crate::{シーンビューの番号, 再生の操作の表示, 再生の有無, 履歴の操作, 映し方と描き方のボタンの表示, 次の履歴の項目, 編集の受け付け};
 use blitz_design::{MValueObject, M不変Data};
 use std::collections::BTreeMap;
 

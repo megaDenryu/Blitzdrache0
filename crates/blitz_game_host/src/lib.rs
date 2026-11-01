@@ -9,10 +9,10 @@
 mod input;
 #[path = "ゲームの画面.rs"]
 mod ゲームの画面;
-#[path = "再生の構成値の組み立て.rs"]
-mod 再生の構成値の組み立て;
 #[path = "ビルドの出力のパスdef.rs"]
 mod ビルドの出力のパスdef;
+#[path = "再生の構成値の組み立て.rs"]
+mod 再生の構成値の組み立て;
 
 pub use input::{カメラ操作の適用の方式, 入力状態};
 pub use ゲームの画面::renderゲームの画面;
