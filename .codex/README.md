@@ -83,7 +83,7 @@ codex -C C:/devs/Blitzdrache0 -m gpt-5.6-luna -c 'model_reasoning_effort="max"' 
 
 ## 参照文書と判断の根拠
 
-Codexは共通規約をこの文書へ複製しない。[既存の規約入口](../.claude/commands/rule.md)、[文章規範](../.claude/skills/doc-writing/SKILL.md)、[READMEの設計・用語索引](../README.md#ドキュメント) が正本を案内する。CodexはClaudeの役割を起動するためだけの追加文書を読み込む必要はない。
+Codexは共通規約をこの文書へ複製しない。[既存の規約入口](../.claude/commands/rule.md)、[文章規範](../.claude/GlobalAI/skills/文章規範の全文.md)、[READMEの設計・用語索引](../README.md#ドキュメント) が正本を案内する。CodexはClaudeの役割を起動するためだけの追加文書を読み込む必要はない。
 
 2026-09-22時点の公式資料と、このリポジトリの運用判断を区別する。
 
