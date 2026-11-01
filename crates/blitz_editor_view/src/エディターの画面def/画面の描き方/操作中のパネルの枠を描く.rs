@@ -25,7 +25,7 @@ pub(super) fn render操作中のパネルの枠<変更>(操作の入口: &操作
             画面の操作::ゲームビューの欄の状態を受け取った(様子) if 受け取っているか => (様子.矩形().eguiへ渡す値(), "ゲームビュー".to_string()),
             _ => continue,
         };
-        let 筆 = 画面の部品の状態.layer_painter(LayerId::new(Order::Middle, Id::new(("操作中のパネルの枠", 識別))));
-        筆.rect_stroke(矩形, 0.0, Stroke::new(枠の太さ, 線.color), StrokeKind::Inside);
+        let 層の描画器 = 画面の部品の状態.layer_painter(LayerId::new(Order::Middle, Id::new(("操作中のパネルの枠", 識別))));
+        層の描画器.rect_stroke(矩形, 0.0, Stroke::new(枠の太さ, 線.color), StrokeKind::Inside);
     }
 }

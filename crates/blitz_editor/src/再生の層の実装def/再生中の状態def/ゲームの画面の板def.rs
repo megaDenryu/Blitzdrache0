@@ -14,7 +14,7 @@ pub(super) struct ゲームの画面の板 {
 
 impl ゲームの画面の板 {
     /// この描画でゲームが返した描画供給の、画面へ重ねる表示内容に置き換える。
-    pub(super) fn set描画供給(&mut self, 供給: 描画供給) {
+    pub(super) fn set描画供給の表示内容(&mut self, 供給: 描画供給) {
         self.表示内容 = 供給.画面へ重ねる表示内容;
     }
 }
