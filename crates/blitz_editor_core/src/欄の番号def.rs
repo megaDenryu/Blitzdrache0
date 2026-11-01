@@ -40,8 +40,9 @@ impl 欄の番号 {
         self.0
     }
 
-    /// 数の欄に出す、下限も上限も持たない欄の数値。u32の範囲を超える番号はu32の最大で表す。
+    /// 数の欄に出す欄の数値。下限は0、上限はu32の最大であり、u32の範囲を超える番号はu32の最大で表す。
     pub fn to数の欄の数値(self) -> 欄の数値 {
-        欄の数値::new(f64::from(u32::try_from(self.0).unwrap_or(u32::MAX)))
+        let 数 = 欄の数値::new(f64::from(u32::try_from(self.0).unwrap_or(u32::MAX)));
+        数.try_with下限(0.0).and_then(|下限つき| 下限つき.try_with上限(f64::from(u32::MAX))).unwrap_or(数)
     }
 }
