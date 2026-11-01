@@ -29,7 +29,7 @@ enum Webの問いの結果 {
 
 impl イベントループの受け手 {
     /// ウィンドウの出来事を、ウィンドウの状態へ配ってよいかを答える。メインのウインドウの閉じる要求だけは、Web の編集ファイルの未保存の問いを通ったときに配ってよい。ほかの出来事は、いつも配ってよい。
-    pub(super) fn ウィンドウの出来事を配ってよいか(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: &WindowEvent) -> bool {
+    pub(super) fn ウィンドウの出来事を配ってよいか(&mut self, ウィンドウの識別子: WindowId, ウィンドウの出来事: &WindowEvent) -> bool {
         if !matches!(ウィンドウの出来事, WindowEvent::CloseRequested) {
             return true;
         }
@@ -43,9 +43,7 @@ impl イベントループの受け手 {
             return false;
         }
         let 今 = Instant::now();
-        if !ウィンドウ.再生を止めて閉じる手順へ進んでよいか(イベントループ, 今) {
-            return false;
-        }
+        ウィンドウ.閉じる前に再生を止める(今);
         let Some(エディター) = ウィンドウ.開いているエディターmut() else {
             return true;
         };
@@ -63,9 +61,7 @@ impl イベントループの受け手 {
             return;
         }
         let 今 = Instant::now();
-        if !ウィンドウ.再生を止めて閉じる手順へ進んでよいか(イベントループ, 今) {
-            return;
-        }
+        ウィンドウ.閉じる前に再生を止める(今);
         let Some(エディター) = ウィンドウ.開いているエディターmut() else {
             return;
         };
