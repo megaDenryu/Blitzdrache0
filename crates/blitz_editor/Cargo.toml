@@ -25,9 +25,11 @@ blitz_game_host = { path = "../blitz_game_host", optional = true }
 blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
+blitz_running_world = { path = "../blitz_running_world", optional = true }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }
 blitz_story_editing_web = { path = "../blitz_story_editing_web" }
+blitz_world_execution = { path = "../blitz_world_execution", optional = true }
 sengen_egui = { workspace = true }
 log = { workspace = true }
 serde = { workspace = true }
@@ -37,10 +39,10 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
 
-# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品のクレートへの依存を開く(配るエディターには入れない)。
+# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品と動いている世界と世界実行のクレートへの依存を開く(配るエディターには入れない)。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1、_doc/設計/試遊のホストの部品の実装の設計.md の2節
 [features]
-"試遊" = ["dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host"]
+"試遊" = ["dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host", "dep:blitz_running_world", "dep:blitz_world_execution"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]

@@ -27,13 +27,13 @@ impl 再生の選択肢の一覧の状態 {
             Err(誤り) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {誤り}"), None),
         };
         let 記録の識別 = 置き場.try_ビルドの記録の識別().ok();
-        let dll = match 置き場.try_ゲームのDLLを読み込む() {
-            Ok(dll) => dll,
+        let ゲームのdll = match 置き場.try_ゲームのDLLを読み込む() {
+            Ok(ゲームのdll) => ゲームのdll,
             Err(誤り) => return Self::読めない理由から(誤り.to_string(), 記録の識別),
         };
-        let 一覧 = dll.再生の選択肢list().clone();
-        let 記録の識別 = dll.ビルドの記録の識別().clone();
-        if let Err(誤り) = dll.try_外す() {
+        let 一覧 = ゲームのdll.再生の選択肢list().clone();
+        let 記録の識別 = ゲームのdll.ビルドの記録の識別().clone();
+        if let Err(誤り) = ゲームのdll.try_外す() {
             log::error!("[blitz_editor] 再生の選択肢の一覧を読んだ後に、ゲームのDLLを外せなかった: {誤り}");
         }
         let 選んでいる位置 = 選んでいた名前.and_then(|名前| 一覧.項目list().iter().position(|項目| 項目.名前() == 名前)).unwrap_or(0);
@@ -46,26 +46,24 @@ impl 再生の選択肢の一覧の状態 {
     }
 
     /// 置き場のビルドの記録が前に読んだときから変わっていれば一覧を読み直し、選んでいた名前が新しい一覧に無ければ先頭を選んだと答える。変わっていなければ読み直さない。
-    pub(super) fn ビルドの記録に合わせて読み直す(self, 置き場: Result<&ゲームの置き場, &ルートの生成Error>) -> (Self, 一覧を読み直した結果Result) {
+    pub(super) fn ビルドの記録に合わせて読み直す(&mut self, 置き場: Result<&ゲームの置き場, &ルートの生成Error>) -> 一覧を読み直した結果Result {
         let 今の識別 = 置き場.ok().and_then(|置き場| 置き場.try_ビルドの記録の識別().ok());
-        let 前の識別 = match &self {
+        let 前の識別 = match &*self {
             Self::読めた { 記録の識別, .. } => Some(記録の識別),
             Self::読めない { 記録の識別, .. } => 記録の識別.as_ref(),
         };
         if 今の識別.is_some() && 今の識別.as_ref() == 前の識別 {
-            let 結果 = self.今の一覧の結果();
-            return (self, 結果);
+            return self.今の一覧の結果();
         }
         let 選んでいた名前 = self.選んでいる名前().cloned();
-        let 読み直した = Self::from置き場(置き場, 選んでいた名前.as_ref());
-        let 結果 = match (&読み直した, 選んでいた名前) {
-            (Self::読めた { .. }, Some(前の名前)) if 読み直した.選んでいる名前() != Some(&前の名前) => 一覧を読み直した結果Result::先頭を選んだ {
+        *self = Self::from置き場(置き場, 選んでいた名前.as_ref());
+        match (self.選んでいる名前(), 選んでいた名前) {
+            (Some(選んだ名前), Some(前の名前)) if *選んだ名前 != 前の名前 => 一覧を読み直した結果Result::先頭を選んだ {
                 選んでいた名前: to表示する名前(&前の名前),
-                選んだ名前: 読み直した.選んでいる名前().map_or_else(|| to表示する名前(&前の名前), to表示する名前),
+                選んだ名前: to表示する名前(選んだ名前),
             },
-            _ => 読み直した.今の一覧の結果(),
-        };
-        (読み直した, 結果)
+            _ => self.今の一覧の結果(),
+        }
     }
 
     fn 今の一覧の結果(&self) -> 一覧を読み直した結果Result {
