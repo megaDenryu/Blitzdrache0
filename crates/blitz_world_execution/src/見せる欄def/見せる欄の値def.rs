@@ -32,6 +32,11 @@ impl blitz_design::M不変Data for 見せる欄の値 {}
 impl blitz_design::MValueObject for 見せる欄の値 {}
 
 impl 見せる欄の値 {
+    /// 2つの値が同じ種類(列挙子)かを返す。中身は比べない。書き込みの値が欄の種類と合うかの確かめに使う。
+    pub fn 同じ種類か(&self, 他: &Self) -> bool {
+        std::mem::discriminant(self) == std::mem::discriminant(他)
+    }
+
     /// 長さの値なら中身を、そうでなければ `None` を返す。
     pub fn to長さ(&self) -> Option<大域メートル> {
         match self {

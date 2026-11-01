@@ -79,6 +79,8 @@ mod 固定刻みの順序tests;
 #[cfg(test)]
 #[path = "世界実行def/固定刻みの順序test準備.rs"]
 mod 固定刻みの順序test準備;
+#[path = "世界実行def/固定刻みを1つ進める.rs"]
+mod 固定刻みを1つ進める;
 #[path = "世界実行def/地面の高さ.rs"]
 pub mod 地面の高さ;
 #[path = "世界実行def/見せる欄への書き込みの台帳合わせ.rs"]
