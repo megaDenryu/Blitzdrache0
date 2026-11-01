@@ -23,6 +23,6 @@ egui = { workspace = true }
 thiserror = { workspace = true }
 winit = { workspace = true }
 
-# 機能 test準備 は、ホストの側のテストが入力状態を作る準備を、このクレートの外から使うために開く。
+# 機能 test準備 は、ホストの側のテストが、入力状態を作る準備と、組む口の途中の手順(見え方の方式の組を作る手順と基準ライティングを作る手順)を、このクレートの外から使うために開く。
 [features]
 "test準備" = []
