@@ -89,7 +89,7 @@ pub(crate) struct 起動設定 {
     pub(crate) 読み戻し検収: 読み戻し検収起動設定,
     pub(crate) 時間帯: 時間帯起動設定,                                   // 空を描くかどうかの世界の空の宣言への上書き
     pub(crate) シャドウ計測: シャドウ計測起動設定,                       // 多段シャドウの費用計測用の起動指定
-    pub(crate) ポスト処理: 除外の上書き,                               // --no-post で外す。既定は既定に従う
+    pub(crate) ポスト処理: 除外の上書き,                                 // --no-post で外す。既定は既定に従う
     pub(crate) 露出: blitz_appearance::露出倍率,                         // --exposure <倍率>。既定1.0
     pub(crate) ブレンド: super::アニメーションのブレンド係数,            // --blend <0..1>。既定0.0
     pub(crate) 布の作り方: 布の作り方,                                   // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし

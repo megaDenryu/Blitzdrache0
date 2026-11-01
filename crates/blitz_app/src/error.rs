@@ -6,12 +6,12 @@ use thiserror::Error;
 mod アプリのウインドウerrorからの変換;
 #[path = "error/フレームの組み立ての不整合からの変換.rs"]
 mod フレームの組み立ての不整合からの変換;
+#[path = "error/再生の構成値への変換errorからの変換.rs"]
+mod 再生の構成値への変換errorからの変換;
 #[path = "error/埋め込みシェーダーの組み立てエラーからの変換.rs"]
 mod 埋め込みシェーダーの組み立てエラーからの変換;
 #[path = "error/局所可視性エラーからの変換.rs"]
 mod 局所可視性エラーからの変換;
-#[path = "error/再生の構成値への変換errorからの変換.rs"]
-mod 再生の構成値への変換errorからの変換;
 #[path = "error/平行投影の完全な描き方の判定失敗の作り方.rs"]
 mod 平行投影の完全な描き方の判定失敗の作り方;
 

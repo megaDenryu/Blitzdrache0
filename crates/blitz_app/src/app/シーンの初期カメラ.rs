@@ -26,7 +26,7 @@ mod 植生の検収世界の視点;
 mod 目視見本の視点;
 
 use blitz_engine::カメラ;
-use blitz_game_host::{世界の初期構図, シーンの既定, 平行移動の上書き};
+use blitz_game_host::{シーンの既定, 世界の初期構図, 平行移動の上書き};
 
 use crate::cli::{世界Kind, 地形世界Kind, 小物世界Kind};
 

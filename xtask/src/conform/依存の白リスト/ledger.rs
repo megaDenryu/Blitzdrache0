@@ -200,7 +200,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 41] = [
             "blitz_display",
             "blitz_engine",
             "blitz_game",
-            "blitz_game_host", // ホストの部品。winit の出来事の確定とゲーム画面の板の描画を共有の層から使う
+            "blitz_game_host",  // ホストの部品。winit の出来事の確定とゲーム画面の板の描画を共有の層から使う
             "blitz_game_rules", // 具体のゲームの規則の実装。ゲームの選択のmatchが組む
             "blitz_math",
             "blitz_render",
