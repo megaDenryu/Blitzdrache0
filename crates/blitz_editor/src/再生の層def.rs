@@ -7,14 +7,14 @@
 
 #[path = "再生の層def/ゲームの1フレームの描画報告def.rs"]
 mod ゲームの1フレームの描画報告def;
-#[path = "再生の層def/再生の選択肢listを読み直した結果def.rs"]
-mod 再生の選択肢listを読み直した結果def;
 #[path = "再生の層def/先頭を選んだ結果def.rs"]
 mod 先頭を選んだ結果def;
 #[path = "再生の層def/再生の停止の答えdef.rs"]
 mod 再生の停止の答えdef;
 #[path = "再生の層def/再生の層が借りるものdef.rs"]
 mod 再生の層が借りるものdef;
+#[path = "再生の層def/再生の選択肢listを読み直した結果def.rs"]
+mod 再生の選択肢listを読み直した結果def;
 #[path = "再生の層def/再生の開始の結果def.rs"]
 mod 再生の開始の結果def;
 #[path = "再生の層def/再生を始める準備def.rs"]
@@ -33,10 +33,10 @@ mod 遊ぶ世界の出どころdef;
 mod 遊ぶ世界の生成エラーdef;
 
 pub(crate) use ゲームの1フレームの描画報告def::ゲームの1フレームの描画報告;
-pub(crate) use 再生の選択肢listを読み直した結果def::再生の選択肢Listを読み直した結果Result;
 pub(crate) use 先頭を選んだ結果def::先頭を選んだ結果;
 pub(crate) use 再生の停止の答えdef::再生の停止の答え;
 pub(crate) use 再生の層が借りるものdef::再生の層が借りるもの;
+pub(crate) use 再生の選択肢listを読み直した結果def::再生の選択肢Listを読み直した結果Result;
 pub(crate) use 再生の開始の結果def::再生の開始Result;
 pub(crate) use 再生を始める準備def::再生を始める準備;
 pub(crate) use 再生前の確認の答えdef::再生前の確認の答え;

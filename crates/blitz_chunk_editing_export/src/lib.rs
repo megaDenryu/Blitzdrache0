@@ -9,6 +9,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "into止まった原因の本文.rs"]
+mod into止まった原因の本文;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
 #[path = "チャンクの変換errordef.rs"]
@@ -27,8 +29,6 @@ mod 実行時のチャンク内座標def;
 mod 書き出した世界def;
 #[path = "書き出しの所要時間観測結果def.rs"]
 mod 書き出しの所要時間観測結果def;
-#[path = "into止まった原因の本文.rs"]
-mod into止まった原因の本文;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
 pub use チャンクの変換errordef::チャンクの変換Error;

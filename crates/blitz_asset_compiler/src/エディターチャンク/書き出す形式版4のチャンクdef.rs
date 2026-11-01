@@ -3,7 +3,7 @@
 use blitz_file::ファイル名;
 use serde::Serialize;
 
-use super::{書き出す建物配置, 書き出す散布の群, 整形済みJSONへの変換Error};
+use super::{整形済みJSONへの変換Error, 書き出す建物配置, 書き出す散布の群};
 use crate::建物の格子ソース;
 
 /// 読み手と共有する、書き出す形式版の値。
@@ -37,9 +37,7 @@ impl 書き出す形式版4のチャンク {
     /// 配置識別子が互いに異なる建物配置の並びを持つ。
     #[must_use]
     pub fn with建物配置list(self, 建物配置list: Vec<書き出す建物配置>) -> Self {
-        Self {
-            建物配置一覧: 建物配置list, ..self
-        }
+        Self { 建物配置一覧: 建物配置list, ..self }
     }
 
     /// このチャンクの建物配置が参照する格子の定義を埋め込む。
@@ -53,9 +51,7 @@ impl 書き出す形式版4のチャンク {
     /// 植生定義ごとにまとめた個体の群を持つ。
     #[must_use]
     pub fn with散布の群list(self, 散布の群list: Vec<書き出す散布の群>) -> Self {
-        Self {
-            散布の群一覧: 散布の群list, ..self
-        }
+        Self { 散布の群一覧: 散布の群list, ..self }
     }
 
     /// 最後に改行を1つ付けたUTF-8のJSONを返す。ファイルへの書き込みは呼び出し側が行う。

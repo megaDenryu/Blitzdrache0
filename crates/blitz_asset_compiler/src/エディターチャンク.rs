@@ -1,5 +1,7 @@
 //! エディターが書いた版付きチャンクソースから、地面と部品建物の群と散布の群を同じチャンクへ焼く。
 
+#[path = "エディターチャンク/整形済みjsonへの変換errordef.rs"]
+mod 整形済みjsonへの変換errordef;
 #[path = "エディターチャンク/書き出す建物配置def.rs"]
 mod 書き出す建物配置def;
 #[path = "エディターチャンク/書き出す形式版4のチャンクdef.rs"]
@@ -8,14 +10,12 @@ mod 書き出す形式版4のチャンクdef;
 mod 書き出す散布の個体def;
 #[path = "エディターチャンク/書き出す散布の群def.rs"]
 mod 書き出す散布の群def;
-#[path = "エディターチャンク/整形済みjsonへの変換errordef.rs"]
-mod 整形済みjsonへの変換errordef;
 
+pub use 整形済みjsonへの変換errordef::整形済みJSONへの変換Error;
 pub use 書き出す建物配置def::書き出す建物配置;
 pub use 書き出す形式版4のチャンクdef::{エディターチャンクソースに書く形式版, 書き出す形式版4のチャンク};
 pub use 書き出す散布の個体def::書き出す散布の個体;
 pub use 書き出す散布の群def::書き出す散布の群;
-pub use 整形済みjsonへの変換errordef::整形済みJSONへの変換Error;
 
 #[path = "エディターチャンク/scene.rs"]
 mod scene;

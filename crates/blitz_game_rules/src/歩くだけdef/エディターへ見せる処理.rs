@@ -5,7 +5,7 @@
 use blitz_world_execution::ゲームが使う名前::{見せる欄への書き込みCommand, 見せる欄への書き込みError, 見せる物List};
 
 use super::歩くだけ;
-use crate::プレイヤーを見せる::{try_calc書き込んだ位置と向き, プレイヤーの名前, toプレイヤーの見せる物};
+use crate::プレイヤーを見せる::{toプレイヤーの見せる物, try_calc書き込んだ位置と向き, プレイヤーの名前};
 use crate::見せる物の組み立て::見せる物listを組み立てる;
 
 impl 歩くだけ {

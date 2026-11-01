@@ -14,7 +14,7 @@ use super::エディター;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 use crate::再生の層def::{
-    再生の選択肢Listを読み直した結果Result, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の開始Result, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの答えResult, 編集中の世界を書き出した結果Result
+    再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listを読み直した結果Result, 再生の開始Result, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの答えResult, 編集中の世界を書き出した結果Result,
 };
 
 impl エディター {
