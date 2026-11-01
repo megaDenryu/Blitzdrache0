@@ -29,7 +29,7 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
                 ..egui::RawInput::default()
             },
             |eguiの本体| {
-                押された順の操作の列.この描画のキーを積む(eguiの本体, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
+                押された順の操作の列.この描画のキーを照合して操作を積む(eguiの本体, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
                 残ったキーの数 += eguiの本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
                 let _ = egui::CentralPanel::default().show(eguiの本体, |ui| {
                     let 反応 = ui.text_edit_singleline(&mut 入力欄の文字列);
