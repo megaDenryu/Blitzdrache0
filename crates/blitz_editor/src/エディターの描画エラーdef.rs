@@ -24,7 +24,6 @@ pub(crate) enum エディターの描画Error {
     地面を表示し直せなかった(#[from] 地面の表示Error),
     #[error("メインでないウインドウを開くか、その出来事を受けることができなかった: {0}")]
     メインでないウインドウを扱えなかった(#[from] アプリのウインドウError),
-    #[cfg(feature = "試遊")]
     #[error("再生中の動いている世界を進めるか、描画の材料を貸すことができなかった: {0}")]
-    動いている世界が失敗した(#[from] blitz_running_world::動いている世界Error),
+    動いている世界が失敗した(#[from] Box<dyn std::error::Error>),
 }

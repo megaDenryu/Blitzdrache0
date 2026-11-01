@@ -9,8 +9,6 @@ mod ゲームへの入力の受け取りの状態def;
 mod ゲームを再生する層def;
 #[path = "再生の層の実装def/ゲーム置き場def.rs"]
 mod ゲーム置き場def;
-#[path = "再生の層の実装def/前回の再生の選択肢def.rs"]
-mod 前回の再生の選択肢def;
 #[path = "再生の層の実装def/再生の層のお知らせ.rs"]
 mod 再生の層のお知らせ;
 #[path = "再生の層の実装def/再生の選択肢の一覧の状態def.rs"]
@@ -19,8 +17,14 @@ mod 再生の選択肢の一覧の状態def;
 mod 再生の選択肢の選び方def;
 #[path = "再生の層の実装def/再生中の状態def.rs"]
 mod 再生中の状態def;
+#[path = "再生の層の実装def/前回の再生の選択肢def.rs"]
+mod 前回の再生の選択肢def;
+#[path = "再生の層の実装def/動いている世界のエラーの変換.rs"]
+mod 動いている世界のエラーの変換;
 #[path = "再生の層の実装def/遊ぶ世界def.rs"]
 mod 遊ぶ世界def;
+#[path = "再生の層の実装def/選んだ再生の選択肢def.rs"]
+mod 選んだ再生の選択肢def;
 
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 

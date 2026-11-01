@@ -4,7 +4,7 @@
 use std::time::Instant;
 
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
-use blitz_editor_view::{お知らせKind, エディターのパネルの並べ方};
+use blitz_editor_view::{お知らせKind, エディターのパネルの並べ方, 再生の有無};
 use sengen_egui::画素の組;
 
 use super::ファイルの扱いtest準備::テスト置き場;
@@ -19,7 +19,7 @@ fn 保存した設定が壊れていてもエディターは初めての並べ�
     パス.エディターの設定().パネルの並べ方().try_親のディレクトリを作って一時ファイル経由で書き込む(b"{").unwrap();
     let 領域 = 画素の組(1280.0, 720.0);
 
-    let 設定 = 起動のときの設定::from保存した設定(&エディターの動作Kind::編集する(Some(パス)), 領域, Instant::now());
+    let 設定 = 起動のときの設定::from保存した設定(&エディターの動作Kind::編集する(Some(パス)), 領域, 再生の有無::持たない, Instant::now());
 
     assert_eq!(設定.並べ方(), &エディターのパネルの並べ方::from初めの並べ方(領域));
     assert_eq!(設定.お知らせ().map(|お知らせ| お知らせ.種類()), Some(お知らせKind::失敗));
