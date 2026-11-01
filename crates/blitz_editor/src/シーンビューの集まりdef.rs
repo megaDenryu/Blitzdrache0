@@ -38,7 +38,7 @@ mod ウインドウごとの描画入力の振り分け;
 #[path = "シーンビューの集まりdef/シーンビューが映す地面def.rs"]
 pub(crate) mod シーンビューが映す地面def;
 #[path = "シーンビューの集まりdef/シーンビューを描く工程.rs"]
-mod シーンビューを描く工程;
+pub(crate) mod シーンビューを描く工程;
 #[path = "シーンビューの集まりdef/再生前のシーンビューの視点def.rs"]
 pub(crate) mod 再生前のシーンビューの視点def;
 #[path = "シーンビューの集まりdef/地面を指すシーンビューdef.rs"]
