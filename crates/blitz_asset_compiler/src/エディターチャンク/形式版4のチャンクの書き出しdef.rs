@@ -3,8 +3,7 @@
 use blitz_file::ファイル名;
 use serde::Serialize;
 
-use super::{建物配置の書き出し, 散布の群の書き出し};
-use crate::error::アセットのコンパイルError;
+use super::{整形済みJSONへの変換Error, 建物配置の書き出し, 散布の群の書き出し};
 use crate::建物の格子ソース;
 
 /// 読み手と共有する、書き出す形式版の値。
@@ -60,8 +59,8 @@ impl 形式版4のチャンクの書き出し {
     }
 
     /// 最後に改行を1つ付けたUTF-8のJSONを返す。ファイルへの書き込みは呼び出し側が行う。
-    pub fn try_to整形済みjson(&self) -> Result<Vec<u8>, アセットのコンパイルError> {
-        let mut バイト列 = serde_json::to_vec_pretty(self).map_err(|原因| アセットのコンパイルError::エディターチャンクのJSON直列化失敗(原因.to_string()))?;
+    pub fn try_to整形済みjson(&self) -> Result<Vec<u8>, 整形済みJSONへの変換Error> {
+        let mut バイト列 = serde_json::to_vec_pretty(self).map_err(整形済みJSONへの変換Error::new)?;
         バイト列.push(b'\n');
         Ok(バイト列)
     }

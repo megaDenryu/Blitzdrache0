@@ -29,7 +29,7 @@ impl 変換したチャンク {
             .with建物配置の並び(変換元.try_to建物配置の並び()?)
             .with散布の群の並び(変換元.try_to散布の群の並び()?)
             .try_to整形済みjson()
-            .map_err(|原因| チャンクの変換Error::チャンクのJSONを作れない(Box::new(原因)))?;
+            .map_err(チャンクの変換Error::チャンクのJSONを作れない)?;
         Ok(Self {
             素材のファイル,
             高さ格子: 変換元.try_to高さ格子のバイト列()?,

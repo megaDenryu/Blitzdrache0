@@ -6,6 +6,8 @@ mod 建物配置の書き出しdef;
 mod 形式版4のチャンクの書き出しdef;
 #[path = "エディターチャンク/散布の個体の書き出しdef.rs"]
 mod 散布の個体の書き出しdef;
+#[path = "エディターチャンク/整形済みjsonへの変換errordef.rs"]
+mod 整形済みjsonへの変換errordef;
 #[path = "エディターチャンク/散布の群の書き出しdef.rs"]
 mod 散布の群の書き出しdef;
 
@@ -13,6 +15,7 @@ pub use 建物配置の書き出しdef::建物配置の書き出し;
 pub use 形式版4のチャンクの書き出しdef::{エディターチャンクソースに書く形式版, 形式版4のチャンクの書き出し};
 pub use 散布の個体の書き出しdef::散布の個体の書き出し;
 pub use 散布の群の書き出しdef::散布の群の書き出し;
+pub use 整形済みjsonへの変換errordef::整形済みJSONへの変換Error;
 
 #[path = "エディターチャンク/scene.rs"]
 mod scene;
