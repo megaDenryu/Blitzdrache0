@@ -446,10 +446,10 @@ version = "0.1.0"
 dependencies = [
  "blitz_asset_compiler",
  "blitz_chunk_editing_core",
+ "blitz_design",
  "blitz_engine",
  "blitz_file",
  "blitz_math",
- "serde_json",
  "thiserror 2.0.19",
 ]
 

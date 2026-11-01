@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use blitz_design::{M観測結果, M不変Data};
+use blitz_design::{M不変Data, M観測結果};
 
 /// 書き出しの所要時間とは、変換にかかった時間と、ソースを書くのにかかった時間と、焼くのにかかった時間の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

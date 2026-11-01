@@ -16,13 +16,13 @@ const 行一覧: [台帳の行; 15] = [
     台帳の行::構造体("blitz_ecs/src/本体/置き場/個体構成要素置き場def.rs", "個体構成要素置き場", 1, 2, 11),
     台帳の行::構造体("blitz_file/src/絶対ディレクトリパスdef.rs", "絶対ディレクトリパス", 3, 0, 30),
     台帳の行::構造体("blitz_file/src/絶対ファイルパスdef.rs", "絶対ファイルパス", 3, 0, 21),
-    台帳の行::構造体("blitz_game_dll_loader/src/dllの世界実行def.rs", "DLLの世界実行", 1, 1, 17), // 閾値を超えたため登録する
-    台帳の行::構造体("blitz_game_host/src/input.rs", "入力状態", 3, 14, 7),                               // blitz_appからホストの部品のクレートへ、入力層の型ごと動いたぶんの登録
-    台帳の行::構造体("blitz_game_host/src/input/ゲーム操作のキー.rs", "ゲーム操作のキー状態", 1, 13, 2),  // blitz_appからホストの部品のクレートへ、入力層の型ごと動いたぶんの登録
-    台帳の行::構造体("blitz_game_rules/src/キツネの場所巡りdef/ゲームの状態.rs", "場所巡りのゲームの状態", 2, 3, 17), // 閾値を超えたため登録する
-    台帳の行::構造体("blitz_game_rules/src/歩くだけdef.rs", "歩くだけ", 3, 2, 16), // 閾値を超えたため登録する
-    台帳の行::構造体("blitz_running_world/src/streaming/measurement.rs", "ストリーミング要約", 0, 11, 0), // blitz_appから動いている世界のクレートへ、ストリーミングの計測の要約の型ごと動いたぶんの登録
-    台帳の行::構造体("blitz_world_execution/src/世界実行def.rs", "世界実行", 3, 8, 19),                   // 検証4の計測の値に合わせた
+    台帳の行::構造体("blitz_game_dll_loader/src/dllの世界実行def.rs", "DLLの世界実行", 1, 1, 17),                               // 閾値を超えたため登録する
+    台帳の行::構造体("blitz_game_host/src/input.rs", "入力状態", 3, 14, 7),                                                     // blitz_appからホストの部品のクレートへ、入力層の型ごと動いたぶんの登録
+    台帳の行::構造体("blitz_game_host/src/input/ゲーム操作のキー.rs", "ゲーム操作のキー状態", 1, 13, 2),                        // blitz_appからホストの部品のクレートへ、入力層の型ごと動いたぶんの登録
+    台帳の行::構造体("blitz_game_rules/src/キツネの場所巡りdef/ゲームの状態.rs", "場所巡りのゲームの状態", 2, 3, 17),           // 閾値を超えたため登録する
+    台帳の行::構造体("blitz_game_rules/src/歩くだけdef.rs", "歩くだけ", 3, 2, 16),                                              // 閾値を超えたため登録する
+    台帳の行::構造体("blitz_running_world/src/streaming/measurement.rs", "ストリーミング要約", 0, 11, 0),                       // blitz_appから動いている世界のクレートへ、ストリーミングの計測の要約の型ごと動いたぶんの登録
+    台帳の行::構造体("blitz_world_execution/src/世界実行def.rs", "世界実行", 3, 8, 19),                                         // 検証4の計測の値に合わせた
     台帳の行::構造体("blitz_world_execution/src/世界実行def/遊ばない起動の世界実行def.rs", "遊ばない起動の世界実行", 2, 1, 18), // 検証4の計測の値に合わせた
 ];
 

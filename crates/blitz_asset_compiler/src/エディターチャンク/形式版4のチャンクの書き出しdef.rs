@@ -3,7 +3,7 @@
 use blitz_file::ファイル名;
 use serde::Serialize;
 
-use super::{整形済みJSONへの変換Error, 建物配置の書き出し, 散布の群の書き出し};
+use super::{建物配置の書き出し, 散布の群の書き出し, 整形済みJSONへの変換Error};
 use crate::建物の格子ソース;
 
 /// 読み手と共有する、書き出す形式版の値。
