@@ -11,8 +11,12 @@
 | 読み出し | 出力先の直下の名前 | 用途 |
 |---|---|---|
 | `実行時アセットの既定置き場()` | `runtime_assets` | 板の世界の実行時アセット置き場を返す |
-| `場所巡りの世界の実行時アセット置き場()` | `fox_tour_assets` | 人が場所巡りを遊ぶ起動と、エディターの再生が読む実行時アセット置き場を返す |
+| `場所巡りの世界の実行時アセット置き場()` | `fox_tour_assets` | 人が場所巡りを遊ぶ起動と、エディターの再生(ゲームが持つ世界)が読む実行時アセット置き場を返す |
+| `再生のチャンクのソース置き場()` | `playtest_chunk_sources` | エディターが、編集中の世界を再生へ渡すために書き出す、チャンクのJSON・目録・高さ・重みのソースを置くディレクトリを返す |
+| `再生の世界の実行時アセット置き場()` | `playtest_world_assets` | 書き出したソースを焼いた実行時アセット置き場を返す。エディターの再生が、編集中の世界を遊ぶときに読む。`fox_tour_assets` とは別に、再生をまたいで残す |
 
-両方の読み出しは `実行時アセットのパス` を返す。開発者がリポジトリのルートで `cargo xtask playtest-build` を実行すると、場所巡りの世界の実行時形式が後者の置き場へ焼かれる。xtask はこのクレートへ依存せず、置き場の名前をそれぞれの宣言で持つ。2つの宣言を突き合わせる検査は無い。
+`再生のチャンクのソース置き場()` は、子を持たない宣言のディレクトリの型 `再生のチャンクのソース置き場のパス` を返し、`このディレクトリ()` で絶対ディレクトリパスを読む。ほかの3つの読み出しは `実行時アセットのパス` を返す。開発者がリポジトリのルートで `cargo xtask playtest-build` を実行すると、場所巡りの世界の実行時形式が `fox_tour_assets` へ焼かれる。`playtest_chunk_sources` と `playtest_world_assets` は、エディターが再生を始める前に書き、`playtest-build` は書かない。xtask はこのクレートへ依存せず、`runtime_assets` と `fox_tour_assets` の名前をそれぞれの宣言で持つ。2つの宣言を突き合わせる検査は無い。
 
-根拠: `crates/blitz_game_host/src/lib.rs`、`crates/blitz_game_host/src/ビルドの出力のパスdef.rs`。
+開発中のビルド置き場の中の材料のソースルートのファイル(`material_source_root.txt`)の読み書きは、このクレートでなく `blitz_dev_build_record` が持つ(`_doc/設計/エンジンのAPI/blitz_dev_build_recordのAPI.md`)。
+
+根拠: `crates/blitz_game_host/src/lib.rs`、`crates/blitz_game_host/src/ビルドの出力のパスdef.rs`。編集中の世界を書き出す流れは `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の3.2 にある。
