@@ -23,6 +23,10 @@ impl DLLの持ち主 {
         }
     }
 
+    pub(crate) fn 外せないDLLがあるか() -> bool {
+        外せない理由.get().is_some()
+    }
+
     pub(crate) fn try_from照合済み(照合済み: 照合済みのゲームDLL) -> Result<Arc<Self>, ゲームのDLLの操作Error> {
         Self::check読み込めること()?;
         let ライブラリ = dllの操作::try_readライブラリ(&照合済み).map_err(|理由| ゲームのDLLの操作Error::ライブラリ {
