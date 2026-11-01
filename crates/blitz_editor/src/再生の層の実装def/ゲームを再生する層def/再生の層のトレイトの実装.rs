@@ -7,6 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
+use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み};
 use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の局面, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
@@ -150,6 +151,16 @@ impl 再生の層 for ゲームを再生する層 {
 
     fn ゲームビューの欄へ重ねるもの(&self) -> Option<&dyn ゲームビューの欄へ重ねるもの> {
         self.再生中.as_ref().map(|状態| 状態.板())
+    }
+
+    fn 再生中の世界の見せ方(&self) -> Option<&再生中の世界の見せ方> {
+        self.再生中.as_ref().and_then(|状態| 状態.世界との受け渡し.見せ方())
+    }
+
+    fn apply再生中の世界への書き込み(&mut self, 書き込み: 再生中の世界への書き込み) {
+        if let Some(状態) = self.再生中.as_mut() {
+            状態.世界との受け渡し.書き込みを待ちへ溜める(書き込み);
+        }
     }
 
     fn 手放す前に止める(&mut self, 借りるもの: &mut 再生の層が借りるもの<'_>) {
