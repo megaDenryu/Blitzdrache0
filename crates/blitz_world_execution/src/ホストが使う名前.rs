@@ -17,10 +17,6 @@ pub use crate::世界実行def::contract::{
     描画供給, 直前の刻みの移動, 直前の描画のカメラ, 移動とカメラの計器, 移動の計器, 表示距離の指示, 読込済みチャンクの形の出どころ,
 };
 pub use crate::世界実行def::ゲームの報告行def::ゲームの報告行;
-pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
-pub use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
-pub use crate::見せる名前の生成errordef::見せる名前の生成Error;
-pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};
 pub use crate::世界実行def::{ゲーム更新の刻みの長さ, 世界実行, 世界実行の入口, 遊ばない起動の世界実行};
 pub use crate::再生の選択肢listdef::再生の選択肢List;
 pub use crate::再生の選択肢listの生成errordef::再生の選択肢Listの生成Error;
@@ -28,8 +24,12 @@ pub use crate::再生の選択肢の名前def::再生の選択肢の名前;
 pub use crate::再生の選択肢の名前の生成errordef::再生の選択肢の名前の生成Error;
 pub use crate::再生の選択肢の検索errordef::再生の選択肢の検索Error;
 pub use crate::再生の選択肢の項目def::再生の選択肢の項目;
-pub use crate::遊べる世界kinddef::遊べる世界Kind;
 pub use crate::刻み数ぶんの固定刻みを回す::try_刻み数ぶんの固定刻みを回す;
 pub use crate::動く個体の描画先def::動く個体の描画先;
 pub use crate::操作入力の配り::刻みごとの操作入力;
 pub use crate::時間def::{固定刻みの番号, 固定刻みの番号の持ち主, 固定刻みの進め方, 実時間の蓄積器, 描画補間の割合, 時間進行の構成値, 正の刻みの本数, 進める刻み数};
+pub use crate::見せる名前の生成errordef::見せる名前の生成Error;
+pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
+pub use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};
+pub use crate::遊べる世界kinddef::遊べる世界Kind;

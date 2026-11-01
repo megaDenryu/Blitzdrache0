@@ -4,15 +4,15 @@
 mod 見せる物listdef;
 #[path = "見せる物def/見せる物listの生成errordef.rs"]
 mod 見せる物listの生成errordef;
-#[path = "見せる物def/見せる物の生成errordef.rs"]
-mod 見せる物の生成errordef;
 #[path = "見せる物def/見せる物の名前def.rs"]
 mod 見せる物の名前def;
+#[path = "見せる物def/見せる物の生成errordef.rs"]
+mod 見せる物の生成errordef;
 
 pub use 見せる物listdef::見せる物List;
 pub use 見せる物listの生成errordef::見せる物Listの生成Error;
-pub use 見せる物の生成errordef::見せる物の生成Error;
 pub use 見せる物の名前def::見せる物の名前;
+pub use 見せる物の生成errordef::見せる物の生成Error;
 
 use std::collections::BTreeSet;
 
@@ -33,7 +33,9 @@ impl 見せる物 {
         let mut 名前set = BTreeSet::new();
         for 欄 in &欄list {
             if !名前set.insert(欄.名前()) {
-                return Err(見せる物の生成Error::欄の名前の重複 { 指し先: 見せる欄の指し先::new(名前, 欄.名前().clone()) });
+                return Err(見せる物の生成Error::欄の名前の重複 {
+                    指し先: 見せる欄の指し先::new(名前, 欄.名前().clone()),
+                });
             }
         }
         Ok(Self { 名前, 欄list })

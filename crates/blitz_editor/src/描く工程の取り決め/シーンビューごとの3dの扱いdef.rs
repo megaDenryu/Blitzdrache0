@@ -13,6 +13,10 @@ impl シーンビューごとの3Dの扱い {
     pub(crate) fn new(番号: シーンビューの番号, 扱い: この描画の3Dの扱い) -> Self {
         Self { 番号, 扱い }
     }
-    pub(super) fn 番号(&self) -> シーンビューの番号 { self.番号 }
-    pub(super) fn 扱い(&self) -> この描画の3Dの扱い { self.扱い }
+    pub(super) fn 番号(&self) -> シーンビューの番号 {
+        self.番号
+    }
+    pub(super) fn 扱い(&self) -> この描画の3Dの扱い {
+        self.扱い
+    }
 }

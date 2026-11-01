@@ -2,10 +2,10 @@
 //! feature `editor` のときだけコンパイルする。トレイト`ゲームの規則`の2つのメソッドが、このときだけここを呼ぶ。
 //! 型自身の固有の`impl`を別のファイルへ分けるのは、feature の有無でコンパイルするかが変わる条件付きの実装であり、feature ごとに実装の有無が分かれるためである。
 
-use blitz_world_execution::ゲームが使う名前::{見せる物List, 見せる欄への書き込みCommand, 見せる欄への書き込みError};
+use blitz_world_execution::ゲームが使う名前::{見せる欄への書き込みCommand, 見せる欄への書き込みError, 見せる物List};
 
 use super::歩くだけ;
-use crate::プレイヤーを見せる::{プレイヤーの名前, プレイヤーを見せる物にする, try_calc書き込んだ位置と向き};
+use crate::プレイヤーを見せる::{try_calc書き込んだ位置と向き, プレイヤーの名前, プレイヤーを見せる物にする};
 use crate::見せる物の組み立て::見せる物listを組み立てる;
 
 impl 歩くだけ {

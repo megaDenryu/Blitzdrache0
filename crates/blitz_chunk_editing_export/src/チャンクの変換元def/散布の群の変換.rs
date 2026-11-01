@@ -5,7 +5,10 @@
 
 use std::collections::HashSet;
 
-use blitz_asset_compiler::{エディターチャンク::{散布の個体の書き出し, 散布の群の書き出し}, 植生定義ID};
+use blitz_asset_compiler::{
+    エディターチャンク::{散布の個体の書き出し, 散布の群の書き出し},
+    植生定義ID,
+};
 use blitz_chunk_editing_core::{チャンクの北西の角から測った水平の位置, 散布の個体List};
 
 use super::チャンクの変換元;

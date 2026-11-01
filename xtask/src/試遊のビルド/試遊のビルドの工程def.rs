@@ -5,7 +5,7 @@
 
 use std::time::Instant;
 
-use blitz_dev_build_record::{開発中のビルド置き場のパス, 材料のソースルートのファイル};
+use blitz_dev_build_record::{材料のソースルートのファイル, 開発中のビルド置き場のパス};
 use blitz_file::絶対ディレクトリパス;
 
 #[path = "試遊のビルドの工程def/材料のソースルートの記載def.rs"]
