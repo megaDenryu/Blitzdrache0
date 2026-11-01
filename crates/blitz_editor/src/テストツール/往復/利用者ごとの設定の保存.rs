@@ -97,7 +97,7 @@ fn 壊れた内容と知らない版は読めない理由を返す() {
             "{内容}"
         );
     }
-    let 内容 = String::from_utf8(シーンビューを2枚開いた設定().to保存する内容()).unwrap().replacen("\"版\": 3", "\"版\": 5", 1);
+    let 内容 = String::from_utf8(シーンビューを2枚開いた設定().to保存する内容()).unwrap().replacen("\"版\": 4", "\"版\": 5", 1);
     assert!(matches!(エディターの利用者ごとの設定::try_from保存した内容(内容.as_bytes()), Err(設定の読み込みError::知らない版(5))));
 }
 

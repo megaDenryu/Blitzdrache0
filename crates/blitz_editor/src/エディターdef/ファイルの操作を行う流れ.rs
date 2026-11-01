@@ -16,9 +16,9 @@ use blitz_chunk_editing_core::{世界のファイル, 世界のファイルの�
 use blitz_editor_view::{ファイルの操作, ファイルの操作Result, 画面から求めた操作};
 
 use super::エディター;
-#[path = "ファイルの操作を行う流れ/ネイティブの保存Resultdef.rs"]
-mod ネイティブの保存Resultdef;
-pub(crate) use ネイティブの保存Resultdef::ネイティブの保存Result;
+#[path = "ファイルの操作を行う流れ/ネイティブの保存resultdef.rs"]
+mod ネイティブの保存resultdef;
+pub(crate) use ネイティブの保存resultdef::ネイティブの保存Result;
 use super::ファイルに揃える表示def::表示を揃える先;
 use super::取り消しとやり直しを行う流れ::履歴を戻した結果;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
