@@ -28,6 +28,11 @@ pub(crate) struct シーンを描いた報告 {
 }
 
 impl シーンを描いた報告 {
+    /// 提示したか、見送ったかを、再描画の予定へ渡す終わり方にする。
+    pub(crate) fn to描画の終わり方(&self) -> crate::再描画の予定def::描画の終わり方 {
+        crate::再描画の予定def::描画の終わり方::from描画結果(&self.結果.描画結果())
+    }
+
     pub(crate) fn 結果(&self) -> &シーンを描いたResult {
         &self.結果
     }
