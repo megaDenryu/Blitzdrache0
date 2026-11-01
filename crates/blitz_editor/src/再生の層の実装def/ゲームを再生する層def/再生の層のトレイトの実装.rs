@@ -8,7 +8,7 @@ use std::time::Instant;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み};
-use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の局面, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
@@ -32,12 +32,10 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn 再生の操作の表示(&self) -> 再生の操作の表示 {
-        let 局面 = match self.再生中.as_ref() {
-            None => 再生の局面::再生していない(None),
-            Some(状態) if 状態.入力を受け取っているか() => 再生の局面::再生中で入力を受け取っている,
-            Some(_) => 再生の局面::再生中,
-        };
-        self.選び方.操作の表示(局面)
+        match self.再生中.as_ref() {
+            None => self.選び方.停止中の操作の表示(),
+            Some(状態) => self.選び方.再生中の操作の表示(状態.入力を受け取っているか()),
+        }
     }
 
     fn 編集の受け付け(&self) -> 編集の受け付け {
@@ -80,9 +78,9 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn try_編集中の世界を書き出す(
-        &mut self, 準備: &mut 再生を始める準備, ファイル: Option<&世界のファイル>, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
+        &mut self, ファイル: Option<&世界のファイル>, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
     ) -> 編集中の世界を書き出した結果Result {
-        self.選び方.編集中の世界を書き出して出どころを準備へ置く(準備, ファイル, 借りるもの, 今)
+        self.選び方.編集中の世界を書き出して出どころを答える(ファイル, 借りるもの, 今)
     }
 
     fn try_遊ぶ世界を作る(&mut self, 準備: 再生を始める準備, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant) -> Result<(), 遊ぶ世界の生成Error> {
