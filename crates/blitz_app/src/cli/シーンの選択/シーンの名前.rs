@@ -24,9 +24,6 @@ pub(super) const 地形のエディター世界のシーン名: &str = "terrain_
 /// 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
 /// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/夜の多光源の検収世界.rs`
 pub(crate) const 地形の夜灯り世界のシーン名: &str = "terrain_night_lights";
-/// 10軒の世界と100軒の世界が同じ文字列のシーンを持つ。地面も規則も同じであり、違うのは焼いた件数だけである。
-/// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/家の並びの世界.rs`
-pub(super) const 部品で組んだ家の並びの小物世界のシーン名: &str = "prop_part_house_row";
 /// 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
 /// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/屋内の多光源の検収世界.rs`
 pub(crate) const 石の小屋の屋内の小物世界のシーン名: &str = "prop_stone_hut_interior";
