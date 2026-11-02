@@ -1,10 +1,6 @@
 //! blitz_app(起動バイナリ)の型付きエラー。
 
-use std::collections::BTreeSet;
-
 use thiserror::Error;
-
-use crate::smoke::スモークの判定Kind;
 
 #[path = "error/アプリのウインドウerrorからの変換.rs"]
 mod アプリのウインドウerrorからの変換;
@@ -62,8 +58,6 @@ pub(crate) enum 起動Error {
     先頭の視点が完全な描き方の透視投影でない,
     #[error("スモークのピクセル判定に失敗した: {0}")]
     ピクセル判定失敗(String),
-    #[error("スモークの計画が持つ判定のうち、1回も合格しなかった種類がある(総フレーム数が判定の描画機会に届かないなど): {0:?}")]
-    計画の判定が走らなかった(BTreeSet<スモークの判定Kind>),
     #[error("{0}")]
     書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用の待ちError),
     #[error("そのフレームの露出倍率を組めない: {0}")]

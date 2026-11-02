@@ -13,8 +13,6 @@ mod rewrite;
 mod window_operation;
 #[path = "execution/描画機会の動作.rs"]
 mod 描画機会の動作;
-#[path = "execution/計画の選択.rs"]
-mod 計画の選択;
 #[path = "execution/起動時シーンの読み直し.rs"]
 mod 起動時シーンの読み直し;
 

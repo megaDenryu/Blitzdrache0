@@ -14,8 +14,6 @@ mod 個体詳細段探査def;
 #[path = "自己操作の配線def/描画束の往復.rs"]
 mod 描画束の往復;
 
-use std::collections::BTreeSet;
-
 use winit::window::Window;
 
 use blitz_engine::カメラ;
@@ -23,7 +21,7 @@ use blitz_engine::カメラ;
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;
-use crate::smoke::{スモークの判定Kind, スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
+use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
 use blitz_running_world::描画機会の番号;
 use 個体詳細段探査def::個体詳細段探査;
 
@@ -69,11 +67,6 @@ impl 自己操作の配線 {
     /// 2つ目のOSのウインドウを開いて描くか。二つのウインドウの検証計画を選んだスモーク実行だけが開く。
     pub(in crate::app) fn 二つ目のウインドウを開くか(&self) -> bool {
         self.スモーク実行.as_ref().is_some_and(スモーク実行::二つ目のウインドウを開くか)
-    }
-
-    /// この起動の計画が持つ判定の種類。`--frames`以外の起動はスモーク実行を持たず、判定を1つも持たない。
-    pub(in crate::app) fn 計画が持つ判定KindSet(&self) -> BTreeSet<スモークの判定Kind> {
-        self.スモーク実行.as_ref().map_or_else(BTreeSet::new, スモーク実行::計画が持つ判定KindSet)
     }
 
     /// 決めた自己操作のうちウィンドウを動かすもの(寸法の変更・最小化・復帰)を適用する。
