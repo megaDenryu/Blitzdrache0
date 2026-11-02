@@ -7,8 +7,6 @@
 mod execution;
 #[path = "smoke/plan.rs"]
 mod plan;
-#[path = "smoke/uiだけの描画との交互の検証の経過def.rs"]
-mod uiだけの描画との交互の検証の経過def;
 #[path = "smoke/uiだけの描画との交互の計画.rs"]
 pub(crate) mod uiだけの描画との交互の計画;
 #[path = "smoke/シーンの矩形の判定def.rs"]
@@ -37,7 +35,6 @@ mod 行動の要求;
 mod 載せ直す描画束へのスキンと布def;
 
 pub(crate) use execution::スモーク実行;
-pub(crate) use uiだけの描画との交互の検証の経過def::UIだけの描画との交互の検証の経過;
 pub(crate) use uiだけの描画との交互の計画::{UIだけの描画との交互の動作, UIだけの描画の読み戻し};
 pub(crate) use シーンの矩形の判定def::シーンの矩形の判定;
 pub(crate) use シーンの矩形の検証の経過def::シーンの矩形の検証の経過;
