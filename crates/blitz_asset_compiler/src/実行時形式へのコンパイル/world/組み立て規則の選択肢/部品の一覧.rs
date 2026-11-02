@@ -16,17 +16,6 @@ const fn 部品(安定id: &'static str, 部品の名前の文字列: &'static st
     原型の識別::new(安定id, 宣言したソース::部品(部品の名前::new(部品の名前の文字列)))
 }
 
-/// 酒場宿屋を組み立てる部品の一覧。原型はすべてソースルートの部品のディレクトリから引く。
-const 酒場宿屋の部品一覧: &[原型の識別] = &[
-    部品("part_tavern_f1_base", "Mod_Tavern_F1_Base"),
-    部品("part_tavern_f2_jetty", "Mod_Tavern_F2_Jetty"),
-    部品("part_tavern_f3_jetty", "Mod_Tavern_F3_Jetty"),
-    部品("part_tavern_roof_gable", "Mod_Tavern_Roof_Gable"),
-    部品("part_tavern_oriel_f2", "Mod_Tavern_Oriel_F2"),
-    部品("part_tavern_dormer_roof", "Mod_Tavern_Dormer_Roof"),
-    部品("part_tavern_chimney", "Mod_Tavern_Chimney"),
-];
-
 /// 樫の木を組み立てる部品の一覧。幹の一節を何節積むかは規則の仕事であり、この表は部品の種類を1件ずつ持つだけである。
 const 樫の木の部品一覧: &[原型の識別] = &[
     部品("part_tree_oak_trunk_segment", "Mod_Tree_Oak_Trunk_Segment"),
@@ -86,7 +75,6 @@ pub(crate) fn 骨格方式の全部品の一覧() -> &'static [原型の識別] 
 
 pub(super) fn 部品一覧を選ぶ(種類: 部品の組み立て規則Kind) -> &'static [原型の識別] {
     match 種類 {
-        部品の組み立て規則Kind::酒場宿屋 => 酒場宿屋の部品一覧,
         部品の組み立て規則Kind::樫の木 => 樫の木の部品一覧,
         部品の組み立て規則Kind::二段に積んだ骨格 | 部品の組み立て規則Kind::横に二ベイ継いだ骨格 => 一間四方の骨格の部品一覧,
         部品の組み立て規則Kind::屋根を載せた一間四方の家 | 部品の組み立て規則Kind::屋根を載せた二段の家 => 屋根つきの家の部品一覧,

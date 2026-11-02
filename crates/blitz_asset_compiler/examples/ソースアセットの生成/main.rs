@@ -8,7 +8,6 @@
 //! assets/chunk_world/ へ25チャンク分のglTFと共有バッファと目録ソースを、
 //! assets/terrain_world/ へ25チャンク分の高さ格子と目録ソースを、
 //! assets/vegetation_world/ へ植生の原型glTFと1チャンクの目録ソースを、
-//! assets/part_house_row_world/ へ部品で組んだ家の並びの平らな地面1チャンク分の高さ格子と目録ソースを、
 //! assets/terrain_visual_world/ へ目視見本の地面1チャンク分の高さ格子と目録ソースと材質見本の立体のglTFを、
 //! assets/night_lights_world/ へ夜の多光源の地面1チャンク分の高さ格子と目録ソースを、
 //! assets/stone_hut_world/ へ屋内の多光源の平らな地面1チャンク分の高さ格子と目録ソースを、
@@ -43,8 +42,6 @@ mod 地表層のタイル;
 mod 場所巡りの世界;
 #[path = "夜の多光源の検収世界.rs"]
 mod 夜の多光源の検収世界;
-#[path = "家の並びの世界.rs"]
-mod 家の並びの世界;
 #[path = "屋内の多光源の検収世界.rs"]
 mod 屋内の多光源の検収世界;
 #[path = "影の検証シーンのgltf文書.rs"]
