@@ -12,9 +12,6 @@ pub(super) use lifecycle::{check束が出入りすること, check残留がな�
 
 use crate::acceptance::{判定Error, 判定の名前};
 
-/// 常駐する25チャンク。台帳と可視材料の期待値をこの数から決める。
-const 常駐チャンク数: u64 = 25;
-
 fn try_実行どうしで同じ数であることを課す(項目名: &str, 左の名: &str, 左: u64, 右の名: &str, 右: u64) -> Result<(), 判定Error> {
     let 判定名 = 判定の名前::from組み立てた文字列(format!("{左の名}の実行の{項目名}({右の名}の実行と一致するはずである)"));
     判定名.try_一致を課す(左, 右)
