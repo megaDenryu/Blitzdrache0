@@ -6,10 +6,13 @@ mod launch_mode;
 mod フレームの書き出しの指定;
 #[path = "types/フレームダンプの書き出し先def.rs"]
 mod フレームダンプの書き出し先def;
+#[path = "types/閉じられたときの扱いdef.rs"]
+mod 閉じられたときの扱いdef;
 #[path = "types/読み戻しの検証.rs"]
 mod 読み戻しの検証;
 pub(in crate::cli) use フレームの書き出しの指定::check走査の書き出し先;
 pub(crate) use フレームダンプの書き出し先def::フレームダンプの書き出し先;
+pub(crate) use 閉じられたときの扱いdef::閉じられたときの扱い;
 pub(crate) use 読み戻しの検証::読み戻し検収起動設定;
 pub(crate) use {launch_mode::起動モード, フレームの書き出しの指定::フレームダンプ指定, フレームの書き出しの指定::書き出す画像};
 

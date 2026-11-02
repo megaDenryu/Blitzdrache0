@@ -15,6 +15,7 @@ use winit::event_loop::ActiveEventLoop;
 use crate::app::window_setup::画面の作り方;
 use crate::app::アプリ;
 use crate::app::アプリの段階def::アプリの段階;
+use crate::app::イベントループの終わり方def::イベントループの終わり方;
 use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::app::動作中の組def::動作中の組;
 use crate::app::起動時に一度だけ使う設定def::起動時に一度だけ使う設定;
@@ -30,11 +31,11 @@ impl アプリ {
         let Some(設定) = self.段階.take起動前の設定() else {
             return;
         };
-        // 組み上げと収めることのどちらで失敗しても、起動時エラーを預かってイベントループを閉じる。段階は停止済みのままである。
+        // 組み上げと収めることのどちらで失敗しても、終わり方を誤りで終わったと記録してイベントループを閉じる。段階は停止済みのままである。
         match self.try_表示と動いている世界を組み上げる(event_loop, 設定) {
             Ok(組) => self.段階 = アプリの段階::動作中(Box::new(組)),
             Err(エラー) => {
-                self.起動時エラー = Some(エラー);
+                イベントループの終わり方::誤りで終わった(エラー).記録する(&mut self.イベントループの終わり方);
                 event_loop.exit();
             }
         }
