@@ -360,13 +360,13 @@ cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/
 cargo xtask browser-contract-export # 型を生成するクレートの型から editor_browser/src/生成配下のTypeScriptのファイルだけを生成し直す(コミットしない生成物。検証の標準列とブラウザ側のビルドの前に走る)
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)
 cargo xtask playtest-build  # 試遊のための開発中のビルド。エディター(feature `試遊`)・エンジンの共有DLL・ゲームのDLLを、`--target <ホストのターゲット名>`(`x86_64-pc-windows-msvc` のような、CPU・OS・ABI を並べたターゲットの名前)と `-C prefer-dynamic -C panic=unwind` を付けた1回の cargo の起動で組む。組んだ後に、取り込みの表(実行ファイルが読み込む DLL の名前の一覧。PE のインポートテーブル)を確かめる。次に、`target` の下の開発中のビルド置き場へ成果物を並べ、ビルドの記録を最後に書き、共有DLLの公開名の数を出す。`RUSTFLAGS` の類と `CARGO_TARGET_DIR` が残っていれば、コマンドは断る(参照: _doc/設計/試遊.md の判断13)
-cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(`--screen-check <通しの自動テスト置き場> [描く回数]`。置き場は検証の出力ルートの下の `editor_smoke` を走らせる前に空にして渡し、走らせた後も残す。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の外の上の操作帯・下の棚・右のインスペクターのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたこと・見下ろし図を出したメインでないウインドウの寸法を変えるあいだ GPU の全作業の完了を待った回数が0回であること・3Dの絵に関係しない操作と1つのシーンビューの視点だけを動かす操作でほかのシーンビューの3Dを描き直さないこと・二つ目のシーンビューを置いたメインでないウインドウの寸法を変えるあいだ待った回数が0回でそのシーンビューが3Dを描き直し、閉じる要求でそのウインドウと二つ目のシーンビューが閉じることをエディター自身に判定させ、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
+cargo xtask editor-smoke  # ネイティブ版エディターをデバッグ版で起こし(`--screen-check <通しの自動テスト置き場> [描く回数]`。置き場は検証の出力ルートの下の `editor_smoke` を走らせる前に空にして渡し、走らせた後も残す。描く回数はエディターの既定の1200)、決まった回数だけ描いて、シーンビューの矩形の中の3Dの絵・矩形の外の上の操作帯・下の棚・右のインスペクターのUI・検証層の指摘0件・自動露出がカメラを倒してから収束を待つ時間(10秒)のうちに落ち着いたこと・見下ろし図を出したメインでないウインドウの寸法を変えるあいだ GPU の全作業の完了を待った回数が0回であること・3Dの絵に関係しない操作と1つのシーンビューの視点だけを動かす操作でほかのシーンビューの3Dを描き直さないこと・二つ目のシーンビューを置いたメインでないウインドウの寸法を変えるあいだ待った回数が0回でそのシーンビューが3Dを描き直し、閉じる要求でそのウインドウと二つ目のシーンビューが閉じることをエディター自身に判定させ(決まった回数を描き終える前にウインドウが閉じられたときは、何も判定していないため失敗にする)、合否を終了コードで返す(自動露出の一次計測の行も出す。GPUを使うため、ほかのGPUの実行と重ねない。参照: _doc/設計/ネイティブ版エディター基盤.md の段階Dの手順(9))
 cargo xtask verify      # 検証の標準列 (conform -> design-verify -> graphite-check -> supply-source-assets -> fmt --check -> check -> clippy(feature `blitz_editor/試遊` と `blitz_game_rules_dll/editor` と、型を生成する4つの `typescript` つき) -D warnings -A dead_code -> test)。--before-merge を付けると、マージの前の最後の検証として conform の次に scaffold-check が入り、clippy が dead_code も数える。既定では全部の段を、落ちた段があっても最後まで走らせて、落ちた段を最後に一覧で出す(1つでも落ちれば終了コードは0以外)。頼っている段が落ちた段は飛ばす(browser-type-check と browser-lint は browser-supply に、clippy は check に、test は check と supply-source-assets に頼る)。`--fail-fast` を付けたときだけ最初に落ちた段で止める(使い分けと理由は `xtask/src/verify/sequence.rs` の冒頭にある)。全段の出力を1文字も落とさず<出力の木>/verify-logs/<ブランチ>_<先端の短いハッシュ>_<時刻>.logへ書き、その絶対パスを端末の最初と最後に表示する。ログが一次の記録であり端末はその複製先であるため、端末へ書けなくなっても流れは最後までログへ残る(その場合は段が全部通っていても検証を失敗にする)
 cargo xtask scaffold-check  # 回帰テストの置き場(クレートの src/テストツール/)の外に残ったテストの関数を列挙し、1つでもあれば失敗する。名前の末尾が 足場tests のファイルの分は消し忘れとして分けて示す(参照: `.claude/規約/テストの方針.md` の「テストの方針」)
 cargo xtask conform     # 規約適合の機械検査（行数・禁止文字列・依存白リスト・参照パス実在・文書内の節参照実在・vulkan配下のDrop実装禁止）
 cargo xtask conform-docs  # 文書だけを直したときに効く検査（_doc/ と README.md の節参照の実在）だけを走らせる。ソースを直したときは conform を走らせる
 cargo xtask type-metrics  # 型ごとの宣言の件数（構造体はフィールド数、列挙は枝数）・impl分散ファイル数・メソッド数を多い順に表示（違反判定はしない計測専用）
-cargo xtask smoke       # DoD自動検証: 8ステージの自己操作つき実行 + validation件数 + ピクセル読み戻し判定
+cargo xtask smoke       # DoD自動検証: 17ステージの自己操作つき実行 + validation件数 + ピクセル読み戻し判定。標準サンプル(ヘルメットとキツネ。`cargo xtask fetch-assets` で取る)を取得していないときは、ステージを飛ばして成功にせず、走らせる前に未取得の名前を挙げて失敗にする
 cargo xtask clean-build-cache [--dry-run]  # 差分ビルドの中間データ・codexレビュー用のビルドの出力先・作業ツリーごとのビルドの出力先を、実在するものだけ消して解放した容量を1行ずつ表示（--dry-runで消さずに一覧だけ出す。いま使っている出力先は消さない。消して失うのは次の1回のビルドが差分でなくなることだけ）
 cargo xtask bench       # リリース版固定シーンのベンチマーク（GPU時間 + CPU側フレーム間隔 + GPUメモリ確保統計）
 cargo xtask bench-display-timing  # benchに実表示間隔の計測を追加（計測が描画ループを止めるためbenchの時系列とは比較不可）
@@ -398,7 +398,7 @@ cargo xtask gen-game-map --seed <32ビットの非負整数> # クソゲー1本�
 cargo xtask play-fox-tour # クソゲー1本目「キツネの場所巡り」を遊ぶ。起動の前に、これから遊ぶマップがどの乱数の種の生成物かを出す（Enterではじめる・矢印キーで歩く・Escで終了確認）
 cargo xtask gen-source-assets # 検証用ソースアセット（スモーク用quad・影検証シーン・板の世界25チャンク・地形世界25チャンクの高さ格子・植生世界の原型）の再生成
 cargo xtask supply-source-assets # glTFが指す共有バッファ（.bin）はGitの追跡に入っていない生成物であり、欠けていれば生成器を起こしてassets/へ揃える（揃っていれば何もしない）
-cargo xtask fetch-assets     # DamagedHelmet等の標準サンプル取得
+cargo xtask fetch-assets     # DamagedHelmet等の標準サンプル取得(smoke と render-digest の前提。取得していない機械では、smoke が走らせる前に失敗し、smoke を子に持つ render-digest も失敗する)
 ```
 
 リポジトリ内ツールはすべて `xtask` クレートにコマンドとして登録されている（`参照: `.claude/規約/ツールとドキュメントの配置.md` の「ツールとドキュメントの配置」`）。
