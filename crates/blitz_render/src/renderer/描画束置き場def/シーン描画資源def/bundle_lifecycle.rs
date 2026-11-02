@@ -89,10 +89,6 @@ impl シーン描画資源 {
         self.破棄待ち.len()
     }
 
-    pub(in crate::renderer) fn 破棄待ちの布の件数を数える(&self) -> usize {
-        self.破棄待ち.iter().filter(|待ち| 待ち.布を預かっているか()).count()
-    }
-
     /// 前提: 呼び出し元がGPUの全作業完了を待ってから呼ぶ。提示が止まって`update破棄待ち`が呼ばれない間に溜まった束を、フレームの進行に頼らず解放するための経路である。
     pub(in crate::renderer) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
         for 待ち in self.破棄待ち.drain(..) {
