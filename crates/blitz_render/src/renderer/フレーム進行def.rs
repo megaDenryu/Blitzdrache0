@@ -17,7 +17,7 @@ use crate::vulkan;
 use crate::vulkan::allocator::フレーム記録のコマンド一式;
 use crate::vulkan::frame::{フレームのGPU命令を積むコマンドバッファ, フレームの記録の実行環境};
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ったスロット};
 use crate::vulkan::パス別gpu計測::積み始めに書く計測のクエリ;
 use フレームスロット巡回def::フレームスロット巡回;
 
@@ -46,6 +46,11 @@ impl フレーム進行 {
             フェンス: self.フレーム同期.フェンス(スロット),
             コマンドバッファ: self.コマンド一式.スロットのコマンドバッファ(スロット.配列添字()),
         }
+    }
+
+    /// 巡回の現在のスロットの前回の描画が終わるのを待ち、そのスロットへ書いてよいことを示す値を返す。
+    pub(super) fn try_現在のスロットの描画完了を待つ(&self, device: &ash::Device) -> Result<描画完了を待ったスロット, レンダラーError> {
+        self.フレーム同期.try_スロットの描画完了を待つ(device, self.巡回.現在のスロット())
     }
 
     /// そのフレームのスロットのコマンドバッファへ、1フレームぶんの積み込みを始める。
