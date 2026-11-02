@@ -76,6 +76,6 @@ impl 選んだ計画 {
             Self::平面板シーン => plan::平面板シーンの計画の長さ,
             Self::シェーダー差し替え | Self::ストリーミングの通常描画 | Self::複数描画対象 | Self::材質差し替え | Self::読み戻しだけ => return None,
         };
-        Some(u32::try_from(長さ).unwrap_or_else(|_| panic!("計画の長さがu32に収まらない: {長さ}")))
+        Some(長さ)
     }
 }
