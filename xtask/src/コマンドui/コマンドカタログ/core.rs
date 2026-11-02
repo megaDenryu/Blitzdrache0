@@ -65,7 +65,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::new("起動スモーク確認", "  smoke            blitz_appを--framesで自動実行し、検証層の指摘件数0を終了コードで確認する"),
     コマンド項目::from引数定義(
         "描画の出力の照合",
-        "  render-digest <record|compare> <ラベル>  描画の結果を確かめる検収の入口11本(terrain-visual・temporal-visual・sky-time・sky-lut・ibl-step・auto-exposure・temporal-reconstruction・motion-vector・indirect-probe・origin-invariance・smoke)を走らせる。recordは入口ごとに2回走らせ、2回で一致した出力のファイルの内容ハッシュと[xtask]の報告の項目(焼き上げのパスの本数を含む)をラベルの名前の基準の表へ書く(一致した出力が無い入口と失敗した入口があれば書かずに終了コード1)。compareは入口ごとに1回走らせて基準の表と照合し、照合した件数と一致した件数を表示し、基準に無い入口・失敗した入口・欠けた出力・中身の違う出力を全件並べて終了コード1にする。変更の前のコミットでrecordし、変更の後でcompareする。見ないもの: PNG・生成台帳・生の画素と数値の表の拡張子でないファイル・2回の記録で食い違った出力・記録の後に新しく現れた出力・GPUの時間・画面の目視",
+        "  render-digest <record|compare> <ラベル>  動作を変えずに描画のコードを作り直すときに限って使い、判定やステージを変えた後は基準の表を取り直してから使う。描画の結果を確かめる検収の入口11本(terrain-visual・temporal-visual・sky-time・sky-lut・ibl-step・auto-exposure・temporal-reconstruction・motion-vector・indirect-probe・origin-invariance・smoke)を走らせる。recordは入口ごとに2回走らせ、2回で一致した出力のファイルの内容ハッシュと[xtask]の報告の項目をラベルの名前の基準の表へ書く(一致した出力が無い入口と失敗した入口があれば書かずに終了コード1)。compareは入口ごとに1回走らせて基準の表と照合し、照合した件数と一致した件数を表示し、基準に無い入口・失敗した入口・欠けた出力・中身の違う出力を全件並べて終了コード1にする。変更の前のコミットでrecordし、変更の後でcompareする。見ないもの: PNG・生成台帳・生の画素と数値の表の拡張子でないファイル・2回の記録で食い違った出力・記録の後に新しく現れた出力・GPUの時間・画面の目視",
         描画の出力の照合の引数定義,
     ),
     コマンド項目::from引数定義(
