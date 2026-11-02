@@ -12,6 +12,8 @@ use thiserror::Error;
 pub(crate) enum 起動引数の解析Error {
     #[error("--frames引数が不正だった: {0}")]
     フレーム数不正(String),
+    #[error("--smoke引数が不正だった: {0}")]
+    スモーク不正(String), // 引数は読めたが、描画機会の数を決めるほかの指定と重なるか、選んだ計画がスモークの計画の長さを持たない場合
     #[error("--shader-source引数が不正だった: {0}")]
     シェーダーソース不正(String),
     #[error("--scene引数が不正だった: {0}")]

@@ -14,6 +14,8 @@ mod シーンの選択;
 mod ストリーミングの値付きの引数;
 #[path = "cli/ストリーミング起動設定def.rs"]
 mod ストリーミング起動設定def;
+#[path = "cli/スモークの引数.rs"]
+mod スモークの引数;
 #[path = "cli/パスの引数.rs"]
 mod パスの引数;
 #[path = "cli/ライティング起動設定def.rs"]
