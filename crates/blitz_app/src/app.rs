@@ -1,5 +1,5 @@
 //! コンポジションルートが所有する `アプリ`(ApplicationHandler実装)。ウィンドウ生成・レンダラー生成・1フレーム実行の配線だけを行い、ロジックは書かない。
-//! `main.rs`が呼ぶメソッドは、生成する・take起動時エラー・検証カウンタ・print終了時の報告・動作中の組を破棄する、の5つだけである。
+//! `main.rs`が呼ぶメソッドは、生成する・take起動時エラー・検証カウンタ・イベントループが終わった理由・print終了時の報告・動作中の組を破棄する、の6つだけである。
 #[path = "app/create.rs"]
 mod create;
 #[path = "app/draw_dispatch.rs"]
@@ -14,6 +14,8 @@ mod shutdown;
 mod window_setup;
 #[path = "app/アプリの段階def.rs"]
 mod アプリの段階def;
+#[path = "app/イベントループが終わった理由def.rs"]
+mod イベントループが終わった理由def;
 #[path = "app/ゲームのウインドウdef.rs"]
 mod ゲームのウインドウdef;
 #[path = "app/シーンの初期カメラ.rs"]
@@ -49,6 +51,7 @@ use crate::ホットリロード::ホットリローダー;
 use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
+pub(crate) use イベントループが終わった理由def::イベントループが終わった理由;
 use アプリの段階def::アプリの段階;
 use 検収の観測def::検収の観測;
 use 検収の起動設定def::検収の起動設定;
@@ -78,4 +81,5 @@ pub(crate) struct アプリ {
     ストリーミングの進行を報告する: bool,      // --report-streaming
     自己操作: 自己操作の配線,
     起動時エラー: Option<起動Error>,
+    イベントループが終わった理由: Option<イベントループが終わった理由>, // 最初に記録した理由だけを持つ。誤りで閉じたときと、まだ閉じていないときは`None`
 }

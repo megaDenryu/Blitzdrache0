@@ -10,6 +10,7 @@ mod メインでないウインドウの出来事;
 mod 画面へ重ねるuiの表示切り替え;
 
 use super::アプリ;
+use super::イベントループが終わった理由def::イベントループが終わった理由;
 
 use blitz_render::提示画像の中の物理画素の位置;
 use winit::application::ApplicationHandler;
@@ -44,7 +45,11 @@ impl ApplicationHandler for アプリ {
                     ゲームのウインドウ.表示mut().提示寸法の変更を通知する();
                 }
             }
-            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::CloseRequested => {
+                // 実行が先に閉じた後に届いた閉じる要求は、先の理由を上書きしない。
+                self.イベントループが終わった理由.get_or_insert(イベントループが終わった理由::閉じられた);
+                event_loop.exit();
+            }
             _ => {}
         }
     }

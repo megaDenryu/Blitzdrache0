@@ -23,6 +23,7 @@ use winit::event_loop::ActiveEventLoop;
 
 use super::アプリ;
 use super::アプリの段階def::アプリの段階;
+use super::イベントループが終わった理由def::イベントループが終わった理由;
 use super::動作中の組def::動作中の組;
 use super::描画機会の続きdef::描画機会の続き;
 use blitz_world_execution::ホストが使う名前::刻み結果;
@@ -68,10 +69,14 @@ impl アプリ {
             Ok(刻み結果::継続) => {
                 let 進めた後の番号 = 動いている世界.現在の描画機会の番号();
                 if 描画機会の続き::calc進めた後の続き(進めた後の番号, self.描画機会の総数) == 描画機会の続き::描画機会の総数に達した {
+                    self.イベントループが終わった理由.get_or_insert(イベントループが終わった理由::決まった回数を描き終えた);
                     event_loop.exit();
                 }
             }
-            Ok(刻み結果::終了) => event_loop.exit(),
+            Ok(刻み結果::終了) => {
+                self.イベントループが終わった理由.get_or_insert(イベントループが終わった理由::世界が刻みの終了を返した);
+                event_loop.exit();
+            }
             Err(誤り) => {
                 self.起動時エラー = Some(誤り);
                 event_loop.exit();
