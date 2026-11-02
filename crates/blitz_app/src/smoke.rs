@@ -15,6 +15,8 @@ mod シーンの矩形の判定def;
 mod シーンの矩形の基準の記憶def;
 #[path = "smoke/シーンの矩形の計画.rs"]
 mod シーンの矩形の計画;
+#[path = "smoke/スモークの判定Kinddef.rs"]
+mod スモークの判定Kinddef;
 #[path = "smoke/世界ごとの計画.rs"]
 mod 世界ごとの計画;
 #[path = "smoke/二つのウインドウの計画.rs"]
@@ -33,11 +35,14 @@ mod 画素の判定;
 mod 行動の要求;
 #[path = "smoke/載せ直す描画束へのスキンと布def.rs"]
 mod 載せ直す描画束へのスキンと布def;
+#[path = "smoke/選ばれた計画def.rs"]
+mod 選ばれた計画def;
 
 pub(crate) use execution::スモーク実行;
 pub(crate) use uiだけの描画との交互の計画::{UIだけの描画との交互の動作, UIだけの描画の読み戻し};
 pub(crate) use シーンの矩形の判定def::シーンの矩形の判定;
 pub(crate) use シーンの矩形の基準の記憶def::シーンの矩形の基準の記憶;
+pub(crate) use スモークの判定Kinddef::スモークの判定Kind;
 pub(crate) use 書き換えの適用の待ち合わせdef::{書き換えの適用の待ちError, 書き換えの適用の待ち合わせ};
 pub(crate) use 画素の判定::{checkピクセル, uiだけの描画の画素の判定, アニメーション差分を判定する, シーンの矩形の画素の判定, 平行投影の完全な描き方の画素の判定};
 pub(crate) use 行動の要求::求められた描画束の操作;
