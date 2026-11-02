@@ -40,6 +40,7 @@ pub(super) enum 展開の用途 {
 }
 
 impl 展開の用途 {
+    /// 番号は変えない。欠番(101)を詰めると、既存の種から出る選択が変わる。
     pub(super) fn 番号(self) -> 用途番号 {
         用途番号::from番号(match self {
             Self::節の枝の選択 => 102,
