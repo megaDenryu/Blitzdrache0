@@ -11,6 +11,8 @@ mod ステージのカタログ;
 mod ステージの入力;
 #[path = "smoke/ステージの実行.rs"]
 mod ステージの実行;
+#[path = "smoke/標準サンプルの確認.rs"]
+mod 標準サンプルの確認;
 #[path = "smoke/描画束の往復のステージ.rs"]
 mod 描画束の往復のステージ;
 #[path = "smoke/複写の準備.rs"]
@@ -26,6 +28,9 @@ use crate::verify::検証の出力ルート;
 pub fn スモークを実行する(引数一覧: &[String]) -> ExitCode {
     if !引数一覧.is_empty() {
         eprintln!("[xtask] smokeは引数を取らない(受け取った引数: {})", 引数一覧.join(" "));
+        return ExitCode::FAILURE;
+    }
+    if !標準サンプルの確認::すべて取得してあるか() {
         return ExitCode::FAILURE;
     }
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
