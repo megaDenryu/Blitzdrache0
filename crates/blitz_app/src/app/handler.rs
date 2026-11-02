@@ -47,8 +47,7 @@ impl ApplicationHandler for アプリ {
             }
             WindowEvent::CloseRequested => {
                 // 実行が先に閉じた後に届いた閉じる要求は、先の終わり方を上書きしない。
-                イベントループの終わり方::閉じられた.記録する(&mut self.イベントループの終わり方);
-                event_loop.exit();
+                self.終わり方の記録.終わり方を記録してイベントループを閉じる(event_loop, イベントループの終わり方::閉じられた);
             }
             _ => {}
         }
