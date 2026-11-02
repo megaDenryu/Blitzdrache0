@@ -14,4 +14,9 @@ impl 置いた順の位置 {
     pub(crate) fn new(位置: usize) -> Self {
         Self(位置)
     }
+
+    /// 先頭の位置(0)を返す。
+    pub(crate) fn 先頭() -> Self {
+        Self(0)
+    }
 }
