@@ -34,7 +34,7 @@
 
 - `起動設定` は、描画実行に必要な設定一式を保持する。各項目はCLI引数に対応する。
 - `--scene <シーン名>` は表示する起動時シーンを指定する。既定値は平面板の世界(`quad`)である。
-  - 単独のシーン名: 平面板 `quad`、ヘルメット `helmet`、影の検収世界 `shadow_scene`、キツネ `fox`、材質差し替え `material_reload`、間接照明 `indirect_probe`、両視錐台外の群 `instance_all_culled`、地形の起点 `terrain_origin`、地形の目視見本 `terrain_visual`、地形の場所巡り `terrain_fox_tour`、地形のエディター `terrain_editor_world`、地形の夜灯り `terrain_night_lights`、部品で組んだ家の並びの小物 `prop_part_house_row`、石の小屋の屋内の小物 `prop_stone_hut_interior`、床を同居させた植生の検収世界 `vegetation_cull`・`vegetation_single`。
+  - 単独のシーン名: 平面板 `quad`、ヘルメット `helmet`、影の検収世界 `shadow_scene`、キツネ `fox`、材質差し替え `material_reload`、間接照明 `indirect_probe`、両視錐台外の群 `instance_all_culled`、地形の起点 `terrain_origin`、地形の目視見本 `terrain_visual`、地形の場所巡り `terrain_fox_tour`、地形のエディター `terrain_editor_world`、地形の夜灯り `terrain_night_lights`、石の小屋の屋内の小物 `prop_stone_hut_interior`、床を同居させた植生の検収世界 `vegetation_cull`・`vegetation_single`。
   - 接頭辞で選ぶ世界: 植生の検収世界 `vegetation_*`、小物世界 `prop_*`、地形世界 `terrain_*`、二材質の検収世界 `multi_material*`、テクスチャ圧縮の検収世界 `texture_compression*`。
   - 名前にも接頭辞にも当たらない文字列も、拒まずにシーン名として受け付け、どの設定も既定のままの世界になる。
 - `--game <ゲーム名>` は遊ぶゲームを指定する。`fox_tour`(キツネの場所巡り)、`fox_tour_scripted`(決定的な台本の操作で回すキツネの場所巡り)、`walk_only`(歩くだけ)の3つを受け付ける。未指定時はゲームを遊ばない。
