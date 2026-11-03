@@ -72,7 +72,7 @@ pub(crate) use blitz_running_world::{
 pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use modes::粒子表示モード;
 pub(crate) use parse::try_引数を解析する;
-pub(crate) use types::{フレームダンプの書き出し先, フレームダンプ指定, 書き出す画像, 閉じられたときの扱い, 読み戻し検収起動設定, 起動モード, 起動設定};
+pub(crate) use types::{フレームダンプの書き出し先, フレームダンプ指定, 書き出す画像, 終わり方による合否, 読み戻し検収起動設定, 起動モード, 起動設定};
 pub(crate) use xpbd並列方式の計測の要求::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 pub(crate) use シーンの選択::{
     世界Kind, 地形の夜灯り世界のシーン名, 地形世界Kind, 小物世界Kind, 差し替える生成物の対, 植生の検収世界Kind, 石の小屋の屋内の小物世界のシーン名, 起動時シーン
