@@ -15,6 +15,8 @@ mod シーンの矩形の判定def;
 mod シーンの矩形の基準画像def;
 #[path = "smoke/シーンの矩形の計画.rs"]
 mod シーンの矩形の計画;
+#[path = "smoke/スモークの計画def.rs"]
+mod スモークの計画def;
 #[path = "smoke/世界ごとの計画.rs"]
 mod 世界ごとの計画;
 #[path = "smoke/二つのウインドウの計画.rs"]
@@ -35,8 +37,6 @@ mod 終わりから数えた描画機会の位置def;
 mod 行動の要求;
 #[path = "smoke/載せ直す描画束へのスキンと布def.rs"]
 mod 載せ直す描画束へのスキンと布def;
-#[path = "smoke/スモークの計画def.rs"]
-mod スモークの計画def;
 
 pub(crate) use execution::スモーク実行;
 pub(crate) use uiだけの描画との交互の計画::{UIだけの描画との交互の動作, UIだけの描画の読み戻し};

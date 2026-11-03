@@ -7,8 +7,8 @@
 use super::{スモーク実行, 計画の材料};
 use crate::cli::{世界Kind, 布の作り方, 検証計画指定, 粒子表示モード};
 use crate::error::起動Error;
-use crate::smoke::平行投影の完全な描き方の計画::{self, 平行投影の自動テストの世界};
 use crate::smoke::スモークの計画def::スモークの計画Kind;
+use crate::smoke::平行投影の完全な描き方の計画::{self, 平行投影の自動テストの世界};
 use crate::smoke::{uiだけの描画との交互の計画, シーンの矩形の計画, スモークアクション, 世界ごとの計画};
 
 impl スモーク実行 {
