@@ -6,17 +6,10 @@ use super::ステージのカタログ::標準サンプルのシーン一覧;
 
 /// 標準サンプルを全部取得してあれば真。取得していないものがあれば、その名前を全部挙げて偽を返す。
 pub(super) fn すべて取得してあるか() -> bool {
-    let 未取得のシーン名: Vec<&str> = 標準サンプルのシーン一覧
-        .iter()
-        .filter_map(|シーン| シーン.取得していない標準サンプルのシーン名())
-        .map(|名前| 名前.文字列())
-        .collect();
+    let 未取得のシーン名: Vec<&str> = 標準サンプルのシーン一覧.iter().filter_map(|シーン| シーン.取得していない標準サンプルのシーン名()).map(|名前| 名前.文字列()).collect();
     if 未取得のシーン名.is_empty() {
         return true;
     }
-    eprintln!(
-        "[xtask] smoke失敗: 標準サンプルを取得していない({})。cargo xtask fetch-assets を走らせて取得してからやり直す",
-        未取得のシーン名.join("・")
-    );
+    eprintln!("[xtask] smoke失敗: 標準サンプルを取得していない({})。cargo xtask fetch-assets を走らせて取得してからやり直す", 未取得のシーン名.join("・"));
     false
 }

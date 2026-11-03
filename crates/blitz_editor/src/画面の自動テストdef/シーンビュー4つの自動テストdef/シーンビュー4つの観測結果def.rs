@@ -69,7 +69,7 @@ impl M不変Data for 完全な描き方を4つ並べたフレームのウィン�
 impl M観測結果 for 完全な描き方を4つ並べたフレームのウィンドウ寸法の観測結果 {}
 
 impl 完全な描き方を4つ並べたフレームのウィンドウ寸法の観測結果 {
-    pub(crate) fn fromウィンドウ寸法(ウィンドウ寸法:Option<ウィンドウ寸法>) -> Self {
+    pub(crate) fn fromウィンドウ寸法(ウィンドウ寸法: Option<ウィンドウ寸法>) -> Self {
         Self { ウィンドウ寸法 }
     }
 

@@ -11,10 +11,10 @@ mod ステージのカタログ;
 mod ステージの入力;
 #[path = "smoke/ステージの実行.rs"]
 mod ステージの実行;
-#[path = "smoke/標準サンプルの確認.rs"]
-mod 標準サンプルの確認;
 #[path = "smoke/描画束の往復のステージ.rs"]
 mod 描画束の往復のステージ;
+#[path = "smoke/標準サンプルの確認.rs"]
+mod 標準サンプルの確認;
 #[path = "smoke/複写の準備.rs"]
 mod 複写の準備;
 #[path = "smoke/起動設定def.rs"]

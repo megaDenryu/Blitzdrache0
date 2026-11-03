@@ -26,4 +26,3 @@ impl From<検収Error> for 目視見本の絵の撮影Error {
         Self::検収の器が破れた(破れ)
     }
 }
-
