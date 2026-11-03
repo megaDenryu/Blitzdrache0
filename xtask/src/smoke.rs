@@ -30,7 +30,7 @@ pub fn スモークを実行する(引数一覧: &[String]) -> ExitCode {
         eprintln!("[xtask] smokeは引数を取らない(受け取った引数: {})", 引数一覧.join(" "));
         return ExitCode::FAILURE;
     }
-    if !標準サンプルの確認::すべて取得してあるか() {
+    if !標準サンプルの確認::標準サンプルをすべて取得してあるか() {
         return ExitCode::FAILURE;
     }
     let 出力ルート = 検証の出力ルート::fromリポジトリのルート();

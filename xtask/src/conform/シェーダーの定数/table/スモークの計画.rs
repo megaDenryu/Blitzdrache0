@@ -18,7 +18,7 @@ pub(super) const 定数一覧: [定数の組; 2] = [
     },
     定数の組 {
         正本パス: "crates/blitz_app/src/cli/スモークの引数.rs",
-        正本の前置き: "pub(crate) const スモークの語: &str = ",
+        正本の前置き: "pub(crate) const スモークの引数の文字列: &str = ",
         写しパス: "xtask/src/acceptance/描き終わりの決め方def.rs",
         写しの前置き: "const 計画の長さの選択肢の文字列: &str = ",
     },

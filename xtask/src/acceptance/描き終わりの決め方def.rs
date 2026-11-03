@@ -15,7 +15,7 @@ pub(super) enum 描き終わりの決め方 {
 }
 
 /// 終わりをアプリへ渡す選択肢の文字列。生の文字列が在るのはこの3行だけである。
-/// `--smoke`の語の正本は`crates/blitz_app/src/cli/スモークの引数.rs`の`スモークの語`であり、これはその写しである。
+/// `--smoke`の語の正本は`crates/blitz_app/src/cli/スモークの引数.rs`の`スモークの引数の文字列`であり、これはその写しである。
 const 枚数の選択肢の文字列: &str = "--frames";
 const 計測の枚数の選択肢の文字列: &str = "--benchmark-frames";
 const 計画の長さの選択肢の文字列: &str = "--smoke";
