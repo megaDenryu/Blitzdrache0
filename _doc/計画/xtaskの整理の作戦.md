@@ -274,17 +274,16 @@ render-digest について、描画のコードを大きく整理する予定が
 文書の単位(U7・U8)は文章チェック員が1回検査し、要修正2・直した方がよい12を全部当てた(文書と注釈だけの直し)。
 将軍の判断に上げること(追加): `_doc/設計/ネイティブ版エディター基盤.md` の判断13の後半(2026-10-05 のオーナーの裁定「表を取り直してよいのは、変更が描画の結果を変えていないと確かめたとき」)と、今回足した「判定やステージを変えた後は、基準の表を取り直してから使う」が並ぶ。判定やステージの変更は報告の項目を変えるが描画の結果は変えない場合を指すと読み、判断13の後半は変えていない
 
-#### 今の状態と、再開したらすること(リーダーの仕事)
+#### 今の状態(リーダーの検証は終わった)
 
-大佐2の任務のコードと文書、共有ファイルの直し(1回目 3b8ba365f・37149e158、2回目 4ccba41aa、文章の直し ade2f2b20・a499aa883)、将軍が持たせた文書の直し(render-digest の基準の表の取り直しの文と消えた `csm-seam --large-world` の記述 edebfed99)は終わっている。残りはリーダーの検証だけである。
+大佐2の任務のコードと文書、共有ファイルの直し、リーダーの検証が終わっている。残りは将軍が回す `cargo xtask verify --before-merge` だけである。
 
-- 待っている理由: 大佐3の「単位がそろった」の知らせ。保留の単位(b1cd5cb94・bd9b31436)は取り消すと将軍が決め、大佐3は代わりの2つ(ゲームのアプリの smoke で決まった回数を描き終える前に閉じたら失敗にする・smoke の計画の判定の位置を総フレーム数から決める形にそろえる)を直している。大佐1・大佐4はそろっている(大佐1の最後は 87127d026)
-- 1回目の検証(先端 b77c17f4b): ログ `C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_b77c17f4b_20261103-002634.log`。check と clippy は通った。落ちたのは conform(台帳の値の減り7件)・fmt(21か所)・test(ページングファイル不足で rlib を読めない環境の失敗。os error 1455)。どの大佐の単位にもコードの落ち方は無かった。blitz_editor の dead_code の警告は feature を付けない check の段だけに出て、このブランチで変わっていないファイルなので、大佐3へ振らない
-- 再開したらすること:
-  1. 大佐3の「そろった」が届いたら、その先端で検証員を1回起動する(指定を付けない `cargo xtask verify`)。ログのパスを大佐1・大佐3・大佐4へ知らせる
-  2. test がまた os error 1455 で落ちたら、`CARGO_BUILD_JOBS=4` を付けて test の段だけ1回走らせ直させ、それでも落ちたら将軍へ上げる
-  3. 統合員(Haiku)1体に、conform の出力どおりの台帳の数と `cargo fmt` の差を直させる。台帳には大佐1の `ソースアセットのコンパイル係`(impl の分散ファイル数 26→24・メソッド数 37→35)と blitz_assembly の行、大佐3の blitz_render・blitz_app の行、親の型を丸ごと受け取る自由関数の台帳の `目視見本の世界の目視確認/band.rs` の行を含める。自明な直しなので、その後は回し直さない
-  4. 検証が通った先端で、判定を変えたコマンドを検証員に1回ずつ走らせる: sky-time・csm-seam・point-light-shadow・sky-lut・terrain-visual・cloth-xpbd-reference・streaming-bench・smoke・editor-smoke・instance-draw・instance-cull・instance-lod・instance-stream。落ちたら、その範囲の大佐へ振る
+- 途中の検証の1回目(先端 db5cbb312。ログ `C:/devs/Blitzdrache0_build/target/verify-logs/db5cbb312_20261103-164705.log`): 落ちたのは conform(台帳の値7件・作戦の文書の節参照1件・`起動引数の解析Error` の選択肢の増加1件)・fmt・clippy(大佐3の U10 の定数 `開発uiの計画の長さ` の大文字の決まり)。test は os error 1455 を出さずに通った
+  - 統合員(Haiku)の直し c33c06d85: `cargo fmt --all`、型の分量の台帳(レンダラー・描画の計測・シーン描画資源・ソースアセットのコンパイル係・検収の観測・起動Error の減り、`起動引数の解析Error` は `--smoke` の指定の不正の選択肢を足したぶん 40→41 へ上げて理由を注釈に書いた)、自由関数の台帳の `目視見本の世界の目視確認/band.rs` の行、作戦の文書の節参照
+  - 名前の直し 851260017: `開発UIの計画の長さ`(名前は将軍が決め、統合員が書いた)
+  - db5cbb312 は、将軍の決定どおり conform の正本と写しの一致の表に `--smoke` の行を足したコミットである(`xtask/src/conform/シェーダーの定数/table/スモークの計画.rs`)
+- 途中の検証の2回目(先端 3f4dcb953、全部の段。ログ `C:/devs/Blitzdrache0_build/target/verify-logs/3f4dcb953_20261103-165800.log`): 落ちたのは fmt の1か所だけ(統合員が fmt の後に台帳の数を短くしたため、注釈の前の空白が残った)。自明な直し 4323fa2db を入れ、回し直していない。途中の検証は 4323fa2db で通ったものとして扱う
+- 判定を変えた13のコマンド(先端 4323fa2db。ログ `C:/devs/Blitzdrache0_build/target/verify-logs/xtask整理_4323fa2db_<コマンド>.log`): sky-time・csm-seam・point-light-shadow・sky-lut・terrain-visual・cloth-xpbd-reference・streaming-bench・smoke・editor-smoke・instance-draw・instance-cull・instance-lod・instance-stream のすべてが終了コード0で成功した
 - 将軍の答えを受けたこと: 間接照明の焼き直しの確かめは外したまま(PR の本文で将軍が名指す)、判断13の2文は直し済み、「窓」はこの PR で変えない(後で直すの束A)、報告の生成パス数の行は残す(理由は `reports/` を触らない境目と、同じ節が最遠距離と間接照明の行も出すこと。xtask にこの行の読み手はもう無い)
 
 #### 後で直す(大佐2の分)
