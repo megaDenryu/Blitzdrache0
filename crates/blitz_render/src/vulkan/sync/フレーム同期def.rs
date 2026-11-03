@@ -4,7 +4,7 @@
 
 use ash::vk;
 
-use super::{フレームスロット添字, 進行中フレーム数};
+use super::{フレームスロット添字, 描画完了を待ったスロット, 進行中フレーム数};
 use crate::error::レンダラーError;
 
 pub(crate) struct フレーム同期 {
@@ -24,6 +24,13 @@ impl フレーム同期 {
 
     pub(crate) fn フェンス(&self, フレーム添字: フレームスロット添字) -> vk::Fence {
         self.描画完了フェンス一覧[フレーム添字.配列添字()]
+    }
+
+    /// そのスロットの描画完了フェンスを待ち、待ち終えたことを示す値を返す。`描画完了を待ったスロット`を作る関連関数は`vulkan::sync`の外から呼べず、`vulkan::sync`の中で呼ぶのはこのメソッドだけである。
+    pub(crate) fn try_スロットの描画完了を待つ(&self, device: &ash::Device, スロット: フレームスロット添字) -> Result<描画完了を待ったスロット, レンダラーError> {
+        // 安全性: フェンスは前フレームまたは初期シグナル状態のGPU完了を表す。
+        unsafe { device.wait_for_fences(&[self.フェンス(スロット)], true, u64::MAX)? };
+        Ok(描画完了を待ったスロット::from待ち終えた添字(スロット))
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {

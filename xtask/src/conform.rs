@@ -73,12 +73,6 @@ pub(crate) mod 型の分量の台帳;
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
 pub(crate) mod 射影関数の宣言の検査;
-#[path = "conform/廃止したビュー定数の照明.rs"]
-pub(crate) mod 廃止したビュー定数の照明;
-#[path = "conform/廃止した描画対象ごとのシェーダー定数.rs"]
-pub(crate) mod 廃止した描画対象ごとのシェーダー定数;
-#[path = "conform/廃止した材質スロットごとのセット.rs"]
-pub(crate) mod 廃止した材質スロットごとのセット;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
 mod 抽出器が受理する正規形の検査;
 #[path = "conform/文書の参照.rs"]
@@ -97,8 +91,6 @@ mod 検証の出力置き場;
 mod 標準ライブラリを動的に取り込む指定の検査;
 #[path = "conform/深度の契約.rs"]
 mod 深度の契約;
-#[path = "conform/照明スロットへの単一の書き込み.rs"]
-mod 照明スロットへの単一の書き込み;
 #[path = "conform/照明問い合わせの宣言.rs"]
 pub(crate) mod 照明問い合わせの宣言;
 #[path = "conform/禁止文字列.rs"]

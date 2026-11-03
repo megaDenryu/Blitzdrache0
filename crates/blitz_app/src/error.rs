@@ -60,8 +60,6 @@ pub(crate) enum 起動Error {
     ピクセル判定失敗(String),
     #[error("{0}")]
     書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用の待ちError),
-    #[error("描画束の往復で、レンダラーの布の付け外しが期待と食い違った(期待: {0:?})")]
-    布の付け外しの期待外れ(crate::smoke::布の付け外しの期待),
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]

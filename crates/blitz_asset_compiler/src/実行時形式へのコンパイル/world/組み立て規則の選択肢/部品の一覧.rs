@@ -16,17 +16,6 @@ const fn 部品(安定id: &'static str, 部品の名前の文字列: &'static st
     原型の識別::new(安定id, 宣言したソース::部品(部品の名前::new(部品の名前の文字列)))
 }
 
-/// 酒場宿屋を組み立てる部品の一覧。原型はすべてソースルートの部品のディレクトリから引く。
-const 酒場宿屋の部品一覧: &[原型の識別] = &[
-    部品("part_tavern_f1_base", "Mod_Tavern_F1_Base"),
-    部品("part_tavern_f2_jetty", "Mod_Tavern_F2_Jetty"),
-    部品("part_tavern_f3_jetty", "Mod_Tavern_F3_Jetty"),
-    部品("part_tavern_roof_gable", "Mod_Tavern_Roof_Gable"),
-    部品("part_tavern_oriel_f2", "Mod_Tavern_Oriel_F2"),
-    部品("part_tavern_dormer_roof", "Mod_Tavern_Dormer_Roof"),
-    部品("part_tavern_chimney", "Mod_Tavern_Chimney"),
-];
-
 /// 樫の木を組み立てる部品の一覧。幹の一節を何節積むかは規則の仕事であり、この表は部品の種類を1件ずつ持つだけである。
 const 樫の木の部品一覧: &[原型の識別] = &[
     部品("part_tree_oak_trunk_segment", "Mod_Tree_Oak_Trunk_Segment"),
@@ -39,8 +28,6 @@ const 樫の木の部品一覧: &[原型の識別] = &[
 ///
 /// **床板と出窓を載せるのは、骨格が床のはめ口を、壁3種が外面の飾り取付を宣言しているためである。**
 /// カタログの組み上げは接合種別の対の相手がカタログに在ることを課すため、どちらかを外すと組み上げが落ちる。
-/// これらの世界の規則は床も飾りも置かないため、2件は置かれず群も作られない。
-/// **置いた部品の種類数は4のままであり、材質スロットの総和も8のままである。**
 const 一間四方の骨格の部品一覧: &[原型の識別] = &[
     部品("part_frame_bay_single", "Mod_Frame_Bay_Single"),
     部品("part_wall_halftimber_solid", "Mod_Wall_HalfTimber_Solid"),
@@ -51,8 +38,6 @@ const 一間四方の骨格の部品一覧: &[原型の識別] = &[
 ];
 
 /// 屋根つきの家を組み立てる部品の一覧。骨格方式の6件へ切妻屋根を足した7件である。
-/// **床を張るのは家2件とも、出窓を差し込むのは1ベイの家だけである。** 1ベイの家は7種類が置かれて材質スロットの
-/// 総和が15(1・2・3・2・1・2・4)、2段の家は出窓が置かれないため6種類で総和11になる。
 const 屋根つきの家の部品一覧: &[原型の識別] = &[
     部品("part_frame_bay_single", "Mod_Frame_Bay_Single"),
     部品("part_wall_halftimber_solid", "Mod_Wall_HalfTimber_Solid"),
@@ -64,8 +49,7 @@ const 屋根つきの家の部品一覧: &[原型の識別] = &[
 ];
 
 /// 煙突を付けた家を組み立てる部品の一覧。屋根つきの家の7件へ煙突セグメントを足した8件である。
-/// **煙突は1つの部品を2段積むため、部品の種類は1件しか増えない。** 材質を1つしか持たないため、
-/// 材質スロットの総和は15から16へ1つだけ増える。
+/// **煙突は1つの部品を2段積むため、部品の種類は1件しか増えない。**
 const 煙突を付けた家の部品一覧: &[原型の識別] = &[
     部品("part_frame_bay_single", "Mod_Frame_Bay_Single"),
     部品("part_wall_halftimber_solid", "Mod_Wall_HalfTimber_Solid"),
@@ -86,7 +70,6 @@ pub(crate) fn 骨格方式の全部品の一覧() -> &'static [原型の識別] 
 
 pub(super) fn 部品一覧を選ぶ(種類: 部品の組み立て規則Kind) -> &'static [原型の識別] {
     match 種類 {
-        部品の組み立て規則Kind::酒場宿屋 => 酒場宿屋の部品一覧,
         部品の組み立て規則Kind::樫の木 => 樫の木の部品一覧,
         部品の組み立て規則Kind::二段に積んだ骨格 | 部品の組み立て規則Kind::横に二ベイ継いだ骨格 => 一間四方の骨格の部品一覧,
         部品の組み立て規則Kind::屋根を載せた一間四方の家 | 部品の組み立て規則Kind::屋根を載せた二段の家 => 屋根つきの家の部品一覧,

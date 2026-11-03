@@ -107,6 +107,8 @@ mod 起動の指定def;
 mod 配置情報と散布の表示;
 #[path = "閉じた後の終わり方def.rs"]
 mod 閉じた後の終わり方def;
+#[path = "閉じられたときの扱いdef.rs"]
+mod 閉じられたときの扱いdef;
 
 use std::process::ExitCode;
 

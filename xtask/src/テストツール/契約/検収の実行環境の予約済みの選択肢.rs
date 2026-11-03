@@ -25,7 +25,7 @@ fn 予約を積んだ指定() -> アプリの起動指定 {
 fn 検収の実行環境は予約された選択肢をアプリを起こす前に落ちずに型付きエラーとして返す() {
     let 世界を読まない実行環境 = 世界を読まずに報告を採る実行環境::new(アプリの起こし方::毎回cargoに構築させて起動する);
     let mut 失敗一覧 = Vec::new();
-    for 予約 in ["--scene", "--asset-root", "--frames", "--benchmark-frames"] {
+    for 予約 in ["--scene", "--asset-root", "--frames", "--benchmark-frames", "--smoke"] {
         match 世界を読まない実行環境.try_報告を採る(検査の実行名, &[予約, "quad"]) {
             Ok(_) => 失敗一覧.push(format!("見本「世界を読まずに報告を採る実行環境の{予約}」: 渡したのにアプリが起きた")),
             Err(誤り) if !誤り.to_string().contains(予約) => 失敗一覧.push(format!("見本「世界を読まずに報告を採る実行環境の{予約}」: 名指ししていない: {誤り}")),

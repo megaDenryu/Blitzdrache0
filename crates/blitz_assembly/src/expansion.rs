@@ -22,14 +22,8 @@ mod 一間四方の骨格の規則def;
 mod 候補を引く器def;
 #[path = "expansion/壁の外面の飾りdef.rs"]
 mod 壁の外面の飾りdef;
-#[path = "expansion/壁面の選択肢.rs"]
-mod 壁面の選択肢;
-#[path = "expansion/家の規則def.rs"]
-mod 家の規則def;
 #[path = "expansion/幹の節数def.rs"]
 mod 幹の節数def;
-#[path = "expansion/手順の組み手def.rs"]
-mod 手順の組み手def;
 #[path = "expansion/指示の並びの組み手def.rs"]
 mod 指示の並びの組み手def;
 #[path = "expansion/木の手順の組み手def.rs"]
@@ -72,8 +66,6 @@ pub use rule::組み立て規則;
 pub use はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
 pub use 一間四方の骨格の規則def::一間四方の骨格の規則;
 pub use 壁の外面の飾りdef::{壁の外面の飾り, 壁の外面の飾りの指定};
-pub use 壁面の選択肢::{壁面の指定, 壁面の飾り};
-pub use 家の規則def::{家の規則, 積む階};
 pub use 幹の節数def::幹の節数;
 pub use 木の規則def::木の規則;
 pub use 木の部品::{幹の指定, 枝の指定, 葉房の指定};

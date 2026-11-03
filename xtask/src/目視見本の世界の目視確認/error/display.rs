@@ -9,7 +9,6 @@ impl fmt::Display for 目視見本の絵の撮影Error {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::検収の器が破れた(破れ) => write!(書き手, "{破れ}"),
-            Self::判定が破れた(破れ) => write!(書き手, "{破れ}"),
             Self::目視見本世界を用意できなかった(破れ) => write!(書き手, "{破れ}"),
         }
     }

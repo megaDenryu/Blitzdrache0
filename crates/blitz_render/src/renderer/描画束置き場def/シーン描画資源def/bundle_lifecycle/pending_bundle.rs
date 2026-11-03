@@ -35,11 +35,6 @@ impl 破棄待ち束 {
         出どころmap.実破棄した描画束を積む(self.束.出どころ(), self.束.id());
     }
 
-    // 解除した束へ付けていた布を、破棄するまで預かっているか。
-    pub(super) fn 布を預かっているか(&self) -> bool {
-        self.付けていたスキンと布.布().is_some()
-    }
-
     // 残りを1減らし、破棄してよくなったかを返す。
     pub(super) fn update(&mut self) -> bool {
         self.残りフレーム = self.残りフレーム.saturating_sub(1);

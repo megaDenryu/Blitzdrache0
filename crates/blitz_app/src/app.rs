@@ -1,5 +1,5 @@
 //! コンポジションルートが所有する `アプリ`(ApplicationHandler実装)。ウィンドウ生成・レンダラー生成・1フレーム実行の配線だけを行い、ロジックは書かない。
-//! `main.rs`が呼ぶメソッドは、生成する・take起動時エラー・検証カウンタ・print終了時の報告・動作中の組を破棄する、の5つだけである。
+//! `main.rs`が呼ぶメソッドは、生成する・takeイベントループの終わり方・検証カウンタ・print終了時の報告・動作中の組を破棄する、の5つだけである。
 #[path = "app/create.rs"]
 mod create;
 #[path = "app/draw_dispatch.rs"]
@@ -14,6 +14,10 @@ mod shutdown;
 mod window_setup;
 #[path = "app/アプリの段階def.rs"]
 mod アプリの段階def;
+#[path = "app/イベントループの終わり方def.rs"]
+mod イベントループの終わり方def;
+#[path = "app/イベントループの終わり方の記録def.rs"]
+mod イベントループの終わり方の記録def;
 #[path = "app/ゲームのウインドウdef.rs"]
 mod ゲームのウインドウdef;
 #[path = "app/シーンの初期カメラ.rs"]
@@ -44,12 +48,13 @@ mod 終了時の観測;
 mod 自己操作の配線def;
 #[path = "app/起動時に一度だけ使う設定def.rs"]
 mod 起動時に一度だけ使う設定def;
-use crate::error::起動Error;
 use crate::ホットリロード::ホットリローダー;
 use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
 use アプリの段階def::アプリの段階;
+pub(crate) use イベントループの終わり方def::イベントループの終わり方Kind;
+use イベントループの終わり方の記録def::イベントループの終わり方の記録;
 use 検収の観測def::検収の観測;
 use 検収の起動設定def::検収の起動設定;
 pub(crate) use 終了時の観測::終了時の観測の組;
@@ -77,5 +82,5 @@ pub(crate) struct アプリ {
     ホットリローダー: ホットリローダー,        // シェーダーとアセットのファイルの監視
     ストリーミングの進行を報告する: bool,      // --report-streaming
     自己操作: 自己操作の配線,
-    起動時エラー: Option<起動Error>,
+    終わり方の記録: イベントループの終わり方の記録, // アプリが閉じたときの終わり方。残す1つを選ぶ規則は型が持つ
 }

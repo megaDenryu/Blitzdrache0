@@ -18,7 +18,6 @@ pub(crate) enum 地形世界Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 小物世界Kind {
     石の小屋の屋内,       // 石の小屋の屋内を見る世界
-    部品で組んだ家の並び, // 部品を組み合わせて建てた家を並べた世界
     名前で選ばれない小物, // 上のどれでもない文字列の小物世界。1体を原点へ置く既定の構図を受ける
 }
 

@@ -6,8 +6,8 @@ use crate::cli::{try_引数を解析する, 影を落とす灯の件数の起動
 fn 解析する(値: &str) -> Result<影を落とす灯の件数の起動指定, String> {
     let 引数一覧 = ["--point-light-shadow-count".to_string(), 値.to_owned()];
     match try_引数を解析する(&引数一覧) {
-        Ok(起動要求::描画実行(設定)) => Ok(設定.ライティング.影を落とす灯の件数),
-        Ok(他) => Err(format!("描画実行にならなかった: {}", 他.呼び名())),
+        Ok(起動要求::ゲーム実行(設定)) => Ok(設定.ライティング.影を落とす灯の件数),
+        Ok(他) => Err(format!("ゲーム実行にならなかった: {}", 他.呼び名())),
         Err(誤り) => Err(誤り.to_string()),
     }
 }

@@ -15,7 +15,6 @@ use crate::配置様式;
 
 use super::archetype_identity::原型の識別;
 use super::world::部品で組む散布の宣言def::部品で組む散布の宣言;
-use super::world::部品で組んだ並びの宣言def::部品で組んだ並びの宣言;
 
 /// 地形チャンクへ同居させる植生の宣言。原型を安定IDの文字列で指すのは、`ソースKind`を`Copy`のまま保つためである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -70,7 +69,6 @@ pub(super) enum ソースKind {
         散布一覧: &'static [原型と置き方の宣言],
         部品で組む散布一覧: &'static [部品で組む散布の宣言],
     },
-    部品で組んだ並び(部品で組んだ並びの宣言), // 平らな地面へ、部品を件数ぶん展開して種類ごとの群にまとめる
     目視見本 {
         材質見本の立体の安定id: &'static str,
         遠景地面の安定id: &'static str,

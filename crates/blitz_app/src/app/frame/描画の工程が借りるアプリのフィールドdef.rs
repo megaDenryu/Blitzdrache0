@@ -9,7 +9,7 @@ use blitz_render::{UI描画データ, クリアカラー};
 use super::描画の計測つまみ;
 use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
 use crate::app::時間帯::段差走査の有無;
-use crate::app::検収の観測def::検収の観測;
+use crate::app::検収の観測def::{uiだけの描画との交互の判定, 検収の観測};
 use crate::app::検収の起動設定def::検収の起動設定;
 use crate::app::自己操作の配線def::自己操作の配線;
 use crate::error::起動Error;
@@ -38,7 +38,7 @@ impl 描画の工程が借りるアプリのフィールド<'_> {
             && let Some(読み戻し) = 動作.uiだけを描くなら読み戻し方()
         {
             let ui描画 = self.try_ui描画データを組み立てる(描画.to描画供給())?;
-            self.検収の観測.try_uiだけを描く描画機会を通す(self.ゲームのウインドウ.表示mut().レンダラーmut(), ui描画, 読み戻し)?;
+            uiだけの描画との交互の判定::try_uiだけを描いて提示し読み戻すなら判定する(self.ゲームのウインドウ.表示mut().レンダラーmut(), ui描画, 読み戻し)?;
             描画.uiだけで閉じる();
             return Ok(());
         }
