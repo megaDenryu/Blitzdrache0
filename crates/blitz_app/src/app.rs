@@ -53,7 +53,7 @@ use blitz_game_host::入力状態;
 use blitz_render::クリアカラー;
 pub(crate) use draw_dispatch::時間再構成の突き合わせの要約;
 use アプリの段階def::アプリの段階;
-pub(crate) use イベントループの終わり方def::イベントループの終わり方;
+pub(crate) use イベントループの終わり方def::イベントループの終わり方Kind;
 use イベントループの終わり方の記録def::イベントループの終わり方の記録;
 use 検収の観測def::検収の観測;
 use 検収の起動設定def::検収の起動設定;

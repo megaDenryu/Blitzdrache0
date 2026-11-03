@@ -3,7 +3,7 @@
 use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じた後の終わり方};
 use crate::エディターの起動の仕方def::エディターの起動の仕方;
 use crate::エディターの起動エラーdef::エディターの起動Error;
-use crate::閉じられたときの扱いdef::閉じられたときの扱い;
+use crate::閉じられたときの扱いdef::閉じられたときの扱いKind;
 use std::process::ExitCode;
 
 pub(crate) fn エディターを起動して終了コードを返す() -> ExitCode {
@@ -22,7 +22,7 @@ fn エディターを動かして終了コードを返す(引数: impl Iterator<
     }
 }
 
-fn print終了の結果(結果: Result<閉じた後の終わり方, エディターの停止Error>, 閉じられたときの扱い: 閉じられたときの扱い) -> ExitCode {
+fn print終了の結果(結果: Result<閉じた後の終わり方, エディターの停止Error>, 閉じられたときの扱い: 閉じられたときの扱いKind) -> ExitCode {
     match 結果 {
         Ok(閉じた後の終わり方::閉じられた) => 閉じられたときの扱い.to閉じられたときの終了コード(),
         // 検証層の指摘の件数は、エディターとレンダラーを破棄した後に読む。破棄のときの指摘も数えるためである。

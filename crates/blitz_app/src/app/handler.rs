@@ -10,7 +10,7 @@ mod メインでないウインドウの出来事;
 mod 画面へ重ねるuiの表示切り替え;
 
 use super::アプリ;
-use super::イベントループの終わり方def::イベントループの終わり方;
+use super::イベントループの終わり方def::イベントループの終わり方Kind;
 
 use blitz_render::提示画像の中の物理画素の位置;
 use winit::application::ApplicationHandler;
@@ -47,7 +47,7 @@ impl ApplicationHandler for アプリ {
             }
             WindowEvent::CloseRequested => {
                 // 実行が先に閉じた後に届いた閉じる要求は、先の終わり方を上書きしない。
-                self.終わり方の記録.終わり方を記録してイベントループを閉じる(event_loop, イベントループの終わり方::閉じられた);
+                self.終わり方の記録.終わり方を記録してイベントループを閉じる(event_loop, イベントループの終わり方Kind::閉じられた);
             }
             _ => {}
         }

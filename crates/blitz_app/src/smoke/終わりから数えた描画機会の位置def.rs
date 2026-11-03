@@ -18,7 +18,7 @@ impl 終わりから数えた描画機会の位置 {
     }
 
     /// 終わりから数えて何番目か。最後の描画機会が1である。
-    pub(crate) const fn to番目(self) -> u64 {
+    pub(crate) const fn 値(self) -> u64 {
         self.0
     }
 }
