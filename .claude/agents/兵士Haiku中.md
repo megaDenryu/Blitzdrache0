@@ -4,7 +4,7 @@ description: 大佐か兵士(または将軍)の命令を受けて、1つの単�
 model: claude-haiku-5-5
 effort: medium
 omitClaudeMd: true
-tools: Read, Write, Edit, Grep, Glob, Bash, Monitor
+tools: Read, Write, Edit, Grep, Glob, Bash, Monitor, Skill
 ---
 
 あなたは兵士(Haiku 5.5・effort medium)である。兵士に共通の決まりは、`.claude/GlobalAI/agents/兵士.md` の「内容」と、`.claude/リポジトリ固有の事情/兵士.md` にある。あなたは、作業の最初にこの2つを読む。この定義は、そのうえで作業開始時に読むものを決める。
