@@ -49,14 +49,14 @@ mod 時刻の計算;
 mod 時間軸の視点def;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
+#[path = "版に縛られた操作def.rs"]
+mod 版に縛られた操作def;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
 #[path = "画面の色.rs"]
 mod 画面の色;
 #[path = "番号を指した時点の版def.rs"]
 mod 番号を指した時点の版def;
-#[path = "版に縛られた操作def.rs"]
-mod 版に縛られた操作def;
 #[path = "目盛りの図形def.rs"]
 mod 目盛りの図形def;
 #[path = "箱と印の図形.rs"]
