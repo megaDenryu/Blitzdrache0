@@ -2,6 +2,8 @@
 
 #[path = "再生の規則/並びの鍵def.rs"]
 mod 並びの鍵def;
+#[path = "再生の規則/位置にある印の扱いdef.rs"]
+mod 位置にある印の扱いdef;
 #[path = "再生の規則/出た向きdef.rs"]
 mod 出た向きdef;
 #[path = "再生の規則/印を起こす条件def.rs"]
@@ -19,6 +21,7 @@ mod トラックの呼び出しを積む工程;
 #[path = "再生の規則/飛び移る理由def.rs"]
 mod 飛び移る理由def;
 
+pub use 位置にある印の扱いdef::位置にある印の扱い;
 pub use 出た向きdef::出た向き;
 pub use 印を起こす条件def::印を起こす条件;
 pub use 呼び出しdef::呼び出し;
