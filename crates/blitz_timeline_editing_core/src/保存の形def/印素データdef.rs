@@ -23,7 +23,11 @@ impl 印素データ {
     }
 
     pub(super) fn try_into印(self, トラック: トラックの番号, 印番号: 印の番号) -> Result<印, タイムラインの検証Error> {
-        let 種類 = self.種類.map(種類の名前::try_from文字列).transpose().map_err(|理由| タイムラインの検証Error::印の種類の名前が使えない { トラック, 印: 印番号, 理由 })?;
+        let 種類 = self
+            .種類
+            .map(種類の名前::try_from文字列)
+            .transpose()
+            .map_err(|理由| タイムラインの検証Error::印の種類の名前が使えない { トラック, 印: 印番号, 理由 })?;
         Ok(印::from時刻と種類とデータ(タイムラインの時刻::fromフリック数(self.時刻), 種類, 種類のデータ::fromバイト列(self.データ)))
     }
 }

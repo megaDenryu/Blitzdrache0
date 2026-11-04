@@ -70,7 +70,8 @@ impl<変換: 道具の通信の変換> 型を消した道具 for 登録した道
 
     fn try_applyコマンドの素データの列(&self, 文書: &mut (dyn 型を消した文書 + 'static), コマンドの列: Vec<serde_json::Value>) -> Result<(), 要求の処理Error> {
         let 変換した列 = self.try_toコマンドの列(コマンドの列)?;
-        文書.開いている編集ファイルmut::<変換::編集ファイル>()
+        文書
+            .開いている編集ファイルmut::<変換::編集ファイル>()
             .try_applyコマンドの列(変換した列)
             .map(|_| ())
             .map_err(|失敗| 要求の処理Error::コマンドを適用できない { 説明: 失敗.to_string() })

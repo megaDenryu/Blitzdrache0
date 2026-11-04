@@ -82,7 +82,10 @@ use super::共有の層の包含の検査::共有の層の宣言;
 pub(super) const 台帳のファイル: &str = file!();
 
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
-pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"]);
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new(
+    "blitz_app",
+    &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
+);
 
 pub(super) const 白リスト: [(&str, &[&str]); 44] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
@@ -129,11 +132,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 44] = [
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
-    ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_timeline", "serde", "serde_json", "thiserror"]),    // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
-    ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
-    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
-    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
-    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
+    ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
+    ("blitz_shader_spirv", &[]),                                                                                                   // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                            // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),        // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
+    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                      // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (

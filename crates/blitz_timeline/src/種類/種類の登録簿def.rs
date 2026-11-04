@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{タイムライン, トラックの番号, 印の番号, 印の種類, 呼び出し, 種類の名前, 箱の種類, 箱の番号};
+use crate::{タイムライン, トラックの番号, 印の番号, 印の種類, 呼び出し, 種類の名前, 箱の番号, 箱の種類};
 
 /// 種類の登録簿とは、箱の種類と印の種類を種類の名前で探す表のことである。箱の種類の名前と印の種類の名前は別々の表に入り、同じ表の中で名前は重ならない。
 pub struct 種類の登録簿<再生先> {
@@ -15,7 +15,10 @@ pub struct 種類の登録簿<再生先> {
 
 impl<再生先> Default for 種類の登録簿<再生先> {
     fn default() -> Self {
-        Self { 箱の種類map: BTreeMap::new(), 印の種類map: BTreeMap::new() }
+        Self {
+            箱の種類map: BTreeMap::new(),
+            印の種類map: BTreeMap::new(),
+        }
     }
 }
 

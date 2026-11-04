@@ -7,7 +7,7 @@ use blitz_editor_core::保存の内容;
 use blitz_timeline::{タイムライン, トラックの番号};
 use serde::{Deserialize, Serialize};
 
-use super::{トラック素データ, タイムラインの検証Error, タイムラインの読み込みError};
+use super::{タイムラインの検証Error, タイムラインの読み込みError, トラック素データ};
 
 // このクレートが読める保存の形の版。保存は常にこの版で書く。
 const 読める版: u32 = 1;
@@ -33,12 +33,20 @@ impl タイムライン素データ {
     pub(super) fn fromタイムライン(タイムライン: &タイムライン) -> Self {
         Self {
             版: 読める版,
-            中身: 中身素データ { トラックlist: タイムライン.トラックlist().iter().map(トラック素データ::fromトラック).collect() },
+            中身: 中身素データ {
+                トラックlist: タイムライン.トラックlist().iter().map(トラック素データ::fromトラック).collect(),
+            },
         }
     }
 
     pub(super) fn try_intoタイムライン(self) -> Result<タイムライン, タイムラインの検証Error> {
-        let トラックlist = self.中身.トラックlist.into_iter().enumerate().map(|(位置, トラック)| トラック.try_intoトラック(トラックの番号::from位置(位置))).collect::<Result<Vec<_>, _>>()?;
+        let トラックlist = self
+            .中身
+            .トラックlist
+            .into_iter()
+            .enumerate()
+            .map(|(位置, トラック)| トラック.try_intoトラック(トラックの番号::from位置(位置)))
+            .collect::<Result<Vec<_>, _>>()?;
         Ok(タイムライン::fromトラックlist(トラックlist))
     }
 

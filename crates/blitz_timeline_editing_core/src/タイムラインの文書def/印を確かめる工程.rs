@@ -7,7 +7,9 @@ use super::タイムラインの文書;
 use crate::{タイムラインのコマンドの確認Error, タイムラインの書き換え};
 
 impl タイムラインの文書 {
-    pub(crate) fn check印を置く(&self, トラック: トラックの番号, 時刻: タイムラインの時刻, 種類: Option<&種類の名前>, データ: &種類のデータ) -> Result<タイムラインの書き換え, タイムラインのコマンドの確認Error> {
+    pub(crate) fn check印を置く(
+        &self, トラック: トラックの番号, 時刻: タイムラインの時刻, 種類: Option<&種類の名前>, データ: &種類のデータ
+    ) -> Result<タイムラインの書き換え, タイムラインのコマンドの確認Error> {
         let mut 印list = self.トラックを探す(トラック)?.印list().to_vec();
         印list.push(印::from時刻と種類とデータ(時刻, 種類.cloned(), データ.clone()));
         self.check印の並びの差し替え(トラック, 印list)
@@ -28,7 +30,9 @@ impl タイムラインの文書 {
     // 番号が指す印と、印の並びの複製を返す。番号が範囲の外なら断る。
     fn 印と印の並びを探す(&self, トラック: トラックの番号, 番号: 印の番号) -> Result<(印, Vec<印>), タイムラインのコマンドの確認Error> {
         let 印list = self.トラックを探す(トラック)?.印list();
-        let 印 = 印list.get(番号.位置()).ok_or(タイムラインのコマンドの確認Error::印が無い { トラック, 印: 番号, 印の数: 印list.len() })?;
+        let 印 = 印list.get(番号.位置()).ok_or(タイムラインのコマンドの確認Error::印が無い {
+            トラック, 印: 番号, 印の数: 印list.len()
+        })?;
         Ok((印.clone(), 印list.to_vec()))
     }
 }

@@ -4,12 +4,12 @@
 //! 読めない理由は、JSON として読めない・読めない版・検証に落ちたの3つを、型付きの `タイムラインの読み込みError` で分ける。
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断5・判断9。
 
-#[path = "保存の形def/タイムライン素データdef.rs"]
-mod タイムライン素データdef;
 #[path = "保存の形def/タイムラインの検証errordef.rs"]
 mod タイムラインの検証errordef;
 #[path = "保存の形def/タイムラインの読み込みerrordef.rs"]
 mod タイムラインの読み込みerrordef;
+#[path = "保存の形def/タイムライン素データdef.rs"]
+mod タイムライン素データdef;
 #[path = "保存の形def/トラック素データdef.rs"]
 mod トラック素データdef;
 #[path = "保存の形def/印素データdef.rs"]

@@ -3,7 +3,7 @@
 
 use blitz_editor_core::{戻した結果, 編集できるファイル, 適用した結果};
 
-use crate::{タイムラインCommand, タイムラインのコマンドの確認Error, タイムラインの書き換え, タイムラインの文書, トラックCommand, 印Command, 箱Command};
+use crate::{タイムラインCommand, タイムラインのコマンドの確認Error, タイムラインの文書, タイムラインの書き換え, トラックCommand, 印Command, 箱Command};
 
 impl 編集できるファイル for タイムラインの文書 {
     type コマンド = タイムラインCommand;
@@ -18,7 +18,9 @@ impl 編集できるファイル for タイムラインの文書 {
             タイムラインCommand::トラック(トラックCommand::消す { トラック }) => self.checkトラックを消す(*トラック),
             タイムラインCommand::トラック(トラックCommand::名前を変える { トラック, 名前 }) => self.checkトラックの名前を変える(*トラック, 名前),
             タイムラインCommand::トラック(トラックCommand::並べ替える { トラック, 先の位置 }) => self.checkトラックを並べ替える(*トラック, *先の位置),
-            タイムラインCommand::箱(箱Command::置く { トラック, 始まり, 終わり, 種類, データ }) => self.check箱を置く(*トラック, *始まり, *終わり, 種類.as_ref(), データ),
+            タイムラインCommand::箱(箱Command::置く {
+                トラック, 始まり, 終わり, 種類, データ
+            }) => self.check箱を置く(*トラック, *始まり, *終わり, 種類.as_ref(), データ),
             タイムラインCommand::箱(箱Command::動かす { トラック, 箱, 新しい始まり }) => self.check箱を動かす(*トラック, *箱, *新しい始まり),
             タイムラインCommand::箱(箱Command::長さを変える { トラック, 箱, 新しい長さ }) => self.check箱の長さを変える(*トラック, *箱, *新しい長さ),
             タイムラインCommand::箱(箱Command::消す { トラック, 箱 }) => self.check箱を消す(*トラック, *箱),

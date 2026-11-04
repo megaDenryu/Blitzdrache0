@@ -5,7 +5,7 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use crate::{印Command, 箱Command, トラックCommand};
+use crate::{トラックCommand, 印Command, 箱Command};
 
 /// タイムラインCommandとは、タイムラインのトラック・箱・印を変える1回の操作を、変える対象ごとのコマンドで表したもののことである。名指した番号が範囲の外のときと、重なる箱・始まりが終わりより前でない箱を作るときは、確かめで断る。
 #[derive(Debug, Clone, PartialEq, Eq)]

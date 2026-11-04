@@ -1,9 +1,9 @@
 //! 置き場の下で見つけた、戻せる自動保存のファイル1つ。元の文書の保存先と、それを開く文書の種類と、保存先と自動保存の更新順の組であり、自動保存のファイルの場所は保存先から決まる。
 
-use blitz_design::{MValueObject, M不変Data};
 use crate::自動保存のファイルdef::保存先と自動保存の更新順def::保存先と自動保存の更新順;
 use crate::自動保存のファイルdef::自動保存と保存先def::自動保存と保存先;
 use crate::{保存の内容, 文書の種類の名前, 置き場の下の保存先, 自動保存の失敗};
+use blitz_design::{MValueObject, M不変Data};
 
 // 戻せる自動保存のファイルの、保存先の組と文書の種類の名前と更新順。
 #[derive(Debug, Clone, PartialEq, Eq)]

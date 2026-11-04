@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{出た向き, タイムラインの時刻, 種類のデータ, 箱の種類};
+use crate::{タイムラインの時刻, 出た向き, 種類のデータ, 箱の種類};
 
 /// 箱への呼び出しとは、箱の種類の入った・写す・出たのどれを、どの引数で呼ぶかのことである。経過は箱の始まりからの時間である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -16,6 +16,18 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[path = "タイムラインのコマンドdef.rs"]
+mod タイムラインのコマンドdef;
+#[path = "タイムラインのコマンドの確認errordef.rs"]
+mod タイムラインのコマンドの確認errordef;
+#[path = "タイムラインの文書def.rs"]
+mod タイムラインの文書def;
+#[path = "タイムラインの文書の種類def.rs"]
+mod タイムラインの文書の種類def;
+#[path = "タイムラインの文書の編集def.rs"]
+mod タイムラインの文書の編集def;
+#[path = "タイムラインの書き換えdef.rs"]
+mod タイムラインの書き換えdef;
 #[path = "トラックのコマンドdef.rs"]
 mod トラックのコマンドdef;
 #[path = "保存の形def.rs"]
@@ -24,24 +36,12 @@ mod 保存の形def;
 mod 印のコマンドdef;
 #[path = "箱のコマンドdef.rs"]
 mod 箱のコマンドdef;
-#[path = "タイムラインのコマンドdef.rs"]
-mod タイムラインのコマンドdef;
-#[path = "タイムラインのコマンドの確認errordef.rs"]
-mod タイムラインのコマンドの確認errordef;
-#[path = "タイムラインの書き換えdef.rs"]
-mod タイムラインの書き換えdef;
-#[path = "タイムラインの文書def.rs"]
-mod タイムラインの文書def;
-#[path = "タイムラインの文書の種類def.rs"]
-mod タイムラインの文書の種類def;
-#[path = "タイムラインの文書の編集def.rs"]
-mod タイムラインの文書の編集def;
 
 pub use タイムラインのコマンドdef::タイムラインCommand;
 pub use タイムラインのコマンドの確認errordef::タイムラインのコマンドの確認Error;
-pub use タイムラインの書き換えdef::タイムラインの書き換え;
 pub use タイムラインの文書def::タイムラインの文書;
 pub use タイムラインの文書の種類def::タイムラインの文書の種類;
+pub use タイムラインの書き換えdef::タイムラインの書き換え;
 pub use トラックのコマンドdef::トラックCommand;
 pub use 保存の形def::{タイムラインの検証Error, タイムラインの読み込みError};
 pub use 印のコマンドdef::印Command;
