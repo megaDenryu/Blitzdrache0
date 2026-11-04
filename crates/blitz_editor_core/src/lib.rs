@@ -146,6 +146,10 @@ mod 文書の種類の登録簿def;
 mod 文書の置き場def;
 #[path = "文書の追加errordef.rs"]
 mod 文書の追加errordef;
+#[path = "文書の名前を付けて保存errordef.rs"]
+mod 文書の名前を付けて保存errordef;
+#[path = "確かめた新しい保存先def.rs"]
+mod 確かめた新しい保存先def;
 #[path = "文書の保存先の変換errordef.rs"]
 mod 文書の保存先の変換errordef;
 #[path = "置き場の実体def.rs"]
@@ -223,6 +227,8 @@ pub use 文書の種類の名前def::文書の種類の名前;
 pub use 文書の種類の登録簿def::{文書の種類の登録Error, 文書の種類の登録簿, 文書の種類の登録簿のビルダー};
 pub use 文書の置き場def::文書の置き場;
 pub use 文書の追加errordef::文書の追加Error;
+pub use 文書の名前を付けて保存errordef::文書の名前を付けて保存Error;
+pub use 確かめた新しい保存先def::確かめた新しい保存先;
 pub use 置き場からの相対パスdef::{置き場からの相対パス, 置き場からの相対パスの生成Error};
 pub use 置き場の下の保存先def::置き場の下の保存先;
 pub use 自動保存の使い方def::自動保存の使い方;
