@@ -13,5 +13,7 @@ pub(crate) mod 契約;
 pub(crate) mod コマンド型のダミーの道具test準備;
 #[path = "テストツール/テストの受け手test準備.rs"]
 pub(crate) mod テストの受け手test準備;
+#[path = "テストツール/数の並びtest準備.rs"]
+pub(crate) mod 数の並びtest準備;
 #[path = "テストツール/文書保管型のダミーの道具test準備.rs"]
 pub(crate) mod 文書保管型のダミーの道具test準備;
