@@ -55,6 +55,8 @@ mod 画面の寸法;
 mod 画面の色;
 #[path = "番号を指した時点の版def.rs"]
 mod 番号を指した時点の版def;
+#[path = "版に縛られた操作def.rs"]
+mod 版に縛られた操作def;
 #[path = "目盛りの図形def.rs"]
 mod 目盛りの図形def;
 #[path = "箱と印の図形.rs"]
