@@ -17,6 +17,7 @@ use winit::window::WindowId;
 
 use super::エディターdef::エディター;
 pub(crate) use super::エディターの停止エラーdef::エディターの停止Error;
+use super::書き換えのために借りた文書の置き場def::書き換えのために借りた文書の置き場;
 use super::起動の指定def::起動の指定;
 pub(crate) use super::閉じた後の終わり方def::閉じた後の終わり方;
 
@@ -39,8 +40,8 @@ impl エディターのウィンドウ {
     }
 
     // 描画を1回通す。決まった回数を描く起動が描き終えたか描画が失敗したら、イベントループを終えて次の状態(閉じたか止まった)を返す。エディターは次の状態へ置き換えたときに手放す。
-    fn 描画を通す(エディター: &mut エディター, イベントループ: &ActiveEventLoop, 今: Instant) -> Option<Self> {
-        let 次の状態 = match エディター.try_描画を1回行う(今) {
+    fn 描画を通す(エディター: &mut エディター, 文書: &mut 書き換えのために借りた文書の置き場<'_>, イベントループ: &ActiveEventLoop, 今: Instant) -> Option<Self> {
+        let 次の状態 = match エディター.try_描画を1回行う(文書, 今) {
             Ok(None) => return None,
             Ok(Some(結果)) => Self::閉じた(閉じた後の終わり方::決まった回数を描き終えた(Box::new(結果), エディター.検証カウンタ())),
             Err(誤り) => Self::止まった(誤り.into()),
@@ -80,8 +81,8 @@ impl エディターのウィンドウ {
         Some(エディター.as_mut())
     }
 
-    // ウィンドウの出来事は winit の列挙であり、版を上げると選択肢が増えうるため、描画と閉じる要求のほかはエディターへまとめて配る。
-    pub(crate) fn onウィンドウの出来事(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent) {
+    // ウィンドウの出来事は winit の列挙であり、版を上げると選択肢が増えうるため、描画と閉じる要求のほかはエディターへまとめて配る。文書の置き場は、イベントループの受け手がこの出来事のあいだ貸す組で受け、描画へ渡す。
+    pub(crate) fn onウィンドウの出来事(&mut self, イベントループ: &ActiveEventLoop, ウィンドウの識別子: WindowId, ウィンドウの出来事: WindowEvent, 文書: &mut 書き換えのために借りた文書の置き場<'_>) {
         let Self::開いている(エディター) = self else {
             return;
         };
@@ -92,7 +93,7 @@ impl エディターのウィンドウ {
             // メインでないウインドウの描画の要求は読まない。1回の描画が全部のウインドウを描き、描画はメインのウインドウの描画の要求と再描画の予定で起こすためである。
             WindowEvent::RedrawRequested if !エディター.メインのウインドウか(ウィンドウの識別子) => {}
             WindowEvent::RedrawRequested => {
-                if let Some(次の状態) = Self::描画を通す(エディター, イベントループ, 今) {
+                if let Some(次の状態) = Self::描画を通す(エディター, 文書, イベントループ, 今) {
                     *self = 次の状態;
                 }
             }
