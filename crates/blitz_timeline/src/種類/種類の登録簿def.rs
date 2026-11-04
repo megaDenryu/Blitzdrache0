@@ -3,6 +3,8 @@
 
 use std::collections::BTreeMap;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::{タイムライン, トラックの番号, 印の番号, 印の種類, 呼び出し, 種類の名前, 箱の種類, 箱の番号};
 
 /// 種類の登録簿とは、箱の種類と印の種類を種類の名前で探す表のことである。箱の種類の名前と印の種類の名前は別々の表に入り、同じ表の中で名前は重ならない。
@@ -105,3 +107,8 @@ pub enum 呼び出しの適用Error {
         印: 印の番号,
     },
 }
+
+impl M不変Data for 種類の登録Error {}
+impl MValueObject for 種類の登録Error {}
+impl M不変Data for 呼び出しの適用Error {}
+impl MValueObject for 呼び出しの適用Error {}
