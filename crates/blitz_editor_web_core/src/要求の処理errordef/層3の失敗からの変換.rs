@@ -7,7 +7,7 @@ use super::要求の処理Error;
 use crate::{置き場からの相対パスの表記, 道具の種類の名前};
 
 impl 要求の処理Error {
-    pub(crate) fn from文書の追加Error(失敗: 文書の追加Error, 道具の種類の名前: 道具の種類の名前) -> Self {
+    pub(crate) fn from文書の追加の失敗(失敗: 文書の追加Error, 道具の種類の名前: 道具の種類の名前) -> Self {
         match 失敗 {
             文書の追加Error::種類が無い { .. } => Self::道具が無い { 道具の種類の名前 },
             文書の追加Error::保存先を既に開いている { 保存先 } => Self::保存先を既に開いている {
