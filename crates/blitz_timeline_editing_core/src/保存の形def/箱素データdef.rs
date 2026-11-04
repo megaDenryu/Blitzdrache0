@@ -27,7 +27,7 @@ impl 箱素データ {
     pub(super) fn try_into箱(self, トラック: トラックの番号, 箱番号: 箱の番号) -> Result<箱, タイムラインの検証Error> {
         let 区間 = 箱の区間::try_from始まりと終わり(タイムラインの時刻::fromフリック数(self.始まり), タイムラインの時刻::fromフリック数(self.終わり))
             .map_err(|理由| タイムラインの検証Error::箱の区間が使えない { トラック, 箱: 箱番号, 理由 })?;
-        let 種類 = self.種類.map(種類の名前::try_from文字列).transpose().map_err(|理由| タイムラインの検証Error::種類の名前が使えない { トラック, 理由 })?;
+        let 種類 = self.種類.map(種類の名前::try_from文字列).transpose().map_err(|理由| タイムラインの検証Error::箱の種類の名前が使えない { トラック, 箱: 箱番号, 理由 })?;
         Ok(箱::from区間と種類とデータ(区間, 種類, 種類のデータ::fromバイト列(self.データ)))
     }
 }
