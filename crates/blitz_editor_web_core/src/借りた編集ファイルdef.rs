@@ -19,7 +19,7 @@ pub(crate) struct 借りた編集ファイル<'集まり> {
 
 impl<'集まり> 借りた編集ファイル<'集まり> {
     // 前提: 道具は、文書の種類の道具である。
-    pub(crate) fn new(文書: &'集まり (dyn 型を消した文書 + 'static), 道具: &'集まり (dyn 型を消した道具 + 'static)) -> Self {
+    pub(crate) fn from文書と道具(文書: &'集まり (dyn 型を消した文書 + 'static), 道具: &'集まり (dyn 型を消した道具 + 'static)) -> Self {
         Self { 文書, 道具 }
     }
 

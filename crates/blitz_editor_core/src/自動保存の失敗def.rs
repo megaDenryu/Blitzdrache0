@@ -25,18 +25,18 @@ impl MValueObject for 自動保存の失敗 {}
 
 impl 自動保存の失敗 {
     pub(crate) fn 書けなかった(保存先: 置き場からの相対パス, 理由: impl Display) -> Self {
-        Self::new(保存先, 自動保存の操作::書く, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::書く, 理由)
     }
 
     pub(crate) fn 消せなかった(保存先: 置き場からの相対パス, 理由: impl Display) -> Self {
-        Self::new(保存先, 自動保存の操作::消す, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::消す, 理由)
     }
 
     pub(crate) fn 戻せなかった(保存先: 置き場からの相対パス, 理由: impl Display) -> Self {
-        Self::new(保存先, 自動保存の操作::戻す, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::戻す, 理由)
     }
 
-    fn new(保存先: 置き場からの相対パス, 操作: 自動保存の操作, 理由: impl Display) -> Self {
+    fn from操作と保存先と理由(保存先: 置き場からの相対パス, 操作: 自動保存の操作, 理由: impl Display) -> Self {
         Self { 保存先, 操作, 説明: 理由.to_string() }
     }
 

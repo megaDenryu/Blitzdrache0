@@ -13,7 +13,7 @@ pub(crate) struct 開いている文書の集まり {
 }
 
 impl 開いている文書の集まり {
-    pub(crate) fn new(係: 文書を開く係) -> Self {
+    pub(crate) fn from係(係: 文書を開く係) -> Self {
         Self { 係, 文書list: Vec::new() }
     }
 
