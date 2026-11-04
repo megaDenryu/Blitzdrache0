@@ -1,0 +1,18 @@
+[package]
+name = "blitz_timeline_editing_view"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# タイムライン編集の道具の画面(層5のうち画面を持つ側)。クレート名は裁定待ちの語である。タイムラインの道具のコア(blitz_timeline_editing_core)の操作コマンドだけを作り、タイムラインの形を直に書き換えない。
+# 層4(blitz_editor_view)の「文書を映すパネル」を実装する。egui は名指さず、SengenEgui の口だけで木を組む。
+# 参照: _doc/設計/演出のタイムラインの実装の設計.md の「層と持ち主」「判断10」
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_view = { path = "../blitz_editor_view" }
+blitz_timeline = { path = "../blitz_timeline" }
+blitz_timeline_editing_core = { path = "../blitz_timeline_editing_core" }
+sengen_egui = { workspace = true }
