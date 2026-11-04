@@ -3,6 +3,7 @@
 //! 新しく押したときは、前に掴んでいたものを捨てて新しい操作にする。放した出来事が届かなかったときに、掴んだまま残らないためである。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::編集ファイルの版;
 use blitz_timeline::タイムラインの時刻;
 use sengen_egui::{ポインタのボタン, 論理画素};
 
@@ -29,9 +30,9 @@ impl MValueObject for 左ボタンの操作 {}
 impl 左ボタンの操作 {
     /// 文書の今の版に合わない箱と印のドラッグを取りやめた操作。再生位置のつまみは版に依らないため残す。
     #[must_use]
-    pub(crate) fn 版に合わせた値(self, 今の版番号: u64) -> Self {
+    pub(crate) fn 版に合わせた値(self, 今の版: 編集ファイルの版) -> Self {
         match self {
-            Self::箱か印をドラッグしている(ドラッグ) if !ドラッグ.版が合うか(今の版番号) => Self::何もしていない,
+            Self::箱か印をドラッグしている(ドラッグ) if !ドラッグ.版が合うか(今の版) => Self::何もしていない,
             Self::何もしていない | Self::再生位置のつまみを動かしている | Self::箱か印をドラッグしている(_) => self,
         }
     }
