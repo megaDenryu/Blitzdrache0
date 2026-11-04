@@ -10,7 +10,7 @@ mod 印を確かめる工程;
 #[path = "タイムラインの文書def/箱を確かめる工程.rs"]
 mod 箱を確かめる工程;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MModelState, M不変Data};
 use blitz_editor_core::ファイルの拡張子;
 use blitz_timeline::{タイムライン, トラック, トラックの名前, トラックの生成Error, トラックの番号, 印, 種類の名前, 箱};
 
@@ -23,7 +23,7 @@ pub struct タイムラインの文書 {
 }
 
 impl M不変Data for タイムラインの文書 {}
-impl MValueObject for タイムラインの文書 {}
+impl MModelState for タイムラインの文書 {}
 
 impl Default for タイムラインの文書 {
     fn default() -> Self {

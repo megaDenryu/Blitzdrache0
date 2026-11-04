@@ -17,7 +17,7 @@ fn 箱だけの本文(箱の並び: &str) -> String {
 
 #[test]
 fn jsonでない本文はjsonとして読めない失敗になる() {
-    assert!(matches!(読む("これは JSON ではない"), Err(タイムラインの読み込みError::JSONとして読めない(_))));
+    assert!(matches!(読む("これは JSON ではない"), Err(タイムラインの読み込みError::JSONとして読めない { .. })));
 }
 
 #[test]

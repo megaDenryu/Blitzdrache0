@@ -1,5 +1,6 @@
 //! 保存の形から読んだ値が、タイムラインの不変条件を満たさない理由。
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_timeline::{トラックの番号, 印の番号, 種類の名前の生成Error, 箱の区間の生成Error, 箱の番号};
 
 /// タイムラインの検証Errorとは、保存の内容から読んだ値がタイムラインとして使えない理由のことである。番号は保存の内容での並びの位置(0から数える)である。
@@ -58,3 +59,6 @@ pub enum タイムラインの検証Error {
         後の箱: 箱の番号,
     },
 }
+
+impl M不変Data for タイムラインの検証Error {}
+impl MValueObject for タイムラインの検証Error {}

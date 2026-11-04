@@ -49,10 +49,14 @@ impl タイムライン素データ {
     }
 
     pub(super) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, タイムラインの読み込みError> {
-        let 見出し: 版の見出し = serde_json::from_slice(バイト列)?;
+        let 見出し: 版の見出し = serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)?;
         if 見出し.版 != 読める版 {
             return Err(タイムラインの読み込みError::読めない版 { 版: 見出し.版, 読める版 });
         }
-        Ok(serde_json::from_slice(バイト列)?)
+        serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)
     }
+}
+
+fn jsonとして読めない失敗(理由: serde_json::Error) -> タイムラインの読み込みError {
+    タイムラインの読み込みError::JSONとして読めない { 説明: 理由.to_string() }
 }
