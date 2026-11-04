@@ -10,6 +10,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "再生の規則.rs"]
 mod 再生の規則;
 #[path = "文書の形.rs"]
