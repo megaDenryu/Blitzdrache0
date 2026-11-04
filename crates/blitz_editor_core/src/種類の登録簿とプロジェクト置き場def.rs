@@ -42,6 +42,16 @@ impl 種類の登録簿とプロジェクト置き場 {
         self.登録簿.find種類(種類の名前)
     }
 
+    // その拡張子を持つ登録した種類の名前。無ければ無い。
+    pub(crate) fn find拡張子の種類の名前(&self, 拡張子: &ファイルの拡張子) -> Option<&文書の種類の名前> {
+        self.登録簿.find拡張子の種類(拡張子).map(|種類| 種類.種類の名前())
+    }
+
+    // 登録した種類の拡張子を、登録した順に並べる。
+    pub(crate) fn iter登録した拡張子(&self) -> impl Iterator<Item = &ファイルの拡張子> {
+        self.登録簿.iter種類().map(|種類| 種類.拡張子())
+    }
+
     // 置き場の下を1回だけたどり、拡張子の並びのどれかで終わる保存先を探す。置き場が決まっていなければ無い。
     pub(crate) fn try_find保存先(&self, 拡張子list: &[ファイルの拡張子]) -> io::Result<Option<保存先の検索結果>> {
         self.置き場.置き場().map(|置き場| 置き場.try_find保存先(拡張子list)).transpose()
