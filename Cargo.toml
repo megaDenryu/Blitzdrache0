@@ -13,6 +13,7 @@ members = [
     "crates/blitz_chunk_editing_core",
     "crates/blitz_story_editing_core",
     "crates/blitz_timeline_editing_core",
+    "crates/blitz_timeline_editing_view",
     "crates/blitz_story_editing_web",
     "crates/blitz_spec_editing_core",
     "crates/blitz_spec_editing_web",
@@ -83,7 +84,7 @@ rayon = "1"
 # 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)だけが依存し、egui-winitにはblitz_displayだけが依存する
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false }
-# 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)のみが依存する
+# 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)とblitz_timeline_editing_view(タイムライン編集の道具の画面)のみが依存する
 # crates.ioへ未公開のためgit依存であり、rev を固定する。eguiのマイナー版は上の egui と揃える(揃わないとeguiが2つ入る)
 sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "e2743c81f306f9ad9c38798de5a635e9538062b4" }
 # 参照: README「利用ライブラリ」rfd の採用審査。OS 標準のファイル選択と確認の画面専用、blitz_editor_view(エディター基盤の画面)のみが依存する(判断19)

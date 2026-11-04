@@ -284,7 +284,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: ネイティブ版エディターの画面を、エンジンのウィンドウとVulkanの描画の上に宣言的に組むため（`_doc/設計/ゲーム制作アーキテクチャ.md` の判断8）。導入の手順は SengenEgui の `docs/他のリポジトリで使う.md` に従う
 - 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てる宣言的UIの部品集そのものであり、Blitzdrache0の中へ写す利益が無い
 - 差し替えコスト: 低〜中。使うのはエディターの実行ファイルとエディター基盤の画面のクレート(blitz_editor_view)であり、道具の画面がパネルを持つときに道具の画面も使う。ゲームの実行ファイルと共有の層は知らない
-- 制約: 依存の白リストは`blitz_editor`・`blitz_editor_view`・`blitz_chunk_editing_view`の3つだけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
+- 制約: 依存の白リストは`blitz_editor`・`blitz_editor_view`・`blitz_chunk_editing_view`・`blitz_timeline_editing_view`の4つだけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
 
 ### rfd — OS 標準のファイル選択と確認の画面（ネイティブ版エディターの PR #223 のタスク3で採用）
 
