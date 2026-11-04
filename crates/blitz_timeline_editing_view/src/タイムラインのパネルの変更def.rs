@@ -2,13 +2,13 @@
 //! 層4は変更の型を知らず、`文書を映すパネルの変更` に包んで運ぶ。包みを解いて当てるのはこのクレートのパネルの `apply変更` だけである。
 //! トラックの番号を持つ変更(見出しと図の行)は、木を描いたときの文書の版を持つ。文書の版が変わった後に届いた変更は、番号の意味が変わっているため捨てる。
 
-use blitz_editor_core::文書の置き場;
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::文書の置き場;
 use blitz_timeline::トラックの番号;
 
+use crate::タイムラインの欄の出来事def::タイムラインの欄の出来事;
 use crate::上の帯の操作def::上の帯の操作;
 use crate::図の行の出来事def::図の行の出来事;
-use crate::タイムラインの欄の出来事def::タイムラインの欄の出来事;
 use crate::映している文書def::映している文書;
 use crate::見出しの操作def::見出しの操作;
 use crate::{タイムラインのパネル, タイムラインのパネルの新しい値と求める操作};

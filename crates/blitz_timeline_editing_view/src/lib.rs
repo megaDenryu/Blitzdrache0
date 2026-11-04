@@ -10,20 +10,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "ドラッグ中def.rs"]
-mod ドラッグ中def;
-#[path = "ドラッグの対象def.rs"]
-mod ドラッグの対象def;
-#[path = "トラックの当たりdef.rs"]
-mod トラックの当たりdef;
-#[path = "トラックの描き方def.rs"]
-mod トラックの描き方def;
-#[path = "フリックと倍精度の変換.rs"]
-mod フリックと倍精度の変換;
-#[path = "上の帯の操作def.rs"]
-mod 上の帯の操作def;
-#[path = "置く操作def.rs"]
-mod 置く操作def;
 #[path = "タイムラインのパネルdef.rs"]
 mod タイムラインのパネルdef;
 #[path = "タイムラインのパネルが求める操作def.rs"]
@@ -32,40 +18,54 @@ mod タイムラインのパネルが求める操作def;
 mod タイムラインのパネルの変更def;
 #[path = "タイムラインのパネルの新しい値と求める操作def.rs"]
 mod タイムラインのパネルの新しい値と求める操作def;
-#[path = "タイムラインの欄の出来事def.rs"]
-mod タイムラインの欄の出来事def;
 #[path = "タイムラインの描く材料def.rs"]
 mod タイムラインの描く材料def;
+#[path = "タイムラインの欄の出来事def.rs"]
+mod タイムラインの欄の出来事def;
+#[path = "トラックの当たりdef.rs"]
+mod トラックの当たりdef;
+#[path = "トラックの描き方def.rs"]
+mod トラックの描き方def;
+#[path = "ドラッグの対象def.rs"]
+mod ドラッグの対象def;
+#[path = "ドラッグ中def.rs"]
+mod ドラッグ中def;
+#[path = "フリックと倍精度の変換.rs"]
+mod フリックと倍精度の変換;
+#[path = "上の帯の操作def.rs"]
+mod 上の帯の操作def;
 #[path = "図の行の出来事def.rs"]
 mod 図の行の出来事def;
 #[path = "図の見える範囲def.rs"]
 mod 図の見える範囲def;
 #[path = "左ボタンの操作def.rs"]
 mod 左ボタンの操作def;
+#[path = "映している文書def.rs"]
+mod 映している文書def;
 #[path = "時刻の計算.rs"]
 mod 時刻の計算;
 #[path = "時間軸の視点def.rs"]
 mod 時間軸の視点def;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
-#[path = "目盛りの図形def.rs"]
-mod 目盛りの図形def;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
 #[path = "画面の色.rs"]
 mod 画面の色;
+#[path = "目盛りの図形def.rs"]
+mod 目盛りの図形def;
 #[path = "箱と印の図形.rs"]
 mod 箱と印の図形;
 #[path = "箱を置く規則.rs"]
 mod 箱を置く規則;
 #[path = "縦のずれdef.rs"]
 mod 縦のずれdef;
+#[path = "置く操作def.rs"]
+mod 置く操作def;
 #[path = "見出しの操作def.rs"]
 mod 見出しの操作def;
 #[path = "選んでいるものdef.rs"]
 mod 選んでいるものdef;
-#[path = "映している文書def.rs"]
-mod 映している文書def;
 
 pub use タイムラインのパネルdef::タイムラインのパネル;
 pub use タイムラインのパネルが求める操作def::タイムラインのパネルが求める操作;
