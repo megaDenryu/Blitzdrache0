@@ -129,6 +129,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 43] = [
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
+    ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_timeline", "serde", "serde_json", "thiserror"]),    // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
     ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない

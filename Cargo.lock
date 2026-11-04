@@ -856,6 +856,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_timeline_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_timeline",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_world_execution"
 version = "0.1.0"
 dependencies = [
