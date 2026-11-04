@@ -6,7 +6,9 @@ use crate::書き換えのために借りた編集ファイルdef::書き換え�
 use crate::{基準, 要求の処理Error, 起動の印};
 
 pub(crate) fn try_編集ファイルを照合する<'集まり>(
-    基準: &基準, 起動の印: &起動の印, mut 編集ファイルiter: impl Iterator<Item = 書き換えのために借りた編集ファイル<'集まり>>
+    基準: &基準,
+    起動の印: &起動の印,
+    mut 編集ファイルiter: impl Iterator<Item = 書き換えのために借りた編集ファイル<'集まり>>,
 ) -> Result<書き換えのために借りた編集ファイル<'集まり>, 要求の処理Error> {
     if 基準.起動の印() != 起動の印 {
         return Err(要求の処理Error::起動の印が違う);
