@@ -49,7 +49,7 @@ impl Webの道具の開いている編集ファイルの集まり {
     }
 
     pub(crate) fn 起動時の置き場の結果(&self) -> Result<(), プロジェクト置き場の書き換えError> {
-        self.置き場.起動時の置き場の結果()
+        self.置き場.種類の登録簿とプロジェクト置き場().起動時の置き場の結果()
     }
 
     pub(crate) fn try_setプロジェクト置き場(&mut self, 置き場: Option<プロジェクト置き場>) -> Result<(), プロジェクト置き場の書き換えError> {
@@ -60,6 +60,7 @@ impl Webの道具の開いている編集ファイルの集まり {
     pub(crate) fn iter編集ファイル(&self) -> impl Iterator<Item = 借りた編集ファイル<'_>> {
         let 道具list = &self.道具list;
         self.置き場
+            .開いている文書()
             .iter文書()
             .filter_map(move |文書| 道具list.find文書の種類の道具(文書.種類の名前()).map(|道具| 借りた編集ファイル::from文書と道具(文書, 道具)))
     }
