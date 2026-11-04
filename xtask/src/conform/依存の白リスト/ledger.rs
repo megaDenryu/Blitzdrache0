@@ -82,7 +82,7 @@ use super::共有の層の包含の検査::共有の層の宣言;
 pub(super) const 台帳のファイル: &str = file!();
 
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
-pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv"]);
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"]);
 
 pub(super) const 白リスト: [(&str, &[&str]); 43] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
