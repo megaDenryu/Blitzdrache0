@@ -868,6 +868,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_timeline_editing_view"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_editor_view",
+ "blitz_timeline",
+ "blitz_timeline_editing_core",
+ "sengen_egui",
+]
+
+[[package]]
 name = "blitz_world_execution"
 version = "0.1.0"
 dependencies = [
