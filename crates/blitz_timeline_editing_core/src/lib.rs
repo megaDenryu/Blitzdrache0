@@ -30,12 +30,18 @@ mod タイムラインの文書の編集def;
 mod タイムラインの書き換えdef;
 #[path = "トラックのコマンドdef.rs"]
 mod トラックのコマンドdef;
+#[path = "トラックを確かめる係def.rs"]
+mod トラックを確かめる係def;
 #[path = "保存の形def.rs"]
 mod 保存の形def;
 #[path = "印のコマンドdef.rs"]
 mod 印のコマンドdef;
+#[path = "印を確かめる係def.rs"]
+mod 印を確かめる係def;
 #[path = "箱のコマンドdef.rs"]
 mod 箱のコマンドdef;
+#[path = "箱を確かめる係def.rs"]
+mod 箱を確かめる係def;
 
 pub use タイムラインのコマンドdef::タイムラインCommand;
 pub use タイムラインのコマンドの確認errordef::タイムラインのコマンドの確認Error;
