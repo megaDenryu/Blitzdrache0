@@ -6,6 +6,7 @@ members = [
     "crates/blitz_file",
     "crates/blitz_dev_build_record",
     "crates/blitz_log",
+    "crates/blitz_timeline",
     "crates/blitz_editor_core",
     "crates/blitz_editor_web_core",
     "crates/blitz_editor_gateway",
