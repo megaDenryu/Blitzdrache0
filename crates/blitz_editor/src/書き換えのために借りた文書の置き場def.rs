@@ -9,12 +9,12 @@
 mod 名前を付けて保存する流れ;
 #[path = "書き換えのために借りた文書の置き場def/問う文書の範囲def.rs"]
 mod 問う文書の範囲def;
-#[path = "書き換えのために借りた文書の置き場def/置き場の文書への適用errordef.rs"]
-mod 置き場の文書への適用errordef;
 #[path = "書き換えのために借りた文書の置き場def/置き場の文書の名前を付けて保存errordef.rs"]
 mod 置き場の文書の名前を付けて保存errordef;
 #[path = "書き換えのために借りた文書の置き場def/置き場の文書の名前を付けて保存resultdef.rs"]
 mod 置き場の文書の名前を付けて保存resultdef;
+#[path = "書き換えのために借りた文書の置き場def/置き場の文書への適用errordef.rs"]
+mod 置き場の文書への適用errordef;
 #[path = "書き換えのために借りた文書の置き場def/置き場の文書へ当てた変更def.rs"]
 mod 置き場の文書へ当てた変更def;
 
@@ -25,9 +25,9 @@ use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::帯へ出す失敗def::帯へ出す失敗;
 
 pub(crate) use 問う文書の範囲def::問う文書の範囲;
-pub(crate) use 置き場の文書への適用errordef::置き場の文書への適用Error;
 pub(crate) use 置き場の文書の名前を付けて保存errordef::置き場の文書の名前を付けて保存Error;
 pub(crate) use 置き場の文書の名前を付けて保存resultdef::置き場の文書の名前を付けて保存Result;
+pub(crate) use 置き場の文書への適用errordef::置き場の文書への適用Error;
 pub(crate) use 置き場の文書へ当てた変更def::置き場の文書へ当てた変更;
 
 /// 書き換えのために借りた文書の置き場とは、イベントループの受け手が出来事1つのあいだエディターへ貸す、層3の文書の置き場への可変の参照と、変更の通知を配る Web配信への参照の組のことである。

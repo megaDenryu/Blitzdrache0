@@ -5,8 +5,8 @@ use blitz_design::{MValueObject, M不変Data};
 /// 問う文書の範囲とは、保存していない文書を問うときに、文書の置き場の全部を問うか、道具の通信の変換を持つ種類の文書だけを問うかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 問う文書の範囲 {
-    置き場の全部,               // エディターを閉じるとき
-    Webの変換を持つ文書だけ,     // 再生を始める前
+    置き場の全部,            // エディターを閉じるとき
+    Webの変換を持つ文書だけ, // 再生を始める前
 }
 
 impl M不変Data for 問う文書の範囲 {}
