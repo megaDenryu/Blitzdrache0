@@ -2,7 +2,7 @@
 //! 持ち主は帯と宛先の文書と再描画の予定を知らないため、帯へ出す知らせの列と、宛先にする文書と、描画を1回求めるかを値で返し、エディターがそれぞれへ渡す。
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計/エディターへの配線の境目.md`。
 
-use blitz_design::{MResult, MValueObject, M不変Data};
+use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::開いている編集ファイルの識別子;
 
@@ -18,7 +18,6 @@ pub(in super::super) struct タイムラインのパネルの変更を当てたR
 
 impl M不変Data for タイムラインのパネルの変更を当てたResult {}
 impl MValueObject for タイムラインのパネルの変更を当てたResult {}
-impl MResult for タイムラインのパネルの変更を当てたResult {}
 
 impl タイムラインのパネルの変更を当てたResult {
     /// 知らせの列と宛先にする文書と描画を求めるかから作る。
