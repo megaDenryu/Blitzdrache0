@@ -6,7 +6,7 @@ use std::any::Any;
 use std::rc::Rc;
 
 /// 文書を映すパネルの変更とは、文書を映すパネルの木が発した変更1つを、型を消して包んだ値のことである。複製しても中身は共有する。
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct 文書を映すパネルの変更 {
     中身: Rc<dyn Any>,
 }
