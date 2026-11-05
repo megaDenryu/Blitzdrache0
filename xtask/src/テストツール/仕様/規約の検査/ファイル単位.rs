@@ -4,9 +4,9 @@
 use std::path::{Path, PathBuf};
 
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
-use crate::conform::行数の経過観察::行数の閾値;
 use crate::conform::ファイル単位::一ファイルの違反を集める;
 use crate::conform::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use crate::conform::行数の経過観察::行数の閾値;
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
@@ -31,7 +31,7 @@ fn 検査する(パス: &str, 原文: &str, 生成物: &Graphiteの生成物の�
     let 読み手 = リポジトリの中のソースの読み手::new(&リポジトリ);
     let 結果 = 一ファイルの違反を集める(&読み手, Path::new(パス), 原文, 生成物);
     let 数えた行数 = 結果.行数の計測.map(|計測| 計測.数えた行数());
-    (結果.違反一覧.into_iter().map(|違反| (違反.行番号, 違反.説明)).collect(), 数えた行数)
+    (結果.違反list.into_iter().map(|違反| (違反.行番号, 違反.説明)).collect(), 数えた行数)
 }
 
 #[test]
