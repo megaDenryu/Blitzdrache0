@@ -43,6 +43,8 @@ pub(crate) mod 宛先の文書def;
 mod 宛先の文書の持ち主def;
 #[path = "エディターdef/描画を1回行う流れ.rs"]
 mod 描画を1回行う流れ;
+#[path = "エディターdef/描画1回の途中の値def.rs"]
+mod 描画1回の途中の値def;
 #[path = "エディターdef/映す編集中のチャンクを揃える流れ.rs"]
 mod 映す編集中のチャンクを揃える流れ;
 #[path = "エディターdef/編集のドラッグdef.rs"]
