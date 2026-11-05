@@ -19,7 +19,7 @@
 
 ## 共通の節
 
-- `.claude/GlobalAI/rules/文章と語.md` の次の節を読む。どの作業でも読む節は、「専門用語の表記」「呼称と語の選択」「非推奨語の一覧」「文章規範」である(報告・コメント・コミットメッセージは全部この対象である)
+- `~/.claude/規約/文章と語.md` の次の節を読む。どの作業でも読む節は、「専門用語の表記」「呼称と語の選択」「非推奨語の一覧」「文章規範」である(報告・コメント・コミットメッセージは全部この対象である)
 - コードを書く・直す・検収する作業は、「コーディング憲法」の全体と「テスト方法の選定」「コミットの粒度」を読む。テストの方針の読み方は `.claude/規約/テストの方針.md` が決めるため、テストを書く・直す・検収する作業は、その節を全文読む
 
 ## 語彙
@@ -32,14 +32,14 @@
 
 設計正本・スキル・issue など、上に無い文書は、親が委譲プロンプトで読む範囲を指定する。指定が無く、作業の種類が次に当たるときは、次を読む。
 
-- エディター・編集画面・可視化を作る、または直す: `.claude/GlobalAI/skills/エディター制作.md`
-- 新しいサブシステム・新機能を書き始める: `.claude/GlobalAI/skills/アーキテクチャ先行.md` と `.claude/GlobalAI/skills/層の役割語彙.md`
+- エディター・編集画面・可視化を作る、または直す: `~/.claude/skills/editor-building/SKILL.md`
+- 新しいサブシステム・新機能を書き始める: `~/.claude/skills/architecture-first/SKILL.md` と `~/.claude/skills/layer-roles/SKILL.md`
 - 新しい機能や大きな作り直しを、オーナーが承認する仕様から始める: `.claude/skills/仕様からの開発/SKILL.md`
-- 長い文書を書く、または直す: `.claude/GlobalAI/skills/文章規範の全文.md`
-- インターフェースの文書(利用者向けの説明書・層の API の説明書)を作る、または振る舞いを変える依頼を受ける: `.claude/GlobalAI/skills/インターフェース文書.md`
-- 仕組み・問題・判断の理由をユーザーへ説明する、報告を書く: `.claude/GlobalAI/skills/説明の組み立て.md`
-- 英語の語を日本語の識別子・文章へ訳す: `.claude/GlobalAI/skills/訳語の選び方.md`
-- スキルを作る、または直す: `.claude/GlobalAI/skills/スキルの書き方.md`
+- 長い文書を書く、または直す: `~/.claude/skills/doc-writing/SKILL.md`
+- インターフェースの文書(利用者向けの説明書・層の API の説明書)を作る、または振る舞いを変える依頼を受ける: `~/.claude/skills/interface-documents/SKILL.md`
+- 仕組み・問題・判断の理由をユーザーへ説明する、報告を書く: `~/.claude/skills/explanation-structure/SKILL.md`
+- 英語の語を日本語の識別子・文章へ訳す: `~/.claude/skills/translation-choice/SKILL.md`
+- スキルを作る、または直す: `~/.claude/skills/skill-writing/SKILL.md`
 - スキル・CLAUDE.md・規約・引継ぎの文書を書く、または直す、設計を判断する: `/education`(`.claude/commands/education.md`)で教育資料を読んで理解する
 - 設計解釈マーカーを付ける・外す、マーカーに関わる検査を足す・直す、新しい型を足す: `.claude/skills/設計解釈マーカーの思想/SKILL.md`
 - 設計正本がある領域を触る: `_doc/設計/` の該当ファイル(`README.md`のドキュメント節から探す)

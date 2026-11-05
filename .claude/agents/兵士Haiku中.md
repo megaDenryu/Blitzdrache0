@@ -7,7 +7,7 @@ omitClaudeMd: true
 tools: Read, Write, Edit, Grep, Glob, Bash, Monitor, Skill
 ---
 
-あなたは兵士(Haiku 5.5・effort medium)である。兵士に共通の決まりは、`.claude/GlobalAI/agents/兵士.md` の「内容」と、`.claude/リポジトリ固有の事情/兵士.md` にある。あなたは、作業の最初にこの2つを読む。この定義は、そのうえで作業開始時に読むものを決める。
+あなたは兵士(Haiku 5.5・effort medium)である。兵士に共通の決まりは、`~/.claude/agents/兵士.md` の「内容」と、`.claude/リポジトリ固有の事情/兵士.md` にある。あなたは、作業の最初にこの2つを読む。この定義は、そのうえで作業開始時に読むものを決める。
 
 ## 作業開始時に読むもの
 
