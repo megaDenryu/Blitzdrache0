@@ -50,6 +50,8 @@ mod 保存の内容def;
 mod 保存先def;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
+#[path = "保存先にあるファイルの扱いdef.rs"]
+mod 保存先にあるファイルの扱いdef;
 #[path = "保存先の検索結果def.rs"]
 mod 保存先の検索結果def;
 #[path = "入出力の向きdef.rs"]
@@ -130,6 +132,8 @@ mod 欄の見出しdef;
 mod 欄の選択肢def;
 #[path = "確かめた新しい保存先def.rs"]
 mod 確かめた新しい保存先def;
+#[path = "種類の拡張子とプロジェクト置き場def.rs"]
+mod 種類の拡張子とプロジェクト置き場def;
 #[path = "種類の登録簿とプロジェクト置き場def.rs"]
 mod 種類の登録簿とプロジェクト置き場def;
 #[path = "編集できるファイルdef.rs"]
@@ -221,6 +225,7 @@ pub use 欄の番号def::欄の番号;
 pub use 欄の見出しdef::欄の見出し;
 pub use 欄の選択肢def::欄の選択肢;
 pub use 確かめた新しい保存先def::確かめた新しい保存先;
+pub use 種類の拡張子とプロジェクト置き場def::種類の拡張子とプロジェクト置き場;
 pub use 種類の登録簿とプロジェクト置き場def::種類の登録簿とプロジェクト置き場;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの版def::編集ファイルの版;
