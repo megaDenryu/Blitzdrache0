@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 問う文書の範囲 {
     置き場の全部,               // エディターを閉じるとき
-    webの変換を持つ文書だけ,     // 再生を始める前
+    Webの変換を持つ文書だけ,     // 再生を始める前
 }
 
 impl M不変Data for 問う文書の範囲 {}
