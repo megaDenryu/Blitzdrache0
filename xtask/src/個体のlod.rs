@@ -16,7 +16,7 @@ use std::process::ExitCode;
 use error::植生個体別段選択の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の実行名, 検収シーン名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::植生の実行;
 
 /// 段を2つ持つ原型を等距離の弧へ並べた世界。
@@ -35,7 +35,7 @@ const 帯の内側の刻み: &str = "3";
 const 帯の外側の刻み: &str = "12";
 
 pub fn 植生段の切替を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-lod成功: {要約}");
             ExitCode::SUCCESS
@@ -47,7 +47,7 @@ pub fn 植生段の切替を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体別段選択の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 植生個体別段選択の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::植生世界を既定で生成する() {
         return Err(植生個体別段選択の検収Error::検証用アセットを生成できなかった);
     }

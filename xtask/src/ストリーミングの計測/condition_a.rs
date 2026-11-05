@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::メモリの標本抽出::{実行しながら採取する, 採取条件};
 
 /// 検証用世界の全25チャンクが同時に載っても縮退しない上限。1チャンクの読込後実測は369バイト、見積は216バイトである。
@@ -15,7 +15,7 @@ const 採取間隔: Duration = Duration::from_secs(5);
 /// 60fpsで進む想定のフレーム数に、起動・アセット読込・終了処理ぶんの余裕を足す。
 const 余裕秒: u64 = 120;
 
-pub(super) fn 固定経路を反復実行しながら資源を採取する(出力ルート: &検証の出力ルート, フレーム数: &str) -> bool {
+pub(super) fn 固定経路を反復実行しながら資源を採取する(出力ルート: &コード健康診断の出力ルート, フレーム数: &str) -> bool {
     if !crate::リリースビルド::構築して合否を返す("streaming-bench条件A") {
         return false;
     }

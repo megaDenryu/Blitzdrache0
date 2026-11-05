@@ -19,7 +19,7 @@ mod 影の条件;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 const 起動時シーンの名前: &str = "terrain_origin";
 const 起動時シーン: crate::acceptance::検収シーン名 = crate::acceptance::検収シーン名::new(起動時シーンの名前);
@@ -39,7 +39,7 @@ const 既定の物量点: [usize; 3] = [400, 4_000, 40_000];
 const 反復回数: usize = 3;
 
 pub fn 植生密度別に性能を計測する(引数一覧: &[String]) -> ExitCode {
-    match condition::try_引数を読む(引数一覧).and_then(|読み| sweep::try_測る(&検証の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
+    match condition::try_引数を読む(引数一覧).and_then(|読み| sweep::try_測る(&コード健康診断の出力ルート::fromリポジトリのルート(), &calc物量点(読み.物量点一覧), &読み.条件)) {
         Ok(結果一覧) => {
             table::print物量点の表(&結果一覧);
             budget::print予算判定(&結果一覧);

@@ -24,7 +24,7 @@ use std::process::ExitCode;
 use error::時間再構成の目視材料の撮影Error;
 
 use crate::acceptance::{描画検収の実行環境, 検収の実行名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::一日の代表時刻::{代表時刻, 代表時刻一覧};
 use run::時間再構成の条件;
 
@@ -33,7 +33,7 @@ use run::時間再構成の条件;
 const 撮る時刻のファイル名: [&str; 2] = ["dawn", "noon"];
 
 pub fn 時間再構成を目視確認する() -> ExitCode {
-    match try_撮る(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_撮る(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] temporal-visual成功: {要約}");
             ExitCode::SUCCESS
@@ -45,7 +45,7 @@ pub fn 時間再構成を目視確認する() -> ExitCode {
     }
 }
 
-fn try_撮る(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の目視材料の撮影Error> {
+fn try_撮る(出力ルート: &コード健康診断の出力ルート) -> Result<String, 時間再構成の目視材料の撮影Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(時間再構成の目視材料の撮影Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().時間再構成の目視();
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.このディレクトリ().clone())?;

@@ -1,5 +1,5 @@
 //! graphite-check(Graphiteの生成物の照合)が、照合の対象と入れた生成器の版を取りこぼさないことの仕様。
-//! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」の検証の標準列の graphite-check
+//! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」のコード健康診断の標準列の graphite-check
 
 use std::path::PathBuf;
 

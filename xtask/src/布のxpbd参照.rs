@@ -28,7 +28,7 @@ use std::process::ExitCode;
 use error::布のXPBD参照比較の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::植生の実行;
 
 const シーン: 検収シーン名 = 検収シーン名::new("instance_all_culled");
@@ -38,7 +38,7 @@ const 比較のフレーム数: 描画フレーム数 = 描画フレーム数::n
 const 計測のフレーム数: 描画フレーム数 = 描画フレーム数::new(120);
 const 共通の引数: [&str; 1] = ["--no-post"];
 pub fn 布のxpbd参照比較を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-xpbd-reference成功: {要約}");
             ExitCode::SUCCESS
@@ -50,7 +50,7 @@ pub fn 布のxpbd参照比較を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 布のXPBD参照比較の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 布のXPBD参照比較の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::植生世界を既定で生成する() {
         return Err(布のXPBD参照比較の検収Error::検証用アセットを生成できなかった);
     }

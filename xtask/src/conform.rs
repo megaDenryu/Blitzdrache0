@@ -93,8 +93,8 @@ mod 文書の規約の検査の入口;
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
-#[path = "conform/検証の出力置き場.rs"]
-mod 検証の出力置き場;
+#[path = "conform/コード健康診断の出力置き場.rs"]
+mod コード健康診断の出力置き場;
 #[path = "conform/標準ライブラリを動的に取り込む指定の検査.rs"]
 mod 標準ライブラリを動的に取り込む指定の検査;
 #[path = "conform/注意して見るもの.rs"]

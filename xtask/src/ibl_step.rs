@@ -27,11 +27,11 @@ use error::間引きの段差の計測Error;
 
 use crate::acceptance::{アプリの起こし方, 描画検収の実行環境};
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::見本の世界の領域::try_固定領域一覧を作る;
 
 pub fn 遠方環境更新境界を実測する() -> ExitCode {
-    match try_計測する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_計測する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] ibl-step成功: {要約}");
             ExitCode::SUCCESS
@@ -43,7 +43,7 @@ pub fn 遠方環境更新境界を実測する() -> ExitCode {
     }
 }
 
-fn try_計測する(出力ルート: &検証の出力ルート) -> Result<String, 間引きの段差の計測Error> {
+fn try_計測する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 間引きの段差の計測Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(間引きの段差の計測Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().遠方環境の更新の段差の実測();
     let マスクの実行環境 = 描画検収の実行環境::try_new(

@@ -1,7 +1,7 @@
 //! `playtest-build` コマンド: エディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo の起動で組み、取り込みの表を確かめ、開発中のビルド置き場へ並べ、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を焼く。
 //!
 //! 流れは `試遊のビルドの工程` が持つ。環境変数 `RUSTFLAGS`・`CARGO_ENCODED_RUSTFLAGS`・`CARGO_BUILD_RUSTFLAGS`・`CARGO_TARGET_DIR` が残っていれば、外すよう出して断る。
-//! 成功の行は `[xtask] playtest-build成功`、失敗の行は `[xtask] playtest-build失敗: <理由>` である(検証員がログの末尾で照らす)。
+//! 成功の行は `[xtask] playtest-build成功`、失敗の行は `[xtask] playtest-build失敗: <理由>` である(コード健康診断員がログの末尾で照らす)。
 //! 置き場は `target` の下の1つのディレクトリであり、エディターの実行ファイルは PATH を足さずに起動できる。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.4と判断6、`_doc/設計/試遊のDLLの実装の設計/命令/U2b.md`。
 
@@ -50,7 +50,7 @@ pub(crate) use cargoの出力def::Cargoの出力;
 pub(crate) use 外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
 pub(crate) use 試遊のビルドの工程def::試遊のビルドの工程;
 
-/// `playtest-build` の入口。成功の行と失敗の行は、検証員がログの末尾で照らす形に固定する。
+/// `playtest-build` の入口。成功の行と失敗の行は、コード健康診断員がログの末尾で照らす形に固定する。
 pub(crate) fn 試遊のビルドを走らせる() -> ExitCode {
     match 試遊のビルドの工程::try_new().and_then(|工程| 工程.try_組んで置き場へ並べる()) {
         Ok(_) => {

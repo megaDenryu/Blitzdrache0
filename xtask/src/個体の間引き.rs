@@ -17,7 +17,7 @@ use std::process::ExitCode;
 use error::植生個体の可視判定の検収Error;
 
 use crate::acceptance::検収シーン名;
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::植生の実行;
 
 /// 全個体が画面に入る世界。可視判定を入れても絵が変わらないことをここで確かめる。
@@ -28,7 +28,7 @@ const 負対照シーンの名前: &str = "vegetation_cull";
 const 負対照シーン: 検収シーン名 = 検収シーン名::new(負対照シーンの名前);
 
 pub fn 植生の可視判定を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] instance-cull成功: {要約}");
             ExitCode::SUCCESS
@@ -40,7 +40,7 @@ pub fn 植生の可視判定を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 植生個体の可視判定の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 植生個体の可視判定の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::植生世界を既定で生成する() {
         return Err(植生個体の可視判定の検収Error::検証用アセットを生成できなかった);
     }

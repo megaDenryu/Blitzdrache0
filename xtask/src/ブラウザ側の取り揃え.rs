@@ -1,4 +1,4 @@
-//! `cargo xtask browser-supply` の入口。検証の手順「ブラウザ側の取り揃え」として、`editor_browser` のビルドと検証が要る材料を、揃っていなければ揃える。
+//! `cargo xtask browser-supply` の入口。コード健康診断の段「ブラウザ側の取り揃え」として、`editor_browser` のビルドとコード健康診断が要る材料を、揃っていなければ揃える。
 //!
 //! 揃えるのは2つである。サブモジュール SengenUI(`git submodule update --init`。済んでいれば何もしない)と、npm の依存(導入の記録が `package-lock.json` より古いか無ければ `npm ci`)。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「検証の手順」。

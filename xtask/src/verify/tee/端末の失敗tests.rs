@@ -8,7 +8,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::端末への複製::{端末の書き込み先, 端末の流れKind, 端末への複製係};
-use super::{検証列Error, 端末とログの両方へ流す出力係};
+use super::{コード健康診断の実行Error, 端末とログの両方へ流す出力係};
 
 #[path = "端末の失敗tests/替え玉test準備.rs"]
 mod 替え玉test準備;
@@ -23,7 +23,7 @@ fn 出力係を組み立てる(ログの中身: &Arc<std::sync::Mutex<Vec<u8>>>,
     端末とログの両方へ流す出力係::from書き込み先(Box::new(覚えているログ::from同じ中身(ログの中身)), 端末への複製係::from書き込み先(端末))
 }
 
-fn 管を流した結末(出力係: &端末とログの両方へ流す出力係, 読まれた塊数: &Arc<AtomicUsize>) -> Result<(), 検証列Error> {
+fn 管を流した結末(出力係: &端末とログの両方へ流す出力係, 読まれた塊数: &Arc<AtomicUsize>) -> Result<(), コード健康診断の実行Error> {
     let 読み元 = 数える読み元::from本数と数え札(流す塊の本数, 読まれた塊数);
     出力係.try_管を最後まで流す(読み元, &端末の流れKind::標準出力)
 }

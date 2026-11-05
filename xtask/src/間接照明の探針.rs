@@ -37,7 +37,7 @@ mod 面の判定;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use error::間接照明の探りの検収Error;
 
 /// 夜の一日内秒。太陽高度が地平線より十分下にあり、方向光の強度が0になる時刻である。間接光だけが板の画素に出る。
@@ -49,7 +49,7 @@ const 方位の違う夜の一日内秒: &str = "68277";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] indirect-probe成功: {要約}");
             ExitCode::SUCCESS
@@ -61,7 +61,7 @@ pub fn 間接照明の解析値を突き合わせる() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 間接照明の探りの検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 間接照明の探りの検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::既定を生成する() {
         return Err(間接照明の探りの検収Error::検証用アセットを生成できなかった);
     }

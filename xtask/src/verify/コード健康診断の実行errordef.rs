@@ -1,4 +1,4 @@
-//! 検証列を最後まで走らせられなかったことを表す型付きエラー。破れうる前提を選択肢で数え上げ、どれが破れたかを型で言う。
+//! コード健康診断を最後まで走らせられなかったことを表す型付きエラー。破れうる前提を選択肢で数え上げ、どれが破れたかを型で言う。
 //!
 //! 各段が見つけた規約破りやコンパイルエラーはこの型に入らない。あれは段の終了コードとログの中身で表す。
 //! こちらは「ログのファイルを用意できなかった」「段の子プロセスを起動できなかった」という、
@@ -9,7 +9,7 @@
 use blitz_file::{名前の生成Error, 絶対ディレクトリパス, 絶対ファイルパス};
 
 #[derive(Debug)]
-pub enum 検証列Error {
+pub enum コード健康診断の実行Error {
     ブランチまたは先端を読めなかった { 問い合わせ: &'static str, 誤り: std::io::Error },
     ブランチまたは先端の問い合わせが失敗した { 問い合わせ: &'static str, 標準エラー: String },
     時計が1970年より前を指している,
@@ -28,9 +28,9 @@ pub enum 検証列Error {
     知らない引数 { 引数: String },
 }
 
-impl std::error::Error for 検証列Error {}
+impl std::error::Error for コード健康診断の実行Error {}
 
-impl std::fmt::Display for 検証列Error {
+impl std::fmt::Display for コード健康診断の実行Error {
     fn fmt(&self, 書き先: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ブランチまたは先端を読めなかった { 問い合わせ, 誤り } => {

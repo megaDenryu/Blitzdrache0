@@ -41,11 +41,11 @@ use std::process::ExitCode;
 
 use error::点光源の影の検収Error;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::多光源の世界::world;
 
 pub fn 点光源の影を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] point-light-shadow成功: {要約}");
             ExitCode::SUCCESS
@@ -57,7 +57,7 @@ pub fn 点光源の影を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 点光源の影の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 点光源の影の検収Error> {
     world::try_屋内の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
     world::try_夜の世界を用意する(出力ルート).map_err(点光源の影の検収Error::検収世界を用意できなかった)?;
     crate::リリースビルド::try_計測用に構築する("point-light-shadow").map_err(点光源の影の検収Error::計測用の構築が失敗した)?;

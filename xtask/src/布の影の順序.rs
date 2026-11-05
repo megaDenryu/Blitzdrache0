@@ -22,7 +22,7 @@ use error::布の影の走査順非依存の検収Error;
 use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収の1回の実行, 検収の実行名};
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 /// 布の影が絵に出ていると認めるための下限画素数。実測は3万画素の桁であり、構図が崩れたときだけ下回る。
 const 布影の下限画素数: usize = 1000;
@@ -32,7 +32,7 @@ const 布影の下限画素数: usize = 1000;
 const 一致とみなす差の割合の逆数: usize = 100;
 
 pub fn 布の影の走査順を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-shadow-order成功: {要約}");
             ExitCode::SUCCESS
@@ -46,7 +46,7 @@ pub fn 布の影の走査順を確認する() -> ExitCode {
 
 const 布の影が覆う画素: 判定の名前 = 判定の名前::from定数("布の影が覆う画素(下回るなら走査順の入替を比べる対象が無く検収が成立しない)");
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 布の影の走査順非依存の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 布の影の走査順非依存の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::既定を生成する() {
         return Err(布の影の走査順非依存の検収Error::検証用アセットを生成できなかった);
     }

@@ -32,7 +32,7 @@ use std::process::ExitCode;
 
 use error::空のベイク済み画像の生成の検収Error;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use 一日内時刻の引数::try_一日内秒を読む;
 
 pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[String]) -> ExitCode {
@@ -43,7 +43,7 @@ pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[St
             return ExitCode::FAILURE;
         }
     };
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート(), 時刻.as_deref()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート(), 時刻.as_deref()) {
         Ok(要約) => {
             println!("[xtask] sky-lut成功: {要約}");
             ExitCode::SUCCESS
@@ -55,7 +55,7 @@ pub fn 大気のベイク済み画像の更新を確認する(引数一覧: &[St
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート, 一日内秒: Option<&str>) -> Result<String, 空のベイク済み画像の生成の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート, 一日内秒: Option<&str>) -> Result<String, 空のベイク済み画像の生成の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::地形世界を既定で生成する() {
         return Err(空のベイク済み画像の生成の検収Error::検証用アセットを生成できなかった);
     }

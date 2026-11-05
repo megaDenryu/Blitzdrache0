@@ -1,6 +1,6 @@
-//! 検証・規約系コマンドの一覧。担当するのは検証列・規約検査・Graphiteの生成物の照合・ブラウザ側の型の書き出し・型計測・起動スモーク確認・
+//! コード健康診断・規約系コマンドの一覧。担当するのはコード健康診断・規約検査・Graphiteの生成物の照合・ブラウザ側の型の書き出し・型計測・起動スモーク確認・
 //! 描画の出力の照合・設計の命題の検証・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場テストの検査・ブラウザ側の取り揃えの13件であり、開発者がツールへ最初に触れる入口をまとめて持つ。
-//! 引数を解釈するのは検証の標準列と描画の出力の照合とビルドの中間データの掃除の3件であり、その定義もこのファイルが持つ。
+//! 引数を解釈するのはコード健康診断の標準列と描画の出力の照合とビルドの中間データの掃除の3件であり、その定義もこのファイルが持つ。
 
 use super::argument::省略したときの扱い::受け付けずに聞き直す;
 use super::argument::{引数定義, 選択肢};
@@ -20,13 +20,13 @@ const 描画の出力の照合の引数定義: &[引数定義] = &[
 
 pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::from引数定義(
-        "検証の標準列",
-        "  verify [--before-merge] [--fail-fast]  検証の標準列 (conform -> design-verify -> graphite-check -> browser-contract-export -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後の検証で付ける。clippy は試遊の機能 (blitz_editor/試遊) とゲームのDLLの機能 (blitz_game_rules_dll/editor) も付けて、機能の下のコードも見る。既定は落ちた段があっても全部の段を走らせ、最後に落ちた段を一覧で出す。--fail-fast を付けると最初に落ちた段で止める",
+        "コード健康診断の標準列",
+        "  verify [--before-merge] [--fail-fast]  コード健康診断の標準列 (conform -> design-verify -> graphite-check -> browser-contract-export -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後のコード健康診断で付ける。clippy は試遊の機能 (blitz_editor/試遊) とゲームのDLLの機能 (blitz_game_rules_dll/editor) も付けて、機能の下のコードも見る。既定は落ちた段があっても全部の段を走らせ、最後に落ちた段を一覧で出す。--fail-fast を付けると最初に落ちた段で止める",
         &[
-            引数定義::有無だけの旗を定義する(マージの前を指定する引数, "マージの前の最後の検証として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える"),
+            引数定義::有無だけの旗を定義する(マージの前を指定する引数, "マージの前の最後のコード健康診断として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える"),
             引数定義::有無だけの旗を定義する(
                 最初の失敗で止める指定の引数,
-                "最初に落ちた段で止める。落ちた段があっても全部を見たいふつうの検証では付けない。前の段が落ちたら後ろの段の結果が直しの後に変わる見込みが高いときと、通ったかだけを早く知りたいときに付ける",
+                "最初に落ちた段で止める。落ちた段があっても全部を見たいふつうのコード健康診断では付けない。前の段が落ちたら後ろの段の結果が直しの後に変わる見込みが高いときと、通ったかだけを早く知りたいときに付ける",
             ),
         ],
     ),
@@ -52,7 +52,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "ブラウザ側の取り揃え",
-        "  browser-supply   editor_browser のビルドと検証が要る材料を、揃っていなければ揃える (サブモジュール SengenUI の git submodule update --init と、node_modules の導入の記録が package-lock.json より古いか無いときの npm ci)。揃っていれば何もしない。verify の段として走る",
+        "  browser-supply   editor_browser のビルドとコード健康診断が要る材料を、揃っていなければ揃える (サブモジュール SengenUI の git submodule update --init と、node_modules の導入の記録が package-lock.json より古いか無いときの npm ci)。揃っていれば何もしない。verify の段として走る",
     ),
     コマンド項目::new(
         "設計の命題の検証",

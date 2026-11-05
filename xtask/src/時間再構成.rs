@@ -25,13 +25,13 @@ mod run;
 #[path = "時間再構成/報告の行の読み取り.rs"]
 mod 報告の行の読み取り;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use std::process::ExitCode;
 
 use error::時間再構成の検収Error;
 
 pub fn 時間再構成を確認する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
+    let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();
     match try_検収する(&出力ルート) {
         Ok(要約) => {
             println!("[xtask] temporal-reconstruction成功: {要約}");
@@ -44,7 +44,7 @@ pub fn 時間再構成を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 時間再構成の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 時間再構成の検収Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(時間再構成の検収Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::実行環境を作る(出力ルート);
     let 注入 = injection::try_取り出して判定する(&run::try_合成入力の観測を採る(&実行環境)?)?;

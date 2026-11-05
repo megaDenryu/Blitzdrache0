@@ -8,7 +8,7 @@ use crate::acceptance::{アプリの起こし方, アプリの起動指定, 実�
 use blitz_file::絶対ディレクトリパス;
 
 use super::cases::検査条件;
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 const シーン名: 検収シーン名 = 検収シーン名::new("terrain_origin");
 const フレーム数: 描画フレーム数 = 描画フレーム数::new(120);
@@ -16,7 +16,7 @@ const 先読み半径: &str = "2";
 const 容量上限バイト: &str = "16777216";
 const 背景と光を外す選択肢: [&str; 4] = ["--unlit", "--no-post", "--no-sky", "--no-taa"];
 
-pub(super) fn try_実行環境を作る(出力ルート: &検証の出力ルート, 出力ディレクトリ: 絶対ディレクトリパス) -> Result<描画検収の実行環境, 検収Error> {
+pub(super) fn try_実行環境を作る(出力ルート: &コード健康診断の出力ルート, 出力ディレクトリ: 絶対ディレクトリパス) -> Result<描画検収の実行環境, 検収Error> {
     描画検収の実行環境::try_new(
         アプリの起こし方::毎回cargoに構築させて起動する,
         実行時アセットルート::fromディレクトリ(出力ルート.置き場().地形の世界の実行時形式().このディレクトリ().clone()),

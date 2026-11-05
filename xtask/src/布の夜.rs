@@ -19,7 +19,7 @@ use std::process::ExitCode;
 use error::布の明るさの時刻追従の検収Error;
 
 use crate::acceptance::{描画フレーム数, 描画検収の実行環境, 検収の1回の実行, 検収の実行名, 検収シーン名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 /// 群がどちらの視錐台にも入らない世界。布だけが画素に出るため、布の領域を切り出しやすい。
 const シーン: 検収シーン名 = 検収シーン名::new("instance_all_culled");
@@ -30,7 +30,7 @@ const 夜の一日内秒: &str = "75600";
 const 昼の一日内秒: &str = "43200";
 
 pub fn 布ライティングの追従を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] cloth-night成功: {要約}");
             ExitCode::SUCCESS
@@ -42,7 +42,7 @@ pub fn 布ライティングの追従を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 布の明るさの時刻追従の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 布の明るさの時刻追従の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::植生世界を既定で生成する() {
         return Err(布の明るさの時刻追従の検収Error::検証用アセットを生成できなかった);
     }
