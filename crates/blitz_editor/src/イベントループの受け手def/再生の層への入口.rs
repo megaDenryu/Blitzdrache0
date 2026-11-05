@@ -19,8 +19,8 @@ impl イベントループの受け手 {
         if !エディター.take再生を始める求め() {
             return;
         }
-        let mut 文書 = 書き換えのために借りた文書の置き場::from置き場とweb配信(&mut self.文書, &self.web配信);
-        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&mut 文書, エディター, Instant::now()) {
+        let mut 文書の置き場 = 書き換えのために借りた文書の置き場::from置き場とweb配信(&mut self.文書の置き場, &self.web配信);
+        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&mut 文書の置き場, エディター, Instant::now()) {
             ウィンドウ.止まる(イベントループ, 誤り);
             return;
         }
