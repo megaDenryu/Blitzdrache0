@@ -2,7 +2,7 @@
 //! 台帳を足すたびにこの一覧だけが伸びる。一覧を使う判定と陳腐化の検査は親の`自分自身への参照`が持つ。
 
 /// 注意: 載せてよいのは、対象の文字列を列挙する検査の台帳だけである。
-pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 72] = [
+pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/深度の契約/table/camera.rs",
     "xtask/src/conform/深度の契約/table/カメラの比較.rs",
     "xtask/src/conform/深度の契約/table/shadow.rs",
@@ -24,7 +24,6 @@ pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 72] = [
     "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/ほかのクレート.rs",
     "xtask/src/conform/親の型を丸ごと受け取る自由関数/ledger/table/xtask.rs",
     "xtask/src/conform/照明問い合わせの宣言/table.rs",
-    "xtask/src/conform/行数の超過を許す台帳/超過を許すファイルの一覧.rs",
     "xtask/src/conform/モジュールの取り込みの境界/table.rs",
     "xtask/src/conform/シェーダーの束縛/table/布のセット.rs",
     "xtask/src/conform/シェーダーの束縛/table/幾何のセット.rs",
@@ -59,17 +58,6 @@ pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 72] = [
     "xtask/src/conform/シェーダーの形/table.rs",
     "xtask/src/conform/シェーダー定数の別名/table.rs",
     "xtask/src/conform/two_tier_fold_boundary.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_app.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_asset_compiler.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_collision.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_engine.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_math.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_render.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/blitz_sim.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/editor_server.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/ほかのクレート.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/xtask.rs",
-    "xtask/src/conform/型の分量の台帳/ledger/table/ネイティブ版エディター.rs",
     "xtask/src/conform/文言の契約/table/大気の読み戻し.rs",
     "xtask/src/conform/文言の契約/table/布のxpbd参照.rs",
     "xtask/src/conform/文言の契約/table/終了時報告.rs",

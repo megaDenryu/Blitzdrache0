@@ -67,8 +67,24 @@ pub(crate) mod 剛体の生の3つ組;
 mod 助詞形の参照;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
-#[path = "conform/型の分量の台帳.rs"]
-pub(crate) mod 型の分量の台帳;
+#[path = "conform/判定の段def.rs"]
+pub(crate) mod 判定の段def;
+#[path = "conform/段の閾値def.rs"]
+pub(crate) mod 段の閾値def;
+#[path = "conform/段付きの数def.rs"]
+pub(crate) mod 段付きの数def;
+#[path = "conform/一ファイルの検査結果def.rs"]
+mod 一ファイルの検査結果def;
+#[path = "conform/注意して見るもの.rs"]
+pub(crate) mod 注意して見るもの;
+#[path = "conform/型の分量の経過観察.rs"]
+pub(crate) mod 型の分量の経過観察;
+#[path = "conform/経過観察の記録.rs"]
+pub(crate) mod 経過観察の記録;
+#[path = "conform/行数の経過観察.rs"]
+pub(crate) mod 行数の経過観察;
+#[path = "conform/記録の状態def.rs"]
+pub(crate) mod 記録の状態def;
 #[path = "conform/宣言の間のコメント行.rs"]
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
@@ -99,8 +115,6 @@ pub(crate) mod 禁止文字列;
 mod 節の参照;
 #[path = "conform/行数.rs"]
 pub(crate) mod 行数;
-#[path = "conform/行数の超過を許す台帳.rs"]
-pub(crate) mod 行数の超過を許す台帳;
 #[path = "conform/複数のファイルを横断する検査.rs"]
 mod 複数のファイルを横断する検査;
 #[path = "conform/見本の立体の整合.rs"]
