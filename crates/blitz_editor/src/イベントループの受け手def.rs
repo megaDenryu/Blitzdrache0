@@ -50,6 +50,7 @@ use crate::エディターの利用者の出来事def::エディターの利用�
 use crate::エディターの起動の仕方def::エディターの起動の仕方;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::帯へ出す失敗def::帯へ出す失敗;
+use crate::帯へ出す知らせdef::帯へ出す知らせCommand;
 use crate::書き換えのために借りた文書の置き場def::書き換えのために借りた文書の置き場;
 use crate::本物の道具を足す工程::本物の道具を足す;
 use web配信def::{Web配信, 利用者ごとの置き場と待ち受けの設定};
@@ -113,7 +114,7 @@ impl イベントループの受け手 {
     fn 出していない失敗を出す(&mut self) {
         let 今 = Instant::now();
         match self.ウィンドウ.as_mut().map(エディターのウィンドウ::開いているエディターmut) {
-            Some(Some(エディター)) => self.出していない失敗.drain(..).for_each(|失敗| エディター.失敗を知らせる(&失敗, 今)),
+            Some(Some(エディター)) => self.出していない失敗.drain(..).for_each(|失敗| エディター.帯へ知らせる(帯へ出す知らせCommand::失敗を知らせる(失敗), 今)),
             Some(None) => {}
             None => self.出していない失敗.drain(..).for_each(|失敗| 失敗.print失敗の行()),
         }

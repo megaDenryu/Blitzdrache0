@@ -16,7 +16,7 @@ impl イベントループの受け手 {
     pub(super) fn 再生を始める求めがあれば手順を順に行う(&mut self, イベントループ: &ActiveEventLoop) {
         let Some(ウィンドウ) = self.ウィンドウ.as_mut() else { return };
         let Some(エディター) = ウィンドウ.開いているエディターmut() else { return };
-        if !エディター.take再生を始める求め() {
+        if !エディター.再生の層を貸す().再生.take再生を始める求め() {
             return;
         }
         let mut 文書の置き場 = 書き換えのために借りた文書の置き場::from置き場とweb配信(&mut self.文書の置き場, &self.web配信);
