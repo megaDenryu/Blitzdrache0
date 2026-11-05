@@ -8,7 +8,7 @@ use std::time::Instant;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み};
-use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
@@ -95,14 +95,17 @@ impl 再生の層 for ゲームを再生する層 {
         &mut self,
         ウインドウ: WindowId,
         出来事: &WindowEvent,
-        ゲームビュー欄の前回の状態: ゲームビュー欄の前回の状態,
         借りるもの: &mut 再生の層が借りるもの<'_>,
         今: Instant,
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
         let Some(中) = self.再生中.as_mut() else {
             return Ok(出来事の振り分けResult::エディターへ渡す);
         };
-        let 答え = 中.try_出来事を振り分ける(ウインドウ, 出来事, ゲームビュー欄の前回の状態, 借りるもの)?;
+        // 出来事が来たウインドウが並べ方に無い(閉じたウインドウから遅れて届いた出来事)なら、ゲームへ渡さずエディターへ渡す。
+        let Some(欄) = 借りるもの.出来事のウインドウから見たゲームビュー欄の前回の状態(ウインドウ) else {
+            return Ok(出来事の振り分けResult::エディターへ渡す);
+        };
+        let 答え = 中.try_出来事を振り分ける(ウインドウ, 出来事, 欄, 借りるもの)?;
         if 答え == 受け取りの振り分けの答えResult::再生を止める求め {
             self.止めて知らせる(借りるもの, 今);
         }

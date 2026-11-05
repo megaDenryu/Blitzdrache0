@@ -43,6 +43,8 @@ mod 宛先の文書の持ち主def;
 mod 描画を1回行う流れ;
 #[path = "エディターdef/描画1回の途中の値def.rs"]
 mod 描画1回の途中の値def;
+#[path = "エディターdef/描画を1回行った結果def.rs"]
+mod 描画を1回行った結果def;
 #[path = "エディターdef/編集のドラッグdef.rs"]
 pub(crate) mod 編集のドラッグdef;
 #[path = "エディターdef/置き場の文書との受け渡し.rs"]
@@ -66,7 +68,6 @@ use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::エディターの画面;
-use blitz_render::検証カウンタ;
 use winit::event_loop::ActiveEventLoop;
 
 use crate::アプリのウインドウの作り方def::アプリのウインドウの作り方;
@@ -76,6 +77,7 @@ use crate::再描画の予定def::{再描画の予定, 前の描画から空け�
 use crate::帯へ出す知らせdef::帯へ出す知らせCommand;
 use crate::{エディターの動作の種類def::エディターの動作Kind, エディターの起動エラーdef::エディターの起動Error, 再生の層def::再生の層, 再生の層を作る, 起動の指定def::起動の指定};
 
+pub(crate) use self::描画を1回行った結果def::描画を1回行ったResult;
 use self::エディター用のアプリのウインドウを作る::try_エディター用のアプリのウインドウを作る;
 use self::起動のときの設定def::{パネルを並べる領域, 起動のときの設定};
 use self::{パネルの層::パネルの集まり, 世界のファイルの編集def::世界のファイルの編集, 宛先の文書の持ち主def::宛先の文書の持ち主};
@@ -123,10 +125,5 @@ impl エディター {
             作りかけ.帯へ知らせる(帯へ出す知らせCommand::お知らせを出す(お知らせ), 今);
         }
         Ok(作りかけ)
-    }
-
-    /// レンダラーを破棄した後に検証層の指摘の件数を読むため、検証カウンタの複製を返す。
-    pub(crate) fn 検証カウンタ(&self) -> 検証カウンタ {
-        self.表示.レンダラー().検証カウンタ()
     }
 }
