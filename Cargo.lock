@@ -545,6 +545,8 @@ dependencies = [
  "blitz_scene_conversion",
  "blitz_spec_editing_web",
  "blitz_story_editing_web",
+ "blitz_timeline_editing_core",
+ "blitz_timeline_editing_view",
  "blitz_world_execution",
  "log",
  "sengen_egui",
