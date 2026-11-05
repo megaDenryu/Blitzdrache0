@@ -1,5 +1,5 @@
 //! blitz_render の Drop 実装の配置が、単一のオーナーのファイル以外では違反になり、型引数を付けた書き方でも禁止を抜けられないことを確かめる。
-//! 参照: `.claude/規約/検査と検証.md` の「機械的強制（変更禁止の設定）」の「blitz_renderのvulkan配下とrenderer配下でのDrop実装禁止」
+//! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」の「blitz_renderのvulkan配下とrenderer配下でのDrop実装禁止」
 
 use std::path::Path;
 

@@ -1,5 +1,5 @@
 //! type-metrics と conform の型の分量の経過観察が、ファイル別の観測から型ごとの計測へ畳む集計の仕様。
-//! 参照: `.claude/規約/検査と検証.md` の「機械的強制（変更禁止の設定）」の type-metrics。型ごとの宣言の件数・impl分散ファイル数・メソッド数を多い順に計測する
+//! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」の type-metrics。型ごとの宣言の件数・impl分散ファイル数・メソッド数を多い順に計測する
 //! 参照: `_doc/設計/xtaskの検査器と道具の細かい仕様.md`「1. 規約の検査(cargo xtask conform)」
 #![allow(clippy::unwrap_used)]
 
