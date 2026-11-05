@@ -28,7 +28,7 @@ impl 記録の状態 {
     }
 
     /// 状態の名前に、記録した数を括弧で添えた文字列。記録なしは記録した数を持たないので、名前だけになる。
-    pub fn to記録した数付きの文字列(self, 記録した数: Option<&str>) -> String {
+    pub fn to記録した数付きの文字列(&self, 記録した数: Option<&str>) -> String {
         match 記録した数 {
             Some(数) => format!("{self}(記録は{数})"),
             None => self.to_string(),

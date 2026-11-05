@@ -23,7 +23,7 @@ pub fn 文書の規約を検査する() -> ExitCode {
 
 fn try_文書の違反を集める(リポジトリ: &リポジトリの中のパス) -> Result<検査の報告, 規約検査Error> {
     let 読み手 = リポジトリの中のソースの読み手::new(リポジトリ);
-    let mut 違反一覧 = 文書の節::try_全文書を検査する(&読み手)?;
-    違反一覧.extend(経過観察の記録::try_read記録のファイル(&読み手)?.違反list);
-    Ok(検査の報告::new(違反一覧, Vec::new()))
+    let mut 違反list = 文書の節::try_全文書を検査する(&読み手)?;
+    違反list.extend(経過観察の記録::try_read記録のファイル(&読み手)?.違反list);
+    Ok(検査の報告::new(違反list, Vec::new()))
 }

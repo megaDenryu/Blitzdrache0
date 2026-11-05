@@ -7,14 +7,14 @@ use std::path::PathBuf;
 use crate::conform::行数::行数の計測;
 use crate::conform::行数の経過観察::{行数の閾値, 行数を経過観察する};
 
-use super::経過観察の記録test準備::記録を読む;
+use super::経過観察の記録test準備::parse記録の行;
 
 fn 計測(パス: &str, 行数: usize) -> 行数の計測 {
     行数の計測::fromパス(PathBuf::from(パス)).with数えた行数(行数)
 }
 
 fn 行list(計測list: &[行数の計測], 行数の記録の行list: &[&str]) -> Vec<String> {
-    行数を経過観察する(計測list, &記録を読む(行数の記録の行list, &[]).行数の記録list).表示の行list()
+    行数を経過観察する(計測list, &parse記録の行(行数の記録の行list, &[]).行数の記録list).表示の行list()
 }
 
 #[test]

@@ -27,7 +27,7 @@ pub(super) fn try_parse見出しの下の表(原文: &str, 見出し: &str, 欄�
     if !見出しがあるか {
         return Err(記録の表のparseError::見出しが無い { 見出し: 見出し.to_string() });
     }
-    記録の行だけを取り出す(表の行list, 見出し, 欄の名前)
+    check欄の名前と区切りの行(表の行list, 見出し, 欄の名前)
 }
 
 /// 欄を数として読む。読めなければ、欄の名前と読めなかった文字列を言う。
@@ -36,7 +36,7 @@ pub(super) fn try_parse欄(列: &'static str, 欄: &str) -> Result<usize, 記録
 }
 
 /// 先頭の2行が欄の名前の行と区切りの行であることを確かめ、その後ろを記録の行として返す。
-fn 記録の行だけを取り出す(表の行list: Vec<表の行>, 見出し: &str, 欄の名前: &[&str]) -> Result<Vec<表の行>, 記録の表のparseError> {
+fn check欄の名前と区切りの行(表の行list: Vec<表の行>, 見出し: &str, 欄の名前: &[&str]) -> Result<Vec<表の行>, 記録の表のparseError> {
     let mut 続き = 表の行list.into_iter();
     let 欄の名前の行 = 続き.next().ok_or_else(|| 記録の表のparseError::欄の名前の行が無い { 見出し: 見出し.to_string() })?;
     if !欄の名前の行.欄list.iter().map(String::as_str).eq(欄の名前.iter().copied()) {

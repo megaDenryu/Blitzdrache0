@@ -23,7 +23,7 @@ pub(super) fn 行数の表の行をそのまま置いた原文(行数の表の�
 }
 
 /// 記録の原文を読む。読めない行があれば、準備の誤りなので止める。
-pub(super) fn 記録を読む(行数の行list: &[&str], 型の分量の行list: &[&str]) -> 読んだ記録 {
+pub(super) fn parse記録の行(行数の行list: &[&str], 型の分量の行list: &[&str]) -> 読んだ記録 {
     let 記録 = 読んだ記録::parse原文(Path::new(記録のファイル), &記録の原文(行数の行list, 型の分量の行list));
     assert!(記録.違反list.is_empty(), "準備の記録に読めない行がある");
     記録
