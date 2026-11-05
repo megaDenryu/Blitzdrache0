@@ -51,7 +51,7 @@ impl 部品が求める後始末List {
 impl FromIterator<部品が求める後始末Command> for 部品が求める後始末List {
     fn from_iter<並び: IntoIterator<Item = 部品が求める後始末Command>>(命令の列: 並び) -> Self {
         Self {
-            命令list: 命令の列.into_iter().collect(),
+            命令list: 命令の列.into_iter().collect()
         }
     }
 }

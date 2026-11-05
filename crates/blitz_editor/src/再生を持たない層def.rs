@@ -74,11 +74,7 @@ impl 再生の層 for 再生を持たない層 {
     }
 
     fn try_ウインドウの出来事を振り分ける(
-        &mut self,
-        _ウインドウ: WindowId,
-        _出来事: &WindowEvent,
-        _借りるもの: &mut 再生の層が借りるもの<'_>,
-        _今: Instant,
+        &mut self, _ウインドウ: WindowId, _出来事: &WindowEvent, _借りるもの: &mut 再生の層が借りるもの<'_>, _今: Instant
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
         Ok(出来事の振り分けResult::エディターへ渡す)
     }

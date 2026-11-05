@@ -8,7 +8,7 @@
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計.md`「判断8」「判断10」、`_doc/設計/演出のタイムラインの実装の設計/エディターへの配線の境目.md`。
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_core::{文書の置き場, 文書の種類, 開いている編集ファイルの識別子};
+use blitz_editor_core::{文書の種類, 文書の置き場, 開いている編集ファイルの識別子};
 use blitz_editor_view::{ファイルの選び方, ファイルの開閉, 文書を映すパネルの変更};
 use blitz_timeline_editing_core::{タイムラインの文書, タイムラインの文書の種類};
 use blitz_timeline_editing_view::{タイムラインのパネル, タイムラインのパネルが求める操作};

@@ -92,11 +92,7 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn try_ウインドウの出来事を振り分ける(
-        &mut self,
-        ウインドウ: WindowId,
-        出来事: &WindowEvent,
-        借りるもの: &mut 再生の層が借りるもの<'_>,
-        今: Instant,
+        &mut self, ウインドウ: WindowId, 出来事: &WindowEvent, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
         let Some(中) = self.再生中.as_mut() else {
             return Ok(出来事の振り分けResult::エディターへ渡す);

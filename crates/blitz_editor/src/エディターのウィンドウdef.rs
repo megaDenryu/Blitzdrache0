@@ -17,8 +17,8 @@ use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::エディターdef::{エディター, 描画を1回行ったResult};
-use super::エディターの描画エラーdef::エディターの描画Error;
 pub(crate) use super::エディターの停止エラーdef::エディターの停止Error;
+use super::エディターの描画エラーdef::エディターの描画Error;
 use super::書き換えのために借りた文書の置き場def::書き換えのために借りた文書の置き場;
 use super::起動の指定def::起動の指定;
 pub(crate) use super::閉じた後の終わり方def::閉じた後の終わり方;
@@ -44,7 +44,10 @@ impl エディターのウィンドウ {
     // 描画1回の結果を受ける。続けるなら、終了の求めを書き留め(取り下げるまで残す)、Web の画面のパネルが求めた操作を返す。決まった回数を描く起動が描き終えたか描画が失敗したら、イベントループを終えて次の状態(閉じたか止まった)へ移る。エディターは次の状態へ置き換えたときに手放す。
     fn on描画を終えた(&mut self, 結果: Result<描画を1回行ったResult, エディターの描画Error>, イベントループ: &ActiveEventLoop) -> Vec<Web配信の操作> {
         let 次の状態 = match 結果 {
-            Ok(描画を1回行ったResult::続ける { 終了を求められたか: この描画で求めたか, web配信の操作list }) => {
+            Ok(描画を1回行ったResult::続ける {
+                終了を求められたか: この描画で求めたか,
+                web配信の操作list,
+            }) => {
                 if let Self::開いている { 終了を求められたか, .. } = self {
                     *終了を求められたか |= この描画で求めたか;
                 }
