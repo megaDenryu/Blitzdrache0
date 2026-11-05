@@ -6,29 +6,29 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::開いている編集ファイルの識別子;
 
-use crate::帯へ出す知らせdef::帯へ出す知らせCommand;
+use crate::帯へ出す知らせdef::帯へ出す知らせ;
 
-/// タイムラインのパネルの変更を当てたResultとは、変更を当てるあいだに出た帯へ出す知らせの列と、パネルが映す文書が別の文書へ替わったならその文書(宛先にする文書)と、パネルの値が変わったか求める操作を1つでも当てたかの組のことである。
+/// タイムラインのパネルの変更を当てた結果とは、変更を当てるあいだに出た帯へ出す知らせの列と、パネルが映す文書が別の文書へ替わったならその文書(宛先にする文書)と、パネルの値が変わったか求める操作を1つでも当てたかの組のことである。
 #[derive(Debug, Clone, PartialEq, Default)]
-pub(in super::super) struct タイムラインのパネルの変更を当てたResult {
-    知らせlist: Vec<帯へ出す知らせCommand>,
+pub(in super::super) struct タイムラインのパネルの変更を当てた結果 {
+    知らせlist: Vec<帯へ出す知らせ>,
     宛先にする文書: Option<開いている編集ファイルの識別子>,
     描画を求めるか: bool,
 }
 
-impl M不変Data for タイムラインのパネルの変更を当てたResult {}
-impl MValueObject for タイムラインのパネルの変更を当てたResult {}
+impl M不変Data for タイムラインのパネルの変更を当てた結果 {}
+impl MValueObject for タイムラインのパネルの変更を当てた結果 {}
 
-impl タイムラインのパネルの変更を当てたResult {
+impl タイムラインのパネルの変更を当てた結果 {
     /// 知らせの列と宛先にする文書と描画を求めるかから作る。
-    pub(in super::super) fn from知らせと宛先と描画を求めるか(知らせlist: Vec<帯へ出す知らせCommand>, 宛先にする文書: Option<開いている編集ファイルの識別子>, 描画を求めるか: bool) -> Self {
+    pub(in super::super) fn from知らせと宛先と描画を求めるか(知らせlist: Vec<帯へ出す知らせ>, 宛先にする文書: Option<開いている編集ファイルの識別子>, 描画を求めるか: bool) -> Self {
         Self {
             知らせlist, 宛先にする文書, 描画を求めるか
         }
     }
 
     /// 変更を当てるあいだに出た、帯へ出す知らせの列(出た順)。
-    pub(in super::super) fn 知らせlist(&self) -> &[帯へ出す知らせCommand] {
+    pub(in super::super) fn 知らせlist(&self) -> &[帯へ出す知らせ] {
         &self.知らせlist
     }
 

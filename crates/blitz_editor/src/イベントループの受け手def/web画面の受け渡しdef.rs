@@ -11,7 +11,7 @@ use super::イベントループの受け手;
 use crate::エディターのウィンドウdef::エディターのウィンドウ;
 use crate::プロジェクト置き場と待ち受けの設定def::プロジェクト置き場と待ち受けの設定;
 use crate::帯へ出す失敗def::帯へ出す失敗;
-use crate::帯へ出す知らせdef::帯へ出す知らせCommand;
+use crate::帯へ出す知らせdef::帯へ出す知らせ;
 
 const 設定を当てられなかったこと: &str = "Web 配信の設定を当てられなかった";
 
@@ -42,7 +42,7 @@ impl イベントループの受け手 {
         if 失敗の並び.is_empty()
             && let Some(エディター) = self.ウィンドウ.as_mut().and_then(エディターのウィンドウ::開いているエディターmut)
         {
-            エディター.帯へ知らせる(帯へ出す知らせCommand::失敗のお知らせを消す, std::time::Instant::now());
+            エディター.帯へ知らせる(帯へ出す知らせ::失敗のお知らせを消す, std::time::Instant::now());
         }
         self.出していない失敗.extend(失敗の並び);
     }
