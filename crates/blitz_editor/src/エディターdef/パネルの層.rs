@@ -29,6 +29,7 @@ mod 押したパネルdef;
 
 pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号};
 pub(super) use エディターが振り分ける画面の操作def::エディターが振り分ける画面の操作;
+pub(super) use タイムラインのパネルの変更を当てた結果def::タイムラインのパネルの変更を当てたResult;
 pub(super) use タイムラインのパネルの持ち主def::タイムラインのパネルの持ち主;
 pub(super) use パネルの層が受けた出来事の結果def::パネルの層が受けた出来事Result;
 pub(super) use パネルの層で行った操作の結果def::パネルの層で行った操作Result;
