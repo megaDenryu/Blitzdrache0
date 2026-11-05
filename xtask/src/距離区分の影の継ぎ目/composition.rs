@@ -9,7 +9,7 @@ mod アセットの準備;
 mod 継ぎ目を見る構図が課す判定の強さ;
 
 use super::error::距離区分の継ぎ目の検収Error;
-use crate::verify::{多段影の継ぎ目の検収のパス, コード健康診断の出力ルート};
+use crate::verify::{コード健康診断の出力ルート, 多段影の継ぎ目の検収のパス};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 継ぎ目を見る構図 {

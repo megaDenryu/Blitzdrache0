@@ -5,8 +5,8 @@
 //! 落ちたあとの進め方は、既定が全部の段を最後まで走らせる形であり、`--fail-fast` を付けたときだけ最初に落ちた段で止める(使い分けは `sequence.rs` の冒頭)。
 //! 参照: `.claude/規約/作業の型と階級.md` の「作業の型を最初に決める」の dead_code の項目と「テストの方針」
 
-use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use super::コード健康診断の段def::コード健康診断の段;
 
 pub(crate) const マージの前を指定する引数: &str = "--before-merge";
 pub(crate) const 最初の失敗で止める指定の引数: &str = "--fail-fast";

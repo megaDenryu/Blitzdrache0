@@ -6,7 +6,7 @@
 
 use blitz_file::絶対ディレクトリパス;
 
-use crate::verify::{テクスチャ圧縮の世界の実行時形式のパス, コード健康診断の出力ルート};
+use crate::verify::{コード健康診断の出力ルート, テクスチャ圧縮の世界の実行時形式のパス};
 
 use crate::acceptance::読み戻し画像;
 
