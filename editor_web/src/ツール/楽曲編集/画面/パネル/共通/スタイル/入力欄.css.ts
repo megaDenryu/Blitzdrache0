@@ -62,7 +62,7 @@ export const 幅を伸ばすセレクト = style({
     width: 'auto',
 })
 
-// 曲の節の繰り返し回数の欄。曲構成パネルとタイムラインの節の枠が同じ欄を使う。
+// 曲の節の繰り返し回数の欄。曲構成パネルとアレンジトラックの節の枠が同じ欄を使う。
 export const 回数選択 = style({
     minWidth: '90px',
     width: 'auto',

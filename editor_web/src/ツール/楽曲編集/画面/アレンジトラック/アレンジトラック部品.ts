@@ -13,11 +13,11 @@ import { カード部品 } from './カード部品.ts'
 import { 節の枠部品 } from './節の枠部品.ts'
 import { 節の枠一覧を組み立てる } from './節の枠一覧を組み立てる.ts'
 import type { 節の操作Kind } from './節の操作の種類.ts'
-import { タイムラインの再生印 } from './タイムラインの再生印.ts'
+import { アレンジトラックの再生印 } from './アレンジトラックの再生印.ts'
 import { 末尾へ追加ボタン } from './末尾へ追加ボタン.ts'
-import { タイムライン枠, 案内文 } from './スタイル.css.ts'
+import { アレンジトラック枠, 案内文 } from './スタイル.css.ts'
 
-export interface Iタイムライン配線 {
+export interface Iアレンジトラック配線 {
     readonly onカード選択: (位置: カード位置) => void
     readonly on枠操作: (先頭カードの位置: カード位置, 種類: 節の操作Kind) => void
     readonly on節の繰り返し回数変更: (節の位置: number, 新しい繰り返し回数: number) => void
@@ -26,22 +26,22 @@ export interface Iタイムライン配線 {
 
 // 曲構成を横方向へ展開したカードの並びを見せる、エディタ領域の固定の行(設計正本の判断15・判断16)。
 // 枠の中だけが横にスクロールし、縦には伸びない。
-export class タイムライン部品 extends LV2HtmlComponentBase implements I配線可能<Iタイムライン配線> {
+export class アレンジトラック部品 extends LV2HtmlComponentBase implements I配線可能<Iアレンジトラック配線> {
     protected _componentRoot: DivC
-    private readonly _配線: 配線ポート<Iタイムライン配線> = new 配線ポート<Iタイムライン配線>('タイムライン部品')
+    private readonly _配線: 配線ポート<Iアレンジトラック配線> = new 配線ポート<Iアレンジトラック配線>('アレンジトラック部品')
     private readonly _追加ボタン: 末尾へ追加ボタン = new 末尾へ追加ボタン()
     private _カード部品一覧: カード部品[] = []
     private _節の枠一覧: readonly 節の枠部品[] = []
     private _カード列: readonly 曲構成のカード[] = []
-    private readonly _再生印: タイムラインの再生印 = new タイムラインの再生印()
+    private readonly _再生印: アレンジトラックの再生印 = new アレンジトラックの再生印()
 
     public constructor() {
         super()
-        this._componentRoot = div({ class: タイムライン枠 })
+        this._componentRoot = div({ class: アレンジトラック枠 })
         this._追加ボタン.onClick(() => { if (this._配線.配線済みか) this._配線.先.on末尾へ追加() })
     }
 
-    public 配線する(配線: Iタイムライン配線): this {
+    public 配線する(配線: Iアレンジトラック配線): this {
         this._配線.配線する(配線)
         this._カード列を配線する()
         this._節の枠一覧を配線する()

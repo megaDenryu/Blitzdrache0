@@ -10,7 +10,7 @@ export interface I曲構成行配線 {
 }
 
 // 曲構成の1つの節(対象パターン・繰り返し回数)の編集行。
-// 追加・削除・並べ替えはタイムラインが受け持つため、この行は節の詳細だけを持つ(設計正本の判断15)。
+// 追加・削除・並べ替えはアレンジトラックが受け持つため、この行は節の詳細だけを持つ(設計正本の判断15)。
 export class 曲構成行部品 extends LV2HtmlComponentBase implements I配線可能<I曲構成行配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<I曲構成行配線> = new 配線ポート<I曲構成行配線>('曲構成行部品')

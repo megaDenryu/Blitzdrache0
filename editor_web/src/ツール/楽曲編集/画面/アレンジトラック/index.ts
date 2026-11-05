@@ -1,4 +1,4 @@
-export { タイムライン部品, type Iタイムライン配線 } from './タイムライン部品.ts'
+export { アレンジトラック部品, type Iアレンジトラック配線 } from './アレンジトラック部品.ts'
 export { カード部品, type Iカード配線 } from './カード部品.ts'
 export { 節の操作ボタン群, type I節の操作ボタン群配線 } from './節の操作ボタン群.ts'
 export { 節の操作を押せるか, type 節の操作の押せるか } from './節の操作の押せるかを計算する.ts'

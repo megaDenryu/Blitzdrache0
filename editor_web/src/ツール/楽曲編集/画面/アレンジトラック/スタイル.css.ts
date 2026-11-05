@@ -1,9 +1,9 @@
 import { style, globalStyle } from '@vanilla-extract/css'
 import { エディターCSS変数 } from '../../../../境界/index.ts'
 
-// タイムラインの行自体。人が編集中ずっと見る対象であるため縦には伸ばさず、
+// アレンジトラックの行自体。人が編集中ずっと見る対象であるため縦には伸ばさず、
 // 枠の中だけを横にスクロールさせる(設計正本の判断15)。
-export const タイムライン枠 = style({
+export const アレンジトラック枠 = style({
     display: 'flex',
     alignItems: 'stretch',
     gap: '8px',
