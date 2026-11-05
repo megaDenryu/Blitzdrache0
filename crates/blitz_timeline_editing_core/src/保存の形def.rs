@@ -4,6 +4,10 @@
 //! 読めない理由は、JSON として読めない・読めない版・検証に落ちたの3つを、型付きの `タイムラインの読み込みError` で分ける。
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断5・判断9。
 
+#[path = "保存の形def/クリップ素データdef.rs"]
+mod クリップ素データdef;
+#[path = "保存の形def/シグナル素データdef.rs"]
+mod シグナル素データdef;
 #[path = "保存の形def/タイムラインの検証errordef.rs"]
 mod タイムラインの検証errordef;
 #[path = "保存の形def/タイムラインの読み込みerrordef.rs"]
@@ -12,16 +16,12 @@ mod タイムラインの読み込みerrordef;
 mod タイムライン素データdef;
 #[path = "保存の形def/トラック素データdef.rs"]
 mod トラック素データdef;
-#[path = "保存の形def/印素データdef.rs"]
-mod 印素データdef;
-#[path = "保存の形def/箱素データdef.rs"]
-mod 箱素データdef;
 
 use blitz_editor_core::{保存できるファイル, 保存の内容};
+use クリップ素データdef::クリップ素データ;
+use シグナル素データdef::シグナル素データ;
 use タイムライン素データdef::タイムライン素データ;
 use トラック素データdef::トラック素データ;
-use 印素データdef::印素データ;
-use 箱素データdef::箱素データ;
 
 use crate::タイムラインの文書;
 
