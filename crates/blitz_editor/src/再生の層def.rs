@@ -42,8 +42,8 @@ pub(crate) use 再生を始める準備def::再生を始める準備;
 pub(crate) use 出来事の振り分けの結果def::出来事の振り分けResult;
 pub(crate) use 描画の生成条件がゲームと合うかの答えdef::描画の生成条件がゲームと合うかの答えResult;
 pub(crate) use 編集中の世界を書き出した結果def::編集中の世界を書き出した結果Result;
-pub(crate) use 遊ぶ世界の出どころdef::遊ぶ世界の出どころ;
 pub(crate) use 貸した再生の層def::貸した再生の層;
+pub(crate) use 遊ぶ世界の出どころdef::遊ぶ世界の出どころ;
 pub(crate) use 遊ぶ世界の生成エラーdef::遊ぶ世界の生成Error;
 
 use std::time::Instant;
