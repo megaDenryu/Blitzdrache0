@@ -1,12 +1,12 @@
-//! 行数の記録とは、行数の段が B 以上のファイルについて、分析して問題が無いと判断した時点の行数を残した表の1行のことである。
-//! 表の列はファイル・区分・記録した行数・理由の順である。理由は人が読む文であり、検査は使わない。
+//! 行数の記録とは、行数の判定がB判定以上のファイルについて、分析して問題が無いと判断した時点の行数を残した表の1行のことである。
+//! 表の列はファイル・区分・記録した行数・理由の順である。理由は人が読む文であり、検査は空でないことだけを確かめる。
+//! 今の行数と比べて記録の状態を判定するのは、行数の経過観察である。
 
 use std::path::Path;
 
-use super::error::記録の行の読み取りError;
-use super::表の行の読み方::欄を数として読む;
+use super::error::記録の行のparseError;
 use super::行数の記録の区分def::行数の記録の区分;
-use crate::conform::記録の状態def::記録の状態;
+use super::表の行の読み方::try_parse欄;
 use crate::conform::走査した原文の一覧::斜線で揃えたパス;
 
 pub struct 行数の記録 {
@@ -16,14 +16,23 @@ pub struct 行数の記録 {
 }
 
 impl 行数の記録 {
-    pub fn try_from欄(欄一覧: &[String]) -> Result<Self, 記録の行の読み取りError> {
-        let [パス, 区分, 行数, _理由] = 欄一覧 else {
-            return Err(記録の行の読み取りError::列の数が合わない { 期待: 4, 実際: 欄一覧.len() });
+    /// 表の欄の名前。設計の列の名前と順に一致する。
+    pub(super) const 欄の名前: [&str; 4] = ["ファイル", "区分", "記録した行数", "理由"];
+
+    pub fn try_from欄list(欄list: &[String]) -> Result<Self, 記録の行のparseError> {
+        let [パス, 区分, 行数, 理由] = 欄list else {
+            return Err(記録の行のparseError::列の数が合わない {
+                期待: Self::欄の名前.len(),
+                実際: 欄list.len(),
+            });
         };
+        if 理由.is_empty() {
+            return Err(記録の行のparseError::理由が空);
+        }
         Ok(Self {
             パス: 斜線で揃えたパス::new(Path::new(パス)),
             区分: 行数の記録の区分::try_from欄(区分)?,
-            記録した行数: 欄を数として読む("記録した行数", 行数)?,
+            記録した行数: try_parse欄("記録した行数", 行数)?,
         })
     }
 
@@ -37,14 +46,5 @@ impl 行数の記録 {
 
     pub const fn 記録した行数(&self) -> usize {
         self.記録した行数
-    }
-
-    /// 今の行数を記録と比べた状態。行数が記録より増えたら記録が切れる。減ったときは何も言わない。
-    pub const fn 状態を決める(&self, 数えた行数: usize) -> 記録の状態 {
-        if 数えた行数 > self.記録した行数 {
-            記録の状態::記録が切れた
-        } else {
-            記録の状態::経過観察中
-        }
     }
 }
