@@ -18,6 +18,8 @@ mod パネルの層が受けた出来事の結果def;
 mod パネルの層で行った操作の結果def;
 #[path = "パネルの層/パネルの集まりdef.rs"]
 mod パネルの集まりdef;
+#[path = "パネルの層/uiだけを描いたかの結果def.rs"]
+mod uiだけを描いたかの結果def;
 #[path = "パネルの層/借りたパネルdef.rs"]
 mod 借りたパネルdef;
 #[path = "パネルの層/入力を受けるパネルdef.rs"]
@@ -34,6 +36,7 @@ pub(super) use タイムラインのパネルの持ち主def::タイムライン
 pub(super) use パネルの層が受けた出来事の結果def::パネルの層が受けた出来事Result;
 pub(super) use パネルの層で行った操作の結果def::パネルの層で行った操作Result;
 pub(super) use パネルの集まりdef::パネルの集まり;
+pub(super) use uiだけを描いたかの結果def::UIだけを描いたかResult;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図という入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
