@@ -8,6 +8,7 @@ use blitz_chunk_editing_core::世界のファイルの読み込みError;
 use blitz_editor_view::ファイルの操作Result;
 
 use super::エディター;
+use super::ファイルに揃える表示def::表示を揃える理由;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 use crate::書き換えのために借りた文書の置き場def::書き換えのために借りた文書の置き場;
@@ -58,7 +59,7 @@ impl エディター {
             }
             自動テストが行わせる操作Command::道を引く => {
                 if let Some(範囲) = self.編集.apply道を引くコマンド(self.パネル.シーンビュー().編集中のチャンク()) {
-                    self.try_ファイルを変えた後に絵と題名を揃える(ファイルの変更Kind::範囲が変わった(vec![範囲]))?;
+                    self.try_表示を揃える(表示を揃える理由::ファイルが変わった(ファイルの変更Kind::範囲が変わった(vec![範囲])))?;
                 }
             }
             自動テストが行わせる操作Command::道具が求めた操作を行う => self.try_道具が求めた操作を行う(今)?,
