@@ -31,6 +31,8 @@ blitz_running_world = { path = "../blitz_running_world", optional = true }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }
 blitz_story_editing_web = { path = "../blitz_story_editing_web" }
+blitz_timeline_editing_core = { path = "../blitz_timeline_editing_core" }
+blitz_timeline_editing_view = { path = "../blitz_timeline_editing_view" }
 blitz_world_execution = { path = "../blitz_world_execution", optional = true }
 sengen_egui = { workspace = true }
 log = { workspace = true }
