@@ -59,8 +59,10 @@ mod 通しの自動テストの操作を行う流れ;
 pub(crate) mod 道具の層;
 #[path = "エディターdef/道具の層への受け渡し.rs"]
 mod 道具の層への受け渡し;
-#[path = "エディターdef/選んでいるものの操作を行う流れ.rs"]
-mod 選んでいるものの操作を行う流れ;
+#[path = "エディターdef/部品が求める後始末def.rs"]
+mod 部品が求める後始末def;
+#[path = "エディターdef/部品が求める後始末listdef.rs"]
+mod 部品が求める後始末listdef;
 
 use std::{sync::Arc, time::Instant};
 
