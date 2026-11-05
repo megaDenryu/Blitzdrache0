@@ -286,14 +286,14 @@ pub(super) const 白リスト: [(&str, &[&str]); 45] = [
             "blitz_render",
             "blitz_running_world", // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "blitz_scene_conversion",
-            "blitz_spec_editing_web",  // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
-            "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_spec_editing_web",      // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_story_editing_web",     // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_timeline_editing_core", // タイムラインの文書の種類を、Web の変換を持たない種類として登録し、置き場の文書として作る・開く
             "blitz_timeline_editing_view", // タイムラインのパネルの値を、エディターのパネルの層で持つ(層6)
-            "blitz_world_execution",   // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
-            "sengen_egui",             // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
-            "serde",                   // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
-            "serde_json",              // 利用者ごとの設定のファイルの形
+            "blitz_world_execution",       // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
+            "sengen_egui",                 // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
+            "serde",                       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",                  // 利用者ごとの設定のファイルの形
             "thiserror",
             "tokio", // 変更の通知の broadcast と、返事の oneshot の送信側を、実行時を持たずに使う(機能 sync だけ)
             "winit",

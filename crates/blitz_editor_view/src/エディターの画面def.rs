@@ -20,14 +20,14 @@ mod web画面の口;
 mod お知らせの受け取り;
 #[path = "エディターの画面def/再生中のインスペクターdef.rs"]
 mod 再生中のインスペクターdef;
+#[path = "エディターの画面def/文書を映すパネルの知らせdef.rs"]
+mod 文書を映すパネルの知らせdef;
 #[path = "エディターの画面def/欄の前回の状態の口.rs"]
 mod 欄の前回の状態の口;
 #[path = "エディターの画面def/画面の描き方.rs"]
 mod 画面の描き方;
 #[path = "エディターの画面def/画面の操作def.rs"]
 mod 画面の操作def;
-#[path = "エディターの画面def/文書を映すパネルの知らせdef.rs"]
-mod 文書を映すパネルの知らせdef;
 #[path = "エディターの画面def/道具と求めた操作def.rs"]
 mod 道具と求めた操作def;
 

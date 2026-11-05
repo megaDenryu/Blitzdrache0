@@ -37,7 +37,17 @@ impl MValueObject for パネルの種類 {}
 
 impl パネルの種類 {
     /// 「表示」の「パネル」に並べる順の全部の種類。
-    pub const 全部: [Self; 9] = [Self::シーンビュー, Self::見下ろし図, Self::インスペクター, Self::編集対象の設定, Self::棚, Self::配置情報の一覧, Self::Webの画面, Self::ゲームビュー, Self::タイムライン];
+    pub const 全部: [Self; 9] = [
+        Self::シーンビュー,
+        Self::見下ろし図,
+        Self::インスペクター,
+        Self::編集対象の設定,
+        Self::棚,
+        Self::配置情報の一覧,
+        Self::Webの画面,
+        Self::ゲームビュー,
+        Self::タイムライン,
+    ];
 
     /// メニューの行とタブに出す名前。
     pub fn 表示名(self) -> &'static str {
