@@ -15,9 +15,7 @@ use blitz_chunk_editing_core::{チャンク編集の変更の範囲, ファイ�
 use blitz_chunk_editing_view::見下ろし図の編集::見下ろし図のパネルの変更;
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルが求める操作, チャンク編集のパネルの変更, 地面の上の点, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_view::{
-    エディターの画面, ファイルの操作, 履歴の操作, 操作の対象, 編集の受け付け, 視点の操作, 道具の名乗りList, 選んでいるものの操作
-};
+use blitz_editor_view::{エディターの画面, ファイルの操作, 履歴の操作, 操作の対象, 編集の受け付け, 視点の操作, 道具の名乗りList, 選んでいるものの操作};
 use blitz_render::レンダラー;
 use sengen_egui::登録したテクスチャの参照;
 
