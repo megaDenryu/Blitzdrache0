@@ -34,6 +34,8 @@ use crate::帯へ出す失敗def::帯へ出す失敗;
 pub(crate) use 問う文書の範囲def::問う文書の範囲;
 pub(crate) use 置き場の文書の名前を付けて保存errordef::置き場の文書の名前を付けて保存Error;
 pub(crate) use 置き場の文書の名前を付けて保存resultdef::置き場の文書の名前を付けて保存Result;
+pub(crate) use 置き場の文書の追加errordef::置き場の文書の追加Error;
+pub(crate) use 置き場の文書の追加resultdef::置き場の文書の追加Result;
 pub(crate) use 置き場の文書への適用errordef::置き場の文書への適用Error;
 pub(crate) use 置き場の文書へ当てた変更def::置き場の文書へ当てた変更;
 
