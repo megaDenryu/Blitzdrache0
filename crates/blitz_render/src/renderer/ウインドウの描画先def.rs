@@ -12,8 +12,8 @@ use super::presentation::{取得済み提示, 描画の始まりに行うこと,
 use super::一フレームの描画::描くウインドウdef::この描画での3dの絵def::残しておいた絵を使えるフレームか;
 use super::一フレームの描画::描くウインドウdef::描く視点;
 use super::借りた視点ごとの描画資源の置き場def::借りた視点ごとの描画資源の置き場;
-use super::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
 use super::提示資源::退役した提示資源;
+use super::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
 use crate::error::レンダラーError;
 use crate::extent::{ウィンドウ寸法, シーンを描く矩形, シーンを描く矩形の確定の結末, 提示の寸法, 非ゼロ寸法};
 use crate::ui描画データ::UI描画データ;
