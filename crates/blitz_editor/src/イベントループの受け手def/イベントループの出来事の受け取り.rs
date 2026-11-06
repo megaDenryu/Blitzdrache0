@@ -14,8 +14,8 @@ use crate::書き換えのために借りた文書の置き場def::書き換え�
 
 impl ApplicationHandler<エディターの利用者の出来事> for イベントループの受け手 {
     fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
-        if let Some(ウィンドウ) = &mut self.ウィンドウ {
-            ウィンドウ.on再開(イベントループ);
+        if let (Some(ウィンドウ), Some(選び方)) = (&mut self.ウィンドウ, &self.選び方) {
+            ウィンドウ.on再開(イベントループ, 選び方);
         }
         self.出していない失敗を出す();
     }
