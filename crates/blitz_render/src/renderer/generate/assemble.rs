@@ -21,7 +21,7 @@ impl コア資源 {
             生成条件,
             計測: crate::renderer::描画の計測def::描画の計測::new(資源.gpu計測, self.実表示計測),
             ui一式: 資源.ui一式,
-            読み戻しバッファ置き場: crate::vulkan::readback::読み戻しバッファ置き場::default(),
+            読み戻すフレームのバッファ: crate::renderer::読み戻すフレームのバッファdef::読み戻すフレームのバッファ::default(),
             検証カウンタ: self.検証カウンタ,
             描くウインドウの作業用の並び: crate::renderer::一フレームの描画::描くウインドウの作業用の並びdef::描くウインドウの作業用の並び::default(),
         }

@@ -28,11 +28,6 @@ impl 描画の計測 {
         }
     }
 
-    /// 3Dの描画を数える計器を、そのフレームの記録の前に空へ戻す。
-    pub(in crate::renderer) fn 記録の計器を数え直す(&self) {
-        self.記録の計器.数え直す();
-    }
-
     /// 提示する描画に付ける提示IDを発番する。実表示計測が記録していないなら`None`。
     pub(in crate::renderer) fn 提示idを発番する(&mut self) -> Option<u64> {
         self.実表示計測.提示idを発番する()

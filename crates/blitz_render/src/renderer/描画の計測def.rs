@@ -20,7 +20,8 @@ mod 生成パス数の集計;
 use super::点光源の影の記録内訳;
 use crate::vulkan;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::パス別gpu計測::{パス別GPU計測, フレームのGPU時間の読み出し};
+use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::パス別gpu計測::{パス別GPU計測, フレームのGPU時間の読み出し, 積み始めに書く計測のクエリ};
 use crate::vulkan::実表示計測::実表示計測;
 use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 use crate::実表示時刻計測::{実表示観測, 実表示計測状況};
@@ -90,8 +91,9 @@ impl 描画の計測 {
         self.暖機.状態()
     }
 
-    pub(in crate::renderer) fn gpu計測(&self) -> Option<&パス別GPU計測> {
-        self.gpu計測.as_ref()
+    /// そのスロットのコマンドバッファへ積み始めるときに書く計測のクエリ。タイムスタンプ非対応のデバイスでは`None`であり、積み始めは何も書かない。
+    pub(in crate::renderer) fn 積み始めに書く計測のクエリ(&self, スロット: フレームスロット添字) -> Option<積み始めに書く計測のクエリ> {
+        self.gpu計測.as_ref().map(|計測| 計測.積み始めに書く計測のクエリ(スロット))
     }
 
     /// パス名ごとの直近60フレームの窓の分布を返す(判断30)。タイムスタンプ非対応

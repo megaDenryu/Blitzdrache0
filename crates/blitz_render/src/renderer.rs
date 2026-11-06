@@ -72,6 +72,8 @@ mod 視点ごとの描画資源の置き場def;
 mod 視点ごとの描画資源の表def;
 #[path = "renderer/読み戻す画像の種類def.rs"]
 mod 読み戻す画像の種類def;
+#[path = "renderer/読み戻すフレームのバッファdef.rs"]
+mod 読み戻すフレームのバッファdef;
 
 pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無, 簡単な描き方の有無};
 pub use ウィンドウのハンドルの元def::ウィンドウのハンドルの元;
