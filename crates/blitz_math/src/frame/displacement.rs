@@ -12,6 +12,7 @@ use std::ops::{Add, Neg, Sub};
 use glam::Vec3;
 
 use super::direction::方向;
+use super::rotation::クォータニオン;
 use super::space::空間;
 use crate::units::メートル;
 
@@ -36,6 +37,11 @@ impl<空間種: 空間> 変位<空間種> {
 
     pub fn 零() -> Self {
         Self::from内部(Vec3::ZERO)
+    }
+
+    /// 回転で出力空間へ写した変位。長さは変わらず向きだけが変わる。
+    pub fn 回転で写す<出力空間: 空間>(&self, 回転: &クォータニオン<空間種, 出力空間>) -> 変位<出力空間> {
+        変位::from内部(回転.内部クォータニオン() * self.内部)
     }
 
     pub fn x(&self) -> メートル {
