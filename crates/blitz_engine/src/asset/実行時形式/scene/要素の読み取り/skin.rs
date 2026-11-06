@@ -52,21 +52,21 @@ fn try_静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, �
 /// 描画対象でなく属性一覧そのものを受け取るのは、描画対象の形状が版で変わる一方この検査の内容は変わらないためである。
 pub(in crate::asset::実行時形式::scene) fn check頂点属性<'a>(
     描画対象ごとの属性一覧: impl Iterator<Item = Option<&'a Vec<スキン頂点属性>>>, スキン: Option<&スキンデータ>
-) -> Result<(), シーン内容の読み書きError> {
+) -> Result<(), スキンの読み書きError> {
     let ジョイント数 = スキン.map(|値| 値.ジョイント一覧.len());
     for 属性一覧 in 描画対象ごとの属性一覧 {
         let Some(属性一覧) = 属性一覧 else {
             continue;
         };
         let Some(ジョイント数) = ジョイント数 else {
-            return Err(スキンの読み書きError::スキンなし頂点属性.into());
+            return Err(スキンの読み書きError::スキンなし頂点属性);
         };
         for 属性 in 属性一覧 {
             for &添字 in &属性.ジョイント添字 {
                 if usize::from(添字) >= ジョイント数 {
                     return Err(スキンの読み書きError::スキンジョイント範囲外 {
                         ジョイント添字: 添字, ジョイント数
-                    }.into());
+                    });
                 }
             }
         }

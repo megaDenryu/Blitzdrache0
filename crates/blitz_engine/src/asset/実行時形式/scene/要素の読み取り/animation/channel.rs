@@ -33,11 +33,11 @@ pub(super) fn try_読む<値>(
     }
 }
 
-fn try_補間を読む(種別: u8) -> Result<補間Kind, シーン内容の読み書きError> {
+fn try_補間を読む(種別: u8) -> Result<補間Kind, アニメーションの読み書きError> {
     match 種別 {
         0 => Ok(補間Kind::ステップ),
         1 => Ok(補間Kind::線形),
-        不正 => Err(アニメーションの読み書きError::未知の補間種別(不正).into()),
+        不正 => Err(アニメーションの読み書きError::未知の補間種別(不正)),
     }
 }
 

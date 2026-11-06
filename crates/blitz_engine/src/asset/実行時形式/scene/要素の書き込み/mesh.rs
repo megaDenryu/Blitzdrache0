@@ -35,18 +35,18 @@ fn try_頂点とインデックスを書く(出力: &mut 書込先, メッシュ
     Ok(())
 }
 
-fn check基本内容(メッシュ: &メッシュデータ) -> Result<(), シーン内容の読み書きError> {
+fn check基本内容(メッシュ: &メッシュデータ) -> Result<(), メッシュの読み書きError> {
     if メッシュ.頂点一覧.is_empty() {
-        return Err(メッシュの読み書きError::頂点なし.into());
+        return Err(メッシュの読み書きError::頂点なし);
     }
     if メッシュ.インデックス一覧.is_empty() {
-        return Err(メッシュの読み書きError::インデックスなし.into());
+        return Err(メッシュの読み書きError::インデックスなし);
     }
     for &インデックス in &メッシュ.インデックス一覧 {
         if usize::try_from(インデックス).map_or(true, |値| 値 >= メッシュ.頂点一覧.len()) {
             return Err(メッシュの読み書きError::インデックス範囲外 {
                 インデックス, 頂点数: メッシュ.頂点一覧.len()
-            }.into());
+            });
         }
     }
     Ok(())
