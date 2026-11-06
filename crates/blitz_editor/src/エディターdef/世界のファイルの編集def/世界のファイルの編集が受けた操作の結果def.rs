@@ -2,9 +2,7 @@
 //! この部品はエディターの命令の型(`部品が求める後始末`)を作らない。結果をエディターが続けて行う後始末の並びへ変える規則は、`部品が求める後始末List::from世界のファイルの編集が受けた操作の結果` が持つ。
 //! 参照: `_doc/設計/エディターの部品の型の実装の設計.md`「持ち主」。
 
-use blitz_chunk_editing_core::世界のファイルの読み込みError;
 use blitz_design::MResult;
-use blitz_editor_view::ファイルの操作Result;
 
 use super::super::道具の層::道具の操作Result;
 use super::帯へ知らせたファイルの操作の結果;
@@ -20,13 +18,3 @@ pub(in super::super) enum 世界のファイルの編集が受けた操作Result
 }
 
 impl MResult for 世界のファイルの編集が受けた操作Result {}
-
-impl 世界のファイルの編集が受けた操作Result {
-    /// ファイルの操作の結果を渡し切る。ファイルの操作でなければ無い。
-    pub(in super::super) fn intoファイルの操作の結果(self) -> Option<ファイルの操作Result<世界のファイルの読み込みError>> {
-        match self {
-            Self::ファイルの操作を行った(知らせた) => Some(知らせた.into結果()),
-            Self::履歴を戻した(_) | Self::選んでいるものの操作を行った(_) | Self::視点の操作を行った { .. } => None,
-        }
-    }
-}
