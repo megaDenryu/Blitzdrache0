@@ -9,6 +9,9 @@ use blitz_design::M不変Data;
 use super::super::acceptance::残差と受理の許容差;
 use super::super::錨の接線変位を零へ戻す一行def::錨の接線変位を零へ戻す一行;
 
+/// 選択肢の大きさが釣り合わないのは、積んだ行が勾配の組を値で持つためである。この列挙は接触点ごとの固定長の配列の
+/// 要素として毎刻み置くので、大きい選択肢を Box にすると刻みごとに確保が要り、`Copy` も失う。
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) enum 一点の接線の行の状態 {
     まだ無い,
