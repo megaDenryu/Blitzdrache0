@@ -13,7 +13,7 @@ pub(crate) struct 掃引が触れうる線分<位置: 求解が扱う位置> {
 }
 
 impl<位置: 求解が扱う位置> 掃引が触れうる線分<位置> {
-    pub(crate) fn new(始点: 位置, 変位: 位置::変位) -> Self {
+    pub(crate) fn from始点と変位(始点: 位置, 変位: 位置::変位) -> Self {
         Self { 始点, 変位 }
     }
 

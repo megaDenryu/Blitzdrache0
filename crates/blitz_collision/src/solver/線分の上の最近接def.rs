@@ -11,7 +11,7 @@ pub(crate) struct 線分の上の最近接<変位> {
 }
 
 impl<変位: Copy> 線分の上の最近接<変位> {
-    pub(crate) fn new(線分の比: f64, 最近接点から軸への変位: 変位) -> Self {
+    pub(crate) fn from線分の比と最近接点から軸への変位(線分の比: f64, 最近接点から軸への変位: 変位) -> Self {
         Self { 線分の比, 最近接点から軸への変位 }
     }
 

@@ -14,7 +14,7 @@ pub(crate) struct 触れ始める候補<場所> {
 }
 
 impl<場所: Copy> 触れ始める候補<場所> {
-    pub(crate) fn new(動けた割合: 掃引で動けた割合, 場所: 場所) -> Self {
+    pub(crate) fn from動けた割合と場所(動けた割合: 掃引で動けた割合, 場所: 場所) -> Self {
         Self { 動けた割合, 場所 }
     }
 

@@ -13,7 +13,7 @@ pub(crate) struct 軸と特徴の最近接<場所> {
 }
 
 impl<場所: Copy> 軸と特徴の最近接<場所> {
-    pub(crate) fn new(隔たりの二乗: f64, 場所: 場所) -> Self {
+    pub(crate) fn from隔たりの二乗と場所(隔たりの二乗: f64, 場所: 場所) -> Self {
         Self { 隔たりの二乗, 場所 }
     }
 
