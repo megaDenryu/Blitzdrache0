@@ -6,6 +6,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_world_execution/src/世界実行def/刻みの秒数.rs",
     正本の前置き: "const 固定刻み1本の秒数: f32 = ",
-    写しパス: "xtask/src/布のxpbd参照/judgment.rs",
+    写しパス: "xtask/src/布のxpbd参照/参照比較の観測def/参照比較の題材def.rs",
     写しの前置き: "const 正本の基本刻みの秒: f64 = ",
 }];
