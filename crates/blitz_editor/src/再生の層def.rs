@@ -9,8 +9,6 @@
 mod ゲームの1フレームの描画報告def;
 #[path = "再生の層def/先頭を選んだ結果def.rs"]
 mod 先頭を選んだ結果def;
-#[path = "再生の層def/操作の表示に使う再生の値def.rs"]
-mod 操作の表示に使う再生の値def;
 #[path = "再生の層def/再生の停止の答えdef.rs"]
 mod 再生の停止の答えdef;
 #[path = "再生の層def/再生の層が借りるものdef.rs"]
@@ -27,6 +25,8 @@ mod 再生を始める準備def;
 mod 出来事の振り分けの結果def;
 #[path = "再生の層def/描画の生成条件がゲームと合うかの答えdef.rs"]
 mod 描画の生成条件がゲームと合うかの答えdef;
+#[path = "再生の層def/操作の表示に使う再生の値def.rs"]
+mod 操作の表示に使う再生の値def;
 #[path = "再生の層def/編集中の世界を書き出した結果def.rs"]
 mod 編集中の世界を書き出した結果def;
 #[path = "再生の層def/遊ぶ世界の出どころdef.rs"]
@@ -36,7 +36,6 @@ mod 遊ぶ世界の生成エラーdef;
 
 pub(crate) use ゲームの1フレームの描画報告def::ゲームの1フレームの描画報告;
 pub(crate) use 先頭を選んだ結果def::先頭を選んだ結果;
-pub(crate) use 操作の表示に使う再生の値def::操作の表示に使う再生の値;
 pub(crate) use 再生の停止の答えdef::再生の停止の答え;
 pub(crate) use 再生の層が借りるものdef::再生の層が借りるもの;
 pub(crate) use 再生の選択肢listを読み直した結果def::再生の選択肢Listを読み直した結果Result;
@@ -45,6 +44,7 @@ pub(crate) use 再生を始める前の手順に貸した再生の層def::再生
 pub(crate) use 再生を始める準備def::再生を始める準備;
 pub(crate) use 出来事の振り分けの結果def::出来事の振り分けResult;
 pub(crate) use 描画の生成条件がゲームと合うかの答えdef::描画の生成条件がゲームと合うかの答えResult;
+pub(crate) use 操作の表示に使う再生の値def::操作の表示に使う再生の値;
 pub(crate) use 編集中の世界を書き出した結果def::編集中の世界を書き出した結果Result;
 pub(crate) use 遊ぶ世界の出どころdef::遊ぶ世界の出どころ;
 pub(crate) use 遊ぶ世界の生成エラーdef::遊ぶ世界の生成Error;
