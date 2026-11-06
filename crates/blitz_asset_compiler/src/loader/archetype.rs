@@ -10,8 +10,8 @@ use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
 use super::document::開いた文書;
 use super::{archetype_material, document, mesh, 材質スロット};
-use crate::error::アセットのコンパイルError;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
+use crate::error::glTFのソースの読み取りError;
 use crate::テクスチャの格納::テクスチャ格納の方式;
 
 /// 原型1件ぶんの読取結果。段一覧が空になることはこの工程が拒むため、受け取った側は非空として扱ってよい。
@@ -21,11 +21,26 @@ pub struct 原型ソース {
     pub 参照ファイル一覧: Vec<PathBuf>,
 }
 
-impl ソースアセットのコンパイル係<'_> {
-    pub fn try_原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, アセットのコンパイルError> {
+impl 原型ソース {
+    /// 共有する材質集合を差し替えた原型ソースを返す。群の共有マテリアルを原型のglTFの宣言から選び直す呼び出し側(地形へ同居させる植生)が使う。
+    pub fn with材質集合(self, 材質集合: 材質集合) -> Self {
+        Self { 材質集合, ..self }
+    }
+
+    /// 最詳細段(先頭の段)の複製を返す。段一覧が空にならないことは読み取りが保証する。
+    pub fn 最詳細段を複製する(&self) -> メッシュデータ {
+        match self.段一覧.first() {
+            Some(メッシュ) => メッシュ.clone(),
+            None => panic!("原型ソースの段一覧が空であるという不変条件に違反した"),
+        }
+    }
+}
+
+impl ソースアセットの読み込み係<'_> {
+    pub fn try_原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, glTFのソースの読み取りError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
         let 文書 = document::try_文書を開く(パス)?;
-        let (段一覧, 材質集合, 材質参照ファイル一覧) = try_文書から取り出す(&文書, self.テクスチャ格納の方式())?;
+        let (段一覧, 材質集合, 材質参照ファイル一覧) = try_文書から取り出す(&文書, self.テクスチャ格納の方式)?;
         let mut 参照ファイル一覧 = 文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質参照ファイル一覧);
         Ok(原型ソース {
@@ -37,10 +52,10 @@ impl ソースアセットのコンパイル係<'_> {
 /// 段一覧と材質集合を1回の走査で取り出す。材質集合が要素1件になるのは、群の全個体が1つのマテリアルを共有することを
 /// `archetype_material`が先に検査するためであり、スロットの語彙は全段のプリミティブから作る。
 /// 原型はスキニングの対象にしないため、スキンは読まない(スキン頂点属性を持つ段は`原型::try_new`が拒む)。
-fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), アセットのコンパイルError> {
+fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), glTFのソースの読み取りError> {
     archetype_material::try_全段が同じ描画条件かを検査する(&文書.document)?;
     if 文書.document.meshes().next().is_none() {
-        return Err(アセットのコンパイルError::メッシュなし);
+        return Err(glTFのソースの読み取りError::メッシュなし);
     }
     let 材質スロット = 材質スロット::try_解決する(文書, 文書.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();

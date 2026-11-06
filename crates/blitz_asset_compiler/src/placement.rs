@@ -16,8 +16,6 @@ pub(crate) mod orientation;
 mod seed;
 #[path = "placement/個数を決める並べ方def.rs"]
 mod 個数を決める並べ方def;
-#[path = "placement/原型1つ分の群def.rs"]
-mod 原型1つ分の群def;
 #[path = "placement/地面の好み.rs"]
 mod 地面の好み;
 #[path = "placement/密度場で散らす.rs"]

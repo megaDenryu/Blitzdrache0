@@ -11,24 +11,21 @@ use blitz_engine::{アセットID, チャンク座標, 描画対象ID, 描画対
 use blitz_math::{ローカル, ワールド, 変換};
 
 use super::{document, mesh, 材質スロット};
-use crate::error::アセットのコンパイルError;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
+use crate::error::glTFのソースの読み取りError;
 
-impl ソースアセットのコンパイル係<'_> {
+impl ソースアセットの読み込み係<'_> {
     pub(crate) fn try_固定物の描画対象を読み込む(
         &self,
         id: &アセットID,
         所有チャンク: チャンク座標,
         描画対象番号: u64,
         ローカルからワールド: 変換<ローカル, ワールド>,
-    ) -> Result<(描画対象データ, Vec<PathBuf>), アセットのコンパイルError> {
+    ) -> Result<(描画対象データ, Vec<PathBuf>), glTFのソースの読み取りError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
         let 開いた文書 = document::try_文書を開く(パス)?;
-        let 対象メッシュ = 開いた文書.document.meshes().next().ok_or(アセットのコンパイルError::メッシュなし)?;
-        if 対象メッシュ.primitives().next().is_none() {
-            return Err(アセットのコンパイルError::プリミティブなし);
-        }
-        let 材質スロット = 材質スロット::try_解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式())?;
+        let 対象メッシュ = document::try_先頭メッシュを取り出す(&開いた文書.document)?;
+        let 材質スロット = 材質スロット::try_解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
         let メッシュ実体 = mesh::try_メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
         let mut 参照ファイル一覧 = 開いた文書.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);

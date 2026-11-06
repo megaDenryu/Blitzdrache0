@@ -36,8 +36,11 @@ mod 材質スロット;
 pub(crate) mod 画像の復号;
 #[path = "loader/静的シーン.rs"]
 mod 静的シーン;
+#[path = "loader/ソースアセットの読み込み係def.rs"]
+mod ソースアセットの読み込み係def;
 
 pub use archetype::原型ソース;
+pub(crate) use ソースアセットの読み込み係def::ソースアセットの読み込み係;
 pub use joint::{
     接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログの読み込みError, 部品カタログの読み込み係
 };

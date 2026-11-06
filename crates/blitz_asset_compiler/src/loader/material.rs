@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_engine::テクスチャの格納::格納済みテクスチャ;
 use blitz_engine::金属粗さPBRデータ;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::glTFのソースの読み取りError;
 use crate::テクスチャの格納::{try_テクスチャ格納の方式と役割に従って原寸を格納済みテクスチャへ焼く, テクスチャ格納の方式, 材質テクスチャ役割};
 
 use super::document::開いた文書;
@@ -17,7 +17,7 @@ use super::テクスチャの復号;
 
 pub(super) fn try_マテリアルを取り出す(
     文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 格納の方式: テクスチャ格納の方式
-) -> Result<(金属粗さPBRデータ, Vec<PathBuf>), アセットのコンパイルError> {
+) -> Result<(金属粗さPBRデータ, Vec<PathBuf>), glTFのソースの読み取りError> {
     let マテリアル = プリミティブ.material();
     let pbr = マテリアル.pbr_metallic_roughness();
     let mut 参照ファイル一覧 = Vec::new();
@@ -45,7 +45,7 @@ fn try_情報から取り出す(
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
     役割: 材質テクスチャ役割,
-) -> Result<Option<格納済みテクスチャ>, アセットのコンパイルError> {
+) -> Result<Option<格納済みテクスチャ>, glTFのソースの読み取りError> {
     let Some(情報) = 情報 else {
         return Ok(None);
     };
@@ -57,7 +57,7 @@ fn try_法線情報から取り出す(
     情報: Option<gltf::material::NormalTexture<'_>>,
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
-) -> Result<Option<格納済みテクスチャ>, アセットのコンパイルError> {
+) -> Result<Option<格納済みテクスチャ>, glTFのソースの読み取りError> {
     let Some(情報) = 情報 else {
         return Ok(None);
     };
@@ -70,7 +70,7 @@ fn try_焼いて参照を足す(
     参照ファイル一覧: &mut Vec<PathBuf>,
     格納の方式: テクスチャ格納の方式,
     役割: 材質テクスチャ役割,
-) -> Result<格納済みテクスチャ, アセットのコンパイルError> {
+) -> Result<格納済みテクスチャ, glTFのソースの読み取りError> {
     let (原寸, パス) = テクスチャの復号::try_デコードする(文書, テクスチャ)?;
     if let Some(パス) = パス {
         参照ファイル一覧.push(パス);

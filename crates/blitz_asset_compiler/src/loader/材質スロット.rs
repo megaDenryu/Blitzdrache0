@@ -9,7 +9,7 @@ use blitz_engine::{マテリアルデータ, 材質スロットID, 材質スロ�
 
 use super::document::開いた文書;
 use super::material;
-use crate::error::アセットのコンパイルError;
+use crate::error::glTFのソースの読み取りError;
 use crate::テクスチャの格納::テクスチャ格納の方式;
 
 /// スロット番号順に並んだglTFのmaterial index。宣言なし(既定マテリアル)は`None`として区別する。
@@ -49,14 +49,14 @@ impl 材質スロット語彙 {
 /// スロットごとに材質を1回だけ読む。同じマテリアルを参照するプリミティブが何件あってもテクスチャの復号は1回である。
 pub(super) fn try_解決する<'文書>(
     文書: &開いた文書, メッシュ列: impl Iterator<Item = gltf::Mesh<'文書>>, 格納の方式: テクスチャ格納の方式
-) -> Result<材質スロットの解決結果, アセットのコンパイルError> {
+) -> Result<材質スロットの解決結果, glTFのソースの読み取りError> {
     let メッシュ一覧: Vec<gltf::Mesh<'文書>> = メッシュ列.collect();
     let 語彙 = 材質スロット語彙::fromメッシュ列(&メッシュ一覧);
     let mut 割当一覧: Vec<材質スロット割当> = Vec::new();
     let mut 参照ファイル一覧 = Vec::new();
     for メッシュ in &メッシュ一覧 {
         for プリミティブ in メッシュ.primitives() {
-            let スロット = 語彙.スロットを参照する(&プリミティブ).ok_or(アセットのコンパイルError::材質スロット未登録)?;
+            let スロット = 語彙.スロットを参照する(&プリミティブ).ok_or(glTFのソースの読み取りError::材質スロット未登録)?;
             if 割当一覧.iter().any(|割当| 割当.スロット == スロット) {
                 continue;
             }

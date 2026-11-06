@@ -14,8 +14,7 @@ use blitz_engine::アセットID;
 use blitz_file::絶対ファイルパス;
 
 use crate::error::アセットのコンパイルError;
-use crate::loader::{部品のglTFのファイル, 部品カタログの読み込み係};
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::loader::{ソースアセットの読み込み係, 部品のglTFのファイル, 部品カタログの読み込み係};
 use crate::部品で組んだ並び::部品で組んだ並びのコンパイルError;
 
 /// 部品1件の3つ組。
@@ -31,10 +30,10 @@ pub(crate) struct 部品と原型の対応List {
 
 impl 部品と原型の対応List {
     /// 宣言された安定IDの並びから、部品IDとソース置き場を解決する。
-    pub(crate) fn try_宣言から読み取る(コンパイル係: &ソースアセットのコンパイル係<'_>, 安定id一覧: &[アセットID]) -> Result<Self, アセットのコンパイルError> {
+    pub(crate) fn try_宣言から読み取る(読み込み係: &ソースアセットの読み込み係<'_>, 安定id一覧: &[アセットID]) -> Result<Self, アセットのコンパイルError> {
         let mut 対応一覧 = Vec::with_capacity(安定id一覧.len());
         for 安定id in 安定id一覧 {
-            let ソースのファイル = コンパイル係.try_安定idが指すソースのファイルを参照する(安定id)?.clone();
+            let ソースのファイル = 読み込み係.try_安定idが指すソースのファイルを参照する(安定id)?.clone();
             let 識別子 = 部品のglTFのファイル::new(&ソースのファイル).try_to部品id().map_err(|誤り| 読めなかった(&ソースのファイル, 誤り))?;
             対応一覧.push(部品と原型の対応 {
                 部品の識別子: 識別子,

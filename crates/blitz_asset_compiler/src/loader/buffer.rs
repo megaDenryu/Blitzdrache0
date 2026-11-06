@@ -6,21 +6,21 @@ use std::path::PathBuf;
 
 use blitz_file::絶対ディレクトリパス;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::glTFのソースの読み取りError;
 
 use super::file::try_外部ファイルを読む;
 
 pub(super) fn try_バッファ一覧を解決する(
     文書: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>
-) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), アセットのコンパイルError> {
+) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), glTFのソースの読み取りError> {
     let mut 結果 = Vec::with_capacity(文書.buffers().len());
     let mut 参照パス一覧 = Vec::new();
     for バッファ in 文書.buffers() {
         let データ = match バッファ.source() {
-            gltf::buffer::Source::Bin => 埋め込みバイナリ.clone().ok_or(アセットのコンパイルError::未対応バッファ形式)?,
+            gltf::buffer::Source::Bin => 埋め込みバイナリ.clone().ok_or(glTFのソースの読み取りError::未対応バッファ形式)?,
             gltf::buffer::Source::Uri(uri) => {
                 if uri.starts_with("data:") {
-                    return Err(アセットのコンパイルError::未対応バッファ形式);
+                    return Err(glTFのソースの読み取りError::未対応バッファ形式);
                 }
                 let (バイト列, パス) = try_外部ファイルを読む(基準ディレクトリ, uri)?;
                 参照パス一覧.push(パス);
