@@ -1,14 +1,14 @@
 //! glTF読込と画像デコードの型付きエラー。
 mod scatter;
-#[path = "error/glTFのソースの読み取りerrordef.rs"]
-mod glTFのソースの読み取りerrordef;
+#[path = "error/ソースのgltfの読み取りerrordef.rs"]
+mod ソースのgltfの読み取りerrordef;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
 #[path = "error/テクスチャの格納errordef.rs"]
 mod テクスチャの格納errordef;
 #[path = "error/植生の配置errordef.rs"]
 mod 植生の配置errordef;
-pub use glTFのソースの読み取りerrordef::glTFのソースの読み取りError;
+pub use ソースのgltfの読み取りerrordef::ソースのglTFの読み取りError;
 pub use scatter::散布のコンパイルError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use テクスチャの格納errordef::テクスチャの格納のコンパイルError;
@@ -29,12 +29,14 @@ pub enum アセットのコンパイルError {
     地表材質の重み格子ファイルの読み込み失敗(#[from] crate::地表材質::weights::地表材質の重み格子ファイルの読み込みError),
     #[error("地形の焼きに失敗した: {0}")]
     地形の焼きの失敗(#[from] blitz_terrain_bake::地形の焼きError),
+    #[error("glTFの単位の量を作れなかった: {0}")]
+    単位の量不正(#[from] blitz_math::単位の量の生成Error), // 植生の群の境界の中心を作る位置の生成も通る
     #[error("インスタンス群の組み立てに失敗した: {0}")]
     インスタンス群失敗(#[from] blitz_engine::インスタンス群の生成Error),
     #[error("寸法を合わせる一様倍率が正の有限値でない: {0}")]
     寸法の一様倍率が正の有限値でない(f32),
     #[error(transparent)]
-    glTFの読み込み不正(#[from] glTFのソースの読み取りError),
+    読み込んだglTFが不正(#[from] ソースのglTFの読み取りError),
     #[error(transparent)]
     植生の配置不正(#[from] 植生の配置のコンパイルError),
     #[error("エディターチャンクソース{パス}が不正である: {原因}")]

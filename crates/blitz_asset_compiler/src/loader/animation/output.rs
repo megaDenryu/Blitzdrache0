@@ -1,33 +1,33 @@
 //! プロパティ種別ごとのサンプラー出力読み取り。回転はf32へ揃え、正規化は値を型へ通す`property.rs`の`クォータニオン::try_new`が行う。
 
-use crate::error::glTFのソースの読み取りError;
+use crate::error::ソースのglTFの読み取りError;
 
-pub(super) fn try_平行移動出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, glTFのソースの読み取りError>
+pub(super) fn try_平行移動出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, ソースのglTFの読み取りError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
     match 読み取り器.read_outputs() {
         Some(gltf::animation::util::ReadOutputs::Translations(反復子)) => Ok(反復子.collect()),
-        _ => Err(glTFのソースの読み取りError::解析失敗("平行移動チャンネルの出力型が不正".to_string())),
+        _ => Err(ソースのglTFの読み取りError::解析失敗("平行移動チャンネルの出力型が不正".to_string())),
     }
 }
 
-pub(super) fn try_スケール出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, glTFのソースの読み取りError>
+pub(super) fn try_スケール出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 3]>, ソースのglTFの読み取りError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
     match 読み取り器.read_outputs() {
         Some(gltf::animation::util::ReadOutputs::Scales(反復子)) => Ok(反復子.collect()),
-        _ => Err(glTFのソースの読み取りError::解析失敗("スケールチャンネルの出力型が不正".to_string())),
+        _ => Err(ソースのglTFの読み取りError::解析失敗("スケールチャンネルの出力型が不正".to_string())),
     }
 }
 
-pub(super) fn try_回転出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 4]>, glTFのソースの読み取りError>
+pub(super) fn try_回転出力を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<[f32; 4]>, ソースのglTFの読み取りError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
     match 読み取り器.read_outputs() {
         Some(gltf::animation::util::ReadOutputs::Rotations(反復子)) => Ok(反復子.into_f32().collect()),
-        _ => Err(glTFのソースの読み取りError::解析失敗("回転チャンネルの出力型が不正".to_string())),
+        _ => Err(ソースのglTFの読み取りError::解析失敗("回転チャンネルの出力型が不正".to_string())),
     }
 }

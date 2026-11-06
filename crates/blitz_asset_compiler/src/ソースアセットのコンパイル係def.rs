@@ -12,7 +12,7 @@ use blitz_engine::{アセットID, チャンク座標};
 use blitz_file::絶対ファイルパス;
 use blitz_terrain_bake::高さ格子;
 
-use crate::error::glTFのソースの読み取りError;
+use crate::error::ソースのglTFの読み取りError;
 use crate::loader::ソースアセットの読み込み係;
 use crate::placement::配置の種;
 use crate::コンパイル時カタログdef::コンパイル時カタログ;
@@ -44,7 +44,7 @@ impl<'カタログ> ソースアセットのコンパイル係<'カタログ> {
 
     /// 安定IDが指すソースのファイルを返す。読み込み係へ委ねる。
     /// 呼び出し側へも開けるのは、増分の鍵が「今回の宣言が指すソース」を材料に要り、その1点だけがカタログへの問いだからである。
-    pub fn try_安定idが指すソースのファイルを参照する(&self, id: &アセットID) -> Result<&'カタログ 絶対ファイルパス, glTFのソースの読み取りError> {
+    pub fn try_安定idが指すソースのファイルを参照する(&self, id: &アセットID) -> Result<&'カタログ 絶対ファイルパス, ソースのglTFの読み取りError> {
         self.読み込み係.try_安定idが指すソースのファイルを参照する(id)
     }
 }

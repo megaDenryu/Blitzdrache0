@@ -11,7 +11,7 @@ use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 use super::document::開いた文書;
 use super::{archetype_material, document, mesh, 材質スロット};
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
-use crate::error::glTFのソースの読み取りError;
+use crate::error::ソースのglTFの読み取りError;
 use crate::テクスチャの格納::テクスチャ格納の方式;
 
 /// 原型1件ぶんの読取結果。段一覧が空になることはこの工程が拒むため、受け取った側は非空として扱ってよい。
@@ -37,7 +37,7 @@ impl 原型ソース {
 }
 
 impl ソースアセットの読み込み係<'_> {
-    pub fn try_原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, glTFのソースの読み取りError> {
+    pub fn try_原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, ソースのglTFの読み取りError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
         let 文書 = document::try_文書を開く(パス)?;
         let (段一覧, 材質集合, 材質参照ファイル一覧) = try_文書から取り出す(&文書, self.テクスチャ格納の方式)?;
@@ -52,10 +52,10 @@ impl ソースアセットの読み込み係<'_> {
 /// 段一覧と材質集合を1回の走査で取り出す。材質集合が要素1件になるのは、群の全個体が1つのマテリアルを共有することを
 /// `archetype_material`が先に検査するためであり、スロットの語彙は全段のプリミティブから作る。
 /// 原型はスキニングの対象にしないため、スキンは読まない(スキン頂点属性を持つ段は`原型::try_new`が拒む)。
-fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), glTFのソースの読み取りError> {
+fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), ソースのglTFの読み取りError> {
     archetype_material::try_全段が同じ描画条件かを検査する(&文書.document)?;
     if 文書.document.meshes().next().is_none() {
-        return Err(glTFのソースの読み取りError::メッシュなし);
+        return Err(ソースのglTFの読み取りError::メッシュなし);
     }
     let 材質スロット = 材質スロット::try_解決する(文書, 文書.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();

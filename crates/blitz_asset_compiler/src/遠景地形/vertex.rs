@@ -3,7 +3,7 @@
 use blitz_engine::{メッシュ頂点属性, メッシュ頂点属性の生成Error, 掌の向きKind, 頂点の接線};
 use blitz_math::{メートル, ワールド, 位置, 方向};
 
-use crate::error::{アセットのコンパイルError, glTFのソースの読み取りError};
+use crate::error::{アセットのコンパイルError, ソースのglTFの読み取りError};
 
 use super::error::遠景のコンパイルError;
 use super::grid::遠景格子;
@@ -62,7 +62,7 @@ impl 頂点の素材 {
     }
 
     pub(super) fn try_頂点属性へ書き出す(&self) -> Result<メッシュ頂点属性, 遠景のコンパイルError> {
-        self.try_頂点属性を作る().map_err(glTFのソースの読み取りError::from).map_err(アセットのコンパイルError::from).map_err(遠景のコンパイルError::from)
+        self.try_頂点属性を作る().map_err(ソースのglTFの読み取りError::from).map_err(アセットのコンパイルError::from).map_err(遠景のコンパイルError::from)
     }
 
     /// 注意: 遠景の高さと座標が単位型を離れる唯一の場所である。傾きは長さを長さで割った無次元量であり単位型では表せないため、

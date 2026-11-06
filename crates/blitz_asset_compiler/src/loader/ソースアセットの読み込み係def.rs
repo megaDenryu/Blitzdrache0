@@ -10,7 +10,7 @@
 use blitz_engine::アセットID;
 use blitz_file::絶対ファイルパス;
 
-use crate::error::glTFのソースの読み取りError;
+use crate::error::ソースのglTFの読み取りError;
 use crate::コンパイル時カタログdef::コンパイル時カタログ;
 use crate::テクスチャの格納::テクスチャ格納の方式;
 
@@ -27,7 +27,7 @@ impl<'カタログ> ソースアセットの読み込み係<'カタログ> {
     /// 安定IDが指すソースのファイルを返す。カタログに載っていない安定IDは型付きエラーにして、
     /// 「ソースが無い」という遠い場所の失敗になる前にここで止める。
     /// 呼び出し側へも開けるのは、増分の鍵が「今回の宣言が指すソース」を材料に要り、その1点だけがカタログへの問いだからである。
-    pub(crate) fn try_安定idが指すソースのファイルを参照する(&self, id: &アセットID) -> Result<&'カタログ 絶対ファイルパス, glTFのソースの読み取りError> {
-        self.カタログ.ソースのファイルを参照する(id).ok_or_else(|| glTFのソースの読み取りError::カタログ未登録(id.clone()))
+    pub(crate) fn try_安定idが指すソースのファイルを参照する(&self, id: &アセットID) -> Result<&'カタログ 絶対ファイルパス, ソースのglTFの読み取りError> {
+        self.カタログ.ソースのファイルを参照する(id).ok_or_else(|| ソースのglTFの読み取りError::カタログ未登録(id.clone()))
     }
 }

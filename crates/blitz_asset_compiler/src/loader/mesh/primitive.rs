@@ -2,7 +2,7 @@
 //! 欠如することがあるため未確定のまま返す。計算充填はメッシュ全体連結後に
 //! `attribute_resolve`が行う(判断46)。
 
-use crate::error::glTFのソースの読み取りError;
+use crate::error::ソースのglTFの読み取りError;
 
 use super::super::document::開いた文書;
 
@@ -23,10 +23,10 @@ pub(super) struct 未確定メッシュデータ {
 /// UV未指定のプリミティブは(0,0)充填を行う（テクスチャ無しメッシュの正常系）。
 /// インデックス未指定のプリミティブは頂点順の連番を充填する
 /// （非インデックス描画というglTF仕様上の正当な意味を素直に翻訳したもの）。
-pub(super) fn try_プリミティブから取り出す(文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>) -> Result<未確定メッシュデータ, glTFのソースの読み取りError> {
+pub(super) fn try_プリミティブから取り出す(文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>) -> Result<未確定メッシュデータ, ソースのglTFの読み取りError> {
     let 読み取り器 = プリミティブ.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
 
-    let 位置一覧: Vec<[f32; 3]> = 読み取り器.read_positions().ok_or(glTFのソースの読み取りError::頂点位置なし)?.collect();
+    let 位置一覧: Vec<[f32; 3]> = 読み取り器.read_positions().ok_or(ソースのglTFの読み取りError::頂点位置なし)?.collect();
     let 頂点数 = 位置一覧.len();
 
     let 法線一覧: Option<Vec<[f32; 3]>> = 読み取り器.read_normals().map(Iterator::collect);
@@ -40,7 +40,7 @@ pub(super) fn try_プリミティブから取り出す(文書: &開いた文書,
     let インデックス一覧: Vec<u32> = match 読み取り器.read_indices() {
         Some(読み取り) => 読み取り.into_u32().collect(),
         None => {
-            let 頂点数u32 = u32::try_from(頂点数).map_err(|誤り| glTFのソースの読み取りError::解析失敗(format!("頂点数がu32の範囲を超えている: {誤り}")))?;
+            let 頂点数u32 = u32::try_from(頂点数).map_err(|誤り| ソースのglTFの読み取りError::解析失敗(format!("頂点数がu32の範囲を超えている: {誤り}")))?;
             (0..頂点数u32).collect()
         }
     };
