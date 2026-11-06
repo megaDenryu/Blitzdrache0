@@ -52,6 +52,10 @@ mod 受理の倍率の届く先def;
 mod 平行移動tests;
 #[path = "normal_tangential_system/抜き出した行の並びdef.rs"]
 mod 抜き出した行の並びdef;
+#[path = "normal_tangential_system/抜き出す一行の勾配と右辺と刻み依存量def.rs"]
+mod 抜き出す一行の勾配と右辺と刻み依存量def;
+#[path = "normal_tangential_system/接触点ごとの接線の行def.rs"]
+mod 接触点ごとの接線の行def;
 #[path = "normal_tangential_system/法線と接線の連立方程式の有効集合def.rs"]
 mod 法線と接線の連立方程式の有効集合def;
 #[path = "normal_tangential_system/相補条件を満たす有効集合を探した結末def.rs"]
