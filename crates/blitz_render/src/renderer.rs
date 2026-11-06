@@ -16,8 +16,6 @@ mod presentation;
 mod queries;
 #[path = "renderer/reconstruct.rs"]
 mod reconstruct;
-#[path = "renderer/ui_dispatch.rs"]
-mod ui_dispatch;
 #[path = "renderer/uiテクスチャ.rs"]
 mod uiテクスチャ;
 #[path = "renderer/ウィンドウのハンドルの元def.rs"]
