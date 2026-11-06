@@ -15,7 +15,7 @@ use super::通しの自動テストの食い違い;
 pub(super) enum 完了待ちの区間 {
     筆と履歴,
     材質を塗る,
-    道を引く,
+    道路を追加する,
     建物を置く,
     散布を変える,
 }
@@ -24,13 +24,13 @@ impl M不変Data for 完了待ちの区間 {}
 impl MValueObject for 完了待ちの区間 {}
 
 impl 完了待ちの区間 {
-    const 全部: [Self; 5] = [Self::筆と履歴, Self::材質を塗る, Self::道を引く, Self::建物を置く, Self::散布を変える];
+    const 全部: [Self; 5] = [Self::筆と履歴, Self::材質を塗る, Self::道路を追加する, Self::建物を置く, Self::散布を変える];
 
     fn 表記(self) -> &'static str {
         match self {
             Self::筆と履歴 => "筆で盛る・取り消す・やり直す",
             Self::材質を塗る => "材質を塗る",
-            Self::道を引く => "道を引く",
+            Self::道路を追加する => "道路を追加する",
             Self::建物を置く => "建物を置く",
             Self::散布を変える => "散布を変える",
         }

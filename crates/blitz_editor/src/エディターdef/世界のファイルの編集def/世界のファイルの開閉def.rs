@@ -17,7 +17,7 @@ use blitz_editor_view::{
 
 use super::super::取り消しとやり直しを行う流れ::履歴を戻した結果;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
-use crate::画面の自動テストdef::道を引くコマンド;
+use crate::画面の自動テストdef::道路を追加するコマンド;
 pub(in super::super) use 帯へ知らせたファイルの操作の結果def::帯へ知らせたファイルの操作の結果;
 
 /// 開くファイルの操作の履歴が取り消しのために持てる項目の件数の上限。ブラウザ版のチャンク編集の上限と同じ値である。
@@ -92,8 +92,8 @@ impl 世界のファイルの開閉 {
     pub(in super::super) fn apply道路を追加するコマンド(&mut self, 編集中: Option<編集中のチャンク>) -> Option<チャンク編集の変更の範囲> {
         let (開いた, 編集中) = self.開閉.開いているファイルを借りる().zip(編集中)?;
         開いた
-            .try_applyコマンド(道を引くコマンド(&編集中))
-            .inspect_err(|理由| eprintln!("[blitz_editor] 通しの自動テストの道を引くコマンドを適用できなかった: {理由}"))
+            .try_applyコマンド(道路を追加するコマンド(&編集中))
+            .inspect_err(|理由| eprintln!("[blitz_editor] 通しの自動テストの道路を追加するコマンドを適用できなかった: {理由}"))
             .ok()
     }
 
