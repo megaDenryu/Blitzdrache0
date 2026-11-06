@@ -5,7 +5,7 @@
 //! 名前付きで並べていない本体は、`MCommand` を名乗る型そのものを並べた形と確かめられないため違反にする。
 
 use super::super::violation::違反;
-use super::定義を採れない違反::find定義を採れない違反;
+use super::型の定義を特定できない違反::find型の定義を特定できない違反;
 use super::構文パターン::Rust型Kind;
 use super::構造体のフィールドの読み取り::{フィールドの判定, 構造体のフィールドの読み手, 構造体の本体の読み取り};
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
@@ -18,7 +18,7 @@ pub(super) fn find形の崩れた命令の組の違反(ソース群: &走査し�
     let mut 違反list = Vec::new();
     let mut 構造体の組list = Vec::new();
     for 組 in ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommandTuple) {
-        if let Some(違反) = find定義を採れない違反(ソース群, &組) {
+        if let Some(違反) = find型の定義を特定できない違反(ソース群, &組) {
             違反list.push(違反);
             continue;
         }

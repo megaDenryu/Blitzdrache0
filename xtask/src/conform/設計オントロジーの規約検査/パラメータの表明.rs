@@ -5,7 +5,7 @@
 
 use super::super::violation::違反;
 use super::型の定義の探索::定義ブロックの結果;
-use super::定義を採れない違反::find定義を採れない違反;
+use super::型の定義を特定できない違反::find型の定義を特定できない違反;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
 use super::走査したソース群def::走査したソース群;
@@ -17,7 +17,7 @@ const 任意の値を持つ違反: &str =
 pub(super) fn find任意の値を持つ引数オブジェクトの違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
     for 型 in ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MParameter) {
-        if let Some(違反) = find定義を採れない違反(ソース群, &型) {
+        if let Some(違反) = find型の定義を特定できない違反(ソース群, &型) {
             違反list.push(違反);
             continue;
         }
