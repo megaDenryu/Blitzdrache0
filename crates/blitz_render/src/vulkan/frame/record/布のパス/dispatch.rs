@@ -4,8 +4,9 @@
 use arrayvec::ArrayVec;
 use ash::vk;
 
-use crate::vulkan::frame::布描画入力;
+use crate::vulkan::frame::布のシミュレーションの入力;
 use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, パス宣言, パス種別};
+use crate::布シェーダーdef::布の工程;
 use crate::布素材def::布の彩色の区間;
 
 const 班のスレッド数: u32 = 64;
@@ -35,15 +36,15 @@ pub(super) struct 発行の指定 {
     pub(super) 名前: &'static str,
     pub(super) 読み: ArrayVec<(バッファハンドル, バッファ用途), 2>,
     pub(super) 書き: ArrayVec<(バッファハンドル, バッファ用途), 2>,
-    pub(super) pipeline: vk::Pipeline,
+    pub(super) 工程: 布の工程, // 束縛するパイプラインは、この工程のものを入力から選ぶ
     pub(super) スレッド数: u32,
     pub(super) 色の区間: Option<拘束の区間の指定>, // 拘束の工程だけがプッシュ定数で運ぶ
 }
 
-pub(super) fn 積む<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布描画入力, 指定: 発行の指定) {
+pub(super) fn 積む<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布のシミュレーションの入力, 指定: 発行の指定) {
     let セット一覧 = [入力.ディスクリプタセット];
-    let layout = 入力.レイアウト;
-    let pipeline = 指定.pipeline;
+    let layout = 入力.パイプライン.レイアウト();
+    let pipeline = 入力.パイプライン.パイプライン(指定.工程);
     let スレッド数 = 指定.スレッド数;
     let 色の区間 = 指定.色の区間;
     グラフ.パスを積む(パス宣言::new(指定.名前, Vec::new(), Vec::new(), 指定.読み, 指定.書き, パス種別::コンピュート, move |積み先と取り出し口| {
