@@ -8,7 +8,7 @@ use crate::布素材def::布の読み戻し;
 impl レンダラー {
     /// GPUの全作業の完了を待ってから、布の粒子の位置とラグランジュ乗数をホストへ写す。布を持たないレンダラーでは`None`である。
     pub fn try_布の粒子と乗数を読み戻す(&self) -> Result<Option<布の読み戻し>, レンダラーError> {
-        let Some(布) = self.共有の描画資源.描画束置き場.スキンと布().布() else {
+        let Some(布) = self.共有の描画資源.描画束置き場().スキンと布().布() else {
             return Ok(None);
         };
         self.装置.try_gpuの全作業完了を待つ()?;
