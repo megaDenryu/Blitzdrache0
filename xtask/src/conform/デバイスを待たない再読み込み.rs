@@ -22,7 +22,6 @@ pub(crate) struct 検査の対象 {
 }
 
 pub(crate) enum 検査の範囲 {
-    ファイル全体,
     関数の本体(&'static str), // 関数の宣言の行に現れる`fn 名前(`の名前
 }
 
@@ -32,8 +31,8 @@ const 対象一覧: [検査の対象; 2] = [
         範囲: 検査の範囲::関数の本体("try_setシーン"),
     },
     検査の対象 {
-        ファイル: "crates/blitz_render/src/renderer/描画束置き場def/シーンの差し替え.rs",
-        範囲: 検査の範囲::ファイル全体,
+        ファイル: "crates/blitz_render/src/renderer/描画束置き場def/描画束の出し入れ.rs",
+        範囲: 検査の範囲::関数の本体("try_束を差し替える"),
     },
 ];
 
@@ -54,7 +53,6 @@ impl 検査の対象 {
         let パス = PathBuf::from(self.ファイル);
         let 行一覧: Vec<(usize, &str)> = 内容.lines().enumerate().collect();
         let 見る行一覧 = match self.範囲 {
-            検査の範囲::ファイル全体 => 行一覧.as_slice(),
             検査の範囲::関数の本体(関数名) => match 関数の本体の行一覧(&行一覧, 関数名) {
                 Some(本体) => 本体,
                 // 見つからない関数を黙って読み飛ばすと、改名した日から入口が検査の外になったまま通るため、違反にする。
