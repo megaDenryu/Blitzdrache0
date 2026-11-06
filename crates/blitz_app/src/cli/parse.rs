@@ -11,11 +11,11 @@ use crate::ゲームの既定置き場def::ゲームの既定置き場;
 /// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
 pub(crate) fn try_引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
-    try_引数一覧を読む(引数一覧).map_err(起動Error::from)
+    try_parse引数一覧(引数一覧).map_err(起動Error::from)
 }
 
 /// 領域ごとの引数の失敗を`起動引数の解析Error`へ包んで返す内側の入口。`?`が領域の列挙を親へ変える。
-fn try_引数一覧を読む(引数一覧: &[String]) -> Result<起動要求, 起動引数の解析Error> {
+fn try_parse引数一覧(引数一覧: &[String]) -> Result<起動要求, 起動引数の解析Error> {
     if let Some(指定) = xpbd並列方式の計測の要求::計測の要求を見分ける(引数一覧) {
         return Ok(起動要求::XPBD並列方式計測(指定?));
     }
