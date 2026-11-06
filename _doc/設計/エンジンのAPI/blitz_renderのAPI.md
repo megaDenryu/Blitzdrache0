@@ -179,7 +179,7 @@
 - `パス時間の分布` と `xpbdソルバーの計測` は、採取済みの時間や計算量を報告するための公開の型である。呼び出し側は、これらの値の存在だけから性能予算の合格を判断しない。
 - `パス時間の分布::足し合わせる` は、平均・中央値・95パーセンタイルをそれぞれ足し、標本数には小さい方を使う。この結果は、元の標本をフレームごとに合成して計算し直した分布とは限らない。`フレーム別の標本` の読み取り順は、読み取ったフレームの順であり、GPU が時間を刻んだのは進行中フレーム数だけ前のフレームである。
 
-根拠: `crates/blitz_render/src/renderer/一フレームの描画/読み戻しの入口.rs`・`crates/blitz_render/src/renderer/持ち主ごとに貸す.rs`・`crates/blitz_render/src/renderer/レンダラーの観測def.rs`・`crates/blitz_render/src/renderer/描画の計測def.rs`・`crates/blitz_render/src/読み戻し画像def.rs`。
+根拠: `crates/blitz_render/src/renderer/一フレームの描画.rs`・`crates/blitz_render/src/renderer/持ち主ごとに貸す.rs`・`crates/blitz_render/src/renderer/レンダラーの観測def.rs`・`crates/blitz_render/src/renderer/描画の計測def.rs`・`crates/blitz_render/src/読み戻し画像def.rs`。
 
 ## 13. 宣言済みの内部境界
 
