@@ -21,6 +21,8 @@ mod gpu時間;
 mod judgment;
 #[path = "布のxpbd参照/parse.rs"]
 mod parse;
+#[path = "布のxpbd参照/参照比較の観測def.rs"]
+mod 参照比較の観測def;
 
 use blitz_file::絶対ファイルパス;
 use std::process::ExitCode;
