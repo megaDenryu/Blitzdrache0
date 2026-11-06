@@ -63,8 +63,6 @@ mod 線分に合わせた剪断の座標枠def;
 mod 線分の枠へ写した三角形def;
 #[path = "triangle/線分の枠へ写した頂点def.rs"]
 mod 線分の枠へ写した頂点def;
-#[path = "triangle/特徴に触れた最近接の組み立て.rs"]
-mod 特徴に触れた最近接の組み立て;
 
 pub use error::三角形の問い合わせError;
 pub use feature::三角形で当たった特徴;
