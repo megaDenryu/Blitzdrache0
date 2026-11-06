@@ -72,8 +72,6 @@ mod 視点ごとの描画資源の出し入れ;
 mod 視点ごとの描画資源の置き場def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
 mod 視点ごとの描画資源の表def;
-#[path = "renderer/読み戻し画像の読み出し元.rs"]
-mod 読み戻し画像の読み出し元;
 #[path = "renderer/読み戻す画像の種類def.rs"]
 mod 読み戻す画像の種類def;
 

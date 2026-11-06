@@ -21,6 +21,7 @@ use super::prepare::描画を続けるかの判定;
 use crate::error::レンダラーError;
 use crate::ui描画データ::UI描画データ;
 use crate::vulkan::frame::{UIだけのフレームの記録の材料, 画像とビュー};
+use crate::vulkan::readback::読み戻し画像の読み出し元;
 use crate::フレーム描画入力def::UIだけを描くメインでないウインドウ;
 use crate::描画結果def::{UIだけの描画の結果, フレームの描画の報告, 描画結果, 見送り理由, 視点ごとの描画の集計};
 use crate::読み戻し画像def::{読み戻し画像, 読み戻し結果};
@@ -46,7 +47,7 @@ impl レンダラー {
                 let 集計 = 視点ごとの描画の集計::new(Default::default(), Default::default(), 0);
                 let 報告 = フレームの描画の報告::new(描画結果::提示した, 集計, self.装置.全作業の完了を待った回数() - 待った回数の始め);
                 Ok(読み戻し結果::読み戻した {
-                    画像: 読み戻す種類.try_開く(&self.読み戻し画像の読み出し元())?,
+                    画像: 読み戻す種類.try_開く(&読み戻し画像の読み出し元::new(self.装置.device(), self.読み戻しバッファ置き場.用意したバッファ()))?,
                     報告,
                 })
             }
