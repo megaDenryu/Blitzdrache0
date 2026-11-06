@@ -29,8 +29,8 @@ mod 接触の隔たりを備えた掃引する軸def;
 mod 掃引が触れうる平面def;
 #[path = "solver/掃引が触れうる線分def.rs"]
 mod 掃引が触れうる線分def;
-#[path = "solver/求解が扱う位置.rs"]
-mod 求解が扱う位置;
+#[path = "solver/求解が扱う位置def.rs"]
+mod 求解が扱う位置def;
 #[path = "solver/線分の上の最近接def.rs"]
 mod 線分の上の最近接def;
 #[path = "solver/線分の媒介変数def.rs"]
@@ -51,5 +51,5 @@ pub(crate) use 二つの直線の最近接の媒介変数def::二つの直線の
 pub(crate) use 接触の隔たりを備えた掃引する軸def::接触の隔たりを備えた掃引する軸;
 pub(crate) use 掃引が触れうる平面def::掃引が触れうる平面;
 pub(crate) use 掃引が触れうる線分def::掃引が触れうる線分;
-pub(crate) use 求解が扱う位置::求解が扱う位置;
+pub(crate) use 求解が扱う位置def::求解が扱う位置;
 pub(crate) use 線分の上の最近接def::線分の上の最近接;

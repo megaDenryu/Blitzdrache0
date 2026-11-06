@@ -14,7 +14,7 @@
 
 use super::displacement::求解が扱う変位;
 use super::quadratic::掃引の2次方程式;
-use super::求解が扱う位置::求解が扱う位置;
+use super::求解が扱う位置def::求解が扱う位置;
 use super::軸の端def::軸の端;
 
 #[path = "接触の隔たりを備えた掃引する軸def/点と軸の内側の接触.rs"]

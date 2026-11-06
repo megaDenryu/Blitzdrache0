@@ -17,7 +17,7 @@ use super::super::displacement::求解が扱う変位;
 use super::super::quadratic::掃引の2次方程式;
 use super::super::二つの直線の最近接の媒介変数def::二つの直線の最近接の媒介変数;
 use super::super::掃引が触れうる線分def::掃引が触れうる線分;
-use super::super::求解が扱う位置::求解が扱う位置;
+use super::super::求解が扱う位置def::求解が扱う位置;
 use super::super::線分の上の最近接def::線分の上の最近接;
 use super::super::軸の端def::軸の端;
 use super::接触の隔たりを備えた掃引する軸;

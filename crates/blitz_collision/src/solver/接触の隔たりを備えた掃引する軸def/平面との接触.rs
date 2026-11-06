@@ -11,7 +11,7 @@
 use super::super::displacement::求解が扱う変位;
 use super::super::quadratic::掃引の2次方程式;
 use super::super::掃引が触れうる平面def::掃引が触れうる平面;
-use super::super::求解が扱う位置::求解が扱う位置;
+use super::super::求解が扱う位置def::求解が扱う位置;
 use super::super::軸の端def::軸の端;
 use super::接触の隔たりを備えた掃引する軸;
 
