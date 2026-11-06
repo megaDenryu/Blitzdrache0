@@ -120,7 +120,7 @@ impl 再生中の状態 {
     pub(in crate::再生の層の実装def) fn try_ゲームの1フレームを進めて描く(
         &mut self,
         借りるもの: &mut 再生の層が借りるもの<'_>,
-        対象: &mut この描画の描く対象<'_>,
+        対象: &mut この描画の描く対象,
         今: Instant,
     ) -> Result<ゲームのフレームの結末, エディターの描画Error> {
         let Self {
