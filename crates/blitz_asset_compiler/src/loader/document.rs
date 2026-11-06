@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::error::ソースのglTFの読み取りError;
+use crate::error::ソースのglTFのreadError;
 
 use super::buffer::try_バッファ一覧を解決する;
 
@@ -23,9 +23,9 @@ pub(super) struct 開いた文書 {
 /// 形式の判別は`gltf::Gltf::from_slice`のマジックバイト判定に委ねる。
 ///
 /// 前提: 文書が `uri` で指すバッファと画像はglTFの決め事に従って文書の入っているディレクトリからの相対で読むため、基準ディレクトリにそのディレクトリを持つ。
-pub(super) fn try_文書を開く(ファイル: &絶対ファイルパス) -> Result<開いた文書, ソースのglTFの読み取りError> {
-    let バイト列 = ファイル.try_読む().map_err(|誤り| ソースのglTFの読み取りError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
-    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(|誤り| ソースのglTFの読み取りError::解析失敗(誤り.to_string()))?;
+pub(super) fn try_文書を開く(ファイル: &絶対ファイルパス) -> Result<開いた文書, ソースのglTFのreadError> {
+    let バイト列 = ファイル.try_読む().map_err(|誤り| ソースのglTFのreadError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
+    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(|誤り| ソースのglTFのreadError::解析失敗(誤り.to_string()))?;
 
     let 基準ディレクトリ = ファイル.親のディレクトリ();
     let (バッファ一覧, バッファ参照パス一覧) = try_バッファ一覧を解決する(&document, &基準ディレクトリ, blob)?;
@@ -43,10 +43,10 @@ pub(super) fn try_文書を開く(ファイル: &絶対ファイルパス) -> Re
 
 /// 文書の先頭のメッシュを返す。メッシュが無い文書と、プリミティブを1つも持たない先頭のメッシュは、焼けないので拒む。
 /// `開いた文書` 全体でなく `gltf::Document` だけを借りるのは、呼び出し側が借りたメッシュを使ったまま、開いた文書の参照ファイル一覧を取り出せるようにするためである。
-pub(super) fn try_先頭メッシュを取り出す(document: &gltf::Document) -> Result<gltf::Mesh<'_>, ソースのglTFの読み取りError> {
-    let 先頭メッシュ = document.meshes().next().ok_or(ソースのglTFの読み取りError::メッシュなし)?;
+pub(super) fn try_先頭メッシュ(document: &gltf::Document) -> Result<gltf::Mesh<'_>, ソースのglTFのreadError> {
+    let 先頭メッシュ = document.meshes().next().ok_or(ソースのglTFのreadError::メッシュなし)?;
     if 先頭メッシュ.primitives().next().is_none() {
-        return Err(ソースのglTFの読み取りError::プリミティブなし);
+        return Err(ソースのglTFのreadError::プリミティブなし);
     }
     Ok(先頭メッシュ)
 }

@@ -75,7 +75,7 @@ pub use blitz_terrain_bake::{
     try_高さ格子を切り出す, 地形の焼きError, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子エラー, 高さ格子諸元
 };
 pub use compile::コンパイル済みシーン;
-pub use error::{ソースのglTFの読み取りError, アセットのコンパイルError};
+pub use error::{ソースのglTFのreadError, アセットのコンパイルError};
 pub use loader::{
     原型ソース, 接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログの読み込みError, 部品カタログの読み込み係
 };

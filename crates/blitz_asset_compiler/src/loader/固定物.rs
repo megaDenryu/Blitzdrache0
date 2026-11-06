@@ -12,7 +12,7 @@ use blitz_math::{ローカル, ワールド, 変換};
 
 use super::{document, mesh, 材質スロット};
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
-use crate::error::ソースのglTFの読み取りError;
+use crate::error::ソースのglTFのreadError;
 
 impl ソースアセットの読み込み係<'_> {
     pub(crate) fn try_固定物の描画対象を読み込む(
@@ -21,10 +21,10 @@ impl ソースアセットの読み込み係<'_> {
         所有チャンク: チャンク座標,
         描画対象番号: u64,
         ローカルからワールド: 変換<ローカル, ワールド>,
-    ) -> Result<(描画対象データ, Vec<PathBuf>), ソースのglTFの読み取りError> {
+    ) -> Result<(描画対象データ, Vec<PathBuf>), ソースのglTFのreadError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
         let 開いた文書 = document::try_文書を開く(パス)?;
-        let 対象メッシュ = document::try_先頭メッシュを取り出す(&開いた文書.document)?;
+        let 対象メッシュ = document::try_先頭メッシュ(&開いた文書.document)?;
         let 材質スロット = 材質スロット::try_解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
         let メッシュ実体 = mesh::try_メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
         let mut 参照ファイル一覧 = 開いた文書.参照ファイル一覧;

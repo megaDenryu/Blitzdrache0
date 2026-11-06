@@ -13,12 +13,12 @@ use blitz_math::秒;
 
 use blitz_engine::{アニメーションクリップ, ジョイントアニメーションチャンネル};
 
-use crate::error::ソースのglTFの読み取りError;
+use crate::error::ソースのglTFのreadError;
 
 use super::document::開いた文書;
 use super::skin::関節解決;
 
-pub(super) fn try_アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, ソースのglTFの読み取りError> {
+pub(super) fn try_アニメーション一覧を取り出す(文書: &開いた文書, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, ソースのglTFのreadError> {
     文書
         .document
         .animations()

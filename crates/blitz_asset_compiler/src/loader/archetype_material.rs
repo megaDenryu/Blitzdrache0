@@ -11,7 +11,7 @@
 //! 法線と接線の有無は見ない。欠けていればコンパイラが頂点から計算して充填する経路が既にあり、
 //! 段ごとに違うジオメトリを持つ原型ではその結果が段ごとに違うことが正常だからである。
 
-use crate::error::{ソースのglTFの読み取りError, 植生の配置のコンパイルError};
+use crate::error::{ソースのglTFのreadError, 植生の配置のコンパイルError};
 
 /// 1つのプリミティブが宣言する、段の間で揃っていなければならない条件。
 /// マテリアル番号がglTFのマテリアル配列の添字であり、宣言なし(既定マテリアル)は`None`として区別する。
@@ -31,7 +31,7 @@ impl 段の描画条件 {
 }
 
 /// 段番号は文書が並べたメッシュの順であり、先頭が最詳細段である。
-pub(super) fn try_全段が同じ描画条件かを検査する(document: &gltf::Document) -> Result<(), ソースのglTFの読み取りError> {
+pub(super) fn try_全段が同じ描画条件かを検査する(document: &gltf::Document) -> Result<(), ソースのglTFのreadError> {
     let mut 先頭段の条件: Option<段の描画条件> = None;
     for (段番号, メッシュ) in document.meshes().enumerate() {
         for プリミティブ in メッシュ.primitives() {
@@ -46,7 +46,7 @@ pub(super) fn try_全段が同じ描画条件かを検査する(document: &gltf:
     Ok(())
 }
 
-fn try_段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画条件, 条件: 段の描画条件) -> Result<(), ソースのglTFの読み取りError> {
+fn try_段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画条件, 条件: 段の描画条件) -> Result<(), ソースのglTFのreadError> {
     if 先頭.マテリアル番号 != 条件.マテリアル番号 {
         return Err(植生の配置のコンパイルError::原型の段間マテリアル不一致 { 段番号 }.into());
     }

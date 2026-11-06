@@ -1,14 +1,14 @@
 //! glTF読込と画像デコードの型付きエラー。
 mod scatter;
-#[path = "error/ソースのgltfの読み取りerrordef.rs"]
-mod ソースのgltfの読み取りerrordef;
+#[path = "error/ソースのgltfのreaderrordef.rs"]
+mod ソースのgltfのreaderrordef;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
 #[path = "error/テクスチャの格納errordef.rs"]
 mod テクスチャの格納errordef;
 #[path = "error/植生の配置errordef.rs"]
 mod 植生の配置errordef;
-pub use ソースのgltfの読み取りerrordef::ソースのglTFの読み取りError;
+pub use ソースのgltfのreaderrordef::ソースのglTFのreadError;
 pub use scatter::散布のコンパイルError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use テクスチャの格納errordef::テクスチャの格納のコンパイルError;
@@ -36,7 +36,7 @@ pub enum アセットのコンパイルError {
     #[error("寸法を合わせる一様倍率が正の有限値でない: {0}")]
     寸法の一様倍率が正の有限値でない(f32),
     #[error(transparent)]
-    読み込んだglTFが不正(#[from] ソースのglTFの読み取りError),
+    不正なglTF(#[from] ソースのglTFのreadError),
     #[error(transparent)]
     植生の配置不正(#[from] 植生の配置のコンパイルError),
     #[error("エディターチャンクソース{パス}が不正である: {原因}")]

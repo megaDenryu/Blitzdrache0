@@ -9,7 +9,7 @@ use super::{テクスチャの格納のコンパイルError, 植生の配置の�
 use blitz_engine::アセットID;
 
 #[derive(Debug, Error)]
-pub enum ソースのglTFの読み取りError {
+pub enum ソースのglTFのreadError {
     #[error("カタログに未登録のアセットID: {0}")]
     カタログ未登録(アセットID),
     #[error("ファイル読込に失敗した: {0}")]

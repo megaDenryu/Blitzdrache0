@@ -2,7 +2,7 @@
 
 use blitz_engine::ジョイントアニメーションチャンネル;
 
-use crate::error::ソースのglTFの読み取りError;
+use crate::error::ソースのglTFのreadError;
 
 use super::super::document::開いた文書;
 use super::super::skin::関節解決;
@@ -13,7 +13,7 @@ pub(super) fn try_ジョイントチャンネル一覧を取り出す(
     アニメーション: &gltf::Animation<'_>,
     関節解決: &関節解決,
     ジョイント数: usize,
-) -> Result<Vec<ジョイントアニメーションチャンネル>, ソースのglTFの読み取りError> {
+) -> Result<Vec<ジョイントアニメーションチャンネル>, ソースのglTFのreadError> {
     let mut 一覧 = vec![ジョイントアニメーションチャンネル::empty(); ジョイント数];
 
     for チャンネル in アニメーション.channels() {
