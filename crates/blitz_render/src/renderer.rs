@@ -34,8 +34,8 @@ mod レンダラーの観測def;
 mod 一フレームの描画;
 #[path = "renderer/任意入力の材料.rs"]
 mod 任意入力の材料;
-#[path = "renderer/借りたUIテクスチャdef.rs"]
-mod 借りたUIテクスチャdef;
+#[path = "renderer/借りたuiテクスチャdef.rs"]
+mod 借りたuiテクスチャdef;
 #[path = "renderer/借りた視点ごとの描画資源の置き場def.rs"]
 mod 借りた視点ごとの描画資源の置き場def;
 #[path = "renderer/全視点で共有する描画資源def.rs"]
@@ -79,7 +79,7 @@ pub use ウインドウの描画先の表def::{ウインドウの描画先の番
 use シーンの描画寸法の中間画像def::シーンの描画寸法の中間画像;
 pub use レンダラーdef::レンダラー;
 pub use レンダラーの観測def::レンダラーの観測;
-pub use 借りたUIテクスチャdef::借りたUIテクスチャ;
+pub use 借りたuiテクスチャdef::借りたUIテクスチャ;
 pub use 借りた視点ごとの描画資源の置き場def::借りた視点ごとの描画資源の置き場;
 pub use 出どころを名指したレンダラーdef::出どころを名指したレンダラー;
 pub use 描画の計測def::{CPU区間時間, 大気のベイク済み画像生成パス数の記録, 描画の計測, 暖機の状態, 間接照明生成パス数の記録};

@@ -6,7 +6,7 @@
 use super::ウインドウの描画先の表def::借りたウインドウの描画先の表;
 use super::レンダラー;
 use super::レンダラーの観測def::レンダラーの観測;
-use super::借りたUIテクスチャdef::借りたUIテクスチャ;
+use super::借りたuiテクスチャdef::借りたUIテクスチャ;
 use super::借りた視点ごとの描画資源の置き場def::借りた視点ごとの描画資源の置き場;
 use super::描画の計測def::描画の計測;
 use super::検収が注入するために借りたレンダラーdef::検収が注入するために借りたレンダラー;
