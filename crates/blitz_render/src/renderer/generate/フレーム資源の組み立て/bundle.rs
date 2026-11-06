@@ -17,7 +17,7 @@ pub(super) struct 段別資源 {
     pub(super) パイプライン台帳: vulkan::パイプライン台帳::材質描画族パイプライン台帳,
     pub(super) 粒子: Option<vulkan::particles::粒子リソース>,
     pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
-    pub(super) ui一式: vulkan::ui::UIリソース,
+    pub(super) uiリソース: vulkan::ui::UIリソース,
     pub(super) スキンと布: crate::renderer::描画束置き場def::描画対象に付けたスキンと布,
     pub(super) 視点の生成材料: 視点ごとの描画資源の生成材料, // 生成の後に視点を作るためのシェーダーと設定
 }
@@ -32,7 +32,7 @@ pub(super) fn 段別資源をフレーム資源へ束ねる(段別: 段別資源
         転送環境: 基礎.転送環境,
         フレーム進行: 段別.フレーム進行,
         gpu計測: 段別.gpu計測,
-        ui一式: 段別.ui一式,
+        uiリソース: 段別.uiリソース,
         視点の生成材料: 段別.視点の生成材料,
     }
 }

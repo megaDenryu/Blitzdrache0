@@ -12,6 +12,6 @@ pub(super) struct フレーム資源 {
     pub(super) 転送環境: vulkan::transfer::転送実行環境,
     pub(super) フレーム進行: フレーム進行,
     pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
-    pub(super) ui一式: vulkan::ui::UIリソース,
+    pub(super) uiリソース: vulkan::ui::UIリソース,
     pub(super) 視点の生成材料: 視点ごとの描画資源の生成材料,
 }

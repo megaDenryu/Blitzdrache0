@@ -127,7 +127,7 @@ impl 視点ごとの描画資源の置き場 {
     }
 
     /// 提示まで到達したフレームを1つ数え、それを使った送信がGPUで終わった破棄待ちを解放する。
-    pub(super) fn update提示した後(&mut self, device: &GPUデバイス) {
+    pub(super) fn update破棄待ち(&mut self, device: &GPUデバイス) {
         self.破棄待ち.update提示した後(device);
     }
 

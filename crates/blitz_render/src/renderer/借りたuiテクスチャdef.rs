@@ -15,7 +15,7 @@ use crate::vulkan::ui::UIリソース;
 pub struct 借りたUIテクスチャ<'a> {
     pub(in crate::renderer) 装置: &'a GPUの装置,
     pub(in crate::renderer) 転送環境: &'a 転送実行環境,
-    pub(in crate::renderer) ui一式: &'a mut UIリソース, // 開発用UI(egui)描画一式(判断33・34)
+    pub(in crate::renderer) uiリソース: &'a mut UIリソース, // 開発用UI(egui)の描画資源(判断33・34)
 }
 
 impl 借りたUIテクスチャ<'_> {
@@ -23,7 +23,7 @@ impl 借りたUIテクスチャ<'_> {
     pub fn try_uiテクスチャを登録する(&mut self, id: UIテクスチャID, 素材: UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーError> {
         let 確保係 = self.装置.資源の確保係を貸す();
         let 転送係 = ステージング経由の転送係::new(&確保係, self.転送環境);
-        self.ui一式.try_テクスチャを反映する(転送係, id, &素材, 補間)
+        self.uiリソース.try_テクスチャを反映する(転送係, id, &素材, 補間)
     }
 
     /// 登録した`id`のテクスチャの`位置`から`素材`の寸法の領域を、テクスチャを作り直さずに`素材`の画素で書き換える。次にUIを描くフレームから新しい画素で描く。
@@ -32,11 +32,11 @@ impl 借りたUIテクスチャ<'_> {
     pub fn try_set_uiテクスチャの一部(&mut self, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材) -> Result<(), レンダラーError> {
         let 確保係 = self.装置.資源の確保係を貸す();
         let 転送係 = ステージング経由の転送係::new(&確保係, self.転送環境);
-        self.ui一式.try_setテクスチャの一部(転送係, id, 位置, 素材)
+        self.uiリソース.try_setテクスチャの一部(転送係, id, 位置, 素材)
     }
 
     /// `id`のテクスチャを削除する。未登録IDへの呼び出しは無視する(egui側の解放イベントが既に反映済みのIDを重複して指す場合がある)。
     pub fn uiテクスチャを削除する(&mut self, id: UIテクスチャID) {
-        self.ui一式.テクスチャを削除する(id);
+        self.uiリソース.テクスチャを削除する(id);
     }
 }
