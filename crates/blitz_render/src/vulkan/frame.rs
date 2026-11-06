@@ -71,7 +71,7 @@ pub(crate) use record::{
 pub use record_counts::記録側の計数;
 pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;
-pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力, 読み戻しの待機};
+pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力};
 pub(crate) use uiの型::{UI描画入力, UI描画項目};
 pub(crate) use ジオメトリの描画発行def::ジオメトリの描画発行;
 pub(crate) use セット別束縛計数def::{セット別束縛計数, セット番号の数};
