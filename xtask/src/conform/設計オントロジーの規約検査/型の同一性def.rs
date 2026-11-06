@@ -13,8 +13,4 @@ impl 型の同一性 {
     pub fn new(モジュール: モジュールパス, 型名: String) -> Self {
         Self { モジュール, 型名 }
     }
-
-    pub fn 型名(&self) -> &str {
-        &self.型名
-    }
 }
