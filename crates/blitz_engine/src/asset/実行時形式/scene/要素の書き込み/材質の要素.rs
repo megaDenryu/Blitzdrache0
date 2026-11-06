@@ -16,5 +16,5 @@ pub(super) fn try_係数を書く(出力: &mut 書込先, 値: f32) -> Result<()
     if !(0.0..=1.0).contains(&値) {
         return Err(材質の読み書きError::マテリアル係数範囲外.into());
     }
-    出力.try_f32(値)
+    Ok(出力.try_f32(値)?)
 }

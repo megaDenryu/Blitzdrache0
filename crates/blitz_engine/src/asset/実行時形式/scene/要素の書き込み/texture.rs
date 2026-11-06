@@ -3,8 +3,8 @@
 //! 版4までの並びはRGBA8の原寸1枚しか表せないため、ブロック圧縮の値を渡されたら型付きエラーで拒む。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
-#[cfg(test)]
 use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError};
+#[cfg(test)]
 use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
 use super::super::テクスチャ格納形式のタグ::格納形式の判別値を返す;
