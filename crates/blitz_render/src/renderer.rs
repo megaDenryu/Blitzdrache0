@@ -42,6 +42,8 @@ mod レンダラーdef;
 mod 一フレームの描画;
 #[path = "renderer/任意入力の材料.rs"]
 mod 任意入力の材料;
+#[path = "renderer/全視点で共有する描画資源def.rs"]
+mod 全視点で共有する描画資源def;
 #[path = "renderer/出どころを名指したレンダラーdef.rs"]
 mod 出どころを名指したレンダラーdef;
 #[path = "renderer/完全な描き方で描く映し方def.rs"]
@@ -66,6 +68,8 @@ mod 提示資源;
 mod 視点ごとの描画資源def;
 #[path = "renderer/視点ごとの描画資源の出し入れ.rs"]
 mod 視点ごとの描画資源の出し入れ;
+#[path = "renderer/視点ごとの描画資源の置き場def.rs"]
+mod 視点ごとの描画資源の置き場def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
 mod 視点ごとの描画資源の表def;
 #[path = "renderer/読み戻し画像の読み出し元.rs"]
