@@ -34,7 +34,7 @@ impl チャンク台帳 {
     }
 
     pub fn try_apply_gpu転送完了(&mut self, 座標: チャンク座標) -> Result<GPU転送完了結果, チャンク台帳の更新Error> {
-        try_借りる(&mut self.登録一覧, 座標)?.try_gpu転送完了を反映する()
+        try_借りる(&mut self.登録一覧, 座標)?.try_GPU転送完了を反映する()
     }
 
     pub fn try_gpu使用完了後に解除する(&mut self, 座標: チャンク座標) -> Result<(), チャンク台帳の更新Error> {
