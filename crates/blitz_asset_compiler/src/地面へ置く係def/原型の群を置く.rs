@@ -9,7 +9,7 @@
 
 use super::地面へ置く係;
 use crate::error::アセットのコンパイルError;
-use crate::placement::{原型と置き方の指定, 配置の混合の通し番号, try_calc配置列};
+use crate::placement::{try_calc配置列, 原型と置き方の指定, 配置の混合の通し番号};
 use crate::vegetation::{同居植生の指定, 群の描画対象::原型1つ分の群};
 
 impl 地面へ置く係<'_> {

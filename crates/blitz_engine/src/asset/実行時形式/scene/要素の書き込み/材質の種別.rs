@@ -4,7 +4,6 @@
 //! 版5までの書き手が地表の層の重ね合わせを型付きの失敗にするのは、その版の並びに種別2の場所が無いためである。
 //! 先頭の層だけの絵へ縮退させると、旧い版で焼いた世界の塗り分けが黙って消える。
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 #[cfg(test)]
 use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
@@ -12,6 +11,7 @@ use super::texture::テクスチャを書く工程;
 use super::材質の要素::{地表の層の重ね合わせの種別番号, 金属粗さPBRの種別番号};
 use super::{pbr_material_body, 地表の層の重ね合わせの本体};
 use crate::asset::マテリアルデータdef::マテリアルデータ;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
 /// 材質1件を書く工程の署名。版ごとの要素の書き方が、自分の版が表せる種別だけを書く工程をこの形で持つ。
 pub(super) type 材質1件を書く工程 = fn(&mut 書込先, &マテリアルデータ, テクスチャを書く工程) -> Result<(), シーン内容の読み書きError>;

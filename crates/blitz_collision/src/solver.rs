@@ -23,26 +23,26 @@ mod smallest;
 mod 二つの直線の最近接の媒介変数def;
 #[path = "solver/幾何からの2次方程式.rs"]
 mod 幾何からの2次方程式;
-#[path = "solver/接触の隔たりを備えた掃引する軸def.rs"]
-mod 接触の隔たりを備えた掃引する軸def;
-#[path = "solver/最初に触れる特徴の探索def.rs"]
-mod 最初に触れる特徴の探索def;
 #[path = "solver/掃引が触れうる平面def.rs"]
 mod 掃引が触れうる平面def;
 #[path = "solver/掃引が触れうる線分def.rs"]
 mod 掃引が触れうる線分def;
+#[path = "solver/接触の隔たりを備えた掃引する軸def.rs"]
+mod 接触の隔たりを備えた掃引する軸def;
+#[path = "solver/最初に触れる特徴の探索def.rs"]
+mod 最初に触れる特徴の探索def;
 #[path = "solver/求解が扱う位置def.rs"]
 mod 求解が扱う位置def;
 #[path = "solver/特徴の候補ごとの求解def.rs"]
 mod 特徴の候補ごとの求解def;
-#[path = "solver/触れ始める候補def.rs"]
-mod 触れ始める候補def;
-#[path = "solver/軸と特徴の最近接def.rs"]
-mod 軸と特徴の最近接def;
 #[path = "solver/線分の上の最近接def.rs"]
 mod 線分の上の最近接def;
 #[path = "solver/線分の媒介変数def.rs"]
 mod 線分の媒介変数def;
+#[path = "solver/触れ始める候補def.rs"]
+mod 触れ始める候補def;
+#[path = "solver/軸と特徴の最近接def.rs"]
+mod 軸と特徴の最近接def;
 #[path = "solver/軸の端def.rs"]
 mod 軸の端def;
 
@@ -56,11 +56,11 @@ pub(crate) use displacement::求解が扱う変位;
 pub(crate) use quadratic::掃引の2次方程式;
 pub(crate) use smallest::最も小さい量の候補だけを覚える器;
 pub(crate) use 二つの直線の最近接の媒介変数def::二つの直線の最近接の媒介変数;
-pub(crate) use 接触の隔たりを備えた掃引する軸def::接触の隔たりを備えた掃引する軸;
-pub(crate) use 最初に触れる特徴の探索def::最初に触れる特徴の探索;
 pub(crate) use 掃引が触れうる平面def::掃引が触れうる平面;
 pub(crate) use 掃引が触れうる線分def::掃引が触れうる線分;
+pub(crate) use 接触の隔たりを備えた掃引する軸def::接触の隔たりを備えた掃引する軸;
+pub(crate) use 最初に触れる特徴の探索def::最初に触れる特徴の探索;
 pub(crate) use 求解が扱う位置def::求解が扱う位置;
 pub(crate) use 特徴の候補ごとの求解def::特徴の候補ごとの求解;
-pub(crate) use 軸と特徴の最近接def::軸と特徴の最近接;
 pub(crate) use 線分の上の最近接def::線分の上の最近接;
+pub(crate) use 軸と特徴の最近接def::軸と特徴の最近接;

@@ -24,6 +24,8 @@ mod session;
 mod types;
 #[path = "frame/uiの型.rs"]
 mod uiの型;
+#[path = "frame/ジオメトリの描画発行def.rs"]
+mod ジオメトリの描画発行def;
 #[path = "frame/セット別束縛計数def.rs"]
 mod セット別束縛計数def;
 #[path = "frame/フレームで共有する焼き上げの入力def.rs"]
@@ -34,8 +36,6 @@ mod 共有セットの束縛;
 mod 布描画の型;
 #[path = "frame/影の型.rs"]
 mod 影の型;
-#[path = "frame/ジオメトリの描画発行def.rs"]
-mod ジオメトリの描画発行def;
 #[path = "frame/後処理の型.rs"]
 mod 後処理の型;
 #[path = "frame/描画の切り替えの集計.rs"]
@@ -73,11 +73,11 @@ pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;
 pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力, 読み戻しの待機};
 pub(crate) use uiの型::{UI描画入力, UI描画項目};
+pub(crate) use ジオメトリの描画発行def::ジオメトリの描画発行;
 pub(crate) use セット別束縛計数def::{セット別束縛計数, セット番号の数};
 pub(crate) use 布描画の型::{
     布のシミュレーションのバッファ, 布のシミュレーションの入力, 布のメッシュの描画入力, 布の工程のパイプライン, 布の工程の規模, 布シャドウ描画入力, 布描画の外部資源, 布描画入力
 };
-pub(crate) use ジオメトリの描画発行def::ジオメトリの描画発行;
 pub(crate) use 影の型::{シャドウ描画入力, 距離区分別のシャドウ入力};
 pub(crate) use 後処理の型::{光のにじみ描画入力, 明るさの圧縮描画入力};
 pub(crate) use 描画の切り替えの集計::記録側切替計数;

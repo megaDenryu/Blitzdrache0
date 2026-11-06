@@ -3,12 +3,12 @@
 //! 版4までの並びはRGBA8の原寸1枚しか表せないため、ブロック圧縮の値を渡されたら型付きエラーで拒む。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版5」
 
-use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError};
 #[cfg(test)]
 use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
 use super::super::テクスチャ格納形式のタグ::格納形式の判別値を返す;
 use crate::asset::テクスチャの格納::格納済みテクスチャ;
+use crate::asset::実行時形式::{シーン内容の読み書きError, バイト列の読み書きError};
 
 /// テクスチャ1件を書く工程の署名。版ごとの組み立てが、自分の版の並びを書く工程をこの形で受け取る。
 pub(in crate::asset::実行時形式::scene) type テクスチャを書く工程 = fn(&mut 書込先, Option<&格納済みテクスチャ>) -> Result<(), シーン内容の読み書きError>;

@@ -7,9 +7,9 @@ mod read;
 #[path = "地表層テクスチャ集の版1/write.rs"]
 mod write;
 
-use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use super::地表層テクスチャ集の実行時形式の読み書きerrordef::地表層テクスチャ集の実行時形式の読み書きError;
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセット形式版, 実行時アセットKind};
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use crate::地表層テクスチャ集::地表層テクスチャ集;
 
 pub fn try_地表層テクスチャ集を実行時形式へ格納する(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, 地表層テクスチャ集の実行時形式の読み書きError> {

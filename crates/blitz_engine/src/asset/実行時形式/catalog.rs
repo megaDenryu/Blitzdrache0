@@ -13,9 +13,9 @@ mod v3;
 #[path = "catalog/v4.rs"]
 mod v4;
 
-use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::asset::catalog::ファイルに書くカタログ;
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
 pub fn try_カタログを実行時形式へ格納する(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     let 内容 = v4::try_カタログ内容を書く(カタログ)?;
@@ -36,7 +36,8 @@ pub fn try_実行時形式からカタログを読む(バイト列: &[u8]) -> Re
             Err(共通ヘッダーの読み書きError::アセット種別不一致 {
                 期待: 実行時アセットKind::カタログ.番号(),
                 実際: 種別.番号(),
-            }.into())
+            }
+            .into())
         }
     }
 }

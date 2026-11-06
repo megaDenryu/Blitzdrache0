@@ -2,7 +2,6 @@
 
 use crate::asset::実行時形式::バイト列の読み書きError;
 
-
 pub(crate) struct 書込先(Vec<u8>);
 
 impl 書込先 {

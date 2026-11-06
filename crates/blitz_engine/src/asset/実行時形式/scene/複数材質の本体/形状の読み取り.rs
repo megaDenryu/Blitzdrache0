@@ -3,13 +3,13 @@
 //! 形状の中にテクスチャは現れないため、この工程は版によって変わらない。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版3」
 
-use crate::asset::実行時形式::{シーン内容の読み書きError, 描画対象の読み書きError};
 use super::super::bytes::読取位置;
 use super::super::描画形状のタグ::{インスタンス群の判別値, 地形LODメッシュ群の判別値, 通常メッシュの判別値};
 use super::super::要素の読み取り;
 use crate::asset::instance::{インスタンス群, インスタンス群の生成Error, 原型};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群;
+use crate::asset::実行時形式::{シーン内容の読み書きError, 描画対象の読み書きError};
 use crate::asset::描画形状def::描画形状;
 
 pub(super) fn try_形状を読む(入力: &mut 読取位置<'_>) -> Result<描画形状, シーン内容の読み書きError> {

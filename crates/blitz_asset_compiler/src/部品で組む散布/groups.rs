@@ -13,8 +13,8 @@ use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::{チャンク座標, 描画対象データ};
 
 use crate::error::アセットのコンパイルError;
-use crate::vegetation::群の描画対象;
 use crate::loader::ソースアセットの読み込み係;
+use crate::vegetation::群の描画対象;
 use crate::組み立てに使う部品::部品と原型の対応List;
 use crate::置いた個体の数def::置いた個体の数;
 

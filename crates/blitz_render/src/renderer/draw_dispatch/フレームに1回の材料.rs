@@ -8,9 +8,9 @@
 
 use blitz_math::大域ワールド位置;
 
-use super::描く視点の材料集めdef::描く視点の材料集め;
 use super::super::一フレームの描画::描くウインドウdef::{iter描く視点, 取得したウインドウ, 描く視点の照合};
 use super::super::任意入力の材料::フレームに1回の任意入力の材料;
+use super::描く視点の材料集めdef::描く視点の材料集め;
 use crate::error::レンダラーError;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;

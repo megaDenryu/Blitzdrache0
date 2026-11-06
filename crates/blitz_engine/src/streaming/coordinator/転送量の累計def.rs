@@ -9,7 +9,9 @@ pub(super) struct 転送量の累計 {
 
 impl 転送量の累計 {
     pub(super) fn empty() -> Self {
-        Self { 転送量: ストリーミング転送量::default() }
+        Self {
+            転送量: ストリーミング転送量::default()
+        }
     }
 
     /// 起動からこのフレームまでに運んだ量の累計。

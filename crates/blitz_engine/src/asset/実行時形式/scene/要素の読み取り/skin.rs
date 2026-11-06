@@ -1,6 +1,6 @@
 //! ジョイント階層を読み、頂点スキン属性との整合を検査する。
 
-use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError, スキンの読み書きError};
+use crate::asset::実行時形式::{シーン内容の読み書きError, スキンの読み書きError, バイト列の読み書きError};
 use blitz_math::{クォータニオン, ローカル, 位置, 変換, 軸ごとの倍率};
 
 use super::super::bytes::読取位置;

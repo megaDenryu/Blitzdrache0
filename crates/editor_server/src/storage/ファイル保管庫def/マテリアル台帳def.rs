@@ -15,7 +15,9 @@ pub(super) struct マテリアル台帳の保管係 {
 
 impl マテリアル台帳の保管係 {
     pub(super) fn new(ディレクトリ: &編集データディレクトリ) -> Self {
-        Self { ファイル: ディレクトリ.マテリアル台帳のファイル().clone() }
+        Self {
+            ファイル: ディレクトリ.マテリアル台帳のファイル().clone(),
+        }
     }
 
     pub(super) fn try_読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError> {

@@ -14,7 +14,6 @@
 
 use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum アセット形式版 {
     V1,

@@ -16,14 +16,14 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
-use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 編集中のチャンク, 筆の半径を変える向き};
+use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 筆の半径を変える向き, 編集中のチャンク};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{道具のパネル, 道具のパネルの新しい値と求める操作, 道具の名乗りList, 道具の識別子, 道具へ渡す操作};
 use blitz_math::メートル;
 
 use crate::{
     チャンク編集のパネルが求める操作, チャンク編集のパネルの変更, 世界のパネル, 使っている筆, 地表ペイントの名乗り, 建物と散布のパネルが求める操作, 材質の筆の設定, 材質の筆の設定の変更, 筆の設定, 筆の設定の変更, 造成の名乗り, 選んでいる建物の有無,
-    配置情報のパネル
+    配置情報のパネル,
 };
 pub use 選んでいるものを持つ部分のパネルdef::選んでいるものを持つ部分のパネル;
 

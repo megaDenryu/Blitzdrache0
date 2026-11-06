@@ -17,7 +17,9 @@ pub struct 同居植生の指定 {
 
 impl 同居植生の指定 {
     /// 地形の地表高さの上へ、指定の個体数だけ並べた配置列を作る。
-    pub(crate) fn try_配置列を作る(&self, 所有チャンク: チャンク座標, 地表高さを求める: impl Fn(f32, f32) -> Result<f32, アセットのコンパイルError>) -> Result<Vec<個体配置>, アセットのコンパイルError> {
+    pub(crate) fn try_配置列を作る(
+        &self, 所有チャンク: チャンク座標, 地表高さを求める: impl Fn(f32, f32) -> Result<f32, アセットのコンパイルError>
+    ) -> Result<Vec<個体配置>, アセットのコンパイルError> {
         地形同居の配置::try_calc配置列(所有チャンク, self.個体数, 地表高さを求める)
     }
 

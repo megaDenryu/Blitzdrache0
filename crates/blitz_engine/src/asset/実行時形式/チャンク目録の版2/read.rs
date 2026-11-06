@@ -1,9 +1,9 @@
 //! 版2のチャンク目録から一辺と項目を検証して復元する。
 
-use crate::asset::実行時形式::{バイト列の読み書きError, アセットの実行時形式の読み書きError};
 use super::super::scene::bytes::読取位置;
 use super::super::チャンク目録の実行時形式の読み書きerrordef::チャンク目録の実行時形式の読み書きError;
 use crate::asset::id::アセットID;
+use crate::asset::実行時形式::{アセットの実行時形式の読み書きError, バイト列の読み書きError};
 use crate::streaming::{チャンク一辺, チャンク目録};
 use crate::チャンク座標;
 

@@ -1,10 +1,10 @@
 //! 旧版のカタログの書き出し。旧版を読んで最新版へ変換する経路を確かめるには旧版の実物が要るため、その材料をここが作る。
 //! 実行時形式の書き出しは常に最新版で行うため、この経路は回帰テストからのみ呼ぶ。
 
-use crate::asset::実行時形式::カタログ内容の読み書きError;
 use crate::asset::ファイルに書くカタログ;
 use crate::asset::実行時形式::catalog::bytes;
 use crate::asset::実行時形式::scene::bytes::書込先;
+use crate::asset::実行時形式::カタログ内容の読み書きError;
 
 pub(crate) fn 版1のカタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, カタログ内容の読み書きError> {
     let 一覧 = bytes::安定id順に整列する(カタログ);

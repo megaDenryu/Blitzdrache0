@@ -16,8 +16,8 @@ pub(crate) use 終わり方による合否def::終わり方による合否;
 pub(crate) use 読み戻しの検証::読み戻し検収起動設定;
 pub(crate) use {launch_mode::起動モード, フレームの書き出しの指定::フレームダンプ指定, フレームの書き出しの指定::書き出す画像};
 
-use super::{布の作り方, 描画対象の並べ方, 遊ぶゲームの指定, ストリーミング起動設定};
-use super::{報告の起動設定def::報告の起動設定, 起動時のシーンの起動設定def::起動時のシーンの起動設定, ホストの上書きの起動設定def::ホストの上書きの起動設定};
+use super::{ストリーミング起動設定, 布の作り方, 描画対象の並べ方, 遊ぶゲームの指定};
+use super::{ホストの上書きの起動設定def::ホストの上書きの起動設定, 報告の起動設定def::報告の起動設定, 起動時のシーンの起動設定def::起動時のシーンの起動設定};
 use crate::app::frame::描画の計測つまみ;
 
 /// CLI引数から得た起動設定。
@@ -40,18 +40,18 @@ use crate::app::frame::描画の計測つまみ;
 /// - `ホストの上書き`: ホストの上書きへ写る指定(ライティング・シャドウ計測・平行移動・選別・時間帯・局所可視性・時間再構成・ポスト処理・深度プリパス方式)。
 pub(crate) struct 起動設定 {
     pub(crate) モード: 起動モード,
-    pub(crate) 起動時シーン: 起動時のシーンの起動設定,                                // 起動時に読む世界と置き場
-    pub(crate) 描画対象の並べ方: 描画対象の並べ方,                                    // --object-count / --reverse-draw-order が決める
-    pub(crate) 報告: 報告の起動設定,                                                  // --report-* の有無
-    pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>,                      // --lod-probe-step <メートル>
-    pub(crate) 計測つまみ: 描画の計測つまみ,                                          // --debug-cascade-bands / --debug-shadow-loss / --no-shadow-casters
-    pub(crate) フレームダンプ先: フレームダンプ指定,                                  // --dump-frame / --dump-hdr-frame。既定は指定なし
+    pub(crate) 起動時シーン: 起動時のシーンの起動設定,           // 起動時に読む世界と置き場
+    pub(crate) 描画対象の並べ方: 描画対象の並べ方,               // --object-count / --reverse-draw-order が決める
+    pub(crate) 報告: 報告の起動設定,                             // --report-* の有無
+    pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>, // --lod-probe-step <メートル>
+    pub(crate) 計測つまみ: 描画の計測つまみ,                     // --debug-cascade-bands / --debug-shadow-loss / --no-shadow-casters
+    pub(crate) フレームダンプ先: フレームダンプ指定,             // --dump-frame / --dump-hdr-frame。既定は指定なし
     pub(crate) 読み戻し検収: 読み戻し検収起動設定,
-    pub(crate) 露出: blitz_appearance::露出倍率,                                      // --exposure <倍率>。既定1.0
-    pub(crate) ブレンド: super::アニメーションのブレンド係数,                         // --blend <0..1>。既定0.0
-    pub(crate) 布の作り方: 布の作り方,                                                // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
-    pub(crate) 検証計画: super::検証計画指定,                                         // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
-    pub(crate) ストリーミング: ストリーミング起動設定,                                // チャンクストリーミングの有効化と容量上限。既定は無効
-    pub(crate) 遊ぶゲーム: 遊ぶゲームの指定,                                          // --game。無指定はゲームを遊ばない
-    pub(crate) ホストの上書き: ホストの上書きの起動設定,                              // ホストの上書きへ写る指定の群
+    pub(crate) 露出: blitz_appearance::露出倍率,              // --exposure <倍率>。既定1.0
+    pub(crate) ブレンド: super::アニメーションのブレンド係数, // --blend <0..1>。既定0.0
+    pub(crate) 布の作り方: 布の作り方,                        // --cloth / --cloth-cape / --cloth-xpbd-reference / --cloth-xpbd-reference-below-floor (+ -bending / -shape)。既定なし
+    pub(crate) 検証計画: super::検証計画指定,                 // --window-rebuild / --shader-reload / --bundle-roundtrip / --scene-rect / --ui-only-alternation
+    pub(crate) ストリーミング: ストリーミング起動設定,        // チャンクストリーミングの有効化と容量上限。既定は無効
+    pub(crate) 遊ぶゲーム: 遊ぶゲームの指定,                  // --game。無指定はゲームを遊ばない
+    pub(crate) ホストの上書き: ホストの上書きの起動設定,      // ホストの上書きへ写る指定の群
 }

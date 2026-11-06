@@ -1,10 +1,10 @@
 //! メッシュに任意で付くスキン頂点属性の並びを読む工程。受け取るのは読取位置と頂点数、返すのは頂点数と同じ長さの属性列または不在である。
 //! 触れるのは`スキン頂点属性一覧`だけであり、属性数が頂点数と一致するという不変条件をこの工程が守る。
 
-use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError, スキンの読み書きError};
 use super::super::bytes::読取位置;
 use super::super::メッシュ要素のバイト長::スキン頂点属性長;
 use crate::asset::スキン頂点属性def::スキン頂点属性;
+use crate::asset::実行時形式::{シーン内容の読み書きError, スキンの読み書きError, バイト列の読み書きError};
 
 pub(super) fn try_読む(入力: &mut 読取位置<'_>, 頂点数: usize) -> Result<Option<Vec<スキン頂点属性>>, シーン内容の読み書きError> {
     match 入力.try_u8()? {

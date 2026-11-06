@@ -1,10 +1,10 @@
 //! インスタンス群の配置列と境界を読む。個体1件はチャンクの基準原点からの相対のTRSであり、境界は群の包囲領域と原型の境界球である。
 //! 値の検査は`個体配置`・`軸平行包囲領域`・`境界球`の生成関数が持つため、ここは並びの復元だけを行う。
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::bytes::読取位置;
 use super::super::メッシュ要素のバイト長::個体配置長;
 use crate::asset::instance::{個体配置, 境界球, 群境界, 軸平行包囲領域};
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
 pub(in crate::asset::実行時形式::scene) fn try_配置列を読む(入力: &mut 読取位置<'_>) -> Result<Vec<個体配置>, シーン内容の読み書きError> {
     let 個体数 = 入力.try_件数(個体配置長)?;

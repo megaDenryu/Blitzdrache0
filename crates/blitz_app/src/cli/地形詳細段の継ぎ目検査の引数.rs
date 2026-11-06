@@ -6,7 +6,7 @@ use blitz_engine::チャンク座標;
 use blitz_render::地形詳細段;
 
 use super::値の引数::try_次の値を読む;
-use super::{詳細段継ぎ目検査設定, ストリーミングの指定の解析Error};
+use super::{ストリーミングの指定の解析Error, 詳細段継ぎ目検査設定};
 
 pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<詳細段継ぎ目検査設定, ストリーミングの指定の解析Error> {
     let x1 = try_成分を読む(引数, "--lod-crack-pair", "一方X")?;

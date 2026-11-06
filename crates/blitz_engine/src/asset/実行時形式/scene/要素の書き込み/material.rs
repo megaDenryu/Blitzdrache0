@@ -1,12 +1,12 @@
 //! 版1から版3の材質1件を書く。材質特徴集合を持たない並びであり、材質スロット0の単一材質しか表せない。
 //! 材質集合を受け取って1件だけを書くのは、複数材質を表せない版がそれを無言で切り捨てないためである。
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
 use super::texture::版4までのテクスチャを書く as テクスチャを書く;
 use super::材質の要素::{try_係数を書く, 金属粗さPBRの種別番号};
 use crate::asset::マテリアルデータdef::マテリアルデータ;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::材質スロットの識別子::材質スロットID;
 use crate::asset::材質集合def::材質集合;
 

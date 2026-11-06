@@ -4,8 +4,8 @@
 //! 種別ごとの語彙へ置くのは、高さ場の実行時形式のエラーと同じ理由である
 //! (参照: `高さ場の実行時形式の読み書きerrordef.rs`)。
 
-use super::アセットの実行時形式の読み書きError;
 use super::scene::シーン内容の読み書きError;
+use super::アセットの実行時形式の読み書きError;
 use super::バイト列の読み書きerrordef::バイト列の読み書きError;
 use super::共通ヘッダーの読み書きerrordef::共通ヘッダーの読み書きError;
 use crate::asset::テクスチャの格納::格納済みテクスチャの生成Error;

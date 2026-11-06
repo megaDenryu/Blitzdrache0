@@ -1,8 +1,8 @@
 //! 高さ場を版1内容へ決定的に書く。並びは諸元・標本の順であり、標本は高さ場の保持順(南が外側、東が内側)をそのまま使う。
 //! 保持順をそのまま使うため、同じ高さ場からは常に同じバイト列を得る。
 
-use crate::asset::実行時形式::バイト列の読み書きError;
 use super::super::scene::bytes::書込先;
+use crate::asset::実行時形式::バイト列の読み書きError;
 use crate::高さ場::高さ場;
 
 pub(super) fn try_高さ場内容を書く(高さ場: &高さ場) -> Result<Vec<u8>, バイト列の読み書きError> {

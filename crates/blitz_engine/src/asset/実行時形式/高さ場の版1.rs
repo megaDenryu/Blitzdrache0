@@ -6,9 +6,9 @@ mod read;
 #[path = "高さ場の版1/write.rs"]
 mod write;
 
-use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use super::高さ場の実行時形式の読み書きerrordef::高さ場の実行時形式の読み書きError;
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセット形式版, 実行時アセットKind};
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use crate::高さ場::高さ場;
 
 pub fn try_高さ場を実行時形式へ格納する(高さ場: &高さ場) -> Result<Vec<u8>, 高さ場の実行時形式の読み書きError> {

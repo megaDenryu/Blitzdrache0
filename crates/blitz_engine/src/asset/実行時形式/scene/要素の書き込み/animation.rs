@@ -3,7 +3,7 @@
 #[path = "animation/channel.rs"]
 mod channel;
 
-use crate::asset::実行時形式::{シーン内容の読み書きError, アニメーションの読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError};
 use blitz_math::{クォータニオン, 位置, 軸ごとの倍率};
 
 use super::super::bytes::書込先;
@@ -25,7 +25,8 @@ fn try_クリップを書く(出力: &mut 書込先, クリップ: &アニメー
         return Err(アニメーションの読み書きError::アニメーションジョイント数不一致 {
             チャンネル数: クリップ.ジョイントチャンネル一覧().len(),
             ジョイント数,
-        }.into());
+        }
+        .into());
     }
     出力.try_件数(クリップ.名前().len())?;
     出力.バイト列(クリップ.名前().as_bytes());

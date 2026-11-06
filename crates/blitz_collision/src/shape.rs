@@ -50,10 +50,10 @@ mod 大域の箱の成分;
 mod 大域の箱の覆い;
 #[path = "shape/大域の軸平行の直方体def.rs"]
 mod 大域の軸平行の直方体def;
-#[path = "shape/局所の変位の方向.rs"]
-mod 局所の変位の方向;
 #[path = "shape/局所の位置の求解.rs"]
 mod 局所の位置の求解;
+#[path = "shape/局所の変位の方向.rs"]
+mod 局所の変位の方向;
 #[path = "shape/局所の変位の求解.rs"]
 mod 局所の変位の求解;
 #[path = "shape/局所の箱の覆い.rs"]

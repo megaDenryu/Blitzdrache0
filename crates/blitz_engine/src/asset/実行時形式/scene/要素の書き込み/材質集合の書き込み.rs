@@ -2,9 +2,9 @@
 //! テクスチャの並びと材質の種別の選択肢だけが版で変わるため、その2つの書き方を引数で受け取り、材質集合の並びはここが1つだけ持つ。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質特徴集合の初期確定」
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::bytes::書込先;
 use super::版ごとの要素の書き方def::版ごとの要素の書き方;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::材質集合def::材質集合;
 
 pub(in crate::asset::実行時形式::scene) fn try_書く(出力: &mut 書込先, 材質集合: &材質集合, 書き方: 版ごとの要素の書き方) -> Result<(), シーン内容の読み書きError> {

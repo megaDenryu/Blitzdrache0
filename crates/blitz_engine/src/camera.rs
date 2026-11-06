@@ -10,10 +10,10 @@ mod intent;
 mod position;
 #[path = "camera/projection.rs"]
 mod projection;
-#[path = "camera/カメラの操作意図の生成errordef.rs"]
-mod カメラの操作意図の生成errordef;
 #[path = "camera/オービットの角度def.rs"]
 mod オービットの角度def;
+#[path = "camera/カメラの操作意図の生成errordef.rs"]
+mod カメラの操作意図の生成errordef;
 #[path = "camera/カメラ相対ビュー射影の変換errordef.rs"]
 mod カメラ相対ビュー射影の変換errordef;
 #[path = "camera/注視点からの距離def.rs"]
@@ -47,11 +47,11 @@ pub use 視線と画面の向きdef::視線と画面の向き;
 use blitz_math::{メートル, ラジアン, ワールド};
 
 pub use intent::カメラの操作意図;
+use オービットの角度def::オービットの角度;
 pub use カメラの操作意図の生成errordef::カメラの操作意図の生成Error;
 pub use カメラ相対ビュー射影の変換errordef::カメラ相対ビュー射影の変換Error;
-pub use 注視点からの距離def::表示距離の書き換えError;
-use オービットの角度def::オービットの角度;
 use 注視点からの距離def::注視点からの距離;
+pub use 注視点からの距離def::表示距離の書き換えError;
 
 /// 注視点中心に回り込む視点。角度(ヨー・ピッチ・ピッチの範囲)と距離(理想距離・表示距離)は、不変条件を守る部分構造が持つ。
 /// 理想距離はカメラ操作が決める距離であり、表示距離は視点のワールド位置を実際に求める距離である。

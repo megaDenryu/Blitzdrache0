@@ -18,7 +18,7 @@ pub(super) struct 動く形の木の親子の連なり {
 impl 動く形の木の親子の連なり {
     pub(super) fn empty() -> Self {
         Self {
-            置き場: 動く形の木のノード置き場::empty(),
+            置き場: 動く形の木のノード置き場::empty()
         }
     }
 

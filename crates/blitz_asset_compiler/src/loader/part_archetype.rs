@@ -15,8 +15,8 @@
 use blitz_engine::アセットID;
 
 use super::archetype::原型ソース;
-use super::{document, mesh, 材質スロット};
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
+use super::{document, mesh, 材質スロット};
 use crate::error::ソースのglTFのreadError;
 
 impl ソースアセットの読み込み係<'_> {

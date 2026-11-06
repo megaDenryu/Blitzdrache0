@@ -3,7 +3,7 @@
 #[path = "animation/channel.rs"]
 mod channel;
 
-use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError, アニメーションの読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use blitz_math::{クォータニオン, ローカル, 位置, 秒, 軸ごとの倍率};
 
 use super::super::bytes::読取位置;

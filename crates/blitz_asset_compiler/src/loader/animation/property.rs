@@ -59,8 +59,5 @@ fn try_時刻列を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Re
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
-    読み取り器
-        .read_inputs()
-        .map(Iterator::collect)
-        .ok_or_else(|| ソースのglTFのreadError::解析失敗("アニメーション入力の読み取りに失敗した".to_string()))
+    読み取り器.read_inputs().map(Iterator::collect).ok_or_else(|| ソースのglTFのreadError::解析失敗("アニメーション入力の読み取りに失敗した".to_string()))
 }

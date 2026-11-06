@@ -9,9 +9,9 @@
 
 use super::super::presentation::描画の始まりに行うこと;
 use super::super::ウインドウの描画先の表def::ウインドウの在りか;
+use super::super::シェーダー定数の書き込み::視点のシェーダー定数の書き込み方;
 use super::super::フレーム進行def::フレームスロット資源;
 use super::super::レンダラー;
-use super::super::シェーダー定数の書き込み::視点のシェーダー定数の書き込み方;
 use super::super::描画の計測def::CPU区間時計;
 use super::描くウインドウdef::{描くウインドウ, 描く視点の照合};
 use crate::error::レンダラーError;

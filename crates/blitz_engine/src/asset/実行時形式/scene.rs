@@ -33,11 +33,13 @@ pub(crate) mod 要素の書き込み;
 #[path = "scene/要素の読み取り.rs"]
 pub(super) mod 要素の読み取り;
 
-pub use シーン内容の読み書きerrordef::{アニメーションの読み書きError, シーン内容の読み書きError, スキンの読み書きError, メッシュの読み書きError, 描画対象の読み書きError, 材質の読み書きError};
+pub use シーン内容の読み書きerrordef::{
+    アニメーションの読み書きError, シーン内容の読み書きError, スキンの読み書きError, メッシュの読み書きError, 描画対象の読み書きError, 材質の読み書きError
+};
 
-use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use super::{try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
 use crate::asset::シーンデータdef::シーンデータ;
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
 pub fn try_シーンを実行時形式へ格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
     v7::try_シーン内容を格納する(シーン)
@@ -51,7 +53,8 @@ pub fn try_実行時形式からシーンを読む(バイト列: &[u8]) -> Resul
             return Err(共通ヘッダーの読み書きError::アセット種別不一致 {
                 期待: 実行時アセットKind::シーン.番号(),
                 実際: 種別.番号(),
-            }.into());
+            }
+            .into());
         }
     }
     match アセット.形式版 {

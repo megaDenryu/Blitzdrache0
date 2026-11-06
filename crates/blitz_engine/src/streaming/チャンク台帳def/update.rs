@@ -6,9 +6,7 @@ use super::チャンク台帳の項目def::不要の反映結果;
 use super::{チャンク台帳, チャンク台帳の項目};
 use crate::チャンク座標;
 
-use crate::streaming::{
-    チャンク予算候補def::チャンク予算候補, チャンク台帳の更新errordef::チャンク台帳の更新Error, チャンク要求def::チャンク要求, チャンク集合差分def::チャンク集合差分
-};
+use crate::streaming::{チャンク予算候補def::チャンク予算候補, チャンク台帳の更新errordef::チャンク台帳の更新Error, チャンク要求def::チャンク要求, チャンク集合差分def::チャンク集合差分};
 
 impl チャンク台帳 {
     pub fn try_apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {

@@ -77,9 +77,7 @@ fn try_方式を読む(語: &str) -> Result<XPBD並列方式, 検収の指定の
         "atomic" => Ok(XPBD並列方式::原子加算),
         "coloring" => Ok(XPBD並列方式::グラフ彩色),
         "two-stage" => Ok(XPBD並列方式::二段階),
-        _ => Err(検収の指定の解析Error::XPBD並列方式計測の指定不正(
-            format!("{方式の引数名}はatomic・coloring・two-stageのどれかである({語})"),
-        )),
+        _ => Err(検収の指定の解析Error::XPBD並列方式計測の指定不正(format!("{方式の引数名}はatomic・coloring・two-stageのどれかである({語})"))),
     }
 }
 

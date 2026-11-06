@@ -5,8 +5,8 @@ mod read;
 #[path = "チャンク目録の版2/write.rs"]
 mod write;
 
-use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式版, 実行時アセットKind};
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 use crate::streaming::チャンク目録;
 
 pub fn try_チャンク目録を実行時形式へ格納する(目録: &チャンク目録) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
@@ -27,7 +27,8 @@ pub fn try_実行時形式からチャンク目録を読む(バイト列: &[u8])
             Err(共通ヘッダーの読み書きError::アセット種別不一致 {
                 期待: 実行時アセットKind::チャンク目録.番号(),
                 実際: 種別.番号(),
-            }.into())
+            }
+            .into())
         }
     }
 }

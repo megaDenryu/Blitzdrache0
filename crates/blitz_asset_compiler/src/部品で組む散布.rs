@@ -22,8 +22,8 @@ use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::チャンク座標;
 
 use crate::error::アセットのコンパイルError;
-use crate::placement::{try_根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
 use crate::loader::ソースアセットの読み込み係;
+use crate::placement::{try_根の配置列を散らす, 部品で組む散布の指定, 配置の混合の通し番号};
 use crate::地面へ置く係def::地面へ置く係;
 use crate::組み立てに使う部品::部品と原型の対応List;
 use crate::置いた個体の数def::散らした種類の名前;
@@ -53,7 +53,9 @@ impl 散らした部品の集約 {
     }
 
     /// 展開した集約を、部品の種類ごとの群にする。先頭の描画対象番号から1つずつ配る。
-    pub(crate) fn try_群にする(&self, 読み込み係: &ソースアセットの読み込み係<'_>, 所有チャンク: チャンク座標, 先頭の描画対象番号: u64) -> Result<部品ごとの群List, アセットのコンパイルError> {
+    pub(crate) fn try_群にする(
+        &self, 読み込み係: &ソースアセットの読み込み係<'_>, 所有チャンク: チャンク座標, 先頭の描画対象番号: u64
+    ) -> Result<部品ごとの群List, アセットのコンパイルError> {
         groups::try_calc集約の群(読み込み係, 所有チャンク, 先頭の描画対象番号, &self.部品一式, &self.集約)
     }
 }

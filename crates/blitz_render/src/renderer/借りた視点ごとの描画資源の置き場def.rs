@@ -23,7 +23,7 @@ use crate::映し方と描き方def::{完全な描き方の資源で描く描き
 pub struct 借りた視点ごとの描画資源の置き場<'a> {
     pub(in crate::renderer) 装置: &'a GPUの装置,
     pub(in crate::renderer) 転送環境: &'a 転送実行環境,
-    pub(in crate::renderer) フレーム構成: &'a フレーム構成, // 残しておく3Dの絵が要る後処理を組んだかを読む
+    pub(in crate::renderer) フレーム構成: &'a フレーム構成,               // 残しておく3Dの絵が要る後処理を組んだかを読む
     pub(in crate::renderer) 共有の描画資源: &'a 全視点で共有する描画資源, // 視点の資源が割り当てるセットレイアウトと、点光源の影・描画段階資源・粒子
     pub(in crate::renderer) 置き場: &'a mut 視点ごとの描画資源の置き場,
 }

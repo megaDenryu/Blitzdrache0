@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断22」
 
 use super::super::ウインドウの描画先の表def::{ウインドウの在りか, ウインドウの描画先の表};
-use super::super::描画の計測def::描画の計測;
 use super::super::一フレームの描画::描くウインドウdef::取得したウインドウ;
+use super::super::描画の計測def::描画の計測;
 use crate::error::レンダラーError;
 use crate::extent::{シーンを描く矩形, 提示の寸法とシーンを描く矩形};
 use crate::ui描画データ::UI描画データ;

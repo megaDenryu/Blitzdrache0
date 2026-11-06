@@ -21,7 +21,7 @@ pub struct 走査したソース群 {
 impl 走査したソース群 {
     pub fn new(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Self {
         Self {
-            探索の材料: 定義の探索の材料::new(ソース一覧),
+            探索の材料: 定義の探索の材料::new(ソース一覧)
         }
     }
 

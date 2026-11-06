@@ -3,10 +3,10 @@
 //!
 //! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「2.3 読み取りが拒むもの」
 
-use crate::{バイト列の読み書きError, シーン内容の読み書きError};
 use crate::テクスチャの格納::格納済みテクスチャの生成Error;
 use crate::テストツール::実行時シーンの複数材質のバイト位置test準備 as 位置;
 use crate::{try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, アセットの実行時形式の読み書きError, シーンデータ, 材質割当の確認Error, 材質集合の生成Error};
+use crate::{シーン内容の読み書きError, バイト列の読み書きError};
 
 /// 壊した位置と、そこへ書くu32の値の組。
 type 書き換え = (usize, u32);

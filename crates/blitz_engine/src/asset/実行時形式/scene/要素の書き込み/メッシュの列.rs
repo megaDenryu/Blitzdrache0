@@ -2,9 +2,9 @@
 //! 段1件の書き出しを呼び出し元から受けるのは、版によってメッシュの並びが違うためであり、
 //! 版の判別をこの工程が持つとメッシュの並びを決める箇所が2つに増える。
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::メッシュデータdef::メッシュデータ;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
 type 段の書き出し = fn(&mut 書込先, &メッシュデータ, Option<usize>) -> Result<(), シーン内容の読み書きError>;
 

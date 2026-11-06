@@ -1,7 +1,7 @@
 //! 一辺と項目を決定的な座標順で版2のチャンク目録へ書く。
 
-use crate::asset::実行時形式::バイト列の読み書きError;
 use super::super::scene::bytes::書込先;
+use crate::asset::実行時形式::バイト列の読み書きError;
 use crate::streaming::チャンク目録;
 
 pub(super) fn try_チャンク目録内容を書く(目録: &チャンク目録) -> Result<Vec<u8>, バイト列の読み書きError> {

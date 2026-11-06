@@ -1,8 +1,8 @@
 //! インスタンス群の配置列と境界を書く。読み取り側と同じ並び(平行移動3・回転4・スケール3、包囲領域6、境界球4)で出す。
 
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::bytes::書込先;
 use crate::asset::instance::{個体配置, 群境界};
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
 pub(crate) fn try_配置列を書く(出力: &mut 書込先, 配置一覧: &[個体配置]) -> Result<(), シーン内容の読み書きError> {
     出力.try_件数(配置一覧.len())?;

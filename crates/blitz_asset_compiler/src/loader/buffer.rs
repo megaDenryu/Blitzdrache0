@@ -10,9 +10,7 @@ use crate::error::ソースのglTFのreadError;
 
 use super::file::try_外部ファイルを読む;
 
-pub(super) fn try_バッファ一覧を解決する(
-    文書: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>
-) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), ソースのglTFのreadError> {
+pub(super) fn try_バッファ一覧を解決する(文書: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), ソースのglTFのreadError> {
     let mut 結果 = Vec::with_capacity(文書.buffers().len());
     let mut 参照パス一覧 = Vec::new();
     for バッファ in 文書.buffers() {

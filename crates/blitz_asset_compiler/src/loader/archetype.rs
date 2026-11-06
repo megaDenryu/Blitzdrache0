@@ -9,8 +9,8 @@ use std::path::PathBuf;
 use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
 use super::document::開いた文書;
-use super::{archetype_material, document, mesh, 材質スロット};
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
+use super::{archetype_material, document, mesh, 材質スロット};
 use crate::error::ソースのglTFのreadError;
 use crate::テクスチャの格納::テクスチャ格納の方式;
 

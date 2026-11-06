@@ -11,9 +11,9 @@ use blitz_engine::シーンデータ;
 use super::numbering::固定物を置いたシーンの採番;
 use super::固定物を置いた地形の指定;
 use crate::error::アセットのコンパイルError;
+use crate::地面へ置く係def::地面へ置く係;
 use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::置いた個体の数def::{散らした種類の名前, 種類ごとの置いた個体の数, 置いた個体の数};
-use crate::地面へ置く係def::地面へ置く係;
 use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象};
 
 /// 地面の描画対象番号。1つの高さ格子が1つの描画対象になるため常にこの値であり、固定物はこの次から番号を取る。

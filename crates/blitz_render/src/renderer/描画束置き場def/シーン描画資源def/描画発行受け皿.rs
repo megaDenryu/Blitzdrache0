@@ -14,12 +14,12 @@ mod sort;
 mod tally;
 #[path = "描画発行受け皿/作業領域更新入力def.rs"]
 mod 作業領域更新入力def;
-#[path = "描画発行受け皿/束縛した材質の世代def.rs"]
-mod 束縛した材質の世代def;
 #[path = "描画発行受け皿/描画対象の材料def.rs"]
 pub(super) mod 描画対象の材料def;
 #[path = "描画発行受け皿/描画段階の発行.rs"]
 mod 描画段階の発行;
+#[path = "描画発行受け皿/束縛した材質の世代def.rs"]
+mod 束縛した材質の世代def;
 #[path = "描画発行受け皿/点光源の影の発行.rs"]
 mod 点光源の影の発行;
 

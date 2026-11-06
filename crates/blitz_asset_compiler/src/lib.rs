@@ -29,10 +29,10 @@ mod テクスチャの格納;
 mod テストツール;
 #[path = "固定物を置く場所の指定def.rs"]
 mod 固定物を置く場所の指定def;
-#[path = "地面へ置く係def.rs"]
-mod 地面へ置く係def;
 #[path = "地表材質.rs"]
 mod 地表材質;
+#[path = "地面へ置く係def.rs"]
+mod 地面へ置く係def;
 #[path = "実行時形式へのコンパイル.rs"]
 mod 実行時形式へのコンパイル;
 #[path = "建物の格子のソース.rs"]
@@ -75,7 +75,7 @@ pub use blitz_terrain_bake::{
     try_高さ格子を切り出す, 地形の焼きError, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子エラー, 高さ格子諸元
 };
 pub use compile::コンパイル済みシーン;
-pub use error::{ソースのglTFのreadError, アセットのコンパイルError};
+pub use error::{アセットのコンパイルError, ソースのglTFのreadError};
 pub use loader::{
     原型ソース, 接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログの読み込みError, 部品カタログの読み込み係
 };

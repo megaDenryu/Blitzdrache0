@@ -10,8 +10,8 @@ use std::path::PathBuf;
 use blitz_engine::{アセットID, チャンク座標, 描画対象ID, 描画対象データ, 描画形状};
 use blitz_math::{ローカル, ワールド, 変換};
 
-use super::{document, mesh, 材質スロット};
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
+use super::{document, mesh, 材質スロット};
 use crate::error::ソースのglTFのreadError;
 
 impl ソースアセットの読み込み係<'_> {

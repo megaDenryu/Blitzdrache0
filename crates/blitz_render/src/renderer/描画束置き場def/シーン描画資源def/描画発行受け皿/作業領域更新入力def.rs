@@ -6,11 +6,11 @@
 
 use blitz_math::大域ワールド位置;
 
+use super::束縛した材質の世代def::束縛した材質の世代;
 use crate::renderer::描画束置き場def::描画対象に付けたスキンと布def::スキン済み頂点の差し替え先;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::パイプライン台帳::材質描画族パイプライン台帳;
-use super::束縛した材質の世代def::束縛した材質の世代;
 use crate::フレーム描画入力def::{プリミティブ発行受け皿, 動く個体の大域の位置と向きの指定, 影のキャスター指定};
 use crate::可視個体の選別::可視個体選択一覧;
 use crate::地形の詳細段::地形詳細段選択;

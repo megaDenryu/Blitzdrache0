@@ -21,8 +21,8 @@ mod 視点からのクラスタ写像の組み立て;
 
 use blitz_math::{クリップ, ワールド, 変換};
 
-use super::描画段階資源def::描画段階資源;
 use super::完全な描き方で描く映し方def::完全な描き方で描く映し方;
+use super::描画段階資源def::描画段階資源;
 use super::視点ごとの描画資源の表def::{確かめた視点の位置, 視点ごとの描画資源の表};
 use crate::cascade::多段;
 use crate::error::レンダラーError;

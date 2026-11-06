@@ -1,6 +1,6 @@
 //! 1つの任意キーフレームチャンネルを検証して読む。
 
-use crate::asset::実行時形式::{バイト列の読み書きError, シーン内容の読み書きError, アニメーションの読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use blitz_math::秒;
 
 use super::super::super::bytes::読取位置;
@@ -9,9 +9,7 @@ use crate::asset::{キーフレームのチャンネル::チャンネル, 補間
 const 時刻長: usize = 4;
 
 pub(super) fn try_読む<値>(
-    入力: &mut 読取位置<'_>,
-    値バイト長: usize,
-    mut 値を読む: impl FnMut(&mut 読取位置<'_>) -> Result<値, シーン内容の読み書きError>,
+    入力: &mut 読取位置<'_>, 値バイト長: usize, mut 値を読む: impl FnMut(&mut 読取位置<'_>) -> Result<値, シーン内容の読み書きError>
 ) -> Result<Option<チャンネル<値>>, シーン内容の読み書きError> {
     match 入力.try_u8()? {
         0 => Ok(None),

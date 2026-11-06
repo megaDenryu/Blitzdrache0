@@ -14,31 +14,31 @@ mod load_dispatch;
 mod 世界の入れ替え;
 #[path = "coordinator/予算候補の見積係def.rs"]
 mod 予算候補の見積係def;
-#[path = "coordinator/準備済みデータ.rs"]
-mod 準備済みデータ;
 #[path = "coordinator/収容規則def.rs"]
 mod 収容規則def;
-#[path = "coordinator/転送量の累計def.rs"]
-mod 転送量の累計def;
+#[path = "coordinator/準備済みデータ.rs"]
+mod 準備済みデータ;
 #[path = "coordinator/読込済みチャンクの内容の保管def.rs"]
 mod 読込済みチャンクの内容の保管def;
 #[path = "coordinator/読込済みチャンクの形の読み取りdef.rs"]
 mod 読込済みチャンクの形の読み取りdef;
+#[path = "coordinator/転送量の累計def.rs"]
+mod 転送量の累計def;
 
 pub use 読込済みチャンクの形の読み取りdef::読込済みチャンクの形の読み取り;
 
 use blitz_math::大域ワールド位置;
 
 use super::{
-    coordinator_error::ストリーミング調停Error, coordinator_progress::ストリーミング進行, coordinator_settings::ストリーミング調停設定, loader::チャンク読込器, ストリーミング予算def::ストリーミング予算, ストリーミング転送量def::ストリーミング転送量, チャンク台帳def::チャンク台帳,
-    チャンク状態def::チャンク状態, チャンク目録def::チャンク目録,
+    coordinator_error::ストリーミング調停Error, coordinator_progress::ストリーミング進行, coordinator_settings::ストリーミング調停設定, loader::チャンク読込器, ストリーミング予算def::ストリーミング予算, ストリーミング転送量def::ストリーミング転送量,
+    チャンク台帳def::チャンク台帳, チャンク状態def::チャンク状態, チャンク目録def::チャンク目録,
 };
 use crate::{カタログ, チャンク座標};
 use generation::世代状態;
 use 予算候補の見積係def::予算候補の見積係;
 use 収容規則def::収容規則;
-use 転送量の累計def::転送量の累計;
 use 読込済みチャンクの内容の保管def::読込済みチャンクの内容の保管;
+use 転送量の累計def::転送量の累計;
 
 pub struct ストリーミング調停 {
     見積係: 予算候補の見積係,

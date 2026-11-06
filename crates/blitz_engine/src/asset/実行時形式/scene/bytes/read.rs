@@ -2,7 +2,6 @@
 
 use crate::asset::実行時形式::バイト列の読み書きError;
 
-
 pub(crate) struct 読取位置<'a>(&'a [u8]);
 
 impl<'a> 読取位置<'a> {

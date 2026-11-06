@@ -5,12 +5,12 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::{共通ヘッダーの読み書きError, バイト列の読み書きError, シーン内容の読み書きError, 描画対象の読み書きError};
 use crate::テストツール::静的物理形状を持つシーンtest準備::形状を持つシーン;
 use crate::静的物理形状::静的物理形状の生成Error;
 use crate::{
     try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, アセットの実行時形式の読み書きError, インスタンス群の生成Error, シーンデータ, チャンクの基準原点からの許容メートル
 };
+use crate::{シーン内容の読み書きError, バイト列の読み書きError, 共通ヘッダーの読み書きError, 描画対象の読み書きError};
 
 // 共通の先頭の長さ。内容の先頭はこのバイト数の後ろから始まる。
 const ヘッダー長: usize = 24;

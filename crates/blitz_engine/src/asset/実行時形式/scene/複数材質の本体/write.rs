@@ -2,7 +2,7 @@
 //! 版4の並びを書く工程はブロック圧縮のテクスチャを表せず、版5までの並びは地表の層の重ね合わせを表せないため、
 //! その組み合わせは、工程の側で型付きエラーとして拒まれる。
 
-use crate::asset::実行時形式::{シーン内容の読み書きError, 描画対象の読み書きError, アニメーションの読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, 描画対象の読み書きError};
 use std::collections::HashSet;
 
 use super::super::bytes::書込先;

@@ -15,8 +15,8 @@
 
 use blitz_math::{ワールド, 位置};
 
-use super::全視点で共有する描画資源def::全視点で共有する描画資源;
 use super::フレーム進行def::フレーム進行;
+use super::全視点で共有する描画資源def::全視点で共有する描画資源;
 use super::完全な描き方で描く映し方def::完全な描き方で描く映し方;
 use super::視点ごとの描画資源def::視点ごとの描画資源;
 use super::視点ごとの描画資源の番号;
@@ -35,7 +35,7 @@ use crate::自動露出::自動露出の観測;
 pub struct 検収が読み戻すために借りたレンダラー<'a> {
     pub(in crate::renderer) 装置: &'a GPUの装置,
     pub(in crate::renderer) 転送環境: &'a 転送実行環境,
-    pub(in crate::renderer) フレーム進行: &'a フレーム進行, // クラスタの格子を読む直近に描いたスロット
+    pub(in crate::renderer) フレーム進行: &'a フレーム進行,               // クラスタの格子を読む直近に描いたスロット
     pub(in crate::renderer) 共有の描画資源: &'a 全視点で共有する描画資源, // 布を持つ描画束置き場
     pub(in crate::renderer) 視点ごとの描画資源の置き場: &'a 視点ごとの描画資源の置き場,
 }

@@ -14,10 +14,10 @@ mod 可視判定の検収の配置;
 mod 地形同居の群def;
 #[path = "vegetation/地形同居の配置.rs"]
 mod 地形同居の配置;
-#[path = "vegetation/植生の世界kinddef.rs"]
-mod 植生の世界kinddef;
 #[path = "vegetation/床のシーン.rs"]
 mod 床のシーン;
+#[path = "vegetation/植生の世界kinddef.rs"]
+mod 植生の世界kinddef;
 #[path = "vegetation/群の描画対象.rs"]
 pub(crate) mod 群の描画対象;
 
@@ -30,8 +30,8 @@ use crate::compile::コンパイル済みシーン;
 use crate::error::アセットのコンパイルError;
 use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
 use crate::組み立てたシーンdef::組み立てたシーン;
-use 群の描画対象::原型1つ分の群;
 use 床のシーン::{calc床の描画対象, 群の描画対象番号};
+use 群の描画対象::原型1つ分の群;
 
 impl ソースアセットのコンパイル係<'_> {
     /// 原型を読み、世界の種類が決める配置列で群を1つ作り、世界の種類が床を敷くなら影を受ける床を同じチャンクへ足して焼く。

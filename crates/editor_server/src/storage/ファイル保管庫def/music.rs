@@ -22,7 +22,9 @@ pub(super) struct 楽曲の保管係 {
 
 impl 楽曲の保管係 {
     pub(super) fn new(ディレクトリ: &編集データディレクトリ) -> Self {
-        Self { 楽曲置き場: ディレクトリ.楽曲置き場のパス().clone() }
+        Self {
+            楽曲置き場: ディレクトリ.楽曲置き場のパス().clone(),
+        }
     }
 
     pub(super) fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError> {

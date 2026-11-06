@@ -19,10 +19,10 @@ mod ウインドウの記録の材料;
 mod フレームで共有する書き込み;
 #[path = "draw_dispatch/フレームに1回の材料.rs"]
 mod フレームに1回の材料;
-#[path = "draw_dispatch/描く視点の材料集めdef.rs"]
-mod 描く視点の材料集めdef;
 #[path = "draw_dispatch/描き方に依らない視点の資源def.rs"]
 mod 描き方に依らない視点の資源def;
+#[path = "draw_dispatch/描く視点の材料集めdef.rs"]
+mod 描く視点の材料集めdef;
 #[path = "draw_dispatch/簡単な描き方の視点の記録の材料.rs"]
 mod 簡単な描き方の視点の記録の材料;
 #[path = "draw_dispatch/置いた視点の材料.rs"]

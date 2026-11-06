@@ -1,7 +1,7 @@
 //! トポロジカル順のジョイント階層とバインド情報を書く。
 
-use crate::asset::実行時形式::{シーン内容の読み書きError, スキンの読み書きError};
 use super::super::bytes::書込先;
+use crate::asset::実行時形式::{シーン内容の読み書きError, スキンの読み書きError};
 use crate::asset::{joint::ジョイント, static_trs::静的TRS, スキンデータdef::スキンデータ};
 
 pub(crate) fn try_書く(出力: &mut 書込先, スキン: Option<&スキンデータ>) -> Result<(), シーン内容の読み書きError> {
