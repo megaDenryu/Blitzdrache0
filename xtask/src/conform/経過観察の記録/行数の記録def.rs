@@ -5,8 +5,8 @@
 use std::path::Path;
 
 use super::error::記録の行のparseError;
-use super::行数の記録の区分def::行数の記録の区分;
 use super::表の行の読み方::try_parse欄;
+use crate::conform::行数の記録の区分def::行数の記録の区分;
 use crate::conform::走査した原文の一覧::斜線で揃えたパス;
 
 pub struct 行数の記録 {
@@ -31,7 +31,7 @@ impl 行数の記録 {
         }
         Ok(Self {
             パス: 斜線で揃えたパス::new(Path::new(パス)),
-            区分: 行数の記録の区分::try_from欄(区分)?,
+            区分: try_from区分の欄(区分)?,
             記録した行数: try_parse欄("記録した行数", 行数)?,
         })
     }
@@ -46,5 +46,14 @@ impl 行数の記録 {
 
     pub const fn 記録した行数(&self) -> usize {
         self.記録した行数
+    }
+}
+
+/// 区分の欄を決まった値へ読む。
+fn try_from区分の欄(欄: &str) -> Result<行数の記録の区分, 記録の行のparseError> {
+    match 欄 {
+        "判定を当てる" => Ok(行数の記録の区分::判定を当てる),
+        "宣言的データリテラル" => Ok(行数の記録の区分::宣言的データリテラル),
+        _ => Err(記録の行のparseError::区分が決まった値でない { 欄: 欄.to_string() }),
     }
 }

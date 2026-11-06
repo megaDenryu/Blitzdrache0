@@ -123,6 +123,8 @@ mod 規約の検査の入口;
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
 #[path = "conform/記録の状態def.rs"]
 pub(crate) mod 記録の状態def;
+#[path = "conform/行数の記録の区分def.rs"]
+pub(crate) mod 行数の記録の区分def;
 #[path = "conform/設計オントロジーの規約検査.rs"]
 pub(crate) mod 設計オントロジーの規約検査;
 #[path = "conform/走査した原文の一覧.rs"]
