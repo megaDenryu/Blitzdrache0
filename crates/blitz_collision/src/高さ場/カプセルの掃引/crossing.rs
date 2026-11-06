@@ -12,7 +12,7 @@ use super::error::カプセルの掃引の問い合わせError;
 use super::feature::地表に触れた特徴;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
 use super::触れた場所def::触れた場所;
-use super::触れ始める候補def::軸と特徴の最近接;
+use super::触れた場所def::軸と特徴の最近接;
 use crate::solver::軸の端;
 
 impl カプセルと三角形の接触の求解<'_> {

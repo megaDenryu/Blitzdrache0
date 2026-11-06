@@ -46,12 +46,8 @@ mod 半径の下限;
 mod 地表の三角形の内側;
 #[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]
 mod 掃引の走査が調べた範囲def;
-#[path = "カプセルの掃引/接触の向き.rs"]
-mod 接触の向き;
 #[path = "カプセルの掃引/触れた場所def.rs"]
 mod 触れた場所def;
-#[path = "カプセルの掃引/触れ始める候補def.rs"]
-mod 触れ始める候補def;
 #[cfg(test)]
 #[path = "カプセルの掃引/長さの上限の算術tests.rs"]
 mod 長さの上限の算術tests;
