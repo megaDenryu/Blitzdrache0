@@ -37,8 +37,8 @@ impl 読込済みチャンクの内容の保管 {
     }
 
     /// 準備済みシーンを持つ座標。順は不定であり、報告の整列は呼び出し側が行う。
-    pub(super) fn 準備済みの座標を集める(&self) -> Vec<チャンク座標> {
-        self.準備済みシーン.keys().copied().collect()
+    pub(super) fn 準備済みの座標(&self) -> impl Iterator<Item = チャンク座標> + '_ {
+        self.準備済みシーン.keys().copied()
     }
 
     /// 準備済みシーンと形状の両方を捨てる。必要でなくなって、GPUへ渡さずにCPUデータを破棄する座標に使う。
