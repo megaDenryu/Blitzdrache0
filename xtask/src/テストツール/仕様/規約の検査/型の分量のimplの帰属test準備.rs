@@ -59,7 +59,7 @@ fn 実装ブロック1件を集計する(見本: &実装の見本) -> 走査範�
 }
 
 fn 実装ブロックの帰属先一覧(計測: &走査範囲の型計測, 実装ブロックのファイル: &str) -> Vec<String> {
-    計測.型ごとの計測一覧.iter().filter(|型| 型.実装ファイルlist.contains(Path::new(実装ブロックのファイル))).map(|型| 型.所在.to_string()).collect()
+    計測.型ごとの計測list.iter().filter(|型| 型.実装ファイルlist.contains(Path::new(実装ブロックのファイル))).map(|型| 型.所在.to_string()).collect()
 }
 
 pub(super) fn 見本を確かめる(見本: &実装の見本) {

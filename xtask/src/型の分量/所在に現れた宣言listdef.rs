@@ -46,12 +46,12 @@ impl 所在に現れた宣言List {
     pub fn 文字列(&self) -> String {
         match self.分量list.as_slice() {
             [] => "宣言なし".to_string(),
-            [唯一の定義] => format!("{}{}", 唯一の定義.指標名(), 唯一の定義.件数()),
+            [唯一の定義] => 唯一の定義.to_string(),
             複数の定義 => format!("定義が{}件({})", 複数の定義.len(), self.分量ごとの文字列().join(" / ")),
         }
     }
 
     fn 分量ごとの文字列(&self) -> Vec<String> {
-        self.分量list.iter().map(|分量| format!("{}{}", 分量.指標名(), 分量.件数())).collect()
+        self.分量list.iter().map(宣言の分量::to_string).collect()
     }
 }

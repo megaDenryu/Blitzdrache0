@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use super::並びの鍵def::並びの鍵;
+use super::並び順の鍵def::並び順の鍵;
 use crate::conform::走査した原文の一覧::斜線で揃えたパス;
 use crate::型の分量::型の所在;
 
@@ -33,8 +33,8 @@ impl 記録の指す先が無いもの {
         }
     }
 
-    pub fn 並びの鍵(&self) -> 並びの鍵 {
-        並びの鍵::from指す先の名前(self.先.clone())
+    pub fn 並び順の鍵(&self) -> 並び順の鍵 {
+        並び順の鍵::from指す先の名前(self.先.clone())
     }
 }
 

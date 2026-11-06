@@ -39,10 +39,10 @@ impl 注意して見るものList {
         self
     }
 
-    /// 見出しの行と、並べた1件1行。並びは `並びの鍵` が決める。
+    /// 見出しの行と、並べた1件1行。並び順は `並び順の鍵` が決める。
     pub fn 表示の行list(&self) -> Vec<String> {
         let mut 並べた: Vec<&注意して見るもの> = self.項目list.iter().collect();
-        並べた.sort_by_cached_key(|項目| 項目.並びの鍵());
+        並べた.sort_by_cached_key(|項目| 項目.並び順の鍵());
         let mut 行list = vec![self.見出しの行()];
         行list.extend(並べた.into_iter().map(ToString::to_string));
         行list

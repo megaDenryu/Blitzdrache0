@@ -6,11 +6,11 @@ use std::fmt::Display;
 use crate::conform::経過観察の記録::型の分量の記録;
 
 /// 3つの指標の表示を、決まった並べ方で組む。各指標が判定を添えるかは、渡す側が決める。
-pub(super) fn 数の組の文字列(実装ファイル: impl Display, 宣言: impl Display, メソッド: impl Display) -> String {
+pub(super) fn 型の分量の数の組の文字列(実装ファイル: impl Display, 宣言: impl Display, メソッド: impl Display) -> String {
     format!("impl分散{実装ファイル}・{宣言}・メソッド総数{メソッド}")
 }
 
 /// 記録した3つの数を表示の形へ写した文字列。
 pub(super) fn 記録した数の文字列(記録: &型の分量の記録) -> String {
-    数の組の文字列(記録.実装ファイル数(), format!("{}{}", 記録.宣言().指標名(), 記録.宣言().件数()), 記録.メソッド総数())
+    型の分量の数の組の文字列(記録.実装ファイル数(), 記録.宣言(), 記録.メソッド総数())
 }

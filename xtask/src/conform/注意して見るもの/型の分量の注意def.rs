@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use super::並びの鍵def::{並びの鍵, 表示の群};
+use super::並び順の鍵def::並び順の鍵;
 use crate::conform::健康診断の判定def::健康診断の判定;
 use crate::conform::記録の状態def::記録の状態;
 use crate::型の分量::型の所在;
@@ -34,8 +34,8 @@ impl 型の分量の注意 {
         self.状態
     }
 
-    pub fn 並びの鍵(&self) -> 並びの鍵 {
-        並びの鍵::from群と判定と状態と名前(表示の群::型の分量, self.型の判定, self.状態, self.所在.to_string())
+    pub fn 並び順の鍵(&self) -> 並び順の鍵 {
+        並び順の鍵::from型の分量の判定と状態と名前(self.型の判定, self.状態, self.所在.to_string())
     }
 }
 
