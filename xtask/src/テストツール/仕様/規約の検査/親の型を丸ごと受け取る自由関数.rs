@@ -8,8 +8,8 @@ use crate::型の分量::ファイルの観測;
 
 #[test]
 fn 自由関数のファイルを子孫に持つモジュールで定義された型を丸ごと受け取っていたら親の型を丸ごと受け取る自由関数として報告する() {
-    let 観測一覧 = vec![ファイルの観測::fromファイルの内容(PathBuf::from("crates/blitz_app/src/app.rs"), "pub struct アプリ {\n    値: usize,\n}\n")];
-    let 索引 = 型の定義の索引::from観測(&観測一覧);
+    let 観測list = vec![ファイルの観測::fromファイルの内容(PathBuf::from("crates/blitz_app/src/app.rs"), "pub struct アプリ {\n    値: usize,\n}\n")];
+    let 索引 = 型の定義の索引::from観測(&観測list);
     let 見本一覧 = [
         ("参照で受け取る", "fn 選ぶ(アプリ: &アプリ) {}\n"),
         ("可変の参照で受け取る", "fn 選ぶ(アプリ: &mut アプリ) {}\n"),

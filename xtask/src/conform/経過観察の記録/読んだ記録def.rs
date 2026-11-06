@@ -9,7 +9,7 @@ use super::型の分量の記録def::型の分量の記録;
 use super::型の分量の記録mapdef::型の分量の記録Map;
 use super::行数の記録def::行数の記録;
 use super::行数の記録listdef::行数の記録List;
-use super::表の行の読み方::try_parse見出しの下の表;
+use super::表の行の読み方::try_parse原文の見出しの下の表;
 use crate::conform::violation::違反;
 
 pub struct 読んだ記録 {
@@ -40,7 +40,7 @@ impl 読んだ記録 {
 fn parse原文の表<記録>(
     記録のファイル: &Path, 原文: &str, 見出し: &str, 欄の名前: &[&str], 読む: fn(&[String]) -> Result<記録, 記録の行のparseError>, mut 追加: impl FnMut(記録) -> Result<(), 記録の行のparseError>
 ) -> Vec<違反> {
-    let 行list = match try_parse見出しの下の表(原文, 見出し, 欄の名前) {
+    let 行list = match try_parse原文の見出しの下の表(原文, 見出し, 欄の名前) {
         Ok(行list) => 行list,
         Err(誤り) => return vec![表の誤りの違反(記録のファイル, &誤り)],
     };

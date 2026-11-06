@@ -89,7 +89,7 @@ const 表示件数: usize = 20;
 pub fn 型ごとの分量を計測する() -> ExitCode {
     match 生成物を除いた観測::try_走査対象から集める(&crate::リポジトリのパス::リポジトリの中の木を組み立てる()) {
         Ok(観測) => {
-            report::print型計測の上位(&集計する(&観測.観測一覧), 表示件数);
+            report::print型計測の上位(&集計する(&観測.観測list), 表示件数);
             report::print除いた生成物(&観測.除いた生成物一覧);
             ExitCode::SUCCESS
         }

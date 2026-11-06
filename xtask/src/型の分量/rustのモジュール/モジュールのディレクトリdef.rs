@@ -17,7 +17,7 @@ pub struct モジュールのディレクトリ(String);
 
 impl モジュールのディレクトリ {
     pub fn fromパス(ディレクトリ: &Path) -> Self {
-        Self(斜線で揃えたパス::new(ディレクトリ).to_string())
+        Self(斜線で揃えたパス::fromパス(ディレクトリ).to_string())
     }
 
     /// 名前の段を1つ進んだ先の、子のモジュールのディレクトリ。

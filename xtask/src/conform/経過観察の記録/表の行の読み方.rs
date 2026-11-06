@@ -11,7 +11,7 @@ pub(super) struct 表の行 {
 }
 
 /// 見出し `## 〈見出し〉` の下の表を読み、記録の行を返す。見出しが無いとき、欄の名前の行が期待と違うとき、区切りの行が無いときは、読めない理由を返す。
-pub(super) fn try_parse見出しの下の表(原文: &str, 見出し: &str, 欄の名前: &[&str]) -> Result<Vec<表の行>, 記録の表のparseError> {
+pub(super) fn try_parse原文の見出しの下の表(原文: &str, 見出し: &str, 欄の名前: &[&str]) -> Result<Vec<表の行>, 記録の表のparseError> {
     let 見出しの行 = format!("## {見出し}");
     let mut 見出しがあるか = false;
     let mut 節の中か = false;
