@@ -121,7 +121,7 @@ impl レンダラー {
             ControlFlow::Continue(一覧) => 一覧,
             ControlFlow::Break(理由) => return Ok(ControlFlow::Break(理由)),
         };
-        let mut 準備 = prepare::try_実行する(self, 入力, &描く一覧, 準備)?;
+        let mut 準備 = self.try_フレーム固有バッファを書き込む(入力, &描く一覧, 準備)?;
         let 取得一覧 = match acquire::try_ウインドウごとに取得する(
             &mut self.ウインドウの描画先の表,
             &self.装置,
@@ -134,6 +134,6 @@ impl レンダラー {
             ControlFlow::Continue(一覧) => 一覧,
             ControlFlow::Break(理由) => return Ok(ControlFlow::Break(理由)),
         };
-        Ok(ControlFlow::Continue(submit::try_実行する(self, 入力, 読み戻し要求, 準備, 取得一覧)?))
+        Ok(ControlFlow::Continue(self.try_取得した画像へ描いて提示する(入力, 読み戻し要求, 準備, 取得一覧)?))
     }
 }
