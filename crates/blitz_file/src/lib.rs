@@ -57,6 +57,8 @@ mod 相対ファイルパスdef;
 mod 相対ファイルパスの雛形def;
 #[path = "絶対ディレクトリパスdef.rs"]
 mod 絶対ディレクトリパスdef;
+#[path = "絶対パスへ直す.rs"]
+mod 絶対パスへ直す;
 #[path = "絶対ファイルパスdef.rs"]
 mod 絶対ファイルパスdef;
 #[path = "絶対ファイルパスの雛形def.rs"]
