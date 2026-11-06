@@ -55,7 +55,7 @@ impl 接触点ごとの接線の行 {
     }
 
     /// その点に積んだ接線の行。積まなかった点と、まだ何も無い点は無しである。
-    pub fn 読む(&self, 点の番号: usize) -> Option<錨の接線変位を零へ戻す一行> {
+    pub fn 積んだ一行(&self, 点の番号: usize) -> Option<錨の接線変位を零へ戻す一行> {
         self.点ごとの状態[点の番号].積んだ一行()
     }
 
@@ -94,7 +94,7 @@ impl 接触点ごとの接線の行 {
     }
 
     /// 行を積まなかった点の残差 C_t と閾値 δ。積んだ点と、接線変位が零の点は無しである。
-    pub(in crate::contact::normal_tangential_system) fn 積まなかった点の残差を読む(&self, 点の番号: usize) -> Option<残差と受理の許容差> {
+    pub(in crate::contact::normal_tangential_system) fn 積まなかった点の残差(&self, 点の番号: usize) -> Option<残差と受理の許容差> {
         self.点ごとの状態[点の番号].積まなかった残差()
     }
 

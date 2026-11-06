@@ -37,7 +37,7 @@ impl<'木> 覆いに触れる葉の走査<'木> {
     // 次の候補の識別子。覆いに触れる葉をすべて出し切ったら値なしを返す。
     pub(super) fn try_次の葉の識別子を取り出す(&mut self) -> Result<Option<動く形の識別子>, 動く形の空間索引の問い合わせError> {
         while let Some(位置) = self.スタック.take最後に積んだノードの位置() {
-            let ノード = self.木.ノードを読む(位置);
+            let ノード = self.木.位置のノード(位置);
             if !ノード.境界().相手と交わるか(&self.覆い) {
                 continue;
             }
