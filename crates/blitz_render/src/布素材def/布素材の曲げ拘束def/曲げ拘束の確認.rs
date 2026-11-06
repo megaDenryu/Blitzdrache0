@@ -7,7 +7,7 @@
 
 use super::super::coloring::check区間の並び;
 use super::super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
-use super::super::{布の彩色の区間, 布素材の生成Error};
+use super::super::{布の彩色の区間, 布の曲げ拘束の確認Error};
 
 pub(super) const 曲げ拘束1件のバイト数: usize = 24;
 
@@ -29,9 +29,9 @@ impl 曲げ拘束の数 {
     }
 }
 
-pub(super) fn check曲げ拘束の内容(バイト列: &[u8], 粒子数: u32, 区間一覧: &[布の彩色の区間]) -> Result<曲げ拘束の数, 布素材の生成Error> {
+pub(super) fn check曲げ拘束の内容(バイト列: &[u8], 粒子数: u32, 区間一覧: &[布の彩色の区間]) -> Result<曲げ拘束の数, 布の曲げ拘束の確認Error> {
     if !バイト列.len().is_multiple_of(曲げ拘束1件のバイト数) {
-        return Err(布素材の生成Error::曲げ拘束の引数バイト列が拘束の並びでない { バイト長: バイト列.len() });
+        return Err(布の曲げ拘束の確認Error::曲げ拘束の引数バイト列が拘束の並びでない { バイト長: バイト列.len() });
     }
     let 本数 = u32::try_from(バイト列.len() / 曲げ拘束1件のバイト数).unwrap_or_else(|_| panic!("曲げ拘束の数がu32に収まらない"));
     check区間の並び(区間一覧, 本数, 布の曲げの彩色の色数上限)?;
@@ -43,7 +43,7 @@ pub(super) fn check曲げ拘束の内容(バイト列: &[u8], 粒子数: u32, �
             for 添字 in 読み.点一覧 {
                 let 印 = &mut 点を使った色[to_usizeの添字(添字)];
                 if *印 == 色番号 + 1 {
-                    return Err(布素材の生成Error::同じ色の曲げ拘束が粒子を共有する { 色番号, 拘束番号, 添字 });
+                    return Err(布の曲げ拘束の確認Error::同じ色の曲げ拘束が粒子を共有する { 色番号, 拘束番号, 添字 });
                 }
                 *印 = 色番号 + 1;
             }
@@ -71,20 +71,20 @@ impl 曲げ拘束の引数 {
     }
 
     // 4点が粒子数未満で互いに別の粒子であり、静止角が有限で半周以内、コンプライアンスが0以上の有限であることを確かめる。
-    fn check定義域(&self, 拘束番号: u32, 粒子数: u32) -> Result<(), 布素材の生成Error> {
+    fn check定義域(&self, 拘束番号: u32, 粒子数: u32) -> Result<(), 布の曲げ拘束の確認Error> {
         for (先, 添字) in self.点一覧.iter().enumerate() {
             if *添字 >= 粒子数 {
-                return Err(布素材の生成Error::曲げ拘束の点が粒子数の範囲外 { 拘束番号, 添字: *添字, 粒子数 });
+                return Err(布の曲げ拘束の確認Error::曲げ拘束の点が粒子数の範囲外 { 拘束番号, 添字: *添字, 粒子数 });
             }
             if self.点一覧[先 + 1..].contains(添字) {
-                return Err(布素材の生成Error::曲げ拘束が同じ粒子を持つ { 拘束番号, 添字: *添字 });
+                return Err(布の曲げ拘束の確認Error::曲げ拘束が同じ粒子を持つ { 拘束番号, 添字: *添字 });
             }
         }
         if !(self.静止角.is_finite() && self.静止角.abs() <= std::f32::consts::PI) {
-            return Err(布素材の生成Error::曲げ拘束の静止角が半周以内の有限でない { 拘束番号, 静止角: self.静止角 });
+            return Err(布の曲げ拘束の確認Error::曲げ拘束の静止角が半周以内の有限でない { 拘束番号, 静止角: self.静止角 });
         }
         if !(self.コンプライアンス.is_finite() && self.コンプライアンス >= 0.0) {
-            return Err(布素材の生成Error::曲げ拘束のコンプライアンスが0以上の有限でない {
+            return Err(布の曲げ拘束の確認Error::曲げ拘束のコンプライアンスが0以上の有限でない {
                 拘束番号,
                 コンプライアンス: self.コンプライアンス,
             });
