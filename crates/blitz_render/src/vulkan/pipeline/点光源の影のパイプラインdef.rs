@@ -45,7 +45,7 @@ impl 点光源の影のパイプライン {
         self.layout.レイアウトのハンドル()
     }
 
-    /// 前提: レンダラー全体の破棄順を持つ`renderer/destroy.rs`が、GPU待機の済んだ1段として呼ぶ。
+    /// 前提: レンダラー全体の破棄順を持つ`renderer/レンダラーdef.rs`が、GPU待機の済んだ1段として呼ぶ。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         // 安全性: handleはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
         unsafe { device.destroy_pipeline(self.handle, None) };

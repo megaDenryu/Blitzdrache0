@@ -2,20 +2,18 @@
 
 #[path = "renderer/chunk_bundle.rs"]
 mod chunk_bundle;
-#[path = "renderer/destroy.rs"]
-mod destroy;
 #[path = "renderer/draw_dispatch.rs"]
 mod draw_dispatch;
 #[path = "renderer/generate.rs"]
 mod generate;
 #[path = "renderer/presentation.rs"]
 mod presentation;
-#[path = "renderer/reconstruct.rs"]
-mod reconstruct;
 #[path = "renderer/ウィンドウのハンドルの元def.rs"]
 mod ウィンドウのハンドルの元def;
 #[path = "renderer/ウインドウの描画先def.rs"]
 mod ウインドウの描画先def;
+#[path = "renderer/ウインドウの描画先とuidef.rs"]
+mod ウインドウの描画先とuidef;
 #[path = "renderer/ウインドウの描画先の表def.rs"]
 mod ウインドウの描画先の表def;
 #[path = "renderer/シェーダーの差し替え.rs"]

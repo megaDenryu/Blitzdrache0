@@ -52,7 +52,7 @@ impl 焼かせる注入資源 {
         }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         self.反射率積分表.破棄する(device);
         self.遠方環境.破棄する(device);
