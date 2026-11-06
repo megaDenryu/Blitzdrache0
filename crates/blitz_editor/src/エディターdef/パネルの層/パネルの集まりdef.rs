@@ -6,6 +6,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.6 パネルを置き直す」「2.10 操作中のパネル」。
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
+use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::{文書の置き場, 開いている編集ファイルの識別子};
 use blitz_editor_view::{エディターの画面, シーンビュー欄の前回の状態, パネルの操作, パネルの番号, パネルの種類, 画面から求めた操作, 道具が働くパネル, 道具の識別子};
 use blitz_render::レンダラーError;
