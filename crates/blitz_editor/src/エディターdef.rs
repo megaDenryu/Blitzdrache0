@@ -83,13 +83,13 @@ use crate::{エディターの動作の種類def::エディターの動作Kind, 
 use self::エディター用のアプリのウインドウを作る::try_エディター用のアプリのウインドウを作る;
 pub(crate) use self::ネイティブの保存resultdef::ネイティブの保存Result;
 use self::ファイルに揃える表示def::{表示を揃える先, 表示を揃える理由};
+use self::並べ方へ揃えるときに借りるものdef::パネルを並べる領域;
 use self::借りた再生の層def::借りた再生の層;
 use self::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
 use self::宛先の文書の持ち主def::{宛先の文書で行った操作Result, 宛先の文書の持ち主};
 use self::描画を1回行う途中の値def::描画を1回行う途中の値;
 pub(crate) use self::描画を1回行った結果def::描画を1回行ったResult;
 use self::画面から求めた操作を行った結果def::画面から求めた操作を行った結果;
-use self::並べ方へ揃えるときに借りるものdef::パネルを並べる領域;
 use self::起動のときの設定def::起動のときの設定;
 use self::部品が求める後始末def::部品が求める後始末;
 use self::部品が求める後始末listdef::部品が求める後始末List;
