@@ -37,9 +37,7 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
     /// 吸収するため正規化して受け入れる。非有限の成分と、長さがゼロに近い入力を型付きエラーで拒否する
     /// (判断43: 検証付き生成)。非有限を先に拒むのは、非数では長さの比較が偽になって検査を素通りし、正規化しても非数が残るためである。
     pub fn try_new(x: f32, y: f32, z: f32, w: f32) -> Result<Self, クォータニオンの生成Error> {
-        if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
-            return Err(クォータニオンの生成Error::非有限成分 { x, y, z, w });
-        }
+        check成分がすべて有限(x, y, z, w)?;
         let 内部 = Quat::from_xyzw(x, y, z, w);
         if 内部.length_squared() <= f32::EPSILON {
             return Err(クォータニオンの生成Error::長さがゼロ);
@@ -50,9 +48,7 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
     /// 長さがすでに1のx・y・z・w成分から回転を作る。書き出した回転を読み戻すときに使い、正規化し直さないため、書き出す前と同じ値に戻る。
     /// 非有限の成分と、長さが1から離れた入力を型付きエラーで拒む。
     pub fn try_from単位長の成分(x: f32, y: f32, z: f32, w: f32) -> Result<Self, クォータニオンの生成Error> {
-        if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
-            return Err(クォータニオンの生成Error::非有限成分 { x, y, z, w });
-        }
+        check成分がすべて有限(x, y, z, w)?;
         let 内部 = Quat::from_xyzw(x, y, z, w);
         let 長さ = 内部.length();
         if (長さ - 1.0).abs() > 単位長の許容差 {
@@ -86,6 +82,14 @@ impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空
     pub fn 軸が一致する回転() -> Self {
         Self::from内部(Quat::IDENTITY)
     }
+}
+
+// 4成分のどれかが非数か無限大なら拒む。非数は長さの比較が偽になって検査を素通りするため、長さを見る前に確かめる。
+fn check成分がすべて有限(x: f32, y: f32, z: f32, w: f32) -> Result<(), クォータニオンの生成Error> {
+    if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
+        return Err(クォータニオンの生成Error::非有限成分 { x, y, z, w });
+    }
+    Ok(())
 }
 
 // 手動実装する理由: 幻影型パラメータにClone/Copy/PartialEq境界を要求しないため。
