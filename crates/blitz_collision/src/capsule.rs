@@ -51,16 +51,12 @@ mod sweep_dispatch;
 mod カプセルが静止したカプセルに最初に触れる点def;
 #[path = "capsule/カプセルどうしの接触の求解def.rs"]
 mod カプセルどうしの接触の求解def;
-#[path = "capsule/掃引の幾何.rs"]
-mod 掃引の幾何;
-#[path = "capsule/軸の内側の求解.rs"]
-mod 軸の内側の求解;
-#[path = "capsule/軸の端の求解.rs"]
-mod 軸の端の求解;
 #[path = "capsule/静止したカプセルで触れた場所def.rs"]
 mod 静止したカプセルで触れた場所def;
 #[path = "capsule/静止したカプセルとの接触の特徴の候補def.rs"]
 mod 静止したカプセルとの接触の特徴の候補def;
+#[path = "capsule/静止したカプセルとの接触の組み立て.rs"]
+mod 静止したカプセルとの接触の組み立て;
 #[path = "capsule/静止したカプセルへのカプセルの掃引の問い合わせdef.rs"]
 mod 静止したカプセルへのカプセルの掃引の問い合わせdef;
 
