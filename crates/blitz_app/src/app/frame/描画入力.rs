@@ -16,22 +16,18 @@ use blitz_running_world::{描画入力が借りる受け皿, 描画機会の番�
 
 /// 起動指定から来る、描画入力の絵と費用を計測のために変える2つのつまみ。実行中は変わらない。
 /// 1つの型へまとめるのは、どちらも本番の既定から外れた対照を作るためだけの指定であり、
-/// アプリのフィールドとして別々に並べる理由が無いためである。
+/// アプリのフィールドとして別々に並べる理由が無いためである。起動引数の解析が直接書き込み、アプリが描画入力を組むときに読む。
 #[derive(Clone, Copy)]
-pub(in crate::app) struct 描画の計測つまみ {
-    pub(in crate::app) 画素診断: blitz_render::cascade::画素診断, // --debug-cascade-bandsと--debug-shadow-lossが選ぶ、シーンの色に代えて出す診断
-    pub(in crate::app) 影のキャスター: 影のキャスター指定,        // --no-shadow-castersで全て外す。距離区分のパスへ描画入力を1件も積まない対照になる
+pub(crate) struct 描画の計測つまみ {
+    pub(crate) 画素診断: blitz_render::cascade::画素診断, // --debug-cascade-bandsと--debug-shadow-lossが選ぶ、シーンの色に代えて出す診断
+    pub(crate) 影のキャスター: 影のキャスター指定,        // --no-shadow-castersで全て外す。距離区分のパスへ描画入力を1件も積まない対照になる
 }
 
-impl 描画の計測つまみ {
-    pub(in crate::app) fn 起動設定から作る(画素診断: blitz_render::cascade::画素診断, 影キャスター全体有効: bool) -> Self {
+impl Default for 描画の計測つまみ {
+    fn default() -> Self {
         Self {
-            画素診断,
-            影のキャスター: if 影キャスター全体有効 {
-                影のキャスター指定::通常に描く
-            } else {
-                影のキャスター指定::全て外す
-            },
+            画素診断: blitz_render::cascade::画素診断::診断なし,
+            影のキャスター: 影のキャスター指定::通常に描く,
         }
     }
 }
