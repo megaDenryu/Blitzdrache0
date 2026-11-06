@@ -19,7 +19,7 @@
 - レンダラーは、生成の途中で失敗するとエラーを返す。作りかけの論理デバイス由来の資源を全部解放する保証は、今の実装には無い(判断 J1)。
 - レンダラーは、破棄時に GPU の完了を待って資源を解放する。呼び出し側が視点の番号か追加ウインドウの描画先の番号を消さずに終えると、レンダラーは後片付けの後に panic する。呼び出し側は、番号を対応する削除 API へ返してからレンダラーを手放す。
 
-根拠: `crates/blitz_render/src/renderer/generate/レンダラーの生成条件def.rs`・`crates/blitz_render/src/renderer/generate/レンダラーの作り方def.rs`・`crates/blitz_render/src/renderer/destroy.rs`。
+根拠: `crates/blitz_render/src/renderer/generate/レンダラーの生成条件def.rs`・`crates/blitz_render/src/renderer/generate/レンダラーの作り方def.rs`・`crates/blitz_render/src/renderer/レンダラーdef.rs`。
 
 ## 2. 描画の素材と描画束
 
