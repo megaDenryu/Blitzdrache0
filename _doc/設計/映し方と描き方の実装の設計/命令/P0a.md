@@ -29,7 +29,7 @@
 
 1. `/rule` で規約(`.claude/commands/rule.md`)
 2. 語彙: `_doc/計画/ユビキタス言語/描画/` の映し方と描き方に当たる題目の `確定した語.md` と、`裁定待ちの語/blitz_render/` の `映し方と描き方def` 付近のファイル
-3. `crates/blitz_render/src/映し方と描き方def/` の全部、`crates/blitz_render/src/renderer/視点ごとの描画資源の表def/`、`crates/blitz_render/src/renderer/視点ごとの描画資源の出し入れ.rs`、`crates/blitz_render/src/フレーム描画入力def/視点ごとの入力def.rs`
+3. `crates/blitz_render/src/映し方と描き方def/` の全部、`crates/blitz_render/src/renderer/視点ごとの描画資源の表def/`、`crates/blitz_render/src/renderer/借りた視点ごとの描画資源の置き場def.rs`、`crates/blitz_render/src/フレーム描画入力def/視点ごとの入力def.rs`
 4. API の説明書の上の3か所の前後
 
 ## 作業の型と検証の時期
