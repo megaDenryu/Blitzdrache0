@@ -48,19 +48,11 @@ pub(super) fn 記録する(積み先: GPU命令の積み先<'_>, 番号: 距離�
 }
 
 fn 対象を記録する(積み先: GPU命令の積み先<'_>, 番号: 距離区分番号, 入力: &シャドウ描画入力) {
-    let device = 積み先.論理デバイス();
-    let command_buffer = 積み先.コマンドバッファ();
-    let セット一覧 = [入力.ジオメトリセット];
-    let ジオメトリのセット番号 = 共有セットの束縛::ジオメトリのセット番号;
-    // 安全性: command_bufferは記録中で、入力のバッファとディスクリプタセットは生成済みであり、入力のlayoutは頂点ステージの20バイト範囲(シャドウ描画定数)を宣言済みである。
+    // 安全性: 積み先は記録中で、入力のlayoutは頂点ステージの20バイト範囲(シャドウ描画定数)を宣言済みである。
     unsafe {
         シャドウ描画定数::new(入力.相対の基準原点, 番号).プッシュ定数として積む(積み先, 入力.layout);
-        let 束縛先 = vk::PipelineBindPoint::GRAPHICS;
-        device.cmd_bind_descriptor_sets(command_buffer, 束縛先, 入力.layout, ジオメトリのセット番号, &セット一覧, &[]);
-        device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.頂点バッファ], &[0]);
-        device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
-        device.cmd_draw_indexed(command_buffer, 入力.インデックス数, 入力.インスタンス数, 入力.先頭インデックス, 入力.頂点基準, 入力.先頭インスタンス);
     }
+    入力.発行.ジオメトリを束縛して描画命令を積む(積み先, 入力.layout);
 }
 
 /// 布は専用のシャドウパイプラインを束縛し、ジオメトリのセットを読まない。パイプラインもセットも描画対象から借りないため、
