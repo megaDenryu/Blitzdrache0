@@ -6,12 +6,11 @@ mod flags;
 use std::slice::Iter;
 
 use super::{
-    depth_prepass_args, ibl_step_scan_args, ストリーミングの値付きの引数, パスの引数, 個体詳細段の引数, 値の引数, 参照比較の床の下の固定点, 地形詳細段の継ぎ目検査の引数, 局所光の件数の引数, 局所可視性の設定, 布の参照比較の引数, 影の引数,
-    影を落とす灯の件数の引数, 時刻の引数, 画面の画素の引数, 自動露出の探針の引数, 起動設定, 遊ぶゲームの指定def, 遠方環境の検収条件の引数, 配置の引数,
+    depth_prepass_args, ibl_step_scan_args, ストリーミングの指定の解析Error, ストリーミングの値付きの引数, パスの引数, 個体詳細段の引数, 値の引数, 参照比較の床の下の固定点, 地形詳細段の継ぎ目検査の引数, 局所光の件数の引数, 局所可視性の設定, 布の参照比較の引数, 影の引数,
+    影を落とす灯の件数の引数, 時刻の引数, 画面の画素の引数, 自動露出の探針の引数, 起動引数の解析Error, 起動設定, 遊ぶゲームの指定def, 遠方環境の検収条件の引数, 配置の引数,
 };
-use crate::error::起動Error;
 
-pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動Error> {
+pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残り: &mut Iter<String>) -> Result<(), 起動引数の解析Error> {
     match 引数値 {
         "--frames" => 設定.モード = 値の引数::try_frames引数を処理する(残り)?,
         "--benchmark-frames" => 設定.モード = 値の引数::try_benchmark_frames引数を処理する(残り)?,
@@ -45,7 +44,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--lod-crack-missing" => {
             let 欠落座標 = 地形詳細段の継ぎ目検査の引数::try_欠落引数を処理する(残り)?;
             let Some(検査) = &mut 設定.ストリーミング.詳細段継ぎ目検査 else {
-                return Err(super::起動引数の解析Error::詳細段継ぎ目検査不正("--lod-crack-pairより先に欠落指定がある".to_string()).into());
+                return Err(ストリーミングの指定の解析Error::詳細段継ぎ目検査不正("--lod-crack-pairより先に欠落指定がある".to_string()).into());
             };
             検査.欠落座標 = Some(欠落座標);
         }
