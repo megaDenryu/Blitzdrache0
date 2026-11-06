@@ -32,7 +32,7 @@ impl 部品ごとの群List {
 
     /// 群の件数。同じシーンへ続けて群を載せる呼び出し側が、次に配る描画対象番号を決めるために読む。
     pub(crate) fn try_件数を数える(&self) -> Result<u64, アセットのコンパイルError> {
-        u64::try_from(self.描画対象一覧.len()).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能.into())
+        u64::try_from(self.描画対象一覧.len()).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能).into())
     }
 
     /// 群と参照ファイルを取り出して閉じる。以降この一覧は使えない。

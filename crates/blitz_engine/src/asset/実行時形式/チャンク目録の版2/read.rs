@@ -1,7 +1,7 @@
 //! 版2のチャンク目録から一辺と項目を検証して復元する。
 
+use crate::asset::実行時形式::{バイト列の読み書きError, アセットの実行時形式の読み書きError};
 use super::super::scene::bytes::読取位置;
-use super::super::アセットの実行時形式の読み書きError;
 use super::super::チャンク目録の実行時形式の読み書きerrordef::チャンク目録の実行時形式の読み書きError;
 use crate::asset::id::アセットID;
 use crate::streaming::{チャンク一辺, チャンク目録};
@@ -18,8 +18,8 @@ pub(super) fn try_チャンク目録内容を読む(内容: &[u8]) -> Result<チ
     for _ in 0..項目数 {
         let 番号 = 入力.try_u64()?;
         let 長さ = 入力.try_usize()?;
-        let 文字列 = std::str::from_utf8(入力.try_バイト列(長さ)?).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)?;
-        let アセット = アセットID::try_new(文字列).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)?;
+        let 文字列 = std::str::from_utf8(入力.try_バイト列(長さ)?).map_err(|_| バイト列の読み書きError::不正な文字列)?;
+        let アセット = アセットID::try_new(文字列).map_err(|_| バイト列の読み書きError::不正な文字列)?;
         目録.try_登録する(チャンク座標::番号から復元する(番号), アセット).map_err(|_| チャンク目録の実行時形式の読み書きError::座標重複(番号))?;
     }
     入力.check完了()?;

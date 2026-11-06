@@ -1,9 +1,9 @@
 //! 版4のカタログ。世界の由来と高さ場の標本数を持つ最新版。
 
+use crate::asset::実行時形式::カタログ内容の読み書きError;
 use std::collections::HashSet;
 
 use super::super::scene::bytes::{書込先, 読取位置};
-use super::super::アセットの実行時形式の読み書きError;
 use super::bytes;
 use crate::asset::{アセットメタデータ, ファイルに書くカタログ, 世界の乱数の種, 世界の生成器の版, 世界の由来, 高さ場の標本数};
 
@@ -11,7 +11,7 @@ const 由来なし: u32 = 0;
 const 種から生成: u32 = 1;
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 40;
 
-pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセットの実行時形式の読み書きError> {
+pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, カタログ内容の読み書きError> {
     let mut 入力 = 読取位置::new(内容);
     let 世界の由来 = try_由来を読む(&mut 入力)?;
     let 項目数 = 入力.try_件数(項目最小長)?;
@@ -21,7 +21,7 @@ pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイ
     for _ in 0..項目数 {
         let (id文字列, id, 実行時パス, 依存一覧) = bytes::try_項目本体を読む(&mut 入力)?;
         if !id一覧.insert(id文字列) {
-            return Err(アセットの実行時形式の読み書きError::カタログID重複);
+            return Err(カタログ内容の読み書きError::カタログID重複);
         }
         let メタデータ = アセットメタデータ {
             頂点数: 入力.try_u64()?,
@@ -36,7 +36,7 @@ pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイ
     Ok(カタログ)
 }
 
-pub(super) fn try_カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(super) fn try_カタログ内容を書く(カタログ: &ファイルに書くカタログ) -> Result<Vec<u8>, カタログ内容の読み書きError> {
     let mut 出力 = 書込先::new();
     由来を書く(&mut 出力, カタログ.世界の由来());
     let 一覧 = bytes::安定id順に整列する(カタログ);
@@ -68,7 +68,7 @@ fn 由来を書く(出力: &mut 書込先, 由来: 世界の由来) {
     }
 }
 
-fn try_由来を読む(入力: &mut 読取位置<'_>) -> Result<世界の由来, アセットの実行時形式の読み書きError> {
+fn try_由来を読む(入力: &mut 読取位置<'_>) -> Result<世界の由来, カタログ内容の読み書きError> {
     let 判別 = 入力.try_u32()?;
     let 種 = 入力.try_u32()?;
     let 版 = 入力.try_u32()?;
@@ -76,8 +76,8 @@ fn try_由来を読む(入力: &mut 読取位置<'_>) -> Result<世界の由来,
         由来なし if 種 == 0 && 版 == 0 => Ok(世界の由来::生成による由来を持たない),
         種から生成 => Ok(世界の由来::種から生成した {
             乱数の種: 世界の乱数の種::new(種),
-            生成器の版: 世界の生成器の版::try_new(版)?,
+            生成器の版: 世界の生成器の版::try_fromカタログの版番号(版)?,
         }),
-        _ => Err(アセットの実行時形式の読み書きError::世界の由来が不正("未知の判別値")),
+        _ => Err(カタログ内容の読み書きError::世界の由来が不正("未知の判別値")),
     }
 }
