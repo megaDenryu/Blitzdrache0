@@ -10,7 +10,7 @@ use crate::renderer::描画束置き場def::描画対象に付けたスキンと
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::パイプライン台帳::材質描画族パイプライン台帳;
-use crate::vulkan::材質資源表::{材質資源表, 資源表世代の束縛};
+use super::束縛した材質の世代def::束縛した材質の世代;
 use crate::フレーム描画入力def::{プリミティブ発行受け皿, 動く個体の大域の位置と向きの指定, 影のキャスター指定};
 use crate::可視個体の選別::可視個体選択一覧;
 use crate::地形の詳細段::地形詳細段選択;
@@ -24,8 +24,7 @@ use crate::地形の詳細段::地形詳細段選択;
 /// `地形詳細段選択一覧`は束ごとの詳細段であり、束の中の全描画対象へ同じ段を配る(個体別LODの選択を持つ対象はこの段を使わない)。
 /// `可視個体選択一覧`はその視点のそのフレームに描く個体の並びと段の切り分けであり、選択を持たない対象は全個体を束の段で描く。
 /// `プリミティブ発行`は描画対象ごとにその対象が描くプリミティブの並びであり、段の選択が選んだ詳細段のプリミティブだけが発行になる。
-/// `材質資源表`は材質スロット番号から参照した材質IDを、そのフレームが束縛する世代のレコード添字へ写すために要る。
-/// `資源表世代の束縛`はそのフレームが束縛した資源表世代であり、解決した材質GPU参照がこの世代のものであることを確かめる材料である。
+/// `材質の世代`は材質スロット番号から参照した材質IDを、そのフレームが束縛する世代のレコード添字へ写し、解決した材質GPU参照がこの世代のものであることを確かめる材料である。
 /// `影のキャスター`は距離区分のパスへ描画入力を積むかどうかであり、外した対照では数え上げも同じ並びで回るため計数と発行が食い違わない。
 pub(in crate::renderer) struct 作業領域更新入力<'a> {
     pub(in crate::renderer) device: &'a GPUデバイス,
@@ -36,8 +35,7 @@ pub(in crate::renderer) struct 作業領域更新入力<'a> {
     pub(in crate::renderer) 地形詳細段選択一覧: &'a [地形詳細段選択],
     pub(in crate::renderer) 可視個体選択一覧: 可視個体選択一覧<'a>,
     pub(in crate::renderer) プリミティブ発行: &'a プリミティブ発行受け皿,
-    pub(in crate::renderer) 材質資源表: &'a 材質資源表,
-    pub(in crate::renderer) 資源表世代の束縛: 資源表世代の束縛,
+    pub(in crate::renderer) 材質の世代: 束縛した材質の世代<'a>,
     pub(in crate::renderer) 影のキャスター: 影のキャスター指定,
 }
 
@@ -46,7 +44,6 @@ pub(in crate::renderer) struct 作業領域更新入力<'a> {
 pub(in crate::renderer) struct フレームに1回の書き込みの入力<'a> {
     pub(in crate::renderer) device: &'a GPUデバイス,
     pub(in crate::renderer) フレーム添字: フレームスロット添字,
-    pub(in crate::renderer) 材質資源表: &'a 材質資源表,
-    pub(in crate::renderer) 資源表世代の束縛: 資源表世代の束縛,
+    pub(in crate::renderer) 材質の世代: 束縛した材質の世代<'a>,
     pub(in crate::renderer) 動く個体の大域の位置と向きの指定一覧: &'a [動く個体の大域の位置と向きの指定],
 }
