@@ -117,7 +117,7 @@ impl チャンク記録 {
         Ok(準備完了結果::GPU転送待ち)
     }
 
-    pub(super) fn try_GPU転送完了を反映する(&mut self) -> Result<GPU転送完了結果, チャンク台帳の更新Error> {
+    pub(super) fn try_gpu転送完了を反映する(&mut self) -> Result<GPU転送完了結果, チャンク台帳の更新Error> {
         if self.状態 != チャンク状態::GPU転送中 {
             return Err(self.状態遷移不正());
         }

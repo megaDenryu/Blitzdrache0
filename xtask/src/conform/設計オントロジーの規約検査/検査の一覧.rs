@@ -16,7 +16,7 @@ use super::構文の表明::{findコマンドが列挙型でない違反, find�
 use super::読めない実装の見出しの検査::find読めない実装の見出しの違反;
 use super::走査したソース群def::走査したソース群;
 
-const 検査list: [fn(&走査したソース群) -> Vec<違反>; 17] = [
+const 検査LIST: [fn(&走査したソース群) -> Vec<違反>; 17] = [
     findコマンドが列挙型でない違反,
     find規則が構造体でない違反,
     find形の崩れた命令の組の違反,
@@ -38,5 +38,5 @@ const 検査list: [fn(&走査したソース群) -> Vec<違反>; 17] = [
 
 /// 一覧の検査を順に当て、違反を並びへ連ねる。
 pub(super) fn find全検査の違反(ソース群: &走査したソース群) -> Vec<違反> {
-    検査list.iter().flat_map(|検査| 検査(ソース群)).collect()
+    検査LIST.iter().flat_map(|検査| 検査(ソース群)).collect()
 }

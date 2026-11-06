@@ -62,6 +62,5 @@ pub(crate) use 掃引が触れうる平面def::掃引が触れうる平面;
 pub(crate) use 掃引が触れうる線分def::掃引が触れうる線分;
 pub(crate) use 求解が扱う位置def::求解が扱う位置;
 pub(crate) use 特徴の候補ごとの求解def::特徴の候補ごとの求解;
-pub(crate) use 触れ始める候補def::触れ始める候補;
 pub(crate) use 軸と特徴の最近接def::軸と特徴の最近接;
 pub(crate) use 線分の上の最近接def::線分の上の最近接;
