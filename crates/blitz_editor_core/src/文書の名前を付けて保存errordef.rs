@@ -8,7 +8,7 @@ use crate::{保存先の入出力Error, 置き場からの相対パス, 開い�
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 文書の名前を付けて保存Error {
     /// その識別子の文書を開いていない。
-    #[error("識別子 {識別子:?} の文書を開いていない")]
+    #[error("識別子 {識別子:?} のファイルを開いていない")]
     文書が無い {
         /// 名指した識別子。
         識別子: 開いている編集ファイルの識別子,

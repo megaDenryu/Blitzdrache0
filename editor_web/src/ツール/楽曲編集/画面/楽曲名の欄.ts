@@ -29,7 +29,7 @@ export class 楽曲名の欄 extends LV2HtmlComponentBase implements I配線可�
     public constructor(初期楽曲: 楽曲) {
         super()
         this._表示名入力 = textInput({ class: 楽曲名の入力, value: 初期楽曲.表示名, placeholder: '楽曲の表示名' })
-            .setTooltip('楽曲の表示名。ここで変えると文書タブの見出しも変わる')
+            .setTooltip('楽曲の表示名。ここで変えるとファイルのタブの見出しも変わる')
             .addTypedEventListener('focus', () => { this._打っている最中か = true })
             .addTypedEventListener('blur', () => { this._打っている最中か = false })
         this._名乗り表示 = div({ class: 名乗りの添え, text: 初期楽曲.名乗り }).setTooltip('保存先を決める名乗り。変えられない')
