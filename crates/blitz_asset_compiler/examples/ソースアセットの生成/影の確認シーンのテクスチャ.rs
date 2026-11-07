@@ -8,7 +8,7 @@ use crate::try_画像を保存する;
 const 一辺のピクセル数: u32 = 4;
 
 /// 影の検収のシーンの白い画像(純白)を書き出す。
-pub(super) fn try_シャドウ検証用の白画像を保存する(動作確認: &動作確認のソースのパス) -> Result<(), String> {
+pub(super) fn try_影の確認シーンの白画像を保存する(動作確認: &動作確認のソースのパス) -> Result<(), String> {
     let 画像 = image::RgbaImage::from_pixel(一辺のピクセル数, 一辺のピクセル数, image::Rgba([255, 255, 255, 255]));
     try_画像を保存する(動作確認.影のシーンの白(), &画像)
 }

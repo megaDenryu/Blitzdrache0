@@ -43,7 +43,7 @@ pub(super) const 対象の文字列を列挙する台帳一覧: [&str; 60] = [
     "xtask/src/conform/シェーダーの定数/table/遠方環境.rs",
     "xtask/src/conform/シェーダーの定数/table/個体の変換.rs",
     "xtask/src/conform/シェーダーの定数/table/点光源の影.rs",
-    "xtask/src/conform/シェーダーの定数/table/影の検証シーンの床.rs",
+    "xtask/src/conform/シェーダーの定数/table/影の確認シーンの床.rs",
     "xtask/src/conform/シェーダーの定数/table/剛体.rs",
     "xtask/src/conform/シェーダーの定数/table/scene.rs",
     "xtask/src/conform/シェーダーの定数/table/時間再構成.rs",
