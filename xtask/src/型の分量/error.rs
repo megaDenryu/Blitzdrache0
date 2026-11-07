@@ -27,8 +27,8 @@ impl From<ファイル走査Error> for 型計測Error {
 impl std::fmt::Display for 型計測Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::計測対象のファイルを読めなかった { パス, 誤り } => {
-                write!(書き手, "{}の読み取りに失敗した: {誤り}", パス.display())
+            Self::計測対象のファイルを読めなかった { パス, 誤り: エラー } => {
+                write!(書き手, "{}の読み取りに失敗した: {エラー}", パス.display())
             }
             Self::計測対象のファイルを走査できなかった(破れ) => {
                 write!(書き手, "計測対象のファイルを走査できなかった: {破れ}")
