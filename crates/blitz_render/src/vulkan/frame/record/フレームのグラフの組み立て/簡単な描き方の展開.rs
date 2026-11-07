@@ -20,7 +20,7 @@ use super::粒子の更新と描画の入力def::粒子の更新と描画の入�
 use super::色と深度の画像ハンドルdef::色と深度の画像ハンドル;
 use super::視点が運ぶ1フレームに1回の中身def::視点が運ぶ1フレームに1回の中身;
 use super::視点の展開の結果def::視点の展開の結果;
-use crate::vulkan::frame::record::簡単な描き方の視点の記録の材料def::簡単な描き方の視点の記録の材料;
+use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::簡単な描き方の視点の命令を積む材料;
 use crate::vulkan::graph;
 use crate::vulkan::graph::クリア指定;
 use crate::vulkan::重みの画像の書き換え;
@@ -33,7 +33,7 @@ type 簡単な描き方の積む指示<'a> = 積む指示<簡単な描き方で�
 /// 簡単な描き方の1つの視点の処理位置の列を展開するのに要る値。
 pub(super) struct 簡単な描き方の視点の展開<'a, '材料> {
     pub(super) 構成: &'材料 フレーム構成,
-    pub(super) 視点: &'材料 簡単な描き方の視点の記録の材料<'a>,
+    pub(super) 視点: &'材料 簡単な描き方の視点の命令を積む材料<'a>,
     pub(super) 提示画像: graph::画像ハンドル, // その視点を描くウインドウの提示画像
     pub(super) クリア色: クリアカラー,
     pub(super) 消去: 提示画像の消去, // そのウインドウの先頭の視点だけが提示画像の全面を消去する

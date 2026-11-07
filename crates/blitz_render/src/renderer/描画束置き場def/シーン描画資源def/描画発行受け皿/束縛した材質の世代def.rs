@@ -17,7 +17,7 @@ impl<'a> 束縛した材質の世代<'a> {
     }
 
     /// 材質IDを、束縛した世代の中の位置と材質変種キーへ解決する。世代の一致は材質資源表が確かめる。
-    pub(in crate::renderer) fn try_材質を解決する(&self, 材質id: 大域材質ID) -> Result<世代内材質解決, 材質資源表Error> {
+    pub(in crate::renderer) fn try_世代の中の材質の割り当てを参照する(&self, 材質id: 大域材質ID) -> Result<世代内材質解決, 材質資源表Error> {
         self.材質資源表.try_束縛した世代で材質を解決する(self.束縛, 材質id)
     }
 
