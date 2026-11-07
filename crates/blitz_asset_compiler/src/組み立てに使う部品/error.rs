@@ -9,7 +9,7 @@ use thiserror::Error;
 use crate::loader::部品カタログの読み込みError;
 
 #[derive(Debug, Error)]
-pub enum 部品で組んだ並びのコンパイルError {
+pub enum 組み立てに使う部品の組み上げError {
     #[error("部品カタログを組み上げられない: {0}")]
     部品カタログを組めない(#[from] 部品カタログの読み込みError),
 
