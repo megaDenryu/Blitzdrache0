@@ -19,7 +19,7 @@ use super::視点の展開の結果def::視点の展開の結果;
 use super::視点の画像def::視点の画像;
 use super::{stages, 後処理のパス列, 残しておく3dの絵の積み方};
 use crate::vulkan::frame::record::重ね描きのパス;
-use crate::vulkan::frame::{描画対象入力, 視点の命令を積む材料};
+use crate::vulkan::frame::{描画対象入力, 視点の記録の材料};
 use crate::vulkan::graph;
 use crate::クリアカラーdef::クリアカラー;
 use crate::フレーム構成def::フレーム構成;
@@ -30,7 +30,7 @@ type 完全な描き方の積む指示<'a> = 積む指示<完全な描き方で�
 /// 1つの視点の処理位置の列を展開するのに要る値。
 pub(super) struct 視点の展開<'a, '材料> {
     pub(super) 構成: &'材料 フレーム構成,
-    pub(super) 視点: &'材料 視点の命令を積む材料<'a>,
+    pub(super) 視点: &'材料 視点の記録の材料<'a>,
     pub(super) 前段: 視点に割り当てた前段,    // 全視点で共有する前段と、この視点の空中遠近
     pub(super) 提示画像: graph::画像ハンドル, // その視点を描くウインドウの提示画像
     pub(super) クリア色: クリアカラー,        // 空を描く視点が高ダイナミックレンジの中間画像を消去する色。背景の色で塗る視点は透明な黒で消去する

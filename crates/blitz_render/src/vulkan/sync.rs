@@ -9,15 +9,15 @@ mod フレームスロット添字def;
 mod フレーム同期def;
 #[path = "sync/取得同期def.rs"]
 mod 取得同期def;
-#[path = "sync/描画完了を待ち終えたスロットdef.rs"]
-mod 描画完了を待ち終えたスロットdef;
+#[path = "sync/描画完了を待ったスロットdef.rs"]
+mod 描画完了を待ったスロットdef;
 #[path = "sync/提示同期def.rs"]
 mod 提示同期def;
 
 pub(crate) use フレームスロット添字def::フレームスロット添字;
 pub(crate) use フレーム同期def::フレーム同期;
 pub(crate) use 取得同期def::取得同期;
-pub(crate) use 描画完了を待ち終えたスロットdef::描画完了を待ち終えたスロット;
+pub(crate) use 描画完了を待ったスロットdef::描画完了を待ったスロット;
 pub(crate) use 提示同期def::提示同期;
 
 /// 同時に処理を進めるフレーム数。CPUが次フレームを準備する間にGPUが前フレームを描く。

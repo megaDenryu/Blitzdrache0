@@ -34,7 +34,7 @@ impl<'a> ウインドウごとの入力<'a> {
     }
 
     /// 視点を描く順に並べた入力。UIは持たない。
-    pub fn from視点list<視点: Into<並べる視点ごとの入力<'a>>>(先頭の視点: 視点, 残りの視点: Vec<視点>) -> Self {
+    pub fn from視点の並び<視点: Into<並べる視点ごとの入力<'a>>>(先頭の視点: 視点, 残りの視点: Vec<視点>) -> Self {
         let mut 視点の並び = Vec::with_capacity(残りの視点.len() + 1);
         視点の並び.push(先頭の視点.into());
         視点の並び.extend(残りの視点.into_iter().map(Into::into));
@@ -69,7 +69,7 @@ impl<'a> ウインドウごとの入力<'a> {
     }
 
     /// 描く順に並べた視点。
-    pub(crate) fn 視点list(&self) -> &[並べる視点ごとの入力<'a>] {
+    pub(crate) fn 視点の並び(&self) -> &[並べる視点ごとの入力<'a>] {
         &self.視点の並び
     }
 
@@ -111,7 +111,7 @@ impl<'a> メインでないウインドウの入力<'a> {
         self.ui描画.as_ref()
     }
 
-    pub(crate) fn 視点list(&self) -> &[並べる視点ごとの入力<'a>] {
+    pub(crate) fn 視点の並び(&self) -> &[並べる視点ごとの入力<'a>] {
         &self.視点の並び
     }
 }

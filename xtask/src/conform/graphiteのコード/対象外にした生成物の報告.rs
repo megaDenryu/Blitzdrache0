@@ -7,18 +7,18 @@ use std::path::PathBuf;
 
 pub struct 対象外にした生成物 {
     外した検査: &'static str,
-    パス一覧: Vec<PathBuf>,
+    パスlist: Vec<PathBuf>,
 }
 
 impl 対象外にした生成物 {
-    pub const fn new(外した検査: &'static str, パス一覧: Vec<PathBuf>) -> Self {
-        Self { 外した検査, パス一覧 }
+    pub const fn new(外した検査: &'static str, パスlist: Vec<PathBuf>) -> Self {
+        Self { 外した検査, パスlist }
     }
 
     /// 外したファイルの一覧。テストが、外したファイルを名前で確かめるための口である。
     #[cfg(test)]
-    pub fn パス一覧(&self) -> &[PathBuf] {
-        &self.パス一覧
+    pub fn パスlist(&self) -> &[PathBuf] {
+        &self.パスlist
     }
 }
 
@@ -28,10 +28,10 @@ impl fmt::Display for 対象外にした生成物 {
         write!(
             f,
             "[xtask] conform: Graphiteの生成物{}件を「{}」の対象から外した(先頭の見出しと生成元の宣言が結び付いたファイルだけを外す)",
-            self.パス一覧.len(),
+            self.パスlist.len(),
             self.外した検査
         )?;
-        for パス in &self.パス一覧 {
+        for パス in &self.パスlist {
             write!(f, "\n対象外: {}", パス.display())?;
         }
         Ok(())

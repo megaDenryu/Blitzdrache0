@@ -33,7 +33,7 @@ impl 生成物を除いた観測 {
         let 観測list = 原文一覧.並び().filter(|(パス, _)| !生成物.生成物か(パス)).map(|(パス, 内容)| ファイルの観測::fromファイルの内容(パス.to_path_buf(), 内容)).collect();
         Self {
             観測list,
-            除いた生成物list: 生成物.生成物一覧().to_vec(),
+            除いた生成物list: 生成物.生成物list().to_vec(),
         }
     }
 }
