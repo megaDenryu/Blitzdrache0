@@ -11,7 +11,7 @@ pub(crate) fn printパス別gpu時間の表(表: &[(&'static str, blitz_render::
         println!("パス別GPU時間: 計測できなかった(タイムスタンプ非対応、または1フレームも計測が完了していない)");
         return;
     }
-    println!("パス別GPU時間(直近60フレームの窓):");
+    println!("パス別GPU時間(直近60フレームの標本):");
     for &(名前, 分布) in 表 {
         println!("  {名前}: {} ms", 分布を並べる(分布));
     }
