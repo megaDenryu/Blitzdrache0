@@ -8,6 +8,7 @@
 use std::path::PathBuf;
 
 use super::super::ルートを作れない理由def::ルートの生成Error;
+use super::super::絶対パスへ直す::try_絶対パスへ直す;
 use super::絶対ディレクトリパス;
 
 #[cfg(windows)]
@@ -113,12 +114,6 @@ impl 絶対ディレクトリパス {
 
     // 環境変数が並べたディレクトリの並びも、1件ずつこれで絶対パスへ直す。
     pub(crate) fn try_fromパス(パス: PathBuf) -> Result<Self, ルートの生成Error> {
-        if パス.as_os_str().is_empty() {
-            return Err(ルートの生成Error::空である);
-        }
-        std::path::absolute(&パス).map(Self::from絶対のパス).map_err(|誤り| ルートの生成Error::絶対パスにできない {
-            元のパス: パス.display().to_string(),
-            事由: 誤り.to_string(),
-        })
+        try_絶対パスへ直す(パス).map(Self::from絶対のパス)
     }
 }

@@ -5,7 +5,7 @@
 //! 未使用の番号を新しく採る。
 //! 参照: `高さ場`は`_doc/設計/ゲーム制作アーキテクチャ.md`「判断7: 地図の正本を持ち、生成は2系統に分ける」、`地表層テクスチャ集`は`_doc/設計/マルチマテリアルと材質境界.md`
 
-use super::アセットの実行時形式の読み書きError;
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 実行時アセットKind {
@@ -27,14 +27,14 @@ impl 実行時アセットKind {
         }
     }
 
-    pub(super) fn try_番号から読む(番号: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
+    pub(super) fn try_番号から読む(番号: u32) -> Result<Self, 共通ヘッダーの読み書きError> {
         match 番号 {
             1 => Ok(Self::シーン),
             2 => Ok(Self::カタログ),
             3 => Ok(Self::チャンク目録),
             4 => Ok(Self::高さ場),
             5 => Ok(Self::地表層テクスチャ集),
-            未知 => Err(アセットの実行時形式の読み書きError::未知のアセット種別(未知)),
+            未知 => Err(共通ヘッダーの読み書きError::未知のアセット種別(未知)),
         }
     }
 }

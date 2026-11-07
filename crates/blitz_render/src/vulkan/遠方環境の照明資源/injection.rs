@@ -62,7 +62,7 @@ impl 解析入力の注入資源 {
         }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         self.反射率積分表.破棄する(device);
         self.鏡面畳込み.破棄する(device);
@@ -79,7 +79,7 @@ pub(crate) enum 検収の注入 {
 }
 
 impl 検収の注入 {
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この資源は遠方環境の照明資源の1段として呼ばれる(GPU待機済み)。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         match self {
             Self::派生表現へ直に与える(資源) => 資源.破棄する(device),

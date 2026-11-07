@@ -4,17 +4,17 @@ use blitz_math::秒;
 
 use blitz_engine::補間Kind;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::ソースのglTFのreadError;
 
 /// CUBICSPLINEは判断42により型付きエラーで拒否する。
-pub(super) fn try_補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, アセットのコンパイルError> {
+pub(super) fn try_補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, ソースのglTFのreadError> {
     match 補間 {
         gltf::animation::Interpolation::Linear => Ok(補間Kind::線形),
         gltf::animation::Interpolation::Step => Ok(補間Kind::ステップ),
-        gltf::animation::Interpolation::CubicSpline => Err(アセットのコンパイルError::補間CUBICSPLINE未対応),
+        gltf::animation::Interpolation::CubicSpline => Err(ソースのglTFのreadError::補間CUBICSPLINE未対応),
     }
 }
 
-pub(super) fn try_時刻列を変換する(時刻列: Vec<f32>) -> Result<Vec<秒>, アセットのコンパイルError> {
+pub(super) fn try_時刻列を変換する(時刻列: Vec<f32>) -> Result<Vec<秒>, ソースのglTFのreadError> {
     Ok(時刻列.into_iter().map(秒::try_new).collect::<Result<_, _>>()?)
 }

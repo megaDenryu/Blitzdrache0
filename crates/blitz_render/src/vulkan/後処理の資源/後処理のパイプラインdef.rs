@@ -45,7 +45,7 @@ impl 後処理のパイプライン {
     }
 
     /// 生成の逆順で片付ける。
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この組はその1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この組はその1段として呼ばれる(GPU待機済み)。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         self.自動露出.破棄する(device);
         self.明るさの圧縮.破棄する(device);

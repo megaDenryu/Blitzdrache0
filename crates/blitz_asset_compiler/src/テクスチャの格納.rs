@@ -17,7 +17,7 @@ pub(crate) mod 縮小段の連鎖;
 
 use blitz_engine::テクスチャデータ;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::テクスチャの格納のコンパイルError;
 
 pub use テクスチャ格納の方式def::{テクスチャ格納の方式, 材質テクスチャ役割};
 pub use ブロック圧縮::try_rgba8の縮小段をbc1のバイト列へ符号化する;
@@ -26,6 +26,6 @@ pub use 縮小段の連鎖::{try_calc_srgbの色としての縮小段の連な�
 
 /// 原寸のsRGBの色から全ての縮小段を焼き、段0から順に各段をBC1のバイト列へ符号化する。
 /// ブロック圧縮の格納は全段をファイルが持つため、実行時の縮小段の生成を1度も通らない。
-pub fn try_srgbの色の全段をbc1のバイト列へ符号化する(原寸: &テクスチャデータ) -> Result<Vec<Vec<u8>>, アセットのコンパイルError> {
+pub fn try_srgbの色の全段をbc1のバイト列へ符号化する(原寸: &テクスチャデータ) -> Result<Vec<Vec<u8>>, テクスチャの格納のコンパイルError> {
     try_calc_srgbの色としての縮小段の連なり(原寸)?.iter().map(try_rgba8の縮小段をbc1のバイト列へ符号化する).collect()
 }

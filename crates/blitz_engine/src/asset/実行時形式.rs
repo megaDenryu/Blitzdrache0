@@ -11,10 +11,16 @@ mod header;
 pub(crate) mod scene;
 #[path = "実行時形式/アセット形式版def.rs"]
 mod アセット形式版def;
+#[path = "実行時形式/カタログ内容の読み書きerrordef.rs"]
+mod カタログ内容の読み書きerrordef;
 #[path = "実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs"]
 mod チャンク目録の実行時形式の読み書きerrordef;
 #[path = "実行時形式/チャンク目録の版2.rs"]
 mod チャンク目録の版2;
+#[path = "実行時形式/バイト列の読み書きerrordef.rs"]
+mod バイト列の読み書きerrordef;
+#[path = "実行時形式/共通ヘッダーの読み書きerrordef.rs"]
+mod 共通ヘッダーの読み書きerrordef;
 #[path = "実行時形式/地表層テクスチャ集の実行時形式の読み書きerrordef.rs"]
 mod 地表層テクスチャ集の実行時形式の読み書きerrordef;
 #[path = "実行時形式/地表層テクスチャ集の版1.rs"]
@@ -32,9 +38,14 @@ pub use catalog::{try_カタログを実行時形式へ格納する, try_実行�
 pub use error::アセットの実行時形式の読み書きError;
 pub use header::{try_実行時アセットを格納する, try_実行時アセットを開く};
 pub(crate) use scene::メッシュ要素のバイト長;
-pub use scene::{try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む};
+pub use scene::{
+    try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, アニメーションの読み書きError, シーン内容の読み書きError, スキンの読み書きError, メッシュの読み書きError, 描画対象の読み書きError, 材質の読み書きError
+};
 pub use アセット形式版def::アセット形式版;
+pub use カタログ内容の読み書きerrordef::カタログ内容の読み書きError;
 pub use チャンク目録の版2::{try_チャンク目録を実行時形式へ格納する, try_実行時形式からチャンク目録を読む};
+pub use バイト列の読み書きerrordef::バイト列の読み書きError;
+pub use 共通ヘッダーの読み書きerrordef::共通ヘッダーの読み書きError;
 pub use 地表層テクスチャ集の実行時形式の読み書きerrordef::地表層テクスチャ集の実行時形式の読み書きError;
 pub use 地表層テクスチャ集の版1::{try_地表層テクスチャ集を実行時形式へ格納する, try_実行時形式から地表層テクスチャ集を読む};
 pub use 実行時アセットの種別::実行時アセットKind;

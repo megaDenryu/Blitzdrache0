@@ -2,7 +2,7 @@
 //! 布の参照比較の方式より前に置いた指定の拒否は、値が読めても並びで落ちる別の約束なので、別のテストにする。
 //! 種類を見本ごとに比べるのは、`is_err` だけでは別の理由で落ちた見本も通ってしまうためである。
 
-use crate::cli::{try_引数を解析する, 起動引数の解析Error};
+use crate::cli::{try_引数を解析する, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 検収の指定の解析Error, 起動引数の解析Error};
 use crate::error::起動Error;
 
 struct 拒否の見本 {
@@ -14,11 +14,11 @@ struct 拒否の見本 {
 #[rustfmt::skip]
 fn 見本一覧() -> [拒否の見本; 5] {
     [
-        拒否の見本 { 名前: "段差走査の範囲が1つの数", 引数一覧: &["--ibl-step-scan", "81", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
-        拒否の見本 { 名前: "段差走査の範囲が3つの数", 引数一覧: &["--ibl-step-scan", "81,2,3", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
-        拒否の見本 { 名前: "段差走査の範囲に数でない語", 引数一覧: &["--ibl-step-scan", "a,2", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::段差走査範囲不正(_)) },
-        拒否の見本 { 名前: "知らない形の語", 引数一覧: &["--local-visibility-shape", "torus"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::局所可視性の検収指定不正(_)) },
-        拒否の見本 { 名前: "読めない題材の形", 引数一覧: &["--cloth-xpbd-reference", "0", "--cloth-xpbd-reference-shape", "diagonal"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::参照比較の題材の形不正(_)) },
+        拒否の見本 { 名前: "段差走査の範囲が1つの数", 引数一覧: &["--ibl-step-scan", "81", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::実行の指定(実行の指定の解析Error::段差走査範囲不正(_))) },
+        拒否の見本 { 名前: "段差走査の範囲が3つの数", 引数一覧: &["--ibl-step-scan", "81,2,3", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::実行の指定(実行の指定の解析Error::段差走査範囲不正(_))) },
+        拒否の見本 { 名前: "段差走査の範囲に数でない語", 引数一覧: &["--ibl-step-scan", "a,2", "--dump-hdr-frame", "target/ibl_step/shot"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::実行の指定(実行の指定の解析Error::段差走査範囲不正(_))) },
+        拒否の見本 { 名前: "知らない形の語", 引数一覧: &["--local-visibility-shape", "torus"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::検収の指定(検収の指定の解析Error::局所可視性の検収指定不正(_))) },
+        拒否の見本 { 名前: "読めない題材の形", 引数一覧: &["--cloth-xpbd-reference", "0", "--cloth-xpbd-reference-shape", "diagonal"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の参照比較の指定(布の参照比較の指定の解析Error::参照比較の題材の形不正(_))) },
     ]
 }
 
@@ -41,8 +41,8 @@ fn 読めないフラグの値は型付きの失敗になる() {
 #[rustfmt::skip]
 fn 方式より前の指定の見本一覧() -> [拒否の見本; 2] {
     [
-        拒否の見本 { 名前: "曲げを方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-bending", "1", "--cloth-xpbd-reference", "0"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の曲げのコンプライアンス不正(_)) },
-        拒否の見本 { 名前: "題材の形を方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-shape", "horizontal-top-row"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::参照比較の題材の形不正(_)) },
+        拒否の見本 { 名前: "曲げを方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-bending", "1", "--cloth-xpbd-reference", "0"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の参照比較の指定(布の参照比較の指定の解析Error::布の曲げのコンプライアンス不正(_))) },
+        拒否の見本 { 名前: "題材の形を方式より前に置いた", 引数一覧: &["--cloth-xpbd-reference-shape", "horizontal-top-row"], 期待する種類: |誤り: &起動引数の解析Error| matches!(誤り, 起動引数の解析Error::布の参照比較の指定(布の参照比較の指定の解析Error::参照比較の題材の形不正(_))) },
     ]
 }
 

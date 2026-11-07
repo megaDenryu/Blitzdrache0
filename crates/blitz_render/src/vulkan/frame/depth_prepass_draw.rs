@@ -40,15 +40,9 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
 
 /// プッシュ定数も色パスと同じ値を積む。頂点段が読むのは基準原点だけであるが、値を変えると同じ頂点段でも位置が変わりうる。
 fn 一件を記録する(積み先: GPU命令の積み先<'_>, 入力: &ジオメトリ入力) {
-    let device = 積み先.論理デバイス();
-    let command_buffer = 積み先.コマンドバッファ();
-    // 安全性: command_bufferは記録中で、入力のバッファとディスクリプタセットは生成済み。
-    // layoutは頂点ステージと画素段ステージの16バイト範囲(シーン描画定数)を宣言済みである。
+    // 安全性: 積み先は記録中で、layoutは頂点ステージと画素段ステージの16バイト範囲(シーン描画定数)を宣言済みである。
     unsafe {
         入力.描画定数.プッシュ定数として積む(積み先, 入力.layout);
-        device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.layout, 共有セットの束縛::ジオメトリのセット番号, &[入力.ジオメトリセット], &[]);
-        device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.頂点バッファ], &[0]);
-        device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
-        device.cmd_draw_indexed(command_buffer, 入力.インデックス数, 入力.インスタンス数, 入力.先頭インデックス, 入力.頂点基準, 入力.先頭インスタンス);
     }
+    入力.発行.ジオメトリを束縛して描画命令を積む(積み先, 入力.layout);
 }

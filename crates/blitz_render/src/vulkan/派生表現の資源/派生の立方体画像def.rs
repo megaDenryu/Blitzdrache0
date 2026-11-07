@@ -57,7 +57,7 @@ impl 派生の立方体画像 {
         }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この画像は派生表現一式の1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この画像は派生表現一式の1段として呼ばれる(GPU待機済み)。
     pub(in crate::vulkan) fn 破棄する(&self, device: &GPUデバイス) {
         // 安全性: 画像・全ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {

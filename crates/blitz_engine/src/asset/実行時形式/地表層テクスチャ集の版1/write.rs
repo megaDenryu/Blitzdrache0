@@ -5,7 +5,7 @@
 
 use super::super::scene::bytes::書込先;
 use super::super::scene::要素の書き込み::try_版5のテクスチャを書く;
-use super::super::アセットの実行時形式の読み書きError;
+use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
 use crate::地表層テクスチャ集::地表層テクスチャ集;
 
 pub(super) fn try_地表層テクスチャ集内容を書く(テクスチャ集: &地表層テクスチャ集) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {

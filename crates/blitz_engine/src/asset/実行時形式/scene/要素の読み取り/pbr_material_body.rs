@@ -4,13 +4,14 @@
 //! 種別番号を読まないのは、どの種別が来たかを判別するのが呼び出し元(版ごとの材質の読み方)だからである。
 //! 本体をここへ分けると、版4と版5の「種別1しか無い並び」と版6の「種別で選択肢が分かれる並び」が同じ本体を通る。
 
-use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
+use super::super::super::材質割当の確認Error;
 use super::super::bytes::読取位置;
 use super::texture::テクスチャを読む工程;
 use super::材質の要素::try_係数を読む;
 use crate::asset::pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
-pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<金属粗さPBRデータ, アセットの実行時形式の読み書きError> {
+pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<金属粗さPBRデータ, シーン内容の読み書きError> {
     let 宣言された特徴集合 = 材質特徴集合::try_生値から復元する(入力.try_u32()?).map_err(材質割当の確認Error::材質特徴集合不正)?;
     let データ = 金属粗さPBRデータ {
         ベースカラー: テクスチャを読む(入力)?,

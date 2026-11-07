@@ -2,8 +2,8 @@
 //! 材質の版ごとの並びが共通して使うため、係数の範囲を確かめる場所を版の数だけ散らさない。
 //! テクスチャ1件の並びは版で変わるため`要素の読み取り::texture`が持つ。
 
-use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
+use crate::asset::実行時形式::{シーン内容の読み書きError, 材質の読み書きError};
 
 /// 金属粗さPBRを表す材質種別の番号。どの版でも同じ番号である。
 pub(super) const 金属粗さPBRの種別番号: u32 = 1;
@@ -12,11 +12,7 @@ pub(super) const 金属粗さPBRの種別番号: u32 = 1;
 /// 注意: 番号は焼いたファイルの中に残るため、既存の番号を付け替えてはならない。
 pub(super) const 地表の層の重ね合わせの種別番号: u32 = 2;
 
-pub(super) fn try_係数を読む(入力: &mut 読取位置<'_>) -> Result<f32, アセットの実行時形式の読み書きError> {
+pub(super) fn try_係数を読む(入力: &mut 読取位置<'_>) -> Result<f32, シーン内容の読み書きError> {
     let 値 = 入力.try_f32()?;
-    if (0.0..=1.0).contains(&値) {
-        Ok(値)
-    } else {
-        Err(アセットの実行時形式の読み書きError::マテリアル係数範囲外)
-    }
+    if (0.0..=1.0).contains(&値) { Ok(値) } else { Err(材質の読み書きError::マテリアル係数範囲外.into()) }
 }

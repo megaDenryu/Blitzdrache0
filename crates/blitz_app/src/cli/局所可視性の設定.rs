@@ -11,7 +11,7 @@ use std::slice::Iter;
 use blitz_render::局所可視性補正::{局所可視度の上書き, 局所可視度の符号値};
 
 use super::値の引数::try_次の値を読む;
-use super::起動引数の解析Error;
+use super::検収の指定の解析Error;
 use crate::reports::局所可視性::合成深度の形;
 
 /// 局所可視性補正を効かせるかどうか。既定は世界の宣言に従う。
@@ -40,20 +40,20 @@ impl Default for 局所可視性の起動指定 {
     }
 }
 
-pub(in crate::cli) fn try_形の引数を処理する(引数: &mut Iter<String>) -> Result<合成深度の形, 起動引数の解析Error> {
-    let 値 = try_次の値を読む(引数, "--local-visibility-shape", 起動引数の解析Error::局所可視性の検収指定不正)?;
+pub(in crate::cli) fn try_形の引数を処理する(引数: &mut Iter<String>) -> Result<合成深度の形, 検収の指定の解析Error> {
+    let 値 = try_次の値を読む(引数, "--local-visibility-shape", 検収の指定の解析Error::局所可視性の検収指定不正)?;
     match 値.as_str() {
         "plane" => Ok(合成深度の形::平面),
         "step" => Ok(合成深度の形::段差),
         "sphere" => Ok(合成深度の形::球),
         "concave" => Ok(合成深度の形::凹面),
-        その他 => Err(起動引数の解析Error::局所可視性の検収指定不正(format!("形は plane|step|sphere|concave のいずれかである: {その他}"))),
+        その他 => Err(検収の指定の解析Error::局所可視性の検収指定不正(format!("形は plane|step|sphere|concave のいずれかである: {その他}"))),
     }
 }
 
-pub(in crate::cli) fn try_固定の引数を処理する(引数: &mut Iter<String>) -> Result<局所可視度の上書き, 起動引数の解析Error> {
-    let 値 = try_次の値を読む(引数, "--local-visibility-fixed", 起動引数の解析Error::局所可視性の検収指定不正)?;
-    let 符号値: u8 = 値.trim().parse().map_err(|誤り| 起動引数の解析Error::局所可視性の検収指定不正(format!("符号値を0から255の整数として読めない({値}): {誤り}")))?;
+pub(in crate::cli) fn try_固定の引数を処理する(引数: &mut Iter<String>) -> Result<局所可視度の上書き, 検収の指定の解析Error> {
+    let 値 = try_次の値を読む(引数, "--local-visibility-fixed", 検収の指定の解析Error::局所可視性の検収指定不正)?;
+    let 符号値: u8 = 値.trim().parse().map_err(|誤り| 検収の指定の解析Error::局所可視性の検収指定不正(format!("符号値を0から255の整数として読めない({値}): {誤り}")))?;
     Ok(局所可視度の上書き::固定符号値(局所可視度の符号値::from符号値(符号値)))
 }
 
@@ -65,12 +65,12 @@ pub(in crate::cli) fn try_固定の引数を処理する(引数: &mut Iter<Strin
 ///
 /// 走査の途中でなくここで確かめるのは、指定の順序に依らず判定するためである。片方を見た時点で落とすと、
 /// 先に来たほうだけが検査され、順序を入れ替えた起動が通ってしまう。
-pub(in crate::cli) fn check検収とフレームダンプの排他(形: Option<合成深度の形>, ダンプ: &super::フレームダンプ指定) -> Result<(), 起動引数の解析Error> {
+pub(in crate::cli) fn check検収とフレームダンプの排他(形: Option<合成深度の形>, ダンプ: &super::フレームダンプ指定) -> Result<(), 検収の指定の解析Error> {
     let Some(形) = 形 else { return Ok(()) };
     if !ダンプ.書き出すか() {
         return Ok(());
     }
-    Err(起動引数の解析Error::局所可視性の検収指定不正(format!(
+    Err(検収の指定の解析Error::局所可視性の検収指定不正(format!(
         "{}の検収とフレームダンプを同時に指定できない(検収は深度画像を合成深度で書き換えるため、同じフレームの絵は本番のジオメトリを映さない)",
         形.名前()
     )))

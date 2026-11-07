@@ -8,12 +8,12 @@
 use std::slice::Iter;
 
 use super::値の引数::try_次の値を読む;
-use super::{起動モード, 起動引数の解析Error};
+use super::{実行の指定の解析Error, 起動モード};
 use crate::app::時間帯::段差走査の指定;
 
 /// 引数名で範囲と対照を分ける。どちらも起動モードを返すため、値の読み方だけが違う。
-pub(super) fn try_引数を処理する(引数: &mut Iter<String>, 引数名: &str) -> Result<起動モード, 起動引数の解析Error> {
-    let 値 = &try_次の値を読む(引数, 引数名, 起動引数の解析Error::段差走査範囲不正)?;
+pub(super) fn try_引数を処理する(引数: &mut Iter<String>, 引数名: &str) -> Result<起動モード, 実行の指定の解析Error> {
+    let 値 = &try_次の値を読む(引数, 引数名, 実行の指定の解析Error::段差走査範囲不正)?;
     if 引数名 == "--ibl-step-control" {
         return Ok(起動モード::段差走査実行 {
             走査指定: 段差走査の指定::対照 {
@@ -23,13 +23,13 @@ pub(super) fn try_引数を処理する(引数: &mut Iter<String>, 引数名: &s
     }
     let 成分一覧: Vec<&str> = 値.split(',').collect();
     let [最初の境目通過番号, 境目通過の件数] = 成分一覧.as_slice() else {
-        return Err(起動引数の解析Error::段差走査範囲不正(format!("最初の境目通過番号,境目通過の件数の2つでない: {値}")));
+        return Err(実行の指定の解析Error::段差走査範囲不正(format!("最初の境目通過番号,境目通過の件数の2つでない: {値}")));
     };
     Ok(起動モード::段差走査実行 {
         走査指定: 段差走査の指定::try_new(try_数を読む(最初の境目通過番号, 値)?, try_数を読む(境目通過の件数, 値)?)?,
     })
 }
 
-fn try_数を読む(語: &str, 全体: &str) -> Result<u16, 起動引数の解析Error> {
-    語.trim().parse().map_err(|誤り| 起動引数の解析Error::段差走査範囲不正(format!("{全体}の成分を数として読めない: {誤り}")))
+fn try_数を読む(語: &str, 全体: &str) -> Result<u16, 実行の指定の解析Error> {
+    語.trim().parse().map_err(|誤り| 実行の指定の解析Error::段差走査範囲不正(format!("{全体}の成分を数として読めない: {誤り}")))
 }

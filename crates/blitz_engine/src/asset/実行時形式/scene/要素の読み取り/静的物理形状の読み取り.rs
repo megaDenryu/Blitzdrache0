@@ -4,9 +4,9 @@
 //! その時期の生成物には静的な衝突対象が実際に1件も無いためである。カタログの版1が個体数を0として最新版へ変換するのと同じ論理である。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版7」
 
+use crate::asset::実行時形式::{シーン内容の読み書きError, バイト列の読み書きError};
 use blitz_math::{クォータニオン, メートル, ローカル, 位置};
 
-use super::super::super::アセットの実行時形式の読み書きError;
 use super::super::bytes::読取位置;
 use crate::静的物理形状::{チャンクの静的物理形状, 任意姿勢の直方体, 子形状識別子, 直方体の軸ごとの半分の長さ, 衝突対象の子形状, 衝突対象の安定識別子, 静的な衝突対象};
 
@@ -16,13 +16,13 @@ const 子形状長: usize = 44;
 /// 衝突対象1件の最小バイト数。安定識別子の長さ4 + 子形状数4 + 子形状1件の合計である。
 const 衝突対象最小長: usize = 4 + 4 + 子形状長;
 
-pub(in crate::asset::実行時形式::scene) type 静的物理形状の節を読む工程 = fn(&mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError>;
+pub(in crate::asset::実行時形式::scene) type 静的物理形状の節を読む工程 = fn(&mut 読取位置<'_>) -> Result<チャンクの静的物理形状, シーン内容の読み書きError>;
 
-pub(in crate::asset::実行時形式::scene) fn try_版6までの静的物理形状を読む(_入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError> {
+pub(in crate::asset::実行時形式::scene) fn try_版6までの静的物理形状を読む(_入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, シーン内容の読み書きError> {
     Ok(チャンクの静的物理形状::empty())
 }
 
-pub(in crate::asset::実行時形式::scene) fn try_版7の静的物理形状を読む(入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, アセットの実行時形式の読み書きError> {
+pub(in crate::asset::実行時形式::scene) fn try_版7の静的物理形状を読む(入力: &mut 読取位置<'_>) -> Result<チャンクの静的物理形状, シーン内容の読み書きError> {
     let 対象数 = 入力.try_件数(衝突対象最小長)?;
     let mut 衝突対象一覧 = Vec::with_capacity(対象数);
     for _ in 0..対象数 {
@@ -31,9 +31,9 @@ pub(in crate::asset::実行時形式::scene) fn try_版7の静的物理形状を
     Ok(チャンクの静的物理形状::try_from衝突対象一覧(衝突対象一覧)?)
 }
 
-fn try_衝突対象を読む(入力: &mut 読取位置<'_>) -> Result<静的な衝突対象, アセットの実行時形式の読み書きError> {
+fn try_衝突対象を読む(入力: &mut 読取位置<'_>) -> Result<静的な衝突対象, シーン内容の読み書きError> {
     let 文字列の長さ = 入力.try_usize()?;
-    let 文字列 = std::str::from_utf8(入力.try_バイト列(文字列の長さ)?).map_err(|_| アセットの実行時形式の読み書きError::不正な文字列)?;
+    let 文字列 = std::str::from_utf8(入力.try_バイト列(文字列の長さ)?).map_err(|_| バイト列の読み書きError::不正な文字列)?;
     let 安定識別子 = 衝突対象の安定識別子::try_new(文字列)?;
     let 子形状数 = 入力.try_件数(子形状長)?;
     let mut 子形状一覧 = Vec::with_capacity(子形状数);
@@ -43,7 +43,7 @@ fn try_衝突対象を読む(入力: &mut 読取位置<'_>) -> Result<静的な�
     Ok(静的な衝突対象::try_from安定識別子と子形状一覧(安定識別子, 子形状一覧)?)
 }
 
-fn try_子形状を読む(入力: &mut 読取位置<'_>) -> Result<衝突対象の子形状, アセットの実行時形式の読み書きError> {
+fn try_子形状を読む(入力: &mut 読取位置<'_>) -> Result<衝突対象の子形状, シーン内容の読み書きError> {
     let 識別子 = 子形状識別子::from番号(入力.try_u32()?);
     let 中心 = 位置::new(メートル::new(入力.try_f32()?), メートル::new(入力.try_f32()?), メートル::new(入力.try_f32()?));
     let 回転 = クォータニオン::<ローカル, ローカル>::try_new(入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?).map_err(|_| crate::静的物理形状::静的物理形状の生成Error::回転を正規化できない)?;

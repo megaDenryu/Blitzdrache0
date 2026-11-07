@@ -2,7 +2,7 @@
 //! 資源の作り直しと状態の`描画可能`への移行は必ず対で起きるため、両方をこの1箇所で行う。
 //!
 //! 作り直しはGPUの全作業の完了を待たず、古い資源を退役させて返す。破棄は、GPU上の全作業の完了待ちを呼び出し元が済ませてから呼ぶ。
-//! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
+//! 参照: crates/blitz_render/src/renderer/レンダラーdef.rs がレンダラー全体の破棄順を持つ。
 
 use super::{提示, 要求寸法への追従の状況};
 use crate::error::レンダラーError;

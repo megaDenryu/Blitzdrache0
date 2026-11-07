@@ -1,34 +1,38 @@
 //! 布シミュのコンピュートパイプライン13本(判断54)。全本が同じディスクリプタレイアウトと、拘束の区間の3ワード(開始・本数・乗数の開始)を運ぶ
 //! プッシュ定数の範囲を持つパイプラインレイアウトを共有する(プッシュ定数を読むのは拘束と曲げ拘束と目標拘束と目標の確定の工程である)。
-//! ここは生成の局面であり、破棄の局面は`destroy`が持つ。
-
-#[path = "pipelines/destroy.rs"]
-mod destroy;
+//! 13本のパイプラインは`布の工程`ごとに持ち、作る順と破棄する順は`布の工程::全部`の並びである。
 
 use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::布シェーダーdef::布シェーダー;
+use crate::vulkan::frame::布の工程のパイプライン;
+use crate::布シェーダーdef::{布の工程, 布の工程ごと, 布シェーダー};
 
 /// 拘束の区間(開始・本数・乗数の開始)をプッシュ定数で運ぶバイト数。距離拘束と目標拘束のシェーダーは先頭の2語だけを読む。
 pub(super) const プッシュ定数のバイト数: u32 = 12;
 
 pub(super) struct 布パイプライン群 {
-    pub(super) レイアウト: vk::PipelineLayout,
-    pub(super) 介入: vk::Pipeline,
-    pub(super) 積分: vk::Pipeline,
-    pub(super) 目標の確定: vk::Pipeline,
-    pub(super) 乗数零化: vk::Pipeline,
-    pub(super) 拘束: vk::Pipeline,
-    pub(super) 曲げ拘束: vk::Pipeline,
-    pub(super) 目標拘束: vk::Pipeline,
-    pub(super) ハッシュ消去: vk::Pipeline,
-    pub(super) ハッシュ格納: vk::Pipeline,
-    pub(super) 分離: vk::Pipeline,
-    pub(super) 床とカプセルの押し出し: vk::Pipeline,
-    pub(super) 仕上げ: vk::Pipeline,
-    pub(super) 頂点生成: vk::Pipeline,
+    レイアウト: vk::PipelineLayout,
+    工程ごと: 布の工程ごと<vk::Pipeline>,
+}
+
+impl 布パイプライン群 {
+    /// フレームの記録が読む、ハンドルのコピー。
+    pub(super) fn to描画入力(&self) -> 布の工程のパイプライン {
+        布の工程のパイプライン::from生成済みのハンドル(self.レイアウト, self.工程ごと)
+    }
+
+    /// 前提: 破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+    pub(super) fn 破棄する(&self, device: &ash::Device) {
+        // 安全性: 各ハンドルはSelfが唯一の所有者であり、以降使用しない。
+        unsafe {
+            for &handle in self.工程ごと.iter各工程() {
+                device.destroy_pipeline(handle, None);
+            }
+            device.destroy_pipeline_layout(self.レイアウト, None);
+        }
+    }
 }
 
 pub(super) fn try_布パイプライン群を生成する(
@@ -41,51 +45,24 @@ pub(super) fn try_布パイプライン群を生成する(
     // 安全性: deviceは生成済みで有効。レイアウト情報は本関数内で構築した値のみを参照する。
     let レイアウト = unsafe { device.create_pipeline_layout(&レイアウト情報, None)? };
 
-    let 仕様一覧: [(&[u8], &std::ffi::CStr); 13] = [
-        (シェーダー.介入.コード(), c"interventionMain"),
-        (シェーダー.積分.コード(), c"integrateMain"),
-        (シェーダー.目標の確定.コード(), c"targetUpdateMain"),
-        (シェーダー.乗数零化.コード(), c"lambdaClearMain"),
-        (シェーダー.拘束.コード(), c"constraintMain"),
-        (シェーダー.曲げ拘束.コード(), c"bendingConstraintMain"),
-        (シェーダー.目標拘束.コード(), c"targetConstraintMain"),
-        (シェーダー.ハッシュ消去.コード(), c"hashClearMain"),
-        (シェーダー.ハッシュ格納.コード(), c"hashStoreMain"),
-        (シェーダー.分離.コード(), c"separateMain"),
-        (シェーダー.床とカプセルの押し出し.コード(), c"collisionPushOutMain"),
-        (シェーダー.仕上げ.コード(), c"finishMain"),
-        (シェーダー.頂点生成.コード(), c"vertexGenMain"),
-    ];
-    let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(仕様一覧.len());
-    for (spirv, エントリ名) in 仕様一覧 {
-        match 確保係.try_コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
-            Ok(handle) => 生成済み.push(handle),
-            Err(誤り) => {
-                // 安全性: 生成済みパイプラインとレイアウトはこのスコープの唯一の所有者で、以降使用しない。
-                unsafe {
-                    for &handle in &生成済み {
-                        device.destroy_pipeline(handle, None);
-                    }
-                    device.destroy_pipeline_layout(レイアウト, None);
+    // 生成済みは途中で失敗したときに片付けるハンドルであり、工程の並び(`布の工程::全部`)の順に積む。
+    let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(布の工程::全部.len());
+    let 結果 = 布の工程ごと::try_from各工程(|工程| -> Result<vk::Pipeline, レンダラーError> {
+        let handle = 確保係.try_コンピュートパイプラインを生成する(レイアウト, シェーダー.工程.工程の(工程).コード(), 工程.エントリ名())?;
+        生成済み.push(handle);
+        Ok(handle)
+    });
+    match 結果 {
+        Ok(工程ごと) => Ok(布パイプライン群 { レイアウト, 工程ごと }),
+        Err(誤り) => {
+            // 安全性: 生成済みパイプラインとレイアウトはこのスコープの唯一の所有者で、以降使用しない。
+            unsafe {
+                for &handle in &生成済み {
+                    device.destroy_pipeline(handle, None);
                 }
-                return Err(誤り);
+                device.destroy_pipeline_layout(レイアウト, None);
             }
+            Err(誤り)
         }
     }
-    Ok(布パイプライン群 {
-        レイアウト,
-        介入: 生成済み[0],
-        積分: 生成済み[1],
-        目標の確定: 生成済み[2],
-        乗数零化: 生成済み[3],
-        拘束: 生成済み[4],
-        曲げ拘束: 生成済み[5],
-        目標拘束: 生成済み[6],
-        ハッシュ消去: 生成済み[7],
-        ハッシュ格納: 生成済み[8],
-        分離: 生成済み[9],
-        床とカプセルの押し出し: 生成済み[10],
-        仕上げ: 生成済み[11],
-        頂点生成: 生成済み[12],
-    })
 }

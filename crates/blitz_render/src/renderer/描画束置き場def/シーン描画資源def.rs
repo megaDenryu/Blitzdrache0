@@ -46,7 +46,7 @@ use 描画束の出どころmapdef::描画束の出どころMap;
 
 pub(super) use create::束追加材料;
 pub(super) use 描画発行受け皿::作業領域更新入力;
-pub(in crate::renderer) use 描画発行受け皿::{フレームに1回の書き込みの入力, 束の外の束縛};
+pub(in crate::renderer) use 描画発行受け皿::{フレームに1回の書き込みの入力, 束の外の束縛, 束縛した材質の世代};
 pub(in crate::renderer) use 束の可視id列def::束の可視ID列;
 pub(in crate::renderer) use 視点の描画命令の作業領域def::視点の描画命令の作業領域;
 
@@ -78,7 +78,7 @@ impl シーン描画資源 {
 
     /// 注意: セットレイアウトを破棄するのは束の外であり、その破棄はここの全束のディスクリプタプールの破棄より後に来る
     /// (レイアウトはプールが割り当てたセットの生存前提である)。
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この束はその1段階として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この束はその1段階として呼ばれる(GPU待機済み)。
     pub(super) fn 破棄する(&mut self, device: &GPUデバイス) {
         self.破棄待ちを全て破棄する(device);
         for チャンク in &self.チャンク一覧 {

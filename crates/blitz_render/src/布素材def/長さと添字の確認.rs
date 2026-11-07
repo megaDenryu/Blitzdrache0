@@ -1,17 +1,17 @@
 //! 布素材の生成が課す、バイト列の長さと布粒子添字の範囲の検証。受け取るのは名前と実際の値と期待、返すのは型付きエラーである。
 
-use super::布素材の生成Error;
+use super::布の長さと添字の確認Error;
 
-pub(super) fn check長さ(名前: &'static str, 実際: usize, 期待: usize) -> Result<(), 布素材の生成Error> {
+pub(super) fn check長さ(名前: &'static str, 実際: usize, 期待: usize) -> Result<(), 布の長さと添字の確認Error> {
     if 実際 != 期待 {
-        return Err(布素材の生成Error::バイト列長不一致 { 名前, 期待, 実際 });
+        return Err(布の長さと添字の確認Error::バイト列長不一致 { 名前, 期待, 実際 });
     }
     Ok(())
 }
 
-pub(super) fn check添字(名前: &'static str, 添字: u32, 粒子数: u32) -> Result<(), 布素材の生成Error> {
+pub(super) fn check添字(名前: &'static str, 添字: u32, 粒子数: u32) -> Result<(), 布の長さと添字の確認Error> {
     if 添字 >= 粒子数 {
-        return Err(布素材の生成Error::布粒子添字範囲外 { 名前, 添字, 粒子数 });
+        return Err(布の長さと添字の確認Error::布粒子添字範囲外 { 名前, 添字, 粒子数 });
     }
     Ok(())
 }

@@ -6,9 +6,9 @@ use blitz_engine::チャンク座標;
 use blitz_render::地形詳細段;
 
 use super::値の引数::try_次の値を読む;
-use super::{詳細段継ぎ目検査設定, 起動引数の解析Error};
+use super::{ストリーミングの指定の解析Error, 詳細段継ぎ目検査設定};
 
-pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<詳細段継ぎ目検査設定, 起動引数の解析Error> {
+pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<詳細段継ぎ目検査設定, ストリーミングの指定の解析Error> {
     let x1 = try_成分を読む(引数, "--lod-crack-pair", "一方X")?;
     let z1 = try_成分を読む(引数, "--lod-crack-pair", "一方Z")?;
     let 段1 = try_u8を読む(引数, "一方段")?;
@@ -24,22 +24,22 @@ pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<詳
     })
 }
 
-pub(super) fn try_欠落引数を処理する(引数: &mut Iter<String>) -> Result<チャンク座標, 起動引数の解析Error> {
+pub(super) fn try_欠落引数を処理する(引数: &mut Iter<String>) -> Result<チャンク座標, ストリーミングの指定の解析Error> {
     let x = try_成分を読む(引数, "--lod-crack-missing", "欠落X")?;
     let z = try_成分を読む(引数, "--lod-crack-missing", "欠落Z")?;
     Ok(チャンク座標::new(x, z))
 }
 
-fn try_成分を読む(引数: &mut Iter<String>, 引数名: &str, 名前: &str) -> Result<i32, 起動引数の解析Error> {
-    let 値 = try_次の値を読む(引数, 引数名, 起動引数の解析Error::詳細段継ぎ目検査不正)?;
-    値.parse().map_err(|_| 起動引数の解析Error::詳細段継ぎ目検査不正(format!("{名前}: {値}")))
+fn try_成分を読む(引数: &mut Iter<String>, 引数名: &str, 名前: &str) -> Result<i32, ストリーミングの指定の解析Error> {
+    let 値 = try_次の値を読む(引数, 引数名, ストリーミングの指定の解析Error::詳細段継ぎ目検査不正)?;
+    値.parse().map_err(|_| ストリーミングの指定の解析Error::詳細段継ぎ目検査不正(format!("{名前}: {値}")))
 }
 
-fn try_u8を読む(引数: &mut Iter<String>, 名前: &str) -> Result<u8, 起動引数の解析Error> {
-    let 値 = try_次の値を読む(引数, "--lod-crack-pair", 起動引数の解析Error::詳細段継ぎ目検査不正)?;
-    let 段 = 値.parse().map_err(|_| 起動引数の解析Error::詳細段継ぎ目検査不正(format!("{名前}: {値}")))?;
+fn try_u8を読む(引数: &mut Iter<String>, 名前: &str) -> Result<u8, ストリーミングの指定の解析Error> {
+    let 値 = try_次の値を読む(引数, "--lod-crack-pair", ストリーミングの指定の解析Error::詳細段継ぎ目検査不正)?;
+    let 段 = 値.parse().map_err(|_| ストリーミングの指定の解析Error::詳細段継ぎ目検査不正(format!("{名前}: {値}")))?;
     if 段 > 4 {
-        return Err(起動引数の解析Error::詳細段継ぎ目検査不正(format!("{名前}が最粗段4を超える: {段}")));
+        return Err(ストリーミングの指定の解析Error::詳細段継ぎ目検査不正(format!("{名前}が最粗段4を超える: {段}")));
     }
     Ok(段)
 }

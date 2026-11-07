@@ -150,6 +150,8 @@ mod 置き場の受け付けdef;
 mod 置き場の実体def;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
+#[path = "自動保存のファイルと失敗の通知状態def.rs"]
+mod 自動保存のファイルと失敗の通知状態def;
 #[path = "自動保存の使い方def.rs"]
 mod 自動保存の使い方def;
 #[path = "自動保存の候補def.rs"]

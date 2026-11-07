@@ -6,7 +6,7 @@
 //! 床を持つ3シーンはさらに方向光をほぼ水平の-X向きにする。既定の向きでは影が個体の足元へしか伸びず、
 //! 画面外の個体が画面内へ影を落とす配置も、1体の影が床を長く横切る配置も作れない。
 //! 参照: `crates/blitz_asset_compiler/src/vegetation/可視判定の検収の配置.rs`と
-//! `crates/blitz_asset_compiler/src/vegetation/個体1体のシーン.rs`が同じ前提で配置を決める。
+//! `crates/blitz_asset_compiler/src/vegetation/個体1体の検収の配置.rs`が同じ前提で配置を決める。
 
 use crate::cli::植生の検収世界Kind;
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};

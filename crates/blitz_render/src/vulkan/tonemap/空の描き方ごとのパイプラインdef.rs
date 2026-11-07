@@ -67,7 +67,7 @@ impl 明るさの圧縮の空の描き方ごとのパイプライン {
         }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         self.背景の色で塗る.破棄する(device);
         self.空を描く.破棄する(device);

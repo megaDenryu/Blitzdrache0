@@ -1,10 +1,10 @@
 //! 版1のカタログと、最新版への変換。版1の容量メタデータは頂点数・インデックス数・展開済みテクスチャバイト数の3つだけを持ち、個体数を持たない。
 //! 版1専用のメタデータ型を残して変換で最新版へ写すため、最新版の型に「版1にはこの欄が無い」という分岐が入り込まない。
 
+use crate::asset::実行時形式::カタログ内容の読み書きError;
 use std::collections::HashSet;
 
 use super::super::scene::bytes::読取位置;
-use super::super::アセットの実行時形式の読み書きError;
 use super::bytes;
 use crate::asset::{catalog::ファイルに書くカタログ, アセットメタデータdef::アセットメタデータ, 高さ場の標本数};
 
@@ -32,7 +32,7 @@ impl メタデータV1 {
 /// 版1の項目1件の最小バイト数。メタデータ以外の最小長へu64を3つ足した値である。
 const 項目最小長: usize = bytes::メタデータ以外の項目最小長 + 24;
 
-pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, アセットの実行時形式の読み書きError> {
+pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイルに書くカタログ, カタログ内容の読み書きError> {
     let mut 入力 = 読取位置::new(内容);
     let 項目数 = 入力.try_件数(項目最小長)?;
     let mut id一覧 = HashSet::with_capacity(項目数);
@@ -40,7 +40,7 @@ pub(super) fn try_カタログ内容を読む(内容: &[u8]) -> Result<ファイ
     for _ in 0..項目数 {
         let (id文字列, id, 実行時パス, 依存一覧) = bytes::try_項目本体を読む(&mut 入力)?;
         if !id一覧.insert(id文字列) {
-            return Err(アセットの実行時形式の読み書きError::カタログID重複);
+            return Err(カタログ内容の読み書きError::カタログID重複);
         }
         let メタデータ = メタデータV1 {
             頂点数: 入力.try_u64()?,

@@ -35,7 +35,7 @@ impl 布シャドウ資源 {
         }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/destroy.rs が持ち、この一式は`描画段階資源`の1段として呼ばれる(GPU待機済み)。
+    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この一式は`描画段階資源`の1段として呼ばれる(GPU待機済み)。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         self.パイプライン.破棄する(device);
     }

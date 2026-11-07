@@ -11,7 +11,7 @@ use blitz_math::{クォータニオン, 位置, 変換, 軸ごとの倍率};
 
 use blitz_engine::{TRSの成分の生成Error, ジョイント, スキンデータ, 静的TRS};
 
-use crate::error::アセットのコンパイルError;
+use crate::error::ソースのglTFのreadError;
 
 use super::document::開いた文書;
 
@@ -23,7 +23,7 @@ pub(super) struct 関節解決 {
 }
 
 /// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
-pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, アセットのコンパイルError> {
+pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, ソースのglTFのreadError> {
     let Some(スキン) = メッシュを持つノードのスキン(文書, 対象メッシュ添字) else {
         return Ok(None);
     };
@@ -55,7 +55,7 @@ pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メ�
 
 /// ノードの静的ローカル姿勢(判断49)。行列指定のノードでも`Transform::decomposed`が
 /// TRSへ分解するため、指定方式によらず一様に扱える。回転は正規化して受け入れ、長さが0に近い回転を拒む。
-fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, アセットのコンパイルError> {
+fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, ソースのglTFのreadError> {
     let (平行移動, 回転, スケール) = ノード.transform().decomposed();
     let 平行移動 = 位置::try_fromxyz配列(平行移動).map_err(|_| TRSの成分の生成Error::平行移動が非有限)?;
     let 回転 = クォータニオン::try_new(回転[0], 回転[1], 回転[2], 回転[3]).map_err(|_| TRSの成分の生成Error::回転が不正)?;
