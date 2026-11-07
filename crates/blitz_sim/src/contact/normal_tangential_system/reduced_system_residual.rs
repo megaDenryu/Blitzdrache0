@@ -12,7 +12,7 @@ use super::super::symmetric_system::{擬似逆行列で解いた増分と捨て�
 use super::acceptance::{残差と受理の許容差, 混合連立方程式の受理の材料};
 use super::reduced_system::有効な行だけを抜き出した連立方程式;
 use super::system::接触点集合の法線と接線の連立方程式;
-use super::抜き出した行の並びdef::抜き出した行の持ち主;
+use super::抜き出した行listdef::抜き出した行の持ち主;
 use super::解いた行の残差と補正の大きさdef::解いた行の残差と補正の大きさ;
 
 impl 有効な行だけを抜き出した連立方程式 {

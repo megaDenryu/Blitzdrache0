@@ -19,7 +19,7 @@ pub enum 直方体自身の座標軸 {
 
 impl 直方体自身の座標軸 {
     /// 3本の軸を、求解が候補を数える順に並べる。
-    pub fn 並べる() -> [Self; 3] {
+    pub fn 全部() -> [Self; 3] {
         [Self::X軸, Self::Y軸, Self::Z軸]
     }
 
@@ -34,7 +34,7 @@ impl 直方体自身の座標軸 {
     }
 
     /// 軸ごとに3つ並べた組の中でこの軸が占める位置。
-    pub fn 並びの位置(self) -> usize {
+    pub fn 配列の中の位置(self) -> usize {
         match self {
             Self::X軸 => 0,
             Self::Y軸 => 1,

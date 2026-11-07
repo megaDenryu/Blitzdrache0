@@ -18,7 +18,7 @@ pub enum 三角形の頂点の番号 {
 
 impl 三角形の頂点の番号 {
     /// 3つの頂点を、求解が候補を数える順に並べる。
-    pub fn 並べる() -> [Self; 3] {
+    pub fn 全部() -> [Self; 3] {
         [Self::第1の頂点, Self::第2の頂点, Self::第3の頂点]
     }
 
@@ -33,7 +33,7 @@ impl 三角形の頂点の番号 {
     }
 
     /// 3つ並べた組の中でこの頂点が占める位置。
-    pub fn 並びの位置(self) -> usize {
+    pub fn 配列の中の位置(self) -> usize {
         match self {
             Self::第1の頂点 => 0,
             Self::第2の頂点 => 1,

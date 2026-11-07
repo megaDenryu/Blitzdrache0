@@ -15,7 +15,7 @@ use blitz_math::メートル;
 use super::super::接触の射影の行::一行の二つの符号付き勾配;
 use super::super::非貫通::非貫通の接触点集合の一行;
 use super::solution::接触点集合の法線と接線の同時解;
-use super::抜き出した行の並びdef::抜き出した行の持ち主;
+use super::抜き出した行listdef::抜き出した行の持ち主;
 use super::抜き出す一行の勾配と右辺と刻み依存量def::抜き出す一行の勾配と右辺と刻み依存量;
 use super::接触点ごとの接線の行def::接触点ごとの接線の行;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;

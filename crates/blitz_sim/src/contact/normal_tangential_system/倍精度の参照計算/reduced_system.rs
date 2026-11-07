@@ -9,13 +9,13 @@ use super::gradient::倍精度の1行の2つの符号付き勾配;
 use super::jacobi::倍精度の対称な連立方程式の固有分解;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
 use super::solution::倍精度の接触点集合の同時解;
-use super::倍精度の抜き出した行の並びdef::倍精度の抜き出した行の並び;
+use super::倍精度の抜き出した行listdef::倍精度の抜き出した行List;
 use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 
 /// 倍精度の、有効集合の行だけを抜き出した対称な連立方程式。
 pub(in crate::contact) struct 倍精度の抜き出した連立方程式 {
-    pub(in crate::contact) 並び: 倍精度の抜き出した行の並び,
+    pub(in crate::contact) 並び: 倍精度の抜き出した行List,
     pub(in crate::contact) 対称行列: [[f64; 法線と接線の連立方程式の行の上限]; 法線と接線の連立方程式の行の上限],
     pub(in crate::contact) 定数項: [f64; 法線と接線の連立方程式の行の上限],
     pub(in crate::contact) 行ごとの解けたと見なす許容差: [f64; 法線と接線の連立方程式の行の上限],
@@ -23,7 +23,7 @@ pub(in crate::contact) struct 倍精度の抜き出した連立方程式 {
 
 impl 倍精度の抜き出した連立方程式 {
     pub(in crate::contact) fn 抜き出す(連立方程式: &倍精度の接触点集合の連立方程式, 有効集合: &倍精度の連立方程式の有効集合) -> Self {
-        let 並び = 倍精度の抜き出した行の並び::有効集合から組む(連立方程式, 有効集合);
+        let 並び = 倍精度の抜き出した行List::有効集合から組む(連立方程式, 有効集合);
         let mut 抜き出した = Self {
             対称行列: [[0.0; 法線と接線の連立方程式の行の上限]; 法線と接線の連立方程式の行の上限],
             定数項: [0.0; 法線と接線の連立方程式の行の上限],
