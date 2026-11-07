@@ -1,7 +1,7 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 import { 見た目 } from '../../シェル/道具のページの契約/共通の見た目.css.ts'
 
-// 文書にシートが1枚も無いとき、配置の根に付ける印。シートを足す操作だけを出し、ほかの区画を隠すために使う。
+// ファイルにシートが1枚も無いとき、配置の根に付ける印。シートを足す操作だけを出し、ほかの区画を隠すために使う。
 export const シートが無い印 = { attribute: 'data-no-sheet', value: { 無い: 'true' } } as const
 
 export const シートがあるときだけのクラス = style({})

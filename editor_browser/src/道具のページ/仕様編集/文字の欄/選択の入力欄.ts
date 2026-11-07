@@ -17,9 +17,9 @@ export class 選択の入力欄 extends SelectC {
         this.onSelectChange(() => this.選んだ())
     }
 
-    映す(欄: 欄の指定, 文書: 仕様データの素データ): void {
+    映す(欄: 欄の指定, ファイル: 仕様データの素データ): void {
         this.欄 = 欄
-        const 文 = this.状態.下書き(欄)?.文 ?? 欄.値を読む(文書)
+        const 文 = this.状態.下書き(欄)?.文 ?? 欄.値を読む(ファイル)
         if (this.getValue() !== 文) this.setValue(文)
     }
 

@@ -2,8 +2,8 @@
 //! Blenderの書き出しに頼らないのは、三角形の並び順が実行ごとに変わりテスト材料として固定できないためである。
 //! 生成物は実行環境の一時ディレクトリへ置く。作業ディレクトリの下へ書くと、`cargo test`の作業ディレクトリがクレート直下であるためリポジトリの中に生成物が残る。
 
-#[path = "複数材質test準備/gltf文書.rs"]
-mod gltf文書;
+#[path = "複数材質test準備/gltfのjson.rs"]
+mod gltfのjson;
 #[path = "複数材質test準備/バッファ実体.rs"]
 mod バッファ実体;
 
@@ -19,7 +19,7 @@ static 通し番号: AtomicU64 = AtomicU64::new(0);
 /// 注意: 書き出し先のファイル名へ通し番号を混ぜる。同じテスト材料を要求するテストが同じテストバイナリの中で並行して走るため、
 /// 固定のファイル名にすると、片方が上書きしている最中にもう片方が読み、glTFの解析が途中のバイト列で失敗する。
 pub(crate) fn write複数材質のglb(名前: &str) -> 絶対ファイルパス {
-    let バイト列 = glbバイト列を組み立てる(&gltf文書::calc文書json(), &バッファ実体::二三角形のバイナリ());
+    let バイト列 = glbバイト列を組み立てる(&gltfのjson::calc_gltfのjson(), &バッファ実体::二三角形のバイナリ());
     let 置き場 = crate::テストツール::テスト置き場test準備::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);
     let ファイル = crate::テストツール::テスト置き場test準備::直下のファイル(&置き場, &format!("{名前}_{番号}.glb"));
@@ -29,8 +29,8 @@ pub(crate) fn write複数材質のglb(名前: &str) -> 絶対ファイルパス 
     }
 }
 
-fn glbバイト列を組み立てる(文書json: &str, バイナリ: &[u8]) -> Vec<u8> {
-    let json部 = 境界へ揃える(文書json.as_bytes(), b' ');
+fn glbバイト列を組み立てる(gltfのjson: &str, バイナリ: &[u8]) -> Vec<u8> {
+    let json部 = 境界へ揃える(gltfのjson.as_bytes(), b' ');
     let bin部 = 境界へ揃える(バイナリ, 0);
     let mut バイト列 = Vec::new();
     バイト列.extend_from_slice(b"glTF");
@@ -63,7 +63,7 @@ fn 境界へ揃える(中身: &[u8], 詰め物: u8) -> Vec<u8> {
 }
 
 /// このglbは標準金属粗さPBRだけを宣言する。別の選択肢が出たら焼く側の破れであり、テストとして落とす。
-pub(crate) fn 金属粗さpbrを取り出す(マテリアル: &blitz_engine::マテリアルデータ) -> &blitz_engine::金属粗さPBRデータ {
+pub(crate) fn 金属粗さpbrを取り出す(マテリアル: &blitz_engine::マテリアルデータ) -> &blitz_engine::金属粗さ物理ベース描画データ {
     match マテリアル {
         blitz_engine::マテリアルデータ::金属粗さPBR(値) => 値,
         blitz_engine::マテリアルデータ::地表の層の重ね合わせ(_) => panic!("焼いた材質が金属粗さPBRの選択肢でない"),

@@ -1,4 +1,4 @@
-//! 規約適合の機械検査。`.claude/規約/` の規約を文書ではなく検査コードで守らせる。
+//! 規約適合の機械検査。`.claude/規約/` の規約を文章で守らせるのではなく、検査コードで守らせる。
 //! 参照: `.claude/規約/コード/分割.md` の「ファイル・関数の分割」と `.claude/規約/コード/型と誤り.md` の「型安全性」と `.claude/規約/コード/依存とパス.md` の「依存の設計」。
 
 #[path = "conform/cargo設定ファイルの解析.rs"]
@@ -45,6 +45,12 @@ pub(crate) mod テストのディレクトリのレイアウト;
 pub(crate) mod テストのファイル;
 #[path = "conform/デバイスを待たない再読み込み.rs"]
 pub(crate) mod デバイスを待たない再読み込み;
+#[path = "conform/ドキュメントの参照.rs"]
+pub(crate) mod ドキュメントの参照;
+#[path = "conform/ドキュメントの節.rs"]
+pub(crate) mod ドキュメントの節;
+#[path = "conform/ドキュメントの規約の検査の入口.rs"]
+mod ドキュメントの規約の検査の入口;
 #[path = "conform/パスの組み立ての検査.rs"]
 pub(crate) mod パスの組み立ての検査;
 #[path = "conform/ファイル単位.rs"]
@@ -85,12 +91,6 @@ pub(crate) mod 宣言の間のコメント行;
 pub(crate) mod 射影関数の宣言の検査;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
 mod 抽出器が受理する正規形の検査;
-#[path = "conform/文書の参照.rs"]
-pub(crate) mod 文書の参照;
-#[path = "conform/文書の節.rs"]
-pub(crate) mod 文書の節;
-#[path = "conform/文書の規約の検査の入口.rs"]
-mod 文書の規約の検査の入口;
 #[path = "conform/文言の契約.rs"]
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
@@ -132,6 +132,6 @@ pub(crate) mod 走査した原文の一覧;
 #[path = "conform/足場テストの検査.rs"]
 pub(crate) mod 足場テストの検査;
 
-pub use 文書の規約の検査の入口::文書の規約を検査する;
+pub use ドキュメントの規約の検査の入口::ドキュメントの規約を検査する;
 pub use 規約の検査の入口::規約を検査する;
 pub use 足場テストの検査::足場テストの残りを検査する;

@@ -1,5 +1,5 @@
-//! glTFのmaterial indexを材質スロットIDへ正規化する工程。受け取るのは開いた文書と焼く対象のメッシュ列、返すのはスロットの語彙と材質集合である。
-//! glTFの番号をそのまま実行時形式へ持ち込まないのは、その番号が入力境界だけのものであり、焼いた後は使われない文書の並びに依存するためである。
+//! glTFのmaterial indexを材質スロットIDへ正規化する工程。受け取るのは読み込んだGltfと焼く対象のメッシュ列、返すのはスロットの語彙と材質集合である。
+//! glTFの番号をそのまま実行時形式へ持ち込まないのは、その番号が入力境界だけのものであり、焼いた後は使われないglTFの並びに依存するためである。
 //! 番号はプリミティブの出現順に0から振る。焼く対象のメッシュ列だけを走査するため、使わないメッシュのマテリアルを材質集合へ混ぜない。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「入力契約と実行時形式(scene v4)」
 
@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use blitz_engine::{マテリアルデータ, 材質スロットID, 材質スロット割当, 材質集合};
 
-use super::document::開いた文書;
+use super::document::読み込んだGltf;
 use super::material;
 use crate::error::ソースのglTFのreadError;
 use crate::テクスチャの格納::テクスチャ格納の方式;
@@ -47,10 +47,8 @@ impl 材質スロット語彙 {
 }
 
 /// スロットごとに材質を1回だけ読む。同じマテリアルを参照するプリミティブが何件あってもテクスチャの復号は1回である。
-pub(super) fn try_解決する<'文書>(
-    文書: &開いた文書, メッシュ列: impl Iterator<Item = gltf::Mesh<'文書>>, 格納の方式: テクスチャ格納の方式
-) -> Result<材質スロットの解決結果, ソースのglTFのreadError> {
-    let メッシュ一覧: Vec<gltf::Mesh<'文書>> = メッシュ列.collect();
+pub(super) fn try_解決する<'gltf>(gltf: &読み込んだGltf, メッシュ列: impl Iterator<Item = gltf::Mesh<'gltf>>, 格納の方式: テクスチャ格納の方式) -> Result<材質スロットの解決結果, ソースのglTFのreadError> {
+    let メッシュ一覧: Vec<gltf::Mesh<'gltf>> = メッシュ列.collect();
     let 語彙 = 材質スロット語彙::fromメッシュ列(&メッシュ一覧);
     let mut 割当一覧: Vec<材質スロット割当> = Vec::new();
     let mut 参照ファイル一覧 = Vec::new();
@@ -60,7 +58,7 @@ pub(super) fn try_解決する<'文書>(
             if 割当一覧.iter().any(|割当| 割当.スロット == スロット) {
                 continue;
             }
-            let (金属粗さの材質, マテリアル参照ファイル一覧) = material::try_マテリアルを取り出す(文書, &プリミティブ, 格納の方式)?;
+            let (金属粗さの材質, マテリアル参照ファイル一覧) = material::try_マテリアルを取り出す(gltf, &プリミティブ, 格納の方式)?;
             参照ファイル一覧.extend(マテリアル参照ファイル一覧);
             割当一覧.push(材質スロット割当 {
                 スロット,

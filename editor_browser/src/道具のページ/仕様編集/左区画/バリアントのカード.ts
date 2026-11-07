@@ -44,14 +44,14 @@ export class バリアントのカード extends DivC {
         ])
     }
 
-    映す(シート: 仕様シート素データ, 文書: 仕様データの素データ, 横に流すか: boolean): void {
+    映す(シート: 仕様シート素データ, ファイル: 仕様データの素データ, 横に流すか: boolean): void {
         const バリアント = シート.variants[this.バリアント位置]
         const 位置 = { シート識別子: シート.id, バリアント位置: this.バリアント位置 }
         this.位置 = 位置
-        this.タグの欄.映す(new バリアントタグの欄(位置), 文書)
+        this.タグの欄.映す(new バリアントタグの欄(位置), ファイル)
         this.削除のボタン.使えるかを設定する(シート.variants.length > 1)
-        this.カラム一覧.映す(位置, バリアント, シート.valueObjects, 文書)
-        this.表.映す(位置, バリアント, シート.valueObjects, 文書, 横に流すか)
+        this.カラム一覧.映す(位置, バリアント, シート.valueObjects, ファイル)
+        this.表.映す(位置, バリアント, シート.valueObjects, ファイル, 横に流すか)
     }
 
     private 行を追加する(): void {

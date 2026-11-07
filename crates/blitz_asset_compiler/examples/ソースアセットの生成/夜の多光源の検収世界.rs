@@ -10,8 +10,8 @@
 mod height;
 #[path = "夜の多光源の検収世界/obstacle.rs"]
 mod obstacle;
-#[path = "夜の多光源の検収世界/遮蔽物のgltf文書.rs"]
-mod 遮蔽物のgltf文書;
+#[path = "夜の多光源の検収世界/遮蔽物のgltfのjson.rs"]
+mod 遮蔽物のgltfのjson;
 #[path = "夜の多光源の検収世界/遮蔽物の形.rs"]
 mod 遮蔽物の形;
 

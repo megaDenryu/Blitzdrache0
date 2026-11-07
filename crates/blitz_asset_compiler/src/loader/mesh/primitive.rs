@@ -4,7 +4,7 @@
 
 use crate::error::ソースのglTFのreadError;
 
-use super::super::document::開いた文書;
+use super::super::document::読み込んだGltf;
 
 /// NORMAL/TANGENTが未確定(欠如の可能性がある)の頂点属性。
 pub(super) struct 未確定頂点属性 {
@@ -23,8 +23,8 @@ pub(super) struct 未確定メッシュデータ {
 /// UV未指定のプリミティブは(0,0)充填を行う（テクスチャ無しメッシュの正常系）。
 /// インデックス未指定のプリミティブは頂点順の連番を充填する
 /// （非インデックス描画というglTF仕様上の正当な意味を素直に翻訳したもの）。
-pub(super) fn try_プリミティブから取り出す(文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>) -> Result<未確定メッシュデータ, ソースのglTFのreadError> {
-    let 読み取り器 = プリミティブ.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
+pub(super) fn try_プリミティブから取り出す(gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>) -> Result<未確定メッシュデータ, ソースのglTFのreadError> {
+    let 読み取り器 = プリミティブ.reader(|バッファ| gltf.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
 
     let 位置一覧: Vec<[f32; 3]> = 読み取り器.read_positions().ok_or(ソースのglTFのreadError::頂点位置なし)?.collect();
     let 頂点数 = 位置一覧.len();

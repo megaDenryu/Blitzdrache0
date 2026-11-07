@@ -12,9 +12,9 @@ pub(super) struct 並べ替え {
 }
 
 /// 各ノードの親ノードのグローバル添字を参照する表(ルートノードは含まれない)。
-pub(super) fn 親ノード添字表を作る(文書: &gltf::Document) -> HashMap<usize, usize> {
+pub(super) fn 親ノード添字表を作る(gltf: &gltf::Document) -> HashMap<usize, usize> {
     let mut 表 = HashMap::new();
-    for ノード in 文書.nodes() {
+    for ノード in gltf.nodes() {
         for 子 in ノード.children() {
             表.insert(子.index(), ノード.index());
         }

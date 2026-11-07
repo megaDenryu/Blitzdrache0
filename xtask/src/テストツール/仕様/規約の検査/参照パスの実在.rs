@@ -4,8 +4,8 @@
 use std::error::Error;
 use std::path::Path;
 
+use crate::conform::ドキュメントの参照::参照パスの実在を検査する;
 use crate::conform::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
-use crate::conform::文書の参照::参照パスの実在を検査する;
 use crate::テストの一時ディレクトリdef::テストの一時ディレクトリ;
 use crate::リポジトリのパス::リポジトリの中のパス;
 

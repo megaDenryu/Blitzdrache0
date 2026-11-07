@@ -131,7 +131,7 @@ blitz_file::パスの木! {
         },
         /// `xpbd-solver-bench` の報告。
         拘束の解き方の計測: ディレクトリ(計測の出力のパス) = "xpbd_solver_bench",
-        /// `editor-smoke` が文書を作って保存し開き直す置き場。
+        /// `editor-smoke` がファイルを作って保存し開き直す置き場。
         エディターの画面の自動テスト: ディレクトリ(エディターの画面の自動テストのパス) = "editor_smoke" {},
         /// `editor-four-views-gpu-time` の計測が、ファイルを新しく作って保存する置き場。
         エディターのシーンビュー4つのgpu時間の計測: ディレクトリ(エディターのシーンビュー4つのGPU時間の計測のパス) = "editor_four_views_gpu_time" {},

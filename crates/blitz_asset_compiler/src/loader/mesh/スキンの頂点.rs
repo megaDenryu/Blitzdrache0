@@ -4,13 +4,13 @@ use blitz_engine::スキン頂点属性;
 
 use crate::error::ソースのglTFのreadError;
 
-use super::super::document::開いた文書;
+use super::super::document::読み込んだGltf;
 use super::super::skin::関節解決;
 
 pub(super) fn try_プリミティブのスキン属性を取り出す(
-    文書: &開いた文書, プリミティブ: &gltf::Primitive<'_>, 関節解決: &関節解決, 頂点数: usize
+    gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>, 関節解決: &関節解決, 頂点数: usize
 ) -> Result<Vec<スキン頂点属性>, ソースのglTFのreadError> {
-    let 読み取り器 = プリミティブ.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
+    let 読み取り器 = プリミティブ.reader(|バッファ| gltf.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
 
     let 旧ジョイント一覧: Vec<[u16; 4]> = 読み取り器.read_joints(0).ok_or(ソースのglTFのreadError::スキン頂点属性なし)?.into_u16().collect();
     let ウェイト一覧: Vec<[f32; 4]> = 読み取り器.read_weights(0).ok_or(ソースのglTFのreadError::スキン頂点属性なし)?.into_f32().collect();

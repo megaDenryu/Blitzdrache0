@@ -19,7 +19,7 @@ export class シートの選択帯 extends DivC {
         this.childs([this.選択欄, new 押せるボタン('+ 追加').onClick(() => 操作.シートを追加する())])
     }
 
-    映す(文書: 仕様データの素データ): void {
-        this.選択欄.映す(文書, this.状態.選んでいるシート()?.id)
+    映す(ファイル: 仕様データの素データ): void {
+        this.選択欄.映す(ファイル, this.状態.選んでいるシート()?.id)
     }
 }

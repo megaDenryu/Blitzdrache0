@@ -30,10 +30,10 @@ export class シートの操作帯 extends DivC {
         ])
     }
 
-    映す(文書: 仕様データの素データ): void {
+    映す(ファイル: 仕様データの素データ): void {
         const シート = this.状態.選んでいるシート()
         if (シート === undefined) return
-        this.名前の欄.映す(new シート名の欄(シート.id), 文書)
-        this.削除のボタン.使えるかを設定する(文書.length > 1)
+        this.名前の欄.映す(new シート名の欄(シート.id), ファイル)
+        this.削除のボタン.使えるかを設定する(ファイル.length > 1)
     }
 }

@@ -2,13 +2,13 @@
 
 use crate::error::ソースのglTFのreadError;
 
-use super::super::document::開いた文書;
+use super::super::document::読み込んだGltf;
 
 const 単位行列: [[f32; 4]; 4] = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
 
 /// 戻り値は旧添字(スキンの`joints()`順)で並ぶ。
-pub(super) fn try_逆バインド行列一覧を読む(文書: &開いた文書, スキン: &gltf::Skin<'_>, ジョイント数: usize) -> Result<Vec<[[f32; 4]; 4]>, ソースのglTFのreadError> {
-    let 読み取り器 = スキン.reader(|バッファ| 文書.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
+pub(super) fn try_逆バインド行列一覧を読む(gltf: &読み込んだGltf, スキン: &gltf::Skin<'_>, ジョイント数: usize) -> Result<Vec<[[f32; 4]; 4]>, ソースのglTFのreadError> {
+    let 読み取り器 = スキン.reader(|バッファ| gltf.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
     let 一覧: Vec<[[f32; 4]; 4]> = match 読み取り器.read_inverse_bind_matrices() {
         Some(反復子) => 反復子.collect(),
         None => vec![単位行列; ジョイント数],

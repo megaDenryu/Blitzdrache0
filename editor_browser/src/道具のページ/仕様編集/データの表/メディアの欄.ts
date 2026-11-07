@@ -10,7 +10,7 @@ import { メディアの見本, type Iメディアの見本の受け手 } from '
 import { メディアの欄のクラス } from './style.css.ts'
 
 // メディアの欄とは、画像・動画・音声のセル1つのことである。見本(押すと拡大・落とすと値になる)・URL の入力欄・音声の再生を並べる。
-// 見本は確定した値(最後に映した文書の値)を見せ、打っている途中の URL は見せない(途中の URL を読み込んで失敗するのを避けるため)。
+// 見本は確定した値(最後に映したファイルの値)を見せ、打っている途中の URL は見せない(途中の URL を読み込んで失敗するのを避けるため)。
 export class メディアの欄 extends DivC implements Iメディアの見本の受け手 {
     private readonly 見本: メディアの見本
     private readonly 入力: 文字の欄
@@ -28,11 +28,11 @@ export class メディアの欄 extends DivC implements Iメディアの見本�
         this.childs([this.見本, this.入力, this.音声])
     }
 
-    映す(欄: 欄の指定, 文書: 仕様データの素データ): void {
-        this.値の今 = 欄.値を読む(文書)
+    映す(欄: 欄の指定, ファイル: 仕様データの素データ): void {
+        this.値の今 = 欄.値を読む(ファイル)
         this.見本.映す(this.種別, this.値の今)
         this.音声.映す(this.種別, this.値の今)
-        this.入力.映す(欄, 文書)
+        this.入力.映す(欄, ファイル)
     }
 
     落とされた(値: string): void {

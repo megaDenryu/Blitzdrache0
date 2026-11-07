@@ -6,11 +6,11 @@
 use blitz_editor_core::編集できるファイル;
 use blitz_timeline::{クリップの区間の生成Error, クリップの番号, シグナルの番号, トラックの番号, 種類のデータ};
 
-use crate::テストツール::見本のタイムラインtest準備::{時刻, 見本の文書};
+use crate::テストツール::見本のタイムラインtest準備::{時刻, 見本のファイル};
 use crate::{クリップCommand, シグナルCommand, タイムラインCommand, タイムラインのコマンドの確認Error, トラックCommand};
 
 fn 確かめる(コマンド: &タイムラインCommand) -> Result<(), タイムラインのコマンドの確認Error> {
-    見本の文書().checkコマンド(コマンド).map(|_| ())
+    見本のファイル().checkコマンド(コマンド).map(|_| ())
 }
 
 fn クリップを置く(トラック: usize, 始まり: i64, 終わり: i64) -> タイムラインCommand {

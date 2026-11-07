@@ -17,11 +17,11 @@ pub(crate) mod ダミーの道具を回すゲートウェイtest準備;
 pub(crate) mod テストの一時ディレクトリtest準備;
 #[path = "契約/テスト用の利用者test準備.rs"]
 pub(crate) mod テスト用の利用者test準備;
+#[path = "契約/ファイル保管型のダミーの道具test準備.rs"]
+pub(crate) mod ファイル保管型のダミーの道具test準備;
 #[path = "契約/何も届けない届け先test準備.rs"]
 pub(crate) mod 何も届けない届け先test準備;
 #[path = "契約/受け取った応答test準備.rs"]
 pub(crate) mod 受け取った応答test準備;
 #[path = "契約/手書きの要求test準備.rs"]
 pub(crate) mod 手書きの要求test準備;
-#[path = "契約/文書保管型のダミーの道具test準備.rs"]
-pub(crate) mod 文書保管型のダミーの道具test準備;

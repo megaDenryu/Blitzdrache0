@@ -1,13 +1,13 @@
 import type { 編集ファイルの保存先の通知, 編集ファイルの変更の通知, 編集ファイルを閉じた通知, 起動の印, 変更の通知 } from '../../生成/Webの契約.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
 import type { 保存先の一覧の取得係 } from './保存先の一覧の取得係.ts'
-import type { 文書タブの同期係 } from './文書タブの同期係.ts'
+import type { ファイルタブの同期係 } from './ファイルタブの同期係.ts'
 
-// 通知の受け手とは、変更の通知を受けて、文書タブとエクスプローラーを今のエディターに合わせる係のことである。
+// 通知の受け手とは、変更の通知を受けて、ファイルタブとエクスプローラーを今のエディターに合わせる係のことである。
 export class 通知の受け手 {
     constructor(
         private readonly モデル: シェルのモデル,
-        private readonly 同期係: 文書タブの同期係,
+        private readonly 同期係: ファイルタブの同期係,
         private readonly 一覧係: 保存先の一覧の取得係,
     ) {}
 
