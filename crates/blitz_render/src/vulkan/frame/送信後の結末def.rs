@@ -15,7 +15,7 @@ pub(crate) enum 送信後の結末 {
 impl 送信後の結末 {
     /// 提示まで成功していれば画像ごとの提示劣化を、送信の後で失敗していればその失敗を返す。
     /// 保持の記録を済ませた呼び出し元が、フレームの結末をそのまま`Result`へ戻すために使う。
-    pub(crate) fn try_提示劣化一覧として取り出す(self) -> Result<要素が1つなら確保しないList<bool>, レンダラーError> {
+    pub(crate) fn try_into提示劣化list(self) -> Result<要素が1つなら確保しないList<bool>, レンダラーError> {
         match self {
             Self::提示まで成功 { 提示劣化一覧 } => Ok(提示劣化一覧),
             Self::送信後に失敗(誤り) => Err(誤り),
