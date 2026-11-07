@@ -13,8 +13,8 @@ mod step;
 mod target_batch;
 #[path = "reference/twist_batch.rs"]
 mod twist_batch;
-#[path = "reference/剛体の拘束の一覧def.rs"]
-mod 剛体の拘束の一覧def;
+#[path = "reference/剛体の拘束listdef.rs"]
+mod 剛体の拘束listdef;
 #[path = "reference/点の細分の状態def.rs"]
 mod 点の細分の状態def;
 #[path = "reference/細分の中の剛体def.rs"]
@@ -26,7 +26,7 @@ pub use connection_batch::添字付き接続拘束;
 pub use point_distance_batch::添字付き点と剛体の距離拘束;
 pub use target_batch::添字付き剛体の目標拘束;
 pub use twist_batch::添字付きねじり拘束;
-pub use 剛体の拘束の一覧def::剛体の拘束List;
+pub use 剛体の拘束listdef::剛体の拘束List;
 
 use super::error::剛体の参照計算Error;
 use super::predictor::細分の予測器;
