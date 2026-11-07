@@ -12,7 +12,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::hdrターゲット::HDR形式;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(crate) struct 光のにじみのパイプライン {
     単一読みレイアウト: 宣言から作ったセットレイアウト<1>,
@@ -24,18 +24,18 @@ pub(crate) struct 光のにじみのパイプライン {
 
 impl 光のにじみのパイプライン {
     /// 呼び出しタイミング: レンダラーの生成のときの1回だけ。途中で失敗したら、そこまでに作ったものを逆順に破棄してから返す。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 前処理シェーダー: &シェーダー一式, 縮小シェーダー: &シェーダー一式, 拡大シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 前処理シェーダー: &シェーダー, 縮小シェーダー: &シェーダー, 拡大シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let (単一読みレイアウト, 二読みレイアウト) = descriptor::try_レイアウト2種を作る(device)?;
 
         // 描画先はすべてHDR形式のピラミッド画像(判断41)。プッシュ定数は使わない。
-        let 仕様一覧: [(&シェーダー一式, &std::ffi::CStr, vk::DescriptorSetLayout); 3] = [
+        let 構成list: [(&シェーダー, &std::ffi::CStr, vk::DescriptorSetLayout); 3] = [
             (前処理シェーダー, c"prefilterMain", 単一読みレイアウト.レイアウトのハンドル()),
             (縮小シェーダー, c"downsampleMain", 単一読みレイアウト.レイアウトのハンドル()),
             (拡大シェーダー, c"upsampleMain", 二読みレイアウト.レイアウトのハンドル()),
         ];
         let mut 一覧: Vec<全画面パスのパイプライン> = Vec::new();
-        for (シェーダー, エントリ名, レイアウト) in 仕様一覧 {
+        for (シェーダー, エントリ名, レイアウト) in 構成list {
             match 全画面パスのパイプライン::try_組み立てる(確保係, HDR形式, レイアウト, シェーダー, エントリ名, 0) {
                 Ok(パイプライン) => 一覧.push(パイプライン),
                 Err(誤り) => {

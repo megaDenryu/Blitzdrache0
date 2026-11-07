@@ -4,7 +4,7 @@ import type { 仕様編集の操作係 } from '../操作/仕様編集の操作�
 import { シートタブ } from './シートタブ.ts'
 import { シートタブの並びのクラス } from './style.css.ts'
 
-// シートタブの並びとは、文書のシートをタブとして位置の順に横へ並べた部品のことである。映し直すときは、タブの数を末尾で合わせ、中身だけを書き換える。
+// シートタブの並びとは、ファイルのシートをタブとして位置の順に横へ並べた部品のことである。映し直すときは、タブの数を末尾で合わせ、中身だけを書き換える。
 export class シートタブの並び extends DivC {
     private readonly タブList: シートタブ[] = []
 
@@ -12,13 +12,13 @@ export class シートタブの並び extends DivC {
         super({ class: シートタブの並びのクラス })
     }
 
-    映す(文書: 仕様データの素データ, 選んでいる識別子: string | undefined): void {
-        while (this.タブList.length < 文書.length) {
+    映す(ファイル: 仕様データの素データ, 選んでいる識別子: string | undefined): void {
+        while (this.タブList.length < ファイル.length) {
             const タブ = new シートタブ(this.操作)
             this.タブList.push(タブ)
             this.child(タブ)
         }
-        while (this.タブList.length > 文書.length) this.タブList.pop()?.delete()
-        文書.forEach((シート, 位置) => this.タブList[位置].映す(シート, シート.id === 選んでいる識別子))
+        while (this.タブList.length > ファイル.length) this.タブList.pop()?.delete()
+        ファイル.forEach((シート, 位置) => this.タブList[位置].映す(シート, シート.id === 選んでいる識別子))
     }
 }

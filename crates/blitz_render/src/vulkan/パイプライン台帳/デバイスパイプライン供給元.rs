@@ -13,7 +13,7 @@ use ash::vk;
 
 use crate::error::{パイプライン台帳Error, レンダラーError};
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 use crate::間接照明::材質変種別の画素段;
 
 use super::key::パイプラインキー;
@@ -25,7 +25,7 @@ use super::supplier::パイプライン供給元;
 #[derive(Clone, Copy)]
 pub(super) enum 材質描画族のシェーダー<'借用> {
     シーン(&'借用 材質変種別の画素段),
-    シャドウ(&'借用 シェーダー一式),
+    シャドウ(&'借用 シェーダー),
     深度プリパス(&'借用 材質変種別の画素段),
 }
 

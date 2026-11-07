@@ -6,7 +6,7 @@ use blitz_editor_view::道具の名乗り;
 
 use super::super::{動物の名乗り, 動物の箱};
 use super::動物の表示;
-use crate::{表示を持つ識別子, 配置情報の箱の並び, 配置情報の表示};
+use crate::{表示を持つ識別子, 配置情報の箱List, 配置情報の表示};
 
 impl 配置情報の表示 for 動物の表示 {
     type 識別子 = 動物の識別子;
@@ -14,14 +14,14 @@ impl 配置情報の表示 for 動物の表示 {
 
     const 持ち主の道具の名乗り: 道具の名乗り = 動物の名乗り;
 
-    fn 箱の並び(&self) -> &配置情報の箱の並び<動物の識別子, 動物の箱> {
-        &self.箱の並び
+    fn 箱list(&self) -> &配置情報の箱List<動物の識別子, 動物の箱> {
+        &self.箱list
     }
 
     fn ファイルに合わせる(&mut self, ファイル: Option<&世界のファイル>, _編集中: Option<編集中のチャンク>, _選んでいる: Option<&動物の識別子>) {
-        self.箱の並び = match ファイル {
-            Some(ファイル) => 配置情報の箱の並び::from配置情報(動物の配置情報置き場::from世界のファイル(ファイル).配置情報の並び(), None),
-            None => 配置情報の箱の並び::default(),
+        self.箱list = match ファイル {
+            Some(ファイル) => 配置情報の箱List::from配置情報(動物の配置情報置き場::from世界のファイル(ファイル).配置情報の並び(), None),
+            None => 配置情報の箱List::default(),
         };
     }
 }

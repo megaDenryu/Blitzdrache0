@@ -21,7 +21,7 @@ pub(crate) struct 生成物を持つパッケージList {
 
 impl 生成物を持つパッケージList {
     pub(crate) fn from原文一覧(原文一覧: &走査した原文List) -> Self {
-        let mut パッケージ一覧: Vec<PathBuf> = Graphiteの生成物の一覧::from原文一覧(原文一覧).生成物一覧().iter().filter_map(|生成物| 属するパッケージ(生成物)).collect();
+        let mut パッケージ一覧: Vec<PathBuf> = Graphiteの生成物の一覧::from原文一覧(原文一覧).生成物list().iter().filter_map(|生成物| 属するパッケージ(生成物)).collect();
         パッケージ一覧.sort();
         パッケージ一覧.dedup();
         Self { パッケージ一覧 }

@@ -1,18 +1,18 @@
 import type { 基準, 取り消しとやり直しの返事, 置き場からの相対パスの表記 } from '../../生成/Webの契約.ts'
 import type { Web通信, 通信の結果 } from '../../通信/index.ts'
-import type { 文書タブ } from '../モデル/文書タブ.ts'
+import type { ファイルタブ } from '../モデル/ファイルタブ.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
 import type { 保存先の一覧の取得係 } from './保存先の一覧の取得係.ts'
-import type { 文書タブの同期係 } from './文書タブの同期係.ts'
+import type { ファイルタブの同期係 } from './ファイルタブの同期係.ts'
 import type { 送信の失敗を扱う係 } from './送信の失敗を扱う係.ts'
 
-// 編集の操作係とは、選んでいる文書タブの編集ファイルへ、取り消し・やり直し・保存・名前を付けて保存を送る係のことである。この4つは道具に依らない入口であるため、道具のページではなくシェルが持つ。
+// 編集の操作係とは、選んでいるファイルタブの編集ファイルへ、取り消し・やり直し・保存・名前を付けて保存を送る係のことである。この4つは道具に依らない入口であるため、道具のページではなくシェルが持つ。
 // タブの今の基準で送るため、送る前に、そのタブの窓口が送っている途中のコマンドの送信が全部終わるのを待つ。ページの送信の列に積まれただけで窓口へ来ていない操作は待たない。
 export class 編集の操作係 {
     constructor(
         private readonly 通信: Web通信,
         private readonly モデル: シェルのモデル,
-        private readonly 同期係: 文書タブの同期係,
+        private readonly 同期係: ファイルタブの同期係,
         private readonly 失敗の扱い: 送信の失敗を扱う係,
         private readonly 一覧係: 保存先の一覧の取得係,
     ) {}
@@ -80,14 +80,14 @@ export class 編集の操作係 {
     }
 
     // 送っている途中の送信が終わるのを待つ。待つ間に別のタブを選んだら送らない(戻ったときに、押したときに見ていなかった変更へ効くため)。
-    private async 待った後も選んでいるか(タブ: 文書タブ): Promise<boolean> {
+    private async 待った後も選んでいるか(タブ: ファイルタブ): Promise<boolean> {
         await タブ.送信中.全部が終わるまで待つ()
         if (this.モデル.タブ.選んでいるタブ() === タブ) return true
         this.モデル.知らせる(`「${タブ.名前()}」への操作は、待つ間に別のタブを選んだため送らなかった`)
         return false
     }
 
-    private 送れるタブ(): 文書タブ | null {
+    private 送れるタブ(): ファイルタブ | null {
         const タブ = this.モデル.タブ.選んでいるタブ()
         if (タブ === null) return null
         if (this.モデル.接続の状態() !== '接続している') {

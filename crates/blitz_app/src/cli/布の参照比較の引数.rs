@@ -8,7 +8,7 @@ use super::値の引数::try_次の値を読む;
 use super::参照比較の題材の形の引数::try_parse参照比較の題材の形;
 use super::{参照比較の床の下の固定点, 参照比較の題材の形, 布のコンプライアンス指定, 布の作り方, 布の参照比較の指定の解析Error, 布の曲げのコンプライアンス指定};
 
-/// `--cloth-xpbd-reference <コンプライアンス>`と`--cloth-xpbd-reference-below-floor <コンプライアンス>`。布をXPBDの参照比較の方式で起こし、
+/// `--cloth-xpbd-reference <コンプライアンス>`と`--cloth-xpbd-reference-below-floor <コンプライアンス>`。布をXPBDの参照比較の方式で生成し、
 /// 構造とせん断へ同じコンプライアンスを与える。後者は目標が床の下にある世界固定点を1本持つ題材を選ぶ。
 pub(super) fn try_布のxpbd参照比較の引数を処理する(引数: &mut Iter<String>, 引数名: &str, 床の下の固定点: 参照比較の床の下の固定点) -> Result<布の作り方, 布の参照比較の指定の解析Error> {
     let 値 = try_次の値を読む(引数, 引数名, 布の参照比較の指定の解析Error::布のコンプライアンス不正)?;

@@ -33,7 +33,7 @@ use crate::vulkan::派生表現の資源::派生表現の資源;
 use crate::vulkan::遠方環境の資源::遠方環境の資源;
 use crate::間接照明::{焼き上げ本数の見込み, 焼き始めの記録};
 
-pub(crate) use injection::{焼かせる注入, 解析入力の注入};
+pub(crate) use injection::{遠方環境焼き付け注入材料, 解析入力の注入};
 pub(crate) use inputs::{描画入力の材料, 登録する画像, 遠方環境用スカイビューの焼き上げ, 間接照明の描画入力, 間接照明の焼く組};
 pub(crate) use 生成の合成区間::合成区間を宣言する;
 

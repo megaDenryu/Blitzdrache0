@@ -6,6 +6,6 @@ use super::アプリのウインドウ;
 
 impl Drop for アプリのウインドウ {
     fn drop(&mut self) {
-        self.メインでない.全部をレンダラーへ返す(&mut self.レンダラー);
+        self.メインでないウインドウ.全部をレンダラーへ返す(&mut self.レンダラー);
     }
 }

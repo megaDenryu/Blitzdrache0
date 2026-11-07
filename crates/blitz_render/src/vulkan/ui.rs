@@ -34,7 +34,7 @@ use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 /// 提示が止まっている間に溜めてよい、外したテクスチャの破棄待ちの件数。ディスクリプタプールの枠(`descriptor::最大テクスチャ数`)を使い切る前に解放する。
 const 見送り中に溜めてよい破棄待ちの上限: usize = 8;
@@ -45,7 +45,7 @@ pub(crate) struct UIリソース {
 }
 
 impl UIリソース {
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut テクスチャ台帳 = registry::UIテクスチャレジストリ::try_new(確保係)?;
         let pipeline = match pipeline::UIパイプライン::try_new(確保係, カラー形式, テクスチャ台帳.layout(), シェーダー) {

@@ -30,7 +30,7 @@ impl 待ち受け範囲 {
     }
 }
 
-// 経路を決めるだけで、パケットは送らない。宛先は文書用の予約アドレス(RFC 5737 の TEST-NET-1)であり、実在の機器ではない。
+// 経路を決めるだけで、パケットは送らない。宛先はドキュメント用の予約アドレス(RFC 5737 の TEST-NET-1)であり、実在の機器ではない。
 fn try_既定の経路のアドレス() -> io::Result<IpAddr> {
     let ソケット = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
     ソケット.connect((Ipv4Addr::new(192, 0, 2, 1), 9))?;

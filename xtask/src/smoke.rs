@@ -30,7 +30,9 @@ pub fn スモークを実行する(引数一覧: &[String]) -> ExitCode {
         eprintln!("[xtask] smokeは引数を取らない(受け取った引数: {})", 引数一覧.join(" "));
         return ExitCode::FAILURE;
     }
-    if !標準サンプルの確認::標準サンプルをすべて取得してあるか() {
+    let 未取得のシーン名 = 標準サンプルの確認::find取得していない標準サンプルのシーン名();
+    if !未取得のシーン名.is_empty() {
+        eprintln!("[xtask] smoke失敗: 標準サンプルを取得していない({})。cargo xtask fetch-assets を走らせて取得してからやり直す", 未取得のシーン名.join("・"));
         return ExitCode::FAILURE;
     }
     let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();

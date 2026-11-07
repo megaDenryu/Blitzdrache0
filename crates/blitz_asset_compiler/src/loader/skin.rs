@@ -13,7 +13,7 @@ use blitz_engine::{TRSの成分の生成Error, ジョイント, スキンデー�
 
 use crate::error::ソースのglTFのreadError;
 
-use super::document::開いた文書;
+use super::document::読み込んだGltf;
 
 /// スキン読込で得られるジョイント添字の対応表。JOINTS_0の参照し直し(mesh)と
 /// アニメーション対象ノードの解決(animation)の両方から参照する。
@@ -23,17 +23,17 @@ pub(super) struct 関節解決 {
 }
 
 /// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
-pub(super) fn try_スキンを取り出す(文書: &開いた文書, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, ソースのglTFのreadError> {
-    let Some(スキン) = メッシュを持つノードのスキン(文書, 対象メッシュ添字) else {
+pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, ソースのglTFのreadError> {
+    let Some(スキン) = メッシュを持つノードのスキン(gltf, 対象メッシュ添字) else {
         return Ok(None);
     };
 
-    let 親ノード添字表 = ジョイントの順序::親ノード添字表を作る(&文書.document);
+    let 親ノード添字表 = ジョイントの順序::親ノード添字表を作る(&gltf.document);
     let 旧ジョイントノード一覧: Vec<gltf::Node<'_>> = スキン.joints().collect();
     let 旧グローバル一覧: Vec<usize> = 旧ジョイントノード一覧.iter().map(gltf::Node::index).collect();
     let 並べ替え = ジョイントの順序::calcトポロジカル順(&旧グローバル一覧, &親ノード添字表);
     let ジョイント数 = 旧グローバル一覧.len();
-    let 逆バインド一覧 = 逆バインド行列::try_逆バインド行列一覧を読む(文書, &スキン, ジョイント数)?;
+    let 逆バインド一覧 = 逆バインド行列::try_逆バインド行列一覧を読む(gltf, &スキン, ジョイント数)?;
 
     let mut ジョイント一覧 = Vec::with_capacity(ジョイント数);
     for 新添字 in 0..ジョイント数 {
@@ -63,8 +63,8 @@ fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静�
     Ok(静的TRS::new(平行移動, 回転, スケール))
 }
 
-fn メッシュを持つノードのスキン(文書: &開いた文書, 対象メッシュ添字: usize) -> Option<gltf::Skin<'_>> {
-    文書.document.nodes().find_map(|ノード| {
+fn メッシュを持つノードのスキン(gltf: &読み込んだGltf, 対象メッシュ添字: usize) -> Option<gltf::Skin<'_>> {
+    gltf.document.nodes().find_map(|ノード| {
         let ノードのメッシュ添字 = ノード.mesh()?.index();
         if ノードのメッシュ添字 == 対象メッシュ添字 { ノード.skin() } else { None }
     })

@@ -17,7 +17,7 @@ mod 借りたウインドウの描画先の表def;
 #[path = "ウインドウの描画先の表def/退役したウインドウの資源def.rs"]
 mod 退役したウインドウの資源def;
 
-pub(in crate::renderer) use uiだけを描くメインでないウインドウの取得::UIだけを描くと決めたウインドウ;
+pub(in crate::renderer) use uiだけを描くメインでないウインドウの取得::UI単独描画ウインドウ;
 pub(in crate::renderer) use ウインドウの在りかdef::ウインドウの在りか;
 pub use ウインドウの描画先の番号def::ウインドウの描画先の番号;
 pub use 借りたウインドウの描画先の表def::借りたウインドウの描画先の表;

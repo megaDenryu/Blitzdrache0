@@ -56,8 +56,8 @@ mod エディターの起動エラーdef;
 mod シーンビュー4つのgpu時間の計測def;
 #[path = "シーンビューdef.rs"]
 mod シーンビューdef;
-#[path = "シーンビューの並びdef.rs"]
-mod シーンビューの並びdef;
+#[path = "開いているシーンビューの管理def.rs"]
+mod 開いているシーンビューの管理def;
 #[path = "シーンビューの集まりdef.rs"]
 mod シーンビューの集まりdef;
 #[cfg(test)]
@@ -93,8 +93,8 @@ mod 帯へ出す失敗def;
 mod 帯へ出す知らせdef;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
-#[path = "書き換えのために借りた文書の置き場def.rs"]
-mod 書き換えのために借りた文書の置き場def;
+#[path = "書き換えのために借りた開いているファイルの管理def.rs"]
+mod 書き換えのために借りた開いているファイルの管理def;
 #[path = "本物の道具を足す工程.rs"]
 mod 本物の道具を足す工程;
 #[path = "決まった回数を描き終えた結果def.rs"]

@@ -23,11 +23,11 @@ impl ソースアセットの読み込み係<'_> {
         ローカルからワールド: 変換<ローカル, ワールド>,
     ) -> Result<(描画対象データ, Vec<PathBuf>), ソースのglTFのreadError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
-        let 開いた文書 = document::try_文書を開く(パス)?;
-        let 対象メッシュ = document::try_先頭メッシュ(&開いた文書.document)?;
-        let 材質スロット = 材質スロット::try_解決する(&開いた文書, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
-        let メッシュ実体 = mesh::try_メッシュデータを取り出す(&開いた文書, &対象メッシュ, None, &材質スロット.語彙)?;
-        let mut 参照ファイル一覧 = 開いた文書.参照ファイル一覧;
+        let gltf = document::try_gltfを開く(パス)?;
+        let 対象メッシュ = document::try_先頭メッシュ(&gltf.document)?;
+        let 材質スロット = 材質スロット::try_解決する(&gltf, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
+        let メッシュ実体 = mesh::try_メッシュデータを取り出す(&gltf, &対象メッシュ, None, &材質スロット.語彙)?;
+        let mut 参照ファイル一覧 = gltf.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);
         let 描画対象 = 描画対象データ::new(描画対象ID::new(描画対象番号), 所有チャンク, ローカルからワールド, 描画形状::通常メッシュ(メッシュ実体), 材質スロット.材質集合);
         Ok((描画対象, 参照ファイル一覧))

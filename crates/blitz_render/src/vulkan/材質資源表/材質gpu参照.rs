@@ -5,17 +5,17 @@
 //! 生の添字を取り出せるのは、束縛する世代と一致することを`資源表世代`が確かめた後だけである。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「材質レコードとテクスチャ台帳」
 
-use super::generation_resolution::世代内材質解決;
+use super::generation_resolution::世代内材質引き当て;
 use super::資源表世代id::資源表世代ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 材質GPU参照 {
     世代id: 資源表世代ID,
-    解決: 世代内材質解決,
+    解決: 世代内材質引き当て,
 }
 
 impl 材質GPU参照 {
-    pub(in crate::vulkan::材質資源表) const fn new(世代id: 資源表世代ID, 解決: 世代内材質解決) -> Self {
+    pub(in crate::vulkan::材質資源表) const fn new(世代id: 資源表世代ID, 解決: 世代内材質引き当て) -> Self {
         Self { 世代id, 解決 }
     }
 
@@ -24,7 +24,7 @@ impl 材質GPU参照 {
     }
 
     /// 束縛する世代との一致を確かめずに中身だけを読ませないため、世代の検査を通すメソッドとは別に公開しない。
-    pub(in crate::vulkan::材質資源表) const fn 解決(self) -> 世代内材質解決 {
+    pub(in crate::vulkan::材質資源表) const fn 解決(self) -> 世代内材質引き当て {
         self.解決
     }
 }

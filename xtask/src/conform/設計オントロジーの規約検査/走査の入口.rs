@@ -49,7 +49,7 @@ pub(crate) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>) 
     警告list.retain(|警告| !生成物.生成物か(&警告.パス));
     let mut 違反list = find全検査の違反(&ソース群);
     違反list.extend(モジュール構造の違反list);
-    let 外した生成物 = 対象外にした生成物::new(生成物から外す警告, 生成物.生成物一覧().to_vec());
+    let 外した生成物 = 対象外にした生成物::new(生成物から外す警告, 生成物.生成物list().to_vec());
     検査の報告::new(違反list, 警告list).対象外にした生成物を足す(外した生成物)
 }
 

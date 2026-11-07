@@ -18,7 +18,7 @@ const 歩くだけのゲームの引数値: &str = "walk_only";
 /// 起動時に選んだ、遊ぶゲーム。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 遊ぶゲームの指定 {
-    ゲームを遊ばない, // --gameの指定が無い起動。ゲーム更新を1つも行わない
+    なし, // --gameの指定が無い起動。ゲーム更新を1つも行わない
     遊ぶゲーム(再生の選択肢),
 }
 

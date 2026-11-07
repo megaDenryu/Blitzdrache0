@@ -39,7 +39,7 @@ export const 上の帯のクラス = style({
     borderBottom: 区切りの線,
 })
 
-export const 文書名の表示のクラス = style({
+export const ファイル名の表示のクラス = style({
     flex: '1 1 6em',
     minWidth: '6em',
     overflow: 'hidden',

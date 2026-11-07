@@ -14,15 +14,15 @@ use super::色パスの深度状態def::色パスの深度状態;
 use super::{create, depth_prepass_pipeline, グラフィックスパイプライン, シャドウパイプラインdef};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(crate) struct 材質描画族のパイプラインの生成係<'借用> {
     確保係: &'借用 GPU資源の確保係<'借用>,
-    シェーダー: &'借用 シェーダー一式,
+    シェーダー: &'借用 シェーダー,
 }
 
 impl<'借用> 材質描画族のパイプラインの生成係<'借用> {
-    pub(crate) const fn new(確保係: &'借用 GPU資源の確保係<'借用>, シェーダー: &'借用 シェーダー一式) -> Self {
+    pub(crate) const fn new(確保係: &'借用 GPU資源の確保係<'借用>, シェーダー: &'借用 シェーダー) -> Self {
         Self { 確保係, シェーダー }
     }
 
@@ -38,7 +38,7 @@ impl<'借用> 材質描画族のパイプラインの生成係<'借用> {
         create::try_グラフィックスパイプラインを生成する(self.確保係, 描画先, layout, self.シェーダー, グラフィックスパイプライン::頂点属性選択::全属性, 深度状態)
     }
 
-    /// 深度プリパスのパイプライン。色パスと同じレイアウトと同じ`シェーダー一式`を使い、頂点段だけを使う。
+    /// 深度プリパスのパイプライン。色パスと同じレイアウトと同じ`シェーダー`を使い、頂点段だけを使う。
     pub(crate) fn try_深度プリパスのパイプラインを生成する(&self, 深度形式: vk::Format, 標本数: vk::SampleCountFlags, layout: vk::PipelineLayout) -> Result<vk::Pipeline, レンダラーError> {
         depth_prepass_pipeline::try_深度プリパスのパイプラインを生成する(self.確保係, 深度形式, 標本数, layout, self.シェーダー)
     }

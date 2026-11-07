@@ -15,7 +15,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::布シャドウ描画入力;
 use crate::vulkan::pipeline::シャドウパイプライン;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(crate) struct 布シャドウ資源 {
     パイプライン: シャドウパイプライン,
@@ -23,7 +23,7 @@ pub(crate) struct 布シャドウ資源 {
 
 impl 布シャドウ資源 {
     /// `ビューとパスのセットのレイアウト`はscene系と同じset0のレイアウトである。ジオメトリのセットは読まないため宣言しない。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let パイプライン = シャドウパイプライン::try_new(確保係, &[ビューとパスのセットのレイアウト], シェーダー)?;
         Ok(Self { パイプライン })
     }

@@ -25,7 +25,7 @@ export class データの表 extends DivC {
         位置: バリアントの位置,
         バリアント: 仕様バリアント素データ,
         値オブジェクトList: readonly 値オブジェクト素データ[],
-        文書: 仕様データの素データ,
+        ファイル: 仕様データの素データ,
         横に流すか: boolean,
     ): void {
         this.toggleAttribute(スクロールの印.attribute, 横に流すか, スクロールの印.value.流す)
@@ -35,6 +35,6 @@ export class データの表 extends DivC {
             this.見出し部.作り直す(バリアント.columns)
         }
         this.本体.種類を合わせる(セルの種類を並べる(バリアント.columns, 値オブジェクトList))
-        this.本体.映す(位置, バリアント, 文書)
+        this.本体.映す(位置, バリアント, ファイル)
     }
 }

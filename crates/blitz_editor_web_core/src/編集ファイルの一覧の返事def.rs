@@ -1,4 +1,4 @@
-//! 編集ファイルの一覧の返事。シェルの文書タブが、開いている編集ファイルを起動の印とともに並べる。
+//! 編集ファイルの一覧の返事。シェルのファイルタブが、開いている編集ファイルを起動の印とともに並べる。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

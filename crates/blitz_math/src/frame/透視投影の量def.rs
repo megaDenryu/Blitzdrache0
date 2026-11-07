@@ -7,7 +7,7 @@
 
 use super::space::{クリップ, ビュー};
 use super::transform::変換;
-use super::射影の量の値域の検査::{check有限かつ正, check遠が近より大きい有限};
+use super::射影の量の値域の検査::{check有限かつ正, check遠クリップが近クリップより大きく有限};
 use super::射影の量の生成errordef::射影の量の生成Error;
 use super::画素内ずらしdef::画素内ずらし;
 use crate::units::{メートル, ラジアン};
@@ -27,7 +27,7 @@ pub struct 透視投影の量 {
 impl 透視投影の量 {
     pub fn try_new(近クリップ: メートル, 遠クリップ: メートル, 縦視野角: ラジアン, 横縦比: f32, 画素内ずらし: 画素内ずらし) -> Result<Self, 射影の量の生成Error> {
         check有限かつ正("近クリップ", 近クリップ.値())?;
-        check遠が近より大きい有限(近クリップ, 遠クリップ)?;
+        check遠クリップが近クリップより大きく有限(近クリップ, 遠クリップ)?;
         check有限かつ正("縦視野角", 縦視野角.値())?;
         if 縦視野角.値() >= std::f32::consts::PI {
             return Err(射影の量の生成Error::値域外 {

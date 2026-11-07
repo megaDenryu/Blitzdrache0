@@ -10,29 +10,29 @@ use super::feature::{直方体の辺, 直方体の面, 直方体の頂点};
 
 impl 直方体の面 {
     /// 6つの面を、求解が候補を数える順に並べる。
-    pub fn 並べる() -> impl Iterator<Item = Self> {
-        直方体自身の座標軸::並べる().into_iter().flat_map(|軸| 直方体の面の向き::並べる().into_iter().map(move |側| Self::new(軸, 側)))
+    pub fn iter全部() -> impl Iterator<Item = Self> {
+        直方体自身の座標軸::全部().into_iter().flat_map(|軸| 直方体の面の向き::全部().into_iter().map(move |側| Self::new(軸, 側)))
     }
 }
 
 impl 直方体の辺 {
     /// 12本の辺を、求解が候補を数える順に並べる。
-    pub fn 並べる() -> impl Iterator<Item = Self> {
-        直方体自身の座標軸::並べる().into_iter().flat_map(|沿う軸| {
-            直方体の面の向き::並べる()
+    pub fn iter全部() -> impl Iterator<Item = Self> {
+        直方体自身の座標軸::全部().into_iter().flat_map(|沿う軸| {
+            直方体の面の向き::全部()
                 .into_iter()
-                .flat_map(move |次の軸の側| 直方体の面の向き::並べる().into_iter().map(move |次の次の軸の側| Self::new(沿う軸, 次の軸の側, 次の次の軸の側)))
+                .flat_map(move |次の軸の側| 直方体の面の向き::全部().into_iter().map(move |次の次の軸の側| Self::new(沿う軸, 次の軸の側, 次の次の軸の側)))
         })
     }
 }
 
 impl 直方体の頂点 {
     /// 8つの頂点を、求解が候補を数える順に並べる。
-    pub fn 並べる() -> impl Iterator<Item = Self> {
-        直方体の面の向き::並べる().into_iter().flat_map(|x軸の側| {
-            直方体の面の向き::並べる()
+    pub fn iter全部() -> impl Iterator<Item = Self> {
+        直方体の面の向き::全部().into_iter().flat_map(|x軸の側| {
+            直方体の面の向き::全部()
                 .into_iter()
-                .flat_map(move |y軸の側| 直方体の面の向き::並べる().into_iter().map(move |z軸の側| Self::from軸の並びの順の側([x軸の側, y軸の側, z軸の側])))
+                .flat_map(move |y軸の側| 直方体の面の向き::全部().into_iter().map(move |z軸の側| Self::from軸の並びの順の側([x軸の側, y軸の側, z軸の側])))
         })
     }
 }

@@ -16,15 +16,15 @@ pub enum 実装ブロックの引き当て {
 pub struct 定義の候補が複数ある実装ブロック {
     pub ファイル: PathBuf,
     pub 型名: String,
-    候補一覧: Vec<型の所在>,
+    候補list: Vec<型の所在>,
 }
 
 impl 定義の候補が複数ある実装ブロック {
-    pub fn new(ファイル: PathBuf, 型名: String, 候補一覧: Vec<型の所在>) -> Self {
-        Self { ファイル, 型名, 候補一覧 }
+    pub fn from型名と所在の候補(ファイル: PathBuf, 型名: String, 候補list: Vec<型の所在>) -> Self {
+        Self { ファイル, 型名, 候補list }
     }
 
     pub fn 候補の文字列(&self) -> String {
-        self.候補一覧.iter().map(型の所在::to_string).collect::<Vec<String>>().join(" / ")
+        self.候補list.iter().map(型の所在::to_string).collect::<Vec<String>>().join(" / ")
     }
 }

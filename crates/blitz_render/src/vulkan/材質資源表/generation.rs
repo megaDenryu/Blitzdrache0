@@ -14,7 +14,7 @@ mod lookup;
 use std::collections::HashMap;
 
 use super::generation_record::世代内材質レコード;
-use super::generation_resolution::世代内材質解決;
+use super::generation_resolution::世代内材質引き当て;
 use super::テクスチャid::テクスチャID;
 use super::テクスチャ台帳::テクスチャ台帳;
 use super::大域材質id::大域材質ID;
@@ -23,7 +23,7 @@ use super::資源表世代id::資源表世代ID;
 pub(crate) struct 資源表世代<画像, 付属> {
     世代id: 資源表世代ID,
     材質レコード列: Vec<世代内材質レコード>,
-    材質別解決: HashMap<大域材質ID, 世代内材質解決>, // 材質IDから、レコード添字と正規化済みの材質変種キーへの対応
+    材質別解決: HashMap<大域材質ID, 世代内材質引き当て>, // 材質IDから、レコード添字と正規化済みの材質変種キーへの対応
     台帳: テクスチャ台帳,                            // この世代を構築したときの、テクスチャIDからスロットへの解決
     画像集合: Vec<画像>,                             // テクスチャスロットの添字で引く画像。台帳の発番順と同じ並びである
     付属資源: Option<付属>,                          // この世代を束縛するための資源
@@ -32,7 +32,7 @@ pub(crate) struct 資源表世代<画像, 付属> {
 /// 世代を束ねる材料のうち、梱包と常駐が作った中身。`付属資源`はこれらが確定した後に供給元が仕上げるため別に受け取る。
 pub(in crate::vulkan::材質資源表) struct 世代の中身<画像> {
     pub(in crate::vulkan::材質資源表) 材質レコード列: Vec<世代内材質レコード>,
-    pub(in crate::vulkan::材質資源表) 材質別解決: HashMap<大域材質ID, 世代内材質解決>,
+    pub(in crate::vulkan::材質資源表) 材質別解決: HashMap<大域材質ID, 世代内材質引き当て>,
     pub(in crate::vulkan::材質資源表) 台帳: テクスチャ台帳,
     pub(in crate::vulkan::材質資源表) 画像集合: Vec<画像>,
 }

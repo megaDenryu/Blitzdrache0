@@ -15,12 +15,12 @@ pub enum 軸の端 {
 
 impl 軸の端 {
     // 2つの端を、求解が候補を数える順に並べる。
-    pub(crate) fn 並べる() -> [Self; 2] {
+    pub(crate) fn 全部() -> [Self; 2] {
         [Self::始点の側, Self::終点の側]
     }
 
     // 掃引するカプセルが軸の端点を並べた組の中の位置。
-    pub(crate) fn 並びの位置(self) -> usize {
+    pub(crate) fn 配列の中の位置(self) -> usize {
         match self {
             Self::始点の側 => 0,
             Self::終点の側 => 1,

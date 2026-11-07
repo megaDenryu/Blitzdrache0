@@ -7,8 +7,8 @@ use super::エディター;
 impl Drop for エディター {
     fn drop(&mut self) {
         self.再生の層を借りる().手放す前に止める();
-        if let Err(誤り) = self.パネル.シーンビューmut().並びmut().try_全部を閉じる(self.表示.レンダラーmut()) {
-            eprintln!("[blitz_editor] シーンビューの視点ごとの描画資源をレンダラーへ返せなかった: {誤り}");
+        if let Err(エラー) = self.パネル.シーンビューmut().シーンビュー管理mut().try_全部を閉じる(self.表示.レンダラーmut()) {
+            eprintln!("[blitz_editor] シーンビューの視点ごとの描画資源をレンダラーへ返せなかった: {エラー}");
         }
         self.パネル.シーンビューmut().地形の表示mut().地面を外して描画束の出どころを閉じる(self.表示.レンダラーmut());
     }

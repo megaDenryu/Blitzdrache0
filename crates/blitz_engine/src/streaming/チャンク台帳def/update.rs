@@ -11,7 +11,7 @@ use crate::streaming::{チャンク予算候補def::チャンク予算候補, �
 impl チャンク台帳 {
     pub fn try_apply必要集合(&mut self, 必要集合: &[チャンク予算候補]) -> Result<チャンク集合差分, チャンク台帳の更新Error> {
         check重複(必要集合)?;
-        for 項目 in self.登録一覧.values_mut() {
+        for 項目 in self.登録map.values_mut() {
             項目.必要を外す();
         }
         let mut 読込要求一覧 = Vec::new();
@@ -26,14 +26,14 @@ impl チャンク台帳 {
     fn 候補を必要にする(&mut self, 候補: チャンク予算候補, 読込要求一覧: &mut Vec<チャンク要求>) {
         let 要求 = 候補.要求();
         let 座標 = 要求.座標();
-        match self.登録一覧.get_mut(&座標) {
+        match self.登録map.get_mut(&座標) {
             Some(項目) => {
                 if 項目.再要求する(要求) {
                     読込要求一覧.push(要求);
                 }
             }
             None => {
-                self.登録一覧.insert(座標, チャンク台帳の項目::new(要求, 候補.メモリ量()));
+                self.登録map.insert(座標, チャンク台帳の項目::new(要求, 候補.メモリ量()));
                 読込要求一覧.push(要求);
             }
         }
@@ -43,7 +43,7 @@ impl チャンク台帳 {
     fn 不要な項目を整理して解除要求を返す(&mut self) -> Vec<チャンク座標> {
         let mut 即時削除 = Vec::new();
         let mut 解除要求一覧 = Vec::new();
-        for (座標, 項目) in self.登録一覧.iter_mut() {
+        for (座標, 項目) in self.登録map.iter_mut() {
             match 項目.不要を反映する() {
                 不要の反映結果::即時削除 => 即時削除.push(*座標),
                 不要の反映結果::解除の予約 => 解除要求一覧.push(*座標),
@@ -51,7 +51,7 @@ impl チャンク台帳 {
             }
         }
         for 座標 in 即時削除 {
-            self.登録一覧.remove(&座標);
+            self.登録map.remove(&座標);
         }
         解除要求一覧.sort_by_key(|座標| 座標.番号を返す());
         解除要求一覧
@@ -59,10 +59,10 @@ impl チャンク台帳 {
 }
 
 fn check重複(必要集合: &[チャンク予算候補]) -> Result<(), チャンク台帳の更新Error> {
-    let mut 座標一覧 = HashSet::with_capacity(必要集合.len());
+    let mut 座標set = HashSet::with_capacity(必要集合.len());
     for 候補 in 必要集合 {
         let 座標 = 候補.要求().座標();
-        if !座標一覧.insert(座標) {
+        if !座標set.insert(座標) {
             return Err(チャンク台帳の更新Error::必要座標重複(座標));
         }
     }

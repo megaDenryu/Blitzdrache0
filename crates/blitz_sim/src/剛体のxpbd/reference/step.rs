@@ -12,8 +12,8 @@ use crate::剛体の状態と作用::{一刻みの入力, 剛体の識別子, �
 impl 剛体の参照計算 {
     /// 基本刻み1本を細分数ぶんの細分で進める。
     pub fn try_一刻み進める(&mut self, 細分数: 細分数) -> Result<(), 剛体の参照計算Error> {
-        let mut 入力一覧 = vec![一刻みの入力::無し(); self.台帳.剛体一覧().len()];
-        let 動的な識別子一覧: Vec<剛体の識別子> = self.台帳.剛体一覧().iter().filter(|剛体| matches!(剛体.運動種別(), 運動Kind::動的 { .. })).map(|剛体| 剛体.識別子()).collect();
+        let mut 入力一覧 = vec![一刻みの入力::無し(); self.台帳.剛体list().len()];
+        let 動的な識別子一覧: Vec<剛体の識別子> = self.台帳.剛体list().iter().filter(|剛体| matches!(剛体.運動種別(), 運動Kind::動的 { .. })).map(|剛体| 剛体.識別子()).collect();
         for 識別子 in 動的な識別子一覧 {
             let (入力, 衝撃) = self.台帳.try_take作用(識別子)?;
             入力一覧[識別子.配列添字()] = 入力;
@@ -51,8 +51,8 @@ impl 剛体の参照計算 {
     }
 
     fn try_予測する(&self, 入力一覧: &[一刻みの入力]) -> Result<Vec<細分の中の剛体>, 剛体の参照計算Error> {
-        let mut 剛体一覧 = Vec::with_capacity(self.台帳.剛体一覧().len());
-        for 剛体 in self.台帳.剛体一覧() {
+        let mut 剛体一覧 = Vec::with_capacity(self.台帳.剛体list().len());
+        for 剛体 in self.台帳.剛体list() {
             剛体一覧.push(match 剛体.運動種別() {
                 運動Kind::動的 { 運動状態, .. } => {
                     let (前の状態, 予測, _) = self.予測器.動的剛体を予測する(剛体.配置(), 運動状態, 剛体.質量特性(), &入力一覧[剛体.識別子().配列添字()]);

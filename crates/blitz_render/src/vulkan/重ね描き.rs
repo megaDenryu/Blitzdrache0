@@ -31,7 +31,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::フレームスロット添字;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 use crate::フレーム描画入力def::重ね描きの線と面;
 use 重ね描きのパイプラインdef::重ね描きのパイプライン;
 
@@ -62,7 +62,7 @@ pub(crate) struct 重ね描き描画入力 {
 
 impl 重ね描きの資源 {
     /// `色形式`は提示画像の形式である。重ね描きは明るさの圧縮の後の提示画像へ描くためである。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 深度のレイアウト = 深度を読むディスクリプタdef::try_レイアウトを確保する(device)?;
         match 重ね描きのパイプライン::try_new(確保係, 色形式, 深度のレイアウト.レイアウトのハンドル(), シェーダー) {

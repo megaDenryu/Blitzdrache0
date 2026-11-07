@@ -37,17 +37,17 @@ impl 再生の選択肢Listの状態 {
     fn read再生の選択肢list(置き場: Result<&ゲーム置き場, &ルートの生成Error>, 選んでいた名前: Option<&再生の選択肢の名前>) -> Self {
         let 置き場 = match 置き場 {
             Ok(置き場) => 置き場,
-            Err(誤り) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {誤り}"), None),
+            Err(エラー) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {エラー}"), None),
         };
         let 記録の識別 = 置き場.try_ビルドの記録の識別().ok();
         let ゲームのdll = match 置き場.try_readゲームのdll() {
             Ok(ゲームのdll) => ゲームのdll,
-            Err(誤り) => return Self::読めない理由から(誤り.to_string(), 記録の識別),
+            Err(エラー) => return Self::読めない理由から(エラー.to_string(), 記録の識別),
         };
         let 再生の選択肢list = ゲームのdll.再生の選択肢list().clone();
         let 記録の識別 = ゲームのdll.ビルドの記録の識別().clone();
-        if let Err(誤り) = ゲームのdll.try_外す() {
-            log::error!("[blitz_editor] 再生の選択肢の一覧を読んだ後に、ゲームのDLLを外せなかった: {誤り}");
+        if let Err(エラー) = ゲームのdll.try_外す() {
+            log::error!("[blitz_editor] 再生の選択肢の一覧を読んだ後に、ゲームのDLLを外せなかった: {エラー}");
         }
         let 選んでいる位置 = 選んでいた名前.and_then(|名前| 再生の選択肢list.項目list().iter().position(|項目| 項目.名前() == 名前)).unwrap_or(0);
         Self::読めた {

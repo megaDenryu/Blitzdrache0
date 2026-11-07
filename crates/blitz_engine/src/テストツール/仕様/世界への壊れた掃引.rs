@@ -4,12 +4,12 @@ use crate::テストツール::世界への問い合わせtest準備::{calc問�
 use crate::テストツール::静的物理形状の問い合わせtest準備::候補を組へ落とす;
 use crate::テストツール::静的物理形状への掃引test準備::{calc軸の上端, calc軸の下端};
 use crate::テストツール::高さ場の問い合わせtest準備::変位;
-use crate::高さ場::高さ場の読み口;
+use crate::高さ場::高さ場の読み取り器;
 use blitz_math::メートル;
 
 struct 失敗する場所の見本<'世界> {
     名前: &'static str,
-    読み口: &'世界 高さ場の読み口,
+    読み口: &'世界 高さ場の読み取り器,
 }
 // 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「6.2 掃引の答え」
 #[test]

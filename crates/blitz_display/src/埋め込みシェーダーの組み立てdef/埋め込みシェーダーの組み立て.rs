@@ -1,7 +1,7 @@
 //! このモジュールは、シェーダー段を型で区別したまま受け取り、blitz_renderの組み立て境界でだけバイト列へ戻す。
 
 use blitz_render::間接照明::{契約と材質変種ごとの画素段, 契約別のシーン描画シェーダー, 契約別の描画シェーダー};
-use blitz_render::{コンピュートシェーダー, シェーダー一式, 粒子シェーダー};
+use blitz_render::{コンピュートシェーダー, シェーダー, 粒子シェーダー};
 use blitz_shader_spirv::{コンピュートシェーダーのSPIRV, 画素段のSPIRV, 頂点段のSPIRV};
 
 use super::埋め込みシェーダーの組み立てError;
@@ -12,8 +12,8 @@ pub fn try_コンピュートシェーダーを生成する(spirv: &コンピュ
     Ok(コンピュートシェーダー::try_new(spirv.バイト列().to_vec())?)
 }
 
-pub(crate) fn try_シェーダー一式を生成する(頂点段: &頂点段のSPIRV, 画素段: &画素段のSPIRV) -> Result<シェーダー一式, 埋め込みシェーダーの組み立てError> {
-    Ok(シェーダー一式::try_new(頂点段.バイト列().to_vec(), 画素段.バイト列().to_vec())?)
+pub(crate) fn try_布シェーダー組を生成する(頂点段: &頂点段のSPIRV, 画素段: &画素段のSPIRV) -> Result<シェーダー, 埋め込みシェーダーの組み立てError> {
+    Ok(シェーダー::try_new(頂点段.バイト列().to_vec(), 画素段.バイト列().to_vec())?)
 }
 
 pub(crate) fn try_契約別の描画シェーダーを生成する(頂点段: &頂点段のSPIRV, 画素段: &契約ごとの画素段のSPIRV) -> Result<契約別の描画シェーダー, 埋め込みシェーダーの組み立てError> {

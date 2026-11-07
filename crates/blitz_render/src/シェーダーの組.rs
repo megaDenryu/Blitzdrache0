@@ -10,7 +10,7 @@ pub use 位置の不変装飾::{try_位置の不変装飾を付ける, 位置の
 
 use thiserror::Error;
 
-/// `シェーダー一式::try_new` が失敗したときのエラー。
+/// `シェーダー::try_new` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
 pub enum シェーダーError {
     #[error("シェーダーのSPIR-Vバイト列が空だった")]
@@ -24,12 +24,12 @@ pub enum シェーダーError {
 
 /// グラフィックスパイプライン1本ぶんの頂点・画素段SPIR-Vを保持する値オブジェクト。
 #[derive(Debug, Clone)]
-pub struct シェーダー一式 {
+pub struct シェーダー {
     頂点spirv: Vec<u8>,
     画素段spirv: Vec<u8>,
 }
 
-impl シェーダー一式 {
+impl シェーダー {
     /// 各バイト列が空でなく4の倍数長であることを検証して生成する。
     pub fn try_new(頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, シェーダーError> {
         for バイト列 in [&頂点spirv, &画素段spirv] {

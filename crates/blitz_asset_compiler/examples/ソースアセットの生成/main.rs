@@ -32,8 +32,8 @@ mod チャンク目録ソース;
 mod ブロック圧縮の対照世界;
 #[path = "動作確認のアセット.rs"]
 mod 動作確認のアセット;
-#[path = "四角形のgltf文書.rs"]
-mod 四角形のgltf文書;
+#[path = "四角形のgltfのjson.rs"]
+mod 四角形のgltfのjson;
 #[path = "地形の検証用の世界.rs"]
 mod 地形の検証用の世界;
 #[path = "地表層のタイル.rs"]
@@ -44,14 +44,14 @@ mod 場所巡りの世界;
 mod 夜の多光源の検収世界;
 #[path = "屋内の多光源の検収世界.rs"]
 mod 屋内の多光源の検収世界;
-#[path = "影の検証シーンのgltf文書.rs"]
-mod 影の検証シーンのgltf文書;
-#[path = "影の検証シーンのテクスチャ.rs"]
-mod 影の検証シーンのテクスチャ;
-#[path = "影の検証シーンの幾何.rs"]
-mod 影の検証シーンの幾何;
-#[path = "材質境界の検収シーンのgltf文書.rs"]
-mod 材質境界の検収シーンのgltf文書;
+#[path = "影の確認シーンのgltfのjson.rs"]
+mod 影の確認シーンのgltfのjson;
+#[path = "影の確認シーンのテクスチャ.rs"]
+mod 影の確認シーンのテクスチャ;
+#[path = "影の確認シーンの幾何.rs"]
+mod 影の確認シーンの幾何;
+#[path = "材質境界の検収シーンのgltfのjson.rs"]
+mod 材質境界の検収シーンのgltfのjson;
 #[path = "材質境界の検収シーンの幾何.rs"]
 mod 材質境界の検収シーンの幾何;
 #[path = "植生の検証用の世界.rs"]
@@ -62,8 +62,8 @@ mod 検証用の世界;
 mod 生成の引数;
 #[path = "目視見本の世界.rs"]
 mod 目視見本の世界;
-#[path = "遠方環境の検収世界のgltf文書.rs"]
-mod 遠方環境の検収世界のgltf文書;
+#[path = "遠方環境の検収世界のgltfのjson.rs"]
+mod 遠方環境の検収世界のgltfのjson;
 #[path = "遠方環境の検収世界の幾何.rs"]
 mod 遠方環境の検収世界の幾何;
 #[path = "遠方環境の検収世界の板.rs"]

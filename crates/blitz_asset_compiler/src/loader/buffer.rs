@@ -10,10 +10,10 @@ use crate::error::ソースのglTFのreadError;
 
 use super::file::try_外部ファイルを読む;
 
-pub(super) fn try_バッファ一覧を解決する(文書: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), ソースのglTFのreadError> {
-    let mut 結果 = Vec::with_capacity(文書.buffers().len());
+pub(super) fn try_バッファ一覧を解決する(gltf: &gltf::Document, 基準ディレクトリ: &絶対ディレクトリパス, 埋め込みバイナリ: Option<Vec<u8>>) -> Result<(Vec<Vec<u8>>, Vec<PathBuf>), ソースのglTFのreadError> {
+    let mut 結果 = Vec::with_capacity(gltf.buffers().len());
     let mut 参照パス一覧 = Vec::new();
-    for バッファ in 文書.buffers() {
+    for バッファ in gltf.buffers() {
         let データ = match バッファ.source() {
             gltf::buffer::Source::Bin => 埋め込みバイナリ.clone().ok_or(ソースのglTFのreadError::未対応バッファ形式)?,
             gltf::buffer::Source::Uri(uri) => {

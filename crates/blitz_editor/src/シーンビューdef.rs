@@ -94,7 +94,7 @@ impl シーンビュー {
         let 次 = self.映し方と描き方().apply選ぶ操作(操作);
         match self.描画資源.try_with映し方と描き方(次, 表示) {
             Ok(描画資源) => self.描画資源 = 描画資源,
-            Err(返した描画資源と誤り) => return Err(Box::new(返した描画資源と誤り.map値(|描画資源| Self { 描画資源, ..self }))),
+            Err(返した描画資源とエラー) => return Err(Box::new(返した描画資源とエラー.map値(|描画資源| Self { 描画資源, ..self }))),
         }
         self.視野.シーンビューのカメラmut().映し方を持つカメラmut().set映し方(次.映し方());
         Ok(self)

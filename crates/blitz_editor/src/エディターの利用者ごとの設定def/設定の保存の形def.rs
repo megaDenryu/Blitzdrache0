@@ -81,7 +81,7 @@ impl 設定の保存の形 {
     }
 
     pub(super) fn to内容(&self) -> Vec<u8> {
-        serde_json::to_vec_pretty(self).unwrap_or_else(|誤り| panic!("設定の保存の形は文字列のキーと有限の数だけを持ち、JSON へ書けないことは無い: {誤り}"))
+        serde_json::to_vec_pretty(self).unwrap_or_else(|エラー| panic!("設定の保存の形は文字列のキーと有限の数だけを持ち、JSON へ書けないことは無い: {エラー}"))
     }
 
     /// 内容の版を見分けて設定を読む。第3版と第4版は保存した並べ方を戻し、版1と版2だけが初めの並べ方へ戻す選択を返す。知らない版なら理由を返す。

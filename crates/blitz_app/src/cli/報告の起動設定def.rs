@@ -12,7 +12,7 @@
 #[derive(Default)]
 pub(crate) struct 報告の起動設定 {
     pub(crate) gpu時間: bool,                    // --report-gpu-times。パス別GPU時間の終了時コンソール出力(判断30)
-    pub(crate) gpu時間のフレーム別生値: bool,    // --report-gpu-frame-times。パス別GPU時間の窓へ入る前の生の値をフレーム別に全件出す
+    pub(crate) gpu時間のフレーム別生値: bool,    // --report-gpu-frame-times。パス別GPU時間の直近の標本へ入る前の生の値をフレーム別に全件出す
     pub(crate) 大気のベイク済み画像パス数: bool, // --report-atmosphere-passes。フレームごとの大気のベイク済み画像生成パス本数を終了時に出す
     pub(crate) フレーム時間: bool,               // --report-frame-times。最初の120フレームを除いたCPU側フレーム間隔分布を終了時に出す
     pub(crate) gpuメモリ: bool,                  // --report-memory。Vulkan専用メモリ確保の現在数・上限・用途別量を終了時に出す

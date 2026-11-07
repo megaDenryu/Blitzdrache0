@@ -27,8 +27,8 @@ pub(super) enum 接触の特徴の候補 {
 impl 接触の特徴の候補 {
     // 20通りの候補を、求解が数える順に並べる。並びを固定するのは、接触の時刻が並んだときにどの特徴の
     // 答えを返すかまで入力だけで決まるようにするためである。
-    pub(super) fn 並べる() -> impl Iterator<Item = Self> {
-        let 軸の端ごと = 軸の端::並べる().into_iter().flat_map(|端| {
+    pub(super) fn iter全部() -> impl Iterator<Item = Self> {
+        let 軸の端ごと = 軸の端::全部().into_iter().flat_map(|端| {
             let 面 = [Self::面と軸の端 { 端 }].into_iter();
             面.chain((0..3).flat_map(move |番号| [Self::辺と軸の端 { 端, 辺の番号: 番号 }, Self::頂点と軸の端 { 端, 頂点の番号: 番号 }]))
         });

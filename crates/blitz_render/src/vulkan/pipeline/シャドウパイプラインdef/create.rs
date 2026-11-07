@@ -6,14 +6,14 @@ use ash::vk;
 use super::assemble;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(in crate::vulkan::pipeline) fn try_シャドウパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     深度形式: vk::Format,
     標本数: vk::SampleCountFlags,
     layout: vk::PipelineLayout,
-    シェーダー: &シェーダー一式,
+    シェーダー: &シェーダー,
 ) -> Result<vk::Pipeline, レンダラーError> {
     let device = 確保係.論理デバイス();
     let 頂点モジュール = 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード())?;

@@ -16,7 +16,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 use crate::vulkan::特殊化定数def::{特殊化定数List, 特殊化定数の番号};
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 use crate::映し方と描き方def::空の描き方Kind;
 
 /// `shaders/tonemap.slang`の`blendWithBackgroundColor`の`[vk::constant_id(N)]`のN。
@@ -31,7 +31,7 @@ pub(crate) struct 明るさの圧縮の空の描き方ごとのパイプライ�
 
 impl 明るさの圧縮の空の描き方ごとのパイプライン {
     /// 呼び出しタイミング: レンダラーの生成のときの1回だけ。途中で失敗したら、そこまでに作ったものを逆順に破棄してから返す。
-    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 提示画像の形式: vk::Format, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 提示画像の形式: vk::Format, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let セットレイアウト = 束縛の宣言.try_セットレイアウトを確保する(device)?;
         let 組み立ての材料 = 空の描き方ごとの組み立ての材料 {
@@ -80,7 +80,7 @@ struct 空の描き方ごとの組み立ての材料<'a> {
     確保係: &'a GPU資源の確保係<'a>,
     提示画像の形式: vk::Format,
     セットレイアウト: vk::DescriptorSetLayout,
-    シェーダー: &'a シェーダー一式,
+    シェーダー: &'a シェーダー,
 }
 
 impl 空の描き方ごとの組み立ての材料<'_> {

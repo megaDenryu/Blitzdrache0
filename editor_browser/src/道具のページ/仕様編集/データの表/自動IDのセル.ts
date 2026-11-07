@@ -11,8 +11,8 @@ export class 自動IDのセル extends SpanC {
         super({ class: 自動IDのセルのクラス })
     }
 
-    映す(欄: 欄の指定, 文書: 仕様データの素データ): void {
-        const 文 = 欄.値を読む(文書)
+    映す(欄: 欄の指定, ファイル: 仕様データの素データ): void {
+        const 文 = 欄.値を読む(ファイル)
         if (文 === this.文の今) return
         this.文の今 = 文
         this.setTextContent(文)

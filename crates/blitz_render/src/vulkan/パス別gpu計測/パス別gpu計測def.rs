@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::pass_time_window::パス時間の窓;
+use super::パス時間の直近の標本def::パス時間の直近の標本;
 use super::readback;
 use super::クエリプールdef::{フレームの始まりのクエリの添字, 積み始めに書く計測のクエリ};
 use super::パスのクエリの割り当てdef::積んだパスのクエリ;
@@ -18,14 +18,14 @@ use super::読み取り待ちのクエリ対応表def::{スロットに書いた
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 use crate::パス時間の分布::{パス時間の分布, フレーム別の標本};
 
-/// パス別GPU計測とは、進行中フレームごとのタイムスタンプのクエリプールと、書いたまままだ読み取っていないクエリと、読んだ値の窓・生の記録・フレームのGPU時間を持つ計測のことである。
+/// パス別GPU計測とは、進行中フレームごとのタイムスタンプのクエリプールと、書いたまままだ読み取っていないクエリと、読んだ値の直近の標本・生の記録・フレームのGPU時間を持つ計測のことである。
 pub(crate) struct パス別GPU計測 {
     pub(super) プール一覧: [vk::QueryPool; 進行中フレーム数],
     pub(super) タイムスタンプ周期ns: f32,
     pub(super) 読み取り待ちの対応表: 読み取り待ちのクエリ対応表, // 書いたまままだ読み取っていないクエリ
     pub(super) 合成区間一覧: Vec<合成区間の宣言>,                // 複数のパスの1フレームぶんの和を1つの区間として持つための宣言
-    pub(super) 窓表: HashMap<&'static str, パス時間の窓>,
-    pub(super) フレーム別: フレーム別の記録, // 窓へ入る前の生の値の記録
+    pub(super) パスごとの直近の標本map: HashMap<&'static str, パス時間の直近の標本>,
+    pub(super) フレーム別: フレーム別の記録, // 直近の標本へ入る前の生の値の記録
     pub(super) フレームのgpu時間: フレームのGPU時間の記録,
     pub(super) 上限を超えて諦めたフレームの数: u64, // パスの数が上限を超えて、パス別の計測を標本にしなかった3Dの描画の数
 }
@@ -52,7 +52,7 @@ impl パス別GPU計測 {
     pub(crate) fn 読み取る(&mut self, device: &ash::Device, フレーム添字: フレームスロット添字) {
         let クエリ = self.読み取り待ちの対応表.takeスロットに書いたクエリ(フレーム添字);
         let pool = self.プール一覧[フレーム添字.配列添字()];
-        readback::読み取る(device, pool, &クエリ.パスの対応, self.タイムスタンプ周期ns, &self.合成区間一覧, &mut self.窓表, &mut self.フレーム別);
+        readback::読み取る(device, pool, &クエリ.パスの対応, self.タイムスタンプ周期ns, &self.合成区間一覧, &mut self.パスごとの直近の標本map, &mut self.フレーム別);
         if let Some(焼き上げ) = クエリ.フレームのgpu時間 {
             let 経過ミリ秒 = readback::一組を読み取る(device, pool, フレームの始まりのクエリの添字, self.タイムスタンプ周期ns);
             self.フレームのgpu時間.読んだ値を積む(経過ミリ秒, 焼き上げ);
@@ -94,7 +94,7 @@ impl パス別GPU計測 {
         self.上限を超えて諦めたフレームの数
     }
 
-    /// 窓へ入る前の生の値の記録を始める。始めるまでは1要素も積まない。
+    /// 直近の標本へ入る前の生の値の記録を始める。始めるまでは1要素も積まない。
     pub(crate) fn フレーム別の記録を始める(&mut self) {
         self.フレーム別.始める();
     }
@@ -104,9 +104,9 @@ impl パス別GPU計測 {
         self.フレーム別.標本一覧()
     }
 
-    /// パス名ごとの直近の窓の分布を全件返す(登録順は不定)。
+    /// パス名ごとの直近の標本の分布を全件返す(登録順は不定)。
     pub(crate) fn 分布一覧を取得する(&self) -> Vec<(&'static str, パス時間の分布)> {
-        self.窓表.iter().map(|(&名前, 窓)| (名前, 窓.分布())).collect()
+        self.パスごとの直近の標本map.iter().map(|(&名前, 窓)| (名前, 窓.分布())).collect()
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {

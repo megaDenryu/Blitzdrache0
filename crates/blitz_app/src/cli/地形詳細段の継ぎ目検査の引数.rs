@@ -11,13 +11,13 @@ use super::{ストリーミングの指定の解析Error, 詳細段継ぎ目検�
 pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<詳細段継ぎ目検査設定, ストリーミングの指定の解析Error> {
     let x1 = try_成分を読む(引数, "--lod-crack-pair", "一方X")?;
     let z1 = try_成分を読む(引数, "--lod-crack-pair", "一方Z")?;
-    let 段1 = try_u8を読む(引数, "一方段")?;
+    let 詳細度1 = try_u8を読む(引数, "一方段")?;
     let x2 = try_成分を読む(引数, "--lod-crack-pair", "他方X")?;
     let z2 = try_成分を読む(引数, "--lod-crack-pair", "他方Z")?;
     let 段2 = try_u8を読む(引数, "他方段")?;
     Ok(詳細段継ぎ目検査設定 {
         一方座標: チャンク座標::new(x1, z1),
-        一方段: 地形詳細段::from番号(段1),
+        一方段: 地形詳細段::from番号(詳細度1),
         他方座標: チャンク座標::new(x2, z2),
         他方段: 地形詳細段::from番号(段2),
         欠落座標: None,

@@ -8,7 +8,7 @@ use std::path::PathBuf;
 
 use blitz_engine::{アセットID, メッシュデータ, 材質集合};
 
-use super::document::開いた文書;
+use super::document::読み込んだGltf;
 use super::ソースアセットの読み込み係def::ソースアセットの読み込み係;
 use super::{archetype_material, document, mesh, 材質スロット};
 use crate::error::ソースのglTFのreadError;
@@ -40,9 +40,9 @@ impl 原型ソース {
 impl ソースアセットの読み込み係<'_> {
     pub fn try_原型ソースを読み込む(&self, id: &アセットID) -> Result<原型ソース, ソースのglTFのreadError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
-        let 文書 = document::try_文書を開く(パス)?;
-        let (段一覧, 材質集合, 材質参照ファイル一覧) = try_文書から取り出す(&文書, self.テクスチャ格納の方式)?;
-        let mut 参照ファイル一覧 = 文書.参照ファイル一覧;
+        let gltf = document::try_gltfを開く(パス)?;
+        let (段一覧, 材質集合, 材質参照ファイル一覧) = try_gltfから取り出す(&gltf, self.テクスチャ格納の方式)?;
+        let mut 参照ファイル一覧 = gltf.参照ファイル一覧;
         参照ファイル一覧.extend(材質参照ファイル一覧);
         Ok(原型ソース {
             段一覧, 材質集合, 参照ファイル一覧
@@ -53,15 +53,15 @@ impl ソースアセットの読み込み係<'_> {
 /// 段一覧と材質集合を1回の走査で取り出す。材質集合が要素1件になるのは、群の全個体が1つのマテリアルを共有することを
 /// `archetype_material`が先に検査するためであり、スロットの語彙は全段のプリミティブから作る。
 /// 原型はスキニングの対象にしないため、スキンは読まない(スキン頂点属性を持つ段は`原型::try_new`が拒む)。
-fn try_文書から取り出す(文書: &開いた文書, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), ソースのglTFのreadError> {
-    archetype_material::try_全段が同じ描画条件かを検査する(&文書.document)?;
-    if 文書.document.meshes().next().is_none() {
+fn try_gltfから取り出す(gltf: &読み込んだGltf, 格納の方式: テクスチャ格納の方式) -> Result<(Vec<メッシュデータ>, 材質集合, Vec<PathBuf>), ソースのglTFのreadError> {
+    archetype_material::try_全段が同じ描画条件かを検査する(&gltf.document)?;
+    if gltf.document.meshes().next().is_none() {
         return Err(ソースのglTFのreadError::メッシュなし);
     }
-    let 材質スロット = 材質スロット::try_解決する(文書, 文書.document.meshes(), 格納の方式)?;
+    let 材質スロット = 材質スロット::try_解決する(gltf, gltf.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();
-    for メッシュ in 文書.document.meshes() {
-        段一覧.push(mesh::try_メッシュデータを取り出す(文書, &メッシュ, None, &材質スロット.語彙)?);
+    for メッシュ in gltf.document.meshes() {
+        段一覧.push(mesh::try_メッシュデータを取り出す(gltf, &メッシュ, None, &材質スロット.語彙)?);
     }
     Ok((段一覧, 材質スロット.材質集合, 材質スロット.参照ファイル一覧))
 }

@@ -38,7 +38,7 @@ mod 版ごとの要素の書き方def;
 mod 静的物理形状の書き込み;
 
 pub(crate) use animation::try_一覧を書く as アニメーション一覧を書く;
-pub(crate) use instance::{try_境界を書く, try_配置列を書く};
+pub(crate) use instance::{try_境界を書く, try_配置listを書く};
 #[cfg(test)]
 pub(crate) use material::書く as マテリアルを書く;
 pub(crate) use matrix::try_行列を書く;
@@ -47,6 +47,6 @@ pub(super) use mesh::try_書く as メッシュを書く;
 pub(crate) use mesh::旧版を書く as 旧版のメッシュを書く;
 pub(crate) use skin::try_書く as スキンを書く;
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを書く;
-pub(crate) use メッシュの列::try_書く as メッシュ列を書く;
+pub(crate) use メッシュの列::try_書く as メッシュlistを書く;
 pub(super) use 材質集合の書き込み::try_書く as 材質集合を書く;
 pub(crate) use 版ごとの要素の書き方def::版ごとの要素の書き方;

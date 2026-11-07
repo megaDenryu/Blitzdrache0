@@ -7,13 +7,13 @@
 
 use crate::error::材質資源表Error;
 
-use super::super::generation_resolution::世代内材質解決;
+use super::super::generation_resolution::世代内材質引き当て;
 use super::super::大域材質id::大域材質ID;
 use super::{材質資源表, 資源表世代の束縛};
 
 impl 材質資源表 {
     /// 返すのは描画発行が要る2つ、すなわちGPUの描画定数へ載せるレコード添字と、その発行が束縛するPSOを選ぶ材質変種キーである。
-    pub(crate) fn try_束縛した世代で材質を解決する(&self, 束縛: 資源表世代の束縛, 材質id: 大域材質ID) -> Result<世代内材質解決, 材質資源表Error> {
+    pub(crate) fn try_束縛した世代で材質を解決する(&self, 束縛: 資源表世代の束縛, 材質id: 大域材質ID) -> Result<世代内材質引き当て, 材質資源表Error> {
         let 世代 = self.公開中の世代();
         if 世代.世代id() != 束縛.世代id {
             return Err(材質資源表Error::異世代の混在 {

@@ -94,7 +94,7 @@ pub use catalog::{カタログ, ファイルに書くカタログ};
 pub use id::{アセットID, アセットIDの生成Error};
 pub use instance::{インスタンス群, インスタンス群の生成Error, チャンクの基準原点からの許容メートル, 個体配置, 原型, 境界球, 群境界, 軸平行包囲領域};
 pub use joint::ジョイント;
-pub use pbr_material_data::{材質特徴集合, 金属粗さPBRデータ};
+pub use pbr_material_data::{材質特徴集合, 金属粗さ物理ベース描画データ};
 pub use static_trs::静的TRS;
 pub use trsの成分の生成errordef::TRSの成分の生成Error;
 pub use アセットメタデータdef::アセットメタデータ;

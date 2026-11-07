@@ -8,7 +8,7 @@ import { プレビューのタブの行のクラス, プレビューのタブの
 const 言語の表示名: Readonly<Record<コード生成の言語, string>> = { ts: 'TypeScript', rust: 'Rust', csharp: 'C#', python: 'Python' }
 
 // プレビューのタブ帯とは、プレビューの種類(JSON・コード生成)を選ぶタブの行と、種類がコード生成のときだけ出す言語を選ぶタブの行を縦に並べた部品のことである。
-// 選ぶのは見せ方だけを変える操作であり、文書は送らない。
+// 選ぶのは見せ方だけを変える操作であり、ファイルは送らない。
 export class プレビューのタブ帯 extends DivC {
     private readonly JSONのタブ: 押せるボタン
     private readonly コード生成のタブ: 押せるボタン

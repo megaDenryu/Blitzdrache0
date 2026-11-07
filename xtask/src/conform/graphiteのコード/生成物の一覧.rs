@@ -15,8 +15,8 @@ use super::生成物の取り込み::波括弧の中の取り込み先;
 use super::生成物の見出し::生成物の見出し;
 
 pub struct Graphiteの生成物の一覧 {
-    生成物一覧: Vec<PathBuf>,
-    結び付かない見出し一覧: Vec<(PathBuf, 見出しの結び付けError)>,
+    生成物list: Vec<PathBuf>,
+    結び付かない見出しlist: Vec<(PathBuf, 見出しの結び付けError)>,
 }
 
 /// 生成物の見出しを持ちながら、生成物と認めなかった理由。
@@ -30,22 +30,22 @@ pub(super) enum 見出しの結び付けError {
 impl Graphiteの生成物の一覧 {
     pub fn from原文一覧(原文一覧: &走査した原文List) -> Self {
         let mut 一覧 = Self {
-            生成物一覧: Vec::new(),
-            結び付かない見出し一覧: Vec::new(),
+            生成物list: Vec::new(),
+            結び付かない見出しlist: Vec::new(),
         };
         for (パス, 原文) in 原文一覧.並び() {
             let 生成元 = match 生成物の見出し::原文から読む(原文) {
                 生成物の見出し::無い => continue,
                 生成物の見出し::生成元の行を読めない => {
-                    一覧.結び付かない見出し一覧.push((パス.to_path_buf(), 見出しの結び付けError::生成元の行を読めない));
+                    一覧.結び付かない見出しlist.push((パス.to_path_buf(), 見出しの結び付けError::生成元の行を読めない));
                     continue;
                 }
                 生成物の見出し::生成元を名乗る(生成元) => 生成元,
             };
             match find生成元(原文一覧, パス, &生成元) {
-                None => 一覧.結び付かない見出し一覧.push((パス.to_path_buf(), 見出しの結び付けError::生成元が見つからない { 生成元 })),
-                Some((生成元のパス, 生成元の原文)) if 生成先に宣言しているか(&生成元のパス, 生成元の原文, パス) => 一覧.生成物一覧.push(パス.to_path_buf()),
-                Some((生成元のパス, _)) => 一覧.結び付かない見出し一覧.push((
+                None => 一覧.結び付かない見出しlist.push((パス.to_path_buf(), 見出しの結び付けError::生成元が見つからない { 生成元 })),
+                Some((生成元のパス, 生成元の原文)) if 生成先に宣言しているか(&生成元のパス, 生成元の原文, パス) => 一覧.生成物list.push(パス.to_path_buf()),
+                Some((生成元のパス, _)) => 一覧.結び付かない見出しlist.push((
                     パス.to_path_buf(),
                     見出しの結び付けError::生成元がこのファイルを生成先に宣言していない {
                         生成元: 斜線で揃えたパス::fromパス(&生成元のパス),
@@ -58,11 +58,11 @@ impl Graphiteの生成物の一覧 {
 
     pub fn 生成物か(&self, パス: &Path) -> bool {
         let 探すパス = 斜線で揃えたパス::fromパス(パス);
-        self.生成物一覧.iter().any(|生成物| 斜線で揃えたパス::fromパス(生成物) == 探すパス)
+        self.生成物list.iter().any(|生成物| 斜線で揃えたパス::fromパス(生成物) == 探すパス)
     }
 
-    pub fn 生成物一覧(&self) -> &[PathBuf] {
-        &self.生成物一覧
+    pub fn 生成物list(&self) -> &[PathBuf] {
+        &self.生成物list
     }
 
     /// `mod` の宣言の本体が生成物の取り込みであり、取り込む先がこの一覧の生成物なら、その生成物のパスを返す。
@@ -74,7 +74,7 @@ impl Graphiteの生成物の一覧 {
 
     /// 見出しを持ちながら生成物と認めなかったファイルの違反。そのファイルには3検査を当てたうえで、見出しの偽装か生成元との食い違いとして報告する。
     pub fn 結び付かない見出しの違反一覧(&self) -> Vec<違反> {
-        self.結び付かない見出し一覧.iter().map(|(パス, 理由)| 違反::ファイル単位(パス.clone(), 理由.説明())).collect()
+        self.結び付かない見出しlist.iter().map(|(パス, 理由)| 違反::ファイル単位(パス.clone(), 理由.説明())).collect()
     }
 }
 

@@ -56,14 +56,14 @@ fn calc軸の重ね合わせの誤差(見本: &軸の重ね合わせの見本) -
 
 #[test]
 fn 求めた回転は3軸をそれぞれ重ねる() {
-    let mut 失敗一覧 = Vec::new();
+    let mut 失敗list = Vec::new();
     for 見本 in 軸の重ね合わせの見本一覧() {
         let 誤差 = calc軸の重ね合わせの誤差(&見本);
         if !誤差.iter().all(|成分の誤差| *成分の誤差 < 向きの成分の許容差) {
-            失敗一覧.push(format!("見本「{}」: 成分誤差{誤差:?}", 見本.名前));
+            失敗list.push(format!("見本「{}」: 成分誤差{誤差:?}", 見本.名前));
         }
     }
-    assert!(失敗一覧.is_empty(), "{}", 失敗一覧.join("\n"));
+    assert!(失敗list.is_empty(), "{}", 失敗list.join("\n"));
 }
 
 fn calc続けて回した誤差() -> f32 {

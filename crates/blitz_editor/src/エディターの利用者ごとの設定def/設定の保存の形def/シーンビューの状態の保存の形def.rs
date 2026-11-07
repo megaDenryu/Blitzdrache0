@@ -7,7 +7,7 @@ use blitz_math::{メートル, ラジアン};
 use blitz_render::{描き方Kind, 映し方Kind};
 
 use crate::シーンビューdef::{カメラの向きと距離, シーンビューの映し方と描き方};
-use crate::シーンビューの並びdef::保存したシーンビューの状態;
+use crate::開いているシーンビューの管理def::保存したシーンビューの状態;
 
 /// 映し方の保存の形とは、保存したファイルに書く、シーンビューの映し方の綴りのことである。
 #[derive(serde::Serialize, serde::Deserialize)]

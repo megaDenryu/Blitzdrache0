@@ -17,13 +17,13 @@ export class バリアントのカード列 extends DivC {
         super({ class: バリアントのカード列のクラス })
     }
 
-    映す(シート: 仕様シート素データ, 文書: 仕様データの素データ, 横に流すか: boolean): void {
+    映す(シート: 仕様シート素データ, ファイル: 仕様データの素データ, 横に流すか: boolean): void {
         while (this.カードList.length < シート.variants.length) {
             const カード = new バリアントのカード(this.状態, this.操作, this.カードList.length)
             this.カードList.push(カード)
             this.child(カード)
         }
         while (this.カードList.length > シート.variants.length) this.カードList.pop()?.delete()
-        this.カードList.forEach((カード) => カード.映す(シート, 文書, 横に流すか))
+        this.カードList.forEach((カード) => カード.映す(シート, ファイル, 横に流すか))
     }
 }

@@ -47,7 +47,7 @@ pub use correction::姿勢自由度の補正;
 pub use error::剛体の参照計算Error;
 pub use participant::姿勢自由度の参加者;
 pub use predictor::細分の予測器;
-pub use reference::{剛体の参照計算, 剛体の拘束の一覧, 添字付きねじり拘束, 添字付き剛体の目標拘束, 添字付き接続拘束, 添字付き点と剛体の距離拘束};
+pub use reference::{剛体の参照計算, 剛体の拘束List, 添字付きねじり拘束, 添字付き剛体の目標拘束, 添字付き接続拘束, 添字付き点と剛体の距離拘束};
 pub use rotational_compliance::{回転のコンプライアンス, 回転のコンプライアンスの生成Error};
 pub use ねじり拘束::{ねじり拘束の一刻みの係数, ねじり拘束の引数};
 pub use ねじり拘束の一回の射影の結果def::ねじり拘束の一回の射影の結果;

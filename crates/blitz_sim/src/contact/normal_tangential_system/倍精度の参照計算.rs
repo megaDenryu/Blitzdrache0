@@ -45,8 +45,8 @@ mod 倍精度の円錐の判定def;
 mod 倍精度の参照の解def;
 #[path = "倍精度の参照計算/倍精度の参照計算test準備.rs"]
 pub(crate) mod 倍精度の参照計算test準備;
-#[path = "倍精度の参照計算/倍精度の抜き出した行の並びdef.rs"]
-mod 倍精度の抜き出した行の並びdef;
+#[path = "倍精度の参照計算/倍精度の抜き出した行listdef.rs"]
+mod 倍精度の抜き出した行listdef;
 #[path = "倍精度の参照計算/倍精度の接線の一行def.rs"]
 mod 倍精度の接線の一行def;
 #[path = "倍精度の参照計算/倍精度の接触の射影に参加する点def.rs"]

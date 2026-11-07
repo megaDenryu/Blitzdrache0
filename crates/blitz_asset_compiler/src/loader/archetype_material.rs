@@ -1,4 +1,4 @@
-//! 原型の全LOD段が1つのマテリアルを共有していることの検査。受け取るのはソースglTFの文書、返すのは受理か型付きエラーかである。
+//! 原型の全LOD段が1つのマテリアルを共有していることの検査。受け取るのはソースのglTF、返すのは受理か型付きエラーかである。
 //! バッファ実体を読まないため、ジオメトリの読取より前に走らせられる。
 //!
 //! 原型はマテリアルを段ごとに持たず、外側の描画対象データが1つだけ持つ(参照: `_doc/設計/植生インスタンスと物量計測.md`「インスタンス群の表現」)。
@@ -18,19 +18,19 @@ use crate::error::{ソースのglTFのreadError, 植生の配置のコンパイ�
 #[derive(PartialEq, Eq, Clone, Copy)]
 struct 段の描画条件 {
     マテリアル番号: Option<usize>,
-    uv座標を持つ: bool,
+    uv座標を持つか: bool,
 }
 
 impl 段の描画条件 {
     fn 読み取る(プリミティブ: &gltf::Primitive<'_>) -> Self {
         Self {
             マテリアル番号: プリミティブ.material().index(),
-            uv座標を持つ: プリミティブ.get(&gltf::Semantic::TexCoords(0)).is_some(),
+            uv座標を持つか: プリミティブ.get(&gltf::Semantic::TexCoords(0)).is_some(),
         }
     }
 }
 
-/// 段番号は文書が並べたメッシュの順であり、先頭が最詳細段である。
+/// 段番号はglTFが並べたメッシュの順であり、先頭が最詳細段である。
 pub(super) fn try_全段が同じ描画条件かを検査する(document: &gltf::Document) -> Result<(), ソースのglTFのreadError> {
     let mut 先頭段の条件: Option<段の描画条件> = None;
     for (段番号, メッシュ) in document.meshes().enumerate() {
@@ -50,7 +50,7 @@ fn try_段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画�
     if 先頭.マテリアル番号 != 条件.マテリアル番号 {
         return Err(植生の配置のコンパイルError::原型の段間マテリアル不一致 { 段番号 }.into());
     }
-    if 先頭.uv座標を持つ != 条件.uv座標を持つ {
+    if 先頭.uv座標を持つか != 条件.uv座標を持つか {
         return Err(植生の配置のコンパイルError::原型の段間UV有無不一致 { 段番号 }.into());
     }
     Ok(())

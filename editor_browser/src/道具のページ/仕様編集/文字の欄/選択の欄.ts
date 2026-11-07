@@ -18,8 +18,8 @@ export class 選択の欄 extends DivC {
         this.childs([this.入力欄, this.帯])
     }
 
-    映す(欄: 欄の指定, 文書: 仕様データの素データ): void {
-        this.入力欄.映す(欄, 文書)
+    映す(欄: 欄の指定, ファイル: 仕様データの素データ): void {
+        this.入力欄.映す(欄, ファイル)
         this.帯.映す(欄)
     }
 }

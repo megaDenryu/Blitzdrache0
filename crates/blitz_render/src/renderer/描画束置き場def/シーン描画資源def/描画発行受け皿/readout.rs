@@ -5,7 +5,7 @@
 
 use super::super::{シーン描画資源, 視点の描画命令の作業領域};
 use crate::renderer::描画発行内訳def::描画発行内訳;
-use crate::vulkan::frame::record::簡単な描き方の視点の記録の材料def::簡単な描き方の描画対象;
+use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::簡単な描き方の描画対象;
 use crate::vulkan::frame::record::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;
 use crate::vulkan::frame::{共有セット束縛, 描画対象入力, 点光源の影の束縛, 記録側切替計数, 距離区分別のシャドウ入力};
 use crate::vulkan::クラスタ選別の資源::クラスタ選別の描画入力;

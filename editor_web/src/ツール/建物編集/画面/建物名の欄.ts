@@ -24,7 +24,7 @@ export class 建物名の欄 extends LV2HtmlComponentBase implements I配線可�
     public constructor(建物定義ID: 建物定義ID) {
         super()
         this._表示名入力 = textInput({ class: 表示名の入力, value: '', placeholder: '建物の表示名' })
-            .setTooltip('建物の表示名。ここで変えると文書タブの見出しも変わる')
+            .setTooltip('建物の表示名。ここで変えるとファイルのタブの見出しも変わる')
             .addTypedEventListener('focus', () => { this._打っている最中か = true })
             .addTypedEventListener('blur', () => { this._打っている最中か = false })
         this._識別子表示 = div({ class: 識別子の添え, text: 建物定義ID })

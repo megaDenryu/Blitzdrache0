@@ -25,13 +25,13 @@ export class 表の本体 extends TBodyC {
         this.行List.forEach((行) => 行.種類を合わせる(前の種類List, 新しい種類List))
     }
 
-    映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ, 文書: 仕様データの素データ): void {
+    映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ, ファイル: 仕様データの素データ): void {
         while (this.行List.length < バリアント.rows.length) {
             const 行 = new 表の行(this.状態, this.操作, this.行List.length, this.種類List)
             this.行List.push(行)
             this.child(行)
         }
         while (this.行List.length > バリアント.rows.length) this.行List.pop()?.delete()
-        this.行List.forEach((行) => 行.映す(位置, バリアント, 文書))
+        this.行List.forEach((行) => 行.映す(位置, バリアント, ファイル))
     }
 }

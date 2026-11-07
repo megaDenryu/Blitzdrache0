@@ -11,5 +11,5 @@ pub(crate) struct 選別の起動設定 {
     pub(crate) インスタンス可視判定: 入り切りの上書き,     // --no-instance-cullで切る。既定は視錐台で絞る
     pub(crate) インスタンス段選択: 入り切りの上書き,       // --no-instance-lodで切る。既定は段を選ぶ
     pub(crate) インスタンス影キャスター: 入り切りの上書き, // --no-instance-shadowで切る。既定は個体を影の候補にする
-    pub(crate) 遠景影キャスター: 入り切りの上書き,         // --no-distant-shadowで切る。既定は遠景も影の候補にする。遠景束だけを影の距離区分へ積まない帰属診断に使う
+    pub(crate) 遠景影キャスター: 入り切りの上書き,         // --no-distant-shadowで切る。既定は遠景も影の候補にする。遠景の描画束だけを影の距離区分へ積まない帰属診断に使う
 }

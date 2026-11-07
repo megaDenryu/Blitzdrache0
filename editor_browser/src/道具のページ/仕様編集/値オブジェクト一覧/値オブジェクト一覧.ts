@@ -27,7 +27,7 @@ export class 値オブジェクト一覧 extends DivC {
         ])
     }
 
-    映す(文書: 仕様データの素データ): void {
+    映す(ファイル: 仕様データの素データ): void {
         const シート = this.状態.選んでいるシート()
         if (シート === undefined) return
         while (this.チップList.length < シート.valueObjects.length) {
@@ -36,6 +36,6 @@ export class 値オブジェクト一覧 extends DivC {
             this.チップの並び.child(チップ)
         }
         while (this.チップList.length > シート.valueObjects.length) this.チップList.pop()?.delete()
-        this.チップList.forEach((チップ, 位置) => チップ.映す(シート.id, 位置, シート.valueObjects[位置], 文書))
+        this.チップList.forEach((チップ, 位置) => チップ.映す(シート.id, 位置, シート.valueObjects[位置], ファイル))
     }
 }

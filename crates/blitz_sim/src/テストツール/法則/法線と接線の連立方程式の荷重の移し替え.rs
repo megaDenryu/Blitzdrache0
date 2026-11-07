@@ -6,7 +6,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::contact::normal_tangential_system::system_fixture::四隅を積んだ連立方程式;
+use crate::contact::normal_tangential_system::連立方程式test準備::四隅を積んだ連立方程式;
 use crate::テストツール::浮動小数点の許容差test準備::許容差を超えたか;
 
 /// 増える側と減る側の法線の乗数の増分の和を、増える側の大きさで割った値の許容差。測った場面の最大は9.313235e-8であり、比べる量(相対誤差)の1刻みである f32::EPSILON の4倍にしている。

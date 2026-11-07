@@ -8,7 +8,7 @@ use crate::renderer::空中遠近合成の有無;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::pipeline::空パイプライン;
 use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像標本ディスクリプタ;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 impl 空の処理位置の資源 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 要求: 空の処理位置の生成要求<'_>) -> Result<Self, レンダラーError> {
@@ -42,7 +42,7 @@ impl 空の処理位置の生成要求<'_> {
         }
     }
 
-    fn try_to空パイプライン(&self, 確保係: &GPU資源の確保係<'_>, layout一覧: &[ash::vk::DescriptorSetLayout], シェーダー: &シェーダー一式) -> Result<空パイプライン, レンダラーError> {
+    fn try_to空パイプライン(&self, 確保係: &GPU資源の確保係<'_>, layout一覧: &[ash::vk::DescriptorSetLayout], シェーダー: &シェーダー) -> Result<空パイプライン, レンダラーError> {
         空パイプライン::try_new(確保係, self.カラー形式, self.深度形式, layout一覧, シェーダー)
     }
 }

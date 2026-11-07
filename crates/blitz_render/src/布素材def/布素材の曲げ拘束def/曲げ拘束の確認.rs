@@ -5,7 +5,7 @@
 //! 1拘束24バイト(4点の添字u32・静止角f32・コンプライアンスf32、リトルエンディアン)の読み方は`blitz_sim::gpuレイアウト::xpbd`の書き手の契約の写しであり、
 //! `cargo xtask conform`の定数の組が正本と突き合わせる。0本の布(一辺2の格子は斜め1本を持つが、検査の最小の材料は持たない)も許す。
 
-use super::super::coloring::check区間の並び;
+use super::super::coloring::check区間の連なり;
 use super::super::長さと添字の確認::{to_usizeの添字, 四バイトを読む};
 use super::super::{布の彩色の区間, 布の曲げ拘束の確認Error};
 
@@ -34,7 +34,7 @@ pub(super) fn check曲げ拘束の内容(バイト列: &[u8], 粒子数: u32, �
         return Err(布の曲げ拘束の確認Error::曲げ拘束の引数バイト列が拘束の並びでない { バイト長: バイト列.len() });
     }
     let 本数 = u32::try_from(バイト列.len() / 曲げ拘束1件のバイト数).unwrap_or_else(|_| panic!("曲げ拘束の数がu32に収まらない"));
-    check区間の並び(区間一覧, 本数, 布の曲げの彩色の色数上限)?;
+    check区間の連なり(区間一覧, 本数, 布の曲げの彩色の色数上限)?;
     let mut 点を使った色 = vec![0usize; to_usizeの添字(粒子数)]; // 0は未使用、それ以外は色番号 + 1
     for (色番号, 区間) in 区間一覧.iter().enumerate() {
         for 拘束番号 in 区間.開始..区間.開始 + 区間.本数 {

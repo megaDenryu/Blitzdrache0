@@ -25,7 +25,7 @@ const 書き換えた生成器の中身: &str = "書き換えた生成器";
 pub(crate) struct 偽の生成器の振る舞い {
     実行ファイルの中身: &'static str,
     共有バッファを書くか: bool,
-    板の文書へ書く中身: Option<&'static str>,
+    板のgltfへ書く中身: Option<&'static str>,
 }
 
 impl 偽の生成器の振る舞い {
@@ -41,15 +41,15 @@ impl 偽の生成器の振る舞い {
         Self::組む(書き換えた生成器の中身, true, None)
     }
 
-    pub(crate) fn 最初の生成器が板の文書を書き直す(中身: &'static str) -> Self {
+    pub(crate) fn 最初の生成器が板のgltfを書き直す(中身: &'static str) -> Self {
         Self::組む(最初の生成器の中身, true, Some(中身))
     }
 
-    fn 組む(実行ファイルの中身: &'static str, 共有バッファを書くか: bool, 板の文書へ書く中身: Option<&'static str>) -> Self {
+    fn 組む(実行ファイルの中身: &'static str, 共有バッファを書くか: bool, 板のgltfへ書く中身: Option<&'static str>) -> Self {
         Self {
             実行ファイルの中身,
             共有バッファを書くか,
-            板の文書へ書く中身,
+            板のgltfへ書く中身,
         }
     }
 }
@@ -82,7 +82,7 @@ impl 使い捨ての場面 {
                 ソースルート: ソースルート.clone(),
                 共有バッファを書くか: 振る舞い.共有バッファを書くか,
                 実行ファイルの中身: 振る舞い.実行ファイルの中身,
-                板の文書へ書く中身: 振る舞い.板の文書へ書く中身,
+                板のgltfへ書く中身: 振る舞い.板のgltfへ書く中身,
                 検証用の世界一式を起こした回数: Cell::new(0),
                 場所巡りの世界を起こした回数: Cell::new(0),
             },

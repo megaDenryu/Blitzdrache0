@@ -20,32 +20,32 @@ pub(super) use チャンク台帳の項目def::チャンク台帳の項目;
 
 #[derive(Debug)]
 pub struct チャンク台帳 {
-    登録一覧: HashMap<チャンク座標, チャンク台帳の項目>,
+    登録map: HashMap<チャンク座標, チャンク台帳の項目>,
 }
 
 impl チャンク台帳 {
     pub fn empty() -> Self {
-        Self { 登録一覧: HashMap::new() }
+        Self { 登録map: HashMap::new() }
     }
 
     pub fn 状態を参照する(&self, 座標: チャンク座標) -> Option<チャンク状態> {
-        self.登録一覧.get(&座標).map(|項目| 項目.状態())
+        self.登録map.get(&座標).map(|項目| 項目.状態())
     }
 
     /// 項目が保持している量。RAMは準備完了以降は実測、VRAMは常に見積である。転送量の集計がGPUへ載せた量を知るために参照する。
     pub fn メモリ量を参照する(&self, 座標: チャンク座標) -> Option<ストリーミングメモリ量> {
-        self.登録一覧.get(&座標).map(|項目| 項目.メモリ量())
+        self.登録map.get(&座標).map(|項目| 項目.メモリ量())
     }
 
     pub fn 登録数(&self) -> usize {
-        self.登録一覧.len()
+        self.登録map.len()
     }
 
     /// 状態が条件に合う座標を受け皿へ集める。受け皿を使い回す形にするのは、毎フレームの走査でヒープを再確保しないためである。
     /// 並びはチャンク座標の順序の小さい順である。ハッシュ表の走査順を実行ごとに変えて見せないため、集めた後に整列する。
     pub fn 状態が条件に合う座標を集める(&self, 条件: impl Fn(チャンク状態) -> bool, 受け皿: &mut Vec<チャンク座標>) {
         受け皿.clear();
-        for (座標, 項目) in &self.登録一覧 {
+        for (座標, 項目) in &self.登録map {
             if 条件(項目.状態()) {
                 受け皿.push(*座標);
             }
@@ -55,6 +55,6 @@ impl チャンク台帳 {
 
     /// 全項目を読むだけの形で渡す。走査の順は不定であり、順に依らない計算(最大値の選び・合計)だけが読む。
     pub(super) fn iter項目(&self) -> impl Iterator<Item = &チャンク台帳の項目> {
-        self.登録一覧.values()
+        self.登録map.values()
     }
 }

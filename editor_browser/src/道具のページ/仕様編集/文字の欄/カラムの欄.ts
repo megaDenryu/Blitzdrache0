@@ -3,7 +3,7 @@ import type { バリアントの位置 } from '../操作/バリアントの位�
 import { カラムのコピーを取る, バリアントを探す } from '../操作/対象のコピー.ts'
 import type { カラム差分 } from '../編集モデル/カラム定義.ts'
 import { カラムを変更するコマンド } from '../編集モデル/コマンド/カラムを変更するコマンド.ts'
-import { 素データの操作へ包む } from '../編集モデル/コマンド/文書コマンド.ts'
+import { 素データの操作へ包む } from '../編集モデル/コマンド/ファイルコマンド.ts'
 import { バリアントの位置が詰まるか, type 消した要素 } from '../ページの状態/消した要素.ts'
 import type { 欄の指定 } from './欄の指定.ts'
 import { 選択肢に分ける } from './選択肢に分ける.ts'
@@ -25,12 +25,12 @@ export class カラムの欄 implements 欄の指定 {
         this.呼び名 = `カラムの${項目}`
     }
 
-    行を読む(文書: 仕様データの素データ): unknown {
-        return カラムのコピーを取る(文書, this.位置, this.カラム位置)
+    行を読む(ファイル: 仕様データの素データ): unknown {
+        return カラムのコピーを取る(ファイル, this.位置, this.カラム位置)
     }
 
-    値を読む(文書: 仕様データの素データ): string {
-        const カラム = バリアントを探す(文書, this.位置)?.columns[this.カラム位置]
+    値を読む(ファイル: 仕様データの素データ): string {
+        const カラム = バリアントを探す(ファイル, this.位置)?.columns[this.カラム位置]
         if (カラム === undefined) return ''
         switch (this.項目) {
             case 'キー':
@@ -49,9 +49,9 @@ export class カラムの欄 implements 欄の指定 {
         return バリアントの位置が詰まるか(消した, this.位置.シート識別子, this.位置.バリアント位置)
     }
 
-    文を当てる(文書: 仕様データの素データ, 文: string): 仕様データの素データ {
+    文を当てる(ファイル: 仕様データの素データ, 文: string): 仕様データの素データ {
         const コマンド = new カラムを変更するコマンド(this.位置.シート識別子, this.位置.バリアント位置, this.カラム位置, this.差分(文))
-        return 素データの操作へ包む(コマンド)(文書)
+        return 素データの操作へ包む(コマンド)(ファイル)
     }
 
     private 差分(文: string): カラム差分 {

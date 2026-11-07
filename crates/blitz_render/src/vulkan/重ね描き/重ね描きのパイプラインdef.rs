@@ -11,7 +11,7 @@ use ash::vk;
 use super::重ね描きのプッシュ定数def::プッシュ定数のバイト長;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(super) struct 重ね描きのパイプライン {
     pub(super) 線: vk::Pipeline,
@@ -20,7 +20,7 @@ pub(super) struct 重ね描きのパイプライン {
 }
 
 impl 重ね描きのパイプライン {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, 色形式: vk::Format, 深度のレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let layout = try_レイアウトを作る(device, 深度のレイアウト)?;
         let 頂点モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード()) {

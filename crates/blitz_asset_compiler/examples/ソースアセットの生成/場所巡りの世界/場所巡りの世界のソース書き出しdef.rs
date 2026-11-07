@@ -12,7 +12,7 @@ use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, �
 use blitz_file::絶対ディレクトリパス;
 
 use super::場所巡りの世界の定義def::場所巡りの世界の定義;
-use super::{目印の柱のgltf文書, 目印の柱の幾何};
+use super::{目印の柱のgltfのjson, 目印の柱の幾何};
 use crate::チャンク目録ソース::目録ソースを作る;
 
 pub(crate) struct 場所巡りの世界のソース書き出し {
@@ -64,7 +64,7 @@ impl 場所巡りの世界のソース書き出し {
     }
 
     fn try_write目印の柱(&self) -> Result<(), String> {
-        let 文書 = 目印の柱のgltf文書::文書(&self.ソースディレクトリ.目印のバイナリの参照名());
-        self.ソースディレクトリ.try_write目印の柱(&目印の柱の幾何::バッファバイト列を作る(), &文書).map_err(|誤り| 誤り.to_string())
+        let gltfのjson = 目印の柱のgltfのjson::gltfを作る(&self.ソースディレクトリ.目印のバイナリの参照名());
+        self.ソースディレクトリ.try_write目印の柱(&目印の柱の幾何::バッファバイト列を作る(), &gltfのjson).map_err(|誤り| 誤り.to_string())
     }
 }

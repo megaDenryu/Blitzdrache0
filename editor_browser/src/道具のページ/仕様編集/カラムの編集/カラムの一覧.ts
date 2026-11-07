@@ -18,13 +18,13 @@ export class カラムの一覧 extends DivC {
         super({ class: カラムの一覧のクラス })
     }
 
-    映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ, 値オブジェクト: readonly 値オブジェクト素データ[], 文書: 仕様データの素データ): void {
+    映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ, 値オブジェクト: readonly 値オブジェクト素データ[], ファイル: 仕様データの素データ): void {
         while (this.チップList.length < バリアント.columns.length) {
             const チップ = new カラムのチップ(this.状態, this.操作)
             this.チップList.push(チップ)
             this.child(チップ)
         }
         while (this.チップList.length > バリアント.columns.length) this.チップList.pop()?.delete()
-        this.チップList.forEach((チップ, カラム位置) => チップ.映す(位置, カラム位置, バリアント.columns[カラム位置], 値オブジェクト, 文書))
+        this.チップList.forEach((チップ, カラム位置) => チップ.映す(位置, カラム位置, バリアント.columns[カラム位置], 値オブジェクト, ファイル))
     }
 }

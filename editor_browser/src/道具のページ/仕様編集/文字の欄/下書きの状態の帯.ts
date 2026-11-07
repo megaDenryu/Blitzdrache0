@@ -38,10 +38,10 @@ export class 下書きの状態の帯 extends DivC {
         this.付け替えるボタン.toggleAttribute('hidden', 状態 !== '食い違った', '')
     }
 
-    // 最後に映した文書の、欄の今の値。欄の行が文書に無いときは undefined を返す。
+    // 最後に映したファイルの、欄の今の値。欄の行がファイルに無いときは undefined を返す。
     private 映した値を読む(欄: 欄の指定): string | undefined {
-        const 文書 = this.状態.映した文書()
-        return 文書 === undefined || 欄.行を読む(文書) === undefined ? undefined : 欄.値を読む(文書)
+        const ファイル = this.状態.映したファイル()
+        return ファイル === undefined || 欄.行を読む(ファイル) === undefined ? undefined : 欄.値を読む(ファイル)
     }
 
     private 相手の今の値を映す(値: string | undefined): void {

@@ -30,13 +30,13 @@ pub(super) enum 直方体との接触の特徴の候補 {
 impl 直方体との接触の特徴の候補 {
     // 72通りの候補を、求解が数える順に並べる。並びを固定するのは、接触の時刻が並んだときにどの特徴の
     // 答えを返すかまで入力だけで決まるようにするためである。
-    pub(super) fn 並べる() -> impl Iterator<Item = Self> {
-        let 軸の端ごと = 軸の端::並べる().into_iter().flat_map(|端| {
-            let 面ごと = 直方体の面::並べる().map(move |面| Self::面と軸の端 { 端, 面 });
-            let 辺ごと = 直方体の辺::並べる().map(move |辺| Self::辺と軸の端 { 端, 辺 });
-            let 頂点ごと = 直方体の頂点::並べる().map(move |頂点| Self::頂点と軸の端 { 端, 頂点 });
+    pub(super) fn iter全部() -> impl Iterator<Item = Self> {
+        let 軸の端ごと = 軸の端::全部().into_iter().flat_map(|端| {
+            let 面ごと = 直方体の面::iter全部().map(move |面| Self::面と軸の端 { 端, 面 });
+            let 辺ごと = 直方体の辺::iter全部().map(move |辺| Self::辺と軸の端 { 端, 辺 });
+            let 頂点ごと = 直方体の頂点::iter全部().map(move |頂点| Self::頂点と軸の端 { 端, 頂点 });
             面ごと.chain(辺ごと).chain(頂点ごと)
         });
-        軸の端ごと.chain(直方体の辺::並べる().map(|辺| Self::辺と軸の内側 { 辺 })).chain(直方体の頂点::並べる().map(|頂点| Self::頂点と軸の内側 { 頂点 }))
+        軸の端ごと.chain(直方体の辺::iter全部().map(|辺| Self::辺と軸の内側 { 辺 })).chain(直方体の頂点::iter全部().map(|頂点| Self::頂点と軸の内側 { 頂点 }))
     }
 }

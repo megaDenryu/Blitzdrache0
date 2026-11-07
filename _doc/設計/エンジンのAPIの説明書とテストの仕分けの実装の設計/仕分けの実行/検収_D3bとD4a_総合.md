@@ -51,7 +51,7 @@
 
 ### D4a-1 本番のコードの説明が、消したテストのパスを指している(重大・確信できる事実)
 
-- 根拠: `crates/blitz_engine/src/時間再構成/constants.rs` の27行の説明の注釈は、`crates/blitz_engine/src/自動露出/時間再構成との輝度の一致tests.rs` をバッククォートで囲んで指す。このファイルは 0c0d7c061 で `crates/blitz_engine/src/テストツール/契約/自動露出と時間再構成の相対輝度.rs` へ移った。conform の参照パスの検査(`xtask/src/conform/文書の参照.rs` の24行)は、`crates` の下の `.rs` にあるバッククォートで囲んだパスの実在を確かめる。28ee7b42f は別の3か所を直したが、ここは直していない。作業ツリーでも直っていない。
+- 根拠: `crates/blitz_engine/src/時間再構成/constants.rs` の27行の説明の注釈は、`crates/blitz_engine/src/自動露出/時間再構成との輝度の一致tests.rs` をバッククォートで囲んで指す。このファイルは 0c0d7c061 で `crates/blitz_engine/src/テストツール/契約/自動露出と時間再構成の相対輝度.rs` へ移った。conform の参照パスの検査(`xtask/src/conform/ドキュメントの参照.rs` の24行)は、`crates` の下の `.rs` にあるバッククォートで囲んだパスの実在を確かめる。28ee7b42f は別の3か所を直したが、ここは直していない。作業ツリーでも直っていない。
 - 何が問題か: 最初の検証の `cargo xtask conform` が「参照パスが存在しない」で落ちる。
 - 直す案: パスを `crates/blitz_engine/src/テストツール/契約/自動露出と時間再構成の相対輝度.rs` に直す。同じ文が設計正本 `_doc/設計/時間再構成.md` の102行にもある。こちらは conform の対象外だが、正本の文が偽になっているので同じPRで直す。
 

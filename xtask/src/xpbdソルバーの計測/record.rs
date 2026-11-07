@@ -1,5 +1,5 @@
 //! 1回の実行から採れた値の形と、生値ファイルへの書き出し。担当するのは値の形と、順序を落とさずに残すことである。
-//! フレーム(刻み)別の値は`raw.tsv`、窓の集約と方式ごとの量は`window.tsv`へ分ける。
+//! フレーム(刻み)別の値は`raw.tsv`、直近の標本の集約と方式ごとの量は`window.tsv`へ分ける。
 //! 1つのファイルに混ぜると、1行が持つ意味(1刻みの値か、1実行の集約か)を列の中身から読み分けることになる。
 
 #[path = "record/cpu参照との差の観測def.rs"]
@@ -18,7 +18,7 @@ mod 資源の観測def;
 mod 題材の観測def;
 
 pub(super) use cpu参照との差の観測def::CPU参照との差の観測;
-pub(super) use write::{try_生値を書く, try_窓の集約を書く};
+pub(super) use write::{try_生値を書く, try_write直近の標本の集約};
 pub(super) use 再現性の観測def::再現性の観測;
 pub(super) use 収束の観測def::収束の観測;
 pub(super) use 検証層の観測def::検証層の観測;
@@ -46,7 +46,7 @@ pub(super) struct 一標本 {
     pub(super) 条件: 実行条件,
     pub(super) 区間別: Vec<区間の分布>,
     pub(super) 観測: 方式の観測,
-    pub(super) 窓の標本数: usize,
+    pub(super) 直近の標本数: usize,
     pub(super) フレーム別の値一覧: Vec<フレーム別の生値>,
 }
 
@@ -75,7 +75,7 @@ impl 区間の分布 {
     }
 }
 
-/// フレーム1枚ぶんの1区間の値。窓へ入る前の生の値である。
+/// フレーム1枚ぶんの1区間の値。直近の標本へ入る前の生の値である。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct フレーム別の生値 {
     pub(super) 読み取り順: u64,

@@ -17,7 +17,7 @@ use crate::error::材質資源表Error;
 use crate::vulkan::材質変種::{材質の3軸, 表面描画状態};
 
 use super::generation_record::世代内材質レコード;
-use super::generation_resolution::世代内材質解決;
+use super::generation_resolution::世代内材質引き当て;
 use super::record_index::材質レコード添字;
 use super::テクスチャスロット::テクスチャスロット;
 use super::テクスチャ台帳::テクスチャ台帳;
@@ -29,7 +29,7 @@ use fallback_slots::正準の既定テクスチャの解決;
 
 pub(in crate::vulkan::材質資源表) struct 梱包結果 {
     pub(in crate::vulkan::材質資源表) レコード列: Vec<世代内材質レコード>,
-    pub(in crate::vulkan::材質資源表) 材質別解決: HashMap<大域材質ID, 世代内材質解決>,
+    pub(in crate::vulkan::材質資源表) 材質別解決: HashMap<大域材質ID, 世代内材質引き当て>,
 }
 
 pub(in crate::vulkan::材質資源表) fn try_材質一覧を梱包する(
@@ -41,7 +41,7 @@ pub(in crate::vulkan::材質資源表) fn try_材質一覧を梱包する(
         let 添字番号 = u32::try_from(レコード列.len()).unwrap_or_else(|_| panic!("材質レコードの件数がu32に収まらない"));
         let (レコード, 変種キー) = try_一件を梱包する(材質, 台帳, 正準の既定テクスチャ)?;
         validate::check梱包した材質レコードの整合(材質.材質id(), &レコード, 正準の既定テクスチャ)?;
-        let 解決 = 世代内材質解決::new(材質レコード添字::new(添字番号), 変種キー);
+        let 解決 = 世代内材質引き当て::new(材質レコード添字::new(添字番号), 変種キー);
         if 材質別解決.insert(材質.材質id(), 解決).is_some() {
             return Err(材質資源表Error::材質IDの重複 { 材質id: 材質.材質id().値() });
         }
