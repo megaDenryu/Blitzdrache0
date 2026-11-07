@@ -15,11 +15,11 @@ use std::process::ExitCode;
 use error::目視見本の絵の撮影Error;
 
 use crate::acceptance::検収の実行名;
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::一日の代表時刻::代表時刻一覧;
 
 pub fn 目視見本の世界を目視確認する() -> ExitCode {
-    match try_絵を撮る(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_絵を撮る(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] terrain-visual成功: {要約}");
             ExitCode::SUCCESS
@@ -31,7 +31,7 @@ pub fn 目視見本の世界を目視確認する() -> ExitCode {
     }
 }
 
-fn try_絵を撮る(出力ルート: &検証の出力ルート) -> Result<String, 目視見本の絵の撮影Error> {
+fn try_絵を撮る(出力ルート: &コード健康診断の出力ルート) -> Result<String, 目視見本の絵の撮影Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(目視見本の絵の撮影Error::目視見本世界を用意できなかった)?;
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力ルート.置き場().地形の目視().このディレクトリ().clone())?;
 

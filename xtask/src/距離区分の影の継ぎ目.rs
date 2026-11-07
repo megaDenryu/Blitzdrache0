@@ -35,7 +35,7 @@ use composition::継ぎ目を見る構図;
 use error::距離区分の継ぎ目の検収Error;
 
 use crate::acceptance::{判定の名前, 検収の実行名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 /// 2条件の書き出しの基準名。絵のファイル名になり、失敗の文面もこの名前で実行を名指す。
 const 本番の実行名: 検収の実行名 = 検収の実行名::from定数("scene");
@@ -49,7 +49,7 @@ const 近傍の幅: usize = 6;
 const 本番と可視化の寸法: 判定の名前 = 判定の名前::from定数("本番と可視化の読み戻し寸法が同じであること");
 
 pub fn 距離区分影の境界を確認する(引数一覧: &[String]) -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] csm-seam成功: {要約}");
             ExitCode::SUCCESS
@@ -61,7 +61,7 @@ pub fn 距離区分影の境界を確認する(引数一覧: &[String]) -> ExitC
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, 距離区分の継ぎ目の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート, 引数一覧: &[String]) -> Result<String, 距離区分の継ぎ目の検収Error> {
     let 構図 = 継ぎ目を見る構図::try_引数を読む(引数一覧)?;
     構図.try_要るアセットを用意する()?;
     let 実行環境 = 構図.try_to実行環境(出力ルート, 構図.出力ディレクトリ(出力ルート).このディレクトリ().clone())?;

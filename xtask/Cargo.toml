@@ -13,7 +13,7 @@ version.workspace = true
 # 食い違ったときに「ファイルが無い」という遠い場所の失敗になるためである。
 # blitz_mathはパーセンタイル値の求め方の正本がそこにあり、検収が測る値と計器が報告する値を同じ式で求めるためである。
 # 写しを持つと、同じ「95パーセンタイル値」という名前の数が検収と計器で別の標本を指す。
-# blitz_fileはパスの宣言の基底の型と`パスの木!`の正本であり、xtaskもリポジトリの中の木と検証の出力置き場をこの形で宣言する
+# blitz_fileはパスの宣言の基底の型と`パスの木!`の正本であり、xtaskもリポジトリの中の木とコード健康診断の出力置き場をこの形で宣言する
 # (参照: `_doc/設計/パスの宣言.md`)。
 # 外部依存はcrosstermとctrlcとwin32jobとserde_jsonの4つだけである。crosstermは`cargo xtask menu`の端末の生モード制御と
 # キー入力読み取りに、ctrlcは`cargo xtask editor`のCtrl+C捕捉に、win32jobは`cargo xtask editor`が強制終了された
@@ -25,7 +25,7 @@ blitz_asset_compiler = { path = "../crates/blitz_asset_compiler" }
 blitz_design_verification = { path = "../crates/blitz_design_verification" }
 blitz_dev_build_record = { path = "../crates/blitz_dev_build_record" } # 開発中のビルドの記録の形と内容の識別値の計算を、読み込み器と同じ1か所から使うため。
 blitz_file = { path = "../crates/blitz_file" }
-blitz_log = { path = "../crates/blitz_log" } # UTCの書式と暦の変換を、エディターのログと検証で1か所に保つため。
+blitz_log = { path = "../crates/blitz_log" } # UTCの書式と暦の変換を、エディターのログとコード健康診断で1か所に保つため。
 blitz_math = { path = "../crates/blitz_math" }
 crossterm = { workspace = true }
 ctrlc = { workspace = true }

@@ -22,6 +22,8 @@ pub(crate) mod mesh;
 mod part_archetype;
 #[path = "loader/skin.rs"]
 mod skin;
+#[path = "loader/ソースアセットの読み込み係def.rs"]
+mod ソースアセットの読み込み係def;
 #[path = "loader/テクスチャの復号.rs"]
 mod テクスチャの復号;
 #[path = "loader/メッシュの境界箱def.rs"]
@@ -41,3 +43,4 @@ pub use archetype::原型ソース;
 pub use joint::{
     接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログの読み込みError, 部品カタログの読み込み係
 };
+pub(crate) use ソースアセットの読み込み係def::ソースアセットの読み込み係;

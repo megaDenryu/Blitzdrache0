@@ -37,11 +37,11 @@ mod 画素の確認;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use error::時刻帯ごとの空の検収Error;
 
 pub fn 時刻別の空を確認する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] sky-time成功: {要約}");
             ExitCode::SUCCESS
@@ -53,7 +53,7 @@ pub fn 時刻別の空を確認する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 時刻帯ごとの空の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 時刻帯ごとの空の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::地形世界を既定で生成する() {
         return Err(時刻帯ごとの空の検収Error::検証用アセットを生成できなかった);
     }

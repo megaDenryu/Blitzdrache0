@@ -94,7 +94,7 @@ impl アプリ {
             crate::reports::composition::print描画対象構成(描画対象数);
             crate::reports::composition::printフレーム構成(&作り方.レンダラーの生成条件.フレーム構成());
         }
-        crate::reports::composition::printディスクリプタ索引上限(表示.レンダラー().ディスクリプタ索引上限());
+        crate::reports::composition::printディスクリプタ索引上限(表示.レンダラー().観測().ディスクリプタ索引上限());
         if let Some(状況) = self.検収の観測.レンダラーの計測を有効にする(表示.レンダラーmut(), self.検収の起動設定.報告要求()) {
             println!("実表示時刻計測: {}", 状況.名称());
         }

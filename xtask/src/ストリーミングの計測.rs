@@ -12,13 +12,13 @@ mod 事象の順序;
 #[path = "ストリーミングの計測/順序の比較.rs"]
 pub(crate) mod 順序の比較;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use std::process::ExitCode;
 
 const 既定条件Aフレーム数: &str = "3600";
 
 pub fn ストリーミング経路の資源を計測する(引数一覧: &[String]) -> ExitCode {
-    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
+    let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();
     let フレーム数 = match 引数一覧 {
         [] => 既定条件Aフレーム数.to_string(),
         [フレーム数] if フレーム数.parse::<u32>().is_ok() => フレーム数.clone(),

@@ -26,7 +26,7 @@ impl 型の定義の索引 {
     pub fn from観測(ファイル別観測: &[ファイルの観測]) -> Self {
         let mut 木の表: BTreeMap<String, Vec<モジュールの位置>> = BTreeMap::new();
         for ファイル in ファイル別観測 {
-            for 観測 in &ファイル.観測一覧 {
+            for 観測 in &ファイル.観測list {
                 if let 観測::型定義 { 型名, .. } = 観測 {
                     木の表.entry(型名.clone()).or_default().push(モジュールの位置::from定義ファイル(&ファイル.パス));
                 }

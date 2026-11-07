@@ -9,12 +9,12 @@ use std::time::Instant;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 再生中の世界の見せ方, 再生中の世界への書き込み};
-use blitz_editor_view::{ゲームビューの欄へ重ねるもの, ゲームビュー欄の前回の状態, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
-use crate::この描画のウインドウdef::{この描画のウインドウ, 矩形へ描くシーンビュー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
+use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再生の層def::{
     ゲームの1フレームの描画報告, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listを読み直した結果Result, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの答えResult, 編集中の世界を書き出した結果Result,
     遊ぶ世界の出どころ, 遊ぶ世界の生成Error,
@@ -74,22 +74,13 @@ impl 再生の層 for 再生を持たない層 {
     }
 
     fn try_ウインドウの出来事を振り分ける(
-        &mut self,
-        _ウインドウ: WindowId,
-        _出来事: &WindowEvent,
-        _ゲームビュー欄の前回の状態: ゲームビュー欄の前回の状態,
-        _借りるもの: &mut 再生の層が借りるもの<'_>,
-        _今: Instant,
+        &mut self, _ウインドウ: WindowId, _出来事: &WindowEvent, _借りるもの: &mut 再生の層が借りるもの<'_>, _今: Instant
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
         Ok(出来事の振り分けResult::エディターへ渡す)
     }
 
     fn try_ゲームの1フレームを進めて描く(
-        &mut self,
-        _借りるもの: &mut 再生の層が借りるもの<'_>,
-        _ウインドウ: この描画のウインドウ,
-        _矩形へ描くシーンビューlist: &[矩形へ描くシーンビュー],
-        _今: Instant,
+        &mut self, _借りるもの: &mut 再生の層が借りるもの<'_>, _対象: &mut この描画の描く対象, _今: Instant
     ) -> Result<ゲームの1フレームの描画報告, エディターの描画Error> {
         unreachable!("再生を持たない層は、再生中だと答えないため、エディターはゲームの1フレームを進めて描く道へ入らない")
     }

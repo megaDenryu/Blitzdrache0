@@ -5,6 +5,7 @@ use std::marker::PhantomData;
 
 use glam::Vec3;
 
+use super::rotation::クォータニオン;
 use super::space::空間;
 use super::方向の生成errordef::方向の生成Error;
 
@@ -80,6 +81,11 @@ impl<空間種: 空間> 方向<空間種> {
     #[must_use]
     pub fn 逆を向く方向(&self) -> Self {
         Self::from検査済みの内部(-self.内部)
+    }
+
+    /// 回転で出力空間へ写した方向。回転は長さを変えないため、単位長の不変条件は保たれる。
+    pub fn 回転で写す<出力空間: 空間>(&self, 回転: &クォータニオン<空間種, 出力空間>) -> 方向<出力空間> {
+        方向::from内部(回転.内部クォータニオン() * self.内部)
     }
 
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {

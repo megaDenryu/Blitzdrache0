@@ -13,7 +13,7 @@ use super::確認の失敗def::確認の失敗;
 use super::起こしたエディターdef::起こしたエディター;
 use super::起こし方def::起こし方;
 
-/// 自動保存のファイルの拡張子(点を除く)。Web の契約(`crates/blitz_editor_web_core/src/自動保存のファイルdef.rs` の `拡張子`)と同じ拡張子である。
+/// 自動保存のファイルの拡張子(点を除く)。Web の契約(`crates/blitz_editor_core/src/自動保存のファイルdef.rs` の `拡張子`)と同じ拡張子である。
 const 自動保存の拡張子の語: &str = "blitzautosave";
 /// 足す登場人物の名前。戻した編集ファイルの中身にこの名前があることを確かめる。
 const 足す登場人物の名前: &str = "ミナ";

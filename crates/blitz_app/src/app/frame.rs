@@ -29,7 +29,8 @@ use super::描画機会の続きdef::描画機会の続き;
 use blitz_world_execution::ホストが使う名前::刻み結果;
 
 pub(super) use 描画の工程が借りるアプリのフィールドdef::描画の工程が借りるアプリのフィールド;
-pub(super) use 描画入力::{描画の計測つまみ, 描画入力の出どころ};
+pub(crate) use 描画入力::描画の計測つまみ;
+pub(super) use 描画入力::描画入力の出どころ;
 
 impl アプリ {
     /// RedrawRequestedのたびに1フレーム分の描画を実行する。

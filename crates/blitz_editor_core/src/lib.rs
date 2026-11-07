@@ -5,11 +5,13 @@
 //! コマンド・確かめた適用・取り消しの材料・変更の範囲の型を自分で決める。取り消しは、コマンドが適用のときに返した取り消しの材料で戻し、
 //! やり直しは同じコマンドを確かめてから適用し直す(2026-10-05 オーナー裁定)。
 //!
-//! 使い方: 開いている編集ファイルを入れる入れ物(ネイティブのファイルの開閉と、Web の道具の開いている編集ファイルの集まり)が `開いている編集ファイルの識別子の発行元` を1つずつ持ち、道具のコアのファイルを `開いている編集ファイル::新しいファイルを開く` か `開いている編集ファイル::try_保存先から開く` で
+//! 使い方: 開いている編集ファイルを入れる入れ物(ネイティブのファイルの開閉と、文書の置き場)が `開いている編集ファイルの識別子の発行元` を1つずつ持ち、道具のコアのファイルを `開いている編集ファイル::新しいファイルを開く` か `開いている編集ファイル::try_保存先から開く` で
 //! その発行元を渡して開き、`try_applyコマンド`・`取り消す`・`やり直す`・`try_保存する` を呼ぶ。開いている編集ファイルは開くたびに新しい識別子を持つ。
 //! 適用・取り消し・やり直しは、道具の語彙の変更の範囲を返す。画面はその範囲だけを描き直す。適用・取り消し・やり直しが内容を変えるたびに、開いている編集ファイルは `編集ファイルの版` を1つ進める。
 //!
-//! 注意: このクレートは ash・blitz_render・egui・egui-winit・winit・sengen_egui に、推移的にも依存しない。
+//! 種類の違う文書(物語編集・仕様編集・タイムラインなど)は、`文書の置き場` が型を消して1つに持つ。道具のコアは自分の編集ファイルの型へ `文書の種類` を実装して登録簿へ登録し、閉じるときの問い・保存・取り消し・自動保存は `型を消した文書` の同じ経路を通る(参照: `_doc/設計/演出のタイムラインの実装の設計.md`「判断8」)。
+//!
+//! 注意: このクレートは ash・blitz_render・egui・egui-winit・winit・sengen_egui に、推移的にも依存しない。serde も持たない。
 //! 直接の依存の向きは `xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」。
 
@@ -32,6 +34,12 @@ mod ファイルと操作の履歴def;
 mod ファイルの拡張子def;
 #[path = "ファイル置き場def.rs"]
 mod ファイル置き場def;
+#[path = "プロジェクト置き場def.rs"]
+mod プロジェクト置き場def;
+#[path = "プロジェクト置き場の書き換えerrordef.rs"]
+mod プロジェクト置き場の書き換えerrordef;
+#[path = "使用中のプロジェクト置き場def.rs"]
+mod 使用中のプロジェクト置き場def;
 #[path = "保存した時点def.rs"]
 mod 保存した時点def;
 #[path = "保存できるファイルdef.rs"]
@@ -42,6 +50,10 @@ mod 保存の内容def;
 mod 保存先def;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
+#[path = "保存先にあるファイルの扱いdef.rs"]
+mod 保存先にあるファイルの扱いdef;
+#[path = "保存先の検索結果def.rs"]
+mod 保存先の検索結果def;
 #[path = "入出力の向きdef.rs"]
 mod 入出力の向きdef;
 #[path = "再生中の世界の見せ方def.rs"]
@@ -56,6 +68,12 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
+#[path = "型を消した文書def.rs"]
+mod 型を消した文書def;
+#[path = "型を消した文書の種類def.rs"]
+mod 型を消した文書の種類def;
+#[path = "実体の表記def.rs"]
+mod 実体の表記def;
 #[path = "履歴の上限の件数def.rs"]
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
@@ -68,8 +86,26 @@ mod 履歴の項目def;
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]
 mod 指摘の内容def;
+#[path = "操作の名前def.rs"]
+mod 操作の名前def;
 #[path = "操作の履歴def.rs"]
 mod 操作の履歴def;
+#[path = "文書の保存先の変換errordef.rs"]
+mod 文書の保存先の変換errordef;
+#[path = "文書の名前を付けて保存errordef.rs"]
+mod 文書の名前を付けて保存errordef;
+#[path = "文書の種類def.rs"]
+mod 文書の種類def;
+#[path = "文書の種類の名前def.rs"]
+mod 文書の種類の名前def;
+#[path = "文書の種類の登録簿def.rs"]
+mod 文書の種類の登録簿def;
+#[path = "文書の置き場def.rs"]
+mod 文書の置き場def;
+#[path = "文書の追加errordef.rs"]
+mod 文書の追加errordef;
+#[path = "文書を開く係def.rs"]
+mod 文書を開く係def;
 #[path = "是正方法def.rs"]
 mod 是正方法def;
 #[path = "検査した件数def.rs"]
@@ -94,16 +130,50 @@ mod 欄の番号def;
 mod 欄の見出しdef;
 #[path = "欄の選択肢def.rs"]
 mod 欄の選択肢def;
+#[path = "確かめた新しい保存先def.rs"]
+mod 確かめた新しい保存先def;
+#[path = "種類の拡張子とプロジェクト置き場def.rs"]
+mod 種類の拡張子とプロジェクト置き場def;
+#[path = "種類の登録簿とプロジェクト置き場def.rs"]
+mod 種類の登録簿とプロジェクト置き場def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
 #[path = "編集ファイルの版def.rs"]
 mod 編集ファイルの版def;
+#[path = "置き場からの相対パスdef.rs"]
+mod 置き場からの相対パスdef;
+#[path = "置き場の下の保存先def.rs"]
+mod 置き場の下の保存先def;
+#[path = "置き場の受け付けdef.rs"]
+mod 置き場の受け付けdef;
+#[path = "置き場の実体def.rs"]
+mod 置き場の実体def;
+#[path = "自動保存のファイルdef.rs"]
+mod 自動保存のファイルdef;
+#[path = "自動保存のファイルと失敗の通知状態def.rs"]
+mod 自動保存のファイルと失敗の通知状態def;
+#[path = "自動保存の使い方def.rs"]
+mod 自動保存の使い方def;
+#[path = "自動保存の候補def.rs"]
+mod 自動保存の候補def;
+#[path = "自動保存の候補listdef.rs"]
+mod 自動保存の候補listdef;
+#[path = "自動保存の失敗def.rs"]
+mod 自動保存の失敗def;
+#[path = "自動保存の失敗の通知状態def.rs"]
+mod 自動保存の失敗の通知状態def;
+#[path = "自動保存の復旧def.rs"]
+mod 自動保存の復旧def;
 #[path = "適用したコマンドの列def.rs"]
 mod 適用したコマンドの列def;
 #[path = "適用した結果def.rs"]
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
+#[path = "開いている文書def.rs"]
+mod 開いている文書def;
+#[path = "開いている文書の集まりdef.rs"]
+mod 開いている文書の集まりdef;
 #[path = "開いている編集ファイルdef.rs"]
 mod 開いている編集ファイルdef;
 #[path = "開いている編集ファイルの識別子def.rs"]
@@ -116,10 +186,13 @@ mod 開けない理由def;
 pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターの利用者ごとの設定のパスの宣言::{エディターの利用者ごとの設定のパス, エディターの設定のディレクトリのパス};
 pub use ファイルの拡張子def::ファイルの拡張子;
+pub use プロジェクト置き場def::{プロジェクト置き場, 置き場からの相対パスの変換Error};
+pub use プロジェクト置き場の書き換えerrordef::プロジェクト置き場の書き換えError;
 pub use 保存した時点def::保存した時点;
 pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
 pub use 保存先def::{保存先, 保存先の入出力Error};
+pub use 保存先の検索結果def::保存先の検索結果;
 pub use 入出力の向きdef::入出力の向き;
 pub use 再生中の世界の見せ方def::再生中の世界の見せ方;
 pub use 再生中の世界への書き込みdef::再生中の世界への書き込み;
@@ -127,11 +200,20 @@ pub use 再生中の欄の名前def::再生中の欄の名前;
 pub use 再生中の欄の識別子def::再生中の欄の識別子;
 pub use 再生中の物def::再生中の物;
 pub use 再生中の物の名前def::再生中の物の名前;
+pub use 型を消した文書def::型を消した文書;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の通し番号def::履歴の通し番号;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
+pub use 操作の名前def::操作の名前;
+pub use 文書の保存先の変換errordef::文書の保存先の変換Error;
+pub use 文書の名前を付けて保存errordef::文書の名前を付けて保存Error;
+pub use 文書の種類def::文書の種類;
+pub use 文書の種類の名前def::文書の種類の名前;
+pub use 文書の種類の登録簿def::{文書の種類の登録Error, 文書の種類の登録簿, 文書の種類の登録簿のビルダー};
+pub use 文書の置き場def::文書の置き場;
+pub use 文書の追加errordef::文書の追加Error;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
@@ -144,10 +226,20 @@ pub use 欄の書き換えの可否def::欄の書き換えの可否;
 pub use 欄の番号def::欄の番号;
 pub use 欄の見出しdef::欄の見出し;
 pub use 欄の選択肢def::欄の選択肢;
+pub use 確かめた新しい保存先def::確かめた新しい保存先;
+pub use 種類の拡張子とプロジェクト置き場def::種類の拡張子とプロジェクト置き場;
+pub use 種類の登録簿とプロジェクト置き場def::種類の登録簿とプロジェクト置き場;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの版def::編集ファイルの版;
+pub use 置き場からの相対パスdef::{置き場からの相対パス, 置き場からの相対パスの生成Error};
+pub use 置き場の下の保存先def::置き場の下の保存先;
+pub use 自動保存の使い方def::自動保存の使い方;
+pub use 自動保存の候補listdef::自動保存の候補List;
+pub use 自動保存の失敗def::自動保存の失敗;
+pub use 自動保存の復旧def::自動保存の復旧;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
+pub use 開いている文書の集まりdef::開いている文書の集まり;
 pub use 開いている編集ファイルdef::開いている編集ファイル;
 pub use 開いている編集ファイルの識別子def::開いている編集ファイルの識別子;
 pub use 開いている編集ファイルの識別子の発行元def::開いている編集ファイルの識別子の発行元;

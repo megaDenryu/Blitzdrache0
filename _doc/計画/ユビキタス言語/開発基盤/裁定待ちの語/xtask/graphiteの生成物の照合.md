@@ -7,7 +7,7 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
 |---|---|---|---|---|
-| Graphiteの生成物の照合 | 開発基盤 | Graphiteの生成物の照合とは、Graphiteに依存するパッケージごとに `cargo graphite generate --check` を走らせ、生成物の本文が宣言から生成し直した結果と一致することを確かめる、`cargo xtask graphite-check` の工程のことである。検証の標準列の規約検査の次の段である | `xtask/src/graphiteの生成物の照合.rs`(定義)・`xtask/src/verify/sequence.rs` | 登録を待つ「Graphiteの生成物」を検討した。生成物は照合される対象であり、照合する工程の名前が別に要った |
+| Graphiteの生成物の照合 | 開発基盤 | Graphiteの生成物の照合とは、Graphiteに依存するパッケージごとに `cargo graphite generate --check` を走らせ、生成物の本文が宣言から生成し直した結果と一致することを確かめる、`cargo xtask graphite-check` の工程のことである。コード健康診断の標準列の規約検査の次の段である | `xtask/src/graphiteの生成物の照合.rs`(定義)・`xtask/src/verify/sequence.rs` | 登録を待つ「Graphiteの生成物」を検討した。生成物は照合される対象であり、照合する工程の名前が別に要った |
 
 ## 出典の節: 作業G1の検収の指摘の是正で付けた語(2026-09-26。Issue #187 の作業G1)
 

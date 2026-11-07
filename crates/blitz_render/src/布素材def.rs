@@ -40,7 +40,9 @@ mod 長さと添字の確認;
 
 pub use coloring::{布の彩色の区間, 布の彩色の色数上限};
 pub use constants::{布の自己衝突, 布定数};
-pub use error::布素材の生成Error;
+pub use error::{
+    布の彩色の確認Error, 布の曲げ拘束の確認Error, 布の目標の更新対応の確認Error, 布の目標拘束の確認Error, 布の距離拘束の確認Error, 布の長さと添字の確認Error, 布素材の生成Error
+};
 pub use readback::布の読み戻し;
 pub use スキン頂点添字def::スキン頂点添字;
 pub use 布の刻み幅def::布の刻み幅;

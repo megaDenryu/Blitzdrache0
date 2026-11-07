@@ -16,7 +16,7 @@ use std::process::ExitCode;
 
 use crate::editor::プロジェクトルートdef::プロジェクトルート;
 use crate::editor::建物外形カタログ;
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use crate::アセットのコンパイル;
 use crate::アセット生成器::世界名;
 use crate::リポジトリのパス::リポジトリのルート;
@@ -25,7 +25,7 @@ use crate::リポジトリのパス::リポジトリのルート;
 const 焼きまでで止める選択肢: &str = "--bake-only";
 
 pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
-    match try_焼いて開く(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
+    match try_焼いて開く(&コード健康診断の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(コード) => コード,
         Err(誤り) => {
             eprintln!("[xtask] {誤り}");
@@ -34,7 +34,7 @@ pub fn 建物1棟を焼いて起動する(引数一覧: &[String]) -> ExitCode {
     }
 }
 
-fn try_焼いて開く(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<ExitCode, String> {
+fn try_焼いて開く(出力ルート: &コード健康診断の出力ルート, 引数一覧: &[String]) -> Result<ExitCode, String> {
     let 建物定義の識別子 = try_建物定義の識別子を引数から取り出す(引数一覧)?;
     let リポジトリルート = リポジトリのルート();
     let プロジェクトルート = プロジェクトルート::try_引数から解く(引数一覧, &リポジトリルート).map_err(|原因| 原因.to_string())?;

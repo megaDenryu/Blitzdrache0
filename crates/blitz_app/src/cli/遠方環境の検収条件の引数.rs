@@ -6,10 +6,10 @@
 use std::slice::Iter;
 
 use super::値の引数::try_次の値を読む;
-use super::起動引数の解析Error;
+use super::検収の指定の解析Error;
 use crate::reports::遠方環境の消費の照合::遠方環境の検収条件;
 
-pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<遠方環境の検収条件, 起動引数の解析Error> {
-    let 値 = try_次の値を読む(引数, "--indirect-probe", 起動引数の解析Error::遠方環境の検収条件不正)?;
-    遠方環境の検収条件::from語(値.as_str()).ok_or_else(|| 起動引数の解析Error::遠方環境の検収条件不正(format!("diffuse・specular-level・specular-faceのどれでもない: {値}")))
+pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<遠方環境の検収条件, 検収の指定の解析Error> {
+    let 値 = try_次の値を読む(引数, "--indirect-probe", 検収の指定の解析Error::遠方環境の検収条件不正)?;
+    遠方環境の検収条件::from語(値.as_str()).ok_or_else(|| 検収の指定の解析Error::遠方環境の検収条件不正(format!("diffuse・specular-level・specular-faceのどれでもない: {値}")))
 }

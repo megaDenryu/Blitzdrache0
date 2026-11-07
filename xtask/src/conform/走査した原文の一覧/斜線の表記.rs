@@ -9,18 +9,18 @@ use std::path::{Component, Path};
 pub struct 斜線で揃えたパス(String);
 
 impl 斜線で揃えたパス {
-    pub fn new(パス: &Path) -> Self {
-        let mut 部品一覧: Vec<String> = Vec::new();
+    pub fn fromパス(パス: &Path) -> Self {
+        let mut 部品list: Vec<String> = Vec::new();
         for 部品 in パス.components() {
             match 部品 {
                 Component::CurDir => {}
                 Component::ParentDir => {
-                    部品一覧.pop();
+                    部品list.pop();
                 }
-                _ => 部品一覧.push(部品.as_os_str().to_string_lossy().replace('\\', "/")),
+                _ => 部品list.push(部品.as_os_str().to_string_lossy().replace('\\', "/")),
             }
         }
-        Self(部品一覧.join("/"))
+        Self(部品list.join("/"))
     }
 }
 

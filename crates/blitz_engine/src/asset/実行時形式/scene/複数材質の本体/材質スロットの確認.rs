@@ -3,11 +3,12 @@
 //! LOD段ごとにプリミティブ数が違ってもよいが、参照するスロットは原型のスロット集合の内側でなければならない。
 //! 参照: `_doc/設計/マルチマテリアルと材質境界.md`「入力契約と実行時形式(scene v4)」
 
-use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
+use super::super::super::材質割当の確認Error;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::描画形状def::描画形状;
 use crate::asset::材質集合def::材質集合;
 
-pub(super) fn check形状が参照する材質スロット(形状: &描画形状, 材質集合: &材質集合) -> Result<(), アセットの実行時形式の読み書きError> {
+pub(super) fn check形状が参照する材質スロット(形状: &描画形状, 材質集合: &材質集合) -> Result<(), シーン内容の読み書きError> {
     for メッシュ in 形状.全メッシュ() {
         for プリミティブ in &メッシュ.プリミティブ列 {
             if 材質集合.材質を参照する(プリミティブ.材質スロット).is_none() {

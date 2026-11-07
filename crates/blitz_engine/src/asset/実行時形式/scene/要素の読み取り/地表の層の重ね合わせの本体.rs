@@ -4,14 +4,15 @@
 //! 重みテクスチャの有無の判別値が「無し」だった場合を型付きの失敗にするのは、重みの無い地表の層の重ね合わせが
 //! 描けないためである。無しを既定の重みへ黙って落とすと、塗り分けが消えた絵の理由が読み取れなくなる。
 
-use super::super::super::{アセットの実行時形式の読み書きError, 材質割当の確認Error};
+use super::super::super::材質割当の確認Error;
 use super::super::bytes::読取位置;
 use super::texture::テクスチャを読む工程;
 use super::材質の要素::try_係数を読む;
 use crate::asset::マテリアルデータdef::地表の層の重ね合わせデータ;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::地表層テクスチャ集::地表層の数;
 
-pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<地表の層の重ね合わせデータ, アセットの実行時形式の読み書きError> {
+pub(super) fn try_読む(入力: &mut 読取位置<'_>, テクスチャを読む: テクスチャを読む工程) -> Result<地表の層の重ね合わせデータ, シーン内容の読み書きError> {
     let Some(重みテクスチャ) = テクスチャを読む(入力)? else {
         return Err(材質割当の確認Error::地表の層の重ね合わせに重みテクスチャが無い.into());
     };

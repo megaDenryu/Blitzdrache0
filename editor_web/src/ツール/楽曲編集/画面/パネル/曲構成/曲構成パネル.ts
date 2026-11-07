@@ -11,7 +11,7 @@ export interface I曲構成パネル配線 {
 }
 
 // 楽曲の曲構成(節ごとのパターンと繰り返し回数)の詳細と、曲全体の長さの概要を編集・表示するパネル。
-// 追加・削除・並べ替えはエディタ領域のタイムラインが受け持つ(設計正本の判断15)。
+// 追加・削除・並べ替えはエディタ領域のアレンジトラックが受け持つ(設計正本の判断15)。
 export class 曲構成パネル extends LV2HtmlComponentBase implements I配線可能<I曲構成パネル配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<I曲構成パネル配線> = new 配線ポート<I曲構成パネル配線>('曲構成パネル')

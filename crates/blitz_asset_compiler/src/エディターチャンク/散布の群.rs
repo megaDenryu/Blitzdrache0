@@ -12,7 +12,7 @@ mod archetype_choice;
 
 use std::path::PathBuf;
 
-use blitz_engine::{チャンク座標, 個体配置, 描画対象データ};
+use blitz_engine::{個体配置, 描画対象データ};
 
 use self::archetype_choice::try_植生定義の識別子から焼く原型を引く;
 use super::source::散布の群ソース;
@@ -20,8 +20,8 @@ use super::配置識別子の混合の種::calc配置識別子の混合の種;
 use crate::error::アセットのコンパイルError;
 use crate::placement::決定的な値::{用途, 零以上一未満};
 use crate::placement::{calc天頂まわりの回転, 大きさの範囲};
-use crate::vegetation::群の描画対象;
-use crate::ソースアセットのコンパイル係def::ソースアセットのコンパイル係;
+use crate::vegetation::群の描画対象::原型1つ分の群;
+use crate::地面へ置く係def::地面へ置く係;
 use crate::置いた個体の数def::置いた個体の数;
 use blitz_terrain_bake::高さ格子;
 
@@ -32,14 +32,9 @@ pub(super) struct 散布の群を焼いた結果 {
     pub(super) 参照ファイル一覧: Vec<PathBuf>,
 }
 
-impl ソースアセットのコンパイル係<'_> {
-    pub(super) fn try_エディターチャンクの散布の群を作る(
-        &self,
-        散布の群一覧: &[散布の群ソース],
-        格子: &高さ格子,
-        所有チャンク: チャンク座標,
-        先頭の描画対象番号: u64,
-    ) -> Result<散布の群を焼いた結果, アセットのコンパイルError> {
+impl 地面へ置く係<'_> {
+    pub(super) fn try_エディターチャンクの散布の群を作る(&self, 散布の群一覧: &[散布の群ソース], 先頭の描画対象番号: u64) -> Result<散布の群を焼いた結果, アセットのコンパイルError> {
+        let 格子 = self.格子();
         let mut 焼き上がり = 散布の群を焼いた結果 {
             描画対象一覧: Vec::with_capacity(散布の群一覧.len()),
             置いた個体の数: 置いた個体の数::default(),
@@ -52,11 +47,11 @@ impl ソースアセットのコンパイル係<'_> {
             if 配置一覧.is_empty() {
                 continue;
             }
-            let 原型ソース = self.try_原型ソースを読み込む(&原型.原型の安定識別子)?;
-            let 群 = 群の描画対象::try_calc群の描画対象(描画対象番号, 所有チャンク, 原型ソース.段一覧, 原型ソース.材質集合, 配置一覧)?;
+            let 原型ソース = self.読み込み係().try_原型ソースを読み込む(&原型.原型の安定識別子)?;
+            let 群 = 原型1つ分の群::try_from原型ソース(原型ソース, 描画対象番号, self.所有チャンク(), 配置一覧)?;
             描画対象番号 += 1;
             焼き上がり.置いた個体の数 = 焼き上がり.置いた個体の数.try_足す(群.置いた個体の数)?;
-            焼き上がり.参照ファイル一覧.extend(原型ソース.参照ファイル一覧);
+            焼き上がり.参照ファイル一覧.extend(群.参照ファイル一覧);
             焼き上がり.描画対象一覧.push(群.描画対象);
         }
         Ok(焼き上がり)

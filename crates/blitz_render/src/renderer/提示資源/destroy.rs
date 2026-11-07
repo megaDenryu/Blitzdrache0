@@ -4,7 +4,7 @@
 //! すなわち片方だけが残った組を作れないことである。
 //!
 //! 前提: GPU上の全作業の完了待ちは呼び出し元が済ませる。
-//! 参照: crates/blitz_render/src/renderer/destroy.rs がレンダラー全体の破棄順を持つ。
+//! 参照: crates/blitz_render/src/renderer/レンダラーdef.rs がレンダラー全体の破棄順を持つ。
 
 use super::提示資源;
 

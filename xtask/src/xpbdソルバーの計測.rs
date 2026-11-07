@@ -41,10 +41,10 @@ use std::process::ExitCode;
 
 use error::XPBDの並列方式の計測Error;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCode {
-    match try_計測する(&検証の出力ルート::fromリポジトリのルート(), 引数一覧) {
+    match try_計測する(&コード健康診断の出力ルート::fromリポジトリのルート(), 引数一覧) {
         Ok(要約) => {
             println!("[xtask] xpbd-solver-bench成功: {要約}");
             ExitCode::SUCCESS
@@ -56,7 +56,7 @@ pub(crate) fn xpbd並列方式を計測する(引数一覧: &[String]) -> ExitCo
     }
 }
 
-fn try_計測する(出力ルート: &検証の出力ルート, 引数一覧: &[String]) -> Result<String, XPBDの並列方式の計測Error> {
+fn try_計測する(出力ルート: &コード健康診断の出力ルート, 引数一覧: &[String]) -> Result<String, XPBDの並列方式の計測Error> {
     let 指定 = plan::try_引数を読む(引数一覧)?;
     let 由来 = crate::リリースビルド::try_計測用に構築する("xpbd-solver-bench").map_err(XPBDの並列方式の計測Error::計測用の構築が失敗した)?;
     let 出力先 = 出力ルート.置き場().拘束の解き方の計測();

@@ -29,8 +29,8 @@ impl 生成物を持つパッケージList {
 
     /// 生成物を持つのに照合の対象の一覧に無いパッケージ。空なら、生成物を持つパッケージは全部照合される。
     pub(crate) fn 照合の対象に無いパッケージ一覧(&self, 対象一覧: &[PathBuf]) -> Vec<PathBuf> {
-        let 対象の表記一覧: Vec<斜線で揃えたパス> = 対象一覧.iter().map(|対象| 斜線で揃えたパス::new(対象)).collect();
-        self.パッケージ一覧.iter().filter(|パッケージ| !対象の表記一覧.contains(&斜線で揃えたパス::new(パッケージ))).cloned().collect()
+        let 対象の表記一覧: Vec<斜線で揃えたパス> = 対象一覧.iter().map(|対象| 斜線で揃えたパス::fromパス(対象)).collect();
+        self.パッケージ一覧.iter().filter(|パッケージ| !対象の表記一覧.contains(&斜線で揃えたパス::fromパス(パッケージ))).cloned().collect()
     }
 
     pub(crate) fn 件数(&self) -> usize {

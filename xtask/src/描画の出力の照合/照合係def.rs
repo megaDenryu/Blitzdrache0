@@ -23,7 +23,7 @@ pub(super) struct 描画の出力の照合係 {
 }
 
 impl 描画の出力の照合係 {
-    pub(super) fn try_new(出力ルート: &crate::verify::検証の出力ルート) -> Result<Self, 描画の出力の照合Error> {
+    pub(super) fn try_new(出力ルート: &crate::verify::コード健康診断の出力ルート) -> Result<Self, 描画の出力の照合Error> {
         Ok(Self {
             実行係: 入口の実行係::try_new(出力ルート)?
         })

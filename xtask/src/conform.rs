@@ -27,6 +27,8 @@ pub(crate) mod エディターがリポジトリを読まないことの検査;
 pub(crate) mod エディターのコアの描画依存の検査;
 #[path = "conform/クレート依存の一覧def.rs"]
 pub(crate) mod クレート依存の一覧def;
+#[path = "conform/コード健康診断の出力置き場.rs"]
+mod コード健康診断の出力置き場;
 #[path = "conform/シェーダーの定数.rs"]
 mod シェーダーの定数;
 #[path = "conform/シェーダーの形.rs"]
@@ -55,20 +57,28 @@ pub(crate) mod モジュールの取り込みの境界;
 pub(crate) mod リポジトリの中のソースの読み手def;
 #[path = "conform/ワークスペースの依存の機能.rs"]
 pub(crate) mod ワークスペースの依存の機能;
+#[path = "conform/一ファイルの検査結果def.rs"]
+mod 一ファイルの検査結果def;
 #[path = "conform/不正なallow.rs"]
 pub(crate) mod 不正なallow;
 #[path = "conform/依存の白リスト.rs"]
 pub(crate) mod 依存の白リスト;
+#[path = "conform/健康診断の判定def.rs"]
+pub(crate) mod 健康診断の判定def;
 #[path = "conform/共有dllの依存の包含の検査.rs"]
 mod 共有dllの依存の包含の検査;
+#[path = "conform/判定の閾値def.rs"]
+pub(crate) mod 判定の閾値def;
+#[path = "conform/判定付きの数def.rs"]
+pub(crate) mod 判定付きの数def;
 #[path = "conform/剛体の生の3つ組.rs"]
 pub(crate) mod 剛体の生の3つ組;
 #[path = "conform/助詞形の参照.rs"]
 mod 助詞形の参照;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
-#[path = "conform/型の分量の台帳.rs"]
-pub(crate) mod 型の分量の台帳;
+#[path = "conform/型の分量の経過観察.rs"]
+pub(crate) mod 型の分量の経過観察;
 #[path = "conform/宣言の間のコメント行.rs"]
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
@@ -85,10 +95,10 @@ mod 文書の規約の検査の入口;
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
-#[path = "conform/検証の出力置き場.rs"]
-mod 検証の出力置き場;
 #[path = "conform/標準ライブラリを動的に取り込む指定の検査.rs"]
 mod 標準ライブラリを動的に取り込む指定の検査;
+#[path = "conform/注意して見るもの.rs"]
+pub(crate) mod 注意して見るもの;
 #[path = "conform/深度の契約.rs"]
 mod 深度の契約;
 #[path = "conform/照明問い合わせの宣言.rs"]
@@ -97,10 +107,14 @@ pub(crate) mod 照明問い合わせの宣言;
 pub(crate) mod 禁止文字列;
 #[path = "conform/節の参照.rs"]
 mod 節の参照;
+#[path = "conform/経過観察の記録.rs"]
+pub(crate) mod 経過観察の記録;
 #[path = "conform/行数.rs"]
 pub(crate) mod 行数;
-#[path = "conform/行数の超過を許す台帳.rs"]
-pub(crate) mod 行数の超過を許す台帳;
+#[path = "conform/行数の経過観察.rs"]
+pub(crate) mod 行数の経過観察;
+#[path = "conform/行数の記録の区分def.rs"]
+pub(crate) mod 行数の記録の区分def;
 #[path = "conform/複数のファイルを横断する検査.rs"]
 mod 複数のファイルを横断する検査;
 #[path = "conform/見本の立体の整合.rs"]
@@ -109,6 +123,8 @@ mod 見本の立体の整合;
 mod 規約の検査の入口;
 #[path = "conform/親の型を丸ごと受け取る自由関数.rs"]
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
+#[path = "conform/記録の状態def.rs"]
+pub(crate) mod 記録の状態def;
 #[path = "conform/設計オントロジーの規約検査.rs"]
 pub(crate) mod 設計オントロジーの規約検査;
 #[path = "conform/走査した原文の一覧.rs"]

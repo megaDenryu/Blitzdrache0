@@ -9,7 +9,6 @@
 //! 答えを組む側が触れた特徴の外向きの向きを代わりに使う。
 
 use crate::shape::{形の局所座標の位置, 形の局所座標の変位};
-use crate::solver::掃引で動けた割合;
 
 use super::feature::直方体で当たった特徴;
 
@@ -40,45 +39,5 @@ impl 直方体で触れた場所 {
     }
 }
 
-// ある時刻での、カプセルの軸と直方体の1つの特徴の最近接。隔たりを二乗のまま持つのは、半径との比較を
-// 平方根を通さずに行えるためである。
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(super) struct 軸と特徴の最近接 {
-    隔たりの二乗: f64,
-    場所: 直方体で触れた場所,
-}
-
-impl 軸と特徴の最近接 {
-    pub(super) fn new(隔たりの二乗: f64, 場所: 直方体で触れた場所) -> Self {
-        Self { 隔たりの二乗, 場所 }
-    }
-
-    pub(super) fn 隔たりの二乗(&self) -> f64 {
-        self.隔たりの二乗
-    }
-
-    pub(super) fn 場所(&self) -> 直方体で触れた場所 {
-        self.場所
-    }
-}
-
-// 掃引の途中で初めて特徴に触れる候補。触れる時刻は掃引で動けた割合そのものであるから、その型で持つ。
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(super) struct 触れ始める候補 {
-    動けた割合: 掃引で動けた割合,
-    場所: 直方体で触れた場所,
-}
-
-impl 触れ始める候補 {
-    pub(super) fn new(動けた割合: 掃引で動けた割合, 場所: 直方体で触れた場所) -> Self {
-        Self { 動けた割合, 場所 }
-    }
-
-    pub(super) fn 動けた割合(&self) -> 掃引で動けた割合 {
-        self.動けた割合
-    }
-
-    pub(super) fn 場所(&self) -> 直方体で触れた場所 {
-        self.場所
-    }
-}
+// 時刻か隔たりを添えた2つの値の型は、形の種類に依らない部品(`crate::solver`)が持つ。この形の触れた場所で呼ぶ名前を置く。
+pub(super) type 軸と特徴の最近接 = crate::solver::軸と特徴の最近接<直方体で触れた場所>;

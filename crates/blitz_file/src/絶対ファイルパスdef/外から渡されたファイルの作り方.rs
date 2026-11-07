@@ -6,6 +6,7 @@
 use std::path::PathBuf;
 
 use super::super::ルートを作れない理由def::ルートの生成Error;
+use super::super::絶対パスへ直す::try_絶対パスへ直す;
 use super::絶対ファイルパス;
 
 impl 絶対ファイルパス {
@@ -26,13 +27,7 @@ impl 絶対ファイルパス {
     }
 
     fn try_fromファイルのパス(パス: PathBuf) -> Result<Self, ルートの生成Error> {
-        if パス.as_os_str().is_empty() {
-            return Err(ルートの生成Error::空である);
-        }
-        let 絶対パス = std::path::absolute(&パス).map_err(|エラー| ルートの生成Error::絶対パスにできない {
-            元のパス: パス.display().to_string(),
-            事由: エラー.to_string(),
-        })?;
+        let 絶対パス = try_絶対パスへ直す(パス.clone())?;
         if 絶対パス.file_name().is_none() || 絶対パス.parent().is_none() {
             return Err(ルートの生成Error::ファイルを指さない { 元のパス: パス.display().to_string() });
         }

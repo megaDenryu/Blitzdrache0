@@ -1,4 +1,4 @@
-//! `クレート構文検査` の説明関数のうち、分類の排他と網羅を検査するもの。排他の分類(同じ軸の組と、軸をまたぐ1つの組)を同じ型が同時に名乗っていないことと、
+//! 走査したソース群の中の、分類の排他と網羅を検査する関数。排他の分類(同じ軸の組と、軸をまたぐ1つの組)を同じ型が同時に名乗っていないことと、
 //! 下位の分類で分ける上位の分類を名乗る型が下位の分類のどれかを名乗っていることの2つであり、2つが揃って「下位の分類のちょうど1つを名乗る」を言う。
 //! 排他の組は `排他の分類の組一覧` が持つ(2つの基底の契約の `M不変Data` と `M共有される不変Data`、`M不変Entity` と `M可変Entity`、`MParameter` と `MOptions`、`MRawInput` と `MNormalizedInput`、`MCommand` と `MCommandTuple`、軸をまたぐ `MCommandTuple` と `MParameter`)。
 //! 上位と下位の組は `上位の分類と下位の分類の組一覧` が持つ(`MUninterpretedInput` を `MRawInput` と `MNormalizedInput` で、`MStateMachineCommandInput` を `MCommand` と `MCommandTuple` で分ける)。
@@ -6,10 +6,11 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::クレート構文検査def::クレート構文検査;
-use super::モジュールパスdef::モジュールパス;
+use super::super::violation::違反;
+use super::型の同一性def::型の同一性;
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 use super::設計解釈マーカーの実装def::設計解釈マーカーの実装;
+use super::走査したソース群def::走査したソース群;
 
 /// 排他の分類の組。同じ型が組の両方を名乗ることは意味として同時に成り立たない。最初の組は2つの基底の契約であり(値を複製して渡すか、1つの実体を共有して読むか)、
 /// 最後の組だけは軸をまたぐ(`MCommand` だけを並べた構造体は `MParameter` でなく `MCommandTuple` を名乗る)。
@@ -29,34 +30,34 @@ const 上位の分類と下位の分類の組一覧: [(設計解釈マーカー,
     (設計解釈マーカー::MStateMachineCommandInput, [設計解釈マーカー::MCommand, 設計解釈マーカー::MCommandTuple]),
 ];
 
-impl クレート構文検査 {
-    /// 同じ型が排他の分類の組の両方を名乗っていないこと。不変と可変は意味として同時に成り立たず、必須の束と任意の束は引数オブジェクトの軸の排他の分類である。
-    /// `MCommand` だけを並べた構造体は、関数へ渡す必須入力の束(`MParameter`)でなく命令の組(`MCommandTuple`)を名乗る。
-    pub fn 排他の分類を同時に名乗っていないこと(mut self) -> Self {
-        for (甲, 乙) in 排他の分類の組一覧 {
-            let 甲の一覧: HashMap<(モジュールパス, String), 設計解釈マーカーの実装> = self.設計解釈マーカーの実装一覧(甲).into_iter().map(|型| (self.型の同一性(&型), 型)).collect();
-            for 乙の型 in self.設計解釈マーカーの実装一覧(乙) {
-                if 甲の一覧.contains_key(&self.型の同一性(&乙の型)) {
-                    self.違反にする(&乙の型, 排他の違反の説明(甲));
-                }
+/// 同じ型が排他の分類の組の両方を名乗っていないこと。不変と可変は意味として同時に成り立たず、必須の束と任意の束は引数オブジェクトの軸の排他の分類である。
+/// `MCommand` だけを並べた構造体は、関数へ渡す必須入力の束(`MParameter`)でなく命令の組(`MCommandTuple`)を名乗る。
+pub(super) fn find同時に名乗られた排他の分類の違反(ソース群: &走査したソース群) -> Vec<違反> {
+    let mut 違反list = Vec::new();
+    for (甲, 乙) in 排他の分類の組一覧 {
+        let 甲のmap: HashMap<型の同一性, 設計解釈マーカーの実装> = ソース群.設計解釈マーカーの実装一覧(甲).into_iter().map(|型| (ソース群.型の同一性(&型), 型)).collect();
+        for 乙の型 in ソース群.設計解釈マーカーの実装一覧(乙) {
+            if 甲のmap.contains_key(&ソース群.型の同一性(&乙の型)) {
+                違反list.push(乙の型.to違反(排他の違反の説明(甲)));
             }
         }
-        self
     }
+    違反list
+}
 
-    /// 下位の分類で分ける上位の分類を名乗る型が、下位の分類のどれかを名乗っていること。`MUninterpretedInput` は出どころに固有の形の値か、出どころに依らない形へ整えた値かのどちらかであり、どちらでもない解釈前の入力は無い。
-    /// `MStateMachineCommandInput` は1つの選択(`MCommand`)か、`MCommand` だけを名前付きのフィールドに並べた構造体(`MCommandTuple`)のどちらかであり、どちらでもない命令は無い。
-    pub fn 上位の分類を名乗る型が下位の分類のどれかを名乗っていること(mut self) -> Self {
-        for (上位, 下位一覧) in 上位の分類と下位の分類の組一覧 {
-            let 下位を名乗る型: HashSet<(モジュールパス, String)> = 下位一覧.into_iter().flat_map(|下位| self.設計解釈マーカーの実装一覧(下位)).map(|型| self.型の同一性(&型)).collect();
-            for 上位の型 in self.設計解釈マーカーの実装一覧(上位) {
-                if !下位を名乗る型.contains(&self.型の同一性(&上位の型)) {
-                    self.違反にする(&上位の型, 網羅の違反の説明(下位一覧));
-                }
+/// 下位の分類で分ける上位の分類を名乗る型が、下位の分類のどれかを名乗っていること。`MUninterpretedInput` は出どころに固有の形の値か、出どころに依らない形へ整えた値かのどちらかであり、どちらでもない解釈前の入力は無い。
+/// `MStateMachineCommandInput` は1つの選択(`MCommand`)か、`MCommand` だけを名前付きのフィールドに並べた構造体(`MCommandTuple`)のどちらかであり、どちらでもない命令は無い。
+pub(super) fn find下位の分類を名乗らない上位の分類の違反(ソース群: &走査したソース群) -> Vec<違反> {
+    let mut 違反list = Vec::new();
+    for (上位, 下位一覧) in 上位の分類と下位の分類の組一覧 {
+        let 下位を名乗る型set: HashSet<型の同一性> = 下位一覧.into_iter().flat_map(|下位| ソース群.設計解釈マーカーの実装一覧(下位)).map(|型| ソース群.型の同一性(&型)).collect();
+        for 上位の型 in ソース群.設計解釈マーカーの実装一覧(上位) {
+            if !下位を名乗る型set.contains(&ソース群.型の同一性(&上位の型)) {
+                違反list.push(上位の型.to違反(網羅の違反の説明(下位一覧)));
             }
         }
-        self
     }
+    違反list
 }
 
 fn 網羅の違反の説明(下位一覧: [設計解釈マーカー; 2]) -> String {

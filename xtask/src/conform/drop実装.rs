@@ -2,8 +2,8 @@
 //! `crates/blitz_render/src/renderer/レンダラーdef.rs`だけを例外にする。
 //! Vulkan資源の必要な破棄順序は資源の束をまたいで交錯する(提示資源の深度バッファが持つ専用メモリの解放は
 //! GPU環境のvkDestroyDeviceより前でなければならず、しかもその確認はレンダラー全体の破棄順を持つ
-//! renderer/destroy.rsの責任である)ため、破棄順を宣言順という見えない場所へ移すDropに任せると
-//! renderer/destroy.rsから順序の記述が消える。破棄順の誤りはvalidation layerが捕まえないため、
+//! renderer/レンダラーdef.rsのDropの本体の責任である)ため、破棄順を宣言順という見えない場所へ移すDropに任せると
+//! renderer/レンダラーdef.rsのDropの本体から順序の記述が消える。破棄順の誤りはvalidation layerが捕まえないため、
 //! この配置だけを機械検査で守る。
 //!
 //! 注意: ash::Entryを最後に落とすという不変条件はフィールド宣言順では保証されていない。実際の保証は、
@@ -43,7 +43,7 @@ pub fn drop実装の配置を検査する(パス: &Path, 内容: &str) -> Vec<�
             違反::行単位(
                 パス.to_path_buf(),
                 行番号 + 1,
-                "blitz_renderのDrop実装(破棄順が資源の束をまたいで交錯するため、順序の記述はrenderer/レンダラーdef.rsの単一オーナーとrenderer/destroy.rsだけに置く)".to_string(),
+                "blitz_renderのDrop実装(破棄順が資源の束をまたいで交錯するため、順序の記述はrenderer/レンダラーdef.rsの単一オーナーのDropの本体だけに置く)".to_string(),
             )
         })
         .collect()

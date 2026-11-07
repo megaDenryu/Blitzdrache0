@@ -545,6 +545,8 @@ dependencies = [
  "blitz_scene_conversion",
  "blitz_spec_editing_web",
  "blitz_story_editing_web",
+ "blitz_timeline_editing_core",
+ "blitz_timeline_editing_view",
  "blitz_world_execution",
  "log",
  "sengen_egui",
@@ -845,6 +847,38 @@ dependencies = [
  "blitz_engine",
  "blitz_math",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_timeline"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_timeline_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_timeline",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_timeline_editing_view"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_editor_view",
+ "blitz_timeline",
+ "blitz_timeline_editing_core",
+ "sengen_egui",
 ]
 
 [[package]]

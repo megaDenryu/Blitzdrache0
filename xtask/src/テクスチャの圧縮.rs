@@ -34,11 +34,11 @@ mod 焼き上げ済みのシーン;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use error::ブロック圧縮の検収Error;
 
 pub fn テクスチャ圧縮を確認する() -> ExitCode {
-    match try_ブロック圧縮の絵を撮って判定する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_ブロック圧縮の絵を撮って判定する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] texture-compression成功: {要約}");
             ExitCode::SUCCESS
@@ -50,7 +50,7 @@ pub fn テクスチャ圧縮を確認する() -> ExitCode {
     }
 }
 
-fn try_ブロック圧縮の絵を撮って判定する(出力ルート: &検証の出力ルート) -> Result<String, ブロック圧縮の検収Error> {
+fn try_ブロック圧縮の絵を撮って判定する(出力ルート: &コード健康診断の出力ルート) -> Result<String, ブロック圧縮の検収Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() {
         return Err(ブロック圧縮の検収Error::検証用ソースアセットを生成できなかった);
     }

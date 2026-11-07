@@ -61,7 +61,7 @@ pub(super) const 定数一覧: [定数の組; 11] = [
         写しの前置き: "const 自動保存の引数: &str = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_editor_web_core/src/自動保存のファイルdef.rs",
+        正本パス: "crates/blitz_editor_core/src/自動保存のファイルdef.rs",
         正本の前置き: "pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new(",
         写しパス: "xtask/src/エディターのweb確認/物語編集の復旧の筋書きdef.rs",
         写しの前置き: "const 自動保存の拡張子の語: &str = ",

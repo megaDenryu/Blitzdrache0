@@ -18,6 +18,8 @@ mod 作業領域更新入力def;
 pub(super) mod 描画対象の材料def;
 #[path = "描画発行受け皿/描画段階の発行.rs"]
 mod 描画段階の発行;
+#[path = "描画発行受け皿/束縛した材質の世代def.rs"]
+mod 束縛した材質の世代def;
 #[path = "描画発行受け皿/点光源の影の発行.rs"]
 mod 点光源の影の発行;
 
@@ -34,6 +36,7 @@ pub(in crate::renderer) use readout::束の外の束縛;
 pub(in crate::renderer) use sort::シーン発行の一覧を整列する;
 pub(in crate::renderer) use tally::描画計数集計;
 pub(in crate::renderer) use 作業領域更新入力def::{フレームに1回の書き込みの入力, 作業領域更新入力};
+pub(in crate::renderer) use 束縛した材質の世代def::束縛した材質の世代;
 
 /// 1つの視点の積み先をまとめて渡す受け皿。すべてが常に同じフレームの同じ走査の結果であることをこの型が示す。
 pub(super) struct 描画発行受け皿<'a> {

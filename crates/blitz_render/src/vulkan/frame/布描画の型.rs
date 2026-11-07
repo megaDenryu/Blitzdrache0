@@ -2,8 +2,19 @@
 
 use ash::vk;
 
+#[path = "布描画の型/布のシミュレーションのバッファdef.rs"]
+mod 布のシミュレーションのバッファdef;
+#[path = "布描画の型/布の工程のパイプラインdef.rs"]
+mod 布の工程のパイプラインdef;
+#[path = "布描画の型/布の工程の規模def.rs"]
+mod 布の工程の規模def;
+
+pub(crate) use 布のシミュレーションのバッファdef::布のシミュレーションのバッファ;
+pub(crate) use 布の工程のパイプラインdef::布の工程のパイプライン;
+pub(crate) use 布の工程の規模def::布の工程の規模;
+
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
-use crate::布素材def::{布の彩色の区間, 布の自己衝突};
+use crate::布素材def::布の自己衝突;
 
 /// 布描画の外部資源とは、布の描画コマンドが束縛する資源のうち、布一式でなくレンダラーが所有するもののことである。
 /// 布はシーンパスにもシャドウパスにも、通常の描画対象が1件も可視でないフレームに描かれる。
@@ -21,47 +32,31 @@ pub(crate) struct 布シャドウ描画入力 {
     pub(crate) レイアウト: vk::PipelineLayout,
 }
 
+/// 布の描画入力は、読む者で2つに分かれる。コンピュートの工程(`record::布のパス`)が読むシミュレーションと、
+/// シーン・影・簡単な陰影のパスが布のメッシュを描くのに読むメッシュである。布頂点バッファは頂点生成の工程が書き、メッシュの描画が読む。
 pub(crate) struct 布描画入力 {
-    pub(crate) レイアウト: vk::PipelineLayout,
-    pub(crate) 介入パイプライン: vk::Pipeline,
-    pub(crate) 積分パイプライン: vk::Pipeline,
-    pub(crate) 目標の確定パイプライン: vk::Pipeline,
-    pub(crate) 乗数零化パイプライン: vk::Pipeline,
-    pub(crate) 拘束パイプライン: vk::Pipeline,
-    pub(crate) 曲げ拘束パイプライン: vk::Pipeline,
-    pub(crate) 目標拘束パイプライン: vk::Pipeline,
-    pub(crate) ハッシュ消去パイプライン: vk::Pipeline,
-    pub(crate) ハッシュ格納パイプライン: vk::Pipeline,
-    pub(crate) 分離パイプライン: vk::Pipeline,
-    pub(crate) 床とカプセルの押し出しパイプライン: vk::Pipeline,
-    pub(crate) 仕上げパイプライン: vk::Pipeline,
-    pub(crate) 頂点生成パイプライン: vk::Pipeline,
+    pub(crate) シミュレーション: 布のシミュレーションの入力,
+    pub(crate) メッシュ: 布のメッシュの描画入力,
+}
+
+/// 布のコンピュートの工程が1フレームに読むもの。
+pub(crate) struct 布のシミュレーションの入力 {
+    pub(crate) パイプライン: 布の工程のパイプライン,
     pub(crate) ディスクリプタセット: vk::DescriptorSet,
-    pub(crate) 粒子数: u32,
-    pub(crate) 拘束の数: u32,
-    pub(crate) 目標拘束の数: u32,                       // 固定・アタッチ・掴みの枠の目標拘束の本数。0なら目標拘束の工程を積まない
-    pub(crate) 曲げ拘束の数: u32,                       // 隣接する三角形の対の曲げ拘束の本数。0なら曲げ拘束の工程を積まない
-    pub(crate) 色の区間一覧: Vec<布の彩色の区間>,       // 拘束の工程を色ごとに1回ずつ積む区間。プッシュ定数で運ぶ
-    pub(crate) 曲げの色の区間一覧: Vec<布の彩色の区間>, // 曲げ拘束の工程を色ごとに1回ずつ積む区間。距離拘束の色の後ろに積む
-    pub(crate) 自己衝突: 布の自己衝突,                  // 空間ハッシュと分離の工程を積むかどうか
-    pub(crate) 目標の更新対応の件数: u32,               // スキン済み頂点から目標位置へ写す対応の件数。0なら目標の確定を積まない
+    pub(crate) バッファ: 布のシミュレーションのバッファ<vk::Buffer>,
+    pub(crate) 規模: 布の工程の規模,
+    pub(crate) 自己衝突: 布の自己衝突, // 空間ハッシュと分離の工程を積むかどうか
     pub(crate) 介入件数: u32,
     pub(crate) 進める刻み数: crate::フレーム描画入力def::布の進める刻み数, // シミュレーションの工程をこの本数だけ繰り返す
-    pub(crate) 粒子バッファ: vk::Buffer,
-    pub(crate) 前位置バッファ: vk::Buffer,
-    pub(crate) 拘束の引数バッファ: vk::Buffer,
-    pub(crate) ラグランジュ乗数バッファ: vk::Buffer,
-    pub(crate) 目標拘束の引数バッファ: vk::Buffer,
-    pub(crate) 目標位置バッファ: vk::Buffer,
-    pub(crate) 目標の更新対応バッファ: vk::Buffer,
-    pub(crate) 曲げ拘束の引数バッファ: vk::Buffer,
-    pub(crate) セルカウントバッファ: vk::Buffer,
-    pub(crate) セル格納バッファ: vk::Buffer,
+}
+
+/// 布のメッシュを描くパスが読むもの。
+pub(crate) struct 布のメッシュの描画入力 {
     pub(crate) 布頂点バッファ: vk::Buffer,
     pub(crate) インデックスバッファ: vk::Buffer,
     pub(crate) インデックス数: u32,
     pub(crate) 描画パイプライン: vk::Pipeline,
-    pub(crate) 描画レイアウト: vk::PipelineLayout,   // シーンパスで`描画pipeline`を束縛したまま、プッシュ定数とディスクリプタセットを送る先
+    pub(crate) 描画レイアウト: vk::PipelineLayout,   // シーンパスで`描画パイプライン`を束縛したまま、プッシュ定数とディスクリプタセットを送る先
     pub(crate) 相対の基準原点: カメラ相対の基準原点, // 布の粒子位置は世界原点基準のため、基準原点は世界原点のカメラ相対値になる
     pub(crate) 外部資源: 布描画の外部資源,
 }

@@ -1,4 +1,4 @@
-//! 検証・規約系コマンドの割り当て。command_catalogの`core`分類と同じ範囲(検証列・規約検査・Graphiteの生成物の照合・ブラウザ側の型の書き出し・設計の命題の検証・
+//! コード健康診断・規約系コマンドの割り当て。command_catalogの`core`分類と同じ範囲(コード健康診断・規約検査・Graphiteの生成物の照合・ブラウザ側の型の書き出し・設計の命題の検証・
 //! 型計測・起動スモーク確認・描画の出力の照合・ビルドの中間データの掃除・対話メニュー・文書だけの規約検査・足場テストの検査・ブラウザ側の取り揃えの13件)を担当する。
 
 use std::process::ExitCode;
@@ -8,7 +8,7 @@ use crate::{conform, graphiteの生成物の照合, smoke, verify, ブラウザ�
 
 pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
-        "verify" => Some(verify::検証列を実行する(引数一覧)),
+        "verify" => Some(verify::コード健康診断を実行する(引数一覧)),
         "conform" => Some(conform::規約を検査する()),
         "scaffold-check" => Some(conform::足場テストの残りを検査する()),
         "conform-docs" => Some(conform::文書の規約を検査する()),

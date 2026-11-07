@@ -28,14 +28,14 @@ pub(crate) mod 補正段の許容差;
 
 use std::process::ExitCode;
 
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 use error::自動露出の検収Error;
 
 /// 判定に使う時刻。正午は明部が上寄りで画面全体の分布が広く、集計と導出の食い違いが最も出やすい。
 const 正午の一日内秒: &str = "43200";
 
 pub(crate) fn 自動露出を判定する() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] auto-exposure成功: {要約}");
             ExitCode::SUCCESS
@@ -47,7 +47,7 @@ pub(crate) fn 自動露出を判定する() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 自動露出の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 自動露出の検収Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(自動露出の検収Error::目視見本世界を用意できなかった)?;
     let 出力先 = 出力ルート.置き場().自動露出の検収().このディレクトリ().clone();
     let 実行環境 = run::try_実行環境を作る(出力ルート, 出力先.clone())?;

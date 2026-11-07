@@ -9,9 +9,9 @@ use blitz_file::絶対ファイルパス;
 use super::error::物量計測Error;
 use super::反復回数;
 use super::{condition, point, run, validation};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
-pub(super) fn try_測る(出力ルート: &検証の出力ルート, 物量点一覧: &[usize], 条件: &condition::計測条件) -> Result<Vec<point::物量点の結果>, 物量計測Error> {
+pub(super) fn try_測る(出力ルート: &コード健康診断の出力ルート, 物量点一覧: &[usize], 条件: &condition::計測条件) -> Result<Vec<point::物量点の結果>, 物量計測Error> {
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() {
         return Err(物量計測Error::検証用ソースアセットを生成できなかった);
     }

@@ -31,7 +31,7 @@ impl 定義の索引 {
     pub fn fromファイル別の観測(ファイル別観測: &[ファイルの観測]) -> Self {
         let mut 型名ごとの定義の所在: BTreeMap<String, Vec<型の所在>> = BTreeMap::new();
         for ファイル in ファイル別観測 {
-            for 観測 in &ファイル.観測一覧 {
+            for 観測 in &ファイル.観測list {
                 let 観測::型定義 { 型名, .. } = 観測 else { continue };
                 let 所在 = 型の所在::from走査したファイル(&ファイル.パス, 型名);
                 let 一覧 = 型名ごとの定義の所在.entry(型名.clone()).or_default();

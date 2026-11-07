@@ -72,7 +72,7 @@ fn 材質が持つテクスチャ一覧(マテリアル: &マテリアルデー�
 }
 
 fn try_加算する(合計: &mut u64, 件数: usize) -> Result<(), アセットのコンパイルError> {
-    let 件数 = u64::try_from(件数).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
-    *合計 = 合計.checked_add(件数).ok_or(blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
+    let 件数 = u64::try_from(件数).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能))?;
+    *合計 = 合計.checked_add(件数).ok_or(blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能))?;
     Ok(())
 }

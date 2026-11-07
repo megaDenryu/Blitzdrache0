@@ -42,7 +42,7 @@ impl 本番のソース {
             行一覧: Vec::new(), 欠落一覧: Vec::new()
         };
         while let Some(パス) = 待ち.pop() {
-            if !済み.insert(斜線で揃えたパス::new(&パス)) {
+            if !済み.insert(斜線で揃えたパス::fromパス(&パス)) {
                 continue;
             }
             let Some(原文) = 範囲.原文一覧.findパスの原文(&パス) else {

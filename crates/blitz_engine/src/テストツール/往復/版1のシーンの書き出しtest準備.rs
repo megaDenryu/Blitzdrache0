@@ -1,19 +1,19 @@
 //! 版1のシーンの書き出し。旧版を読んで最新版へ変換する経路を確かめるには旧版の実物が要るため、その材料をここが作る。
 //! 実行時形式の書き出しは常に最新版で行うため、この経路は回帰テストからのみ呼ぶ。
 
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, 描画対象の読み書きError};
 use std::collections::HashSet;
 
 use crate::asset::シーンデータ;
 use crate::asset::実行時形式::scene::bytes::書込先;
 use crate::asset::実行時形式::scene::要素の書き込み;
-use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
 use crate::asset::描画対象データ;
 use crate::asset::描画形状;
 
-pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, シーン内容の読み書きError> {
     let ジョイント数 = シーン.スキン.as_ref().map(|値| 値.ジョイント一覧.len());
     if ジョイント数.is_none() && !シーン.アニメーション一覧.is_empty() {
-        return Err(アセットの実行時形式の読み書きError::スキンなしアニメーション);
+        return Err(アニメーションの読み書きError::スキンなしアニメーション.into());
     }
     let mut 出力 = 書込先::new();
     出力.try_件数(シーン.描画対象一覧().len())?;
@@ -21,7 +21,7 @@ pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result
     for 対象 in シーン.描画対象一覧() {
         let 番号 = 対象.識別子().番号を返す();
         if !識別子一覧.insert(番号) {
-            return Err(アセットの実行時形式の読み書きError::描画対象ID重複(番号));
+            return Err(描画対象の読み書きError::描画対象ID重複(番号).into());
         }
         描画対象を書く(&mut 出力, 対象, ジョイント数)?;
     }
@@ -30,7 +30,7 @@ pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result
     Ok(出力.完了する())
 }
 
-fn 描画対象を書く(出力: &mut 書込先, 対象: &描画対象データ, ジョイント数: Option<usize>) -> Result<(), アセットの実行時形式の読み書きError> {
+fn 描画対象を書く(出力: &mut 書込先, 対象: &描画対象データ, ジョイント数: Option<usize>) -> Result<(), シーン内容の読み書きError> {
     let 描画形状::通常メッシュ(メッシュ) = 対象.形状() else {
         panic!("版1は通常メッシュ以外の形状を表せないという不変条件に違反した");
     };

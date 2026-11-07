@@ -10,7 +10,7 @@ use super::取り込みの索引def::取り込みの索引;
 
 pub struct ファイルの観測 {
     pub パス: PathBuf,
-    pub 観測一覧: Vec<観測>,
+    pub 観測list: Vec<観測>,
     pub 取り込みの索引: 取り込みの索引,
 }
 
@@ -18,7 +18,7 @@ impl ファイルの観測 {
     pub fn fromファイルの内容(パス: PathBuf, 内容: &str) -> Self {
         Self {
             パス,
-            観測一覧: super::scan::走査する(内容),
+            観測list: super::scan::走査する(内容),
             取り込みの索引: 取り込みの索引::fromファイルの内容(内容),
         }
     }

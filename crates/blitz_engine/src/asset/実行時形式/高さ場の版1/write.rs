@@ -2,10 +2,10 @@
 //! 保持順をそのまま使うため、同じ高さ場からは常に同じバイト列を得る。
 
 use super::super::scene::bytes::書込先;
-use super::super::アセットの実行時形式の読み書きError;
+use crate::asset::実行時形式::バイト列の読み書きError;
 use crate::高さ場::高さ場;
 
-pub(super) fn try_高さ場内容を書く(高さ場: &高さ場) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(super) fn try_高さ場内容を書く(高さ場: &高さ場) -> Result<Vec<u8>, バイト列の読み書きError> {
     let 諸元 = 高さ場.諸元();
     let mut 出力 = 書込先::new();
     出力.try_f64(諸元.格子原点の東成分().値())?;

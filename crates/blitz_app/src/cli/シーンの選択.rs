@@ -20,7 +20,7 @@ pub(crate) use 差し替える生成物の対def::差し替える生成物の対
 
 use blitz_engine::アセットID;
 
-use super::起動引数の解析Error;
+use super::実行の指定の解析Error;
 
 /// 起動時に読むシーン。安定idは実行時アセットの論理名そのものであり、どの世界かの判別は種別が持つ。
 pub(crate) struct 起動時シーン {
@@ -37,8 +37,8 @@ impl Default for 起動時シーン {
 
 impl 起動時シーン {
     /// `--scene`の文字列から起動時シーンを解く。空の文字列は安定idになれないため、ここで型付きの失敗になる。
-    pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 起動引数の解析Error> {
-        let 安定id = アセットID::try_new(文字列).map_err(|誤り| 起動引数の解析Error::シーン名不正(誤り.to_string()))?;
+    pub(crate) fn try_from文字列(文字列: &str) -> Result<Self, 実行の指定の解析Error> {
+        let 安定id = アセットID::try_new(文字列).map_err(|誤り| 実行の指定の解析Error::シーン名不正(誤り.to_string()))?;
         Ok(Self {
             安定id,
             種別: parse::文字列から世界の種別を見分ける(文字列),

@@ -39,7 +39,7 @@ export class 打ち込み升目部品 extends LV2HtmlComponentBase {
         this._componentRoot.setAttribute('data-playhead', String(いま鳴っているか))
     }
 
-    // タイムラインで選択中のカードが指す小節の印。強調は選択の結果であり保存にもコマンドにも入らない。
+    // アレンジトラックで選択中のカードが指す小節の印。強調は選択の結果であり保存にもコマンドにも入らない。
     public 小節の強調を示す(強調するか: boolean): void {
         this._componentRoot.setAttribute('data-強調小節', String(強調するか))
     }

@@ -26,7 +26,7 @@ impl コンパイラの成果物 {
             道具: Cargoの出力::道具の名前,
             事由: format!("{成果物の知らせの種類}の{事由}"),
         };
-        // 注意: "target" は cargo の JSON の項目名であり、検証の出力の木ではない。
+        // 注意: "target" は cargo の JSON の項目名であり、コード健康診断の出力の木ではない。
         let クレート名 = 知らせ.pointer("/target/name").and_then(Value::as_str).ok_or_else(|| 読めない("組んだクレートの名前が無い"))?;
         let ファイル名list = 知らせ.get("filenames").and_then(Value::as_array).ok_or_else(|| 読めない("filenames が無い"))?;
         let ファイルlist = ファイル名list

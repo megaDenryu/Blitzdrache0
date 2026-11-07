@@ -4,7 +4,10 @@
 //! 種別ごとの語彙へ置くのは、高さ場の実行時形式のエラーと同じ理由である
 //! (参照: `高さ場の実行時形式の読み書きerrordef.rs`)。
 
+use super::scene::シーン内容の読み書きError;
 use super::アセットの実行時形式の読み書きError;
+use super::バイト列の読み書きerrordef::バイト列の読み書きError;
+use super::共通ヘッダーの読み書きerrordef::共通ヘッダーの読み書きError;
 use crate::asset::テクスチャの格納::格納済みテクスチャの生成Error;
 use crate::地表層テクスチャ集::{エンジン材質名の生成Error, 地表層テクスチャ集の生成Error};
 
@@ -22,4 +25,22 @@ pub enum 地表層テクスチャ集の実行時形式の読み書きError {
     タイルにベースカラーが無い { 材質名: String },
     #[error("地表層テクスチャ集の材質名がUTF-8として読めない")]
     材質名が文字列として読めない,
+}
+
+impl From<共通ヘッダーの読み書きError> for 地表層テクスチャ集の実行時形式の読み書きError {
+    fn from(誤り: 共通ヘッダーの読み書きError) -> Self {
+        Self::共通形式の失敗(誤り.into())
+    }
+}
+
+impl From<バイト列の読み書きError> for 地表層テクスチャ集の実行時形式の読み書きError {
+    fn from(誤り: バイト列の読み書きError) -> Self {
+        Self::共通形式の失敗(誤り.into())
+    }
+}
+
+impl From<シーン内容の読み書きError> for 地表層テクスチャ集の実行時形式の読み書きError {
+    fn from(誤り: シーン内容の読み書きError) -> Self {
+        Self::共通形式の失敗(誤り.into())
+    }
 }

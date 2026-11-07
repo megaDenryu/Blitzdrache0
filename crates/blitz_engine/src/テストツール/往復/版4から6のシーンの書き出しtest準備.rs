@@ -4,16 +4,16 @@
 use crate::asset::シーンデータ;
 use crate::asset::実行時形式::scene::複数材質の本体;
 use crate::asset::実行時形式::scene::要素の書き込み::版ごとの要素の書き方;
-use crate::asset::実行時形式::アセットの実行時形式の読み書きError;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
-pub(crate) fn 版4のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn 版4のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, シーン内容の読み書きError> {
     複数材質の本体::try_マルチマテリアル本体を書く(シーン, 版ごとの要素の書き方::版4())
 }
 
-pub(crate) fn 版5のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn 版5のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, シーン内容の読み書きError> {
     複数材質の本体::try_マルチマテリアル本体を書く(シーン, 版ごとの要素の書き方::版5())
 }
 
-pub(crate) fn 版6のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
+pub(crate) fn 版6のシーン内容を書く(シーン: &シーンデータ) -> Result<Vec<u8>, シーン内容の読み書きError> {
     複数材質の本体::try_マルチマテリアル本体を書く(シーン, 版ごとの要素の書き方::版6())
 }

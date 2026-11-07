@@ -10,10 +10,10 @@ mod 画像の確認;
 use std::process::ExitCode;
 
 use crate::acceptance::{描画検収の実行環境, 検収の実行名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 pub fn 地形段差の継ぎ目を確認する() -> ExitCode {
-    let 出力ルート = 検証の出力ルート::fromリポジトリのルート();
+    let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();
     if !crate::ソースアセットの生成::検証用ソースアセットを生成して成否を返す() || !crate::アセットのコンパイル::地形世界を既定で生成する() {
         return ExitCode::FAILURE;
     }

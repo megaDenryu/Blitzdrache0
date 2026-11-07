@@ -45,7 +45,7 @@ use std::process::ExitCode;
 use error::局所可視性補正の検収Error;
 
 use crate::acceptance::{圧縮前のHDR画像, 描画検収の実行環境, 検収Error, 検収の実行名};
-use crate::verify::検証の出力ルート;
+use crate::verify::コード健康診断の出力ルート;
 
 /// 起動指定へ渡す形の語。並びは平面・段差・球・凹面であり、遮蔽が出ない形から出る形へ向かう。
 const 形の一覧: [&str; 4] = ["plane", "step", "sphere", "concave"];
@@ -56,7 +56,7 @@ const 中間の符号値: u8 = 128;
 const 遮蔽なしの符号値: u8 = 255;
 
 pub fn 局所可視度を突き合わせる() -> ExitCode {
-    match try_検収する(&検証の出力ルート::fromリポジトリのルート()) {
+    match try_検収する(&コード健康診断の出力ルート::fromリポジトリのルート()) {
         Ok(要約) => {
             println!("[xtask] local-visibility成功: {要約}");
             ExitCode::SUCCESS
@@ -68,7 +68,7 @@ pub fn 局所可視度を突き合わせる() -> ExitCode {
     }
 }
 
-fn try_検収する(出力ルート: &検証の出力ルート) -> Result<String, 局所可視性補正の検収Error> {
+fn try_検収する(出力ルート: &コード健康診断の出力ルート) -> Result<String, 局所可視性補正の検収Error> {
     crate::目視見本の世界の起動材料::try_目視見本世界を用意する(出力ルート).map_err(局所可視性補正の検収Error::目視見本世界を用意できなかった)?;
     if !crate::アセットのコンパイル::既定を生成する() {
         return Err(局所可視性補正の検収Error::間接照明の検収世界のアセットを生成できなかった);

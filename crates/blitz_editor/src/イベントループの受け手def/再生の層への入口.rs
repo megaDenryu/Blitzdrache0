@@ -9,17 +9,21 @@ use winit::event_loop::ActiveEventLoop;
 
 use super::イベントループの受け手;
 use super::再生を始める前の手順def::再生を始める前の手順;
+use crate::書き換えのために借りた文書の置き場def::書き換えのために借りた文書の置き場;
 
 impl イベントループの受け手 {
     /// 再生を始める求めがあれば取り下げ、再生を始める前の手順を順に行う。手順がエディターの描画の失敗と同じ誤りを返したら、エディターを止める。待機に入る前に呼ぶ。
     pub(super) fn 再生を始める求めがあれば手順を順に行う(&mut self, イベントループ: &ActiveEventLoop) {
-        let Some(ウィンドウ) = self.ウィンドウ.as_mut() else { return };
+        let (Some(ウィンドウ), Some(選び方)) = (self.ウィンドウ.as_mut(), self.選び方.as_ref()) else { return };
         let Some(エディター) = ウィンドウ.開いているエディターmut() else { return };
-        if !エディター.take再生を始める求め() {
+        if !エディター.再生を始める前の手順に再生の層を貸す().take再生を始める求め() {
             return;
         }
-        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&mut self.web配信, エディター, Instant::now()) {
+        let mut 文書の置き場 = 書き換えのために借りた文書の置き場::from置き場とweb配信(&mut self.文書の置き場, &self.web配信);
+        if let Err(誤り) = 再生を始める前の手順::try_順に行う(&mut 文書の置き場, エディター, 選び方, Instant::now()) {
             ウィンドウ.止まる(イベントループ, 誤り);
+            return;
         }
+        self.エディターの題名を揃える();
     }
 }

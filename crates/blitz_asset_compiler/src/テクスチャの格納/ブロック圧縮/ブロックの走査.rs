@@ -7,13 +7,13 @@
 use blitz_engine::テクスチャの格納::{ブロックの一辺の画素数, ブロック格子, 縮小段の寸法};
 use blitz_engine::テクスチャデータ;
 
-use crate::error::アセットのコンパイルError;
+use crate::error::テクスチャの格納のコンパイルError;
 
 use super::super::ブロックの画素色def::ブロックの画素色;
 use super::super::縮小段の画素::{try_寸法を添字の型へ広げる, 縮小段の画素の読み出し口};
 use super::ブロックの符号化::{ブロック1つの画素数, ブロックの画素をbc1の8バイトへ符号化する};
 
-pub fn try_rgba8の縮小段をbc1のバイト列へ符号化する(段: &テクスチャデータ) -> Result<Vec<u8>, アセットのコンパイルError> {
+pub fn try_rgba8の縮小段をbc1のバイト列へ符号化する(段: &テクスチャデータ) -> Result<Vec<u8>, テクスチャの格納のコンパイルError> {
     let 格子 = ブロック格子::new(縮小段の寸法::try_new(段.幅, 段.高さ)?);
     let 読み出し口 = 縮小段の画素の読み出し口::try_new(段)?;
     let 一辺 = try_寸法を添字の型へ広げる(ブロックの一辺の画素数)?;

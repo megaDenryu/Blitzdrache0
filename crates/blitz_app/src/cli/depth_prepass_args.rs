@@ -8,27 +8,20 @@ use std::slice::Iter;
 
 use blitz_render::深度プリパス方式;
 
-use super::起動引数の解析Error;
-use crate::error::起動Error;
+use super::描画の指定の解析Error;
 
 const 積まない: &str = "none";
 const 色は近いか同値: &str = "near-or-equal";
 const 色は等値: &str = "equal";
 
-pub(super) fn try_引数を処理する(残り: &mut Iter<String>) -> Result<深度プリパス方式, 起動Error> {
+pub(super) fn try_引数を処理する(残り: &mut Iter<String>) -> Result<深度プリパス方式, 描画の指定の解析Error> {
     let Some(語) = 残り.next() else {
-        return Err(起動Error::from深度プリパス指定の不正の理由(format!("値が無い(使えるのは{積まない}と{色は近いか同値}と{色は等値}である)")));
+        return Err(描画の指定の解析Error::深度プリパス方式不正(format!("値が無い(使えるのは{積まない}と{色は近いか同値}と{色は等値}である)")));
     };
     match 語.as_str() {
         積まない => Ok(深度プリパス方式::使わない),
         色は近いか同値 => Ok(深度プリパス方式::使い色は近いか同値で比べる),
         色は等値 => Ok(深度プリパス方式::使い色は等値で比べる),
-        他 => Err(起動Error::from深度プリパス指定の不正の理由(format!("知らない値({他})。使えるのは{積まない}と{色は近いか同値}と{色は等値}である"))),
-    }
-}
-
-impl 起動Error {
-    fn from深度プリパス指定の不正の理由(理由: String) -> Self {
-        起動引数の解析Error::深度プリパス方式不正(理由).into()
+        他 => Err(描画の指定の解析Error::深度プリパス方式不正(format!("知らない値({他})。使えるのは{積まない}と{色は近いか同値}と{色は等値}である"))),
     }
 }

@@ -25,7 +25,6 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
     };
     let viewport一覧 = [viewport];
     let シザー一覧 = [シザー];
-    let 開始位置一覧 = [0u64];
 
     // 安全性: command_bufferは記録中で、pipelineと全対象のバッファ・ディスクリプタセットは生成済み。
     // 各対象のlayoutは頂点ステージと画素段ステージの16バイト範囲(シーン描画定数)を宣言済みである。
@@ -45,10 +44,7 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
             共有.計器.描画切替().材質を見る(可視パス::シーン, 入力.大域材質id);
             入力.描画定数.プッシュ定数として積む(積み先, 入力.layout);
             共有.計器.セット別束縛().数える(共有セットの束縛::ジオメトリのセット番号);
-            device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.layout, 共有セットの束縛::ジオメトリのセット番号, &[入力.ジオメトリセット], &[]);
-            device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.頂点バッファ], &開始位置一覧);
-            device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);
-            device.cmd_draw_indexed(command_buffer, 入力.インデックス数, 入力.インスタンス数, 入力.先頭インデックス, 入力.頂点基準, 入力.先頭インスタンス);
+            入力.発行.ジオメトリを束縛して描画命令を積む(積み先, 入力.layout);
             共有.計器.描画切替().描画を数える(可視パス::シーン);
         }
     }

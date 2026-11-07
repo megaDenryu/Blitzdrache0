@@ -2,7 +2,7 @@
 //!
 //! 検査の工程から分けているのは、クレートや依存を足すときに触るのがこの表だけであり、工程の側は触らないためである。
 //! 触れる対象と変わる理由が別であることが分ける根拠である。
-//! このファイルは100行を超えることを、宣言的データリテラルの区分で許している(`xtask/src/conform/行数の超過を許す台帳.rs`)。中身は手続きを持たない3つの定数の宣言だけであり、白リストはクレート1つにつき1つの行を並べた表である。クレートや依存を足すたびに伸び、表を行数で切ると、どのクレートが何を知ってよいかを1か所で見渡せなくなる。
+//! このファイルは100行を超えることを、宣言的データリテラルとして経過観察の記録に載せている(`_doc/計画/経過観察の記録.md`)。中身は手続きを持たない3つの定数の宣言だけであり、白リストはクレート1つにつき1つの行を並べた表である。クレートや依存を足すたびに伸び、表を行数で切ると、どのクレートが何を知ってよいかを1か所で見渡せなくなる。
 //!
 //! 表の並びを分断しないため、行末に収まらない採用の経緯はここへ集める。blitz_collision は衝突数学層であり、
 //! 世界もチャンクもアセットもGPUも知らない純粋な数学であることを、文書でなくこの表で守る
@@ -48,7 +48,7 @@
 //! この行は blitz_app の行に含まれる依存だけを書く(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断13」)。
 //! blitz_file は一時ファイル経由の書き込みと一時ファイルの接尾辞の正本であり、何にも依存しない。資産のコンパイラと editor_server と blitz_app と
 //! エディター基盤のコアは、書き込みの写しを持たないために依存する(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」)。
-//! xtask の blitz_file は、リポジトリの中の木と検証の出力置き場をパスの木で宣言するための依存である(参照: `_doc/設計/パスの宣言.md`)。
+//! xtask の blitz_file は、リポジトリの中の木とコード健康診断の出力置き場をパスの木で宣言するための依存である(参照: `_doc/設計/パスの宣言.md`)。
 //! blitz_editor_core はネイティブ版エディターの層3であり、画面(egui・sengen_egui)も描画(blitz_render・blitz_engine)もゲームドメインも知らない。
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
 //! blitz_editor_web_core は Web の契約(クレート名は仮の名前)であり、層3と、パスの基盤と、通信の形の serde と serde_json だけを知り、axum・tokio・画面・ゲートウェイを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」)。
@@ -68,7 +68,7 @@
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
-//! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行にだけ書く。
+//! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行と blitz_timeline_editing_view の行にだけ書く。
 //! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
@@ -82,9 +82,12 @@ use super::共有の層の包含の検査::共有の層の宣言;
 pub(super) const 台帳のファイル: &str = file!();
 
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
-pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new("blitz_app", &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv"]);
+pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new(
+    "blitz_app",
+    &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
+);
 
-pub(super) const 白リスト: [(&str, &[&str]); 42] = [
+pub(super) const 白リスト: [(&str, &[&str]); 45] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -93,6 +96,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 42] = [
     ("blitz_log", &["blitz_file", "log"]),                                                           // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
     ("blitz_engine", &["blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
+    ("blitz_timeline", &["blitz_design", "thiserror"]),                                              // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
     (
         "blitz_asset_compiler",
         &[
@@ -128,10 +132,15 @@ pub(super) const 白リスト: [(&str, &[&str]); 42] = [
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
-    ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
-    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
-    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
-    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
+    ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
+    (
+        "blitz_timeline_editing_view",
+        &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],
+    ), // タイムライン編集の道具の画面(層5)。タイムラインのパネルの木を SengenEgui で組み、操作コマンドだけを作る(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断10)
+    ("blitz_shader_spirv", &[]),                                                                                                   // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                            // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),        // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
+    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                      // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (
@@ -277,12 +286,14 @@ pub(super) const 白リスト: [(&str, &[&str]); 42] = [
             "blitz_render",
             "blitz_running_world", // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "blitz_scene_conversion",
-            "blitz_spec_editing_web",  // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
-            "blitz_story_editing_web", // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
-            "blitz_world_execution",   // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
-            "sengen_egui",             // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
-            "serde",                   // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
-            "serde_json",              // 利用者ごとの設定のファイルの形
+            "blitz_spec_editing_web",      // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_story_editing_web",     // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
+            "blitz_timeline_editing_core", // タイムラインの文書の種類を、Web の変換を持たない種類として登録し、置き場の文書として作る・開く
+            "blitz_timeline_editing_view", // タイムラインのパネルの値を、エディターのパネルの層で持つ(層6)
+            "blitz_world_execution",       // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
+            "sengen_egui",                 // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない
+            "serde",                       // パネルの並べ方とシーンビューごとの視点を利用者ごとの設定として保存する
+            "serde_json",                  // 利用者ごとの設定のファイルの形
             "thiserror",
             "tokio", // 変更の通知の broadcast と、返事の oneshot の送信側を、実行時を持たずに使う(機能 sync だけ)
             "winit",

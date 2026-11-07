@@ -1,6 +1,6 @@
 //! 実行時世界がどの生成規則と乱数の種から焼かれたかを表す由来。
 
-use super::実行時形式::アセットの実行時形式の読み書きError;
+use super::実行時形式::{アセットの実行時形式の読み書きError, カタログ内容の読み書きError};
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -22,8 +22,16 @@ pub struct 世界の生成器の版(u32);
 
 impl 世界の生成器の版 {
     pub const fn try_new(値: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
+        match Self::try_fromカタログの版番号(値) {
+            Ok(版) => Ok(版),
+            Err(誤り) => Err(アセットの実行時形式の読み書きError::カタログ内容(誤り)),
+        }
+    }
+
+    /// カタログの内容を読む工程が、版番号の失敗をカタログ内容の失敗のまま受けるための入口。`try_new`と同じ検査である。
+    pub(crate) const fn try_fromカタログの版番号(値: u32) -> Result<Self, カタログ内容の読み書きError> {
         if 値 == 0 {
-            Err(アセットの実行時形式の読み書きError::世界の由来が不正("生成器の版が0"))
+            Err(カタログ内容の読み書きError::世界の由来が不正("生成器の版が0"))
         } else {
             Ok(Self(値))
         }

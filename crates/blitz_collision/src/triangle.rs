@@ -51,8 +51,6 @@ mod 平面を横切る線分の当たり;
 mod 掃引の向き;
 #[path = "triangle/掃引の始まりの重なり.rs"]
 mod 掃引の始まりの重なり;
-#[path = "triangle/掃引の幾何.rs"]
-mod 掃引の幾何;
 #[path = "triangle/線分が三角形に最初に当たる点def.rs"]
 mod 線分が三角形に最初に当たる点def;
 #[path = "triangle/線分が当たった特徴.rs"]
@@ -65,14 +63,6 @@ mod 線分に合わせた剪断の座標枠def;
 mod 線分の枠へ写した三角形def;
 #[path = "triangle/線分の枠へ写した頂点def.rs"]
 mod 線分の枠へ写した頂点def;
-#[path = "triangle/辺と軸の内側の求解.rs"]
-mod 辺と軸の内側の求解;
-#[path = "triangle/辺と軸の端の求解.rs"]
-mod 辺と軸の端の求解;
-#[path = "triangle/面と軸の端の求解.rs"]
-mod 面と軸の端の求解;
-#[path = "triangle/頂点の求解.rs"]
-mod 頂点の求解;
 
 pub use error::三角形の問い合わせError;
 pub use feature::三角形で当たった特徴;

@@ -18,6 +18,8 @@ mod ストリーミング起動設定def;
 mod スモークの引数;
 #[path = "cli/パスの引数.rs"]
 mod パスの引数;
+#[path = "cli/ホストの上書きの起動設定def.rs"]
+mod ホストの上書きの起動設定def;
 #[path = "cli/ライティング起動設定def.rs"]
 mod ライティング起動設定def;
 #[path = "cli/個体詳細段の引数.rs"]
@@ -30,6 +32,8 @@ mod 参照比較の題材の形の引数;
 mod 地形詳細段の継ぎ目検査の引数;
 #[path = "cli/報告だけの要求.rs"]
 mod 報告だけの要求;
+#[path = "cli/報告の起動設定def.rs"]
+mod 報告の起動設定def;
 #[path = "cli/局所光の件数の引数.rs"]
 mod 局所光の件数の引数;
 #[path = "cli/局所可視性の設定.rs"]
@@ -56,6 +60,8 @@ mod 画面の画素の引数;
 mod 自動露出の探針の引数;
 #[path = "cli/起動引数の解析error.rs"]
 mod 起動引数の解析error;
+#[path = "cli/起動時のシーンの起動設定def.rs"]
+mod 起動時のシーンの起動設定def;
 #[path = "cli/起動要求def.rs"]
 mod 起動要求def;
 #[path = "cli/起動設定への反映.rs"]
@@ -64,6 +70,8 @@ mod 起動設定への反映;
 mod 遊ぶゲームの指定def;
 #[path = "cli/遠方環境の検収条件の引数.rs"]
 mod 遠方環境の検収条件の引数;
+#[path = "cli/選別の起動設定def.rs"]
+mod 選別の起動設定def;
 #[path = "cli/配置の引数.rs"]
 mod 配置の引数;
 pub(crate) use blitz_running_world::{
@@ -79,12 +87,16 @@ pub(crate) use シーンの選択::{
 };
 pub(crate) use ストリーミング起動設定def::ストリーミング起動設定;
 pub(crate) use スモークの引数::スモークの引数の文字列;
+pub(crate) use ホストの上書きの起動設定def::ホストの上書きの起動設定;
 pub(crate) use 参照比較の題材の形の引数::to参照比較の題材の形の引数の文字列;
+pub(crate) use 報告の起動設定def::報告の起動設定;
 pub(crate) use 影の引数::シャドウ計測起動設定;
 pub(crate) use 時間帯の設定::{太陽円盤指定, 時間帯起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
 pub(crate) use 検証計画::検証計画指定;
 pub(crate) use 画面の画素の引数::画面画素位置;
-pub(crate) use 起動引数の解析error::起動引数の解析Error;
+pub(crate) use 起動引数の解析error::{
+    ストリーミングの指定の解析Error, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 描画の指定の解析Error, 時刻と配置の指定の解析Error, 検収の指定の解析Error, 置き場の指定の解析Error, 起動引数の解析Error,
+};
 pub(crate) use 起動要求def::起動要求;
 pub(crate) use 遊ぶゲームの指定def::遊ぶゲームの指定;
 pub(crate) use 配置の引数::平行移動起動設定;

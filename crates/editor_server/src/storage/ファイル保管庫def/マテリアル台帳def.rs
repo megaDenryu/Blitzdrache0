@@ -1,16 +1,31 @@
-//! マテリアル台帳の読み書き。触れるパスは`編集データディレクトリ`が導く1ファイルだけである
-//! (切り出しの根拠: 触れるフィールドが限定された操作の分離。参照: `.claude/規約/コード/分割.md` の「切り出しの根拠義務」第3項)。
+//! マテリアル台帳の読み書き。持つのは台帳1ファイルのパスだけである。
+
+use blitz_file::絶対ファイルパス;
 
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む};
 use super::編集データディレクトリdef::編集データディレクトリ;
 use crate::resource::マテリアル台帳;
 use crate::storage::{保存要求Error, 読み込みError};
 
-pub(super) fn try_読む(ディレクトリ: &編集データディレクトリ) -> Result<Option<マテリアル台帳>, 読み込みError> {
-    try_json構造体を読む(ディレクトリ.マテリアル台帳のファイル())
+/// マテリアル台帳の保管係とは、マテリアル台帳の正本のファイルを読み書きする係のことである。
+#[derive(Clone)]
+pub(super) struct マテリアル台帳の保管係 {
+    ファイル: 絶対ファイルパス,
 }
 
-pub(super) fn try_検証して保存する(ディレクトリ: &編集データディレクトリ, データ: マテリアル台帳) -> Result<(), 保存要求Error> {
-    データ.check()?;
-    try_json構造体を保存する(ディレクトリ.マテリアル台帳のファイル(), &データ)
+impl マテリアル台帳の保管係 {
+    pub(super) fn new(ディレクトリ: &編集データディレクトリ) -> Self {
+        Self {
+            ファイル: ディレクトリ.マテリアル台帳のファイル().clone(),
+        }
+    }
+
+    pub(super) fn try_読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError> {
+        try_json構造体を読む(&self.ファイル)
+    }
+
+    pub(super) fn try_検証して保存する(&self, データ: マテリアル台帳) -> Result<(), 保存要求Error> {
+        データ.check()?;
+        try_json構造体を保存する(&self.ファイル, &データ)
+    }
 }

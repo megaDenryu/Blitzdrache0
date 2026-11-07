@@ -17,7 +17,7 @@ pub(crate) mod 法線を埋める;
 
 use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 
-use crate::error::アセットのコンパイルError;
+use crate::error::ソースのglTFのreadError;
 
 use super::document::開いた文書;
 use super::skin::関節解決;
@@ -28,18 +28,16 @@ use super::材質スロット::材質スロット語彙;
 /// 頂点基準を常に0にするのは、ずらし量をインデックスの値へ焼き込んだ後だからである。
 /// `関節解決`が`Some`のときのみスキン頂点属性も併せて連結する。
 /// NORMAL/TANGENT欠如の計算充填(判断46)は連結後の全体に対して1回だけ行う。
-pub(super) fn try_メッシュデータを取り出す(
-    文書: &開いた文書, メッシュ: &gltf::Mesh<'_>, 関節解決: Option<&関節解決>, 語彙: &材質スロット語彙
-) -> Result<メッシュデータ, アセットのコンパイルError> {
+pub(super) fn try_メッシュデータを取り出す(文書: &開いた文書, メッシュ: &gltf::Mesh<'_>, 関節解決: Option<&関節解決>, 語彙: &材質スロット語彙) -> Result<メッシュデータ, ソースのglTFのreadError> {
     let mut 未確定頂点一覧 = Vec::new();
     let mut インデックス一覧 = Vec::new();
     let mut スキン頂点属性一覧 = 関節解決.map(|_| Vec::new());
     let mut プリミティブ列 = Vec::new();
 
     for プリミティブ in メッシュ.primitives() {
-        let 材質スロット = 語彙.スロットを参照する(&プリミティブ).ok_or(アセットのコンパイルError::材質スロット未登録)?;
+        let 材質スロット = 語彙.スロットを参照する(&プリミティブ).ok_or(ソースのglTFのreadError::材質スロット未登録)?;
         let プリミティブデータ = primitive::try_プリミティブから取り出す(文書, &プリミティブ)?;
-        let 頂点ずらし量 = u32::try_from(未確定頂点一覧.len()).map_err(|誤り| アセットのコンパイルError::解析失敗(format!("頂点ずらし量がu32の範囲を超えている: {誤り}")))?;
+        let 頂点ずらし量 = u32::try_from(未確定頂点一覧.len()).map_err(|誤り| ソースのglTFのreadError::解析失敗(format!("頂点ずらし量がu32の範囲を超えている: {誤り}")))?;
         let インデックス開始 = インデックス一覧.len();
         インデックス一覧.extend(プリミティブデータ.インデックス一覧.into_iter().map(|添字| 添字 + 頂点ずらし量));
         プリミティブ列.push(メッシュプリミティブ {

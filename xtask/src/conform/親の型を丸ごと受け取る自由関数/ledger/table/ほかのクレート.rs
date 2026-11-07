@@ -5,12 +5,8 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 16] = [
+const 項目一覧: [未是正の自由関数; 12] = [
     未是正の自由関数::new("blitz_asset_compiler/src/実行時形式へのコンパイル/world/部品で組む散布の宣言def.rs", "try_指定を1件作る", "部品で組む散布の宣言"),
-    未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/eviction.rs", "try_目標使用量", "チャンク台帳"),
-    未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/eviction.rs", "try_calc退避", "チャンク台帳"),
-    未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/追い出す相手の選び方.rs", "find次の犠牲", "チャンク台帳"),
-    未是正の自由関数::new("blitz_engine/src/streaming/チャンク台帳def/usage.rs", "calc記録の使用量", "チャンク記録"),
     未是正の自由関数::new("blitz_game_host/src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"), // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "applyカーソル移動", "入力状態"),                   // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "applyキー入力", "入力状態"),                       // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件

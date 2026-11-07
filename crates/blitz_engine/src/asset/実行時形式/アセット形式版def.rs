@@ -12,7 +12,7 @@
 //!
 //! 注意: 番号は焼いたファイルの中に残るため、既存の選択肢の番号を付け替えてはならない。
 
-use super::アセットの実行時形式の読み書きError;
+use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum アセット形式版 {
@@ -38,7 +38,7 @@ impl アセット形式版 {
         }
     }
 
-    pub(super) fn try_番号から読む(番号: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
+    pub(super) fn try_番号から読む(番号: u32) -> Result<Self, 共通ヘッダーの読み書きError> {
         match 番号 {
             1 => Ok(Self::V1),
             2 => Ok(Self::V2),
@@ -47,7 +47,7 @@ impl アセット形式版 {
             5 => Ok(Self::V5),
             6 => Ok(Self::V6),
             7 => Ok(Self::V7),
-            未対応 => Err(アセットの実行時形式の読み書きError::未対応形式版(未対応)),
+            未対応 => Err(共通ヘッダーの読み書きError::未対応形式版(未対応)),
         }
     }
 }

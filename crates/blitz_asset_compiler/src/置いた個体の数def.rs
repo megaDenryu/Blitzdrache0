@@ -19,12 +19,12 @@ pub struct 置いた個体の数(u64);
 
 impl 置いた個体の数 {
     pub(crate) fn try_from配置列の長さ(長さ: usize) -> Result<Self, アセットのコンパイルError> {
-        let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
+        let 数 = u64::try_from(長さ).map_err(|_| blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能))?;
         Ok(Self(数))
     }
 
     pub fn try_足す(self, 他: Self) -> Result<Self, アセットのコンパイルError> {
-        let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセットの実行時形式の読み書きError::長さ表現不能)?;
+        let 合計 = self.0.checked_add(他.0).ok_or(blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能))?;
         Ok(Self(合計))
     }
 
