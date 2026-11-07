@@ -42,7 +42,7 @@ impl 剛体の台帳 {
         self.剛体一覧.get_mut(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })
     }
 
-    pub fn 剛体一覧(&self) -> &[剛体] {
+    pub fn 剛体list(&self) -> &[剛体] {
         &self.剛体一覧
     }
 

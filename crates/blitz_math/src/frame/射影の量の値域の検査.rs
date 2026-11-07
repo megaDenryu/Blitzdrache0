@@ -20,7 +20,7 @@ pub(super) fn check有限かつ0以上(量の名前: &'static str, 値: f32) -> 
     Ok(())
 }
 
-pub(super) fn check遠が近より大きい有限(近クリップ: メートル, 遠クリップ: メートル) -> Result<(), 射影の量の生成Error> {
+pub(super) fn check遠クリップが近クリップより大きく有限(近クリップ: メートル, 遠クリップ: メートル) -> Result<(), 射影の量の生成Error> {
     if !遠クリップ.値().is_finite() || 遠クリップ.値() <= 近クリップ.値() {
         return Err(射影の量の生成Error::近と遠の順序が逆 {
             近クリップ: 近クリップ.値(),

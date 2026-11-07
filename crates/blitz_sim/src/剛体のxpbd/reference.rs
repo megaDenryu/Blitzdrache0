@@ -26,7 +26,7 @@ pub use connection_batch::添字付き接続拘束;
 pub use point_distance_batch::添字付き点と剛体の距離拘束;
 pub use target_batch::添字付き剛体の目標拘束;
 pub use twist_batch::添字付きねじり拘束;
-pub use 剛体の拘束の一覧def::剛体の拘束の一覧;
+pub use 剛体の拘束の一覧def::剛体の拘束List;
 
 use super::error::剛体の参照計算Error;
 use super::predictor::細分の予測器;
@@ -48,7 +48,7 @@ pub struct 剛体の参照計算 {
 
 impl 剛体の参照計算 {
     /// 予測器の刻み幅(細分1本の長さ)で全拘束の一刻みの係数を1度だけ導く。
-    pub fn try_new(台帳: 剛体の台帳, 点一覧: &[点自由度の初期状態], 拘束: 剛体の拘束の一覧, 予測器: 細分の予測器, 反復回数: u32) -> Result<Self, 剛体の参照計算Error> {
+    pub fn try_new(台帳: 剛体の台帳, 点一覧: &[点自由度の初期状態], 拘束: 剛体の拘束List, 予測器: 細分の予測器, 反復回数: u32) -> Result<Self, 剛体の参照計算Error> {
         let 刻み幅 = 予測器.刻み幅();
         let (目標拘束, 接続拘束, ねじり拘束, 点と剛体の距離拘束) = 拘束.into四種類の拘束();
         Ok(Self {

@@ -54,7 +54,7 @@ mod 高さ場の読み込みerrordef;
 pub use blitz_collision::高さ場::{カプセルの掃引の問い合わせError, 升目の三角形, 升目の隅, 地表に触れた特徴, 掃引で動けた割合, 線分の問い合わせError, 線分の媒介変数};
 pub use error::{格子点の高さの読み出しError, 高さ場の生成Error};
 pub use field::高さ場;
-pub use reader::高さ場の読み口;
+pub use reader::高さ場の読み取り器;
 pub use specification::高さ場諸元;
 pub use カプセルと地表の接触def::{カプセルと地表の接触, 掃引したカプセルが最初に触れる地表};
 pub use 世界の地表の面def::世界の地表の面;

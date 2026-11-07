@@ -17,10 +17,10 @@ pub(crate) fn シーン内容を書く(シーン: &シーンデータ) -> Result
     }
     let mut 出力 = 書込先::new();
     出力.try_件数(シーン.描画対象一覧().len())?;
-    let mut 識別子一覧 = HashSet::with_capacity(シーン.描画対象一覧().len());
+    let mut 識別子set = HashSet::with_capacity(シーン.描画対象一覧().len());
     for 対象 in シーン.描画対象一覧() {
         let 番号 = 対象.識別子().番号を返す();
-        if !識別子一覧.insert(番号) {
+        if !識別子set.insert(番号) {
             return Err(描画対象の読み書きError::描画対象ID重複(番号).into());
         }
         描画対象を書く(&mut 出力, 対象, ジョイント数)?;

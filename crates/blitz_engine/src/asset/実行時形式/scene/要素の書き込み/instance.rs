@@ -4,7 +4,7 @@ use super::super::bytes::書込先;
 use crate::asset::instance::{個体配置, 群境界};
 use crate::asset::実行時形式::シーン内容の読み書きError;
 
-pub(crate) fn try_配置列を書く(出力: &mut 書込先, 配置一覧: &[個体配置]) -> Result<(), シーン内容の読み書きError> {
+pub(crate) fn try_配置listを書く(出力: &mut 書込先, 配置一覧: &[個体配置]) -> Result<(), シーン内容の読み書きError> {
     出力.try_件数(配置一覧.len())?;
     for 配置 in 配置一覧 {
         for 値 in 配置.平行移動().into_iter().chain(配置.回転()).chain(配置.スケール()) {

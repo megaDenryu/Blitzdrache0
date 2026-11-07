@@ -35,7 +35,7 @@ mod solution;
 mod system;
 #[cfg(test)]
 #[path = "normal_tangential_system/system_fixture.rs"]
-pub(crate) mod system_fixture;
+pub(crate) mod 連立方程式test準備;
 #[cfg(test)]
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;

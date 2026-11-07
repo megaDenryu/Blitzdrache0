@@ -9,7 +9,7 @@ use crate::streaming::{ストリーミングメモリ量def::ストリーミン�
 impl チャンク台帳 {
     pub fn try_calc現在使用量(&self) -> Result<ストリーミングメモリ量, チャンク台帳の更新Error> {
         let mut 合計 = ストリーミングメモリ量::default();
-        for 項目 in self.登録一覧.values() {
+        for 項目 in self.登録map.values() {
             合計 = 合計.加算する(項目.to使用量()).ok_or(チャンク台帳の更新Error::使用量超過)?;
         }
         Ok(合計)

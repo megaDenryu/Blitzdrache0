@@ -6,16 +6,16 @@ use super::target_batch::添字付き剛体の目標拘束;
 use super::twist_batch::添字付きねじり拘束;
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub struct 剛体の拘束の一覧 {
+pub struct 剛体の拘束List {
     剛体の目標拘束: Vec<添字付き剛体の目標拘束>,
     接続拘束: Vec<添字付き接続拘束>,
     ねじり拘束: Vec<添字付きねじり拘束>,
     点と剛体の距離拘束: Vec<添字付き点と剛体の距離拘束>,
 }
 
-impl blitz_design::M不変Data for 剛体の拘束の一覧 {}
+impl blitz_design::M不変Data for 剛体の拘束List {}
 
-impl 剛体の拘束の一覧 {
+impl 剛体の拘束List {
     #[must_use]
     pub fn with剛体の目標拘束(self, 剛体の目標拘束: Vec<添字付き剛体の目標拘束>) -> Self {
         Self { 剛体の目標拘束, ..self }

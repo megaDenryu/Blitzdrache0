@@ -21,10 +21,10 @@ pub(super) fn try_高さ場内容を読む(内容: &[u8]) -> Result<高さ場, �
     let 諸元 = 高さ場諸元::try_new(格子原点の東成分, 格子原点の南成分, 格子間隔, 東方向の格子点数, 南方向の格子点数)?;
     let 標本数 = usize::try_from(諸元.標本数()).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
     入力.check宣言件数を確保前に(標本数, 標本のバイト数)?;
-    let mut 高さ一覧 = Vec::with_capacity(標本数);
+    let mut 高さlist = Vec::with_capacity(標本数);
     for _ in 0..標本数 {
-        高さ一覧.push(メートル::new(入力.try_f32()?));
+        高さlist.push(メートル::new(入力.try_f32()?));
     }
     入力.check完了()?;
-    Ok(高さ場::try_new(諸元, 高さ一覧)?)
+    Ok(高さ場::try_new(諸元, 高さlist)?)
 }

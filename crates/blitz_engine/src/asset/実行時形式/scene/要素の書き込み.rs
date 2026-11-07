@@ -38,7 +38,7 @@ mod 版ごとの要素の書き方def;
 mod 静的物理形状の書き込み;
 
 pub(crate) use animation::try_一覧を書く as アニメーション一覧を書く;
-pub(crate) use instance::{try_境界を書く, try_配置列を書く};
+pub(crate) use instance::{try_境界を書く, try_配置listを書く};
 #[cfg(test)]
 pub(crate) use material::書く as マテリアルを書く;
 pub(crate) use matrix::try_行列を書く;

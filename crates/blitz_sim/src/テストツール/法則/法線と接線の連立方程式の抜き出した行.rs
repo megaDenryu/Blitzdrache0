@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::contact::normal_tangential_system::system_fixture::{四隅の数, 四隅を積んだ連立方程式};
+use crate::contact::normal_tangential_system::連立方程式test準備::{四隅の数, 四隅を積んだ連立方程式};
 use crate::contact::静止摩擦::接線のラグランジュ乗数;
 use crate::剛体のxpbd::姿勢自由度の補正;
 
