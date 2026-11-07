@@ -23,7 +23,7 @@ impl 再生を始めるまでの状態 {
         self.始める求め = true;
     }
 
-    /// 再生を始める求めがあったかを返し、求めを取り下げる。
+    /// 再生を始める求めがあったかを返し、要求を取り出す。
     pub(in crate::再生の層の実装def) fn take始める求め(&mut self) -> bool {
         std::mem::take(&mut self.始める求め)
     }

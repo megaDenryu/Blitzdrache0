@@ -5,7 +5,7 @@ use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{シーンビューの番号, 映し方と描き方を選ぶ操作};
 
 use crate::シーンビューdef::シーンビューの描き方の変更Error;
-use crate::シーンビューの並びdef::開いているシーンビューMap;
+use crate::開いているシーンビューの管理def::開いているシーンビューMap;
 
 /// 押すボタンとは、映し方と描き方を選ぶ操作と、それを当てるシーンビューの番号の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

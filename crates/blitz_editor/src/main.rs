@@ -56,8 +56,8 @@ mod エディターの起動エラーdef;
 mod シーンビュー4つのgpu時間の計測def;
 #[path = "シーンビューdef.rs"]
 mod シーンビューdef;
-#[path = "シーンビューの並びdef.rs"]
-mod シーンビューの並びdef;
+#[path = "開いているシーンビューの管理def.rs"]
+mod 開いているシーンビューの管理def;
 #[path = "シーンビューの集まりdef.rs"]
 mod シーンビューの集まりdef;
 #[cfg(test)]
