@@ -57,7 +57,7 @@
   - `--no-instance-lod` は詳細段選択を無効化して全個体を最詳細段で描く。
   - `--no-instance-shadow` は個体を影の候補から外す。
   - `--no-shadow-casters` は全影キャスター(地形・個体・布)を影から外す。
-  - `--no-distant-shadow` は遠景束を影から外す。
+  - `--no-distant-shadow` は遠景の描画束を影から外す。
   - `--particles` は粒子表示を有効化する。
 - 布:
   - `--cloth` は吊るし布を有効化する。
