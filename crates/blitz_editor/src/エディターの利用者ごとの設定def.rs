@@ -115,8 +115,8 @@ impl エディターの利用者ごとの設定 {
         let ファイル = パス.エディターの設定().パネルの並べ方();
         match ファイル.try_読む() {
             Ok(内容) => Self::try_from保存した内容(&内容).map(Some),
-            Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(誤り) => Err(設定の読み込みError::ファイルを読めなかった(誤り)),
+            Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(エラー) => Err(設定の読み込みError::ファイルを読めなかった(エラー)),
         }
     }
 

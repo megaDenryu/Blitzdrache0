@@ -31,9 +31,9 @@ impl 前回の再生の選択肢 {
     pub(super) fn read前回の選んだ名前(&self) -> Option<再生の選択肢の名前> {
         let 内容 = match self.保存先.as_ref()?.エディターの設定().前回の再生の選択肢().try_読む() {
             Ok(内容) => 内容,
-            Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => return None,
-            Err(誤り) => {
-                log::warn!("[blitz_editor] 前回の再生の選択肢のファイルを読めなかった: {誤り}");
+            Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return None,
+            Err(エラー) => {
+                log::warn!("[blitz_editor] 前回の再生の選択肢のファイルを読めなかった: {エラー}");
                 return None;
             }
         };
@@ -43,8 +43,8 @@ impl 前回の再生の選択肢 {
                 log::warn!("[blitz_editor] 前回の再生の選択肢の版 {} を読めない", 形.版);
                 None
             }
-            Err(誤り) => {
-                log::warn!("[blitz_editor] 前回の再生の選択肢の内容を読めなかった: {誤り}");
+            Err(エラー) => {
+                log::warn!("[blitz_editor] 前回の再生の選択肢の内容を読めなかった: {エラー}");
                 None
             }
         }
@@ -57,13 +57,13 @@ impl 前回の再生の選択肢 {
             版: 今の版, 名前: 名前.名前().to_string()
         }) {
             Ok(内容) => 内容,
-            Err(誤り) => {
-                log::warn!("[blitz_editor] 前回の再生の選択肢を JSON へ書けなかった: {誤り}");
+            Err(エラー) => {
+                log::warn!("[blitz_editor] 前回の再生の選択肢を JSON へ書けなかった: {エラー}");
                 return;
             }
         };
-        if let Err(誤り) = 保存先.エディターの設定().前回の再生の選択肢().try_親のディレクトリを作って一時ファイル経由で書き込む(&内容) {
-            log::warn!("[blitz_editor] 前回の再生の選択肢のファイルへ書けなかった: {誤り}");
+        if let Err(エラー) = 保存先.エディターの設定().前回の再生の選択肢().try_親のディレクトリを作って一時ファイル経由で書き込む(&内容) {
+            log::warn!("[blitz_editor] 前回の再生の選択肢のファイルへ書けなかった: {エラー}");
         }
     }
 }

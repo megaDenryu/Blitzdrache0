@@ -60,7 +60,7 @@ pub(crate) enum プロジェクト置き場と待ち受けの設定のwriteError
 
 impl Default for プロジェクト置き場と待ち受けの設定 {
     fn default() -> Self {
-        let 番号 = ポート番号::try_new(既定の優先のポート番号).unwrap_or_else(|誤り| panic!("既定の優先のポート番号の定数が0である: {誤り}"));
+        let 番号 = ポート番号::try_new(既定の優先のポート番号).unwrap_or_else(|エラー| panic!("既定の優先のポート番号の定数が0である: {エラー}"));
         Self::new(None, 待ち受けの設定::new(待ち受け範囲::同じネットワーク, ポートの方式::優先(番号)))
     }
 }
@@ -100,8 +100,8 @@ impl プロジェクト置き場と待ち受けの設定 {
     pub(crate) fn try_read設定のファイル(保存先: &エディターの利用者ごとの設定のパス) -> Result<Option<Self>, プロジェクト置き場と待ち受けの設定のreadError> {
         match 保存先.エディターの設定().プロジェクト置き場と待ち受けの設定().try_読む() {
             Ok(内容) => Self::try_from保存した内容(&内容).map(Some),
-            Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(誤り) => Err(プロジェクト置き場と待ち受けの設定のreadError::ファイルを読めなかった(誤り)),
+            Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(エラー) => Err(プロジェクト置き場と待ち受けの設定のreadError::ファイルを読めなかった(エラー)),
         }
     }
 

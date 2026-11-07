@@ -72,7 +72,7 @@ impl 置き場と待ち受けの保存の形 {
 
     /// JSON のバイトの並び。
     pub(super) fn to内容(&self) -> Vec<u8> {
-        serde_json::to_vec_pretty(self).unwrap_or_else(|誤り| panic!("置き場と待ち受けの保存の形は文字列のキーと文字列と整数だけを持ち、JSON へ書けないことは無い: {誤り}"))
+        serde_json::to_vec_pretty(self).unwrap_or_else(|エラー| panic!("置き場と待ち受けの保存の形は文字列のキーと文字列と整数だけを持ち、JSON へ書けないことは無い: {エラー}"))
     }
 
     /// 内容の版を見分けて読む。知らない版なら理由を返す。
