@@ -6,7 +6,7 @@ mod flags;
 use std::slice::Iter;
 
 use super::{
-    depth_prepass_args, ibl_step_scan_args, ストリーミングの値付きの引数, ストリーミングの指定の解析Error, パスの引数, 個体詳細段の引数, 値の引数, 参照比較の床の下の固定点, 地形詳細段の継ぎ目検査の引数, 局所光の件数の引数, 局所可視性の設定,
+    深度先行パス引数, 段差走査引数, ストリーミングの値付きの引数, ストリーミングの指定の解析Error, パスの引数, 個体詳細段の引数, 値の引数, 参照比較の床の下の固定点, 地形詳細段の継ぎ目検査の引数, 局所光の件数の引数, 局所可視性の設定,
     布の参照比較の引数, 影の引数, 影を落とす灯の件数の引数, 時刻の引数, 画面の画素の引数, 自動露出の探針の引数, 起動引数の解析Error, 起動設定, 遊ぶゲームの指定def, 遠方環境の検収条件の引数, 配置の引数,
 };
 
@@ -14,7 +14,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
     match 引数値 {
         "--frames" => 設定.モード = 値の引数::try_frames引数を処理する(残り)?,
         "--benchmark-frames" => 設定.モード = 値の引数::try_benchmark_frames引数を処理する(残り)?,
-        "--ibl-step-scan" | "--ibl-step-control" => 設定.モード = ibl_step_scan_args::try_引数を処理する(残り, 引数値)?,
+        "--ibl-step-scan" | "--ibl-step-control" => 設定.モード = 段差走査引数::try_引数を処理する(残り, 引数値)?,
         パスの引数::シェーダー入口の選択肢 => 設定.起動時シーン.シェーダーの入口ファイル = パスの引数::try_シェーダー入口の指定の引数を処理する(残り)?,
         "--scene" => 設定.起動時シーン.シーン = 値の引数::try_scene引数を処理する(残り)?,
         "--game" => 設定.遊ぶゲーム = 遊ぶゲームの指定def::try_遊ぶゲームの指定の引数を処理する(残り)?,
@@ -67,7 +67,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--streaming-loader-workers" | "--streaming-request-capacity" | "--streaming-completion-capacity" => {
             設定.ストリーミング.読込 = ストリーミングの値付きの引数::try_apply読込引数(設定.ストリーミング.読込, 残り, 引数値)?;
         }
-        "--depth-prepass" => 設定.ホストの上書き.深度プリパス方式 = Some(depth_prepass_args::try_引数を処理する(残り)?),
+        "--depth-prepass" => 設定.ホストの上書き.深度プリパス方式 = Some(深度先行パス引数::try_引数を処理する(残り)?),
         "--local-visibility-shape" => 設定.読み戻し検収.局所可視性の検収の形 = Some(局所可視性の設定::try_形の引数を処理する(残り)?),
         "--local-visibility-fixed" => 設定.ホストの上書き.局所可視性.可視度の固定 = 局所可視性の設定::try_固定の引数を処理する(残り)?,
         _ => flags::apply引数値(設定, 引数値),
