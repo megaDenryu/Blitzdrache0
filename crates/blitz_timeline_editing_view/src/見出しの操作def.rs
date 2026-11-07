@@ -5,7 +5,7 @@ use blitz_timeline::{トラックの名前, トラックの番号};
 use blitz_timeline_editing_core::{タイムラインCommand, トラックCommand};
 
 use crate::映しているファイルdef::映しているファイル;
-use crate::選んでいるものdef::コマンド後の選択;
+use crate::選択対象def::コマンド後の選択;
 use crate::{タイムラインのパネル, タイムラインのパネルの新しい値と求める操作};
 
 /// 見出しの操作とは、トラックの行の左の見出しの名前の欄とボタンが発する操作の区別のことである。

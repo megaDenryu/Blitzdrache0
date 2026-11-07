@@ -49,7 +49,7 @@ impl タイムラインのパネルの持ち主 {
         let mut 求める操作を当てたか = false;
         let mut 知らせlist = Vec::new();
         for 変更 in 変更list {
-            let (新しい値, 求める操作list) = self.値.apply変更(変更, 開いているファイルの管理.置き場()).新しい値と求める操作へ分ける();
+            let (新しい値, 求める操作list) = self.値.apply変更(変更, 開いているファイルの管理.置き場()).into新しい値と求める操作();
             self.値 = 新しい値;
             求める操作を当てたか |= !求める操作list.is_empty();
             for 操作 in 求める操作list {
