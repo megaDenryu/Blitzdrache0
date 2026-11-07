@@ -38,9 +38,9 @@ impl ウインドウの描画先 {
     pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: ウィンドウに結び付く描画面, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
         let 提示 = match 提示::try_new(装置, &描画面, 要求寸法, 提示の方式) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 描画面.破棄する();
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         match 取得同期::try_new(装置.device()) {

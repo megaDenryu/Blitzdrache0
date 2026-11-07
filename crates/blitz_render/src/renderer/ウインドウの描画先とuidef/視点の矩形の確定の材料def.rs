@@ -9,7 +9,7 @@ use crate::error::レンダラーError;
 use crate::renderer::ウインドウの描画先def::ウインドウの描画先;
 use crate::renderer::一フレームの描画::描くウインドウdef::この描画での3dの絵def::残しておいた絵を使えるフレームか;
 use crate::renderer::一フレームの描画::描くウインドウdef::描く視点;
-use crate::renderer::借りた視点ごとの描画資源の置き場def::借りた視点ごとの描画資源の置き場;
+use crate::renderer::借りた視点ごとの描画資源置き場def::借りた視点ごとの描画資源置き場;
 use crate::renderer::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
 use crate::フレーム描画入力def::並べる視点ごとの入力;
 use crate::フレーム構成def::フレーム構成;
@@ -19,11 +19,11 @@ use crate::描画結果def::見送り理由;
 pub(in crate::renderer) struct 視点の矩形の確定の材料<'a, '視点> {
     フレーム: 残しておいた絵を使えるフレームか,
     フレーム構成: &'a フレーム構成,
-    視点の側: &'a mut 借りた視点ごとの描画資源の置き場<'視点>,
+    視点の側: &'a mut 借りた視点ごとの描画資源置き場<'視点>,
 }
 
 impl<'a, '視点> 視点の矩形の確定の材料<'a, '視点> {
-    pub(in crate::renderer) fn new(フレーム: 残しておいた絵を使えるフレームか, フレーム構成: &'a フレーム構成, 視点の側: &'a mut 借りた視点ごとの描画資源の置き場<'視点>) -> Self {
+    pub(in crate::renderer) fn new(フレーム: 残しておいた絵を使えるフレームか, フレーム構成: &'a フレーム構成, 視点の側: &'a mut 借りた視点ごとの描画資源置き場<'視点>) -> Self {
         Self {
             フレーム, フレーム構成, 視点の側
         }

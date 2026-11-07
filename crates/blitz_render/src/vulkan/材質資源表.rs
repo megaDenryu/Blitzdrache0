@@ -71,7 +71,7 @@ pub(crate) mod 資源表世代の構築;
 /// レンダラーが持つ所有者と、GPU境界・描画経路が名指しする型だけを外へ見せる。
 pub(crate) use capacity::テクスチャ表レイアウト容量;
 pub(crate) use generation_record::世代内材質レコード;
-pub(crate) use generation_resolution::世代内材質解決;
+pub(crate) use generation_resolution::世代内材質引き当て;
 pub(crate) use 大域材質id::大域材質ID;
 pub(crate) use 材質の登録状態::描画対象別の材質ID;
 pub(crate) use 材質テクスチャ役割def::材質テクスチャ役割;

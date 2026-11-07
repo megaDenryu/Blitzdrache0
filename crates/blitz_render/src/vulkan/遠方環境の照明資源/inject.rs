@@ -20,7 +20,7 @@ impl 遠方環境の照明資源 {
             return Err(間接照明Error::from(遠方環境の解析入力Error::二重注入).into());
         }
         let 資源 = injection::解析入力の注入資源::try_new(確保係, &self.派生表現, 入力)?;
-        self.注入 = Some(injection::検収の注入::派生表現へ直に与える(資源));
+        self.注入 = Some(injection::検収の注入::派生表現への直接注入(資源));
         Ok(())
     }
 
@@ -31,7 +31,7 @@ impl 遠方環境の照明資源 {
         }
         let 解像度 = 遠方環境の解像度::default();
         let 資源 = injection::焼かせる注入資源::try_new(確保係, &self.派生表現, 解像度, 入力)?;
-        self.注入 = Some(injection::検収の注入::遠方環境へ与えて焼かせる(資源));
+        self.注入 = Some(injection::検収の注入::遠方環境への焼き付け注入(資源));
         Ok(())
     }
 }

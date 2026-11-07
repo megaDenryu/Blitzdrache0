@@ -8,13 +8,13 @@ use super::色パスの描画先def::色パスの描画先;
 use super::色パスの深度状態def::色パスの深度状態;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(super) fn try_グラフィックスパイプラインを生成する(
     確保係: &GPU資源の確保係<'_>,
     描画先: 色パスの描画先,
     layout: vk::PipelineLayout,
-    シェーダー: &シェーダー一式,
+    シェーダー: &シェーダー,
     属性選択: グラフィックスパイプライン::頂点属性選択,
     深度状態: 色パスの深度状態,
 ) -> Result<vk::Pipeline, レンダラーError> {

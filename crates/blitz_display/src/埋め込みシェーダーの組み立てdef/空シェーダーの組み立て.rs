@@ -7,7 +7,7 @@
 //! 頂点は段で変わらないため、空パスと合成が同じSPIR-Vを使う。バイト列は
 //! `blitz_shader_spirv::空`が持つ。
 
-use blitz_render::{シェーダー一式, 空シェーダー};
+use blitz_render::{シェーダー, 空シェーダー};
 use blitz_shader_spirv::空;
 
 use super::埋め込みシェーダーの組み立てError;
@@ -19,6 +19,6 @@ pub(crate) fn try_埋め込み空シェーダーを生成する() -> Result<空�
     })
 }
 
-fn try_画素段からシェーダー一式を生成する(画素段: &blitz_shader_spirv::画素段のSPIRV) -> Result<シェーダー一式, 埋め込みシェーダーの組み立てError> {
-    super::埋め込みシェーダーの組み立て::try_シェーダー一式を生成する(&空::空頂点SPIRV, 画素段)
+fn try_画素段からシェーダー一式を生成する(画素段: &blitz_shader_spirv::画素段のSPIRV) -> Result<シェーダー, 埋め込みシェーダーの組み立てError> {
+    super::埋め込みシェーダーの組み立て::try_布シェーダー組を生成する(&空::空頂点SPIRV, 画素段)
 }

@@ -12,7 +12,7 @@ use crate::vulkan::frame::空中遠近合成描画入力;
 use crate::vulkan::pipeline::空中遠近合成パイプライン;
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::大気のベイク済み画像の資源::{空中遠近合成のセット, 空中遠近合成の束縛先, 空中遠近合成ディスクリプタ};
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(crate) struct 空中遠近合成資源 {
     パイプライン: 空中遠近合成パイプライン,
@@ -21,7 +21,7 @@ pub(crate) struct 空中遠近合成資源 {
 
 impl 空中遠近合成資源 {
     /// ディスクリプタを先に作る。パイプラインレイアウトがそのディスクリプタセットレイアウトを要るためである。
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, ビューとパスのセットのレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let ディスクリプタ = 空中遠近合成ディスクリプタ::try_new(device)?;
         let レイアウト一覧 = [ビューとパスのセットのレイアウト, ディスクリプタ.レイアウトのハンドル()];

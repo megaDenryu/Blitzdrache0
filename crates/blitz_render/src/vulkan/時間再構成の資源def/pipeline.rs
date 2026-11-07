@@ -14,12 +14,12 @@ use super::履歴の組def::時間再構成の履歴の組Kind;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(super) struct 時間再構成のパイプライン(全画面パスのパイプライン);
 
 impl 時間再構成のパイプライン {
-    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー一式, 履歴の組: 時間再構成の履歴の組Kind) -> Result<Self, レンダラーError> {
+    pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &シェーダー, 履歴の組: 時間再構成の履歴の組Kind) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 頂点モジュール = 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード())?;
         let 画素段モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.画素段コード()) {

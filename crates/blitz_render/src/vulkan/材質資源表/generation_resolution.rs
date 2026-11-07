@@ -11,12 +11,12 @@ use crate::vulkan::材質変種::材質変種キー;
 use super::record_index::材質レコード添字;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 世代内材質解決 {
+pub(crate) struct 世代内材質引き当て {
     レコード添字: 材質レコード添字,
     変種キー: 材質変種キー,
 }
 
-impl 世代内材質解決 {
+impl 世代内材質引き当て {
     pub(in crate::vulkan::材質資源表) const fn new(レコード添字: 材質レコード添字, 変種キー: 材質変種キー) -> Self {
         Self { レコード添字, 変種キー }
     }

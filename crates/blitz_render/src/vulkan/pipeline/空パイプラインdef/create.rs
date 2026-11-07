@@ -6,7 +6,7 @@ use ash::vk;
 use super::空パイプライン;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 impl 空パイプライン {
     /// `カラー形式`はシーンと同じ色アタッチメント(ポスト処理があればHDR中間画像)の形式、
@@ -14,7 +14,7 @@ impl 空パイプライン {
     /// `ディスクリプタlayout一覧`はset0から順に並べたレイアウトであり、set0はビューとパスのセット、
     /// set1は大気のベイク済み画像を参照するレイアウトである。
     pub(crate) fn try_new(
-        確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー一式
+        確保係: &GPU資源の確保係<'_>, カラー形式: vk::Format, 深度形式: vk::Format, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], シェーダー: &シェーダー
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let 頂点モジュール = 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード())?;

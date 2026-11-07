@@ -9,7 +9,7 @@ use crate::error::材質資源表Error;
 
 use super::資源表世代;
 use crate::vulkan::材質資源表::generation_record::世代内材質レコード;
-use crate::vulkan::材質資源表::generation_resolution::世代内材質解決;
+use crate::vulkan::材質資源表::generation_resolution::世代内材質引き当て;
 use crate::vulkan::材質資源表::record_index::材質レコード添字;
 use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::材質gpu参照::材質GPU参照;
@@ -24,7 +24,7 @@ impl<画像, 付属> 資源表世代<画像, 付属> {
     }
 
     /// 描画発行の描画定数とパイプラインの選択を作るときに、束縛するこの世代と参照の世代が同じであることを確かめてから中身を渡す。
-    pub(crate) fn try_描画へ渡す解決(&self, 参照: 材質GPU参照) -> Result<世代内材質解決, 材質資源表Error> {
+    pub(crate) fn try_描画へ渡す解決(&self, 参照: 材質GPU参照) -> Result<世代内材質引き当て, 材質資源表Error> {
         if 参照.世代id() != self.世代id() {
             return Err(材質資源表Error::異世代の混在 {
                 参照の世代: 参照.世代id().番号(),

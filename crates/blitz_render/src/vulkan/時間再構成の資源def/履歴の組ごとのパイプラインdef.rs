@@ -12,7 +12,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List};
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 use crate::時間再構成::時間再構成のシェーダー;
 
 /// 1つの変種のパイプラインと、そのパイプラインのレイアウトが参照するセットレイアウト。
@@ -23,7 +23,7 @@ struct セットレイアウトつきのパイプライン<const 本数: usize> 
 
 impl<const 本数: usize> セットレイアウトつきのパイプライン<本数> {
     /// 途中で失敗したら、作ったセットレイアウトを破棄してから返す。
-    fn try_new(確保係: &GPU資源の確保係<'_>, 宣言: &宣言した束縛List<本数>, シェーダー: &シェーダー一式, 履歴の組: 時間再構成の履歴の組Kind) -> Result<Self, レンダラーError> {
+    fn try_new(確保係: &GPU資源の確保係<'_>, 宣言: &宣言した束縛List<本数>, シェーダー: &シェーダー, 履歴の組: 時間再構成の履歴の組Kind) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let セットレイアウト = 宣言.try_セットレイアウトを確保する(device)?;
         match 時間再構成のパイプライン::try_new(確保係, セットレイアウト.レイアウトのハンドル(), シェーダー, 履歴の組) {

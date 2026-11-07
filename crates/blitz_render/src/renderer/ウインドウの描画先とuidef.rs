@@ -29,7 +29,7 @@ use std::ops::ControlFlow;
 
 use super::presentation::描画の始まりに行うこと;
 use super::ウインドウの描画先def::ウインドウの描画先;
-use super::ウインドウの描画先の表def::{UIだけを描くと決めたウインドウ, ウインドウの在りか, ウインドウの描画先の表, 借りたウインドウの描画先の表};
+use super::ウインドウの描画先の表def::{UI単独描画ウインドウ, ウインドウの在りか, ウインドウの描画先の表, 借りたウインドウの描画先の表};
 use super::一フレームの描画::描くウインドウdef::この描画での3dの絵def::残しておいた絵を使えるフレームか;
 use super::一フレームの描画::描くウインドウdef::{取得したウインドウ, 描くウインドウ, 描くウインドウの予定};
 use super::借りたuiテクスチャdef::借りたUIテクスチャ;
@@ -242,7 +242,7 @@ impl ウインドウの描画先とUI {
         装置: &GPUの装置,
         スロット: フレームスロット添字,
         ui描画: &UI描画データ,
-    ) -> Result<Option<UIだけを描くと決めたウインドウ>, レンダラーError> {
+    ) -> Result<Option<UI単独描画ウインドウ>, レンダラーError> {
         self.ウインドウの描画先の表.try_メインの画像を取得してuiを組む(装置, &mut self.uiリソース, スロット, ui描画)
     }
 
@@ -252,7 +252,7 @@ impl ウインドウの描画先とUI {
         装置: &GPUの装置,
         スロット: フレームスロット添字,
         一覧: &[UIだけを描くメインでないウインドウ<'_>],
-    ) -> Result<Vec<UIだけを描くと決めたウインドウ>, レンダラーError> {
+    ) -> Result<Vec<UI単独描画ウインドウ>, レンダラーError> {
         self.ウインドウの描画先の表.try_uiだけを描くメインでないウインドウを取得してuiを組む(装置, &mut self.uiリソース, スロット, 一覧)
     }
 
@@ -293,7 +293,7 @@ impl ウインドウの描画先とUI {
     }
 
     /// メインのウインドウの描画先を破棄する。前提: `メインでないウインドウとuiを破棄して消されていない数を返す`の後に、レンダラーの破棄の順から1度だけ呼ばれる。
-    pub(in crate::renderer) fn メインを破棄する(&self, device: &GPUデバイス, swapchain_loader: &ash::khr::swapchain::Device) {
+    pub(in crate::renderer) fn メインウインドウを破棄する(&self, device: &GPUデバイス, swapchain_loader: &ash::khr::swapchain::Device) {
         self.ウインドウの描画先の表.メインを破棄する(device, swapchain_loader);
     }
 }

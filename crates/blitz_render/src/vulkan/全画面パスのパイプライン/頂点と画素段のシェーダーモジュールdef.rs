@@ -6,7 +6,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::シェーダーの組::シェーダー一式;
+use crate::シェーダーの組::シェーダー;
 
 pub(super) struct 頂点と画素段のシェーダーモジュール {
     頂点: vk::ShaderModule,
@@ -14,7 +14,7 @@ pub(super) struct 頂点と画素段のシェーダーモジュール {
 }
 
 impl 頂点と画素段のシェーダーモジュール {
-    pub(super) fn try_fromシェーダー(確保係: &GPU資源の確保係<'_>, シェーダー: &シェーダー一式) -> Result<Self, レンダラーError> {
+    pub(super) fn try_fromシェーダー(確保係: &GPU資源の確保係<'_>, シェーダー: &シェーダー) -> Result<Self, レンダラーError> {
         let 頂点 = 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード())?;
         match 確保係.try_シェーダーモジュールを生成する(シェーダー.画素段コード()) {
             Ok(画素段) => Ok(Self { 頂点, 画素段 }),

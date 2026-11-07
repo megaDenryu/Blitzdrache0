@@ -9,7 +9,7 @@ mod iteration;
 
 use super::XPBD計測の資源;
 use super::パスの名前;
-use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, 前フレームコンピュート読み直後状態};
+use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用途, 前フレームコンピュート読み出し後状態};
 
 /// グラフへ登録した計測バッファのハンドル。
 pub(super) struct 計測ハンドル {
@@ -25,7 +25,7 @@ pub(super) struct 計測ハンドル {
 
 impl XPBD計測の資源 {
     pub(super) fn 登録する<'a>(&self, グラフ: &mut グラフ<'a>) -> 計測ハンドル {
-        let mut 登録 = |バッファ: &crate::vulkan::allocator::専用メモリ付きバッファ| グラフ.バッファを登録する(バッファ.バッファのハンドル(), 前フレームコンピュート読み直後状態());
+        let mut 登録 = |バッファ: &crate::vulkan::allocator::専用メモリ付きバッファ| グラフ.バッファを登録する(バッファ.バッファのハンドル(), 前フレームコンピュート読み出し後状態());
         計測ハンドル {
             点: 登録(&self.バッファ.点),
             前の位置: 登録(&self.バッファ.前の位置),
