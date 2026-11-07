@@ -44,8 +44,8 @@ mod 場所巡りの世界;
 mod 夜の多光源の検収世界;
 #[path = "屋内の多光源の検収世界.rs"]
 mod 屋内の多光源の検収世界;
-#[path = "影の検証シーンのgltfのjson.rs"]
-mod 影の検証シーンのgltfのjson;
+#[path = "影の確認シーンのgltfのjson.rs"]
+mod 影の確認シーンのgltfのjson;
 #[path = "影の検証シーンのテクスチャ.rs"]
 mod 影の検証シーンのテクスチャ;
 #[path = "影の検証シーンの幾何.rs"]

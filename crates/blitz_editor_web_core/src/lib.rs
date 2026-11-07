@@ -45,8 +45,8 @@ mod typescriptの本文def;
 mod webの要求def;
 #[path = "webの返事def.rs"]
 mod webの返事def;
-#[path = "webの道具の開いている編集ファイルの集まりdef.rs"]
-mod webの道具の開いている編集ファイルの集まりdef;
+#[path = "webの道具から見る開いているファイルdef.rs"]
+mod webの道具から見る開いているファイルdef;
 #[path = "コマンドの送信の要求def.rs"]
 mod コマンドの送信の要求def;
 #[path = "保存先の一覧の返事def.rs"]
@@ -104,7 +104,7 @@ mod 開いている編集ファイルの識別子の番号def;
 pub use typescriptの本文def::TypeScriptの本文;
 pub use webの要求def::Webの要求;
 pub use webの返事def::Webの返事;
-pub(crate) use webの道具の開いている編集ファイルの集まりdef::Webの道具の開いている編集ファイルの集まり;
+pub(crate) use webの道具から見る開いているファイルdef::Webの道具から見る開いているファイル;
 pub use コマンドの送信の要求def::コマンドの送信の要求;
 pub use 保存先の一覧の返事def::{保存先の一覧の返事, 道具の保存先List};
 pub use 取り消しとやり直しの返事def::取り消しとやり直しの返事;
