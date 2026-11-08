@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::プロジェクトフォルダーからの相対パス;
 use serde::{Deserialize, Serialize};
 
-/// 置き場からの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクトフォルダーからの相対パスを斜線で区切って書いた文字列のことである。確かめる前であり、置き場の外を指しうる。
+/// プロジェクトフォルダーからの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクトフォルダーからの相対パスを斜線で区切って書いた文字列のことである。確かめる前であり、プロジェクトフォルダーの外を指しうる。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
@@ -26,7 +26,7 @@ impl プロジェクトフォルダーからの相対パスの表記 {
         &self.0
     }
 
-    /// 層3の置き場からの相対パスを、斜線で区切った表記へ写す。
+    /// 層3のプロジェクトフォルダーからの相対パスを、斜線で区切った表記へ写す。
     pub fn from相対パス(相対パス: &プロジェクトフォルダーからの相対パス) -> Self {
         Self(相対パス.to斜線で区切った表記())
     }
