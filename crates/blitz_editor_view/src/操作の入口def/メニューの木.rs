@@ -63,12 +63,10 @@ impl 操作の入口 {
         if let Some(名前) = self.再生の行の名前(行) {
             return 名前;
         }
-        let 名前 = 行.文言().表示名(道具);
-        if let 画面から求めた操作::履歴(操作) = 行.操作()
-            && let Some(操作の名前) = self.表示に使う値.次の履歴の項目().and_then(|項目| 項目.操作の表記(操作))
-        {
-            return Cow::Owned(format!("{名前}: {操作の名前}"));
+        if let Some(名前) = self.表示に使う値.宛先のファイルを添えた名前(行) {
+            return 名前;
         }
+        let 名前 = 行.文言().表示名(道具);
         if self.チェック済みとして出すか(行.操作(), 道具) { Cow::Owned(format!("● {名前}")) } else { 名前 }
     }
 }
